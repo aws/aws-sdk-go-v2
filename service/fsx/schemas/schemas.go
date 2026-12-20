@@ -4,7449 +4,7599 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateFileSystemAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AssociateFileSystemAliases",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelDataRepositoryTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CancelDataRepositoryTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var CopyBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopyBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CopySnapshotAndUpdateVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopySnapshotAndUpdateVolume",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAndAttachS3AccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDataRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDataRepositoryTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFileCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileCache",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystem",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFileSystemFromBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemFromBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStorageVirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateStorageVirtualMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolume",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVolumeFromBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolumeFromBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDataRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteDataRepositoryAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFileCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileCache",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystem",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStorageVirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteStorageVirtualMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolume",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBackups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeBackups",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDataRepositoryAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDataRepositoryTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryTasks",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFileCaches = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileCaches",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFileSystemAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystemAliases",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFileSystems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystems",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeS3AccessPointAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeS3AccessPointAttachments",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSharedVpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSharedVpcConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSnapshots",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStorageVirtualMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeStorageVirtualMachines",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeVolumes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeVolumes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetachAndDeleteS3AccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DetachAndDeleteS3AccessPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateFileSystemAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DisassociateFileSystemAliases",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ReleaseFileSystemNfsV3Locks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReleaseFileSystemNfsV3Locks",
-}, smithy.ShapeTypeOperation, 0)
-
-var RestoreVolumeFromSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RestoreVolumeFromSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartMisconfiguredStateRecovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StartMisconfiguredStateRecovery",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDataRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateDataRepositoryAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFileCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileCache",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystem",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSharedVpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSharedVpcConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStorageVirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateStorageVirtualMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateVolume",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSSimbaAPIService_v20180301 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AWSSimbaAPIService_v20180301",
-}, smithy.ShapeTypeService, 0)
-
-var AWSSimbaAPIService_v20180301 = smithy.NewServiceSchema(_AWSSimbaAPIService_v20180301, "2018-03-01")
-
-var AccessPointAlreadyOwnedByYou = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AccessPointAlreadyOwnedByYou",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.XMLName{Name: "Error"},
-
-	&smithytraits.HTTPError{Code: 409})
-var AccessPointAlreadyOwnedByYou_ErrorCode *smithy.Schema
-
-var AccessPointAlreadyOwnedByYou_Message *smithy.Schema
-
-var _AccessPointPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AccessPointPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var ActiveDirectoryBackupAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ActiveDirectoryBackupAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var ActiveDirectoryBackupAttributes_DomainName *smithy.Schema
-
-var ActiveDirectoryBackupAttributes_ActiveDirectoryId *smithy.Schema
-
-var ActiveDirectoryBackupAttributes_ResourceARN *smithy.Schema
-
-var ActiveDirectoryError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ActiveDirectoryError",
-}, smithy.ShapeTypeStructure, 3)
-var ActiveDirectoryError_ActiveDirectoryId *smithy.Schema
-
-var ActiveDirectoryError_Type *smithy.Schema
-
-var ActiveDirectoryError_Message *smithy.Schema
-
-var ActiveDirectoryErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ActiveDirectoryErrorType",
-}, smithy.ShapeTypeEnum, 5)
-var ActiveDirectoryErrorType_DOMAIN_NOT_FOUND *smithy.Schema
-
-var ActiveDirectoryErrorType_INCOMPATIBLE_DOMAIN_MODE *smithy.Schema
-
-var ActiveDirectoryErrorType_WRONG_VPC *smithy.Schema
-
-var ActiveDirectoryErrorType_INVALID_NETWORK_TYPE *smithy.Schema
-
-var ActiveDirectoryErrorType_INVALID_DOMAIN_STAGE *smithy.Schema
-
-var _ActiveDirectoryFullyQualifiedName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ActiveDirectoryFullyQualifiedName",
-}, smithy.ShapeTypeString, 0)
-
-var AdministrativeAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AdministrativeAction",
-}, smithy.ShapeTypeStructure, 11)
-var AdministrativeAction_AdministrativeActionType *smithy.Schema
-
-var AdministrativeAction_ProgressPercent *smithy.Schema
-
-var AdministrativeAction_RequestTime *smithy.Schema
-
-var AdministrativeAction_Status *smithy.Schema
-
-var AdministrativeAction_TargetFileSystemValues *smithy.Schema
-
-var AdministrativeAction_FailureDetails *smithy.Schema
-
-var AdministrativeAction_TargetVolumeValues *smithy.Schema
-
-var AdministrativeAction_TargetSnapshotValues *smithy.Schema
-
-var AdministrativeAction_TotalTransferBytes *smithy.Schema
-
-var AdministrativeAction_RemainingTransferBytes *smithy.Schema
-
-var AdministrativeAction_Message *smithy.Schema
-
-var AdministrativeActionFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AdministrativeActionFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var AdministrativeActionFailureDetails_Message *smithy.Schema
-
-var _AdministrativeActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AdministrativeActions",
-}, smithy.ShapeTypeList, 1)
-var _AdministrativeActions_member *smithy.Schema
-
-var AdministrativeActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AdministrativeActionType",
-}, smithy.ShapeTypeEnum, 15)
-var AdministrativeActionType_FILE_SYSTEM_UPDATE *smithy.Schema
-
-var AdministrativeActionType_STORAGE_OPTIMIZATION *smithy.Schema
-
-var AdministrativeActionType_FILE_SYSTEM_ALIAS_ASSOCIATION *smithy.Schema
-
-var AdministrativeActionType_FILE_SYSTEM_ALIAS_DISASSOCIATION *smithy.Schema
-
-var AdministrativeActionType_VOLUME_UPDATE *smithy.Schema
-
-var AdministrativeActionType_SNAPSHOT_UPDATE *smithy.Schema
-
-var AdministrativeActionType_RELEASE_NFS_V3_LOCKS *smithy.Schema
-
-var AdministrativeActionType_VOLUME_RESTORE *smithy.Schema
-
-var AdministrativeActionType_THROUGHPUT_OPTIMIZATION *smithy.Schema
-
-var AdministrativeActionType_IOPS_OPTIMIZATION *smithy.Schema
-
-var AdministrativeActionType_STORAGE_TYPE_OPTIMIZATION *smithy.Schema
-
-var AdministrativeActionType_MISCONFIGURED_STATE_RECOVERY *smithy.Schema
-
-var AdministrativeActionType_VOLUME_UPDATE_WITH_SNAPSHOT *smithy.Schema
-
-var AdministrativeActionType_VOLUME_INITIALIZE_WITH_SNAPSHOT *smithy.Schema
-
-var AdministrativeActionType_DOWNLOAD_DATA_FROM_BACKUP *smithy.Schema
-
-var _AdminPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AdminPassword",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Aggregate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Aggregate",
-}, smithy.ShapeTypeString, 0)
-
-var AggregateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AggregateConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AggregateConfiguration_Aggregates *smithy.Schema
-
-var AggregateConfiguration_TotalConstituents *smithy.Schema
-
-var _AggregateListMultiplier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AggregateListMultiplier",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Aggregates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Aggregates",
-}, smithy.ShapeTypeList, 1)
-var _Aggregates_member *smithy.Schema
-
-var Alias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Alias",
-}, smithy.ShapeTypeStructure, 2)
-var Alias_Name *smithy.Schema
-
-var Alias_Lifecycle *smithy.Schema
-
-var _Aliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Aliases",
-}, smithy.ShapeTypeList, 1)
-var _Aliases_member *smithy.Schema
-
-var AliasLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AliasLifecycle",
-}, smithy.ShapeTypeEnum, 5)
-var AliasLifecycle_AVAILABLE *smithy.Schema
-
-var AliasLifecycle_CREATING *smithy.Schema
-
-var AliasLifecycle_DELETING *smithy.Schema
-
-var AliasLifecycle_CREATE_FAILED *smithy.Schema
-
-var AliasLifecycle_DELETE_FAILED *smithy.Schema
-
-var _AlternateDNSName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AlternateDNSName",
-}, smithy.ShapeTypeString, 0)
-
-var _AlternateDNSNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AlternateDNSNames",
-}, smithy.ShapeTypeList, 1)
-var _AlternateDNSNames_member *smithy.Schema
-
-var _ArchivePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ArchivePath",
-}, smithy.ShapeTypeString, 0)
-
-var AutocommitPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutocommitPeriod",
-}, smithy.ShapeTypeStructure, 2)
-var AutocommitPeriod_Type *smithy.Schema
-
-var AutocommitPeriod_Value *smithy.Schema
-
-var AutocommitPeriodType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutocommitPeriodType",
-}, smithy.ShapeTypeEnum, 6)
-var AutocommitPeriodType_MINUTES *smithy.Schema
-
-var AutocommitPeriodType_HOURS *smithy.Schema
-
-var AutocommitPeriodType_DAYS *smithy.Schema
-
-var AutocommitPeriodType_MONTHS *smithy.Schema
-
-var AutocommitPeriodType_YEARS *smithy.Schema
-
-var AutocommitPeriodType_NONE *smithy.Schema
-
-var _AutocommitPeriodValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutocommitPeriodValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var AutoExportPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutoExportPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var AutoExportPolicy_Events *smithy.Schema
-
-var AutoImportPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutoImportPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var AutoImportPolicy_Events *smithy.Schema
-
-var AutoImportPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutoImportPolicyType",
-}, smithy.ShapeTypeEnum, 4)
-var AutoImportPolicyType_NONE *smithy.Schema
-
-var AutoImportPolicyType_NEW *smithy.Schema
-
-var AutoImportPolicyType_NEW_CHANGED *smithy.Schema
-
-var AutoImportPolicyType_NEW_CHANGED_DELETED *smithy.Schema
-
-var _AutomaticBackupRetentionDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AutomaticBackupRetentionDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var _AWSAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AWSAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var Backup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Backup",
-}, smithy.ShapeTypeStructure, 17)
-var Backup_BackupId *smithy.Schema
-
-var Backup_Lifecycle *smithy.Schema
-
-var Backup_FailureDetails *smithy.Schema
-
-var Backup_Type *smithy.Schema
-
-var Backup_ProgressPercent *smithy.Schema
-
-var Backup_CreationTime *smithy.Schema
-
-var Backup_KmsKeyId *smithy.Schema
-
-var Backup_ResourceARN *smithy.Schema
-
-var Backup_Tags *smithy.Schema
-
-var Backup_FileSystem *smithy.Schema
-
-var Backup_DirectoryInformation *smithy.Schema
-
-var Backup_OwnerId *smithy.Schema
-
-var Backup_SourceBackupId *smithy.Schema
-
-var Backup_SourceBackupRegion *smithy.Schema
-
-var Backup_ResourceType *smithy.Schema
-
-var Backup_Volume *smithy.Schema
-
-var Backup_SizeInBytes *smithy.Schema
-
-var BackupBeingCopied = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupBeingCopied",
-}, smithy.ShapeTypeStructure, 2)
-var BackupBeingCopied_Message *smithy.Schema
-
-var BackupBeingCopied_BackupId *smithy.Schema
-
-var BackupFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var BackupFailureDetails_Message *smithy.Schema
-
-var _BackupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupId",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupIds",
-}, smithy.ShapeTypeList, 1)
-var _BackupIds_member *smithy.Schema
-
-var BackupInProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupInProgress",
-}, smithy.ShapeTypeStructure, 1)
-var BackupInProgress_Message *smithy.Schema
-
-var BackupLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupLifecycle",
-}, smithy.ShapeTypeEnum, 7)
-var BackupLifecycle_AVAILABLE *smithy.Schema
-
-var BackupLifecycle_CREATING *smithy.Schema
-
-var BackupLifecycle_TRANSFERRING *smithy.Schema
-
-var BackupLifecycle_DELETED *smithy.Schema
-
-var BackupLifecycle_FAILED *smithy.Schema
-
-var BackupLifecycle_PENDING *smithy.Schema
-
-var BackupLifecycle_COPYING *smithy.Schema
-
-var BackupNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var BackupNotFound_Message *smithy.Schema
-
-var BackupRestoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupRestoring",
-}, smithy.ShapeTypeStructure, 2)
-var BackupRestoring_Message *smithy.Schema
-
-var BackupRestoring_FileSystemId *smithy.Schema
-
-var _Backups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Backups",
-}, smithy.ShapeTypeList, 1)
-var _Backups_member *smithy.Schema
-
-var BackupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BackupType",
-}, smithy.ShapeTypeEnum, 3)
-var BackupType_AUTOMATIC *smithy.Schema
-
-var BackupType_USER_INITIATED *smithy.Schema
-
-var BackupType_AWS_BACKUP *smithy.Schema
-
-var BadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BadRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BadRequest_Message *smithy.Schema
-
-var _BatchImportMetaDataOnCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "BatchImportMetaDataOnCreate",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _CapacityToRelease = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CapacityToRelease",
-}, smithy.ShapeTypeLong, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var CompletionReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CompletionReport",
-}, smithy.ShapeTypeStructure, 4)
-var CompletionReport_Enabled *smithy.Schema
-
-var CompletionReport_Path *smithy.Schema
-
-var CompletionReport_Format *smithy.Schema
-
-var CompletionReport_Scope *smithy.Schema
-
-var _CoolingPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CoolingPeriod",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CopyTagsToDataRepositoryAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopyTagsToDataRepositoryAssociations",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CreateAggregateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAggregateConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAggregateConfiguration_Aggregates *smithy.Schema
-
-var CreateAggregateConfiguration_ConstituentsPerAggregate *smithy.Schema
-
-var CreateAndAttachS3AccessPointOntapConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPointOntapConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAndAttachS3AccessPointOntapConfiguration_VolumeId *smithy.Schema
-
-var CreateAndAttachS3AccessPointOntapConfiguration_FileSystemIdentity *smithy.Schema
-
-var CreateAndAttachS3AccessPointOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPointOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAndAttachS3AccessPointOpenZFSConfiguration_VolumeId *smithy.Schema
-
-var CreateAndAttachS3AccessPointOpenZFSConfiguration_FileSystemIdentity *smithy.Schema
-
-var CreateAndAttachS3AccessPointS3Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPointS3Configuration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAndAttachS3AccessPointS3Configuration_VpcConfiguration *smithy.Schema
-
-var CreateAndAttachS3AccessPointS3Configuration_Policy *smithy.Schema
-
-var _CreateFileCacheDataRepositoryAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileCacheDataRepositoryAssociations",
-}, smithy.ShapeTypeList, 1)
-var _CreateFileCacheDataRepositoryAssociations_member *smithy.Schema
-
-var CreateFileCacheLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileCacheLustreConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var CreateFileCacheLustreConfiguration_PerUnitStorageThroughput *smithy.Schema
-
-var CreateFileCacheLustreConfiguration_DeploymentType *smithy.Schema
-
-var CreateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var CreateFileCacheLustreConfiguration_MetadataConfiguration *smithy.Schema
-
-var CreateFileSystemLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemLustreConfiguration",
-}, smithy.ShapeTypeStructure, 18)
-var CreateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_ImportPath *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_ExportPath *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_ImportedFileChunkSize *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_DeploymentType *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_AutoImportPolicy *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_PerUnitStorageThroughput *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_CopyTagsToBackups *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_DriveCacheType *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_DataCompressionType *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_EfaEnabled *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_LogConfiguration *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_RootSquashConfiguration *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_MetadataConfiguration *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_ThroughputCapacity *smithy.Schema
-
-var CreateFileSystemLustreConfiguration_DataReadCacheConfiguration *smithy.Schema
-
-var CreateFileSystemLustreMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemLustreMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFileSystemLustreMetadataConfiguration_Iops *smithy.Schema
-
-var CreateFileSystemLustreMetadataConfiguration_Mode *smithy.Schema
-
-var CreateFileSystemOntapConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemOntapConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var CreateFileSystemOntapConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_DeploymentType *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_EndpointIpAddressRange *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_FsxAdminPassword *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_PreferredSubnetId *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_RouteTableIds *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_ThroughputCapacity *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_HAPairs *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair *smithy.Schema
-
-var CreateFileSystemOntapConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 14)
-var CreateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_CopyTagsToBackups *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_CopyTagsToVolumes *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_DeploymentType *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_ThroughputCapacity *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_RootVolumeConfiguration *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_PreferredSubnetId *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_EndpointIpAddressRange *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_RouteTableIds *smithy.Schema
-
-var CreateFileSystemOpenZFSConfiguration_ReadCacheConfiguration *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemWindowsConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var CreateFileSystemWindowsConfiguration_ActiveDirectoryId *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_DeploymentType *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_PreferredSubnetId *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_ThroughputCapacity *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_CopyTagsToBackups *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_Aliases *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_AuditLogConfiguration *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var CreateFileSystemWindowsConfiguration_FsrmConfiguration *smithy.Schema
-
-var CreateOntapVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateOntapVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var CreateOntapVolumeConfiguration_JunctionPath *smithy.Schema
-
-var CreateOntapVolumeConfiguration_SecurityStyle *smithy.Schema
-
-var CreateOntapVolumeConfiguration_SizeInMegabytes *smithy.Schema
-
-var CreateOntapVolumeConfiguration_StorageEfficiencyEnabled *smithy.Schema
-
-var CreateOntapVolumeConfiguration_StorageVirtualMachineId *smithy.Schema
-
-var CreateOntapVolumeConfiguration_TieringPolicy *smithy.Schema
-
-var CreateOntapVolumeConfiguration_OntapVolumeType *smithy.Schema
-
-var CreateOntapVolumeConfiguration_SnapshotPolicy *smithy.Schema
-
-var CreateOntapVolumeConfiguration_CopyTagsToBackups *smithy.Schema
-
-var CreateOntapVolumeConfiguration_SnaplockConfiguration *smithy.Schema
-
-var CreateOntapVolumeConfiguration_VolumeStyle *smithy.Schema
-
-var CreateOntapVolumeConfiguration_AggregateConfiguration *smithy.Schema
-
-var CreateOntapVolumeConfiguration_SizeInBytes *smithy.Schema
-
-var CreateOpenZFSOriginSnapshotConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateOpenZFSOriginSnapshotConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateOpenZFSOriginSnapshotConfiguration_SnapshotARN *smithy.Schema
-
-var CreateOpenZFSOriginSnapshotConfiguration_CopyStrategy *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateOpenZFSVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 10)
-var CreateOpenZFSVolumeConfiguration_ParentVolumeId *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_RecordSizeKiB *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_DataCompressionType *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_CopyTagsToSnapshots *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_OriginSnapshot *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_ReadOnly *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_NfsExports *smithy.Schema
-
-var CreateOpenZFSVolumeConfiguration_UserAndGroupQuotas *smithy.Schema
-
-var CreateSnaplockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateSnaplockConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var CreateSnaplockConfiguration_AuditLogVolume *smithy.Schema
-
-var CreateSnaplockConfiguration_AutocommitPeriod *smithy.Schema
-
-var CreateSnaplockConfiguration_PrivilegedDelete *smithy.Schema
-
-var CreateSnaplockConfiguration_RetentionPeriod *smithy.Schema
-
-var CreateSnaplockConfiguration_SnaplockType *smithy.Schema
-
-var CreateSnaplockConfiguration_VolumeAppendModeEnabled *smithy.Schema
-
-var CreateSvmActiveDirectoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateSvmActiveDirectoryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSvmActiveDirectoryConfiguration_NetBiosName *smithy.Schema
-
-var CreateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var _CreationTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreationTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _CustomerSecretsManagerARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CustomerSecretsManagerARN",
-}, smithy.ShapeTypeString, 0)
-
-var _DailyTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DailyTime",
-}, smithy.ShapeTypeString, 0)
-
-var DataCompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataCompressionType",
-}, smithy.ShapeTypeEnum, 2)
-var DataCompressionType_NONE *smithy.Schema
-
-var DataCompressionType_LZ4 *smithy.Schema
-
-var DataRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryAssociation",
-}, smithy.ShapeTypeStructure, 16)
-var DataRepositoryAssociation_AssociationId *smithy.Schema
-
-var DataRepositoryAssociation_ResourceARN *smithy.Schema
-
-var DataRepositoryAssociation_FileSystemId *smithy.Schema
-
-var DataRepositoryAssociation_Lifecycle *smithy.Schema
-
-var DataRepositoryAssociation_FailureDetails *smithy.Schema
-
-var DataRepositoryAssociation_FileSystemPath *smithy.Schema
-
-var DataRepositoryAssociation_DataRepositoryPath *smithy.Schema
-
-var DataRepositoryAssociation_BatchImportMetaDataOnCreate *smithy.Schema
-
-var DataRepositoryAssociation_ImportedFileChunkSize *smithy.Schema
-
-var DataRepositoryAssociation_S3 *smithy.Schema
-
-var DataRepositoryAssociation_Tags *smithy.Schema
-
-var DataRepositoryAssociation_CreationTime *smithy.Schema
-
-var DataRepositoryAssociation_FileCacheId *smithy.Schema
-
-var DataRepositoryAssociation_FileCachePath *smithy.Schema
-
-var DataRepositoryAssociation_DataRepositorySubdirectories *smithy.Schema
-
-var DataRepositoryAssociation_NFS *smithy.Schema
-
-var _DataRepositoryAssociationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryAssociationId",
-}, smithy.ShapeTypeString, 0)
-
-var _DataRepositoryAssociationIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryAssociationIds",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryAssociationIds_member *smithy.Schema
-
-var DataRepositoryAssociationNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryAssociationNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryAssociationNotFound_Message *smithy.Schema
-
-var _DataRepositoryAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryAssociations",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryAssociations_member *smithy.Schema
-
-var DataRepositoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var DataRepositoryConfiguration_Lifecycle *smithy.Schema
-
-var DataRepositoryConfiguration_ImportPath *smithy.Schema
-
-var DataRepositoryConfiguration_ExportPath *smithy.Schema
-
-var DataRepositoryConfiguration_ImportedFileChunkSize *smithy.Schema
-
-var DataRepositoryConfiguration_AutoImportPolicy *smithy.Schema
-
-var DataRepositoryConfiguration_FailureDetails *smithy.Schema
-
-var DataRepositoryFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryFailureDetails_Message *smithy.Schema
-
-var DataRepositoryLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryLifecycle",
-}, smithy.ShapeTypeEnum, 6)
-var DataRepositoryLifecycle_CREATING *smithy.Schema
-
-var DataRepositoryLifecycle_AVAILABLE *smithy.Schema
-
-var DataRepositoryLifecycle_MISCONFIGURED *smithy.Schema
-
-var DataRepositoryLifecycle_UPDATING *smithy.Schema
-
-var DataRepositoryLifecycle_DELETING *smithy.Schema
-
-var DataRepositoryLifecycle_FAILED *smithy.Schema
-
-var DataRepositoryTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTask",
-}, smithy.ShapeTypeStructure, 16)
-var DataRepositoryTask_TaskId *smithy.Schema
-
-var DataRepositoryTask_Lifecycle *smithy.Schema
-
-var DataRepositoryTask_Type *smithy.Schema
-
-var DataRepositoryTask_CreationTime *smithy.Schema
-
-var DataRepositoryTask_StartTime *smithy.Schema
-
-var DataRepositoryTask_EndTime *smithy.Schema
-
-var DataRepositoryTask_ResourceARN *smithy.Schema
-
-var DataRepositoryTask_Tags *smithy.Schema
-
-var DataRepositoryTask_FileSystemId *smithy.Schema
-
-var DataRepositoryTask_Paths *smithy.Schema
-
-var DataRepositoryTask_FailureDetails *smithy.Schema
-
-var DataRepositoryTask_Status *smithy.Schema
-
-var DataRepositoryTask_Report *smithy.Schema
-
-var DataRepositoryTask_CapacityToRelease *smithy.Schema
-
-var DataRepositoryTask_FileCacheId *smithy.Schema
-
-var DataRepositoryTask_ReleaseConfiguration *smithy.Schema
-
-var DataRepositoryTaskEnded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskEnded",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryTaskEnded_Message *smithy.Schema
-
-var DataRepositoryTaskExecuting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskExecuting",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryTaskExecuting_Message *smithy.Schema
-
-var DataRepositoryTaskFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryTaskFailureDetails_Message *smithy.Schema
-
-var DataRepositoryTaskFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFilter",
-}, smithy.ShapeTypeStructure, 2)
-var DataRepositoryTaskFilter_Name *smithy.Schema
-
-var DataRepositoryTaskFilter_Values *smithy.Schema
-
-var DataRepositoryTaskFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFilterName",
-}, smithy.ShapeTypeEnum, 4)
-var DataRepositoryTaskFilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var DataRepositoryTaskFilterName_TASK_LIFECYCLE *smithy.Schema
-
-var DataRepositoryTaskFilterName_DATA_REPO_ASSOCIATION_ID *smithy.Schema
-
-var DataRepositoryTaskFilterName_FILE_CACHE_ID *smithy.Schema
-
-var _DataRepositoryTaskFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFilters",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryTaskFilters_member *smithy.Schema
-
-var _DataRepositoryTaskFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DataRepositoryTaskFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryTaskFilterValues_member *smithy.Schema
-
-var DataRepositoryTaskLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskLifecycle",
-}, smithy.ShapeTypeEnum, 6)
-var DataRepositoryTaskLifecycle_PENDING *smithy.Schema
-
-var DataRepositoryTaskLifecycle_EXECUTING *smithy.Schema
-
-var DataRepositoryTaskLifecycle_FAILED *smithy.Schema
-
-var DataRepositoryTaskLifecycle_SUCCEEDED *smithy.Schema
-
-var DataRepositoryTaskLifecycle_CANCELED *smithy.Schema
-
-var DataRepositoryTaskLifecycle_CANCELING *smithy.Schema
-
-var DataRepositoryTaskNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var DataRepositoryTaskNotFound_Message *smithy.Schema
-
-var _DataRepositoryTaskPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskPath",
-}, smithy.ShapeTypeString, 0)
-
-var _DataRepositoryTaskPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskPaths",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryTaskPaths_member *smithy.Schema
-
-var _DataRepositoryTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTasks",
-}, smithy.ShapeTypeList, 1)
-var _DataRepositoryTasks_member *smithy.Schema
-
-var DataRepositoryTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskStatus",
-}, smithy.ShapeTypeStructure, 5)
-var DataRepositoryTaskStatus_TotalCount *smithy.Schema
-
-var DataRepositoryTaskStatus_SucceededCount *smithy.Schema
-
-var DataRepositoryTaskStatus_FailedCount *smithy.Schema
-
-var DataRepositoryTaskStatus_LastUpdatedTime *smithy.Schema
-
-var DataRepositoryTaskStatus_ReleasedCapacity *smithy.Schema
-
-var DataRepositoryTaskType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DataRepositoryTaskType",
-}, smithy.ShapeTypeEnum, 4)
-var DataRepositoryTaskType_EXPORT *smithy.Schema
-
-var DataRepositoryTaskType_IMPORT *smithy.Schema
-
-var DataRepositoryTaskType_EVICTION *smithy.Schema
-
-var DataRepositoryTaskType_AUTO_TRIGGERED_EVICTION *smithy.Schema
-
-var _DeleteDataInFileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteDataInFileSystem",
-}, smithy.ShapeTypeBoolean, 0)
-
-var DeleteFileSystemLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemLustreConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileSystemLustreConfiguration_SkipFinalBackup *smithy.Schema
-
-var DeleteFileSystemLustreConfiguration_FinalBackupTags *smithy.Schema
-
-var DeleteFileSystemLustreResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemLustreResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileSystemLustreResponse_FinalBackupId *smithy.Schema
-
-var DeleteFileSystemLustreResponse_FinalBackupTags *smithy.Schema
-
-var DeleteFileSystemOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteFileSystemOpenZFSConfiguration_SkipFinalBackup *smithy.Schema
-
-var DeleteFileSystemOpenZFSConfiguration_FinalBackupTags *smithy.Schema
-
-var DeleteFileSystemOpenZFSConfiguration_Options *smithy.Schema
-
-var DeleteFileSystemOpenZFSOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemOpenZFSOption",
-}, smithy.ShapeTypeEnum, 1)
-var DeleteFileSystemOpenZFSOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS *smithy.Schema
-
-var _DeleteFileSystemOpenZFSOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemOpenZFSOptions",
-}, smithy.ShapeTypeList, 1)
-var _DeleteFileSystemOpenZFSOptions_member *smithy.Schema
-
-var DeleteFileSystemOpenZFSResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemOpenZFSResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileSystemOpenZFSResponse_FinalBackupId *smithy.Schema
-
-var DeleteFileSystemOpenZFSResponse_FinalBackupTags *smithy.Schema
-
-var DeleteFileSystemWindowsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemWindowsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileSystemWindowsConfiguration_SkipFinalBackup *smithy.Schema
-
-var DeleteFileSystemWindowsConfiguration_FinalBackupTags *smithy.Schema
-
-var DeleteFileSystemWindowsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemWindowsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileSystemWindowsResponse_FinalBackupId *smithy.Schema
-
-var DeleteFileSystemWindowsResponse_FinalBackupTags *smithy.Schema
-
-var DeleteOpenZFSVolumeOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteOpenZFSVolumeOption",
-}, smithy.ShapeTypeEnum, 1)
-var DeleteOpenZFSVolumeOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS *smithy.Schema
-
-var _DeleteOpenZFSVolumeOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteOpenZFSVolumeOptions",
-}, smithy.ShapeTypeList, 1)
-var _DeleteOpenZFSVolumeOptions_member *smithy.Schema
-
-var DeleteVolumeOntapConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolumeOntapConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVolumeOntapConfiguration_SkipFinalBackup *smithy.Schema
-
-var DeleteVolumeOntapConfiguration_FinalBackupTags *smithy.Schema
-
-var DeleteVolumeOntapConfiguration_BypassSnaplockEnterpriseRetention *smithy.Schema
-
-var DeleteVolumeOntapResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolumeOntapResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVolumeOntapResponse_FinalBackupId *smithy.Schema
-
-var DeleteVolumeOntapResponse_FinalBackupTags *smithy.Schema
-
-var DeleteVolumeOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolumeOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVolumeOpenZFSConfiguration_Options *smithy.Schema
-
-var _DirectoryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DirectoryId",
-}, smithy.ShapeTypeString, 0)
-
-var _DirectoryPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DirectoryPassword",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _DirectoryUserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DirectoryUserName",
-}, smithy.ShapeTypeString, 0)
-
-var DiskIopsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DiskIopsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DiskIopsConfiguration_Mode *smithy.Schema
-
-var DiskIopsConfiguration_Iops *smithy.Schema
-
-var DiskIopsConfigurationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DiskIopsConfigurationMode",
-}, smithy.ShapeTypeEnum, 2)
-var DiskIopsConfigurationMode_AUTOMATIC *smithy.Schema
-
-var DiskIopsConfigurationMode_USER_PROVISIONED *smithy.Schema
-
-var _DnsIps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DnsIps",
-}, smithy.ShapeTypeList, 1)
-var _DnsIps_member *smithy.Schema
-
-var _DNSName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DNSName",
-}, smithy.ShapeTypeString, 0)
-
-var DriveCacheType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DriveCacheType",
-}, smithy.ShapeTypeEnum, 2)
-var DriveCacheType_NONE *smithy.Schema
-
-var DriveCacheType_READ *smithy.Schema
-
-var DurationSinceLastAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DurationSinceLastAccess",
-}, smithy.ShapeTypeStructure, 2)
-var DurationSinceLastAccess_Unit *smithy.Schema
-
-var DurationSinceLastAccess_Value *smithy.Schema
-
-var _EndTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "EndTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "EventType",
-}, smithy.ShapeTypeEnum, 3)
-var EventType_NEW *smithy.Schema
-
-var EventType_CHANGED *smithy.Schema
-
-var EventType_DELETED *smithy.Schema
-
-var _EventTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "EventTypes",
-}, smithy.ShapeTypeList, 1)
-var _EventTypes_member *smithy.Schema
-
-var _FailedCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FailedCount",
-}, smithy.ShapeTypeLong, 0)
-
-var FileCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCache",
-}, smithy.ShapeTypeStructure, 16)
-var FileCache_OwnerId *smithy.Schema
-
-var FileCache_CreationTime *smithy.Schema
-
-var FileCache_FileCacheId *smithy.Schema
-
-var FileCache_FileCacheType *smithy.Schema
-
-var FileCache_FileCacheTypeVersion *smithy.Schema
-
-var FileCache_Lifecycle *smithy.Schema
-
-var FileCache_FailureDetails *smithy.Schema
-
-var FileCache_StorageCapacity *smithy.Schema
-
-var FileCache_VpcId *smithy.Schema
-
-var FileCache_SubnetIds *smithy.Schema
-
-var FileCache_NetworkInterfaceIds *smithy.Schema
-
-var FileCache_DNSName *smithy.Schema
-
-var FileCache_KmsKeyId *smithy.Schema
-
-var FileCache_ResourceARN *smithy.Schema
-
-var FileCache_LustreConfiguration *smithy.Schema
-
-var FileCache_DataRepositoryAssociationIds *smithy.Schema
-
-var FileCacheCreating = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheCreating",
-}, smithy.ShapeTypeStructure, 18)
-var FileCacheCreating_OwnerId *smithy.Schema
-
-var FileCacheCreating_CreationTime *smithy.Schema
-
-var FileCacheCreating_FileCacheId *smithy.Schema
-
-var FileCacheCreating_FileCacheType *smithy.Schema
-
-var FileCacheCreating_FileCacheTypeVersion *smithy.Schema
-
-var FileCacheCreating_Lifecycle *smithy.Schema
-
-var FileCacheCreating_FailureDetails *smithy.Schema
-
-var FileCacheCreating_StorageCapacity *smithy.Schema
-
-var FileCacheCreating_VpcId *smithy.Schema
-
-var FileCacheCreating_SubnetIds *smithy.Schema
-
-var FileCacheCreating_NetworkInterfaceIds *smithy.Schema
-
-var FileCacheCreating_DNSName *smithy.Schema
-
-var FileCacheCreating_KmsKeyId *smithy.Schema
-
-var FileCacheCreating_ResourceARN *smithy.Schema
-
-var FileCacheCreating_Tags *smithy.Schema
-
-var FileCacheCreating_CopyTagsToDataRepositoryAssociations *smithy.Schema
-
-var FileCacheCreating_LustreConfiguration *smithy.Schema
-
-var FileCacheCreating_DataRepositoryAssociationIds *smithy.Schema
-
-var FileCacheDataRepositoryAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheDataRepositoryAssociation",
-}, smithy.ShapeTypeStructure, 4)
-var FileCacheDataRepositoryAssociation_FileCachePath *smithy.Schema
-
-var FileCacheDataRepositoryAssociation_DataRepositoryPath *smithy.Schema
-
-var FileCacheDataRepositoryAssociation_DataRepositorySubdirectories *smithy.Schema
-
-var FileCacheDataRepositoryAssociation_NFS *smithy.Schema
-
-var FileCacheFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var FileCacheFailureDetails_Message *smithy.Schema
-
-var _FileCacheId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheId",
-}, smithy.ShapeTypeString, 0)
-
-var _FileCacheIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheIds",
-}, smithy.ShapeTypeList, 1)
-var _FileCacheIds_member *smithy.Schema
-
-var FileCacheLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheLifecycle",
-}, smithy.ShapeTypeEnum, 5)
-var FileCacheLifecycle_AVAILABLE *smithy.Schema
-
-var FileCacheLifecycle_CREATING *smithy.Schema
-
-var FileCacheLifecycle_DELETING *smithy.Schema
-
-var FileCacheLifecycle_UPDATING *smithy.Schema
-
-var FileCacheLifecycle_FAILED *smithy.Schema
-
-var FileCacheLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheLustreConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var FileCacheLustreConfiguration_PerUnitStorageThroughput *smithy.Schema
-
-var FileCacheLustreConfiguration_DeploymentType *smithy.Schema
-
-var FileCacheLustreConfiguration_MountName *smithy.Schema
-
-var FileCacheLustreConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var FileCacheLustreConfiguration_MetadataConfiguration *smithy.Schema
-
-var FileCacheLustreConfiguration_LogConfiguration *smithy.Schema
-
-var FileCacheLustreDeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheLustreDeploymentType",
-}, smithy.ShapeTypeEnum, 1)
-var FileCacheLustreDeploymentType_CACHE_1 *smithy.Schema
-
-var FileCacheLustreMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheLustreMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var FileCacheLustreMetadataConfiguration_StorageCapacity *smithy.Schema
-
-var FileCacheNFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheNFSConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FileCacheNFSConfiguration_Version *smithy.Schema
-
-var FileCacheNFSConfiguration_DnsIps *smithy.Schema
-
-var FileCacheNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var FileCacheNotFound_Message *smithy.Schema
-
-var _FileCaches = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCaches",
-}, smithy.ShapeTypeList, 1)
-var _FileCaches_member *smithy.Schema
-
-var FileCacheType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileCacheType",
-}, smithy.ShapeTypeEnum, 1)
-var FileCacheType_LUSTRE *smithy.Schema
-
-var FileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystem",
-}, smithy.ShapeTypeStructure, 22)
-var FileSystem_OwnerId *smithy.Schema
-
-var FileSystem_CreationTime *smithy.Schema
-
-var FileSystem_FileSystemId *smithy.Schema
-
-var FileSystem_FileSystemType *smithy.Schema
-
-var FileSystem_Lifecycle *smithy.Schema
-
-var FileSystem_FailureDetails *smithy.Schema
-
-var FileSystem_StorageCapacity *smithy.Schema
-
-var FileSystem_StorageType *smithy.Schema
-
-var FileSystem_VpcId *smithy.Schema
-
-var FileSystem_SubnetIds *smithy.Schema
-
-var FileSystem_NetworkInterfaceIds *smithy.Schema
-
-var FileSystem_DNSName *smithy.Schema
-
-var FileSystem_KmsKeyId *smithy.Schema
-
-var FileSystem_ResourceARN *smithy.Schema
-
-var FileSystem_Tags *smithy.Schema
-
-var FileSystem_WindowsConfiguration *smithy.Schema
-
-var FileSystem_LustreConfiguration *smithy.Schema
-
-var FileSystem_AdministrativeActions *smithy.Schema
-
-var FileSystem_OntapConfiguration *smithy.Schema
-
-var FileSystem_FileSystemTypeVersion *smithy.Schema
-
-var FileSystem_OpenZFSConfiguration *smithy.Schema
-
-var FileSystem_NetworkType *smithy.Schema
-
-var _FileSystemAdministratorsGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemAdministratorsGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var FileSystemEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemEndpoint",
-}, smithy.ShapeTypeStructure, 3)
-var FileSystemEndpoint_DNSName *smithy.Schema
-
-var FileSystemEndpoint_IpAddresses *smithy.Schema
-
-var FileSystemEndpoint_Ipv6Addresses *smithy.Schema
-
-var FileSystemEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemEndpoints",
-}, smithy.ShapeTypeStructure, 2)
-var FileSystemEndpoints_Intercluster *smithy.Schema
-
-var FileSystemEndpoints_Management *smithy.Schema
-
-var FileSystemFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemFailureDetails",
-}, smithy.ShapeTypeStructure, 1)
-var FileSystemFailureDetails_Message *smithy.Schema
-
-var _FileSystemGID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemGID",
-}, smithy.ShapeTypeLong, 0)
-
-var _FileSystemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemId",
-}, smithy.ShapeTypeString, 0)
-
-var _FileSystemIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemIds",
-}, smithy.ShapeTypeList, 1)
-var _FileSystemIds_member *smithy.Schema
-
-var FileSystemLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemLifecycle",
-}, smithy.ShapeTypeEnum, 7)
-var FileSystemLifecycle_AVAILABLE *smithy.Schema
-
-var FileSystemLifecycle_CREATING *smithy.Schema
-
-var FileSystemLifecycle_FAILED *smithy.Schema
-
-var FileSystemLifecycle_DELETING *smithy.Schema
-
-var FileSystemLifecycle_MISCONFIGURED *smithy.Schema
-
-var FileSystemLifecycle_UPDATING *smithy.Schema
-
-var FileSystemLifecycle_MISCONFIGURED_UNAVAILABLE *smithy.Schema
-
-var FileSystemLustreMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemLustreMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FileSystemLustreMetadataConfiguration_Iops *smithy.Schema
-
-var FileSystemLustreMetadataConfiguration_Mode *smithy.Schema
-
-var FileSystemMaintenanceOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemMaintenanceOperation",
-}, smithy.ShapeTypeEnum, 2)
-var FileSystemMaintenanceOperation_PATCHING *smithy.Schema
-
-var FileSystemMaintenanceOperation_BACKING_UP *smithy.Schema
-
-var _FileSystemMaintenanceOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemMaintenanceOperations",
-}, smithy.ShapeTypeList, 1)
-var _FileSystemMaintenanceOperations_member *smithy.Schema
-
-var FileSystemNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var FileSystemNotFound_Message *smithy.Schema
-
-var _FileSystems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystems",
-}, smithy.ShapeTypeList, 1)
-var _FileSystems_member *smithy.Schema
-
-var _FileSystemSecondaryGIDs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemSecondaryGIDs",
-}, smithy.ShapeTypeList, 1)
-var _FileSystemSecondaryGIDs_member *smithy.Schema
-
-var FileSystemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemType",
-}, smithy.ShapeTypeEnum, 4)
-var FileSystemType_WINDOWS *smithy.Schema
-
-var FileSystemType_LUSTRE *smithy.Schema
-
-var FileSystemType_ONTAP *smithy.Schema
-
-var FileSystemType_OPENZFS *smithy.Schema
-
-var _FileSystemTypeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemTypeVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _FileSystemUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FileSystemUID",
-}, smithy.ShapeTypeLong, 0)
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FilterName",
-}, smithy.ShapeTypeEnum, 7)
-var FilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var FilterName_BACKUP_TYPE *smithy.Schema
-
-var FilterName_FILE_SYSTEM_TYPE *smithy.Schema
-
-var FilterName_VOLUME_ID *smithy.Schema
-
-var FilterName_DATA_REPOSITORY_TYPE *smithy.Schema
-
-var FilterName_FILE_CACHE_ID *smithy.Schema
-
-var FilterName_FILE_CACHE_TYPE *smithy.Schema
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var _Flag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Flag",
-}, smithy.ShapeTypeBoolean, 0)
-
-var FlexCacheEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "FlexCacheEndpointType",
-}, smithy.ShapeTypeEnum, 3)
-var FlexCacheEndpointType_NONE *smithy.Schema
-
-var FlexCacheEndpointType_ORIGIN *smithy.Schema
-
-var FlexCacheEndpointType_CACHE *smithy.Schema
-
-var _GeneralARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "GeneralARN",
-}, smithy.ShapeTypeString, 0)
-
-var _HAPairs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "HAPairs",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IncludeShared = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IncludeShared",
-}, smithy.ShapeTypeBoolean, 0)
-
-var IncompatibleParameterError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IncompatibleParameterError",
-}, smithy.ShapeTypeStructure, 2)
-var IncompatibleParameterError_Parameter *smithy.Schema
-
-var IncompatibleParameterError_Message *smithy.Schema
-
-var IncompatibleRegionForMultiAZ = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IncompatibleRegionForMultiAZ",
-}, smithy.ShapeTypeStructure, 1)
-var IncompatibleRegionForMultiAZ_Message *smithy.Schema
-
-var InputOntapVolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InputOntapVolumeType",
-}, smithy.ShapeTypeEnum, 2)
-var InputOntapVolumeType_RW *smithy.Schema
-
-var InputOntapVolumeType_DP *smithy.Schema
-
-var _IntegerNoMax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IntegerNoMax",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerNoMaxFromNegativeOne = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IntegerNoMaxFromNegativeOne",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerRecordSizeKiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IntegerRecordSizeKiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerError_Message *smithy.Schema
-
-var InvalidAccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidAccessPoint",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.XMLName{Name: "Error"},
-
-	&smithytraits.HTTPError{Code: 400})
-var InvalidAccessPoint_ErrorCode *smithy.Schema
-
-var InvalidAccessPoint_Message *smithy.Schema
-
-var InvalidDataRepositoryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidDataRepositoryType",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDataRepositoryType_Message *smithy.Schema
-
-var InvalidDestinationKmsKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidDestinationKmsKey",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDestinationKmsKey_Message *smithy.Schema
-
-var InvalidExportPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidExportPath",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidExportPath_Message *smithy.Schema
-
-var InvalidImportPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidImportPath",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidImportPath_Message *smithy.Schema
-
-var InvalidNetworkSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidNetworkSettings",
-}, smithy.ShapeTypeStructure, 4)
-var InvalidNetworkSettings_Message *smithy.Schema
-
-var InvalidNetworkSettings_InvalidSubnetId *smithy.Schema
-
-var InvalidNetworkSettings_InvalidSecurityGroupId *smithy.Schema
-
-var InvalidNetworkSettings_InvalidRouteTableId *smithy.Schema
-
-var InvalidPerUnitStorageThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidPerUnitStorageThroughput",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidPerUnitStorageThroughput_Message *smithy.Schema
-
-var InvalidRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidRegion",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRegion_Message *smithy.Schema
-
-var InvalidRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidRequest",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.XMLName{Name: "Error"},
-
-	&smithytraits.HTTPError{Code: 400})
-var InvalidRequest_ErrorCode *smithy.Schema
-
-var InvalidRequest_Message *smithy.Schema
-
-var InvalidSourceKmsKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "InvalidSourceKmsKey",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidSourceKmsKey_Message *smithy.Schema
-
-var _Iops = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Iops",
-}, smithy.ShapeTypeLong, 0)
-
-var _IpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _IpAddressRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "IpAddressRange",
-}, smithy.ShapeTypeString, 0)
-
-var _Ipv6AddressRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Ipv6AddressRange",
-}, smithy.ShapeTypeString, 0)
-
-var _JunctionPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "JunctionPath",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _LastUpdatedTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LastUpdatedTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var LifecycleTransitionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LifecycleTransitionReason",
-}, smithy.ShapeTypeStructure, 1)
-var LifecycleTransitionReason_Message *smithy.Schema
-
-var _LimitedMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LimitedMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var LustreAccessAuditLogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreAccessAuditLogLevel",
-}, smithy.ShapeTypeEnum, 4)
-var LustreAccessAuditLogLevel_DISABLED *smithy.Schema
-
-var LustreAccessAuditLogLevel_WARN_ONLY *smithy.Schema
-
-var LustreAccessAuditLogLevel_ERROR_ONLY *smithy.Schema
-
-var LustreAccessAuditLogLevel_WARN_ERROR *smithy.Schema
-
-var LustreDeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreDeploymentType",
-}, smithy.ShapeTypeEnum, 4)
-var LustreDeploymentType_SCRATCH_1 *smithy.Schema
-
-var LustreDeploymentType_SCRATCH_2 *smithy.Schema
-
-var LustreDeploymentType_PERSISTENT_1 *smithy.Schema
-
-var LustreDeploymentType_PERSISTENT_2 *smithy.Schema
-
-var LustreFileSystemConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreFileSystemConfiguration",
-}, smithy.ShapeTypeStructure, 16)
-var LustreFileSystemConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var LustreFileSystemConfiguration_DataRepositoryConfiguration *smithy.Schema
-
-var LustreFileSystemConfiguration_DeploymentType *smithy.Schema
-
-var LustreFileSystemConfiguration_PerUnitStorageThroughput *smithy.Schema
-
-var LustreFileSystemConfiguration_MountName *smithy.Schema
-
-var LustreFileSystemConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var LustreFileSystemConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var LustreFileSystemConfiguration_CopyTagsToBackups *smithy.Schema
-
-var LustreFileSystemConfiguration_DriveCacheType *smithy.Schema
-
-var LustreFileSystemConfiguration_DataCompressionType *smithy.Schema
-
-var LustreFileSystemConfiguration_LogConfiguration *smithy.Schema
-
-var LustreFileSystemConfiguration_RootSquashConfiguration *smithy.Schema
-
-var LustreFileSystemConfiguration_MetadataConfiguration *smithy.Schema
-
-var LustreFileSystemConfiguration_EfaEnabled *smithy.Schema
-
-var LustreFileSystemConfiguration_ThroughputCapacity *smithy.Schema
-
-var LustreFileSystemConfiguration_DataReadCacheConfiguration *smithy.Schema
-
-var _LustreFileSystemMountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreFileSystemMountName",
-}, smithy.ShapeTypeString, 0)
-
-var LustreLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreLogConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LustreLogConfiguration_Level *smithy.Schema
-
-var LustreLogConfiguration_Destination *smithy.Schema
-
-var LustreLogCreateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreLogCreateConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LustreLogCreateConfiguration_Level *smithy.Schema
-
-var LustreLogCreateConfiguration_Destination *smithy.Schema
-
-var _LustreNoSquashNid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreNoSquashNid",
-}, smithy.ShapeTypeString, 0)
-
-var _LustreNoSquashNids = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreNoSquashNids",
-}, smithy.ShapeTypeList, 1)
-var _LustreNoSquashNids_member *smithy.Schema
-
-var LustreReadCacheConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreReadCacheConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LustreReadCacheConfiguration_SizingMode *smithy.Schema
-
-var LustreReadCacheConfiguration_SizeGiB *smithy.Schema
-
-var LustreReadCacheSizingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreReadCacheSizingMode",
-}, smithy.ShapeTypeEnum, 3)
-var LustreReadCacheSizingMode_NO_CACHE *smithy.Schema
-
-var LustreReadCacheSizingMode_USER_PROVISIONED *smithy.Schema
-
-var LustreReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY *smithy.Schema
-
-var _LustreRootSquash = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreRootSquash",
-}, smithy.ShapeTypeString, 0)
-
-var LustreRootSquashConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "LustreRootSquashConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LustreRootSquashConfiguration_RootSquash *smithy.Schema
-
-var LustreRootSquashConfiguration_NoSquashNids *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Megabytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Megabytes",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MegabytesPerSecond = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MegabytesPerSecond",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetadataConfigurationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MetadataConfigurationMode",
-}, smithy.ShapeTypeEnum, 2)
-var MetadataConfigurationMode_AUTOMATIC *smithy.Schema
-
-var MetadataConfigurationMode_USER_PROVISIONED *smithy.Schema
-
-var _MetadataIops = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MetadataIops",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MetadataStorageCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MetadataStorageCapacity",
-}, smithy.ShapeTypeInteger, 0)
-
-var MissingFileCacheConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MissingFileCacheConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MissingFileCacheConfiguration_Message *smithy.Schema
-
-var MissingFileSystemConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MissingFileSystemConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MissingFileSystemConfiguration_Message *smithy.Schema
-
-var MissingVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "MissingVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MissingVolumeConfiguration_Message *smithy.Schema
-
-var _Namespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Namespace",
-}, smithy.ShapeTypeString, 0)
-
-var _NetBiosAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NetBiosAlias",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkInterfaceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NetworkInterfaceId",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkInterfaceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NetworkInterfaceIds",
-}, smithy.ShapeTypeList, 1)
-var _NetworkInterfaceIds_member *smithy.Schema
-
-var NetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NetworkType",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkType_IPV4 *smithy.Schema
-
-var NetworkType_DUAL *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NFSDataRepositoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NFSDataRepositoryConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var NFSDataRepositoryConfiguration_Version *smithy.Schema
-
-var NFSDataRepositoryConfiguration_DnsIps *smithy.Schema
-
-var NFSDataRepositoryConfiguration_AutoExportPolicy *smithy.Schema
-
-var NfsVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NfsVersion",
-}, smithy.ShapeTypeEnum, 1)
-var NfsVersion_NFS3 *smithy.Schema
-
-var NotServiceResourceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "NotServiceResourceError",
-}, smithy.ShapeTypeStructure, 2)
-var NotServiceResourceError_ResourceARN *smithy.Schema
-
-var NotServiceResourceError_Message *smithy.Schema
-
-var OntapDeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapDeploymentType",
-}, smithy.ShapeTypeEnum, 4)
-var OntapDeploymentType_MULTI_AZ_1 *smithy.Schema
-
-var OntapDeploymentType_SINGLE_AZ_1 *smithy.Schema
-
-var OntapDeploymentType_SINGLE_AZ_2 *smithy.Schema
-
-var OntapDeploymentType_MULTI_AZ_2 *smithy.Schema
-
-var _OntapEndpointIpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapEndpointIpAddresses",
-}, smithy.ShapeTypeList, 1)
-var _OntapEndpointIpAddresses_member *smithy.Schema
-
-var OntapFileSystemConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapFileSystemConfiguration",
-}, smithy.ShapeTypeStructure, 14)
-var OntapFileSystemConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var OntapFileSystemConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var OntapFileSystemConfiguration_DeploymentType *smithy.Schema
-
-var OntapFileSystemConfiguration_EndpointIpAddressRange *smithy.Schema
-
-var OntapFileSystemConfiguration_Endpoints *smithy.Schema
-
-var OntapFileSystemConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var OntapFileSystemConfiguration_PreferredSubnetId *smithy.Schema
-
-var OntapFileSystemConfiguration_RouteTableIds *smithy.Schema
-
-var OntapFileSystemConfiguration_ThroughputCapacity *smithy.Schema
-
-var OntapFileSystemConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var OntapFileSystemConfiguration_FsxAdminPassword *smithy.Schema
-
-var OntapFileSystemConfiguration_HAPairs *smithy.Schema
-
-var OntapFileSystemConfiguration_ThroughputCapacityPerHAPair *smithy.Schema
-
-var OntapFileSystemConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var OntapFileSystemIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapFileSystemIdentity",
-}, smithy.ShapeTypeStructure, 3)
-var OntapFileSystemIdentity_Type *smithy.Schema
-
-var OntapFileSystemIdentity_UnixUser *smithy.Schema
-
-var OntapFileSystemIdentity_WindowsUser *smithy.Schema
-
-var _OntapFileSystemUserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapFileSystemUserName",
-}, smithy.ShapeTypeString, 0)
-
-var OntapFileSystemUserType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapFileSystemUserType",
-}, smithy.ShapeTypeEnum, 2)
-var OntapFileSystemUserType_UNIX *smithy.Schema
-
-var OntapFileSystemUserType_WINDOWS *smithy.Schema
-
-var OntapUnixFileSystemUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapUnixFileSystemUser",
-}, smithy.ShapeTypeStructure, 1)
-var OntapUnixFileSystemUser_Name *smithy.Schema
-
-var OntapVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 16)
-var OntapVolumeConfiguration_FlexCacheEndpointType *smithy.Schema
-
-var OntapVolumeConfiguration_JunctionPath *smithy.Schema
-
-var OntapVolumeConfiguration_SecurityStyle *smithy.Schema
-
-var OntapVolumeConfiguration_SizeInMegabytes *smithy.Schema
-
-var OntapVolumeConfiguration_StorageEfficiencyEnabled *smithy.Schema
-
-var OntapVolumeConfiguration_StorageVirtualMachineId *smithy.Schema
-
-var OntapVolumeConfiguration_StorageVirtualMachineRoot *smithy.Schema
-
-var OntapVolumeConfiguration_TieringPolicy *smithy.Schema
-
-var OntapVolumeConfiguration_UUID *smithy.Schema
-
-var OntapVolumeConfiguration_OntapVolumeType *smithy.Schema
-
-var OntapVolumeConfiguration_SnapshotPolicy *smithy.Schema
-
-var OntapVolumeConfiguration_CopyTagsToBackups *smithy.Schema
-
-var OntapVolumeConfiguration_SnaplockConfiguration *smithy.Schema
-
-var OntapVolumeConfiguration_VolumeStyle *smithy.Schema
-
-var OntapVolumeConfiguration_AggregateConfiguration *smithy.Schema
-
-var OntapVolumeConfiguration_SizeInBytes *smithy.Schema
-
-var OntapVolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapVolumeType",
-}, smithy.ShapeTypeEnum, 3)
-var OntapVolumeType_RW *smithy.Schema
-
-var OntapVolumeType_DP *smithy.Schema
-
-var OntapVolumeType_LS *smithy.Schema
-
-var OntapWindowsFileSystemUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OntapWindowsFileSystemUser",
-}, smithy.ShapeTypeStructure, 1)
-var OntapWindowsFileSystemUser_Name *smithy.Schema
-
-var OpenZFSClientConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSClientConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OpenZFSClientConfiguration_Clients *smithy.Schema
-
-var OpenZFSClientConfiguration_Options *smithy.Schema
-
-var _OpenZFSClientConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSClientConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _OpenZFSClientConfigurations_member *smithy.Schema
-
-var _OpenZFSClients = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSClients",
-}, smithy.ShapeTypeString, 0)
-
-var OpenZFSCopyStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSCopyStrategy",
-}, smithy.ShapeTypeEnum, 3)
-var OpenZFSCopyStrategy_CLONE *smithy.Schema
-
-var OpenZFSCopyStrategy_FULL_COPY *smithy.Schema
-
-var OpenZFSCopyStrategy_INCREMENTAL_COPY *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSCreateRootVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var OpenZFSCreateRootVolumeConfiguration_RecordSizeKiB *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration_DataCompressionType *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration_NfsExports *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration_UserAndGroupQuotas *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration_CopyTagsToSnapshots *smithy.Schema
-
-var OpenZFSCreateRootVolumeConfiguration_ReadOnly *smithy.Schema
-
-var OpenZFSDataCompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSDataCompressionType",
-}, smithy.ShapeTypeEnum, 3)
-var OpenZFSDataCompressionType_NONE *smithy.Schema
-
-var OpenZFSDataCompressionType_ZSTD *smithy.Schema
-
-var OpenZFSDataCompressionType_LZ4 *smithy.Schema
-
-var OpenZFSDeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSDeploymentType",
-}, smithy.ShapeTypeEnum, 5)
-var OpenZFSDeploymentType_SINGLE_AZ_1 *smithy.Schema
-
-var OpenZFSDeploymentType_SINGLE_AZ_2 *smithy.Schema
-
-var OpenZFSDeploymentType_SINGLE_AZ_HA_1 *smithy.Schema
-
-var OpenZFSDeploymentType_SINGLE_AZ_HA_2 *smithy.Schema
-
-var OpenZFSDeploymentType_MULTI_AZ_1 *smithy.Schema
-
-var OpenZFSFileSystemConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSFileSystemConfiguration",
-}, smithy.ShapeTypeStructure, 16)
-var OpenZFSFileSystemConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_CopyTagsToBackups *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_CopyTagsToVolumes *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_DeploymentType *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_ThroughputCapacity *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_RootVolumeId *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_PreferredSubnetId *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_EndpointIpAddressRange *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_RouteTableIds *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_EndpointIpAddress *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_EndpointIpv6Address *smithy.Schema
-
-var OpenZFSFileSystemConfiguration_ReadCacheConfiguration *smithy.Schema
-
-var OpenZFSFileSystemIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSFileSystemIdentity",
-}, smithy.ShapeTypeStructure, 2)
-var OpenZFSFileSystemIdentity_Type *smithy.Schema
-
-var OpenZFSFileSystemIdentity_PosixUser *smithy.Schema
-
-var OpenZFSFileSystemUserType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSFileSystemUserType",
-}, smithy.ShapeTypeEnum, 1)
-var OpenZFSFileSystemUserType_POSIX *smithy.Schema
-
-var OpenZFSNfsExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSNfsExport",
-}, smithy.ShapeTypeStructure, 1)
-var OpenZFSNfsExport_ClientConfigurations *smithy.Schema
-
-var _OpenZFSNfsExportOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSNfsExportOption",
-}, smithy.ShapeTypeString, 0)
-
-var _OpenZFSNfsExportOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSNfsExportOptions",
-}, smithy.ShapeTypeList, 1)
-var _OpenZFSNfsExportOptions_member *smithy.Schema
-
-var _OpenZFSNfsExports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSNfsExports",
-}, smithy.ShapeTypeList, 1)
-var _OpenZFSNfsExports_member *smithy.Schema
-
-var OpenZFSOriginSnapshotConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSOriginSnapshotConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OpenZFSOriginSnapshotConfiguration_SnapshotARN *smithy.Schema
-
-var OpenZFSOriginSnapshotConfiguration_CopyStrategy *smithy.Schema
-
-var OpenZFSPosixFileSystemUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSPosixFileSystemUser",
-}, smithy.ShapeTypeStructure, 3)
-var OpenZFSPosixFileSystemUser_Uid *smithy.Schema
-
-var OpenZFSPosixFileSystemUser_Gid *smithy.Schema
-
-var OpenZFSPosixFileSystemUser_SecondaryGids *smithy.Schema
-
-var OpenZFSQuotaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSQuotaType",
-}, smithy.ShapeTypeEnum, 2)
-var OpenZFSQuotaType_USER *smithy.Schema
-
-var OpenZFSQuotaType_GROUP *smithy.Schema
-
-var OpenZFSReadCacheConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSReadCacheConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OpenZFSReadCacheConfiguration_SizingMode *smithy.Schema
-
-var OpenZFSReadCacheConfiguration_SizeGiB *smithy.Schema
-
-var OpenZFSReadCacheSizingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSReadCacheSizingMode",
-}, smithy.ShapeTypeEnum, 3)
-var OpenZFSReadCacheSizingMode_NO_CACHE *smithy.Schema
-
-var OpenZFSReadCacheSizingMode_USER_PROVISIONED *smithy.Schema
-
-var OpenZFSReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY *smithy.Schema
-
-var _OpenZFSUserAndGroupQuotas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSUserAndGroupQuotas",
-}, smithy.ShapeTypeList, 1)
-var _OpenZFSUserAndGroupQuotas_member *smithy.Schema
-
-var OpenZFSUserOrGroupQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSUserOrGroupQuota",
-}, smithy.ShapeTypeStructure, 3)
-var OpenZFSUserOrGroupQuota_Type *smithy.Schema
-
-var OpenZFSUserOrGroupQuota_Id *smithy.Schema
-
-var OpenZFSUserOrGroupQuota_StorageCapacityQuotaGiB *smithy.Schema
-
-var OpenZFSVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OpenZFSVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 18)
-var OpenZFSVolumeConfiguration_ParentVolumeId *smithy.Schema
-
-var OpenZFSVolumeConfiguration_VolumePath *smithy.Schema
-
-var OpenZFSVolumeConfiguration_StorageCapacityReservationGiB *smithy.Schema
-
-var OpenZFSVolumeConfiguration_StorageCapacityQuotaGiB *smithy.Schema
-
-var OpenZFSVolumeConfiguration_RecordSizeKiB *smithy.Schema
-
-var OpenZFSVolumeConfiguration_DataCompressionType *smithy.Schema
-
-var OpenZFSVolumeConfiguration_CopyTagsToSnapshots *smithy.Schema
-
-var OpenZFSVolumeConfiguration_OriginSnapshot *smithy.Schema
-
-var OpenZFSVolumeConfiguration_ReadOnly *smithy.Schema
-
-var OpenZFSVolumeConfiguration_NfsExports *smithy.Schema
-
-var OpenZFSVolumeConfiguration_UserAndGroupQuotas *smithy.Schema
-
-var OpenZFSVolumeConfiguration_RestoreToSnapshot *smithy.Schema
-
-var OpenZFSVolumeConfiguration_DeleteIntermediateSnaphots *smithy.Schema
-
-var OpenZFSVolumeConfiguration_DeleteClonedVolumes *smithy.Schema
-
-var OpenZFSVolumeConfiguration_DeleteIntermediateData *smithy.Schema
-
-var OpenZFSVolumeConfiguration_SourceSnapshotARN *smithy.Schema
-
-var OpenZFSVolumeConfiguration_DestinationSnapshot *smithy.Schema
-
-var OpenZFSVolumeConfiguration_CopyStrategy *smithy.Schema
-
-var _OrganizationalUnitDistinguishedName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "OrganizationalUnitDistinguishedName",
-}, smithy.ShapeTypeString, 0)
-
-var _Parameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Parameter",
-}, smithy.ShapeTypeString, 0)
-
-var _PerUnitStorageThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "PerUnitStorageThroughput",
-}, smithy.ShapeTypeInteger, 0)
-
-var PrivilegedDelete = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "PrivilegedDelete",
-}, smithy.ShapeTypeEnum, 3)
-var PrivilegedDelete_DISABLED *smithy.Schema
-
-var PrivilegedDelete_ENABLED *smithy.Schema
-
-var PrivilegedDelete_PERMANENTLY_DISABLED *smithy.Schema
-
-var _ProgressPercent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ProgressPercent",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ReadOnly = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReadOnly",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var ReleaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReleaseConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ReleaseConfiguration_DurationSinceLastAccess *smithy.Schema
-
-var _ReleasedCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReleasedCapacity",
-}, smithy.ShapeTypeLong, 0)
-
-var _RemainingTransferBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RemainingTransferBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var ReportFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReportFormat",
-}, smithy.ShapeTypeEnum, 1)
-var ReportFormat_REPORT_CSV_20191124 *smithy.Schema
-
-var ReportScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReportScope",
-}, smithy.ShapeTypeEnum, 1)
-var ReportScope_FAILED_FILES_ONLY *smithy.Schema
-
-var _RepositoryDnsIps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RepositoryDnsIps",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryDnsIps_member *smithy.Schema
-
-var _RequestTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RequestTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ResourceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ResourceARN",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceDoesNotSupportTagging = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ResourceDoesNotSupportTagging",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceDoesNotSupportTagging_ResourceARN *smithy.Schema
-
-var ResourceDoesNotSupportTagging_Message *smithy.Schema
-
-var ResourceNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ResourceNotFound",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceNotFound_ResourceARN *smithy.Schema
-
-var ResourceNotFound_Message *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceType_FILE_SYSTEM *smithy.Schema
-
-var ResourceType_VOLUME *smithy.Schema
-
-var RestoreOpenZFSVolumeOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RestoreOpenZFSVolumeOption",
-}, smithy.ShapeTypeEnum, 2)
-var RestoreOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS *smithy.Schema
-
-var RestoreOpenZFSVolumeOption_DELETE_CLONED_VOLUMES *smithy.Schema
-
-var _RestoreOpenZFSVolumeOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RestoreOpenZFSVolumeOptions",
-}, smithy.ShapeTypeList, 1)
-var _RestoreOpenZFSVolumeOptions_member *smithy.Schema
-
-var RetentionPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RetentionPeriod",
-}, smithy.ShapeTypeStructure, 2)
-var RetentionPeriod_Type *smithy.Schema
-
-var RetentionPeriod_Value *smithy.Schema
-
-var RetentionPeriodType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RetentionPeriodType",
-}, smithy.ShapeTypeEnum, 8)
-var RetentionPeriodType_SECONDS *smithy.Schema
-
-var RetentionPeriodType_MINUTES *smithy.Schema
-
-var RetentionPeriodType_HOURS *smithy.Schema
-
-var RetentionPeriodType_DAYS *smithy.Schema
-
-var RetentionPeriodType_MONTHS *smithy.Schema
-
-var RetentionPeriodType_YEARS *smithy.Schema
-
-var RetentionPeriodType_INFINITE *smithy.Schema
-
-var RetentionPeriodType_UNSPECIFIED *smithy.Schema
-
-var _RetentionPeriodValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RetentionPeriodValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RouteTableId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RouteTableId",
-}, smithy.ShapeTypeString, 0)
-
-var _RouteTableIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RouteTableIds",
-}, smithy.ShapeTypeList, 1)
-var _RouteTableIds_member *smithy.Schema
-
-var S3AccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPoint",
-}, smithy.ShapeTypeStructure, 3)
-var S3AccessPoint_ResourceARN *smithy.Schema
-
-var S3AccessPoint_Alias *smithy.Schema
-
-var S3AccessPoint_VpcConfiguration *smithy.Schema
-
-var _S3AccessPointAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAlias",
-}, smithy.ShapeTypeString, 0)
-
-var S3AccessPointAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachment",
-}, smithy.ShapeTypeStructure, 8)
-var S3AccessPointAttachment_Lifecycle *smithy.Schema
-
-var S3AccessPointAttachment_LifecycleTransitionReason *smithy.Schema
-
-var S3AccessPointAttachment_CreationTime *smithy.Schema
-
-var S3AccessPointAttachment_Name *smithy.Schema
-
-var S3AccessPointAttachment_Type *smithy.Schema
-
-var S3AccessPointAttachment_OpenZFSConfiguration *smithy.Schema
-
-var S3AccessPointAttachment_OntapConfiguration *smithy.Schema
-
-var S3AccessPointAttachment_S3AccessPoint *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentLifecycle",
-}, smithy.ShapeTypeEnum, 6)
-var S3AccessPointAttachmentLifecycle_AVAILABLE *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle_CREATING *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle_DELETING *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle_UPDATING *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle_FAILED *smithy.Schema
-
-var S3AccessPointAttachmentLifecycle_MISCONFIGURED *smithy.Schema
-
-var _S3AccessPointAttachmentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3AccessPointAttachmentNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentNames",
-}, smithy.ShapeTypeList, 1)
-var _S3AccessPointAttachmentNames_member *smithy.Schema
-
-var S3AccessPointAttachmentNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var S3AccessPointAttachmentNotFound_Message *smithy.Schema
-
-var _S3AccessPointAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachments",
-}, smithy.ShapeTypeList, 1)
-var _S3AccessPointAttachments_member *smithy.Schema
-
-var S3AccessPointAttachmentsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentsFilter",
-}, smithy.ShapeTypeStructure, 2)
-var S3AccessPointAttachmentsFilter_Name *smithy.Schema
-
-var S3AccessPointAttachmentsFilter_Values *smithy.Schema
-
-var S3AccessPointAttachmentsFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentsFilterName",
-}, smithy.ShapeTypeEnum, 3)
-var S3AccessPointAttachmentsFilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var S3AccessPointAttachmentsFilterName_VOLUME_ID *smithy.Schema
-
-var S3AccessPointAttachmentsFilterName_TYPE *smithy.Schema
-
-var _S3AccessPointAttachmentsFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentsFilters",
-}, smithy.ShapeTypeList, 1)
-var _S3AccessPointAttachmentsFilters_member *smithy.Schema
-
-var _S3AccessPointAttachmentsFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentsFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _S3AccessPointAttachmentsFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentsFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _S3AccessPointAttachmentsFilterValues_member *smithy.Schema
-
-var S3AccessPointAttachmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointAttachmentType",
-}, smithy.ShapeTypeEnum, 2)
-var S3AccessPointAttachmentType_OPENZFS *smithy.Schema
-
-var S3AccessPointAttachmentType_ONTAP *smithy.Schema
-
-var S3AccessPointOntapConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointOntapConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3AccessPointOntapConfiguration_VolumeId *smithy.Schema
-
-var S3AccessPointOntapConfiguration_FileSystemIdentity *smithy.Schema
-
-var S3AccessPointOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3AccessPointOpenZFSConfiguration_VolumeId *smithy.Schema
-
-var S3AccessPointOpenZFSConfiguration_FileSystemIdentity *smithy.Schema
-
-var S3AccessPointVpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3AccessPointVpcConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3AccessPointVpcConfiguration_VpcId *smithy.Schema
-
-var S3DataRepositoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "S3DataRepositoryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3DataRepositoryConfiguration_AutoImportPolicy *smithy.Schema
-
-var S3DataRepositoryConfiguration_AutoExportPolicy *smithy.Schema
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var SecurityStyle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SecurityStyle",
-}, smithy.ShapeTypeEnum, 3)
-var SecurityStyle_UNIX *smithy.Schema
-
-var SecurityStyle_NTFS *smithy.Schema
-
-var SecurityStyle_MIXED *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SelfManagedActiveDirectoryAttributes",
-}, smithy.ShapeTypeStructure, 6)
-var SelfManagedActiveDirectoryAttributes_DomainName *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes_OrganizationalUnitDistinguishedName *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes_FileSystemAdministratorsGroup *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes_UserName *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes_DnsIps *smithy.Schema
-
-var SelfManagedActiveDirectoryAttributes_DomainJoinServiceAccountSecret *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SelfManagedActiveDirectoryConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var SelfManagedActiveDirectoryConfiguration_DomainName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_OrganizationalUnitDistinguishedName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_FileSystemAdministratorsGroup *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_UserName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_Password *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_DnsIps *smithy.Schema
-
-var SelfManagedActiveDirectoryConfiguration_DomainJoinServiceAccountSecret *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SelfManagedActiveDirectoryConfigurationUpdates",
-}, smithy.ShapeTypeStructure, 7)
-var SelfManagedActiveDirectoryConfigurationUpdates_UserName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_Password *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_DnsIps *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_DomainName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_OrganizationalUnitDistinguishedName *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_FileSystemAdministratorsGroup *smithy.Schema
-
-var SelfManagedActiveDirectoryConfigurationUpdates_DomainJoinServiceAccountSecret *smithy.Schema
-
-var ServiceLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ServiceLimit",
-}, smithy.ShapeTypeEnum, 10)
-var ServiceLimit_FILE_SYSTEM_COUNT *smithy.Schema
-
-var ServiceLimit_TOTAL_THROUGHPUT_CAPACITY *smithy.Schema
-
-var ServiceLimit_TOTAL_STORAGE *smithy.Schema
-
-var ServiceLimit_TOTAL_USER_INITIATED_BACKUPS *smithy.Schema
-
-var ServiceLimit_TOTAL_USER_TAGS *smithy.Schema
-
-var ServiceLimit_TOTAL_IN_PROGRESS_COPY_BACKUPS *smithy.Schema
-
-var ServiceLimit_STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM *smithy.Schema
-
-var ServiceLimit_VOLUMES_PER_FILE_SYSTEM *smithy.Schema
-
-var ServiceLimit_TOTAL_SSD_IOPS *smithy.Schema
-
-var ServiceLimit_FILE_CACHE_COUNT *smithy.Schema
-
-var ServiceLimitExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ServiceLimitExceeded",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceLimitExceeded_Limit *smithy.Schema
-
-var ServiceLimitExceeded_Message *smithy.Schema
-
-var _SizeInBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SizeInBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var SnaplockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnaplockConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var SnaplockConfiguration_AuditLogVolume *smithy.Schema
-
-var SnaplockConfiguration_AutocommitPeriod *smithy.Schema
-
-var SnaplockConfiguration_PrivilegedDelete *smithy.Schema
-
-var SnaplockConfiguration_RetentionPeriod *smithy.Schema
-
-var SnaplockConfiguration_SnaplockType *smithy.Schema
-
-var SnaplockConfiguration_VolumeAppendModeEnabled *smithy.Schema
-
-var SnaplockRetentionPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnaplockRetentionPeriod",
-}, smithy.ShapeTypeStructure, 3)
-var SnaplockRetentionPeriod_DefaultRetention *smithy.Schema
-
-var SnaplockRetentionPeriod_MinimumRetention *smithy.Schema
-
-var SnaplockRetentionPeriod_MaximumRetention *smithy.Schema
-
-var SnaplockType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnaplockType",
-}, smithy.ShapeTypeEnum, 2)
-var SnaplockType_COMPLIANCE *smithy.Schema
-
-var SnaplockType_ENTERPRISE *smithy.Schema
-
-var Snapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Snapshot",
-}, smithy.ShapeTypeStructure, 9)
-var Snapshot_ResourceARN *smithy.Schema
-
-var Snapshot_SnapshotId *smithy.Schema
-
-var Snapshot_Name *smithy.Schema
-
-var Snapshot_VolumeId *smithy.Schema
-
-var Snapshot_CreationTime *smithy.Schema
-
-var Snapshot_Lifecycle *smithy.Schema
-
-var Snapshot_LifecycleTransitionReason *smithy.Schema
-
-var Snapshot_Tags *smithy.Schema
-
-var Snapshot_AdministrativeActions *smithy.Schema
-
-var SnapshotFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotFilter",
-}, smithy.ShapeTypeStructure, 2)
-var SnapshotFilter_Name *smithy.Schema
-
-var SnapshotFilter_Values *smithy.Schema
-
-var SnapshotFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var SnapshotFilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var SnapshotFilterName_VOLUME_ID *smithy.Schema
-
-var _SnapshotFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotFilters",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotFilters_member *smithy.Schema
-
-var _SnapshotFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _SnapshotFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotFilterValues_member *smithy.Schema
-
-var _SnapshotId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotId",
-}, smithy.ShapeTypeString, 0)
-
-var _SnapshotIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotIds",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotIds_member *smithy.Schema
-
-var SnapshotLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotLifecycle",
-}, smithy.ShapeTypeEnum, 4)
-var SnapshotLifecycle_PENDING *smithy.Schema
-
-var SnapshotLifecycle_CREATING *smithy.Schema
-
-var SnapshotLifecycle_DELETING *smithy.Schema
-
-var SnapshotLifecycle_AVAILABLE *smithy.Schema
-
-var _SnapshotName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotName",
-}, smithy.ShapeTypeString, 0)
-
-var SnapshotNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var SnapshotNotFound_Message *smithy.Schema
-
-var _SnapshotPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SnapshotPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var _Snapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Snapshots",
-}, smithy.ShapeTypeList, 1)
-var _Snapshots_member *smithy.Schema
-
-var _SourceBackupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SourceBackupId",
-}, smithy.ShapeTypeString, 0)
-
-var SourceBackupUnavailable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SourceBackupUnavailable",
-}, smithy.ShapeTypeStructure, 2)
-var SourceBackupUnavailable_Message *smithy.Schema
-
-var SourceBackupUnavailable_BackupId *smithy.Schema
-
-var _StartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StartTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 8)
-var Status_FAILED *smithy.Schema
-
-var Status_IN_PROGRESS *smithy.Schema
-
-var Status_PENDING *smithy.Schema
-
-var Status_COMPLETED *smithy.Schema
-
-var Status_UPDATED_OPTIMIZING *smithy.Schema
-
-var Status_OPTIMIZING *smithy.Schema
-
-var Status_PAUSED *smithy.Schema
-
-var Status_CANCELLED *smithy.Schema
-
-var _StorageCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageCapacity",
-}, smithy.ShapeTypeInteger, 0)
-
-var StorageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageType",
-}, smithy.ShapeTypeEnum, 3)
-var StorageType_SSD *smithy.Schema
-
-var StorageType_HDD *smithy.Schema
-
-var StorageType_INTELLIGENT_TIERING *smithy.Schema
-
-var StorageVirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachine",
-}, smithy.ShapeTypeStructure, 13)
-var StorageVirtualMachine_ActiveDirectoryConfiguration *smithy.Schema
-
-var StorageVirtualMachine_CreationTime *smithy.Schema
-
-var StorageVirtualMachine_Endpoints *smithy.Schema
-
-var StorageVirtualMachine_FileSystemId *smithy.Schema
-
-var StorageVirtualMachine_Lifecycle *smithy.Schema
-
-var StorageVirtualMachine_Name *smithy.Schema
-
-var StorageVirtualMachine_ResourceARN *smithy.Schema
-
-var StorageVirtualMachine_StorageVirtualMachineId *smithy.Schema
-
-var StorageVirtualMachine_Subtype *smithy.Schema
-
-var StorageVirtualMachine_UUID *smithy.Schema
-
-var StorageVirtualMachine_Tags *smithy.Schema
-
-var StorageVirtualMachine_LifecycleTransitionReason *smithy.Schema
-
-var StorageVirtualMachine_RootVolumeSecurityStyle *smithy.Schema
-
-var StorageVirtualMachineFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineFilter",
-}, smithy.ShapeTypeStructure, 2)
-var StorageVirtualMachineFilter_Name *smithy.Schema
-
-var StorageVirtualMachineFilter_Values *smithy.Schema
-
-var StorageVirtualMachineFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineFilterName",
-}, smithy.ShapeTypeEnum, 1)
-var StorageVirtualMachineFilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var _StorageVirtualMachineFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineFilters",
-}, smithy.ShapeTypeList, 1)
-var _StorageVirtualMachineFilters_member *smithy.Schema
-
-var _StorageVirtualMachineFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _StorageVirtualMachineFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _StorageVirtualMachineFilterValues_member *smithy.Schema
-
-var _StorageVirtualMachineId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineId",
-}, smithy.ShapeTypeString, 0)
-
-var _StorageVirtualMachineIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineIds",
-}, smithy.ShapeTypeList, 1)
-var _StorageVirtualMachineIds_member *smithy.Schema
-
-var StorageVirtualMachineLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineLifecycle",
-}, smithy.ShapeTypeEnum, 6)
-var StorageVirtualMachineLifecycle_CREATED *smithy.Schema
-
-var StorageVirtualMachineLifecycle_CREATING *smithy.Schema
-
-var StorageVirtualMachineLifecycle_DELETING *smithy.Schema
-
-var StorageVirtualMachineLifecycle_FAILED *smithy.Schema
-
-var StorageVirtualMachineLifecycle_MISCONFIGURED *smithy.Schema
-
-var StorageVirtualMachineLifecycle_PENDING *smithy.Schema
-
-var _StorageVirtualMachineName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineName",
-}, smithy.ShapeTypeString, 0)
-
-var StorageVirtualMachineNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var StorageVirtualMachineNotFound_Message *smithy.Schema
-
-var StorageVirtualMachineRootVolumeSecurityStyle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineRootVolumeSecurityStyle",
-}, smithy.ShapeTypeEnum, 3)
-var StorageVirtualMachineRootVolumeSecurityStyle_UNIX *smithy.Schema
-
-var StorageVirtualMachineRootVolumeSecurityStyle_NTFS *smithy.Schema
-
-var StorageVirtualMachineRootVolumeSecurityStyle_MIXED *smithy.Schema
-
-var _StorageVirtualMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachines",
-}, smithy.ShapeTypeList, 1)
-var _StorageVirtualMachines_member *smithy.Schema
-
-var StorageVirtualMachineSubtype = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StorageVirtualMachineSubtype",
-}, smithy.ShapeTypeEnum, 4)
-var StorageVirtualMachineSubtype_DEFAULT *smithy.Schema
-
-var StorageVirtualMachineSubtype_DP_DESTINATION *smithy.Schema
-
-var StorageVirtualMachineSubtype_SYNC_DESTINATION *smithy.Schema
-
-var StorageVirtualMachineSubtype_SYNC_SOURCE *smithy.Schema
-
-var _SubDirectoriesPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SubDirectoriesPaths",
-}, smithy.ShapeTypeList, 1)
-var _SubDirectoriesPaths_member *smithy.Schema
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var _SucceededCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SucceededCount",
-}, smithy.ShapeTypeLong, 0)
-
-var SvmActiveDirectoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SvmActiveDirectoryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SvmActiveDirectoryConfiguration_NetBiosName *smithy.Schema
-
-var SvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var SvmEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SvmEndpoint",
-}, smithy.ShapeTypeStructure, 3)
-var SvmEndpoint_DNSName *smithy.Schema
-
-var SvmEndpoint_IpAddresses *smithy.Schema
-
-var SvmEndpoint_Ipv6Addresses *smithy.Schema
-
-var SvmEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "SvmEndpoints",
-}, smithy.ShapeTypeStructure, 4)
-var SvmEndpoints_Iscsi *smithy.Schema
-
-var SvmEndpoints_Management *smithy.Schema
-
-var SvmEndpoints_Nfs *smithy.Schema
-
-var SvmEndpoints_Smb *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TaskId",
-}, smithy.ShapeTypeString, 0)
-
-var _TaskIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TaskIds",
-}, smithy.ShapeTypeList, 1)
-var _TaskIds_member *smithy.Schema
-
-var _ThroughputCapacityMbps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ThroughputCapacityMbps",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ThroughputCapacityPerHAPair = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ThroughputCapacityPerHAPair",
-}, smithy.ShapeTypeInteger, 0)
-
-var TieringPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TieringPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var TieringPolicy_CoolingPeriod *smithy.Schema
-
-var TieringPolicy_Name *smithy.Schema
-
-var TieringPolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TieringPolicyName",
-}, smithy.ShapeTypeEnum, 4)
-var TieringPolicyName_SNAPSHOT_ONLY *smithy.Schema
-
-var TieringPolicyName_AUTO *smithy.Schema
-
-var TieringPolicyName_ALL *smithy.Schema
-
-var TieringPolicyName_NONE *smithy.Schema
-
-var TooManyAccessPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TooManyAccessPoints",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.XMLName{Name: "Error"},
-
-	&smithytraits.HTTPError{Code: 400})
-var TooManyAccessPoints_ErrorCode *smithy.Schema
-
-var TooManyAccessPoints_Message *smithy.Schema
-
-var _TotalConstituents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TotalConstituents",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TotalCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TotalCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _TotalTransferBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TotalTransferBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var Unit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Unit",
-}, smithy.ShapeTypeEnum, 1)
-var Unit_DAYS *smithy.Schema
-
-var UnsupportedOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UnsupportedOperation",
-}, smithy.ShapeTypeStructure, 1)
-var UnsupportedOperation_Message *smithy.Schema
-
-var UpdateFileCacheLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileCacheLustreConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemLustreConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_AutoImportPolicy *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_DataCompressionType *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_LogConfiguration *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_RootSquashConfiguration *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_PerUnitStorageThroughput *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_MetadataConfiguration *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_ThroughputCapacity *smithy.Schema
-
-var UpdateFileSystemLustreConfiguration_DataReadCacheConfiguration *smithy.Schema
-
-var UpdateFileSystemLustreMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemLustreMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFileSystemLustreMetadataConfiguration_Iops *smithy.Schema
-
-var UpdateFileSystemLustreMetadataConfiguration_Mode *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemOntapConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateFileSystemOntapConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_FsxAdminPassword *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_ThroughputCapacity *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_AddRouteTableIds *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_RemoveRouteTableIds *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_HAPairs *smithy.Schema
-
-var UpdateFileSystemOntapConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemOpenZFSConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_CopyTagsToBackups *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_CopyTagsToVolumes *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_ThroughputCapacity *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_AddRouteTableIds *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_RemoveRouteTableIds *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_ReadCacheConfiguration *smithy.Schema
-
-var UpdateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemWindowsConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_ThroughputCapacity *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_AuditLogConfiguration *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var UpdateFileSystemWindowsConfiguration_FsrmConfiguration *smithy.Schema
-
-var UpdateOntapVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateOntapVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateOntapVolumeConfiguration_JunctionPath *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_SecurityStyle *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_SizeInMegabytes *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_StorageEfficiencyEnabled *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_TieringPolicy *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_SnapshotPolicy *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_CopyTagsToBackups *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_SnaplockConfiguration *smithy.Schema
-
-var UpdateOntapVolumeConfiguration_SizeInBytes *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateOpenZFSVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_RecordSizeKiB *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_DataCompressionType *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_NfsExports *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_UserAndGroupQuotas *smithy.Schema
-
-var UpdateOpenZFSVolumeConfiguration_ReadOnly *smithy.Schema
-
-var UpdateOpenZFSVolumeOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateOpenZFSVolumeOption",
-}, smithy.ShapeTypeEnum, 3)
-var UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS *smithy.Schema
-
-var UpdateOpenZFSVolumeOption_DELETE_CLONED_VOLUMES *smithy.Schema
-
-var UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_DATA *smithy.Schema
-
-var _UpdateOpenZFSVolumeOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateOpenZFSVolumeOptions",
-}, smithy.ShapeTypeList, 1)
-var _UpdateOpenZFSVolumeOptions_member *smithy.Schema
-
-var UpdateSnaplockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSnaplockConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateSnaplockConfiguration_AuditLogVolume *smithy.Schema
-
-var UpdateSnaplockConfiguration_AutocommitPeriod *smithy.Schema
-
-var UpdateSnaplockConfiguration_PrivilegedDelete *smithy.Schema
-
-var UpdateSnaplockConfiguration_RetentionPeriod *smithy.Schema
-
-var UpdateSnaplockConfiguration_VolumeAppendModeEnabled *smithy.Schema
-
-var UpdateSvmActiveDirectoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSvmActiveDirectoryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var UpdateSvmActiveDirectoryConfiguration_NetBiosName *smithy.Schema
-
-var _UUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UUID",
-}, smithy.ShapeTypeString, 0)
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Value",
-}, smithy.ShapeTypeLong, 0)
-
-var _VerboseFlag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VerboseFlag",
-}, smithy.ShapeTypeString, 0)
-
-var Volume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Volume",
-}, smithy.ShapeTypeStructure, 12)
-var Volume_CreationTime *smithy.Schema
-
-var Volume_FileSystemId *smithy.Schema
-
-var Volume_Lifecycle *smithy.Schema
-
-var Volume_Name *smithy.Schema
-
-var Volume_OntapConfiguration *smithy.Schema
-
-var Volume_ResourceARN *smithy.Schema
-
-var Volume_Tags *smithy.Schema
-
-var Volume_VolumeId *smithy.Schema
-
-var Volume_VolumeType *smithy.Schema
-
-var Volume_LifecycleTransitionReason *smithy.Schema
-
-var Volume_AdministrativeActions *smithy.Schema
-
-var Volume_OpenZFSConfiguration *smithy.Schema
-
-var _VolumeCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeCapacity",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VolumeCapacityBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeCapacityBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var VolumeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeFilter",
-}, smithy.ShapeTypeStructure, 2)
-var VolumeFilter_Name *smithy.Schema
-
-var VolumeFilter_Values *smithy.Schema
-
-var VolumeFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var VolumeFilterName_FILE_SYSTEM_ID *smithy.Schema
-
-var VolumeFilterName_STORAGE_VIRTUAL_MACHINE_ID *smithy.Schema
-
-var _VolumeFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeFilters",
-}, smithy.ShapeTypeList, 1)
-var _VolumeFilters_member *smithy.Schema
-
-var _VolumeFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _VolumeFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _VolumeFilterValues_member *smithy.Schema
-
-var _VolumeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeId",
-}, smithy.ShapeTypeString, 0)
-
-var _VolumeIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeIds",
-}, smithy.ShapeTypeList, 1)
-var _VolumeIds_member *smithy.Schema
-
-var VolumeLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeLifecycle",
-}, smithy.ShapeTypeEnum, 7)
-var VolumeLifecycle_CREATING *smithy.Schema
-
-var VolumeLifecycle_CREATED *smithy.Schema
-
-var VolumeLifecycle_DELETING *smithy.Schema
-
-var VolumeLifecycle_FAILED *smithy.Schema
-
-var VolumeLifecycle_MISCONFIGURED *smithy.Schema
-
-var VolumeLifecycle_PENDING *smithy.Schema
-
-var VolumeLifecycle_AVAILABLE *smithy.Schema
-
-var _VolumeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeName",
-}, smithy.ShapeTypeString, 0)
-
-var VolumeNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeNotFound",
-}, smithy.ShapeTypeStructure, 1)
-var VolumeNotFound_Message *smithy.Schema
-
-var _VolumePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumePath",
-}, smithy.ShapeTypeString, 0)
-
-var _Volumes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "Volumes",
-}, smithy.ShapeTypeList, 1)
-var _Volumes_member *smithy.Schema
-
-var VolumeStyle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeStyle",
-}, smithy.ShapeTypeEnum, 2)
-var VolumeStyle_FLEXVOL *smithy.Schema
-
-var VolumeStyle_FLEXGROUP *smithy.Schema
-
-var VolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VolumeType",
-}, smithy.ShapeTypeEnum, 2)
-var VolumeType_ONTAP *smithy.Schema
-
-var VolumeType_OPENZFS *smithy.Schema
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var _WeeklyTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WeeklyTime",
-}, smithy.ShapeTypeString, 0)
-
-var WindowsAccessAuditLogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsAccessAuditLogLevel",
-}, smithy.ShapeTypeEnum, 4)
-var WindowsAccessAuditLogLevel_DISABLED *smithy.Schema
-
-var WindowsAccessAuditLogLevel_SUCCESS_ONLY *smithy.Schema
-
-var WindowsAccessAuditLogLevel_FAILURE_ONLY *smithy.Schema
-
-var WindowsAccessAuditLogLevel_SUCCESS_AND_FAILURE *smithy.Schema
-
-var WindowsAuditLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsAuditLogConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var WindowsAuditLogConfiguration_FileAccessAuditLogLevel *smithy.Schema
-
-var WindowsAuditLogConfiguration_FileShareAccessAuditLogLevel *smithy.Schema
-
-var WindowsAuditLogConfiguration_AuditLogDestination *smithy.Schema
-
-var WindowsAuditLogCreateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsAuditLogCreateConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var WindowsAuditLogCreateConfiguration_FileAccessAuditLogLevel *smithy.Schema
-
-var WindowsAuditLogCreateConfiguration_FileShareAccessAuditLogLevel *smithy.Schema
-
-var WindowsAuditLogCreateConfiguration_AuditLogDestination *smithy.Schema
-
-var WindowsDeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsDeploymentType",
-}, smithy.ShapeTypeEnum, 3)
-var WindowsDeploymentType_MULTI_AZ_1 *smithy.Schema
-
-var WindowsDeploymentType_SINGLE_AZ_1 *smithy.Schema
-
-var WindowsDeploymentType_SINGLE_AZ_2 *smithy.Schema
-
-var WindowsFileSystemConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsFileSystemConfiguration",
-}, smithy.ShapeTypeStructure, 17)
-var WindowsFileSystemConfiguration_ActiveDirectoryId *smithy.Schema
-
-var WindowsFileSystemConfiguration_SelfManagedActiveDirectoryConfiguration *smithy.Schema
-
-var WindowsFileSystemConfiguration_DeploymentType *smithy.Schema
-
-var WindowsFileSystemConfiguration_RemoteAdministrationEndpoint *smithy.Schema
-
-var WindowsFileSystemConfiguration_PreferredSubnetId *smithy.Schema
-
-var WindowsFileSystemConfiguration_PreferredFileServerIp *smithy.Schema
-
-var WindowsFileSystemConfiguration_ThroughputCapacity *smithy.Schema
-
-var WindowsFileSystemConfiguration_MaintenanceOperationsInProgress *smithy.Schema
-
-var WindowsFileSystemConfiguration_WeeklyMaintenanceStartTime *smithy.Schema
-
-var WindowsFileSystemConfiguration_DailyAutomaticBackupStartTime *smithy.Schema
-
-var WindowsFileSystemConfiguration_AutomaticBackupRetentionDays *smithy.Schema
-
-var WindowsFileSystemConfiguration_CopyTagsToBackups *smithy.Schema
-
-var WindowsFileSystemConfiguration_Aliases *smithy.Schema
-
-var WindowsFileSystemConfiguration_AuditLogConfiguration *smithy.Schema
-
-var WindowsFileSystemConfiguration_DiskIopsConfiguration *smithy.Schema
-
-var WindowsFileSystemConfiguration_PreferredFileServerIpv6 *smithy.Schema
-
-var WindowsFileSystemConfiguration_FsrmConfiguration *smithy.Schema
-
-var WindowsFsrmConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "WindowsFsrmConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var WindowsFsrmConfiguration_FsrmServiceEnabled *smithy.Schema
-
-var WindowsFsrmConfiguration_EventLogDestination *smithy.Schema
-
-var AssociateFileSystemAliasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AssociateFileSystemAliasesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateFileSystemAliasesRequest_ClientRequestToken *smithy.Schema
-
-var AssociateFileSystemAliasesRequest_FileSystemId *smithy.Schema
-
-var AssociateFileSystemAliasesRequest_Aliases *smithy.Schema
-
-var AssociateFileSystemAliasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "AssociateFileSystemAliasesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateFileSystemAliasesResponse_Aliases *smithy.Schema
-
-var CancelDataRepositoryTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CancelDataRepositoryTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelDataRepositoryTaskRequest_TaskId *smithy.Schema
-
-var CancelDataRepositoryTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CancelDataRepositoryTaskResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CancelDataRepositoryTaskResponse_Lifecycle *smithy.Schema
-
-var CancelDataRepositoryTaskResponse_TaskId *smithy.Schema
-
-var CopyBackupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopyBackupRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CopyBackupRequest_ClientRequestToken *smithy.Schema
-
-var CopyBackupRequest_SourceBackupId *smithy.Schema
-
-var CopyBackupRequest_SourceRegion *smithy.Schema
-
-var CopyBackupRequest_KmsKeyId *smithy.Schema
-
-var CopyBackupRequest_CopyTags *smithy.Schema
-
-var CopyBackupRequest_Tags *smithy.Schema
-
-var CopyBackupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopyBackupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CopyBackupResponse_Backup *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopySnapshotAndUpdateVolumeRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CopySnapshotAndUpdateVolumeRequest_ClientRequestToken *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeRequest_VolumeId *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeRequest_SourceSnapshotARN *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeRequest_CopyStrategy *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeRequest_Options *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CopySnapshotAndUpdateVolumeResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CopySnapshotAndUpdateVolumeResponse_VolumeId *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeResponse_Lifecycle *smithy.Schema
-
-var CopySnapshotAndUpdateVolumeResponse_AdministrativeActions *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPointRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAndAttachS3AccessPointRequest_ClientRequestToken *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest_Name *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest_Type *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest_OpenZFSConfiguration *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest_OntapConfiguration *smithy.Schema
-
-var CreateAndAttachS3AccessPointRequest_S3AccessPoint *smithy.Schema
-
-var CreateAndAttachS3AccessPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateAndAttachS3AccessPointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAndAttachS3AccessPointResponse_S3AccessPointAttachment *smithy.Schema
-
-var CreateBackupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateBackupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateBackupRequest_FileSystemId *smithy.Schema
-
-var CreateBackupRequest_ClientRequestToken *smithy.Schema
-
-var CreateBackupRequest_Tags *smithy.Schema
-
-var CreateBackupRequest_VolumeId *smithy.Schema
-
-var CreateBackupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateBackupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateBackupResponse_Backup *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryAssociationRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateDataRepositoryAssociationRequest_FileSystemId *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_FileSystemPath *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_DataRepositoryPath *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_BatchImportMetaDataOnCreate *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_ImportedFileChunkSize *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_S3 *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_ClientRequestToken *smithy.Schema
-
-var CreateDataRepositoryAssociationRequest_Tags *smithy.Schema
-
-var CreateDataRepositoryAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDataRepositoryAssociationResponse_Association *smithy.Schema
-
-var CreateDataRepositoryTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryTaskRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateDataRepositoryTaskRequest_Type *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_Paths *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_FileSystemId *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_Report *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_ClientRequestToken *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_Tags *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_CapacityToRelease *smithy.Schema
-
-var CreateDataRepositoryTaskRequest_ReleaseConfiguration *smithy.Schema
-
-var CreateDataRepositoryTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateDataRepositoryTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDataRepositoryTaskResponse_DataRepositoryTask *smithy.Schema
-
-var CreateFileCacheRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileCacheRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateFileCacheRequest_ClientRequestToken *smithy.Schema
-
-var CreateFileCacheRequest_FileCacheType *smithy.Schema
-
-var CreateFileCacheRequest_FileCacheTypeVersion *smithy.Schema
-
-var CreateFileCacheRequest_StorageCapacity *smithy.Schema
-
-var CreateFileCacheRequest_SubnetIds *smithy.Schema
-
-var CreateFileCacheRequest_SecurityGroupIds *smithy.Schema
-
-var CreateFileCacheRequest_Tags *smithy.Schema
-
-var CreateFileCacheRequest_CopyTagsToDataRepositoryAssociations *smithy.Schema
-
-var CreateFileCacheRequest_KmsKeyId *smithy.Schema
-
-var CreateFileCacheRequest_LustreConfiguration *smithy.Schema
-
-var CreateFileCacheRequest_DataRepositoryAssociations *smithy.Schema
-
-var CreateFileCacheResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileCacheResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFileCacheResponse_FileCache *smithy.Schema
-
-var CreateFileSystemFromBackupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemFromBackupRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateFileSystemFromBackupRequest_BackupId *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_ClientRequestToken *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_SubnetIds *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_SecurityGroupIds *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_Tags *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_WindowsConfiguration *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_LustreConfiguration *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_StorageType *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_KmsKeyId *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_FileSystemTypeVersion *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_OpenZFSConfiguration *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_StorageCapacity *smithy.Schema
-
-var CreateFileSystemFromBackupRequest_NetworkType *smithy.Schema
-
-var CreateFileSystemFromBackupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemFromBackupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFileSystemFromBackupResponse_FileSystem *smithy.Schema
-
-var CreateFileSystemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemRequest",
-}, smithy.ShapeTypeStructure, 14)
-var CreateFileSystemRequest_ClientRequestToken *smithy.Schema
-
-var CreateFileSystemRequest_FileSystemType *smithy.Schema
-
-var CreateFileSystemRequest_StorageCapacity *smithy.Schema
-
-var CreateFileSystemRequest_StorageType *smithy.Schema
-
-var CreateFileSystemRequest_SubnetIds *smithy.Schema
-
-var CreateFileSystemRequest_SecurityGroupIds *smithy.Schema
-
-var CreateFileSystemRequest_Tags *smithy.Schema
-
-var CreateFileSystemRequest_KmsKeyId *smithy.Schema
-
-var CreateFileSystemRequest_WindowsConfiguration *smithy.Schema
-
-var CreateFileSystemRequest_LustreConfiguration *smithy.Schema
-
-var CreateFileSystemRequest_OntapConfiguration *smithy.Schema
-
-var CreateFileSystemRequest_FileSystemTypeVersion *smithy.Schema
-
-var CreateFileSystemRequest_OpenZFSConfiguration *smithy.Schema
-
-var CreateFileSystemRequest_NetworkType *smithy.Schema
-
-var CreateFileSystemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateFileSystemResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFileSystemResponse_FileSystem *smithy.Schema
-
-var CreateSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateSnapshotRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSnapshotRequest_ClientRequestToken *smithy.Schema
-
-var CreateSnapshotRequest_Name *smithy.Schema
-
-var CreateSnapshotRequest_VolumeId *smithy.Schema
-
-var CreateSnapshotRequest_Tags *smithy.Schema
-
-var CreateSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateSnapshotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSnapshotResponse_Snapshot *smithy.Schema
-
-var CreateStorageVirtualMachineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateStorageVirtualMachineRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateStorageVirtualMachineRequest_ActiveDirectoryConfiguration *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_ClientRequestToken *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_FileSystemId *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_Name *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_SvmAdminPassword *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_Tags *smithy.Schema
-
-var CreateStorageVirtualMachineRequest_RootVolumeSecurityStyle *smithy.Schema
-
-var CreateStorageVirtualMachineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateStorageVirtualMachineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateStorageVirtualMachineResponse_StorageVirtualMachine *smithy.Schema
-
-var CreateVolumeFromBackupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolumeFromBackupRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateVolumeFromBackupRequest_BackupId *smithy.Schema
-
-var CreateVolumeFromBackupRequest_ClientRequestToken *smithy.Schema
-
-var CreateVolumeFromBackupRequest_Name *smithy.Schema
-
-var CreateVolumeFromBackupRequest_OntapConfiguration *smithy.Schema
-
-var CreateVolumeFromBackupRequest_Tags *smithy.Schema
-
-var CreateVolumeFromBackupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolumeFromBackupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVolumeFromBackupResponse_Volume *smithy.Schema
-
-var CreateVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolumeRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVolumeRequest_ClientRequestToken *smithy.Schema
-
-var CreateVolumeRequest_VolumeType *smithy.Schema
-
-var CreateVolumeRequest_Name *smithy.Schema
-
-var CreateVolumeRequest_OntapConfiguration *smithy.Schema
-
-var CreateVolumeRequest_Tags *smithy.Schema
-
-var CreateVolumeRequest_OpenZFSConfiguration *smithy.Schema
-
-var CreateVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "CreateVolumeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVolumeResponse_Volume *smithy.Schema
-
-var DeleteBackupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteBackupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBackupRequest_BackupId *smithy.Schema
-
-var DeleteBackupRequest_ClientRequestToken *smithy.Schema
-
-var DeleteBackupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteBackupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBackupResponse_BackupId *smithy.Schema
-
-var DeleteBackupResponse_Lifecycle *smithy.Schema
-
-var DeleteDataRepositoryAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteDataRepositoryAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteDataRepositoryAssociationRequest_AssociationId *smithy.Schema
-
-var DeleteDataRepositoryAssociationRequest_ClientRequestToken *smithy.Schema
-
-var DeleteDataRepositoryAssociationRequest_DeleteDataInFileSystem *smithy.Schema
-
-var DeleteDataRepositoryAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteDataRepositoryAssociationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteDataRepositoryAssociationResponse_AssociationId *smithy.Schema
-
-var DeleteDataRepositoryAssociationResponse_Lifecycle *smithy.Schema
-
-var DeleteDataRepositoryAssociationResponse_DeleteDataInFileSystem *smithy.Schema
-
-var DeleteFileCacheRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileCacheRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileCacheRequest_FileCacheId *smithy.Schema
-
-var DeleteFileCacheRequest_ClientRequestToken *smithy.Schema
-
-var DeleteFileCacheResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileCacheResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFileCacheResponse_FileCacheId *smithy.Schema
-
-var DeleteFileCacheResponse_Lifecycle *smithy.Schema
-
-var DeleteFileSystemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteFileSystemRequest_FileSystemId *smithy.Schema
-
-var DeleteFileSystemRequest_ClientRequestToken *smithy.Schema
-
-var DeleteFileSystemRequest_WindowsConfiguration *smithy.Schema
-
-var DeleteFileSystemRequest_LustreConfiguration *smithy.Schema
-
-var DeleteFileSystemRequest_OpenZFSConfiguration *smithy.Schema
-
-var DeleteFileSystemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteFileSystemResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteFileSystemResponse_FileSystemId *smithy.Schema
-
-var DeleteFileSystemResponse_Lifecycle *smithy.Schema
-
-var DeleteFileSystemResponse_WindowsResponse *smithy.Schema
-
-var DeleteFileSystemResponse_LustreResponse *smithy.Schema
-
-var DeleteFileSystemResponse_OpenZFSResponse *smithy.Schema
-
-var DeleteSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteSnapshotRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSnapshotRequest_ClientRequestToken *smithy.Schema
-
-var DeleteSnapshotRequest_SnapshotId *smithy.Schema
-
-var DeleteSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteSnapshotResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSnapshotResponse_SnapshotId *smithy.Schema
-
-var DeleteSnapshotResponse_Lifecycle *smithy.Schema
-
-var DeleteStorageVirtualMachineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteStorageVirtualMachineRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteStorageVirtualMachineRequest_ClientRequestToken *smithy.Schema
-
-var DeleteStorageVirtualMachineRequest_StorageVirtualMachineId *smithy.Schema
-
-var DeleteStorageVirtualMachineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteStorageVirtualMachineResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteStorageVirtualMachineResponse_StorageVirtualMachineId *smithy.Schema
-
-var DeleteStorageVirtualMachineResponse_Lifecycle *smithy.Schema
-
-var DeleteVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolumeRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteVolumeRequest_ClientRequestToken *smithy.Schema
-
-var DeleteVolumeRequest_VolumeId *smithy.Schema
-
-var DeleteVolumeRequest_OntapConfiguration *smithy.Schema
-
-var DeleteVolumeRequest_OpenZFSConfiguration *smithy.Schema
-
-var DeleteVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DeleteVolumeResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVolumeResponse_VolumeId *smithy.Schema
-
-var DeleteVolumeResponse_Lifecycle *smithy.Schema
-
-var DeleteVolumeResponse_OntapResponse *smithy.Schema
-
-var DescribeBackupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeBackupsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeBackupsRequest_BackupIds *smithy.Schema
-
-var DescribeBackupsRequest_Filters *smithy.Schema
-
-var DescribeBackupsRequest_MaxResults *smithy.Schema
-
-var DescribeBackupsRequest_NextToken *smithy.Schema
-
-var DescribeBackupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeBackupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBackupsResponse_Backups *smithy.Schema
-
-var DescribeBackupsResponse_NextToken *smithy.Schema
-
-var DescribeDataRepositoryAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeDataRepositoryAssociationsRequest_AssociationIds *smithy.Schema
-
-var DescribeDataRepositoryAssociationsRequest_Filters *smithy.Schema
-
-var DescribeDataRepositoryAssociationsRequest_MaxResults *smithy.Schema
-
-var DescribeDataRepositoryAssociationsRequest_NextToken *smithy.Schema
-
-var DescribeDataRepositoryAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDataRepositoryAssociationsResponse_Associations *smithy.Schema
-
-var DescribeDataRepositoryAssociationsResponse_NextToken *smithy.Schema
-
-var DescribeDataRepositoryTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryTasksRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeDataRepositoryTasksRequest_TaskIds *smithy.Schema
-
-var DescribeDataRepositoryTasksRequest_Filters *smithy.Schema
-
-var DescribeDataRepositoryTasksRequest_MaxResults *smithy.Schema
-
-var DescribeDataRepositoryTasksRequest_NextToken *smithy.Schema
-
-var DescribeDataRepositoryTasksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeDataRepositoryTasksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDataRepositoryTasksResponse_DataRepositoryTasks *smithy.Schema
-
-var DescribeDataRepositoryTasksResponse_NextToken *smithy.Schema
-
-var DescribeFileCachesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileCachesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFileCachesRequest_FileCacheIds *smithy.Schema
-
-var DescribeFileCachesRequest_MaxResults *smithy.Schema
-
-var DescribeFileCachesRequest_NextToken *smithy.Schema
-
-var DescribeFileCachesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileCachesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFileCachesResponse_FileCaches *smithy.Schema
-
-var DescribeFileCachesResponse_NextToken *smithy.Schema
-
-var DescribeFileSystemAliasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystemAliasesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeFileSystemAliasesRequest_ClientRequestToken *smithy.Schema
-
-var DescribeFileSystemAliasesRequest_FileSystemId *smithy.Schema
-
-var DescribeFileSystemAliasesRequest_MaxResults *smithy.Schema
-
-var DescribeFileSystemAliasesRequest_NextToken *smithy.Schema
-
-var DescribeFileSystemAliasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystemAliasesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFileSystemAliasesResponse_Aliases *smithy.Schema
-
-var DescribeFileSystemAliasesResponse_NextToken *smithy.Schema
-
-var DescribeFileSystemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystemsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFileSystemsRequest_FileSystemIds *smithy.Schema
-
-var DescribeFileSystemsRequest_MaxResults *smithy.Schema
-
-var DescribeFileSystemsRequest_NextToken *smithy.Schema
-
-var DescribeFileSystemsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeFileSystemsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFileSystemsResponse_FileSystems *smithy.Schema
-
-var DescribeFileSystemsResponse_NextToken *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeS3AccessPointAttachmentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeS3AccessPointAttachmentsRequest_Names *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsRequest_Filters *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsRequest_MaxResults *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsRequest_NextToken *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeS3AccessPointAttachmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeS3AccessPointAttachmentsResponse_S3AccessPointAttachments *smithy.Schema
-
-var DescribeS3AccessPointAttachmentsResponse_NextToken *smithy.Schema
-
-var DescribeSharedVpcConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSharedVpcConfigurationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeSharedVpcConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSharedVpcConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts *smithy.Schema
-
-var DescribeSnapshotsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSnapshotsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeSnapshotsRequest_SnapshotIds *smithy.Schema
-
-var DescribeSnapshotsRequest_Filters *smithy.Schema
-
-var DescribeSnapshotsRequest_MaxResults *smithy.Schema
-
-var DescribeSnapshotsRequest_NextToken *smithy.Schema
-
-var DescribeSnapshotsRequest_IncludeShared *smithy.Schema
-
-var DescribeSnapshotsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeSnapshotsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSnapshotsResponse_Snapshots *smithy.Schema
-
-var DescribeSnapshotsResponse_NextToken *smithy.Schema
-
-var DescribeStorageVirtualMachinesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeStorageVirtualMachinesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeStorageVirtualMachinesRequest_StorageVirtualMachineIds *smithy.Schema
-
-var DescribeStorageVirtualMachinesRequest_Filters *smithy.Schema
-
-var DescribeStorageVirtualMachinesRequest_MaxResults *smithy.Schema
-
-var DescribeStorageVirtualMachinesRequest_NextToken *smithy.Schema
-
-var DescribeStorageVirtualMachinesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeStorageVirtualMachinesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStorageVirtualMachinesResponse_StorageVirtualMachines *smithy.Schema
-
-var DescribeStorageVirtualMachinesResponse_NextToken *smithy.Schema
-
-var DescribeVolumesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeVolumesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeVolumesRequest_VolumeIds *smithy.Schema
-
-var DescribeVolumesRequest_Filters *smithy.Schema
-
-var DescribeVolumesRequest_MaxResults *smithy.Schema
-
-var DescribeVolumesRequest_NextToken *smithy.Schema
-
-var DescribeVolumesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DescribeVolumesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeVolumesResponse_Volumes *smithy.Schema
-
-var DescribeVolumesResponse_NextToken *smithy.Schema
-
-var DetachAndDeleteS3AccessPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DetachAndDeleteS3AccessPointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetachAndDeleteS3AccessPointRequest_ClientRequestToken *smithy.Schema
-
-var DetachAndDeleteS3AccessPointRequest_Name *smithy.Schema
-
-var DetachAndDeleteS3AccessPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DetachAndDeleteS3AccessPointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DetachAndDeleteS3AccessPointResponse_Lifecycle *smithy.Schema
-
-var DetachAndDeleteS3AccessPointResponse_Name *smithy.Schema
-
-var DisassociateFileSystemAliasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DisassociateFileSystemAliasesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateFileSystemAliasesRequest_ClientRequestToken *smithy.Schema
-
-var DisassociateFileSystemAliasesRequest_FileSystemId *smithy.Schema
-
-var DisassociateFileSystemAliasesRequest_Aliases *smithy.Schema
-
-var DisassociateFileSystemAliasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "DisassociateFileSystemAliasesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateFileSystemAliasesResponse_Aliases *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceRequest_MaxResults *smithy.Schema
-
-var ListTagsForResourceRequest_NextToken *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTagsForResourceResponse_NextToken *smithy.Schema
-
-var ReleaseFileSystemNfsV3LocksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReleaseFileSystemNfsV3LocksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ReleaseFileSystemNfsV3LocksRequest_FileSystemId *smithy.Schema
-
-var ReleaseFileSystemNfsV3LocksRequest_ClientRequestToken *smithy.Schema
-
-var ReleaseFileSystemNfsV3LocksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "ReleaseFileSystemNfsV3LocksResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ReleaseFileSystemNfsV3LocksResponse_FileSystem *smithy.Schema
-
-var RestoreVolumeFromSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RestoreVolumeFromSnapshotRequest",
-}, smithy.ShapeTypeStructure, 4)
-var RestoreVolumeFromSnapshotRequest_ClientRequestToken *smithy.Schema
-
-var RestoreVolumeFromSnapshotRequest_VolumeId *smithy.Schema
-
-var RestoreVolumeFromSnapshotRequest_SnapshotId *smithy.Schema
-
-var RestoreVolumeFromSnapshotRequest_Options *smithy.Schema
-
-var RestoreVolumeFromSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "RestoreVolumeFromSnapshotResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RestoreVolumeFromSnapshotResponse_VolumeId *smithy.Schema
-
-var RestoreVolumeFromSnapshotResponse_Lifecycle *smithy.Schema
-
-var RestoreVolumeFromSnapshotResponse_AdministrativeActions *smithy.Schema
-
-var StartMisconfiguredStateRecoveryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StartMisconfiguredStateRecoveryRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartMisconfiguredStateRecoveryRequest_ClientRequestToken *smithy.Schema
-
-var StartMisconfiguredStateRecoveryRequest_FileSystemId *smithy.Schema
-
-var StartMisconfiguredStateRecoveryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "StartMisconfiguredStateRecoveryResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartMisconfiguredStateRecoveryResponse_FileSystem *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDataRepositoryAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateDataRepositoryAssociationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDataRepositoryAssociationRequest_AssociationId *smithy.Schema
-
-var UpdateDataRepositoryAssociationRequest_ClientRequestToken *smithy.Schema
-
-var UpdateDataRepositoryAssociationRequest_ImportedFileChunkSize *smithy.Schema
-
-var UpdateDataRepositoryAssociationRequest_S3 *smithy.Schema
-
-var UpdateDataRepositoryAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateDataRepositoryAssociationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDataRepositoryAssociationResponse_Association *smithy.Schema
-
-var UpdateFileCacheRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileCacheRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateFileCacheRequest_FileCacheId *smithy.Schema
-
-var UpdateFileCacheRequest_ClientRequestToken *smithy.Schema
-
-var UpdateFileCacheRequest_LustreConfiguration *smithy.Schema
-
-var UpdateFileCacheResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileCacheResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFileCacheResponse_FileCache *smithy.Schema
-
-var UpdateFileSystemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateFileSystemRequest_FileSystemId *smithy.Schema
-
-var UpdateFileSystemRequest_ClientRequestToken *smithy.Schema
-
-var UpdateFileSystemRequest_StorageCapacity *smithy.Schema
-
-var UpdateFileSystemRequest_WindowsConfiguration *smithy.Schema
-
-var UpdateFileSystemRequest_LustreConfiguration *smithy.Schema
-
-var UpdateFileSystemRequest_OntapConfiguration *smithy.Schema
-
-var UpdateFileSystemRequest_OpenZFSConfiguration *smithy.Schema
-
-var UpdateFileSystemRequest_StorageType *smithy.Schema
-
-var UpdateFileSystemRequest_FileSystemTypeVersion *smithy.Schema
-
-var UpdateFileSystemRequest_NetworkType *smithy.Schema
-
-var UpdateFileSystemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateFileSystemResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFileSystemResponse_FileSystem *smithy.Schema
-
-var UpdateSharedVpcConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSharedVpcConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSharedVpcConfigurationRequest_EnableFsxRouteTableUpdatesFromParticipantAccounts *smithy.Schema
-
-var UpdateSharedVpcConfigurationRequest_ClientRequestToken *smithy.Schema
-
-var UpdateSharedVpcConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSharedVpcConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts *smithy.Schema
-
-var UpdateSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSnapshotRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSnapshotRequest_ClientRequestToken *smithy.Schema
-
-var UpdateSnapshotRequest_Name *smithy.Schema
-
-var UpdateSnapshotRequest_SnapshotId *smithy.Schema
-
-var UpdateSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateSnapshotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSnapshotResponse_Snapshot *smithy.Schema
-
-var UpdateStorageVirtualMachineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateStorageVirtualMachineRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateStorageVirtualMachineRequest_ActiveDirectoryConfiguration *smithy.Schema
-
-var UpdateStorageVirtualMachineRequest_ClientRequestToken *smithy.Schema
-
-var UpdateStorageVirtualMachineRequest_StorageVirtualMachineId *smithy.Schema
-
-var UpdateStorageVirtualMachineRequest_SvmAdminPassword *smithy.Schema
-
-var UpdateStorageVirtualMachineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateStorageVirtualMachineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateStorageVirtualMachineResponse_StorageVirtualMachine *smithy.Schema
-
-var UpdateVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateVolumeRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVolumeRequest_ClientRequestToken *smithy.Schema
-
-var UpdateVolumeRequest_VolumeId *smithy.Schema
-
-var UpdateVolumeRequest_OntapConfiguration *smithy.Schema
-
-var UpdateVolumeRequest_Name *smithy.Schema
-
-var UpdateVolumeRequest_OpenZFSConfiguration *smithy.Schema
-
-var UpdateVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fsx",
-	Name:      "UpdateVolumeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVolumeResponse_Volume *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessPointAlreadyOwnedByYou_ErrorCode = AccessPointAlreadyOwnedByYou.AddMember("ErrorCode", _ErrorCode)
-
-	AccessPointAlreadyOwnedByYou_Message = AccessPointAlreadyOwnedByYou.AddMember("Message", _ErrorMessage)
-
-	ActiveDirectoryBackupAttributes_DomainName = ActiveDirectoryBackupAttributes.AddMember("DomainName", _ActiveDirectoryFullyQualifiedName)
-
-	ActiveDirectoryBackupAttributes_ActiveDirectoryId = ActiveDirectoryBackupAttributes.AddMember("ActiveDirectoryId", _DirectoryId)
-
-	ActiveDirectoryBackupAttributes_ResourceARN = ActiveDirectoryBackupAttributes.AddMember("ResourceARN", _ResourceARN)
-
-	ActiveDirectoryErrorType_DOMAIN_NOT_FOUND = ActiveDirectoryErrorType.AddMember("DOMAIN_NOT_FOUND", smithyprelude.Unit)
-
-	ActiveDirectoryErrorType_INCOMPATIBLE_DOMAIN_MODE = ActiveDirectoryErrorType.AddMember("INCOMPATIBLE_DOMAIN_MODE", smithyprelude.Unit)
-
-	ActiveDirectoryErrorType_WRONG_VPC = ActiveDirectoryErrorType.AddMember("WRONG_VPC", smithyprelude.Unit)
-
-	ActiveDirectoryErrorType_INVALID_NETWORK_TYPE = ActiveDirectoryErrorType.AddMember("INVALID_NETWORK_TYPE", smithyprelude.Unit)
-
-	ActiveDirectoryErrorType_INVALID_DOMAIN_STAGE = ActiveDirectoryErrorType.AddMember("INVALID_DOMAIN_STAGE", smithyprelude.Unit)
-
-	ActiveDirectoryError_ActiveDirectoryId = ActiveDirectoryError.AddMember("ActiveDirectoryId", _DirectoryId)
-
-	ActiveDirectoryError_Type = ActiveDirectoryError.AddMember("Type", ActiveDirectoryErrorType)
-
-	ActiveDirectoryError_Message = ActiveDirectoryError.AddMember("Message", _ErrorMessage)
-
-	AdministrativeActionType_FILE_SYSTEM_UPDATE = AdministrativeActionType.AddMember("FILE_SYSTEM_UPDATE", smithyprelude.Unit)
-
-	AdministrativeActionType_STORAGE_OPTIMIZATION = AdministrativeActionType.AddMember("STORAGE_OPTIMIZATION", smithyprelude.Unit)
-
-	AdministrativeActionType_FILE_SYSTEM_ALIAS_ASSOCIATION = AdministrativeActionType.AddMember("FILE_SYSTEM_ALIAS_ASSOCIATION", smithyprelude.Unit)
-
-	AdministrativeActionType_FILE_SYSTEM_ALIAS_DISASSOCIATION = AdministrativeActionType.AddMember("FILE_SYSTEM_ALIAS_DISASSOCIATION", smithyprelude.Unit)
-
-	AdministrativeActionType_VOLUME_UPDATE = AdministrativeActionType.AddMember("VOLUME_UPDATE", smithyprelude.Unit)
-
-	AdministrativeActionType_SNAPSHOT_UPDATE = AdministrativeActionType.AddMember("SNAPSHOT_UPDATE", smithyprelude.Unit)
-
-	AdministrativeActionType_RELEASE_NFS_V3_LOCKS = AdministrativeActionType.AddMember("RELEASE_NFS_V3_LOCKS", smithyprelude.Unit)
-
-	AdministrativeActionType_VOLUME_RESTORE = AdministrativeActionType.AddMember("VOLUME_RESTORE", smithyprelude.Unit)
-
-	AdministrativeActionType_THROUGHPUT_OPTIMIZATION = AdministrativeActionType.AddMember("THROUGHPUT_OPTIMIZATION", smithyprelude.Unit)
-
-	AdministrativeActionType_IOPS_OPTIMIZATION = AdministrativeActionType.AddMember("IOPS_OPTIMIZATION", smithyprelude.Unit)
-
-	AdministrativeActionType_STORAGE_TYPE_OPTIMIZATION = AdministrativeActionType.AddMember("STORAGE_TYPE_OPTIMIZATION", smithyprelude.Unit)
-
-	AdministrativeActionType_MISCONFIGURED_STATE_RECOVERY = AdministrativeActionType.AddMember("MISCONFIGURED_STATE_RECOVERY", smithyprelude.Unit)
-
-	AdministrativeActionType_VOLUME_UPDATE_WITH_SNAPSHOT = AdministrativeActionType.AddMember("VOLUME_UPDATE_WITH_SNAPSHOT", smithyprelude.Unit)
-
-	AdministrativeActionType_VOLUME_INITIALIZE_WITH_SNAPSHOT = AdministrativeActionType.AddMember("VOLUME_INITIALIZE_WITH_SNAPSHOT", smithyprelude.Unit)
-
-	AdministrativeActionType_DOWNLOAD_DATA_FROM_BACKUP = AdministrativeActionType.AddMember("DOWNLOAD_DATA_FROM_BACKUP", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	Status_IN_PROGRESS = Status.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	Status_PENDING = Status.AddMember("PENDING", smithyprelude.Unit)
-
-	Status_COMPLETED = Status.AddMember("COMPLETED", smithyprelude.Unit)
-
-	Status_UPDATED_OPTIMIZING = Status.AddMember("UPDATED_OPTIMIZING", smithyprelude.Unit)
-
-	Status_OPTIMIZING = Status.AddMember("OPTIMIZING", smithyprelude.Unit)
-
-	Status_PAUSED = Status.AddMember("PAUSED", smithyprelude.Unit)
-
-	Status_CANCELLED = Status.AddMember("CANCELLED", smithyprelude.Unit)
-
-	FileSystemType_WINDOWS = FileSystemType.AddMember("WINDOWS", smithyprelude.Unit)
-
-	FileSystemType_LUSTRE = FileSystemType.AddMember("LUSTRE", smithyprelude.Unit)
-
-	FileSystemType_ONTAP = FileSystemType.AddMember("ONTAP", smithyprelude.Unit)
-
-	FileSystemType_OPENZFS = FileSystemType.AddMember("OPENZFS", smithyprelude.Unit)
-
-	FileSystemLifecycle_AVAILABLE = FileSystemLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	FileSystemLifecycle_CREATING = FileSystemLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	FileSystemLifecycle_FAILED = FileSystemLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	FileSystemLifecycle_DELETING = FileSystemLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	FileSystemLifecycle_MISCONFIGURED = FileSystemLifecycle.AddMember("MISCONFIGURED", smithyprelude.Unit)
-
-	FileSystemLifecycle_UPDATING = FileSystemLifecycle.AddMember("UPDATING", smithyprelude.Unit)
-
-	FileSystemLifecycle_MISCONFIGURED_UNAVAILABLE = FileSystemLifecycle.AddMember("MISCONFIGURED_UNAVAILABLE", smithyprelude.Unit)
-
-	FileSystemFailureDetails_Message = FileSystemFailureDetails.AddMember("Message", _ErrorMessage)
-
-	StorageType_SSD = StorageType.AddMember("SSD", smithyprelude.Unit)
-
-	StorageType_HDD = StorageType.AddMember("HDD", smithyprelude.Unit)
-
-	StorageType_INTELLIGENT_TIERING = StorageType.AddMember("INTELLIGENT_TIERING", smithyprelude.Unit)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	_NetworkInterfaceIds_member = _NetworkInterfaceIds.AddMember("member", _NetworkInterfaceId)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	_DnsIps_member = _DnsIps.AddMember("member", _IpAddress)
-
-	SelfManagedActiveDirectoryAttributes_DomainName = SelfManagedActiveDirectoryAttributes.AddMember("DomainName", _ActiveDirectoryFullyQualifiedName)
-
-	SelfManagedActiveDirectoryAttributes_OrganizationalUnitDistinguishedName = SelfManagedActiveDirectoryAttributes.AddMember("OrganizationalUnitDistinguishedName", _OrganizationalUnitDistinguishedName)
-
-	SelfManagedActiveDirectoryAttributes_FileSystemAdministratorsGroup = SelfManagedActiveDirectoryAttributes.AddMember("FileSystemAdministratorsGroup", _FileSystemAdministratorsGroupName)
-
-	SelfManagedActiveDirectoryAttributes_UserName = SelfManagedActiveDirectoryAttributes.AddMember("UserName", _DirectoryUserName)
-
-	SelfManagedActiveDirectoryAttributes_DnsIps = SelfManagedActiveDirectoryAttributes.AddMember("DnsIps", _DnsIps)
-
-	SelfManagedActiveDirectoryAttributes_DomainJoinServiceAccountSecret = SelfManagedActiveDirectoryAttributes.AddMember("DomainJoinServiceAccountSecret", _CustomerSecretsManagerARN)
-
-	WindowsDeploymentType_MULTI_AZ_1 = WindowsDeploymentType.AddMember("MULTI_AZ_1", smithyprelude.Unit)
-
-	WindowsDeploymentType_SINGLE_AZ_1 = WindowsDeploymentType.AddMember("SINGLE_AZ_1", smithyprelude.Unit)
-
-	WindowsDeploymentType_SINGLE_AZ_2 = WindowsDeploymentType.AddMember("SINGLE_AZ_2", smithyprelude.Unit)
-
-	FileSystemMaintenanceOperation_PATCHING = FileSystemMaintenanceOperation.AddMember("PATCHING", smithyprelude.Unit)
-
-	FileSystemMaintenanceOperation_BACKING_UP = FileSystemMaintenanceOperation.AddMember("BACKING_UP", smithyprelude.Unit)
-
-	_FileSystemMaintenanceOperations_member = _FileSystemMaintenanceOperations.AddMember("member", FileSystemMaintenanceOperation)
-
-	AliasLifecycle_AVAILABLE = AliasLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	AliasLifecycle_CREATING = AliasLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	AliasLifecycle_DELETING = AliasLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	AliasLifecycle_CREATE_FAILED = AliasLifecycle.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	AliasLifecycle_DELETE_FAILED = AliasLifecycle.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	Alias_Name = Alias.AddMember("Name", _AlternateDNSName)
-
-	Alias_Lifecycle = Alias.AddMember("Lifecycle", AliasLifecycle)
-
-	_Aliases_member = _Aliases.AddMember("member", Alias)
-
-	WindowsAccessAuditLogLevel_DISABLED = WindowsAccessAuditLogLevel.AddMember("DISABLED", smithyprelude.Unit)
-
-	WindowsAccessAuditLogLevel_SUCCESS_ONLY = WindowsAccessAuditLogLevel.AddMember("SUCCESS_ONLY", smithyprelude.Unit)
-
-	WindowsAccessAuditLogLevel_FAILURE_ONLY = WindowsAccessAuditLogLevel.AddMember("FAILURE_ONLY", smithyprelude.Unit)
-
-	WindowsAccessAuditLogLevel_SUCCESS_AND_FAILURE = WindowsAccessAuditLogLevel.AddMember("SUCCESS_AND_FAILURE", smithyprelude.Unit)
-
-	WindowsAuditLogConfiguration_FileAccessAuditLogLevel = WindowsAuditLogConfiguration.AddMember("FileAccessAuditLogLevel", WindowsAccessAuditLogLevel)
-
-	WindowsAuditLogConfiguration_FileShareAccessAuditLogLevel = WindowsAuditLogConfiguration.AddMember("FileShareAccessAuditLogLevel", WindowsAccessAuditLogLevel)
-
-	WindowsAuditLogConfiguration_AuditLogDestination = WindowsAuditLogConfiguration.AddMember("AuditLogDestination", _GeneralARN)
-
-	DiskIopsConfigurationMode_AUTOMATIC = DiskIopsConfigurationMode.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	DiskIopsConfigurationMode_USER_PROVISIONED = DiskIopsConfigurationMode.AddMember("USER_PROVISIONED", smithyprelude.Unit)
-
-	DiskIopsConfiguration_Mode = DiskIopsConfiguration.AddMember("Mode", DiskIopsConfigurationMode)
-
-	DiskIopsConfiguration_Iops = DiskIopsConfiguration.AddMember("Iops", _Iops)
-
-	WindowsFsrmConfiguration_FsrmServiceEnabled = WindowsFsrmConfiguration.AddMember("FsrmServiceEnabled", _Flag)
-
-	WindowsFsrmConfiguration_EventLogDestination = WindowsFsrmConfiguration.AddMember("EventLogDestination", _GeneralARN)
-
-	WindowsFileSystemConfiguration_ActiveDirectoryId = WindowsFileSystemConfiguration.AddMember("ActiveDirectoryId", _DirectoryId)
-
-	WindowsFileSystemConfiguration_SelfManagedActiveDirectoryConfiguration = WindowsFileSystemConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryAttributes)
-
-	WindowsFileSystemConfiguration_DeploymentType = WindowsFileSystemConfiguration.AddMember("DeploymentType", WindowsDeploymentType)
-
-	WindowsFileSystemConfiguration_RemoteAdministrationEndpoint = WindowsFileSystemConfiguration.AddMember("RemoteAdministrationEndpoint", _DNSName)
-
-	WindowsFileSystemConfiguration_PreferredSubnetId = WindowsFileSystemConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	WindowsFileSystemConfiguration_PreferredFileServerIp = WindowsFileSystemConfiguration.AddMember("PreferredFileServerIp", _IpAddress)
-
-	WindowsFileSystemConfiguration_ThroughputCapacity = WindowsFileSystemConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	WindowsFileSystemConfiguration_MaintenanceOperationsInProgress = WindowsFileSystemConfiguration.AddMember("MaintenanceOperationsInProgress", _FileSystemMaintenanceOperations)
-
-	WindowsFileSystemConfiguration_WeeklyMaintenanceStartTime = WindowsFileSystemConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	WindowsFileSystemConfiguration_DailyAutomaticBackupStartTime = WindowsFileSystemConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	WindowsFileSystemConfiguration_AutomaticBackupRetentionDays = WindowsFileSystemConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	WindowsFileSystemConfiguration_CopyTagsToBackups = WindowsFileSystemConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	WindowsFileSystemConfiguration_Aliases = WindowsFileSystemConfiguration.AddMember("Aliases", _Aliases)
-
-	WindowsFileSystemConfiguration_AuditLogConfiguration = WindowsFileSystemConfiguration.AddMember("AuditLogConfiguration", WindowsAuditLogConfiguration)
-
-	WindowsFileSystemConfiguration_DiskIopsConfiguration = WindowsFileSystemConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	WindowsFileSystemConfiguration_PreferredFileServerIpv6 = WindowsFileSystemConfiguration.AddMember("PreferredFileServerIpv6", _IpAddress)
-
-	WindowsFileSystemConfiguration_FsrmConfiguration = WindowsFileSystemConfiguration.AddMember("FsrmConfiguration", WindowsFsrmConfiguration)
-
-	DataRepositoryLifecycle_CREATING = DataRepositoryLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	DataRepositoryLifecycle_AVAILABLE = DataRepositoryLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DataRepositoryLifecycle_MISCONFIGURED = DataRepositoryLifecycle.AddMember("MISCONFIGURED", smithyprelude.Unit)
-
-	DataRepositoryLifecycle_UPDATING = DataRepositoryLifecycle.AddMember("UPDATING", smithyprelude.Unit)
-
-	DataRepositoryLifecycle_DELETING = DataRepositoryLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	DataRepositoryLifecycle_FAILED = DataRepositoryLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	AutoImportPolicyType_NONE = AutoImportPolicyType.AddMember("NONE", smithyprelude.Unit)
-
-	AutoImportPolicyType_NEW = AutoImportPolicyType.AddMember("NEW", smithyprelude.Unit)
-
-	AutoImportPolicyType_NEW_CHANGED = AutoImportPolicyType.AddMember("NEW_CHANGED", smithyprelude.Unit)
-
-	AutoImportPolicyType_NEW_CHANGED_DELETED = AutoImportPolicyType.AddMember("NEW_CHANGED_DELETED", smithyprelude.Unit)
-
-	DataRepositoryFailureDetails_Message = DataRepositoryFailureDetails.AddMember("Message", _ErrorMessage)
-
-	DataRepositoryConfiguration_Lifecycle = DataRepositoryConfiguration.AddMember("Lifecycle", DataRepositoryLifecycle)
-
-	DataRepositoryConfiguration_ImportPath = DataRepositoryConfiguration.AddMember("ImportPath", _ArchivePath)
-
-	DataRepositoryConfiguration_ExportPath = DataRepositoryConfiguration.AddMember("ExportPath", _ArchivePath)
-
-	DataRepositoryConfiguration_ImportedFileChunkSize = DataRepositoryConfiguration.AddMember("ImportedFileChunkSize", _Megabytes)
-
-	DataRepositoryConfiguration_AutoImportPolicy = DataRepositoryConfiguration.AddMember("AutoImportPolicy", AutoImportPolicyType)
-
-	DataRepositoryConfiguration_FailureDetails = DataRepositoryConfiguration.AddMember("FailureDetails", DataRepositoryFailureDetails)
-
-	LustreDeploymentType_SCRATCH_1 = LustreDeploymentType.AddMember("SCRATCH_1", smithyprelude.Unit)
-
-	LustreDeploymentType_SCRATCH_2 = LustreDeploymentType.AddMember("SCRATCH_2", smithyprelude.Unit)
-
-	LustreDeploymentType_PERSISTENT_1 = LustreDeploymentType.AddMember("PERSISTENT_1", smithyprelude.Unit)
-
-	LustreDeploymentType_PERSISTENT_2 = LustreDeploymentType.AddMember("PERSISTENT_2", smithyprelude.Unit)
-
-	DriveCacheType_NONE = DriveCacheType.AddMember("NONE", smithyprelude.Unit)
-
-	DriveCacheType_READ = DriveCacheType.AddMember("READ", smithyprelude.Unit)
-
-	DataCompressionType_NONE = DataCompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	DataCompressionType_LZ4 = DataCompressionType.AddMember("LZ4", smithyprelude.Unit)
-
-	LustreAccessAuditLogLevel_DISABLED = LustreAccessAuditLogLevel.AddMember("DISABLED", smithyprelude.Unit)
-
-	LustreAccessAuditLogLevel_WARN_ONLY = LustreAccessAuditLogLevel.AddMember("WARN_ONLY", smithyprelude.Unit)
-
-	LustreAccessAuditLogLevel_ERROR_ONLY = LustreAccessAuditLogLevel.AddMember("ERROR_ONLY", smithyprelude.Unit)
-
-	LustreAccessAuditLogLevel_WARN_ERROR = LustreAccessAuditLogLevel.AddMember("WARN_ERROR", smithyprelude.Unit)
-
-	LustreLogConfiguration_Level = LustreLogConfiguration.AddMember("Level", LustreAccessAuditLogLevel)
-
-	LustreLogConfiguration_Destination = LustreLogConfiguration.AddMember("Destination", _GeneralARN)
-
-	_LustreNoSquashNids_member = _LustreNoSquashNids.AddMember("member", _LustreNoSquashNid)
-
-	LustreRootSquashConfiguration_RootSquash = LustreRootSquashConfiguration.AddMember("RootSquash", _LustreRootSquash)
-
-	LustreRootSquashConfiguration_NoSquashNids = LustreRootSquashConfiguration.AddMember("NoSquashNids", _LustreNoSquashNids)
-
-	MetadataConfigurationMode_AUTOMATIC = MetadataConfigurationMode.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	MetadataConfigurationMode_USER_PROVISIONED = MetadataConfigurationMode.AddMember("USER_PROVISIONED", smithyprelude.Unit)
-
-	FileSystemLustreMetadataConfiguration_Iops = FileSystemLustreMetadataConfiguration.AddMember("Iops", _MetadataIops)
-
-	FileSystemLustreMetadataConfiguration_Mode = FileSystemLustreMetadataConfiguration.AddMember("Mode", MetadataConfigurationMode)
-
-	LustreReadCacheSizingMode_NO_CACHE = LustreReadCacheSizingMode.AddMember("NO_CACHE", smithyprelude.Unit)
-
-	LustreReadCacheSizingMode_USER_PROVISIONED = LustreReadCacheSizingMode.AddMember("USER_PROVISIONED", smithyprelude.Unit)
-
-	LustreReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY = LustreReadCacheSizingMode.AddMember("PROPORTIONAL_TO_THROUGHPUT_CAPACITY", smithyprelude.Unit)
-
-	LustreReadCacheConfiguration_SizingMode = LustreReadCacheConfiguration.AddMember("SizingMode", LustreReadCacheSizingMode)
-
-	LustreReadCacheConfiguration_SizeGiB = LustreReadCacheConfiguration.AddMember("SizeGiB", _StorageCapacity)
-
-	LustreFileSystemConfiguration_WeeklyMaintenanceStartTime = LustreFileSystemConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	LustreFileSystemConfiguration_DataRepositoryConfiguration = LustreFileSystemConfiguration.AddMember("DataRepositoryConfiguration", DataRepositoryConfiguration)
-
-	LustreFileSystemConfiguration_DeploymentType = LustreFileSystemConfiguration.AddMember("DeploymentType", LustreDeploymentType)
-
-	LustreFileSystemConfiguration_PerUnitStorageThroughput = LustreFileSystemConfiguration.AddMember("PerUnitStorageThroughput", _PerUnitStorageThroughput)
-
-	LustreFileSystemConfiguration_MountName = LustreFileSystemConfiguration.AddMember("MountName", _LustreFileSystemMountName)
-
-	LustreFileSystemConfiguration_DailyAutomaticBackupStartTime = LustreFileSystemConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	LustreFileSystemConfiguration_AutomaticBackupRetentionDays = LustreFileSystemConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	LustreFileSystemConfiguration_CopyTagsToBackups = LustreFileSystemConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	LustreFileSystemConfiguration_DriveCacheType = LustreFileSystemConfiguration.AddMember("DriveCacheType", DriveCacheType)
-
-	LustreFileSystemConfiguration_DataCompressionType = LustreFileSystemConfiguration.AddMember("DataCompressionType", DataCompressionType)
-
-	LustreFileSystemConfiguration_LogConfiguration = LustreFileSystemConfiguration.AddMember("LogConfiguration", LustreLogConfiguration)
-
-	LustreFileSystemConfiguration_RootSquashConfiguration = LustreFileSystemConfiguration.AddMember("RootSquashConfiguration", LustreRootSquashConfiguration)
-
-	LustreFileSystemConfiguration_MetadataConfiguration = LustreFileSystemConfiguration.AddMember("MetadataConfiguration", FileSystemLustreMetadataConfiguration)
-
-	LustreFileSystemConfiguration_EfaEnabled = LustreFileSystemConfiguration.AddMember("EfaEnabled", _Flag)
-
-	LustreFileSystemConfiguration_ThroughputCapacity = LustreFileSystemConfiguration.AddMember("ThroughputCapacity", _ThroughputCapacityMbps)
-
-	LustreFileSystemConfiguration_DataReadCacheConfiguration = LustreFileSystemConfiguration.AddMember("DataReadCacheConfiguration", LustreReadCacheConfiguration)
-
-	_AdministrativeActions_member = _AdministrativeActions.AddMember("member", AdministrativeAction)
-
-	OntapDeploymentType_MULTI_AZ_1 = OntapDeploymentType.AddMember("MULTI_AZ_1", smithyprelude.Unit)
-
-	OntapDeploymentType_SINGLE_AZ_1 = OntapDeploymentType.AddMember("SINGLE_AZ_1", smithyprelude.Unit)
-
-	OntapDeploymentType_SINGLE_AZ_2 = OntapDeploymentType.AddMember("SINGLE_AZ_2", smithyprelude.Unit)
-
-	OntapDeploymentType_MULTI_AZ_2 = OntapDeploymentType.AddMember("MULTI_AZ_2", smithyprelude.Unit)
-
-	_OntapEndpointIpAddresses_member = _OntapEndpointIpAddresses.AddMember("member", _IpAddress)
-
-	FileSystemEndpoint_DNSName = FileSystemEndpoint.AddMember("DNSName", _DNSName)
-
-	FileSystemEndpoint_IpAddresses = FileSystemEndpoint.AddMember("IpAddresses", _OntapEndpointIpAddresses)
-
-	FileSystemEndpoint_Ipv6Addresses = FileSystemEndpoint.AddMember("Ipv6Addresses", _OntapEndpointIpAddresses)
-
-	FileSystemEndpoints_Intercluster = FileSystemEndpoints.AddMember("Intercluster", FileSystemEndpoint)
-
-	FileSystemEndpoints_Management = FileSystemEndpoints.AddMember("Management", FileSystemEndpoint)
-
-	_RouteTableIds_member = _RouteTableIds.AddMember("member", _RouteTableId)
-
-	OntapFileSystemConfiguration_AutomaticBackupRetentionDays = OntapFileSystemConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	OntapFileSystemConfiguration_DailyAutomaticBackupStartTime = OntapFileSystemConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	OntapFileSystemConfiguration_DeploymentType = OntapFileSystemConfiguration.AddMember("DeploymentType", OntapDeploymentType)
-
-	OntapFileSystemConfiguration_EndpointIpAddressRange = OntapFileSystemConfiguration.AddMember("EndpointIpAddressRange", _IpAddressRange)
-
-	OntapFileSystemConfiguration_Endpoints = OntapFileSystemConfiguration.AddMember("Endpoints", FileSystemEndpoints)
-
-	OntapFileSystemConfiguration_DiskIopsConfiguration = OntapFileSystemConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	OntapFileSystemConfiguration_PreferredSubnetId = OntapFileSystemConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	OntapFileSystemConfiguration_RouteTableIds = OntapFileSystemConfiguration.AddMember("RouteTableIds", _RouteTableIds)
-
-	OntapFileSystemConfiguration_ThroughputCapacity = OntapFileSystemConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	OntapFileSystemConfiguration_WeeklyMaintenanceStartTime = OntapFileSystemConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	OntapFileSystemConfiguration_FsxAdminPassword = OntapFileSystemConfiguration.AddMember("FsxAdminPassword", _AdminPassword)
-
-	OntapFileSystemConfiguration_HAPairs = OntapFileSystemConfiguration.AddMember("HAPairs", _HAPairs)
-
-	OntapFileSystemConfiguration_ThroughputCapacityPerHAPair = OntapFileSystemConfiguration.AddMember("ThroughputCapacityPerHAPair", _ThroughputCapacityPerHAPair)
-
-	OntapFileSystemConfiguration_EndpointIpv6AddressRange = OntapFileSystemConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	OpenZFSDeploymentType_SINGLE_AZ_1 = OpenZFSDeploymentType.AddMember("SINGLE_AZ_1", smithyprelude.Unit)
-
-	OpenZFSDeploymentType_SINGLE_AZ_2 = OpenZFSDeploymentType.AddMember("SINGLE_AZ_2", smithyprelude.Unit)
-
-	OpenZFSDeploymentType_SINGLE_AZ_HA_1 = OpenZFSDeploymentType.AddMember("SINGLE_AZ_HA_1", smithyprelude.Unit)
-
-	OpenZFSDeploymentType_SINGLE_AZ_HA_2 = OpenZFSDeploymentType.AddMember("SINGLE_AZ_HA_2", smithyprelude.Unit)
-
-	OpenZFSDeploymentType_MULTI_AZ_1 = OpenZFSDeploymentType.AddMember("MULTI_AZ_1", smithyprelude.Unit)
-
-	OpenZFSReadCacheSizingMode_NO_CACHE = OpenZFSReadCacheSizingMode.AddMember("NO_CACHE", smithyprelude.Unit)
-
-	OpenZFSReadCacheSizingMode_USER_PROVISIONED = OpenZFSReadCacheSizingMode.AddMember("USER_PROVISIONED", smithyprelude.Unit)
-
-	OpenZFSReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY = OpenZFSReadCacheSizingMode.AddMember("PROPORTIONAL_TO_THROUGHPUT_CAPACITY", smithyprelude.Unit)
-
-	OpenZFSReadCacheConfiguration_SizingMode = OpenZFSReadCacheConfiguration.AddMember("SizingMode", OpenZFSReadCacheSizingMode)
-
-	OpenZFSReadCacheConfiguration_SizeGiB = OpenZFSReadCacheConfiguration.AddMember("SizeGiB", _StorageCapacity)
-
-	OpenZFSFileSystemConfiguration_AutomaticBackupRetentionDays = OpenZFSFileSystemConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	OpenZFSFileSystemConfiguration_CopyTagsToBackups = OpenZFSFileSystemConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	OpenZFSFileSystemConfiguration_CopyTagsToVolumes = OpenZFSFileSystemConfiguration.AddMember("CopyTagsToVolumes", _Flag)
-
-	OpenZFSFileSystemConfiguration_DailyAutomaticBackupStartTime = OpenZFSFileSystemConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	OpenZFSFileSystemConfiguration_DeploymentType = OpenZFSFileSystemConfiguration.AddMember("DeploymentType", OpenZFSDeploymentType)
-
-	OpenZFSFileSystemConfiguration_ThroughputCapacity = OpenZFSFileSystemConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	OpenZFSFileSystemConfiguration_WeeklyMaintenanceStartTime = OpenZFSFileSystemConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	OpenZFSFileSystemConfiguration_DiskIopsConfiguration = OpenZFSFileSystemConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	OpenZFSFileSystemConfiguration_RootVolumeId = OpenZFSFileSystemConfiguration.AddMember("RootVolumeId", _VolumeId)
-
-	OpenZFSFileSystemConfiguration_PreferredSubnetId = OpenZFSFileSystemConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	OpenZFSFileSystemConfiguration_EndpointIpAddressRange = OpenZFSFileSystemConfiguration.AddMember("EndpointIpAddressRange", _IpAddressRange)
-
-	OpenZFSFileSystemConfiguration_EndpointIpv6AddressRange = OpenZFSFileSystemConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	OpenZFSFileSystemConfiguration_RouteTableIds = OpenZFSFileSystemConfiguration.AddMember("RouteTableIds", _RouteTableIds)
-
-	OpenZFSFileSystemConfiguration_EndpointIpAddress = OpenZFSFileSystemConfiguration.AddMember("EndpointIpAddress", _IpAddress)
-
-	OpenZFSFileSystemConfiguration_EndpointIpv6Address = OpenZFSFileSystemConfiguration.AddMember("EndpointIpv6Address", _IpAddress)
-
-	OpenZFSFileSystemConfiguration_ReadCacheConfiguration = OpenZFSFileSystemConfiguration.AddMember("ReadCacheConfiguration", OpenZFSReadCacheConfiguration)
-
-	NetworkType_IPV4 = NetworkType.AddMember("IPV4", smithyprelude.Unit)
-
-	NetworkType_DUAL = NetworkType.AddMember("DUAL", smithyprelude.Unit)
-
-	FileSystem_OwnerId = FileSystem.AddMember("OwnerId", _AWSAccountId)
-
-	FileSystem_CreationTime = FileSystem.AddMember("CreationTime", _CreationTime)
-
-	FileSystem_FileSystemId = FileSystem.AddMember("FileSystemId", _FileSystemId)
-
-	FileSystem_FileSystemType = FileSystem.AddMember("FileSystemType", FileSystemType)
-
-	FileSystem_Lifecycle = FileSystem.AddMember("Lifecycle", FileSystemLifecycle)
-
-	FileSystem_FailureDetails = FileSystem.AddMember("FailureDetails", FileSystemFailureDetails)
-
-	FileSystem_StorageCapacity = FileSystem.AddMember("StorageCapacity", _StorageCapacity)
-
-	FileSystem_StorageType = FileSystem.AddMember("StorageType", StorageType)
-
-	FileSystem_VpcId = FileSystem.AddMember("VpcId", _VpcId)
-
-	FileSystem_SubnetIds = FileSystem.AddMember("SubnetIds", _SubnetIds)
-
-	FileSystem_NetworkInterfaceIds = FileSystem.AddMember("NetworkInterfaceIds", _NetworkInterfaceIds)
-
-	FileSystem_DNSName = FileSystem.AddMember("DNSName", _DNSName)
-
-	FileSystem_KmsKeyId = FileSystem.AddMember("KmsKeyId", _KmsKeyId)
-
-	FileSystem_ResourceARN = FileSystem.AddMember("ResourceARN", _ResourceARN)
-
-	FileSystem_Tags = FileSystem.AddMember("Tags", _Tags)
-
-	FileSystem_WindowsConfiguration = FileSystem.AddMember("WindowsConfiguration", WindowsFileSystemConfiguration)
-
-	FileSystem_LustreConfiguration = FileSystem.AddMember("LustreConfiguration", LustreFileSystemConfiguration)
-
-	FileSystem_AdministrativeActions = FileSystem.AddMember("AdministrativeActions", _AdministrativeActions)
-
-	FileSystem_OntapConfiguration = FileSystem.AddMember("OntapConfiguration", OntapFileSystemConfiguration)
-
-	FileSystem_FileSystemTypeVersion = FileSystem.AddMember("FileSystemTypeVersion", _FileSystemTypeVersion)
-
-	FileSystem_OpenZFSConfiguration = FileSystem.AddMember("OpenZFSConfiguration", OpenZFSFileSystemConfiguration)
-
-	FileSystem_NetworkType = FileSystem.AddMember("NetworkType", NetworkType)
-
-	AdministrativeActionFailureDetails_Message = AdministrativeActionFailureDetails.AddMember("Message", _ErrorMessage)
-
-	VolumeLifecycle_CREATING = VolumeLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	VolumeLifecycle_CREATED = VolumeLifecycle.AddMember("CREATED", smithyprelude.Unit)
-
-	VolumeLifecycle_DELETING = VolumeLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	VolumeLifecycle_FAILED = VolumeLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	VolumeLifecycle_MISCONFIGURED = VolumeLifecycle.AddMember("MISCONFIGURED", smithyprelude.Unit)
-
-	VolumeLifecycle_PENDING = VolumeLifecycle.AddMember("PENDING", smithyprelude.Unit)
-
-	VolumeLifecycle_AVAILABLE = VolumeLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	FlexCacheEndpointType_NONE = FlexCacheEndpointType.AddMember("NONE", smithyprelude.Unit)
-
-	FlexCacheEndpointType_ORIGIN = FlexCacheEndpointType.AddMember("ORIGIN", smithyprelude.Unit)
-
-	FlexCacheEndpointType_CACHE = FlexCacheEndpointType.AddMember("CACHE", smithyprelude.Unit)
-
-	SecurityStyle_UNIX = SecurityStyle.AddMember("UNIX", smithyprelude.Unit)
-
-	SecurityStyle_NTFS = SecurityStyle.AddMember("NTFS", smithyprelude.Unit)
-
-	SecurityStyle_MIXED = SecurityStyle.AddMember("MIXED", smithyprelude.Unit)
-
-	TieringPolicyName_SNAPSHOT_ONLY = TieringPolicyName.AddMember("SNAPSHOT_ONLY", smithyprelude.Unit)
-
-	TieringPolicyName_AUTO = TieringPolicyName.AddMember("AUTO", smithyprelude.Unit)
-
-	TieringPolicyName_ALL = TieringPolicyName.AddMember("ALL", smithyprelude.Unit)
-
-	TieringPolicyName_NONE = TieringPolicyName.AddMember("NONE", smithyprelude.Unit)
-
-	TieringPolicy_CoolingPeriod = TieringPolicy.AddMember("CoolingPeriod", _CoolingPeriod)
-
-	TieringPolicy_Name = TieringPolicy.AddMember("Name", TieringPolicyName)
-
-	OntapVolumeType_RW = OntapVolumeType.AddMember("RW", smithyprelude.Unit)
-
-	OntapVolumeType_DP = OntapVolumeType.AddMember("DP", smithyprelude.Unit)
-
-	OntapVolumeType_LS = OntapVolumeType.AddMember("LS", smithyprelude.Unit)
-
-	AutocommitPeriodType_MINUTES = AutocommitPeriodType.AddMember("MINUTES", smithyprelude.Unit)
-
-	AutocommitPeriodType_HOURS = AutocommitPeriodType.AddMember("HOURS", smithyprelude.Unit)
-
-	AutocommitPeriodType_DAYS = AutocommitPeriodType.AddMember("DAYS", smithyprelude.Unit)
-
-	AutocommitPeriodType_MONTHS = AutocommitPeriodType.AddMember("MONTHS", smithyprelude.Unit)
-
-	AutocommitPeriodType_YEARS = AutocommitPeriodType.AddMember("YEARS", smithyprelude.Unit)
-
-	AutocommitPeriodType_NONE = AutocommitPeriodType.AddMember("NONE", smithyprelude.Unit)
-
-	AutocommitPeriod_Type = AutocommitPeriod.AddMember("Type", AutocommitPeriodType)
-
-	AutocommitPeriod_Value = AutocommitPeriod.AddMember("Value", _AutocommitPeriodValue)
-
-	PrivilegedDelete_DISABLED = PrivilegedDelete.AddMember("DISABLED", smithyprelude.Unit)
-
-	PrivilegedDelete_ENABLED = PrivilegedDelete.AddMember("ENABLED", smithyprelude.Unit)
-
-	PrivilegedDelete_PERMANENTLY_DISABLED = PrivilegedDelete.AddMember("PERMANENTLY_DISABLED", smithyprelude.Unit)
-
-	RetentionPeriodType_SECONDS = RetentionPeriodType.AddMember("SECONDS", smithyprelude.Unit)
-
-	RetentionPeriodType_MINUTES = RetentionPeriodType.AddMember("MINUTES", smithyprelude.Unit)
-
-	RetentionPeriodType_HOURS = RetentionPeriodType.AddMember("HOURS", smithyprelude.Unit)
-
-	RetentionPeriodType_DAYS = RetentionPeriodType.AddMember("DAYS", smithyprelude.Unit)
-
-	RetentionPeriodType_MONTHS = RetentionPeriodType.AddMember("MONTHS", smithyprelude.Unit)
-
-	RetentionPeriodType_YEARS = RetentionPeriodType.AddMember("YEARS", smithyprelude.Unit)
-
-	RetentionPeriodType_INFINITE = RetentionPeriodType.AddMember("INFINITE", smithyprelude.Unit)
-
-	RetentionPeriodType_UNSPECIFIED = RetentionPeriodType.AddMember("UNSPECIFIED", smithyprelude.Unit)
-
-	RetentionPeriod_Type = RetentionPeriod.AddMember("Type", RetentionPeriodType)
-
-	RetentionPeriod_Value = RetentionPeriod.AddMember("Value", _RetentionPeriodValue)
-
-	SnaplockRetentionPeriod_DefaultRetention = SnaplockRetentionPeriod.AddMember("DefaultRetention", RetentionPeriod)
-
-	SnaplockRetentionPeriod_MinimumRetention = SnaplockRetentionPeriod.AddMember("MinimumRetention", RetentionPeriod)
-
-	SnaplockRetentionPeriod_MaximumRetention = SnaplockRetentionPeriod.AddMember("MaximumRetention", RetentionPeriod)
-
-	SnaplockType_COMPLIANCE = SnaplockType.AddMember("COMPLIANCE", smithyprelude.Unit)
-
-	SnaplockType_ENTERPRISE = SnaplockType.AddMember("ENTERPRISE", smithyprelude.Unit)
-
-	SnaplockConfiguration_AuditLogVolume = SnaplockConfiguration.AddMember("AuditLogVolume", _Flag)
-
-	SnaplockConfiguration_AutocommitPeriod = SnaplockConfiguration.AddMember("AutocommitPeriod", AutocommitPeriod)
-
-	SnaplockConfiguration_PrivilegedDelete = SnaplockConfiguration.AddMember("PrivilegedDelete", PrivilegedDelete)
-
-	SnaplockConfiguration_RetentionPeriod = SnaplockConfiguration.AddMember("RetentionPeriod", SnaplockRetentionPeriod)
-
-	SnaplockConfiguration_SnaplockType = SnaplockConfiguration.AddMember("SnaplockType", SnaplockType)
-
-	SnaplockConfiguration_VolumeAppendModeEnabled = SnaplockConfiguration.AddMember("VolumeAppendModeEnabled", _Flag)
-
-	VolumeStyle_FLEXVOL = VolumeStyle.AddMember("FLEXVOL", smithyprelude.Unit)
-
-	VolumeStyle_FLEXGROUP = VolumeStyle.AddMember("FLEXGROUP", smithyprelude.Unit)
-
-	_Aggregates_member = _Aggregates.AddMember("member", _Aggregate)
-
-	AggregateConfiguration_Aggregates = AggregateConfiguration.AddMember("Aggregates", _Aggregates)
-
-	AggregateConfiguration_TotalConstituents = AggregateConfiguration.AddMember("TotalConstituents", _TotalConstituents)
-
-	OntapVolumeConfiguration_FlexCacheEndpointType = OntapVolumeConfiguration.AddMember("FlexCacheEndpointType", FlexCacheEndpointType)
-
-	OntapVolumeConfiguration_JunctionPath = OntapVolumeConfiguration.AddMember("JunctionPath", _JunctionPath)
-
-	OntapVolumeConfiguration_SecurityStyle = OntapVolumeConfiguration.AddMember("SecurityStyle", SecurityStyle)
-
-	OntapVolumeConfiguration_SizeInMegabytes = OntapVolumeConfiguration.AddMember("SizeInMegabytes", _VolumeCapacity)
-
-	OntapVolumeConfiguration_StorageEfficiencyEnabled = OntapVolumeConfiguration.AddMember("StorageEfficiencyEnabled", _Flag)
-
-	OntapVolumeConfiguration_StorageVirtualMachineId = OntapVolumeConfiguration.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	OntapVolumeConfiguration_StorageVirtualMachineRoot = OntapVolumeConfiguration.AddMember("StorageVirtualMachineRoot", _Flag)
-
-	OntapVolumeConfiguration_TieringPolicy = OntapVolumeConfiguration.AddMember("TieringPolicy", TieringPolicy)
-
-	OntapVolumeConfiguration_UUID = OntapVolumeConfiguration.AddMember("UUID", _UUID)
-
-	OntapVolumeConfiguration_OntapVolumeType = OntapVolumeConfiguration.AddMember("OntapVolumeType", OntapVolumeType)
-
-	OntapVolumeConfiguration_SnapshotPolicy = OntapVolumeConfiguration.AddMember("SnapshotPolicy", _SnapshotPolicy)
-
-	OntapVolumeConfiguration_CopyTagsToBackups = OntapVolumeConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	OntapVolumeConfiguration_SnaplockConfiguration = OntapVolumeConfiguration.AddMember("SnaplockConfiguration", SnaplockConfiguration)
-
-	OntapVolumeConfiguration_VolumeStyle = OntapVolumeConfiguration.AddMember("VolumeStyle", VolumeStyle)
-
-	OntapVolumeConfiguration_AggregateConfiguration = OntapVolumeConfiguration.AddMember("AggregateConfiguration", AggregateConfiguration)
-
-	OntapVolumeConfiguration_SizeInBytes = OntapVolumeConfiguration.AddMember("SizeInBytes", _VolumeCapacityBytes)
-
-	VolumeType_ONTAP = VolumeType.AddMember("ONTAP", smithyprelude.Unit)
-
-	VolumeType_OPENZFS = VolumeType.AddMember("OPENZFS", smithyprelude.Unit)
-
-	LifecycleTransitionReason_Message = LifecycleTransitionReason.AddMember("Message", _ErrorMessage)
-
-	OpenZFSDataCompressionType_NONE = OpenZFSDataCompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	OpenZFSDataCompressionType_ZSTD = OpenZFSDataCompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	OpenZFSDataCompressionType_LZ4 = OpenZFSDataCompressionType.AddMember("LZ4", smithyprelude.Unit)
-
-	OpenZFSCopyStrategy_CLONE = OpenZFSCopyStrategy.AddMember("CLONE", smithyprelude.Unit)
-
-	OpenZFSCopyStrategy_FULL_COPY = OpenZFSCopyStrategy.AddMember("FULL_COPY", smithyprelude.Unit)
-
-	OpenZFSCopyStrategy_INCREMENTAL_COPY = OpenZFSCopyStrategy.AddMember("INCREMENTAL_COPY", smithyprelude.Unit)
-
-	OpenZFSOriginSnapshotConfiguration_SnapshotARN = OpenZFSOriginSnapshotConfiguration.AddMember("SnapshotARN", _ResourceARN)
-
-	OpenZFSOriginSnapshotConfiguration_CopyStrategy = OpenZFSOriginSnapshotConfiguration.AddMember("CopyStrategy", OpenZFSCopyStrategy)
-
-	_OpenZFSNfsExportOptions_member = _OpenZFSNfsExportOptions.AddMember("member", _OpenZFSNfsExportOption)
-
-	OpenZFSClientConfiguration_Clients = OpenZFSClientConfiguration.AddMember("Clients", _OpenZFSClients)
-
-	OpenZFSClientConfiguration_Options = OpenZFSClientConfiguration.AddMember("Options", _OpenZFSNfsExportOptions)
-
-	_OpenZFSClientConfigurations_member = _OpenZFSClientConfigurations.AddMember("member", OpenZFSClientConfiguration)
-
-	OpenZFSNfsExport_ClientConfigurations = OpenZFSNfsExport.AddMember("ClientConfigurations", _OpenZFSClientConfigurations)
-
-	_OpenZFSNfsExports_member = _OpenZFSNfsExports.AddMember("member", OpenZFSNfsExport)
-
-	OpenZFSQuotaType_USER = OpenZFSQuotaType.AddMember("USER", smithyprelude.Unit)
-
-	OpenZFSQuotaType_GROUP = OpenZFSQuotaType.AddMember("GROUP", smithyprelude.Unit)
-
-	OpenZFSUserOrGroupQuota_Type = OpenZFSUserOrGroupQuota.AddMember("Type", OpenZFSQuotaType)
-
-	OpenZFSUserOrGroupQuota_Id = OpenZFSUserOrGroupQuota.AddMember("Id", _IntegerNoMax)
-
-	OpenZFSUserOrGroupQuota_StorageCapacityQuotaGiB = OpenZFSUserOrGroupQuota.AddMember("StorageCapacityQuotaGiB", _IntegerNoMax)
-
-	_OpenZFSUserAndGroupQuotas_member = _OpenZFSUserAndGroupQuotas.AddMember("member", OpenZFSUserOrGroupQuota)
-
-	OpenZFSVolumeConfiguration_ParentVolumeId = OpenZFSVolumeConfiguration.AddMember("ParentVolumeId", _VolumeId)
-
-	OpenZFSVolumeConfiguration_VolumePath = OpenZFSVolumeConfiguration.AddMember("VolumePath", _VolumePath)
-
-	OpenZFSVolumeConfiguration_StorageCapacityReservationGiB = OpenZFSVolumeConfiguration.AddMember("StorageCapacityReservationGiB", _IntegerNoMax)
-
-	OpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = OpenZFSVolumeConfiguration.AddMember("StorageCapacityQuotaGiB", _IntegerNoMax)
-
-	OpenZFSVolumeConfiguration_RecordSizeKiB = OpenZFSVolumeConfiguration.AddMember("RecordSizeKiB", _IntegerRecordSizeKiB)
-
-	OpenZFSVolumeConfiguration_DataCompressionType = OpenZFSVolumeConfiguration.AddMember("DataCompressionType", OpenZFSDataCompressionType)
-
-	OpenZFSVolumeConfiguration_CopyTagsToSnapshots = OpenZFSVolumeConfiguration.AddMember("CopyTagsToSnapshots", _Flag)
-
-	OpenZFSVolumeConfiguration_OriginSnapshot = OpenZFSVolumeConfiguration.AddMember("OriginSnapshot", OpenZFSOriginSnapshotConfiguration)
-
-	OpenZFSVolumeConfiguration_ReadOnly = OpenZFSVolumeConfiguration.AddMember("ReadOnly", _ReadOnly)
-
-	OpenZFSVolumeConfiguration_NfsExports = OpenZFSVolumeConfiguration.AddMember("NfsExports", _OpenZFSNfsExports)
-
-	OpenZFSVolumeConfiguration_UserAndGroupQuotas = OpenZFSVolumeConfiguration.AddMember("UserAndGroupQuotas", _OpenZFSUserAndGroupQuotas)
-
-	OpenZFSVolumeConfiguration_RestoreToSnapshot = OpenZFSVolumeConfiguration.AddMember("RestoreToSnapshot", _SnapshotId)
-
-	OpenZFSVolumeConfiguration_DeleteIntermediateSnaphots = OpenZFSVolumeConfiguration.AddMember("DeleteIntermediateSnaphots", _Flag)
-
-	OpenZFSVolumeConfiguration_DeleteClonedVolumes = OpenZFSVolumeConfiguration.AddMember("DeleteClonedVolumes", _Flag)
-
-	OpenZFSVolumeConfiguration_DeleteIntermediateData = OpenZFSVolumeConfiguration.AddMember("DeleteIntermediateData", _Flag)
-
-	OpenZFSVolumeConfiguration_SourceSnapshotARN = OpenZFSVolumeConfiguration.AddMember("SourceSnapshotARN", _ResourceARN)
-
-	OpenZFSVolumeConfiguration_DestinationSnapshot = OpenZFSVolumeConfiguration.AddMember("DestinationSnapshot", _SnapshotId)
-
-	OpenZFSVolumeConfiguration_CopyStrategy = OpenZFSVolumeConfiguration.AddMember("CopyStrategy", OpenZFSCopyStrategy)
-
-	Volume_CreationTime = Volume.AddMember("CreationTime", _CreationTime)
-
-	Volume_FileSystemId = Volume.AddMember("FileSystemId", _FileSystemId)
-
-	Volume_Lifecycle = Volume.AddMember("Lifecycle", VolumeLifecycle)
-
-	Volume_Name = Volume.AddMember("Name", _VolumeName)
-
-	Volume_OntapConfiguration = Volume.AddMember("OntapConfiguration", OntapVolumeConfiguration)
-
-	Volume_ResourceARN = Volume.AddMember("ResourceARN", _ResourceARN)
-
-	Volume_Tags = Volume.AddMember("Tags", _Tags)
-
-	Volume_VolumeId = Volume.AddMember("VolumeId", _VolumeId)
-
-	Volume_VolumeType = Volume.AddMember("VolumeType", VolumeType)
-
-	Volume_LifecycleTransitionReason = Volume.AddMember("LifecycleTransitionReason", LifecycleTransitionReason)
-
-	Volume_AdministrativeActions = Volume.AddMember("AdministrativeActions", _AdministrativeActions)
-
-	Volume_OpenZFSConfiguration = Volume.AddMember("OpenZFSConfiguration", OpenZFSVolumeConfiguration)
-
-	SnapshotLifecycle_PENDING = SnapshotLifecycle.AddMember("PENDING", smithyprelude.Unit)
-
-	SnapshotLifecycle_CREATING = SnapshotLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	SnapshotLifecycle_DELETING = SnapshotLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	SnapshotLifecycle_AVAILABLE = SnapshotLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	Snapshot_ResourceARN = Snapshot.AddMember("ResourceARN", _ResourceARN)
-
-	Snapshot_SnapshotId = Snapshot.AddMember("SnapshotId", _SnapshotId)
-
-	Snapshot_Name = Snapshot.AddMember("Name", _SnapshotName)
-
-	Snapshot_VolumeId = Snapshot.AddMember("VolumeId", _VolumeId)
-
-	Snapshot_CreationTime = Snapshot.AddMember("CreationTime", _CreationTime)
-
-	Snapshot_Lifecycle = Snapshot.AddMember("Lifecycle", SnapshotLifecycle)
-
-	Snapshot_LifecycleTransitionReason = Snapshot.AddMember("LifecycleTransitionReason", LifecycleTransitionReason)
-
-	Snapshot_Tags = Snapshot.AddMember("Tags", _Tags)
-
-	Snapshot_AdministrativeActions = Snapshot.AddMember("AdministrativeActions", _AdministrativeActions)
-
-	AdministrativeAction_AdministrativeActionType = AdministrativeAction.AddMember("AdministrativeActionType", AdministrativeActionType)
-
-	AdministrativeAction_ProgressPercent = AdministrativeAction.AddMember("ProgressPercent", _ProgressPercent)
-
-	AdministrativeAction_RequestTime = AdministrativeAction.AddMember("RequestTime", _RequestTime)
-
-	AdministrativeAction_Status = AdministrativeAction.AddMember("Status", Status)
-
-	AdministrativeAction_TargetFileSystemValues = AdministrativeAction.AddMember("TargetFileSystemValues", FileSystem)
-
-	AdministrativeAction_FailureDetails = AdministrativeAction.AddMember("FailureDetails", AdministrativeActionFailureDetails)
-
-	AdministrativeAction_TargetVolumeValues = AdministrativeAction.AddMember("TargetVolumeValues", Volume)
-
-	AdministrativeAction_TargetSnapshotValues = AdministrativeAction.AddMember("TargetSnapshotValues", Snapshot)
-
-	AdministrativeAction_TotalTransferBytes = AdministrativeAction.AddMember("TotalTransferBytes", _TotalTransferBytes)
-
-	AdministrativeAction_RemainingTransferBytes = AdministrativeAction.AddMember("RemainingTransferBytes", _RemainingTransferBytes)
-
-	AdministrativeAction_Message = AdministrativeAction.AddMember("Message", _ErrorMessage)
-
-	_AlternateDNSNames_member = _AlternateDNSNames.AddMember("member", _AlternateDNSName)
-
-	EventType_NEW = EventType.AddMember("NEW", smithyprelude.Unit)
-
-	EventType_CHANGED = EventType.AddMember("CHANGED", smithyprelude.Unit)
-
-	EventType_DELETED = EventType.AddMember("DELETED", smithyprelude.Unit)
-
-	_EventTypes_member = _EventTypes.AddMember("member", EventType)
-
-	AutoExportPolicy_Events = AutoExportPolicy.AddMember("Events", _EventTypes)
-
-	AutoImportPolicy_Events = AutoImportPolicy.AddMember("Events", _EventTypes)
-
-	BackupLifecycle_AVAILABLE = BackupLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	BackupLifecycle_CREATING = BackupLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	BackupLifecycle_TRANSFERRING = BackupLifecycle.AddMember("TRANSFERRING", smithyprelude.Unit)
-
-	BackupLifecycle_DELETED = BackupLifecycle.AddMember("DELETED", smithyprelude.Unit)
-
-	BackupLifecycle_FAILED = BackupLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	BackupLifecycle_PENDING = BackupLifecycle.AddMember("PENDING", smithyprelude.Unit)
-
-	BackupLifecycle_COPYING = BackupLifecycle.AddMember("COPYING", smithyprelude.Unit)
-
-	BackupFailureDetails_Message = BackupFailureDetails.AddMember("Message", _ErrorMessage)
-
-	BackupType_AUTOMATIC = BackupType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	BackupType_USER_INITIATED = BackupType.AddMember("USER_INITIATED", smithyprelude.Unit)
-
-	BackupType_AWS_BACKUP = BackupType.AddMember("AWS_BACKUP", smithyprelude.Unit)
-
-	ResourceType_FILE_SYSTEM = ResourceType.AddMember("FILE_SYSTEM", smithyprelude.Unit)
-
-	ResourceType_VOLUME = ResourceType.AddMember("VOLUME", smithyprelude.Unit)
-
-	Backup_BackupId = Backup.AddMember("BackupId", _BackupId)
-
-	Backup_Lifecycle = Backup.AddMember("Lifecycle", BackupLifecycle)
-
-	Backup_FailureDetails = Backup.AddMember("FailureDetails", BackupFailureDetails)
-
-	Backup_Type = Backup.AddMember("Type", BackupType)
-
-	Backup_ProgressPercent = Backup.AddMember("ProgressPercent", _ProgressPercent)
-
-	Backup_CreationTime = Backup.AddMember("CreationTime", _CreationTime)
-
-	Backup_KmsKeyId = Backup.AddMember("KmsKeyId", _KmsKeyId)
-
-	Backup_ResourceARN = Backup.AddMember("ResourceARN", _ResourceARN)
-
-	Backup_Tags = Backup.AddMember("Tags", _Tags)
-
-	Backup_FileSystem = Backup.AddMember("FileSystem", FileSystem)
-
-	Backup_DirectoryInformation = Backup.AddMember("DirectoryInformation", ActiveDirectoryBackupAttributes)
-
-	Backup_OwnerId = Backup.AddMember("OwnerId", _AWSAccountId)
-
-	Backup_SourceBackupId = Backup.AddMember("SourceBackupId", _BackupId)
-
-	Backup_SourceBackupRegion = Backup.AddMember("SourceBackupRegion", _Region)
-
-	Backup_ResourceType = Backup.AddMember("ResourceType", ResourceType)
-
-	Backup_Volume = Backup.AddMember("Volume", Volume)
-
-	Backup_SizeInBytes = Backup.AddMember("SizeInBytes", _SizeInBytes)
-
-	BackupBeingCopied_Message = BackupBeingCopied.AddMember("Message", _ErrorMessage)
-
-	BackupBeingCopied_BackupId = BackupBeingCopied.AddMember("BackupId", _BackupId)
-
-	_BackupIds_member = _BackupIds.AddMember("member", _BackupId)
-
-	BackupInProgress_Message = BackupInProgress.AddMember("Message", _ErrorMessage)
-
-	BackupNotFound_Message = BackupNotFound.AddMember("Message", _ErrorMessage)
-
-	BackupRestoring_Message = BackupRestoring.AddMember("Message", _ErrorMessage)
-
-	BackupRestoring_FileSystemId = BackupRestoring.AddMember("FileSystemId", _FileSystemId)
-
-	_Backups_member = _Backups.AddMember("member", Backup)
-
-	BadRequest_Message = BadRequest.AddMember("Message", _ErrorMessage)
-
-	ReportFormat_REPORT_CSV_20191124 = ReportFormat.AddMember("REPORT_CSV_20191124", smithyprelude.Unit)
-
-	ReportScope_FAILED_FILES_ONLY = ReportScope.AddMember("FAILED_FILES_ONLY", smithyprelude.Unit)
-
-	CompletionReport_Enabled = CompletionReport.AddMember("Enabled", _Flag)
-
-	CompletionReport_Path = CompletionReport.AddMember("Path", _ArchivePath)
-
-	CompletionReport_Format = CompletionReport.AddMember("Format", ReportFormat)
-
-	CompletionReport_Scope = CompletionReport.AddMember("Scope", ReportScope)
-
-	CreateAggregateConfiguration_Aggregates = CreateAggregateConfiguration.AddMember("Aggregates", _Aggregates)
-
-	CreateAggregateConfiguration_ConstituentsPerAggregate = CreateAggregateConfiguration.AddMember("ConstituentsPerAggregate", _AggregateListMultiplier)
-
-	OntapFileSystemUserType_UNIX = OntapFileSystemUserType.AddMember("UNIX", smithyprelude.Unit)
-
-	OntapFileSystemUserType_WINDOWS = OntapFileSystemUserType.AddMember("WINDOWS", smithyprelude.Unit)
-
-	OntapUnixFileSystemUser_Name = OntapUnixFileSystemUser.AddMember("Name", _OntapFileSystemUserName)
-
-	OntapWindowsFileSystemUser_Name = OntapWindowsFileSystemUser.AddMember("Name", _OntapFileSystemUserName)
-
-	OntapFileSystemIdentity_Type = OntapFileSystemIdentity.AddMember("Type", OntapFileSystemUserType)
-
-	OntapFileSystemIdentity_UnixUser = OntapFileSystemIdentity.AddMember("UnixUser", OntapUnixFileSystemUser)
-
-	OntapFileSystemIdentity_WindowsUser = OntapFileSystemIdentity.AddMember("WindowsUser", OntapWindowsFileSystemUser)
-
-	CreateAndAttachS3AccessPointOntapConfiguration_VolumeId = CreateAndAttachS3AccessPointOntapConfiguration.AddMember("VolumeId", _VolumeId)
-
-	CreateAndAttachS3AccessPointOntapConfiguration_FileSystemIdentity = CreateAndAttachS3AccessPointOntapConfiguration.AddMember("FileSystemIdentity", OntapFileSystemIdentity)
-
-	OpenZFSFileSystemUserType_POSIX = OpenZFSFileSystemUserType.AddMember("POSIX", smithyprelude.Unit)
-
-	_FileSystemSecondaryGIDs_member = _FileSystemSecondaryGIDs.AddMember("member", _FileSystemGID)
-
-	OpenZFSPosixFileSystemUser_Uid = OpenZFSPosixFileSystemUser.AddMember("Uid", _FileSystemUID)
-
-	OpenZFSPosixFileSystemUser_Gid = OpenZFSPosixFileSystemUser.AddMember("Gid", _FileSystemGID)
-
-	OpenZFSPosixFileSystemUser_SecondaryGids = OpenZFSPosixFileSystemUser.AddMember("SecondaryGids", _FileSystemSecondaryGIDs)
-
-	OpenZFSFileSystemIdentity_Type = OpenZFSFileSystemIdentity.AddMember("Type", OpenZFSFileSystemUserType)
-
-	OpenZFSFileSystemIdentity_PosixUser = OpenZFSFileSystemIdentity.AddMember("PosixUser", OpenZFSPosixFileSystemUser)
-
-	CreateAndAttachS3AccessPointOpenZFSConfiguration_VolumeId = CreateAndAttachS3AccessPointOpenZFSConfiguration.AddMember("VolumeId", _VolumeId)
-
-	CreateAndAttachS3AccessPointOpenZFSConfiguration_FileSystemIdentity = CreateAndAttachS3AccessPointOpenZFSConfiguration.AddMember("FileSystemIdentity", OpenZFSFileSystemIdentity)
-
-	S3AccessPointVpcConfiguration_VpcId = S3AccessPointVpcConfiguration.AddMember("VpcId", _VpcId)
-
-	CreateAndAttachS3AccessPointS3Configuration_VpcConfiguration = CreateAndAttachS3AccessPointS3Configuration.AddMember("VpcConfiguration", S3AccessPointVpcConfiguration)
-
-	CreateAndAttachS3AccessPointS3Configuration_Policy = CreateAndAttachS3AccessPointS3Configuration.AddMember("Policy", _AccessPointPolicy)
-
-	_SubDirectoriesPaths_member = _SubDirectoriesPaths.AddMember("member", _Namespace)
-
-	NfsVersion_NFS3 = NfsVersion.AddMember("NFS3", smithyprelude.Unit)
-
-	_RepositoryDnsIps_member = _RepositoryDnsIps.AddMember("member", _IpAddress)
-
-	FileCacheNFSConfiguration_Version = FileCacheNFSConfiguration.AddMember("Version", NfsVersion)
-
-	FileCacheNFSConfiguration_DnsIps = FileCacheNFSConfiguration.AddMember("DnsIps", _RepositoryDnsIps)
-
-	FileCacheDataRepositoryAssociation_FileCachePath = FileCacheDataRepositoryAssociation.AddMember("FileCachePath", _Namespace)
-
-	FileCacheDataRepositoryAssociation_DataRepositoryPath = FileCacheDataRepositoryAssociation.AddMember("DataRepositoryPath", _ArchivePath)
-
-	FileCacheDataRepositoryAssociation_DataRepositorySubdirectories = FileCacheDataRepositoryAssociation.AddMember("DataRepositorySubdirectories", _SubDirectoriesPaths)
-
-	FileCacheDataRepositoryAssociation_NFS = FileCacheDataRepositoryAssociation.AddMember("NFS", FileCacheNFSConfiguration)
-
-	_CreateFileCacheDataRepositoryAssociations_member = _CreateFileCacheDataRepositoryAssociations.AddMember("member", FileCacheDataRepositoryAssociation)
-
-	FileCacheLustreDeploymentType_CACHE_1 = FileCacheLustreDeploymentType.AddMember("CACHE_1", smithyprelude.Unit)
-
-	FileCacheLustreMetadataConfiguration_StorageCapacity = FileCacheLustreMetadataConfiguration.AddMember("StorageCapacity", _MetadataStorageCapacity)
-
-	CreateFileCacheLustreConfiguration_PerUnitStorageThroughput = CreateFileCacheLustreConfiguration.AddMember("PerUnitStorageThroughput", _PerUnitStorageThroughput)
-
-	CreateFileCacheLustreConfiguration_DeploymentType = CreateFileCacheLustreConfiguration.AddMember("DeploymentType", FileCacheLustreDeploymentType)
-
-	CreateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime = CreateFileCacheLustreConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	CreateFileCacheLustreConfiguration_MetadataConfiguration = CreateFileCacheLustreConfiguration.AddMember("MetadataConfiguration", FileCacheLustreMetadataConfiguration)
-
-	LustreLogCreateConfiguration_Level = LustreLogCreateConfiguration.AddMember("Level", LustreAccessAuditLogLevel)
-
-	LustreLogCreateConfiguration_Destination = LustreLogCreateConfiguration.AddMember("Destination", _GeneralARN)
-
-	CreateFileSystemLustreMetadataConfiguration_Iops = CreateFileSystemLustreMetadataConfiguration.AddMember("Iops", _MetadataIops)
-
-	CreateFileSystemLustreMetadataConfiguration_Mode = CreateFileSystemLustreMetadataConfiguration.AddMember("Mode", MetadataConfigurationMode)
-
-	CreateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime = CreateFileSystemLustreConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	CreateFileSystemLustreConfiguration_ImportPath = CreateFileSystemLustreConfiguration.AddMember("ImportPath", _ArchivePath)
-
-	CreateFileSystemLustreConfiguration_ExportPath = CreateFileSystemLustreConfiguration.AddMember("ExportPath", _ArchivePath)
-
-	CreateFileSystemLustreConfiguration_ImportedFileChunkSize = CreateFileSystemLustreConfiguration.AddMember("ImportedFileChunkSize", _Megabytes)
-
-	CreateFileSystemLustreConfiguration_DeploymentType = CreateFileSystemLustreConfiguration.AddMember("DeploymentType", LustreDeploymentType)
-
-	CreateFileSystemLustreConfiguration_AutoImportPolicy = CreateFileSystemLustreConfiguration.AddMember("AutoImportPolicy", AutoImportPolicyType)
-
-	CreateFileSystemLustreConfiguration_PerUnitStorageThroughput = CreateFileSystemLustreConfiguration.AddMember("PerUnitStorageThroughput", _PerUnitStorageThroughput)
-
-	CreateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime = CreateFileSystemLustreConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	CreateFileSystemLustreConfiguration_AutomaticBackupRetentionDays = CreateFileSystemLustreConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	CreateFileSystemLustreConfiguration_CopyTagsToBackups = CreateFileSystemLustreConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	CreateFileSystemLustreConfiguration_DriveCacheType = CreateFileSystemLustreConfiguration.AddMember("DriveCacheType", DriveCacheType)
-
-	CreateFileSystemLustreConfiguration_DataCompressionType = CreateFileSystemLustreConfiguration.AddMember("DataCompressionType", DataCompressionType)
-
-	CreateFileSystemLustreConfiguration_EfaEnabled = CreateFileSystemLustreConfiguration.AddMember("EfaEnabled", _Flag)
-
-	CreateFileSystemLustreConfiguration_LogConfiguration = CreateFileSystemLustreConfiguration.AddMember("LogConfiguration", LustreLogCreateConfiguration)
-
-	CreateFileSystemLustreConfiguration_RootSquashConfiguration = CreateFileSystemLustreConfiguration.AddMember("RootSquashConfiguration", LustreRootSquashConfiguration)
-
-	CreateFileSystemLustreConfiguration_MetadataConfiguration = CreateFileSystemLustreConfiguration.AddMember("MetadataConfiguration", CreateFileSystemLustreMetadataConfiguration)
-
-	CreateFileSystemLustreConfiguration_ThroughputCapacity = CreateFileSystemLustreConfiguration.AddMember("ThroughputCapacity", _ThroughputCapacityMbps)
-
-	CreateFileSystemLustreConfiguration_DataReadCacheConfiguration = CreateFileSystemLustreConfiguration.AddMember("DataReadCacheConfiguration", LustreReadCacheConfiguration)
-
-	CreateFileSystemOntapConfiguration_AutomaticBackupRetentionDays = CreateFileSystemOntapConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	CreateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime = CreateFileSystemOntapConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	CreateFileSystemOntapConfiguration_DeploymentType = CreateFileSystemOntapConfiguration.AddMember("DeploymentType", OntapDeploymentType)
-
-	CreateFileSystemOntapConfiguration_EndpointIpAddressRange = CreateFileSystemOntapConfiguration.AddMember("EndpointIpAddressRange", _IpAddressRange)
-
-	CreateFileSystemOntapConfiguration_FsxAdminPassword = CreateFileSystemOntapConfiguration.AddMember("FsxAdminPassword", _AdminPassword)
-
-	CreateFileSystemOntapConfiguration_DiskIopsConfiguration = CreateFileSystemOntapConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	CreateFileSystemOntapConfiguration_PreferredSubnetId = CreateFileSystemOntapConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	CreateFileSystemOntapConfiguration_RouteTableIds = CreateFileSystemOntapConfiguration.AddMember("RouteTableIds", _RouteTableIds)
-
-	CreateFileSystemOntapConfiguration_ThroughputCapacity = CreateFileSystemOntapConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	CreateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime = CreateFileSystemOntapConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	CreateFileSystemOntapConfiguration_HAPairs = CreateFileSystemOntapConfiguration.AddMember("HAPairs", _HAPairs)
-
-	CreateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair = CreateFileSystemOntapConfiguration.AddMember("ThroughputCapacityPerHAPair", _ThroughputCapacityPerHAPair)
-
-	CreateFileSystemOntapConfiguration_EndpointIpv6AddressRange = CreateFileSystemOntapConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	OpenZFSCreateRootVolumeConfiguration_RecordSizeKiB = OpenZFSCreateRootVolumeConfiguration.AddMember("RecordSizeKiB", _IntegerRecordSizeKiB)
-
-	OpenZFSCreateRootVolumeConfiguration_DataCompressionType = OpenZFSCreateRootVolumeConfiguration.AddMember("DataCompressionType", OpenZFSDataCompressionType)
-
-	OpenZFSCreateRootVolumeConfiguration_NfsExports = OpenZFSCreateRootVolumeConfiguration.AddMember("NfsExports", _OpenZFSNfsExports)
-
-	OpenZFSCreateRootVolumeConfiguration_UserAndGroupQuotas = OpenZFSCreateRootVolumeConfiguration.AddMember("UserAndGroupQuotas", _OpenZFSUserAndGroupQuotas)
-
-	OpenZFSCreateRootVolumeConfiguration_CopyTagsToSnapshots = OpenZFSCreateRootVolumeConfiguration.AddMember("CopyTagsToSnapshots", _Flag)
-
-	OpenZFSCreateRootVolumeConfiguration_ReadOnly = OpenZFSCreateRootVolumeConfiguration.AddMember("ReadOnly", _ReadOnly)
-
-	CreateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays = CreateFileSystemOpenZFSConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	CreateFileSystemOpenZFSConfiguration_CopyTagsToBackups = CreateFileSystemOpenZFSConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	CreateFileSystemOpenZFSConfiguration_CopyTagsToVolumes = CreateFileSystemOpenZFSConfiguration.AddMember("CopyTagsToVolumes", _Flag)
-
-	CreateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime = CreateFileSystemOpenZFSConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	CreateFileSystemOpenZFSConfiguration_DeploymentType = CreateFileSystemOpenZFSConfiguration.AddMember("DeploymentType", OpenZFSDeploymentType)
-
-	CreateFileSystemOpenZFSConfiguration_ThroughputCapacity = CreateFileSystemOpenZFSConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	CreateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime = CreateFileSystemOpenZFSConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	CreateFileSystemOpenZFSConfiguration_DiskIopsConfiguration = CreateFileSystemOpenZFSConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	CreateFileSystemOpenZFSConfiguration_RootVolumeConfiguration = CreateFileSystemOpenZFSConfiguration.AddMember("RootVolumeConfiguration", OpenZFSCreateRootVolumeConfiguration)
-
-	CreateFileSystemOpenZFSConfiguration_PreferredSubnetId = CreateFileSystemOpenZFSConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	CreateFileSystemOpenZFSConfiguration_EndpointIpAddressRange = CreateFileSystemOpenZFSConfiguration.AddMember("EndpointIpAddressRange", _IpAddressRange)
-
-	CreateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange = CreateFileSystemOpenZFSConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	CreateFileSystemOpenZFSConfiguration_RouteTableIds = CreateFileSystemOpenZFSConfiguration.AddMember("RouteTableIds", _RouteTableIds)
-
-	CreateFileSystemOpenZFSConfiguration_ReadCacheConfiguration = CreateFileSystemOpenZFSConfiguration.AddMember("ReadCacheConfiguration", OpenZFSReadCacheConfiguration)
-
-	SelfManagedActiveDirectoryConfiguration_DomainName = SelfManagedActiveDirectoryConfiguration.AddMember("DomainName", _ActiveDirectoryFullyQualifiedName)
-
-	SelfManagedActiveDirectoryConfiguration_OrganizationalUnitDistinguishedName = SelfManagedActiveDirectoryConfiguration.AddMember("OrganizationalUnitDistinguishedName", _OrganizationalUnitDistinguishedName)
-
-	SelfManagedActiveDirectoryConfiguration_FileSystemAdministratorsGroup = SelfManagedActiveDirectoryConfiguration.AddMember("FileSystemAdministratorsGroup", _FileSystemAdministratorsGroupName)
-
-	SelfManagedActiveDirectoryConfiguration_UserName = SelfManagedActiveDirectoryConfiguration.AddMember("UserName", _DirectoryUserName)
-
-	SelfManagedActiveDirectoryConfiguration_Password = SelfManagedActiveDirectoryConfiguration.AddMember("Password", _DirectoryPassword)
-
-	SelfManagedActiveDirectoryConfiguration_DnsIps = SelfManagedActiveDirectoryConfiguration.AddMember("DnsIps", _DnsIps)
-
-	SelfManagedActiveDirectoryConfiguration_DomainJoinServiceAccountSecret = SelfManagedActiveDirectoryConfiguration.AddMember("DomainJoinServiceAccountSecret", _CustomerSecretsManagerARN)
-
-	WindowsAuditLogCreateConfiguration_FileAccessAuditLogLevel = WindowsAuditLogCreateConfiguration.AddMember("FileAccessAuditLogLevel", WindowsAccessAuditLogLevel)
-
-	WindowsAuditLogCreateConfiguration_FileShareAccessAuditLogLevel = WindowsAuditLogCreateConfiguration.AddMember("FileShareAccessAuditLogLevel", WindowsAccessAuditLogLevel)
-
-	WindowsAuditLogCreateConfiguration_AuditLogDestination = WindowsAuditLogCreateConfiguration.AddMember("AuditLogDestination", _GeneralARN)
-
-	CreateFileSystemWindowsConfiguration_ActiveDirectoryId = CreateFileSystemWindowsConfiguration.AddMember("ActiveDirectoryId", _DirectoryId)
-
-	CreateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration = CreateFileSystemWindowsConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryConfiguration)
-
-	CreateFileSystemWindowsConfiguration_DeploymentType = CreateFileSystemWindowsConfiguration.AddMember("DeploymentType", WindowsDeploymentType)
-
-	CreateFileSystemWindowsConfiguration_PreferredSubnetId = CreateFileSystemWindowsConfiguration.AddMember("PreferredSubnetId", _SubnetId)
-
-	CreateFileSystemWindowsConfiguration_ThroughputCapacity = CreateFileSystemWindowsConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	CreateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime = CreateFileSystemWindowsConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	CreateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime = CreateFileSystemWindowsConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	CreateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays = CreateFileSystemWindowsConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	CreateFileSystemWindowsConfiguration_CopyTagsToBackups = CreateFileSystemWindowsConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	CreateFileSystemWindowsConfiguration_Aliases = CreateFileSystemWindowsConfiguration.AddMember("Aliases", _AlternateDNSNames)
-
-	CreateFileSystemWindowsConfiguration_AuditLogConfiguration = CreateFileSystemWindowsConfiguration.AddMember("AuditLogConfiguration", WindowsAuditLogCreateConfiguration)
-
-	CreateFileSystemWindowsConfiguration_DiskIopsConfiguration = CreateFileSystemWindowsConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	CreateFileSystemWindowsConfiguration_FsrmConfiguration = CreateFileSystemWindowsConfiguration.AddMember("FsrmConfiguration", WindowsFsrmConfiguration)
-
-	InputOntapVolumeType_RW = InputOntapVolumeType.AddMember("RW", smithyprelude.Unit)
-
-	InputOntapVolumeType_DP = InputOntapVolumeType.AddMember("DP", smithyprelude.Unit)
-
-	CreateSnaplockConfiguration_AuditLogVolume = CreateSnaplockConfiguration.AddMember("AuditLogVolume", _Flag)
-
-	CreateSnaplockConfiguration_AutocommitPeriod = CreateSnaplockConfiguration.AddMember("AutocommitPeriod", AutocommitPeriod)
-
-	CreateSnaplockConfiguration_PrivilegedDelete = CreateSnaplockConfiguration.AddMember("PrivilegedDelete", PrivilegedDelete)
-
-	CreateSnaplockConfiguration_RetentionPeriod = CreateSnaplockConfiguration.AddMember("RetentionPeriod", SnaplockRetentionPeriod)
-
-	CreateSnaplockConfiguration_SnaplockType = CreateSnaplockConfiguration.AddMember("SnaplockType", SnaplockType)
-
-	CreateSnaplockConfiguration_VolumeAppendModeEnabled = CreateSnaplockConfiguration.AddMember("VolumeAppendModeEnabled", _Flag)
-
-	CreateOntapVolumeConfiguration_JunctionPath = CreateOntapVolumeConfiguration.AddMember("JunctionPath", _JunctionPath)
-
-	CreateOntapVolumeConfiguration_SecurityStyle = CreateOntapVolumeConfiguration.AddMember("SecurityStyle", SecurityStyle)
-
-	CreateOntapVolumeConfiguration_SizeInMegabytes = CreateOntapVolumeConfiguration.AddMember("SizeInMegabytes", _VolumeCapacity)
-
-	CreateOntapVolumeConfiguration_StorageEfficiencyEnabled = CreateOntapVolumeConfiguration.AddMember("StorageEfficiencyEnabled", _Flag)
-
-	CreateOntapVolumeConfiguration_StorageVirtualMachineId = CreateOntapVolumeConfiguration.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	CreateOntapVolumeConfiguration_TieringPolicy = CreateOntapVolumeConfiguration.AddMember("TieringPolicy", TieringPolicy)
-
-	CreateOntapVolumeConfiguration_OntapVolumeType = CreateOntapVolumeConfiguration.AddMember("OntapVolumeType", InputOntapVolumeType)
-
-	CreateOntapVolumeConfiguration_SnapshotPolicy = CreateOntapVolumeConfiguration.AddMember("SnapshotPolicy", _SnapshotPolicy)
-
-	CreateOntapVolumeConfiguration_CopyTagsToBackups = CreateOntapVolumeConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	CreateOntapVolumeConfiguration_SnaplockConfiguration = CreateOntapVolumeConfiguration.AddMember("SnaplockConfiguration", CreateSnaplockConfiguration)
-
-	CreateOntapVolumeConfiguration_VolumeStyle = CreateOntapVolumeConfiguration.AddMember("VolumeStyle", VolumeStyle)
-
-	CreateOntapVolumeConfiguration_AggregateConfiguration = CreateOntapVolumeConfiguration.AddMember("AggregateConfiguration", CreateAggregateConfiguration)
-
-	CreateOntapVolumeConfiguration_SizeInBytes = CreateOntapVolumeConfiguration.AddMember("SizeInBytes", _VolumeCapacityBytes)
-
-	CreateOpenZFSOriginSnapshotConfiguration_SnapshotARN = CreateOpenZFSOriginSnapshotConfiguration.AddMember("SnapshotARN", _ResourceARN)
-
-	CreateOpenZFSOriginSnapshotConfiguration_CopyStrategy = CreateOpenZFSOriginSnapshotConfiguration.AddMember("CopyStrategy", OpenZFSCopyStrategy)
-
-	CreateOpenZFSVolumeConfiguration_ParentVolumeId = CreateOpenZFSVolumeConfiguration.AddMember("ParentVolumeId", _VolumeId)
-
-	CreateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB = CreateOpenZFSVolumeConfiguration.AddMember("StorageCapacityReservationGiB", _IntegerNoMaxFromNegativeOne)
-
-	CreateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = CreateOpenZFSVolumeConfiguration.AddMember("StorageCapacityQuotaGiB", _IntegerNoMaxFromNegativeOne)
-
-	CreateOpenZFSVolumeConfiguration_RecordSizeKiB = CreateOpenZFSVolumeConfiguration.AddMember("RecordSizeKiB", _IntegerRecordSizeKiB)
-
-	CreateOpenZFSVolumeConfiguration_DataCompressionType = CreateOpenZFSVolumeConfiguration.AddMember("DataCompressionType", OpenZFSDataCompressionType)
-
-	CreateOpenZFSVolumeConfiguration_CopyTagsToSnapshots = CreateOpenZFSVolumeConfiguration.AddMember("CopyTagsToSnapshots", _Flag)
-
-	CreateOpenZFSVolumeConfiguration_OriginSnapshot = CreateOpenZFSVolumeConfiguration.AddMember("OriginSnapshot", CreateOpenZFSOriginSnapshotConfiguration)
-
-	CreateOpenZFSVolumeConfiguration_ReadOnly = CreateOpenZFSVolumeConfiguration.AddMember("ReadOnly", _ReadOnly)
-
-	CreateOpenZFSVolumeConfiguration_NfsExports = CreateOpenZFSVolumeConfiguration.AddMember("NfsExports", _OpenZFSNfsExports)
-
-	CreateOpenZFSVolumeConfiguration_UserAndGroupQuotas = CreateOpenZFSVolumeConfiguration.AddMember("UserAndGroupQuotas", _OpenZFSUserAndGroupQuotas)
-
-	CreateSvmActiveDirectoryConfiguration_NetBiosName = CreateSvmActiveDirectoryConfiguration.AddMember("NetBiosName", _NetBiosAlias)
-
-	CreateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = CreateSvmActiveDirectoryConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryConfiguration)
-
-	S3DataRepositoryConfiguration_AutoImportPolicy = S3DataRepositoryConfiguration.AddMember("AutoImportPolicy", AutoImportPolicy)
-
-	S3DataRepositoryConfiguration_AutoExportPolicy = S3DataRepositoryConfiguration.AddMember("AutoExportPolicy", AutoExportPolicy)
-
-	NFSDataRepositoryConfiguration_Version = NFSDataRepositoryConfiguration.AddMember("Version", NfsVersion)
-
-	NFSDataRepositoryConfiguration_DnsIps = NFSDataRepositoryConfiguration.AddMember("DnsIps", _RepositoryDnsIps)
-
-	NFSDataRepositoryConfiguration_AutoExportPolicy = NFSDataRepositoryConfiguration.AddMember("AutoExportPolicy", AutoExportPolicy)
-
-	DataRepositoryAssociation_AssociationId = DataRepositoryAssociation.AddMember("AssociationId", _DataRepositoryAssociationId)
-
-	DataRepositoryAssociation_ResourceARN = DataRepositoryAssociation.AddMember("ResourceARN", _ResourceARN)
-
-	DataRepositoryAssociation_FileSystemId = DataRepositoryAssociation.AddMember("FileSystemId", _FileSystemId)
-
-	DataRepositoryAssociation_Lifecycle = DataRepositoryAssociation.AddMember("Lifecycle", DataRepositoryLifecycle)
-
-	DataRepositoryAssociation_FailureDetails = DataRepositoryAssociation.AddMember("FailureDetails", DataRepositoryFailureDetails)
-
-	DataRepositoryAssociation_FileSystemPath = DataRepositoryAssociation.AddMember("FileSystemPath", _Namespace)
-
-	DataRepositoryAssociation_DataRepositoryPath = DataRepositoryAssociation.AddMember("DataRepositoryPath", _ArchivePath)
-
-	DataRepositoryAssociation_BatchImportMetaDataOnCreate = DataRepositoryAssociation.AddMember("BatchImportMetaDataOnCreate", _BatchImportMetaDataOnCreate)
-
-	DataRepositoryAssociation_ImportedFileChunkSize = DataRepositoryAssociation.AddMember("ImportedFileChunkSize", _Megabytes)
-
-	DataRepositoryAssociation_S3 = DataRepositoryAssociation.AddMember("S3", S3DataRepositoryConfiguration)
-
-	DataRepositoryAssociation_Tags = DataRepositoryAssociation.AddMember("Tags", _Tags)
-
-	DataRepositoryAssociation_CreationTime = DataRepositoryAssociation.AddMember("CreationTime", _CreationTime)
-
-	DataRepositoryAssociation_FileCacheId = DataRepositoryAssociation.AddMember("FileCacheId", _FileCacheId)
-
-	DataRepositoryAssociation_FileCachePath = DataRepositoryAssociation.AddMember("FileCachePath", _Namespace)
-
-	DataRepositoryAssociation_DataRepositorySubdirectories = DataRepositoryAssociation.AddMember("DataRepositorySubdirectories", _SubDirectoriesPaths)
-
-	DataRepositoryAssociation_NFS = DataRepositoryAssociation.AddMember("NFS", NFSDataRepositoryConfiguration)
-
-	_DataRepositoryAssociationIds_member = _DataRepositoryAssociationIds.AddMember("member", _DataRepositoryAssociationId)
-
-	DataRepositoryAssociationNotFound_Message = DataRepositoryAssociationNotFound.AddMember("Message", _ErrorMessage)
-
-	_DataRepositoryAssociations_member = _DataRepositoryAssociations.AddMember("member", DataRepositoryAssociation)
-
-	DataRepositoryTaskLifecycle_PENDING = DataRepositoryTaskLifecycle.AddMember("PENDING", smithyprelude.Unit)
-
-	DataRepositoryTaskLifecycle_EXECUTING = DataRepositoryTaskLifecycle.AddMember("EXECUTING", smithyprelude.Unit)
-
-	DataRepositoryTaskLifecycle_FAILED = DataRepositoryTaskLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	DataRepositoryTaskLifecycle_SUCCEEDED = DataRepositoryTaskLifecycle.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	DataRepositoryTaskLifecycle_CANCELED = DataRepositoryTaskLifecycle.AddMember("CANCELED", smithyprelude.Unit)
-
-	DataRepositoryTaskLifecycle_CANCELING = DataRepositoryTaskLifecycle.AddMember("CANCELING", smithyprelude.Unit)
-
-	DataRepositoryTaskType_EXPORT = DataRepositoryTaskType.AddMember("EXPORT", smithyprelude.Unit)
-
-	DataRepositoryTaskType_IMPORT = DataRepositoryTaskType.AddMember("IMPORT", smithyprelude.Unit)
-
-	DataRepositoryTaskType_EVICTION = DataRepositoryTaskType.AddMember("EVICTION", smithyprelude.Unit)
-
-	DataRepositoryTaskType_AUTO_TRIGGERED_EVICTION = DataRepositoryTaskType.AddMember("AUTO_TRIGGERED_EVICTION", smithyprelude.Unit)
-
-	_DataRepositoryTaskPaths_member = _DataRepositoryTaskPaths.AddMember("member", _DataRepositoryTaskPath)
-
-	DataRepositoryTaskFailureDetails_Message = DataRepositoryTaskFailureDetails.AddMember("Message", _ErrorMessage)
-
-	DataRepositoryTaskStatus_TotalCount = DataRepositoryTaskStatus.AddMember("TotalCount", _TotalCount)
-
-	DataRepositoryTaskStatus_SucceededCount = DataRepositoryTaskStatus.AddMember("SucceededCount", _SucceededCount)
-
-	DataRepositoryTaskStatus_FailedCount = DataRepositoryTaskStatus.AddMember("FailedCount", _FailedCount)
-
-	DataRepositoryTaskStatus_LastUpdatedTime = DataRepositoryTaskStatus.AddMember("LastUpdatedTime", _LastUpdatedTime)
-
-	DataRepositoryTaskStatus_ReleasedCapacity = DataRepositoryTaskStatus.AddMember("ReleasedCapacity", _ReleasedCapacity)
-
-	Unit_DAYS = Unit.AddMember("DAYS", smithyprelude.Unit)
-
-	DurationSinceLastAccess_Unit = DurationSinceLastAccess.AddMember("Unit", Unit)
-
-	DurationSinceLastAccess_Value = DurationSinceLastAccess.AddMember("Value", _Value)
-
-	ReleaseConfiguration_DurationSinceLastAccess = ReleaseConfiguration.AddMember("DurationSinceLastAccess", DurationSinceLastAccess)
-
-	DataRepositoryTask_TaskId = DataRepositoryTask.AddMember("TaskId", _TaskId)
-
-	DataRepositoryTask_Lifecycle = DataRepositoryTask.AddMember("Lifecycle", DataRepositoryTaskLifecycle)
-
-	DataRepositoryTask_Type = DataRepositoryTask.AddMember("Type", DataRepositoryTaskType)
-
-	DataRepositoryTask_CreationTime = DataRepositoryTask.AddMember("CreationTime", _CreationTime)
-
-	DataRepositoryTask_StartTime = DataRepositoryTask.AddMember("StartTime", _StartTime)
-
-	DataRepositoryTask_EndTime = DataRepositoryTask.AddMember("EndTime", _EndTime)
-
-	DataRepositoryTask_ResourceARN = DataRepositoryTask.AddMember("ResourceARN", _ResourceARN)
-
-	DataRepositoryTask_Tags = DataRepositoryTask.AddMember("Tags", _Tags)
-
-	DataRepositoryTask_FileSystemId = DataRepositoryTask.AddMember("FileSystemId", _FileSystemId)
-
-	DataRepositoryTask_Paths = DataRepositoryTask.AddMember("Paths", _DataRepositoryTaskPaths)
-
-	DataRepositoryTask_FailureDetails = DataRepositoryTask.AddMember("FailureDetails", DataRepositoryTaskFailureDetails)
-
-	DataRepositoryTask_Status = DataRepositoryTask.AddMember("Status", DataRepositoryTaskStatus)
-
-	DataRepositoryTask_Report = DataRepositoryTask.AddMember("Report", CompletionReport)
-
-	DataRepositoryTask_CapacityToRelease = DataRepositoryTask.AddMember("CapacityToRelease", _CapacityToRelease)
-
-	DataRepositoryTask_FileCacheId = DataRepositoryTask.AddMember("FileCacheId", _FileCacheId)
-
-	DataRepositoryTask_ReleaseConfiguration = DataRepositoryTask.AddMember("ReleaseConfiguration", ReleaseConfiguration)
-
-	DataRepositoryTaskEnded_Message = DataRepositoryTaskEnded.AddMember("Message", _ErrorMessage)
-
-	DataRepositoryTaskExecuting_Message = DataRepositoryTaskExecuting.AddMember("Message", _ErrorMessage)
-
-	DataRepositoryTaskFilterName_FILE_SYSTEM_ID = DataRepositoryTaskFilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	DataRepositoryTaskFilterName_TASK_LIFECYCLE = DataRepositoryTaskFilterName.AddMember("TASK_LIFECYCLE", smithyprelude.Unit)
-
-	DataRepositoryTaskFilterName_DATA_REPO_ASSOCIATION_ID = DataRepositoryTaskFilterName.AddMember("DATA_REPO_ASSOCIATION_ID", smithyprelude.Unit)
-
-	DataRepositoryTaskFilterName_FILE_CACHE_ID = DataRepositoryTaskFilterName.AddMember("FILE_CACHE_ID", smithyprelude.Unit)
-
-	_DataRepositoryTaskFilterValues_member = _DataRepositoryTaskFilterValues.AddMember("member", _DataRepositoryTaskFilterValue)
-
-	DataRepositoryTaskFilter_Name = DataRepositoryTaskFilter.AddMember("Name", DataRepositoryTaskFilterName)
-
-	DataRepositoryTaskFilter_Values = DataRepositoryTaskFilter.AddMember("Values", _DataRepositoryTaskFilterValues)
-
-	_DataRepositoryTaskFilters_member = _DataRepositoryTaskFilters.AddMember("member", DataRepositoryTaskFilter)
-
-	DataRepositoryTaskNotFound_Message = DataRepositoryTaskNotFound.AddMember("Message", _ErrorMessage)
-
-	_DataRepositoryTasks_member = _DataRepositoryTasks.AddMember("member", DataRepositoryTask)
-
-	DeleteFileSystemLustreConfiguration_SkipFinalBackup = DeleteFileSystemLustreConfiguration.AddMember("SkipFinalBackup", _Flag)
-
-	DeleteFileSystemLustreConfiguration_FinalBackupTags = DeleteFileSystemLustreConfiguration.AddMember("FinalBackupTags", _Tags)
-
-	DeleteFileSystemLustreResponse_FinalBackupId = DeleteFileSystemLustreResponse.AddMember("FinalBackupId", _BackupId)
-
-	DeleteFileSystemLustreResponse_FinalBackupTags = DeleteFileSystemLustreResponse.AddMember("FinalBackupTags", _Tags)
-
-	DeleteFileSystemOpenZFSOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS = DeleteFileSystemOpenZFSOption.AddMember("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS", smithyprelude.Unit)
-
-	_DeleteFileSystemOpenZFSOptions_member = _DeleteFileSystemOpenZFSOptions.AddMember("member", DeleteFileSystemOpenZFSOption)
-
-	DeleteFileSystemOpenZFSConfiguration_SkipFinalBackup = DeleteFileSystemOpenZFSConfiguration.AddMember("SkipFinalBackup", _Flag)
-
-	DeleteFileSystemOpenZFSConfiguration_FinalBackupTags = DeleteFileSystemOpenZFSConfiguration.AddMember("FinalBackupTags", _Tags)
-
-	DeleteFileSystemOpenZFSConfiguration_Options = DeleteFileSystemOpenZFSConfiguration.AddMember("Options", _DeleteFileSystemOpenZFSOptions)
-
-	DeleteFileSystemOpenZFSResponse_FinalBackupId = DeleteFileSystemOpenZFSResponse.AddMember("FinalBackupId", _BackupId)
-
-	DeleteFileSystemOpenZFSResponse_FinalBackupTags = DeleteFileSystemOpenZFSResponse.AddMember("FinalBackupTags", _Tags)
-
-	DeleteFileSystemWindowsConfiguration_SkipFinalBackup = DeleteFileSystemWindowsConfiguration.AddMember("SkipFinalBackup", _Flag)
-
-	DeleteFileSystemWindowsConfiguration_FinalBackupTags = DeleteFileSystemWindowsConfiguration.AddMember("FinalBackupTags", _Tags)
-
-	DeleteFileSystemWindowsResponse_FinalBackupId = DeleteFileSystemWindowsResponse.AddMember("FinalBackupId", _BackupId)
-
-	DeleteFileSystemWindowsResponse_FinalBackupTags = DeleteFileSystemWindowsResponse.AddMember("FinalBackupTags", _Tags)
-
-	DeleteOpenZFSVolumeOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS = DeleteOpenZFSVolumeOption.AddMember("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS", smithyprelude.Unit)
-
-	_DeleteOpenZFSVolumeOptions_member = _DeleteOpenZFSVolumeOptions.AddMember("member", DeleteOpenZFSVolumeOption)
-
-	DeleteVolumeOntapConfiguration_SkipFinalBackup = DeleteVolumeOntapConfiguration.AddMember("SkipFinalBackup", _Flag)
-
-	DeleteVolumeOntapConfiguration_FinalBackupTags = DeleteVolumeOntapConfiguration.AddMember("FinalBackupTags", _Tags)
-
-	DeleteVolumeOntapConfiguration_BypassSnaplockEnterpriseRetention = DeleteVolumeOntapConfiguration.AddMember("BypassSnaplockEnterpriseRetention", _Flag)
-
-	DeleteVolumeOntapResponse_FinalBackupId = DeleteVolumeOntapResponse.AddMember("FinalBackupId", _BackupId)
-
-	DeleteVolumeOntapResponse_FinalBackupTags = DeleteVolumeOntapResponse.AddMember("FinalBackupTags", _Tags)
-
-	DeleteVolumeOpenZFSConfiguration_Options = DeleteVolumeOpenZFSConfiguration.AddMember("Options", _DeleteOpenZFSVolumeOptions)
-
-	FileCacheType_LUSTRE = FileCacheType.AddMember("LUSTRE", smithyprelude.Unit)
-
-	FileCacheLifecycle_AVAILABLE = FileCacheLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	FileCacheLifecycle_CREATING = FileCacheLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	FileCacheLifecycle_DELETING = FileCacheLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	FileCacheLifecycle_UPDATING = FileCacheLifecycle.AddMember("UPDATING", smithyprelude.Unit)
-
-	FileCacheLifecycle_FAILED = FileCacheLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	FileCacheFailureDetails_Message = FileCacheFailureDetails.AddMember("Message", _ErrorMessage)
-
-	FileCacheLustreConfiguration_PerUnitStorageThroughput = FileCacheLustreConfiguration.AddMember("PerUnitStorageThroughput", _PerUnitStorageThroughput)
-
-	FileCacheLustreConfiguration_DeploymentType = FileCacheLustreConfiguration.AddMember("DeploymentType", FileCacheLustreDeploymentType)
-
-	FileCacheLustreConfiguration_MountName = FileCacheLustreConfiguration.AddMember("MountName", _LustreFileSystemMountName)
-
-	FileCacheLustreConfiguration_WeeklyMaintenanceStartTime = FileCacheLustreConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	FileCacheLustreConfiguration_MetadataConfiguration = FileCacheLustreConfiguration.AddMember("MetadataConfiguration", FileCacheLustreMetadataConfiguration)
-
-	FileCacheLustreConfiguration_LogConfiguration = FileCacheLustreConfiguration.AddMember("LogConfiguration", LustreLogConfiguration)
-
-	FileCache_OwnerId = FileCache.AddMember("OwnerId", _AWSAccountId)
-
-	FileCache_CreationTime = FileCache.AddMember("CreationTime", _CreationTime)
-
-	FileCache_FileCacheId = FileCache.AddMember("FileCacheId", _FileCacheId)
-
-	FileCache_FileCacheType = FileCache.AddMember("FileCacheType", FileCacheType)
-
-	FileCache_FileCacheTypeVersion = FileCache.AddMember("FileCacheTypeVersion", _FileSystemTypeVersion)
-
-	FileCache_Lifecycle = FileCache.AddMember("Lifecycle", FileCacheLifecycle)
-
-	FileCache_FailureDetails = FileCache.AddMember("FailureDetails", FileCacheFailureDetails)
-
-	FileCache_StorageCapacity = FileCache.AddMember("StorageCapacity", _StorageCapacity)
-
-	FileCache_VpcId = FileCache.AddMember("VpcId", _VpcId)
-
-	FileCache_SubnetIds = FileCache.AddMember("SubnetIds", _SubnetIds)
-
-	FileCache_NetworkInterfaceIds = FileCache.AddMember("NetworkInterfaceIds", _NetworkInterfaceIds)
-
-	FileCache_DNSName = FileCache.AddMember("DNSName", _DNSName)
-
-	FileCache_KmsKeyId = FileCache.AddMember("KmsKeyId", _KmsKeyId)
-
-	FileCache_ResourceARN = FileCache.AddMember("ResourceARN", _ResourceARN)
-
-	FileCache_LustreConfiguration = FileCache.AddMember("LustreConfiguration", FileCacheLustreConfiguration)
-
-	FileCache_DataRepositoryAssociationIds = FileCache.AddMember("DataRepositoryAssociationIds", _DataRepositoryAssociationIds)
-
-	FileCacheCreating_OwnerId = FileCacheCreating.AddMember("OwnerId", _AWSAccountId)
-
-	FileCacheCreating_CreationTime = FileCacheCreating.AddMember("CreationTime", _CreationTime)
-
-	FileCacheCreating_FileCacheId = FileCacheCreating.AddMember("FileCacheId", _FileCacheId)
-
-	FileCacheCreating_FileCacheType = FileCacheCreating.AddMember("FileCacheType", FileCacheType)
-
-	FileCacheCreating_FileCacheTypeVersion = FileCacheCreating.AddMember("FileCacheTypeVersion", _FileSystemTypeVersion)
-
-	FileCacheCreating_Lifecycle = FileCacheCreating.AddMember("Lifecycle", FileCacheLifecycle)
-
-	FileCacheCreating_FailureDetails = FileCacheCreating.AddMember("FailureDetails", FileCacheFailureDetails)
-
-	FileCacheCreating_StorageCapacity = FileCacheCreating.AddMember("StorageCapacity", _StorageCapacity)
-
-	FileCacheCreating_VpcId = FileCacheCreating.AddMember("VpcId", _VpcId)
-
-	FileCacheCreating_SubnetIds = FileCacheCreating.AddMember("SubnetIds", _SubnetIds)
-
-	FileCacheCreating_NetworkInterfaceIds = FileCacheCreating.AddMember("NetworkInterfaceIds", _NetworkInterfaceIds)
-
-	FileCacheCreating_DNSName = FileCacheCreating.AddMember("DNSName", _DNSName)
-
-	FileCacheCreating_KmsKeyId = FileCacheCreating.AddMember("KmsKeyId", _KmsKeyId)
-
-	FileCacheCreating_ResourceARN = FileCacheCreating.AddMember("ResourceARN", _ResourceARN)
-
-	FileCacheCreating_Tags = FileCacheCreating.AddMember("Tags", _Tags)
-
-	FileCacheCreating_CopyTagsToDataRepositoryAssociations = FileCacheCreating.AddMember("CopyTagsToDataRepositoryAssociations", _CopyTagsToDataRepositoryAssociations)
-
-	FileCacheCreating_LustreConfiguration = FileCacheCreating.AddMember("LustreConfiguration", FileCacheLustreConfiguration)
-
-	FileCacheCreating_DataRepositoryAssociationIds = FileCacheCreating.AddMember("DataRepositoryAssociationIds", _DataRepositoryAssociationIds)
-
-	_FileCacheIds_member = _FileCacheIds.AddMember("member", _FileCacheId)
-
-	FileCacheNotFound_Message = FileCacheNotFound.AddMember("Message", _ErrorMessage)
-
-	_FileCaches_member = _FileCaches.AddMember("member", FileCache)
-
-	_FileSystemIds_member = _FileSystemIds.AddMember("member", _FileSystemId)
-
-	FileSystemNotFound_Message = FileSystemNotFound.AddMember("Message", _ErrorMessage)
-
-	_FileSystems_member = _FileSystems.AddMember("member", FileSystem)
-
-	FilterName_FILE_SYSTEM_ID = FilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	FilterName_BACKUP_TYPE = FilterName.AddMember("BACKUP_TYPE", smithyprelude.Unit)
-
-	FilterName_FILE_SYSTEM_TYPE = FilterName.AddMember("FILE_SYSTEM_TYPE", smithyprelude.Unit)
-
-	FilterName_VOLUME_ID = FilterName.AddMember("VOLUME_ID", smithyprelude.Unit)
-
-	FilterName_DATA_REPOSITORY_TYPE = FilterName.AddMember("DATA_REPOSITORY_TYPE", smithyprelude.Unit)
-
-	FilterName_FILE_CACHE_ID = FilterName.AddMember("FILE_CACHE_ID", smithyprelude.Unit)
-
-	FilterName_FILE_CACHE_TYPE = FilterName.AddMember("FILE_CACHE_TYPE", smithyprelude.Unit)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	Filter_Name = Filter.AddMember("Name", FilterName)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValues)
-
-	_Filters_member = _Filters.AddMember("member", Filter)
-
-	IncompatibleParameterError_Parameter = IncompatibleParameterError.AddMember("Parameter", _Parameter)
-
-	IncompatibleParameterError_Message = IncompatibleParameterError.AddMember("Message", _ErrorMessage)
-
-	IncompatibleRegionForMultiAZ_Message = IncompatibleRegionForMultiAZ.AddMember("Message", _ErrorMessage)
-
-	InternalServerError_Message = InternalServerError.AddMember("Message", _ErrorMessage)
-
-	InvalidAccessPoint_ErrorCode = InvalidAccessPoint.AddMember("ErrorCode", _ErrorCode)
-
-	InvalidAccessPoint_Message = InvalidAccessPoint.AddMember("Message", _ErrorMessage)
-
-	InvalidDataRepositoryType_Message = InvalidDataRepositoryType.AddMember("Message", _ErrorMessage)
-
-	InvalidDestinationKmsKey_Message = InvalidDestinationKmsKey.AddMember("Message", _ErrorMessage)
-
-	InvalidExportPath_Message = InvalidExportPath.AddMember("Message", _ErrorMessage)
-
-	InvalidImportPath_Message = InvalidImportPath.AddMember("Message", _ErrorMessage)
-
-	InvalidNetworkSettings_Message = InvalidNetworkSettings.AddMember("Message", _ErrorMessage)
-
-	InvalidNetworkSettings_InvalidSubnetId = InvalidNetworkSettings.AddMember("InvalidSubnetId", _SubnetId)
-
-	InvalidNetworkSettings_InvalidSecurityGroupId = InvalidNetworkSettings.AddMember("InvalidSecurityGroupId", _SecurityGroupId)
-
-	InvalidNetworkSettings_InvalidRouteTableId = InvalidNetworkSettings.AddMember("InvalidRouteTableId", _RouteTableId)
-
-	InvalidPerUnitStorageThroughput_Message = InvalidPerUnitStorageThroughput.AddMember("Message", _ErrorMessage)
-
-	InvalidRegion_Message = InvalidRegion.AddMember("Message", _ErrorMessage)
-
-	InvalidRequest_ErrorCode = InvalidRequest.AddMember("ErrorCode", _ErrorCode)
-
-	InvalidRequest_Message = InvalidRequest.AddMember("Message", _ErrorMessage)
-
-	InvalidSourceKmsKey_Message = InvalidSourceKmsKey.AddMember("Message", _ErrorMessage)
-
-	MissingFileCacheConfiguration_Message = MissingFileCacheConfiguration.AddMember("Message", _ErrorMessage)
-
-	MissingFileSystemConfiguration_Message = MissingFileSystemConfiguration.AddMember("Message", _ErrorMessage)
-
-	MissingVolumeConfiguration_Message = MissingVolumeConfiguration.AddMember("Message", _ErrorMessage)
-
-	NotServiceResourceError_ResourceARN = NotServiceResourceError.AddMember("ResourceARN", _ResourceARN)
-
-	NotServiceResourceError_Message = NotServiceResourceError.AddMember("Message", _ErrorMessage)
-
-	ResourceDoesNotSupportTagging_ResourceARN = ResourceDoesNotSupportTagging.AddMember("ResourceARN", _ResourceARN)
-
-	ResourceDoesNotSupportTagging_Message = ResourceDoesNotSupportTagging.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFound_ResourceARN = ResourceNotFound.AddMember("ResourceARN", _ResourceARN)
-
-	ResourceNotFound_Message = ResourceNotFound.AddMember("Message", _ErrorMessage)
-
-	RestoreOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS = RestoreOpenZFSVolumeOption.AddMember("DELETE_INTERMEDIATE_SNAPSHOTS", smithyprelude.Unit)
-
-	RestoreOpenZFSVolumeOption_DELETE_CLONED_VOLUMES = RestoreOpenZFSVolumeOption.AddMember("DELETE_CLONED_VOLUMES", smithyprelude.Unit)
-
-	_RestoreOpenZFSVolumeOptions_member = _RestoreOpenZFSVolumeOptions.AddMember("member", RestoreOpenZFSVolumeOption)
-
-	S3AccessPoint_ResourceARN = S3AccessPoint.AddMember("ResourceARN", _GeneralARN)
-
-	S3AccessPoint_Alias = S3AccessPoint.AddMember("Alias", _S3AccessPointAlias)
-
-	S3AccessPoint_VpcConfiguration = S3AccessPoint.AddMember("VpcConfiguration", S3AccessPointVpcConfiguration)
-
-	S3AccessPointAttachmentLifecycle_AVAILABLE = S3AccessPointAttachmentLifecycle.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	S3AccessPointAttachmentLifecycle_CREATING = S3AccessPointAttachmentLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	S3AccessPointAttachmentLifecycle_DELETING = S3AccessPointAttachmentLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	S3AccessPointAttachmentLifecycle_UPDATING = S3AccessPointAttachmentLifecycle.AddMember("UPDATING", smithyprelude.Unit)
-
-	S3AccessPointAttachmentLifecycle_FAILED = S3AccessPointAttachmentLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	S3AccessPointAttachmentLifecycle_MISCONFIGURED = S3AccessPointAttachmentLifecycle.AddMember("MISCONFIGURED", smithyprelude.Unit)
-
-	S3AccessPointAttachmentType_OPENZFS = S3AccessPointAttachmentType.AddMember("OPENZFS", smithyprelude.Unit)
-
-	S3AccessPointAttachmentType_ONTAP = S3AccessPointAttachmentType.AddMember("ONTAP", smithyprelude.Unit)
-
-	S3AccessPointOpenZFSConfiguration_VolumeId = S3AccessPointOpenZFSConfiguration.AddMember("VolumeId", _VolumeId)
-
-	S3AccessPointOpenZFSConfiguration_FileSystemIdentity = S3AccessPointOpenZFSConfiguration.AddMember("FileSystemIdentity", OpenZFSFileSystemIdentity)
-
-	S3AccessPointOntapConfiguration_VolumeId = S3AccessPointOntapConfiguration.AddMember("VolumeId", _VolumeId)
-
-	S3AccessPointOntapConfiguration_FileSystemIdentity = S3AccessPointOntapConfiguration.AddMember("FileSystemIdentity", OntapFileSystemIdentity)
-
-	S3AccessPointAttachment_Lifecycle = S3AccessPointAttachment.AddMember("Lifecycle", S3AccessPointAttachmentLifecycle)
-
-	S3AccessPointAttachment_LifecycleTransitionReason = S3AccessPointAttachment.AddMember("LifecycleTransitionReason", LifecycleTransitionReason)
-
-	S3AccessPointAttachment_CreationTime = S3AccessPointAttachment.AddMember("CreationTime", _CreationTime)
-
-	S3AccessPointAttachment_Name = S3AccessPointAttachment.AddMember("Name", _S3AccessPointAttachmentName)
-
-	S3AccessPointAttachment_Type = S3AccessPointAttachment.AddMember("Type", S3AccessPointAttachmentType)
-
-	S3AccessPointAttachment_OpenZFSConfiguration = S3AccessPointAttachment.AddMember("OpenZFSConfiguration", S3AccessPointOpenZFSConfiguration)
-
-	S3AccessPointAttachment_OntapConfiguration = S3AccessPointAttachment.AddMember("OntapConfiguration", S3AccessPointOntapConfiguration)
-
-	S3AccessPointAttachment_S3AccessPoint = S3AccessPointAttachment.AddMember("S3AccessPoint", S3AccessPoint)
-
-	_S3AccessPointAttachmentNames_member = _S3AccessPointAttachmentNames.AddMember("member", _S3AccessPointAttachmentName)
-
-	S3AccessPointAttachmentNotFound_Message = S3AccessPointAttachmentNotFound.AddMember("Message", _ErrorMessage)
-
-	_S3AccessPointAttachments_member = _S3AccessPointAttachments.AddMember("member", S3AccessPointAttachment)
-
-	S3AccessPointAttachmentsFilterName_FILE_SYSTEM_ID = S3AccessPointAttachmentsFilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	S3AccessPointAttachmentsFilterName_VOLUME_ID = S3AccessPointAttachmentsFilterName.AddMember("VOLUME_ID", smithyprelude.Unit)
-
-	S3AccessPointAttachmentsFilterName_TYPE = S3AccessPointAttachmentsFilterName.AddMember("TYPE", smithyprelude.Unit)
-
-	_S3AccessPointAttachmentsFilterValues_member = _S3AccessPointAttachmentsFilterValues.AddMember("member", _S3AccessPointAttachmentsFilterValue)
-
-	S3AccessPointAttachmentsFilter_Name = S3AccessPointAttachmentsFilter.AddMember("Name", S3AccessPointAttachmentsFilterName)
-
-	S3AccessPointAttachmentsFilter_Values = S3AccessPointAttachmentsFilter.AddMember("Values", _S3AccessPointAttachmentsFilterValues)
-
-	_S3AccessPointAttachmentsFilters_member = _S3AccessPointAttachmentsFilters.AddMember("member", S3AccessPointAttachmentsFilter)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_UserName = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("UserName", _DirectoryUserName)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_Password = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("Password", _DirectoryPassword)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_DnsIps = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("DnsIps", _DnsIps)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_DomainName = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("DomainName", _ActiveDirectoryFullyQualifiedName)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_OrganizationalUnitDistinguishedName = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("OrganizationalUnitDistinguishedName", _OrganizationalUnitDistinguishedName)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_FileSystemAdministratorsGroup = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("FileSystemAdministratorsGroup", _FileSystemAdministratorsGroupName)
-
-	SelfManagedActiveDirectoryConfigurationUpdates_DomainJoinServiceAccountSecret = SelfManagedActiveDirectoryConfigurationUpdates.AddMember("DomainJoinServiceAccountSecret", _CustomerSecretsManagerARN)
-
-	ServiceLimit_FILE_SYSTEM_COUNT = ServiceLimit.AddMember("FILE_SYSTEM_COUNT", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_THROUGHPUT_CAPACITY = ServiceLimit.AddMember("TOTAL_THROUGHPUT_CAPACITY", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_STORAGE = ServiceLimit.AddMember("TOTAL_STORAGE", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_USER_INITIATED_BACKUPS = ServiceLimit.AddMember("TOTAL_USER_INITIATED_BACKUPS", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_USER_TAGS = ServiceLimit.AddMember("TOTAL_USER_TAGS", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_IN_PROGRESS_COPY_BACKUPS = ServiceLimit.AddMember("TOTAL_IN_PROGRESS_COPY_BACKUPS", smithyprelude.Unit)
-
-	ServiceLimit_STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM = ServiceLimit.AddMember("STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM", smithyprelude.Unit)
-
-	ServiceLimit_VOLUMES_PER_FILE_SYSTEM = ServiceLimit.AddMember("VOLUMES_PER_FILE_SYSTEM", smithyprelude.Unit)
-
-	ServiceLimit_TOTAL_SSD_IOPS = ServiceLimit.AddMember("TOTAL_SSD_IOPS", smithyprelude.Unit)
-
-	ServiceLimit_FILE_CACHE_COUNT = ServiceLimit.AddMember("FILE_CACHE_COUNT", smithyprelude.Unit)
-
-	ServiceLimitExceeded_Limit = ServiceLimitExceeded.AddMember("Limit", ServiceLimit)
-
-	ServiceLimitExceeded_Message = ServiceLimitExceeded.AddMember("Message", _ErrorMessage)
-
-	SnapshotFilterName_FILE_SYSTEM_ID = SnapshotFilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	SnapshotFilterName_VOLUME_ID = SnapshotFilterName.AddMember("VOLUME_ID", smithyprelude.Unit)
-
-	_SnapshotFilterValues_member = _SnapshotFilterValues.AddMember("member", _SnapshotFilterValue)
-
-	SnapshotFilter_Name = SnapshotFilter.AddMember("Name", SnapshotFilterName)
-
-	SnapshotFilter_Values = SnapshotFilter.AddMember("Values", _SnapshotFilterValues)
-
-	_SnapshotFilters_member = _SnapshotFilters.AddMember("member", SnapshotFilter)
-
-	_SnapshotIds_member = _SnapshotIds.AddMember("member", _SnapshotId)
-
-	SnapshotNotFound_Message = SnapshotNotFound.AddMember("Message", _ErrorMessage)
-
-	_Snapshots_member = _Snapshots.AddMember("member", Snapshot)
-
-	SourceBackupUnavailable_Message = SourceBackupUnavailable.AddMember("Message", _ErrorMessage)
-
-	SourceBackupUnavailable_BackupId = SourceBackupUnavailable.AddMember("BackupId", _BackupId)
-
-	SvmActiveDirectoryConfiguration_NetBiosName = SvmActiveDirectoryConfiguration.AddMember("NetBiosName", _NetBiosAlias)
-
-	SvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = SvmActiveDirectoryConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryAttributes)
-
-	SvmEndpoint_DNSName = SvmEndpoint.AddMember("DNSName", _DNSName)
-
-	SvmEndpoint_IpAddresses = SvmEndpoint.AddMember("IpAddresses", _OntapEndpointIpAddresses)
-
-	SvmEndpoint_Ipv6Addresses = SvmEndpoint.AddMember("Ipv6Addresses", _OntapEndpointIpAddresses)
-
-	SvmEndpoints_Iscsi = SvmEndpoints.AddMember("Iscsi", SvmEndpoint)
-
-	SvmEndpoints_Management = SvmEndpoints.AddMember("Management", SvmEndpoint)
-
-	SvmEndpoints_Nfs = SvmEndpoints.AddMember("Nfs", SvmEndpoint)
-
-	SvmEndpoints_Smb = SvmEndpoints.AddMember("Smb", SvmEndpoint)
-
-	StorageVirtualMachineLifecycle_CREATED = StorageVirtualMachineLifecycle.AddMember("CREATED", smithyprelude.Unit)
-
-	StorageVirtualMachineLifecycle_CREATING = StorageVirtualMachineLifecycle.AddMember("CREATING", smithyprelude.Unit)
-
-	StorageVirtualMachineLifecycle_DELETING = StorageVirtualMachineLifecycle.AddMember("DELETING", smithyprelude.Unit)
-
-	StorageVirtualMachineLifecycle_FAILED = StorageVirtualMachineLifecycle.AddMember("FAILED", smithyprelude.Unit)
-
-	StorageVirtualMachineLifecycle_MISCONFIGURED = StorageVirtualMachineLifecycle.AddMember("MISCONFIGURED", smithyprelude.Unit)
-
-	StorageVirtualMachineLifecycle_PENDING = StorageVirtualMachineLifecycle.AddMember("PENDING", smithyprelude.Unit)
-
-	StorageVirtualMachineSubtype_DEFAULT = StorageVirtualMachineSubtype.AddMember("DEFAULT", smithyprelude.Unit)
-
-	StorageVirtualMachineSubtype_DP_DESTINATION = StorageVirtualMachineSubtype.AddMember("DP_DESTINATION", smithyprelude.Unit)
-
-	StorageVirtualMachineSubtype_SYNC_DESTINATION = StorageVirtualMachineSubtype.AddMember("SYNC_DESTINATION", smithyprelude.Unit)
-
-	StorageVirtualMachineSubtype_SYNC_SOURCE = StorageVirtualMachineSubtype.AddMember("SYNC_SOURCE", smithyprelude.Unit)
-
-	StorageVirtualMachineRootVolumeSecurityStyle_UNIX = StorageVirtualMachineRootVolumeSecurityStyle.AddMember("UNIX", smithyprelude.Unit)
-
-	StorageVirtualMachineRootVolumeSecurityStyle_NTFS = StorageVirtualMachineRootVolumeSecurityStyle.AddMember("NTFS", smithyprelude.Unit)
-
-	StorageVirtualMachineRootVolumeSecurityStyle_MIXED = StorageVirtualMachineRootVolumeSecurityStyle.AddMember("MIXED", smithyprelude.Unit)
-
-	StorageVirtualMachine_ActiveDirectoryConfiguration = StorageVirtualMachine.AddMember("ActiveDirectoryConfiguration", SvmActiveDirectoryConfiguration)
-
-	StorageVirtualMachine_CreationTime = StorageVirtualMachine.AddMember("CreationTime", _CreationTime)
-
-	StorageVirtualMachine_Endpoints = StorageVirtualMachine.AddMember("Endpoints", SvmEndpoints)
-
-	StorageVirtualMachine_FileSystemId = StorageVirtualMachine.AddMember("FileSystemId", _FileSystemId)
-
-	StorageVirtualMachine_Lifecycle = StorageVirtualMachine.AddMember("Lifecycle", StorageVirtualMachineLifecycle)
-
-	StorageVirtualMachine_Name = StorageVirtualMachine.AddMember("Name", _StorageVirtualMachineName)
-
-	StorageVirtualMachine_ResourceARN = StorageVirtualMachine.AddMember("ResourceARN", _ResourceARN)
-
-	StorageVirtualMachine_StorageVirtualMachineId = StorageVirtualMachine.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	StorageVirtualMachine_Subtype = StorageVirtualMachine.AddMember("Subtype", StorageVirtualMachineSubtype)
-
-	StorageVirtualMachine_UUID = StorageVirtualMachine.AddMember("UUID", _UUID)
-
-	StorageVirtualMachine_Tags = StorageVirtualMachine.AddMember("Tags", _Tags)
-
-	StorageVirtualMachine_LifecycleTransitionReason = StorageVirtualMachine.AddMember("LifecycleTransitionReason", LifecycleTransitionReason)
-
-	StorageVirtualMachine_RootVolumeSecurityStyle = StorageVirtualMachine.AddMember("RootVolumeSecurityStyle", StorageVirtualMachineRootVolumeSecurityStyle)
-
-	StorageVirtualMachineFilterName_FILE_SYSTEM_ID = StorageVirtualMachineFilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	_StorageVirtualMachineFilterValues_member = _StorageVirtualMachineFilterValues.AddMember("member", _StorageVirtualMachineFilterValue)
-
-	StorageVirtualMachineFilter_Name = StorageVirtualMachineFilter.AddMember("Name", StorageVirtualMachineFilterName)
-
-	StorageVirtualMachineFilter_Values = StorageVirtualMachineFilter.AddMember("Values", _StorageVirtualMachineFilterValues)
-
-	_StorageVirtualMachineFilters_member = _StorageVirtualMachineFilters.AddMember("member", StorageVirtualMachineFilter)
-
-	_StorageVirtualMachineIds_member = _StorageVirtualMachineIds.AddMember("member", _StorageVirtualMachineId)
-
-	StorageVirtualMachineNotFound_Message = StorageVirtualMachineNotFound.AddMember("Message", _ErrorMessage)
-
-	_StorageVirtualMachines_member = _StorageVirtualMachines.AddMember("member", StorageVirtualMachine)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_TaskIds_member = _TaskIds.AddMember("member", _TaskId)
-
-	TooManyAccessPoints_ErrorCode = TooManyAccessPoints.AddMember("ErrorCode", _ErrorCode)
-
-	TooManyAccessPoints_Message = TooManyAccessPoints.AddMember("Message", _ErrorMessage)
-
-	UnsupportedOperation_Message = UnsupportedOperation.AddMember("Message", _ErrorMessage)
-
-	UpdateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime = UpdateFileCacheLustreConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	UpdateFileSystemLustreMetadataConfiguration_Iops = UpdateFileSystemLustreMetadataConfiguration.AddMember("Iops", _MetadataIops)
-
-	UpdateFileSystemLustreMetadataConfiguration_Mode = UpdateFileSystemLustreMetadataConfiguration.AddMember("Mode", MetadataConfigurationMode)
-
-	UpdateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime = UpdateFileSystemLustreConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	UpdateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime = UpdateFileSystemLustreConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	UpdateFileSystemLustreConfiguration_AutomaticBackupRetentionDays = UpdateFileSystemLustreConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	UpdateFileSystemLustreConfiguration_AutoImportPolicy = UpdateFileSystemLustreConfiguration.AddMember("AutoImportPolicy", AutoImportPolicyType)
-
-	UpdateFileSystemLustreConfiguration_DataCompressionType = UpdateFileSystemLustreConfiguration.AddMember("DataCompressionType", DataCompressionType)
-
-	UpdateFileSystemLustreConfiguration_LogConfiguration = UpdateFileSystemLustreConfiguration.AddMember("LogConfiguration", LustreLogCreateConfiguration)
-
-	UpdateFileSystemLustreConfiguration_RootSquashConfiguration = UpdateFileSystemLustreConfiguration.AddMember("RootSquashConfiguration", LustreRootSquashConfiguration)
-
-	UpdateFileSystemLustreConfiguration_PerUnitStorageThroughput = UpdateFileSystemLustreConfiguration.AddMember("PerUnitStorageThroughput", _PerUnitStorageThroughput)
-
-	UpdateFileSystemLustreConfiguration_MetadataConfiguration = UpdateFileSystemLustreConfiguration.AddMember("MetadataConfiguration", UpdateFileSystemLustreMetadataConfiguration)
-
-	UpdateFileSystemLustreConfiguration_ThroughputCapacity = UpdateFileSystemLustreConfiguration.AddMember("ThroughputCapacity", _ThroughputCapacityMbps)
-
-	UpdateFileSystemLustreConfiguration_DataReadCacheConfiguration = UpdateFileSystemLustreConfiguration.AddMember("DataReadCacheConfiguration", LustreReadCacheConfiguration)
-
-	UpdateFileSystemOntapConfiguration_AutomaticBackupRetentionDays = UpdateFileSystemOntapConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	UpdateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime = UpdateFileSystemOntapConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	UpdateFileSystemOntapConfiguration_FsxAdminPassword = UpdateFileSystemOntapConfiguration.AddMember("FsxAdminPassword", _AdminPassword)
-
-	UpdateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime = UpdateFileSystemOntapConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	UpdateFileSystemOntapConfiguration_DiskIopsConfiguration = UpdateFileSystemOntapConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	UpdateFileSystemOntapConfiguration_ThroughputCapacity = UpdateFileSystemOntapConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	UpdateFileSystemOntapConfiguration_AddRouteTableIds = UpdateFileSystemOntapConfiguration.AddMember("AddRouteTableIds", _RouteTableIds)
-
-	UpdateFileSystemOntapConfiguration_RemoveRouteTableIds = UpdateFileSystemOntapConfiguration.AddMember("RemoveRouteTableIds", _RouteTableIds)
-
-	UpdateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair = UpdateFileSystemOntapConfiguration.AddMember("ThroughputCapacityPerHAPair", _ThroughputCapacityPerHAPair)
-
-	UpdateFileSystemOntapConfiguration_HAPairs = UpdateFileSystemOntapConfiguration.AddMember("HAPairs", _HAPairs)
-
-	UpdateFileSystemOntapConfiguration_EndpointIpv6AddressRange = UpdateFileSystemOntapConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	UpdateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays = UpdateFileSystemOpenZFSConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	UpdateFileSystemOpenZFSConfiguration_CopyTagsToBackups = UpdateFileSystemOpenZFSConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	UpdateFileSystemOpenZFSConfiguration_CopyTagsToVolumes = UpdateFileSystemOpenZFSConfiguration.AddMember("CopyTagsToVolumes", _Flag)
-
-	UpdateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime = UpdateFileSystemOpenZFSConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	UpdateFileSystemOpenZFSConfiguration_ThroughputCapacity = UpdateFileSystemOpenZFSConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	UpdateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime = UpdateFileSystemOpenZFSConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	UpdateFileSystemOpenZFSConfiguration_DiskIopsConfiguration = UpdateFileSystemOpenZFSConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	UpdateFileSystemOpenZFSConfiguration_AddRouteTableIds = UpdateFileSystemOpenZFSConfiguration.AddMember("AddRouteTableIds", _RouteTableIds)
-
-	UpdateFileSystemOpenZFSConfiguration_RemoveRouteTableIds = UpdateFileSystemOpenZFSConfiguration.AddMember("RemoveRouteTableIds", _RouteTableIds)
-
-	UpdateFileSystemOpenZFSConfiguration_ReadCacheConfiguration = UpdateFileSystemOpenZFSConfiguration.AddMember("ReadCacheConfiguration", OpenZFSReadCacheConfiguration)
-
-	UpdateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange = UpdateFileSystemOpenZFSConfiguration.AddMember("EndpointIpv6AddressRange", _Ipv6AddressRange)
-
-	UpdateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime = UpdateFileSystemWindowsConfiguration.AddMember("WeeklyMaintenanceStartTime", _WeeklyTime)
-
-	UpdateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime = UpdateFileSystemWindowsConfiguration.AddMember("DailyAutomaticBackupStartTime", _DailyTime)
-
-	UpdateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays = UpdateFileSystemWindowsConfiguration.AddMember("AutomaticBackupRetentionDays", _AutomaticBackupRetentionDays)
-
-	UpdateFileSystemWindowsConfiguration_ThroughputCapacity = UpdateFileSystemWindowsConfiguration.AddMember("ThroughputCapacity", _MegabytesPerSecond)
-
-	UpdateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration = UpdateFileSystemWindowsConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryConfigurationUpdates)
-
-	UpdateFileSystemWindowsConfiguration_AuditLogConfiguration = UpdateFileSystemWindowsConfiguration.AddMember("AuditLogConfiguration", WindowsAuditLogCreateConfiguration)
-
-	UpdateFileSystemWindowsConfiguration_DiskIopsConfiguration = UpdateFileSystemWindowsConfiguration.AddMember("DiskIopsConfiguration", DiskIopsConfiguration)
-
-	UpdateFileSystemWindowsConfiguration_FsrmConfiguration = UpdateFileSystemWindowsConfiguration.AddMember("FsrmConfiguration", WindowsFsrmConfiguration)
-
-	UpdateSnaplockConfiguration_AuditLogVolume = UpdateSnaplockConfiguration.AddMember("AuditLogVolume", _Flag)
-
-	UpdateSnaplockConfiguration_AutocommitPeriod = UpdateSnaplockConfiguration.AddMember("AutocommitPeriod", AutocommitPeriod)
-
-	UpdateSnaplockConfiguration_PrivilegedDelete = UpdateSnaplockConfiguration.AddMember("PrivilegedDelete", PrivilegedDelete)
-
-	UpdateSnaplockConfiguration_RetentionPeriod = UpdateSnaplockConfiguration.AddMember("RetentionPeriod", SnaplockRetentionPeriod)
-
-	UpdateSnaplockConfiguration_VolumeAppendModeEnabled = UpdateSnaplockConfiguration.AddMember("VolumeAppendModeEnabled", _Flag)
-
-	UpdateOntapVolumeConfiguration_JunctionPath = UpdateOntapVolumeConfiguration.AddMember("JunctionPath", _JunctionPath)
-
-	UpdateOntapVolumeConfiguration_SecurityStyle = UpdateOntapVolumeConfiguration.AddMember("SecurityStyle", SecurityStyle)
-
-	UpdateOntapVolumeConfiguration_SizeInMegabytes = UpdateOntapVolumeConfiguration.AddMember("SizeInMegabytes", _VolumeCapacity)
-
-	UpdateOntapVolumeConfiguration_StorageEfficiencyEnabled = UpdateOntapVolumeConfiguration.AddMember("StorageEfficiencyEnabled", _Flag)
-
-	UpdateOntapVolumeConfiguration_TieringPolicy = UpdateOntapVolumeConfiguration.AddMember("TieringPolicy", TieringPolicy)
-
-	UpdateOntapVolumeConfiguration_SnapshotPolicy = UpdateOntapVolumeConfiguration.AddMember("SnapshotPolicy", _SnapshotPolicy)
-
-	UpdateOntapVolumeConfiguration_CopyTagsToBackups = UpdateOntapVolumeConfiguration.AddMember("CopyTagsToBackups", _Flag)
-
-	UpdateOntapVolumeConfiguration_SnaplockConfiguration = UpdateOntapVolumeConfiguration.AddMember("SnaplockConfiguration", UpdateSnaplockConfiguration)
-
-	UpdateOntapVolumeConfiguration_SizeInBytes = UpdateOntapVolumeConfiguration.AddMember("SizeInBytes", _VolumeCapacityBytes)
-
-	UpdateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB = UpdateOpenZFSVolumeConfiguration.AddMember("StorageCapacityReservationGiB", _IntegerNoMaxFromNegativeOne)
-
-	UpdateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = UpdateOpenZFSVolumeConfiguration.AddMember("StorageCapacityQuotaGiB", _IntegerNoMaxFromNegativeOne)
-
-	UpdateOpenZFSVolumeConfiguration_RecordSizeKiB = UpdateOpenZFSVolumeConfiguration.AddMember("RecordSizeKiB", _IntegerRecordSizeKiB)
-
-	UpdateOpenZFSVolumeConfiguration_DataCompressionType = UpdateOpenZFSVolumeConfiguration.AddMember("DataCompressionType", OpenZFSDataCompressionType)
-
-	UpdateOpenZFSVolumeConfiguration_NfsExports = UpdateOpenZFSVolumeConfiguration.AddMember("NfsExports", _OpenZFSNfsExports)
-
-	UpdateOpenZFSVolumeConfiguration_UserAndGroupQuotas = UpdateOpenZFSVolumeConfiguration.AddMember("UserAndGroupQuotas", _OpenZFSUserAndGroupQuotas)
-
-	UpdateOpenZFSVolumeConfiguration_ReadOnly = UpdateOpenZFSVolumeConfiguration.AddMember("ReadOnly", _ReadOnly)
-
-	UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS = UpdateOpenZFSVolumeOption.AddMember("DELETE_INTERMEDIATE_SNAPSHOTS", smithyprelude.Unit)
-
-	UpdateOpenZFSVolumeOption_DELETE_CLONED_VOLUMES = UpdateOpenZFSVolumeOption.AddMember("DELETE_CLONED_VOLUMES", smithyprelude.Unit)
-
-	UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_DATA = UpdateOpenZFSVolumeOption.AddMember("DELETE_INTERMEDIATE_DATA", smithyprelude.Unit)
-
-	_UpdateOpenZFSVolumeOptions_member = _UpdateOpenZFSVolumeOptions.AddMember("member", UpdateOpenZFSVolumeOption)
-
-	UpdateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = UpdateSvmActiveDirectoryConfiguration.AddMember("SelfManagedActiveDirectoryConfiguration", SelfManagedActiveDirectoryConfigurationUpdates)
-
-	UpdateSvmActiveDirectoryConfiguration_NetBiosName = UpdateSvmActiveDirectoryConfiguration.AddMember("NetBiosName", _NetBiosAlias)
-
-	VolumeFilterName_FILE_SYSTEM_ID = VolumeFilterName.AddMember("FILE_SYSTEM_ID", smithyprelude.Unit)
-
-	VolumeFilterName_STORAGE_VIRTUAL_MACHINE_ID = VolumeFilterName.AddMember("STORAGE_VIRTUAL_MACHINE_ID", smithyprelude.Unit)
-
-	_VolumeFilterValues_member = _VolumeFilterValues.AddMember("member", _VolumeFilterValue)
-
-	VolumeFilter_Name = VolumeFilter.AddMember("Name", VolumeFilterName)
-
-	VolumeFilter_Values = VolumeFilter.AddMember("Values", _VolumeFilterValues)
-
-	_VolumeFilters_member = _VolumeFilters.AddMember("member", VolumeFilter)
-
-	_VolumeIds_member = _VolumeIds.AddMember("member", _VolumeId)
-
-	VolumeNotFound_Message = VolumeNotFound.AddMember("Message", _ErrorMessage)
-
-	_Volumes_member = _Volumes.AddMember("member", Volume)
-
-	AssociateFileSystemAliasesRequest_ClientRequestToken = AssociateFileSystemAliasesRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	AssociateFileSystemAliasesRequest_FileSystemId = AssociateFileSystemAliasesRequest.AddMember("FileSystemId", _FileSystemId)
-
-	AssociateFileSystemAliasesRequest_Aliases = AssociateFileSystemAliasesRequest.AddMember("Aliases", _AlternateDNSNames)
-
-	AssociateFileSystemAliasesResponse_Aliases = AssociateFileSystemAliasesResponse.AddMember("Aliases", _Aliases)
-
-	CancelDataRepositoryTaskRequest_TaskId = CancelDataRepositoryTaskRequest.AddMember("TaskId", _TaskId)
-
-	CancelDataRepositoryTaskResponse_Lifecycle = CancelDataRepositoryTaskResponse.AddMember("Lifecycle", DataRepositoryTaskLifecycle)
-
-	CancelDataRepositoryTaskResponse_TaskId = CancelDataRepositoryTaskResponse.AddMember("TaskId", _TaskId)
-
-	CopyBackupRequest_ClientRequestToken = CopyBackupRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CopyBackupRequest_SourceBackupId = CopyBackupRequest.AddMember("SourceBackupId", _SourceBackupId)
-
-	CopyBackupRequest_SourceRegion = CopyBackupRequest.AddMember("SourceRegion", _Region)
-
-	CopyBackupRequest_KmsKeyId = CopyBackupRequest.AddMember("KmsKeyId", _KmsKeyId)
-
-	CopyBackupRequest_CopyTags = CopyBackupRequest.AddMember("CopyTags", _Flag)
-
-	CopyBackupRequest_Tags = CopyBackupRequest.AddMember("Tags", _Tags)
-
-	CopyBackupResponse_Backup = CopyBackupResponse.AddMember("Backup", Backup)
-
-	CopySnapshotAndUpdateVolumeRequest_ClientRequestToken = CopySnapshotAndUpdateVolumeRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CopySnapshotAndUpdateVolumeRequest_VolumeId = CopySnapshotAndUpdateVolumeRequest.AddMember("VolumeId", _VolumeId)
-
-	CopySnapshotAndUpdateVolumeRequest_SourceSnapshotARN = CopySnapshotAndUpdateVolumeRequest.AddMember("SourceSnapshotARN", _ResourceARN)
-
-	CopySnapshotAndUpdateVolumeRequest_CopyStrategy = CopySnapshotAndUpdateVolumeRequest.AddMember("CopyStrategy", OpenZFSCopyStrategy)
-
-	CopySnapshotAndUpdateVolumeRequest_Options = CopySnapshotAndUpdateVolumeRequest.AddMember("Options", _UpdateOpenZFSVolumeOptions)
-
-	CopySnapshotAndUpdateVolumeResponse_VolumeId = CopySnapshotAndUpdateVolumeResponse.AddMember("VolumeId", _VolumeId)
-
-	CopySnapshotAndUpdateVolumeResponse_Lifecycle = CopySnapshotAndUpdateVolumeResponse.AddMember("Lifecycle", VolumeLifecycle)
-
-	CopySnapshotAndUpdateVolumeResponse_AdministrativeActions = CopySnapshotAndUpdateVolumeResponse.AddMember("AdministrativeActions", _AdministrativeActions)
-
-	CreateAndAttachS3AccessPointRequest_ClientRequestToken = CreateAndAttachS3AccessPointRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAndAttachS3AccessPointRequest_Name = CreateAndAttachS3AccessPointRequest.AddMember("Name", _S3AccessPointAttachmentName)
-
-	CreateAndAttachS3AccessPointRequest_Type = CreateAndAttachS3AccessPointRequest.AddMember("Type", S3AccessPointAttachmentType)
-
-	CreateAndAttachS3AccessPointRequest_OpenZFSConfiguration = CreateAndAttachS3AccessPointRequest.AddMember("OpenZFSConfiguration", CreateAndAttachS3AccessPointOpenZFSConfiguration)
-
-	CreateAndAttachS3AccessPointRequest_OntapConfiguration = CreateAndAttachS3AccessPointRequest.AddMember("OntapConfiguration", CreateAndAttachS3AccessPointOntapConfiguration)
-
-	CreateAndAttachS3AccessPointRequest_S3AccessPoint = CreateAndAttachS3AccessPointRequest.AddMember("S3AccessPoint", CreateAndAttachS3AccessPointS3Configuration)
-
-	CreateAndAttachS3AccessPointResponse_S3AccessPointAttachment = CreateAndAttachS3AccessPointResponse.AddMember("S3AccessPointAttachment", S3AccessPointAttachment)
-
-	CreateBackupRequest_FileSystemId = CreateBackupRequest.AddMember("FileSystemId", _FileSystemId)
-
-	CreateBackupRequest_ClientRequestToken = CreateBackupRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateBackupRequest_Tags = CreateBackupRequest.AddMember("Tags", _Tags)
-
-	CreateBackupRequest_VolumeId = CreateBackupRequest.AddMember("VolumeId", _VolumeId)
-
-	CreateBackupResponse_Backup = CreateBackupResponse.AddMember("Backup", Backup)
-
-	CreateDataRepositoryAssociationRequest_FileSystemId = CreateDataRepositoryAssociationRequest.AddMember("FileSystemId", _FileSystemId)
-
-	CreateDataRepositoryAssociationRequest_FileSystemPath = CreateDataRepositoryAssociationRequest.AddMember("FileSystemPath", _Namespace)
-
-	CreateDataRepositoryAssociationRequest_DataRepositoryPath = CreateDataRepositoryAssociationRequest.AddMember("DataRepositoryPath", _ArchivePath)
-
-	CreateDataRepositoryAssociationRequest_BatchImportMetaDataOnCreate = CreateDataRepositoryAssociationRequest.AddMember("BatchImportMetaDataOnCreate", _BatchImportMetaDataOnCreate)
-
-	CreateDataRepositoryAssociationRequest_ImportedFileChunkSize = CreateDataRepositoryAssociationRequest.AddMember("ImportedFileChunkSize", _Megabytes)
-
-	CreateDataRepositoryAssociationRequest_S3 = CreateDataRepositoryAssociationRequest.AddMember("S3", S3DataRepositoryConfiguration)
-
-	CreateDataRepositoryAssociationRequest_ClientRequestToken = CreateDataRepositoryAssociationRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateDataRepositoryAssociationRequest_Tags = CreateDataRepositoryAssociationRequest.AddMember("Tags", _Tags)
-
-	CreateDataRepositoryAssociationResponse_Association = CreateDataRepositoryAssociationResponse.AddMember("Association", DataRepositoryAssociation)
-
-	CreateDataRepositoryTaskRequest_Type = CreateDataRepositoryTaskRequest.AddMember("Type", DataRepositoryTaskType)
-
-	CreateDataRepositoryTaskRequest_Paths = CreateDataRepositoryTaskRequest.AddMember("Paths", _DataRepositoryTaskPaths)
-
-	CreateDataRepositoryTaskRequest_FileSystemId = CreateDataRepositoryTaskRequest.AddMember("FileSystemId", _FileSystemId)
-
-	CreateDataRepositoryTaskRequest_Report = CreateDataRepositoryTaskRequest.AddMember("Report", CompletionReport)
-
-	CreateDataRepositoryTaskRequest_ClientRequestToken = CreateDataRepositoryTaskRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateDataRepositoryTaskRequest_Tags = CreateDataRepositoryTaskRequest.AddMember("Tags", _Tags)
-
-	CreateDataRepositoryTaskRequest_CapacityToRelease = CreateDataRepositoryTaskRequest.AddMember("CapacityToRelease", _CapacityToRelease)
-
-	CreateDataRepositoryTaskRequest_ReleaseConfiguration = CreateDataRepositoryTaskRequest.AddMember("ReleaseConfiguration", ReleaseConfiguration)
-
-	CreateDataRepositoryTaskResponse_DataRepositoryTask = CreateDataRepositoryTaskResponse.AddMember("DataRepositoryTask", DataRepositoryTask)
-
-	CreateFileCacheRequest_ClientRequestToken = CreateFileCacheRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateFileCacheRequest_FileCacheType = CreateFileCacheRequest.AddMember("FileCacheType", FileCacheType)
-
-	CreateFileCacheRequest_FileCacheTypeVersion = CreateFileCacheRequest.AddMember("FileCacheTypeVersion", _FileSystemTypeVersion)
-
-	CreateFileCacheRequest_StorageCapacity = CreateFileCacheRequest.AddMember("StorageCapacity", _StorageCapacity)
-
-	CreateFileCacheRequest_SubnetIds = CreateFileCacheRequest.AddMember("SubnetIds", _SubnetIds)
-
-	CreateFileCacheRequest_SecurityGroupIds = CreateFileCacheRequest.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	CreateFileCacheRequest_Tags = CreateFileCacheRequest.AddMember("Tags", _Tags)
-
-	CreateFileCacheRequest_CopyTagsToDataRepositoryAssociations = CreateFileCacheRequest.AddMember("CopyTagsToDataRepositoryAssociations", _CopyTagsToDataRepositoryAssociations)
-
-	CreateFileCacheRequest_KmsKeyId = CreateFileCacheRequest.AddMember("KmsKeyId", _KmsKeyId)
-
-	CreateFileCacheRequest_LustreConfiguration = CreateFileCacheRequest.AddMember("LustreConfiguration", CreateFileCacheLustreConfiguration)
-
-	CreateFileCacheRequest_DataRepositoryAssociations = CreateFileCacheRequest.AddMember("DataRepositoryAssociations", _CreateFileCacheDataRepositoryAssociations)
-
-	CreateFileCacheResponse_FileCache = CreateFileCacheResponse.AddMember("FileCache", FileCacheCreating)
-
-	CreateFileSystemFromBackupRequest_BackupId = CreateFileSystemFromBackupRequest.AddMember("BackupId", _BackupId)
-
-	CreateFileSystemFromBackupRequest_ClientRequestToken = CreateFileSystemFromBackupRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateFileSystemFromBackupRequest_SubnetIds = CreateFileSystemFromBackupRequest.AddMember("SubnetIds", _SubnetIds)
-
-	CreateFileSystemFromBackupRequest_SecurityGroupIds = CreateFileSystemFromBackupRequest.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	CreateFileSystemFromBackupRequest_Tags = CreateFileSystemFromBackupRequest.AddMember("Tags", _Tags)
-
-	CreateFileSystemFromBackupRequest_WindowsConfiguration = CreateFileSystemFromBackupRequest.AddMember("WindowsConfiguration", CreateFileSystemWindowsConfiguration)
-
-	CreateFileSystemFromBackupRequest_LustreConfiguration = CreateFileSystemFromBackupRequest.AddMember("LustreConfiguration", CreateFileSystemLustreConfiguration)
-
-	CreateFileSystemFromBackupRequest_StorageType = CreateFileSystemFromBackupRequest.AddMember("StorageType", StorageType)
-
-	CreateFileSystemFromBackupRequest_KmsKeyId = CreateFileSystemFromBackupRequest.AddMember("KmsKeyId", _KmsKeyId)
-
-	CreateFileSystemFromBackupRequest_FileSystemTypeVersion = CreateFileSystemFromBackupRequest.AddMember("FileSystemTypeVersion", _FileSystemTypeVersion)
-
-	CreateFileSystemFromBackupRequest_OpenZFSConfiguration = CreateFileSystemFromBackupRequest.AddMember("OpenZFSConfiguration", CreateFileSystemOpenZFSConfiguration)
-
-	CreateFileSystemFromBackupRequest_StorageCapacity = CreateFileSystemFromBackupRequest.AddMember("StorageCapacity", _StorageCapacity)
-
-	CreateFileSystemFromBackupRequest_NetworkType = CreateFileSystemFromBackupRequest.AddMember("NetworkType", NetworkType)
-
-	CreateFileSystemFromBackupResponse_FileSystem = CreateFileSystemFromBackupResponse.AddMember("FileSystem", FileSystem)
-
-	CreateFileSystemRequest_ClientRequestToken = CreateFileSystemRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateFileSystemRequest_FileSystemType = CreateFileSystemRequest.AddMember("FileSystemType", FileSystemType)
-
-	CreateFileSystemRequest_StorageCapacity = CreateFileSystemRequest.AddMember("StorageCapacity", _StorageCapacity)
-
-	CreateFileSystemRequest_StorageType = CreateFileSystemRequest.AddMember("StorageType", StorageType)
-
-	CreateFileSystemRequest_SubnetIds = CreateFileSystemRequest.AddMember("SubnetIds", _SubnetIds)
-
-	CreateFileSystemRequest_SecurityGroupIds = CreateFileSystemRequest.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	CreateFileSystemRequest_Tags = CreateFileSystemRequest.AddMember("Tags", _Tags)
-
-	CreateFileSystemRequest_KmsKeyId = CreateFileSystemRequest.AddMember("KmsKeyId", _KmsKeyId)
-
-	CreateFileSystemRequest_WindowsConfiguration = CreateFileSystemRequest.AddMember("WindowsConfiguration", CreateFileSystemWindowsConfiguration)
-
-	CreateFileSystemRequest_LustreConfiguration = CreateFileSystemRequest.AddMember("LustreConfiguration", CreateFileSystemLustreConfiguration)
-
-	CreateFileSystemRequest_OntapConfiguration = CreateFileSystemRequest.AddMember("OntapConfiguration", CreateFileSystemOntapConfiguration)
-
-	CreateFileSystemRequest_FileSystemTypeVersion = CreateFileSystemRequest.AddMember("FileSystemTypeVersion", _FileSystemTypeVersion)
-
-	CreateFileSystemRequest_OpenZFSConfiguration = CreateFileSystemRequest.AddMember("OpenZFSConfiguration", CreateFileSystemOpenZFSConfiguration)
-
-	CreateFileSystemRequest_NetworkType = CreateFileSystemRequest.AddMember("NetworkType", NetworkType)
-
-	CreateFileSystemResponse_FileSystem = CreateFileSystemResponse.AddMember("FileSystem", FileSystem)
-
-	CreateSnapshotRequest_ClientRequestToken = CreateSnapshotRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateSnapshotRequest_Name = CreateSnapshotRequest.AddMember("Name", _SnapshotName)
-
-	CreateSnapshotRequest_VolumeId = CreateSnapshotRequest.AddMember("VolumeId", _VolumeId)
-
-	CreateSnapshotRequest_Tags = CreateSnapshotRequest.AddMember("Tags", _Tags)
-
-	CreateSnapshotResponse_Snapshot = CreateSnapshotResponse.AddMember("Snapshot", Snapshot)
-
-	CreateStorageVirtualMachineRequest_ActiveDirectoryConfiguration = CreateStorageVirtualMachineRequest.AddMember("ActiveDirectoryConfiguration", CreateSvmActiveDirectoryConfiguration)
-
-	CreateStorageVirtualMachineRequest_ClientRequestToken = CreateStorageVirtualMachineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateStorageVirtualMachineRequest_FileSystemId = CreateStorageVirtualMachineRequest.AddMember("FileSystemId", _FileSystemId)
-
-	CreateStorageVirtualMachineRequest_Name = CreateStorageVirtualMachineRequest.AddMember("Name", _StorageVirtualMachineName)
-
-	CreateStorageVirtualMachineRequest_SvmAdminPassword = CreateStorageVirtualMachineRequest.AddMember("SvmAdminPassword", _AdminPassword)
-
-	CreateStorageVirtualMachineRequest_Tags = CreateStorageVirtualMachineRequest.AddMember("Tags", _Tags)
-
-	CreateStorageVirtualMachineRequest_RootVolumeSecurityStyle = CreateStorageVirtualMachineRequest.AddMember("RootVolumeSecurityStyle", StorageVirtualMachineRootVolumeSecurityStyle)
-
-	CreateStorageVirtualMachineResponse_StorageVirtualMachine = CreateStorageVirtualMachineResponse.AddMember("StorageVirtualMachine", StorageVirtualMachine)
-
-	CreateVolumeFromBackupRequest_BackupId = CreateVolumeFromBackupRequest.AddMember("BackupId", _BackupId)
-
-	CreateVolumeFromBackupRequest_ClientRequestToken = CreateVolumeFromBackupRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateVolumeFromBackupRequest_Name = CreateVolumeFromBackupRequest.AddMember("Name", _VolumeName)
-
-	CreateVolumeFromBackupRequest_OntapConfiguration = CreateVolumeFromBackupRequest.AddMember("OntapConfiguration", CreateOntapVolumeConfiguration)
-
-	CreateVolumeFromBackupRequest_Tags = CreateVolumeFromBackupRequest.AddMember("Tags", _Tags)
-
-	CreateVolumeFromBackupResponse_Volume = CreateVolumeFromBackupResponse.AddMember("Volume", Volume)
-
-	CreateVolumeRequest_ClientRequestToken = CreateVolumeRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateVolumeRequest_VolumeType = CreateVolumeRequest.AddMember("VolumeType", VolumeType)
-
-	CreateVolumeRequest_Name = CreateVolumeRequest.AddMember("Name", _VolumeName)
-
-	CreateVolumeRequest_OntapConfiguration = CreateVolumeRequest.AddMember("OntapConfiguration", CreateOntapVolumeConfiguration)
-
-	CreateVolumeRequest_Tags = CreateVolumeRequest.AddMember("Tags", _Tags)
-
-	CreateVolumeRequest_OpenZFSConfiguration = CreateVolumeRequest.AddMember("OpenZFSConfiguration", CreateOpenZFSVolumeConfiguration)
-
-	CreateVolumeResponse_Volume = CreateVolumeResponse.AddMember("Volume", Volume)
-
-	DeleteBackupRequest_BackupId = DeleteBackupRequest.AddMember("BackupId", _BackupId)
-
-	DeleteBackupRequest_ClientRequestToken = DeleteBackupRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteBackupResponse_BackupId = DeleteBackupResponse.AddMember("BackupId", _BackupId)
-
-	DeleteBackupResponse_Lifecycle = DeleteBackupResponse.AddMember("Lifecycle", BackupLifecycle)
-
-	DeleteDataRepositoryAssociationRequest_AssociationId = DeleteDataRepositoryAssociationRequest.AddMember("AssociationId", _DataRepositoryAssociationId)
-
-	DeleteDataRepositoryAssociationRequest_ClientRequestToken = DeleteDataRepositoryAssociationRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteDataRepositoryAssociationRequest_DeleteDataInFileSystem = DeleteDataRepositoryAssociationRequest.AddMember("DeleteDataInFileSystem", _DeleteDataInFileSystem)
-
-	DeleteDataRepositoryAssociationResponse_AssociationId = DeleteDataRepositoryAssociationResponse.AddMember("AssociationId", _DataRepositoryAssociationId)
-
-	DeleteDataRepositoryAssociationResponse_Lifecycle = DeleteDataRepositoryAssociationResponse.AddMember("Lifecycle", DataRepositoryLifecycle)
-
-	DeleteDataRepositoryAssociationResponse_DeleteDataInFileSystem = DeleteDataRepositoryAssociationResponse.AddMember("DeleteDataInFileSystem", _DeleteDataInFileSystem)
-
-	DeleteFileCacheRequest_FileCacheId = DeleteFileCacheRequest.AddMember("FileCacheId", _FileCacheId)
-
-	DeleteFileCacheRequest_ClientRequestToken = DeleteFileCacheRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteFileCacheResponse_FileCacheId = DeleteFileCacheResponse.AddMember("FileCacheId", _FileCacheId)
-
-	DeleteFileCacheResponse_Lifecycle = DeleteFileCacheResponse.AddMember("Lifecycle", FileCacheLifecycle)
-
-	DeleteFileSystemRequest_FileSystemId = DeleteFileSystemRequest.AddMember("FileSystemId", _FileSystemId)
-
-	DeleteFileSystemRequest_ClientRequestToken = DeleteFileSystemRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteFileSystemRequest_WindowsConfiguration = DeleteFileSystemRequest.AddMember("WindowsConfiguration", DeleteFileSystemWindowsConfiguration)
-
-	DeleteFileSystemRequest_LustreConfiguration = DeleteFileSystemRequest.AddMember("LustreConfiguration", DeleteFileSystemLustreConfiguration)
-
-	DeleteFileSystemRequest_OpenZFSConfiguration = DeleteFileSystemRequest.AddMember("OpenZFSConfiguration", DeleteFileSystemOpenZFSConfiguration)
-
-	DeleteFileSystemResponse_FileSystemId = DeleteFileSystemResponse.AddMember("FileSystemId", _FileSystemId)
-
-	DeleteFileSystemResponse_Lifecycle = DeleteFileSystemResponse.AddMember("Lifecycle", FileSystemLifecycle)
-
-	DeleteFileSystemResponse_WindowsResponse = DeleteFileSystemResponse.AddMember("WindowsResponse", DeleteFileSystemWindowsResponse)
-
-	DeleteFileSystemResponse_LustreResponse = DeleteFileSystemResponse.AddMember("LustreResponse", DeleteFileSystemLustreResponse)
-
-	DeleteFileSystemResponse_OpenZFSResponse = DeleteFileSystemResponse.AddMember("OpenZFSResponse", DeleteFileSystemOpenZFSResponse)
-
-	DeleteSnapshotRequest_ClientRequestToken = DeleteSnapshotRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteSnapshotRequest_SnapshotId = DeleteSnapshotRequest.AddMember("SnapshotId", _SnapshotId)
-
-	DeleteSnapshotResponse_SnapshotId = DeleteSnapshotResponse.AddMember("SnapshotId", _SnapshotId)
-
-	DeleteSnapshotResponse_Lifecycle = DeleteSnapshotResponse.AddMember("Lifecycle", SnapshotLifecycle)
-
-	DeleteStorageVirtualMachineRequest_ClientRequestToken = DeleteStorageVirtualMachineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteStorageVirtualMachineRequest_StorageVirtualMachineId = DeleteStorageVirtualMachineRequest.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	DeleteStorageVirtualMachineResponse_StorageVirtualMachineId = DeleteStorageVirtualMachineResponse.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	DeleteStorageVirtualMachineResponse_Lifecycle = DeleteStorageVirtualMachineResponse.AddMember("Lifecycle", StorageVirtualMachineLifecycle)
-
-	DeleteVolumeRequest_ClientRequestToken = DeleteVolumeRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DeleteVolumeRequest_VolumeId = DeleteVolumeRequest.AddMember("VolumeId", _VolumeId)
-
-	DeleteVolumeRequest_OntapConfiguration = DeleteVolumeRequest.AddMember("OntapConfiguration", DeleteVolumeOntapConfiguration)
-
-	DeleteVolumeRequest_OpenZFSConfiguration = DeleteVolumeRequest.AddMember("OpenZFSConfiguration", DeleteVolumeOpenZFSConfiguration)
-
-	DeleteVolumeResponse_VolumeId = DeleteVolumeResponse.AddMember("VolumeId", _VolumeId)
-
-	DeleteVolumeResponse_Lifecycle = DeleteVolumeResponse.AddMember("Lifecycle", VolumeLifecycle)
-
-	DeleteVolumeResponse_OntapResponse = DeleteVolumeResponse.AddMember("OntapResponse", DeleteVolumeOntapResponse)
-
-	DescribeBackupsRequest_BackupIds = DescribeBackupsRequest.AddMember("BackupIds", _BackupIds)
-
-	DescribeBackupsRequest_Filters = DescribeBackupsRequest.AddMember("Filters", _Filters)
-
-	DescribeBackupsRequest_MaxResults = DescribeBackupsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeBackupsRequest_NextToken = DescribeBackupsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeBackupsResponse_Backups = DescribeBackupsResponse.AddMember("Backups", _Backups)
-
-	DescribeBackupsResponse_NextToken = DescribeBackupsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeDataRepositoryAssociationsRequest_AssociationIds = DescribeDataRepositoryAssociationsRequest.AddMember("AssociationIds", _DataRepositoryAssociationIds)
-
-	DescribeDataRepositoryAssociationsRequest_Filters = DescribeDataRepositoryAssociationsRequest.AddMember("Filters", _Filters)
-
-	DescribeDataRepositoryAssociationsRequest_MaxResults = DescribeDataRepositoryAssociationsRequest.AddMember("MaxResults", _LimitedMaxResults)
-
-	DescribeDataRepositoryAssociationsRequest_NextToken = DescribeDataRepositoryAssociationsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeDataRepositoryAssociationsResponse_Associations = DescribeDataRepositoryAssociationsResponse.AddMember("Associations", _DataRepositoryAssociations)
-
-	DescribeDataRepositoryAssociationsResponse_NextToken = DescribeDataRepositoryAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeDataRepositoryTasksRequest_TaskIds = DescribeDataRepositoryTasksRequest.AddMember("TaskIds", _TaskIds)
-
-	DescribeDataRepositoryTasksRequest_Filters = DescribeDataRepositoryTasksRequest.AddMember("Filters", _DataRepositoryTaskFilters)
-
-	DescribeDataRepositoryTasksRequest_MaxResults = DescribeDataRepositoryTasksRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeDataRepositoryTasksRequest_NextToken = DescribeDataRepositoryTasksRequest.AddMember("NextToken", _NextToken)
-
-	DescribeDataRepositoryTasksResponse_DataRepositoryTasks = DescribeDataRepositoryTasksResponse.AddMember("DataRepositoryTasks", _DataRepositoryTasks)
-
-	DescribeDataRepositoryTasksResponse_NextToken = DescribeDataRepositoryTasksResponse.AddMember("NextToken", _NextToken)
-
-	DescribeFileCachesRequest_FileCacheIds = DescribeFileCachesRequest.AddMember("FileCacheIds", _FileCacheIds)
-
-	DescribeFileCachesRequest_MaxResults = DescribeFileCachesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeFileCachesRequest_NextToken = DescribeFileCachesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeFileCachesResponse_FileCaches = DescribeFileCachesResponse.AddMember("FileCaches", _FileCaches)
-
-	DescribeFileCachesResponse_NextToken = DescribeFileCachesResponse.AddMember("NextToken", _NextToken)
-
-	DescribeFileSystemAliasesRequest_ClientRequestToken = DescribeFileSystemAliasesRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DescribeFileSystemAliasesRequest_FileSystemId = DescribeFileSystemAliasesRequest.AddMember("FileSystemId", _FileSystemId)
-
-	DescribeFileSystemAliasesRequest_MaxResults = DescribeFileSystemAliasesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeFileSystemAliasesRequest_NextToken = DescribeFileSystemAliasesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeFileSystemAliasesResponse_Aliases = DescribeFileSystemAliasesResponse.AddMember("Aliases", _Aliases)
-
-	DescribeFileSystemAliasesResponse_NextToken = DescribeFileSystemAliasesResponse.AddMember("NextToken", _NextToken)
-
-	DescribeFileSystemsRequest_FileSystemIds = DescribeFileSystemsRequest.AddMember("FileSystemIds", _FileSystemIds)
-
-	DescribeFileSystemsRequest_MaxResults = DescribeFileSystemsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeFileSystemsRequest_NextToken = DescribeFileSystemsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeFileSystemsResponse_FileSystems = DescribeFileSystemsResponse.AddMember("FileSystems", _FileSystems)
-
-	DescribeFileSystemsResponse_NextToken = DescribeFileSystemsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeS3AccessPointAttachmentsRequest_Names = DescribeS3AccessPointAttachmentsRequest.AddMember("Names", _S3AccessPointAttachmentNames)
-
-	DescribeS3AccessPointAttachmentsRequest_Filters = DescribeS3AccessPointAttachmentsRequest.AddMember("Filters", _S3AccessPointAttachmentsFilters)
-
-	DescribeS3AccessPointAttachmentsRequest_MaxResults = DescribeS3AccessPointAttachmentsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeS3AccessPointAttachmentsRequest_NextToken = DescribeS3AccessPointAttachmentsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeS3AccessPointAttachmentsResponse_S3AccessPointAttachments = DescribeS3AccessPointAttachmentsResponse.AddMember("S3AccessPointAttachments", _S3AccessPointAttachments)
-
-	DescribeS3AccessPointAttachmentsResponse_NextToken = DescribeS3AccessPointAttachmentsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts = DescribeSharedVpcConfigurationResponse.AddMember("EnableFsxRouteTableUpdatesFromParticipantAccounts", _VerboseFlag)
-
-	DescribeSnapshotsRequest_SnapshotIds = DescribeSnapshotsRequest.AddMember("SnapshotIds", _SnapshotIds)
-
-	DescribeSnapshotsRequest_Filters = DescribeSnapshotsRequest.AddMember("Filters", _SnapshotFilters)
-
-	DescribeSnapshotsRequest_MaxResults = DescribeSnapshotsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeSnapshotsRequest_NextToken = DescribeSnapshotsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeSnapshotsRequest_IncludeShared = DescribeSnapshotsRequest.AddMember("IncludeShared", _IncludeShared)
-
-	DescribeSnapshotsResponse_Snapshots = DescribeSnapshotsResponse.AddMember("Snapshots", _Snapshots)
-
-	DescribeSnapshotsResponse_NextToken = DescribeSnapshotsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeStorageVirtualMachinesRequest_StorageVirtualMachineIds = DescribeStorageVirtualMachinesRequest.AddMember("StorageVirtualMachineIds", _StorageVirtualMachineIds)
-
-	DescribeStorageVirtualMachinesRequest_Filters = DescribeStorageVirtualMachinesRequest.AddMember("Filters", _StorageVirtualMachineFilters)
-
-	DescribeStorageVirtualMachinesRequest_MaxResults = DescribeStorageVirtualMachinesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeStorageVirtualMachinesRequest_NextToken = DescribeStorageVirtualMachinesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeStorageVirtualMachinesResponse_StorageVirtualMachines = DescribeStorageVirtualMachinesResponse.AddMember("StorageVirtualMachines", _StorageVirtualMachines)
-
-	DescribeStorageVirtualMachinesResponse_NextToken = DescribeStorageVirtualMachinesResponse.AddMember("NextToken", _NextToken)
-
-	DescribeVolumesRequest_VolumeIds = DescribeVolumesRequest.AddMember("VolumeIds", _VolumeIds)
-
-	DescribeVolumesRequest_Filters = DescribeVolumesRequest.AddMember("Filters", _VolumeFilters)
-
-	DescribeVolumesRequest_MaxResults = DescribeVolumesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeVolumesRequest_NextToken = DescribeVolumesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeVolumesResponse_Volumes = DescribeVolumesResponse.AddMember("Volumes", _Volumes)
-
-	DescribeVolumesResponse_NextToken = DescribeVolumesResponse.AddMember("NextToken", _NextToken)
-
-	DetachAndDeleteS3AccessPointRequest_ClientRequestToken = DetachAndDeleteS3AccessPointRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DetachAndDeleteS3AccessPointRequest_Name = DetachAndDeleteS3AccessPointRequest.AddMember("Name", _S3AccessPointAttachmentName)
-
-	DetachAndDeleteS3AccessPointResponse_Lifecycle = DetachAndDeleteS3AccessPointResponse.AddMember("Lifecycle", S3AccessPointAttachmentLifecycle)
-
-	DetachAndDeleteS3AccessPointResponse_Name = DetachAndDeleteS3AccessPointResponse.AddMember("Name", _S3AccessPointAttachmentName)
-
-	DisassociateFileSystemAliasesRequest_ClientRequestToken = DisassociateFileSystemAliasesRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	DisassociateFileSystemAliasesRequest_FileSystemId = DisassociateFileSystemAliasesRequest.AddMember("FileSystemId", _FileSystemId)
-
-	DisassociateFileSystemAliasesRequest_Aliases = DisassociateFileSystemAliasesRequest.AddMember("Aliases", _AlternateDNSNames)
-
-	DisassociateFileSystemAliasesResponse_Aliases = DisassociateFileSystemAliasesResponse.AddMember("Aliases", _Aliases)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _ResourceARN)
-
-	ListTagsForResourceRequest_MaxResults = ListTagsForResourceRequest.AddMember("MaxResults", _MaxResults)
-
-	ListTagsForResourceRequest_NextToken = ListTagsForResourceRequest.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	ListTagsForResourceResponse_NextToken = ListTagsForResourceResponse.AddMember("NextToken", _NextToken)
-
-	ReleaseFileSystemNfsV3LocksRequest_FileSystemId = ReleaseFileSystemNfsV3LocksRequest.AddMember("FileSystemId", _FileSystemId)
-
-	ReleaseFileSystemNfsV3LocksRequest_ClientRequestToken = ReleaseFileSystemNfsV3LocksRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	ReleaseFileSystemNfsV3LocksResponse_FileSystem = ReleaseFileSystemNfsV3LocksResponse.AddMember("FileSystem", FileSystem)
-
-	RestoreVolumeFromSnapshotRequest_ClientRequestToken = RestoreVolumeFromSnapshotRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	RestoreVolumeFromSnapshotRequest_VolumeId = RestoreVolumeFromSnapshotRequest.AddMember("VolumeId", _VolumeId)
-
-	RestoreVolumeFromSnapshotRequest_SnapshotId = RestoreVolumeFromSnapshotRequest.AddMember("SnapshotId", _SnapshotId)
-
-	RestoreVolumeFromSnapshotRequest_Options = RestoreVolumeFromSnapshotRequest.AddMember("Options", _RestoreOpenZFSVolumeOptions)
-
-	RestoreVolumeFromSnapshotResponse_VolumeId = RestoreVolumeFromSnapshotResponse.AddMember("VolumeId", _VolumeId)
-
-	RestoreVolumeFromSnapshotResponse_Lifecycle = RestoreVolumeFromSnapshotResponse.AddMember("Lifecycle", VolumeLifecycle)
-
-	RestoreVolumeFromSnapshotResponse_AdministrativeActions = RestoreVolumeFromSnapshotResponse.AddMember("AdministrativeActions", _AdministrativeActions)
-
-	StartMisconfiguredStateRecoveryRequest_ClientRequestToken = StartMisconfiguredStateRecoveryRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartMisconfiguredStateRecoveryRequest_FileSystemId = StartMisconfiguredStateRecoveryRequest.AddMember("FileSystemId", _FileSystemId)
-
-	StartMisconfiguredStateRecoveryResponse_FileSystem = StartMisconfiguredStateRecoveryResponse.AddMember("FileSystem", FileSystem)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _ResourceARN)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _ResourceARN)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeys)
-
-	UpdateDataRepositoryAssociationRequest_AssociationId = UpdateDataRepositoryAssociationRequest.AddMember("AssociationId", _DataRepositoryAssociationId)
-
-	UpdateDataRepositoryAssociationRequest_ClientRequestToken = UpdateDataRepositoryAssociationRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateDataRepositoryAssociationRequest_ImportedFileChunkSize = UpdateDataRepositoryAssociationRequest.AddMember("ImportedFileChunkSize", _Megabytes)
-
-	UpdateDataRepositoryAssociationRequest_S3 = UpdateDataRepositoryAssociationRequest.AddMember("S3", S3DataRepositoryConfiguration)
-
-	UpdateDataRepositoryAssociationResponse_Association = UpdateDataRepositoryAssociationResponse.AddMember("Association", DataRepositoryAssociation)
-
-	UpdateFileCacheRequest_FileCacheId = UpdateFileCacheRequest.AddMember("FileCacheId", _FileCacheId)
-
-	UpdateFileCacheRequest_ClientRequestToken = UpdateFileCacheRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateFileCacheRequest_LustreConfiguration = UpdateFileCacheRequest.AddMember("LustreConfiguration", UpdateFileCacheLustreConfiguration)
-
-	UpdateFileCacheResponse_FileCache = UpdateFileCacheResponse.AddMember("FileCache", FileCache)
-
-	UpdateFileSystemRequest_FileSystemId = UpdateFileSystemRequest.AddMember("FileSystemId", _FileSystemId)
-
-	UpdateFileSystemRequest_ClientRequestToken = UpdateFileSystemRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateFileSystemRequest_StorageCapacity = UpdateFileSystemRequest.AddMember("StorageCapacity", _StorageCapacity)
-
-	UpdateFileSystemRequest_WindowsConfiguration = UpdateFileSystemRequest.AddMember("WindowsConfiguration", UpdateFileSystemWindowsConfiguration)
-
-	UpdateFileSystemRequest_LustreConfiguration = UpdateFileSystemRequest.AddMember("LustreConfiguration", UpdateFileSystemLustreConfiguration)
-
-	UpdateFileSystemRequest_OntapConfiguration = UpdateFileSystemRequest.AddMember("OntapConfiguration", UpdateFileSystemOntapConfiguration)
-
-	UpdateFileSystemRequest_OpenZFSConfiguration = UpdateFileSystemRequest.AddMember("OpenZFSConfiguration", UpdateFileSystemOpenZFSConfiguration)
-
-	UpdateFileSystemRequest_StorageType = UpdateFileSystemRequest.AddMember("StorageType", StorageType)
-
-	UpdateFileSystemRequest_FileSystemTypeVersion = UpdateFileSystemRequest.AddMember("FileSystemTypeVersion", _FileSystemTypeVersion)
-
-	UpdateFileSystemRequest_NetworkType = UpdateFileSystemRequest.AddMember("NetworkType", NetworkType)
-
-	UpdateFileSystemResponse_FileSystem = UpdateFileSystemResponse.AddMember("FileSystem", FileSystem)
-
-	UpdateSharedVpcConfigurationRequest_EnableFsxRouteTableUpdatesFromParticipantAccounts = UpdateSharedVpcConfigurationRequest.AddMember("EnableFsxRouteTableUpdatesFromParticipantAccounts", _VerboseFlag)
-
-	UpdateSharedVpcConfigurationRequest_ClientRequestToken = UpdateSharedVpcConfigurationRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts = UpdateSharedVpcConfigurationResponse.AddMember("EnableFsxRouteTableUpdatesFromParticipantAccounts", _VerboseFlag)
-
-	UpdateSnapshotRequest_ClientRequestToken = UpdateSnapshotRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateSnapshotRequest_Name = UpdateSnapshotRequest.AddMember("Name", _SnapshotName)
-
-	UpdateSnapshotRequest_SnapshotId = UpdateSnapshotRequest.AddMember("SnapshotId", _SnapshotId)
-
-	UpdateSnapshotResponse_Snapshot = UpdateSnapshotResponse.AddMember("Snapshot", Snapshot)
-
-	UpdateStorageVirtualMachineRequest_ActiveDirectoryConfiguration = UpdateStorageVirtualMachineRequest.AddMember("ActiveDirectoryConfiguration", UpdateSvmActiveDirectoryConfiguration)
-
-	UpdateStorageVirtualMachineRequest_ClientRequestToken = UpdateStorageVirtualMachineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateStorageVirtualMachineRequest_StorageVirtualMachineId = UpdateStorageVirtualMachineRequest.AddMember("StorageVirtualMachineId", _StorageVirtualMachineId)
-
-	UpdateStorageVirtualMachineRequest_SvmAdminPassword = UpdateStorageVirtualMachineRequest.AddMember("SvmAdminPassword", _AdminPassword)
-
-	UpdateStorageVirtualMachineResponse_StorageVirtualMachine = UpdateStorageVirtualMachineResponse.AddMember("StorageVirtualMachine", StorageVirtualMachine)
-
-	UpdateVolumeRequest_ClientRequestToken = UpdateVolumeRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateVolumeRequest_VolumeId = UpdateVolumeRequest.AddMember("VolumeId", _VolumeId)
-
-	UpdateVolumeRequest_OntapConfiguration = UpdateVolumeRequest.AddMember("OntapConfiguration", UpdateOntapVolumeConfiguration)
-
-	UpdateVolumeRequest_Name = UpdateVolumeRequest.AddMember("Name", _VolumeName)
-
-	UpdateVolumeRequest_OpenZFSConfiguration = UpdateVolumeRequest.AddMember("OpenZFSConfiguration", UpdateOpenZFSVolumeConfiguration)
-
-	UpdateVolumeResponse_Volume = UpdateVolumeResponse.AddMember("Volume", Volume)
-
+const ns = "com.amazonaws.fsx"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e1SOW,
+	eYv9A,
+	eyh96,
+	eU6lp,
+	eU1Dc,
+	esAaD,
+	eIbbG,
+	eXEct,
+	et0A7,
+	eN3Jn,
+	eMHFx,
+	eWr9N,
+	e3gzE,
+	ekRrw,
+	eJjzZ,
+	eVYge,
+	e2v0X,
+	ekOZ5,
+	eaK1f,
+	eMHKk,
+	eHH2Q,
+	eWiil,
+	e3Zh4,
+	e8J85,
+	eKH5g,
+	eipkt,
+	eC0ai,
+	e8VSY,
+	eG7B0,
+	el3qd,
+	ebQjG,
+	ewk3N,
+	eiHJd,
+	ewSxn,
+	e8H9I,
+	eG4lP,
+	eMdaG,
+	e7dk0,
+	eBOO7,
+	eaTgj,
+	eEYJg,
+	e9A2P,
+	eQT5X,
+	eEsAc,
+	eEsFM,
+	exeUO,
+	elPeP,
+	eBRK7,
+	ej2IN,
+	e8oL1,
+	eM9Sf,
+	ePyPm,
+	eHeLV,
+	e7I9R,
+	eTF9d,
+	edZFM,
+	ezMU6,
+	e5GVF,
+	eIYgx,
+	ecIWR,
+	etzzI,
+	eIOol,
+	eMEwK,
+	egcm3,
+	ex3Gh,
+	eGy3S,
+	eBeRl,
+	e90JX,
+	e3Tjp,
+	eLbiG, eqSUe, ezDOR,
+	eIyn2,
+	eWCGt, e102O, egff8, elvaX,
+	eg5Kj, eXLNY, eHRAu, esNc8,
+	eeIif, efZb0, eBQms, eoHrg, e4ylp, ekXTb,
+	eTMFi,
+	ePsd3, eTwX5, eCWjk, eNNip, eErqW, eKdz6, ezP1L, eTv5p, e0UIC, eBKWs, e6hUT, ebp5k,
+	eXOjm, eR6M9,
+	etfAf, e5xq8,
+	erduS, eR0vw, eUOfA, eaZMo, eVd4T, e5Oqv, eoCUV, equXJ, eIVAR, ejelj, ezh1Y, ewkQo, e8BRq, eKYML, ePUEX, eS5ZE, eJ5pV,
+	eTYGh,
+	e72v2,
+	elOax, eD142, e8dpI,
+	ebdf4,
+	eHrit, elaOm,
+	eItWa, eCWFE, eEEbA,
+	ek2R3, e9OXP,
+	ev7tv, eFiUk, eamoj, etrCE, eHvJY, e81Lh,
+	e5zb7, e4I7r,
+	epLZR, eA9A0, eGhzt, eoAvN,
+	eM8CC,
+	erLWj, ek8dt,
+	eehTG,
+	eq30Q, ezqcZ, elPve,
+	empGU, ekFDP, exnrh, eRhOD, eyQ8X, eoA7t, exxqC,
+	efy3Q,
+	eDIoJ, evZPj,
+	eYGYL, eMCjT,
+	ecr7J, ekWtc, ep9Gr, ed4YY, ej9F6,
+	e1AMJ,
+	eGvNC,
+	eEO0q, euFDO, euj09, eHQiF, e8rl4, eN3ej, eaOdg, ejlnd, eGlfG, efoTj, eYYuK, e3U1A, eJajD, eybQC, emeu7, e9ZyQ, eOr8J, eQKgn,
+	eJYhr, eM3FA, eOuL5,
+	eMYBq, eyLfR,
+	evY7e,
+	ezbsD, egVFV,
+	eqQT9, eBLQv,
+	eWOgd, eA22q, eak04, eb1mm, eXzRs, en13c, e9Y7r, eKCiQ,
+	eOW1U, er9tf,
+	egWng, e1KI0, e2sKA,
+	ePyyt, ev6UN,
+	eUocC, eylbE, eVelY, eywTY,
+	eHdXL, ehzwZ,
+	ek9IV,
+	e84PK,
+	edzfO,
+	eaZM6, e1J0G, eUjXW,
+	ePgzU, eilvg,
+	e7eyS, e0LyQ, eEvMb, euJ8H, eO5X4, eAcTy, eGPO6, eDXBG, e7UYI, elnPF, eICdg, eCrBt, ePGJn, eMw4J, eImyp,
+	eTf2h,
+	e4L8w,
+	eUDRA, eZfKJ, eW4gJ,
+	e1zFT, eSVXX, edHeq,
+	eouCF, eTs40,
+	eGNhC, efkaA,
+	eIuun,
+	eog9x, eNAr8,
+	e1vX2,
+	esfBn, eG9bd,
+	e2F8C, eItK9, ecqlk, ecpuM, evcOm,
+	ek56q, e44l1,
+	eZ7sw, eMaKO,
+	eIii7,
+	eNErA, e6aOP, e6JFE, eyNLj, enuZW,
+	e6EUW,
+	eV4Aj,
+	ew3zU, e1zUu, egb2R,
+	e9pSU, ezmkS, eDri3,
+	eS5Ez, eJfbV, eQKL7,
+	eMfMv, eG49e, eXPbx,
+	e54Zr, egoXr, eKFdg,
+	eTNLe, ebkfH,
+	eHGEB, eRuYz, eealu, ePGMe, eC57y,
+	einzC, esNz1, eMZrV, eJRPx, evOAh, eqzP8, erqJI, eLW2T, ezuM3, eGk8V, emvsg, eZk2U, eP3IZ, ezGAq, eDYOR, e5Fh7, e5QYu, ePvy4, egHjl,
+	eqJKY, ekl2D, ejUsv,
+	e22Po, eHfBD, efSQZ, eTw7I, eBwG8, eeW6q, eXtFr, eiTXm, e7Uak, eot3i, eldPq, e2qs1, eHC2O, egVaJ,
+	eaAuI, eBVUV, eU2t4, eGF1o, eCdkA, ebWjN, ebSFc, eGyeQ, eJEbD, eqie4, egLm9, eni1w, e4EPk, eN4C1, e8H4H,
+	eeTwY, efrXY, e4NTt, eEj55, ecw5b, ep9JK, ekASo, eLdKC, ePduX, eh0yY, enCh7, egS8q, eyNN1, eAkYT,
+	eDyaH, eAsrA, e0VZ4, eBZsD,
+	elE3e, eiClC, egLsC, eqacI, eNND0, eByjh, eGAeX, ewAQZ, ezdQb, efqhI, e7my8, eTJpV, eqZOa, effv1, elxvj,
+	epg3C, e8S2R, ejsu2,
+	ewDOL, enbDN, eZN43, elg9p, eUQyF, eSeTg, e0ptr, eregi, e9lB9, e0iwj, eIybz,
+	eTAJk, eFM1t, eqxOT, ezZgf, eAHgj, e45lR, eR2HY,
+	e8jv8, enWRf,
+	e7tXV, e53Fp,
+	eja4i, ehfRx, eFvLp,
+	ekn8Z,
+	eXucM,
+	eYNOr,
+	e6vIp, esERN, eF3fW,
+	eG5OW, esErl, eFd84, eldyv, eebgL, e6l8f, etyzV, efuhc, ehVo4, eali8, eCkkn, eMixE, e4e4Q, eelPU, eGAxM, ePljr, eghdY,
+	e9xle,
+	ePBkf, eM53c,
+	eT89P, eanOi,
+	enHcP, e6lgx,
+	eJ3FF, eCmqT, eMDe5, e2Pg3, ebP6C, eUlg0, eospT,
+	eliJG, eVUtC,
+	eNGe4, e27XA, eAg0M, eRfGI, eLm2b, eeOys, eBzpH,
+	eTzPt, eMYZ4, eYet5, evF7g, ealVt, eP4on, eORsj, efjYO, eEx64, e7HXH, eCwdX, efCNX, e0r6s, eFFMX, eOAHG, e2F2G, eDjkK,
+	eeT04, eIxCD,
+	e0EN0, ek0Om,
+	esjTD, eIDuW,
+	efdb8, e2syg, eKjR3,
+	edWSc, eUw4D, e5Uxh, eJPtz, e4WuT,
+	eMoaS, ehbG7,
+	eH7D5,
+	efYsL, ez7Tc,
+	eILxP, esM1w, e5Bsc, eVoM5, e5RqW, eeDvR, e9Iao,
+	ec1a8, e59WM,
+	enpsm,
+	e89PS, eFbkC,
+	eWSEb, eRV1j,
+	eZrb2, e0oxS, e4EK8, ekGmb, eIEB4, epygg,
+	eBYJv, enJzL, etAhJ, eFJEa, eqkhw,
+	eGRC4,
+	exV1Y, e62wX, eLtGu,
+	e4uYE, eSVTb, eeU77,
+	erOrY, eJcq7, eVPEG, e5y9x,
+	eBOBI, ee46K,
+	e71rP, eTehq,
+	eHMZp, eeYgx, epYHQ,
+	e3F4A, eX2gf, exNUG,
+	eDIev, ehuLf, eH2kz,
+	eVCyi, emope,
+	ezd2U, elz0H,
+	ehGSS, eyys6, erXy7, eysDV,
+	eLuox, e1PTl, ecxNq,
+	esj5c, eHtoc,
+	ePvzt,
+	ePABg,
+	enLId,
+	eKyvo, eAXG0, eUNVv,
+	egh93, eDPLx, eKhKa,
+	e70Pm, eB4Gb,
+	eLE4v,
+	egOW1, eNIOf, evnJB,
+	e45hJ, eSErJ, eOySS,
+	eq966,
+	ew8IN,
+	euPT3,
+	eTc7z, ehIwi, eC4of, e69nA,
+	eSzWL, eIjKU,
+	eG8nU,
+	e3Ryh,
+	eMUbN, ekrhb, eRB0e, eEB9z, eR6Vt, emiO4, extVs, eqzC7, eEHKn, e0oxl, eVGSf, eC2fy, e2C19, eCgi1, eyUvw, ex2EB, ed9qU,
+	eOxU5, eHWrK, ewGWP, e1tAQ, eZFlJ, ezNtH, e3vSG, eJKRL, eoKEq, ePfhy, eDkSX, exZNJ, ewRbc, eGQDk, eN8K6, e9BQt, eeMfB, eSBvi, eigLf,
+	elzoy, eE6e3, e1eRB, eJ2QS, eVtdV,
+	eIfeF, eJ7nl,
+	ezLaU,
+	eTku1, e0Ipy,
+	eeDBB, ejNGe, eP3d5, etZjn, eHlbu, eakMK,
+	eaW2q, eOgsI, eT89C, e6vDJ, eaStK, eQx8H, eRXT3,
+	eANZS, e2vC7,
+	eGPQr, e4hP3,
+	esDSM, edzpE, eMDrg,
+	eF0Gp, eczG0,
+	eGhTk, es9Ul,
+	eL9Qx, eTjHk,
+	e9ilQ, eJLjB, eA00y, eOq3b, emwnG, eRTgK, eWuOa, eJcl8, ehNTV, eKFnW, epYAv, eUY5M, egYlR, e7vjN, eMbBc, eXIgw, eGYjz, el3Ah, eJHRn, e5je6, e6jkX, eoXdN, embxG,
+	eWr1B,
+	eMGM5, eUMoA, e4xqL, eBFMl,
+	eLHmx, e63jL, eFt9D,
+	esX6H, e3enQ,
+	eDPHl,
+	eujoM,
+	eEYXG, e2mtc,
+	eWvhz, e3L49, euUGK, ezRSu, eL9t0, eZihO, eBMCi, eCHos,
+	eiExR, eSV2k, eb08M,
+	eoex7, eNTrs, eKOdL,
+	eGSwH, e0xLg,
+	eknhh, eUNaL,
+	e5IJB, e7Hup,
+	epDoz, egy93,
+	e5erX, eE0ey, epOHs, eF7x1, ePfYL,
+	ePNaO,
+	eQta2,
+	eq2Rq, eioYp, eezw1,
+	emTzE, e0Wfa, eRR8z, eDVVr, e5NKf, eheLA, eEyEO, eWJX7,
+	e0Bz0, eCgzy,
+	eRotc,
+	eCagl, egy5m,
+	eTirm,
+	eIs2A, euFfo, e4kQK, eucQS,
+	eWm0p,
+	eaKgS,
+	eTs97,
+	eZ4q4, eoq1w, eWNVY,
+	evF6L, eJeGL,
+	eNjvk, eENQA, evEEz,
+	eAOvl,
+	eqn8j,
+	eDEJ0,
+	ez2Rg, emaMU,
+	eKF5b, exLjd, ecyHJ,
+	e0hvn, eg6vQ,
+	eYLsZ, eBBrn,
+	emXqa, eeXkw,
+	e2Fu5, e98Q1,
+	eAmXw, eKPry, eNSqV, eGrgJ, eUqQt,
+	eCv5P, enYkW,
+	eajBn, e6Oly,
+	ebxFt, edLs2, eTmcT,
+	exvE1, ekYhh,
+	eDmRJ,
+	eo9yo,
+	eGF9t,
+	enMkr,
+	eUHw7,
+	eKbe2,
+	e0rf1,
+	eqyhy,
+	eyl6u, evujc, eyDba,
+	eNjzc,
+	eq37h, e6NxP, eAT4f, exHHA, eh5TR,
+	eEV5q, exjHU, etlc0, e22QF, edMJG,
+	e6orc, eeIwm, ePaw7, eUSY9, ezjMw, eazjh, eZl8r, eqHIL, eTWTZ, e9fUE, efoSj, emLGk, eysut, ekkAF, eDJeQ, ezg6P, e8lXc,
+	e6Ixl,
+	eKkAK, etAqd, eDdI3,
+	eyyCl, ewrLz, ergp0,
+	e9fjH,
+	etbdw, ermMP,
+	eLGnm, e8jUL, eqTSX,
+	elcj3, eQH7I, eTixn, epaOs,
+	exT5g,
+	eTku0, eptut, e6K2f,
+	eXYwW,
+	e11HC,
+	eednP,
+	euaCk, eFV6l, ezIST,
+	ezHd2,
+	eE5Ma,
+	eMgwK, ezDwk,
+	eM0KQ, eVp47,
+	esPZ5, e9IAu,
+	ejLFR,
+	eb4vk,
+	egh5O,
+	e7cev, eZHCD,
+	eK960, eZAI1, eOQsZ,
+	eEW8R,
+	eg0Kr, e8drA, eDYan, eII8D,
+	eAxYf, ez2UN,
+	eM678, esN17, eZoNH,
+	efaCy, eNyMj, eYD95, ejPkN, eA4Lm, efk30, eQz0c,
+	eSCRS, eFW1F,
+	e9gBT, eN692, ecJs3,
+	eC3V7, egzf4, eiNmT, ekWiz, eKE52, exQzE, e4IOH, eOBgW, eqmEN, eH5hd, entVt, e4wRx, eDJ8d, e5Pjl, ewcOl,
+	ehnHL, eAASt, e7kZP, eNdsQ,
+	ehWou,
+	e71Fo, ekurj, ePjEI,
+	eS7VS, efRJw, ed2De, egErT, eClQo, enDbT,
+	e1nQJ, eJ7KK,
+	e6tdY, eNeaW, ermxX, e4aVR, e7WkE, e6D4R, eJbCd, edcWV, e2may, eDkZP, epgBP, eGaXm, ealmv, exnQb, ej8AJ, e2B7J, e4ZM4, eg1ZZ,
+	efbB1, eK8m4, eZ4PT, eBEZO,
+	eKhPo, e5hLB,
+	eei9O, eW3pZ, eyQ6c,
+	eH3i8, eUC0O,
+	ewOeh,
+	en0Lo, eJ2TT, edRhn, e1rNt,
+	eQKeA, eikUL, e0GEW, eyFkS, en2GQ, eB1GC, eBTNR,
+	eBvN8, eHcRV, eURPu, e6hiN,
+	e23gT, eTg5S, eio0z, epihQ, e5abK, ezvKQ,
+	ecOMY, eJ3Ta, ezMOq, e6cZN, esPhi, eKqFw, e1f45, eZmuz, elMqN, eoEeA, esGHu, eT6up, ea1Us, eFKT0, eNRy8, e2pQy, e4xG5,
+	embSK, eFEMh, eUh98,
+	eQn8K, eMQeg,
+	enmUJ, ep2GK,
+	ep0GZ,
+	ekmJq, e3kbL,
+	eVODZ, etfKA,
+	ec2nQ, esR43, eMNpT,
+	ejZRv, e8ZPy, e3L51, eKQwR,
+	epurY, ebCrN, ez6p4,
+	e6CwA, e8yVU, eFbUA,
+	e6xsB, egvQR, erV30, enMMo,
+	eoSm1, eltUC,
+	eLytx, eDl1t, eZT6l, eAjXc,
+	e5KiU, eX7yn, euJQt, eEk0z, eNKlc, eAIHI, e6MLm, eFSgl, eGuLn, efssh, eM9OK, eVE6s, ebBzs, eJJCF, e2nPM, eUAaG, eZE3z, e9Sl8, eYTHg,
+	e5Tp3,
+	e1q3u,
+	eYbpY, eU4bj,
+	ewfMW,
+	e3WTO,
+	elb4S,
+	exluf,
+	eBMIm, eA44R, ebAIz, eYa6L,
+	eBxXU,
+	eyN3o,
+	esvEb,
+	eM9xh, eNyvy,
+	eJe6m,
+	eU4K2,
+	eqrmj, eFfdH,
+	e73ff, eTHeL,
+	ep87r, ehctY,
+	e9Hmr,
+	eOvvl,
+	eQpxN, eKKO8, eMZ5r,
+	eOH0L, e1JEb, e9Ljf,
+	e7i0o, epiF6, eCSzT,
+	eMC64, ehhnM, eVkBc,
+	ea0eM, ebaGu,
+	egxzN, eIwPs, e1eXQ,
+	erFmr, eyzxD, ea0hx, egzof, e5vd2, epGa9, eWwxs, eerDd, ep6hx,
+	ezDsB,
+	eFarJ,
+	euQPm, eYWHV,
+	ey9fS, ej2dr, exSIi, eWtrT,
+	enjDZ,
+	ehUFv, ew1Sm, edrUH, e0RIL, eFBdy, e1mm7, eHaf4, evZNB, epRWe,
+	eBRuo, eCJHv, eLwS0, eI0dC, ex4Rx, e7v2l, e4fss,
+	ed0Ue,
+	e3r0d, eonbu,
+	eYwZQ, eyzHm,
+	erZXm, eN9rc,
+	e9Iio, ecCPo, eh2xd,
+	ewieX, e8IO4, eYQKC, eya7W,
+	egTjG, eAgLN,
+	ejUY0,
+	eCtIy, eyJm9,
+	eQpc2, edRnE, eilqy,
+	e9xKz, ePQDQ, eG3bh,
+	ed5Gz, eQW3v, e9DmB,
+	e7M2f, eQx9q,
+	eCYTK, e4Oxj, e9E2p,
+	eGTa8,
+	eP7pJ, e0WCH,
+	ei0Ak, ep9BR, et6f4, eW8QT,
+	edwch, erQR1, eSnzs, euUCC, elbxG, euECy, eU7cW,
+	epiEC, eRQ3V, eljke, eQfd6, eSSIv, eDSBi, e8MvI, ei0JW,
+	euUMi, eM9rj, epGeW, e9SMa, ejvN2, eJGcq, eUvCK, eWV0b,
+	edOwT, eWY1A, eW4Lm, edasU, eS1Tg, e205g, eH0Hh, erV6y, eS9MR, euCuU, eWG98,
+	evvhI, e7utI, eDy0w,
+	eYOGz,
+	eJtWz, ebu9h, ey1J3, ePrqo, eJRF1, eklII, egbBD,
+	entWU,
+	es5xg, edyXy, e4BBI, eRxvy,
+	e5DMl, eTJwY, eLIJZ,
+	eapZm, eNeAp, e77pQ,
+	elu8d, eDpj1, eCJaV,
+	eqsIf,
+	e14eb,
+	ewORL,
+	eIp6V,
+	eafUM, eUInT,
+	eYq5k, eWa8E, eG7oi, eDiHZ, eY3LL, eIVcM, e2X7u, eoz3B, e6YcR, e2jXU, ef09U, ewASM, eTY7n, ejogP, eyLBx, eAIDG,
+	e2ZB6,
+	epV3u, ebcVA, eaejD,
+	e25JH, eeI2N, e92tu,
+	eGZPE, ep9pA,
+	e1qGJ,
+	eQkcQ, eSCU8,
+	elniE,
+	e0dlu, eDhVD,
+	e5t5h, ekczF, eQNeO, ehhL0, e2Qm5,
+	eRrH3,
+	e6cMq, eQM6A,
+	eYq9e,
+	e5nMV, ei3uU, ePVKP, eFnpW,
+	eKspH, eemZS,
+	exJSU, ebgMn, ebSEX,
+	eHwsQ, eFo9F, egUl1, e5Mry,
+	eXc3R, ew1fA, ez6cU, evcWG, eIkBA, ebNUS, eGk0T, eEwF7, eGo6o, eavpM, eoTQi, epeS8, e0Orn, eFyLY, ezgiw, e9f9m, eVydA, eO9BP, ePtQ0,
+	eQbO1, eZhsU, eOYau,
+	ekw6L, ePQ4v, e4SdT,
+	eUelg, eeFi7,
+	e5f3T,
+	eVyln, ezSlT,
+	eNLe5,
+	epx9M, eMLzp,
+	eMAqr, ezoij, edzlR, ekv4W, eSrfW,
+	enKuA, evyqL,
+	eMXSp, eXiUg, eUVcQ,
+	eVecr, eQiOY,
+	eVma6, ezou9, eHZ72, eCE4l, egoal, e2fTL,
+	ecr0V, e81se,
+	eMCw6,
+	eJaB3,
+	euQQS,
+	egdDG, eIDEY, e3gvn, elG28, e5Fre, elyjR,
+	e8lSY,
+	e4oCm,
+	ej8JH,
+	ea3JT, eJ73O, eHC6I, ewoGP, eAFD3, eBHUy, ep4CM, eTUlH, eopdn, erY79, eRaEA, elIDB,
+	ePcen, eiPDY, eGz7i,
+	eXDWA, ekJF5, eoKUH,
+	eqFUV, etN5x,
+	eYmcn,
+	eB4tc, e7lk9,
+	eTo43,
+	eKBRJ, eYcSr,
+	eOUpU, eWobQ, ejezs, eDs1b, eOY0d, ep0RI,
+	evd2I,
+	e2F6K, e2oHc,
+	ez4UO, egq62,
+	em5pm, exozw, eTlH0, eiOe1, eSaqW, e4GTm, eI79m, eIRpX, e3gnB, eCPDs, eh1eC, eBgdn, eldIE,
+	eaBxs, eNgdn, eKxQp,
+	e3aDO, eJceN, eIINW,
+	egWGQ, eqXAI,
+	eyUxc,
+	eozOC, eadDg,
+	eqJAj,
+	eTQ7v, euB7n,
+	eX8fs, ez0zT, e9xzI, eYoLb, eO6y9,
+	ea39C,
+	ewN4u, eWJlG,
+	e6by6, e9YEk, ekKlx,
+	euKPU, eNhfR, ewT7p, edzcS, eMMRs, enasa, ewSx5, eXtTP,
+	eGmcq,
+	eXUKh, eYK1E, e8nH8, e37JJ, ep2Mt, eNTt5,
+	eFUQH,
+	eGieg, etK2X,
+	eubOl,
+	e0X2b,
+	et7rM, eOPaO, ehnxk,
+	eiZQz, eHZ2l,
+	eoYoI,
+	eM2YA, eLcs0, epKwl,
+	evdRh,
+	eQNBs, ekiVn, eRcL8,
+	eGYCb,
+	ec8Ol, efTdt, eXDQA, eIajc, ey2gY, eaQ5k, es0po, e8atl, evV9Z,
+	eNW8Z,
+	eTJng, eW0im, ee1kX, eAeHx,
+	evQJ5, e9eRG, efya3, eIFTf, eR8zi, e6MgK, eRDst, eJS9Z, eknPY, eZCXB, edbZQ, e1VI5, ecCqS, eF22x,
+	elu7i, ey7tx, e9HEy,
+	eO4HK, e1do9,
+	ekAC1, eUNJW,
+	eXBhk,
+	eXHaQ, enouf,
+	eA2RR,
+	emhHV, eGP6w,
+	eGu3D, e0eBT, eSHfz, eOhpR, esEon, eD5Jx, eWKKT,
+	eSe0e,
+	eNoHj, efHqd,
+	eh2JN, el6ll, e7aJi, eEfx8, eRwfI, eJzmP, eZF6y, ev5bC, ey2ag, ezEX6, em9oJ, e9RzA, eiA1U, eDZhf,
+	e0BtT, e29W8, epX5x, efM9Y, eiQTN,
+	eOgMK, eMPWy,
+	eLzHy, e18ia, eEVcG,
+	eQvtf, euZ7y, eBE9K,
+	eql56, eOe2Y,
+	epFfY,
+	egOXi, eksGP,
+	eEVR0,
+	eyP4F, eNmX1,
+	e9pHm, eCcxk, eOdX1, eJCAj, el26U,
+	etcqJ, e4yeA,
+	esI1o, eUFMp,
+	ePppL, eo7GE, eyvp2, eSnJd, eQ0fo, eNxr0, ea0OZ,
+	eqH83, eAH7T, ekgM3, eEYV7,
+	eAiqn, eIy4h, eCHpc, eBvj1,
+	e8cwD, eWIj8,
+	e887q, ety55, eWsUC, eiLOx, e5leu,
+	eJL4R, eu92P,
+	epeDF,
+	eOzZV, evkqu,
+	e7NiH,
+	ejV75, eet0M, eVGmx,
+	eavMN, eLpTK, erR5L, eBs1o,
+	eY6Zt, eWHmH, e6h3K, ekxLq, ejfAg,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	eHgxQ,
+	e69EH, ej1Em,
+	eSyB9,
+	e7yAL,
+	eGYot,
+	ehah0, eC9Gd, e33oJ,
+	edIa0, ezP8L, eUCSF, eWqzZ, eVeF6,
+	eQezs, ezZ8I, e9IH9,
+	eWl2g,
+	e2rrE,
+	evtFa,
+	e63xF, eSrPp,
+	eS70k, ep1B4,
+	eWRCD, e168X, ebsGL, e9xvl,
+	eel7I, erQLn,
+	ezMNJ, eOrWx,
+	eiahr, eUNQc, e92Lv, eQ9Pp, eVIMJ, e6SUS, e2RDu, e0Tp9, eGHUQ, ekg38, e7Z4k, eBqto,
+	e72UL, ewUsE, eodVw,
+	eHK5W, eAqxE, eaHec, ejj7S, eba5c, emUrU, eIgtW, esq9q, eYP8h, ez906, epziL, eySSw,
+	e2x7G, enS2V, e5gt0, eRIdO, eEKG7, elyF5, eUDCN, eYC3B, eFQn6, eIg96, e9ULK, eQDUy,
+	e8p0S, eveNE, e8zYW, eclOZ, eDkal, eoTpl, ejClJ, eEHYl, eRZ5N,
+	e1hgb, emm3g, emviE, eINz0,
+	eHElw, egGdW, ekntE, eoqrp, eCxsr, e3lE1, eIJs5, eTcGF, eYLRI, ecgvv, e3DiV,
+	eUJfQ, eS45s, eL2jp, e1Bdp, eaDrA, eAWyG, e6UVy, eCali,
+	eciBu, eY8gr, eViv9, ersS6,
+	eY5qp, eTJ0d,
+	err7g, eYSBd, emMla, eFqHX, ebPFT, eqe28,
+	eaeoV, e3VJu, eZO91,
+	eInXU,
+	e6R8s,
+	ecXbX,
+	eFsTX, ek5CE, elAaY, eI5WC, exXX4, egBUL, eJV6h, eBsrp, e4B0L, eVGl2, e7PYM, e2ucG, ewLcc,
+	edbIS,
+	erQis,
+	eEgaA, eeIL8, ejYpu,
+	e9s2M, et6dF, e93Ia,
+	eUwdk, eiuXa,
+	ewCKi,
+	e6RJ3, eCNsY,
+	eGHAY,
+	eZ9uo, ehc8L,
+	eOKY5, e6Bgr, e4Y2V, eenbz, eHtQz, ec2hJ, eaKcC, eaMwC,
+	esUSZ,
+	eHALu, eL1GU,
+	e1ozP,
+	eYemX, e4ofC,
+	eWJ2W, elBg4, e9iVo,
+	eTMdS, ecvI9, eukZ5,
+	ebhaQ,
+	eLUJM,
+	e36Hn, e956B, ezAzp, eEjPN, eqy7Z,
+	eVnix, e8eG3, eNtBP, eLBDg,
+	eYaPI, ey429, eifJx, eUBvB,
+	e3AXC, eMGDW, ede7t, edkKt,
+	eNszV, epa6f, eTFe9, ecZOI, e2nXG, ek6qf, eG2Rn, eheTI, eP0Ei, ekyc1, e6T20, e4849, e1nb4, eDRiJ, ei8vu, eGrIO, ePum0, eflBy,
+	e3fpg, edRMi, eTifD,
+	eUnQ6, eFzgX, e2ZhV, eLKzO,
+	eZzqP, edvBz,
+	eajXw, e0Sa9,
+	ejftL, e4b3x, eaGNx,
+	eCVL1, e2mcm, ef5mI, ezX6m, esEmR, eZahs, ebo9x,
+	e46pe, euMkD,
+	eSI65, e3J5j, ePLmA, eBqpz, emutg, emBo8,
+	eijys, eY8QW, eudfV, ec8FQ,
+	eAMkj, eAPJ4, eyyXg, e6Brn, ez2Rp, eVkUI, e6CW4,
+	evy8Y, edycN,
+	edPKo, eHxNl, e1FNo, eSaLW, e8RPx,
+	eb6GS, eQ7jP,
+	eAb1u, eTYMu, exHvH, e80OQ, eeK9W, eBPDF, e4b27, eQJ8W, eQL7n,
+	e6Eeu, edcU8,
+	e6GnO, e0KTP, eZFag, eMued, eIxzE, enk2B, eYnfN, ezu0h, eqr66,
+	e31NN, efOjZ,
+	e3yUZ, egkIu, eUNIh, e6YeG, edhPW, eDBA6, e1rOF, epTQ6, eZnvD,
+	e6ZML, eBg5i,
+	efmSJ, eO7LV, eov4z, euwZo, eYUV1, eyZf9, eXrfU, eKlt3, eh1MA, eLCWw, euCFY, emChW,
+	egfgN, eZTVN,
+	eJtfN, eyONN, ewlWv, eLqDF, eGq5y, eoCzF, eUjzN, e9g3C, eEUE5, eZrgb, ec84v, eJNRQ, esQXA, etHIy,
+	exF1f, efoch,
+	ecABg, eogmL, eReO8, eeZED, euTG0, e0pyd, e76Rm, e7aie, e4IAZ, e8CPj, ePXwE, e2Nvi, ewsdF, eRGZ2, effn2,
+	eOK3a, eMVys,
+	eTXRO, eRl6q, evWu4, eV5R3, eEe1T, eDHEK, eN3Vb, eLN9m, eL0ha, egmZc, eeI1o,
+	en9w1, eMvcP,
+	exBFY, e3Bhe, elo73, eMqs3, eLiwn, erQTR, eCo7j, e8L88,
+	eZrBL, e7g99,
+	ebSaV, eMQ6H, epsgg, ez9xv, emEpi, eYp2X,
+	eNqjd, e5lMW,
+	eWRAl, ejCZl, eUINa, e9hlo, egpG1, exL2X, ehhXR, eIaEm,
+	elR6Z, eR2Cy,
+	ethxk, eFGPC, ecTHh, eDiU6, eB0Zg, edlDz, ebjbt, ecLxR,
+	e4BVM, e7eVC,
+	euo9c, eDWDc, euwUA, eeKpZ, eEWOW, epkN5, eL9J0, e0Hwz,
+	eKbsG, efTBb,
+	eP8yU, eYEfd, eoLcv, eW2Tl, epDl3, ecS09,
+	eeuYN, eNPqd,
+	eeNXf, ebC4x, ezvP1, eiV2l, eAjSg, eOGaI, eoPS6,
+	eTHL3, e6BNQ,
+	edvVC, eS8fl, ewon4,
+	eyegu, etw8I, eNpko,
+	eeIUE, epSmg, exUUu,
+	eK4CP, ewheP, e17pV,
+	emTtP, eTRfY, eXS74, eeY3V,
+	eprk4, ekbof, etwHh, eoxZx,
+	eTXwN, eu87L, eZNLm,
+	eLiei, e9ysD, eHQad,
+	e10jJ, eXhgv, eQ6zL, eWllt, ee5Ec, efBKx,
+	enKFz, evOZQ, eY1nT, ezLHw, e4bVp, eJCWS,
+	eOEsB, eLakz, eU0GD,
+	e6zFf, eMiO4, eylCC,
+	eeXLI, efRt4, exuwt,
+	eP7Hb, epR5S, ek1jk,
+	eCIUq, eJehw, eFBbV,
+	eEmZM, esFsG, e4vOz,
+	eZziO, ehiIH, e377P,
+	epw7A, ebDoj, ecwwH,
+	eOTDe, edrMz, ebja8,
+	e4g7v, ewbb0, e5Az9,
+	eNJWp, eVxHo, emDgC,
+	ejTyH, edR3Q, eHxKW,
+	e20Lf, eaC0a, ebo8f, exZJq, e3uof,
+	eXW1H, ezKxR, elPu6, e59k1,
+	eNFZA, eqJc5, eQR77, es5FC, eSRLY,
+	eEEYZ, e4Juh, eDeMA,
+	eMQw0, envT6, eRDsM, exyt8, eelll,
+	eRgpg, eDPbk, eU4v7,
+	eEF9F, eQgrS, ejGdB, ezwxK, ecquQ,
+	ek4Z5, eUsLc, erKWi,
+	eDLuQ, eSieh, escHX, eX2yW, eTcBa,
+	elEyc, eenB8, etYNp,
+	e1j2Q, eMejE, eTA8e, eUpgX,
+	e0vvw, eBxxX, eDykS,
+	ewlha, ez53R, eEBKc, e3jGg, ehRYU,
+	eFMDf, eO0pu, epF4w,
+	etCim, e9tDY, eRpeu, ehCaJ,
+	eZ2f1, en88j, e8P60,
+	e9Lrm, eioOZ, eFXEt, ebUfN, emIS9,
+	e7SrA, eH0Vl, ea75r,
+	e3Qac,
+	ea7ZO, eERMK,
+	eAfQQ, e26Ia, ehhqW, evtuC, eCMo8,
+	e0Nyr, ewrxb, eEIqa,
+	epdA9, eaYpO, e8g0F, e998m, eSBSM,
+	eT1CR, e7qQE, e7UsT,
+	eAPGm, ejlkN, e0deE, eK0y8, es1tQ,
+	evz68, eZuDY, eCOz3,
+	eVMxS, emDiU, eW1Wu, e6Ovj, eUGWz, ekftF,
+	e64lv, eNTha, etnBC,
+	esvDh, ee9U0, eoRVo, edIKh, eiQdT,
+	eFLN2, eIGs2, eHLn0,
+	eOxRm, ee9gt, ev8qD, ev6d7, e11BF,
+	egKsp, e4Gek, ePkir,
+	ezqar, eLtgE, ePDH6, eCIyp, eElYI,
+	e8UYl, e5y9k, emQD1,
+	eoRtT, eP4xW, ea7Yp,
+	eEWer, ecia5, e5KiO,
+	eV7Nn, exgr9, e99E4, eHboE,
+	eXNxL, eAtFN,
+	ehTxW, eDOAh, egT4H, efPPX,
+	eafXZ, eXaSM, ep5cC,
+	e9eDx, ePrmg, eabLq,
+	eIwQx, eIQrn,
+	e71ob, eoGWU, eKyfU, ejQTw, e3b55,
+	eWAcY, ev8mg, etC79, eRWKY,
+	e7L70, eOnNW, eMcWy,
+	eEsDy, e7WJN,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	e0fqF, euCcz, ezm4p, eowUz, ePOso,
+	eNQjl, etMwm,
+	eRexn, eR65q, eHsZp, euXI9, epVfH,
+	eK8Vt, ec7uS,
+	eN1ob, eEfcV, eLZC0, eOLUM,
+	ePyj1, eSOW9,
+	egL08, eudrI, ecWA8, eQM1O, eezTn, eDKne, ewuh3, eOKWJ, eOj8P, eQTrw, eOZFo,
+	eUK9o, eePiY,
+	enjqM, ebFc7, ePRU9,
+	evcDw, eQAcN,
+	epxbT, eiGSh, eIMdW, edC3F, eyTkY, eqCHI, elSmw,
+	evzxT, e1IXI,
+	eQ5rP, eRF8Y, eXU62, eXEuM, ea5YR, esWar, e7jb6,
+	erykJ, eR70P,
+	eEhwq, elE95, esY2y, eXoVo, ekiK2,
+	eetmk, eSigi,
+	eLswM, eCqNC, eWnNk, eEVFu,
+	eFS2j, eVklA,
+	eEyeT, e9iaU, eCCl3, epE9k, e8ckY,
+	eYE2i, ehMAJ,
+	e8DAj, ePrBl, eX60m, eg2mm, egx8o, efwYL,
+	eWLsQ, eqkDI,
+	eXv0P, eNukk, e356N, eh6dX, e2zy4, e0E6m,
+	e1x6j, erWOl smithy.SchemaExtensions
+
+var i1SOW = n("AssociateFileSystemAliases")
+var iYv9A = n("CancelDataRepositoryTask")
+var iyh96 = n("CopyBackup")
+var iU6lp = n("CopySnapshotAndUpdateVolume")
+var iU1Dc = n("CreateAndAttachS3AccessPoint")
+var isAaD = n("CreateBackup")
+var iIbbG = n("CreateClusterPeer")
+var iXEct = n("CreateDataRepositoryAssociation")
+var it0A7 = n("CreateDataRepositoryTask")
+var iN3Jn = n("CreateFileCache")
+var iMHFx = n("CreateFileSystem")
+var iWr9N = n("CreateFileSystemFromBackup")
+var i3gzE = n("CreateSnapmirrorPolicy")
+var ikRrw = n("CreateSnapmirrorRelationship")
+var iJjzZ = n("CreateSnapshot")
+var iVYge = n("CreateSnapshotPolicy")
+var i2v0X = n("CreateStorageVirtualMachine")
+var ikOZ5 = n("CreateStorageVirtualMachinePeer")
+var iaK1f = n("CreateVolume")
+var iMHKk = n("CreateVolumeFromBackup")
+var iHH2Q = n("DeleteBackup")
+var iWiil = n("DeleteClusterPeer")
+var i3Zh4 = n("DeleteDataRepositoryAssociation")
+var i8J85 = n("DeleteFileCache")
+var iKH5g = n("DeleteFileSystem")
+var iipkt = n("DeleteSnapmirrorPolicy")
+var iC0ai = n("DeleteSnapmirrorRelationship")
+var i8VSY = n("DeleteSnapshot")
+var iG7B0 = n("DeleteSnapshotPolicy")
+var il3qd = n("DeleteStorageVirtualMachine")
+var ibQjG = n("DeleteStorageVirtualMachinePeer")
+var iwk3N = n("DeleteVolume")
+var iiHJd = n("DescribeBackups")
+var iwSxn = n("DescribeClusterPeers")
+var i8H9I = n("DescribeDataRepositoryAssociations")
+var iG4lP = n("DescribeDataRepositoryTasks")
+var iMdaG = n("DescribeFileCaches")
+var i7dk0 = n("DescribeFileSystemAliases")
+var iBOO7 = n("DescribeFileSystems")
+var iaTgj = n("DescribeS3AccessPointAttachments")
+var iEYJg = n("DescribeSharedVpcConfiguration")
+var i9A2P = n("DescribeSnapmirrorPolicies")
+var iQT5X = n("DescribeSnapmirrorRelationships")
+var iEsAc = n("DescribeSnapshotPolicies")
+var iEsFM = n("DescribeSnapshots")
+var ixeUO = n("DescribeStorageVirtualMachinePeers")
+var ilPeP = n("DescribeStorageVirtualMachines")
+var iBRK7 = n("DescribeVolumes")
+var ij2IN = n("DetachAndDeleteS3AccessPoint")
+var i8oL1 = n("DisassociateFileSystemAliases")
+var iM9Sf = n("ListTagsForResource")
+var iPyPm = n("ReleaseFileSystemNfsV3Locks")
+var iHeLV = n("RestoreVolumeFromSnapshot")
+var i7I9R = n("StartMisconfiguredStateRecovery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var izMU6 = n("UpdateClusterPeer")
+var i5GVF = n("UpdateDataRepositoryAssociation")
+var iIYgx = n("UpdateFileCache")
+var icIWR = n("UpdateFileSystem")
+var itzzI = n("UpdateSharedVpcConfiguration")
+var iIOol = n("UpdateSnapmirrorPolicy")
+var iMEwK = n("UpdateSnapmirrorRelationship")
+var igcm3 = n("UpdateSnapshot")
+var ix3Gh = n("UpdateSnapshotPolicy")
+var iGy3S = n("UpdateStorageVirtualMachine")
+var iBeRl = n("UpdateStorageVirtualMachinePeer")
+var i90JX = n("UpdateVolume")
+var i3Tjp = n("AWSSimbaAPIService_v20180301")
+var iLbiG = n("AccessPointAlreadyOwnedByYou")
+var iIyn2 = n("AccessPointPolicy")
+var iWCGt = n("ActiveDirectoryBackupAttributes")
+var ig5Kj = n("ActiveDirectoryError")
+var ieIif = n("ActiveDirectoryErrorType")
+var iTMFi = n("ActiveDirectoryFullyQualifiedName")
+var iPsd3 = n("AdministrativeAction")
+var iXOjm = n("AdministrativeActionFailureDetails")
+var itfAf = n("AdministrativeActions")
+var irduS = n("AdministrativeActionType")
+var iTYGh = n("AdminPassword")
+var i72v2 = n("Aggregate")
+var ilOax = n("AggregateConfiguration")
+var ibdf4 = n("AggregateListMultiplier")
+var iHrit = n("Aggregates")
+var iItWa = n("Alias")
+var ik2R3 = n("Aliases")
+var iv7tv = n("AliasLifecycle")
+var i5zb7 = n("AllowedSvmIds")
+var ipLZR = n("AllowedSvmMode")
+var iM8CC = n("AlternateDNSName")
+var irLWj = n("AlternateDNSNames")
+var iehTG = n("ArchivePath")
+var iq30Q = n("AutocommitPeriod")
+var impGU = n("AutocommitPeriodType")
+var ify3Q = n("AutocommitPeriodValue")
+var iDIoJ = n("AutoExportPolicy")
+var iYGYL = n("AutoImportPolicy")
+var icr7J = n("AutoImportPolicyType")
+var i1AMJ = n("AutomaticBackupRetentionDays")
+var iGvNC = n("AWSAccountId")
+var iEO0q = n("Backup")
+var iJYhr = n("BackupBeingCopied")
+var iMYBq = n("BackupFailureDetails")
+var ivY7e = n("BackupId")
+var izbsD = n("BackupIds")
+var iqQT9 = n("BackupInProgress")
+var iWOgd = n("BackupLifecycle")
+var iOW1U = n("BackupNotFound")
+var igWng = n("BackupRestoring")
+var iPyyt = n("Backups")
+var iUocC = n("BackupType")
+var iHdXL = n("BadRequest")
+var ik9IV = n("BatchImportMetaDataOnCreate")
+var i84PK = n("CapacityToRelease")
+var idzfO = n("ClientRequestToken")
+var iaZM6 = n("CloneConfiguration")
+var iPgzU = n("CloneSplitAction")
+var i7eyS = n("ClusterPeer")
+var iTf2h = n("ClusterPeerAuthenticationInUse")
+var i4L8w = n("ClusterPeerAuthenticationState")
+var iUDRA = n("ClusterPeerAuthenticationStatus")
+var i1zFT = n("ClusterPeerFilter")
+var iouCF = n("ClusterPeerFilterName")
+var iGNhC = n("ClusterPeerFilters")
+var iIuun = n("ClusterPeerFilterValue")
+var iog9x = n("ClusterPeerFilterValues")
+var i1vX2 = n("ClusterPeerId")
+var isfBn = n("ClusterPeerIds")
+var i2F8C = n("ClusterPeerLifecycle")
+var ik56q = n("ClusterPeerNotFound")
+var iZ7sw = n("ClusterPeers")
+var iIii7 = n("ClusterPeerStatus")
+var iNErA = n("CompletionReport")
+var i6EUW = n("CoolingPeriod")
+var iV4Aj = n("CopyTagsToDataRepositoryAssociations")
+var iw3zU = n("CreateAggregateConfiguration")
+var i9pSU = n("CreateAndAttachS3AccessPointOntapConfiguration")
+var iS5Ez = n("CreateAndAttachS3AccessPointOpenZFSConfiguration")
+var iMfMv = n("CreateAndAttachS3AccessPointS3Configuration")
+var i54Zr = n("CreateCloneConfiguration")
+var iTNLe = n("CreateFileCacheDataRepositoryAssociations")
+var iHGEB = n("CreateFileCacheLustreConfiguration")
+var iinzC = n("CreateFileSystemLustreConfiguration")
+var iqJKY = n("CreateFileSystemLustreMetadataConfiguration")
+var i22Po = n("CreateFileSystemOntapConfiguration")
+var iaAuI = n("CreateFileSystemOpenZFSConfiguration")
+var ieTwY = n("CreateFileSystemWindowsConfiguration")
+var iDyaH = n("CreateOntapSnapshotConfiguration")
+var ilE3e = n("CreateOntapVolumeConfiguration")
+var ipg3C = n("CreateOpenZFSOriginSnapshotConfiguration")
+var iwDOL = n("CreateOpenZFSVolumeConfiguration")
+var iTAJk = n("CreateSnaplockConfiguration")
+var i8jv8 = n("CreateSnapmirrorDestination")
+var i7tXV = n("CreateSnapmirrorSource")
+var ija4i = n("CreateSvmActiveDirectoryConfiguration")
+var ikn8Z = n("CreationTime")
+var iXucM = n("CustomerSecretsManagerARN")
+var iYNOr = n("DailyTime")
+var i6vIp = n("DataCompressionType")
+var iG5OW = n("DataRepositoryAssociation")
+var i9xle = n("DataRepositoryAssociationId")
+var iPBkf = n("DataRepositoryAssociationIds")
+var iT89P = n("DataRepositoryAssociationNotFound")
+var inHcP = n("DataRepositoryAssociations")
+var iJ3FF = n("DataRepositoryConfiguration")
+var iliJG = n("DataRepositoryFailureDetails")
+var iNGe4 = n("DataRepositoryLifecycle")
+var iTzPt = n("DataRepositoryTask")
+var ieT04 = n("DataRepositoryTaskEnded")
+var i0EN0 = n("DataRepositoryTaskExecuting")
+var isjTD = n("DataRepositoryTaskFailureDetails")
+var ifdb8 = n("DataRepositoryTaskFilter")
+var idWSc = n("DataRepositoryTaskFilterName")
+var iMoaS = n("DataRepositoryTaskFilters")
+var iH7D5 = n("DataRepositoryTaskFilterValue")
+var ifYsL = n("DataRepositoryTaskFilterValues")
+var iILxP = n("DataRepositoryTaskLifecycle")
+var ic1a8 = n("DataRepositoryTaskNotFound")
+var inpsm = n("DataRepositoryTaskPath")
+var i89PS = n("DataRepositoryTaskPaths")
+var iWSEb = n("DataRepositoryTasks")
+var iZrb2 = n("DataRepositoryTaskStatus")
+var iBYJv = n("DataRepositoryTaskType")
+var iGRC4 = n("DeleteDataInFileSystem")
+var ixV1Y = n("DeleteFileSystemLustreConfiguration")
+var i4uYE = n("DeleteFileSystemLustreResponse")
+var irOrY = n("DeleteFileSystemOpenZFSConfiguration")
+var iBOBI = n("DeleteFileSystemOpenZFSOption")
+var i71rP = n("DeleteFileSystemOpenZFSOptions")
+var iHMZp = n("DeleteFileSystemOpenZFSResponse")
+var i3F4A = n("DeleteFileSystemWindowsConfiguration")
+var iDIev = n("DeleteFileSystemWindowsResponse")
+var iVCyi = n("DeleteOpenZFSVolumeOption")
+var izd2U = n("DeleteOpenZFSVolumeOptions")
+var ihGSS = n("DeleteVolumeOntapConfiguration")
+var iLuox = n("DeleteVolumeOntapResponse")
+var isj5c = n("DeleteVolumeOpenZFSConfiguration")
+var iPvzt = n("DirectoryId")
+var iPABg = n("DirectoryPassword")
+var inLId = n("DirectoryUserName")
+var iKyvo = n("DiskIopsConfiguration")
+var igh93 = n("DiskIopsConfigurationMode")
+var i70Pm = n("DnsIps")
+var iLE4v = n("DNSName")
+var igOW1 = n("DriveCacheType")
+var i45hJ = n("DurationSinceLastAccess")
+var iq966 = n("EndTime")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iTc7z = n("EventType")
+var iSzWL = n("EventTypes")
+var iG8nU = n("ExpiryTime")
+var i3Ryh = n("FailedCount")
+var iMUbN = n("FileCache")
+var iOxU5 = n("FileCacheCreating")
+var ilzoy = n("FileCacheDataRepositoryAssociation")
+var iIfeF = n("FileCacheFailureDetails")
+var izLaU = n("FileCacheId")
+var iTku1 = n("FileCacheIds")
+var ieDBB = n("FileCacheLifecycle")
+var iaW2q = n("FileCacheLustreConfiguration")
+var iANZS = n("FileCacheLustreDeploymentType")
+var iGPQr = n("FileCacheLustreMetadataConfiguration")
+var isDSM = n("FileCacheNFSConfiguration")
+var iF0Gp = n("FileCacheNotFound")
+var iGhTk = n("FileCaches")
+var iL9Qx = n("FileCacheType")
+var i9ilQ = n("FileSystem")
+var iWr1B = n("FileSystemAdministratorsGroupName")
+var iMGM5 = n("FileSystemEndpoint")
+var iLHmx = n("FileSystemEndpoints")
+var isX6H = n("FileSystemFailureDetails")
+var iDPHl = n("FileSystemGID")
+var iujoM = n("FileSystemId")
+var iEYXG = n("FileSystemIds")
+var iWvhz = n("FileSystemLifecycle")
+var iiExR = n("FileSystemLustreMetadataConfiguration")
+var ioex7 = n("FileSystemMaintenanceOperation")
+var iGSwH = n("FileSystemMaintenanceOperations")
+var iknhh = n("FileSystemNotFound")
+var i5IJB = n("FileSystems")
+var ipDoz = n("FileSystemSecondaryGIDs")
+var i5erX = n("FileSystemType")
+var iPNaO = n("FileSystemTypeVersion")
+var iQta2 = n("FileSystemUID")
+var iq2Rq = n("Filter")
+var imTzE = n("FilterName")
+var i0Bz0 = n("Filters")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iTirm = n("Flag")
+var iIs2A = n("FlexCacheEndpointType")
+var iWm0p = n("GeneralARN")
+var iaKgS = n("HAPairs")
+var iTs97 = n("IncludeShared")
+var iZ4q4 = n("IncompatibleParameterError")
+var ivF6L = n("IncompatibleRegionForMultiAZ")
+var iNjvk = n("InputOntapVolumeType")
+var iAOvl = n("IntegerNoMax")
+var iqn8j = n("IntegerNoMaxFromNegativeOne")
+var iDEJ0 = n("IntegerRecordSizeKiB")
+var iz2Rg = n("InternalServerError")
+var iKF5b = n("InvalidAccessPoint")
+var i0hvn = n("InvalidDataRepositoryType")
+var iYLsZ = n("InvalidDestinationKmsKey")
+var imXqa = n("InvalidExportPath")
+var i2Fu5 = n("InvalidImportPath")
+var iAmXw = n("InvalidNetworkSettings")
+var iCv5P = n("InvalidPerUnitStorageThroughput")
+var iajBn = n("InvalidRegion")
+var ibxFt = n("InvalidRequest")
+var ixvE1 = n("InvalidSourceKmsKey")
+var iDmRJ = n("Iops")
+var io9yo = n("IpAddress")
+var iGF9t = n("IpAddressRange")
+var inMkr = n("Ipv6AddressRange")
+var iUHw7 = n("JunctionPath")
+var iKbe2 = n("KmsKeyId")
+var i0rf1 = n("LagTimeInMinutes")
+var iqyhy = n("LastUpdatedTime")
+var iyl6u = n("LifecycleTransitionReason")
+var iNjzc = n("LimitedMaxResults")
+var iq37h = n("LustreAccessAuditLogLevel")
+var iEV5q = n("LustreDeploymentType")
+var i6orc = n("LustreFileSystemConfiguration")
+var i6Ixl = n("LustreFileSystemMountName")
+var iKkAK = n("LustreLogConfiguration")
+var iyyCl = n("LustreLogCreateConfiguration")
+var i9fjH = n("LustreNoSquashNid")
+var itbdw = n("LustreNoSquashNids")
+var iLGnm = n("LustreReadCacheConfiguration")
+var ilcj3 = n("LustreReadCacheSizingMode")
+var ixT5g = n("LustreRootSquash")
+var iTku0 = n("LustreRootSquashConfiguration")
+var iXYwW = n("MaxResults")
+var i11HC = n("Megabytes")
+var iednP = n("MegabytesPerSecond")
+var iuaCk = n("MetadataConfigurationMode")
+var izHd2 = n("MetadataIops")
+var iE5Ma = n("MetadataStorageCapacity")
+var iMgwK = n("MissingFileCacheConfiguration")
+var iM0KQ = n("MissingFileSystemConfiguration")
+var isPZ5 = n("MissingVolumeConfiguration")
+var ijLFR = n("Namespace")
+var ib4vk = n("NetBiosAlias")
+var igh5O = n("NetworkInterfaceId")
+var i7cev = n("NetworkInterfaceIds")
+var iK960 = n("NetworkType")
+var iEW8R = n("NextToken")
+var ig0Kr = n("NFSDataRepositoryConfiguration")
+var iAxYf = n("NfsVersion")
+var iM678 = n("NotServiceResourceError")
+var ifaCy = n("OntapDeploymentType")
+var iSCRS = n("OntapEndpointIpAddresses")
+var i9gBT = n("OntapError")
+var iC3V7 = n("OntapFileSystemConfiguration")
+var ihnHL = n("OntapFileSystemIdentity")
+var ihWou = n("OntapFileSystemUserName")
+var i71Fo = n("OntapFileSystemUserType")
+var iS7VS = n("OntapSnapshotConfiguration")
+var i1nQJ = n("OntapUnixFileSystemUser")
+var i6tdY = n("OntapVolumeConfiguration")
+var ifbB1 = n("OntapVolumeType")
+var iKhPo = n("OntapWindowsFileSystemUser")
+var iei9O = n("OpenZFSClientConfiguration")
+var iH3i8 = n("OpenZFSClientConfigurations")
+var iwOeh = n("OpenZFSClients")
+var in0Lo = n("OpenZFSCopyStrategy")
+var iQKeA = n("OpenZFSCreateRootVolumeConfiguration")
+var iBvN8 = n("OpenZFSDataCompressionType")
+var i23gT = n("OpenZFSDeploymentType")
+var icOMY = n("OpenZFSFileSystemConfiguration")
+var imbSK = n("OpenZFSFileSystemIdentity")
+var iQn8K = n("OpenZFSFileSystemUserType")
+var inmUJ = n("OpenZFSNfsExport")
+var ip0GZ = n("OpenZFSNfsExportOption")
+var ikmJq = n("OpenZFSNfsExportOptions")
+var iVODZ = n("OpenZFSNfsExports")
+var ic2nQ = n("OpenZFSOriginSnapshotConfiguration")
+var ijZRv = n("OpenZFSPosixFileSystemUser")
+var ipurY = n("OpenZFSQuotaType")
+var i6CwA = n("OpenZFSReadCacheConfiguration")
+var i6xsB = n("OpenZFSReadCacheSizingMode")
+var ioSm1 = n("OpenZFSUserAndGroupQuotas")
+var iLytx = n("OpenZFSUserOrGroupQuota")
+var i5KiU = n("OpenZFSVolumeConfiguration")
+var i5Tp3 = n("OrganizationalUnitDistinguishedName")
+var i1q3u = n("Parameter")
+var iYbpY = n("PeerAddresses")
+var iwfMW = n("PeerClusterName")
+var i3WTO = n("PeerSvmAlias")
+var ilb4S = n("PeerSvmName")
+var ixluf = n("PerUnitStorageThroughput")
+var iBMIm = n("PrivilegedDelete")
+var iBxXU = n("ProgressPercent")
+var iyN3o = n("ReadOnly")
+var isvEb = n("Region")
+var iM9xh = n("ReleaseConfiguration")
+var iJe6m = n("ReleasedCapacity")
+var iU4K2 = n("RemainingTransferBytes")
+var iqrmj = n("ReportFormat")
+var i73ff = n("ReportScope")
+var ip87r = n("RepositoryDnsIps")
+var i9Hmr = n("RequestTime")
+var iOvvl = n("ResourceARN")
+var iQpxN = n("ResourceDoesNotSupportTagging")
+var iOH0L = n("ResourceNotFound")
+var i7i0o = n("ResourceType")
+var iMC64 = n("RestoreOpenZFSVolumeOption")
+var ia0eM = n("RestoreOpenZFSVolumeOptions")
+var igxzN = n("RetentionPeriod")
+var irFmr = n("RetentionPeriodType")
+var izDsB = n("RetentionPeriodValue")
+var iFarJ = n("RouteTableId")
+var iuQPm = n("RouteTableIds")
+var iy9fS = n("S3AccessPoint")
+var injDZ = n("S3AccessPointAlias")
+var ihUFv = n("S3AccessPointAttachment")
+var iBRuo = n("S3AccessPointAttachmentLifecycle")
+var id0Ue = n("S3AccessPointAttachmentName")
+var i3r0d = n("S3AccessPointAttachmentNames")
+var iYwZQ = n("S3AccessPointAttachmentNotFound")
+var irZXm = n("S3AccessPointAttachments")
+var i9Iio = n("S3AccessPointAttachmentsFilter")
+var iwieX = n("S3AccessPointAttachmentsFilterName")
+var igTjG = n("S3AccessPointAttachmentsFilters")
+var ijUY0 = n("S3AccessPointAttachmentsFilterValue")
+var iCtIy = n("S3AccessPointAttachmentsFilterValues")
+var iQpc2 = n("S3AccessPointAttachmentType")
+var i9xKz = n("S3AccessPointOntapConfiguration")
+var id5Gz = n("S3AccessPointOpenZFSConfiguration")
+var i7M2f = n("S3AccessPointVpcConfiguration")
+var iCYTK = n("S3DataRepositoryConfiguration")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var ii0Ak = n("SecurityStyle")
+var idwch = n("SelfManagedActiveDirectoryAttributes")
+var ipiEC = n("SelfManagedActiveDirectoryConfiguration")
+var iuUMi = n("SelfManagedActiveDirectoryConfigurationUpdates")
+var idOwT = n("ServiceLimit")
+var ivvhI = n("ServiceLimitExceeded")
+var iYOGz = n("SizeInBytes")
+var iJtWz = n("SnaplockConfiguration")
+var intWU = n("SnaplockExpiryTime")
+var is5xg = n("SnaplockRetentionPeriod")
+var i5DMl = n("SnaplockType")
+var iapZm = n("SnapmirrorDestination")
+var ilu8d = n("SnapmirrorExportedSnapshot")
+var iqsIf = n("SnapmirrorExportedSnapshotName")
+var i14eb = n("SnapmirrorHealthy")
+var iwORL = n("SnapmirrorLabel")
+var iIp6V = n("SnapmirrorPath")
+var iafUM = n("SnapmirrorPolicies")
+var iYq5k = n("SnapmirrorPolicy")
+var i2ZB6 = n("SnapmirrorPolicyCreationScheduleName")
+var ipV3u = n("SnapmirrorPolicyFilter")
+var i25JH = n("SnapmirrorPolicyFilterName")
+var iGZPE = n("SnapmirrorPolicyFilters")
+var i1qGJ = n("SnapmirrorPolicyFilterValue")
+var iQkcQ = n("SnapmirrorPolicyFilterValues")
+var ilniE = n("SnapmirrorPolicyId")
+var i0dlu = n("SnapmirrorPolicyIds")
+var i5t5h = n("SnapmirrorPolicyLifecycle")
+var iRrH3 = n("SnapmirrorPolicyName")
+var i6cMq = n("SnapmirrorPolicyNotFound")
+var iYq9e = n("SnapmirrorPolicyRetentionCount")
+var i5nMV = n("SnapmirrorPolicyRetentionRule")
+var iKspH = n("SnapmirrorPolicyRetentionRules")
+var ixJSU = n("SnapmirrorPolicyScope")
+var iHwsQ = n("SnapmirrorPolicySnapshotCopyMode")
+var iXc3R = n("SnapmirrorRelationship")
+var iQbO1 = n("SnapmirrorRelationshipFilter")
+var ikw6L = n("SnapmirrorRelationshipFilterName")
+var iUelg = n("SnapmirrorRelationshipFilters")
+var i5f3T = n("SnapmirrorRelationshipFilterValue")
+var iVyln = n("SnapmirrorRelationshipFilterValues")
+var iNLe5 = n("SnapmirrorRelationshipId")
+var ipx9M = n("SnapmirrorRelationshipIds")
+var iMAqr = n("SnapmirrorRelationshipLifecycle")
+var inKuA = n("SnapmirrorRelationshipNotFound")
+var iMXSp = n("SnapmirrorRelationshipPolicy")
+var iVecr = n("SnapmirrorRelationships")
+var iVma6 = n("SnapmirrorRelationshipState")
+var icr0V = n("SnapmirrorSource")
+var iMCw6 = n("SnapmirrorTransferBytes")
+var iJaB3 = n("SnapmirrorTransferDuration")
+var iuQQS = n("SnapmirrorTransferScheduleName")
+var igdDG = n("SnapmirrorTransferState")
+var i8lSY = n("SnapmirrorTransferStatus")
+var i4oCm = n("SnapmirrorTransferType")
+var ij8JH = n("SnapmirrorUnhealthyReason")
+var ia3JT = n("Snapshot")
+var iPcen = n("SnapshotFilter")
+var iXDWA = n("SnapshotFilterName")
+var iqFUV = n("SnapshotFilters")
+var iYmcn = n("SnapshotFilterValue")
+var iB4tc = n("SnapshotFilterValues")
+var iTo43 = n("SnapshotId")
+var iKBRJ = n("SnapshotIds")
+var iOUpU = n("SnapshotLifecycle")
+var ivd2I = n("SnapshotName")
+var i2F6K = n("SnapshotNotFound")
+var iz4UO = n("SnapshotPolicies")
+var im5pm = n("SnapshotPolicy")
+var iaBxs = n("SnapshotPolicyFilter")
+var i3aDO = n("SnapshotPolicyFilterName")
+var igWGQ = n("SnapshotPolicyFilters")
+var iyUxc = n("SnapshotPolicyFilterValue")
+var iozOC = n("SnapshotPolicyFilterValues")
+var iqJAj = n("SnapshotPolicyId")
+var iTQ7v = n("SnapshotPolicyIds")
+var iX8fs = n("SnapshotPolicyLifecycle")
+var ia39C = n("SnapshotPolicyName")
+var iwN4u = n("SnapshotPolicyNotFound")
+var i6by6 = n("SnapshotPolicyRetentionPeriod")
+var iuKPU = n("SnapshotPolicyRetentionPeriodType")
+var iGmcq = n("SnapshotPolicyRetentionPeriodValue")
+var iXUKh = n("SnapshotPolicySchedule")
+var iFUQH = n("SnapshotPolicyScheduleCount")
+var iGieg = n("SnapshotPolicyScheduleList")
+var iubOl = n("SnapshotPolicyScheduleName")
+var i0X2b = n("SnapshotPolicySchedulePrefix")
+var it7rM = n("SnapshotPolicyScope")
+var iiZQz = n("Snapshots")
+var ioYoI = n("SnapshotSizeInMegabytes")
+var iM2YA = n("SnapshotType")
+var ivdRh = n("SourceBackupId")
+var iQNBs = n("SourceBackupUnavailable")
+var iGYCb = n("StartTime")
+var ic8Ol = n("Status")
+var iNW8Z = n("StorageCapacity")
+var iTJng = n("StorageType")
+var ivQJ5 = n("StorageVirtualMachine")
+var ilu7i = n("StorageVirtualMachineFilter")
+var iO4HK = n("StorageVirtualMachineFilterName")
+var ikAC1 = n("StorageVirtualMachineFilters")
+var iXBhk = n("StorageVirtualMachineFilterValue")
+var iXHaQ = n("StorageVirtualMachineFilterValues")
+var iA2RR = n("StorageVirtualMachineId")
+var imhHV = n("StorageVirtualMachineIds")
+var iGu3D = n("StorageVirtualMachineLifecycle")
+var iSe0e = n("StorageVirtualMachineName")
+var iNoHj = n("StorageVirtualMachineNotFound")
+var ih2JN = n("StorageVirtualMachinePeer")
+var i0BtT = n("StorageVirtualMachinePeerApplication")
+var iOgMK = n("StorageVirtualMachinePeerApplications")
+var iLzHy = n("StorageVirtualMachinePeerFilter")
+var iQvtf = n("StorageVirtualMachinePeerFilterName")
+var iql56 = n("StorageVirtualMachinePeerFilters")
+var ipFfY = n("StorageVirtualMachinePeerFilterValue")
+var igOXi = n("StorageVirtualMachinePeerFilterValues")
+var iEVR0 = n("StorageVirtualMachinePeerId")
+var iyP4F = n("StorageVirtualMachinePeerIds")
+var i9pHm = n("StorageVirtualMachinePeerLifecycle")
+var itcqJ = n("StorageVirtualMachinePeerNotFound")
+var isI1o = n("StorageVirtualMachinePeers")
+var iPppL = n("StorageVirtualMachinePeerState")
+var iqH83 = n("StorageVirtualMachinePeerUpdateState")
+var iAiqn = n("StorageVirtualMachineRootVolumeSecurityStyle")
+var i8cwD = n("StorageVirtualMachines")
+var i887q = n("StorageVirtualMachineSubtype")
+var iJL4R = n("SubDirectoriesPaths")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i7NiH = n("SucceededCount")
+var ijV75 = n("SvmActiveDirectoryConfiguration")
+var iavMN = n("SvmEndpoint")
+var iY6Zt = n("SvmEndpoints")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iHgxQ = n("TaskId")
+var i69EH = n("TaskIds")
+var iSyB9 = n("ThrottleInKbps")
+var i7yAL = n("ThroughputCapacityMbps")
+var iGYot = n("ThroughputCapacityPerHAPair")
+var ihah0 = n("TieringPolicy")
+var idIa0 = n("TieringPolicyName")
+var iQezs = n("TooManyAccessPoints")
+var iWl2g = n("TotalConstituents")
+var i2rrE = n("TotalCount")
+var ivtFa = n("TotalTransferBytes")
+var i63xF = n("Unit")
+var iS70k = n("UnsupportedOperation")
+var iWRCD = n("UpdatableSnapmirrorRelationshipState")
+var iel7I = n("UpdateCloneConfiguration")
+var izMNJ = n("UpdateFileCacheLustreConfiguration")
+var iiahr = n("UpdateFileSystemLustreConfiguration")
+var i72UL = n("UpdateFileSystemLustreMetadataConfiguration")
+var iHK5W = n("UpdateFileSystemOntapConfiguration")
+var i2x7G = n("UpdateFileSystemOpenZFSConfiguration")
+var i8p0S = n("UpdateFileSystemWindowsConfiguration")
+var i1hgb = n("UpdateOntapSnapshotConfiguration")
+var iHElw = n("UpdateOntapVolumeConfiguration")
+var iUJfQ = n("UpdateOpenZFSVolumeConfiguration")
+var iciBu = n("UpdateOpenZFSVolumeOption")
+var iY5qp = n("UpdateOpenZFSVolumeOptions")
+var irr7g = n("UpdateSnaplockConfiguration")
+var iaeoV = n("UpdateSvmActiveDirectoryConfiguration")
+var iInXU = n("UUID")
+var i6R8s = n("Value")
+var icXbX = n("VerboseFlag")
+var iFsTX = n("Volume")
+var idbIS = n("VolumeCapacity")
+var irQis = n("VolumeCapacityBytes")
+var iEgaA = n("VolumeFilter")
+var i9s2M = n("VolumeFilterName")
+var iUwdk = n("VolumeFilters")
+var iwCKi = n("VolumeFilterValue")
+var i6RJ3 = n("VolumeFilterValues")
+var iGHAY = n("VolumeId")
+var iZ9uo = n("VolumeIds")
+var iOKY5 = n("VolumeLifecycle")
+var isUSZ = n("VolumeName")
+var iHALu = n("VolumeNotFound")
+var i1ozP = n("VolumePath")
+var iYemX = n("Volumes")
+var iWJ2W = n("VolumeStyle")
+var iTMdS = n("VolumeType")
+var ibhaQ = n("VpcId")
+var iLUJM = n("WeeklyTime")
+var i36Hn = n("WindowsAccessAuditLogLevel")
+var iVnix = n("WindowsAuditLogConfiguration")
+var iYaPI = n("WindowsAuditLogCreateConfiguration")
+var i3AXC = n("WindowsDeploymentType")
+var iNszV = n("WindowsFileSystemConfiguration")
+var i3fpg = n("WindowsFsrmConfiguration")
+var iUnQ6 = n("AssociateFileSystemAliasesRequest")
+var iZzqP = n("AssociateFileSystemAliasesResponse")
+var iajXw = n("CancelDataRepositoryTaskRequest")
+var ijftL = n("CancelDataRepositoryTaskResponse")
+var iCVL1 = n("CopyBackupRequest")
+var i46pe = n("CopyBackupResponse")
+var iSI65 = n("CopySnapshotAndUpdateVolumeRequest")
+var iijys = n("CopySnapshotAndUpdateVolumeResponse")
+var iAMkj = n("CreateAndAttachS3AccessPointRequest")
+var ivy8Y = n("CreateAndAttachS3AccessPointResponse")
+var idPKo = n("CreateBackupRequest")
+var ib6GS = n("CreateBackupResponse")
+var iAb1u = n("CreateClusterPeerRequest")
+var i6Eeu = n("CreateClusterPeerResponse")
+var i6GnO = n("CreateDataRepositoryAssociationRequest")
+var i31NN = n("CreateDataRepositoryAssociationResponse")
+var i3yUZ = n("CreateDataRepositoryTaskRequest")
+var i6ZML = n("CreateDataRepositoryTaskResponse")
+var ifmSJ = n("CreateFileCacheRequest")
+var igfgN = n("CreateFileCacheResponse")
+var iJtfN = n("CreateFileSystemFromBackupRequest")
+var ixF1f = n("CreateFileSystemFromBackupResponse")
+var icABg = n("CreateFileSystemRequest")
+var iOK3a = n("CreateFileSystemResponse")
+var iTXRO = n("CreateSnapmirrorPolicyRequest")
+var in9w1 = n("CreateSnapmirrorPolicyResponse")
+var ixBFY = n("CreateSnapmirrorRelationshipRequest")
+var iZrBL = n("CreateSnapmirrorRelationshipResponse")
+var ibSaV = n("CreateSnapshotRequest")
+var iNqjd = n("CreateSnapshotResponse")
+var iWRAl = n("CreateSnapshotPolicyRequest")
+var ilR6Z = n("CreateSnapshotPolicyResponse")
+var ithxk = n("CreateStorageVirtualMachineRequest")
+var i4BVM = n("CreateStorageVirtualMachineResponse")
+var iuo9c = n("CreateStorageVirtualMachinePeerRequest")
+var iKbsG = n("CreateStorageVirtualMachinePeerResponse")
+var iP8yU = n("CreateVolumeFromBackupRequest")
+var ieuYN = n("CreateVolumeFromBackupResponse")
+var ieNXf = n("CreateVolumeRequest")
+var iTHL3 = n("CreateVolumeResponse")
+var idvVC = n("DeleteBackupRequest")
+var iyegu = n("DeleteBackupResponse")
+var ieIUE = n("DeleteClusterPeerRequest")
+var iK4CP = n("DeleteClusterPeerResponse")
+var imTtP = n("DeleteDataRepositoryAssociationRequest")
+var iprk4 = n("DeleteDataRepositoryAssociationResponse")
+var iTXwN = n("DeleteFileCacheRequest")
+var iLiei = n("DeleteFileCacheResponse")
+var i10jJ = n("DeleteFileSystemRequest")
+var inKFz = n("DeleteFileSystemResponse")
+var iOEsB = n("DeleteSnapmirrorPolicyRequest")
+var i6zFf = n("DeleteSnapmirrorPolicyResponse")
+var ieXLI = n("DeleteSnapmirrorRelationshipRequest")
+var iP7Hb = n("DeleteSnapmirrorRelationshipResponse")
+var iCIUq = n("DeleteSnapshotRequest")
+var iEmZM = n("DeleteSnapshotResponse")
+var iZziO = n("DeleteSnapshotPolicyRequest")
+var ipw7A = n("DeleteSnapshotPolicyResponse")
+var iOTDe = n("DeleteStorageVirtualMachineRequest")
+var i4g7v = n("DeleteStorageVirtualMachineResponse")
+var iNJWp = n("DeleteStorageVirtualMachinePeerRequest")
+var ijTyH = n("DeleteStorageVirtualMachinePeerResponse")
+var i20Lf = n("DeleteVolumeRequest")
+var iXW1H = n("DeleteVolumeResponse")
+var iNFZA = n("DescribeBackupsRequest")
+var iEEYZ = n("DescribeBackupsResponse")
+var iMQw0 = n("DescribeClusterPeersRequest")
+var iRgpg = n("DescribeClusterPeersResponse")
+var iEF9F = n("DescribeDataRepositoryAssociationsRequest")
+var ik4Z5 = n("DescribeDataRepositoryAssociationsResponse")
+var iDLuQ = n("DescribeDataRepositoryTasksRequest")
+var ilEyc = n("DescribeDataRepositoryTasksResponse")
+var i1j2Q = n("DescribeFileCachesRequest")
+var i0vvw = n("DescribeFileCachesResponse")
+var iwlha = n("DescribeFileSystemAliasesRequest")
+var iFMDf = n("DescribeFileSystemAliasesResponse")
+var itCim = n("DescribeFileSystemsRequest")
+var iZ2f1 = n("DescribeFileSystemsResponse")
+var i9Lrm = n("DescribeS3AccessPointAttachmentsRequest")
+var i7SrA = n("DescribeS3AccessPointAttachmentsResponse")
+var i3Qac = n("DescribeSharedVpcConfigurationRequest")
+var ia7ZO = n("DescribeSharedVpcConfigurationResponse")
+var iAfQQ = n("DescribeSnapmirrorPoliciesRequest")
+var i0Nyr = n("DescribeSnapmirrorPoliciesResponse")
+var ipdA9 = n("DescribeSnapmirrorRelationshipsRequest")
+var iT1CR = n("DescribeSnapmirrorRelationshipsResponse")
+var iAPGm = n("DescribeSnapshotPoliciesRequest")
+var ivz68 = n("DescribeSnapshotPoliciesResponse")
+var iVMxS = n("DescribeSnapshotsRequest")
+var i64lv = n("DescribeSnapshotsResponse")
+var isvDh = n("DescribeStorageVirtualMachinePeersRequest")
+var iFLN2 = n("DescribeStorageVirtualMachinePeersResponse")
+var iOxRm = n("DescribeStorageVirtualMachinesRequest")
+var igKsp = n("DescribeStorageVirtualMachinesResponse")
+var izqar = n("DescribeVolumesRequest")
+var i8UYl = n("DescribeVolumesResponse")
+var ioRtT = n("DetachAndDeleteS3AccessPointRequest")
+var iEWer = n("DetachAndDeleteS3AccessPointResponse")
+var iV7Nn = n("DisassociateFileSystemAliasesRequest")
+var iXNxL = n("DisassociateFileSystemAliasesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i9eDx = n("ReleaseFileSystemNfsV3LocksRequest")
+var iIwQx = n("ReleaseFileSystemNfsV3LocksResponse")
+var i71ob = n("RestoreVolumeFromSnapshotRequest")
+var iWAcY = n("RestoreVolumeFromSnapshotResponse")
+var i7L70 = n("StartMisconfiguredStateRecoveryRequest")
+var iEsDy = n("StartMisconfiguredStateRecoveryResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i0fqF = n("UpdateClusterPeerRequest")
+var iNQjl = n("UpdateClusterPeerResponse")
+var iRexn = n("UpdateDataRepositoryAssociationRequest")
+var iK8Vt = n("UpdateDataRepositoryAssociationResponse")
+var iN1ob = n("UpdateFileCacheRequest")
+var iPyj1 = n("UpdateFileCacheResponse")
+var igL08 = n("UpdateFileSystemRequest")
+var iUK9o = n("UpdateFileSystemResponse")
+var injqM = n("UpdateSharedVpcConfigurationRequest")
+var ivcDw = n("UpdateSharedVpcConfigurationResponse")
+var ipxbT = n("UpdateSnapmirrorPolicyRequest")
+var ivzxT = n("UpdateSnapmirrorPolicyResponse")
+var iQ5rP = n("UpdateSnapmirrorRelationshipRequest")
+var irykJ = n("UpdateSnapmirrorRelationshipResponse")
+var iEhwq = n("UpdateSnapshotRequest")
+var ietmk = n("UpdateSnapshotResponse")
+var iLswM = n("UpdateSnapshotPolicyRequest")
+var iFS2j = n("UpdateSnapshotPolicyResponse")
+var iEyeT = n("UpdateStorageVirtualMachineRequest")
+var iYE2i = n("UpdateStorageVirtualMachineResponse")
+var i8DAj = n("UpdateStorageVirtualMachinePeerRequest")
+var iWLsQ = n("UpdateStorageVirtualMachinePeerResponse")
+var iXv0P = n("UpdateVolumeRequest")
+var i1x6j = n("UpdateVolumeResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Error"}, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x48}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Error"}, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x48}
+
+var mLbiG = l(&sqSUe, &szDOR)
+var mWCGt = l(&s102O, &sgff8, &slvaX)
+var mg5Kj = l(&sXLNY, &sHRAu, &ssNc8)
+var meIif = l(&sfZb0, &sBQms, &soHrg, &s4ylp, &skXTb)
+var mPsd3 = lh(&hPsd3, &sTwX5, &sCWjk, &sNNip, &sErqW, &sKdz6, &szP1L, &sTv5p, &s0UIC, &sBKWs, &s6hUT, &sbp5k)
+var mXOjm = l(&sR6M9)
+var mtfAf = l(&s5xq8)
+var mrduS = lh(&hrduS, &sR0vw, &sUOfA, &saZMo, &sVd4T, &s5Oqv, &soCUV, &squXJ, &sIVAR, &sjelj, &szh1Y, &swkQo, &s8BRq, &sKYML, &sPUEX, &sS5ZE, &sJ5pV)
+var mlOax = l(&sD142, &s8dpI)
+var mHrit = l(&slaOm)
+var mItWa = l(&sCWFE, &sEEbA)
+var mk2R3 = l(&s9OXP)
+var mv7tv = l(&sFiUk, &samoj, &strCE, &sHvJY, &s81Lh)
+var m5zb7 = l(&s4I7r)
+var mpLZR = l(&sA9A0, &sGhzt, &soAvN)
+var mrLWj = l(&sk8dt)
+var mq30Q = l(&szqcZ, &slPve)
+var mmpGU = l(&skFDP, &sxnrh, &sRhOD, &syQ8X, &soA7t, &sxxqC)
+var mDIoJ = l(&svZPj)
+var mYGYL = l(&sMCjT)
+var mcr7J = l(&skWtc, &sp9Gr, &sd4YY, &sj9F6)
+var mEO0q = lh(&hEO0q, &suFDO, &suj09, &sHQiF, &s8rl4, &sN3ej, &saOdg, &sjlnd, &sGlfG, &sfoTj, &sYYuK, &s3U1A, &sJajD, &sybQC, &smeu7, &s9ZyQ, &sOr8J, &sQKgn)
+var mJYhr = l(&sM3FA, &sOuL5)
+var mMYBq = l(&syLfR)
+var mzbsD = l(&sgVFV)
+var mqQT9 = l(&sBLQv)
+var mWOgd = l(&sA22q, &sak04, &sb1mm, &sXzRs, &sn13c, &s9Y7r, &sKCiQ)
+var mOW1U = l(&sr9tf)
+var mgWng = l(&s1KI0, &s2sKA)
+var mPyyt = l(&sv6UN)
+var mUocC = l(&sylbE, &sVelY, &sywTY)
+var mHdXL = l(&shzwZ)
+var maZM6 = l(&s1J0G, &sUjXW)
+var mPgzU = l(&silvg)
+var m7eyS = lh(&h7eyS, &s0LyQ, &sEvMb, &suJ8H, &sO5X4, &sAcTy, &sGPO6, &sDXBG, &s7UYI, &slnPF, &sICdg, &sCrBt, &sPGJn, &sMw4J, &sImyp)
+var mUDRA = l(&sZfKJ, &sW4gJ)
+var m1zFT = l(&sSVXX, &sdHeq)
+var mouCF = l(&sTs40)
+var mGNhC = l(&sfkaA)
+var mog9x = l(&sNAr8)
+var msfBn = l(&sG9bd)
+var m2F8C = l(&sItK9, &scqlk, &scpuM, &svcOm)
+var mk56q = l(&s44l1)
+var mZ7sw = l(&sMaKO)
+var mNErA = l(&s6aOP, &s6JFE, &syNLj, &snuZW)
+var mw3zU = l(&s1zUu, &sgb2R)
+var m9pSU = l(&szmkS, &sDri3)
+var mS5Ez = l(&sJfbV, &sQKL7)
+var mMfMv = l(&sG49e, &sXPbx)
+var m54Zr = l(&sgoXr, &sKFdg)
+var mTNLe = l(&sbkfH)
+var mHGEB = l(&sRuYz, &sealu, &sPGMe, &sC57y)
+var minzC = lh(&hinzC, &ssNz1, &sMZrV, &sJRPx, &svOAh, &sqzP8, &srqJI, &sLW2T, &szuM3, &sGk8V, &smvsg, &sZk2U, &sP3IZ, &szGAq, &sDYOR, &s5Fh7, &s5QYu, &sPvy4, &sgHjl)
+var mqJKY = l(&skl2D, &sjUsv)
+var m22Po = lh(&h22Po, &sHfBD, &sfSQZ, &sTw7I, &sBwG8, &seW6q, &sXtFr, &siTXm, &s7Uak, &sot3i, &sldPq, &s2qs1, &sHC2O, &sgVaJ)
+var maAuI = lh(&haAuI, &sBVUV, &sU2t4, &sGF1o, &sCdkA, &sbWjN, &sbSFc, &sGyeQ, &sJEbD, &sqie4, &sgLm9, &sni1w, &s4EPk, &sN4C1, &s8H4H)
+var meTwY = lh(&heTwY, &sfrXY, &s4NTt, &sEj55, &scw5b, &sp9JK, &skASo, &sLdKC, &sPduX, &sh0yY, &snCh7, &sgS8q, &syNN1, &sAkYT)
+var mDyaH = l(&sAsrA, &s0VZ4, &sBZsD)
+var mlE3e = lh(&hlE3e, &siClC, &sgLsC, &sqacI, &sNND0, &sByjh, &sGAeX, &swAQZ, &szdQb, &sfqhI, &s7my8, &sTJpV, &sqZOa, &sffv1, &slxvj)
+var mpg3C = l(&s8S2R, &sjsu2)
+var mwDOL = lh(&hwDOL, &snbDN, &sZN43, &slg9p, &sUQyF, &sSeTg, &s0ptr, &sregi, &s9lB9, &s0iwj, &sIybz)
+var mTAJk = l(&sFM1t, &sqxOT, &szZgf, &sAHgj, &s45lR, &sR2HY)
+var m8jv8 = l(&snWRf)
+var m7tXV = l(&s53Fp)
+var mja4i = l(&shfRx, &sFvLp)
+var m6vIp = l(&ssERN, &sF3fW)
+var mG5OW = lh(&hG5OW, &ssErl, &sFd84, &sldyv, &sebgL, &s6l8f, &styzV, &sfuhc, &shVo4, &sali8, &sCkkn, &sMixE, &s4e4Q, &selPU, &sGAxM, &sPljr, &sghdY)
+var mPBkf = l(&sM53c)
+var mT89P = l(&sanOi)
+var mnHcP = l(&s6lgx)
+var mJ3FF = l(&sCmqT, &sMDe5, &s2Pg3, &sbP6C, &sUlg0, &sospT)
+var mliJG = l(&sVUtC)
+var mNGe4 = l(&s27XA, &sAg0M, &sRfGI, &sLm2b, &seOys, &sBzpH)
+var mTzPt = lh(&hTzPt, &sMYZ4, &sYet5, &svF7g, &salVt, &sP4on, &sORsj, &sfjYO, &sEx64, &s7HXH, &sCwdX, &sfCNX, &s0r6s, &sFFMX, &sOAHG, &s2F2G, &sDjkK)
+var meT04 = l(&sIxCD)
+var m0EN0 = l(&sk0Om)
+var msjTD = l(&sIDuW)
+var mfdb8 = l(&s2syg, &sKjR3)
+var mdWSc = l(&sUw4D, &s5Uxh, &sJPtz, &s4WuT)
+var mMoaS = l(&shbG7)
+var mfYsL = l(&sz7Tc)
+var mILxP = l(&ssM1w, &s5Bsc, &sVoM5, &s5RqW, &seDvR, &s9Iao)
+var mc1a8 = l(&s59WM)
+var m89PS = l(&sFbkC)
+var mWSEb = l(&sRV1j)
+var mZrb2 = l(&s0oxS, &s4EK8, &skGmb, &sIEB4, &spygg)
+var mBYJv = l(&snJzL, &stAhJ, &sFJEa, &sqkhw)
+var mxV1Y = l(&s62wX, &sLtGu)
+var m4uYE = l(&sSVTb, &seU77)
+var mrOrY = l(&sJcq7, &sVPEG, &s5y9x)
+var mBOBI = l(&se46K)
+var m71rP = l(&sTehq)
+var mHMZp = l(&seYgx, &spYHQ)
+var m3F4A = l(&sX2gf, &sxNUG)
+var mDIev = l(&shuLf, &sH2kz)
+var mVCyi = l(&smope)
+var mzd2U = l(&slz0H)
+var mhGSS = l(&syys6, &srXy7, &sysDV)
+var mLuox = l(&s1PTl, &scxNq)
+var msj5c = l(&sHtoc)
+var mKyvo = l(&sAXG0, &sUNVv)
+var mgh93 = l(&sDPLx, &sKhKa)
+var m70Pm = l(&sB4Gb)
+var mgOW1 = l(&sNIOf, &svnJB)
+var m45hJ = l(&sSErJ, &sOySS)
+var mTc7z = l(&shIwi, &sC4of, &s69nA)
+var mSzWL = l(&sIjKU)
+var mMUbN = lh(&hMUbN, &skrhb, &sRB0e, &sEB9z, &sR6Vt, &smiO4, &sxtVs, &sqzC7, &sEHKn, &s0oxl, &sVGSf, &sC2fy, &s2C19, &sCgi1, &syUvw, &sx2EB, &sd9qU)
+var mOxU5 = lh(&hOxU5, &sHWrK, &swGWP, &s1tAQ, &sZFlJ, &szNtH, &s3vSG, &sJKRL, &soKEq, &sPfhy, &sDkSX, &sxZNJ, &swRbc, &sGQDk, &sN8K6, &s9BQt, &seMfB, &sSBvi, &sigLf)
+var mlzoy = l(&sE6e3, &s1eRB, &sJ2QS, &sVtdV)
+var mIfeF = l(&sJ7nl)
+var mTku1 = l(&s0Ipy)
+var meDBB = l(&sjNGe, &sP3d5, &stZjn, &sHlbu, &sakMK)
+var maW2q = l(&sOgsI, &sT89C, &s6vDJ, &saStK, &sQx8H, &sRXT3)
+var mANZS = l(&s2vC7)
+var mGPQr = l(&s4hP3)
+var msDSM = l(&sdzpE, &sMDrg)
+var mF0Gp = l(&sczG0)
+var mGhTk = l(&ss9Ul)
+var mL9Qx = l(&sTjHk)
+var m9ilQ = lh(&h9ilQ, &sJLjB, &sA00y, &sOq3b, &smwnG, &sRTgK, &sWuOa, &sJcl8, &shNTV, &sKFnW, &spYAv, &sUY5M, &sgYlR, &s7vjN, &sMbBc, &sXIgw, &sGYjz, &sl3Ah, &sJHRn, &s5je6, &s6jkX, &soXdN, &smbxG)
+var mMGM5 = l(&sUMoA, &s4xqL, &sBFMl)
+var mLHmx = l(&s63jL, &sFt9D)
+var msX6H = l(&s3enQ)
+var mEYXG = l(&s2mtc)
+var mWvhz = l(&s3L49, &suUGK, &szRSu, &sL9t0, &sZihO, &sBMCi, &sCHos)
+var miExR = l(&sSV2k, &sb08M)
+var moex7 = l(&sNTrs, &sKOdL)
+var mGSwH = l(&s0xLg)
+var mknhh = l(&sUNaL)
+var m5IJB = l(&s7Hup)
+var mpDoz = l(&sgy93)
+var m5erX = l(&sE0ey, &spOHs, &sF7x1, &sPfYL)
+var mq2Rq = l(&sioYp, &sezw1)
+var mmTzE = l(&s0Wfa, &sRR8z, &sDVVr, &s5NKf, &sheLA, &sEyEO, &sWJX7)
+var m0Bz0 = l(&sCgzy)
+var mCagl = l(&sgy5m)
+var mIs2A = l(&suFfo, &s4kQK, &sucQS)
+var mZ4q4 = l(&soq1w, &sWNVY)
+var mvF6L = l(&sJeGL)
+var mNjvk = l(&sENQA, &svEEz)
+var mz2Rg = l(&smaMU)
+var mKF5b = l(&sxLjd, &scyHJ)
+var m0hvn = l(&sg6vQ)
+var mYLsZ = l(&sBBrn)
+var mmXqa = l(&seXkw)
+var m2Fu5 = l(&s98Q1)
+var mAmXw = l(&sKPry, &sNSqV, &sGrgJ, &sUqQt)
+var mCv5P = l(&snYkW)
+var majBn = l(&s6Oly)
+var mbxFt = l(&sdLs2, &sTmcT)
+var mxvE1 = l(&skYhh)
+var myl6u = l(&svujc, &syDba)
+var mq37h = l(&s6NxP, &sAT4f, &sxHHA, &sh5TR)
+var mEV5q = l(&sxjHU, &stlc0, &s22QF, &sdMJG)
+var m6orc = lh(&h6orc, &seIwm, &sPaw7, &sUSY9, &szjMw, &sazjh, &sZl8r, &sqHIL, &sTWTZ, &s9fUE, &sfoSj, &smLGk, &sysut, &skkAF, &sDJeQ, &szg6P, &s8lXc)
+var mKkAK = l(&stAqd, &sDdI3)
+var myyCl = l(&swrLz, &srgp0)
+var mtbdw = l(&srmMP)
+var mLGnm = l(&s8jUL, &sqTSX)
+var mlcj3 = l(&sQH7I, &sTixn, &spaOs)
+var mTku0 = l(&sptut, &s6K2f)
+var muaCk = l(&sFV6l, &szIST)
+var mMgwK = l(&szDwk)
+var mM0KQ = l(&sVp47)
+var msPZ5 = l(&s9IAu)
+var m7cev = l(&sZHCD)
+var mK960 = l(&sZAI1, &sOQsZ)
+var mg0Kr = l(&s8drA, &sDYan, &sII8D)
+var mAxYf = l(&sz2UN)
+var mM678 = l(&ssN17, &sZoNH)
+var mfaCy = l(&sNyMj, &sYD95, &sjPkN, &sA4Lm, &sfk30, &sQz0c)
+var mSCRS = l(&sFW1F)
+var m9gBT = l(&sN692, &scJs3)
+var mC3V7 = lh(&hC3V7, &sgzf4, &siNmT, &skWiz, &sKE52, &sxQzE, &s4IOH, &sOBgW, &sqmEN, &sH5hd, &sntVt, &s4wRx, &sDJ8d, &s5Pjl, &swcOl)
+var mhnHL = l(&sAASt, &s7kZP, &sNdsQ)
+var m71Fo = l(&skurj, &sPjEI)
+var mS7VS = l(&sfRJw, &sd2De, &sgErT, &sClQo, &snDbT)
+var m1nQJ = l(&sJ7KK)
+var m6tdY = lh(&h6tdY, &sNeaW, &srmxX, &s4aVR, &s7WkE, &s6D4R, &sJbCd, &sdcWV, &s2may, &sDkZP, &spgBP, &sGaXm, &salmv, &sxnQb, &sj8AJ, &s2B7J, &s4ZM4, &sg1ZZ)
+var mfbB1 = l(&sK8m4, &sZ4PT, &sBEZO)
+var mKhPo = l(&s5hLB)
+var mei9O = l(&sW3pZ, &syQ6c)
+var mH3i8 = l(&sUC0O)
+var mn0Lo = l(&sJ2TT, &sdRhn, &s1rNt)
+var mQKeA = l(&sikUL, &s0GEW, &syFkS, &sn2GQ, &sB1GC, &sBTNR)
+var mBvN8 = l(&sHcRV, &sURPu, &s6hiN)
+var m23gT = l(&sTg5S, &sio0z, &spihQ, &s5abK, &szvKQ)
+var mcOMY = lh(&hcOMY, &sJ3Ta, &szMOq, &s6cZN, &ssPhi, &sKqFw, &s1f45, &sZmuz, &slMqN, &soEeA, &ssGHu, &sT6up, &sa1Us, &sFKT0, &sNRy8, &s2pQy, &s4xG5)
+var mmbSK = l(&sFEMh, &sUh98)
+var mQn8K = l(&sMQeg)
+var mnmUJ = l(&sp2GK)
+var mkmJq = l(&s3kbL)
+var mVODZ = l(&stfKA)
+var mc2nQ = l(&ssR43, &sMNpT)
+var mjZRv = l(&s8ZPy, &s3L51, &sKQwR)
+var mpurY = l(&sbCrN, &sz6p4)
+var m6CwA = l(&s8yVU, &sFbUA)
+var m6xsB = l(&sgvQR, &srV30, &snMMo)
+var moSm1 = l(&sltUC)
+var mLytx = l(&sDl1t, &sZT6l, &sAjXc)
+var m5KiU = lh(&h5KiU, &sX7yn, &suJQt, &sEk0z, &sNKlc, &sAIHI, &s6MLm, &sFSgl, &sGuLn, &sfssh, &sM9OK, &sVE6s, &sbBzs, &sJJCF, &s2nPM, &sUAaG, &sZE3z, &s9Sl8, &sYTHg)
+var mYbpY = l(&sU4bj)
+var mBMIm = l(&sA44R, &sbAIz, &sYa6L)
+var mM9xh = l(&sNyvy)
+var mqrmj = l(&sFfdH)
+var m73ff = l(&sTHeL)
+var mp87r = l(&shctY)
+var mQpxN = l(&sKKO8, &sMZ5r)
+var mOH0L = l(&s1JEb, &s9Ljf)
+var m7i0o = l(&spiF6, &sCSzT)
+var mMC64 = l(&shhnM, &sVkBc)
+var ma0eM = l(&sbaGu)
+var mgxzN = l(&sIwPs, &s1eXQ)
+var mrFmr = l(&syzxD, &sa0hx, &sgzof, &s5vd2, &spGa9, &sWwxs, &serDd, &sp6hx)
+var muQPm = l(&sYWHV)
+var my9fS = l(&sj2dr, &sxSIi, &sWtrT)
+var mhUFv = l(&sw1Sm, &sdrUH, &s0RIL, &sFBdy, &s1mm7, &sHaf4, &svZNB, &spRWe)
+var mBRuo = l(&sCJHv, &sLwS0, &sI0dC, &sx4Rx, &s7v2l, &s4fss)
+var m3r0d = l(&sonbu)
+var mYwZQ = l(&syzHm)
+var mrZXm = l(&sN9rc)
+var m9Iio = l(&scCPo, &sh2xd)
+var mwieX = l(&s8IO4, &sYQKC, &sya7W)
+var mgTjG = l(&sAgLN)
+var mCtIy = l(&syJm9)
+var mQpc2 = l(&sdRnE, &silqy)
+var m9xKz = l(&sPQDQ, &sG3bh)
+var md5Gz = l(&sQW3v, &s9DmB)
+var m7M2f = l(&sQx9q)
+var mCYTK = l(&s4Oxj, &s9E2p)
+var mP7pJ = l(&s0WCH)
+var mi0Ak = l(&sp9BR, &st6f4, &sW8QT)
+var mdwch = l(&srQR1, &sSnzs, &suUCC, &slbxG, &suECy, &sU7cW)
+var mpiEC = l(&sRQ3V, &sljke, &sQfd6, &sSSIv, &sDSBi, &s8MvI, &si0JW)
+var muUMi = l(&sM9rj, &spGeW, &s9SMa, &sjvN2, &sJGcq, &sUvCK, &sWV0b)
+var mdOwT = lh(&hdOwT, &sWY1A, &sW4Lm, &sdasU, &sS1Tg, &s205g, &sH0Hh, &srV6y, &sS9MR, &suCuU, &sWG98)
+var mvvhI = l(&s7utI, &sDy0w)
+var mJtWz = l(&sbu9h, &sy1J3, &sPrqo, &sJRF1, &sklII, &sgbBD)
+var ms5xg = l(&sdyXy, &s4BBI, &sRxvy)
+var m5DMl = l(&sTJwY, &sLIJZ)
+var mapZm = l(&sNeAp, &s77pQ)
+var mlu8d = l(&sDpj1, &sCJaV)
+var mafUM = l(&sUInT)
+var mYq5k = lh(&hYq5k, &sWa8E, &sG7oi, &sDiHZ, &sY3LL, &sIVcM, &s2X7u, &soz3B, &s6YcR, &s2jXU, &sf09U, &swASM, &sTY7n, &sjogP, &syLBx, &sAIDG)
+var mpV3u = l(&sbcVA, &saejD)
+var m25JH = l(&seI2N, &s92tu)
+var mGZPE = l(&sp9pA)
+var mQkcQ = l(&sSCU8)
+var m0dlu = l(&sDhVD)
+var m5t5h = l(&skczF, &sQNeO, &shhL0, &s2Qm5)
+var m6cMq = l(&sQM6A)
+var m5nMV = l(&si3uU, &sPVKP, &sFnpW)
+var mKspH = l(&semZS)
+var mxJSU = l(&sbgMn, &sbSEX)
+var mHwsQ = l(&sFo9F, &sgUl1, &s5Mry)
+var mXc3R = lh(&hXc3R, &sw1fA, &sz6cU, &svcWG, &sIkBA, &sbNUS, &sGk0T, &sEwF7, &sGo6o, &savpM, &soTQi, &speS8, &s0Orn, &sFyLY, &szgiw, &s9f9m, &sVydA, &sO9BP, &sPtQ0)
+var mQbO1 = l(&sZhsU, &sOYau)
+var mkw6L = l(&sPQ4v, &s4SdT)
+var mUelg = l(&seFi7)
+var mVyln = l(&szSlT)
+var mpx9M = l(&sMLzp)
+var mMAqr = l(&szoij, &sdzlR, &skv4W, &sSrfW)
+var mnKuA = l(&svyqL)
+var mMXSp = l(&sXiUg, &sUVcQ)
+var mVecr = l(&sQiOY)
+var mVma6 = l(&szou9, &sHZ72, &sCE4l, &sgoal, &s2fTL)
+var mcr0V = l(&s81se)
+var mgdDG = l(&sIDEY, &s3gvn, &slG28, &s5Fre, &slyjR)
+var ma3JT = lh(&ha3JT, &sJ73O, &sHC6I, &swoGP, &sAFD3, &sBHUy, &sp4CM, &sTUlH, &sopdn, &srY79, &sRaEA, &slIDB)
+var mPcen = l(&siPDY, &sGz7i)
+var mXDWA = l(&skJF5, &soKUH)
+var mqFUV = l(&stN5x)
+var mB4tc = l(&s7lk9)
+var mKBRJ = l(&sYcSr)
+var mOUpU = l(&sWobQ, &sjezs, &sDs1b, &sOY0d, &sp0RI)
+var m2F6K = l(&s2oHc)
+var mz4UO = l(&sgq62)
+var mm5pm = lh(&hm5pm, &sxozw, &sTlH0, &siOe1, &sSaqW, &s4GTm, &sI79m, &sIRpX, &s3gnB, &sCPDs, &sh1eC, &sBgdn, &sldIE)
+var maBxs = l(&sNgdn, &sKxQp)
+var m3aDO = l(&sJceN, &sIINW)
+var mgWGQ = l(&sqXAI)
+var mozOC = l(&sadDg)
+var mTQ7v = l(&suB7n)
+var mX8fs = l(&sz0zT, &s9xzI, &sYoLb, &sO6y9)
+var mwN4u = l(&sWJlG)
+var m6by6 = l(&s9YEk, &skKlx)
+var muKPU = l(&sNhfR, &swT7p, &sdzcS, &sMMRs, &snasa, &swSx5, &sXtTP)
+var mXUKh = l(&sYK1E, &s8nH8, &s37JJ, &sp2Mt, &sNTt5)
+var mGieg = l(&stK2X)
+var mt7rM = l(&sOPaO, &shnxk)
+var miZQz = l(&sHZ2l)
+var mM2YA = l(&sLcs0, &spKwl)
+var mQNBs = l(&skiVn, &sRcL8)
+var mc8Ol = l(&sfTdt, &sXDQA, &sIajc, &sy2gY, &saQ5k, &ss0po, &s8atl, &svV9Z)
+var mTJng = l(&sW0im, &se1kX, &sAeHx)
+var mvQJ5 = lh(&hvQJ5, &s9eRG, &sfya3, &sIFTf, &sR8zi, &s6MgK, &sRDst, &sJS9Z, &sknPY, &sZCXB, &sdbZQ, &s1VI5, &scCqS, &sF22x)
+var mlu7i = l(&sy7tx, &s9HEy)
+var mO4HK = l(&s1do9)
+var mkAC1 = l(&sUNJW)
+var mXHaQ = l(&snouf)
+var mmhHV = l(&sGP6w)
+var mGu3D = l(&s0eBT, &sSHfz, &sOhpR, &ssEon, &sD5Jx, &sWKKT)
+var mNoHj = l(&sfHqd)
+var mh2JN = lh(&hh2JN, &sl6ll, &s7aJi, &sEfx8, &sRwfI, &sJzmP, &sZF6y, &sv5bC, &sy2ag, &szEX6, &sm9oJ, &s9RzA, &siA1U, &sDZhf)
+var m0BtT = l(&s29W8, &spX5x, &sfM9Y, &siQTN)
+var mOgMK = l(&sMPWy)
+var mLzHy = l(&s18ia, &sEVcG)
+var mQvtf = l(&suZ7y, &sBE9K)
+var mql56 = l(&sOe2Y)
+var mgOXi = l(&sksGP)
+var myP4F = l(&sNmX1)
+var m9pHm = l(&sCcxk, &sOdX1, &sJCAj, &sl26U)
+var mtcqJ = l(&s4yeA)
+var msI1o = l(&sUFMp)
+var mPppL = l(&so7GE, &syvp2, &sSnJd, &sQ0fo, &sNxr0, &sa0OZ)
+var mqH83 = l(&sAH7T, &skgM3, &sEYV7)
+var mAiqn = l(&sIy4h, &sCHpc, &sBvj1)
+var m8cwD = l(&sWIj8)
+var m887q = l(&sty55, &sWsUC, &siLOx, &s5leu)
+var mJL4R = l(&su92P)
+var mOzZV = l(&svkqu)
+var mjV75 = l(&set0M, &sVGmx)
+var mavMN = l(&sLpTK, &srR5L, &sBs1o)
+var mY6Zt = l(&sWHmH, &s6h3K, &skxLq, &sjfAg)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var m69EH = l(&sj1Em)
+var mhah0 = l(&sC9Gd, &s33oJ)
+var mdIa0 = l(&szP8L, &sUCSF, &sWqzZ, &sVeF6)
+var mQezs = l(&szZ8I, &s9IH9)
+var m63xF = l(&sSrPp)
+var mS70k = l(&sp1B4)
+var mWRCD = l(&s168X, &sbsGL, &s9xvl)
+var mel7I = l(&srQLn)
+var mzMNJ = l(&sOrWx)
+var miahr = lh(&hiahr, &sUNQc, &s92Lv, &sQ9Pp, &sVIMJ, &s6SUS, &s2RDu, &s0Tp9, &sGHUQ, &skg38, &s7Z4k, &sBqto)
+var m72UL = l(&swUsE, &sodVw)
+var mHK5W = lh(&hHK5W, &sAqxE, &saHec, &sjj7S, &sba5c, &smUrU, &sIgtW, &ssq9q, &sYP8h, &sz906, &spziL, &sySSw)
+var m2x7G = lh(&h2x7G, &snS2V, &s5gt0, &sRIdO, &sEKG7, &slyF5, &sUDCN, &sYC3B, &sFQn6, &sIg96, &s9ULK, &sQDUy)
+var m8p0S = l(&sveNE, &s8zYW, &sclOZ, &sDkal, &soTpl, &sjClJ, &sEHYl, &sRZ5N)
+var m1hgb = l(&smm3g, &smviE, &sINz0)
+var mHElw = lh(&hHElw, &sgGdW, &skntE, &soqrp, &sCxsr, &s3lE1, &sIJs5, &sTcGF, &sYLRI, &scgvv, &s3DiV)
+var mUJfQ = l(&sS45s, &sL2jp, &s1Bdp, &saDrA, &sAWyG, &s6UVy, &sCali)
+var mciBu = l(&sY8gr, &sViv9, &srsS6)
+var mY5qp = l(&sTJ0d)
+var mrr7g = l(&sYSBd, &smMla, &sFqHX, &sbPFT, &sqe28)
+var maeoV = l(&s3VJu, &sZO91)
+var mFsTX = lh(&hFsTX, &sk5CE, &slAaY, &sI5WC, &sxXX4, &sgBUL, &sJV6h, &sBsrp, &s4B0L, &sVGl2, &s7PYM, &s2ucG, &swLcc)
+var mEgaA = l(&seIL8, &sjYpu)
+var m9s2M = l(&st6dF, &s93Ia)
+var mUwdk = l(&siuXa)
+var m6RJ3 = l(&sCNsY)
+var mZ9uo = l(&shc8L)
+var mOKY5 = l(&s6Bgr, &s4Y2V, &senbz, &sHtQz, &sc2hJ, &saKcC, &saMwC)
+var mHALu = l(&sL1GU)
+var mYemX = l(&s4ofC)
+var mWJ2W = l(&slBg4, &s9iVo)
+var mTMdS = l(&scvI9, &sukZ5)
+var m36Hn = l(&s956B, &szAzp, &sEjPN, &sqy7Z)
+var mVnix = l(&s8eG3, &sNtBP, &sLBDg)
+var mYaPI = l(&sy429, &sifJx, &sUBvB)
+var m3AXC = l(&sMGDW, &sde7t, &sdkKt)
+var mNszV = lh(&hNszV, &spa6f, &sTFe9, &scZOI, &s2nXG, &sk6qf, &sG2Rn, &sheTI, &sP0Ei, &skyc1, &s6T20, &s4849, &s1nb4, &sDRiJ, &si8vu, &sGrIO, &sPum0, &sflBy)
+var m3fpg = l(&sdRMi, &sTifD)
+var mUnQ6 = l(&sFzgX, &s2ZhV, &sLKzO)
+var mZzqP = l(&sdvBz)
+var majXw = l(&s0Sa9)
+var mjftL = l(&s4b3x, &saGNx)
+var mCVL1 = l(&s2mcm, &sf5mI, &szX6m, &ssEmR, &sZahs, &sbo9x)
+var m46pe = l(&suMkD)
+var mSI65 = l(&s3J5j, &sPLmA, &sBqpz, &smutg, &smBo8)
+var mijys = l(&sY8QW, &sudfV, &sc8FQ)
+var mAMkj = l(&sAPJ4, &syyXg, &s6Brn, &sz2Rp, &sVkUI, &s6CW4)
+var mvy8Y = l(&sdycN)
+var mdPKo = l(&sHxNl, &s1FNo, &sSaLW, &s8RPx)
+var mb6GS = l(&sQ7jP)
+var mAb1u = l(&sTYMu, &sxHvH, &s80OQ, &seK9W, &sBPDF, &s4b27, &sQJ8W, &sQL7n)
+var m6Eeu = l(&sdcU8)
+var m6GnO = l(&s0KTP, &sZFag, &sMued, &sIxzE, &snk2B, &sYnfN, &szu0h, &sqr66)
+var m31NN = l(&sfOjZ)
+var m3yUZ = l(&sgkIu, &sUNIh, &s6YeG, &sdhPW, &sDBA6, &s1rOF, &spTQ6, &sZnvD)
+var m6ZML = l(&sBg5i)
+var mfmSJ = lh(&hfmSJ, &sO7LV, &sov4z, &suwZo, &sYUV1, &syZf9, &sXrfU, &sKlt3, &sh1MA, &sLCWw, &suCFY, &smChW)
+var mgfgN = l(&sZTVN)
+var mJtfN = lh(&hJtfN, &syONN, &swlWv, &sLqDF, &sGq5y, &soCzF, &sUjzN, &s9g3C, &sEUE5, &sZrgb, &sc84v, &sJNRQ, &ssQXA, &stHIy)
+var mxF1f = l(&sfoch)
+var mcABg = lh(&hcABg, &sogmL, &sReO8, &seZED, &suTG0, &s0pyd, &s76Rm, &s7aie, &s4IAZ, &s8CPj, &sPXwE, &s2Nvi, &swsdF, &sRGZ2, &sffn2)
+var mOK3a = l(&sMVys)
+var mTXRO = lh(&hTXRO, &sRl6q, &svWu4, &sV5R3, &sEe1T, &sDHEK, &sN3Vb, &sLN9m, &sL0ha, &sgmZc, &seI1o)
+var mn9w1 = l(&sMvcP)
+var mxBFY = l(&s3Bhe, &slo73, &sMqs3, &sLiwn, &srQTR, &sCo7j, &s8L88)
+var mZrBL = l(&s7g99)
+var mbSaV = l(&sMQ6H, &spsgg, &sz9xv, &smEpi, &sYp2X)
+var mNqjd = l(&s5lMW)
+var mWRAl = l(&sjCZl, &sUINa, &s9hlo, &sgpG1, &sxL2X, &shhXR, &sIaEm)
+var mlR6Z = l(&sR2Cy)
+var mthxk = l(&sFGPC, &scTHh, &sDiU6, &sB0Zg, &sdlDz, &sbjbt, &scLxR)
+var m4BVM = l(&s7eVC)
+var muo9c = l(&sDWDc, &suwUA, &seKpZ, &sEWOW, &spkN5, &sL9J0, &s0Hwz)
+var mKbsG = l(&sfTBb)
+var mP8yU = l(&sYEfd, &soLcv, &sW2Tl, &spDl3, &scS09)
+var meuYN = l(&sNPqd)
+var meNXf = l(&sbC4x, &szvP1, &siV2l, &sAjSg, &sOGaI, &soPS6)
+var mTHL3 = l(&s6BNQ)
+var mdvVC = l(&sS8fl, &swon4)
+var myegu = l(&stw8I, &sNpko)
+var meIUE = l(&spSmg, &sxUUu)
+var mK4CP = l(&swheP, &s17pV)
+var mmTtP = l(&sTRfY, &sXS74, &seY3V)
+var mprk4 = l(&skbof, &stwHh, &soxZx)
+var mTXwN = l(&su87L, &sZNLm)
+var mLiei = l(&s9ysD, &sHQad)
+var m10jJ = l(&sXhgv, &sQ6zL, &sWllt, &se5Ec, &sfBKx)
+var mnKFz = l(&svOZQ, &sY1nT, &szLHw, &s4bVp, &sJCWS)
+var mOEsB = l(&sLakz, &sU0GD)
+var m6zFf = l(&sMiO4, &sylCC)
+var meXLI = l(&sfRt4, &sxuwt)
+var mP7Hb = l(&spR5S, &sk1jk)
+var mCIUq = l(&sJehw, &sFBbV)
+var mEmZM = l(&ssFsG, &s4vOz)
+var mZziO = l(&shiIH, &s377P)
+var mpw7A = l(&sbDoj, &scwwH)
+var mOTDe = l(&sdrMz, &sbja8)
+var m4g7v = l(&swbb0, &s5Az9)
+var mNJWp = l(&sVxHo, &smDgC)
+var mjTyH = l(&sdR3Q, &sHxKW)
+var m20Lf = l(&saC0a, &sbo8f, &sxZJq, &s3uof)
+var mXW1H = l(&szKxR, &slPu6, &s59k1)
+var mNFZA = l(&sqJc5, &sQR77, &ss5FC, &sSRLY)
+var mEEYZ = l(&s4Juh, &sDeMA)
+var mMQw0 = l(&snvT6, &sRDsM, &sxyt8, &selll)
+var mRgpg = l(&sDPbk, &sU4v7)
+var mEF9F = l(&sQgrS, &sjGdB, &szwxK, &scquQ)
+var mk4Z5 = l(&sUsLc, &srKWi)
+var mDLuQ = l(&sSieh, &sscHX, &sX2yW, &sTcBa)
+var mlEyc = l(&senB8, &stYNp)
+var m1j2Q = l(&sMejE, &sTA8e, &sUpgX)
+var m0vvw = l(&sBxxX, &sDykS)
+var mwlha = l(&sz53R, &sEBKc, &s3jGg, &shRYU)
+var mFMDf = l(&sO0pu, &spF4w)
+var mtCim = l(&s9tDY, &sRpeu, &shCaJ)
+var mZ2f1 = l(&sn88j, &s8P60)
+var m9Lrm = l(&sioOZ, &sFXEt, &sbUfN, &smIS9)
+var m7SrA = l(&sH0Vl, &sa75r)
+var ma7ZO = l(&sERMK)
+var mAfQQ = l(&s26Ia, &shhqW, &svtuC, &sCMo8)
+var m0Nyr = l(&swrxb, &sEIqa)
+var mpdA9 = l(&saYpO, &s8g0F, &s998m, &sSBSM)
+var mT1CR = l(&s7qQE, &s7UsT)
+var mAPGm = l(&sjlkN, &s0deE, &sK0y8, &ss1tQ)
+var mvz68 = l(&sZuDY, &sCOz3)
+var mVMxS = l(&smDiU, &sW1Wu, &s6Ovj, &sUGWz, &skftF)
+var m64lv = l(&sNTha, &stnBC)
+var msvDh = l(&se9U0, &soRVo, &sdIKh, &siQdT)
+var mFLN2 = l(&sIGs2, &sHLn0)
+var mOxRm = l(&se9gt, &sv8qD, &sv6d7, &s11BF)
+var mgKsp = l(&s4Gek, &sPkir)
+var mzqar = l(&sLtgE, &sPDH6, &sCIyp, &sElYI)
+var m8UYl = l(&s5y9k, &smQD1)
+var moRtT = l(&sP4xW, &sa7Yp)
+var mEWer = l(&scia5, &s5KiO)
+var mV7Nn = l(&sxgr9, &s99E4, &sHboE)
+var mXNxL = l(&sAtFN)
+var mhTxW = l(&sDOAh, &sgT4H, &sfPPX)
+var mafXZ = l(&sXaSM, &sp5cC)
+var m9eDx = l(&sPrmg, &sabLq)
+var mIwQx = l(&sIQrn)
+var m71ob = l(&soGWU, &sKyfU, &sjQTw, &s3b55)
+var mWAcY = l(&sv8mg, &stC79, &sRWKY)
+var m7L70 = l(&sOnNW, &sMcWy)
+var mEsDy = l(&s7WJN)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m0fqF = l(&suCcz, &szm4p, &sowUz, &sPOso)
+var mNQjl = l(&stMwm)
+var mRexn = l(&sR65q, &sHsZp, &suXI9, &spVfH)
+var mK8Vt = l(&sc7uS)
+var mN1ob = l(&sEfcV, &sLZC0, &sOLUM)
+var mPyj1 = l(&sSOW9)
+var mgL08 = lh(&hgL08, &sudrI, &scWA8, &sQM1O, &sezTn, &sDKne, &swuh3, &sOKWJ, &sOj8P, &sQTrw, &sOZFo)
+var mUK9o = l(&sePiY)
+var mnjqM = l(&sbFc7, &sPRU9)
+var mvcDw = l(&sQAcN)
+var mpxbT = l(&siGSh, &sIMdW, &sdC3F, &syTkY, &sqCHI, &slSmw)
+var mvzxT = l(&s1IXI)
+var mQ5rP = l(&sRF8Y, &sXU62, &sXEuM, &sa5YR, &ssWar, &s7jb6)
+var mrykJ = l(&sR70P)
+var mEhwq = l(&slE95, &ssY2y, &sXoVo, &skiK2)
+var metmk = l(&sSigi)
+var mLswM = l(&sCqNC, &sWnNk, &sEVFu)
+var mFS2j = l(&sVklA)
+var mEyeT = l(&s9iaU, &sCCl3, &spE9k, &s8ckY)
+var mYE2i = l(&shMAJ)
+var m8DAj = l(&sPrBl, &sX60m, &sg2mm, &sgx8o, &sfwYL)
+var mWLsQ = l(&sqkDI)
+var mXv0P = l(&sNukk, &s356N, &sh6dX, &s2zy4, &s0E6m)
+var m1x6j = l(&srWOl)
+
+var hPsd3 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 5, 8, 0, 0, 0, 2, 10, 6, 1, 0, 0, 0, 3, 0, 0, 11, 0, 0, 0, 0, 0,
+	4, 0, 0, 9, 0, 0, 0, 7,
+}}
+var hrduS = smithy.MemberHash{Seed: 86, Slots: []uint16{
+	10, 0, 0, 12, 9, 0, 0, 0, 0, 0, 0, 0, 0, 4, 2, 0, 0, 13, 0, 1, 3, 0, 0, 16,
+	0, 11, 8, 5, 6, 7, 15, 14,
+}}
+var hEO0q = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 15, 0, 0, 0, 14, 7, 0, 0, 0, 17, 12, 0, 6, 0, 0, 0, 0, 10, 0, 13, 0, 0,
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 11, 4, 0, 5, 0, 1, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 16, 0, 0, 0,
+}}
+var h7eyS = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	4, 2, 0, 0, 0, 6, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0, 9, 0, 0, 7, 8, 0, 1, 14,
+	13, 0, 12, 0, 10, 0, 11, 0,
+}}
+var hinzC = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 12, 1, 0, 0, 0, 0, 0, 6, 7, 0, 0, 0, 13, 0, 14, 0, 0, 0, 0, 5,
+	0, 0, 0, 11, 0, 0, 0, 15, 0, 4, 0, 18, 0, 0, 0, 17, 2, 0, 3, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 8, 0, 16, 0, 0,
+}}
+var h22Po = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 9, 0, 0, 5, 0, 0, 2, 0, 10, 0, 0, 1, 13, 0, 8, 0, 0, 0, 0, 0, 12, 7, 4,
+	0, 0, 0, 0, 3, 0, 11, 6,
+}}
+var haAuI = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 1, 0, 0, 13, 0, 0, 9, 0, 0, 0, 4, 0, 11, 0, 5, 0, 2, 14, 10, 6, 8, 0, 0,
+	0, 0, 3, 0, 0, 7, 12, 0,
+}}
+var heTwY = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	0, 2, 6, 0, 9, 0, 0, 11, 13, 12, 0, 10, 1, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 7,
+	0, 5, 0, 0, 3, 0, 0, 4,
+}}
+var hlE3e = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 13, 0, 0, 0, 0, 0, 7, 0, 0, 2, 0, 9, 6, 11, 8, 0, 0, 0, 5, 0, 0, 1, 4,
+	0, 12, 0, 0, 3, 10, 0, 14,
+}}
+var hwDOL = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 1, 0, 0, 7, 8, 10, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 5, 0, 0, 0, 0, 0, 3,
+	9, 0, 6, 0, 0, 4, 0, 0,
+}}
+var hG5OW = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	3, 9, 0, 10, 0, 0, 0, 0, 0, 1, 0, 0, 11, 0, 15, 0, 12, 5, 14, 0, 0, 0, 0, 16,
+	13, 0, 8, 4, 6, 2, 7, 0,
+}}
+var hTzPt = smithy.MemberHash{Seed: 66, Slots: []uint16{
+	0, 0, 0, 11, 9, 15, 1, 16, 6, 0, 0, 0, 0, 0, 0, 4, 0, 12, 13, 3, 0, 8, 2, 0,
+	5, 0, 7, 0, 14, 10, 0, 0,
+}}
+var hMUbN = smithy.MemberHash{Seed: 109, Slots: []uint16{
+	0, 0, 0, 0, 0, 4, 9, 0, 10, 0, 0, 11, 7, 3, 8, 0, 2, 0, 0, 1, 0, 0, 12, 13,
+	15, 0, 0, 6, 14, 5, 0, 16,
+}}
+var hOxU5 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 8, 6, 0, 0, 0, 0, 7, 11, 0, 5, 0, 0, 0, 0, 0, 3, 0, 0, 12, 0,
+	9, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 17, 0, 14, 0, 0, 0, 0, 13, 1, 18, 15, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 2, 0, 0, 16, 0,
+}}
+var h9ilQ = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	20, 13, 6, 15, 0, 0, 0, 0, 0, 1, 0, 0, 17, 0, 0, 0, 0, 8, 22, 2, 0, 0, 19, 0,
+	14, 0, 0, 0, 0, 5, 0, 0, 10, 0, 0, 18, 7, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 9, 0, 11, 4, 0, 0, 0, 0, 0, 0, 21, 0, 12, 3,
+}}
+var h6orc = smithy.MemberHash{Seed: 103, Slots: []uint16{
+	0, 0, 8, 7, 0, 15, 3, 0, 0, 0, 16, 5, 1, 0, 4, 0, 0, 0, 12, 0, 11, 13, 0, 14,
+	0, 0, 2, 0, 9, 0, 6, 10,
+}}
+var hC3V7 = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	13, 10, 0, 7, 14, 11, 4, 2, 6, 12, 8, 0, 9, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 5, 0, 0, 0, 0,
+}}
+var h6tdY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 1, 0, 0, 3, 0, 0, 10, 0, 9, 0, 11, 0, 0, 0, 17, 13, 2, 0, 0, 0, 14, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 5, 6, 0, 8, 0, 0, 0, 0, 0, 7, 15, 16, 0, 4,
+}}
+var hcOMY = smithy.MemberHash{Seed: 177, Slots: []uint16{
+	0, 0, 16, 12, 0, 8, 11, 0, 0, 0, 0, 0, 6, 2, 0, 10, 15, 3, 0, 0, 0, 0, 0, 9,
+	0, 13, 4, 14, 1, 0, 7, 5,
+}}
+var h5KiU = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 18, 0, 0, 0, 0, 0, 16, 12, 10, 11, 9, 0, 15, 0, 0, 0, 6, 0, 0, 0, 14,
+	0, 17, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+	0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 13, 4, 0, 0, 0, 0,
+}}
+var hdOwT = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 5, 10, 0, 0, 0, 0, 0, 0, 0, 7, 8,
+	6, 0, 0, 0, 2, 9, 4, 0,
+}}
+var hYq5k = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	2, 0, 0, 15, 9, 0, 0, 5, 14, 6, 10, 0, 4, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0,
+	1, 0, 13, 11, 0, 12, 8, 3,
+}}
+var hXc3R = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 7, 5, 0, 0, 0, 0, 0, 0, 15,
+	0, 10, 0, 0, 0, 0, 13, 0, 12, 16, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 8, 0, 0, 0, 0, 0, 18, 17, 0, 2, 4, 11, 1, 14, 0,
+}}
+var ha3JT = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 3, 0, 0, 4, 0, 0, 9, 0, 7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 11, 8, 0, 10, 0,
+	6, 0, 0, 5, 0, 0, 0, 1,
+}}
+var hm5pm = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 5, 0, 8, 0, 3, 7, 0, 0, 2, 0, 0, 10, 0, 9, 0, 0, 11, 0, 6,
+	0, 4, 0, 0, 1, 0, 0, 12,
+}}
+var hvQJ5 = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 0, 0, 5, 0, 10, 3, 13, 8, 4, 7, 0, 6, 0, 0, 0, 12, 0, 0, 0, 0, 9, 0,
+	0, 0, 1, 2, 0, 0, 0, 11,
+}}
+var hh2JN = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	0, 9, 11, 0, 0, 8, 0, 0, 0, 1, 0, 0, 5, 0, 0, 12, 0, 0, 7, 0, 0, 4, 13, 3,
+	10, 0, 0, 0, 2, 6, 0, 0,
+}}
+var hiahr = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 11, 5, 1, 0, 10, 0, 0, 0, 4, 8, 0, 0, 0, 0, 0, 6, 0, 3, 0, 0, 0,
+	0, 0, 0, 2, 0, 9, 0, 7,
+}}
+var hHK5W = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 4, 5, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 7, 0, 0,
+	0, 10, 0, 2, 0, 9, 11, 0,
+}}
+var h2x7G = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 6, 7, 5, 0, 3, 0, 0, 0, 0, 2, 10, 0, 0, 0, 9, 1, 8, 0, 0,
+	0, 0, 0, 4, 0, 0, 11, 0,
+}}
+var hHElw = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 7, 5, 0, 6, 0, 0, 0, 0, 0, 0, 1, 4,
+	0, 0, 0, 0, 3, 8, 0, 10,
+}}
+var hFsTX = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	12, 4, 0, 9, 8, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 0, 11, 0,
+	3, 0, 0, 1, 0, 0, 0, 6,
+}}
+var hNszV = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 17, 0, 13, 0, 15, 11, 0, 0, 0, 0, 6, 0, 0, 0, 0, 16, 0, 0,
+	0, 3, 14, 12, 0, 0, 0, 0, 5, 0, 8, 0, 0, 0, 7, 0, 0, 9, 2, 10, 0, 0, 0, 0,
+	0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+}}
+var hfmSJ = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 10, 0, 0, 0, 3, 0, 0, 0, 9, 0, 0, 0, 0, 5, 0, 0, 4, 0, 6, 0, 0, 1,
+	2, 0, 7, 11, 8, 0, 0, 0,
+}}
+var hJtfN = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 7, 0, 1, 0, 6, 8, 0, 0, 9, 0, 0, 0, 0, 3, 0, 0, 12, 0, 4, 10, 13, 2,
+	0, 0, 5, 0, 0, 0, 11, 0,
+}}
+var hcABg = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	8, 12, 11, 0, 2, 1, 0, 9, 0, 0, 0, 6, 0, 13, 4, 0, 0, 5, 0, 0, 0, 0, 0, 14,
+	0, 0, 0, 3, 10, 7, 0, 0,
+}}
+var hTXRO = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 10, 2, 4, 0, 0, 7, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+	0, 0, 9, 0, 0, 0, 0, 8,
+}}
+var hgL08 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	9, 0, 0, 0, 3, 0, 0, 4, 0, 0, 0, 0, 5, 2, 0, 0, 0, 8, 10, 0, 0, 0, 6, 0,
+	0, 0, 0, 0, 7, 0, 0, 1,
+}}
+
+var s1SOW = s(&i1SOW, nil, nil, kO, &e1SOW)
+var sYv9A = s(&iYv9A, nil, nil, kO, &eYv9A)
+var syh96 = s(&iyh96, nil, nil, kO, &eyh96)
+var sU6lp = s(&iU6lp, nil, nil, kO, &eU6lp)
+var sU1Dc = s(&iU1Dc, nil, nil, kO, &eU1Dc)
+var ssAaD = s(&isAaD, nil, nil, kO, &esAaD)
+var sIbbG = s(&iIbbG, nil, nil, kO, &eIbbG)
+var sXEct = s(&iXEct, nil, nil, kO, &eXEct)
+var st0A7 = s(&it0A7, nil, nil, kO, &et0A7)
+var sN3Jn = s(&iN3Jn, nil, nil, kO, &eN3Jn)
+var sMHFx = s(&iMHFx, nil, nil, kO, &eMHFx)
+var sWr9N = s(&iWr9N, nil, nil, kO, &eWr9N)
+var s3gzE = s(&i3gzE, nil, nil, kO, &e3gzE)
+var skRrw = s(&ikRrw, nil, nil, kO, &ekRrw)
+var sJjzZ = s(&iJjzZ, nil, nil, kO, &eJjzZ)
+var sVYge = s(&iVYge, nil, nil, kO, &eVYge)
+var s2v0X = s(&i2v0X, nil, nil, kO, &e2v0X)
+var skOZ5 = s(&ikOZ5, nil, nil, kO, &ekOZ5)
+var saK1f = s(&iaK1f, nil, nil, kO, &eaK1f)
+var sMHKk = s(&iMHKk, nil, nil, kO, &eMHKk)
+var sHH2Q = s(&iHH2Q, nil, nil, kO, &eHH2Q)
+var sWiil = s(&iWiil, nil, nil, kO, &eWiil)
+var s3Zh4 = s(&i3Zh4, nil, nil, kO, &e3Zh4)
+var s8J85 = s(&i8J85, nil, nil, kO, &e8J85)
+var sKH5g = s(&iKH5g, nil, nil, kO, &eKH5g)
+var sipkt = s(&iipkt, nil, nil, kO, &eipkt)
+var sC0ai = s(&iC0ai, nil, nil, kO, &eC0ai)
+var s8VSY = s(&i8VSY, nil, nil, kO, &e8VSY)
+var sG7B0 = s(&iG7B0, nil, nil, kO, &eG7B0)
+var sl3qd = s(&il3qd, nil, nil, kO, &el3qd)
+var sbQjG = s(&ibQjG, nil, nil, kO, &ebQjG)
+var swk3N = s(&iwk3N, nil, nil, kO, &ewk3N)
+var siHJd = s(&iiHJd, nil, nil, kO, &eiHJd)
+var swSxn = s(&iwSxn, nil, nil, kO, &ewSxn)
+var s8H9I = s(&i8H9I, nil, nil, kO, &e8H9I)
+var sG4lP = s(&iG4lP, nil, nil, kO, &eG4lP)
+var sMdaG = s(&iMdaG, nil, nil, kO, &eMdaG)
+var s7dk0 = s(&i7dk0, nil, nil, kO, &e7dk0)
+var sBOO7 = s(&iBOO7, nil, nil, kO, &eBOO7)
+var saTgj = s(&iaTgj, nil, nil, kO, &eaTgj)
+var sEYJg = s(&iEYJg, nil, nil, kO, &eEYJg)
+var s9A2P = s(&i9A2P, nil, nil, kO, &e9A2P)
+var sQT5X = s(&iQT5X, nil, nil, kO, &eQT5X)
+var sEsAc = s(&iEsAc, nil, nil, kO, &eEsAc)
+var sEsFM = s(&iEsFM, nil, nil, kO, &eEsFM)
+var sxeUO = s(&ixeUO, nil, nil, kO, &exeUO)
+var slPeP = s(&ilPeP, nil, nil, kO, &elPeP)
+var sBRK7 = s(&iBRK7, nil, nil, kO, &eBRK7)
+var sj2IN = s(&ij2IN, nil, nil, kO, &ej2IN)
+var s8oL1 = s(&i8oL1, nil, nil, kO, &e8oL1)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sPyPm = s(&iPyPm, nil, nil, kO, &ePyPm)
+var sHeLV = s(&iHeLV, nil, nil, kO, &eHeLV)
+var s7I9R = s(&i7I9R, nil, nil, kO, &e7I9R)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var szMU6 = s(&izMU6, nil, nil, kO, &ezMU6)
+var s5GVF = s(&i5GVF, nil, nil, kO, &e5GVF)
+var sIYgx = s(&iIYgx, nil, nil, kO, &eIYgx)
+var scIWR = s(&icIWR, nil, nil, kO, &ecIWR)
+var stzzI = s(&itzzI, nil, nil, kO, &etzzI)
+var sIOol = s(&iIOol, nil, nil, kO, &eIOol)
+var sMEwK = s(&iMEwK, nil, nil, kO, &eMEwK)
+var sgcm3 = s(&igcm3, nil, nil, kO, &egcm3)
+var sx3Gh = s(&ix3Gh, nil, nil, kO, &ex3Gh)
+var sGy3S = s(&iGy3S, nil, nil, kO, &eGy3S)
+var sBeRl = s(&iBeRl, nil, nil, kO, &eBeRl)
+var s90JX = s(&i90JX, nil, nil, kO, &e90JX)
+var s3Tjp = s(&i3Tjp, nil, nil, kV, &e3Tjp)
+var sLbiG = s(&iLbiG, &mLbiG, &t1, kT, &eLbiG)
+var sqSUe = f("ErrorCode", &iw8IN, nil, nil, ks, &eqSUe)
+var szDOR = f("Message", &iuPT3, nil, nil, ks, &ezDOR)
+var sIyn2 = s(&iIyn2, nil, nil, ks, &eIyn2)
+var sWCGt = s(&iWCGt, &mWCGt, nil, kT, &eWCGt)
+var s102O = f("DomainName", &iTMFi, nil, nil, ks, &e102O)
+var sgff8 = f("ActiveDirectoryId", &iPvzt, nil, nil, ks, &egff8)
+var slvaX = f("ResourceARN", &iOvvl, nil, nil, ks, &elvaX)
+var sg5Kj = s(&ig5Kj, &mg5Kj, &t2, kT, &eg5Kj)
+var sXLNY = f("ActiveDirectoryId", &iPvzt, nil, nil, ks, &eXLNY)
+var sHRAu = f("Type", &ieIif, &meIif, nil, ke, &eHRAu)
+var ssNc8 = f("Message", &iuPT3, nil, nil, ks, &esNc8)
+var seIif = s(&ieIif, &meIif, nil, ke, &eeIif)
+var sfZb0 = f("DOMAIN_NOT_FOUND", &pUnit, nil, nil, kT, &efZb0)
+var sBQms = f("INCOMPATIBLE_DOMAIN_MODE", &pUnit, nil, nil, kT, &eBQms)
+var soHrg = f("WRONG_VPC", &pUnit, nil, nil, kT, &eoHrg)
+var s4ylp = f("INVALID_NETWORK_TYPE", &pUnit, nil, nil, kT, &e4ylp)
+var skXTb = f("INVALID_DOMAIN_STAGE", &pUnit, nil, nil, kT, &ekXTb)
+var sTMFi = s(&iTMFi, nil, nil, ks, &eTMFi)
+var sPsd3 = s(&iPsd3, &mPsd3, nil, kT, &ePsd3)
+var sTwX5 = f("AdministrativeActionType", &irduS, &mrduS, nil, ke, &eTwX5)
+var sCWjk = f("ProgressPercent", &iBxXU, nil, nil, ki, &eCWjk)
+var sNNip = f("RequestTime", &i9Hmr, nil, nil, kt, &eNNip)
+var sErqW = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eErqW)
+var sKdz6 = f("TargetFileSystemValues", &i9ilQ, &m9ilQ, nil, kT, &eKdz6)
+var szP1L = f("FailureDetails", &iXOjm, &mXOjm, nil, kT, &ezP1L)
+var sTv5p = f("TargetVolumeValues", &iFsTX, &mFsTX, nil, kT, &eTv5p)
+var s0UIC = f("TargetSnapshotValues", &ia3JT, &ma3JT, nil, kT, &e0UIC)
+var sBKWs = f("TotalTransferBytes", &ivtFa, nil, nil, kl, &eBKWs)
+var s6hUT = f("RemainingTransferBytes", &iU4K2, nil, nil, kl, &e6hUT)
+var sbp5k = f("Message", &iuPT3, nil, nil, ks, &ebp5k)
+var sXOjm = s(&iXOjm, &mXOjm, nil, kT, &eXOjm)
+var sR6M9 = f("Message", &iuPT3, nil, nil, ks, &eR6M9)
+var stfAf = s(&itfAf, &mtfAf, nil, kL, &etfAf)
+var s5xq8 = f("member", &iPsd3, nil, nil, kT, &e5xq8)
+var srduS = s(&irduS, &mrduS, nil, ke, &erduS)
+var sR0vw = f("FILE_SYSTEM_UPDATE", &pUnit, nil, nil, kT, &eR0vw)
+var sUOfA = f("STORAGE_OPTIMIZATION", &pUnit, nil, nil, kT, &eUOfA)
+var saZMo = f("FILE_SYSTEM_ALIAS_ASSOCIATION", &pUnit, nil, nil, kT, &eaZMo)
+var sVd4T = f("FILE_SYSTEM_ALIAS_DISASSOCIATION", &pUnit, nil, nil, kT, &eVd4T)
+var s5Oqv = f("VOLUME_UPDATE", &pUnit, nil, nil, kT, &e5Oqv)
+var soCUV = f("SNAPSHOT_UPDATE", &pUnit, nil, nil, kT, &eoCUV)
+var squXJ = f("RELEASE_NFS_V3_LOCKS", &pUnit, nil, nil, kT, &equXJ)
+var sIVAR = f("VOLUME_RESTORE", &pUnit, nil, nil, kT, &eIVAR)
+var sjelj = f("THROUGHPUT_OPTIMIZATION", &pUnit, nil, nil, kT, &ejelj)
+var szh1Y = f("IOPS_OPTIMIZATION", &pUnit, nil, nil, kT, &ezh1Y)
+var swkQo = f("STORAGE_TYPE_OPTIMIZATION", &pUnit, nil, nil, kT, &ewkQo)
+var s8BRq = f("MISCONFIGURED_STATE_RECOVERY", &pUnit, nil, nil, kT, &e8BRq)
+var sKYML = f("VOLUME_UPDATE_WITH_SNAPSHOT", &pUnit, nil, nil, kT, &eKYML)
+var sPUEX = f("VOLUME_INITIALIZE_WITH_SNAPSHOT", &pUnit, nil, nil, kT, &ePUEX)
+var sS5ZE = f("DOWNLOAD_DATA_FROM_BACKUP", &pUnit, nil, nil, kT, &eS5ZE)
+var sJ5pV = f("VOLUME_CLONE_SPLIT", &pUnit, nil, nil, kT, &eJ5pV)
+var sTYGh = s(&iTYGh, nil, &t3, ks, &eTYGh)
+var s72v2 = s(&i72v2, nil, nil, ks, &e72v2)
+var slOax = s(&ilOax, &mlOax, nil, kT, &elOax)
+var sD142 = f("Aggregates", &iHrit, &mHrit, nil, kL, &eD142)
+var s8dpI = f("TotalConstituents", &iWl2g, nil, nil, ki, &e8dpI)
+var sbdf4 = s(&ibdf4, nil, nil, ki, &ebdf4)
+var sHrit = s(&iHrit, &mHrit, nil, kL, &eHrit)
+var slaOm = f("member", &i72v2, nil, nil, ks, &elaOm)
+var sItWa = s(&iItWa, &mItWa, nil, kT, &eItWa)
+var sCWFE = f("Name", &iM8CC, nil, nil, ks, &eCWFE)
+var sEEbA = f("Lifecycle", &iv7tv, &mv7tv, nil, ke, &eEEbA)
+var sk2R3 = s(&ik2R3, &mk2R3, nil, kL, &ek2R3)
+var s9OXP = f("member", &iItWa, &mItWa, nil, kT, &e9OXP)
+var sv7tv = s(&iv7tv, &mv7tv, nil, ke, &ev7tv)
+var sFiUk = f("AVAILABLE", &pUnit, nil, nil, kT, &eFiUk)
+var samoj = f("CREATING", &pUnit, nil, nil, kT, &eamoj)
+var strCE = f("DELETING", &pUnit, nil, nil, kT, &etrCE)
+var sHvJY = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eHvJY)
+var s81Lh = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e81Lh)
+var s5zb7 = s(&i5zb7, &m5zb7, nil, kL, &e5zb7)
+var s4I7r = f("member", &iA2RR, nil, nil, ks, &e4I7r)
+var spLZR = s(&ipLZR, &mpLZR, nil, ke, &epLZR)
+var sA9A0 = f("ALL", &pUnit, nil, nil, kT, &eA9A0)
+var sGhzt = f("NONE", &pUnit, nil, nil, kT, &eGhzt)
+var soAvN = f("SPECIFIED", &pUnit, nil, nil, kT, &eoAvN)
+var sM8CC = s(&iM8CC, nil, nil, ks, &eM8CC)
+var srLWj = s(&irLWj, &mrLWj, nil, kL, &erLWj)
+var sk8dt = f("member", &iM8CC, nil, nil, ks, &ek8dt)
+var sehTG = s(&iehTG, nil, nil, ks, &eehTG)
+var sq30Q = s(&iq30Q, &mq30Q, nil, kT, &eq30Q)
+var szqcZ = f("Type", &impGU, &mmpGU, nil, ke, &ezqcZ)
+var slPve = f("Value", &ify3Q, nil, nil, ki, &elPve)
+var smpGU = s(&impGU, &mmpGU, nil, ke, &empGU)
+var skFDP = f("MINUTES", &pUnit, nil, nil, kT, &ekFDP)
+var sxnrh = f("HOURS", &pUnit, nil, nil, kT, &exnrh)
+var sRhOD = f("DAYS", &pUnit, nil, nil, kT, &eRhOD)
+var syQ8X = f("MONTHS", &pUnit, nil, nil, kT, &eyQ8X)
+var soA7t = f("YEARS", &pUnit, nil, nil, kT, &eoA7t)
+var sxxqC = f("NONE", &pUnit, nil, nil, kT, &exxqC)
+var sfy3Q = s(&ify3Q, nil, nil, ki, &efy3Q)
+var sDIoJ = s(&iDIoJ, &mDIoJ, nil, kT, &eDIoJ)
+var svZPj = f("Events", &iSzWL, &mSzWL, nil, kL, &evZPj)
+var sYGYL = s(&iYGYL, &mYGYL, nil, kT, &eYGYL)
+var sMCjT = f("Events", &iSzWL, &mSzWL, nil, kL, &eMCjT)
+var scr7J = s(&icr7J, &mcr7J, nil, ke, &ecr7J)
+var skWtc = f("NONE", &pUnit, nil, nil, kT, &ekWtc)
+var sp9Gr = f("NEW", &pUnit, nil, nil, kT, &ep9Gr)
+var sd4YY = f("NEW_CHANGED", &pUnit, nil, nil, kT, &ed4YY)
+var sj9F6 = f("NEW_CHANGED_DELETED", &pUnit, nil, nil, kT, &ej9F6)
+var s1AMJ = s(&i1AMJ, nil, nil, ki, &e1AMJ)
+var sGvNC = s(&iGvNC, nil, nil, ks, &eGvNC)
+var sEO0q = s(&iEO0q, &mEO0q, nil, kT, &eEO0q)
+var suFDO = f("BackupId", &ivY7e, nil, nil, ks, &euFDO)
+var suj09 = f("Lifecycle", &iWOgd, &mWOgd, nil, ke, &euj09)
+var sHQiF = f("FailureDetails", &iMYBq, &mMYBq, nil, kT, &eHQiF)
+var s8rl4 = f("Type", &iUocC, &mUocC, nil, ke, &e8rl4)
+var sN3ej = f("ProgressPercent", &iBxXU, nil, nil, ki, &eN3ej)
+var saOdg = f("CreationTime", &ikn8Z, nil, nil, kt, &eaOdg)
+var sjlnd = f("KmsKeyId", &iKbe2, nil, nil, ks, &ejlnd)
+var sGlfG = f("ResourceARN", &iOvvl, nil, nil, ks, &eGlfG)
+var sfoTj = f("Tags", &ioKcR, &moKcR, nil, kL, &efoTj)
+var sYYuK = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &eYYuK)
+var s3U1A = f("DirectoryInformation", &iWCGt, &mWCGt, nil, kT, &e3U1A)
+var sJajD = f("OwnerId", &iGvNC, nil, nil, ks, &eJajD)
+var sybQC = f("SourceBackupId", &ivY7e, nil, nil, ks, &eybQC)
+var smeu7 = f("SourceBackupRegion", &isvEb, nil, nil, ks, &emeu7)
+var s9ZyQ = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &e9ZyQ)
+var sOr8J = f("Volume", &iFsTX, &mFsTX, nil, kT, &eOr8J)
+var sQKgn = f("SizeInBytes", &iYOGz, nil, nil, kl, &eQKgn)
+var sJYhr = s(&iJYhr, &mJYhr, &t2, kT, &eJYhr)
+var sM3FA = f("Message", &iuPT3, nil, nil, ks, &eM3FA)
+var sOuL5 = f("BackupId", &ivY7e, nil, nil, ks, &eOuL5)
+var sMYBq = s(&iMYBq, &mMYBq, nil, kT, &eMYBq)
+var syLfR = f("Message", &iuPT3, nil, nil, ks, &eyLfR)
+var svY7e = s(&ivY7e, nil, nil, ks, &evY7e)
+var szbsD = s(&izbsD, &mzbsD, nil, kL, &ezbsD)
+var sgVFV = f("member", &ivY7e, nil, nil, ks, &egVFV)
+var sqQT9 = s(&iqQT9, &mqQT9, &t2, kT, &eqQT9)
+var sBLQv = f("Message", &iuPT3, nil, nil, ks, &eBLQv)
+var sWOgd = s(&iWOgd, &mWOgd, nil, ke, &eWOgd)
+var sA22q = f("AVAILABLE", &pUnit, nil, nil, kT, &eA22q)
+var sak04 = f("CREATING", &pUnit, nil, nil, kT, &eak04)
+var sb1mm = f("TRANSFERRING", &pUnit, nil, nil, kT, &eb1mm)
+var sXzRs = f("DELETED", &pUnit, nil, nil, kT, &eXzRs)
+var sn13c = f("FAILED", &pUnit, nil, nil, kT, &en13c)
+var s9Y7r = f("PENDING", &pUnit, nil, nil, kT, &e9Y7r)
+var sKCiQ = f("COPYING", &pUnit, nil, nil, kT, &eKCiQ)
+var sOW1U = s(&iOW1U, &mOW1U, &t2, kT, &eOW1U)
+var sr9tf = f("Message", &iuPT3, nil, nil, ks, &er9tf)
+var sgWng = s(&igWng, &mgWng, &t2, kT, &egWng)
+var s1KI0 = f("Message", &iuPT3, nil, nil, ks, &e1KI0)
+var s2sKA = f("FileSystemId", &iujoM, nil, nil, ks, &e2sKA)
+var sPyyt = s(&iPyyt, &mPyyt, nil, kL, &ePyyt)
+var sv6UN = f("member", &iEO0q, &mEO0q, nil, kT, &ev6UN)
+var sUocC = s(&iUocC, &mUocC, nil, ke, &eUocC)
+var sylbE = f("AUTOMATIC", &pUnit, nil, nil, kT, &eylbE)
+var sVelY = f("USER_INITIATED", &pUnit, nil, nil, kT, &eVelY)
+var sywTY = f("AWS_BACKUP", &pUnit, nil, nil, kT, &eywTY)
+var sHdXL = s(&iHdXL, &mHdXL, &t2, kT, &eHdXL)
+var shzwZ = f("Message", &iuPT3, nil, nil, ks, &ehzwZ)
+var sk9IV = s(&ik9IV, nil, nil, kz, &ek9IV)
+var s84PK = s(&i84PK, nil, nil, kl, &e84PK)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var saZM6 = s(&iaZM6, &maZM6, nil, kT, &eaZM6)
+var s1J0G = f("ParentVolumeId", &iGHAY, nil, nil, ks, &e1J0G)
+var sUjXW = f("SnapshotId", &iTo43, nil, nil, ks, &eUjXW)
+var sPgzU = s(&iPgzU, &mPgzU, nil, ke, &ePgzU)
+var silvg = f("START", &pUnit, nil, nil, kT, &eilvg)
+var s7eyS = s(&i7eyS, &m7eyS, nil, kT, &e7eyS)
+var s0LyQ = f("ResourceARN", &iOvvl, nil, nil, ks, &e0LyQ)
+var sEvMb = f("ClusterPeerId", &i1vX2, nil, nil, ks, &eEvMb)
+var suJ8H = f("FileSystemId", &iujoM, nil, nil, ks, &euJ8H)
+var sO5X4 = f("Lifecycle", &i2F8C, &m2F8C, nil, ke, &eO5X4)
+var sAcTy = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &eAcTy)
+var sGPO6 = f("Tags", &ioKcR, &moKcR, nil, kL, &eGPO6)
+var sDXBG = f("PeerAddresses", &iYbpY, &mYbpY, nil, kL, &eDXBG)
+var s7UYI = f("PeerClusterName", &iwfMW, nil, nil, ks, &e7UYI)
+var slnPF = f("PassphraseSecretArn", &iXucM, nil, nil, ks, &elnPF)
+var sICdg = f("AllowedSvmMode", &ipLZR, &mpLZR, nil, ke, &eICdg)
+var sCrBt = f("AllowedSvmIds", &i5zb7, &m5zb7, nil, kL, &eCrBt)
+var sPGJn = f("Status", &iIii7, nil, nil, ks, &ePGJn)
+var sMw4J = f("UUID", &iInXU, nil, nil, ks, &eMw4J)
+var sImyp = f("AuthenticationStatus", &iUDRA, &mUDRA, nil, kT, &eImyp)
+var sTf2h = s(&iTf2h, nil, nil, ks, &eTf2h)
+var s4L8w = s(&i4L8w, nil, nil, ks, &e4L8w)
+var sUDRA = s(&iUDRA, &mUDRA, nil, kT, &eUDRA)
+var sZfKJ = f("State", &i4L8w, nil, nil, ks, &eZfKJ)
+var sW4gJ = f("InUse", &iTf2h, nil, nil, ks, &eW4gJ)
+var s1zFT = s(&i1zFT, &m1zFT, nil, kT, &e1zFT)
+var sSVXX = f("Name", &iouCF, &mouCF, nil, ke, &eSVXX)
+var sdHeq = f("Values", &iog9x, &mog9x, nil, kL, &edHeq)
+var souCF = s(&iouCF, &mouCF, nil, ke, &eouCF)
+var sTs40 = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &eTs40)
+var sGNhC = s(&iGNhC, &mGNhC, nil, kL, &eGNhC)
+var sfkaA = f("member", &i1zFT, &m1zFT, nil, kT, &efkaA)
+var sIuun = s(&iIuun, nil, nil, ks, &eIuun)
+var sog9x = s(&iog9x, &mog9x, nil, kL, &eog9x)
+var sNAr8 = f("member", &iIuun, nil, nil, ks, &eNAr8)
+var s1vX2 = s(&i1vX2, nil, nil, ks, &e1vX2)
+var ssfBn = s(&isfBn, &msfBn, nil, kL, &esfBn)
+var sG9bd = f("member", &i1vX2, nil, nil, ks, &eG9bd)
+var s2F8C = s(&i2F8C, &m2F8C, nil, ke, &e2F8C)
+var sItK9 = f("CREATING", &pUnit, nil, nil, kT, &eItK9)
+var scqlk = f("CREATED", &pUnit, nil, nil, kT, &ecqlk)
+var scpuM = f("DELETING", &pUnit, nil, nil, kT, &ecpuM)
+var svcOm = f("FAILED", &pUnit, nil, nil, kT, &evcOm)
+var sk56q = s(&ik56q, &mk56q, &t2, kT, &ek56q)
+var s44l1 = f("Message", &iuPT3, nil, nil, ks, &e44l1)
+var sZ7sw = s(&iZ7sw, &mZ7sw, nil, kL, &eZ7sw)
+var sMaKO = f("member", &i7eyS, &m7eyS, nil, kT, &eMaKO)
+var sIii7 = s(&iIii7, nil, nil, ks, &eIii7)
+var sNErA = s(&iNErA, &mNErA, nil, kT, &eNErA)
+var s6aOP = f("Enabled", &iTirm, nil, nil, kz, &e6aOP)
+var s6JFE = f("Path", &iehTG, nil, nil, ks, &e6JFE)
+var syNLj = f("Format", &iqrmj, &mqrmj, nil, ke, &eyNLj)
+var snuZW = f("Scope", &i73ff, &m73ff, nil, ke, &enuZW)
+var s6EUW = s(&i6EUW, nil, nil, ki, &e6EUW)
+var sV4Aj = s(&iV4Aj, nil, nil, kz, &eV4Aj)
+var sw3zU = s(&iw3zU, &mw3zU, nil, kT, &ew3zU)
+var s1zUu = f("Aggregates", &iHrit, &mHrit, nil, kL, &e1zUu)
+var sgb2R = f("ConstituentsPerAggregate", &ibdf4, nil, nil, ki, &egb2R)
+var s9pSU = s(&i9pSU, &m9pSU, nil, kT, &e9pSU)
+var szmkS = f("VolumeId", &iGHAY, nil, nil, ks, &ezmkS)
+var sDri3 = f("FileSystemIdentity", &ihnHL, &mhnHL, nil, kT, &eDri3)
+var sS5Ez = s(&iS5Ez, &mS5Ez, nil, kT, &eS5Ez)
+var sJfbV = f("VolumeId", &iGHAY, nil, nil, ks, &eJfbV)
+var sQKL7 = f("FileSystemIdentity", &imbSK, &mmbSK, nil, kT, &eQKL7)
+var sMfMv = s(&iMfMv, &mMfMv, nil, kT, &eMfMv)
+var sG49e = f("VpcConfiguration", &i7M2f, &m7M2f, nil, kT, &eG49e)
+var sXPbx = f("Policy", &iIyn2, nil, nil, ks, &eXPbx)
+var s54Zr = s(&i54Zr, &m54Zr, nil, kT, &e54Zr)
+var sgoXr = f("ParentVolumeId", &iGHAY, nil, nil, ks, &egoXr)
+var sKFdg = f("SnapshotId", &iTo43, nil, nil, ks, &eKFdg)
+var sTNLe = s(&iTNLe, &mTNLe, nil, kL, &eTNLe)
+var sbkfH = f("member", &ilzoy, &mlzoy, nil, kT, &ebkfH)
+var sHGEB = s(&iHGEB, &mHGEB, nil, kT, &eHGEB)
+var sRuYz = f("PerUnitStorageThroughput", &ixluf, nil, nil, ki, &eRuYz)
+var sealu = f("DeploymentType", &iANZS, &mANZS, nil, ke, &eealu)
+var sPGMe = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &ePGMe)
+var sC57y = f("MetadataConfiguration", &iGPQr, &mGPQr, nil, kT, &eC57y)
+var sinzC = s(&iinzC, &minzC, nil, kT, &einzC)
+var ssNz1 = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &esNz1)
+var sMZrV = f("ImportPath", &iehTG, nil, nil, ks, &eMZrV)
+var sJRPx = f("ExportPath", &iehTG, nil, nil, ks, &eJRPx)
+var svOAh = f("ImportedFileChunkSize", &i11HC, nil, nil, ki, &evOAh)
+var sqzP8 = f("DeploymentType", &iEV5q, &mEV5q, nil, ke, &eqzP8)
+var srqJI = f("AutoImportPolicy", &icr7J, &mcr7J, nil, ke, &erqJI)
+var sLW2T = f("PerUnitStorageThroughput", &ixluf, nil, nil, ki, &eLW2T)
+var szuM3 = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &ezuM3)
+var sGk8V = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eGk8V)
+var smvsg = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &emvsg)
+var sZk2U = f("DriveCacheType", &igOW1, &mgOW1, nil, ke, &eZk2U)
+var sP3IZ = f("DataCompressionType", &i6vIp, &m6vIp, nil, ke, &eP3IZ)
+var szGAq = f("EfaEnabled", &iTirm, nil, nil, kz, &ezGAq)
+var sDYOR = f("LogConfiguration", &iyyCl, &myyCl, nil, kT, &eDYOR)
+var s5Fh7 = f("RootSquashConfiguration", &iTku0, &mTku0, nil, kT, &e5Fh7)
+var s5QYu = f("MetadataConfiguration", &iqJKY, &mqJKY, nil, kT, &e5QYu)
+var sPvy4 = f("ThroughputCapacity", &i7yAL, nil, nil, ki, &ePvy4)
+var sgHjl = f("DataReadCacheConfiguration", &iLGnm, &mLGnm, nil, kT, &egHjl)
+var sqJKY = s(&iqJKY, &mqJKY, nil, kT, &eqJKY)
+var skl2D = f("Iops", &izHd2, nil, nil, ki, &ekl2D)
+var sjUsv = f("Mode", &iuaCk, &muaCk, nil, ke, &ejUsv)
+var s22Po = s(&i22Po, &m22Po, nil, kT, &e22Po)
+var sHfBD = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eHfBD)
+var sfSQZ = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &efSQZ)
+var sTw7I = f("DeploymentType", &ifaCy, &mfaCy, nil, ke, &eTw7I)
+var sBwG8 = f("EndpointIpAddressRange", &iGF9t, nil, nil, ks, &eBwG8)
+var seW6q = f("FsxAdminPassword", &iTYGh, nil, &t4, ks, &eeW6q)
+var sXtFr = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eXtFr)
+var siTXm = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &eiTXm)
+var s7Uak = f("RouteTableIds", &iuQPm, &muQPm, nil, kL, &e7Uak)
+var sot3i = f("ThroughputCapacity", &iednP, nil, nil, ki, &eot3i)
+var sldPq = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eldPq)
+var s2qs1 = f("HAPairs", &iaKgS, nil, nil, ki, &e2qs1)
+var sHC2O = f("ThroughputCapacityPerHAPair", &iGYot, nil, nil, ki, &eHC2O)
+var sgVaJ = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &egVaJ)
+var saAuI = s(&iaAuI, &maAuI, nil, kT, &eaAuI)
+var sBVUV = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eBVUV)
+var sU2t4 = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &eU2t4)
+var sGF1o = f("CopyTagsToVolumes", &iTirm, nil, nil, kz, &eGF1o)
+var sCdkA = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eCdkA)
+var sbWjN = f("DeploymentType", &i23gT, &m23gT, nil, ke, &ebWjN)
+var sbSFc = f("ThroughputCapacity", &iednP, nil, nil, ki, &ebSFc)
+var sGyeQ = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eGyeQ)
+var sJEbD = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eJEbD)
+var sqie4 = f("RootVolumeConfiguration", &iQKeA, &mQKeA, nil, kT, &eqie4)
+var sgLm9 = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &egLm9)
+var sni1w = f("EndpointIpAddressRange", &iGF9t, nil, nil, ks, &eni1w)
+var s4EPk = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &e4EPk)
+var sN4C1 = f("RouteTableIds", &iuQPm, &muQPm, nil, kL, &eN4C1)
+var s8H4H = f("ReadCacheConfiguration", &i6CwA, &m6CwA, nil, kT, &e8H4H)
+var seTwY = s(&ieTwY, &meTwY, nil, kT, &eeTwY)
+var sfrXY = f("ActiveDirectoryId", &iPvzt, nil, nil, ks, &efrXY)
+var s4NTt = f("SelfManagedActiveDirectoryConfiguration", &ipiEC, &mpiEC, nil, kT, &e4NTt)
+var sEj55 = f("DeploymentType", &i3AXC, &m3AXC, nil, ke, &eEj55)
+var scw5b = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &ecw5b)
+var sp9JK = f("ThroughputCapacity", &iednP, nil, nil, ki, &ep9JK)
+var skASo = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &ekASo)
+var sLdKC = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eLdKC)
+var sPduX = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &ePduX)
+var sh0yY = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &eh0yY)
+var snCh7 = f("Aliases", &irLWj, &mrLWj, nil, kL, &enCh7)
+var sgS8q = f("AuditLogConfiguration", &iYaPI, &mYaPI, nil, kT, &egS8q)
+var syNN1 = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eyNN1)
+var sAkYT = f("FsrmConfiguration", &i3fpg, &m3fpg, nil, kT, &eAkYT)
+var sDyaH = s(&iDyaH, &mDyaH, nil, kT, &eDyaH)
+var sAsrA = f("SnapmirrorLabel", &iwORL, nil, nil, ks, &eAsrA)
+var s0VZ4 = f("ExpiryTime", &iG8nU, nil, nil, kt, &e0VZ4)
+var sBZsD = f("SnaplockExpiryTime", &intWU, nil, nil, kt, &eBZsD)
+var slE3e = s(&ilE3e, &mlE3e, nil, kT, &elE3e)
+var siClC = f("JunctionPath", &iUHw7, nil, nil, ks, &eiClC)
+var sgLsC = f("SecurityStyle", &ii0Ak, &mi0Ak, nil, ke, &egLsC)
+var sqacI = f("SizeInMegabytes", &idbIS, nil, nil, ki, &eqacI)
+var sNND0 = f("StorageEfficiencyEnabled", &iTirm, nil, nil, kz, &eNND0)
+var sByjh = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eByjh)
+var sGAeX = f("TieringPolicy", &ihah0, &mhah0, nil, kT, &eGAeX)
+var swAQZ = f("OntapVolumeType", &iNjvk, &mNjvk, nil, ke, &ewAQZ)
+var szdQb = f("SnapshotPolicy", &ia39C, nil, nil, ks, &ezdQb)
+var sfqhI = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &efqhI)
+var s7my8 = f("SnaplockConfiguration", &iTAJk, &mTAJk, nil, kT, &e7my8)
+var sTJpV = f("VolumeStyle", &iWJ2W, &mWJ2W, nil, ke, &eTJpV)
+var sqZOa = f("AggregateConfiguration", &iw3zU, &mw3zU, nil, kT, &eqZOa)
+var sffv1 = f("SizeInBytes", &irQis, nil, nil, kl, &effv1)
+var slxvj = f("CloneConfiguration", &i54Zr, &m54Zr, nil, kT, &elxvj)
+var spg3C = s(&ipg3C, &mpg3C, nil, kT, &epg3C)
+var s8S2R = f("SnapshotARN", &iOvvl, nil, nil, ks, &e8S2R)
+var sjsu2 = f("CopyStrategy", &in0Lo, &mn0Lo, nil, ke, &ejsu2)
+var swDOL = s(&iwDOL, &mwDOL, nil, kT, &ewDOL)
+var snbDN = f("ParentVolumeId", &iGHAY, nil, nil, ks, &enbDN)
+var sZN43 = f("StorageCapacityReservationGiB", &iqn8j, nil, nil, ki, &eZN43)
+var slg9p = f("StorageCapacityQuotaGiB", &iqn8j, nil, nil, ki, &elg9p)
+var sUQyF = f("RecordSizeKiB", &iDEJ0, nil, nil, ki, &eUQyF)
+var sSeTg = f("DataCompressionType", &iBvN8, &mBvN8, nil, ke, &eSeTg)
+var s0ptr = f("CopyTagsToSnapshots", &iTirm, nil, nil, kz, &e0ptr)
+var sregi = f("OriginSnapshot", &ipg3C, &mpg3C, nil, kT, &eregi)
+var s9lB9 = f("ReadOnly", &iyN3o, nil, nil, kz, &e9lB9)
+var s0iwj = f("NfsExports", &iVODZ, &mVODZ, nil, kL, &e0iwj)
+var sIybz = f("UserAndGroupQuotas", &ioSm1, &moSm1, nil, kL, &eIybz)
+var sTAJk = s(&iTAJk, &mTAJk, nil, kT, &eTAJk)
+var sFM1t = f("AuditLogVolume", &iTirm, nil, nil, kz, &eFM1t)
+var sqxOT = f("AutocommitPeriod", &iq30Q, &mq30Q, nil, kT, &eqxOT)
+var szZgf = f("PrivilegedDelete", &iBMIm, &mBMIm, nil, ke, &ezZgf)
+var sAHgj = f("RetentionPeriod", &is5xg, &ms5xg, nil, kT, &eAHgj)
+var s45lR = f("SnaplockType", &i5DMl, &m5DMl, nil, ke, &e45lR)
+var sR2HY = f("VolumeAppendModeEnabled", &iTirm, nil, nil, kz, &eR2HY)
+var s8jv8 = s(&i8jv8, &m8jv8, nil, kT, &e8jv8)
+var snWRf = f("VolumeId", &iGHAY, nil, nil, ks, &enWRf)
+var s7tXV = s(&i7tXV, &m7tXV, nil, kT, &e7tXV)
+var s53Fp = f("Path", &iIp6V, nil, nil, ks, &e53Fp)
+var sja4i = s(&ija4i, &mja4i, nil, kT, &eja4i)
+var shfRx = f("NetBiosName", &ib4vk, nil, nil, ks, &ehfRx)
+var sFvLp = f("SelfManagedActiveDirectoryConfiguration", &ipiEC, &mpiEC, nil, kT, &eFvLp)
+var skn8Z = s(&ikn8Z, nil, nil, kt, &ekn8Z)
+var sXucM = s(&iXucM, nil, nil, ks, &eXucM)
+var sYNOr = s(&iYNOr, nil, nil, ks, &eYNOr)
+var s6vIp = s(&i6vIp, &m6vIp, nil, ke, &e6vIp)
+var ssERN = f("NONE", &pUnit, nil, nil, kT, &esERN)
+var sF3fW = f("LZ4", &pUnit, nil, nil, kT, &eF3fW)
+var sG5OW = s(&iG5OW, &mG5OW, nil, kT, &eG5OW)
+var ssErl = f("AssociationId", &i9xle, nil, nil, ks, &esErl)
+var sFd84 = f("ResourceARN", &iOvvl, nil, nil, ks, &eFd84)
+var sldyv = f("FileSystemId", &iujoM, nil, nil, ks, &eldyv)
+var sebgL = f("Lifecycle", &iNGe4, &mNGe4, nil, ke, &eebgL)
+var s6l8f = f("FailureDetails", &iliJG, &mliJG, nil, kT, &e6l8f)
+var styzV = f("FileSystemPath", &ijLFR, nil, nil, ks, &etyzV)
+var sfuhc = f("DataRepositoryPath", &iehTG, nil, nil, ks, &efuhc)
+var shVo4 = f("BatchImportMetaDataOnCreate", &ik9IV, nil, nil, kz, &ehVo4)
+var sali8 = f("ImportedFileChunkSize", &i11HC, nil, nil, ki, &eali8)
+var sCkkn = f("S3", &iCYTK, &mCYTK, nil, kT, &eCkkn)
+var sMixE = f("Tags", &ioKcR, &moKcR, nil, kL, &eMixE)
+var s4e4Q = f("CreationTime", &ikn8Z, nil, nil, kt, &e4e4Q)
+var selPU = f("FileCacheId", &izLaU, nil, nil, ks, &eelPU)
+var sGAxM = f("FileCachePath", &ijLFR, nil, nil, ks, &eGAxM)
+var sPljr = f("DataRepositorySubdirectories", &iJL4R, &mJL4R, nil, kL, &ePljr)
+var sghdY = f("NFS", &ig0Kr, &mg0Kr, nil, kT, &eghdY)
+var s9xle = s(&i9xle, nil, nil, ks, &e9xle)
+var sPBkf = s(&iPBkf, &mPBkf, nil, kL, &ePBkf)
+var sM53c = f("member", &i9xle, nil, nil, ks, &eM53c)
+var sT89P = s(&iT89P, &mT89P, &t2, kT, &eT89P)
+var sanOi = f("Message", &iuPT3, nil, nil, ks, &eanOi)
+var snHcP = s(&inHcP, &mnHcP, nil, kL, &enHcP)
+var s6lgx = f("member", &iG5OW, &mG5OW, nil, kT, &e6lgx)
+var sJ3FF = s(&iJ3FF, &mJ3FF, nil, kT, &eJ3FF)
+var sCmqT = f("Lifecycle", &iNGe4, &mNGe4, nil, ke, &eCmqT)
+var sMDe5 = f("ImportPath", &iehTG, nil, nil, ks, &eMDe5)
+var s2Pg3 = f("ExportPath", &iehTG, nil, nil, ks, &e2Pg3)
+var sbP6C = f("ImportedFileChunkSize", &i11HC, nil, nil, ki, &ebP6C)
+var sUlg0 = f("AutoImportPolicy", &icr7J, &mcr7J, nil, ke, &eUlg0)
+var sospT = f("FailureDetails", &iliJG, &mliJG, nil, kT, &eospT)
+var sliJG = s(&iliJG, &mliJG, nil, kT, &eliJG)
+var sVUtC = f("Message", &iuPT3, nil, nil, ks, &eVUtC)
+var sNGe4 = s(&iNGe4, &mNGe4, nil, ke, &eNGe4)
+var s27XA = f("CREATING", &pUnit, nil, nil, kT, &e27XA)
+var sAg0M = f("AVAILABLE", &pUnit, nil, nil, kT, &eAg0M)
+var sRfGI = f("MISCONFIGURED", &pUnit, nil, nil, kT, &eRfGI)
+var sLm2b = f("UPDATING", &pUnit, nil, nil, kT, &eLm2b)
+var seOys = f("DELETING", &pUnit, nil, nil, kT, &eeOys)
+var sBzpH = f("FAILED", &pUnit, nil, nil, kT, &eBzpH)
+var sTzPt = s(&iTzPt, &mTzPt, nil, kT, &eTzPt)
+var sMYZ4 = f("TaskId", &iHgxQ, nil, nil, ks, &eMYZ4)
+var sYet5 = f("Lifecycle", &iILxP, &mILxP, nil, ke, &eYet5)
+var svF7g = f("Type", &iBYJv, &mBYJv, nil, ke, &evF7g)
+var salVt = f("CreationTime", &ikn8Z, nil, nil, kt, &ealVt)
+var sP4on = f("StartTime", &iGYCb, nil, nil, kt, &eP4on)
+var sORsj = f("EndTime", &iq966, nil, nil, kt, &eORsj)
+var sfjYO = f("ResourceARN", &iOvvl, nil, nil, ks, &efjYO)
+var sEx64 = f("Tags", &ioKcR, &moKcR, nil, kL, &eEx64)
+var s7HXH = f("FileSystemId", &iujoM, nil, nil, ks, &e7HXH)
+var sCwdX = f("Paths", &i89PS, &m89PS, nil, kL, &eCwdX)
+var sfCNX = f("FailureDetails", &isjTD, &msjTD, nil, kT, &efCNX)
+var s0r6s = f("Status", &iZrb2, &mZrb2, nil, kT, &e0r6s)
+var sFFMX = f("Report", &iNErA, &mNErA, nil, kT, &eFFMX)
+var sOAHG = f("CapacityToRelease", &i84PK, nil, nil, kl, &eOAHG)
+var s2F2G = f("FileCacheId", &izLaU, nil, nil, ks, &e2F2G)
+var sDjkK = f("ReleaseConfiguration", &iM9xh, &mM9xh, nil, kT, &eDjkK)
+var seT04 = s(&ieT04, &meT04, &t2, kT, &eeT04)
+var sIxCD = f("Message", &iuPT3, nil, nil, ks, &eIxCD)
+var s0EN0 = s(&i0EN0, &m0EN0, &t2, kT, &e0EN0)
+var sk0Om = f("Message", &iuPT3, nil, nil, ks, &ek0Om)
+var ssjTD = s(&isjTD, &msjTD, nil, kT, &esjTD)
+var sIDuW = f("Message", &iuPT3, nil, nil, ks, &eIDuW)
+var sfdb8 = s(&ifdb8, &mfdb8, nil, kT, &efdb8)
+var s2syg = f("Name", &idWSc, &mdWSc, nil, ke, &e2syg)
+var sKjR3 = f("Values", &ifYsL, &mfYsL, nil, kL, &eKjR3)
+var sdWSc = s(&idWSc, &mdWSc, nil, ke, &edWSc)
+var sUw4D = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &eUw4D)
+var s5Uxh = f("TASK_LIFECYCLE", &pUnit, nil, nil, kT, &e5Uxh)
+var sJPtz = f("DATA_REPO_ASSOCIATION_ID", &pUnit, nil, nil, kT, &eJPtz)
+var s4WuT = f("FILE_CACHE_ID", &pUnit, nil, nil, kT, &e4WuT)
+var sMoaS = s(&iMoaS, &mMoaS, nil, kL, &eMoaS)
+var shbG7 = f("member", &ifdb8, &mfdb8, nil, kT, &ehbG7)
+var sH7D5 = s(&iH7D5, nil, nil, ks, &eH7D5)
+var sfYsL = s(&ifYsL, &mfYsL, nil, kL, &efYsL)
+var sz7Tc = f("member", &iH7D5, nil, nil, ks, &ez7Tc)
+var sILxP = s(&iILxP, &mILxP, nil, ke, &eILxP)
+var ssM1w = f("PENDING", &pUnit, nil, nil, kT, &esM1w)
+var s5Bsc = f("EXECUTING", &pUnit, nil, nil, kT, &e5Bsc)
+var sVoM5 = f("FAILED", &pUnit, nil, nil, kT, &eVoM5)
+var s5RqW = f("SUCCEEDED", &pUnit, nil, nil, kT, &e5RqW)
+var seDvR = f("CANCELED", &pUnit, nil, nil, kT, &eeDvR)
+var s9Iao = f("CANCELING", &pUnit, nil, nil, kT, &e9Iao)
+var sc1a8 = s(&ic1a8, &mc1a8, &t2, kT, &ec1a8)
+var s59WM = f("Message", &iuPT3, nil, nil, ks, &e59WM)
+var snpsm = s(&inpsm, nil, nil, ks, &enpsm)
+var s89PS = s(&i89PS, &m89PS, nil, kL, &e89PS)
+var sFbkC = f("member", &inpsm, nil, nil, ks, &eFbkC)
+var sWSEb = s(&iWSEb, &mWSEb, nil, kL, &eWSEb)
+var sRV1j = f("member", &iTzPt, &mTzPt, nil, kT, &eRV1j)
+var sZrb2 = s(&iZrb2, &mZrb2, nil, kT, &eZrb2)
+var s0oxS = f("TotalCount", &i2rrE, nil, nil, kl, &e0oxS)
+var s4EK8 = f("SucceededCount", &i7NiH, nil, nil, kl, &e4EK8)
+var skGmb = f("FailedCount", &i3Ryh, nil, nil, kl, &ekGmb)
+var sIEB4 = f("LastUpdatedTime", &iqyhy, nil, nil, kt, &eIEB4)
+var spygg = f("ReleasedCapacity", &iJe6m, nil, nil, kl, &epygg)
+var sBYJv = s(&iBYJv, &mBYJv, nil, ke, &eBYJv)
+var snJzL = f("EXPORT", &pUnit, nil, nil, kT, &enJzL)
+var stAhJ = f("IMPORT", &pUnit, nil, nil, kT, &etAhJ)
+var sFJEa = f("EVICTION", &pUnit, nil, nil, kT, &eFJEa)
+var sqkhw = f("AUTO_TRIGGERED_EVICTION", &pUnit, nil, nil, kT, &eqkhw)
+var sGRC4 = s(&iGRC4, nil, nil, kz, &eGRC4)
+var sxV1Y = s(&ixV1Y, &mxV1Y, nil, kT, &exV1Y)
+var s62wX = f("SkipFinalBackup", &iTirm, nil, nil, kz, &e62wX)
+var sLtGu = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &eLtGu)
+var s4uYE = s(&i4uYE, &m4uYE, nil, kT, &e4uYE)
+var sSVTb = f("FinalBackupId", &ivY7e, nil, nil, ks, &eSVTb)
+var seU77 = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &eeU77)
+var srOrY = s(&irOrY, &mrOrY, nil, kT, &erOrY)
+var sJcq7 = f("SkipFinalBackup", &iTirm, nil, nil, kz, &eJcq7)
+var sVPEG = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &eVPEG)
+var s5y9x = f("Options", &i71rP, &m71rP, nil, kL, &e5y9x)
+var sBOBI = s(&iBOBI, &mBOBI, nil, ke, &eBOBI)
+var se46K = f("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS", &pUnit, nil, nil, kT, &ee46K)
+var s71rP = s(&i71rP, &m71rP, nil, kL, &e71rP)
+var sTehq = f("member", &iBOBI, &mBOBI, nil, ke, &eTehq)
+var sHMZp = s(&iHMZp, &mHMZp, nil, kT, &eHMZp)
+var seYgx = f("FinalBackupId", &ivY7e, nil, nil, ks, &eeYgx)
+var spYHQ = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &epYHQ)
+var s3F4A = s(&i3F4A, &m3F4A, nil, kT, &e3F4A)
+var sX2gf = f("SkipFinalBackup", &iTirm, nil, nil, kz, &eX2gf)
+var sxNUG = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &exNUG)
+var sDIev = s(&iDIev, &mDIev, nil, kT, &eDIev)
+var shuLf = f("FinalBackupId", &ivY7e, nil, nil, ks, &ehuLf)
+var sH2kz = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &eH2kz)
+var sVCyi = s(&iVCyi, &mVCyi, nil, ke, &eVCyi)
+var smope = f("DELETE_CHILD_VOLUMES_AND_SNAPSHOTS", &pUnit, nil, nil, kT, &emope)
+var szd2U = s(&izd2U, &mzd2U, nil, kL, &ezd2U)
+var slz0H = f("member", &iVCyi, &mVCyi, nil, ke, &elz0H)
+var shGSS = s(&ihGSS, &mhGSS, nil, kT, &ehGSS)
+var syys6 = f("SkipFinalBackup", &iTirm, nil, nil, kz, &eyys6)
+var srXy7 = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &erXy7)
+var sysDV = f("BypassSnaplockEnterpriseRetention", &iTirm, nil, nil, kz, &eysDV)
+var sLuox = s(&iLuox, &mLuox, nil, kT, &eLuox)
+var s1PTl = f("FinalBackupId", &ivY7e, nil, nil, ks, &e1PTl)
+var scxNq = f("FinalBackupTags", &ioKcR, &moKcR, nil, kL, &ecxNq)
+var ssj5c = s(&isj5c, &msj5c, nil, kT, &esj5c)
+var sHtoc = f("Options", &izd2U, &mzd2U, nil, kL, &eHtoc)
+var sPvzt = s(&iPvzt, nil, nil, ks, &ePvzt)
+var sPABg = s(&iPABg, nil, &t3, ks, &ePABg)
+var snLId = s(&inLId, nil, nil, ks, &enLId)
+var sKyvo = s(&iKyvo, &mKyvo, nil, kT, &eKyvo)
+var sAXG0 = f("Mode", &igh93, &mgh93, nil, ke, &eAXG0)
+var sUNVv = f("Iops", &iDmRJ, nil, nil, kl, &eUNVv)
+var sgh93 = s(&igh93, &mgh93, nil, ke, &egh93)
+var sDPLx = f("AUTOMATIC", &pUnit, nil, nil, kT, &eDPLx)
+var sKhKa = f("USER_PROVISIONED", &pUnit, nil, nil, kT, &eKhKa)
+var s70Pm = s(&i70Pm, &m70Pm, nil, kL, &e70Pm)
+var sB4Gb = f("member", &io9yo, nil, nil, ks, &eB4Gb)
+var sLE4v = s(&iLE4v, nil, nil, ks, &eLE4v)
+var sgOW1 = s(&igOW1, &mgOW1, nil, ke, &egOW1)
+var sNIOf = f("NONE", &pUnit, nil, nil, kT, &eNIOf)
+var svnJB = f("READ", &pUnit, nil, nil, kT, &evnJB)
+var s45hJ = s(&i45hJ, &m45hJ, nil, kT, &e45hJ)
+var sSErJ = f("Unit", &i63xF, &m63xF, nil, ke, &eSErJ)
+var sOySS = f("Value", &i6R8s, nil, nil, kl, &eOySS)
+var sq966 = s(&iq966, nil, nil, kt, &eq966)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var shIwi = f("NEW", &pUnit, nil, nil, kT, &ehIwi)
+var sC4of = f("CHANGED", &pUnit, nil, nil, kT, &eC4of)
+var s69nA = f("DELETED", &pUnit, nil, nil, kT, &e69nA)
+var sSzWL = s(&iSzWL, &mSzWL, nil, kL, &eSzWL)
+var sIjKU = f("member", &iTc7z, &mTc7z, nil, ke, &eIjKU)
+var sG8nU = s(&iG8nU, nil, nil, kt, &eG8nU)
+var s3Ryh = s(&i3Ryh, nil, nil, kl, &e3Ryh)
+var sMUbN = s(&iMUbN, &mMUbN, nil, kT, &eMUbN)
+var skrhb = f("OwnerId", &iGvNC, nil, nil, ks, &ekrhb)
+var sRB0e = f("CreationTime", &ikn8Z, nil, nil, kt, &eRB0e)
+var sEB9z = f("FileCacheId", &izLaU, nil, nil, ks, &eEB9z)
+var sR6Vt = f("FileCacheType", &iL9Qx, &mL9Qx, nil, ke, &eR6Vt)
+var smiO4 = f("FileCacheTypeVersion", &iPNaO, nil, nil, ks, &emiO4)
+var sxtVs = f("Lifecycle", &ieDBB, &meDBB, nil, ke, &extVs)
+var sqzC7 = f("FailureDetails", &iIfeF, &mIfeF, nil, kT, &eqzC7)
+var sEHKn = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eEHKn)
+var s0oxl = f("VpcId", &ibhaQ, nil, nil, ks, &e0oxl)
+var sVGSf = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eVGSf)
+var sC2fy = f("NetworkInterfaceIds", &i7cev, &m7cev, nil, kL, &eC2fy)
+var s2C19 = f("DNSName", &iLE4v, nil, nil, ks, &e2C19)
+var sCgi1 = f("KmsKeyId", &iKbe2, nil, nil, ks, &eCgi1)
+var syUvw = f("ResourceARN", &iOvvl, nil, nil, ks, &eyUvw)
+var sx2EB = f("LustreConfiguration", &iaW2q, &maW2q, nil, kT, &ex2EB)
+var sd9qU = f("DataRepositoryAssociationIds", &iPBkf, &mPBkf, nil, kL, &ed9qU)
+var sOxU5 = s(&iOxU5, &mOxU5, nil, kT, &eOxU5)
+var sHWrK = f("OwnerId", &iGvNC, nil, nil, ks, &eHWrK)
+var swGWP = f("CreationTime", &ikn8Z, nil, nil, kt, &ewGWP)
+var s1tAQ = f("FileCacheId", &izLaU, nil, nil, ks, &e1tAQ)
+var sZFlJ = f("FileCacheType", &iL9Qx, &mL9Qx, nil, ke, &eZFlJ)
+var szNtH = f("FileCacheTypeVersion", &iPNaO, nil, nil, ks, &ezNtH)
+var s3vSG = f("Lifecycle", &ieDBB, &meDBB, nil, ke, &e3vSG)
+var sJKRL = f("FailureDetails", &iIfeF, &mIfeF, nil, kT, &eJKRL)
+var soKEq = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eoKEq)
+var sPfhy = f("VpcId", &ibhaQ, nil, nil, ks, &ePfhy)
+var sDkSX = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eDkSX)
+var sxZNJ = f("NetworkInterfaceIds", &i7cev, &m7cev, nil, kL, &exZNJ)
+var swRbc = f("DNSName", &iLE4v, nil, nil, ks, &ewRbc)
+var sGQDk = f("KmsKeyId", &iKbe2, nil, nil, ks, &eGQDk)
+var sN8K6 = f("ResourceARN", &iOvvl, nil, nil, ks, &eN8K6)
+var s9BQt = f("Tags", &ioKcR, &moKcR, nil, kL, &e9BQt)
+var seMfB = f("CopyTagsToDataRepositoryAssociations", &iV4Aj, nil, nil, kz, &eeMfB)
+var sSBvi = f("LustreConfiguration", &iaW2q, &maW2q, nil, kT, &eSBvi)
+var sigLf = f("DataRepositoryAssociationIds", &iPBkf, &mPBkf, nil, kL, &eigLf)
+var slzoy = s(&ilzoy, &mlzoy, nil, kT, &elzoy)
+var sE6e3 = f("FileCachePath", &ijLFR, nil, nil, ks, &eE6e3)
+var s1eRB = f("DataRepositoryPath", &iehTG, nil, nil, ks, &e1eRB)
+var sJ2QS = f("DataRepositorySubdirectories", &iJL4R, &mJL4R, nil, kL, &eJ2QS)
+var sVtdV = f("NFS", &isDSM, &msDSM, nil, kT, &eVtdV)
+var sIfeF = s(&iIfeF, &mIfeF, nil, kT, &eIfeF)
+var sJ7nl = f("Message", &iuPT3, nil, nil, ks, &eJ7nl)
+var szLaU = s(&izLaU, nil, nil, ks, &ezLaU)
+var sTku1 = s(&iTku1, &mTku1, nil, kL, &eTku1)
+var s0Ipy = f("member", &izLaU, nil, nil, ks, &e0Ipy)
+var seDBB = s(&ieDBB, &meDBB, nil, ke, &eeDBB)
+var sjNGe = f("AVAILABLE", &pUnit, nil, nil, kT, &ejNGe)
+var sP3d5 = f("CREATING", &pUnit, nil, nil, kT, &eP3d5)
+var stZjn = f("DELETING", &pUnit, nil, nil, kT, &etZjn)
+var sHlbu = f("UPDATING", &pUnit, nil, nil, kT, &eHlbu)
+var sakMK = f("FAILED", &pUnit, nil, nil, kT, &eakMK)
+var saW2q = s(&iaW2q, &maW2q, nil, kT, &eaW2q)
+var sOgsI = f("PerUnitStorageThroughput", &ixluf, nil, nil, ki, &eOgsI)
+var sT89C = f("DeploymentType", &iANZS, &mANZS, nil, ke, &eT89C)
+var s6vDJ = f("MountName", &i6Ixl, nil, nil, ks, &e6vDJ)
+var saStK = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eaStK)
+var sQx8H = f("MetadataConfiguration", &iGPQr, &mGPQr, nil, kT, &eQx8H)
+var sRXT3 = f("LogConfiguration", &iKkAK, &mKkAK, nil, kT, &eRXT3)
+var sANZS = s(&iANZS, &mANZS, nil, ke, &eANZS)
+var s2vC7 = f("CACHE_1", &pUnit, nil, nil, kT, &e2vC7)
+var sGPQr = s(&iGPQr, &mGPQr, nil, kT, &eGPQr)
+var s4hP3 = f("StorageCapacity", &iE5Ma, nil, nil, ki, &e4hP3)
+var ssDSM = s(&isDSM, &msDSM, nil, kT, &esDSM)
+var sdzpE = f("Version", &iAxYf, &mAxYf, nil, ke, &edzpE)
+var sMDrg = f("DnsIps", &ip87r, &mp87r, nil, kL, &eMDrg)
+var sF0Gp = s(&iF0Gp, &mF0Gp, &t2, kT, &eF0Gp)
+var sczG0 = f("Message", &iuPT3, nil, nil, ks, &eczG0)
+var sGhTk = s(&iGhTk, &mGhTk, nil, kL, &eGhTk)
+var ss9Ul = f("member", &iMUbN, &mMUbN, nil, kT, &es9Ul)
+var sL9Qx = s(&iL9Qx, &mL9Qx, nil, ke, &eL9Qx)
+var sTjHk = f("LUSTRE", &pUnit, nil, nil, kT, &eTjHk)
+var s9ilQ = s(&i9ilQ, &m9ilQ, nil, kT, &e9ilQ)
+var sJLjB = f("OwnerId", &iGvNC, nil, nil, ks, &eJLjB)
+var sA00y = f("CreationTime", &ikn8Z, nil, nil, kt, &eA00y)
+var sOq3b = f("FileSystemId", &iujoM, nil, nil, ks, &eOq3b)
+var smwnG = f("FileSystemType", &i5erX, &m5erX, nil, ke, &emwnG)
+var sRTgK = f("Lifecycle", &iWvhz, &mWvhz, nil, ke, &eRTgK)
+var sWuOa = f("FailureDetails", &isX6H, &msX6H, nil, kT, &eWuOa)
+var sJcl8 = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eJcl8)
+var shNTV = f("StorageType", &iTJng, &mTJng, nil, ke, &ehNTV)
+var sKFnW = f("VpcId", &ibhaQ, nil, nil, ks, &eKFnW)
+var spYAv = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &epYAv)
+var sUY5M = f("NetworkInterfaceIds", &i7cev, &m7cev, nil, kL, &eUY5M)
+var sgYlR = f("DNSName", &iLE4v, nil, nil, ks, &egYlR)
+var s7vjN = f("KmsKeyId", &iKbe2, nil, nil, ks, &e7vjN)
+var sMbBc = f("ResourceARN", &iOvvl, nil, nil, ks, &eMbBc)
+var sXIgw = f("Tags", &ioKcR, &moKcR, nil, kL, &eXIgw)
+var sGYjz = f("WindowsConfiguration", &iNszV, &mNszV, nil, kT, &eGYjz)
+var sl3Ah = f("LustreConfiguration", &i6orc, &m6orc, nil, kT, &el3Ah)
+var sJHRn = f("AdministrativeActions", &itfAf, &mtfAf, nil, kL, &eJHRn)
+var s5je6 = f("OntapConfiguration", &iC3V7, &mC3V7, nil, kT, &e5je6)
+var s6jkX = f("FileSystemTypeVersion", &iPNaO, nil, nil, ks, &e6jkX)
+var soXdN = f("OpenZFSConfiguration", &icOMY, &mcOMY, nil, kT, &eoXdN)
+var smbxG = f("NetworkType", &iK960, &mK960, nil, ke, &embxG)
+var sWr1B = s(&iWr1B, nil, nil, ks, &eWr1B)
+var sMGM5 = s(&iMGM5, &mMGM5, nil, kT, &eMGM5)
+var sUMoA = f("DNSName", &iLE4v, nil, nil, ks, &eUMoA)
+var s4xqL = f("IpAddresses", &iSCRS, &mSCRS, nil, kL, &e4xqL)
+var sBFMl = f("Ipv6Addresses", &iSCRS, &mSCRS, nil, kL, &eBFMl)
+var sLHmx = s(&iLHmx, &mLHmx, nil, kT, &eLHmx)
+var s63jL = f("Intercluster", &iMGM5, &mMGM5, nil, kT, &e63jL)
+var sFt9D = f("Management", &iMGM5, &mMGM5, nil, kT, &eFt9D)
+var ssX6H = s(&isX6H, &msX6H, nil, kT, &esX6H)
+var s3enQ = f("Message", &iuPT3, nil, nil, ks, &e3enQ)
+var sDPHl = s(&iDPHl, nil, nil, kl, &eDPHl)
+var sujoM = s(&iujoM, nil, nil, ks, &eujoM)
+var sEYXG = s(&iEYXG, &mEYXG, nil, kL, &eEYXG)
+var s2mtc = f("member", &iujoM, nil, nil, ks, &e2mtc)
+var sWvhz = s(&iWvhz, &mWvhz, nil, ke, &eWvhz)
+var s3L49 = f("AVAILABLE", &pUnit, nil, nil, kT, &e3L49)
+var suUGK = f("CREATING", &pUnit, nil, nil, kT, &euUGK)
+var szRSu = f("FAILED", &pUnit, nil, nil, kT, &ezRSu)
+var sL9t0 = f("DELETING", &pUnit, nil, nil, kT, &eL9t0)
+var sZihO = f("MISCONFIGURED", &pUnit, nil, nil, kT, &eZihO)
+var sBMCi = f("UPDATING", &pUnit, nil, nil, kT, &eBMCi)
+var sCHos = f("MISCONFIGURED_UNAVAILABLE", &pUnit, nil, nil, kT, &eCHos)
+var siExR = s(&iiExR, &miExR, nil, kT, &eiExR)
+var sSV2k = f("Iops", &izHd2, nil, nil, ki, &eSV2k)
+var sb08M = f("Mode", &iuaCk, &muaCk, nil, ke, &eb08M)
+var soex7 = s(&ioex7, &moex7, nil, ke, &eoex7)
+var sNTrs = f("PATCHING", &pUnit, nil, nil, kT, &eNTrs)
+var sKOdL = f("BACKING_UP", &pUnit, nil, nil, kT, &eKOdL)
+var sGSwH = s(&iGSwH, &mGSwH, nil, kL, &eGSwH)
+var s0xLg = f("member", &ioex7, &moex7, nil, ke, &e0xLg)
+var sknhh = s(&iknhh, &mknhh, &t2, kT, &eknhh)
+var sUNaL = f("Message", &iuPT3, nil, nil, ks, &eUNaL)
+var s5IJB = s(&i5IJB, &m5IJB, nil, kL, &e5IJB)
+var s7Hup = f("member", &i9ilQ, &m9ilQ, nil, kT, &e7Hup)
+var spDoz = s(&ipDoz, &mpDoz, nil, kL, &epDoz)
+var sgy93 = f("member", &iDPHl, nil, nil, kl, &egy93)
+var s5erX = s(&i5erX, &m5erX, nil, ke, &e5erX)
+var sE0ey = f("WINDOWS", &pUnit, nil, nil, kT, &eE0ey)
+var spOHs = f("LUSTRE", &pUnit, nil, nil, kT, &epOHs)
+var sF7x1 = f("ONTAP", &pUnit, nil, nil, kT, &eF7x1)
+var sPfYL = f("OPENZFS", &pUnit, nil, nil, kT, &ePfYL)
+var sPNaO = s(&iPNaO, nil, nil, ks, &ePNaO)
+var sQta2 = s(&iQta2, nil, nil, kl, &eQta2)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &imTzE, &mmTzE, nil, ke, &eioYp)
+var sezw1 = f("Values", &iCagl, &mCagl, nil, kL, &eezw1)
+var smTzE = s(&imTzE, &mmTzE, nil, ke, &emTzE)
+var s0Wfa = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &e0Wfa)
+var sRR8z = f("BACKUP_TYPE", &pUnit, nil, nil, kT, &eRR8z)
+var sDVVr = f("FILE_SYSTEM_TYPE", &pUnit, nil, nil, kT, &eDVVr)
+var s5NKf = f("VOLUME_ID", &pUnit, nil, nil, kT, &e5NKf)
+var sheLA = f("DATA_REPOSITORY_TYPE", &pUnit, nil, nil, kT, &eheLA)
+var sEyEO = f("FILE_CACHE_ID", &pUnit, nil, nil, kT, &eEyEO)
+var sWJX7 = f("FILE_CACHE_TYPE", &pUnit, nil, nil, kT, &eWJX7)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sTirm = s(&iTirm, nil, nil, kz, &eTirm)
+var sIs2A = s(&iIs2A, &mIs2A, nil, ke, &eIs2A)
+var suFfo = f("NONE", &pUnit, nil, nil, kT, &euFfo)
+var s4kQK = f("ORIGIN", &pUnit, nil, nil, kT, &e4kQK)
+var sucQS = f("CACHE", &pUnit, nil, nil, kT, &eucQS)
+var sWm0p = s(&iWm0p, nil, nil, ks, &eWm0p)
+var saKgS = s(&iaKgS, nil, nil, ki, &eaKgS)
+var sTs97 = s(&iTs97, nil, nil, kz, &eTs97)
+var sZ4q4 = s(&iZ4q4, &mZ4q4, &t2, kT, &eZ4q4)
+var soq1w = f("Parameter", &i1q3u, nil, nil, ks, &eoq1w)
+var sWNVY = f("Message", &iuPT3, nil, nil, ks, &eWNVY)
+var svF6L = s(&ivF6L, &mvF6L, &t2, kT, &evF6L)
+var sJeGL = f("Message", &iuPT3, nil, nil, ks, &eJeGL)
+var sNjvk = s(&iNjvk, &mNjvk, nil, ke, &eNjvk)
+var sENQA = f("RW", &pUnit, nil, nil, kT, &eENQA)
+var svEEz = f("DP", &pUnit, nil, nil, kT, &evEEz)
+var sAOvl = s(&iAOvl, nil, nil, ki, &eAOvl)
+var sqn8j = s(&iqn8j, nil, nil, ki, &eqn8j)
+var sDEJ0 = s(&iDEJ0, nil, nil, ki, &eDEJ0)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t5, kT, &ez2Rg)
+var smaMU = f("Message", &iuPT3, nil, nil, ks, &emaMU)
+var sKF5b = s(&iKF5b, &mKF5b, &t6, kT, &eKF5b)
+var sxLjd = f("ErrorCode", &iw8IN, nil, nil, ks, &exLjd)
+var scyHJ = f("Message", &iuPT3, nil, nil, ks, &ecyHJ)
+var s0hvn = s(&i0hvn, &m0hvn, &t2, kT, &e0hvn)
+var sg6vQ = f("Message", &iuPT3, nil, nil, ks, &eg6vQ)
+var sYLsZ = s(&iYLsZ, &mYLsZ, &t2, kT, &eYLsZ)
+var sBBrn = f("Message", &iuPT3, nil, nil, ks, &eBBrn)
+var smXqa = s(&imXqa, &mmXqa, &t2, kT, &emXqa)
+var seXkw = f("Message", &iuPT3, nil, nil, ks, &eeXkw)
+var s2Fu5 = s(&i2Fu5, &m2Fu5, &t2, kT, &e2Fu5)
+var s98Q1 = f("Message", &iuPT3, nil, nil, ks, &e98Q1)
+var sAmXw = s(&iAmXw, &mAmXw, &t2, kT, &eAmXw)
+var sKPry = f("Message", &iuPT3, nil, nil, ks, &eKPry)
+var sNSqV = f("InvalidSubnetId", &ipeDF, nil, nil, ks, &eNSqV)
+var sGrgJ = f("InvalidSecurityGroupId", &iGTa8, nil, nil, ks, &eGrgJ)
+var sUqQt = f("InvalidRouteTableId", &iFarJ, nil, nil, ks, &eUqQt)
+var sCv5P = s(&iCv5P, &mCv5P, &t2, kT, &eCv5P)
+var snYkW = f("Message", &iuPT3, nil, nil, ks, &enYkW)
+var sajBn = s(&iajBn, &majBn, &t2, kT, &eajBn)
+var s6Oly = f("Message", &iuPT3, nil, nil, ks, &e6Oly)
+var sbxFt = s(&ibxFt, &mbxFt, &t6, kT, &ebxFt)
+var sdLs2 = f("ErrorCode", &iw8IN, nil, nil, ks, &edLs2)
+var sTmcT = f("Message", &iuPT3, nil, nil, ks, &eTmcT)
+var sxvE1 = s(&ixvE1, &mxvE1, &t2, kT, &exvE1)
+var skYhh = f("Message", &iuPT3, nil, nil, ks, &ekYhh)
+var sDmRJ = s(&iDmRJ, nil, nil, kl, &eDmRJ)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var sGF9t = s(&iGF9t, nil, nil, ks, &eGF9t)
+var snMkr = s(&inMkr, nil, nil, ks, &enMkr)
+var sUHw7 = s(&iUHw7, nil, nil, ks, &eUHw7)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var s0rf1 = s(&i0rf1, nil, nil, kl, &e0rf1)
+var sqyhy = s(&iqyhy, nil, nil, kt, &eqyhy)
+var syl6u = s(&iyl6u, &myl6u, nil, kT, &eyl6u)
+var svujc = f("Message", &iuPT3, nil, nil, ks, &evujc)
+var syDba = f("OntapError", &i9gBT, &m9gBT, nil, kT, &eyDba)
+var sNjzc = s(&iNjzc, nil, nil, ki, &eNjzc)
+var sq37h = s(&iq37h, &mq37h, nil, ke, &eq37h)
+var s6NxP = f("DISABLED", &pUnit, nil, nil, kT, &e6NxP)
+var sAT4f = f("WARN_ONLY", &pUnit, nil, nil, kT, &eAT4f)
+var sxHHA = f("ERROR_ONLY", &pUnit, nil, nil, kT, &exHHA)
+var sh5TR = f("WARN_ERROR", &pUnit, nil, nil, kT, &eh5TR)
+var sEV5q = s(&iEV5q, &mEV5q, nil, ke, &eEV5q)
+var sxjHU = f("SCRATCH_1", &pUnit, nil, nil, kT, &exjHU)
+var stlc0 = f("SCRATCH_2", &pUnit, nil, nil, kT, &etlc0)
+var s22QF = f("PERSISTENT_1", &pUnit, nil, nil, kT, &e22QF)
+var sdMJG = f("PERSISTENT_2", &pUnit, nil, nil, kT, &edMJG)
+var s6orc = s(&i6orc, &m6orc, nil, kT, &e6orc)
+var seIwm = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eeIwm)
+var sPaw7 = f("DataRepositoryConfiguration", &iJ3FF, &mJ3FF, nil, kT, &ePaw7)
+var sUSY9 = f("DeploymentType", &iEV5q, &mEV5q, nil, ke, &eUSY9)
+var szjMw = f("PerUnitStorageThroughput", &ixluf, nil, nil, ki, &ezjMw)
+var sazjh = f("MountName", &i6Ixl, nil, nil, ks, &eazjh)
+var sZl8r = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eZl8r)
+var sqHIL = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eqHIL)
+var sTWTZ = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &eTWTZ)
+var s9fUE = f("DriveCacheType", &igOW1, &mgOW1, nil, ke, &e9fUE)
+var sfoSj = f("DataCompressionType", &i6vIp, &m6vIp, nil, ke, &efoSj)
+var smLGk = f("LogConfiguration", &iKkAK, &mKkAK, nil, kT, &emLGk)
+var sysut = f("RootSquashConfiguration", &iTku0, &mTku0, nil, kT, &eysut)
+var skkAF = f("MetadataConfiguration", &iiExR, &miExR, nil, kT, &ekkAF)
+var sDJeQ = f("EfaEnabled", &iTirm, nil, nil, kz, &eDJeQ)
+var szg6P = f("ThroughputCapacity", &i7yAL, nil, nil, ki, &ezg6P)
+var s8lXc = f("DataReadCacheConfiguration", &iLGnm, &mLGnm, nil, kT, &e8lXc)
+var s6Ixl = s(&i6Ixl, nil, nil, ks, &e6Ixl)
+var sKkAK = s(&iKkAK, &mKkAK, nil, kT, &eKkAK)
+var stAqd = f("Level", &iq37h, &mq37h, nil, ke, &etAqd)
+var sDdI3 = f("Destination", &iWm0p, nil, nil, ks, &eDdI3)
+var syyCl = s(&iyyCl, &myyCl, nil, kT, &eyyCl)
+var swrLz = f("Level", &iq37h, &mq37h, nil, ke, &ewrLz)
+var srgp0 = f("Destination", &iWm0p, nil, nil, ks, &ergp0)
+var s9fjH = s(&i9fjH, nil, nil, ks, &e9fjH)
+var stbdw = s(&itbdw, &mtbdw, nil, kL, &etbdw)
+var srmMP = f("member", &i9fjH, nil, nil, ks, &ermMP)
+var sLGnm = s(&iLGnm, &mLGnm, nil, kT, &eLGnm)
+var s8jUL = f("SizingMode", &ilcj3, &mlcj3, nil, ke, &e8jUL)
+var sqTSX = f("SizeGiB", &iNW8Z, nil, nil, ki, &eqTSX)
+var slcj3 = s(&ilcj3, &mlcj3, nil, ke, &elcj3)
+var sQH7I = f("NO_CACHE", &pUnit, nil, nil, kT, &eQH7I)
+var sTixn = f("USER_PROVISIONED", &pUnit, nil, nil, kT, &eTixn)
+var spaOs = f("PROPORTIONAL_TO_THROUGHPUT_CAPACITY", &pUnit, nil, nil, kT, &epaOs)
+var sxT5g = s(&ixT5g, nil, nil, ks, &exT5g)
+var sTku0 = s(&iTku0, &mTku0, nil, kT, &eTku0)
+var sptut = f("RootSquash", &ixT5g, nil, nil, ks, &eptut)
+var s6K2f = f("NoSquashNids", &itbdw, &mtbdw, nil, kL, &e6K2f)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s11HC = s(&i11HC, nil, nil, ki, &e11HC)
+var sednP = s(&iednP, nil, nil, ki, &eednP)
+var suaCk = s(&iuaCk, &muaCk, nil, ke, &euaCk)
+var sFV6l = f("AUTOMATIC", &pUnit, nil, nil, kT, &eFV6l)
+var szIST = f("USER_PROVISIONED", &pUnit, nil, nil, kT, &ezIST)
+var szHd2 = s(&izHd2, nil, nil, ki, &ezHd2)
+var sE5Ma = s(&iE5Ma, nil, nil, ki, &eE5Ma)
+var sMgwK = s(&iMgwK, &mMgwK, &t2, kT, &eMgwK)
+var szDwk = f("Message", &iuPT3, nil, nil, ks, &ezDwk)
+var sM0KQ = s(&iM0KQ, &mM0KQ, &t2, kT, &eM0KQ)
+var sVp47 = f("Message", &iuPT3, nil, nil, ks, &eVp47)
+var ssPZ5 = s(&isPZ5, &msPZ5, &t2, kT, &esPZ5)
+var s9IAu = f("Message", &iuPT3, nil, nil, ks, &e9IAu)
+var sjLFR = s(&ijLFR, nil, nil, ks, &ejLFR)
+var sb4vk = s(&ib4vk, nil, nil, ks, &eb4vk)
+var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var s7cev = s(&i7cev, &m7cev, nil, kL, &e7cev)
+var sZHCD = f("member", &igh5O, nil, nil, ks, &eZHCD)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sOQsZ = f("DUAL", &pUnit, nil, nil, kT, &eOQsZ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sg0Kr = s(&ig0Kr, &mg0Kr, nil, kT, &eg0Kr)
+var s8drA = f("Version", &iAxYf, &mAxYf, nil, ke, &e8drA)
+var sDYan = f("DnsIps", &ip87r, &mp87r, nil, kL, &eDYan)
+var sII8D = f("AutoExportPolicy", &iDIoJ, &mDIoJ, nil, kT, &eII8D)
+var sAxYf = s(&iAxYf, &mAxYf, nil, ke, &eAxYf)
+var sz2UN = f("NFS3", &pUnit, nil, nil, kT, &ez2UN)
+var sM678 = s(&iM678, &mM678, &t2, kT, &eM678)
+var ssN17 = f("ResourceARN", &iOvvl, nil, nil, ks, &esN17)
+var sZoNH = f("Message", &iuPT3, nil, nil, ks, &eZoNH)
+var sfaCy = s(&ifaCy, &mfaCy, nil, ke, &efaCy)
+var sNyMj = f("MULTI_AZ_1", &pUnit, nil, nil, kT, &eNyMj)
+var sYD95 = f("SINGLE_AZ_1", &pUnit, nil, nil, kT, &eYD95)
+var sjPkN = f("SINGLE_AZ_2", &pUnit, nil, nil, kT, &ejPkN)
+var sA4Lm = f("MULTI_AZ_2", &pUnit, nil, nil, kT, &eA4Lm)
+var sfk30 = f("SINGLE_AZ_3", &pUnit, nil, nil, kT, &efk30)
+var sQz0c = f("MULTI_AZ_3", &pUnit, nil, nil, kT, &eQz0c)
+var sSCRS = s(&iSCRS, &mSCRS, nil, kL, &eSCRS)
+var sFW1F = f("member", &io9yo, nil, nil, ks, &eFW1F)
+var s9gBT = s(&i9gBT, &m9gBT, nil, kT, &e9gBT)
+var sN692 = f("Message", &iuPT3, nil, nil, ks, &eN692)
+var scJs3 = f("Code", &iw8IN, nil, nil, ks, &ecJs3)
+var sC3V7 = s(&iC3V7, &mC3V7, nil, kT, &eC3V7)
+var sgzf4 = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &egzf4)
+var siNmT = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eiNmT)
+var skWiz = f("DeploymentType", &ifaCy, &mfaCy, nil, ke, &ekWiz)
+var sKE52 = f("EndpointIpAddressRange", &iGF9t, nil, nil, ks, &eKE52)
+var sxQzE = f("Endpoints", &iLHmx, &mLHmx, nil, kT, &exQzE)
+var s4IOH = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &e4IOH)
+var sOBgW = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &eOBgW)
+var sqmEN = f("RouteTableIds", &iuQPm, &muQPm, nil, kL, &eqmEN)
+var sH5hd = f("ThroughputCapacity", &iednP, nil, nil, ki, &eH5hd)
+var sntVt = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &entVt)
+var s4wRx = f("FsxAdminPassword", &iTYGh, nil, &t4, ks, &e4wRx)
+var sDJ8d = f("HAPairs", &iaKgS, nil, nil, ki, &eDJ8d)
+var s5Pjl = f("ThroughputCapacityPerHAPair", &iGYot, nil, nil, ki, &e5Pjl)
+var swcOl = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &ewcOl)
+var shnHL = s(&ihnHL, &mhnHL, nil, kT, &ehnHL)
+var sAASt = f("Type", &i71Fo, &m71Fo, nil, ke, &eAASt)
+var s7kZP = f("UnixUser", &i1nQJ, &m1nQJ, nil, kT, &e7kZP)
+var sNdsQ = f("WindowsUser", &iKhPo, &mKhPo, nil, kT, &eNdsQ)
+var shWou = s(&ihWou, nil, nil, ks, &ehWou)
+var s71Fo = s(&i71Fo, &m71Fo, nil, ke, &e71Fo)
+var skurj = f("UNIX", &pUnit, nil, nil, kT, &ekurj)
+var sPjEI = f("WINDOWS", &pUnit, nil, nil, kT, &ePjEI)
+var sS7VS = s(&iS7VS, &mS7VS, nil, kT, &eS7VS)
+var sfRJw = f("SizeInMegabytes", &ioYoI, nil, nil, kl, &efRJw)
+var sd2De = f("SnapmirrorLabel", &iwORL, nil, nil, ks, &ed2De)
+var sgErT = f("ExpiryTime", &iG8nU, nil, nil, kt, &egErT)
+var sClQo = f("SnaplockExpiryTime", &intWU, nil, nil, kt, &eClQo)
+var snDbT = f("UUID", &iInXU, nil, nil, ks, &enDbT)
+var s1nQJ = s(&i1nQJ, &m1nQJ, nil, kT, &e1nQJ)
+var sJ7KK = f("Name", &ihWou, nil, nil, ks, &eJ7KK)
+var s6tdY = s(&i6tdY, &m6tdY, nil, kT, &e6tdY)
+var sNeaW = f("FlexCacheEndpointType", &iIs2A, &mIs2A, nil, ke, &eNeaW)
+var srmxX = f("JunctionPath", &iUHw7, nil, nil, ks, &ermxX)
+var s4aVR = f("SecurityStyle", &ii0Ak, &mi0Ak, nil, ke, &e4aVR)
+var s7WkE = f("SizeInMegabytes", &idbIS, nil, nil, ki, &e7WkE)
+var s6D4R = f("StorageEfficiencyEnabled", &iTirm, nil, nil, kz, &e6D4R)
+var sJbCd = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eJbCd)
+var sdcWV = f("StorageVirtualMachineRoot", &iTirm, nil, nil, kz, &edcWV)
+var s2may = f("TieringPolicy", &ihah0, &mhah0, nil, kT, &e2may)
+var sDkZP = f("UUID", &iInXU, nil, nil, ks, &eDkZP)
+var spgBP = f("OntapVolumeType", &ifbB1, &mfbB1, nil, ke, &epgBP)
+var sGaXm = f("SnapshotPolicy", &ia39C, nil, nil, ks, &eGaXm)
+var salmv = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &ealmv)
+var sxnQb = f("SnaplockConfiguration", &iJtWz, &mJtWz, nil, kT, &exnQb)
+var sj8AJ = f("VolumeStyle", &iWJ2W, &mWJ2W, nil, ke, &ej8AJ)
+var s2B7J = f("AggregateConfiguration", &ilOax, &mlOax, nil, kT, &e2B7J)
+var s4ZM4 = f("SizeInBytes", &irQis, nil, nil, kl, &e4ZM4)
+var sg1ZZ = f("CloneConfiguration", &iaZM6, &maZM6, nil, kT, &eg1ZZ)
+var sfbB1 = s(&ifbB1, &mfbB1, nil, ke, &efbB1)
+var sK8m4 = f("RW", &pUnit, nil, nil, kT, &eK8m4)
+var sZ4PT = f("DP", &pUnit, nil, nil, kT, &eZ4PT)
+var sBEZO = f("LS", &pUnit, nil, nil, kT, &eBEZO)
+var sKhPo = s(&iKhPo, &mKhPo, nil, kT, &eKhPo)
+var s5hLB = f("Name", &ihWou, nil, nil, ks, &e5hLB)
+var sei9O = s(&iei9O, &mei9O, nil, kT, &eei9O)
+var sW3pZ = f("Clients", &iwOeh, nil, nil, ks, &eW3pZ)
+var syQ6c = f("Options", &ikmJq, &mkmJq, nil, kL, &eyQ6c)
+var sH3i8 = s(&iH3i8, &mH3i8, nil, kL, &eH3i8)
+var sUC0O = f("member", &iei9O, &mei9O, nil, kT, &eUC0O)
+var swOeh = s(&iwOeh, nil, nil, ks, &ewOeh)
+var sn0Lo = s(&in0Lo, &mn0Lo, nil, ke, &en0Lo)
+var sJ2TT = f("CLONE", &pUnit, nil, nil, kT, &eJ2TT)
+var sdRhn = f("FULL_COPY", &pUnit, nil, nil, kT, &edRhn)
+var s1rNt = f("INCREMENTAL_COPY", &pUnit, nil, nil, kT, &e1rNt)
+var sQKeA = s(&iQKeA, &mQKeA, nil, kT, &eQKeA)
+var sikUL = f("RecordSizeKiB", &iDEJ0, nil, nil, ki, &eikUL)
+var s0GEW = f("DataCompressionType", &iBvN8, &mBvN8, nil, ke, &e0GEW)
+var syFkS = f("NfsExports", &iVODZ, &mVODZ, nil, kL, &eyFkS)
+var sn2GQ = f("UserAndGroupQuotas", &ioSm1, &moSm1, nil, kL, &en2GQ)
+var sB1GC = f("CopyTagsToSnapshots", &iTirm, nil, nil, kz, &eB1GC)
+var sBTNR = f("ReadOnly", &iyN3o, nil, nil, kz, &eBTNR)
+var sBvN8 = s(&iBvN8, &mBvN8, nil, ke, &eBvN8)
+var sHcRV = f("NONE", &pUnit, nil, nil, kT, &eHcRV)
+var sURPu = f("ZSTD", &pUnit, nil, nil, kT, &eURPu)
+var s6hiN = f("LZ4", &pUnit, nil, nil, kT, &e6hiN)
+var s23gT = s(&i23gT, &m23gT, nil, ke, &e23gT)
+var sTg5S = f("SINGLE_AZ_1", &pUnit, nil, nil, kT, &eTg5S)
+var sio0z = f("SINGLE_AZ_2", &pUnit, nil, nil, kT, &eio0z)
+var spihQ = f("SINGLE_AZ_HA_1", &pUnit, nil, nil, kT, &epihQ)
+var s5abK = f("SINGLE_AZ_HA_2", &pUnit, nil, nil, kT, &e5abK)
+var szvKQ = f("MULTI_AZ_1", &pUnit, nil, nil, kT, &ezvKQ)
+var scOMY = s(&icOMY, &mcOMY, nil, kT, &ecOMY)
+var sJ3Ta = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eJ3Ta)
+var szMOq = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &ezMOq)
+var s6cZN = f("CopyTagsToVolumes", &iTirm, nil, nil, kz, &e6cZN)
+var ssPhi = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &esPhi)
+var sKqFw = f("DeploymentType", &i23gT, &m23gT, nil, ke, &eKqFw)
+var s1f45 = f("ThroughputCapacity", &iednP, nil, nil, ki, &e1f45)
+var sZmuz = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eZmuz)
+var slMqN = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &elMqN)
+var soEeA = f("RootVolumeId", &iGHAY, nil, nil, ks, &eoEeA)
+var ssGHu = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &esGHu)
+var sT6up = f("EndpointIpAddressRange", &iGF9t, nil, nil, ks, &eT6up)
+var sa1Us = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &ea1Us)
+var sFKT0 = f("RouteTableIds", &iuQPm, &muQPm, nil, kL, &eFKT0)
+var sNRy8 = f("EndpointIpAddress", &io9yo, nil, nil, ks, &eNRy8)
+var s2pQy = f("EndpointIpv6Address", &io9yo, nil, nil, ks, &e2pQy)
+var s4xG5 = f("ReadCacheConfiguration", &i6CwA, &m6CwA, nil, kT, &e4xG5)
+var smbSK = s(&imbSK, &mmbSK, nil, kT, &embSK)
+var sFEMh = f("Type", &iQn8K, &mQn8K, nil, ke, &eFEMh)
+var sUh98 = f("PosixUser", &ijZRv, &mjZRv, nil, kT, &eUh98)
+var sQn8K = s(&iQn8K, &mQn8K, nil, ke, &eQn8K)
+var sMQeg = f("POSIX", &pUnit, nil, nil, kT, &eMQeg)
+var snmUJ = s(&inmUJ, &mnmUJ, nil, kT, &enmUJ)
+var sp2GK = f("ClientConfigurations", &iH3i8, &mH3i8, nil, kL, &ep2GK)
+var sp0GZ = s(&ip0GZ, nil, nil, ks, &ep0GZ)
+var skmJq = s(&ikmJq, &mkmJq, nil, kL, &ekmJq)
+var s3kbL = f("member", &ip0GZ, nil, nil, ks, &e3kbL)
+var sVODZ = s(&iVODZ, &mVODZ, nil, kL, &eVODZ)
+var stfKA = f("member", &inmUJ, &mnmUJ, nil, kT, &etfKA)
+var sc2nQ = s(&ic2nQ, &mc2nQ, nil, kT, &ec2nQ)
+var ssR43 = f("SnapshotARN", &iOvvl, nil, nil, ks, &esR43)
+var sMNpT = f("CopyStrategy", &in0Lo, &mn0Lo, nil, ke, &eMNpT)
+var sjZRv = s(&ijZRv, &mjZRv, nil, kT, &ejZRv)
+var s8ZPy = f("Uid", &iQta2, nil, nil, kl, &e8ZPy)
+var s3L51 = f("Gid", &iDPHl, nil, nil, kl, &e3L51)
+var sKQwR = f("SecondaryGids", &ipDoz, &mpDoz, nil, kL, &eKQwR)
+var spurY = s(&ipurY, &mpurY, nil, ke, &epurY)
+var sbCrN = f("USER", &pUnit, nil, nil, kT, &ebCrN)
+var sz6p4 = f("GROUP", &pUnit, nil, nil, kT, &ez6p4)
+var s6CwA = s(&i6CwA, &m6CwA, nil, kT, &e6CwA)
+var s8yVU = f("SizingMode", &i6xsB, &m6xsB, nil, ke, &e8yVU)
+var sFbUA = f("SizeGiB", &iNW8Z, nil, nil, ki, &eFbUA)
+var s6xsB = s(&i6xsB, &m6xsB, nil, ke, &e6xsB)
+var sgvQR = f("NO_CACHE", &pUnit, nil, nil, kT, &egvQR)
+var srV30 = f("USER_PROVISIONED", &pUnit, nil, nil, kT, &erV30)
+var snMMo = f("PROPORTIONAL_TO_THROUGHPUT_CAPACITY", &pUnit, nil, nil, kT, &enMMo)
+var soSm1 = s(&ioSm1, &moSm1, nil, kL, &eoSm1)
+var sltUC = f("member", &iLytx, &mLytx, nil, kT, &eltUC)
+var sLytx = s(&iLytx, &mLytx, nil, kT, &eLytx)
+var sDl1t = f("Type", &ipurY, &mpurY, nil, ke, &eDl1t)
+var sZT6l = f("Id", &iAOvl, nil, nil, ki, &eZT6l)
+var sAjXc = f("StorageCapacityQuotaGiB", &iAOvl, nil, nil, ki, &eAjXc)
+var s5KiU = s(&i5KiU, &m5KiU, nil, kT, &e5KiU)
+var sX7yn = f("ParentVolumeId", &iGHAY, nil, nil, ks, &eX7yn)
+var suJQt = f("VolumePath", &i1ozP, nil, nil, ks, &euJQt)
+var sEk0z = f("StorageCapacityReservationGiB", &iAOvl, nil, nil, ki, &eEk0z)
+var sNKlc = f("StorageCapacityQuotaGiB", &iAOvl, nil, nil, ki, &eNKlc)
+var sAIHI = f("RecordSizeKiB", &iDEJ0, nil, nil, ki, &eAIHI)
+var s6MLm = f("DataCompressionType", &iBvN8, &mBvN8, nil, ke, &e6MLm)
+var sFSgl = f("CopyTagsToSnapshots", &iTirm, nil, nil, kz, &eFSgl)
+var sGuLn = f("OriginSnapshot", &ic2nQ, &mc2nQ, nil, kT, &eGuLn)
+var sfssh = f("ReadOnly", &iyN3o, nil, nil, kz, &efssh)
+var sM9OK = f("NfsExports", &iVODZ, &mVODZ, nil, kL, &eM9OK)
+var sVE6s = f("UserAndGroupQuotas", &ioSm1, &moSm1, nil, kL, &eVE6s)
+var sbBzs = f("RestoreToSnapshot", &iTo43, nil, nil, ks, &ebBzs)
+var sJJCF = f("DeleteIntermediateSnaphots", &iTirm, nil, nil, kz, &eJJCF)
+var s2nPM = f("DeleteClonedVolumes", &iTirm, nil, nil, kz, &e2nPM)
+var sUAaG = f("DeleteIntermediateData", &iTirm, nil, nil, kz, &eUAaG)
+var sZE3z = f("SourceSnapshotARN", &iOvvl, nil, nil, ks, &eZE3z)
+var s9Sl8 = f("DestinationSnapshot", &iTo43, nil, nil, ks, &e9Sl8)
+var sYTHg = f("CopyStrategy", &in0Lo, &mn0Lo, nil, ke, &eYTHg)
+var s5Tp3 = s(&i5Tp3, nil, nil, ks, &e5Tp3)
+var s1q3u = s(&i1q3u, nil, nil, ks, &e1q3u)
+var sYbpY = s(&iYbpY, &mYbpY, nil, kL, &eYbpY)
+var sU4bj = f("member", &io9yo, nil, nil, ks, &eU4bj)
+var swfMW = s(&iwfMW, nil, nil, ks, &ewfMW)
+var s3WTO = s(&i3WTO, nil, nil, ks, &e3WTO)
+var slb4S = s(&ilb4S, nil, nil, ks, &elb4S)
+var sxluf = s(&ixluf, nil, nil, ki, &exluf)
+var sBMIm = s(&iBMIm, &mBMIm, nil, ke, &eBMIm)
+var sA44R = f("DISABLED", &pUnit, nil, nil, kT, &eA44R)
+var sbAIz = f("ENABLED", &pUnit, nil, nil, kT, &ebAIz)
+var sYa6L = f("PERMANENTLY_DISABLED", &pUnit, nil, nil, kT, &eYa6L)
+var sBxXU = s(&iBxXU, nil, nil, ki, &eBxXU)
+var syN3o = s(&iyN3o, nil, nil, kz, &eyN3o)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sM9xh = s(&iM9xh, &mM9xh, nil, kT, &eM9xh)
+var sNyvy = f("DurationSinceLastAccess", &i45hJ, &m45hJ, nil, kT, &eNyvy)
+var sJe6m = s(&iJe6m, nil, nil, kl, &eJe6m)
+var sU4K2 = s(&iU4K2, nil, nil, kl, &eU4K2)
+var sqrmj = s(&iqrmj, &mqrmj, nil, ke, &eqrmj)
+var sFfdH = f("REPORT_CSV_20191124", &pUnit, nil, nil, kT, &eFfdH)
+var s73ff = s(&i73ff, &m73ff, nil, ke, &e73ff)
+var sTHeL = f("FAILED_FILES_ONLY", &pUnit, nil, nil, kT, &eTHeL)
+var sp87r = s(&ip87r, &mp87r, nil, kL, &ep87r)
+var shctY = f("member", &io9yo, nil, nil, ks, &ehctY)
+var s9Hmr = s(&i9Hmr, nil, nil, kt, &e9Hmr)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sQpxN = s(&iQpxN, &mQpxN, &t2, kT, &eQpxN)
+var sKKO8 = f("ResourceARN", &iOvvl, nil, nil, ks, &eKKO8)
+var sMZ5r = f("Message", &iuPT3, nil, nil, ks, &eMZ5r)
+var sOH0L = s(&iOH0L, &mOH0L, &t2, kT, &eOH0L)
+var s1JEb = f("ResourceARN", &iOvvl, nil, nil, ks, &e1JEb)
+var s9Ljf = f("Message", &iuPT3, nil, nil, ks, &e9Ljf)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var spiF6 = f("FILE_SYSTEM", &pUnit, nil, nil, kT, &epiF6)
+var sCSzT = f("VOLUME", &pUnit, nil, nil, kT, &eCSzT)
+var sMC64 = s(&iMC64, &mMC64, nil, ke, &eMC64)
+var shhnM = f("DELETE_INTERMEDIATE_SNAPSHOTS", &pUnit, nil, nil, kT, &ehhnM)
+var sVkBc = f("DELETE_CLONED_VOLUMES", &pUnit, nil, nil, kT, &eVkBc)
+var sa0eM = s(&ia0eM, &ma0eM, nil, kL, &ea0eM)
+var sbaGu = f("member", &iMC64, &mMC64, nil, ke, &ebaGu)
+var sgxzN = s(&igxzN, &mgxzN, nil, kT, &egxzN)
+var sIwPs = f("Type", &irFmr, &mrFmr, nil, ke, &eIwPs)
+var s1eXQ = f("Value", &izDsB, nil, nil, ki, &e1eXQ)
+var srFmr = s(&irFmr, &mrFmr, nil, ke, &erFmr)
+var syzxD = f("SECONDS", &pUnit, nil, nil, kT, &eyzxD)
+var sa0hx = f("MINUTES", &pUnit, nil, nil, kT, &ea0hx)
+var sgzof = f("HOURS", &pUnit, nil, nil, kT, &egzof)
+var s5vd2 = f("DAYS", &pUnit, nil, nil, kT, &e5vd2)
+var spGa9 = f("MONTHS", &pUnit, nil, nil, kT, &epGa9)
+var sWwxs = f("YEARS", &pUnit, nil, nil, kT, &eWwxs)
+var serDd = f("INFINITE", &pUnit, nil, nil, kT, &eerDd)
+var sp6hx = f("UNSPECIFIED", &pUnit, nil, nil, kT, &ep6hx)
+var szDsB = s(&izDsB, nil, nil, ki, &ezDsB)
+var sFarJ = s(&iFarJ, nil, nil, ks, &eFarJ)
+var suQPm = s(&iuQPm, &muQPm, nil, kL, &euQPm)
+var sYWHV = f("member", &iFarJ, nil, nil, ks, &eYWHV)
+var sy9fS = s(&iy9fS, &my9fS, nil, kT, &ey9fS)
+var sj2dr = f("ResourceARN", &iWm0p, nil, nil, ks, &ej2dr)
+var sxSIi = f("Alias", &injDZ, nil, nil, ks, &exSIi)
+var sWtrT = f("VpcConfiguration", &i7M2f, &m7M2f, nil, kT, &eWtrT)
+var snjDZ = s(&injDZ, nil, nil, ks, &enjDZ)
+var shUFv = s(&ihUFv, &mhUFv, nil, kT, &ehUFv)
+var sw1Sm = f("Lifecycle", &iBRuo, &mBRuo, nil, ke, &ew1Sm)
+var sdrUH = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &edrUH)
+var s0RIL = f("CreationTime", &ikn8Z, nil, nil, kt, &e0RIL)
+var sFBdy = f("Name", &id0Ue, nil, nil, ks, &eFBdy)
+var s1mm7 = f("Type", &iQpc2, &mQpc2, nil, ke, &e1mm7)
+var sHaf4 = f("OpenZFSConfiguration", &id5Gz, &md5Gz, nil, kT, &eHaf4)
+var svZNB = f("OntapConfiguration", &i9xKz, &m9xKz, nil, kT, &evZNB)
+var spRWe = f("S3AccessPoint", &iy9fS, &my9fS, nil, kT, &epRWe)
+var sBRuo = s(&iBRuo, &mBRuo, nil, ke, &eBRuo)
+var sCJHv = f("AVAILABLE", &pUnit, nil, nil, kT, &eCJHv)
+var sLwS0 = f("CREATING", &pUnit, nil, nil, kT, &eLwS0)
+var sI0dC = f("DELETING", &pUnit, nil, nil, kT, &eI0dC)
+var sx4Rx = f("UPDATING", &pUnit, nil, nil, kT, &ex4Rx)
+var s7v2l = f("FAILED", &pUnit, nil, nil, kT, &e7v2l)
+var s4fss = f("MISCONFIGURED", &pUnit, nil, nil, kT, &e4fss)
+var sd0Ue = s(&id0Ue, nil, nil, ks, &ed0Ue)
+var s3r0d = s(&i3r0d, &m3r0d, nil, kL, &e3r0d)
+var sonbu = f("member", &id0Ue, nil, nil, ks, &eonbu)
+var sYwZQ = s(&iYwZQ, &mYwZQ, &t2, kT, &eYwZQ)
+var syzHm = f("Message", &iuPT3, nil, nil, ks, &eyzHm)
+var srZXm = s(&irZXm, &mrZXm, nil, kL, &erZXm)
+var sN9rc = f("member", &ihUFv, &mhUFv, nil, kT, &eN9rc)
+var s9Iio = s(&i9Iio, &m9Iio, nil, kT, &e9Iio)
+var scCPo = f("Name", &iwieX, &mwieX, nil, ke, &ecCPo)
+var sh2xd = f("Values", &iCtIy, &mCtIy, nil, kL, &eh2xd)
+var swieX = s(&iwieX, &mwieX, nil, ke, &ewieX)
+var s8IO4 = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &e8IO4)
+var sYQKC = f("VOLUME_ID", &pUnit, nil, nil, kT, &eYQKC)
+var sya7W = f("TYPE", &pUnit, nil, nil, kT, &eya7W)
+var sgTjG = s(&igTjG, &mgTjG, nil, kL, &egTjG)
+var sAgLN = f("member", &i9Iio, &m9Iio, nil, kT, &eAgLN)
+var sjUY0 = s(&ijUY0, nil, nil, ks, &ejUY0)
+var sCtIy = s(&iCtIy, &mCtIy, nil, kL, &eCtIy)
+var syJm9 = f("member", &ijUY0, nil, nil, ks, &eyJm9)
+var sQpc2 = s(&iQpc2, &mQpc2, nil, ke, &eQpc2)
+var sdRnE = f("OPENZFS", &pUnit, nil, nil, kT, &edRnE)
+var silqy = f("ONTAP", &pUnit, nil, nil, kT, &eilqy)
+var s9xKz = s(&i9xKz, &m9xKz, nil, kT, &e9xKz)
+var sPQDQ = f("VolumeId", &iGHAY, nil, nil, ks, &ePQDQ)
+var sG3bh = f("FileSystemIdentity", &ihnHL, &mhnHL, nil, kT, &eG3bh)
+var sd5Gz = s(&id5Gz, &md5Gz, nil, kT, &ed5Gz)
+var sQW3v = f("VolumeId", &iGHAY, nil, nil, ks, &eQW3v)
+var s9DmB = f("FileSystemIdentity", &imbSK, &mmbSK, nil, kT, &e9DmB)
+var s7M2f = s(&i7M2f, &m7M2f, nil, kT, &e7M2f)
+var sQx9q = f("VpcId", &ibhaQ, nil, nil, ks, &eQx9q)
+var sCYTK = s(&iCYTK, &mCYTK, nil, kT, &eCYTK)
+var s4Oxj = f("AutoImportPolicy", &iYGYL, &mYGYL, nil, kT, &e4Oxj)
+var s9E2p = f("AutoExportPolicy", &iDIoJ, &mDIoJ, nil, kT, &e9E2p)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var si0Ak = s(&ii0Ak, &mi0Ak, nil, ke, &ei0Ak)
+var sp9BR = f("UNIX", &pUnit, nil, nil, kT, &ep9BR)
+var st6f4 = f("NTFS", &pUnit, nil, nil, kT, &et6f4)
+var sW8QT = f("MIXED", &pUnit, nil, nil, kT, &eW8QT)
+var sdwch = s(&idwch, &mdwch, nil, kT, &edwch)
+var srQR1 = f("DomainName", &iTMFi, nil, nil, ks, &erQR1)
+var sSnzs = f("OrganizationalUnitDistinguishedName", &i5Tp3, nil, nil, ks, &eSnzs)
+var suUCC = f("FileSystemAdministratorsGroup", &iWr1B, nil, nil, ks, &euUCC)
+var slbxG = f("UserName", &inLId, nil, nil, ks, &elbxG)
+var suECy = f("DnsIps", &i70Pm, &m70Pm, nil, kL, &euECy)
+var sU7cW = f("DomainJoinServiceAccountSecret", &iXucM, nil, nil, ks, &eU7cW)
+var spiEC = s(&ipiEC, &mpiEC, nil, kT, &epiEC)
+var sRQ3V = f("DomainName", &iTMFi, nil, nil, ks, &eRQ3V)
+var sljke = f("OrganizationalUnitDistinguishedName", &i5Tp3, nil, nil, ks, &eljke)
+var sQfd6 = f("FileSystemAdministratorsGroup", &iWr1B, nil, nil, ks, &eQfd6)
+var sSSIv = f("UserName", &inLId, nil, nil, ks, &eSSIv)
+var sDSBi = f("Password", &iPABg, nil, &t4, ks, &eDSBi)
+var s8MvI = f("DnsIps", &i70Pm, &m70Pm, nil, kL, &e8MvI)
+var si0JW = f("DomainJoinServiceAccountSecret", &iXucM, nil, nil, ks, &ei0JW)
+var suUMi = s(&iuUMi, &muUMi, nil, kT, &euUMi)
+var sM9rj = f("UserName", &inLId, nil, nil, ks, &eM9rj)
+var spGeW = f("Password", &iPABg, nil, &t4, ks, &epGeW)
+var s9SMa = f("DnsIps", &i70Pm, &m70Pm, nil, kL, &e9SMa)
+var sjvN2 = f("DomainName", &iTMFi, nil, nil, ks, &ejvN2)
+var sJGcq = f("OrganizationalUnitDistinguishedName", &i5Tp3, nil, nil, ks, &eJGcq)
+var sUvCK = f("FileSystemAdministratorsGroup", &iWr1B, nil, nil, ks, &eUvCK)
+var sWV0b = f("DomainJoinServiceAccountSecret", &iXucM, nil, nil, ks, &eWV0b)
+var sdOwT = s(&idOwT, &mdOwT, nil, ke, &edOwT)
+var sWY1A = f("FILE_SYSTEM_COUNT", &pUnit, nil, nil, kT, &eWY1A)
+var sW4Lm = f("TOTAL_THROUGHPUT_CAPACITY", &pUnit, nil, nil, kT, &eW4Lm)
+var sdasU = f("TOTAL_STORAGE", &pUnit, nil, nil, kT, &edasU)
+var sS1Tg = f("TOTAL_USER_INITIATED_BACKUPS", &pUnit, nil, nil, kT, &eS1Tg)
+var s205g = f("TOTAL_USER_TAGS", &pUnit, nil, nil, kT, &e205g)
+var sH0Hh = f("TOTAL_IN_PROGRESS_COPY_BACKUPS", &pUnit, nil, nil, kT, &eH0Hh)
+var srV6y = f("STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM", &pUnit, nil, nil, kT, &erV6y)
+var sS9MR = f("VOLUMES_PER_FILE_SYSTEM", &pUnit, nil, nil, kT, &eS9MR)
+var suCuU = f("TOTAL_SSD_IOPS", &pUnit, nil, nil, kT, &euCuU)
+var sWG98 = f("FILE_CACHE_COUNT", &pUnit, nil, nil, kT, &eWG98)
+var svvhI = s(&ivvhI, &mvvhI, &t2, kT, &evvhI)
+var s7utI = f("Limit", &idOwT, &mdOwT, nil, ke, &e7utI)
+var sDy0w = f("Message", &iuPT3, nil, nil, ks, &eDy0w)
+var sYOGz = s(&iYOGz, nil, nil, kl, &eYOGz)
+var sJtWz = s(&iJtWz, &mJtWz, nil, kT, &eJtWz)
+var sbu9h = f("AuditLogVolume", &iTirm, nil, nil, kz, &ebu9h)
+var sy1J3 = f("AutocommitPeriod", &iq30Q, &mq30Q, nil, kT, &ey1J3)
+var sPrqo = f("PrivilegedDelete", &iBMIm, &mBMIm, nil, ke, &ePrqo)
+var sJRF1 = f("RetentionPeriod", &is5xg, &ms5xg, nil, kT, &eJRF1)
+var sklII = f("SnaplockType", &i5DMl, &m5DMl, nil, ke, &eklII)
+var sgbBD = f("VolumeAppendModeEnabled", &iTirm, nil, nil, kz, &egbBD)
+var sntWU = s(&intWU, nil, nil, kt, &entWU)
+var ss5xg = s(&is5xg, &ms5xg, nil, kT, &es5xg)
+var sdyXy = f("DefaultRetention", &igxzN, &mgxzN, nil, kT, &edyXy)
+var s4BBI = f("MinimumRetention", &igxzN, &mgxzN, nil, kT, &e4BBI)
+var sRxvy = f("MaximumRetention", &igxzN, &mgxzN, nil, kT, &eRxvy)
+var s5DMl = s(&i5DMl, &m5DMl, nil, ke, &e5DMl)
+var sTJwY = f("COMPLIANCE", &pUnit, nil, nil, kT, &eTJwY)
+var sLIJZ = f("ENTERPRISE", &pUnit, nil, nil, kT, &eLIJZ)
+var sapZm = s(&iapZm, &mapZm, nil, kT, &eapZm)
+var sNeAp = f("Path", &iIp6V, nil, nil, ks, &eNeAp)
+var s77pQ = f("VolumeId", &iGHAY, nil, nil, ks, &e77pQ)
+var slu8d = s(&ilu8d, &mlu8d, nil, kT, &elu8d)
+var sDpj1 = f("SnapshotId", &iTo43, nil, nil, ks, &eDpj1)
+var sCJaV = f("SnapshotName", &iqsIf, nil, nil, ks, &eCJaV)
+var sqsIf = s(&iqsIf, nil, nil, ks, &eqsIf)
+var s14eb = s(&i14eb, nil, nil, kz, &e14eb)
+var swORL = s(&iwORL, nil, nil, ks, &ewORL)
+var sIp6V = s(&iIp6V, nil, nil, ks, &eIp6V)
+var safUM = s(&iafUM, &mafUM, nil, kL, &eafUM)
+var sUInT = f("member", &iYq5k, &mYq5k, nil, kT, &eUInT)
+var sYq5k = s(&iYq5k, &mYq5k, nil, kT, &eYq5k)
+var sWa8E = f("ResourceARN", &iOvvl, nil, nil, ks, &eWa8E)
+var sG7oi = f("SnapmirrorPolicyId", &ilniE, nil, nil, ks, &eG7oi)
+var sDiHZ = f("FileSystemId", &iujoM, nil, nil, ks, &eDiHZ)
+var sY3LL = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eY3LL)
+var sIVcM = f("Name", &iRrH3, nil, nil, ks, &eIVcM)
+var s2X7u = f("SnapshotCopyMode", &iHwsQ, &mHwsQ, nil, ke, &e2X7u)
+var soz3B = f("RetentionRules", &iKspH, &mKspH, nil, kL, &eoz3B)
+var s6YcR = f("TransferSchedule", &iuQQS, nil, nil, ks, &e6YcR)
+var s2jXU = f("NetworkCompressionEnabled", &iTirm, nil, nil, kz, &e2jXU)
+var sf09U = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &ef09U)
+var swASM = f("Scope", &ixJSU, &mxJSU, nil, ke, &ewASM)
+var sTY7n = f("Lifecycle", &i5t5h, &m5t5h, nil, ke, &eTY7n)
+var sjogP = f("UUID", &iInXU, nil, nil, ks, &ejogP)
+var syLBx = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &eyLBx)
+var sAIDG = f("Tags", &ioKcR, &moKcR, nil, kL, &eAIDG)
+var s2ZB6 = s(&i2ZB6, nil, nil, ks, &e2ZB6)
+var spV3u = s(&ipV3u, &mpV3u, nil, kT, &epV3u)
+var sbcVA = f("Name", &i25JH, &m25JH, nil, ke, &ebcVA)
+var saejD = f("Values", &iQkcQ, &mQkcQ, nil, kL, &eaejD)
+var s25JH = s(&i25JH, &m25JH, nil, ke, &e25JH)
+var seI2N = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &eeI2N)
+var s92tu = f("STORAGE_VIRTUAL_MACHINE_ID", &pUnit, nil, nil, kT, &e92tu)
+var sGZPE = s(&iGZPE, &mGZPE, nil, kL, &eGZPE)
+var sp9pA = f("member", &ipV3u, &mpV3u, nil, kT, &ep9pA)
+var s1qGJ = s(&i1qGJ, nil, nil, ks, &e1qGJ)
+var sQkcQ = s(&iQkcQ, &mQkcQ, nil, kL, &eQkcQ)
+var sSCU8 = f("member", &i1qGJ, nil, nil, ks, &eSCU8)
+var slniE = s(&ilniE, nil, nil, ks, &elniE)
+var s0dlu = s(&i0dlu, &m0dlu, nil, kL, &e0dlu)
+var sDhVD = f("member", &ilniE, nil, nil, ks, &eDhVD)
+var s5t5h = s(&i5t5h, &m5t5h, nil, ke, &e5t5h)
+var skczF = f("CREATING", &pUnit, nil, nil, kT, &ekczF)
+var sQNeO = f("CREATED", &pUnit, nil, nil, kT, &eQNeO)
+var shhL0 = f("DELETING", &pUnit, nil, nil, kT, &ehhL0)
+var s2Qm5 = f("FAILED", &pUnit, nil, nil, kT, &e2Qm5)
+var sRrH3 = s(&iRrH3, nil, nil, ks, &eRrH3)
+var s6cMq = s(&i6cMq, &m6cMq, &t2, kT, &e6cMq)
+var sQM6A = f("Message", &iuPT3, nil, nil, ks, &eQM6A)
+var sYq9e = s(&iYq9e, nil, nil, ki, &eYq9e)
+var s5nMV = s(&i5nMV, &m5nMV, nil, kT, &e5nMV)
+var si3uU = f("Label", &iwORL, nil, nil, ks, &ei3uU)
+var sPVKP = f("Count", &iYq9e, nil, nil, ki, &ePVKP)
+var sFnpW = f("CreationSchedule", &i2ZB6, nil, nil, ks, &eFnpW)
+var sKspH = s(&iKspH, &mKspH, nil, kL, &eKspH)
+var semZS = f("member", &i5nMV, &m5nMV, nil, kT, &eemZS)
+var sxJSU = s(&ixJSU, &mxJSU, nil, ke, &exJSU)
+var sbgMn = f("FILESYSTEM", &pUnit, nil, nil, kT, &ebgMn)
+var sbSEX = f("SVM", &pUnit, nil, nil, kT, &ebSEX)
+var sHwsQ = s(&iHwsQ, &mHwsQ, nil, ke, &eHwsQ)
+var sFo9F = f("COPY_ALL_SOURCE_SNAPSHOTS", &pUnit, nil, nil, kT, &eFo9F)
+var sgUl1 = f("COPY_LATEST_SOURCE_SNAPSHOT", &pUnit, nil, nil, kT, &egUl1)
+var s5Mry = f("NO_CREATE_SNAPSHOT_ON_SOURCE", &pUnit, nil, nil, kT, &e5Mry)
+var sXc3R = s(&iXc3R, &mXc3R, nil, kT, &eXc3R)
+var sw1fA = f("ResourceARN", &iOvvl, nil, nil, ks, &ew1fA)
+var sz6cU = f("SnapmirrorRelationshipId", &iNLe5, nil, nil, ks, &ez6cU)
+var svcWG = f("FileSystemId", &iujoM, nil, nil, ks, &evcWG)
+var sIkBA = f("Lifecycle", &iMAqr, &mMAqr, nil, ke, &eIkBA)
+var sbNUS = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &ebNUS)
+var sGk0T = f("Tags", &ioKcR, &moKcR, nil, kL, &eGk0T)
+var sEwF7 = f("Source", &icr0V, &mcr0V, nil, kT, &eEwF7)
+var sGo6o = f("Destination", &iapZm, &mapZm, nil, kT, &eGo6o)
+var savpM = f("SnapmirrorPolicy", &iMXSp, &mMXSp, nil, kT, &eavpM)
+var soTQi = f("TransferSchedule", &iuQQS, nil, nil, ks, &eoTQi)
+var speS8 = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &epeS8)
+var s0Orn = f("State", &iVma6, &mVma6, nil, ke, &e0Orn)
+var sFyLY = f("Healthy", &i14eb, nil, nil, kz, &eFyLY)
+var szgiw = f("UnhealthyReason", &ij8JH, nil, nil, ks, &ezgiw)
+var s9f9m = f("LagTimeInMinutes", &i0rf1, nil, nil, kl, &e9f9m)
+var sVydA = f("ExportedSnapshot", &ilu8d, &mlu8d, nil, kT, &eVydA)
+var sO9BP = f("TransferState", &igdDG, &mgdDG, nil, kT, &eO9BP)
+var sPtQ0 = f("UUID", &iInXU, nil, nil, ks, &ePtQ0)
+var sQbO1 = s(&iQbO1, &mQbO1, nil, kT, &eQbO1)
+var sZhsU = f("Name", &ikw6L, &mkw6L, nil, ke, &eZhsU)
+var sOYau = f("Values", &iVyln, &mVyln, nil, kL, &eOYau)
+var skw6L = s(&ikw6L, &mkw6L, nil, ke, &ekw6L)
+var sPQ4v = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &ePQ4v)
+var s4SdT = f("DESTINATION_VOLUME_ID", &pUnit, nil, nil, kT, &e4SdT)
+var sUelg = s(&iUelg, &mUelg, nil, kL, &eUelg)
+var seFi7 = f("member", &iQbO1, &mQbO1, nil, kT, &eeFi7)
+var s5f3T = s(&i5f3T, nil, nil, ks, &e5f3T)
+var sVyln = s(&iVyln, &mVyln, nil, kL, &eVyln)
+var szSlT = f("member", &i5f3T, nil, nil, ks, &ezSlT)
+var sNLe5 = s(&iNLe5, nil, nil, ks, &eNLe5)
+var spx9M = s(&ipx9M, &mpx9M, nil, kL, &epx9M)
+var sMLzp = f("member", &iNLe5, nil, nil, ks, &eMLzp)
+var sMAqr = s(&iMAqr, &mMAqr, nil, ke, &eMAqr)
+var szoij = f("CREATING", &pUnit, nil, nil, kT, &ezoij)
+var sdzlR = f("CREATED", &pUnit, nil, nil, kT, &edzlR)
+var skv4W = f("DELETING", &pUnit, nil, nil, kT, &ekv4W)
+var sSrfW = f("FAILED", &pUnit, nil, nil, kT, &eSrfW)
+var snKuA = s(&inKuA, &mnKuA, &t2, kT, &enKuA)
+var svyqL = f("Message", &iuPT3, nil, nil, ks, &evyqL)
+var sMXSp = s(&iMXSp, &mMXSp, nil, kT, &eMXSp)
+var sXiUg = f("PolicyId", &ilniE, nil, nil, ks, &eXiUg)
+var sUVcQ = f("PolicyName", &iRrH3, nil, nil, ks, &eUVcQ)
+var sVecr = s(&iVecr, &mVecr, nil, kL, &eVecr)
+var sQiOY = f("member", &iXc3R, &mXc3R, nil, kT, &eQiOY)
+var sVma6 = s(&iVma6, &mVma6, nil, ke, &eVma6)
+var szou9 = f("UNINITIALIZED", &pUnit, nil, nil, kT, &ezou9)
+var sHZ72 = f("TRANSFERRING", &pUnit, nil, nil, kT, &eHZ72)
+var sCE4l = f("SNAPMIRRORED", &pUnit, nil, nil, kT, &eCE4l)
+var sgoal = f("PAUSED", &pUnit, nil, nil, kT, &egoal)
+var s2fTL = f("BROKEN_OFF", &pUnit, nil, nil, kT, &e2fTL)
+var scr0V = s(&icr0V, &mcr0V, nil, kT, &ecr0V)
+var s81se = f("Path", &iIp6V, nil, nil, ks, &e81se)
+var sMCw6 = s(&iMCw6, nil, nil, kl, &eMCw6)
+var sJaB3 = s(&iJaB3, nil, nil, ks, &eJaB3)
+var suQQS = s(&iuQQS, nil, nil, ks, &euQQS)
+var sgdDG = s(&igdDG, &mgdDG, nil, kT, &egdDG)
+var sIDEY = f("State", &i8lSY, nil, nil, ks, &eIDEY)
+var s3gvn = f("Type", &i4oCm, nil, nil, ks, &e3gvn)
+var slG28 = f("BytesTransferred", &iMCw6, nil, nil, kl, &elG28)
+var s5Fre = f("Duration", &iJaB3, nil, nil, ks, &e5Fre)
+var slyjR = f("EndTime", &ikn8Z, nil, nil, kt, &elyjR)
+var s8lSY = s(&i8lSY, nil, nil, ks, &e8lSY)
+var s4oCm = s(&i4oCm, nil, nil, ks, &e4oCm)
+var sj8JH = s(&ij8JH, nil, nil, ks, &ej8JH)
+var sa3JT = s(&ia3JT, &ma3JT, nil, kT, &ea3JT)
+var sJ73O = f("ResourceARN", &iOvvl, nil, nil, ks, &eJ73O)
+var sHC6I = f("SnapshotId", &iTo43, nil, nil, ks, &eHC6I)
+var swoGP = f("Name", &ivd2I, nil, nil, ks, &ewoGP)
+var sAFD3 = f("VolumeId", &iGHAY, nil, nil, ks, &eAFD3)
+var sBHUy = f("CreationTime", &ikn8Z, nil, nil, kt, &eBHUy)
+var sp4CM = f("Lifecycle", &iOUpU, &mOUpU, nil, ke, &ep4CM)
+var sTUlH = f("SnapshotType", &iM2YA, &mM2YA, nil, ke, &eTUlH)
+var sopdn = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &eopdn)
+var srY79 = f("Tags", &ioKcR, &moKcR, nil, kL, &erY79)
+var sRaEA = f("AdministrativeActions", &itfAf, &mtfAf, nil, kL, &eRaEA)
+var slIDB = f("OntapConfiguration", &iS7VS, &mS7VS, nil, kT, &elIDB)
+var sPcen = s(&iPcen, &mPcen, nil, kT, &ePcen)
+var siPDY = f("Name", &iXDWA, &mXDWA, nil, ke, &eiPDY)
+var sGz7i = f("Values", &iB4tc, &mB4tc, nil, kL, &eGz7i)
+var sXDWA = s(&iXDWA, &mXDWA, nil, ke, &eXDWA)
+var skJF5 = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &ekJF5)
+var soKUH = f("VOLUME_ID", &pUnit, nil, nil, kT, &eoKUH)
+var sqFUV = s(&iqFUV, &mqFUV, nil, kL, &eqFUV)
+var stN5x = f("member", &iPcen, &mPcen, nil, kT, &etN5x)
+var sYmcn = s(&iYmcn, nil, nil, ks, &eYmcn)
+var sB4tc = s(&iB4tc, &mB4tc, nil, kL, &eB4tc)
+var s7lk9 = f("member", &iYmcn, nil, nil, ks, &e7lk9)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var sKBRJ = s(&iKBRJ, &mKBRJ, nil, kL, &eKBRJ)
+var sYcSr = f("member", &iTo43, nil, nil, ks, &eYcSr)
+var sOUpU = s(&iOUpU, &mOUpU, nil, ke, &eOUpU)
+var sWobQ = f("PENDING", &pUnit, nil, nil, kT, &eWobQ)
+var sjezs = f("CREATING", &pUnit, nil, nil, kT, &ejezs)
+var sDs1b = f("DELETING", &pUnit, nil, nil, kT, &eDs1b)
+var sOY0d = f("AVAILABLE", &pUnit, nil, nil, kT, &eOY0d)
+var sp0RI = f("FAILED", &pUnit, nil, nil, kT, &ep0RI)
+var svd2I = s(&ivd2I, nil, nil, ks, &evd2I)
+var s2F6K = s(&i2F6K, &m2F6K, &t2, kT, &e2F6K)
+var s2oHc = f("Message", &iuPT3, nil, nil, ks, &e2oHc)
+var sz4UO = s(&iz4UO, &mz4UO, nil, kL, &ez4UO)
+var sgq62 = f("member", &im5pm, &mm5pm, nil, kT, &egq62)
+var sm5pm = s(&im5pm, &mm5pm, nil, kT, &em5pm)
+var sxozw = f("ResourceARN", &iOvvl, nil, nil, ks, &exozw)
+var sTlH0 = f("SnapshotPolicyId", &iqJAj, nil, nil, ks, &eTlH0)
+var siOe1 = f("FileSystemId", &iujoM, nil, nil, ks, &eiOe1)
+var sSaqW = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eSaqW)
+var s4GTm = f("Name", &ia39C, nil, nil, ks, &e4GTm)
+var sI79m = f("Enabled", &iTirm, nil, nil, kz, &eI79m)
+var sIRpX = f("Schedules", &iGieg, &mGieg, nil, kL, &eIRpX)
+var s3gnB = f("Scope", &it7rM, &mt7rM, nil, ke, &e3gnB)
+var sCPDs = f("Lifecycle", &iX8fs, &mX8fs, nil, ke, &eCPDs)
+var sh1eC = f("UUID", &iInXU, nil, nil, ks, &eh1eC)
+var sBgdn = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &eBgdn)
+var sldIE = f("Tags", &ioKcR, &moKcR, nil, kL, &eldIE)
+var saBxs = s(&iaBxs, &maBxs, nil, kT, &eaBxs)
+var sNgdn = f("Name", &i3aDO, &m3aDO, nil, ke, &eNgdn)
+var sKxQp = f("Values", &iozOC, &mozOC, nil, kL, &eKxQp)
+var s3aDO = s(&i3aDO, &m3aDO, nil, ke, &e3aDO)
+var sJceN = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &eJceN)
+var sIINW = f("STORAGE_VIRTUAL_MACHINE_ID", &pUnit, nil, nil, kT, &eIINW)
+var sgWGQ = s(&igWGQ, &mgWGQ, nil, kL, &egWGQ)
+var sqXAI = f("member", &iaBxs, &maBxs, nil, kT, &eqXAI)
+var syUxc = s(&iyUxc, nil, nil, ks, &eyUxc)
+var sozOC = s(&iozOC, &mozOC, nil, kL, &eozOC)
+var sadDg = f("member", &iyUxc, nil, nil, ks, &eadDg)
+var sqJAj = s(&iqJAj, nil, nil, ks, &eqJAj)
+var sTQ7v = s(&iTQ7v, &mTQ7v, nil, kL, &eTQ7v)
+var suB7n = f("member", &iqJAj, nil, nil, ks, &euB7n)
+var sX8fs = s(&iX8fs, &mX8fs, nil, ke, &eX8fs)
+var sz0zT = f("CREATING", &pUnit, nil, nil, kT, &ez0zT)
+var s9xzI = f("CREATED", &pUnit, nil, nil, kT, &e9xzI)
+var sYoLb = f("DELETING", &pUnit, nil, nil, kT, &eYoLb)
+var sO6y9 = f("FAILED", &pUnit, nil, nil, kT, &eO6y9)
+var sa39C = s(&ia39C, nil, nil, ks, &ea39C)
+var swN4u = s(&iwN4u, &mwN4u, &t2, kT, &ewN4u)
+var sWJlG = f("Message", &iuPT3, nil, nil, ks, &eWJlG)
+var s6by6 = s(&i6by6, &m6by6, nil, kT, &e6by6)
+var s9YEk = f("Type", &iuKPU, &muKPU, nil, ke, &e9YEk)
+var skKlx = f("Value", &iGmcq, nil, nil, ki, &ekKlx)
+var suKPU = s(&iuKPU, &muKPU, nil, ke, &euKPU)
+var sNhfR = f("SECONDS", &pUnit, nil, nil, kT, &eNhfR)
+var swT7p = f("MINUTES", &pUnit, nil, nil, kT, &ewT7p)
+var sdzcS = f("HOURS", &pUnit, nil, nil, kT, &edzcS)
+var sMMRs = f("DAYS", &pUnit, nil, nil, kT, &eMMRs)
+var snasa = f("MONTHS", &pUnit, nil, nil, kT, &enasa)
+var swSx5 = f("YEARS", &pUnit, nil, nil, kT, &ewSx5)
+var sXtTP = f("INFINITE", &pUnit, nil, nil, kT, &eXtTP)
+var sGmcq = s(&iGmcq, nil, nil, ki, &eGmcq)
+var sXUKh = s(&iXUKh, &mXUKh, nil, kT, &eXUKh)
+var sYK1E = f("Name", &iubOl, nil, nil, ks, &eYK1E)
+var s8nH8 = f("Count", &iFUQH, nil, nil, ki, &e8nH8)
+var s37JJ = f("Prefix", &i0X2b, nil, nil, ks, &e37JJ)
+var sp2Mt = f("SnapmirrorLabel", &iwORL, nil, nil, ks, &ep2Mt)
+var sNTt5 = f("RetentionPeriod", &i6by6, &m6by6, nil, kT, &eNTt5)
+var sFUQH = s(&iFUQH, nil, nil, ki, &eFUQH)
+var sGieg = s(&iGieg, &mGieg, nil, kL, &eGieg)
+var stK2X = f("member", &iXUKh, &mXUKh, nil, kT, &etK2X)
+var subOl = s(&iubOl, nil, nil, ks, &eubOl)
+var s0X2b = s(&i0X2b, nil, nil, ks, &e0X2b)
+var st7rM = s(&it7rM, &mt7rM, nil, ke, &et7rM)
+var sOPaO = f("FILESYSTEM", &pUnit, nil, nil, kT, &eOPaO)
+var shnxk = f("SVM", &pUnit, nil, nil, kT, &ehnxk)
+var siZQz = s(&iiZQz, &miZQz, nil, kL, &eiZQz)
+var sHZ2l = f("member", &ia3JT, &ma3JT, nil, kT, &eHZ2l)
+var soYoI = s(&ioYoI, nil, nil, kl, &eoYoI)
+var sM2YA = s(&iM2YA, &mM2YA, nil, ke, &eM2YA)
+var sLcs0 = f("ONTAP", &pUnit, nil, nil, kT, &eLcs0)
+var spKwl = f("OPENZFS", &pUnit, nil, nil, kT, &epKwl)
+var svdRh = s(&ivdRh, nil, nil, ks, &evdRh)
+var sQNBs = s(&iQNBs, &mQNBs, &t2, kT, &eQNBs)
+var skiVn = f("Message", &iuPT3, nil, nil, ks, &ekiVn)
+var sRcL8 = f("BackupId", &ivY7e, nil, nil, ks, &eRcL8)
+var sGYCb = s(&iGYCb, nil, nil, kt, &eGYCb)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sXDQA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXDQA)
+var sIajc = f("PENDING", &pUnit, nil, nil, kT, &eIajc)
+var sy2gY = f("COMPLETED", &pUnit, nil, nil, kT, &ey2gY)
+var saQ5k = f("UPDATED_OPTIMIZING", &pUnit, nil, nil, kT, &eaQ5k)
+var ss0po = f("OPTIMIZING", &pUnit, nil, nil, kT, &es0po)
+var s8atl = f("PAUSED", &pUnit, nil, nil, kT, &e8atl)
+var svV9Z = f("CANCELLED", &pUnit, nil, nil, kT, &evV9Z)
+var sNW8Z = s(&iNW8Z, nil, nil, ki, &eNW8Z)
+var sTJng = s(&iTJng, &mTJng, nil, ke, &eTJng)
+var sW0im = f("SSD", &pUnit, nil, nil, kT, &eW0im)
+var se1kX = f("HDD", &pUnit, nil, nil, kT, &ee1kX)
+var sAeHx = f("INTELLIGENT_TIERING", &pUnit, nil, nil, kT, &eAeHx)
+var svQJ5 = s(&ivQJ5, &mvQJ5, nil, kT, &evQJ5)
+var s9eRG = f("ActiveDirectoryConfiguration", &ijV75, &mjV75, nil, kT, &e9eRG)
+var sfya3 = f("CreationTime", &ikn8Z, nil, nil, kt, &efya3)
+var sIFTf = f("Endpoints", &iY6Zt, &mY6Zt, nil, kT, &eIFTf)
+var sR8zi = f("FileSystemId", &iujoM, nil, nil, ks, &eR8zi)
+var s6MgK = f("Lifecycle", &iGu3D, &mGu3D, nil, ke, &e6MgK)
+var sRDst = f("Name", &iSe0e, nil, nil, ks, &eRDst)
+var sJS9Z = f("ResourceARN", &iOvvl, nil, nil, ks, &eJS9Z)
+var sknPY = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eknPY)
+var sZCXB = f("Subtype", &i887q, &m887q, nil, ke, &eZCXB)
+var sdbZQ = f("UUID", &iInXU, nil, nil, ks, &edbZQ)
+var s1VI5 = f("Tags", &ioKcR, &moKcR, nil, kL, &e1VI5)
+var scCqS = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &ecCqS)
+var sF22x = f("RootVolumeSecurityStyle", &iAiqn, &mAiqn, nil, ke, &eF22x)
+var slu7i = s(&ilu7i, &mlu7i, nil, kT, &elu7i)
+var sy7tx = f("Name", &iO4HK, &mO4HK, nil, ke, &ey7tx)
+var s9HEy = f("Values", &iXHaQ, &mXHaQ, nil, kL, &e9HEy)
+var sO4HK = s(&iO4HK, &mO4HK, nil, ke, &eO4HK)
+var s1do9 = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &e1do9)
+var skAC1 = s(&ikAC1, &mkAC1, nil, kL, &ekAC1)
+var sUNJW = f("member", &ilu7i, &mlu7i, nil, kT, &eUNJW)
+var sXBhk = s(&iXBhk, nil, nil, ks, &eXBhk)
+var sXHaQ = s(&iXHaQ, &mXHaQ, nil, kL, &eXHaQ)
+var snouf = f("member", &iXBhk, nil, nil, ks, &enouf)
+var sA2RR = s(&iA2RR, nil, nil, ks, &eA2RR)
+var smhHV = s(&imhHV, &mmhHV, nil, kL, &emhHV)
+var sGP6w = f("member", &iA2RR, nil, nil, ks, &eGP6w)
+var sGu3D = s(&iGu3D, &mGu3D, nil, ke, &eGu3D)
+var s0eBT = f("CREATED", &pUnit, nil, nil, kT, &e0eBT)
+var sSHfz = f("CREATING", &pUnit, nil, nil, kT, &eSHfz)
+var sOhpR = f("DELETING", &pUnit, nil, nil, kT, &eOhpR)
+var ssEon = f("FAILED", &pUnit, nil, nil, kT, &esEon)
+var sD5Jx = f("MISCONFIGURED", &pUnit, nil, nil, kT, &eD5Jx)
+var sWKKT = f("PENDING", &pUnit, nil, nil, kT, &eWKKT)
+var sSe0e = s(&iSe0e, nil, nil, ks, &eSe0e)
+var sNoHj = s(&iNoHj, &mNoHj, &t2, kT, &eNoHj)
+var sfHqd = f("Message", &iuPT3, nil, nil, ks, &efHqd)
+var sh2JN = s(&ih2JN, &mh2JN, nil, kT, &eh2JN)
+var sl6ll = f("ResourceARN", &iOvvl, nil, nil, ks, &el6ll)
+var s7aJi = f("StorageVirtualMachinePeerId", &iEVR0, nil, nil, ks, &e7aJi)
+var sEfx8 = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eEfx8)
+var sRwfI = f("FileSystemId", &iujoM, nil, nil, ks, &eRwfI)
+var sJzmP = f("Lifecycle", &i9pHm, &m9pHm, nil, ke, &eJzmP)
+var sZF6y = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &eZF6y)
+var sv5bC = f("Tags", &ioKcR, &moKcR, nil, kL, &ev5bC)
+var sy2ag = f("PeerSvmName", &ilb4S, nil, nil, ks, &ey2ag)
+var szEX6 = f("PeerSvmAlias", &i3WTO, nil, nil, ks, &ezEX6)
+var sm9oJ = f("PeerClusterName", &iwfMW, nil, nil, ks, &em9oJ)
+var s9RzA = f("Applications", &iOgMK, &mOgMK, nil, kL, &e9RzA)
+var siA1U = f("State", &iPppL, &mPppL, nil, ke, &eiA1U)
+var sDZhf = f("UUID", &iInXU, nil, nil, ks, &eDZhf)
+var s0BtT = s(&i0BtT, &m0BtT, nil, ke, &e0BtT)
+var s29W8 = f("SNAPMIRROR", &pUnit, nil, nil, kT, &e29W8)
+var spX5x = f("FILE_COPY", &pUnit, nil, nil, kT, &epX5x)
+var sfM9Y = f("LUN_COPY", &pUnit, nil, nil, kT, &efM9Y)
+var siQTN = f("FLEXCACHE", &pUnit, nil, nil, kT, &eiQTN)
+var sOgMK = s(&iOgMK, &mOgMK, nil, kL, &eOgMK)
+var sMPWy = f("member", &i0BtT, &m0BtT, nil, ke, &eMPWy)
+var sLzHy = s(&iLzHy, &mLzHy, nil, kT, &eLzHy)
+var s18ia = f("Name", &iQvtf, &mQvtf, nil, ke, &e18ia)
+var sEVcG = f("Values", &igOXi, &mgOXi, nil, kL, &eEVcG)
+var sQvtf = s(&iQvtf, &mQvtf, nil, ke, &eQvtf)
+var suZ7y = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &euZ7y)
+var sBE9K = f("STORAGE_VIRTUAL_MACHINE_ID", &pUnit, nil, nil, kT, &eBE9K)
+var sql56 = s(&iql56, &mql56, nil, kL, &eql56)
+var sOe2Y = f("member", &iLzHy, &mLzHy, nil, kT, &eOe2Y)
+var spFfY = s(&ipFfY, nil, nil, ks, &epFfY)
+var sgOXi = s(&igOXi, &mgOXi, nil, kL, &egOXi)
+var sksGP = f("member", &ipFfY, nil, nil, ks, &eksGP)
+var sEVR0 = s(&iEVR0, nil, nil, ks, &eEVR0)
+var syP4F = s(&iyP4F, &myP4F, nil, kL, &eyP4F)
+var sNmX1 = f("member", &iEVR0, nil, nil, ks, &eNmX1)
+var s9pHm = s(&i9pHm, &m9pHm, nil, ke, &e9pHm)
+var sCcxk = f("CREATING", &pUnit, nil, nil, kT, &eCcxk)
+var sOdX1 = f("CREATED", &pUnit, nil, nil, kT, &eOdX1)
+var sJCAj = f("DELETING", &pUnit, nil, nil, kT, &eJCAj)
+var sl26U = f("FAILED", &pUnit, nil, nil, kT, &el26U)
+var stcqJ = s(&itcqJ, &mtcqJ, &t2, kT, &etcqJ)
+var s4yeA = f("Message", &iuPT3, nil, nil, ks, &e4yeA)
+var ssI1o = s(&isI1o, &msI1o, nil, kL, &esI1o)
+var sUFMp = f("member", &ih2JN, &mh2JN, nil, kT, &eUFMp)
+var sPppL = s(&iPppL, &mPppL, nil, ke, &ePppL)
+var so7GE = f("PEERED", &pUnit, nil, nil, kT, &eo7GE)
+var syvp2 = f("REJECTED", &pUnit, nil, nil, kT, &eyvp2)
+var sSnJd = f("SUSPENDED", &pUnit, nil, nil, kT, &eSnJd)
+var sQ0fo = f("INITIATED", &pUnit, nil, nil, kT, &eQ0fo)
+var sNxr0 = f("PENDING", &pUnit, nil, nil, kT, &eNxr0)
+var sa0OZ = f("INITIALIZING", &pUnit, nil, nil, kT, &ea0OZ)
+var sqH83 = s(&iqH83, &mqH83, nil, ke, &eqH83)
+var sAH7T = f("PEERED", &pUnit, nil, nil, kT, &eAH7T)
+var skgM3 = f("REJECTED", &pUnit, nil, nil, kT, &ekgM3)
+var sEYV7 = f("SUSPENDED", &pUnit, nil, nil, kT, &eEYV7)
+var sAiqn = s(&iAiqn, &mAiqn, nil, ke, &eAiqn)
+var sIy4h = f("UNIX", &pUnit, nil, nil, kT, &eIy4h)
+var sCHpc = f("NTFS", &pUnit, nil, nil, kT, &eCHpc)
+var sBvj1 = f("MIXED", &pUnit, nil, nil, kT, &eBvj1)
+var s8cwD = s(&i8cwD, &m8cwD, nil, kL, &e8cwD)
+var sWIj8 = f("member", &ivQJ5, &mvQJ5, nil, kT, &eWIj8)
+var s887q = s(&i887q, &m887q, nil, ke, &e887q)
+var sty55 = f("DEFAULT", &pUnit, nil, nil, kT, &ety55)
+var sWsUC = f("DP_DESTINATION", &pUnit, nil, nil, kT, &eWsUC)
+var siLOx = f("SYNC_DESTINATION", &pUnit, nil, nil, kT, &eiLOx)
+var s5leu = f("SYNC_SOURCE", &pUnit, nil, nil, kT, &e5leu)
+var sJL4R = s(&iJL4R, &mJL4R, nil, kL, &eJL4R)
+var su92P = f("member", &ijLFR, nil, nil, ks, &eu92P)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s7NiH = s(&i7NiH, nil, nil, kl, &e7NiH)
+var sjV75 = s(&ijV75, &mjV75, nil, kT, &ejV75)
+var set0M = f("NetBiosName", &ib4vk, nil, nil, ks, &eet0M)
+var sVGmx = f("SelfManagedActiveDirectoryConfiguration", &idwch, &mdwch, nil, kT, &eVGmx)
+var savMN = s(&iavMN, &mavMN, nil, kT, &eavMN)
+var sLpTK = f("DNSName", &iLE4v, nil, nil, ks, &eLpTK)
+var srR5L = f("IpAddresses", &iSCRS, &mSCRS, nil, kL, &erR5L)
+var sBs1o = f("Ipv6Addresses", &iSCRS, &mSCRS, nil, kL, &eBs1o)
+var sY6Zt = s(&iY6Zt, &mY6Zt, nil, kT, &eY6Zt)
+var sWHmH = f("Iscsi", &iavMN, &mavMN, nil, kT, &eWHmH)
+var s6h3K = f("Management", &iavMN, &mavMN, nil, kT, &e6h3K)
+var skxLq = f("Nfs", &iavMN, &mavMN, nil, kT, &ekxLq)
+var sjfAg = f("Smb", &iavMN, &mavMN, nil, kT, &ejfAg)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHgxQ = s(&iHgxQ, nil, nil, ks, &eHgxQ)
+var s69EH = s(&i69EH, &m69EH, nil, kL, &e69EH)
+var sj1Em = f("member", &iHgxQ, nil, nil, ks, &ej1Em)
+var sSyB9 = s(&iSyB9, nil, nil, kl, &eSyB9)
+var s7yAL = s(&i7yAL, nil, nil, ki, &e7yAL)
+var sGYot = s(&iGYot, nil, nil, ki, &eGYot)
+var shah0 = s(&ihah0, &mhah0, nil, kT, &ehah0)
+var sC9Gd = f("CoolingPeriod", &i6EUW, nil, nil, ki, &eC9Gd)
+var s33oJ = f("Name", &idIa0, &mdIa0, nil, ke, &e33oJ)
+var sdIa0 = s(&idIa0, &mdIa0, nil, ke, &edIa0)
+var szP8L = f("SNAPSHOT_ONLY", &pUnit, nil, nil, kT, &ezP8L)
+var sUCSF = f("AUTO", &pUnit, nil, nil, kT, &eUCSF)
+var sWqzZ = f("ALL", &pUnit, nil, nil, kT, &eWqzZ)
+var sVeF6 = f("NONE", &pUnit, nil, nil, kT, &eVeF6)
+var sQezs = s(&iQezs, &mQezs, &t6, kT, &eQezs)
+var szZ8I = f("ErrorCode", &iw8IN, nil, nil, ks, &ezZ8I)
+var s9IH9 = f("Message", &iuPT3, nil, nil, ks, &e9IH9)
+var sWl2g = s(&iWl2g, nil, nil, ki, &eWl2g)
+var s2rrE = s(&i2rrE, nil, nil, kl, &e2rrE)
+var svtFa = s(&ivtFa, nil, nil, kl, &evtFa)
+var s63xF = s(&i63xF, &m63xF, nil, ke, &e63xF)
+var sSrPp = f("DAYS", &pUnit, nil, nil, kT, &eSrPp)
+var sS70k = s(&iS70k, &mS70k, &t2, kT, &eS70k)
+var sp1B4 = f("Message", &iuPT3, nil, nil, ks, &ep1B4)
+var sWRCD = s(&iWRCD, &mWRCD, nil, ke, &eWRCD)
+var s168X = f("SNAPMIRRORED", &pUnit, nil, nil, kT, &e168X)
+var sbsGL = f("PAUSED", &pUnit, nil, nil, kT, &ebsGL)
+var s9xvl = f("BROKEN_OFF", &pUnit, nil, nil, kT, &e9xvl)
+var sel7I = s(&iel7I, &mel7I, nil, kT, &eel7I)
+var srQLn = f("SplitAction", &iPgzU, &mPgzU, nil, ke, &erQLn)
+var szMNJ = s(&izMNJ, &mzMNJ, nil, kT, &ezMNJ)
+var sOrWx = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eOrWx)
+var siahr = s(&iiahr, &miahr, nil, kT, &eiahr)
+var sUNQc = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eUNQc)
+var s92Lv = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &e92Lv)
+var sQ9Pp = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eQ9Pp)
+var sVIMJ = f("AutoImportPolicy", &icr7J, &mcr7J, nil, ke, &eVIMJ)
+var s6SUS = f("DataCompressionType", &i6vIp, &m6vIp, nil, ke, &e6SUS)
+var s2RDu = f("LogConfiguration", &iyyCl, &myyCl, nil, kT, &e2RDu)
+var s0Tp9 = f("RootSquashConfiguration", &iTku0, &mTku0, nil, kT, &e0Tp9)
+var sGHUQ = f("PerUnitStorageThroughput", &ixluf, nil, nil, ki, &eGHUQ)
+var skg38 = f("MetadataConfiguration", &i72UL, &m72UL, nil, kT, &ekg38)
+var s7Z4k = f("ThroughputCapacity", &i7yAL, nil, nil, ki, &e7Z4k)
+var sBqto = f("DataReadCacheConfiguration", &iLGnm, &mLGnm, nil, kT, &eBqto)
+var s72UL = s(&i72UL, &m72UL, nil, kT, &e72UL)
+var swUsE = f("Iops", &izHd2, nil, nil, ki, &ewUsE)
+var sodVw = f("Mode", &iuaCk, &muaCk, nil, ke, &eodVw)
+var sHK5W = s(&iHK5W, &mHK5W, nil, kT, &eHK5W)
+var sAqxE = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eAqxE)
+var saHec = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eaHec)
+var sjj7S = f("FsxAdminPassword", &iTYGh, nil, &t4, ks, &ejj7S)
+var sba5c = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eba5c)
+var smUrU = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &emUrU)
+var sIgtW = f("ThroughputCapacity", &iednP, nil, nil, ki, &eIgtW)
+var ssq9q = f("AddRouteTableIds", &iuQPm, &muQPm, nil, kL, &esq9q)
+var sYP8h = f("RemoveRouteTableIds", &iuQPm, &muQPm, nil, kL, &eYP8h)
+var sz906 = f("ThroughputCapacityPerHAPair", &iGYot, nil, nil, ki, &ez906)
+var spziL = f("HAPairs", &iaKgS, nil, nil, ki, &epziL)
+var sySSw = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &eySSw)
+var s2x7G = s(&i2x7G, &m2x7G, nil, kT, &e2x7G)
+var snS2V = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &enS2V)
+var s5gt0 = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &e5gt0)
+var sRIdO = f("CopyTagsToVolumes", &iTirm, nil, nil, kz, &eRIdO)
+var sEKG7 = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &eEKG7)
+var slyF5 = f("ThroughputCapacity", &iednP, nil, nil, ki, &elyF5)
+var sUDCN = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eUDCN)
+var sYC3B = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eYC3B)
+var sFQn6 = f("AddRouteTableIds", &iuQPm, &muQPm, nil, kL, &eFQn6)
+var sIg96 = f("RemoveRouteTableIds", &iuQPm, &muQPm, nil, kL, &eIg96)
+var s9ULK = f("ReadCacheConfiguration", &i6CwA, &m6CwA, nil, kT, &e9ULK)
+var sQDUy = f("EndpointIpv6AddressRange", &inMkr, nil, nil, ks, &eQDUy)
+var s8p0S = s(&i8p0S, &m8p0S, nil, kT, &e8p0S)
+var sveNE = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &eveNE)
+var s8zYW = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &e8zYW)
+var sclOZ = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &eclOZ)
+var sDkal = f("ThroughputCapacity", &iednP, nil, nil, ki, &eDkal)
+var soTpl = f("SelfManagedActiveDirectoryConfiguration", &iuUMi, &muUMi, nil, kT, &eoTpl)
+var sjClJ = f("AuditLogConfiguration", &iYaPI, &mYaPI, nil, kT, &ejClJ)
+var sEHYl = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eEHYl)
+var sRZ5N = f("FsrmConfiguration", &i3fpg, &m3fpg, nil, kT, &eRZ5N)
+var s1hgb = s(&i1hgb, &m1hgb, nil, kT, &e1hgb)
+var smm3g = f("SnapmirrorLabel", &iwORL, nil, nil, ks, &emm3g)
+var smviE = f("ExpiryTime", &iG8nU, nil, nil, kt, &emviE)
+var sINz0 = f("SnaplockExpiryTime", &intWU, nil, nil, kt, &eINz0)
+var sHElw = s(&iHElw, &mHElw, nil, kT, &eHElw)
+var sgGdW = f("JunctionPath", &iUHw7, nil, nil, ks, &egGdW)
+var skntE = f("SecurityStyle", &ii0Ak, &mi0Ak, nil, ke, &ekntE)
+var soqrp = f("SizeInMegabytes", &idbIS, nil, nil, ki, &eoqrp)
+var sCxsr = f("StorageEfficiencyEnabled", &iTirm, nil, nil, kz, &eCxsr)
+var s3lE1 = f("TieringPolicy", &ihah0, &mhah0, nil, kT, &e3lE1)
+var sIJs5 = f("SnapshotPolicy", &ia39C, nil, nil, ks, &eIJs5)
+var sTcGF = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &eTcGF)
+var sYLRI = f("SnaplockConfiguration", &irr7g, &mrr7g, nil, kT, &eYLRI)
+var scgvv = f("SizeInBytes", &irQis, nil, nil, kl, &ecgvv)
+var s3DiV = f("CloneConfiguration", &iel7I, &mel7I, nil, kT, &e3DiV)
+var sUJfQ = s(&iUJfQ, &mUJfQ, nil, kT, &eUJfQ)
+var sS45s = f("StorageCapacityReservationGiB", &iqn8j, nil, nil, ki, &eS45s)
+var sL2jp = f("StorageCapacityQuotaGiB", &iqn8j, nil, nil, ki, &eL2jp)
+var s1Bdp = f("RecordSizeKiB", &iDEJ0, nil, nil, ki, &e1Bdp)
+var saDrA = f("DataCompressionType", &iBvN8, &mBvN8, nil, ke, &eaDrA)
+var sAWyG = f("NfsExports", &iVODZ, &mVODZ, nil, kL, &eAWyG)
+var s6UVy = f("UserAndGroupQuotas", &ioSm1, &moSm1, nil, kL, &e6UVy)
+var sCali = f("ReadOnly", &iyN3o, nil, nil, kz, &eCali)
+var sciBu = s(&iciBu, &mciBu, nil, ke, &eciBu)
+var sY8gr = f("DELETE_INTERMEDIATE_SNAPSHOTS", &pUnit, nil, nil, kT, &eY8gr)
+var sViv9 = f("DELETE_CLONED_VOLUMES", &pUnit, nil, nil, kT, &eViv9)
+var srsS6 = f("DELETE_INTERMEDIATE_DATA", &pUnit, nil, nil, kT, &ersS6)
+var sY5qp = s(&iY5qp, &mY5qp, nil, kL, &eY5qp)
+var sTJ0d = f("member", &iciBu, &mciBu, nil, ke, &eTJ0d)
+var srr7g = s(&irr7g, &mrr7g, nil, kT, &err7g)
+var sYSBd = f("AuditLogVolume", &iTirm, nil, nil, kz, &eYSBd)
+var smMla = f("AutocommitPeriod", &iq30Q, &mq30Q, nil, kT, &emMla)
+var sFqHX = f("PrivilegedDelete", &iBMIm, &mBMIm, nil, ke, &eFqHX)
+var sbPFT = f("RetentionPeriod", &is5xg, &ms5xg, nil, kT, &ebPFT)
+var sqe28 = f("VolumeAppendModeEnabled", &iTirm, nil, nil, kz, &eqe28)
+var saeoV = s(&iaeoV, &maeoV, nil, kT, &eaeoV)
+var s3VJu = f("SelfManagedActiveDirectoryConfiguration", &iuUMi, &muUMi, nil, kT, &e3VJu)
+var sZO91 = f("NetBiosName", &ib4vk, nil, nil, ks, &eZO91)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var s6R8s = s(&i6R8s, nil, nil, kl, &e6R8s)
+var scXbX = s(&icXbX, nil, nil, ks, &ecXbX)
+var sFsTX = s(&iFsTX, &mFsTX, nil, kT, &eFsTX)
+var sk5CE = f("CreationTime", &ikn8Z, nil, nil, kt, &ek5CE)
+var slAaY = f("FileSystemId", &iujoM, nil, nil, ks, &elAaY)
+var sI5WC = f("Lifecycle", &iOKY5, &mOKY5, nil, ke, &eI5WC)
+var sxXX4 = f("Name", &isUSZ, nil, nil, ks, &exXX4)
+var sgBUL = f("OntapConfiguration", &i6tdY, &m6tdY, nil, kT, &egBUL)
+var sJV6h = f("ResourceARN", &iOvvl, nil, nil, ks, &eJV6h)
+var sBsrp = f("Tags", &ioKcR, &moKcR, nil, kL, &eBsrp)
+var s4B0L = f("VolumeId", &iGHAY, nil, nil, ks, &e4B0L)
+var sVGl2 = f("VolumeType", &iTMdS, &mTMdS, nil, ke, &eVGl2)
+var s7PYM = f("LifecycleTransitionReason", &iyl6u, &myl6u, nil, kT, &e7PYM)
+var s2ucG = f("AdministrativeActions", &itfAf, &mtfAf, nil, kL, &e2ucG)
+var swLcc = f("OpenZFSConfiguration", &i5KiU, &m5KiU, nil, kT, &ewLcc)
+var sdbIS = s(&idbIS, nil, nil, ki, &edbIS)
+var srQis = s(&irQis, nil, nil, kl, &erQis)
+var sEgaA = s(&iEgaA, &mEgaA, nil, kT, &eEgaA)
+var seIL8 = f("Name", &i9s2M, &m9s2M, nil, ke, &eeIL8)
+var sjYpu = f("Values", &i6RJ3, &m6RJ3, nil, kL, &ejYpu)
+var s9s2M = s(&i9s2M, &m9s2M, nil, ke, &e9s2M)
+var st6dF = f("FILE_SYSTEM_ID", &pUnit, nil, nil, kT, &et6dF)
+var s93Ia = f("STORAGE_VIRTUAL_MACHINE_ID", &pUnit, nil, nil, kT, &e93Ia)
+var sUwdk = s(&iUwdk, &mUwdk, nil, kL, &eUwdk)
+var siuXa = f("member", &iEgaA, &mEgaA, nil, kT, &eiuXa)
+var swCKi = s(&iwCKi, nil, nil, ks, &ewCKi)
+var s6RJ3 = s(&i6RJ3, &m6RJ3, nil, kL, &e6RJ3)
+var sCNsY = f("member", &iwCKi, nil, nil, ks, &eCNsY)
+var sGHAY = s(&iGHAY, nil, nil, ks, &eGHAY)
+var sZ9uo = s(&iZ9uo, &mZ9uo, nil, kL, &eZ9uo)
+var shc8L = f("member", &iGHAY, nil, nil, ks, &ehc8L)
+var sOKY5 = s(&iOKY5, &mOKY5, nil, ke, &eOKY5)
+var s6Bgr = f("CREATING", &pUnit, nil, nil, kT, &e6Bgr)
+var s4Y2V = f("CREATED", &pUnit, nil, nil, kT, &e4Y2V)
+var senbz = f("DELETING", &pUnit, nil, nil, kT, &eenbz)
+var sHtQz = f("FAILED", &pUnit, nil, nil, kT, &eHtQz)
+var sc2hJ = f("MISCONFIGURED", &pUnit, nil, nil, kT, &ec2hJ)
+var saKcC = f("PENDING", &pUnit, nil, nil, kT, &eaKcC)
+var saMwC = f("AVAILABLE", &pUnit, nil, nil, kT, &eaMwC)
+var ssUSZ = s(&isUSZ, nil, nil, ks, &esUSZ)
+var sHALu = s(&iHALu, &mHALu, &t2, kT, &eHALu)
+var sL1GU = f("Message", &iuPT3, nil, nil, ks, &eL1GU)
+var s1ozP = s(&i1ozP, nil, nil, ks, &e1ozP)
+var sYemX = s(&iYemX, &mYemX, nil, kL, &eYemX)
+var s4ofC = f("member", &iFsTX, &mFsTX, nil, kT, &e4ofC)
+var sWJ2W = s(&iWJ2W, &mWJ2W, nil, ke, &eWJ2W)
+var slBg4 = f("FLEXVOL", &pUnit, nil, nil, kT, &elBg4)
+var s9iVo = f("FLEXGROUP", &pUnit, nil, nil, kT, &e9iVo)
+var sTMdS = s(&iTMdS, &mTMdS, nil, ke, &eTMdS)
+var scvI9 = f("ONTAP", &pUnit, nil, nil, kT, &ecvI9)
+var sukZ5 = f("OPENZFS", &pUnit, nil, nil, kT, &eukZ5)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sLUJM = s(&iLUJM, nil, nil, ks, &eLUJM)
+var s36Hn = s(&i36Hn, &m36Hn, nil, ke, &e36Hn)
+var s956B = f("DISABLED", &pUnit, nil, nil, kT, &e956B)
+var szAzp = f("SUCCESS_ONLY", &pUnit, nil, nil, kT, &ezAzp)
+var sEjPN = f("FAILURE_ONLY", &pUnit, nil, nil, kT, &eEjPN)
+var sqy7Z = f("SUCCESS_AND_FAILURE", &pUnit, nil, nil, kT, &eqy7Z)
+var sVnix = s(&iVnix, &mVnix, nil, kT, &eVnix)
+var s8eG3 = f("FileAccessAuditLogLevel", &i36Hn, &m36Hn, nil, ke, &e8eG3)
+var sNtBP = f("FileShareAccessAuditLogLevel", &i36Hn, &m36Hn, nil, ke, &eNtBP)
+var sLBDg = f("AuditLogDestination", &iWm0p, nil, nil, ks, &eLBDg)
+var sYaPI = s(&iYaPI, &mYaPI, nil, kT, &eYaPI)
+var sy429 = f("FileAccessAuditLogLevel", &i36Hn, &m36Hn, nil, ke, &ey429)
+var sifJx = f("FileShareAccessAuditLogLevel", &i36Hn, &m36Hn, nil, ke, &eifJx)
+var sUBvB = f("AuditLogDestination", &iWm0p, nil, nil, ks, &eUBvB)
+var s3AXC = s(&i3AXC, &m3AXC, nil, ke, &e3AXC)
+var sMGDW = f("MULTI_AZ_1", &pUnit, nil, nil, kT, &eMGDW)
+var sde7t = f("SINGLE_AZ_1", &pUnit, nil, nil, kT, &ede7t)
+var sdkKt = f("SINGLE_AZ_2", &pUnit, nil, nil, kT, &edkKt)
+var sNszV = s(&iNszV, &mNszV, nil, kT, &eNszV)
+var spa6f = f("ActiveDirectoryId", &iPvzt, nil, nil, ks, &epa6f)
+var sTFe9 = f("SelfManagedActiveDirectoryConfiguration", &idwch, &mdwch, nil, kT, &eTFe9)
+var scZOI = f("DeploymentType", &i3AXC, &m3AXC, nil, ke, &ecZOI)
+var s2nXG = f("RemoteAdministrationEndpoint", &iLE4v, nil, nil, ks, &e2nXG)
+var sk6qf = f("PreferredSubnetId", &ipeDF, nil, nil, ks, &ek6qf)
+var sG2Rn = f("PreferredFileServerIp", &io9yo, nil, nil, ks, &eG2Rn)
+var sheTI = f("ThroughputCapacity", &iednP, nil, nil, ki, &eheTI)
+var sP0Ei = f("MaintenanceOperationsInProgress", &iGSwH, &mGSwH, nil, kL, &eP0Ei)
+var skyc1 = f("WeeklyMaintenanceStartTime", &iLUJM, nil, nil, ks, &ekyc1)
+var s6T20 = f("DailyAutomaticBackupStartTime", &iYNOr, nil, nil, ks, &e6T20)
+var s4849 = f("AutomaticBackupRetentionDays", &i1AMJ, nil, nil, ki, &e4849)
+var s1nb4 = f("CopyTagsToBackups", &iTirm, nil, nil, kz, &e1nb4)
+var sDRiJ = f("Aliases", &ik2R3, &mk2R3, nil, kL, &eDRiJ)
+var si8vu = f("AuditLogConfiguration", &iVnix, &mVnix, nil, kT, &ei8vu)
+var sGrIO = f("DiskIopsConfiguration", &iKyvo, &mKyvo, nil, kT, &eGrIO)
+var sPum0 = f("PreferredFileServerIpv6", &io9yo, nil, nil, ks, &ePum0)
+var sflBy = f("FsrmConfiguration", &i3fpg, &m3fpg, nil, kT, &eflBy)
+var s3fpg = s(&i3fpg, &m3fpg, nil, kT, &e3fpg)
+var sdRMi = f("FsrmServiceEnabled", &iTirm, nil, nil, kz, &edRMi)
+var sTifD = f("EventLogDestination", &iWm0p, nil, nil, ks, &eTifD)
+var sUnQ6 = s(&iUnQ6, &mUnQ6, nil, kT, &eUnQ6)
+var sFzgX = f("ClientRequestToken", &idzfO, nil, nil, ks, &eFzgX)
+var s2ZhV = f("FileSystemId", &iujoM, nil, nil, ks, &e2ZhV)
+var sLKzO = f("Aliases", &irLWj, &mrLWj, nil, kL, &eLKzO)
+var sZzqP = s(&iZzqP, &mZzqP, nil, kT, &eZzqP)
+var sdvBz = f("Aliases", &ik2R3, &mk2R3, nil, kL, &edvBz)
+var sajXw = s(&iajXw, &majXw, nil, kT, &eajXw)
+var s0Sa9 = f("TaskId", &iHgxQ, nil, nil, ks, &e0Sa9)
+var sjftL = s(&ijftL, &mjftL, nil, kT, &ejftL)
+var s4b3x = f("Lifecycle", &iILxP, &mILxP, nil, ke, &e4b3x)
+var saGNx = f("TaskId", &iHgxQ, nil, nil, ks, &eaGNx)
+var sCVL1 = s(&iCVL1, &mCVL1, nil, kT, &eCVL1)
+var s2mcm = f("ClientRequestToken", &idzfO, nil, nil, ks, &e2mcm)
+var sf5mI = f("SourceBackupId", &ivdRh, nil, nil, ks, &ef5mI)
+var szX6m = f("SourceRegion", &isvEb, nil, nil, ks, &ezX6m)
+var ssEmR = f("KmsKeyId", &iKbe2, nil, nil, ks, &esEmR)
+var sZahs = f("CopyTags", &iTirm, nil, nil, kz, &eZahs)
+var sbo9x = f("Tags", &ioKcR, &moKcR, nil, kL, &ebo9x)
+var s46pe = s(&i46pe, &m46pe, nil, kT, &e46pe)
+var suMkD = f("Backup", &iEO0q, &mEO0q, nil, kT, &euMkD)
+var sSI65 = s(&iSI65, &mSI65, nil, kT, &eSI65)
+var s3J5j = f("ClientRequestToken", &idzfO, nil, nil, ks, &e3J5j)
+var sPLmA = f("VolumeId", &iGHAY, nil, nil, ks, &ePLmA)
+var sBqpz = f("SourceSnapshotARN", &iOvvl, nil, nil, ks, &eBqpz)
+var smutg = f("CopyStrategy", &in0Lo, &mn0Lo, nil, ke, &emutg)
+var smBo8 = f("Options", &iY5qp, &mY5qp, nil, kL, &emBo8)
+var sijys = s(&iijys, &mijys, nil, kT, &eijys)
+var sY8QW = f("VolumeId", &iGHAY, nil, nil, ks, &eY8QW)
+var sudfV = f("Lifecycle", &iOKY5, &mOKY5, nil, ke, &eudfV)
+var sc8FQ = f("AdministrativeActions", &itfAf, &mtfAf, nil, kL, &ec8FQ)
+var sAMkj = s(&iAMkj, &mAMkj, nil, kT, &eAMkj)
+var sAPJ4 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eAPJ4)
+var syyXg = f("Name", &id0Ue, nil, nil, ks, &eyyXg)
+var s6Brn = f("Type", &iQpc2, &mQpc2, nil, ke, &e6Brn)
+var sz2Rp = f("OpenZFSConfiguration", &iS5Ez, &mS5Ez, nil, kT, &ez2Rp)
+var sVkUI = f("OntapConfiguration", &i9pSU, &m9pSU, nil, kT, &eVkUI)
+var s6CW4 = f("S3AccessPoint", &iMfMv, &mMfMv, nil, kT, &e6CW4)
+var svy8Y = s(&ivy8Y, &mvy8Y, nil, kT, &evy8Y)
+var sdycN = f("S3AccessPointAttachment", &ihUFv, &mhUFv, nil, kT, &edycN)
+var sdPKo = s(&idPKo, &mdPKo, nil, kT, &edPKo)
+var sHxNl = f("FileSystemId", &iujoM, nil, nil, ks, &eHxNl)
+var s1FNo = f("ClientRequestToken", &idzfO, nil, nil, ks, &e1FNo)
+var sSaLW = f("Tags", &ioKcR, &moKcR, nil, kL, &eSaLW)
+var s8RPx = f("VolumeId", &iGHAY, nil, nil, ks, &e8RPx)
+var sb6GS = s(&ib6GS, &mb6GS, nil, kT, &eb6GS)
+var sQ7jP = f("Backup", &iEO0q, &mEO0q, nil, kT, &eQ7jP)
+var sAb1u = s(&iAb1u, &mAb1u, nil, kT, &eAb1u)
+var sTYMu = f("ClientRequestToken", &idzfO, nil, nil, ks, &eTYMu)
+var sxHvH = f("FileSystemId", &iujoM, nil, nil, ks, &exHvH)
+var s80OQ = f("PeerAddresses", &iYbpY, &mYbpY, nil, kL, &e80OQ)
+var seK9W = f("PassphraseSecretArn", &iXucM, nil, nil, ks, &eeK9W)
+var sBPDF = f("PeerClusterName", &iwfMW, nil, nil, ks, &eBPDF)
+var s4b27 = f("AllowedSvmMode", &ipLZR, &mpLZR, nil, ke, &e4b27)
+var sQJ8W = f("AllowedSvmIds", &i5zb7, &m5zb7, nil, kL, &eQJ8W)
+var sQL7n = f("Tags", &ioKcR, &moKcR, nil, kL, &eQL7n)
+var s6Eeu = s(&i6Eeu, &m6Eeu, nil, kT, &e6Eeu)
+var sdcU8 = f("ClusterPeer", &i7eyS, &m7eyS, nil, kT, &edcU8)
+var s6GnO = s(&i6GnO, &m6GnO, nil, kT, &e6GnO)
+var s0KTP = f("FileSystemId", &iujoM, nil, nil, ks, &e0KTP)
+var sZFag = f("FileSystemPath", &ijLFR, nil, nil, ks, &eZFag)
+var sMued = f("DataRepositoryPath", &iehTG, nil, nil, ks, &eMued)
+var sIxzE = f("BatchImportMetaDataOnCreate", &ik9IV, nil, nil, kz, &eIxzE)
+var snk2B = f("ImportedFileChunkSize", &i11HC, nil, nil, ki, &enk2B)
+var sYnfN = f("S3", &iCYTK, &mCYTK, nil, kT, &eYnfN)
+var szu0h = f("ClientRequestToken", &idzfO, nil, nil, ks, &ezu0h)
+var sqr66 = f("Tags", &ioKcR, &moKcR, nil, kL, &eqr66)
+var s31NN = s(&i31NN, &m31NN, nil, kT, &e31NN)
+var sfOjZ = f("Association", &iG5OW, &mG5OW, nil, kT, &efOjZ)
+var s3yUZ = s(&i3yUZ, &m3yUZ, nil, kT, &e3yUZ)
+var sgkIu = f("Type", &iBYJv, &mBYJv, nil, ke, &egkIu)
+var sUNIh = f("Paths", &i89PS, &m89PS, nil, kL, &eUNIh)
+var s6YeG = f("FileSystemId", &iujoM, nil, nil, ks, &e6YeG)
+var sdhPW = f("Report", &iNErA, &mNErA, nil, kT, &edhPW)
+var sDBA6 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eDBA6)
+var s1rOF = f("Tags", &ioKcR, &moKcR, nil, kL, &e1rOF)
+var spTQ6 = f("CapacityToRelease", &i84PK, nil, nil, kl, &epTQ6)
+var sZnvD = f("ReleaseConfiguration", &iM9xh, &mM9xh, nil, kT, &eZnvD)
+var s6ZML = s(&i6ZML, &m6ZML, nil, kT, &e6ZML)
+var sBg5i = f("DataRepositoryTask", &iTzPt, &mTzPt, nil, kT, &eBg5i)
+var sfmSJ = s(&ifmSJ, &mfmSJ, nil, kT, &efmSJ)
+var sO7LV = f("ClientRequestToken", &idzfO, nil, nil, ks, &eO7LV)
+var sov4z = f("FileCacheType", &iL9Qx, &mL9Qx, nil, ke, &eov4z)
+var suwZo = f("FileCacheTypeVersion", &iPNaO, nil, nil, ks, &euwZo)
+var sYUV1 = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eYUV1)
+var syZf9 = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eyZf9)
+var sXrfU = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eXrfU)
+var sKlt3 = f("Tags", &ioKcR, &moKcR, nil, kL, &eKlt3)
+var sh1MA = f("CopyTagsToDataRepositoryAssociations", &iV4Aj, nil, nil, kz, &eh1MA)
+var sLCWw = f("KmsKeyId", &iKbe2, nil, nil, ks, &eLCWw)
+var suCFY = f("LustreConfiguration", &iHGEB, &mHGEB, nil, kT, &euCFY)
+var smChW = f("DataRepositoryAssociations", &iTNLe, &mTNLe, nil, kL, &emChW)
+var sgfgN = s(&igfgN, &mgfgN, nil, kT, &egfgN)
+var sZTVN = f("FileCache", &iOxU5, &mOxU5, nil, kT, &eZTVN)
+var sJtfN = s(&iJtfN, &mJtfN, nil, kT, &eJtfN)
+var syONN = f("BackupId", &ivY7e, nil, nil, ks, &eyONN)
+var swlWv = f("ClientRequestToken", &idzfO, nil, nil, ks, &ewlWv)
+var sLqDF = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eLqDF)
+var sGq5y = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eGq5y)
+var soCzF = f("Tags", &ioKcR, &moKcR, nil, kL, &eoCzF)
+var sUjzN = f("WindowsConfiguration", &ieTwY, &meTwY, nil, kT, &eUjzN)
+var s9g3C = f("LustreConfiguration", &iinzC, &minzC, nil, kT, &e9g3C)
+var sEUE5 = f("StorageType", &iTJng, &mTJng, nil, ke, &eEUE5)
+var sZrgb = f("KmsKeyId", &iKbe2, nil, nil, ks, &eZrgb)
+var sc84v = f("FileSystemTypeVersion", &iPNaO, nil, nil, ks, &ec84v)
+var sJNRQ = f("OpenZFSConfiguration", &iaAuI, &maAuI, nil, kT, &eJNRQ)
+var ssQXA = f("StorageCapacity", &iNW8Z, nil, nil, ki, &esQXA)
+var stHIy = f("NetworkType", &iK960, &mK960, nil, ke, &etHIy)
+var sxF1f = s(&ixF1f, &mxF1f, nil, kT, &exF1f)
+var sfoch = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &efoch)
+var scABg = s(&icABg, &mcABg, nil, kT, &ecABg)
+var sogmL = f("ClientRequestToken", &idzfO, nil, nil, ks, &eogmL)
+var sReO8 = f("FileSystemType", &i5erX, &m5erX, nil, ke, &eReO8)
+var seZED = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eeZED)
+var suTG0 = f("StorageType", &iTJng, &mTJng, nil, ke, &euTG0)
+var s0pyd = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &e0pyd)
+var s76Rm = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e76Rm)
+var s7aie = f("Tags", &ioKcR, &moKcR, nil, kL, &e7aie)
+var s4IAZ = f("KmsKeyId", &iKbe2, nil, nil, ks, &e4IAZ)
+var s8CPj = f("WindowsConfiguration", &ieTwY, &meTwY, nil, kT, &e8CPj)
+var sPXwE = f("LustreConfiguration", &iinzC, &minzC, nil, kT, &ePXwE)
+var s2Nvi = f("OntapConfiguration", &i22Po, &m22Po, nil, kT, &e2Nvi)
+var swsdF = f("FileSystemTypeVersion", &iPNaO, nil, nil, ks, &ewsdF)
+var sRGZ2 = f("OpenZFSConfiguration", &iaAuI, &maAuI, nil, kT, &eRGZ2)
+var sffn2 = f("NetworkType", &iK960, &mK960, nil, ke, &effn2)
+var sOK3a = s(&iOK3a, &mOK3a, nil, kT, &eOK3a)
+var sMVys = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &eMVys)
+var sTXRO = s(&iTXRO, &mTXRO, nil, kT, &eTXRO)
+var sRl6q = f("ClientRequestToken", &idzfO, nil, nil, ks, &eRl6q)
+var svWu4 = f("FileSystemId", &iujoM, nil, nil, ks, &evWu4)
+var sV5R3 = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &eV5R3)
+var sEe1T = f("Name", &iRrH3, nil, nil, ks, &eEe1T)
+var sDHEK = f("SnapshotCopyMode", &iHwsQ, &mHwsQ, nil, ke, &eDHEK)
+var sN3Vb = f("RetentionRules", &iKspH, &mKspH, nil, kL, &eN3Vb)
+var sLN9m = f("TransferSchedule", &iuQQS, nil, nil, ks, &eLN9m)
+var sL0ha = f("NetworkCompressionEnabled", &iTirm, nil, nil, kz, &eL0ha)
+var sgmZc = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &egmZc)
+var seI1o = f("Tags", &ioKcR, &moKcR, nil, kL, &eeI1o)
+var sn9w1 = s(&in9w1, &mn9w1, nil, kT, &en9w1)
+var sMvcP = f("SnapmirrorPolicy", &iYq5k, &mYq5k, nil, kT, &eMvcP)
+var sxBFY = s(&ixBFY, &mxBFY, nil, kT, &exBFY)
+var s3Bhe = f("ClientRequestToken", &idzfO, nil, nil, ks, &e3Bhe)
+var slo73 = f("Source", &i7tXV, &m7tXV, nil, kT, &elo73)
+var sMqs3 = f("Destination", &i8jv8, &m8jv8, nil, kT, &eMqs3)
+var sLiwn = f("PolicyId", &ilniE, nil, nil, ks, &eLiwn)
+var srQTR = f("TransferSchedule", &iuQQS, nil, nil, ks, &erQTR)
+var sCo7j = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &eCo7j)
+var s8L88 = f("Tags", &ioKcR, &moKcR, nil, kL, &e8L88)
+var sZrBL = s(&iZrBL, &mZrBL, nil, kT, &eZrBL)
+var s7g99 = f("SnapmirrorRelationship", &iXc3R, &mXc3R, nil, kT, &e7g99)
+var sbSaV = s(&ibSaV, &mbSaV, nil, kT, &ebSaV)
+var sMQ6H = f("ClientRequestToken", &idzfO, nil, nil, ks, &eMQ6H)
+var spsgg = f("Name", &ivd2I, nil, nil, ks, &epsgg)
+var sz9xv = f("VolumeId", &iGHAY, nil, nil, ks, &ez9xv)
+var smEpi = f("Tags", &ioKcR, &moKcR, nil, kL, &emEpi)
+var sYp2X = f("OntapConfiguration", &iDyaH, &mDyaH, nil, kT, &eYp2X)
+var sNqjd = s(&iNqjd, &mNqjd, nil, kT, &eNqjd)
+var s5lMW = f("Snapshot", &ia3JT, &ma3JT, nil, kT, &e5lMW)
+var sWRAl = s(&iWRAl, &mWRAl, nil, kT, &eWRAl)
+var sjCZl = f("ClientRequestToken", &idzfO, nil, nil, ks, &ejCZl)
+var sUINa = f("FileSystemId", &iujoM, nil, nil, ks, &eUINa)
+var s9hlo = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &e9hlo)
+var sgpG1 = f("Name", &ia39C, nil, nil, ks, &egpG1)
+var sxL2X = f("Enabled", &iTirm, nil, nil, kz, &exL2X)
+var shhXR = f("Schedules", &iGieg, &mGieg, nil, kL, &ehhXR)
+var sIaEm = f("Tags", &ioKcR, &moKcR, nil, kL, &eIaEm)
+var slR6Z = s(&ilR6Z, &mlR6Z, nil, kT, &elR6Z)
+var sR2Cy = f("SnapshotPolicy", &im5pm, &mm5pm, nil, kT, &eR2Cy)
+var sthxk = s(&ithxk, &mthxk, nil, kT, &ethxk)
+var sFGPC = f("ActiveDirectoryConfiguration", &ija4i, &mja4i, nil, kT, &eFGPC)
+var scTHh = f("ClientRequestToken", &idzfO, nil, nil, ks, &ecTHh)
+var sDiU6 = f("FileSystemId", &iujoM, nil, nil, ks, &eDiU6)
+var sB0Zg = f("Name", &iSe0e, nil, nil, ks, &eB0Zg)
+var sdlDz = f("SvmAdminPassword", &iTYGh, nil, &t4, ks, &edlDz)
+var sbjbt = f("Tags", &ioKcR, &moKcR, nil, kL, &ebjbt)
+var scLxR = f("RootVolumeSecurityStyle", &iAiqn, &mAiqn, nil, ke, &ecLxR)
+var s4BVM = s(&i4BVM, &m4BVM, nil, kT, &e4BVM)
+var s7eVC = f("StorageVirtualMachine", &ivQJ5, &mvQJ5, nil, kT, &e7eVC)
+var suo9c = s(&iuo9c, &muo9c, nil, kT, &euo9c)
+var sDWDc = f("ClientRequestToken", &idzfO, nil, nil, ks, &eDWDc)
+var suwUA = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &euwUA)
+var seKpZ = f("PeerSvmName", &ilb4S, nil, nil, ks, &eeKpZ)
+var sEWOW = f("PeerClusterName", &iwfMW, nil, nil, ks, &eEWOW)
+var spkN5 = f("Applications", &iOgMK, &mOgMK, nil, kL, &epkN5)
+var sL9J0 = f("PeerSvmAlias", &i3WTO, nil, nil, ks, &eL9J0)
+var s0Hwz = f("Tags", &ioKcR, &moKcR, nil, kL, &e0Hwz)
+var sKbsG = s(&iKbsG, &mKbsG, nil, kT, &eKbsG)
+var sfTBb = f("StorageVirtualMachinePeer", &ih2JN, &mh2JN, nil, kT, &efTBb)
+var sP8yU = s(&iP8yU, &mP8yU, nil, kT, &eP8yU)
+var sYEfd = f("BackupId", &ivY7e, nil, nil, ks, &eYEfd)
+var soLcv = f("ClientRequestToken", &idzfO, nil, nil, ks, &eoLcv)
+var sW2Tl = f("Name", &isUSZ, nil, nil, ks, &eW2Tl)
+var spDl3 = f("OntapConfiguration", &ilE3e, &mlE3e, nil, kT, &epDl3)
+var scS09 = f("Tags", &ioKcR, &moKcR, nil, kL, &ecS09)
+var seuYN = s(&ieuYN, &meuYN, nil, kT, &eeuYN)
+var sNPqd = f("Volume", &iFsTX, &mFsTX, nil, kT, &eNPqd)
+var seNXf = s(&ieNXf, &meNXf, nil, kT, &eeNXf)
+var sbC4x = f("ClientRequestToken", &idzfO, nil, nil, ks, &ebC4x)
+var szvP1 = f("VolumeType", &iTMdS, &mTMdS, nil, ke, &ezvP1)
+var siV2l = f("Name", &isUSZ, nil, nil, ks, &eiV2l)
+var sAjSg = f("OntapConfiguration", &ilE3e, &mlE3e, nil, kT, &eAjSg)
+var sOGaI = f("Tags", &ioKcR, &moKcR, nil, kL, &eOGaI)
+var soPS6 = f("OpenZFSConfiguration", &iwDOL, &mwDOL, nil, kT, &eoPS6)
+var sTHL3 = s(&iTHL3, &mTHL3, nil, kT, &eTHL3)
+var s6BNQ = f("Volume", &iFsTX, &mFsTX, nil, kT, &e6BNQ)
+var sdvVC = s(&idvVC, &mdvVC, nil, kT, &edvVC)
+var sS8fl = f("BackupId", &ivY7e, nil, nil, ks, &eS8fl)
+var swon4 = f("ClientRequestToken", &idzfO, nil, nil, ks, &ewon4)
+var syegu = s(&iyegu, &myegu, nil, kT, &eyegu)
+var stw8I = f("BackupId", &ivY7e, nil, nil, ks, &etw8I)
+var sNpko = f("Lifecycle", &iWOgd, &mWOgd, nil, ke, &eNpko)
+var seIUE = s(&ieIUE, &meIUE, nil, kT, &eeIUE)
+var spSmg = f("ClientRequestToken", &idzfO, nil, nil, ks, &epSmg)
+var sxUUu = f("ClusterPeerId", &i1vX2, nil, nil, ks, &exUUu)
+var sK4CP = s(&iK4CP, &mK4CP, nil, kT, &eK4CP)
+var swheP = f("ClusterPeerId", &i1vX2, nil, nil, ks, &ewheP)
+var s17pV = f("Lifecycle", &i2F8C, &m2F8C, nil, ke, &e17pV)
+var smTtP = s(&imTtP, &mmTtP, nil, kT, &emTtP)
+var sTRfY = f("AssociationId", &i9xle, nil, nil, ks, &eTRfY)
+var sXS74 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eXS74)
+var seY3V = f("DeleteDataInFileSystem", &iGRC4, nil, nil, kz, &eeY3V)
+var sprk4 = s(&iprk4, &mprk4, nil, kT, &eprk4)
+var skbof = f("AssociationId", &i9xle, nil, nil, ks, &ekbof)
+var stwHh = f("Lifecycle", &iNGe4, &mNGe4, nil, ke, &etwHh)
+var soxZx = f("DeleteDataInFileSystem", &iGRC4, nil, nil, kz, &eoxZx)
+var sTXwN = s(&iTXwN, &mTXwN, nil, kT, &eTXwN)
+var su87L = f("FileCacheId", &izLaU, nil, nil, ks, &eu87L)
+var sZNLm = f("ClientRequestToken", &idzfO, nil, nil, ks, &eZNLm)
+var sLiei = s(&iLiei, &mLiei, nil, kT, &eLiei)
+var s9ysD = f("FileCacheId", &izLaU, nil, nil, ks, &e9ysD)
+var sHQad = f("Lifecycle", &ieDBB, &meDBB, nil, ke, &eHQad)
+var s10jJ = s(&i10jJ, &m10jJ, nil, kT, &e10jJ)
+var sXhgv = f("FileSystemId", &iujoM, nil, nil, ks, &eXhgv)
+var sQ6zL = f("ClientRequestToken", &idzfO, nil, nil, ks, &eQ6zL)
+var sWllt = f("WindowsConfiguration", &i3F4A, &m3F4A, nil, kT, &eWllt)
+var se5Ec = f("LustreConfiguration", &ixV1Y, &mxV1Y, nil, kT, &ee5Ec)
+var sfBKx = f("OpenZFSConfiguration", &irOrY, &mrOrY, nil, kT, &efBKx)
+var snKFz = s(&inKFz, &mnKFz, nil, kT, &enKFz)
+var svOZQ = f("FileSystemId", &iujoM, nil, nil, ks, &evOZQ)
+var sY1nT = f("Lifecycle", &iWvhz, &mWvhz, nil, ke, &eY1nT)
+var szLHw = f("WindowsResponse", &iDIev, &mDIev, nil, kT, &ezLHw)
+var s4bVp = f("LustreResponse", &i4uYE, &m4uYE, nil, kT, &e4bVp)
+var sJCWS = f("OpenZFSResponse", &iHMZp, &mHMZp, nil, kT, &eJCWS)
+var sOEsB = s(&iOEsB, &mOEsB, nil, kT, &eOEsB)
+var sLakz = f("ClientRequestToken", &idzfO, nil, nil, ks, &eLakz)
+var sU0GD = f("SnapmirrorPolicyId", &ilniE, nil, nil, ks, &eU0GD)
+var s6zFf = s(&i6zFf, &m6zFf, nil, kT, &e6zFf)
+var sMiO4 = f("SnapmirrorPolicyId", &ilniE, nil, nil, ks, &eMiO4)
+var sylCC = f("Lifecycle", &i5t5h, &m5t5h, nil, ke, &eylCC)
+var seXLI = s(&ieXLI, &meXLI, nil, kT, &eeXLI)
+var sfRt4 = f("ClientRequestToken", &idzfO, nil, nil, ks, &efRt4)
+var sxuwt = f("SnapmirrorRelationshipId", &iNLe5, nil, nil, ks, &exuwt)
+var sP7Hb = s(&iP7Hb, &mP7Hb, nil, kT, &eP7Hb)
+var spR5S = f("SnapmirrorRelationshipId", &iNLe5, nil, nil, ks, &epR5S)
+var sk1jk = f("Lifecycle", &iMAqr, &mMAqr, nil, ke, &ek1jk)
+var sCIUq = s(&iCIUq, &mCIUq, nil, kT, &eCIUq)
+var sJehw = f("ClientRequestToken", &idzfO, nil, nil, ks, &eJehw)
+var sFBbV = f("SnapshotId", &iTo43, nil, nil, ks, &eFBbV)
+var sEmZM = s(&iEmZM, &mEmZM, nil, kT, &eEmZM)
+var ssFsG = f("SnapshotId", &iTo43, nil, nil, ks, &esFsG)
+var s4vOz = f("Lifecycle", &iOUpU, &mOUpU, nil, ke, &e4vOz)
+var sZziO = s(&iZziO, &mZziO, nil, kT, &eZziO)
+var shiIH = f("ClientRequestToken", &idzfO, nil, nil, ks, &ehiIH)
+var s377P = f("SnapshotPolicyId", &iqJAj, nil, nil, ks, &e377P)
+var spw7A = s(&ipw7A, &mpw7A, nil, kT, &epw7A)
+var sbDoj = f("SnapshotPolicyId", &iqJAj, nil, nil, ks, &ebDoj)
+var scwwH = f("Lifecycle", &iX8fs, &mX8fs, nil, ke, &ecwwH)
+var sOTDe = s(&iOTDe, &mOTDe, nil, kT, &eOTDe)
+var sdrMz = f("ClientRequestToken", &idzfO, nil, nil, ks, &edrMz)
+var sbja8 = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &ebja8)
+var s4g7v = s(&i4g7v, &m4g7v, nil, kT, &e4g7v)
+var swbb0 = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &ewbb0)
+var s5Az9 = f("Lifecycle", &iGu3D, &mGu3D, nil, ke, &e5Az9)
+var sNJWp = s(&iNJWp, &mNJWp, nil, kT, &eNJWp)
+var sVxHo = f("ClientRequestToken", &idzfO, nil, nil, ks, &eVxHo)
+var smDgC = f("StorageVirtualMachinePeerId", &iEVR0, nil, nil, ks, &emDgC)
+var sjTyH = s(&ijTyH, &mjTyH, nil, kT, &ejTyH)
+var sdR3Q = f("StorageVirtualMachinePeerId", &iEVR0, nil, nil, ks, &edR3Q)
+var sHxKW = f("Lifecycle", &i9pHm, &m9pHm, nil, ke, &eHxKW)
+var s20Lf = s(&i20Lf, &m20Lf, nil, kT, &e20Lf)
+var saC0a = f("ClientRequestToken", &idzfO, nil, nil, ks, &eaC0a)
+var sbo8f = f("VolumeId", &iGHAY, nil, nil, ks, &ebo8f)
+var sxZJq = f("OntapConfiguration", &ihGSS, &mhGSS, nil, kT, &exZJq)
+var s3uof = f("OpenZFSConfiguration", &isj5c, &msj5c, nil, kT, &e3uof)
+var sXW1H = s(&iXW1H, &mXW1H, nil, kT, &eXW1H)
+var szKxR = f("VolumeId", &iGHAY, nil, nil, ks, &ezKxR)
+var slPu6 = f("Lifecycle", &iOKY5, &mOKY5, nil, ke, &elPu6)
+var s59k1 = f("OntapResponse", &iLuox, &mLuox, nil, kT, &e59k1)
+var sNFZA = s(&iNFZA, &mNFZA, nil, kT, &eNFZA)
+var sqJc5 = f("BackupIds", &izbsD, &mzbsD, nil, kL, &eqJc5)
+var sQR77 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eQR77)
+var ss5FC = f("MaxResults", &iXYwW, nil, nil, ki, &es5FC)
+var sSRLY = f("NextToken", &iEW8R, nil, nil, ks, &eSRLY)
+var sEEYZ = s(&iEEYZ, &mEEYZ, nil, kT, &eEEYZ)
+var s4Juh = f("Backups", &iPyyt, &mPyyt, nil, kL, &e4Juh)
+var sDeMA = f("NextToken", &iEW8R, nil, nil, ks, &eDeMA)
+var sMQw0 = s(&iMQw0, &mMQw0, nil, kT, &eMQw0)
+var snvT6 = f("ClusterPeerIds", &isfBn, &msfBn, nil, kL, &envT6)
+var sRDsM = f("Filters", &iGNhC, &mGNhC, nil, kL, &eRDsM)
+var sxyt8 = f("MaxResults", &iXYwW, nil, nil, ki, &exyt8)
+var selll = f("NextToken", &iEW8R, nil, nil, ks, &eelll)
+var sRgpg = s(&iRgpg, &mRgpg, nil, kT, &eRgpg)
+var sDPbk = f("ClusterPeers", &iZ7sw, &mZ7sw, nil, kL, &eDPbk)
+var sU4v7 = f("NextToken", &iEW8R, nil, nil, ks, &eU4v7)
+var sEF9F = s(&iEF9F, &mEF9F, nil, kT, &eEF9F)
+var sQgrS = f("AssociationIds", &iPBkf, &mPBkf, nil, kL, &eQgrS)
+var sjGdB = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &ejGdB)
+var szwxK = f("MaxResults", &iNjzc, nil, nil, ki, &ezwxK)
+var scquQ = f("NextToken", &iEW8R, nil, nil, ks, &ecquQ)
+var sk4Z5 = s(&ik4Z5, &mk4Z5, nil, kT, &ek4Z5)
+var sUsLc = f("Associations", &inHcP, &mnHcP, nil, kL, &eUsLc)
+var srKWi = f("NextToken", &iEW8R, nil, nil, ks, &erKWi)
+var sDLuQ = s(&iDLuQ, &mDLuQ, nil, kT, &eDLuQ)
+var sSieh = f("TaskIds", &i69EH, &m69EH, nil, kL, &eSieh)
+var sscHX = f("Filters", &iMoaS, &mMoaS, nil, kL, &escHX)
+var sX2yW = f("MaxResults", &iXYwW, nil, nil, ki, &eX2yW)
+var sTcBa = f("NextToken", &iEW8R, nil, nil, ks, &eTcBa)
+var slEyc = s(&ilEyc, &mlEyc, nil, kT, &elEyc)
+var senB8 = f("DataRepositoryTasks", &iWSEb, &mWSEb, nil, kL, &eenB8)
+var stYNp = f("NextToken", &iEW8R, nil, nil, ks, &etYNp)
+var s1j2Q = s(&i1j2Q, &m1j2Q, nil, kT, &e1j2Q)
+var sMejE = f("FileCacheIds", &iTku1, &mTku1, nil, kL, &eMejE)
+var sTA8e = f("MaxResults", &iXYwW, nil, nil, ki, &eTA8e)
+var sUpgX = f("NextToken", &iEW8R, nil, nil, ks, &eUpgX)
+var s0vvw = s(&i0vvw, &m0vvw, nil, kT, &e0vvw)
+var sBxxX = f("FileCaches", &iGhTk, &mGhTk, nil, kL, &eBxxX)
+var sDykS = f("NextToken", &iEW8R, nil, nil, ks, &eDykS)
+var swlha = s(&iwlha, &mwlha, nil, kT, &ewlha)
+var sz53R = f("ClientRequestToken", &idzfO, nil, nil, ks, &ez53R)
+var sEBKc = f("FileSystemId", &iujoM, nil, nil, ks, &eEBKc)
+var s3jGg = f("MaxResults", &iXYwW, nil, nil, ki, &e3jGg)
+var shRYU = f("NextToken", &iEW8R, nil, nil, ks, &ehRYU)
+var sFMDf = s(&iFMDf, &mFMDf, nil, kT, &eFMDf)
+var sO0pu = f("Aliases", &ik2R3, &mk2R3, nil, kL, &eO0pu)
+var spF4w = f("NextToken", &iEW8R, nil, nil, ks, &epF4w)
+var stCim = s(&itCim, &mtCim, nil, kT, &etCim)
+var s9tDY = f("FileSystemIds", &iEYXG, &mEYXG, nil, kL, &e9tDY)
+var sRpeu = f("MaxResults", &iXYwW, nil, nil, ki, &eRpeu)
+var shCaJ = f("NextToken", &iEW8R, nil, nil, ks, &ehCaJ)
+var sZ2f1 = s(&iZ2f1, &mZ2f1, nil, kT, &eZ2f1)
+var sn88j = f("FileSystems", &i5IJB, &m5IJB, nil, kL, &en88j)
+var s8P60 = f("NextToken", &iEW8R, nil, nil, ks, &e8P60)
+var s9Lrm = s(&i9Lrm, &m9Lrm, nil, kT, &e9Lrm)
+var sioOZ = f("Names", &i3r0d, &m3r0d, nil, kL, &eioOZ)
+var sFXEt = f("Filters", &igTjG, &mgTjG, nil, kL, &eFXEt)
+var sbUfN = f("MaxResults", &iXYwW, nil, nil, ki, &ebUfN)
+var smIS9 = f("NextToken", &iEW8R, nil, nil, ks, &emIS9)
+var s7SrA = s(&i7SrA, &m7SrA, nil, kT, &e7SrA)
+var sH0Vl = f("S3AccessPointAttachments", &irZXm, &mrZXm, nil, kL, &eH0Vl)
+var sa75r = f("NextToken", &iEW8R, nil, nil, ks, &ea75r)
+var s3Qac = s(&i3Qac, nil, nil, kT, &e3Qac)
+var sa7ZO = s(&ia7ZO, &ma7ZO, nil, kT, &ea7ZO)
+var sERMK = f("EnableFsxRouteTableUpdatesFromParticipantAccounts", &icXbX, nil, nil, ks, &eERMK)
+var sAfQQ = s(&iAfQQ, &mAfQQ, nil, kT, &eAfQQ)
+var s26Ia = f("SnapmirrorPolicyIds", &i0dlu, &m0dlu, nil, kL, &e26Ia)
+var shhqW = f("Filters", &iGZPE, &mGZPE, nil, kL, &ehhqW)
+var svtuC = f("MaxResults", &iXYwW, nil, nil, ki, &evtuC)
+var sCMo8 = f("NextToken", &iEW8R, nil, nil, ks, &eCMo8)
+var s0Nyr = s(&i0Nyr, &m0Nyr, nil, kT, &e0Nyr)
+var swrxb = f("SnapmirrorPolicies", &iafUM, &mafUM, nil, kL, &ewrxb)
+var sEIqa = f("NextToken", &iEW8R, nil, nil, ks, &eEIqa)
+var spdA9 = s(&ipdA9, &mpdA9, nil, kT, &epdA9)
+var saYpO = f("SnapmirrorRelationshipIds", &ipx9M, &mpx9M, nil, kL, &eaYpO)
+var s8g0F = f("Filters", &iUelg, &mUelg, nil, kL, &e8g0F)
+var s998m = f("MaxResults", &iXYwW, nil, nil, ki, &e998m)
+var sSBSM = f("NextToken", &iEW8R, nil, nil, ks, &eSBSM)
+var sT1CR = s(&iT1CR, &mT1CR, nil, kT, &eT1CR)
+var s7qQE = f("SnapmirrorRelationships", &iVecr, &mVecr, nil, kL, &e7qQE)
+var s7UsT = f("NextToken", &iEW8R, nil, nil, ks, &e7UsT)
+var sAPGm = s(&iAPGm, &mAPGm, nil, kT, &eAPGm)
+var sjlkN = f("SnapshotPolicyIds", &iTQ7v, &mTQ7v, nil, kL, &ejlkN)
+var s0deE = f("Filters", &igWGQ, &mgWGQ, nil, kL, &e0deE)
+var sK0y8 = f("MaxResults", &iXYwW, nil, nil, ki, &eK0y8)
+var ss1tQ = f("NextToken", &iEW8R, nil, nil, ks, &es1tQ)
+var svz68 = s(&ivz68, &mvz68, nil, kT, &evz68)
+var sZuDY = f("SnapshotPolicies", &iz4UO, &mz4UO, nil, kL, &eZuDY)
+var sCOz3 = f("NextToken", &iEW8R, nil, nil, ks, &eCOz3)
+var sVMxS = s(&iVMxS, &mVMxS, nil, kT, &eVMxS)
+var smDiU = f("SnapshotIds", &iKBRJ, &mKBRJ, nil, kL, &emDiU)
+var sW1Wu = f("Filters", &iqFUV, &mqFUV, nil, kL, &eW1Wu)
+var s6Ovj = f("MaxResults", &iXYwW, nil, nil, ki, &e6Ovj)
+var sUGWz = f("NextToken", &iEW8R, nil, nil, ks, &eUGWz)
+var skftF = f("IncludeShared", &iTs97, nil, nil, kz, &ekftF)
+var s64lv = s(&i64lv, &m64lv, nil, kT, &e64lv)
+var sNTha = f("Snapshots", &iiZQz, &miZQz, nil, kL, &eNTha)
+var stnBC = f("NextToken", &iEW8R, nil, nil, ks, &etnBC)
+var ssvDh = s(&isvDh, &msvDh, nil, kT, &esvDh)
+var se9U0 = f("StorageVirtualMachinePeerIds", &iyP4F, &myP4F, nil, kL, &ee9U0)
+var soRVo = f("Filters", &iql56, &mql56, nil, kL, &eoRVo)
+var sdIKh = f("MaxResults", &iXYwW, nil, nil, ki, &edIKh)
+var siQdT = f("NextToken", &iEW8R, nil, nil, ks, &eiQdT)
+var sFLN2 = s(&iFLN2, &mFLN2, nil, kT, &eFLN2)
+var sIGs2 = f("StorageVirtualMachinePeers", &isI1o, &msI1o, nil, kL, &eIGs2)
+var sHLn0 = f("NextToken", &iEW8R, nil, nil, ks, &eHLn0)
+var sOxRm = s(&iOxRm, &mOxRm, nil, kT, &eOxRm)
+var se9gt = f("StorageVirtualMachineIds", &imhHV, &mmhHV, nil, kL, &ee9gt)
+var sv8qD = f("Filters", &ikAC1, &mkAC1, nil, kL, &ev8qD)
+var sv6d7 = f("MaxResults", &iXYwW, nil, nil, ki, &ev6d7)
+var s11BF = f("NextToken", &iEW8R, nil, nil, ks, &e11BF)
+var sgKsp = s(&igKsp, &mgKsp, nil, kT, &egKsp)
+var s4Gek = f("StorageVirtualMachines", &i8cwD, &m8cwD, nil, kL, &e4Gek)
+var sPkir = f("NextToken", &iEW8R, nil, nil, ks, &ePkir)
+var szqar = s(&izqar, &mzqar, nil, kT, &ezqar)
+var sLtgE = f("VolumeIds", &iZ9uo, &mZ9uo, nil, kL, &eLtgE)
+var sPDH6 = f("Filters", &iUwdk, &mUwdk, nil, kL, &ePDH6)
+var sCIyp = f("MaxResults", &iXYwW, nil, nil, ki, &eCIyp)
+var sElYI = f("NextToken", &iEW8R, nil, nil, ks, &eElYI)
+var s8UYl = s(&i8UYl, &m8UYl, nil, kT, &e8UYl)
+var s5y9k = f("Volumes", &iYemX, &mYemX, nil, kL, &e5y9k)
+var smQD1 = f("NextToken", &iEW8R, nil, nil, ks, &emQD1)
+var soRtT = s(&ioRtT, &moRtT, nil, kT, &eoRtT)
+var sP4xW = f("ClientRequestToken", &idzfO, nil, nil, ks, &eP4xW)
+var sa7Yp = f("Name", &id0Ue, nil, nil, ks, &ea7Yp)
+var sEWer = s(&iEWer, &mEWer, nil, kT, &eEWer)
+var scia5 = f("Lifecycle", &iBRuo, &mBRuo, nil, ke, &ecia5)
+var s5KiO = f("Name", &id0Ue, nil, nil, ks, &e5KiO)
+var sV7Nn = s(&iV7Nn, &mV7Nn, nil, kT, &eV7Nn)
+var sxgr9 = f("ClientRequestToken", &idzfO, nil, nil, ks, &exgr9)
+var s99E4 = f("FileSystemId", &iujoM, nil, nil, ks, &e99E4)
+var sHboE = f("Aliases", &irLWj, &mrLWj, nil, kL, &eHboE)
+var sXNxL = s(&iXNxL, &mXNxL, nil, kT, &eXNxL)
+var sAtFN = f("Aliases", &ik2R3, &mk2R3, nil, kL, &eAtFN)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &iOvvl, nil, nil, ks, &eDOAh)
+var sgT4H = f("MaxResults", &iXYwW, nil, nil, ki, &egT4H)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var s9eDx = s(&i9eDx, &m9eDx, nil, kT, &e9eDx)
+var sPrmg = f("FileSystemId", &iujoM, nil, nil, ks, &ePrmg)
+var sabLq = f("ClientRequestToken", &idzfO, nil, nil, ks, &eabLq)
+var sIwQx = s(&iIwQx, &mIwQx, nil, kT, &eIwQx)
+var sIQrn = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &eIQrn)
+var s71ob = s(&i71ob, &m71ob, nil, kT, &e71ob)
+var soGWU = f("ClientRequestToken", &idzfO, nil, nil, ks, &eoGWU)
+var sKyfU = f("VolumeId", &iGHAY, nil, nil, ks, &eKyfU)
+var sjQTw = f("SnapshotId", &iTo43, nil, nil, ks, &ejQTw)
+var s3b55 = f("Options", &ia0eM, &ma0eM, nil, kL, &e3b55)
+var sWAcY = s(&iWAcY, &mWAcY, nil, kT, &eWAcY)
+var sv8mg = f("VolumeId", &iGHAY, nil, nil, ks, &ev8mg)
+var stC79 = f("Lifecycle", &iOKY5, &mOKY5, nil, ke, &etC79)
+var sRWKY = f("AdministrativeActions", &itfAf, &mtfAf, nil, kL, &eRWKY)
+var s7L70 = s(&i7L70, &m7L70, nil, kT, &e7L70)
+var sOnNW = f("ClientRequestToken", &idzfO, nil, nil, ks, &eOnNW)
+var sMcWy = f("FileSystemId", &iujoM, nil, nil, ks, &eMcWy)
+var sEsDy = s(&iEsDy, &mEsDy, nil, kT, &eEsDy)
+var s7WJN = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &e7WJN)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &iOvvl, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &iOvvl, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s0fqF = s(&i0fqF, &m0fqF, nil, kT, &e0fqF)
+var suCcz = f("ClientRequestToken", &idzfO, nil, nil, ks, &euCcz)
+var szm4p = f("ClusterPeerId", &i1vX2, nil, nil, ks, &ezm4p)
+var sowUz = f("PeerClusterName", &iwfMW, nil, nil, ks, &eowUz)
+var sPOso = f("PeerAddresses", &iYbpY, &mYbpY, nil, kL, &ePOso)
+var sNQjl = s(&iNQjl, &mNQjl, nil, kT, &eNQjl)
+var stMwm = f("ClusterPeer", &i7eyS, &m7eyS, nil, kT, &etMwm)
+var sRexn = s(&iRexn, &mRexn, nil, kT, &eRexn)
+var sR65q = f("AssociationId", &i9xle, nil, nil, ks, &eR65q)
+var sHsZp = f("ClientRequestToken", &idzfO, nil, nil, ks, &eHsZp)
+var suXI9 = f("ImportedFileChunkSize", &i11HC, nil, nil, ki, &euXI9)
+var spVfH = f("S3", &iCYTK, &mCYTK, nil, kT, &epVfH)
+var sK8Vt = s(&iK8Vt, &mK8Vt, nil, kT, &eK8Vt)
+var sc7uS = f("Association", &iG5OW, &mG5OW, nil, kT, &ec7uS)
+var sN1ob = s(&iN1ob, &mN1ob, nil, kT, &eN1ob)
+var sEfcV = f("FileCacheId", &izLaU, nil, nil, ks, &eEfcV)
+var sLZC0 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eLZC0)
+var sOLUM = f("LustreConfiguration", &izMNJ, &mzMNJ, nil, kT, &eOLUM)
+var sPyj1 = s(&iPyj1, &mPyj1, nil, kT, &ePyj1)
+var sSOW9 = f("FileCache", &iMUbN, &mMUbN, nil, kT, &eSOW9)
+var sgL08 = s(&igL08, &mgL08, nil, kT, &egL08)
+var sudrI = f("FileSystemId", &iujoM, nil, nil, ks, &eudrI)
+var scWA8 = f("ClientRequestToken", &idzfO, nil, nil, ks, &ecWA8)
+var sQM1O = f("StorageCapacity", &iNW8Z, nil, nil, ki, &eQM1O)
+var sezTn = f("WindowsConfiguration", &i8p0S, &m8p0S, nil, kT, &eezTn)
+var sDKne = f("LustreConfiguration", &iiahr, &miahr, nil, kT, &eDKne)
+var swuh3 = f("OntapConfiguration", &iHK5W, &mHK5W, nil, kT, &ewuh3)
+var sOKWJ = f("OpenZFSConfiguration", &i2x7G, &m2x7G, nil, kT, &eOKWJ)
+var sOj8P = f("StorageType", &iTJng, &mTJng, nil, ke, &eOj8P)
+var sQTrw = f("FileSystemTypeVersion", &iPNaO, nil, nil, ks, &eQTrw)
+var sOZFo = f("NetworkType", &iK960, &mK960, nil, ke, &eOZFo)
+var sUK9o = s(&iUK9o, &mUK9o, nil, kT, &eUK9o)
+var sePiY = f("FileSystem", &i9ilQ, &m9ilQ, nil, kT, &eePiY)
+var snjqM = s(&injqM, &mnjqM, nil, kT, &enjqM)
+var sbFc7 = f("EnableFsxRouteTableUpdatesFromParticipantAccounts", &icXbX, nil, nil, ks, &ebFc7)
+var sPRU9 = f("ClientRequestToken", &idzfO, nil, nil, ks, &ePRU9)
+var svcDw = s(&ivcDw, &mvcDw, nil, kT, &evcDw)
+var sQAcN = f("EnableFsxRouteTableUpdatesFromParticipantAccounts", &icXbX, nil, nil, ks, &eQAcN)
+var spxbT = s(&ipxbT, &mpxbT, nil, kT, &epxbT)
+var siGSh = f("ClientRequestToken", &idzfO, nil, nil, ks, &eiGSh)
+var sIMdW = f("SnapmirrorPolicyId", &ilniE, nil, nil, ks, &eIMdW)
+var sdC3F = f("RetentionRules", &iKspH, &mKspH, nil, kL, &edC3F)
+var syTkY = f("TransferSchedule", &iuQQS, nil, nil, ks, &eyTkY)
+var sqCHI = f("NetworkCompressionEnabled", &iTirm, nil, nil, kz, &eqCHI)
+var slSmw = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &elSmw)
+var svzxT = s(&ivzxT, &mvzxT, nil, kT, &evzxT)
+var s1IXI = f("SnapmirrorPolicy", &iYq5k, &mYq5k, nil, kT, &e1IXI)
+var sQ5rP = s(&iQ5rP, &mQ5rP, nil, kT, &eQ5rP)
+var sRF8Y = f("ClientRequestToken", &idzfO, nil, nil, ks, &eRF8Y)
+var sXU62 = f("SnapmirrorRelationshipId", &iNLe5, nil, nil, ks, &eXU62)
+var sXEuM = f("PolicyId", &ilniE, nil, nil, ks, &eXEuM)
+var sa5YR = f("TransferSchedule", &iuQQS, nil, nil, ks, &ea5YR)
+var ssWar = f("ThrottleInKbps", &iSyB9, nil, nil, kl, &esWar)
+var s7jb6 = f("State", &iWRCD, &mWRCD, nil, ke, &e7jb6)
+var srykJ = s(&irykJ, &mrykJ, nil, kT, &erykJ)
+var sR70P = f("SnapmirrorRelationship", &iXc3R, &mXc3R, nil, kT, &eR70P)
+var sEhwq = s(&iEhwq, &mEhwq, nil, kT, &eEhwq)
+var slE95 = f("ClientRequestToken", &idzfO, nil, nil, ks, &elE95)
+var ssY2y = f("Name", &ivd2I, nil, nil, ks, &esY2y)
+var sXoVo = f("SnapshotId", &iTo43, nil, nil, ks, &eXoVo)
+var skiK2 = f("OntapConfiguration", &i1hgb, &m1hgb, nil, kT, &ekiK2)
+var setmk = s(&ietmk, &metmk, nil, kT, &eetmk)
+var sSigi = f("Snapshot", &ia3JT, &ma3JT, nil, kT, &eSigi)
+var sLswM = s(&iLswM, &mLswM, nil, kT, &eLswM)
+var sCqNC = f("ClientRequestToken", &idzfO, nil, nil, ks, &eCqNC)
+var sWnNk = f("SnapshotPolicyId", &iqJAj, nil, nil, ks, &eWnNk)
+var sEVFu = f("Enabled", &iTirm, nil, nil, kz, &eEVFu)
+var sFS2j = s(&iFS2j, &mFS2j, nil, kT, &eFS2j)
+var sVklA = f("SnapshotPolicy", &im5pm, &mm5pm, nil, kT, &eVklA)
+var sEyeT = s(&iEyeT, &mEyeT, nil, kT, &eEyeT)
+var s9iaU = f("ActiveDirectoryConfiguration", &iaeoV, &maeoV, nil, kT, &e9iaU)
+var sCCl3 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eCCl3)
+var spE9k = f("StorageVirtualMachineId", &iA2RR, nil, nil, ks, &epE9k)
+var s8ckY = f("SvmAdminPassword", &iTYGh, nil, &t4, ks, &e8ckY)
+var sYE2i = s(&iYE2i, &mYE2i, nil, kT, &eYE2i)
+var shMAJ = f("StorageVirtualMachine", &ivQJ5, &mvQJ5, nil, kT, &ehMAJ)
+var s8DAj = s(&i8DAj, &m8DAj, nil, kT, &e8DAj)
+var sPrBl = f("ClientRequestToken", &idzfO, nil, nil, ks, &ePrBl)
+var sX60m = f("StorageVirtualMachinePeerId", &iEVR0, nil, nil, ks, &eX60m)
+var sg2mm = f("Applications", &iOgMK, &mOgMK, nil, kL, &eg2mm)
+var sgx8o = f("PeerSvmAlias", &i3WTO, nil, nil, ks, &egx8o)
+var sfwYL = f("State", &iqH83, &mqH83, nil, ke, &efwYL)
+var sWLsQ = s(&iWLsQ, &mWLsQ, nil, kT, &eWLsQ)
+var sqkDI = f("StorageVirtualMachinePeer", &ih2JN, &mh2JN, nil, kT, &eqkDI)
+var sXv0P = s(&iXv0P, &mXv0P, nil, kT, &eXv0P)
+var sNukk = f("ClientRequestToken", &idzfO, nil, nil, ks, &eNukk)
+var s356N = f("VolumeId", &iGHAY, nil, nil, ks, &e356N)
+var sh6dX = f("OntapConfiguration", &iHElw, &mHElw, nil, kT, &eh6dX)
+var s2zy4 = f("Name", &isUSZ, nil, nil, ks, &e2zy4)
+var s0E6m = f("OpenZFSConfiguration", &iUJfQ, &mUJfQ, nil, kT, &e0E6m)
+var s1x6j = s(&i1x6j, &m1x6j, nil, kT, &e1x6j)
+var srWOl = f("Volume", &iFsTX, &mFsTX, nil, kT, &erWOl)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	s5xq8 = f("member", &iPsd3, &mPsd3, nil, kT, &e5xq8)
+}
+
+var AssociateFileSystemAliases = &s1SOW
+
+var CancelDataRepositoryTask = &sYv9A
+
+var CopyBackup = &syh96
+
+var CopySnapshotAndUpdateVolume = &sU6lp
+
+var CreateAndAttachS3AccessPoint = &sU1Dc
+
+var CreateBackup = &ssAaD
+
+var CreateClusterPeer = &sIbbG
+
+var CreateDataRepositoryAssociation = &sXEct
+
+var CreateDataRepositoryTask = &st0A7
+
+var CreateFileCache = &sN3Jn
+
+var CreateFileSystem = &sMHFx
+
+var CreateFileSystemFromBackup = &sWr9N
+
+var CreateSnapmirrorPolicy = &s3gzE
+
+var CreateSnapmirrorRelationship = &skRrw
+
+var CreateSnapshot = &sJjzZ
+
+var CreateSnapshotPolicy = &sVYge
+
+var CreateStorageVirtualMachine = &s2v0X
+
+var CreateStorageVirtualMachinePeer = &skOZ5
+
+var CreateVolume = &saK1f
+
+var CreateVolumeFromBackup = &sMHKk
+
+var DeleteBackup = &sHH2Q
+
+var DeleteClusterPeer = &sWiil
+
+var DeleteDataRepositoryAssociation = &s3Zh4
+
+var DeleteFileCache = &s8J85
+
+var DeleteFileSystem = &sKH5g
+
+var DeleteSnapmirrorPolicy = &sipkt
+
+var DeleteSnapmirrorRelationship = &sC0ai
+
+var DeleteSnapshot = &s8VSY
+
+var DeleteSnapshotPolicy = &sG7B0
+
+var DeleteStorageVirtualMachine = &sl3qd
+
+var DeleteStorageVirtualMachinePeer = &sbQjG
+
+var DeleteVolume = &swk3N
+
+var DescribeBackups = &siHJd
+
+var DescribeClusterPeers = &swSxn
+
+var DescribeDataRepositoryAssociations = &s8H9I
+
+var DescribeDataRepositoryTasks = &sG4lP
+
+var DescribeFileCaches = &sMdaG
+
+var DescribeFileSystemAliases = &s7dk0
+
+var DescribeFileSystems = &sBOO7
+
+var DescribeS3AccessPointAttachments = &saTgj
+
+var DescribeSharedVpcConfiguration = &sEYJg
+
+var DescribeSnapmirrorPolicies = &s9A2P
+
+var DescribeSnapmirrorRelationships = &sQT5X
+
+var DescribeSnapshotPolicies = &sEsAc
+
+var DescribeSnapshots = &sEsFM
+
+var DescribeStorageVirtualMachinePeers = &sxeUO
+
+var DescribeStorageVirtualMachines = &slPeP
+
+var DescribeVolumes = &sBRK7
+
+var DetachAndDeleteS3AccessPoint = &sj2IN
+
+var DisassociateFileSystemAliases = &s8oL1
+
+var ListTagsForResource = &sM9Sf
+
+var ReleaseFileSystemNfsV3Locks = &sPyPm
+
+var RestoreVolumeFromSnapshot = &sHeLV
+
+var StartMisconfiguredStateRecovery = &s7I9R
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateClusterPeer = &szMU6
+
+var UpdateDataRepositoryAssociation = &s5GVF
+
+var UpdateFileCache = &sIYgx
+
+var UpdateFileSystem = &scIWR
+
+var UpdateSharedVpcConfiguration = &stzzI
+
+var UpdateSnapmirrorPolicy = &sIOol
+
+var UpdateSnapmirrorRelationship = &sMEwK
+
+var UpdateSnapshot = &sgcm3
+
+var UpdateSnapshotPolicy = &sx3Gh
+
+var UpdateStorageVirtualMachine = &sGy3S
+
+var UpdateStorageVirtualMachinePeer = &sBeRl
+
+var UpdateVolume = &s90JX
+
+var _AWSSimbaAPIService_v20180301 = &s3Tjp
+
+var AccessPointAlreadyOwnedByYou = &sLbiG
+var AccessPointAlreadyOwnedByYou_ErrorCode = &sqSUe
+var AccessPointAlreadyOwnedByYou_Message = &szDOR
+
+var _AccessPointPolicy = &sIyn2
+
+var ActiveDirectoryBackupAttributes = &sWCGt
+var ActiveDirectoryBackupAttributes_DomainName = &s102O
+var ActiveDirectoryBackupAttributes_ActiveDirectoryId = &sgff8
+var ActiveDirectoryBackupAttributes_ResourceARN = &slvaX
+
+var ActiveDirectoryError = &sg5Kj
+var ActiveDirectoryError_ActiveDirectoryId = &sXLNY
+var ActiveDirectoryError_Type = &sHRAu
+var ActiveDirectoryError_Message = &ssNc8
+
+var ActiveDirectoryErrorType = &seIif
+var ActiveDirectoryErrorType_DOMAIN_NOT_FOUND = &sfZb0
+var ActiveDirectoryErrorType_INCOMPATIBLE_DOMAIN_MODE = &sBQms
+var ActiveDirectoryErrorType_WRONG_VPC = &soHrg
+var ActiveDirectoryErrorType_INVALID_NETWORK_TYPE = &s4ylp
+var ActiveDirectoryErrorType_INVALID_DOMAIN_STAGE = &skXTb
+
+var _ActiveDirectoryFullyQualifiedName = &sTMFi
+
+var AdministrativeAction = &sPsd3
+var AdministrativeAction_AdministrativeActionType = &sTwX5
+var AdministrativeAction_ProgressPercent = &sCWjk
+var AdministrativeAction_RequestTime = &sNNip
+var AdministrativeAction_Status = &sErqW
+var AdministrativeAction_TargetFileSystemValues = &sKdz6
+var AdministrativeAction_FailureDetails = &szP1L
+var AdministrativeAction_TargetVolumeValues = &sTv5p
+var AdministrativeAction_TargetSnapshotValues = &s0UIC
+var AdministrativeAction_TotalTransferBytes = &sBKWs
+var AdministrativeAction_RemainingTransferBytes = &s6hUT
+var AdministrativeAction_Message = &sbp5k
+
+var AdministrativeActionFailureDetails = &sXOjm
+var AdministrativeActionFailureDetails_Message = &sR6M9
+
+var _AdministrativeActions = &stfAf
+var _AdministrativeActions_member = &s5xq8
+
+var AdministrativeActionType = &srduS
+var AdministrativeActionType_FILE_SYSTEM_UPDATE = &sR0vw
+var AdministrativeActionType_STORAGE_OPTIMIZATION = &sUOfA
+var AdministrativeActionType_FILE_SYSTEM_ALIAS_ASSOCIATION = &saZMo
+var AdministrativeActionType_FILE_SYSTEM_ALIAS_DISASSOCIATION = &sVd4T
+var AdministrativeActionType_VOLUME_UPDATE = &s5Oqv
+var AdministrativeActionType_SNAPSHOT_UPDATE = &soCUV
+var AdministrativeActionType_RELEASE_NFS_V3_LOCKS = &squXJ
+var AdministrativeActionType_VOLUME_RESTORE = &sIVAR
+var AdministrativeActionType_THROUGHPUT_OPTIMIZATION = &sjelj
+var AdministrativeActionType_IOPS_OPTIMIZATION = &szh1Y
+var AdministrativeActionType_STORAGE_TYPE_OPTIMIZATION = &swkQo
+var AdministrativeActionType_MISCONFIGURED_STATE_RECOVERY = &s8BRq
+var AdministrativeActionType_VOLUME_UPDATE_WITH_SNAPSHOT = &sKYML
+var AdministrativeActionType_VOLUME_INITIALIZE_WITH_SNAPSHOT = &sPUEX
+var AdministrativeActionType_DOWNLOAD_DATA_FROM_BACKUP = &sS5ZE
+var AdministrativeActionType_VOLUME_CLONE_SPLIT = &sJ5pV
+
+var _AdminPassword = &sTYGh
+
+var _Aggregate = &s72v2
+
+var AggregateConfiguration = &slOax
+var AggregateConfiguration_Aggregates = &sD142
+var AggregateConfiguration_TotalConstituents = &s8dpI
+
+var _AggregateListMultiplier = &sbdf4
+
+var _Aggregates = &sHrit
+var _Aggregates_member = &slaOm
+
+var Alias = &sItWa
+var Alias_Name = &sCWFE
+var Alias_Lifecycle = &sEEbA
+
+var _Aliases = &sk2R3
+var _Aliases_member = &s9OXP
+
+var AliasLifecycle = &sv7tv
+var AliasLifecycle_AVAILABLE = &sFiUk
+var AliasLifecycle_CREATING = &samoj
+var AliasLifecycle_DELETING = &strCE
+var AliasLifecycle_CREATE_FAILED = &sHvJY
+var AliasLifecycle_DELETE_FAILED = &s81Lh
+
+var _AllowedSvmIds = &s5zb7
+var _AllowedSvmIds_member = &s4I7r
+
+var AllowedSvmMode = &spLZR
+var AllowedSvmMode_ALL = &sA9A0
+var AllowedSvmMode_NONE = &sGhzt
+var AllowedSvmMode_SPECIFIED = &soAvN
+
+var _AlternateDNSName = &sM8CC
+
+var _AlternateDNSNames = &srLWj
+var _AlternateDNSNames_member = &sk8dt
+
+var _ArchivePath = &sehTG
+
+var AutocommitPeriod = &sq30Q
+var AutocommitPeriod_Type = &szqcZ
+var AutocommitPeriod_Value = &slPve
+
+var AutocommitPeriodType = &smpGU
+var AutocommitPeriodType_MINUTES = &skFDP
+var AutocommitPeriodType_HOURS = &sxnrh
+var AutocommitPeriodType_DAYS = &sRhOD
+var AutocommitPeriodType_MONTHS = &syQ8X
+var AutocommitPeriodType_YEARS = &soA7t
+var AutocommitPeriodType_NONE = &sxxqC
+
+var _AutocommitPeriodValue = &sfy3Q
+
+var AutoExportPolicy = &sDIoJ
+var AutoExportPolicy_Events = &svZPj
+
+var AutoImportPolicy = &sYGYL
+var AutoImportPolicy_Events = &sMCjT
+
+var AutoImportPolicyType = &scr7J
+var AutoImportPolicyType_NONE = &skWtc
+var AutoImportPolicyType_NEW = &sp9Gr
+var AutoImportPolicyType_NEW_CHANGED = &sd4YY
+var AutoImportPolicyType_NEW_CHANGED_DELETED = &sj9F6
+
+var _AutomaticBackupRetentionDays = &s1AMJ
+
+var _AWSAccountId = &sGvNC
+
+var Backup = &sEO0q
+var Backup_BackupId = &suFDO
+var Backup_Lifecycle = &suj09
+var Backup_FailureDetails = &sHQiF
+var Backup_Type = &s8rl4
+var Backup_ProgressPercent = &sN3ej
+var Backup_CreationTime = &saOdg
+var Backup_KmsKeyId = &sjlnd
+var Backup_ResourceARN = &sGlfG
+var Backup_Tags = &sfoTj
+var Backup_FileSystem = &sYYuK
+var Backup_DirectoryInformation = &s3U1A
+var Backup_OwnerId = &sJajD
+var Backup_SourceBackupId = &sybQC
+var Backup_SourceBackupRegion = &smeu7
+var Backup_ResourceType = &s9ZyQ
+var Backup_Volume = &sOr8J
+var Backup_SizeInBytes = &sQKgn
+
+var BackupBeingCopied = &sJYhr
+var BackupBeingCopied_Message = &sM3FA
+var BackupBeingCopied_BackupId = &sOuL5
+
+var BackupFailureDetails = &sMYBq
+var BackupFailureDetails_Message = &syLfR
+
+var _BackupId = &svY7e
+
+var _BackupIds = &szbsD
+var _BackupIds_member = &sgVFV
+
+var BackupInProgress = &sqQT9
+var BackupInProgress_Message = &sBLQv
+
+var BackupLifecycle = &sWOgd
+var BackupLifecycle_AVAILABLE = &sA22q
+var BackupLifecycle_CREATING = &sak04
+var BackupLifecycle_TRANSFERRING = &sb1mm
+var BackupLifecycle_DELETED = &sXzRs
+var BackupLifecycle_FAILED = &sn13c
+var BackupLifecycle_PENDING = &s9Y7r
+var BackupLifecycle_COPYING = &sKCiQ
+
+var BackupNotFound = &sOW1U
+var BackupNotFound_Message = &sr9tf
+
+var BackupRestoring = &sgWng
+var BackupRestoring_Message = &s1KI0
+var BackupRestoring_FileSystemId = &s2sKA
+
+var _Backups = &sPyyt
+var _Backups_member = &sv6UN
+
+var BackupType = &sUocC
+var BackupType_AUTOMATIC = &sylbE
+var BackupType_USER_INITIATED = &sVelY
+var BackupType_AWS_BACKUP = &sywTY
+
+var BadRequest = &sHdXL
+var BadRequest_Message = &shzwZ
+
+var _BatchImportMetaDataOnCreate = &sk9IV
+
+var _CapacityToRelease = &s84PK
+
+var _ClientRequestToken = &sdzfO
+
+var CloneConfiguration = &saZM6
+var CloneConfiguration_ParentVolumeId = &s1J0G
+var CloneConfiguration_SnapshotId = &sUjXW
+
+var CloneSplitAction = &sPgzU
+var CloneSplitAction_START = &silvg
+
+var ClusterPeer = &s7eyS
+var ClusterPeer_ResourceARN = &s0LyQ
+var ClusterPeer_ClusterPeerId = &sEvMb
+var ClusterPeer_FileSystemId = &suJ8H
+var ClusterPeer_Lifecycle = &sO5X4
+var ClusterPeer_LifecycleTransitionReason = &sAcTy
+var ClusterPeer_Tags = &sGPO6
+var ClusterPeer_PeerAddresses = &sDXBG
+var ClusterPeer_PeerClusterName = &s7UYI
+var ClusterPeer_PassphraseSecretArn = &slnPF
+var ClusterPeer_AllowedSvmMode = &sICdg
+var ClusterPeer_AllowedSvmIds = &sCrBt
+var ClusterPeer_Status = &sPGJn
+var ClusterPeer_UUID = &sMw4J
+var ClusterPeer_AuthenticationStatus = &sImyp
+
+var _ClusterPeerAuthenticationInUse = &sTf2h
+
+var _ClusterPeerAuthenticationState = &s4L8w
+
+var ClusterPeerAuthenticationStatus = &sUDRA
+var ClusterPeerAuthenticationStatus_State = &sZfKJ
+var ClusterPeerAuthenticationStatus_InUse = &sW4gJ
+
+var ClusterPeerFilter = &s1zFT
+var ClusterPeerFilter_Name = &sSVXX
+var ClusterPeerFilter_Values = &sdHeq
+
+var ClusterPeerFilterName = &souCF
+var ClusterPeerFilterName_FILE_SYSTEM_ID = &sTs40
+
+var _ClusterPeerFilters = &sGNhC
+var _ClusterPeerFilters_member = &sfkaA
+
+var _ClusterPeerFilterValue = &sIuun
+
+var _ClusterPeerFilterValues = &sog9x
+var _ClusterPeerFilterValues_member = &sNAr8
+
+var _ClusterPeerId = &s1vX2
+
+var _ClusterPeerIds = &ssfBn
+var _ClusterPeerIds_member = &sG9bd
+
+var ClusterPeerLifecycle = &s2F8C
+var ClusterPeerLifecycle_CREATING = &sItK9
+var ClusterPeerLifecycle_CREATED = &scqlk
+var ClusterPeerLifecycle_DELETING = &scpuM
+var ClusterPeerLifecycle_FAILED = &svcOm
+
+var ClusterPeerNotFound = &sk56q
+var ClusterPeerNotFound_Message = &s44l1
+
+var _ClusterPeers = &sZ7sw
+var _ClusterPeers_member = &sMaKO
+
+var _ClusterPeerStatus = &sIii7
+
+var CompletionReport = &sNErA
+var CompletionReport_Enabled = &s6aOP
+var CompletionReport_Path = &s6JFE
+var CompletionReport_Format = &syNLj
+var CompletionReport_Scope = &snuZW
+
+var _CoolingPeriod = &s6EUW
+
+var _CopyTagsToDataRepositoryAssociations = &sV4Aj
+
+var CreateAggregateConfiguration = &sw3zU
+var CreateAggregateConfiguration_Aggregates = &s1zUu
+var CreateAggregateConfiguration_ConstituentsPerAggregate = &sgb2R
+
+var CreateAndAttachS3AccessPointOntapConfiguration = &s9pSU
+var CreateAndAttachS3AccessPointOntapConfiguration_VolumeId = &szmkS
+var CreateAndAttachS3AccessPointOntapConfiguration_FileSystemIdentity = &sDri3
+
+var CreateAndAttachS3AccessPointOpenZFSConfiguration = &sS5Ez
+var CreateAndAttachS3AccessPointOpenZFSConfiguration_VolumeId = &sJfbV
+var CreateAndAttachS3AccessPointOpenZFSConfiguration_FileSystemIdentity = &sQKL7
+
+var CreateAndAttachS3AccessPointS3Configuration = &sMfMv
+var CreateAndAttachS3AccessPointS3Configuration_VpcConfiguration = &sG49e
+var CreateAndAttachS3AccessPointS3Configuration_Policy = &sXPbx
+
+var CreateCloneConfiguration = &s54Zr
+var CreateCloneConfiguration_ParentVolumeId = &sgoXr
+var CreateCloneConfiguration_SnapshotId = &sKFdg
+
+var _CreateFileCacheDataRepositoryAssociations = &sTNLe
+var _CreateFileCacheDataRepositoryAssociations_member = &sbkfH
+
+var CreateFileCacheLustreConfiguration = &sHGEB
+var CreateFileCacheLustreConfiguration_PerUnitStorageThroughput = &sRuYz
+var CreateFileCacheLustreConfiguration_DeploymentType = &sealu
+var CreateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime = &sPGMe
+var CreateFileCacheLustreConfiguration_MetadataConfiguration = &sC57y
+
+var CreateFileSystemLustreConfiguration = &sinzC
+var CreateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime = &ssNz1
+var CreateFileSystemLustreConfiguration_ImportPath = &sMZrV
+var CreateFileSystemLustreConfiguration_ExportPath = &sJRPx
+var CreateFileSystemLustreConfiguration_ImportedFileChunkSize = &svOAh
+var CreateFileSystemLustreConfiguration_DeploymentType = &sqzP8
+var CreateFileSystemLustreConfiguration_AutoImportPolicy = &srqJI
+var CreateFileSystemLustreConfiguration_PerUnitStorageThroughput = &sLW2T
+var CreateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime = &szuM3
+var CreateFileSystemLustreConfiguration_AutomaticBackupRetentionDays = &sGk8V
+var CreateFileSystemLustreConfiguration_CopyTagsToBackups = &smvsg
+var CreateFileSystemLustreConfiguration_DriveCacheType = &sZk2U
+var CreateFileSystemLustreConfiguration_DataCompressionType = &sP3IZ
+var CreateFileSystemLustreConfiguration_EfaEnabled = &szGAq
+var CreateFileSystemLustreConfiguration_LogConfiguration = &sDYOR
+var CreateFileSystemLustreConfiguration_RootSquashConfiguration = &s5Fh7
+var CreateFileSystemLustreConfiguration_MetadataConfiguration = &s5QYu
+var CreateFileSystemLustreConfiguration_ThroughputCapacity = &sPvy4
+var CreateFileSystemLustreConfiguration_DataReadCacheConfiguration = &sgHjl
+
+var CreateFileSystemLustreMetadataConfiguration = &sqJKY
+var CreateFileSystemLustreMetadataConfiguration_Iops = &skl2D
+var CreateFileSystemLustreMetadataConfiguration_Mode = &sjUsv
+
+var CreateFileSystemOntapConfiguration = &s22Po
+var CreateFileSystemOntapConfiguration_AutomaticBackupRetentionDays = &sHfBD
+var CreateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime = &sfSQZ
+var CreateFileSystemOntapConfiguration_DeploymentType = &sTw7I
+var CreateFileSystemOntapConfiguration_EndpointIpAddressRange = &sBwG8
+var CreateFileSystemOntapConfiguration_FsxAdminPassword = &seW6q
+var CreateFileSystemOntapConfiguration_DiskIopsConfiguration = &sXtFr
+var CreateFileSystemOntapConfiguration_PreferredSubnetId = &siTXm
+var CreateFileSystemOntapConfiguration_RouteTableIds = &s7Uak
+var CreateFileSystemOntapConfiguration_ThroughputCapacity = &sot3i
+var CreateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime = &sldPq
+var CreateFileSystemOntapConfiguration_HAPairs = &s2qs1
+var CreateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair = &sHC2O
+var CreateFileSystemOntapConfiguration_EndpointIpv6AddressRange = &sgVaJ
+
+var CreateFileSystemOpenZFSConfiguration = &saAuI
+var CreateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays = &sBVUV
+var CreateFileSystemOpenZFSConfiguration_CopyTagsToBackups = &sU2t4
+var CreateFileSystemOpenZFSConfiguration_CopyTagsToVolumes = &sGF1o
+var CreateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime = &sCdkA
+var CreateFileSystemOpenZFSConfiguration_DeploymentType = &sbWjN
+var CreateFileSystemOpenZFSConfiguration_ThroughputCapacity = &sbSFc
+var CreateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime = &sGyeQ
+var CreateFileSystemOpenZFSConfiguration_DiskIopsConfiguration = &sJEbD
+var CreateFileSystemOpenZFSConfiguration_RootVolumeConfiguration = &sqie4
+var CreateFileSystemOpenZFSConfiguration_PreferredSubnetId = &sgLm9
+var CreateFileSystemOpenZFSConfiguration_EndpointIpAddressRange = &sni1w
+var CreateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange = &s4EPk
+var CreateFileSystemOpenZFSConfiguration_RouteTableIds = &sN4C1
+var CreateFileSystemOpenZFSConfiguration_ReadCacheConfiguration = &s8H4H
+
+var CreateFileSystemWindowsConfiguration = &seTwY
+var CreateFileSystemWindowsConfiguration_ActiveDirectoryId = &sfrXY
+var CreateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration = &s4NTt
+var CreateFileSystemWindowsConfiguration_DeploymentType = &sEj55
+var CreateFileSystemWindowsConfiguration_PreferredSubnetId = &scw5b
+var CreateFileSystemWindowsConfiguration_ThroughputCapacity = &sp9JK
+var CreateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime = &skASo
+var CreateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime = &sLdKC
+var CreateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays = &sPduX
+var CreateFileSystemWindowsConfiguration_CopyTagsToBackups = &sh0yY
+var CreateFileSystemWindowsConfiguration_Aliases = &snCh7
+var CreateFileSystemWindowsConfiguration_AuditLogConfiguration = &sgS8q
+var CreateFileSystemWindowsConfiguration_DiskIopsConfiguration = &syNN1
+var CreateFileSystemWindowsConfiguration_FsrmConfiguration = &sAkYT
+
+var CreateOntapSnapshotConfiguration = &sDyaH
+var CreateOntapSnapshotConfiguration_SnapmirrorLabel = &sAsrA
+var CreateOntapSnapshotConfiguration_ExpiryTime = &s0VZ4
+var CreateOntapSnapshotConfiguration_SnaplockExpiryTime = &sBZsD
+
+var CreateOntapVolumeConfiguration = &slE3e
+var CreateOntapVolumeConfiguration_JunctionPath = &siClC
+var CreateOntapVolumeConfiguration_SecurityStyle = &sgLsC
+var CreateOntapVolumeConfiguration_SizeInMegabytes = &sqacI
+var CreateOntapVolumeConfiguration_StorageEfficiencyEnabled = &sNND0
+var CreateOntapVolumeConfiguration_StorageVirtualMachineId = &sByjh
+var CreateOntapVolumeConfiguration_TieringPolicy = &sGAeX
+var CreateOntapVolumeConfiguration_OntapVolumeType = &swAQZ
+var CreateOntapVolumeConfiguration_SnapshotPolicy = &szdQb
+var CreateOntapVolumeConfiguration_CopyTagsToBackups = &sfqhI
+var CreateOntapVolumeConfiguration_SnaplockConfiguration = &s7my8
+var CreateOntapVolumeConfiguration_VolumeStyle = &sTJpV
+var CreateOntapVolumeConfiguration_AggregateConfiguration = &sqZOa
+var CreateOntapVolumeConfiguration_SizeInBytes = &sffv1
+var CreateOntapVolumeConfiguration_CloneConfiguration = &slxvj
+
+var CreateOpenZFSOriginSnapshotConfiguration = &spg3C
+var CreateOpenZFSOriginSnapshotConfiguration_SnapshotARN = &s8S2R
+var CreateOpenZFSOriginSnapshotConfiguration_CopyStrategy = &sjsu2
+
+var CreateOpenZFSVolumeConfiguration = &swDOL
+var CreateOpenZFSVolumeConfiguration_ParentVolumeId = &snbDN
+var CreateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB = &sZN43
+var CreateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = &slg9p
+var CreateOpenZFSVolumeConfiguration_RecordSizeKiB = &sUQyF
+var CreateOpenZFSVolumeConfiguration_DataCompressionType = &sSeTg
+var CreateOpenZFSVolumeConfiguration_CopyTagsToSnapshots = &s0ptr
+var CreateOpenZFSVolumeConfiguration_OriginSnapshot = &sregi
+var CreateOpenZFSVolumeConfiguration_ReadOnly = &s9lB9
+var CreateOpenZFSVolumeConfiguration_NfsExports = &s0iwj
+var CreateOpenZFSVolumeConfiguration_UserAndGroupQuotas = &sIybz
+
+var CreateSnaplockConfiguration = &sTAJk
+var CreateSnaplockConfiguration_AuditLogVolume = &sFM1t
+var CreateSnaplockConfiguration_AutocommitPeriod = &sqxOT
+var CreateSnaplockConfiguration_PrivilegedDelete = &szZgf
+var CreateSnaplockConfiguration_RetentionPeriod = &sAHgj
+var CreateSnaplockConfiguration_SnaplockType = &s45lR
+var CreateSnaplockConfiguration_VolumeAppendModeEnabled = &sR2HY
+
+var CreateSnapmirrorDestination = &s8jv8
+var CreateSnapmirrorDestination_VolumeId = &snWRf
+
+var CreateSnapmirrorSource = &s7tXV
+var CreateSnapmirrorSource_Path = &s53Fp
+
+var CreateSvmActiveDirectoryConfiguration = &sja4i
+var CreateSvmActiveDirectoryConfiguration_NetBiosName = &shfRx
+var CreateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = &sFvLp
+
+var _CreationTime = &skn8Z
+
+var _CustomerSecretsManagerARN = &sXucM
+
+var _DailyTime = &sYNOr
+
+var DataCompressionType = &s6vIp
+var DataCompressionType_NONE = &ssERN
+var DataCompressionType_LZ4 = &sF3fW
+
+var DataRepositoryAssociation = &sG5OW
+var DataRepositoryAssociation_AssociationId = &ssErl
+var DataRepositoryAssociation_ResourceARN = &sFd84
+var DataRepositoryAssociation_FileSystemId = &sldyv
+var DataRepositoryAssociation_Lifecycle = &sebgL
+var DataRepositoryAssociation_FailureDetails = &s6l8f
+var DataRepositoryAssociation_FileSystemPath = &styzV
+var DataRepositoryAssociation_DataRepositoryPath = &sfuhc
+var DataRepositoryAssociation_BatchImportMetaDataOnCreate = &shVo4
+var DataRepositoryAssociation_ImportedFileChunkSize = &sali8
+var DataRepositoryAssociation_S3 = &sCkkn
+var DataRepositoryAssociation_Tags = &sMixE
+var DataRepositoryAssociation_CreationTime = &s4e4Q
+var DataRepositoryAssociation_FileCacheId = &selPU
+var DataRepositoryAssociation_FileCachePath = &sGAxM
+var DataRepositoryAssociation_DataRepositorySubdirectories = &sPljr
+var DataRepositoryAssociation_NFS = &sghdY
+
+var _DataRepositoryAssociationId = &s9xle
+
+var _DataRepositoryAssociationIds = &sPBkf
+var _DataRepositoryAssociationIds_member = &sM53c
+
+var DataRepositoryAssociationNotFound = &sT89P
+var DataRepositoryAssociationNotFound_Message = &sanOi
+
+var _DataRepositoryAssociations = &snHcP
+var _DataRepositoryAssociations_member = &s6lgx
+
+var DataRepositoryConfiguration = &sJ3FF
+var DataRepositoryConfiguration_Lifecycle = &sCmqT
+var DataRepositoryConfiguration_ImportPath = &sMDe5
+var DataRepositoryConfiguration_ExportPath = &s2Pg3
+var DataRepositoryConfiguration_ImportedFileChunkSize = &sbP6C
+var DataRepositoryConfiguration_AutoImportPolicy = &sUlg0
+var DataRepositoryConfiguration_FailureDetails = &sospT
+
+var DataRepositoryFailureDetails = &sliJG
+var DataRepositoryFailureDetails_Message = &sVUtC
+
+var DataRepositoryLifecycle = &sNGe4
+var DataRepositoryLifecycle_CREATING = &s27XA
+var DataRepositoryLifecycle_AVAILABLE = &sAg0M
+var DataRepositoryLifecycle_MISCONFIGURED = &sRfGI
+var DataRepositoryLifecycle_UPDATING = &sLm2b
+var DataRepositoryLifecycle_DELETING = &seOys
+var DataRepositoryLifecycle_FAILED = &sBzpH
+
+var DataRepositoryTask = &sTzPt
+var DataRepositoryTask_TaskId = &sMYZ4
+var DataRepositoryTask_Lifecycle = &sYet5
+var DataRepositoryTask_Type = &svF7g
+var DataRepositoryTask_CreationTime = &salVt
+var DataRepositoryTask_StartTime = &sP4on
+var DataRepositoryTask_EndTime = &sORsj
+var DataRepositoryTask_ResourceARN = &sfjYO
+var DataRepositoryTask_Tags = &sEx64
+var DataRepositoryTask_FileSystemId = &s7HXH
+var DataRepositoryTask_Paths = &sCwdX
+var DataRepositoryTask_FailureDetails = &sfCNX
+var DataRepositoryTask_Status = &s0r6s
+var DataRepositoryTask_Report = &sFFMX
+var DataRepositoryTask_CapacityToRelease = &sOAHG
+var DataRepositoryTask_FileCacheId = &s2F2G
+var DataRepositoryTask_ReleaseConfiguration = &sDjkK
+
+var DataRepositoryTaskEnded = &seT04
+var DataRepositoryTaskEnded_Message = &sIxCD
+
+var DataRepositoryTaskExecuting = &s0EN0
+var DataRepositoryTaskExecuting_Message = &sk0Om
+
+var DataRepositoryTaskFailureDetails = &ssjTD
+var DataRepositoryTaskFailureDetails_Message = &sIDuW
+
+var DataRepositoryTaskFilter = &sfdb8
+var DataRepositoryTaskFilter_Name = &s2syg
+var DataRepositoryTaskFilter_Values = &sKjR3
+
+var DataRepositoryTaskFilterName = &sdWSc
+var DataRepositoryTaskFilterName_FILE_SYSTEM_ID = &sUw4D
+var DataRepositoryTaskFilterName_TASK_LIFECYCLE = &s5Uxh
+var DataRepositoryTaskFilterName_DATA_REPO_ASSOCIATION_ID = &sJPtz
+var DataRepositoryTaskFilterName_FILE_CACHE_ID = &s4WuT
+
+var _DataRepositoryTaskFilters = &sMoaS
+var _DataRepositoryTaskFilters_member = &shbG7
+
+var _DataRepositoryTaskFilterValue = &sH7D5
+
+var _DataRepositoryTaskFilterValues = &sfYsL
+var _DataRepositoryTaskFilterValues_member = &sz7Tc
+
+var DataRepositoryTaskLifecycle = &sILxP
+var DataRepositoryTaskLifecycle_PENDING = &ssM1w
+var DataRepositoryTaskLifecycle_EXECUTING = &s5Bsc
+var DataRepositoryTaskLifecycle_FAILED = &sVoM5
+var DataRepositoryTaskLifecycle_SUCCEEDED = &s5RqW
+var DataRepositoryTaskLifecycle_CANCELED = &seDvR
+var DataRepositoryTaskLifecycle_CANCELING = &s9Iao
+
+var DataRepositoryTaskNotFound = &sc1a8
+var DataRepositoryTaskNotFound_Message = &s59WM
+
+var _DataRepositoryTaskPath = &snpsm
+
+var _DataRepositoryTaskPaths = &s89PS
+var _DataRepositoryTaskPaths_member = &sFbkC
+
+var _DataRepositoryTasks = &sWSEb
+var _DataRepositoryTasks_member = &sRV1j
+
+var DataRepositoryTaskStatus = &sZrb2
+var DataRepositoryTaskStatus_TotalCount = &s0oxS
+var DataRepositoryTaskStatus_SucceededCount = &s4EK8
+var DataRepositoryTaskStatus_FailedCount = &skGmb
+var DataRepositoryTaskStatus_LastUpdatedTime = &sIEB4
+var DataRepositoryTaskStatus_ReleasedCapacity = &spygg
+
+var DataRepositoryTaskType = &sBYJv
+var DataRepositoryTaskType_EXPORT = &snJzL
+var DataRepositoryTaskType_IMPORT = &stAhJ
+var DataRepositoryTaskType_EVICTION = &sFJEa
+var DataRepositoryTaskType_AUTO_TRIGGERED_EVICTION = &sqkhw
+
+var _DeleteDataInFileSystem = &sGRC4
+
+var DeleteFileSystemLustreConfiguration = &sxV1Y
+var DeleteFileSystemLustreConfiguration_SkipFinalBackup = &s62wX
+var DeleteFileSystemLustreConfiguration_FinalBackupTags = &sLtGu
+
+var DeleteFileSystemLustreResponse = &s4uYE
+var DeleteFileSystemLustreResponse_FinalBackupId = &sSVTb
+var DeleteFileSystemLustreResponse_FinalBackupTags = &seU77
+
+var DeleteFileSystemOpenZFSConfiguration = &srOrY
+var DeleteFileSystemOpenZFSConfiguration_SkipFinalBackup = &sJcq7
+var DeleteFileSystemOpenZFSConfiguration_FinalBackupTags = &sVPEG
+var DeleteFileSystemOpenZFSConfiguration_Options = &s5y9x
+
+var DeleteFileSystemOpenZFSOption = &sBOBI
+var DeleteFileSystemOpenZFSOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS = &se46K
+
+var _DeleteFileSystemOpenZFSOptions = &s71rP
+var _DeleteFileSystemOpenZFSOptions_member = &sTehq
+
+var DeleteFileSystemOpenZFSResponse = &sHMZp
+var DeleteFileSystemOpenZFSResponse_FinalBackupId = &seYgx
+var DeleteFileSystemOpenZFSResponse_FinalBackupTags = &spYHQ
+
+var DeleteFileSystemWindowsConfiguration = &s3F4A
+var DeleteFileSystemWindowsConfiguration_SkipFinalBackup = &sX2gf
+var DeleteFileSystemWindowsConfiguration_FinalBackupTags = &sxNUG
+
+var DeleteFileSystemWindowsResponse = &sDIev
+var DeleteFileSystemWindowsResponse_FinalBackupId = &shuLf
+var DeleteFileSystemWindowsResponse_FinalBackupTags = &sH2kz
+
+var DeleteOpenZFSVolumeOption = &sVCyi
+var DeleteOpenZFSVolumeOption_DELETE_CHILD_VOLUMES_AND_SNAPSHOTS = &smope
+
+var _DeleteOpenZFSVolumeOptions = &szd2U
+var _DeleteOpenZFSVolumeOptions_member = &slz0H
+
+var DeleteVolumeOntapConfiguration = &shGSS
+var DeleteVolumeOntapConfiguration_SkipFinalBackup = &syys6
+var DeleteVolumeOntapConfiguration_FinalBackupTags = &srXy7
+var DeleteVolumeOntapConfiguration_BypassSnaplockEnterpriseRetention = &sysDV
+
+var DeleteVolumeOntapResponse = &sLuox
+var DeleteVolumeOntapResponse_FinalBackupId = &s1PTl
+var DeleteVolumeOntapResponse_FinalBackupTags = &scxNq
+
+var DeleteVolumeOpenZFSConfiguration = &ssj5c
+var DeleteVolumeOpenZFSConfiguration_Options = &sHtoc
+
+var _DirectoryId = &sPvzt
+
+var _DirectoryPassword = &sPABg
+
+var _DirectoryUserName = &snLId
+
+var DiskIopsConfiguration = &sKyvo
+var DiskIopsConfiguration_Mode = &sAXG0
+var DiskIopsConfiguration_Iops = &sUNVv
+
+var DiskIopsConfigurationMode = &sgh93
+var DiskIopsConfigurationMode_AUTOMATIC = &sDPLx
+var DiskIopsConfigurationMode_USER_PROVISIONED = &sKhKa
+
+var _DnsIps = &s70Pm
+var _DnsIps_member = &sB4Gb
+
+var _DNSName = &sLE4v
+
+var DriveCacheType = &sgOW1
+var DriveCacheType_NONE = &sNIOf
+var DriveCacheType_READ = &svnJB
+
+var DurationSinceLastAccess = &s45hJ
+var DurationSinceLastAccess_Unit = &sSErJ
+var DurationSinceLastAccess_Value = &sOySS
+
+var _EndTime = &sq966
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var EventType = &sTc7z
+var EventType_NEW = &shIwi
+var EventType_CHANGED = &sC4of
+var EventType_DELETED = &s69nA
+
+var _EventTypes = &sSzWL
+var _EventTypes_member = &sIjKU
+
+var _ExpiryTime = &sG8nU
+
+var _FailedCount = &s3Ryh
+
+var FileCache = &sMUbN
+var FileCache_OwnerId = &skrhb
+var FileCache_CreationTime = &sRB0e
+var FileCache_FileCacheId = &sEB9z
+var FileCache_FileCacheType = &sR6Vt
+var FileCache_FileCacheTypeVersion = &smiO4
+var FileCache_Lifecycle = &sxtVs
+var FileCache_FailureDetails = &sqzC7
+var FileCache_StorageCapacity = &sEHKn
+var FileCache_VpcId = &s0oxl
+var FileCache_SubnetIds = &sVGSf
+var FileCache_NetworkInterfaceIds = &sC2fy
+var FileCache_DNSName = &s2C19
+var FileCache_KmsKeyId = &sCgi1
+var FileCache_ResourceARN = &syUvw
+var FileCache_LustreConfiguration = &sx2EB
+var FileCache_DataRepositoryAssociationIds = &sd9qU
+
+var FileCacheCreating = &sOxU5
+var FileCacheCreating_OwnerId = &sHWrK
+var FileCacheCreating_CreationTime = &swGWP
+var FileCacheCreating_FileCacheId = &s1tAQ
+var FileCacheCreating_FileCacheType = &sZFlJ
+var FileCacheCreating_FileCacheTypeVersion = &szNtH
+var FileCacheCreating_Lifecycle = &s3vSG
+var FileCacheCreating_FailureDetails = &sJKRL
+var FileCacheCreating_StorageCapacity = &soKEq
+var FileCacheCreating_VpcId = &sPfhy
+var FileCacheCreating_SubnetIds = &sDkSX
+var FileCacheCreating_NetworkInterfaceIds = &sxZNJ
+var FileCacheCreating_DNSName = &swRbc
+var FileCacheCreating_KmsKeyId = &sGQDk
+var FileCacheCreating_ResourceARN = &sN8K6
+var FileCacheCreating_Tags = &s9BQt
+var FileCacheCreating_CopyTagsToDataRepositoryAssociations = &seMfB
+var FileCacheCreating_LustreConfiguration = &sSBvi
+var FileCacheCreating_DataRepositoryAssociationIds = &sigLf
+
+var FileCacheDataRepositoryAssociation = &slzoy
+var FileCacheDataRepositoryAssociation_FileCachePath = &sE6e3
+var FileCacheDataRepositoryAssociation_DataRepositoryPath = &s1eRB
+var FileCacheDataRepositoryAssociation_DataRepositorySubdirectories = &sJ2QS
+var FileCacheDataRepositoryAssociation_NFS = &sVtdV
+
+var FileCacheFailureDetails = &sIfeF
+var FileCacheFailureDetails_Message = &sJ7nl
+
+var _FileCacheId = &szLaU
+
+var _FileCacheIds = &sTku1
+var _FileCacheIds_member = &s0Ipy
+
+var FileCacheLifecycle = &seDBB
+var FileCacheLifecycle_AVAILABLE = &sjNGe
+var FileCacheLifecycle_CREATING = &sP3d5
+var FileCacheLifecycle_DELETING = &stZjn
+var FileCacheLifecycle_UPDATING = &sHlbu
+var FileCacheLifecycle_FAILED = &sakMK
+
+var FileCacheLustreConfiguration = &saW2q
+var FileCacheLustreConfiguration_PerUnitStorageThroughput = &sOgsI
+var FileCacheLustreConfiguration_DeploymentType = &sT89C
+var FileCacheLustreConfiguration_MountName = &s6vDJ
+var FileCacheLustreConfiguration_WeeklyMaintenanceStartTime = &saStK
+var FileCacheLustreConfiguration_MetadataConfiguration = &sQx8H
+var FileCacheLustreConfiguration_LogConfiguration = &sRXT3
+
+var FileCacheLustreDeploymentType = &sANZS
+var FileCacheLustreDeploymentType_CACHE_1 = &s2vC7
+
+var FileCacheLustreMetadataConfiguration = &sGPQr
+var FileCacheLustreMetadataConfiguration_StorageCapacity = &s4hP3
+
+var FileCacheNFSConfiguration = &ssDSM
+var FileCacheNFSConfiguration_Version = &sdzpE
+var FileCacheNFSConfiguration_DnsIps = &sMDrg
+
+var FileCacheNotFound = &sF0Gp
+var FileCacheNotFound_Message = &sczG0
+
+var _FileCaches = &sGhTk
+var _FileCaches_member = &ss9Ul
+
+var FileCacheType = &sL9Qx
+var FileCacheType_LUSTRE = &sTjHk
+
+var FileSystem = &s9ilQ
+var FileSystem_OwnerId = &sJLjB
+var FileSystem_CreationTime = &sA00y
+var FileSystem_FileSystemId = &sOq3b
+var FileSystem_FileSystemType = &smwnG
+var FileSystem_Lifecycle = &sRTgK
+var FileSystem_FailureDetails = &sWuOa
+var FileSystem_StorageCapacity = &sJcl8
+var FileSystem_StorageType = &shNTV
+var FileSystem_VpcId = &sKFnW
+var FileSystem_SubnetIds = &spYAv
+var FileSystem_NetworkInterfaceIds = &sUY5M
+var FileSystem_DNSName = &sgYlR
+var FileSystem_KmsKeyId = &s7vjN
+var FileSystem_ResourceARN = &sMbBc
+var FileSystem_Tags = &sXIgw
+var FileSystem_WindowsConfiguration = &sGYjz
+var FileSystem_LustreConfiguration = &sl3Ah
+var FileSystem_AdministrativeActions = &sJHRn
+var FileSystem_OntapConfiguration = &s5je6
+var FileSystem_FileSystemTypeVersion = &s6jkX
+var FileSystem_OpenZFSConfiguration = &soXdN
+var FileSystem_NetworkType = &smbxG
+
+var _FileSystemAdministratorsGroupName = &sWr1B
+
+var FileSystemEndpoint = &sMGM5
+var FileSystemEndpoint_DNSName = &sUMoA
+var FileSystemEndpoint_IpAddresses = &s4xqL
+var FileSystemEndpoint_Ipv6Addresses = &sBFMl
+
+var FileSystemEndpoints = &sLHmx
+var FileSystemEndpoints_Intercluster = &s63jL
+var FileSystemEndpoints_Management = &sFt9D
+
+var FileSystemFailureDetails = &ssX6H
+var FileSystemFailureDetails_Message = &s3enQ
+
+var _FileSystemGID = &sDPHl
+
+var _FileSystemId = &sujoM
+
+var _FileSystemIds = &sEYXG
+var _FileSystemIds_member = &s2mtc
+
+var FileSystemLifecycle = &sWvhz
+var FileSystemLifecycle_AVAILABLE = &s3L49
+var FileSystemLifecycle_CREATING = &suUGK
+var FileSystemLifecycle_FAILED = &szRSu
+var FileSystemLifecycle_DELETING = &sL9t0
+var FileSystemLifecycle_MISCONFIGURED = &sZihO
+var FileSystemLifecycle_UPDATING = &sBMCi
+var FileSystemLifecycle_MISCONFIGURED_UNAVAILABLE = &sCHos
+
+var FileSystemLustreMetadataConfiguration = &siExR
+var FileSystemLustreMetadataConfiguration_Iops = &sSV2k
+var FileSystemLustreMetadataConfiguration_Mode = &sb08M
+
+var FileSystemMaintenanceOperation = &soex7
+var FileSystemMaintenanceOperation_PATCHING = &sNTrs
+var FileSystemMaintenanceOperation_BACKING_UP = &sKOdL
+
+var _FileSystemMaintenanceOperations = &sGSwH
+var _FileSystemMaintenanceOperations_member = &s0xLg
+
+var FileSystemNotFound = &sknhh
+var FileSystemNotFound_Message = &sUNaL
+
+var _FileSystems = &s5IJB
+var _FileSystems_member = &s7Hup
+
+var _FileSystemSecondaryGIDs = &spDoz
+var _FileSystemSecondaryGIDs_member = &sgy93
+
+var FileSystemType = &s5erX
+var FileSystemType_WINDOWS = &sE0ey
+var FileSystemType_LUSTRE = &spOHs
+var FileSystemType_ONTAP = &sF7x1
+var FileSystemType_OPENZFS = &sPfYL
+
+var _FileSystemTypeVersion = &sPNaO
+
+var _FileSystemUID = &sQta2
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var FilterName = &smTzE
+var FilterName_FILE_SYSTEM_ID = &s0Wfa
+var FilterName_BACKUP_TYPE = &sRR8z
+var FilterName_FILE_SYSTEM_TYPE = &sDVVr
+var FilterName_VOLUME_ID = &s5NKf
+var FilterName_DATA_REPOSITORY_TYPE = &sheLA
+var FilterName_FILE_CACHE_ID = &sEyEO
+var FilterName_FILE_CACHE_TYPE = &sWJX7
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var _Flag = &sTirm
+
+var FlexCacheEndpointType = &sIs2A
+var FlexCacheEndpointType_NONE = &suFfo
+var FlexCacheEndpointType_ORIGIN = &s4kQK
+var FlexCacheEndpointType_CACHE = &sucQS
+
+var _GeneralARN = &sWm0p
+
+var _HAPairs = &saKgS
+
+var _IncludeShared = &sTs97
+
+var IncompatibleParameterError = &sZ4q4
+var IncompatibleParameterError_Parameter = &soq1w
+var IncompatibleParameterError_Message = &sWNVY
+
+var IncompatibleRegionForMultiAZ = &svF6L
+var IncompatibleRegionForMultiAZ_Message = &sJeGL
+
+var InputOntapVolumeType = &sNjvk
+var InputOntapVolumeType_RW = &sENQA
+var InputOntapVolumeType_DP = &svEEz
+
+var _IntegerNoMax = &sAOvl
+
+var _IntegerNoMaxFromNegativeOne = &sqn8j
+
+var _IntegerRecordSizeKiB = &sDEJ0
+
+var InternalServerError = &sz2Rg
+var InternalServerError_Message = &smaMU
+
+var InvalidAccessPoint = &sKF5b
+var InvalidAccessPoint_ErrorCode = &sxLjd
+var InvalidAccessPoint_Message = &scyHJ
+
+var InvalidDataRepositoryType = &s0hvn
+var InvalidDataRepositoryType_Message = &sg6vQ
+
+var InvalidDestinationKmsKey = &sYLsZ
+var InvalidDestinationKmsKey_Message = &sBBrn
+
+var InvalidExportPath = &smXqa
+var InvalidExportPath_Message = &seXkw
+
+var InvalidImportPath = &s2Fu5
+var InvalidImportPath_Message = &s98Q1
+
+var InvalidNetworkSettings = &sAmXw
+var InvalidNetworkSettings_Message = &sKPry
+var InvalidNetworkSettings_InvalidSubnetId = &sNSqV
+var InvalidNetworkSettings_InvalidSecurityGroupId = &sGrgJ
+var InvalidNetworkSettings_InvalidRouteTableId = &sUqQt
+
+var InvalidPerUnitStorageThroughput = &sCv5P
+var InvalidPerUnitStorageThroughput_Message = &snYkW
+
+var InvalidRegion = &sajBn
+var InvalidRegion_Message = &s6Oly
+
+var InvalidRequest = &sbxFt
+var InvalidRequest_ErrorCode = &sdLs2
+var InvalidRequest_Message = &sTmcT
+
+var InvalidSourceKmsKey = &sxvE1
+var InvalidSourceKmsKey_Message = &skYhh
+
+var _Iops = &sDmRJ
+
+var _IpAddress = &so9yo
+
+var _IpAddressRange = &sGF9t
+
+var _Ipv6AddressRange = &snMkr
+
+var _JunctionPath = &sUHw7
+
+var _KmsKeyId = &sKbe2
+
+var _LagTimeInMinutes = &s0rf1
+
+var _LastUpdatedTime = &sqyhy
+
+var LifecycleTransitionReason = &syl6u
+var LifecycleTransitionReason_Message = &svujc
+var LifecycleTransitionReason_OntapError = &syDba
+
+var _LimitedMaxResults = &sNjzc
+
+var LustreAccessAuditLogLevel = &sq37h
+var LustreAccessAuditLogLevel_DISABLED = &s6NxP
+var LustreAccessAuditLogLevel_WARN_ONLY = &sAT4f
+var LustreAccessAuditLogLevel_ERROR_ONLY = &sxHHA
+var LustreAccessAuditLogLevel_WARN_ERROR = &sh5TR
+
+var LustreDeploymentType = &sEV5q
+var LustreDeploymentType_SCRATCH_1 = &sxjHU
+var LustreDeploymentType_SCRATCH_2 = &stlc0
+var LustreDeploymentType_PERSISTENT_1 = &s22QF
+var LustreDeploymentType_PERSISTENT_2 = &sdMJG
+
+var LustreFileSystemConfiguration = &s6orc
+var LustreFileSystemConfiguration_WeeklyMaintenanceStartTime = &seIwm
+var LustreFileSystemConfiguration_DataRepositoryConfiguration = &sPaw7
+var LustreFileSystemConfiguration_DeploymentType = &sUSY9
+var LustreFileSystemConfiguration_PerUnitStorageThroughput = &szjMw
+var LustreFileSystemConfiguration_MountName = &sazjh
+var LustreFileSystemConfiguration_DailyAutomaticBackupStartTime = &sZl8r
+var LustreFileSystemConfiguration_AutomaticBackupRetentionDays = &sqHIL
+var LustreFileSystemConfiguration_CopyTagsToBackups = &sTWTZ
+var LustreFileSystemConfiguration_DriveCacheType = &s9fUE
+var LustreFileSystemConfiguration_DataCompressionType = &sfoSj
+var LustreFileSystemConfiguration_LogConfiguration = &smLGk
+var LustreFileSystemConfiguration_RootSquashConfiguration = &sysut
+var LustreFileSystemConfiguration_MetadataConfiguration = &skkAF
+var LustreFileSystemConfiguration_EfaEnabled = &sDJeQ
+var LustreFileSystemConfiguration_ThroughputCapacity = &szg6P
+var LustreFileSystemConfiguration_DataReadCacheConfiguration = &s8lXc
+
+var _LustreFileSystemMountName = &s6Ixl
+
+var LustreLogConfiguration = &sKkAK
+var LustreLogConfiguration_Level = &stAqd
+var LustreLogConfiguration_Destination = &sDdI3
+
+var LustreLogCreateConfiguration = &syyCl
+var LustreLogCreateConfiguration_Level = &swrLz
+var LustreLogCreateConfiguration_Destination = &srgp0
+
+var _LustreNoSquashNid = &s9fjH
+
+var _LustreNoSquashNids = &stbdw
+var _LustreNoSquashNids_member = &srmMP
+
+var LustreReadCacheConfiguration = &sLGnm
+var LustreReadCacheConfiguration_SizingMode = &s8jUL
+var LustreReadCacheConfiguration_SizeGiB = &sqTSX
+
+var LustreReadCacheSizingMode = &slcj3
+var LustreReadCacheSizingMode_NO_CACHE = &sQH7I
+var LustreReadCacheSizingMode_USER_PROVISIONED = &sTixn
+var LustreReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY = &spaOs
+
+var _LustreRootSquash = &sxT5g
+
+var LustreRootSquashConfiguration = &sTku0
+var LustreRootSquashConfiguration_RootSquash = &sptut
+var LustreRootSquashConfiguration_NoSquashNids = &s6K2f
+
+var _MaxResults = &sXYwW
+
+var _Megabytes = &s11HC
+
+var _MegabytesPerSecond = &sednP
+
+var MetadataConfigurationMode = &suaCk
+var MetadataConfigurationMode_AUTOMATIC = &sFV6l
+var MetadataConfigurationMode_USER_PROVISIONED = &szIST
+
+var _MetadataIops = &szHd2
+
+var _MetadataStorageCapacity = &sE5Ma
+
+var MissingFileCacheConfiguration = &sMgwK
+var MissingFileCacheConfiguration_Message = &szDwk
+
+var MissingFileSystemConfiguration = &sM0KQ
+var MissingFileSystemConfiguration_Message = &sVp47
+
+var MissingVolumeConfiguration = &ssPZ5
+var MissingVolumeConfiguration_Message = &s9IAu
+
+var _Namespace = &sjLFR
+
+var _NetBiosAlias = &sb4vk
+
+var _NetworkInterfaceId = &sgh5O
+
+var _NetworkInterfaceIds = &s7cev
+var _NetworkInterfaceIds_member = &sZHCD
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_DUAL = &sOQsZ
+
+var _NextToken = &sEW8R
+
+var NFSDataRepositoryConfiguration = &sg0Kr
+var NFSDataRepositoryConfiguration_Version = &s8drA
+var NFSDataRepositoryConfiguration_DnsIps = &sDYan
+var NFSDataRepositoryConfiguration_AutoExportPolicy = &sII8D
+
+var NfsVersion = &sAxYf
+var NfsVersion_NFS3 = &sz2UN
+
+var NotServiceResourceError = &sM678
+var NotServiceResourceError_ResourceARN = &ssN17
+var NotServiceResourceError_Message = &sZoNH
+
+var OntapDeploymentType = &sfaCy
+var OntapDeploymentType_MULTI_AZ_1 = &sNyMj
+var OntapDeploymentType_SINGLE_AZ_1 = &sYD95
+var OntapDeploymentType_SINGLE_AZ_2 = &sjPkN
+var OntapDeploymentType_MULTI_AZ_2 = &sA4Lm
+var OntapDeploymentType_SINGLE_AZ_3 = &sfk30
+var OntapDeploymentType_MULTI_AZ_3 = &sQz0c
+
+var _OntapEndpointIpAddresses = &sSCRS
+var _OntapEndpointIpAddresses_member = &sFW1F
+
+var OntapError = &s9gBT
+var OntapError_Message = &sN692
+var OntapError_Code = &scJs3
+
+var OntapFileSystemConfiguration = &sC3V7
+var OntapFileSystemConfiguration_AutomaticBackupRetentionDays = &sgzf4
+var OntapFileSystemConfiguration_DailyAutomaticBackupStartTime = &siNmT
+var OntapFileSystemConfiguration_DeploymentType = &skWiz
+var OntapFileSystemConfiguration_EndpointIpAddressRange = &sKE52
+var OntapFileSystemConfiguration_Endpoints = &sxQzE
+var OntapFileSystemConfiguration_DiskIopsConfiguration = &s4IOH
+var OntapFileSystemConfiguration_PreferredSubnetId = &sOBgW
+var OntapFileSystemConfiguration_RouteTableIds = &sqmEN
+var OntapFileSystemConfiguration_ThroughputCapacity = &sH5hd
+var OntapFileSystemConfiguration_WeeklyMaintenanceStartTime = &sntVt
+var OntapFileSystemConfiguration_FsxAdminPassword = &s4wRx
+var OntapFileSystemConfiguration_HAPairs = &sDJ8d
+var OntapFileSystemConfiguration_ThroughputCapacityPerHAPair = &s5Pjl
+var OntapFileSystemConfiguration_EndpointIpv6AddressRange = &swcOl
+
+var OntapFileSystemIdentity = &shnHL
+var OntapFileSystemIdentity_Type = &sAASt
+var OntapFileSystemIdentity_UnixUser = &s7kZP
+var OntapFileSystemIdentity_WindowsUser = &sNdsQ
+
+var _OntapFileSystemUserName = &shWou
+
+var OntapFileSystemUserType = &s71Fo
+var OntapFileSystemUserType_UNIX = &skurj
+var OntapFileSystemUserType_WINDOWS = &sPjEI
+
+var OntapSnapshotConfiguration = &sS7VS
+var OntapSnapshotConfiguration_SizeInMegabytes = &sfRJw
+var OntapSnapshotConfiguration_SnapmirrorLabel = &sd2De
+var OntapSnapshotConfiguration_ExpiryTime = &sgErT
+var OntapSnapshotConfiguration_SnaplockExpiryTime = &sClQo
+var OntapSnapshotConfiguration_UUID = &snDbT
+
+var OntapUnixFileSystemUser = &s1nQJ
+var OntapUnixFileSystemUser_Name = &sJ7KK
+
+var OntapVolumeConfiguration = &s6tdY
+var OntapVolumeConfiguration_FlexCacheEndpointType = &sNeaW
+var OntapVolumeConfiguration_JunctionPath = &srmxX
+var OntapVolumeConfiguration_SecurityStyle = &s4aVR
+var OntapVolumeConfiguration_SizeInMegabytes = &s7WkE
+var OntapVolumeConfiguration_StorageEfficiencyEnabled = &s6D4R
+var OntapVolumeConfiguration_StorageVirtualMachineId = &sJbCd
+var OntapVolumeConfiguration_StorageVirtualMachineRoot = &sdcWV
+var OntapVolumeConfiguration_TieringPolicy = &s2may
+var OntapVolumeConfiguration_UUID = &sDkZP
+var OntapVolumeConfiguration_OntapVolumeType = &spgBP
+var OntapVolumeConfiguration_SnapshotPolicy = &sGaXm
+var OntapVolumeConfiguration_CopyTagsToBackups = &salmv
+var OntapVolumeConfiguration_SnaplockConfiguration = &sxnQb
+var OntapVolumeConfiguration_VolumeStyle = &sj8AJ
+var OntapVolumeConfiguration_AggregateConfiguration = &s2B7J
+var OntapVolumeConfiguration_SizeInBytes = &s4ZM4
+var OntapVolumeConfiguration_CloneConfiguration = &sg1ZZ
+
+var OntapVolumeType = &sfbB1
+var OntapVolumeType_RW = &sK8m4
+var OntapVolumeType_DP = &sZ4PT
+var OntapVolumeType_LS = &sBEZO
+
+var OntapWindowsFileSystemUser = &sKhPo
+var OntapWindowsFileSystemUser_Name = &s5hLB
+
+var OpenZFSClientConfiguration = &sei9O
+var OpenZFSClientConfiguration_Clients = &sW3pZ
+var OpenZFSClientConfiguration_Options = &syQ6c
+
+var _OpenZFSClientConfigurations = &sH3i8
+var _OpenZFSClientConfigurations_member = &sUC0O
+
+var _OpenZFSClients = &swOeh
+
+var OpenZFSCopyStrategy = &sn0Lo
+var OpenZFSCopyStrategy_CLONE = &sJ2TT
+var OpenZFSCopyStrategy_FULL_COPY = &sdRhn
+var OpenZFSCopyStrategy_INCREMENTAL_COPY = &s1rNt
+
+var OpenZFSCreateRootVolumeConfiguration = &sQKeA
+var OpenZFSCreateRootVolumeConfiguration_RecordSizeKiB = &sikUL
+var OpenZFSCreateRootVolumeConfiguration_DataCompressionType = &s0GEW
+var OpenZFSCreateRootVolumeConfiguration_NfsExports = &syFkS
+var OpenZFSCreateRootVolumeConfiguration_UserAndGroupQuotas = &sn2GQ
+var OpenZFSCreateRootVolumeConfiguration_CopyTagsToSnapshots = &sB1GC
+var OpenZFSCreateRootVolumeConfiguration_ReadOnly = &sBTNR
+
+var OpenZFSDataCompressionType = &sBvN8
+var OpenZFSDataCompressionType_NONE = &sHcRV
+var OpenZFSDataCompressionType_ZSTD = &sURPu
+var OpenZFSDataCompressionType_LZ4 = &s6hiN
+
+var OpenZFSDeploymentType = &s23gT
+var OpenZFSDeploymentType_SINGLE_AZ_1 = &sTg5S
+var OpenZFSDeploymentType_SINGLE_AZ_2 = &sio0z
+var OpenZFSDeploymentType_SINGLE_AZ_HA_1 = &spihQ
+var OpenZFSDeploymentType_SINGLE_AZ_HA_2 = &s5abK
+var OpenZFSDeploymentType_MULTI_AZ_1 = &szvKQ
+
+var OpenZFSFileSystemConfiguration = &scOMY
+var OpenZFSFileSystemConfiguration_AutomaticBackupRetentionDays = &sJ3Ta
+var OpenZFSFileSystemConfiguration_CopyTagsToBackups = &szMOq
+var OpenZFSFileSystemConfiguration_CopyTagsToVolumes = &s6cZN
+var OpenZFSFileSystemConfiguration_DailyAutomaticBackupStartTime = &ssPhi
+var OpenZFSFileSystemConfiguration_DeploymentType = &sKqFw
+var OpenZFSFileSystemConfiguration_ThroughputCapacity = &s1f45
+var OpenZFSFileSystemConfiguration_WeeklyMaintenanceStartTime = &sZmuz
+var OpenZFSFileSystemConfiguration_DiskIopsConfiguration = &slMqN
+var OpenZFSFileSystemConfiguration_RootVolumeId = &soEeA
+var OpenZFSFileSystemConfiguration_PreferredSubnetId = &ssGHu
+var OpenZFSFileSystemConfiguration_EndpointIpAddressRange = &sT6up
+var OpenZFSFileSystemConfiguration_EndpointIpv6AddressRange = &sa1Us
+var OpenZFSFileSystemConfiguration_RouteTableIds = &sFKT0
+var OpenZFSFileSystemConfiguration_EndpointIpAddress = &sNRy8
+var OpenZFSFileSystemConfiguration_EndpointIpv6Address = &s2pQy
+var OpenZFSFileSystemConfiguration_ReadCacheConfiguration = &s4xG5
+
+var OpenZFSFileSystemIdentity = &smbSK
+var OpenZFSFileSystemIdentity_Type = &sFEMh
+var OpenZFSFileSystemIdentity_PosixUser = &sUh98
+
+var OpenZFSFileSystemUserType = &sQn8K
+var OpenZFSFileSystemUserType_POSIX = &sMQeg
+
+var OpenZFSNfsExport = &snmUJ
+var OpenZFSNfsExport_ClientConfigurations = &sp2GK
+
+var _OpenZFSNfsExportOption = &sp0GZ
+
+var _OpenZFSNfsExportOptions = &skmJq
+var _OpenZFSNfsExportOptions_member = &s3kbL
+
+var _OpenZFSNfsExports = &sVODZ
+var _OpenZFSNfsExports_member = &stfKA
+
+var OpenZFSOriginSnapshotConfiguration = &sc2nQ
+var OpenZFSOriginSnapshotConfiguration_SnapshotARN = &ssR43
+var OpenZFSOriginSnapshotConfiguration_CopyStrategy = &sMNpT
+
+var OpenZFSPosixFileSystemUser = &sjZRv
+var OpenZFSPosixFileSystemUser_Uid = &s8ZPy
+var OpenZFSPosixFileSystemUser_Gid = &s3L51
+var OpenZFSPosixFileSystemUser_SecondaryGids = &sKQwR
+
+var OpenZFSQuotaType = &spurY
+var OpenZFSQuotaType_USER = &sbCrN
+var OpenZFSQuotaType_GROUP = &sz6p4
+
+var OpenZFSReadCacheConfiguration = &s6CwA
+var OpenZFSReadCacheConfiguration_SizingMode = &s8yVU
+var OpenZFSReadCacheConfiguration_SizeGiB = &sFbUA
+
+var OpenZFSReadCacheSizingMode = &s6xsB
+var OpenZFSReadCacheSizingMode_NO_CACHE = &sgvQR
+var OpenZFSReadCacheSizingMode_USER_PROVISIONED = &srV30
+var OpenZFSReadCacheSizingMode_PROPORTIONAL_TO_THROUGHPUT_CAPACITY = &snMMo
+
+var _OpenZFSUserAndGroupQuotas = &soSm1
+var _OpenZFSUserAndGroupQuotas_member = &sltUC
+
+var OpenZFSUserOrGroupQuota = &sLytx
+var OpenZFSUserOrGroupQuota_Type = &sDl1t
+var OpenZFSUserOrGroupQuota_Id = &sZT6l
+var OpenZFSUserOrGroupQuota_StorageCapacityQuotaGiB = &sAjXc
+
+var OpenZFSVolumeConfiguration = &s5KiU
+var OpenZFSVolumeConfiguration_ParentVolumeId = &sX7yn
+var OpenZFSVolumeConfiguration_VolumePath = &suJQt
+var OpenZFSVolumeConfiguration_StorageCapacityReservationGiB = &sEk0z
+var OpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = &sNKlc
+var OpenZFSVolumeConfiguration_RecordSizeKiB = &sAIHI
+var OpenZFSVolumeConfiguration_DataCompressionType = &s6MLm
+var OpenZFSVolumeConfiguration_CopyTagsToSnapshots = &sFSgl
+var OpenZFSVolumeConfiguration_OriginSnapshot = &sGuLn
+var OpenZFSVolumeConfiguration_ReadOnly = &sfssh
+var OpenZFSVolumeConfiguration_NfsExports = &sM9OK
+var OpenZFSVolumeConfiguration_UserAndGroupQuotas = &sVE6s
+var OpenZFSVolumeConfiguration_RestoreToSnapshot = &sbBzs
+var OpenZFSVolumeConfiguration_DeleteIntermediateSnaphots = &sJJCF
+var OpenZFSVolumeConfiguration_DeleteClonedVolumes = &s2nPM
+var OpenZFSVolumeConfiguration_DeleteIntermediateData = &sUAaG
+var OpenZFSVolumeConfiguration_SourceSnapshotARN = &sZE3z
+var OpenZFSVolumeConfiguration_DestinationSnapshot = &s9Sl8
+var OpenZFSVolumeConfiguration_CopyStrategy = &sYTHg
+
+var _OrganizationalUnitDistinguishedName = &s5Tp3
+
+var _Parameter = &s1q3u
+
+var _PeerAddresses = &sYbpY
+var _PeerAddresses_member = &sU4bj
+
+var _PeerClusterName = &swfMW
+
+var _PeerSvmAlias = &s3WTO
+
+var _PeerSvmName = &slb4S
+
+var _PerUnitStorageThroughput = &sxluf
+
+var PrivilegedDelete = &sBMIm
+var PrivilegedDelete_DISABLED = &sA44R
+var PrivilegedDelete_ENABLED = &sbAIz
+var PrivilegedDelete_PERMANENTLY_DISABLED = &sYa6L
+
+var _ProgressPercent = &sBxXU
+
+var _ReadOnly = &syN3o
+
+var _Region = &ssvEb
+
+var ReleaseConfiguration = &sM9xh
+var ReleaseConfiguration_DurationSinceLastAccess = &sNyvy
+
+var _ReleasedCapacity = &sJe6m
+
+var _RemainingTransferBytes = &sU4K2
+
+var ReportFormat = &sqrmj
+var ReportFormat_REPORT_CSV_20191124 = &sFfdH
+
+var ReportScope = &s73ff
+var ReportScope_FAILED_FILES_ONLY = &sTHeL
+
+var _RepositoryDnsIps = &sp87r
+var _RepositoryDnsIps_member = &shctY
+
+var _RequestTime = &s9Hmr
+
+var _ResourceARN = &sOvvl
+
+var ResourceDoesNotSupportTagging = &sQpxN
+var ResourceDoesNotSupportTagging_ResourceARN = &sKKO8
+var ResourceDoesNotSupportTagging_Message = &sMZ5r
+
+var ResourceNotFound = &sOH0L
+var ResourceNotFound_ResourceARN = &s1JEb
+var ResourceNotFound_Message = &s9Ljf
+
+var ResourceType = &s7i0o
+var ResourceType_FILE_SYSTEM = &spiF6
+var ResourceType_VOLUME = &sCSzT
+
+var RestoreOpenZFSVolumeOption = &sMC64
+var RestoreOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS = &shhnM
+var RestoreOpenZFSVolumeOption_DELETE_CLONED_VOLUMES = &sVkBc
+
+var _RestoreOpenZFSVolumeOptions = &sa0eM
+var _RestoreOpenZFSVolumeOptions_member = &sbaGu
+
+var RetentionPeriod = &sgxzN
+var RetentionPeriod_Type = &sIwPs
+var RetentionPeriod_Value = &s1eXQ
+
+var RetentionPeriodType = &srFmr
+var RetentionPeriodType_SECONDS = &syzxD
+var RetentionPeriodType_MINUTES = &sa0hx
+var RetentionPeriodType_HOURS = &sgzof
+var RetentionPeriodType_DAYS = &s5vd2
+var RetentionPeriodType_MONTHS = &spGa9
+var RetentionPeriodType_YEARS = &sWwxs
+var RetentionPeriodType_INFINITE = &serDd
+var RetentionPeriodType_UNSPECIFIED = &sp6hx
+
+var _RetentionPeriodValue = &szDsB
+
+var _RouteTableId = &sFarJ
+
+var _RouteTableIds = &suQPm
+var _RouteTableIds_member = &sYWHV
+
+var S3AccessPoint = &sy9fS
+var S3AccessPoint_ResourceARN = &sj2dr
+var S3AccessPoint_Alias = &sxSIi
+var S3AccessPoint_VpcConfiguration = &sWtrT
+
+var _S3AccessPointAlias = &snjDZ
+
+var S3AccessPointAttachment = &shUFv
+var S3AccessPointAttachment_Lifecycle = &sw1Sm
+var S3AccessPointAttachment_LifecycleTransitionReason = &sdrUH
+var S3AccessPointAttachment_CreationTime = &s0RIL
+var S3AccessPointAttachment_Name = &sFBdy
+var S3AccessPointAttachment_Type = &s1mm7
+var S3AccessPointAttachment_OpenZFSConfiguration = &sHaf4
+var S3AccessPointAttachment_OntapConfiguration = &svZNB
+var S3AccessPointAttachment_S3AccessPoint = &spRWe
+
+var S3AccessPointAttachmentLifecycle = &sBRuo
+var S3AccessPointAttachmentLifecycle_AVAILABLE = &sCJHv
+var S3AccessPointAttachmentLifecycle_CREATING = &sLwS0
+var S3AccessPointAttachmentLifecycle_DELETING = &sI0dC
+var S3AccessPointAttachmentLifecycle_UPDATING = &sx4Rx
+var S3AccessPointAttachmentLifecycle_FAILED = &s7v2l
+var S3AccessPointAttachmentLifecycle_MISCONFIGURED = &s4fss
+
+var _S3AccessPointAttachmentName = &sd0Ue
+
+var _S3AccessPointAttachmentNames = &s3r0d
+var _S3AccessPointAttachmentNames_member = &sonbu
+
+var S3AccessPointAttachmentNotFound = &sYwZQ
+var S3AccessPointAttachmentNotFound_Message = &syzHm
+
+var _S3AccessPointAttachments = &srZXm
+var _S3AccessPointAttachments_member = &sN9rc
+
+var S3AccessPointAttachmentsFilter = &s9Iio
+var S3AccessPointAttachmentsFilter_Name = &scCPo
+var S3AccessPointAttachmentsFilter_Values = &sh2xd
+
+var S3AccessPointAttachmentsFilterName = &swieX
+var S3AccessPointAttachmentsFilterName_FILE_SYSTEM_ID = &s8IO4
+var S3AccessPointAttachmentsFilterName_VOLUME_ID = &sYQKC
+var S3AccessPointAttachmentsFilterName_TYPE = &sya7W
+
+var _S3AccessPointAttachmentsFilters = &sgTjG
+var _S3AccessPointAttachmentsFilters_member = &sAgLN
+
+var _S3AccessPointAttachmentsFilterValue = &sjUY0
+
+var _S3AccessPointAttachmentsFilterValues = &sCtIy
+var _S3AccessPointAttachmentsFilterValues_member = &syJm9
+
+var S3AccessPointAttachmentType = &sQpc2
+var S3AccessPointAttachmentType_OPENZFS = &sdRnE
+var S3AccessPointAttachmentType_ONTAP = &silqy
+
+var S3AccessPointOntapConfiguration = &s9xKz
+var S3AccessPointOntapConfiguration_VolumeId = &sPQDQ
+var S3AccessPointOntapConfiguration_FileSystemIdentity = &sG3bh
+
+var S3AccessPointOpenZFSConfiguration = &sd5Gz
+var S3AccessPointOpenZFSConfiguration_VolumeId = &sQW3v
+var S3AccessPointOpenZFSConfiguration_FileSystemIdentity = &s9DmB
+
+var S3AccessPointVpcConfiguration = &s7M2f
+var S3AccessPointVpcConfiguration_VpcId = &sQx9q
+
+var S3DataRepositoryConfiguration = &sCYTK
+var S3DataRepositoryConfiguration_AutoImportPolicy = &s4Oxj
+var S3DataRepositoryConfiguration_AutoExportPolicy = &s9E2p
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var SecurityStyle = &si0Ak
+var SecurityStyle_UNIX = &sp9BR
+var SecurityStyle_NTFS = &st6f4
+var SecurityStyle_MIXED = &sW8QT
+
+var SelfManagedActiveDirectoryAttributes = &sdwch
+var SelfManagedActiveDirectoryAttributes_DomainName = &srQR1
+var SelfManagedActiveDirectoryAttributes_OrganizationalUnitDistinguishedName = &sSnzs
+var SelfManagedActiveDirectoryAttributes_FileSystemAdministratorsGroup = &suUCC
+var SelfManagedActiveDirectoryAttributes_UserName = &slbxG
+var SelfManagedActiveDirectoryAttributes_DnsIps = &suECy
+var SelfManagedActiveDirectoryAttributes_DomainJoinServiceAccountSecret = &sU7cW
+
+var SelfManagedActiveDirectoryConfiguration = &spiEC
+var SelfManagedActiveDirectoryConfiguration_DomainName = &sRQ3V
+var SelfManagedActiveDirectoryConfiguration_OrganizationalUnitDistinguishedName = &sljke
+var SelfManagedActiveDirectoryConfiguration_FileSystemAdministratorsGroup = &sQfd6
+var SelfManagedActiveDirectoryConfiguration_UserName = &sSSIv
+var SelfManagedActiveDirectoryConfiguration_Password = &sDSBi
+var SelfManagedActiveDirectoryConfiguration_DnsIps = &s8MvI
+var SelfManagedActiveDirectoryConfiguration_DomainJoinServiceAccountSecret = &si0JW
+
+var SelfManagedActiveDirectoryConfigurationUpdates = &suUMi
+var SelfManagedActiveDirectoryConfigurationUpdates_UserName = &sM9rj
+var SelfManagedActiveDirectoryConfigurationUpdates_Password = &spGeW
+var SelfManagedActiveDirectoryConfigurationUpdates_DnsIps = &s9SMa
+var SelfManagedActiveDirectoryConfigurationUpdates_DomainName = &sjvN2
+var SelfManagedActiveDirectoryConfigurationUpdates_OrganizationalUnitDistinguishedName = &sJGcq
+var SelfManagedActiveDirectoryConfigurationUpdates_FileSystemAdministratorsGroup = &sUvCK
+var SelfManagedActiveDirectoryConfigurationUpdates_DomainJoinServiceAccountSecret = &sWV0b
+
+var ServiceLimit = &sdOwT
+var ServiceLimit_FILE_SYSTEM_COUNT = &sWY1A
+var ServiceLimit_TOTAL_THROUGHPUT_CAPACITY = &sW4Lm
+var ServiceLimit_TOTAL_STORAGE = &sdasU
+var ServiceLimit_TOTAL_USER_INITIATED_BACKUPS = &sS1Tg
+var ServiceLimit_TOTAL_USER_TAGS = &s205g
+var ServiceLimit_TOTAL_IN_PROGRESS_COPY_BACKUPS = &sH0Hh
+var ServiceLimit_STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM = &srV6y
+var ServiceLimit_VOLUMES_PER_FILE_SYSTEM = &sS9MR
+var ServiceLimit_TOTAL_SSD_IOPS = &suCuU
+var ServiceLimit_FILE_CACHE_COUNT = &sWG98
+
+var ServiceLimitExceeded = &svvhI
+var ServiceLimitExceeded_Limit = &s7utI
+var ServiceLimitExceeded_Message = &sDy0w
+
+var _SizeInBytes = &sYOGz
+
+var SnaplockConfiguration = &sJtWz
+var SnaplockConfiguration_AuditLogVolume = &sbu9h
+var SnaplockConfiguration_AutocommitPeriod = &sy1J3
+var SnaplockConfiguration_PrivilegedDelete = &sPrqo
+var SnaplockConfiguration_RetentionPeriod = &sJRF1
+var SnaplockConfiguration_SnaplockType = &sklII
+var SnaplockConfiguration_VolumeAppendModeEnabled = &sgbBD
+
+var _SnaplockExpiryTime = &sntWU
+
+var SnaplockRetentionPeriod = &ss5xg
+var SnaplockRetentionPeriod_DefaultRetention = &sdyXy
+var SnaplockRetentionPeriod_MinimumRetention = &s4BBI
+var SnaplockRetentionPeriod_MaximumRetention = &sRxvy
+
+var SnaplockType = &s5DMl
+var SnaplockType_COMPLIANCE = &sTJwY
+var SnaplockType_ENTERPRISE = &sLIJZ
+
+var SnapmirrorDestination = &sapZm
+var SnapmirrorDestination_Path = &sNeAp
+var SnapmirrorDestination_VolumeId = &s77pQ
+
+var SnapmirrorExportedSnapshot = &slu8d
+var SnapmirrorExportedSnapshot_SnapshotId = &sDpj1
+var SnapmirrorExportedSnapshot_SnapshotName = &sCJaV
+
+var _SnapmirrorExportedSnapshotName = &sqsIf
+
+var _SnapmirrorHealthy = &s14eb
+
+var _SnapmirrorLabel = &swORL
+
+var _SnapmirrorPath = &sIp6V
+
+var _SnapmirrorPolicies = &safUM
+var _SnapmirrorPolicies_member = &sUInT
+
+var SnapmirrorPolicy = &sYq5k
+var SnapmirrorPolicy_ResourceARN = &sWa8E
+var SnapmirrorPolicy_SnapmirrorPolicyId = &sG7oi
+var SnapmirrorPolicy_FileSystemId = &sDiHZ
+var SnapmirrorPolicy_StorageVirtualMachineId = &sY3LL
+var SnapmirrorPolicy_Name = &sIVcM
+var SnapmirrorPolicy_SnapshotCopyMode = &s2X7u
+var SnapmirrorPolicy_RetentionRules = &soz3B
+var SnapmirrorPolicy_TransferSchedule = &s6YcR
+var SnapmirrorPolicy_NetworkCompressionEnabled = &s2jXU
+var SnapmirrorPolicy_ThrottleInKbps = &sf09U
+var SnapmirrorPolicy_Scope = &swASM
+var SnapmirrorPolicy_Lifecycle = &sTY7n
+var SnapmirrorPolicy_UUID = &sjogP
+var SnapmirrorPolicy_LifecycleTransitionReason = &syLBx
+var SnapmirrorPolicy_Tags = &sAIDG
+
+var _SnapmirrorPolicyCreationScheduleName = &s2ZB6
+
+var SnapmirrorPolicyFilter = &spV3u
+var SnapmirrorPolicyFilter_Name = &sbcVA
+var SnapmirrorPolicyFilter_Values = &saejD
+
+var SnapmirrorPolicyFilterName = &s25JH
+var SnapmirrorPolicyFilterName_FILE_SYSTEM_ID = &seI2N
+var SnapmirrorPolicyFilterName_STORAGE_VIRTUAL_MACHINE_ID = &s92tu
+
+var _SnapmirrorPolicyFilters = &sGZPE
+var _SnapmirrorPolicyFilters_member = &sp9pA
+
+var _SnapmirrorPolicyFilterValue = &s1qGJ
+
+var _SnapmirrorPolicyFilterValues = &sQkcQ
+var _SnapmirrorPolicyFilterValues_member = &sSCU8
+
+var _SnapmirrorPolicyId = &slniE
+
+var _SnapmirrorPolicyIds = &s0dlu
+var _SnapmirrorPolicyIds_member = &sDhVD
+
+var SnapmirrorPolicyLifecycle = &s5t5h
+var SnapmirrorPolicyLifecycle_CREATING = &skczF
+var SnapmirrorPolicyLifecycle_CREATED = &sQNeO
+var SnapmirrorPolicyLifecycle_DELETING = &shhL0
+var SnapmirrorPolicyLifecycle_FAILED = &s2Qm5
+
+var _SnapmirrorPolicyName = &sRrH3
+
+var SnapmirrorPolicyNotFound = &s6cMq
+var SnapmirrorPolicyNotFound_Message = &sQM6A
+
+var _SnapmirrorPolicyRetentionCount = &sYq9e
+
+var SnapmirrorPolicyRetentionRule = &s5nMV
+var SnapmirrorPolicyRetentionRule_Label = &si3uU
+var SnapmirrorPolicyRetentionRule_Count = &sPVKP
+var SnapmirrorPolicyRetentionRule_CreationSchedule = &sFnpW
+
+var _SnapmirrorPolicyRetentionRules = &sKspH
+var _SnapmirrorPolicyRetentionRules_member = &semZS
+
+var SnapmirrorPolicyScope = &sxJSU
+var SnapmirrorPolicyScope_FILESYSTEM = &sbgMn
+var SnapmirrorPolicyScope_SVM = &sbSEX
+
+var SnapmirrorPolicySnapshotCopyMode = &sHwsQ
+var SnapmirrorPolicySnapshotCopyMode_COPY_ALL_SOURCE_SNAPSHOTS = &sFo9F
+var SnapmirrorPolicySnapshotCopyMode_COPY_LATEST_SOURCE_SNAPSHOT = &sgUl1
+var SnapmirrorPolicySnapshotCopyMode_NO_CREATE_SNAPSHOT_ON_SOURCE = &s5Mry
+
+var SnapmirrorRelationship = &sXc3R
+var SnapmirrorRelationship_ResourceARN = &sw1fA
+var SnapmirrorRelationship_SnapmirrorRelationshipId = &sz6cU
+var SnapmirrorRelationship_FileSystemId = &svcWG
+var SnapmirrorRelationship_Lifecycle = &sIkBA
+var SnapmirrorRelationship_LifecycleTransitionReason = &sbNUS
+var SnapmirrorRelationship_Tags = &sGk0T
+var SnapmirrorRelationship_Source = &sEwF7
+var SnapmirrorRelationship_Destination = &sGo6o
+var SnapmirrorRelationship_SnapmirrorPolicy = &savpM
+var SnapmirrorRelationship_TransferSchedule = &soTQi
+var SnapmirrorRelationship_ThrottleInKbps = &speS8
+var SnapmirrorRelationship_State = &s0Orn
+var SnapmirrorRelationship_Healthy = &sFyLY
+var SnapmirrorRelationship_UnhealthyReason = &szgiw
+var SnapmirrorRelationship_LagTimeInMinutes = &s9f9m
+var SnapmirrorRelationship_ExportedSnapshot = &sVydA
+var SnapmirrorRelationship_TransferState = &sO9BP
+var SnapmirrorRelationship_UUID = &sPtQ0
+
+var SnapmirrorRelationshipFilter = &sQbO1
+var SnapmirrorRelationshipFilter_Name = &sZhsU
+var SnapmirrorRelationshipFilter_Values = &sOYau
+
+var SnapmirrorRelationshipFilterName = &skw6L
+var SnapmirrorRelationshipFilterName_FILE_SYSTEM_ID = &sPQ4v
+var SnapmirrorRelationshipFilterName_DESTINATION_VOLUME_ID = &s4SdT
+
+var _SnapmirrorRelationshipFilters = &sUelg
+var _SnapmirrorRelationshipFilters_member = &seFi7
+
+var _SnapmirrorRelationshipFilterValue = &s5f3T
+
+var _SnapmirrorRelationshipFilterValues = &sVyln
+var _SnapmirrorRelationshipFilterValues_member = &szSlT
+
+var _SnapmirrorRelationshipId = &sNLe5
+
+var _SnapmirrorRelationshipIds = &spx9M
+var _SnapmirrorRelationshipIds_member = &sMLzp
+
+var SnapmirrorRelationshipLifecycle = &sMAqr
+var SnapmirrorRelationshipLifecycle_CREATING = &szoij
+var SnapmirrorRelationshipLifecycle_CREATED = &sdzlR
+var SnapmirrorRelationshipLifecycle_DELETING = &skv4W
+var SnapmirrorRelationshipLifecycle_FAILED = &sSrfW
+
+var SnapmirrorRelationshipNotFound = &snKuA
+var SnapmirrorRelationshipNotFound_Message = &svyqL
+
+var SnapmirrorRelationshipPolicy = &sMXSp
+var SnapmirrorRelationshipPolicy_PolicyId = &sXiUg
+var SnapmirrorRelationshipPolicy_PolicyName = &sUVcQ
+
+var _SnapmirrorRelationships = &sVecr
+var _SnapmirrorRelationships_member = &sQiOY
+
+var SnapmirrorRelationshipState = &sVma6
+var SnapmirrorRelationshipState_UNINITIALIZED = &szou9
+var SnapmirrorRelationshipState_TRANSFERRING = &sHZ72
+var SnapmirrorRelationshipState_SNAPMIRRORED = &sCE4l
+var SnapmirrorRelationshipState_PAUSED = &sgoal
+var SnapmirrorRelationshipState_BROKEN_OFF = &s2fTL
+
+var SnapmirrorSource = &scr0V
+var SnapmirrorSource_Path = &s81se
+
+var _SnapmirrorTransferBytes = &sMCw6
+
+var _SnapmirrorTransferDuration = &sJaB3
+
+var _SnapmirrorTransferScheduleName = &suQQS
+
+var SnapmirrorTransferState = &sgdDG
+var SnapmirrorTransferState_State = &sIDEY
+var SnapmirrorTransferState_Type = &s3gvn
+var SnapmirrorTransferState_BytesTransferred = &slG28
+var SnapmirrorTransferState_Duration = &s5Fre
+var SnapmirrorTransferState_EndTime = &slyjR
+
+var _SnapmirrorTransferStatus = &s8lSY
+
+var _SnapmirrorTransferType = &s4oCm
+
+var _SnapmirrorUnhealthyReason = &sj8JH
+
+var Snapshot = &sa3JT
+var Snapshot_ResourceARN = &sJ73O
+var Snapshot_SnapshotId = &sHC6I
+var Snapshot_Name = &swoGP
+var Snapshot_VolumeId = &sAFD3
+var Snapshot_CreationTime = &sBHUy
+var Snapshot_Lifecycle = &sp4CM
+var Snapshot_SnapshotType = &sTUlH
+var Snapshot_LifecycleTransitionReason = &sopdn
+var Snapshot_Tags = &srY79
+var Snapshot_AdministrativeActions = &sRaEA
+var Snapshot_OntapConfiguration = &slIDB
+
+var SnapshotFilter = &sPcen
+var SnapshotFilter_Name = &siPDY
+var SnapshotFilter_Values = &sGz7i
+
+var SnapshotFilterName = &sXDWA
+var SnapshotFilterName_FILE_SYSTEM_ID = &skJF5
+var SnapshotFilterName_VOLUME_ID = &soKUH
+
+var _SnapshotFilters = &sqFUV
+var _SnapshotFilters_member = &stN5x
+
+var _SnapshotFilterValue = &sYmcn
+
+var _SnapshotFilterValues = &sB4tc
+var _SnapshotFilterValues_member = &s7lk9
+
+var _SnapshotId = &sTo43
+
+var _SnapshotIds = &sKBRJ
+var _SnapshotIds_member = &sYcSr
+
+var SnapshotLifecycle = &sOUpU
+var SnapshotLifecycle_PENDING = &sWobQ
+var SnapshotLifecycle_CREATING = &sjezs
+var SnapshotLifecycle_DELETING = &sDs1b
+var SnapshotLifecycle_AVAILABLE = &sOY0d
+var SnapshotLifecycle_FAILED = &sp0RI
+
+var _SnapshotName = &svd2I
+
+var SnapshotNotFound = &s2F6K
+var SnapshotNotFound_Message = &s2oHc
+
+var _SnapshotPolicies = &sz4UO
+var _SnapshotPolicies_member = &sgq62
+
+var SnapshotPolicy = &sm5pm
+var SnapshotPolicy_ResourceARN = &sxozw
+var SnapshotPolicy_SnapshotPolicyId = &sTlH0
+var SnapshotPolicy_FileSystemId = &siOe1
+var SnapshotPolicy_StorageVirtualMachineId = &sSaqW
+var SnapshotPolicy_Name = &s4GTm
+var SnapshotPolicy_Enabled = &sI79m
+var SnapshotPolicy_Schedules = &sIRpX
+var SnapshotPolicy_Scope = &s3gnB
+var SnapshotPolicy_Lifecycle = &sCPDs
+var SnapshotPolicy_UUID = &sh1eC
+var SnapshotPolicy_LifecycleTransitionReason = &sBgdn
+var SnapshotPolicy_Tags = &sldIE
+
+var SnapshotPolicyFilter = &saBxs
+var SnapshotPolicyFilter_Name = &sNgdn
+var SnapshotPolicyFilter_Values = &sKxQp
+
+var SnapshotPolicyFilterName = &s3aDO
+var SnapshotPolicyFilterName_FILE_SYSTEM_ID = &sJceN
+var SnapshotPolicyFilterName_STORAGE_VIRTUAL_MACHINE_ID = &sIINW
+
+var _SnapshotPolicyFilters = &sgWGQ
+var _SnapshotPolicyFilters_member = &sqXAI
+
+var _SnapshotPolicyFilterValue = &syUxc
+
+var _SnapshotPolicyFilterValues = &sozOC
+var _SnapshotPolicyFilterValues_member = &sadDg
+
+var _SnapshotPolicyId = &sqJAj
+
+var _SnapshotPolicyIds = &sTQ7v
+var _SnapshotPolicyIds_member = &suB7n
+
+var SnapshotPolicyLifecycle = &sX8fs
+var SnapshotPolicyLifecycle_CREATING = &sz0zT
+var SnapshotPolicyLifecycle_CREATED = &s9xzI
+var SnapshotPolicyLifecycle_DELETING = &sYoLb
+var SnapshotPolicyLifecycle_FAILED = &sO6y9
+
+var _SnapshotPolicyName = &sa39C
+
+var SnapshotPolicyNotFound = &swN4u
+var SnapshotPolicyNotFound_Message = &sWJlG
+
+var SnapshotPolicyRetentionPeriod = &s6by6
+var SnapshotPolicyRetentionPeriod_Type = &s9YEk
+var SnapshotPolicyRetentionPeriod_Value = &skKlx
+
+var SnapshotPolicyRetentionPeriodType = &suKPU
+var SnapshotPolicyRetentionPeriodType_SECONDS = &sNhfR
+var SnapshotPolicyRetentionPeriodType_MINUTES = &swT7p
+var SnapshotPolicyRetentionPeriodType_HOURS = &sdzcS
+var SnapshotPolicyRetentionPeriodType_DAYS = &sMMRs
+var SnapshotPolicyRetentionPeriodType_MONTHS = &snasa
+var SnapshotPolicyRetentionPeriodType_YEARS = &swSx5
+var SnapshotPolicyRetentionPeriodType_INFINITE = &sXtTP
+
+var _SnapshotPolicyRetentionPeriodValue = &sGmcq
+
+var SnapshotPolicySchedule = &sXUKh
+var SnapshotPolicySchedule_Name = &sYK1E
+var SnapshotPolicySchedule_Count = &s8nH8
+var SnapshotPolicySchedule_Prefix = &s37JJ
+var SnapshotPolicySchedule_SnapmirrorLabel = &sp2Mt
+var SnapshotPolicySchedule_RetentionPeriod = &sNTt5
+
+var _SnapshotPolicyScheduleCount = &sFUQH
+
+var _SnapshotPolicyScheduleList = &sGieg
+var _SnapshotPolicyScheduleList_member = &stK2X
+
+var _SnapshotPolicyScheduleName = &subOl
+
+var _SnapshotPolicySchedulePrefix = &s0X2b
+
+var SnapshotPolicyScope = &st7rM
+var SnapshotPolicyScope_FILESYSTEM = &sOPaO
+var SnapshotPolicyScope_SVM = &shnxk
+
+var _Snapshots = &siZQz
+var _Snapshots_member = &sHZ2l
+
+var _SnapshotSizeInMegabytes = &soYoI
+
+var SnapshotType = &sM2YA
+var SnapshotType_ONTAP = &sLcs0
+var SnapshotType_OPENZFS = &spKwl
+
+var _SourceBackupId = &svdRh
+
+var SourceBackupUnavailable = &sQNBs
+var SourceBackupUnavailable_Message = &skiVn
+var SourceBackupUnavailable_BackupId = &sRcL8
+
+var _StartTime = &sGYCb
+
+var Status = &sc8Ol
+var Status_FAILED = &sfTdt
+var Status_IN_PROGRESS = &sXDQA
+var Status_PENDING = &sIajc
+var Status_COMPLETED = &sy2gY
+var Status_UPDATED_OPTIMIZING = &saQ5k
+var Status_OPTIMIZING = &ss0po
+var Status_PAUSED = &s8atl
+var Status_CANCELLED = &svV9Z
+
+var _StorageCapacity = &sNW8Z
+
+var StorageType = &sTJng
+var StorageType_SSD = &sW0im
+var StorageType_HDD = &se1kX
+var StorageType_INTELLIGENT_TIERING = &sAeHx
+
+var StorageVirtualMachine = &svQJ5
+var StorageVirtualMachine_ActiveDirectoryConfiguration = &s9eRG
+var StorageVirtualMachine_CreationTime = &sfya3
+var StorageVirtualMachine_Endpoints = &sIFTf
+var StorageVirtualMachine_FileSystemId = &sR8zi
+var StorageVirtualMachine_Lifecycle = &s6MgK
+var StorageVirtualMachine_Name = &sRDst
+var StorageVirtualMachine_ResourceARN = &sJS9Z
+var StorageVirtualMachine_StorageVirtualMachineId = &sknPY
+var StorageVirtualMachine_Subtype = &sZCXB
+var StorageVirtualMachine_UUID = &sdbZQ
+var StorageVirtualMachine_Tags = &s1VI5
+var StorageVirtualMachine_LifecycleTransitionReason = &scCqS
+var StorageVirtualMachine_RootVolumeSecurityStyle = &sF22x
+
+var StorageVirtualMachineFilter = &slu7i
+var StorageVirtualMachineFilter_Name = &sy7tx
+var StorageVirtualMachineFilter_Values = &s9HEy
+
+var StorageVirtualMachineFilterName = &sO4HK
+var StorageVirtualMachineFilterName_FILE_SYSTEM_ID = &s1do9
+
+var _StorageVirtualMachineFilters = &skAC1
+var _StorageVirtualMachineFilters_member = &sUNJW
+
+var _StorageVirtualMachineFilterValue = &sXBhk
+
+var _StorageVirtualMachineFilterValues = &sXHaQ
+var _StorageVirtualMachineFilterValues_member = &snouf
+
+var _StorageVirtualMachineId = &sA2RR
+
+var _StorageVirtualMachineIds = &smhHV
+var _StorageVirtualMachineIds_member = &sGP6w
+
+var StorageVirtualMachineLifecycle = &sGu3D
+var StorageVirtualMachineLifecycle_CREATED = &s0eBT
+var StorageVirtualMachineLifecycle_CREATING = &sSHfz
+var StorageVirtualMachineLifecycle_DELETING = &sOhpR
+var StorageVirtualMachineLifecycle_FAILED = &ssEon
+var StorageVirtualMachineLifecycle_MISCONFIGURED = &sD5Jx
+var StorageVirtualMachineLifecycle_PENDING = &sWKKT
+
+var _StorageVirtualMachineName = &sSe0e
+
+var StorageVirtualMachineNotFound = &sNoHj
+var StorageVirtualMachineNotFound_Message = &sfHqd
+
+var StorageVirtualMachinePeer = &sh2JN
+var StorageVirtualMachinePeer_ResourceARN = &sl6ll
+var StorageVirtualMachinePeer_StorageVirtualMachinePeerId = &s7aJi
+var StorageVirtualMachinePeer_StorageVirtualMachineId = &sEfx8
+var StorageVirtualMachinePeer_FileSystemId = &sRwfI
+var StorageVirtualMachinePeer_Lifecycle = &sJzmP
+var StorageVirtualMachinePeer_LifecycleTransitionReason = &sZF6y
+var StorageVirtualMachinePeer_Tags = &sv5bC
+var StorageVirtualMachinePeer_PeerSvmName = &sy2ag
+var StorageVirtualMachinePeer_PeerSvmAlias = &szEX6
+var StorageVirtualMachinePeer_PeerClusterName = &sm9oJ
+var StorageVirtualMachinePeer_Applications = &s9RzA
+var StorageVirtualMachinePeer_State = &siA1U
+var StorageVirtualMachinePeer_UUID = &sDZhf
+
+var StorageVirtualMachinePeerApplication = &s0BtT
+var StorageVirtualMachinePeerApplication_SNAPMIRROR = &s29W8
+var StorageVirtualMachinePeerApplication_FILE_COPY = &spX5x
+var StorageVirtualMachinePeerApplication_LUN_COPY = &sfM9Y
+var StorageVirtualMachinePeerApplication_FLEXCACHE = &siQTN
+
+var _StorageVirtualMachinePeerApplications = &sOgMK
+var _StorageVirtualMachinePeerApplications_member = &sMPWy
+
+var StorageVirtualMachinePeerFilter = &sLzHy
+var StorageVirtualMachinePeerFilter_Name = &s18ia
+var StorageVirtualMachinePeerFilter_Values = &sEVcG
+
+var StorageVirtualMachinePeerFilterName = &sQvtf
+var StorageVirtualMachinePeerFilterName_FILE_SYSTEM_ID = &suZ7y
+var StorageVirtualMachinePeerFilterName_STORAGE_VIRTUAL_MACHINE_ID = &sBE9K
+
+var _StorageVirtualMachinePeerFilters = &sql56
+var _StorageVirtualMachinePeerFilters_member = &sOe2Y
+
+var _StorageVirtualMachinePeerFilterValue = &spFfY
+
+var _StorageVirtualMachinePeerFilterValues = &sgOXi
+var _StorageVirtualMachinePeerFilterValues_member = &sksGP
+
+var _StorageVirtualMachinePeerId = &sEVR0
+
+var _StorageVirtualMachinePeerIds = &syP4F
+var _StorageVirtualMachinePeerIds_member = &sNmX1
+
+var StorageVirtualMachinePeerLifecycle = &s9pHm
+var StorageVirtualMachinePeerLifecycle_CREATING = &sCcxk
+var StorageVirtualMachinePeerLifecycle_CREATED = &sOdX1
+var StorageVirtualMachinePeerLifecycle_DELETING = &sJCAj
+var StorageVirtualMachinePeerLifecycle_FAILED = &sl26U
+
+var StorageVirtualMachinePeerNotFound = &stcqJ
+var StorageVirtualMachinePeerNotFound_Message = &s4yeA
+
+var _StorageVirtualMachinePeers = &ssI1o
+var _StorageVirtualMachinePeers_member = &sUFMp
+
+var StorageVirtualMachinePeerState = &sPppL
+var StorageVirtualMachinePeerState_PEERED = &so7GE
+var StorageVirtualMachinePeerState_REJECTED = &syvp2
+var StorageVirtualMachinePeerState_SUSPENDED = &sSnJd
+var StorageVirtualMachinePeerState_INITIATED = &sQ0fo
+var StorageVirtualMachinePeerState_PENDING = &sNxr0
+var StorageVirtualMachinePeerState_INITIALIZING = &sa0OZ
+
+var StorageVirtualMachinePeerUpdateState = &sqH83
+var StorageVirtualMachinePeerUpdateState_PEERED = &sAH7T
+var StorageVirtualMachinePeerUpdateState_REJECTED = &skgM3
+var StorageVirtualMachinePeerUpdateState_SUSPENDED = &sEYV7
+
+var StorageVirtualMachineRootVolumeSecurityStyle = &sAiqn
+var StorageVirtualMachineRootVolumeSecurityStyle_UNIX = &sIy4h
+var StorageVirtualMachineRootVolumeSecurityStyle_NTFS = &sCHpc
+var StorageVirtualMachineRootVolumeSecurityStyle_MIXED = &sBvj1
+
+var _StorageVirtualMachines = &s8cwD
+var _StorageVirtualMachines_member = &sWIj8
+
+var StorageVirtualMachineSubtype = &s887q
+var StorageVirtualMachineSubtype_DEFAULT = &sty55
+var StorageVirtualMachineSubtype_DP_DESTINATION = &sWsUC
+var StorageVirtualMachineSubtype_SYNC_DESTINATION = &siLOx
+var StorageVirtualMachineSubtype_SYNC_SOURCE = &s5leu
+
+var _SubDirectoriesPaths = &sJL4R
+var _SubDirectoriesPaths_member = &su92P
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _SucceededCount = &s7NiH
+
+var SvmActiveDirectoryConfiguration = &sjV75
+var SvmActiveDirectoryConfiguration_NetBiosName = &set0M
+var SvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = &sVGmx
+
+var SvmEndpoint = &savMN
+var SvmEndpoint_DNSName = &sLpTK
+var SvmEndpoint_IpAddresses = &srR5L
+var SvmEndpoint_Ipv6Addresses = &sBs1o
+
+var SvmEndpoints = &sY6Zt
+var SvmEndpoints_Iscsi = &sWHmH
+var SvmEndpoints_Management = &s6h3K
+var SvmEndpoints_Nfs = &skxLq
+var SvmEndpoints_Smb = &sjfAg
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TaskId = &sHgxQ
+
+var _TaskIds = &s69EH
+var _TaskIds_member = &sj1Em
+
+var _ThrottleInKbps = &sSyB9
+
+var _ThroughputCapacityMbps = &s7yAL
+
+var _ThroughputCapacityPerHAPair = &sGYot
+
+var TieringPolicy = &shah0
+var TieringPolicy_CoolingPeriod = &sC9Gd
+var TieringPolicy_Name = &s33oJ
+
+var TieringPolicyName = &sdIa0
+var TieringPolicyName_SNAPSHOT_ONLY = &szP8L
+var TieringPolicyName_AUTO = &sUCSF
+var TieringPolicyName_ALL = &sWqzZ
+var TieringPolicyName_NONE = &sVeF6
+
+var TooManyAccessPoints = &sQezs
+var TooManyAccessPoints_ErrorCode = &szZ8I
+var TooManyAccessPoints_Message = &s9IH9
+
+var _TotalConstituents = &sWl2g
+
+var _TotalCount = &s2rrE
+
+var _TotalTransferBytes = &svtFa
+
+var Unit = &s63xF
+var Unit_DAYS = &sSrPp
+
+var UnsupportedOperation = &sS70k
+var UnsupportedOperation_Message = &sp1B4
+
+var UpdatableSnapmirrorRelationshipState = &sWRCD
+var UpdatableSnapmirrorRelationshipState_SNAPMIRRORED = &s168X
+var UpdatableSnapmirrorRelationshipState_PAUSED = &sbsGL
+var UpdatableSnapmirrorRelationshipState_BROKEN_OFF = &s9xvl
+
+var UpdateCloneConfiguration = &sel7I
+var UpdateCloneConfiguration_SplitAction = &srQLn
+
+var UpdateFileCacheLustreConfiguration = &szMNJ
+var UpdateFileCacheLustreConfiguration_WeeklyMaintenanceStartTime = &sOrWx
+
+var UpdateFileSystemLustreConfiguration = &siahr
+var UpdateFileSystemLustreConfiguration_WeeklyMaintenanceStartTime = &sUNQc
+var UpdateFileSystemLustreConfiguration_DailyAutomaticBackupStartTime = &s92Lv
+var UpdateFileSystemLustreConfiguration_AutomaticBackupRetentionDays = &sQ9Pp
+var UpdateFileSystemLustreConfiguration_AutoImportPolicy = &sVIMJ
+var UpdateFileSystemLustreConfiguration_DataCompressionType = &s6SUS
+var UpdateFileSystemLustreConfiguration_LogConfiguration = &s2RDu
+var UpdateFileSystemLustreConfiguration_RootSquashConfiguration = &s0Tp9
+var UpdateFileSystemLustreConfiguration_PerUnitStorageThroughput = &sGHUQ
+var UpdateFileSystemLustreConfiguration_MetadataConfiguration = &skg38
+var UpdateFileSystemLustreConfiguration_ThroughputCapacity = &s7Z4k
+var UpdateFileSystemLustreConfiguration_DataReadCacheConfiguration = &sBqto
+
+var UpdateFileSystemLustreMetadataConfiguration = &s72UL
+var UpdateFileSystemLustreMetadataConfiguration_Iops = &swUsE
+var UpdateFileSystemLustreMetadataConfiguration_Mode = &sodVw
+
+var UpdateFileSystemOntapConfiguration = &sHK5W
+var UpdateFileSystemOntapConfiguration_AutomaticBackupRetentionDays = &sAqxE
+var UpdateFileSystemOntapConfiguration_DailyAutomaticBackupStartTime = &saHec
+var UpdateFileSystemOntapConfiguration_FsxAdminPassword = &sjj7S
+var UpdateFileSystemOntapConfiguration_WeeklyMaintenanceStartTime = &sba5c
+var UpdateFileSystemOntapConfiguration_DiskIopsConfiguration = &smUrU
+var UpdateFileSystemOntapConfiguration_ThroughputCapacity = &sIgtW
+var UpdateFileSystemOntapConfiguration_AddRouteTableIds = &ssq9q
+var UpdateFileSystemOntapConfiguration_RemoveRouteTableIds = &sYP8h
+var UpdateFileSystemOntapConfiguration_ThroughputCapacityPerHAPair = &sz906
+var UpdateFileSystemOntapConfiguration_HAPairs = &spziL
+var UpdateFileSystemOntapConfiguration_EndpointIpv6AddressRange = &sySSw
+
+var UpdateFileSystemOpenZFSConfiguration = &s2x7G
+var UpdateFileSystemOpenZFSConfiguration_AutomaticBackupRetentionDays = &snS2V
+var UpdateFileSystemOpenZFSConfiguration_CopyTagsToBackups = &s5gt0
+var UpdateFileSystemOpenZFSConfiguration_CopyTagsToVolumes = &sRIdO
+var UpdateFileSystemOpenZFSConfiguration_DailyAutomaticBackupStartTime = &sEKG7
+var UpdateFileSystemOpenZFSConfiguration_ThroughputCapacity = &slyF5
+var UpdateFileSystemOpenZFSConfiguration_WeeklyMaintenanceStartTime = &sUDCN
+var UpdateFileSystemOpenZFSConfiguration_DiskIopsConfiguration = &sYC3B
+var UpdateFileSystemOpenZFSConfiguration_AddRouteTableIds = &sFQn6
+var UpdateFileSystemOpenZFSConfiguration_RemoveRouteTableIds = &sIg96
+var UpdateFileSystemOpenZFSConfiguration_ReadCacheConfiguration = &s9ULK
+var UpdateFileSystemOpenZFSConfiguration_EndpointIpv6AddressRange = &sQDUy
+
+var UpdateFileSystemWindowsConfiguration = &s8p0S
+var UpdateFileSystemWindowsConfiguration_WeeklyMaintenanceStartTime = &sveNE
+var UpdateFileSystemWindowsConfiguration_DailyAutomaticBackupStartTime = &s8zYW
+var UpdateFileSystemWindowsConfiguration_AutomaticBackupRetentionDays = &sclOZ
+var UpdateFileSystemWindowsConfiguration_ThroughputCapacity = &sDkal
+var UpdateFileSystemWindowsConfiguration_SelfManagedActiveDirectoryConfiguration = &soTpl
+var UpdateFileSystemWindowsConfiguration_AuditLogConfiguration = &sjClJ
+var UpdateFileSystemWindowsConfiguration_DiskIopsConfiguration = &sEHYl
+var UpdateFileSystemWindowsConfiguration_FsrmConfiguration = &sRZ5N
+
+var UpdateOntapSnapshotConfiguration = &s1hgb
+var UpdateOntapSnapshotConfiguration_SnapmirrorLabel = &smm3g
+var UpdateOntapSnapshotConfiguration_ExpiryTime = &smviE
+var UpdateOntapSnapshotConfiguration_SnaplockExpiryTime = &sINz0
+
+var UpdateOntapVolumeConfiguration = &sHElw
+var UpdateOntapVolumeConfiguration_JunctionPath = &sgGdW
+var UpdateOntapVolumeConfiguration_SecurityStyle = &skntE
+var UpdateOntapVolumeConfiguration_SizeInMegabytes = &soqrp
+var UpdateOntapVolumeConfiguration_StorageEfficiencyEnabled = &sCxsr
+var UpdateOntapVolumeConfiguration_TieringPolicy = &s3lE1
+var UpdateOntapVolumeConfiguration_SnapshotPolicy = &sIJs5
+var UpdateOntapVolumeConfiguration_CopyTagsToBackups = &sTcGF
+var UpdateOntapVolumeConfiguration_SnaplockConfiguration = &sYLRI
+var UpdateOntapVolumeConfiguration_SizeInBytes = &scgvv
+var UpdateOntapVolumeConfiguration_CloneConfiguration = &s3DiV
+
+var UpdateOpenZFSVolumeConfiguration = &sUJfQ
+var UpdateOpenZFSVolumeConfiguration_StorageCapacityReservationGiB = &sS45s
+var UpdateOpenZFSVolumeConfiguration_StorageCapacityQuotaGiB = &sL2jp
+var UpdateOpenZFSVolumeConfiguration_RecordSizeKiB = &s1Bdp
+var UpdateOpenZFSVolumeConfiguration_DataCompressionType = &saDrA
+var UpdateOpenZFSVolumeConfiguration_NfsExports = &sAWyG
+var UpdateOpenZFSVolumeConfiguration_UserAndGroupQuotas = &s6UVy
+var UpdateOpenZFSVolumeConfiguration_ReadOnly = &sCali
+
+var UpdateOpenZFSVolumeOption = &sciBu
+var UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_SNAPSHOTS = &sY8gr
+var UpdateOpenZFSVolumeOption_DELETE_CLONED_VOLUMES = &sViv9
+var UpdateOpenZFSVolumeOption_DELETE_INTERMEDIATE_DATA = &srsS6
+
+var _UpdateOpenZFSVolumeOptions = &sY5qp
+var _UpdateOpenZFSVolumeOptions_member = &sTJ0d
+
+var UpdateSnaplockConfiguration = &srr7g
+var UpdateSnaplockConfiguration_AuditLogVolume = &sYSBd
+var UpdateSnaplockConfiguration_AutocommitPeriod = &smMla
+var UpdateSnaplockConfiguration_PrivilegedDelete = &sFqHX
+var UpdateSnaplockConfiguration_RetentionPeriod = &sbPFT
+var UpdateSnaplockConfiguration_VolumeAppendModeEnabled = &sqe28
+
+var UpdateSvmActiveDirectoryConfiguration = &saeoV
+var UpdateSvmActiveDirectoryConfiguration_SelfManagedActiveDirectoryConfiguration = &s3VJu
+var UpdateSvmActiveDirectoryConfiguration_NetBiosName = &sZO91
+
+var _UUID = &sInXU
+
+var _Value = &s6R8s
+
+var _VerboseFlag = &scXbX
+
+var Volume = &sFsTX
+var Volume_CreationTime = &sk5CE
+var Volume_FileSystemId = &slAaY
+var Volume_Lifecycle = &sI5WC
+var Volume_Name = &sxXX4
+var Volume_OntapConfiguration = &sgBUL
+var Volume_ResourceARN = &sJV6h
+var Volume_Tags = &sBsrp
+var Volume_VolumeId = &s4B0L
+var Volume_VolumeType = &sVGl2
+var Volume_LifecycleTransitionReason = &s7PYM
+var Volume_AdministrativeActions = &s2ucG
+var Volume_OpenZFSConfiguration = &swLcc
+
+var _VolumeCapacity = &sdbIS
+
+var _VolumeCapacityBytes = &srQis
+
+var VolumeFilter = &sEgaA
+var VolumeFilter_Name = &seIL8
+var VolumeFilter_Values = &sjYpu
+
+var VolumeFilterName = &s9s2M
+var VolumeFilterName_FILE_SYSTEM_ID = &st6dF
+var VolumeFilterName_STORAGE_VIRTUAL_MACHINE_ID = &s93Ia
+
+var _VolumeFilters = &sUwdk
+var _VolumeFilters_member = &siuXa
+
+var _VolumeFilterValue = &swCKi
+
+var _VolumeFilterValues = &s6RJ3
+var _VolumeFilterValues_member = &sCNsY
+
+var _VolumeId = &sGHAY
+
+var _VolumeIds = &sZ9uo
+var _VolumeIds_member = &shc8L
+
+var VolumeLifecycle = &sOKY5
+var VolumeLifecycle_CREATING = &s6Bgr
+var VolumeLifecycle_CREATED = &s4Y2V
+var VolumeLifecycle_DELETING = &senbz
+var VolumeLifecycle_FAILED = &sHtQz
+var VolumeLifecycle_MISCONFIGURED = &sc2hJ
+var VolumeLifecycle_PENDING = &saKcC
+var VolumeLifecycle_AVAILABLE = &saMwC
+
+var _VolumeName = &ssUSZ
+
+var VolumeNotFound = &sHALu
+var VolumeNotFound_Message = &sL1GU
+
+var _VolumePath = &s1ozP
+
+var _Volumes = &sYemX
+var _Volumes_member = &s4ofC
+
+var VolumeStyle = &sWJ2W
+var VolumeStyle_FLEXVOL = &slBg4
+var VolumeStyle_FLEXGROUP = &s9iVo
+
+var VolumeType = &sTMdS
+var VolumeType_ONTAP = &scvI9
+var VolumeType_OPENZFS = &sukZ5
+
+var _VpcId = &sbhaQ
+
+var _WeeklyTime = &sLUJM
+
+var WindowsAccessAuditLogLevel = &s36Hn
+var WindowsAccessAuditLogLevel_DISABLED = &s956B
+var WindowsAccessAuditLogLevel_SUCCESS_ONLY = &szAzp
+var WindowsAccessAuditLogLevel_FAILURE_ONLY = &sEjPN
+var WindowsAccessAuditLogLevel_SUCCESS_AND_FAILURE = &sqy7Z
+
+var WindowsAuditLogConfiguration = &sVnix
+var WindowsAuditLogConfiguration_FileAccessAuditLogLevel = &s8eG3
+var WindowsAuditLogConfiguration_FileShareAccessAuditLogLevel = &sNtBP
+var WindowsAuditLogConfiguration_AuditLogDestination = &sLBDg
+
+var WindowsAuditLogCreateConfiguration = &sYaPI
+var WindowsAuditLogCreateConfiguration_FileAccessAuditLogLevel = &sy429
+var WindowsAuditLogCreateConfiguration_FileShareAccessAuditLogLevel = &sifJx
+var WindowsAuditLogCreateConfiguration_AuditLogDestination = &sUBvB
+
+var WindowsDeploymentType = &s3AXC
+var WindowsDeploymentType_MULTI_AZ_1 = &sMGDW
+var WindowsDeploymentType_SINGLE_AZ_1 = &sde7t
+var WindowsDeploymentType_SINGLE_AZ_2 = &sdkKt
+
+var WindowsFileSystemConfiguration = &sNszV
+var WindowsFileSystemConfiguration_ActiveDirectoryId = &spa6f
+var WindowsFileSystemConfiguration_SelfManagedActiveDirectoryConfiguration = &sTFe9
+var WindowsFileSystemConfiguration_DeploymentType = &scZOI
+var WindowsFileSystemConfiguration_RemoteAdministrationEndpoint = &s2nXG
+var WindowsFileSystemConfiguration_PreferredSubnetId = &sk6qf
+var WindowsFileSystemConfiguration_PreferredFileServerIp = &sG2Rn
+var WindowsFileSystemConfiguration_ThroughputCapacity = &sheTI
+var WindowsFileSystemConfiguration_MaintenanceOperationsInProgress = &sP0Ei
+var WindowsFileSystemConfiguration_WeeklyMaintenanceStartTime = &skyc1
+var WindowsFileSystemConfiguration_DailyAutomaticBackupStartTime = &s6T20
+var WindowsFileSystemConfiguration_AutomaticBackupRetentionDays = &s4849
+var WindowsFileSystemConfiguration_CopyTagsToBackups = &s1nb4
+var WindowsFileSystemConfiguration_Aliases = &sDRiJ
+var WindowsFileSystemConfiguration_AuditLogConfiguration = &si8vu
+var WindowsFileSystemConfiguration_DiskIopsConfiguration = &sGrIO
+var WindowsFileSystemConfiguration_PreferredFileServerIpv6 = &sPum0
+var WindowsFileSystemConfiguration_FsrmConfiguration = &sflBy
+
+var WindowsFsrmConfiguration = &s3fpg
+var WindowsFsrmConfiguration_FsrmServiceEnabled = &sdRMi
+var WindowsFsrmConfiguration_EventLogDestination = &sTifD
+
+var AssociateFileSystemAliasesRequest = &sUnQ6
+var AssociateFileSystemAliasesRequest_ClientRequestToken = &sFzgX
+var AssociateFileSystemAliasesRequest_FileSystemId = &s2ZhV
+var AssociateFileSystemAliasesRequest_Aliases = &sLKzO
+
+var AssociateFileSystemAliasesResponse = &sZzqP
+var AssociateFileSystemAliasesResponse_Aliases = &sdvBz
+
+var CancelDataRepositoryTaskRequest = &sajXw
+var CancelDataRepositoryTaskRequest_TaskId = &s0Sa9
+
+var CancelDataRepositoryTaskResponse = &sjftL
+var CancelDataRepositoryTaskResponse_Lifecycle = &s4b3x
+var CancelDataRepositoryTaskResponse_TaskId = &saGNx
+
+var CopyBackupRequest = &sCVL1
+var CopyBackupRequest_ClientRequestToken = &s2mcm
+var CopyBackupRequest_SourceBackupId = &sf5mI
+var CopyBackupRequest_SourceRegion = &szX6m
+var CopyBackupRequest_KmsKeyId = &ssEmR
+var CopyBackupRequest_CopyTags = &sZahs
+var CopyBackupRequest_Tags = &sbo9x
+
+var CopyBackupResponse = &s46pe
+var CopyBackupResponse_Backup = &suMkD
+
+var CopySnapshotAndUpdateVolumeRequest = &sSI65
+var CopySnapshotAndUpdateVolumeRequest_ClientRequestToken = &s3J5j
+var CopySnapshotAndUpdateVolumeRequest_VolumeId = &sPLmA
+var CopySnapshotAndUpdateVolumeRequest_SourceSnapshotARN = &sBqpz
+var CopySnapshotAndUpdateVolumeRequest_CopyStrategy = &smutg
+var CopySnapshotAndUpdateVolumeRequest_Options = &smBo8
+
+var CopySnapshotAndUpdateVolumeResponse = &sijys
+var CopySnapshotAndUpdateVolumeResponse_VolumeId = &sY8QW
+var CopySnapshotAndUpdateVolumeResponse_Lifecycle = &sudfV
+var CopySnapshotAndUpdateVolumeResponse_AdministrativeActions = &sc8FQ
+
+var CreateAndAttachS3AccessPointRequest = &sAMkj
+var CreateAndAttachS3AccessPointRequest_ClientRequestToken = &sAPJ4
+var CreateAndAttachS3AccessPointRequest_Name = &syyXg
+var CreateAndAttachS3AccessPointRequest_Type = &s6Brn
+var CreateAndAttachS3AccessPointRequest_OpenZFSConfiguration = &sz2Rp
+var CreateAndAttachS3AccessPointRequest_OntapConfiguration = &sVkUI
+var CreateAndAttachS3AccessPointRequest_S3AccessPoint = &s6CW4
+
+var CreateAndAttachS3AccessPointResponse = &svy8Y
+var CreateAndAttachS3AccessPointResponse_S3AccessPointAttachment = &sdycN
+
+var CreateBackupRequest = &sdPKo
+var CreateBackupRequest_FileSystemId = &sHxNl
+var CreateBackupRequest_ClientRequestToken = &s1FNo
+var CreateBackupRequest_Tags = &sSaLW
+var CreateBackupRequest_VolumeId = &s8RPx
+
+var CreateBackupResponse = &sb6GS
+var CreateBackupResponse_Backup = &sQ7jP
+
+var CreateClusterPeerRequest = &sAb1u
+var CreateClusterPeerRequest_ClientRequestToken = &sTYMu
+var CreateClusterPeerRequest_FileSystemId = &sxHvH
+var CreateClusterPeerRequest_PeerAddresses = &s80OQ
+var CreateClusterPeerRequest_PassphraseSecretArn = &seK9W
+var CreateClusterPeerRequest_PeerClusterName = &sBPDF
+var CreateClusterPeerRequest_AllowedSvmMode = &s4b27
+var CreateClusterPeerRequest_AllowedSvmIds = &sQJ8W
+var CreateClusterPeerRequest_Tags = &sQL7n
+
+var CreateClusterPeerResponse = &s6Eeu
+var CreateClusterPeerResponse_ClusterPeer = &sdcU8
+
+var CreateDataRepositoryAssociationRequest = &s6GnO
+var CreateDataRepositoryAssociationRequest_FileSystemId = &s0KTP
+var CreateDataRepositoryAssociationRequest_FileSystemPath = &sZFag
+var CreateDataRepositoryAssociationRequest_DataRepositoryPath = &sMued
+var CreateDataRepositoryAssociationRequest_BatchImportMetaDataOnCreate = &sIxzE
+var CreateDataRepositoryAssociationRequest_ImportedFileChunkSize = &snk2B
+var CreateDataRepositoryAssociationRequest_S3 = &sYnfN
+var CreateDataRepositoryAssociationRequest_ClientRequestToken = &szu0h
+var CreateDataRepositoryAssociationRequest_Tags = &sqr66
+
+var CreateDataRepositoryAssociationResponse = &s31NN
+var CreateDataRepositoryAssociationResponse_Association = &sfOjZ
+
+var CreateDataRepositoryTaskRequest = &s3yUZ
+var CreateDataRepositoryTaskRequest_Type = &sgkIu
+var CreateDataRepositoryTaskRequest_Paths = &sUNIh
+var CreateDataRepositoryTaskRequest_FileSystemId = &s6YeG
+var CreateDataRepositoryTaskRequest_Report = &sdhPW
+var CreateDataRepositoryTaskRequest_ClientRequestToken = &sDBA6
+var CreateDataRepositoryTaskRequest_Tags = &s1rOF
+var CreateDataRepositoryTaskRequest_CapacityToRelease = &spTQ6
+var CreateDataRepositoryTaskRequest_ReleaseConfiguration = &sZnvD
+
+var CreateDataRepositoryTaskResponse = &s6ZML
+var CreateDataRepositoryTaskResponse_DataRepositoryTask = &sBg5i
+
+var CreateFileCacheRequest = &sfmSJ
+var CreateFileCacheRequest_ClientRequestToken = &sO7LV
+var CreateFileCacheRequest_FileCacheType = &sov4z
+var CreateFileCacheRequest_FileCacheTypeVersion = &suwZo
+var CreateFileCacheRequest_StorageCapacity = &sYUV1
+var CreateFileCacheRequest_SubnetIds = &syZf9
+var CreateFileCacheRequest_SecurityGroupIds = &sXrfU
+var CreateFileCacheRequest_Tags = &sKlt3
+var CreateFileCacheRequest_CopyTagsToDataRepositoryAssociations = &sh1MA
+var CreateFileCacheRequest_KmsKeyId = &sLCWw
+var CreateFileCacheRequest_LustreConfiguration = &suCFY
+var CreateFileCacheRequest_DataRepositoryAssociations = &smChW
+
+var CreateFileCacheResponse = &sgfgN
+var CreateFileCacheResponse_FileCache = &sZTVN
+
+var CreateFileSystemFromBackupRequest = &sJtfN
+var CreateFileSystemFromBackupRequest_BackupId = &syONN
+var CreateFileSystemFromBackupRequest_ClientRequestToken = &swlWv
+var CreateFileSystemFromBackupRequest_SubnetIds = &sLqDF
+var CreateFileSystemFromBackupRequest_SecurityGroupIds = &sGq5y
+var CreateFileSystemFromBackupRequest_Tags = &soCzF
+var CreateFileSystemFromBackupRequest_WindowsConfiguration = &sUjzN
+var CreateFileSystemFromBackupRequest_LustreConfiguration = &s9g3C
+var CreateFileSystemFromBackupRequest_StorageType = &sEUE5
+var CreateFileSystemFromBackupRequest_KmsKeyId = &sZrgb
+var CreateFileSystemFromBackupRequest_FileSystemTypeVersion = &sc84v
+var CreateFileSystemFromBackupRequest_OpenZFSConfiguration = &sJNRQ
+var CreateFileSystemFromBackupRequest_StorageCapacity = &ssQXA
+var CreateFileSystemFromBackupRequest_NetworkType = &stHIy
+
+var CreateFileSystemFromBackupResponse = &sxF1f
+var CreateFileSystemFromBackupResponse_FileSystem = &sfoch
+
+var CreateFileSystemRequest = &scABg
+var CreateFileSystemRequest_ClientRequestToken = &sogmL
+var CreateFileSystemRequest_FileSystemType = &sReO8
+var CreateFileSystemRequest_StorageCapacity = &seZED
+var CreateFileSystemRequest_StorageType = &suTG0
+var CreateFileSystemRequest_SubnetIds = &s0pyd
+var CreateFileSystemRequest_SecurityGroupIds = &s76Rm
+var CreateFileSystemRequest_Tags = &s7aie
+var CreateFileSystemRequest_KmsKeyId = &s4IAZ
+var CreateFileSystemRequest_WindowsConfiguration = &s8CPj
+var CreateFileSystemRequest_LustreConfiguration = &sPXwE
+var CreateFileSystemRequest_OntapConfiguration = &s2Nvi
+var CreateFileSystemRequest_FileSystemTypeVersion = &swsdF
+var CreateFileSystemRequest_OpenZFSConfiguration = &sRGZ2
+var CreateFileSystemRequest_NetworkType = &sffn2
+
+var CreateFileSystemResponse = &sOK3a
+var CreateFileSystemResponse_FileSystem = &sMVys
+
+var CreateSnapmirrorPolicyRequest = &sTXRO
+var CreateSnapmirrorPolicyRequest_ClientRequestToken = &sRl6q
+var CreateSnapmirrorPolicyRequest_FileSystemId = &svWu4
+var CreateSnapmirrorPolicyRequest_StorageVirtualMachineId = &sV5R3
+var CreateSnapmirrorPolicyRequest_Name = &sEe1T
+var CreateSnapmirrorPolicyRequest_SnapshotCopyMode = &sDHEK
+var CreateSnapmirrorPolicyRequest_RetentionRules = &sN3Vb
+var CreateSnapmirrorPolicyRequest_TransferSchedule = &sLN9m
+var CreateSnapmirrorPolicyRequest_NetworkCompressionEnabled = &sL0ha
+var CreateSnapmirrorPolicyRequest_ThrottleInKbps = &sgmZc
+var CreateSnapmirrorPolicyRequest_Tags = &seI1o
+
+var CreateSnapmirrorPolicyResponse = &sn9w1
+var CreateSnapmirrorPolicyResponse_SnapmirrorPolicy = &sMvcP
+
+var CreateSnapmirrorRelationshipRequest = &sxBFY
+var CreateSnapmirrorRelationshipRequest_ClientRequestToken = &s3Bhe
+var CreateSnapmirrorRelationshipRequest_Source = &slo73
+var CreateSnapmirrorRelationshipRequest_Destination = &sMqs3
+var CreateSnapmirrorRelationshipRequest_PolicyId = &sLiwn
+var CreateSnapmirrorRelationshipRequest_TransferSchedule = &srQTR
+var CreateSnapmirrorRelationshipRequest_ThrottleInKbps = &sCo7j
+var CreateSnapmirrorRelationshipRequest_Tags = &s8L88
+
+var CreateSnapmirrorRelationshipResponse = &sZrBL
+var CreateSnapmirrorRelationshipResponse_SnapmirrorRelationship = &s7g99
+
+var CreateSnapshotRequest = &sbSaV
+var CreateSnapshotRequest_ClientRequestToken = &sMQ6H
+var CreateSnapshotRequest_Name = &spsgg
+var CreateSnapshotRequest_VolumeId = &sz9xv
+var CreateSnapshotRequest_Tags = &smEpi
+var CreateSnapshotRequest_OntapConfiguration = &sYp2X
+
+var CreateSnapshotResponse = &sNqjd
+var CreateSnapshotResponse_Snapshot = &s5lMW
+
+var CreateSnapshotPolicyRequest = &sWRAl
+var CreateSnapshotPolicyRequest_ClientRequestToken = &sjCZl
+var CreateSnapshotPolicyRequest_FileSystemId = &sUINa
+var CreateSnapshotPolicyRequest_StorageVirtualMachineId = &s9hlo
+var CreateSnapshotPolicyRequest_Name = &sgpG1
+var CreateSnapshotPolicyRequest_Enabled = &sxL2X
+var CreateSnapshotPolicyRequest_Schedules = &shhXR
+var CreateSnapshotPolicyRequest_Tags = &sIaEm
+
+var CreateSnapshotPolicyResponse = &slR6Z
+var CreateSnapshotPolicyResponse_SnapshotPolicy = &sR2Cy
+
+var CreateStorageVirtualMachineRequest = &sthxk
+var CreateStorageVirtualMachineRequest_ActiveDirectoryConfiguration = &sFGPC
+var CreateStorageVirtualMachineRequest_ClientRequestToken = &scTHh
+var CreateStorageVirtualMachineRequest_FileSystemId = &sDiU6
+var CreateStorageVirtualMachineRequest_Name = &sB0Zg
+var CreateStorageVirtualMachineRequest_SvmAdminPassword = &sdlDz
+var CreateStorageVirtualMachineRequest_Tags = &sbjbt
+var CreateStorageVirtualMachineRequest_RootVolumeSecurityStyle = &scLxR
+
+var CreateStorageVirtualMachineResponse = &s4BVM
+var CreateStorageVirtualMachineResponse_StorageVirtualMachine = &s7eVC
+
+var CreateStorageVirtualMachinePeerRequest = &suo9c
+var CreateStorageVirtualMachinePeerRequest_ClientRequestToken = &sDWDc
+var CreateStorageVirtualMachinePeerRequest_StorageVirtualMachineId = &suwUA
+var CreateStorageVirtualMachinePeerRequest_PeerSvmName = &seKpZ
+var CreateStorageVirtualMachinePeerRequest_PeerClusterName = &sEWOW
+var CreateStorageVirtualMachinePeerRequest_Applications = &spkN5
+var CreateStorageVirtualMachinePeerRequest_PeerSvmAlias = &sL9J0
+var CreateStorageVirtualMachinePeerRequest_Tags = &s0Hwz
+
+var CreateStorageVirtualMachinePeerResponse = &sKbsG
+var CreateStorageVirtualMachinePeerResponse_StorageVirtualMachinePeer = &sfTBb
+
+var CreateVolumeFromBackupRequest = &sP8yU
+var CreateVolumeFromBackupRequest_BackupId = &sYEfd
+var CreateVolumeFromBackupRequest_ClientRequestToken = &soLcv
+var CreateVolumeFromBackupRequest_Name = &sW2Tl
+var CreateVolumeFromBackupRequest_OntapConfiguration = &spDl3
+var CreateVolumeFromBackupRequest_Tags = &scS09
+
+var CreateVolumeFromBackupResponse = &seuYN
+var CreateVolumeFromBackupResponse_Volume = &sNPqd
+
+var CreateVolumeRequest = &seNXf
+var CreateVolumeRequest_ClientRequestToken = &sbC4x
+var CreateVolumeRequest_VolumeType = &szvP1
+var CreateVolumeRequest_Name = &siV2l
+var CreateVolumeRequest_OntapConfiguration = &sAjSg
+var CreateVolumeRequest_Tags = &sOGaI
+var CreateVolumeRequest_OpenZFSConfiguration = &soPS6
+
+var CreateVolumeResponse = &sTHL3
+var CreateVolumeResponse_Volume = &s6BNQ
+
+var DeleteBackupRequest = &sdvVC
+var DeleteBackupRequest_BackupId = &sS8fl
+var DeleteBackupRequest_ClientRequestToken = &swon4
+
+var DeleteBackupResponse = &syegu
+var DeleteBackupResponse_BackupId = &stw8I
+var DeleteBackupResponse_Lifecycle = &sNpko
+
+var DeleteClusterPeerRequest = &seIUE
+var DeleteClusterPeerRequest_ClientRequestToken = &spSmg
+var DeleteClusterPeerRequest_ClusterPeerId = &sxUUu
+
+var DeleteClusterPeerResponse = &sK4CP
+var DeleteClusterPeerResponse_ClusterPeerId = &swheP
+var DeleteClusterPeerResponse_Lifecycle = &s17pV
+
+var DeleteDataRepositoryAssociationRequest = &smTtP
+var DeleteDataRepositoryAssociationRequest_AssociationId = &sTRfY
+var DeleteDataRepositoryAssociationRequest_ClientRequestToken = &sXS74
+var DeleteDataRepositoryAssociationRequest_DeleteDataInFileSystem = &seY3V
+
+var DeleteDataRepositoryAssociationResponse = &sprk4
+var DeleteDataRepositoryAssociationResponse_AssociationId = &skbof
+var DeleteDataRepositoryAssociationResponse_Lifecycle = &stwHh
+var DeleteDataRepositoryAssociationResponse_DeleteDataInFileSystem = &soxZx
+
+var DeleteFileCacheRequest = &sTXwN
+var DeleteFileCacheRequest_FileCacheId = &su87L
+var DeleteFileCacheRequest_ClientRequestToken = &sZNLm
+
+var DeleteFileCacheResponse = &sLiei
+var DeleteFileCacheResponse_FileCacheId = &s9ysD
+var DeleteFileCacheResponse_Lifecycle = &sHQad
+
+var DeleteFileSystemRequest = &s10jJ
+var DeleteFileSystemRequest_FileSystemId = &sXhgv
+var DeleteFileSystemRequest_ClientRequestToken = &sQ6zL
+var DeleteFileSystemRequest_WindowsConfiguration = &sWllt
+var DeleteFileSystemRequest_LustreConfiguration = &se5Ec
+var DeleteFileSystemRequest_OpenZFSConfiguration = &sfBKx
+
+var DeleteFileSystemResponse = &snKFz
+var DeleteFileSystemResponse_FileSystemId = &svOZQ
+var DeleteFileSystemResponse_Lifecycle = &sY1nT
+var DeleteFileSystemResponse_WindowsResponse = &szLHw
+var DeleteFileSystemResponse_LustreResponse = &s4bVp
+var DeleteFileSystemResponse_OpenZFSResponse = &sJCWS
+
+var DeleteSnapmirrorPolicyRequest = &sOEsB
+var DeleteSnapmirrorPolicyRequest_ClientRequestToken = &sLakz
+var DeleteSnapmirrorPolicyRequest_SnapmirrorPolicyId = &sU0GD
+
+var DeleteSnapmirrorPolicyResponse = &s6zFf
+var DeleteSnapmirrorPolicyResponse_SnapmirrorPolicyId = &sMiO4
+var DeleteSnapmirrorPolicyResponse_Lifecycle = &sylCC
+
+var DeleteSnapmirrorRelationshipRequest = &seXLI
+var DeleteSnapmirrorRelationshipRequest_ClientRequestToken = &sfRt4
+var DeleteSnapmirrorRelationshipRequest_SnapmirrorRelationshipId = &sxuwt
+
+var DeleteSnapmirrorRelationshipResponse = &sP7Hb
+var DeleteSnapmirrorRelationshipResponse_SnapmirrorRelationshipId = &spR5S
+var DeleteSnapmirrorRelationshipResponse_Lifecycle = &sk1jk
+
+var DeleteSnapshotRequest = &sCIUq
+var DeleteSnapshotRequest_ClientRequestToken = &sJehw
+var DeleteSnapshotRequest_SnapshotId = &sFBbV
+
+var DeleteSnapshotResponse = &sEmZM
+var DeleteSnapshotResponse_SnapshotId = &ssFsG
+var DeleteSnapshotResponse_Lifecycle = &s4vOz
+
+var DeleteSnapshotPolicyRequest = &sZziO
+var DeleteSnapshotPolicyRequest_ClientRequestToken = &shiIH
+var DeleteSnapshotPolicyRequest_SnapshotPolicyId = &s377P
+
+var DeleteSnapshotPolicyResponse = &spw7A
+var DeleteSnapshotPolicyResponse_SnapshotPolicyId = &sbDoj
+var DeleteSnapshotPolicyResponse_Lifecycle = &scwwH
+
+var DeleteStorageVirtualMachineRequest = &sOTDe
+var DeleteStorageVirtualMachineRequest_ClientRequestToken = &sdrMz
+var DeleteStorageVirtualMachineRequest_StorageVirtualMachineId = &sbja8
+
+var DeleteStorageVirtualMachineResponse = &s4g7v
+var DeleteStorageVirtualMachineResponse_StorageVirtualMachineId = &swbb0
+var DeleteStorageVirtualMachineResponse_Lifecycle = &s5Az9
+
+var DeleteStorageVirtualMachinePeerRequest = &sNJWp
+var DeleteStorageVirtualMachinePeerRequest_ClientRequestToken = &sVxHo
+var DeleteStorageVirtualMachinePeerRequest_StorageVirtualMachinePeerId = &smDgC
+
+var DeleteStorageVirtualMachinePeerResponse = &sjTyH
+var DeleteStorageVirtualMachinePeerResponse_StorageVirtualMachinePeerId = &sdR3Q
+var DeleteStorageVirtualMachinePeerResponse_Lifecycle = &sHxKW
+
+var DeleteVolumeRequest = &s20Lf
+var DeleteVolumeRequest_ClientRequestToken = &saC0a
+var DeleteVolumeRequest_VolumeId = &sbo8f
+var DeleteVolumeRequest_OntapConfiguration = &sxZJq
+var DeleteVolumeRequest_OpenZFSConfiguration = &s3uof
+
+var DeleteVolumeResponse = &sXW1H
+var DeleteVolumeResponse_VolumeId = &szKxR
+var DeleteVolumeResponse_Lifecycle = &slPu6
+var DeleteVolumeResponse_OntapResponse = &s59k1
+
+var DescribeBackupsRequest = &sNFZA
+var DescribeBackupsRequest_BackupIds = &sqJc5
+var DescribeBackupsRequest_Filters = &sQR77
+var DescribeBackupsRequest_MaxResults = &ss5FC
+var DescribeBackupsRequest_NextToken = &sSRLY
+
+var DescribeBackupsResponse = &sEEYZ
+var DescribeBackupsResponse_Backups = &s4Juh
+var DescribeBackupsResponse_NextToken = &sDeMA
+
+var DescribeClusterPeersRequest = &sMQw0
+var DescribeClusterPeersRequest_ClusterPeerIds = &snvT6
+var DescribeClusterPeersRequest_Filters = &sRDsM
+var DescribeClusterPeersRequest_MaxResults = &sxyt8
+var DescribeClusterPeersRequest_NextToken = &selll
+
+var DescribeClusterPeersResponse = &sRgpg
+var DescribeClusterPeersResponse_ClusterPeers = &sDPbk
+var DescribeClusterPeersResponse_NextToken = &sU4v7
+
+var DescribeDataRepositoryAssociationsRequest = &sEF9F
+var DescribeDataRepositoryAssociationsRequest_AssociationIds = &sQgrS
+var DescribeDataRepositoryAssociationsRequest_Filters = &sjGdB
+var DescribeDataRepositoryAssociationsRequest_MaxResults = &szwxK
+var DescribeDataRepositoryAssociationsRequest_NextToken = &scquQ
+
+var DescribeDataRepositoryAssociationsResponse = &sk4Z5
+var DescribeDataRepositoryAssociationsResponse_Associations = &sUsLc
+var DescribeDataRepositoryAssociationsResponse_NextToken = &srKWi
+
+var DescribeDataRepositoryTasksRequest = &sDLuQ
+var DescribeDataRepositoryTasksRequest_TaskIds = &sSieh
+var DescribeDataRepositoryTasksRequest_Filters = &sscHX
+var DescribeDataRepositoryTasksRequest_MaxResults = &sX2yW
+var DescribeDataRepositoryTasksRequest_NextToken = &sTcBa
+
+var DescribeDataRepositoryTasksResponse = &slEyc
+var DescribeDataRepositoryTasksResponse_DataRepositoryTasks = &senB8
+var DescribeDataRepositoryTasksResponse_NextToken = &stYNp
+
+var DescribeFileCachesRequest = &s1j2Q
+var DescribeFileCachesRequest_FileCacheIds = &sMejE
+var DescribeFileCachesRequest_MaxResults = &sTA8e
+var DescribeFileCachesRequest_NextToken = &sUpgX
+
+var DescribeFileCachesResponse = &s0vvw
+var DescribeFileCachesResponse_FileCaches = &sBxxX
+var DescribeFileCachesResponse_NextToken = &sDykS
+
+var DescribeFileSystemAliasesRequest = &swlha
+var DescribeFileSystemAliasesRequest_ClientRequestToken = &sz53R
+var DescribeFileSystemAliasesRequest_FileSystemId = &sEBKc
+var DescribeFileSystemAliasesRequest_MaxResults = &s3jGg
+var DescribeFileSystemAliasesRequest_NextToken = &shRYU
+
+var DescribeFileSystemAliasesResponse = &sFMDf
+var DescribeFileSystemAliasesResponse_Aliases = &sO0pu
+var DescribeFileSystemAliasesResponse_NextToken = &spF4w
+
+var DescribeFileSystemsRequest = &stCim
+var DescribeFileSystemsRequest_FileSystemIds = &s9tDY
+var DescribeFileSystemsRequest_MaxResults = &sRpeu
+var DescribeFileSystemsRequest_NextToken = &shCaJ
+
+var DescribeFileSystemsResponse = &sZ2f1
+var DescribeFileSystemsResponse_FileSystems = &sn88j
+var DescribeFileSystemsResponse_NextToken = &s8P60
+
+var DescribeS3AccessPointAttachmentsRequest = &s9Lrm
+var DescribeS3AccessPointAttachmentsRequest_Names = &sioOZ
+var DescribeS3AccessPointAttachmentsRequest_Filters = &sFXEt
+var DescribeS3AccessPointAttachmentsRequest_MaxResults = &sbUfN
+var DescribeS3AccessPointAttachmentsRequest_NextToken = &smIS9
+
+var DescribeS3AccessPointAttachmentsResponse = &s7SrA
+var DescribeS3AccessPointAttachmentsResponse_S3AccessPointAttachments = &sH0Vl
+var DescribeS3AccessPointAttachmentsResponse_NextToken = &sa75r
+
+var DescribeSharedVpcConfigurationRequest = &s3Qac
+
+var DescribeSharedVpcConfigurationResponse = &sa7ZO
+var DescribeSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts = &sERMK
+
+var DescribeSnapmirrorPoliciesRequest = &sAfQQ
+var DescribeSnapmirrorPoliciesRequest_SnapmirrorPolicyIds = &s26Ia
+var DescribeSnapmirrorPoliciesRequest_Filters = &shhqW
+var DescribeSnapmirrorPoliciesRequest_MaxResults = &svtuC
+var DescribeSnapmirrorPoliciesRequest_NextToken = &sCMo8
+
+var DescribeSnapmirrorPoliciesResponse = &s0Nyr
+var DescribeSnapmirrorPoliciesResponse_SnapmirrorPolicies = &swrxb
+var DescribeSnapmirrorPoliciesResponse_NextToken = &sEIqa
+
+var DescribeSnapmirrorRelationshipsRequest = &spdA9
+var DescribeSnapmirrorRelationshipsRequest_SnapmirrorRelationshipIds = &saYpO
+var DescribeSnapmirrorRelationshipsRequest_Filters = &s8g0F
+var DescribeSnapmirrorRelationshipsRequest_MaxResults = &s998m
+var DescribeSnapmirrorRelationshipsRequest_NextToken = &sSBSM
+
+var DescribeSnapmirrorRelationshipsResponse = &sT1CR
+var DescribeSnapmirrorRelationshipsResponse_SnapmirrorRelationships = &s7qQE
+var DescribeSnapmirrorRelationshipsResponse_NextToken = &s7UsT
+
+var DescribeSnapshotPoliciesRequest = &sAPGm
+var DescribeSnapshotPoliciesRequest_SnapshotPolicyIds = &sjlkN
+var DescribeSnapshotPoliciesRequest_Filters = &s0deE
+var DescribeSnapshotPoliciesRequest_MaxResults = &sK0y8
+var DescribeSnapshotPoliciesRequest_NextToken = &ss1tQ
+
+var DescribeSnapshotPoliciesResponse = &svz68
+var DescribeSnapshotPoliciesResponse_SnapshotPolicies = &sZuDY
+var DescribeSnapshotPoliciesResponse_NextToken = &sCOz3
+
+var DescribeSnapshotsRequest = &sVMxS
+var DescribeSnapshotsRequest_SnapshotIds = &smDiU
+var DescribeSnapshotsRequest_Filters = &sW1Wu
+var DescribeSnapshotsRequest_MaxResults = &s6Ovj
+var DescribeSnapshotsRequest_NextToken = &sUGWz
+var DescribeSnapshotsRequest_IncludeShared = &skftF
+
+var DescribeSnapshotsResponse = &s64lv
+var DescribeSnapshotsResponse_Snapshots = &sNTha
+var DescribeSnapshotsResponse_NextToken = &stnBC
+
+var DescribeStorageVirtualMachinePeersRequest = &ssvDh
+var DescribeStorageVirtualMachinePeersRequest_StorageVirtualMachinePeerIds = &se9U0
+var DescribeStorageVirtualMachinePeersRequest_Filters = &soRVo
+var DescribeStorageVirtualMachinePeersRequest_MaxResults = &sdIKh
+var DescribeStorageVirtualMachinePeersRequest_NextToken = &siQdT
+
+var DescribeStorageVirtualMachinePeersResponse = &sFLN2
+var DescribeStorageVirtualMachinePeersResponse_StorageVirtualMachinePeers = &sIGs2
+var DescribeStorageVirtualMachinePeersResponse_NextToken = &sHLn0
+
+var DescribeStorageVirtualMachinesRequest = &sOxRm
+var DescribeStorageVirtualMachinesRequest_StorageVirtualMachineIds = &se9gt
+var DescribeStorageVirtualMachinesRequest_Filters = &sv8qD
+var DescribeStorageVirtualMachinesRequest_MaxResults = &sv6d7
+var DescribeStorageVirtualMachinesRequest_NextToken = &s11BF
+
+var DescribeStorageVirtualMachinesResponse = &sgKsp
+var DescribeStorageVirtualMachinesResponse_StorageVirtualMachines = &s4Gek
+var DescribeStorageVirtualMachinesResponse_NextToken = &sPkir
+
+var DescribeVolumesRequest = &szqar
+var DescribeVolumesRequest_VolumeIds = &sLtgE
+var DescribeVolumesRequest_Filters = &sPDH6
+var DescribeVolumesRequest_MaxResults = &sCIyp
+var DescribeVolumesRequest_NextToken = &sElYI
+
+var DescribeVolumesResponse = &s8UYl
+var DescribeVolumesResponse_Volumes = &s5y9k
+var DescribeVolumesResponse_NextToken = &smQD1
+
+var DetachAndDeleteS3AccessPointRequest = &soRtT
+var DetachAndDeleteS3AccessPointRequest_ClientRequestToken = &sP4xW
+var DetachAndDeleteS3AccessPointRequest_Name = &sa7Yp
+
+var DetachAndDeleteS3AccessPointResponse = &sEWer
+var DetachAndDeleteS3AccessPointResponse_Lifecycle = &scia5
+var DetachAndDeleteS3AccessPointResponse_Name = &s5KiO
+
+var DisassociateFileSystemAliasesRequest = &sV7Nn
+var DisassociateFileSystemAliasesRequest_ClientRequestToken = &sxgr9
+var DisassociateFileSystemAliasesRequest_FileSystemId = &s99E4
+var DisassociateFileSystemAliasesRequest_Aliases = &sHboE
+
+var DisassociateFileSystemAliasesResponse = &sXNxL
+var DisassociateFileSystemAliasesResponse_Aliases = &sAtFN
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+var ListTagsForResourceRequest_MaxResults = &sgT4H
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var ReleaseFileSystemNfsV3LocksRequest = &s9eDx
+var ReleaseFileSystemNfsV3LocksRequest_FileSystemId = &sPrmg
+var ReleaseFileSystemNfsV3LocksRequest_ClientRequestToken = &sabLq
+
+var ReleaseFileSystemNfsV3LocksResponse = &sIwQx
+var ReleaseFileSystemNfsV3LocksResponse_FileSystem = &sIQrn
+
+var RestoreVolumeFromSnapshotRequest = &s71ob
+var RestoreVolumeFromSnapshotRequest_ClientRequestToken = &soGWU
+var RestoreVolumeFromSnapshotRequest_VolumeId = &sKyfU
+var RestoreVolumeFromSnapshotRequest_SnapshotId = &sjQTw
+var RestoreVolumeFromSnapshotRequest_Options = &s3b55
+
+var RestoreVolumeFromSnapshotResponse = &sWAcY
+var RestoreVolumeFromSnapshotResponse_VolumeId = &sv8mg
+var RestoreVolumeFromSnapshotResponse_Lifecycle = &stC79
+var RestoreVolumeFromSnapshotResponse_AdministrativeActions = &sRWKY
+
+var StartMisconfiguredStateRecoveryRequest = &s7L70
+var StartMisconfiguredStateRecoveryRequest_ClientRequestToken = &sOnNW
+var StartMisconfiguredStateRecoveryRequest_FileSystemId = &sMcWy
+
+var StartMisconfiguredStateRecoveryResponse = &sEsDy
+var StartMisconfiguredStateRecoveryResponse_FileSystem = &s7WJN
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateClusterPeerRequest = &s0fqF
+var UpdateClusterPeerRequest_ClientRequestToken = &suCcz
+var UpdateClusterPeerRequest_ClusterPeerId = &szm4p
+var UpdateClusterPeerRequest_PeerClusterName = &sowUz
+var UpdateClusterPeerRequest_PeerAddresses = &sPOso
+
+var UpdateClusterPeerResponse = &sNQjl
+var UpdateClusterPeerResponse_ClusterPeer = &stMwm
+
+var UpdateDataRepositoryAssociationRequest = &sRexn
+var UpdateDataRepositoryAssociationRequest_AssociationId = &sR65q
+var UpdateDataRepositoryAssociationRequest_ClientRequestToken = &sHsZp
+var UpdateDataRepositoryAssociationRequest_ImportedFileChunkSize = &suXI9
+var UpdateDataRepositoryAssociationRequest_S3 = &spVfH
+
+var UpdateDataRepositoryAssociationResponse = &sK8Vt
+var UpdateDataRepositoryAssociationResponse_Association = &sc7uS
+
+var UpdateFileCacheRequest = &sN1ob
+var UpdateFileCacheRequest_FileCacheId = &sEfcV
+var UpdateFileCacheRequest_ClientRequestToken = &sLZC0
+var UpdateFileCacheRequest_LustreConfiguration = &sOLUM
+
+var UpdateFileCacheResponse = &sPyj1
+var UpdateFileCacheResponse_FileCache = &sSOW9
+
+var UpdateFileSystemRequest = &sgL08
+var UpdateFileSystemRequest_FileSystemId = &sudrI
+var UpdateFileSystemRequest_ClientRequestToken = &scWA8
+var UpdateFileSystemRequest_StorageCapacity = &sQM1O
+var UpdateFileSystemRequest_WindowsConfiguration = &sezTn
+var UpdateFileSystemRequest_LustreConfiguration = &sDKne
+var UpdateFileSystemRequest_OntapConfiguration = &swuh3
+var UpdateFileSystemRequest_OpenZFSConfiguration = &sOKWJ
+var UpdateFileSystemRequest_StorageType = &sOj8P
+var UpdateFileSystemRequest_FileSystemTypeVersion = &sQTrw
+var UpdateFileSystemRequest_NetworkType = &sOZFo
+
+var UpdateFileSystemResponse = &sUK9o
+var UpdateFileSystemResponse_FileSystem = &sePiY
+
+var UpdateSharedVpcConfigurationRequest = &snjqM
+var UpdateSharedVpcConfigurationRequest_EnableFsxRouteTableUpdatesFromParticipantAccounts = &sbFc7
+var UpdateSharedVpcConfigurationRequest_ClientRequestToken = &sPRU9
+
+var UpdateSharedVpcConfigurationResponse = &svcDw
+var UpdateSharedVpcConfigurationResponse_EnableFsxRouteTableUpdatesFromParticipantAccounts = &sQAcN
+
+var UpdateSnapmirrorPolicyRequest = &spxbT
+var UpdateSnapmirrorPolicyRequest_ClientRequestToken = &siGSh
+var UpdateSnapmirrorPolicyRequest_SnapmirrorPolicyId = &sIMdW
+var UpdateSnapmirrorPolicyRequest_RetentionRules = &sdC3F
+var UpdateSnapmirrorPolicyRequest_TransferSchedule = &syTkY
+var UpdateSnapmirrorPolicyRequest_NetworkCompressionEnabled = &sqCHI
+var UpdateSnapmirrorPolicyRequest_ThrottleInKbps = &slSmw
+
+var UpdateSnapmirrorPolicyResponse = &svzxT
+var UpdateSnapmirrorPolicyResponse_SnapmirrorPolicy = &s1IXI
+
+var UpdateSnapmirrorRelationshipRequest = &sQ5rP
+var UpdateSnapmirrorRelationshipRequest_ClientRequestToken = &sRF8Y
+var UpdateSnapmirrorRelationshipRequest_SnapmirrorRelationshipId = &sXU62
+var UpdateSnapmirrorRelationshipRequest_PolicyId = &sXEuM
+var UpdateSnapmirrorRelationshipRequest_TransferSchedule = &sa5YR
+var UpdateSnapmirrorRelationshipRequest_ThrottleInKbps = &ssWar
+var UpdateSnapmirrorRelationshipRequest_State = &s7jb6
+
+var UpdateSnapmirrorRelationshipResponse = &srykJ
+var UpdateSnapmirrorRelationshipResponse_SnapmirrorRelationship = &sR70P
+
+var UpdateSnapshotRequest = &sEhwq
+var UpdateSnapshotRequest_ClientRequestToken = &slE95
+var UpdateSnapshotRequest_Name = &ssY2y
+var UpdateSnapshotRequest_SnapshotId = &sXoVo
+var UpdateSnapshotRequest_OntapConfiguration = &skiK2
+
+var UpdateSnapshotResponse = &setmk
+var UpdateSnapshotResponse_Snapshot = &sSigi
+
+var UpdateSnapshotPolicyRequest = &sLswM
+var UpdateSnapshotPolicyRequest_ClientRequestToken = &sCqNC
+var UpdateSnapshotPolicyRequest_SnapshotPolicyId = &sWnNk
+var UpdateSnapshotPolicyRequest_Enabled = &sEVFu
+
+var UpdateSnapshotPolicyResponse = &sFS2j
+var UpdateSnapshotPolicyResponse_SnapshotPolicy = &sVklA
+
+var UpdateStorageVirtualMachineRequest = &sEyeT
+var UpdateStorageVirtualMachineRequest_ActiveDirectoryConfiguration = &s9iaU
+var UpdateStorageVirtualMachineRequest_ClientRequestToken = &sCCl3
+var UpdateStorageVirtualMachineRequest_StorageVirtualMachineId = &spE9k
+var UpdateStorageVirtualMachineRequest_SvmAdminPassword = &s8ckY
+
+var UpdateStorageVirtualMachineResponse = &sYE2i
+var UpdateStorageVirtualMachineResponse_StorageVirtualMachine = &shMAJ
+
+var UpdateStorageVirtualMachinePeerRequest = &s8DAj
+var UpdateStorageVirtualMachinePeerRequest_ClientRequestToken = &sPrBl
+var UpdateStorageVirtualMachinePeerRequest_StorageVirtualMachinePeerId = &sX60m
+var UpdateStorageVirtualMachinePeerRequest_Applications = &sg2mm
+var UpdateStorageVirtualMachinePeerRequest_PeerSvmAlias = &sgx8o
+var UpdateStorageVirtualMachinePeerRequest_State = &sfwYL
+
+var UpdateStorageVirtualMachinePeerResponse = &sWLsQ
+var UpdateStorageVirtualMachinePeerResponse_StorageVirtualMachinePeer = &sqkDI
+
+var UpdateVolumeRequest = &sXv0P
+var UpdateVolumeRequest_ClientRequestToken = &sNukk
+var UpdateVolumeRequest_VolumeId = &s356N
+var UpdateVolumeRequest_OntapConfiguration = &sh6dX
+var UpdateVolumeRequest_Name = &s2zy4
+var UpdateVolumeRequest_OpenZFSConfiguration = &s0E6m
+
+var UpdateVolumeResponse = &s1x6j
+var UpdateVolumeResponse_Volume = &srWOl
+
+var AWSSimbaAPIService_v20180301 = &smithy.ServiceSchema{Schema: &s3Tjp, Version: "2018-03-01"}

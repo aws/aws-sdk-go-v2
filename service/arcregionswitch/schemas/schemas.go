@@ -4,3326 +4,2785 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var ApprovePlanExecutionStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ApprovePlanExecutionStep",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelPlanExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CancelPlanExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CreatePlan",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeletePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DeletePlan",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlan",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPlanEvaluationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanEvaluationStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPlanExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPlanInRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanInRegion",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPlanExecutionEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutionEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPlanExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlans",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPlansInRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlansInRegion",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRoute53HealthChecks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRoute53HealthChecksInRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecksInRegion",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServiceQuotaWarnings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListServiceQuotaWarnings",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartPlanExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StartPlanExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlan",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePlanExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePlanExecutionStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionStep",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ArcRegionSwitch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ArcRegionSwitch",
-}, smithy.ShapeTypeService, 0)
-
-var ArcRegionSwitch = smithy.NewServiceSchema(_ArcRegionSwitch, "2022-07-26")
-
-var AbbreviatedExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AbbreviatedExecution",
-}, smithy.ShapeTypeStructure, 13)
-var AbbreviatedExecution_planArn *smithy.Schema
-
-var AbbreviatedExecution_executionId *smithy.Schema
-
-var AbbreviatedExecution_version *smithy.Schema
-
-var AbbreviatedExecution_updatedAt *smithy.Schema
-
-var AbbreviatedExecution_comment *smithy.Schema
-
-var AbbreviatedExecution_startTime *smithy.Schema
-
-var AbbreviatedExecution_endTime *smithy.Schema
-
-var AbbreviatedExecution_mode *smithy.Schema
-
-var AbbreviatedExecution_executionState *smithy.Schema
-
-var AbbreviatedExecution_executionAction *smithy.Schema
-
-var AbbreviatedExecution_executionRegion *smithy.Schema
-
-var AbbreviatedExecution_recoveryExecutionId *smithy.Schema
-
-var AbbreviatedExecution_actualRecoveryTime *smithy.Schema
-
-var _AbbreviatedExecutionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AbbreviatedExecutionsList",
-}, smithy.ShapeTypeList, 1)
-var _AbbreviatedExecutionsList_member *smithy.Schema
-
-var AbbreviatedPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AbbreviatedPlan",
-}, smithy.ShapeTypeStructure, 12)
-var AbbreviatedPlan_arn *smithy.Schema
-
-var AbbreviatedPlan_owner *smithy.Schema
-
-var AbbreviatedPlan_name *smithy.Schema
-
-var AbbreviatedPlan_regions *smithy.Schema
-
-var AbbreviatedPlan_recoveryApproach *smithy.Schema
-
-var AbbreviatedPlan_primaryRegion *smithy.Schema
-
-var AbbreviatedPlan_version *smithy.Schema
-
-var AbbreviatedPlan_updatedAt *smithy.Schema
-
-var AbbreviatedPlan_description *smithy.Schema
-
-var AbbreviatedPlan_executionRole *smithy.Schema
-
-var AbbreviatedPlan_activePlanExecution *smithy.Schema
-
-var AbbreviatedPlan_recoveryTimeObjectiveMinutes *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AlarmCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AlarmCondition",
-}, smithy.ShapeTypeEnum, 2)
-var AlarmCondition_RED *smithy.Schema
-
-var AlarmCondition_GREEN *smithy.Schema
-
-var AlarmType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AlarmType",
-}, smithy.ShapeTypeEnum, 2)
-var AlarmType_APPLICATION_HEALTH *smithy.Schema
-
-var AlarmType_TRIGGER *smithy.Schema
-
-var Approval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Approval",
-}, smithy.ShapeTypeEnum, 2)
-var Approval_APPROVE *smithy.Schema
-
-var Approval_DECLINE *smithy.Schema
-
-var ArcRoutingControlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ArcRoutingControlConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ArcRoutingControlConfiguration_timeoutMinutes *smithy.Schema
-
-var ArcRoutingControlConfiguration_crossAccountRole *smithy.Schema
-
-var ArcRoutingControlConfiguration_externalId *smithy.Schema
-
-var ArcRoutingControlConfiguration_regionAndRoutingControls *smithy.Schema
-
-var ArcRoutingControlState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ArcRoutingControlState",
-}, smithy.ShapeTypeStructure, 2)
-var ArcRoutingControlState_routingControlArn *smithy.Schema
-
-var ArcRoutingControlState_state *smithy.Schema
-
-var _ArcRoutingControlStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ArcRoutingControlStates",
-}, smithy.ShapeTypeList, 1)
-var _ArcRoutingControlStates_member *smithy.Schema
-
-var Asg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Asg",
-}, smithy.ShapeTypeStructure, 3)
-var Asg_crossAccountRole *smithy.Schema
-
-var Asg_externalId *smithy.Schema
-
-var Asg_arn *smithy.Schema
-
-var _AsgArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AsgArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AsgList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AsgList",
-}, smithy.ShapeTypeList, 1)
-var _AsgList_member *smithy.Schema
-
-var AssociatedAlarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AssociatedAlarm",
-}, smithy.ShapeTypeStructure, 4)
-var AssociatedAlarm_crossAccountRole *smithy.Schema
-
-var AssociatedAlarm_externalId *smithy.Schema
-
-var AssociatedAlarm_resourceIdentifier *smithy.Schema
-
-var AssociatedAlarm_alarmType *smithy.Schema
-
-var _AssociatedAlarmMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AssociatedAlarmMap",
-}, smithy.ShapeTypeMap, 2)
-var _AssociatedAlarmMap_key *smithy.Schema
-
-var _AssociatedAlarmMap_value *smithy.Schema
-
-var _AuroraClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AuroraClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AuroraClusterArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AuroraClusterArns",
-}, smithy.ShapeTypeList, 1)
-var _AuroraClusterArns_member *smithy.Schema
-
-var _AuroraInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AuroraInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var AuroraProvisionedScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AuroraProvisionedScalingConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var AuroraProvisionedScalingConfiguration_timeoutMinutes *smithy.Schema
-
-var AuroraProvisionedScalingConfiguration_crossAccountRole *smithy.Schema
-
-var AuroraProvisionedScalingConfiguration_externalId *smithy.Schema
-
-var AuroraProvisionedScalingConfiguration_globalClusterIdentifier *smithy.Schema
-
-var AuroraProvisionedScalingConfiguration_regionDatabaseClusterArns *smithy.Schema
-
-var AuroraProvisionedScalingConfiguration_instanceArns *smithy.Schema
-
-var AuroraServerlessScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "AuroraServerlessScalingConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var AuroraServerlessScalingConfiguration_timeoutMinutes *smithy.Schema
-
-var AuroraServerlessScalingConfiguration_crossAccountRole *smithy.Schema
-
-var AuroraServerlessScalingConfiguration_externalId *smithy.Schema
-
-var AuroraServerlessScalingConfiguration_globalClusterIdentifier *smithy.Schema
-
-var AuroraServerlessScalingConfiguration_regionDatabaseClusterArns *smithy.Schema
-
-var AuroraServerlessScalingConfiguration_targetPercent *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var CustomActionLambdaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CustomActionLambdaConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CustomActionLambdaConfiguration_timeoutMinutes *smithy.Schema
-
-var CustomActionLambdaConfiguration_lambdas *smithy.Schema
-
-var CustomActionLambdaConfiguration_retryIntervalMinutes *smithy.Schema
-
-var CustomActionLambdaConfiguration_regionToRun *smithy.Schema
-
-var CustomActionLambdaConfiguration_ungraceful *smithy.Schema
-
-var _DocumentDbClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentDbClusterArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbClusterArns",
-}, smithy.ShapeTypeList, 1)
-var _DocumentDbClusterArns_member *smithy.Schema
-
-var DocumentDbConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var DocumentDbConfiguration_timeoutMinutes *smithy.Schema
-
-var DocumentDbConfiguration_crossAccountRole *smithy.Schema
-
-var DocumentDbConfiguration_externalId *smithy.Schema
-
-var DocumentDbConfiguration_behavior *smithy.Schema
-
-var DocumentDbConfiguration_ungraceful *smithy.Schema
-
-var DocumentDbConfiguration_globalClusterIdentifier *smithy.Schema
-
-var DocumentDbConfiguration_databaseClusterArns *smithy.Schema
-
-var DocumentDbDefaultBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbDefaultBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentDbDefaultBehavior_SWITCHOVER_ONLY *smithy.Schema
-
-var DocumentDbDefaultBehavior_FAILOVER *smithy.Schema
-
-var _DocumentDbGlobalClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbGlobalClusterIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentDbUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var DocumentDbUngraceful_ungraceful *smithy.Schema
-
-var DocumentDbUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DocumentDbUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var DocumentDbUngracefulBehavior_FAILOVER *smithy.Schema
-
-var _Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Duration",
-}, smithy.ShapeTypeString, 0)
-
-var Ec2AsgCapacityIncreaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Ec2AsgCapacityIncreaseConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var Ec2AsgCapacityIncreaseConfiguration_timeoutMinutes *smithy.Schema
-
-var Ec2AsgCapacityIncreaseConfiguration_asgs *smithy.Schema
-
-var Ec2AsgCapacityIncreaseConfiguration_ungraceful *smithy.Schema
-
-var Ec2AsgCapacityIncreaseConfiguration_targetPercent *smithy.Schema
-
-var Ec2AsgCapacityIncreaseConfiguration_capacityMonitoringApproach *smithy.Schema
-
-var Ec2AsgCapacityIncreaseConfiguration_waitELBTargetGroupHealthy *smithy.Schema
-
-var Ec2AsgCapacityMonitoringApproach = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Ec2AsgCapacityMonitoringApproach",
-}, smithy.ShapeTypeEnum, 2)
-var Ec2AsgCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS *smithy.Schema
-
-var Ec2AsgCapacityMonitoringApproach_AUTOSCALING_MAX_IN_LAST_24_HOURS *smithy.Schema
-
-var Ec2Ungraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Ec2Ungraceful",
-}, smithy.ShapeTypeStructure, 1)
-var Ec2Ungraceful_minimumSuccessPercentage *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EcsCapacityIncreaseConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var EcsCapacityIncreaseConfiguration_timeoutMinutes *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration_services *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration_ungraceful *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration_targetPercent *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration_capacityMonitoringApproach *smithy.Schema
-
-var EcsCapacityIncreaseConfiguration_waitELBTargetGroupHealthy *smithy.Schema
-
-var EcsCapacityMonitoringApproach = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EcsCapacityMonitoringApproach",
-}, smithy.ShapeTypeEnum, 2)
-var EcsCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS *smithy.Schema
-
-var EcsCapacityMonitoringApproach_CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS *smithy.Schema
-
-var _EcsClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EcsClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var _EcsServiceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EcsServiceArn",
-}, smithy.ShapeTypeString, 0)
-
-var EcsUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EcsUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var EcsUngraceful_minimumSuccessPercentage *smithy.Schema
-
-var EksCapacityMonitoringApproach = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksCapacityMonitoringApproach",
-}, smithy.ShapeTypeEnum, 1)
-var EksCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS *smithy.Schema
-
-var EksCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksCluster",
-}, smithy.ShapeTypeStructure, 3)
-var EksCluster_crossAccountRole *smithy.Schema
-
-var EksCluster_externalId *smithy.Schema
-
-var EksCluster_clusterArn *smithy.Schema
-
-var _EksClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var _EksClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksClusters",
-}, smithy.ShapeTypeList, 1)
-var _EksClusters_member *smithy.Schema
-
-var EksResourceScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksResourceScalingConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var EksResourceScalingConfiguration_timeoutMinutes *smithy.Schema
-
-var EksResourceScalingConfiguration_kubernetesResourceType *smithy.Schema
-
-var EksResourceScalingConfiguration_scalingResources *smithy.Schema
-
-var EksResourceScalingConfiguration_eksClusters *smithy.Schema
-
-var EksResourceScalingConfiguration_ungraceful *smithy.Schema
-
-var EksResourceScalingConfiguration_targetPercent *smithy.Schema
-
-var EksResourceScalingConfiguration_capacityMonitoringApproach *smithy.Schema
-
-var EksResourceScalingUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EksResourceScalingUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var EksResourceScalingUngraceful_minimumSuccessPercentage *smithy.Schema
-
-var EvaluationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EvaluationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var EvaluationStatus_PASSED *smithy.Schema
-
-var EvaluationStatus_ACTION_REQUIRED *smithy.Schema
-
-var EvaluationStatus_PENDING_EVALUATION *smithy.Schema
-
-var EvaluationStatus_UNKNOWN *smithy.Schema
-
-var EventSourceMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EventSourceMapping",
-}, smithy.ShapeTypeStructure, 3)
-var EventSourceMapping_crossAccountRole *smithy.Schema
-
-var EventSourceMapping_externalId *smithy.Schema
-
-var EventSourceMapping_arn *smithy.Schema
-
-var EventSourceMappingAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EventSourceMappingAction",
-}, smithy.ShapeTypeEnum, 2)
-var EventSourceMappingAction_ENABLE *smithy.Schema
-
-var EventSourceMappingAction_DISABLE *smithy.Schema
-
-var _EventSourceMappingArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "EventSourceMappingArn",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionAction",
-}, smithy.ShapeTypeEnum, 3)
-var ExecutionAction_ACTIVATE *smithy.Schema
-
-var ExecutionAction_DEACTIVATE *smithy.Schema
-
-var ExecutionAction_POST_RECOVERY *smithy.Schema
-
-var ExecutionApprovalConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionApprovalConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionApprovalConfiguration_timeoutMinutes *smithy.Schema
-
-var ExecutionApprovalConfiguration_approvalRole *smithy.Schema
-
-var ExecutionBlockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionBlockConfiguration",
-}, smithy.ShapeTypeUnion, 18)
-var ExecutionBlockConfiguration_customActionLambdaConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_ec2AsgCapacityIncreaseConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_executionApprovalConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_arcRoutingControlConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_globalAuroraConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_parallelConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_regionSwitchPlanConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_ecsCapacityIncreaseConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_eksResourceScalingConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_route53HealthCheckConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_documentDbConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_rdsPromoteReadReplicaConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_rdsCreateCrossRegionReadReplicaConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_lambdaEventSourceMappingConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_auroraServerlessScalingConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_auroraProvisionedScalingConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_neptuneGlobalDatabaseConfig *smithy.Schema
-
-var ExecutionBlockConfiguration_rdsSwitchoverReadReplicaConfig *smithy.Schema
-
-var ExecutionBlockType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionBlockType",
-}, smithy.ShapeTypeEnum, 18)
-var ExecutionBlockType_CUSTOM_ACTION_LAMBDA *smithy.Schema
-
-var ExecutionBlockType_EXECUTION_APPROVAL *smithy.Schema
-
-var ExecutionBlockType_AURORA *smithy.Schema
-
-var ExecutionBlockType_EC2_ASG *smithy.Schema
-
-var ExecutionBlockType_ROUTING_CONTROL *smithy.Schema
-
-var ExecutionBlockType_REGION_SWITCH *smithy.Schema
-
-var ExecutionBlockType_PARALLEL *smithy.Schema
-
-var ExecutionBlockType_ECS *smithy.Schema
-
-var ExecutionBlockType_EKS_RESOURCE_SCALING *smithy.Schema
-
-var ExecutionBlockType_ROUTE53_HEALTH_CHECK *smithy.Schema
-
-var ExecutionBlockType_DOCUMENTDB *smithy.Schema
-
-var ExecutionBlockType_RDS_PROMOTE_READ_REPLICA *smithy.Schema
-
-var ExecutionBlockType_RDS_CREATE_CROSS_REGION_REPLICA *smithy.Schema
-
-var ExecutionBlockType_LAMBDA_EVENT_SOURCE_MAPPING *smithy.Schema
-
-var ExecutionBlockType_AURORA_SERVERLESS_SCALING *smithy.Schema
-
-var ExecutionBlockType_AURORA_PROVISIONED_SCALING *smithy.Schema
-
-var ExecutionBlockType_NEPTUNE *smithy.Schema
-
-var ExecutionBlockType_RDS_SWITCHOVER_READ_REPLICA *smithy.Schema
-
-var _ExecutionComment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionComment",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionEvent",
-}, smithy.ShapeTypeStructure, 9)
-var ExecutionEvent_timestamp *smithy.Schema
-
-var ExecutionEvent_type *smithy.Schema
-
-var ExecutionEvent_stepName *smithy.Schema
-
-var ExecutionEvent_executionBlockType *smithy.Schema
-
-var ExecutionEvent_resources *smithy.Schema
-
-var ExecutionEvent_error *smithy.Schema
-
-var ExecutionEvent_description *smithy.Schema
-
-var ExecutionEvent_eventId *smithy.Schema
-
-var ExecutionEvent_previousEventId *smithy.Schema
-
-var _ExecutionEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionEventList",
-}, smithy.ShapeTypeList, 1)
-var _ExecutionEventList_member *smithy.Schema
-
-var ExecutionEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionEventType",
-}, smithy.ShapeTypeEnum, 26)
-var ExecutionEventType_UNKNOWN *smithy.Schema
-
-var ExecutionEventType_EXECUTION_PENDING *smithy.Schema
-
-var ExecutionEventType_EXECUTION_STARTED *smithy.Schema
-
-var ExecutionEventType_EXECUTION_SUCCEEDED *smithy.Schema
-
-var ExecutionEventType_EXECUTION_FAILED *smithy.Schema
-
-var ExecutionEventType_EXECUTION_PAUSING *smithy.Schema
-
-var ExecutionEventType_EXECUTION_PAUSED *smithy.Schema
-
-var ExecutionEventType_EXECUTION_CANCELING *smithy.Schema
-
-var ExecutionEventType_EXECUTION_CANCELED *smithy.Schema
-
-var ExecutionEventType_EXECUTION_PENDING_APPROVAL *smithy.Schema
-
-var ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL *smithy.Schema
-
-var ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_GRACEFUL *smithy.Schema
-
-var ExecutionEventType_EXECUTION_PENDING_CHILD_PLAN_MANUAL_APPROVAL *smithy.Schema
-
-var ExecutionEventType_EXECUTION_SUCCESS_MONITORING_APPLICATION_HEALTH *smithy.Schema
-
-var ExecutionEventType_STEP_STARTED *smithy.Schema
-
-var ExecutionEventType_STEP_UPDATE *smithy.Schema
-
-var ExecutionEventType_STEP_SUCCEEDED *smithy.Schema
-
-var ExecutionEventType_STEP_FAILED *smithy.Schema
-
-var ExecutionEventType_STEP_SKIPPED *smithy.Schema
-
-var ExecutionEventType_STEP_PAUSED_BY_ERROR *smithy.Schema
-
-var ExecutionEventType_STEP_PAUSED_BY_OPERATOR *smithy.Schema
-
-var ExecutionEventType_STEP_CANCELED *smithy.Schema
-
-var ExecutionEventType_STEP_PENDING_APPROVAL *smithy.Schema
-
-var ExecutionEventType_STEP_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL *smithy.Schema
-
-var ExecutionEventType_STEP_PENDING_APPLICATION_HEALTH_MONITOR *smithy.Schema
-
-var ExecutionEventType_PLAN_EVALUATION_WARNING *smithy.Schema
-
-var _ExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionMode",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionMode_GRACEFUL *smithy.Schema
-
-var ExecutionMode_UNGRACEFUL *smithy.Schema
-
-var ExecutionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ExecutionState",
-}, smithy.ShapeTypeEnum, 11)
-var ExecutionState_IN_PROGRESS *smithy.Schema
-
-var ExecutionState_PAUSED_BY_FAILED_STEP *smithy.Schema
-
-var ExecutionState_PAUSED_BY_OPERATOR *smithy.Schema
-
-var ExecutionState_COMPLETED *smithy.Schema
-
-var ExecutionState_COMPLETED_WITH_EXCEPTIONS *smithy.Schema
-
-var ExecutionState_CANCELLED *smithy.Schema
-
-var ExecutionState_PLAN_EXECUTION_TIMED_OUT *smithy.Schema
-
-var ExecutionState_PENDING_MANUAL_APPROVAL *smithy.Schema
-
-var ExecutionState_FAILED *smithy.Schema
-
-var ExecutionState_PENDING *smithy.Schema
-
-var ExecutionState_COMPLETED_MONITORING_APPLICATION_HEALTH *smithy.Schema
-
-var FailedReportErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "FailedReportErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var FailedReportErrorCode_INSUFFICIENT_PERMISSIONS *smithy.Schema
-
-var FailedReportErrorCode_INVALID_RESOURCE *smithy.Schema
-
-var FailedReportErrorCode_CONFIGURATION_ERROR *smithy.Schema
-
-var FailedReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "FailedReportOutput",
-}, smithy.ShapeTypeStructure, 2)
-var FailedReportOutput_errorCode *smithy.Schema
-
-var FailedReportOutput_errorMessage *smithy.Schema
-
-var GeneratedReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GeneratedReport",
-}, smithy.ShapeTypeStructure, 2)
-var GeneratedReport_reportGenerationTime *smithy.Schema
-
-var GeneratedReport_reportOutput *smithy.Schema
-
-var _GeneratedReportDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GeneratedReportDetails",
-}, smithy.ShapeTypeList, 1)
-var _GeneratedReportDetails_member *smithy.Schema
-
-var _GetPlanExecutionStepStatesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanExecutionStepStatesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var GlobalAuroraConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GlobalAuroraConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var GlobalAuroraConfiguration_timeoutMinutes *smithy.Schema
-
-var GlobalAuroraConfiguration_crossAccountRole *smithy.Schema
-
-var GlobalAuroraConfiguration_externalId *smithy.Schema
-
-var GlobalAuroraConfiguration_behavior *smithy.Schema
-
-var GlobalAuroraConfiguration_ungraceful *smithy.Schema
-
-var GlobalAuroraConfiguration_globalClusterIdentifier *smithy.Schema
-
-var GlobalAuroraConfiguration_databaseClusterArns *smithy.Schema
-
-var GlobalAuroraDefaultBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GlobalAuroraDefaultBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var GlobalAuroraDefaultBehavior_SWITCHOVER_ONLY *smithy.Schema
-
-var GlobalAuroraDefaultBehavior_FAILOVER *smithy.Schema
-
-var GlobalAuroraUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GlobalAuroraUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var GlobalAuroraUngraceful_ungraceful *smithy.Schema
-
-var GlobalAuroraUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GlobalAuroraUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var GlobalAuroraUngracefulBehavior_FAILOVER *smithy.Schema
-
-var _GlobalClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GlobalClusterIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var IllegalArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "IllegalArgumentException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var IllegalArgumentException_message *smithy.Schema
-
-var IllegalStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "IllegalStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var IllegalStateException_message *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _KubernetesNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "KubernetesNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var KubernetesResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "KubernetesResourceType",
-}, smithy.ShapeTypeStructure, 2)
-var KubernetesResourceType_apiVersion *smithy.Schema
-
-var KubernetesResourceType_kind *smithy.Schema
-
-var _KubernetesScalingApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "KubernetesScalingApplication",
-}, smithy.ShapeTypeMap, 2)
-var _KubernetesScalingApplication_key *smithy.Schema
-
-var _KubernetesScalingApplication_value *smithy.Schema
-
-var _KubernetesScalingApps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "KubernetesScalingApps",
-}, smithy.ShapeTypeList, 1)
-var _KubernetesScalingApps_member *smithy.Schema
-
-var KubernetesScalingResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "KubernetesScalingResource",
-}, smithy.ShapeTypeStructure, 3)
-var KubernetesScalingResource_namespace *smithy.Schema
-
-var KubernetesScalingResource_name *smithy.Schema
-
-var KubernetesScalingResource_hpaName *smithy.Schema
-
-var _LambdaArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaArn",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaEventSourceMappingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaEventSourceMappingConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var LambdaEventSourceMappingConfiguration_timeoutMinutes *smithy.Schema
-
-var LambdaEventSourceMappingConfiguration_action *smithy.Schema
-
-var LambdaEventSourceMappingConfiguration_regionEventSourceMappings *smithy.Schema
-
-var LambdaEventSourceMappingConfiguration_ungraceful *smithy.Schema
-
-var LambdaEventSourceMappingUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaEventSourceMappingUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaEventSourceMappingUngraceful_behavior *smithy.Schema
-
-var LambdaEventSourceMappingUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaEventSourceMappingUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var LambdaEventSourceMappingUngracefulBehavior_SKIP *smithy.Schema
-
-var _LambdaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaList",
-}, smithy.ShapeTypeList, 1)
-var _LambdaList_member *smithy.Schema
-
-var Lambdas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Lambdas",
-}, smithy.ShapeTypeStructure, 3)
-var Lambdas_crossAccountRole *smithy.Schema
-
-var Lambdas_externalId *smithy.Schema
-
-var Lambdas_arn *smithy.Schema
-
-var LambdaUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaUngraceful_behavior *smithy.Schema
-
-var LambdaUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "LambdaUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var LambdaUngracefulBehavior_SKIP *smithy.Schema
-
-var _ListExecutionEventsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListExecutionEventsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListExecutionsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListExecutionsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MinimalWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "MinimalWorkflow",
-}, smithy.ShapeTypeStructure, 2)
-var MinimalWorkflow_action *smithy.Schema
-
-var MinimalWorkflow_name *smithy.Schema
-
-var _NeptuneClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var NeptuneDefaultBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneDefaultBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var NeptuneDefaultBehavior_SWITCHOVER_ONLY *smithy.Schema
-
-var NeptuneDefaultBehavior_FAILOVER *smithy.Schema
-
-var _NeptuneGlobalClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneGlobalClusterIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var NeptuneGlobalDatabaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneGlobalDatabaseConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var NeptuneGlobalDatabaseConfiguration_timeoutMinutes *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_crossAccountRole *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_externalId *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_behavior *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_ungraceful *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_globalClusterIdentifier *smithy.Schema
-
-var NeptuneGlobalDatabaseConfiguration_regionDatabaseClusterArns *smithy.Schema
-
-var NeptuneUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var NeptuneUngraceful_ungraceful *smithy.Schema
-
-var NeptuneUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NeptuneUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var NeptuneUngracefulBehavior_FAILOVER *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var ParallelExecutionBlockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ParallelExecutionBlockConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ParallelExecutionBlockConfiguration_steps *smithy.Schema
-
-var Plan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Plan",
-}, smithy.ShapeTypeStructure, 16)
-var Plan_arn *smithy.Schema
-
-var Plan_description *smithy.Schema
-
-var Plan_workflows *smithy.Schema
-
-var Plan_executionRole *smithy.Schema
-
-var Plan_recoveryTimeObjectiveMinutes *smithy.Schema
-
-var Plan_associatedAlarms *smithy.Schema
-
-var Plan_triggers *smithy.Schema
-
-var Plan_reportConfiguration *smithy.Schema
-
-var Plan_serviceQuotaChecksEnabled *smithy.Schema
-
-var Plan_name *smithy.Schema
-
-var Plan_regions *smithy.Schema
-
-var Plan_recoveryApproach *smithy.Schema
-
-var Plan_primaryRegion *smithy.Schema
-
-var Plan_owner *smithy.Schema
-
-var Plan_version *smithy.Schema
-
-var Plan_updatedAt *smithy.Schema
-
-var _PlanArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "PlanArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PlanArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "PlanArnList",
-}, smithy.ShapeTypeList, 1)
-var _PlanArnList_member *smithy.Schema
-
-var _PlanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "PlanList",
-}, smithy.ShapeTypeList, 1)
-var _PlanList_member *smithy.Schema
-
-var _PlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "PlanName",
-}, smithy.ShapeTypeString, 0)
-
-var _PlanWarnings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "PlanWarnings",
-}, smithy.ShapeTypeList, 1)
-var _PlanWarnings_member *smithy.Schema
-
-var RdsCreateCrossRegionReplicaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsCreateCrossRegionReplicaConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var RdsCreateCrossRegionReplicaConfiguration_timeoutMinutes *smithy.Schema
-
-var RdsCreateCrossRegionReplicaConfiguration_crossAccountRole *smithy.Schema
-
-var RdsCreateCrossRegionReplicaConfiguration_externalId *smithy.Schema
-
-var RdsCreateCrossRegionReplicaConfiguration_dbInstanceArnMap *smithy.Schema
-
-var _RdsDbInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsDbInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RdsDbInstanceArnMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsDbInstanceArnMap",
-}, smithy.ShapeTypeMap, 2)
-var _RdsDbInstanceArnMap_key *smithy.Schema
-
-var _RdsDbInstanceArnMap_value *smithy.Schema
-
-var RdsPromoteReadReplicaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsPromoteReadReplicaConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var RdsPromoteReadReplicaConfiguration_timeoutMinutes *smithy.Schema
-
-var RdsPromoteReadReplicaConfiguration_crossAccountRole *smithy.Schema
-
-var RdsPromoteReadReplicaConfiguration_externalId *smithy.Schema
-
-var RdsPromoteReadReplicaConfiguration_dbInstanceArnMap *smithy.Schema
-
-var RdsSwitchoverReadReplicaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsSwitchoverReadReplicaConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var RdsSwitchoverReadReplicaConfiguration_timeoutMinutes *smithy.Schema
-
-var RdsSwitchoverReadReplicaConfiguration_crossAccountRole *smithy.Schema
-
-var RdsSwitchoverReadReplicaConfiguration_externalId *smithy.Schema
-
-var RdsSwitchoverReadReplicaConfiguration_dbInstanceArnMap *smithy.Schema
-
-var RdsSwitchoverReadReplicaConfiguration_ungraceful *smithy.Schema
-
-var RdsUngraceful = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsUngraceful",
-}, smithy.ShapeTypeStructure, 1)
-var RdsUngraceful_ungraceful *smithy.Schema
-
-var RdsUngracefulBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RdsUngracefulBehavior",
-}, smithy.ShapeTypeEnum, 1)
-var RdsUngracefulBehavior_PROMOTE_READ_REPLICA *smithy.Schema
-
-var RecoveryApproach = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RecoveryApproach",
-}, smithy.ShapeTypeEnum, 2)
-var RecoveryApproach_ACTIVE_ACTIVE *smithy.Schema
-
-var RecoveryApproach_ACTIVE_PASSIVE *smithy.Schema
-
-var _RecoveryExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RecoveryExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionalScalingResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionalScalingResource",
-}, smithy.ShapeTypeMap, 2)
-var _RegionalScalingResource_key *smithy.Schema
-
-var _RegionalScalingResource_value *smithy.Schema
-
-var _RegionAndRoutingControls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionAndRoutingControls",
-}, smithy.ShapeTypeMap, 2)
-var _RegionAndRoutingControls_key *smithy.Schema
-
-var _RegionAndRoutingControls_value *smithy.Schema
-
-var _RegionAuroraClusterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionAuroraClusterMap",
-}, smithy.ShapeTypeMap, 2)
-var _RegionAuroraClusterMap_key *smithy.Schema
-
-var _RegionAuroraClusterMap_value *smithy.Schema
-
-var _RegionAuroraInstanceArnMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionAuroraInstanceArnMap",
-}, smithy.ShapeTypeMap, 2)
-var _RegionAuroraInstanceArnMap_key *smithy.Schema
-
-var _RegionAuroraInstanceArnMap_value *smithy.Schema
-
-var _RegionEventSourceMappingMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionEventSourceMappingMap",
-}, smithy.ShapeTypeMap, 2)
-var _RegionEventSourceMappingMap_key *smithy.Schema
-
-var _RegionEventSourceMappingMap_value *smithy.Schema
-
-var _RegionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionList",
-}, smithy.ShapeTypeList, 1)
-var _RegionList_member *smithy.Schema
-
-var _RegionNeptuneClusterArnMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionNeptuneClusterArnMap",
-}, smithy.ShapeTypeMap, 2)
-var _RegionNeptuneClusterArnMap_key *smithy.Schema
-
-var _RegionNeptuneClusterArnMap_value *smithy.Schema
-
-var RegionSwitchPlanConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionSwitchPlanConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var RegionSwitchPlanConfiguration_crossAccountRole *smithy.Schema
-
-var RegionSwitchPlanConfiguration_externalId *smithy.Schema
-
-var RegionSwitchPlanConfiguration_arn *smithy.Schema
-
-var RegionToRunIn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RegionToRunIn",
-}, smithy.ShapeTypeEnum, 4)
-var RegionToRunIn_ACTIVATING_REGION *smithy.Schema
-
-var RegionToRunIn_DEACTIVATING_REGION *smithy.Schema
-
-var RegionToRunIn_ACTIVE_REGION *smithy.Schema
-
-var RegionToRunIn_INACTIVE_REGION *smithy.Schema
-
-var ReportConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ReportConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ReportConfiguration_reportOutput *smithy.Schema
-
-var ReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ReportOutput",
-}, smithy.ShapeTypeUnion, 2)
-var ReportOutput_s3ReportOutput *smithy.Schema
-
-var ReportOutput_failedReportOutput *smithy.Schema
-
-var ReportOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ReportOutputConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var ReportOutputConfiguration_s3Configuration *smithy.Schema
-
-var _ReportOutputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ReportOutputList",
-}, smithy.ShapeTypeList, 1)
-var _ReportOutputList_member *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _Resources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Resources",
-}, smithy.ShapeTypeList, 1)
-var _Resources_member *smithy.Schema
-
-var ResourceWarning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ResourceWarning",
-}, smithy.ShapeTypeStructure, 7)
-var ResourceWarning_workflow *smithy.Schema
-
-var ResourceWarning_version *smithy.Schema
-
-var ResourceWarning_stepName *smithy.Schema
-
-var ResourceWarning_resourceArn *smithy.Schema
-
-var ResourceWarning_warningStatus *smithy.Schema
-
-var ResourceWarning_warningUpdatedTime *smithy.Schema
-
-var ResourceWarning_warningMessage *smithy.Schema
-
-var ResourceWarningStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ResourceWarningStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceWarningStatus_ACTIVE *smithy.Schema
-
-var ResourceWarningStatus_RESOLVED *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var Route53HealthCheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HealthCheck",
-}, smithy.ShapeTypeStructure, 5)
-var Route53HealthCheck_hostedZoneId *smithy.Schema
-
-var Route53HealthCheck_recordName *smithy.Schema
-
-var Route53HealthCheck_healthCheckId *smithy.Schema
-
-var Route53HealthCheck_status *smithy.Schema
-
-var Route53HealthCheck_region *smithy.Schema
-
-var Route53HealthCheckConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HealthCheckConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var Route53HealthCheckConfiguration_timeoutMinutes *smithy.Schema
-
-var Route53HealthCheckConfiguration_crossAccountRole *smithy.Schema
-
-var Route53HealthCheckConfiguration_externalId *smithy.Schema
-
-var Route53HealthCheckConfiguration_hostedZoneId *smithy.Schema
-
-var Route53HealthCheckConfiguration_recordName *smithy.Schema
-
-var Route53HealthCheckConfiguration_recordSets *smithy.Schema
-
-var _Route53HealthCheckId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HealthCheckId",
-}, smithy.ShapeTypeString, 0)
-
-var _Route53HealthCheckList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HealthCheckList",
-}, smithy.ShapeTypeList, 1)
-var _Route53HealthCheckList_member *smithy.Schema
-
-var Route53HealthCheckStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HealthCheckStatus",
-}, smithy.ShapeTypeEnum, 3)
-var Route53HealthCheckStatus_HEALTHY *smithy.Schema
-
-var Route53HealthCheckStatus_UNHEALTHY *smithy.Schema
-
-var Route53HealthCheckStatus_UNKNOWN *smithy.Schema
-
-var _Route53HostedZoneId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53HostedZoneId",
-}, smithy.ShapeTypeString, 0)
-
-var _Route53RecordName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53RecordName",
-}, smithy.ShapeTypeString, 0)
-
-var Route53ResourceRecordSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53ResourceRecordSet",
-}, smithy.ShapeTypeStructure, 2)
-var Route53ResourceRecordSet_recordSetIdentifier *smithy.Schema
-
-var Route53ResourceRecordSet_region *smithy.Schema
-
-var _Route53ResourceRecordSetIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53ResourceRecordSetIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _Route53ResourceRecordSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Route53ResourceRecordSetList",
-}, smithy.ShapeTypeList, 1)
-var _Route53ResourceRecordSetList_member *smithy.Schema
-
-var _RoutingControlArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RoutingControlArn",
-}, smithy.ShapeTypeString, 0)
-
-var RoutingControlStateChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "RoutingControlStateChange",
-}, smithy.ShapeTypeEnum, 2)
-var RoutingControlStateChange_ON *smithy.Schema
-
-var RoutingControlStateChange_OFF *smithy.Schema
-
-var S3ReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "S3ReportOutput",
-}, smithy.ShapeTypeStructure, 1)
-var S3ReportOutput_s3ObjectKey *smithy.Schema
-
-var S3ReportOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "S3ReportOutputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3ReportOutputConfiguration_bucketPath *smithy.Schema
-
-var S3ReportOutputConfiguration_bucketOwner *smithy.Schema
-
-var Service = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Service",
-}, smithy.ShapeTypeStructure, 4)
-var Service_crossAccountRole *smithy.Schema
-
-var Service_externalId *smithy.Schema
-
-var Service_clusterArn *smithy.Schema
-
-var Service_serviceArn *smithy.Schema
-
-var _ServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ServiceList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceList_member *smithy.Schema
-
-var ServiceQuotaWarningStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ServiceQuotaWarningStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ServiceQuotaWarningStatus_PENDING *smithy.Schema
-
-var ServiceQuotaWarningStatus_DENIED *smithy.Schema
-
-var ServiceQuotaWarningStatus_INSUFFICIENT_PERMISSIONS *smithy.Schema
-
-var ServiceQuotaWarningStatus_MAX_REGION_SWITCH_REQUESTS_EXCEEDED *smithy.Schema
-
-var ServiceQuotaWarningStatus_MAX_ACCOUNT_REQUESTS_EXCEEDED *smithy.Schema
-
-var ServiceQuotaWarningSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ServiceQuotaWarningSummary",
-}, smithy.ShapeTypeStructure, 12)
-var ServiceQuotaWarningSummary_accountId *smithy.Schema
-
-var ServiceQuotaWarningSummary_quotaRegion *smithy.Schema
-
-var ServiceQuotaWarningSummary_serviceCode *smithy.Schema
-
-var ServiceQuotaWarningSummary_quotaCode *smithy.Schema
-
-var ServiceQuotaWarningSummary_quotaName *smithy.Schema
-
-var ServiceQuotaWarningSummary_status *smithy.Schema
-
-var ServiceQuotaWarningSummary_planArn *smithy.Schema
-
-var ServiceQuotaWarningSummary_requestId *smithy.Schema
-
-var ServiceQuotaWarningSummary_caseId *smithy.Schema
-
-var ServiceQuotaWarningSummary_warningMessage *smithy.Schema
-
-var ServiceQuotaWarningSummary_lastCheckedAt *smithy.Schema
-
-var ServiceQuotaWarningSummary_warningCreatedAt *smithy.Schema
-
-var _ServiceQuotaWarningSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ServiceQuotaWarningSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceQuotaWarningSummaryList_member *smithy.Schema
-
-var Step = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Step",
-}, smithy.ShapeTypeStructure, 4)
-var Step_name *smithy.Schema
-
-var Step_description *smithy.Schema
-
-var Step_executionBlockConfiguration *smithy.Schema
-
-var Step_executionBlockType *smithy.Schema
-
-var _StepName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StepName",
-}, smithy.ShapeTypeString, 0)
-
-var _Steps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Steps",
-}, smithy.ShapeTypeList, 1)
-var _Steps_member *smithy.Schema
-
-var StepState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StepState",
-}, smithy.ShapeTypeStructure, 5)
-var StepState_name *smithy.Schema
-
-var StepState_status *smithy.Schema
-
-var StepState_startTime *smithy.Schema
-
-var StepState_endTime *smithy.Schema
-
-var StepState_stepMode *smithy.Schema
-
-var _StepStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StepStates",
-}, smithy.ShapeTypeList, 1)
-var _StepStates_member *smithy.Schema
-
-var StepStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StepStatus",
-}, smithy.ShapeTypeEnum, 7)
-var StepStatus_NOT_STARTED *smithy.Schema
-
-var StepStatus_RUNNING *smithy.Schema
-
-var StepStatus_FAILED *smithy.Schema
-
-var StepStatus_COMPLETED *smithy.Schema
-
-var StepStatus_CANCELLED *smithy.Schema
-
-var StepStatus_SKIPPED *smithy.Schema
-
-var StepStatus_PENDING_APPROVAL *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var Trigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Trigger",
-}, smithy.ShapeTypeStructure, 5)
-var Trigger_description *smithy.Schema
-
-var Trigger_targetRegion *smithy.Schema
-
-var Trigger_action *smithy.Schema
-
-var Trigger_conditions *smithy.Schema
-
-var Trigger_minDelayMinutesBetweenExecutions *smithy.Schema
-
-var TriggerCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TriggerCondition",
-}, smithy.ShapeTypeStructure, 2)
-var TriggerCondition_associatedAlarmName *smithy.Schema
-
-var TriggerCondition_condition *smithy.Schema
-
-var _TriggerConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TriggerConditionList",
-}, smithy.ShapeTypeList, 1)
-var _TriggerConditionList_member *smithy.Schema
-
-var _TriggerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TriggerList",
-}, smithy.ShapeTypeList, 1)
-var _TriggerList_member *smithy.Schema
-
-var UpdatePlanExecutionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionAction",
-}, smithy.ShapeTypeEnum, 4)
-var UpdatePlanExecutionAction_SWITCH_TO_GRACEFUL *smithy.Schema
-
-var UpdatePlanExecutionAction_SWITCH_TO_UNGRACEFUL *smithy.Schema
-
-var UpdatePlanExecutionAction_PAUSE *smithy.Schema
-
-var UpdatePlanExecutionAction_RESUME *smithy.Schema
-
-var UpdatePlanExecutionStepAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionStepAction",
-}, smithy.ShapeTypeEnum, 2)
-var UpdatePlanExecutionStepAction_SWITCH_TO_UNGRACEFUL *smithy.Schema
-
-var UpdatePlanExecutionStepAction_SKIP *smithy.Schema
-
-var WaitELBTargetGroupHealthy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "WaitELBTargetGroupHealthy",
-}, smithy.ShapeTypeEnum, 2)
-var WaitELBTargetGroupHealthy_ENABLED *smithy.Schema
-
-var WaitELBTargetGroupHealthy_DISABLED *smithy.Schema
-
-var Workflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "Workflow",
-}, smithy.ShapeTypeStructure, 4)
-var Workflow_steps *smithy.Schema
-
-var Workflow_workflowTargetAction *smithy.Schema
-
-var Workflow_workflowTargetRegion *smithy.Schema
-
-var Workflow_workflowDescription *smithy.Schema
-
-var _WorkflowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "WorkflowList",
-}, smithy.ShapeTypeList, 1)
-var _WorkflowList_member *smithy.Schema
-
-var WorkflowTargetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "WorkflowTargetAction",
-}, smithy.ShapeTypeEnum, 3)
-var WorkflowTargetAction_ACTIVATE *smithy.Schema
-
-var WorkflowTargetAction_DEACTIVATE *smithy.Schema
-
-var WorkflowTargetAction_POST_RECOVERY *smithy.Schema
-
-var ApprovePlanExecutionStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ApprovePlanExecutionStepRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ApprovePlanExecutionStepRequest_planArn *smithy.Schema
-
-var ApprovePlanExecutionStepRequest_executionId *smithy.Schema
-
-var ApprovePlanExecutionStepRequest_stepName *smithy.Schema
-
-var ApprovePlanExecutionStepRequest_approval *smithy.Schema
-
-var ApprovePlanExecutionStepRequest_comment *smithy.Schema
-
-var ApprovePlanExecutionStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ApprovePlanExecutionStepResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelPlanExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CancelPlanExecutionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CancelPlanExecutionRequest_planArn *smithy.Schema
-
-var CancelPlanExecutionRequest_executionId *smithy.Schema
-
-var CancelPlanExecutionRequest_comment *smithy.Schema
-
-var CancelPlanExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CancelPlanExecutionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreatePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CreatePlanRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreatePlanRequest_description *smithy.Schema
-
-var CreatePlanRequest_workflows *smithy.Schema
-
-var CreatePlanRequest_executionRole *smithy.Schema
-
-var CreatePlanRequest_recoveryTimeObjectiveMinutes *smithy.Schema
-
-var CreatePlanRequest_associatedAlarms *smithy.Schema
-
-var CreatePlanRequest_triggers *smithy.Schema
-
-var CreatePlanRequest_reportConfiguration *smithy.Schema
-
-var CreatePlanRequest_serviceQuotaChecksEnabled *smithy.Schema
-
-var CreatePlanRequest_name *smithy.Schema
-
-var CreatePlanRequest_regions *smithy.Schema
-
-var CreatePlanRequest_recoveryApproach *smithy.Schema
-
-var CreatePlanRequest_primaryRegion *smithy.Schema
-
-var CreatePlanRequest_tags *smithy.Schema
-
-var CreatePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "CreatePlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePlanResponse_plan *smithy.Schema
-
-var DeletePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DeletePlanRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePlanRequest_arn *smithy.Schema
-
-var DeletePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "DeletePlanResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetPlanEvaluationStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanEvaluationStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetPlanEvaluationStatusRequest_planArn *smithy.Schema
-
-var GetPlanEvaluationStatusRequest_maxResults *smithy.Schema
-
-var GetPlanEvaluationStatusRequest_nextToken *smithy.Schema
-
-var GetPlanEvaluationStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanEvaluationStatusResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetPlanEvaluationStatusResponse_planArn *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_lastEvaluationTime *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_lastEvaluatedVersion *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_region *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_evaluationState *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_warnings *smithy.Schema
-
-var GetPlanEvaluationStatusResponse_nextToken *smithy.Schema
-
-var GetPlanExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanExecutionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetPlanExecutionRequest_planArn *smithy.Schema
-
-var GetPlanExecutionRequest_executionId *smithy.Schema
-
-var GetPlanExecutionRequest_maxResults *smithy.Schema
-
-var GetPlanExecutionRequest_nextToken *smithy.Schema
-
-var GetPlanExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanExecutionResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetPlanExecutionResponse_planArn *smithy.Schema
-
-var GetPlanExecutionResponse_executionId *smithy.Schema
-
-var GetPlanExecutionResponse_version *smithy.Schema
-
-var GetPlanExecutionResponse_updatedAt *smithy.Schema
-
-var GetPlanExecutionResponse_comment *smithy.Schema
-
-var GetPlanExecutionResponse_startTime *smithy.Schema
-
-var GetPlanExecutionResponse_endTime *smithy.Schema
-
-var GetPlanExecutionResponse_mode *smithy.Schema
-
-var GetPlanExecutionResponse_executionState *smithy.Schema
-
-var GetPlanExecutionResponse_executionAction *smithy.Schema
-
-var GetPlanExecutionResponse_executionRegion *smithy.Schema
-
-var GetPlanExecutionResponse_recoveryExecutionId *smithy.Schema
-
-var GetPlanExecutionResponse_stepStates *smithy.Schema
-
-var GetPlanExecutionResponse_plan *smithy.Schema
-
-var GetPlanExecutionResponse_actualRecoveryTime *smithy.Schema
-
-var GetPlanExecutionResponse_generatedReportDetails *smithy.Schema
-
-var GetPlanExecutionResponse_nextToken *smithy.Schema
-
-var GetPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPlanRequest_arn *smithy.Schema
-
-var GetPlanInRegionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanInRegionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPlanInRegionRequest_arn *smithy.Schema
-
-var GetPlanInRegionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanInRegionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPlanInRegionResponse_plan *smithy.Schema
-
-var GetPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "GetPlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPlanResponse_plan *smithy.Schema
-
-var ListPlanExecutionEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutionEventsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListPlanExecutionEventsRequest_planArn *smithy.Schema
-
-var ListPlanExecutionEventsRequest_executionId *smithy.Schema
-
-var ListPlanExecutionEventsRequest_maxResults *smithy.Schema
-
-var ListPlanExecutionEventsRequest_nextToken *smithy.Schema
-
-var ListPlanExecutionEventsRequest_name *smithy.Schema
-
-var ListPlanExecutionEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutionEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlanExecutionEventsResponse_items *smithy.Schema
-
-var ListPlanExecutionEventsResponse_nextToken *smithy.Schema
-
-var ListPlanExecutionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListPlanExecutionsRequest_planArn *smithy.Schema
-
-var ListPlanExecutionsRequest_maxResults *smithy.Schema
-
-var ListPlanExecutionsRequest_nextToken *smithy.Schema
-
-var ListPlanExecutionsRequest_state *smithy.Schema
-
-var ListPlanExecutionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlanExecutionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlanExecutionsResponse_items *smithy.Schema
-
-var ListPlanExecutionsResponse_nextToken *smithy.Schema
-
-var ListPlansRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlansRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlansRequest_maxResults *smithy.Schema
-
-var ListPlansRequest_nextToken *smithy.Schema
-
-var ListPlansInRegionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlansInRegionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlansInRegionRequest_maxResults *smithy.Schema
-
-var ListPlansInRegionRequest_nextToken *smithy.Schema
-
-var ListPlansInRegionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlansInRegionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlansInRegionResponse_plans *smithy.Schema
-
-var ListPlansInRegionResponse_nextToken *smithy.Schema
-
-var ListPlansResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListPlansResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlansResponse_plans *smithy.Schema
-
-var ListPlansResponse_nextToken *smithy.Schema
-
-var ListRoute53HealthChecksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecksRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListRoute53HealthChecksRequest_arn *smithy.Schema
-
-var ListRoute53HealthChecksRequest_hostedZoneId *smithy.Schema
-
-var ListRoute53HealthChecksRequest_recordName *smithy.Schema
-
-var ListRoute53HealthChecksRequest_maxResults *smithy.Schema
-
-var ListRoute53HealthChecksRequest_nextToken *smithy.Schema
-
-var ListRoute53HealthChecksInRegionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecksInRegionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListRoute53HealthChecksInRegionRequest_arn *smithy.Schema
-
-var ListRoute53HealthChecksInRegionRequest_hostedZoneId *smithy.Schema
-
-var ListRoute53HealthChecksInRegionRequest_recordName *smithy.Schema
-
-var ListRoute53HealthChecksInRegionRequest_maxResults *smithy.Schema
-
-var ListRoute53HealthChecksInRegionRequest_nextToken *smithy.Schema
-
-var ListRoute53HealthChecksInRegionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecksInRegionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRoute53HealthChecksInRegionResponse_healthChecks *smithy.Schema
-
-var ListRoute53HealthChecksInRegionResponse_nextToken *smithy.Schema
-
-var ListRoute53HealthChecksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListRoute53HealthChecksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRoute53HealthChecksResponse_healthChecks *smithy.Schema
-
-var ListRoute53HealthChecksResponse_nextToken *smithy.Schema
-
-var ListServiceQuotaWarningsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListServiceQuotaWarningsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListServiceQuotaWarningsRequest_planArns *smithy.Schema
-
-var ListServiceQuotaWarningsRequest_maxResults *smithy.Schema
-
-var ListServiceQuotaWarningsRequest_nextToken *smithy.Schema
-
-var ListServiceQuotaWarningsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListServiceQuotaWarningsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceQuotaWarningsResponse_serviceQuotaWarningSummaries *smithy.Schema
-
-var ListServiceQuotaWarningsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_arn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_resourceTags *smithy.Schema
-
-var StartPlanExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StartPlanExecutionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var StartPlanExecutionRequest_planArn *smithy.Schema
-
-var StartPlanExecutionRequest_targetRegion *smithy.Schema
-
-var StartPlanExecutionRequest_action *smithy.Schema
-
-var StartPlanExecutionRequest_mode *smithy.Schema
-
-var StartPlanExecutionRequest_comment *smithy.Schema
-
-var StartPlanExecutionRequest_latestVersion *smithy.Schema
-
-var StartPlanExecutionRequest_recoveryExecutionId *smithy.Schema
-
-var StartPlanExecutionRequest_clientToken *smithy.Schema
-
-var StartPlanExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "StartPlanExecutionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var StartPlanExecutionResponse_executionId *smithy.Schema
-
-var StartPlanExecutionResponse_plan *smithy.Schema
-
-var StartPlanExecutionResponse_planVersion *smithy.Schema
-
-var StartPlanExecutionResponse_activateRegion *smithy.Schema
-
-var StartPlanExecutionResponse_deactivateRegion *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_arn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_arn *smithy.Schema
-
-var UntagResourceRequest_resourceTagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdatePlanExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdatePlanExecutionRequest_planArn *smithy.Schema
-
-var UpdatePlanExecutionRequest_executionId *smithy.Schema
-
-var UpdatePlanExecutionRequest_action *smithy.Schema
-
-var UpdatePlanExecutionRequest_comment *smithy.Schema
-
-var UpdatePlanExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdatePlanExecutionStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionStepRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdatePlanExecutionStepRequest_planArn *smithy.Schema
-
-var UpdatePlanExecutionStepRequest_executionId *smithy.Schema
-
-var UpdatePlanExecutionStepRequest_comment *smithy.Schema
-
-var UpdatePlanExecutionStepRequest_stepName *smithy.Schema
-
-var UpdatePlanExecutionStepRequest_actionToTake *smithy.Schema
-
-var UpdatePlanExecutionStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanExecutionStepResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdatePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdatePlanRequest_arn *smithy.Schema
-
-var UpdatePlanRequest_description *smithy.Schema
-
-var UpdatePlanRequest_workflows *smithy.Schema
-
-var UpdatePlanRequest_executionRole *smithy.Schema
-
-var UpdatePlanRequest_recoveryTimeObjectiveMinutes *smithy.Schema
-
-var UpdatePlanRequest_associatedAlarms *smithy.Schema
-
-var UpdatePlanRequest_triggers *smithy.Schema
-
-var UpdatePlanRequest_reportConfiguration *smithy.Schema
-
-var UpdatePlanRequest_serviceQuotaChecksEnabled *smithy.Schema
-
-var UpdatePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.arcregionswitch",
-	Name:      "UpdatePlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePlanResponse_plan *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ExecutionMode_GRACEFUL = ExecutionMode.AddMember("GRACEFUL", smithyprelude.Unit)
-
-	ExecutionMode_UNGRACEFUL = ExecutionMode.AddMember("UNGRACEFUL", smithyprelude.Unit)
-
-	ExecutionState_IN_PROGRESS = ExecutionState.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ExecutionState_PAUSED_BY_FAILED_STEP = ExecutionState.AddMember("PAUSED_BY_FAILED_STEP", smithyprelude.Unit)
-
-	ExecutionState_PAUSED_BY_OPERATOR = ExecutionState.AddMember("PAUSED_BY_OPERATOR", smithyprelude.Unit)
-
-	ExecutionState_COMPLETED = ExecutionState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExecutionState_COMPLETED_WITH_EXCEPTIONS = ExecutionState.AddMember("COMPLETED_WITH_EXCEPTIONS", smithyprelude.Unit)
-
-	ExecutionState_CANCELLED = ExecutionState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ExecutionState_PLAN_EXECUTION_TIMED_OUT = ExecutionState.AddMember("PLAN_EXECUTION_TIMED_OUT", smithyprelude.Unit)
-
-	ExecutionState_PENDING_MANUAL_APPROVAL = ExecutionState.AddMember("PENDING_MANUAL_APPROVAL", smithyprelude.Unit)
-
-	ExecutionState_FAILED = ExecutionState.AddMember("FAILED", smithyprelude.Unit)
-
-	ExecutionState_PENDING = ExecutionState.AddMember("PENDING", smithyprelude.Unit)
-
-	ExecutionState_COMPLETED_MONITORING_APPLICATION_HEALTH = ExecutionState.AddMember("COMPLETED_MONITORING_APPLICATION_HEALTH", smithyprelude.Unit)
-
-	ExecutionAction_ACTIVATE = ExecutionAction.AddMember("ACTIVATE", smithyprelude.Unit)
-
-	ExecutionAction_DEACTIVATE = ExecutionAction.AddMember("DEACTIVATE", smithyprelude.Unit)
-
-	ExecutionAction_POST_RECOVERY = ExecutionAction.AddMember("POST_RECOVERY", smithyprelude.Unit)
-
-	AbbreviatedExecution_planArn = AbbreviatedExecution.AddMember("planArn", _PlanArn)
-
-	AbbreviatedExecution_executionId = AbbreviatedExecution.AddMember("executionId", _ExecutionId)
-
-	AbbreviatedExecution_version = AbbreviatedExecution.AddMember("version", smithyprelude.String)
-
-	AbbreviatedExecution_updatedAt = AbbreviatedExecution.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	AbbreviatedExecution_comment = AbbreviatedExecution.AddMember("comment", smithyprelude.String)
-
-	AbbreviatedExecution_startTime = AbbreviatedExecution.AddMember("startTime", smithyprelude.Timestamp)
-
-	AbbreviatedExecution_endTime = AbbreviatedExecution.AddMember("endTime", smithyprelude.Timestamp)
-
-	AbbreviatedExecution_mode = AbbreviatedExecution.AddMember("mode", ExecutionMode)
-
-	AbbreviatedExecution_executionState = AbbreviatedExecution.AddMember("executionState", ExecutionState)
-
-	AbbreviatedExecution_executionAction = AbbreviatedExecution.AddMember("executionAction", ExecutionAction)
-
-	AbbreviatedExecution_executionRegion = AbbreviatedExecution.AddMember("executionRegion", smithyprelude.String)
-
-	AbbreviatedExecution_recoveryExecutionId = AbbreviatedExecution.AddMember("recoveryExecutionId", smithyprelude.String)
-
-	AbbreviatedExecution_actualRecoveryTime = AbbreviatedExecution.AddMember("actualRecoveryTime", _Duration)
-
-	_AbbreviatedExecutionsList_member = _AbbreviatedExecutionsList.AddMember("member", AbbreviatedExecution)
-
-	_RegionList_member = _RegionList.AddMember("member", _Region)
-
-	RecoveryApproach_ACTIVE_ACTIVE = RecoveryApproach.AddMember("ACTIVE_ACTIVE", smithyprelude.Unit)
-
-	RecoveryApproach_ACTIVE_PASSIVE = RecoveryApproach.AddMember("ACTIVE_PASSIVE", smithyprelude.Unit)
-
-	AbbreviatedPlan_arn = AbbreviatedPlan.AddMember("arn", _PlanArn)
-
-	AbbreviatedPlan_owner = AbbreviatedPlan.AddMember("owner", _AccountId)
-
-	AbbreviatedPlan_name = AbbreviatedPlan.AddMember("name", _PlanName)
-
-	AbbreviatedPlan_regions = AbbreviatedPlan.AddMember("regions", _RegionList)
-
-	AbbreviatedPlan_recoveryApproach = AbbreviatedPlan.AddMember("recoveryApproach", RecoveryApproach)
-
-	AbbreviatedPlan_primaryRegion = AbbreviatedPlan.AddMember("primaryRegion", _Region)
-
-	AbbreviatedPlan_version = AbbreviatedPlan.AddMember("version", smithyprelude.String)
-
-	AbbreviatedPlan_updatedAt = AbbreviatedPlan.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	AbbreviatedPlan_description = AbbreviatedPlan.AddMember("description", smithyprelude.String)
-
-	AbbreviatedPlan_executionRole = AbbreviatedPlan.AddMember("executionRole", smithyprelude.String)
-
-	AbbreviatedPlan_activePlanExecution = AbbreviatedPlan.AddMember("activePlanExecution", _ExecutionId)
-
-	AbbreviatedPlan_recoveryTimeObjectiveMinutes = AbbreviatedPlan.AddMember("recoveryTimeObjectiveMinutes", smithyprelude.Integer)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AlarmCondition_RED = AlarmCondition.AddMember("RED", smithyprelude.Unit)
-
-	AlarmCondition_GREEN = AlarmCondition.AddMember("GREEN", smithyprelude.Unit)
-
-	AlarmType_APPLICATION_HEALTH = AlarmType.AddMember("APPLICATION_HEALTH", smithyprelude.Unit)
-
-	AlarmType_TRIGGER = AlarmType.AddMember("TRIGGER", smithyprelude.Unit)
-
-	Approval_APPROVE = Approval.AddMember("APPROVE", smithyprelude.Unit)
-
-	Approval_DECLINE = Approval.AddMember("DECLINE", smithyprelude.Unit)
-
-	RoutingControlStateChange_ON = RoutingControlStateChange.AddMember("ON", smithyprelude.Unit)
-
-	RoutingControlStateChange_OFF = RoutingControlStateChange.AddMember("OFF", smithyprelude.Unit)
-
-	ArcRoutingControlState_routingControlArn = ArcRoutingControlState.AddMember("routingControlArn", _RoutingControlArn)
-
-	ArcRoutingControlState_state = ArcRoutingControlState.AddMember("state", RoutingControlStateChange)
-
-	_ArcRoutingControlStates_member = _ArcRoutingControlStates.AddMember("member", ArcRoutingControlState)
-
-	_RegionAndRoutingControls_key = _RegionAndRoutingControls.AddMember("key", smithyprelude.String)
-
-	_RegionAndRoutingControls_value = _RegionAndRoutingControls.AddMember("value", _ArcRoutingControlStates)
-
-	ArcRoutingControlConfiguration_timeoutMinutes = ArcRoutingControlConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	ArcRoutingControlConfiguration_crossAccountRole = ArcRoutingControlConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	ArcRoutingControlConfiguration_externalId = ArcRoutingControlConfiguration.AddMember("externalId", smithyprelude.String)
-
-	ArcRoutingControlConfiguration_regionAndRoutingControls = ArcRoutingControlConfiguration.AddMember("regionAndRoutingControls", _RegionAndRoutingControls)
-
-	Asg_crossAccountRole = Asg.AddMember("crossAccountRole", _IamRoleArn)
-
-	Asg_externalId = Asg.AddMember("externalId", smithyprelude.String)
-
-	Asg_arn = Asg.AddMember("arn", _AsgArn)
-
-	_AsgList_member = _AsgList.AddMember("member", Asg)
-
-	AssociatedAlarm_crossAccountRole = AssociatedAlarm.AddMember("crossAccountRole", _IamRoleArn)
-
-	AssociatedAlarm_externalId = AssociatedAlarm.AddMember("externalId", smithyprelude.String)
-
-	AssociatedAlarm_resourceIdentifier = AssociatedAlarm.AddMember("resourceIdentifier", smithyprelude.String)
-
-	AssociatedAlarm_alarmType = AssociatedAlarm.AddMember("alarmType", AlarmType)
-
-	_AssociatedAlarmMap_key = _AssociatedAlarmMap.AddMember("key", smithyprelude.String)
-
-	_AssociatedAlarmMap_value = _AssociatedAlarmMap.AddMember("value", AssociatedAlarm)
-
-	_AuroraClusterArns_member = _AuroraClusterArns.AddMember("member", _AuroraClusterArn)
-
-	_RegionAuroraClusterMap_key = _RegionAuroraClusterMap.AddMember("key", _Region)
-
-	_RegionAuroraClusterMap_value = _RegionAuroraClusterMap.AddMember("value", _AuroraClusterArn)
-
-	_RegionAuroraInstanceArnMap_key = _RegionAuroraInstanceArnMap.AddMember("key", _Region)
-
-	_RegionAuroraInstanceArnMap_value = _RegionAuroraInstanceArnMap.AddMember("value", _AuroraInstanceArn)
-
-	AuroraProvisionedScalingConfiguration_timeoutMinutes = AuroraProvisionedScalingConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	AuroraProvisionedScalingConfiguration_crossAccountRole = AuroraProvisionedScalingConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	AuroraProvisionedScalingConfiguration_externalId = AuroraProvisionedScalingConfiguration.AddMember("externalId", smithyprelude.String)
-
-	AuroraProvisionedScalingConfiguration_globalClusterIdentifier = AuroraProvisionedScalingConfiguration.AddMember("globalClusterIdentifier", _GlobalClusterIdentifier)
-
-	AuroraProvisionedScalingConfiguration_regionDatabaseClusterArns = AuroraProvisionedScalingConfiguration.AddMember("regionDatabaseClusterArns", _RegionAuroraClusterMap)
-
-	AuroraProvisionedScalingConfiguration_instanceArns = AuroraProvisionedScalingConfiguration.AddMember("instanceArns", _RegionAuroraInstanceArnMap)
-
-	AuroraServerlessScalingConfiguration_timeoutMinutes = AuroraServerlessScalingConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	AuroraServerlessScalingConfiguration_crossAccountRole = AuroraServerlessScalingConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	AuroraServerlessScalingConfiguration_externalId = AuroraServerlessScalingConfiguration.AddMember("externalId", smithyprelude.String)
-
-	AuroraServerlessScalingConfiguration_globalClusterIdentifier = AuroraServerlessScalingConfiguration.AddMember("globalClusterIdentifier", _GlobalClusterIdentifier)
-
-	AuroraServerlessScalingConfiguration_regionDatabaseClusterArns = AuroraServerlessScalingConfiguration.AddMember("regionDatabaseClusterArns", _RegionAuroraClusterMap)
-
-	AuroraServerlessScalingConfiguration_targetPercent = AuroraServerlessScalingConfiguration.AddMember("targetPercent", smithyprelude.Integer)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	Lambdas_crossAccountRole = Lambdas.AddMember("crossAccountRole", _IamRoleArn)
-
-	Lambdas_externalId = Lambdas.AddMember("externalId", smithyprelude.String)
-
-	Lambdas_arn = Lambdas.AddMember("arn", _LambdaArn)
-
-	_LambdaList_member = _LambdaList.AddMember("member", Lambdas)
-
-	RegionToRunIn_ACTIVATING_REGION = RegionToRunIn.AddMember("ACTIVATING_REGION", smithyprelude.Unit)
-
-	RegionToRunIn_DEACTIVATING_REGION = RegionToRunIn.AddMember("DEACTIVATING_REGION", smithyprelude.Unit)
-
-	RegionToRunIn_ACTIVE_REGION = RegionToRunIn.AddMember("ACTIVE_REGION", smithyprelude.Unit)
-
-	RegionToRunIn_INACTIVE_REGION = RegionToRunIn.AddMember("INACTIVE_REGION", smithyprelude.Unit)
-
-	LambdaUngracefulBehavior_SKIP = LambdaUngracefulBehavior.AddMember("SKIP", smithyprelude.Unit)
-
-	LambdaUngraceful_behavior = LambdaUngraceful.AddMember("behavior", LambdaUngracefulBehavior)
-
-	CustomActionLambdaConfiguration_timeoutMinutes = CustomActionLambdaConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	CustomActionLambdaConfiguration_lambdas = CustomActionLambdaConfiguration.AddMember("lambdas", _LambdaList)
-
-	CustomActionLambdaConfiguration_retryIntervalMinutes = CustomActionLambdaConfiguration.AddMember("retryIntervalMinutes", smithyprelude.Float)
-
-	CustomActionLambdaConfiguration_regionToRun = CustomActionLambdaConfiguration.AddMember("regionToRun", RegionToRunIn)
-
-	CustomActionLambdaConfiguration_ungraceful = CustomActionLambdaConfiguration.AddMember("ungraceful", LambdaUngraceful)
-
-	_DocumentDbClusterArns_member = _DocumentDbClusterArns.AddMember("member", _DocumentDbClusterArn)
-
-	DocumentDbDefaultBehavior_SWITCHOVER_ONLY = DocumentDbDefaultBehavior.AddMember("SWITCHOVER_ONLY", smithyprelude.Unit)
-
-	DocumentDbDefaultBehavior_FAILOVER = DocumentDbDefaultBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	DocumentDbUngracefulBehavior_FAILOVER = DocumentDbUngracefulBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	DocumentDbUngraceful_ungraceful = DocumentDbUngraceful.AddMember("ungraceful", DocumentDbUngracefulBehavior)
-
-	DocumentDbConfiguration_timeoutMinutes = DocumentDbConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	DocumentDbConfiguration_crossAccountRole = DocumentDbConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	DocumentDbConfiguration_externalId = DocumentDbConfiguration.AddMember("externalId", smithyprelude.String)
-
-	DocumentDbConfiguration_behavior = DocumentDbConfiguration.AddMember("behavior", DocumentDbDefaultBehavior)
-
-	DocumentDbConfiguration_ungraceful = DocumentDbConfiguration.AddMember("ungraceful", DocumentDbUngraceful)
-
-	DocumentDbConfiguration_globalClusterIdentifier = DocumentDbConfiguration.AddMember("globalClusterIdentifier", _DocumentDbGlobalClusterIdentifier)
-
-	DocumentDbConfiguration_databaseClusterArns = DocumentDbConfiguration.AddMember("databaseClusterArns", _DocumentDbClusterArns)
-
-	Ec2Ungraceful_minimumSuccessPercentage = Ec2Ungraceful.AddMember("minimumSuccessPercentage", smithyprelude.Integer)
-
-	Ec2AsgCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = Ec2AsgCapacityMonitoringApproach.AddMember("SAMPLED_MAX_IN_LAST_24_HOURS", smithyprelude.Unit)
-
-	Ec2AsgCapacityMonitoringApproach_AUTOSCALING_MAX_IN_LAST_24_HOURS = Ec2AsgCapacityMonitoringApproach.AddMember("AUTOSCALING_MAX_IN_LAST_24_HOURS", smithyprelude.Unit)
-
-	WaitELBTargetGroupHealthy_ENABLED = WaitELBTargetGroupHealthy.AddMember("ENABLED", smithyprelude.Unit)
-
-	WaitELBTargetGroupHealthy_DISABLED = WaitELBTargetGroupHealthy.AddMember("DISABLED", smithyprelude.Unit)
-
-	Ec2AsgCapacityIncreaseConfiguration_timeoutMinutes = Ec2AsgCapacityIncreaseConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	Ec2AsgCapacityIncreaseConfiguration_asgs = Ec2AsgCapacityIncreaseConfiguration.AddMember("asgs", _AsgList)
-
-	Ec2AsgCapacityIncreaseConfiguration_ungraceful = Ec2AsgCapacityIncreaseConfiguration.AddMember("ungraceful", Ec2Ungraceful)
-
-	Ec2AsgCapacityIncreaseConfiguration_targetPercent = Ec2AsgCapacityIncreaseConfiguration.AddMember("targetPercent", smithyprelude.Integer)
-
-	Ec2AsgCapacityIncreaseConfiguration_capacityMonitoringApproach = Ec2AsgCapacityIncreaseConfiguration.AddMember("capacityMonitoringApproach", Ec2AsgCapacityMonitoringApproach)
-
-	Ec2AsgCapacityIncreaseConfiguration_waitELBTargetGroupHealthy = Ec2AsgCapacityIncreaseConfiguration.AddMember("waitELBTargetGroupHealthy", WaitELBTargetGroupHealthy)
-
-	Service_crossAccountRole = Service.AddMember("crossAccountRole", _IamRoleArn)
-
-	Service_externalId = Service.AddMember("externalId", smithyprelude.String)
-
-	Service_clusterArn = Service.AddMember("clusterArn", _EcsClusterArn)
-
-	Service_serviceArn = Service.AddMember("serviceArn", _EcsServiceArn)
-
-	_ServiceList_member = _ServiceList.AddMember("member", Service)
-
-	EcsUngraceful_minimumSuccessPercentage = EcsUngraceful.AddMember("minimumSuccessPercentage", smithyprelude.Integer)
-
-	EcsCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = EcsCapacityMonitoringApproach.AddMember("SAMPLED_MAX_IN_LAST_24_HOURS", smithyprelude.Unit)
-
-	EcsCapacityMonitoringApproach_CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS = EcsCapacityMonitoringApproach.AddMember("CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS", smithyprelude.Unit)
-
-	EcsCapacityIncreaseConfiguration_timeoutMinutes = EcsCapacityIncreaseConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	EcsCapacityIncreaseConfiguration_services = EcsCapacityIncreaseConfiguration.AddMember("services", _ServiceList)
-
-	EcsCapacityIncreaseConfiguration_ungraceful = EcsCapacityIncreaseConfiguration.AddMember("ungraceful", EcsUngraceful)
-
-	EcsCapacityIncreaseConfiguration_targetPercent = EcsCapacityIncreaseConfiguration.AddMember("targetPercent", smithyprelude.Integer)
-
-	EcsCapacityIncreaseConfiguration_capacityMonitoringApproach = EcsCapacityIncreaseConfiguration.AddMember("capacityMonitoringApproach", EcsCapacityMonitoringApproach)
-
-	EcsCapacityIncreaseConfiguration_waitELBTargetGroupHealthy = EcsCapacityIncreaseConfiguration.AddMember("waitELBTargetGroupHealthy", WaitELBTargetGroupHealthy)
-
-	EksCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = EksCapacityMonitoringApproach.AddMember("SAMPLED_MAX_IN_LAST_24_HOURS", smithyprelude.Unit)
-
-	EksCluster_crossAccountRole = EksCluster.AddMember("crossAccountRole", _IamRoleArn)
-
-	EksCluster_externalId = EksCluster.AddMember("externalId", smithyprelude.String)
-
-	EksCluster_clusterArn = EksCluster.AddMember("clusterArn", _EksClusterArn)
-
-	_EksClusters_member = _EksClusters.AddMember("member", EksCluster)
-
-	KubernetesResourceType_apiVersion = KubernetesResourceType.AddMember("apiVersion", smithyprelude.String)
-
-	KubernetesResourceType_kind = KubernetesResourceType.AddMember("kind", smithyprelude.String)
-
-	KubernetesScalingResource_namespace = KubernetesScalingResource.AddMember("namespace", _KubernetesNamespace)
-
-	KubernetesScalingResource_name = KubernetesScalingResource.AddMember("name", smithyprelude.String)
-
-	KubernetesScalingResource_hpaName = KubernetesScalingResource.AddMember("hpaName", smithyprelude.String)
-
-	_RegionalScalingResource_key = _RegionalScalingResource.AddMember("key", _Region)
-
-	_RegionalScalingResource_value = _RegionalScalingResource.AddMember("value", KubernetesScalingResource)
-
-	_KubernetesScalingApplication_key = _KubernetesScalingApplication.AddMember("key", smithyprelude.String)
-
-	_KubernetesScalingApplication_value = _KubernetesScalingApplication.AddMember("value", _RegionalScalingResource)
-
-	_KubernetesScalingApps_member = _KubernetesScalingApps.AddMember("member", _KubernetesScalingApplication)
-
-	EksResourceScalingUngraceful_minimumSuccessPercentage = EksResourceScalingUngraceful.AddMember("minimumSuccessPercentage", smithyprelude.Integer)
-
-	EksResourceScalingConfiguration_timeoutMinutes = EksResourceScalingConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	EksResourceScalingConfiguration_kubernetesResourceType = EksResourceScalingConfiguration.AddMember("kubernetesResourceType", KubernetesResourceType)
-
-	EksResourceScalingConfiguration_scalingResources = EksResourceScalingConfiguration.AddMember("scalingResources", _KubernetesScalingApps)
-
-	EksResourceScalingConfiguration_eksClusters = EksResourceScalingConfiguration.AddMember("eksClusters", _EksClusters)
-
-	EksResourceScalingConfiguration_ungraceful = EksResourceScalingConfiguration.AddMember("ungraceful", EksResourceScalingUngraceful)
-
-	EksResourceScalingConfiguration_targetPercent = EksResourceScalingConfiguration.AddMember("targetPercent", smithyprelude.Integer)
-
-	EksResourceScalingConfiguration_capacityMonitoringApproach = EksResourceScalingConfiguration.AddMember("capacityMonitoringApproach", EksCapacityMonitoringApproach)
-
-	EvaluationStatus_PASSED = EvaluationStatus.AddMember("PASSED", smithyprelude.Unit)
-
-	EvaluationStatus_ACTION_REQUIRED = EvaluationStatus.AddMember("ACTION_REQUIRED", smithyprelude.Unit)
-
-	EvaluationStatus_PENDING_EVALUATION = EvaluationStatus.AddMember("PENDING_EVALUATION", smithyprelude.Unit)
-
-	EvaluationStatus_UNKNOWN = EvaluationStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	EventSourceMapping_crossAccountRole = EventSourceMapping.AddMember("crossAccountRole", _IamRoleArn)
-
-	EventSourceMapping_externalId = EventSourceMapping.AddMember("externalId", smithyprelude.String)
-
-	EventSourceMapping_arn = EventSourceMapping.AddMember("arn", _EventSourceMappingArn)
-
-	EventSourceMappingAction_ENABLE = EventSourceMappingAction.AddMember("ENABLE", smithyprelude.Unit)
-
-	EventSourceMappingAction_DISABLE = EventSourceMappingAction.AddMember("DISABLE", smithyprelude.Unit)
-
-	ExecutionApprovalConfiguration_timeoutMinutes = ExecutionApprovalConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	ExecutionApprovalConfiguration_approvalRole = ExecutionApprovalConfiguration.AddMember("approvalRole", _RoleArn)
-
-	GlobalAuroraDefaultBehavior_SWITCHOVER_ONLY = GlobalAuroraDefaultBehavior.AddMember("SWITCHOVER_ONLY", smithyprelude.Unit)
-
-	GlobalAuroraDefaultBehavior_FAILOVER = GlobalAuroraDefaultBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	GlobalAuroraUngracefulBehavior_FAILOVER = GlobalAuroraUngracefulBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	GlobalAuroraUngraceful_ungraceful = GlobalAuroraUngraceful.AddMember("ungraceful", GlobalAuroraUngracefulBehavior)
-
-	GlobalAuroraConfiguration_timeoutMinutes = GlobalAuroraConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	GlobalAuroraConfiguration_crossAccountRole = GlobalAuroraConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	GlobalAuroraConfiguration_externalId = GlobalAuroraConfiguration.AddMember("externalId", smithyprelude.String)
-
-	GlobalAuroraConfiguration_behavior = GlobalAuroraConfiguration.AddMember("behavior", GlobalAuroraDefaultBehavior)
-
-	GlobalAuroraConfiguration_ungraceful = GlobalAuroraConfiguration.AddMember("ungraceful", GlobalAuroraUngraceful)
-
-	GlobalAuroraConfiguration_globalClusterIdentifier = GlobalAuroraConfiguration.AddMember("globalClusterIdentifier", _GlobalClusterIdentifier)
-
-	GlobalAuroraConfiguration_databaseClusterArns = GlobalAuroraConfiguration.AddMember("databaseClusterArns", _AuroraClusterArns)
-
-	ExecutionBlockType_CUSTOM_ACTION_LAMBDA = ExecutionBlockType.AddMember("CUSTOM_ACTION_LAMBDA", smithyprelude.Unit)
-
-	ExecutionBlockType_EXECUTION_APPROVAL = ExecutionBlockType.AddMember("EXECUTION_APPROVAL", smithyprelude.Unit)
-
-	ExecutionBlockType_AURORA = ExecutionBlockType.AddMember("AURORA", smithyprelude.Unit)
-
-	ExecutionBlockType_EC2_ASG = ExecutionBlockType.AddMember("EC2_ASG", smithyprelude.Unit)
-
-	ExecutionBlockType_ROUTING_CONTROL = ExecutionBlockType.AddMember("ROUTING_CONTROL", smithyprelude.Unit)
-
-	ExecutionBlockType_REGION_SWITCH = ExecutionBlockType.AddMember("REGION_SWITCH", smithyprelude.Unit)
-
-	ExecutionBlockType_PARALLEL = ExecutionBlockType.AddMember("PARALLEL", smithyprelude.Unit)
-
-	ExecutionBlockType_ECS = ExecutionBlockType.AddMember("ECS", smithyprelude.Unit)
-
-	ExecutionBlockType_EKS_RESOURCE_SCALING = ExecutionBlockType.AddMember("EKS_RESOURCE_SCALING", smithyprelude.Unit)
-
-	ExecutionBlockType_ROUTE53_HEALTH_CHECK = ExecutionBlockType.AddMember("ROUTE53_HEALTH_CHECK", smithyprelude.Unit)
-
-	ExecutionBlockType_DOCUMENTDB = ExecutionBlockType.AddMember("DOCUMENTDB", smithyprelude.Unit)
-
-	ExecutionBlockType_RDS_PROMOTE_READ_REPLICA = ExecutionBlockType.AddMember("RDS_PROMOTE_READ_REPLICA", smithyprelude.Unit)
-
-	ExecutionBlockType_RDS_CREATE_CROSS_REGION_REPLICA = ExecutionBlockType.AddMember("RDS_CREATE_CROSS_REGION_REPLICA", smithyprelude.Unit)
-
-	ExecutionBlockType_LAMBDA_EVENT_SOURCE_MAPPING = ExecutionBlockType.AddMember("LAMBDA_EVENT_SOURCE_MAPPING", smithyprelude.Unit)
-
-	ExecutionBlockType_AURORA_SERVERLESS_SCALING = ExecutionBlockType.AddMember("AURORA_SERVERLESS_SCALING", smithyprelude.Unit)
-
-	ExecutionBlockType_AURORA_PROVISIONED_SCALING = ExecutionBlockType.AddMember("AURORA_PROVISIONED_SCALING", smithyprelude.Unit)
-
-	ExecutionBlockType_NEPTUNE = ExecutionBlockType.AddMember("NEPTUNE", smithyprelude.Unit)
-
-	ExecutionBlockType_RDS_SWITCHOVER_READ_REPLICA = ExecutionBlockType.AddMember("RDS_SWITCHOVER_READ_REPLICA", smithyprelude.Unit)
-
-	Step_name = Step.AddMember("name", _StepName)
-
-	Step_description = Step.AddMember("description", smithyprelude.String)
-
-	Step_executionBlockConfiguration = Step.AddMember("executionBlockConfiguration", ExecutionBlockConfiguration)
-
-	Step_executionBlockType = Step.AddMember("executionBlockType", ExecutionBlockType)
-
-	_Steps_member = _Steps.AddMember("member", Step)
-
-	ParallelExecutionBlockConfiguration_steps = ParallelExecutionBlockConfiguration.AddMember("steps", _Steps)
-
-	RegionSwitchPlanConfiguration_crossAccountRole = RegionSwitchPlanConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	RegionSwitchPlanConfiguration_externalId = RegionSwitchPlanConfiguration.AddMember("externalId", smithyprelude.String)
-
-	RegionSwitchPlanConfiguration_arn = RegionSwitchPlanConfiguration.AddMember("arn", _PlanArn)
-
-	Route53ResourceRecordSet_recordSetIdentifier = Route53ResourceRecordSet.AddMember("recordSetIdentifier", _Route53ResourceRecordSetIdentifier)
-
-	Route53ResourceRecordSet_region = Route53ResourceRecordSet.AddMember("region", _Region)
-
-	_Route53ResourceRecordSetList_member = _Route53ResourceRecordSetList.AddMember("member", Route53ResourceRecordSet)
-
-	Route53HealthCheckConfiguration_timeoutMinutes = Route53HealthCheckConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	Route53HealthCheckConfiguration_crossAccountRole = Route53HealthCheckConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	Route53HealthCheckConfiguration_externalId = Route53HealthCheckConfiguration.AddMember("externalId", smithyprelude.String)
-
-	Route53HealthCheckConfiguration_hostedZoneId = Route53HealthCheckConfiguration.AddMember("hostedZoneId", _Route53HostedZoneId)
-
-	Route53HealthCheckConfiguration_recordName = Route53HealthCheckConfiguration.AddMember("recordName", _Route53RecordName)
-
-	Route53HealthCheckConfiguration_recordSets = Route53HealthCheckConfiguration.AddMember("recordSets", _Route53ResourceRecordSetList)
-
-	_RdsDbInstanceArnMap_key = _RdsDbInstanceArnMap.AddMember("key", _Region)
-
-	_RdsDbInstanceArnMap_value = _RdsDbInstanceArnMap.AddMember("value", _RdsDbInstanceArn)
-
-	RdsPromoteReadReplicaConfiguration_timeoutMinutes = RdsPromoteReadReplicaConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	RdsPromoteReadReplicaConfiguration_crossAccountRole = RdsPromoteReadReplicaConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	RdsPromoteReadReplicaConfiguration_externalId = RdsPromoteReadReplicaConfiguration.AddMember("externalId", smithyprelude.String)
-
-	RdsPromoteReadReplicaConfiguration_dbInstanceArnMap = RdsPromoteReadReplicaConfiguration.AddMember("dbInstanceArnMap", _RdsDbInstanceArnMap)
-
-	RdsCreateCrossRegionReplicaConfiguration_timeoutMinutes = RdsCreateCrossRegionReplicaConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	RdsCreateCrossRegionReplicaConfiguration_crossAccountRole = RdsCreateCrossRegionReplicaConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	RdsCreateCrossRegionReplicaConfiguration_externalId = RdsCreateCrossRegionReplicaConfiguration.AddMember("externalId", smithyprelude.String)
-
-	RdsCreateCrossRegionReplicaConfiguration_dbInstanceArnMap = RdsCreateCrossRegionReplicaConfiguration.AddMember("dbInstanceArnMap", _RdsDbInstanceArnMap)
-
-	_RegionEventSourceMappingMap_key = _RegionEventSourceMappingMap.AddMember("key", _Region)
-
-	_RegionEventSourceMappingMap_value = _RegionEventSourceMappingMap.AddMember("value", EventSourceMapping)
-
-	LambdaEventSourceMappingUngracefulBehavior_SKIP = LambdaEventSourceMappingUngracefulBehavior.AddMember("SKIP", smithyprelude.Unit)
-
-	LambdaEventSourceMappingUngraceful_behavior = LambdaEventSourceMappingUngraceful.AddMember("behavior", LambdaEventSourceMappingUngracefulBehavior)
-
-	LambdaEventSourceMappingConfiguration_timeoutMinutes = LambdaEventSourceMappingConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	LambdaEventSourceMappingConfiguration_action = LambdaEventSourceMappingConfiguration.AddMember("action", EventSourceMappingAction)
-
-	LambdaEventSourceMappingConfiguration_regionEventSourceMappings = LambdaEventSourceMappingConfiguration.AddMember("regionEventSourceMappings", _RegionEventSourceMappingMap)
-
-	LambdaEventSourceMappingConfiguration_ungraceful = LambdaEventSourceMappingConfiguration.AddMember("ungraceful", LambdaEventSourceMappingUngraceful)
-
-	NeptuneDefaultBehavior_SWITCHOVER_ONLY = NeptuneDefaultBehavior.AddMember("SWITCHOVER_ONLY", smithyprelude.Unit)
-
-	NeptuneDefaultBehavior_FAILOVER = NeptuneDefaultBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	NeptuneUngracefulBehavior_FAILOVER = NeptuneUngracefulBehavior.AddMember("FAILOVER", smithyprelude.Unit)
-
-	NeptuneUngraceful_ungraceful = NeptuneUngraceful.AddMember("ungraceful", NeptuneUngracefulBehavior)
-
-	_RegionNeptuneClusterArnMap_key = _RegionNeptuneClusterArnMap.AddMember("key", _Region)
-
-	_RegionNeptuneClusterArnMap_value = _RegionNeptuneClusterArnMap.AddMember("value", _NeptuneClusterArn)
-
-	NeptuneGlobalDatabaseConfiguration_timeoutMinutes = NeptuneGlobalDatabaseConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	NeptuneGlobalDatabaseConfiguration_crossAccountRole = NeptuneGlobalDatabaseConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	NeptuneGlobalDatabaseConfiguration_externalId = NeptuneGlobalDatabaseConfiguration.AddMember("externalId", smithyprelude.String)
-
-	NeptuneGlobalDatabaseConfiguration_behavior = NeptuneGlobalDatabaseConfiguration.AddMember("behavior", NeptuneDefaultBehavior)
-
-	NeptuneGlobalDatabaseConfiguration_ungraceful = NeptuneGlobalDatabaseConfiguration.AddMember("ungraceful", NeptuneUngraceful)
-
-	NeptuneGlobalDatabaseConfiguration_globalClusterIdentifier = NeptuneGlobalDatabaseConfiguration.AddMember("globalClusterIdentifier", _NeptuneGlobalClusterIdentifier)
-
-	NeptuneGlobalDatabaseConfiguration_regionDatabaseClusterArns = NeptuneGlobalDatabaseConfiguration.AddMember("regionDatabaseClusterArns", _RegionNeptuneClusterArnMap)
-
-	RdsUngracefulBehavior_PROMOTE_READ_REPLICA = RdsUngracefulBehavior.AddMember("PROMOTE_READ_REPLICA", smithyprelude.Unit)
-
-	RdsUngraceful_ungraceful = RdsUngraceful.AddMember("ungraceful", RdsUngracefulBehavior)
-
-	RdsSwitchoverReadReplicaConfiguration_timeoutMinutes = RdsSwitchoverReadReplicaConfiguration.AddMember("timeoutMinutes", smithyprelude.Integer)
-
-	RdsSwitchoverReadReplicaConfiguration_crossAccountRole = RdsSwitchoverReadReplicaConfiguration.AddMember("crossAccountRole", _IamRoleArn)
-
-	RdsSwitchoverReadReplicaConfiguration_externalId = RdsSwitchoverReadReplicaConfiguration.AddMember("externalId", smithyprelude.String)
-
-	RdsSwitchoverReadReplicaConfiguration_dbInstanceArnMap = RdsSwitchoverReadReplicaConfiguration.AddMember("dbInstanceArnMap", _RdsDbInstanceArnMap)
-
-	RdsSwitchoverReadReplicaConfiguration_ungraceful = RdsSwitchoverReadReplicaConfiguration.AddMember("ungraceful", RdsUngraceful)
-
-	ExecutionBlockConfiguration_customActionLambdaConfig = ExecutionBlockConfiguration.AddMember("customActionLambdaConfig", CustomActionLambdaConfiguration)
-
-	ExecutionBlockConfiguration_ec2AsgCapacityIncreaseConfig = ExecutionBlockConfiguration.AddMember("ec2AsgCapacityIncreaseConfig", Ec2AsgCapacityIncreaseConfiguration)
-
-	ExecutionBlockConfiguration_executionApprovalConfig = ExecutionBlockConfiguration.AddMember("executionApprovalConfig", ExecutionApprovalConfiguration)
-
-	ExecutionBlockConfiguration_arcRoutingControlConfig = ExecutionBlockConfiguration.AddMember("arcRoutingControlConfig", ArcRoutingControlConfiguration)
-
-	ExecutionBlockConfiguration_globalAuroraConfig = ExecutionBlockConfiguration.AddMember("globalAuroraConfig", GlobalAuroraConfiguration)
-
-	ExecutionBlockConfiguration_parallelConfig = ExecutionBlockConfiguration.AddMember("parallelConfig", ParallelExecutionBlockConfiguration)
-
-	ExecutionBlockConfiguration_regionSwitchPlanConfig = ExecutionBlockConfiguration.AddMember("regionSwitchPlanConfig", RegionSwitchPlanConfiguration)
-
-	ExecutionBlockConfiguration_ecsCapacityIncreaseConfig = ExecutionBlockConfiguration.AddMember("ecsCapacityIncreaseConfig", EcsCapacityIncreaseConfiguration)
-
-	ExecutionBlockConfiguration_eksResourceScalingConfig = ExecutionBlockConfiguration.AddMember("eksResourceScalingConfig", EksResourceScalingConfiguration)
-
-	ExecutionBlockConfiguration_route53HealthCheckConfig = ExecutionBlockConfiguration.AddMember("route53HealthCheckConfig", Route53HealthCheckConfiguration)
-
-	ExecutionBlockConfiguration_documentDbConfig = ExecutionBlockConfiguration.AddMember("documentDbConfig", DocumentDbConfiguration)
-
-	ExecutionBlockConfiguration_rdsPromoteReadReplicaConfig = ExecutionBlockConfiguration.AddMember("rdsPromoteReadReplicaConfig", RdsPromoteReadReplicaConfiguration)
-
-	ExecutionBlockConfiguration_rdsCreateCrossRegionReadReplicaConfig = ExecutionBlockConfiguration.AddMember("rdsCreateCrossRegionReadReplicaConfig", RdsCreateCrossRegionReplicaConfiguration)
-
-	ExecutionBlockConfiguration_lambdaEventSourceMappingConfig = ExecutionBlockConfiguration.AddMember("lambdaEventSourceMappingConfig", LambdaEventSourceMappingConfiguration)
-
-	ExecutionBlockConfiguration_auroraServerlessScalingConfig = ExecutionBlockConfiguration.AddMember("auroraServerlessScalingConfig", AuroraServerlessScalingConfiguration)
-
-	ExecutionBlockConfiguration_auroraProvisionedScalingConfig = ExecutionBlockConfiguration.AddMember("auroraProvisionedScalingConfig", AuroraProvisionedScalingConfiguration)
-
-	ExecutionBlockConfiguration_neptuneGlobalDatabaseConfig = ExecutionBlockConfiguration.AddMember("neptuneGlobalDatabaseConfig", NeptuneGlobalDatabaseConfiguration)
-
-	ExecutionBlockConfiguration_rdsSwitchoverReadReplicaConfig = ExecutionBlockConfiguration.AddMember("rdsSwitchoverReadReplicaConfig", RdsSwitchoverReadReplicaConfiguration)
-
-	ExecutionEventType_UNKNOWN = ExecutionEventType.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_PENDING = ExecutionEventType.AddMember("EXECUTION_PENDING", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_STARTED = ExecutionEventType.AddMember("EXECUTION_STARTED", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_SUCCEEDED = ExecutionEventType.AddMember("EXECUTION_SUCCEEDED", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_FAILED = ExecutionEventType.AddMember("EXECUTION_FAILED", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_PAUSING = ExecutionEventType.AddMember("EXECUTION_PAUSING", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_PAUSED = ExecutionEventType.AddMember("EXECUTION_PAUSED", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_CANCELING = ExecutionEventType.AddMember("EXECUTION_CANCELING", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_CANCELED = ExecutionEventType.AddMember("EXECUTION_CANCELED", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_PENDING_APPROVAL = ExecutionEventType.AddMember("EXECUTION_PENDING_APPROVAL", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL = ExecutionEventType.AddMember("EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_GRACEFUL = ExecutionEventType.AddMember("EXECUTION_BEHAVIOR_CHANGED_TO_GRACEFUL", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_PENDING_CHILD_PLAN_MANUAL_APPROVAL = ExecutionEventType.AddMember("EXECUTION_PENDING_CHILD_PLAN_MANUAL_APPROVAL", smithyprelude.Unit)
-
-	ExecutionEventType_EXECUTION_SUCCESS_MONITORING_APPLICATION_HEALTH = ExecutionEventType.AddMember("EXECUTION_SUCCESS_MONITORING_APPLICATION_HEALTH", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_STARTED = ExecutionEventType.AddMember("STEP_STARTED", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_UPDATE = ExecutionEventType.AddMember("STEP_UPDATE", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_SUCCEEDED = ExecutionEventType.AddMember("STEP_SUCCEEDED", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_FAILED = ExecutionEventType.AddMember("STEP_FAILED", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_SKIPPED = ExecutionEventType.AddMember("STEP_SKIPPED", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_PAUSED_BY_ERROR = ExecutionEventType.AddMember("STEP_PAUSED_BY_ERROR", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_PAUSED_BY_OPERATOR = ExecutionEventType.AddMember("STEP_PAUSED_BY_OPERATOR", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_CANCELED = ExecutionEventType.AddMember("STEP_CANCELED", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_PENDING_APPROVAL = ExecutionEventType.AddMember("STEP_PENDING_APPROVAL", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL = ExecutionEventType.AddMember("STEP_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL", smithyprelude.Unit)
-
-	ExecutionEventType_STEP_PENDING_APPLICATION_HEALTH_MONITOR = ExecutionEventType.AddMember("STEP_PENDING_APPLICATION_HEALTH_MONITOR", smithyprelude.Unit)
-
-	ExecutionEventType_PLAN_EVALUATION_WARNING = ExecutionEventType.AddMember("PLAN_EVALUATION_WARNING", smithyprelude.Unit)
-
-	_Resources_member = _Resources.AddMember("member", smithyprelude.String)
-
-	ExecutionEvent_timestamp = ExecutionEvent.AddMember("timestamp", smithyprelude.Timestamp)
-
-	ExecutionEvent_type = ExecutionEvent.AddMember("type", ExecutionEventType)
-
-	ExecutionEvent_stepName = ExecutionEvent.AddMember("stepName", _StepName)
-
-	ExecutionEvent_executionBlockType = ExecutionEvent.AddMember("executionBlockType", ExecutionBlockType)
-
-	ExecutionEvent_resources = ExecutionEvent.AddMember("resources", _Resources)
-
-	ExecutionEvent_error = ExecutionEvent.AddMember("error", smithyprelude.String)
-
-	ExecutionEvent_description = ExecutionEvent.AddMember("description", smithyprelude.String)
-
-	ExecutionEvent_eventId = ExecutionEvent.AddMember("eventId", smithyprelude.String)
-
-	ExecutionEvent_previousEventId = ExecutionEvent.AddMember("previousEventId", smithyprelude.String)
-
-	_ExecutionEventList_member = _ExecutionEventList.AddMember("member", ExecutionEvent)
-
-	FailedReportErrorCode_INSUFFICIENT_PERMISSIONS = FailedReportErrorCode.AddMember("INSUFFICIENT_PERMISSIONS", smithyprelude.Unit)
-
-	FailedReportErrorCode_INVALID_RESOURCE = FailedReportErrorCode.AddMember("INVALID_RESOURCE", smithyprelude.Unit)
-
-	FailedReportErrorCode_CONFIGURATION_ERROR = FailedReportErrorCode.AddMember("CONFIGURATION_ERROR", smithyprelude.Unit)
-
-	FailedReportOutput_errorCode = FailedReportOutput.AddMember("errorCode", FailedReportErrorCode)
-
-	FailedReportOutput_errorMessage = FailedReportOutput.AddMember("errorMessage", smithyprelude.String)
-
-	S3ReportOutput_s3ObjectKey = S3ReportOutput.AddMember("s3ObjectKey", smithyprelude.String)
-
-	ReportOutput_s3ReportOutput = ReportOutput.AddMember("s3ReportOutput", S3ReportOutput)
-
-	ReportOutput_failedReportOutput = ReportOutput.AddMember("failedReportOutput", FailedReportOutput)
-
-	GeneratedReport_reportGenerationTime = GeneratedReport.AddMember("reportGenerationTime", smithyprelude.Timestamp)
-
-	GeneratedReport_reportOutput = GeneratedReport.AddMember("reportOutput", ReportOutput)
-
-	_GeneratedReportDetails_member = _GeneratedReportDetails.AddMember("member", GeneratedReport)
-
-	IllegalArgumentException_message = IllegalArgumentException.AddMember("message", smithyprelude.String)
-
-	IllegalStateException_message = IllegalStateException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	MinimalWorkflow_action = MinimalWorkflow.AddMember("action", ExecutionAction)
-
-	MinimalWorkflow_name = MinimalWorkflow.AddMember("name", smithyprelude.String)
-
-	WorkflowTargetAction_ACTIVATE = WorkflowTargetAction.AddMember("ACTIVATE", smithyprelude.Unit)
-
-	WorkflowTargetAction_DEACTIVATE = WorkflowTargetAction.AddMember("DEACTIVATE", smithyprelude.Unit)
-
-	WorkflowTargetAction_POST_RECOVERY = WorkflowTargetAction.AddMember("POST_RECOVERY", smithyprelude.Unit)
-
-	Workflow_steps = Workflow.AddMember("steps", _Steps)
-
-	Workflow_workflowTargetAction = Workflow.AddMember("workflowTargetAction", WorkflowTargetAction)
-
-	Workflow_workflowTargetRegion = Workflow.AddMember("workflowTargetRegion", _Region)
-
-	Workflow_workflowDescription = Workflow.AddMember("workflowDescription", smithyprelude.String)
-
-	_WorkflowList_member = _WorkflowList.AddMember("member", Workflow)
-
-	TriggerCondition_associatedAlarmName = TriggerCondition.AddMember("associatedAlarmName", smithyprelude.String)
-
-	TriggerCondition_condition = TriggerCondition.AddMember("condition", AlarmCondition)
-
-	_TriggerConditionList_member = _TriggerConditionList.AddMember("member", TriggerCondition)
-
-	Trigger_description = Trigger.AddMember("description", smithyprelude.String)
-
-	Trigger_targetRegion = Trigger.AddMember("targetRegion", _Region)
-
-	Trigger_action = Trigger.AddMember("action", WorkflowTargetAction)
-
-	Trigger_conditions = Trigger.AddMember("conditions", _TriggerConditionList)
-
-	Trigger_minDelayMinutesBetweenExecutions = Trigger.AddMember("minDelayMinutesBetweenExecutions", smithyprelude.Integer)
-
-	_TriggerList_member = _TriggerList.AddMember("member", Trigger)
-
-	S3ReportOutputConfiguration_bucketPath = S3ReportOutputConfiguration.AddMember("bucketPath", smithyprelude.String)
-
-	S3ReportOutputConfiguration_bucketOwner = S3ReportOutputConfiguration.AddMember("bucketOwner", _AccountId)
-
-	ReportOutputConfiguration_s3Configuration = ReportOutputConfiguration.AddMember("s3Configuration", S3ReportOutputConfiguration)
-
-	_ReportOutputList_member = _ReportOutputList.AddMember("member", ReportOutputConfiguration)
-
-	ReportConfiguration_reportOutput = ReportConfiguration.AddMember("reportOutput", _ReportOutputList)
-
-	Plan_arn = Plan.AddMember("arn", _PlanArn)
-
-	Plan_description = Plan.AddMember("description", smithyprelude.String)
-
-	Plan_workflows = Plan.AddMember("workflows", _WorkflowList)
-
-	Plan_executionRole = Plan.AddMember("executionRole", _IamRoleArn)
-
-	Plan_recoveryTimeObjectiveMinutes = Plan.AddMember("recoveryTimeObjectiveMinutes", smithyprelude.Integer)
-
-	Plan_associatedAlarms = Plan.AddMember("associatedAlarms", _AssociatedAlarmMap)
-
-	Plan_triggers = Plan.AddMember("triggers", _TriggerList)
-
-	Plan_reportConfiguration = Plan.AddMember("reportConfiguration", ReportConfiguration)
-
-	Plan_serviceQuotaChecksEnabled = Plan.AddMember("serviceQuotaChecksEnabled", smithyprelude.Boolean)
-
-	Plan_name = Plan.AddMember("name", _PlanName)
-
-	Plan_regions = Plan.AddMember("regions", _RegionList)
-
-	Plan_recoveryApproach = Plan.AddMember("recoveryApproach", RecoveryApproach)
-
-	Plan_primaryRegion = Plan.AddMember("primaryRegion", _Region)
-
-	Plan_owner = Plan.AddMember("owner", _AccountId)
-
-	Plan_version = Plan.AddMember("version", smithyprelude.String)
-
-	Plan_updatedAt = Plan.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	_PlanArnList_member = _PlanArnList.AddMember("member", _PlanArn)
-
-	_PlanList_member = _PlanList.AddMember("member", AbbreviatedPlan)
-
-	ResourceWarningStatus_ACTIVE = ResourceWarningStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ResourceWarningStatus_RESOLVED = ResourceWarningStatus.AddMember("RESOLVED", smithyprelude.Unit)
-
-	ResourceWarning_workflow = ResourceWarning.AddMember("workflow", MinimalWorkflow)
-
-	ResourceWarning_version = ResourceWarning.AddMember("version", smithyprelude.String)
-
-	ResourceWarning_stepName = ResourceWarning.AddMember("stepName", _StepName)
-
-	ResourceWarning_resourceArn = ResourceWarning.AddMember("resourceArn", _ResourceArn)
-
-	ResourceWarning_warningStatus = ResourceWarning.AddMember("warningStatus", ResourceWarningStatus)
-
-	ResourceWarning_warningUpdatedTime = ResourceWarning.AddMember("warningUpdatedTime", smithyprelude.Timestamp)
-
-	ResourceWarning_warningMessage = ResourceWarning.AddMember("warningMessage", smithyprelude.String)
-
-	_PlanWarnings_member = _PlanWarnings.AddMember("member", ResourceWarning)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	Route53HealthCheckStatus_HEALTHY = Route53HealthCheckStatus.AddMember("HEALTHY", smithyprelude.Unit)
-
-	Route53HealthCheckStatus_UNHEALTHY = Route53HealthCheckStatus.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	Route53HealthCheckStatus_UNKNOWN = Route53HealthCheckStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	Route53HealthCheck_hostedZoneId = Route53HealthCheck.AddMember("hostedZoneId", _Route53HostedZoneId)
-
-	Route53HealthCheck_recordName = Route53HealthCheck.AddMember("recordName", _Route53RecordName)
-
-	Route53HealthCheck_healthCheckId = Route53HealthCheck.AddMember("healthCheckId", _Route53HealthCheckId)
-
-	Route53HealthCheck_status = Route53HealthCheck.AddMember("status", Route53HealthCheckStatus)
-
-	Route53HealthCheck_region = Route53HealthCheck.AddMember("region", _Region)
-
-	_Route53HealthCheckList_member = _Route53HealthCheckList.AddMember("member", Route53HealthCheck)
-
-	ServiceQuotaWarningStatus_PENDING = ServiceQuotaWarningStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ServiceQuotaWarningStatus_DENIED = ServiceQuotaWarningStatus.AddMember("DENIED", smithyprelude.Unit)
-
-	ServiceQuotaWarningStatus_INSUFFICIENT_PERMISSIONS = ServiceQuotaWarningStatus.AddMember("INSUFFICIENT_PERMISSIONS", smithyprelude.Unit)
-
-	ServiceQuotaWarningStatus_MAX_REGION_SWITCH_REQUESTS_EXCEEDED = ServiceQuotaWarningStatus.AddMember("MAX_REGION_SWITCH_REQUESTS_EXCEEDED", smithyprelude.Unit)
-
-	ServiceQuotaWarningStatus_MAX_ACCOUNT_REQUESTS_EXCEEDED = ServiceQuotaWarningStatus.AddMember("MAX_ACCOUNT_REQUESTS_EXCEEDED", smithyprelude.Unit)
-
-	ServiceQuotaWarningSummary_accountId = ServiceQuotaWarningSummary.AddMember("accountId", _AccountId)
-
-	ServiceQuotaWarningSummary_quotaRegion = ServiceQuotaWarningSummary.AddMember("quotaRegion", _Region)
-
-	ServiceQuotaWarningSummary_serviceCode = ServiceQuotaWarningSummary.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_quotaCode = ServiceQuotaWarningSummary.AddMember("quotaCode", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_quotaName = ServiceQuotaWarningSummary.AddMember("quotaName", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_status = ServiceQuotaWarningSummary.AddMember("status", ServiceQuotaWarningStatus)
-
-	ServiceQuotaWarningSummary_planArn = ServiceQuotaWarningSummary.AddMember("planArn", _PlanArn)
-
-	ServiceQuotaWarningSummary_requestId = ServiceQuotaWarningSummary.AddMember("requestId", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_caseId = ServiceQuotaWarningSummary.AddMember("caseId", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_warningMessage = ServiceQuotaWarningSummary.AddMember("warningMessage", smithyprelude.String)
-
-	ServiceQuotaWarningSummary_lastCheckedAt = ServiceQuotaWarningSummary.AddMember("lastCheckedAt", smithyprelude.Timestamp)
-
-	ServiceQuotaWarningSummary_warningCreatedAt = ServiceQuotaWarningSummary.AddMember("warningCreatedAt", smithyprelude.Timestamp)
-
-	_ServiceQuotaWarningSummaryList_member = _ServiceQuotaWarningSummaryList.AddMember("member", ServiceQuotaWarningSummary)
-
-	StepStatus_NOT_STARTED = StepStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	StepStatus_RUNNING = StepStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	StepStatus_FAILED = StepStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	StepStatus_COMPLETED = StepStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	StepStatus_CANCELLED = StepStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	StepStatus_SKIPPED = StepStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	StepStatus_PENDING_APPROVAL = StepStatus.AddMember("PENDING_APPROVAL", smithyprelude.Unit)
-
-	StepState_name = StepState.AddMember("name", _StepName)
-
-	StepState_status = StepState.AddMember("status", StepStatus)
-
-	StepState_startTime = StepState.AddMember("startTime", smithyprelude.Timestamp)
-
-	StepState_endTime = StepState.AddMember("endTime", smithyprelude.Timestamp)
-
-	StepState_stepMode = StepState.AddMember("stepMode", ExecutionMode)
-
-	_StepStates_member = _StepStates.AddMember("member", StepState)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	UpdatePlanExecutionAction_SWITCH_TO_GRACEFUL = UpdatePlanExecutionAction.AddMember("SWITCH_TO_GRACEFUL", smithyprelude.Unit)
-
-	UpdatePlanExecutionAction_SWITCH_TO_UNGRACEFUL = UpdatePlanExecutionAction.AddMember("SWITCH_TO_UNGRACEFUL", smithyprelude.Unit)
-
-	UpdatePlanExecutionAction_PAUSE = UpdatePlanExecutionAction.AddMember("PAUSE", smithyprelude.Unit)
-
-	UpdatePlanExecutionAction_RESUME = UpdatePlanExecutionAction.AddMember("RESUME", smithyprelude.Unit)
-
-	UpdatePlanExecutionStepAction_SWITCH_TO_UNGRACEFUL = UpdatePlanExecutionStepAction.AddMember("SWITCH_TO_UNGRACEFUL", smithyprelude.Unit)
-
-	UpdatePlanExecutionStepAction_SKIP = UpdatePlanExecutionStepAction.AddMember("SKIP", smithyprelude.Unit)
-
-	ApprovePlanExecutionStepRequest_planArn = ApprovePlanExecutionStepRequest.AddMember("planArn", _PlanArn)
-
-	ApprovePlanExecutionStepRequest_executionId = ApprovePlanExecutionStepRequest.AddMember("executionId", _ExecutionId)
-
-	ApprovePlanExecutionStepRequest_stepName = ApprovePlanExecutionStepRequest.AddMember("stepName", _StepName)
-
-	ApprovePlanExecutionStepRequest_approval = ApprovePlanExecutionStepRequest.AddMember("approval", Approval)
-
-	ApprovePlanExecutionStepRequest_comment = ApprovePlanExecutionStepRequest.AddMember("comment", _ExecutionComment)
-
-	CancelPlanExecutionRequest_planArn = CancelPlanExecutionRequest.AddMember("planArn", _PlanArn)
-
-	CancelPlanExecutionRequest_executionId = CancelPlanExecutionRequest.AddMember("executionId", _ExecutionId)
-
-	CancelPlanExecutionRequest_comment = CancelPlanExecutionRequest.AddMember("comment", _ExecutionComment)
-
-	CreatePlanRequest_description = CreatePlanRequest.AddMember("description", smithyprelude.String)
-
-	CreatePlanRequest_workflows = CreatePlanRequest.AddMember("workflows", _WorkflowList)
-
-	CreatePlanRequest_executionRole = CreatePlanRequest.AddMember("executionRole", _IamRoleArn)
-
-	CreatePlanRequest_recoveryTimeObjectiveMinutes = CreatePlanRequest.AddMember("recoveryTimeObjectiveMinutes", smithyprelude.Integer)
-
-	CreatePlanRequest_associatedAlarms = CreatePlanRequest.AddMember("associatedAlarms", _AssociatedAlarmMap)
-
-	CreatePlanRequest_triggers = CreatePlanRequest.AddMember("triggers", _TriggerList)
-
-	CreatePlanRequest_reportConfiguration = CreatePlanRequest.AddMember("reportConfiguration", ReportConfiguration)
-
-	CreatePlanRequest_serviceQuotaChecksEnabled = CreatePlanRequest.AddMember("serviceQuotaChecksEnabled", smithyprelude.Boolean)
-
-	CreatePlanRequest_name = CreatePlanRequest.AddMember("name", _PlanName)
-
-	CreatePlanRequest_regions = CreatePlanRequest.AddMember("regions", _RegionList)
-
-	CreatePlanRequest_recoveryApproach = CreatePlanRequest.AddMember("recoveryApproach", RecoveryApproach)
-
-	CreatePlanRequest_primaryRegion = CreatePlanRequest.AddMember("primaryRegion", _Region)
-
-	CreatePlanRequest_tags = CreatePlanRequest.AddMember("tags", _Tags)
-
-	CreatePlanResponse_plan = CreatePlanResponse.AddMember("plan", Plan)
-
-	DeletePlanRequest_arn = DeletePlanRequest.AddMember("arn", _PlanArn)
-
-	GetPlanEvaluationStatusRequest_planArn = GetPlanEvaluationStatusRequest.AddMember("planArn", _PlanArn)
-
-	GetPlanEvaluationStatusRequest_maxResults = GetPlanEvaluationStatusRequest.AddMember("maxResults", _MaxResults)
-
-	GetPlanEvaluationStatusRequest_nextToken = GetPlanEvaluationStatusRequest.AddMember("nextToken", _NextToken)
-
-	GetPlanEvaluationStatusResponse_planArn = GetPlanEvaluationStatusResponse.AddMember("planArn", _PlanArn)
-
-	GetPlanEvaluationStatusResponse_lastEvaluationTime = GetPlanEvaluationStatusResponse.AddMember("lastEvaluationTime", smithyprelude.Timestamp)
-
-	GetPlanEvaluationStatusResponse_lastEvaluatedVersion = GetPlanEvaluationStatusResponse.AddMember("lastEvaluatedVersion", smithyprelude.String)
-
-	GetPlanEvaluationStatusResponse_region = GetPlanEvaluationStatusResponse.AddMember("region", _Region)
-
-	GetPlanEvaluationStatusResponse_evaluationState = GetPlanEvaluationStatusResponse.AddMember("evaluationState", EvaluationStatus)
-
-	GetPlanEvaluationStatusResponse_warnings = GetPlanEvaluationStatusResponse.AddMember("warnings", _PlanWarnings)
-
-	GetPlanEvaluationStatusResponse_nextToken = GetPlanEvaluationStatusResponse.AddMember("nextToken", _NextToken)
-
-	GetPlanExecutionRequest_planArn = GetPlanExecutionRequest.AddMember("planArn", _PlanArn)
-
-	GetPlanExecutionRequest_executionId = GetPlanExecutionRequest.AddMember("executionId", _ExecutionId)
-
-	GetPlanExecutionRequest_maxResults = GetPlanExecutionRequest.AddMember("maxResults", _GetPlanExecutionStepStatesMaxResults)
-
-	GetPlanExecutionRequest_nextToken = GetPlanExecutionRequest.AddMember("nextToken", smithyprelude.String)
-
-	GetPlanExecutionResponse_planArn = GetPlanExecutionResponse.AddMember("planArn", _PlanArn)
-
-	GetPlanExecutionResponse_executionId = GetPlanExecutionResponse.AddMember("executionId", _ExecutionId)
-
-	GetPlanExecutionResponse_version = GetPlanExecutionResponse.AddMember("version", smithyprelude.String)
-
-	GetPlanExecutionResponse_updatedAt = GetPlanExecutionResponse.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	GetPlanExecutionResponse_comment = GetPlanExecutionResponse.AddMember("comment", smithyprelude.String)
-
-	GetPlanExecutionResponse_startTime = GetPlanExecutionResponse.AddMember("startTime", smithyprelude.Timestamp)
-
-	GetPlanExecutionResponse_endTime = GetPlanExecutionResponse.AddMember("endTime", smithyprelude.Timestamp)
-
-	GetPlanExecutionResponse_mode = GetPlanExecutionResponse.AddMember("mode", ExecutionMode)
-
-	GetPlanExecutionResponse_executionState = GetPlanExecutionResponse.AddMember("executionState", ExecutionState)
-
-	GetPlanExecutionResponse_executionAction = GetPlanExecutionResponse.AddMember("executionAction", ExecutionAction)
-
-	GetPlanExecutionResponse_executionRegion = GetPlanExecutionResponse.AddMember("executionRegion", smithyprelude.String)
-
-	GetPlanExecutionResponse_recoveryExecutionId = GetPlanExecutionResponse.AddMember("recoveryExecutionId", smithyprelude.String)
-
-	GetPlanExecutionResponse_stepStates = GetPlanExecutionResponse.AddMember("stepStates", _StepStates)
-
-	GetPlanExecutionResponse_plan = GetPlanExecutionResponse.AddMember("plan", Plan)
-
-	GetPlanExecutionResponse_actualRecoveryTime = GetPlanExecutionResponse.AddMember("actualRecoveryTime", _Duration)
-
-	GetPlanExecutionResponse_generatedReportDetails = GetPlanExecutionResponse.AddMember("generatedReportDetails", _GeneratedReportDetails)
-
-	GetPlanExecutionResponse_nextToken = GetPlanExecutionResponse.AddMember("nextToken", smithyprelude.String)
-
-	GetPlanRequest_arn = GetPlanRequest.AddMember("arn", _PlanArn)
-
-	GetPlanInRegionRequest_arn = GetPlanInRegionRequest.AddMember("arn", _PlanArn)
-
-	GetPlanInRegionResponse_plan = GetPlanInRegionResponse.AddMember("plan", Plan)
-
-	GetPlanResponse_plan = GetPlanResponse.AddMember("plan", Plan)
-
-	ListPlanExecutionEventsRequest_planArn = ListPlanExecutionEventsRequest.AddMember("planArn", _PlanArn)
-
-	ListPlanExecutionEventsRequest_executionId = ListPlanExecutionEventsRequest.AddMember("executionId", _ExecutionId)
-
-	ListPlanExecutionEventsRequest_maxResults = ListPlanExecutionEventsRequest.AddMember("maxResults", _ListExecutionEventsMaxResults)
-
-	ListPlanExecutionEventsRequest_nextToken = ListPlanExecutionEventsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListPlanExecutionEventsRequest_name = ListPlanExecutionEventsRequest.AddMember("name", _StepName)
-
-	ListPlanExecutionEventsResponse_items = ListPlanExecutionEventsResponse.AddMember("items", _ExecutionEventList)
-
-	ListPlanExecutionEventsResponse_nextToken = ListPlanExecutionEventsResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListPlanExecutionsRequest_planArn = ListPlanExecutionsRequest.AddMember("planArn", _PlanArn)
-
-	ListPlanExecutionsRequest_maxResults = ListPlanExecutionsRequest.AddMember("maxResults", _ListExecutionsMaxResults)
-
-	ListPlanExecutionsRequest_nextToken = ListPlanExecutionsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListPlanExecutionsRequest_state = ListPlanExecutionsRequest.AddMember("state", ExecutionState)
-
-	ListPlanExecutionsResponse_items = ListPlanExecutionsResponse.AddMember("items", _AbbreviatedExecutionsList)
-
-	ListPlanExecutionsResponse_nextToken = ListPlanExecutionsResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListPlansRequest_maxResults = ListPlansRequest.AddMember("maxResults", _MaxResults)
-
-	ListPlansRequest_nextToken = ListPlansRequest.AddMember("nextToken", _NextToken)
-
-	ListPlansInRegionRequest_maxResults = ListPlansInRegionRequest.AddMember("maxResults", _MaxResults)
-
-	ListPlansInRegionRequest_nextToken = ListPlansInRegionRequest.AddMember("nextToken", _NextToken)
-
-	ListPlansInRegionResponse_plans = ListPlansInRegionResponse.AddMember("plans", _PlanList)
-
-	ListPlansInRegionResponse_nextToken = ListPlansInRegionResponse.AddMember("nextToken", _NextToken)
-
-	ListPlansResponse_plans = ListPlansResponse.AddMember("plans", _PlanList)
-
-	ListPlansResponse_nextToken = ListPlansResponse.AddMember("nextToken", _NextToken)
-
-	ListRoute53HealthChecksRequest_arn = ListRoute53HealthChecksRequest.AddMember("arn", _PlanArn)
-
-	ListRoute53HealthChecksRequest_hostedZoneId = ListRoute53HealthChecksRequest.AddMember("hostedZoneId", _Route53HostedZoneId)
-
-	ListRoute53HealthChecksRequest_recordName = ListRoute53HealthChecksRequest.AddMember("recordName", _Route53RecordName)
-
-	ListRoute53HealthChecksRequest_maxResults = ListRoute53HealthChecksRequest.AddMember("maxResults", _MaxResults)
-
-	ListRoute53HealthChecksRequest_nextToken = ListRoute53HealthChecksRequest.AddMember("nextToken", _NextToken)
-
-	ListRoute53HealthChecksInRegionRequest_arn = ListRoute53HealthChecksInRegionRequest.AddMember("arn", _PlanArn)
-
-	ListRoute53HealthChecksInRegionRequest_hostedZoneId = ListRoute53HealthChecksInRegionRequest.AddMember("hostedZoneId", _Route53HostedZoneId)
-
-	ListRoute53HealthChecksInRegionRequest_recordName = ListRoute53HealthChecksInRegionRequest.AddMember("recordName", _Route53RecordName)
-
-	ListRoute53HealthChecksInRegionRequest_maxResults = ListRoute53HealthChecksInRegionRequest.AddMember("maxResults", _MaxResults)
-
-	ListRoute53HealthChecksInRegionRequest_nextToken = ListRoute53HealthChecksInRegionRequest.AddMember("nextToken", _NextToken)
-
-	ListRoute53HealthChecksInRegionResponse_healthChecks = ListRoute53HealthChecksInRegionResponse.AddMember("healthChecks", _Route53HealthCheckList)
-
-	ListRoute53HealthChecksInRegionResponse_nextToken = ListRoute53HealthChecksInRegionResponse.AddMember("nextToken", _NextToken)
-
-	ListRoute53HealthChecksResponse_healthChecks = ListRoute53HealthChecksResponse.AddMember("healthChecks", _Route53HealthCheckList)
-
-	ListRoute53HealthChecksResponse_nextToken = ListRoute53HealthChecksResponse.AddMember("nextToken", _NextToken)
-
-	ListServiceQuotaWarningsRequest_planArns = ListServiceQuotaWarningsRequest.AddMember("planArns", _PlanArnList)
-
-	ListServiceQuotaWarningsRequest_maxResults = ListServiceQuotaWarningsRequest.AddMember("maxResults", _MaxResults)
-
-	ListServiceQuotaWarningsRequest_nextToken = ListServiceQuotaWarningsRequest.AddMember("nextToken", _NextToken)
-
-	ListServiceQuotaWarningsResponse_serviceQuotaWarningSummaries = ListServiceQuotaWarningsResponse.AddMember("serviceQuotaWarningSummaries", _ServiceQuotaWarningSummaryList)
-
-	ListServiceQuotaWarningsResponse_nextToken = ListServiceQuotaWarningsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_arn = ListTagsForResourceRequest.AddMember("arn", _PlanArn)
-
-	ListTagsForResourceResponse_resourceTags = ListTagsForResourceResponse.AddMember("resourceTags", _Tags)
-
-	StartPlanExecutionRequest_planArn = StartPlanExecutionRequest.AddMember("planArn", _PlanArn)
-
-	StartPlanExecutionRequest_targetRegion = StartPlanExecutionRequest.AddMember("targetRegion", smithyprelude.String)
-
-	StartPlanExecutionRequest_action = StartPlanExecutionRequest.AddMember("action", ExecutionAction)
-
-	StartPlanExecutionRequest_mode = StartPlanExecutionRequest.AddMember("mode", ExecutionMode)
-
-	StartPlanExecutionRequest_comment = StartPlanExecutionRequest.AddMember("comment", _ExecutionComment)
-
-	StartPlanExecutionRequest_latestVersion = StartPlanExecutionRequest.AddMember("latestVersion", smithyprelude.String)
-
-	StartPlanExecutionRequest_recoveryExecutionId = StartPlanExecutionRequest.AddMember("recoveryExecutionId", _RecoveryExecutionId)
-
-	StartPlanExecutionRequest_clientToken = StartPlanExecutionRequest.AddMember("clientToken", smithyprelude.String)
-
-	StartPlanExecutionResponse_executionId = StartPlanExecutionResponse.AddMember("executionId", _ExecutionId)
-
-	StartPlanExecutionResponse_plan = StartPlanExecutionResponse.AddMember("plan", _PlanArn)
-
-	StartPlanExecutionResponse_planVersion = StartPlanExecutionResponse.AddMember("planVersion", smithyprelude.String)
-
-	StartPlanExecutionResponse_activateRegion = StartPlanExecutionResponse.AddMember("activateRegion", smithyprelude.String)
-
-	StartPlanExecutionResponse_deactivateRegion = StartPlanExecutionResponse.AddMember("deactivateRegion", smithyprelude.String)
-
-	TagResourceRequest_arn = TagResourceRequest.AddMember("arn", _PlanArn)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_arn = UntagResourceRequest.AddMember("arn", _PlanArn)
-
-	UntagResourceRequest_resourceTagKeys = UntagResourceRequest.AddMember("resourceTagKeys", _TagKeys)
-
-	UpdatePlanExecutionRequest_planArn = UpdatePlanExecutionRequest.AddMember("planArn", _PlanArn)
-
-	UpdatePlanExecutionRequest_executionId = UpdatePlanExecutionRequest.AddMember("executionId", _ExecutionId)
-
-	UpdatePlanExecutionRequest_action = UpdatePlanExecutionRequest.AddMember("action", UpdatePlanExecutionAction)
-
-	UpdatePlanExecutionRequest_comment = UpdatePlanExecutionRequest.AddMember("comment", _ExecutionComment)
-
-	UpdatePlanExecutionStepRequest_planArn = UpdatePlanExecutionStepRequest.AddMember("planArn", _PlanArn)
-
-	UpdatePlanExecutionStepRequest_executionId = UpdatePlanExecutionStepRequest.AddMember("executionId", _ExecutionId)
-
-	UpdatePlanExecutionStepRequest_comment = UpdatePlanExecutionStepRequest.AddMember("comment", _ExecutionComment)
-
-	UpdatePlanExecutionStepRequest_stepName = UpdatePlanExecutionStepRequest.AddMember("stepName", smithyprelude.String)
-
-	UpdatePlanExecutionStepRequest_actionToTake = UpdatePlanExecutionStepRequest.AddMember("actionToTake", UpdatePlanExecutionStepAction)
-
-	UpdatePlanRequest_arn = UpdatePlanRequest.AddMember("arn", _PlanArn)
-
-	UpdatePlanRequest_description = UpdatePlanRequest.AddMember("description", smithyprelude.String)
-
-	UpdatePlanRequest_workflows = UpdatePlanRequest.AddMember("workflows", _WorkflowList)
-
-	UpdatePlanRequest_executionRole = UpdatePlanRequest.AddMember("executionRole", _IamRoleArn)
-
-	UpdatePlanRequest_recoveryTimeObjectiveMinutes = UpdatePlanRequest.AddMember("recoveryTimeObjectiveMinutes", smithyprelude.Integer)
-
-	UpdatePlanRequest_associatedAlarms = UpdatePlanRequest.AddMember("associatedAlarms", _AssociatedAlarmMap)
-
-	UpdatePlanRequest_triggers = UpdatePlanRequest.AddMember("triggers", _TriggerList)
-
-	UpdatePlanRequest_reportConfiguration = UpdatePlanRequest.AddMember("reportConfiguration", ReportConfiguration)
-
-	UpdatePlanRequest_serviceQuotaChecksEnabled = UpdatePlanRequest.AddMember("serviceQuotaChecksEnabled", smithyprelude.Boolean)
-
-	UpdatePlanResponse_plan = UpdatePlanResponse.AddMember("plan", Plan)
-
+const ns = "com.amazonaws.arcregionswitch"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eb4xh,
+	epEOi,
+	e5LEq,
+	evyaF,
+	eqB1a,
+	et50Z,
+	ecaDZ,
+	eI0vK,
+	ewJCP,
+	eeaz8,
+	e2qGg,
+	egzis,
+	eQdPk,
+	eMYUO,
+	ep7Os,
+	eM9Sf,
+	e0aR6,
+	eTF9d,
+	edZFM,
+	ezzh7,
+	eqc0b,
+	eET5J,
+	e5ggl,
+	el8MA, eG0HE, eRAjp, eXzD4, eJ6wU, e5MPS, eElf1, erHOg, e7Grc, eHI7y, eKMWA, eXBpY, eHDSF, ep3jJ,
+	elqhN, eEBtH,
+	e27df, e8PBP, eUHJS, eGsnQ, eFgVG, eQxG7, eP6Bv, enNF5, ePcUb, ePbyh, eUb9E, etPej, egePN,
+	erhKV, eeVOu,
+	eB6R6,
+	ehm08, eWOJW, exbqo,
+	eu1w9, e6ZVs, ezEEd,
+	esFeg, eOAEn, eEYAu,
+	e0rQi, edV0N, e5biI, evwsZ, eIRoY,
+	e0iAs, efTxJ, eB6Kx,
+	eDME8, eFIGh,
+	elfFC, eKvLs, et0lq, ea07O,
+	ePc50,
+	eiLGP, ekbcB,
+	ehypX, eVjMW, eRW0K, ekknN, ekgXQ,
+	eFJVp, ev7sV, et491,
+	equqe,
+	eG3pT, e9hBt,
+	eowuN,
+	etvaP, ejKYN, eb1tj, eQCuc, eS7VL, eXYbh, euAJB,
+	ecwfk, ewEvf, eDZEM, euynT, eMZje, erMjo, ecmJc,
+	erXRE, eXdI4, euFRI, erLQn,
+	ej1Jp, eCvk8, eWKLV, exBnX, ehpDt, eaMM2,
+	eZKRA,
+	e5MOr, eYcmN,
+	eqWlm, eBjpE, ezVkI, eaVlB, etXSw, eqX5k, eJEkH, ea1ft,
+	epO8h, epXfn, eWlAW,
+	eg6LI,
+	eevHi, elZoR,
+	e8qeB, eGMji,
+	e56P8,
+	eFfZP, evP3H, eu5hp, eHYMu, e8BkA, enSSd, ei8jh,
+	etlMH, e0L7F, eXdjp,
+	ebvv6, eaIZ9,
+	eAw1R, ethnm, eqeEr, ePGbf, eSNoJ, e1GY8, eonJN,
+	etEPO, evRbC, edJPN,
+	etT6N,
+	eNiZk,
+	ejMSb, eOnaz,
+	eCEVr, eTfuD,
+	eJ0uj, e7jKP, eykvt, e4epF,
+	e2B34,
+	efppW, elfix,
+	ese5S, eus27, eoO3E, e13lD, eKrd5, eaDFM, ehRcX, eHHPu,
+	e8NFn, eL4w5,
+	eRK2p, eKt1s, ehRIG, eicq5, eJuVP,
+	eyo9s, eP0uh, eZKGq, evjBf,
+	eGUI1, eZMLw, e5NGx,
+	efcck,
+	e7rQr, eeIAJ, eP9FE, eHNS2,
+	ezenJ, eEIAS, e0oPW,
+	efMxU, euG5B, eUUkx, eWb3r, eLrmc, eIcsZ, eJR9T, eJqz2, ebhkO, enSfa, eHv4H, e9ZQ7, e04S5, ekK7k, ezlnV, eMfzR, eQ8OR, eQ40o, ev3k6, eE1Bg,
+	eagpf, ehJmI, eU2y3, ep9de, e4ovp, eZ5CQ, eRQ4M, ePadw, ehZtw, ewrnD, egwHG, eEH7X, ezuTQ, eJECb, eULDG, ee3RP, eb3X7, eJNxW, eMsH0, eFQiV,
+	eMEdu,
+	esdSx, ertsm, e8RBw, eXh8R, e1f9F, ekUT4, eCTU8, eppnk, eOnqW, egNs1,
+	eXip5, eh4KZ,
+	eEpTk, eqxEG, ePiWu, etzKW, esddi, eJF1q, euoAj, eETCh, enz56, e5ZSK, eP8eP, euPl5, eDU5e, e8hWD, epL7t, eyKw6, eVFLb, e4sH5, e4g3a, e2hIm, e6zQY, ew0Ay, eicRU, efgTE, ekqVZ, eObMf, eMpTd,
+	eB34E,
+	ewbR3, eTsLs, e8vLQ,
+	eii3A, eyxAI, epsRH, edfZr, eo9lG, e4VE4, eIE5g, e5rn8, eyMZ6, ek3RL, ehosg, eguBo,
+	exW4g, e3NVe, e702T, eTtPj,
+	eUF5G, eNOyT, ehrdU,
+	e7V8L, epDDm, eEErk,
+	eMp33, eQVJe,
+	ejwA2,
+	eT4UL, ewVJl, e0fRl, eFasc, eCfSE, eVf41, eHlAq, eWRq0,
+	eKo9c, eO3kN, eq3cZ,
+	e87Pr, e4uHv,
+	eKLfw, eGt36,
+	e2VUs,
+	eXW48,
+	ezPgR, e42fk,
+	eecdE, eEGGv,
+	ew1MU, eFXmQ,
+	e9orH,
+	eAWQl, ePjWM, erzx9,
+	eQHDD, e8i6R, evAZH,
+	eWXu8, eqjYX,
+	e2MPH, eDgr5, efPcq, eyOYM,
+	eFToF,
+	eM13M, efxl7, ewYCw, eJEPw, em5TE,
+	eq894, e9ikv,
+	eQVif, emtaO,
+	eknGF, ebXyk,
+	e9U6O,
+	eeFKs, eNj7p, e7hhD, esu6s, e6aJO,
+	e1IwC, eanLD,
+	egrZF, ePWiW,
+	eagqf,
+	e6bFM,
+	eXYwW,
+	eIY12, eyLEm, eBHfQ,
+	eR3LG,
+	e9vUv, eh4ck, eFsfi,
+	e3tAm,
+	eaHOl, ewWyP, eZjR3, eKUIY, edtMs, eKf4C, eNaPC, eMutI,
+	eBYIB, ez6Wb,
+	eSK6m, es9L1,
+	eEW8R,
+	eVk1u, eAKUC,
+	eVSrh, eVHIZ, eYY9D, eIyFF, efSVl, eQfaN, ee5CK, eb1iG, eTtVg, egPsr, eSnmf, eMI0f, eP70E, eo2vD, eaExg, eDYjE, eJ0Qv,
+	e48Kl,
+	en6rU, essAM,
+	eNdpT, eGYBx,
+	eT3re,
+	espzt, eixS1,
+	eV4Sb, eCJuG, eFKBX, eqAgF, eLVsJ,
+	eLyAM,
+	eNw54, eWmhJ, e7nGH,
+	ezGOX, emNr6, eYD4S, eNxoE, eXul9,
+	eYEWx, euvuo, eYSBh, eaKp7, eN0F9, eJEjQ,
+	em67o, eULNC,
+	eT5UC, egxJF,
+	e4dvm, e4AnV, euy1T,
+	eOz6k,
+	esvEb,
+	evVeF, e0MeE, eP4ko,
+	eUUPd, eDXSI, e6TiS,
+	eOquL, efUQV, ew67D,
+	evmSA, ehn9Z, euQmB,
+	eaW4L, e7kmV, e2p8J,
+	esdQy, eUvp0,
+	eg9ui, e1ZgV, eA7kU,
+	eta6r, exJHV, e5r1p,
+	egDBZ, eWy54, e5aVx, eXAuU,
+	eAhkF, eEhra, eTcL5, eScGa, eFAyB,
+	erWN4, etTZE,
+	emJMm, eEQJC, e0doP,
+	eqJsv, eB78q,
+	eV78r, eCjm6,
+	eL3Ec,
+	evunP, ezfzD,
+	esDox, enxlv,
+	eXRO5, eAbCZ, eezCG, eDRzM, ezHeO, evIXQ, em8ov, ewZva,
+	e5zMW, euIBm, e9yrH,
+	ewJRi, eJx9J, eXRbv, eOS7m,
+	eRsV6,
+	e4230, eIaCK, e8A3i, ebDCY, ekKP5, epFOH,
+	egCmf, eMOF7, eD6wX, et0yE, eqWOi, e3ULx, ei3bN,
+	eeCKt,
+	eINYV, eiLyj,
+	eq9bC, eBHP2, egsoK, eGnCR,
+	enMMH,
+	ew7mB,
+	eKPYF, e8vSn, e1paH,
+	e5E0v,
+	eWhaF, eJWFw,
+	ePUdI,
+	eJ3xr, eQS1M, efIGC,
+	egtQp, eA3IA,
+	eCaFV, e0OEd, e8rmV,
+	eiqQT, eLqjy, eKsqR, euGSy, en1xE,
+	e8Byh, eWS9x,
+	etELJ, eBfTp, ec5RO, eU4B9, eeZwQ, eJx0d,
+	eH7Ja, e4o7z, ewzc9, eCud7, eGylK, e5Mtx, e3lMM, eoHrl, eGIbR, eWIgL, ePlsk, eMAHM, eZ2B7,
+	e4Veb, ekS99,
+	eRnaL,
+	eoPY7, eYmWp, eC31m, eJhNf, eK93c, eAHON, ehM3K,
+	eNL7e, e9Ami, eY8zN,
+	eW57t,
+	elSS6,
+	ekow4,
+	eMLtv, eSygv,
+	e0qnG, eitjH, enD7S, eh0dl, eUyXS,
+	eMcHx, eliXH,
+	eOm7k, ez914,
+	eF7d5, eZ5NI, emb1Z,
+	evcjB,
+	ewgMJ, ejiEe,
+	edao1,
+	ek1hQ, euIEX,
+	eqqgm, eIG9l, eNpFU, euHqi, eAiSU,
+	e2D9i,
+	eyszd, eF80P,
+	eYJdq, ebEBA, e2YxG, e12Bn, e8o7b, es7GK,
+	eafWe, eW7ua,
+	el4Td, eeeqA, ehCYl, etWLf, e0TOC, eDQnh, eKFKN, es9gk,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	e7wtH, e7yFi, eAqnc, eyn4z, eq7Wz, eo1pJ,
+	eBadQ, e4hLV, eFnRd,
+	eD4FS, efyoI,
+	eYVbL, ehWKv,
+	e2y4x, essOH, eQLt5, eEV5p, eRGhP,
+	eg5FF, e8Vwb, evHNp,
+	eYwMJ, eWmo8, e0CEP,
+	esZG5, e0Kvp, ex5qX, e5hFq, e2O84,
+	e12pd, eTFfs,
+	eb2yr, efsNi, eJFI9, euZEz,
+	errBQ, erU2m, e93j6, eSGTZ, ekkDu, e3HNm,
+	eBzDE,
+	eGpSS, eRflv, ejyFP, euU3i,
+	eQgGB,
+	eNiVW, eAfql, eEA5z, eYINk, erF5S, eCw4a, eYeJp, eoAb0, e3RBD, eTsJM, ehHtk, eIIYB, e7f3d, etU2u,
+	eJFS8, eT0SV,
+	e74dK, eAAWu,
+	eywo7,
+	eWiIW, eNQtZ, eJ1zH, eHoYI,
+	eabup, eSY1y, ejjuB, eLlXA, eOK2N, eHtG2, efHvs, eW1dV,
+	ebvvG, ehc4q, ek3ak, elHOz, e7BRQ,
+	eUIDY, en0aB, emXl0, exlSo, eZRVg, eP7WQ, euQSC, eq1sW, e3fnx, ef5eA, efD7Z, eoVId, ey9Nw, exbxJ, eSpHN, eho4c, eHnqu, etJSM,
+	eZx2J, eHws5,
+	ejD9i, eed9z,
+	ewGzY, eyAW8,
+	eNbNJ, eJG2L,
+	e8HN5, ef6zX, eN1lj, eY0Hj, eqEt6, e6iHd,
+	eCp3q, ec7Ss, eZ9cS,
+	eTHhn, eIxEy, eCMii, eZ7on, eMsqx,
+	efz1k, eKEhY, eHD48,
+	ebugO, ePwd4, eYzjA,
+	en6bb, eXfwq, eSElc,
+	erhhC, endnV, e2r2k,
+	eTPLq, e6GrG, eHhGc,
+	eyJub, eCwEz, efYUq, efmUs, eSc89, eX1sE,
+	e6VUh, epSZM, eSp93, eaaEC, eJz7i, eg9sE,
+	eqfaJ, eFzDv, e6nem,
+	ef2uz, eTsgV, erw10,
+	egKV8, eKKDk, e3Vxv, e82lq,
+	eitrP, efz5L, e3NAS,
+	ehTxW, e7hRG,
+	eafXZ, e6hp1,
+	eku5u, e80pX, edpCZ, ea0mM, eJE3x, eJn6U, eM6wm, eEG18, eA1Gp,
+	eH2gn, enfhO, eSGyu, eUYr4, ePAgw, e6d4J,
+	eHpCO, elf6x, eTwZT,
+	euaLD,
+	eHL0K, eAU1C, eKM15,
+	eR4oi,
+	eqsUb, e2BFg, enrGB, e3liK, eIX0u,
+	eLXTM,
+	eUxgs, eofI0, eiX9G, eaNrz, edpCq, eQQlO,
+	e97DA,
+	e9SFB, enr7e, e8czt, eemYs, euCeS, eaW7r, eWyr8, eljQ9, exlNn, ez4wf,
+	eyVx5, e4z9R smithy.SchemaExtensions
+
+var ib4xh = n("ApprovePlanExecutionStep")
+var ipEOi = n("CancelPlanExecution")
+var i5LEq = n("CreatePlan")
+var ivyaF = n("DeletePlan")
+var iqB1a = n("GetPlan")
+var it50Z = n("GetPlanEvaluationStatus")
+var icaDZ = n("GetPlanExecution")
+var iI0vK = n("GetPlanInRegion")
+var iwJCP = n("ListPlanExecutionEvents")
+var ieaz8 = n("ListPlanExecutions")
+var i2qGg = n("ListPlans")
+var igzis = n("ListPlansInRegion")
+var iQdPk = n("ListRoute53HealthChecks")
+var iMYUO = n("ListRoute53HealthChecksInRegion")
+var ip7Os = n("ListServiceQuotaWarnings")
+var iM9Sf = n("ListTagsForResource")
+var i0aR6 = n("StartPlanExecution")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var izzh7 = n("UpdatePlan")
+var iqc0b = n("UpdatePlanExecution")
+var iET5J = n("UpdatePlanExecutionStep")
+var i5ggl = n("ArcRegionSwitch")
+var il8MA = n("AbbreviatedExecution")
+var ilqhN = n("AbbreviatedExecutionsList")
+var i27df = n("AbbreviatedPlan")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ihm08 = n("AlarmCondition")
+var iu1w9 = n("AlarmType")
+var isFeg = n("Approval")
+var i0rQi = n("ArcRoutingControlConfiguration")
+var i0iAs = n("ArcRoutingControlState")
+var iDME8 = n("ArcRoutingControlStates")
+var ilfFC = n("Asg")
+var iPc50 = n("AsgArn")
+var iiLGP = n("AsgList")
+var ihypX = n("AssociatedAlarm")
+var iFJVp = n("AssociatedAlarmMap")
+var iquqe = n("AuroraClusterArn")
+var iG3pT = n("AuroraClusterArns")
+var iowuN = n("AuroraInstanceArn")
+var itvaP = n("AuroraProvisionedScalingConfiguration")
+var icwfk = n("AuroraServerlessScalingConfiguration")
+var irXRE = n("ConflictException")
+var ij1Jp = n("CustomActionLambdaConfiguration")
+var iZKRA = n("DocumentDbClusterArn")
+var i5MOr = n("DocumentDbClusterArns")
+var iqWlm = n("DocumentDbConfiguration")
+var ipO8h = n("DocumentDbDefaultBehavior")
+var ig6LI = n("DocumentDbGlobalClusterIdentifier")
+var ievHi = n("DocumentDbUngraceful")
+var i8qeB = n("DocumentDbUngracefulBehavior")
+var i56P8 = n("Duration")
+var iFfZP = n("Ec2AsgCapacityIncreaseConfiguration")
+var itlMH = n("Ec2AsgCapacityMonitoringApproach")
+var ibvv6 = n("Ec2Ungraceful")
+var iAw1R = n("EcsCapacityIncreaseConfiguration")
+var itEPO = n("EcsCapacityMonitoringApproach")
+var itT6N = n("EcsClusterArn")
+var iNiZk = n("EcsServiceArn")
+var ijMSb = n("EcsUngraceful")
+var iCEVr = n("EksCapacityMonitoringApproach")
+var iJ0uj = n("EksCluster")
+var i2B34 = n("EksClusterArn")
+var ifppW = n("EksClusters")
+var ise5S = n("EksResourceScalingConfiguration")
+var i8NFn = n("EksResourceScalingUngraceful")
+var iRK2p = n("EvaluationStatus")
+var iyo9s = n("EventSourceMapping")
+var iGUI1 = n("EventSourceMappingAction")
+var ifcck = n("EventSourceMappingArn")
+var i7rQr = n("ExecutionAction")
+var izenJ = n("ExecutionApprovalConfiguration")
+var ifMxU = n("ExecutionBlockConfiguration")
+var iagpf = n("ExecutionBlockType")
+var iMEdu = n("ExecutionComment")
+var isdSx = n("ExecutionEvent")
+var iXip5 = n("ExecutionEventList")
+var iEpTk = n("ExecutionEventType")
+var iB34E = n("ExecutionId")
+var iwbR3 = n("ExecutionMode")
+var iii3A = n("ExecutionState")
+var ixW4g = n("FailedReportErrorCode")
+var iUF5G = n("FailedReportOutput")
+var i7V8L = n("GeneratedReport")
+var iMp33 = n("GeneratedReportDetails")
+var ijwA2 = n("GetPlanExecutionStepStatesMaxResults")
+var iT4UL = n("GlobalAuroraConfiguration")
+var iKo9c = n("GlobalAuroraDefaultBehavior")
+var i87Pr = n("GlobalAuroraUngraceful")
+var iKLfw = n("GlobalAuroraUngracefulBehavior")
+var i2VUs = n("GlobalClusterIdentifier")
+var iXW48 = n("IamRoleArn")
+var izPgR = n("IllegalArgumentException")
+var iecdE = n("IllegalStateException")
+var iw1MU = n("InternalServerException")
+var i9orH = n("KubernetesNamespace")
+var iAWQl = n("KubernetesResourceType")
+var iQHDD = n("KubernetesScalingApplication")
+var iWXu8 = n("KubernetesScalingApps")
+var i2MPH = n("KubernetesScalingResource")
+var iFToF = n("LambdaArn")
+var iM13M = n("LambdaEventSourceMappingConfiguration")
+var iq894 = n("LambdaEventSourceMappingUngraceful")
+var iQVif = n("LambdaEventSourceMappingUngracefulBehavior")
+var iknGF = n("LambdaList")
+var i9U6O = n("LambdaPayload")
+var ieFKs = n("Lambdas")
+var i1IwC = n("LambdaUngraceful")
+var igrZF = n("LambdaUngracefulBehavior")
+var iagqf = n("ListExecutionEventsMaxResults")
+var i6bFM = n("ListExecutionsMaxResults")
+var iXYwW = n("MaxResults")
+var iIY12 = n("MinimalWorkflow")
+var iR3LG = n("NeptuneClusterArn")
+var i9vUv = n("NeptuneDefaultBehavior")
+var i3tAm = n("NeptuneGlobalClusterIdentifier")
+var iaHOl = n("NeptuneGlobalDatabaseConfiguration")
+var iBYIB = n("NeptuneUngraceful")
+var iSK6m = n("NeptuneUngracefulBehavior")
+var iEW8R = n("NextToken")
+var iVk1u = n("ParallelExecutionBlockConfiguration")
+var iVSrh = n("Plan")
+var i48Kl = n("PlanArn")
+var in6rU = n("PlanArnList")
+var iNdpT = n("PlanList")
+var iT3re = n("PlanName")
+var ispzt = n("PlanWarnings")
+var iV4Sb = n("RdsCreateCrossRegionReplicaConfiguration")
+var iLyAM = n("RdsDbInstanceArn")
+var iNw54 = n("RdsDbInstanceArnMap")
+var izGOX = n("RdsPromoteReadReplicaConfiguration")
+var iYEWx = n("RdsSwitchoverReadReplicaConfiguration")
+var im67o = n("RdsUngraceful")
+var iT5UC = n("RdsUngracefulBehavior")
+var i4dvm = n("RecoveryApproach")
+var iOz6k = n("RecoveryExecutionId")
+var isvEb = n("Region")
+var ivVeF = n("RegionalScalingResource")
+var iUUPd = n("RegionAndRoutingControls")
+var iOquL = n("RegionAuroraClusterMap")
+var ivmSA = n("RegionAuroraInstanceArnMap")
+var iaW4L = n("RegionEventSourceMappingMap")
+var isdQy = n("RegionList")
+var ig9ui = n("RegionNeptuneClusterArnMap")
+var ita6r = n("RegionSsmDocumentMap")
+var igDBZ = n("RegionSwitchPlanConfiguration")
+var iAhkF = n("RegionToRunIn")
+var irWN4 = n("ReportConfiguration")
+var imJMm = n("ReportOutput")
+var iqJsv = n("ReportOutputConfiguration")
+var iV78r = n("ReportOutputList")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var isDox = n("Resources")
+var iXRO5 = n("ResourceWarning")
+var i5zMW = n("ResourceWarningStatus")
+var iwJRi = n("RetryableConflictException")
+var iRsV6 = n("RoleArn")
+var i4230 = n("Route53HealthCheck")
+var igCmf = n("Route53HealthCheckConfiguration")
+var ieCKt = n("Route53HealthCheckId")
+var iINYV = n("Route53HealthCheckList")
+var iq9bC = n("Route53HealthCheckStatus")
+var inMMH = n("Route53HostedZoneId")
+var iw7mB = n("Route53RecordName")
+var iKPYF = n("Route53ResourceRecordSet")
+var i5E0v = n("Route53ResourceRecordSetIdentifier")
+var iWhaF = n("Route53ResourceRecordSetList")
+var iPUdI = n("RoutingControlArn")
+var iJ3xr = n("RoutingControlStateChange")
+var igtQp = n("S3ReportOutput")
+var iCaFV = n("S3ReportOutputConfiguration")
+var iiqQT = n("Service")
+var i8Byh = n("ServiceList")
+var itELJ = n("ServiceQuotaWarningStatus")
+var iH7Ja = n("ServiceQuotaWarningSummary")
+var i4Veb = n("ServiceQuotaWarningSummaryList")
+var iRnaL = n("SsmDocumentArn")
+var ioPY7 = n("SsmDocumentConfig")
+var iNL7e = n("SsmDocumentParameters")
+var iW57t = n("SsmDocumentVersion")
+var ilSS6 = n("SsmParameterKey")
+var ikow4 = n("SsmParameterValue")
+var iMLtv = n("SsmParameterValues")
+var i0qnG = n("SsmSendCommandConfiguration")
+var iMcHx = n("SsmSendCommandUngraceful")
+var iOm7k = n("SsmSendCommandUngracefulBehavior")
+var iF7d5 = n("SsmTarget")
+var ivcjB = n("SsmTargetKey")
+var iwgMJ = n("SsmTargetList")
+var idao1 = n("SsmTargetValue")
+var ik1hQ = n("SsmTargetValueList")
+var iqqgm = n("Step")
+var i2D9i = n("StepName")
+var iyszd = n("Steps")
+var iYJdq = n("StepState")
+var iafWe = n("StepStates")
+var il4Td = n("StepStatus")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var i7wtH = n("Trigger")
+var iBadQ = n("TriggerCondition")
+var iD4FS = n("TriggerConditionList")
+var iYVbL = n("TriggerList")
+var i2y4x = n("UpdatePlanExecutionAction")
+var ig5FF = n("UpdatePlanExecutionStepAction")
+var iYwMJ = n("WaitELBTargetGroupHealthy")
+var isZG5 = n("Workflow")
+var i12pd = n("WorkflowList")
+var ib2yr = n("WorkflowTargetAction")
+var irrBQ = n("ApprovePlanExecutionStepRequest")
+var iBzDE = n("ApprovePlanExecutionStepResponse")
+var iGpSS = n("CancelPlanExecutionRequest")
+var iQgGB = n("CancelPlanExecutionResponse")
+var iNiVW = n("CreatePlanRequest")
+var iJFS8 = n("CreatePlanResponse")
+var i74dK = n("DeletePlanRequest")
+var iywo7 = n("DeletePlanResponse")
+var iWiIW = n("GetPlanEvaluationStatusRequest")
+var iabup = n("GetPlanEvaluationStatusResponse")
+var ibvvG = n("GetPlanExecutionRequest")
+var iUIDY = n("GetPlanExecutionResponse")
+var iZx2J = n("GetPlanRequest")
+var ijD9i = n("GetPlanInRegionRequest")
+var iwGzY = n("GetPlanInRegionResponse")
+var iNbNJ = n("GetPlanResponse")
+var i8HN5 = n("ListPlanExecutionEventsRequest")
+var iCp3q = n("ListPlanExecutionEventsResponse")
+var iTHhn = n("ListPlanExecutionsRequest")
+var ifz1k = n("ListPlanExecutionsResponse")
+var ibugO = n("ListPlansRequest")
+var in6bb = n("ListPlansInRegionRequest")
+var irhhC = n("ListPlansInRegionResponse")
+var iTPLq = n("ListPlansResponse")
+var iyJub = n("ListRoute53HealthChecksRequest")
+var i6VUh = n("ListRoute53HealthChecksInRegionRequest")
+var iqfaJ = n("ListRoute53HealthChecksInRegionResponse")
+var if2uz = n("ListRoute53HealthChecksResponse")
+var igKV8 = n("ListServiceQuotaWarningsRequest")
+var iitrP = n("ListServiceQuotaWarningsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iku5u = n("StartPlanExecutionRequest")
+var iH2gn = n("StartPlanExecutionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iqsUb = n("UpdatePlanExecutionRequest")
+var iLXTM = n("UpdatePlanExecutionResponse")
+var iUxgs = n("UpdatePlanExecutionStepRequest")
+var i97DA = n("UpdatePlanExecutionStepResponse")
+var i9SFB = n("UpdatePlanRequest")
+var iyVx5 = n("UpdatePlanResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pUnit = p("Unit")
+var pFloat = p("Float")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var ml8MA = lh(&hl8MA, &sG0HE, &sRAjp, &sXzD4, &sJ6wU, &s5MPS, &sElf1, &srHOg, &s7Grc, &sHI7y, &sKMWA, &sXBpY, &sHDSF, &sp3jJ)
+var mlqhN = l(&sEBtH)
+var m27df = lh(&h27df, &s8PBP, &sUHJS, &sGsnQ, &sFgVG, &sQxG7, &sP6Bv, &snNF5, &sPcUb, &sPbyh, &sUb9E, &stPej, &sgePN)
+var mrhKV = l(&seVOu)
+var mhm08 = l(&sWOJW, &sxbqo)
+var mu1w9 = l(&s6ZVs, &szEEd)
+var msFeg = l(&sOAEn, &sEYAu)
+var m0rQi = l(&sdV0N, &s5biI, &svwsZ, &sIRoY)
+var m0iAs = l(&sfTxJ, &sB6Kx)
+var mDME8 = l(&sFIGh)
+var mlfFC = l(&sKvLs, &st0lq, &sa07O)
+var miLGP = l(&skbcB)
+var mhypX = l(&sVjMW, &sRW0K, &skknN, &skgXQ)
+var mFJVp = l(&sv7sV, &st491)
+var mG3pT = l(&s9hBt)
+var mtvaP = l(&sjKYN, &sb1tj, &sQCuc, &sS7VL, &sXYbh, &suAJB)
+var mcwfk = l(&swEvf, &sDZEM, &suynT, &sMZje, &srMjo, &scmJc)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mj1Jp = l(&sCvk8, &sWKLV, &sxBnX, &shpDt, &saMM2)
+var m5MOr = l(&sYcmN)
+var mqWlm = l(&sBjpE, &szVkI, &saVlB, &stXSw, &sqX5k, &sJEkH, &sa1ft)
+var mpO8h = l(&spXfn, &sWlAW)
+var mevHi = l(&slZoR)
+var m8qeB = l(&sGMji)
+var mFfZP = l(&svP3H, &su5hp, &sHYMu, &s8BkA, &snSSd, &si8jh)
+var mtlMH = l(&s0L7F, &sXdjp)
+var mbvv6 = l(&saIZ9)
+var mAw1R = l(&sthnm, &sqeEr, &sPGbf, &sSNoJ, &s1GY8, &sonJN)
+var mtEPO = l(&svRbC, &sdJPN)
+var mjMSb = l(&sOnaz)
+var mCEVr = l(&sTfuD)
+var mJ0uj = l(&s7jKP, &sykvt, &s4epF)
+var mfppW = l(&slfix)
+var mse5S = l(&sus27, &soO3E, &s13lD, &sKrd5, &saDFM, &shRcX, &sHHPu)
+var m8NFn = l(&sL4w5)
+var mRK2p = l(&sKt1s, &shRIG, &sicq5, &sJuVP)
+var myo9s = l(&sP0uh, &sZKGq, &svjBf)
+var mGUI1 = l(&sZMLw, &s5NGx)
+var m7rQr = l(&seIAJ, &sP9FE, &sHNS2)
+var mzenJ = l(&sEIAS, &s0oPW)
+var mfMxU = lh(&hfMxU, &suG5B, &sUUkx, &sWb3r, &sLrmc, &sIcsZ, &sJR9T, &sJqz2, &sbhkO, &snSfa, &sHv4H, &s9ZQ7, &s04S5, &skK7k, &szlnV, &sMfzR, &sQ8OR, &sQ40o, &sv3k6, &sE1Bg)
+var magpf = lh(&hagpf, &shJmI, &sU2y3, &sp9de, &s4ovp, &sZ5CQ, &sRQ4M, &sPadw, &shZtw, &swrnD, &sgwHG, &sEH7X, &szuTQ, &sJECb, &sULDG, &se3RP, &sb3X7, &sJNxW, &sMsH0, &sFQiV)
+var msdSx = lh(&hsdSx, &srtsm, &s8RBw, &sXh8R, &s1f9F, &skUT4, &sCTU8, &sppnk, &sOnqW, &sgNs1)
+var mXip5 = l(&sh4KZ)
+var mEpTk = lh(&hEpTk, &sqxEG, &sPiWu, &stzKW, &ssddi, &sJF1q, &suoAj, &sETCh, &snz56, &s5ZSK, &sP8eP, &suPl5, &sDU5e, &s8hWD, &spL7t, &syKw6, &sVFLb, &s4sH5, &s4g3a, &s2hIm, &s6zQY, &sw0Ay, &sicRU, &sfgTE, &skqVZ, &sObMf, &sMpTd)
+var mwbR3 = l(&sTsLs, &s8vLQ)
+var mii3A = lh(&hii3A, &syxAI, &spsRH, &sdfZr, &so9lG, &s4VE4, &sIE5g, &s5rn8, &syMZ6, &sk3RL, &shosg, &sguBo)
+var mxW4g = l(&s3NVe, &s702T, &sTtPj)
+var mUF5G = l(&sNOyT, &shrdU)
+var m7V8L = l(&spDDm, &sEErk)
+var mMp33 = l(&sQVJe)
+var mT4UL = l(&swVJl, &s0fRl, &sFasc, &sCfSE, &sVf41, &sHlAq, &sWRq0)
+var mKo9c = l(&sO3kN, &sq3cZ)
+var m87Pr = l(&s4uHv)
+var mKLfw = l(&sGt36)
+var mzPgR = l(&s42fk)
+var mecdE = l(&sEGGv)
+var mw1MU = l(&sFXmQ)
+var mAWQl = l(&sPjWM, &srzx9)
+var mQHDD = l(&s8i6R, &svAZH)
+var mWXu8 = l(&sqjYX)
+var m2MPH = l(&sDgr5, &sfPcq, &syOYM)
+var mM13M = l(&sfxl7, &swYCw, &sJEPw, &sm5TE)
+var mq894 = l(&s9ikv)
+var mQVif = l(&smtaO)
+var mknGF = l(&sbXyk)
+var meFKs = l(&sNj7p, &s7hhD, &ssu6s, &s6aJO)
+var m1IwC = l(&sanLD)
+var mgrZF = l(&sPWiW)
+var mIY12 = l(&syLEm, &sBHfQ)
+var m9vUv = l(&sh4ck, &sFsfi)
+var maHOl = l(&swWyP, &sZjR3, &sKUIY, &sdtMs, &sKf4C, &sNaPC, &sMutI)
+var mBYIB = l(&sz6Wb)
+var mSK6m = l(&ss9L1)
+var mVk1u = l(&sAKUC)
+var mVSrh = lh(&hVSrh, &sVHIZ, &sYY9D, &sIyFF, &sfSVl, &sQfaN, &se5CK, &sb1iG, &sTtVg, &sgPsr, &sSnmf, &sMI0f, &sP70E, &so2vD, &saExg, &sDYjE, &sJ0Qv)
+var mn6rU = l(&sssAM)
+var mNdpT = l(&sGYBx)
+var mspzt = l(&sixS1)
+var mV4Sb = l(&sCJuG, &sFKBX, &sqAgF, &sLVsJ)
+var mNw54 = l(&sWmhJ, &s7nGH)
+var mzGOX = l(&smNr6, &sYD4S, &sNxoE, &sXul9)
+var mYEWx = l(&suvuo, &sYSBh, &saKp7, &sN0F9, &sJEjQ)
+var mm67o = l(&sULNC)
+var mT5UC = l(&sgxJF)
+var m4dvm = l(&s4AnV, &suy1T)
+var mvVeF = l(&s0MeE, &sP4ko)
+var mUUPd = l(&sDXSI, &s6TiS)
+var mOquL = l(&sfUQV, &sw67D)
+var mvmSA = l(&shn9Z, &suQmB)
+var maW4L = l(&s7kmV, &s2p8J)
+var msdQy = l(&sUvp0)
+var mg9ui = l(&s1ZgV, &sA7kU)
+var mta6r = l(&sxJHV, &s5r1p)
+var mgDBZ = l(&sWy54, &s5aVx, &sXAuU)
+var mAhkF = l(&sEhra, &sTcL5, &sScGa, &sFAyB)
+var mrWN4 = l(&stTZE)
+var mmJMm = l(&sEQJC, &s0doP)
+var mqJsv = l(&sB78q)
+var mV78r = l(&sCjm6)
+var mvunP = l(&szfzD)
+var msDox = l(&snxlv)
+var mXRO5 = l(&sAbCZ, &sezCG, &sDRzM, &szHeO, &svIXQ, &sm8ov, &swZva)
+var m5zMW = l(&suIBm, &s9yrH)
+var mwJRi = l(&sJx9J, &sXRbv, &sOS7m)
+var m4230 = l(&sIaCK, &s8A3i, &sbDCY, &skKP5, &spFOH)
+var mgCmf = l(&sMOF7, &sD6wX, &st0yE, &sqWOi, &s3ULx, &si3bN)
+var mINYV = l(&siLyj)
+var mq9bC = l(&sBHP2, &sgsoK, &sGnCR)
+var mKPYF = l(&s8vSn, &s1paH)
+var mWhaF = l(&sJWFw)
+var mJ3xr = l(&sQS1M, &sfIGC)
+var mgtQp = l(&sA3IA)
+var mCaFV = l(&s0OEd, &s8rmV)
+var miqQT = l(&sLqjy, &sKsqR, &suGSy, &sn1xE)
+var m8Byh = l(&sWS9x)
+var mtELJ = l(&sBfTp, &sc5RO, &sU4B9, &seZwQ, &sJx0d)
+var mH7Ja = lh(&hH7Ja, &s4o7z, &swzc9, &sCud7, &sGylK, &s5Mtx, &s3lMM, &soHrl, &sGIbR, &sWIgL, &sPlsk, &sMAHM, &sZ2B7)
+var m4Veb = l(&skS99)
+var moPY7 = l(&sYmWp, &sC31m, &sJhNf, &sK93c, &sAHON, &shM3K)
+var mNL7e = l(&s9Ami, &sY8zN)
+var mMLtv = l(&sSygv)
+var m0qnG = l(&sitjH, &snD7S, &sh0dl, &sUyXS)
+var mMcHx = l(&sliXH)
+var mOm7k = l(&sz914)
+var mF7d5 = l(&sZ5NI, &smb1Z)
+var mwgMJ = l(&sjiEe)
+var mk1hQ = l(&suIEX)
+var mqqgm = l(&sIG9l, &sNpFU, &suHqi, &sAiSU)
+var myszd = l(&sF80P)
+var mYJdq = l(&sbEBA, &s2YxG, &s12Bn, &s8o7b, &ss7GK)
+var mafWe = l(&sW7ua)
+var ml4Td = l(&seeqA, &shCYl, &stWLf, &s0TOC, &sDQnh, &sKFKN, &ss9gk)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sprvF, &sdVqP)
+var m7wtH = l(&s7yFi, &sAqnc, &syn4z, &sq7Wz, &so1pJ)
+var mBadQ = l(&s4hLV, &sFnRd)
+var mD4FS = l(&sfyoI)
+var mYVbL = l(&shWKv)
+var m2y4x = l(&sssOH, &sQLt5, &sEV5p, &sRGhP)
+var mg5FF = l(&s8Vwb, &svHNp)
+var mYwMJ = l(&sWmo8, &s0CEP)
+var msZG5 = l(&s0Kvp, &sx5qX, &s5hFq, &s2O84)
+var m12pd = l(&sTFfs)
+var mb2yr = l(&sfsNi, &sJFI9, &suZEz)
+var mrrBQ = l(&srU2m, &s93j6, &sSGTZ, &skkDu, &s3HNm)
+var mGpSS = l(&sRflv, &sjyFP, &suU3i)
+var mNiVW = lh(&hNiVW, &sAfql, &sEA5z, &sYINk, &srF5S, &sCw4a, &sYeJp, &soAb0, &s3RBD, &sTsJM, &shHtk, &sIIYB, &s7f3d, &stU2u)
+var mJFS8 = l(&sT0SV)
+var m74dK = l(&sAAWu)
+var mWiIW = l(&sNQtZ, &sJ1zH, &sHoYI)
+var mabup = l(&sSY1y, &sjjuB, &sLlXA, &sOK2N, &sHtG2, &sfHvs, &sW1dV)
+var mbvvG = l(&shc4q, &sk3ak, &slHOz, &s7BRQ)
+var mUIDY = lh(&hUIDY, &sn0aB, &smXl0, &sxlSo, &sZRVg, &sP7WQ, &suQSC, &sq1sW, &s3fnx, &sf5eA, &sfD7Z, &soVId, &sy9Nw, &sxbxJ, &sSpHN, &sho4c, &sHnqu, &stJSM)
+var mZx2J = l(&sHws5)
+var mjD9i = l(&sed9z)
+var mwGzY = l(&syAW8)
+var mNbNJ = l(&sJG2L)
+var m8HN5 = l(&sf6zX, &sN1lj, &sY0Hj, &sqEt6, &s6iHd)
+var mCp3q = l(&sc7Ss, &sZ9cS)
+var mTHhn = l(&sIxEy, &sCMii, &sZ7on, &sMsqx)
+var mfz1k = l(&sKEhY, &sHD48)
+var mbugO = l(&sPwd4, &sYzjA)
+var mn6bb = l(&sXfwq, &sSElc)
+var mrhhC = l(&sndnV, &s2r2k)
+var mTPLq = l(&s6GrG, &sHhGc)
+var myJub = l(&sCwEz, &sfYUq, &sfmUs, &sSc89, &sX1sE)
+var m6VUh = l(&spSZM, &sSp93, &saaEC, &sJz7i, &sg9sE)
+var mqfaJ = l(&sFzDv, &s6nem)
+var mf2uz = l(&sTsgV, &srw10)
+var mgKV8 = l(&sKKDk, &s3Vxv, &s82lq)
+var mitrP = l(&sfz5L, &s3NAS)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&s6hp1)
+var mku5u = l(&s80pX, &sdpCZ, &sa0mM, &sJE3x, &sJn6U, &sM6wm, &sEG18, &sA1Gp)
+var mH2gn = l(&snfhO, &sSGyu, &sUYr4, &sPAgw, &s6d4J)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &sKM15)
+var mqsUb = l(&s2BFg, &snrGB, &s3liK, &sIX0u)
+var mUxgs = l(&sofI0, &siX9G, &saNrz, &sdpCq, &sQQlO)
+var m9SFB = lh(&h9SFB, &snr7e, &s8czt, &semYs, &suCeS, &saW7r, &sWyr8, &sljQ9, &sxlNn, &sz4wf)
+var myVx5 = l(&s4z9R)
+
+var hl8MA = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	10, 2, 0, 1, 0, 0, 0, 0, 6, 5, 0, 0, 0, 12, 8, 0, 0, 13, 11, 0, 0, 0, 0, 0,
+	0, 0, 9, 4, 3, 0, 0, 7,
+}}
+var h27df = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	12, 0, 0, 0, 0, 4, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 11, 0, 8, 0, 0, 0, 6, 0,
+	0, 3, 7, 1, 0, 10, 0, 0,
+}}
+var hfMxU = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 8, 4, 19, 13, 7, 0, 14, 15, 0, 0, 0, 5, 0, 0, 0, 11,
+	0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 17, 0, 0, 9, 0, 16, 12, 2,
+	0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0,
+}}
+var hagpf = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 18, 0, 19, 8, 6, 0, 14, 0, 0, 0, 0, 0, 0, 0, 7, 16, 0, 2, 0, 0, 0, 0,
+	0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 17,
+	0, 13, 0, 9, 15, 0, 0, 0, 11, 4, 0, 0, 0, 0, 5, 0,
+}}
+var hsdSx = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 8, 3, 7, 5, 0, 0, 0, 0, 1, 2, 4, 0, 0,
+	0, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hEpTk = smithy.MemberHash{Seed: 262, Slots: []uint16{
+	11, 0, 17, 16, 4, 20, 2, 1, 0, 18, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 21,
+	9, 0, 0, 3, 0, 6, 0, 0, 25, 0, 0, 15, 0, 22, 14, 8, 10, 23, 0, 13, 0, 19, 12, 0,
+	0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 24, 0,
+}}
+var hii3A = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	5, 6, 9, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 10, 0, 3, 0, 2, 0, 0, 0, 0, 0, 7,
+	0, 4, 0, 0, 0, 8, 0, 1,
+}}
+var hVSrh = smithy.MemberHash{Seed: 69, Slots: []uint16{
+	9, 5, 0, 0, 0, 16, 15, 0, 13, 0, 4, 2, 6, 0, 0, 11, 0, 0, 0, 7, 8, 0, 14, 10,
+	0, 1, 0, 0, 0, 12, 3, 0,
+}}
+var hH7Ja = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 1, 7, 0, 0, 0, 0, 6, 0, 11, 0, 0, 4, 0, 3, 0, 0, 12, 8, 0, 2, 0, 0,
+	9, 0, 0, 5, 0, 0, 0, 10,
+}}
+var hNiVW = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	0, 0, 0, 2, 0, 13, 4, 0, 0, 12, 1, 0, 0, 6, 0, 0, 10, 3, 0, 0, 0, 0, 7, 11,
+	9, 0, 0, 8, 0, 0, 5, 0,
+}}
+var hUIDY = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	10, 0, 0, 1, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
+	0, 0, 0, 4, 3, 0, 0, 0, 0, 2, 16, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 12, 8, 17,
+	0, 15, 11, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 14, 0, 7,
+}}
+var h9SFB = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	5, 0, 1, 0, 6, 8, 0, 0, 0, 9, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 4, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 7,
+}}
+
+var sb4xh = s(&ib4xh, nil, nil, kO, &eb4xh)
+var spEOi = s(&ipEOi, nil, nil, kO, &epEOi)
+var s5LEq = s(&i5LEq, nil, nil, kO, &e5LEq)
+var svyaF = s(&ivyaF, nil, nil, kO, &evyaF)
+var sqB1a = s(&iqB1a, nil, nil, kO, &eqB1a)
+var st50Z = s(&it50Z, nil, nil, kO, &et50Z)
+var scaDZ = s(&icaDZ, nil, nil, kO, &ecaDZ)
+var sI0vK = s(&iI0vK, nil, nil, kO, &eI0vK)
+var swJCP = s(&iwJCP, nil, nil, kO, &ewJCP)
+var seaz8 = s(&ieaz8, nil, nil, kO, &eeaz8)
+var s2qGg = s(&i2qGg, nil, nil, kO, &e2qGg)
+var sgzis = s(&igzis, nil, nil, kO, &egzis)
+var sQdPk = s(&iQdPk, nil, nil, kO, &eQdPk)
+var sMYUO = s(&iMYUO, nil, nil, kO, &eMYUO)
+var sp7Os = s(&ip7Os, nil, nil, kO, &ep7Os)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s0aR6 = s(&i0aR6, nil, nil, kO, &e0aR6)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var szzh7 = s(&izzh7, nil, nil, kO, &ezzh7)
+var sqc0b = s(&iqc0b, nil, nil, kO, &eqc0b)
+var sET5J = s(&iET5J, nil, nil, kO, &eET5J)
+var s5ggl = s(&i5ggl, nil, nil, kV, &e5ggl)
+var sl8MA = s(&il8MA, &ml8MA, nil, kT, &el8MA)
+var sG0HE = f("planArn", &i48Kl, nil, nil, ks, &eG0HE)
+var sRAjp = f("executionId", &iB34E, nil, nil, ks, &eRAjp)
+var sXzD4 = f("version", &pString, nil, nil, ks, &eXzD4)
+var sJ6wU = f("updatedAt", &pTimestamp, nil, nil, kt, &eJ6wU)
+var s5MPS = f("comment", &pString, nil, nil, ks, &e5MPS)
+var sElf1 = f("startTime", &pTimestamp, nil, nil, kt, &eElf1)
+var srHOg = f("endTime", &pTimestamp, nil, nil, kt, &erHOg)
+var s7Grc = f("mode", &iwbR3, &mwbR3, nil, ke, &e7Grc)
+var sHI7y = f("executionState", &iii3A, &mii3A, nil, ke, &eHI7y)
+var sKMWA = f("executionAction", &i7rQr, &m7rQr, nil, ke, &eKMWA)
+var sXBpY = f("executionRegion", &pString, nil, nil, ks, &eXBpY)
+var sHDSF = f("recoveryExecutionId", &pString, nil, nil, ks, &eHDSF)
+var sp3jJ = f("actualRecoveryTime", &i56P8, nil, nil, ks, &ep3jJ)
+var slqhN = s(&ilqhN, &mlqhN, nil, kL, &elqhN)
+var sEBtH = f("member", &il8MA, &ml8MA, nil, kT, &eEBtH)
+var s27df = s(&i27df, &m27df, nil, kT, &e27df)
+var s8PBP = f("arn", &i48Kl, nil, nil, ks, &e8PBP)
+var sUHJS = f("owner", &iB6R6, nil, nil, ks, &eUHJS)
+var sGsnQ = f("name", &iT3re, nil, nil, ks, &eGsnQ)
+var sFgVG = f("regions", &isdQy, &msdQy, nil, kL, &eFgVG)
+var sQxG7 = f("recoveryApproach", &i4dvm, &m4dvm, nil, ke, &eQxG7)
+var sP6Bv = f("primaryRegion", &isvEb, nil, nil, ks, &eP6Bv)
+var snNF5 = f("version", &pString, nil, nil, ks, &enNF5)
+var sPcUb = f("updatedAt", &pTimestamp, nil, nil, kt, &ePcUb)
+var sPbyh = f("description", &pString, nil, nil, ks, &ePbyh)
+var sUb9E = f("executionRole", &pString, nil, nil, ks, &eUb9E)
+var stPej = f("activePlanExecution", &iB34E, nil, nil, ks, &etPej)
+var sgePN = f("recoveryTimeObjectiveMinutes", &pInteger, nil, nil, ki, &egePN)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var shm08 = s(&ihm08, &mhm08, nil, ke, &ehm08)
+var sWOJW = f("RED", &pUnit, nil, nil, kT, &eWOJW)
+var sxbqo = f("GREEN", &pUnit, nil, nil, kT, &exbqo)
+var su1w9 = s(&iu1w9, &mu1w9, nil, ke, &eu1w9)
+var s6ZVs = f("APPLICATION_HEALTH", &pUnit, nil, nil, kT, &e6ZVs)
+var szEEd = f("TRIGGER", &pUnit, nil, nil, kT, &ezEEd)
+var ssFeg = s(&isFeg, &msFeg, nil, ke, &esFeg)
+var sOAEn = f("APPROVE", &pUnit, nil, nil, kT, &eOAEn)
+var sEYAu = f("DECLINE", &pUnit, nil, nil, kT, &eEYAu)
+var s0rQi = s(&i0rQi, &m0rQi, nil, kT, &e0rQi)
+var sdV0N = f("timeoutMinutes", &pInteger, nil, nil, ki, &edV0N)
+var s5biI = f("crossAccountRole", &iXW48, nil, nil, ks, &e5biI)
+var svwsZ = f("externalId", &pString, nil, nil, ks, &evwsZ)
+var sIRoY = f("regionAndRoutingControls", &iUUPd, &mUUPd, nil, kM, &eIRoY)
+var s0iAs = s(&i0iAs, &m0iAs, nil, kT, &e0iAs)
+var sfTxJ = f("routingControlArn", &iPUdI, nil, nil, ks, &efTxJ)
+var sB6Kx = f("state", &iJ3xr, &mJ3xr, nil, ke, &eB6Kx)
+var sDME8 = s(&iDME8, &mDME8, nil, kL, &eDME8)
+var sFIGh = f("member", &i0iAs, &m0iAs, nil, kT, &eFIGh)
+var slfFC = s(&ilfFC, &mlfFC, nil, kT, &elfFC)
+var sKvLs = f("crossAccountRole", &iXW48, nil, nil, ks, &eKvLs)
+var st0lq = f("externalId", &pString, nil, nil, ks, &et0lq)
+var sa07O = f("arn", &iPc50, nil, nil, ks, &ea07O)
+var sPc50 = s(&iPc50, nil, nil, ks, &ePc50)
+var siLGP = s(&iiLGP, &miLGP, nil, kL, &eiLGP)
+var skbcB = f("member", &ilfFC, &mlfFC, nil, kT, &ekbcB)
+var shypX = s(&ihypX, &mhypX, nil, kT, &ehypX)
+var sVjMW = f("crossAccountRole", &iXW48, nil, nil, ks, &eVjMW)
+var sRW0K = f("externalId", &pString, nil, nil, ks, &eRW0K)
+var skknN = f("resourceIdentifier", &pString, nil, nil, ks, &ekknN)
+var skgXQ = f("alarmType", &iu1w9, &mu1w9, nil, ke, &ekgXQ)
+var sFJVp = s(&iFJVp, &mFJVp, nil, kM, &eFJVp)
+var sv7sV = f("key", &pString, nil, nil, ks, &ev7sV)
+var st491 = f("value", &ihypX, &mhypX, nil, kT, &et491)
+var squqe = s(&iquqe, nil, nil, ks, &equqe)
+var sG3pT = s(&iG3pT, &mG3pT, nil, kL, &eG3pT)
+var s9hBt = f("member", &iquqe, nil, nil, ks, &e9hBt)
+var sowuN = s(&iowuN, nil, nil, ks, &eowuN)
+var stvaP = s(&itvaP, &mtvaP, nil, kT, &etvaP)
+var sjKYN = f("timeoutMinutes", &pInteger, nil, nil, ki, &ejKYN)
+var sb1tj = f("crossAccountRole", &iXW48, nil, nil, ks, &eb1tj)
+var sQCuc = f("externalId", &pString, nil, nil, ks, &eQCuc)
+var sS7VL = f("globalClusterIdentifier", &i2VUs, nil, nil, ks, &eS7VL)
+var sXYbh = f("regionDatabaseClusterArns", &iOquL, &mOquL, nil, kM, &eXYbh)
+var suAJB = f("instanceArns", &ivmSA, &mvmSA, nil, kM, &euAJB)
+var scwfk = s(&icwfk, &mcwfk, nil, kT, &ecwfk)
+var swEvf = f("timeoutMinutes", &pInteger, nil, nil, ki, &ewEvf)
+var sDZEM = f("crossAccountRole", &iXW48, nil, nil, ks, &eDZEM)
+var suynT = f("externalId", &pString, nil, nil, ks, &euynT)
+var sMZje = f("globalClusterIdentifier", &i2VUs, nil, nil, ks, &eMZje)
+var srMjo = f("regionDatabaseClusterArns", &iOquL, &mOquL, nil, kM, &erMjo)
+var scmJc = f("targetPercent", &pInteger, nil, nil, ki, &ecmJc)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sj1Jp = s(&ij1Jp, &mj1Jp, nil, kT, &ej1Jp)
+var sCvk8 = f("timeoutMinutes", &pInteger, nil, nil, ki, &eCvk8)
+var sWKLV = f("lambdas", &iknGF, &mknGF, nil, kL, &eWKLV)
+var sxBnX = f("retryIntervalMinutes", &pFloat, nil, nil, kf, &exBnX)
+var shpDt = f("regionToRun", &iAhkF, &mAhkF, nil, ke, &ehpDt)
+var saMM2 = f("ungraceful", &i1IwC, &m1IwC, nil, kT, &eaMM2)
+var sZKRA = s(&iZKRA, nil, nil, ks, &eZKRA)
+var s5MOr = s(&i5MOr, &m5MOr, nil, kL, &e5MOr)
+var sYcmN = f("member", &iZKRA, nil, nil, ks, &eYcmN)
+var sqWlm = s(&iqWlm, &mqWlm, nil, kT, &eqWlm)
+var sBjpE = f("timeoutMinutes", &pInteger, nil, nil, ki, &eBjpE)
+var szVkI = f("crossAccountRole", &iXW48, nil, nil, ks, &ezVkI)
+var saVlB = f("externalId", &pString, nil, nil, ks, &eaVlB)
+var stXSw = f("behavior", &ipO8h, &mpO8h, nil, ke, &etXSw)
+var sqX5k = f("ungraceful", &ievHi, &mevHi, nil, kT, &eqX5k)
+var sJEkH = f("globalClusterIdentifier", &ig6LI, nil, nil, ks, &eJEkH)
+var sa1ft = f("databaseClusterArns", &i5MOr, &m5MOr, nil, kL, &ea1ft)
+var spO8h = s(&ipO8h, &mpO8h, nil, ke, &epO8h)
+var spXfn = f("SWITCHOVER_ONLY", &pUnit, nil, nil, kT, &epXfn)
+var sWlAW = f("FAILOVER", &pUnit, nil, nil, kT, &eWlAW)
+var sg6LI = s(&ig6LI, nil, nil, ks, &eg6LI)
+var sevHi = s(&ievHi, &mevHi, nil, kT, &eevHi)
+var slZoR = f("ungraceful", &i8qeB, &m8qeB, nil, ke, &elZoR)
+var s8qeB = s(&i8qeB, &m8qeB, nil, ke, &e8qeB)
+var sGMji = f("FAILOVER", &pUnit, nil, nil, kT, &eGMji)
+var s56P8 = s(&i56P8, nil, nil, ks, &e56P8)
+var sFfZP = s(&iFfZP, &mFfZP, nil, kT, &eFfZP)
+var svP3H = f("timeoutMinutes", &pInteger, nil, nil, ki, &evP3H)
+var su5hp = f("asgs", &iiLGP, &miLGP, nil, kL, &eu5hp)
+var sHYMu = f("ungraceful", &ibvv6, &mbvv6, nil, kT, &eHYMu)
+var s8BkA = f("targetPercent", &pInteger, nil, nil, ki, &e8BkA)
+var snSSd = f("capacityMonitoringApproach", &itlMH, &mtlMH, nil, ke, &enSSd)
+var si8jh = f("waitELBTargetGroupHealthy", &iYwMJ, &mYwMJ, nil, ke, &ei8jh)
+var stlMH = s(&itlMH, &mtlMH, nil, ke, &etlMH)
+var s0L7F = f("SAMPLED_MAX_IN_LAST_24_HOURS", &pUnit, nil, nil, kT, &e0L7F)
+var sXdjp = f("AUTOSCALING_MAX_IN_LAST_24_HOURS", &pUnit, nil, nil, kT, &eXdjp)
+var sbvv6 = s(&ibvv6, &mbvv6, nil, kT, &ebvv6)
+var saIZ9 = f("minimumSuccessPercentage", &pInteger, nil, nil, ki, &eaIZ9)
+var sAw1R = s(&iAw1R, &mAw1R, nil, kT, &eAw1R)
+var sthnm = f("timeoutMinutes", &pInteger, nil, nil, ki, &ethnm)
+var sqeEr = f("services", &i8Byh, &m8Byh, nil, kL, &eqeEr)
+var sPGbf = f("ungraceful", &ijMSb, &mjMSb, nil, kT, &ePGbf)
+var sSNoJ = f("targetPercent", &pInteger, nil, nil, ki, &eSNoJ)
+var s1GY8 = f("capacityMonitoringApproach", &itEPO, &mtEPO, nil, ke, &e1GY8)
+var sonJN = f("waitELBTargetGroupHealthy", &iYwMJ, &mYwMJ, nil, ke, &eonJN)
+var stEPO = s(&itEPO, &mtEPO, nil, ke, &etEPO)
+var svRbC = f("SAMPLED_MAX_IN_LAST_24_HOURS", &pUnit, nil, nil, kT, &evRbC)
+var sdJPN = f("CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS", &pUnit, nil, nil, kT, &edJPN)
+var stT6N = s(&itT6N, nil, nil, ks, &etT6N)
+var sNiZk = s(&iNiZk, nil, nil, ks, &eNiZk)
+var sjMSb = s(&ijMSb, &mjMSb, nil, kT, &ejMSb)
+var sOnaz = f("minimumSuccessPercentage", &pInteger, nil, nil, ki, &eOnaz)
+var sCEVr = s(&iCEVr, &mCEVr, nil, ke, &eCEVr)
+var sTfuD = f("SAMPLED_MAX_IN_LAST_24_HOURS", &pUnit, nil, nil, kT, &eTfuD)
+var sJ0uj = s(&iJ0uj, &mJ0uj, nil, kT, &eJ0uj)
+var s7jKP = f("crossAccountRole", &iXW48, nil, nil, ks, &e7jKP)
+var sykvt = f("externalId", &pString, nil, nil, ks, &eykvt)
+var s4epF = f("clusterArn", &i2B34, nil, nil, ks, &e4epF)
+var s2B34 = s(&i2B34, nil, nil, ks, &e2B34)
+var sfppW = s(&ifppW, &mfppW, nil, kL, &efppW)
+var slfix = f("member", &iJ0uj, &mJ0uj, nil, kT, &elfix)
+var sse5S = s(&ise5S, &mse5S, nil, kT, &ese5S)
+var sus27 = f("timeoutMinutes", &pInteger, nil, nil, ki, &eus27)
+var soO3E = f("kubernetesResourceType", &iAWQl, &mAWQl, nil, kT, &eoO3E)
+var s13lD = f("scalingResources", &iWXu8, &mWXu8, nil, kL, &e13lD)
+var sKrd5 = f("eksClusters", &ifppW, &mfppW, nil, kL, &eKrd5)
+var saDFM = f("ungraceful", &i8NFn, &m8NFn, nil, kT, &eaDFM)
+var shRcX = f("targetPercent", &pInteger, nil, nil, ki, &ehRcX)
+var sHHPu = f("capacityMonitoringApproach", &iCEVr, &mCEVr, nil, ke, &eHHPu)
+var s8NFn = s(&i8NFn, &m8NFn, nil, kT, &e8NFn)
+var sL4w5 = f("minimumSuccessPercentage", &pInteger, nil, nil, ki, &eL4w5)
+var sRK2p = s(&iRK2p, &mRK2p, nil, ke, &eRK2p)
+var sKt1s = f("PASSED", &pUnit, nil, nil, kT, &eKt1s)
+var shRIG = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &ehRIG)
+var sicq5 = f("PENDING_EVALUATION", &pUnit, nil, nil, kT, &eicq5)
+var sJuVP = f("UNKNOWN", &pUnit, nil, nil, kT, &eJuVP)
+var syo9s = s(&iyo9s, &myo9s, nil, kT, &eyo9s)
+var sP0uh = f("crossAccountRole", &iXW48, nil, nil, ks, &eP0uh)
+var sZKGq = f("externalId", &pString, nil, nil, ks, &eZKGq)
+var svjBf = f("arn", &ifcck, nil, nil, ks, &evjBf)
+var sGUI1 = s(&iGUI1, &mGUI1, nil, ke, &eGUI1)
+var sZMLw = f("ENABLE", &pUnit, nil, nil, kT, &eZMLw)
+var s5NGx = f("DISABLE", &pUnit, nil, nil, kT, &e5NGx)
+var sfcck = s(&ifcck, nil, nil, ks, &efcck)
+var s7rQr = s(&i7rQr, &m7rQr, nil, ke, &e7rQr)
+var seIAJ = f("ACTIVATE", &pUnit, nil, nil, kT, &eeIAJ)
+var sP9FE = f("DEACTIVATE", &pUnit, nil, nil, kT, &eP9FE)
+var sHNS2 = f("POST_RECOVERY", &pUnit, nil, nil, kT, &eHNS2)
+var szenJ = s(&izenJ, &mzenJ, nil, kT, &ezenJ)
+var sEIAS = f("timeoutMinutes", &pInteger, nil, nil, ki, &eEIAS)
+var s0oPW = f("approvalRole", &iRsV6, nil, nil, ks, &e0oPW)
+var sfMxU = s(&ifMxU, &mfMxU, nil, kU, &efMxU)
+var suG5B = f("customActionLambdaConfig", &ij1Jp, &mj1Jp, nil, kT, &euG5B)
+var sUUkx = f("ec2AsgCapacityIncreaseConfig", &iFfZP, &mFfZP, nil, kT, &eUUkx)
+var sWb3r = f("executionApprovalConfig", &izenJ, &mzenJ, nil, kT, &eWb3r)
+var sLrmc = f("arcRoutingControlConfig", &i0rQi, &m0rQi, nil, kT, &eLrmc)
+var sIcsZ = f("globalAuroraConfig", &iT4UL, &mT4UL, nil, kT, &eIcsZ)
+var sJR9T = f("parallelConfig", &iVk1u, &mVk1u, nil, kT, &eJR9T)
+var sJqz2 = f("regionSwitchPlanConfig", &igDBZ, &mgDBZ, nil, kT, &eJqz2)
+var sbhkO = f("ecsCapacityIncreaseConfig", &iAw1R, &mAw1R, nil, kT, &ebhkO)
+var snSfa = f("eksResourceScalingConfig", &ise5S, &mse5S, nil, kT, &enSfa)
+var sHv4H = f("route53HealthCheckConfig", &igCmf, &mgCmf, nil, kT, &eHv4H)
+var s9ZQ7 = f("documentDbConfig", &iqWlm, &mqWlm, nil, kT, &e9ZQ7)
+var s04S5 = f("rdsPromoteReadReplicaConfig", &izGOX, &mzGOX, nil, kT, &e04S5)
+var skK7k = f("rdsCreateCrossRegionReadReplicaConfig", &iV4Sb, &mV4Sb, nil, kT, &ekK7k)
+var szlnV = f("lambdaEventSourceMappingConfig", &iM13M, &mM13M, nil, kT, &ezlnV)
+var sMfzR = f("auroraServerlessScalingConfig", &icwfk, &mcwfk, nil, kT, &eMfzR)
+var sQ8OR = f("auroraProvisionedScalingConfig", &itvaP, &mtvaP, nil, kT, &eQ8OR)
+var sQ40o = f("neptuneGlobalDatabaseConfig", &iaHOl, &maHOl, nil, kT, &eQ40o)
+var sv3k6 = f("rdsSwitchoverReadReplicaConfig", &iYEWx, &mYEWx, nil, kT, &ev3k6)
+var sE1Bg = f("ssmSendCommandConfig", &i0qnG, &m0qnG, nil, kT, &eE1Bg)
+var sagpf = s(&iagpf, &magpf, nil, ke, &eagpf)
+var shJmI = f("CUSTOM_ACTION_LAMBDA", &pUnit, nil, nil, kT, &ehJmI)
+var sU2y3 = f("EXECUTION_APPROVAL", &pUnit, nil, nil, kT, &eU2y3)
+var sp9de = f("AURORA", &pUnit, nil, nil, kT, &ep9de)
+var s4ovp = f("EC2_ASG", &pUnit, nil, nil, kT, &e4ovp)
+var sZ5CQ = f("ROUTING_CONTROL", &pUnit, nil, nil, kT, &eZ5CQ)
+var sRQ4M = f("REGION_SWITCH", &pUnit, nil, nil, kT, &eRQ4M)
+var sPadw = f("PARALLEL", &pUnit, nil, nil, kT, &ePadw)
+var shZtw = f("ECS", &pUnit, nil, nil, kT, &ehZtw)
+var swrnD = f("EKS_RESOURCE_SCALING", &pUnit, nil, nil, kT, &ewrnD)
+var sgwHG = f("ROUTE53_HEALTH_CHECK", &pUnit, nil, nil, kT, &egwHG)
+var sEH7X = f("DOCUMENTDB", &pUnit, nil, nil, kT, &eEH7X)
+var szuTQ = f("RDS_PROMOTE_READ_REPLICA", &pUnit, nil, nil, kT, &ezuTQ)
+var sJECb = f("RDS_CREATE_CROSS_REGION_REPLICA", &pUnit, nil, nil, kT, &eJECb)
+var sULDG = f("LAMBDA_EVENT_SOURCE_MAPPING", &pUnit, nil, nil, kT, &eULDG)
+var se3RP = f("AURORA_SERVERLESS_SCALING", &pUnit, nil, nil, kT, &ee3RP)
+var sb3X7 = f("AURORA_PROVISIONED_SCALING", &pUnit, nil, nil, kT, &eb3X7)
+var sJNxW = f("NEPTUNE", &pUnit, nil, nil, kT, &eJNxW)
+var sMsH0 = f("RDS_SWITCHOVER_READ_REPLICA", &pUnit, nil, nil, kT, &eMsH0)
+var sFQiV = f("SSM_SEND_COMMAND", &pUnit, nil, nil, kT, &eFQiV)
+var sMEdu = s(&iMEdu, nil, nil, ks, &eMEdu)
+var ssdSx = s(&isdSx, &msdSx, nil, kT, &esdSx)
+var srtsm = f("timestamp", &pTimestamp, nil, nil, kt, &ertsm)
+var s8RBw = f("type", &iEpTk, &mEpTk, nil, ke, &e8RBw)
+var sXh8R = f("stepName", &i2D9i, nil, nil, ks, &eXh8R)
+var s1f9F = f("executionBlockType", &iagpf, &magpf, nil, ke, &e1f9F)
+var skUT4 = f("resources", &isDox, &msDox, nil, kL, &ekUT4)
+var sCTU8 = f("error", &pString, nil, nil, ks, &eCTU8)
+var sppnk = f("description", &pString, nil, nil, ks, &eppnk)
+var sOnqW = f("eventId", &pString, nil, nil, ks, &eOnqW)
+var sgNs1 = f("previousEventId", &pString, nil, nil, ks, &egNs1)
+var sXip5 = s(&iXip5, &mXip5, nil, kL, &eXip5)
+var sh4KZ = f("member", &isdSx, &msdSx, nil, kT, &eh4KZ)
+var sEpTk = s(&iEpTk, &mEpTk, nil, ke, &eEpTk)
+var sqxEG = f("UNKNOWN", &pUnit, nil, nil, kT, &eqxEG)
+var sPiWu = f("EXECUTION_PENDING", &pUnit, nil, nil, kT, &ePiWu)
+var stzKW = f("EXECUTION_STARTED", &pUnit, nil, nil, kT, &etzKW)
+var ssddi = f("EXECUTION_SUCCEEDED", &pUnit, nil, nil, kT, &esddi)
+var sJF1q = f("EXECUTION_FAILED", &pUnit, nil, nil, kT, &eJF1q)
+var suoAj = f("EXECUTION_PAUSING", &pUnit, nil, nil, kT, &euoAj)
+var sETCh = f("EXECUTION_PAUSED", &pUnit, nil, nil, kT, &eETCh)
+var snz56 = f("EXECUTION_CANCELING", &pUnit, nil, nil, kT, &enz56)
+var s5ZSK = f("EXECUTION_CANCELED", &pUnit, nil, nil, kT, &e5ZSK)
+var sP8eP = f("EXECUTION_PENDING_APPROVAL", &pUnit, nil, nil, kT, &eP8eP)
+var suPl5 = f("EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL", &pUnit, nil, nil, kT, &euPl5)
+var sDU5e = f("EXECUTION_BEHAVIOR_CHANGED_TO_GRACEFUL", &pUnit, nil, nil, kT, &eDU5e)
+var s8hWD = f("EXECUTION_PENDING_CHILD_PLAN_MANUAL_APPROVAL", &pUnit, nil, nil, kT, &e8hWD)
+var spL7t = f("EXECUTION_SUCCESS_MONITORING_APPLICATION_HEALTH", &pUnit, nil, nil, kT, &epL7t)
+var syKw6 = f("STEP_STARTED", &pUnit, nil, nil, kT, &eyKw6)
+var sVFLb = f("STEP_UPDATE", &pUnit, nil, nil, kT, &eVFLb)
+var s4sH5 = f("STEP_SUCCEEDED", &pUnit, nil, nil, kT, &e4sH5)
+var s4g3a = f("STEP_FAILED", &pUnit, nil, nil, kT, &e4g3a)
+var s2hIm = f("STEP_SKIPPED", &pUnit, nil, nil, kT, &e2hIm)
+var s6zQY = f("STEP_PAUSED_BY_ERROR", &pUnit, nil, nil, kT, &e6zQY)
+var sw0Ay = f("STEP_PAUSED_BY_OPERATOR", &pUnit, nil, nil, kT, &ew0Ay)
+var sicRU = f("STEP_CANCELED", &pUnit, nil, nil, kT, &eicRU)
+var sfgTE = f("STEP_PENDING_APPROVAL", &pUnit, nil, nil, kT, &efgTE)
+var skqVZ = f("STEP_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL", &pUnit, nil, nil, kT, &ekqVZ)
+var sObMf = f("STEP_PENDING_APPLICATION_HEALTH_MONITOR", &pUnit, nil, nil, kT, &eObMf)
+var sMpTd = f("PLAN_EVALUATION_WARNING", &pUnit, nil, nil, kT, &eMpTd)
+var sB34E = s(&iB34E, nil, nil, ks, &eB34E)
+var swbR3 = s(&iwbR3, &mwbR3, nil, ke, &ewbR3)
+var sTsLs = f("GRACEFUL", &pUnit, nil, nil, kT, &eTsLs)
+var s8vLQ = f("UNGRACEFUL", &pUnit, nil, nil, kT, &e8vLQ)
+var sii3A = s(&iii3A, &mii3A, nil, ke, &eii3A)
+var syxAI = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eyxAI)
+var spsRH = f("PAUSED_BY_FAILED_STEP", &pUnit, nil, nil, kT, &epsRH)
+var sdfZr = f("PAUSED_BY_OPERATOR", &pUnit, nil, nil, kT, &edfZr)
+var so9lG = f("COMPLETED", &pUnit, nil, nil, kT, &eo9lG)
+var s4VE4 = f("COMPLETED_WITH_EXCEPTIONS", &pUnit, nil, nil, kT, &e4VE4)
+var sIE5g = f("CANCELLED", &pUnit, nil, nil, kT, &eIE5g)
+var s5rn8 = f("PLAN_EXECUTION_TIMED_OUT", &pUnit, nil, nil, kT, &e5rn8)
+var syMZ6 = f("PENDING_MANUAL_APPROVAL", &pUnit, nil, nil, kT, &eyMZ6)
+var sk3RL = f("FAILED", &pUnit, nil, nil, kT, &ek3RL)
+var shosg = f("PENDING", &pUnit, nil, nil, kT, &ehosg)
+var sguBo = f("COMPLETED_MONITORING_APPLICATION_HEALTH", &pUnit, nil, nil, kT, &eguBo)
+var sxW4g = s(&ixW4g, &mxW4g, nil, ke, &exW4g)
+var s3NVe = f("INSUFFICIENT_PERMISSIONS", &pUnit, nil, nil, kT, &e3NVe)
+var s702T = f("INVALID_RESOURCE", &pUnit, nil, nil, kT, &e702T)
+var sTtPj = f("CONFIGURATION_ERROR", &pUnit, nil, nil, kT, &eTtPj)
+var sUF5G = s(&iUF5G, &mUF5G, nil, kT, &eUF5G)
+var sNOyT = f("errorCode", &ixW4g, &mxW4g, nil, ke, &eNOyT)
+var shrdU = f("errorMessage", &pString, nil, nil, ks, &ehrdU)
+var s7V8L = s(&i7V8L, &m7V8L, nil, kT, &e7V8L)
+var spDDm = f("reportGenerationTime", &pTimestamp, nil, nil, kt, &epDDm)
+var sEErk = f("reportOutput", &imJMm, &mmJMm, nil, kU, &eEErk)
+var sMp33 = s(&iMp33, &mMp33, nil, kL, &eMp33)
+var sQVJe = f("member", &i7V8L, &m7V8L, nil, kT, &eQVJe)
+var sjwA2 = s(&ijwA2, nil, nil, ki, &ejwA2)
+var sT4UL = s(&iT4UL, &mT4UL, nil, kT, &eT4UL)
+var swVJl = f("timeoutMinutes", &pInteger, nil, nil, ki, &ewVJl)
+var s0fRl = f("crossAccountRole", &iXW48, nil, nil, ks, &e0fRl)
+var sFasc = f("externalId", &pString, nil, nil, ks, &eFasc)
+var sCfSE = f("behavior", &iKo9c, &mKo9c, nil, ke, &eCfSE)
+var sVf41 = f("ungraceful", &i87Pr, &m87Pr, nil, kT, &eVf41)
+var sHlAq = f("globalClusterIdentifier", &i2VUs, nil, nil, ks, &eHlAq)
+var sWRq0 = f("databaseClusterArns", &iG3pT, &mG3pT, nil, kL, &eWRq0)
+var sKo9c = s(&iKo9c, &mKo9c, nil, ke, &eKo9c)
+var sO3kN = f("SWITCHOVER_ONLY", &pUnit, nil, nil, kT, &eO3kN)
+var sq3cZ = f("FAILOVER", &pUnit, nil, nil, kT, &eq3cZ)
+var s87Pr = s(&i87Pr, &m87Pr, nil, kT, &e87Pr)
+var s4uHv = f("ungraceful", &iKLfw, &mKLfw, nil, ke, &e4uHv)
+var sKLfw = s(&iKLfw, &mKLfw, nil, ke, &eKLfw)
+var sGt36 = f("FAILOVER", &pUnit, nil, nil, kT, &eGt36)
+var s2VUs = s(&i2VUs, nil, nil, ks, &e2VUs)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var szPgR = s(&izPgR, &mzPgR, &t3, kT, &ezPgR)
+var s42fk = f("message", &pString, nil, nil, ks, &e42fk)
+var secdE = s(&iecdE, &mecdE, &t3, kT, &eecdE)
+var sEGGv = f("message", &pString, nil, nil, ks, &eEGGv)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s9orH = s(&i9orH, nil, nil, ks, &e9orH)
+var sAWQl = s(&iAWQl, &mAWQl, nil, kT, &eAWQl)
+var sPjWM = f("apiVersion", &pString, nil, nil, ks, &ePjWM)
+var srzx9 = f("kind", &pString, nil, nil, ks, &erzx9)
+var sQHDD = s(&iQHDD, &mQHDD, nil, kM, &eQHDD)
+var s8i6R = f("key", &pString, nil, nil, ks, &e8i6R)
+var svAZH = f("value", &ivVeF, &mvVeF, nil, kM, &evAZH)
+var sWXu8 = s(&iWXu8, &mWXu8, nil, kL, &eWXu8)
+var sqjYX = f("member", &iQHDD, &mQHDD, nil, kM, &eqjYX)
+var s2MPH = s(&i2MPH, &m2MPH, nil, kT, &e2MPH)
+var sDgr5 = f("namespace", &i9orH, nil, nil, ks, &eDgr5)
+var sfPcq = f("name", &pString, nil, nil, ks, &efPcq)
+var syOYM = f("hpaName", &pString, nil, nil, ks, &eyOYM)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sM13M = s(&iM13M, &mM13M, nil, kT, &eM13M)
+var sfxl7 = f("timeoutMinutes", &pInteger, nil, nil, ki, &efxl7)
+var swYCw = f("action", &iGUI1, &mGUI1, nil, ke, &ewYCw)
+var sJEPw = f("regionEventSourceMappings", &iaW4L, &maW4L, nil, kM, &eJEPw)
+var sm5TE = f("ungraceful", &iq894, &mq894, nil, kT, &em5TE)
+var sq894 = s(&iq894, &mq894, nil, kT, &eq894)
+var s9ikv = f("behavior", &iQVif, &mQVif, nil, ke, &e9ikv)
+var sQVif = s(&iQVif, &mQVif, nil, ke, &eQVif)
+var smtaO = f("SKIP", &pUnit, nil, nil, kT, &emtaO)
+var sknGF = s(&iknGF, &mknGF, nil, kL, &eknGF)
+var sbXyk = f("member", &ieFKs, &meFKs, nil, kT, &ebXyk)
+var s9U6O = s(&i9U6O, nil, &t5, ks, &e9U6O)
+var seFKs = s(&ieFKs, &meFKs, nil, kT, &eeFKs)
+var sNj7p = f("crossAccountRole", &iXW48, nil, nil, ks, &eNj7p)
+var s7hhD = f("externalId", &pString, nil, nil, ks, &e7hhD)
+var ssu6s = f("arn", &iFToF, nil, nil, ks, &esu6s)
+var s6aJO = f("payload", &i9U6O, nil, &t6, ks, &e6aJO)
+var s1IwC = s(&i1IwC, &m1IwC, nil, kT, &e1IwC)
+var sanLD = f("behavior", &igrZF, &mgrZF, nil, ke, &eanLD)
+var sgrZF = s(&igrZF, &mgrZF, nil, ke, &egrZF)
+var sPWiW = f("SKIP", &pUnit, nil, nil, kT, &ePWiW)
+var sagqf = s(&iagqf, nil, nil, ki, &eagqf)
+var s6bFM = s(&i6bFM, nil, nil, ki, &e6bFM)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sIY12 = s(&iIY12, &mIY12, nil, kT, &eIY12)
+var syLEm = f("action", &i7rQr, &m7rQr, nil, ke, &eyLEm)
+var sBHfQ = f("name", &pString, nil, nil, ks, &eBHfQ)
+var sR3LG = s(&iR3LG, nil, nil, ks, &eR3LG)
+var s9vUv = s(&i9vUv, &m9vUv, nil, ke, &e9vUv)
+var sh4ck = f("SWITCHOVER_ONLY", &pUnit, nil, nil, kT, &eh4ck)
+var sFsfi = f("FAILOVER", &pUnit, nil, nil, kT, &eFsfi)
+var s3tAm = s(&i3tAm, nil, nil, ks, &e3tAm)
+var saHOl = s(&iaHOl, &maHOl, nil, kT, &eaHOl)
+var swWyP = f("timeoutMinutes", &pInteger, nil, nil, ki, &ewWyP)
+var sZjR3 = f("crossAccountRole", &iXW48, nil, nil, ks, &eZjR3)
+var sKUIY = f("externalId", &pString, nil, nil, ks, &eKUIY)
+var sdtMs = f("behavior", &i9vUv, &m9vUv, nil, ke, &edtMs)
+var sKf4C = f("ungraceful", &iBYIB, &mBYIB, nil, kT, &eKf4C)
+var sNaPC = f("globalClusterIdentifier", &i3tAm, nil, nil, ks, &eNaPC)
+var sMutI = f("regionDatabaseClusterArns", &ig9ui, &mg9ui, nil, kM, &eMutI)
+var sBYIB = s(&iBYIB, &mBYIB, nil, kT, &eBYIB)
+var sz6Wb = f("ungraceful", &iSK6m, &mSK6m, nil, ke, &ez6Wb)
+var sSK6m = s(&iSK6m, &mSK6m, nil, ke, &eSK6m)
+var ss9L1 = f("FAILOVER", &pUnit, nil, nil, kT, &es9L1)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sVk1u = s(&iVk1u, &mVk1u, nil, kT, &eVk1u)
+var sAKUC = f("steps", &iyszd, &myszd, nil, kL, &eAKUC)
+var sVSrh = s(&iVSrh, &mVSrh, nil, kT, &eVSrh)
+var sVHIZ = f("arn", &i48Kl, nil, nil, ks, &eVHIZ)
+var sYY9D = f("description", &pString, nil, nil, ks, &eYY9D)
+var sIyFF = f("workflows", &i12pd, &m12pd, nil, kL, &eIyFF)
+var sfSVl = f("executionRole", &iXW48, nil, nil, ks, &efSVl)
+var sQfaN = f("recoveryTimeObjectiveMinutes", &pInteger, nil, nil, ki, &eQfaN)
+var se5CK = f("associatedAlarms", &iFJVp, &mFJVp, nil, kM, &ee5CK)
+var sb1iG = f("triggers", &iYVbL, &mYVbL, nil, kL, &eb1iG)
+var sTtVg = f("reportConfiguration", &irWN4, &mrWN4, nil, kT, &eTtVg)
+var sgPsr = f("serviceQuotaChecksEnabled", &pBoolean, nil, nil, kz, &egPsr)
+var sSnmf = f("name", &iT3re, nil, nil, ks, &eSnmf)
+var sMI0f = f("regions", &isdQy, &msdQy, nil, kL, &eMI0f)
+var sP70E = f("recoveryApproach", &i4dvm, &m4dvm, nil, ke, &eP70E)
+var so2vD = f("primaryRegion", &isvEb, nil, nil, ks, &eo2vD)
+var saExg = f("owner", &iB6R6, nil, nil, ks, &eaExg)
+var sDYjE = f("version", &pString, nil, nil, ks, &eDYjE)
+var sJ0Qv = f("updatedAt", &pTimestamp, nil, nil, kt, &eJ0Qv)
+var s48Kl = s(&i48Kl, nil, nil, ks, &e48Kl)
+var sn6rU = s(&in6rU, &mn6rU, nil, kL, &en6rU)
+var sssAM = f("member", &i48Kl, nil, nil, ks, &essAM)
+var sNdpT = s(&iNdpT, &mNdpT, nil, kL, &eNdpT)
+var sGYBx = f("member", &i27df, &m27df, nil, kT, &eGYBx)
+var sT3re = s(&iT3re, nil, nil, ks, &eT3re)
+var sspzt = s(&ispzt, &mspzt, nil, kL, &espzt)
+var sixS1 = f("member", &iXRO5, &mXRO5, nil, kT, &eixS1)
+var sV4Sb = s(&iV4Sb, &mV4Sb, nil, kT, &eV4Sb)
+var sCJuG = f("timeoutMinutes", &pInteger, nil, nil, ki, &eCJuG)
+var sFKBX = f("crossAccountRole", &iXW48, nil, nil, ks, &eFKBX)
+var sqAgF = f("externalId", &pString, nil, nil, ks, &eqAgF)
+var sLVsJ = f("dbInstanceArnMap", &iNw54, &mNw54, nil, kM, &eLVsJ)
+var sLyAM = s(&iLyAM, nil, nil, ks, &eLyAM)
+var sNw54 = s(&iNw54, &mNw54, nil, kM, &eNw54)
+var sWmhJ = f("key", &isvEb, nil, nil, ks, &eWmhJ)
+var s7nGH = f("value", &iLyAM, nil, nil, ks, &e7nGH)
+var szGOX = s(&izGOX, &mzGOX, nil, kT, &ezGOX)
+var smNr6 = f("timeoutMinutes", &pInteger, nil, nil, ki, &emNr6)
+var sYD4S = f("crossAccountRole", &iXW48, nil, nil, ks, &eYD4S)
+var sNxoE = f("externalId", &pString, nil, nil, ks, &eNxoE)
+var sXul9 = f("dbInstanceArnMap", &iNw54, &mNw54, nil, kM, &eXul9)
+var sYEWx = s(&iYEWx, &mYEWx, nil, kT, &eYEWx)
+var suvuo = f("timeoutMinutes", &pInteger, nil, nil, ki, &euvuo)
+var sYSBh = f("crossAccountRole", &iXW48, nil, nil, ks, &eYSBh)
+var saKp7 = f("externalId", &pString, nil, nil, ks, &eaKp7)
+var sN0F9 = f("dbInstanceArnMap", &iNw54, &mNw54, nil, kM, &eN0F9)
+var sJEjQ = f("ungraceful", &im67o, &mm67o, nil, kT, &eJEjQ)
+var sm67o = s(&im67o, &mm67o, nil, kT, &em67o)
+var sULNC = f("ungraceful", &iT5UC, &mT5UC, nil, ke, &eULNC)
+var sT5UC = s(&iT5UC, &mT5UC, nil, ke, &eT5UC)
+var sgxJF = f("PROMOTE_READ_REPLICA", &pUnit, nil, nil, kT, &egxJF)
+var s4dvm = s(&i4dvm, &m4dvm, nil, ke, &e4dvm)
+var s4AnV = f("ACTIVE_ACTIVE", &pUnit, nil, nil, kT, &e4AnV)
+var suy1T = f("ACTIVE_PASSIVE", &pUnit, nil, nil, kT, &euy1T)
+var sOz6k = s(&iOz6k, nil, nil, ks, &eOz6k)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var svVeF = s(&ivVeF, &mvVeF, nil, kM, &evVeF)
+var s0MeE = f("key", &isvEb, nil, nil, ks, &e0MeE)
+var sP4ko = f("value", &i2MPH, &m2MPH, nil, kT, &eP4ko)
+var sUUPd = s(&iUUPd, &mUUPd, nil, kM, &eUUPd)
+var sDXSI = f("key", &pString, nil, nil, ks, &eDXSI)
+var s6TiS = f("value", &iDME8, &mDME8, nil, kL, &e6TiS)
+var sOquL = s(&iOquL, &mOquL, nil, kM, &eOquL)
+var sfUQV = f("key", &isvEb, nil, nil, ks, &efUQV)
+var sw67D = f("value", &iquqe, nil, nil, ks, &ew67D)
+var svmSA = s(&ivmSA, &mvmSA, nil, kM, &evmSA)
+var shn9Z = f("key", &isvEb, nil, nil, ks, &ehn9Z)
+var suQmB = f("value", &iowuN, nil, nil, ks, &euQmB)
+var saW4L = s(&iaW4L, &maW4L, nil, kM, &eaW4L)
+var s7kmV = f("key", &isvEb, nil, nil, ks, &e7kmV)
+var s2p8J = f("value", &iyo9s, &myo9s, nil, kT, &e2p8J)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &isvEb, nil, nil, ks, &eUvp0)
+var sg9ui = s(&ig9ui, &mg9ui, nil, kM, &eg9ui)
+var s1ZgV = f("key", &isvEb, nil, nil, ks, &e1ZgV)
+var sA7kU = f("value", &iR3LG, nil, nil, ks, &eA7kU)
+var sta6r = s(&ita6r, &mta6r, nil, kM, &eta6r)
+var sxJHV = f("key", &isvEb, nil, nil, ks, &exJHV)
+var s5r1p = f("value", &ioPY7, &moPY7, nil, kT, &e5r1p)
+var sgDBZ = s(&igDBZ, &mgDBZ, nil, kT, &egDBZ)
+var sWy54 = f("crossAccountRole", &iXW48, nil, nil, ks, &eWy54)
+var s5aVx = f("externalId", &pString, nil, nil, ks, &e5aVx)
+var sXAuU = f("arn", &i48Kl, nil, nil, ks, &eXAuU)
+var sAhkF = s(&iAhkF, &mAhkF, nil, ke, &eAhkF)
+var sEhra = f("ACTIVATING_REGION", &pUnit, nil, nil, kT, &eEhra)
+var sTcL5 = f("DEACTIVATING_REGION", &pUnit, nil, nil, kT, &eTcL5)
+var sScGa = f("ACTIVE_REGION", &pUnit, nil, nil, kT, &eScGa)
+var sFAyB = f("INACTIVE_REGION", &pUnit, nil, nil, kT, &eFAyB)
+var srWN4 = s(&irWN4, &mrWN4, nil, kT, &erWN4)
+var stTZE = f("reportOutput", &iV78r, &mV78r, nil, kL, &etTZE)
+var smJMm = s(&imJMm, &mmJMm, nil, kU, &emJMm)
+var sEQJC = f("s3ReportOutput", &igtQp, &mgtQp, nil, kT, &eEQJC)
+var s0doP = f("failedReportOutput", &iUF5G, &mUF5G, nil, kT, &e0doP)
+var sqJsv = s(&iqJsv, &mqJsv, nil, kU, &eqJsv)
+var sB78q = f("s3Configuration", &iCaFV, &mCaFV, nil, kT, &eB78q)
+var sV78r = s(&iV78r, &mV78r, nil, kL, &eV78r)
+var sCjm6 = f("member", &iqJsv, &mqJsv, nil, kU, &eCjm6)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &pString, nil, nil, ks, &enxlv)
+var sXRO5 = s(&iXRO5, &mXRO5, nil, kT, &eXRO5)
+var sAbCZ = f("workflow", &iIY12, &mIY12, nil, kT, &eAbCZ)
+var sezCG = f("version", &pString, nil, nil, ks, &eezCG)
+var sDRzM = f("stepName", &i2D9i, nil, nil, ks, &eDRzM)
+var szHeO = f("resourceArn", &iL3Ec, nil, nil, ks, &ezHeO)
+var svIXQ = f("warningStatus", &i5zMW, &m5zMW, nil, ke, &evIXQ)
+var sm8ov = f("warningUpdatedTime", &pTimestamp, nil, nil, kt, &em8ov)
+var swZva = f("warningMessage", &pString, nil, nil, ks, &ewZva)
+var s5zMW = s(&i5zMW, &m5zMW, nil, ke, &e5zMW)
+var suIBm = f("ACTIVE", &pUnit, nil, nil, kT, &euIBm)
+var s9yrH = f("RESOLVED", &pUnit, nil, nil, kT, &e9yrH)
+var swJRi = s(&iwJRi, &mwJRi, &t2, kT, &ewJRi)
+var sJx9J = f("message", &pString, nil, nil, ks, &eJx9J)
+var sXRbv = f("resourceId", &pString, nil, nil, ks, &eXRbv)
+var sOS7m = f("resourceType", &pString, nil, nil, ks, &eOS7m)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s4230 = s(&i4230, &m4230, nil, kT, &e4230)
+var sIaCK = f("hostedZoneId", &inMMH, nil, nil, ks, &eIaCK)
+var s8A3i = f("recordName", &iw7mB, nil, nil, ks, &e8A3i)
+var sbDCY = f("healthCheckId", &ieCKt, nil, nil, ks, &ebDCY)
+var skKP5 = f("status", &iq9bC, &mq9bC, nil, ke, &ekKP5)
+var spFOH = f("region", &isvEb, nil, nil, ks, &epFOH)
+var sgCmf = s(&igCmf, &mgCmf, nil, kT, &egCmf)
+var sMOF7 = f("timeoutMinutes", &pInteger, nil, nil, ki, &eMOF7)
+var sD6wX = f("crossAccountRole", &iXW48, nil, nil, ks, &eD6wX)
+var st0yE = f("externalId", &pString, nil, nil, ks, &et0yE)
+var sqWOi = f("hostedZoneId", &inMMH, nil, nil, ks, &eqWOi)
+var s3ULx = f("recordName", &iw7mB, nil, nil, ks, &e3ULx)
+var si3bN = f("recordSets", &iWhaF, &mWhaF, nil, kL, &ei3bN)
+var seCKt = s(&ieCKt, nil, nil, ks, &eeCKt)
+var sINYV = s(&iINYV, &mINYV, nil, kL, &eINYV)
+var siLyj = f("member", &i4230, &m4230, nil, kT, &eiLyj)
+var sq9bC = s(&iq9bC, &mq9bC, nil, ke, &eq9bC)
+var sBHP2 = f("HEALTHY", &pUnit, nil, nil, kT, &eBHP2)
+var sgsoK = f("UNHEALTHY", &pUnit, nil, nil, kT, &egsoK)
+var sGnCR = f("UNKNOWN", &pUnit, nil, nil, kT, &eGnCR)
+var snMMH = s(&inMMH, nil, nil, ks, &enMMH)
+var sw7mB = s(&iw7mB, nil, nil, ks, &ew7mB)
+var sKPYF = s(&iKPYF, &mKPYF, nil, kT, &eKPYF)
+var s8vSn = f("recordSetIdentifier", &i5E0v, nil, nil, ks, &e8vSn)
+var s1paH = f("region", &isvEb, nil, nil, ks, &e1paH)
+var s5E0v = s(&i5E0v, nil, nil, ks, &e5E0v)
+var sWhaF = s(&iWhaF, &mWhaF, nil, kL, &eWhaF)
+var sJWFw = f("member", &iKPYF, &mKPYF, nil, kT, &eJWFw)
+var sPUdI = s(&iPUdI, nil, nil, ks, &ePUdI)
+var sJ3xr = s(&iJ3xr, &mJ3xr, nil, ke, &eJ3xr)
+var sQS1M = f("ON", &pUnit, nil, nil, kT, &eQS1M)
+var sfIGC = f("OFF", &pUnit, nil, nil, kT, &efIGC)
+var sgtQp = s(&igtQp, &mgtQp, nil, kT, &egtQp)
+var sA3IA = f("s3ObjectKey", &pString, nil, nil, ks, &eA3IA)
+var sCaFV = s(&iCaFV, &mCaFV, nil, kT, &eCaFV)
+var s0OEd = f("bucketPath", &pString, nil, nil, ks, &e0OEd)
+var s8rmV = f("bucketOwner", &iB6R6, nil, nil, ks, &e8rmV)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var sLqjy = f("crossAccountRole", &iXW48, nil, nil, ks, &eLqjy)
+var sKsqR = f("externalId", &pString, nil, nil, ks, &eKsqR)
+var suGSy = f("clusterArn", &itT6N, nil, nil, ks, &euGSy)
+var sn1xE = f("serviceArn", &iNiZk, nil, nil, ks, &en1xE)
+var s8Byh = s(&i8Byh, &m8Byh, nil, kL, &e8Byh)
+var sWS9x = f("member", &iiqQT, &miqQT, nil, kT, &eWS9x)
+var stELJ = s(&itELJ, &mtELJ, nil, ke, &etELJ)
+var sBfTp = f("PENDING", &pUnit, nil, nil, kT, &eBfTp)
+var sc5RO = f("DENIED", &pUnit, nil, nil, kT, &ec5RO)
+var sU4B9 = f("INSUFFICIENT_PERMISSIONS", &pUnit, nil, nil, kT, &eU4B9)
+var seZwQ = f("MAX_REGION_SWITCH_REQUESTS_EXCEEDED", &pUnit, nil, nil, kT, &eeZwQ)
+var sJx0d = f("MAX_ACCOUNT_REQUESTS_EXCEEDED", &pUnit, nil, nil, kT, &eJx0d)
+var sH7Ja = s(&iH7Ja, &mH7Ja, nil, kT, &eH7Ja)
+var s4o7z = f("accountId", &iB6R6, nil, nil, ks, &e4o7z)
+var swzc9 = f("quotaRegion", &isvEb, nil, nil, ks, &ewzc9)
+var sCud7 = f("serviceCode", &pString, nil, nil, ks, &eCud7)
+var sGylK = f("quotaCode", &pString, nil, nil, ks, &eGylK)
+var s5Mtx = f("quotaName", &pString, nil, nil, ks, &e5Mtx)
+var s3lMM = f("status", &itELJ, &mtELJ, nil, ke, &e3lMM)
+var soHrl = f("planArn", &i48Kl, nil, nil, ks, &eoHrl)
+var sGIbR = f("requestId", &pString, nil, nil, ks, &eGIbR)
+var sWIgL = f("caseId", &pString, nil, nil, ks, &eWIgL)
+var sPlsk = f("warningMessage", &pString, nil, nil, ks, &ePlsk)
+var sMAHM = f("lastCheckedAt", &pTimestamp, nil, nil, kt, &eMAHM)
+var sZ2B7 = f("warningCreatedAt", &pTimestamp, nil, nil, kt, &eZ2B7)
+var s4Veb = s(&i4Veb, &m4Veb, nil, kL, &e4Veb)
+var skS99 = f("member", &iH7Ja, &mH7Ja, nil, kT, &ekS99)
+var sRnaL = s(&iRnaL, nil, nil, ks, &eRnaL)
+var soPY7 = s(&ioPY7, &moPY7, nil, kT, &eoPY7)
+var sYmWp = f("crossAccountRole", &iXW48, nil, nil, ks, &eYmWp)
+var sC31m = f("externalId", &pString, nil, nil, ks, &eC31m)
+var sJhNf = f("documentArn", &iRnaL, nil, nil, ks, &eJhNf)
+var sK93c = f("targets", &iwgMJ, &mwgMJ, nil, kL, &eK93c)
+var sAHON = f("parameters", &iNL7e, &mNL7e, nil, kM, &eAHON)
+var shM3K = f("documentVersion", &iW57t, nil, nil, ks, &ehM3K)
+var sNL7e = s(&iNL7e, &mNL7e, nil, kM, &eNL7e)
+var s9Ami = f("key", &ilSS6, nil, nil, ks, &e9Ami)
+var sY8zN = f("value", &iMLtv, &mMLtv, nil, kL, &eY8zN)
+var sW57t = s(&iW57t, nil, nil, ks, &eW57t)
+var slSS6 = s(&ilSS6, nil, nil, ks, &elSS6)
+var skow4 = s(&ikow4, nil, nil, ks, &ekow4)
+var sMLtv = s(&iMLtv, &mMLtv, nil, kL, &eMLtv)
+var sSygv = f("member", &ikow4, nil, nil, ks, &eSygv)
+var s0qnG = s(&i0qnG, &m0qnG, nil, kT, &e0qnG)
+var sitjH = f("timeoutMinutes", &pInteger, nil, nil, ki, &eitjH)
+var snD7S = f("regionDocuments", &ita6r, &mta6r, nil, kM, &enD7S)
+var sh0dl = f("retryIntervalMinutes", &pFloat, nil, nil, kf, &eh0dl)
+var sUyXS = f("ungraceful", &iMcHx, &mMcHx, nil, kT, &eUyXS)
+var sMcHx = s(&iMcHx, &mMcHx, nil, kT, &eMcHx)
+var sliXH = f("behavior", &iOm7k, &mOm7k, nil, ke, &eliXH)
+var sOm7k = s(&iOm7k, &mOm7k, nil, ke, &eOm7k)
+var sz914 = f("SKIP", &pUnit, nil, nil, kT, &ez914)
+var sF7d5 = s(&iF7d5, &mF7d5, nil, kT, &eF7d5)
+var sZ5NI = f("key", &ivcjB, nil, nil, ks, &eZ5NI)
+var smb1Z = f("values", &ik1hQ, &mk1hQ, nil, kL, &emb1Z)
+var svcjB = s(&ivcjB, nil, nil, ks, &evcjB)
+var swgMJ = s(&iwgMJ, &mwgMJ, nil, kL, &ewgMJ)
+var sjiEe = f("member", &iF7d5, &mF7d5, nil, kT, &ejiEe)
+var sdao1 = s(&idao1, nil, nil, ks, &edao1)
+var sk1hQ = s(&ik1hQ, &mk1hQ, nil, kL, &ek1hQ)
+var suIEX = f("member", &idao1, nil, nil, ks, &euIEX)
+var sqqgm = s(&iqqgm, &mqqgm, nil, kT, &eqqgm)
+var sIG9l = f("name", &i2D9i, nil, nil, ks, &eIG9l)
+var sNpFU = f("description", &pString, nil, nil, ks, &eNpFU)
+var suHqi = f("executionBlockConfiguration", &ifMxU, nil, nil, kU, &euHqi)
+var sAiSU = f("executionBlockType", &iagpf, &magpf, nil, ke, &eAiSU)
+var s2D9i = s(&i2D9i, nil, nil, ks, &e2D9i)
+var syszd = s(&iyszd, &myszd, nil, kL, &eyszd)
+var sF80P = f("member", &iqqgm, &mqqgm, nil, kT, &eF80P)
+var sYJdq = s(&iYJdq, &mYJdq, nil, kT, &eYJdq)
+var sbEBA = f("name", &i2D9i, nil, nil, ks, &ebEBA)
+var s2YxG = f("status", &il4Td, &ml4Td, nil, ke, &e2YxG)
+var s12Bn = f("startTime", &pTimestamp, nil, nil, kt, &e12Bn)
+var s8o7b = f("endTime", &pTimestamp, nil, nil, kt, &e8o7b)
+var ss7GK = f("stepMode", &iwbR3, &mwbR3, nil, ke, &es7GK)
+var safWe = s(&iafWe, &mafWe, nil, kL, &eafWe)
+var sW7ua = f("member", &iYJdq, &mYJdq, nil, kT, &eW7ua)
+var sl4Td = s(&il4Td, &ml4Td, nil, ke, &el4Td)
+var seeqA = f("NOT_STARTED", &pUnit, nil, nil, kT, &eeeqA)
+var shCYl = f("RUNNING", &pUnit, nil, nil, kT, &ehCYl)
+var stWLf = f("FAILED", &pUnit, nil, nil, kT, &etWLf)
+var s0TOC = f("COMPLETED", &pUnit, nil, nil, kT, &e0TOC)
+var sDQnh = f("CANCELLED", &pUnit, nil, nil, kT, &eDQnh)
+var sKFKN = f("SKIPPED", &pUnit, nil, nil, kT, &eKFKN)
+var ss9gk = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &es9gk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s7wtH = s(&i7wtH, &m7wtH, nil, kT, &e7wtH)
+var s7yFi = f("description", &pString, nil, nil, ks, &e7yFi)
+var sAqnc = f("targetRegion", &isvEb, nil, nil, ks, &eAqnc)
+var syn4z = f("action", &ib2yr, &mb2yr, nil, ke, &eyn4z)
+var sq7Wz = f("conditions", &iD4FS, &mD4FS, nil, kL, &eq7Wz)
+var so1pJ = f("minDelayMinutesBetweenExecutions", &pInteger, nil, nil, ki, &eo1pJ)
+var sBadQ = s(&iBadQ, &mBadQ, nil, kT, &eBadQ)
+var s4hLV = f("associatedAlarmName", &pString, nil, nil, ks, &e4hLV)
+var sFnRd = f("condition", &ihm08, &mhm08, nil, ke, &eFnRd)
+var sD4FS = s(&iD4FS, &mD4FS, nil, kL, &eD4FS)
+var sfyoI = f("member", &iBadQ, &mBadQ, nil, kT, &efyoI)
+var sYVbL = s(&iYVbL, &mYVbL, nil, kL, &eYVbL)
+var shWKv = f("member", &i7wtH, &m7wtH, nil, kT, &ehWKv)
+var s2y4x = s(&i2y4x, &m2y4x, nil, ke, &e2y4x)
+var sssOH = f("SWITCH_TO_GRACEFUL", &pUnit, nil, nil, kT, &essOH)
+var sQLt5 = f("SWITCH_TO_UNGRACEFUL", &pUnit, nil, nil, kT, &eQLt5)
+var sEV5p = f("PAUSE", &pUnit, nil, nil, kT, &eEV5p)
+var sRGhP = f("RESUME", &pUnit, nil, nil, kT, &eRGhP)
+var sg5FF = s(&ig5FF, &mg5FF, nil, ke, &eg5FF)
+var s8Vwb = f("SWITCH_TO_UNGRACEFUL", &pUnit, nil, nil, kT, &e8Vwb)
+var svHNp = f("SKIP", &pUnit, nil, nil, kT, &evHNp)
+var sYwMJ = s(&iYwMJ, &mYwMJ, nil, ke, &eYwMJ)
+var sWmo8 = f("ENABLED", &pUnit, nil, nil, kT, &eWmo8)
+var s0CEP = f("DISABLED", &pUnit, nil, nil, kT, &e0CEP)
+var ssZG5 = s(&isZG5, &msZG5, nil, kT, &esZG5)
+var s0Kvp = f("steps", &iyszd, &myszd, nil, kL, &e0Kvp)
+var sx5qX = f("workflowTargetAction", &ib2yr, &mb2yr, nil, ke, &ex5qX)
+var s5hFq = f("workflowTargetRegion", &isvEb, nil, nil, ks, &e5hFq)
+var s2O84 = f("workflowDescription", &pString, nil, nil, ks, &e2O84)
+var s12pd = s(&i12pd, &m12pd, nil, kL, &e12pd)
+var sTFfs = f("member", &isZG5, &msZG5, nil, kT, &eTFfs)
+var sb2yr = s(&ib2yr, &mb2yr, nil, ke, &eb2yr)
+var sfsNi = f("ACTIVATE", &pUnit, nil, nil, kT, &efsNi)
+var sJFI9 = f("DEACTIVATE", &pUnit, nil, nil, kT, &eJFI9)
+var suZEz = f("POST_RECOVERY", &pUnit, nil, nil, kT, &euZEz)
+var srrBQ = s(&irrBQ, &mrrBQ, nil, kT, &errBQ)
+var srU2m = f("planArn", &i48Kl, nil, nil, ks, &erU2m)
+var s93j6 = f("executionId", &iB34E, nil, nil, ks, &e93j6)
+var sSGTZ = f("stepName", &i2D9i, nil, nil, ks, &eSGTZ)
+var skkDu = f("approval", &isFeg, &msFeg, nil, ke, &ekkDu)
+var s3HNm = f("comment", &iMEdu, nil, nil, ks, &e3HNm)
+var sBzDE = s(&iBzDE, nil, nil, kT, &eBzDE)
+var sGpSS = s(&iGpSS, &mGpSS, nil, kT, &eGpSS)
+var sRflv = f("planArn", &i48Kl, nil, nil, ks, &eRflv)
+var sjyFP = f("executionId", &iB34E, nil, nil, ks, &ejyFP)
+var suU3i = f("comment", &iMEdu, nil, nil, ks, &euU3i)
+var sQgGB = s(&iQgGB, nil, nil, kT, &eQgGB)
+var sNiVW = s(&iNiVW, &mNiVW, nil, kT, &eNiVW)
+var sAfql = f("description", &pString, nil, nil, ks, &eAfql)
+var sEA5z = f("workflows", &i12pd, &m12pd, nil, kL, &eEA5z)
+var sYINk = f("executionRole", &iXW48, nil, nil, ks, &eYINk)
+var srF5S = f("recoveryTimeObjectiveMinutes", &pInteger, nil, nil, ki, &erF5S)
+var sCw4a = f("associatedAlarms", &iFJVp, &mFJVp, nil, kM, &eCw4a)
+var sYeJp = f("triggers", &iYVbL, &mYVbL, nil, kL, &eYeJp)
+var soAb0 = f("reportConfiguration", &irWN4, &mrWN4, nil, kT, &eoAb0)
+var s3RBD = f("serviceQuotaChecksEnabled", &pBoolean, nil, nil, kz, &e3RBD)
+var sTsJM = f("name", &iT3re, nil, nil, ks, &eTsJM)
+var shHtk = f("regions", &isdQy, &msdQy, nil, kL, &ehHtk)
+var sIIYB = f("recoveryApproach", &i4dvm, &m4dvm, nil, ke, &eIIYB)
+var s7f3d = f("primaryRegion", &isvEb, nil, nil, ks, &e7f3d)
+var stU2u = f("tags", &ioKcR, &moKcR, nil, kM, &etU2u)
+var sJFS8 = s(&iJFS8, &mJFS8, nil, kT, &eJFS8)
+var sT0SV = f("plan", &iVSrh, &mVSrh, nil, kT, &eT0SV)
+var s74dK = s(&i74dK, &m74dK, nil, kT, &e74dK)
+var sAAWu = f("arn", &i48Kl, nil, nil, ks, &eAAWu)
+var sywo7 = s(&iywo7, nil, nil, kT, &eywo7)
+var sWiIW = s(&iWiIW, &mWiIW, nil, kT, &eWiIW)
+var sNQtZ = f("planArn", &i48Kl, nil, nil, ks, &eNQtZ)
+var sJ1zH = f("maxResults", &iXYwW, nil, nil, ki, &eJ1zH)
+var sHoYI = f("nextToken", &iEW8R, nil, nil, ks, &eHoYI)
+var sabup = s(&iabup, &mabup, nil, kT, &eabup)
+var sSY1y = f("planArn", &i48Kl, nil, nil, ks, &eSY1y)
+var sjjuB = f("lastEvaluationTime", &pTimestamp, nil, nil, kt, &ejjuB)
+var sLlXA = f("lastEvaluatedVersion", &pString, nil, nil, ks, &eLlXA)
+var sOK2N = f("region", &isvEb, nil, nil, ks, &eOK2N)
+var sHtG2 = f("evaluationState", &iRK2p, &mRK2p, nil, ke, &eHtG2)
+var sfHvs = f("warnings", &ispzt, &mspzt, nil, kL, &efHvs)
+var sW1dV = f("nextToken", &iEW8R, nil, nil, ks, &eW1dV)
+var sbvvG = s(&ibvvG, &mbvvG, nil, kT, &ebvvG)
+var shc4q = f("planArn", &i48Kl, nil, nil, ks, &ehc4q)
+var sk3ak = f("executionId", &iB34E, nil, nil, ks, &ek3ak)
+var slHOz = f("maxResults", &ijwA2, nil, nil, ki, &elHOz)
+var s7BRQ = f("nextToken", &pString, nil, nil, ks, &e7BRQ)
+var sUIDY = s(&iUIDY, &mUIDY, nil, kT, &eUIDY)
+var sn0aB = f("planArn", &i48Kl, nil, nil, ks, &en0aB)
+var smXl0 = f("executionId", &iB34E, nil, nil, ks, &emXl0)
+var sxlSo = f("version", &pString, nil, nil, ks, &exlSo)
+var sZRVg = f("updatedAt", &pTimestamp, nil, nil, kt, &eZRVg)
+var sP7WQ = f("comment", &pString, nil, nil, ks, &eP7WQ)
+var suQSC = f("startTime", &pTimestamp, nil, nil, kt, &euQSC)
+var sq1sW = f("endTime", &pTimestamp, nil, nil, kt, &eq1sW)
+var s3fnx = f("mode", &iwbR3, &mwbR3, nil, ke, &e3fnx)
+var sf5eA = f("executionState", &iii3A, &mii3A, nil, ke, &ef5eA)
+var sfD7Z = f("executionAction", &i7rQr, &m7rQr, nil, ke, &efD7Z)
+var soVId = f("executionRegion", &pString, nil, nil, ks, &eoVId)
+var sy9Nw = f("recoveryExecutionId", &pString, nil, nil, ks, &ey9Nw)
+var sxbxJ = f("stepStates", &iafWe, &mafWe, nil, kL, &exbxJ)
+var sSpHN = f("plan", &iVSrh, &mVSrh, nil, kT, &eSpHN)
+var sho4c = f("actualRecoveryTime", &i56P8, nil, nil, ks, &eho4c)
+var sHnqu = f("generatedReportDetails", &iMp33, &mMp33, nil, kL, &eHnqu)
+var stJSM = f("nextToken", &pString, nil, nil, ks, &etJSM)
+var sZx2J = s(&iZx2J, &mZx2J, nil, kT, &eZx2J)
+var sHws5 = f("arn", &i48Kl, nil, nil, ks, &eHws5)
+var sjD9i = s(&ijD9i, &mjD9i, nil, kT, &ejD9i)
+var sed9z = f("arn", &i48Kl, nil, nil, ks, &eed9z)
+var swGzY = s(&iwGzY, &mwGzY, nil, kT, &ewGzY)
+var syAW8 = f("plan", &iVSrh, &mVSrh, nil, kT, &eyAW8)
+var sNbNJ = s(&iNbNJ, &mNbNJ, nil, kT, &eNbNJ)
+var sJG2L = f("plan", &iVSrh, &mVSrh, nil, kT, &eJG2L)
+var s8HN5 = s(&i8HN5, &m8HN5, nil, kT, &e8HN5)
+var sf6zX = f("planArn", &i48Kl, nil, nil, ks, &ef6zX)
+var sN1lj = f("executionId", &iB34E, nil, nil, ks, &eN1lj)
+var sY0Hj = f("maxResults", &iagqf, nil, nil, ki, &eY0Hj)
+var sqEt6 = f("nextToken", &pString, nil, nil, ks, &eqEt6)
+var s6iHd = f("name", &i2D9i, nil, nil, ks, &e6iHd)
+var sCp3q = s(&iCp3q, &mCp3q, nil, kT, &eCp3q)
+var sc7Ss = f("items", &iXip5, &mXip5, nil, kL, &ec7Ss)
+var sZ9cS = f("nextToken", &pString, nil, nil, ks, &eZ9cS)
+var sTHhn = s(&iTHhn, &mTHhn, nil, kT, &eTHhn)
+var sIxEy = f("planArn", &i48Kl, nil, nil, ks, &eIxEy)
+var sCMii = f("maxResults", &i6bFM, nil, nil, ki, &eCMii)
+var sZ7on = f("nextToken", &pString, nil, nil, ks, &eZ7on)
+var sMsqx = f("state", &iii3A, &mii3A, nil, ke, &eMsqx)
+var sfz1k = s(&ifz1k, &mfz1k, nil, kT, &efz1k)
+var sKEhY = f("items", &ilqhN, &mlqhN, nil, kL, &eKEhY)
+var sHD48 = f("nextToken", &pString, nil, nil, ks, &eHD48)
+var sbugO = s(&ibugO, &mbugO, nil, kT, &ebugO)
+var sPwd4 = f("maxResults", &iXYwW, nil, nil, ki, &ePwd4)
+var sYzjA = f("nextToken", &iEW8R, nil, nil, ks, &eYzjA)
+var sn6bb = s(&in6bb, &mn6bb, nil, kT, &en6bb)
+var sXfwq = f("maxResults", &iXYwW, nil, nil, ki, &eXfwq)
+var sSElc = f("nextToken", &iEW8R, nil, nil, ks, &eSElc)
+var srhhC = s(&irhhC, &mrhhC, nil, kT, &erhhC)
+var sndnV = f("plans", &iNdpT, &mNdpT, nil, kL, &endnV)
+var s2r2k = f("nextToken", &iEW8R, nil, nil, ks, &e2r2k)
+var sTPLq = s(&iTPLq, &mTPLq, nil, kT, &eTPLq)
+var s6GrG = f("plans", &iNdpT, &mNdpT, nil, kL, &e6GrG)
+var sHhGc = f("nextToken", &iEW8R, nil, nil, ks, &eHhGc)
+var syJub = s(&iyJub, &myJub, nil, kT, &eyJub)
+var sCwEz = f("arn", &i48Kl, nil, nil, ks, &eCwEz)
+var sfYUq = f("hostedZoneId", &inMMH, nil, nil, ks, &efYUq)
+var sfmUs = f("recordName", &iw7mB, nil, nil, ks, &efmUs)
+var sSc89 = f("maxResults", &iXYwW, nil, nil, ki, &eSc89)
+var sX1sE = f("nextToken", &iEW8R, nil, nil, ks, &eX1sE)
+var s6VUh = s(&i6VUh, &m6VUh, nil, kT, &e6VUh)
+var spSZM = f("arn", &i48Kl, nil, nil, ks, &epSZM)
+var sSp93 = f("hostedZoneId", &inMMH, nil, nil, ks, &eSp93)
+var saaEC = f("recordName", &iw7mB, nil, nil, ks, &eaaEC)
+var sJz7i = f("maxResults", &iXYwW, nil, nil, ki, &eJz7i)
+var sg9sE = f("nextToken", &iEW8R, nil, nil, ks, &eg9sE)
+var sqfaJ = s(&iqfaJ, &mqfaJ, nil, kT, &eqfaJ)
+var sFzDv = f("healthChecks", &iINYV, &mINYV, nil, kL, &eFzDv)
+var s6nem = f("nextToken", &iEW8R, nil, nil, ks, &e6nem)
+var sf2uz = s(&if2uz, &mf2uz, nil, kT, &ef2uz)
+var sTsgV = f("healthChecks", &iINYV, &mINYV, nil, kL, &eTsgV)
+var srw10 = f("nextToken", &iEW8R, nil, nil, ks, &erw10)
+var sgKV8 = s(&igKV8, &mgKV8, nil, kT, &egKV8)
+var sKKDk = f("planArns", &in6rU, &mn6rU, nil, kL, &eKKDk)
+var s3Vxv = f("maxResults", &iXYwW, nil, nil, ki, &e3Vxv)
+var s82lq = f("nextToken", &iEW8R, nil, nil, ks, &e82lq)
+var sitrP = s(&iitrP, &mitrP, nil, kT, &eitrP)
+var sfz5L = f("serviceQuotaWarningSummaries", &i4Veb, &m4Veb, nil, kL, &efz5L)
+var s3NAS = f("nextToken", &iEW8R, nil, nil, ks, &e3NAS)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &i48Kl, nil, nil, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var s6hp1 = f("resourceTags", &ioKcR, &moKcR, nil, kM, &e6hp1)
+var sku5u = s(&iku5u, &mku5u, nil, kT, &eku5u)
+var s80pX = f("planArn", &i48Kl, nil, nil, ks, &e80pX)
+var sdpCZ = f("targetRegion", &pString, nil, nil, ks, &edpCZ)
+var sa0mM = f("action", &i7rQr, &m7rQr, nil, ke, &ea0mM)
+var sJE3x = f("mode", &iwbR3, &mwbR3, nil, ke, &eJE3x)
+var sJn6U = f("comment", &iMEdu, nil, nil, ks, &eJn6U)
+var sM6wm = f("latestVersion", &pString, nil, nil, ks, &eM6wm)
+var sEG18 = f("recoveryExecutionId", &iOz6k, nil, nil, ks, &eEG18)
+var sA1Gp = f("clientToken", &pString, nil, nil, ks, &eA1Gp)
+var sH2gn = s(&iH2gn, &mH2gn, nil, kT, &eH2gn)
+var snfhO = f("executionId", &iB34E, nil, nil, ks, &enfhO)
+var sSGyu = f("plan", &i48Kl, nil, nil, ks, &eSGyu)
+var sUYr4 = f("planVersion", &pString, nil, nil, ks, &eUYr4)
+var sPAgw = f("activateRegion", &pString, nil, nil, ks, &ePAgw)
+var s6d4J = f("deactivateRegion", &pString, nil, nil, ks, &e6d4J)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &i48Kl, nil, nil, ks, &elf6x)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &i48Kl, nil, nil, ks, &eAU1C)
+var sKM15 = f("resourceTagKeys", &iZ7sN, &mZ7sN, nil, kL, &eKM15)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sqsUb = s(&iqsUb, &mqsUb, nil, kT, &eqsUb)
+var s2BFg = f("planArn", &i48Kl, nil, nil, ks, &e2BFg)
+var snrGB = f("executionId", &iB34E, nil, nil, ks, &enrGB)
+var s3liK = f("action", &i2y4x, &m2y4x, nil, ke, &e3liK)
+var sIX0u = f("comment", &iMEdu, nil, nil, ks, &eIX0u)
+var sLXTM = s(&iLXTM, nil, nil, kT, &eLXTM)
+var sUxgs = s(&iUxgs, &mUxgs, nil, kT, &eUxgs)
+var sofI0 = f("planArn", &i48Kl, nil, nil, ks, &eofI0)
+var siX9G = f("executionId", &iB34E, nil, nil, ks, &eiX9G)
+var saNrz = f("comment", &iMEdu, nil, nil, ks, &eaNrz)
+var sdpCq = f("stepName", &pString, nil, nil, ks, &edpCq)
+var sQQlO = f("actionToTake", &ig5FF, &mg5FF, nil, ke, &eQQlO)
+var s97DA = s(&i97DA, nil, nil, kT, &e97DA)
+var s9SFB = s(&i9SFB, &m9SFB, nil, kT, &e9SFB)
+var snr7e = f("arn", &i48Kl, nil, nil, ks, &enr7e)
+var s8czt = f("description", &pString, nil, nil, ks, &e8czt)
+var semYs = f("workflows", &i12pd, &m12pd, nil, kL, &eemYs)
+var suCeS = f("executionRole", &iXW48, nil, nil, ks, &euCeS)
+var saW7r = f("recoveryTimeObjectiveMinutes", &pInteger, nil, nil, ki, &eaW7r)
+var sWyr8 = f("associatedAlarms", &iFJVp, &mFJVp, nil, kM, &eWyr8)
+var sljQ9 = f("triggers", &iYVbL, &mYVbL, nil, kL, &eljQ9)
+var sxlNn = f("reportConfiguration", &irWN4, &mrWN4, nil, kT, &exlNn)
+var sz4wf = f("serviceQuotaChecksEnabled", &pBoolean, nil, nil, kz, &ez4wf)
+var syVx5 = s(&iyVx5, &myVx5, nil, kT, &eyVx5)
+var s4z9R = f("plan", &iVSrh, &mVSrh, nil, kT, &e4z9R)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	suHqi = f("executionBlockConfiguration", &ifMxU, &mfMxU, nil, kU, &euHqi)
+}
+
+var ApprovePlanExecutionStep = &sb4xh
+
+var CancelPlanExecution = &spEOi
+
+var CreatePlan = &s5LEq
+
+var DeletePlan = &svyaF
+
+var GetPlan = &sqB1a
+
+var GetPlanEvaluationStatus = &st50Z
+
+var GetPlanExecution = &scaDZ
+
+var GetPlanInRegion = &sI0vK
+
+var ListPlanExecutionEvents = &swJCP
+
+var ListPlanExecutions = &seaz8
+
+var ListPlans = &s2qGg
+
+var ListPlansInRegion = &sgzis
+
+var ListRoute53HealthChecks = &sQdPk
+
+var ListRoute53HealthChecksInRegion = &sMYUO
+
+var ListServiceQuotaWarnings = &sp7Os
+
+var ListTagsForResource = &sM9Sf
+
+var StartPlanExecution = &s0aR6
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePlan = &szzh7
+
+var UpdatePlanExecution = &sqc0b
+
+var UpdatePlanExecutionStep = &sET5J
+
+var _ArcRegionSwitch = &s5ggl
+
+var AbbreviatedExecution = &sl8MA
+var AbbreviatedExecution_planArn = &sG0HE
+var AbbreviatedExecution_executionId = &sRAjp
+var AbbreviatedExecution_version = &sXzD4
+var AbbreviatedExecution_updatedAt = &sJ6wU
+var AbbreviatedExecution_comment = &s5MPS
+var AbbreviatedExecution_startTime = &sElf1
+var AbbreviatedExecution_endTime = &srHOg
+var AbbreviatedExecution_mode = &s7Grc
+var AbbreviatedExecution_executionState = &sHI7y
+var AbbreviatedExecution_executionAction = &sKMWA
+var AbbreviatedExecution_executionRegion = &sXBpY
+var AbbreviatedExecution_recoveryExecutionId = &sHDSF
+var AbbreviatedExecution_actualRecoveryTime = &sp3jJ
+
+var _AbbreviatedExecutionsList = &slqhN
+var _AbbreviatedExecutionsList_member = &sEBtH
+
+var AbbreviatedPlan = &s27df
+var AbbreviatedPlan_arn = &s8PBP
+var AbbreviatedPlan_owner = &sUHJS
+var AbbreviatedPlan_name = &sGsnQ
+var AbbreviatedPlan_regions = &sFgVG
+var AbbreviatedPlan_recoveryApproach = &sQxG7
+var AbbreviatedPlan_primaryRegion = &sP6Bv
+var AbbreviatedPlan_version = &snNF5
+var AbbreviatedPlan_updatedAt = &sPcUb
+var AbbreviatedPlan_description = &sPbyh
+var AbbreviatedPlan_executionRole = &sUb9E
+var AbbreviatedPlan_activePlanExecution = &stPej
+var AbbreviatedPlan_recoveryTimeObjectiveMinutes = &sgePN
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var AlarmCondition = &shm08
+var AlarmCondition_RED = &sWOJW
+var AlarmCondition_GREEN = &sxbqo
+
+var AlarmType = &su1w9
+var AlarmType_APPLICATION_HEALTH = &s6ZVs
+var AlarmType_TRIGGER = &szEEd
+
+var Approval = &ssFeg
+var Approval_APPROVE = &sOAEn
+var Approval_DECLINE = &sEYAu
+
+var ArcRoutingControlConfiguration = &s0rQi
+var ArcRoutingControlConfiguration_timeoutMinutes = &sdV0N
+var ArcRoutingControlConfiguration_crossAccountRole = &s5biI
+var ArcRoutingControlConfiguration_externalId = &svwsZ
+var ArcRoutingControlConfiguration_regionAndRoutingControls = &sIRoY
+
+var ArcRoutingControlState = &s0iAs
+var ArcRoutingControlState_routingControlArn = &sfTxJ
+var ArcRoutingControlState_state = &sB6Kx
+
+var _ArcRoutingControlStates = &sDME8
+var _ArcRoutingControlStates_member = &sFIGh
+
+var Asg = &slfFC
+var Asg_crossAccountRole = &sKvLs
+var Asg_externalId = &st0lq
+var Asg_arn = &sa07O
+
+var _AsgArn = &sPc50
+
+var _AsgList = &siLGP
+var _AsgList_member = &skbcB
+
+var AssociatedAlarm = &shypX
+var AssociatedAlarm_crossAccountRole = &sVjMW
+var AssociatedAlarm_externalId = &sRW0K
+var AssociatedAlarm_resourceIdentifier = &skknN
+var AssociatedAlarm_alarmType = &skgXQ
+
+var _AssociatedAlarmMap = &sFJVp
+var _AssociatedAlarmMap_key = &sv7sV
+var _AssociatedAlarmMap_value = &st491
+
+var _AuroraClusterArn = &squqe
+
+var _AuroraClusterArns = &sG3pT
+var _AuroraClusterArns_member = &s9hBt
+
+var _AuroraInstanceArn = &sowuN
+
+var AuroraProvisionedScalingConfiguration = &stvaP
+var AuroraProvisionedScalingConfiguration_timeoutMinutes = &sjKYN
+var AuroraProvisionedScalingConfiguration_crossAccountRole = &sb1tj
+var AuroraProvisionedScalingConfiguration_externalId = &sQCuc
+var AuroraProvisionedScalingConfiguration_globalClusterIdentifier = &sS7VL
+var AuroraProvisionedScalingConfiguration_regionDatabaseClusterArns = &sXYbh
+var AuroraProvisionedScalingConfiguration_instanceArns = &suAJB
+
+var AuroraServerlessScalingConfiguration = &scwfk
+var AuroraServerlessScalingConfiguration_timeoutMinutes = &swEvf
+var AuroraServerlessScalingConfiguration_crossAccountRole = &sDZEM
+var AuroraServerlessScalingConfiguration_externalId = &suynT
+var AuroraServerlessScalingConfiguration_globalClusterIdentifier = &sMZje
+var AuroraServerlessScalingConfiguration_regionDatabaseClusterArns = &srMjo
+var AuroraServerlessScalingConfiguration_targetPercent = &scmJc
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CustomActionLambdaConfiguration = &sj1Jp
+var CustomActionLambdaConfiguration_timeoutMinutes = &sCvk8
+var CustomActionLambdaConfiguration_lambdas = &sWKLV
+var CustomActionLambdaConfiguration_retryIntervalMinutes = &sxBnX
+var CustomActionLambdaConfiguration_regionToRun = &shpDt
+var CustomActionLambdaConfiguration_ungraceful = &saMM2
+
+var _DocumentDbClusterArn = &sZKRA
+
+var _DocumentDbClusterArns = &s5MOr
+var _DocumentDbClusterArns_member = &sYcmN
+
+var DocumentDbConfiguration = &sqWlm
+var DocumentDbConfiguration_timeoutMinutes = &sBjpE
+var DocumentDbConfiguration_crossAccountRole = &szVkI
+var DocumentDbConfiguration_externalId = &saVlB
+var DocumentDbConfiguration_behavior = &stXSw
+var DocumentDbConfiguration_ungraceful = &sqX5k
+var DocumentDbConfiguration_globalClusterIdentifier = &sJEkH
+var DocumentDbConfiguration_databaseClusterArns = &sa1ft
+
+var DocumentDbDefaultBehavior = &spO8h
+var DocumentDbDefaultBehavior_SWITCHOVER_ONLY = &spXfn
+var DocumentDbDefaultBehavior_FAILOVER = &sWlAW
+
+var _DocumentDbGlobalClusterIdentifier = &sg6LI
+
+var DocumentDbUngraceful = &sevHi
+var DocumentDbUngraceful_ungraceful = &slZoR
+
+var DocumentDbUngracefulBehavior = &s8qeB
+var DocumentDbUngracefulBehavior_FAILOVER = &sGMji
+
+var _Duration = &s56P8
+
+var Ec2AsgCapacityIncreaseConfiguration = &sFfZP
+var Ec2AsgCapacityIncreaseConfiguration_timeoutMinutes = &svP3H
+var Ec2AsgCapacityIncreaseConfiguration_asgs = &su5hp
+var Ec2AsgCapacityIncreaseConfiguration_ungraceful = &sHYMu
+var Ec2AsgCapacityIncreaseConfiguration_targetPercent = &s8BkA
+var Ec2AsgCapacityIncreaseConfiguration_capacityMonitoringApproach = &snSSd
+var Ec2AsgCapacityIncreaseConfiguration_waitELBTargetGroupHealthy = &si8jh
+
+var Ec2AsgCapacityMonitoringApproach = &stlMH
+var Ec2AsgCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = &s0L7F
+var Ec2AsgCapacityMonitoringApproach_AUTOSCALING_MAX_IN_LAST_24_HOURS = &sXdjp
+
+var Ec2Ungraceful = &sbvv6
+var Ec2Ungraceful_minimumSuccessPercentage = &saIZ9
+
+var EcsCapacityIncreaseConfiguration = &sAw1R
+var EcsCapacityIncreaseConfiguration_timeoutMinutes = &sthnm
+var EcsCapacityIncreaseConfiguration_services = &sqeEr
+var EcsCapacityIncreaseConfiguration_ungraceful = &sPGbf
+var EcsCapacityIncreaseConfiguration_targetPercent = &sSNoJ
+var EcsCapacityIncreaseConfiguration_capacityMonitoringApproach = &s1GY8
+var EcsCapacityIncreaseConfiguration_waitELBTargetGroupHealthy = &sonJN
+
+var EcsCapacityMonitoringApproach = &stEPO
+var EcsCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = &svRbC
+var EcsCapacityMonitoringApproach_CONTAINER_INSIGHTS_MAX_IN_LAST_24_HOURS = &sdJPN
+
+var _EcsClusterArn = &stT6N
+
+var _EcsServiceArn = &sNiZk
+
+var EcsUngraceful = &sjMSb
+var EcsUngraceful_minimumSuccessPercentage = &sOnaz
+
+var EksCapacityMonitoringApproach = &sCEVr
+var EksCapacityMonitoringApproach_SAMPLED_MAX_IN_LAST_24_HOURS = &sTfuD
+
+var EksCluster = &sJ0uj
+var EksCluster_crossAccountRole = &s7jKP
+var EksCluster_externalId = &sykvt
+var EksCluster_clusterArn = &s4epF
+
+var _EksClusterArn = &s2B34
+
+var _EksClusters = &sfppW
+var _EksClusters_member = &slfix
+
+var EksResourceScalingConfiguration = &sse5S
+var EksResourceScalingConfiguration_timeoutMinutes = &sus27
+var EksResourceScalingConfiguration_kubernetesResourceType = &soO3E
+var EksResourceScalingConfiguration_scalingResources = &s13lD
+var EksResourceScalingConfiguration_eksClusters = &sKrd5
+var EksResourceScalingConfiguration_ungraceful = &saDFM
+var EksResourceScalingConfiguration_targetPercent = &shRcX
+var EksResourceScalingConfiguration_capacityMonitoringApproach = &sHHPu
+
+var EksResourceScalingUngraceful = &s8NFn
+var EksResourceScalingUngraceful_minimumSuccessPercentage = &sL4w5
+
+var EvaluationStatus = &sRK2p
+var EvaluationStatus_PASSED = &sKt1s
+var EvaluationStatus_ACTION_REQUIRED = &shRIG
+var EvaluationStatus_PENDING_EVALUATION = &sicq5
+var EvaluationStatus_UNKNOWN = &sJuVP
+
+var EventSourceMapping = &syo9s
+var EventSourceMapping_crossAccountRole = &sP0uh
+var EventSourceMapping_externalId = &sZKGq
+var EventSourceMapping_arn = &svjBf
+
+var EventSourceMappingAction = &sGUI1
+var EventSourceMappingAction_ENABLE = &sZMLw
+var EventSourceMappingAction_DISABLE = &s5NGx
+
+var _EventSourceMappingArn = &sfcck
+
+var ExecutionAction = &s7rQr
+var ExecutionAction_ACTIVATE = &seIAJ
+var ExecutionAction_DEACTIVATE = &sP9FE
+var ExecutionAction_POST_RECOVERY = &sHNS2
+
+var ExecutionApprovalConfiguration = &szenJ
+var ExecutionApprovalConfiguration_timeoutMinutes = &sEIAS
+var ExecutionApprovalConfiguration_approvalRole = &s0oPW
+
+var ExecutionBlockConfiguration = &sfMxU
+var ExecutionBlockConfiguration_customActionLambdaConfig = &suG5B
+var ExecutionBlockConfiguration_ec2AsgCapacityIncreaseConfig = &sUUkx
+var ExecutionBlockConfiguration_executionApprovalConfig = &sWb3r
+var ExecutionBlockConfiguration_arcRoutingControlConfig = &sLrmc
+var ExecutionBlockConfiguration_globalAuroraConfig = &sIcsZ
+var ExecutionBlockConfiguration_parallelConfig = &sJR9T
+var ExecutionBlockConfiguration_regionSwitchPlanConfig = &sJqz2
+var ExecutionBlockConfiguration_ecsCapacityIncreaseConfig = &sbhkO
+var ExecutionBlockConfiguration_eksResourceScalingConfig = &snSfa
+var ExecutionBlockConfiguration_route53HealthCheckConfig = &sHv4H
+var ExecutionBlockConfiguration_documentDbConfig = &s9ZQ7
+var ExecutionBlockConfiguration_rdsPromoteReadReplicaConfig = &s04S5
+var ExecutionBlockConfiguration_rdsCreateCrossRegionReadReplicaConfig = &skK7k
+var ExecutionBlockConfiguration_lambdaEventSourceMappingConfig = &szlnV
+var ExecutionBlockConfiguration_auroraServerlessScalingConfig = &sMfzR
+var ExecutionBlockConfiguration_auroraProvisionedScalingConfig = &sQ8OR
+var ExecutionBlockConfiguration_neptuneGlobalDatabaseConfig = &sQ40o
+var ExecutionBlockConfiguration_rdsSwitchoverReadReplicaConfig = &sv3k6
+var ExecutionBlockConfiguration_ssmSendCommandConfig = &sE1Bg
+
+var ExecutionBlockType = &sagpf
+var ExecutionBlockType_CUSTOM_ACTION_LAMBDA = &shJmI
+var ExecutionBlockType_EXECUTION_APPROVAL = &sU2y3
+var ExecutionBlockType_AURORA = &sp9de
+var ExecutionBlockType_EC2_ASG = &s4ovp
+var ExecutionBlockType_ROUTING_CONTROL = &sZ5CQ
+var ExecutionBlockType_REGION_SWITCH = &sRQ4M
+var ExecutionBlockType_PARALLEL = &sPadw
+var ExecutionBlockType_ECS = &shZtw
+var ExecutionBlockType_EKS_RESOURCE_SCALING = &swrnD
+var ExecutionBlockType_ROUTE53_HEALTH_CHECK = &sgwHG
+var ExecutionBlockType_DOCUMENTDB = &sEH7X
+var ExecutionBlockType_RDS_PROMOTE_READ_REPLICA = &szuTQ
+var ExecutionBlockType_RDS_CREATE_CROSS_REGION_REPLICA = &sJECb
+var ExecutionBlockType_LAMBDA_EVENT_SOURCE_MAPPING = &sULDG
+var ExecutionBlockType_AURORA_SERVERLESS_SCALING = &se3RP
+var ExecutionBlockType_AURORA_PROVISIONED_SCALING = &sb3X7
+var ExecutionBlockType_NEPTUNE = &sJNxW
+var ExecutionBlockType_RDS_SWITCHOVER_READ_REPLICA = &sMsH0
+var ExecutionBlockType_SSM_SEND_COMMAND = &sFQiV
+
+var _ExecutionComment = &sMEdu
+
+var ExecutionEvent = &ssdSx
+var ExecutionEvent_timestamp = &srtsm
+var ExecutionEvent_type = &s8RBw
+var ExecutionEvent_stepName = &sXh8R
+var ExecutionEvent_executionBlockType = &s1f9F
+var ExecutionEvent_resources = &skUT4
+var ExecutionEvent_error = &sCTU8
+var ExecutionEvent_description = &sppnk
+var ExecutionEvent_eventId = &sOnqW
+var ExecutionEvent_previousEventId = &sgNs1
+
+var _ExecutionEventList = &sXip5
+var _ExecutionEventList_member = &sh4KZ
+
+var ExecutionEventType = &sEpTk
+var ExecutionEventType_UNKNOWN = &sqxEG
+var ExecutionEventType_EXECUTION_PENDING = &sPiWu
+var ExecutionEventType_EXECUTION_STARTED = &stzKW
+var ExecutionEventType_EXECUTION_SUCCEEDED = &ssddi
+var ExecutionEventType_EXECUTION_FAILED = &sJF1q
+var ExecutionEventType_EXECUTION_PAUSING = &suoAj
+var ExecutionEventType_EXECUTION_PAUSED = &sETCh
+var ExecutionEventType_EXECUTION_CANCELING = &snz56
+var ExecutionEventType_EXECUTION_CANCELED = &s5ZSK
+var ExecutionEventType_EXECUTION_PENDING_APPROVAL = &sP8eP
+var ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL = &suPl5
+var ExecutionEventType_EXECUTION_BEHAVIOR_CHANGED_TO_GRACEFUL = &sDU5e
+var ExecutionEventType_EXECUTION_PENDING_CHILD_PLAN_MANUAL_APPROVAL = &s8hWD
+var ExecutionEventType_EXECUTION_SUCCESS_MONITORING_APPLICATION_HEALTH = &spL7t
+var ExecutionEventType_STEP_STARTED = &syKw6
+var ExecutionEventType_STEP_UPDATE = &sVFLb
+var ExecutionEventType_STEP_SUCCEEDED = &s4sH5
+var ExecutionEventType_STEP_FAILED = &s4g3a
+var ExecutionEventType_STEP_SKIPPED = &s2hIm
+var ExecutionEventType_STEP_PAUSED_BY_ERROR = &s6zQY
+var ExecutionEventType_STEP_PAUSED_BY_OPERATOR = &sw0Ay
+var ExecutionEventType_STEP_CANCELED = &sicRU
+var ExecutionEventType_STEP_PENDING_APPROVAL = &sfgTE
+var ExecutionEventType_STEP_EXECUTION_BEHAVIOR_CHANGED_TO_UNGRACEFUL = &skqVZ
+var ExecutionEventType_STEP_PENDING_APPLICATION_HEALTH_MONITOR = &sObMf
+var ExecutionEventType_PLAN_EVALUATION_WARNING = &sMpTd
+
+var _ExecutionId = &sB34E
+
+var ExecutionMode = &swbR3
+var ExecutionMode_GRACEFUL = &sTsLs
+var ExecutionMode_UNGRACEFUL = &s8vLQ
+
+var ExecutionState = &sii3A
+var ExecutionState_IN_PROGRESS = &syxAI
+var ExecutionState_PAUSED_BY_FAILED_STEP = &spsRH
+var ExecutionState_PAUSED_BY_OPERATOR = &sdfZr
+var ExecutionState_COMPLETED = &so9lG
+var ExecutionState_COMPLETED_WITH_EXCEPTIONS = &s4VE4
+var ExecutionState_CANCELLED = &sIE5g
+var ExecutionState_PLAN_EXECUTION_TIMED_OUT = &s5rn8
+var ExecutionState_PENDING_MANUAL_APPROVAL = &syMZ6
+var ExecutionState_FAILED = &sk3RL
+var ExecutionState_PENDING = &shosg
+var ExecutionState_COMPLETED_MONITORING_APPLICATION_HEALTH = &sguBo
+
+var FailedReportErrorCode = &sxW4g
+var FailedReportErrorCode_INSUFFICIENT_PERMISSIONS = &s3NVe
+var FailedReportErrorCode_INVALID_RESOURCE = &s702T
+var FailedReportErrorCode_CONFIGURATION_ERROR = &sTtPj
+
+var FailedReportOutput = &sUF5G
+var FailedReportOutput_errorCode = &sNOyT
+var FailedReportOutput_errorMessage = &shrdU
+
+var GeneratedReport = &s7V8L
+var GeneratedReport_reportGenerationTime = &spDDm
+var GeneratedReport_reportOutput = &sEErk
+
+var _GeneratedReportDetails = &sMp33
+var _GeneratedReportDetails_member = &sQVJe
+
+var _GetPlanExecutionStepStatesMaxResults = &sjwA2
+
+var GlobalAuroraConfiguration = &sT4UL
+var GlobalAuroraConfiguration_timeoutMinutes = &swVJl
+var GlobalAuroraConfiguration_crossAccountRole = &s0fRl
+var GlobalAuroraConfiguration_externalId = &sFasc
+var GlobalAuroraConfiguration_behavior = &sCfSE
+var GlobalAuroraConfiguration_ungraceful = &sVf41
+var GlobalAuroraConfiguration_globalClusterIdentifier = &sHlAq
+var GlobalAuroraConfiguration_databaseClusterArns = &sWRq0
+
+var GlobalAuroraDefaultBehavior = &sKo9c
+var GlobalAuroraDefaultBehavior_SWITCHOVER_ONLY = &sO3kN
+var GlobalAuroraDefaultBehavior_FAILOVER = &sq3cZ
+
+var GlobalAuroraUngraceful = &s87Pr
+var GlobalAuroraUngraceful_ungraceful = &s4uHv
+
+var GlobalAuroraUngracefulBehavior = &sKLfw
+var GlobalAuroraUngracefulBehavior_FAILOVER = &sGt36
+
+var _GlobalClusterIdentifier = &s2VUs
+
+var _IamRoleArn = &sXW48
+
+var IllegalArgumentException = &szPgR
+var IllegalArgumentException_message = &s42fk
+
+var IllegalStateException = &secdE
+var IllegalStateException_message = &sEGGv
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KubernetesNamespace = &s9orH
+
+var KubernetesResourceType = &sAWQl
+var KubernetesResourceType_apiVersion = &sPjWM
+var KubernetesResourceType_kind = &srzx9
+
+var _KubernetesScalingApplication = &sQHDD
+var _KubernetesScalingApplication_key = &s8i6R
+var _KubernetesScalingApplication_value = &svAZH
+
+var _KubernetesScalingApps = &sWXu8
+var _KubernetesScalingApps_member = &sqjYX
+
+var KubernetesScalingResource = &s2MPH
+var KubernetesScalingResource_namespace = &sDgr5
+var KubernetesScalingResource_name = &sfPcq
+var KubernetesScalingResource_hpaName = &syOYM
+
+var _LambdaArn = &sFToF
+
+var LambdaEventSourceMappingConfiguration = &sM13M
+var LambdaEventSourceMappingConfiguration_timeoutMinutes = &sfxl7
+var LambdaEventSourceMappingConfiguration_action = &swYCw
+var LambdaEventSourceMappingConfiguration_regionEventSourceMappings = &sJEPw
+var LambdaEventSourceMappingConfiguration_ungraceful = &sm5TE
+
+var LambdaEventSourceMappingUngraceful = &sq894
+var LambdaEventSourceMappingUngraceful_behavior = &s9ikv
+
+var LambdaEventSourceMappingUngracefulBehavior = &sQVif
+var LambdaEventSourceMappingUngracefulBehavior_SKIP = &smtaO
+
+var _LambdaList = &sknGF
+var _LambdaList_member = &sbXyk
+
+var _LambdaPayload = &s9U6O
+
+var Lambdas = &seFKs
+var Lambdas_crossAccountRole = &sNj7p
+var Lambdas_externalId = &s7hhD
+var Lambdas_arn = &ssu6s
+var Lambdas_payload = &s6aJO
+
+var LambdaUngraceful = &s1IwC
+var LambdaUngraceful_behavior = &sanLD
+
+var LambdaUngracefulBehavior = &sgrZF
+var LambdaUngracefulBehavior_SKIP = &sPWiW
+
+var _ListExecutionEventsMaxResults = &sagqf
+
+var _ListExecutionsMaxResults = &s6bFM
+
+var _MaxResults = &sXYwW
+
+var MinimalWorkflow = &sIY12
+var MinimalWorkflow_action = &syLEm
+var MinimalWorkflow_name = &sBHfQ
+
+var _NeptuneClusterArn = &sR3LG
+
+var NeptuneDefaultBehavior = &s9vUv
+var NeptuneDefaultBehavior_SWITCHOVER_ONLY = &sh4ck
+var NeptuneDefaultBehavior_FAILOVER = &sFsfi
+
+var _NeptuneGlobalClusterIdentifier = &s3tAm
+
+var NeptuneGlobalDatabaseConfiguration = &saHOl
+var NeptuneGlobalDatabaseConfiguration_timeoutMinutes = &swWyP
+var NeptuneGlobalDatabaseConfiguration_crossAccountRole = &sZjR3
+var NeptuneGlobalDatabaseConfiguration_externalId = &sKUIY
+var NeptuneGlobalDatabaseConfiguration_behavior = &sdtMs
+var NeptuneGlobalDatabaseConfiguration_ungraceful = &sKf4C
+var NeptuneGlobalDatabaseConfiguration_globalClusterIdentifier = &sNaPC
+var NeptuneGlobalDatabaseConfiguration_regionDatabaseClusterArns = &sMutI
+
+var NeptuneUngraceful = &sBYIB
+var NeptuneUngraceful_ungraceful = &sz6Wb
+
+var NeptuneUngracefulBehavior = &sSK6m
+var NeptuneUngracefulBehavior_FAILOVER = &ss9L1
+
+var _NextToken = &sEW8R
+
+var ParallelExecutionBlockConfiguration = &sVk1u
+var ParallelExecutionBlockConfiguration_steps = &sAKUC
+
+var Plan = &sVSrh
+var Plan_arn = &sVHIZ
+var Plan_description = &sYY9D
+var Plan_workflows = &sIyFF
+var Plan_executionRole = &sfSVl
+var Plan_recoveryTimeObjectiveMinutes = &sQfaN
+var Plan_associatedAlarms = &se5CK
+var Plan_triggers = &sb1iG
+var Plan_reportConfiguration = &sTtVg
+var Plan_serviceQuotaChecksEnabled = &sgPsr
+var Plan_name = &sSnmf
+var Plan_regions = &sMI0f
+var Plan_recoveryApproach = &sP70E
+var Plan_primaryRegion = &so2vD
+var Plan_owner = &saExg
+var Plan_version = &sDYjE
+var Plan_updatedAt = &sJ0Qv
+
+var _PlanArn = &s48Kl
+
+var _PlanArnList = &sn6rU
+var _PlanArnList_member = &sssAM
+
+var _PlanList = &sNdpT
+var _PlanList_member = &sGYBx
+
+var _PlanName = &sT3re
+
+var _PlanWarnings = &sspzt
+var _PlanWarnings_member = &sixS1
+
+var RdsCreateCrossRegionReplicaConfiguration = &sV4Sb
+var RdsCreateCrossRegionReplicaConfiguration_timeoutMinutes = &sCJuG
+var RdsCreateCrossRegionReplicaConfiguration_crossAccountRole = &sFKBX
+var RdsCreateCrossRegionReplicaConfiguration_externalId = &sqAgF
+var RdsCreateCrossRegionReplicaConfiguration_dbInstanceArnMap = &sLVsJ
+
+var _RdsDbInstanceArn = &sLyAM
+
+var _RdsDbInstanceArnMap = &sNw54
+var _RdsDbInstanceArnMap_key = &sWmhJ
+var _RdsDbInstanceArnMap_value = &s7nGH
+
+var RdsPromoteReadReplicaConfiguration = &szGOX
+var RdsPromoteReadReplicaConfiguration_timeoutMinutes = &smNr6
+var RdsPromoteReadReplicaConfiguration_crossAccountRole = &sYD4S
+var RdsPromoteReadReplicaConfiguration_externalId = &sNxoE
+var RdsPromoteReadReplicaConfiguration_dbInstanceArnMap = &sXul9
+
+var RdsSwitchoverReadReplicaConfiguration = &sYEWx
+var RdsSwitchoverReadReplicaConfiguration_timeoutMinutes = &suvuo
+var RdsSwitchoverReadReplicaConfiguration_crossAccountRole = &sYSBh
+var RdsSwitchoverReadReplicaConfiguration_externalId = &saKp7
+var RdsSwitchoverReadReplicaConfiguration_dbInstanceArnMap = &sN0F9
+var RdsSwitchoverReadReplicaConfiguration_ungraceful = &sJEjQ
+
+var RdsUngraceful = &sm67o
+var RdsUngraceful_ungraceful = &sULNC
+
+var RdsUngracefulBehavior = &sT5UC
+var RdsUngracefulBehavior_PROMOTE_READ_REPLICA = &sgxJF
+
+var RecoveryApproach = &s4dvm
+var RecoveryApproach_ACTIVE_ACTIVE = &s4AnV
+var RecoveryApproach_ACTIVE_PASSIVE = &suy1T
+
+var _RecoveryExecutionId = &sOz6k
+
+var _Region = &ssvEb
+
+var _RegionalScalingResource = &svVeF
+var _RegionalScalingResource_key = &s0MeE
+var _RegionalScalingResource_value = &sP4ko
+
+var _RegionAndRoutingControls = &sUUPd
+var _RegionAndRoutingControls_key = &sDXSI
+var _RegionAndRoutingControls_value = &s6TiS
+
+var _RegionAuroraClusterMap = &sOquL
+var _RegionAuroraClusterMap_key = &sfUQV
+var _RegionAuroraClusterMap_value = &sw67D
+
+var _RegionAuroraInstanceArnMap = &svmSA
+var _RegionAuroraInstanceArnMap_key = &shn9Z
+var _RegionAuroraInstanceArnMap_value = &suQmB
+
+var _RegionEventSourceMappingMap = &saW4L
+var _RegionEventSourceMappingMap_key = &s7kmV
+var _RegionEventSourceMappingMap_value = &s2p8J
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var _RegionNeptuneClusterArnMap = &sg9ui
+var _RegionNeptuneClusterArnMap_key = &s1ZgV
+var _RegionNeptuneClusterArnMap_value = &sA7kU
+
+var _RegionSsmDocumentMap = &sta6r
+var _RegionSsmDocumentMap_key = &sxJHV
+var _RegionSsmDocumentMap_value = &s5r1p
+
+var RegionSwitchPlanConfiguration = &sgDBZ
+var RegionSwitchPlanConfiguration_crossAccountRole = &sWy54
+var RegionSwitchPlanConfiguration_externalId = &s5aVx
+var RegionSwitchPlanConfiguration_arn = &sXAuU
+
+var RegionToRunIn = &sAhkF
+var RegionToRunIn_ACTIVATING_REGION = &sEhra
+var RegionToRunIn_DEACTIVATING_REGION = &sTcL5
+var RegionToRunIn_ACTIVE_REGION = &sScGa
+var RegionToRunIn_INACTIVE_REGION = &sFAyB
+
+var ReportConfiguration = &srWN4
+var ReportConfiguration_reportOutput = &stTZE
+
+var ReportOutput = &smJMm
+var ReportOutput_s3ReportOutput = &sEQJC
+var ReportOutput_failedReportOutput = &s0doP
+
+var ReportOutputConfiguration = &sqJsv
+var ReportOutputConfiguration_s3Configuration = &sB78q
+
+var _ReportOutputList = &sV78r
+var _ReportOutputList_member = &sCjm6
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var ResourceWarning = &sXRO5
+var ResourceWarning_workflow = &sAbCZ
+var ResourceWarning_version = &sezCG
+var ResourceWarning_stepName = &sDRzM
+var ResourceWarning_resourceArn = &szHeO
+var ResourceWarning_warningStatus = &svIXQ
+var ResourceWarning_warningUpdatedTime = &sm8ov
+var ResourceWarning_warningMessage = &swZva
+
+var ResourceWarningStatus = &s5zMW
+var ResourceWarningStatus_ACTIVE = &suIBm
+var ResourceWarningStatus_RESOLVED = &s9yrH
+
+var RetryableConflictException = &swJRi
+var RetryableConflictException_message = &sJx9J
+var RetryableConflictException_resourceId = &sXRbv
+var RetryableConflictException_resourceType = &sOS7m
+
+var _RoleArn = &sRsV6
+
+var Route53HealthCheck = &s4230
+var Route53HealthCheck_hostedZoneId = &sIaCK
+var Route53HealthCheck_recordName = &s8A3i
+var Route53HealthCheck_healthCheckId = &sbDCY
+var Route53HealthCheck_status = &skKP5
+var Route53HealthCheck_region = &spFOH
+
+var Route53HealthCheckConfiguration = &sgCmf
+var Route53HealthCheckConfiguration_timeoutMinutes = &sMOF7
+var Route53HealthCheckConfiguration_crossAccountRole = &sD6wX
+var Route53HealthCheckConfiguration_externalId = &st0yE
+var Route53HealthCheckConfiguration_hostedZoneId = &sqWOi
+var Route53HealthCheckConfiguration_recordName = &s3ULx
+var Route53HealthCheckConfiguration_recordSets = &si3bN
+
+var _Route53HealthCheckId = &seCKt
+
+var _Route53HealthCheckList = &sINYV
+var _Route53HealthCheckList_member = &siLyj
+
+var Route53HealthCheckStatus = &sq9bC
+var Route53HealthCheckStatus_HEALTHY = &sBHP2
+var Route53HealthCheckStatus_UNHEALTHY = &sgsoK
+var Route53HealthCheckStatus_UNKNOWN = &sGnCR
+
+var _Route53HostedZoneId = &snMMH
+
+var _Route53RecordName = &sw7mB
+
+var Route53ResourceRecordSet = &sKPYF
+var Route53ResourceRecordSet_recordSetIdentifier = &s8vSn
+var Route53ResourceRecordSet_region = &s1paH
+
+var _Route53ResourceRecordSetIdentifier = &s5E0v
+
+var _Route53ResourceRecordSetList = &sWhaF
+var _Route53ResourceRecordSetList_member = &sJWFw
+
+var _RoutingControlArn = &sPUdI
+
+var RoutingControlStateChange = &sJ3xr
+var RoutingControlStateChange_ON = &sQS1M
+var RoutingControlStateChange_OFF = &sfIGC
+
+var S3ReportOutput = &sgtQp
+var S3ReportOutput_s3ObjectKey = &sA3IA
+
+var S3ReportOutputConfiguration = &sCaFV
+var S3ReportOutputConfiguration_bucketPath = &s0OEd
+var S3ReportOutputConfiguration_bucketOwner = &s8rmV
+
+var Service = &siqQT
+var Service_crossAccountRole = &sLqjy
+var Service_externalId = &sKsqR
+var Service_clusterArn = &suGSy
+var Service_serviceArn = &sn1xE
+
+var _ServiceList = &s8Byh
+var _ServiceList_member = &sWS9x
+
+var ServiceQuotaWarningStatus = &stELJ
+var ServiceQuotaWarningStatus_PENDING = &sBfTp
+var ServiceQuotaWarningStatus_DENIED = &sc5RO
+var ServiceQuotaWarningStatus_INSUFFICIENT_PERMISSIONS = &sU4B9
+var ServiceQuotaWarningStatus_MAX_REGION_SWITCH_REQUESTS_EXCEEDED = &seZwQ
+var ServiceQuotaWarningStatus_MAX_ACCOUNT_REQUESTS_EXCEEDED = &sJx0d
+
+var ServiceQuotaWarningSummary = &sH7Ja
+var ServiceQuotaWarningSummary_accountId = &s4o7z
+var ServiceQuotaWarningSummary_quotaRegion = &swzc9
+var ServiceQuotaWarningSummary_serviceCode = &sCud7
+var ServiceQuotaWarningSummary_quotaCode = &sGylK
+var ServiceQuotaWarningSummary_quotaName = &s5Mtx
+var ServiceQuotaWarningSummary_status = &s3lMM
+var ServiceQuotaWarningSummary_planArn = &soHrl
+var ServiceQuotaWarningSummary_requestId = &sGIbR
+var ServiceQuotaWarningSummary_caseId = &sWIgL
+var ServiceQuotaWarningSummary_warningMessage = &sPlsk
+var ServiceQuotaWarningSummary_lastCheckedAt = &sMAHM
+var ServiceQuotaWarningSummary_warningCreatedAt = &sZ2B7
+
+var _ServiceQuotaWarningSummaryList = &s4Veb
+var _ServiceQuotaWarningSummaryList_member = &skS99
+
+var _SsmDocumentArn = &sRnaL
+
+var SsmDocumentConfig = &soPY7
+var SsmDocumentConfig_crossAccountRole = &sYmWp
+var SsmDocumentConfig_externalId = &sC31m
+var SsmDocumentConfig_documentArn = &sJhNf
+var SsmDocumentConfig_targets = &sK93c
+var SsmDocumentConfig_parameters = &sAHON
+var SsmDocumentConfig_documentVersion = &shM3K
+
+var _SsmDocumentParameters = &sNL7e
+var _SsmDocumentParameters_key = &s9Ami
+var _SsmDocumentParameters_value = &sY8zN
+
+var _SsmDocumentVersion = &sW57t
+
+var _SsmParameterKey = &slSS6
+
+var _SsmParameterValue = &skow4
+
+var _SsmParameterValues = &sMLtv
+var _SsmParameterValues_member = &sSygv
+
+var SsmSendCommandConfiguration = &s0qnG
+var SsmSendCommandConfiguration_timeoutMinutes = &sitjH
+var SsmSendCommandConfiguration_regionDocuments = &snD7S
+var SsmSendCommandConfiguration_retryIntervalMinutes = &sh0dl
+var SsmSendCommandConfiguration_ungraceful = &sUyXS
+
+var SsmSendCommandUngraceful = &sMcHx
+var SsmSendCommandUngraceful_behavior = &sliXH
+
+var SsmSendCommandUngracefulBehavior = &sOm7k
+var SsmSendCommandUngracefulBehavior_SKIP = &sz914
+
+var SsmTarget = &sF7d5
+var SsmTarget_key = &sZ5NI
+var SsmTarget_values = &smb1Z
+
+var _SsmTargetKey = &svcjB
+
+var _SsmTargetList = &swgMJ
+var _SsmTargetList_member = &sjiEe
+
+var _SsmTargetValue = &sdao1
+
+var _SsmTargetValueList = &sk1hQ
+var _SsmTargetValueList_member = &suIEX
+
+var Step = &sqqgm
+var Step_name = &sIG9l
+var Step_description = &sNpFU
+var Step_executionBlockConfiguration = &suHqi
+var Step_executionBlockType = &sAiSU
+
+var _StepName = &s2D9i
+
+var _Steps = &syszd
+var _Steps_member = &sF80P
+
+var StepState = &sYJdq
+var StepState_name = &sbEBA
+var StepState_status = &s2YxG
+var StepState_startTime = &s12Bn
+var StepState_endTime = &s8o7b
+var StepState_stepMode = &ss7GK
+
+var _StepStates = &safWe
+var _StepStates_member = &sW7ua
+
+var StepStatus = &sl4Td
+var StepStatus_NOT_STARTED = &seeqA
+var StepStatus_RUNNING = &shCYl
+var StepStatus_FAILED = &stWLf
+var StepStatus_COMPLETED = &s0TOC
+var StepStatus_CANCELLED = &sDQnh
+var StepStatus_SKIPPED = &sKFKN
+var StepStatus_PENDING_APPROVAL = &ss9gk
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var Trigger = &s7wtH
+var Trigger_description = &s7yFi
+var Trigger_targetRegion = &sAqnc
+var Trigger_action = &syn4z
+var Trigger_conditions = &sq7Wz
+var Trigger_minDelayMinutesBetweenExecutions = &so1pJ
+
+var TriggerCondition = &sBadQ
+var TriggerCondition_associatedAlarmName = &s4hLV
+var TriggerCondition_condition = &sFnRd
+
+var _TriggerConditionList = &sD4FS
+var _TriggerConditionList_member = &sfyoI
+
+var _TriggerList = &sYVbL
+var _TriggerList_member = &shWKv
+
+var UpdatePlanExecutionAction = &s2y4x
+var UpdatePlanExecutionAction_SWITCH_TO_GRACEFUL = &sssOH
+var UpdatePlanExecutionAction_SWITCH_TO_UNGRACEFUL = &sQLt5
+var UpdatePlanExecutionAction_PAUSE = &sEV5p
+var UpdatePlanExecutionAction_RESUME = &sRGhP
+
+var UpdatePlanExecutionStepAction = &sg5FF
+var UpdatePlanExecutionStepAction_SWITCH_TO_UNGRACEFUL = &s8Vwb
+var UpdatePlanExecutionStepAction_SKIP = &svHNp
+
+var WaitELBTargetGroupHealthy = &sYwMJ
+var WaitELBTargetGroupHealthy_ENABLED = &sWmo8
+var WaitELBTargetGroupHealthy_DISABLED = &s0CEP
+
+var Workflow = &ssZG5
+var Workflow_steps = &s0Kvp
+var Workflow_workflowTargetAction = &sx5qX
+var Workflow_workflowTargetRegion = &s5hFq
+var Workflow_workflowDescription = &s2O84
+
+var _WorkflowList = &s12pd
+var _WorkflowList_member = &sTFfs
+
+var WorkflowTargetAction = &sb2yr
+var WorkflowTargetAction_ACTIVATE = &sfsNi
+var WorkflowTargetAction_DEACTIVATE = &sJFI9
+var WorkflowTargetAction_POST_RECOVERY = &suZEz
+
+var ApprovePlanExecutionStepRequest = &srrBQ
+var ApprovePlanExecutionStepRequest_planArn = &srU2m
+var ApprovePlanExecutionStepRequest_executionId = &s93j6
+var ApprovePlanExecutionStepRequest_stepName = &sSGTZ
+var ApprovePlanExecutionStepRequest_approval = &skkDu
+var ApprovePlanExecutionStepRequest_comment = &s3HNm
+
+var ApprovePlanExecutionStepResponse = &sBzDE
+
+var CancelPlanExecutionRequest = &sGpSS
+var CancelPlanExecutionRequest_planArn = &sRflv
+var CancelPlanExecutionRequest_executionId = &sjyFP
+var CancelPlanExecutionRequest_comment = &suU3i
+
+var CancelPlanExecutionResponse = &sQgGB
+
+var CreatePlanRequest = &sNiVW
+var CreatePlanRequest_description = &sAfql
+var CreatePlanRequest_workflows = &sEA5z
+var CreatePlanRequest_executionRole = &sYINk
+var CreatePlanRequest_recoveryTimeObjectiveMinutes = &srF5S
+var CreatePlanRequest_associatedAlarms = &sCw4a
+var CreatePlanRequest_triggers = &sYeJp
+var CreatePlanRequest_reportConfiguration = &soAb0
+var CreatePlanRequest_serviceQuotaChecksEnabled = &s3RBD
+var CreatePlanRequest_name = &sTsJM
+var CreatePlanRequest_regions = &shHtk
+var CreatePlanRequest_recoveryApproach = &sIIYB
+var CreatePlanRequest_primaryRegion = &s7f3d
+var CreatePlanRequest_tags = &stU2u
+
+var CreatePlanResponse = &sJFS8
+var CreatePlanResponse_plan = &sT0SV
+
+var DeletePlanRequest = &s74dK
+var DeletePlanRequest_arn = &sAAWu
+
+var DeletePlanResponse = &sywo7
+
+var GetPlanEvaluationStatusRequest = &sWiIW
+var GetPlanEvaluationStatusRequest_planArn = &sNQtZ
+var GetPlanEvaluationStatusRequest_maxResults = &sJ1zH
+var GetPlanEvaluationStatusRequest_nextToken = &sHoYI
+
+var GetPlanEvaluationStatusResponse = &sabup
+var GetPlanEvaluationStatusResponse_planArn = &sSY1y
+var GetPlanEvaluationStatusResponse_lastEvaluationTime = &sjjuB
+var GetPlanEvaluationStatusResponse_lastEvaluatedVersion = &sLlXA
+var GetPlanEvaluationStatusResponse_region = &sOK2N
+var GetPlanEvaluationStatusResponse_evaluationState = &sHtG2
+var GetPlanEvaluationStatusResponse_warnings = &sfHvs
+var GetPlanEvaluationStatusResponse_nextToken = &sW1dV
+
+var GetPlanExecutionRequest = &sbvvG
+var GetPlanExecutionRequest_planArn = &shc4q
+var GetPlanExecutionRequest_executionId = &sk3ak
+var GetPlanExecutionRequest_maxResults = &slHOz
+var GetPlanExecutionRequest_nextToken = &s7BRQ
+
+var GetPlanExecutionResponse = &sUIDY
+var GetPlanExecutionResponse_planArn = &sn0aB
+var GetPlanExecutionResponse_executionId = &smXl0
+var GetPlanExecutionResponse_version = &sxlSo
+var GetPlanExecutionResponse_updatedAt = &sZRVg
+var GetPlanExecutionResponse_comment = &sP7WQ
+var GetPlanExecutionResponse_startTime = &suQSC
+var GetPlanExecutionResponse_endTime = &sq1sW
+var GetPlanExecutionResponse_mode = &s3fnx
+var GetPlanExecutionResponse_executionState = &sf5eA
+var GetPlanExecutionResponse_executionAction = &sfD7Z
+var GetPlanExecutionResponse_executionRegion = &soVId
+var GetPlanExecutionResponse_recoveryExecutionId = &sy9Nw
+var GetPlanExecutionResponse_stepStates = &sxbxJ
+var GetPlanExecutionResponse_plan = &sSpHN
+var GetPlanExecutionResponse_actualRecoveryTime = &sho4c
+var GetPlanExecutionResponse_generatedReportDetails = &sHnqu
+var GetPlanExecutionResponse_nextToken = &stJSM
+
+var GetPlanRequest = &sZx2J
+var GetPlanRequest_arn = &sHws5
+
+var GetPlanInRegionRequest = &sjD9i
+var GetPlanInRegionRequest_arn = &sed9z
+
+var GetPlanInRegionResponse = &swGzY
+var GetPlanInRegionResponse_plan = &syAW8
+
+var GetPlanResponse = &sNbNJ
+var GetPlanResponse_plan = &sJG2L
+
+var ListPlanExecutionEventsRequest = &s8HN5
+var ListPlanExecutionEventsRequest_planArn = &sf6zX
+var ListPlanExecutionEventsRequest_executionId = &sN1lj
+var ListPlanExecutionEventsRequest_maxResults = &sY0Hj
+var ListPlanExecutionEventsRequest_nextToken = &sqEt6
+var ListPlanExecutionEventsRequest_name = &s6iHd
+
+var ListPlanExecutionEventsResponse = &sCp3q
+var ListPlanExecutionEventsResponse_items = &sc7Ss
+var ListPlanExecutionEventsResponse_nextToken = &sZ9cS
+
+var ListPlanExecutionsRequest = &sTHhn
+var ListPlanExecutionsRequest_planArn = &sIxEy
+var ListPlanExecutionsRequest_maxResults = &sCMii
+var ListPlanExecutionsRequest_nextToken = &sZ7on
+var ListPlanExecutionsRequest_state = &sMsqx
+
+var ListPlanExecutionsResponse = &sfz1k
+var ListPlanExecutionsResponse_items = &sKEhY
+var ListPlanExecutionsResponse_nextToken = &sHD48
+
+var ListPlansRequest = &sbugO
+var ListPlansRequest_maxResults = &sPwd4
+var ListPlansRequest_nextToken = &sYzjA
+
+var ListPlansInRegionRequest = &sn6bb
+var ListPlansInRegionRequest_maxResults = &sXfwq
+var ListPlansInRegionRequest_nextToken = &sSElc
+
+var ListPlansInRegionResponse = &srhhC
+var ListPlansInRegionResponse_plans = &sndnV
+var ListPlansInRegionResponse_nextToken = &s2r2k
+
+var ListPlansResponse = &sTPLq
+var ListPlansResponse_plans = &s6GrG
+var ListPlansResponse_nextToken = &sHhGc
+
+var ListRoute53HealthChecksRequest = &syJub
+var ListRoute53HealthChecksRequest_arn = &sCwEz
+var ListRoute53HealthChecksRequest_hostedZoneId = &sfYUq
+var ListRoute53HealthChecksRequest_recordName = &sfmUs
+var ListRoute53HealthChecksRequest_maxResults = &sSc89
+var ListRoute53HealthChecksRequest_nextToken = &sX1sE
+
+var ListRoute53HealthChecksInRegionRequest = &s6VUh
+var ListRoute53HealthChecksInRegionRequest_arn = &spSZM
+var ListRoute53HealthChecksInRegionRequest_hostedZoneId = &sSp93
+var ListRoute53HealthChecksInRegionRequest_recordName = &saaEC
+var ListRoute53HealthChecksInRegionRequest_maxResults = &sJz7i
+var ListRoute53HealthChecksInRegionRequest_nextToken = &sg9sE
+
+var ListRoute53HealthChecksInRegionResponse = &sqfaJ
+var ListRoute53HealthChecksInRegionResponse_healthChecks = &sFzDv
+var ListRoute53HealthChecksInRegionResponse_nextToken = &s6nem
+
+var ListRoute53HealthChecksResponse = &sf2uz
+var ListRoute53HealthChecksResponse_healthChecks = &sTsgV
+var ListRoute53HealthChecksResponse_nextToken = &srw10
+
+var ListServiceQuotaWarningsRequest = &sgKV8
+var ListServiceQuotaWarningsRequest_planArns = &sKKDk
+var ListServiceQuotaWarningsRequest_maxResults = &s3Vxv
+var ListServiceQuotaWarningsRequest_nextToken = &s82lq
+
+var ListServiceQuotaWarningsResponse = &sitrP
+var ListServiceQuotaWarningsResponse_serviceQuotaWarningSummaries = &sfz5L
+var ListServiceQuotaWarningsResponse_nextToken = &s3NAS
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_resourceTags = &s6hp1
+
+var StartPlanExecutionRequest = &sku5u
+var StartPlanExecutionRequest_planArn = &s80pX
+var StartPlanExecutionRequest_targetRegion = &sdpCZ
+var StartPlanExecutionRequest_action = &sa0mM
+var StartPlanExecutionRequest_mode = &sJE3x
+var StartPlanExecutionRequest_comment = &sJn6U
+var StartPlanExecutionRequest_latestVersion = &sM6wm
+var StartPlanExecutionRequest_recoveryExecutionId = &sEG18
+var StartPlanExecutionRequest_clientToken = &sA1Gp
+
+var StartPlanExecutionResponse = &sH2gn
+var StartPlanExecutionResponse_executionId = &snfhO
+var StartPlanExecutionResponse_plan = &sSGyu
+var StartPlanExecutionResponse_planVersion = &sUYr4
+var StartPlanExecutionResponse_activateRegion = &sPAgw
+var StartPlanExecutionResponse_deactivateRegion = &s6d4J
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_resourceTagKeys = &sKM15
+
+var UntagResourceResponse = &sR4oi
+
+var UpdatePlanExecutionRequest = &sqsUb
+var UpdatePlanExecutionRequest_planArn = &s2BFg
+var UpdatePlanExecutionRequest_executionId = &snrGB
+var UpdatePlanExecutionRequest_action = &s3liK
+var UpdatePlanExecutionRequest_comment = &sIX0u
+
+var UpdatePlanExecutionResponse = &sLXTM
+
+var UpdatePlanExecutionStepRequest = &sUxgs
+var UpdatePlanExecutionStepRequest_planArn = &sofI0
+var UpdatePlanExecutionStepRequest_executionId = &siX9G
+var UpdatePlanExecutionStepRequest_comment = &saNrz
+var UpdatePlanExecutionStepRequest_stepName = &sdpCq
+var UpdatePlanExecutionStepRequest_actionToTake = &sQQlO
+
+var UpdatePlanExecutionStepResponse = &s97DA
+
+var UpdatePlanRequest = &s9SFB
+var UpdatePlanRequest_arn = &snr7e
+var UpdatePlanRequest_description = &s8czt
+var UpdatePlanRequest_workflows = &semYs
+var UpdatePlanRequest_executionRole = &suCeS
+var UpdatePlanRequest_recoveryTimeObjectiveMinutes = &saW7r
+var UpdatePlanRequest_associatedAlarms = &sWyr8
+var UpdatePlanRequest_triggers = &sljQ9
+var UpdatePlanRequest_reportConfiguration = &sxlNn
+var UpdatePlanRequest_serviceQuotaChecksEnabled = &sz4wf
+
+var UpdatePlanResponse = &syVx5
+var UpdatePlanResponse_plan = &s4z9R
+
+var ArcRegionSwitch = &smithy.ServiceSchema{Schema: &s5ggl, Version: "2022-07-26"}

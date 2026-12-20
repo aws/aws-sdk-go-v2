@@ -4,17 +4,18 @@ package iam
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Deletes an OpenID Connect identity provider (IdP) resource object in IAM.
+// Deleting the provider also deletes its trusted identity propagation context
+// provider and removes any IAM Identity Center instance association.
 //
 // Deleting an IAM OIDC provider resource does not update any roles that reference
 // the provider as a principal in their trust policies. Any attempt to assume a
 // role that references a deleted provider fails.
-//
-// This operation is idempotent; it does not fail or return an error if you call
-// the operation for a provider that does not exist.
 func (c *Client) DeleteOpenIDConnectProvider(ctx context.Context, params *DeleteOpenIDConnectProviderInput, optFns ...func(*Options)) (*DeleteOpenIDConnectProviderOutput, error) {
 	if params == nil {
 		params = &DeleteOpenIDConnectProviderInput{}
@@ -44,6 +45,18 @@ type DeleteOpenIDConnectProviderInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteOpenIDConnectProviderInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteOpenIDConnectProviderRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteOpenIDConnectProviderInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenIDConnectProviderArn != nil {
+		s.WriteString(schemas.DeleteOpenIDConnectProviderRequest_OpenIDConnectProviderArn, *v.OpenIDConnectProviderArn)
+	}
+}
+
 type DeleteOpenIDConnectProviderOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -51,13 +64,26 @@ type DeleteOpenIDConnectProviderOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteOpenIDConnectProviderOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteOpenIDConnectProviderOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteOpenIDConnectProviderOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteOpenIDConnectProviderMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDeleteOpenIDConnectProvider{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteOpenIDConnectProvider, schemas.DeleteOpenIDConnectProviderRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDeleteOpenIDConnectProvider{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteOpenIDConnectProvider, schemas.DeleteOpenIDConnectProviderRequest, nil), output: &DeleteOpenIDConnectProviderOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,470 +4,609 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var ListRealtimeContactAnalysisSegments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ListRealtimeContactAnalysisSegments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/realtime-contact-analysis/analysis-segments",
-	Code: 200})
-
-var _AmazonConnectContactLens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "AmazonConnectContactLens",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonConnectContactLens = smithy.NewServiceSchema(_AmazonConnectContactLens, "2020-08-21")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var Categories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "Categories",
-}, smithy.ShapeTypeStructure, 2)
-var Categories_MatchedCategories *smithy.Schema
-
-var Categories_MatchedDetails *smithy.Schema
-
-var CategoryDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "CategoryDetails",
-}, smithy.ShapeTypeStructure, 1)
-var CategoryDetails_PointsOfInterest *smithy.Schema
-
-var _CategoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "CategoryName",
-}, smithy.ShapeTypeString, 0)
-
-var _CharacterOffset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "CharacterOffset",
-}, smithy.ShapeTypeInteger, 0)
-
-var CharacterOffsets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "CharacterOffsets",
-}, smithy.ShapeTypeStructure, 2)
-var CharacterOffsets_BeginOffsetChar *smithy.Schema
-
-var CharacterOffsets_EndOffsetChar *smithy.Schema
-
-var _ContactId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ContactId",
-}, smithy.ShapeTypeString, 0)
-
-var ExtractedInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractedInformation",
-}, smithy.ShapeTypeStructure, 5)
-var ExtractedInformation_ExtractionDefinitionId *smithy.Schema
-
-var ExtractedInformation_ExtractionDefinitionName *smithy.Schema
-
-var ExtractedInformation_ExtractionDefinitionDisplayLabel *smithy.Schema
-
-var ExtractedInformation_ExtractedValues *smithy.Schema
-
-var ExtractedInformation_FailureCode *smithy.Schema
-
-var _ExtractedInformationContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractedInformationContent",
-}, smithy.ShapeTypeString, 0)
-
-var ExtractedInformationFailureCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractedInformationFailureCode",
-}, smithy.ShapeTypeEnum, 5)
-var ExtractedInformationFailureCode_QUOTA_EXCEEDED *smithy.Schema
-
-var ExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT *smithy.Schema
-
-var ExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES *smithy.Schema
-
-var ExtractedInformationFailureCode_INTERNAL_ERROR *smithy.Schema
-
-var ExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY *smithy.Schema
-
-var ExtractedInformationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractedInformationValue",
-}, smithy.ShapeTypeStructure, 2)
-var ExtractedInformationValue_Content *smithy.Schema
-
-var ExtractedInformationValue_PointsOfInterest *smithy.Schema
-
-var _ExtractedInformationValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractedInformationValues",
-}, smithy.ShapeTypeList, 1)
-var _ExtractedInformationValues_member *smithy.Schema
-
-var _ExtractionDefinitionDisplayLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractionDefinitionDisplayLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtractionDefinitionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractionDefinitionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtractionDefinitionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ExtractionDefinitionName",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "InternalServiceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServiceException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var IssueDetected = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "IssueDetected",
-}, smithy.ShapeTypeStructure, 1)
-var IssueDetected_CharacterOffsets *smithy.Schema
-
-var _IssuesDetected = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "IssuesDetected",
-}, smithy.ShapeTypeList, 1)
-var _IssuesDetected_member *smithy.Schema
-
-var _MatchedCategories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "MatchedCategories",
-}, smithy.ShapeTypeList, 1)
-var _MatchedCategories_member *smithy.Schema
-
-var _MatchedDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "MatchedDetails",
-}, smithy.ShapeTypeMap, 2)
-var _MatchedDetails_key *smithy.Schema
-
-var _MatchedDetails_value *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OffsetMillis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "OffsetMillis",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ParticipantId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ParticipantId",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ParticipantRole",
-}, smithy.ShapeTypeString, 0)
-
-var PointOfInterest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PointOfInterest",
-}, smithy.ShapeTypeStructure, 2)
-var PointOfInterest_BeginOffsetMillis *smithy.Schema
-
-var PointOfInterest_EndOffsetMillis *smithy.Schema
-
-var _PointsOfInterest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PointsOfInterest",
-}, smithy.ShapeTypeList, 1)
-var _PointsOfInterest_member *smithy.Schema
-
-var PostContactSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PostContactSummary",
-}, smithy.ShapeTypeStructure, 3)
-var PostContactSummary_Content *smithy.Schema
-
-var PostContactSummary_Status *smithy.Schema
-
-var PostContactSummary_FailureCode *smithy.Schema
-
-var _PostContactSummaryContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PostContactSummaryContent",
-}, smithy.ShapeTypeString, 0)
-
-var PostContactSummaryFailureCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PostContactSummaryFailureCode",
-}, smithy.ShapeTypeEnum, 5)
-var PostContactSummaryFailureCode_QUOTA_EXCEEDED *smithy.Schema
-
-var PostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT *smithy.Schema
-
-var PostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES *smithy.Schema
-
-var PostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION *smithy.Schema
-
-var PostContactSummaryFailureCode_INTERNAL_ERROR *smithy.Schema
-
-var PostContactSummaryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "PostContactSummaryStatus",
-}, smithy.ShapeTypeEnum, 2)
-var PostContactSummaryStatus_FAILED *smithy.Schema
-
-var PostContactSummaryStatus_COMPLETED *smithy.Schema
-
-var RealtimeContactAnalysisSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "RealtimeContactAnalysisSegment",
-}, smithy.ShapeTypeStructure, 4)
-var RealtimeContactAnalysisSegment_Transcript *smithy.Schema
-
-var RealtimeContactAnalysisSegment_Categories *smithy.Schema
-
-var RealtimeContactAnalysisSegment_PostContactSummary *smithy.Schema
-
-var RealtimeContactAnalysisSegment_ExtractedInformation *smithy.Schema
-
-var _RealtimeContactAnalysisSegments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "RealtimeContactAnalysisSegments",
-}, smithy.ShapeTypeList, 1)
-var _RealtimeContactAnalysisSegments_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var SentimentValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "SentimentValue",
-}, smithy.ShapeTypeEnum, 3)
-var SentimentValue_POSITIVE *smithy.Schema
-
-var SentimentValue_NEUTRAL *smithy.Schema
-
-var SentimentValue_NEGATIVE *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var Transcript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "Transcript",
-}, smithy.ShapeTypeStructure, 8)
-var Transcript_Id *smithy.Schema
-
-var Transcript_ParticipantId *smithy.Schema
-
-var Transcript_ParticipantRole *smithy.Schema
-
-var Transcript_Content *smithy.Schema
-
-var Transcript_BeginOffsetMillis *smithy.Schema
-
-var Transcript_EndOffsetMillis *smithy.Schema
-
-var Transcript_Sentiment *smithy.Schema
-
-var Transcript_IssuesDetected *smithy.Schema
-
-var _TranscriptContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "TranscriptContent",
-}, smithy.ShapeTypeString, 0)
-
-var _TranscriptId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "TranscriptId",
-}, smithy.ShapeTypeString, 0)
-
-var ListRealtimeContactAnalysisSegmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ListRealtimeContactAnalysisSegmentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListRealtimeContactAnalysisSegmentsRequest_InstanceId *smithy.Schema
-
-var ListRealtimeContactAnalysisSegmentsRequest_ContactId *smithy.Schema
-
-var ListRealtimeContactAnalysisSegmentsRequest_MaxResults *smithy.Schema
-
-var ListRealtimeContactAnalysisSegmentsRequest_NextToken *smithy.Schema
-
-var ListRealtimeContactAnalysisSegmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcontactlens",
-	Name:      "ListRealtimeContactAnalysisSegmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRealtimeContactAnalysisSegmentsResponse_Segments *smithy.Schema
-
-var ListRealtimeContactAnalysisSegmentsResponse_NextToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _Message)
-
-	_MatchedCategories_member = _MatchedCategories.AddMember("member", _CategoryName)
-
-	PointOfInterest_BeginOffsetMillis = PointOfInterest.AddMember("BeginOffsetMillis", _OffsetMillis)
-
-	PointOfInterest_EndOffsetMillis = PointOfInterest.AddMember("EndOffsetMillis", _OffsetMillis)
-
-	_PointsOfInterest_member = _PointsOfInterest.AddMember("member", PointOfInterest)
-
-	CategoryDetails_PointsOfInterest = CategoryDetails.AddMember("PointsOfInterest", _PointsOfInterest)
-
-	_MatchedDetails_key = _MatchedDetails.AddMember("key", _CategoryName)
-
-	_MatchedDetails_value = _MatchedDetails.AddMember("value", CategoryDetails)
-
-	Categories_MatchedCategories = Categories.AddMember("MatchedCategories", _MatchedCategories)
-
-	Categories_MatchedDetails = Categories.AddMember("MatchedDetails", _MatchedDetails)
-
-	CharacterOffsets_BeginOffsetChar = CharacterOffsets.AddMember("BeginOffsetChar", _CharacterOffset)
-
-	CharacterOffsets_EndOffsetChar = CharacterOffsets.AddMember("EndOffsetChar", _CharacterOffset)
-
-	ExtractedInformationValue_Content = ExtractedInformationValue.AddMember("Content", _ExtractedInformationContent)
-
-	ExtractedInformationValue_PointsOfInterest = ExtractedInformationValue.AddMember("PointsOfInterest", _PointsOfInterest)
-
-	_ExtractedInformationValues_member = _ExtractedInformationValues.AddMember("member", ExtractedInformationValue)
-
-	ExtractedInformationFailureCode_QUOTA_EXCEEDED = ExtractedInformationFailureCode.AddMember("QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	ExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = ExtractedInformationFailureCode.AddMember("INSUFFICIENT_CONVERSATION_CONTENT", smithyprelude.Unit)
-
-	ExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES = ExtractedInformationFailureCode.AddMember("FAILED_SAFETY_GUIDELINES", smithyprelude.Unit)
-
-	ExtractedInformationFailureCode_INTERNAL_ERROR = ExtractedInformationFailureCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY = ExtractedInformationFailureCode.AddMember("MAX_PACKAGE_FEATURE_ONLY", smithyprelude.Unit)
-
-	ExtractedInformation_ExtractionDefinitionId = ExtractedInformation.AddMember("ExtractionDefinitionId", _ExtractionDefinitionId)
-
-	ExtractedInformation_ExtractionDefinitionName = ExtractedInformation.AddMember("ExtractionDefinitionName", _ExtractionDefinitionName)
-
-	ExtractedInformation_ExtractionDefinitionDisplayLabel = ExtractedInformation.AddMember("ExtractionDefinitionDisplayLabel", _ExtractionDefinitionDisplayLabel)
-
-	ExtractedInformation_ExtractedValues = ExtractedInformation.AddMember("ExtractedValues", _ExtractedInformationValues)
-
-	ExtractedInformation_FailureCode = ExtractedInformation.AddMember("FailureCode", ExtractedInformationFailureCode)
-
-	InternalServiceException_Message = InternalServiceException.AddMember("Message", _Message)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _Message)
-
-	IssueDetected_CharacterOffsets = IssueDetected.AddMember("CharacterOffsets", CharacterOffsets)
-
-	_IssuesDetected_member = _IssuesDetected.AddMember("member", IssueDetected)
-
-	PostContactSummaryStatus_FAILED = PostContactSummaryStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	PostContactSummaryStatus_COMPLETED = PostContactSummaryStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	PostContactSummaryFailureCode_QUOTA_EXCEEDED = PostContactSummaryFailureCode.AddMember("QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	PostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = PostContactSummaryFailureCode.AddMember("INSUFFICIENT_CONVERSATION_CONTENT", smithyprelude.Unit)
-
-	PostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES = PostContactSummaryFailureCode.AddMember("FAILED_SAFETY_GUIDELINES", smithyprelude.Unit)
-
-	PostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = PostContactSummaryFailureCode.AddMember("INVALID_ANALYSIS_CONFIGURATION", smithyprelude.Unit)
-
-	PostContactSummaryFailureCode_INTERNAL_ERROR = PostContactSummaryFailureCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	PostContactSummary_Content = PostContactSummary.AddMember("Content", _PostContactSummaryContent)
-
-	PostContactSummary_Status = PostContactSummary.AddMember("Status", PostContactSummaryStatus)
-
-	PostContactSummary_FailureCode = PostContactSummary.AddMember("FailureCode", PostContactSummaryFailureCode)
-
-	SentimentValue_POSITIVE = SentimentValue.AddMember("POSITIVE", smithyprelude.Unit)
-
-	SentimentValue_NEUTRAL = SentimentValue.AddMember("NEUTRAL", smithyprelude.Unit)
-
-	SentimentValue_NEGATIVE = SentimentValue.AddMember("NEGATIVE", smithyprelude.Unit)
-
-	Transcript_Id = Transcript.AddMember("Id", _TranscriptId)
-
-	Transcript_ParticipantId = Transcript.AddMember("ParticipantId", _ParticipantId)
-
-	Transcript_ParticipantRole = Transcript.AddMember("ParticipantRole", _ParticipantRole)
-
-	Transcript_Content = Transcript.AddMember("Content", _TranscriptContent)
-
-	Transcript_BeginOffsetMillis = Transcript.AddMember("BeginOffsetMillis", _OffsetMillis)
-
-	Transcript_EndOffsetMillis = Transcript.AddMember("EndOffsetMillis", _OffsetMillis)
-
-	Transcript_Sentiment = Transcript.AddMember("Sentiment", SentimentValue)
-
-	Transcript_IssuesDetected = Transcript.AddMember("IssuesDetected", _IssuesDetected)
-
-	RealtimeContactAnalysisSegment_Transcript = RealtimeContactAnalysisSegment.AddMember("Transcript", Transcript)
-
-	RealtimeContactAnalysisSegment_Categories = RealtimeContactAnalysisSegment.AddMember("Categories", Categories)
-
-	RealtimeContactAnalysisSegment_PostContactSummary = RealtimeContactAnalysisSegment.AddMember("PostContactSummary", PostContactSummary)
-
-	RealtimeContactAnalysisSegment_ExtractedInformation = RealtimeContactAnalysisSegment.AddMember("ExtractedInformation", ExtractedInformation)
-
-	_RealtimeContactAnalysisSegments_member = _RealtimeContactAnalysisSegments.AddMember("member", RealtimeContactAnalysisSegment)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _Message)
-
-	ListRealtimeContactAnalysisSegmentsRequest_InstanceId = ListRealtimeContactAnalysisSegmentsRequest.AddMember("InstanceId", _InstanceId)
-
-	ListRealtimeContactAnalysisSegmentsRequest_ContactId = ListRealtimeContactAnalysisSegmentsRequest.AddMember("ContactId", _ContactId)
-
-	ListRealtimeContactAnalysisSegmentsRequest_MaxResults = ListRealtimeContactAnalysisSegmentsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListRealtimeContactAnalysisSegmentsRequest_NextToken = ListRealtimeContactAnalysisSegmentsRequest.AddMember("NextToken", _NextToken)
-
-	ListRealtimeContactAnalysisSegmentsResponse_Segments = ListRealtimeContactAnalysisSegmentsResponse.AddMember("Segments", _RealtimeContactAnalysisSegments)
-
-	ListRealtimeContactAnalysisSegmentsResponse_NextToken = ListRealtimeContactAnalysisSegmentsResponse.AddMember("NextToken", _NextToken)
-
+const ns = "com.amazonaws.connectcontactlens"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e1ca8,
+	eESMr,
+	erhKV, exSnA,
+	egkpq, eXvIN, et5CK, e9n65,
+	e8TNN,
+	eFoWd, ePF0I, efS2D, e7OD4, evXrm, eLxVz, eXVSD,
+	eO2jZ, e9KIc, eUe7z,
+	e1GIa, eMTeO, eYlWR, eD9TP,
+	escPl, eR0Mo,
+	elq1J, ejgbx, etMR7, eB25r,
+	egt0T, eNIvP,
+	e89hR, eWMCO, emzFj,
+	e4d8M,
+	epVNg,
+	eGiN2, esaQK, ePn2e,
+	eHdif,
+	e5daX, euovE, eg87V, eKCDx, eFuep, erjI3, eSxlx,
+	eLkK1,
+	eRSvj, eRZP7, eHA0J, eYIaZ, eNc9a, eZ29i,
+	ewyVu, eZ5kh, eh3Xq,
+	e4nMm, ekHFu,
+	eRNY0,
+	enlD9,
+	ed4Fx,
+	eIbi4, eIWmq, eoW5t,
+	eIBhK,
+	egwRR, erpAj, eabrN, eihLm,
+	eyoPS, eJENV,
+	eZR0K, eiqIo,
+	euOrt, ebeha,
+	e9qfi, enBhb,
+	evN3g,
+	eQKpo, ecPPi,
+	ebed3, eIUFo, eQIzu,
+	eXYwW,
+	eJJJN,
+	eEW8R,
+	euIv4,
+	e6D9j,
+	ePsJ8,
+	eKA4r, eX4V3, eQdav,
+	ehglU, eHTVP,
+	eH3pj, effHH, eGvA5, eze1V,
+	eYa3K,
+	e1jgz, e3oFJ, euqlX, eGKr8, enUJ8, ehwbk, eNNqd,
+	eqWYc, eDLQK, egePU,
+	eoAeb, e0fcF, e6Tgr, eg9tA, eZkVj, eCgVq,
+	ee2oh, eKlSR,
+	eu7j1, e3Kam,
+	evunP, eYgrR,
+	e64TD,
+	eGXVN, etOWt, eisHP, eNPs0,
+	e3sRX, ep51f,
+	eBTeN, e0QvK, eJqVm,
+	eILGF, e4bdO, e6tyg, exAWp,
+	enU9A,
+	eH8rv,
+	eOkKV, emGb8,
+	ebYlq, e8bWv, enSn9, eyr4q, ebejB, e0VbI, eO6iH, eN46P, erEVe, eMeZx, eUDP1, eh8Z7,
+	eaw6Z,
+	eh6X6,
+	eNdNX, eCGoN, eaDCM, eatru, eDLMx, ejeKO,
+	edKAs, ec5g0, e0QDr smithy.SchemaExtensions
+
+var i1ca8 = n("ListRealtimeContactAnalysisSegments")
+var iESMr = n("AmazonConnectContactLens")
+var irhKV = n("AccessDeniedException")
+var igkpq = n("AutomatedInteractionSummary")
+var i8TNN = n("AutomatedInteractionSummaryContent")
+var iFoWd = n("AutomatedInteractionSummaryFailureCode")
+var iO2jZ = n("AutomatedInteractionSummaryStatus")
+var i1GIa = n("Categories")
+var iscPl = n("CategoriesAttributeAndCondition")
+var ilq1J = n("CategoriesAttributeFilter")
+var igt0T = n("CategoriesAttributeOrConditionList")
+var i89hR = n("CategoryDetails")
+var i4d8M = n("CategoryName")
+var ipVNg = n("CharacterOffset")
+var iGiN2 = n("CharacterOffsets")
+var iHdif = n("ContactId")
+var i5daX = n("ExtractedInformation")
+var iLkK1 = n("ExtractedInformationContent")
+var iRSvj = n("ExtractedInformationFailureCode")
+var iwyVu = n("ExtractedInformationValue")
+var i4nMm = n("ExtractedInformationValues")
+var iRNY0 = n("ExtractionDefinitionDisplayLabel")
+var inlD9 = n("ExtractionDefinitionId")
+var id4Fx = n("ExtractionDefinitionName")
+var iIbi4 = n("InputType")
+var iIBhK = n("InstanceId")
+var igwRR = n("InteractionStage")
+var iyoPS = n("InternalServiceException")
+var iZR0K = n("InvalidRequestException")
+var iuOrt = n("IssueDetected")
+var i9qfi = n("IssuesDetected")
+var ivN3g = n("LanguageCode")
+var iQKpo = n("MatchedCategories")
+var ibed3 = n("MatchedDetails")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iEW8R = n("NextToken")
+var iuIv4 = n("OffsetMillis")
+var i6D9j = n("ParticipantId")
+var iPsJ8 = n("ParticipantRole")
+var iKA4r = n("PointOfInterest")
+var ihglU = n("PointsOfInterest")
+var iH3pj = n("PostContactSummary")
+var iYa3K = n("PostContactSummaryContent")
+var i1jgz = n("PostContactSummaryFailureCode")
+var iqWYc = n("PostContactSummaryStatus")
+var ioAeb = n("RealtimeContactAnalysisSegment")
+var ie2oh = n("RealtimeContactAnalysisSegments")
+var iu7j1 = n("RealTimeContactAnalysisSegmentsFilter")
+var ivunP = n("ResourceNotFoundException")
+var i64TD = n("RuleId")
+var iGXVN = n("SentimentValue")
+var i3sRX = n("TagAndConditionList")
+var iBTeN = n("TagComparisonType")
+var iILGF = n("TagCondition")
+var inU9A = n("TagKey")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ibYlq = n("Transcript")
+var iaw6Z = n("TranscriptContent")
+var ih6X6 = n("TranscriptId")
+var iNdNX = n("ListRealtimeContactAnalysisSegmentsRequest")
+var idKAs = n("ListRealtimeContactAnalysisSegmentsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/realtime-contact-analysis/analysis-segments",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mgkpq = l(&sXvIN, &st5CK, &s9n65)
+var mFoWd = l(&sPF0I, &sfS2D, &s7OD4, &svXrm, &sLxVz, &sXVSD)
+var mO2jZ = l(&s9KIc, &sUe7z)
+var m1GIa = l(&sMTeO, &sYlWR, &sD9TP)
+var mscPl = l(&sR0Mo)
+var mlq1J = l(&sjgbx, &stMR7, &sB25r)
+var mgt0T = l(&sNIvP)
+var m89hR = l(&sWMCO, &smzFj)
+var mGiN2 = l(&ssaQK, &sPn2e)
+var m5daX = l(&suovE, &sg87V, &sKCDx, &sFuep, &srjI3, &sSxlx)
+var mRSvj = l(&sRZP7, &sHA0J, &sYIaZ, &sNc9a, &sZ29i)
+var mwyVu = l(&sZ5kh, &sh3Xq)
+var m4nMm = l(&skHFu)
+var mIbi4 = l(&sIWmq, &soW5t)
+var mgwRR = l(&srpAj, &sabrN, &sihLm)
+var myoPS = l(&sJENV)
+var mZR0K = l(&siqIo)
+var muOrt = l(&sbeha)
+var m9qfi = l(&snBhb)
+var mQKpo = l(&scPPi)
+var mbed3 = l(&sIUFo, &sQIzu)
+var mKA4r = l(&sX4V3, &sQdav)
+var mhglU = l(&sHTVP)
+var mH3pj = l(&sffHH, &sGvA5, &sze1V)
+var m1jgz = l(&s3oFJ, &suqlX, &sGKr8, &snUJ8, &shwbk, &sNNqd)
+var mqWYc = l(&sDLQK, &sgePU)
+var moAeb = l(&s0fcF, &s6Tgr, &sg9tA, &sZkVj, &sCgVq)
+var me2oh = l(&sKlSR)
+var mu7j1 = l(&s3Kam)
+var mvunP = l(&sYgrR)
+var mGXVN = l(&stOWt, &sisHP, &sNPs0)
+var m3sRX = l(&sp51f)
+var mBTeN = l(&s0QvK, &sJqVm)
+var mILGF = l(&s4bdO, &s6tyg, &sxAWp)
+var mOkKV = l(&smGb8)
+var mbYlq = lh(&hbYlq, &s8bWv, &snSn9, &syr4q, &sbejB, &s0VbI, &sO6iH, &sN46P, &srEVe, &sMeZx, &sUDP1, &sh8Z7)
+var mNdNX = l(&sCGoN, &saDCM, &satru, &sDLMx, &sjeKO)
+var mdKAs = l(&sc5g0, &s0QDr)
+
+var hbYlq = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 1, 0, 11, 3, 0, 0, 0, 7, 0, 0, 8, 0, 0, 10, 0, 0, 2, 0, 4, 0, 6,
+	0, 5, 0, 9, 0, 0, 0, 0,
+}}
+
+var s1ca8 = s(&i1ca8, nil, &t1, kO, &e1ca8)
+var sESMr = s(&iESMr, nil, nil, kV, &eESMr)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sgkpq = s(&igkpq, &mgkpq, nil, kT, &egkpq)
+var sXvIN = f("Content", &i8TNN, nil, nil, ks, &eXvIN)
+var st5CK = f("Status", &iO2jZ, &mO2jZ, nil, ke, &et5CK)
+var s9n65 = f("FailureCode", &iFoWd, &mFoWd, nil, ke, &e9n65)
+var s8TNN = s(&i8TNN, nil, nil, ks, &e8TNN)
+var sFoWd = s(&iFoWd, &mFoWd, nil, ke, &eFoWd)
+var sPF0I = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &ePF0I)
+var sfS2D = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &efS2D)
+var s7OD4 = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &e7OD4)
+var svXrm = f("INVALID_ANALYSIS_CONFIGURATION", &pUnit, nil, nil, kT, &evXrm)
+var sLxVz = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eLxVz)
+var sXVSD = f("CRIS_ONLY_FEATURE", &pUnit, nil, nil, kT, &eXVSD)
+var sO2jZ = s(&iO2jZ, &mO2jZ, nil, ke, &eO2jZ)
+var s9KIc = f("FAILED", &pUnit, nil, nil, kT, &e9KIc)
+var sUe7z = f("COMPLETED", &pUnit, nil, nil, kT, &eUe7z)
+var s1GIa = s(&i1GIa, &m1GIa, nil, kT, &e1GIa)
+var sMTeO = f("MatchedCategories", &iQKpo, &mQKpo, nil, kL, &eMTeO)
+var sYlWR = f("MatchedDetails", &ibed3, &mbed3, nil, kM, &eYlWR)
+var sD9TP = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eD9TP)
+var sscPl = s(&iscPl, &mscPl, nil, kT, &escPl)
+var sR0Mo = f("TagConditions", &i3sRX, &m3sRX, nil, kL, &eR0Mo)
+var slq1J = s(&ilq1J, &mlq1J, nil, kT, &elq1J)
+var sjgbx = f("OrConditions", &igt0T, &mgt0T, nil, kL, &ejgbx)
+var stMR7 = f("AndCondition", &iscPl, &mscPl, nil, kT, &etMR7)
+var sB25r = f("TagCondition", &iILGF, &mILGF, nil, kT, &eB25r)
+var sgt0T = s(&igt0T, &mgt0T, nil, kL, &egt0T)
+var sNIvP = f("member", &iscPl, &mscPl, nil, kT, &eNIvP)
+var s89hR = s(&i89hR, &m89hR, nil, kT, &e89hR)
+var sWMCO = f("PointsOfInterest", &ihglU, &mhglU, nil, kL, &eWMCO)
+var smzFj = f("RuleId", &i64TD, nil, nil, ks, &emzFj)
+var s4d8M = s(&i4d8M, nil, nil, ks, &e4d8M)
+var spVNg = s(&ipVNg, nil, nil, ki, &epVNg)
+var sGiN2 = s(&iGiN2, &mGiN2, nil, kT, &eGiN2)
+var ssaQK = f("BeginOffsetChar", &ipVNg, nil, nil, ki, &esaQK)
+var sPn2e = f("EndOffsetChar", &ipVNg, nil, nil, ki, &ePn2e)
+var sHdif = s(&iHdif, nil, nil, ks, &eHdif)
+var s5daX = s(&i5daX, &m5daX, nil, kT, &e5daX)
+var suovE = f("ExtractionDefinitionId", &inlD9, nil, nil, ks, &euovE)
+var sg87V = f("ExtractionDefinitionName", &id4Fx, nil, nil, ks, &eg87V)
+var sKCDx = f("ExtractionDefinitionDisplayLabel", &iRNY0, nil, nil, ks, &eKCDx)
+var sFuep = f("ExtractedValues", &i4nMm, &m4nMm, nil, kL, &eFuep)
+var srjI3 = f("FailureCode", &iRSvj, &mRSvj, nil, ke, &erjI3)
+var sSxlx = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eSxlx)
+var sLkK1 = s(&iLkK1, nil, nil, ks, &eLkK1)
+var sRSvj = s(&iRSvj, &mRSvj, nil, ke, &eRSvj)
+var sRZP7 = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &eRZP7)
+var sHA0J = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &eHA0J)
+var sYIaZ = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &eYIaZ)
+var sNc9a = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNc9a)
+var sZ29i = f("MAX_PACKAGE_FEATURE_ONLY", &pUnit, nil, nil, kT, &eZ29i)
+var swyVu = s(&iwyVu, &mwyVu, nil, kT, &ewyVu)
+var sZ5kh = f("Content", &iLkK1, nil, nil, ks, &eZ5kh)
+var sh3Xq = f("PointsOfInterest", &ihglU, &mhglU, nil, kL, &eh3Xq)
+var s4nMm = s(&i4nMm, &m4nMm, nil, kL, &e4nMm)
+var skHFu = f("member", &iwyVu, &mwyVu, nil, kT, &ekHFu)
+var sRNY0 = s(&iRNY0, nil, nil, ks, &eRNY0)
+var snlD9 = s(&inlD9, nil, nil, ks, &enlD9)
+var sd4Fx = s(&id4Fx, nil, nil, ks, &ed4Fx)
+var sIbi4 = s(&iIbi4, &mIbi4, nil, ke, &eIbi4)
+var sIWmq = f("DTMF", &pUnit, nil, nil, kT, &eIWmq)
+var soW5t = f("VOICE", &pUnit, nil, nil, kT, &eoW5t)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sgwRR = s(&igwRR, &mgwRR, nil, ke, &egwRR)
+var srpAj = f("AUTOMATED_INTERACTION", &pUnit, nil, nil, kT, &erpAj)
+var sabrN = f("AGENT_INTERACTION", &pUnit, nil, nil, kT, &eabrN)
+var sihLm = f("AFTER_CONTACT_WORK", &pUnit, nil, nil, kT, &eihLm)
+var syoPS = s(&iyoPS, &myoPS, &t3, kT, &eyoPS)
+var sJENV = f("Message", &iJJJN, nil, nil, ks, &eJENV)
+var sZR0K = s(&iZR0K, &mZR0K, &t4, kT, &eZR0K)
+var siqIo = f("Message", &iJJJN, nil, nil, ks, &eiqIo)
+var suOrt = s(&iuOrt, &muOrt, nil, kT, &euOrt)
+var sbeha = f("CharacterOffsets", &iGiN2, &mGiN2, nil, kT, &ebeha)
+var s9qfi = s(&i9qfi, &m9qfi, nil, kL, &e9qfi)
+var snBhb = f("member", &iuOrt, &muOrt, nil, kT, &enBhb)
+var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
+var sQKpo = s(&iQKpo, &mQKpo, nil, kL, &eQKpo)
+var scPPi = f("member", &i4d8M, nil, nil, ks, &ecPPi)
+var sbed3 = s(&ibed3, &mbed3, nil, kM, &ebed3)
+var sIUFo = f("key", &i4d8M, nil, nil, ks, &eIUFo)
+var sQIzu = f("value", &i89hR, &m89hR, nil, kT, &eQIzu)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var suIv4 = s(&iuIv4, nil, nil, ki, &euIv4)
+var s6D9j = s(&i6D9j, nil, nil, ks, &e6D9j)
+var sPsJ8 = s(&iPsJ8, nil, nil, ks, &ePsJ8)
+var sKA4r = s(&iKA4r, &mKA4r, nil, kT, &eKA4r)
+var sX4V3 = f("BeginOffsetMillis", &iuIv4, nil, nil, ki, &eX4V3)
+var sQdav = f("EndOffsetMillis", &iuIv4, nil, nil, ki, &eQdav)
+var shglU = s(&ihglU, &mhglU, nil, kL, &ehglU)
+var sHTVP = f("member", &iKA4r, &mKA4r, nil, kT, &eHTVP)
+var sH3pj = s(&iH3pj, &mH3pj, nil, kT, &eH3pj)
+var sffHH = f("Content", &iYa3K, nil, nil, ks, &effHH)
+var sGvA5 = f("Status", &iqWYc, &mqWYc, nil, ke, &eGvA5)
+var sze1V = f("FailureCode", &i1jgz, &m1jgz, nil, ke, &eze1V)
+var sYa3K = s(&iYa3K, nil, nil, ks, &eYa3K)
+var s1jgz = s(&i1jgz, &m1jgz, nil, ke, &e1jgz)
+var s3oFJ = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &e3oFJ)
+var suqlX = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &euqlX)
+var sGKr8 = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &eGKr8)
+var snUJ8 = f("INVALID_ANALYSIS_CONFIGURATION", &pUnit, nil, nil, kT, &enUJ8)
+var shwbk = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ehwbk)
+var sNNqd = f("CRIS_ONLY_FEATURE", &pUnit, nil, nil, kT, &eNNqd)
+var sqWYc = s(&iqWYc, &mqWYc, nil, ke, &eqWYc)
+var sDLQK = f("FAILED", &pUnit, nil, nil, kT, &eDLQK)
+var sgePU = f("COMPLETED", &pUnit, nil, nil, kT, &egePU)
+var soAeb = s(&ioAeb, &moAeb, nil, kT, &eoAeb)
+var s0fcF = f("Transcript", &ibYlq, &mbYlq, nil, kT, &e0fcF)
+var s6Tgr = f("Categories", &i1GIa, &m1GIa, nil, kT, &e6Tgr)
+var sg9tA = f("PostContactSummary", &iH3pj, &mH3pj, nil, kT, &eg9tA)
+var sZkVj = f("ExtractedInformation", &i5daX, &m5daX, nil, kT, &eZkVj)
+var sCgVq = f("AutomatedInteractionSummary", &igkpq, &mgkpq, nil, kT, &eCgVq)
+var se2oh = s(&ie2oh, &me2oh, nil, kL, &ee2oh)
+var sKlSR = f("member", &ioAeb, &moAeb, nil, kT, &eKlSR)
+var su7j1 = s(&iu7j1, &mu7j1, nil, kT, &eu7j1)
+var s3Kam = f("CategoriesAttributeFilter", &ilq1J, &mlq1J, nil, kT, &e3Kam)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var sGXVN = s(&iGXVN, &mGXVN, nil, ke, &eGXVN)
+var stOWt = f("POSITIVE", &pUnit, nil, nil, kT, &etOWt)
+var sisHP = f("NEUTRAL", &pUnit, nil, nil, kT, &eisHP)
+var sNPs0 = f("NEGATIVE", &pUnit, nil, nil, kT, &eNPs0)
+var s3sRX = s(&i3sRX, &m3sRX, nil, kL, &e3sRX)
+var sp51f = f("member", &iILGF, &mILGF, nil, kT, &ep51f)
+var sBTeN = s(&iBTeN, &mBTeN, nil, ke, &eBTeN)
+var s0QvK = f("EQUALS", &pUnit, nil, nil, kT, &e0QvK)
+var sJqVm = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eJqVm)
+var sILGF = s(&iILGF, &mILGF, nil, kT, &eILGF)
+var s4bdO = f("TagKey", &inU9A, nil, nil, ks, &e4bdO)
+var s6tyg = f("TagValue", &iH8rv, nil, nil, ks, &e6tyg)
+var sxAWp = f("ComparisonType", &iBTeN, &mBTeN, nil, ke, &exAWp)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var smGb8 = f("Message", &iJJJN, nil, nil, ks, &emGb8)
+var sbYlq = s(&ibYlq, &mbYlq, nil, kT, &ebYlq)
+var s8bWv = f("Id", &ih6X6, nil, nil, ks, &e8bWv)
+var snSn9 = f("ParticipantId", &i6D9j, nil, nil, ks, &enSn9)
+var syr4q = f("ParticipantRole", &iPsJ8, nil, nil, ks, &eyr4q)
+var sbejB = f("Content", &iaw6Z, nil, nil, ks, &ebejB)
+var s0VbI = f("BeginOffsetMillis", &iuIv4, nil, nil, ki, &e0VbI)
+var sO6iH = f("EndOffsetMillis", &iuIv4, nil, nil, ki, &eO6iH)
+var sN46P = f("Sentiment", &iGXVN, &mGXVN, nil, ke, &eN46P)
+var srEVe = f("IssuesDetected", &i9qfi, &m9qfi, nil, kL, &erEVe)
+var sMeZx = f("LanguageCode", &ivN3g, nil, nil, ks, &eMeZx)
+var sUDP1 = f("InteractionStage", &igwRR, &mgwRR, nil, ke, &eUDP1)
+var sh8Z7 = f("InputType", &iIbi4, &mIbi4, nil, ke, &eh8Z7)
+var saw6Z = s(&iaw6Z, nil, nil, ks, &eaw6Z)
+var sh6X6 = s(&ih6X6, nil, nil, ks, &eh6X6)
+var sNdNX = s(&iNdNX, &mNdNX, nil, kT, &eNdNX)
+var sCGoN = f("InstanceId", &iIBhK, nil, nil, ks, &eCGoN)
+var saDCM = f("ContactId", &iHdif, nil, nil, ks, &eaDCM)
+var satru = f("MaxResults", &iXYwW, nil, nil, ki, &eatru)
+var sDLMx = f("NextToken", &iEW8R, nil, nil, ks, &eDLMx)
+var sjeKO = f("ListFilter", &iu7j1, &mu7j1, nil, kT, &ejeKO)
+var sdKAs = s(&idKAs, &mdKAs, nil, kT, &edKAs)
+var sc5g0 = f("Segments", &ie2oh, &me2oh, nil, kL, &ec5g0)
+var s0QDr = f("NextToken", &iEW8R, nil, nil, ks, &e0QDr)
+
+var ListRealtimeContactAnalysisSegments = &s1ca8
+
+var _AmazonConnectContactLens = &sESMr
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AutomatedInteractionSummary = &sgkpq
+var AutomatedInteractionSummary_Content = &sXvIN
+var AutomatedInteractionSummary_Status = &st5CK
+var AutomatedInteractionSummary_FailureCode = &s9n65
+
+var _AutomatedInteractionSummaryContent = &s8TNN
+
+var AutomatedInteractionSummaryFailureCode = &sFoWd
+var AutomatedInteractionSummaryFailureCode_QUOTA_EXCEEDED = &sPF0I
+var AutomatedInteractionSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sfS2D
+var AutomatedInteractionSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &s7OD4
+var AutomatedInteractionSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &svXrm
+var AutomatedInteractionSummaryFailureCode_INTERNAL_ERROR = &sLxVz
+var AutomatedInteractionSummaryFailureCode_CRIS_ONLY_FEATURE = &sXVSD
+
+var AutomatedInteractionSummaryStatus = &sO2jZ
+var AutomatedInteractionSummaryStatus_FAILED = &s9KIc
+var AutomatedInteractionSummaryStatus_COMPLETED = &sUe7z
+
+var Categories = &s1GIa
+var Categories_MatchedCategories = &sMTeO
+var Categories_MatchedDetails = &sYlWR
+var Categories_InteractionStage = &sD9TP
+
+var CategoriesAttributeAndCondition = &sscPl
+var CategoriesAttributeAndCondition_TagConditions = &sR0Mo
+
+var CategoriesAttributeFilter = &slq1J
+var CategoriesAttributeFilter_OrConditions = &sjgbx
+var CategoriesAttributeFilter_AndCondition = &stMR7
+var CategoriesAttributeFilter_TagCondition = &sB25r
+
+var _CategoriesAttributeOrConditionList = &sgt0T
+var _CategoriesAttributeOrConditionList_member = &sNIvP
+
+var CategoryDetails = &s89hR
+var CategoryDetails_PointsOfInterest = &sWMCO
+var CategoryDetails_RuleId = &smzFj
+
+var _CategoryName = &s4d8M
+
+var _CharacterOffset = &spVNg
+
+var CharacterOffsets = &sGiN2
+var CharacterOffsets_BeginOffsetChar = &ssaQK
+var CharacterOffsets_EndOffsetChar = &sPn2e
+
+var _ContactId = &sHdif
+
+var ExtractedInformation = &s5daX
+var ExtractedInformation_ExtractionDefinitionId = &suovE
+var ExtractedInformation_ExtractionDefinitionName = &sg87V
+var ExtractedInformation_ExtractionDefinitionDisplayLabel = &sKCDx
+var ExtractedInformation_ExtractedValues = &sFuep
+var ExtractedInformation_FailureCode = &srjI3
+var ExtractedInformation_InteractionStage = &sSxlx
+
+var _ExtractedInformationContent = &sLkK1
+
+var ExtractedInformationFailureCode = &sRSvj
+var ExtractedInformationFailureCode_QUOTA_EXCEEDED = &sRZP7
+var ExtractedInformationFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &sHA0J
+var ExtractedInformationFailureCode_FAILED_SAFETY_GUIDELINES = &sYIaZ
+var ExtractedInformationFailureCode_INTERNAL_ERROR = &sNc9a
+var ExtractedInformationFailureCode_MAX_PACKAGE_FEATURE_ONLY = &sZ29i
+
+var ExtractedInformationValue = &swyVu
+var ExtractedInformationValue_Content = &sZ5kh
+var ExtractedInformationValue_PointsOfInterest = &sh3Xq
+
+var _ExtractedInformationValues = &s4nMm
+var _ExtractedInformationValues_member = &skHFu
+
+var _ExtractionDefinitionDisplayLabel = &sRNY0
+
+var _ExtractionDefinitionId = &snlD9
+
+var _ExtractionDefinitionName = &sd4Fx
+
+var InputType = &sIbi4
+var InputType_DTMF = &sIWmq
+var InputType_VOICE = &soW5t
+
+var _InstanceId = &sIBhK
+
+var InteractionStage = &sgwRR
+var InteractionStage_AUTOMATED_INTERACTION = &srpAj
+var InteractionStage_AGENT_INTERACTION = &sabrN
+var InteractionStage_AFTER_CONTACT_WORK = &sihLm
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var IssueDetected = &suOrt
+var IssueDetected_CharacterOffsets = &sbeha
+
+var _IssuesDetected = &s9qfi
+var _IssuesDetected_member = &snBhb
+
+var _LanguageCode = &svN3g
+
+var _MatchedCategories = &sQKpo
+var _MatchedCategories_member = &scPPi
+
+var _MatchedDetails = &sbed3
+var _MatchedDetails_key = &sIUFo
+var _MatchedDetails_value = &sQIzu
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _NextToken = &sEW8R
+
+var _OffsetMillis = &suIv4
+
+var _ParticipantId = &s6D9j
+
+var _ParticipantRole = &sPsJ8
+
+var PointOfInterest = &sKA4r
+var PointOfInterest_BeginOffsetMillis = &sX4V3
+var PointOfInterest_EndOffsetMillis = &sQdav
+
+var _PointsOfInterest = &shglU
+var _PointsOfInterest_member = &sHTVP
+
+var PostContactSummary = &sH3pj
+var PostContactSummary_Content = &sffHH
+var PostContactSummary_Status = &sGvA5
+var PostContactSummary_FailureCode = &sze1V
+
+var _PostContactSummaryContent = &sYa3K
+
+var PostContactSummaryFailureCode = &s1jgz
+var PostContactSummaryFailureCode_QUOTA_EXCEEDED = &s3oFJ
+var PostContactSummaryFailureCode_INSUFFICIENT_CONVERSATION_CONTENT = &suqlX
+var PostContactSummaryFailureCode_FAILED_SAFETY_GUIDELINES = &sGKr8
+var PostContactSummaryFailureCode_INVALID_ANALYSIS_CONFIGURATION = &snUJ8
+var PostContactSummaryFailureCode_INTERNAL_ERROR = &shwbk
+var PostContactSummaryFailureCode_CRIS_ONLY_FEATURE = &sNNqd
+
+var PostContactSummaryStatus = &sqWYc
+var PostContactSummaryStatus_FAILED = &sDLQK
+var PostContactSummaryStatus_COMPLETED = &sgePU
+
+var RealtimeContactAnalysisSegment = &soAeb
+var RealtimeContactAnalysisSegment_Transcript = &s0fcF
+var RealtimeContactAnalysisSegment_Categories = &s6Tgr
+var RealtimeContactAnalysisSegment_PostContactSummary = &sg9tA
+var RealtimeContactAnalysisSegment_ExtractedInformation = &sZkVj
+var RealtimeContactAnalysisSegment_AutomatedInteractionSummary = &sCgVq
+
+var _RealtimeContactAnalysisSegments = &se2oh
+var _RealtimeContactAnalysisSegments_member = &sKlSR
+
+var RealTimeContactAnalysisSegmentsFilter = &su7j1
+var RealTimeContactAnalysisSegmentsFilter_CategoriesAttributeFilter = &s3Kam
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RuleId = &s64TD
+
+var SentimentValue = &sGXVN
+var SentimentValue_POSITIVE = &stOWt
+var SentimentValue_NEUTRAL = &sisHP
+var SentimentValue_NEGATIVE = &sNPs0
+
+var _TagAndConditionList = &s3sRX
+var _TagAndConditionList_member = &sp51f
+
+var TagComparisonType = &sBTeN
+var TagComparisonType_EQUALS = &s0QvK
+var TagComparisonType_NOT_EQUALS = &sJqVm
+
+var TagCondition = &sILGF
+var TagCondition_TagKey = &s4bdO
+var TagCondition_TagValue = &s6tyg
+var TagCondition_ComparisonType = &sxAWp
+
+var _TagKey = &snU9A
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var Transcript = &sbYlq
+var Transcript_Id = &s8bWv
+var Transcript_ParticipantId = &snSn9
+var Transcript_ParticipantRole = &syr4q
+var Transcript_Content = &sbejB
+var Transcript_BeginOffsetMillis = &s0VbI
+var Transcript_EndOffsetMillis = &sO6iH
+var Transcript_Sentiment = &sN46P
+var Transcript_IssuesDetected = &srEVe
+var Transcript_LanguageCode = &sMeZx
+var Transcript_InteractionStage = &sUDP1
+var Transcript_InputType = &sh8Z7
+
+var _TranscriptContent = &saw6Z
+
+var _TranscriptId = &sh6X6
+
+var ListRealtimeContactAnalysisSegmentsRequest = &sNdNX
+var ListRealtimeContactAnalysisSegmentsRequest_InstanceId = &sCGoN
+var ListRealtimeContactAnalysisSegmentsRequest_ContactId = &saDCM
+var ListRealtimeContactAnalysisSegmentsRequest_MaxResults = &satru
+var ListRealtimeContactAnalysisSegmentsRequest_NextToken = &sDLMx
+var ListRealtimeContactAnalysisSegmentsRequest_ListFilter = &sjeKO
+
+var ListRealtimeContactAnalysisSegmentsResponse = &sdKAs
+var ListRealtimeContactAnalysisSegmentsResponse_Segments = &sc5g0
+var ListRealtimeContactAnalysisSegmentsResponse_NextToken = &s0QDr
+
+var AmazonConnectContactLens = &smithy.ServiceSchema{Schema: &sESMr, Version: "2020-08-21"}

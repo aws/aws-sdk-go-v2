@@ -563,6 +563,10 @@ func TestUpdateResponseSnapshot_BatchGetJobEntity(t *testing.T) {
 						},
 					},
 					SchemaVersion: ptr.String("__SchemaVersion__"),
+					Extensions: []string{
+						"__Member__",
+						"__Member__",
+					},
 					PathMappingRules: []types.PathMappingRule{
 						{
 							SourcePathFormat: types.PathFormat("windows"),
@@ -603,6 +607,10 @@ func TestUpdateResponseSnapshot_BatchGetJobEntity(t *testing.T) {
 						},
 					},
 					SchemaVersion: ptr.String("__SchemaVersion__"),
+					Extensions: []string{
+						"__Member__",
+						"__Member__",
+					},
 					PathMappingRules: []types.PathMappingRule{
 						{
 							SourcePathFormat: types.PathFormat("windows"),
@@ -695,6 +703,7 @@ func TestUpdateResponseSnapshot_BatchGetSession(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				WorkerLog: &types.LogConfiguration{
 					LogDriver: ptr.String("__LogDriver__"),
@@ -744,6 +753,7 @@ func TestUpdateResponseSnapshot_BatchGetSession(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				WorkerLog: &types.LogConfiguration{
 					LogDriver: ptr.String("__LogDriver__"),
@@ -1252,6 +1262,7 @@ func TestUpdateResponseSnapshot_BatchGetWorker(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -1287,6 +1298,7 @@ func TestUpdateResponseSnapshot_BatchGetWorker(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -2604,6 +2616,20 @@ func TestUpdateResponseSnapshot_GetQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		RequiredFileSystemLocationNames: []string{
@@ -2776,6 +2802,7 @@ func TestUpdateResponseSnapshot_GetSession(t *testing.T) {
 			HostName:        ptr.String("__HostName__"),
 			Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 			Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+			Region:          ptr.String("__Region__"),
 		},
 		WorkerLog: &types.LogConfiguration{
 			LogDriver: ptr.String("__LogDriver__"),
@@ -2892,6 +2919,7 @@ func TestUpdateResponseSnapshot_GetSessionsStatisticsAggregation(t *testing.T) {
 				},
 				AggregationStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AggregationEndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Region:               ptr.String("__Region__"),
 			},
 			{
 				QueueId:        ptr.String("__QueueId__"),
@@ -2917,6 +2945,7 @@ func TestUpdateResponseSnapshot_GetSessionsStatisticsAggregation(t *testing.T) {
 				},
 				AggregationStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AggregationEndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Region:               ptr.String("__Region__"),
 			},
 		},
 		Status:        types.SessionsStatisticsAggregationStatus("IN_PROGRESS"),
@@ -3227,6 +3256,7 @@ func TestUpdateResponseSnapshot_GetWorker(t *testing.T) {
 			HostName:        ptr.String("__HostName__"),
 			Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 			Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+			Region:          ptr.String("__Region__"),
 		},
 		Status: types.WorkerStatus("CREATED"),
 		Log: &types.LogConfiguration{
@@ -3902,6 +3932,50 @@ func TestUpdateResponseSnapshot_ListLimits(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListLimits.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListMemberships(t *testing.T) {
+	want := &ListMembershipsOutput{
+		Memberships: []types.MembershipSummary{
+			&types.MembershipSummaryMemberFarm{
+				Value: types.FarmMember{
+					FarmId:          ptr.String("__FarmId__"),
+					PrincipalId:     ptr.String("__PrincipalId__"),
+					PrincipalType:   types.DeadlinePrincipalType("USER"),
+					IdentityStoreId: ptr.String("__IdentityStoreId__"),
+					MembershipLevel: types.MembershipLevel("VIEWER"),
+				},
+			},
+			&types.MembershipSummaryMemberFarm{
+				Value: types.FarmMember{
+					FarmId:          ptr.String("__FarmId__"),
+					PrincipalId:     ptr.String("__PrincipalId__"),
+					PrincipalType:   types.DeadlinePrincipalType("USER"),
+					IdentityStoreId: ptr.String("__IdentityStoreId__"),
+					MembershipLevel: types.MembershipLevel("VIEWER"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Deadline)
+	opSchema := smithy.NewOperationSchema(schemas.ListMemberships, schemas.ListMembershipsResponse, schemas.ListMembershipsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListMemberships.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4745,6 +4819,7 @@ func TestUpdateResponseSnapshot_ListWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -4780,6 +4855,7 @@ func TestUpdateResponseSnapshot_ListWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -5126,6 +5202,7 @@ func TestUpdateResponseSnapshot_SearchWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				CreatedBy: ptr.String("__CreatedBy__"),
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -5150,6 +5227,7 @@ func TestUpdateResponseSnapshot_SearchWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				CreatedBy: ptr.String("__CreatedBy__"),
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -5648,6 +5726,9 @@ func TestUpdateResponseSnapshot_UpdateWorkerSchedule(t *testing.T) {
 						"key0": "__Value__",
 					},
 					Error: ptr.String("__Error__"),
+				},
+				Metadata: map[string]string{
+					"key0": "__Value__",
 				},
 			},
 		},

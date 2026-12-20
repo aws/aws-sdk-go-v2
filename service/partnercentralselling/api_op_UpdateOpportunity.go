@@ -35,6 +35,7 @@ func (c *Client) UpdateOpportunity(ctx context.Context, params *UpdateOpportunit
 	return out, nil
 }
 
+// Contains the request parameters for the UpdateOpportunity operation.
 type UpdateOpportunityInput struct {
 
 	// Specifies the catalog associated with the request. This field takes a string
@@ -178,7 +179,9 @@ func (v *UpdateOpportunityInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PartnerOpportunityIdentifier != nil {
 		s.WriteString(schemas.UpdateOpportunityRequest_PartnerOpportunityIdentifier, *v.PartnerOpportunityIdentifier)
 	}
-	serializePrimaryNeedsFromAws(s, schemas.UpdateOpportunityRequest_PrimaryNeedsFromAws, v.PrimaryNeedsFromAws)
+	if v.PrimaryNeedsFromAws != nil {
+		serializePrimaryNeedsFromAws(s, schemas.UpdateOpportunityRequest_PrimaryNeedsFromAws, v.PrimaryNeedsFromAws)
+	}
 	if v.Project != nil {
 		s.WriteStruct(schemas.UpdateOpportunityRequest_Project)
 		v.Project.SerializeMembers(s)
@@ -191,6 +194,7 @@ func (v *UpdateOpportunityInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
+// Contains the response that the UpdateOpportunity action returns.
 type UpdateOpportunityOutput struct {
 
 	// Read-only, system generated Opportunity unique identifier.

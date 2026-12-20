@@ -153,6 +153,14 @@ func TestCheckResponseSnapshot_CreateProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateProfile.response")
@@ -188,6 +196,12 @@ func TestCheckResponseSnapshot_CreateProfile(t *testing.T) {
 			},
 		},
 		AcceptRoleSessionName: ptr.Bool(true),
+		AliasName:             ptr.String("__AliasName__"),
+		TipConfiguration: &types.TipConfiguration{
+			Status:        types.TipStatus("ENABLED"),
+			SubjectType:   types.TipSubjectType("user"),
+			SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -209,9 +223,10 @@ func TestCheckResponseSnapshot_CreateTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -228,6 +243,9 @@ func TestCheckResponseSnapshot_CreateTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateTrustAnchor.response")
@@ -246,7 +264,8 @@ func TestCheckResponseSnapshot_CreateTrustAnchor(t *testing.T) {
 				Value: "__SourceDataMemberX509CertificateData__",
 			},
 		},
-		Enabled: ptr.Bool(true),
+		Enabled:                ptr.Bool(true),
+		CrlDpRevocationEnabled: ptr.Bool(true),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -271,6 +290,7 @@ func TestCheckResponseSnapshot_CreateTrustAnchor(t *testing.T) {
 				Channel:   types.NotificationChannel("ALL"),
 			},
 		},
+		AliasName: ptr.String("__AliasName__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -326,6 +346,14 @@ func TestCheckResponseSnapshot_DeleteAttributeMapping(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteAttributeMapping.response")
@@ -355,14 +383,17 @@ func TestCheckResponseSnapshot_DeleteAttributeMapping(t *testing.T) {
 func TestCheckResponseSnapshot_DeleteCrl(t *testing.T) {
 	want := &DeleteCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteCrl.response")
@@ -430,6 +461,14 @@ func TestCheckResponseSnapshot_DeleteProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteProfile.response")
@@ -463,9 +502,10 @@ func TestCheckResponseSnapshot_DeleteTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -482,6 +522,9 @@ func TestCheckResponseSnapshot_DeleteTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteTrustAnchor.response")
@@ -506,14 +549,17 @@ func TestCheckResponseSnapshot_DeleteTrustAnchor(t *testing.T) {
 func TestCheckResponseSnapshot_DisableCrl(t *testing.T) {
 	want := &DisableCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DisableCrl.response")
@@ -581,6 +627,14 @@ func TestCheckResponseSnapshot_DisableProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DisableProfile.response")
@@ -614,9 +668,10 @@ func TestCheckResponseSnapshot_DisableTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -633,6 +688,9 @@ func TestCheckResponseSnapshot_DisableTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DisableTrustAnchor.response")
@@ -657,14 +715,17 @@ func TestCheckResponseSnapshot_DisableTrustAnchor(t *testing.T) {
 func TestCheckResponseSnapshot_EnableCrl(t *testing.T) {
 	want := &EnableCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("EnableCrl.response")
@@ -732,6 +793,14 @@ func TestCheckResponseSnapshot_EnableProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("EnableProfile.response")
@@ -765,9 +834,10 @@ func TestCheckResponseSnapshot_EnableTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -784,6 +854,9 @@ func TestCheckResponseSnapshot_EnableTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("EnableTrustAnchor.response")
@@ -808,14 +881,17 @@ func TestCheckResponseSnapshot_EnableTrustAnchor(t *testing.T) {
 func TestCheckResponseSnapshot_GetCrl(t *testing.T) {
 	want := &GetCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCrl.response")
@@ -883,6 +959,14 @@ func TestCheckResponseSnapshot_GetProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetProfile.response")
@@ -981,9 +1065,10 @@ func TestCheckResponseSnapshot_GetTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -1000,6 +1085,9 @@ func TestCheckResponseSnapshot_GetTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetTrustAnchor.response")
@@ -1024,14 +1112,17 @@ func TestCheckResponseSnapshot_GetTrustAnchor(t *testing.T) {
 func TestCheckResponseSnapshot_ImportCrl(t *testing.T) {
 	want := &ImportCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ImportCrl.response")
@@ -1057,6 +1148,7 @@ func TestCheckResponseSnapshot_ImportCrl(t *testing.T) {
 			},
 		},
 		TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
+		AliasName:      ptr.String("__AliasName__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1071,24 +1163,30 @@ func TestCheckResponseSnapshot_ListCrls(t *testing.T) {
 		NextToken: ptr.String("__NextToken__"),
 		Crls: []types.CrlDetail{
 			{
-				CrlId:          ptr.String("__CrlId__"),
-				CrlArn:         ptr.String("__CrlArn__"),
-				Name:           ptr.String("__Name__"),
-				Enabled:        ptr.Bool(true),
-				CrlData:        []byte("blob"),
-				TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CrlId:             ptr.String("__CrlId__"),
+				CrlArn:            ptr.String("__CrlArn__"),
+				Name:              ptr.String("__Name__"),
+				Enabled:           ptr.Bool(true),
+				CrlData:           []byte("blob"),
+				TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AliasName:         ptr.String("__AliasName__"),
+				AliasArn:          ptr.String("__AliasArn__"),
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 			{
-				CrlId:          ptr.String("__CrlId__"),
-				CrlArn:         ptr.String("__CrlArn__"),
-				Name:           ptr.String("__Name__"),
-				Enabled:        ptr.Bool(true),
-				CrlData:        []byte("blob"),
-				TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CrlId:             ptr.String("__CrlId__"),
+				CrlArn:            ptr.String("__CrlArn__"),
+				Name:              ptr.String("__Name__"),
+				Enabled:           ptr.Bool(true),
+				CrlData:           []byte("blob"),
+				TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AliasName:         ptr.String("__AliasName__"),
+				AliasArn:          ptr.String("__AliasArn__"),
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 		},
 	}
@@ -1160,6 +1258,14 @@ func TestCheckResponseSnapshot_ListProfiles(t *testing.T) {
 						},
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
+				AliasArn:  ptr.String("__AliasArn__"),
+				TipConfiguration: &types.TipConfiguration{
+					Status:        types.TipStatus("ENABLED"),
+					SubjectType:   types.TipSubjectType("user"),
+					SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+				},
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 			{
 				ProfileId:                 ptr.String("__ProfileId__"),
@@ -1205,6 +1311,14 @@ func TestCheckResponseSnapshot_ListProfiles(t *testing.T) {
 						},
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
+				AliasArn:  ptr.String("__AliasArn__"),
+				TipConfiguration: &types.TipConfiguration{
+					Status:        types.TipStatus("ENABLED"),
+					SubjectType:   types.TipSubjectType("user"),
+					SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+				},
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 		},
 	}
@@ -1318,9 +1432,10 @@ func TestCheckResponseSnapshot_ListTrustAnchors(t *testing.T) {
 						Value: "__SourceDataMemberX509CertificateData__",
 					},
 				},
-				Enabled:   ptr.Bool(true),
-				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Enabled:                ptr.Bool(true),
+				CrlDpRevocationEnabled: ptr.Bool(true),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				NotificationSettings: []types.NotificationSettingDetail{
 					{
 						Enabled:      ptr.Bool(true),
@@ -1337,6 +1452,9 @@ func TestCheckResponseSnapshot_ListTrustAnchors(t *testing.T) {
 						ConfiguredBy: ptr.String("__ConfiguredBy__"),
 					},
 				},
+				AliasName:         ptr.String("__AliasName__"),
+				AliasArn:          ptr.String("__AliasArn__"),
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 			{
 				TrustAnchorId:  ptr.String("__TrustAnchorId__"),
@@ -1348,9 +1466,10 @@ func TestCheckResponseSnapshot_ListTrustAnchors(t *testing.T) {
 						Value: "__SourceDataMemberX509CertificateData__",
 					},
 				},
-				Enabled:   ptr.Bool(true),
-				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Enabled:                ptr.Bool(true),
+				CrlDpRevocationEnabled: ptr.Bool(true),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				NotificationSettings: []types.NotificationSettingDetail{
 					{
 						Enabled:      ptr.Bool(true),
@@ -1367,6 +1486,9 @@ func TestCheckResponseSnapshot_ListTrustAnchors(t *testing.T) {
 						ConfiguredBy: ptr.String("__ConfiguredBy__"),
 					},
 				},
+				AliasName:         ptr.String("__AliasName__"),
+				AliasArn:          ptr.String("__AliasArn__"),
+				PreviousAliasName: ptr.String("__PreviousAliasName__"),
 			},
 		},
 	}
@@ -1436,6 +1558,14 @@ func TestCheckResponseSnapshot_PutAttributeMapping(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutAttributeMapping.response")
@@ -1478,9 +1608,10 @@ func TestCheckResponseSnapshot_PutNotificationSettings(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -1497,6 +1628,9 @@ func TestCheckResponseSnapshot_PutNotificationSettings(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutNotificationSettings.response")
@@ -1544,9 +1678,10 @@ func TestCheckResponseSnapshot_ResetNotificationSettings(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -1563,6 +1698,9 @@ func TestCheckResponseSnapshot_ResetNotificationSettings(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ResetNotificationSettings.response")
@@ -1653,14 +1791,17 @@ func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
 func TestCheckResponseSnapshot_UpdateCrl(t *testing.T) {
 	want := &UpdateCrlOutput{
 		Crl: &types.CrlDetail{
-			CrlId:          ptr.String("__CrlId__"),
-			CrlArn:         ptr.String("__CrlArn__"),
-			Name:           ptr.String("__Name__"),
-			Enabled:        ptr.Bool(true),
-			CrlData:        []byte("blob"),
-			TrustAnchorArn: ptr.String("__TrustAnchorArn__"),
-			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CrlId:             ptr.String("__CrlId__"),
+			CrlArn:            ptr.String("__CrlArn__"),
+			Name:              ptr.String("__Name__"),
+			Enabled:           ptr.Bool(true),
+			CrlData:           []byte("blob"),
+			TrustAnchorArn:    ptr.String("__TrustAnchorArn__"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateCrl.response")
@@ -1672,9 +1813,10 @@ func TestCheckResponseSnapshot_UpdateCrl(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateCrl(context.Background(), &UpdateCrlInput{
-		CrlId:   ptr.String("__CrlId__"),
-		Name:    ptr.String("__Name__"),
-		CrlData: []byte("blob"),
+		CrlId:     ptr.String("__CrlId__"),
+		Name:      ptr.String("__Name__"),
+		CrlData:   []byte("blob"),
+		AliasName: ptr.String("__AliasName__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1730,6 +1872,14 @@ func TestCheckResponseSnapshot_UpdateProfile(t *testing.T) {
 					},
 				},
 			},
+			AliasName: ptr.String("__AliasName__"),
+			AliasArn:  ptr.String("__AliasArn__"),
+			TipConfiguration: &types.TipConfiguration{
+				Status:        types.TipStatus("ENABLED"),
+				SubjectType:   types.TipSubjectType("user"),
+				SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+			},
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateProfile.response")
@@ -1754,6 +1904,12 @@ func TestCheckResponseSnapshot_UpdateProfile(t *testing.T) {
 		},
 		DurationSeconds:       ptr.Int32(1),
 		AcceptRoleSessionName: ptr.Bool(true),
+		AliasName:             ptr.String("__AliasName__"),
+		TipConfiguration: &types.TipConfiguration{
+			Status:        types.TipStatus("ENABLED"),
+			SubjectType:   types.TipSubjectType("user"),
+			SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1775,9 +1931,10 @@ func TestCheckResponseSnapshot_UpdateTrustAnchor(t *testing.T) {
 					Value: "__SourceDataMemberX509CertificateData__",
 				},
 			},
-			Enabled:   ptr.Bool(true),
-			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Enabled:                ptr.Bool(true),
+			CrlDpRevocationEnabled: ptr.Bool(true),
+			CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			NotificationSettings: []types.NotificationSettingDetail{
 				{
 					Enabled:      ptr.Bool(true),
@@ -1794,6 +1951,9 @@ func TestCheckResponseSnapshot_UpdateTrustAnchor(t *testing.T) {
 					ConfiguredBy: ptr.String("__ConfiguredBy__"),
 				},
 			},
+			AliasName:         ptr.String("__AliasName__"),
+			AliasArn:          ptr.String("__AliasArn__"),
+			PreviousAliasName: ptr.String("__PreviousAliasName__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateTrustAnchor.response")
@@ -1813,6 +1973,8 @@ func TestCheckResponseSnapshot_UpdateTrustAnchor(t *testing.T) {
 				Value: "__SourceDataMemberX509CertificateData__",
 			},
 		},
+		CrlDpRevocationEnabled: ptr.Bool(true),
+		AliasName:              ptr.String("__AliasName__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1859,6 +2021,12 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 			},
 		},
 		AcceptRoleSessionName: ptr.Bool(true),
+		AliasName:             ptr.String("__AliasName__"),
+		TipConfiguration: &types.TipConfiguration{
+			Status:        types.TipStatus("ENABLED"),
+			SubjectType:   types.TipSubjectType("user"),
+			SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1901,6 +2069,63 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ServiceUnavailableException(t *testing.T) {
+	want := &types.ServiceUnavailableException{
+		Message:           ptr.String("__Message__"),
+		RetryAfterSeconds: ptr.Int32(1),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ServiceUnavailableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateProfile(context.Background(), &CreateProfileInput{
+		Name:                      ptr.String("__Name__"),
+		RequireInstanceProperties: ptr.Bool(true),
+		SessionPolicy:             ptr.String("__SessionPolicy__"),
+		RoleArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ManagedPolicyArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DurationSeconds: ptr.Int32(1),
+		Enabled:         ptr.Bool(true),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		AcceptRoleSessionName: ptr.Bool(true),
+		AliasName:             ptr.String("__AliasName__"),
+		TipConfiguration: &types.TipConfiguration{
+			Status:        types.TipStatus("ENABLED"),
+			SubjectType:   types.TipSubjectType("user"),
+			SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ServiceUnavailableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ServiceUnavailableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceUnavailableException.error", err)
 	}
 }
 
@@ -1978,6 +2203,12 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 			},
 		},
 		AcceptRoleSessionName: ptr.Bool(true),
+		AliasName:             ptr.String("__AliasName__"),
+		TipConfiguration: &types.TipConfiguration{
+			Status:        types.TipStatus("ENABLED"),
+			SubjectType:   types.TipSubjectType("user"),
+			SubjectSource: types.TipSubjectSource("x509SAN/URI"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"apps":[{"appId":"__AppId__","arn":"__Arn__","createdAt":946684800,"description":"__Description__","name":"__Name__","status":"ACTIVE"},{"appId":"__AppId__","arn":"__Arn__","createdAt":946684800,"description":"__Description__","name":"__Name__","status":"ACTIVE"}],"nextToken":"__NextToken__"}

@@ -4,8835 +4,7285 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AgenticRetrieveStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStream",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/agenticRetrieveStream",
-	Code: 200})
-
-var CheckIngestedDocumentAcl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CheckIngestedDocumentAcl",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/check-ingested-document-acl",
-	Code: 200})
-
-var CreateInvocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateInvocation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sessions/{sessionIdentifier}/invocations/",
-	Code: 201})
-
-var CreateSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sessions/",
-	Code: 201})
-
-var DeleteAgentMemory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteAgentMemory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/memories",
-	Code: 202})
-
-var DeleteSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sessions/{sessionIdentifier}/",
-	Code: 200})
-
-var EndSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "EndSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/sessions/{sessionIdentifier}",
-	Code: 200})
-
-var GenerateQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GenerateQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/generateQuery",
-	Code: 200})
-
-var GetAgentMemory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetAgentMemory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/memories",
-	Code: 200})
-
-var GetDocumentContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetDocumentContent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/{documentId}/content",
-	Code: 200})
-
-var GetExecutionFlowSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetExecutionFlowSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/flowsnapshot",
-	Code: 200})
-
-var GetFlowExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetFlowExecution",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}",
-	Code: 200})
-
-var GetIngestedDocumentAcl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetIngestedDocumentAcl",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/get-ingested-document-acl",
-	Code: 200})
-
-var GetInvocationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetInvocationStep",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{sessionIdentifier}/invocationSteps/{invocationStepId}",
-	Code: 200})
-
-var GetSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sessions/{sessionIdentifier}/",
-	Code: 200})
-
-var InvokeAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeAgent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/sessions/{sessionId}/text",
-	Code: 200})
-
-var InvokeFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}",
-	Code: 200})
-
-var InvokeInlineAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeInlineAgent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/agents/{sessionId}",
-	Code: 200})
-
-var ListFlowExecutionEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutionEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/events",
-	Code: 200})
-
-var ListFlowExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/flows/{flowIdentifier}/executions",
-	Code: 200})
-
-var ListInvocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{sessionIdentifier}/invocations/",
-	Code: 200})
-
-var ListInvocationSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocationSteps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/{sessionIdentifier}/invocationSteps/",
-	Code: 200})
-
-var ListSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListSessions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sessions/",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var OptimizePrompt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizePrompt",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/optimize-prompt",
-	Code: 200})
-
-var PutInvocationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PutInvocationStep",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sessions/{sessionIdentifier}/invocationSteps/",
-	Code: 201})
-
-var Rerank = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Rerank",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rerank",
-	Code: 200})
-
-var Retrieve = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Retrieve",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/knowledgebases/{knowledgeBaseId}/retrieve",
-	Code: 200})
-
-var RetrieveAndGenerate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/retrieveAndGenerate",
-	Code: 200})
-
-var RetrieveAndGenerateStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateStream",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/retrieveAndGenerateStream",
-	Code: 200})
-
-var StartFlowExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StartFlowExecution",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions",
-	Code: 200})
-
-var StopFlowExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StopFlowExecution",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UpdateSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sessions/{sessionIdentifier}/",
-	Code: 200})
-
-var _AmazonBedrockAgentRunTimeService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AmazonBedrockAgentRunTimeService",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonBedrockAgentRunTimeService = smithy.NewServiceSchema(_AmazonBedrockAgentRunTimeService, "2023-07-26")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var ActionGroupExecutor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupExecutor",
-}, smithy.ShapeTypeUnion, 2)
-var ActionGroupExecutor_lambda *smithy.Schema
-
-var ActionGroupExecutor_customControl *smithy.Schema
-
-var ActionGroupInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupInvocationInput",
-}, smithy.ShapeTypeStructure, 8)
-var ActionGroupInvocationInput_actionGroupName *smithy.Schema
-
-var ActionGroupInvocationInput_verb *smithy.Schema
-
-var ActionGroupInvocationInput_apiPath *smithy.Schema
-
-var ActionGroupInvocationInput_parameters *smithy.Schema
-
-var ActionGroupInvocationInput_requestBody *smithy.Schema
-
-var ActionGroupInvocationInput_function *smithy.Schema
-
-var ActionGroupInvocationInput_executionType *smithy.Schema
-
-var ActionGroupInvocationInput_invocationId *smithy.Schema
-
-var ActionGroupInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupInvocationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ActionGroupInvocationOutput_text *smithy.Schema
-
-var ActionGroupInvocationOutput_metadata *smithy.Schema
-
-var _ActionGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ActionGroupOutputString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupOutputString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ActionGroupSignature = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupSignature",
-}, smithy.ShapeTypeEnum, 5)
-var ActionGroupSignature_AMAZON_USERINPUT *smithy.Schema
-
-var ActionGroupSignature_AMAZON_CODEINTERPRETER *smithy.Schema
-
-var ActionGroupSignature_ANTHROPIC_COMPUTER *smithy.Schema
-
-var ActionGroupSignature_ANTHROPIC_BASH *smithy.Schema
-
-var ActionGroupSignature_ANTHROPIC_TEXTEDITOR *smithy.Schema
-
-var _ActionGroupSignatureParams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionGroupSignatureParams",
-}, smithy.ShapeTypeMap, 2)
-var _ActionGroupSignatureParams_key *smithy.Schema
-
-var _ActionGroupSignatureParams_value *smithy.Schema
-
-var ActionInvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ActionInvocationType",
-}, smithy.ShapeTypeEnum, 3)
-var ActionInvocationType_RESULT *smithy.Schema
-
-var ActionInvocationType_USER_CONFIRMATION *smithy.Schema
-
-var ActionInvocationType_USER_CONFIRMATION_AND_RESULT *smithy.Schema
-
-var _AdditionalModelRequestFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AdditionalModelRequestFields",
-}, smithy.ShapeTypeMap, 2)
-var _AdditionalModelRequestFields_key *smithy.Schema
-
-var _AdditionalModelRequestFields_value *smithy.Schema
-
-var _AdditionalModelRequestFieldsKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AdditionalModelRequestFieldsKey",
-}, smithy.ShapeTypeString, 0)
-
-var _AdditionalModelRequestFieldsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AdditionalModelRequestFieldsValue",
-}, smithy.ShapeTypeDocument, 0)
-
-var AgentActionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentActionGroup",
-}, smithy.ShapeTypeStructure, 7)
-var AgentActionGroup_actionGroupName *smithy.Schema
-
-var AgentActionGroup_description *smithy.Schema
-
-var AgentActionGroup_parentActionGroupSignature *smithy.Schema
-
-var AgentActionGroup_actionGroupExecutor *smithy.Schema
-
-var AgentActionGroup_apiSchema *smithy.Schema
-
-var AgentActionGroup_functionSchema *smithy.Schema
-
-var AgentActionGroup_parentActionGroupSignatureParams *smithy.Schema
-
-var _AgentActionGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentActionGroups",
-}, smithy.ShapeTypeList, 1)
-var _AgentActionGroups_member *smithy.Schema
-
-var _AgentAliasArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentAliasArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentAliasId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentAliasId",
-}, smithy.ShapeTypeString, 0)
-
-var AgentCollaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboration",
-}, smithy.ShapeTypeEnum, 3)
-var AgentCollaboration_SUPERVISOR *smithy.Schema
-
-var AgentCollaboration_SUPERVISOR_ROUTER *smithy.Schema
-
-var AgentCollaboration_DISABLED *smithy.Schema
-
-var AgentCollaboratorInputPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboratorInputPayload",
-}, smithy.ShapeTypeStructure, 3)
-var AgentCollaboratorInputPayload_type *smithy.Schema
-
-var AgentCollaboratorInputPayload_text *smithy.Schema
-
-var AgentCollaboratorInputPayload_returnControlResults *smithy.Schema
-
-var AgentCollaboratorInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboratorInvocationInput",
-}, smithy.ShapeTypeStructure, 3)
-var AgentCollaboratorInvocationInput_agentCollaboratorName *smithy.Schema
-
-var AgentCollaboratorInvocationInput_agentCollaboratorAliasArn *smithy.Schema
-
-var AgentCollaboratorInvocationInput_input *smithy.Schema
-
-var AgentCollaboratorInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboratorInvocationOutput",
-}, smithy.ShapeTypeStructure, 4)
-var AgentCollaboratorInvocationOutput_agentCollaboratorName *smithy.Schema
-
-var AgentCollaboratorInvocationOutput_agentCollaboratorAliasArn *smithy.Schema
-
-var AgentCollaboratorInvocationOutput_output *smithy.Schema
-
-var AgentCollaboratorInvocationOutput_metadata *smithy.Schema
-
-var AgentCollaboratorOutputPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboratorOutputPayload",
-}, smithy.ShapeTypeStructure, 3)
-var AgentCollaboratorOutputPayload_type *smithy.Schema
-
-var AgentCollaboratorOutputPayload_text *smithy.Schema
-
-var AgentCollaboratorOutputPayload_returnControlPayload *smithy.Schema
-
-var _AgentCollaboratorPayloadString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCollaboratorPayloadString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AgentCoreMemoryActorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCoreMemoryActorId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentCoreMemoryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCoreMemoryId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentCoreMemorySessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentCoreMemorySessionId",
-}, smithy.ShapeTypeString, 0)
-
-var AgenticRetrieveAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveAction",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveAction_retrieve *smithy.Schema
-
-var AgenticRetrieveAction_fullDocumentExpansion *smithy.Schema
-
-var AgenticRetrieveAction_memoryRetrieve *smithy.Schema
-
-var AgenticRetrieveActionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveActionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveActionDetails_inputQuery *smithy.Schema
-
-var AgenticRetrieveActionDetails_sourceRetrievers *smithy.Schema
-
-var _AgenticRetrieveActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveActions",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveActions_member *smithy.Schema
-
-var AgenticRetrieveBedrockGuardrailConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveBedrockGuardrailConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveBedrockGuardrailConfiguration_guardrailId *smithy.Schema
-
-var AgenticRetrieveBedrockGuardrailConfiguration_guardrailVersion *smithy.Schema
-
-var AgenticRetrieveBedrockRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveBedrockRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveBedrockRerankingConfiguration_modelConfiguration *smithy.Schema
-
-var AgenticRetrieveBedrockRerankingModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveBedrockRerankingModelConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveBedrockRerankingModelConfiguration_modelArn *smithy.Schema
-
-var AgenticRetrieveCitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveCitation",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveCitation_startIndex *smithy.Schema
-
-var AgenticRetrieveCitation_endIndex *smithy.Schema
-
-var AgenticRetrieveCitation_references *smithy.Schema
-
-var _AgenticRetrieveCitationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveCitationList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveCitationList_member *smithy.Schema
-
-var AgenticRetrieveCitationReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveCitationReference",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveCitationReference_resultIndex *smithy.Schema
-
-var _AgenticRetrieveCitationReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveCitationReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveCitationReferenceList_member *smithy.Schema
-
-var AgenticRetrieveConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var AgenticRetrieveConfiguration_foundationModelType *smithy.Schema
-
-var AgenticRetrieveConfiguration_foundationModelConfiguration *smithy.Schema
-
-var AgenticRetrieveConfiguration_rerankingModelType *smithy.Schema
-
-var AgenticRetrieveConfiguration_rerankingConfiguration *smithy.Schema
-
-var AgenticRetrieveConfiguration_maxAgentIteration *smithy.Schema
-
-var AgenticRetrieveFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveFailure",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveFailure_message *smithy.Schema
-
-var _AgenticRetrieveFailures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveFailures",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveFailures_member *smithy.Schema
-
-var AgenticRetrieveFullDocExpansionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveFullDocExpansionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveFullDocExpansionDetails_documentId *smithy.Schema
-
-var AgenticRetrieveFullDocExpansionDetails_sourceRetriever *smithy.Schema
-
-var AgenticRetrieveGeneratedResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveGeneratedResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveGeneratedResponse_answer *smithy.Schema
-
-var AgenticRetrieveGeneratedResponse_citations *smithy.Schema
-
-var AgenticRetrieveGuardrailWarning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveGuardrailWarning",
-}, smithy.ShapeTypeStructure, 4)
-var AgenticRetrieveGuardrailWarning_id *smithy.Schema
-
-var AgenticRetrieveGuardrailWarning_version *smithy.Schema
-
-var AgenticRetrieveGuardrailWarning_action *smithy.Schema
-
-var AgenticRetrieveGuardrailWarning_message *smithy.Schema
-
-var AgenticRetrieveMemoryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var AgenticRetrieveMemoryConfiguration_memoryId *smithy.Schema
-
-var AgenticRetrieveMemoryConfiguration_sessionBinding *smithy.Schema
-
-var AgenticRetrieveMemoryConfiguration_retrievalConfigs *smithy.Schema
-
-var AgenticRetrieveMemoryConfiguration_persistenceMode *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataFilter",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveMemoryMetadataFilter_left *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilter_operator *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilter_right *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterLeft = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataFilterLeft",
-}, smithy.ShapeTypeUnion, 1)
-var AgenticRetrieveMemoryMetadataFilterLeft_metadataKey *smithy.Schema
-
-var _AgenticRetrieveMemoryMetadataFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataFilterList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveMemoryMetadataFilterList_member *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataFilterOperator",
-}, smithy.ShapeTypeEnum, 10)
-var AgenticRetrieveMemoryMetadataFilterOperator_EQUALS_TO *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_EXISTS *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_NOT_EXISTS *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_BEFORE *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_AFTER *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_CONTAINS *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN_OR_EQUALS *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN_OR_EQUALS *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataFilterRight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataFilterRight",
-}, smithy.ShapeTypeUnion, 1)
-var AgenticRetrieveMemoryMetadataFilterRight_metadataValue *smithy.Schema
-
-var _AgenticRetrieveMemoryMetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var _AgenticRetrieveMemoryMetadataStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataStringList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveMemoryMetadataStringList_member *smithy.Schema
-
-var _AgenticRetrieveMemoryMetadataStringListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataStringListItem",
-}, smithy.ShapeTypeString, 0)
-
-var _AgenticRetrieveMemoryMetadataStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataStringValue",
-}, smithy.ShapeTypeString, 0)
-
-var AgenticRetrieveMemoryMetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryMetadataValue",
-}, smithy.ShapeTypeUnion, 4)
-var AgenticRetrieveMemoryMetadataValue_stringValue *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataValue_numberValue *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataValue_stringListValue *smithy.Schema
-
-var AgenticRetrieveMemoryMetadataValue_dateTimeValue *smithy.Schema
-
-var AgenticRetrieveMemoryPersistenceMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryPersistenceMode",
-}, smithy.ShapeTypeEnum, 2)
-var AgenticRetrieveMemoryPersistenceMode_DEFAULT *smithy.Schema
-
-var AgenticRetrieveMemoryPersistenceMode_NONE *smithy.Schema
-
-var AgenticRetrieveMemoryRetrievalConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryRetrievalConfig",
-}, smithy.ShapeTypeStructure, 4)
-var AgenticRetrieveMemoryRetrievalConfig_namespace *smithy.Schema
-
-var AgenticRetrieveMemoryRetrievalConfig_namespacePath *smithy.Schema
-
-var AgenticRetrieveMemoryRetrievalConfig_strategyId *smithy.Schema
-
-var AgenticRetrieveMemoryRetrievalConfig_metadataFilters *smithy.Schema
-
-var _AgenticRetrieveMemoryRetrievalConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryRetrievalConfigList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveMemoryRetrievalConfigList_member *smithy.Schema
-
-var AgenticRetrieveMemoryRetrieveDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemoryRetrieveDetails",
-}, smithy.ShapeTypeStructure, 5)
-var AgenticRetrieveMemoryRetrieveDetails_inputQuery *smithy.Schema
-
-var AgenticRetrieveMemoryRetrieveDetails_memoryId *smithy.Schema
-
-var AgenticRetrieveMemoryRetrieveDetails_namespace *smithy.Schema
-
-var AgenticRetrieveMemoryRetrieveDetails_namespacePath *smithy.Schema
-
-var AgenticRetrieveMemoryRetrieveDetails_strategyId *smithy.Schema
-
-var AgenticRetrieveMemorySessionBinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMemorySessionBinding",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveMemorySessionBinding_actorId *smithy.Schema
-
-var AgenticRetrieveMemorySessionBinding_sessionId *smithy.Schema
-
-var AgenticRetrieveMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMessage",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveMessage_content *smithy.Schema
-
-var AgenticRetrieveMessage_role *smithy.Schema
-
-var AgenticRetrieveMessageContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMessageContent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AgenticRetrieveMessageContent_text *smithy.Schema
-
-var _AgenticRetrieveMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMessages",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveMessages_member *smithy.Schema
-
-var _AgenticRetrieveMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveMetadata",
-}, smithy.ShapeTypeMap, 2)
-var _AgenticRetrieveMetadata_key *smithy.Schema
-
-var _AgenticRetrieveMetadata_value *smithy.Schema
-
-var AgenticRetrievePolicyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrievePolicyConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrievePolicyConfiguration_bedrockGuardrailConfiguration *smithy.Schema
-
-var AgenticRetriever = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetriever",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetriever_description *smithy.Schema
-
-var AgenticRetriever_configuration *smithy.Schema
-
-var AgenticRetrieveRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveRerankingConfiguration_type *smithy.Schema
-
-var AgenticRetrieveRerankingConfiguration_bedrockRerankingConfiguration *smithy.Schema
-
-var AgenticRetrieveRerankingConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveRerankingConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var AgenticRetrieveRerankingConfigurationType_BEDROCK_RERANKING_MODEL *smithy.Schema
-
-var AgenticRetrieveRerankingModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveRerankingModelType",
-}, smithy.ShapeTypeEnum, 3)
-var AgenticRetrieveRerankingModelType_CUSTOM *smithy.Schema
-
-var AgenticRetrieveRerankingModelType_MANAGED *smithy.Schema
-
-var AgenticRetrieveRerankingModelType_NONE *smithy.Schema
-
-var AgenticRetrieveResponseEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveResponseEvent",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveResponseEvent_text *smithy.Schema
-
-var AgenticRetrieveResultEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveResultEvent",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveResultEvent_results *smithy.Schema
-
-var AgenticRetrieveResultEvent_generatedResponse *smithy.Schema
-
-var AgenticRetrieveResultEvent_nextToken *smithy.Schema
-
-var AgenticRetrieveResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveResultItem",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveResultItem_content *smithy.Schema
-
-var AgenticRetrieveResultItem_metadata *smithy.Schema
-
-var AgenticRetrieveResultItem_sourceRetriever *smithy.Schema
-
-var _AgenticRetrieveResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveResults",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveResults_member *smithy.Schema
-
-var _AgenticRetrievers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrievers",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrievers_member *smithy.Schema
-
-var AgenticRetrieveSourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveSourceMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var AgenticRetrieveSourceMetadata_identifier *smithy.Schema
-
-var AgenticRetrieveSourceMetadata_retrievalType *smithy.Schema
-
-var _AgenticRetrieveSourceMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveSourceMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveSourceMetadataList_member *smithy.Schema
-
-var AgenticRetrieveSourceRetriever = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveSourceRetriever",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveSourceRetriever_identifier *smithy.Schema
-
-var _AgenticRetrieveSourceRetrieverList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveSourceRetrieverList",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveSourceRetrieverList_member *smithy.Schema
-
-var AgenticRetrieveStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AgenticRetrieveStatus_IN_PROGRESS *smithy.Schema
-
-var AgenticRetrieveStatus_SUCCEEDED *smithy.Schema
-
-var AgenticRetrieveStatus_FAILED *smithy.Schema
-
-var AgenticRetrieveStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStep",
-}, smithy.ShapeTypeEnum, 5)
-var AgenticRetrieveStep_PLANNING *smithy.Schema
-
-var AgenticRetrieveStep_RETRIEVAL *smithy.Schema
-
-var AgenticRetrieveStep_SPECULATIVE_RETRIEVAL *smithy.Schema
-
-var AgenticRetrieveStep_FULL_DOCUMENT_EXPANSION *smithy.Schema
-
-var AgenticRetrieveStep_SESSION_HISTORY_LOAD *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStreamResponseOutput",
-}, smithy.ShapeTypeUnion, 12, &smithytraits.Streaming{})
-var AgenticRetrieveStreamResponseOutput_result *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_traceEvent *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_responseEvent *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_internalServerException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_validationException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_resourceNotFoundException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_serviceQuotaExceededException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_throttlingException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_accessDeniedException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_conflictException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_dependencyFailedException *smithy.Schema
-
-var AgenticRetrieveStreamResponseOutput_badGatewayException *smithy.Schema
-
-var AgenticRetrieveTraceEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveTraceEvent",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveTraceEvent_id *smithy.Schema
-
-var AgenticRetrieveTraceEvent_timestamp *smithy.Schema
-
-var AgenticRetrieveTraceEvent_attributes *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveTraceEventAttributes",
-}, smithy.ShapeTypeStructure, 8)
-var AgenticRetrieveTraceEventAttributes_step *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_status *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_message *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_actions *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_warnings *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_failures *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_retrievalMetadata *smithy.Schema
-
-var AgenticRetrieveTraceEventAttributes_retrievalResponse *smithy.Schema
-
-var AgenticRetrieveTraceResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveTraceResultItem",
-}, smithy.ShapeTypeStructure, 3)
-var AgenticRetrieveTraceResultItem_content *smithy.Schema
-
-var AgenticRetrieveTraceResultItem_metadata *smithy.Schema
-
-var AgenticRetrieveTraceResultItem_sourceRetriever *smithy.Schema
-
-var _AgenticRetrieveTraceResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveTraceResults",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveTraceResults_member *smithy.Schema
-
-var AgenticRetrieveType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveType",
-}, smithy.ShapeTypeEnum, 2)
-var AgenticRetrieveType_BEDROCK_KNOWLEDGE_BASE *smithy.Schema
-
-var AgenticRetrieveType_BEDROCK_AGENT_CORE_MEMORY *smithy.Schema
-
-var AgenticRetrieveWarning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveWarning",
-}, smithy.ShapeTypeUnion, 2)
-var AgenticRetrieveWarning_message *smithy.Schema
-
-var AgenticRetrieveWarning_guardrail *smithy.Schema
-
-var AgenticRetrieveWarningMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveWarningMessage",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveWarningMessage_message *smithy.Schema
-
-var _AgenticRetrieveWarnings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveWarnings",
-}, smithy.ShapeTypeList, 1)
-var _AgenticRetrieveWarnings_member *smithy.Schema
-
-var _AgentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentTraces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentTraces",
-}, smithy.ShapeTypeList, 1)
-var _AgentTraces_member *smithy.Schema
-
-var _AgentVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgentVersion",
-}, smithy.ShapeTypeString, 0)
-
-var AnalyzePromptEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AnalyzePromptEvent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AnalyzePromptEvent_message *smithy.Schema
-
-var _ApiContentMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiContentMap",
-}, smithy.ShapeTypeMap, 2)
-var _ApiContentMap_key *smithy.Schema
-
-var _ApiContentMap_value *smithy.Schema
-
-var ApiInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiInvocationInput",
-}, smithy.ShapeTypeStructure, 8)
-var ApiInvocationInput_actionGroup *smithy.Schema
-
-var ApiInvocationInput_httpMethod *smithy.Schema
-
-var ApiInvocationInput_apiPath *smithy.Schema
-
-var ApiInvocationInput_parameters *smithy.Schema
-
-var ApiInvocationInput_requestBody *smithy.Schema
-
-var ApiInvocationInput_actionInvocationType *smithy.Schema
-
-var ApiInvocationInput_agentId *smithy.Schema
-
-var ApiInvocationInput_collaboratorName *smithy.Schema
-
-var ApiParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiParameter",
-}, smithy.ShapeTypeStructure, 3)
-var ApiParameter_name *smithy.Schema
-
-var ApiParameter_type *smithy.Schema
-
-var ApiParameter_value *smithy.Schema
-
-var _ApiParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiParameters",
-}, smithy.ShapeTypeList, 1)
-var _ApiParameters_member *smithy.Schema
-
-var _ApiPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiPath",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ApiRequestBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiRequestBody",
-}, smithy.ShapeTypeStructure, 1)
-var ApiRequestBody_content *smithy.Schema
-
-var ApiResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ApiResult",
-}, smithy.ShapeTypeStructure, 8)
-var ApiResult_actionGroup *smithy.Schema
-
-var ApiResult_httpMethod *smithy.Schema
-
-var ApiResult_apiPath *smithy.Schema
-
-var ApiResult_confirmationState *smithy.Schema
-
-var ApiResult_responseState *smithy.Schema
-
-var ApiResult_httpStatusCode *smithy.Schema
-
-var ApiResult_responseBody *smithy.Schema
-
-var ApiResult_agentId *smithy.Schema
-
-var APISchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "APISchema",
-}, smithy.ShapeTypeUnion, 2)
-var APISchema_s3 *smithy.Schema
-
-var APISchema_payload *smithy.Schema
-
-var AttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AttributeType",
-}, smithy.ShapeTypeEnum, 4)
-var AttributeType_STRING *smithy.Schema
-
-var AttributeType_NUMBER *smithy.Schema
-
-var AttributeType_BOOLEAN *smithy.Schema
-
-var AttributeType_STRING_LIST *smithy.Schema
-
-var Attribution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Attribution",
-}, smithy.ShapeTypeStructure, 1)
-var Attribution_citations *smithy.Schema
-
-var AudioSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AudioSegment",
-}, smithy.ShapeTypeStructure, 2)
-var AudioSegment_s3Uri *smithy.Schema
-
-var AudioSegment_transcription *smithy.Schema
-
-var _AWSResourceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AWSResourceARN",
-}, smithy.ShapeTypeString, 0)
-
-var BadGatewayException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BadGatewayException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 502})
-var BadGatewayException_message *smithy.Schema
-
-var BadGatewayException_resourceName *smithy.Schema
-
-var _BasePromptTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BasePromptTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var BedrockFoundationModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockFoundationModelConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var BedrockFoundationModelConfiguration_modelConfiguration *smithy.Schema
-
-var BedrockFoundationModelModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockFoundationModelModelConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var BedrockFoundationModelModelConfiguration_modelArn *smithy.Schema
-
-var _BedrockModelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockModelArn",
-}, smithy.ShapeTypeString, 0)
-
-var BedrockModelConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockModelConfigurations",
-}, smithy.ShapeTypeStructure, 1)
-var BedrockModelConfigurations_performanceConfig *smithy.Schema
-
-var BedrockRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var BedrockRerankingConfiguration_numberOfResults *smithy.Schema
-
-var BedrockRerankingConfiguration_modelConfiguration *smithy.Schema
-
-var _BedrockRerankingModelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockRerankingModelArn",
-}, smithy.ShapeTypeString, 0)
-
-var BedrockRerankingModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockRerankingModelConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var BedrockRerankingModelConfiguration_modelArn *smithy.Schema
-
-var BedrockRerankingModelConfiguration_additionalModelRequestFields *smithy.Schema
-
-var BedrockSessionContentBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockSessionContentBlock",
-}, smithy.ShapeTypeUnion, 2, &smithytraits.Sensitive{})
-var BedrockSessionContentBlock_text *smithy.Schema
-
-var BedrockSessionContentBlock_image *smithy.Schema
-
-var _BedrockSessionContentBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "BedrockSessionContentBlocks",
-}, smithy.ShapeTypeList, 1)
-var _BedrockSessionContentBlocks_member *smithy.Schema
-
-var _ByteContentBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ByteContentBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var ByteContentDoc = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ByteContentDoc",
-}, smithy.ShapeTypeStructure, 3)
-var ByteContentDoc_identifier *smithy.Schema
-
-var ByteContentDoc_contentType *smithy.Schema
-
-var ByteContentDoc_data *smithy.Schema
-
-var ByteContentFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ByteContentFile",
-}, smithy.ShapeTypeStructure, 2)
-var ByteContentFile_mediaType *smithy.Schema
-
-var ByteContentFile_data *smithy.Schema
-
-var Caller = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Caller",
-}, smithy.ShapeTypeUnion, 1)
-var Caller_agentAliasArn *smithy.Schema
-
-var _CallerChain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CallerChain",
-}, smithy.ShapeTypeList, 1)
-var _CallerChain_member *smithy.Schema
-
-var Citation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Citation",
-}, smithy.ShapeTypeStructure, 2)
-var Citation_generatedResponsePart *smithy.Schema
-
-var Citation_retrievedReferences *smithy.Schema
-
-var CitationEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CitationEvent",
-}, smithy.ShapeTypeStructure, 3)
-var CitationEvent_citation *smithy.Schema
-
-var CitationEvent_generatedResponsePart *smithy.Schema
-
-var CitationEvent_retrievedReferences *smithy.Schema
-
-var _Citations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Citations",
-}, smithy.ShapeTypeList, 1)
-var _Citations_member *smithy.Schema
-
-var CodeInterpreterInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CodeInterpreterInvocationInput",
-}, smithy.ShapeTypeStructure, 2)
-var CodeInterpreterInvocationInput_code *smithy.Schema
-
-var CodeInterpreterInvocationInput_files *smithy.Schema
-
-var CodeInterpreterInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CodeInterpreterInvocationOutput",
-}, smithy.ShapeTypeStructure, 5)
-var CodeInterpreterInvocationOutput_executionOutput *smithy.Schema
-
-var CodeInterpreterInvocationOutput_executionError *smithy.Schema
-
-var CodeInterpreterInvocationOutput_files *smithy.Schema
-
-var CodeInterpreterInvocationOutput_executionTimeout *smithy.Schema
-
-var CodeInterpreterInvocationOutput_metadata *smithy.Schema
-
-var _CollaborationInstruction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CollaborationInstruction",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Collaborator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Collaborator",
-}, smithy.ShapeTypeStructure, 11)
-var Collaborator_customerEncryptionKeyArn *smithy.Schema
-
-var Collaborator_foundationModel *smithy.Schema
-
-var Collaborator_instruction *smithy.Schema
-
-var Collaborator_idleSessionTTLInSeconds *smithy.Schema
-
-var Collaborator_actionGroups *smithy.Schema
-
-var Collaborator_knowledgeBases *smithy.Schema
-
-var Collaborator_guardrailConfiguration *smithy.Schema
-
-var Collaborator_promptOverrideConfiguration *smithy.Schema
-
-var Collaborator_agentCollaboration *smithy.Schema
-
-var Collaborator_collaboratorConfigurations *smithy.Schema
-
-var Collaborator_agentName *smithy.Schema
-
-var CollaboratorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CollaboratorConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var CollaboratorConfiguration_collaboratorName *smithy.Schema
-
-var CollaboratorConfiguration_collaboratorInstruction *smithy.Schema
-
-var CollaboratorConfiguration_agentAliasArn *smithy.Schema
-
-var CollaboratorConfiguration_relayConversationHistory *smithy.Schema
-
-var _CollaboratorConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CollaboratorConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _CollaboratorConfigurations_member *smithy.Schema
-
-var _Collaborators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Collaborators",
-}, smithy.ShapeTypeList, 1)
-var _Collaborators_member *smithy.Schema
-
-var ConditionResultEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ConditionResultEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var ConditionResultEvent_nodeName *smithy.Schema
-
-var ConditionResultEvent_timestamp *smithy.Schema
-
-var ConditionResultEvent_satisfiedConditions *smithy.Schema
-
-var ConfirmationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ConfirmationState",
-}, smithy.ShapeTypeEnum, 2)
-var ConfirmationState_CONFIRM *smithy.Schema
-
-var ConfirmationState_DENY *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ContentBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ContentBlock",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var ContentBlock_text *smithy.Schema
-
-var _ContentBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ContentBlocks",
-}, smithy.ShapeTypeList, 1)
-var _ContentBlocks_member *smithy.Schema
-
-var ContentBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ContentBody",
-}, smithy.ShapeTypeStructure, 2)
-var ContentBody_body *smithy.Schema
-
-var ContentBody_images *smithy.Schema
-
-var _ContentMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ContentMap",
-}, smithy.ShapeTypeMap, 2)
-var _ContentMap_key *smithy.Schema
-
-var _ContentMap_value *smithy.Schema
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0)
-
-var ConversationHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ConversationHistory",
-}, smithy.ShapeTypeStructure, 1)
-var ConversationHistory_messages *smithy.Schema
-
-var ConversationRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ConversationRole",
-}, smithy.ShapeTypeEnum, 2)
-var ConversationRole_USER *smithy.Schema
-
-var ConversationRole_ASSISTANT *smithy.Schema
-
-var CreationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreationMode",
-}, smithy.ShapeTypeEnum, 2)
-var CreationMode_DEFAULT *smithy.Schema
-
-var CreationMode_OVERRIDDEN *smithy.Schema
-
-var CustomControlMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CustomControlMethod",
-}, smithy.ShapeTypeEnum, 1)
-var CustomControlMethod_RETURN_CONTROL *smithy.Schema
-
-var CustomOrchestration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CustomOrchestration",
-}, smithy.ShapeTypeStructure, 1)
-var CustomOrchestration_executor *smithy.Schema
-
-var CustomOrchestrationTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CustomOrchestrationTrace",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var CustomOrchestrationTrace_traceId *smithy.Schema
-
-var CustomOrchestrationTrace_event *smithy.Schema
-
-var CustomOrchestrationTraceEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CustomOrchestrationTraceEvent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var CustomOrchestrationTraceEvent_text *smithy.Schema
-
-var _DataSourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DataSourceId",
-}, smithy.ShapeTypeString, 0)
-
-var _DateTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DateTimestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var DependencyFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DependencyFailedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 424})
-var DependencyFailedException_message *smithy.Schema
-
-var DependencyFailedException_resourceName *smithy.Schema
-
-var DocumentAcl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAcl",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var DocumentAcl_allowList *smithy.Schema
-
-var DocumentAcl_denyList *smithy.Schema
-
-var DocumentAclCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclCondition",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentAclCondition_conditionOperator *smithy.Schema
-
-var DocumentAclCondition_users *smithy.Schema
-
-var DocumentAclCondition_groups *smithy.Schema
-
-var _DocumentAclConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclConditionList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAclConditionList_member *smithy.Schema
-
-var DocumentAclGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclGroup",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentAclGroup_id *smithy.Schema
-
-var DocumentAclGroup_type *smithy.Schema
-
-var _DocumentAclGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclGroupList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAclGroupList_member *smithy.Schema
-
-var DocumentAclMemberRelation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclMemberRelation",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentAclMemberRelation_AND *smithy.Schema
-
-var DocumentAclMemberRelation_OR *smithy.Schema
-
-var DocumentAclMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclMembership",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentAclMembership_memberRelation *smithy.Schema
-
-var DocumentAclMembership_conditions *smithy.Schema
-
-var DocumentAclMembershipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclMembershipType",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentAclMembershipType_KNOWLEDGE_BASE *smithy.Schema
-
-var DocumentAclMembershipType_DATA_SOURCE *smithy.Schema
-
-var DocumentAclUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclUser",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentAclUser_id *smithy.Schema
-
-var DocumentAclUser_type *smithy.Schema
-
-var _DocumentAclUserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentAclUserList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAclUserList_member *smithy.Schema
-
-var _DocumentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentId",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentOutputFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DocumentOutputFormat",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentOutputFormat_RAW *smithy.Schema
-
-var DocumentOutputFormat_EXTRACTED *smithy.Schema
-
-var ExecutionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExecutionType",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionType_LAMBDA *smithy.Schema
-
-var ExecutionType_RETURN_CONTROL *smithy.Schema
-
-var ExternalSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExternalSource",
-}, smithy.ShapeTypeStructure, 3)
-var ExternalSource_sourceType *smithy.Schema
-
-var ExternalSource_s3Location *smithy.Schema
-
-var ExternalSource_byteContent *smithy.Schema
-
-var _ExternalSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExternalSources",
-}, smithy.ShapeTypeList, 1)
-var _ExternalSources_member *smithy.Schema
-
-var ExternalSourcesGenerationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExternalSourcesGenerationConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ExternalSourcesGenerationConfiguration_promptTemplate *smithy.Schema
-
-var ExternalSourcesGenerationConfiguration_guardrailConfiguration *smithy.Schema
-
-var ExternalSourcesGenerationConfiguration_inferenceConfig *smithy.Schema
-
-var ExternalSourcesGenerationConfiguration_additionalModelRequestFields *smithy.Schema
-
-var ExternalSourcesGenerationConfiguration_performanceConfig *smithy.Schema
-
-var ExternalSourcesRetrieveAndGenerateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExternalSourcesRetrieveAndGenerateConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExternalSourcesRetrieveAndGenerateConfiguration_modelArn *smithy.Schema
-
-var ExternalSourcesRetrieveAndGenerateConfiguration_sources *smithy.Schema
-
-var ExternalSourcesRetrieveAndGenerateConfiguration_generationConfiguration *smithy.Schema
-
-var ExternalSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ExternalSourceType",
-}, smithy.ShapeTypeEnum, 2)
-var ExternalSourceType_S3 *smithy.Schema
-
-var ExternalSourceType_BYTE_CONTENT *smithy.Schema
-
-var _FailureReasonString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FailureReasonString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var FailureTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FailureTrace",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var FailureTrace_traceId *smithy.Schema
-
-var FailureTrace_failureReason *smithy.Schema
-
-var FailureTrace_failureCode *smithy.Schema
-
-var FailureTrace_metadata *smithy.Schema
-
-var FieldForReranking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FieldForReranking",
-}, smithy.ShapeTypeStructure, 1)
-var FieldForReranking_fieldName *smithy.Schema
-
-var _FieldsForReranking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FieldsForReranking",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _FieldsForReranking_member *smithy.Schema
-
-var _FileBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FileBody",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var FilePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FilePart",
-}, smithy.ShapeTypeStructure, 1)
-var FilePart_files *smithy.Schema
-
-var _Files = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Files",
-}, smithy.ShapeTypeList, 1)
-var _Files_member *smithy.Schema
-
-var FileSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FileSource",
-}, smithy.ShapeTypeStructure, 3)
-var FileSource_sourceType *smithy.Schema
-
-var FileSource_s3Location *smithy.Schema
-
-var FileSource_byteContent *smithy.Schema
-
-var FileSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FileSourceType",
-}, smithy.ShapeTypeEnum, 2)
-var FileSourceType_S3 *smithy.Schema
-
-var FileSourceType_BYTE_CONTENT *smithy.Schema
-
-var FileUseCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FileUseCase",
-}, smithy.ShapeTypeEnum, 2)
-var FileUseCase_CODE_INTERPRETER *smithy.Schema
-
-var FileUseCase_CHAT *smithy.Schema
-
-var FilterAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FilterAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var FilterAttribute_key *smithy.Schema
-
-var FilterAttribute_value *smithy.Schema
-
-var _FilterKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FilterKey",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeDocument, 0)
-
-var FinalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FinalResponse",
-}, smithy.ShapeTypeStructure, 2)
-var FinalResponse_text *smithy.Schema
-
-var FinalResponse_metadata *smithy.Schema
-
-var _FinalResponseString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FinalResponseString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _FlowAliasIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowAliasIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var FlowCompletionEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowCompletionEvent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var FlowCompletionEvent_completionReason *smithy.Schema
-
-var FlowCompletionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowCompletionReason",
-}, smithy.ShapeTypeEnum, 2)
-var FlowCompletionReason_SUCCESS *smithy.Schema
-
-var FlowCompletionReason_INPUT_REQUIRED *smithy.Schema
-
-var FlowControlNodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowControlNodeType",
-}, smithy.ShapeTypeEnum, 2)
-var FlowControlNodeType_ITERATOR *smithy.Schema
-
-var FlowControlNodeType_LOOP *smithy.Schema
-
-var FlowErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var FlowErrorCode_VALIDATION *smithy.Schema
-
-var FlowErrorCode_INTERNAL_SERVER *smithy.Schema
-
-var FlowErrorCode_NODE_EXECUTION_FAILED *smithy.Schema
-
-var FlowExecutionContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionContent",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var FlowExecutionContent_document *smithy.Schema
-
-var FlowExecutionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionError",
-}, smithy.ShapeTypeStructure, 3)
-var FlowExecutionError_nodeName *smithy.Schema
-
-var FlowExecutionError_error *smithy.Schema
-
-var FlowExecutionError_message *smithy.Schema
-
-var _FlowExecutionErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionErrors",
-}, smithy.ShapeTypeList, 1)
-var _FlowExecutionErrors_member *smithy.Schema
-
-var FlowExecutionErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionErrorType",
-}, smithy.ShapeTypeEnum, 1)
-var FlowExecutionErrorType_TIMED_OUT *smithy.Schema
-
-var FlowExecutionEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionEvent",
-}, smithy.ShapeTypeUnion, 9)
-var FlowExecutionEvent_flowInputEvent *smithy.Schema
-
-var FlowExecutionEvent_flowOutputEvent *smithy.Schema
-
-var FlowExecutionEvent_nodeInputEvent *smithy.Schema
-
-var FlowExecutionEvent_nodeOutputEvent *smithy.Schema
-
-var FlowExecutionEvent_conditionResultEvent *smithy.Schema
-
-var FlowExecutionEvent_nodeFailureEvent *smithy.Schema
-
-var FlowExecutionEvent_flowFailureEvent *smithy.Schema
-
-var FlowExecutionEvent_nodeActionEvent *smithy.Schema
-
-var FlowExecutionEvent_nodeDependencyEvent *smithy.Schema
-
-var _FlowExecutionEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionEvents",
-}, smithy.ShapeTypeList, 1)
-var _FlowExecutionEvents_member *smithy.Schema
-
-var FlowExecutionEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionEventType",
-}, smithy.ShapeTypeEnum, 2)
-var FlowExecutionEventType_NODE *smithy.Schema
-
-var FlowExecutionEventType_FLOW *smithy.Schema
-
-var _FlowExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var _FlowExecutionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var FlowExecutionInputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionInputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowExecutionInputEvent_nodeName *smithy.Schema
-
-var FlowExecutionInputEvent_timestamp *smithy.Schema
-
-var FlowExecutionInputEvent_fields *smithy.Schema
-
-var _FlowExecutionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionName",
-}, smithy.ShapeTypeString, 0)
-
-var FlowExecutionOutputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionOutputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowExecutionOutputEvent_nodeName *smithy.Schema
-
-var FlowExecutionOutputEvent_timestamp *smithy.Schema
-
-var FlowExecutionOutputEvent_fields *smithy.Schema
-
-var _FlowExecutionRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var FlowExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionStatus",
-}, smithy.ShapeTypeEnum, 5)
-var FlowExecutionStatus_RUNNING *smithy.Schema
-
-var FlowExecutionStatus_SUCCEEDED *smithy.Schema
-
-var FlowExecutionStatus_FAILED *smithy.Schema
-
-var FlowExecutionStatus_TIMED_OUT *smithy.Schema
-
-var FlowExecutionStatus_ABORTED *smithy.Schema
-
-var _FlowExecutionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _FlowExecutionSummaries_member *smithy.Schema
-
-var FlowExecutionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowExecutionSummary",
-}, smithy.ShapeTypeStructure, 7)
-var FlowExecutionSummary_executionArn *smithy.Schema
-
-var FlowExecutionSummary_flowAliasIdentifier *smithy.Schema
-
-var FlowExecutionSummary_flowIdentifier *smithy.Schema
-
-var FlowExecutionSummary_flowVersion *smithy.Schema
-
-var FlowExecutionSummary_status *smithy.Schema
-
-var FlowExecutionSummary_createdAt *smithy.Schema
-
-var FlowExecutionSummary_endedAt *smithy.Schema
-
-var FlowFailureEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowFailureEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowFailureEvent_timestamp *smithy.Schema
-
-var FlowFailureEvent_errorCode *smithy.Schema
-
-var FlowFailureEvent_errorMessage *smithy.Schema
-
-var _FlowIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var FlowInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowInput",
-}, smithy.ShapeTypeStructure, 4)
-var FlowInput_nodeName *smithy.Schema
-
-var FlowInput_nodeOutputName *smithy.Schema
-
-var FlowInput_content *smithy.Schema
-
-var FlowInput_nodeInputName *smithy.Schema
-
-var FlowInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowInputContent",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var FlowInputContent_document *smithy.Schema
-
-var FlowInputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowInputField",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var FlowInputField_name *smithy.Schema
-
-var FlowInputField_content *smithy.Schema
-
-var _FlowInputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowInputFields",
-}, smithy.ShapeTypeList, 1)
-var _FlowInputFields_member *smithy.Schema
-
-var _FlowInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowInputs",
-}, smithy.ShapeTypeList, 1)
-var _FlowInputs_member *smithy.Schema
-
-var FlowMultiTurnInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowMultiTurnInputContent",
-}, smithy.ShapeTypeUnion, 1)
-var FlowMultiTurnInputContent_document *smithy.Schema
-
-var FlowMultiTurnInputRequestEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowMultiTurnInputRequestEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowMultiTurnInputRequestEvent_nodeName *smithy.Schema
-
-var FlowMultiTurnInputRequestEvent_nodeType *smithy.Schema
-
-var FlowMultiTurnInputRequestEvent_content *smithy.Schema
-
-var FlowNodeInputCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowNodeInputCategory",
-}, smithy.ShapeTypeEnum, 3)
-var FlowNodeInputCategory_LOOP_CONDITION *smithy.Schema
-
-var FlowNodeInputCategory_RETURN_VALUE_TO_LOOP_START *smithy.Schema
-
-var FlowNodeInputCategory_EXIT_LOOP *smithy.Schema
-
-var _FlowNodeInputExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowNodeInputExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _FlowNodeInputName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowNodeInputName",
-}, smithy.ShapeTypeString, 0)
-
-var FlowNodeIODataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowNodeIODataType",
-}, smithy.ShapeTypeEnum, 5)
-var FlowNodeIODataType_STRING *smithy.Schema
-
-var FlowNodeIODataType_NUMBER *smithy.Schema
-
-var FlowNodeIODataType_BOOLEAN *smithy.Schema
-
-var FlowNodeIODataType_OBJECT *smithy.Schema
-
-var FlowNodeIODataType_ARRAY *smithy.Schema
-
-var _FlowNodeOutputName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowNodeOutputName",
-}, smithy.ShapeTypeString, 0)
-
-var FlowOutputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowOutputContent",
-}, smithy.ShapeTypeUnion, 1)
-var FlowOutputContent_document *smithy.Schema
-
-var FlowOutputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowOutputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowOutputEvent_nodeName *smithy.Schema
-
-var FlowOutputEvent_nodeType *smithy.Schema
-
-var FlowOutputEvent_content *smithy.Schema
-
-var FlowOutputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowOutputField",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var FlowOutputField_name *smithy.Schema
-
-var FlowOutputField_content *smithy.Schema
-
-var _FlowOutputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowOutputFields",
-}, smithy.ShapeTypeList, 1)
-var _FlowOutputFields_member *smithy.Schema
-
-var FlowResponseStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowResponseStream",
-}, smithy.ShapeTypeUnion, 13, &smithytraits.Streaming{})
-var FlowResponseStream_flowOutputEvent *smithy.Schema
-
-var FlowResponseStream_flowCompletionEvent *smithy.Schema
-
-var FlowResponseStream_flowTraceEvent *smithy.Schema
-
-var FlowResponseStream_internalServerException *smithy.Schema
-
-var FlowResponseStream_validationException *smithy.Schema
-
-var FlowResponseStream_resourceNotFoundException *smithy.Schema
-
-var FlowResponseStream_serviceQuotaExceededException *smithy.Schema
-
-var FlowResponseStream_throttlingException *smithy.Schema
-
-var FlowResponseStream_accessDeniedException *smithy.Schema
-
-var FlowResponseStream_conflictException *smithy.Schema
-
-var FlowResponseStream_dependencyFailedException *smithy.Schema
-
-var FlowResponseStream_badGatewayException *smithy.Schema
-
-var FlowResponseStream_flowMultiTurnInputRequestEvent *smithy.Schema
-
-var FlowTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTrace",
-}, smithy.ShapeTypeUnion, 5, &smithytraits.Sensitive{})
-var FlowTrace_nodeInputTrace *smithy.Schema
-
-var FlowTrace_nodeOutputTrace *smithy.Schema
-
-var FlowTrace_conditionNodeResultTrace *smithy.Schema
-
-var FlowTrace_nodeActionTrace *smithy.Schema
-
-var FlowTrace_nodeDependencyTrace *smithy.Schema
-
-var FlowTraceCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceCondition",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var FlowTraceCondition_conditionName *smithy.Schema
-
-var FlowTraceConditionNodeResultEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceConditionNodeResultEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceConditionNodeResultEvent_nodeName *smithy.Schema
-
-var FlowTraceConditionNodeResultEvent_timestamp *smithy.Schema
-
-var FlowTraceConditionNodeResultEvent_satisfiedConditions *smithy.Schema
-
-var _FlowTraceConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceConditions",
-}, smithy.ShapeTypeList, 1)
-var _FlowTraceConditions_member *smithy.Schema
-
-var FlowTraceDependencyEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceDependencyEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceDependencyEvent_nodeName *smithy.Schema
-
-var FlowTraceDependencyEvent_timestamp *smithy.Schema
-
-var FlowTraceDependencyEvent_traceElements *smithy.Schema
-
-var FlowTraceEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceEvent",
-}, smithy.ShapeTypeStructure, 1)
-var FlowTraceEvent_trace *smithy.Schema
-
-var FlowTraceNodeActionEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeActionEvent",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.Sensitive{})
-var FlowTraceNodeActionEvent_nodeName *smithy.Schema
-
-var FlowTraceNodeActionEvent_timestamp *smithy.Schema
-
-var FlowTraceNodeActionEvent_requestId *smithy.Schema
-
-var FlowTraceNodeActionEvent_serviceName *smithy.Schema
-
-var FlowTraceNodeActionEvent_operationName *smithy.Schema
-
-var FlowTraceNodeActionEvent_operationRequest *smithy.Schema
-
-var FlowTraceNodeActionEvent_operationResponse *smithy.Schema
-
-var FlowTraceNodeInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputContent",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var FlowTraceNodeInputContent_document *smithy.Schema
-
-var FlowTraceNodeInputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceNodeInputEvent_nodeName *smithy.Schema
-
-var FlowTraceNodeInputEvent_timestamp *smithy.Schema
-
-var FlowTraceNodeInputEvent_fields *smithy.Schema
-
-var _FlowTraceNodeInputExecutionChain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputExecutionChain",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _FlowTraceNodeInputExecutionChain_member *smithy.Schema
-
-var FlowTraceNodeInputExecutionChainItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputExecutionChainItem",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceNodeInputExecutionChainItem_nodeName *smithy.Schema
-
-var FlowTraceNodeInputExecutionChainItem_index *smithy.Schema
-
-var FlowTraceNodeInputExecutionChainItem_type *smithy.Schema
-
-var FlowTraceNodeInputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputField",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var FlowTraceNodeInputField_nodeInputName *smithy.Schema
-
-var FlowTraceNodeInputField_content *smithy.Schema
-
-var FlowTraceNodeInputField_source *smithy.Schema
-
-var FlowTraceNodeInputField_type *smithy.Schema
-
-var FlowTraceNodeInputField_category *smithy.Schema
-
-var FlowTraceNodeInputField_executionChain *smithy.Schema
-
-var _FlowTraceNodeInputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputFields",
-}, smithy.ShapeTypeList, 1)
-var _FlowTraceNodeInputFields_member *smithy.Schema
-
-var FlowTraceNodeInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeInputSource",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceNodeInputSource_nodeName *smithy.Schema
-
-var FlowTraceNodeInputSource_outputFieldName *smithy.Schema
-
-var FlowTraceNodeInputSource_expression *smithy.Schema
-
-var FlowTraceNodeOutputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputContent",
-}, smithy.ShapeTypeUnion, 1)
-var FlowTraceNodeOutputContent_document *smithy.Schema
-
-var FlowTraceNodeOutputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FlowTraceNodeOutputEvent_nodeName *smithy.Schema
-
-var FlowTraceNodeOutputEvent_timestamp *smithy.Schema
-
-var FlowTraceNodeOutputEvent_fields *smithy.Schema
-
-var FlowTraceNodeOutputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputField",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var FlowTraceNodeOutputField_nodeOutputName *smithy.Schema
-
-var FlowTraceNodeOutputField_content *smithy.Schema
-
-var FlowTraceNodeOutputField_next *smithy.Schema
-
-var FlowTraceNodeOutputField_type *smithy.Schema
-
-var _FlowTraceNodeOutputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputFields",
-}, smithy.ShapeTypeList, 1)
-var _FlowTraceNodeOutputFields_member *smithy.Schema
-
-var FlowTraceNodeOutputNext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputNext",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var FlowTraceNodeOutputNext_nodeName *smithy.Schema
-
-var FlowTraceNodeOutputNext_inputFieldName *smithy.Schema
-
-var _FlowTraceNodeOutputNextList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FlowTraceNodeOutputNextList",
-}, smithy.ShapeTypeList, 1)
-var _FlowTraceNodeOutputNextList_member *smithy.Schema
-
-var FoundationModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FoundationModelConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FoundationModelConfiguration_type *smithy.Schema
-
-var FoundationModelConfiguration_bedrockFoundationModelConfiguration *smithy.Schema
-
-var FoundationModelConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FoundationModelConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var FoundationModelConfigurationType_BEDROCK_FOUNDATION_MODEL *smithy.Schema
-
-var FoundationModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FoundationModelType",
-}, smithy.ShapeTypeEnum, 2)
-var FoundationModelType_CUSTOM *smithy.Schema
-
-var FoundationModelType_MANAGED *smithy.Schema
-
-var _Function = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Function",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var FunctionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var FunctionDefinition_name *smithy.Schema
-
-var FunctionDefinition_description *smithy.Schema
-
-var FunctionDefinition_parameters *smithy.Schema
-
-var FunctionDefinition_requireConfirmation *smithy.Schema
-
-var _FunctionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionDescription",
-}, smithy.ShapeTypeString, 0)
-
-var FunctionInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionInvocationInput",
-}, smithy.ShapeTypeStructure, 6)
-var FunctionInvocationInput_actionGroup *smithy.Schema
-
-var FunctionInvocationInput_parameters *smithy.Schema
-
-var FunctionInvocationInput_function *smithy.Schema
-
-var FunctionInvocationInput_actionInvocationType *smithy.Schema
-
-var FunctionInvocationInput_agentId *smithy.Schema
-
-var FunctionInvocationInput_collaboratorName *smithy.Schema
-
-var FunctionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionParameter",
-}, smithy.ShapeTypeStructure, 3)
-var FunctionParameter_name *smithy.Schema
-
-var FunctionParameter_type *smithy.Schema
-
-var FunctionParameter_value *smithy.Schema
-
-var _FunctionParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionParameters",
-}, smithy.ShapeTypeList, 1)
-var _FunctionParameters_member *smithy.Schema
-
-var FunctionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionResult",
-}, smithy.ShapeTypeStructure, 6)
-var FunctionResult_actionGroup *smithy.Schema
-
-var FunctionResult_confirmationState *smithy.Schema
-
-var FunctionResult_function *smithy.Schema
-
-var FunctionResult_responseBody *smithy.Schema
-
-var FunctionResult_responseState *smithy.Schema
-
-var FunctionResult_agentId *smithy.Schema
-
-var _Functions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Functions",
-}, smithy.ShapeTypeList, 1)
-var _Functions_member *smithy.Schema
-
-var FunctionSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "FunctionSchema",
-}, smithy.ShapeTypeUnion, 1)
-var FunctionSchema_functions *smithy.Schema
-
-var _GeneratedQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GeneratedQueries",
-}, smithy.ShapeTypeList, 1)
-var _GeneratedQueries_member *smithy.Schema
-
-var GeneratedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GeneratedQuery",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var GeneratedQuery_type *smithy.Schema
-
-var GeneratedQuery_sql *smithy.Schema
-
-var GeneratedQueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GeneratedQueryType",
-}, smithy.ShapeTypeEnum, 1)
-var GeneratedQueryType_REDSHIFT_SQL *smithy.Schema
-
-var GeneratedResponsePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GeneratedResponsePart",
-}, smithy.ShapeTypeStructure, 1)
-var GeneratedResponsePart_textResponsePart *smithy.Schema
-
-var GenerationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GenerationConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var GenerationConfiguration_promptTemplate *smithy.Schema
-
-var GenerationConfiguration_guardrailConfiguration *smithy.Schema
-
-var GenerationConfiguration_inferenceConfig *smithy.Schema
-
-var GenerationConfiguration_additionalModelRequestFields *smithy.Schema
-
-var GenerationConfiguration_performanceConfig *smithy.Schema
-
-var GuadrailAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuadrailAction",
-}, smithy.ShapeTypeEnum, 2)
-var GuadrailAction_INTERVENED *smithy.Schema
-
-var GuadrailAction_NONE *smithy.Schema
-
-var GuardrailAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailAction",
-}, smithy.ShapeTypeEnum, 2)
-var GuardrailAction_INTERVENED *smithy.Schema
-
-var GuardrailAction_NONE *smithy.Schema
-
-var GuardrailAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailAssessment",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var GuardrailAssessment_topicPolicy *smithy.Schema
-
-var GuardrailAssessment_contentPolicy *smithy.Schema
-
-var GuardrailAssessment_wordPolicy *smithy.Schema
-
-var GuardrailAssessment_sensitiveInformationPolicy *smithy.Schema
-
-var _GuardrailAssessmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailAssessmentList",
-}, smithy.ShapeTypeList, 1)
-var _GuardrailAssessmentList_member *smithy.Schema
-
-var GuardrailConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var GuardrailConfiguration_guardrailId *smithy.Schema
-
-var GuardrailConfiguration_guardrailVersion *smithy.Schema
-
-var GuardrailConfigurationWithArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailConfigurationWithArn",
-}, smithy.ShapeTypeStructure, 2)
-var GuardrailConfigurationWithArn_guardrailIdentifier *smithy.Schema
-
-var GuardrailConfigurationWithArn_guardrailVersion *smithy.Schema
-
-var GuardrailContentFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentFilter",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var GuardrailContentFilter_type *smithy.Schema
-
-var GuardrailContentFilter_confidence *smithy.Schema
-
-var GuardrailContentFilter_action *smithy.Schema
-
-var GuardrailContentFilterConfidence = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentFilterConfidence",
-}, smithy.ShapeTypeEnum, 4)
-var GuardrailContentFilterConfidence_NONE *smithy.Schema
-
-var GuardrailContentFilterConfidence_LOW *smithy.Schema
-
-var GuardrailContentFilterConfidence_MEDIUM *smithy.Schema
-
-var GuardrailContentFilterConfidence_HIGH *smithy.Schema
-
-var _GuardrailContentFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentFilterList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailContentFilterList_member *smithy.Schema
-
-var GuardrailContentFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentFilterType",
-}, smithy.ShapeTypeEnum, 6)
-var GuardrailContentFilterType_INSULTS *smithy.Schema
-
-var GuardrailContentFilterType_HATE *smithy.Schema
-
-var GuardrailContentFilterType_SEXUAL *smithy.Schema
-
-var GuardrailContentFilterType_VIOLENCE *smithy.Schema
-
-var GuardrailContentFilterType_MISCONDUCT *smithy.Schema
-
-var GuardrailContentFilterType_PROMPT_ATTACK *smithy.Schema
-
-var GuardrailContentPolicyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentPolicyAction",
-}, smithy.ShapeTypeEnum, 1)
-var GuardrailContentPolicyAction_BLOCKED *smithy.Schema
-
-var GuardrailContentPolicyAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailContentPolicyAssessment",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var GuardrailContentPolicyAssessment_filters *smithy.Schema
-
-var GuardrailCustomWord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailCustomWord",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var GuardrailCustomWord_match *smithy.Schema
-
-var GuardrailCustomWord_action *smithy.Schema
-
-var _GuardrailCustomWordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailCustomWordList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailCustomWordList_member *smithy.Schema
-
-var GuardrailEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailEvent",
-}, smithy.ShapeTypeStructure, 1)
-var GuardrailEvent_action *smithy.Schema
-
-var _GuardrailIdentifierWithArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailIdentifierWithArn",
-}, smithy.ShapeTypeString, 0)
-
-var GuardrailManagedWord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailManagedWord",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var GuardrailManagedWord_match *smithy.Schema
-
-var GuardrailManagedWord_type *smithy.Schema
-
-var GuardrailManagedWord_action *smithy.Schema
-
-var _GuardrailManagedWordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailManagedWordList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailManagedWordList_member *smithy.Schema
-
-var GuardrailManagedWordType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailManagedWordType",
-}, smithy.ShapeTypeEnum, 1)
-var GuardrailManagedWordType_PROFANITY *smithy.Schema
-
-var GuardrailPiiEntityFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailPiiEntityFilter",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var GuardrailPiiEntityFilter_type *smithy.Schema
-
-var GuardrailPiiEntityFilter_match *smithy.Schema
-
-var GuardrailPiiEntityFilter_action *smithy.Schema
-
-var _GuardrailPiiEntityFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailPiiEntityFilterList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailPiiEntityFilterList_member *smithy.Schema
-
-var GuardrailPiiEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailPiiEntityType",
-}, smithy.ShapeTypeEnum, 31)
-var GuardrailPiiEntityType_ADDRESS *smithy.Schema
-
-var GuardrailPiiEntityType_AGE *smithy.Schema
-
-var GuardrailPiiEntityType_AWS_ACCESS_KEY *smithy.Schema
-
-var GuardrailPiiEntityType_AWS_SECRET_KEY *smithy.Schema
-
-var GuardrailPiiEntityType_CA_HEALTH_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV *smithy.Schema
-
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY *smithy.Schema
-
-var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_DRIVER_ID *smithy.Schema
-
-var GuardrailPiiEntityType_EMAIL *smithy.Schema
-
-var GuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_IP_ADDRESS *smithy.Schema
-
-var GuardrailPiiEntityType_LICENSE_PLATE *smithy.Schema
-
-var GuardrailPiiEntityType_MAC_ADDRESS *smithy.Schema
-
-var GuardrailPiiEntityType_NAME *smithy.Schema
-
-var GuardrailPiiEntityType_PASSWORD *smithy.Schema
-
-var GuardrailPiiEntityType_PHONE *smithy.Schema
-
-var GuardrailPiiEntityType_PIN *smithy.Schema
-
-var GuardrailPiiEntityType_SWIFT_CODE *smithy.Schema
-
-var GuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_URL *smithy.Schema
-
-var GuardrailPiiEntityType_USERNAME *smithy.Schema
-
-var GuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_US_BANK_ROUTING_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_US_PASSPORT_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER *smithy.Schema
-
-var GuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER *smithy.Schema
-
-var GuardrailRegexFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailRegexFilter",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var GuardrailRegexFilter_name *smithy.Schema
-
-var GuardrailRegexFilter_regex *smithy.Schema
-
-var GuardrailRegexFilter_match *smithy.Schema
-
-var GuardrailRegexFilter_action *smithy.Schema
-
-var _GuardrailRegexFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailRegexFilterList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailRegexFilterList_member *smithy.Schema
-
-var GuardrailSensitiveInformationPolicyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailSensitiveInformationPolicyAction",
-}, smithy.ShapeTypeEnum, 2)
-var GuardrailSensitiveInformationPolicyAction_BLOCKED *smithy.Schema
-
-var GuardrailSensitiveInformationPolicyAction_ANONYMIZED *smithy.Schema
-
-var GuardrailSensitiveInformationPolicyAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailSensitiveInformationPolicyAssessment",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var GuardrailSensitiveInformationPolicyAssessment_piiEntities *smithy.Schema
-
-var GuardrailSensitiveInformationPolicyAssessment_regexes *smithy.Schema
-
-var GuardrailTopic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTopic",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var GuardrailTopic_name *smithy.Schema
-
-var GuardrailTopic_type *smithy.Schema
-
-var GuardrailTopic_action *smithy.Schema
-
-var _GuardrailTopicList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTopicList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _GuardrailTopicList_member *smithy.Schema
-
-var GuardrailTopicPolicyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTopicPolicyAction",
-}, smithy.ShapeTypeEnum, 1)
-var GuardrailTopicPolicyAction_BLOCKED *smithy.Schema
-
-var GuardrailTopicPolicyAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTopicPolicyAssessment",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var GuardrailTopicPolicyAssessment_topics *smithy.Schema
-
-var GuardrailTopicType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTopicType",
-}, smithy.ShapeTypeEnum, 1)
-var GuardrailTopicType_DENY *smithy.Schema
-
-var GuardrailTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailTrace",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var GuardrailTrace_action *smithy.Schema
-
-var GuardrailTrace_traceId *smithy.Schema
-
-var GuardrailTrace_inputAssessments *smithy.Schema
-
-var GuardrailTrace_outputAssessments *smithy.Schema
-
-var GuardrailTrace_metadata *smithy.Schema
-
-var _GuardrailVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailVersion",
-}, smithy.ShapeTypeString, 0)
-
-var GuardrailWordPolicyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailWordPolicyAction",
-}, smithy.ShapeTypeEnum, 1)
-var GuardrailWordPolicyAction_BLOCKED *smithy.Schema
-
-var GuardrailWordPolicyAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GuardrailWordPolicyAssessment",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var GuardrailWordPolicyAssessment_customWords *smithy.Schema
-
-var GuardrailWordPolicyAssessment_managedWordLists *smithy.Schema
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ImageBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageBlock",
-}, smithy.ShapeTypeStructure, 2)
-var ImageBlock_format *smithy.Schema
-
-var ImageBlock_source *smithy.Schema
-
-var ImageFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageFormat",
-}, smithy.ShapeTypeEnum, 4)
-var ImageFormat_PNG *smithy.Schema
-
-var ImageFormat_JPEG *smithy.Schema
-
-var ImageFormat_GIF *smithy.Schema
-
-var ImageFormat_WEBP *smithy.Schema
-
-var ImageInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageInput",
-}, smithy.ShapeTypeStructure, 2)
-var ImageInput_format *smithy.Schema
-
-var ImageInput_source *smithy.Schema
-
-var ImageInputFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageInputFormat",
-}, smithy.ShapeTypeEnum, 4)
-var ImageInputFormat_PNG *smithy.Schema
-
-var ImageInputFormat_JPEG *smithy.Schema
-
-var ImageInputFormat_GIF *smithy.Schema
-
-var ImageInputFormat_WEBP *smithy.Schema
-
-var _ImageInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageInputs",
-}, smithy.ShapeTypeList, 1)
-var _ImageInputs_member *smithy.Schema
-
-var ImageInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageInputSource",
-}, smithy.ShapeTypeUnion, 1)
-var ImageInputSource_bytes *smithy.Schema
-
-var ImageSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImageSource",
-}, smithy.ShapeTypeUnion, 2)
-var ImageSource_bytes *smithy.Schema
-
-var ImageSource_s3Location *smithy.Schema
-
-var ImplicitFilterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ImplicitFilterConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ImplicitFilterConfiguration_metadataAttributes *smithy.Schema
-
-var ImplicitFilterConfiguration_modelArn *smithy.Schema
-
-var InferenceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InferenceConfig",
-}, smithy.ShapeTypeStructure, 1)
-var InferenceConfig_textInferenceConfig *smithy.Schema
-
-var InferenceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InferenceConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var InferenceConfiguration_temperature *smithy.Schema
-
-var InferenceConfiguration_topP *smithy.Schema
-
-var InferenceConfiguration_topK *smithy.Schema
-
-var InferenceConfiguration_maximumLength *smithy.Schema
-
-var InferenceConfiguration_stopSequences *smithy.Schema
-
-var InlineAgentFilePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineAgentFilePart",
-}, smithy.ShapeTypeStructure, 1)
-var InlineAgentFilePart_files *smithy.Schema
-
-var InlineAgentPayloadPart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineAgentPayloadPart",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var InlineAgentPayloadPart_bytes *smithy.Schema
-
-var InlineAgentPayloadPart_attribution *smithy.Schema
-
-var InlineAgentResponseStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineAgentResponseStream",
-}, smithy.ShapeTypeUnion, 13, &smithytraits.Streaming{})
-var InlineAgentResponseStream_chunk *smithy.Schema
-
-var InlineAgentResponseStream_trace *smithy.Schema
-
-var InlineAgentResponseStream_returnControl *smithy.Schema
-
-var InlineAgentResponseStream_internalServerException *smithy.Schema
-
-var InlineAgentResponseStream_validationException *smithy.Schema
-
-var InlineAgentResponseStream_resourceNotFoundException *smithy.Schema
-
-var InlineAgentResponseStream_serviceQuotaExceededException *smithy.Schema
-
-var InlineAgentResponseStream_throttlingException *smithy.Schema
-
-var InlineAgentResponseStream_accessDeniedException *smithy.Schema
-
-var InlineAgentResponseStream_conflictException *smithy.Schema
-
-var InlineAgentResponseStream_dependencyFailedException *smithy.Schema
-
-var InlineAgentResponseStream_badGatewayException *smithy.Schema
-
-var InlineAgentResponseStream_files *smithy.Schema
-
-var InlineAgentReturnControlPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineAgentReturnControlPayload",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var InlineAgentReturnControlPayload_invocationInputs *smithy.Schema
-
-var InlineAgentReturnControlPayload_invocationId *smithy.Schema
-
-var InlineAgentTracePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineAgentTracePart",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var InlineAgentTracePart_sessionId *smithy.Schema
-
-var InlineAgentTracePart_trace *smithy.Schema
-
-var InlineAgentTracePart_callerChain *smithy.Schema
-
-var InlineAgentTracePart_eventTime *smithy.Schema
-
-var InlineAgentTracePart_collaboratorName *smithy.Schema
-
-var InlineBedrockModelConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineBedrockModelConfigurations",
-}, smithy.ShapeTypeStructure, 1)
-var InlineBedrockModelConfigurations_performanceConfig *smithy.Schema
-
-var InlineSessionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InlineSessionState",
-}, smithy.ShapeTypeStructure, 6)
-var InlineSessionState_sessionAttributes *smithy.Schema
-
-var InlineSessionState_promptSessionAttributes *smithy.Schema
-
-var InlineSessionState_returnControlInvocationResults *smithy.Schema
-
-var InlineSessionState_invocationId *smithy.Schema
-
-var InlineSessionState_files *smithy.Schema
-
-var InlineSessionState_conversationHistory *smithy.Schema
-
-var InputFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputFile",
-}, smithy.ShapeTypeStructure, 3)
-var InputFile_name *smithy.Schema
-
-var InputFile_source *smithy.Schema
-
-var InputFile_useCase *smithy.Schema
-
-var _InputFiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputFiles",
-}, smithy.ShapeTypeList, 1)
-var _InputFiles_member *smithy.Schema
-
-var InputImage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputImage",
-}, smithy.ShapeTypeStructure, 2)
-var InputImage_format *smithy.Schema
-
-var InputImage_inlineContent *smithy.Schema
-
-var InputImageFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputImageFormat",
-}, smithy.ShapeTypeEnum, 4)
-var InputImageFormat_png *smithy.Schema
-
-var InputImageFormat_jpeg *smithy.Schema
-
-var InputImageFormat_gif *smithy.Schema
-
-var InputImageFormat_webp *smithy.Schema
-
-var InputPrompt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputPrompt",
-}, smithy.ShapeTypeUnion, 1)
-var InputPrompt_textPrompt *smithy.Schema
-
-var InputQueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputQueryType",
-}, smithy.ShapeTypeEnum, 1)
-var InputQueryType_TEXT *smithy.Schema
-
-var _InputText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InputText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Instruction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Instruction",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_reason *smithy.Schema
-
-var _InvocationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _InvocationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var InvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationInput",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var InvocationInput_traceId *smithy.Schema
-
-var InvocationInput_invocationType *smithy.Schema
-
-var InvocationInput_actionGroupInvocationInput *smithy.Schema
-
-var InvocationInput_knowledgeBaseLookupInput *smithy.Schema
-
-var InvocationInput_codeInterpreterInvocationInput *smithy.Schema
-
-var InvocationInput_agentCollaboratorInvocationInput *smithy.Schema
-
-var InvocationInputMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationInputMember",
-}, smithy.ShapeTypeUnion, 2)
-var InvocationInputMember_apiInvocationInput *smithy.Schema
-
-var InvocationInputMember_functionInvocationInput *smithy.Schema
-
-var _InvocationInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationInputs",
-}, smithy.ShapeTypeList, 1)
-var _InvocationInputs_member *smithy.Schema
-
-var InvocationResultMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationResultMember",
-}, smithy.ShapeTypeUnion, 2)
-var InvocationResultMember_apiResult *smithy.Schema
-
-var InvocationResultMember_functionResult *smithy.Schema
-
-var InvocationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationStep",
-}, smithy.ShapeTypeStructure, 5)
-var InvocationStep_sessionId *smithy.Schema
-
-var InvocationStep_invocationId *smithy.Schema
-
-var InvocationStep_invocationStepId *smithy.Schema
-
-var InvocationStep_invocationStepTime *smithy.Schema
-
-var InvocationStep_payload *smithy.Schema
-
-var InvocationStepPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationStepPayload",
-}, smithy.ShapeTypeUnion, 1)
-var InvocationStepPayload_contentBlocks *smithy.Schema
-
-var _InvocationStepSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationStepSummaries",
-}, smithy.ShapeTypeList, 1)
-var _InvocationStepSummaries_member *smithy.Schema
-
-var InvocationStepSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationStepSummary",
-}, smithy.ShapeTypeStructure, 4)
-var InvocationStepSummary_sessionId *smithy.Schema
-
-var InvocationStepSummary_invocationId *smithy.Schema
-
-var InvocationStepSummary_invocationStepId *smithy.Schema
-
-var InvocationStepSummary_invocationStepTime *smithy.Schema
-
-var _InvocationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _InvocationSummaries_member *smithy.Schema
-
-var InvocationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var InvocationSummary_sessionId *smithy.Schema
-
-var InvocationSummary_invocationId *smithy.Schema
-
-var InvocationSummary_createdAt *smithy.Schema
-
-var InvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvocationType",
-}, smithy.ShapeTypeEnum, 5)
-var InvocationType_ACTION_GROUP *smithy.Schema
-
-var InvocationType_KNOWLEDGE_BASE *smithy.Schema
-
-var InvocationType_FINISH *smithy.Schema
-
-var InvocationType_ACTION_GROUP_CODE_INTERPRETER *smithy.Schema
-
-var InvocationType_AGENT_COLLABORATOR *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var KnowledgeBase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBase",
-}, smithy.ShapeTypeStructure, 3)
-var KnowledgeBase_knowledgeBaseId *smithy.Schema
-
-var KnowledgeBase_description *smithy.Schema
-
-var KnowledgeBase_retrievalConfiguration *smithy.Schema
-
-var _KnowledgeBaseArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseArn",
-}, smithy.ShapeTypeString, 0)
-
-var KnowledgeBaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var KnowledgeBaseConfiguration_knowledgeBaseId *smithy.Schema
-
-var KnowledgeBaseConfiguration_retrievalConfiguration *smithy.Schema
-
-var _KnowledgeBaseConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _KnowledgeBaseConfigurations_member *smithy.Schema
-
-var _KnowledgeBaseId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseId",
-}, smithy.ShapeTypeString, 0)
-
-var _KnowledgeBaseIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var KnowledgeBaseLookupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseLookupInput",
-}, smithy.ShapeTypeStructure, 2)
-var KnowledgeBaseLookupInput_text *smithy.Schema
-
-var KnowledgeBaseLookupInput_knowledgeBaseId *smithy.Schema
-
-var _KnowledgeBaseLookupInputString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseLookupInputString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var KnowledgeBaseLookupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseLookupOutput",
-}, smithy.ShapeTypeStructure, 2)
-var KnowledgeBaseLookupOutput_retrievedReferences *smithy.Schema
-
-var KnowledgeBaseLookupOutput_metadata *smithy.Schema
-
-var KnowledgeBaseQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseQuery",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var KnowledgeBaseQuery_type *smithy.Schema
-
-var KnowledgeBaseQuery_text *smithy.Schema
-
-var KnowledgeBaseQuery_image *smithy.Schema
-
-var KnowledgeBaseQueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseQueryType",
-}, smithy.ShapeTypeEnum, 2)
-var KnowledgeBaseQueryType_TEXT *smithy.Schema
-
-var KnowledgeBaseQueryType_IMAGE *smithy.Schema
-
-var KnowledgeBaseRetrievalConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseRetrievalConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var KnowledgeBaseRetrievalConfiguration_vectorSearchConfiguration *smithy.Schema
-
-var KnowledgeBaseRetrievalConfiguration_managedSearchConfiguration *smithy.Schema
-
-var KnowledgeBaseRetrievalResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseRetrievalResult",
-}, smithy.ShapeTypeStructure, 5)
-var KnowledgeBaseRetrievalResult_content *smithy.Schema
-
-var KnowledgeBaseRetrievalResult_location *smithy.Schema
-
-var KnowledgeBaseRetrievalResult_score *smithy.Schema
-
-var KnowledgeBaseRetrievalResult_metadata *smithy.Schema
-
-var KnowledgeBaseRetrievalResult_documentId *smithy.Schema
-
-var _KnowledgeBaseRetrievalResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseRetrievalResults",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _KnowledgeBaseRetrievalResults_member *smithy.Schema
-
-var KnowledgeBaseRetrieveAndGenerateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseRetrieveAndGenerateConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var KnowledgeBaseRetrieveAndGenerateConfiguration_knowledgeBaseId *smithy.Schema
-
-var KnowledgeBaseRetrieveAndGenerateConfiguration_modelArn *smithy.Schema
-
-var KnowledgeBaseRetrieveAndGenerateConfiguration_retrievalConfiguration *smithy.Schema
-
-var KnowledgeBaseRetrieveAndGenerateConfiguration_generationConfiguration *smithy.Schema
-
-var KnowledgeBaseRetrieveAndGenerateConfiguration_orchestrationConfiguration *smithy.Schema
-
-var KnowledgeBaseRetrieverConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseRetrieverConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var KnowledgeBaseRetrieverConfiguration_knowledgeBaseId *smithy.Schema
-
-var KnowledgeBaseRetrieverConfiguration_retrievalOverrides *smithy.Schema
-
-var _KnowledgeBases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBases",
-}, smithy.ShapeTypeList, 1)
-var _KnowledgeBases_member *smithy.Schema
-
-var KnowledgeBaseVectorSearchConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "KnowledgeBaseVectorSearchConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var KnowledgeBaseVectorSearchConfiguration_numberOfResults *smithy.Schema
-
-var KnowledgeBaseVectorSearchConfiguration_overrideSearchType *smithy.Schema
-
-var KnowledgeBaseVectorSearchConfiguration_filter *smithy.Schema
-
-var KnowledgeBaseVectorSearchConfiguration_rerankingConfiguration *smithy.Schema
-
-var KnowledgeBaseVectorSearchConfiguration_implicitFilterConfiguration *smithy.Schema
-
-var _LambdaArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "LambdaArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LambdaResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "LambdaResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ManagedSearchBedrockRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ManagedSearchBedrockRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ManagedSearchBedrockRerankingConfiguration_modelConfiguration *smithy.Schema
-
-var ManagedSearchBedrockRerankingConfiguration_numberOfRerankedResults *smithy.Schema
-
-var ManagedSearchBedrockRerankingConfiguration_metadataConfiguration *smithy.Schema
-
-var ManagedSearchBedrockRerankingModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ManagedSearchBedrockRerankingModelConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedSearchBedrockRerankingModelConfiguration_modelArn *smithy.Schema
-
-var ManagedSearchBedrockRerankingModelConfiguration_additionalModelRequestFields *smithy.Schema
-
-var ManagedSearchConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ManagedSearchConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ManagedSearchConfiguration_numberOfResults *smithy.Schema
-
-var ManagedSearchConfiguration_filter *smithy.Schema
-
-var ManagedSearchConfiguration_rerankingModelType *smithy.Schema
-
-var ManagedSearchConfiguration_rerankingConfiguration *smithy.Schema
-
-var ManagedSearchRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ManagedSearchRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedSearchRerankingConfiguration_type *smithy.Schema
-
-var ManagedSearchRerankingConfiguration_bedrockRerankingConfiguration *smithy.Schema
-
-var ManagedSearchRerankingConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ManagedSearchRerankingConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var ManagedSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL *smithy.Schema
-
-var _MaximumLength = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MaximumLength",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxTokens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MaxTokens",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Memories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Memories",
-}, smithy.ShapeTypeList, 1)
-var _Memories_member *smithy.Schema
-
-var Memory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Memory",
-}, smithy.ShapeTypeUnion, 1)
-var Memory_sessionSummary *smithy.Schema
-
-var _MemoryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MemoryId",
-}, smithy.ShapeTypeString, 0)
-
-var _MemoryNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MemoryNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var MemorySessionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MemorySessionSummary",
-}, smithy.ShapeTypeStructure, 5)
-var MemorySessionSummary_memoryId *smithy.Schema
-
-var MemorySessionSummary_sessionId *smithy.Schema
-
-var MemorySessionSummary_sessionStartTime *smithy.Schema
-
-var MemorySessionSummary_sessionExpiryTime *smithy.Schema
-
-var MemorySessionSummary_summaryText *smithy.Schema
-
-var _MemoryStrategyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MemoryStrategyId",
-}, smithy.ShapeTypeString, 0)
-
-var MemoryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MemoryType",
-}, smithy.ShapeTypeEnum, 1)
-var MemoryType_SESSION_SUMMARY *smithy.Schema
-
-var Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Message",
-}, smithy.ShapeTypeStructure, 2)
-var Message_role *smithy.Schema
-
-var Message_content *smithy.Schema
-
-var _Messages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Messages",
-}, smithy.ShapeTypeList, 1)
-var _Messages_member *smithy.Schema
-
-var Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Metadata",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var Metadata_startTime *smithy.Schema
-
-var Metadata_endTime *smithy.Schema
-
-var Metadata_totalTimeMs *smithy.Schema
-
-var Metadata_operationTotalTimeMs *smithy.Schema
-
-var Metadata_clientRequestId *smithy.Schema
-
-var Metadata_usage *smithy.Schema
-
-var MetadataAttributeSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MetadataAttributeSchema",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var MetadataAttributeSchema_key *smithy.Schema
-
-var MetadataAttributeSchema_type *smithy.Schema
-
-var MetadataAttributeSchema_description *smithy.Schema
-
-var _MetadataAttributeSchemaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MetadataAttributeSchemaList",
-}, smithy.ShapeTypeList, 1)
-var _MetadataAttributeSchemaList_member *smithy.Schema
-
-var MetadataConfigurationForReranking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MetadataConfigurationForReranking",
-}, smithy.ShapeTypeStructure, 2)
-var MetadataConfigurationForReranking_selectionMode *smithy.Schema
-
-var MetadataConfigurationForReranking_selectiveModeConfiguration *smithy.Schema
-
-var _MimeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "MimeType",
-}, smithy.ShapeTypeString, 0)
-
-var _ModelIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ModelIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ModelInvocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ModelInvocationInput",
-}, smithy.ShapeTypeStructure, 8, &smithytraits.Sensitive{})
-var ModelInvocationInput_traceId *smithy.Schema
-
-var ModelInvocationInput_text *smithy.Schema
-
-var ModelInvocationInput_type *smithy.Schema
-
-var ModelInvocationInput_overrideLambda *smithy.Schema
-
-var ModelInvocationInput_promptCreationMode *smithy.Schema
-
-var ModelInvocationInput_inferenceConfiguration *smithy.Schema
-
-var ModelInvocationInput_parserMode *smithy.Schema
-
-var ModelInvocationInput_foundationModel *smithy.Schema
-
-var ModelNotReadyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ModelNotReadyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 424})
-var ModelNotReadyException_message *smithy.Schema
-
-var ModelPerformanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ModelPerformanceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ModelPerformanceConfiguration_performanceConfig *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NodeActionEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeActionEvent",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.Sensitive{})
-var NodeActionEvent_nodeName *smithy.Schema
-
-var NodeActionEvent_timestamp *smithy.Schema
-
-var NodeActionEvent_requestId *smithy.Schema
-
-var NodeActionEvent_serviceName *smithy.Schema
-
-var NodeActionEvent_operationName *smithy.Schema
-
-var NodeActionEvent_operationRequest *smithy.Schema
-
-var NodeActionEvent_operationResponse *smithy.Schema
-
-var NodeDependencyEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeDependencyEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var NodeDependencyEvent_nodeName *smithy.Schema
-
-var NodeDependencyEvent_timestamp *smithy.Schema
-
-var NodeDependencyEvent_traceElements *smithy.Schema
-
-var NodeErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var NodeErrorCode_VALIDATION *smithy.Schema
-
-var NodeErrorCode_DEPENDENCY_FAILED *smithy.Schema
-
-var NodeErrorCode_BAD_GATEWAY *smithy.Schema
-
-var NodeErrorCode_INTERNAL_SERVER *smithy.Schema
-
-var NodeExecutionContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeExecutionContent",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var NodeExecutionContent_document *smithy.Schema
-
-var NodeFailureEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeFailureEvent",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var NodeFailureEvent_nodeName *smithy.Schema
-
-var NodeFailureEvent_timestamp *smithy.Schema
-
-var NodeFailureEvent_errorCode *smithy.Schema
-
-var NodeFailureEvent_errorMessage *smithy.Schema
-
-var NodeInputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var NodeInputEvent_nodeName *smithy.Schema
-
-var NodeInputEvent_timestamp *smithy.Schema
-
-var NodeInputEvent_fields *smithy.Schema
-
-var _NodeInputExecutionChain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputExecutionChain",
-}, smithy.ShapeTypeList, 1)
-var _NodeInputExecutionChain_member *smithy.Schema
-
-var NodeInputExecutionChainItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputExecutionChainItem",
-}, smithy.ShapeTypeStructure, 3)
-var NodeInputExecutionChainItem_nodeName *smithy.Schema
-
-var NodeInputExecutionChainItem_index *smithy.Schema
-
-var NodeInputExecutionChainItem_type *smithy.Schema
-
-var NodeInputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputField",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var NodeInputField_name *smithy.Schema
-
-var NodeInputField_content *smithy.Schema
-
-var NodeInputField_source *smithy.Schema
-
-var NodeInputField_type *smithy.Schema
-
-var NodeInputField_category *smithy.Schema
-
-var NodeInputField_executionChain *smithy.Schema
-
-var _NodeInputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputFields",
-}, smithy.ShapeTypeList, 1)
-var _NodeInputFields_member *smithy.Schema
-
-var _NodeInputName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputName",
-}, smithy.ShapeTypeString, 0)
-
-var NodeInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeInputSource",
-}, smithy.ShapeTypeStructure, 3)
-var NodeInputSource_nodeName *smithy.Schema
-
-var NodeInputSource_outputFieldName *smithy.Schema
-
-var NodeInputSource_expression *smithy.Schema
-
-var _NodeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeName",
-}, smithy.ShapeTypeString, 0)
-
-var NodeOutputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputEvent",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var NodeOutputEvent_nodeName *smithy.Schema
-
-var NodeOutputEvent_timestamp *smithy.Schema
-
-var NodeOutputEvent_fields *smithy.Schema
-
-var NodeOutputField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputField",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var NodeOutputField_name *smithy.Schema
-
-var NodeOutputField_content *smithy.Schema
-
-var NodeOutputField_next *smithy.Schema
-
-var NodeOutputField_type *smithy.Schema
-
-var _NodeOutputFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputFields",
-}, smithy.ShapeTypeList, 1)
-var _NodeOutputFields_member *smithy.Schema
-
-var _NodeOutputName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputName",
-}, smithy.ShapeTypeString, 0)
-
-var NodeOutputNext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputNext",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var NodeOutputNext_nodeName *smithy.Schema
-
-var NodeOutputNext_inputFieldName *smithy.Schema
-
-var _NodeOutputNextList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeOutputNextList",
-}, smithy.ShapeTypeList, 1)
-var _NodeOutputNextList_member *smithy.Schema
-
-var NodeTraceElements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeTraceElements",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var NodeTraceElements_agentTraces *smithy.Schema
-
-var NodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NodeType",
-}, smithy.ShapeTypeEnum, 7)
-var NodeType_FLOW_INPUT_NODE *smithy.Schema
-
-var NodeType_FLOW_OUTPUT_NODE *smithy.Schema
-
-var NodeType_LAMBDA_FUNCTION_NODE *smithy.Schema
-
-var NodeType_KNOWLEDGE_BASE_NODE *smithy.Schema
-
-var NodeType_PROMPT_NODE *smithy.Schema
-
-var NodeType_CONDITION_NODE *smithy.Schema
-
-var NodeType_LEX_NODE *smithy.Schema
-
-var _NonBlankString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "NonBlankString",
-}, smithy.ShapeTypeString, 0)
-
-var Observation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Observation",
-}, smithy.ShapeTypeStructure, 8, &smithytraits.Sensitive{})
-var Observation_traceId *smithy.Schema
-
-var Observation_type *smithy.Schema
-
-var Observation_actionGroupInvocationOutput *smithy.Schema
-
-var Observation_agentCollaboratorInvocationOutput *smithy.Schema
-
-var Observation_knowledgeBaseLookupOutput *smithy.Schema
-
-var Observation_finalResponse *smithy.Schema
-
-var Observation_repromptResponse *smithy.Schema
-
-var Observation_codeInterpreterInvocationOutput *smithy.Schema
-
-var OptimizedPrompt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizedPrompt",
-}, smithy.ShapeTypeUnion, 1)
-var OptimizedPrompt_textPrompt *smithy.Schema
-
-var OptimizedPromptEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizedPromptEvent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var OptimizedPromptEvent_optimizedPrompt *smithy.Schema
-
-var OptimizedPromptStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizedPromptStream",
-}, smithy.ShapeTypeUnion, 8, &smithytraits.Streaming{})
-var OptimizedPromptStream_optimizedPromptEvent *smithy.Schema
-
-var OptimizedPromptStream_analyzePromptEvent *smithy.Schema
-
-var OptimizedPromptStream_internalServerException *smithy.Schema
-
-var OptimizedPromptStream_throttlingException *smithy.Schema
-
-var OptimizedPromptStream_validationException *smithy.Schema
-
-var OptimizedPromptStream_dependencyFailedException *smithy.Schema
-
-var OptimizedPromptStream_accessDeniedException *smithy.Schema
-
-var OptimizedPromptStream_badGatewayException *smithy.Schema
-
-var OrchestrationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OrchestrationConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var OrchestrationConfiguration_promptTemplate *smithy.Schema
-
-var OrchestrationConfiguration_inferenceConfig *smithy.Schema
-
-var OrchestrationConfiguration_additionalModelRequestFields *smithy.Schema
-
-var OrchestrationConfiguration_queryTransformationConfiguration *smithy.Schema
-
-var OrchestrationConfiguration_performanceConfig *smithy.Schema
-
-var OrchestrationExecutor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OrchestrationExecutor",
-}, smithy.ShapeTypeUnion, 1)
-var OrchestrationExecutor_lambda *smithy.Schema
-
-var OrchestrationModelInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OrchestrationModelInvocationOutput",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var OrchestrationModelInvocationOutput_traceId *smithy.Schema
-
-var OrchestrationModelInvocationOutput_rawResponse *smithy.Schema
-
-var OrchestrationModelInvocationOutput_metadata *smithy.Schema
-
-var OrchestrationModelInvocationOutput_reasoningContent *smithy.Schema
-
-var OrchestrationTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OrchestrationTrace",
-}, smithy.ShapeTypeUnion, 5, &smithytraits.Sensitive{})
-var OrchestrationTrace_rationale *smithy.Schema
-
-var OrchestrationTrace_invocationInput *smithy.Schema
-
-var OrchestrationTrace_observation *smithy.Schema
-
-var OrchestrationTrace_modelInvocationInput *smithy.Schema
-
-var OrchestrationTrace_modelInvocationOutput *smithy.Schema
-
-var OrchestrationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OrchestrationType",
-}, smithy.ShapeTypeEnum, 2)
-var OrchestrationType_DEFAULT *smithy.Schema
-
-var OrchestrationType_CUSTOM_ORCHESTRATION *smithy.Schema
-
-var OutputFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OutputFile",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var OutputFile_name *smithy.Schema
-
-var OutputFile_type *smithy.Schema
-
-var OutputFile_bytes *smithy.Schema
-
-var _OutputFiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OutputFiles",
-}, smithy.ShapeTypeList, 1)
-var _OutputFiles_member *smithy.Schema
-
-var _OutputString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OutputString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Parameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Parameter",
-}, smithy.ShapeTypeStructure, 3)
-var Parameter_name *smithy.Schema
-
-var Parameter_type *smithy.Schema
-
-var Parameter_value *smithy.Schema
-
-var _ParameterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ParameterDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterDetail",
-}, smithy.ShapeTypeStructure, 3)
-var ParameterDetail_description *smithy.Schema
-
-var ParameterDetail_type *smithy.Schema
-
-var ParameterDetail_required *smithy.Schema
-
-var _ParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterList",
-}, smithy.ShapeTypeList, 1)
-var _ParameterList_member *smithy.Schema
-
-var _ParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ParameterMap_key *smithy.Schema
-
-var _ParameterMap_value *smithy.Schema
-
-var _ParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _Parameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Parameters",
-}, smithy.ShapeTypeList, 1)
-var _Parameters_member *smithy.Schema
-
-var ParameterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ParameterType",
-}, smithy.ShapeTypeEnum, 5)
-var ParameterType_STRING *smithy.Schema
-
-var ParameterType_NUMBER *smithy.Schema
-
-var ParameterType_INTEGER *smithy.Schema
-
-var ParameterType_BOOLEAN *smithy.Schema
-
-var ParameterType_ARRAY *smithy.Schema
-
-var _PartBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PartBody",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _Payload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Payload",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PayloadPart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PayloadPart",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var PayloadPart_bytes *smithy.Schema
-
-var PayloadPart_attribution *smithy.Schema
-
-var PayloadType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PayloadType",
-}, smithy.ShapeTypeEnum, 2)
-var PayloadType_TEXT *smithy.Schema
-
-var PayloadType_RETURN_CONTROL *smithy.Schema
-
-var PerformanceConfigLatency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PerformanceConfigLatency",
-}, smithy.ShapeTypeEnum, 2)
-var PerformanceConfigLatency_STANDARD *smithy.Schema
-
-var PerformanceConfigLatency_OPTIMIZED *smithy.Schema
-
-var PerformanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PerformanceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PerformanceConfiguration_latency *smithy.Schema
-
-var PostProcessingModelInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PostProcessingModelInvocationOutput",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var PostProcessingModelInvocationOutput_traceId *smithy.Schema
-
-var PostProcessingModelInvocationOutput_parsedResponse *smithy.Schema
-
-var PostProcessingModelInvocationOutput_rawResponse *smithy.Schema
-
-var PostProcessingModelInvocationOutput_metadata *smithy.Schema
-
-var PostProcessingModelInvocationOutput_reasoningContent *smithy.Schema
-
-var PostProcessingParsedResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PostProcessingParsedResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var PostProcessingParsedResponse_text *smithy.Schema
-
-var PostProcessingTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PostProcessingTrace",
-}, smithy.ShapeTypeUnion, 2, &smithytraits.Sensitive{})
-var PostProcessingTrace_modelInvocationInput *smithy.Schema
-
-var PostProcessingTrace_modelInvocationOutput *smithy.Schema
-
-var PreProcessingModelInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PreProcessingModelInvocationOutput",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var PreProcessingModelInvocationOutput_traceId *smithy.Schema
-
-var PreProcessingModelInvocationOutput_parsedResponse *smithy.Schema
-
-var PreProcessingModelInvocationOutput_rawResponse *smithy.Schema
-
-var PreProcessingModelInvocationOutput_metadata *smithy.Schema
-
-var PreProcessingModelInvocationOutput_reasoningContent *smithy.Schema
-
-var PreProcessingParsedResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PreProcessingParsedResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var PreProcessingParsedResponse_rationale *smithy.Schema
-
-var PreProcessingParsedResponse_isValid *smithy.Schema
-
-var PreProcessingTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PreProcessingTrace",
-}, smithy.ShapeTypeUnion, 2, &smithytraits.Sensitive{})
-var PreProcessingTrace_modelInvocationInput *smithy.Schema
-
-var PreProcessingTrace_modelInvocationOutput *smithy.Schema
-
-var _PresignedUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PresignedUrl",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PromptConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var PromptConfiguration_promptType *smithy.Schema
-
-var PromptConfiguration_promptCreationMode *smithy.Schema
-
-var PromptConfiguration_promptState *smithy.Schema
-
-var PromptConfiguration_basePromptTemplate *smithy.Schema
-
-var PromptConfiguration_inferenceConfiguration *smithy.Schema
-
-var PromptConfiguration_parserMode *smithy.Schema
-
-var PromptConfiguration_foundationModel *smithy.Schema
-
-var PromptConfiguration_additionalModelRequestFields *smithy.Schema
-
-var _PromptConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _PromptConfigurations_member *smithy.Schema
-
-var PromptCreationConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptCreationConfigurations",
-}, smithy.ShapeTypeStructure, 2)
-var PromptCreationConfigurations_previousConversationTurnsToInclude *smithy.Schema
-
-var PromptCreationConfigurations_excludePreviousThinkingSteps *smithy.Schema
-
-var PromptOverrideConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptOverrideConfiguration",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var PromptOverrideConfiguration_promptConfigurations *smithy.Schema
-
-var PromptOverrideConfiguration_overrideLambda *smithy.Schema
-
-var _PromptSessionAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptSessionAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _PromptSessionAttributesMap_key *smithy.Schema
-
-var _PromptSessionAttributesMap_value *smithy.Schema
-
-var PromptState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptState",
-}, smithy.ShapeTypeEnum, 2)
-var PromptState_ENABLED *smithy.Schema
-
-var PromptState_DISABLED *smithy.Schema
-
-var PromptTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptTemplate",
-}, smithy.ShapeTypeStructure, 1)
-var PromptTemplate_textPromptTemplate *smithy.Schema
-
-var _PromptText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PromptType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PromptType",
-}, smithy.ShapeTypeEnum, 5)
-var PromptType_PRE_PROCESSING *smithy.Schema
-
-var PromptType_ORCHESTRATION *smithy.Schema
-
-var PromptType_KNOWLEDGE_BASE_RESPONSE_GENERATION *smithy.Schema
-
-var PromptType_POST_PROCESSING *smithy.Schema
-
-var PromptType_ROUTING_CLASSIFIER *smithy.Schema
-
-var PropertyParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PropertyParameters",
-}, smithy.ShapeTypeStructure, 1)
-var PropertyParameters_properties *smithy.Schema
-
-var QueryGenerationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "QueryGenerationInput",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var QueryGenerationInput_type *smithy.Schema
-
-var QueryGenerationInput_text *smithy.Schema
-
-var QueryTransformationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "QueryTransformationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var QueryTransformationConfiguration_type *smithy.Schema
-
-var QueryTransformationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "QueryTransformationMode",
-}, smithy.ShapeTypeEnum, 1)
-var QueryTransformationMode_TEXT_TO_SQL *smithy.Schema
-
-var QueryTransformationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "QueryTransformationType",
-}, smithy.ShapeTypeEnum, 1)
-var QueryTransformationType_QUERY_DECOMPOSITION *smithy.Schema
-
-var _RAGStopSequences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RAGStopSequences",
-}, smithy.ShapeTypeList, 1)
-var _RAGStopSequences_member *smithy.Schema
-
-var Rationale = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Rationale",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var Rationale_traceId *smithy.Schema
-
-var Rationale_text *smithy.Schema
-
-var _RationaleString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RationaleString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var RawResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RawResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var RawResponse_content *smithy.Schema
-
-var ReasoningContentBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ReasoningContentBlock",
-}, smithy.ShapeTypeUnion, 2, &smithytraits.Sensitive{})
-var ReasoningContentBlock_reasoningText *smithy.Schema
-
-var ReasoningContentBlock_redactedContent *smithy.Schema
-
-var ReasoningTextBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ReasoningTextBlock",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var ReasoningTextBlock_text *smithy.Schema
-
-var ReasoningTextBlock_signature *smithy.Schema
-
-var RelayConversationHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RelayConversationHistory",
-}, smithy.ShapeTypeEnum, 2)
-var RelayConversationHistory_TO_COLLABORATOR *smithy.Schema
-
-var RelayConversationHistory_DISABLED *smithy.Schema
-
-var RepromptResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RepromptResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var RepromptResponse_text *smithy.Schema
-
-var RepromptResponse_source *smithy.Schema
-
-var RequestBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RequestBody",
-}, smithy.ShapeTypeStructure, 1)
-var RequestBody_content *smithy.Schema
-
-var RequireConfirmation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RequireConfirmation",
-}, smithy.ShapeTypeEnum, 2)
-var RequireConfirmation_ENABLED *smithy.Schema
-
-var RequireConfirmation_DISABLED *smithy.Schema
-
-var RerankDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankDocument",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var RerankDocument_type *smithy.Schema
-
-var RerankDocument_textDocument *smithy.Schema
-
-var RerankDocument_jsonDocument *smithy.Schema
-
-var RerankDocumentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankDocumentType",
-}, smithy.ShapeTypeEnum, 2)
-var RerankDocumentType_TEXT *smithy.Schema
-
-var RerankDocumentType_JSON *smithy.Schema
-
-var RerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RerankingConfiguration_type *smithy.Schema
-
-var RerankingConfiguration_bedrockRerankingConfiguration *smithy.Schema
-
-var RerankingConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankingConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var RerankingConfigurationType_BEDROCK_RERANKING_MODEL *smithy.Schema
-
-var RerankingMetadataSelectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankingMetadataSelectionMode",
-}, smithy.ShapeTypeEnum, 2)
-var RerankingMetadataSelectionMode_SELECTIVE *smithy.Schema
-
-var RerankingMetadataSelectionMode_ALL *smithy.Schema
-
-var RerankingMetadataSelectiveModeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankingMetadataSelectiveModeConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var RerankingMetadataSelectiveModeConfiguration_fieldsToInclude *smithy.Schema
-
-var RerankingMetadataSelectiveModeConfiguration_fieldsToExclude *smithy.Schema
-
-var RerankingModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankingModelType",
-}, smithy.ShapeTypeEnum, 3)
-var RerankingModelType_CUSTOM *smithy.Schema
-
-var RerankingModelType_MANAGED *smithy.Schema
-
-var RerankingModelType_NONE *smithy.Schema
-
-var _RerankQueriesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankQueriesList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _RerankQueriesList_member *smithy.Schema
-
-var RerankQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankQuery",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var RerankQuery_type *smithy.Schema
-
-var RerankQuery_textQuery *smithy.Schema
-
-var RerankQueryContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankQueryContentType",
-}, smithy.ShapeTypeEnum, 1)
-var RerankQueryContentType_TEXT *smithy.Schema
-
-var RerankResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankResult",
-}, smithy.ShapeTypeStructure, 3)
-var RerankResult_index *smithy.Schema
-
-var RerankResult_relevanceScore *smithy.Schema
-
-var RerankResult_document *smithy.Schema
-
-var _RerankResultsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankResultsList",
-}, smithy.ShapeTypeList, 1)
-var _RerankResultsList_member *smithy.Schema
-
-var RerankSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankSource",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var RerankSource_type *smithy.Schema
-
-var RerankSource_inlineDocumentSource *smithy.Schema
-
-var _RerankSourcesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankSourcesList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _RerankSourcesList_member *smithy.Schema
-
-var RerankSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankSourceType",
-}, smithy.ShapeTypeEnum, 1)
-var RerankSourceType_INLINE *smithy.Schema
-
-var RerankTextDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankTextDocument",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var RerankTextDocument_text *smithy.Schema
-
-var _ResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResourceDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _ResponseBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResponseBody",
-}, smithy.ShapeTypeMap, 2)
-var _ResponseBody_key *smithy.Schema
-
-var _ResponseBody_value *smithy.Schema
-
-var ResponseState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResponseState",
-}, smithy.ShapeTypeEnum, 2)
-var ResponseState_FAILURE *smithy.Schema
-
-var ResponseState_REPROMPT *smithy.Schema
-
-var ResponseStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ResponseStream",
-}, smithy.ShapeTypeUnion, 14, &smithytraits.Streaming{})
-var ResponseStream_chunk *smithy.Schema
-
-var ResponseStream_trace *smithy.Schema
-
-var ResponseStream_returnControl *smithy.Schema
-
-var ResponseStream_internalServerException *smithy.Schema
-
-var ResponseStream_validationException *smithy.Schema
-
-var ResponseStream_resourceNotFoundException *smithy.Schema
-
-var ResponseStream_serviceQuotaExceededException *smithy.Schema
-
-var ResponseStream_throttlingException *smithy.Schema
-
-var ResponseStream_accessDeniedException *smithy.Schema
-
-var ResponseStream_conflictException *smithy.Schema
-
-var ResponseStream_dependencyFailedException *smithy.Schema
-
-var ResponseStream_badGatewayException *smithy.Schema
-
-var ResponseStream_modelNotReadyException *smithy.Schema
-
-var ResponseStream_files *smithy.Schema
-
-var RetrievalContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalContent",
-}, smithy.ShapeTypeStructure, 3)
-var RetrievalContent_byteContent *smithy.Schema
-
-var RetrievalContent_text *smithy.Schema
-
-var RetrievalContent_mimeType *smithy.Schema
-
-var RetrievalFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalFilter",
-}, smithy.ShapeTypeUnion, 13, &smithytraits.Sensitive{})
-var RetrievalFilter_equals *smithy.Schema
-
-var RetrievalFilter_notEquals *smithy.Schema
-
-var RetrievalFilter_greaterThan *smithy.Schema
-
-var RetrievalFilter_greaterThanOrEquals *smithy.Schema
-
-var RetrievalFilter_lessThan *smithy.Schema
-
-var RetrievalFilter_lessThanOrEquals *smithy.Schema
-
-var RetrievalFilter_in *smithy.Schema
-
-var RetrievalFilter_notIn *smithy.Schema
-
-var RetrievalFilter_startsWith *smithy.Schema
-
-var RetrievalFilter_listContains *smithy.Schema
-
-var RetrievalFilter_stringContains *smithy.Schema
-
-var RetrievalFilter_andAll *smithy.Schema
-
-var RetrievalFilter_orAll *smithy.Schema
-
-var _RetrievalFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RetrievalFilterList_member *smithy.Schema
-
-var RetrievalOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalOverrides",
-}, smithy.ShapeTypeStructure, 2)
-var RetrievalOverrides_filter *smithy.Schema
-
-var RetrievalOverrides_maxNumberOfResults *smithy.Schema
-
-var RetrievalResultConfluenceLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultConfluenceLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultConfluenceLocation_url *smithy.Schema
-
-var RetrievalResultContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultContent",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var RetrievalResultContent_type *smithy.Schema
-
-var RetrievalResultContent_text *smithy.Schema
-
-var RetrievalResultContent_byteContent *smithy.Schema
-
-var RetrievalResultContent_video *smithy.Schema
-
-var RetrievalResultContent_audio *smithy.Schema
-
-var RetrievalResultContent_row *smithy.Schema
-
-var RetrievalResultContentColumn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultContentColumn",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var RetrievalResultContentColumn_columnName *smithy.Schema
-
-var RetrievalResultContentColumn_columnValue *smithy.Schema
-
-var RetrievalResultContentColumn_type *smithy.Schema
-
-var RetrievalResultContentColumnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultContentColumnType",
-}, smithy.ShapeTypeEnum, 6)
-var RetrievalResultContentColumnType_BLOB *smithy.Schema
-
-var RetrievalResultContentColumnType_BOOLEAN *smithy.Schema
-
-var RetrievalResultContentColumnType_DOUBLE *smithy.Schema
-
-var RetrievalResultContentColumnType_NULL *smithy.Schema
-
-var RetrievalResultContentColumnType_LONG *smithy.Schema
-
-var RetrievalResultContentColumnType_STRING *smithy.Schema
-
-var _RetrievalResultContentRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultContentRow",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _RetrievalResultContentRow_member *smithy.Schema
-
-var RetrievalResultContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultContentType",
-}, smithy.ShapeTypeEnum, 5)
-var RetrievalResultContentType_TEXT *smithy.Schema
-
-var RetrievalResultContentType_IMAGE *smithy.Schema
-
-var RetrievalResultContentType_ROW *smithy.Schema
-
-var RetrievalResultContentType_AUDIO *smithy.Schema
-
-var RetrievalResultContentType_VIDEO *smithy.Schema
-
-var RetrievalResultCustomDocumentLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultCustomDocumentLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultCustomDocumentLocation_id *smithy.Schema
-
-var RetrievalResultGoogleDriveLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultGoogleDriveLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultGoogleDriveLocation_url *smithy.Schema
-
-var RetrievalResultKendraDocumentLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultKendraDocumentLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultKendraDocumentLocation_uri *smithy.Schema
-
-var RetrievalResultLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultLocation",
-}, smithy.ShapeTypeStructure, 11, &smithytraits.Sensitive{})
-var RetrievalResultLocation_type *smithy.Schema
-
-var RetrievalResultLocation_s3Location *smithy.Schema
-
-var RetrievalResultLocation_webLocation *smithy.Schema
-
-var RetrievalResultLocation_confluenceLocation *smithy.Schema
-
-var RetrievalResultLocation_salesforceLocation *smithy.Schema
-
-var RetrievalResultLocation_sharePointLocation *smithy.Schema
-
-var RetrievalResultLocation_customDocumentLocation *smithy.Schema
-
-var RetrievalResultLocation_kendraDocumentLocation *smithy.Schema
-
-var RetrievalResultLocation_sqlLocation *smithy.Schema
-
-var RetrievalResultLocation_oneDriveLocation *smithy.Schema
-
-var RetrievalResultLocation_googleDriveLocation *smithy.Schema
-
-var RetrievalResultLocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultLocationType",
-}, smithy.ShapeTypeEnum, 10)
-var RetrievalResultLocationType_S3 *smithy.Schema
-
-var RetrievalResultLocationType_WEB *smithy.Schema
-
-var RetrievalResultLocationType_CONFLUENCE *smithy.Schema
-
-var RetrievalResultLocationType_SALESFORCE *smithy.Schema
-
-var RetrievalResultLocationType_SHAREPOINT *smithy.Schema
-
-var RetrievalResultLocationType_CUSTOM *smithy.Schema
-
-var RetrievalResultLocationType_KENDRA *smithy.Schema
-
-var RetrievalResultLocationType_SQL *smithy.Schema
-
-var RetrievalResultLocationType_ONEDRIVE *smithy.Schema
-
-var RetrievalResultLocationType_GOOGLEDRIVE *smithy.Schema
-
-var _RetrievalResultMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultMetadata",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _RetrievalResultMetadata_key *smithy.Schema
-
-var _RetrievalResultMetadata_value *smithy.Schema
-
-var _RetrievalResultMetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultMetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var _RetrievalResultMetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultMetadataValue",
-}, smithy.ShapeTypeDocument, 0)
-
-var RetrievalResultOneDriveLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultOneDriveLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultOneDriveLocation_url *smithy.Schema
-
-var RetrievalResultS3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultS3Location",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultS3Location_uri *smithy.Schema
-
-var RetrievalResultSalesforceLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultSalesforceLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultSalesforceLocation_url *smithy.Schema
-
-var RetrievalResultSharePointLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultSharePointLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultSharePointLocation_url *smithy.Schema
-
-var RetrievalResultSqlLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultSqlLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultSqlLocation_query *smithy.Schema
-
-var RetrievalResultWebLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievalResultWebLocation",
-}, smithy.ShapeTypeStructure, 1)
-var RetrievalResultWebLocation_url *smithy.Schema
-
-var RetrieveAndGenerateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var RetrieveAndGenerateConfiguration_type *smithy.Schema
-
-var RetrieveAndGenerateConfiguration_knowledgeBaseConfiguration *smithy.Schema
-
-var RetrieveAndGenerateConfiguration_externalSourcesConfiguration *smithy.Schema
-
-var RetrieveAndGenerateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateInput",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var RetrieveAndGenerateInput_text *smithy.Schema
-
-var RetrieveAndGenerateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateOutput",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var RetrieveAndGenerateOutput_text *smithy.Schema
-
-var RetrieveAndGenerateOutputEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateOutputEvent",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var RetrieveAndGenerateOutputEvent_text *smithy.Schema
-
-var RetrieveAndGenerateSessionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateSessionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RetrieveAndGenerateSessionConfiguration_kmsKeyArn *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateStreamResponseOutput",
-}, smithy.ShapeTypeUnion, 12, &smithytraits.Streaming{})
-var RetrieveAndGenerateStreamResponseOutput_output *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_citation *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_guardrail *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_internalServerException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_validationException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_resourceNotFoundException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_serviceQuotaExceededException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_throttlingException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_accessDeniedException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_conflictException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_dependencyFailedException *smithy.Schema
-
-var RetrieveAndGenerateStreamResponseOutput_badGatewayException *smithy.Schema
-
-var RetrieveAndGenerateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateType",
-}, smithy.ShapeTypeEnum, 2)
-var RetrieveAndGenerateType_KNOWLEDGE_BASE *smithy.Schema
-
-var RetrieveAndGenerateType_EXTERNAL_SOURCES *smithy.Schema
-
-var RetrievedReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievedReference",
-}, smithy.ShapeTypeStructure, 3)
-var RetrievedReference_content *smithy.Schema
-
-var RetrievedReference_location *smithy.Schema
-
-var RetrievedReference_metadata *smithy.Schema
-
-var _RetrievedReferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrievedReferences",
-}, smithy.ShapeTypeList, 1)
-var _RetrievedReferences_member *smithy.Schema
-
-var RetrieverConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieverConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var RetrieverConfiguration_knowledgeBase *smithy.Schema
-
-var _ReturnControlInvocationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ReturnControlInvocationResults",
-}, smithy.ShapeTypeList, 1)
-var _ReturnControlInvocationResults_member *smithy.Schema
-
-var ReturnControlPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ReturnControlPayload",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var ReturnControlPayload_invocationInputs *smithy.Schema
-
-var ReturnControlPayload_invocationId *smithy.Schema
-
-var ReturnControlResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ReturnControlResults",
-}, smithy.ShapeTypeStructure, 2)
-var ReturnControlResults_invocationId *smithy.Schema
-
-var ReturnControlResults_returnControlInvocationResults *smithy.Schema
-
-var RoutingClassifierModelInvocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RoutingClassifierModelInvocationOutput",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var RoutingClassifierModelInvocationOutput_traceId *smithy.Schema
-
-var RoutingClassifierModelInvocationOutput_rawResponse *smithy.Schema
-
-var RoutingClassifierModelInvocationOutput_metadata *smithy.Schema
-
-var RoutingClassifierTrace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RoutingClassifierTrace",
-}, smithy.ShapeTypeUnion, 4, &smithytraits.Sensitive{})
-var RoutingClassifierTrace_invocationInput *smithy.Schema
-
-var RoutingClassifierTrace_observation *smithy.Schema
-
-var RoutingClassifierTrace_modelInvocationInput *smithy.Schema
-
-var RoutingClassifierTrace_modelInvocationOutput *smithy.Schema
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var S3Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3Identifier",
-}, smithy.ShapeTypeStructure, 2)
-var S3Identifier_s3BucketName *smithy.Schema
-
-var S3Identifier_s3ObjectKey *smithy.Schema
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 1)
-var S3Location_uri *smithy.Schema
-
-var S3ObjectDoc = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3ObjectDoc",
-}, smithy.ShapeTypeStructure, 1)
-var S3ObjectDoc_uri *smithy.Schema
-
-var S3ObjectFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3ObjectFile",
-}, smithy.ShapeTypeStructure, 1)
-var S3ObjectFile_uri *smithy.Schema
-
-var _S3ObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3ObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "S3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var SatisfiedCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SatisfiedCondition",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var SatisfiedCondition_conditionName *smithy.Schema
-
-var _SatisfiedConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SatisfiedConditions",
-}, smithy.ShapeTypeList, 1)
-var _SatisfiedConditions_member *smithy.Schema
-
-var SearchType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SearchType",
-}, smithy.ShapeTypeEnum, 2)
-var SearchType_HYBRID *smithy.Schema
-
-var SearchType_SEMANTIC *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _SessionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _SessionAttributesMap_key *smithy.Schema
-
-var _SessionAttributesMap_value *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionMetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionMetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _SessionMetadataMap_key *smithy.Schema
-
-var _SessionMetadataMap_value *smithy.Schema
-
-var _SessionMetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionMetadataValue",
-}, smithy.ShapeTypeString, 0)
-
-var SessionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionState",
-}, smithy.ShapeTypeStructure, 7)
-var SessionState_sessionAttributes *smithy.Schema
-
-var SessionState_promptSessionAttributes *smithy.Schema
-
-var SessionState_returnControlInvocationResults *smithy.Schema
-
-var SessionState_invocationId *smithy.Schema
-
-var SessionState_files *smithy.Schema
-
-var SessionState_knowledgeBaseConfigurations *smithy.Schema
-
-var SessionState_conversationHistory *smithy.Schema
-
-var SessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SessionStatus_ACTIVE *smithy.Schema
-
-var SessionStatus_EXPIRED *smithy.Schema
-
-var SessionStatus_ENDED *smithy.Schema
-
-var _SessionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SessionSummaries_member *smithy.Schema
-
-var SessionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionSummary",
-}, smithy.ShapeTypeStructure, 5)
-var SessionSummary_sessionId *smithy.Schema
-
-var SessionSummary_sessionArn *smithy.Schema
-
-var SessionSummary_sessionStatus *smithy.Schema
-
-var SessionSummary_createdAt *smithy.Schema
-
-var SessionSummary_lastUpdatedAt *smithy.Schema
-
-var _SessionTTL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SessionTTL",
-}, smithy.ShapeTypeInteger, 0)
-
-var Source = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Source",
-}, smithy.ShapeTypeEnum, 3, &smithytraits.Sensitive{})
-var Source_ACTION_GROUP *smithy.Schema
-
-var Source_KNOWLEDGE_BASE *smithy.Schema
-
-var Source_PARSER *smithy.Schema
-
-var Span = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Span",
-}, smithy.ShapeTypeStructure, 2)
-var Span_start *smithy.Schema
-
-var Span_end *smithy.Schema
-
-var _StopSequences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StopSequences",
-}, smithy.ShapeTypeList, 1)
-var _StopSequences_member *smithy.Schema
-
-var StreamingConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StreamingConfigurations",
-}, smithy.ShapeTypeStructure, 2)
-var StreamingConfigurations_streamFinalResponse *smithy.Schema
-
-var StreamingConfigurations_applyGuardrailInterval *smithy.Schema
-
-var _SummaryText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "SummaryText",
-}, smithy.ShapeTypeString, 0)
-
-var _TaggableResourcesArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TaggableResourcesArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagsMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagsMap_key *smithy.Schema
-
-var _TagsMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Temperature = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Temperature",
-}, smithy.ShapeTypeFloat, 0)
-
-var TextInferenceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextInferenceConfig",
-}, smithy.ShapeTypeStructure, 4)
-var TextInferenceConfig_temperature *smithy.Schema
-
-var TextInferenceConfig_topP *smithy.Schema
-
-var TextInferenceConfig_maxTokens *smithy.Schema
-
-var TextInferenceConfig_stopSequences *smithy.Schema
-
-var TextPrompt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextPrompt",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var TextPrompt_text *smithy.Schema
-
-var _TextPromptTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextPromptTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var TextResponsePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextResponsePart",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var TextResponsePart_text *smithy.Schema
-
-var TextResponsePart_span *smithy.Schema
-
-var TextToSqlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextToSqlConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TextToSqlConfiguration_type *smithy.Schema
-
-var TextToSqlConfiguration_knowledgeBaseConfiguration *smithy.Schema
-
-var TextToSqlConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextToSqlConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var TextToSqlConfigurationType_KNOWLEDGE_BASE *smithy.Schema
-
-var TextToSqlKnowledgeBaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TextToSqlKnowledgeBaseConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TextToSqlKnowledgeBaseConfiguration_knowledgeBaseArn *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _TopK = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TopK",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TopP = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TopP",
-}, smithy.ShapeTypeFloat, 0)
-
-var Trace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Trace",
-}, smithy.ShapeTypeUnion, 7, &smithytraits.Sensitive{})
-var Trace_guardrailTrace *smithy.Schema
-
-var Trace_preProcessingTrace *smithy.Schema
-
-var Trace_orchestrationTrace *smithy.Schema
-
-var Trace_postProcessingTrace *smithy.Schema
-
-var Trace_routingClassifierTrace *smithy.Schema
-
-var Trace_failureTrace *smithy.Schema
-
-var Trace_customOrchestrationTrace *smithy.Schema
-
-var TraceElements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TraceElements",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var TraceElements_agentTraces *smithy.Schema
-
-var _TraceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TraceId",
-}, smithy.ShapeTypeString, 0)
-
-var _TraceKnowledgeBaseId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TraceKnowledgeBaseId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var TracePart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TracePart",
-}, smithy.ShapeTypeStructure, 8, &smithytraits.Sensitive{})
-var TracePart_sessionId *smithy.Schema
-
-var TracePart_trace *smithy.Schema
-
-var TracePart_callerChain *smithy.Schema
-
-var TracePart_eventTime *smithy.Schema
-
-var TracePart_collaboratorName *smithy.Schema
-
-var TracePart_agentId *smithy.Schema
-
-var TracePart_agentAliasId *smithy.Schema
-
-var TracePart_agentVersion *smithy.Schema
-
-var TransformationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TransformationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TransformationConfiguration_mode *smithy.Schema
-
-var TransformationConfiguration_textToSqlConfiguration *smithy.Schema
-
-var Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Type",
-}, smithy.ShapeTypeEnum, 6)
-var Type_ACTION_GROUP *smithy.Schema
-
-var Type_AGENT_COLLABORATOR *smithy.Schema
-
-var Type_KNOWLEDGE_BASE *smithy.Schema
-
-var Type_FINISH *smithy.Schema
-
-var Type_ASK_USER *smithy.Schema
-
-var Type_REPROMPT *smithy.Schema
-
-var Usage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Usage",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var Usage_inputTokens *smithy.Schema
-
-var Usage_outputTokens *smithy.Schema
-
-var UserContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UserContext",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var UserContext_userId *smithy.Schema
-
-var _Uuid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Uuid",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var VectorSearchBedrockRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "VectorSearchBedrockRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var VectorSearchBedrockRerankingConfiguration_modelConfiguration *smithy.Schema
-
-var VectorSearchBedrockRerankingConfiguration_numberOfRerankedResults *smithy.Schema
-
-var VectorSearchBedrockRerankingConfiguration_metadataConfiguration *smithy.Schema
-
-var VectorSearchBedrockRerankingModelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "VectorSearchBedrockRerankingModelConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VectorSearchBedrockRerankingModelConfiguration_modelArn *smithy.Schema
-
-var VectorSearchBedrockRerankingModelConfiguration_additionalModelRequestFields *smithy.Schema
-
-var VectorSearchRerankingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "VectorSearchRerankingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VectorSearchRerankingConfiguration_type *smithy.Schema
-
-var VectorSearchRerankingConfiguration_bedrockRerankingConfiguration *smithy.Schema
-
-var VectorSearchRerankingConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "VectorSearchRerankingConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var VectorSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL *smithy.Schema
-
-var _Verb = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Verb",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "Version",
-}, smithy.ShapeTypeString, 0)
-
-var VideoSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "VideoSegment",
-}, smithy.ShapeTypeStructure, 2)
-var VideoSegment_s3Uri *smithy.Schema
-
-var VideoSegment_summary *smithy.Schema
-
-var AgenticRetrieveStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStreamRequest",
-}, smithy.ShapeTypeStructure, 8)
-var AgenticRetrieveStreamRequest_messages *smithy.Schema
-
-var AgenticRetrieveStreamRequest_retrievers *smithy.Schema
-
-var AgenticRetrieveStreamRequest_agenticRetrieveConfiguration *smithy.Schema
-
-var AgenticRetrieveStreamRequest_policyConfiguration *smithy.Schema
-
-var AgenticRetrieveStreamRequest_nextToken *smithy.Schema
-
-var AgenticRetrieveStreamRequest_userContext *smithy.Schema
-
-var AgenticRetrieveStreamRequest_memoryConfiguration *smithy.Schema
-
-var AgenticRetrieveStreamRequest_generateResponse *smithy.Schema
-
-var AgenticRetrieveStreamResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "AgenticRetrieveStreamResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AgenticRetrieveStreamResponse_stream *smithy.Schema
-
-var CheckIngestedDocumentAclRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CheckIngestedDocumentAclRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CheckIngestedDocumentAclRequest_knowledgeBaseId *smithy.Schema
-
-var CheckIngestedDocumentAclRequest_dataSourceId *smithy.Schema
-
-var CheckIngestedDocumentAclRequest_documentId *smithy.Schema
-
-var CheckIngestedDocumentAclRequest_userContext *smithy.Schema
-
-var CheckIngestedDocumentAclResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CheckIngestedDocumentAclResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CheckIngestedDocumentAclResponse_hasAccess *smithy.Schema
-
-var CreateInvocationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateInvocationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateInvocationRequest_invocationId *smithy.Schema
-
-var CreateInvocationRequest_description *smithy.Schema
-
-var CreateInvocationRequest_sessionIdentifier *smithy.Schema
-
-var CreateInvocationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateInvocationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateInvocationResponse_sessionId *smithy.Schema
-
-var CreateInvocationResponse_invocationId *smithy.Schema
-
-var CreateInvocationResponse_createdAt *smithy.Schema
-
-var CreateSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateSessionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateSessionRequest_sessionMetadata *smithy.Schema
-
-var CreateSessionRequest_encryptionKeyArn *smithy.Schema
-
-var CreateSessionRequest_tags *smithy.Schema
-
-var CreateSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "CreateSessionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSessionResponse_sessionId *smithy.Schema
-
-var CreateSessionResponse_sessionArn *smithy.Schema
-
-var CreateSessionResponse_sessionStatus *smithy.Schema
-
-var CreateSessionResponse_createdAt *smithy.Schema
-
-var DeleteAgentMemoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteAgentMemoryRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteAgentMemoryRequest_agentId *smithy.Schema
-
-var DeleteAgentMemoryRequest_agentAliasId *smithy.Schema
-
-var DeleteAgentMemoryRequest_memoryId *smithy.Schema
-
-var DeleteAgentMemoryRequest_sessionId *smithy.Schema
-
-var DeleteAgentMemoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteAgentMemoryResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSessionRequest_sessionIdentifier *smithy.Schema
-
-var DeleteSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "DeleteSessionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var EndSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "EndSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var EndSessionRequest_sessionIdentifier *smithy.Schema
-
-var EndSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "EndSessionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var EndSessionResponse_sessionId *smithy.Schema
-
-var EndSessionResponse_sessionArn *smithy.Schema
-
-var EndSessionResponse_sessionStatus *smithy.Schema
-
-var GenerateQueryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GenerateQueryRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GenerateQueryRequest_queryGenerationInput *smithy.Schema
-
-var GenerateQueryRequest_transformationConfiguration *smithy.Schema
-
-var GenerateQueryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GenerateQueryResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GenerateQueryResponse_queries *smithy.Schema
-
-var GetAgentMemoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetAgentMemoryRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetAgentMemoryRequest_nextToken *smithy.Schema
-
-var GetAgentMemoryRequest_maxItems *smithy.Schema
-
-var GetAgentMemoryRequest_agentId *smithy.Schema
-
-var GetAgentMemoryRequest_agentAliasId *smithy.Schema
-
-var GetAgentMemoryRequest_memoryType *smithy.Schema
-
-var GetAgentMemoryRequest_memoryId *smithy.Schema
-
-var GetAgentMemoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetAgentMemoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentMemoryResponse_nextToken *smithy.Schema
-
-var GetAgentMemoryResponse_memoryContents *smithy.Schema
-
-var GetDocumentContentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetDocumentContentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetDocumentContentRequest_knowledgeBaseId *smithy.Schema
-
-var GetDocumentContentRequest_dataSourceId *smithy.Schema
-
-var GetDocumentContentRequest_documentId *smithy.Schema
-
-var GetDocumentContentRequest_outputFormat *smithy.Schema
-
-var GetDocumentContentRequest_userContext *smithy.Schema
-
-var GetDocumentContentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetDocumentContentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetDocumentContentResponse_mimeType *smithy.Schema
-
-var GetDocumentContentResponse_presignedUrl *smithy.Schema
-
-var GetDocumentContentResponse_documentContentLength *smithy.Schema
-
-var GetExecutionFlowSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetExecutionFlowSnapshotRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetExecutionFlowSnapshotRequest_flowIdentifier *smithy.Schema
-
-var GetExecutionFlowSnapshotRequest_flowAliasIdentifier *smithy.Schema
-
-var GetExecutionFlowSnapshotRequest_executionIdentifier *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetExecutionFlowSnapshotResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetExecutionFlowSnapshotResponse_flowIdentifier *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse_flowAliasIdentifier *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse_flowVersion *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse_executionRoleArn *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse_definition *smithy.Schema
-
-var GetExecutionFlowSnapshotResponse_customerEncryptionKeyArn *smithy.Schema
-
-var GetFlowExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetFlowExecutionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetFlowExecutionRequest_flowIdentifier *smithy.Schema
-
-var GetFlowExecutionRequest_flowAliasIdentifier *smithy.Schema
-
-var GetFlowExecutionRequest_executionIdentifier *smithy.Schema
-
-var GetFlowExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetFlowExecutionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetFlowExecutionResponse_executionArn *smithy.Schema
-
-var GetFlowExecutionResponse_status *smithy.Schema
-
-var GetFlowExecutionResponse_startedAt *smithy.Schema
-
-var GetFlowExecutionResponse_endedAt *smithy.Schema
-
-var GetFlowExecutionResponse_errors *smithy.Schema
-
-var GetFlowExecutionResponse_flowAliasIdentifier *smithy.Schema
-
-var GetFlowExecutionResponse_flowIdentifier *smithy.Schema
-
-var GetFlowExecutionResponse_flowVersion *smithy.Schema
-
-var GetIngestedDocumentAclRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetIngestedDocumentAclRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetIngestedDocumentAclRequest_knowledgeBaseId *smithy.Schema
-
-var GetIngestedDocumentAclRequest_dataSourceId *smithy.Schema
-
-var GetIngestedDocumentAclRequest_documentId *smithy.Schema
-
-var GetIngestedDocumentAclResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetIngestedDocumentAclResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIngestedDocumentAclResponse_documentAcl *smithy.Schema
-
-var GetInvocationStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetInvocationStepRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetInvocationStepRequest_invocationIdentifier *smithy.Schema
-
-var GetInvocationStepRequest_invocationStepId *smithy.Schema
-
-var GetInvocationStepRequest_sessionIdentifier *smithy.Schema
-
-var GetInvocationStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetInvocationStepResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetInvocationStepResponse_invocationStep *smithy.Schema
-
-var GetSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSessionRequest_sessionIdentifier *smithy.Schema
-
-var GetSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "GetSessionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetSessionResponse_sessionId *smithy.Schema
-
-var GetSessionResponse_sessionArn *smithy.Schema
-
-var GetSessionResponse_sessionStatus *smithy.Schema
-
-var GetSessionResponse_createdAt *smithy.Schema
-
-var GetSessionResponse_lastUpdatedAt *smithy.Schema
-
-var GetSessionResponse_sessionMetadata *smithy.Schema
-
-var GetSessionResponse_encryptionKeyArn *smithy.Schema
-
-var InvokeAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeAgentRequest",
-}, smithy.ShapeTypeStructure, 12)
-var InvokeAgentRequest_sessionState *smithy.Schema
-
-var InvokeAgentRequest_agentId *smithy.Schema
-
-var InvokeAgentRequest_agentAliasId *smithy.Schema
-
-var InvokeAgentRequest_sessionId *smithy.Schema
-
-var InvokeAgentRequest_endSession *smithy.Schema
-
-var InvokeAgentRequest_enableTrace *smithy.Schema
-
-var InvokeAgentRequest_inputText *smithy.Schema
-
-var InvokeAgentRequest_memoryId *smithy.Schema
-
-var InvokeAgentRequest_bedrockModelConfigurations *smithy.Schema
-
-var InvokeAgentRequest_streamingConfigurations *smithy.Schema
-
-var InvokeAgentRequest_promptCreationConfigurations *smithy.Schema
-
-var InvokeAgentRequest_sourceArn *smithy.Schema
-
-var InvokeAgentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeAgentResponse",
-}, smithy.ShapeTypeStructure, 4)
-var InvokeAgentResponse_completion *smithy.Schema
-
-var InvokeAgentResponse_contentType *smithy.Schema
-
-var InvokeAgentResponse_sessionId *smithy.Schema
-
-var InvokeAgentResponse_memoryId *smithy.Schema
-
-var InvokeFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeFlowRequest",
-}, smithy.ShapeTypeStructure, 6)
-var InvokeFlowRequest_flowIdentifier *smithy.Schema
-
-var InvokeFlowRequest_flowAliasIdentifier *smithy.Schema
-
-var InvokeFlowRequest_inputs *smithy.Schema
-
-var InvokeFlowRequest_enableTrace *smithy.Schema
-
-var InvokeFlowRequest_modelPerformanceConfiguration *smithy.Schema
-
-var InvokeFlowRequest_executionId *smithy.Schema
-
-var InvokeFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var InvokeFlowResponse_responseStream *smithy.Schema
-
-var InvokeFlowResponse_executionId *smithy.Schema
-
-var InvokeInlineAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeInlineAgentRequest",
-}, smithy.ShapeTypeStructure, 22)
-var InvokeInlineAgentRequest_customerEncryptionKeyArn *smithy.Schema
-
-var InvokeInlineAgentRequest_foundationModel *smithy.Schema
-
-var InvokeInlineAgentRequest_instruction *smithy.Schema
-
-var InvokeInlineAgentRequest_idleSessionTTLInSeconds *smithy.Schema
-
-var InvokeInlineAgentRequest_actionGroups *smithy.Schema
-
-var InvokeInlineAgentRequest_knowledgeBases *smithy.Schema
-
-var InvokeInlineAgentRequest_guardrailConfiguration *smithy.Schema
-
-var InvokeInlineAgentRequest_promptOverrideConfiguration *smithy.Schema
-
-var InvokeInlineAgentRequest_agentCollaboration *smithy.Schema
-
-var InvokeInlineAgentRequest_collaboratorConfigurations *smithy.Schema
-
-var InvokeInlineAgentRequest_agentName *smithy.Schema
-
-var InvokeInlineAgentRequest_sessionId *smithy.Schema
-
-var InvokeInlineAgentRequest_endSession *smithy.Schema
-
-var InvokeInlineAgentRequest_enableTrace *smithy.Schema
-
-var InvokeInlineAgentRequest_inputText *smithy.Schema
-
-var InvokeInlineAgentRequest_streamingConfigurations *smithy.Schema
-
-var InvokeInlineAgentRequest_promptCreationConfigurations *smithy.Schema
-
-var InvokeInlineAgentRequest_inlineSessionState *smithy.Schema
-
-var InvokeInlineAgentRequest_collaborators *smithy.Schema
-
-var InvokeInlineAgentRequest_bedrockModelConfigurations *smithy.Schema
-
-var InvokeInlineAgentRequest_orchestrationType *smithy.Schema
-
-var InvokeInlineAgentRequest_customOrchestration *smithy.Schema
-
-var InvokeInlineAgentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "InvokeInlineAgentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var InvokeInlineAgentResponse_completion *smithy.Schema
-
-var InvokeInlineAgentResponse_contentType *smithy.Schema
-
-var InvokeInlineAgentResponse_sessionId *smithy.Schema
-
-var ListFlowExecutionEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutionEventsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListFlowExecutionEventsRequest_flowIdentifier *smithy.Schema
-
-var ListFlowExecutionEventsRequest_flowAliasIdentifier *smithy.Schema
-
-var ListFlowExecutionEventsRequest_executionIdentifier *smithy.Schema
-
-var ListFlowExecutionEventsRequest_maxResults *smithy.Schema
-
-var ListFlowExecutionEventsRequest_nextToken *smithy.Schema
-
-var ListFlowExecutionEventsRequest_eventType *smithy.Schema
-
-var ListFlowExecutionEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutionEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowExecutionEventsResponse_flowExecutionEvents *smithy.Schema
-
-var ListFlowExecutionEventsResponse_nextToken *smithy.Schema
-
-var ListFlowExecutionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFlowExecutionsRequest_flowIdentifier *smithy.Schema
-
-var ListFlowExecutionsRequest_flowAliasIdentifier *smithy.Schema
-
-var ListFlowExecutionsRequest_maxResults *smithy.Schema
-
-var ListFlowExecutionsRequest_nextToken *smithy.Schema
-
-var ListFlowExecutionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListFlowExecutionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowExecutionsResponse_flowExecutionSummaries *smithy.Schema
-
-var ListFlowExecutionsResponse_nextToken *smithy.Schema
-
-var ListInvocationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListInvocationsRequest_nextToken *smithy.Schema
-
-var ListInvocationsRequest_maxResults *smithy.Schema
-
-var ListInvocationsRequest_sessionIdentifier *smithy.Schema
-
-var ListInvocationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvocationsResponse_invocationSummaries *smithy.Schema
-
-var ListInvocationsResponse_nextToken *smithy.Schema
-
-var ListInvocationStepsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocationStepsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListInvocationStepsRequest_invocationIdentifier *smithy.Schema
-
-var ListInvocationStepsRequest_nextToken *smithy.Schema
-
-var ListInvocationStepsRequest_maxResults *smithy.Schema
-
-var ListInvocationStepsRequest_sessionIdentifier *smithy.Schema
-
-var ListInvocationStepsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListInvocationStepsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvocationStepsResponse_invocationStepSummaries *smithy.Schema
-
-var ListInvocationStepsResponse_nextToken *smithy.Schema
-
-var ListSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListSessionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionsRequest_maxResults *smithy.Schema
-
-var ListSessionsRequest_nextToken *smithy.Schema
-
-var ListSessionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListSessionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionsResponse_sessionSummaries *smithy.Schema
-
-var ListSessionsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var OptimizePromptRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizePromptRequest",
-}, smithy.ShapeTypeStructure, 2)
-var OptimizePromptRequest_input *smithy.Schema
-
-var OptimizePromptRequest_targetModelId *smithy.Schema
-
-var OptimizePromptResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "OptimizePromptResponse",
-}, smithy.ShapeTypeStructure, 1)
-var OptimizePromptResponse_optimizedPrompt *smithy.Schema
-
-var PutInvocationStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PutInvocationStepRequest",
-}, smithy.ShapeTypeStructure, 5)
-var PutInvocationStepRequest_sessionIdentifier *smithy.Schema
-
-var PutInvocationStepRequest_invocationIdentifier *smithy.Schema
-
-var PutInvocationStepRequest_invocationStepTime *smithy.Schema
-
-var PutInvocationStepRequest_payload *smithy.Schema
-
-var PutInvocationStepRequest_invocationStepId *smithy.Schema
-
-var PutInvocationStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "PutInvocationStepResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutInvocationStepResponse_invocationStepId *smithy.Schema
-
-var RerankRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankRequest",
-}, smithy.ShapeTypeStructure, 4)
-var RerankRequest_queries *smithy.Schema
-
-var RerankRequest_sources *smithy.Schema
-
-var RerankRequest_rerankingConfiguration *smithy.Schema
-
-var RerankRequest_nextToken *smithy.Schema
-
-var RerankResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RerankResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RerankResponse_results *smithy.Schema
-
-var RerankResponse_nextToken *smithy.Schema
-
-var RetrieveAndGenerateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateRequest",
-}, smithy.ShapeTypeStructure, 5)
-var RetrieveAndGenerateRequest_sessionId *smithy.Schema
-
-var RetrieveAndGenerateRequest_input *smithy.Schema
-
-var RetrieveAndGenerateRequest_retrieveAndGenerateConfiguration *smithy.Schema
-
-var RetrieveAndGenerateRequest_sessionConfiguration *smithy.Schema
-
-var RetrieveAndGenerateRequest_userContext *smithy.Schema
-
-var RetrieveAndGenerateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateResponse",
-}, smithy.ShapeTypeStructure, 4)
-var RetrieveAndGenerateResponse_sessionId *smithy.Schema
-
-var RetrieveAndGenerateResponse_output *smithy.Schema
-
-var RetrieveAndGenerateResponse_citations *smithy.Schema
-
-var RetrieveAndGenerateResponse_guardrailAction *smithy.Schema
-
-var RetrieveAndGenerateStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateStreamRequest",
-}, smithy.ShapeTypeStructure, 5)
-var RetrieveAndGenerateStreamRequest_sessionId *smithy.Schema
-
-var RetrieveAndGenerateStreamRequest_input *smithy.Schema
-
-var RetrieveAndGenerateStreamRequest_retrieveAndGenerateConfiguration *smithy.Schema
-
-var RetrieveAndGenerateStreamRequest_sessionConfiguration *smithy.Schema
-
-var RetrieveAndGenerateStreamRequest_userContext *smithy.Schema
-
-var RetrieveAndGenerateStreamResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveAndGenerateStreamResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RetrieveAndGenerateStreamResponse_stream *smithy.Schema
-
-var RetrieveAndGenerateStreamResponse_sessionId *smithy.Schema
-
-var RetrieveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveRequest",
-}, smithy.ShapeTypeStructure, 6)
-var RetrieveRequest_knowledgeBaseId *smithy.Schema
-
-var RetrieveRequest_retrievalQuery *smithy.Schema
-
-var RetrieveRequest_retrievalConfiguration *smithy.Schema
-
-var RetrieveRequest_guardrailConfiguration *smithy.Schema
-
-var RetrieveRequest_nextToken *smithy.Schema
-
-var RetrieveRequest_userContext *smithy.Schema
-
-var RetrieveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "RetrieveResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RetrieveResponse_retrievalResults *smithy.Schema
-
-var RetrieveResponse_guardrailAction *smithy.Schema
-
-var RetrieveResponse_nextToken *smithy.Schema
-
-var StartFlowExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StartFlowExecutionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartFlowExecutionRequest_flowIdentifier *smithy.Schema
-
-var StartFlowExecutionRequest_flowAliasIdentifier *smithy.Schema
-
-var StartFlowExecutionRequest_flowExecutionName *smithy.Schema
-
-var StartFlowExecutionRequest_inputs *smithy.Schema
-
-var StartFlowExecutionRequest_modelPerformanceConfiguration *smithy.Schema
-
-var StartFlowExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StartFlowExecutionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartFlowExecutionResponse_executionArn *smithy.Schema
-
-var StopFlowExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StopFlowExecutionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StopFlowExecutionRequest_flowIdentifier *smithy.Schema
-
-var StopFlowExecutionRequest_flowAliasIdentifier *smithy.Schema
-
-var StopFlowExecutionRequest_executionIdentifier *smithy.Schema
-
-var StopFlowExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "StopFlowExecutionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopFlowExecutionResponse_executionArn *smithy.Schema
-
-var StopFlowExecutionResponse_status *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UpdateSessionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSessionRequest_sessionMetadata *smithy.Schema
-
-var UpdateSessionRequest_sessionIdentifier *smithy.Schema
-
-var UpdateSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bedrockagentruntime",
-	Name:      "UpdateSessionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateSessionResponse_sessionId *smithy.Schema
-
-var UpdateSessionResponse_sessionArn *smithy.Schema
-
-var UpdateSessionResponse_sessionStatus *smithy.Schema
-
-var UpdateSessionResponse_createdAt *smithy.Schema
-
-var UpdateSessionResponse_lastUpdatedAt *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _NonBlankString)
-
-	CustomControlMethod_RETURN_CONTROL = CustomControlMethod.AddMember("RETURN_CONTROL", smithyprelude.Unit)
-
-	ActionGroupExecutor_lambda = ActionGroupExecutor.AddMember("lambda", _LambdaResourceArn)
-
-	ActionGroupExecutor_customControl = ActionGroupExecutor.AddMember("customControl", CustomControlMethod)
-
-	Parameter_name = Parameter.AddMember("name", smithyprelude.String)
-
-	Parameter_type = Parameter.AddMember("type", smithyprelude.String)
-
-	Parameter_value = Parameter.AddMember("value", smithyprelude.String)
-
-	_Parameters_member = _Parameters.AddMember("member", Parameter)
-
-	_ContentMap_key = _ContentMap.AddMember("key", smithyprelude.String)
-
-	_ContentMap_value = _ContentMap.AddMember("value", _Parameters)
-
-	RequestBody_content = RequestBody.AddMember("content", _ContentMap)
-
-	ExecutionType_LAMBDA = ExecutionType.AddMember("LAMBDA", smithyprelude.Unit)
-
-	ExecutionType_RETURN_CONTROL = ExecutionType.AddMember("RETURN_CONTROL", smithyprelude.Unit)
-
-	ActionGroupInvocationInput_actionGroupName = ActionGroupInvocationInput.AddMember("actionGroupName", _ActionGroupName)
-
-	ActionGroupInvocationInput_verb = ActionGroupInvocationInput.AddMember("verb", _Verb)
-
-	ActionGroupInvocationInput_apiPath = ActionGroupInvocationInput.AddMember("apiPath", _ApiPath)
-
-	ActionGroupInvocationInput_parameters = ActionGroupInvocationInput.AddMember("parameters", _Parameters)
-
-	ActionGroupInvocationInput_requestBody = ActionGroupInvocationInput.AddMember("requestBody", RequestBody)
-
-	ActionGroupInvocationInput_function = ActionGroupInvocationInput.AddMember("function", _Function)
-
-	ActionGroupInvocationInput_executionType = ActionGroupInvocationInput.AddMember("executionType", ExecutionType)
-
-	ActionGroupInvocationInput_invocationId = ActionGroupInvocationInput.AddMember("invocationId", smithyprelude.String)
-
-	Usage_inputTokens = Usage.AddMember("inputTokens", smithyprelude.Integer)
-
-	Usage_outputTokens = Usage.AddMember("outputTokens", smithyprelude.Integer)
-
-	Metadata_startTime = Metadata.AddMember("startTime", _DateTimestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	Metadata_endTime = Metadata.AddMember("endTime", _DateTimestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	Metadata_totalTimeMs = Metadata.AddMember("totalTimeMs", smithyprelude.Long)
-
-	Metadata_operationTotalTimeMs = Metadata.AddMember("operationTotalTimeMs", smithyprelude.Long)
-
-	Metadata_clientRequestId = Metadata.AddMember("clientRequestId", smithyprelude.String)
-
-	Metadata_usage = Metadata.AddMember("usage", Usage)
-
-	ActionGroupInvocationOutput_text = ActionGroupInvocationOutput.AddMember("text", _ActionGroupOutputString)
-
-	ActionGroupInvocationOutput_metadata = ActionGroupInvocationOutput.AddMember("metadata", Metadata)
-
-	ActionGroupSignature_AMAZON_USERINPUT = ActionGroupSignature.AddMember("AMAZON_USERINPUT", smithyprelude.Unit)
-
-	ActionGroupSignature_AMAZON_CODEINTERPRETER = ActionGroupSignature.AddMember("AMAZON_CODEINTERPRETER", smithyprelude.Unit)
-
-	ActionGroupSignature_ANTHROPIC_COMPUTER = ActionGroupSignature.AddMember("ANTHROPIC_COMPUTER", smithyprelude.Unit)
-
-	ActionGroupSignature_ANTHROPIC_BASH = ActionGroupSignature.AddMember("ANTHROPIC_BASH", smithyprelude.Unit)
-
-	ActionGroupSignature_ANTHROPIC_TEXTEDITOR = ActionGroupSignature.AddMember("ANTHROPIC_TEXTEDITOR", smithyprelude.Unit)
-
-	_ActionGroupSignatureParams_key = _ActionGroupSignatureParams.AddMember("key", smithyprelude.String)
-
-	_ActionGroupSignatureParams_value = _ActionGroupSignatureParams.AddMember("value", smithyprelude.String)
-
-	ActionInvocationType_RESULT = ActionInvocationType.AddMember("RESULT", smithyprelude.Unit)
-
-	ActionInvocationType_USER_CONFIRMATION = ActionInvocationType.AddMember("USER_CONFIRMATION", smithyprelude.Unit)
-
-	ActionInvocationType_USER_CONFIRMATION_AND_RESULT = ActionInvocationType.AddMember("USER_CONFIRMATION_AND_RESULT", smithyprelude.Unit)
-
-	_AdditionalModelRequestFields_key = _AdditionalModelRequestFields.AddMember("key", _AdditionalModelRequestFieldsKey)
-
-	_AdditionalModelRequestFields_value = _AdditionalModelRequestFields.AddMember("value", _AdditionalModelRequestFieldsValue)
-
-	S3Identifier_s3BucketName = S3Identifier.AddMember("s3BucketName", _S3BucketName)
-
-	S3Identifier_s3ObjectKey = S3Identifier.AddMember("s3ObjectKey", _S3ObjectKey)
-
-	APISchema_s3 = APISchema.AddMember("s3", S3Identifier)
-
-	APISchema_payload = APISchema.AddMember("payload", _Payload)
-
-	ParameterType_STRING = ParameterType.AddMember("STRING", smithyprelude.Unit)
-
-	ParameterType_NUMBER = ParameterType.AddMember("NUMBER", smithyprelude.Unit)
-
-	ParameterType_INTEGER = ParameterType.AddMember("INTEGER", smithyprelude.Unit)
-
-	ParameterType_BOOLEAN = ParameterType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	ParameterType_ARRAY = ParameterType.AddMember("ARRAY", smithyprelude.Unit)
-
-	ParameterDetail_description = ParameterDetail.AddMember("description", _ParameterDescription)
-
-	ParameterDetail_type = ParameterDetail.AddMember("type", ParameterType)
-
-	ParameterDetail_required = ParameterDetail.AddMember("required", smithyprelude.Boolean)
-
-	_ParameterMap_key = _ParameterMap.AddMember("key", _ParameterName)
-
-	_ParameterMap_value = _ParameterMap.AddMember("value", ParameterDetail)
-
-	RequireConfirmation_ENABLED = RequireConfirmation.AddMember("ENABLED", smithyprelude.Unit)
-
-	RequireConfirmation_DISABLED = RequireConfirmation.AddMember("DISABLED", smithyprelude.Unit)
-
-	FunctionDefinition_name = FunctionDefinition.AddMember("name", _ResourceName)
-
-	FunctionDefinition_description = FunctionDefinition.AddMember("description", _FunctionDescription)
-
-	FunctionDefinition_parameters = FunctionDefinition.AddMember("parameters", _ParameterMap)
-
-	FunctionDefinition_requireConfirmation = FunctionDefinition.AddMember("requireConfirmation", RequireConfirmation)
-
-	_Functions_member = _Functions.AddMember("member", FunctionDefinition)
-
-	FunctionSchema_functions = FunctionSchema.AddMember("functions", _Functions)
-
-	AgentActionGroup_actionGroupName = AgentActionGroup.AddMember("actionGroupName", _ResourceName)
-
-	AgentActionGroup_description = AgentActionGroup.AddMember("description", _ResourceDescription)
-
-	AgentActionGroup_parentActionGroupSignature = AgentActionGroup.AddMember("parentActionGroupSignature", ActionGroupSignature)
-
-	AgentActionGroup_actionGroupExecutor = AgentActionGroup.AddMember("actionGroupExecutor", ActionGroupExecutor)
-
-	AgentActionGroup_apiSchema = AgentActionGroup.AddMember("apiSchema", APISchema)
-
-	AgentActionGroup_functionSchema = AgentActionGroup.AddMember("functionSchema", FunctionSchema)
-
-	AgentActionGroup_parentActionGroupSignatureParams = AgentActionGroup.AddMember("parentActionGroupSignatureParams", _ActionGroupSignatureParams)
-
-	_AgentActionGroups_member = _AgentActionGroups.AddMember("member", AgentActionGroup)
-
-	AgentCollaboration_SUPERVISOR = AgentCollaboration.AddMember("SUPERVISOR", smithyprelude.Unit)
-
-	AgentCollaboration_SUPERVISOR_ROUTER = AgentCollaboration.AddMember("SUPERVISOR_ROUTER", smithyprelude.Unit)
-
-	AgentCollaboration_DISABLED = AgentCollaboration.AddMember("DISABLED", smithyprelude.Unit)
-
-	PayloadType_TEXT = PayloadType.AddMember("TEXT", smithyprelude.Unit)
-
-	PayloadType_RETURN_CONTROL = PayloadType.AddMember("RETURN_CONTROL", smithyprelude.Unit)
-
-	ConfirmationState_CONFIRM = ConfirmationState.AddMember("CONFIRM", smithyprelude.Unit)
-
-	ConfirmationState_DENY = ConfirmationState.AddMember("DENY", smithyprelude.Unit)
-
-	ResponseState_FAILURE = ResponseState.AddMember("FAILURE", smithyprelude.Unit)
-
-	ResponseState_REPROMPT = ResponseState.AddMember("REPROMPT", smithyprelude.Unit)
-
-	ImageInputFormat_PNG = ImageInputFormat.AddMember("PNG", smithyprelude.Unit)
-
-	ImageInputFormat_JPEG = ImageInputFormat.AddMember("JPEG", smithyprelude.Unit)
-
-	ImageInputFormat_GIF = ImageInputFormat.AddMember("GIF", smithyprelude.Unit)
-
-	ImageInputFormat_WEBP = ImageInputFormat.AddMember("WEBP", smithyprelude.Unit)
-
-	ImageInputSource_bytes = ImageInputSource.AddMember("bytes", smithyprelude.Blob)
-
-	ImageInput_format = ImageInput.AddMember("format", ImageInputFormat)
-
-	ImageInput_source = ImageInput.AddMember("source", ImageInputSource)
-
-	_ImageInputs_member = _ImageInputs.AddMember("member", ImageInput)
-
-	ContentBody_body = ContentBody.AddMember("body", smithyprelude.String)
-
-	ContentBody_images = ContentBody.AddMember("images", _ImageInputs)
-
-	_ResponseBody_key = _ResponseBody.AddMember("key", smithyprelude.String)
-
-	_ResponseBody_value = _ResponseBody.AddMember("value", ContentBody)
-
-	ApiResult_actionGroup = ApiResult.AddMember("actionGroup", smithyprelude.String)
-
-	ApiResult_httpMethod = ApiResult.AddMember("httpMethod", smithyprelude.String)
-
-	ApiResult_apiPath = ApiResult.AddMember("apiPath", _ApiPath)
-
-	ApiResult_confirmationState = ApiResult.AddMember("confirmationState", ConfirmationState)
-
-	ApiResult_responseState = ApiResult.AddMember("responseState", ResponseState)
-
-	ApiResult_httpStatusCode = ApiResult.AddMember("httpStatusCode", smithyprelude.Integer)
-
-	ApiResult_responseBody = ApiResult.AddMember("responseBody", _ResponseBody)
-
-	ApiResult_agentId = ApiResult.AddMember("agentId", smithyprelude.String)
-
-	FunctionResult_actionGroup = FunctionResult.AddMember("actionGroup", smithyprelude.String)
-
-	FunctionResult_confirmationState = FunctionResult.AddMember("confirmationState", ConfirmationState)
-
-	FunctionResult_function = FunctionResult.AddMember("function", smithyprelude.String)
-
-	FunctionResult_responseBody = FunctionResult.AddMember("responseBody", _ResponseBody)
-
-	FunctionResult_responseState = FunctionResult.AddMember("responseState", ResponseState)
-
-	FunctionResult_agentId = FunctionResult.AddMember("agentId", smithyprelude.String)
-
-	InvocationResultMember_apiResult = InvocationResultMember.AddMember("apiResult", ApiResult)
-
-	InvocationResultMember_functionResult = InvocationResultMember.AddMember("functionResult", FunctionResult)
-
-	_ReturnControlInvocationResults_member = _ReturnControlInvocationResults.AddMember("member", InvocationResultMember)
-
-	ReturnControlResults_invocationId = ReturnControlResults.AddMember("invocationId", smithyprelude.String)
-
-	ReturnControlResults_returnControlInvocationResults = ReturnControlResults.AddMember("returnControlInvocationResults", _ReturnControlInvocationResults)
-
-	AgentCollaboratorInputPayload_type = AgentCollaboratorInputPayload.AddMember("type", PayloadType)
-
-	AgentCollaboratorInputPayload_text = AgentCollaboratorInputPayload.AddMember("text", _AgentCollaboratorPayloadString)
-
-	AgentCollaboratorInputPayload_returnControlResults = AgentCollaboratorInputPayload.AddMember("returnControlResults", ReturnControlResults)
-
-	AgentCollaboratorInvocationInput_agentCollaboratorName = AgentCollaboratorInvocationInput.AddMember("agentCollaboratorName", smithyprelude.String)
-
-	AgentCollaboratorInvocationInput_agentCollaboratorAliasArn = AgentCollaboratorInvocationInput.AddMember("agentCollaboratorAliasArn", _AgentAliasArn)
-
-	AgentCollaboratorInvocationInput_input = AgentCollaboratorInvocationInput.AddMember("input", AgentCollaboratorInputPayload)
-
-	ApiParameter_name = ApiParameter.AddMember("name", smithyprelude.String)
-
-	ApiParameter_type = ApiParameter.AddMember("type", smithyprelude.String)
-
-	ApiParameter_value = ApiParameter.AddMember("value", smithyprelude.String)
-
-	_ApiParameters_member = _ApiParameters.AddMember("member", ApiParameter)
-
-	_ParameterList_member = _ParameterList.AddMember("member", Parameter)
-
-	PropertyParameters_properties = PropertyParameters.AddMember("properties", _ParameterList)
-
-	_ApiContentMap_key = _ApiContentMap.AddMember("key", smithyprelude.String)
-
-	_ApiContentMap_value = _ApiContentMap.AddMember("value", PropertyParameters)
-
-	ApiRequestBody_content = ApiRequestBody.AddMember("content", _ApiContentMap)
-
-	ApiInvocationInput_actionGroup = ApiInvocationInput.AddMember("actionGroup", smithyprelude.String)
-
-	ApiInvocationInput_httpMethod = ApiInvocationInput.AddMember("httpMethod", smithyprelude.String)
-
-	ApiInvocationInput_apiPath = ApiInvocationInput.AddMember("apiPath", _ApiPath)
-
-	ApiInvocationInput_parameters = ApiInvocationInput.AddMember("parameters", _ApiParameters)
-
-	ApiInvocationInput_requestBody = ApiInvocationInput.AddMember("requestBody", ApiRequestBody)
-
-	ApiInvocationInput_actionInvocationType = ApiInvocationInput.AddMember("actionInvocationType", ActionInvocationType)
-
-	ApiInvocationInput_agentId = ApiInvocationInput.AddMember("agentId", smithyprelude.String)
-
-	ApiInvocationInput_collaboratorName = ApiInvocationInput.AddMember("collaboratorName", _Name)
-
-	FunctionParameter_name = FunctionParameter.AddMember("name", smithyprelude.String)
-
-	FunctionParameter_type = FunctionParameter.AddMember("type", smithyprelude.String)
-
-	FunctionParameter_value = FunctionParameter.AddMember("value", smithyprelude.String)
-
-	_FunctionParameters_member = _FunctionParameters.AddMember("member", FunctionParameter)
-
-	FunctionInvocationInput_actionGroup = FunctionInvocationInput.AddMember("actionGroup", smithyprelude.String)
-
-	FunctionInvocationInput_parameters = FunctionInvocationInput.AddMember("parameters", _FunctionParameters)
-
-	FunctionInvocationInput_function = FunctionInvocationInput.AddMember("function", smithyprelude.String)
-
-	FunctionInvocationInput_actionInvocationType = FunctionInvocationInput.AddMember("actionInvocationType", ActionInvocationType)
-
-	FunctionInvocationInput_agentId = FunctionInvocationInput.AddMember("agentId", smithyprelude.String)
-
-	FunctionInvocationInput_collaboratorName = FunctionInvocationInput.AddMember("collaboratorName", _Name)
-
-	InvocationInputMember_apiInvocationInput = InvocationInputMember.AddMember("apiInvocationInput", ApiInvocationInput)
-
-	InvocationInputMember_functionInvocationInput = InvocationInputMember.AddMember("functionInvocationInput", FunctionInvocationInput)
-
-	_InvocationInputs_member = _InvocationInputs.AddMember("member", InvocationInputMember)
-
-	ReturnControlPayload_invocationInputs = ReturnControlPayload.AddMember("invocationInputs", _InvocationInputs)
-
-	ReturnControlPayload_invocationId = ReturnControlPayload.AddMember("invocationId", smithyprelude.String)
-
-	AgentCollaboratorOutputPayload_type = AgentCollaboratorOutputPayload.AddMember("type", PayloadType)
-
-	AgentCollaboratorOutputPayload_text = AgentCollaboratorOutputPayload.AddMember("text", _AgentCollaboratorPayloadString)
-
-	AgentCollaboratorOutputPayload_returnControlPayload = AgentCollaboratorOutputPayload.AddMember("returnControlPayload", ReturnControlPayload)
-
-	AgentCollaboratorInvocationOutput_agentCollaboratorName = AgentCollaboratorInvocationOutput.AddMember("agentCollaboratorName", smithyprelude.String)
-
-	AgentCollaboratorInvocationOutput_agentCollaboratorAliasArn = AgentCollaboratorInvocationOutput.AddMember("agentCollaboratorAliasArn", _AgentAliasArn)
-
-	AgentCollaboratorInvocationOutput_output = AgentCollaboratorInvocationOutput.AddMember("output", AgentCollaboratorOutputPayload)
-
-	AgentCollaboratorInvocationOutput_metadata = AgentCollaboratorInvocationOutput.AddMember("metadata", Metadata)
-
-	AgenticRetrieveMessageContent_text = AgenticRetrieveMessageContent.AddMember("text", smithyprelude.String)
-
-	AgenticRetrieveSourceRetriever_identifier = AgenticRetrieveSourceRetriever.AddMember("identifier", smithyprelude.String)
-
-	_AgenticRetrieveSourceRetrieverList_member = _AgenticRetrieveSourceRetrieverList.AddMember("member", AgenticRetrieveSourceRetriever)
-
-	AgenticRetrieveActionDetails_inputQuery = AgenticRetrieveActionDetails.AddMember("inputQuery", AgenticRetrieveMessageContent)
-
-	AgenticRetrieveActionDetails_sourceRetrievers = AgenticRetrieveActionDetails.AddMember("sourceRetrievers", _AgenticRetrieveSourceRetrieverList)
-
-	AgenticRetrieveFullDocExpansionDetails_documentId = AgenticRetrieveFullDocExpansionDetails.AddMember("documentId", smithyprelude.String)
-
-	AgenticRetrieveFullDocExpansionDetails_sourceRetriever = AgenticRetrieveFullDocExpansionDetails.AddMember("sourceRetriever", AgenticRetrieveSourceRetriever)
-
-	AgenticRetrieveMemoryRetrieveDetails_inputQuery = AgenticRetrieveMemoryRetrieveDetails.AddMember("inputQuery", AgenticRetrieveMessageContent)
-
-	AgenticRetrieveMemoryRetrieveDetails_memoryId = AgenticRetrieveMemoryRetrieveDetails.AddMember("memoryId", smithyprelude.String)
-
-	AgenticRetrieveMemoryRetrieveDetails_namespace = AgenticRetrieveMemoryRetrieveDetails.AddMember("namespace", smithyprelude.String)
-
-	AgenticRetrieveMemoryRetrieveDetails_namespacePath = AgenticRetrieveMemoryRetrieveDetails.AddMember("namespacePath", smithyprelude.String)
-
-	AgenticRetrieveMemoryRetrieveDetails_strategyId = AgenticRetrieveMemoryRetrieveDetails.AddMember("strategyId", smithyprelude.String)
-
-	AgenticRetrieveAction_retrieve = AgenticRetrieveAction.AddMember("retrieve", AgenticRetrieveActionDetails)
-
-	AgenticRetrieveAction_fullDocumentExpansion = AgenticRetrieveAction.AddMember("fullDocumentExpansion", AgenticRetrieveFullDocExpansionDetails)
-
-	AgenticRetrieveAction_memoryRetrieve = AgenticRetrieveAction.AddMember("memoryRetrieve", AgenticRetrieveMemoryRetrieveDetails)
-
-	_AgenticRetrieveActions_member = _AgenticRetrieveActions.AddMember("member", AgenticRetrieveAction)
-
-	AgenticRetrieveBedrockGuardrailConfiguration_guardrailId = AgenticRetrieveBedrockGuardrailConfiguration.AddMember("guardrailId", smithyprelude.String)
-
-	AgenticRetrieveBedrockGuardrailConfiguration_guardrailVersion = AgenticRetrieveBedrockGuardrailConfiguration.AddMember("guardrailVersion", smithyprelude.String)
-
-	AgenticRetrieveBedrockRerankingModelConfiguration_modelArn = AgenticRetrieveBedrockRerankingModelConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	AgenticRetrieveBedrockRerankingConfiguration_modelConfiguration = AgenticRetrieveBedrockRerankingConfiguration.AddMember("modelConfiguration", AgenticRetrieveBedrockRerankingModelConfiguration)
-
-	AgenticRetrieveCitationReference_resultIndex = AgenticRetrieveCitationReference.AddMember("resultIndex", smithyprelude.Integer)
-
-	_AgenticRetrieveCitationReferenceList_member = _AgenticRetrieveCitationReferenceList.AddMember("member", AgenticRetrieveCitationReference)
-
-	AgenticRetrieveCitation_startIndex = AgenticRetrieveCitation.AddMember("startIndex", smithyprelude.Integer)
-
-	AgenticRetrieveCitation_endIndex = AgenticRetrieveCitation.AddMember("endIndex", smithyprelude.Integer)
-
-	AgenticRetrieveCitation_references = AgenticRetrieveCitation.AddMember("references", _AgenticRetrieveCitationReferenceList)
-
-	_AgenticRetrieveCitationList_member = _AgenticRetrieveCitationList.AddMember("member", AgenticRetrieveCitation)
-
-	FoundationModelType_CUSTOM = FoundationModelType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	FoundationModelType_MANAGED = FoundationModelType.AddMember("MANAGED", smithyprelude.Unit)
-
-	FoundationModelConfigurationType_BEDROCK_FOUNDATION_MODEL = FoundationModelConfigurationType.AddMember("BEDROCK_FOUNDATION_MODEL", smithyprelude.Unit)
-
-	BedrockFoundationModelModelConfiguration_modelArn = BedrockFoundationModelModelConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	BedrockFoundationModelConfiguration_modelConfiguration = BedrockFoundationModelConfiguration.AddMember("modelConfiguration", BedrockFoundationModelModelConfiguration)
-
-	FoundationModelConfiguration_type = FoundationModelConfiguration.AddMember("type", FoundationModelConfigurationType)
-
-	FoundationModelConfiguration_bedrockFoundationModelConfiguration = FoundationModelConfiguration.AddMember("bedrockFoundationModelConfiguration", BedrockFoundationModelConfiguration)
-
-	AgenticRetrieveRerankingModelType_CUSTOM = AgenticRetrieveRerankingModelType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	AgenticRetrieveRerankingModelType_MANAGED = AgenticRetrieveRerankingModelType.AddMember("MANAGED", smithyprelude.Unit)
-
-	AgenticRetrieveRerankingModelType_NONE = AgenticRetrieveRerankingModelType.AddMember("NONE", smithyprelude.Unit)
-
-	AgenticRetrieveRerankingConfigurationType_BEDROCK_RERANKING_MODEL = AgenticRetrieveRerankingConfigurationType.AddMember("BEDROCK_RERANKING_MODEL", smithyprelude.Unit)
-
-	AgenticRetrieveRerankingConfiguration_type = AgenticRetrieveRerankingConfiguration.AddMember("type", AgenticRetrieveRerankingConfigurationType)
-
-	AgenticRetrieveRerankingConfiguration_bedrockRerankingConfiguration = AgenticRetrieveRerankingConfiguration.AddMember("bedrockRerankingConfiguration", AgenticRetrieveBedrockRerankingConfiguration)
-
-	AgenticRetrieveConfiguration_foundationModelType = AgenticRetrieveConfiguration.AddMember("foundationModelType", FoundationModelType)
-
-	AgenticRetrieveConfiguration_foundationModelConfiguration = AgenticRetrieveConfiguration.AddMember("foundationModelConfiguration", FoundationModelConfiguration)
-
-	AgenticRetrieveConfiguration_rerankingModelType = AgenticRetrieveConfiguration.AddMember("rerankingModelType", AgenticRetrieveRerankingModelType)
-
-	AgenticRetrieveConfiguration_rerankingConfiguration = AgenticRetrieveConfiguration.AddMember("rerankingConfiguration", AgenticRetrieveRerankingConfiguration)
-
-	AgenticRetrieveConfiguration_maxAgentIteration = AgenticRetrieveConfiguration.AddMember("maxAgentIteration", smithyprelude.Integer)
-
-	AgenticRetrieveFailure_message = AgenticRetrieveFailure.AddMember("message", smithyprelude.String)
-
-	_AgenticRetrieveFailures_member = _AgenticRetrieveFailures.AddMember("member", AgenticRetrieveFailure)
-
-	AgenticRetrieveGeneratedResponse_answer = AgenticRetrieveGeneratedResponse.AddMember("answer", smithyprelude.String)
-
-	AgenticRetrieveGeneratedResponse_citations = AgenticRetrieveGeneratedResponse.AddMember("citations", _AgenticRetrieveCitationList)
-
-	GuardrailAction_INTERVENED = GuardrailAction.AddMember("INTERVENED", smithyprelude.Unit)
-
-	GuardrailAction_NONE = GuardrailAction.AddMember("NONE", smithyprelude.Unit)
-
-	AgenticRetrieveGuardrailWarning_id = AgenticRetrieveGuardrailWarning.AddMember("id", smithyprelude.String)
-
-	AgenticRetrieveGuardrailWarning_version = AgenticRetrieveGuardrailWarning.AddMember("version", smithyprelude.String)
-
-	AgenticRetrieveGuardrailWarning_action = AgenticRetrieveGuardrailWarning.AddMember("action", GuardrailAction)
-
-	AgenticRetrieveGuardrailWarning_message = AgenticRetrieveGuardrailWarning.AddMember("message", smithyprelude.String)
-
-	AgenticRetrieveMemorySessionBinding_actorId = AgenticRetrieveMemorySessionBinding.AddMember("actorId", _AgentCoreMemoryActorId)
-
-	AgenticRetrieveMemorySessionBinding_sessionId = AgenticRetrieveMemorySessionBinding.AddMember("sessionId", _AgentCoreMemorySessionId)
-
-	AgenticRetrieveMemoryMetadataFilterLeft_metadataKey = AgenticRetrieveMemoryMetadataFilterLeft.AddMember("metadataKey", _AgenticRetrieveMemoryMetadataKey)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_EQUALS_TO = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("EQUALS_TO", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_EXISTS = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("EXISTS", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_NOT_EXISTS = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("NOT_EXISTS", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_BEFORE = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("BEFORE", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_AFTER = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("AFTER", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_CONTAINS = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN_OR_EQUALS = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("GREATER_THAN_OR_EQUALS", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN_OR_EQUALS = AgenticRetrieveMemoryMetadataFilterOperator.AddMember("LESS_THAN_OR_EQUALS", smithyprelude.Unit)
-
-	_AgenticRetrieveMemoryMetadataStringList_member = _AgenticRetrieveMemoryMetadataStringList.AddMember("member", _AgenticRetrieveMemoryMetadataStringListItem)
-
-	AgenticRetrieveMemoryMetadataValue_stringValue = AgenticRetrieveMemoryMetadataValue.AddMember("stringValue", _AgenticRetrieveMemoryMetadataStringValue)
-
-	AgenticRetrieveMemoryMetadataValue_numberValue = AgenticRetrieveMemoryMetadataValue.AddMember("numberValue", smithyprelude.Double)
-
-	AgenticRetrieveMemoryMetadataValue_stringListValue = AgenticRetrieveMemoryMetadataValue.AddMember("stringListValue", _AgenticRetrieveMemoryMetadataStringList)
-
-	AgenticRetrieveMemoryMetadataValue_dateTimeValue = AgenticRetrieveMemoryMetadataValue.AddMember("dateTimeValue", smithyprelude.Timestamp)
-
-	AgenticRetrieveMemoryMetadataFilterRight_metadataValue = AgenticRetrieveMemoryMetadataFilterRight.AddMember("metadataValue", AgenticRetrieveMemoryMetadataValue)
-
-	AgenticRetrieveMemoryMetadataFilter_left = AgenticRetrieveMemoryMetadataFilter.AddMember("left", AgenticRetrieveMemoryMetadataFilterLeft)
-
-	AgenticRetrieveMemoryMetadataFilter_operator = AgenticRetrieveMemoryMetadataFilter.AddMember("operator", AgenticRetrieveMemoryMetadataFilterOperator)
-
-	AgenticRetrieveMemoryMetadataFilter_right = AgenticRetrieveMemoryMetadataFilter.AddMember("right", AgenticRetrieveMemoryMetadataFilterRight)
-
-	_AgenticRetrieveMemoryMetadataFilterList_member = _AgenticRetrieveMemoryMetadataFilterList.AddMember("member", AgenticRetrieveMemoryMetadataFilter)
-
-	AgenticRetrieveMemoryRetrievalConfig_namespace = AgenticRetrieveMemoryRetrievalConfig.AddMember("namespace", _MemoryNamespace)
-
-	AgenticRetrieveMemoryRetrievalConfig_namespacePath = AgenticRetrieveMemoryRetrievalConfig.AddMember("namespacePath", _MemoryNamespace)
-
-	AgenticRetrieveMemoryRetrievalConfig_strategyId = AgenticRetrieveMemoryRetrievalConfig.AddMember("strategyId", _MemoryStrategyId)
-
-	AgenticRetrieveMemoryRetrievalConfig_metadataFilters = AgenticRetrieveMemoryRetrievalConfig.AddMember("metadataFilters", _AgenticRetrieveMemoryMetadataFilterList)
-
-	_AgenticRetrieveMemoryRetrievalConfigList_member = _AgenticRetrieveMemoryRetrievalConfigList.AddMember("member", AgenticRetrieveMemoryRetrievalConfig)
-
-	AgenticRetrieveMemoryPersistenceMode_DEFAULT = AgenticRetrieveMemoryPersistenceMode.AddMember("DEFAULT", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryPersistenceMode_NONE = AgenticRetrieveMemoryPersistenceMode.AddMember("NONE", smithyprelude.Unit)
-
-	AgenticRetrieveMemoryConfiguration_memoryId = AgenticRetrieveMemoryConfiguration.AddMember("memoryId", _AgentCoreMemoryId)
-
-	AgenticRetrieveMemoryConfiguration_sessionBinding = AgenticRetrieveMemoryConfiguration.AddMember("sessionBinding", AgenticRetrieveMemorySessionBinding)
-
-	AgenticRetrieveMemoryConfiguration_retrievalConfigs = AgenticRetrieveMemoryConfiguration.AddMember("retrievalConfigs", _AgenticRetrieveMemoryRetrievalConfigList)
-
-	AgenticRetrieveMemoryConfiguration_persistenceMode = AgenticRetrieveMemoryConfiguration.AddMember("persistenceMode", AgenticRetrieveMemoryPersistenceMode)
-
-	ConversationRole_USER = ConversationRole.AddMember("USER", smithyprelude.Unit)
-
-	ConversationRole_ASSISTANT = ConversationRole.AddMember("ASSISTANT", smithyprelude.Unit)
-
-	AgenticRetrieveMessage_content = AgenticRetrieveMessage.AddMember("content", AgenticRetrieveMessageContent)
-
-	AgenticRetrieveMessage_role = AgenticRetrieveMessage.AddMember("role", ConversationRole)
-
-	_AgenticRetrieveMessages_member = _AgenticRetrieveMessages.AddMember("member", AgenticRetrieveMessage)
-
-	_AgenticRetrieveMetadata_key = _AgenticRetrieveMetadata.AddMember("key", smithyprelude.String)
-
-	_AgenticRetrieveMetadata_value = _AgenticRetrieveMetadata.AddMember("value", smithyprelude.Document)
-
-	AgenticRetrievePolicyConfiguration_bedrockGuardrailConfiguration = AgenticRetrievePolicyConfiguration.AddMember("bedrockGuardrailConfiguration", AgenticRetrieveBedrockGuardrailConfiguration)
-
-	FilterAttribute_key = FilterAttribute.AddMember("key", _FilterKey)
-
-	FilterAttribute_value = FilterAttribute.AddMember("value", _FilterValue)
-
-	_RetrievalFilterList_member = _RetrievalFilterList.AddMember("member", RetrievalFilter)
-
-	RetrievalFilter_equals = RetrievalFilter.AddMember("equals", FilterAttribute)
-
-	RetrievalFilter_notEquals = RetrievalFilter.AddMember("notEquals", FilterAttribute)
-
-	RetrievalFilter_greaterThan = RetrievalFilter.AddMember("greaterThan", FilterAttribute)
-
-	RetrievalFilter_greaterThanOrEquals = RetrievalFilter.AddMember("greaterThanOrEquals", FilterAttribute)
-
-	RetrievalFilter_lessThan = RetrievalFilter.AddMember("lessThan", FilterAttribute)
-
-	RetrievalFilter_lessThanOrEquals = RetrievalFilter.AddMember("lessThanOrEquals", FilterAttribute)
-
-	RetrievalFilter_in = RetrievalFilter.AddMember("in", FilterAttribute)
-
-	RetrievalFilter_notIn = RetrievalFilter.AddMember("notIn", FilterAttribute)
-
-	RetrievalFilter_startsWith = RetrievalFilter.AddMember("startsWith", FilterAttribute)
-
-	RetrievalFilter_listContains = RetrievalFilter.AddMember("listContains", FilterAttribute)
-
-	RetrievalFilter_stringContains = RetrievalFilter.AddMember("stringContains", FilterAttribute)
-
-	RetrievalFilter_andAll = RetrievalFilter.AddMember("andAll", _RetrievalFilterList)
-
-	RetrievalFilter_orAll = RetrievalFilter.AddMember("orAll", _RetrievalFilterList)
-
-	RetrievalOverrides_filter = RetrievalOverrides.AddMember("filter", RetrievalFilter)
-
-	RetrievalOverrides_maxNumberOfResults = RetrievalOverrides.AddMember("maxNumberOfResults", smithyprelude.Integer)
-
-	KnowledgeBaseRetrieverConfiguration_knowledgeBaseId = KnowledgeBaseRetrieverConfiguration.AddMember("knowledgeBaseId", _KnowledgeBaseId)
-
-	KnowledgeBaseRetrieverConfiguration_retrievalOverrides = KnowledgeBaseRetrieverConfiguration.AddMember("retrievalOverrides", RetrievalOverrides)
-
-	RetrieverConfiguration_knowledgeBase = RetrieverConfiguration.AddMember("knowledgeBase", KnowledgeBaseRetrieverConfiguration)
-
-	AgenticRetriever_description = AgenticRetriever.AddMember("description", smithyprelude.String)
-
-	AgenticRetriever_configuration = AgenticRetriever.AddMember("configuration", RetrieverConfiguration)
-
-	AgenticRetrieveResponseEvent_text = AgenticRetrieveResponseEvent.AddMember("text", smithyprelude.String)
-
-	RetrievalContent_byteContent = RetrievalContent.AddMember("byteContent", smithyprelude.Blob)
-
-	RetrievalContent_text = RetrievalContent.AddMember("text", smithyprelude.String)
-
-	RetrievalContent_mimeType = RetrievalContent.AddMember("mimeType", _MimeType)
-
-	AgenticRetrieveResultItem_content = AgenticRetrieveResultItem.AddMember("content", RetrievalContent)
-
-	AgenticRetrieveResultItem_metadata = AgenticRetrieveResultItem.AddMember("metadata", _AgenticRetrieveMetadata)
-
-	AgenticRetrieveResultItem_sourceRetriever = AgenticRetrieveResultItem.AddMember("sourceRetriever", AgenticRetrieveSourceRetriever)
-
-	_AgenticRetrieveResults_member = _AgenticRetrieveResults.AddMember("member", AgenticRetrieveResultItem)
-
-	AgenticRetrieveResultEvent_results = AgenticRetrieveResultEvent.AddMember("results", _AgenticRetrieveResults)
-
-	AgenticRetrieveResultEvent_generatedResponse = AgenticRetrieveResultEvent.AddMember("generatedResponse", AgenticRetrieveGeneratedResponse)
-
-	AgenticRetrieveResultEvent_nextToken = AgenticRetrieveResultEvent.AddMember("nextToken", _NextToken)
-
-	_AgenticRetrievers_member = _AgenticRetrievers.AddMember("member", AgenticRetriever)
-
-	AgenticRetrieveType_BEDROCK_KNOWLEDGE_BASE = AgenticRetrieveType.AddMember("BEDROCK_KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	AgenticRetrieveType_BEDROCK_AGENT_CORE_MEMORY = AgenticRetrieveType.AddMember("BEDROCK_AGENT_CORE_MEMORY", smithyprelude.Unit)
-
-	AgenticRetrieveSourceMetadata_identifier = AgenticRetrieveSourceMetadata.AddMember("identifier", smithyprelude.String)
-
-	AgenticRetrieveSourceMetadata_retrievalType = AgenticRetrieveSourceMetadata.AddMember("retrievalType", AgenticRetrieveType)
-
-	_AgenticRetrieveSourceMetadataList_member = _AgenticRetrieveSourceMetadataList.AddMember("member", AgenticRetrieveSourceMetadata)
-
-	AgenticRetrieveStatus_IN_PROGRESS = AgenticRetrieveStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	AgenticRetrieveStatus_SUCCEEDED = AgenticRetrieveStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	AgenticRetrieveStatus_FAILED = AgenticRetrieveStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AgenticRetrieveStep_PLANNING = AgenticRetrieveStep.AddMember("PLANNING", smithyprelude.Unit)
-
-	AgenticRetrieveStep_RETRIEVAL = AgenticRetrieveStep.AddMember("RETRIEVAL", smithyprelude.Unit)
-
-	AgenticRetrieveStep_SPECULATIVE_RETRIEVAL = AgenticRetrieveStep.AddMember("SPECULATIVE_RETRIEVAL", smithyprelude.Unit)
-
-	AgenticRetrieveStep_FULL_DOCUMENT_EXPANSION = AgenticRetrieveStep.AddMember("FULL_DOCUMENT_EXPANSION", smithyprelude.Unit)
-
-	AgenticRetrieveStep_SESSION_HISTORY_LOAD = AgenticRetrieveStep.AddMember("SESSION_HISTORY_LOAD", smithyprelude.Unit)
-
-	AgenticRetrieveWarningMessage_message = AgenticRetrieveWarningMessage.AddMember("message", smithyprelude.String)
-
-	AgenticRetrieveWarning_message = AgenticRetrieveWarning.AddMember("message", AgenticRetrieveWarningMessage)
-
-	AgenticRetrieveWarning_guardrail = AgenticRetrieveWarning.AddMember("guardrail", AgenticRetrieveGuardrailWarning)
-
-	_AgenticRetrieveWarnings_member = _AgenticRetrieveWarnings.AddMember("member", AgenticRetrieveWarning)
-
-	AgenticRetrieveTraceResultItem_content = AgenticRetrieveTraceResultItem.AddMember("content", RetrievalContent)
-
-	AgenticRetrieveTraceResultItem_metadata = AgenticRetrieveTraceResultItem.AddMember("metadata", _AgenticRetrieveMetadata)
-
-	AgenticRetrieveTraceResultItem_sourceRetriever = AgenticRetrieveTraceResultItem.AddMember("sourceRetriever", AgenticRetrieveSourceRetriever)
-
-	_AgenticRetrieveTraceResults_member = _AgenticRetrieveTraceResults.AddMember("member", AgenticRetrieveTraceResultItem)
-
-	AgenticRetrieveTraceEventAttributes_step = AgenticRetrieveTraceEventAttributes.AddMember("step", AgenticRetrieveStep)
-
-	AgenticRetrieveTraceEventAttributes_status = AgenticRetrieveTraceEventAttributes.AddMember("status", AgenticRetrieveStatus)
-
-	AgenticRetrieveTraceEventAttributes_message = AgenticRetrieveTraceEventAttributes.AddMember("message", smithyprelude.String)
-
-	AgenticRetrieveTraceEventAttributes_actions = AgenticRetrieveTraceEventAttributes.AddMember("actions", _AgenticRetrieveActions)
-
-	AgenticRetrieveTraceEventAttributes_warnings = AgenticRetrieveTraceEventAttributes.AddMember("warnings", _AgenticRetrieveWarnings)
-
-	AgenticRetrieveTraceEventAttributes_failures = AgenticRetrieveTraceEventAttributes.AddMember("failures", _AgenticRetrieveFailures)
-
-	AgenticRetrieveTraceEventAttributes_retrievalMetadata = AgenticRetrieveTraceEventAttributes.AddMember("retrievalMetadata", _AgenticRetrieveSourceMetadataList)
-
-	AgenticRetrieveTraceEventAttributes_retrievalResponse = AgenticRetrieveTraceEventAttributes.AddMember("retrievalResponse", _AgenticRetrieveTraceResults)
-
-	AgenticRetrieveTraceEvent_id = AgenticRetrieveTraceEvent.AddMember("id", smithyprelude.String)
-
-	AgenticRetrieveTraceEvent_timestamp = AgenticRetrieveTraceEvent.AddMember("timestamp", smithyprelude.Long)
-
-	AgenticRetrieveTraceEvent_attributes = AgenticRetrieveTraceEvent.AddMember("attributes", AgenticRetrieveTraceEventAttributes)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _NonBlankString)
-
-	InternalServerException_reason = InternalServerException.AddMember("reason", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", _NonBlankString)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _NonBlankString)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _NonBlankString)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _NonBlankString)
-
-	ConflictException_message = ConflictException.AddMember("message", _NonBlankString)
-
-	DependencyFailedException_message = DependencyFailedException.AddMember("message", _NonBlankString)
-
-	DependencyFailedException_resourceName = DependencyFailedException.AddMember("resourceName", _NonBlankString)
-
-	BadGatewayException_message = BadGatewayException.AddMember("message", _NonBlankString)
-
-	BadGatewayException_resourceName = BadGatewayException.AddMember("resourceName", _NonBlankString)
-
-	AgenticRetrieveStreamResponseOutput_result = AgenticRetrieveStreamResponseOutput.AddMember("result", AgenticRetrieveResultEvent)
-
-	AgenticRetrieveStreamResponseOutput_traceEvent = AgenticRetrieveStreamResponseOutput.AddMember("traceEvent", AgenticRetrieveTraceEvent)
-
-	AgenticRetrieveStreamResponseOutput_responseEvent = AgenticRetrieveStreamResponseOutput.AddMember("responseEvent", AgenticRetrieveResponseEvent)
-
-	AgenticRetrieveStreamResponseOutput_internalServerException = AgenticRetrieveStreamResponseOutput.AddMember("internalServerException", InternalServerException)
-
-	AgenticRetrieveStreamResponseOutput_validationException = AgenticRetrieveStreamResponseOutput.AddMember("validationException", ValidationException)
-
-	AgenticRetrieveStreamResponseOutput_resourceNotFoundException = AgenticRetrieveStreamResponseOutput.AddMember("resourceNotFoundException", ResourceNotFoundException)
-
-	AgenticRetrieveStreamResponseOutput_serviceQuotaExceededException = AgenticRetrieveStreamResponseOutput.AddMember("serviceQuotaExceededException", ServiceQuotaExceededException)
-
-	AgenticRetrieveStreamResponseOutput_throttlingException = AgenticRetrieveStreamResponseOutput.AddMember("throttlingException", ThrottlingException)
-
-	AgenticRetrieveStreamResponseOutput_accessDeniedException = AgenticRetrieveStreamResponseOutput.AddMember("accessDeniedException", AccessDeniedException)
-
-	AgenticRetrieveStreamResponseOutput_conflictException = AgenticRetrieveStreamResponseOutput.AddMember("conflictException", ConflictException)
-
-	AgenticRetrieveStreamResponseOutput_dependencyFailedException = AgenticRetrieveStreamResponseOutput.AddMember("dependencyFailedException", DependencyFailedException)
-
-	AgenticRetrieveStreamResponseOutput_badGatewayException = AgenticRetrieveStreamResponseOutput.AddMember("badGatewayException", BadGatewayException)
-
-	GuardrailTopicType_DENY = GuardrailTopicType.AddMember("DENY", smithyprelude.Unit)
-
-	GuardrailTopicPolicyAction_BLOCKED = GuardrailTopicPolicyAction.AddMember("BLOCKED", smithyprelude.Unit)
-
-	GuardrailTopic_name = GuardrailTopic.AddMember("name", smithyprelude.String)
-
-	GuardrailTopic_type = GuardrailTopic.AddMember("type", GuardrailTopicType)
-
-	GuardrailTopic_action = GuardrailTopic.AddMember("action", GuardrailTopicPolicyAction)
-
-	_GuardrailTopicList_member = _GuardrailTopicList.AddMember("member", GuardrailTopic)
-
-	GuardrailTopicPolicyAssessment_topics = GuardrailTopicPolicyAssessment.AddMember("topics", _GuardrailTopicList)
-
-	GuardrailContentFilterType_INSULTS = GuardrailContentFilterType.AddMember("INSULTS", smithyprelude.Unit)
-
-	GuardrailContentFilterType_HATE = GuardrailContentFilterType.AddMember("HATE", smithyprelude.Unit)
-
-	GuardrailContentFilterType_SEXUAL = GuardrailContentFilterType.AddMember("SEXUAL", smithyprelude.Unit)
-
-	GuardrailContentFilterType_VIOLENCE = GuardrailContentFilterType.AddMember("VIOLENCE", smithyprelude.Unit)
-
-	GuardrailContentFilterType_MISCONDUCT = GuardrailContentFilterType.AddMember("MISCONDUCT", smithyprelude.Unit)
-
-	GuardrailContentFilterType_PROMPT_ATTACK = GuardrailContentFilterType.AddMember("PROMPT_ATTACK", smithyprelude.Unit)
-
-	GuardrailContentFilterConfidence_NONE = GuardrailContentFilterConfidence.AddMember("NONE", smithyprelude.Unit)
-
-	GuardrailContentFilterConfidence_LOW = GuardrailContentFilterConfidence.AddMember("LOW", smithyprelude.Unit)
-
-	GuardrailContentFilterConfidence_MEDIUM = GuardrailContentFilterConfidence.AddMember("MEDIUM", smithyprelude.Unit)
-
-	GuardrailContentFilterConfidence_HIGH = GuardrailContentFilterConfidence.AddMember("HIGH", smithyprelude.Unit)
-
-	GuardrailContentPolicyAction_BLOCKED = GuardrailContentPolicyAction.AddMember("BLOCKED", smithyprelude.Unit)
-
-	GuardrailContentFilter_type = GuardrailContentFilter.AddMember("type", GuardrailContentFilterType)
-
-	GuardrailContentFilter_confidence = GuardrailContentFilter.AddMember("confidence", GuardrailContentFilterConfidence)
-
-	GuardrailContentFilter_action = GuardrailContentFilter.AddMember("action", GuardrailContentPolicyAction)
-
-	_GuardrailContentFilterList_member = _GuardrailContentFilterList.AddMember("member", GuardrailContentFilter)
-
-	GuardrailContentPolicyAssessment_filters = GuardrailContentPolicyAssessment.AddMember("filters", _GuardrailContentFilterList)
-
-	GuardrailWordPolicyAction_BLOCKED = GuardrailWordPolicyAction.AddMember("BLOCKED", smithyprelude.Unit)
-
-	GuardrailCustomWord_match = GuardrailCustomWord.AddMember("match", smithyprelude.String)
-
-	GuardrailCustomWord_action = GuardrailCustomWord.AddMember("action", GuardrailWordPolicyAction)
-
-	_GuardrailCustomWordList_member = _GuardrailCustomWordList.AddMember("member", GuardrailCustomWord)
-
-	GuardrailManagedWordType_PROFANITY = GuardrailManagedWordType.AddMember("PROFANITY", smithyprelude.Unit)
-
-	GuardrailManagedWord_match = GuardrailManagedWord.AddMember("match", smithyprelude.String)
-
-	GuardrailManagedWord_type = GuardrailManagedWord.AddMember("type", GuardrailManagedWordType)
-
-	GuardrailManagedWord_action = GuardrailManagedWord.AddMember("action", GuardrailWordPolicyAction)
-
-	_GuardrailManagedWordList_member = _GuardrailManagedWordList.AddMember("member", GuardrailManagedWord)
-
-	GuardrailWordPolicyAssessment_customWords = GuardrailWordPolicyAssessment.AddMember("customWords", _GuardrailCustomWordList)
-
-	GuardrailWordPolicyAssessment_managedWordLists = GuardrailWordPolicyAssessment.AddMember("managedWordLists", _GuardrailManagedWordList)
-
-	GuardrailPiiEntityType_ADDRESS = GuardrailPiiEntityType.AddMember("ADDRESS", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_AGE = GuardrailPiiEntityType.AddMember("AGE", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_AWS_ACCESS_KEY = GuardrailPiiEntityType.AddMember("AWS_ACCESS_KEY", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_AWS_SECRET_KEY = GuardrailPiiEntityType.AddMember("AWS_SECRET_KEY", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_CA_HEALTH_NUMBER = GuardrailPiiEntityType.AddMember("CA_HEALTH_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = GuardrailPiiEntityType.AddMember("CA_SOCIAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV = GuardrailPiiEntityType.AddMember("CREDIT_DEBIT_CARD_CVV", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY = GuardrailPiiEntityType.AddMember("CREDIT_DEBIT_CARD_EXPIRY", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER = GuardrailPiiEntityType.AddMember("CREDIT_DEBIT_CARD_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_DRIVER_ID = GuardrailPiiEntityType.AddMember("DRIVER_ID", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_EMAIL = GuardrailPiiEntityType.AddMember("EMAIL", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = GuardrailPiiEntityType.AddMember("INTERNATIONAL_BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_IP_ADDRESS = GuardrailPiiEntityType.AddMember("IP_ADDRESS", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_LICENSE_PLATE = GuardrailPiiEntityType.AddMember("LICENSE_PLATE", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_MAC_ADDRESS = GuardrailPiiEntityType.AddMember("MAC_ADDRESS", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_NAME = GuardrailPiiEntityType.AddMember("NAME", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_PASSWORD = GuardrailPiiEntityType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_PHONE = GuardrailPiiEntityType.AddMember("PHONE", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_PIN = GuardrailPiiEntityType.AddMember("PIN", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_SWIFT_CODE = GuardrailPiiEntityType.AddMember("SWIFT_CODE", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = GuardrailPiiEntityType.AddMember("UK_NATIONAL_HEALTH_SERVICE_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = GuardrailPiiEntityType.AddMember("UK_NATIONAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = GuardrailPiiEntityType.AddMember("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_URL = GuardrailPiiEntityType.AddMember("URL", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_USERNAME = GuardrailPiiEntityType.AddMember("USERNAME", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER = GuardrailPiiEntityType.AddMember("US_BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_US_BANK_ROUTING_NUMBER = GuardrailPiiEntityType.AddMember("US_BANK_ROUTING_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = GuardrailPiiEntityType.AddMember("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_US_PASSPORT_NUMBER = GuardrailPiiEntityType.AddMember("US_PASSPORT_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER = GuardrailPiiEntityType.AddMember("US_SOCIAL_SECURITY_NUMBER", smithyprelude.Unit)
-
-	GuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = GuardrailPiiEntityType.AddMember("VEHICLE_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	GuardrailSensitiveInformationPolicyAction_BLOCKED = GuardrailSensitiveInformationPolicyAction.AddMember("BLOCKED", smithyprelude.Unit)
-
-	GuardrailSensitiveInformationPolicyAction_ANONYMIZED = GuardrailSensitiveInformationPolicyAction.AddMember("ANONYMIZED", smithyprelude.Unit)
-
-	GuardrailPiiEntityFilter_type = GuardrailPiiEntityFilter.AddMember("type", GuardrailPiiEntityType)
-
-	GuardrailPiiEntityFilter_match = GuardrailPiiEntityFilter.AddMember("match", smithyprelude.String)
-
-	GuardrailPiiEntityFilter_action = GuardrailPiiEntityFilter.AddMember("action", GuardrailSensitiveInformationPolicyAction)
-
-	_GuardrailPiiEntityFilterList_member = _GuardrailPiiEntityFilterList.AddMember("member", GuardrailPiiEntityFilter)
-
-	GuardrailRegexFilter_name = GuardrailRegexFilter.AddMember("name", smithyprelude.String)
-
-	GuardrailRegexFilter_regex = GuardrailRegexFilter.AddMember("regex", smithyprelude.String)
-
-	GuardrailRegexFilter_match = GuardrailRegexFilter.AddMember("match", smithyprelude.String)
-
-	GuardrailRegexFilter_action = GuardrailRegexFilter.AddMember("action", GuardrailSensitiveInformationPolicyAction)
-
-	_GuardrailRegexFilterList_member = _GuardrailRegexFilterList.AddMember("member", GuardrailRegexFilter)
-
-	GuardrailSensitiveInformationPolicyAssessment_piiEntities = GuardrailSensitiveInformationPolicyAssessment.AddMember("piiEntities", _GuardrailPiiEntityFilterList)
-
-	GuardrailSensitiveInformationPolicyAssessment_regexes = GuardrailSensitiveInformationPolicyAssessment.AddMember("regexes", _GuardrailRegexFilterList)
-
-	GuardrailAssessment_topicPolicy = GuardrailAssessment.AddMember("topicPolicy", GuardrailTopicPolicyAssessment)
-
-	GuardrailAssessment_contentPolicy = GuardrailAssessment.AddMember("contentPolicy", GuardrailContentPolicyAssessment)
-
-	GuardrailAssessment_wordPolicy = GuardrailAssessment.AddMember("wordPolicy", GuardrailWordPolicyAssessment)
-
-	GuardrailAssessment_sensitiveInformationPolicy = GuardrailAssessment.AddMember("sensitiveInformationPolicy", GuardrailSensitiveInformationPolicyAssessment)
-
-	_GuardrailAssessmentList_member = _GuardrailAssessmentList.AddMember("member", GuardrailAssessment)
-
-	GuardrailTrace_action = GuardrailTrace.AddMember("action", GuardrailAction)
-
-	GuardrailTrace_traceId = GuardrailTrace.AddMember("traceId", _TraceId)
-
-	GuardrailTrace_inputAssessments = GuardrailTrace.AddMember("inputAssessments", _GuardrailAssessmentList)
-
-	GuardrailTrace_outputAssessments = GuardrailTrace.AddMember("outputAssessments", _GuardrailAssessmentList)
-
-	GuardrailTrace_metadata = GuardrailTrace.AddMember("metadata", Metadata)
-
-	PromptType_PRE_PROCESSING = PromptType.AddMember("PRE_PROCESSING", smithyprelude.Unit)
-
-	PromptType_ORCHESTRATION = PromptType.AddMember("ORCHESTRATION", smithyprelude.Unit)
-
-	PromptType_KNOWLEDGE_BASE_RESPONSE_GENERATION = PromptType.AddMember("KNOWLEDGE_BASE_RESPONSE_GENERATION", smithyprelude.Unit)
-
-	PromptType_POST_PROCESSING = PromptType.AddMember("POST_PROCESSING", smithyprelude.Unit)
-
-	PromptType_ROUTING_CLASSIFIER = PromptType.AddMember("ROUTING_CLASSIFIER", smithyprelude.Unit)
-
-	CreationMode_DEFAULT = CreationMode.AddMember("DEFAULT", smithyprelude.Unit)
-
-	CreationMode_OVERRIDDEN = CreationMode.AddMember("OVERRIDDEN", smithyprelude.Unit)
-
-	_StopSequences_member = _StopSequences.AddMember("member", smithyprelude.String)
-
-	InferenceConfiguration_temperature = InferenceConfiguration.AddMember("temperature", _Temperature)
-
-	InferenceConfiguration_topP = InferenceConfiguration.AddMember("topP", _TopP)
-
-	InferenceConfiguration_topK = InferenceConfiguration.AddMember("topK", _TopK)
-
-	InferenceConfiguration_maximumLength = InferenceConfiguration.AddMember("maximumLength", _MaximumLength)
-
-	InferenceConfiguration_stopSequences = InferenceConfiguration.AddMember("stopSequences", _StopSequences)
-
-	ModelInvocationInput_traceId = ModelInvocationInput.AddMember("traceId", _TraceId)
-
-	ModelInvocationInput_text = ModelInvocationInput.AddMember("text", _PromptText)
-
-	ModelInvocationInput_type = ModelInvocationInput.AddMember("type", PromptType)
-
-	ModelInvocationInput_overrideLambda = ModelInvocationInput.AddMember("overrideLambda", _LambdaArn)
-
-	ModelInvocationInput_promptCreationMode = ModelInvocationInput.AddMember("promptCreationMode", CreationMode)
-
-	ModelInvocationInput_inferenceConfiguration = ModelInvocationInput.AddMember("inferenceConfiguration", InferenceConfiguration)
-
-	ModelInvocationInput_parserMode = ModelInvocationInput.AddMember("parserMode", CreationMode)
-
-	ModelInvocationInput_foundationModel = ModelInvocationInput.AddMember("foundationModel", _ModelIdentifier)
-
-	PreProcessingParsedResponse_rationale = PreProcessingParsedResponse.AddMember("rationale", _RationaleString)
-
-	PreProcessingParsedResponse_isValid = PreProcessingParsedResponse.AddMember("isValid", smithyprelude.Boolean)
-
-	RawResponse_content = RawResponse.AddMember("content", smithyprelude.String)
-
-	ReasoningTextBlock_text = ReasoningTextBlock.AddMember("text", smithyprelude.String)
-
-	ReasoningTextBlock_signature = ReasoningTextBlock.AddMember("signature", smithyprelude.String)
-
-	ReasoningContentBlock_reasoningText = ReasoningContentBlock.AddMember("reasoningText", ReasoningTextBlock)
-
-	ReasoningContentBlock_redactedContent = ReasoningContentBlock.AddMember("redactedContent", smithyprelude.Blob)
-
-	PreProcessingModelInvocationOutput_traceId = PreProcessingModelInvocationOutput.AddMember("traceId", _TraceId)
-
-	PreProcessingModelInvocationOutput_parsedResponse = PreProcessingModelInvocationOutput.AddMember("parsedResponse", PreProcessingParsedResponse)
-
-	PreProcessingModelInvocationOutput_rawResponse = PreProcessingModelInvocationOutput.AddMember("rawResponse", RawResponse)
-
-	PreProcessingModelInvocationOutput_metadata = PreProcessingModelInvocationOutput.AddMember("metadata", Metadata)
-
-	PreProcessingModelInvocationOutput_reasoningContent = PreProcessingModelInvocationOutput.AddMember("reasoningContent", ReasoningContentBlock)
-
-	PreProcessingTrace_modelInvocationInput = PreProcessingTrace.AddMember("modelInvocationInput", ModelInvocationInput)
-
-	PreProcessingTrace_modelInvocationOutput = PreProcessingTrace.AddMember("modelInvocationOutput", PreProcessingModelInvocationOutput)
-
-	Rationale_traceId = Rationale.AddMember("traceId", _TraceId)
-
-	Rationale_text = Rationale.AddMember("text", _RationaleString)
-
-	InvocationType_ACTION_GROUP = InvocationType.AddMember("ACTION_GROUP", smithyprelude.Unit)
-
-	InvocationType_KNOWLEDGE_BASE = InvocationType.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	InvocationType_FINISH = InvocationType.AddMember("FINISH", smithyprelude.Unit)
-
-	InvocationType_ACTION_GROUP_CODE_INTERPRETER = InvocationType.AddMember("ACTION_GROUP_CODE_INTERPRETER", smithyprelude.Unit)
-
-	InvocationType_AGENT_COLLABORATOR = InvocationType.AddMember("AGENT_COLLABORATOR", smithyprelude.Unit)
-
-	KnowledgeBaseLookupInput_text = KnowledgeBaseLookupInput.AddMember("text", _KnowledgeBaseLookupInputString)
-
-	KnowledgeBaseLookupInput_knowledgeBaseId = KnowledgeBaseLookupInput.AddMember("knowledgeBaseId", _TraceKnowledgeBaseId)
-
-	_Files_member = _Files.AddMember("member", smithyprelude.String)
-
-	CodeInterpreterInvocationInput_code = CodeInterpreterInvocationInput.AddMember("code", smithyprelude.String)
-
-	CodeInterpreterInvocationInput_files = CodeInterpreterInvocationInput.AddMember("files", _Files)
-
-	InvocationInput_traceId = InvocationInput.AddMember("traceId", _TraceId)
-
-	InvocationInput_invocationType = InvocationInput.AddMember("invocationType", InvocationType)
-
-	InvocationInput_actionGroupInvocationInput = InvocationInput.AddMember("actionGroupInvocationInput", ActionGroupInvocationInput)
-
-	InvocationInput_knowledgeBaseLookupInput = InvocationInput.AddMember("knowledgeBaseLookupInput", KnowledgeBaseLookupInput)
-
-	InvocationInput_codeInterpreterInvocationInput = InvocationInput.AddMember("codeInterpreterInvocationInput", CodeInterpreterInvocationInput)
-
-	InvocationInput_agentCollaboratorInvocationInput = InvocationInput.AddMember("agentCollaboratorInvocationInput", AgentCollaboratorInvocationInput)
-
-	Type_ACTION_GROUP = Type.AddMember("ACTION_GROUP", smithyprelude.Unit)
-
-	Type_AGENT_COLLABORATOR = Type.AddMember("AGENT_COLLABORATOR", smithyprelude.Unit)
-
-	Type_KNOWLEDGE_BASE = Type.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	Type_FINISH = Type.AddMember("FINISH", smithyprelude.Unit)
-
-	Type_ASK_USER = Type.AddMember("ASK_USER", smithyprelude.Unit)
-
-	Type_REPROMPT = Type.AddMember("REPROMPT", smithyprelude.Unit)
-
-	RetrievalResultContentType_TEXT = RetrievalResultContentType.AddMember("TEXT", smithyprelude.Unit)
-
-	RetrievalResultContentType_IMAGE = RetrievalResultContentType.AddMember("IMAGE", smithyprelude.Unit)
-
-	RetrievalResultContentType_ROW = RetrievalResultContentType.AddMember("ROW", smithyprelude.Unit)
-
-	RetrievalResultContentType_AUDIO = RetrievalResultContentType.AddMember("AUDIO", smithyprelude.Unit)
-
-	RetrievalResultContentType_VIDEO = RetrievalResultContentType.AddMember("VIDEO", smithyprelude.Unit)
-
-	VideoSegment_s3Uri = VideoSegment.AddMember("s3Uri", smithyprelude.String)
-
-	VideoSegment_summary = VideoSegment.AddMember("summary", smithyprelude.String)
-
-	AudioSegment_s3Uri = AudioSegment.AddMember("s3Uri", smithyprelude.String)
-
-	AudioSegment_transcription = AudioSegment.AddMember("transcription", smithyprelude.String)
-
-	RetrievalResultContentColumnType_BLOB = RetrievalResultContentColumnType.AddMember("BLOB", smithyprelude.Unit)
-
-	RetrievalResultContentColumnType_BOOLEAN = RetrievalResultContentColumnType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	RetrievalResultContentColumnType_DOUBLE = RetrievalResultContentColumnType.AddMember("DOUBLE", smithyprelude.Unit)
-
-	RetrievalResultContentColumnType_NULL = RetrievalResultContentColumnType.AddMember("NULL", smithyprelude.Unit)
-
-	RetrievalResultContentColumnType_LONG = RetrievalResultContentColumnType.AddMember("LONG", smithyprelude.Unit)
-
-	RetrievalResultContentColumnType_STRING = RetrievalResultContentColumnType.AddMember("STRING", smithyprelude.Unit)
-
-	RetrievalResultContentColumn_columnName = RetrievalResultContentColumn.AddMember("columnName", smithyprelude.String)
-
-	RetrievalResultContentColumn_columnValue = RetrievalResultContentColumn.AddMember("columnValue", smithyprelude.String)
-
-	RetrievalResultContentColumn_type = RetrievalResultContentColumn.AddMember("type", RetrievalResultContentColumnType)
-
-	_RetrievalResultContentRow_member = _RetrievalResultContentRow.AddMember("member", RetrievalResultContentColumn)
-
-	RetrievalResultContent_type = RetrievalResultContent.AddMember("type", RetrievalResultContentType)
-
-	RetrievalResultContent_text = RetrievalResultContent.AddMember("text", smithyprelude.String)
-
-	RetrievalResultContent_byteContent = RetrievalResultContent.AddMember("byteContent", smithyprelude.String)
-
-	RetrievalResultContent_video = RetrievalResultContent.AddMember("video", VideoSegment)
-
-	RetrievalResultContent_audio = RetrievalResultContent.AddMember("audio", AudioSegment)
-
-	RetrievalResultContent_row = RetrievalResultContent.AddMember("row", _RetrievalResultContentRow)
-
-	RetrievalResultLocationType_S3 = RetrievalResultLocationType.AddMember("S3", smithyprelude.Unit)
-
-	RetrievalResultLocationType_WEB = RetrievalResultLocationType.AddMember("WEB", smithyprelude.Unit)
-
-	RetrievalResultLocationType_CONFLUENCE = RetrievalResultLocationType.AddMember("CONFLUENCE", smithyprelude.Unit)
-
-	RetrievalResultLocationType_SALESFORCE = RetrievalResultLocationType.AddMember("SALESFORCE", smithyprelude.Unit)
-
-	RetrievalResultLocationType_SHAREPOINT = RetrievalResultLocationType.AddMember("SHAREPOINT", smithyprelude.Unit)
-
-	RetrievalResultLocationType_CUSTOM = RetrievalResultLocationType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	RetrievalResultLocationType_KENDRA = RetrievalResultLocationType.AddMember("KENDRA", smithyprelude.Unit)
-
-	RetrievalResultLocationType_SQL = RetrievalResultLocationType.AddMember("SQL", smithyprelude.Unit)
-
-	RetrievalResultLocationType_ONEDRIVE = RetrievalResultLocationType.AddMember("ONEDRIVE", smithyprelude.Unit)
-
-	RetrievalResultLocationType_GOOGLEDRIVE = RetrievalResultLocationType.AddMember("GOOGLEDRIVE", smithyprelude.Unit)
-
-	RetrievalResultS3Location_uri = RetrievalResultS3Location.AddMember("uri", smithyprelude.String)
-
-	RetrievalResultWebLocation_url = RetrievalResultWebLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultConfluenceLocation_url = RetrievalResultConfluenceLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultSalesforceLocation_url = RetrievalResultSalesforceLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultSharePointLocation_url = RetrievalResultSharePointLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultCustomDocumentLocation_id = RetrievalResultCustomDocumentLocation.AddMember("id", smithyprelude.String)
-
-	RetrievalResultKendraDocumentLocation_uri = RetrievalResultKendraDocumentLocation.AddMember("uri", smithyprelude.String)
-
-	RetrievalResultSqlLocation_query = RetrievalResultSqlLocation.AddMember("query", smithyprelude.String)
-
-	RetrievalResultOneDriveLocation_url = RetrievalResultOneDriveLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultGoogleDriveLocation_url = RetrievalResultGoogleDriveLocation.AddMember("url", smithyprelude.String)
-
-	RetrievalResultLocation_type = RetrievalResultLocation.AddMember("type", RetrievalResultLocationType)
-
-	RetrievalResultLocation_s3Location = RetrievalResultLocation.AddMember("s3Location", RetrievalResultS3Location)
-
-	RetrievalResultLocation_webLocation = RetrievalResultLocation.AddMember("webLocation", RetrievalResultWebLocation)
-
-	RetrievalResultLocation_confluenceLocation = RetrievalResultLocation.AddMember("confluenceLocation", RetrievalResultConfluenceLocation)
-
-	RetrievalResultLocation_salesforceLocation = RetrievalResultLocation.AddMember("salesforceLocation", RetrievalResultSalesforceLocation)
-
-	RetrievalResultLocation_sharePointLocation = RetrievalResultLocation.AddMember("sharePointLocation", RetrievalResultSharePointLocation)
-
-	RetrievalResultLocation_customDocumentLocation = RetrievalResultLocation.AddMember("customDocumentLocation", RetrievalResultCustomDocumentLocation)
-
-	RetrievalResultLocation_kendraDocumentLocation = RetrievalResultLocation.AddMember("kendraDocumentLocation", RetrievalResultKendraDocumentLocation)
-
-	RetrievalResultLocation_sqlLocation = RetrievalResultLocation.AddMember("sqlLocation", RetrievalResultSqlLocation)
-
-	RetrievalResultLocation_oneDriveLocation = RetrievalResultLocation.AddMember("oneDriveLocation", RetrievalResultOneDriveLocation)
-
-	RetrievalResultLocation_googleDriveLocation = RetrievalResultLocation.AddMember("googleDriveLocation", RetrievalResultGoogleDriveLocation)
-
-	_RetrievalResultMetadata_key = _RetrievalResultMetadata.AddMember("key", _RetrievalResultMetadataKey)
-
-	_RetrievalResultMetadata_value = _RetrievalResultMetadata.AddMember("value", _RetrievalResultMetadataValue)
-
-	RetrievedReference_content = RetrievedReference.AddMember("content", RetrievalResultContent)
-
-	RetrievedReference_location = RetrievedReference.AddMember("location", RetrievalResultLocation)
-
-	RetrievedReference_metadata = RetrievedReference.AddMember("metadata", _RetrievalResultMetadata)
-
-	_RetrievedReferences_member = _RetrievedReferences.AddMember("member", RetrievedReference)
-
-	KnowledgeBaseLookupOutput_retrievedReferences = KnowledgeBaseLookupOutput.AddMember("retrievedReferences", _RetrievedReferences)
-
-	KnowledgeBaseLookupOutput_metadata = KnowledgeBaseLookupOutput.AddMember("metadata", Metadata)
-
-	FinalResponse_text = FinalResponse.AddMember("text", _FinalResponseString)
-
-	FinalResponse_metadata = FinalResponse.AddMember("metadata", Metadata)
-
-	Source_ACTION_GROUP = Source.AddMember("ACTION_GROUP", smithyprelude.Unit)
-
-	Source_KNOWLEDGE_BASE = Source.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	Source_PARSER = Source.AddMember("PARSER", smithyprelude.Unit)
-
-	RepromptResponse_text = RepromptResponse.AddMember("text", smithyprelude.String)
-
-	RepromptResponse_source = RepromptResponse.AddMember("source", Source)
-
-	CodeInterpreterInvocationOutput_executionOutput = CodeInterpreterInvocationOutput.AddMember("executionOutput", smithyprelude.String)
-
-	CodeInterpreterInvocationOutput_executionError = CodeInterpreterInvocationOutput.AddMember("executionError", smithyprelude.String)
-
-	CodeInterpreterInvocationOutput_files = CodeInterpreterInvocationOutput.AddMember("files", _Files)
-
-	CodeInterpreterInvocationOutput_executionTimeout = CodeInterpreterInvocationOutput.AddMember("executionTimeout", smithyprelude.Boolean)
-
-	CodeInterpreterInvocationOutput_metadata = CodeInterpreterInvocationOutput.AddMember("metadata", Metadata)
-
-	Observation_traceId = Observation.AddMember("traceId", _TraceId)
-
-	Observation_type = Observation.AddMember("type", Type)
-
-	Observation_actionGroupInvocationOutput = Observation.AddMember("actionGroupInvocationOutput", ActionGroupInvocationOutput)
-
-	Observation_agentCollaboratorInvocationOutput = Observation.AddMember("agentCollaboratorInvocationOutput", AgentCollaboratorInvocationOutput)
-
-	Observation_knowledgeBaseLookupOutput = Observation.AddMember("knowledgeBaseLookupOutput", KnowledgeBaseLookupOutput)
-
-	Observation_finalResponse = Observation.AddMember("finalResponse", FinalResponse)
-
-	Observation_repromptResponse = Observation.AddMember("repromptResponse", RepromptResponse)
-
-	Observation_codeInterpreterInvocationOutput = Observation.AddMember("codeInterpreterInvocationOutput", CodeInterpreterInvocationOutput)
-
-	OrchestrationModelInvocationOutput_traceId = OrchestrationModelInvocationOutput.AddMember("traceId", _TraceId)
-
-	OrchestrationModelInvocationOutput_rawResponse = OrchestrationModelInvocationOutput.AddMember("rawResponse", RawResponse)
-
-	OrchestrationModelInvocationOutput_metadata = OrchestrationModelInvocationOutput.AddMember("metadata", Metadata)
-
-	OrchestrationModelInvocationOutput_reasoningContent = OrchestrationModelInvocationOutput.AddMember("reasoningContent", ReasoningContentBlock)
-
-	OrchestrationTrace_rationale = OrchestrationTrace.AddMember("rationale", Rationale)
-
-	OrchestrationTrace_invocationInput = OrchestrationTrace.AddMember("invocationInput", InvocationInput)
-
-	OrchestrationTrace_observation = OrchestrationTrace.AddMember("observation", Observation)
-
-	OrchestrationTrace_modelInvocationInput = OrchestrationTrace.AddMember("modelInvocationInput", ModelInvocationInput)
-
-	OrchestrationTrace_modelInvocationOutput = OrchestrationTrace.AddMember("modelInvocationOutput", OrchestrationModelInvocationOutput)
-
-	PostProcessingParsedResponse_text = PostProcessingParsedResponse.AddMember("text", _OutputString)
-
-	PostProcessingModelInvocationOutput_traceId = PostProcessingModelInvocationOutput.AddMember("traceId", _TraceId)
-
-	PostProcessingModelInvocationOutput_parsedResponse = PostProcessingModelInvocationOutput.AddMember("parsedResponse", PostProcessingParsedResponse)
-
-	PostProcessingModelInvocationOutput_rawResponse = PostProcessingModelInvocationOutput.AddMember("rawResponse", RawResponse)
-
-	PostProcessingModelInvocationOutput_metadata = PostProcessingModelInvocationOutput.AddMember("metadata", Metadata)
-
-	PostProcessingModelInvocationOutput_reasoningContent = PostProcessingModelInvocationOutput.AddMember("reasoningContent", ReasoningContentBlock)
-
-	PostProcessingTrace_modelInvocationInput = PostProcessingTrace.AddMember("modelInvocationInput", ModelInvocationInput)
-
-	PostProcessingTrace_modelInvocationOutput = PostProcessingTrace.AddMember("modelInvocationOutput", PostProcessingModelInvocationOutput)
-
-	RoutingClassifierModelInvocationOutput_traceId = RoutingClassifierModelInvocationOutput.AddMember("traceId", _TraceId)
-
-	RoutingClassifierModelInvocationOutput_rawResponse = RoutingClassifierModelInvocationOutput.AddMember("rawResponse", RawResponse)
-
-	RoutingClassifierModelInvocationOutput_metadata = RoutingClassifierModelInvocationOutput.AddMember("metadata", Metadata)
-
-	RoutingClassifierTrace_invocationInput = RoutingClassifierTrace.AddMember("invocationInput", InvocationInput)
-
-	RoutingClassifierTrace_observation = RoutingClassifierTrace.AddMember("observation", Observation)
-
-	RoutingClassifierTrace_modelInvocationInput = RoutingClassifierTrace.AddMember("modelInvocationInput", ModelInvocationInput)
-
-	RoutingClassifierTrace_modelInvocationOutput = RoutingClassifierTrace.AddMember("modelInvocationOutput", RoutingClassifierModelInvocationOutput)
-
-	FailureTrace_traceId = FailureTrace.AddMember("traceId", _TraceId)
-
-	FailureTrace_failureReason = FailureTrace.AddMember("failureReason", _FailureReasonString)
-
-	FailureTrace_failureCode = FailureTrace.AddMember("failureCode", smithyprelude.Integer)
-
-	FailureTrace_metadata = FailureTrace.AddMember("metadata", Metadata)
-
-	CustomOrchestrationTraceEvent_text = CustomOrchestrationTraceEvent.AddMember("text", smithyprelude.String)
-
-	CustomOrchestrationTrace_traceId = CustomOrchestrationTrace.AddMember("traceId", _TraceId)
-
-	CustomOrchestrationTrace_event = CustomOrchestrationTrace.AddMember("event", CustomOrchestrationTraceEvent)
-
-	Trace_guardrailTrace = Trace.AddMember("guardrailTrace", GuardrailTrace)
-
-	Trace_preProcessingTrace = Trace.AddMember("preProcessingTrace", PreProcessingTrace)
-
-	Trace_orchestrationTrace = Trace.AddMember("orchestrationTrace", OrchestrationTrace)
-
-	Trace_postProcessingTrace = Trace.AddMember("postProcessingTrace", PostProcessingTrace)
-
-	Trace_routingClassifierTrace = Trace.AddMember("routingClassifierTrace", RoutingClassifierTrace)
-
-	Trace_failureTrace = Trace.AddMember("failureTrace", FailureTrace)
-
-	Trace_customOrchestrationTrace = Trace.AddMember("customOrchestrationTrace", CustomOrchestrationTrace)
-
-	Caller_agentAliasArn = Caller.AddMember("agentAliasArn", _AgentAliasArn)
-
-	_CallerChain_member = _CallerChain.AddMember("member", Caller)
-
-	TracePart_sessionId = TracePart.AddMember("sessionId", _SessionId)
-
-	TracePart_trace = TracePart.AddMember("trace", Trace)
-
-	TracePart_callerChain = TracePart.AddMember("callerChain", _CallerChain)
-
-	TracePart_eventTime = TracePart.AddMember("eventTime", _DateTimestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	TracePart_collaboratorName = TracePart.AddMember("collaboratorName", _Name)
-
-	TracePart_agentId = TracePart.AddMember("agentId", _AgentId)
-
-	TracePart_agentAliasId = TracePart.AddMember("agentAliasId", _AgentAliasId)
-
-	TracePart_agentVersion = TracePart.AddMember("agentVersion", _AgentVersion)
-
-	_AgentTraces_member = _AgentTraces.AddMember("member", TracePart)
-
-	AnalyzePromptEvent_message = AnalyzePromptEvent.AddMember("message", smithyprelude.String)
-
-	AttributeType_STRING = AttributeType.AddMember("STRING", smithyprelude.Unit)
-
-	AttributeType_NUMBER = AttributeType.AddMember("NUMBER", smithyprelude.Unit)
-
-	AttributeType_BOOLEAN = AttributeType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	AttributeType_STRING_LIST = AttributeType.AddMember("STRING_LIST", smithyprelude.Unit)
-
-	Span_start = Span.AddMember("start", smithyprelude.Integer)
-
-	Span_end = Span.AddMember("end", smithyprelude.Integer)
-
-	TextResponsePart_text = TextResponsePart.AddMember("text", smithyprelude.String)
-
-	TextResponsePart_span = TextResponsePart.AddMember("span", Span)
-
-	GeneratedResponsePart_textResponsePart = GeneratedResponsePart.AddMember("textResponsePart", TextResponsePart)
-
-	Citation_generatedResponsePart = Citation.AddMember("generatedResponsePart", GeneratedResponsePart)
-
-	Citation_retrievedReferences = Citation.AddMember("retrievedReferences", _RetrievedReferences)
-
-	_Citations_member = _Citations.AddMember("member", Citation)
-
-	Attribution_citations = Attribution.AddMember("citations", _Citations)
-
-	PerformanceConfigLatency_STANDARD = PerformanceConfigLatency.AddMember("STANDARD", smithyprelude.Unit)
-
-	PerformanceConfigLatency_OPTIMIZED = PerformanceConfigLatency.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	PerformanceConfiguration_latency = PerformanceConfiguration.AddMember("latency", PerformanceConfigLatency)
-
-	BedrockModelConfigurations_performanceConfig = BedrockModelConfigurations.AddMember("performanceConfig", PerformanceConfiguration)
-
-	BedrockRerankingModelConfiguration_modelArn = BedrockRerankingModelConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	BedrockRerankingModelConfiguration_additionalModelRequestFields = BedrockRerankingModelConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	BedrockRerankingConfiguration_numberOfResults = BedrockRerankingConfiguration.AddMember("numberOfResults", smithyprelude.Integer)
-
-	BedrockRerankingConfiguration_modelConfiguration = BedrockRerankingConfiguration.AddMember("modelConfiguration", BedrockRerankingModelConfiguration)
-
-	ImageFormat_PNG = ImageFormat.AddMember("PNG", smithyprelude.Unit)
-
-	ImageFormat_JPEG = ImageFormat.AddMember("JPEG", smithyprelude.Unit)
-
-	ImageFormat_GIF = ImageFormat.AddMember("GIF", smithyprelude.Unit)
-
-	ImageFormat_WEBP = ImageFormat.AddMember("WEBP", smithyprelude.Unit)
-
-	S3Location_uri = S3Location.AddMember("uri", _S3Uri)
-
-	ImageSource_bytes = ImageSource.AddMember("bytes", smithyprelude.Blob)
-
-	ImageSource_s3Location = ImageSource.AddMember("s3Location", S3Location)
-
-	ImageBlock_format = ImageBlock.AddMember("format", ImageFormat)
-
-	ImageBlock_source = ImageBlock.AddMember("source", ImageSource)
-
-	BedrockSessionContentBlock_text = BedrockSessionContentBlock.AddMember("text", smithyprelude.String)
-
-	BedrockSessionContentBlock_image = BedrockSessionContentBlock.AddMember("image", ImageBlock)
-
-	_BedrockSessionContentBlocks_member = _BedrockSessionContentBlocks.AddMember("member", BedrockSessionContentBlock)
-
-	ByteContentDoc_identifier = ByteContentDoc.AddMember("identifier", _Identifier)
-
-	ByteContentDoc_contentType = ByteContentDoc.AddMember("contentType", _ContentType)
-
-	ByteContentDoc_data = ByteContentDoc.AddMember("data", _ByteContentBlob)
-
-	ByteContentFile_mediaType = ByteContentFile.AddMember("mediaType", _MimeType)
-
-	ByteContentFile_data = ByteContentFile.AddMember("data", _ByteContentBlob)
-
-	CitationEvent_citation = CitationEvent.AddMember("citation", Citation)
-
-	CitationEvent_generatedResponsePart = CitationEvent.AddMember("generatedResponsePart", GeneratedResponsePart)
-
-	CitationEvent_retrievedReferences = CitationEvent.AddMember("retrievedReferences", _RetrievedReferences)
-
-	SearchType_HYBRID = SearchType.AddMember("HYBRID", smithyprelude.Unit)
-
-	SearchType_SEMANTIC = SearchType.AddMember("SEMANTIC", smithyprelude.Unit)
-
-	VectorSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL = VectorSearchRerankingConfigurationType.AddMember("BEDROCK_RERANKING_MODEL", smithyprelude.Unit)
-
-	VectorSearchBedrockRerankingModelConfiguration_modelArn = VectorSearchBedrockRerankingModelConfiguration.AddMember("modelArn", _BedrockRerankingModelArn)
-
-	VectorSearchBedrockRerankingModelConfiguration_additionalModelRequestFields = VectorSearchBedrockRerankingModelConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	RerankingMetadataSelectionMode_SELECTIVE = RerankingMetadataSelectionMode.AddMember("SELECTIVE", smithyprelude.Unit)
-
-	RerankingMetadataSelectionMode_ALL = RerankingMetadataSelectionMode.AddMember("ALL", smithyprelude.Unit)
-
-	FieldForReranking_fieldName = FieldForReranking.AddMember("fieldName", smithyprelude.String)
-
-	_FieldsForReranking_member = _FieldsForReranking.AddMember("member", FieldForReranking)
-
-	RerankingMetadataSelectiveModeConfiguration_fieldsToInclude = RerankingMetadataSelectiveModeConfiguration.AddMember("fieldsToInclude", _FieldsForReranking)
-
-	RerankingMetadataSelectiveModeConfiguration_fieldsToExclude = RerankingMetadataSelectiveModeConfiguration.AddMember("fieldsToExclude", _FieldsForReranking)
-
-	MetadataConfigurationForReranking_selectionMode = MetadataConfigurationForReranking.AddMember("selectionMode", RerankingMetadataSelectionMode)
-
-	MetadataConfigurationForReranking_selectiveModeConfiguration = MetadataConfigurationForReranking.AddMember("selectiveModeConfiguration", RerankingMetadataSelectiveModeConfiguration)
-
-	VectorSearchBedrockRerankingConfiguration_modelConfiguration = VectorSearchBedrockRerankingConfiguration.AddMember("modelConfiguration", VectorSearchBedrockRerankingModelConfiguration)
-
-	VectorSearchBedrockRerankingConfiguration_numberOfRerankedResults = VectorSearchBedrockRerankingConfiguration.AddMember("numberOfRerankedResults", smithyprelude.Integer)
-
-	VectorSearchBedrockRerankingConfiguration_metadataConfiguration = VectorSearchBedrockRerankingConfiguration.AddMember("metadataConfiguration", MetadataConfigurationForReranking)
-
-	VectorSearchRerankingConfiguration_type = VectorSearchRerankingConfiguration.AddMember("type", VectorSearchRerankingConfigurationType)
-
-	VectorSearchRerankingConfiguration_bedrockRerankingConfiguration = VectorSearchRerankingConfiguration.AddMember("bedrockRerankingConfiguration", VectorSearchBedrockRerankingConfiguration)
-
-	MetadataAttributeSchema_key = MetadataAttributeSchema.AddMember("key", smithyprelude.String)
-
-	MetadataAttributeSchema_type = MetadataAttributeSchema.AddMember("type", AttributeType)
-
-	MetadataAttributeSchema_description = MetadataAttributeSchema.AddMember("description", smithyprelude.String)
-
-	_MetadataAttributeSchemaList_member = _MetadataAttributeSchemaList.AddMember("member", MetadataAttributeSchema)
-
-	ImplicitFilterConfiguration_metadataAttributes = ImplicitFilterConfiguration.AddMember("metadataAttributes", _MetadataAttributeSchemaList)
-
-	ImplicitFilterConfiguration_modelArn = ImplicitFilterConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	KnowledgeBaseVectorSearchConfiguration_numberOfResults = KnowledgeBaseVectorSearchConfiguration.AddMember("numberOfResults", smithyprelude.Integer)
-
-	KnowledgeBaseVectorSearchConfiguration_overrideSearchType = KnowledgeBaseVectorSearchConfiguration.AddMember("overrideSearchType", SearchType)
-
-	KnowledgeBaseVectorSearchConfiguration_filter = KnowledgeBaseVectorSearchConfiguration.AddMember("filter", RetrievalFilter)
-
-	KnowledgeBaseVectorSearchConfiguration_rerankingConfiguration = KnowledgeBaseVectorSearchConfiguration.AddMember("rerankingConfiguration", VectorSearchRerankingConfiguration)
-
-	KnowledgeBaseVectorSearchConfiguration_implicitFilterConfiguration = KnowledgeBaseVectorSearchConfiguration.AddMember("implicitFilterConfiguration", ImplicitFilterConfiguration)
-
-	RerankingModelType_CUSTOM = RerankingModelType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	RerankingModelType_MANAGED = RerankingModelType.AddMember("MANAGED", smithyprelude.Unit)
-
-	RerankingModelType_NONE = RerankingModelType.AddMember("NONE", smithyprelude.Unit)
-
-	ManagedSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL = ManagedSearchRerankingConfigurationType.AddMember("BEDROCK_RERANKING_MODEL", smithyprelude.Unit)
-
-	ManagedSearchBedrockRerankingModelConfiguration_modelArn = ManagedSearchBedrockRerankingModelConfiguration.AddMember("modelArn", _BedrockRerankingModelArn)
-
-	ManagedSearchBedrockRerankingModelConfiguration_additionalModelRequestFields = ManagedSearchBedrockRerankingModelConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	ManagedSearchBedrockRerankingConfiguration_modelConfiguration = ManagedSearchBedrockRerankingConfiguration.AddMember("modelConfiguration", ManagedSearchBedrockRerankingModelConfiguration)
-
-	ManagedSearchBedrockRerankingConfiguration_numberOfRerankedResults = ManagedSearchBedrockRerankingConfiguration.AddMember("numberOfRerankedResults", smithyprelude.Integer)
-
-	ManagedSearchBedrockRerankingConfiguration_metadataConfiguration = ManagedSearchBedrockRerankingConfiguration.AddMember("metadataConfiguration", MetadataConfigurationForReranking)
-
-	ManagedSearchRerankingConfiguration_type = ManagedSearchRerankingConfiguration.AddMember("type", ManagedSearchRerankingConfigurationType)
-
-	ManagedSearchRerankingConfiguration_bedrockRerankingConfiguration = ManagedSearchRerankingConfiguration.AddMember("bedrockRerankingConfiguration", ManagedSearchBedrockRerankingConfiguration)
-
-	ManagedSearchConfiguration_numberOfResults = ManagedSearchConfiguration.AddMember("numberOfResults", smithyprelude.Integer)
-
-	ManagedSearchConfiguration_filter = ManagedSearchConfiguration.AddMember("filter", RetrievalFilter)
-
-	ManagedSearchConfiguration_rerankingModelType = ManagedSearchConfiguration.AddMember("rerankingModelType", RerankingModelType)
-
-	ManagedSearchConfiguration_rerankingConfiguration = ManagedSearchConfiguration.AddMember("rerankingConfiguration", ManagedSearchRerankingConfiguration)
-
-	KnowledgeBaseRetrievalConfiguration_vectorSearchConfiguration = KnowledgeBaseRetrievalConfiguration.AddMember("vectorSearchConfiguration", KnowledgeBaseVectorSearchConfiguration)
-
-	KnowledgeBaseRetrievalConfiguration_managedSearchConfiguration = KnowledgeBaseRetrievalConfiguration.AddMember("managedSearchConfiguration", ManagedSearchConfiguration)
-
-	KnowledgeBase_knowledgeBaseId = KnowledgeBase.AddMember("knowledgeBaseId", _KnowledgeBaseId)
-
-	KnowledgeBase_description = KnowledgeBase.AddMember("description", _ResourceDescription)
-
-	KnowledgeBase_retrievalConfiguration = KnowledgeBase.AddMember("retrievalConfiguration", KnowledgeBaseRetrievalConfiguration)
-
-	_KnowledgeBases_member = _KnowledgeBases.AddMember("member", KnowledgeBase)
-
-	GuardrailConfigurationWithArn_guardrailIdentifier = GuardrailConfigurationWithArn.AddMember("guardrailIdentifier", _GuardrailIdentifierWithArn)
-
-	GuardrailConfigurationWithArn_guardrailVersion = GuardrailConfigurationWithArn.AddMember("guardrailVersion", _GuardrailVersion)
-
-	PromptState_ENABLED = PromptState.AddMember("ENABLED", smithyprelude.Unit)
-
-	PromptState_DISABLED = PromptState.AddMember("DISABLED", smithyprelude.Unit)
-
-	PromptConfiguration_promptType = PromptConfiguration.AddMember("promptType", PromptType)
-
-	PromptConfiguration_promptCreationMode = PromptConfiguration.AddMember("promptCreationMode", CreationMode)
-
-	PromptConfiguration_promptState = PromptConfiguration.AddMember("promptState", PromptState)
-
-	PromptConfiguration_basePromptTemplate = PromptConfiguration.AddMember("basePromptTemplate", _BasePromptTemplate)
-
-	PromptConfiguration_inferenceConfiguration = PromptConfiguration.AddMember("inferenceConfiguration", InferenceConfiguration)
-
-	PromptConfiguration_parserMode = PromptConfiguration.AddMember("parserMode", CreationMode)
-
-	PromptConfiguration_foundationModel = PromptConfiguration.AddMember("foundationModel", _ModelIdentifier)
-
-	PromptConfiguration_additionalModelRequestFields = PromptConfiguration.AddMember("additionalModelRequestFields", smithyprelude.Document)
-
-	_PromptConfigurations_member = _PromptConfigurations.AddMember("member", PromptConfiguration)
-
-	PromptOverrideConfiguration_promptConfigurations = PromptOverrideConfiguration.AddMember("promptConfigurations", _PromptConfigurations)
-
-	PromptOverrideConfiguration_overrideLambda = PromptOverrideConfiguration.AddMember("overrideLambda", _LambdaResourceArn)
-
-	RelayConversationHistory_TO_COLLABORATOR = RelayConversationHistory.AddMember("TO_COLLABORATOR", smithyprelude.Unit)
-
-	RelayConversationHistory_DISABLED = RelayConversationHistory.AddMember("DISABLED", smithyprelude.Unit)
-
-	CollaboratorConfiguration_collaboratorName = CollaboratorConfiguration.AddMember("collaboratorName", _Name)
-
-	CollaboratorConfiguration_collaboratorInstruction = CollaboratorConfiguration.AddMember("collaboratorInstruction", _CollaborationInstruction)
-
-	CollaboratorConfiguration_agentAliasArn = CollaboratorConfiguration.AddMember("agentAliasArn", _AgentAliasArn)
-
-	CollaboratorConfiguration_relayConversationHistory = CollaboratorConfiguration.AddMember("relayConversationHistory", RelayConversationHistory)
-
-	_CollaboratorConfigurations_member = _CollaboratorConfigurations.AddMember("member", CollaboratorConfiguration)
-
-	Collaborator_customerEncryptionKeyArn = Collaborator.AddMember("customerEncryptionKeyArn", _KmsKeyArn)
-
-	Collaborator_foundationModel = Collaborator.AddMember("foundationModel", _ModelIdentifier)
-
-	Collaborator_instruction = Collaborator.AddMember("instruction", _Instruction)
-
-	Collaborator_idleSessionTTLInSeconds = Collaborator.AddMember("idleSessionTTLInSeconds", _SessionTTL)
-
-	Collaborator_actionGroups = Collaborator.AddMember("actionGroups", _AgentActionGroups)
-
-	Collaborator_knowledgeBases = Collaborator.AddMember("knowledgeBases", _KnowledgeBases)
-
-	Collaborator_guardrailConfiguration = Collaborator.AddMember("guardrailConfiguration", GuardrailConfigurationWithArn)
-
-	Collaborator_promptOverrideConfiguration = Collaborator.AddMember("promptOverrideConfiguration", PromptOverrideConfiguration)
-
-	Collaborator_agentCollaboration = Collaborator.AddMember("agentCollaboration", AgentCollaboration)
-
-	Collaborator_collaboratorConfigurations = Collaborator.AddMember("collaboratorConfigurations", _CollaboratorConfigurations)
-
-	Collaborator_agentName = Collaborator.AddMember("agentName", _Name)
-
-	_Collaborators_member = _Collaborators.AddMember("member", Collaborator)
-
-	SatisfiedCondition_conditionName = SatisfiedCondition.AddMember("conditionName", smithyprelude.String)
-
-	_SatisfiedConditions_member = _SatisfiedConditions.AddMember("member", SatisfiedCondition)
-
-	ConditionResultEvent_nodeName = ConditionResultEvent.AddMember("nodeName", _NodeName)
-
-	ConditionResultEvent_timestamp = ConditionResultEvent.AddMember("timestamp", _DateTimestamp)
-
-	ConditionResultEvent_satisfiedConditions = ConditionResultEvent.AddMember("satisfiedConditions", _SatisfiedConditions)
-
-	ContentBlock_text = ContentBlock.AddMember("text", smithyprelude.String)
-
-	_ContentBlocks_member = _ContentBlocks.AddMember("member", ContentBlock)
-
-	Message_role = Message.AddMember("role", ConversationRole)
-
-	Message_content = Message.AddMember("content", _ContentBlocks)
-
-	_Messages_member = _Messages.AddMember("member", Message)
-
-	ConversationHistory_messages = ConversationHistory.AddMember("messages", _Messages)
-
-	OrchestrationExecutor_lambda = OrchestrationExecutor.AddMember("lambda", _LambdaArn)
-
-	CustomOrchestration_executor = CustomOrchestration.AddMember("executor", OrchestrationExecutor)
-
-	DocumentAclMemberRelation_AND = DocumentAclMemberRelation.AddMember("AND", smithyprelude.Unit)
-
-	DocumentAclMemberRelation_OR = DocumentAclMemberRelation.AddMember("OR", smithyprelude.Unit)
-
-	DocumentAclMembershipType_KNOWLEDGE_BASE = DocumentAclMembershipType.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	DocumentAclMembershipType_DATA_SOURCE = DocumentAclMembershipType.AddMember("DATA_SOURCE", smithyprelude.Unit)
-
-	DocumentAclUser_id = DocumentAclUser.AddMember("id", smithyprelude.String)
-
-	DocumentAclUser_type = DocumentAclUser.AddMember("type", DocumentAclMembershipType)
-
-	_DocumentAclUserList_member = _DocumentAclUserList.AddMember("member", DocumentAclUser)
-
-	DocumentAclGroup_id = DocumentAclGroup.AddMember("id", smithyprelude.String)
-
-	DocumentAclGroup_type = DocumentAclGroup.AddMember("type", DocumentAclMembershipType)
-
-	_DocumentAclGroupList_member = _DocumentAclGroupList.AddMember("member", DocumentAclGroup)
-
-	DocumentAclCondition_conditionOperator = DocumentAclCondition.AddMember("conditionOperator", DocumentAclMemberRelation)
-
-	DocumentAclCondition_users = DocumentAclCondition.AddMember("users", _DocumentAclUserList)
-
-	DocumentAclCondition_groups = DocumentAclCondition.AddMember("groups", _DocumentAclGroupList)
-
-	_DocumentAclConditionList_member = _DocumentAclConditionList.AddMember("member", DocumentAclCondition)
-
-	DocumentAclMembership_memberRelation = DocumentAclMembership.AddMember("memberRelation", DocumentAclMemberRelation)
-
-	DocumentAclMembership_conditions = DocumentAclMembership.AddMember("conditions", _DocumentAclConditionList)
-
-	DocumentAcl_allowList = DocumentAcl.AddMember("allowList", DocumentAclMembership)
-
-	DocumentAcl_denyList = DocumentAcl.AddMember("denyList", DocumentAclMembership)
-
-	DocumentOutputFormat_RAW = DocumentOutputFormat.AddMember("RAW", smithyprelude.Unit)
-
-	DocumentOutputFormat_EXTRACTED = DocumentOutputFormat.AddMember("EXTRACTED", smithyprelude.Unit)
-
-	ExternalSourceType_S3 = ExternalSourceType.AddMember("S3", smithyprelude.Unit)
-
-	ExternalSourceType_BYTE_CONTENT = ExternalSourceType.AddMember("BYTE_CONTENT", smithyprelude.Unit)
-
-	S3ObjectDoc_uri = S3ObjectDoc.AddMember("uri", _S3Uri)
-
-	ExternalSource_sourceType = ExternalSource.AddMember("sourceType", ExternalSourceType)
-
-	ExternalSource_s3Location = ExternalSource.AddMember("s3Location", S3ObjectDoc)
-
-	ExternalSource_byteContent = ExternalSource.AddMember("byteContent", ByteContentDoc)
-
-	_ExternalSources_member = _ExternalSources.AddMember("member", ExternalSource)
-
-	PromptTemplate_textPromptTemplate = PromptTemplate.AddMember("textPromptTemplate", _TextPromptTemplate)
-
-	GuardrailConfiguration_guardrailId = GuardrailConfiguration.AddMember("guardrailId", smithyprelude.String)
-
-	GuardrailConfiguration_guardrailVersion = GuardrailConfiguration.AddMember("guardrailVersion", smithyprelude.String)
-
-	_RAGStopSequences_member = _RAGStopSequences.AddMember("member", smithyprelude.String)
-
-	TextInferenceConfig_temperature = TextInferenceConfig.AddMember("temperature", _Temperature)
-
-	TextInferenceConfig_topP = TextInferenceConfig.AddMember("topP", _TopP)
-
-	TextInferenceConfig_maxTokens = TextInferenceConfig.AddMember("maxTokens", _MaxTokens)
-
-	TextInferenceConfig_stopSequences = TextInferenceConfig.AddMember("stopSequences", _RAGStopSequences)
-
-	InferenceConfig_textInferenceConfig = InferenceConfig.AddMember("textInferenceConfig", TextInferenceConfig)
-
-	ExternalSourcesGenerationConfiguration_promptTemplate = ExternalSourcesGenerationConfiguration.AddMember("promptTemplate", PromptTemplate)
-
-	ExternalSourcesGenerationConfiguration_guardrailConfiguration = ExternalSourcesGenerationConfiguration.AddMember("guardrailConfiguration", GuardrailConfiguration)
-
-	ExternalSourcesGenerationConfiguration_inferenceConfig = ExternalSourcesGenerationConfiguration.AddMember("inferenceConfig", InferenceConfig)
-
-	ExternalSourcesGenerationConfiguration_additionalModelRequestFields = ExternalSourcesGenerationConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	ExternalSourcesGenerationConfiguration_performanceConfig = ExternalSourcesGenerationConfiguration.AddMember("performanceConfig", PerformanceConfiguration)
-
-	ExternalSourcesRetrieveAndGenerateConfiguration_modelArn = ExternalSourcesRetrieveAndGenerateConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	ExternalSourcesRetrieveAndGenerateConfiguration_sources = ExternalSourcesRetrieveAndGenerateConfiguration.AddMember("sources", _ExternalSources)
-
-	ExternalSourcesRetrieveAndGenerateConfiguration_generationConfiguration = ExternalSourcesRetrieveAndGenerateConfiguration.AddMember("generationConfiguration", ExternalSourcesGenerationConfiguration)
-
-	OutputFile_name = OutputFile.AddMember("name", smithyprelude.String)
-
-	OutputFile_type = OutputFile.AddMember("type", _MimeType)
-
-	OutputFile_bytes = OutputFile.AddMember("bytes", _FileBody)
-
-	_OutputFiles_member = _OutputFiles.AddMember("member", OutputFile)
-
-	FilePart_files = FilePart.AddMember("files", _OutputFiles)
-
-	FileSourceType_S3 = FileSourceType.AddMember("S3", smithyprelude.Unit)
-
-	FileSourceType_BYTE_CONTENT = FileSourceType.AddMember("BYTE_CONTENT", smithyprelude.Unit)
-
-	S3ObjectFile_uri = S3ObjectFile.AddMember("uri", _S3Uri)
-
-	FileSource_sourceType = FileSource.AddMember("sourceType", FileSourceType)
-
-	FileSource_s3Location = FileSource.AddMember("s3Location", S3ObjectFile)
-
-	FileSource_byteContent = FileSource.AddMember("byteContent", ByteContentFile)
-
-	FileUseCase_CODE_INTERPRETER = FileUseCase.AddMember("CODE_INTERPRETER", smithyprelude.Unit)
-
-	FileUseCase_CHAT = FileUseCase.AddMember("CHAT", smithyprelude.Unit)
-
-	FlowCompletionReason_SUCCESS = FlowCompletionReason.AddMember("SUCCESS", smithyprelude.Unit)
-
-	FlowCompletionReason_INPUT_REQUIRED = FlowCompletionReason.AddMember("INPUT_REQUIRED", smithyprelude.Unit)
-
-	FlowCompletionEvent_completionReason = FlowCompletionEvent.AddMember("completionReason", FlowCompletionReason)
-
-	FlowControlNodeType_ITERATOR = FlowControlNodeType.AddMember("ITERATOR", smithyprelude.Unit)
-
-	FlowControlNodeType_LOOP = FlowControlNodeType.AddMember("LOOP", smithyprelude.Unit)
-
-	FlowErrorCode_VALIDATION = FlowErrorCode.AddMember("VALIDATION", smithyprelude.Unit)
-
-	FlowErrorCode_INTERNAL_SERVER = FlowErrorCode.AddMember("INTERNAL_SERVER", smithyprelude.Unit)
-
-	FlowErrorCode_NODE_EXECUTION_FAILED = FlowErrorCode.AddMember("NODE_EXECUTION_FAILED", smithyprelude.Unit)
-
-	FlowExecutionContent_document = FlowExecutionContent.AddMember("document", smithyprelude.Document)
-
-	FlowExecutionErrorType_TIMED_OUT = FlowExecutionErrorType.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	FlowExecutionError_nodeName = FlowExecutionError.AddMember("nodeName", _NodeName)
-
-	FlowExecutionError_error = FlowExecutionError.AddMember("error", FlowExecutionErrorType)
-
-	FlowExecutionError_message = FlowExecutionError.AddMember("message", smithyprelude.String)
-
-	_FlowExecutionErrors_member = _FlowExecutionErrors.AddMember("member", FlowExecutionError)
-
-	FlowInputField_name = FlowInputField.AddMember("name", _NodeInputName)
-
-	FlowInputField_content = FlowInputField.AddMember("content", FlowExecutionContent)
-
-	_FlowInputFields_member = _FlowInputFields.AddMember("member", FlowInputField)
-
-	FlowExecutionInputEvent_nodeName = FlowExecutionInputEvent.AddMember("nodeName", _NodeName)
-
-	FlowExecutionInputEvent_timestamp = FlowExecutionInputEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowExecutionInputEvent_fields = FlowExecutionInputEvent.AddMember("fields", _FlowInputFields)
-
-	FlowOutputField_name = FlowOutputField.AddMember("name", _NodeOutputName)
-
-	FlowOutputField_content = FlowOutputField.AddMember("content", FlowExecutionContent)
-
-	_FlowOutputFields_member = _FlowOutputFields.AddMember("member", FlowOutputField)
-
-	FlowExecutionOutputEvent_nodeName = FlowExecutionOutputEvent.AddMember("nodeName", _NodeName)
-
-	FlowExecutionOutputEvent_timestamp = FlowExecutionOutputEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowExecutionOutputEvent_fields = FlowExecutionOutputEvent.AddMember("fields", _FlowOutputFields)
-
-	NodeExecutionContent_document = NodeExecutionContent.AddMember("document", smithyprelude.Document)
-
-	NodeInputSource_nodeName = NodeInputSource.AddMember("nodeName", _NodeName)
-
-	NodeInputSource_outputFieldName = NodeInputSource.AddMember("outputFieldName", _FlowNodeOutputName)
-
-	NodeInputSource_expression = NodeInputSource.AddMember("expression", _FlowNodeInputExpression)
-
-	FlowNodeIODataType_STRING = FlowNodeIODataType.AddMember("STRING", smithyprelude.Unit)
-
-	FlowNodeIODataType_NUMBER = FlowNodeIODataType.AddMember("NUMBER", smithyprelude.Unit)
-
-	FlowNodeIODataType_BOOLEAN = FlowNodeIODataType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	FlowNodeIODataType_OBJECT = FlowNodeIODataType.AddMember("OBJECT", smithyprelude.Unit)
-
-	FlowNodeIODataType_ARRAY = FlowNodeIODataType.AddMember("ARRAY", smithyprelude.Unit)
-
-	FlowNodeInputCategory_LOOP_CONDITION = FlowNodeInputCategory.AddMember("LOOP_CONDITION", smithyprelude.Unit)
-
-	FlowNodeInputCategory_RETURN_VALUE_TO_LOOP_START = FlowNodeInputCategory.AddMember("RETURN_VALUE_TO_LOOP_START", smithyprelude.Unit)
-
-	FlowNodeInputCategory_EXIT_LOOP = FlowNodeInputCategory.AddMember("EXIT_LOOP", smithyprelude.Unit)
-
-	NodeInputExecutionChainItem_nodeName = NodeInputExecutionChainItem.AddMember("nodeName", _NodeName)
-
-	NodeInputExecutionChainItem_index = NodeInputExecutionChainItem.AddMember("index", smithyprelude.Integer)
-
-	NodeInputExecutionChainItem_type = NodeInputExecutionChainItem.AddMember("type", FlowControlNodeType)
-
-	_NodeInputExecutionChain_member = _NodeInputExecutionChain.AddMember("member", NodeInputExecutionChainItem)
-
-	NodeInputField_name = NodeInputField.AddMember("name", _NodeInputName)
-
-	NodeInputField_content = NodeInputField.AddMember("content", NodeExecutionContent)
-
-	NodeInputField_source = NodeInputField.AddMember("source", NodeInputSource)
-
-	NodeInputField_type = NodeInputField.AddMember("type", FlowNodeIODataType)
-
-	NodeInputField_category = NodeInputField.AddMember("category", FlowNodeInputCategory)
-
-	NodeInputField_executionChain = NodeInputField.AddMember("executionChain", _NodeInputExecutionChain)
-
-	_NodeInputFields_member = _NodeInputFields.AddMember("member", NodeInputField)
-
-	NodeInputEvent_nodeName = NodeInputEvent.AddMember("nodeName", _NodeName)
-
-	NodeInputEvent_timestamp = NodeInputEvent.AddMember("timestamp", _DateTimestamp)
-
-	NodeInputEvent_fields = NodeInputEvent.AddMember("fields", _NodeInputFields)
-
-	NodeOutputNext_nodeName = NodeOutputNext.AddMember("nodeName", _NodeName)
-
-	NodeOutputNext_inputFieldName = NodeOutputNext.AddMember("inputFieldName", _FlowNodeInputName)
-
-	_NodeOutputNextList_member = _NodeOutputNextList.AddMember("member", NodeOutputNext)
-
-	NodeOutputField_name = NodeOutputField.AddMember("name", _NodeOutputName)
-
-	NodeOutputField_content = NodeOutputField.AddMember("content", NodeExecutionContent)
-
-	NodeOutputField_next = NodeOutputField.AddMember("next", _NodeOutputNextList)
-
-	NodeOutputField_type = NodeOutputField.AddMember("type", FlowNodeIODataType)
-
-	_NodeOutputFields_member = _NodeOutputFields.AddMember("member", NodeOutputField)
-
-	NodeOutputEvent_nodeName = NodeOutputEvent.AddMember("nodeName", _NodeName)
-
-	NodeOutputEvent_timestamp = NodeOutputEvent.AddMember("timestamp", _DateTimestamp)
-
-	NodeOutputEvent_fields = NodeOutputEvent.AddMember("fields", _NodeOutputFields)
-
-	NodeErrorCode_VALIDATION = NodeErrorCode.AddMember("VALIDATION", smithyprelude.Unit)
-
-	NodeErrorCode_DEPENDENCY_FAILED = NodeErrorCode.AddMember("DEPENDENCY_FAILED", smithyprelude.Unit)
-
-	NodeErrorCode_BAD_GATEWAY = NodeErrorCode.AddMember("BAD_GATEWAY", smithyprelude.Unit)
-
-	NodeErrorCode_INTERNAL_SERVER = NodeErrorCode.AddMember("INTERNAL_SERVER", smithyprelude.Unit)
-
-	NodeFailureEvent_nodeName = NodeFailureEvent.AddMember("nodeName", _NodeName)
-
-	NodeFailureEvent_timestamp = NodeFailureEvent.AddMember("timestamp", _DateTimestamp)
-
-	NodeFailureEvent_errorCode = NodeFailureEvent.AddMember("errorCode", NodeErrorCode)
-
-	NodeFailureEvent_errorMessage = NodeFailureEvent.AddMember("errorMessage", smithyprelude.String)
-
-	FlowFailureEvent_timestamp = FlowFailureEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowFailureEvent_errorCode = FlowFailureEvent.AddMember("errorCode", FlowErrorCode)
-
-	FlowFailureEvent_errorMessage = FlowFailureEvent.AddMember("errorMessage", smithyprelude.String)
-
-	NodeActionEvent_nodeName = NodeActionEvent.AddMember("nodeName", _NodeName)
-
-	NodeActionEvent_timestamp = NodeActionEvent.AddMember("timestamp", _DateTimestamp)
-
-	NodeActionEvent_requestId = NodeActionEvent.AddMember("requestId", smithyprelude.String)
-
-	NodeActionEvent_serviceName = NodeActionEvent.AddMember("serviceName", smithyprelude.String)
-
-	NodeActionEvent_operationName = NodeActionEvent.AddMember("operationName", smithyprelude.String)
-
-	NodeActionEvent_operationRequest = NodeActionEvent.AddMember("operationRequest", smithyprelude.Document)
-
-	NodeActionEvent_operationResponse = NodeActionEvent.AddMember("operationResponse", smithyprelude.Document)
-
-	NodeTraceElements_agentTraces = NodeTraceElements.AddMember("agentTraces", _AgentTraces)
-
-	NodeDependencyEvent_nodeName = NodeDependencyEvent.AddMember("nodeName", _NodeName)
-
-	NodeDependencyEvent_timestamp = NodeDependencyEvent.AddMember("timestamp", _DateTimestamp)
-
-	NodeDependencyEvent_traceElements = NodeDependencyEvent.AddMember("traceElements", NodeTraceElements)
-
-	FlowExecutionEvent_flowInputEvent = FlowExecutionEvent.AddMember("flowInputEvent", FlowExecutionInputEvent)
-
-	FlowExecutionEvent_flowOutputEvent = FlowExecutionEvent.AddMember("flowOutputEvent", FlowExecutionOutputEvent)
-
-	FlowExecutionEvent_nodeInputEvent = FlowExecutionEvent.AddMember("nodeInputEvent", NodeInputEvent)
-
-	FlowExecutionEvent_nodeOutputEvent = FlowExecutionEvent.AddMember("nodeOutputEvent", NodeOutputEvent)
-
-	FlowExecutionEvent_conditionResultEvent = FlowExecutionEvent.AddMember("conditionResultEvent", ConditionResultEvent)
-
-	FlowExecutionEvent_nodeFailureEvent = FlowExecutionEvent.AddMember("nodeFailureEvent", NodeFailureEvent)
-
-	FlowExecutionEvent_flowFailureEvent = FlowExecutionEvent.AddMember("flowFailureEvent", FlowFailureEvent)
-
-	FlowExecutionEvent_nodeActionEvent = FlowExecutionEvent.AddMember("nodeActionEvent", NodeActionEvent)
-
-	FlowExecutionEvent_nodeDependencyEvent = FlowExecutionEvent.AddMember("nodeDependencyEvent", NodeDependencyEvent)
-
-	_FlowExecutionEvents_member = _FlowExecutionEvents.AddMember("member", FlowExecutionEvent)
-
-	FlowExecutionEventType_NODE = FlowExecutionEventType.AddMember("NODE", smithyprelude.Unit)
-
-	FlowExecutionEventType_FLOW = FlowExecutionEventType.AddMember("FLOW", smithyprelude.Unit)
-
-	FlowExecutionStatus_RUNNING = FlowExecutionStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	FlowExecutionStatus_SUCCEEDED = FlowExecutionStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	FlowExecutionStatus_FAILED = FlowExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	FlowExecutionStatus_TIMED_OUT = FlowExecutionStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	FlowExecutionStatus_ABORTED = FlowExecutionStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	FlowExecutionSummary_executionArn = FlowExecutionSummary.AddMember("executionArn", _FlowExecutionIdentifier)
-
-	FlowExecutionSummary_flowAliasIdentifier = FlowExecutionSummary.AddMember("flowAliasIdentifier", _FlowAliasIdentifier)
-
-	FlowExecutionSummary_flowIdentifier = FlowExecutionSummary.AddMember("flowIdentifier", _FlowIdentifier)
-
-	FlowExecutionSummary_flowVersion = FlowExecutionSummary.AddMember("flowVersion", _Version)
-
-	FlowExecutionSummary_status = FlowExecutionSummary.AddMember("status", FlowExecutionStatus)
-
-	FlowExecutionSummary_createdAt = FlowExecutionSummary.AddMember("createdAt", _DateTimestamp)
-
-	FlowExecutionSummary_endedAt = FlowExecutionSummary.AddMember("endedAt", _DateTimestamp)
-
-	_FlowExecutionSummaries_member = _FlowExecutionSummaries.AddMember("member", FlowExecutionSummary)
-
-	FlowInputContent_document = FlowInputContent.AddMember("document", smithyprelude.Document)
-
-	FlowInput_nodeName = FlowInput.AddMember("nodeName", _NodeName)
-
-	FlowInput_nodeOutputName = FlowInput.AddMember("nodeOutputName", _NodeOutputName)
-
-	FlowInput_content = FlowInput.AddMember("content", FlowInputContent)
-
-	FlowInput_nodeInputName = FlowInput.AddMember("nodeInputName", _NodeInputName)
-
-	_FlowInputs_member = _FlowInputs.AddMember("member", FlowInput)
-
-	FlowMultiTurnInputContent_document = FlowMultiTurnInputContent.AddMember("document", smithyprelude.Document)
-
-	NodeType_FLOW_INPUT_NODE = NodeType.AddMember("FLOW_INPUT_NODE", smithyprelude.Unit)
-
-	NodeType_FLOW_OUTPUT_NODE = NodeType.AddMember("FLOW_OUTPUT_NODE", smithyprelude.Unit)
-
-	NodeType_LAMBDA_FUNCTION_NODE = NodeType.AddMember("LAMBDA_FUNCTION_NODE", smithyprelude.Unit)
-
-	NodeType_KNOWLEDGE_BASE_NODE = NodeType.AddMember("KNOWLEDGE_BASE_NODE", smithyprelude.Unit)
-
-	NodeType_PROMPT_NODE = NodeType.AddMember("PROMPT_NODE", smithyprelude.Unit)
-
-	NodeType_CONDITION_NODE = NodeType.AddMember("CONDITION_NODE", smithyprelude.Unit)
-
-	NodeType_LEX_NODE = NodeType.AddMember("LEX_NODE", smithyprelude.Unit)
-
-	FlowMultiTurnInputRequestEvent_nodeName = FlowMultiTurnInputRequestEvent.AddMember("nodeName", _NodeName)
-
-	FlowMultiTurnInputRequestEvent_nodeType = FlowMultiTurnInputRequestEvent.AddMember("nodeType", NodeType)
-
-	FlowMultiTurnInputRequestEvent_content = FlowMultiTurnInputRequestEvent.AddMember("content", FlowMultiTurnInputContent)
-
-	FlowOutputContent_document = FlowOutputContent.AddMember("document", smithyprelude.Document)
-
-	FlowOutputEvent_nodeName = FlowOutputEvent.AddMember("nodeName", _NodeName)
-
-	FlowOutputEvent_nodeType = FlowOutputEvent.AddMember("nodeType", NodeType)
-
-	FlowOutputEvent_content = FlowOutputEvent.AddMember("content", FlowOutputContent)
-
-	FlowTraceNodeInputContent_document = FlowTraceNodeInputContent.AddMember("document", smithyprelude.Document)
-
-	FlowTraceNodeInputSource_nodeName = FlowTraceNodeInputSource.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeInputSource_outputFieldName = FlowTraceNodeInputSource.AddMember("outputFieldName", _FlowNodeOutputName)
-
-	FlowTraceNodeInputSource_expression = FlowTraceNodeInputSource.AddMember("expression", _FlowNodeInputExpression)
-
-	FlowTraceNodeInputExecutionChainItem_nodeName = FlowTraceNodeInputExecutionChainItem.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeInputExecutionChainItem_index = FlowTraceNodeInputExecutionChainItem.AddMember("index", smithyprelude.Integer)
-
-	FlowTraceNodeInputExecutionChainItem_type = FlowTraceNodeInputExecutionChainItem.AddMember("type", FlowControlNodeType)
-
-	_FlowTraceNodeInputExecutionChain_member = _FlowTraceNodeInputExecutionChain.AddMember("member", FlowTraceNodeInputExecutionChainItem)
-
-	FlowTraceNodeInputField_nodeInputName = FlowTraceNodeInputField.AddMember("nodeInputName", _NodeInputName)
-
-	FlowTraceNodeInputField_content = FlowTraceNodeInputField.AddMember("content", FlowTraceNodeInputContent)
-
-	FlowTraceNodeInputField_source = FlowTraceNodeInputField.AddMember("source", FlowTraceNodeInputSource)
-
-	FlowTraceNodeInputField_type = FlowTraceNodeInputField.AddMember("type", FlowNodeIODataType)
-
-	FlowTraceNodeInputField_category = FlowTraceNodeInputField.AddMember("category", FlowNodeInputCategory)
-
-	FlowTraceNodeInputField_executionChain = FlowTraceNodeInputField.AddMember("executionChain", _FlowTraceNodeInputExecutionChain)
-
-	_FlowTraceNodeInputFields_member = _FlowTraceNodeInputFields.AddMember("member", FlowTraceNodeInputField)
-
-	FlowTraceNodeInputEvent_nodeName = FlowTraceNodeInputEvent.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeInputEvent_timestamp = FlowTraceNodeInputEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowTraceNodeInputEvent_fields = FlowTraceNodeInputEvent.AddMember("fields", _FlowTraceNodeInputFields)
-
-	FlowTraceNodeOutputContent_document = FlowTraceNodeOutputContent.AddMember("document", smithyprelude.Document)
-
-	FlowTraceNodeOutputNext_nodeName = FlowTraceNodeOutputNext.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeOutputNext_inputFieldName = FlowTraceNodeOutputNext.AddMember("inputFieldName", _FlowNodeInputName)
-
-	_FlowTraceNodeOutputNextList_member = _FlowTraceNodeOutputNextList.AddMember("member", FlowTraceNodeOutputNext)
-
-	FlowTraceNodeOutputField_nodeOutputName = FlowTraceNodeOutputField.AddMember("nodeOutputName", _NodeOutputName)
-
-	FlowTraceNodeOutputField_content = FlowTraceNodeOutputField.AddMember("content", FlowTraceNodeOutputContent)
-
-	FlowTraceNodeOutputField_next = FlowTraceNodeOutputField.AddMember("next", _FlowTraceNodeOutputNextList)
-
-	FlowTraceNodeOutputField_type = FlowTraceNodeOutputField.AddMember("type", FlowNodeIODataType)
-
-	_FlowTraceNodeOutputFields_member = _FlowTraceNodeOutputFields.AddMember("member", FlowTraceNodeOutputField)
-
-	FlowTraceNodeOutputEvent_nodeName = FlowTraceNodeOutputEvent.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeOutputEvent_timestamp = FlowTraceNodeOutputEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowTraceNodeOutputEvent_fields = FlowTraceNodeOutputEvent.AddMember("fields", _FlowTraceNodeOutputFields)
-
-	FlowTraceCondition_conditionName = FlowTraceCondition.AddMember("conditionName", smithyprelude.String)
-
-	_FlowTraceConditions_member = _FlowTraceConditions.AddMember("member", FlowTraceCondition)
-
-	FlowTraceConditionNodeResultEvent_nodeName = FlowTraceConditionNodeResultEvent.AddMember("nodeName", _NodeName)
-
-	FlowTraceConditionNodeResultEvent_timestamp = FlowTraceConditionNodeResultEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowTraceConditionNodeResultEvent_satisfiedConditions = FlowTraceConditionNodeResultEvent.AddMember("satisfiedConditions", _FlowTraceConditions)
-
-	FlowTraceNodeActionEvent_nodeName = FlowTraceNodeActionEvent.AddMember("nodeName", _NodeName)
-
-	FlowTraceNodeActionEvent_timestamp = FlowTraceNodeActionEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowTraceNodeActionEvent_requestId = FlowTraceNodeActionEvent.AddMember("requestId", smithyprelude.String)
-
-	FlowTraceNodeActionEvent_serviceName = FlowTraceNodeActionEvent.AddMember("serviceName", smithyprelude.String)
-
-	FlowTraceNodeActionEvent_operationName = FlowTraceNodeActionEvent.AddMember("operationName", smithyprelude.String)
-
-	FlowTraceNodeActionEvent_operationRequest = FlowTraceNodeActionEvent.AddMember("operationRequest", smithyprelude.Document)
-
-	FlowTraceNodeActionEvent_operationResponse = FlowTraceNodeActionEvent.AddMember("operationResponse", smithyprelude.Document)
-
-	TraceElements_agentTraces = TraceElements.AddMember("agentTraces", _AgentTraces)
-
-	FlowTraceDependencyEvent_nodeName = FlowTraceDependencyEvent.AddMember("nodeName", _NodeName)
-
-	FlowTraceDependencyEvent_timestamp = FlowTraceDependencyEvent.AddMember("timestamp", _DateTimestamp)
-
-	FlowTraceDependencyEvent_traceElements = FlowTraceDependencyEvent.AddMember("traceElements", TraceElements)
-
-	FlowTrace_nodeInputTrace = FlowTrace.AddMember("nodeInputTrace", FlowTraceNodeInputEvent)
-
-	FlowTrace_nodeOutputTrace = FlowTrace.AddMember("nodeOutputTrace", FlowTraceNodeOutputEvent)
-
-	FlowTrace_conditionNodeResultTrace = FlowTrace.AddMember("conditionNodeResultTrace", FlowTraceConditionNodeResultEvent)
-
-	FlowTrace_nodeActionTrace = FlowTrace.AddMember("nodeActionTrace", FlowTraceNodeActionEvent)
-
-	FlowTrace_nodeDependencyTrace = FlowTrace.AddMember("nodeDependencyTrace", FlowTraceDependencyEvent)
-
-	FlowTraceEvent_trace = FlowTraceEvent.AddMember("trace", FlowTrace)
-
-	FlowResponseStream_flowOutputEvent = FlowResponseStream.AddMember("flowOutputEvent", FlowOutputEvent)
-
-	FlowResponseStream_flowCompletionEvent = FlowResponseStream.AddMember("flowCompletionEvent", FlowCompletionEvent)
-
-	FlowResponseStream_flowTraceEvent = FlowResponseStream.AddMember("flowTraceEvent", FlowTraceEvent)
-
-	FlowResponseStream_internalServerException = FlowResponseStream.AddMember("internalServerException", InternalServerException)
-
-	FlowResponseStream_validationException = FlowResponseStream.AddMember("validationException", ValidationException)
-
-	FlowResponseStream_resourceNotFoundException = FlowResponseStream.AddMember("resourceNotFoundException", ResourceNotFoundException)
-
-	FlowResponseStream_serviceQuotaExceededException = FlowResponseStream.AddMember("serviceQuotaExceededException", ServiceQuotaExceededException)
-
-	FlowResponseStream_throttlingException = FlowResponseStream.AddMember("throttlingException", ThrottlingException)
-
-	FlowResponseStream_accessDeniedException = FlowResponseStream.AddMember("accessDeniedException", AccessDeniedException)
-
-	FlowResponseStream_conflictException = FlowResponseStream.AddMember("conflictException", ConflictException)
-
-	FlowResponseStream_dependencyFailedException = FlowResponseStream.AddMember("dependencyFailedException", DependencyFailedException)
-
-	FlowResponseStream_badGatewayException = FlowResponseStream.AddMember("badGatewayException", BadGatewayException)
-
-	FlowResponseStream_flowMultiTurnInputRequestEvent = FlowResponseStream.AddMember("flowMultiTurnInputRequestEvent", FlowMultiTurnInputRequestEvent)
-
-	GeneratedQueryType_REDSHIFT_SQL = GeneratedQueryType.AddMember("REDSHIFT_SQL", smithyprelude.Unit)
-
-	GeneratedQuery_type = GeneratedQuery.AddMember("type", GeneratedQueryType)
-
-	GeneratedQuery_sql = GeneratedQuery.AddMember("sql", smithyprelude.String)
-
-	_GeneratedQueries_member = _GeneratedQueries.AddMember("member", GeneratedQuery)
-
-	GenerationConfiguration_promptTemplate = GenerationConfiguration.AddMember("promptTemplate", PromptTemplate)
-
-	GenerationConfiguration_guardrailConfiguration = GenerationConfiguration.AddMember("guardrailConfiguration", GuardrailConfiguration)
-
-	GenerationConfiguration_inferenceConfig = GenerationConfiguration.AddMember("inferenceConfig", InferenceConfig)
-
-	GenerationConfiguration_additionalModelRequestFields = GenerationConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	GenerationConfiguration_performanceConfig = GenerationConfiguration.AddMember("performanceConfig", PerformanceConfiguration)
-
-	GuadrailAction_INTERVENED = GuadrailAction.AddMember("INTERVENED", smithyprelude.Unit)
-
-	GuadrailAction_NONE = GuadrailAction.AddMember("NONE", smithyprelude.Unit)
-
-	GuardrailEvent_action = GuardrailEvent.AddMember("action", GuadrailAction)
-
-	InlineAgentFilePart_files = InlineAgentFilePart.AddMember("files", _OutputFiles)
-
-	InlineAgentPayloadPart_bytes = InlineAgentPayloadPart.AddMember("bytes", _PartBody)
-
-	InlineAgentPayloadPart_attribution = InlineAgentPayloadPart.AddMember("attribution", Attribution)
-
-	InlineAgentTracePart_sessionId = InlineAgentTracePart.AddMember("sessionId", _SessionId)
-
-	InlineAgentTracePart_trace = InlineAgentTracePart.AddMember("trace", Trace)
-
-	InlineAgentTracePart_callerChain = InlineAgentTracePart.AddMember("callerChain", _CallerChain)
-
-	InlineAgentTracePart_eventTime = InlineAgentTracePart.AddMember("eventTime", _DateTimestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	InlineAgentTracePart_collaboratorName = InlineAgentTracePart.AddMember("collaboratorName", _Name)
-
-	InlineAgentReturnControlPayload_invocationInputs = InlineAgentReturnControlPayload.AddMember("invocationInputs", _InvocationInputs)
-
-	InlineAgentReturnControlPayload_invocationId = InlineAgentReturnControlPayload.AddMember("invocationId", smithyprelude.String)
-
-	InlineAgentResponseStream_chunk = InlineAgentResponseStream.AddMember("chunk", InlineAgentPayloadPart)
-
-	InlineAgentResponseStream_trace = InlineAgentResponseStream.AddMember("trace", InlineAgentTracePart)
-
-	InlineAgentResponseStream_returnControl = InlineAgentResponseStream.AddMember("returnControl", InlineAgentReturnControlPayload)
-
-	InlineAgentResponseStream_internalServerException = InlineAgentResponseStream.AddMember("internalServerException", InternalServerException)
-
-	InlineAgentResponseStream_validationException = InlineAgentResponseStream.AddMember("validationException", ValidationException)
-
-	InlineAgentResponseStream_resourceNotFoundException = InlineAgentResponseStream.AddMember("resourceNotFoundException", ResourceNotFoundException)
-
-	InlineAgentResponseStream_serviceQuotaExceededException = InlineAgentResponseStream.AddMember("serviceQuotaExceededException", ServiceQuotaExceededException)
-
-	InlineAgentResponseStream_throttlingException = InlineAgentResponseStream.AddMember("throttlingException", ThrottlingException)
-
-	InlineAgentResponseStream_accessDeniedException = InlineAgentResponseStream.AddMember("accessDeniedException", AccessDeniedException)
-
-	InlineAgentResponseStream_conflictException = InlineAgentResponseStream.AddMember("conflictException", ConflictException)
-
-	InlineAgentResponseStream_dependencyFailedException = InlineAgentResponseStream.AddMember("dependencyFailedException", DependencyFailedException)
-
-	InlineAgentResponseStream_badGatewayException = InlineAgentResponseStream.AddMember("badGatewayException", BadGatewayException)
-
-	InlineAgentResponseStream_files = InlineAgentResponseStream.AddMember("files", InlineAgentFilePart)
-
-	InlineBedrockModelConfigurations_performanceConfig = InlineBedrockModelConfigurations.AddMember("performanceConfig", PerformanceConfiguration)
-
-	_SessionAttributesMap_key = _SessionAttributesMap.AddMember("key", smithyprelude.String)
-
-	_SessionAttributesMap_value = _SessionAttributesMap.AddMember("value", smithyprelude.String)
-
-	_PromptSessionAttributesMap_key = _PromptSessionAttributesMap.AddMember("key", smithyprelude.String)
-
-	_PromptSessionAttributesMap_value = _PromptSessionAttributesMap.AddMember("value", smithyprelude.String)
-
-	InputFile_name = InputFile.AddMember("name", smithyprelude.String)
-
-	InputFile_source = InputFile.AddMember("source", FileSource)
-
-	InputFile_useCase = InputFile.AddMember("useCase", FileUseCase)
-
-	_InputFiles_member = _InputFiles.AddMember("member", InputFile)
-
-	InlineSessionState_sessionAttributes = InlineSessionState.AddMember("sessionAttributes", _SessionAttributesMap)
-
-	InlineSessionState_promptSessionAttributes = InlineSessionState.AddMember("promptSessionAttributes", _PromptSessionAttributesMap)
-
-	InlineSessionState_returnControlInvocationResults = InlineSessionState.AddMember("returnControlInvocationResults", _ReturnControlInvocationResults)
-
-	InlineSessionState_invocationId = InlineSessionState.AddMember("invocationId", smithyprelude.String)
-
-	InlineSessionState_files = InlineSessionState.AddMember("files", _InputFiles)
-
-	InlineSessionState_conversationHistory = InlineSessionState.AddMember("conversationHistory", ConversationHistory)
-
-	InputImageFormat_png = InputImageFormat.AddMember("png", smithyprelude.Unit)
-
-	InputImageFormat_jpeg = InputImageFormat.AddMember("jpeg", smithyprelude.Unit)
-
-	InputImageFormat_gif = InputImageFormat.AddMember("gif", smithyprelude.Unit)
-
-	InputImageFormat_webp = InputImageFormat.AddMember("webp", smithyprelude.Unit)
-
-	InputImage_format = InputImage.AddMember("format", InputImageFormat)
-
-	InputImage_inlineContent = InputImage.AddMember("inlineContent", _ByteContentBlob)
-
-	TextPrompt_text = TextPrompt.AddMember("text", smithyprelude.String)
-
-	InputPrompt_textPrompt = InputPrompt.AddMember("textPrompt", TextPrompt)
-
-	InputQueryType_TEXT = InputQueryType.AddMember("TEXT", smithyprelude.Unit)
-
-	InvocationStepPayload_contentBlocks = InvocationStepPayload.AddMember("contentBlocks", _BedrockSessionContentBlocks)
-
-	InvocationStep_sessionId = InvocationStep.AddMember("sessionId", _Uuid)
-
-	InvocationStep_invocationId = InvocationStep.AddMember("invocationId", _Uuid)
-
-	InvocationStep_invocationStepId = InvocationStep.AddMember("invocationStepId", _Uuid)
-
-	InvocationStep_invocationStepTime = InvocationStep.AddMember("invocationStepTime", _DateTimestamp)
-
-	InvocationStep_payload = InvocationStep.AddMember("payload", InvocationStepPayload)
-
-	InvocationStepSummary_sessionId = InvocationStepSummary.AddMember("sessionId", _Uuid)
-
-	InvocationStepSummary_invocationId = InvocationStepSummary.AddMember("invocationId", _Uuid)
-
-	InvocationStepSummary_invocationStepId = InvocationStepSummary.AddMember("invocationStepId", _Uuid)
-
-	InvocationStepSummary_invocationStepTime = InvocationStepSummary.AddMember("invocationStepTime", _DateTimestamp)
-
-	_InvocationStepSummaries_member = _InvocationStepSummaries.AddMember("member", InvocationStepSummary)
-
-	InvocationSummary_sessionId = InvocationSummary.AddMember("sessionId", _Uuid)
-
-	InvocationSummary_invocationId = InvocationSummary.AddMember("invocationId", _Uuid)
-
-	InvocationSummary_createdAt = InvocationSummary.AddMember("createdAt", _DateTimestamp)
-
-	_InvocationSummaries_member = _InvocationSummaries.AddMember("member", InvocationSummary)
-
-	KnowledgeBaseConfiguration_knowledgeBaseId = KnowledgeBaseConfiguration.AddMember("knowledgeBaseId", _KnowledgeBaseId)
-
-	KnowledgeBaseConfiguration_retrievalConfiguration = KnowledgeBaseConfiguration.AddMember("retrievalConfiguration", KnowledgeBaseRetrievalConfiguration)
-
-	_KnowledgeBaseConfigurations_member = _KnowledgeBaseConfigurations.AddMember("member", KnowledgeBaseConfiguration)
-
-	KnowledgeBaseQueryType_TEXT = KnowledgeBaseQueryType.AddMember("TEXT", smithyprelude.Unit)
-
-	KnowledgeBaseQueryType_IMAGE = KnowledgeBaseQueryType.AddMember("IMAGE", smithyprelude.Unit)
-
-	KnowledgeBaseQuery_type = KnowledgeBaseQuery.AddMember("type", KnowledgeBaseQueryType)
-
-	KnowledgeBaseQuery_text = KnowledgeBaseQuery.AddMember("text", smithyprelude.String)
-
-	KnowledgeBaseQuery_image = KnowledgeBaseQuery.AddMember("image", InputImage)
-
-	KnowledgeBaseRetrievalResult_content = KnowledgeBaseRetrievalResult.AddMember("content", RetrievalResultContent)
-
-	KnowledgeBaseRetrievalResult_location = KnowledgeBaseRetrievalResult.AddMember("location", RetrievalResultLocation)
-
-	KnowledgeBaseRetrievalResult_score = KnowledgeBaseRetrievalResult.AddMember("score", smithyprelude.Double)
-
-	KnowledgeBaseRetrievalResult_metadata = KnowledgeBaseRetrievalResult.AddMember("metadata", _RetrievalResultMetadata)
-
-	KnowledgeBaseRetrievalResult_documentId = KnowledgeBaseRetrievalResult.AddMember("documentId", _DocumentId)
-
-	_KnowledgeBaseRetrievalResults_member = _KnowledgeBaseRetrievalResults.AddMember("member", KnowledgeBaseRetrievalResult)
-
-	QueryTransformationType_QUERY_DECOMPOSITION = QueryTransformationType.AddMember("QUERY_DECOMPOSITION", smithyprelude.Unit)
-
-	QueryTransformationConfiguration_type = QueryTransformationConfiguration.AddMember("type", QueryTransformationType)
-
-	OrchestrationConfiguration_promptTemplate = OrchestrationConfiguration.AddMember("promptTemplate", PromptTemplate)
-
-	OrchestrationConfiguration_inferenceConfig = OrchestrationConfiguration.AddMember("inferenceConfig", InferenceConfig)
-
-	OrchestrationConfiguration_additionalModelRequestFields = OrchestrationConfiguration.AddMember("additionalModelRequestFields", _AdditionalModelRequestFields)
-
-	OrchestrationConfiguration_queryTransformationConfiguration = OrchestrationConfiguration.AddMember("queryTransformationConfiguration", QueryTransformationConfiguration)
-
-	OrchestrationConfiguration_performanceConfig = OrchestrationConfiguration.AddMember("performanceConfig", PerformanceConfiguration)
-
-	KnowledgeBaseRetrieveAndGenerateConfiguration_knowledgeBaseId = KnowledgeBaseRetrieveAndGenerateConfiguration.AddMember("knowledgeBaseId", _KnowledgeBaseId)
-
-	KnowledgeBaseRetrieveAndGenerateConfiguration_modelArn = KnowledgeBaseRetrieveAndGenerateConfiguration.AddMember("modelArn", _BedrockModelArn)
-
-	KnowledgeBaseRetrieveAndGenerateConfiguration_retrievalConfiguration = KnowledgeBaseRetrieveAndGenerateConfiguration.AddMember("retrievalConfiguration", KnowledgeBaseRetrievalConfiguration)
-
-	KnowledgeBaseRetrieveAndGenerateConfiguration_generationConfiguration = KnowledgeBaseRetrieveAndGenerateConfiguration.AddMember("generationConfiguration", GenerationConfiguration)
-
-	KnowledgeBaseRetrieveAndGenerateConfiguration_orchestrationConfiguration = KnowledgeBaseRetrieveAndGenerateConfiguration.AddMember("orchestrationConfiguration", OrchestrationConfiguration)
-
-	MemorySessionSummary_memoryId = MemorySessionSummary.AddMember("memoryId", _MemoryId)
-
-	MemorySessionSummary_sessionId = MemorySessionSummary.AddMember("sessionId", _SessionId)
-
-	MemorySessionSummary_sessionStartTime = MemorySessionSummary.AddMember("sessionStartTime", _DateTimestamp)
-
-	MemorySessionSummary_sessionExpiryTime = MemorySessionSummary.AddMember("sessionExpiryTime", _DateTimestamp)
-
-	MemorySessionSummary_summaryText = MemorySessionSummary.AddMember("summaryText", _SummaryText)
-
-	Memory_sessionSummary = Memory.AddMember("sessionSummary", MemorySessionSummary)
-
-	_Memories_member = _Memories.AddMember("member", Memory)
-
-	MemoryType_SESSION_SUMMARY = MemoryType.AddMember("SESSION_SUMMARY", smithyprelude.Unit)
-
-	ModelNotReadyException_message = ModelNotReadyException.AddMember("message", _NonBlankString)
-
-	ModelPerformanceConfiguration_performanceConfig = ModelPerformanceConfiguration.AddMember("performanceConfig", PerformanceConfiguration)
-
-	OptimizedPrompt_textPrompt = OptimizedPrompt.AddMember("textPrompt", TextPrompt)
-
-	OptimizedPromptEvent_optimizedPrompt = OptimizedPromptEvent.AddMember("optimizedPrompt", OptimizedPrompt)
-
-	OptimizedPromptStream_optimizedPromptEvent = OptimizedPromptStream.AddMember("optimizedPromptEvent", OptimizedPromptEvent)
-
-	OptimizedPromptStream_analyzePromptEvent = OptimizedPromptStream.AddMember("analyzePromptEvent", AnalyzePromptEvent)
-
-	OptimizedPromptStream_internalServerException = OptimizedPromptStream.AddMember("internalServerException", InternalServerException)
-
-	OptimizedPromptStream_throttlingException = OptimizedPromptStream.AddMember("throttlingException", ThrottlingException)
-
-	OptimizedPromptStream_validationException = OptimizedPromptStream.AddMember("validationException", ValidationException)
-
-	OptimizedPromptStream_dependencyFailedException = OptimizedPromptStream.AddMember("dependencyFailedException", DependencyFailedException)
-
-	OptimizedPromptStream_accessDeniedException = OptimizedPromptStream.AddMember("accessDeniedException", AccessDeniedException)
-
-	OptimizedPromptStream_badGatewayException = OptimizedPromptStream.AddMember("badGatewayException", BadGatewayException)
-
-	OrchestrationType_DEFAULT = OrchestrationType.AddMember("DEFAULT", smithyprelude.Unit)
-
-	OrchestrationType_CUSTOM_ORCHESTRATION = OrchestrationType.AddMember("CUSTOM_ORCHESTRATION", smithyprelude.Unit)
-
-	PayloadPart_bytes = PayloadPart.AddMember("bytes", _PartBody)
-
-	PayloadPart_attribution = PayloadPart.AddMember("attribution", Attribution)
-
-	PromptCreationConfigurations_previousConversationTurnsToInclude = PromptCreationConfigurations.AddMember("previousConversationTurnsToInclude", smithyprelude.Integer)
-
-	PromptCreationConfigurations_excludePreviousThinkingSteps = PromptCreationConfigurations.AddMember("excludePreviousThinkingSteps", smithyprelude.Boolean)
-
-	QueryGenerationInput_type = QueryGenerationInput.AddMember("type", InputQueryType)
-
-	QueryGenerationInput_text = QueryGenerationInput.AddMember("text", smithyprelude.String)
-
-	QueryTransformationMode_TEXT_TO_SQL = QueryTransformationMode.AddMember("TEXT_TO_SQL", smithyprelude.Unit)
-
-	RerankDocumentType_TEXT = RerankDocumentType.AddMember("TEXT", smithyprelude.Unit)
-
-	RerankDocumentType_JSON = RerankDocumentType.AddMember("JSON", smithyprelude.Unit)
-
-	RerankTextDocument_text = RerankTextDocument.AddMember("text", smithyprelude.String)
-
-	RerankDocument_type = RerankDocument.AddMember("type", RerankDocumentType)
-
-	RerankDocument_textDocument = RerankDocument.AddMember("textDocument", RerankTextDocument)
-
-	RerankDocument_jsonDocument = RerankDocument.AddMember("jsonDocument", smithyprelude.Document)
-
-	RerankingConfigurationType_BEDROCK_RERANKING_MODEL = RerankingConfigurationType.AddMember("BEDROCK_RERANKING_MODEL", smithyprelude.Unit)
-
-	RerankingConfiguration_type = RerankingConfiguration.AddMember("type", RerankingConfigurationType)
-
-	RerankingConfiguration_bedrockRerankingConfiguration = RerankingConfiguration.AddMember("bedrockRerankingConfiguration", BedrockRerankingConfiguration)
-
-	RerankQueryContentType_TEXT = RerankQueryContentType.AddMember("TEXT", smithyprelude.Unit)
-
-	RerankQuery_type = RerankQuery.AddMember("type", RerankQueryContentType)
-
-	RerankQuery_textQuery = RerankQuery.AddMember("textQuery", RerankTextDocument)
-
-	_RerankQueriesList_member = _RerankQueriesList.AddMember("member", RerankQuery)
-
-	RerankResult_index = RerankResult.AddMember("index", smithyprelude.Integer)
-
-	RerankResult_relevanceScore = RerankResult.AddMember("relevanceScore", smithyprelude.Float)
-
-	RerankResult_document = RerankResult.AddMember("document", RerankDocument)
-
-	_RerankResultsList_member = _RerankResultsList.AddMember("member", RerankResult)
-
-	RerankSourceType_INLINE = RerankSourceType.AddMember("INLINE", smithyprelude.Unit)
-
-	RerankSource_type = RerankSource.AddMember("type", RerankSourceType)
-
-	RerankSource_inlineDocumentSource = RerankSource.AddMember("inlineDocumentSource", RerankDocument)
-
-	_RerankSourcesList_member = _RerankSourcesList.AddMember("member", RerankSource)
-
-	ResponseStream_chunk = ResponseStream.AddMember("chunk", PayloadPart)
-
-	ResponseStream_trace = ResponseStream.AddMember("trace", TracePart)
-
-	ResponseStream_returnControl = ResponseStream.AddMember("returnControl", ReturnControlPayload)
-
-	ResponseStream_internalServerException = ResponseStream.AddMember("internalServerException", InternalServerException)
-
-	ResponseStream_validationException = ResponseStream.AddMember("validationException", ValidationException)
-
-	ResponseStream_resourceNotFoundException = ResponseStream.AddMember("resourceNotFoundException", ResourceNotFoundException)
-
-	ResponseStream_serviceQuotaExceededException = ResponseStream.AddMember("serviceQuotaExceededException", ServiceQuotaExceededException)
-
-	ResponseStream_throttlingException = ResponseStream.AddMember("throttlingException", ThrottlingException)
-
-	ResponseStream_accessDeniedException = ResponseStream.AddMember("accessDeniedException", AccessDeniedException)
-
-	ResponseStream_conflictException = ResponseStream.AddMember("conflictException", ConflictException)
-
-	ResponseStream_dependencyFailedException = ResponseStream.AddMember("dependencyFailedException", DependencyFailedException)
-
-	ResponseStream_badGatewayException = ResponseStream.AddMember("badGatewayException", BadGatewayException)
-
-	ResponseStream_modelNotReadyException = ResponseStream.AddMember("modelNotReadyException", ModelNotReadyException)
-
-	ResponseStream_files = ResponseStream.AddMember("files", FilePart)
-
-	RetrieveAndGenerateType_KNOWLEDGE_BASE = RetrieveAndGenerateType.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	RetrieveAndGenerateType_EXTERNAL_SOURCES = RetrieveAndGenerateType.AddMember("EXTERNAL_SOURCES", smithyprelude.Unit)
-
-	RetrieveAndGenerateConfiguration_type = RetrieveAndGenerateConfiguration.AddMember("type", RetrieveAndGenerateType)
-
-	RetrieveAndGenerateConfiguration_knowledgeBaseConfiguration = RetrieveAndGenerateConfiguration.AddMember("knowledgeBaseConfiguration", KnowledgeBaseRetrieveAndGenerateConfiguration)
-
-	RetrieveAndGenerateConfiguration_externalSourcesConfiguration = RetrieveAndGenerateConfiguration.AddMember("externalSourcesConfiguration", ExternalSourcesRetrieveAndGenerateConfiguration)
-
-	RetrieveAndGenerateInput_text = RetrieveAndGenerateInput.AddMember("text", smithyprelude.String)
-
-	RetrieveAndGenerateOutput_text = RetrieveAndGenerateOutput.AddMember("text", smithyprelude.String)
-
-	RetrieveAndGenerateOutputEvent_text = RetrieveAndGenerateOutputEvent.AddMember("text", smithyprelude.String)
-
-	RetrieveAndGenerateSessionConfiguration_kmsKeyArn = RetrieveAndGenerateSessionConfiguration.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	RetrieveAndGenerateStreamResponseOutput_output = RetrieveAndGenerateStreamResponseOutput.AddMember("output", RetrieveAndGenerateOutputEvent)
-
-	RetrieveAndGenerateStreamResponseOutput_citation = RetrieveAndGenerateStreamResponseOutput.AddMember("citation", CitationEvent)
-
-	RetrieveAndGenerateStreamResponseOutput_guardrail = RetrieveAndGenerateStreamResponseOutput.AddMember("guardrail", GuardrailEvent)
-
-	RetrieveAndGenerateStreamResponseOutput_internalServerException = RetrieveAndGenerateStreamResponseOutput.AddMember("internalServerException", InternalServerException)
-
-	RetrieveAndGenerateStreamResponseOutput_validationException = RetrieveAndGenerateStreamResponseOutput.AddMember("validationException", ValidationException)
-
-	RetrieveAndGenerateStreamResponseOutput_resourceNotFoundException = RetrieveAndGenerateStreamResponseOutput.AddMember("resourceNotFoundException", ResourceNotFoundException)
-
-	RetrieveAndGenerateStreamResponseOutput_serviceQuotaExceededException = RetrieveAndGenerateStreamResponseOutput.AddMember("serviceQuotaExceededException", ServiceQuotaExceededException)
-
-	RetrieveAndGenerateStreamResponseOutput_throttlingException = RetrieveAndGenerateStreamResponseOutput.AddMember("throttlingException", ThrottlingException)
-
-	RetrieveAndGenerateStreamResponseOutput_accessDeniedException = RetrieveAndGenerateStreamResponseOutput.AddMember("accessDeniedException", AccessDeniedException)
-
-	RetrieveAndGenerateStreamResponseOutput_conflictException = RetrieveAndGenerateStreamResponseOutput.AddMember("conflictException", ConflictException)
-
-	RetrieveAndGenerateStreamResponseOutput_dependencyFailedException = RetrieveAndGenerateStreamResponseOutput.AddMember("dependencyFailedException", DependencyFailedException)
-
-	RetrieveAndGenerateStreamResponseOutput_badGatewayException = RetrieveAndGenerateStreamResponseOutput.AddMember("badGatewayException", BadGatewayException)
-
-	_SessionMetadataMap_key = _SessionMetadataMap.AddMember("key", _SessionMetadataKey)
-
-	_SessionMetadataMap_value = _SessionMetadataMap.AddMember("value", _SessionMetadataValue)
-
-	SessionState_sessionAttributes = SessionState.AddMember("sessionAttributes", _SessionAttributesMap)
-
-	SessionState_promptSessionAttributes = SessionState.AddMember("promptSessionAttributes", _PromptSessionAttributesMap)
-
-	SessionState_returnControlInvocationResults = SessionState.AddMember("returnControlInvocationResults", _ReturnControlInvocationResults)
-
-	SessionState_invocationId = SessionState.AddMember("invocationId", smithyprelude.String)
-
-	SessionState_files = SessionState.AddMember("files", _InputFiles)
-
-	SessionState_knowledgeBaseConfigurations = SessionState.AddMember("knowledgeBaseConfigurations", _KnowledgeBaseConfigurations)
-
-	SessionState_conversationHistory = SessionState.AddMember("conversationHistory", ConversationHistory)
-
-	SessionStatus_ACTIVE = SessionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	SessionStatus_EXPIRED = SessionStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	SessionStatus_ENDED = SessionStatus.AddMember("ENDED", smithyprelude.Unit)
-
-	SessionSummary_sessionId = SessionSummary.AddMember("sessionId", _Uuid)
-
-	SessionSummary_sessionArn = SessionSummary.AddMember("sessionArn", _SessionArn)
-
-	SessionSummary_sessionStatus = SessionSummary.AddMember("sessionStatus", SessionStatus)
-
-	SessionSummary_createdAt = SessionSummary.AddMember("createdAt", _DateTimestamp)
-
-	SessionSummary_lastUpdatedAt = SessionSummary.AddMember("lastUpdatedAt", _DateTimestamp)
-
-	_SessionSummaries_member = _SessionSummaries.AddMember("member", SessionSummary)
-
-	StreamingConfigurations_streamFinalResponse = StreamingConfigurations.AddMember("streamFinalResponse", smithyprelude.Boolean)
-
-	StreamingConfigurations_applyGuardrailInterval = StreamingConfigurations.AddMember("applyGuardrailInterval", smithyprelude.Integer)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagsMap_key = _TagsMap.AddMember("key", _TagKey)
-
-	_TagsMap_value = _TagsMap.AddMember("value", _TagValue)
-
-	TextToSqlConfigurationType_KNOWLEDGE_BASE = TextToSqlConfigurationType.AddMember("KNOWLEDGE_BASE", smithyprelude.Unit)
-
-	TextToSqlKnowledgeBaseConfiguration_knowledgeBaseArn = TextToSqlKnowledgeBaseConfiguration.AddMember("knowledgeBaseArn", _KnowledgeBaseArn)
-
-	TextToSqlConfiguration_type = TextToSqlConfiguration.AddMember("type", TextToSqlConfigurationType)
-
-	TextToSqlConfiguration_knowledgeBaseConfiguration = TextToSqlConfiguration.AddMember("knowledgeBaseConfiguration", TextToSqlKnowledgeBaseConfiguration)
-
-	TransformationConfiguration_mode = TransformationConfiguration.AddMember("mode", QueryTransformationMode)
-
-	TransformationConfiguration_textToSqlConfiguration = TransformationConfiguration.AddMember("textToSqlConfiguration", TextToSqlConfiguration)
-
-	UserContext_userId = UserContext.AddMember("userId", smithyprelude.String)
-
-	AgenticRetrieveStreamRequest_messages = AgenticRetrieveStreamRequest.AddMember("messages", _AgenticRetrieveMessages)
-
-	AgenticRetrieveStreamRequest_retrievers = AgenticRetrieveStreamRequest.AddMember("retrievers", _AgenticRetrievers)
-
-	AgenticRetrieveStreamRequest_agenticRetrieveConfiguration = AgenticRetrieveStreamRequest.AddMember("agenticRetrieveConfiguration", AgenticRetrieveConfiguration)
-
-	AgenticRetrieveStreamRequest_policyConfiguration = AgenticRetrieveStreamRequest.AddMember("policyConfiguration", AgenticRetrievePolicyConfiguration)
-
-	AgenticRetrieveStreamRequest_nextToken = AgenticRetrieveStreamRequest.AddMember("nextToken", _NextToken)
-
-	AgenticRetrieveStreamRequest_userContext = AgenticRetrieveStreamRequest.AddMember("userContext", UserContext)
-
-	AgenticRetrieveStreamRequest_memoryConfiguration = AgenticRetrieveStreamRequest.AddMember("memoryConfiguration", AgenticRetrieveMemoryConfiguration)
-
-	AgenticRetrieveStreamRequest_generateResponse = AgenticRetrieveStreamRequest.AddMember("generateResponse", smithyprelude.Boolean)
-
-	AgenticRetrieveStreamResponse_stream = AgenticRetrieveStreamResponse.AddMember("stream", AgenticRetrieveStreamResponseOutput, &smithytraits.HTTPPayload{})
-
-	CheckIngestedDocumentAclRequest_knowledgeBaseId = CheckIngestedDocumentAclRequest.AddMember("knowledgeBaseId", _KnowledgeBaseIdentifier, &smithytraits.HTTPLabel{})
-
-	CheckIngestedDocumentAclRequest_dataSourceId = CheckIngestedDocumentAclRequest.AddMember("dataSourceId", _DataSourceId, &smithytraits.HTTPLabel{})
-
-	CheckIngestedDocumentAclRequest_documentId = CheckIngestedDocumentAclRequest.AddMember("documentId", _DocumentId)
-
-	CheckIngestedDocumentAclRequest_userContext = CheckIngestedDocumentAclRequest.AddMember("userContext", UserContext)
-
-	CheckIngestedDocumentAclResponse_hasAccess = CheckIngestedDocumentAclResponse.AddMember("hasAccess", smithyprelude.Boolean)
-
-	CreateInvocationRequest_invocationId = CreateInvocationRequest.AddMember("invocationId", _Uuid)
-
-	CreateInvocationRequest_description = CreateInvocationRequest.AddMember("description", _InvocationDescription)
-
-	CreateInvocationRequest_sessionIdentifier = CreateInvocationRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateInvocationResponse_sessionId = CreateInvocationResponse.AddMember("sessionId", _Uuid)
-
-	CreateInvocationResponse_invocationId = CreateInvocationResponse.AddMember("invocationId", _Uuid)
-
-	CreateInvocationResponse_createdAt = CreateInvocationResponse.AddMember("createdAt", _DateTimestamp)
-
-	CreateSessionRequest_sessionMetadata = CreateSessionRequest.AddMember("sessionMetadata", _SessionMetadataMap)
-
-	CreateSessionRequest_encryptionKeyArn = CreateSessionRequest.AddMember("encryptionKeyArn", _KmsKeyArn)
-
-	CreateSessionRequest_tags = CreateSessionRequest.AddMember("tags", _TagsMap)
-
-	CreateSessionResponse_sessionId = CreateSessionResponse.AddMember("sessionId", _Uuid)
-
-	CreateSessionResponse_sessionArn = CreateSessionResponse.AddMember("sessionArn", _SessionArn)
-
-	CreateSessionResponse_sessionStatus = CreateSessionResponse.AddMember("sessionStatus", SessionStatus)
-
-	CreateSessionResponse_createdAt = CreateSessionResponse.AddMember("createdAt", _DateTimestamp)
-
-	DeleteAgentMemoryRequest_agentId = DeleteAgentMemoryRequest.AddMember("agentId", _AgentId, &smithytraits.HTTPLabel{})
-
-	DeleteAgentMemoryRequest_agentAliasId = DeleteAgentMemoryRequest.AddMember("agentAliasId", _AgentAliasId, &smithytraits.HTTPLabel{})
-
-	DeleteAgentMemoryRequest_memoryId = DeleteAgentMemoryRequest.AddMember("memoryId", _MemoryId, &smithytraits.HTTPQuery{Name: "memoryId"})
-
-	DeleteAgentMemoryRequest_sessionId = DeleteAgentMemoryRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPQuery{Name: "sessionId"})
-
-	DeleteSessionRequest_sessionIdentifier = DeleteSessionRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	EndSessionRequest_sessionIdentifier = EndSessionRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	EndSessionResponse_sessionId = EndSessionResponse.AddMember("sessionId", _Uuid)
-
-	EndSessionResponse_sessionArn = EndSessionResponse.AddMember("sessionArn", _SessionArn)
-
-	EndSessionResponse_sessionStatus = EndSessionResponse.AddMember("sessionStatus", SessionStatus)
-
-	GenerateQueryRequest_queryGenerationInput = GenerateQueryRequest.AddMember("queryGenerationInput", QueryGenerationInput)
-
-	GenerateQueryRequest_transformationConfiguration = GenerateQueryRequest.AddMember("transformationConfiguration", TransformationConfiguration)
-
-	GenerateQueryResponse_queries = GenerateQueryResponse.AddMember("queries", _GeneratedQueries)
-
-	GetAgentMemoryRequest_nextToken = GetAgentMemoryRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetAgentMemoryRequest_maxItems = GetAgentMemoryRequest.AddMember("maxItems", _MaxResults, &smithytraits.HTTPQuery{Name: "maxItems"})
-
-	GetAgentMemoryRequest_agentId = GetAgentMemoryRequest.AddMember("agentId", _AgentId, &smithytraits.HTTPLabel{})
-
-	GetAgentMemoryRequest_agentAliasId = GetAgentMemoryRequest.AddMember("agentAliasId", _AgentAliasId, &smithytraits.HTTPLabel{})
-
-	GetAgentMemoryRequest_memoryType = GetAgentMemoryRequest.AddMember("memoryType", MemoryType, &smithytraits.HTTPQuery{Name: "memoryType"})
-
-	GetAgentMemoryRequest_memoryId = GetAgentMemoryRequest.AddMember("memoryId", _MemoryId, &smithytraits.HTTPQuery{Name: "memoryId"})
-
-	GetAgentMemoryResponse_nextToken = GetAgentMemoryResponse.AddMember("nextToken", _NextToken)
-
-	GetAgentMemoryResponse_memoryContents = GetAgentMemoryResponse.AddMember("memoryContents", _Memories)
-
-	GetDocumentContentRequest_knowledgeBaseId = GetDocumentContentRequest.AddMember("knowledgeBaseId", _KnowledgeBaseIdentifier, &smithytraits.HTTPLabel{})
-
-	GetDocumentContentRequest_dataSourceId = GetDocumentContentRequest.AddMember("dataSourceId", _DataSourceId, &smithytraits.HTTPLabel{})
-
-	GetDocumentContentRequest_documentId = GetDocumentContentRequest.AddMember("documentId", _DocumentId, &smithytraits.HTTPLabel{})
-
-	GetDocumentContentRequest_outputFormat = GetDocumentContentRequest.AddMember("outputFormat", DocumentOutputFormat)
-
-	GetDocumentContentRequest_userContext = GetDocumentContentRequest.AddMember("userContext", UserContext)
-
-	GetDocumentContentResponse_mimeType = GetDocumentContentResponse.AddMember("mimeType", smithyprelude.String)
-
-	GetDocumentContentResponse_presignedUrl = GetDocumentContentResponse.AddMember("presignedUrl", _PresignedUrl)
-
-	GetDocumentContentResponse_documentContentLength = GetDocumentContentResponse.AddMember("documentContentLength", smithyprelude.Long)
-
-	GetExecutionFlowSnapshotRequest_flowIdentifier = GetExecutionFlowSnapshotRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	GetExecutionFlowSnapshotRequest_flowAliasIdentifier = GetExecutionFlowSnapshotRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	GetExecutionFlowSnapshotRequest_executionIdentifier = GetExecutionFlowSnapshotRequest.AddMember("executionIdentifier", _FlowExecutionIdentifier, &smithytraits.HTTPLabel{})
-
-	GetExecutionFlowSnapshotResponse_flowIdentifier = GetExecutionFlowSnapshotResponse.AddMember("flowIdentifier", _FlowIdentifier)
-
-	GetExecutionFlowSnapshotResponse_flowAliasIdentifier = GetExecutionFlowSnapshotResponse.AddMember("flowAliasIdentifier", _FlowAliasIdentifier)
-
-	GetExecutionFlowSnapshotResponse_flowVersion = GetExecutionFlowSnapshotResponse.AddMember("flowVersion", _Version)
-
-	GetExecutionFlowSnapshotResponse_executionRoleArn = GetExecutionFlowSnapshotResponse.AddMember("executionRoleArn", _FlowExecutionRoleArn)
-
-	GetExecutionFlowSnapshotResponse_definition = GetExecutionFlowSnapshotResponse.AddMember("definition", smithyprelude.String)
-
-	GetExecutionFlowSnapshotResponse_customerEncryptionKeyArn = GetExecutionFlowSnapshotResponse.AddMember("customerEncryptionKeyArn", _KmsKeyArn)
-
-	GetFlowExecutionRequest_flowIdentifier = GetFlowExecutionRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	GetFlowExecutionRequest_flowAliasIdentifier = GetFlowExecutionRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	GetFlowExecutionRequest_executionIdentifier = GetFlowExecutionRequest.AddMember("executionIdentifier", _FlowExecutionIdentifier, &smithytraits.HTTPLabel{})
-
-	GetFlowExecutionResponse_executionArn = GetFlowExecutionResponse.AddMember("executionArn", _FlowExecutionIdentifier)
-
-	GetFlowExecutionResponse_status = GetFlowExecutionResponse.AddMember("status", FlowExecutionStatus)
-
-	GetFlowExecutionResponse_startedAt = GetFlowExecutionResponse.AddMember("startedAt", _DateTimestamp)
-
-	GetFlowExecutionResponse_endedAt = GetFlowExecutionResponse.AddMember("endedAt", _DateTimestamp)
-
-	GetFlowExecutionResponse_errors = GetFlowExecutionResponse.AddMember("errors", _FlowExecutionErrors)
-
-	GetFlowExecutionResponse_flowAliasIdentifier = GetFlowExecutionResponse.AddMember("flowAliasIdentifier", _FlowAliasIdentifier)
-
-	GetFlowExecutionResponse_flowIdentifier = GetFlowExecutionResponse.AddMember("flowIdentifier", _FlowIdentifier)
-
-	GetFlowExecutionResponse_flowVersion = GetFlowExecutionResponse.AddMember("flowVersion", _Version)
-
-	GetIngestedDocumentAclRequest_knowledgeBaseId = GetIngestedDocumentAclRequest.AddMember("knowledgeBaseId", _KnowledgeBaseIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIngestedDocumentAclRequest_dataSourceId = GetIngestedDocumentAclRequest.AddMember("dataSourceId", _DataSourceId, &smithytraits.HTTPLabel{})
-
-	GetIngestedDocumentAclRequest_documentId = GetIngestedDocumentAclRequest.AddMember("documentId", _DocumentId)
-
-	GetIngestedDocumentAclResponse_documentAcl = GetIngestedDocumentAclResponse.AddMember("documentAcl", DocumentAcl)
-
-	GetInvocationStepRequest_invocationIdentifier = GetInvocationStepRequest.AddMember("invocationIdentifier", _InvocationIdentifier)
-
-	GetInvocationStepRequest_invocationStepId = GetInvocationStepRequest.AddMember("invocationStepId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetInvocationStepRequest_sessionIdentifier = GetInvocationStepRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	GetInvocationStepResponse_invocationStep = GetInvocationStepResponse.AddMember("invocationStep", InvocationStep)
-
-	GetSessionRequest_sessionIdentifier = GetSessionRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	GetSessionResponse_sessionId = GetSessionResponse.AddMember("sessionId", _Uuid)
-
-	GetSessionResponse_sessionArn = GetSessionResponse.AddMember("sessionArn", _SessionArn)
-
-	GetSessionResponse_sessionStatus = GetSessionResponse.AddMember("sessionStatus", SessionStatus)
-
-	GetSessionResponse_createdAt = GetSessionResponse.AddMember("createdAt", _DateTimestamp)
-
-	GetSessionResponse_lastUpdatedAt = GetSessionResponse.AddMember("lastUpdatedAt", _DateTimestamp)
-
-	GetSessionResponse_sessionMetadata = GetSessionResponse.AddMember("sessionMetadata", _SessionMetadataMap)
-
-	GetSessionResponse_encryptionKeyArn = GetSessionResponse.AddMember("encryptionKeyArn", _KmsKeyArn)
-
-	InvokeAgentRequest_sessionState = InvokeAgentRequest.AddMember("sessionState", SessionState)
-
-	InvokeAgentRequest_agentId = InvokeAgentRequest.AddMember("agentId", _AgentId, &smithytraits.HTTPLabel{})
-
-	InvokeAgentRequest_agentAliasId = InvokeAgentRequest.AddMember("agentAliasId", _AgentAliasId, &smithytraits.HTTPLabel{})
-
-	InvokeAgentRequest_sessionId = InvokeAgentRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPLabel{})
-
-	InvokeAgentRequest_endSession = InvokeAgentRequest.AddMember("endSession", smithyprelude.Boolean)
-
-	InvokeAgentRequest_enableTrace = InvokeAgentRequest.AddMember("enableTrace", smithyprelude.Boolean)
-
-	InvokeAgentRequest_inputText = InvokeAgentRequest.AddMember("inputText", _InputText)
-
-	InvokeAgentRequest_memoryId = InvokeAgentRequest.AddMember("memoryId", _MemoryId)
-
-	InvokeAgentRequest_bedrockModelConfigurations = InvokeAgentRequest.AddMember("bedrockModelConfigurations", BedrockModelConfigurations)
-
-	InvokeAgentRequest_streamingConfigurations = InvokeAgentRequest.AddMember("streamingConfigurations", StreamingConfigurations)
-
-	InvokeAgentRequest_promptCreationConfigurations = InvokeAgentRequest.AddMember("promptCreationConfigurations", PromptCreationConfigurations)
-
-	InvokeAgentRequest_sourceArn = InvokeAgentRequest.AddMember("sourceArn", _AWSResourceARN, &smithytraits.HTTPHeader{Name: "x-amz-source-arn"})
-
-	InvokeAgentResponse_completion = InvokeAgentResponse.AddMember("completion", ResponseStream, &smithytraits.HTTPPayload{})
-
-	InvokeAgentResponse_contentType = InvokeAgentResponse.AddMember("contentType", _MimeType, &smithytraits.HTTPHeader{Name: "x-amzn-bedrock-agent-content-type"})
-
-	InvokeAgentResponse_sessionId = InvokeAgentResponse.AddMember("sessionId", _SessionId, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-agent-session-id"})
-
-	InvokeAgentResponse_memoryId = InvokeAgentResponse.AddMember("memoryId", _MemoryId, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-agent-memory-id"})
-
-	InvokeFlowRequest_flowIdentifier = InvokeFlowRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	InvokeFlowRequest_flowAliasIdentifier = InvokeFlowRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	InvokeFlowRequest_inputs = InvokeFlowRequest.AddMember("inputs", _FlowInputs)
-
-	InvokeFlowRequest_enableTrace = InvokeFlowRequest.AddMember("enableTrace", smithyprelude.Boolean)
-
-	InvokeFlowRequest_modelPerformanceConfiguration = InvokeFlowRequest.AddMember("modelPerformanceConfiguration", ModelPerformanceConfiguration)
-
-	InvokeFlowRequest_executionId = InvokeFlowRequest.AddMember("executionId", _FlowExecutionId)
-
-	InvokeFlowResponse_responseStream = InvokeFlowResponse.AddMember("responseStream", FlowResponseStream, &smithytraits.HTTPPayload{})
-
-	InvokeFlowResponse_executionId = InvokeFlowResponse.AddMember("executionId", _FlowExecutionId, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-flow-execution-id"})
-
-	InvokeInlineAgentRequest_customerEncryptionKeyArn = InvokeInlineAgentRequest.AddMember("customerEncryptionKeyArn", _KmsKeyArn)
-
-	InvokeInlineAgentRequest_foundationModel = InvokeInlineAgentRequest.AddMember("foundationModel", _ModelIdentifier)
-
-	InvokeInlineAgentRequest_instruction = InvokeInlineAgentRequest.AddMember("instruction", _Instruction)
-
-	InvokeInlineAgentRequest_idleSessionTTLInSeconds = InvokeInlineAgentRequest.AddMember("idleSessionTTLInSeconds", _SessionTTL)
-
-	InvokeInlineAgentRequest_actionGroups = InvokeInlineAgentRequest.AddMember("actionGroups", _AgentActionGroups)
-
-	InvokeInlineAgentRequest_knowledgeBases = InvokeInlineAgentRequest.AddMember("knowledgeBases", _KnowledgeBases)
-
-	InvokeInlineAgentRequest_guardrailConfiguration = InvokeInlineAgentRequest.AddMember("guardrailConfiguration", GuardrailConfigurationWithArn)
-
-	InvokeInlineAgentRequest_promptOverrideConfiguration = InvokeInlineAgentRequest.AddMember("promptOverrideConfiguration", PromptOverrideConfiguration)
-
-	InvokeInlineAgentRequest_agentCollaboration = InvokeInlineAgentRequest.AddMember("agentCollaboration", AgentCollaboration)
-
-	InvokeInlineAgentRequest_collaboratorConfigurations = InvokeInlineAgentRequest.AddMember("collaboratorConfigurations", _CollaboratorConfigurations)
-
-	InvokeInlineAgentRequest_agentName = InvokeInlineAgentRequest.AddMember("agentName", _Name)
-
-	InvokeInlineAgentRequest_sessionId = InvokeInlineAgentRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPLabel{})
-
-	InvokeInlineAgentRequest_endSession = InvokeInlineAgentRequest.AddMember("endSession", smithyprelude.Boolean)
-
-	InvokeInlineAgentRequest_enableTrace = InvokeInlineAgentRequest.AddMember("enableTrace", smithyprelude.Boolean)
-
-	InvokeInlineAgentRequest_inputText = InvokeInlineAgentRequest.AddMember("inputText", _InputText)
-
-	InvokeInlineAgentRequest_streamingConfigurations = InvokeInlineAgentRequest.AddMember("streamingConfigurations", StreamingConfigurations)
-
-	InvokeInlineAgentRequest_promptCreationConfigurations = InvokeInlineAgentRequest.AddMember("promptCreationConfigurations", PromptCreationConfigurations)
-
-	InvokeInlineAgentRequest_inlineSessionState = InvokeInlineAgentRequest.AddMember("inlineSessionState", InlineSessionState)
-
-	InvokeInlineAgentRequest_collaborators = InvokeInlineAgentRequest.AddMember("collaborators", _Collaborators)
-
-	InvokeInlineAgentRequest_bedrockModelConfigurations = InvokeInlineAgentRequest.AddMember("bedrockModelConfigurations", InlineBedrockModelConfigurations)
-
-	InvokeInlineAgentRequest_orchestrationType = InvokeInlineAgentRequest.AddMember("orchestrationType", OrchestrationType)
-
-	InvokeInlineAgentRequest_customOrchestration = InvokeInlineAgentRequest.AddMember("customOrchestration", CustomOrchestration)
-
-	InvokeInlineAgentResponse_completion = InvokeInlineAgentResponse.AddMember("completion", InlineAgentResponseStream, &smithytraits.HTTPPayload{})
-
-	InvokeInlineAgentResponse_contentType = InvokeInlineAgentResponse.AddMember("contentType", _MimeType, &smithytraits.HTTPHeader{Name: "x-amzn-bedrock-agent-content-type"})
-
-	InvokeInlineAgentResponse_sessionId = InvokeInlineAgentResponse.AddMember("sessionId", _SessionId, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-agent-session-id"})
-
-	ListFlowExecutionEventsRequest_flowIdentifier = ListFlowExecutionEventsRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	ListFlowExecutionEventsRequest_flowAliasIdentifier = ListFlowExecutionEventsRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	ListFlowExecutionEventsRequest_executionIdentifier = ListFlowExecutionEventsRequest.AddMember("executionIdentifier", _FlowExecutionIdentifier, &smithytraits.HTTPLabel{})
-
-	ListFlowExecutionEventsRequest_maxResults = ListFlowExecutionEventsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFlowExecutionEventsRequest_nextToken = ListFlowExecutionEventsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFlowExecutionEventsRequest_eventType = ListFlowExecutionEventsRequest.AddMember("eventType", FlowExecutionEventType, &smithytraits.HTTPQuery{Name: "eventType"})
-
-	ListFlowExecutionEventsResponse_flowExecutionEvents = ListFlowExecutionEventsResponse.AddMember("flowExecutionEvents", _FlowExecutionEvents)
-
-	ListFlowExecutionEventsResponse_nextToken = ListFlowExecutionEventsResponse.AddMember("nextToken", _NextToken)
-
-	ListFlowExecutionsRequest_flowIdentifier = ListFlowExecutionsRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	ListFlowExecutionsRequest_flowAliasIdentifier = ListFlowExecutionsRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPQuery{Name: "flowAliasIdentifier"})
-
-	ListFlowExecutionsRequest_maxResults = ListFlowExecutionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFlowExecutionsRequest_nextToken = ListFlowExecutionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFlowExecutionsResponse_flowExecutionSummaries = ListFlowExecutionsResponse.AddMember("flowExecutionSummaries", _FlowExecutionSummaries)
-
-	ListFlowExecutionsResponse_nextToken = ListFlowExecutionsResponse.AddMember("nextToken", _NextToken)
-
-	ListInvocationsRequest_nextToken = ListInvocationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListInvocationsRequest_maxResults = ListInvocationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListInvocationsRequest_sessionIdentifier = ListInvocationsRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	ListInvocationsResponse_invocationSummaries = ListInvocationsResponse.AddMember("invocationSummaries", _InvocationSummaries)
-
-	ListInvocationsResponse_nextToken = ListInvocationsResponse.AddMember("nextToken", _NextToken)
-
-	ListInvocationStepsRequest_invocationIdentifier = ListInvocationStepsRequest.AddMember("invocationIdentifier", _InvocationIdentifier)
-
-	ListInvocationStepsRequest_nextToken = ListInvocationStepsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListInvocationStepsRequest_maxResults = ListInvocationStepsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListInvocationStepsRequest_sessionIdentifier = ListInvocationStepsRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	ListInvocationStepsResponse_invocationStepSummaries = ListInvocationStepsResponse.AddMember("invocationStepSummaries", _InvocationStepSummaries)
-
-	ListInvocationStepsResponse_nextToken = ListInvocationStepsResponse.AddMember("nextToken", _NextToken)
-
-	ListSessionsRequest_maxResults = ListSessionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSessionsRequest_nextToken = ListSessionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSessionsResponse_sessionSummaries = ListSessionsResponse.AddMember("sessionSummaries", _SessionSummaries)
-
-	ListSessionsResponse_nextToken = ListSessionsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _TaggableResourcesArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagsMap)
-
-	OptimizePromptRequest_input = OptimizePromptRequest.AddMember("input", InputPrompt)
-
-	OptimizePromptRequest_targetModelId = OptimizePromptRequest.AddMember("targetModelId", smithyprelude.String)
-
-	OptimizePromptResponse_optimizedPrompt = OptimizePromptResponse.AddMember("optimizedPrompt", OptimizedPromptStream, &smithytraits.HTTPPayload{})
-
-	PutInvocationStepRequest_sessionIdentifier = PutInvocationStepRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	PutInvocationStepRequest_invocationIdentifier = PutInvocationStepRequest.AddMember("invocationIdentifier", _InvocationIdentifier)
-
-	PutInvocationStepRequest_invocationStepTime = PutInvocationStepRequest.AddMember("invocationStepTime", _DateTimestamp)
-
-	PutInvocationStepRequest_payload = PutInvocationStepRequest.AddMember("payload", InvocationStepPayload)
-
-	PutInvocationStepRequest_invocationStepId = PutInvocationStepRequest.AddMember("invocationStepId", _Uuid)
-
-	PutInvocationStepResponse_invocationStepId = PutInvocationStepResponse.AddMember("invocationStepId", _Uuid)
-
-	RerankRequest_queries = RerankRequest.AddMember("queries", _RerankQueriesList)
-
-	RerankRequest_sources = RerankRequest.AddMember("sources", _RerankSourcesList)
-
-	RerankRequest_rerankingConfiguration = RerankRequest.AddMember("rerankingConfiguration", RerankingConfiguration)
-
-	RerankRequest_nextToken = RerankRequest.AddMember("nextToken", _NextToken)
-
-	RerankResponse_results = RerankResponse.AddMember("results", _RerankResultsList)
-
-	RerankResponse_nextToken = RerankResponse.AddMember("nextToken", _NextToken)
-
-	RetrieveAndGenerateRequest_sessionId = RetrieveAndGenerateRequest.AddMember("sessionId", _SessionId)
-
-	RetrieveAndGenerateRequest_input = RetrieveAndGenerateRequest.AddMember("input", RetrieveAndGenerateInput)
-
-	RetrieveAndGenerateRequest_retrieveAndGenerateConfiguration = RetrieveAndGenerateRequest.AddMember("retrieveAndGenerateConfiguration", RetrieveAndGenerateConfiguration)
-
-	RetrieveAndGenerateRequest_sessionConfiguration = RetrieveAndGenerateRequest.AddMember("sessionConfiguration", RetrieveAndGenerateSessionConfiguration)
-
-	RetrieveAndGenerateRequest_userContext = RetrieveAndGenerateRequest.AddMember("userContext", UserContext)
-
-	RetrieveAndGenerateResponse_sessionId = RetrieveAndGenerateResponse.AddMember("sessionId", _SessionId)
-
-	RetrieveAndGenerateResponse_output = RetrieveAndGenerateResponse.AddMember("output", RetrieveAndGenerateOutput)
-
-	RetrieveAndGenerateResponse_citations = RetrieveAndGenerateResponse.AddMember("citations", _Citations)
-
-	RetrieveAndGenerateResponse_guardrailAction = RetrieveAndGenerateResponse.AddMember("guardrailAction", GuadrailAction)
-
-	RetrieveAndGenerateStreamRequest_sessionId = RetrieveAndGenerateStreamRequest.AddMember("sessionId", _SessionId)
-
-	RetrieveAndGenerateStreamRequest_input = RetrieveAndGenerateStreamRequest.AddMember("input", RetrieveAndGenerateInput)
-
-	RetrieveAndGenerateStreamRequest_retrieveAndGenerateConfiguration = RetrieveAndGenerateStreamRequest.AddMember("retrieveAndGenerateConfiguration", RetrieveAndGenerateConfiguration)
-
-	RetrieveAndGenerateStreamRequest_sessionConfiguration = RetrieveAndGenerateStreamRequest.AddMember("sessionConfiguration", RetrieveAndGenerateSessionConfiguration)
-
-	RetrieveAndGenerateStreamRequest_userContext = RetrieveAndGenerateStreamRequest.AddMember("userContext", UserContext)
-
-	RetrieveAndGenerateStreamResponse_stream = RetrieveAndGenerateStreamResponse.AddMember("stream", RetrieveAndGenerateStreamResponseOutput, &smithytraits.HTTPPayload{})
-
-	RetrieveAndGenerateStreamResponse_sessionId = RetrieveAndGenerateStreamResponse.AddMember("sessionId", _SessionId, &smithytraits.HTTPHeader{Name: "x-amzn-bedrock-knowledge-base-session-id"})
-
-	RetrieveRequest_knowledgeBaseId = RetrieveRequest.AddMember("knowledgeBaseId", _KnowledgeBaseIdentifier, &smithytraits.HTTPLabel{})
-
-	RetrieveRequest_retrievalQuery = RetrieveRequest.AddMember("retrievalQuery", KnowledgeBaseQuery)
-
-	RetrieveRequest_retrievalConfiguration = RetrieveRequest.AddMember("retrievalConfiguration", KnowledgeBaseRetrievalConfiguration)
-
-	RetrieveRequest_guardrailConfiguration = RetrieveRequest.AddMember("guardrailConfiguration", GuardrailConfiguration)
-
-	RetrieveRequest_nextToken = RetrieveRequest.AddMember("nextToken", _NextToken)
-
-	RetrieveRequest_userContext = RetrieveRequest.AddMember("userContext", UserContext)
-
-	RetrieveResponse_retrievalResults = RetrieveResponse.AddMember("retrievalResults", _KnowledgeBaseRetrievalResults)
-
-	RetrieveResponse_guardrailAction = RetrieveResponse.AddMember("guardrailAction", GuadrailAction)
-
-	RetrieveResponse_nextToken = RetrieveResponse.AddMember("nextToken", _NextToken)
-
-	StartFlowExecutionRequest_flowIdentifier = StartFlowExecutionRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	StartFlowExecutionRequest_flowAliasIdentifier = StartFlowExecutionRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	StartFlowExecutionRequest_flowExecutionName = StartFlowExecutionRequest.AddMember("flowExecutionName", _FlowExecutionName)
-
-	StartFlowExecutionRequest_inputs = StartFlowExecutionRequest.AddMember("inputs", _FlowInputs)
-
-	StartFlowExecutionRequest_modelPerformanceConfiguration = StartFlowExecutionRequest.AddMember("modelPerformanceConfiguration", ModelPerformanceConfiguration)
-
-	StartFlowExecutionResponse_executionArn = StartFlowExecutionResponse.AddMember("executionArn", _FlowExecutionIdentifier)
-
-	StopFlowExecutionRequest_flowIdentifier = StopFlowExecutionRequest.AddMember("flowIdentifier", _FlowIdentifier, &smithytraits.HTTPLabel{})
-
-	StopFlowExecutionRequest_flowAliasIdentifier = StopFlowExecutionRequest.AddMember("flowAliasIdentifier", _FlowAliasIdentifier, &smithytraits.HTTPLabel{})
-
-	StopFlowExecutionRequest_executionIdentifier = StopFlowExecutionRequest.AddMember("executionIdentifier", _FlowExecutionIdentifier, &smithytraits.HTTPLabel{})
-
-	StopFlowExecutionResponse_executionArn = StopFlowExecutionResponse.AddMember("executionArn", _FlowExecutionIdentifier)
-
-	StopFlowExecutionResponse_status = StopFlowExecutionResponse.AddMember("status", FlowExecutionStatus)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _TaggableResourcesArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagsMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _TaggableResourcesArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateSessionRequest_sessionMetadata = UpdateSessionRequest.AddMember("sessionMetadata", _SessionMetadataMap)
-
-	UpdateSessionRequest_sessionIdentifier = UpdateSessionRequest.AddMember("sessionIdentifier", _SessionIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateSessionResponse_sessionId = UpdateSessionResponse.AddMember("sessionId", _Uuid)
-
-	UpdateSessionResponse_sessionArn = UpdateSessionResponse.AddMember("sessionArn", _SessionArn)
-
-	UpdateSessionResponse_sessionStatus = UpdateSessionResponse.AddMember("sessionStatus", SessionStatus)
-
-	UpdateSessionResponse_createdAt = UpdateSessionResponse.AddMember("createdAt", _DateTimestamp)
-
-	UpdateSessionResponse_lastUpdatedAt = UpdateSessionResponse.AddMember("lastUpdatedAt", _DateTimestamp)
-
+const ns = "com.amazonaws.bedrockagentruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efY2F,
+	edyTy,
+	eHLL3,
+	erwZs,
+	et2oS,
+	eSmbj,
+	ejBDA,
+	eblau,
+	esx4N,
+	eRJsN,
+	eLeOk,
+	eZpbe,
+	e0uDO,
+	e329U,
+	edSlP,
+	eHcpN,
+	ex8OA,
+	e9pym,
+	euTTw,
+	eLQ8S,
+	eobhz,
+	eBgtM,
+	eR5oh,
+	eM9Sf,
+	eGuMo,
+	eNsJZ,
+	eDaaX,
+	eZAAE,
+	eY7Js,
+	ekjHo,
+	e2sQJ,
+	e7BMW,
+	eTF9d,
+	edZFM,
+	eGZaG,
+	elLgY,
+	erhKV, eeVOu,
+	eArbH, eighU, eEjhJ,
+	eWEff, e0uQz, eLae7, euemK, eeEdL, ek8aa, enipK, e3s7l, eXftS,
+	eQl96, eDMVH, e3FYk,
+	e025W,
+	eZxPt,
+	ekAu0, emizi, etakF, e5qUB, eiqFc, e2nxj,
+	eHVup, ecHAa, eLsbk,
+	eRoTM, eyXLB, eaqgL, eKO4W,
+	emVfQ, e4tyj, eqyol,
+	eM1ZK,
+	eXRK8,
+	ec3O3, epz4J, eJkHG, eZ5Vl, ej9BT, e5Xel, eSdLI, euEve,
+	esI2p, e10aW,
+	ea4ZQ,
+	eskeP,
+	eGOVO, eh9Zh, eW2aM, eos5P,
+	e7LvB, eau7R, eHu1E, eXRcQ,
+	esspV, e6w93, empdw, ei3nq,
+	eBEJa, eAoOI, e18Cn, eRT0Z, e7v2J,
+	ecuuI, ertk1, ep0Cw, ecbbr,
+	efe2I,
+	eZKiL,
+	exktG,
+	eDLmu,
+	e2fLd, es7lI, esXLH, euktB, evhj6,
+	e7Rdy, edmEY, ejwqY,
+	eoSXs, eK0xq,
+	enlO3, eoCx0, eNu8a,
+	e1pvO, er7c3, eRCrd,
+	euOWh, eaqBP,
+	e74l0, eU5xy,
+	e2coo, ececp, e97dl, eFDpy,
+	erSd2, eWogX,
+	eKVNv, eDVI2,
+	eO7jq, eUVCI,
+	e2LCC, eYdow,
+	eyQg2, e2Fgx, e6a0M,
+	eRrKc, eG19B,
+	ePARO, eC5en, ewvys, e0vzy, e1bY8, e3TKH,
+	eyqrV, en7qS,
+	e9bcn, es1id,
+	eArab, eYXi7, euPjb,
+	eP1OQ, eZCfH, ei5TS,
+	ehiUY, ebdag, ecfrB, eae9l, e1AbL,
+	evwiU, eEhzs, eCNCr,
+	e1tEy, eYVEQ, e0Qjy, exde4, emnPh,
+	eE3dK, eNIJY, ePT9o, eJOJ6,
+	eCF7O, eCu4P,
+	e4krE, evi59,
+	enCuG, eIv3X, eoPej, egjnY, ecIaS, esQ6m, edyaY, eN34J, eBuMo, eiI6J, eohJ3,
+	e1s2F, e1L2z,
+	eCYJh,
+	erN4B, e1HD7,
+	eIsvL,
+	ep2Kb,
+	exUqZ, e0KfR, euV1T, exScL, e8GJs,
+	e3m4L, eu7ja, eS1Ic,
+	eTYRR, eVtNc, eAsu9, eMtje, eUoa0,
+	eZjV5, emNEB,
+	erKyW, eQ1Yf, edGQP, e62ul, eveKS, eqEwS,
+	eS6Gr, exsc2, em6HL,
+	ekK7H, edD6M, ew3tV,
+	e1qWB, eg2jw,
+	e3Uds, e7ouf,
+	eYXb4, eQeHh, e4Kt2,
+	ebI3W, e4uww,
+	eDlvp, eVO1l, eTNcn,
+	e6yN2, eCUQe, elYbF,
+	e5JJA, egr2c,
+	eHCgr, etXOh, eoaqm, e4FF9,
+	ezNcK, e6GxF,
+	eUZOa, eyOwI, eSvPU, eqDTr,
+	eramZ, e8HK1, eC8Vn, ettpw,
+	eFnig, etVPh,
+	ejNAP, ej24z,
+	e9d6j, e3Xh1, ei7wT,
+	eKIHm, eRDwB,
+	eC3su, eSwQM,
+	ebXrX, eaqPP,
+	eC1vO, eJpuI, e6hBr, elKeZ,
+	eCbnF, eyQZv, e1z9h, e2qGc, ev3Oi, eGn8X, ebO1j,
+	e2Lle, eTL1D, eIheX, eHtJy, eNz1c, eigmx, etTTj, e68xC, e5oAr, ej5C1, eHJxS, epB6M, eGDMB,
+	eDJ76, eMTdi, e3cC5, euQMv,
+	eNxB5, eCb6j, eRnNr, efRIW, eHfDS, e1FuK, e1ZuQ, eouQz, eO1MQ, eBj5n,
+	e0WK3, ezsj2, eUlTv, esqLl,
+	ecZ1s, eEeJP,
+	efHcE, eZa3f, eKzjM,
+	eSaDY, eyjib, eThoc,
+	eblyh, eETvd,
+	eynqM, eJoOJ,
+	eoQz9,
+	evBck, eZhOR,
+	eNugr,
+	ecVVa, e1nxK,
+	e4jZG, eO3hq, eehBi,
+	epmA2, eaYFS, eCxxx, eXanJ, eclz9, evxuN, eyFt8, evmmv, e0UTr,
+	eN6oy, ex31C, e1YiC, eNnAa,
+	eLlBK, eDIM6,
+	esFCc,
+	eSyWp, eCYQv,
+	emUhs, exqIX, eBIS2, erYje, e6cpS, eKttw, eO2uB, e294D, emWsA,
+	e26gN, e3Ip6, eMzB3,
+	eOgqL, ehEha, e9KNT, eenzG, eMFjS,
+	eCewY, epnu2,
+	en9cU, er6TV, e6aZD,
+	esZZM,
+	e4w8B, eLl1E, e5ChO,
+	ew7qV,
+	eAqJz, ek56I,
+	eBTQL, evReY,
+	e55Sj,
+	eORpf, e83dR,
+	eDtKF, eWEBW, ej6y0,
+	eHrvb,
+	esp8k, e9VAn, e6zZk,
+	eN8IE, eJuhQ, eYMAi,
+	eXRhe, eVXAN,
+	e1eJ1,
+	epe7I, egAty, edRL1, eKtuY,
+	eps1m, eUQup, e65vg,
+	eaDux, e5msU,
+	e8t9s, e5C5Y,
+	emMGG, eppLV, e2gj9,
+	e7KAM, emjBl, ej2nw, eh2mt,
+	e1kez, eIxRt,
+	eMXZu, eQcyl, eEHqH,
+	edEcM, eC1q6, ekBnP, euShy, eq8Yq, eyNjg,
+	efazY,
+	eX0Cb, eq4g8, ec0Xq, eMgDM, eUMnI, eYILL, e8yKU, eyMV7, ecn1D, e9Q8F, eXDaF, eIg9J,
+	e6N89, eZT7f, eLrzL, eJdK2, eCyGL,
+	eBMKG, eWqDZ,
+	eT5zA, emJae,
+	eVk5K, eKP83, eCsUf, e6GCQ,
+	eBzo7, eEzXp, erP5R,
+	erXRE, eXdI4,
+	ecR98, ejrd4,
+	eE5wr, eHyg6,
+	eCMHG, ebDbC, eQ2Al,
+	e3o5g, e3tA1, ezMHi,
+	euBZk,
+	eYotl, eRzKL,
+	eKLxz, e2X5i, etcG7,
+	etMPY, eos0H, elREv,
+	eTzt1, eJWdr,
+	eHX5k, e0mmX,
+	eXoGD, eNaES, eATS8,
+	ep1ij, eqQwi,
+	eamWI,
+	e3KHP,
+	e0hv6, eXAw8, er9ax,
+	euBP1, e8hhu, eTMqJ,
+	e9EpZ, ejTRs, ejtBX, ePZD9,
+	ebfuB, ew3nm,
+	eQ3gK, e9xhf, eWoUG,
+	eiQux, euM0z,
+	eoEI2, emPBd, eZa2e,
+	en4wc, epCw2, eR4bD,
+	e4g6V, eQxOK, e2M2w,
+	eTqLB, enLXR, e25oY,
+	ejGxP, e7dCY,
+	e1u4e,
+	e970x, eeXG3, eXuHs,
+	eqfhB, evwcp, eMUZp,
+	eqFO9, eyht5, eIaDF, ebXdd,
+	eZRDi, e3vUn,
+	eEK6x, ea7OG, eNOkj, eFyk8, eraym, eRvsU,
+	eOvfF, em2Km, eXHkj, eIdy1,
+	eP2GD, eTsAE, e7SFm,
+	eZ3pg,
+	eKO0I, ehv8u, eFCyR, eYMMi, ePAsO,
+	eYn3r, e3PZE,
+	eX4MH, eEj1Y,
+	eTBku,
+	exQoF, eBUHo,
+	egWQy, etJ3a,
+	eDEub, ehhAc, eKHro, exqSI,
+	eqDjF, eNXbq, ee5XH,
+	e9oMX, eUDzQ, e1Zjb,
+	e2kyP, e6fwo, eiU7K,
+	eToWf,
+	eRotc,
+	ejkI4, e8lMw, e9ceN,
+	eNqAZ,
+	ecRBf,
+	eiyPG, eQLvc,
+	erTEJ, eDARv, ewHX1,
+	e8qLU, eyRuF, eGHEw,
+	ewI2M, ezQwx, eGLxD, ek6yo,
+	e6Pxh, eaHCs,
+	exxDb, eb7tZ, eQqeq, eO5VM,
+	eHycj, eYqRW,
+	ey3y1, edaQX,
+	ebXlM, e2PFY, esb2L, ezRUT, eqtBk, ezSQS, eDS5h, e87jD, euzqB, emLez,
+	eO1OW, ebR8h,
+	eFn09, ezf40, eDPyW,
+	e75u7,
+	e9DeY,
+	eGEf1, eQ7nP, ezblz, evYnE,
+	euHEm,
+	e4Qmd, eTVEU, eRWCj, ep7OO,
+	eoo8V,
+	eVTCl, eyDTD, etVcZ, ersWz, e5yWE, e9nOs,
+	ecVHC, eghR8,
+	eoZnF, eMUTo, ePzrg, ee2Xp, eXKC9, e8O1U, eKwvM, e1VAk,
+	e72K3, eSpvU, epBXe, e6fta,
+	eLoC0,
+	eVn56, eTNjO, eJOMk, e8rgD, eZBnq,
+	eJ1MQ, egiXg,
+	e3G9a, elGcG, eN8Fg,
+	eePWN, euEsH,
+	eAEaz, eGXv3,
+	eESZR, ei6nZ,
+	es2FU, e9jdx, e5ENA, eJao3,
+	eqh7E, eSaA4, eX48j, et97P,
+	ef9fN,
+	eXpbe,
+	eM1ub, eVxO0, eODkb, eu4y5, etdzn, eubIE,
+	eBGMV,
+	eNZum, eiaSt,
+	e16J8, eyzMP, eN4or, eVjKJ,
+	eymG9, eMi2g, esx2y,
+	ewIh2, eE0ps,
+	eyvGY, eHgew, eC4LD, eF3QC, envP8, eIGUl, eRD4h, euglf, eRNLh, eTGlb, epffP, ebK5T, ePQXC, eBOZi,
+	eIKSO, eyf9q, eXdsz, eyxHe, ebMbJ, eYEJC,
+	eOudN, eJGPP,
+	eXpg6, eEBtc, e8Ej5, ehsxP,
+	elMyp, eA80M,
+	eqaIB, eJKUN, eBB5m, eUs6n,
+	ejkkB, eHR34,
+	edJtJ, epxTq, eJPP5, eDhzA, evlrK, eCoLu, evj4v, eESNw,
+	ebymu, eLLBE,
+	eZyuC, eZauk, eqJWq, eGIRD,
+	eizio, edz7o,
+	eqw0C, ezvbk, eBrjQ, eprqS,
+	euinF, ew1qS, ea28q, eZ4uj, e7GNv, eiKkb, et1Cq,
+	eASKK, eViuG,
+	ex5ip, eUTg1, eQPqh, ebnab,
+	eUnKe, eaSG2,
+	eMhCN, es82Y, eQybC, eQFKN,
+	ec5FD, eQfWg, elpF3, e5UOU, e2vO9,
+	em6wk, eDWcU,
+	eorF8, enmJ8, e42Xk,
+	e6NCz, ePz5A,
+	eTUkF, e5WZ5, ez4bc, e0krt,
+	ei3rv, eBkOm, e2IdT,
+	ePSnA, e7dcB, e6BuN,
+	e4hrF,
+	eZX4d, eiDjr, eYq1i, ecLu2, eEnGB,
+	ee1f1,
+	evyfY, eCcAd, eAzGv, echiO, eedVM, ePPZK, eiuvJ,
+	e6SE4, eDinN, eyE6z, eMw1g,
+	erdt2, e7ae0,
+	e7ACO, eLpTW, eKh0U, eU28F, eQf6S, eswUv, ekGBi,
+	eVEyd, ebZep,
+	eMmaE, e05VL,
+	efOAa, eDCVy,
+	edQxD, eukYz, eS0Iq,
+	eijT7, ehtj0,
+	e0B6t, evEsC,
+	ebNyQ, ePFUv, ePk8o, era1p, e7d7j, ew4QP,
+	egxh5, e5La8, ersxE,
+	eJp9i, eQv5e, eIvSe,
+	enElH, eB0Dh, e1W3r, eDiQX, ezta9,
+	eCLpk, exrZw,
+	ei2km, eS4ed, ezCxs,
+	eUsEe, eAkwb, e1NED,
+	emhXt, eOzNK, e3eEi, eBMeS,
+	eeLtQ, eVczW, eTAlG, e9voD, ebJ1E,
+	eiFOC, een7d,
+	egHV4, e3dwF, egADQ, ehCVt, eRiGg, eGMHZ, eyzsp,
+	e5GHd, eMx3f,
+	e98km, eLuD3,
+	e2GQv, eILsF, eZdnB,
+	e7xmy, ejHbW,
+	eHAQT, elrJY,
+	eUprX,
+	eKl8b, eBUys, etjIj, etFra,
+	eSQAk, ezBmH,
+	eRDeX, eWUq1,
+	eGhDQ, et3zg, env4K, eEOFB,
+	ekLLM, eCuJP,
+	eyVnr, eMwwH, exDPF, ekV2n, egCDH, eEMeI, elBmg, ehGFm, e6vHu, eo207, eKLGd, eFuUM, eQPuh, e4u7e, e7u4j, e7oVr, eZF1Y, e08J5, ejjGU, eJ9ma, e44OR, ed9mC, eQOJR, ezcOE, eH69Q, eWMbV, en1s9, eao6t, etxT5, evvSb, e4FIB, esFTq,
+	e8jRl, eWPEg, ejiX7, e4WIq, euHti,
+	eCJKA, eSTSh,
+	efizz, eEKIq, e66eY,
+	eNLH1, eSYH6, eb4eW,
+	erjMe, e847t, erPDH, eXoov,
+	eaacJ, eLslP,
+	eeb2f, e1oqf,
+	eTvN9, eW2Qf,
+	eUXKi, eq044,
+	eERtB, eE23T, ePUot, erKIP, eLxy1, ekBLn,
+	eVaoV,
+	ebMBw, evWtA,
+	eDU1Z, eW2I0, emQu6,
+	egsCd,
+	e4SWZ, ecCfW, eJfaa,
+	eNQyK, ezc3e, eGcpD, eYoBk, eaNZO,
+	eeWmR, e0QiK, e6uRp,
+	eamUD, eFl1w, eQ2hY, eUctN, eOK7c,
+	eng5k, e0HPD,
+	elRWt, e5gF4,
+	e73NO, eZjd7, eZSwQ,
+	edols, e8T2Z, e9pkP,
+	e6AyZ, eT6Lv,
+	eGFDb, e1Ae9, eTjQl, emLN0, ewG0N, e4Ljw,
+	efLek, eUHP2,
+	eAGOu, emTzk, eKl2M,
+	edvKK, eYlfM, eT8cg, exq9D, e2j8h, eWm6n, epwZy, e2AQB, ezTvr, eyolJ, ejXB9, eKl4Q, evng3, e6y8N,
+	euT91, eNfq1, e9szl,
+	enmyz, ezxYV, em87w, evCfV, evH7z, eOokh,
+	e6HRA, eOcIt,
+	eDz5n, esbIT, eOIeb, evtbv, eaH2w, eNIgb, eYsdY,
+	efuR7, eX5Ww, ehv3Y, eufYU,
+	ebFd5, estLn,
+	eiCl2, eUtvU, eLbpM,
+	e6rZj, eenSW, eNv92, eUJyt, erA6x,
+	edbX3, efU05,
+	esP3O, eUuIe,
+	e2c9f,
+	emIht,
+	ew1MU, eFXmQ, erxUU,
+	e9XXr,
+	efMY1,
+	eBKvL, eSA7v, e5gwj, eCco1, euYNs, ehnfx, ewIQE,
+	eLIGJ, elhSc, eC1Iy,
+	en9pH, eaPIt,
+	eG6BC, eBznj, ec921,
+	eQXOG, eZo05, eR8sQ, eP8yP, eHFsN, eTXum,
+	eTzub, eMusl,
+	eAJAW, eFLji,
+	epBFF, ezNac, ePaD9, e0Dnl, eS10S,
+	erqUg, e7fA9,
+	egq3c, ea05Q, euI3t, e0C7g,
+	eJtYz, eDSyb, eKYRV, eNSLL, e9cAF, eeTRM,
+	eNyb9,
+	etpSz, e2qiA, eW4vQ, eXcBs,
+	eq788,
+	eWgZR, ejKqK, e20m4,
+	eYbTQ, edw8R,
+	eJdj5,
+	eGE32,
+	eoh9M, eQUx1, ew271,
+	epLHA,
+	efOqd, eMsgS, eufbp,
+	e81Vn, eGyHC, ezav9, eMnm2,
+	eUNXu, esDn7, eZxEV,
+	ezJdS, eAi7H, eylVz,
+	ePy2J, e4nfo, eHVzR, eYIXo, eMpnt, eNffR,
+	eXQEo, eiFpX,
+	ebMjt, eIr0h, ehfgj, eTFtR, ekVdq, eili9,
+	edjs7, eLkeH, e3PVv,
+	eXHUK, ezBz6,
+	emZk9, eeuCl, eLn00, eCK8g, e8k7R, eK25K,
+	eFToF,
+	eoQJa,
+	eIxE2, eJStg, eAdmN, eiHMd,
+	eqqOH, eQe9f, e73mR,
+	eNXTU, ePGHT, e2iEj, eucQl, e7rXO,
+	eSWrN, evSll, e2ZqG,
+	eu6rV, ekLp9,
+	eES1X, eJopV,
+	e1LWM, eucyK, eLudJ,
+	etg4F,
+	eXZrQ,
+	eXYwW,
+	eZ2yn,
+	e6gIK,
+	eQCRe, eVA72,
+	eieWU, eRWXl,
+	eModG,
+	eqk2p,
+	eVthZ, ec1po, e2qBV, eQedG, eU2La, emSwQ,
+	eDWOE,
+	eyVaN, eTajG,
+	e5Cct, eBDyn, ekBO7,
+	eGfs1, eJ09A,
+	efr1t, eAon4, ePSkv, ekSbz, esuac, ez4l3, ezoau,
+	et2of, eMlwT, eLkI8, eC2GX,
+	e1Ycr, eVAF1,
+	e0O6i, eMxFb, eDMmd,
+	ejFTx,
+	emyqi,
+	eFPqd, eXQxT, etPvs, e5o4b, eDC5u, eVVnB, erUux, euNPA, e12Do,
+	eyYwB, esdoX,
+	e2fTm, eUkbi,
+	eLDAO,
+	eEW8R,
+	emYjp, esXo2, eJgAg, eeZBv, emM9l, eGEek, eAqMz, eKhXi,
+	ee8B0, eTy26, evLCZ, esllp,
+	eufAg, e9lfE, eEkr6, el6Ay, ederz,
+	ew4um, epXNd,
+	eWz22, eU0h6, eo9nD, eh2dL, eEacF,
+	eafAP, eiE3X, eXdPm, eNuis,
+	e41CT, euAT1,
+	eJQGS, ei9Jz, esG4X, eMLr7,
+	epVGg, eHqGy, elrMm, e4cQj, eEhze, egoru, ePzFh,
+	e4Akv, e4q6Y,
+	e5B1B,
+	eNwy9, efYTv, egf3t, eDU99,
+	eSKpM,
+	e8j8o, eHGpk, e7m3I, ecmL4,
+	ezOfO, e3hF5, eTgWO, eK2qE, e1C2q,
+	exY0u, ejA50,
+	eKUdu,
+	eoIsE, eGz3i, ebSg8,
+	eliwJ, eRh0p,
+	eoMny, eksJ4,
+	eDWgb, egyq1, eXbt8, e9TUB, e68Hc, e9qrp, eOILW, eFgh4,
+	egn5x,
+	en8eL, eMiil, e16Zd, eSsR2, ePpMD, edjij, eMXNQ, ewp4I, e5dKI,
+	eW8uD, ex4T4,
+	e2645, e8CKq,
+	eiRxM, eTFeS, exv8T, eIOWC, eCBf5, eMcDQ, eT8Gj, el8C2, eZuNi,
+	eiGQJ, eHhxU, eNDHG, ecFwC, eYWhM, eHABF,
+	ewk0J, e0Vz6,
+	eOXtW, eTrsn, e802m, eJX42, e9eLR,
+	e6So7, e4cik, eddCW, eXdlm, exmDE, e6VEj,
+	e7EKS, eXL1X, eEvLS,
+	ebuDx, e8l0n, elOos, eWZFe,
+	epvjr, egPJZ,
+	eGUAZ,
+	ev6mh, e3TrR, eZw2I, ek4Aq,
+	eH1C2,
+	e4SIg, eHiU7, e4MIC, eTzVL,
+	evB2M, eDGen,
+	eiH6J, eiTjx, eCj7J,
+	e7vPC,
+	ekawB, e9U18,
+	eHSYt, ebsGZ, enlvN, ef9tV, eOcot, eBvIH,
+	eM4X1,
+	eG5ZU,
+	ewhad, eTJRd, e3GAP,
+	e5uGj, e5lLO, eZrCQ,
+	edqH0, ecv9C, e4cMb,
+	elNQu, e4UKL,
+	eirrz, eCkoD, ej0Et, edXQn, eknXo, eRvKl,
+	e5dw0, eyy72,
+	eNWxl, e2O59, e3aE9,
+	e4aHA, ezf2M, ePKHq, eskWi, eI9k7, eJS0G,
+	ewHHr, eh1j2, ep6th,
+	eBl54, eknos, ezwQD,
+	evCH4,
+	e2w2U, eYPaf, esDBC, e2mJA, emLED, eRc6F, eWmmk, eZblG, e7GgO,
+	eZdbA, esx8p,
+	eQnwg, edtdf, evo1k,
+	erAex, eXWOk, eOPJI,
+	e1VJv, eRa1h, ecm11,
+	eJJtx, eIx5F, eeDqo,
+	e2l3h, eXlOd,
+	ekBo5,
+	egTpH, eimb7, e37nS, e3Bus, eFe8a, ekq6d,
+	evFid, edRJC,
+	ejKlN, ev7aP, eHUyp,
+	eEb66, e3reO,
+	eoJk4, ehUTB,
+	eQr6F, eo3fN,
+	eo9Kh, eIZAt,
+	eoMTj, eovG1, eNgym,
+	eRJoO,
+	eUXxe, eHcY6,
+	ejfYy, eIGxM, e9Ss8,
+	e1b9r, eIZsF, e6Pr6,
+	ee6Ad, eCKIG, e9eJs,
+	eD6rD, exmwl, egn99,
+	eg4Lf, eyEFC,
+	eUCV7, eIuJI, erkyT,
+	em9Ga, em09p, eCkea, eesef,
+	ec1K9, eG93o, ea8Ig,
+	eZrrE, eMjKs, eTrmu,
+	e0hvn, eT0WA,
+	eauhM, erL0G, eqFsm,
+	e24wR, exIxa, erGlS,
+	eBWmY, eW40G, ePQj4, elBRR,
+	ei8J1, efuYM,
+	erqin, eBdcV, eS8rK,
+	egKZI, eHkVP,
+	eGvZU, ezWe0, eEHu0, ejPBt,
+	eOiRG, efg93,
+	eNrwX, etFBo, ejnop,
+	epMms, eeA69,
+	ewuua, eBE8T,
+	eyxBt, eFJIy,
+	etFqn,
+	eSKtp,
+	evunP, ezfzD,
+	eEN6f, egBJB, eZvh3,
+	edApq, eFTib, ehJ3k,
+	eD1uL, eUAqW, eO0El, eQChs, ez1Ei, enG2b, ehezP, e1gKu, evtp4, emZVA, e8YKz, eONR1, ev5ch, eF9f2, evpS8,
+	eirEL, eDjD7, eLzb2, eb5Jn,
+	eKqRX, ez6Zx, eeOW5, eDq8y, eRw0Y, ehVE6, eYG0K, eJl2e, eVYAj, eV2hs, eo6g3, eQ8Il, eaj6Z, eKxS2,
+	eHtjX, eNE5L,
+	elgr5,
+	eOHEW,
+	eOynT, eYwB4, et1uC,
+	eZKAW, e29c6,
+	e0DTy, ej4Lz, eSQ6d, ej0mZ, eKAnL, ezoA6, e6hCZ,
+	e6QY7, ellma, eFFIE, etwof,
+	esmZf, eQ49Z, ewsce, eiMmR, eAxXe, ewZ8B, ec885,
+	eO6x9, eLqjV,
+	eJNiJ, etrWF, eGkq8, eMyP0, eA5Ob, eGYmq,
+	eUMdV, eMReC,
+	em3xL, e8O4n,
+	eIKZL, eIfja,
+	ejxlz, eeqn9, eef5i, eGpMf, efnub, emmpn, eUOIj, ewxKT, e1SrT, e4VOe, ePwNh, efpUy,
+	eRpA6, eAdZY, esvDV, e2rLe, er9Ja, ekZnW, e7Sw6, eEpK1, e5eXB, euvZq, eQyVa,
+	eochc, eOOUU, eOlID,
+	eCFk8,
+	eKL2u,
+	eawiN, eajgl,
+	enCEV, edKAY,
+	ewR8A, etgZc,
+	ewjZ6, eq2UJ,
+	ebbmF, eusSu,
+	etvy8, eYwII,
+	ea8eW, egOZ5, ex1Si, ed5PH,
+	eqdv2, eU9qA,
+	eOyIP, eS0nj,
+	e3ojt, ejW6J,
+	eJiCa, eBHcU,
+	eYyc4, ev40w, e8GCJ, evIoF, eHUfn, eGDqH, esxt9, eFrmF, e236e, e9ZaD, emgtx, eeKj8, eUT08,
+	edlPB, eD68i, exD9K,
+	eeM12, eQFH2, eBJ96, elTKr,
+	eVUHC, ePVbk,
+	esnyd, e5xRb,
+	eHofw, eT6S5,
+	evNo8, eH1W7, eL5LB,
+	emlg3, eKlfE, eu1sV,
+	eBFuF, evWIn, eLsfQ, eDHfN,
+	epZuC, e4fyD, eMyPq, egTZ6, e1Qjr,
+	eoY9E,
+	e3v5W, evXjq, eVn8B,
+	eKK2D, ef2MJ,
+	eVmsF, enJO8,
+	erUNG, eLTQY,
+	eTKO7,
+	eo8vO,
+	eEB9e, eg4Bc,
+	exwIv, enPZ3,
+	enoEf, e7zxv, eGM1f,
+	e0a0b, eqpX5,
+	eMAhf,
+	ekeAM, eus1R, eevwx,
+	em8VT,
+	eOqgk,
+	eRYS5,
+	eEjMa, egdMl, eenIs,
+	eSC9s,
+	eTjZQ, eCRCb, eGyWM, eI9kf, eT2sV, eotmp, e01hl, e8Igl,
+	e9xxh, eI0dA, eG86o, e6lIS,
+	e1lrN, egUqk,
+	eusPe, ey2mY, endpr, eAjUl, eUZcX, eWW8W,
+	er3aH,
+	eGj5T, ecGdi, eUyxl, eXGms,
+	eBSgB, elWbV, eXksQ,
+	eJedU, eN1sD,
+	etb1K, eiSQt, eghYG,
+	eaNHp,
+	eBwEF,
+	enU9A,
+	eB7IJ, euv5f,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eetOS,
+	etduV, eTlPP, em71o, eMQgq, egzzI,
+	eggGi, e24O6,
+	eUFd7,
+	eooWV, eEYSj, eqB0R,
+	e1yBz, ePSmS, e78lO,
+	eNUPr, ekmKT,
+	eE1zq, eyppw,
+	eOkKV, eJb8b,
+	es5Sz,
+	eSrUl,
+	ebvag, esQ1E, ezUtq, ev8PN, eGJoz, ebnPC, exgkg, eP4P1,
+	es8m8, eDsPM,
+	eR7TL,
+	er7cO,
+	eR2cm, ecW9x, eOCOS, ePFNJ, eRBwc, eVqp1, eBuyJ, ehNPd, eBQjv,
+	eXNVR, ebHTZ, eUWXw,
+	e3d0L, eyaid, eTC88, e0HDB, e8vpA, eZSxG, e9can,
+	ejvzP, eii5b, eLkHQ,
+	e85r6, eaBYg,
+	eSyfD,
+	eOfYK, eCVAt,
+	e1jwN, edKoK, e9pXL, eD4Fp,
+	eUWIU, epoCo, eNfoU,
+	eONOD, e8xoz, exNGR,
+	e1Ox0, eHBm8,
+	exm1D,
+	eo6Dg,
+	eJ4QK, eixtn, eHeDX,
+	eqDs7, e0jBF, eTyIW, e0qbd, esJQJ, ezWZH, eQl6t, et8cK, elNE3, eBWQw,
+	eqafi, eZ4on,
+	e4c7C, emGD7, eEqq6, e3Wcn, eBKSp,
+	eUrof, eXgRQ,
+	ezQUo, eM4sv, edpOr, eLQER,
+	eG4UJ, e6fRd, evhSH, eA6HN,
+	eQNCw, ewvyK, ehAIk, ewFIL,
+	egulc, eawIh, enDSa, etIO9, eK8VT,
+	e475d, eLIQq, eK8JP, eL9sc, eUSjx,
+	eCEoe,
+	exqCv, eXaJV,
+	ec8XO,
+	eLALW, e0hcf,
+	eRpD9, egqV0, expgL, e0nWQ,
+	eSI0P, e2K3r, eYRkA,
+	eSxoj, eZXpW,
+	e6Mby, e7t6G, eiZ3Y, esm45, eAzvP, eForY, ekDBG,
+	eFuZ7, eKVcr, esyK8,
+	e52bW, ejCWk, eyC2d, eNSYJ, et9FP, eJEeP, ePx0R,
+	eFtlV, eLaXc, evWhx, enpmh,
+	evI7p, e4qxD, ehg9D, e0f2T,
+	eQDwP, e4ZTT, eGoLG, eySUB, e2zp3, eTDeq, ej883,
+	eool5, eCw3t, e1MEn, eiaaF,
+	e1Prs, eEKh9, eHLnl, enhjY, ezvE6, eLmXb, entcY, eu069, eBBqU,
+	eyfVT, eaSxA, evQXo, eLMvI,
+	eUnh4, edj7i,
+	eqrpf, eaGLW, eh3Vs, e3uaG,
+	eGp0o, eIdKH,
+	eNEXQ, eHoIW,
+	e1wt8, eTeA3, egjOR, eoW61, esH6h, eNmaC, et5Dc, elt5L,
+	eu9mL, eNpCO, eShQ3, e96Sz, eaPhX, eEuTW, ezLnc, eh4qs, eVN0y, e7YV8, eUtFA, en155, eKbpb,
+	eT82t, e1bMV, eup70, eETCa, e1A0X,
+	ej7XO, eBwZu, e3TxM, emE48, eLrRJ, eVGfm, eA35j,
+	eREIf, eMAkP, evjDh,
+	e9Ry2, e0rKv, eaIJ0, eXRtL, eMWR0, eQYnL, ecWHk, eRkFO, eYIQC, el9so, eoMcz, en1mI, eprnc, eQ3Nn, ebYwb, eWU5Y, eMzok, eaPhm, epKRN, ePRz0, eYpRG, eQxxG, efti2,
+	ekyDv, eWc6H, eP6vr, ehAn9,
+	eilXj, e8YAm, eg0G1, eBuV1, elMZa, eZmqo, exRzY,
+	eQYau, eT7t2, ejPbm,
+	eIrwE, e0jsn, e8IE3, ewwJ2, evfIH,
+	emv8B, egrWx, eMVxA,
+	ealBI, evIyl, eEEl2, es0nx,
+	eVicS, e1ny1, e8Nt4,
+	ecdok, e7qbv, eh5Hk, eOLRD, e1MYC,
+	e5IiJ, emK2O, etbIL,
+	eKRoi, edMrb, eJJUr,
+	eB541, euml2, e2Z79,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	ek8I8, ehYES, eZ9F0,
+	ekkG4, eklFU,
+	eeXzE, eFgHq, es9bM, eK5HK, eUwpW, emDQM,
+	e9vZQ, exofv,
+	e81Gl, ezMMS, eGHbE, e08nb, efHPm,
+	eTfuR, edNgY, eK83Z,
+	e1GQ5, eZzCw, erSRu, eg6pL, e85tu, e8DEI,
+	eemJZ, euu4g, e1bpu, enAha, e517w,
+	er1UW, eou1a, edGk9, ekS2j, ebjh8, eSnTn,
+	ePH2B, eLwrl, eARt9,
+	eCulO, em1Sx, esPCn, eMtYv, enxfH, eD9Zk, eb6nc,
+	eitWE, eyVq3, eTNwA, eEkKQ,
+	ef1me, eGaTC, eKhcr, eJE07, evws6, ewLP1,
+	eAgY9, et30D,
+	ez20X, eRGbL, eBIy7, eF5cR,
+	eTA4I, eL6XD, eDr84,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eGs4g, eD83n, em7LQ,
+	eNCvd, eaU2z, eI1ya, e9XND, euqRH, eRxEi smithy.SchemaExtensions
+
+var ifY2F = n("AgenticRetrieveStream")
+var idyTy = n("CheckIngestedDocumentAcl")
+var iHLL3 = n("CreateInvocation")
+var irwZs = n("CreateSession")
+var it2oS = n("DeleteAgentMemory")
+var iSmbj = n("DeleteSession")
+var ijBDA = n("EndSession")
+var iblau = n("GenerateQuery")
+var isx4N = n("GetAgentMemory")
+var iRJsN = n("GetDocumentContent")
+var iLeOk = n("GetExecutionFlowSnapshot")
+var iZpbe = n("GetFlowExecution")
+var i0uDO = n("GetIngestedDocumentAcl")
+var i329U = n("GetInvocationStep")
+var idSlP = n("GetSession")
+var iHcpN = n("InvokeAgent")
+var ix8OA = n("InvokeFlow")
+var i9pym = n("InvokeInlineAgent")
+var iuTTw = n("ListFlowExecutionEvents")
+var iLQ8S = n("ListFlowExecutions")
+var iobhz = n("ListInvocations")
+var iBgtM = n("ListInvocationSteps")
+var iR5oh = n("ListSessions")
+var iM9Sf = n("ListTagsForResource")
+var iGuMo = n("OptimizePrompt")
+var iNsJZ = n("PutInvocationStep")
+var iDaaX = n("Rerank")
+var iZAAE = n("Retrieve")
+var iY7Js = n("RetrieveAndGenerate")
+var ikjHo = n("RetrieveAndGenerateStream")
+var i2sQJ = n("StartFlowExecution")
+var i7BMW = n("StopFlowExecution")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iGZaG = n("UpdateSession")
+var ilLgY = n("AmazonBedrockAgentRunTimeService")
+var irhKV = n("AccessDeniedException")
+var iArbH = n("ActionGroupExecutor")
+var iWEff = n("ActionGroupInvocationInput")
+var iQl96 = n("ActionGroupInvocationOutput")
+var i025W = n("ActionGroupName")
+var iZxPt = n("ActionGroupOutputString")
+var ikAu0 = n("ActionGroupSignature")
+var iHVup = n("ActionGroupSignatureParams")
+var iRoTM = n("ActionInvocationType")
+var imVfQ = n("AdditionalModelRequestFields")
+var iM1ZK = n("AdditionalModelRequestFieldsKey")
+var iXRK8 = n("AdditionalModelRequestFieldsValue")
+var ic3O3 = n("AgentActionGroup")
+var isI2p = n("AgentActionGroups")
+var ia4ZQ = n("AgentAliasArn")
+var iskeP = n("AgentAliasId")
+var iGOVO = n("AgentCollaboration")
+var i7LvB = n("AgentCollaboratorInputPayload")
+var isspV = n("AgentCollaboratorInvocationInput")
+var iBEJa = n("AgentCollaboratorInvocationOutput")
+var icuuI = n("AgentCollaboratorOutputPayload")
+var ife2I = n("AgentCollaboratorPayloadString")
+var iZKiL = n("AgentCoreMemoryActorId")
+var ixktG = n("AgentCoreMemoryId")
+var iDLmu = n("AgentCoreMemorySessionId")
+var i2fLd = n("AgenticRetrieveAction")
+var i7Rdy = n("AgenticRetrieveActionDetails")
+var ioSXs = n("AgenticRetrieveActions")
+var inlO3 = n("AgenticRetrieveAppliedInstruction")
+var i1pvO = n("AgenticRetrieveBedrockGuardrailConfiguration")
+var iuOWh = n("AgenticRetrieveBedrockRerankingConfiguration")
+var i74l0 = n("AgenticRetrieveBedrockRerankingModelConfiguration")
+var i2coo = n("AgenticRetrieveCitation")
+var irSd2 = n("AgenticRetrieveCitationList")
+var iKVNv = n("AgenticRetrieveCitationReference")
+var iO7jq = n("AgenticRetrieveCitationReferenceList")
+var i2LCC = n("AgenticRetrieveCodeExecutionDetails")
+var iyQg2 = n("AgenticRetrieveCodeExecutionDocument")
+var iRrKc = n("AgenticRetrieveCodeExecutionDocumentList")
+var iPARO = n("AgenticRetrieveConfiguration")
+var iyqrV = n("AgenticRetrieveFailure")
+var i9bcn = n("AgenticRetrieveFailures")
+var iArab = n("AgenticRetrieveFullDocExpansionDetails")
+var iP1OQ = n("AgenticRetrieveGeneratedResponse")
+var ihiUY = n("AgenticRetrieveGuardrailWarning")
+var ivwiU = n("AgenticRetrieveInstructionConfiguration")
+var i1tEy = n("AgenticRetrieveMemoryConfiguration")
+var iE3dK = n("AgenticRetrieveMemoryMetadataFilter")
+var iCF7O = n("AgenticRetrieveMemoryMetadataFilterLeft")
+var i4krE = n("AgenticRetrieveMemoryMetadataFilterList")
+var inCuG = n("AgenticRetrieveMemoryMetadataFilterOperator")
+var i1s2F = n("AgenticRetrieveMemoryMetadataFilterRight")
+var iCYJh = n("AgenticRetrieveMemoryMetadataKey")
+var irN4B = n("AgenticRetrieveMemoryMetadataStringList")
+var iIsvL = n("AgenticRetrieveMemoryMetadataStringListItem")
+var ip2Kb = n("AgenticRetrieveMemoryMetadataStringValue")
+var ixUqZ = n("AgenticRetrieveMemoryMetadataValue")
+var i3m4L = n("AgenticRetrieveMemoryPersistenceMode")
+var iTYRR = n("AgenticRetrieveMemoryRetrievalConfig")
+var iZjV5 = n("AgenticRetrieveMemoryRetrievalConfigList")
+var irKyW = n("AgenticRetrieveMemoryRetrieveDetails")
+var iS6Gr = n("AgenticRetrieveMemorySessionBinding")
+var ikK7H = n("AgenticRetrieveMessage")
+var i1qWB = n("AgenticRetrieveMessageContent")
+var i3Uds = n("AgenticRetrieveMessages")
+var iYXb4 = n("AgenticRetrieveMetadata")
+var ibI3W = n("AgenticRetrievePolicyConfiguration")
+var iDlvp = n("AgenticRetriever")
+var i6yN2 = n("AgenticRetrieveRerankingConfiguration")
+var i5JJA = n("AgenticRetrieveRerankingConfigurationType")
+var iHCgr = n("AgenticRetrieveRerankingModelType")
+var izNcK = n("AgenticRetrieveResponseEvent")
+var iUZOa = n("AgenticRetrieveResultEvent")
+var iramZ = n("AgenticRetrieveResultItem")
+var iFnig = n("AgenticRetrieveResults")
+var ijNAP = n("AgenticRetrievers")
+var i9d6j = n("AgenticRetrieveSourceMetadata")
+var iKIHm = n("AgenticRetrieveSourceMetadataList")
+var iC3su = n("AgenticRetrieveSourceRetriever")
+var ibXrX = n("AgenticRetrieveSourceRetrieverList")
+var iC1vO = n("AgenticRetrieveStatus")
+var iCbnF = n("AgenticRetrieveStep")
+var i2Lle = n("AgenticRetrieveStreamResponseOutput")
+var iDJ76 = n("AgenticRetrieveTraceEvent")
+var iNxB5 = n("AgenticRetrieveTraceEventAttributes")
+var i0WK3 = n("AgenticRetrieveTraceResultItem")
+var icZ1s = n("AgenticRetrieveTraceResults")
+var ifHcE = n("AgenticRetrieveType")
+var iSaDY = n("AgenticRetrieveWarning")
+var iblyh = n("AgenticRetrieveWarningMessage")
+var iynqM = n("AgenticRetrieveWarnings")
+var ioQz9 = n("AgentId")
+var ivBck = n("AgentTraces")
+var iNugr = n("AgentVersion")
+var icVVa = n("AnalyzePromptEvent")
+var i4jZG = n("ApiContentMap")
+var ipmA2 = n("ApiInvocationInput")
+var iN6oy = n("ApiParameter")
+var iLlBK = n("ApiParameters")
+var isFCc = n("ApiPath")
+var iSyWp = n("ApiRequestBody")
+var imUhs = n("ApiResult")
+var i26gN = n("APISchema")
+var iOgqL = n("AttributeType")
+var iCewY = n("Attribution")
+var in9cU = n("AudioSegment")
+var isZZM = n("AWSResourceARN")
+var i4w8B = n("BadGatewayException")
+var iw7qV = n("BasePromptTemplate")
+var iAqJz = n("BedrockFoundationModelConfiguration")
+var iBTQL = n("BedrockFoundationModelModelConfiguration")
+var i55Sj = n("BedrockModelArn")
+var iORpf = n("BedrockModelConfigurations")
+var iDtKF = n("BedrockRerankingConfiguration")
+var iHrvb = n("BedrockRerankingModelArn")
+var isp8k = n("BedrockRerankingModelConfiguration")
+var iN8IE = n("BedrockSessionContentBlock")
+var iXRhe = n("BedrockSessionContentBlocks")
+var i1eJ1 = n("ByteContentBlob")
+var ipe7I = n("ByteContentDoc")
+var ips1m = n("ByteContentFile")
+var iaDux = n("Caller")
+var i8t9s = n("CallerChain")
+var imMGG = n("Citation")
+var i7KAM = n("CitationEvent")
+var i1kez = n("Citations")
+var iMXZu = n("CodeInterpreterInvocationInput")
+var idEcM = n("CodeInterpreterInvocationOutput")
+var ifazY = n("CollaborationInstruction")
+var iX0Cb = n("Collaborator")
+var i6N89 = n("CollaboratorConfiguration")
+var iBMKG = n("CollaboratorConfigurations")
+var iT5zA = n("Collaborators")
+var iVk5K = n("ConditionResultEvent")
+var iBzo7 = n("ConfirmationState")
+var irXRE = n("ConflictException")
+var icR98 = n("ContentBlock")
+var iE5wr = n("ContentBlocks")
+var iCMHG = n("ContentBody")
+var i3o5g = n("ContentMap")
+var iuBZk = n("ContentType")
+var iYotl = n("ConversationHistory")
+var iKLxz = n("ConversationRole")
+var itMPY = n("CreationMode")
+var iTzt1 = n("CustomControlMethod")
+var iHX5k = n("CustomOrchestration")
+var iXoGD = n("CustomOrchestrationTrace")
+var ip1ij = n("CustomOrchestrationTraceEvent")
+var iamWI = n("DataSourceId")
+var i3KHP = n("DateTimestamp")
+var i0hv6 = n("DependencyFailedException")
+var iuBP1 = n("DocumentAcl")
+var i9EpZ = n("DocumentAclCondition")
+var ibfuB = n("DocumentAclConditionList")
+var iQ3gK = n("DocumentAclGroup")
+var iiQux = n("DocumentAclGroupList")
+var ioEI2 = n("DocumentAclMemberRelation")
+var in4wc = n("DocumentAclMembership")
+var i4g6V = n("DocumentAclMembershipType")
+var iTqLB = n("DocumentAclUser")
+var ijGxP = n("DocumentAclUserList")
+var i1u4e = n("DocumentId")
+var i970x = n("DocumentOutputFormat")
+var iqfhB = n("ExecutionType")
+var iqFO9 = n("ExternalSource")
+var iZRDi = n("ExternalSources")
+var iEK6x = n("ExternalSourcesGenerationConfiguration")
+var iOvfF = n("ExternalSourcesRetrieveAndGenerateConfiguration")
+var iP2GD = n("ExternalSourceType")
+var iZ3pg = n("FailureReasonString")
+var iKO0I = n("FailureTrace")
+var iYn3r = n("FieldForReranking")
+var iX4MH = n("FieldsForReranking")
+var iTBku = n("FileBody")
+var ixQoF = n("FilePart")
+var igWQy = n("Files")
+var iDEub = n("FileSource")
+var iqDjF = n("FileSourceType")
+var i9oMX = n("FileUseCase")
+var i2kyP = n("FilterAttribute")
+var iToWf = n("FilterKey")
+var iRotc = n("FilterValue")
+var ijkI4 = n("FinalResponse")
+var iNqAZ = n("FinalResponseString")
+var icRBf = n("FlowAliasIdentifier")
+var iiyPG = n("FlowCompletionEvent")
+var irTEJ = n("FlowCompletionReason")
+var i8qLU = n("FlowControlNodeType")
+var iwI2M = n("FlowErrorCode")
+var i6Pxh = n("FlowExecutionContent")
+var ixxDb = n("FlowExecutionError")
+var iHycj = n("FlowExecutionErrors")
+var iy3y1 = n("FlowExecutionErrorType")
+var ibXlM = n("FlowExecutionEvent")
+var iO1OW = n("FlowExecutionEvents")
+var iFn09 = n("FlowExecutionEventType")
+var i75u7 = n("FlowExecutionId")
+var i9DeY = n("FlowExecutionIdentifier")
+var iGEf1 = n("FlowExecutionInputEvent")
+var iuHEm = n("FlowExecutionName")
+var i4Qmd = n("FlowExecutionOutputEvent")
+var ioo8V = n("FlowExecutionRoleArn")
+var iVTCl = n("FlowExecutionStatus")
+var icVHC = n("FlowExecutionSummaries")
+var ioZnF = n("FlowExecutionSummary")
+var i72K3 = n("FlowFailureEvent")
+var iLoC0 = n("FlowIdentifier")
+var iVn56 = n("FlowInput")
+var iJ1MQ = n("FlowInputContent")
+var i3G9a = n("FlowInputField")
+var iePWN = n("FlowInputFields")
+var iAEaz = n("FlowInputs")
+var iESZR = n("FlowMultiTurnInputContent")
+var is2FU = n("FlowMultiTurnInputRequestEvent")
+var iqh7E = n("FlowNodeInputCategory")
+var if9fN = n("FlowNodeInputExpression")
+var iXpbe = n("FlowNodeInputName")
+var iM1ub = n("FlowNodeIODataType")
+var iBGMV = n("FlowNodeOutputName")
+var iNZum = n("FlowOutputContent")
+var i16J8 = n("FlowOutputEvent")
+var iymG9 = n("FlowOutputField")
+var iwIh2 = n("FlowOutputFields")
+var iyvGY = n("FlowResponseStream")
+var iIKSO = n("FlowTrace")
+var iOudN = n("FlowTraceCondition")
+var iXpg6 = n("FlowTraceConditionNodeResultEvent")
+var ilMyp = n("FlowTraceConditions")
+var iqaIB = n("FlowTraceDependencyEvent")
+var ijkkB = n("FlowTraceEvent")
+var idJtJ = n("FlowTraceNodeActionEvent")
+var ibymu = n("FlowTraceNodeInputContent")
+var iZyuC = n("FlowTraceNodeInputEvent")
+var iizio = n("FlowTraceNodeInputExecutionChain")
+var iqw0C = n("FlowTraceNodeInputExecutionChainItem")
+var iuinF = n("FlowTraceNodeInputField")
+var iASKK = n("FlowTraceNodeInputFields")
+var ix5ip = n("FlowTraceNodeInputSource")
+var iUnKe = n("FlowTraceNodeOutputContent")
+var iMhCN = n("FlowTraceNodeOutputEvent")
+var ic5FD = n("FlowTraceNodeOutputField")
+var im6wk = n("FlowTraceNodeOutputFields")
+var iorF8 = n("FlowTraceNodeOutputNext")
+var i6NCz = n("FlowTraceNodeOutputNextList")
+var iTUkF = n("FoundationModelConfiguration")
+var ii3rv = n("FoundationModelConfigurationType")
+var iPSnA = n("FoundationModelType")
+var i4hrF = n("Function")
+var iZX4d = n("FunctionDefinition")
+var ie1f1 = n("FunctionDescription")
+var ivyfY = n("FunctionInvocationInput")
+var i6SE4 = n("FunctionParameter")
+var irdt2 = n("FunctionParameters")
+var i7ACO = n("FunctionResult")
+var iVEyd = n("Functions")
+var iMmaE = n("FunctionSchema")
+var ifOAa = n("GeneratedQueries")
+var idQxD = n("GeneratedQuery")
+var iijT7 = n("GeneratedQueryType")
+var i0B6t = n("GeneratedResponsePart")
+var ibNyQ = n("GenerationConfiguration")
+var igxh5 = n("GuadrailAction")
+var iJp9i = n("GuardrailAction")
+var inElH = n("GuardrailAssessment")
+var iCLpk = n("GuardrailAssessmentList")
+var ii2km = n("GuardrailConfiguration")
+var iUsEe = n("GuardrailConfigurationWithArn")
+var imhXt = n("GuardrailContentFilter")
+var ieLtQ = n("GuardrailContentFilterConfidence")
+var iiFOC = n("GuardrailContentFilterList")
+var igHV4 = n("GuardrailContentFilterType")
+var i5GHd = n("GuardrailContentPolicyAction")
+var i98km = n("GuardrailContentPolicyAssessment")
+var i2GQv = n("GuardrailCustomWord")
+var i7xmy = n("GuardrailCustomWordList")
+var iHAQT = n("GuardrailEvent")
+var iUprX = n("GuardrailIdentifierWithArn")
+var iKl8b = n("GuardrailManagedWord")
+var iSQAk = n("GuardrailManagedWordList")
+var iRDeX = n("GuardrailManagedWordType")
+var iGhDQ = n("GuardrailPiiEntityFilter")
+var ikLLM = n("GuardrailPiiEntityFilterList")
+var iyVnr = n("GuardrailPiiEntityType")
+var i8jRl = n("GuardrailRegexFilter")
+var iCJKA = n("GuardrailRegexFilterList")
+var ifizz = n("GuardrailSensitiveInformationPolicyAction")
+var iNLH1 = n("GuardrailSensitiveInformationPolicyAssessment")
+var irjMe = n("GuardrailTopic")
+var iaacJ = n("GuardrailTopicList")
+var ieb2f = n("GuardrailTopicPolicyAction")
+var iTvN9 = n("GuardrailTopicPolicyAssessment")
+var iUXKi = n("GuardrailTopicType")
+var iERtB = n("GuardrailTrace")
+var iVaoV = n("GuardrailVersion")
+var ibMBw = n("GuardrailWordPolicyAction")
+var iDU1Z = n("GuardrailWordPolicyAssessment")
+var igsCd = n("Identifier")
+var i4SWZ = n("ImageBlock")
+var iNQyK = n("ImageFormat")
+var ieWmR = n("ImageInput")
+var iamUD = n("ImageInputFormat")
+var ing5k = n("ImageInputs")
+var ilRWt = n("ImageInputSource")
+var i73NO = n("ImageSource")
+var idols = n("ImplicitFilterConfiguration")
+var i6AyZ = n("InferenceConfig")
+var iGFDb = n("InferenceConfiguration")
+var ifLek = n("InlineAgentFilePart")
+var iAGOu = n("InlineAgentPayloadPart")
+var idvKK = n("InlineAgentResponseStream")
+var iuT91 = n("InlineAgentReturnControlPayload")
+var inmyz = n("InlineAgentTracePart")
+var i6HRA = n("InlineBedrockModelConfigurations")
+var iDz5n = n("InlineSessionState")
+var ifuR7 = n("InputFile")
+var ibFd5 = n("InputFiles")
+var iiCl2 = n("InputImage")
+var i6rZj = n("InputImageFormat")
+var idbX3 = n("InputPrompt")
+var isP3O = n("InputQueryType")
+var i2c9f = n("InputText")
+var imIht = n("Instruction")
+var iw1MU = n("InternalServerException")
+var i9XXr = n("InvocationDescription")
+var ifMY1 = n("InvocationIdentifier")
+var iBKvL = n("InvocationInput")
+var iLIGJ = n("InvocationInputMember")
+var in9pH = n("InvocationInputs")
+var iG6BC = n("InvocationResultMember")
+var iQXOG = n("InvocationStep")
+var iTzub = n("InvocationStepPayload")
+var iAJAW = n("InvocationStepSummaries")
+var ipBFF = n("InvocationStepSummary")
+var irqUg = n("InvocationSummaries")
+var igq3c = n("InvocationSummary")
+var iJtYz = n("InvocationType")
+var iNyb9 = n("KmsKeyArn")
+var itpSz = n("KnowledgeBase")
+var iq788 = n("KnowledgeBaseArn")
+var iWgZR = n("KnowledgeBaseConfiguration")
+var iYbTQ = n("KnowledgeBaseConfigurations")
+var iJdj5 = n("KnowledgeBaseId")
+var iGE32 = n("KnowledgeBaseIdentifier")
+var ioh9M = n("KnowledgeBaseLookupInput")
+var ipLHA = n("KnowledgeBaseLookupInputString")
+var ifOqd = n("KnowledgeBaseLookupOutput")
+var i81Vn = n("KnowledgeBaseQuery")
+var iUNXu = n("KnowledgeBaseQueryType")
+var izJdS = n("KnowledgeBaseRetrievalConfiguration")
+var iPy2J = n("KnowledgeBaseRetrievalResult")
+var iXQEo = n("KnowledgeBaseRetrievalResults")
+var ibMjt = n("KnowledgeBaseRetrieveAndGenerateConfiguration")
+var idjs7 = n("KnowledgeBaseRetrieverConfiguration")
+var iXHUK = n("KnowledgeBases")
+var imZk9 = n("KnowledgeBaseVectorSearchConfiguration")
+var iFToF = n("LambdaArn")
+var ioQJa = n("LambdaResourceArn")
+var iIxE2 = n("ManagedSearchBedrockRerankingConfiguration")
+var iqqOH = n("ManagedSearchBedrockRerankingModelConfiguration")
+var iNXTU = n("ManagedSearchConfiguration")
+var iSWrN = n("ManagedSearchRerankingConfiguration")
+var iu6rV = n("ManagedSearchRerankingConfigurationType")
+var iES1X = n("MantleFoundationModelConfiguration")
+var i1LWM = n("MantleFoundationModelModelConfiguration")
+var itg4F = n("MantleProjectId")
+var iXZrQ = n("MaximumLength")
+var iXYwW = n("MaxResults")
+var iZ2yn = n("MaxTokens")
+var i6gIK = n("MediaId")
+var iQCRe = n("Memories")
+var iieWU = n("Memory")
+var iModG = n("MemoryId")
+var iqk2p = n("MemoryNamespace")
+var iVthZ = n("MemorySessionSummary")
+var iDWOE = n("MemoryStrategyId")
+var iyVaN = n("MemoryType")
+var i5Cct = n("Message")
+var iGfs1 = n("Messages")
+var ifr1t = n("Metadata")
+var it2of = n("MetadataAttributeSchema")
+var i1Ycr = n("MetadataAttributeSchemaList")
+var i0O6i = n("MetadataConfigurationForReranking")
+var ijFTx = n("MimeType")
+var imyqi = n("ModelIdentifier")
+var iFPqd = n("ModelInvocationInput")
+var iyYwB = n("ModelNotReadyException")
+var i2fTm = n("ModelPerformanceConfiguration")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var imYjp = n("NodeActionEvent")
+var ie8B0 = n("NodeDependencyEvent")
+var iufAg = n("NodeErrorCode")
+var iw4um = n("NodeExecutionContent")
+var iWz22 = n("NodeFailureEvent")
+var iafAP = n("NodeInputEvent")
+var i41CT = n("NodeInputExecutionChain")
+var iJQGS = n("NodeInputExecutionChainItem")
+var ipVGg = n("NodeInputField")
+var i4Akv = n("NodeInputFields")
+var i5B1B = n("NodeInputName")
+var iNwy9 = n("NodeInputSource")
+var iSKpM = n("NodeName")
+var i8j8o = n("NodeOutputEvent")
+var izOfO = n("NodeOutputField")
+var ixY0u = n("NodeOutputFields")
+var iKUdu = n("NodeOutputName")
+var ioIsE = n("NodeOutputNext")
+var iliwJ = n("NodeOutputNextList")
+var ioMny = n("NodeTraceElements")
+var iDWgb = n("NodeType")
+var ign5x = n("NonBlankString")
+var in8eL = n("Observation")
+var iW8uD = n("OptimizedPrompt")
+var i2645 = n("OptimizedPromptEvent")
+var iiRxM = n("OptimizedPromptStream")
+var iiGQJ = n("OrchestrationConfiguration")
+var iwk0J = n("OrchestrationExecutor")
+var iOXtW = n("OrchestrationModelInvocationOutput")
+var i6So7 = n("OrchestrationTrace")
+var i7EKS = n("OrchestrationType")
+var ibuDx = n("OutputFile")
+var ipvjr = n("OutputFiles")
+var iGUAZ = n("OutputString")
+var iv6mh = n("Parameter")
+var iH1C2 = n("ParameterDescription")
+var i4SIg = n("ParameterDetail")
+var ivB2M = n("ParameterList")
+var iiH6J = n("ParameterMap")
+var i7vPC = n("ParameterName")
+var ikawB = n("Parameters")
+var iHSYt = n("ParameterType")
+var iM4X1 = n("PartBody")
+var iG5ZU = n("Payload")
+var iwhad = n("PayloadPart")
+var i5uGj = n("PayloadType")
+var idqH0 = n("PerformanceConfigLatency")
+var ilNQu = n("PerformanceConfiguration")
+var iirrz = n("PostProcessingModelInvocationOutput")
+var i5dw0 = n("PostProcessingParsedResponse")
+var iNWxl = n("PostProcessingTrace")
+var i4aHA = n("PreProcessingModelInvocationOutput")
+var iwHHr = n("PreProcessingParsedResponse")
+var iBl54 = n("PreProcessingTrace")
+var ivCH4 = n("PresignedUrl")
+var i2w2U = n("PromptConfiguration")
+var iZdbA = n("PromptConfigurations")
+var iQnwg = n("PromptCreationConfigurations")
+var irAex = n("PromptOverrideConfiguration")
+var i1VJv = n("PromptSessionAttributesMap")
+var iJJtx = n("PromptState")
+var i2l3h = n("PromptTemplate")
+var ikBo5 = n("PromptText")
+var igTpH = n("PromptType")
+var ivFid = n("PropertyParameters")
+var ijKlN = n("QueryGenerationInput")
+var iEb66 = n("QueryTransformationConfiguration")
+var ioJk4 = n("QueryTransformationMode")
+var iQr6F = n("QueryTransformationType")
+var io9Kh = n("RAGStopSequences")
+var ioMTj = n("Rationale")
+var iRJoO = n("RationaleString")
+var iUXxe = n("RawResponse")
+var ijfYy = n("ReasoningContentBlock")
+var i1b9r = n("ReasoningTextBlock")
+var ie6Ad = n("RelayConversationHistory")
+var iD6rD = n("RepromptResponse")
+var ig4Lf = n("RequestBody")
+var iUCV7 = n("RequireConfirmation")
+var im9Ga = n("RerankDocument")
+var ic1K9 = n("RerankDocumentType")
+var iZrrE = n("RerankingConfiguration")
+var i0hvn = n("RerankingConfigurationType")
+var iauhM = n("RerankingMetadataSelectionMode")
+var i24wR = n("RerankingMetadataSelectiveModeConfiguration")
+var iBWmY = n("RerankingModelType")
+var ii8J1 = n("RerankQueriesList")
+var irqin = n("RerankQuery")
+var igKZI = n("RerankQueryContentType")
+var iGvZU = n("RerankResult")
+var iOiRG = n("RerankResultsList")
+var iNrwX = n("RerankSource")
+var ipMms = n("RerankSourcesList")
+var iwuua = n("RerankSourceType")
+var iyxBt = n("RerankTextDocument")
+var itFqn = n("ResourceDescription")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iEN6f = n("ResponseBody")
+var idApq = n("ResponseState")
+var iD1uL = n("ResponseStream")
+var iirEL = n("RetrievalContent")
+var iKqRX = n("RetrievalFilter")
+var iHtjX = n("RetrievalFilterList")
+var ilgr5 = n("RetrievalInstructionId")
+var iOHEW = n("RetrievalInstructionVersion")
+var iOynT = n("RetrievalOverrides")
+var iZKAW = n("RetrievalResultConfluenceLocation")
+var i0DTy = n("RetrievalResultContent")
+var i6QY7 = n("RetrievalResultContentColumn")
+var ismZf = n("RetrievalResultContentColumnType")
+var iO6x9 = n("RetrievalResultContentRow")
+var iJNiJ = n("RetrievalResultContentType")
+var iUMdV = n("RetrievalResultCustomDocumentLocation")
+var im3xL = n("RetrievalResultGoogleDriveLocation")
+var iIKZL = n("RetrievalResultKendraDocumentLocation")
+var ijxlz = n("RetrievalResultLocation")
+var iRpA6 = n("RetrievalResultLocationType")
+var iochc = n("RetrievalResultMetadata")
+var iCFk8 = n("RetrievalResultMetadataKey")
+var iKL2u = n("RetrievalResultMetadataValue")
+var iawiN = n("RetrievalResultOneDriveLocation")
+var inCEV = n("RetrievalResultS3Location")
+var iwR8A = n("RetrievalResultSalesforceLocation")
+var iwjZ6 = n("RetrievalResultSharePointLocation")
+var ibbmF = n("RetrievalResultSqlLocation")
+var itvy8 = n("RetrievalResultWebLocation")
+var ia8eW = n("RetrieveAndGenerateConfiguration")
+var iqdv2 = n("RetrieveAndGenerateInput")
+var iOyIP = n("RetrieveAndGenerateOutput")
+var i3ojt = n("RetrieveAndGenerateOutputEvent")
+var iJiCa = n("RetrieveAndGenerateSessionConfiguration")
+var iYyc4 = n("RetrieveAndGenerateStreamResponseOutput")
+var idlPB = n("RetrieveAndGenerateType")
+var ieM12 = n("RetrievedReference")
+var iVUHC = n("RetrievedReferences")
+var isnyd = n("RetrieverConfiguration")
+var iHofw = n("ReturnControlInvocationResults")
+var ivNo8 = n("ReturnControlPayload")
+var imlg3 = n("ReturnControlResults")
+var iBFuF = n("RoutingClassifierModelInvocationOutput")
+var ipZuC = n("RoutingClassifierTrace")
+var ioY9E = n("S3BucketName")
+var i3v5W = n("S3Identifier")
+var iKK2D = n("S3Location")
+var iVmsF = n("S3ObjectDoc")
+var irUNG = n("S3ObjectFile")
+var iTKO7 = n("S3ObjectKey")
+var io8vO = n("S3Uri")
+var iEB9e = n("SatisfiedCondition")
+var ixwIv = n("SatisfiedConditions")
+var inoEf = n("SearchType")
+var i0a0b = n("ServiceQuotaExceededException")
+var iMAhf = n("SessionArn")
+var ikeAM = n("SessionAttributesMap")
+var im8VT = n("SessionId")
+var iOqgk = n("SessionIdentifier")
+var iRYS5 = n("SessionMetadataKey")
+var iEjMa = n("SessionMetadataMap")
+var iSC9s = n("SessionMetadataValue")
+var iTjZQ = n("SessionState")
+var i9xxh = n("SessionStatus")
+var i1lrN = n("SessionSummaries")
+var iusPe = n("SessionSummary")
+var ir3aH = n("SessionTTL")
+var iGj5T = n("Source")
+var iBSgB = n("Span")
+var iJedU = n("StopSequences")
+var itb1K = n("StreamingConfigurations")
+var iaNHp = n("SummaryText")
+var iBwEF = n("TaggableResourcesArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var ietOS = n("Temperature")
+var itduV = n("TextInferenceConfig")
+var iggGi = n("TextPrompt")
+var iUFd7 = n("TextPromptTemplate")
+var iooWV = n("TextResponsePart")
+var i1yBz = n("TextToSqlConfiguration")
+var iNUPr = n("TextToSqlConfigurationType")
+var iE1zq = n("TextToSqlKnowledgeBaseConfiguration")
+var iOkKV = n("ThrottlingException")
+var is5Sz = n("TopK")
+var iSrUl = n("TopP")
+var ibvag = n("Trace")
+var is8m8 = n("TraceElements")
+var iR7TL = n("TraceId")
+var ir7cO = n("TraceKnowledgeBaseId")
+var iR2cm = n("TracePart")
+var iXNVR = n("TransformationConfiguration")
+var i3d0L = n("Type")
+var ijvzP = n("Usage")
+var i85r6 = n("UserContext")
+var iSyfD = n("Uuid")
+var iOfYK = n("ValidationException")
+var i1jwN = n("VectorSearchBedrockRerankingConfiguration")
+var iUWIU = n("VectorSearchBedrockRerankingModelConfiguration")
+var iONOD = n("VectorSearchRerankingConfiguration")
+var i1Ox0 = n("VectorSearchRerankingConfigurationType")
+var ixm1D = n("Verb")
+var io6Dg = n("Version")
+var iJ4QK = n("VideoSegment")
+var iqDs7 = n("AgenticRetrieveStreamRequest")
+var iqafi = n("AgenticRetrieveStreamResponse")
+var i4c7C = n("CheckIngestedDocumentAclRequest")
+var iUrof = n("CheckIngestedDocumentAclResponse")
+var izQUo = n("CreateInvocationRequest")
+var iG4UJ = n("CreateInvocationResponse")
+var iQNCw = n("CreateSessionRequest")
+var igulc = n("CreateSessionResponse")
+var i475d = n("DeleteAgentMemoryRequest")
+var iCEoe = n("DeleteAgentMemoryResponse")
+var ixqCv = n("DeleteSessionRequest")
+var ic8XO = n("DeleteSessionResponse")
+var iLALW = n("EndSessionRequest")
+var iRpD9 = n("EndSessionResponse")
+var iSI0P = n("GenerateQueryRequest")
+var iSxoj = n("GenerateQueryResponse")
+var i6Mby = n("GetAgentMemoryRequest")
+var iFuZ7 = n("GetAgentMemoryResponse")
+var i52bW = n("GetDocumentContentRequest")
+var iFtlV = n("GetDocumentContentResponse")
+var ivI7p = n("GetExecutionFlowSnapshotRequest")
+var iQDwP = n("GetExecutionFlowSnapshotResponse")
+var iool5 = n("GetFlowExecutionRequest")
+var i1Prs = n("GetFlowExecutionResponse")
+var iyfVT = n("GetIngestedDocumentAclRequest")
+var iUnh4 = n("GetIngestedDocumentAclResponse")
+var iqrpf = n("GetInvocationStepRequest")
+var iGp0o = n("GetInvocationStepResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var iu9mL = n("InvokeAgentRequest")
+var iT82t = n("InvokeAgentResponse")
+var ij7XO = n("InvokeFlowRequest")
+var iREIf = n("InvokeFlowResponse")
+var i9Ry2 = n("InvokeInlineAgentRequest")
+var ikyDv = n("InvokeInlineAgentResponse")
+var iilXj = n("ListFlowExecutionEventsRequest")
+var iQYau = n("ListFlowExecutionEventsResponse")
+var iIrwE = n("ListFlowExecutionsRequest")
+var imv8B = n("ListFlowExecutionsResponse")
+var ialBI = n("ListInvocationsRequest")
+var iVicS = n("ListInvocationsResponse")
+var icdok = n("ListInvocationStepsRequest")
+var i5IiJ = n("ListInvocationStepsResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ik8I8 = n("OptimizePromptRequest")
+var ikkG4 = n("OptimizePromptResponse")
+var ieXzE = n("PutInvocationStepRequest")
+var i9vZQ = n("PutInvocationStepResponse")
+var i81Gl = n("RerankRequest")
+var iTfuR = n("RerankResponse")
+var i1GQ5 = n("RetrieveAndGenerateRequest")
+var iemJZ = n("RetrieveAndGenerateResponse")
+var ir1UW = n("RetrieveAndGenerateStreamRequest")
+var iPH2B = n("RetrieveAndGenerateStreamResponse")
+var iCulO = n("RetrieveRequest")
+var iitWE = n("RetrieveResponse")
+var if1me = n("StartFlowExecutionRequest")
+var iAgY9 = n("StartFlowExecutionResponse")
+var iz20X = n("StopFlowExecutionRequest")
+var iTA4I = n("StopFlowExecutionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iGs4g = n("UpdateSessionRequest")
+var iNCvd = n("UpdateSessionResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pDouble = p("Double")
+var pTimestamp = p("Timestamp")
+var pDocument = p("Document")
+var pLong = p("Long")
+var pBoolean = p("Boolean")
+var pBlob = p("Blob")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/agenticRetrieveStream",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/check-ingested-document-acl",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sessions/{sessionIdentifier}/invocations/",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sessions/",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/memories",
+	Code: 202}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sessions/{sessionIdentifier}/",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/sessions/{sessionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/generateQuery",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/memories",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/{documentId}/content",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/flowsnapshot",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/get-ingested-document-acl",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{sessionIdentifier}/invocationSteps/{invocationStepId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{sessionIdentifier}/",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/agents/{agentId}/agentAliases/{agentAliasId}/sessions/{sessionId}/text",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/agents/{sessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/events",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/flows/{flowIdentifier}/executions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{sessionIdentifier}/invocations/",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{sessionIdentifier}/invocationSteps/",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/optimize-prompt",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sessions/{sessionIdentifier}/invocationSteps/",
+	Code: 201}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rerank",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/knowledgebases/{knowledgeBaseId}/retrieve",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/retrieveAndGenerate",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/retrieveAndGenerateStream",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sessions/{sessionIdentifier}/",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memoryId"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxItems"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memoryType"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-source-arn"}}, DirectMask: 0x80}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-bedrock-agent-content-type"}}, DirectMask: 0x80}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-agent-session-id"}}, DirectMask: 0x80}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-agent-memory-id"}}, DirectMask: 0x80}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-bedrock-flow-execution-id"}}, DirectMask: 0x80}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventType"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "flowAliasIdentifier"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-bedrock-knowledge-base-session-id"}}, DirectMask: 0x80}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mArbH = l(&sighU, &sEjhJ)
+var mWEff = l(&s0uQz, &sLae7, &suemK, &seEdL, &sk8aa, &snipK, &s3s7l, &sXftS)
+var mQl96 = l(&sDMVH, &s3FYk)
+var mkAu0 = l(&smizi, &stakF, &s5qUB, &siqFc, &s2nxj)
+var mHVup = l(&scHAa, &sLsbk)
+var mRoTM = l(&syXLB, &saqgL, &sKO4W)
+var mmVfQ = l(&s4tyj, &sqyol)
+var mc3O3 = l(&spz4J, &sJkHG, &sZ5Vl, &sj9BT, &s5Xel, &sSdLI, &suEve)
+var msI2p = l(&s10aW)
+var mGOVO = l(&sh9Zh, &sW2aM, &sos5P)
+var m7LvB = l(&sau7R, &sHu1E, &sXRcQ)
+var msspV = l(&s6w93, &smpdw, &si3nq)
+var mBEJa = l(&sAoOI, &s18Cn, &sRT0Z, &s7v2J)
+var mcuuI = l(&srtk1, &sp0Cw, &scbbr)
+var m2fLd = l(&ss7lI, &ssXLH, &suktB, &svhj6)
+var m7Rdy = l(&sdmEY, &sjwqY)
+var moSXs = l(&sK0xq)
+var mnlO3 = l(&soCx0, &sNu8a)
+var m1pvO = l(&sr7c3, &sRCrd)
+var muOWh = l(&saqBP)
+var m74l0 = l(&sU5xy)
+var m2coo = l(&scecp, &s97dl, &sFDpy)
+var mrSd2 = l(&sWogX)
+var mKVNv = l(&sDVI2)
+var mO7jq = l(&sUVCI)
+var m2LCC = l(&sYdow)
+var myQg2 = l(&s2Fgx, &s6a0M)
+var mRrKc = l(&sG19B)
+var mPARO = l(&sC5en, &swvys, &s0vzy, &s1bY8, &s3TKH)
+var myqrV = l(&sn7qS)
+var m9bcn = l(&ss1id)
+var mArab = l(&sYXi7, &suPjb)
+var mP1OQ = l(&sZCfH, &si5TS)
+var mhiUY = l(&sbdag, &scfrB, &sae9l, &s1AbL)
+var mvwiU = l(&sEhzs, &sCNCr)
+var m1tEy = l(&sYVEQ, &s0Qjy, &sxde4, &smnPh)
+var mE3dK = l(&sNIJY, &sPT9o, &sJOJ6)
+var mCF7O = l(&sCu4P)
+var m4krE = l(&svi59)
+var mnCuG = lh(&hnCuG, &sIv3X, &soPej, &sgjnY, &scIaS, &ssQ6m, &sdyaY, &sN34J, &sBuMo, &siI6J, &sohJ3)
+var m1s2F = l(&s1L2z)
+var mrN4B = l(&s1HD7)
+var mxUqZ = l(&s0KfR, &suV1T, &sxScL, &s8GJs)
+var m3m4L = l(&su7ja, &sS1Ic)
+var mTYRR = l(&sVtNc, &sAsu9, &sMtje, &sUoa0)
+var mZjV5 = l(&smNEB)
+var mrKyW = l(&sQ1Yf, &sdGQP, &s62ul, &sveKS, &sqEwS)
+var mS6Gr = l(&sxsc2, &sm6HL)
+var mkK7H = l(&sdD6M, &sw3tV)
+var m1qWB = l(&sg2jw)
+var m3Uds = l(&s7ouf)
+var mYXb4 = l(&sQeHh, &s4Kt2)
+var mbI3W = l(&s4uww)
+var mDlvp = l(&sVO1l, &sTNcn)
+var m6yN2 = l(&sCUQe, &slYbF)
+var m5JJA = l(&sgr2c)
+var mHCgr = l(&stXOh, &soaqm, &s4FF9)
+var mzNcK = l(&s6GxF)
+var mUZOa = l(&syOwI, &sSvPU, &sqDTr)
+var mramZ = l(&s8HK1, &sC8Vn, &sttpw)
+var mFnig = l(&stVPh)
+var mjNAP = l(&sj24z)
+var m9d6j = l(&s3Xh1, &si7wT)
+var mKIHm = l(&sRDwB)
+var mC3su = l(&sSwQM)
+var mbXrX = l(&saqPP)
+var mC1vO = l(&sJpuI, &s6hBr, &slKeZ)
+var mCbnF = l(&syQZv, &s1z9h, &s2qGc, &sv3Oi, &sGn8X, &sbO1j)
+var m2Lle = lh(&h2Lle, &sTL1D, &sIheX, &sHtJy, &sNz1c, &sigmx, &stTTj, &s68xC, &s5oAr, &sj5C1, &sHJxS, &spB6M, &sGDMB)
+var mDJ76 = l(&sMTdi, &s3cC5, &suQMv)
+var mNxB5 = lh(&hNxB5, &sCb6j, &sRnNr, &sfRIW, &sHfDS, &s1FuK, &s1ZuQ, &souQz, &sO1MQ, &sBj5n)
+var m0WK3 = l(&szsj2, &sUlTv, &ssqLl)
+var mcZ1s = l(&sEeJP)
+var mfHcE = l(&sZa3f, &sKzjM)
+var mSaDY = l(&syjib, &sThoc)
+var mblyh = l(&sETvd)
+var mynqM = l(&sJoOJ)
+var mvBck = l(&sZhOR)
+var mcVVa = l(&s1nxK)
+var m4jZG = l(&sO3hq, &sehBi)
+var mpmA2 = l(&saYFS, &sCxxx, &sXanJ, &sclz9, &svxuN, &syFt8, &svmmv, &s0UTr)
+var mN6oy = l(&sx31C, &s1YiC, &sNnAa)
+var mLlBK = l(&sDIM6)
+var mSyWp = l(&sCYQv)
+var mmUhs = l(&sxqIX, &sBIS2, &srYje, &s6cpS, &sKttw, &sO2uB, &s294D, &smWsA)
+var m26gN = l(&s3Ip6, &sMzB3)
+var mOgqL = l(&shEha, &s9KNT, &senzG, &sMFjS)
+var mCewY = l(&spnu2)
+var mn9cU = l(&sr6TV, &s6aZD)
+var m4w8B = l(&sLl1E, &s5ChO)
+var mAqJz = l(&sk56I)
+var mBTQL = l(&svReY)
+var mORpf = l(&s83dR)
+var mDtKF = l(&sWEBW, &sj6y0)
+var msp8k = l(&s9VAn, &s6zZk)
+var mN8IE = l(&sJuhQ, &sYMAi)
+var mXRhe = l(&sVXAN)
+var mpe7I = l(&sgAty, &sdRL1, &sKtuY)
+var mps1m = l(&sUQup, &s65vg)
+var maDux = l(&s5msU)
+var m8t9s = l(&s5C5Y)
+var mmMGG = l(&sppLV, &s2gj9)
+var m7KAM = l(&smjBl, &sj2nw, &sh2mt)
+var m1kez = l(&sIxRt)
+var mMXZu = l(&sQcyl, &sEHqH)
+var mdEcM = l(&sC1q6, &skBnP, &suShy, &sq8Yq, &syNjg)
+var mX0Cb = lh(&hX0Cb, &sq4g8, &sc0Xq, &sMgDM, &sUMnI, &sYILL, &s8yKU, &syMV7, &scn1D, &s9Q8F, &sXDaF, &sIg9J)
+var m6N89 = l(&sZT7f, &sLrzL, &sJdK2, &sCyGL)
+var mBMKG = l(&sWqDZ)
+var mT5zA = l(&smJae)
+var mVk5K = l(&sKP83, &sCsUf, &s6GCQ)
+var mBzo7 = l(&sEzXp, &srP5R)
+var mrXRE = l(&sXdI4)
+var mcR98 = l(&sjrd4)
+var mE5wr = l(&sHyg6)
+var mCMHG = l(&sbDbC, &sQ2Al)
+var m3o5g = l(&s3tA1, &szMHi)
+var mYotl = l(&sRzKL)
+var mKLxz = l(&s2X5i, &stcG7)
+var mtMPY = l(&sos0H, &slREv)
+var mTzt1 = l(&sJWdr)
+var mHX5k = l(&s0mmX)
+var mXoGD = l(&sNaES, &sATS8)
+var mp1ij = l(&sqQwi)
+var m0hv6 = l(&sXAw8, &sr9ax)
+var muBP1 = l(&s8hhu, &sTMqJ)
+var m9EpZ = l(&sjTRs, &sjtBX, &sPZD9)
+var mbfuB = l(&sw3nm)
+var mQ3gK = l(&s9xhf, &sWoUG)
+var miQux = l(&suM0z)
+var moEI2 = l(&smPBd, &sZa2e)
+var mn4wc = l(&spCw2, &sR4bD)
+var m4g6V = l(&sQxOK, &s2M2w)
+var mTqLB = l(&snLXR, &s25oY)
+var mjGxP = l(&s7dCY)
+var m970x = l(&seXG3, &sXuHs)
+var mqfhB = l(&svwcp, &sMUZp)
+var mqFO9 = l(&syht5, &sIaDF, &sbXdd)
+var mZRDi = l(&s3vUn)
+var mEK6x = l(&sa7OG, &sNOkj, &sFyk8, &sraym, &sRvsU)
+var mOvfF = l(&sm2Km, &sXHkj, &sIdy1)
+var mP2GD = l(&sTsAE, &s7SFm)
+var mKO0I = l(&shv8u, &sFCyR, &sYMMi, &sPAsO)
+var mYn3r = l(&s3PZE)
+var mX4MH = l(&sEj1Y)
+var mxQoF = l(&sBUHo)
+var mgWQy = l(&stJ3a)
+var mDEub = l(&shhAc, &sKHro, &sxqSI)
+var mqDjF = l(&sNXbq, &se5XH)
+var m9oMX = l(&sUDzQ, &s1Zjb)
+var m2kyP = l(&s6fwo, &siU7K)
+var mjkI4 = l(&s8lMw, &s9ceN)
+var miyPG = l(&sQLvc)
+var mrTEJ = l(&sDARv, &swHX1)
+var m8qLU = l(&syRuF, &sGHEw)
+var mwI2M = l(&szQwx, &sGLxD, &sk6yo)
+var m6Pxh = l(&saHCs)
+var mxxDb = l(&sb7tZ, &sQqeq, &sO5VM)
+var mHycj = l(&sYqRW)
+var my3y1 = l(&sdaQX)
+var mbXlM = lh(&hbXlM, &s2PFY, &ssb2L, &szRUT, &sqtBk, &szSQS, &sDS5h, &s87jD, &suzqB, &smLez)
+var mO1OW = l(&sbR8h)
+var mFn09 = l(&szf40, &sDPyW)
+var mGEf1 = l(&sQ7nP, &szblz, &svYnE)
+var m4Qmd = l(&sTVEU, &sRWCj, &sp7OO)
+var mVTCl = l(&syDTD, &stVcZ, &srsWz, &s5yWE, &s9nOs)
+var mcVHC = l(&sghR8)
+var moZnF = l(&sMUTo, &sPzrg, &se2Xp, &sXKC9, &s8O1U, &sKwvM, &s1VAk)
+var m72K3 = l(&sSpvU, &spBXe, &s6fta)
+var mVn56 = l(&sTNjO, &sJOMk, &s8rgD, &sZBnq)
+var mJ1MQ = l(&sgiXg)
+var m3G9a = l(&slGcG, &sN8Fg)
+var mePWN = l(&suEsH)
+var mAEaz = l(&sGXv3)
+var mESZR = l(&si6nZ)
+var ms2FU = l(&s9jdx, &s5ENA, &sJao3)
+var mqh7E = l(&sSaA4, &sX48j, &st97P)
+var mM1ub = l(&sVxO0, &sODkb, &su4y5, &stdzn, &subIE)
+var mNZum = l(&siaSt)
+var m16J8 = l(&syzMP, &sN4or, &sVjKJ)
+var mymG9 = l(&sMi2g, &ssx2y)
+var mwIh2 = l(&sE0ps)
+var myvGY = lh(&hyvGY, &sHgew, &sC4LD, &sF3QC, &snvP8, &sIGUl, &sRD4h, &suglf, &sRNLh, &sTGlb, &spffP, &sbK5T, &sPQXC, &sBOZi)
+var mIKSO = l(&syf9q, &sXdsz, &syxHe, &sbMbJ, &sYEJC)
+var mOudN = l(&sJGPP)
+var mXpg6 = l(&sEBtc, &s8Ej5, &shsxP)
+var mlMyp = l(&sA80M)
+var mqaIB = l(&sJKUN, &sBB5m, &sUs6n)
+var mjkkB = l(&sHR34)
+var mdJtJ = l(&spxTq, &sJPP5, &sDhzA, &svlrK, &sCoLu, &svj4v, &sESNw)
+var mbymu = l(&sLLBE)
+var mZyuC = l(&sZauk, &sqJWq, &sGIRD)
+var mizio = l(&sdz7o)
+var mqw0C = l(&szvbk, &sBrjQ, &sprqS)
+var muinF = l(&sw1qS, &sa28q, &sZ4uj, &s7GNv, &siKkb, &st1Cq)
+var mASKK = l(&sViuG)
+var mx5ip = l(&sUTg1, &sQPqh, &sbnab)
+var mUnKe = l(&saSG2)
+var mMhCN = l(&ss82Y, &sQybC, &sQFKN)
+var mc5FD = l(&sQfWg, &slpF3, &s5UOU, &s2vO9)
+var mm6wk = l(&sDWcU)
+var morF8 = l(&snmJ8, &s42Xk)
+var m6NCz = l(&sPz5A)
+var mTUkF = l(&s5WZ5, &sz4bc, &s0krt)
+var mi3rv = l(&sBkOm, &s2IdT)
+var mPSnA = l(&s7dcB, &s6BuN)
+var mZX4d = l(&siDjr, &sYq1i, &scLu2, &sEnGB)
+var mvyfY = l(&sCcAd, &sAzGv, &schiO, &sedVM, &sPPZK, &siuvJ)
+var m6SE4 = l(&sDinN, &syE6z, &sMw1g)
+var mrdt2 = l(&s7ae0)
+var m7ACO = l(&sLpTW, &sKh0U, &sU28F, &sQf6S, &sswUv, &skGBi)
+var mVEyd = l(&sbZep)
+var mMmaE = l(&s05VL)
+var mfOAa = l(&sDCVy)
+var mdQxD = l(&sukYz, &sS0Iq)
+var mijT7 = l(&shtj0)
+var m0B6t = l(&svEsC)
+var mbNyQ = l(&sPFUv, &sPk8o, &sra1p, &s7d7j, &sw4QP)
+var mgxh5 = l(&s5La8, &srsxE)
+var mJp9i = l(&sQv5e, &sIvSe)
+var mnElH = l(&sB0Dh, &s1W3r, &sDiQX, &szta9)
+var mCLpk = l(&sxrZw)
+var mi2km = l(&sS4ed, &szCxs)
+var mUsEe = l(&sAkwb, &s1NED)
+var mmhXt = l(&sOzNK, &s3eEi, &sBMeS)
+var meLtQ = l(&sVczW, &sTAlG, &s9voD, &sbJ1E)
+var miFOC = l(&sen7d)
+var mgHV4 = l(&s3dwF, &sgADQ, &shCVt, &sRiGg, &sGMHZ, &syzsp)
+var m5GHd = l(&sMx3f)
+var m98km = l(&sLuD3)
+var m2GQv = l(&sILsF, &sZdnB)
+var m7xmy = l(&sjHbW)
+var mHAQT = l(&slrJY)
+var mKl8b = l(&sBUys, &stjIj, &stFra)
+var mSQAk = l(&szBmH)
+var mRDeX = l(&sWUq1)
+var mGhDQ = l(&st3zg, &snv4K, &sEOFB)
+var mkLLM = l(&sCuJP)
+var myVnr = lh(&hyVnr, &sMwwH, &sxDPF, &skV2n, &sgCDH, &sEMeI, &slBmg, &shGFm, &s6vHu, &so207, &sKLGd, &sFuUM, &sQPuh, &s4u7e, &s7u4j, &s7oVr, &sZF1Y, &s08J5, &sjjGU, &sJ9ma, &s44OR, &sd9mC, &sQOJR, &szcOE, &sH69Q, &sWMbV, &sn1s9, &sao6t, &stxT5, &svvSb, &s4FIB, &ssFTq)
+var m8jRl = l(&sWPEg, &sjiX7, &s4WIq, &suHti)
+var mCJKA = l(&sSTSh)
+var mfizz = l(&sEKIq, &s66eY)
+var mNLH1 = l(&sSYH6, &sb4eW)
+var mrjMe = l(&s847t, &srPDH, &sXoov)
+var maacJ = l(&sLslP)
+var meb2f = l(&s1oqf)
+var mTvN9 = l(&sW2Qf)
+var mUXKi = l(&sq044)
+var mERtB = l(&sE23T, &sPUot, &srKIP, &sLxy1, &skBLn)
+var mbMBw = l(&svWtA)
+var mDU1Z = l(&sW2I0, &smQu6)
+var m4SWZ = l(&scCfW, &sJfaa)
+var mNQyK = l(&szc3e, &sGcpD, &sYoBk, &saNZO)
+var meWmR = l(&s0QiK, &s6uRp)
+var mamUD = l(&sFl1w, &sQ2hY, &sUctN, &sOK7c)
+var mng5k = l(&s0HPD)
+var mlRWt = l(&s5gF4)
+var m73NO = l(&sZjd7, &sZSwQ)
+var mdols = l(&s8T2Z, &s9pkP)
+var m6AyZ = l(&sT6Lv)
+var mGFDb = l(&s1Ae9, &sTjQl, &smLN0, &swG0N, &s4Ljw)
+var mfLek = l(&sUHP2)
+var mAGOu = l(&smTzk, &sKl2M)
+var mdvKK = lh(&hdvKK, &sYlfM, &sT8cg, &sxq9D, &s2j8h, &sWm6n, &spwZy, &s2AQB, &szTvr, &syolJ, &sjXB9, &sKl4Q, &svng3, &s6y8N)
+var muT91 = l(&sNfq1, &s9szl)
+var mnmyz = l(&szxYV, &sm87w, &svCfV, &svH7z, &sOokh)
+var m6HRA = l(&sOcIt)
+var mDz5n = l(&ssbIT, &sOIeb, &svtbv, &saH2w, &sNIgb, &sYsdY)
+var mfuR7 = l(&sX5Ww, &shv3Y, &sufYU)
+var mbFd5 = l(&sstLn)
+var miCl2 = l(&sUtvU, &sLbpM)
+var m6rZj = l(&senSW, &sNv92, &sUJyt, &srA6x)
+var mdbX3 = l(&sfU05)
+var msP3O = l(&sUuIe)
+var mw1MU = l(&sFXmQ, &srxUU)
+var mBKvL = l(&sSA7v, &s5gwj, &sCco1, &suYNs, &shnfx, &swIQE)
+var mLIGJ = l(&slhSc, &sC1Iy)
+var mn9pH = l(&saPIt)
+var mG6BC = l(&sBznj, &sc921)
+var mQXOG = l(&sZo05, &sR8sQ, &sP8yP, &sHFsN, &sTXum)
+var mTzub = l(&sMusl)
+var mAJAW = l(&sFLji)
+var mpBFF = l(&szNac, &sPaD9, &s0Dnl, &sS10S)
+var mrqUg = l(&s7fA9)
+var mgq3c = l(&sa05Q, &suI3t, &s0C7g)
+var mJtYz = l(&sDSyb, &sKYRV, &sNSLL, &s9cAF, &seTRM)
+var mtpSz = l(&s2qiA, &sW4vQ, &sXcBs)
+var mWgZR = l(&sjKqK, &s20m4)
+var mYbTQ = l(&sdw8R)
+var moh9M = l(&sQUx1, &sw271)
+var mfOqd = l(&sMsgS, &sufbp)
+var m81Vn = l(&sGyHC, &szav9, &sMnm2)
+var mUNXu = l(&ssDn7, &sZxEV)
+var mzJdS = l(&sAi7H, &sylVz)
+var mPy2J = l(&s4nfo, &sHVzR, &sYIXo, &sMpnt, &sNffR)
+var mXQEo = l(&siFpX)
+var mbMjt = l(&sIr0h, &shfgj, &sTFtR, &skVdq, &sili9)
+var mdjs7 = l(&sLkeH, &s3PVv)
+var mXHUK = l(&szBz6)
+var mmZk9 = l(&seuCl, &sLn00, &sCK8g, &s8k7R, &sK25K)
+var mIxE2 = l(&sJStg, &sAdmN, &siHMd)
+var mqqOH = l(&sQe9f, &s73mR)
+var mNXTU = l(&sPGHT, &s2iEj, &sucQl, &s7rXO)
+var mSWrN = l(&svSll, &s2ZqG)
+var mu6rV = l(&skLp9)
+var mES1X = l(&sJopV)
+var m1LWM = l(&sucyK, &sLudJ)
+var mQCRe = l(&sVA72)
+var mieWU = l(&sRWXl)
+var mVthZ = l(&sc1po, &s2qBV, &sQedG, &sU2La, &smSwQ)
+var myVaN = l(&sTajG)
+var m5Cct = l(&sBDyn, &skBO7)
+var mGfs1 = l(&sJ09A)
+var mfr1t = l(&sAon4, &sPSkv, &skSbz, &ssuac, &sz4l3, &szoau)
+var mt2of = l(&sMlwT, &sLkI8, &sC2GX)
+var m1Ycr = l(&sVAF1)
+var m0O6i = l(&sMxFb, &sDMmd)
+var mFPqd = l(&sXQxT, &stPvs, &s5o4b, &sDC5u, &sVVnB, &srUux, &suNPA, &s12Do)
+var myYwB = l(&ssdoX)
+var m2fTm = l(&sUkbi)
+var mmYjp = l(&ssXo2, &sJgAg, &seZBv, &smM9l, &sGEek, &sAqMz, &sKhXi)
+var me8B0 = l(&sTy26, &svLCZ, &ssllp)
+var mufAg = l(&s9lfE, &sEkr6, &sl6Ay, &sderz)
+var mw4um = l(&spXNd)
+var mWz22 = l(&sU0h6, &so9nD, &sh2dL, &sEacF)
+var mafAP = l(&siE3X, &sXdPm, &sNuis)
+var m41CT = l(&suAT1)
+var mJQGS = l(&si9Jz, &ssG4X, &sMLr7)
+var mpVGg = l(&sHqGy, &slrMm, &s4cQj, &sEhze, &sgoru, &sPzFh)
+var m4Akv = l(&s4q6Y)
+var mNwy9 = l(&sfYTv, &sgf3t, &sDU99)
+var m8j8o = l(&sHGpk, &s7m3I, &scmL4)
+var mzOfO = l(&s3hF5, &sTgWO, &sK2qE, &s1C2q)
+var mxY0u = l(&sjA50)
+var moIsE = l(&sGz3i, &sbSg8)
+var mliwJ = l(&sRh0p)
+var moMny = l(&sksJ4)
+var mDWgb = l(&sgyq1, &sXbt8, &s9TUB, &s68Hc, &s9qrp, &sOILW, &sFgh4)
+var mn8eL = l(&sMiil, &s16Zd, &sSsR2, &sPpMD, &sdjij, &sMXNQ, &swp4I, &s5dKI)
+var mW8uD = l(&sx4T4)
+var m2645 = l(&s8CKq)
+var miRxM = l(&sTFeS, &sxv8T, &sIOWC, &sCBf5, &sMcDQ, &sT8Gj, &sl8C2, &sZuNi)
+var miGQJ = l(&sHhxU, &sNDHG, &scFwC, &sYWhM, &sHABF)
+var mwk0J = l(&s0Vz6)
+var mOXtW = l(&sTrsn, &s802m, &sJX42, &s9eLR)
+var m6So7 = l(&s4cik, &sddCW, &sXdlm, &sxmDE, &s6VEj)
+var m7EKS = l(&sXL1X, &sEvLS)
+var mbuDx = l(&s8l0n, &slOos, &sWZFe)
+var mpvjr = l(&sgPJZ)
+var mv6mh = l(&s3TrR, &sZw2I, &sk4Aq)
+var m4SIg = l(&sHiU7, &s4MIC, &sTzVL)
+var mvB2M = l(&sDGen)
+var miH6J = l(&siTjx, &sCj7J)
+var mkawB = l(&s9U18)
+var mHSYt = l(&sbsGZ, &snlvN, &sf9tV, &sOcot, &sBvIH)
+var mwhad = l(&sTJRd, &s3GAP)
+var m5uGj = l(&s5lLO, &sZrCQ)
+var mdqH0 = l(&scv9C, &s4cMb)
+var mlNQu = l(&s4UKL)
+var mirrz = l(&sCkoD, &sj0Et, &sdXQn, &sknXo, &sRvKl)
+var m5dw0 = l(&syy72)
+var mNWxl = l(&s2O59, &s3aE9)
+var m4aHA = l(&szf2M, &sPKHq, &sskWi, &sI9k7, &sJS0G)
+var mwHHr = l(&sh1j2, &sp6th)
+var mBl54 = l(&sknos, &szwQD)
+var m2w2U = l(&sYPaf, &ssDBC, &s2mJA, &smLED, &sRc6F, &sWmmk, &sZblG, &s7GgO)
+var mZdbA = l(&ssx8p)
+var mQnwg = l(&sdtdf, &svo1k)
+var mrAex = l(&sXWOk, &sOPJI)
+var m1VJv = l(&sRa1h, &scm11)
+var mJJtx = l(&sIx5F, &seDqo)
+var m2l3h = l(&sXlOd)
+var mgTpH = l(&simb7, &s37nS, &s3Bus, &sFe8a, &skq6d)
+var mvFid = l(&sdRJC)
+var mjKlN = l(&sv7aP, &sHUyp)
+var mEb66 = l(&s3reO)
+var moJk4 = l(&shUTB)
+var mQr6F = l(&so3fN)
+var mo9Kh = l(&sIZAt)
+var moMTj = l(&sovG1, &sNgym)
+var mUXxe = l(&sHcY6)
+var mjfYy = l(&sIGxM, &s9Ss8)
+var m1b9r = l(&sIZsF, &s6Pr6)
+var me6Ad = l(&sCKIG, &s9eJs)
+var mD6rD = l(&sxmwl, &sgn99)
+var mg4Lf = l(&syEFC)
+var mUCV7 = l(&sIuJI, &srkyT)
+var mm9Ga = l(&sm09p, &sCkea, &sesef)
+var mc1K9 = l(&sG93o, &sa8Ig)
+var mZrrE = l(&sMjKs, &sTrmu)
+var m0hvn = l(&sT0WA)
+var mauhM = l(&srL0G, &sqFsm)
+var m24wR = l(&sxIxa, &srGlS)
+var mBWmY = l(&sW40G, &sPQj4, &slBRR)
+var mi8J1 = l(&sfuYM)
+var mrqin = l(&sBdcV, &sS8rK)
+var mgKZI = l(&sHkVP)
+var mGvZU = l(&szWe0, &sEHu0, &sjPBt)
+var mOiRG = l(&sfg93)
+var mNrwX = l(&stFBo, &sjnop)
+var mpMms = l(&seA69)
+var mwuua = l(&sBE8T)
+var myxBt = l(&sFJIy)
+var mvunP = l(&szfzD)
+var mEN6f = l(&sgBJB, &sZvh3)
+var mdApq = l(&sFTib, &shJ3k)
+var mD1uL = lh(&hD1uL, &sUAqW, &sO0El, &sQChs, &sz1Ei, &snG2b, &shezP, &s1gKu, &svtp4, &smZVA, &s8YKz, &sONR1, &sv5ch, &sF9f2, &svpS8)
+var mirEL = l(&sDjD7, &sLzb2, &sb5Jn)
+var mKqRX = lh(&hKqRX, &sz6Zx, &seOW5, &sDq8y, &sRw0Y, &shVE6, &sYG0K, &sJl2e, &sVYAj, &sV2hs, &so6g3, &sQ8Il, &saj6Z, &sKxS2)
+var mHtjX = l(&sNE5L)
+var mOynT = l(&sYwB4, &st1uC)
+var mZKAW = l(&s29c6)
+var m0DTy = l(&sj4Lz, &sSQ6d, &sj0mZ, &sKAnL, &szoA6, &s6hCZ)
+var m6QY7 = l(&sllma, &sFFIE, &stwof)
+var msmZf = l(&sQ49Z, &swsce, &siMmR, &sAxXe, &swZ8B, &sc885)
+var mO6x9 = l(&sLqjV)
+var mJNiJ = l(&strWF, &sGkq8, &sMyP0, &sA5Ob, &sGYmq)
+var mUMdV = l(&sMReC)
+var mm3xL = l(&s8O4n)
+var mIKZL = l(&sIfja)
+var mjxlz = lh(&hjxlz, &seqn9, &sef5i, &sGpMf, &sfnub, &smmpn, &sUOIj, &swxKT, &s1SrT, &s4VOe, &sPwNh, &sfpUy)
+var mRpA6 = lh(&hRpA6, &sAdZY, &ssvDV, &s2rLe, &sr9Ja, &skZnW, &s7Sw6, &sEpK1, &s5eXB, &suvZq, &sQyVa)
+var mochc = l(&sOOUU, &sOlID)
+var mawiN = l(&sajgl)
+var mnCEV = l(&sdKAY)
+var mwR8A = l(&stgZc)
+var mwjZ6 = l(&sq2UJ)
+var mbbmF = l(&susSu)
+var mtvy8 = l(&sYwII)
+var ma8eW = l(&sgOZ5, &sx1Si, &sd5PH)
+var mqdv2 = l(&sU9qA)
+var mOyIP = l(&sS0nj)
+var m3ojt = l(&sjW6J)
+var mJiCa = l(&sBHcU)
+var mYyc4 = lh(&hYyc4, &sv40w, &s8GCJ, &svIoF, &sHUfn, &sGDqH, &ssxt9, &sFrmF, &s236e, &s9ZaD, &smgtx, &seKj8, &sUT08)
+var mdlPB = l(&sD68i, &sxD9K)
+var meM12 = l(&sQFH2, &sBJ96, &slTKr)
+var mVUHC = l(&sPVbk)
+var msnyd = l(&s5xRb)
+var mHofw = l(&sT6S5)
+var mvNo8 = l(&sH1W7, &sL5LB)
+var mmlg3 = l(&sKlfE, &su1sV)
+var mBFuF = l(&svWIn, &sLsfQ, &sDHfN)
+var mpZuC = l(&s4fyD, &sMyPq, &sgTZ6, &s1Qjr)
+var m3v5W = l(&svXjq, &sVn8B)
+var mKK2D = l(&sf2MJ)
+var mVmsF = l(&snJO8)
+var mrUNG = l(&sLTQY)
+var mEB9e = l(&sg4Bc)
+var mxwIv = l(&snPZ3)
+var mnoEf = l(&s7zxv, &sGM1f)
+var m0a0b = l(&sqpX5)
+var mkeAM = l(&sus1R, &sevwx)
+var mEjMa = l(&sgdMl, &senIs)
+var mTjZQ = l(&sCRCb, &sGyWM, &sI9kf, &sT2sV, &sotmp, &s01hl, &s8Igl)
+var m9xxh = l(&sI0dA, &sG86o, &s6lIS)
+var m1lrN = l(&sgUqk)
+var musPe = l(&sy2mY, &sndpr, &sAjUl, &sUZcX, &sWW8W)
+var mGj5T = l(&scGdi, &sUyxl, &sXGms)
+var mBSgB = l(&slWbV, &sXksQ)
+var mJedU = l(&sN1sD)
+var mtb1K = l(&siSQt, &sghYG)
+var mB7IJ = l(&suv5f)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mtduV = l(&sTlPP, &sm71o, &sMQgq, &sgzzI)
+var mggGi = l(&s24O6)
+var mooWV = l(&sEYSj, &sqB0R)
+var m1yBz = l(&sPSmS, &s78lO)
+var mNUPr = l(&skmKT)
+var mE1zq = l(&syppw)
+var mOkKV = l(&sJb8b)
+var mbvag = l(&ssQ1E, &szUtq, &sv8PN, &sGJoz, &sbnPC, &sxgkg, &sP4P1)
+var ms8m8 = l(&sDsPM)
+var mR2cm = l(&scW9x, &sOCOS, &sPFNJ, &sRBwc, &sVqp1, &sBuyJ, &shNPd, &sBQjv)
+var mXNVR = l(&sbHTZ, &sUWXw)
+var m3d0L = l(&syaid, &sTC88, &s0HDB, &s8vpA, &sZSxG, &s9can)
+var mjvzP = l(&sii5b, &sLkHQ)
+var m85r6 = l(&saBYg)
+var mOfYK = l(&sCVAt)
+var m1jwN = l(&sdKoK, &s9pXL, &sD4Fp)
+var mUWIU = l(&spoCo, &sNfoU)
+var mONOD = l(&s8xoz, &sxNGR)
+var m1Ox0 = l(&sHBm8)
+var mJ4QK = l(&sixtn, &sHeDX)
+var mqDs7 = lh(&hqDs7, &s0jBF, &sTyIW, &s0qbd, &ssJQJ, &szWZH, &sQl6t, &st8cK, &slNE3, &sBWQw)
+var mqafi = l(&sZ4on)
+var m4c7C = l(&smGD7, &sEqq6, &s3Wcn, &sBKSp)
+var mUrof = l(&sXgRQ)
+var mzQUo = l(&sM4sv, &sdpOr, &sLQER)
+var mG4UJ = l(&s6fRd, &svhSH, &sA6HN)
+var mQNCw = l(&swvyK, &shAIk, &swFIL)
+var mgulc = l(&sawIh, &snDSa, &stIO9, &sK8VT)
+var m475d = l(&sLIQq, &sK8JP, &sL9sc, &sUSjx)
+var mxqCv = l(&sXaJV)
+var mLALW = l(&s0hcf)
+var mRpD9 = l(&sgqV0, &sxpgL, &s0nWQ)
+var mSI0P = l(&s2K3r, &sYRkA)
+var mSxoj = l(&sZXpW)
+var m6Mby = l(&s7t6G, &siZ3Y, &ssm45, &sAzvP, &sForY, &skDBG)
+var mFuZ7 = l(&sKVcr, &ssyK8)
+var m52bW = l(&sjCWk, &syC2d, &sNSYJ, &st9FP, &sJEeP, &sPx0R)
+var mFtlV = l(&sLaXc, &svWhx, &snpmh)
+var mvI7p = l(&s4qxD, &shg9D, &s0f2T)
+var mQDwP = l(&s4ZTT, &sGoLG, &sySUB, &s2zp3, &sTDeq, &sj883)
+var mool5 = l(&sCw3t, &s1MEn, &siaaF)
+var m1Prs = l(&sEKh9, &sHLnl, &snhjY, &szvE6, &sLmXb, &sntcY, &su069, &sBBqU)
+var myfVT = l(&saSxA, &svQXo, &sLMvI)
+var mUnh4 = l(&sdj7i)
+var mqrpf = l(&saGLW, &sh3Vs, &s3uaG)
+var mGp0o = l(&sIdKH)
+var mNEXQ = l(&sHoIW)
+var m1wt8 = l(&sTeA3, &sgjOR, &soW61, &ssH6h, &sNmaC, &st5Dc, &slt5L)
+var mu9mL = lh(&hu9mL, &sNpCO, &sShQ3, &s96Sz, &saPhX, &sEuTW, &szLnc, &sh4qs, &sVN0y, &s7YV8, &sUtFA, &sn155, &sKbpb)
+var mT82t = l(&s1bMV, &sup70, &sETCa, &s1A0X)
+var mj7XO = l(&sBwZu, &s3TxM, &smE48, &sLrRJ, &sVGfm, &sA35j)
+var mREIf = l(&sMAkP, &svjDh)
+var m9Ry2 = lh(&h9Ry2, &s0rKv, &saIJ0, &sXRtL, &sMWR0, &sQYnL, &scWHk, &sRkFO, &sYIQC, &sl9so, &soMcz, &sn1mI, &sprnc, &sQ3Nn, &sbYwb, &sWU5Y, &sMzok, &saPhm, &spKRN, &sPRz0, &sYpRG, &sQxxG, &sfti2)
+var mkyDv = l(&sWc6H, &sP6vr, &shAn9)
+var milXj = l(&s8YAm, &sg0G1, &sBuV1, &slMZa, &sZmqo, &sxRzY)
+var mQYau = l(&sT7t2, &sjPbm)
+var mIrwE = l(&s0jsn, &s8IE3, &swwJ2, &svfIH)
+var mmv8B = l(&sgrWx, &sMVxA)
+var malBI = l(&svIyl, &sEEl2, &ss0nx)
+var mVicS = l(&s1ny1, &s8Nt4)
+var mcdok = l(&s7qbv, &sh5Hk, &sOLRD, &s1MYC)
+var m5IiJ = l(&smK2O, &stbIL)
+var mKRoi = l(&sdMrb, &sJJUr)
+var mB541 = l(&suml2, &s2Z79)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mk8I8 = l(&shYES, &sZ9F0)
+var mkkG4 = l(&sklFU)
+var meXzE = l(&sFgHq, &ss9bM, &sK5HK, &sUwpW, &smDQM)
+var m9vZQ = l(&sxofv)
+var m81Gl = l(&szMMS, &sGHbE, &s08nb, &sfHPm)
+var mTfuR = l(&sdNgY, &sK83Z)
+var m1GQ5 = l(&sZzCw, &srSRu, &sg6pL, &s85tu, &s8DEI)
+var memJZ = l(&suu4g, &s1bpu, &snAha, &s517w)
+var mr1UW = l(&sou1a, &sdGk9, &skS2j, &sbjh8, &sSnTn)
+var mPH2B = l(&sLwrl, &sARt9)
+var mCulO = l(&sm1Sx, &ssPCn, &sMtYv, &snxfH, &sD9Zk, &sb6nc)
+var mitWE = l(&syVq3, &sTNwA, &sEkKQ)
+var mf1me = l(&sGaTC, &sKhcr, &sJE07, &svws6, &swLP1)
+var mAgY9 = l(&st30D)
+var mz20X = l(&sRGbL, &sBIy7, &sF5cR)
+var mTA4I = l(&sL6XD, &sDr84)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mGs4g = l(&sD83n, &sm7LQ)
+var mNCvd = l(&saU2z, &sI1ya, &s9XND, &suqRH, &sRxEi)
+
+var hnCuG = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 5, 9, 0, 0, 7, 6, 0, 4, 0, 0, 1, 0, 0, 0, 0, 3, 0, 0, 8,
+	2, 0, 0, 0, 10, 0, 0, 0,
+}}
+var h2Lle = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 9, 11, 12, 7, 0, 0, 6, 4, 0, 8, 0, 1, 5, 0,
+	2, 0, 0, 0, 0, 10, 0, 0,
+}}
+var hNxB5 = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 2, 0, 8, 3, 7, 0, 0,
+	0, 0, 0, 1, 6, 0, 0, 5,
+}}
+var hX0Cb = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 8, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 10, 0, 3, 0, 11, 0, 0,
+	7, 0, 0, 4, 1, 2, 0, 5,
+}}
+var hbXlM = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 7, 2, 0, 0, 0, 0, 0, 9, 4, 0, 6, 0, 1, 0, 0, 0, 0, 5,
+	3, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hyvGY = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 13, 7, 2, 0, 1, 0, 0, 0, 12, 3, 0, 11, 9, 0, 0, 6, 0, 0,
+	0, 10, 5, 8, 4, 0, 0, 0,
+}}
+var hyVnr = smithy.MemberHash{Seed: 8447, Slots: []uint16{
+	22, 0, 28, 0, 0, 0, 0, 0, 0, 21, 0, 6, 2, 0, 19, 0, 0, 0, 18, 25, 23, 31, 11, 29,
+	5, 16, 0, 0, 0, 0, 0, 3, 0, 9, 13, 0, 26, 0, 1, 0, 0, 14, 0, 4, 30, 0, 20, 27,
+	0, 10, 0, 0, 0, 8, 12, 0, 0, 17, 15, 0, 7, 0, 0, 24,
+}}
+var hdvKK = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	10, 2, 4, 13, 0, 0, 0, 9, 5, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 12, 6, 7, 1, 11,
+	3, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hD1uL = smithy.MemberHash{Seed: 78, Slots: []uint16{
+	5, 0, 0, 0, 0, 0, 9, 10, 14, 0, 0, 7, 0, 1, 0, 8, 4, 2, 0, 12, 0, 0, 3, 0,
+	0, 11, 0, 6, 0, 0, 0, 13,
+}}
+var hKqRX = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	9, 13, 0, 0, 8, 0, 0, 4, 0, 7, 0, 0, 0, 0, 0, 0, 12, 0, 0, 1, 0, 0, 10, 0,
+	0, 5, 0, 6, 0, 2, 11, 3,
+}}
+var hjxlz = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	4, 0, 0, 0, 0, 0, 0, 0, 0, 10, 9, 0, 7, 0, 8, 0, 0, 6, 0, 0, 1, 0, 0, 5,
+	0, 0, 0, 2, 11, 3, 0, 0,
+}}
+var hRpA6 = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 4, 0, 0, 5, 3, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 0, 0, 0, 0, 0, 8,
+	0, 0, 9, 6, 0, 1, 10, 0,
+}}
+var hYyc4 = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	1, 0, 8, 0, 0, 9, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 2, 0, 10, 6, 0, 0,
+	11, 7, 5, 12, 0, 0, 0, 0,
+}}
+var hqDs7 = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 0, 8, 2, 0, 5, 4, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 1, 0, 7,
+}}
+var hu9mL = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 12, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 6, 0, 0, 9, 7, 8, 3, 0,
+	0, 0, 10, 11, 0, 2, 1, 0,
+}}
+var h9Ry2 = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	2, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 20, 0, 0, 0, 21,
+	0, 19, 0, 15, 11, 0, 5, 8, 0, 0, 0, 0, 10, 0, 0, 13, 0, 0, 9, 0, 0, 16, 0, 18,
+	0, 22, 0, 0, 0, 14, 4, 0, 17, 0, 3, 0, 12, 0, 1, 0,
+}}
+
+var sfY2F = s(&ifY2F, nil, &t1, kO, &efY2F)
+var sdyTy = s(&idyTy, nil, &t2, kO, &edyTy)
+var sHLL3 = s(&iHLL3, nil, &t3, kO, &eHLL3)
+var srwZs = s(&irwZs, nil, &t4, kO, &erwZs)
+var st2oS = s(&it2oS, nil, &t5, kO, &et2oS)
+var sSmbj = s(&iSmbj, nil, &t6, kO, &eSmbj)
+var sjBDA = s(&ijBDA, nil, &t7, kO, &ejBDA)
+var sblau = s(&iblau, nil, &t8, kO, &eblau)
+var ssx4N = s(&isx4N, nil, &t9, kO, &esx4N)
+var sRJsN = s(&iRJsN, nil, &t10, kO, &eRJsN)
+var sLeOk = s(&iLeOk, nil, &t11, kO, &eLeOk)
+var sZpbe = s(&iZpbe, nil, &t12, kO, &eZpbe)
+var s0uDO = s(&i0uDO, nil, &t13, kO, &e0uDO)
+var s329U = s(&i329U, nil, &t14, kO, &e329U)
+var sdSlP = s(&idSlP, nil, &t15, kO, &edSlP)
+var sHcpN = s(&iHcpN, nil, &t16, kO, &eHcpN)
+var sx8OA = s(&ix8OA, nil, &t17, kO, &ex8OA)
+var s9pym = s(&i9pym, nil, &t18, kO, &e9pym)
+var suTTw = s(&iuTTw, nil, &t19, kO, &euTTw)
+var sLQ8S = s(&iLQ8S, nil, &t20, kO, &eLQ8S)
+var sobhz = s(&iobhz, nil, &t21, kO, &eobhz)
+var sBgtM = s(&iBgtM, nil, &t22, kO, &eBgtM)
+var sR5oh = s(&iR5oh, nil, &t23, kO, &eR5oh)
+var sM9Sf = s(&iM9Sf, nil, &t24, kO, &eM9Sf)
+var sGuMo = s(&iGuMo, nil, &t25, kO, &eGuMo)
+var sNsJZ = s(&iNsJZ, nil, &t26, kO, &eNsJZ)
+var sDaaX = s(&iDaaX, nil, &t27, kO, &eDaaX)
+var sZAAE = s(&iZAAE, nil, &t28, kO, &eZAAE)
+var sY7Js = s(&iY7Js, nil, &t29, kO, &eY7Js)
+var skjHo = s(&ikjHo, nil, &t30, kO, &ekjHo)
+var s2sQJ = s(&i2sQJ, nil, &t31, kO, &e2sQJ)
+var s7BMW = s(&i7BMW, nil, &t32, kO, &e7BMW)
+var sTF9d = s(&iTF9d, nil, &t33, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t34, kO, &edZFM)
+var sGZaG = s(&iGZaG, nil, &t35, kO, &eGZaG)
+var slLgY = s(&ilLgY, nil, nil, kV, &elLgY)
+var srhKV = s(&irhKV, &mrhKV, &t36, kT, &erhKV)
+var seVOu = f("message", &ign5x, nil, nil, ks, &eeVOu)
+var sArbH = s(&iArbH, &mArbH, nil, kU, &eArbH)
+var sighU = f("lambda", &ioQJa, nil, nil, ks, &eighU)
+var sEjhJ = f("customControl", &iTzt1, &mTzt1, nil, ke, &eEjhJ)
+var sWEff = s(&iWEff, &mWEff, nil, kT, &eWEff)
+var s0uQz = f("actionGroupName", &i025W, nil, &t37, ks, &e0uQz)
+var sLae7 = f("verb", &ixm1D, nil, &t37, ks, &eLae7)
+var suemK = f("apiPath", &isFCc, nil, &t37, ks, &euemK)
+var seEdL = f("parameters", &ikawB, &mkawB, nil, kL, &eeEdL)
+var sk8aa = f("requestBody", &ig4Lf, &mg4Lf, nil, kT, &ek8aa)
+var snipK = f("function", &i4hrF, nil, &t37, ks, &enipK)
+var s3s7l = f("executionType", &iqfhB, &mqfhB, nil, ke, &e3s7l)
+var sXftS = f("invocationId", &pString, nil, nil, ks, &eXftS)
+var sQl96 = s(&iQl96, &mQl96, nil, kT, &eQl96)
+var sDMVH = f("text", &iZxPt, nil, &t37, ks, &eDMVH)
+var s3FYk = f("metadata", &ifr1t, &mfr1t, &t37, kT, &e3FYk)
+var s025W = s(&i025W, nil, &t38, ks, &e025W)
+var sZxPt = s(&iZxPt, nil, &t38, ks, &eZxPt)
+var skAu0 = s(&ikAu0, &mkAu0, nil, ke, &ekAu0)
+var smizi = f("AMAZON_USERINPUT", &pUnit, nil, nil, kT, &emizi)
+var stakF = f("AMAZON_CODEINTERPRETER", &pUnit, nil, nil, kT, &etakF)
+var s5qUB = f("ANTHROPIC_COMPUTER", &pUnit, nil, nil, kT, &e5qUB)
+var siqFc = f("ANTHROPIC_BASH", &pUnit, nil, nil, kT, &eiqFc)
+var s2nxj = f("ANTHROPIC_TEXTEDITOR", &pUnit, nil, nil, kT, &e2nxj)
+var sHVup = s(&iHVup, &mHVup, nil, kM, &eHVup)
+var scHAa = f("key", &pString, nil, nil, ks, &ecHAa)
+var sLsbk = f("value", &pString, nil, nil, ks, &eLsbk)
+var sRoTM = s(&iRoTM, &mRoTM, nil, ke, &eRoTM)
+var syXLB = f("RESULT", &pUnit, nil, nil, kT, &eyXLB)
+var saqgL = f("USER_CONFIRMATION", &pUnit, nil, nil, kT, &eaqgL)
+var sKO4W = f("USER_CONFIRMATION_AND_RESULT", &pUnit, nil, nil, kT, &eKO4W)
+var smVfQ = s(&imVfQ, &mmVfQ, nil, kM, &emVfQ)
+var s4tyj = f("key", &iM1ZK, nil, nil, ks, &e4tyj)
+var sqyol = f("value", &iXRK8, nil, nil, kd, &eqyol)
+var sM1ZK = s(&iM1ZK, nil, nil, ks, &eM1ZK)
+var sXRK8 = s(&iXRK8, nil, nil, kd, &eXRK8)
+var sc3O3 = s(&ic3O3, &mc3O3, nil, kT, &ec3O3)
+var spz4J = f("actionGroupName", &iSKtp, nil, &t37, ks, &epz4J)
+var sJkHG = f("description", &itFqn, nil, &t37, ks, &eJkHG)
+var sZ5Vl = f("parentActionGroupSignature", &ikAu0, &mkAu0, nil, ke, &eZ5Vl)
+var sj9BT = f("actionGroupExecutor", &iArbH, &mArbH, nil, kU, &ej9BT)
+var s5Xel = f("apiSchema", &i26gN, &m26gN, nil, kU, &e5Xel)
+var sSdLI = f("functionSchema", &iMmaE, &mMmaE, nil, kU, &eSdLI)
+var suEve = f("parentActionGroupSignatureParams", &iHVup, &mHVup, nil, kM, &euEve)
+var ssI2p = s(&isI2p, &msI2p, nil, kL, &esI2p)
+var s10aW = f("member", &ic3O3, &mc3O3, nil, kT, &e10aW)
+var sa4ZQ = s(&ia4ZQ, nil, nil, ks, &ea4ZQ)
+var sskeP = s(&iskeP, nil, nil, ks, &eskeP)
+var sGOVO = s(&iGOVO, &mGOVO, nil, ke, &eGOVO)
+var sh9Zh = f("SUPERVISOR", &pUnit, nil, nil, kT, &eh9Zh)
+var sW2aM = f("SUPERVISOR_ROUTER", &pUnit, nil, nil, kT, &eW2aM)
+var sos5P = f("DISABLED", &pUnit, nil, nil, kT, &eos5P)
+var s7LvB = s(&i7LvB, &m7LvB, nil, kT, &e7LvB)
+var sau7R = f("type", &i5uGj, &m5uGj, nil, ke, &eau7R)
+var sHu1E = f("text", &ife2I, nil, &t37, ks, &eHu1E)
+var sXRcQ = f("returnControlResults", &imlg3, &mmlg3, nil, kT, &eXRcQ)
+var ssspV = s(&isspV, &msspV, nil, kT, &esspV)
+var s6w93 = f("agentCollaboratorName", &pString, nil, nil, ks, &e6w93)
+var smpdw = f("agentCollaboratorAliasArn", &ia4ZQ, nil, nil, ks, &empdw)
+var si3nq = f("input", &i7LvB, &m7LvB, nil, kT, &ei3nq)
+var sBEJa = s(&iBEJa, &mBEJa, nil, kT, &eBEJa)
+var sAoOI = f("agentCollaboratorName", &pString, nil, nil, ks, &eAoOI)
+var s18Cn = f("agentCollaboratorAliasArn", &ia4ZQ, nil, nil, ks, &e18Cn)
+var sRT0Z = f("output", &icuuI, &mcuuI, nil, kT, &eRT0Z)
+var s7v2J = f("metadata", &ifr1t, &mfr1t, &t37, kT, &e7v2J)
+var scuuI = s(&icuuI, &mcuuI, nil, kT, &ecuuI)
+var srtk1 = f("type", &i5uGj, &m5uGj, nil, ke, &ertk1)
+var sp0Cw = f("text", &ife2I, nil, &t37, ks, &ep0Cw)
+var scbbr = f("returnControlPayload", &ivNo8, &mvNo8, &t37, kT, &ecbbr)
+var sfe2I = s(&ife2I, nil, &t38, ks, &efe2I)
+var sZKiL = s(&iZKiL, nil, nil, ks, &eZKiL)
+var sxktG = s(&ixktG, nil, nil, ks, &exktG)
+var sDLmu = s(&iDLmu, nil, nil, ks, &eDLmu)
+var s2fLd = s(&i2fLd, &m2fLd, nil, kT, &e2fLd)
+var ss7lI = f("retrieve", &i7Rdy, &m7Rdy, nil, kT, &es7lI)
+var ssXLH = f("fullDocumentExpansion", &iArab, &mArab, nil, kT, &esXLH)
+var suktB = f("memoryRetrieve", &irKyW, &mrKyW, nil, kT, &euktB)
+var svhj6 = f("codeExecution", &i2LCC, &m2LCC, nil, kT, &evhj6)
+var s7Rdy = s(&i7Rdy, &m7Rdy, nil, kT, &e7Rdy)
+var sdmEY = f("inputQuery", &i1qWB, &m1qWB, &t37, kT, &edmEY)
+var sjwqY = f("sourceRetrievers", &ibXrX, &mbXrX, nil, kL, &ejwqY)
+var soSXs = s(&ioSXs, &moSXs, nil, kL, &eoSXs)
+var sK0xq = f("member", &i2fLd, &m2fLd, nil, kT, &eK0xq)
+var snlO3 = s(&inlO3, &mnlO3, nil, kT, &enlO3)
+var soCx0 = f("id", &ilgr5, nil, nil, ks, &eoCx0)
+var sNu8a = f("version", &iOHEW, nil, nil, ks, &eNu8a)
+var s1pvO = s(&i1pvO, &m1pvO, nil, kT, &e1pvO)
+var sr7c3 = f("guardrailId", &pString, nil, nil, ks, &er7c3)
+var sRCrd = f("guardrailVersion", &pString, nil, nil, ks, &eRCrd)
+var suOWh = s(&iuOWh, &muOWh, nil, kT, &euOWh)
+var saqBP = f("modelConfiguration", &i74l0, &m74l0, nil, kT, &eaqBP)
+var s74l0 = s(&i74l0, &m74l0, nil, kT, &e74l0)
+var sU5xy = f("modelArn", &i55Sj, nil, nil, ks, &eU5xy)
+var s2coo = s(&i2coo, &m2coo, nil, kT, &e2coo)
+var scecp = f("startIndex", &pInteger, nil, nil, ki, &ececp)
+var s97dl = f("endIndex", &pInteger, nil, nil, ki, &e97dl)
+var sFDpy = f("references", &iO7jq, &mO7jq, nil, kL, &eFDpy)
+var srSd2 = s(&irSd2, &mrSd2, nil, kL, &erSd2)
+var sWogX = f("member", &i2coo, &m2coo, nil, kT, &eWogX)
+var sKVNv = s(&iKVNv, &mKVNv, nil, kT, &eKVNv)
+var sDVI2 = f("resultIndex", &pInteger, nil, nil, ki, &eDVI2)
+var sO7jq = s(&iO7jq, &mO7jq, nil, kL, &eO7jq)
+var sUVCI = f("member", &iKVNv, &mKVNv, nil, kT, &eUVCI)
+var s2LCC = s(&i2LCC, &m2LCC, nil, kT, &e2LCC)
+var sYdow = f("documents", &iRrKc, &mRrKc, nil, kL, &eYdow)
+var syQg2 = s(&iyQg2, &myQg2, nil, kT, &eyQg2)
+var s2Fgx = f("documentId", &pString, nil, nil, ks, &e2Fgx)
+var s6a0M = f("sourceRetriever", &iC3su, &mC3su, nil, kT, &e6a0M)
+var sRrKc = s(&iRrKc, &mRrKc, nil, kL, &eRrKc)
+var sG19B = f("member", &iyQg2, &myQg2, nil, kT, &eG19B)
+var sPARO = s(&iPARO, &mPARO, nil, kT, &ePARO)
+var sC5en = f("foundationModelType", &iPSnA, &mPSnA, nil, ke, &eC5en)
+var swvys = f("foundationModelConfiguration", &iTUkF, &mTUkF, nil, kT, &ewvys)
+var s0vzy = f("rerankingModelType", &iHCgr, &mHCgr, nil, ke, &e0vzy)
+var s1bY8 = f("rerankingConfiguration", &i6yN2, &m6yN2, nil, kT, &e1bY8)
+var s3TKH = f("maxAgentIteration", &pInteger, nil, nil, ki, &e3TKH)
+var syqrV = s(&iyqrV, &myqrV, nil, kT, &eyqrV)
+var sn7qS = f("message", &pString, nil, nil, ks, &en7qS)
+var s9bcn = s(&i9bcn, &m9bcn, nil, kL, &e9bcn)
+var ss1id = f("member", &iyqrV, &myqrV, nil, kT, &es1id)
+var sArab = s(&iArab, &mArab, nil, kT, &eArab)
+var sYXi7 = f("documentId", &pString, nil, nil, ks, &eYXi7)
+var suPjb = f("sourceRetriever", &iC3su, &mC3su, nil, kT, &euPjb)
+var sP1OQ = s(&iP1OQ, &mP1OQ, nil, kT, &eP1OQ)
+var sZCfH = f("answer", &pString, nil, nil, ks, &eZCfH)
+var si5TS = f("citations", &irSd2, &mrSd2, nil, kL, &ei5TS)
+var shiUY = s(&ihiUY, &mhiUY, nil, kT, &ehiUY)
+var sbdag = f("id", &pString, nil, nil, ks, &ebdag)
+var scfrB = f("version", &pString, nil, nil, ks, &ecfrB)
+var sae9l = f("action", &iJp9i, &mJp9i, nil, ke, &eae9l)
+var s1AbL = f("message", &pString, nil, nil, ks, &e1AbL)
+var svwiU = s(&ivwiU, &mvwiU, nil, kT, &evwiU)
+var sEhzs = f("retrievalInstructionId", &ilgr5, nil, nil, ks, &eEhzs)
+var sCNCr = f("version", &iOHEW, nil, nil, ks, &eCNCr)
+var s1tEy = s(&i1tEy, &m1tEy, nil, kT, &e1tEy)
+var sYVEQ = f("memoryId", &ixktG, nil, nil, ks, &eYVEQ)
+var s0Qjy = f("sessionBinding", &iS6Gr, &mS6Gr, nil, kT, &e0Qjy)
+var sxde4 = f("retrievalConfigs", &iZjV5, &mZjV5, nil, kL, &exde4)
+var smnPh = f("persistenceMode", &i3m4L, &m3m4L, nil, ke, &emnPh)
+var sE3dK = s(&iE3dK, &mE3dK, nil, kT, &eE3dK)
+var sNIJY = f("left", &iCF7O, &mCF7O, nil, kU, &eNIJY)
+var sPT9o = f("operator", &inCuG, &mnCuG, nil, ke, &ePT9o)
+var sJOJ6 = f("right", &i1s2F, &m1s2F, nil, kU, &eJOJ6)
+var sCF7O = s(&iCF7O, &mCF7O, nil, kU, &eCF7O)
+var sCu4P = f("metadataKey", &iCYJh, nil, nil, ks, &eCu4P)
+var s4krE = s(&i4krE, &m4krE, nil, kL, &e4krE)
+var svi59 = f("member", &iE3dK, &mE3dK, nil, kT, &evi59)
+var snCuG = s(&inCuG, &mnCuG, nil, ke, &enCuG)
+var sIv3X = f("EQUALS_TO", &pUnit, nil, nil, kT, &eIv3X)
+var soPej = f("EXISTS", &pUnit, nil, nil, kT, &eoPej)
+var sgjnY = f("NOT_EXISTS", &pUnit, nil, nil, kT, &egjnY)
+var scIaS = f("BEFORE", &pUnit, nil, nil, kT, &ecIaS)
+var ssQ6m = f("AFTER", &pUnit, nil, nil, kT, &esQ6m)
+var sdyaY = f("CONTAINS", &pUnit, nil, nil, kT, &edyaY)
+var sN34J = f("GREATER_THAN", &pUnit, nil, nil, kT, &eN34J)
+var sBuMo = f("GREATER_THAN_OR_EQUALS", &pUnit, nil, nil, kT, &eBuMo)
+var siI6J = f("LESS_THAN", &pUnit, nil, nil, kT, &eiI6J)
+var sohJ3 = f("LESS_THAN_OR_EQUALS", &pUnit, nil, nil, kT, &eohJ3)
+var s1s2F = s(&i1s2F, &m1s2F, nil, kU, &e1s2F)
+var s1L2z = f("metadataValue", &ixUqZ, &mxUqZ, nil, kU, &e1L2z)
+var sCYJh = s(&iCYJh, nil, nil, ks, &eCYJh)
+var srN4B = s(&irN4B, &mrN4B, nil, kL, &erN4B)
+var s1HD7 = f("member", &iIsvL, nil, nil, ks, &e1HD7)
+var sIsvL = s(&iIsvL, nil, nil, ks, &eIsvL)
+var sp2Kb = s(&ip2Kb, nil, nil, ks, &ep2Kb)
+var sxUqZ = s(&ixUqZ, &mxUqZ, nil, kU, &exUqZ)
+var s0KfR = f("stringValue", &ip2Kb, nil, nil, ks, &e0KfR)
+var suV1T = f("numberValue", &pDouble, nil, nil, kx, &euV1T)
+var sxScL = f("stringListValue", &irN4B, &mrN4B, nil, kL, &exScL)
+var s8GJs = f("dateTimeValue", &pTimestamp, nil, nil, kt, &e8GJs)
+var s3m4L = s(&i3m4L, &m3m4L, nil, ke, &e3m4L)
+var su7ja = f("DEFAULT", &pUnit, nil, nil, kT, &eu7ja)
+var sS1Ic = f("NONE", &pUnit, nil, nil, kT, &eS1Ic)
+var sTYRR = s(&iTYRR, &mTYRR, nil, kT, &eTYRR)
+var sVtNc = f("namespace", &iqk2p, nil, nil, ks, &eVtNc)
+var sAsu9 = f("namespacePath", &iqk2p, nil, nil, ks, &eAsu9)
+var sMtje = f("strategyId", &iDWOE, nil, nil, ks, &eMtje)
+var sUoa0 = f("metadataFilters", &i4krE, &m4krE, nil, kL, &eUoa0)
+var sZjV5 = s(&iZjV5, &mZjV5, nil, kL, &eZjV5)
+var smNEB = f("member", &iTYRR, &mTYRR, nil, kT, &emNEB)
+var srKyW = s(&irKyW, &mrKyW, nil, kT, &erKyW)
+var sQ1Yf = f("inputQuery", &i1qWB, &m1qWB, &t37, kT, &eQ1Yf)
+var sdGQP = f("memoryId", &pString, nil, nil, ks, &edGQP)
+var s62ul = f("namespace", &pString, nil, nil, ks, &e62ul)
+var sveKS = f("namespacePath", &pString, nil, nil, ks, &eveKS)
+var sqEwS = f("strategyId", &pString, nil, nil, ks, &eqEwS)
+var sS6Gr = s(&iS6Gr, &mS6Gr, nil, kT, &eS6Gr)
+var sxsc2 = f("actorId", &iZKiL, nil, nil, ks, &exsc2)
+var sm6HL = f("sessionId", &iDLmu, nil, nil, ks, &em6HL)
+var skK7H = s(&ikK7H, &mkK7H, nil, kT, &ekK7H)
+var sdD6M = f("content", &i1qWB, &m1qWB, &t37, kT, &edD6M)
+var sw3tV = f("role", &iKLxz, &mKLxz, nil, ke, &ew3tV)
+var s1qWB = s(&i1qWB, &m1qWB, &t38, kT, &e1qWB)
+var sg2jw = f("text", &pString, nil, nil, ks, &eg2jw)
+var s3Uds = s(&i3Uds, &m3Uds, nil, kL, &e3Uds)
+var s7ouf = f("member", &ikK7H, &mkK7H, nil, kT, &e7ouf)
+var sYXb4 = s(&iYXb4, &mYXb4, nil, kM, &eYXb4)
+var sQeHh = f("key", &pString, nil, nil, ks, &eQeHh)
+var s4Kt2 = f("value", &pDocument, nil, nil, kd, &e4Kt2)
+var sbI3W = s(&ibI3W, &mbI3W, nil, kT, &ebI3W)
+var s4uww = f("bedrockGuardrailConfiguration", &i1pvO, &m1pvO, nil, kT, &e4uww)
+var sDlvp = s(&iDlvp, &mDlvp, nil, kT, &eDlvp)
+var sVO1l = f("description", &pString, nil, nil, ks, &eVO1l)
+var sTNcn = f("configuration", &isnyd, &msnyd, nil, kU, &eTNcn)
+var s6yN2 = s(&i6yN2, &m6yN2, nil, kT, &e6yN2)
+var sCUQe = f("type", &i5JJA, &m5JJA, nil, ke, &eCUQe)
+var slYbF = f("bedrockRerankingConfiguration", &iuOWh, &muOWh, nil, kT, &elYbF)
+var s5JJA = s(&i5JJA, &m5JJA, nil, ke, &e5JJA)
+var sgr2c = f("BEDROCK_RERANKING_MODEL", &pUnit, nil, nil, kT, &egr2c)
+var sHCgr = s(&iHCgr, &mHCgr, nil, ke, &eHCgr)
+var stXOh = f("CUSTOM", &pUnit, nil, nil, kT, &etXOh)
+var soaqm = f("MANAGED", &pUnit, nil, nil, kT, &eoaqm)
+var s4FF9 = f("NONE", &pUnit, nil, nil, kT, &e4FF9)
+var szNcK = s(&izNcK, &mzNcK, nil, kT, &ezNcK)
+var s6GxF = f("text", &pString, nil, nil, ks, &e6GxF)
+var sUZOa = s(&iUZOa, &mUZOa, nil, kT, &eUZOa)
+var syOwI = f("results", &iFnig, &mFnig, nil, kL, &eyOwI)
+var sSvPU = f("generatedResponse", &iP1OQ, &mP1OQ, nil, kT, &eSvPU)
+var sqDTr = f("nextToken", &iEW8R, nil, nil, ks, &eqDTr)
+var sramZ = s(&iramZ, &mramZ, nil, kT, &eramZ)
+var s8HK1 = f("content", &iirEL, &mirEL, nil, kT, &e8HK1)
+var sC8Vn = f("metadata", &iYXb4, &mYXb4, nil, kM, &eC8Vn)
+var sttpw = f("sourceRetriever", &iC3su, &mC3su, nil, kT, &ettpw)
+var sFnig = s(&iFnig, &mFnig, nil, kL, &eFnig)
+var stVPh = f("member", &iramZ, &mramZ, nil, kT, &etVPh)
+var sjNAP = s(&ijNAP, &mjNAP, nil, kL, &ejNAP)
+var sj24z = f("member", &iDlvp, &mDlvp, nil, kT, &ej24z)
+var s9d6j = s(&i9d6j, &m9d6j, nil, kT, &e9d6j)
+var s3Xh1 = f("identifier", &pString, nil, nil, ks, &e3Xh1)
+var si7wT = f("retrievalType", &ifHcE, &mfHcE, nil, ke, &ei7wT)
+var sKIHm = s(&iKIHm, &mKIHm, nil, kL, &eKIHm)
+var sRDwB = f("member", &i9d6j, &m9d6j, nil, kT, &eRDwB)
+var sC3su = s(&iC3su, &mC3su, nil, kT, &eC3su)
+var sSwQM = f("identifier", &pString, nil, nil, ks, &eSwQM)
+var sbXrX = s(&ibXrX, &mbXrX, nil, kL, &ebXrX)
+var saqPP = f("member", &iC3su, &mC3su, nil, kT, &eaqPP)
+var sC1vO = s(&iC1vO, &mC1vO, nil, ke, &eC1vO)
+var sJpuI = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eJpuI)
+var s6hBr = f("SUCCEEDED", &pUnit, nil, nil, kT, &e6hBr)
+var slKeZ = f("FAILED", &pUnit, nil, nil, kT, &elKeZ)
+var sCbnF = s(&iCbnF, &mCbnF, nil, ke, &eCbnF)
+var syQZv = f("PLANNING", &pUnit, nil, nil, kT, &eyQZv)
+var s1z9h = f("RETRIEVAL", &pUnit, nil, nil, kT, &e1z9h)
+var s2qGc = f("SPECULATIVE_RETRIEVAL", &pUnit, nil, nil, kT, &e2qGc)
+var sv3Oi = f("FULL_DOCUMENT_EXPANSION", &pUnit, nil, nil, kT, &ev3Oi)
+var sGn8X = f("SESSION_HISTORY_LOAD", &pUnit, nil, nil, kT, &eGn8X)
+var sbO1j = f("CODE_EXECUTION", &pUnit, nil, nil, kT, &ebO1j)
+var s2Lle = s(&i2Lle, &m2Lle, &t39, kU, &e2Lle)
+var sTL1D = f("result", &iUZOa, &mUZOa, nil, kT, &eTL1D)
+var sIheX = f("traceEvent", &iDJ76, &mDJ76, nil, kT, &eIheX)
+var sHtJy = f("responseEvent", &izNcK, &mzNcK, nil, kT, &eHtJy)
+var sNz1c = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &eNz1c)
+var sigmx = f("validationException", &iOfYK, &mOfYK, &t41, kT, &eigmx)
+var stTTj = f("resourceNotFoundException", &ivunP, &mvunP, &t42, kT, &etTTj)
+var s68xC = f("serviceQuotaExceededException", &i0a0b, &m0a0b, &t41, kT, &e68xC)
+var s5oAr = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &e5oAr)
+var sj5C1 = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &ej5C1)
+var sHJxS = f("conflictException", &irXRE, &mrXRE, &t45, kT, &eHJxS)
+var spB6M = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &epB6M)
+var sGDMB = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &eGDMB)
+var sDJ76 = s(&iDJ76, &mDJ76, nil, kT, &eDJ76)
+var sMTdi = f("id", &pString, nil, nil, ks, &eMTdi)
+var s3cC5 = f("timestamp", &pLong, nil, nil, kl, &e3cC5)
+var suQMv = f("attributes", &iNxB5, &mNxB5, nil, kT, &euQMv)
+var sNxB5 = s(&iNxB5, &mNxB5, nil, kT, &eNxB5)
+var sCb6j = f("step", &iCbnF, &mCbnF, nil, ke, &eCb6j)
+var sRnNr = f("status", &iC1vO, &mC1vO, nil, ke, &eRnNr)
+var sfRIW = f("message", &pString, nil, nil, ks, &efRIW)
+var sHfDS = f("actions", &ioSXs, &moSXs, nil, kL, &eHfDS)
+var s1FuK = f("warnings", &iynqM, &mynqM, nil, kL, &e1FuK)
+var s1ZuQ = f("failures", &i9bcn, &m9bcn, nil, kL, &e1ZuQ)
+var souQz = f("retrievalMetadata", &iKIHm, &mKIHm, nil, kL, &eouQz)
+var sO1MQ = f("retrievalResponse", &icZ1s, &mcZ1s, nil, kL, &eO1MQ)
+var sBj5n = f("appliedInstruction", &inlO3, &mnlO3, nil, kT, &eBj5n)
+var s0WK3 = s(&i0WK3, &m0WK3, nil, kT, &e0WK3)
+var szsj2 = f("content", &iirEL, &mirEL, nil, kT, &ezsj2)
+var sUlTv = f("metadata", &iYXb4, &mYXb4, nil, kM, &eUlTv)
+var ssqLl = f("sourceRetriever", &iC3su, &mC3su, nil, kT, &esqLl)
+var scZ1s = s(&icZ1s, &mcZ1s, nil, kL, &ecZ1s)
+var sEeJP = f("member", &i0WK3, &m0WK3, nil, kT, &eEeJP)
+var sfHcE = s(&ifHcE, &mfHcE, nil, ke, &efHcE)
+var sZa3f = f("BEDROCK_KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &eZa3f)
+var sKzjM = f("BEDROCK_AGENT_CORE_MEMORY", &pUnit, nil, nil, kT, &eKzjM)
+var sSaDY = s(&iSaDY, &mSaDY, nil, kU, &eSaDY)
+var syjib = f("message", &iblyh, &mblyh, nil, kT, &eyjib)
+var sThoc = f("guardrail", &ihiUY, &mhiUY, nil, kT, &eThoc)
+var sblyh = s(&iblyh, &mblyh, nil, kT, &eblyh)
+var sETvd = f("message", &pString, nil, nil, ks, &eETvd)
+var synqM = s(&iynqM, &mynqM, nil, kL, &eynqM)
+var sJoOJ = f("member", &iSaDY, &mSaDY, nil, kU, &eJoOJ)
+var soQz9 = s(&ioQz9, nil, nil, ks, &eoQz9)
+var svBck = s(&ivBck, &mvBck, nil, kL, &evBck)
+var sZhOR = f("member", &iR2cm, &mR2cm, &t37, kT, &eZhOR)
+var sNugr = s(&iNugr, nil, nil, ks, &eNugr)
+var scVVa = s(&icVVa, &mcVVa, &t38, kT, &ecVVa)
+var s1nxK = f("message", &pString, nil, nil, ks, &e1nxK)
+var s4jZG = s(&i4jZG, &m4jZG, nil, kM, &e4jZG)
+var sO3hq = f("key", &pString, nil, nil, ks, &eO3hq)
+var sehBi = f("value", &ivFid, &mvFid, nil, kT, &eehBi)
+var spmA2 = s(&ipmA2, &mpmA2, nil, kT, &epmA2)
+var saYFS = f("actionGroup", &pString, nil, nil, ks, &eaYFS)
+var sCxxx = f("httpMethod", &pString, nil, nil, ks, &eCxxx)
+var sXanJ = f("apiPath", &isFCc, nil, &t37, ks, &eXanJ)
+var sclz9 = f("parameters", &iLlBK, &mLlBK, nil, kL, &eclz9)
+var svxuN = f("requestBody", &iSyWp, &mSyWp, nil, kT, &evxuN)
+var syFt8 = f("actionInvocationType", &iRoTM, &mRoTM, nil, ke, &eyFt8)
+var svmmv = f("agentId", &pString, nil, nil, ks, &evmmv)
+var s0UTr = f("collaboratorName", &iLDAO, nil, &t37, ks, &e0UTr)
+var sN6oy = s(&iN6oy, &mN6oy, nil, kT, &eN6oy)
+var sx31C = f("name", &pString, nil, nil, ks, &ex31C)
+var s1YiC = f("type", &pString, nil, nil, ks, &e1YiC)
+var sNnAa = f("value", &pString, nil, nil, ks, &eNnAa)
+var sLlBK = s(&iLlBK, &mLlBK, nil, kL, &eLlBK)
+var sDIM6 = f("member", &iN6oy, &mN6oy, nil, kT, &eDIM6)
+var ssFCc = s(&isFCc, nil, &t38, ks, &esFCc)
+var sSyWp = s(&iSyWp, &mSyWp, nil, kT, &eSyWp)
+var sCYQv = f("content", &i4jZG, &m4jZG, nil, kM, &eCYQv)
+var smUhs = s(&imUhs, &mmUhs, nil, kT, &emUhs)
+var sxqIX = f("actionGroup", &pString, nil, nil, ks, &exqIX)
+var sBIS2 = f("httpMethod", &pString, nil, nil, ks, &eBIS2)
+var srYje = f("apiPath", &isFCc, nil, &t37, ks, &erYje)
+var s6cpS = f("confirmationState", &iBzo7, &mBzo7, nil, ke, &e6cpS)
+var sKttw = f("responseState", &idApq, &mdApq, nil, ke, &eKttw)
+var sO2uB = f("httpStatusCode", &pInteger, nil, nil, ki, &eO2uB)
+var s294D = f("responseBody", &iEN6f, &mEN6f, nil, kM, &e294D)
+var smWsA = f("agentId", &pString, nil, nil, ks, &emWsA)
+var s26gN = s(&i26gN, &m26gN, nil, kU, &e26gN)
+var s3Ip6 = f("s3", &i3v5W, &m3v5W, nil, kT, &e3Ip6)
+var sMzB3 = f("payload", &iG5ZU, nil, &t37, ks, &eMzB3)
+var sOgqL = s(&iOgqL, &mOgqL, nil, ke, &eOgqL)
+var shEha = f("STRING", &pUnit, nil, nil, kT, &ehEha)
+var s9KNT = f("NUMBER", &pUnit, nil, nil, kT, &e9KNT)
+var senzG = f("BOOLEAN", &pUnit, nil, nil, kT, &eenzG)
+var sMFjS = f("STRING_LIST", &pUnit, nil, nil, kT, &eMFjS)
+var sCewY = s(&iCewY, &mCewY, nil, kT, &eCewY)
+var spnu2 = f("citations", &i1kez, &m1kez, nil, kL, &epnu2)
+var sn9cU = s(&in9cU, &mn9cU, nil, kT, &en9cU)
+var sr6TV = f("s3Uri", &pString, nil, nil, ks, &er6TV)
+var s6aZD = f("transcription", &pString, nil, nil, ks, &e6aZD)
+var ssZZM = s(&isZZM, nil, nil, ks, &esZZM)
+var s4w8B = s(&i4w8B, &m4w8B, &t48, kT, &e4w8B)
+var sLl1E = f("message", &ign5x, nil, nil, ks, &eLl1E)
+var s5ChO = f("resourceName", &ign5x, nil, nil, ks, &e5ChO)
+var sw7qV = s(&iw7qV, nil, &t38, ks, &ew7qV)
+var sAqJz = s(&iAqJz, &mAqJz, nil, kT, &eAqJz)
+var sk56I = f("modelConfiguration", &iBTQL, &mBTQL, nil, kT, &ek56I)
+var sBTQL = s(&iBTQL, &mBTQL, nil, kT, &eBTQL)
+var svReY = f("modelArn", &i55Sj, nil, nil, ks, &evReY)
+var s55Sj = s(&i55Sj, nil, nil, ks, &e55Sj)
+var sORpf = s(&iORpf, &mORpf, nil, kT, &eORpf)
+var s83dR = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &e83dR)
+var sDtKF = s(&iDtKF, &mDtKF, nil, kT, &eDtKF)
+var sWEBW = f("numberOfResults", &pInteger, nil, nil, ki, &eWEBW)
+var sj6y0 = f("modelConfiguration", &isp8k, &msp8k, nil, kT, &ej6y0)
+var sHrvb = s(&iHrvb, nil, nil, ks, &eHrvb)
+var ssp8k = s(&isp8k, &msp8k, nil, kT, &esp8k)
+var s9VAn = f("modelArn", &i55Sj, nil, nil, ks, &e9VAn)
+var s6zZk = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &e6zZk)
+var sN8IE = s(&iN8IE, &mN8IE, &t38, kU, &eN8IE)
+var sJuhQ = f("text", &pString, nil, nil, ks, &eJuhQ)
+var sYMAi = f("image", &i4SWZ, &m4SWZ, nil, kT, &eYMAi)
+var sXRhe = s(&iXRhe, &mXRhe, nil, kL, &eXRhe)
+var sVXAN = f("member", &iN8IE, &mN8IE, &t37, kU, &eVXAN)
+var s1eJ1 = s(&i1eJ1, nil, &t38, kb, &e1eJ1)
+var spe7I = s(&ipe7I, &mpe7I, nil, kT, &epe7I)
+var sgAty = f("identifier", &igsCd, nil, &t37, ks, &egAty)
+var sdRL1 = f("contentType", &iuBZk, nil, nil, ks, &edRL1)
+var sKtuY = f("data", &i1eJ1, nil, &t37, kb, &eKtuY)
+var sps1m = s(&ips1m, &mps1m, nil, kT, &eps1m)
+var sUQup = f("mediaType", &ijFTx, nil, nil, ks, &eUQup)
+var s65vg = f("data", &i1eJ1, nil, &t37, kb, &e65vg)
+var saDux = s(&iaDux, &maDux, nil, kU, &eaDux)
+var s5msU = f("agentAliasArn", &ia4ZQ, nil, nil, ks, &e5msU)
+var s8t9s = s(&i8t9s, &m8t9s, nil, kL, &e8t9s)
+var s5C5Y = f("member", &iaDux, &maDux, nil, kU, &e5C5Y)
+var smMGG = s(&imMGG, &mmMGG, nil, kT, &emMGG)
+var sppLV = f("generatedResponsePart", &i0B6t, &m0B6t, nil, kT, &eppLV)
+var s2gj9 = f("retrievedReferences", &iVUHC, &mVUHC, nil, kL, &e2gj9)
+var s7KAM = s(&i7KAM, &m7KAM, nil, kT, &e7KAM)
+var smjBl = f("citation", &imMGG, &mmMGG, nil, kT, &emjBl)
+var sj2nw = f("generatedResponsePart", &i0B6t, &m0B6t, nil, kT, &ej2nw)
+var sh2mt = f("retrievedReferences", &iVUHC, &mVUHC, nil, kL, &eh2mt)
+var s1kez = s(&i1kez, &m1kez, nil, kL, &e1kez)
+var sIxRt = f("member", &imMGG, &mmMGG, nil, kT, &eIxRt)
+var sMXZu = s(&iMXZu, &mMXZu, nil, kT, &eMXZu)
+var sQcyl = f("code", &pString, nil, nil, ks, &eQcyl)
+var sEHqH = f("files", &igWQy, &mgWQy, nil, kL, &eEHqH)
+var sdEcM = s(&idEcM, &mdEcM, nil, kT, &edEcM)
+var sC1q6 = f("executionOutput", &pString, nil, nil, ks, &eC1q6)
+var skBnP = f("executionError", &pString, nil, nil, ks, &ekBnP)
+var suShy = f("files", &igWQy, &mgWQy, nil, kL, &euShy)
+var sq8Yq = f("executionTimeout", &pBoolean, nil, nil, kz, &eq8Yq)
+var syNjg = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eyNjg)
+var sfazY = s(&ifazY, nil, &t38, ks, &efazY)
+var sX0Cb = s(&iX0Cb, &mX0Cb, nil, kT, &eX0Cb)
+var sq4g8 = f("customerEncryptionKeyArn", &iNyb9, nil, nil, ks, &eq4g8)
+var sc0Xq = f("foundationModel", &imyqi, nil, nil, ks, &ec0Xq)
+var sMgDM = f("instruction", &imIht, nil, &t37, ks, &eMgDM)
+var sUMnI = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &eUMnI)
+var sYILL = f("actionGroups", &isI2p, &msI2p, nil, kL, &eYILL)
+var s8yKU = f("knowledgeBases", &iXHUK, &mXHUK, nil, kL, &e8yKU)
+var syMV7 = f("guardrailConfiguration", &iUsEe, &mUsEe, nil, kT, &eyMV7)
+var scn1D = f("promptOverrideConfiguration", &irAex, &mrAex, &t37, kT, &ecn1D)
+var s9Q8F = f("agentCollaboration", &iGOVO, &mGOVO, nil, ke, &e9Q8F)
+var sXDaF = f("collaboratorConfigurations", &iBMKG, &mBMKG, nil, kL, &eXDaF)
+var sIg9J = f("agentName", &iLDAO, nil, &t37, ks, &eIg9J)
+var s6N89 = s(&i6N89, &m6N89, nil, kT, &e6N89)
+var sZT7f = f("collaboratorName", &iLDAO, nil, &t37, ks, &eZT7f)
+var sLrzL = f("collaboratorInstruction", &ifazY, nil, &t37, ks, &eLrzL)
+var sJdK2 = f("agentAliasArn", &ia4ZQ, nil, nil, ks, &eJdK2)
+var sCyGL = f("relayConversationHistory", &ie6Ad, &me6Ad, nil, ke, &eCyGL)
+var sBMKG = s(&iBMKG, &mBMKG, nil, kL, &eBMKG)
+var sWqDZ = f("member", &i6N89, &m6N89, nil, kT, &eWqDZ)
+var sT5zA = s(&iT5zA, &mT5zA, nil, kL, &eT5zA)
+var smJae = f("member", &iX0Cb, &mX0Cb, nil, kT, &emJae)
+var sVk5K = s(&iVk5K, &mVk5K, &t38, kT, &eVk5K)
+var sKP83 = f("nodeName", &iSKpM, nil, nil, ks, &eKP83)
+var sCsUf = f("timestamp", &i3KHP, nil, &t49, kt, &eCsUf)
+var s6GCQ = f("satisfiedConditions", &ixwIv, &mxwIv, nil, kL, &e6GCQ)
+var sBzo7 = s(&iBzo7, &mBzo7, nil, ke, &eBzo7)
+var sEzXp = f("CONFIRM", &pUnit, nil, nil, kT, &eEzXp)
+var srP5R = f("DENY", &pUnit, nil, nil, kT, &erP5R)
+var srXRE = s(&irXRE, &mrXRE, &t50, kT, &erXRE)
+var sXdI4 = f("message", &ign5x, nil, nil, ks, &eXdI4)
+var scR98 = s(&icR98, &mcR98, &t38, kU, &ecR98)
+var sjrd4 = f("text", &pString, nil, nil, ks, &ejrd4)
+var sE5wr = s(&iE5wr, &mE5wr, nil, kL, &eE5wr)
+var sHyg6 = f("member", &icR98, &mcR98, &t37, kU, &eHyg6)
+var sCMHG = s(&iCMHG, &mCMHG, nil, kT, &eCMHG)
+var sbDbC = f("body", &pString, nil, nil, ks, &ebDbC)
+var sQ2Al = f("images", &ing5k, &mng5k, nil, kL, &eQ2Al)
+var s3o5g = s(&i3o5g, &m3o5g, nil, kM, &e3o5g)
+var s3tA1 = f("key", &pString, nil, nil, ks, &e3tA1)
+var szMHi = f("value", &ikawB, &mkawB, nil, kL, &ezMHi)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sYotl = s(&iYotl, &mYotl, nil, kT, &eYotl)
+var sRzKL = f("messages", &iGfs1, &mGfs1, nil, kL, &eRzKL)
+var sKLxz = s(&iKLxz, &mKLxz, nil, ke, &eKLxz)
+var s2X5i = f("USER", &pUnit, nil, nil, kT, &e2X5i)
+var stcG7 = f("ASSISTANT", &pUnit, nil, nil, kT, &etcG7)
+var stMPY = s(&itMPY, &mtMPY, nil, ke, &etMPY)
+var sos0H = f("DEFAULT", &pUnit, nil, nil, kT, &eos0H)
+var slREv = f("OVERRIDDEN", &pUnit, nil, nil, kT, &elREv)
+var sTzt1 = s(&iTzt1, &mTzt1, nil, ke, &eTzt1)
+var sJWdr = f("RETURN_CONTROL", &pUnit, nil, nil, kT, &eJWdr)
+var sHX5k = s(&iHX5k, &mHX5k, nil, kT, &eHX5k)
+var s0mmX = f("executor", &iwk0J, &mwk0J, nil, kU, &e0mmX)
+var sXoGD = s(&iXoGD, &mXoGD, &t38, kT, &eXoGD)
+var sNaES = f("traceId", &iR7TL, nil, nil, ks, &eNaES)
+var sATS8 = f("event", &ip1ij, &mp1ij, &t37, kT, &eATS8)
+var sp1ij = s(&ip1ij, &mp1ij, &t38, kT, &ep1ij)
+var sqQwi = f("text", &pString, nil, nil, ks, &eqQwi)
+var samWI = s(&iamWI, nil, nil, ks, &eamWI)
+var s3KHP = s(&i3KHP, nil, &t51, kt, &e3KHP)
+var s0hv6 = s(&i0hv6, &m0hv6, &t52, kT, &e0hv6)
+var sXAw8 = f("message", &ign5x, nil, nil, ks, &eXAw8)
+var sr9ax = f("resourceName", &ign5x, nil, nil, ks, &er9ax)
+var suBP1 = s(&iuBP1, &muBP1, &t38, kT, &euBP1)
+var s8hhu = f("allowList", &in4wc, &mn4wc, nil, kT, &e8hhu)
+var sTMqJ = f("denyList", &in4wc, &mn4wc, nil, kT, &eTMqJ)
+var s9EpZ = s(&i9EpZ, &m9EpZ, nil, kT, &e9EpZ)
+var sjTRs = f("conditionOperator", &ioEI2, &moEI2, nil, ke, &ejTRs)
+var sjtBX = f("users", &ijGxP, &mjGxP, nil, kL, &ejtBX)
+var sPZD9 = f("groups", &iiQux, &miQux, nil, kL, &ePZD9)
+var sbfuB = s(&ibfuB, &mbfuB, nil, kL, &ebfuB)
+var sw3nm = f("member", &i9EpZ, &m9EpZ, nil, kT, &ew3nm)
+var sQ3gK = s(&iQ3gK, &mQ3gK, nil, kT, &eQ3gK)
+var s9xhf = f("id", &pString, nil, nil, ks, &e9xhf)
+var sWoUG = f("type", &i4g6V, &m4g6V, nil, ke, &eWoUG)
+var siQux = s(&iiQux, &miQux, nil, kL, &eiQux)
+var suM0z = f("member", &iQ3gK, &mQ3gK, nil, kT, &euM0z)
+var soEI2 = s(&ioEI2, &moEI2, nil, ke, &eoEI2)
+var smPBd = f("AND", &pUnit, nil, nil, kT, &emPBd)
+var sZa2e = f("OR", &pUnit, nil, nil, kT, &eZa2e)
+var sn4wc = s(&in4wc, &mn4wc, nil, kT, &en4wc)
+var spCw2 = f("memberRelation", &ioEI2, &moEI2, nil, ke, &epCw2)
+var sR4bD = f("conditions", &ibfuB, &mbfuB, nil, kL, &eR4bD)
+var s4g6V = s(&i4g6V, &m4g6V, nil, ke, &e4g6V)
+var sQxOK = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &eQxOK)
+var s2M2w = f("DATA_SOURCE", &pUnit, nil, nil, kT, &e2M2w)
+var sTqLB = s(&iTqLB, &mTqLB, nil, kT, &eTqLB)
+var snLXR = f("id", &pString, nil, nil, ks, &enLXR)
+var s25oY = f("type", &i4g6V, &m4g6V, nil, ke, &e25oY)
+var sjGxP = s(&ijGxP, &mjGxP, nil, kL, &ejGxP)
+var s7dCY = f("member", &iTqLB, &mTqLB, nil, kT, &e7dCY)
+var s1u4e = s(&i1u4e, nil, nil, ks, &e1u4e)
+var s970x = s(&i970x, &m970x, nil, ke, &e970x)
+var seXG3 = f("RAW", &pUnit, nil, nil, kT, &eeXG3)
+var sXuHs = f("EXTRACTED", &pUnit, nil, nil, kT, &eXuHs)
+var sqfhB = s(&iqfhB, &mqfhB, nil, ke, &eqfhB)
+var svwcp = f("LAMBDA", &pUnit, nil, nil, kT, &evwcp)
+var sMUZp = f("RETURN_CONTROL", &pUnit, nil, nil, kT, &eMUZp)
+var sqFO9 = s(&iqFO9, &mqFO9, nil, kT, &eqFO9)
+var syht5 = f("sourceType", &iP2GD, &mP2GD, nil, ke, &eyht5)
+var sIaDF = f("s3Location", &iVmsF, &mVmsF, nil, kT, &eIaDF)
+var sbXdd = f("byteContent", &ipe7I, &mpe7I, nil, kT, &ebXdd)
+var sZRDi = s(&iZRDi, &mZRDi, nil, kL, &eZRDi)
+var s3vUn = f("member", &iqFO9, &mqFO9, nil, kT, &e3vUn)
+var sEK6x = s(&iEK6x, &mEK6x, nil, kT, &eEK6x)
+var sa7OG = f("promptTemplate", &i2l3h, &m2l3h, nil, kT, &ea7OG)
+var sNOkj = f("guardrailConfiguration", &ii2km, &mi2km, nil, kT, &eNOkj)
+var sFyk8 = f("inferenceConfig", &i6AyZ, &m6AyZ, nil, kT, &eFyk8)
+var sraym = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &eraym)
+var sRvsU = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &eRvsU)
+var sOvfF = s(&iOvfF, &mOvfF, nil, kT, &eOvfF)
+var sm2Km = f("modelArn", &i55Sj, nil, nil, ks, &em2Km)
+var sXHkj = f("sources", &iZRDi, &mZRDi, nil, kL, &eXHkj)
+var sIdy1 = f("generationConfiguration", &iEK6x, &mEK6x, nil, kT, &eIdy1)
+var sP2GD = s(&iP2GD, &mP2GD, nil, ke, &eP2GD)
+var sTsAE = f("S3", &pUnit, nil, nil, kT, &eTsAE)
+var s7SFm = f("BYTE_CONTENT", &pUnit, nil, nil, kT, &e7SFm)
+var sZ3pg = s(&iZ3pg, nil, &t38, ks, &eZ3pg)
+var sKO0I = s(&iKO0I, &mKO0I, &t38, kT, &eKO0I)
+var shv8u = f("traceId", &iR7TL, nil, nil, ks, &ehv8u)
+var sFCyR = f("failureReason", &iZ3pg, nil, &t37, ks, &eFCyR)
+var sYMMi = f("failureCode", &pInteger, nil, nil, ki, &eYMMi)
+var sPAsO = f("metadata", &ifr1t, &mfr1t, &t37, kT, &ePAsO)
+var sYn3r = s(&iYn3r, &mYn3r, nil, kT, &eYn3r)
+var s3PZE = f("fieldName", &pString, nil, nil, ks, &e3PZE)
+var sX4MH = s(&iX4MH, &mX4MH, &t38, kL, &eX4MH)
+var sEj1Y = f("member", &iYn3r, &mYn3r, nil, kT, &eEj1Y)
+var sTBku = s(&iTBku, nil, &t38, kb, &eTBku)
+var sxQoF = s(&ixQoF, &mxQoF, nil, kT, &exQoF)
+var sBUHo = f("files", &ipvjr, &mpvjr, nil, kL, &eBUHo)
+var sgWQy = s(&igWQy, &mgWQy, nil, kL, &egWQy)
+var stJ3a = f("member", &pString, nil, nil, ks, &etJ3a)
+var sDEub = s(&iDEub, &mDEub, nil, kT, &eDEub)
+var shhAc = f("sourceType", &iqDjF, &mqDjF, nil, ke, &ehhAc)
+var sKHro = f("s3Location", &irUNG, &mrUNG, nil, kT, &eKHro)
+var sxqSI = f("byteContent", &ips1m, &mps1m, nil, kT, &exqSI)
+var sqDjF = s(&iqDjF, &mqDjF, nil, ke, &eqDjF)
+var sNXbq = f("S3", &pUnit, nil, nil, kT, &eNXbq)
+var se5XH = f("BYTE_CONTENT", &pUnit, nil, nil, kT, &ee5XH)
+var s9oMX = s(&i9oMX, &m9oMX, nil, ke, &e9oMX)
+var sUDzQ = f("CODE_INTERPRETER", &pUnit, nil, nil, kT, &eUDzQ)
+var s1Zjb = f("CHAT", &pUnit, nil, nil, kT, &e1Zjb)
+var s2kyP = s(&i2kyP, &m2kyP, nil, kT, &e2kyP)
+var s6fwo = f("key", &iToWf, nil, nil, ks, &e6fwo)
+var siU7K = f("value", &iRotc, nil, nil, kd, &eiU7K)
+var sToWf = s(&iToWf, nil, nil, ks, &eToWf)
+var sRotc = s(&iRotc, nil, nil, kd, &eRotc)
+var sjkI4 = s(&ijkI4, &mjkI4, nil, kT, &ejkI4)
+var s8lMw = f("text", &iNqAZ, nil, &t37, ks, &e8lMw)
+var s9ceN = f("metadata", &ifr1t, &mfr1t, &t37, kT, &e9ceN)
+var sNqAZ = s(&iNqAZ, nil, &t38, ks, &eNqAZ)
+var scRBf = s(&icRBf, nil, nil, ks, &ecRBf)
+var siyPG = s(&iiyPG, &miyPG, &t38, kT, &eiyPG)
+var sQLvc = f("completionReason", &irTEJ, &mrTEJ, nil, ke, &eQLvc)
+var srTEJ = s(&irTEJ, &mrTEJ, nil, ke, &erTEJ)
+var sDARv = f("SUCCESS", &pUnit, nil, nil, kT, &eDARv)
+var swHX1 = f("INPUT_REQUIRED", &pUnit, nil, nil, kT, &ewHX1)
+var s8qLU = s(&i8qLU, &m8qLU, nil, ke, &e8qLU)
+var syRuF = f("ITERATOR", &pUnit, nil, nil, kT, &eyRuF)
+var sGHEw = f("LOOP", &pUnit, nil, nil, kT, &eGHEw)
+var swI2M = s(&iwI2M, &mwI2M, nil, ke, &ewI2M)
+var szQwx = f("VALIDATION", &pUnit, nil, nil, kT, &ezQwx)
+var sGLxD = f("INTERNAL_SERVER", &pUnit, nil, nil, kT, &eGLxD)
+var sk6yo = f("NODE_EXECUTION_FAILED", &pUnit, nil, nil, kT, &ek6yo)
+var s6Pxh = s(&i6Pxh, &m6Pxh, &t38, kU, &e6Pxh)
+var saHCs = f("document", &pDocument, nil, nil, kd, &eaHCs)
+var sxxDb = s(&ixxDb, &mxxDb, nil, kT, &exxDb)
+var sb7tZ = f("nodeName", &iSKpM, nil, nil, ks, &eb7tZ)
+var sQqeq = f("error", &iy3y1, &my3y1, nil, ke, &eQqeq)
+var sO5VM = f("message", &pString, nil, nil, ks, &eO5VM)
+var sHycj = s(&iHycj, &mHycj, nil, kL, &eHycj)
+var sYqRW = f("member", &ixxDb, &mxxDb, nil, kT, &eYqRW)
+var sy3y1 = s(&iy3y1, &my3y1, nil, ke, &ey3y1)
+var sdaQX = f("TIMED_OUT", &pUnit, nil, nil, kT, &edaQX)
+var sbXlM = s(&ibXlM, &mbXlM, nil, kU, &ebXlM)
+var s2PFY = f("flowInputEvent", &iGEf1, &mGEf1, &t37, kT, &e2PFY)
+var ssb2L = f("flowOutputEvent", &i4Qmd, &m4Qmd, &t37, kT, &esb2L)
+var szRUT = f("nodeInputEvent", &iafAP, &mafAP, &t37, kT, &ezRUT)
+var sqtBk = f("nodeOutputEvent", &i8j8o, &m8j8o, &t37, kT, &eqtBk)
+var szSQS = f("conditionResultEvent", &iVk5K, &mVk5K, &t37, kT, &ezSQS)
+var sDS5h = f("nodeFailureEvent", &iWz22, &mWz22, &t37, kT, &eDS5h)
+var s87jD = f("flowFailureEvent", &i72K3, &m72K3, &t37, kT, &e87jD)
+var suzqB = f("nodeActionEvent", &imYjp, &mmYjp, &t37, kT, &euzqB)
+var smLez = f("nodeDependencyEvent", &ie8B0, &me8B0, &t37, kT, &emLez)
+var sO1OW = s(&iO1OW, &mO1OW, nil, kL, &eO1OW)
+var sbR8h = f("member", &ibXlM, &mbXlM, nil, kU, &ebR8h)
+var sFn09 = s(&iFn09, &mFn09, nil, ke, &eFn09)
+var szf40 = f("NODE", &pUnit, nil, nil, kT, &ezf40)
+var sDPyW = f("FLOW", &pUnit, nil, nil, kT, &eDPyW)
+var s75u7 = s(&i75u7, nil, nil, ks, &e75u7)
+var s9DeY = s(&i9DeY, nil, nil, ks, &e9DeY)
+var sGEf1 = s(&iGEf1, &mGEf1, &t38, kT, &eGEf1)
+var sQ7nP = f("nodeName", &iSKpM, nil, nil, ks, &eQ7nP)
+var szblz = f("timestamp", &i3KHP, nil, &t49, kt, &ezblz)
+var svYnE = f("fields", &iePWN, &mePWN, nil, kL, &evYnE)
+var suHEm = s(&iuHEm, nil, nil, ks, &euHEm)
+var s4Qmd = s(&i4Qmd, &m4Qmd, &t38, kT, &e4Qmd)
+var sTVEU = f("nodeName", &iSKpM, nil, nil, ks, &eTVEU)
+var sRWCj = f("timestamp", &i3KHP, nil, &t49, kt, &eRWCj)
+var sp7OO = f("fields", &iwIh2, &mwIh2, nil, kL, &ep7OO)
+var soo8V = s(&ioo8V, nil, nil, ks, &eoo8V)
+var sVTCl = s(&iVTCl, &mVTCl, nil, ke, &eVTCl)
+var syDTD = f("RUNNING", &pUnit, nil, nil, kT, &eyDTD)
+var stVcZ = f("SUCCEEDED", &pUnit, nil, nil, kT, &etVcZ)
+var srsWz = f("FAILED", &pUnit, nil, nil, kT, &ersWz)
+var s5yWE = f("TIMED_OUT", &pUnit, nil, nil, kT, &e5yWE)
+var s9nOs = f("ABORTED", &pUnit, nil, nil, kT, &e9nOs)
+var scVHC = s(&icVHC, &mcVHC, nil, kL, &ecVHC)
+var sghR8 = f("member", &ioZnF, &moZnF, nil, kT, &eghR8)
+var soZnF = s(&ioZnF, &moZnF, nil, kT, &eoZnF)
+var sMUTo = f("executionArn", &i9DeY, nil, nil, ks, &eMUTo)
+var sPzrg = f("flowAliasIdentifier", &icRBf, nil, nil, ks, &ePzrg)
+var se2Xp = f("flowIdentifier", &iLoC0, nil, nil, ks, &ee2Xp)
+var sXKC9 = f("flowVersion", &io6Dg, nil, nil, ks, &eXKC9)
+var s8O1U = f("status", &iVTCl, &mVTCl, nil, ke, &e8O1U)
+var sKwvM = f("createdAt", &i3KHP, nil, &t49, kt, &eKwvM)
+var s1VAk = f("endedAt", &i3KHP, nil, &t49, kt, &e1VAk)
+var s72K3 = s(&i72K3, &m72K3, &t38, kT, &e72K3)
+var sSpvU = f("timestamp", &i3KHP, nil, &t49, kt, &eSpvU)
+var spBXe = f("errorCode", &iwI2M, &mwI2M, nil, ke, &epBXe)
+var s6fta = f("errorMessage", &pString, nil, nil, ks, &e6fta)
+var sLoC0 = s(&iLoC0, nil, nil, ks, &eLoC0)
+var sVn56 = s(&iVn56, &mVn56, nil, kT, &eVn56)
+var sTNjO = f("nodeName", &iSKpM, nil, nil, ks, &eTNjO)
+var sJOMk = f("nodeOutputName", &iKUdu, nil, nil, ks, &eJOMk)
+var s8rgD = f("content", &iJ1MQ, &mJ1MQ, &t37, kU, &e8rgD)
+var sZBnq = f("nodeInputName", &i5B1B, nil, nil, ks, &eZBnq)
+var sJ1MQ = s(&iJ1MQ, &mJ1MQ, &t38, kU, &eJ1MQ)
+var sgiXg = f("document", &pDocument, nil, nil, kd, &egiXg)
+var s3G9a = s(&i3G9a, &m3G9a, &t38, kT, &e3G9a)
+var slGcG = f("name", &i5B1B, nil, nil, ks, &elGcG)
+var sN8Fg = f("content", &i6Pxh, &m6Pxh, &t37, kU, &eN8Fg)
+var sePWN = s(&iePWN, &mePWN, nil, kL, &eePWN)
+var suEsH = f("member", &i3G9a, &m3G9a, &t37, kT, &euEsH)
+var sAEaz = s(&iAEaz, &mAEaz, nil, kL, &eAEaz)
+var sGXv3 = f("member", &iVn56, &mVn56, nil, kT, &eGXv3)
+var sESZR = s(&iESZR, &mESZR, nil, kU, &eESZR)
+var si6nZ = f("document", &pDocument, nil, nil, kd, &ei6nZ)
+var ss2FU = s(&is2FU, &ms2FU, &t38, kT, &es2FU)
+var s9jdx = f("nodeName", &iSKpM, nil, nil, ks, &e9jdx)
+var s5ENA = f("nodeType", &iDWgb, &mDWgb, nil, ke, &e5ENA)
+var sJao3 = f("content", &iESZR, &mESZR, nil, kU, &eJao3)
+var sqh7E = s(&iqh7E, &mqh7E, nil, ke, &eqh7E)
+var sSaA4 = f("LOOP_CONDITION", &pUnit, nil, nil, kT, &eSaA4)
+var sX48j = f("RETURN_VALUE_TO_LOOP_START", &pUnit, nil, nil, kT, &eX48j)
+var st97P = f("EXIT_LOOP", &pUnit, nil, nil, kT, &et97P)
+var sf9fN = s(&if9fN, nil, &t38, ks, &ef9fN)
+var sXpbe = s(&iXpbe, nil, nil, ks, &eXpbe)
+var sM1ub = s(&iM1ub, &mM1ub, nil, ke, &eM1ub)
+var sVxO0 = f("STRING", &pUnit, nil, nil, kT, &eVxO0)
+var sODkb = f("NUMBER", &pUnit, nil, nil, kT, &eODkb)
+var su4y5 = f("BOOLEAN", &pUnit, nil, nil, kT, &eu4y5)
+var stdzn = f("OBJECT", &pUnit, nil, nil, kT, &etdzn)
+var subIE = f("ARRAY", &pUnit, nil, nil, kT, &eubIE)
+var sBGMV = s(&iBGMV, nil, nil, ks, &eBGMV)
+var sNZum = s(&iNZum, &mNZum, nil, kU, &eNZum)
+var siaSt = f("document", &pDocument, nil, nil, kd, &eiaSt)
+var s16J8 = s(&i16J8, &m16J8, &t38, kT, &e16J8)
+var syzMP = f("nodeName", &iSKpM, nil, nil, ks, &eyzMP)
+var sN4or = f("nodeType", &iDWgb, &mDWgb, nil, ke, &eN4or)
+var sVjKJ = f("content", &iNZum, &mNZum, nil, kU, &eVjKJ)
+var symG9 = s(&iymG9, &mymG9, &t38, kT, &eymG9)
+var sMi2g = f("name", &iKUdu, nil, nil, ks, &eMi2g)
+var ssx2y = f("content", &i6Pxh, &m6Pxh, &t37, kU, &esx2y)
+var swIh2 = s(&iwIh2, &mwIh2, nil, kL, &ewIh2)
+var sE0ps = f("member", &iymG9, &mymG9, &t37, kT, &eE0ps)
+var syvGY = s(&iyvGY, &myvGY, &t39, kU, &eyvGY)
+var sHgew = f("flowOutputEvent", &i16J8, &m16J8, &t37, kT, &eHgew)
+var sC4LD = f("flowCompletionEvent", &iiyPG, &miyPG, &t37, kT, &eC4LD)
+var sF3QC = f("flowTraceEvent", &ijkkB, &mjkkB, nil, kT, &eF3QC)
+var snvP8 = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &envP8)
+var sIGUl = f("validationException", &iOfYK, &mOfYK, &t41, kT, &eIGUl)
+var sRD4h = f("resourceNotFoundException", &ivunP, &mvunP, &t42, kT, &eRD4h)
+var suglf = f("serviceQuotaExceededException", &i0a0b, &m0a0b, &t41, kT, &euglf)
+var sRNLh = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &eRNLh)
+var sTGlb = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &eTGlb)
+var spffP = f("conflictException", &irXRE, &mrXRE, &t45, kT, &epffP)
+var sbK5T = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &ebK5T)
+var sPQXC = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &ePQXC)
+var sBOZi = f("flowMultiTurnInputRequestEvent", &is2FU, &ms2FU, &t37, kT, &eBOZi)
+var sIKSO = s(&iIKSO, &mIKSO, &t38, kU, &eIKSO)
+var syf9q = f("nodeInputTrace", &iZyuC, &mZyuC, &t37, kT, &eyf9q)
+var sXdsz = f("nodeOutputTrace", &iMhCN, &mMhCN, &t37, kT, &eXdsz)
+var syxHe = f("conditionNodeResultTrace", &iXpg6, &mXpg6, &t37, kT, &eyxHe)
+var sbMbJ = f("nodeActionTrace", &idJtJ, &mdJtJ, &t37, kT, &ebMbJ)
+var sYEJC = f("nodeDependencyTrace", &iqaIB, &mqaIB, &t37, kT, &eYEJC)
+var sOudN = s(&iOudN, &mOudN, &t38, kT, &eOudN)
+var sJGPP = f("conditionName", &pString, nil, nil, ks, &eJGPP)
+var sXpg6 = s(&iXpg6, &mXpg6, &t38, kT, &eXpg6)
+var sEBtc = f("nodeName", &iSKpM, nil, nil, ks, &eEBtc)
+var s8Ej5 = f("timestamp", &i3KHP, nil, &t49, kt, &e8Ej5)
+var shsxP = f("satisfiedConditions", &ilMyp, &mlMyp, nil, kL, &ehsxP)
+var slMyp = s(&ilMyp, &mlMyp, nil, kL, &elMyp)
+var sA80M = f("member", &iOudN, &mOudN, &t37, kT, &eA80M)
+var sqaIB = s(&iqaIB, &mqaIB, &t38, kT, &eqaIB)
+var sJKUN = f("nodeName", &iSKpM, nil, nil, ks, &eJKUN)
+var sBB5m = f("timestamp", &i3KHP, nil, &t49, kt, &eBB5m)
+var sUs6n = f("traceElements", &is8m8, &ms8m8, &t37, kU, &eUs6n)
+var sjkkB = s(&ijkkB, &mjkkB, nil, kT, &ejkkB)
+var sHR34 = f("trace", &iIKSO, &mIKSO, &t37, kU, &eHR34)
+var sdJtJ = s(&idJtJ, &mdJtJ, &t38, kT, &edJtJ)
+var spxTq = f("nodeName", &iSKpM, nil, nil, ks, &epxTq)
+var sJPP5 = f("timestamp", &i3KHP, nil, &t49, kt, &eJPP5)
+var sDhzA = f("requestId", &pString, nil, nil, ks, &eDhzA)
+var svlrK = f("serviceName", &pString, nil, nil, ks, &evlrK)
+var sCoLu = f("operationName", &pString, nil, nil, ks, &eCoLu)
+var svj4v = f("operationRequest", &pDocument, nil, nil, kd, &evj4v)
+var sESNw = f("operationResponse", &pDocument, nil, nil, kd, &eESNw)
+var sbymu = s(&ibymu, &mbymu, &t38, kU, &ebymu)
+var sLLBE = f("document", &pDocument, nil, nil, kd, &eLLBE)
+var sZyuC = s(&iZyuC, &mZyuC, &t38, kT, &eZyuC)
+var sZauk = f("nodeName", &iSKpM, nil, nil, ks, &eZauk)
+var sqJWq = f("timestamp", &i3KHP, nil, &t49, kt, &eqJWq)
+var sGIRD = f("fields", &iASKK, &mASKK, nil, kL, &eGIRD)
+var sizio = s(&iizio, &mizio, &t38, kL, &eizio)
+var sdz7o = f("member", &iqw0C, &mqw0C, &t37, kT, &edz7o)
+var sqw0C = s(&iqw0C, &mqw0C, &t38, kT, &eqw0C)
+var szvbk = f("nodeName", &iSKpM, nil, nil, ks, &ezvbk)
+var sBrjQ = f("index", &pInteger, nil, nil, ki, &eBrjQ)
+var sprqS = f("type", &i8qLU, &m8qLU, nil, ke, &eprqS)
+var suinF = s(&iuinF, &muinF, &t38, kT, &euinF)
+var sw1qS = f("nodeInputName", &i5B1B, nil, nil, ks, &ew1qS)
+var sa28q = f("content", &ibymu, &mbymu, &t37, kU, &ea28q)
+var sZ4uj = f("source", &ix5ip, &mx5ip, &t37, kT, &eZ4uj)
+var s7GNv = f("type", &iM1ub, &mM1ub, nil, ke, &e7GNv)
+var siKkb = f("category", &iqh7E, &mqh7E, nil, ke, &eiKkb)
+var st1Cq = f("executionChain", &iizio, &mizio, &t37, kL, &et1Cq)
+var sASKK = s(&iASKK, &mASKK, nil, kL, &eASKK)
+var sViuG = f("member", &iuinF, &muinF, &t37, kT, &eViuG)
+var sx5ip = s(&ix5ip, &mx5ip, &t38, kT, &ex5ip)
+var sUTg1 = f("nodeName", &iSKpM, nil, nil, ks, &eUTg1)
+var sQPqh = f("outputFieldName", &iBGMV, nil, nil, ks, &eQPqh)
+var sbnab = f("expression", &if9fN, nil, &t37, ks, &ebnab)
+var sUnKe = s(&iUnKe, &mUnKe, nil, kU, &eUnKe)
+var saSG2 = f("document", &pDocument, nil, nil, kd, &eaSG2)
+var sMhCN = s(&iMhCN, &mMhCN, &t38, kT, &eMhCN)
+var ss82Y = f("nodeName", &iSKpM, nil, nil, ks, &es82Y)
+var sQybC = f("timestamp", &i3KHP, nil, &t49, kt, &eQybC)
+var sQFKN = f("fields", &im6wk, &mm6wk, nil, kL, &eQFKN)
+var sc5FD = s(&ic5FD, &mc5FD, &t38, kT, &ec5FD)
+var sQfWg = f("nodeOutputName", &iKUdu, nil, nil, ks, &eQfWg)
+var slpF3 = f("content", &iUnKe, &mUnKe, nil, kU, &elpF3)
+var s5UOU = f("next", &i6NCz, &m6NCz, nil, kL, &e5UOU)
+var s2vO9 = f("type", &iM1ub, &mM1ub, nil, ke, &e2vO9)
+var sm6wk = s(&im6wk, &mm6wk, nil, kL, &em6wk)
+var sDWcU = f("member", &ic5FD, &mc5FD, &t37, kT, &eDWcU)
+var sorF8 = s(&iorF8, &morF8, &t38, kT, &eorF8)
+var snmJ8 = f("nodeName", &iSKpM, nil, nil, ks, &enmJ8)
+var s42Xk = f("inputFieldName", &iXpbe, nil, nil, ks, &e42Xk)
+var s6NCz = s(&i6NCz, &m6NCz, nil, kL, &e6NCz)
+var sPz5A = f("member", &iorF8, &morF8, &t37, kT, &ePz5A)
+var sTUkF = s(&iTUkF, &mTUkF, nil, kT, &eTUkF)
+var s5WZ5 = f("type", &ii3rv, &mi3rv, nil, ke, &e5WZ5)
+var sz4bc = f("bedrockFoundationModelConfiguration", &iAqJz, &mAqJz, nil, kT, &ez4bc)
+var s0krt = f("mantleFoundationModelConfiguration", &iES1X, &mES1X, nil, kT, &e0krt)
+var si3rv = s(&ii3rv, &mi3rv, nil, ke, &ei3rv)
+var sBkOm = f("BEDROCK_FOUNDATION_MODEL", &pUnit, nil, nil, kT, &eBkOm)
+var s2IdT = f("MANTLE_FOUNDATION_MODEL", &pUnit, nil, nil, kT, &e2IdT)
+var sPSnA = s(&iPSnA, &mPSnA, nil, ke, &ePSnA)
+var s7dcB = f("CUSTOM", &pUnit, nil, nil, kT, &e7dcB)
+var s6BuN = f("MANAGED", &pUnit, nil, nil, kT, &e6BuN)
+var s4hrF = s(&i4hrF, nil, &t38, ks, &e4hrF)
+var sZX4d = s(&iZX4d, &mZX4d, nil, kT, &eZX4d)
+var siDjr = f("name", &iSKtp, nil, &t37, ks, &eiDjr)
+var sYq1i = f("description", &ie1f1, nil, nil, ks, &eYq1i)
+var scLu2 = f("parameters", &iiH6J, &miH6J, nil, kM, &ecLu2)
+var sEnGB = f("requireConfirmation", &iUCV7, &mUCV7, nil, ke, &eEnGB)
+var se1f1 = s(&ie1f1, nil, nil, ks, &ee1f1)
+var svyfY = s(&ivyfY, &mvyfY, nil, kT, &evyfY)
+var sCcAd = f("actionGroup", &pString, nil, nil, ks, &eCcAd)
+var sAzGv = f("parameters", &irdt2, &mrdt2, nil, kL, &eAzGv)
+var schiO = f("function", &pString, nil, nil, ks, &echiO)
+var sedVM = f("actionInvocationType", &iRoTM, &mRoTM, nil, ke, &eedVM)
+var sPPZK = f("agentId", &pString, nil, nil, ks, &ePPZK)
+var siuvJ = f("collaboratorName", &iLDAO, nil, &t37, ks, &eiuvJ)
+var s6SE4 = s(&i6SE4, &m6SE4, nil, kT, &e6SE4)
+var sDinN = f("name", &pString, nil, nil, ks, &eDinN)
+var syE6z = f("type", &pString, nil, nil, ks, &eyE6z)
+var sMw1g = f("value", &pString, nil, nil, ks, &eMw1g)
+var srdt2 = s(&irdt2, &mrdt2, nil, kL, &erdt2)
+var s7ae0 = f("member", &i6SE4, &m6SE4, nil, kT, &e7ae0)
+var s7ACO = s(&i7ACO, &m7ACO, nil, kT, &e7ACO)
+var sLpTW = f("actionGroup", &pString, nil, nil, ks, &eLpTW)
+var sKh0U = f("confirmationState", &iBzo7, &mBzo7, nil, ke, &eKh0U)
+var sU28F = f("function", &pString, nil, nil, ks, &eU28F)
+var sQf6S = f("responseBody", &iEN6f, &mEN6f, nil, kM, &eQf6S)
+var sswUv = f("responseState", &idApq, &mdApq, nil, ke, &eswUv)
+var skGBi = f("agentId", &pString, nil, nil, ks, &ekGBi)
+var sVEyd = s(&iVEyd, &mVEyd, nil, kL, &eVEyd)
+var sbZep = f("member", &iZX4d, &mZX4d, nil, kT, &ebZep)
+var sMmaE = s(&iMmaE, &mMmaE, nil, kU, &eMmaE)
+var s05VL = f("functions", &iVEyd, &mVEyd, nil, kL, &e05VL)
+var sfOAa = s(&ifOAa, &mfOAa, nil, kL, &efOAa)
+var sDCVy = f("member", &idQxD, &mdQxD, &t37, kT, &eDCVy)
+var sdQxD = s(&idQxD, &mdQxD, &t38, kT, &edQxD)
+var sukYz = f("type", &iijT7, &mijT7, nil, ke, &eukYz)
+var sS0Iq = f("sql", &pString, nil, nil, ks, &eS0Iq)
+var sijT7 = s(&iijT7, &mijT7, nil, ke, &eijT7)
+var shtj0 = f("REDSHIFT_SQL", &pUnit, nil, nil, kT, &ehtj0)
+var s0B6t = s(&i0B6t, &m0B6t, nil, kT, &e0B6t)
+var svEsC = f("textResponsePart", &iooWV, &mooWV, &t37, kT, &evEsC)
+var sbNyQ = s(&ibNyQ, &mbNyQ, nil, kT, &ebNyQ)
+var sPFUv = f("promptTemplate", &i2l3h, &m2l3h, nil, kT, &ePFUv)
+var sPk8o = f("guardrailConfiguration", &ii2km, &mi2km, nil, kT, &ePk8o)
+var sra1p = f("inferenceConfig", &i6AyZ, &m6AyZ, nil, kT, &era1p)
+var s7d7j = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &e7d7j)
+var sw4QP = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &ew4QP)
+var sgxh5 = s(&igxh5, &mgxh5, nil, ke, &egxh5)
+var s5La8 = f("INTERVENED", &pUnit, nil, nil, kT, &e5La8)
+var srsxE = f("NONE", &pUnit, nil, nil, kT, &ersxE)
+var sJp9i = s(&iJp9i, &mJp9i, nil, ke, &eJp9i)
+var sQv5e = f("INTERVENED", &pUnit, nil, nil, kT, &eQv5e)
+var sIvSe = f("NONE", &pUnit, nil, nil, kT, &eIvSe)
+var snElH = s(&inElH, &mnElH, &t38, kT, &enElH)
+var sB0Dh = f("topicPolicy", &iTvN9, &mTvN9, &t37, kT, &eB0Dh)
+var s1W3r = f("contentPolicy", &i98km, &m98km, &t37, kT, &e1W3r)
+var sDiQX = f("wordPolicy", &iDU1Z, &mDU1Z, &t37, kT, &eDiQX)
+var szta9 = f("sensitiveInformationPolicy", &iNLH1, &mNLH1, &t37, kT, &ezta9)
+var sCLpk = s(&iCLpk, &mCLpk, nil, kL, &eCLpk)
+var sxrZw = f("member", &inElH, &mnElH, &t37, kT, &exrZw)
+var si2km = s(&ii2km, &mi2km, nil, kT, &ei2km)
+var sS4ed = f("guardrailId", &pString, nil, nil, ks, &eS4ed)
+var szCxs = f("guardrailVersion", &pString, nil, nil, ks, &ezCxs)
+var sUsEe = s(&iUsEe, &mUsEe, nil, kT, &eUsEe)
+var sAkwb = f("guardrailIdentifier", &iUprX, nil, nil, ks, &eAkwb)
+var s1NED = f("guardrailVersion", &iVaoV, nil, nil, ks, &e1NED)
+var smhXt = s(&imhXt, &mmhXt, &t38, kT, &emhXt)
+var sOzNK = f("type", &igHV4, &mgHV4, nil, ke, &eOzNK)
+var s3eEi = f("confidence", &ieLtQ, &meLtQ, nil, ke, &e3eEi)
+var sBMeS = f("action", &i5GHd, &m5GHd, nil, ke, &eBMeS)
+var seLtQ = s(&ieLtQ, &meLtQ, nil, ke, &eeLtQ)
+var sVczW = f("NONE", &pUnit, nil, nil, kT, &eVczW)
+var sTAlG = f("LOW", &pUnit, nil, nil, kT, &eTAlG)
+var s9voD = f("MEDIUM", &pUnit, nil, nil, kT, &e9voD)
+var sbJ1E = f("HIGH", &pUnit, nil, nil, kT, &ebJ1E)
+var siFOC = s(&iiFOC, &miFOC, &t38, kL, &eiFOC)
+var sen7d = f("member", &imhXt, &mmhXt, &t37, kT, &een7d)
+var sgHV4 = s(&igHV4, &mgHV4, nil, ke, &egHV4)
+var s3dwF = f("INSULTS", &pUnit, nil, nil, kT, &e3dwF)
+var sgADQ = f("HATE", &pUnit, nil, nil, kT, &egADQ)
+var shCVt = f("SEXUAL", &pUnit, nil, nil, kT, &ehCVt)
+var sRiGg = f("VIOLENCE", &pUnit, nil, nil, kT, &eRiGg)
+var sGMHZ = f("MISCONDUCT", &pUnit, nil, nil, kT, &eGMHZ)
+var syzsp = f("PROMPT_ATTACK", &pUnit, nil, nil, kT, &eyzsp)
+var s5GHd = s(&i5GHd, &m5GHd, nil, ke, &e5GHd)
+var sMx3f = f("BLOCKED", &pUnit, nil, nil, kT, &eMx3f)
+var s98km = s(&i98km, &m98km, &t38, kT, &e98km)
+var sLuD3 = f("filters", &iiFOC, &miFOC, &t37, kL, &eLuD3)
+var s2GQv = s(&i2GQv, &m2GQv, &t38, kT, &e2GQv)
+var sILsF = f("match", &pString, nil, nil, ks, &eILsF)
+var sZdnB = f("action", &ibMBw, &mbMBw, nil, ke, &eZdnB)
+var s7xmy = s(&i7xmy, &m7xmy, &t38, kL, &e7xmy)
+var sjHbW = f("member", &i2GQv, &m2GQv, &t37, kT, &ejHbW)
+var sHAQT = s(&iHAQT, &mHAQT, nil, kT, &eHAQT)
+var slrJY = f("action", &igxh5, &mgxh5, nil, ke, &elrJY)
+var sUprX = s(&iUprX, nil, nil, ks, &eUprX)
+var sKl8b = s(&iKl8b, &mKl8b, &t38, kT, &eKl8b)
+var sBUys = f("match", &pString, nil, nil, ks, &eBUys)
+var stjIj = f("type", &iRDeX, &mRDeX, nil, ke, &etjIj)
+var stFra = f("action", &ibMBw, &mbMBw, nil, ke, &etFra)
+var sSQAk = s(&iSQAk, &mSQAk, &t38, kL, &eSQAk)
+var szBmH = f("member", &iKl8b, &mKl8b, &t37, kT, &ezBmH)
+var sRDeX = s(&iRDeX, &mRDeX, nil, ke, &eRDeX)
+var sWUq1 = f("PROFANITY", &pUnit, nil, nil, kT, &eWUq1)
+var sGhDQ = s(&iGhDQ, &mGhDQ, &t38, kT, &eGhDQ)
+var st3zg = f("type", &iyVnr, &myVnr, nil, ke, &et3zg)
+var snv4K = f("match", &pString, nil, nil, ks, &env4K)
+var sEOFB = f("action", &ifizz, &mfizz, nil, ke, &eEOFB)
+var skLLM = s(&ikLLM, &mkLLM, &t38, kL, &ekLLM)
+var sCuJP = f("member", &iGhDQ, &mGhDQ, &t37, kT, &eCuJP)
+var syVnr = s(&iyVnr, &myVnr, nil, ke, &eyVnr)
+var sMwwH = f("ADDRESS", &pUnit, nil, nil, kT, &eMwwH)
+var sxDPF = f("AGE", &pUnit, nil, nil, kT, &exDPF)
+var skV2n = f("AWS_ACCESS_KEY", &pUnit, nil, nil, kT, &ekV2n)
+var sgCDH = f("AWS_SECRET_KEY", &pUnit, nil, nil, kT, &egCDH)
+var sEMeI = f("CA_HEALTH_NUMBER", &pUnit, nil, nil, kT, &eEMeI)
+var slBmg = f("CA_SOCIAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &elBmg)
+var shGFm = f("CREDIT_DEBIT_CARD_CVV", &pUnit, nil, nil, kT, &ehGFm)
+var s6vHu = f("CREDIT_DEBIT_CARD_EXPIRY", &pUnit, nil, nil, kT, &e6vHu)
+var so207 = f("CREDIT_DEBIT_CARD_NUMBER", &pUnit, nil, nil, kT, &eo207)
+var sKLGd = f("DRIVER_ID", &pUnit, nil, nil, kT, &eKLGd)
+var sFuUM = f("EMAIL", &pUnit, nil, nil, kT, &eFuUM)
+var sQPuh = f("INTERNATIONAL_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eQPuh)
+var s4u7e = f("IP_ADDRESS", &pUnit, nil, nil, kT, &e4u7e)
+var s7u4j = f("LICENSE_PLATE", &pUnit, nil, nil, kT, &e7u4j)
+var s7oVr = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &e7oVr)
+var sZF1Y = f("NAME", &pUnit, nil, nil, kT, &eZF1Y)
+var s08J5 = f("PASSWORD", &pUnit, nil, nil, kT, &e08J5)
+var sjjGU = f("PHONE", &pUnit, nil, nil, kT, &ejjGU)
+var sJ9ma = f("PIN", &pUnit, nil, nil, kT, &eJ9ma)
+var s44OR = f("SWIFT_CODE", &pUnit, nil, nil, kT, &e44OR)
+var sd9mC = f("UK_NATIONAL_HEALTH_SERVICE_NUMBER", &pUnit, nil, nil, kT, &ed9mC)
+var sQOJR = f("UK_NATIONAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eQOJR)
+var szcOE = f("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", &pUnit, nil, nil, kT, &ezcOE)
+var sH69Q = f("URL", &pUnit, nil, nil, kT, &eH69Q)
+var sWMbV = f("USERNAME", &pUnit, nil, nil, kT, &eWMbV)
+var sn1s9 = f("US_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &en1s9)
+var sao6t = f("US_BANK_ROUTING_NUMBER", &pUnit, nil, nil, kT, &eao6t)
+var stxT5 = f("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &etxT5)
+var svvSb = f("US_PASSPORT_NUMBER", &pUnit, nil, nil, kT, &evvSb)
+var s4FIB = f("US_SOCIAL_SECURITY_NUMBER", &pUnit, nil, nil, kT, &e4FIB)
+var ssFTq = f("VEHICLE_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &esFTq)
+var s8jRl = s(&i8jRl, &m8jRl, &t38, kT, &e8jRl)
+var sWPEg = f("name", &pString, nil, nil, ks, &eWPEg)
+var sjiX7 = f("regex", &pString, nil, nil, ks, &ejiX7)
+var s4WIq = f("match", &pString, nil, nil, ks, &e4WIq)
+var suHti = f("action", &ifizz, &mfizz, nil, ke, &euHti)
+var sCJKA = s(&iCJKA, &mCJKA, &t38, kL, &eCJKA)
+var sSTSh = f("member", &i8jRl, &m8jRl, &t37, kT, &eSTSh)
+var sfizz = s(&ifizz, &mfizz, nil, ke, &efizz)
+var sEKIq = f("BLOCKED", &pUnit, nil, nil, kT, &eEKIq)
+var s66eY = f("ANONYMIZED", &pUnit, nil, nil, kT, &e66eY)
+var sNLH1 = s(&iNLH1, &mNLH1, &t38, kT, &eNLH1)
+var sSYH6 = f("piiEntities", &ikLLM, &mkLLM, &t37, kL, &eSYH6)
+var sb4eW = f("regexes", &iCJKA, &mCJKA, &t37, kL, &eb4eW)
+var srjMe = s(&irjMe, &mrjMe, &t38, kT, &erjMe)
+var s847t = f("name", &pString, nil, nil, ks, &e847t)
+var srPDH = f("type", &iUXKi, &mUXKi, nil, ke, &erPDH)
+var sXoov = f("action", &ieb2f, &meb2f, nil, ke, &eXoov)
+var saacJ = s(&iaacJ, &maacJ, &t38, kL, &eaacJ)
+var sLslP = f("member", &irjMe, &mrjMe, &t37, kT, &eLslP)
+var seb2f = s(&ieb2f, &meb2f, nil, ke, &eeb2f)
+var s1oqf = f("BLOCKED", &pUnit, nil, nil, kT, &e1oqf)
+var sTvN9 = s(&iTvN9, &mTvN9, &t38, kT, &eTvN9)
+var sW2Qf = f("topics", &iaacJ, &maacJ, &t37, kL, &eW2Qf)
+var sUXKi = s(&iUXKi, &mUXKi, nil, ke, &eUXKi)
+var sq044 = f("DENY", &pUnit, nil, nil, kT, &eq044)
+var sERtB = s(&iERtB, &mERtB, &t38, kT, &eERtB)
+var sE23T = f("action", &iJp9i, &mJp9i, nil, ke, &eE23T)
+var sPUot = f("traceId", &iR7TL, nil, nil, ks, &ePUot)
+var srKIP = f("inputAssessments", &iCLpk, &mCLpk, nil, kL, &erKIP)
+var sLxy1 = f("outputAssessments", &iCLpk, &mCLpk, nil, kL, &eLxy1)
+var skBLn = f("metadata", &ifr1t, &mfr1t, &t37, kT, &ekBLn)
+var sVaoV = s(&iVaoV, nil, nil, ks, &eVaoV)
+var sbMBw = s(&ibMBw, &mbMBw, nil, ke, &ebMBw)
+var svWtA = f("BLOCKED", &pUnit, nil, nil, kT, &evWtA)
+var sDU1Z = s(&iDU1Z, &mDU1Z, &t38, kT, &eDU1Z)
+var sW2I0 = f("customWords", &i7xmy, &m7xmy, &t37, kL, &eW2I0)
+var smQu6 = f("managedWordLists", &iSQAk, &mSQAk, &t37, kL, &emQu6)
+var sgsCd = s(&igsCd, nil, &t38, ks, &egsCd)
+var s4SWZ = s(&i4SWZ, &m4SWZ, nil, kT, &e4SWZ)
+var scCfW = f("format", &iNQyK, &mNQyK, nil, ke, &ecCfW)
+var sJfaa = f("source", &i73NO, &m73NO, nil, kU, &eJfaa)
+var sNQyK = s(&iNQyK, &mNQyK, nil, ke, &eNQyK)
+var szc3e = f("PNG", &pUnit, nil, nil, kT, &ezc3e)
+var sGcpD = f("JPEG", &pUnit, nil, nil, kT, &eGcpD)
+var sYoBk = f("GIF", &pUnit, nil, nil, kT, &eYoBk)
+var saNZO = f("WEBP", &pUnit, nil, nil, kT, &eaNZO)
+var seWmR = s(&ieWmR, &meWmR, nil, kT, &eeWmR)
+var s0QiK = f("format", &iamUD, &mamUD, nil, ke, &e0QiK)
+var s6uRp = f("source", &ilRWt, &mlRWt, nil, kU, &e6uRp)
+var samUD = s(&iamUD, &mamUD, nil, ke, &eamUD)
+var sFl1w = f("PNG", &pUnit, nil, nil, kT, &eFl1w)
+var sQ2hY = f("JPEG", &pUnit, nil, nil, kT, &eQ2hY)
+var sUctN = f("GIF", &pUnit, nil, nil, kT, &eUctN)
+var sOK7c = f("WEBP", &pUnit, nil, nil, kT, &eOK7c)
+var sng5k = s(&ing5k, &mng5k, nil, kL, &eng5k)
+var s0HPD = f("member", &ieWmR, &meWmR, nil, kT, &e0HPD)
+var slRWt = s(&ilRWt, &mlRWt, nil, kU, &elRWt)
+var s5gF4 = f("bytes", &pBlob, nil, nil, kb, &e5gF4)
+var s73NO = s(&i73NO, &m73NO, nil, kU, &e73NO)
+var sZjd7 = f("bytes", &pBlob, nil, nil, kb, &eZjd7)
+var sZSwQ = f("s3Location", &iKK2D, &mKK2D, nil, kT, &eZSwQ)
+var sdols = s(&idols, &mdols, nil, kT, &edols)
+var s8T2Z = f("metadataAttributes", &i1Ycr, &m1Ycr, nil, kL, &e8T2Z)
+var s9pkP = f("modelArn", &i55Sj, nil, nil, ks, &e9pkP)
+var s6AyZ = s(&i6AyZ, &m6AyZ, nil, kT, &e6AyZ)
+var sT6Lv = f("textInferenceConfig", &itduV, &mtduV, nil, kT, &eT6Lv)
+var sGFDb = s(&iGFDb, &mGFDb, nil, kT, &eGFDb)
+var s1Ae9 = f("temperature", &ietOS, nil, nil, kf, &e1Ae9)
+var sTjQl = f("topP", &iSrUl, nil, nil, kf, &eTjQl)
+var smLN0 = f("topK", &is5Sz, nil, nil, ki, &emLN0)
+var swG0N = f("maximumLength", &iXZrQ, nil, nil, ki, &ewG0N)
+var s4Ljw = f("stopSequences", &iJedU, &mJedU, nil, kL, &e4Ljw)
+var sfLek = s(&ifLek, &mfLek, nil, kT, &efLek)
+var sUHP2 = f("files", &ipvjr, &mpvjr, nil, kL, &eUHP2)
+var sAGOu = s(&iAGOu, &mAGOu, &t38, kT, &eAGOu)
+var smTzk = f("bytes", &iM4X1, nil, &t37, kb, &emTzk)
+var sKl2M = f("attribution", &iCewY, &mCewY, nil, kT, &eKl2M)
+var sdvKK = s(&idvKK, &mdvKK, &t39, kU, &edvKK)
+var sYlfM = f("chunk", &iAGOu, &mAGOu, &t37, kT, &eYlfM)
+var sT8cg = f("trace", &inmyz, &mnmyz, &t37, kT, &eT8cg)
+var sxq9D = f("returnControl", &iuT91, &muT91, &t37, kT, &exq9D)
+var s2j8h = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &e2j8h)
+var sWm6n = f("validationException", &iOfYK, &mOfYK, &t41, kT, &eWm6n)
+var spwZy = f("resourceNotFoundException", &ivunP, &mvunP, &t42, kT, &epwZy)
+var s2AQB = f("serviceQuotaExceededException", &i0a0b, &m0a0b, &t41, kT, &e2AQB)
+var szTvr = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &ezTvr)
+var syolJ = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &eyolJ)
+var sjXB9 = f("conflictException", &irXRE, &mrXRE, &t45, kT, &ejXB9)
+var sKl4Q = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &eKl4Q)
+var svng3 = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &evng3)
+var s6y8N = f("files", &ifLek, &mfLek, nil, kT, &e6y8N)
+var suT91 = s(&iuT91, &muT91, &t38, kT, &euT91)
+var sNfq1 = f("invocationInputs", &in9pH, &mn9pH, nil, kL, &eNfq1)
+var s9szl = f("invocationId", &pString, nil, nil, ks, &e9szl)
+var snmyz = s(&inmyz, &mnmyz, &t38, kT, &enmyz)
+var szxYV = f("sessionId", &im8VT, nil, nil, ks, &ezxYV)
+var sm87w = f("trace", &ibvag, &mbvag, &t37, kU, &em87w)
+var svCfV = f("callerChain", &i8t9s, &m8t9s, nil, kL, &evCfV)
+var svH7z = f("eventTime", &i3KHP, nil, &t51, kt, &evH7z)
+var sOokh = f("collaboratorName", &iLDAO, nil, &t37, ks, &eOokh)
+var s6HRA = s(&i6HRA, &m6HRA, nil, kT, &e6HRA)
+var sOcIt = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &eOcIt)
+var sDz5n = s(&iDz5n, &mDz5n, nil, kT, &eDz5n)
+var ssbIT = f("sessionAttributes", &ikeAM, &mkeAM, nil, kM, &esbIT)
+var sOIeb = f("promptSessionAttributes", &i1VJv, &m1VJv, nil, kM, &eOIeb)
+var svtbv = f("returnControlInvocationResults", &iHofw, &mHofw, nil, kL, &evtbv)
+var saH2w = f("invocationId", &pString, nil, nil, ks, &eaH2w)
+var sNIgb = f("files", &ibFd5, &mbFd5, nil, kL, &eNIgb)
+var sYsdY = f("conversationHistory", &iYotl, &mYotl, nil, kT, &eYsdY)
+var sfuR7 = s(&ifuR7, &mfuR7, nil, kT, &efuR7)
+var sX5Ww = f("name", &pString, nil, nil, ks, &eX5Ww)
+var shv3Y = f("source", &iDEub, &mDEub, nil, kT, &ehv3Y)
+var sufYU = f("useCase", &i9oMX, &m9oMX, nil, ke, &eufYU)
+var sbFd5 = s(&ibFd5, &mbFd5, nil, kL, &ebFd5)
+var sstLn = f("member", &ifuR7, &mfuR7, nil, kT, &estLn)
+var siCl2 = s(&iiCl2, &miCl2, nil, kT, &eiCl2)
+var sUtvU = f("format", &i6rZj, &m6rZj, nil, ke, &eUtvU)
+var sLbpM = f("inlineContent", &i1eJ1, nil, &t37, kb, &eLbpM)
+var s6rZj = s(&i6rZj, &m6rZj, nil, ke, &e6rZj)
+var senSW = f("png", &pUnit, nil, nil, kT, &eenSW)
+var sNv92 = f("jpeg", &pUnit, nil, nil, kT, &eNv92)
+var sUJyt = f("gif", &pUnit, nil, nil, kT, &eUJyt)
+var srA6x = f("webp", &pUnit, nil, nil, kT, &erA6x)
+var sdbX3 = s(&idbX3, &mdbX3, nil, kU, &edbX3)
+var sfU05 = f("textPrompt", &iggGi, &mggGi, &t37, kT, &efU05)
+var ssP3O = s(&isP3O, &msP3O, nil, ke, &esP3O)
+var sUuIe = f("TEXT", &pUnit, nil, nil, kT, &eUuIe)
+var s2c9f = s(&i2c9f, nil, &t38, ks, &e2c9f)
+var smIht = s(&imIht, nil, &t38, ks, &emIht)
+var sw1MU = s(&iw1MU, &mw1MU, &t53, kT, &ew1MU)
+var sFXmQ = f("message", &ign5x, nil, nil, ks, &eFXmQ)
+var srxUU = f("reason", &pString, nil, nil, ks, &erxUU)
+var s9XXr = s(&i9XXr, nil, nil, ks, &e9XXr)
+var sfMY1 = s(&ifMY1, nil, nil, ks, &efMY1)
+var sBKvL = s(&iBKvL, &mBKvL, &t38, kT, &eBKvL)
+var sSA7v = f("traceId", &iR7TL, nil, nil, ks, &eSA7v)
+var s5gwj = f("invocationType", &iJtYz, &mJtYz, nil, ke, &e5gwj)
+var sCco1 = f("actionGroupInvocationInput", &iWEff, &mWEff, nil, kT, &eCco1)
+var suYNs = f("knowledgeBaseLookupInput", &ioh9M, &moh9M, nil, kT, &euYNs)
+var shnfx = f("codeInterpreterInvocationInput", &iMXZu, &mMXZu, nil, kT, &ehnfx)
+var swIQE = f("agentCollaboratorInvocationInput", &isspV, &msspV, nil, kT, &ewIQE)
+var sLIGJ = s(&iLIGJ, &mLIGJ, nil, kU, &eLIGJ)
+var slhSc = f("apiInvocationInput", &ipmA2, &mpmA2, nil, kT, &elhSc)
+var sC1Iy = f("functionInvocationInput", &ivyfY, &mvyfY, nil, kT, &eC1Iy)
+var sn9pH = s(&in9pH, &mn9pH, nil, kL, &en9pH)
+var saPIt = f("member", &iLIGJ, &mLIGJ, nil, kU, &eaPIt)
+var sG6BC = s(&iG6BC, &mG6BC, nil, kU, &eG6BC)
+var sBznj = f("apiResult", &imUhs, &mmUhs, nil, kT, &eBznj)
+var sc921 = f("functionResult", &i7ACO, &m7ACO, nil, kT, &ec921)
+var sQXOG = s(&iQXOG, &mQXOG, nil, kT, &eQXOG)
+var sZo05 = f("sessionId", &iSyfD, nil, nil, ks, &eZo05)
+var sR8sQ = f("invocationId", &iSyfD, nil, nil, ks, &eR8sQ)
+var sP8yP = f("invocationStepId", &iSyfD, nil, nil, ks, &eP8yP)
+var sHFsN = f("invocationStepTime", &i3KHP, nil, &t49, kt, &eHFsN)
+var sTXum = f("payload", &iTzub, &mTzub, nil, kU, &eTXum)
+var sTzub = s(&iTzub, &mTzub, nil, kU, &eTzub)
+var sMusl = f("contentBlocks", &iXRhe, &mXRhe, nil, kL, &eMusl)
+var sAJAW = s(&iAJAW, &mAJAW, nil, kL, &eAJAW)
+var sFLji = f("member", &ipBFF, &mpBFF, nil, kT, &eFLji)
+var spBFF = s(&ipBFF, &mpBFF, nil, kT, &epBFF)
+var szNac = f("sessionId", &iSyfD, nil, nil, ks, &ezNac)
+var sPaD9 = f("invocationId", &iSyfD, nil, nil, ks, &ePaD9)
+var s0Dnl = f("invocationStepId", &iSyfD, nil, nil, ks, &e0Dnl)
+var sS10S = f("invocationStepTime", &i3KHP, nil, &t49, kt, &eS10S)
+var srqUg = s(&irqUg, &mrqUg, nil, kL, &erqUg)
+var s7fA9 = f("member", &igq3c, &mgq3c, nil, kT, &e7fA9)
+var sgq3c = s(&igq3c, &mgq3c, nil, kT, &egq3c)
+var sa05Q = f("sessionId", &iSyfD, nil, nil, ks, &ea05Q)
+var suI3t = f("invocationId", &iSyfD, nil, nil, ks, &euI3t)
+var s0C7g = f("createdAt", &i3KHP, nil, &t49, kt, &e0C7g)
+var sJtYz = s(&iJtYz, &mJtYz, nil, ke, &eJtYz)
+var sDSyb = f("ACTION_GROUP", &pUnit, nil, nil, kT, &eDSyb)
+var sKYRV = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &eKYRV)
+var sNSLL = f("FINISH", &pUnit, nil, nil, kT, &eNSLL)
+var s9cAF = f("ACTION_GROUP_CODE_INTERPRETER", &pUnit, nil, nil, kT, &e9cAF)
+var seTRM = f("AGENT_COLLABORATOR", &pUnit, nil, nil, kT, &eeTRM)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var stpSz = s(&itpSz, &mtpSz, nil, kT, &etpSz)
+var s2qiA = f("knowledgeBaseId", &iJdj5, nil, nil, ks, &e2qiA)
+var sW4vQ = f("description", &itFqn, nil, &t37, ks, &eW4vQ)
+var sXcBs = f("retrievalConfiguration", &izJdS, &mzJdS, nil, kT, &eXcBs)
+var sq788 = s(&iq788, nil, nil, ks, &eq788)
+var sWgZR = s(&iWgZR, &mWgZR, nil, kT, &eWgZR)
+var sjKqK = f("knowledgeBaseId", &iJdj5, nil, nil, ks, &ejKqK)
+var s20m4 = f("retrievalConfiguration", &izJdS, &mzJdS, nil, kT, &e20m4)
+var sYbTQ = s(&iYbTQ, &mYbTQ, nil, kL, &eYbTQ)
+var sdw8R = f("member", &iWgZR, &mWgZR, nil, kT, &edw8R)
+var sJdj5 = s(&iJdj5, nil, nil, ks, &eJdj5)
+var sGE32 = s(&iGE32, nil, nil, ks, &eGE32)
+var soh9M = s(&ioh9M, &moh9M, nil, kT, &eoh9M)
+var sQUx1 = f("text", &ipLHA, nil, &t37, ks, &eQUx1)
+var sw271 = f("knowledgeBaseId", &ir7cO, nil, &t37, ks, &ew271)
+var spLHA = s(&ipLHA, nil, &t38, ks, &epLHA)
+var sfOqd = s(&ifOqd, &mfOqd, nil, kT, &efOqd)
+var sMsgS = f("retrievedReferences", &iVUHC, &mVUHC, nil, kL, &eMsgS)
+var sufbp = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eufbp)
+var s81Vn = s(&i81Vn, &m81Vn, &t38, kT, &e81Vn)
+var sGyHC = f("type", &iUNXu, &mUNXu, nil, ke, &eGyHC)
+var szav9 = f("text", &pString, nil, nil, ks, &ezav9)
+var sMnm2 = f("image", &iiCl2, &miCl2, nil, kT, &eMnm2)
+var sUNXu = s(&iUNXu, &mUNXu, nil, ke, &eUNXu)
+var ssDn7 = f("TEXT", &pUnit, nil, nil, kT, &esDn7)
+var sZxEV = f("IMAGE", &pUnit, nil, nil, kT, &eZxEV)
+var szJdS = s(&izJdS, &mzJdS, nil, kT, &ezJdS)
+var sAi7H = f("vectorSearchConfiguration", &imZk9, &mmZk9, nil, kT, &eAi7H)
+var sylVz = f("managedSearchConfiguration", &iNXTU, &mNXTU, nil, kT, &eylVz)
+var sPy2J = s(&iPy2J, &mPy2J, nil, kT, &ePy2J)
+var s4nfo = f("content", &i0DTy, &m0DTy, &t37, kT, &e4nfo)
+var sHVzR = f("location", &ijxlz, &mjxlz, &t37, kT, &eHVzR)
+var sYIXo = f("score", &pDouble, nil, nil, kx, &eYIXo)
+var sMpnt = f("metadata", &iochc, &mochc, &t37, kM, &eMpnt)
+var sNffR = f("documentId", &i1u4e, nil, nil, ks, &eNffR)
+var sXQEo = s(&iXQEo, &mXQEo, &t38, kL, &eXQEo)
+var siFpX = f("member", &iPy2J, &mPy2J, nil, kT, &eiFpX)
+var sbMjt = s(&ibMjt, &mbMjt, nil, kT, &ebMjt)
+var sIr0h = f("knowledgeBaseId", &iJdj5, nil, nil, ks, &eIr0h)
+var shfgj = f("modelArn", &i55Sj, nil, nil, ks, &ehfgj)
+var sTFtR = f("retrievalConfiguration", &izJdS, &mzJdS, nil, kT, &eTFtR)
+var skVdq = f("generationConfiguration", &ibNyQ, &mbNyQ, nil, kT, &ekVdq)
+var sili9 = f("orchestrationConfiguration", &iiGQJ, &miGQJ, nil, kT, &eili9)
+var sdjs7 = s(&idjs7, &mdjs7, nil, kT, &edjs7)
+var sLkeH = f("knowledgeBaseId", &iJdj5, nil, nil, ks, &eLkeH)
+var s3PVv = f("retrievalOverrides", &iOynT, &mOynT, nil, kT, &e3PVv)
+var sXHUK = s(&iXHUK, &mXHUK, nil, kL, &eXHUK)
+var szBz6 = f("member", &itpSz, &mtpSz, nil, kT, &ezBz6)
+var smZk9 = s(&imZk9, &mmZk9, nil, kT, &emZk9)
+var seuCl = f("numberOfResults", &pInteger, nil, nil, ki, &eeuCl)
+var sLn00 = f("overrideSearchType", &inoEf, &mnoEf, nil, ke, &eLn00)
+var sCK8g = f("filter", &iKqRX, &mKqRX, &t37, kU, &eCK8g)
+var s8k7R = f("rerankingConfiguration", &iONOD, &mONOD, nil, kT, &e8k7R)
+var sK25K = f("implicitFilterConfiguration", &idols, &mdols, nil, kT, &eK25K)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var soQJa = s(&ioQJa, nil, nil, ks, &eoQJa)
+var sIxE2 = s(&iIxE2, &mIxE2, nil, kT, &eIxE2)
+var sJStg = f("modelConfiguration", &iqqOH, &mqqOH, nil, kT, &eJStg)
+var sAdmN = f("numberOfRerankedResults", &pInteger, nil, nil, ki, &eAdmN)
+var siHMd = f("metadataConfiguration", &i0O6i, &m0O6i, nil, kT, &eiHMd)
+var sqqOH = s(&iqqOH, &mqqOH, nil, kT, &eqqOH)
+var sQe9f = f("modelArn", &iHrvb, nil, nil, ks, &eQe9f)
+var s73mR = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &e73mR)
+var sNXTU = s(&iNXTU, &mNXTU, nil, kT, &eNXTU)
+var sPGHT = f("numberOfResults", &pInteger, nil, nil, ki, &ePGHT)
+var s2iEj = f("filter", &iKqRX, &mKqRX, &t37, kU, &e2iEj)
+var sucQl = f("rerankingModelType", &iBWmY, &mBWmY, nil, ke, &eucQl)
+var s7rXO = f("rerankingConfiguration", &iSWrN, &mSWrN, nil, kT, &e7rXO)
+var sSWrN = s(&iSWrN, &mSWrN, nil, kT, &eSWrN)
+var svSll = f("type", &iu6rV, &mu6rV, nil, ke, &evSll)
+var s2ZqG = f("bedrockRerankingConfiguration", &iIxE2, &mIxE2, nil, kT, &e2ZqG)
+var su6rV = s(&iu6rV, &mu6rV, nil, ke, &eu6rV)
+var skLp9 = f("BEDROCK_RERANKING_MODEL", &pUnit, nil, nil, kT, &ekLp9)
+var sES1X = s(&iES1X, &mES1X, nil, kT, &eES1X)
+var sJopV = f("modelConfiguration", &i1LWM, &m1LWM, nil, kT, &eJopV)
+var s1LWM = s(&i1LWM, &m1LWM, nil, kT, &e1LWM)
+var sucyK = f("modelArn", &i55Sj, nil, nil, ks, &eucyK)
+var sLudJ = f("projectId", &itg4F, nil, nil, ks, &eLudJ)
+var stg4F = s(&itg4F, nil, nil, ks, &etg4F)
+var sXZrQ = s(&iXZrQ, nil, nil, ki, &eXZrQ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sZ2yn = s(&iZ2yn, nil, nil, ki, &eZ2yn)
+var s6gIK = s(&i6gIK, nil, nil, ks, &e6gIK)
+var sQCRe = s(&iQCRe, &mQCRe, nil, kL, &eQCRe)
+var sVA72 = f("member", &iieWU, &mieWU, nil, kU, &eVA72)
+var sieWU = s(&iieWU, &mieWU, nil, kU, &eieWU)
+var sRWXl = f("sessionSummary", &iVthZ, &mVthZ, nil, kT, &eRWXl)
+var sModG = s(&iModG, nil, nil, ks, &eModG)
+var sqk2p = s(&iqk2p, nil, nil, ks, &eqk2p)
+var sVthZ = s(&iVthZ, &mVthZ, nil, kT, &eVthZ)
+var sc1po = f("memoryId", &iModG, nil, nil, ks, &ec1po)
+var s2qBV = f("sessionId", &im8VT, nil, nil, ks, &e2qBV)
+var sQedG = f("sessionStartTime", &i3KHP, nil, &t49, kt, &eQedG)
+var sU2La = f("sessionExpiryTime", &i3KHP, nil, &t49, kt, &eU2La)
+var smSwQ = f("summaryText", &iaNHp, nil, nil, ks, &emSwQ)
+var sDWOE = s(&iDWOE, nil, nil, ks, &eDWOE)
+var syVaN = s(&iyVaN, &myVaN, nil, ke, &eyVaN)
+var sTajG = f("SESSION_SUMMARY", &pUnit, nil, nil, kT, &eTajG)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var sBDyn = f("role", &iKLxz, &mKLxz, nil, ke, &eBDyn)
+var skBO7 = f("content", &iE5wr, &mE5wr, nil, kL, &ekBO7)
+var sGfs1 = s(&iGfs1, &mGfs1, nil, kL, &eGfs1)
+var sJ09A = f("member", &i5Cct, &m5Cct, nil, kT, &eJ09A)
+var sfr1t = s(&ifr1t, &mfr1t, &t38, kT, &efr1t)
+var sAon4 = f("startTime", &i3KHP, nil, &t51, kt, &eAon4)
+var sPSkv = f("endTime", &i3KHP, nil, &t51, kt, &ePSkv)
+var skSbz = f("totalTimeMs", &pLong, nil, nil, kl, &ekSbz)
+var ssuac = f("operationTotalTimeMs", &pLong, nil, nil, kl, &esuac)
+var sz4l3 = f("clientRequestId", &pString, nil, nil, ks, &ez4l3)
+var szoau = f("usage", &ijvzP, &mjvzP, &t37, kT, &ezoau)
+var st2of = s(&it2of, &mt2of, &t38, kT, &et2of)
+var sMlwT = f("key", &pString, nil, nil, ks, &eMlwT)
+var sLkI8 = f("type", &iOgqL, &mOgqL, nil, ke, &eLkI8)
+var sC2GX = f("description", &pString, nil, nil, ks, &eC2GX)
+var s1Ycr = s(&i1Ycr, &m1Ycr, nil, kL, &e1Ycr)
+var sVAF1 = f("member", &it2of, &mt2of, &t37, kT, &eVAF1)
+var s0O6i = s(&i0O6i, &m0O6i, nil, kT, &e0O6i)
+var sMxFb = f("selectionMode", &iauhM, &mauhM, nil, ke, &eMxFb)
+var sDMmd = f("selectiveModeConfiguration", &i24wR, &m24wR, nil, kU, &eDMmd)
+var sjFTx = s(&ijFTx, nil, nil, ks, &ejFTx)
+var smyqi = s(&imyqi, nil, nil, ks, &emyqi)
+var sFPqd = s(&iFPqd, &mFPqd, &t38, kT, &eFPqd)
+var sXQxT = f("traceId", &iR7TL, nil, nil, ks, &eXQxT)
+var stPvs = f("text", &ikBo5, nil, &t37, ks, &etPvs)
+var s5o4b = f("type", &igTpH, &mgTpH, nil, ke, &e5o4b)
+var sDC5u = f("overrideLambda", &iFToF, nil, nil, ks, &eDC5u)
+var sVVnB = f("promptCreationMode", &itMPY, &mtMPY, nil, ke, &eVVnB)
+var srUux = f("inferenceConfiguration", &iGFDb, &mGFDb, nil, kT, &erUux)
+var suNPA = f("parserMode", &itMPY, &mtMPY, nil, ke, &euNPA)
+var s12Do = f("foundationModel", &imyqi, nil, nil, ks, &e12Do)
+var syYwB = s(&iyYwB, &myYwB, &t52, kT, &eyYwB)
+var ssdoX = f("message", &ign5x, nil, nil, ks, &esdoX)
+var s2fTm = s(&i2fTm, &m2fTm, nil, kT, &e2fTm)
+var sUkbi = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &eUkbi)
+var sLDAO = s(&iLDAO, nil, &t38, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var smYjp = s(&imYjp, &mmYjp, &t38, kT, &emYjp)
+var ssXo2 = f("nodeName", &iSKpM, nil, nil, ks, &esXo2)
+var sJgAg = f("timestamp", &i3KHP, nil, &t49, kt, &eJgAg)
+var seZBv = f("requestId", &pString, nil, nil, ks, &eeZBv)
+var smM9l = f("serviceName", &pString, nil, nil, ks, &emM9l)
+var sGEek = f("operationName", &pString, nil, nil, ks, &eGEek)
+var sAqMz = f("operationRequest", &pDocument, nil, nil, kd, &eAqMz)
+var sKhXi = f("operationResponse", &pDocument, nil, nil, kd, &eKhXi)
+var se8B0 = s(&ie8B0, &me8B0, &t38, kT, &ee8B0)
+var sTy26 = f("nodeName", &iSKpM, nil, nil, ks, &eTy26)
+var svLCZ = f("timestamp", &i3KHP, nil, &t49, kt, &evLCZ)
+var ssllp = f("traceElements", &ioMny, &moMny, &t37, kU, &esllp)
+var sufAg = s(&iufAg, &mufAg, nil, ke, &eufAg)
+var s9lfE = f("VALIDATION", &pUnit, nil, nil, kT, &e9lfE)
+var sEkr6 = f("DEPENDENCY_FAILED", &pUnit, nil, nil, kT, &eEkr6)
+var sl6Ay = f("BAD_GATEWAY", &pUnit, nil, nil, kT, &el6Ay)
+var sderz = f("INTERNAL_SERVER", &pUnit, nil, nil, kT, &ederz)
+var sw4um = s(&iw4um, &mw4um, &t38, kU, &ew4um)
+var spXNd = f("document", &pDocument, nil, nil, kd, &epXNd)
+var sWz22 = s(&iWz22, &mWz22, &t38, kT, &eWz22)
+var sU0h6 = f("nodeName", &iSKpM, nil, nil, ks, &eU0h6)
+var so9nD = f("timestamp", &i3KHP, nil, &t49, kt, &eo9nD)
+var sh2dL = f("errorCode", &iufAg, &mufAg, nil, ke, &eh2dL)
+var sEacF = f("errorMessage", &pString, nil, nil, ks, &eEacF)
+var safAP = s(&iafAP, &mafAP, &t38, kT, &eafAP)
+var siE3X = f("nodeName", &iSKpM, nil, nil, ks, &eiE3X)
+var sXdPm = f("timestamp", &i3KHP, nil, &t49, kt, &eXdPm)
+var sNuis = f("fields", &i4Akv, &m4Akv, nil, kL, &eNuis)
+var s41CT = s(&i41CT, &m41CT, nil, kL, &e41CT)
+var suAT1 = f("member", &iJQGS, &mJQGS, nil, kT, &euAT1)
+var sJQGS = s(&iJQGS, &mJQGS, nil, kT, &eJQGS)
+var si9Jz = f("nodeName", &iSKpM, nil, nil, ks, &ei9Jz)
+var ssG4X = f("index", &pInteger, nil, nil, ki, &esG4X)
+var sMLr7 = f("type", &i8qLU, &m8qLU, nil, ke, &eMLr7)
+var spVGg = s(&ipVGg, &mpVGg, &t38, kT, &epVGg)
+var sHqGy = f("name", &i5B1B, nil, nil, ks, &eHqGy)
+var slrMm = f("content", &iw4um, &mw4um, &t37, kU, &elrMm)
+var s4cQj = f("source", &iNwy9, &mNwy9, nil, kT, &e4cQj)
+var sEhze = f("type", &iM1ub, &mM1ub, nil, ke, &eEhze)
+var sgoru = f("category", &iqh7E, &mqh7E, nil, ke, &egoru)
+var sPzFh = f("executionChain", &i41CT, &m41CT, nil, kL, &ePzFh)
+var s4Akv = s(&i4Akv, &m4Akv, nil, kL, &e4Akv)
+var s4q6Y = f("member", &ipVGg, &mpVGg, &t37, kT, &e4q6Y)
+var s5B1B = s(&i5B1B, nil, nil, ks, &e5B1B)
+var sNwy9 = s(&iNwy9, &mNwy9, nil, kT, &eNwy9)
+var sfYTv = f("nodeName", &iSKpM, nil, nil, ks, &efYTv)
+var sgf3t = f("outputFieldName", &iBGMV, nil, nil, ks, &egf3t)
+var sDU99 = f("expression", &if9fN, nil, &t37, ks, &eDU99)
+var sSKpM = s(&iSKpM, nil, nil, ks, &eSKpM)
+var s8j8o = s(&i8j8o, &m8j8o, &t38, kT, &e8j8o)
+var sHGpk = f("nodeName", &iSKpM, nil, nil, ks, &eHGpk)
+var s7m3I = f("timestamp", &i3KHP, nil, &t49, kt, &e7m3I)
+var scmL4 = f("fields", &ixY0u, &mxY0u, nil, kL, &ecmL4)
+var szOfO = s(&izOfO, &mzOfO, &t38, kT, &ezOfO)
+var s3hF5 = f("name", &iKUdu, nil, nil, ks, &e3hF5)
+var sTgWO = f("content", &iw4um, &mw4um, &t37, kU, &eTgWO)
+var sK2qE = f("next", &iliwJ, &mliwJ, nil, kL, &eK2qE)
+var s1C2q = f("type", &iM1ub, &mM1ub, nil, ke, &e1C2q)
+var sxY0u = s(&ixY0u, &mxY0u, nil, kL, &exY0u)
+var sjA50 = f("member", &izOfO, &mzOfO, &t37, kT, &ejA50)
+var sKUdu = s(&iKUdu, nil, nil, ks, &eKUdu)
+var soIsE = s(&ioIsE, &moIsE, &t38, kT, &eoIsE)
+var sGz3i = f("nodeName", &iSKpM, nil, nil, ks, &eGz3i)
+var sbSg8 = f("inputFieldName", &iXpbe, nil, nil, ks, &ebSg8)
+var sliwJ = s(&iliwJ, &mliwJ, nil, kL, &eliwJ)
+var sRh0p = f("member", &ioIsE, &moIsE, &t37, kT, &eRh0p)
+var soMny = s(&ioMny, &moMny, &t38, kU, &eoMny)
+var sksJ4 = f("agentTraces", &ivBck, &mvBck, nil, kL, &eksJ4)
+var sDWgb = s(&iDWgb, &mDWgb, nil, ke, &eDWgb)
+var sgyq1 = f("FLOW_INPUT_NODE", &pUnit, nil, nil, kT, &egyq1)
+var sXbt8 = f("FLOW_OUTPUT_NODE", &pUnit, nil, nil, kT, &eXbt8)
+var s9TUB = f("LAMBDA_FUNCTION_NODE", &pUnit, nil, nil, kT, &e9TUB)
+var s68Hc = f("KNOWLEDGE_BASE_NODE", &pUnit, nil, nil, kT, &e68Hc)
+var s9qrp = f("PROMPT_NODE", &pUnit, nil, nil, kT, &e9qrp)
+var sOILW = f("CONDITION_NODE", &pUnit, nil, nil, kT, &eOILW)
+var sFgh4 = f("LEX_NODE", &pUnit, nil, nil, kT, &eFgh4)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var sn8eL = s(&in8eL, &mn8eL, &t38, kT, &en8eL)
+var sMiil = f("traceId", &iR7TL, nil, nil, ks, &eMiil)
+var s16Zd = f("type", &i3d0L, &m3d0L, nil, ke, &e16Zd)
+var sSsR2 = f("actionGroupInvocationOutput", &iQl96, &mQl96, nil, kT, &eSsR2)
+var sPpMD = f("agentCollaboratorInvocationOutput", &iBEJa, &mBEJa, nil, kT, &ePpMD)
+var sdjij = f("knowledgeBaseLookupOutput", &ifOqd, &mfOqd, nil, kT, &edjij)
+var sMXNQ = f("finalResponse", &ijkI4, &mjkI4, nil, kT, &eMXNQ)
+var swp4I = f("repromptResponse", &iD6rD, &mD6rD, &t37, kT, &ewp4I)
+var s5dKI = f("codeInterpreterInvocationOutput", &idEcM, &mdEcM, nil, kT, &e5dKI)
+var sW8uD = s(&iW8uD, &mW8uD, nil, kU, &eW8uD)
+var sx4T4 = f("textPrompt", &iggGi, &mggGi, &t37, kT, &ex4T4)
+var s2645 = s(&i2645, &m2645, &t38, kT, &e2645)
+var s8CKq = f("optimizedPrompt", &iW8uD, &mW8uD, nil, kU, &e8CKq)
+var siRxM = s(&iiRxM, &miRxM, &t39, kU, &eiRxM)
+var sTFeS = f("optimizedPromptEvent", &i2645, &m2645, &t37, kT, &eTFeS)
+var sxv8T = f("analyzePromptEvent", &icVVa, &mcVVa, &t37, kT, &exv8T)
+var sIOWC = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &eIOWC)
+var sCBf5 = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &eCBf5)
+var sMcDQ = f("validationException", &iOfYK, &mOfYK, &t41, kT, &eMcDQ)
+var sT8Gj = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &eT8Gj)
+var sl8C2 = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &el8C2)
+var sZuNi = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &eZuNi)
+var siGQJ = s(&iiGQJ, &miGQJ, nil, kT, &eiGQJ)
+var sHhxU = f("promptTemplate", &i2l3h, &m2l3h, nil, kT, &eHhxU)
+var sNDHG = f("inferenceConfig", &i6AyZ, &m6AyZ, nil, kT, &eNDHG)
+var scFwC = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &ecFwC)
+var sYWhM = f("queryTransformationConfiguration", &iEb66, &mEb66, nil, kT, &eYWhM)
+var sHABF = f("performanceConfig", &ilNQu, &mlNQu, nil, kT, &eHABF)
+var swk0J = s(&iwk0J, &mwk0J, nil, kU, &ewk0J)
+var s0Vz6 = f("lambda", &iFToF, nil, nil, ks, &e0Vz6)
+var sOXtW = s(&iOXtW, &mOXtW, &t38, kT, &eOXtW)
+var sTrsn = f("traceId", &iR7TL, nil, nil, ks, &eTrsn)
+var s802m = f("rawResponse", &iUXxe, &mUXxe, &t37, kT, &e802m)
+var sJX42 = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eJX42)
+var s9eLR = f("reasoningContent", &ijfYy, &mjfYy, &t37, kU, &e9eLR)
+var s6So7 = s(&i6So7, &m6So7, &t38, kU, &e6So7)
+var s4cik = f("rationale", &ioMTj, &moMTj, &t37, kT, &e4cik)
+var sddCW = f("invocationInput", &iBKvL, &mBKvL, &t37, kT, &eddCW)
+var sXdlm = f("observation", &in8eL, &mn8eL, &t37, kT, &eXdlm)
+var sxmDE = f("modelInvocationInput", &iFPqd, &mFPqd, &t37, kT, &exmDE)
+var s6VEj = f("modelInvocationOutput", &iOXtW, &mOXtW, &t37, kT, &e6VEj)
+var s7EKS = s(&i7EKS, &m7EKS, nil, ke, &e7EKS)
+var sXL1X = f("DEFAULT", &pUnit, nil, nil, kT, &eXL1X)
+var sEvLS = f("CUSTOM_ORCHESTRATION", &pUnit, nil, nil, kT, &eEvLS)
+var sbuDx = s(&ibuDx, &mbuDx, &t38, kT, &ebuDx)
+var s8l0n = f("name", &pString, nil, nil, ks, &e8l0n)
+var slOos = f("type", &ijFTx, nil, nil, ks, &elOos)
+var sWZFe = f("bytes", &iTBku, nil, &t37, kb, &eWZFe)
+var spvjr = s(&ipvjr, &mpvjr, nil, kL, &epvjr)
+var sgPJZ = f("member", &ibuDx, &mbuDx, &t37, kT, &egPJZ)
+var sGUAZ = s(&iGUAZ, nil, &t38, ks, &eGUAZ)
+var sv6mh = s(&iv6mh, &mv6mh, nil, kT, &ev6mh)
+var s3TrR = f("name", &pString, nil, nil, ks, &e3TrR)
+var sZw2I = f("type", &pString, nil, nil, ks, &eZw2I)
+var sk4Aq = f("value", &pString, nil, nil, ks, &ek4Aq)
+var sH1C2 = s(&iH1C2, nil, nil, ks, &eH1C2)
+var s4SIg = s(&i4SIg, &m4SIg, nil, kT, &e4SIg)
+var sHiU7 = f("description", &iH1C2, nil, nil, ks, &eHiU7)
+var s4MIC = f("type", &iHSYt, &mHSYt, nil, ke, &e4MIC)
+var sTzVL = f("required", &pBoolean, nil, nil, kz, &eTzVL)
+var svB2M = s(&ivB2M, &mvB2M, nil, kL, &evB2M)
+var sDGen = f("member", &iv6mh, &mv6mh, nil, kT, &eDGen)
+var siH6J = s(&iiH6J, &miH6J, nil, kM, &eiH6J)
+var siTjx = f("key", &i7vPC, nil, nil, ks, &eiTjx)
+var sCj7J = f("value", &i4SIg, &m4SIg, nil, kT, &eCj7J)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var skawB = s(&ikawB, &mkawB, nil, kL, &ekawB)
+var s9U18 = f("member", &iv6mh, &mv6mh, nil, kT, &e9U18)
+var sHSYt = s(&iHSYt, &mHSYt, nil, ke, &eHSYt)
+var sbsGZ = f("STRING", &pUnit, nil, nil, kT, &ebsGZ)
+var snlvN = f("NUMBER", &pUnit, nil, nil, kT, &enlvN)
+var sf9tV = f("INTEGER", &pUnit, nil, nil, kT, &ef9tV)
+var sOcot = f("BOOLEAN", &pUnit, nil, nil, kT, &eOcot)
+var sBvIH = f("ARRAY", &pUnit, nil, nil, kT, &eBvIH)
+var sM4X1 = s(&iM4X1, nil, &t38, kb, &eM4X1)
+var sG5ZU = s(&iG5ZU, nil, &t38, ks, &eG5ZU)
+var swhad = s(&iwhad, &mwhad, &t38, kT, &ewhad)
+var sTJRd = f("bytes", &iM4X1, nil, &t37, kb, &eTJRd)
+var s3GAP = f("attribution", &iCewY, &mCewY, nil, kT, &e3GAP)
+var s5uGj = s(&i5uGj, &m5uGj, nil, ke, &e5uGj)
+var s5lLO = f("TEXT", &pUnit, nil, nil, kT, &e5lLO)
+var sZrCQ = f("RETURN_CONTROL", &pUnit, nil, nil, kT, &eZrCQ)
+var sdqH0 = s(&idqH0, &mdqH0, nil, ke, &edqH0)
+var scv9C = f("STANDARD", &pUnit, nil, nil, kT, &ecv9C)
+var s4cMb = f("OPTIMIZED", &pUnit, nil, nil, kT, &e4cMb)
+var slNQu = s(&ilNQu, &mlNQu, nil, kT, &elNQu)
+var s4UKL = f("latency", &idqH0, &mdqH0, nil, ke, &e4UKL)
+var sirrz = s(&iirrz, &mirrz, &t38, kT, &eirrz)
+var sCkoD = f("traceId", &iR7TL, nil, nil, ks, &eCkoD)
+var sj0Et = f("parsedResponse", &i5dw0, &m5dw0, &t37, kT, &ej0Et)
+var sdXQn = f("rawResponse", &iUXxe, &mUXxe, &t37, kT, &edXQn)
+var sknXo = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eknXo)
+var sRvKl = f("reasoningContent", &ijfYy, &mjfYy, &t37, kU, &eRvKl)
+var s5dw0 = s(&i5dw0, &m5dw0, &t38, kT, &e5dw0)
+var syy72 = f("text", &iGUAZ, nil, &t37, ks, &eyy72)
+var sNWxl = s(&iNWxl, &mNWxl, &t38, kU, &eNWxl)
+var s2O59 = f("modelInvocationInput", &iFPqd, &mFPqd, &t37, kT, &e2O59)
+var s3aE9 = f("modelInvocationOutput", &iirrz, &mirrz, &t37, kT, &e3aE9)
+var s4aHA = s(&i4aHA, &m4aHA, &t38, kT, &e4aHA)
+var szf2M = f("traceId", &iR7TL, nil, nil, ks, &ezf2M)
+var sPKHq = f("parsedResponse", &iwHHr, &mwHHr, &t37, kT, &ePKHq)
+var sskWi = f("rawResponse", &iUXxe, &mUXxe, &t37, kT, &eskWi)
+var sI9k7 = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eI9k7)
+var sJS0G = f("reasoningContent", &ijfYy, &mjfYy, &t37, kU, &eJS0G)
+var swHHr = s(&iwHHr, &mwHHr, &t38, kT, &ewHHr)
+var sh1j2 = f("rationale", &iRJoO, nil, &t37, ks, &eh1j2)
+var sp6th = f("isValid", &pBoolean, nil, nil, kz, &ep6th)
+var sBl54 = s(&iBl54, &mBl54, &t38, kU, &eBl54)
+var sknos = f("modelInvocationInput", &iFPqd, &mFPqd, &t37, kT, &eknos)
+var szwQD = f("modelInvocationOutput", &i4aHA, &m4aHA, &t37, kT, &ezwQD)
+var svCH4 = s(&ivCH4, nil, &t38, ks, &evCH4)
+var s2w2U = s(&i2w2U, &m2w2U, nil, kT, &e2w2U)
+var sYPaf = f("promptType", &igTpH, &mgTpH, nil, ke, &eYPaf)
+var ssDBC = f("promptCreationMode", &itMPY, &mtMPY, nil, ke, &esDBC)
+var s2mJA = f("promptState", &iJJtx, &mJJtx, nil, ke, &e2mJA)
+var smLED = f("basePromptTemplate", &iw7qV, nil, &t37, ks, &emLED)
+var sRc6F = f("inferenceConfiguration", &iGFDb, &mGFDb, nil, kT, &eRc6F)
+var sWmmk = f("parserMode", &itMPY, &mtMPY, nil, ke, &eWmmk)
+var sZblG = f("foundationModel", &imyqi, nil, nil, ks, &eZblG)
+var s7GgO = f("additionalModelRequestFields", &pDocument, nil, nil, kd, &e7GgO)
+var sZdbA = s(&iZdbA, &mZdbA, nil, kL, &eZdbA)
+var ssx8p = f("member", &i2w2U, &m2w2U, nil, kT, &esx8p)
+var sQnwg = s(&iQnwg, &mQnwg, nil, kT, &eQnwg)
+var sdtdf = f("previousConversationTurnsToInclude", &pInteger, nil, nil, ki, &edtdf)
+var svo1k = f("excludePreviousThinkingSteps", &pBoolean, nil, nil, kz, &evo1k)
+var srAex = s(&irAex, &mrAex, &t38, kT, &erAex)
+var sXWOk = f("promptConfigurations", &iZdbA, &mZdbA, nil, kL, &eXWOk)
+var sOPJI = f("overrideLambda", &ioQJa, nil, nil, ks, &eOPJI)
+var s1VJv = s(&i1VJv, &m1VJv, nil, kM, &e1VJv)
+var sRa1h = f("key", &pString, nil, nil, ks, &eRa1h)
+var scm11 = f("value", &pString, nil, nil, ks, &ecm11)
+var sJJtx = s(&iJJtx, &mJJtx, nil, ke, &eJJtx)
+var sIx5F = f("ENABLED", &pUnit, nil, nil, kT, &eIx5F)
+var seDqo = f("DISABLED", &pUnit, nil, nil, kT, &eeDqo)
+var s2l3h = s(&i2l3h, &m2l3h, nil, kT, &e2l3h)
+var sXlOd = f("textPromptTemplate", &iUFd7, nil, &t37, ks, &eXlOd)
+var skBo5 = s(&ikBo5, nil, &t38, ks, &ekBo5)
+var sgTpH = s(&igTpH, &mgTpH, nil, ke, &egTpH)
+var simb7 = f("PRE_PROCESSING", &pUnit, nil, nil, kT, &eimb7)
+var s37nS = f("ORCHESTRATION", &pUnit, nil, nil, kT, &e37nS)
+var s3Bus = f("KNOWLEDGE_BASE_RESPONSE_GENERATION", &pUnit, nil, nil, kT, &e3Bus)
+var sFe8a = f("POST_PROCESSING", &pUnit, nil, nil, kT, &eFe8a)
+var skq6d = f("ROUTING_CLASSIFIER", &pUnit, nil, nil, kT, &ekq6d)
+var svFid = s(&ivFid, &mvFid, nil, kT, &evFid)
+var sdRJC = f("properties", &ivB2M, &mvB2M, nil, kL, &edRJC)
+var sjKlN = s(&ijKlN, &mjKlN, &t38, kT, &ejKlN)
+var sv7aP = f("type", &isP3O, &msP3O, nil, ke, &ev7aP)
+var sHUyp = f("text", &pString, nil, nil, ks, &eHUyp)
+var sEb66 = s(&iEb66, &mEb66, nil, kT, &eEb66)
+var s3reO = f("type", &iQr6F, &mQr6F, nil, ke, &e3reO)
+var soJk4 = s(&ioJk4, &moJk4, nil, ke, &eoJk4)
+var shUTB = f("TEXT_TO_SQL", &pUnit, nil, nil, kT, &ehUTB)
+var sQr6F = s(&iQr6F, &mQr6F, nil, ke, &eQr6F)
+var so3fN = f("QUERY_DECOMPOSITION", &pUnit, nil, nil, kT, &eo3fN)
+var so9Kh = s(&io9Kh, &mo9Kh, nil, kL, &eo9Kh)
+var sIZAt = f("member", &pString, nil, nil, ks, &eIZAt)
+var soMTj = s(&ioMTj, &moMTj, &t38, kT, &eoMTj)
+var sovG1 = f("traceId", &iR7TL, nil, nil, ks, &eovG1)
+var sNgym = f("text", &iRJoO, nil, &t37, ks, &eNgym)
+var sRJoO = s(&iRJoO, nil, &t38, ks, &eRJoO)
+var sUXxe = s(&iUXxe, &mUXxe, &t38, kT, &eUXxe)
+var sHcY6 = f("content", &pString, nil, nil, ks, &eHcY6)
+var sjfYy = s(&ijfYy, &mjfYy, &t38, kU, &ejfYy)
+var sIGxM = f("reasoningText", &i1b9r, &m1b9r, &t37, kT, &eIGxM)
+var s9Ss8 = f("redactedContent", &pBlob, nil, nil, kb, &e9Ss8)
+var s1b9r = s(&i1b9r, &m1b9r, &t38, kT, &e1b9r)
+var sIZsF = f("text", &pString, nil, nil, ks, &eIZsF)
+var s6Pr6 = f("signature", &pString, nil, nil, ks, &e6Pr6)
+var se6Ad = s(&ie6Ad, &me6Ad, nil, ke, &ee6Ad)
+var sCKIG = f("TO_COLLABORATOR", &pUnit, nil, nil, kT, &eCKIG)
+var s9eJs = f("DISABLED", &pUnit, nil, nil, kT, &e9eJs)
+var sD6rD = s(&iD6rD, &mD6rD, &t38, kT, &eD6rD)
+var sxmwl = f("text", &pString, nil, nil, ks, &exmwl)
+var sgn99 = f("source", &iGj5T, &mGj5T, &t37, ke, &egn99)
+var sg4Lf = s(&ig4Lf, &mg4Lf, nil, kT, &eg4Lf)
+var syEFC = f("content", &i3o5g, &m3o5g, nil, kM, &eyEFC)
+var sUCV7 = s(&iUCV7, &mUCV7, nil, ke, &eUCV7)
+var sIuJI = f("ENABLED", &pUnit, nil, nil, kT, &eIuJI)
+var srkyT = f("DISABLED", &pUnit, nil, nil, kT, &erkyT)
+var sm9Ga = s(&im9Ga, &mm9Ga, &t38, kT, &em9Ga)
+var sm09p = f("type", &ic1K9, &mc1K9, nil, ke, &em09p)
+var sCkea = f("textDocument", &iyxBt, &myxBt, &t37, kT, &eCkea)
+var sesef = f("jsonDocument", &pDocument, nil, nil, kd, &eesef)
+var sc1K9 = s(&ic1K9, &mc1K9, nil, ke, &ec1K9)
+var sG93o = f("TEXT", &pUnit, nil, nil, kT, &eG93o)
+var sa8Ig = f("JSON", &pUnit, nil, nil, kT, &ea8Ig)
+var sZrrE = s(&iZrrE, &mZrrE, nil, kT, &eZrrE)
+var sMjKs = f("type", &i0hvn, &m0hvn, nil, ke, &eMjKs)
+var sTrmu = f("bedrockRerankingConfiguration", &iDtKF, &mDtKF, nil, kT, &eTrmu)
+var s0hvn = s(&i0hvn, &m0hvn, nil, ke, &e0hvn)
+var sT0WA = f("BEDROCK_RERANKING_MODEL", &pUnit, nil, nil, kT, &eT0WA)
+var sauhM = s(&iauhM, &mauhM, nil, ke, &eauhM)
+var srL0G = f("SELECTIVE", &pUnit, nil, nil, kT, &erL0G)
+var sqFsm = f("ALL", &pUnit, nil, nil, kT, &eqFsm)
+var s24wR = s(&i24wR, &m24wR, nil, kU, &e24wR)
+var sxIxa = f("fieldsToInclude", &iX4MH, &mX4MH, &t37, kL, &exIxa)
+var srGlS = f("fieldsToExclude", &iX4MH, &mX4MH, &t37, kL, &erGlS)
+var sBWmY = s(&iBWmY, &mBWmY, nil, ke, &eBWmY)
+var sW40G = f("CUSTOM", &pUnit, nil, nil, kT, &eW40G)
+var sPQj4 = f("MANAGED", &pUnit, nil, nil, kT, &ePQj4)
+var slBRR = f("NONE", &pUnit, nil, nil, kT, &elBRR)
+var si8J1 = s(&ii8J1, &mi8J1, &t38, kL, &ei8J1)
+var sfuYM = f("member", &irqin, &mrqin, &t37, kT, &efuYM)
+var srqin = s(&irqin, &mrqin, &t38, kT, &erqin)
+var sBdcV = f("type", &igKZI, &mgKZI, nil, ke, &eBdcV)
+var sS8rK = f("textQuery", &iyxBt, &myxBt, &t37, kT, &eS8rK)
+var sgKZI = s(&igKZI, &mgKZI, nil, ke, &egKZI)
+var sHkVP = f("TEXT", &pUnit, nil, nil, kT, &eHkVP)
+var sGvZU = s(&iGvZU, &mGvZU, nil, kT, &eGvZU)
+var szWe0 = f("index", &pInteger, nil, nil, ki, &ezWe0)
+var sEHu0 = f("relevanceScore", &pFloat, nil, nil, kf, &eEHu0)
+var sjPBt = f("document", &im9Ga, &mm9Ga, &t37, kT, &ejPBt)
+var sOiRG = s(&iOiRG, &mOiRG, nil, kL, &eOiRG)
+var sfg93 = f("member", &iGvZU, &mGvZU, nil, kT, &efg93)
+var sNrwX = s(&iNrwX, &mNrwX, &t38, kT, &eNrwX)
+var stFBo = f("type", &iwuua, &mwuua, nil, ke, &etFBo)
+var sjnop = f("inlineDocumentSource", &im9Ga, &mm9Ga, &t37, kT, &ejnop)
+var spMms = s(&ipMms, &mpMms, &t38, kL, &epMms)
+var seA69 = f("member", &iNrwX, &mNrwX, &t37, kT, &eeA69)
+var swuua = s(&iwuua, &mwuua, nil, ke, &ewuua)
+var sBE8T = f("INLINE", &pUnit, nil, nil, kT, &eBE8T)
+var syxBt = s(&iyxBt, &myxBt, &t38, kT, &eyxBt)
+var sFJIy = f("text", &pString, nil, nil, ks, &eFJIy)
+var stFqn = s(&itFqn, nil, &t38, ks, &etFqn)
+var sSKtp = s(&iSKtp, nil, &t38, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t54, kT, &evunP)
+var szfzD = f("message", &ign5x, nil, nil, ks, &ezfzD)
+var sEN6f = s(&iEN6f, &mEN6f, nil, kM, &eEN6f)
+var sgBJB = f("key", &pString, nil, nil, ks, &egBJB)
+var sZvh3 = f("value", &iCMHG, &mCMHG, nil, kT, &eZvh3)
+var sdApq = s(&idApq, &mdApq, nil, ke, &edApq)
+var sFTib = f("FAILURE", &pUnit, nil, nil, kT, &eFTib)
+var shJ3k = f("REPROMPT", &pUnit, nil, nil, kT, &ehJ3k)
+var sD1uL = s(&iD1uL, &mD1uL, &t39, kU, &eD1uL)
+var sUAqW = f("chunk", &iwhad, &mwhad, &t37, kT, &eUAqW)
+var sO0El = f("trace", &iR2cm, &mR2cm, &t37, kT, &eO0El)
+var sQChs = f("returnControl", &ivNo8, &mvNo8, &t37, kT, &eQChs)
+var sz1Ei = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &ez1Ei)
+var snG2b = f("validationException", &iOfYK, &mOfYK, &t41, kT, &enG2b)
+var shezP = f("resourceNotFoundException", &ivunP, &mvunP, &t42, kT, &ehezP)
+var s1gKu = f("serviceQuotaExceededException", &i0a0b, &m0a0b, &t41, kT, &e1gKu)
+var svtp4 = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &evtp4)
+var smZVA = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &emZVA)
+var s8YKz = f("conflictException", &irXRE, &mrXRE, &t45, kT, &e8YKz)
+var sONR1 = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &eONR1)
+var sv5ch = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &ev5ch)
+var sF9f2 = f("modelNotReadyException", &iyYwB, &myYwB, &t46, kT, &eF9f2)
+var svpS8 = f("files", &ixQoF, &mxQoF, nil, kT, &evpS8)
+var sirEL = s(&iirEL, &mirEL, nil, kT, &eirEL)
+var sDjD7 = f("byteContent", &pBlob, nil, nil, kb, &eDjD7)
+var sLzb2 = f("text", &pString, nil, nil, ks, &eLzb2)
+var sb5Jn = f("mimeType", &ijFTx, nil, nil, ks, &eb5Jn)
+var sKqRX = s(&iKqRX, &mKqRX, &t38, kU, &eKqRX)
+var sz6Zx = f("equals", &i2kyP, &m2kyP, nil, kT, &ez6Zx)
+var seOW5 = f("notEquals", &i2kyP, &m2kyP, nil, kT, &eeOW5)
+var sDq8y = f("greaterThan", &i2kyP, &m2kyP, nil, kT, &eDq8y)
+var sRw0Y = f("greaterThanOrEquals", &i2kyP, &m2kyP, nil, kT, &eRw0Y)
+var shVE6 = f("lessThan", &i2kyP, &m2kyP, nil, kT, &ehVE6)
+var sYG0K = f("lessThanOrEquals", &i2kyP, &m2kyP, nil, kT, &eYG0K)
+var sJl2e = f("in", &i2kyP, &m2kyP, nil, kT, &eJl2e)
+var sVYAj = f("notIn", &i2kyP, &m2kyP, nil, kT, &eVYAj)
+var sV2hs = f("startsWith", &i2kyP, &m2kyP, nil, kT, &eV2hs)
+var so6g3 = f("listContains", &i2kyP, &m2kyP, nil, kT, &eo6g3)
+var sQ8Il = f("stringContains", &i2kyP, &m2kyP, nil, kT, &eQ8Il)
+var saj6Z = f("andAll", &iHtjX, &mHtjX, nil, kL, &eaj6Z)
+var sKxS2 = f("orAll", &iHtjX, &mHtjX, nil, kL, &eKxS2)
+var sHtjX = s(&iHtjX, &mHtjX, nil, kL, &eHtjX)
+var sNE5L = f("member", &iKqRX, nil, &t37, kU, &eNE5L)
+var slgr5 = s(&ilgr5, nil, nil, ks, &elgr5)
+var sOHEW = s(&iOHEW, nil, nil, ks, &eOHEW)
+var sOynT = s(&iOynT, &mOynT, nil, kT, &eOynT)
+var sYwB4 = f("filter", &iKqRX, &mKqRX, &t37, kU, &eYwB4)
+var st1uC = f("maxNumberOfResults", &pInteger, nil, nil, ki, &et1uC)
+var sZKAW = s(&iZKAW, &mZKAW, nil, kT, &eZKAW)
+var s29c6 = f("url", &pString, nil, nil, ks, &e29c6)
+var s0DTy = s(&i0DTy, &m0DTy, &t38, kT, &e0DTy)
+var sj4Lz = f("type", &iJNiJ, &mJNiJ, nil, ke, &ej4Lz)
+var sSQ6d = f("text", &pString, nil, nil, ks, &eSQ6d)
+var sj0mZ = f("byteContent", &pString, nil, nil, ks, &ej0mZ)
+var sKAnL = f("video", &iJ4QK, &mJ4QK, nil, kT, &eKAnL)
+var szoA6 = f("audio", &in9cU, &mn9cU, nil, kT, &ezoA6)
+var s6hCZ = f("row", &iO6x9, &mO6x9, &t37, kL, &e6hCZ)
+var s6QY7 = s(&i6QY7, &m6QY7, &t38, kT, &e6QY7)
+var sllma = f("columnName", &pString, nil, nil, ks, &ellma)
+var sFFIE = f("columnValue", &pString, nil, nil, ks, &eFFIE)
+var stwof = f("type", &ismZf, &msmZf, nil, ke, &etwof)
+var ssmZf = s(&ismZf, &msmZf, nil, ke, &esmZf)
+var sQ49Z = f("BLOB", &pUnit, nil, nil, kT, &eQ49Z)
+var swsce = f("BOOLEAN", &pUnit, nil, nil, kT, &ewsce)
+var siMmR = f("DOUBLE", &pUnit, nil, nil, kT, &eiMmR)
+var sAxXe = f("NULL", &pUnit, nil, nil, kT, &eAxXe)
+var swZ8B = f("LONG", &pUnit, nil, nil, kT, &ewZ8B)
+var sc885 = f("STRING", &pUnit, nil, nil, kT, &ec885)
+var sO6x9 = s(&iO6x9, &mO6x9, &t38, kL, &eO6x9)
+var sLqjV = f("member", &i6QY7, &m6QY7, &t37, kT, &eLqjV)
+var sJNiJ = s(&iJNiJ, &mJNiJ, nil, ke, &eJNiJ)
+var strWF = f("TEXT", &pUnit, nil, nil, kT, &etrWF)
+var sGkq8 = f("IMAGE", &pUnit, nil, nil, kT, &eGkq8)
+var sMyP0 = f("ROW", &pUnit, nil, nil, kT, &eMyP0)
+var sA5Ob = f("AUDIO", &pUnit, nil, nil, kT, &eA5Ob)
+var sGYmq = f("VIDEO", &pUnit, nil, nil, kT, &eGYmq)
+var sUMdV = s(&iUMdV, &mUMdV, nil, kT, &eUMdV)
+var sMReC = f("id", &pString, nil, nil, ks, &eMReC)
+var sm3xL = s(&im3xL, &mm3xL, nil, kT, &em3xL)
+var s8O4n = f("url", &pString, nil, nil, ks, &e8O4n)
+var sIKZL = s(&iIKZL, &mIKZL, nil, kT, &eIKZL)
+var sIfja = f("uri", &pString, nil, nil, ks, &eIfja)
+var sjxlz = s(&ijxlz, &mjxlz, &t38, kT, &ejxlz)
+var seqn9 = f("type", &iRpA6, &mRpA6, nil, ke, &eeqn9)
+var sef5i = f("s3Location", &inCEV, &mnCEV, nil, kT, &eef5i)
+var sGpMf = f("webLocation", &itvy8, &mtvy8, nil, kT, &eGpMf)
+var sfnub = f("confluenceLocation", &iZKAW, &mZKAW, nil, kT, &efnub)
+var smmpn = f("salesforceLocation", &iwR8A, &mwR8A, nil, kT, &emmpn)
+var sUOIj = f("sharePointLocation", &iwjZ6, &mwjZ6, nil, kT, &eUOIj)
+var swxKT = f("customDocumentLocation", &iUMdV, &mUMdV, nil, kT, &ewxKT)
+var s1SrT = f("kendraDocumentLocation", &iIKZL, &mIKZL, nil, kT, &e1SrT)
+var s4VOe = f("sqlLocation", &ibbmF, &mbbmF, nil, kT, &e4VOe)
+var sPwNh = f("oneDriveLocation", &iawiN, &mawiN, nil, kT, &ePwNh)
+var sfpUy = f("googleDriveLocation", &im3xL, &mm3xL, nil, kT, &efpUy)
+var sRpA6 = s(&iRpA6, &mRpA6, nil, ke, &eRpA6)
+var sAdZY = f("S3", &pUnit, nil, nil, kT, &eAdZY)
+var ssvDV = f("WEB", &pUnit, nil, nil, kT, &esvDV)
+var s2rLe = f("CONFLUENCE", &pUnit, nil, nil, kT, &e2rLe)
+var sr9Ja = f("SALESFORCE", &pUnit, nil, nil, kT, &er9Ja)
+var skZnW = f("SHAREPOINT", &pUnit, nil, nil, kT, &ekZnW)
+var s7Sw6 = f("CUSTOM", &pUnit, nil, nil, kT, &e7Sw6)
+var sEpK1 = f("KENDRA", &pUnit, nil, nil, kT, &eEpK1)
+var s5eXB = f("SQL", &pUnit, nil, nil, kT, &e5eXB)
+var suvZq = f("ONEDRIVE", &pUnit, nil, nil, kT, &euvZq)
+var sQyVa = f("GOOGLEDRIVE", &pUnit, nil, nil, kT, &eQyVa)
+var sochc = s(&iochc, &mochc, &t38, kM, &eochc)
+var sOOUU = f("key", &iCFk8, nil, nil, ks, &eOOUU)
+var sOlID = f("value", &iKL2u, nil, nil, kd, &eOlID)
+var sCFk8 = s(&iCFk8, nil, nil, ks, &eCFk8)
+var sKL2u = s(&iKL2u, nil, nil, kd, &eKL2u)
+var sawiN = s(&iawiN, &mawiN, nil, kT, &eawiN)
+var sajgl = f("url", &pString, nil, nil, ks, &eajgl)
+var snCEV = s(&inCEV, &mnCEV, nil, kT, &enCEV)
+var sdKAY = f("uri", &pString, nil, nil, ks, &edKAY)
+var swR8A = s(&iwR8A, &mwR8A, nil, kT, &ewR8A)
+var stgZc = f("url", &pString, nil, nil, ks, &etgZc)
+var swjZ6 = s(&iwjZ6, &mwjZ6, nil, kT, &ewjZ6)
+var sq2UJ = f("url", &pString, nil, nil, ks, &eq2UJ)
+var sbbmF = s(&ibbmF, &mbbmF, nil, kT, &ebbmF)
+var susSu = f("query", &pString, nil, nil, ks, &eusSu)
+var stvy8 = s(&itvy8, &mtvy8, nil, kT, &etvy8)
+var sYwII = f("url", &pString, nil, nil, ks, &eYwII)
+var sa8eW = s(&ia8eW, &ma8eW, nil, kT, &ea8eW)
+var sgOZ5 = f("type", &idlPB, &mdlPB, nil, ke, &egOZ5)
+var sx1Si = f("knowledgeBaseConfiguration", &ibMjt, &mbMjt, nil, kT, &ex1Si)
+var sd5PH = f("externalSourcesConfiguration", &iOvfF, &mOvfF, nil, kT, &ed5PH)
+var sqdv2 = s(&iqdv2, &mqdv2, &t38, kT, &eqdv2)
+var sU9qA = f("text", &pString, nil, nil, ks, &eU9qA)
+var sOyIP = s(&iOyIP, &mOyIP, &t38, kT, &eOyIP)
+var sS0nj = f("text", &pString, nil, nil, ks, &eS0nj)
+var s3ojt = s(&i3ojt, &m3ojt, &t38, kT, &e3ojt)
+var sjW6J = f("text", &pString, nil, nil, ks, &ejW6J)
+var sJiCa = s(&iJiCa, &mJiCa, nil, kT, &eJiCa)
+var sBHcU = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eBHcU)
+var sYyc4 = s(&iYyc4, &mYyc4, &t39, kU, &eYyc4)
+var sv40w = f("output", &i3ojt, &m3ojt, &t37, kT, &ev40w)
+var s8GCJ = f("citation", &i7KAM, &m7KAM, nil, kT, &e8GCJ)
+var svIoF = f("guardrail", &iHAQT, &mHAQT, nil, kT, &evIoF)
+var sHUfn = f("internalServerException", &iw1MU, &mw1MU, &t40, kT, &eHUfn)
+var sGDqH = f("validationException", &iOfYK, &mOfYK, &t41, kT, &eGDqH)
+var ssxt9 = f("resourceNotFoundException", &ivunP, &mvunP, &t42, kT, &esxt9)
+var sFrmF = f("serviceQuotaExceededException", &i0a0b, &m0a0b, &t41, kT, &eFrmF)
+var s236e = f("throttlingException", &iOkKV, &mOkKV, &t43, kT, &e236e)
+var s9ZaD = f("accessDeniedException", &irhKV, &mrhKV, &t44, kT, &e9ZaD)
+var smgtx = f("conflictException", &irXRE, &mrXRE, &t45, kT, &emgtx)
+var seKj8 = f("dependencyFailedException", &i0hv6, &m0hv6, &t46, kT, &eeKj8)
+var sUT08 = f("badGatewayException", &i4w8B, &m4w8B, &t47, kT, &eUT08)
+var sdlPB = s(&idlPB, &mdlPB, nil, ke, &edlPB)
+var sD68i = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &eD68i)
+var sxD9K = f("EXTERNAL_SOURCES", &pUnit, nil, nil, kT, &exD9K)
+var seM12 = s(&ieM12, &meM12, nil, kT, &eeM12)
+var sQFH2 = f("content", &i0DTy, &m0DTy, &t37, kT, &eQFH2)
+var sBJ96 = f("location", &ijxlz, &mjxlz, &t37, kT, &eBJ96)
+var slTKr = f("metadata", &iochc, &mochc, &t37, kM, &elTKr)
+var sVUHC = s(&iVUHC, &mVUHC, nil, kL, &eVUHC)
+var sPVbk = f("member", &ieM12, &meM12, nil, kT, &ePVbk)
+var ssnyd = s(&isnyd, &msnyd, nil, kU, &esnyd)
+var s5xRb = f("knowledgeBase", &idjs7, &mdjs7, nil, kT, &e5xRb)
+var sHofw = s(&iHofw, &mHofw, nil, kL, &eHofw)
+var sT6S5 = f("member", &iG6BC, &mG6BC, nil, kU, &eT6S5)
+var svNo8 = s(&ivNo8, &mvNo8, &t38, kT, &evNo8)
+var sH1W7 = f("invocationInputs", &in9pH, &mn9pH, nil, kL, &eH1W7)
+var sL5LB = f("invocationId", &pString, nil, nil, ks, &eL5LB)
+var smlg3 = s(&imlg3, &mmlg3, nil, kT, &emlg3)
+var sKlfE = f("invocationId", &pString, nil, nil, ks, &eKlfE)
+var su1sV = f("returnControlInvocationResults", &iHofw, &mHofw, nil, kL, &eu1sV)
+var sBFuF = s(&iBFuF, &mBFuF, &t38, kT, &eBFuF)
+var svWIn = f("traceId", &iR7TL, nil, nil, ks, &evWIn)
+var sLsfQ = f("rawResponse", &iUXxe, &mUXxe, &t37, kT, &eLsfQ)
+var sDHfN = f("metadata", &ifr1t, &mfr1t, &t37, kT, &eDHfN)
+var spZuC = s(&ipZuC, &mpZuC, &t38, kU, &epZuC)
+var s4fyD = f("invocationInput", &iBKvL, &mBKvL, &t37, kT, &e4fyD)
+var sMyPq = f("observation", &in8eL, &mn8eL, &t37, kT, &eMyPq)
+var sgTZ6 = f("modelInvocationInput", &iFPqd, &mFPqd, &t37, kT, &egTZ6)
+var s1Qjr = f("modelInvocationOutput", &iBFuF, &mBFuF, &t37, kT, &e1Qjr)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var s3v5W = s(&i3v5W, &m3v5W, nil, kT, &e3v5W)
+var svXjq = f("s3BucketName", &ioY9E, nil, nil, ks, &evXjq)
+var sVn8B = f("s3ObjectKey", &iTKO7, nil, nil, ks, &eVn8B)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sf2MJ = f("uri", &io8vO, nil, nil, ks, &ef2MJ)
+var sVmsF = s(&iVmsF, &mVmsF, nil, kT, &eVmsF)
+var snJO8 = f("uri", &io8vO, nil, nil, ks, &enJO8)
+var srUNG = s(&irUNG, &mrUNG, nil, kT, &erUNG)
+var sLTQY = f("uri", &io8vO, nil, nil, ks, &eLTQY)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sEB9e = s(&iEB9e, &mEB9e, &t38, kT, &eEB9e)
+var sg4Bc = f("conditionName", &pString, nil, nil, ks, &eg4Bc)
+var sxwIv = s(&ixwIv, &mxwIv, nil, kL, &exwIv)
+var snPZ3 = f("member", &iEB9e, &mEB9e, &t37, kT, &enPZ3)
+var snoEf = s(&inoEf, &mnoEf, nil, ke, &enoEf)
+var s7zxv = f("HYBRID", &pUnit, nil, nil, kT, &e7zxv)
+var sGM1f = f("SEMANTIC", &pUnit, nil, nil, kT, &eGM1f)
+var s0a0b = s(&i0a0b, &m0a0b, &t55, kT, &e0a0b)
+var sqpX5 = f("message", &ign5x, nil, nil, ks, &eqpX5)
+var sMAhf = s(&iMAhf, nil, nil, ks, &eMAhf)
+var skeAM = s(&ikeAM, &mkeAM, nil, kM, &ekeAM)
+var sus1R = f("key", &pString, nil, nil, ks, &eus1R)
+var sevwx = f("value", &pString, nil, nil, ks, &eevwx)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sOqgk = s(&iOqgk, nil, nil, ks, &eOqgk)
+var sRYS5 = s(&iRYS5, nil, nil, ks, &eRYS5)
+var sEjMa = s(&iEjMa, &mEjMa, nil, kM, &eEjMa)
+var sgdMl = f("key", &iRYS5, nil, nil, ks, &egdMl)
+var senIs = f("value", &iSC9s, nil, nil, ks, &eenIs)
+var sSC9s = s(&iSC9s, nil, nil, ks, &eSC9s)
+var sTjZQ = s(&iTjZQ, &mTjZQ, nil, kT, &eTjZQ)
+var sCRCb = f("sessionAttributes", &ikeAM, &mkeAM, nil, kM, &eCRCb)
+var sGyWM = f("promptSessionAttributes", &i1VJv, &m1VJv, nil, kM, &eGyWM)
+var sI9kf = f("returnControlInvocationResults", &iHofw, &mHofw, nil, kL, &eI9kf)
+var sT2sV = f("invocationId", &pString, nil, nil, ks, &eT2sV)
+var sotmp = f("files", &ibFd5, &mbFd5, nil, kL, &eotmp)
+var s01hl = f("knowledgeBaseConfigurations", &iYbTQ, &mYbTQ, nil, kL, &e01hl)
+var s8Igl = f("conversationHistory", &iYotl, &mYotl, nil, kT, &e8Igl)
+var s9xxh = s(&i9xxh, &m9xxh, nil, ke, &e9xxh)
+var sI0dA = f("ACTIVE", &pUnit, nil, nil, kT, &eI0dA)
+var sG86o = f("EXPIRED", &pUnit, nil, nil, kT, &eG86o)
+var s6lIS = f("ENDED", &pUnit, nil, nil, kT, &e6lIS)
+var s1lrN = s(&i1lrN, &m1lrN, nil, kL, &e1lrN)
+var sgUqk = f("member", &iusPe, &musPe, nil, kT, &egUqk)
+var susPe = s(&iusPe, &musPe, nil, kT, &eusPe)
+var sy2mY = f("sessionId", &iSyfD, nil, nil, ks, &ey2mY)
+var sndpr = f("sessionArn", &iMAhf, nil, nil, ks, &endpr)
+var sAjUl = f("sessionStatus", &i9xxh, &m9xxh, nil, ke, &eAjUl)
+var sUZcX = f("createdAt", &i3KHP, nil, &t49, kt, &eUZcX)
+var sWW8W = f("lastUpdatedAt", &i3KHP, nil, &t49, kt, &eWW8W)
+var sr3aH = s(&ir3aH, nil, nil, ki, &er3aH)
+var sGj5T = s(&iGj5T, &mGj5T, &t38, ke, &eGj5T)
+var scGdi = f("ACTION_GROUP", &pUnit, nil, nil, kT, &ecGdi)
+var sUyxl = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &eUyxl)
+var sXGms = f("PARSER", &pUnit, nil, nil, kT, &eXGms)
+var sBSgB = s(&iBSgB, &mBSgB, nil, kT, &eBSgB)
+var slWbV = f("start", &pInteger, nil, nil, ki, &elWbV)
+var sXksQ = f("end", &pInteger, nil, nil, ki, &eXksQ)
+var sJedU = s(&iJedU, &mJedU, nil, kL, &eJedU)
+var sN1sD = f("member", &pString, nil, nil, ks, &eN1sD)
+var stb1K = s(&itb1K, &mtb1K, nil, kT, &etb1K)
+var siSQt = f("streamFinalResponse", &pBoolean, nil, nil, kz, &eiSQt)
+var sghYG = f("applyGuardrailInterval", &pInteger, nil, nil, ki, &eghYG)
+var saNHp = s(&iaNHp, nil, nil, ks, &eaNHp)
+var sBwEF = s(&iBwEF, nil, nil, ks, &eBwEF)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var setOS = s(&ietOS, nil, nil, kf, &eetOS)
+var stduV = s(&itduV, &mtduV, nil, kT, &etduV)
+var sTlPP = f("temperature", &ietOS, nil, nil, kf, &eTlPP)
+var sm71o = f("topP", &iSrUl, nil, nil, kf, &em71o)
+var sMQgq = f("maxTokens", &iZ2yn, nil, nil, ki, &eMQgq)
+var sgzzI = f("stopSequences", &io9Kh, &mo9Kh, nil, kL, &egzzI)
+var sggGi = s(&iggGi, &mggGi, &t38, kT, &eggGi)
+var s24O6 = f("text", &pString, nil, nil, ks, &e24O6)
+var sUFd7 = s(&iUFd7, nil, &t38, ks, &eUFd7)
+var sooWV = s(&iooWV, &mooWV, &t38, kT, &eooWV)
+var sEYSj = f("text", &pString, nil, nil, ks, &eEYSj)
+var sqB0R = f("span", &iBSgB, &mBSgB, nil, kT, &eqB0R)
+var s1yBz = s(&i1yBz, &m1yBz, nil, kT, &e1yBz)
+var sPSmS = f("type", &iNUPr, &mNUPr, nil, ke, &ePSmS)
+var s78lO = f("knowledgeBaseConfiguration", &iE1zq, &mE1zq, nil, kT, &e78lO)
+var sNUPr = s(&iNUPr, &mNUPr, nil, ke, &eNUPr)
+var skmKT = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &ekmKT)
+var sE1zq = s(&iE1zq, &mE1zq, nil, kT, &eE1zq)
+var syppw = f("knowledgeBaseArn", &iq788, nil, nil, ks, &eyppw)
+var sOkKV = s(&iOkKV, &mOkKV, &t56, kT, &eOkKV)
+var sJb8b = f("message", &ign5x, nil, nil, ks, &eJb8b)
+var ss5Sz = s(&is5Sz, nil, nil, ki, &es5Sz)
+var sSrUl = s(&iSrUl, nil, nil, kf, &eSrUl)
+var sbvag = s(&ibvag, &mbvag, &t38, kU, &ebvag)
+var ssQ1E = f("guardrailTrace", &iERtB, &mERtB, &t37, kT, &esQ1E)
+var szUtq = f("preProcessingTrace", &iBl54, &mBl54, &t37, kU, &ezUtq)
+var sv8PN = f("orchestrationTrace", &i6So7, &m6So7, &t37, kU, &ev8PN)
+var sGJoz = f("postProcessingTrace", &iNWxl, &mNWxl, &t37, kU, &eGJoz)
+var sbnPC = f("routingClassifierTrace", &ipZuC, &mpZuC, &t37, kU, &ebnPC)
+var sxgkg = f("failureTrace", &iKO0I, &mKO0I, &t37, kT, &exgkg)
+var sP4P1 = f("customOrchestrationTrace", &iXoGD, &mXoGD, &t37, kT, &eP4P1)
+var ss8m8 = s(&is8m8, &ms8m8, &t38, kU, &es8m8)
+var sDsPM = f("agentTraces", &ivBck, &mvBck, nil, kL, &eDsPM)
+var sR7TL = s(&iR7TL, nil, nil, ks, &eR7TL)
+var sr7cO = s(&ir7cO, nil, &t38, ks, &er7cO)
+var sR2cm = s(&iR2cm, &mR2cm, &t38, kT, &eR2cm)
+var scW9x = f("sessionId", &im8VT, nil, nil, ks, &ecW9x)
+var sOCOS = f("trace", &ibvag, &mbvag, &t37, kU, &eOCOS)
+var sPFNJ = f("callerChain", &i8t9s, &m8t9s, nil, kL, &ePFNJ)
+var sRBwc = f("eventTime", &i3KHP, nil, &t51, kt, &eRBwc)
+var sVqp1 = f("collaboratorName", &iLDAO, nil, &t37, ks, &eVqp1)
+var sBuyJ = f("agentId", &ioQz9, nil, nil, ks, &eBuyJ)
+var shNPd = f("agentAliasId", &iskeP, nil, nil, ks, &ehNPd)
+var sBQjv = f("agentVersion", &iNugr, nil, nil, ks, &eBQjv)
+var sXNVR = s(&iXNVR, &mXNVR, nil, kT, &eXNVR)
+var sbHTZ = f("mode", &ioJk4, &moJk4, nil, ke, &ebHTZ)
+var sUWXw = f("textToSqlConfiguration", &i1yBz, &m1yBz, nil, kT, &eUWXw)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var syaid = f("ACTION_GROUP", &pUnit, nil, nil, kT, &eyaid)
+var sTC88 = f("AGENT_COLLABORATOR", &pUnit, nil, nil, kT, &eTC88)
+var s0HDB = f("KNOWLEDGE_BASE", &pUnit, nil, nil, kT, &e0HDB)
+var s8vpA = f("FINISH", &pUnit, nil, nil, kT, &e8vpA)
+var sZSxG = f("ASK_USER", &pUnit, nil, nil, kT, &eZSxG)
+var s9can = f("REPROMPT", &pUnit, nil, nil, kT, &e9can)
+var sjvzP = s(&ijvzP, &mjvzP, &t38, kT, &ejvzP)
+var sii5b = f("inputTokens", &pInteger, nil, nil, ki, &eii5b)
+var sLkHQ = f("outputTokens", &pInteger, nil, nil, ki, &eLkHQ)
+var s85r6 = s(&i85r6, &m85r6, &t38, kT, &e85r6)
+var saBYg = f("userId", &pString, nil, nil, ks, &eaBYg)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sOfYK = s(&iOfYK, &mOfYK, &t55, kT, &eOfYK)
+var sCVAt = f("message", &ign5x, nil, nil, ks, &eCVAt)
+var s1jwN = s(&i1jwN, &m1jwN, nil, kT, &e1jwN)
+var sdKoK = f("modelConfiguration", &iUWIU, &mUWIU, nil, kT, &edKoK)
+var s9pXL = f("numberOfRerankedResults", &pInteger, nil, nil, ki, &e9pXL)
+var sD4Fp = f("metadataConfiguration", &i0O6i, &m0O6i, nil, kT, &eD4Fp)
+var sUWIU = s(&iUWIU, &mUWIU, nil, kT, &eUWIU)
+var spoCo = f("modelArn", &iHrvb, nil, nil, ks, &epoCo)
+var sNfoU = f("additionalModelRequestFields", &imVfQ, &mmVfQ, nil, kM, &eNfoU)
+var sONOD = s(&iONOD, &mONOD, nil, kT, &eONOD)
+var s8xoz = f("type", &i1Ox0, &m1Ox0, nil, ke, &e8xoz)
+var sxNGR = f("bedrockRerankingConfiguration", &i1jwN, &m1jwN, nil, kT, &exNGR)
+var s1Ox0 = s(&i1Ox0, &m1Ox0, nil, ke, &e1Ox0)
+var sHBm8 = f("BEDROCK_RERANKING_MODEL", &pUnit, nil, nil, kT, &eHBm8)
+var sxm1D = s(&ixm1D, nil, &t38, ks, &exm1D)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sJ4QK = s(&iJ4QK, &mJ4QK, nil, kT, &eJ4QK)
+var sixtn = f("s3Uri", &pString, nil, nil, ks, &eixtn)
+var sHeDX = f("summary", &pString, nil, nil, ks, &eHeDX)
+var sqDs7 = s(&iqDs7, &mqDs7, nil, kT, &eqDs7)
+var s0jBF = f("messages", &i3Uds, &m3Uds, nil, kL, &e0jBF)
+var sTyIW = f("retrievers", &ijNAP, &mjNAP, nil, kL, &eTyIW)
+var s0qbd = f("agenticRetrieveConfiguration", &iPARO, &mPARO, nil, kT, &e0qbd)
+var ssJQJ = f("policyConfiguration", &ibI3W, &mbI3W, nil, kT, &esJQJ)
+var szWZH = f("nextToken", &iEW8R, nil, nil, ks, &ezWZH)
+var sQl6t = f("userContext", &i85r6, &m85r6, &t37, kT, &eQl6t)
+var st8cK = f("memoryConfiguration", &i1tEy, &m1tEy, nil, kT, &et8cK)
+var slNE3 = f("retrievalInstructionConfiguration", &ivwiU, &mvwiU, nil, kT, &elNE3)
+var sBWQw = f("generateResponse", &pBoolean, nil, nil, kz, &eBWQw)
+var sqafi = s(&iqafi, &mqafi, nil, kT, &eqafi)
+var sZ4on = f("stream", &i2Lle, &m2Lle, &t57, kU, &eZ4on)
+var s4c7C = s(&i4c7C, &m4c7C, nil, kT, &e4c7C)
+var smGD7 = f("knowledgeBaseId", &iGE32, nil, &t58, ks, &emGD7)
+var sEqq6 = f("dataSourceId", &iamWI, nil, &t58, ks, &eEqq6)
+var s3Wcn = f("documentId", &i1u4e, nil, nil, ks, &e3Wcn)
+var sBKSp = f("userContext", &i85r6, &m85r6, &t37, kT, &eBKSp)
+var sUrof = s(&iUrof, &mUrof, nil, kT, &eUrof)
+var sXgRQ = f("hasAccess", &pBoolean, nil, nil, kz, &eXgRQ)
+var szQUo = s(&izQUo, &mzQUo, nil, kT, &ezQUo)
+var sM4sv = f("invocationId", &iSyfD, nil, nil, ks, &eM4sv)
+var sdpOr = f("description", &i9XXr, nil, nil, ks, &edpOr)
+var sLQER = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &eLQER)
+var sG4UJ = s(&iG4UJ, &mG4UJ, nil, kT, &eG4UJ)
+var s6fRd = f("sessionId", &iSyfD, nil, nil, ks, &e6fRd)
+var svhSH = f("invocationId", &iSyfD, nil, nil, ks, &evhSH)
+var sA6HN = f("createdAt", &i3KHP, nil, &t49, kt, &eA6HN)
+var sQNCw = s(&iQNCw, &mQNCw, nil, kT, &eQNCw)
+var swvyK = f("sessionMetadata", &iEjMa, &mEjMa, nil, kM, &ewvyK)
+var shAIk = f("encryptionKeyArn", &iNyb9, nil, nil, ks, &ehAIk)
+var swFIL = f("tags", &iKRKN, &mKRKN, nil, kM, &ewFIL)
+var sgulc = s(&igulc, &mgulc, nil, kT, &egulc)
+var sawIh = f("sessionId", &iSyfD, nil, nil, ks, &eawIh)
+var snDSa = f("sessionArn", &iMAhf, nil, nil, ks, &enDSa)
+var stIO9 = f("sessionStatus", &i9xxh, &m9xxh, nil, ke, &etIO9)
+var sK8VT = f("createdAt", &i3KHP, nil, &t49, kt, &eK8VT)
+var s475d = s(&i475d, &m475d, nil, kT, &e475d)
+var sLIQq = f("agentId", &ioQz9, nil, &t58, ks, &eLIQq)
+var sK8JP = f("agentAliasId", &iskeP, nil, &t58, ks, &eK8JP)
+var sL9sc = f("memoryId", &iModG, nil, &t59, ks, &eL9sc)
+var sUSjx = f("sessionId", &im8VT, nil, &t60, ks, &eUSjx)
+var sCEoe = s(&iCEoe, nil, nil, kT, &eCEoe)
+var sxqCv = s(&ixqCv, &mxqCv, nil, kT, &exqCv)
+var sXaJV = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &eXaJV)
+var sc8XO = s(&ic8XO, nil, nil, kT, &ec8XO)
+var sLALW = s(&iLALW, &mLALW, nil, kT, &eLALW)
+var s0hcf = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &e0hcf)
+var sRpD9 = s(&iRpD9, &mRpD9, nil, kT, &eRpD9)
+var sgqV0 = f("sessionId", &iSyfD, nil, nil, ks, &egqV0)
+var sxpgL = f("sessionArn", &iMAhf, nil, nil, ks, &expgL)
+var s0nWQ = f("sessionStatus", &i9xxh, &m9xxh, nil, ke, &e0nWQ)
+var sSI0P = s(&iSI0P, &mSI0P, nil, kT, &eSI0P)
+var s2K3r = f("queryGenerationInput", &ijKlN, &mjKlN, &t37, kT, &e2K3r)
+var sYRkA = f("transformationConfiguration", &iXNVR, &mXNVR, nil, kT, &eYRkA)
+var sSxoj = s(&iSxoj, &mSxoj, nil, kT, &eSxoj)
+var sZXpW = f("queries", &ifOAa, &mfOAa, nil, kL, &eZXpW)
+var s6Mby = s(&i6Mby, &m6Mby, nil, kT, &e6Mby)
+var s7t6G = f("nextToken", &iEW8R, nil, &t61, ks, &e7t6G)
+var siZ3Y = f("maxItems", &iXYwW, nil, &t62, ki, &eiZ3Y)
+var ssm45 = f("agentId", &ioQz9, nil, &t58, ks, &esm45)
+var sAzvP = f("agentAliasId", &iskeP, nil, &t58, ks, &eAzvP)
+var sForY = f("memoryType", &iyVaN, &myVaN, &t63, ke, &eForY)
+var skDBG = f("memoryId", &iModG, nil, &t59, ks, &ekDBG)
+var sFuZ7 = s(&iFuZ7, &mFuZ7, nil, kT, &eFuZ7)
+var sKVcr = f("nextToken", &iEW8R, nil, nil, ks, &eKVcr)
+var ssyK8 = f("memoryContents", &iQCRe, &mQCRe, nil, kL, &esyK8)
+var s52bW = s(&i52bW, &m52bW, nil, kT, &e52bW)
+var sjCWk = f("knowledgeBaseId", &iGE32, nil, &t58, ks, &ejCWk)
+var syC2d = f("dataSourceId", &iamWI, nil, &t58, ks, &eyC2d)
+var sNSYJ = f("documentId", &i1u4e, nil, &t58, ks, &eNSYJ)
+var st9FP = f("mediaId", &i6gIK, nil, nil, ks, &et9FP)
+var sJEeP = f("outputFormat", &i970x, &m970x, nil, ke, &eJEeP)
+var sPx0R = f("userContext", &i85r6, &m85r6, &t37, kT, &ePx0R)
+var sFtlV = s(&iFtlV, &mFtlV, nil, kT, &eFtlV)
+var sLaXc = f("mimeType", &pString, nil, nil, ks, &eLaXc)
+var svWhx = f("presignedUrl", &ivCH4, nil, &t37, ks, &evWhx)
+var snpmh = f("documentContentLength", &pLong, nil, nil, kl, &enpmh)
+var svI7p = s(&ivI7p, &mvI7p, nil, kT, &evI7p)
+var s4qxD = f("flowIdentifier", &iLoC0, nil, &t58, ks, &e4qxD)
+var shg9D = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &ehg9D)
+var s0f2T = f("executionIdentifier", &i9DeY, nil, &t58, ks, &e0f2T)
+var sQDwP = s(&iQDwP, &mQDwP, nil, kT, &eQDwP)
+var s4ZTT = f("flowIdentifier", &iLoC0, nil, nil, ks, &e4ZTT)
+var sGoLG = f("flowAliasIdentifier", &icRBf, nil, nil, ks, &eGoLG)
+var sySUB = f("flowVersion", &io6Dg, nil, nil, ks, &eySUB)
+var s2zp3 = f("executionRoleArn", &ioo8V, nil, nil, ks, &e2zp3)
+var sTDeq = f("definition", &pString, nil, nil, ks, &eTDeq)
+var sj883 = f("customerEncryptionKeyArn", &iNyb9, nil, nil, ks, &ej883)
+var sool5 = s(&iool5, &mool5, nil, kT, &eool5)
+var sCw3t = f("flowIdentifier", &iLoC0, nil, &t58, ks, &eCw3t)
+var s1MEn = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &e1MEn)
+var siaaF = f("executionIdentifier", &i9DeY, nil, &t58, ks, &eiaaF)
+var s1Prs = s(&i1Prs, &m1Prs, nil, kT, &e1Prs)
+var sEKh9 = f("executionArn", &i9DeY, nil, nil, ks, &eEKh9)
+var sHLnl = f("status", &iVTCl, &mVTCl, nil, ke, &eHLnl)
+var snhjY = f("startedAt", &i3KHP, nil, &t49, kt, &enhjY)
+var szvE6 = f("endedAt", &i3KHP, nil, &t49, kt, &ezvE6)
+var sLmXb = f("errors", &iHycj, &mHycj, nil, kL, &eLmXb)
+var sntcY = f("flowAliasIdentifier", &icRBf, nil, nil, ks, &entcY)
+var su069 = f("flowIdentifier", &iLoC0, nil, nil, ks, &eu069)
+var sBBqU = f("flowVersion", &io6Dg, nil, nil, ks, &eBBqU)
+var syfVT = s(&iyfVT, &myfVT, nil, kT, &eyfVT)
+var saSxA = f("knowledgeBaseId", &iGE32, nil, &t58, ks, &eaSxA)
+var svQXo = f("dataSourceId", &iamWI, nil, &t58, ks, &evQXo)
+var sLMvI = f("documentId", &i1u4e, nil, nil, ks, &eLMvI)
+var sUnh4 = s(&iUnh4, &mUnh4, nil, kT, &eUnh4)
+var sdj7i = f("documentAcl", &iuBP1, &muBP1, &t37, kT, &edj7i)
+var sqrpf = s(&iqrpf, &mqrpf, nil, kT, &eqrpf)
+var saGLW = f("invocationIdentifier", &ifMY1, nil, nil, ks, &eaGLW)
+var sh3Vs = f("invocationStepId", &iSyfD, nil, &t58, ks, &eh3Vs)
+var s3uaG = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &e3uaG)
+var sGp0o = s(&iGp0o, &mGp0o, nil, kT, &eGp0o)
+var sIdKH = f("invocationStep", &iQXOG, &mQXOG, nil, kT, &eIdKH)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var sHoIW = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &eHoIW)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var sTeA3 = f("sessionId", &iSyfD, nil, nil, ks, &eTeA3)
+var sgjOR = f("sessionArn", &iMAhf, nil, nil, ks, &egjOR)
+var soW61 = f("sessionStatus", &i9xxh, &m9xxh, nil, ke, &eoW61)
+var ssH6h = f("createdAt", &i3KHP, nil, &t49, kt, &esH6h)
+var sNmaC = f("lastUpdatedAt", &i3KHP, nil, &t49, kt, &eNmaC)
+var st5Dc = f("sessionMetadata", &iEjMa, &mEjMa, nil, kM, &et5Dc)
+var slt5L = f("encryptionKeyArn", &iNyb9, nil, nil, ks, &elt5L)
+var su9mL = s(&iu9mL, &mu9mL, nil, kT, &eu9mL)
+var sNpCO = f("sessionState", &iTjZQ, &mTjZQ, nil, kT, &eNpCO)
+var sShQ3 = f("agentId", &ioQz9, nil, &t58, ks, &eShQ3)
+var s96Sz = f("agentAliasId", &iskeP, nil, &t58, ks, &e96Sz)
+var saPhX = f("sessionId", &im8VT, nil, &t58, ks, &eaPhX)
+var sEuTW = f("endSession", &pBoolean, nil, nil, kz, &eEuTW)
+var szLnc = f("enableTrace", &pBoolean, nil, nil, kz, &ezLnc)
+var sh4qs = f("inputText", &i2c9f, nil, &t37, ks, &eh4qs)
+var sVN0y = f("memoryId", &iModG, nil, nil, ks, &eVN0y)
+var s7YV8 = f("bedrockModelConfigurations", &iORpf, &mORpf, nil, kT, &e7YV8)
+var sUtFA = f("streamingConfigurations", &itb1K, &mtb1K, nil, kT, &eUtFA)
+var sn155 = f("promptCreationConfigurations", &iQnwg, &mQnwg, nil, kT, &en155)
+var sKbpb = f("sourceArn", &isZZM, nil, &t64, ks, &eKbpb)
+var sT82t = s(&iT82t, &mT82t, nil, kT, &eT82t)
+var s1bMV = f("completion", &iD1uL, &mD1uL, &t57, kU, &e1bMV)
+var sup70 = f("contentType", &ijFTx, nil, &t65, ks, &eup70)
+var sETCa = f("sessionId", &im8VT, nil, &t66, ks, &eETCa)
+var s1A0X = f("memoryId", &iModG, nil, &t67, ks, &e1A0X)
+var sj7XO = s(&ij7XO, &mj7XO, nil, kT, &ej7XO)
+var sBwZu = f("flowIdentifier", &iLoC0, nil, &t58, ks, &eBwZu)
+var s3TxM = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &e3TxM)
+var smE48 = f("inputs", &iAEaz, &mAEaz, nil, kL, &emE48)
+var sLrRJ = f("enableTrace", &pBoolean, nil, nil, kz, &eLrRJ)
+var sVGfm = f("modelPerformanceConfiguration", &i2fTm, &m2fTm, nil, kT, &eVGfm)
+var sA35j = f("executionId", &i75u7, nil, nil, ks, &eA35j)
+var sREIf = s(&iREIf, &mREIf, nil, kT, &eREIf)
+var sMAkP = f("responseStream", &iyvGY, &myvGY, &t57, kU, &eMAkP)
+var svjDh = f("executionId", &i75u7, nil, &t68, ks, &evjDh)
+var s9Ry2 = s(&i9Ry2, &m9Ry2, nil, kT, &e9Ry2)
+var s0rKv = f("customerEncryptionKeyArn", &iNyb9, nil, nil, ks, &e0rKv)
+var saIJ0 = f("foundationModel", &imyqi, nil, nil, ks, &eaIJ0)
+var sXRtL = f("instruction", &imIht, nil, &t37, ks, &eXRtL)
+var sMWR0 = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &eMWR0)
+var sQYnL = f("actionGroups", &isI2p, &msI2p, nil, kL, &eQYnL)
+var scWHk = f("knowledgeBases", &iXHUK, &mXHUK, nil, kL, &ecWHk)
+var sRkFO = f("guardrailConfiguration", &iUsEe, &mUsEe, nil, kT, &eRkFO)
+var sYIQC = f("promptOverrideConfiguration", &irAex, &mrAex, &t37, kT, &eYIQC)
+var sl9so = f("agentCollaboration", &iGOVO, &mGOVO, nil, ke, &el9so)
+var soMcz = f("collaboratorConfigurations", &iBMKG, &mBMKG, nil, kL, &eoMcz)
+var sn1mI = f("agentName", &iLDAO, nil, &t37, ks, &en1mI)
+var sprnc = f("sessionId", &im8VT, nil, &t58, ks, &eprnc)
+var sQ3Nn = f("endSession", &pBoolean, nil, nil, kz, &eQ3Nn)
+var sbYwb = f("enableTrace", &pBoolean, nil, nil, kz, &ebYwb)
+var sWU5Y = f("inputText", &i2c9f, nil, &t37, ks, &eWU5Y)
+var sMzok = f("streamingConfigurations", &itb1K, &mtb1K, nil, kT, &eMzok)
+var saPhm = f("promptCreationConfigurations", &iQnwg, &mQnwg, nil, kT, &eaPhm)
+var spKRN = f("inlineSessionState", &iDz5n, &mDz5n, nil, kT, &epKRN)
+var sPRz0 = f("collaborators", &iT5zA, &mT5zA, nil, kL, &ePRz0)
+var sYpRG = f("bedrockModelConfigurations", &i6HRA, &m6HRA, nil, kT, &eYpRG)
+var sQxxG = f("orchestrationType", &i7EKS, &m7EKS, nil, ke, &eQxxG)
+var sfti2 = f("customOrchestration", &iHX5k, &mHX5k, nil, kT, &efti2)
+var skyDv = s(&ikyDv, &mkyDv, nil, kT, &ekyDv)
+var sWc6H = f("completion", &idvKK, &mdvKK, &t57, kU, &eWc6H)
+var sP6vr = f("contentType", &ijFTx, nil, &t65, ks, &eP6vr)
+var shAn9 = f("sessionId", &im8VT, nil, &t66, ks, &ehAn9)
+var silXj = s(&iilXj, &milXj, nil, kT, &eilXj)
+var s8YAm = f("flowIdentifier", &iLoC0, nil, &t58, ks, &e8YAm)
+var sg0G1 = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &eg0G1)
+var sBuV1 = f("executionIdentifier", &i9DeY, nil, &t58, ks, &eBuV1)
+var slMZa = f("maxResults", &iXYwW, nil, &t69, ki, &elMZa)
+var sZmqo = f("nextToken", &iEW8R, nil, &t61, ks, &eZmqo)
+var sxRzY = f("eventType", &iFn09, &mFn09, &t70, ke, &exRzY)
+var sQYau = s(&iQYau, &mQYau, nil, kT, &eQYau)
+var sT7t2 = f("flowExecutionEvents", &iO1OW, &mO1OW, nil, kL, &eT7t2)
+var sjPbm = f("nextToken", &iEW8R, nil, nil, ks, &ejPbm)
+var sIrwE = s(&iIrwE, &mIrwE, nil, kT, &eIrwE)
+var s0jsn = f("flowIdentifier", &iLoC0, nil, &t58, ks, &e0jsn)
+var s8IE3 = f("flowAliasIdentifier", &icRBf, nil, &t71, ks, &e8IE3)
+var swwJ2 = f("maxResults", &iXYwW, nil, &t69, ki, &ewwJ2)
+var svfIH = f("nextToken", &iEW8R, nil, &t61, ks, &evfIH)
+var smv8B = s(&imv8B, &mmv8B, nil, kT, &emv8B)
+var sgrWx = f("flowExecutionSummaries", &icVHC, &mcVHC, nil, kL, &egrWx)
+var sMVxA = f("nextToken", &iEW8R, nil, nil, ks, &eMVxA)
+var salBI = s(&ialBI, &malBI, nil, kT, &ealBI)
+var svIyl = f("nextToken", &iEW8R, nil, &t61, ks, &evIyl)
+var sEEl2 = f("maxResults", &iXYwW, nil, &t69, ki, &eEEl2)
+var ss0nx = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &es0nx)
+var sVicS = s(&iVicS, &mVicS, nil, kT, &eVicS)
+var s1ny1 = f("invocationSummaries", &irqUg, &mrqUg, nil, kL, &e1ny1)
+var s8Nt4 = f("nextToken", &iEW8R, nil, nil, ks, &e8Nt4)
+var scdok = s(&icdok, &mcdok, nil, kT, &ecdok)
+var s7qbv = f("invocationIdentifier", &ifMY1, nil, nil, ks, &e7qbv)
+var sh5Hk = f("nextToken", &iEW8R, nil, &t61, ks, &eh5Hk)
+var sOLRD = f("maxResults", &iXYwW, nil, &t69, ki, &eOLRD)
+var s1MYC = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &e1MYC)
+var s5IiJ = s(&i5IiJ, &m5IiJ, nil, kT, &e5IiJ)
+var smK2O = f("invocationStepSummaries", &iAJAW, &mAJAW, nil, kL, &emK2O)
+var stbIL = f("nextToken", &iEW8R, nil, nil, ks, &etbIL)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var sdMrb = f("maxResults", &iXYwW, nil, &t69, ki, &edMrb)
+var sJJUr = f("nextToken", &iEW8R, nil, &t61, ks, &eJJUr)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var suml2 = f("sessionSummaries", &i1lrN, &m1lrN, nil, kL, &euml2)
+var s2Z79 = f("nextToken", &iEW8R, nil, nil, ks, &e2Z79)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iBwEF, nil, &t58, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sk8I8 = s(&ik8I8, &mk8I8, nil, kT, &ek8I8)
+var shYES = f("input", &idbX3, &mdbX3, nil, kU, &ehYES)
+var sZ9F0 = f("targetModelId", &pString, nil, nil, ks, &eZ9F0)
+var skkG4 = s(&ikkG4, &mkkG4, nil, kT, &ekkG4)
+var sklFU = f("optimizedPrompt", &iiRxM, &miRxM, &t57, kU, &eklFU)
+var seXzE = s(&ieXzE, &meXzE, nil, kT, &eeXzE)
+var sFgHq = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &eFgHq)
+var ss9bM = f("invocationIdentifier", &ifMY1, nil, nil, ks, &es9bM)
+var sK5HK = f("invocationStepTime", &i3KHP, nil, &t49, kt, &eK5HK)
+var sUwpW = f("payload", &iTzub, &mTzub, nil, kU, &eUwpW)
+var smDQM = f("invocationStepId", &iSyfD, nil, nil, ks, &emDQM)
+var s9vZQ = s(&i9vZQ, &m9vZQ, nil, kT, &e9vZQ)
+var sxofv = f("invocationStepId", &iSyfD, nil, nil, ks, &exofv)
+var s81Gl = s(&i81Gl, &m81Gl, nil, kT, &e81Gl)
+var szMMS = f("queries", &ii8J1, &mi8J1, &t37, kL, &ezMMS)
+var sGHbE = f("sources", &ipMms, &mpMms, &t37, kL, &eGHbE)
+var s08nb = f("rerankingConfiguration", &iZrrE, &mZrrE, nil, kT, &e08nb)
+var sfHPm = f("nextToken", &iEW8R, nil, nil, ks, &efHPm)
+var sTfuR = s(&iTfuR, &mTfuR, nil, kT, &eTfuR)
+var sdNgY = f("results", &iOiRG, &mOiRG, nil, kL, &edNgY)
+var sK83Z = f("nextToken", &iEW8R, nil, nil, ks, &eK83Z)
+var s1GQ5 = s(&i1GQ5, &m1GQ5, nil, kT, &e1GQ5)
+var sZzCw = f("sessionId", &im8VT, nil, nil, ks, &eZzCw)
+var srSRu = f("input", &iqdv2, &mqdv2, &t37, kT, &erSRu)
+var sg6pL = f("retrieveAndGenerateConfiguration", &ia8eW, &ma8eW, nil, kT, &eg6pL)
+var s85tu = f("sessionConfiguration", &iJiCa, &mJiCa, nil, kT, &e85tu)
+var s8DEI = f("userContext", &i85r6, &m85r6, &t37, kT, &e8DEI)
+var semJZ = s(&iemJZ, &memJZ, nil, kT, &eemJZ)
+var suu4g = f("sessionId", &im8VT, nil, nil, ks, &euu4g)
+var s1bpu = f("output", &iOyIP, &mOyIP, &t37, kT, &e1bpu)
+var snAha = f("citations", &i1kez, &m1kez, nil, kL, &enAha)
+var s517w = f("guardrailAction", &igxh5, &mgxh5, nil, ke, &e517w)
+var sr1UW = s(&ir1UW, &mr1UW, nil, kT, &er1UW)
+var sou1a = f("sessionId", &im8VT, nil, nil, ks, &eou1a)
+var sdGk9 = f("input", &iqdv2, &mqdv2, &t37, kT, &edGk9)
+var skS2j = f("retrieveAndGenerateConfiguration", &ia8eW, &ma8eW, nil, kT, &ekS2j)
+var sbjh8 = f("sessionConfiguration", &iJiCa, &mJiCa, nil, kT, &ebjh8)
+var sSnTn = f("userContext", &i85r6, &m85r6, &t37, kT, &eSnTn)
+var sPH2B = s(&iPH2B, &mPH2B, nil, kT, &ePH2B)
+var sLwrl = f("stream", &iYyc4, &mYyc4, &t57, kU, &eLwrl)
+var sARt9 = f("sessionId", &im8VT, nil, &t72, ks, &eARt9)
+var sCulO = s(&iCulO, &mCulO, nil, kT, &eCulO)
+var sm1Sx = f("knowledgeBaseId", &iGE32, nil, &t58, ks, &em1Sx)
+var ssPCn = f("retrievalQuery", &i81Vn, &m81Vn, &t37, kT, &esPCn)
+var sMtYv = f("retrievalConfiguration", &izJdS, &mzJdS, nil, kT, &eMtYv)
+var snxfH = f("guardrailConfiguration", &ii2km, &mi2km, nil, kT, &enxfH)
+var sD9Zk = f("nextToken", &iEW8R, nil, nil, ks, &eD9Zk)
+var sb6nc = f("userContext", &i85r6, &m85r6, &t37, kT, &eb6nc)
+var sitWE = s(&iitWE, &mitWE, nil, kT, &eitWE)
+var syVq3 = f("retrievalResults", &iXQEo, &mXQEo, &t37, kL, &eyVq3)
+var sTNwA = f("guardrailAction", &igxh5, &mgxh5, nil, ke, &eTNwA)
+var sEkKQ = f("nextToken", &iEW8R, nil, nil, ks, &eEkKQ)
+var sf1me = s(&if1me, &mf1me, nil, kT, &ef1me)
+var sGaTC = f("flowIdentifier", &iLoC0, nil, &t58, ks, &eGaTC)
+var sKhcr = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &eKhcr)
+var sJE07 = f("flowExecutionName", &iuHEm, nil, nil, ks, &eJE07)
+var svws6 = f("inputs", &iAEaz, &mAEaz, nil, kL, &evws6)
+var swLP1 = f("modelPerformanceConfiguration", &i2fTm, &m2fTm, nil, kT, &ewLP1)
+var sAgY9 = s(&iAgY9, &mAgY9, nil, kT, &eAgY9)
+var st30D = f("executionArn", &i9DeY, nil, nil, ks, &et30D)
+var sz20X = s(&iz20X, &mz20X, nil, kT, &ez20X)
+var sRGbL = f("flowIdentifier", &iLoC0, nil, &t58, ks, &eRGbL)
+var sBIy7 = f("flowAliasIdentifier", &icRBf, nil, &t58, ks, &eBIy7)
+var sF5cR = f("executionIdentifier", &i9DeY, nil, &t58, ks, &eF5cR)
+var sTA4I = s(&iTA4I, &mTA4I, nil, kT, &eTA4I)
+var sL6XD = f("executionArn", &i9DeY, nil, nil, ks, &eL6XD)
+var sDr84 = f("status", &iVTCl, &mVTCl, nil, ke, &eDr84)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iBwEF, nil, &t58, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iBwEF, nil, &t58, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t73, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sGs4g = s(&iGs4g, &mGs4g, nil, kT, &eGs4g)
+var sD83n = f("sessionMetadata", &iEjMa, &mEjMa, nil, kM, &eD83n)
+var sm7LQ = f("sessionIdentifier", &iOqgk, nil, &t58, ks, &em7LQ)
+var sNCvd = s(&iNCvd, &mNCvd, nil, kT, &eNCvd)
+var saU2z = f("sessionId", &iSyfD, nil, nil, ks, &eaU2z)
+var sI1ya = f("sessionArn", &iMAhf, nil, nil, ks, &eI1ya)
+var s9XND = f("sessionStatus", &i9xxh, &m9xxh, nil, ke, &e9XND)
+var suqRH = f("createdAt", &i3KHP, nil, &t49, kt, &euqRH)
+var sRxEi = f("lastUpdatedAt", &i3KHP, nil, &t49, kt, &eRxEi)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sNE5L = f("member", &iKqRX, &mKqRX, &t37, kU, &eNE5L)
+}
+
+var AgenticRetrieveStream = &sfY2F
+
+var CheckIngestedDocumentAcl = &sdyTy
+
+var CreateInvocation = &sHLL3
+
+var CreateSession = &srwZs
+
+var DeleteAgentMemory = &st2oS
+
+var DeleteSession = &sSmbj
+
+var EndSession = &sjBDA
+
+var GenerateQuery = &sblau
+
+var GetAgentMemory = &ssx4N
+
+var GetDocumentContent = &sRJsN
+
+var GetExecutionFlowSnapshot = &sLeOk
+
+var GetFlowExecution = &sZpbe
+
+var GetIngestedDocumentAcl = &s0uDO
+
+var GetInvocationStep = &s329U
+
+var GetSession = &sdSlP
+
+var InvokeAgent = &sHcpN
+
+var InvokeFlow = &sx8OA
+
+var InvokeInlineAgent = &s9pym
+
+var ListFlowExecutionEvents = &suTTw
+
+var ListFlowExecutions = &sLQ8S
+
+var ListInvocations = &sobhz
+
+var ListInvocationSteps = &sBgtM
+
+var ListSessions = &sR5oh
+
+var ListTagsForResource = &sM9Sf
+
+var OptimizePrompt = &sGuMo
+
+var PutInvocationStep = &sNsJZ
+
+var Rerank = &sDaaX
+
+var Retrieve = &sZAAE
+
+var RetrieveAndGenerate = &sY7Js
+
+var RetrieveAndGenerateStream = &skjHo
+
+var StartFlowExecution = &s2sQJ
+
+var StopFlowExecution = &s7BMW
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateSession = &sGZaG
+
+var _AmazonBedrockAgentRunTimeService = &slLgY
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ActionGroupExecutor = &sArbH
+var ActionGroupExecutor_lambda = &sighU
+var ActionGroupExecutor_customControl = &sEjhJ
+
+var ActionGroupInvocationInput = &sWEff
+var ActionGroupInvocationInput_actionGroupName = &s0uQz
+var ActionGroupInvocationInput_verb = &sLae7
+var ActionGroupInvocationInput_apiPath = &suemK
+var ActionGroupInvocationInput_parameters = &seEdL
+var ActionGroupInvocationInput_requestBody = &sk8aa
+var ActionGroupInvocationInput_function = &snipK
+var ActionGroupInvocationInput_executionType = &s3s7l
+var ActionGroupInvocationInput_invocationId = &sXftS
+
+var ActionGroupInvocationOutput = &sQl96
+var ActionGroupInvocationOutput_text = &sDMVH
+var ActionGroupInvocationOutput_metadata = &s3FYk
+
+var _ActionGroupName = &s025W
+
+var _ActionGroupOutputString = &sZxPt
+
+var ActionGroupSignature = &skAu0
+var ActionGroupSignature_AMAZON_USERINPUT = &smizi
+var ActionGroupSignature_AMAZON_CODEINTERPRETER = &stakF
+var ActionGroupSignature_ANTHROPIC_COMPUTER = &s5qUB
+var ActionGroupSignature_ANTHROPIC_BASH = &siqFc
+var ActionGroupSignature_ANTHROPIC_TEXTEDITOR = &s2nxj
+
+var _ActionGroupSignatureParams = &sHVup
+var _ActionGroupSignatureParams_key = &scHAa
+var _ActionGroupSignatureParams_value = &sLsbk
+
+var ActionInvocationType = &sRoTM
+var ActionInvocationType_RESULT = &syXLB
+var ActionInvocationType_USER_CONFIRMATION = &saqgL
+var ActionInvocationType_USER_CONFIRMATION_AND_RESULT = &sKO4W
+
+var _AdditionalModelRequestFields = &smVfQ
+var _AdditionalModelRequestFields_key = &s4tyj
+var _AdditionalModelRequestFields_value = &sqyol
+
+var _AdditionalModelRequestFieldsKey = &sM1ZK
+
+var _AdditionalModelRequestFieldsValue = &sXRK8
+
+var AgentActionGroup = &sc3O3
+var AgentActionGroup_actionGroupName = &spz4J
+var AgentActionGroup_description = &sJkHG
+var AgentActionGroup_parentActionGroupSignature = &sZ5Vl
+var AgentActionGroup_actionGroupExecutor = &sj9BT
+var AgentActionGroup_apiSchema = &s5Xel
+var AgentActionGroup_functionSchema = &sSdLI
+var AgentActionGroup_parentActionGroupSignatureParams = &suEve
+
+var _AgentActionGroups = &ssI2p
+var _AgentActionGroups_member = &s10aW
+
+var _AgentAliasArn = &sa4ZQ
+
+var _AgentAliasId = &sskeP
+
+var AgentCollaboration = &sGOVO
+var AgentCollaboration_SUPERVISOR = &sh9Zh
+var AgentCollaboration_SUPERVISOR_ROUTER = &sW2aM
+var AgentCollaboration_DISABLED = &sos5P
+
+var AgentCollaboratorInputPayload = &s7LvB
+var AgentCollaboratorInputPayload_type = &sau7R
+var AgentCollaboratorInputPayload_text = &sHu1E
+var AgentCollaboratorInputPayload_returnControlResults = &sXRcQ
+
+var AgentCollaboratorInvocationInput = &ssspV
+var AgentCollaboratorInvocationInput_agentCollaboratorName = &s6w93
+var AgentCollaboratorInvocationInput_agentCollaboratorAliasArn = &smpdw
+var AgentCollaboratorInvocationInput_input = &si3nq
+
+var AgentCollaboratorInvocationOutput = &sBEJa
+var AgentCollaboratorInvocationOutput_agentCollaboratorName = &sAoOI
+var AgentCollaboratorInvocationOutput_agentCollaboratorAliasArn = &s18Cn
+var AgentCollaboratorInvocationOutput_output = &sRT0Z
+var AgentCollaboratorInvocationOutput_metadata = &s7v2J
+
+var AgentCollaboratorOutputPayload = &scuuI
+var AgentCollaboratorOutputPayload_type = &srtk1
+var AgentCollaboratorOutputPayload_text = &sp0Cw
+var AgentCollaboratorOutputPayload_returnControlPayload = &scbbr
+
+var _AgentCollaboratorPayloadString = &sfe2I
+
+var _AgentCoreMemoryActorId = &sZKiL
+
+var _AgentCoreMemoryId = &sxktG
+
+var _AgentCoreMemorySessionId = &sDLmu
+
+var AgenticRetrieveAction = &s2fLd
+var AgenticRetrieveAction_retrieve = &ss7lI
+var AgenticRetrieveAction_fullDocumentExpansion = &ssXLH
+var AgenticRetrieveAction_memoryRetrieve = &suktB
+var AgenticRetrieveAction_codeExecution = &svhj6
+
+var AgenticRetrieveActionDetails = &s7Rdy
+var AgenticRetrieveActionDetails_inputQuery = &sdmEY
+var AgenticRetrieveActionDetails_sourceRetrievers = &sjwqY
+
+var _AgenticRetrieveActions = &soSXs
+var _AgenticRetrieveActions_member = &sK0xq
+
+var AgenticRetrieveAppliedInstruction = &snlO3
+var AgenticRetrieveAppliedInstruction_id = &soCx0
+var AgenticRetrieveAppliedInstruction_version = &sNu8a
+
+var AgenticRetrieveBedrockGuardrailConfiguration = &s1pvO
+var AgenticRetrieveBedrockGuardrailConfiguration_guardrailId = &sr7c3
+var AgenticRetrieveBedrockGuardrailConfiguration_guardrailVersion = &sRCrd
+
+var AgenticRetrieveBedrockRerankingConfiguration = &suOWh
+var AgenticRetrieveBedrockRerankingConfiguration_modelConfiguration = &saqBP
+
+var AgenticRetrieveBedrockRerankingModelConfiguration = &s74l0
+var AgenticRetrieveBedrockRerankingModelConfiguration_modelArn = &sU5xy
+
+var AgenticRetrieveCitation = &s2coo
+var AgenticRetrieveCitation_startIndex = &scecp
+var AgenticRetrieveCitation_endIndex = &s97dl
+var AgenticRetrieveCitation_references = &sFDpy
+
+var _AgenticRetrieveCitationList = &srSd2
+var _AgenticRetrieveCitationList_member = &sWogX
+
+var AgenticRetrieveCitationReference = &sKVNv
+var AgenticRetrieveCitationReference_resultIndex = &sDVI2
+
+var _AgenticRetrieveCitationReferenceList = &sO7jq
+var _AgenticRetrieveCitationReferenceList_member = &sUVCI
+
+var AgenticRetrieveCodeExecutionDetails = &s2LCC
+var AgenticRetrieveCodeExecutionDetails_documents = &sYdow
+
+var AgenticRetrieveCodeExecutionDocument = &syQg2
+var AgenticRetrieveCodeExecutionDocument_documentId = &s2Fgx
+var AgenticRetrieveCodeExecutionDocument_sourceRetriever = &s6a0M
+
+var _AgenticRetrieveCodeExecutionDocumentList = &sRrKc
+var _AgenticRetrieveCodeExecutionDocumentList_member = &sG19B
+
+var AgenticRetrieveConfiguration = &sPARO
+var AgenticRetrieveConfiguration_foundationModelType = &sC5en
+var AgenticRetrieveConfiguration_foundationModelConfiguration = &swvys
+var AgenticRetrieveConfiguration_rerankingModelType = &s0vzy
+var AgenticRetrieveConfiguration_rerankingConfiguration = &s1bY8
+var AgenticRetrieveConfiguration_maxAgentIteration = &s3TKH
+
+var AgenticRetrieveFailure = &syqrV
+var AgenticRetrieveFailure_message = &sn7qS
+
+var _AgenticRetrieveFailures = &s9bcn
+var _AgenticRetrieveFailures_member = &ss1id
+
+var AgenticRetrieveFullDocExpansionDetails = &sArab
+var AgenticRetrieveFullDocExpansionDetails_documentId = &sYXi7
+var AgenticRetrieveFullDocExpansionDetails_sourceRetriever = &suPjb
+
+var AgenticRetrieveGeneratedResponse = &sP1OQ
+var AgenticRetrieveGeneratedResponse_answer = &sZCfH
+var AgenticRetrieveGeneratedResponse_citations = &si5TS
+
+var AgenticRetrieveGuardrailWarning = &shiUY
+var AgenticRetrieveGuardrailWarning_id = &sbdag
+var AgenticRetrieveGuardrailWarning_version = &scfrB
+var AgenticRetrieveGuardrailWarning_action = &sae9l
+var AgenticRetrieveGuardrailWarning_message = &s1AbL
+
+var AgenticRetrieveInstructionConfiguration = &svwiU
+var AgenticRetrieveInstructionConfiguration_retrievalInstructionId = &sEhzs
+var AgenticRetrieveInstructionConfiguration_version = &sCNCr
+
+var AgenticRetrieveMemoryConfiguration = &s1tEy
+var AgenticRetrieveMemoryConfiguration_memoryId = &sYVEQ
+var AgenticRetrieveMemoryConfiguration_sessionBinding = &s0Qjy
+var AgenticRetrieveMemoryConfiguration_retrievalConfigs = &sxde4
+var AgenticRetrieveMemoryConfiguration_persistenceMode = &smnPh
+
+var AgenticRetrieveMemoryMetadataFilter = &sE3dK
+var AgenticRetrieveMemoryMetadataFilter_left = &sNIJY
+var AgenticRetrieveMemoryMetadataFilter_operator = &sPT9o
+var AgenticRetrieveMemoryMetadataFilter_right = &sJOJ6
+
+var AgenticRetrieveMemoryMetadataFilterLeft = &sCF7O
+var AgenticRetrieveMemoryMetadataFilterLeft_metadataKey = &sCu4P
+
+var _AgenticRetrieveMemoryMetadataFilterList = &s4krE
+var _AgenticRetrieveMemoryMetadataFilterList_member = &svi59
+
+var AgenticRetrieveMemoryMetadataFilterOperator = &snCuG
+var AgenticRetrieveMemoryMetadataFilterOperator_EQUALS_TO = &sIv3X
+var AgenticRetrieveMemoryMetadataFilterOperator_EXISTS = &soPej
+var AgenticRetrieveMemoryMetadataFilterOperator_NOT_EXISTS = &sgjnY
+var AgenticRetrieveMemoryMetadataFilterOperator_BEFORE = &scIaS
+var AgenticRetrieveMemoryMetadataFilterOperator_AFTER = &ssQ6m
+var AgenticRetrieveMemoryMetadataFilterOperator_CONTAINS = &sdyaY
+var AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN = &sN34J
+var AgenticRetrieveMemoryMetadataFilterOperator_GREATER_THAN_OR_EQUALS = &sBuMo
+var AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN = &siI6J
+var AgenticRetrieveMemoryMetadataFilterOperator_LESS_THAN_OR_EQUALS = &sohJ3
+
+var AgenticRetrieveMemoryMetadataFilterRight = &s1s2F
+var AgenticRetrieveMemoryMetadataFilterRight_metadataValue = &s1L2z
+
+var _AgenticRetrieveMemoryMetadataKey = &sCYJh
+
+var _AgenticRetrieveMemoryMetadataStringList = &srN4B
+var _AgenticRetrieveMemoryMetadataStringList_member = &s1HD7
+
+var _AgenticRetrieveMemoryMetadataStringListItem = &sIsvL
+
+var _AgenticRetrieveMemoryMetadataStringValue = &sp2Kb
+
+var AgenticRetrieveMemoryMetadataValue = &sxUqZ
+var AgenticRetrieveMemoryMetadataValue_stringValue = &s0KfR
+var AgenticRetrieveMemoryMetadataValue_numberValue = &suV1T
+var AgenticRetrieveMemoryMetadataValue_stringListValue = &sxScL
+var AgenticRetrieveMemoryMetadataValue_dateTimeValue = &s8GJs
+
+var AgenticRetrieveMemoryPersistenceMode = &s3m4L
+var AgenticRetrieveMemoryPersistenceMode_DEFAULT = &su7ja
+var AgenticRetrieveMemoryPersistenceMode_NONE = &sS1Ic
+
+var AgenticRetrieveMemoryRetrievalConfig = &sTYRR
+var AgenticRetrieveMemoryRetrievalConfig_namespace = &sVtNc
+var AgenticRetrieveMemoryRetrievalConfig_namespacePath = &sAsu9
+var AgenticRetrieveMemoryRetrievalConfig_strategyId = &sMtje
+var AgenticRetrieveMemoryRetrievalConfig_metadataFilters = &sUoa0
+
+var _AgenticRetrieveMemoryRetrievalConfigList = &sZjV5
+var _AgenticRetrieveMemoryRetrievalConfigList_member = &smNEB
+
+var AgenticRetrieveMemoryRetrieveDetails = &srKyW
+var AgenticRetrieveMemoryRetrieveDetails_inputQuery = &sQ1Yf
+var AgenticRetrieveMemoryRetrieveDetails_memoryId = &sdGQP
+var AgenticRetrieveMemoryRetrieveDetails_namespace = &s62ul
+var AgenticRetrieveMemoryRetrieveDetails_namespacePath = &sveKS
+var AgenticRetrieveMemoryRetrieveDetails_strategyId = &sqEwS
+
+var AgenticRetrieveMemorySessionBinding = &sS6Gr
+var AgenticRetrieveMemorySessionBinding_actorId = &sxsc2
+var AgenticRetrieveMemorySessionBinding_sessionId = &sm6HL
+
+var AgenticRetrieveMessage = &skK7H
+var AgenticRetrieveMessage_content = &sdD6M
+var AgenticRetrieveMessage_role = &sw3tV
+
+var AgenticRetrieveMessageContent = &s1qWB
+var AgenticRetrieveMessageContent_text = &sg2jw
+
+var _AgenticRetrieveMessages = &s3Uds
+var _AgenticRetrieveMessages_member = &s7ouf
+
+var _AgenticRetrieveMetadata = &sYXb4
+var _AgenticRetrieveMetadata_key = &sQeHh
+var _AgenticRetrieveMetadata_value = &s4Kt2
+
+var AgenticRetrievePolicyConfiguration = &sbI3W
+var AgenticRetrievePolicyConfiguration_bedrockGuardrailConfiguration = &s4uww
+
+var AgenticRetriever = &sDlvp
+var AgenticRetriever_description = &sVO1l
+var AgenticRetriever_configuration = &sTNcn
+
+var AgenticRetrieveRerankingConfiguration = &s6yN2
+var AgenticRetrieveRerankingConfiguration_type = &sCUQe
+var AgenticRetrieveRerankingConfiguration_bedrockRerankingConfiguration = &slYbF
+
+var AgenticRetrieveRerankingConfigurationType = &s5JJA
+var AgenticRetrieveRerankingConfigurationType_BEDROCK_RERANKING_MODEL = &sgr2c
+
+var AgenticRetrieveRerankingModelType = &sHCgr
+var AgenticRetrieveRerankingModelType_CUSTOM = &stXOh
+var AgenticRetrieveRerankingModelType_MANAGED = &soaqm
+var AgenticRetrieveRerankingModelType_NONE = &s4FF9
+
+var AgenticRetrieveResponseEvent = &szNcK
+var AgenticRetrieveResponseEvent_text = &s6GxF
+
+var AgenticRetrieveResultEvent = &sUZOa
+var AgenticRetrieveResultEvent_results = &syOwI
+var AgenticRetrieveResultEvent_generatedResponse = &sSvPU
+var AgenticRetrieveResultEvent_nextToken = &sqDTr
+
+var AgenticRetrieveResultItem = &sramZ
+var AgenticRetrieveResultItem_content = &s8HK1
+var AgenticRetrieveResultItem_metadata = &sC8Vn
+var AgenticRetrieveResultItem_sourceRetriever = &sttpw
+
+var _AgenticRetrieveResults = &sFnig
+var _AgenticRetrieveResults_member = &stVPh
+
+var _AgenticRetrievers = &sjNAP
+var _AgenticRetrievers_member = &sj24z
+
+var AgenticRetrieveSourceMetadata = &s9d6j
+var AgenticRetrieveSourceMetadata_identifier = &s3Xh1
+var AgenticRetrieveSourceMetadata_retrievalType = &si7wT
+
+var _AgenticRetrieveSourceMetadataList = &sKIHm
+var _AgenticRetrieveSourceMetadataList_member = &sRDwB
+
+var AgenticRetrieveSourceRetriever = &sC3su
+var AgenticRetrieveSourceRetriever_identifier = &sSwQM
+
+var _AgenticRetrieveSourceRetrieverList = &sbXrX
+var _AgenticRetrieveSourceRetrieverList_member = &saqPP
+
+var AgenticRetrieveStatus = &sC1vO
+var AgenticRetrieveStatus_IN_PROGRESS = &sJpuI
+var AgenticRetrieveStatus_SUCCEEDED = &s6hBr
+var AgenticRetrieveStatus_FAILED = &slKeZ
+
+var AgenticRetrieveStep = &sCbnF
+var AgenticRetrieveStep_PLANNING = &syQZv
+var AgenticRetrieveStep_RETRIEVAL = &s1z9h
+var AgenticRetrieveStep_SPECULATIVE_RETRIEVAL = &s2qGc
+var AgenticRetrieveStep_FULL_DOCUMENT_EXPANSION = &sv3Oi
+var AgenticRetrieveStep_SESSION_HISTORY_LOAD = &sGn8X
+var AgenticRetrieveStep_CODE_EXECUTION = &sbO1j
+
+var AgenticRetrieveStreamResponseOutput = &s2Lle
+var AgenticRetrieveStreamResponseOutput_result = &sTL1D
+var AgenticRetrieveStreamResponseOutput_traceEvent = &sIheX
+var AgenticRetrieveStreamResponseOutput_responseEvent = &sHtJy
+var AgenticRetrieveStreamResponseOutput_internalServerException = &sNz1c
+var AgenticRetrieveStreamResponseOutput_validationException = &sigmx
+var AgenticRetrieveStreamResponseOutput_resourceNotFoundException = &stTTj
+var AgenticRetrieveStreamResponseOutput_serviceQuotaExceededException = &s68xC
+var AgenticRetrieveStreamResponseOutput_throttlingException = &s5oAr
+var AgenticRetrieveStreamResponseOutput_accessDeniedException = &sj5C1
+var AgenticRetrieveStreamResponseOutput_conflictException = &sHJxS
+var AgenticRetrieveStreamResponseOutput_dependencyFailedException = &spB6M
+var AgenticRetrieveStreamResponseOutput_badGatewayException = &sGDMB
+
+var AgenticRetrieveTraceEvent = &sDJ76
+var AgenticRetrieveTraceEvent_id = &sMTdi
+var AgenticRetrieveTraceEvent_timestamp = &s3cC5
+var AgenticRetrieveTraceEvent_attributes = &suQMv
+
+var AgenticRetrieveTraceEventAttributes = &sNxB5
+var AgenticRetrieveTraceEventAttributes_step = &sCb6j
+var AgenticRetrieveTraceEventAttributes_status = &sRnNr
+var AgenticRetrieveTraceEventAttributes_message = &sfRIW
+var AgenticRetrieveTraceEventAttributes_actions = &sHfDS
+var AgenticRetrieveTraceEventAttributes_warnings = &s1FuK
+var AgenticRetrieveTraceEventAttributes_failures = &s1ZuQ
+var AgenticRetrieveTraceEventAttributes_retrievalMetadata = &souQz
+var AgenticRetrieveTraceEventAttributes_retrievalResponse = &sO1MQ
+var AgenticRetrieveTraceEventAttributes_appliedInstruction = &sBj5n
+
+var AgenticRetrieveTraceResultItem = &s0WK3
+var AgenticRetrieveTraceResultItem_content = &szsj2
+var AgenticRetrieveTraceResultItem_metadata = &sUlTv
+var AgenticRetrieveTraceResultItem_sourceRetriever = &ssqLl
+
+var _AgenticRetrieveTraceResults = &scZ1s
+var _AgenticRetrieveTraceResults_member = &sEeJP
+
+var AgenticRetrieveType = &sfHcE
+var AgenticRetrieveType_BEDROCK_KNOWLEDGE_BASE = &sZa3f
+var AgenticRetrieveType_BEDROCK_AGENT_CORE_MEMORY = &sKzjM
+
+var AgenticRetrieveWarning = &sSaDY
+var AgenticRetrieveWarning_message = &syjib
+var AgenticRetrieveWarning_guardrail = &sThoc
+
+var AgenticRetrieveWarningMessage = &sblyh
+var AgenticRetrieveWarningMessage_message = &sETvd
+
+var _AgenticRetrieveWarnings = &synqM
+var _AgenticRetrieveWarnings_member = &sJoOJ
+
+var _AgentId = &soQz9
+
+var _AgentTraces = &svBck
+var _AgentTraces_member = &sZhOR
+
+var _AgentVersion = &sNugr
+
+var AnalyzePromptEvent = &scVVa
+var AnalyzePromptEvent_message = &s1nxK
+
+var _ApiContentMap = &s4jZG
+var _ApiContentMap_key = &sO3hq
+var _ApiContentMap_value = &sehBi
+
+var ApiInvocationInput = &spmA2
+var ApiInvocationInput_actionGroup = &saYFS
+var ApiInvocationInput_httpMethod = &sCxxx
+var ApiInvocationInput_apiPath = &sXanJ
+var ApiInvocationInput_parameters = &sclz9
+var ApiInvocationInput_requestBody = &svxuN
+var ApiInvocationInput_actionInvocationType = &syFt8
+var ApiInvocationInput_agentId = &svmmv
+var ApiInvocationInput_collaboratorName = &s0UTr
+
+var ApiParameter = &sN6oy
+var ApiParameter_name = &sx31C
+var ApiParameter_type = &s1YiC
+var ApiParameter_value = &sNnAa
+
+var _ApiParameters = &sLlBK
+var _ApiParameters_member = &sDIM6
+
+var _ApiPath = &ssFCc
+
+var ApiRequestBody = &sSyWp
+var ApiRequestBody_content = &sCYQv
+
+var ApiResult = &smUhs
+var ApiResult_actionGroup = &sxqIX
+var ApiResult_httpMethod = &sBIS2
+var ApiResult_apiPath = &srYje
+var ApiResult_confirmationState = &s6cpS
+var ApiResult_responseState = &sKttw
+var ApiResult_httpStatusCode = &sO2uB
+var ApiResult_responseBody = &s294D
+var ApiResult_agentId = &smWsA
+
+var APISchema = &s26gN
+var APISchema_s3 = &s3Ip6
+var APISchema_payload = &sMzB3
+
+var AttributeType = &sOgqL
+var AttributeType_STRING = &shEha
+var AttributeType_NUMBER = &s9KNT
+var AttributeType_BOOLEAN = &senzG
+var AttributeType_STRING_LIST = &sMFjS
+
+var Attribution = &sCewY
+var Attribution_citations = &spnu2
+
+var AudioSegment = &sn9cU
+var AudioSegment_s3Uri = &sr6TV
+var AudioSegment_transcription = &s6aZD
+
+var _AWSResourceARN = &ssZZM
+
+var BadGatewayException = &s4w8B
+var BadGatewayException_message = &sLl1E
+var BadGatewayException_resourceName = &s5ChO
+
+var _BasePromptTemplate = &sw7qV
+
+var BedrockFoundationModelConfiguration = &sAqJz
+var BedrockFoundationModelConfiguration_modelConfiguration = &sk56I
+
+var BedrockFoundationModelModelConfiguration = &sBTQL
+var BedrockFoundationModelModelConfiguration_modelArn = &svReY
+
+var _BedrockModelArn = &s55Sj
+
+var BedrockModelConfigurations = &sORpf
+var BedrockModelConfigurations_performanceConfig = &s83dR
+
+var BedrockRerankingConfiguration = &sDtKF
+var BedrockRerankingConfiguration_numberOfResults = &sWEBW
+var BedrockRerankingConfiguration_modelConfiguration = &sj6y0
+
+var _BedrockRerankingModelArn = &sHrvb
+
+var BedrockRerankingModelConfiguration = &ssp8k
+var BedrockRerankingModelConfiguration_modelArn = &s9VAn
+var BedrockRerankingModelConfiguration_additionalModelRequestFields = &s6zZk
+
+var BedrockSessionContentBlock = &sN8IE
+var BedrockSessionContentBlock_text = &sJuhQ
+var BedrockSessionContentBlock_image = &sYMAi
+
+var _BedrockSessionContentBlocks = &sXRhe
+var _BedrockSessionContentBlocks_member = &sVXAN
+
+var _ByteContentBlob = &s1eJ1
+
+var ByteContentDoc = &spe7I
+var ByteContentDoc_identifier = &sgAty
+var ByteContentDoc_contentType = &sdRL1
+var ByteContentDoc_data = &sKtuY
+
+var ByteContentFile = &sps1m
+var ByteContentFile_mediaType = &sUQup
+var ByteContentFile_data = &s65vg
+
+var Caller = &saDux
+var Caller_agentAliasArn = &s5msU
+
+var _CallerChain = &s8t9s
+var _CallerChain_member = &s5C5Y
+
+var Citation = &smMGG
+var Citation_generatedResponsePart = &sppLV
+var Citation_retrievedReferences = &s2gj9
+
+var CitationEvent = &s7KAM
+var CitationEvent_citation = &smjBl
+var CitationEvent_generatedResponsePart = &sj2nw
+var CitationEvent_retrievedReferences = &sh2mt
+
+var _Citations = &s1kez
+var _Citations_member = &sIxRt
+
+var CodeInterpreterInvocationInput = &sMXZu
+var CodeInterpreterInvocationInput_code = &sQcyl
+var CodeInterpreterInvocationInput_files = &sEHqH
+
+var CodeInterpreterInvocationOutput = &sdEcM
+var CodeInterpreterInvocationOutput_executionOutput = &sC1q6
+var CodeInterpreterInvocationOutput_executionError = &skBnP
+var CodeInterpreterInvocationOutput_files = &suShy
+var CodeInterpreterInvocationOutput_executionTimeout = &sq8Yq
+var CodeInterpreterInvocationOutput_metadata = &syNjg
+
+var _CollaborationInstruction = &sfazY
+
+var Collaborator = &sX0Cb
+var Collaborator_customerEncryptionKeyArn = &sq4g8
+var Collaborator_foundationModel = &sc0Xq
+var Collaborator_instruction = &sMgDM
+var Collaborator_idleSessionTTLInSeconds = &sUMnI
+var Collaborator_actionGroups = &sYILL
+var Collaborator_knowledgeBases = &s8yKU
+var Collaborator_guardrailConfiguration = &syMV7
+var Collaborator_promptOverrideConfiguration = &scn1D
+var Collaborator_agentCollaboration = &s9Q8F
+var Collaborator_collaboratorConfigurations = &sXDaF
+var Collaborator_agentName = &sIg9J
+
+var CollaboratorConfiguration = &s6N89
+var CollaboratorConfiguration_collaboratorName = &sZT7f
+var CollaboratorConfiguration_collaboratorInstruction = &sLrzL
+var CollaboratorConfiguration_agentAliasArn = &sJdK2
+var CollaboratorConfiguration_relayConversationHistory = &sCyGL
+
+var _CollaboratorConfigurations = &sBMKG
+var _CollaboratorConfigurations_member = &sWqDZ
+
+var _Collaborators = &sT5zA
+var _Collaborators_member = &smJae
+
+var ConditionResultEvent = &sVk5K
+var ConditionResultEvent_nodeName = &sKP83
+var ConditionResultEvent_timestamp = &sCsUf
+var ConditionResultEvent_satisfiedConditions = &s6GCQ
+
+var ConfirmationState = &sBzo7
+var ConfirmationState_CONFIRM = &sEzXp
+var ConfirmationState_DENY = &srP5R
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ContentBlock = &scR98
+var ContentBlock_text = &sjrd4
+
+var _ContentBlocks = &sE5wr
+var _ContentBlocks_member = &sHyg6
+
+var ContentBody = &sCMHG
+var ContentBody_body = &sbDbC
+var ContentBody_images = &sQ2Al
+
+var _ContentMap = &s3o5g
+var _ContentMap_key = &s3tA1
+var _ContentMap_value = &szMHi
+
+var _ContentType = &suBZk
+
+var ConversationHistory = &sYotl
+var ConversationHistory_messages = &sRzKL
+
+var ConversationRole = &sKLxz
+var ConversationRole_USER = &s2X5i
+var ConversationRole_ASSISTANT = &stcG7
+
+var CreationMode = &stMPY
+var CreationMode_DEFAULT = &sos0H
+var CreationMode_OVERRIDDEN = &slREv
+
+var CustomControlMethod = &sTzt1
+var CustomControlMethod_RETURN_CONTROL = &sJWdr
+
+var CustomOrchestration = &sHX5k
+var CustomOrchestration_executor = &s0mmX
+
+var CustomOrchestrationTrace = &sXoGD
+var CustomOrchestrationTrace_traceId = &sNaES
+var CustomOrchestrationTrace_event = &sATS8
+
+var CustomOrchestrationTraceEvent = &sp1ij
+var CustomOrchestrationTraceEvent_text = &sqQwi
+
+var _DataSourceId = &samWI
+
+var _DateTimestamp = &s3KHP
+
+var DependencyFailedException = &s0hv6
+var DependencyFailedException_message = &sXAw8
+var DependencyFailedException_resourceName = &sr9ax
+
+var DocumentAcl = &suBP1
+var DocumentAcl_allowList = &s8hhu
+var DocumentAcl_denyList = &sTMqJ
+
+var DocumentAclCondition = &s9EpZ
+var DocumentAclCondition_conditionOperator = &sjTRs
+var DocumentAclCondition_users = &sjtBX
+var DocumentAclCondition_groups = &sPZD9
+
+var _DocumentAclConditionList = &sbfuB
+var _DocumentAclConditionList_member = &sw3nm
+
+var DocumentAclGroup = &sQ3gK
+var DocumentAclGroup_id = &s9xhf
+var DocumentAclGroup_type = &sWoUG
+
+var _DocumentAclGroupList = &siQux
+var _DocumentAclGroupList_member = &suM0z
+
+var DocumentAclMemberRelation = &soEI2
+var DocumentAclMemberRelation_AND = &smPBd
+var DocumentAclMemberRelation_OR = &sZa2e
+
+var DocumentAclMembership = &sn4wc
+var DocumentAclMembership_memberRelation = &spCw2
+var DocumentAclMembership_conditions = &sR4bD
+
+var DocumentAclMembershipType = &s4g6V
+var DocumentAclMembershipType_KNOWLEDGE_BASE = &sQxOK
+var DocumentAclMembershipType_DATA_SOURCE = &s2M2w
+
+var DocumentAclUser = &sTqLB
+var DocumentAclUser_id = &snLXR
+var DocumentAclUser_type = &s25oY
+
+var _DocumentAclUserList = &sjGxP
+var _DocumentAclUserList_member = &s7dCY
+
+var _DocumentId = &s1u4e
+
+var DocumentOutputFormat = &s970x
+var DocumentOutputFormat_RAW = &seXG3
+var DocumentOutputFormat_EXTRACTED = &sXuHs
+
+var ExecutionType = &sqfhB
+var ExecutionType_LAMBDA = &svwcp
+var ExecutionType_RETURN_CONTROL = &sMUZp
+
+var ExternalSource = &sqFO9
+var ExternalSource_sourceType = &syht5
+var ExternalSource_s3Location = &sIaDF
+var ExternalSource_byteContent = &sbXdd
+
+var _ExternalSources = &sZRDi
+var _ExternalSources_member = &s3vUn
+
+var ExternalSourcesGenerationConfiguration = &sEK6x
+var ExternalSourcesGenerationConfiguration_promptTemplate = &sa7OG
+var ExternalSourcesGenerationConfiguration_guardrailConfiguration = &sNOkj
+var ExternalSourcesGenerationConfiguration_inferenceConfig = &sFyk8
+var ExternalSourcesGenerationConfiguration_additionalModelRequestFields = &sraym
+var ExternalSourcesGenerationConfiguration_performanceConfig = &sRvsU
+
+var ExternalSourcesRetrieveAndGenerateConfiguration = &sOvfF
+var ExternalSourcesRetrieveAndGenerateConfiguration_modelArn = &sm2Km
+var ExternalSourcesRetrieveAndGenerateConfiguration_sources = &sXHkj
+var ExternalSourcesRetrieveAndGenerateConfiguration_generationConfiguration = &sIdy1
+
+var ExternalSourceType = &sP2GD
+var ExternalSourceType_S3 = &sTsAE
+var ExternalSourceType_BYTE_CONTENT = &s7SFm
+
+var _FailureReasonString = &sZ3pg
+
+var FailureTrace = &sKO0I
+var FailureTrace_traceId = &shv8u
+var FailureTrace_failureReason = &sFCyR
+var FailureTrace_failureCode = &sYMMi
+var FailureTrace_metadata = &sPAsO
+
+var FieldForReranking = &sYn3r
+var FieldForReranking_fieldName = &s3PZE
+
+var _FieldsForReranking = &sX4MH
+var _FieldsForReranking_member = &sEj1Y
+
+var _FileBody = &sTBku
+
+var FilePart = &sxQoF
+var FilePart_files = &sBUHo
+
+var _Files = &sgWQy
+var _Files_member = &stJ3a
+
+var FileSource = &sDEub
+var FileSource_sourceType = &shhAc
+var FileSource_s3Location = &sKHro
+var FileSource_byteContent = &sxqSI
+
+var FileSourceType = &sqDjF
+var FileSourceType_S3 = &sNXbq
+var FileSourceType_BYTE_CONTENT = &se5XH
+
+var FileUseCase = &s9oMX
+var FileUseCase_CODE_INTERPRETER = &sUDzQ
+var FileUseCase_CHAT = &s1Zjb
+
+var FilterAttribute = &s2kyP
+var FilterAttribute_key = &s6fwo
+var FilterAttribute_value = &siU7K
+
+var _FilterKey = &sToWf
+
+var _FilterValue = &sRotc
+
+var FinalResponse = &sjkI4
+var FinalResponse_text = &s8lMw
+var FinalResponse_metadata = &s9ceN
+
+var _FinalResponseString = &sNqAZ
+
+var _FlowAliasIdentifier = &scRBf
+
+var FlowCompletionEvent = &siyPG
+var FlowCompletionEvent_completionReason = &sQLvc
+
+var FlowCompletionReason = &srTEJ
+var FlowCompletionReason_SUCCESS = &sDARv
+var FlowCompletionReason_INPUT_REQUIRED = &swHX1
+
+var FlowControlNodeType = &s8qLU
+var FlowControlNodeType_ITERATOR = &syRuF
+var FlowControlNodeType_LOOP = &sGHEw
+
+var FlowErrorCode = &swI2M
+var FlowErrorCode_VALIDATION = &szQwx
+var FlowErrorCode_INTERNAL_SERVER = &sGLxD
+var FlowErrorCode_NODE_EXECUTION_FAILED = &sk6yo
+
+var FlowExecutionContent = &s6Pxh
+var FlowExecutionContent_document = &saHCs
+
+var FlowExecutionError = &sxxDb
+var FlowExecutionError_nodeName = &sb7tZ
+var FlowExecutionError_error = &sQqeq
+var FlowExecutionError_message = &sO5VM
+
+var _FlowExecutionErrors = &sHycj
+var _FlowExecutionErrors_member = &sYqRW
+
+var FlowExecutionErrorType = &sy3y1
+var FlowExecutionErrorType_TIMED_OUT = &sdaQX
+
+var FlowExecutionEvent = &sbXlM
+var FlowExecutionEvent_flowInputEvent = &s2PFY
+var FlowExecutionEvent_flowOutputEvent = &ssb2L
+var FlowExecutionEvent_nodeInputEvent = &szRUT
+var FlowExecutionEvent_nodeOutputEvent = &sqtBk
+var FlowExecutionEvent_conditionResultEvent = &szSQS
+var FlowExecutionEvent_nodeFailureEvent = &sDS5h
+var FlowExecutionEvent_flowFailureEvent = &s87jD
+var FlowExecutionEvent_nodeActionEvent = &suzqB
+var FlowExecutionEvent_nodeDependencyEvent = &smLez
+
+var _FlowExecutionEvents = &sO1OW
+var _FlowExecutionEvents_member = &sbR8h
+
+var FlowExecutionEventType = &sFn09
+var FlowExecutionEventType_NODE = &szf40
+var FlowExecutionEventType_FLOW = &sDPyW
+
+var _FlowExecutionId = &s75u7
+
+var _FlowExecutionIdentifier = &s9DeY
+
+var FlowExecutionInputEvent = &sGEf1
+var FlowExecutionInputEvent_nodeName = &sQ7nP
+var FlowExecutionInputEvent_timestamp = &szblz
+var FlowExecutionInputEvent_fields = &svYnE
+
+var _FlowExecutionName = &suHEm
+
+var FlowExecutionOutputEvent = &s4Qmd
+var FlowExecutionOutputEvent_nodeName = &sTVEU
+var FlowExecutionOutputEvent_timestamp = &sRWCj
+var FlowExecutionOutputEvent_fields = &sp7OO
+
+var _FlowExecutionRoleArn = &soo8V
+
+var FlowExecutionStatus = &sVTCl
+var FlowExecutionStatus_RUNNING = &syDTD
+var FlowExecutionStatus_SUCCEEDED = &stVcZ
+var FlowExecutionStatus_FAILED = &srsWz
+var FlowExecutionStatus_TIMED_OUT = &s5yWE
+var FlowExecutionStatus_ABORTED = &s9nOs
+
+var _FlowExecutionSummaries = &scVHC
+var _FlowExecutionSummaries_member = &sghR8
+
+var FlowExecutionSummary = &soZnF
+var FlowExecutionSummary_executionArn = &sMUTo
+var FlowExecutionSummary_flowAliasIdentifier = &sPzrg
+var FlowExecutionSummary_flowIdentifier = &se2Xp
+var FlowExecutionSummary_flowVersion = &sXKC9
+var FlowExecutionSummary_status = &s8O1U
+var FlowExecutionSummary_createdAt = &sKwvM
+var FlowExecutionSummary_endedAt = &s1VAk
+
+var FlowFailureEvent = &s72K3
+var FlowFailureEvent_timestamp = &sSpvU
+var FlowFailureEvent_errorCode = &spBXe
+var FlowFailureEvent_errorMessage = &s6fta
+
+var _FlowIdentifier = &sLoC0
+
+var FlowInput = &sVn56
+var FlowInput_nodeName = &sTNjO
+var FlowInput_nodeOutputName = &sJOMk
+var FlowInput_content = &s8rgD
+var FlowInput_nodeInputName = &sZBnq
+
+var FlowInputContent = &sJ1MQ
+var FlowInputContent_document = &sgiXg
+
+var FlowInputField = &s3G9a
+var FlowInputField_name = &slGcG
+var FlowInputField_content = &sN8Fg
+
+var _FlowInputFields = &sePWN
+var _FlowInputFields_member = &suEsH
+
+var _FlowInputs = &sAEaz
+var _FlowInputs_member = &sGXv3
+
+var FlowMultiTurnInputContent = &sESZR
+var FlowMultiTurnInputContent_document = &si6nZ
+
+var FlowMultiTurnInputRequestEvent = &ss2FU
+var FlowMultiTurnInputRequestEvent_nodeName = &s9jdx
+var FlowMultiTurnInputRequestEvent_nodeType = &s5ENA
+var FlowMultiTurnInputRequestEvent_content = &sJao3
+
+var FlowNodeInputCategory = &sqh7E
+var FlowNodeInputCategory_LOOP_CONDITION = &sSaA4
+var FlowNodeInputCategory_RETURN_VALUE_TO_LOOP_START = &sX48j
+var FlowNodeInputCategory_EXIT_LOOP = &st97P
+
+var _FlowNodeInputExpression = &sf9fN
+
+var _FlowNodeInputName = &sXpbe
+
+var FlowNodeIODataType = &sM1ub
+var FlowNodeIODataType_STRING = &sVxO0
+var FlowNodeIODataType_NUMBER = &sODkb
+var FlowNodeIODataType_BOOLEAN = &su4y5
+var FlowNodeIODataType_OBJECT = &stdzn
+var FlowNodeIODataType_ARRAY = &subIE
+
+var _FlowNodeOutputName = &sBGMV
+
+var FlowOutputContent = &sNZum
+var FlowOutputContent_document = &siaSt
+
+var FlowOutputEvent = &s16J8
+var FlowOutputEvent_nodeName = &syzMP
+var FlowOutputEvent_nodeType = &sN4or
+var FlowOutputEvent_content = &sVjKJ
+
+var FlowOutputField = &symG9
+var FlowOutputField_name = &sMi2g
+var FlowOutputField_content = &ssx2y
+
+var _FlowOutputFields = &swIh2
+var _FlowOutputFields_member = &sE0ps
+
+var FlowResponseStream = &syvGY
+var FlowResponseStream_flowOutputEvent = &sHgew
+var FlowResponseStream_flowCompletionEvent = &sC4LD
+var FlowResponseStream_flowTraceEvent = &sF3QC
+var FlowResponseStream_internalServerException = &snvP8
+var FlowResponseStream_validationException = &sIGUl
+var FlowResponseStream_resourceNotFoundException = &sRD4h
+var FlowResponseStream_serviceQuotaExceededException = &suglf
+var FlowResponseStream_throttlingException = &sRNLh
+var FlowResponseStream_accessDeniedException = &sTGlb
+var FlowResponseStream_conflictException = &spffP
+var FlowResponseStream_dependencyFailedException = &sbK5T
+var FlowResponseStream_badGatewayException = &sPQXC
+var FlowResponseStream_flowMultiTurnInputRequestEvent = &sBOZi
+
+var FlowTrace = &sIKSO
+var FlowTrace_nodeInputTrace = &syf9q
+var FlowTrace_nodeOutputTrace = &sXdsz
+var FlowTrace_conditionNodeResultTrace = &syxHe
+var FlowTrace_nodeActionTrace = &sbMbJ
+var FlowTrace_nodeDependencyTrace = &sYEJC
+
+var FlowTraceCondition = &sOudN
+var FlowTraceCondition_conditionName = &sJGPP
+
+var FlowTraceConditionNodeResultEvent = &sXpg6
+var FlowTraceConditionNodeResultEvent_nodeName = &sEBtc
+var FlowTraceConditionNodeResultEvent_timestamp = &s8Ej5
+var FlowTraceConditionNodeResultEvent_satisfiedConditions = &shsxP
+
+var _FlowTraceConditions = &slMyp
+var _FlowTraceConditions_member = &sA80M
+
+var FlowTraceDependencyEvent = &sqaIB
+var FlowTraceDependencyEvent_nodeName = &sJKUN
+var FlowTraceDependencyEvent_timestamp = &sBB5m
+var FlowTraceDependencyEvent_traceElements = &sUs6n
+
+var FlowTraceEvent = &sjkkB
+var FlowTraceEvent_trace = &sHR34
+
+var FlowTraceNodeActionEvent = &sdJtJ
+var FlowTraceNodeActionEvent_nodeName = &spxTq
+var FlowTraceNodeActionEvent_timestamp = &sJPP5
+var FlowTraceNodeActionEvent_requestId = &sDhzA
+var FlowTraceNodeActionEvent_serviceName = &svlrK
+var FlowTraceNodeActionEvent_operationName = &sCoLu
+var FlowTraceNodeActionEvent_operationRequest = &svj4v
+var FlowTraceNodeActionEvent_operationResponse = &sESNw
+
+var FlowTraceNodeInputContent = &sbymu
+var FlowTraceNodeInputContent_document = &sLLBE
+
+var FlowTraceNodeInputEvent = &sZyuC
+var FlowTraceNodeInputEvent_nodeName = &sZauk
+var FlowTraceNodeInputEvent_timestamp = &sqJWq
+var FlowTraceNodeInputEvent_fields = &sGIRD
+
+var _FlowTraceNodeInputExecutionChain = &sizio
+var _FlowTraceNodeInputExecutionChain_member = &sdz7o
+
+var FlowTraceNodeInputExecutionChainItem = &sqw0C
+var FlowTraceNodeInputExecutionChainItem_nodeName = &szvbk
+var FlowTraceNodeInputExecutionChainItem_index = &sBrjQ
+var FlowTraceNodeInputExecutionChainItem_type = &sprqS
+
+var FlowTraceNodeInputField = &suinF
+var FlowTraceNodeInputField_nodeInputName = &sw1qS
+var FlowTraceNodeInputField_content = &sa28q
+var FlowTraceNodeInputField_source = &sZ4uj
+var FlowTraceNodeInputField_type = &s7GNv
+var FlowTraceNodeInputField_category = &siKkb
+var FlowTraceNodeInputField_executionChain = &st1Cq
+
+var _FlowTraceNodeInputFields = &sASKK
+var _FlowTraceNodeInputFields_member = &sViuG
+
+var FlowTraceNodeInputSource = &sx5ip
+var FlowTraceNodeInputSource_nodeName = &sUTg1
+var FlowTraceNodeInputSource_outputFieldName = &sQPqh
+var FlowTraceNodeInputSource_expression = &sbnab
+
+var FlowTraceNodeOutputContent = &sUnKe
+var FlowTraceNodeOutputContent_document = &saSG2
+
+var FlowTraceNodeOutputEvent = &sMhCN
+var FlowTraceNodeOutputEvent_nodeName = &ss82Y
+var FlowTraceNodeOutputEvent_timestamp = &sQybC
+var FlowTraceNodeOutputEvent_fields = &sQFKN
+
+var FlowTraceNodeOutputField = &sc5FD
+var FlowTraceNodeOutputField_nodeOutputName = &sQfWg
+var FlowTraceNodeOutputField_content = &slpF3
+var FlowTraceNodeOutputField_next = &s5UOU
+var FlowTraceNodeOutputField_type = &s2vO9
+
+var _FlowTraceNodeOutputFields = &sm6wk
+var _FlowTraceNodeOutputFields_member = &sDWcU
+
+var FlowTraceNodeOutputNext = &sorF8
+var FlowTraceNodeOutputNext_nodeName = &snmJ8
+var FlowTraceNodeOutputNext_inputFieldName = &s42Xk
+
+var _FlowTraceNodeOutputNextList = &s6NCz
+var _FlowTraceNodeOutputNextList_member = &sPz5A
+
+var FoundationModelConfiguration = &sTUkF
+var FoundationModelConfiguration_type = &s5WZ5
+var FoundationModelConfiguration_bedrockFoundationModelConfiguration = &sz4bc
+var FoundationModelConfiguration_mantleFoundationModelConfiguration = &s0krt
+
+var FoundationModelConfigurationType = &si3rv
+var FoundationModelConfigurationType_BEDROCK_FOUNDATION_MODEL = &sBkOm
+var FoundationModelConfigurationType_MANTLE_FOUNDATION_MODEL = &s2IdT
+
+var FoundationModelType = &sPSnA
+var FoundationModelType_CUSTOM = &s7dcB
+var FoundationModelType_MANAGED = &s6BuN
+
+var _Function = &s4hrF
+
+var FunctionDefinition = &sZX4d
+var FunctionDefinition_name = &siDjr
+var FunctionDefinition_description = &sYq1i
+var FunctionDefinition_parameters = &scLu2
+var FunctionDefinition_requireConfirmation = &sEnGB
+
+var _FunctionDescription = &se1f1
+
+var FunctionInvocationInput = &svyfY
+var FunctionInvocationInput_actionGroup = &sCcAd
+var FunctionInvocationInput_parameters = &sAzGv
+var FunctionInvocationInput_function = &schiO
+var FunctionInvocationInput_actionInvocationType = &sedVM
+var FunctionInvocationInput_agentId = &sPPZK
+var FunctionInvocationInput_collaboratorName = &siuvJ
+
+var FunctionParameter = &s6SE4
+var FunctionParameter_name = &sDinN
+var FunctionParameter_type = &syE6z
+var FunctionParameter_value = &sMw1g
+
+var _FunctionParameters = &srdt2
+var _FunctionParameters_member = &s7ae0
+
+var FunctionResult = &s7ACO
+var FunctionResult_actionGroup = &sLpTW
+var FunctionResult_confirmationState = &sKh0U
+var FunctionResult_function = &sU28F
+var FunctionResult_responseBody = &sQf6S
+var FunctionResult_responseState = &sswUv
+var FunctionResult_agentId = &skGBi
+
+var _Functions = &sVEyd
+var _Functions_member = &sbZep
+
+var FunctionSchema = &sMmaE
+var FunctionSchema_functions = &s05VL
+
+var _GeneratedQueries = &sfOAa
+var _GeneratedQueries_member = &sDCVy
+
+var GeneratedQuery = &sdQxD
+var GeneratedQuery_type = &sukYz
+var GeneratedQuery_sql = &sS0Iq
+
+var GeneratedQueryType = &sijT7
+var GeneratedQueryType_REDSHIFT_SQL = &shtj0
+
+var GeneratedResponsePart = &s0B6t
+var GeneratedResponsePart_textResponsePart = &svEsC
+
+var GenerationConfiguration = &sbNyQ
+var GenerationConfiguration_promptTemplate = &sPFUv
+var GenerationConfiguration_guardrailConfiguration = &sPk8o
+var GenerationConfiguration_inferenceConfig = &sra1p
+var GenerationConfiguration_additionalModelRequestFields = &s7d7j
+var GenerationConfiguration_performanceConfig = &sw4QP
+
+var GuadrailAction = &sgxh5
+var GuadrailAction_INTERVENED = &s5La8
+var GuadrailAction_NONE = &srsxE
+
+var GuardrailAction = &sJp9i
+var GuardrailAction_INTERVENED = &sQv5e
+var GuardrailAction_NONE = &sIvSe
+
+var GuardrailAssessment = &snElH
+var GuardrailAssessment_topicPolicy = &sB0Dh
+var GuardrailAssessment_contentPolicy = &s1W3r
+var GuardrailAssessment_wordPolicy = &sDiQX
+var GuardrailAssessment_sensitiveInformationPolicy = &szta9
+
+var _GuardrailAssessmentList = &sCLpk
+var _GuardrailAssessmentList_member = &sxrZw
+
+var GuardrailConfiguration = &si2km
+var GuardrailConfiguration_guardrailId = &sS4ed
+var GuardrailConfiguration_guardrailVersion = &szCxs
+
+var GuardrailConfigurationWithArn = &sUsEe
+var GuardrailConfigurationWithArn_guardrailIdentifier = &sAkwb
+var GuardrailConfigurationWithArn_guardrailVersion = &s1NED
+
+var GuardrailContentFilter = &smhXt
+var GuardrailContentFilter_type = &sOzNK
+var GuardrailContentFilter_confidence = &s3eEi
+var GuardrailContentFilter_action = &sBMeS
+
+var GuardrailContentFilterConfidence = &seLtQ
+var GuardrailContentFilterConfidence_NONE = &sVczW
+var GuardrailContentFilterConfidence_LOW = &sTAlG
+var GuardrailContentFilterConfidence_MEDIUM = &s9voD
+var GuardrailContentFilterConfidence_HIGH = &sbJ1E
+
+var _GuardrailContentFilterList = &siFOC
+var _GuardrailContentFilterList_member = &sen7d
+
+var GuardrailContentFilterType = &sgHV4
+var GuardrailContentFilterType_INSULTS = &s3dwF
+var GuardrailContentFilterType_HATE = &sgADQ
+var GuardrailContentFilterType_SEXUAL = &shCVt
+var GuardrailContentFilterType_VIOLENCE = &sRiGg
+var GuardrailContentFilterType_MISCONDUCT = &sGMHZ
+var GuardrailContentFilterType_PROMPT_ATTACK = &syzsp
+
+var GuardrailContentPolicyAction = &s5GHd
+var GuardrailContentPolicyAction_BLOCKED = &sMx3f
+
+var GuardrailContentPolicyAssessment = &s98km
+var GuardrailContentPolicyAssessment_filters = &sLuD3
+
+var GuardrailCustomWord = &s2GQv
+var GuardrailCustomWord_match = &sILsF
+var GuardrailCustomWord_action = &sZdnB
+
+var _GuardrailCustomWordList = &s7xmy
+var _GuardrailCustomWordList_member = &sjHbW
+
+var GuardrailEvent = &sHAQT
+var GuardrailEvent_action = &slrJY
+
+var _GuardrailIdentifierWithArn = &sUprX
+
+var GuardrailManagedWord = &sKl8b
+var GuardrailManagedWord_match = &sBUys
+var GuardrailManagedWord_type = &stjIj
+var GuardrailManagedWord_action = &stFra
+
+var _GuardrailManagedWordList = &sSQAk
+var _GuardrailManagedWordList_member = &szBmH
+
+var GuardrailManagedWordType = &sRDeX
+var GuardrailManagedWordType_PROFANITY = &sWUq1
+
+var GuardrailPiiEntityFilter = &sGhDQ
+var GuardrailPiiEntityFilter_type = &st3zg
+var GuardrailPiiEntityFilter_match = &snv4K
+var GuardrailPiiEntityFilter_action = &sEOFB
+
+var _GuardrailPiiEntityFilterList = &skLLM
+var _GuardrailPiiEntityFilterList_member = &sCuJP
+
+var GuardrailPiiEntityType = &syVnr
+var GuardrailPiiEntityType_ADDRESS = &sMwwH
+var GuardrailPiiEntityType_AGE = &sxDPF
+var GuardrailPiiEntityType_AWS_ACCESS_KEY = &skV2n
+var GuardrailPiiEntityType_AWS_SECRET_KEY = &sgCDH
+var GuardrailPiiEntityType_CA_HEALTH_NUMBER = &sEMeI
+var GuardrailPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &slBmg
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_CVV = &shGFm
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_EXPIRY = &s6vHu
+var GuardrailPiiEntityType_CREDIT_DEBIT_CARD_NUMBER = &so207
+var GuardrailPiiEntityType_DRIVER_ID = &sKLGd
+var GuardrailPiiEntityType_EMAIL = &sFuUM
+var GuardrailPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sQPuh
+var GuardrailPiiEntityType_IP_ADDRESS = &s4u7e
+var GuardrailPiiEntityType_LICENSE_PLATE = &s7u4j
+var GuardrailPiiEntityType_MAC_ADDRESS = &s7oVr
+var GuardrailPiiEntityType_NAME = &sZF1Y
+var GuardrailPiiEntityType_PASSWORD = &s08J5
+var GuardrailPiiEntityType_PHONE = &sjjGU
+var GuardrailPiiEntityType_PIN = &sJ9ma
+var GuardrailPiiEntityType_SWIFT_CODE = &s44OR
+var GuardrailPiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &sd9mC
+var GuardrailPiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sQOJR
+var GuardrailPiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &szcOE
+var GuardrailPiiEntityType_URL = &sH69Q
+var GuardrailPiiEntityType_USERNAME = &sWMbV
+var GuardrailPiiEntityType_US_BANK_ACCOUNT_NUMBER = &sn1s9
+var GuardrailPiiEntityType_US_BANK_ROUTING_NUMBER = &sao6t
+var GuardrailPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &stxT5
+var GuardrailPiiEntityType_US_PASSPORT_NUMBER = &svvSb
+var GuardrailPiiEntityType_US_SOCIAL_SECURITY_NUMBER = &s4FIB
+var GuardrailPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &ssFTq
+
+var GuardrailRegexFilter = &s8jRl
+var GuardrailRegexFilter_name = &sWPEg
+var GuardrailRegexFilter_regex = &sjiX7
+var GuardrailRegexFilter_match = &s4WIq
+var GuardrailRegexFilter_action = &suHti
+
+var _GuardrailRegexFilterList = &sCJKA
+var _GuardrailRegexFilterList_member = &sSTSh
+
+var GuardrailSensitiveInformationPolicyAction = &sfizz
+var GuardrailSensitiveInformationPolicyAction_BLOCKED = &sEKIq
+var GuardrailSensitiveInformationPolicyAction_ANONYMIZED = &s66eY
+
+var GuardrailSensitiveInformationPolicyAssessment = &sNLH1
+var GuardrailSensitiveInformationPolicyAssessment_piiEntities = &sSYH6
+var GuardrailSensitiveInformationPolicyAssessment_regexes = &sb4eW
+
+var GuardrailTopic = &srjMe
+var GuardrailTopic_name = &s847t
+var GuardrailTopic_type = &srPDH
+var GuardrailTopic_action = &sXoov
+
+var _GuardrailTopicList = &saacJ
+var _GuardrailTopicList_member = &sLslP
+
+var GuardrailTopicPolicyAction = &seb2f
+var GuardrailTopicPolicyAction_BLOCKED = &s1oqf
+
+var GuardrailTopicPolicyAssessment = &sTvN9
+var GuardrailTopicPolicyAssessment_topics = &sW2Qf
+
+var GuardrailTopicType = &sUXKi
+var GuardrailTopicType_DENY = &sq044
+
+var GuardrailTrace = &sERtB
+var GuardrailTrace_action = &sE23T
+var GuardrailTrace_traceId = &sPUot
+var GuardrailTrace_inputAssessments = &srKIP
+var GuardrailTrace_outputAssessments = &sLxy1
+var GuardrailTrace_metadata = &skBLn
+
+var _GuardrailVersion = &sVaoV
+
+var GuardrailWordPolicyAction = &sbMBw
+var GuardrailWordPolicyAction_BLOCKED = &svWtA
+
+var GuardrailWordPolicyAssessment = &sDU1Z
+var GuardrailWordPolicyAssessment_customWords = &sW2I0
+var GuardrailWordPolicyAssessment_managedWordLists = &smQu6
+
+var _Identifier = &sgsCd
+
+var ImageBlock = &s4SWZ
+var ImageBlock_format = &scCfW
+var ImageBlock_source = &sJfaa
+
+var ImageFormat = &sNQyK
+var ImageFormat_PNG = &szc3e
+var ImageFormat_JPEG = &sGcpD
+var ImageFormat_GIF = &sYoBk
+var ImageFormat_WEBP = &saNZO
+
+var ImageInput = &seWmR
+var ImageInput_format = &s0QiK
+var ImageInput_source = &s6uRp
+
+var ImageInputFormat = &samUD
+var ImageInputFormat_PNG = &sFl1w
+var ImageInputFormat_JPEG = &sQ2hY
+var ImageInputFormat_GIF = &sUctN
+var ImageInputFormat_WEBP = &sOK7c
+
+var _ImageInputs = &sng5k
+var _ImageInputs_member = &s0HPD
+
+var ImageInputSource = &slRWt
+var ImageInputSource_bytes = &s5gF4
+
+var ImageSource = &s73NO
+var ImageSource_bytes = &sZjd7
+var ImageSource_s3Location = &sZSwQ
+
+var ImplicitFilterConfiguration = &sdols
+var ImplicitFilterConfiguration_metadataAttributes = &s8T2Z
+var ImplicitFilterConfiguration_modelArn = &s9pkP
+
+var InferenceConfig = &s6AyZ
+var InferenceConfig_textInferenceConfig = &sT6Lv
+
+var InferenceConfiguration = &sGFDb
+var InferenceConfiguration_temperature = &s1Ae9
+var InferenceConfiguration_topP = &sTjQl
+var InferenceConfiguration_topK = &smLN0
+var InferenceConfiguration_maximumLength = &swG0N
+var InferenceConfiguration_stopSequences = &s4Ljw
+
+var InlineAgentFilePart = &sfLek
+var InlineAgentFilePart_files = &sUHP2
+
+var InlineAgentPayloadPart = &sAGOu
+var InlineAgentPayloadPart_bytes = &smTzk
+var InlineAgentPayloadPart_attribution = &sKl2M
+
+var InlineAgentResponseStream = &sdvKK
+var InlineAgentResponseStream_chunk = &sYlfM
+var InlineAgentResponseStream_trace = &sT8cg
+var InlineAgentResponseStream_returnControl = &sxq9D
+var InlineAgentResponseStream_internalServerException = &s2j8h
+var InlineAgentResponseStream_validationException = &sWm6n
+var InlineAgentResponseStream_resourceNotFoundException = &spwZy
+var InlineAgentResponseStream_serviceQuotaExceededException = &s2AQB
+var InlineAgentResponseStream_throttlingException = &szTvr
+var InlineAgentResponseStream_accessDeniedException = &syolJ
+var InlineAgentResponseStream_conflictException = &sjXB9
+var InlineAgentResponseStream_dependencyFailedException = &sKl4Q
+var InlineAgentResponseStream_badGatewayException = &svng3
+var InlineAgentResponseStream_files = &s6y8N
+
+var InlineAgentReturnControlPayload = &suT91
+var InlineAgentReturnControlPayload_invocationInputs = &sNfq1
+var InlineAgentReturnControlPayload_invocationId = &s9szl
+
+var InlineAgentTracePart = &snmyz
+var InlineAgentTracePart_sessionId = &szxYV
+var InlineAgentTracePart_trace = &sm87w
+var InlineAgentTracePart_callerChain = &svCfV
+var InlineAgentTracePart_eventTime = &svH7z
+var InlineAgentTracePart_collaboratorName = &sOokh
+
+var InlineBedrockModelConfigurations = &s6HRA
+var InlineBedrockModelConfigurations_performanceConfig = &sOcIt
+
+var InlineSessionState = &sDz5n
+var InlineSessionState_sessionAttributes = &ssbIT
+var InlineSessionState_promptSessionAttributes = &sOIeb
+var InlineSessionState_returnControlInvocationResults = &svtbv
+var InlineSessionState_invocationId = &saH2w
+var InlineSessionState_files = &sNIgb
+var InlineSessionState_conversationHistory = &sYsdY
+
+var InputFile = &sfuR7
+var InputFile_name = &sX5Ww
+var InputFile_source = &shv3Y
+var InputFile_useCase = &sufYU
+
+var _InputFiles = &sbFd5
+var _InputFiles_member = &sstLn
+
+var InputImage = &siCl2
+var InputImage_format = &sUtvU
+var InputImage_inlineContent = &sLbpM
+
+var InputImageFormat = &s6rZj
+var InputImageFormat_png = &senSW
+var InputImageFormat_jpeg = &sNv92
+var InputImageFormat_gif = &sUJyt
+var InputImageFormat_webp = &srA6x
+
+var InputPrompt = &sdbX3
+var InputPrompt_textPrompt = &sfU05
+
+var InputQueryType = &ssP3O
+var InputQueryType_TEXT = &sUuIe
+
+var _InputText = &s2c9f
+
+var _Instruction = &smIht
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_reason = &srxUU
+
+var _InvocationDescription = &s9XXr
+
+var _InvocationIdentifier = &sfMY1
+
+var InvocationInput = &sBKvL
+var InvocationInput_traceId = &sSA7v
+var InvocationInput_invocationType = &s5gwj
+var InvocationInput_actionGroupInvocationInput = &sCco1
+var InvocationInput_knowledgeBaseLookupInput = &suYNs
+var InvocationInput_codeInterpreterInvocationInput = &shnfx
+var InvocationInput_agentCollaboratorInvocationInput = &swIQE
+
+var InvocationInputMember = &sLIGJ
+var InvocationInputMember_apiInvocationInput = &slhSc
+var InvocationInputMember_functionInvocationInput = &sC1Iy
+
+var _InvocationInputs = &sn9pH
+var _InvocationInputs_member = &saPIt
+
+var InvocationResultMember = &sG6BC
+var InvocationResultMember_apiResult = &sBznj
+var InvocationResultMember_functionResult = &sc921
+
+var InvocationStep = &sQXOG
+var InvocationStep_sessionId = &sZo05
+var InvocationStep_invocationId = &sR8sQ
+var InvocationStep_invocationStepId = &sP8yP
+var InvocationStep_invocationStepTime = &sHFsN
+var InvocationStep_payload = &sTXum
+
+var InvocationStepPayload = &sTzub
+var InvocationStepPayload_contentBlocks = &sMusl
+
+var _InvocationStepSummaries = &sAJAW
+var _InvocationStepSummaries_member = &sFLji
+
+var InvocationStepSummary = &spBFF
+var InvocationStepSummary_sessionId = &szNac
+var InvocationStepSummary_invocationId = &sPaD9
+var InvocationStepSummary_invocationStepId = &s0Dnl
+var InvocationStepSummary_invocationStepTime = &sS10S
+
+var _InvocationSummaries = &srqUg
+var _InvocationSummaries_member = &s7fA9
+
+var InvocationSummary = &sgq3c
+var InvocationSummary_sessionId = &sa05Q
+var InvocationSummary_invocationId = &suI3t
+var InvocationSummary_createdAt = &s0C7g
+
+var InvocationType = &sJtYz
+var InvocationType_ACTION_GROUP = &sDSyb
+var InvocationType_KNOWLEDGE_BASE = &sKYRV
+var InvocationType_FINISH = &sNSLL
+var InvocationType_ACTION_GROUP_CODE_INTERPRETER = &s9cAF
+var InvocationType_AGENT_COLLABORATOR = &seTRM
+
+var _KmsKeyArn = &sNyb9
+
+var KnowledgeBase = &stpSz
+var KnowledgeBase_knowledgeBaseId = &s2qiA
+var KnowledgeBase_description = &sW4vQ
+var KnowledgeBase_retrievalConfiguration = &sXcBs
+
+var _KnowledgeBaseArn = &sq788
+
+var KnowledgeBaseConfiguration = &sWgZR
+var KnowledgeBaseConfiguration_knowledgeBaseId = &sjKqK
+var KnowledgeBaseConfiguration_retrievalConfiguration = &s20m4
+
+var _KnowledgeBaseConfigurations = &sYbTQ
+var _KnowledgeBaseConfigurations_member = &sdw8R
+
+var _KnowledgeBaseId = &sJdj5
+
+var _KnowledgeBaseIdentifier = &sGE32
+
+var KnowledgeBaseLookupInput = &soh9M
+var KnowledgeBaseLookupInput_text = &sQUx1
+var KnowledgeBaseLookupInput_knowledgeBaseId = &sw271
+
+var _KnowledgeBaseLookupInputString = &spLHA
+
+var KnowledgeBaseLookupOutput = &sfOqd
+var KnowledgeBaseLookupOutput_retrievedReferences = &sMsgS
+var KnowledgeBaseLookupOutput_metadata = &sufbp
+
+var KnowledgeBaseQuery = &s81Vn
+var KnowledgeBaseQuery_type = &sGyHC
+var KnowledgeBaseQuery_text = &szav9
+var KnowledgeBaseQuery_image = &sMnm2
+
+var KnowledgeBaseQueryType = &sUNXu
+var KnowledgeBaseQueryType_TEXT = &ssDn7
+var KnowledgeBaseQueryType_IMAGE = &sZxEV
+
+var KnowledgeBaseRetrievalConfiguration = &szJdS
+var KnowledgeBaseRetrievalConfiguration_vectorSearchConfiguration = &sAi7H
+var KnowledgeBaseRetrievalConfiguration_managedSearchConfiguration = &sylVz
+
+var KnowledgeBaseRetrievalResult = &sPy2J
+var KnowledgeBaseRetrievalResult_content = &s4nfo
+var KnowledgeBaseRetrievalResult_location = &sHVzR
+var KnowledgeBaseRetrievalResult_score = &sYIXo
+var KnowledgeBaseRetrievalResult_metadata = &sMpnt
+var KnowledgeBaseRetrievalResult_documentId = &sNffR
+
+var _KnowledgeBaseRetrievalResults = &sXQEo
+var _KnowledgeBaseRetrievalResults_member = &siFpX
+
+var KnowledgeBaseRetrieveAndGenerateConfiguration = &sbMjt
+var KnowledgeBaseRetrieveAndGenerateConfiguration_knowledgeBaseId = &sIr0h
+var KnowledgeBaseRetrieveAndGenerateConfiguration_modelArn = &shfgj
+var KnowledgeBaseRetrieveAndGenerateConfiguration_retrievalConfiguration = &sTFtR
+var KnowledgeBaseRetrieveAndGenerateConfiguration_generationConfiguration = &skVdq
+var KnowledgeBaseRetrieveAndGenerateConfiguration_orchestrationConfiguration = &sili9
+
+var KnowledgeBaseRetrieverConfiguration = &sdjs7
+var KnowledgeBaseRetrieverConfiguration_knowledgeBaseId = &sLkeH
+var KnowledgeBaseRetrieverConfiguration_retrievalOverrides = &s3PVv
+
+var _KnowledgeBases = &sXHUK
+var _KnowledgeBases_member = &szBz6
+
+var KnowledgeBaseVectorSearchConfiguration = &smZk9
+var KnowledgeBaseVectorSearchConfiguration_numberOfResults = &seuCl
+var KnowledgeBaseVectorSearchConfiguration_overrideSearchType = &sLn00
+var KnowledgeBaseVectorSearchConfiguration_filter = &sCK8g
+var KnowledgeBaseVectorSearchConfiguration_rerankingConfiguration = &s8k7R
+var KnowledgeBaseVectorSearchConfiguration_implicitFilterConfiguration = &sK25K
+
+var _LambdaArn = &sFToF
+
+var _LambdaResourceArn = &soQJa
+
+var ManagedSearchBedrockRerankingConfiguration = &sIxE2
+var ManagedSearchBedrockRerankingConfiguration_modelConfiguration = &sJStg
+var ManagedSearchBedrockRerankingConfiguration_numberOfRerankedResults = &sAdmN
+var ManagedSearchBedrockRerankingConfiguration_metadataConfiguration = &siHMd
+
+var ManagedSearchBedrockRerankingModelConfiguration = &sqqOH
+var ManagedSearchBedrockRerankingModelConfiguration_modelArn = &sQe9f
+var ManagedSearchBedrockRerankingModelConfiguration_additionalModelRequestFields = &s73mR
+
+var ManagedSearchConfiguration = &sNXTU
+var ManagedSearchConfiguration_numberOfResults = &sPGHT
+var ManagedSearchConfiguration_filter = &s2iEj
+var ManagedSearchConfiguration_rerankingModelType = &sucQl
+var ManagedSearchConfiguration_rerankingConfiguration = &s7rXO
+
+var ManagedSearchRerankingConfiguration = &sSWrN
+var ManagedSearchRerankingConfiguration_type = &svSll
+var ManagedSearchRerankingConfiguration_bedrockRerankingConfiguration = &s2ZqG
+
+var ManagedSearchRerankingConfigurationType = &su6rV
+var ManagedSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL = &skLp9
+
+var MantleFoundationModelConfiguration = &sES1X
+var MantleFoundationModelConfiguration_modelConfiguration = &sJopV
+
+var MantleFoundationModelModelConfiguration = &s1LWM
+var MantleFoundationModelModelConfiguration_modelArn = &sucyK
+var MantleFoundationModelModelConfiguration_projectId = &sLudJ
+
+var _MantleProjectId = &stg4F
+
+var _MaximumLength = &sXZrQ
+
+var _MaxResults = &sXYwW
+
+var _MaxTokens = &sZ2yn
+
+var _MediaId = &s6gIK
+
+var _Memories = &sQCRe
+var _Memories_member = &sVA72
+
+var Memory = &sieWU
+var Memory_sessionSummary = &sRWXl
+
+var _MemoryId = &sModG
+
+var _MemoryNamespace = &sqk2p
+
+var MemorySessionSummary = &sVthZ
+var MemorySessionSummary_memoryId = &sc1po
+var MemorySessionSummary_sessionId = &s2qBV
+var MemorySessionSummary_sessionStartTime = &sQedG
+var MemorySessionSummary_sessionExpiryTime = &sU2La
+var MemorySessionSummary_summaryText = &smSwQ
+
+var _MemoryStrategyId = &sDWOE
+
+var MemoryType = &syVaN
+var MemoryType_SESSION_SUMMARY = &sTajG
+
+var Message = &s5Cct
+var Message_role = &sBDyn
+var Message_content = &skBO7
+
+var _Messages = &sGfs1
+var _Messages_member = &sJ09A
+
+var Metadata = &sfr1t
+var Metadata_startTime = &sAon4
+var Metadata_endTime = &sPSkv
+var Metadata_totalTimeMs = &skSbz
+var Metadata_operationTotalTimeMs = &ssuac
+var Metadata_clientRequestId = &sz4l3
+var Metadata_usage = &szoau
+
+var MetadataAttributeSchema = &st2of
+var MetadataAttributeSchema_key = &sMlwT
+var MetadataAttributeSchema_type = &sLkI8
+var MetadataAttributeSchema_description = &sC2GX
+
+var _MetadataAttributeSchemaList = &s1Ycr
+var _MetadataAttributeSchemaList_member = &sVAF1
+
+var MetadataConfigurationForReranking = &s0O6i
+var MetadataConfigurationForReranking_selectionMode = &sMxFb
+var MetadataConfigurationForReranking_selectiveModeConfiguration = &sDMmd
+
+var _MimeType = &sjFTx
+
+var _ModelIdentifier = &smyqi
+
+var ModelInvocationInput = &sFPqd
+var ModelInvocationInput_traceId = &sXQxT
+var ModelInvocationInput_text = &stPvs
+var ModelInvocationInput_type = &s5o4b
+var ModelInvocationInput_overrideLambda = &sDC5u
+var ModelInvocationInput_promptCreationMode = &sVVnB
+var ModelInvocationInput_inferenceConfiguration = &srUux
+var ModelInvocationInput_parserMode = &suNPA
+var ModelInvocationInput_foundationModel = &s12Do
+
+var ModelNotReadyException = &syYwB
+var ModelNotReadyException_message = &ssdoX
+
+var ModelPerformanceConfiguration = &s2fTm
+var ModelPerformanceConfiguration_performanceConfig = &sUkbi
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var NodeActionEvent = &smYjp
+var NodeActionEvent_nodeName = &ssXo2
+var NodeActionEvent_timestamp = &sJgAg
+var NodeActionEvent_requestId = &seZBv
+var NodeActionEvent_serviceName = &smM9l
+var NodeActionEvent_operationName = &sGEek
+var NodeActionEvent_operationRequest = &sAqMz
+var NodeActionEvent_operationResponse = &sKhXi
+
+var NodeDependencyEvent = &se8B0
+var NodeDependencyEvent_nodeName = &sTy26
+var NodeDependencyEvent_timestamp = &svLCZ
+var NodeDependencyEvent_traceElements = &ssllp
+
+var NodeErrorCode = &sufAg
+var NodeErrorCode_VALIDATION = &s9lfE
+var NodeErrorCode_DEPENDENCY_FAILED = &sEkr6
+var NodeErrorCode_BAD_GATEWAY = &sl6Ay
+var NodeErrorCode_INTERNAL_SERVER = &sderz
+
+var NodeExecutionContent = &sw4um
+var NodeExecutionContent_document = &spXNd
+
+var NodeFailureEvent = &sWz22
+var NodeFailureEvent_nodeName = &sU0h6
+var NodeFailureEvent_timestamp = &so9nD
+var NodeFailureEvent_errorCode = &sh2dL
+var NodeFailureEvent_errorMessage = &sEacF
+
+var NodeInputEvent = &safAP
+var NodeInputEvent_nodeName = &siE3X
+var NodeInputEvent_timestamp = &sXdPm
+var NodeInputEvent_fields = &sNuis
+
+var _NodeInputExecutionChain = &s41CT
+var _NodeInputExecutionChain_member = &suAT1
+
+var NodeInputExecutionChainItem = &sJQGS
+var NodeInputExecutionChainItem_nodeName = &si9Jz
+var NodeInputExecutionChainItem_index = &ssG4X
+var NodeInputExecutionChainItem_type = &sMLr7
+
+var NodeInputField = &spVGg
+var NodeInputField_name = &sHqGy
+var NodeInputField_content = &slrMm
+var NodeInputField_source = &s4cQj
+var NodeInputField_type = &sEhze
+var NodeInputField_category = &sgoru
+var NodeInputField_executionChain = &sPzFh
+
+var _NodeInputFields = &s4Akv
+var _NodeInputFields_member = &s4q6Y
+
+var _NodeInputName = &s5B1B
+
+var NodeInputSource = &sNwy9
+var NodeInputSource_nodeName = &sfYTv
+var NodeInputSource_outputFieldName = &sgf3t
+var NodeInputSource_expression = &sDU99
+
+var _NodeName = &sSKpM
+
+var NodeOutputEvent = &s8j8o
+var NodeOutputEvent_nodeName = &sHGpk
+var NodeOutputEvent_timestamp = &s7m3I
+var NodeOutputEvent_fields = &scmL4
+
+var NodeOutputField = &szOfO
+var NodeOutputField_name = &s3hF5
+var NodeOutputField_content = &sTgWO
+var NodeOutputField_next = &sK2qE
+var NodeOutputField_type = &s1C2q
+
+var _NodeOutputFields = &sxY0u
+var _NodeOutputFields_member = &sjA50
+
+var _NodeOutputName = &sKUdu
+
+var NodeOutputNext = &soIsE
+var NodeOutputNext_nodeName = &sGz3i
+var NodeOutputNext_inputFieldName = &sbSg8
+
+var _NodeOutputNextList = &sliwJ
+var _NodeOutputNextList_member = &sRh0p
+
+var NodeTraceElements = &soMny
+var NodeTraceElements_agentTraces = &sksJ4
+
+var NodeType = &sDWgb
+var NodeType_FLOW_INPUT_NODE = &sgyq1
+var NodeType_FLOW_OUTPUT_NODE = &sXbt8
+var NodeType_LAMBDA_FUNCTION_NODE = &s9TUB
+var NodeType_KNOWLEDGE_BASE_NODE = &s68Hc
+var NodeType_PROMPT_NODE = &s9qrp
+var NodeType_CONDITION_NODE = &sOILW
+var NodeType_LEX_NODE = &sFgh4
+
+var _NonBlankString = &sgn5x
+
+var Observation = &sn8eL
+var Observation_traceId = &sMiil
+var Observation_type = &s16Zd
+var Observation_actionGroupInvocationOutput = &sSsR2
+var Observation_agentCollaboratorInvocationOutput = &sPpMD
+var Observation_knowledgeBaseLookupOutput = &sdjij
+var Observation_finalResponse = &sMXNQ
+var Observation_repromptResponse = &swp4I
+var Observation_codeInterpreterInvocationOutput = &s5dKI
+
+var OptimizedPrompt = &sW8uD
+var OptimizedPrompt_textPrompt = &sx4T4
+
+var OptimizedPromptEvent = &s2645
+var OptimizedPromptEvent_optimizedPrompt = &s8CKq
+
+var OptimizedPromptStream = &siRxM
+var OptimizedPromptStream_optimizedPromptEvent = &sTFeS
+var OptimizedPromptStream_analyzePromptEvent = &sxv8T
+var OptimizedPromptStream_internalServerException = &sIOWC
+var OptimizedPromptStream_throttlingException = &sCBf5
+var OptimizedPromptStream_validationException = &sMcDQ
+var OptimizedPromptStream_dependencyFailedException = &sT8Gj
+var OptimizedPromptStream_accessDeniedException = &sl8C2
+var OptimizedPromptStream_badGatewayException = &sZuNi
+
+var OrchestrationConfiguration = &siGQJ
+var OrchestrationConfiguration_promptTemplate = &sHhxU
+var OrchestrationConfiguration_inferenceConfig = &sNDHG
+var OrchestrationConfiguration_additionalModelRequestFields = &scFwC
+var OrchestrationConfiguration_queryTransformationConfiguration = &sYWhM
+var OrchestrationConfiguration_performanceConfig = &sHABF
+
+var OrchestrationExecutor = &swk0J
+var OrchestrationExecutor_lambda = &s0Vz6
+
+var OrchestrationModelInvocationOutput = &sOXtW
+var OrchestrationModelInvocationOutput_traceId = &sTrsn
+var OrchestrationModelInvocationOutput_rawResponse = &s802m
+var OrchestrationModelInvocationOutput_metadata = &sJX42
+var OrchestrationModelInvocationOutput_reasoningContent = &s9eLR
+
+var OrchestrationTrace = &s6So7
+var OrchestrationTrace_rationale = &s4cik
+var OrchestrationTrace_invocationInput = &sddCW
+var OrchestrationTrace_observation = &sXdlm
+var OrchestrationTrace_modelInvocationInput = &sxmDE
+var OrchestrationTrace_modelInvocationOutput = &s6VEj
+
+var OrchestrationType = &s7EKS
+var OrchestrationType_DEFAULT = &sXL1X
+var OrchestrationType_CUSTOM_ORCHESTRATION = &sEvLS
+
+var OutputFile = &sbuDx
+var OutputFile_name = &s8l0n
+var OutputFile_type = &slOos
+var OutputFile_bytes = &sWZFe
+
+var _OutputFiles = &spvjr
+var _OutputFiles_member = &sgPJZ
+
+var _OutputString = &sGUAZ
+
+var Parameter = &sv6mh
+var Parameter_name = &s3TrR
+var Parameter_type = &sZw2I
+var Parameter_value = &sk4Aq
+
+var _ParameterDescription = &sH1C2
+
+var ParameterDetail = &s4SIg
+var ParameterDetail_description = &sHiU7
+var ParameterDetail_type = &s4MIC
+var ParameterDetail_required = &sTzVL
+
+var _ParameterList = &svB2M
+var _ParameterList_member = &sDGen
+
+var _ParameterMap = &siH6J
+var _ParameterMap_key = &siTjx
+var _ParameterMap_value = &sCj7J
+
+var _ParameterName = &s7vPC
+
+var _Parameters = &skawB
+var _Parameters_member = &s9U18
+
+var ParameterType = &sHSYt
+var ParameterType_STRING = &sbsGZ
+var ParameterType_NUMBER = &snlvN
+var ParameterType_INTEGER = &sf9tV
+var ParameterType_BOOLEAN = &sOcot
+var ParameterType_ARRAY = &sBvIH
+
+var _PartBody = &sM4X1
+
+var _Payload = &sG5ZU
+
+var PayloadPart = &swhad
+var PayloadPart_bytes = &sTJRd
+var PayloadPart_attribution = &s3GAP
+
+var PayloadType = &s5uGj
+var PayloadType_TEXT = &s5lLO
+var PayloadType_RETURN_CONTROL = &sZrCQ
+
+var PerformanceConfigLatency = &sdqH0
+var PerformanceConfigLatency_STANDARD = &scv9C
+var PerformanceConfigLatency_OPTIMIZED = &s4cMb
+
+var PerformanceConfiguration = &slNQu
+var PerformanceConfiguration_latency = &s4UKL
+
+var PostProcessingModelInvocationOutput = &sirrz
+var PostProcessingModelInvocationOutput_traceId = &sCkoD
+var PostProcessingModelInvocationOutput_parsedResponse = &sj0Et
+var PostProcessingModelInvocationOutput_rawResponse = &sdXQn
+var PostProcessingModelInvocationOutput_metadata = &sknXo
+var PostProcessingModelInvocationOutput_reasoningContent = &sRvKl
+
+var PostProcessingParsedResponse = &s5dw0
+var PostProcessingParsedResponse_text = &syy72
+
+var PostProcessingTrace = &sNWxl
+var PostProcessingTrace_modelInvocationInput = &s2O59
+var PostProcessingTrace_modelInvocationOutput = &s3aE9
+
+var PreProcessingModelInvocationOutput = &s4aHA
+var PreProcessingModelInvocationOutput_traceId = &szf2M
+var PreProcessingModelInvocationOutput_parsedResponse = &sPKHq
+var PreProcessingModelInvocationOutput_rawResponse = &sskWi
+var PreProcessingModelInvocationOutput_metadata = &sI9k7
+var PreProcessingModelInvocationOutput_reasoningContent = &sJS0G
+
+var PreProcessingParsedResponse = &swHHr
+var PreProcessingParsedResponse_rationale = &sh1j2
+var PreProcessingParsedResponse_isValid = &sp6th
+
+var PreProcessingTrace = &sBl54
+var PreProcessingTrace_modelInvocationInput = &sknos
+var PreProcessingTrace_modelInvocationOutput = &szwQD
+
+var _PresignedUrl = &svCH4
+
+var PromptConfiguration = &s2w2U
+var PromptConfiguration_promptType = &sYPaf
+var PromptConfiguration_promptCreationMode = &ssDBC
+var PromptConfiguration_promptState = &s2mJA
+var PromptConfiguration_basePromptTemplate = &smLED
+var PromptConfiguration_inferenceConfiguration = &sRc6F
+var PromptConfiguration_parserMode = &sWmmk
+var PromptConfiguration_foundationModel = &sZblG
+var PromptConfiguration_additionalModelRequestFields = &s7GgO
+
+var _PromptConfigurations = &sZdbA
+var _PromptConfigurations_member = &ssx8p
+
+var PromptCreationConfigurations = &sQnwg
+var PromptCreationConfigurations_previousConversationTurnsToInclude = &sdtdf
+var PromptCreationConfigurations_excludePreviousThinkingSteps = &svo1k
+
+var PromptOverrideConfiguration = &srAex
+var PromptOverrideConfiguration_promptConfigurations = &sXWOk
+var PromptOverrideConfiguration_overrideLambda = &sOPJI
+
+var _PromptSessionAttributesMap = &s1VJv
+var _PromptSessionAttributesMap_key = &sRa1h
+var _PromptSessionAttributesMap_value = &scm11
+
+var PromptState = &sJJtx
+var PromptState_ENABLED = &sIx5F
+var PromptState_DISABLED = &seDqo
+
+var PromptTemplate = &s2l3h
+var PromptTemplate_textPromptTemplate = &sXlOd
+
+var _PromptText = &skBo5
+
+var PromptType = &sgTpH
+var PromptType_PRE_PROCESSING = &simb7
+var PromptType_ORCHESTRATION = &s37nS
+var PromptType_KNOWLEDGE_BASE_RESPONSE_GENERATION = &s3Bus
+var PromptType_POST_PROCESSING = &sFe8a
+var PromptType_ROUTING_CLASSIFIER = &skq6d
+
+var PropertyParameters = &svFid
+var PropertyParameters_properties = &sdRJC
+
+var QueryGenerationInput = &sjKlN
+var QueryGenerationInput_type = &sv7aP
+var QueryGenerationInput_text = &sHUyp
+
+var QueryTransformationConfiguration = &sEb66
+var QueryTransformationConfiguration_type = &s3reO
+
+var QueryTransformationMode = &soJk4
+var QueryTransformationMode_TEXT_TO_SQL = &shUTB
+
+var QueryTransformationType = &sQr6F
+var QueryTransformationType_QUERY_DECOMPOSITION = &so3fN
+
+var _RAGStopSequences = &so9Kh
+var _RAGStopSequences_member = &sIZAt
+
+var Rationale = &soMTj
+var Rationale_traceId = &sovG1
+var Rationale_text = &sNgym
+
+var _RationaleString = &sRJoO
+
+var RawResponse = &sUXxe
+var RawResponse_content = &sHcY6
+
+var ReasoningContentBlock = &sjfYy
+var ReasoningContentBlock_reasoningText = &sIGxM
+var ReasoningContentBlock_redactedContent = &s9Ss8
+
+var ReasoningTextBlock = &s1b9r
+var ReasoningTextBlock_text = &sIZsF
+var ReasoningTextBlock_signature = &s6Pr6
+
+var RelayConversationHistory = &se6Ad
+var RelayConversationHistory_TO_COLLABORATOR = &sCKIG
+var RelayConversationHistory_DISABLED = &s9eJs
+
+var RepromptResponse = &sD6rD
+var RepromptResponse_text = &sxmwl
+var RepromptResponse_source = &sgn99
+
+var RequestBody = &sg4Lf
+var RequestBody_content = &syEFC
+
+var RequireConfirmation = &sUCV7
+var RequireConfirmation_ENABLED = &sIuJI
+var RequireConfirmation_DISABLED = &srkyT
+
+var RerankDocument = &sm9Ga
+var RerankDocument_type = &sm09p
+var RerankDocument_textDocument = &sCkea
+var RerankDocument_jsonDocument = &sesef
+
+var RerankDocumentType = &sc1K9
+var RerankDocumentType_TEXT = &sG93o
+var RerankDocumentType_JSON = &sa8Ig
+
+var RerankingConfiguration = &sZrrE
+var RerankingConfiguration_type = &sMjKs
+var RerankingConfiguration_bedrockRerankingConfiguration = &sTrmu
+
+var RerankingConfigurationType = &s0hvn
+var RerankingConfigurationType_BEDROCK_RERANKING_MODEL = &sT0WA
+
+var RerankingMetadataSelectionMode = &sauhM
+var RerankingMetadataSelectionMode_SELECTIVE = &srL0G
+var RerankingMetadataSelectionMode_ALL = &sqFsm
+
+var RerankingMetadataSelectiveModeConfiguration = &s24wR
+var RerankingMetadataSelectiveModeConfiguration_fieldsToInclude = &sxIxa
+var RerankingMetadataSelectiveModeConfiguration_fieldsToExclude = &srGlS
+
+var RerankingModelType = &sBWmY
+var RerankingModelType_CUSTOM = &sW40G
+var RerankingModelType_MANAGED = &sPQj4
+var RerankingModelType_NONE = &slBRR
+
+var _RerankQueriesList = &si8J1
+var _RerankQueriesList_member = &sfuYM
+
+var RerankQuery = &srqin
+var RerankQuery_type = &sBdcV
+var RerankQuery_textQuery = &sS8rK
+
+var RerankQueryContentType = &sgKZI
+var RerankQueryContentType_TEXT = &sHkVP
+
+var RerankResult = &sGvZU
+var RerankResult_index = &szWe0
+var RerankResult_relevanceScore = &sEHu0
+var RerankResult_document = &sjPBt
+
+var _RerankResultsList = &sOiRG
+var _RerankResultsList_member = &sfg93
+
+var RerankSource = &sNrwX
+var RerankSource_type = &stFBo
+var RerankSource_inlineDocumentSource = &sjnop
+
+var _RerankSourcesList = &spMms
+var _RerankSourcesList_member = &seA69
+
+var RerankSourceType = &swuua
+var RerankSourceType_INLINE = &sBE8T
+
+var RerankTextDocument = &syxBt
+var RerankTextDocument_text = &sFJIy
+
+var _ResourceDescription = &stFqn
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _ResponseBody = &sEN6f
+var _ResponseBody_key = &sgBJB
+var _ResponseBody_value = &sZvh3
+
+var ResponseState = &sdApq
+var ResponseState_FAILURE = &sFTib
+var ResponseState_REPROMPT = &shJ3k
+
+var ResponseStream = &sD1uL
+var ResponseStream_chunk = &sUAqW
+var ResponseStream_trace = &sO0El
+var ResponseStream_returnControl = &sQChs
+var ResponseStream_internalServerException = &sz1Ei
+var ResponseStream_validationException = &snG2b
+var ResponseStream_resourceNotFoundException = &shezP
+var ResponseStream_serviceQuotaExceededException = &s1gKu
+var ResponseStream_throttlingException = &svtp4
+var ResponseStream_accessDeniedException = &smZVA
+var ResponseStream_conflictException = &s8YKz
+var ResponseStream_dependencyFailedException = &sONR1
+var ResponseStream_badGatewayException = &sv5ch
+var ResponseStream_modelNotReadyException = &sF9f2
+var ResponseStream_files = &svpS8
+
+var RetrievalContent = &sirEL
+var RetrievalContent_byteContent = &sDjD7
+var RetrievalContent_text = &sLzb2
+var RetrievalContent_mimeType = &sb5Jn
+
+var RetrievalFilter = &sKqRX
+var RetrievalFilter_equals = &sz6Zx
+var RetrievalFilter_notEquals = &seOW5
+var RetrievalFilter_greaterThan = &sDq8y
+var RetrievalFilter_greaterThanOrEquals = &sRw0Y
+var RetrievalFilter_lessThan = &shVE6
+var RetrievalFilter_lessThanOrEquals = &sYG0K
+var RetrievalFilter_in = &sJl2e
+var RetrievalFilter_notIn = &sVYAj
+var RetrievalFilter_startsWith = &sV2hs
+var RetrievalFilter_listContains = &so6g3
+var RetrievalFilter_stringContains = &sQ8Il
+var RetrievalFilter_andAll = &saj6Z
+var RetrievalFilter_orAll = &sKxS2
+
+var _RetrievalFilterList = &sHtjX
+var _RetrievalFilterList_member = &sNE5L
+
+var _RetrievalInstructionId = &slgr5
+
+var _RetrievalInstructionVersion = &sOHEW
+
+var RetrievalOverrides = &sOynT
+var RetrievalOverrides_filter = &sYwB4
+var RetrievalOverrides_maxNumberOfResults = &st1uC
+
+var RetrievalResultConfluenceLocation = &sZKAW
+var RetrievalResultConfluenceLocation_url = &s29c6
+
+var RetrievalResultContent = &s0DTy
+var RetrievalResultContent_type = &sj4Lz
+var RetrievalResultContent_text = &sSQ6d
+var RetrievalResultContent_byteContent = &sj0mZ
+var RetrievalResultContent_video = &sKAnL
+var RetrievalResultContent_audio = &szoA6
+var RetrievalResultContent_row = &s6hCZ
+
+var RetrievalResultContentColumn = &s6QY7
+var RetrievalResultContentColumn_columnName = &sllma
+var RetrievalResultContentColumn_columnValue = &sFFIE
+var RetrievalResultContentColumn_type = &stwof
+
+var RetrievalResultContentColumnType = &ssmZf
+var RetrievalResultContentColumnType_BLOB = &sQ49Z
+var RetrievalResultContentColumnType_BOOLEAN = &swsce
+var RetrievalResultContentColumnType_DOUBLE = &siMmR
+var RetrievalResultContentColumnType_NULL = &sAxXe
+var RetrievalResultContentColumnType_LONG = &swZ8B
+var RetrievalResultContentColumnType_STRING = &sc885
+
+var _RetrievalResultContentRow = &sO6x9
+var _RetrievalResultContentRow_member = &sLqjV
+
+var RetrievalResultContentType = &sJNiJ
+var RetrievalResultContentType_TEXT = &strWF
+var RetrievalResultContentType_IMAGE = &sGkq8
+var RetrievalResultContentType_ROW = &sMyP0
+var RetrievalResultContentType_AUDIO = &sA5Ob
+var RetrievalResultContentType_VIDEO = &sGYmq
+
+var RetrievalResultCustomDocumentLocation = &sUMdV
+var RetrievalResultCustomDocumentLocation_id = &sMReC
+
+var RetrievalResultGoogleDriveLocation = &sm3xL
+var RetrievalResultGoogleDriveLocation_url = &s8O4n
+
+var RetrievalResultKendraDocumentLocation = &sIKZL
+var RetrievalResultKendraDocumentLocation_uri = &sIfja
+
+var RetrievalResultLocation = &sjxlz
+var RetrievalResultLocation_type = &seqn9
+var RetrievalResultLocation_s3Location = &sef5i
+var RetrievalResultLocation_webLocation = &sGpMf
+var RetrievalResultLocation_confluenceLocation = &sfnub
+var RetrievalResultLocation_salesforceLocation = &smmpn
+var RetrievalResultLocation_sharePointLocation = &sUOIj
+var RetrievalResultLocation_customDocumentLocation = &swxKT
+var RetrievalResultLocation_kendraDocumentLocation = &s1SrT
+var RetrievalResultLocation_sqlLocation = &s4VOe
+var RetrievalResultLocation_oneDriveLocation = &sPwNh
+var RetrievalResultLocation_googleDriveLocation = &sfpUy
+
+var RetrievalResultLocationType = &sRpA6
+var RetrievalResultLocationType_S3 = &sAdZY
+var RetrievalResultLocationType_WEB = &ssvDV
+var RetrievalResultLocationType_CONFLUENCE = &s2rLe
+var RetrievalResultLocationType_SALESFORCE = &sr9Ja
+var RetrievalResultLocationType_SHAREPOINT = &skZnW
+var RetrievalResultLocationType_CUSTOM = &s7Sw6
+var RetrievalResultLocationType_KENDRA = &sEpK1
+var RetrievalResultLocationType_SQL = &s5eXB
+var RetrievalResultLocationType_ONEDRIVE = &suvZq
+var RetrievalResultLocationType_GOOGLEDRIVE = &sQyVa
+
+var _RetrievalResultMetadata = &sochc
+var _RetrievalResultMetadata_key = &sOOUU
+var _RetrievalResultMetadata_value = &sOlID
+
+var _RetrievalResultMetadataKey = &sCFk8
+
+var _RetrievalResultMetadataValue = &sKL2u
+
+var RetrievalResultOneDriveLocation = &sawiN
+var RetrievalResultOneDriveLocation_url = &sajgl
+
+var RetrievalResultS3Location = &snCEV
+var RetrievalResultS3Location_uri = &sdKAY
+
+var RetrievalResultSalesforceLocation = &swR8A
+var RetrievalResultSalesforceLocation_url = &stgZc
+
+var RetrievalResultSharePointLocation = &swjZ6
+var RetrievalResultSharePointLocation_url = &sq2UJ
+
+var RetrievalResultSqlLocation = &sbbmF
+var RetrievalResultSqlLocation_query = &susSu
+
+var RetrievalResultWebLocation = &stvy8
+var RetrievalResultWebLocation_url = &sYwII
+
+var RetrieveAndGenerateConfiguration = &sa8eW
+var RetrieveAndGenerateConfiguration_type = &sgOZ5
+var RetrieveAndGenerateConfiguration_knowledgeBaseConfiguration = &sx1Si
+var RetrieveAndGenerateConfiguration_externalSourcesConfiguration = &sd5PH
+
+var RetrieveAndGenerateInput = &sqdv2
+var RetrieveAndGenerateInput_text = &sU9qA
+
+var RetrieveAndGenerateOutput = &sOyIP
+var RetrieveAndGenerateOutput_text = &sS0nj
+
+var RetrieveAndGenerateOutputEvent = &s3ojt
+var RetrieveAndGenerateOutputEvent_text = &sjW6J
+
+var RetrieveAndGenerateSessionConfiguration = &sJiCa
+var RetrieveAndGenerateSessionConfiguration_kmsKeyArn = &sBHcU
+
+var RetrieveAndGenerateStreamResponseOutput = &sYyc4
+var RetrieveAndGenerateStreamResponseOutput_output = &sv40w
+var RetrieveAndGenerateStreamResponseOutput_citation = &s8GCJ
+var RetrieveAndGenerateStreamResponseOutput_guardrail = &svIoF
+var RetrieveAndGenerateStreamResponseOutput_internalServerException = &sHUfn
+var RetrieveAndGenerateStreamResponseOutput_validationException = &sGDqH
+var RetrieveAndGenerateStreamResponseOutput_resourceNotFoundException = &ssxt9
+var RetrieveAndGenerateStreamResponseOutput_serviceQuotaExceededException = &sFrmF
+var RetrieveAndGenerateStreamResponseOutput_throttlingException = &s236e
+var RetrieveAndGenerateStreamResponseOutput_accessDeniedException = &s9ZaD
+var RetrieveAndGenerateStreamResponseOutput_conflictException = &smgtx
+var RetrieveAndGenerateStreamResponseOutput_dependencyFailedException = &seKj8
+var RetrieveAndGenerateStreamResponseOutput_badGatewayException = &sUT08
+
+var RetrieveAndGenerateType = &sdlPB
+var RetrieveAndGenerateType_KNOWLEDGE_BASE = &sD68i
+var RetrieveAndGenerateType_EXTERNAL_SOURCES = &sxD9K
+
+var RetrievedReference = &seM12
+var RetrievedReference_content = &sQFH2
+var RetrievedReference_location = &sBJ96
+var RetrievedReference_metadata = &slTKr
+
+var _RetrievedReferences = &sVUHC
+var _RetrievedReferences_member = &sPVbk
+
+var RetrieverConfiguration = &ssnyd
+var RetrieverConfiguration_knowledgeBase = &s5xRb
+
+var _ReturnControlInvocationResults = &sHofw
+var _ReturnControlInvocationResults_member = &sT6S5
+
+var ReturnControlPayload = &svNo8
+var ReturnControlPayload_invocationInputs = &sH1W7
+var ReturnControlPayload_invocationId = &sL5LB
+
+var ReturnControlResults = &smlg3
+var ReturnControlResults_invocationId = &sKlfE
+var ReturnControlResults_returnControlInvocationResults = &su1sV
+
+var RoutingClassifierModelInvocationOutput = &sBFuF
+var RoutingClassifierModelInvocationOutput_traceId = &svWIn
+var RoutingClassifierModelInvocationOutput_rawResponse = &sLsfQ
+var RoutingClassifierModelInvocationOutput_metadata = &sDHfN
+
+var RoutingClassifierTrace = &spZuC
+var RoutingClassifierTrace_invocationInput = &s4fyD
+var RoutingClassifierTrace_observation = &sMyPq
+var RoutingClassifierTrace_modelInvocationInput = &sgTZ6
+var RoutingClassifierTrace_modelInvocationOutput = &s1Qjr
+
+var _S3BucketName = &soY9E
+
+var S3Identifier = &s3v5W
+var S3Identifier_s3BucketName = &svXjq
+var S3Identifier_s3ObjectKey = &sVn8B
+
+var S3Location = &sKK2D
+var S3Location_uri = &sf2MJ
+
+var S3ObjectDoc = &sVmsF
+var S3ObjectDoc_uri = &snJO8
+
+var S3ObjectFile = &srUNG
+var S3ObjectFile_uri = &sLTQY
+
+var _S3ObjectKey = &sTKO7
+
+var _S3Uri = &so8vO
+
+var SatisfiedCondition = &sEB9e
+var SatisfiedCondition_conditionName = &sg4Bc
+
+var _SatisfiedConditions = &sxwIv
+var _SatisfiedConditions_member = &snPZ3
+
+var SearchType = &snoEf
+var SearchType_HYBRID = &s7zxv
+var SearchType_SEMANTIC = &sGM1f
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SessionArn = &sMAhf
+
+var _SessionAttributesMap = &skeAM
+var _SessionAttributesMap_key = &sus1R
+var _SessionAttributesMap_value = &sevwx
+
+var _SessionId = &sm8VT
+
+var _SessionIdentifier = &sOqgk
+
+var _SessionMetadataKey = &sRYS5
+
+var _SessionMetadataMap = &sEjMa
+var _SessionMetadataMap_key = &sgdMl
+var _SessionMetadataMap_value = &senIs
+
+var _SessionMetadataValue = &sSC9s
+
+var SessionState = &sTjZQ
+var SessionState_sessionAttributes = &sCRCb
+var SessionState_promptSessionAttributes = &sGyWM
+var SessionState_returnControlInvocationResults = &sI9kf
+var SessionState_invocationId = &sT2sV
+var SessionState_files = &sotmp
+var SessionState_knowledgeBaseConfigurations = &s01hl
+var SessionState_conversationHistory = &s8Igl
+
+var SessionStatus = &s9xxh
+var SessionStatus_ACTIVE = &sI0dA
+var SessionStatus_EXPIRED = &sG86o
+var SessionStatus_ENDED = &s6lIS
+
+var _SessionSummaries = &s1lrN
+var _SessionSummaries_member = &sgUqk
+
+var SessionSummary = &susPe
+var SessionSummary_sessionId = &sy2mY
+var SessionSummary_sessionArn = &sndpr
+var SessionSummary_sessionStatus = &sAjUl
+var SessionSummary_createdAt = &sUZcX
+var SessionSummary_lastUpdatedAt = &sWW8W
+
+var _SessionTTL = &sr3aH
+
+var Source = &sGj5T
+var Source_ACTION_GROUP = &scGdi
+var Source_KNOWLEDGE_BASE = &sUyxl
+var Source_PARSER = &sXGms
+
+var Span = &sBSgB
+var Span_start = &slWbV
+var Span_end = &sXksQ
+
+var _StopSequences = &sJedU
+var _StopSequences_member = &sN1sD
+
+var StreamingConfigurations = &stb1K
+var StreamingConfigurations_streamFinalResponse = &siSQt
+var StreamingConfigurations_applyGuardrailInterval = &sghYG
+
+var _SummaryText = &saNHp
+
+var _TaggableResourcesArn = &sBwEF
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var _Temperature = &setOS
+
+var TextInferenceConfig = &stduV
+var TextInferenceConfig_temperature = &sTlPP
+var TextInferenceConfig_topP = &sm71o
+var TextInferenceConfig_maxTokens = &sMQgq
+var TextInferenceConfig_stopSequences = &sgzzI
+
+var TextPrompt = &sggGi
+var TextPrompt_text = &s24O6
+
+var _TextPromptTemplate = &sUFd7
+
+var TextResponsePart = &sooWV
+var TextResponsePart_text = &sEYSj
+var TextResponsePart_span = &sqB0R
+
+var TextToSqlConfiguration = &s1yBz
+var TextToSqlConfiguration_type = &sPSmS
+var TextToSqlConfiguration_knowledgeBaseConfiguration = &s78lO
+
+var TextToSqlConfigurationType = &sNUPr
+var TextToSqlConfigurationType_KNOWLEDGE_BASE = &skmKT
+
+var TextToSqlKnowledgeBaseConfiguration = &sE1zq
+var TextToSqlKnowledgeBaseConfiguration_knowledgeBaseArn = &syppw
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _TopK = &ss5Sz
+
+var _TopP = &sSrUl
+
+var Trace = &sbvag
+var Trace_guardrailTrace = &ssQ1E
+var Trace_preProcessingTrace = &szUtq
+var Trace_orchestrationTrace = &sv8PN
+var Trace_postProcessingTrace = &sGJoz
+var Trace_routingClassifierTrace = &sbnPC
+var Trace_failureTrace = &sxgkg
+var Trace_customOrchestrationTrace = &sP4P1
+
+var TraceElements = &ss8m8
+var TraceElements_agentTraces = &sDsPM
+
+var _TraceId = &sR7TL
+
+var _TraceKnowledgeBaseId = &sr7cO
+
+var TracePart = &sR2cm
+var TracePart_sessionId = &scW9x
+var TracePart_trace = &sOCOS
+var TracePart_callerChain = &sPFNJ
+var TracePart_eventTime = &sRBwc
+var TracePart_collaboratorName = &sVqp1
+var TracePart_agentId = &sBuyJ
+var TracePart_agentAliasId = &shNPd
+var TracePart_agentVersion = &sBQjv
+
+var TransformationConfiguration = &sXNVR
+var TransformationConfiguration_mode = &sbHTZ
+var TransformationConfiguration_textToSqlConfiguration = &sUWXw
+
+var Type = &s3d0L
+var Type_ACTION_GROUP = &syaid
+var Type_AGENT_COLLABORATOR = &sTC88
+var Type_KNOWLEDGE_BASE = &s0HDB
+var Type_FINISH = &s8vpA
+var Type_ASK_USER = &sZSxG
+var Type_REPROMPT = &s9can
+
+var Usage = &sjvzP
+var Usage_inputTokens = &sii5b
+var Usage_outputTokens = &sLkHQ
+
+var UserContext = &s85r6
+var UserContext_userId = &saBYg
+
+var _Uuid = &sSyfD
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VectorSearchBedrockRerankingConfiguration = &s1jwN
+var VectorSearchBedrockRerankingConfiguration_modelConfiguration = &sdKoK
+var VectorSearchBedrockRerankingConfiguration_numberOfRerankedResults = &s9pXL
+var VectorSearchBedrockRerankingConfiguration_metadataConfiguration = &sD4Fp
+
+var VectorSearchBedrockRerankingModelConfiguration = &sUWIU
+var VectorSearchBedrockRerankingModelConfiguration_modelArn = &spoCo
+var VectorSearchBedrockRerankingModelConfiguration_additionalModelRequestFields = &sNfoU
+
+var VectorSearchRerankingConfiguration = &sONOD
+var VectorSearchRerankingConfiguration_type = &s8xoz
+var VectorSearchRerankingConfiguration_bedrockRerankingConfiguration = &sxNGR
+
+var VectorSearchRerankingConfigurationType = &s1Ox0
+var VectorSearchRerankingConfigurationType_BEDROCK_RERANKING_MODEL = &sHBm8
+
+var _Verb = &sxm1D
+
+var _Version = &so6Dg
+
+var VideoSegment = &sJ4QK
+var VideoSegment_s3Uri = &sixtn
+var VideoSegment_summary = &sHeDX
+
+var AgenticRetrieveStreamRequest = &sqDs7
+var AgenticRetrieveStreamRequest_messages = &s0jBF
+var AgenticRetrieveStreamRequest_retrievers = &sTyIW
+var AgenticRetrieveStreamRequest_agenticRetrieveConfiguration = &s0qbd
+var AgenticRetrieveStreamRequest_policyConfiguration = &ssJQJ
+var AgenticRetrieveStreamRequest_nextToken = &szWZH
+var AgenticRetrieveStreamRequest_userContext = &sQl6t
+var AgenticRetrieveStreamRequest_memoryConfiguration = &st8cK
+var AgenticRetrieveStreamRequest_retrievalInstructionConfiguration = &slNE3
+var AgenticRetrieveStreamRequest_generateResponse = &sBWQw
+
+var AgenticRetrieveStreamResponse = &sqafi
+var AgenticRetrieveStreamResponse_stream = &sZ4on
+
+var CheckIngestedDocumentAclRequest = &s4c7C
+var CheckIngestedDocumentAclRequest_knowledgeBaseId = &smGD7
+var CheckIngestedDocumentAclRequest_dataSourceId = &sEqq6
+var CheckIngestedDocumentAclRequest_documentId = &s3Wcn
+var CheckIngestedDocumentAclRequest_userContext = &sBKSp
+
+var CheckIngestedDocumentAclResponse = &sUrof
+var CheckIngestedDocumentAclResponse_hasAccess = &sXgRQ
+
+var CreateInvocationRequest = &szQUo
+var CreateInvocationRequest_invocationId = &sM4sv
+var CreateInvocationRequest_description = &sdpOr
+var CreateInvocationRequest_sessionIdentifier = &sLQER
+
+var CreateInvocationResponse = &sG4UJ
+var CreateInvocationResponse_sessionId = &s6fRd
+var CreateInvocationResponse_invocationId = &svhSH
+var CreateInvocationResponse_createdAt = &sA6HN
+
+var CreateSessionRequest = &sQNCw
+var CreateSessionRequest_sessionMetadata = &swvyK
+var CreateSessionRequest_encryptionKeyArn = &shAIk
+var CreateSessionRequest_tags = &swFIL
+
+var CreateSessionResponse = &sgulc
+var CreateSessionResponse_sessionId = &sawIh
+var CreateSessionResponse_sessionArn = &snDSa
+var CreateSessionResponse_sessionStatus = &stIO9
+var CreateSessionResponse_createdAt = &sK8VT
+
+var DeleteAgentMemoryRequest = &s475d
+var DeleteAgentMemoryRequest_agentId = &sLIQq
+var DeleteAgentMemoryRequest_agentAliasId = &sK8JP
+var DeleteAgentMemoryRequest_memoryId = &sL9sc
+var DeleteAgentMemoryRequest_sessionId = &sUSjx
+
+var DeleteAgentMemoryResponse = &sCEoe
+
+var DeleteSessionRequest = &sxqCv
+var DeleteSessionRequest_sessionIdentifier = &sXaJV
+
+var DeleteSessionResponse = &sc8XO
+
+var EndSessionRequest = &sLALW
+var EndSessionRequest_sessionIdentifier = &s0hcf
+
+var EndSessionResponse = &sRpD9
+var EndSessionResponse_sessionId = &sgqV0
+var EndSessionResponse_sessionArn = &sxpgL
+var EndSessionResponse_sessionStatus = &s0nWQ
+
+var GenerateQueryRequest = &sSI0P
+var GenerateQueryRequest_queryGenerationInput = &s2K3r
+var GenerateQueryRequest_transformationConfiguration = &sYRkA
+
+var GenerateQueryResponse = &sSxoj
+var GenerateQueryResponse_queries = &sZXpW
+
+var GetAgentMemoryRequest = &s6Mby
+var GetAgentMemoryRequest_nextToken = &s7t6G
+var GetAgentMemoryRequest_maxItems = &siZ3Y
+var GetAgentMemoryRequest_agentId = &ssm45
+var GetAgentMemoryRequest_agentAliasId = &sAzvP
+var GetAgentMemoryRequest_memoryType = &sForY
+var GetAgentMemoryRequest_memoryId = &skDBG
+
+var GetAgentMemoryResponse = &sFuZ7
+var GetAgentMemoryResponse_nextToken = &sKVcr
+var GetAgentMemoryResponse_memoryContents = &ssyK8
+
+var GetDocumentContentRequest = &s52bW
+var GetDocumentContentRequest_knowledgeBaseId = &sjCWk
+var GetDocumentContentRequest_dataSourceId = &syC2d
+var GetDocumentContentRequest_documentId = &sNSYJ
+var GetDocumentContentRequest_mediaId = &st9FP
+var GetDocumentContentRequest_outputFormat = &sJEeP
+var GetDocumentContentRequest_userContext = &sPx0R
+
+var GetDocumentContentResponse = &sFtlV
+var GetDocumentContentResponse_mimeType = &sLaXc
+var GetDocumentContentResponse_presignedUrl = &svWhx
+var GetDocumentContentResponse_documentContentLength = &snpmh
+
+var GetExecutionFlowSnapshotRequest = &svI7p
+var GetExecutionFlowSnapshotRequest_flowIdentifier = &s4qxD
+var GetExecutionFlowSnapshotRequest_flowAliasIdentifier = &shg9D
+var GetExecutionFlowSnapshotRequest_executionIdentifier = &s0f2T
+
+var GetExecutionFlowSnapshotResponse = &sQDwP
+var GetExecutionFlowSnapshotResponse_flowIdentifier = &s4ZTT
+var GetExecutionFlowSnapshotResponse_flowAliasIdentifier = &sGoLG
+var GetExecutionFlowSnapshotResponse_flowVersion = &sySUB
+var GetExecutionFlowSnapshotResponse_executionRoleArn = &s2zp3
+var GetExecutionFlowSnapshotResponse_definition = &sTDeq
+var GetExecutionFlowSnapshotResponse_customerEncryptionKeyArn = &sj883
+
+var GetFlowExecutionRequest = &sool5
+var GetFlowExecutionRequest_flowIdentifier = &sCw3t
+var GetFlowExecutionRequest_flowAliasIdentifier = &s1MEn
+var GetFlowExecutionRequest_executionIdentifier = &siaaF
+
+var GetFlowExecutionResponse = &s1Prs
+var GetFlowExecutionResponse_executionArn = &sEKh9
+var GetFlowExecutionResponse_status = &sHLnl
+var GetFlowExecutionResponse_startedAt = &snhjY
+var GetFlowExecutionResponse_endedAt = &szvE6
+var GetFlowExecutionResponse_errors = &sLmXb
+var GetFlowExecutionResponse_flowAliasIdentifier = &sntcY
+var GetFlowExecutionResponse_flowIdentifier = &su069
+var GetFlowExecutionResponse_flowVersion = &sBBqU
+
+var GetIngestedDocumentAclRequest = &syfVT
+var GetIngestedDocumentAclRequest_knowledgeBaseId = &saSxA
+var GetIngestedDocumentAclRequest_dataSourceId = &svQXo
+var GetIngestedDocumentAclRequest_documentId = &sLMvI
+
+var GetIngestedDocumentAclResponse = &sUnh4
+var GetIngestedDocumentAclResponse_documentAcl = &sdj7i
+
+var GetInvocationStepRequest = &sqrpf
+var GetInvocationStepRequest_invocationIdentifier = &saGLW
+var GetInvocationStepRequest_invocationStepId = &sh3Vs
+var GetInvocationStepRequest_sessionIdentifier = &s3uaG
+
+var GetInvocationStepResponse = &sGp0o
+var GetInvocationStepResponse_invocationStep = &sIdKH
+
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_sessionIdentifier = &sHoIW
+
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_sessionId = &sTeA3
+var GetSessionResponse_sessionArn = &sgjOR
+var GetSessionResponse_sessionStatus = &soW61
+var GetSessionResponse_createdAt = &ssH6h
+var GetSessionResponse_lastUpdatedAt = &sNmaC
+var GetSessionResponse_sessionMetadata = &st5Dc
+var GetSessionResponse_encryptionKeyArn = &slt5L
+
+var InvokeAgentRequest = &su9mL
+var InvokeAgentRequest_sessionState = &sNpCO
+var InvokeAgentRequest_agentId = &sShQ3
+var InvokeAgentRequest_agentAliasId = &s96Sz
+var InvokeAgentRequest_sessionId = &saPhX
+var InvokeAgentRequest_endSession = &sEuTW
+var InvokeAgentRequest_enableTrace = &szLnc
+var InvokeAgentRequest_inputText = &sh4qs
+var InvokeAgentRequest_memoryId = &sVN0y
+var InvokeAgentRequest_bedrockModelConfigurations = &s7YV8
+var InvokeAgentRequest_streamingConfigurations = &sUtFA
+var InvokeAgentRequest_promptCreationConfigurations = &sn155
+var InvokeAgentRequest_sourceArn = &sKbpb
+
+var InvokeAgentResponse = &sT82t
+var InvokeAgentResponse_completion = &s1bMV
+var InvokeAgentResponse_contentType = &sup70
+var InvokeAgentResponse_sessionId = &sETCa
+var InvokeAgentResponse_memoryId = &s1A0X
+
+var InvokeFlowRequest = &sj7XO
+var InvokeFlowRequest_flowIdentifier = &sBwZu
+var InvokeFlowRequest_flowAliasIdentifier = &s3TxM
+var InvokeFlowRequest_inputs = &smE48
+var InvokeFlowRequest_enableTrace = &sLrRJ
+var InvokeFlowRequest_modelPerformanceConfiguration = &sVGfm
+var InvokeFlowRequest_executionId = &sA35j
+
+var InvokeFlowResponse = &sREIf
+var InvokeFlowResponse_responseStream = &sMAkP
+var InvokeFlowResponse_executionId = &svjDh
+
+var InvokeInlineAgentRequest = &s9Ry2
+var InvokeInlineAgentRequest_customerEncryptionKeyArn = &s0rKv
+var InvokeInlineAgentRequest_foundationModel = &saIJ0
+var InvokeInlineAgentRequest_instruction = &sXRtL
+var InvokeInlineAgentRequest_idleSessionTTLInSeconds = &sMWR0
+var InvokeInlineAgentRequest_actionGroups = &sQYnL
+var InvokeInlineAgentRequest_knowledgeBases = &scWHk
+var InvokeInlineAgentRequest_guardrailConfiguration = &sRkFO
+var InvokeInlineAgentRequest_promptOverrideConfiguration = &sYIQC
+var InvokeInlineAgentRequest_agentCollaboration = &sl9so
+var InvokeInlineAgentRequest_collaboratorConfigurations = &soMcz
+var InvokeInlineAgentRequest_agentName = &sn1mI
+var InvokeInlineAgentRequest_sessionId = &sprnc
+var InvokeInlineAgentRequest_endSession = &sQ3Nn
+var InvokeInlineAgentRequest_enableTrace = &sbYwb
+var InvokeInlineAgentRequest_inputText = &sWU5Y
+var InvokeInlineAgentRequest_streamingConfigurations = &sMzok
+var InvokeInlineAgentRequest_promptCreationConfigurations = &saPhm
+var InvokeInlineAgentRequest_inlineSessionState = &spKRN
+var InvokeInlineAgentRequest_collaborators = &sPRz0
+var InvokeInlineAgentRequest_bedrockModelConfigurations = &sYpRG
+var InvokeInlineAgentRequest_orchestrationType = &sQxxG
+var InvokeInlineAgentRequest_customOrchestration = &sfti2
+
+var InvokeInlineAgentResponse = &skyDv
+var InvokeInlineAgentResponse_completion = &sWc6H
+var InvokeInlineAgentResponse_contentType = &sP6vr
+var InvokeInlineAgentResponse_sessionId = &shAn9
+
+var ListFlowExecutionEventsRequest = &silXj
+var ListFlowExecutionEventsRequest_flowIdentifier = &s8YAm
+var ListFlowExecutionEventsRequest_flowAliasIdentifier = &sg0G1
+var ListFlowExecutionEventsRequest_executionIdentifier = &sBuV1
+var ListFlowExecutionEventsRequest_maxResults = &slMZa
+var ListFlowExecutionEventsRequest_nextToken = &sZmqo
+var ListFlowExecutionEventsRequest_eventType = &sxRzY
+
+var ListFlowExecutionEventsResponse = &sQYau
+var ListFlowExecutionEventsResponse_flowExecutionEvents = &sT7t2
+var ListFlowExecutionEventsResponse_nextToken = &sjPbm
+
+var ListFlowExecutionsRequest = &sIrwE
+var ListFlowExecutionsRequest_flowIdentifier = &s0jsn
+var ListFlowExecutionsRequest_flowAliasIdentifier = &s8IE3
+var ListFlowExecutionsRequest_maxResults = &swwJ2
+var ListFlowExecutionsRequest_nextToken = &svfIH
+
+var ListFlowExecutionsResponse = &smv8B
+var ListFlowExecutionsResponse_flowExecutionSummaries = &sgrWx
+var ListFlowExecutionsResponse_nextToken = &sMVxA
+
+var ListInvocationsRequest = &salBI
+var ListInvocationsRequest_nextToken = &svIyl
+var ListInvocationsRequest_maxResults = &sEEl2
+var ListInvocationsRequest_sessionIdentifier = &ss0nx
+
+var ListInvocationsResponse = &sVicS
+var ListInvocationsResponse_invocationSummaries = &s1ny1
+var ListInvocationsResponse_nextToken = &s8Nt4
+
+var ListInvocationStepsRequest = &scdok
+var ListInvocationStepsRequest_invocationIdentifier = &s7qbv
+var ListInvocationStepsRequest_nextToken = &sh5Hk
+var ListInvocationStepsRequest_maxResults = &sOLRD
+var ListInvocationStepsRequest_sessionIdentifier = &s1MYC
+
+var ListInvocationStepsResponse = &s5IiJ
+var ListInvocationStepsResponse_invocationStepSummaries = &smK2O
+var ListInvocationStepsResponse_nextToken = &stbIL
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_maxResults = &sdMrb
+var ListSessionsRequest_nextToken = &sJJUr
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_sessionSummaries = &suml2
+var ListSessionsResponse_nextToken = &s2Z79
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var OptimizePromptRequest = &sk8I8
+var OptimizePromptRequest_input = &shYES
+var OptimizePromptRequest_targetModelId = &sZ9F0
+
+var OptimizePromptResponse = &skkG4
+var OptimizePromptResponse_optimizedPrompt = &sklFU
+
+var PutInvocationStepRequest = &seXzE
+var PutInvocationStepRequest_sessionIdentifier = &sFgHq
+var PutInvocationStepRequest_invocationIdentifier = &ss9bM
+var PutInvocationStepRequest_invocationStepTime = &sK5HK
+var PutInvocationStepRequest_payload = &sUwpW
+var PutInvocationStepRequest_invocationStepId = &smDQM
+
+var PutInvocationStepResponse = &s9vZQ
+var PutInvocationStepResponse_invocationStepId = &sxofv
+
+var RerankRequest = &s81Gl
+var RerankRequest_queries = &szMMS
+var RerankRequest_sources = &sGHbE
+var RerankRequest_rerankingConfiguration = &s08nb
+var RerankRequest_nextToken = &sfHPm
+
+var RerankResponse = &sTfuR
+var RerankResponse_results = &sdNgY
+var RerankResponse_nextToken = &sK83Z
+
+var RetrieveAndGenerateRequest = &s1GQ5
+var RetrieveAndGenerateRequest_sessionId = &sZzCw
+var RetrieveAndGenerateRequest_input = &srSRu
+var RetrieveAndGenerateRequest_retrieveAndGenerateConfiguration = &sg6pL
+var RetrieveAndGenerateRequest_sessionConfiguration = &s85tu
+var RetrieveAndGenerateRequest_userContext = &s8DEI
+
+var RetrieveAndGenerateResponse = &semJZ
+var RetrieveAndGenerateResponse_sessionId = &suu4g
+var RetrieveAndGenerateResponse_output = &s1bpu
+var RetrieveAndGenerateResponse_citations = &snAha
+var RetrieveAndGenerateResponse_guardrailAction = &s517w
+
+var RetrieveAndGenerateStreamRequest = &sr1UW
+var RetrieveAndGenerateStreamRequest_sessionId = &sou1a
+var RetrieveAndGenerateStreamRequest_input = &sdGk9
+var RetrieveAndGenerateStreamRequest_retrieveAndGenerateConfiguration = &skS2j
+var RetrieveAndGenerateStreamRequest_sessionConfiguration = &sbjh8
+var RetrieveAndGenerateStreamRequest_userContext = &sSnTn
+
+var RetrieveAndGenerateStreamResponse = &sPH2B
+var RetrieveAndGenerateStreamResponse_stream = &sLwrl
+var RetrieveAndGenerateStreamResponse_sessionId = &sARt9
+
+var RetrieveRequest = &sCulO
+var RetrieveRequest_knowledgeBaseId = &sm1Sx
+var RetrieveRequest_retrievalQuery = &ssPCn
+var RetrieveRequest_retrievalConfiguration = &sMtYv
+var RetrieveRequest_guardrailConfiguration = &snxfH
+var RetrieveRequest_nextToken = &sD9Zk
+var RetrieveRequest_userContext = &sb6nc
+
+var RetrieveResponse = &sitWE
+var RetrieveResponse_retrievalResults = &syVq3
+var RetrieveResponse_guardrailAction = &sTNwA
+var RetrieveResponse_nextToken = &sEkKQ
+
+var StartFlowExecutionRequest = &sf1me
+var StartFlowExecutionRequest_flowIdentifier = &sGaTC
+var StartFlowExecutionRequest_flowAliasIdentifier = &sKhcr
+var StartFlowExecutionRequest_flowExecutionName = &sJE07
+var StartFlowExecutionRequest_inputs = &svws6
+var StartFlowExecutionRequest_modelPerformanceConfiguration = &swLP1
+
+var StartFlowExecutionResponse = &sAgY9
+var StartFlowExecutionResponse_executionArn = &st30D
+
+var StopFlowExecutionRequest = &sz20X
+var StopFlowExecutionRequest_flowIdentifier = &sRGbL
+var StopFlowExecutionRequest_flowAliasIdentifier = &sBIy7
+var StopFlowExecutionRequest_executionIdentifier = &sF5cR
+
+var StopFlowExecutionResponse = &sTA4I
+var StopFlowExecutionResponse_executionArn = &sL6XD
+var StopFlowExecutionResponse_status = &sDr84
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateSessionRequest = &sGs4g
+var UpdateSessionRequest_sessionMetadata = &sD83n
+var UpdateSessionRequest_sessionIdentifier = &sm7LQ
+
+var UpdateSessionResponse = &sNCvd
+var UpdateSessionResponse_sessionId = &saU2z
+var UpdateSessionResponse_sessionArn = &sI1ya
+var UpdateSessionResponse_sessionStatus = &s9XND
+var UpdateSessionResponse_createdAt = &suqRH
+var UpdateSessionResponse_lastUpdatedAt = &sRxEi
+
+var AmazonBedrockAgentRunTimeService = &smithy.ServiceSchema{Schema: &slLgY, Version: "2023-07-26"}

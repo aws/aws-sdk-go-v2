@@ -7,1924 +7,1622 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateFraudster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AssociateFraudster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateWatchlist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateWatchlist",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFraudster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteFraudster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSpeaker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteSpeaker",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteWatchlist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteWatchlist",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFraudster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFraudsterRegistrationJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudsterRegistrationJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSpeaker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeaker",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSpeakerEnrollmentJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeakerEnrollmentJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeWatchlist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeWatchlist",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateFraudster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DisassociateFraudster",
-}, smithy.ShapeTypeOperation, 0)
-
-var EvaluateSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EvaluateSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListDomains",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFraudsterRegistrationJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudsterRegistrationJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFraudsters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudsters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSpeakerEnrollmentJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakerEnrollmentJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSpeakers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListWatchlists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListWatchlists",
-}, smithy.ShapeTypeOperation, 0)
-
-var OptOutSpeaker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "OptOutSpeaker",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartFraudsterRegistrationJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartFraudsterRegistrationJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSpeakerEnrollmentJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartSpeakerEnrollmentJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateWatchlist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateWatchlist",
-}, smithy.ShapeTypeOperation, 0)
-
-var _VoiceID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "VoiceID",
-}, smithy.ShapeTypeService, 0)
-
-var VoiceID = smithy.NewServiceSchema(_VoiceID, "2021-09-27")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AuthenticationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AuthenticationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AuthenticationConfiguration_AcceptanceThreshold *smithy.Schema
-
-var _AuthenticationDecision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AuthenticationDecision",
-}, smithy.ShapeTypeString, 0)
-
-var AuthenticationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AuthenticationResult",
-}, smithy.ShapeTypeStructure, 8)
-var AuthenticationResult_AuthenticationResultId *smithy.Schema
-
-var AuthenticationResult_AudioAggregationStartedAt *smithy.Schema
-
-var AuthenticationResult_AudioAggregationEndedAt *smithy.Schema
-
-var AuthenticationResult_CustomerSpeakerId *smithy.Schema
-
-var AuthenticationResult_GeneratedSpeakerId *smithy.Schema
-
-var AuthenticationResult_Decision *smithy.Schema
-
-var AuthenticationResult_Score *smithy.Schema
-
-var AuthenticationResult_Configuration *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ClientTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ConflictType *smithy.Schema
-
-var _ConflictType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ConflictType",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomerSpeakerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CustomerSpeakerId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Domain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Domain",
-}, smithy.ShapeTypeStructure, 10)
-var Domain_DomainId *smithy.Schema
-
-var Domain_Arn *smithy.Schema
-
-var Domain_Name *smithy.Schema
-
-var Domain_Description *smithy.Schema
-
-var Domain_DomainStatus *smithy.Schema
-
-var Domain_ServerSideEncryptionConfiguration *smithy.Schema
-
-var Domain_CreatedAt *smithy.Schema
-
-var Domain_UpdatedAt *smithy.Schema
-
-var Domain_ServerSideEncryptionUpdateDetails *smithy.Schema
-
-var Domain_WatchlistDetails *smithy.Schema
-
-var _DomainId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DomainId",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _DomainStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DomainStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DomainSummaries",
-}, smithy.ShapeTypeList, 1)
-var _DomainSummaries_member *smithy.Schema
-
-var DomainSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DomainSummary",
-}, smithy.ShapeTypeStructure, 10)
-var DomainSummary_DomainId *smithy.Schema
-
-var DomainSummary_Arn *smithy.Schema
-
-var DomainSummary_Name *smithy.Schema
-
-var DomainSummary_Description *smithy.Schema
-
-var DomainSummary_DomainStatus *smithy.Schema
-
-var DomainSummary_ServerSideEncryptionConfiguration *smithy.Schema
-
-var DomainSummary_CreatedAt *smithy.Schema
-
-var DomainSummary_UpdatedAt *smithy.Schema
-
-var DomainSummary_ServerSideEncryptionUpdateDetails *smithy.Schema
-
-var DomainSummary_WatchlistDetails *smithy.Schema
-
-var _DuplicateRegistrationAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DuplicateRegistrationAction",
-}, smithy.ShapeTypeString, 0)
-
-var EnrollmentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EnrollmentConfig",
-}, smithy.ShapeTypeStructure, 2)
-var EnrollmentConfig_ExistingEnrollmentAction *smithy.Schema
-
-var EnrollmentConfig_FraudDetectionConfig *smithy.Schema
-
-var EnrollmentJobFraudDetectionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EnrollmentJobFraudDetectionConfig",
-}, smithy.ShapeTypeStructure, 3)
-var EnrollmentJobFraudDetectionConfig_FraudDetectionAction *smithy.Schema
-
-var EnrollmentJobFraudDetectionConfig_RiskThreshold *smithy.Schema
-
-var EnrollmentJobFraudDetectionConfig_WatchlistIds *smithy.Schema
-
-var _EnrollmentJobFraudDetectionConfigWatchlistIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EnrollmentJobFraudDetectionConfigWatchlistIds",
-}, smithy.ShapeTypeList, 1)
-var _EnrollmentJobFraudDetectionConfigWatchlistIds_member *smithy.Schema
-
-var _ExistingEnrollmentAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ExistingEnrollmentAction",
-}, smithy.ShapeTypeString, 0)
-
-var FailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FailureDetails",
-}, smithy.ShapeTypeStructure, 2)
-var FailureDetails_StatusCode *smithy.Schema
-
-var FailureDetails_Message *smithy.Schema
-
-var _FraudDetectionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionAction",
-}, smithy.ShapeTypeString, 0)
-
-var FraudDetectionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FraudDetectionConfiguration_RiskThreshold *smithy.Schema
-
-var FraudDetectionConfiguration_WatchlistId *smithy.Schema
-
-var _FraudDetectionDecision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionDecision",
-}, smithy.ShapeTypeString, 0)
-
-var _FraudDetectionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _FraudDetectionReasons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionReasons",
-}, smithy.ShapeTypeList, 1)
-var _FraudDetectionReasons_member *smithy.Schema
-
-var FraudDetectionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudDetectionResult",
-}, smithy.ShapeTypeStructure, 7)
-var FraudDetectionResult_FraudDetectionResultId *smithy.Schema
-
-var FraudDetectionResult_AudioAggregationStartedAt *smithy.Schema
-
-var FraudDetectionResult_AudioAggregationEndedAt *smithy.Schema
-
-var FraudDetectionResult_Configuration *smithy.Schema
-
-var FraudDetectionResult_Decision *smithy.Schema
-
-var FraudDetectionResult_Reasons *smithy.Schema
-
-var FraudDetectionResult_RiskDetails *smithy.Schema
-
-var FraudRiskDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudRiskDetails",
-}, smithy.ShapeTypeStructure, 2)
-var FraudRiskDetails_KnownFraudsterRisk *smithy.Schema
-
-var FraudRiskDetails_VoiceSpoofingRisk *smithy.Schema
-
-var Fraudster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Fraudster",
-}, smithy.ShapeTypeStructure, 4)
-var Fraudster_DomainId *smithy.Schema
-
-var Fraudster_GeneratedFraudsterId *smithy.Schema
-
-var Fraudster_CreatedAt *smithy.Schema
-
-var Fraudster_WatchlistIds *smithy.Schema
-
-var _FraudsterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var FraudsterRegistrationJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterRegistrationJob",
-}, smithy.ShapeTypeStructure, 12)
-var FraudsterRegistrationJob_JobName *smithy.Schema
-
-var FraudsterRegistrationJob_JobId *smithy.Schema
-
-var FraudsterRegistrationJob_JobStatus *smithy.Schema
-
-var FraudsterRegistrationJob_DomainId *smithy.Schema
-
-var FraudsterRegistrationJob_DataAccessRoleArn *smithy.Schema
-
-var FraudsterRegistrationJob_RegistrationConfig *smithy.Schema
-
-var FraudsterRegistrationJob_InputDataConfig *smithy.Schema
-
-var FraudsterRegistrationJob_OutputDataConfig *smithy.Schema
-
-var FraudsterRegistrationJob_CreatedAt *smithy.Schema
-
-var FraudsterRegistrationJob_EndedAt *smithy.Schema
-
-var FraudsterRegistrationJob_FailureDetails *smithy.Schema
-
-var FraudsterRegistrationJob_JobProgress *smithy.Schema
-
-var _FraudsterRegistrationJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterRegistrationJobStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _FraudsterRegistrationJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterRegistrationJobSummaries",
-}, smithy.ShapeTypeList, 1)
-var _FraudsterRegistrationJobSummaries_member *smithy.Schema
-
-var FraudsterRegistrationJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterRegistrationJobSummary",
-}, smithy.ShapeTypeStructure, 8)
-var FraudsterRegistrationJobSummary_JobName *smithy.Schema
-
-var FraudsterRegistrationJobSummary_JobId *smithy.Schema
-
-var FraudsterRegistrationJobSummary_JobStatus *smithy.Schema
-
-var FraudsterRegistrationJobSummary_DomainId *smithy.Schema
-
-var FraudsterRegistrationJobSummary_CreatedAt *smithy.Schema
-
-var FraudsterRegistrationJobSummary_EndedAt *smithy.Schema
-
-var FraudsterRegistrationJobSummary_FailureDetails *smithy.Schema
-
-var FraudsterRegistrationJobSummary_JobProgress *smithy.Schema
-
-var _FraudsterSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterSummaries",
-}, smithy.ShapeTypeList, 1)
-var _FraudsterSummaries_member *smithy.Schema
-
-var FraudsterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "FraudsterSummary",
-}, smithy.ShapeTypeStructure, 4)
-var FraudsterSummary_DomainId *smithy.Schema
-
-var FraudsterSummary_GeneratedFraudsterId *smithy.Schema
-
-var FraudsterSummary_CreatedAt *smithy.Schema
-
-var FraudsterSummary_WatchlistIds *smithy.Schema
-
-var _GeneratedFraudsterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "GeneratedFraudsterId",
-}, smithy.ShapeTypeString, 0)
-
-var _GeneratedSpeakerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "GeneratedSpeakerId",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var InputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "InputDataConfig",
-}, smithy.ShapeTypeStructure, 1)
-var InputDataConfig_S3Uri *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "JobName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var JobProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "JobProgress",
-}, smithy.ShapeTypeStructure, 1)
-var JobProgress_PercentComplete *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var KnownFraudsterRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "KnownFraudsterRisk",
-}, smithy.ShapeTypeStructure, 2)
-var KnownFraudsterRisk_RiskScore *smithy.Schema
-
-var KnownFraudsterRisk_GeneratedFraudsterId *smithy.Schema
-
-var _MaxResultsForList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "MaxResultsForList",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsForListDomainFe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "MaxResultsForListDomainFe",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var OutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "OutputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var OutputDataConfig_S3Uri *smithy.Schema
-
-var OutputDataConfig_KmsKeyId *smithy.Schema
-
-var RegistrationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "RegistrationConfig",
-}, smithy.ShapeTypeStructure, 3)
-var RegistrationConfig_DuplicateRegistrationAction *smithy.Schema
-
-var RegistrationConfig_FraudsterSimilarityThreshold *smithy.Schema
-
-var RegistrationConfig_WatchlistIds *smithy.Schema
-
-var _RegistrationConfigWatchlistIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "RegistrationConfigWatchlistIds",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationConfigWatchlistIds_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResponseWatchlistIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ResponseWatchlistIds",
-}, smithy.ShapeTypeList, 1)
-var _ResponseWatchlistIds_member *smithy.Schema
-
-var _S3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "S3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var _Score = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Score",
-}, smithy.ShapeTypeInteger, 0)
-
-var ServerSideEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ServerSideEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ServerSideEncryptionConfiguration_KmsKeyId *smithy.Schema
-
-var ServerSideEncryptionUpdateDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ServerSideEncryptionUpdateDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ServerSideEncryptionUpdateDetails_OldKmsKeyId *smithy.Schema
-
-var ServerSideEncryptionUpdateDetails_UpdateStatus *smithy.Schema
-
-var ServerSideEncryptionUpdateDetails_Message *smithy.Schema
-
-var _ServerSideEncryptionUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ServerSideEncryptionUpdateStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SessionName",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionNameOrId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SessionNameOrId",
-}, smithy.ShapeTypeString, 0)
-
-var Speaker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Speaker",
-}, smithy.ShapeTypeStructure, 7)
-var Speaker_DomainId *smithy.Schema
-
-var Speaker_CustomerSpeakerId *smithy.Schema
-
-var Speaker_GeneratedSpeakerId *smithy.Schema
-
-var Speaker_Status *smithy.Schema
-
-var Speaker_CreatedAt *smithy.Schema
-
-var Speaker_UpdatedAt *smithy.Schema
-
-var Speaker_LastAccessedAt *smithy.Schema
-
-var SpeakerEnrollmentJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerEnrollmentJob",
-}, smithy.ShapeTypeStructure, 12)
-var SpeakerEnrollmentJob_JobName *smithy.Schema
-
-var SpeakerEnrollmentJob_JobId *smithy.Schema
-
-var SpeakerEnrollmentJob_JobStatus *smithy.Schema
-
-var SpeakerEnrollmentJob_DomainId *smithy.Schema
-
-var SpeakerEnrollmentJob_DataAccessRoleArn *smithy.Schema
-
-var SpeakerEnrollmentJob_EnrollmentConfig *smithy.Schema
-
-var SpeakerEnrollmentJob_InputDataConfig *smithy.Schema
-
-var SpeakerEnrollmentJob_OutputDataConfig *smithy.Schema
-
-var SpeakerEnrollmentJob_CreatedAt *smithy.Schema
-
-var SpeakerEnrollmentJob_EndedAt *smithy.Schema
-
-var SpeakerEnrollmentJob_FailureDetails *smithy.Schema
-
-var SpeakerEnrollmentJob_JobProgress *smithy.Schema
-
-var _SpeakerEnrollmentJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerEnrollmentJobStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _SpeakerEnrollmentJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerEnrollmentJobSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SpeakerEnrollmentJobSummaries_member *smithy.Schema
-
-var SpeakerEnrollmentJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerEnrollmentJobSummary",
-}, smithy.ShapeTypeStructure, 8)
-var SpeakerEnrollmentJobSummary_JobName *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_JobId *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_JobStatus *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_DomainId *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_CreatedAt *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_EndedAt *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_FailureDetails *smithy.Schema
-
-var SpeakerEnrollmentJobSummary_JobProgress *smithy.Schema
-
-var _SpeakerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SpeakerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _SpeakerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SpeakerSummaries_member *smithy.Schema
-
-var SpeakerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "SpeakerSummary",
-}, smithy.ShapeTypeStructure, 7)
-var SpeakerSummary_DomainId *smithy.Schema
-
-var SpeakerSummary_CustomerSpeakerId *smithy.Schema
-
-var SpeakerSummary_GeneratedSpeakerId *smithy.Schema
-
-var SpeakerSummary_Status *smithy.Schema
-
-var SpeakerSummary_CreatedAt *smithy.Schema
-
-var SpeakerSummary_UpdatedAt *smithy.Schema
-
-var SpeakerSummary_LastAccessedAt *smithy.Schema
-
-var _StreamingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StreamingStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _UniqueIdLarge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UniqueIdLarge",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var VoiceSpoofingRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "VoiceSpoofingRisk",
-}, smithy.ShapeTypeStructure, 1)
-var VoiceSpoofingRisk_RiskScore *smithy.Schema
-
-var Watchlist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "Watchlist",
-}, smithy.ShapeTypeStructure, 7)
-var Watchlist_DomainId *smithy.Schema
-
-var Watchlist_WatchlistId *smithy.Schema
-
-var Watchlist_Name *smithy.Schema
-
-var Watchlist_Description *smithy.Schema
-
-var Watchlist_DefaultWatchlist *smithy.Schema
-
-var Watchlist_CreatedAt *smithy.Schema
-
-var Watchlist_UpdatedAt *smithy.Schema
-
-var _WatchlistDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var WatchlistDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistDetails",
-}, smithy.ShapeTypeStructure, 1)
-var WatchlistDetails_DefaultWatchlistId *smithy.Schema
-
-var _WatchlistId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistId",
-}, smithy.ShapeTypeString, 0)
-
-var _WatchlistName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _WatchlistSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WatchlistSummaries_member *smithy.Schema
-
-var WatchlistSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "WatchlistSummary",
-}, smithy.ShapeTypeStructure, 7)
-var WatchlistSummary_DomainId *smithy.Schema
-
-var WatchlistSummary_WatchlistId *smithy.Schema
-
-var WatchlistSummary_Name *smithy.Schema
-
-var WatchlistSummary_Description *smithy.Schema
-
-var WatchlistSummary_DefaultWatchlist *smithy.Schema
-
-var WatchlistSummary_CreatedAt *smithy.Schema
-
-var WatchlistSummary_UpdatedAt *smithy.Schema
-
-var AssociateFraudsterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AssociateFraudsterRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateFraudsterRequest_DomainId *smithy.Schema
-
-var AssociateFraudsterRequest_WatchlistId *smithy.Schema
-
-var AssociateFraudsterRequest_FraudsterId *smithy.Schema
-
-var AssociateFraudsterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "AssociateFraudsterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateFraudsterResponse_Fraudster *smithy.Schema
-
-var CreateDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateDomainRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateDomainRequest_Name *smithy.Schema
-
-var CreateDomainRequest_Description *smithy.Schema
-
-var CreateDomainRequest_ServerSideEncryptionConfiguration *smithy.Schema
-
-var CreateDomainRequest_ClientToken *smithy.Schema
-
-var CreateDomainRequest_Tags *smithy.Schema
-
-var CreateDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDomainResponse_Domain *smithy.Schema
-
-var CreateWatchlistRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateWatchlistRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateWatchlistRequest_DomainId *smithy.Schema
-
-var CreateWatchlistRequest_Name *smithy.Schema
-
-var CreateWatchlistRequest_Description *smithy.Schema
-
-var CreateWatchlistRequest_ClientToken *smithy.Schema
-
-var CreateWatchlistResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "CreateWatchlistResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateWatchlistResponse_Watchlist *smithy.Schema
-
-var DeleteDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDomainRequest_DomainId *smithy.Schema
-
-var DeleteFraudsterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteFraudsterRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFraudsterRequest_DomainId *smithy.Schema
-
-var DeleteFraudsterRequest_FraudsterId *smithy.Schema
-
-var DeleteSpeakerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteSpeakerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSpeakerRequest_DomainId *smithy.Schema
-
-var DeleteSpeakerRequest_SpeakerId *smithy.Schema
-
-var DeleteWatchlistRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DeleteWatchlistRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteWatchlistRequest_DomainId *smithy.Schema
-
-var DeleteWatchlistRequest_WatchlistId *smithy.Schema
-
-var DescribeDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainRequest_DomainId *smithy.Schema
-
-var DescribeDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainResponse_Domain *smithy.Schema
-
-var DescribeFraudsterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudsterRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFraudsterRequest_DomainId *smithy.Schema
-
-var DescribeFraudsterRequest_FraudsterId *smithy.Schema
-
-var DescribeFraudsterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudsterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFraudsterResponse_Fraudster *smithy.Schema
-
-var DescribeFraudsterRegistrationJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudsterRegistrationJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFraudsterRegistrationJobRequest_DomainId *smithy.Schema
-
-var DescribeFraudsterRegistrationJobRequest_JobId *smithy.Schema
-
-var DescribeFraudsterRegistrationJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeFraudsterRegistrationJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFraudsterRegistrationJobResponse_Job *smithy.Schema
-
-var DescribeSpeakerEnrollmentJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeakerEnrollmentJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSpeakerEnrollmentJobRequest_DomainId *smithy.Schema
-
-var DescribeSpeakerEnrollmentJobRequest_JobId *smithy.Schema
-
-var DescribeSpeakerEnrollmentJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeakerEnrollmentJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSpeakerEnrollmentJobResponse_Job *smithy.Schema
-
-var DescribeSpeakerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeakerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSpeakerRequest_DomainId *smithy.Schema
-
-var DescribeSpeakerRequest_SpeakerId *smithy.Schema
-
-var DescribeSpeakerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeSpeakerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSpeakerResponse_Speaker *smithy.Schema
-
-var DescribeWatchlistRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeWatchlistRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeWatchlistRequest_DomainId *smithy.Schema
-
-var DescribeWatchlistRequest_WatchlistId *smithy.Schema
-
-var DescribeWatchlistResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DescribeWatchlistResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWatchlistResponse_Watchlist *smithy.Schema
-
-var DisassociateFraudsterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DisassociateFraudsterRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateFraudsterRequest_DomainId *smithy.Schema
-
-var DisassociateFraudsterRequest_WatchlistId *smithy.Schema
-
-var DisassociateFraudsterRequest_FraudsterId *smithy.Schema
-
-var DisassociateFraudsterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "DisassociateFraudsterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateFraudsterResponse_Fraudster *smithy.Schema
-
-var EvaluateSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EvaluateSessionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var EvaluateSessionRequest_DomainId *smithy.Schema
-
-var EvaluateSessionRequest_SessionNameOrId *smithy.Schema
-
-var EvaluateSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "EvaluateSessionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var EvaluateSessionResponse_DomainId *smithy.Schema
-
-var EvaluateSessionResponse_SessionId *smithy.Schema
-
-var EvaluateSessionResponse_SessionName *smithy.Schema
-
-var EvaluateSessionResponse_StreamingStatus *smithy.Schema
-
-var EvaluateSessionResponse_AuthenticationResult *smithy.Schema
-
-var EvaluateSessionResponse_FraudDetectionResult *smithy.Schema
-
-var ListDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListDomainsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainsRequest_MaxResults *smithy.Schema
-
-var ListDomainsRequest_NextToken *smithy.Schema
-
-var ListDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListDomainsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainsResponse_DomainSummaries *smithy.Schema
-
-var ListDomainsResponse_NextToken *smithy.Schema
-
-var ListFraudsterRegistrationJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudsterRegistrationJobsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFraudsterRegistrationJobsRequest_DomainId *smithy.Schema
-
-var ListFraudsterRegistrationJobsRequest_JobStatus *smithy.Schema
-
-var ListFraudsterRegistrationJobsRequest_MaxResults *smithy.Schema
-
-var ListFraudsterRegistrationJobsRequest_NextToken *smithy.Schema
-
-var ListFraudsterRegistrationJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudsterRegistrationJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFraudsterRegistrationJobsResponse_JobSummaries *smithy.Schema
-
-var ListFraudsterRegistrationJobsResponse_NextToken *smithy.Schema
-
-var ListFraudstersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudstersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFraudstersRequest_DomainId *smithy.Schema
-
-var ListFraudstersRequest_WatchlistId *smithy.Schema
-
-var ListFraudstersRequest_MaxResults *smithy.Schema
-
-var ListFraudstersRequest_NextToken *smithy.Schema
-
-var ListFraudstersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListFraudstersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFraudstersResponse_FraudsterSummaries *smithy.Schema
-
-var ListFraudstersResponse_NextToken *smithy.Schema
-
-var ListSpeakerEnrollmentJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakerEnrollmentJobsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSpeakerEnrollmentJobsRequest_DomainId *smithy.Schema
-
-var ListSpeakerEnrollmentJobsRequest_JobStatus *smithy.Schema
-
-var ListSpeakerEnrollmentJobsRequest_MaxResults *smithy.Schema
-
-var ListSpeakerEnrollmentJobsRequest_NextToken *smithy.Schema
-
-var ListSpeakerEnrollmentJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakerEnrollmentJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSpeakerEnrollmentJobsResponse_JobSummaries *smithy.Schema
-
-var ListSpeakerEnrollmentJobsResponse_NextToken *smithy.Schema
-
-var ListSpeakersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSpeakersRequest_DomainId *smithy.Schema
-
-var ListSpeakersRequest_MaxResults *smithy.Schema
-
-var ListSpeakersRequest_NextToken *smithy.Schema
-
-var ListSpeakersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListSpeakersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSpeakersResponse_SpeakerSummaries *smithy.Schema
-
-var ListSpeakersResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListWatchlistsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListWatchlistsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListWatchlistsRequest_DomainId *smithy.Schema
-
-var ListWatchlistsRequest_MaxResults *smithy.Schema
-
-var ListWatchlistsRequest_NextToken *smithy.Schema
-
-var ListWatchlistsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "ListWatchlistsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWatchlistsResponse_WatchlistSummaries *smithy.Schema
-
-var ListWatchlistsResponse_NextToken *smithy.Schema
-
-var OptOutSpeakerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "OptOutSpeakerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var OptOutSpeakerRequest_DomainId *smithy.Schema
-
-var OptOutSpeakerRequest_SpeakerId *smithy.Schema
-
-var OptOutSpeakerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "OptOutSpeakerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var OptOutSpeakerResponse_Speaker *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartFraudsterRegistrationJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartFraudsterRegistrationJobRequest_ClientToken *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_JobName *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_DomainId *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_RegistrationConfig *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_InputDataConfig *smithy.Schema
-
-var StartFraudsterRegistrationJobRequest_OutputDataConfig *smithy.Schema
-
-var StartFraudsterRegistrationJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartFraudsterRegistrationJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartFraudsterRegistrationJobResponse_Job *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartSpeakerEnrollmentJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartSpeakerEnrollmentJobRequest_ClientToken *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_JobName *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_DomainId *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_EnrollmentConfig *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_InputDataConfig *smithy.Schema
-
-var StartSpeakerEnrollmentJobRequest_OutputDataConfig *smithy.Schema
-
-var StartSpeakerEnrollmentJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "StartSpeakerEnrollmentJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartSpeakerEnrollmentJobResponse_Job *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateDomainRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDomainRequest_DomainId *smithy.Schema
-
-var UpdateDomainRequest_Name *smithy.Schema
-
-var UpdateDomainRequest_Description *smithy.Schema
-
-var UpdateDomainRequest_ServerSideEncryptionConfiguration *smithy.Schema
-
-var UpdateDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDomainResponse_Domain *smithy.Schema
-
-var UpdateWatchlistRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateWatchlistRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateWatchlistRequest_DomainId *smithy.Schema
-
-var UpdateWatchlistRequest_WatchlistId *smithy.Schema
-
-var UpdateWatchlistRequest_Name *smithy.Schema
-
-var UpdateWatchlistRequest_Description *smithy.Schema
-
-var UpdateWatchlistResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.voiceid",
-	Name:      "UpdateWatchlistResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWatchlistResponse_Watchlist *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _String)
-
-	AuthenticationConfiguration_AcceptanceThreshold = AuthenticationConfiguration.AddMember("AcceptanceThreshold", _Score)
-
-	AuthenticationResult_AuthenticationResultId = AuthenticationResult.AddMember("AuthenticationResultId", _UniqueIdLarge)
-
-	AuthenticationResult_AudioAggregationStartedAt = AuthenticationResult.AddMember("AudioAggregationStartedAt", _Timestamp)
-
-	AuthenticationResult_AudioAggregationEndedAt = AuthenticationResult.AddMember("AudioAggregationEndedAt", _Timestamp)
-
-	AuthenticationResult_CustomerSpeakerId = AuthenticationResult.AddMember("CustomerSpeakerId", _CustomerSpeakerId)
-
-	AuthenticationResult_GeneratedSpeakerId = AuthenticationResult.AddMember("GeneratedSpeakerId", _GeneratedSpeakerId)
-
-	AuthenticationResult_Decision = AuthenticationResult.AddMember("Decision", _AuthenticationDecision)
-
-	AuthenticationResult_Score = AuthenticationResult.AddMember("Score", _Score)
-
-	AuthenticationResult_Configuration = AuthenticationResult.AddMember("Configuration", AuthenticationConfiguration)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ConflictException_ConflictType = ConflictException.AddMember("ConflictType", _ConflictType)
-
-	ServerSideEncryptionConfiguration_KmsKeyId = ServerSideEncryptionConfiguration.AddMember("KmsKeyId", _KmsKeyId)
-
-	ServerSideEncryptionUpdateDetails_OldKmsKeyId = ServerSideEncryptionUpdateDetails.AddMember("OldKmsKeyId", _KmsKeyId)
-
-	ServerSideEncryptionUpdateDetails_UpdateStatus = ServerSideEncryptionUpdateDetails.AddMember("UpdateStatus", _ServerSideEncryptionUpdateStatus)
-
-	ServerSideEncryptionUpdateDetails_Message = ServerSideEncryptionUpdateDetails.AddMember("Message", _String)
-
-	WatchlistDetails_DefaultWatchlistId = WatchlistDetails.AddMember("DefaultWatchlistId", _WatchlistId)
-
-	Domain_DomainId = Domain.AddMember("DomainId", _DomainId)
-
-	Domain_Arn = Domain.AddMember("Arn", _Arn)
-
-	Domain_Name = Domain.AddMember("Name", _DomainName)
-
-	Domain_Description = Domain.AddMember("Description", _Description)
-
-	Domain_DomainStatus = Domain.AddMember("DomainStatus", _DomainStatus)
-
-	Domain_ServerSideEncryptionConfiguration = Domain.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	Domain_CreatedAt = Domain.AddMember("CreatedAt", _Timestamp)
-
-	Domain_UpdatedAt = Domain.AddMember("UpdatedAt", _Timestamp)
-
-	Domain_ServerSideEncryptionUpdateDetails = Domain.AddMember("ServerSideEncryptionUpdateDetails", ServerSideEncryptionUpdateDetails)
-
-	Domain_WatchlistDetails = Domain.AddMember("WatchlistDetails", WatchlistDetails)
-
-	DomainSummary_DomainId = DomainSummary.AddMember("DomainId", _DomainId)
-
-	DomainSummary_Arn = DomainSummary.AddMember("Arn", _Arn)
-
-	DomainSummary_Name = DomainSummary.AddMember("Name", _DomainName)
-
-	DomainSummary_Description = DomainSummary.AddMember("Description", _Description)
-
-	DomainSummary_DomainStatus = DomainSummary.AddMember("DomainStatus", _DomainStatus)
-
-	DomainSummary_ServerSideEncryptionConfiguration = DomainSummary.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	DomainSummary_CreatedAt = DomainSummary.AddMember("CreatedAt", _Timestamp)
-
-	DomainSummary_UpdatedAt = DomainSummary.AddMember("UpdatedAt", _Timestamp)
-
-	DomainSummary_ServerSideEncryptionUpdateDetails = DomainSummary.AddMember("ServerSideEncryptionUpdateDetails", ServerSideEncryptionUpdateDetails)
-
-	DomainSummary_WatchlistDetails = DomainSummary.AddMember("WatchlistDetails", WatchlistDetails)
-
-	_DomainSummaries_member = _DomainSummaries.AddMember("member", DomainSummary)
-
-	_EnrollmentJobFraudDetectionConfigWatchlistIds_member = _EnrollmentJobFraudDetectionConfigWatchlistIds.AddMember("member", _WatchlistId)
-
-	EnrollmentJobFraudDetectionConfig_FraudDetectionAction = EnrollmentJobFraudDetectionConfig.AddMember("FraudDetectionAction", _FraudDetectionAction)
-
-	EnrollmentJobFraudDetectionConfig_RiskThreshold = EnrollmentJobFraudDetectionConfig.AddMember("RiskThreshold", _Score)
-
-	EnrollmentJobFraudDetectionConfig_WatchlistIds = EnrollmentJobFraudDetectionConfig.AddMember("WatchlistIds", _EnrollmentJobFraudDetectionConfigWatchlistIds)
-
-	EnrollmentConfig_ExistingEnrollmentAction = EnrollmentConfig.AddMember("ExistingEnrollmentAction", _ExistingEnrollmentAction)
-
-	EnrollmentConfig_FraudDetectionConfig = EnrollmentConfig.AddMember("FraudDetectionConfig", EnrollmentJobFraudDetectionConfig)
-
-	FailureDetails_StatusCode = FailureDetails.AddMember("StatusCode", _Integer)
-
-	FailureDetails_Message = FailureDetails.AddMember("Message", _String)
-
-	FraudDetectionConfiguration_RiskThreshold = FraudDetectionConfiguration.AddMember("RiskThreshold", _Score)
-
-	FraudDetectionConfiguration_WatchlistId = FraudDetectionConfiguration.AddMember("WatchlistId", _WatchlistId)
-
-	_FraudDetectionReasons_member = _FraudDetectionReasons.AddMember("member", _FraudDetectionReason)
-
-	KnownFraudsterRisk_RiskScore = KnownFraudsterRisk.AddMember("RiskScore", _Score)
-
-	KnownFraudsterRisk_GeneratedFraudsterId = KnownFraudsterRisk.AddMember("GeneratedFraudsterId", _GeneratedFraudsterId)
-
-	VoiceSpoofingRisk_RiskScore = VoiceSpoofingRisk.AddMember("RiskScore", _Score)
-
-	FraudRiskDetails_KnownFraudsterRisk = FraudRiskDetails.AddMember("KnownFraudsterRisk", KnownFraudsterRisk)
-
-	FraudRiskDetails_VoiceSpoofingRisk = FraudRiskDetails.AddMember("VoiceSpoofingRisk", VoiceSpoofingRisk)
-
-	FraudDetectionResult_FraudDetectionResultId = FraudDetectionResult.AddMember("FraudDetectionResultId", _UniqueIdLarge)
-
-	FraudDetectionResult_AudioAggregationStartedAt = FraudDetectionResult.AddMember("AudioAggregationStartedAt", _Timestamp)
-
-	FraudDetectionResult_AudioAggregationEndedAt = FraudDetectionResult.AddMember("AudioAggregationEndedAt", _Timestamp)
-
-	FraudDetectionResult_Configuration = FraudDetectionResult.AddMember("Configuration", FraudDetectionConfiguration)
-
-	FraudDetectionResult_Decision = FraudDetectionResult.AddMember("Decision", _FraudDetectionDecision)
-
-	FraudDetectionResult_Reasons = FraudDetectionResult.AddMember("Reasons", _FraudDetectionReasons)
-
-	FraudDetectionResult_RiskDetails = FraudDetectionResult.AddMember("RiskDetails", FraudRiskDetails)
-
-	_ResponseWatchlistIds_member = _ResponseWatchlistIds.AddMember("member", _WatchlistId)
-
-	Fraudster_DomainId = Fraudster.AddMember("DomainId", _DomainId)
-
-	Fraudster_GeneratedFraudsterId = Fraudster.AddMember("GeneratedFraudsterId", _GeneratedFraudsterId)
-
-	Fraudster_CreatedAt = Fraudster.AddMember("CreatedAt", _Timestamp)
-
-	Fraudster_WatchlistIds = Fraudster.AddMember("WatchlistIds", _ResponseWatchlistIds)
-
-	_RegistrationConfigWatchlistIds_member = _RegistrationConfigWatchlistIds.AddMember("member", _WatchlistId)
-
-	RegistrationConfig_DuplicateRegistrationAction = RegistrationConfig.AddMember("DuplicateRegistrationAction", _DuplicateRegistrationAction)
-
-	RegistrationConfig_FraudsterSimilarityThreshold = RegistrationConfig.AddMember("FraudsterSimilarityThreshold", _Score)
-
-	RegistrationConfig_WatchlistIds = RegistrationConfig.AddMember("WatchlistIds", _RegistrationConfigWatchlistIds)
-
-	InputDataConfig_S3Uri = InputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	OutputDataConfig_S3Uri = OutputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	OutputDataConfig_KmsKeyId = OutputDataConfig.AddMember("KmsKeyId", _KmsKeyId)
-
-	JobProgress_PercentComplete = JobProgress.AddMember("PercentComplete", _Score)
-
-	FraudsterRegistrationJob_JobName = FraudsterRegistrationJob.AddMember("JobName", _JobName)
-
-	FraudsterRegistrationJob_JobId = FraudsterRegistrationJob.AddMember("JobId", _JobId)
-
-	FraudsterRegistrationJob_JobStatus = FraudsterRegistrationJob.AddMember("JobStatus", _FraudsterRegistrationJobStatus)
-
-	FraudsterRegistrationJob_DomainId = FraudsterRegistrationJob.AddMember("DomainId", _DomainId)
-
-	FraudsterRegistrationJob_DataAccessRoleArn = FraudsterRegistrationJob.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	FraudsterRegistrationJob_RegistrationConfig = FraudsterRegistrationJob.AddMember("RegistrationConfig", RegistrationConfig)
-
-	FraudsterRegistrationJob_InputDataConfig = FraudsterRegistrationJob.AddMember("InputDataConfig", InputDataConfig)
-
-	FraudsterRegistrationJob_OutputDataConfig = FraudsterRegistrationJob.AddMember("OutputDataConfig", OutputDataConfig)
-
-	FraudsterRegistrationJob_CreatedAt = FraudsterRegistrationJob.AddMember("CreatedAt", _Timestamp)
-
-	FraudsterRegistrationJob_EndedAt = FraudsterRegistrationJob.AddMember("EndedAt", _Timestamp)
-
-	FraudsterRegistrationJob_FailureDetails = FraudsterRegistrationJob.AddMember("FailureDetails", FailureDetails)
-
-	FraudsterRegistrationJob_JobProgress = FraudsterRegistrationJob.AddMember("JobProgress", JobProgress)
-
-	FraudsterRegistrationJobSummary_JobName = FraudsterRegistrationJobSummary.AddMember("JobName", _JobName)
-
-	FraudsterRegistrationJobSummary_JobId = FraudsterRegistrationJobSummary.AddMember("JobId", _JobId)
-
-	FraudsterRegistrationJobSummary_JobStatus = FraudsterRegistrationJobSummary.AddMember("JobStatus", _FraudsterRegistrationJobStatus)
-
-	FraudsterRegistrationJobSummary_DomainId = FraudsterRegistrationJobSummary.AddMember("DomainId", _DomainId)
-
-	FraudsterRegistrationJobSummary_CreatedAt = FraudsterRegistrationJobSummary.AddMember("CreatedAt", _Timestamp)
-
-	FraudsterRegistrationJobSummary_EndedAt = FraudsterRegistrationJobSummary.AddMember("EndedAt", _Timestamp)
-
-	FraudsterRegistrationJobSummary_FailureDetails = FraudsterRegistrationJobSummary.AddMember("FailureDetails", FailureDetails)
-
-	FraudsterRegistrationJobSummary_JobProgress = FraudsterRegistrationJobSummary.AddMember("JobProgress", JobProgress)
-
-	_FraudsterRegistrationJobSummaries_member = _FraudsterRegistrationJobSummaries.AddMember("member", FraudsterRegistrationJobSummary)
-
-	FraudsterSummary_DomainId = FraudsterSummary.AddMember("DomainId", _DomainId)
-
-	FraudsterSummary_GeneratedFraudsterId = FraudsterSummary.AddMember("GeneratedFraudsterId", _GeneratedFraudsterId)
-
-	FraudsterSummary_CreatedAt = FraudsterSummary.AddMember("CreatedAt", _Timestamp)
-
-	FraudsterSummary_WatchlistIds = FraudsterSummary.AddMember("WatchlistIds", _ResponseWatchlistIds)
-
-	_FraudsterSummaries_member = _FraudsterSummaries.AddMember("member", FraudsterSummary)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ResourceType)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _String)
-
-	Speaker_DomainId = Speaker.AddMember("DomainId", _DomainId)
-
-	Speaker_CustomerSpeakerId = Speaker.AddMember("CustomerSpeakerId", _CustomerSpeakerId)
-
-	Speaker_GeneratedSpeakerId = Speaker.AddMember("GeneratedSpeakerId", _GeneratedSpeakerId)
-
-	Speaker_Status = Speaker.AddMember("Status", _SpeakerStatus)
-
-	Speaker_CreatedAt = Speaker.AddMember("CreatedAt", _Timestamp)
-
-	Speaker_UpdatedAt = Speaker.AddMember("UpdatedAt", _Timestamp)
-
-	Speaker_LastAccessedAt = Speaker.AddMember("LastAccessedAt", _Timestamp)
-
-	SpeakerEnrollmentJob_JobName = SpeakerEnrollmentJob.AddMember("JobName", _JobName)
-
-	SpeakerEnrollmentJob_JobId = SpeakerEnrollmentJob.AddMember("JobId", _JobId)
-
-	SpeakerEnrollmentJob_JobStatus = SpeakerEnrollmentJob.AddMember("JobStatus", _SpeakerEnrollmentJobStatus)
-
-	SpeakerEnrollmentJob_DomainId = SpeakerEnrollmentJob.AddMember("DomainId", _DomainId)
-
-	SpeakerEnrollmentJob_DataAccessRoleArn = SpeakerEnrollmentJob.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	SpeakerEnrollmentJob_EnrollmentConfig = SpeakerEnrollmentJob.AddMember("EnrollmentConfig", EnrollmentConfig)
-
-	SpeakerEnrollmentJob_InputDataConfig = SpeakerEnrollmentJob.AddMember("InputDataConfig", InputDataConfig)
-
-	SpeakerEnrollmentJob_OutputDataConfig = SpeakerEnrollmentJob.AddMember("OutputDataConfig", OutputDataConfig)
-
-	SpeakerEnrollmentJob_CreatedAt = SpeakerEnrollmentJob.AddMember("CreatedAt", _Timestamp)
-
-	SpeakerEnrollmentJob_EndedAt = SpeakerEnrollmentJob.AddMember("EndedAt", _Timestamp)
-
-	SpeakerEnrollmentJob_FailureDetails = SpeakerEnrollmentJob.AddMember("FailureDetails", FailureDetails)
-
-	SpeakerEnrollmentJob_JobProgress = SpeakerEnrollmentJob.AddMember("JobProgress", JobProgress)
-
-	SpeakerEnrollmentJobSummary_JobName = SpeakerEnrollmentJobSummary.AddMember("JobName", _JobName)
-
-	SpeakerEnrollmentJobSummary_JobId = SpeakerEnrollmentJobSummary.AddMember("JobId", _JobId)
-
-	SpeakerEnrollmentJobSummary_JobStatus = SpeakerEnrollmentJobSummary.AddMember("JobStatus", _SpeakerEnrollmentJobStatus)
-
-	SpeakerEnrollmentJobSummary_DomainId = SpeakerEnrollmentJobSummary.AddMember("DomainId", _DomainId)
-
-	SpeakerEnrollmentJobSummary_CreatedAt = SpeakerEnrollmentJobSummary.AddMember("CreatedAt", _Timestamp)
-
-	SpeakerEnrollmentJobSummary_EndedAt = SpeakerEnrollmentJobSummary.AddMember("EndedAt", _Timestamp)
-
-	SpeakerEnrollmentJobSummary_FailureDetails = SpeakerEnrollmentJobSummary.AddMember("FailureDetails", FailureDetails)
-
-	SpeakerEnrollmentJobSummary_JobProgress = SpeakerEnrollmentJobSummary.AddMember("JobProgress", JobProgress)
-
-	_SpeakerEnrollmentJobSummaries_member = _SpeakerEnrollmentJobSummaries.AddMember("member", SpeakerEnrollmentJobSummary)
-
-	SpeakerSummary_DomainId = SpeakerSummary.AddMember("DomainId", _DomainId)
-
-	SpeakerSummary_CustomerSpeakerId = SpeakerSummary.AddMember("CustomerSpeakerId", _CustomerSpeakerId)
-
-	SpeakerSummary_GeneratedSpeakerId = SpeakerSummary.AddMember("GeneratedSpeakerId", _GeneratedSpeakerId)
-
-	SpeakerSummary_Status = SpeakerSummary.AddMember("Status", _SpeakerStatus)
-
-	SpeakerSummary_CreatedAt = SpeakerSummary.AddMember("CreatedAt", _Timestamp)
-
-	SpeakerSummary_UpdatedAt = SpeakerSummary.AddMember("UpdatedAt", _Timestamp)
-
-	SpeakerSummary_LastAccessedAt = SpeakerSummary.AddMember("LastAccessedAt", _Timestamp)
-
-	_SpeakerSummaries_member = _SpeakerSummaries.AddMember("member", SpeakerSummary)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _String)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _String)
-
-	Watchlist_DomainId = Watchlist.AddMember("DomainId", _DomainId)
-
-	Watchlist_WatchlistId = Watchlist.AddMember("WatchlistId", _WatchlistId)
-
-	Watchlist_Name = Watchlist.AddMember("Name", _WatchlistName)
-
-	Watchlist_Description = Watchlist.AddMember("Description", _WatchlistDescription)
-
-	Watchlist_DefaultWatchlist = Watchlist.AddMember("DefaultWatchlist", _Boolean)
-
-	Watchlist_CreatedAt = Watchlist.AddMember("CreatedAt", _Timestamp)
-
-	Watchlist_UpdatedAt = Watchlist.AddMember("UpdatedAt", _Timestamp)
-
-	WatchlistSummary_DomainId = WatchlistSummary.AddMember("DomainId", _DomainId)
-
-	WatchlistSummary_WatchlistId = WatchlistSummary.AddMember("WatchlistId", _WatchlistId)
-
-	WatchlistSummary_Name = WatchlistSummary.AddMember("Name", _WatchlistName)
-
-	WatchlistSummary_Description = WatchlistSummary.AddMember("Description", _WatchlistDescription)
-
-	WatchlistSummary_DefaultWatchlist = WatchlistSummary.AddMember("DefaultWatchlist", _Boolean)
-
-	WatchlistSummary_CreatedAt = WatchlistSummary.AddMember("CreatedAt", _Timestamp)
-
-	WatchlistSummary_UpdatedAt = WatchlistSummary.AddMember("UpdatedAt", _Timestamp)
-
-	_WatchlistSummaries_member = _WatchlistSummaries.AddMember("member", WatchlistSummary)
-
-	AssociateFraudsterRequest_DomainId = AssociateFraudsterRequest.AddMember("DomainId", _DomainId)
-
-	AssociateFraudsterRequest_WatchlistId = AssociateFraudsterRequest.AddMember("WatchlistId", _WatchlistId)
-
-	AssociateFraudsterRequest_FraudsterId = AssociateFraudsterRequest.AddMember("FraudsterId", _FraudsterId)
-
-	AssociateFraudsterResponse_Fraudster = AssociateFraudsterResponse.AddMember("Fraudster", Fraudster)
-
-	CreateDomainRequest_Name = CreateDomainRequest.AddMember("Name", _DomainName)
-
-	CreateDomainRequest_Description = CreateDomainRequest.AddMember("Description", _Description)
-
-	CreateDomainRequest_ServerSideEncryptionConfiguration = CreateDomainRequest.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	CreateDomainRequest_ClientToken = CreateDomainRequest.AddMember("ClientToken", _ClientTokenString)
-
-	CreateDomainRequest_Tags = CreateDomainRequest.AddMember("Tags", _TagList)
-
-	CreateDomainResponse_Domain = CreateDomainResponse.AddMember("Domain", Domain)
-
-	CreateWatchlistRequest_DomainId = CreateWatchlistRequest.AddMember("DomainId", _DomainId)
-
-	CreateWatchlistRequest_Name = CreateWatchlistRequest.AddMember("Name", _WatchlistName)
-
-	CreateWatchlistRequest_Description = CreateWatchlistRequest.AddMember("Description", _WatchlistDescription)
-
-	CreateWatchlistRequest_ClientToken = CreateWatchlistRequest.AddMember("ClientToken", _ClientTokenString)
-
-	CreateWatchlistResponse_Watchlist = CreateWatchlistResponse.AddMember("Watchlist", Watchlist)
-
-	DeleteDomainRequest_DomainId = DeleteDomainRequest.AddMember("DomainId", _DomainId)
-
-	DeleteFraudsterRequest_DomainId = DeleteFraudsterRequest.AddMember("DomainId", _DomainId)
-
-	DeleteFraudsterRequest_FraudsterId = DeleteFraudsterRequest.AddMember("FraudsterId", _FraudsterId)
-
-	DeleteSpeakerRequest_DomainId = DeleteSpeakerRequest.AddMember("DomainId", _DomainId)
-
-	DeleteSpeakerRequest_SpeakerId = DeleteSpeakerRequest.AddMember("SpeakerId", _SpeakerId)
-
-	DeleteWatchlistRequest_DomainId = DeleteWatchlistRequest.AddMember("DomainId", _DomainId)
-
-	DeleteWatchlistRequest_WatchlistId = DeleteWatchlistRequest.AddMember("WatchlistId", _WatchlistId)
-
-	DescribeDomainRequest_DomainId = DescribeDomainRequest.AddMember("DomainId", _DomainId)
-
-	DescribeDomainResponse_Domain = DescribeDomainResponse.AddMember("Domain", Domain)
-
-	DescribeFraudsterRequest_DomainId = DescribeFraudsterRequest.AddMember("DomainId", _DomainId)
-
-	DescribeFraudsterRequest_FraudsterId = DescribeFraudsterRequest.AddMember("FraudsterId", _FraudsterId)
-
-	DescribeFraudsterResponse_Fraudster = DescribeFraudsterResponse.AddMember("Fraudster", Fraudster)
-
-	DescribeFraudsterRegistrationJobRequest_DomainId = DescribeFraudsterRegistrationJobRequest.AddMember("DomainId", _DomainId)
-
-	DescribeFraudsterRegistrationJobRequest_JobId = DescribeFraudsterRegistrationJobRequest.AddMember("JobId", _JobId)
-
-	DescribeFraudsterRegistrationJobResponse_Job = DescribeFraudsterRegistrationJobResponse.AddMember("Job", FraudsterRegistrationJob)
-
-	DescribeSpeakerEnrollmentJobRequest_DomainId = DescribeSpeakerEnrollmentJobRequest.AddMember("DomainId", _DomainId)
-
-	DescribeSpeakerEnrollmentJobRequest_JobId = DescribeSpeakerEnrollmentJobRequest.AddMember("JobId", _JobId)
-
-	DescribeSpeakerEnrollmentJobResponse_Job = DescribeSpeakerEnrollmentJobResponse.AddMember("Job", SpeakerEnrollmentJob)
-
-	DescribeSpeakerRequest_DomainId = DescribeSpeakerRequest.AddMember("DomainId", _DomainId)
-
-	DescribeSpeakerRequest_SpeakerId = DescribeSpeakerRequest.AddMember("SpeakerId", _SpeakerId)
-
-	DescribeSpeakerResponse_Speaker = DescribeSpeakerResponse.AddMember("Speaker", Speaker)
-
-	DescribeWatchlistRequest_DomainId = DescribeWatchlistRequest.AddMember("DomainId", _DomainId)
-
-	DescribeWatchlistRequest_WatchlistId = DescribeWatchlistRequest.AddMember("WatchlistId", _WatchlistId)
-
-	DescribeWatchlistResponse_Watchlist = DescribeWatchlistResponse.AddMember("Watchlist", Watchlist)
-
-	DisassociateFraudsterRequest_DomainId = DisassociateFraudsterRequest.AddMember("DomainId", _DomainId)
-
-	DisassociateFraudsterRequest_WatchlistId = DisassociateFraudsterRequest.AddMember("WatchlistId", _WatchlistId)
-
-	DisassociateFraudsterRequest_FraudsterId = DisassociateFraudsterRequest.AddMember("FraudsterId", _FraudsterId)
-
-	DisassociateFraudsterResponse_Fraudster = DisassociateFraudsterResponse.AddMember("Fraudster", Fraudster)
-
-	EvaluateSessionRequest_DomainId = EvaluateSessionRequest.AddMember("DomainId", _DomainId)
-
-	EvaluateSessionRequest_SessionNameOrId = EvaluateSessionRequest.AddMember("SessionNameOrId", _SessionNameOrId)
-
-	EvaluateSessionResponse_DomainId = EvaluateSessionResponse.AddMember("DomainId", _DomainId)
-
-	EvaluateSessionResponse_SessionId = EvaluateSessionResponse.AddMember("SessionId", _SessionId)
-
-	EvaluateSessionResponse_SessionName = EvaluateSessionResponse.AddMember("SessionName", _SessionName)
-
-	EvaluateSessionResponse_StreamingStatus = EvaluateSessionResponse.AddMember("StreamingStatus", _StreamingStatus)
-
-	EvaluateSessionResponse_AuthenticationResult = EvaluateSessionResponse.AddMember("AuthenticationResult", AuthenticationResult)
-
-	EvaluateSessionResponse_FraudDetectionResult = EvaluateSessionResponse.AddMember("FraudDetectionResult", FraudDetectionResult)
-
-	ListDomainsRequest_MaxResults = ListDomainsRequest.AddMember("MaxResults", _MaxResultsForListDomainFe)
-
-	ListDomainsRequest_NextToken = ListDomainsRequest.AddMember("NextToken", _NextToken)
-
-	ListDomainsResponse_DomainSummaries = ListDomainsResponse.AddMember("DomainSummaries", _DomainSummaries)
-
-	ListDomainsResponse_NextToken = ListDomainsResponse.AddMember("NextToken", _String)
-
-	ListFraudsterRegistrationJobsRequest_DomainId = ListFraudsterRegistrationJobsRequest.AddMember("DomainId", _DomainId)
-
-	ListFraudsterRegistrationJobsRequest_JobStatus = ListFraudsterRegistrationJobsRequest.AddMember("JobStatus", _FraudsterRegistrationJobStatus)
-
-	ListFraudsterRegistrationJobsRequest_MaxResults = ListFraudsterRegistrationJobsRequest.AddMember("MaxResults", _MaxResultsForList)
-
-	ListFraudsterRegistrationJobsRequest_NextToken = ListFraudsterRegistrationJobsRequest.AddMember("NextToken", _NextToken)
-
-	ListFraudsterRegistrationJobsResponse_JobSummaries = ListFraudsterRegistrationJobsResponse.AddMember("JobSummaries", _FraudsterRegistrationJobSummaries)
-
-	ListFraudsterRegistrationJobsResponse_NextToken = ListFraudsterRegistrationJobsResponse.AddMember("NextToken", _String)
-
-	ListFraudstersRequest_DomainId = ListFraudstersRequest.AddMember("DomainId", _DomainId)
-
-	ListFraudstersRequest_WatchlistId = ListFraudstersRequest.AddMember("WatchlistId", _WatchlistId)
-
-	ListFraudstersRequest_MaxResults = ListFraudstersRequest.AddMember("MaxResults", _MaxResultsForList)
-
-	ListFraudstersRequest_NextToken = ListFraudstersRequest.AddMember("NextToken", _NextToken)
-
-	ListFraudstersResponse_FraudsterSummaries = ListFraudstersResponse.AddMember("FraudsterSummaries", _FraudsterSummaries)
-
-	ListFraudstersResponse_NextToken = ListFraudstersResponse.AddMember("NextToken", _String)
-
-	ListSpeakerEnrollmentJobsRequest_DomainId = ListSpeakerEnrollmentJobsRequest.AddMember("DomainId", _DomainId)
-
-	ListSpeakerEnrollmentJobsRequest_JobStatus = ListSpeakerEnrollmentJobsRequest.AddMember("JobStatus", _SpeakerEnrollmentJobStatus)
-
-	ListSpeakerEnrollmentJobsRequest_MaxResults = ListSpeakerEnrollmentJobsRequest.AddMember("MaxResults", _MaxResultsForList)
-
-	ListSpeakerEnrollmentJobsRequest_NextToken = ListSpeakerEnrollmentJobsRequest.AddMember("NextToken", _NextToken)
-
-	ListSpeakerEnrollmentJobsResponse_JobSummaries = ListSpeakerEnrollmentJobsResponse.AddMember("JobSummaries", _SpeakerEnrollmentJobSummaries)
-
-	ListSpeakerEnrollmentJobsResponse_NextToken = ListSpeakerEnrollmentJobsResponse.AddMember("NextToken", _String)
-
-	ListSpeakersRequest_DomainId = ListSpeakersRequest.AddMember("DomainId", _DomainId)
-
-	ListSpeakersRequest_MaxResults = ListSpeakersRequest.AddMember("MaxResults", _MaxResultsForList)
-
-	ListSpeakersRequest_NextToken = ListSpeakersRequest.AddMember("NextToken", _NextToken)
-
-	ListSpeakersResponse_SpeakerSummaries = ListSpeakersResponse.AddMember("SpeakerSummaries", _SpeakerSummaries)
-
-	ListSpeakersResponse_NextToken = ListSpeakersResponse.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListWatchlistsRequest_DomainId = ListWatchlistsRequest.AddMember("DomainId", _DomainId)
-
-	ListWatchlistsRequest_MaxResults = ListWatchlistsRequest.AddMember("MaxResults", _MaxResultsForList)
-
-	ListWatchlistsRequest_NextToken = ListWatchlistsRequest.AddMember("NextToken", _NextToken)
-
-	ListWatchlistsResponse_WatchlistSummaries = ListWatchlistsResponse.AddMember("WatchlistSummaries", _WatchlistSummaries)
-
-	ListWatchlistsResponse_NextToken = ListWatchlistsResponse.AddMember("NextToken", _String)
-
-	OptOutSpeakerRequest_DomainId = OptOutSpeakerRequest.AddMember("DomainId", _DomainId)
-
-	OptOutSpeakerRequest_SpeakerId = OptOutSpeakerRequest.AddMember("SpeakerId", _SpeakerId)
-
-	OptOutSpeakerResponse_Speaker = OptOutSpeakerResponse.AddMember("Speaker", Speaker)
-
-	StartFraudsterRegistrationJobRequest_ClientToken = StartFraudsterRegistrationJobRequest.AddMember("ClientToken", _ClientTokenString)
-
-	StartFraudsterRegistrationJobRequest_JobName = StartFraudsterRegistrationJobRequest.AddMember("JobName", _JobName)
-
-	StartFraudsterRegistrationJobRequest_DomainId = StartFraudsterRegistrationJobRequest.AddMember("DomainId", _DomainId)
-
-	StartFraudsterRegistrationJobRequest_DataAccessRoleArn = StartFraudsterRegistrationJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartFraudsterRegistrationJobRequest_RegistrationConfig = StartFraudsterRegistrationJobRequest.AddMember("RegistrationConfig", RegistrationConfig)
-
-	StartFraudsterRegistrationJobRequest_InputDataConfig = StartFraudsterRegistrationJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartFraudsterRegistrationJobRequest_OutputDataConfig = StartFraudsterRegistrationJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartFraudsterRegistrationJobResponse_Job = StartFraudsterRegistrationJobResponse.AddMember("Job", FraudsterRegistrationJob)
-
-	StartSpeakerEnrollmentJobRequest_ClientToken = StartSpeakerEnrollmentJobRequest.AddMember("ClientToken", _ClientTokenString)
-
-	StartSpeakerEnrollmentJobRequest_JobName = StartSpeakerEnrollmentJobRequest.AddMember("JobName", _JobName)
-
-	StartSpeakerEnrollmentJobRequest_DomainId = StartSpeakerEnrollmentJobRequest.AddMember("DomainId", _DomainId)
-
-	StartSpeakerEnrollmentJobRequest_DataAccessRoleArn = StartSpeakerEnrollmentJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartSpeakerEnrollmentJobRequest_EnrollmentConfig = StartSpeakerEnrollmentJobRequest.AddMember("EnrollmentConfig", EnrollmentConfig)
-
-	StartSpeakerEnrollmentJobRequest_InputDataConfig = StartSpeakerEnrollmentJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartSpeakerEnrollmentJobRequest_OutputDataConfig = StartSpeakerEnrollmentJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartSpeakerEnrollmentJobResponse_Job = StartSpeakerEnrollmentJobResponse.AddMember("Job", SpeakerEnrollmentJob)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateDomainRequest_DomainId = UpdateDomainRequest.AddMember("DomainId", _DomainId)
-
-	UpdateDomainRequest_Name = UpdateDomainRequest.AddMember("Name", _DomainName)
-
-	UpdateDomainRequest_Description = UpdateDomainRequest.AddMember("Description", _Description)
-
-	UpdateDomainRequest_ServerSideEncryptionConfiguration = UpdateDomainRequest.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	UpdateDomainResponse_Domain = UpdateDomainResponse.AddMember("Domain", Domain)
-
-	UpdateWatchlistRequest_DomainId = UpdateWatchlistRequest.AddMember("DomainId", _DomainId)
-
-	UpdateWatchlistRequest_WatchlistId = UpdateWatchlistRequest.AddMember("WatchlistId", _WatchlistId)
-
-	UpdateWatchlistRequest_Name = UpdateWatchlistRequest.AddMember("Name", _WatchlistName)
-
-	UpdateWatchlistRequest_Description = UpdateWatchlistRequest.AddMember("Description", _WatchlistDescription)
-
-	UpdateWatchlistResponse_Watchlist = UpdateWatchlistResponse.AddMember("Watchlist", Watchlist)
-
+const ns = "com.amazonaws.voiceid"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCHyJ,
+	etkBq,
+	eIYXt,
+	eaace,
+	egbnn,
+	ezLsu,
+	e55Lz,
+	eU0Jn,
+	ejMv7,
+	e7r1v,
+	enEgn,
+	exRjL,
+	eWD61,
+	e4LsT,
+	e8H3z,
+	eHD0o,
+	e9D11,
+	eInHU,
+	ePzpf,
+	e1af2,
+	eM9Sf,
+	erVT8,
+	e6qAD,
+	ef44l,
+	eLicq,
+	eTF9d,
+	edZFM,
+	e5itA,
+	eGLlg,
+	egNlr,
+	erhKV, exSnA,
+	e5dau,
+	ec9eP,
+	emAxj, eBO7c,
+	elSDI,
+	eWtYR, ekr0h, eIrwY, eHyTl, eBvf8, eQA2h, eQsyy, ejmkd, e4VHS,
+	eQ92R,
+	eINY0,
+	erXRE, eNc7w, eMWNs,
+	epUmc,
+	eGTjJ,
+	eaKgY,
+	etoh9, etcnt, ePZeq, e9iTj, etDzY, etLHq, eY8fW, ef4Ft, ePKwr, eKTGN, eUUMP,
+	e3z67,
+	evlIr,
+	ecoYA,
+	e6HDc, e8h1A,
+	ez8lN, eiHYs, ewY1J, en7xm, eGy7n, eoBUi, eCdzU, eLCIU, eLR4b, e01t6, e6rco,
+	ewhOC,
+	e5Hmo, eGiSB, e6mMp,
+	eZdYA, epbll, e7LCW, er2J6,
+	eJyyt, eBXkC,
+	eD8CF,
+	eCauj, epK2q, ewHZL,
+	epMZH,
+	ea7tC, eAQos, erZf5,
+	e4yS5,
+	egJJE,
+	er6Yp, e85Ef,
+	eZFpw, eHk0A, eYVBv, eAxrp, e7BNH, eyDSS, eBlK6, eqPje,
+	e46SJ, eYEx2, et5QA,
+	eWysX, eWM21, elBbt, eACXB, ecaWE,
+	ePR3H,
+	eIHVj, eKPW2, eQzAn, euLrx, eb7Tn, ebAvh, ef6xq, eCB4G, eHmSv, e3U0R, eacL9, e0M0v, eTmyl,
+	eog7w,
+	eqMBe, eDNRs,
+	efECa, eyV9f, eeTcY, eqyL3, eVoYV, eJDQZ, eyCXp, ewUTL, euST2,
+	egaRX, eVGWE,
+	e8xjr, e2R1J, efs4a, eDzh3, ejLFT,
+	eRdM4,
+	eHxHn,
+	eXW48,
+	eb6mr, eoHTJ,
+	eaffA,
+	ew1MU, evx6u,
+	e00Ac,
+	ez9PM,
+	ehNO5, e5cPs,
+	eKbe2,
+	emvHE, ezEU1, eFe4x,
+	eu5B9,
+	ePspC,
+	eEW8R,
+	esBLF, eyk3X, ezxil,
+	efFAd, e5iYt, ekM7S, e2xg9,
+	emQZA, e431Q,
+	evunP, eYgrR, ezgDS,
+	egfo9,
+	eGOvE, e3uGQ,
+	eo8vO,
+	egdSR,
+	el1hN, emu95,
+	edzMv, eSeEr, ezAY2, eIotG,
+	eYY6s,
+	e0a0b, eCqnO,
+	em8VT,
+	eu7Wk,
+	erQyH,
+	eVMSP, evLzR, eAM8Y, e9J0N, ecYEN, eaB1v, eJHSZ, eCKe5,
+	eW4Y7, elmHd, ewnT3, ew08T, ejIZG, e1pGs, efbog, ervgg, eIZ7p, e3Cst, eqzYm, e2nrU, eD3yo,
+	eiQP5,
+	eSBJB, efCBM,
+	efnvQ, ed6U2, eXNyT, eXvQu, eHqwj, euXu1, eUCO1, e8dYh, eKzdX,
+	eSoeO,
+	e3zTm,
+	eo7gf, eVXxa,
+	ekTr4, eFdfZ, eYnqv, eCFht, eacVx, eKJdk, eE6k8, eqVsF,
+	eiAjc,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8,
+	enIVj,
+	eTu6c,
+	eOfYK, ed9Ix,
+	ewDaq, ef7IE,
+	eRKyH, eimwI, e7XJq, enT2d, eTJ7J, eH4Eb, eSXd7, eqOwk,
+	eQror,
+	eU07R, eF1fV,
+	ewcNL,
+	ebomq,
+	eJcQ3, ekxp2,
+	eUTTO, eliUj, eNyXA, esh8Z, eRWsz, eVab8, eqoQx, eTAMZ,
+	eMwyt, emfMQ, eOvu7, euO3g,
+	eetQy, eU7DB,
+	e1D69, eIJrJ, eO0fu, e5T4F, eHELn, ejNIR,
+	exWSa, ezDCL,
+	efKhV, e3O8L, eKRsE, ecAnk, eNeYz,
+	edbcH, exbOX,
+	ekbba, eLSr0,
+	eve0T, eA6mH, ewfpf,
+	etSK3, eUwNM, ejRzk,
+	exl4C, eB0So, e9kAA,
+	eAFsI, ebyzb,
+	eTXYx, e60Qe,
+	e6NDM, eJld6, e29qh,
+	e7a3O, eDKUW,
+	eQsv2, ezhtr, e4yVx,
+	exozA, eg7uf,
+	eVcTA, eToW7, eLvRn,
+	elBPn, epDaG,
+	eoQGk, eAD2K, e2vqk,
+	enTvO, esEGp,
+	eqHWk, eJ3Sh, eDJ6N,
+	eegHq, elAIr,
+	ere6s, eYyqn, eG5He, egnZG,
+	e1LwF, eQnLY,
+	et4mw, eEgVQ, eRkZV,
+	eQlhO, e400c, eYKeT, e9QOY, eSDZF, ePae9, eUMhG,
+	eigLE, eFm5m, eaNao,
+	eVsng, ebA4Q, eB1eg,
+	e3l7r, ecXMF, eWwP3, ez9yV, eEueI,
+	ebZK9, ehayX, eo7ot,
+	eu5Be, e8nkY, ejyaw, e4kFQ, ez5Eq,
+	er8cv, emDT0, eMtHg,
+	eJCa1, eeGUl, epgsK, enMRG, eSAA3,
+	eVbzx, eZCRV, eMsGp,
+	eWsMb, eYuQZ, e7vkg, eRBs4,
+	eocBo, eS3zx, eLMlg,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eUOlK, eAqc4, ewBxj, eaUpF,
+	enF0P, es6AE, eCmxJ,
+	eF3Ju, emTPZ, eBdlz,
+	eViPi, ey2dz,
+	esL8i, e7PZB, eA0of, etxAt, eCans, eNxC0, ecomB, e1JsA,
+	eP7Fg, enJlb,
+	evAF3, emSws, ehV45, evxKq, ekAkU, e8Ify, eQtAD, ewRf5,
+	eVkc7, eKnPF,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eWHqc, e7KYe, erSiN, ewPab, eNt0b,
+	ehqMc, eh8g0,
+	eTxNr, eoRPI, eIm6i, eleE7, esvst,
+	e4Z33, e5l4j smithy.SchemaExtensions
+
+var iCHyJ = n("AssociateFraudster")
+var itkBq = n("CreateDomain")
+var iIYXt = n("CreateWatchlist")
+var iaace = n("DeleteDomain")
+var igbnn = n("DeleteFraudster")
+var izLsu = n("DeleteSpeaker")
+var i55Lz = n("DeleteWatchlist")
+var iU0Jn = n("DescribeDomain")
+var ijMv7 = n("DescribeFraudster")
+var i7r1v = n("DescribeFraudsterRegistrationJob")
+var inEgn = n("DescribeSpeaker")
+var ixRjL = n("DescribeSpeakerEnrollmentJob")
+var iWD61 = n("DescribeWatchlist")
+var i4LsT = n("DisassociateFraudster")
+var i8H3z = n("EvaluateSession")
+var iHD0o = n("ListDomains")
+var i9D11 = n("ListFraudsterRegistrationJobs")
+var iInHU = n("ListFraudsters")
+var iPzpf = n("ListSpeakerEnrollmentJobs")
+var i1af2 = n("ListSpeakers")
+var iM9Sf = n("ListTagsForResource")
+var irVT8 = n("ListWatchlists")
+var i6qAD = n("OptOutSpeaker")
+var if44l = n("StartFraudsterRegistrationJob")
+var iLicq = n("StartSpeakerEnrollmentJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i5itA = n("UpdateDomain")
+var iGLlg = n("UpdateWatchlist")
+var igNlr = n("VoiceID")
+var irhKV = n("AccessDeniedException")
+var i5dau = n("AmazonResourceName")
+var ic9eP = n("Arn")
+var imAxj = n("AuthenticationConfiguration")
+var ilSDI = n("AuthenticationDecision")
+var iWtYR = n("AuthenticationResult")
+var iQ92R = n("Boolean")
+var iINY0 = n("ClientTokenString")
+var irXRE = n("ConflictException")
+var ipUmc = n("ConflictType")
+var iGTjJ = n("CustomerSpeakerId")
+var iaKgY = n("Description")
+var itoh9 = n("Domain")
+var i3z67 = n("DomainId")
+var ivlIr = n("DomainName")
+var icoYA = n("DomainStatus")
+var i6HDc = n("DomainSummaries")
+var iz8lN = n("DomainSummary")
+var iwhOC = n("DuplicateRegistrationAction")
+var i5Hmo = n("EnrollmentConfig")
+var iZdYA = n("EnrollmentJobFraudDetectionConfig")
+var iJyyt = n("EnrollmentJobFraudDetectionConfigWatchlistIds")
+var iD8CF = n("ExistingEnrollmentAction")
+var iCauj = n("FailureDetails")
+var ipMZH = n("FraudDetectionAction")
+var ia7tC = n("FraudDetectionConfiguration")
+var i4yS5 = n("FraudDetectionDecision")
+var igJJE = n("FraudDetectionReason")
+var ir6Yp = n("FraudDetectionReasons")
+var iZFpw = n("FraudDetectionResult")
+var i46SJ = n("FraudRiskDetails")
+var iWysX = n("Fraudster")
+var iPR3H = n("FraudsterId")
+var iIHVj = n("FraudsterRegistrationJob")
+var iog7w = n("FraudsterRegistrationJobStatus")
+var iqMBe = n("FraudsterRegistrationJobSummaries")
+var ifECa = n("FraudsterRegistrationJobSummary")
+var igaRX = n("FraudsterSummaries")
+var i8xjr = n("FraudsterSummary")
+var iRdM4 = n("GeneratedFraudsterId")
+var iHxHn = n("GeneratedSpeakerId")
+var iXW48 = n("IamRoleArn")
+var ib6mr = n("InputDataConfig")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var ihNO5 = n("JobProgress")
+var iKbe2 = n("KmsKeyId")
+var imvHE = n("KnownFraudsterRisk")
+var iu5B9 = n("MaxResultsForList")
+var iPspC = n("MaxResultsForListDomainFe")
+var iEW8R = n("NextToken")
+var isBLF = n("OutputDataConfig")
+var ifFAd = n("RegistrationConfig")
+var imQZA = n("RegistrationConfigWatchlistIds")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iGOvE = n("ResponseWatchlistIds")
+var io8vO = n("S3Uri")
+var igdSR = n("Score")
+var il1hN = n("ServerSideEncryptionConfiguration")
+var idzMv = n("ServerSideEncryptionUpdateDetails")
+var iYY6s = n("ServerSideEncryptionUpdateStatus")
+var i0a0b = n("ServiceQuotaExceededException")
+var im8VT = n("SessionId")
+var iu7Wk = n("SessionName")
+var irQyH = n("SessionNameOrId")
+var iVMSP = n("Speaker")
+var iW4Y7 = n("SpeakerEnrollmentJob")
+var iiQP5 = n("SpeakerEnrollmentJobStatus")
+var iSBJB = n("SpeakerEnrollmentJobSummaries")
+var ifnvQ = n("SpeakerEnrollmentJobSummary")
+var iSoeO = n("SpeakerId")
+var i3zTm = n("SpeakerStatus")
+var io7gf = n("SpeakerSummaries")
+var ikTr4 = n("SpeakerSummary")
+var iiAjc = n("StreamingStatus")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iTu6c = n("UniqueIdLarge")
+var iOfYK = n("ValidationException")
+var iwDaq = n("VoiceSpoofingRisk")
+var iRKyH = n("Watchlist")
+var iQror = n("WatchlistDescription")
+var iU07R = n("WatchlistDetails")
+var iwcNL = n("WatchlistId")
+var ibomq = n("WatchlistName")
+var iJcQ3 = n("WatchlistSummaries")
+var iUTTO = n("WatchlistSummary")
+var iMwyt = n("AssociateFraudsterRequest")
+var ietQy = n("AssociateFraudsterResponse")
+var i1D69 = n("CreateDomainRequest")
+var ixWSa = n("CreateDomainResponse")
+var ifKhV = n("CreateWatchlistRequest")
+var idbcH = n("CreateWatchlistResponse")
+var ikbba = n("DeleteDomainRequest")
+var ive0T = n("DeleteFraudsterRequest")
+var itSK3 = n("DeleteSpeakerRequest")
+var ixl4C = n("DeleteWatchlistRequest")
+var iAFsI = n("DescribeDomainRequest")
+var iTXYx = n("DescribeDomainResponse")
+var i6NDM = n("DescribeFraudsterRequest")
+var i7a3O = n("DescribeFraudsterResponse")
+var iQsv2 = n("DescribeFraudsterRegistrationJobRequest")
+var ixozA = n("DescribeFraudsterRegistrationJobResponse")
+var iVcTA = n("DescribeSpeakerEnrollmentJobRequest")
+var ilBPn = n("DescribeSpeakerEnrollmentJobResponse")
+var ioQGk = n("DescribeSpeakerRequest")
+var inTvO = n("DescribeSpeakerResponse")
+var iqHWk = n("DescribeWatchlistRequest")
+var iegHq = n("DescribeWatchlistResponse")
+var ire6s = n("DisassociateFraudsterRequest")
+var i1LwF = n("DisassociateFraudsterResponse")
+var it4mw = n("EvaluateSessionRequest")
+var iQlhO = n("EvaluateSessionResponse")
+var iigLE = n("ListDomainsRequest")
+var iVsng = n("ListDomainsResponse")
+var i3l7r = n("ListFraudsterRegistrationJobsRequest")
+var ibZK9 = n("ListFraudsterRegistrationJobsResponse")
+var iu5Be = n("ListFraudstersRequest")
+var ir8cv = n("ListFraudstersResponse")
+var iJCa1 = n("ListSpeakerEnrollmentJobsRequest")
+var iVbzx = n("ListSpeakerEnrollmentJobsResponse")
+var iWsMb = n("ListSpeakersRequest")
+var iocBo = n("ListSpeakersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iUOlK = n("ListWatchlistsRequest")
+var inF0P = n("ListWatchlistsResponse")
+var iF3Ju = n("OptOutSpeakerRequest")
+var iViPi = n("OptOutSpeakerResponse")
+var isL8i = n("StartFraudsterRegistrationJobRequest")
+var iP7Fg = n("StartFraudsterRegistrationJobResponse")
+var ivAF3 = n("StartSpeakerEnrollmentJobRequest")
+var iVkc7 = n("StartSpeakerEnrollmentJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iWHqc = n("UpdateDomainRequest")
+var ihqMc = n("UpdateDomainResponse")
+var iTxNr = n("UpdateWatchlistRequest")
+var i4Z33 = n("UpdateWatchlistResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mmAxj = l(&sBO7c)
+var mWtYR = l(&skr0h, &sIrwY, &sHyTl, &sBvf8, &sQA2h, &sQsyy, &sjmkd, &s4VHS)
+var mrXRE = l(&sNc7w, &sMWNs)
+var mtoh9 = lh(&htoh9, &stcnt, &sPZeq, &s9iTj, &stDzY, &stLHq, &sY8fW, &sf4Ft, &sPKwr, &sKTGN, &sUUMP)
+var m6HDc = l(&s8h1A)
+var mz8lN = lh(&hz8lN, &siHYs, &swY1J, &sn7xm, &sGy7n, &soBUi, &sCdzU, &sLCIU, &sLR4b, &s01t6, &s6rco)
+var m5Hmo = l(&sGiSB, &s6mMp)
+var mZdYA = l(&spbll, &s7LCW, &sr2J6)
+var mJyyt = l(&sBXkC)
+var mCauj = l(&spK2q, &swHZL)
+var ma7tC = l(&sAQos, &srZf5)
+var mr6Yp = l(&s85Ef)
+var mZFpw = l(&sHk0A, &sYVBv, &sAxrp, &s7BNH, &syDSS, &sBlK6, &sqPje)
+var m46SJ = l(&sYEx2, &st5QA)
+var mWysX = l(&sWM21, &slBbt, &sACXB, &scaWE)
+var mIHVj = lh(&hIHVj, &sKPW2, &sQzAn, &suLrx, &sb7Tn, &sbAvh, &sf6xq, &sCB4G, &sHmSv, &s3U0R, &sacL9, &s0M0v, &sTmyl)
+var mqMBe = l(&sDNRs)
+var mfECa = l(&syV9f, &seTcY, &sqyL3, &sVoYV, &sJDQZ, &syCXp, &swUTL, &suST2)
+var mgaRX = l(&sVGWE)
+var m8xjr = l(&s2R1J, &sfs4a, &sDzh3, &sjLFT)
+var mb6mr = l(&soHTJ)
+var mw1MU = l(&svx6u)
+var mhNO5 = l(&s5cPs)
+var mmvHE = l(&szEU1, &sFe4x)
+var msBLF = l(&syk3X, &szxil)
+var mfFAd = l(&s5iYt, &skM7S, &s2xg9)
+var mmQZA = l(&s431Q)
+var mvunP = l(&sYgrR, &szgDS)
+var mGOvE = l(&s3uGQ)
+var ml1hN = l(&smu95)
+var mdzMv = l(&sSeEr, &szAY2, &sIotG)
+var m0a0b = l(&sCqnO)
+var mVMSP = l(&svLzR, &sAM8Y, &s9J0N, &scYEN, &saB1v, &sJHSZ, &sCKe5)
+var mW4Y7 = lh(&hW4Y7, &slmHd, &swnT3, &sw08T, &sjIZG, &s1pGs, &sfbog, &srvgg, &sIZ7p, &s3Cst, &sqzYm, &s2nrU, &sD3yo)
+var mSBJB = l(&sfCBM)
+var mfnvQ = l(&sd6U2, &sXNyT, &sXvQu, &sHqwj, &suXu1, &sUCO1, &s8dYh, &sKzdX)
+var mo7gf = l(&sVXxa)
+var mkTr4 = l(&sFdfZ, &sYnqv, &sCFht, &sacVx, &sKJdk, &sE6k8, &sqVsF)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mwDaq = l(&sf7IE)
+var mRKyH = l(&simwI, &s7XJq, &snT2d, &sTJ7J, &sH4Eb, &sSXd7, &sqOwk)
+var mU07R = l(&sF1fV)
+var mJcQ3 = l(&skxp2)
+var mUTTO = l(&sliUj, &sNyXA, &ssh8Z, &sRWsz, &sVab8, &sqoQx, &sTAMZ)
+var mMwyt = l(&smfMQ, &sOvu7, &suO3g)
+var metQy = l(&sU7DB)
+var m1D69 = l(&sIJrJ, &sO0fu, &s5T4F, &sHELn, &sjNIR)
+var mxWSa = l(&szDCL)
+var mfKhV = l(&s3O8L, &sKRsE, &scAnk, &sNeYz)
+var mdbcH = l(&sxbOX)
+var mkbba = l(&sLSr0)
+var mve0T = l(&sA6mH, &swfpf)
+var mtSK3 = l(&sUwNM, &sjRzk)
+var mxl4C = l(&sB0So, &s9kAA)
+var mAFsI = l(&sbyzb)
+var mTXYx = l(&s60Qe)
+var m6NDM = l(&sJld6, &s29qh)
+var m7a3O = l(&sDKUW)
+var mQsv2 = l(&szhtr, &s4yVx)
+var mxozA = l(&sg7uf)
+var mVcTA = l(&sToW7, &sLvRn)
+var mlBPn = l(&spDaG)
+var moQGk = l(&sAD2K, &s2vqk)
+var mnTvO = l(&ssEGp)
+var mqHWk = l(&sJ3Sh, &sDJ6N)
+var megHq = l(&slAIr)
+var mre6s = l(&sYyqn, &sG5He, &sgnZG)
+var m1LwF = l(&sQnLY)
+var mt4mw = l(&sEgVQ, &sRkZV)
+var mQlhO = l(&s400c, &sYKeT, &s9QOY, &sSDZF, &sPae9, &sUMhG)
+var migLE = l(&sFm5m, &saNao)
+var mVsng = l(&sbA4Q, &sB1eg)
+var m3l7r = l(&scXMF, &sWwP3, &sz9yV, &sEueI)
+var mbZK9 = l(&shayX, &so7ot)
+var mu5Be = l(&s8nkY, &sjyaw, &s4kFQ, &sz5Eq)
+var mr8cv = l(&smDT0, &sMtHg)
+var mJCa1 = l(&seGUl, &spgsK, &snMRG, &sSAA3)
+var mVbzx = l(&sZCRV, &sMsGp)
+var mWsMb = l(&sYuQZ, &s7vkg, &sRBs4)
+var mocBo = l(&sS3zx, &sLMlg)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mUOlK = l(&sAqc4, &swBxj, &saUpF)
+var mnF0P = l(&ss6AE, &sCmxJ)
+var mF3Ju = l(&smTPZ, &sBdlz)
+var mViPi = l(&sy2dz)
+var msL8i = l(&s7PZB, &sA0of, &stxAt, &sCans, &sNxC0, &scomB, &s1JsA)
+var mP7Fg = l(&snJlb)
+var mvAF3 = l(&smSws, &shV45, &svxKq, &skAkU, &s8Ify, &sQtAD, &swRf5)
+var mVkc7 = l(&sKnPF)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mWHqc = l(&s7KYe, &srSiN, &swPab, &sNt0b)
+var mhqMc = l(&sh8g0)
+var mTxNr = l(&soRPI, &sIm6i, &sleE7, &ssvst)
+var m4Z33 = l(&s5l4j)
+
+var htoh9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 1, 0, 6, 3, 0, 0, 0, 0, 0, 10, 4, 0, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 8, 5, 7,
+}}
+var hz8lN = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 1, 0, 6, 3, 0, 0, 0, 0, 0, 10, 4, 0, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 8, 5, 7,
+}}
+var hIHVj = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 8, 7, 0, 0, 12, 0, 4, 0, 0, 10, 1, 0, 0, 0, 2, 3, 6, 0, 11, 0,
+	0, 5, 0, 0, 0, 0, 0, 0,
+}}
+var hW4Y7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 9, 8, 7, 0, 0, 12, 0, 4, 0, 0, 10, 1, 0, 0, 0, 2, 3, 0, 0, 11, 0,
+	0, 5, 0, 0, 0, 0, 0, 0,
+}}
+
+var sCHyJ = s(&iCHyJ, nil, nil, kO, &eCHyJ)
+var stkBq = s(&itkBq, nil, nil, kO, &etkBq)
+var sIYXt = s(&iIYXt, nil, nil, kO, &eIYXt)
+var saace = s(&iaace, nil, nil, kO, &eaace)
+var sgbnn = s(&igbnn, nil, nil, kO, &egbnn)
+var szLsu = s(&izLsu, nil, nil, kO, &ezLsu)
+var s55Lz = s(&i55Lz, nil, nil, kO, &e55Lz)
+var sU0Jn = s(&iU0Jn, nil, nil, kO, &eU0Jn)
+var sjMv7 = s(&ijMv7, nil, nil, kO, &ejMv7)
+var s7r1v = s(&i7r1v, nil, nil, kO, &e7r1v)
+var snEgn = s(&inEgn, nil, nil, kO, &enEgn)
+var sxRjL = s(&ixRjL, nil, nil, kO, &exRjL)
+var sWD61 = s(&iWD61, nil, nil, kO, &eWD61)
+var s4LsT = s(&i4LsT, nil, nil, kO, &e4LsT)
+var s8H3z = s(&i8H3z, nil, nil, kO, &e8H3z)
+var sHD0o = s(&iHD0o, nil, nil, kO, &eHD0o)
+var s9D11 = s(&i9D11, nil, nil, kO, &e9D11)
+var sInHU = s(&iInHU, nil, nil, kO, &eInHU)
+var sPzpf = s(&iPzpf, nil, nil, kO, &ePzpf)
+var s1af2 = s(&i1af2, nil, nil, kO, &e1af2)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var srVT8 = s(&irVT8, nil, nil, kO, &erVT8)
+var s6qAD = s(&i6qAD, nil, nil, kO, &e6qAD)
+var sf44l = s(&if44l, nil, nil, kO, &ef44l)
+var sLicq = s(&iLicq, nil, nil, kO, &eLicq)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s5itA = s(&i5itA, nil, nil, kO, &e5itA)
+var sGLlg = s(&iGLlg, nil, nil, kO, &eGLlg)
+var sgNlr = s(&igNlr, nil, nil, kV, &egNlr)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var smAxj = s(&imAxj, &mmAxj, nil, kT, &emAxj)
+var sBO7c = f("AcceptanceThreshold", &igdSR, nil, nil, ki, &eBO7c)
+var slSDI = s(&ilSDI, nil, nil, ks, &elSDI)
+var sWtYR = s(&iWtYR, &mWtYR, nil, kT, &eWtYR)
+var skr0h = f("AuthenticationResultId", &iTu6c, nil, nil, ks, &ekr0h)
+var sIrwY = f("AudioAggregationStartedAt", &inIVj, nil, nil, kt, &eIrwY)
+var sHyTl = f("AudioAggregationEndedAt", &inIVj, nil, nil, kt, &eHyTl)
+var sBvf8 = f("CustomerSpeakerId", &iGTjJ, nil, &t2, ks, &eBvf8)
+var sQA2h = f("GeneratedSpeakerId", &iHxHn, nil, nil, ks, &eQA2h)
+var sQsyy = f("Decision", &ilSDI, nil, nil, ks, &eQsyy)
+var sjmkd = f("Score", &igdSR, nil, nil, ki, &ejmkd)
+var s4VHS = f("Configuration", &imAxj, &mmAxj, nil, kT, &e4VHS)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sINY0 = s(&iINY0, nil, nil, ks, &eINY0)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sMWNs = f("ConflictType", &ipUmc, nil, nil, ks, &eMWNs)
+var spUmc = s(&ipUmc, nil, nil, ks, &epUmc)
+var sGTjJ = s(&iGTjJ, nil, &t4, ks, &eGTjJ)
+var saKgY = s(&iaKgY, nil, &t4, ks, &eaKgY)
+var stoh9 = s(&itoh9, &mtoh9, nil, kT, &etoh9)
+var stcnt = f("DomainId", &i3z67, nil, nil, ks, &etcnt)
+var sPZeq = f("Arn", &ic9eP, nil, nil, ks, &ePZeq)
+var s9iTj = f("Name", &ivlIr, nil, &t2, ks, &e9iTj)
+var stDzY = f("Description", &iaKgY, nil, &t2, ks, &etDzY)
+var stLHq = f("DomainStatus", &icoYA, nil, nil, ks, &etLHq)
+var sY8fW = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &eY8fW)
+var sf4Ft = f("CreatedAt", &inIVj, nil, nil, kt, &ef4Ft)
+var sPKwr = f("UpdatedAt", &inIVj, nil, nil, kt, &ePKwr)
+var sKTGN = f("ServerSideEncryptionUpdateDetails", &idzMv, &mdzMv, nil, kT, &eKTGN)
+var sUUMP = f("WatchlistDetails", &iU07R, &mU07R, nil, kT, &eUUMP)
+var s3z67 = s(&i3z67, nil, nil, ks, &e3z67)
+var svlIr = s(&ivlIr, nil, &t4, ks, &evlIr)
+var scoYA = s(&icoYA, nil, nil, ks, &ecoYA)
+var s6HDc = s(&i6HDc, &m6HDc, nil, kL, &e6HDc)
+var s8h1A = f("member", &iz8lN, &mz8lN, nil, kT, &e8h1A)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var siHYs = f("DomainId", &i3z67, nil, nil, ks, &eiHYs)
+var swY1J = f("Arn", &ic9eP, nil, nil, ks, &ewY1J)
+var sn7xm = f("Name", &ivlIr, nil, &t2, ks, &en7xm)
+var sGy7n = f("Description", &iaKgY, nil, &t2, ks, &eGy7n)
+var soBUi = f("DomainStatus", &icoYA, nil, nil, ks, &eoBUi)
+var sCdzU = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &eCdzU)
+var sLCIU = f("CreatedAt", &inIVj, nil, nil, kt, &eLCIU)
+var sLR4b = f("UpdatedAt", &inIVj, nil, nil, kt, &eLR4b)
+var s01t6 = f("ServerSideEncryptionUpdateDetails", &idzMv, &mdzMv, nil, kT, &e01t6)
+var s6rco = f("WatchlistDetails", &iU07R, &mU07R, nil, kT, &e6rco)
+var swhOC = s(&iwhOC, nil, nil, ks, &ewhOC)
+var s5Hmo = s(&i5Hmo, &m5Hmo, nil, kT, &e5Hmo)
+var sGiSB = f("ExistingEnrollmentAction", &iD8CF, nil, nil, ks, &eGiSB)
+var s6mMp = f("FraudDetectionConfig", &iZdYA, &mZdYA, nil, kT, &e6mMp)
+var sZdYA = s(&iZdYA, &mZdYA, nil, kT, &eZdYA)
+var spbll = f("FraudDetectionAction", &ipMZH, nil, nil, ks, &epbll)
+var s7LCW = f("RiskThreshold", &igdSR, nil, nil, ki, &e7LCW)
+var sr2J6 = f("WatchlistIds", &iJyyt, &mJyyt, nil, kL, &er2J6)
+var sJyyt = s(&iJyyt, &mJyyt, nil, kL, &eJyyt)
+var sBXkC = f("member", &iwcNL, nil, nil, ks, &eBXkC)
+var sD8CF = s(&iD8CF, nil, nil, ks, &eD8CF)
+var sCauj = s(&iCauj, &mCauj, nil, kT, &eCauj)
+var spK2q = f("StatusCode", &iaffA, nil, nil, ki, &epK2q)
+var swHZL = f("Message", &iLdlk, nil, nil, ks, &ewHZL)
+var spMZH = s(&ipMZH, nil, nil, ks, &epMZH)
+var sa7tC = s(&ia7tC, &ma7tC, nil, kT, &ea7tC)
+var sAQos = f("RiskThreshold", &igdSR, nil, nil, ki, &eAQos)
+var srZf5 = f("WatchlistId", &iwcNL, nil, nil, ks, &erZf5)
+var s4yS5 = s(&i4yS5, nil, nil, ks, &e4yS5)
+var sgJJE = s(&igJJE, nil, nil, ks, &egJJE)
+var sr6Yp = s(&ir6Yp, &mr6Yp, nil, kL, &er6Yp)
+var s85Ef = f("member", &igJJE, nil, nil, ks, &e85Ef)
+var sZFpw = s(&iZFpw, &mZFpw, nil, kT, &eZFpw)
+var sHk0A = f("FraudDetectionResultId", &iTu6c, nil, nil, ks, &eHk0A)
+var sYVBv = f("AudioAggregationStartedAt", &inIVj, nil, nil, kt, &eYVBv)
+var sAxrp = f("AudioAggregationEndedAt", &inIVj, nil, nil, kt, &eAxrp)
+var s7BNH = f("Configuration", &ia7tC, &ma7tC, nil, kT, &e7BNH)
+var syDSS = f("Decision", &i4yS5, nil, nil, ks, &eyDSS)
+var sBlK6 = f("Reasons", &ir6Yp, &mr6Yp, nil, kL, &eBlK6)
+var sqPje = f("RiskDetails", &i46SJ, &m46SJ, nil, kT, &eqPje)
+var s46SJ = s(&i46SJ, &m46SJ, nil, kT, &e46SJ)
+var sYEx2 = f("KnownFraudsterRisk", &imvHE, &mmvHE, nil, kT, &eYEx2)
+var st5QA = f("VoiceSpoofingRisk", &iwDaq, &mwDaq, nil, kT, &et5QA)
+var sWysX = s(&iWysX, &mWysX, nil, kT, &eWysX)
+var sWM21 = f("DomainId", &i3z67, nil, nil, ks, &eWM21)
+var slBbt = f("GeneratedFraudsterId", &iRdM4, nil, nil, ks, &elBbt)
+var sACXB = f("CreatedAt", &inIVj, nil, nil, kt, &eACXB)
+var scaWE = f("WatchlistIds", &iGOvE, &mGOvE, nil, kL, &ecaWE)
+var sPR3H = s(&iPR3H, nil, &t4, ks, &ePR3H)
+var sIHVj = s(&iIHVj, &mIHVj, nil, kT, &eIHVj)
+var sKPW2 = f("JobName", &iz9PM, nil, &t2, ks, &eKPW2)
+var sQzAn = f("JobId", &i00Ac, nil, nil, ks, &eQzAn)
+var suLrx = f("JobStatus", &iog7w, nil, nil, ks, &euLrx)
+var sb7Tn = f("DomainId", &i3z67, nil, nil, ks, &eb7Tn)
+var sbAvh = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &ebAvh)
+var sf6xq = f("RegistrationConfig", &ifFAd, &mfFAd, nil, kT, &ef6xq)
+var sCB4G = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eCB4G)
+var sHmSv = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eHmSv)
+var s3U0R = f("CreatedAt", &inIVj, nil, nil, kt, &e3U0R)
+var sacL9 = f("EndedAt", &inIVj, nil, nil, kt, &eacL9)
+var s0M0v = f("FailureDetails", &iCauj, &mCauj, nil, kT, &e0M0v)
+var sTmyl = f("JobProgress", &ihNO5, &mhNO5, nil, kT, &eTmyl)
+var sog7w = s(&iog7w, nil, nil, ks, &eog7w)
+var sqMBe = s(&iqMBe, &mqMBe, nil, kL, &eqMBe)
+var sDNRs = f("member", &ifECa, &mfECa, nil, kT, &eDNRs)
+var sfECa = s(&ifECa, &mfECa, nil, kT, &efECa)
+var syV9f = f("JobName", &iz9PM, nil, &t2, ks, &eyV9f)
+var seTcY = f("JobId", &i00Ac, nil, nil, ks, &eeTcY)
+var sqyL3 = f("JobStatus", &iog7w, nil, nil, ks, &eqyL3)
+var sVoYV = f("DomainId", &i3z67, nil, nil, ks, &eVoYV)
+var sJDQZ = f("CreatedAt", &inIVj, nil, nil, kt, &eJDQZ)
+var syCXp = f("EndedAt", &inIVj, nil, nil, kt, &eyCXp)
+var swUTL = f("FailureDetails", &iCauj, &mCauj, nil, kT, &ewUTL)
+var suST2 = f("JobProgress", &ihNO5, &mhNO5, nil, kT, &euST2)
+var sgaRX = s(&igaRX, &mgaRX, nil, kL, &egaRX)
+var sVGWE = f("member", &i8xjr, &m8xjr, nil, kT, &eVGWE)
+var s8xjr = s(&i8xjr, &m8xjr, nil, kT, &e8xjr)
+var s2R1J = f("DomainId", &i3z67, nil, nil, ks, &e2R1J)
+var sfs4a = f("GeneratedFraudsterId", &iRdM4, nil, nil, ks, &efs4a)
+var sDzh3 = f("CreatedAt", &inIVj, nil, nil, kt, &eDzh3)
+var sjLFT = f("WatchlistIds", &iGOvE, &mGOvE, nil, kL, &ejLFT)
+var sRdM4 = s(&iRdM4, nil, nil, ks, &eRdM4)
+var sHxHn = s(&iHxHn, nil, nil, ks, &eHxHn)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var soHTJ = f("S3Uri", &io8vO, nil, nil, ks, &eoHTJ)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, &t4, ks, &ez9PM)
+var shNO5 = s(&ihNO5, &mhNO5, nil, kT, &ehNO5)
+var s5cPs = f("PercentComplete", &igdSR, nil, nil, ki, &e5cPs)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var smvHE = s(&imvHE, &mmvHE, nil, kT, &emvHE)
+var szEU1 = f("RiskScore", &igdSR, nil, nil, ki, &ezEU1)
+var sFe4x = f("GeneratedFraudsterId", &iRdM4, nil, nil, ks, &eFe4x)
+var su5B9 = s(&iu5B9, nil, nil, ki, &eu5B9)
+var sPspC = s(&iPspC, nil, nil, ki, &ePspC)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var ssBLF = s(&isBLF, &msBLF, nil, kT, &esBLF)
+var syk3X = f("S3Uri", &io8vO, nil, nil, ks, &eyk3X)
+var szxil = f("KmsKeyId", &iKbe2, nil, nil, ks, &ezxil)
+var sfFAd = s(&ifFAd, &mfFAd, nil, kT, &efFAd)
+var s5iYt = f("DuplicateRegistrationAction", &iwhOC, nil, nil, ks, &e5iYt)
+var skM7S = f("FraudsterSimilarityThreshold", &igdSR, nil, nil, ki, &ekM7S)
+var s2xg9 = f("WatchlistIds", &imQZA, &mmQZA, nil, kL, &e2xg9)
+var smQZA = s(&imQZA, &mmQZA, nil, kL, &emQZA)
+var s431Q = f("member", &iwcNL, nil, nil, ks, &e431Q)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sGOvE = s(&iGOvE, &mGOvE, nil, kL, &eGOvE)
+var s3uGQ = f("member", &iwcNL, nil, nil, ks, &e3uGQ)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sgdSR = s(&igdSR, nil, nil, ki, &egdSR)
+var sl1hN = s(&il1hN, &ml1hN, nil, kT, &el1hN)
+var smu95 = f("KmsKeyId", &iKbe2, nil, nil, ks, &emu95)
+var sdzMv = s(&idzMv, &mdzMv, nil, kT, &edzMv)
+var sSeEr = f("OldKmsKeyId", &iKbe2, nil, nil, ks, &eSeEr)
+var szAY2 = f("UpdateStatus", &iYY6s, nil, nil, ks, &ezAY2)
+var sIotG = f("Message", &iLdlk, nil, nil, ks, &eIotG)
+var sYY6s = s(&iYY6s, nil, nil, ks, &eYY6s)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var su7Wk = s(&iu7Wk, nil, nil, ks, &eu7Wk)
+var srQyH = s(&irQyH, nil, nil, ks, &erQyH)
+var sVMSP = s(&iVMSP, &mVMSP, nil, kT, &eVMSP)
+var svLzR = f("DomainId", &i3z67, nil, nil, ks, &evLzR)
+var sAM8Y = f("CustomerSpeakerId", &iGTjJ, nil, &t2, ks, &eAM8Y)
+var s9J0N = f("GeneratedSpeakerId", &iHxHn, nil, nil, ks, &e9J0N)
+var scYEN = f("Status", &i3zTm, nil, nil, ks, &ecYEN)
+var saB1v = f("CreatedAt", &inIVj, nil, nil, kt, &eaB1v)
+var sJHSZ = f("UpdatedAt", &inIVj, nil, nil, kt, &eJHSZ)
+var sCKe5 = f("LastAccessedAt", &inIVj, nil, nil, kt, &eCKe5)
+var sW4Y7 = s(&iW4Y7, &mW4Y7, nil, kT, &eW4Y7)
+var slmHd = f("JobName", &iz9PM, nil, &t2, ks, &elmHd)
+var swnT3 = f("JobId", &i00Ac, nil, nil, ks, &ewnT3)
+var sw08T = f("JobStatus", &iiQP5, nil, nil, ks, &ew08T)
+var sjIZG = f("DomainId", &i3z67, nil, nil, ks, &ejIZG)
+var s1pGs = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e1pGs)
+var sfbog = f("EnrollmentConfig", &i5Hmo, &m5Hmo, nil, kT, &efbog)
+var srvgg = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ervgg)
+var sIZ7p = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eIZ7p)
+var s3Cst = f("CreatedAt", &inIVj, nil, nil, kt, &e3Cst)
+var sqzYm = f("EndedAt", &inIVj, nil, nil, kt, &eqzYm)
+var s2nrU = f("FailureDetails", &iCauj, &mCauj, nil, kT, &e2nrU)
+var sD3yo = f("JobProgress", &ihNO5, &mhNO5, nil, kT, &eD3yo)
+var siQP5 = s(&iiQP5, nil, nil, ks, &eiQP5)
+var sSBJB = s(&iSBJB, &mSBJB, nil, kL, &eSBJB)
+var sfCBM = f("member", &ifnvQ, &mfnvQ, nil, kT, &efCBM)
+var sfnvQ = s(&ifnvQ, &mfnvQ, nil, kT, &efnvQ)
+var sd6U2 = f("JobName", &iz9PM, nil, &t2, ks, &ed6U2)
+var sXNyT = f("JobId", &i00Ac, nil, nil, ks, &eXNyT)
+var sXvQu = f("JobStatus", &iiQP5, nil, nil, ks, &eXvQu)
+var sHqwj = f("DomainId", &i3z67, nil, nil, ks, &eHqwj)
+var suXu1 = f("CreatedAt", &inIVj, nil, nil, kt, &euXu1)
+var sUCO1 = f("EndedAt", &inIVj, nil, nil, kt, &eUCO1)
+var s8dYh = f("FailureDetails", &iCauj, &mCauj, nil, kT, &e8dYh)
+var sKzdX = f("JobProgress", &ihNO5, &mhNO5, nil, kT, &eKzdX)
+var sSoeO = s(&iSoeO, nil, &t4, ks, &eSoeO)
+var s3zTm = s(&i3zTm, nil, nil, ks, &e3zTm)
+var so7gf = s(&io7gf, &mo7gf, nil, kL, &eo7gf)
+var sVXxa = f("member", &ikTr4, &mkTr4, nil, kT, &eVXxa)
+var skTr4 = s(&ikTr4, &mkTr4, nil, kT, &ekTr4)
+var sFdfZ = f("DomainId", &i3z67, nil, nil, ks, &eFdfZ)
+var sYnqv = f("CustomerSpeakerId", &iGTjJ, nil, &t2, ks, &eYnqv)
+var sCFht = f("GeneratedSpeakerId", &iHxHn, nil, nil, ks, &eCFht)
+var sacVx = f("Status", &i3zTm, nil, nil, ks, &eacVx)
+var sKJdk = f("CreatedAt", &inIVj, nil, nil, kt, &eKJdk)
+var sE6k8 = f("UpdatedAt", &inIVj, nil, nil, kt, &eE6k8)
+var sqVsF = f("LastAccessedAt", &inIVj, nil, nil, kt, &eqVsF)
+var siAjc = s(&iiAjc, nil, nil, ks, &eiAjc)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, &t2, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, &t2, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, &t4, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t2, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, &t4, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sTu6c = s(&iTu6c, nil, nil, ks, &eTu6c)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var swDaq = s(&iwDaq, &mwDaq, nil, kT, &ewDaq)
+var sf7IE = f("RiskScore", &igdSR, nil, nil, ki, &ef7IE)
+var sRKyH = s(&iRKyH, &mRKyH, nil, kT, &eRKyH)
+var simwI = f("DomainId", &i3z67, nil, nil, ks, &eimwI)
+var s7XJq = f("WatchlistId", &iwcNL, nil, nil, ks, &e7XJq)
+var snT2d = f("Name", &ibomq, nil, &t2, ks, &enT2d)
+var sTJ7J = f("Description", &iQror, nil, &t2, ks, &eTJ7J)
+var sH4Eb = f("DefaultWatchlist", &iQ92R, nil, nil, kz, &eH4Eb)
+var sSXd7 = f("CreatedAt", &inIVj, nil, nil, kt, &eSXd7)
+var sqOwk = f("UpdatedAt", &inIVj, nil, nil, kt, &eqOwk)
+var sQror = s(&iQror, nil, &t4, ks, &eQror)
+var sU07R = s(&iU07R, &mU07R, nil, kT, &eU07R)
+var sF1fV = f("DefaultWatchlistId", &iwcNL, nil, nil, ks, &eF1fV)
+var swcNL = s(&iwcNL, nil, nil, ks, &ewcNL)
+var sbomq = s(&ibomq, nil, &t4, ks, &ebomq)
+var sJcQ3 = s(&iJcQ3, &mJcQ3, nil, kL, &eJcQ3)
+var skxp2 = f("member", &iUTTO, &mUTTO, nil, kT, &ekxp2)
+var sUTTO = s(&iUTTO, &mUTTO, nil, kT, &eUTTO)
+var sliUj = f("DomainId", &i3z67, nil, nil, ks, &eliUj)
+var sNyXA = f("WatchlistId", &iwcNL, nil, nil, ks, &eNyXA)
+var ssh8Z = f("Name", &ibomq, nil, &t2, ks, &esh8Z)
+var sRWsz = f("Description", &iQror, nil, &t2, ks, &eRWsz)
+var sVab8 = f("DefaultWatchlist", &iQ92R, nil, nil, kz, &eVab8)
+var sqoQx = f("CreatedAt", &inIVj, nil, nil, kt, &eqoQx)
+var sTAMZ = f("UpdatedAt", &inIVj, nil, nil, kt, &eTAMZ)
+var sMwyt = s(&iMwyt, &mMwyt, nil, kT, &eMwyt)
+var smfMQ = f("DomainId", &i3z67, nil, nil, ks, &emfMQ)
+var sOvu7 = f("WatchlistId", &iwcNL, nil, nil, ks, &eOvu7)
+var suO3g = f("FraudsterId", &iPR3H, nil, &t2, ks, &euO3g)
+var setQy = s(&ietQy, &metQy, nil, kT, &eetQy)
+var sU7DB = f("Fraudster", &iWysX, &mWysX, nil, kT, &eU7DB)
+var s1D69 = s(&i1D69, &m1D69, nil, kT, &e1D69)
+var sIJrJ = f("Name", &ivlIr, nil, &t2, ks, &eIJrJ)
+var sO0fu = f("Description", &iaKgY, nil, &t2, ks, &eO0fu)
+var s5T4F = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &e5T4F)
+var sHELn = f("ClientToken", &iINY0, nil, nil, ks, &eHELn)
+var sjNIR = f("Tags", &ivT8A, &mvT8A, nil, kL, &ejNIR)
+var sxWSa = s(&ixWSa, &mxWSa, nil, kT, &exWSa)
+var szDCL = f("Domain", &itoh9, &mtoh9, nil, kT, &ezDCL)
+var sfKhV = s(&ifKhV, &mfKhV, nil, kT, &efKhV)
+var s3O8L = f("DomainId", &i3z67, nil, nil, ks, &e3O8L)
+var sKRsE = f("Name", &ibomq, nil, &t2, ks, &eKRsE)
+var scAnk = f("Description", &iQror, nil, &t2, ks, &ecAnk)
+var sNeYz = f("ClientToken", &iINY0, nil, nil, ks, &eNeYz)
+var sdbcH = s(&idbcH, &mdbcH, nil, kT, &edbcH)
+var sxbOX = f("Watchlist", &iRKyH, &mRKyH, nil, kT, &exbOX)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sLSr0 = f("DomainId", &i3z67, nil, nil, ks, &eLSr0)
+var sve0T = s(&ive0T, &mve0T, nil, kT, &eve0T)
+var sA6mH = f("DomainId", &i3z67, nil, nil, ks, &eA6mH)
+var swfpf = f("FraudsterId", &iPR3H, nil, &t2, ks, &ewfpf)
+var stSK3 = s(&itSK3, &mtSK3, nil, kT, &etSK3)
+var sUwNM = f("DomainId", &i3z67, nil, nil, ks, &eUwNM)
+var sjRzk = f("SpeakerId", &iSoeO, nil, &t2, ks, &ejRzk)
+var sxl4C = s(&ixl4C, &mxl4C, nil, kT, &exl4C)
+var sB0So = f("DomainId", &i3z67, nil, nil, ks, &eB0So)
+var s9kAA = f("WatchlistId", &iwcNL, nil, nil, ks, &e9kAA)
+var sAFsI = s(&iAFsI, &mAFsI, nil, kT, &eAFsI)
+var sbyzb = f("DomainId", &i3z67, nil, nil, ks, &ebyzb)
+var sTXYx = s(&iTXYx, &mTXYx, nil, kT, &eTXYx)
+var s60Qe = f("Domain", &itoh9, &mtoh9, nil, kT, &e60Qe)
+var s6NDM = s(&i6NDM, &m6NDM, nil, kT, &e6NDM)
+var sJld6 = f("DomainId", &i3z67, nil, nil, ks, &eJld6)
+var s29qh = f("FraudsterId", &iPR3H, nil, &t2, ks, &e29qh)
+var s7a3O = s(&i7a3O, &m7a3O, nil, kT, &e7a3O)
+var sDKUW = f("Fraudster", &iWysX, &mWysX, nil, kT, &eDKUW)
+var sQsv2 = s(&iQsv2, &mQsv2, nil, kT, &eQsv2)
+var szhtr = f("DomainId", &i3z67, nil, nil, ks, &ezhtr)
+var s4yVx = f("JobId", &i00Ac, nil, nil, ks, &e4yVx)
+var sxozA = s(&ixozA, &mxozA, nil, kT, &exozA)
+var sg7uf = f("Job", &iIHVj, &mIHVj, nil, kT, &eg7uf)
+var sVcTA = s(&iVcTA, &mVcTA, nil, kT, &eVcTA)
+var sToW7 = f("DomainId", &i3z67, nil, nil, ks, &eToW7)
+var sLvRn = f("JobId", &i00Ac, nil, nil, ks, &eLvRn)
+var slBPn = s(&ilBPn, &mlBPn, nil, kT, &elBPn)
+var spDaG = f("Job", &iW4Y7, &mW4Y7, nil, kT, &epDaG)
+var soQGk = s(&ioQGk, &moQGk, nil, kT, &eoQGk)
+var sAD2K = f("DomainId", &i3z67, nil, nil, ks, &eAD2K)
+var s2vqk = f("SpeakerId", &iSoeO, nil, &t2, ks, &e2vqk)
+var snTvO = s(&inTvO, &mnTvO, nil, kT, &enTvO)
+var ssEGp = f("Speaker", &iVMSP, &mVMSP, nil, kT, &esEGp)
+var sqHWk = s(&iqHWk, &mqHWk, nil, kT, &eqHWk)
+var sJ3Sh = f("DomainId", &i3z67, nil, nil, ks, &eJ3Sh)
+var sDJ6N = f("WatchlistId", &iwcNL, nil, nil, ks, &eDJ6N)
+var segHq = s(&iegHq, &megHq, nil, kT, &eegHq)
+var slAIr = f("Watchlist", &iRKyH, &mRKyH, nil, kT, &elAIr)
+var sre6s = s(&ire6s, &mre6s, nil, kT, &ere6s)
+var sYyqn = f("DomainId", &i3z67, nil, nil, ks, &eYyqn)
+var sG5He = f("WatchlistId", &iwcNL, nil, nil, ks, &eG5He)
+var sgnZG = f("FraudsterId", &iPR3H, nil, &t2, ks, &egnZG)
+var s1LwF = s(&i1LwF, &m1LwF, nil, kT, &e1LwF)
+var sQnLY = f("Fraudster", &iWysX, &mWysX, nil, kT, &eQnLY)
+var st4mw = s(&it4mw, &mt4mw, nil, kT, &et4mw)
+var sEgVQ = f("DomainId", &i3z67, nil, nil, ks, &eEgVQ)
+var sRkZV = f("SessionNameOrId", &irQyH, nil, nil, ks, &eRkZV)
+var sQlhO = s(&iQlhO, &mQlhO, nil, kT, &eQlhO)
+var s400c = f("DomainId", &i3z67, nil, nil, ks, &e400c)
+var sYKeT = f("SessionId", &im8VT, nil, nil, ks, &eYKeT)
+var s9QOY = f("SessionName", &iu7Wk, nil, nil, ks, &e9QOY)
+var sSDZF = f("StreamingStatus", &iiAjc, nil, nil, ks, &eSDZF)
+var sPae9 = f("AuthenticationResult", &iWtYR, &mWtYR, nil, kT, &ePae9)
+var sUMhG = f("FraudDetectionResult", &iZFpw, &mZFpw, nil, kT, &eUMhG)
+var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
+var sFm5m = f("MaxResults", &iPspC, nil, nil, ki, &eFm5m)
+var saNao = f("NextToken", &iEW8R, nil, nil, ks, &eaNao)
+var sVsng = s(&iVsng, &mVsng, nil, kT, &eVsng)
+var sbA4Q = f("DomainSummaries", &i6HDc, &m6HDc, nil, kL, &ebA4Q)
+var sB1eg = f("NextToken", &iLdlk, nil, nil, ks, &eB1eg)
+var s3l7r = s(&i3l7r, &m3l7r, nil, kT, &e3l7r)
+var scXMF = f("DomainId", &i3z67, nil, nil, ks, &ecXMF)
+var sWwP3 = f("JobStatus", &iog7w, nil, nil, ks, &eWwP3)
+var sz9yV = f("MaxResults", &iu5B9, nil, nil, ki, &ez9yV)
+var sEueI = f("NextToken", &iEW8R, nil, nil, ks, &eEueI)
+var sbZK9 = s(&ibZK9, &mbZK9, nil, kT, &ebZK9)
+var shayX = f("JobSummaries", &iqMBe, &mqMBe, nil, kL, &ehayX)
+var so7ot = f("NextToken", &iLdlk, nil, nil, ks, &eo7ot)
+var su5Be = s(&iu5Be, &mu5Be, nil, kT, &eu5Be)
+var s8nkY = f("DomainId", &i3z67, nil, nil, ks, &e8nkY)
+var sjyaw = f("WatchlistId", &iwcNL, nil, nil, ks, &ejyaw)
+var s4kFQ = f("MaxResults", &iu5B9, nil, nil, ki, &e4kFQ)
+var sz5Eq = f("NextToken", &iEW8R, nil, nil, ks, &ez5Eq)
+var sr8cv = s(&ir8cv, &mr8cv, nil, kT, &er8cv)
+var smDT0 = f("FraudsterSummaries", &igaRX, &mgaRX, nil, kL, &emDT0)
+var sMtHg = f("NextToken", &iLdlk, nil, nil, ks, &eMtHg)
+var sJCa1 = s(&iJCa1, &mJCa1, nil, kT, &eJCa1)
+var seGUl = f("DomainId", &i3z67, nil, nil, ks, &eeGUl)
+var spgsK = f("JobStatus", &iiQP5, nil, nil, ks, &epgsK)
+var snMRG = f("MaxResults", &iu5B9, nil, nil, ki, &enMRG)
+var sSAA3 = f("NextToken", &iEW8R, nil, nil, ks, &eSAA3)
+var sVbzx = s(&iVbzx, &mVbzx, nil, kT, &eVbzx)
+var sZCRV = f("JobSummaries", &iSBJB, &mSBJB, nil, kL, &eZCRV)
+var sMsGp = f("NextToken", &iLdlk, nil, nil, ks, &eMsGp)
+var sWsMb = s(&iWsMb, &mWsMb, nil, kT, &eWsMb)
+var sYuQZ = f("DomainId", &i3z67, nil, nil, ks, &eYuQZ)
+var s7vkg = f("MaxResults", &iu5B9, nil, nil, ki, &e7vkg)
+var sRBs4 = f("NextToken", &iEW8R, nil, nil, ks, &eRBs4)
+var socBo = s(&iocBo, &mocBo, nil, kT, &eocBo)
+var sS3zx = f("SpeakerSummaries", &io7gf, &mo7gf, nil, kL, &eS3zx)
+var sLMlg = f("NextToken", &iLdlk, nil, nil, ks, &eLMlg)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5dau, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sUOlK = s(&iUOlK, &mUOlK, nil, kT, &eUOlK)
+var sAqc4 = f("DomainId", &i3z67, nil, nil, ks, &eAqc4)
+var swBxj = f("MaxResults", &iu5B9, nil, nil, ki, &ewBxj)
+var saUpF = f("NextToken", &iEW8R, nil, nil, ks, &eaUpF)
+var snF0P = s(&inF0P, &mnF0P, nil, kT, &enF0P)
+var ss6AE = f("WatchlistSummaries", &iJcQ3, &mJcQ3, nil, kL, &es6AE)
+var sCmxJ = f("NextToken", &iLdlk, nil, nil, ks, &eCmxJ)
+var sF3Ju = s(&iF3Ju, &mF3Ju, nil, kT, &eF3Ju)
+var smTPZ = f("DomainId", &i3z67, nil, nil, ks, &emTPZ)
+var sBdlz = f("SpeakerId", &iSoeO, nil, &t2, ks, &eBdlz)
+var sViPi = s(&iViPi, &mViPi, nil, kT, &eViPi)
+var sy2dz = f("Speaker", &iVMSP, &mVMSP, nil, kT, &ey2dz)
+var ssL8i = s(&isL8i, &msL8i, nil, kT, &esL8i)
+var s7PZB = f("ClientToken", &iINY0, nil, nil, ks, &e7PZB)
+var sA0of = f("JobName", &iz9PM, nil, &t2, ks, &eA0of)
+var stxAt = f("DomainId", &i3z67, nil, nil, ks, &etxAt)
+var sCans = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eCans)
+var sNxC0 = f("RegistrationConfig", &ifFAd, &mfFAd, nil, kT, &eNxC0)
+var scomB = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ecomB)
+var s1JsA = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e1JsA)
+var sP7Fg = s(&iP7Fg, &mP7Fg, nil, kT, &eP7Fg)
+var snJlb = f("Job", &iIHVj, &mIHVj, nil, kT, &enJlb)
+var svAF3 = s(&ivAF3, &mvAF3, nil, kT, &evAF3)
+var smSws = f("ClientToken", &iINY0, nil, nil, ks, &emSws)
+var shV45 = f("JobName", &iz9PM, nil, &t2, ks, &ehV45)
+var svxKq = f("DomainId", &i3z67, nil, nil, ks, &evxKq)
+var skAkU = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &ekAkU)
+var s8Ify = f("EnrollmentConfig", &i5Hmo, &m5Hmo, nil, kT, &e8Ify)
+var sQtAD = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eQtAD)
+var swRf5 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &ewRf5)
+var sVkc7 = s(&iVkc7, &mVkc7, nil, kT, &eVkc7)
+var sKnPF = f("Job", &iW4Y7, &mW4Y7, nil, kT, &eKnPF)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5dau, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sWHqc = s(&iWHqc, &mWHqc, nil, kT, &eWHqc)
+var s7KYe = f("DomainId", &i3z67, nil, nil, ks, &e7KYe)
+var srSiN = f("Name", &ivlIr, nil, &t2, ks, &erSiN)
+var swPab = f("Description", &iaKgY, nil, &t2, ks, &ewPab)
+var sNt0b = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &eNt0b)
+var shqMc = s(&ihqMc, &mhqMc, nil, kT, &ehqMc)
+var sh8g0 = f("Domain", &itoh9, &mtoh9, nil, kT, &eh8g0)
+var sTxNr = s(&iTxNr, &mTxNr, nil, kT, &eTxNr)
+var soRPI = f("DomainId", &i3z67, nil, nil, ks, &eoRPI)
+var sIm6i = f("WatchlistId", &iwcNL, nil, nil, ks, &eIm6i)
+var sleE7 = f("Name", &ibomq, nil, &t2, ks, &eleE7)
+var ssvst = f("Description", &iQror, nil, &t2, ks, &esvst)
+var s4Z33 = s(&i4Z33, &m4Z33, nil, kT, &e4Z33)
+var s5l4j = f("Watchlist", &iRKyH, &mRKyH, nil, kT, &e5l4j)
+
+var AssociateFraudster = &sCHyJ
+
+var CreateDomain = &stkBq
+
+var CreateWatchlist = &sIYXt
+
+var DeleteDomain = &saace
+
+var DeleteFraudster = &sgbnn
+
+var DeleteSpeaker = &szLsu
+
+var DeleteWatchlist = &s55Lz
+
+var DescribeDomain = &sU0Jn
+
+var DescribeFraudster = &sjMv7
+
+var DescribeFraudsterRegistrationJob = &s7r1v
+
+var DescribeSpeaker = &snEgn
+
+var DescribeSpeakerEnrollmentJob = &sxRjL
+
+var DescribeWatchlist = &sWD61
+
+var DisassociateFraudster = &s4LsT
+
+var EvaluateSession = &s8H3z
+
+var ListDomains = &sHD0o
+
+var ListFraudsterRegistrationJobs = &s9D11
+
+var ListFraudsters = &sInHU
+
+var ListSpeakerEnrollmentJobs = &sPzpf
+
+var ListSpeakers = &s1af2
+
+var ListTagsForResource = &sM9Sf
+
+var ListWatchlists = &srVT8
+
+var OptOutSpeaker = &s6qAD
+
+var StartFraudsterRegistrationJob = &sf44l
+
+var StartSpeakerEnrollmentJob = &sLicq
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDomain = &s5itA
+
+var UpdateWatchlist = &sGLlg
+
+var _VoiceID = &sgNlr
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AmazonResourceName = &s5dau
+
+var _Arn = &sc9eP
+
+var AuthenticationConfiguration = &smAxj
+var AuthenticationConfiguration_AcceptanceThreshold = &sBO7c
+
+var _AuthenticationDecision = &slSDI
+
+var AuthenticationResult = &sWtYR
+var AuthenticationResult_AuthenticationResultId = &skr0h
+var AuthenticationResult_AudioAggregationStartedAt = &sIrwY
+var AuthenticationResult_AudioAggregationEndedAt = &sHyTl
+var AuthenticationResult_CustomerSpeakerId = &sBvf8
+var AuthenticationResult_GeneratedSpeakerId = &sQA2h
+var AuthenticationResult_Decision = &sQsyy
+var AuthenticationResult_Score = &sjmkd
+var AuthenticationResult_Configuration = &s4VHS
+
+var _Boolean = &sQ92R
+
+var _ClientTokenString = &sINY0
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ConflictType = &sMWNs
+
+var _ConflictType = &spUmc
+
+var _CustomerSpeakerId = &sGTjJ
+
+var _Description = &saKgY
+
+var Domain = &stoh9
+var Domain_DomainId = &stcnt
+var Domain_Arn = &sPZeq
+var Domain_Name = &s9iTj
+var Domain_Description = &stDzY
+var Domain_DomainStatus = &stLHq
+var Domain_ServerSideEncryptionConfiguration = &sY8fW
+var Domain_CreatedAt = &sf4Ft
+var Domain_UpdatedAt = &sPKwr
+var Domain_ServerSideEncryptionUpdateDetails = &sKTGN
+var Domain_WatchlistDetails = &sUUMP
+
+var _DomainId = &s3z67
+
+var _DomainName = &svlIr
+
+var _DomainStatus = &scoYA
+
+var _DomainSummaries = &s6HDc
+var _DomainSummaries_member = &s8h1A
+
+var DomainSummary = &sz8lN
+var DomainSummary_DomainId = &siHYs
+var DomainSummary_Arn = &swY1J
+var DomainSummary_Name = &sn7xm
+var DomainSummary_Description = &sGy7n
+var DomainSummary_DomainStatus = &soBUi
+var DomainSummary_ServerSideEncryptionConfiguration = &sCdzU
+var DomainSummary_CreatedAt = &sLCIU
+var DomainSummary_UpdatedAt = &sLR4b
+var DomainSummary_ServerSideEncryptionUpdateDetails = &s01t6
+var DomainSummary_WatchlistDetails = &s6rco
+
+var _DuplicateRegistrationAction = &swhOC
+
+var EnrollmentConfig = &s5Hmo
+var EnrollmentConfig_ExistingEnrollmentAction = &sGiSB
+var EnrollmentConfig_FraudDetectionConfig = &s6mMp
+
+var EnrollmentJobFraudDetectionConfig = &sZdYA
+var EnrollmentJobFraudDetectionConfig_FraudDetectionAction = &spbll
+var EnrollmentJobFraudDetectionConfig_RiskThreshold = &s7LCW
+var EnrollmentJobFraudDetectionConfig_WatchlistIds = &sr2J6
+
+var _EnrollmentJobFraudDetectionConfigWatchlistIds = &sJyyt
+var _EnrollmentJobFraudDetectionConfigWatchlistIds_member = &sBXkC
+
+var _ExistingEnrollmentAction = &sD8CF
+
+var FailureDetails = &sCauj
+var FailureDetails_StatusCode = &spK2q
+var FailureDetails_Message = &swHZL
+
+var _FraudDetectionAction = &spMZH
+
+var FraudDetectionConfiguration = &sa7tC
+var FraudDetectionConfiguration_RiskThreshold = &sAQos
+var FraudDetectionConfiguration_WatchlistId = &srZf5
+
+var _FraudDetectionDecision = &s4yS5
+
+var _FraudDetectionReason = &sgJJE
+
+var _FraudDetectionReasons = &sr6Yp
+var _FraudDetectionReasons_member = &s85Ef
+
+var FraudDetectionResult = &sZFpw
+var FraudDetectionResult_FraudDetectionResultId = &sHk0A
+var FraudDetectionResult_AudioAggregationStartedAt = &sYVBv
+var FraudDetectionResult_AudioAggregationEndedAt = &sAxrp
+var FraudDetectionResult_Configuration = &s7BNH
+var FraudDetectionResult_Decision = &syDSS
+var FraudDetectionResult_Reasons = &sBlK6
+var FraudDetectionResult_RiskDetails = &sqPje
+
+var FraudRiskDetails = &s46SJ
+var FraudRiskDetails_KnownFraudsterRisk = &sYEx2
+var FraudRiskDetails_VoiceSpoofingRisk = &st5QA
+
+var Fraudster = &sWysX
+var Fraudster_DomainId = &sWM21
+var Fraudster_GeneratedFraudsterId = &slBbt
+var Fraudster_CreatedAt = &sACXB
+var Fraudster_WatchlistIds = &scaWE
+
+var _FraudsterId = &sPR3H
+
+var FraudsterRegistrationJob = &sIHVj
+var FraudsterRegistrationJob_JobName = &sKPW2
+var FraudsterRegistrationJob_JobId = &sQzAn
+var FraudsterRegistrationJob_JobStatus = &suLrx
+var FraudsterRegistrationJob_DomainId = &sb7Tn
+var FraudsterRegistrationJob_DataAccessRoleArn = &sbAvh
+var FraudsterRegistrationJob_RegistrationConfig = &sf6xq
+var FraudsterRegistrationJob_InputDataConfig = &sCB4G
+var FraudsterRegistrationJob_OutputDataConfig = &sHmSv
+var FraudsterRegistrationJob_CreatedAt = &s3U0R
+var FraudsterRegistrationJob_EndedAt = &sacL9
+var FraudsterRegistrationJob_FailureDetails = &s0M0v
+var FraudsterRegistrationJob_JobProgress = &sTmyl
+
+var _FraudsterRegistrationJobStatus = &sog7w
+
+var _FraudsterRegistrationJobSummaries = &sqMBe
+var _FraudsterRegistrationJobSummaries_member = &sDNRs
+
+var FraudsterRegistrationJobSummary = &sfECa
+var FraudsterRegistrationJobSummary_JobName = &syV9f
+var FraudsterRegistrationJobSummary_JobId = &seTcY
+var FraudsterRegistrationJobSummary_JobStatus = &sqyL3
+var FraudsterRegistrationJobSummary_DomainId = &sVoYV
+var FraudsterRegistrationJobSummary_CreatedAt = &sJDQZ
+var FraudsterRegistrationJobSummary_EndedAt = &syCXp
+var FraudsterRegistrationJobSummary_FailureDetails = &swUTL
+var FraudsterRegistrationJobSummary_JobProgress = &suST2
+
+var _FraudsterSummaries = &sgaRX
+var _FraudsterSummaries_member = &sVGWE
+
+var FraudsterSummary = &s8xjr
+var FraudsterSummary_DomainId = &s2R1J
+var FraudsterSummary_GeneratedFraudsterId = &sfs4a
+var FraudsterSummary_CreatedAt = &sDzh3
+var FraudsterSummary_WatchlistIds = &sjLFT
+
+var _GeneratedFraudsterId = &sRdM4
+
+var _GeneratedSpeakerId = &sHxHn
+
+var _IamRoleArn = &sXW48
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Uri = &soHTJ
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobProgress = &shNO5
+var JobProgress_PercentComplete = &s5cPs
+
+var _KmsKeyId = &sKbe2
+
+var KnownFraudsterRisk = &smvHE
+var KnownFraudsterRisk_RiskScore = &szEU1
+var KnownFraudsterRisk_GeneratedFraudsterId = &sFe4x
+
+var _MaxResultsForList = &su5B9
+
+var _MaxResultsForListDomainFe = &sPspC
+
+var _NextToken = &sEW8R
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_S3Uri = &syk3X
+var OutputDataConfig_KmsKeyId = &szxil
+
+var RegistrationConfig = &sfFAd
+var RegistrationConfig_DuplicateRegistrationAction = &s5iYt
+var RegistrationConfig_FraudsterSimilarityThreshold = &skM7S
+var RegistrationConfig_WatchlistIds = &s2xg9
+
+var _RegistrationConfigWatchlistIds = &smQZA
+var _RegistrationConfigWatchlistIds_member = &s431Q
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourceType = &sgfo9
+
+var _ResponseWatchlistIds = &sGOvE
+var _ResponseWatchlistIds_member = &s3uGQ
+
+var _S3Uri = &so8vO
+
+var _Score = &sgdSR
+
+var ServerSideEncryptionConfiguration = &sl1hN
+var ServerSideEncryptionConfiguration_KmsKeyId = &smu95
+
+var ServerSideEncryptionUpdateDetails = &sdzMv
+var ServerSideEncryptionUpdateDetails_OldKmsKeyId = &sSeEr
+var ServerSideEncryptionUpdateDetails_UpdateStatus = &szAY2
+var ServerSideEncryptionUpdateDetails_Message = &sIotG
+
+var _ServerSideEncryptionUpdateStatus = &sYY6s
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SessionId = &sm8VT
+
+var _SessionName = &su7Wk
+
+var _SessionNameOrId = &srQyH
+
+var Speaker = &sVMSP
+var Speaker_DomainId = &svLzR
+var Speaker_CustomerSpeakerId = &sAM8Y
+var Speaker_GeneratedSpeakerId = &s9J0N
+var Speaker_Status = &scYEN
+var Speaker_CreatedAt = &saB1v
+var Speaker_UpdatedAt = &sJHSZ
+var Speaker_LastAccessedAt = &sCKe5
+
+var SpeakerEnrollmentJob = &sW4Y7
+var SpeakerEnrollmentJob_JobName = &slmHd
+var SpeakerEnrollmentJob_JobId = &swnT3
+var SpeakerEnrollmentJob_JobStatus = &sw08T
+var SpeakerEnrollmentJob_DomainId = &sjIZG
+var SpeakerEnrollmentJob_DataAccessRoleArn = &s1pGs
+var SpeakerEnrollmentJob_EnrollmentConfig = &sfbog
+var SpeakerEnrollmentJob_InputDataConfig = &srvgg
+var SpeakerEnrollmentJob_OutputDataConfig = &sIZ7p
+var SpeakerEnrollmentJob_CreatedAt = &s3Cst
+var SpeakerEnrollmentJob_EndedAt = &sqzYm
+var SpeakerEnrollmentJob_FailureDetails = &s2nrU
+var SpeakerEnrollmentJob_JobProgress = &sD3yo
+
+var _SpeakerEnrollmentJobStatus = &siQP5
+
+var _SpeakerEnrollmentJobSummaries = &sSBJB
+var _SpeakerEnrollmentJobSummaries_member = &sfCBM
+
+var SpeakerEnrollmentJobSummary = &sfnvQ
+var SpeakerEnrollmentJobSummary_JobName = &sd6U2
+var SpeakerEnrollmentJobSummary_JobId = &sXNyT
+var SpeakerEnrollmentJobSummary_JobStatus = &sXvQu
+var SpeakerEnrollmentJobSummary_DomainId = &sHqwj
+var SpeakerEnrollmentJobSummary_CreatedAt = &suXu1
+var SpeakerEnrollmentJobSummary_EndedAt = &sUCO1
+var SpeakerEnrollmentJobSummary_FailureDetails = &s8dYh
+var SpeakerEnrollmentJobSummary_JobProgress = &sKzdX
+
+var _SpeakerId = &sSoeO
+
+var _SpeakerStatus = &s3zTm
+
+var _SpeakerSummaries = &so7gf
+var _SpeakerSummaries_member = &sVXxa
+
+var SpeakerSummary = &skTr4
+var SpeakerSummary_DomainId = &sFdfZ
+var SpeakerSummary_CustomerSpeakerId = &sYnqv
+var SpeakerSummary_GeneratedSpeakerId = &sCFht
+var SpeakerSummary_Status = &sacVx
+var SpeakerSummary_CreatedAt = &sKJdk
+var SpeakerSummary_UpdatedAt = &sE6k8
+var SpeakerSummary_LastAccessedAt = &sqVsF
+
+var _StreamingStatus = &siAjc
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _UniqueIdLarge = &sTu6c
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var VoiceSpoofingRisk = &swDaq
+var VoiceSpoofingRisk_RiskScore = &sf7IE
+
+var Watchlist = &sRKyH
+var Watchlist_DomainId = &simwI
+var Watchlist_WatchlistId = &s7XJq
+var Watchlist_Name = &snT2d
+var Watchlist_Description = &sTJ7J
+var Watchlist_DefaultWatchlist = &sH4Eb
+var Watchlist_CreatedAt = &sSXd7
+var Watchlist_UpdatedAt = &sqOwk
+
+var _WatchlistDescription = &sQror
+
+var WatchlistDetails = &sU07R
+var WatchlistDetails_DefaultWatchlistId = &sF1fV
+
+var _WatchlistId = &swcNL
+
+var _WatchlistName = &sbomq
+
+var _WatchlistSummaries = &sJcQ3
+var _WatchlistSummaries_member = &skxp2
+
+var WatchlistSummary = &sUTTO
+var WatchlistSummary_DomainId = &sliUj
+var WatchlistSummary_WatchlistId = &sNyXA
+var WatchlistSummary_Name = &ssh8Z
+var WatchlistSummary_Description = &sRWsz
+var WatchlistSummary_DefaultWatchlist = &sVab8
+var WatchlistSummary_CreatedAt = &sqoQx
+var WatchlistSummary_UpdatedAt = &sTAMZ
+
+var AssociateFraudsterRequest = &sMwyt
+var AssociateFraudsterRequest_DomainId = &smfMQ
+var AssociateFraudsterRequest_WatchlistId = &sOvu7
+var AssociateFraudsterRequest_FraudsterId = &suO3g
+
+var AssociateFraudsterResponse = &setQy
+var AssociateFraudsterResponse_Fraudster = &sU7DB
+
+var CreateDomainRequest = &s1D69
+var CreateDomainRequest_Name = &sIJrJ
+var CreateDomainRequest_Description = &sO0fu
+var CreateDomainRequest_ServerSideEncryptionConfiguration = &s5T4F
+var CreateDomainRequest_ClientToken = &sHELn
+var CreateDomainRequest_Tags = &sjNIR
+
+var CreateDomainResponse = &sxWSa
+var CreateDomainResponse_Domain = &szDCL
+
+var CreateWatchlistRequest = &sfKhV
+var CreateWatchlistRequest_DomainId = &s3O8L
+var CreateWatchlistRequest_Name = &sKRsE
+var CreateWatchlistRequest_Description = &scAnk
+var CreateWatchlistRequest_ClientToken = &sNeYz
+
+var CreateWatchlistResponse = &sdbcH
+var CreateWatchlistResponse_Watchlist = &sxbOX
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_DomainId = &sLSr0
+
+var DeleteFraudsterRequest = &sve0T
+var DeleteFraudsterRequest_DomainId = &sA6mH
+var DeleteFraudsterRequest_FraudsterId = &swfpf
+
+var DeleteSpeakerRequest = &stSK3
+var DeleteSpeakerRequest_DomainId = &sUwNM
+var DeleteSpeakerRequest_SpeakerId = &sjRzk
+
+var DeleteWatchlistRequest = &sxl4C
+var DeleteWatchlistRequest_DomainId = &sB0So
+var DeleteWatchlistRequest_WatchlistId = &s9kAA
+
+var DescribeDomainRequest = &sAFsI
+var DescribeDomainRequest_DomainId = &sbyzb
+
+var DescribeDomainResponse = &sTXYx
+var DescribeDomainResponse_Domain = &s60Qe
+
+var DescribeFraudsterRequest = &s6NDM
+var DescribeFraudsterRequest_DomainId = &sJld6
+var DescribeFraudsterRequest_FraudsterId = &s29qh
+
+var DescribeFraudsterResponse = &s7a3O
+var DescribeFraudsterResponse_Fraudster = &sDKUW
+
+var DescribeFraudsterRegistrationJobRequest = &sQsv2
+var DescribeFraudsterRegistrationJobRequest_DomainId = &szhtr
+var DescribeFraudsterRegistrationJobRequest_JobId = &s4yVx
+
+var DescribeFraudsterRegistrationJobResponse = &sxozA
+var DescribeFraudsterRegistrationJobResponse_Job = &sg7uf
+
+var DescribeSpeakerEnrollmentJobRequest = &sVcTA
+var DescribeSpeakerEnrollmentJobRequest_DomainId = &sToW7
+var DescribeSpeakerEnrollmentJobRequest_JobId = &sLvRn
+
+var DescribeSpeakerEnrollmentJobResponse = &slBPn
+var DescribeSpeakerEnrollmentJobResponse_Job = &spDaG
+
+var DescribeSpeakerRequest = &soQGk
+var DescribeSpeakerRequest_DomainId = &sAD2K
+var DescribeSpeakerRequest_SpeakerId = &s2vqk
+
+var DescribeSpeakerResponse = &snTvO
+var DescribeSpeakerResponse_Speaker = &ssEGp
+
+var DescribeWatchlistRequest = &sqHWk
+var DescribeWatchlistRequest_DomainId = &sJ3Sh
+var DescribeWatchlistRequest_WatchlistId = &sDJ6N
+
+var DescribeWatchlistResponse = &segHq
+var DescribeWatchlistResponse_Watchlist = &slAIr
+
+var DisassociateFraudsterRequest = &sre6s
+var DisassociateFraudsterRequest_DomainId = &sYyqn
+var DisassociateFraudsterRequest_WatchlistId = &sG5He
+var DisassociateFraudsterRequest_FraudsterId = &sgnZG
+
+var DisassociateFraudsterResponse = &s1LwF
+var DisassociateFraudsterResponse_Fraudster = &sQnLY
+
+var EvaluateSessionRequest = &st4mw
+var EvaluateSessionRequest_DomainId = &sEgVQ
+var EvaluateSessionRequest_SessionNameOrId = &sRkZV
+
+var EvaluateSessionResponse = &sQlhO
+var EvaluateSessionResponse_DomainId = &s400c
+var EvaluateSessionResponse_SessionId = &sYKeT
+var EvaluateSessionResponse_SessionName = &s9QOY
+var EvaluateSessionResponse_StreamingStatus = &sSDZF
+var EvaluateSessionResponse_AuthenticationResult = &sPae9
+var EvaluateSessionResponse_FraudDetectionResult = &sUMhG
+
+var ListDomainsRequest = &sigLE
+var ListDomainsRequest_MaxResults = &sFm5m
+var ListDomainsRequest_NextToken = &saNao
+
+var ListDomainsResponse = &sVsng
+var ListDomainsResponse_DomainSummaries = &sbA4Q
+var ListDomainsResponse_NextToken = &sB1eg
+
+var ListFraudsterRegistrationJobsRequest = &s3l7r
+var ListFraudsterRegistrationJobsRequest_DomainId = &scXMF
+var ListFraudsterRegistrationJobsRequest_JobStatus = &sWwP3
+var ListFraudsterRegistrationJobsRequest_MaxResults = &sz9yV
+var ListFraudsterRegistrationJobsRequest_NextToken = &sEueI
+
+var ListFraudsterRegistrationJobsResponse = &sbZK9
+var ListFraudsterRegistrationJobsResponse_JobSummaries = &shayX
+var ListFraudsterRegistrationJobsResponse_NextToken = &so7ot
+
+var ListFraudstersRequest = &su5Be
+var ListFraudstersRequest_DomainId = &s8nkY
+var ListFraudstersRequest_WatchlistId = &sjyaw
+var ListFraudstersRequest_MaxResults = &s4kFQ
+var ListFraudstersRequest_NextToken = &sz5Eq
+
+var ListFraudstersResponse = &sr8cv
+var ListFraudstersResponse_FraudsterSummaries = &smDT0
+var ListFraudstersResponse_NextToken = &sMtHg
+
+var ListSpeakerEnrollmentJobsRequest = &sJCa1
+var ListSpeakerEnrollmentJobsRequest_DomainId = &seGUl
+var ListSpeakerEnrollmentJobsRequest_JobStatus = &spgsK
+var ListSpeakerEnrollmentJobsRequest_MaxResults = &snMRG
+var ListSpeakerEnrollmentJobsRequest_NextToken = &sSAA3
+
+var ListSpeakerEnrollmentJobsResponse = &sVbzx
+var ListSpeakerEnrollmentJobsResponse_JobSummaries = &sZCRV
+var ListSpeakerEnrollmentJobsResponse_NextToken = &sMsGp
+
+var ListSpeakersRequest = &sWsMb
+var ListSpeakersRequest_DomainId = &sYuQZ
+var ListSpeakersRequest_MaxResults = &s7vkg
+var ListSpeakersRequest_NextToken = &sRBs4
+
+var ListSpeakersResponse = &socBo
+var ListSpeakersResponse_SpeakerSummaries = &sS3zx
+var ListSpeakersResponse_NextToken = &sLMlg
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListWatchlistsRequest = &sUOlK
+var ListWatchlistsRequest_DomainId = &sAqc4
+var ListWatchlistsRequest_MaxResults = &swBxj
+var ListWatchlistsRequest_NextToken = &saUpF
+
+var ListWatchlistsResponse = &snF0P
+var ListWatchlistsResponse_WatchlistSummaries = &ss6AE
+var ListWatchlistsResponse_NextToken = &sCmxJ
+
+var OptOutSpeakerRequest = &sF3Ju
+var OptOutSpeakerRequest_DomainId = &smTPZ
+var OptOutSpeakerRequest_SpeakerId = &sBdlz
+
+var OptOutSpeakerResponse = &sViPi
+var OptOutSpeakerResponse_Speaker = &sy2dz
+
+var StartFraudsterRegistrationJobRequest = &ssL8i
+var StartFraudsterRegistrationJobRequest_ClientToken = &s7PZB
+var StartFraudsterRegistrationJobRequest_JobName = &sA0of
+var StartFraudsterRegistrationJobRequest_DomainId = &stxAt
+var StartFraudsterRegistrationJobRequest_DataAccessRoleArn = &sCans
+var StartFraudsterRegistrationJobRequest_RegistrationConfig = &sNxC0
+var StartFraudsterRegistrationJobRequest_InputDataConfig = &scomB
+var StartFraudsterRegistrationJobRequest_OutputDataConfig = &s1JsA
+
+var StartFraudsterRegistrationJobResponse = &sP7Fg
+var StartFraudsterRegistrationJobResponse_Job = &snJlb
+
+var StartSpeakerEnrollmentJobRequest = &svAF3
+var StartSpeakerEnrollmentJobRequest_ClientToken = &smSws
+var StartSpeakerEnrollmentJobRequest_JobName = &shV45
+var StartSpeakerEnrollmentJobRequest_DomainId = &svxKq
+var StartSpeakerEnrollmentJobRequest_DataAccessRoleArn = &skAkU
+var StartSpeakerEnrollmentJobRequest_EnrollmentConfig = &s8Ify
+var StartSpeakerEnrollmentJobRequest_InputDataConfig = &sQtAD
+var StartSpeakerEnrollmentJobRequest_OutputDataConfig = &swRf5
+
+var StartSpeakerEnrollmentJobResponse = &sVkc7
+var StartSpeakerEnrollmentJobResponse_Job = &sKnPF
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDomainRequest = &sWHqc
+var UpdateDomainRequest_DomainId = &s7KYe
+var UpdateDomainRequest_Name = &srSiN
+var UpdateDomainRequest_Description = &swPab
+var UpdateDomainRequest_ServerSideEncryptionConfiguration = &sNt0b
+
+var UpdateDomainResponse = &shqMc
+var UpdateDomainResponse_Domain = &sh8g0
+
+var UpdateWatchlistRequest = &sTxNr
+var UpdateWatchlistRequest_DomainId = &soRPI
+var UpdateWatchlistRequest_WatchlistId = &sIm6i
+var UpdateWatchlistRequest_Name = &sleE7
+var UpdateWatchlistRequest_Description = &ssvst
+
+var UpdateWatchlistResponse = &s4Z33
+var UpdateWatchlistResponse_Watchlist = &s5l4j
+
+var VoiceID = &smithy.ServiceSchema{Schema: &sgNlr, Version: "2021-09-27"}

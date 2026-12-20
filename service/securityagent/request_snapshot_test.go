@@ -402,6 +402,76 @@ func TestCheckRequestSnapshot_BatchDeleteThreatModels(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_BatchDisassociateFindingIssue(t *testing.T) {
+	input := &BatchDisassociateFindingIssueInput{
+		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
+		PentestJobId:    ptr.String("__PentestJobId__"),
+		CodeReviewJobId: ptr.String("__CodeReviewJobId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDisassociateFindingIssue(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDisassociateFindingIssue"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchExportFindings(t *testing.T) {
+	input := &BatchExportFindingsInput{
+		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
+		PentestJobId:    ptr.String("__PentestJobId__"),
+		CodeReviewJobId: ptr.String("__CodeReviewJobId__"),
+		IssueDestination: &types.IssueDestination{
+			IntegrationId: ptr.String("__IntegrationId__"),
+			ProjectKey:    ptr.String("__ProjectKey__"),
+		},
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchExportFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchExportFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchGetAgentSpaces(t *testing.T) {
 	input := &BatchGetAgentSpacesInput{
 		AgentSpaceIds: []string{
@@ -1119,6 +1189,24 @@ func TestCheckRequestSnapshot_CreateCodeReview(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ServiceRole: ptr.String("__ServiceRole__"),
 		LogConfig: &types.CloudWatchLog{
@@ -1356,6 +1444,24 @@ func TestCheckRequestSnapshot_CreatePentest(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ExcludeRiskTypes: []types.RiskType{
 			types.RiskType("CROSS_SITE_SCRIPTING"),
@@ -1402,6 +1508,7 @@ func TestCheckRequestSnapshot_CreatePentest(t *testing.T) {
 			},
 		},
 		CodeRemediationStrategy: types.CodeRemediationStrategy("AUTOMATIC"),
+		CleanUpStrategy:         types.CleanUpStrategy("BEST_EFFORT_DELETE"),
 		DisableManagedSkills: []types.SkillType{
 			types.SkillType("FINDING_PERSONALIZATION"),
 			types.SkillType("FINDING_PERSONALIZATION"),
@@ -1443,6 +1550,9 @@ func TestCheckRequestSnapshot_CreatePentest(t *testing.T) {
 		},
 		CicdConfiguration: &types.CiCdConfiguration{
 			Enabled: ptr.Bool(true),
+		},
+		TestScope: &types.TestScope{
+			Type: types.TestScopeType("WEB_APP"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1739,6 +1849,24 @@ func TestCheckRequestSnapshot_CreateThreatModel(t *testing.T) {
 				{
 					Source: &types.CaCertificateSourceMemberInlinePem{
 						Value: "__CaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
 					},
 				},
 			},
@@ -2195,7 +2323,11 @@ func TestCheckRequestSnapshot_ImportSecurityRequirements(t *testing.T) {
 
 func TestCheckRequestSnapshot_InitiateProviderRegistration(t *testing.T) {
 	input := &InitiateProviderRegistrationInput{
-		Provider: types.Provider("GITHUB"),
+		Provider:         types.Provider("GITHUB"),
+		TargetUrl:        ptr.String("__TargetUrl__"),
+		OrganizationName: ptr.String("__OrganizationName__"),
+		ClientId:         ptr.String("__ClientId__"),
+		ClientSecret:     ptr.String("__ClientSecret__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2942,6 +3074,101 @@ func TestCheckRequestSnapshot_ListThreats(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ResumePentestJob(t *testing.T) {
+	input := &ResumePentestJobInput{
+		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		PentestJobId: ptr.String("__PentestJobId__"),
+		Actors: []types.Actor{
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Uris: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Authentication: &types.Authentication{
+					ProviderType: types.AuthenticationProviderType("SECRETS_MANAGER"),
+					Value:        ptr.String("__Value__"),
+				},
+				Description:          ptr.String("__Description__"),
+				EnableEmailMfa:       ptr.Bool(true),
+				MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+			},
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Uris: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Authentication: &types.Authentication{
+					ProviderType: types.AuthenticationProviderType("SECRETS_MANAGER"),
+					Value:        ptr.String("__Value__"),
+				},
+				Description:          ptr.String("__Description__"),
+				EnableEmailMfa:       ptr.Bool(true),
+				MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+			},
+		},
+		NetworkTrafficConfig: &types.NetworkTrafficConfig{
+			Rules: []types.NetworkTrafficRule{
+				{
+					Effect:                 types.NetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.NetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.NetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.NetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.CustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		VpcConfig: &types.VpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours:          ptr.Float64(1.0),
+		CopyConfigFromPentest: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResumePentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResumePentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StartCodeRemediation(t *testing.T) {
 	input := &StartCodeRemediationInput{
 		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
@@ -3115,6 +3342,7 @@ func TestCheckRequestSnapshot_StopPentestJob(t *testing.T) {
 	input := &StopPentestJobInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
 		PentestJobId: ptr.String("__PentestJobId__"),
+		Pause:        ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3434,6 +3662,24 @@ func TestCheckRequestSnapshot_UpdateCodeReview(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ServiceRole: ptr.String("__ServiceRole__"),
 		LogConfig: &types.CloudWatchLog{
@@ -3552,6 +3798,56 @@ func TestCheckRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 				},
 				Capabilities: &types.ProviderResourceCapabilitiesMemberGithub{
 					Value: types.GitHubResourceCapabilities{
+						TriggerFilterGroups: []types.TriggerFilterGroup{
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+						},
 						LeaveComments: ptr.Bool(true),
 						RemediateCode: ptr.Bool(true),
 					},
@@ -3566,6 +3862,56 @@ func TestCheckRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 				},
 				Capabilities: &types.ProviderResourceCapabilitiesMemberGithub{
 					Value: types.GitHubResourceCapabilities{
+						TriggerFilterGroups: []types.TriggerFilterGroup{
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+						},
 						LeaveComments: ptr.Bool(true),
 						RemediateCode: ptr.Bool(true),
 					},
@@ -3592,6 +3938,34 @@ func TestCheckRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegratedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateIntegration(t *testing.T) {
+	input := &UpdateIntegrationInput{
+		IntegrationId: ptr.String("__IntegrationId__"),
+		WebhookAction: types.WebhookAction("CREATE_IF_ABSENT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateIntegration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3690,6 +4064,24 @@ func TestCheckRequestSnapshot_UpdatePentest(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ExcludeRiskTypes: []types.RiskType{
 			types.RiskType("CROSS_SITE_SCRIPTING"),
@@ -3736,6 +4128,7 @@ func TestCheckRequestSnapshot_UpdatePentest(t *testing.T) {
 			},
 		},
 		CodeRemediationStrategy: types.CodeRemediationStrategy("AUTOMATIC"),
+		CleanUpStrategy:         types.CleanUpStrategy("BEST_EFFORT_DELETE"),
 		DisableManagedSkills: []types.SkillType{
 			types.SkillType("FINDING_PERSONALIZATION"),
 			types.SkillType("FINDING_PERSONALIZATION"),
@@ -3777,6 +4170,9 @@ func TestCheckRequestSnapshot_UpdatePentest(t *testing.T) {
 		},
 		CicdConfiguration: &types.CiCdConfiguration{
 			Enabled: ptr.Bool(true),
+		},
+		TestScope: &types.TestScope{
+			Type: types.TestScopeType("WEB_APP"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -4041,6 +4437,24 @@ func TestCheckRequestSnapshot_UpdateThreatModel(t *testing.T) {
 				{
 					Source: &types.CaCertificateSourceMemberInlinePem{
 						Value: "__CaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
 					},
 				},
 			},
@@ -4317,6 +4731,76 @@ func TestUpdateRequestSnapshot_BatchDeleteThreatModels(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDeleteThreatModels"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchDisassociateFindingIssue(t *testing.T) {
+	input := &BatchDisassociateFindingIssueInput{
+		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
+		PentestJobId:    ptr.String("__PentestJobId__"),
+		CodeReviewJobId: ptr.String("__CodeReviewJobId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDisassociateFindingIssue(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDisassociateFindingIssue"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchExportFindings(t *testing.T) {
+	input := &BatchExportFindingsInput{
+		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
+		PentestJobId:    ptr.String("__PentestJobId__"),
+		CodeReviewJobId: ptr.String("__CodeReviewJobId__"),
+		IssueDestination: &types.IssueDestination{
+			IntegrationId: ptr.String("__IntegrationId__"),
+			ProjectKey:    ptr.String("__ProjectKey__"),
+		},
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchExportFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchExportFindings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5038,6 +5522,24 @@ func TestUpdateRequestSnapshot_CreateCodeReview(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ServiceRole: ptr.String("__ServiceRole__"),
 		LogConfig: &types.CloudWatchLog{
@@ -5275,6 +5777,24 @@ func TestUpdateRequestSnapshot_CreatePentest(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ExcludeRiskTypes: []types.RiskType{
 			types.RiskType("CROSS_SITE_SCRIPTING"),
@@ -5321,6 +5841,7 @@ func TestUpdateRequestSnapshot_CreatePentest(t *testing.T) {
 			},
 		},
 		CodeRemediationStrategy: types.CodeRemediationStrategy("AUTOMATIC"),
+		CleanUpStrategy:         types.CleanUpStrategy("BEST_EFFORT_DELETE"),
 		DisableManagedSkills: []types.SkillType{
 			types.SkillType("FINDING_PERSONALIZATION"),
 			types.SkillType("FINDING_PERSONALIZATION"),
@@ -5362,6 +5883,9 @@ func TestUpdateRequestSnapshot_CreatePentest(t *testing.T) {
 		},
 		CicdConfiguration: &types.CiCdConfiguration{
 			Enabled: ptr.Bool(true),
+		},
+		TestScope: &types.TestScope{
+			Type: types.TestScopeType("WEB_APP"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -5658,6 +6182,24 @@ func TestUpdateRequestSnapshot_CreateThreatModel(t *testing.T) {
 				{
 					Source: &types.CaCertificateSourceMemberInlinePem{
 						Value: "__CaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
 					},
 				},
 			},
@@ -6114,7 +6656,11 @@ func TestUpdateRequestSnapshot_ImportSecurityRequirements(t *testing.T) {
 
 func TestUpdateRequestSnapshot_InitiateProviderRegistration(t *testing.T) {
 	input := &InitiateProviderRegistrationInput{
-		Provider: types.Provider("GITHUB"),
+		Provider:         types.Provider("GITHUB"),
+		TargetUrl:        ptr.String("__TargetUrl__"),
+		OrganizationName: ptr.String("__OrganizationName__"),
+		ClientId:         ptr.String("__ClientId__"),
+		ClientSecret:     ptr.String("__ClientSecret__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6861,6 +7407,101 @@ func TestUpdateRequestSnapshot_ListThreats(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ResumePentestJob(t *testing.T) {
+	input := &ResumePentestJobInput{
+		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		PentestJobId: ptr.String("__PentestJobId__"),
+		Actors: []types.Actor{
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Uris: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Authentication: &types.Authentication{
+					ProviderType: types.AuthenticationProviderType("SECRETS_MANAGER"),
+					Value:        ptr.String("__Value__"),
+				},
+				Description:          ptr.String("__Description__"),
+				EnableEmailMfa:       ptr.Bool(true),
+				MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+			},
+			{
+				Identifier: ptr.String("__Identifier__"),
+				Uris: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Authentication: &types.Authentication{
+					ProviderType: types.AuthenticationProviderType("SECRETS_MANAGER"),
+					Value:        ptr.String("__Value__"),
+				},
+				Description:          ptr.String("__Description__"),
+				EnableEmailMfa:       ptr.Bool(true),
+				MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+			},
+		},
+		NetworkTrafficConfig: &types.NetworkTrafficConfig{
+			Rules: []types.NetworkTrafficRule{
+				{
+					Effect:                 types.NetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.NetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.NetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.NetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.CustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		VpcConfig: &types.VpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours:          ptr.Float64(1.0),
+		CopyConfigFromPentest: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResumePentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResumePentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StartCodeRemediation(t *testing.T) {
 	input := &StartCodeRemediationInput{
 		AgentSpaceId:    ptr.String("__AgentSpaceId__"),
@@ -7034,6 +7675,7 @@ func TestUpdateRequestSnapshot_StopPentestJob(t *testing.T) {
 	input := &StopPentestJobInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
 		PentestJobId: ptr.String("__PentestJobId__"),
+		Pause:        ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7353,6 +7995,24 @@ func TestUpdateRequestSnapshot_UpdateCodeReview(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ServiceRole: ptr.String("__ServiceRole__"),
 		LogConfig: &types.CloudWatchLog{
@@ -7471,6 +8131,56 @@ func TestUpdateRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 				},
 				Capabilities: &types.ProviderResourceCapabilitiesMemberGithub{
 					Value: types.GitHubResourceCapabilities{
+						TriggerFilterGroups: []types.TriggerFilterGroup{
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+						},
 						LeaveComments: ptr.Bool(true),
 						RemediateCode: ptr.Bool(true),
 					},
@@ -7485,6 +8195,56 @@ func TestUpdateRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 				},
 				Capabilities: &types.ProviderResourceCapabilitiesMemberGithub{
 					Value: types.GitHubResourceCapabilities{
+						TriggerFilterGroups: []types.TriggerFilterGroup{
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+							{
+								Events: []types.TriggerEvent{
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+									types.TriggerEvent("PULL_REQUEST_READY_FOR_REVIEW"),
+								},
+								Filters: []types.TriggerFilter{
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+									{
+										Type: types.TriggerFilterType("TARGET_BRANCH"),
+										Patterns: []string{
+											"__Member__",
+											"__Member__",
+										},
+										MatchMode: types.TriggerFilterMatchMode("INCLUDE"),
+									},
+								},
+							},
+						},
 						LeaveComments: ptr.Bool(true),
 						RemediateCode: ptr.Bool(true),
 					},
@@ -7511,6 +8271,34 @@ func TestUpdateRequestSnapshot_UpdateIntegratedResources(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegratedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateIntegration(t *testing.T) {
+	input := &UpdateIntegrationInput{
+		IntegrationId: ptr.String("__IntegrationId__"),
+		WebhookAction: types.WebhookAction("CREATE_IF_ABSENT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateIntegration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7609,6 +8397,24 @@ func TestUpdateRequestSnapshot_UpdatePentest(t *testing.T) {
 					},
 				},
 			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
 		},
 		ExcludeRiskTypes: []types.RiskType{
 			types.RiskType("CROSS_SITE_SCRIPTING"),
@@ -7655,6 +8461,7 @@ func TestUpdateRequestSnapshot_UpdatePentest(t *testing.T) {
 			},
 		},
 		CodeRemediationStrategy: types.CodeRemediationStrategy("AUTOMATIC"),
+		CleanUpStrategy:         types.CleanUpStrategy("BEST_EFFORT_DELETE"),
 		DisableManagedSkills: []types.SkillType{
 			types.SkillType("FINDING_PERSONALIZATION"),
 			types.SkillType("FINDING_PERSONALIZATION"),
@@ -7696,6 +8503,9 @@ func TestUpdateRequestSnapshot_UpdatePentest(t *testing.T) {
 		},
 		CicdConfiguration: &types.CiCdConfiguration{
 			Enabled: ptr.Bool(true),
+		},
+		TestScope: &types.TestScope{
+			Type: types.TestScopeType("WEB_APP"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -7960,6 +8770,24 @@ func TestUpdateRequestSnapshot_UpdateThreatModel(t *testing.T) {
 				{
 					Source: &types.CaCertificateSourceMemberInlinePem{
 						Value: "__CaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.ClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
 					},
 				},
 			},

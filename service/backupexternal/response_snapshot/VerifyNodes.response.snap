@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"VerifiedNodes":[{"NodeArn":"__NodeArn__","NodeManagementStatus":"PENDING_VERIFICATION"},{"NodeArn":"__NodeArn__","NodeManagementStatus":"PENDING_VERIFICATION"}]}

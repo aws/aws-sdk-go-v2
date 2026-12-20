@@ -58,7 +58,9 @@ func (v *PutResourceSetInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ResourceSet.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.PutResourceSetRequest_TagList, v.TagList)
+	if v.TagList != nil {
+		serializeTagList(s, schemas.PutResourceSetRequest_TagList, v.TagList)
+	}
 }
 
 type PutResourceSetOutput struct {
@@ -123,6 +125,9 @@ func (c *Client) addOperationPutResourceSetMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

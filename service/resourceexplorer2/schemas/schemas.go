@@ -4,1605 +4,1450 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateDefaultView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AssociateDefaultView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/AssociateDefaultView",
-	Code: 200})
-
-var BatchGetView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "BatchGetView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/BatchGetView",
-	Code: 200})
-
-var CreateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateIndex",
-	Code: 200})
-
-var CreateResourceExplorerSetup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateResourceExplorerSetup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateResourceExplorerSetup",
-	Code: 200})
-
-var CreateView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateView",
-	Code: 200})
-
-var DeleteIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteIndex",
-	Code: 200})
-
-var DeleteResourceExplorerSetup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteResourceExplorerSetup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteResourceExplorerSetup",
-	Code: 200})
-
-var DeleteView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteView",
-	Code: 200})
-
-var DisassociateDefaultView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DisassociateDefaultView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DisassociateDefaultView",
-	Code: 200})
-
-var GetAccountLevelServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetAccountLevelServiceConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetAccountLevelServiceConfiguration",
-	Code: 200})
-
-var GetDefaultView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetDefaultView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetDefaultView",
-	Code: 200})
-
-var GetIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetIndex",
-	Code: 200})
-
-var GetManagedView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetManagedView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetManagedView",
-	Code: 200})
-
-var GetResourceExplorerSetup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetResourceExplorerSetup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetResourceExplorerSetup",
-	Code: 200})
-
-var GetServiceIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetServiceIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetServiceIndex",
-	Code: 200})
-
-var GetServiceView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetServiceView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetServiceView",
-	Code: 200})
-
-var GetView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetView",
-	Code: 200})
-
-var ListIndexes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListIndexes",
-	Code: 200})
-
-var ListIndexesForMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexesForMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListIndexesForMembers",
-	Code: 200})
-
-var ListManagedViews = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListManagedViews",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListManagedViews",
-	Code: 200})
-
-var ListResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListResources",
-	Code: 200})
-
-var ListServiceIndexes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceIndexes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListServiceIndexes",
-	Code: 200})
-
-var ListServiceViews = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceViews",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListServiceViews",
-	Code: 200})
-
-var ListStreamingAccessForServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListStreamingAccessForServices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListStreamingAccessForServices",
-	Code: 200})
-
-var ListSupportedResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListSupportedResourceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListSupportedResourceTypes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListViews = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListViews",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListViews",
-	Code: 200})
-
-var Search = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "Search",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/Search",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateIndexType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateIndexType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateIndexType",
-	Code: 200})
-
-var UpdateView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateView",
-	Code: 200})
-
-var _ResourceExplorer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceExplorer",
-}, smithy.ShapeTypeService, 0)
-
-var ResourceExplorer = smithy.NewServiceSchema(_ResourceExplorer, "2022-07-28")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var _AWSServiceAccessStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AWSServiceAccessStatus",
-}, smithy.ShapeTypeString, 0)
-
-var BatchGetViewError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "BatchGetViewError",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetViewError_ViewArn *smithy.Schema
-
-var BatchGetViewError_ErrorMessage *smithy.Schema
-
-var _BatchGetViewErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "BatchGetViewErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetViewErrors_member *smithy.Schema
-
-var _CFNResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CFNResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _CFNResourceTypeList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_Code *smithy.Schema
-
-var ErrorDetails_Message *smithy.Schema
-
-var IncludedProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IncludedProperty",
-}, smithy.ShapeTypeStructure, 1)
-var IncludedProperty_Name *smithy.Schema
-
-var _IncludedPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IncludedPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _IncludedPropertyList_member *smithy.Schema
-
-var Index = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "Index",
-}, smithy.ShapeTypeStructure, 3)
-var Index_Region *smithy.Schema
-
-var Index_Arn *smithy.Schema
-
-var Index_Type *smithy.Schema
-
-var _IndexList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IndexList",
-}, smithy.ShapeTypeList, 1)
-var _IndexList_member *smithy.Schema
-
-var _IndexState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IndexState",
-}, smithy.ShapeTypeString, 0)
-
-var IndexStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IndexStatus",
-}, smithy.ShapeTypeStructure, 3)
-var IndexStatus_Status *smithy.Schema
-
-var IndexStatus_Index *smithy.Schema
-
-var IndexStatus_ErrorDetails *smithy.Schema
-
-var _IndexType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "IndexType",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var ManagedView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ManagedView",
-}, smithy.ShapeTypeStructure, 10)
-var ManagedView_ManagedViewArn *smithy.Schema
-
-var ManagedView_ManagedViewName *smithy.Schema
-
-var ManagedView_TrustedService *smithy.Schema
-
-var ManagedView_LastUpdatedAt *smithy.Schema
-
-var ManagedView_Owner *smithy.Schema
-
-var ManagedView_Scope *smithy.Schema
-
-var ManagedView_IncludedProperties *smithy.Schema
-
-var ManagedView_Filters *smithy.Schema
-
-var ManagedView_ResourcePolicy *smithy.Schema
-
-var ManagedView_Version *smithy.Schema
-
-var _ManagedViewArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ManagedViewArnList",
-}, smithy.ShapeTypeList, 1)
-var _ManagedViewArnList_member *smithy.Schema
-
-var MemberIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "MemberIndex",
-}, smithy.ShapeTypeStructure, 4)
-var MemberIndex_AccountId *smithy.Schema
-
-var MemberIndex_Region *smithy.Schema
-
-var MemberIndex_Arn *smithy.Schema
-
-var MemberIndex_Type *smithy.Schema
-
-var _MemberIndexList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "MemberIndexList",
-}, smithy.ShapeTypeList, 1)
-var _MemberIndexList_member *smithy.Schema
-
-var _OperationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "OperationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var OrgConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "OrgConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OrgConfiguration_AWSServiceAccessStatus *smithy.Schema
-
-var OrgConfiguration_ServiceLinkedRole *smithy.Schema
-
-var _QueryString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "QueryString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _RecorderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "RecorderType",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "RegionList",
-}, smithy.ShapeTypeList, 1)
-var _RegionList_member *smithy.Schema
-
-var RegionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "RegionStatus",
-}, smithy.ShapeTypeStructure, 3)
-var RegionStatus_Region *smithy.Schema
-
-var RegionStatus_Index *smithy.Schema
-
-var RegionStatus_View *smithy.Schema
-
-var _RegionStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "RegionStatusList",
-}, smithy.ShapeTypeList, 1)
-var _RegionStatusList_member *smithy.Schema
-
-var Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "Resource",
-}, smithy.ShapeTypeStructure, 8)
-var Resource_Arn *smithy.Schema
-
-var Resource_OwningAccountId *smithy.Schema
-
-var Resource_Region *smithy.Schema
-
-var Resource_ResourceType *smithy.Schema
-
-var Resource_Service *smithy.Schema
-
-var Resource_CfnResourceType *smithy.Schema
-
-var Resource_LastReportedAt *smithy.Schema
-
-var Resource_Properties *smithy.Schema
-
-var ResourceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceCount",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceCount_TotalResources *smithy.Schema
-
-var ResourceCount_Complete *smithy.Schema
-
-var _ResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceProperty",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceProperty_Name *smithy.Schema
-
-var ResourceProperty_LastReportedAt *smithy.Schema
-
-var ResourceProperty_Data *smithy.Schema
-
-var _ResourcePropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourcePropertyList",
-}, smithy.ShapeTypeList, 1)
-var _ResourcePropertyList_member *smithy.Schema
-
-var _ResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTypeList_member *smithy.Schema
-
-var SearchFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "SearchFilter",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var SearchFilter_FilterString *smithy.Schema
-
-var ServiceLinkedRecorderInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ServiceLinkedRecorderInfo",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceLinkedRecorderInfo_ServicePrincipal *smithy.Schema
-
-var ServiceLinkedRecorderInfo_RecorderName *smithy.Schema
-
-var ServiceLinkedRecorderInfo_RecorderType *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_Name *smithy.Schema
-
-var ServiceQuotaExceededException_Value *smithy.Schema
-
-var ServiceView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ServiceView",
-}, smithy.ShapeTypeStructure, 7)
-var ServiceView_ServiceViewArn *smithy.Schema
-
-var ServiceView_ServiceViewName *smithy.Schema
-
-var ServiceView_Filters *smithy.Schema
-
-var ServiceView_IncludedProperties *smithy.Schema
-
-var ServiceView_StreamingAccessForService *smithy.Schema
-
-var ServiceView_ScopeType *smithy.Schema
-
-var ServiceView_ServiceLinkedRecorder *smithy.Schema
-
-var _ServiceViewArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ServiceViewArnList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceViewArnList_member *smithy.Schema
-
-var _ServiceViewName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ServiceViewName",
-}, smithy.ShapeTypeString, 0)
-
-var StreamingAccessDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "StreamingAccessDetails",
-}, smithy.ShapeTypeStructure, 2)
-var StreamingAccessDetails_ServicePrincipal *smithy.Schema
-
-var StreamingAccessDetails_CreatedAt *smithy.Schema
-
-var _StreamingAccessDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "StreamingAccessDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _StreamingAccessDetailsList_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _StringList_member *smithy.Schema
-
-var SupportedResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "SupportedResourceType",
-}, smithy.ShapeTypeStructure, 3)
-var SupportedResourceType_Service *smithy.Schema
-
-var SupportedResourceType_ResourceType *smithy.Schema
-
-var SupportedResourceType_CFNResourceTypes *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_Message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_FieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_ValidationIssue *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var View = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "View",
-}, smithy.ShapeTypeStructure, 7)
-var View_ViewArn *smithy.Schema
-
-var View_ViewName *smithy.Schema
-
-var View_Owner *smithy.Schema
-
-var View_LastUpdatedAt *smithy.Schema
-
-var View_Scope *smithy.Schema
-
-var View_IncludedProperties *smithy.Schema
-
-var View_Filters *smithy.Schema
-
-var _ViewArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ViewArnList",
-}, smithy.ShapeTypeList, 1)
-var _ViewArnList_member *smithy.Schema
-
-var _ViewList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ViewList",
-}, smithy.ShapeTypeList, 1)
-var _ViewList_member *smithy.Schema
-
-var _ViewName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ViewName",
-}, smithy.ShapeTypeString, 0)
-
-var ViewStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ViewStatus",
-}, smithy.ShapeTypeStructure, 3)
-var ViewStatus_Status *smithy.Schema
-
-var ViewStatus_View *smithy.Schema
-
-var ViewStatus_ErrorDetails *smithy.Schema
-
-var AssociateDefaultViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AssociateDefaultViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateDefaultViewInput_ViewArn *smithy.Schema
-
-var AssociateDefaultViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "AssociateDefaultViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateDefaultViewOutput_ViewArn *smithy.Schema
-
-var BatchGetViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "BatchGetViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetViewInput_ViewArns *smithy.Schema
-
-var BatchGetViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "BatchGetViewOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetViewOutput_Views *smithy.Schema
-
-var BatchGetViewOutput_Errors *smithy.Schema
-
-var CreateIndexInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateIndexInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateIndexInput_ClientToken *smithy.Schema
-
-var CreateIndexInput_Tags *smithy.Schema
-
-var CreateIndexOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateIndexOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateIndexOutput_Arn *smithy.Schema
-
-var CreateIndexOutput_State *smithy.Schema
-
-var CreateIndexOutput_CreatedAt *smithy.Schema
-
-var CreateResourceExplorerSetupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateResourceExplorerSetupInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateResourceExplorerSetupInput_RegionList *smithy.Schema
-
-var CreateResourceExplorerSetupInput_AggregatorRegions *smithy.Schema
-
-var CreateResourceExplorerSetupInput_ViewName *smithy.Schema
-
-var CreateResourceExplorerSetupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateResourceExplorerSetupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResourceExplorerSetupOutput_TaskId *smithy.Schema
-
-var CreateViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateViewInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateViewInput_ClientToken *smithy.Schema
-
-var CreateViewInput_ViewName *smithy.Schema
-
-var CreateViewInput_IncludedProperties *smithy.Schema
-
-var CreateViewInput_Scope *smithy.Schema
-
-var CreateViewInput_Filters *smithy.Schema
-
-var CreateViewInput_Tags *smithy.Schema
-
-var CreateViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "CreateViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateViewOutput_View *smithy.Schema
-
-var DeleteIndexInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteIndexInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIndexInput_Arn *smithy.Schema
-
-var DeleteIndexOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteIndexOutput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteIndexOutput_Arn *smithy.Schema
-
-var DeleteIndexOutput_State *smithy.Schema
-
-var DeleteIndexOutput_LastUpdatedAt *smithy.Schema
-
-var DeleteResourceExplorerSetupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteResourceExplorerSetupInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourceExplorerSetupInput_RegionList *smithy.Schema
-
-var DeleteResourceExplorerSetupInput_DeleteInAllRegions *smithy.Schema
-
-var DeleteResourceExplorerSetupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteResourceExplorerSetupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourceExplorerSetupOutput_TaskId *smithy.Schema
-
-var DeleteViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteViewInput_ViewArn *smithy.Schema
-
-var DeleteViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "DeleteViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteViewOutput_ViewArn *smithy.Schema
-
-var GetAccountLevelServiceConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetAccountLevelServiceConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccountLevelServiceConfigurationOutput_OrgConfiguration *smithy.Schema
-
-var GetDefaultViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetDefaultViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDefaultViewOutput_ViewArn *smithy.Schema
-
-var GetIndexOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetIndexOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetIndexOutput_Arn *smithy.Schema
-
-var GetIndexOutput_Type *smithy.Schema
-
-var GetIndexOutput_State *smithy.Schema
-
-var GetIndexOutput_ReplicatingFrom *smithy.Schema
-
-var GetIndexOutput_ReplicatingTo *smithy.Schema
-
-var GetIndexOutput_CreatedAt *smithy.Schema
-
-var GetIndexOutput_LastUpdatedAt *smithy.Schema
-
-var GetIndexOutput_Tags *smithy.Schema
-
-var GetManagedViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetManagedViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetManagedViewInput_ManagedViewArn *smithy.Schema
-
-var GetManagedViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetManagedViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetManagedViewOutput_ManagedView *smithy.Schema
-
-var GetResourceExplorerSetupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetResourceExplorerSetupInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetResourceExplorerSetupInput_TaskId *smithy.Schema
-
-var GetResourceExplorerSetupInput_MaxResults *smithy.Schema
-
-var GetResourceExplorerSetupInput_NextToken *smithy.Schema
-
-var GetResourceExplorerSetupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetResourceExplorerSetupOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceExplorerSetupOutput_Regions *smithy.Schema
-
-var GetResourceExplorerSetupOutput_NextToken *smithy.Schema
-
-var GetServiceIndexOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetServiceIndexOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetServiceIndexOutput_Arn *smithy.Schema
-
-var GetServiceIndexOutput_Type *smithy.Schema
-
-var GetServiceViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetServiceViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceViewInput_ServiceViewArn *smithy.Schema
-
-var GetServiceViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetServiceViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceViewOutput_View *smithy.Schema
-
-var GetViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetViewInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetViewInput_ViewArn *smithy.Schema
-
-var GetViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "GetViewOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetViewOutput_View *smithy.Schema
-
-var GetViewOutput_Tags *smithy.Schema
-
-var ListIndexesForMembersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexesForMembersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListIndexesForMembersInput_AccountIdList *smithy.Schema
-
-var ListIndexesForMembersInput_MaxResults *smithy.Schema
-
-var ListIndexesForMembersInput_NextToken *smithy.Schema
-
-var ListIndexesForMembersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexesForMembersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIndexesForMembersOutput_Indexes *smithy.Schema
-
-var ListIndexesForMembersOutput_NextToken *smithy.Schema
-
-var ListIndexesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListIndexesInput_Type *smithy.Schema
-
-var ListIndexesInput_Regions *smithy.Schema
-
-var ListIndexesInput_MaxResults *smithy.Schema
-
-var ListIndexesInput_NextToken *smithy.Schema
-
-var ListIndexesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListIndexesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIndexesOutput_Indexes *smithy.Schema
-
-var ListIndexesOutput_NextToken *smithy.Schema
-
-var ListManagedViewsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListManagedViewsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListManagedViewsInput_MaxResults *smithy.Schema
-
-var ListManagedViewsInput_NextToken *smithy.Schema
-
-var ListManagedViewsInput_ServicePrincipal *smithy.Schema
-
-var ListManagedViewsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListManagedViewsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListManagedViewsOutput_NextToken *smithy.Schema
-
-var ListManagedViewsOutput_ManagedViews *smithy.Schema
-
-var ListResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListResourcesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListResourcesInput_Filters *smithy.Schema
-
-var ListResourcesInput_MaxResults *smithy.Schema
-
-var ListResourcesInput_ViewArn *smithy.Schema
-
-var ListResourcesInput_NextToken *smithy.Schema
-
-var ListResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListResourcesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourcesOutput_Resources *smithy.Schema
-
-var ListResourcesOutput_NextToken *smithy.Schema
-
-var ListResourcesOutput_ViewArn *smithy.Schema
-
-var ListServiceIndexesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceIndexesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListServiceIndexesInput_Regions *smithy.Schema
-
-var ListServiceIndexesInput_MaxResults *smithy.Schema
-
-var ListServiceIndexesInput_NextToken *smithy.Schema
-
-var ListServiceIndexesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceIndexesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceIndexesOutput_Indexes *smithy.Schema
-
-var ListServiceIndexesOutput_NextToken *smithy.Schema
-
-var ListServiceViewsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceViewsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceViewsInput_MaxResults *smithy.Schema
-
-var ListServiceViewsInput_NextToken *smithy.Schema
-
-var ListServiceViewsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListServiceViewsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceViewsOutput_NextToken *smithy.Schema
-
-var ListServiceViewsOutput_ServiceViews *smithy.Schema
-
-var ListStreamingAccessForServicesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListStreamingAccessForServicesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStreamingAccessForServicesInput_MaxResults *smithy.Schema
-
-var ListStreamingAccessForServicesInput_NextToken *smithy.Schema
-
-var ListStreamingAccessForServicesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListStreamingAccessForServicesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStreamingAccessForServicesOutput_StreamingAccessForServices *smithy.Schema
-
-var ListStreamingAccessForServicesOutput_NextToken *smithy.Schema
-
-var ListSupportedResourceTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListSupportedResourceTypesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSupportedResourceTypesInput_NextToken *smithy.Schema
-
-var ListSupportedResourceTypesInput_MaxResults *smithy.Schema
-
-var ListSupportedResourceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListSupportedResourceTypesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSupportedResourceTypesOutput_ResourceTypes *smithy.Schema
-
-var ListSupportedResourceTypesOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var ListViewsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListViewsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListViewsInput_NextToken *smithy.Schema
-
-var ListViewsInput_MaxResults *smithy.Schema
-
-var ListViewsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "ListViewsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListViewsOutput_Views *smithy.Schema
-
-var ListViewsOutput_NextToken *smithy.Schema
-
-var SearchInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "SearchInput",
-}, smithy.ShapeTypeStructure, 4)
-var SearchInput_QueryString *smithy.Schema
-
-var SearchInput_MaxResults *smithy.Schema
-
-var SearchInput_ViewArn *smithy.Schema
-
-var SearchInput_NextToken *smithy.Schema
-
-var SearchOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "SearchOutput",
-}, smithy.ShapeTypeStructure, 4)
-var SearchOutput_Resources *smithy.Schema
-
-var SearchOutput_NextToken *smithy.Schema
-
-var SearchOutput_ViewArn *smithy.Schema
-
-var SearchOutput_Count *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateIndexTypeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateIndexTypeInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateIndexTypeInput_Arn *smithy.Schema
-
-var UpdateIndexTypeInput_Type *smithy.Schema
-
-var UpdateIndexTypeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateIndexTypeOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateIndexTypeOutput_Arn *smithy.Schema
-
-var UpdateIndexTypeOutput_Type *smithy.Schema
-
-var UpdateIndexTypeOutput_State *smithy.Schema
-
-var UpdateIndexTypeOutput_LastUpdatedAt *smithy.Schema
-
-var UpdateViewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateViewInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateViewInput_ViewArn *smithy.Schema
-
-var UpdateViewInput_IncludedProperties *smithy.Schema
-
-var UpdateViewInput_Filters *smithy.Schema
-
-var UpdateViewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourceexplorer2",
-	Name:      "UpdateViewOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateViewOutput_View *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	BatchGetViewError_ViewArn = BatchGetViewError.AddMember("ViewArn", smithyprelude.String)
-
-	BatchGetViewError_ErrorMessage = BatchGetViewError.AddMember("ErrorMessage", smithyprelude.String)
-
-	_BatchGetViewErrors_member = _BatchGetViewErrors.AddMember("member", BatchGetViewError)
-
-	_CFNResourceTypeList_member = _CFNResourceTypeList.AddMember("member", smithyprelude.String)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	ErrorDetails_Code = ErrorDetails.AddMember("Code", smithyprelude.String)
-
-	ErrorDetails_Message = ErrorDetails.AddMember("Message", smithyprelude.String)
-
-	IncludedProperty_Name = IncludedProperty.AddMember("Name", smithyprelude.String)
-
-	_IncludedPropertyList_member = _IncludedPropertyList.AddMember("member", IncludedProperty)
-
-	Index_Region = Index.AddMember("Region", smithyprelude.String)
-
-	Index_Arn = Index.AddMember("Arn", smithyprelude.String)
-
-	Index_Type = Index.AddMember("Type", _IndexType)
-
-	_IndexList_member = _IndexList.AddMember("member", Index)
-
-	IndexStatus_Status = IndexStatus.AddMember("Status", _OperationStatus)
-
-	IndexStatus_Index = IndexStatus.AddMember("Index", Index)
-
-	IndexStatus_ErrorDetails = IndexStatus.AddMember("ErrorDetails", ErrorDetails)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", smithyprelude.String)
-
-	SearchFilter_FilterString = SearchFilter.AddMember("FilterString", smithyprelude.String)
-
-	ManagedView_ManagedViewArn = ManagedView.AddMember("ManagedViewArn", smithyprelude.String)
-
-	ManagedView_ManagedViewName = ManagedView.AddMember("ManagedViewName", smithyprelude.String)
-
-	ManagedView_TrustedService = ManagedView.AddMember("TrustedService", smithyprelude.String)
-
-	ManagedView_LastUpdatedAt = ManagedView.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ManagedView_Owner = ManagedView.AddMember("Owner", smithyprelude.String)
-
-	ManagedView_Scope = ManagedView.AddMember("Scope", smithyprelude.String)
-
-	ManagedView_IncludedProperties = ManagedView.AddMember("IncludedProperties", _IncludedPropertyList)
-
-	ManagedView_Filters = ManagedView.AddMember("Filters", SearchFilter)
-
-	ManagedView_ResourcePolicy = ManagedView.AddMember("ResourcePolicy", smithyprelude.String)
-
-	ManagedView_Version = ManagedView.AddMember("Version", smithyprelude.String)
-
-	_ManagedViewArnList_member = _ManagedViewArnList.AddMember("member", smithyprelude.String)
-
-	MemberIndex_AccountId = MemberIndex.AddMember("AccountId", smithyprelude.String)
-
-	MemberIndex_Region = MemberIndex.AddMember("Region", smithyprelude.String)
-
-	MemberIndex_Arn = MemberIndex.AddMember("Arn", smithyprelude.String)
-
-	MemberIndex_Type = MemberIndex.AddMember("Type", _IndexType)
-
-	_MemberIndexList_member = _MemberIndexList.AddMember("member", MemberIndex)
-
-	OrgConfiguration_AWSServiceAccessStatus = OrgConfiguration.AddMember("AWSServiceAccessStatus", _AWSServiceAccessStatus)
-
-	OrgConfiguration_ServiceLinkedRole = OrgConfiguration.AddMember("ServiceLinkedRole", smithyprelude.String)
-
-	_RegionList_member = _RegionList.AddMember("member", smithyprelude.String)
-
-	View_ViewArn = View.AddMember("ViewArn", smithyprelude.String)
-
-	View_ViewName = View.AddMember("ViewName", _ViewName)
-
-	View_Owner = View.AddMember("Owner", smithyprelude.String)
-
-	View_LastUpdatedAt = View.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	View_Scope = View.AddMember("Scope", smithyprelude.String)
-
-	View_IncludedProperties = View.AddMember("IncludedProperties", _IncludedPropertyList)
-
-	View_Filters = View.AddMember("Filters", SearchFilter)
-
-	ViewStatus_Status = ViewStatus.AddMember("Status", _OperationStatus)
-
-	ViewStatus_View = ViewStatus.AddMember("View", View)
-
-	ViewStatus_ErrorDetails = ViewStatus.AddMember("ErrorDetails", ErrorDetails)
-
-	RegionStatus_Region = RegionStatus.AddMember("Region", smithyprelude.String)
-
-	RegionStatus_Index = RegionStatus.AddMember("Index", IndexStatus)
-
-	RegionStatus_View = RegionStatus.AddMember("View", ViewStatus)
-
-	_RegionStatusList_member = _RegionStatusList.AddMember("member", RegionStatus)
-
-	ResourceProperty_Name = ResourceProperty.AddMember("Name", smithyprelude.String)
-
-	ResourceProperty_LastReportedAt = ResourceProperty.AddMember("LastReportedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ResourceProperty_Data = ResourceProperty.AddMember("Data", smithyprelude.Document)
-
-	_ResourcePropertyList_member = _ResourcePropertyList.AddMember("member", ResourceProperty)
-
-	Resource_Arn = Resource.AddMember("Arn", smithyprelude.String)
-
-	Resource_OwningAccountId = Resource.AddMember("OwningAccountId", smithyprelude.String)
-
-	Resource_Region = Resource.AddMember("Region", smithyprelude.String)
-
-	Resource_ResourceType = Resource.AddMember("ResourceType", smithyprelude.String)
-
-	Resource_Service = Resource.AddMember("Service", smithyprelude.String)
-
-	Resource_CfnResourceType = Resource.AddMember("CfnResourceType", smithyprelude.String)
-
-	Resource_LastReportedAt = Resource.AddMember("LastReportedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	Resource_Properties = Resource.AddMember("Properties", _ResourcePropertyList)
-
-	ResourceCount_TotalResources = ResourceCount.AddMember("TotalResources", smithyprelude.Long)
-
-	ResourceCount_Complete = ResourceCount.AddMember("Complete", smithyprelude.Boolean)
-
-	_ResourceList_member = _ResourceList.AddMember("member", Resource)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	SupportedResourceType_Service = SupportedResourceType.AddMember("Service", smithyprelude.String)
-
-	SupportedResourceType_ResourceType = SupportedResourceType.AddMember("ResourceType", smithyprelude.String)
-
-	SupportedResourceType_CFNResourceTypes = SupportedResourceType.AddMember("CFNResourceTypes", _CFNResourceTypeList)
-
-	_ResourceTypeList_member = _ResourceTypeList.AddMember("member", SupportedResourceType)
-
-	ServiceLinkedRecorderInfo_ServicePrincipal = ServiceLinkedRecorderInfo.AddMember("ServicePrincipal", smithyprelude.String)
-
-	ServiceLinkedRecorderInfo_RecorderName = ServiceLinkedRecorderInfo.AddMember("RecorderName", smithyprelude.String)
-
-	ServiceLinkedRecorderInfo_RecorderType = ServiceLinkedRecorderInfo.AddMember("RecorderType", _RecorderType)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", smithyprelude.String)
-
-	ServiceQuotaExceededException_Name = ServiceQuotaExceededException.AddMember("Name", smithyprelude.String)
-
-	ServiceQuotaExceededException_Value = ServiceQuotaExceededException.AddMember("Value", smithyprelude.String)
-
-	ServiceView_ServiceViewArn = ServiceView.AddMember("ServiceViewArn", smithyprelude.String)
-
-	ServiceView_ServiceViewName = ServiceView.AddMember("ServiceViewName", _ServiceViewName)
-
-	ServiceView_Filters = ServiceView.AddMember("Filters", SearchFilter)
-
-	ServiceView_IncludedProperties = ServiceView.AddMember("IncludedProperties", _IncludedPropertyList)
-
-	ServiceView_StreamingAccessForService = ServiceView.AddMember("StreamingAccessForService", smithyprelude.String)
-
-	ServiceView_ScopeType = ServiceView.AddMember("ScopeType", smithyprelude.String)
-
-	ServiceView_ServiceLinkedRecorder = ServiceView.AddMember("ServiceLinkedRecorder", ServiceLinkedRecorderInfo)
-
-	_ServiceViewArnList_member = _ServiceViewArnList.AddMember("member", smithyprelude.String)
-
-	StreamingAccessDetails_ServicePrincipal = StreamingAccessDetails.AddMember("ServicePrincipal", smithyprelude.String)
-
-	StreamingAccessDetails_CreatedAt = StreamingAccessDetails.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_StreamingAccessDetailsList_member = _StreamingAccessDetailsList.AddMember("member", StreamingAccessDetails)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_TagMap_key = _TagMap.AddMember("key", smithyprelude.String)
-
-	_TagMap_value = _TagMap.AddMember("value", smithyprelude.String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", smithyprelude.String)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", smithyprelude.String)
-
-	ValidationExceptionField_ValidationIssue = ValidationExceptionField.AddMember("ValidationIssue", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", smithyprelude.String)
-
-	ValidationException_FieldList = ValidationException.AddMember("FieldList", _ValidationExceptionFieldList)
-
-	_ViewArnList_member = _ViewArnList.AddMember("member", smithyprelude.String)
-
-	_ViewList_member = _ViewList.AddMember("member", View)
-
-	AssociateDefaultViewInput_ViewArn = AssociateDefaultViewInput.AddMember("ViewArn", smithyprelude.String)
-
-	AssociateDefaultViewOutput_ViewArn = AssociateDefaultViewOutput.AddMember("ViewArn", smithyprelude.String)
-
-	BatchGetViewInput_ViewArns = BatchGetViewInput.AddMember("ViewArns", _ViewArnList)
-
-	BatchGetViewOutput_Views = BatchGetViewOutput.AddMember("Views", _ViewList)
-
-	BatchGetViewOutput_Errors = BatchGetViewOutput.AddMember("Errors", _BatchGetViewErrors)
-
-	CreateIndexInput_ClientToken = CreateIndexInput.AddMember("ClientToken", smithyprelude.String)
-
-	CreateIndexInput_Tags = CreateIndexInput.AddMember("Tags", _TagMap)
-
-	CreateIndexOutput_Arn = CreateIndexOutput.AddMember("Arn", smithyprelude.String)
-
-	CreateIndexOutput_State = CreateIndexOutput.AddMember("State", _IndexState)
-
-	CreateIndexOutput_CreatedAt = CreateIndexOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CreateResourceExplorerSetupInput_RegionList = CreateResourceExplorerSetupInput.AddMember("RegionList", _RegionList)
-
-	CreateResourceExplorerSetupInput_AggregatorRegions = CreateResourceExplorerSetupInput.AddMember("AggregatorRegions", _RegionList)
-
-	CreateResourceExplorerSetupInput_ViewName = CreateResourceExplorerSetupInput.AddMember("ViewName", smithyprelude.String)
-
-	CreateResourceExplorerSetupOutput_TaskId = CreateResourceExplorerSetupOutput.AddMember("TaskId", smithyprelude.String)
-
-	CreateViewInput_ClientToken = CreateViewInput.AddMember("ClientToken", smithyprelude.String)
-
-	CreateViewInput_ViewName = CreateViewInput.AddMember("ViewName", _ViewName)
-
-	CreateViewInput_IncludedProperties = CreateViewInput.AddMember("IncludedProperties", _IncludedPropertyList)
-
-	CreateViewInput_Scope = CreateViewInput.AddMember("Scope", smithyprelude.String)
-
-	CreateViewInput_Filters = CreateViewInput.AddMember("Filters", SearchFilter)
-
-	CreateViewInput_Tags = CreateViewInput.AddMember("Tags", _TagMap)
-
-	CreateViewOutput_View = CreateViewOutput.AddMember("View", View)
-
-	DeleteIndexInput_Arn = DeleteIndexInput.AddMember("Arn", smithyprelude.String)
-
-	DeleteIndexOutput_Arn = DeleteIndexOutput.AddMember("Arn", smithyprelude.String)
-
-	DeleteIndexOutput_State = DeleteIndexOutput.AddMember("State", _IndexState)
-
-	DeleteIndexOutput_LastUpdatedAt = DeleteIndexOutput.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DeleteResourceExplorerSetupInput_RegionList = DeleteResourceExplorerSetupInput.AddMember("RegionList", _RegionList)
-
-	DeleteResourceExplorerSetupInput_DeleteInAllRegions = DeleteResourceExplorerSetupInput.AddMember("DeleteInAllRegions", smithyprelude.Boolean)
-
-	DeleteResourceExplorerSetupOutput_TaskId = DeleteResourceExplorerSetupOutput.AddMember("TaskId", smithyprelude.String)
-
-	DeleteViewInput_ViewArn = DeleteViewInput.AddMember("ViewArn", smithyprelude.String)
-
-	DeleteViewOutput_ViewArn = DeleteViewOutput.AddMember("ViewArn", smithyprelude.String)
-
-	GetAccountLevelServiceConfigurationOutput_OrgConfiguration = GetAccountLevelServiceConfigurationOutput.AddMember("OrgConfiguration", OrgConfiguration)
-
-	GetDefaultViewOutput_ViewArn = GetDefaultViewOutput.AddMember("ViewArn", smithyprelude.String)
-
-	GetIndexOutput_Arn = GetIndexOutput.AddMember("Arn", smithyprelude.String)
-
-	GetIndexOutput_Type = GetIndexOutput.AddMember("Type", _IndexType)
-
-	GetIndexOutput_State = GetIndexOutput.AddMember("State", _IndexState)
-
-	GetIndexOutput_ReplicatingFrom = GetIndexOutput.AddMember("ReplicatingFrom", _RegionList)
-
-	GetIndexOutput_ReplicatingTo = GetIndexOutput.AddMember("ReplicatingTo", _RegionList)
-
-	GetIndexOutput_CreatedAt = GetIndexOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetIndexOutput_LastUpdatedAt = GetIndexOutput.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetIndexOutput_Tags = GetIndexOutput.AddMember("Tags", _TagMap)
-
-	GetManagedViewInput_ManagedViewArn = GetManagedViewInput.AddMember("ManagedViewArn", smithyprelude.String)
-
-	GetManagedViewOutput_ManagedView = GetManagedViewOutput.AddMember("ManagedView", ManagedView)
-
-	GetResourceExplorerSetupInput_TaskId = GetResourceExplorerSetupInput.AddMember("TaskId", smithyprelude.String)
-
-	GetResourceExplorerSetupInput_MaxResults = GetResourceExplorerSetupInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	GetResourceExplorerSetupInput_NextToken = GetResourceExplorerSetupInput.AddMember("NextToken", smithyprelude.String)
-
-	GetResourceExplorerSetupOutput_Regions = GetResourceExplorerSetupOutput.AddMember("Regions", _RegionStatusList)
-
-	GetResourceExplorerSetupOutput_NextToken = GetResourceExplorerSetupOutput.AddMember("NextToken", smithyprelude.String)
-
-	GetServiceIndexOutput_Arn = GetServiceIndexOutput.AddMember("Arn", smithyprelude.String)
-
-	GetServiceIndexOutput_Type = GetServiceIndexOutput.AddMember("Type", _IndexType)
-
-	GetServiceViewInput_ServiceViewArn = GetServiceViewInput.AddMember("ServiceViewArn", smithyprelude.String)
-
-	GetServiceViewOutput_View = GetServiceViewOutput.AddMember("View", ServiceView)
-
-	GetViewInput_ViewArn = GetViewInput.AddMember("ViewArn", smithyprelude.String)
-
-	GetViewOutput_View = GetViewOutput.AddMember("View", View)
-
-	GetViewOutput_Tags = GetViewOutput.AddMember("Tags", _TagMap)
-
-	ListIndexesForMembersInput_AccountIdList = ListIndexesForMembersInput.AddMember("AccountIdList", _AccountIdList)
-
-	ListIndexesForMembersInput_MaxResults = ListIndexesForMembersInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListIndexesForMembersInput_NextToken = ListIndexesForMembersInput.AddMember("NextToken", smithyprelude.String)
-
-	ListIndexesForMembersOutput_Indexes = ListIndexesForMembersOutput.AddMember("Indexes", _MemberIndexList)
-
-	ListIndexesForMembersOutput_NextToken = ListIndexesForMembersOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListIndexesInput_Type = ListIndexesInput.AddMember("Type", _IndexType)
-
-	ListIndexesInput_Regions = ListIndexesInput.AddMember("Regions", _RegionList)
-
-	ListIndexesInput_MaxResults = ListIndexesInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListIndexesInput_NextToken = ListIndexesInput.AddMember("NextToken", smithyprelude.String)
-
-	ListIndexesOutput_Indexes = ListIndexesOutput.AddMember("Indexes", _IndexList)
-
-	ListIndexesOutput_NextToken = ListIndexesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListManagedViewsInput_MaxResults = ListManagedViewsInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListManagedViewsInput_NextToken = ListManagedViewsInput.AddMember("NextToken", smithyprelude.String)
-
-	ListManagedViewsInput_ServicePrincipal = ListManagedViewsInput.AddMember("ServicePrincipal", smithyprelude.String)
-
-	ListManagedViewsOutput_NextToken = ListManagedViewsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListManagedViewsOutput_ManagedViews = ListManagedViewsOutput.AddMember("ManagedViews", _ManagedViewArnList)
-
-	ListResourcesInput_Filters = ListResourcesInput.AddMember("Filters", SearchFilter)
-
-	ListResourcesInput_MaxResults = ListResourcesInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListResourcesInput_ViewArn = ListResourcesInput.AddMember("ViewArn", smithyprelude.String)
-
-	ListResourcesInput_NextToken = ListResourcesInput.AddMember("NextToken", smithyprelude.String)
-
-	ListResourcesOutput_Resources = ListResourcesOutput.AddMember("Resources", _ResourceList)
-
-	ListResourcesOutput_NextToken = ListResourcesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListResourcesOutput_ViewArn = ListResourcesOutput.AddMember("ViewArn", smithyprelude.String)
-
-	ListServiceIndexesInput_Regions = ListServiceIndexesInput.AddMember("Regions", _RegionList)
-
-	ListServiceIndexesInput_MaxResults = ListServiceIndexesInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListServiceIndexesInput_NextToken = ListServiceIndexesInput.AddMember("NextToken", smithyprelude.String)
-
-	ListServiceIndexesOutput_Indexes = ListServiceIndexesOutput.AddMember("Indexes", _IndexList)
-
-	ListServiceIndexesOutput_NextToken = ListServiceIndexesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListServiceViewsInput_MaxResults = ListServiceViewsInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListServiceViewsInput_NextToken = ListServiceViewsInput.AddMember("NextToken", smithyprelude.String)
-
-	ListServiceViewsOutput_NextToken = ListServiceViewsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListServiceViewsOutput_ServiceViews = ListServiceViewsOutput.AddMember("ServiceViews", _ServiceViewArnList)
-
-	ListStreamingAccessForServicesInput_MaxResults = ListStreamingAccessForServicesInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListStreamingAccessForServicesInput_NextToken = ListStreamingAccessForServicesInput.AddMember("NextToken", smithyprelude.String)
-
-	ListStreamingAccessForServicesOutput_StreamingAccessForServices = ListStreamingAccessForServicesOutput.AddMember("StreamingAccessForServices", _StreamingAccessDetailsList)
-
-	ListStreamingAccessForServicesOutput_NextToken = ListStreamingAccessForServicesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListSupportedResourceTypesInput_NextToken = ListSupportedResourceTypesInput.AddMember("NextToken", smithyprelude.String)
-
-	ListSupportedResourceTypesInput_MaxResults = ListSupportedResourceTypesInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListSupportedResourceTypesOutput_ResourceTypes = ListSupportedResourceTypesOutput.AddMember("ResourceTypes", _ResourceTypeList)
-
-	ListSupportedResourceTypesOutput_NextToken = ListSupportedResourceTypesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagMap)
-
-	ListViewsInput_NextToken = ListViewsInput.AddMember("NextToken", smithyprelude.String)
-
-	ListViewsInput_MaxResults = ListViewsInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListViewsOutput_Views = ListViewsOutput.AddMember("Views", _ViewArnList)
-
-	ListViewsOutput_NextToken = ListViewsOutput.AddMember("NextToken", smithyprelude.String)
-
-	SearchInput_QueryString = SearchInput.AddMember("QueryString", _QueryString)
-
-	SearchInput_MaxResults = SearchInput.AddMember("MaxResults", smithyprelude.Integer)
-
-	SearchInput_ViewArn = SearchInput.AddMember("ViewArn", smithyprelude.String)
-
-	SearchInput_NextToken = SearchInput.AddMember("NextToken", smithyprelude.String)
-
-	SearchOutput_Resources = SearchOutput.AddMember("Resources", _ResourceList)
-
-	SearchOutput_NextToken = SearchOutput.AddMember("NextToken", smithyprelude.String)
-
-	SearchOutput_ViewArn = SearchOutput.AddMember("ViewArn", smithyprelude.String)
-
-	SearchOutput_Count = SearchOutput.AddMember("Count", ResourceCount)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagMap)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _StringList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateIndexTypeInput_Arn = UpdateIndexTypeInput.AddMember("Arn", smithyprelude.String)
-
-	UpdateIndexTypeInput_Type = UpdateIndexTypeInput.AddMember("Type", _IndexType)
-
-	UpdateIndexTypeOutput_Arn = UpdateIndexTypeOutput.AddMember("Arn", smithyprelude.String)
-
-	UpdateIndexTypeOutput_Type = UpdateIndexTypeOutput.AddMember("Type", _IndexType)
-
-	UpdateIndexTypeOutput_State = UpdateIndexTypeOutput.AddMember("State", _IndexState)
-
-	UpdateIndexTypeOutput_LastUpdatedAt = UpdateIndexTypeOutput.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdateViewInput_ViewArn = UpdateViewInput.AddMember("ViewArn", smithyprelude.String)
-
-	UpdateViewInput_IncludedProperties = UpdateViewInput.AddMember("IncludedProperties", _IncludedPropertyList)
-
-	UpdateViewInput_Filters = UpdateViewInput.AddMember("Filters", SearchFilter)
-
-	UpdateViewOutput_View = UpdateViewOutput.AddMember("View", View)
-
+const ns = "com.amazonaws.resourceexplorer2"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFzej,
+	eks2G,
+	e9Wwg,
+	eafYC,
+	eS4T0,
+	ecWTi,
+	e8tqF,
+	ex3OO,
+	eUnKH,
+	eAmsB,
+	eJVvT,
+	ehCKr,
+	eyyqy,
+	e3R0G,
+	eL22u,
+	eonGZ,
+	eCkN4,
+	eweCS,
+	e3nkO,
+	ek66J,
+	eCXbc,
+	ebqaJ,
+	eSX6V,
+	eF7to,
+	edpp4,
+	eM9Sf,
+	eRZvw,
+	eV4Ax,
+	eTF9d,
+	edZFM,
+	eZEza,
+	eAVyG,
+	eAILo,
+	erhKV, exSnA,
+	eB6R6,
+	ee5n1, e9Uku,
+	eBBVw,
+	eYOgt, eqHq1, eDwJd,
+	eGSP3, eYM2P,
+	eChiS, eRnSo,
+	erXRE, eNc7w,
+	e3WN5, efamb, e4DJT,
+	e1P95, e78um,
+	eWQDn, eqDmb,
+	eftNR, eAGnJ, eK88D, eOqGm,
+	eWAxs, eBjcr,
+	eNNid,
+	e3VvC, ejW4i, ejTl8, eq9FU,
+	efTMN,
+	ew1MU, evx6u,
+	e6ch8, eVfRE, enrA6, erWRJ, exubw, eOCtJ, euXTd, efZ51, eAWj1, eA7Yw, e4sdk,
+	eVtiU, ehuTw,
+	eRX5K, eL5jN, eN2l8, eDLQ1, ecRjJ,
+	eXyyD, esdIx,
+	e2dzO,
+	eNmnA, eYlMH, ePMsl,
+	e83MO,
+	eZhgC,
+	esdQy, eUvp0,
+	ekdpw, ePjhX, eUrCi, egEp9,
+	eUi1s, ebcqq,
+	eUqyo, eQxlk, em5c8, eFYN0, evKMl, eji3d, e2jy6, eqXyd, egxi2,
+	eZGSW, eQimt, eb7BJ,
+	enbaC, eDzJt,
+	evunP, eYgrR,
+	eOdaw, euemN, euTyM, ez4xo,
+	e4IGk, e4fF7,
+	exM32, enu4E,
+	eBfqS, eq5kD,
+	ewXgc, eSkeJ, emPx0, eGh0G,
+	e0a0b, eCqnO, e6ykm, eoIVT,
+	ealKO, eCVBJ, eEdQb, emtVn, eKBmN, eChB0, e8tAU, eYEDC,
+	eObSF, e9uBp,
+	epgYp,
+	eG6IZ, eSBPw, eBieA,
+	ebmZp, elQTH,
+	e8AwC, eC1Gl,
+	eTvUi, ePk0U, eU4k2, e6TCk,
+	e3suJ, eKVhH, eC7qN,
+	eOkKV, emGb8,
+	eZNCy, ePGSX,
+	eOfYK, ed9Ix, exS1L,
+	eaupK, eOabi, ePvqd,
+	ein10, efRly,
+	ezr5P, eq83b, e6qtA, ecEbI, eYZbD, eh8oi, esLx6, ejPD1,
+	eGHkj, euTrP,
+	eA2Op, eTOTO,
+	eBilg,
+	eDA45, e58r8, eSJQR, eCK9u,
+	ek7SQ, eF9Me,
+	erJLi, eHawD,
+	e4bPX, eDW8P,
+	ey8FK, eqXtT, eRo9W,
+	exnpM, ef4Jj, e4nk2,
+	emzvV, eBWQ7, eHLpT, ezBXJ,
+	ehwrg, e98hf, ejqZH, eqBNz,
+	eYw11, e4eUk,
+	eb9Ow, eeElv, e4gH0, ecPeW, eFCf2, e32qP, e6abm,
+	eLymT, eiA0s,
+	eBiQd, eb0iT,
+	e2RDk, e7SGG, ep4Zb, eOcVH,
+	e9jxf, epKmP, e5iKx,
+	e7jKw, eeZOm,
+	ePAJP, eT5jL,
+	el0yd, eSpm6,
+	egQxT, elkFM,
+	eAQoz, ezC51,
+	elxxt, ePvkQ, eZ9bv, ed9cd, et8dS, eCt0B, eqsVl, efRYS, eClRj,
+	ezGub, eocHy,
+	eUad8, eJfH5,
+	eBIww, eKU7Q, ejj1p, eeCxI,
+	ejecZ, ej1rF, eKYcm,
+	eMujb, enSqb, edDy9,
+	eLpiI, eesoL,
+	eR9iI, e6Xql,
+	eamEr, edTMl,
+	eN0We, ejy13, eBYaa,
+	euUqK, eTDeN, etb3H, emttc,
+	eQZSb, eYddN, eRhiz,
+	eJxhE, eFcvE, eHF6n, eJbWy, eBz3B,
+	ekxNj, eUJfp, e5e9e,
+	efB11, e7So0, e15pW, eobXf,
+	e5Wgr, eDYaF, eNRUa,
+	etbTa, eQSu4, eBfNz, eetdp, ejno3,
+	eqE7O, e032k, ecKxi, eJtVV,
+	e6boT, e4nmW, ex4AW, eUT4I,
+	ePS4Q, enKTZ, euZz2,
+	e64iZ, eLdMY, ecmSe,
+	euuGe, eciQG, eVbmM,
+	eBH8A, ecYdQ, eXsx6,
+	eD5i3, e5hmL, eBJDi,
+	eGcAq, eT1I3, elcUn,
+	evhnE, eberR, e2BmF,
+	eICp0, ebcjk,
+	e1Zyj, ei1yv,
+	eKFDH, eoT6M, euaAU,
+	edGbx, e1hBX, e0k5a,
+	eMHeh, eFjqI, eZOCp, eOiWc, eth2W,
+	eHCLN, e7Aqz, e4Puw, erP9K, e2bSC,
+	eC116, esAPj, eKSNS,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eTI4C, eKF79, eUS1i,
+	eQxlA, ekls5, e4nkN, eC0e3, eWXj2,
+	eSfJ5, etEt2, exfMo, e55kl,
+	eRuvM, eYvqj smithy.SchemaExtensions
+
+var iFzej = n("AssociateDefaultView")
+var iks2G = n("BatchGetView")
+var i9Wwg = n("CreateIndex")
+var iafYC = n("CreateResourceExplorerSetup")
+var iS4T0 = n("CreateView")
+var icWTi = n("DeleteIndex")
+var i8tqF = n("DeleteResourceExplorerSetup")
+var ix3OO = n("DeleteView")
+var iUnKH = n("DisassociateDefaultView")
+var iAmsB = n("GetAccountLevelServiceConfiguration")
+var iJVvT = n("GetDefaultView")
+var ihCKr = n("GetIndex")
+var iyyqy = n("GetManagedView")
+var i3R0G = n("GetResourceExplorerSetup")
+var iL22u = n("GetServiceIndex")
+var ionGZ = n("GetServiceView")
+var iCkN4 = n("GetView")
+var iweCS = n("ListIndexes")
+var i3nkO = n("ListIndexesForMembers")
+var ik66J = n("ListManagedViews")
+var iCXbc = n("ListResources")
+var ibqaJ = n("ListServiceIndexes")
+var iSX6V = n("ListServiceViews")
+var iF7to = n("ListStreamingAccessForServices")
+var idpp4 = n("ListSupportedResourceTypes")
+var iM9Sf = n("ListTagsForResource")
+var iRZvw = n("ListViews")
+var iV4Ax = n("Search")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iZEza = n("UpdateIndexType")
+var iAVyG = n("UpdateView")
+var iAILo = n("ResourceExplorer")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var iBBVw = n("AWSServiceAccessStatus")
+var iYOgt = n("BatchGetViewError")
+var iGSP3 = n("BatchGetViewErrors")
+var iChiS = n("CFNResourceTypeList")
+var irXRE = n("ConflictException")
+var i3WN5 = n("ErrorDetails")
+var i1P95 = n("IncludedProperty")
+var iWQDn = n("IncludedPropertyList")
+var iftNR = n("Index")
+var iWAxs = n("IndexList")
+var iNNid = n("IndexState")
+var i3VvC = n("IndexStatus")
+var ifTMN = n("IndexType")
+var iw1MU = n("InternalServerException")
+var i6ch8 = n("ManagedView")
+var iVtiU = n("ManagedViewArnList")
+var iRX5K = n("MemberIndex")
+var iXyyD = n("MemberIndexList")
+var i2dzO = n("OperationStatus")
+var iNmnA = n("OrgConfiguration")
+var i83MO = n("QueryString")
+var iZhgC = n("RecorderType")
+var isdQy = n("RegionList")
+var ikdpw = n("RegionStatus")
+var iUi1s = n("RegionStatusList")
+var iUqyo = n("Resource")
+var iZGSW = n("ResourceCount")
+var inbaC = n("ResourceList")
+var ivunP = n("ResourceNotFoundException")
+var iOdaw = n("ResourceProperty")
+var i4IGk = n("ResourcePropertyList")
+var ixM32 = n("ResourceTypeList")
+var iBfqS = n("SearchFilter")
+var iwXgc = n("ServiceLinkedRecorderInfo")
+var i0a0b = n("ServiceQuotaExceededException")
+var ialKO = n("ServiceView")
+var iObSF = n("ServiceViewArnList")
+var ipgYp = n("ServiceViewName")
+var iG6IZ = n("StreamingAccessDetails")
+var ibmZp = n("StreamingAccessDetailsList")
+var i8AwC = n("StringList")
+var iTvUi = n("SupportedResourceType")
+var i3suJ = n("TagMap")
+var iOkKV = n("ThrottlingException")
+var iZNCy = n("UnauthorizedException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var izr5P = n("View")
+var iGHkj = n("ViewArnList")
+var iA2Op = n("ViewList")
+var iBilg = n("ViewName")
+var iDA45 = n("ViewStatus")
+var ik7SQ = n("AssociateDefaultViewInput")
+var irJLi = n("AssociateDefaultViewOutput")
+var i4bPX = n("BatchGetViewInput")
+var iy8FK = n("BatchGetViewOutput")
+var ixnpM = n("CreateIndexInput")
+var imzvV = n("CreateIndexOutput")
+var ihwrg = n("CreateResourceExplorerSetupInput")
+var iYw11 = n("CreateResourceExplorerSetupOutput")
+var ib9Ow = n("CreateViewInput")
+var iLymT = n("CreateViewOutput")
+var iBiQd = n("DeleteIndexInput")
+var i2RDk = n("DeleteIndexOutput")
+var i9jxf = n("DeleteResourceExplorerSetupInput")
+var i7jKw = n("DeleteResourceExplorerSetupOutput")
+var iPAJP = n("DeleteViewInput")
+var il0yd = n("DeleteViewOutput")
+var igQxT = n("GetAccountLevelServiceConfigurationOutput")
+var iAQoz = n("GetDefaultViewOutput")
+var ilxxt = n("GetIndexOutput")
+var izGub = n("GetManagedViewInput")
+var iUad8 = n("GetManagedViewOutput")
+var iBIww = n("GetResourceExplorerSetupInput")
+var ijecZ = n("GetResourceExplorerSetupOutput")
+var iMujb = n("GetServiceIndexOutput")
+var iLpiI = n("GetServiceViewInput")
+var iR9iI = n("GetServiceViewOutput")
+var iamEr = n("GetViewInput")
+var iN0We = n("GetViewOutput")
+var iuUqK = n("ListIndexesForMembersInput")
+var iQZSb = n("ListIndexesForMembersOutput")
+var iJxhE = n("ListIndexesInput")
+var ikxNj = n("ListIndexesOutput")
+var ifB11 = n("ListManagedViewsInput")
+var i5Wgr = n("ListManagedViewsOutput")
+var itbTa = n("ListResourcesInput")
+var iqE7O = n("ListResourcesOutput")
+var i6boT = n("ListServiceIndexesInput")
+var iPS4Q = n("ListServiceIndexesOutput")
+var i64iZ = n("ListServiceViewsInput")
+var iuuGe = n("ListServiceViewsOutput")
+var iBH8A = n("ListStreamingAccessForServicesInput")
+var iD5i3 = n("ListStreamingAccessForServicesOutput")
+var iGcAq = n("ListSupportedResourceTypesInput")
+var ivhnE = n("ListSupportedResourceTypesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iKFDH = n("ListViewsInput")
+var idGbx = n("ListViewsOutput")
+var iMHeh = n("SearchInput")
+var iHCLN = n("SearchOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iTI4C = n("UpdateIndexTypeInput")
+var iQxlA = n("UpdateIndexTypeOutput")
+var iSfJ5 = n("UpdateViewInput")
+var iRuvM = n("UpdateViewOutput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pLong = p("Long")
+var pBoolean = p("Boolean")
+var pDocument = p("Document")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/AssociateDefaultView",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/BatchGetView",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateIndex",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateResourceExplorerSetup",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateView",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteIndex",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteResourceExplorerSetup",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteView",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DisassociateDefaultView",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetAccountLevelServiceConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetDefaultView",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetIndex",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetManagedView",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetResourceExplorerSetup",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetServiceIndex",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetServiceView",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetView",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListIndexes",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListIndexesForMembers",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListManagedViews",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListResources",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListServiceIndexes",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListServiceViews",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListStreamingAccessForServices",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListSupportedResourceTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListViews",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/Search",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateIndexType",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateView",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var me5n1 = l(&s9Uku)
+var mYOgt = l(&sqHq1, &sDwJd)
+var mGSP3 = l(&sYM2P)
+var mChiS = l(&sRnSo)
+var mrXRE = l(&sNc7w)
+var m3WN5 = l(&sfamb, &s4DJT)
+var m1P95 = l(&s78um)
+var mWQDn = l(&sqDmb)
+var mftNR = l(&sAGnJ, &sK88D, &sOqGm)
+var mWAxs = l(&sBjcr)
+var m3VvC = l(&sjW4i, &sjTl8, &sq9FU)
+var mw1MU = l(&svx6u)
+var m6ch8 = lh(&h6ch8, &sVfRE, &snrA6, &srWRJ, &sxubw, &sOCtJ, &suXTd, &sfZ51, &sAWj1, &sA7Yw, &s4sdk)
+var mVtiU = l(&shuTw)
+var mRX5K = l(&sL5jN, &sN2l8, &sDLQ1, &scRjJ)
+var mXyyD = l(&ssdIx)
+var mNmnA = l(&sYlMH, &sPMsl)
+var msdQy = l(&sUvp0)
+var mkdpw = l(&sPjhX, &sUrCi, &sgEp9)
+var mUi1s = l(&sbcqq)
+var mUqyo = l(&sQxlk, &sm5c8, &sFYN0, &svKMl, &sji3d, &s2jy6, &sqXyd, &sgxi2)
+var mZGSW = l(&sQimt, &sb7BJ)
+var mnbaC = l(&sDzJt)
+var mvunP = l(&sYgrR)
+var mOdaw = l(&suemN, &suTyM, &sz4xo)
+var m4IGk = l(&s4fF7)
+var mxM32 = l(&snu4E)
+var mBfqS = l(&sq5kD)
+var mwXgc = l(&sSkeJ, &smPx0, &sGh0G)
+var m0a0b = l(&sCqnO, &s6ykm, &soIVT)
+var malKO = l(&sCVBJ, &sEdQb, &smtVn, &sKBmN, &sChB0, &s8tAU, &sYEDC)
+var mObSF = l(&s9uBp)
+var mG6IZ = l(&sSBPw, &sBieA)
+var mbmZp = l(&slQTH)
+var m8AwC = l(&sC1Gl)
+var mTvUi = l(&sPk0U, &sU4k2, &s6TCk)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var mZNCy = l(&sPGSX)
+var mOfYK = l(&sd9Ix, &sxS1L)
+var maupK = l(&sOabi, &sPvqd)
+var min10 = l(&sfRly)
+var mzr5P = l(&sq83b, &s6qtA, &scEbI, &sYZbD, &sh8oi, &ssLx6, &sjPD1)
+var mGHkj = l(&suTrP)
+var mA2Op = l(&sTOTO)
+var mDA45 = l(&s58r8, &sSJQR, &sCK9u)
+var mk7SQ = l(&sF9Me)
+var mrJLi = l(&sHawD)
+var m4bPX = l(&sDW8P)
+var my8FK = l(&sqXtT, &sRo9W)
+var mxnpM = l(&sf4Jj, &s4nk2)
+var mmzvV = l(&sBWQ7, &sHLpT, &szBXJ)
+var mhwrg = l(&s98hf, &sjqZH, &sqBNz)
+var mYw11 = l(&s4eUk)
+var mb9Ow = l(&seElv, &s4gH0, &scPeW, &sFCf2, &s32qP, &s6abm)
+var mLymT = l(&siA0s)
+var mBiQd = l(&sb0iT)
+var m2RDk = l(&s7SGG, &sp4Zb, &sOcVH)
+var m9jxf = l(&spKmP, &s5iKx)
+var m7jKw = l(&seZOm)
+var mPAJP = l(&sT5jL)
+var ml0yd = l(&sSpm6)
+var mgQxT = l(&slkFM)
+var mAQoz = l(&szC51)
+var mlxxt = l(&sPvkQ, &sZ9bv, &sd9cd, &st8dS, &sCt0B, &sqsVl, &sfRYS, &sClRj)
+var mzGub = l(&socHy)
+var mUad8 = l(&sJfH5)
+var mBIww = l(&sKU7Q, &sjj1p, &seCxI)
+var mjecZ = l(&sj1rF, &sKYcm)
+var mMujb = l(&snSqb, &sdDy9)
+var mLpiI = l(&sesoL)
+var mR9iI = l(&s6Xql)
+var mamEr = l(&sdTMl)
+var mN0We = l(&sjy13, &sBYaa)
+var muUqK = l(&sTDeN, &stb3H, &smttc)
+var mQZSb = l(&sYddN, &sRhiz)
+var mJxhE = l(&sFcvE, &sHF6n, &sJbWy, &sBz3B)
+var mkxNj = l(&sUJfp, &s5e9e)
+var mfB11 = l(&s7So0, &s15pW, &sobXf)
+var m5Wgr = l(&sDYaF, &sNRUa)
+var mtbTa = l(&sQSu4, &sBfNz, &setdp, &sjno3)
+var mqE7O = l(&s032k, &scKxi, &sJtVV)
+var m6boT = l(&s4nmW, &sx4AW, &sUT4I)
+var mPS4Q = l(&snKTZ, &suZz2)
+var m64iZ = l(&sLdMY, &scmSe)
+var muuGe = l(&sciQG, &sVbmM)
+var mBH8A = l(&scYdQ, &sXsx6)
+var mD5i3 = l(&s5hmL, &sBJDi)
+var mGcAq = l(&sT1I3, &slcUn)
+var mvhnE = l(&sberR, &s2BmF)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&si1yv)
+var mKFDH = l(&soT6M, &suaAU)
+var mdGbx = l(&s1hBX, &s0k5a)
+var mMHeh = l(&sFjqI, &sZOCp, &sOiWc, &sth2W)
+var mHCLN = l(&s7Aqz, &s4Puw, &srP9K, &s2bSC)
+var mC116 = l(&ssAPj, &sKSNS)
+var msgWv = l(&sra5Z, &stH3x)
+var mTI4C = l(&sKF79, &sUS1i)
+var mQxlA = l(&skls5, &s4nkN, &sC0e3, &sWXj2)
+var mSfJ5 = l(&stEt2, &sxfMo, &s55kl)
+var mRuvM = l(&sYvqj)
+
+var h6ch8 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 8, 0, 0, 0, 0, 0, 7, 10, 5, 0, 0, 3, 0,
+	9, 0, 4, 0, 2, 0, 0, 0,
+}}
+
+var sFzej = s(&iFzej, nil, &t1, kO, &eFzej)
+var sks2G = s(&iks2G, nil, &t2, kO, &eks2G)
+var s9Wwg = s(&i9Wwg, nil, &t3, kO, &e9Wwg)
+var safYC = s(&iafYC, nil, &t4, kO, &eafYC)
+var sS4T0 = s(&iS4T0, nil, &t5, kO, &eS4T0)
+var scWTi = s(&icWTi, nil, &t6, kO, &ecWTi)
+var s8tqF = s(&i8tqF, nil, &t7, kO, &e8tqF)
+var sx3OO = s(&ix3OO, nil, &t8, kO, &ex3OO)
+var sUnKH = s(&iUnKH, nil, &t9, kO, &eUnKH)
+var sAmsB = s(&iAmsB, nil, &t10, kO, &eAmsB)
+var sJVvT = s(&iJVvT, nil, &t11, kO, &eJVvT)
+var shCKr = s(&ihCKr, nil, &t12, kO, &ehCKr)
+var syyqy = s(&iyyqy, nil, &t13, kO, &eyyqy)
+var s3R0G = s(&i3R0G, nil, &t14, kO, &e3R0G)
+var sL22u = s(&iL22u, nil, &t15, kO, &eL22u)
+var sonGZ = s(&ionGZ, nil, &t16, kO, &eonGZ)
+var sCkN4 = s(&iCkN4, nil, &t17, kO, &eCkN4)
+var sweCS = s(&iweCS, nil, &t18, kO, &eweCS)
+var s3nkO = s(&i3nkO, nil, &t19, kO, &e3nkO)
+var sk66J = s(&ik66J, nil, &t20, kO, &ek66J)
+var sCXbc = s(&iCXbc, nil, &t21, kO, &eCXbc)
+var sbqaJ = s(&ibqaJ, nil, &t22, kO, &ebqaJ)
+var sSX6V = s(&iSX6V, nil, &t23, kO, &eSX6V)
+var sF7to = s(&iF7to, nil, &t24, kO, &eF7to)
+var sdpp4 = s(&idpp4, nil, &t25, kO, &edpp4)
+var sM9Sf = s(&iM9Sf, nil, &t26, kO, &eM9Sf)
+var sRZvw = s(&iRZvw, nil, &t27, kO, &eRZvw)
+var sV4Ax = s(&iV4Ax, nil, &t28, kO, &eV4Ax)
+var sTF9d = s(&iTF9d, nil, &t29, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t30, kO, &edZFM)
+var sZEza = s(&iZEza, nil, &t31, kO, &eZEza)
+var sAVyG = s(&iAVyG, nil, &t32, kO, &eAVyG)
+var sAILo = s(&iAILo, nil, nil, kV, &eAILo)
+var srhKV = s(&irhKV, &mrhKV, &t33, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sBBVw = s(&iBBVw, nil, nil, ks, &eBBVw)
+var sYOgt = s(&iYOgt, &mYOgt, nil, kT, &eYOgt)
+var sqHq1 = f("ViewArn", &pString, nil, nil, ks, &eqHq1)
+var sDwJd = f("ErrorMessage", &pString, nil, nil, ks, &eDwJd)
+var sGSP3 = s(&iGSP3, &mGSP3, nil, kL, &eGSP3)
+var sYM2P = f("member", &iYOgt, &mYOgt, nil, kT, &eYM2P)
+var sChiS = s(&iChiS, &mChiS, nil, kL, &eChiS)
+var sRnSo = f("member", &pString, nil, nil, ks, &eRnSo)
+var srXRE = s(&irXRE, &mrXRE, &t34, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sfamb = f("Code", &pString, nil, nil, ks, &efamb)
+var s4DJT = f("Message", &pString, nil, nil, ks, &e4DJT)
+var s1P95 = s(&i1P95, &m1P95, nil, kT, &e1P95)
+var s78um = f("Name", &pString, nil, nil, ks, &e78um)
+var sWQDn = s(&iWQDn, &mWQDn, nil, kL, &eWQDn)
+var sqDmb = f("member", &i1P95, &m1P95, nil, kT, &eqDmb)
+var sftNR = s(&iftNR, &mftNR, nil, kT, &eftNR)
+var sAGnJ = f("Region", &pString, nil, nil, ks, &eAGnJ)
+var sK88D = f("Arn", &pString, nil, nil, ks, &eK88D)
+var sOqGm = f("Type", &ifTMN, nil, nil, ks, &eOqGm)
+var sWAxs = s(&iWAxs, &mWAxs, nil, kL, &eWAxs)
+var sBjcr = f("member", &iftNR, &mftNR, nil, kT, &eBjcr)
+var sNNid = s(&iNNid, nil, nil, ks, &eNNid)
+var s3VvC = s(&i3VvC, &m3VvC, nil, kT, &e3VvC)
+var sjW4i = f("Status", &i2dzO, nil, nil, ks, &ejW4i)
+var sjTl8 = f("Index", &iftNR, &mftNR, nil, kT, &ejTl8)
+var sq9FU = f("ErrorDetails", &i3WN5, &m3WN5, nil, kT, &eq9FU)
+var sfTMN = s(&ifTMN, nil, nil, ks, &efTMN)
+var sw1MU = s(&iw1MU, &mw1MU, &t35, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var s6ch8 = s(&i6ch8, &m6ch8, nil, kT, &e6ch8)
+var sVfRE = f("ManagedViewArn", &pString, nil, nil, ks, &eVfRE)
+var snrA6 = f("ManagedViewName", &pString, nil, nil, ks, &enrA6)
+var srWRJ = f("TrustedService", &pString, nil, nil, ks, &erWRJ)
+var sxubw = f("LastUpdatedAt", &pTimestamp, nil, &t36, kt, &exubw)
+var sOCtJ = f("Owner", &pString, nil, nil, ks, &eOCtJ)
+var suXTd = f("Scope", &pString, nil, nil, ks, &euXTd)
+var sfZ51 = f("IncludedProperties", &iWQDn, &mWQDn, nil, kL, &efZ51)
+var sAWj1 = f("Filters", &iBfqS, &mBfqS, &t37, kT, &eAWj1)
+var sA7Yw = f("ResourcePolicy", &pString, nil, nil, ks, &eA7Yw)
+var s4sdk = f("Version", &pString, nil, nil, ks, &e4sdk)
+var sVtiU = s(&iVtiU, &mVtiU, nil, kL, &eVtiU)
+var shuTw = f("member", &pString, nil, nil, ks, &ehuTw)
+var sRX5K = s(&iRX5K, &mRX5K, nil, kT, &eRX5K)
+var sL5jN = f("AccountId", &pString, nil, nil, ks, &eL5jN)
+var sN2l8 = f("Region", &pString, nil, nil, ks, &eN2l8)
+var sDLQ1 = f("Arn", &pString, nil, nil, ks, &eDLQ1)
+var scRjJ = f("Type", &ifTMN, nil, nil, ks, &ecRjJ)
+var sXyyD = s(&iXyyD, &mXyyD, nil, kL, &eXyyD)
+var ssdIx = f("member", &iRX5K, &mRX5K, nil, kT, &esdIx)
+var s2dzO = s(&i2dzO, nil, nil, ks, &e2dzO)
+var sNmnA = s(&iNmnA, &mNmnA, nil, kT, &eNmnA)
+var sYlMH = f("AWSServiceAccessStatus", &iBBVw, nil, nil, ks, &eYlMH)
+var sPMsl = f("ServiceLinkedRole", &pString, nil, nil, ks, &ePMsl)
+var s83MO = s(&i83MO, nil, &t38, ks, &e83MO)
+var sZhgC = s(&iZhgC, nil, nil, ks, &eZhgC)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &pString, nil, nil, ks, &eUvp0)
+var skdpw = s(&ikdpw, &mkdpw, nil, kT, &ekdpw)
+var sPjhX = f("Region", &pString, nil, nil, ks, &ePjhX)
+var sUrCi = f("Index", &i3VvC, &m3VvC, nil, kT, &eUrCi)
+var sgEp9 = f("View", &iDA45, &mDA45, nil, kT, &egEp9)
+var sUi1s = s(&iUi1s, &mUi1s, nil, kL, &eUi1s)
+var sbcqq = f("member", &ikdpw, &mkdpw, nil, kT, &ebcqq)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var sQxlk = f("Arn", &pString, nil, nil, ks, &eQxlk)
+var sm5c8 = f("OwningAccountId", &pString, nil, nil, ks, &em5c8)
+var sFYN0 = f("Region", &pString, nil, nil, ks, &eFYN0)
+var svKMl = f("ResourceType", &pString, nil, nil, ks, &evKMl)
+var sji3d = f("Service", &pString, nil, nil, ks, &eji3d)
+var s2jy6 = f("CfnResourceType", &pString, nil, nil, ks, &e2jy6)
+var sqXyd = f("LastReportedAt", &pTimestamp, nil, &t36, kt, &eqXyd)
+var sgxi2 = f("Properties", &i4IGk, &m4IGk, nil, kL, &egxi2)
+var sZGSW = s(&iZGSW, &mZGSW, nil, kT, &eZGSW)
+var sQimt = f("TotalResources", &pLong, nil, nil, kl, &eQimt)
+var sb7BJ = f("Complete", &pBoolean, nil, nil, kz, &eb7BJ)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iUqyo, &mUqyo, nil, kT, &eDzJt)
+var svunP = s(&ivunP, &mvunP, &t39, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sOdaw = s(&iOdaw, &mOdaw, nil, kT, &eOdaw)
+var suemN = f("Name", &pString, nil, nil, ks, &euemN)
+var suTyM = f("LastReportedAt", &pTimestamp, nil, &t36, kt, &euTyM)
+var sz4xo = f("Data", &pDocument, nil, nil, kd, &ez4xo)
+var s4IGk = s(&i4IGk, &m4IGk, nil, kL, &e4IGk)
+var s4fF7 = f("member", &iOdaw, &mOdaw, nil, kT, &e4fF7)
+var sxM32 = s(&ixM32, &mxM32, nil, kL, &exM32)
+var snu4E = f("member", &iTvUi, &mTvUi, nil, kT, &enu4E)
+var sBfqS = s(&iBfqS, &mBfqS, &t38, kT, &eBfqS)
+var sq5kD = f("FilterString", &pString, nil, nil, ks, &eq5kD)
+var swXgc = s(&iwXgc, &mwXgc, nil, kT, &ewXgc)
+var sSkeJ = f("ServicePrincipal", &pString, nil, nil, ks, &eSkeJ)
+var smPx0 = f("RecorderName", &pString, nil, nil, ks, &emPx0)
+var sGh0G = f("RecorderType", &iZhgC, nil, nil, ks, &eGh0G)
+var s0a0b = s(&i0a0b, &m0a0b, &t40, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var s6ykm = f("Name", &pString, nil, nil, ks, &e6ykm)
+var soIVT = f("Value", &pString, nil, nil, ks, &eoIVT)
+var salKO = s(&ialKO, &malKO, nil, kT, &ealKO)
+var sCVBJ = f("ServiceViewArn", &pString, nil, nil, ks, &eCVBJ)
+var sEdQb = f("ServiceViewName", &ipgYp, nil, nil, ks, &eEdQb)
+var smtVn = f("Filters", &iBfqS, &mBfqS, &t37, kT, &emtVn)
+var sKBmN = f("IncludedProperties", &iWQDn, &mWQDn, nil, kL, &eKBmN)
+var sChB0 = f("StreamingAccessForService", &pString, nil, nil, ks, &eChB0)
+var s8tAU = f("ScopeType", &pString, nil, nil, ks, &e8tAU)
+var sYEDC = f("ServiceLinkedRecorder", &iwXgc, &mwXgc, nil, kT, &eYEDC)
+var sObSF = s(&iObSF, &mObSF, nil, kL, &eObSF)
+var s9uBp = f("member", &pString, nil, nil, ks, &e9uBp)
+var spgYp = s(&ipgYp, nil, nil, ks, &epgYp)
+var sG6IZ = s(&iG6IZ, &mG6IZ, nil, kT, &eG6IZ)
+var sSBPw = f("ServicePrincipal", &pString, nil, nil, ks, &eSBPw)
+var sBieA = f("CreatedAt", &pTimestamp, nil, &t36, kt, &eBieA)
+var sbmZp = s(&ibmZp, &mbmZp, nil, kL, &ebmZp)
+var slQTH = f("member", &iG6IZ, &mG6IZ, nil, kT, &elQTH)
+var s8AwC = s(&i8AwC, &m8AwC, &t38, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sTvUi = s(&iTvUi, &mTvUi, nil, kT, &eTvUi)
+var sPk0U = f("Service", &pString, nil, nil, ks, &ePk0U)
+var sU4k2 = f("ResourceType", &pString, nil, nil, ks, &eU4k2)
+var s6TCk = f("CFNResourceTypes", &iChiS, &mChiS, nil, kL, &e6TCk)
+var s3suJ = s(&i3suJ, &m3suJ, &t38, kM, &e3suJ)
+var sKVhH = f("key", &pString, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &pString, nil, nil, ks, &eC7qN)
+var sOkKV = s(&iOkKV, &mOkKV, &t41, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sZNCy = s(&iZNCy, &mZNCy, &t42, kT, &eZNCy)
+var sPGSX = f("Message", &pString, nil, nil, ks, &ePGSX)
+var sOfYK = s(&iOfYK, &mOfYK, &t43, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sxS1L = f("FieldList", &iin10, &min10, nil, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, nil, ks, &eOabi)
+var sPvqd = f("ValidationIssue", &pString, nil, nil, ks, &ePvqd)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var szr5P = s(&izr5P, &mzr5P, nil, kT, &ezr5P)
+var sq83b = f("ViewArn", &pString, nil, nil, ks, &eq83b)
+var s6qtA = f("ViewName", &iBilg, nil, nil, ks, &e6qtA)
+var scEbI = f("Owner", &pString, nil, nil, ks, &ecEbI)
+var sYZbD = f("LastUpdatedAt", &pTimestamp, nil, &t36, kt, &eYZbD)
+var sh8oi = f("Scope", &pString, nil, nil, ks, &eh8oi)
+var ssLx6 = f("IncludedProperties", &iWQDn, &mWQDn, nil, kL, &esLx6)
+var sjPD1 = f("Filters", &iBfqS, &mBfqS, &t37, kT, &ejPD1)
+var sGHkj = s(&iGHkj, &mGHkj, nil, kL, &eGHkj)
+var suTrP = f("member", &pString, nil, nil, ks, &euTrP)
+var sA2Op = s(&iA2Op, &mA2Op, nil, kL, &eA2Op)
+var sTOTO = f("member", &izr5P, &mzr5P, nil, kT, &eTOTO)
+var sBilg = s(&iBilg, nil, nil, ks, &eBilg)
+var sDA45 = s(&iDA45, &mDA45, nil, kT, &eDA45)
+var s58r8 = f("Status", &i2dzO, nil, nil, ks, &e58r8)
+var sSJQR = f("View", &izr5P, &mzr5P, nil, kT, &eSJQR)
+var sCK9u = f("ErrorDetails", &i3WN5, &m3WN5, nil, kT, &eCK9u)
+var sk7SQ = s(&ik7SQ, &mk7SQ, nil, kT, &ek7SQ)
+var sF9Me = f("ViewArn", &pString, nil, nil, ks, &eF9Me)
+var srJLi = s(&irJLi, &mrJLi, nil, kT, &erJLi)
+var sHawD = f("ViewArn", &pString, nil, nil, ks, &eHawD)
+var s4bPX = s(&i4bPX, &m4bPX, nil, kT, &e4bPX)
+var sDW8P = f("ViewArns", &iGHkj, &mGHkj, nil, kL, &eDW8P)
+var sy8FK = s(&iy8FK, &my8FK, nil, kT, &ey8FK)
+var sqXtT = f("Views", &iA2Op, &mA2Op, nil, kL, &eqXtT)
+var sRo9W = f("Errors", &iGSP3, &mGSP3, nil, kL, &eRo9W)
+var sxnpM = s(&ixnpM, &mxnpM, nil, kT, &exnpM)
+var sf4Jj = f("ClientToken", &pString, nil, nil, ks, &ef4Jj)
+var s4nk2 = f("Tags", &i3suJ, &m3suJ, &t37, kM, &e4nk2)
+var smzvV = s(&imzvV, &mmzvV, nil, kT, &emzvV)
+var sBWQ7 = f("Arn", &pString, nil, nil, ks, &eBWQ7)
+var sHLpT = f("State", &iNNid, nil, nil, ks, &eHLpT)
+var szBXJ = f("CreatedAt", &pTimestamp, nil, &t36, kt, &ezBXJ)
+var shwrg = s(&ihwrg, &mhwrg, nil, kT, &ehwrg)
+var s98hf = f("RegionList", &isdQy, &msdQy, nil, kL, &e98hf)
+var sjqZH = f("AggregatorRegions", &isdQy, &msdQy, nil, kL, &ejqZH)
+var sqBNz = f("ViewName", &pString, nil, nil, ks, &eqBNz)
+var sYw11 = s(&iYw11, &mYw11, nil, kT, &eYw11)
+var s4eUk = f("TaskId", &pString, nil, nil, ks, &e4eUk)
+var sb9Ow = s(&ib9Ow, &mb9Ow, nil, kT, &eb9Ow)
+var seElv = f("ClientToken", &pString, nil, nil, ks, &eeElv)
+var s4gH0 = f("ViewName", &iBilg, nil, nil, ks, &e4gH0)
+var scPeW = f("IncludedProperties", &iWQDn, &mWQDn, nil, kL, &ecPeW)
+var sFCf2 = f("Scope", &pString, nil, nil, ks, &eFCf2)
+var s32qP = f("Filters", &iBfqS, &mBfqS, &t37, kT, &e32qP)
+var s6abm = f("Tags", &i3suJ, &m3suJ, &t37, kM, &e6abm)
+var sLymT = s(&iLymT, &mLymT, nil, kT, &eLymT)
+var siA0s = f("View", &izr5P, &mzr5P, nil, kT, &eiA0s)
+var sBiQd = s(&iBiQd, &mBiQd, nil, kT, &eBiQd)
+var sb0iT = f("Arn", &pString, nil, nil, ks, &eb0iT)
+var s2RDk = s(&i2RDk, &m2RDk, nil, kT, &e2RDk)
+var s7SGG = f("Arn", &pString, nil, nil, ks, &e7SGG)
+var sp4Zb = f("State", &iNNid, nil, nil, ks, &ep4Zb)
+var sOcVH = f("LastUpdatedAt", &pTimestamp, nil, &t36, kt, &eOcVH)
+var s9jxf = s(&i9jxf, &m9jxf, nil, kT, &e9jxf)
+var spKmP = f("RegionList", &isdQy, &msdQy, nil, kL, &epKmP)
+var s5iKx = f("DeleteInAllRegions", &pBoolean, nil, nil, kz, &e5iKx)
+var s7jKw = s(&i7jKw, &m7jKw, nil, kT, &e7jKw)
+var seZOm = f("TaskId", &pString, nil, nil, ks, &eeZOm)
+var sPAJP = s(&iPAJP, &mPAJP, nil, kT, &ePAJP)
+var sT5jL = f("ViewArn", &pString, nil, nil, ks, &eT5jL)
+var sl0yd = s(&il0yd, &ml0yd, nil, kT, &el0yd)
+var sSpm6 = f("ViewArn", &pString, nil, nil, ks, &eSpm6)
+var sgQxT = s(&igQxT, &mgQxT, nil, kT, &egQxT)
+var slkFM = f("OrgConfiguration", &iNmnA, &mNmnA, nil, kT, &elkFM)
+var sAQoz = s(&iAQoz, &mAQoz, nil, kT, &eAQoz)
+var szC51 = f("ViewArn", &pString, nil, nil, ks, &ezC51)
+var slxxt = s(&ilxxt, &mlxxt, nil, kT, &elxxt)
+var sPvkQ = f("Arn", &pString, nil, nil, ks, &ePvkQ)
+var sZ9bv = f("Type", &ifTMN, nil, nil, ks, &eZ9bv)
+var sd9cd = f("State", &iNNid, nil, nil, ks, &ed9cd)
+var st8dS = f("ReplicatingFrom", &isdQy, &msdQy, nil, kL, &et8dS)
+var sCt0B = f("ReplicatingTo", &isdQy, &msdQy, nil, kL, &eCt0B)
+var sqsVl = f("CreatedAt", &pTimestamp, nil, &t36, kt, &eqsVl)
+var sfRYS = f("LastUpdatedAt", &pTimestamp, nil, &t36, kt, &efRYS)
+var sClRj = f("Tags", &i3suJ, &m3suJ, &t37, kM, &eClRj)
+var szGub = s(&izGub, &mzGub, nil, kT, &ezGub)
+var socHy = f("ManagedViewArn", &pString, nil, nil, ks, &eocHy)
+var sUad8 = s(&iUad8, &mUad8, nil, kT, &eUad8)
+var sJfH5 = f("ManagedView", &i6ch8, &m6ch8, nil, kT, &eJfH5)
+var sBIww = s(&iBIww, &mBIww, nil, kT, &eBIww)
+var sKU7Q = f("TaskId", &pString, nil, nil, ks, &eKU7Q)
+var sjj1p = f("MaxResults", &pInteger, nil, nil, ki, &ejj1p)
+var seCxI = f("NextToken", &pString, nil, nil, ks, &eeCxI)
+var sjecZ = s(&ijecZ, &mjecZ, nil, kT, &ejecZ)
+var sj1rF = f("Regions", &iUi1s, &mUi1s, nil, kL, &ej1rF)
+var sKYcm = f("NextToken", &pString, nil, nil, ks, &eKYcm)
+var sMujb = s(&iMujb, &mMujb, nil, kT, &eMujb)
+var snSqb = f("Arn", &pString, nil, nil, ks, &enSqb)
+var sdDy9 = f("Type", &ifTMN, nil, nil, ks, &edDy9)
+var sLpiI = s(&iLpiI, &mLpiI, nil, kT, &eLpiI)
+var sesoL = f("ServiceViewArn", &pString, nil, nil, ks, &eesoL)
+var sR9iI = s(&iR9iI, &mR9iI, nil, kT, &eR9iI)
+var s6Xql = f("View", &ialKO, &malKO, nil, kT, &e6Xql)
+var samEr = s(&iamEr, &mamEr, nil, kT, &eamEr)
+var sdTMl = f("ViewArn", &pString, nil, nil, ks, &edTMl)
+var sN0We = s(&iN0We, &mN0We, nil, kT, &eN0We)
+var sjy13 = f("View", &izr5P, &mzr5P, nil, kT, &ejy13)
+var sBYaa = f("Tags", &i3suJ, &m3suJ, &t37, kM, &eBYaa)
+var suUqK = s(&iuUqK, &muUqK, nil, kT, &euUqK)
+var sTDeN = f("AccountIdList", &ie5n1, &me5n1, nil, kL, &eTDeN)
+var stb3H = f("MaxResults", &pInteger, nil, nil, ki, &etb3H)
+var smttc = f("NextToken", &pString, nil, nil, ks, &emttc)
+var sQZSb = s(&iQZSb, &mQZSb, nil, kT, &eQZSb)
+var sYddN = f("Indexes", &iXyyD, &mXyyD, nil, kL, &eYddN)
+var sRhiz = f("NextToken", &pString, nil, nil, ks, &eRhiz)
+var sJxhE = s(&iJxhE, &mJxhE, nil, kT, &eJxhE)
+var sFcvE = f("Type", &ifTMN, nil, nil, ks, &eFcvE)
+var sHF6n = f("Regions", &isdQy, &msdQy, nil, kL, &eHF6n)
+var sJbWy = f("MaxResults", &pInteger, nil, nil, ki, &eJbWy)
+var sBz3B = f("NextToken", &pString, nil, nil, ks, &eBz3B)
+var skxNj = s(&ikxNj, &mkxNj, nil, kT, &ekxNj)
+var sUJfp = f("Indexes", &iWAxs, &mWAxs, nil, kL, &eUJfp)
+var s5e9e = f("NextToken", &pString, nil, nil, ks, &e5e9e)
+var sfB11 = s(&ifB11, &mfB11, nil, kT, &efB11)
+var s7So0 = f("MaxResults", &pInteger, nil, nil, ki, &e7So0)
+var s15pW = f("NextToken", &pString, nil, nil, ks, &e15pW)
+var sobXf = f("ServicePrincipal", &pString, nil, nil, ks, &eobXf)
+var s5Wgr = s(&i5Wgr, &m5Wgr, nil, kT, &e5Wgr)
+var sDYaF = f("NextToken", &pString, nil, nil, ks, &eDYaF)
+var sNRUa = f("ManagedViews", &iVtiU, &mVtiU, nil, kL, &eNRUa)
+var stbTa = s(&itbTa, &mtbTa, nil, kT, &etbTa)
+var sQSu4 = f("Filters", &iBfqS, &mBfqS, &t37, kT, &eQSu4)
+var sBfNz = f("MaxResults", &pInteger, nil, nil, ki, &eBfNz)
+var setdp = f("ViewArn", &pString, nil, nil, ks, &eetdp)
+var sjno3 = f("NextToken", &pString, nil, nil, ks, &ejno3)
+var sqE7O = s(&iqE7O, &mqE7O, nil, kT, &eqE7O)
+var s032k = f("Resources", &inbaC, &mnbaC, nil, kL, &e032k)
+var scKxi = f("NextToken", &pString, nil, nil, ks, &ecKxi)
+var sJtVV = f("ViewArn", &pString, nil, nil, ks, &eJtVV)
+var s6boT = s(&i6boT, &m6boT, nil, kT, &e6boT)
+var s4nmW = f("Regions", &isdQy, &msdQy, nil, kL, &e4nmW)
+var sx4AW = f("MaxResults", &pInteger, nil, nil, ki, &ex4AW)
+var sUT4I = f("NextToken", &pString, nil, nil, ks, &eUT4I)
+var sPS4Q = s(&iPS4Q, &mPS4Q, nil, kT, &ePS4Q)
+var snKTZ = f("Indexes", &iWAxs, &mWAxs, nil, kL, &enKTZ)
+var suZz2 = f("NextToken", &pString, nil, nil, ks, &euZz2)
+var s64iZ = s(&i64iZ, &m64iZ, nil, kT, &e64iZ)
+var sLdMY = f("MaxResults", &pInteger, nil, nil, ki, &eLdMY)
+var scmSe = f("NextToken", &pString, nil, nil, ks, &ecmSe)
+var suuGe = s(&iuuGe, &muuGe, nil, kT, &euuGe)
+var sciQG = f("NextToken", &pString, nil, nil, ks, &eciQG)
+var sVbmM = f("ServiceViews", &iObSF, &mObSF, nil, kL, &eVbmM)
+var sBH8A = s(&iBH8A, &mBH8A, nil, kT, &eBH8A)
+var scYdQ = f("MaxResults", &pInteger, nil, nil, ki, &ecYdQ)
+var sXsx6 = f("NextToken", &pString, nil, nil, ks, &eXsx6)
+var sD5i3 = s(&iD5i3, &mD5i3, nil, kT, &eD5i3)
+var s5hmL = f("StreamingAccessForServices", &ibmZp, &mbmZp, nil, kL, &e5hmL)
+var sBJDi = f("NextToken", &pString, nil, nil, ks, &eBJDi)
+var sGcAq = s(&iGcAq, &mGcAq, nil, kT, &eGcAq)
+var sT1I3 = f("NextToken", &pString, nil, nil, ks, &eT1I3)
+var slcUn = f("MaxResults", &pInteger, nil, nil, ki, &elcUn)
+var svhnE = s(&ivhnE, &mvhnE, nil, kT, &evhnE)
+var sberR = f("ResourceTypes", &ixM32, &mxM32, nil, kL, &eberR)
+var s2BmF = f("NextToken", &pString, nil, nil, ks, &e2BmF)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &pString, nil, &t44, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &i3suJ, &m3suJ, &t37, kM, &ei1yv)
+var sKFDH = s(&iKFDH, &mKFDH, nil, kT, &eKFDH)
+var soT6M = f("NextToken", &pString, nil, nil, ks, &eoT6M)
+var suaAU = f("MaxResults", &pInteger, nil, nil, ki, &euaAU)
+var sdGbx = s(&idGbx, &mdGbx, nil, kT, &edGbx)
+var s1hBX = f("Views", &iGHkj, &mGHkj, nil, kL, &e1hBX)
+var s0k5a = f("NextToken", &pString, nil, nil, ks, &e0k5a)
+var sMHeh = s(&iMHeh, &mMHeh, nil, kT, &eMHeh)
+var sFjqI = f("QueryString", &i83MO, nil, &t37, ks, &eFjqI)
+var sZOCp = f("MaxResults", &pInteger, nil, nil, ki, &eZOCp)
+var sOiWc = f("ViewArn", &pString, nil, nil, ks, &eOiWc)
+var sth2W = f("NextToken", &pString, nil, nil, ks, &eth2W)
+var sHCLN = s(&iHCLN, &mHCLN, nil, kT, &eHCLN)
+var s7Aqz = f("Resources", &inbaC, &mnbaC, nil, kL, &e7Aqz)
+var s4Puw = f("NextToken", &pString, nil, nil, ks, &e4Puw)
+var srP9K = f("ViewArn", &pString, nil, nil, ks, &erP9K)
+var s2bSC = f("Count", &iZGSW, &mZGSW, nil, kT, &e2bSC)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &pString, nil, &t44, ks, &esAPj)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, &t37, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &pString, nil, &t44, ks, &era5Z)
+var stH3x = f("tagKeys", &i8AwC, &m8AwC, &t45, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sTI4C = s(&iTI4C, &mTI4C, nil, kT, &eTI4C)
+var sKF79 = f("Arn", &pString, nil, nil, ks, &eKF79)
+var sUS1i = f("Type", &ifTMN, nil, nil, ks, &eUS1i)
+var sQxlA = s(&iQxlA, &mQxlA, nil, kT, &eQxlA)
+var skls5 = f("Arn", &pString, nil, nil, ks, &ekls5)
+var s4nkN = f("Type", &ifTMN, nil, nil, ks, &e4nkN)
+var sC0e3 = f("State", &iNNid, nil, nil, ks, &eC0e3)
+var sWXj2 = f("LastUpdatedAt", &pTimestamp, nil, &t36, kt, &eWXj2)
+var sSfJ5 = s(&iSfJ5, &mSfJ5, nil, kT, &eSfJ5)
+var stEt2 = f("ViewArn", &pString, nil, nil, ks, &etEt2)
+var sxfMo = f("IncludedProperties", &iWQDn, &mWQDn, nil, kL, &exfMo)
+var s55kl = f("Filters", &iBfqS, &mBfqS, &t37, kT, &e55kl)
+var sRuvM = s(&iRuvM, &mRuvM, nil, kT, &eRuvM)
+var sYvqj = f("View", &izr5P, &mzr5P, nil, kT, &eYvqj)
+
+var AssociateDefaultView = &sFzej
+
+var BatchGetView = &sks2G
+
+var CreateIndex = &s9Wwg
+
+var CreateResourceExplorerSetup = &safYC
+
+var CreateView = &sS4T0
+
+var DeleteIndex = &scWTi
+
+var DeleteResourceExplorerSetup = &s8tqF
+
+var DeleteView = &sx3OO
+
+var DisassociateDefaultView = &sUnKH
+
+var GetAccountLevelServiceConfiguration = &sAmsB
+
+var GetDefaultView = &sJVvT
+
+var GetIndex = &shCKr
+
+var GetManagedView = &syyqy
+
+var GetResourceExplorerSetup = &s3R0G
+
+var GetServiceIndex = &sL22u
+
+var GetServiceView = &sonGZ
+
+var GetView = &sCkN4
+
+var ListIndexes = &sweCS
+
+var ListIndexesForMembers = &s3nkO
+
+var ListManagedViews = &sk66J
+
+var ListResources = &sCXbc
+
+var ListServiceIndexes = &sbqaJ
+
+var ListServiceViews = &sSX6V
+
+var ListStreamingAccessForServices = &sF7to
+
+var ListSupportedResourceTypes = &sdpp4
+
+var ListTagsForResource = &sM9Sf
+
+var ListViews = &sRZvw
+
+var Search = &sV4Ax
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateIndexType = &sZEza
+
+var UpdateView = &sAVyG
+
+var _ResourceExplorer = &sAILo
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var _AWSServiceAccessStatus = &sBBVw
+
+var BatchGetViewError = &sYOgt
+var BatchGetViewError_ViewArn = &sqHq1
+var BatchGetViewError_ErrorMessage = &sDwJd
+
+var _BatchGetViewErrors = &sGSP3
+var _BatchGetViewErrors_member = &sYM2P
+
+var _CFNResourceTypeList = &sChiS
+var _CFNResourceTypeList_member = &sRnSo
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_Code = &sfamb
+var ErrorDetails_Message = &s4DJT
+
+var IncludedProperty = &s1P95
+var IncludedProperty_Name = &s78um
+
+var _IncludedPropertyList = &sWQDn
+var _IncludedPropertyList_member = &sqDmb
+
+var Index = &sftNR
+var Index_Region = &sAGnJ
+var Index_Arn = &sK88D
+var Index_Type = &sOqGm
+
+var _IndexList = &sWAxs
+var _IndexList_member = &sBjcr
+
+var _IndexState = &sNNid
+
+var IndexStatus = &s3VvC
+var IndexStatus_Status = &sjW4i
+var IndexStatus_Index = &sjTl8
+var IndexStatus_ErrorDetails = &sq9FU
+
+var _IndexType = &sfTMN
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var ManagedView = &s6ch8
+var ManagedView_ManagedViewArn = &sVfRE
+var ManagedView_ManagedViewName = &snrA6
+var ManagedView_TrustedService = &srWRJ
+var ManagedView_LastUpdatedAt = &sxubw
+var ManagedView_Owner = &sOCtJ
+var ManagedView_Scope = &suXTd
+var ManagedView_IncludedProperties = &sfZ51
+var ManagedView_Filters = &sAWj1
+var ManagedView_ResourcePolicy = &sA7Yw
+var ManagedView_Version = &s4sdk
+
+var _ManagedViewArnList = &sVtiU
+var _ManagedViewArnList_member = &shuTw
+
+var MemberIndex = &sRX5K
+var MemberIndex_AccountId = &sL5jN
+var MemberIndex_Region = &sN2l8
+var MemberIndex_Arn = &sDLQ1
+var MemberIndex_Type = &scRjJ
+
+var _MemberIndexList = &sXyyD
+var _MemberIndexList_member = &ssdIx
+
+var _OperationStatus = &s2dzO
+
+var OrgConfiguration = &sNmnA
+var OrgConfiguration_AWSServiceAccessStatus = &sYlMH
+var OrgConfiguration_ServiceLinkedRole = &sPMsl
+
+var _QueryString = &s83MO
+
+var _RecorderType = &sZhgC
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var RegionStatus = &skdpw
+var RegionStatus_Region = &sPjhX
+var RegionStatus_Index = &sUrCi
+var RegionStatus_View = &sgEp9
+
+var _RegionStatusList = &sUi1s
+var _RegionStatusList_member = &sbcqq
+
+var Resource = &sUqyo
+var Resource_Arn = &sQxlk
+var Resource_OwningAccountId = &sm5c8
+var Resource_Region = &sFYN0
+var Resource_ResourceType = &svKMl
+var Resource_Service = &sji3d
+var Resource_CfnResourceType = &s2jy6
+var Resource_LastReportedAt = &sqXyd
+var Resource_Properties = &sgxi2
+
+var ResourceCount = &sZGSW
+var ResourceCount_TotalResources = &sQimt
+var ResourceCount_Complete = &sb7BJ
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceProperty = &sOdaw
+var ResourceProperty_Name = &suemN
+var ResourceProperty_LastReportedAt = &suTyM
+var ResourceProperty_Data = &sz4xo
+
+var _ResourcePropertyList = &s4IGk
+var _ResourcePropertyList_member = &s4fF7
+
+var _ResourceTypeList = &sxM32
+var _ResourceTypeList_member = &snu4E
+
+var SearchFilter = &sBfqS
+var SearchFilter_FilterString = &sq5kD
+
+var ServiceLinkedRecorderInfo = &swXgc
+var ServiceLinkedRecorderInfo_ServicePrincipal = &sSkeJ
+var ServiceLinkedRecorderInfo_RecorderName = &smPx0
+var ServiceLinkedRecorderInfo_RecorderType = &sGh0G
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Name = &s6ykm
+var ServiceQuotaExceededException_Value = &soIVT
+
+var ServiceView = &salKO
+var ServiceView_ServiceViewArn = &sCVBJ
+var ServiceView_ServiceViewName = &sEdQb
+var ServiceView_Filters = &smtVn
+var ServiceView_IncludedProperties = &sKBmN
+var ServiceView_StreamingAccessForService = &sChB0
+var ServiceView_ScopeType = &s8tAU
+var ServiceView_ServiceLinkedRecorder = &sYEDC
+
+var _ServiceViewArnList = &sObSF
+var _ServiceViewArnList_member = &s9uBp
+
+var _ServiceViewName = &spgYp
+
+var StreamingAccessDetails = &sG6IZ
+var StreamingAccessDetails_ServicePrincipal = &sSBPw
+var StreamingAccessDetails_CreatedAt = &sBieA
+
+var _StreamingAccessDetailsList = &sbmZp
+var _StreamingAccessDetailsList_member = &slQTH
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var SupportedResourceType = &sTvUi
+var SupportedResourceType_Service = &sPk0U
+var SupportedResourceType_ResourceType = &sU4k2
+var SupportedResourceType_CFNResourceTypes = &s6TCk
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_Message = &sPGSX
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_ValidationIssue = &sPvqd
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var View = &szr5P
+var View_ViewArn = &sq83b
+var View_ViewName = &s6qtA
+var View_Owner = &scEbI
+var View_LastUpdatedAt = &sYZbD
+var View_Scope = &sh8oi
+var View_IncludedProperties = &ssLx6
+var View_Filters = &sjPD1
+
+var _ViewArnList = &sGHkj
+var _ViewArnList_member = &suTrP
+
+var _ViewList = &sA2Op
+var _ViewList_member = &sTOTO
+
+var _ViewName = &sBilg
+
+var ViewStatus = &sDA45
+var ViewStatus_Status = &s58r8
+var ViewStatus_View = &sSJQR
+var ViewStatus_ErrorDetails = &sCK9u
+
+var AssociateDefaultViewInput = &sk7SQ
+var AssociateDefaultViewInput_ViewArn = &sF9Me
+
+var AssociateDefaultViewOutput = &srJLi
+var AssociateDefaultViewOutput_ViewArn = &sHawD
+
+var BatchGetViewInput = &s4bPX
+var BatchGetViewInput_ViewArns = &sDW8P
+
+var BatchGetViewOutput = &sy8FK
+var BatchGetViewOutput_Views = &sqXtT
+var BatchGetViewOutput_Errors = &sRo9W
+
+var CreateIndexInput = &sxnpM
+var CreateIndexInput_ClientToken = &sf4Jj
+var CreateIndexInput_Tags = &s4nk2
+
+var CreateIndexOutput = &smzvV
+var CreateIndexOutput_Arn = &sBWQ7
+var CreateIndexOutput_State = &sHLpT
+var CreateIndexOutput_CreatedAt = &szBXJ
+
+var CreateResourceExplorerSetupInput = &shwrg
+var CreateResourceExplorerSetupInput_RegionList = &s98hf
+var CreateResourceExplorerSetupInput_AggregatorRegions = &sjqZH
+var CreateResourceExplorerSetupInput_ViewName = &sqBNz
+
+var CreateResourceExplorerSetupOutput = &sYw11
+var CreateResourceExplorerSetupOutput_TaskId = &s4eUk
+
+var CreateViewInput = &sb9Ow
+var CreateViewInput_ClientToken = &seElv
+var CreateViewInput_ViewName = &s4gH0
+var CreateViewInput_IncludedProperties = &scPeW
+var CreateViewInput_Scope = &sFCf2
+var CreateViewInput_Filters = &s32qP
+var CreateViewInput_Tags = &s6abm
+
+var CreateViewOutput = &sLymT
+var CreateViewOutput_View = &siA0s
+
+var DeleteIndexInput = &sBiQd
+var DeleteIndexInput_Arn = &sb0iT
+
+var DeleteIndexOutput = &s2RDk
+var DeleteIndexOutput_Arn = &s7SGG
+var DeleteIndexOutput_State = &sp4Zb
+var DeleteIndexOutput_LastUpdatedAt = &sOcVH
+
+var DeleteResourceExplorerSetupInput = &s9jxf
+var DeleteResourceExplorerSetupInput_RegionList = &spKmP
+var DeleteResourceExplorerSetupInput_DeleteInAllRegions = &s5iKx
+
+var DeleteResourceExplorerSetupOutput = &s7jKw
+var DeleteResourceExplorerSetupOutput_TaskId = &seZOm
+
+var DeleteViewInput = &sPAJP
+var DeleteViewInput_ViewArn = &sT5jL
+
+var DeleteViewOutput = &sl0yd
+var DeleteViewOutput_ViewArn = &sSpm6
+
+var GetAccountLevelServiceConfigurationOutput = &sgQxT
+var GetAccountLevelServiceConfigurationOutput_OrgConfiguration = &slkFM
+
+var GetDefaultViewOutput = &sAQoz
+var GetDefaultViewOutput_ViewArn = &szC51
+
+var GetIndexOutput = &slxxt
+var GetIndexOutput_Arn = &sPvkQ
+var GetIndexOutput_Type = &sZ9bv
+var GetIndexOutput_State = &sd9cd
+var GetIndexOutput_ReplicatingFrom = &st8dS
+var GetIndexOutput_ReplicatingTo = &sCt0B
+var GetIndexOutput_CreatedAt = &sqsVl
+var GetIndexOutput_LastUpdatedAt = &sfRYS
+var GetIndexOutput_Tags = &sClRj
+
+var GetManagedViewInput = &szGub
+var GetManagedViewInput_ManagedViewArn = &socHy
+
+var GetManagedViewOutput = &sUad8
+var GetManagedViewOutput_ManagedView = &sJfH5
+
+var GetResourceExplorerSetupInput = &sBIww
+var GetResourceExplorerSetupInput_TaskId = &sKU7Q
+var GetResourceExplorerSetupInput_MaxResults = &sjj1p
+var GetResourceExplorerSetupInput_NextToken = &seCxI
+
+var GetResourceExplorerSetupOutput = &sjecZ
+var GetResourceExplorerSetupOutput_Regions = &sj1rF
+var GetResourceExplorerSetupOutput_NextToken = &sKYcm
+
+var GetServiceIndexOutput = &sMujb
+var GetServiceIndexOutput_Arn = &snSqb
+var GetServiceIndexOutput_Type = &sdDy9
+
+var GetServiceViewInput = &sLpiI
+var GetServiceViewInput_ServiceViewArn = &sesoL
+
+var GetServiceViewOutput = &sR9iI
+var GetServiceViewOutput_View = &s6Xql
+
+var GetViewInput = &samEr
+var GetViewInput_ViewArn = &sdTMl
+
+var GetViewOutput = &sN0We
+var GetViewOutput_View = &sjy13
+var GetViewOutput_Tags = &sBYaa
+
+var ListIndexesForMembersInput = &suUqK
+var ListIndexesForMembersInput_AccountIdList = &sTDeN
+var ListIndexesForMembersInput_MaxResults = &stb3H
+var ListIndexesForMembersInput_NextToken = &smttc
+
+var ListIndexesForMembersOutput = &sQZSb
+var ListIndexesForMembersOutput_Indexes = &sYddN
+var ListIndexesForMembersOutput_NextToken = &sRhiz
+
+var ListIndexesInput = &sJxhE
+var ListIndexesInput_Type = &sFcvE
+var ListIndexesInput_Regions = &sHF6n
+var ListIndexesInput_MaxResults = &sJbWy
+var ListIndexesInput_NextToken = &sBz3B
+
+var ListIndexesOutput = &skxNj
+var ListIndexesOutput_Indexes = &sUJfp
+var ListIndexesOutput_NextToken = &s5e9e
+
+var ListManagedViewsInput = &sfB11
+var ListManagedViewsInput_MaxResults = &s7So0
+var ListManagedViewsInput_NextToken = &s15pW
+var ListManagedViewsInput_ServicePrincipal = &sobXf
+
+var ListManagedViewsOutput = &s5Wgr
+var ListManagedViewsOutput_NextToken = &sDYaF
+var ListManagedViewsOutput_ManagedViews = &sNRUa
+
+var ListResourcesInput = &stbTa
+var ListResourcesInput_Filters = &sQSu4
+var ListResourcesInput_MaxResults = &sBfNz
+var ListResourcesInput_ViewArn = &setdp
+var ListResourcesInput_NextToken = &sjno3
+
+var ListResourcesOutput = &sqE7O
+var ListResourcesOutput_Resources = &s032k
+var ListResourcesOutput_NextToken = &scKxi
+var ListResourcesOutput_ViewArn = &sJtVV
+
+var ListServiceIndexesInput = &s6boT
+var ListServiceIndexesInput_Regions = &s4nmW
+var ListServiceIndexesInput_MaxResults = &sx4AW
+var ListServiceIndexesInput_NextToken = &sUT4I
+
+var ListServiceIndexesOutput = &sPS4Q
+var ListServiceIndexesOutput_Indexes = &snKTZ
+var ListServiceIndexesOutput_NextToken = &suZz2
+
+var ListServiceViewsInput = &s64iZ
+var ListServiceViewsInput_MaxResults = &sLdMY
+var ListServiceViewsInput_NextToken = &scmSe
+
+var ListServiceViewsOutput = &suuGe
+var ListServiceViewsOutput_NextToken = &sciQG
+var ListServiceViewsOutput_ServiceViews = &sVbmM
+
+var ListStreamingAccessForServicesInput = &sBH8A
+var ListStreamingAccessForServicesInput_MaxResults = &scYdQ
+var ListStreamingAccessForServicesInput_NextToken = &sXsx6
+
+var ListStreamingAccessForServicesOutput = &sD5i3
+var ListStreamingAccessForServicesOutput_StreamingAccessForServices = &s5hmL
+var ListStreamingAccessForServicesOutput_NextToken = &sBJDi
+
+var ListSupportedResourceTypesInput = &sGcAq
+var ListSupportedResourceTypesInput_NextToken = &sT1I3
+var ListSupportedResourceTypesInput_MaxResults = &slcUn
+
+var ListSupportedResourceTypesOutput = &svhnE
+var ListSupportedResourceTypesOutput_ResourceTypes = &sberR
+var ListSupportedResourceTypesOutput_NextToken = &s2BmF
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListViewsInput = &sKFDH
+var ListViewsInput_NextToken = &soT6M
+var ListViewsInput_MaxResults = &suaAU
+
+var ListViewsOutput = &sdGbx
+var ListViewsOutput_Views = &s1hBX
+var ListViewsOutput_NextToken = &s0k5a
+
+var SearchInput = &sMHeh
+var SearchInput_QueryString = &sFjqI
+var SearchInput_MaxResults = &sZOCp
+var SearchInput_ViewArn = &sOiWc
+var SearchInput_NextToken = &sth2W
+
+var SearchOutput = &sHCLN
+var SearchOutput_Resources = &s7Aqz
+var SearchOutput_NextToken = &s4Puw
+var SearchOutput_ViewArn = &srP9K
+var SearchOutput_Count = &s2bSC
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateIndexTypeInput = &sTI4C
+var UpdateIndexTypeInput_Arn = &sKF79
+var UpdateIndexTypeInput_Type = &sUS1i
+
+var UpdateIndexTypeOutput = &sQxlA
+var UpdateIndexTypeOutput_Arn = &skls5
+var UpdateIndexTypeOutput_Type = &s4nkN
+var UpdateIndexTypeOutput_State = &sC0e3
+var UpdateIndexTypeOutput_LastUpdatedAt = &sWXj2
+
+var UpdateViewInput = &sSfJ5
+var UpdateViewInput_ViewArn = &stEt2
+var UpdateViewInput_IncludedProperties = &sxfMo
+var UpdateViewInput_Filters = &s55kl
+
+var UpdateViewOutput = &sRuvM
+var UpdateViewOutput_View = &sYvqj
+
+var ResourceExplorer = &smithy.ServiceSchema{Schema: &sAILo, Version: "2022-07-28"}

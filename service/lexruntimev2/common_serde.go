@@ -8,9 +8,6 @@ import (
 )
 
 func serializeActiveContextsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ActiveContext) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -21,9 +18,6 @@ func serializeActiveContextsList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeButtonsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Button) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -34,9 +28,6 @@ func serializeButtonsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []t
 }
 
 func serializeInterpretations(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Interpretation) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -47,9 +38,6 @@ func serializeInterpretations(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeMessages(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Message) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -60,9 +48,6 @@ func serializeMessages(s smithy.ShapeSerializer, schema *smithy.Schema, v []type
 }
 
 func serializeRuntimeHintValuesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RuntimeHintValue) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -73,9 +58,6 @@ func serializeRuntimeHintValuesList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -84,9 +66,6 @@ func serializeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Slot) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -100,6 +79,14 @@ func deserializeActiveContextsList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]types.ActiveContext, 0)
 	var vv types.ActiveContext
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ActiveContext
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ActiveContext{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -114,6 +101,14 @@ func deserializeButtonsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]t
 	*v = make([]types.Button, 0)
 	var vv types.Button
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Button
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Button{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -128,6 +123,14 @@ func deserializeInterpretations(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]types.Interpretation, 0)
 	var vv types.Interpretation
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Interpretation
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Interpretation{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -142,6 +145,14 @@ func deserializeMessages(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]type
 	*v = make([]types.Message, 0)
 	var vv types.Message
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Message
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Message{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -156,6 +167,14 @@ func deserializeRuntimeHintValuesList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]types.RuntimeHintValue, 0)
 	var vv types.RuntimeHintValue
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RuntimeHintValue
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RuntimeHintValue{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -170,6 +189,13 @@ func deserializeStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -184,6 +210,14 @@ func deserializeValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.
 	*v = make([]types.Slot, 0)
 	var vv types.Slot
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Slot
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Slot{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -195,9 +229,6 @@ func deserializeValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.
 }
 
 func serializeActiveContextParametersMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -207,9 +238,6 @@ func serializeActiveContextParametersMap(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeSlotHintsIntentMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]map[string]types.RuntimeHintDetails) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -219,9 +247,6 @@ func serializeSlotHintsIntentMap(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeSlotHintsSlotMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.RuntimeHintDetails) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -233,9 +258,6 @@ func serializeSlotHintsSlotMap(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeSlots(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.Slot) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -247,9 +269,6 @@ func serializeSlots(s smithy.ShapeSerializer, schema *smithy.Schema, v map[strin
 }
 
 func serializeStringMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -262,6 +281,13 @@ func deserializeActiveContextParametersMap(d smithy.ShapeDeserializer, s *smithy
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -276,6 +302,14 @@ func deserializeSlotHintsIntentMap(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make(map[string]map[string]types.RuntimeHintDetails)
 	var vv map[string]types.RuntimeHintDetails
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero map[string]types.RuntimeHintDetails
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeSlotHintsSlotMap(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -290,6 +324,14 @@ func deserializeSlotHintsSlotMap(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make(map[string]types.RuntimeHintDetails)
 	var vv types.RuntimeHintDetails
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RuntimeHintDetails
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.RuntimeHintDetails{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -304,6 +346,14 @@ func deserializeSlots(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[strin
 	*v = make(map[string]types.Slot)
 	var vv types.Slot
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Slot
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.Slot{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -318,6 +368,13 @@ func deserializeStringMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[s
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

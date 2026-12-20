@@ -4,2662 +4,2588 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateEventBus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventBus",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEventSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEventBus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventBus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEventSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEventBus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventBus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEventSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEventBuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventBuses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEventSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventSources",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResourcePolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListResourcePolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSubscribers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListSubscribers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutRawEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RevokeResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RevokeResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEventBus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventBus",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEventSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSEventsV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "AWSEventsV2",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://eventsv2.amazonaws.com/doc/2025-05-15"})
-
-var AWSEventsV2 = smithy.NewServiceSchema(_AWSEventsV2, "2025-05-15")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AwsServiceEventsSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "AwsServiceEventsSourceConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var AwsServiceEventsSourceConfiguration_AwsService *smithy.Schema
-
-var AwsServiceEventsSourceConfiguration_Pattern *smithy.Schema
-
-var AwsServiceEventsSourceConfiguration_OnFailureConfiguration *smithy.Schema
-
-var _AwsServiceSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "AwsServiceSource",
-}, smithy.ShapeTypeString, 0)
-
-var BatchConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "BatchConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var BatchConfiguration_MaxBatchSize *smithy.Schema
-
-var BatchConfiguration_MaxBatchWindowInSeconds *smithy.Schema
-
-var BusState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "BusState",
-}, smithy.ShapeTypeEnum, 7)
-var BusState_CREATING *smithy.Schema
-
-var BusState_CREATE_FAILED *smithy.Schema
-
-var BusState_UPDATING *smithy.Schema
-
-var BusState_UPDATE_FAILED *smithy.Schema
-
-var BusState_DELETING *smithy.Schema
-
-var BusState_ACTIVE *smithy.Schema
-
-var BusState_DELETE_FAILED *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConcurrentModificationException_Message *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConfluentPublicRegistryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ConfluentPublicRegistryConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ConfluentPublicRegistryConfiguration_ConnectionArn *smithy.Schema
-
-var _ConnectionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ConnectionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0)
-
-var _DeadLetterQueueArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeadLetterQueueArn",
-}, smithy.ShapeTypeString, 0)
-
-var DeduplicationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeduplicationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DeduplicationConfiguration_DeduplicationType *smithy.Schema
-
-var DeduplicationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeduplicationType",
-}, smithy.ShapeTypeEnum, 1)
-var DeduplicationType_CONTENT_BASED *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DetailType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DetailType",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var EncryptionConfiguration_KmsKeyIdentifier *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _EventBusArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusArn",
-}, smithy.ShapeTypeString, 0)
-
-var _EventBusName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusName",
-}, smithy.ShapeTypeString, 0)
-
-var EventBusSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusSummary",
-}, smithy.ShapeTypeStructure, 8)
-var EventBusSummary_Name *smithy.Schema
-
-var EventBusSummary_EventBusArn *smithy.Schema
-
-var EventBusSummary_Description *smithy.Schema
-
-var EventBusSummary_CreationTime *smithy.Schema
-
-var EventBusSummary_LastModifiedTime *smithy.Schema
-
-var EventBusSummary_State *smithy.Schema
-
-var EventBusSummary_StateReason *smithy.Schema
-
-var EventBusSummary_EventBusAccountId *smithy.Schema
-
-var _EventBusSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _EventBusSummaryList_member *smithy.Schema
-
-var _EventBusV2MetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusV2MetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _EventBusV2MetadataMap_key *smithy.Schema
-
-var _EventBusV2MetadataMap_value *smithy.Schema
-
-var EventBusV2Parameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusV2Parameters",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var EventBusV2Parameters_Metadata *smithy.Schema
-
-var EventBusV2Parameters_SystemMetadata *smithy.Schema
-
-var EventBusV2Parameters_DeduplicationConfiguration *smithy.Schema
-
-var EventBusV2SystemMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventBusV2SystemMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var EventBusV2SystemMetadata_EventGroupId *smithy.Schema
-
-var EventBusV2SystemMetadata_DeduplicationId *smithy.Schema
-
-var _EventData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventData",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _EventDeduplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventDeduplicationId",
-}, smithy.ShapeTypeString, 0)
-
-var _EventDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventDetail",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _EventId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventId",
-}, smithy.ShapeTypeString, 0)
-
-var _EventMetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventMetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var _EventMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _EventMetadataMap_key *smithy.Schema
-
-var _EventMetadataMap_value *smithy.Schema
-
-var _EventMetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventMetadataValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventPattern",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventResource",
-}, smithy.ShapeTypeString, 0)
-
-var _EventSourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var EventSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var EventSourceConfiguration_AwsServiceEventsConfiguration *smithy.Schema
-
-var EventSourceConfiguration_PartnerEventsConfiguration *smithy.Schema
-
-var _EventSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceName",
-}, smithy.ShapeTypeString, 0)
-
-var EventSourceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceState",
-}, smithy.ShapeTypeEnum, 7)
-var EventSourceState_CREATING *smithy.Schema
-
-var EventSourceState_ACTIVE *smithy.Schema
-
-var EventSourceState_UPDATING *smithy.Schema
-
-var EventSourceState_CREATE_FAILED *smithy.Schema
-
-var EventSourceState_UPDATE_FAILED *smithy.Schema
-
-var EventSourceState_DELETING *smithy.Schema
-
-var EventSourceState_DELETE_FAILED *smithy.Schema
-
-var EventSourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceSummary",
-}, smithy.ShapeTypeStructure, 9)
-var EventSourceSummary_EventSourceArn *smithy.Schema
-
-var EventSourceSummary_Name *smithy.Schema
-
-var EventSourceSummary_EventBusArn *smithy.Schema
-
-var EventSourceSummary_Type *smithy.Schema
-
-var EventSourceSummary_State *smithy.Schema
-
-var EventSourceSummary_Revoked *smithy.Schema
-
-var EventSourceSummary_CreationTime *smithy.Schema
-
-var EventSourceSummary_LastModifiedTime *smithy.Schema
-
-var EventSourceSummary_EventSourceAccountId *smithy.Schema
-
-var _EventSourceSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _EventSourceSummaryList_member *smithy.Schema
-
-var EventSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "EventSourceType",
-}, smithy.ShapeTypeEnum, 2)
-var EventSourceType_AWS_SERVICE_EVENTS *smithy.Schema
-
-var EventSourceType_PARTNER_EVENTS *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Pattern *smithy.Schema
-
-var Filter_Scope *smithy.Schema
-
-var FilterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "FilterConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FilterConfiguration_Language *smithy.Schema
-
-var FilterConfiguration_Filters *smithy.Schema
-
-var FilterLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "FilterLanguage",
-}, smithy.ShapeTypeEnum, 1)
-var FilterLanguage_EVENT_BRIDGE_PATTERN *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var FilterScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "FilterScope",
-}, smithy.ShapeTypeEnum, 3)
-var FilterScope_DATA *smithy.Schema
-
-var FilterScope_METADATA *smithy.Schema
-
-var FilterScope_SYSTEM_METADATA *smithy.Schema
-
-var _HeaderKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "HeaderKey",
-}, smithy.ShapeTypeString, 0)
-
-var _HeaderParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "HeaderParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _HeaderParametersMap_key *smithy.Schema
-
-var _HeaderParametersMap_value *smithy.Schema
-
-var _HeaderValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "HeaderValue",
-}, smithy.ShapeTypeString, 0)
-
-var HttpParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "HttpParameters",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var HttpParameters_PathParameterValues *smithy.Schema
-
-var HttpParameters_HeaderParameters *smithy.Schema
-
-var HttpParameters_QueryStringParameters *smithy.Schema
-
-var HttpParameters_InvocationTimeoutSeconds *smithy.Schema
-
-var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "IdempotentParameterMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var IdempotentParameterMismatchException_Message *smithy.Schema
-
-var IncludePayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "IncludePayload",
-}, smithy.ShapeTypeEnum, 2)
-var IncludePayload_FULL *smithy.Schema
-
-var IncludePayload_ON_ERROR_ONLY *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "InternalException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalException_Message *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidInputException_Message *smithy.Schema
-
-var InvalidStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "InvalidStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var InvalidStateException_Message *smithy.Schema
-
-var InvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "InvocationType",
-}, smithy.ShapeTypeEnum, 2)
-var InvocationType_EVENT *smithy.Schema
-
-var InvocationType_REQUEST_RESPONSE *smithy.Schema
-
-var InvokeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "InvokeConfiguration",
-}, smithy.ShapeTypeStructure, 10)
-var InvokeConfiguration_RoleArn *smithy.Schema
-
-var InvokeConfiguration_LambdaParameters *smithy.Schema
-
-var InvokeConfiguration_SqsParameters *smithy.Schema
-
-var InvokeConfiguration_SnsParameters *smithy.Schema
-
-var InvokeConfiguration_KinesisParameters *smithy.Schema
-
-var InvokeConfiguration_StepFunctionsParameters *smithy.Schema
-
-var InvokeConfiguration_HttpParameters *smithy.Schema
-
-var InvokeConfiguration_UniversalTargetParameters *smithy.Schema
-
-var InvokeConfiguration_EventBusV2Parameters *smithy.Schema
-
-var InvokeConfiguration_TargetArn *smithy.Schema
-
-var JsonataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "JsonataConfiguration",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var JsonataConfiguration_Expression *smithy.Schema
-
-var KinesisParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "KinesisParameters",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var KinesisParameters_PartitionKey *smithy.Schema
-
-var KinesisParameters_ExplicitHashKey *smithy.Schema
-
-var _KmsKeyIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "KmsKeyIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "LambdaParameters",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var LambdaParameters_InvocationType *smithy.Schema
-
-var LambdaParameters_Qualifier *smithy.Schema
-
-var LambdaParameters_DurableExecutionName *smithy.Schema
-
-var LambdaParameters_TenantId *smithy.Schema
-
-var LambdaParameters_InvocationTimeoutSeconds *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_Message *smithy.Schema
-
-var LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "LogConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LogConfiguration_Level *smithy.Schema
-
-var LogConfiguration_IncludePayload *smithy.Schema
-
-var LogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "LogLevel",
-}, smithy.ShapeTypeEnum, 3)
-var LogLevel_OFF *smithy.Schema
-
-var LogLevel_ERROR *smithy.Schema
-
-var LogLevel_INFO *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MessageAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "MessageAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NullableInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "NullableInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var OnFailureConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "OnFailureConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var OnFailureConfiguration_Arn *smithy.Schema
-
-var OrderingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "OrderingType",
-}, smithy.ShapeTypeEnum, 2)
-var OrderingType_FIFO *smithy.Schema
-
-var OrderingType_UNORDERED *smithy.Schema
-
-var _PartnerEventSourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PartnerEventSourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var PartnerEventsSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PartnerEventsSourceConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var PartnerEventsSourceConfiguration_PartnerEventSourceArn *smithy.Schema
-
-var PartnerEventsSourceConfiguration_Pattern *smithy.Schema
-
-var PartnerEventsSourceConfiguration_PartnerBusKmsKeyIdentifier *smithy.Schema
-
-var PartnerEventsSourceConfiguration_OnFailureConfiguration *smithy.Schema
-
-var _PathParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PathParameter",
-}, smithy.ShapeTypeString, 0)
-
-var _PathParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PathParameterList",
-}, smithy.ShapeTypeList, 1)
-var _PathParameterList_member *smithy.Schema
-
-var PointInTimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PointInTimeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var PointInTimeConfiguration_PointType *smithy.Schema
-
-var PointInTimeConfiguration_StartingPoint *smithy.Schema
-
-var PointInTimeConfiguration_EndPoint *smithy.Schema
-
-var PointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PointType",
-}, smithy.ShapeTypeEnum, 2)
-var PointType_HORIZON *smithy.Schema
-
-var PointType_TIMESTAMP *smithy.Schema
-
-var _PolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var PolicyLengthExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PolicyLengthExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var PolicyLengthExceededException_Message *smithy.Schema
-
-var _PolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyRevisionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PolicyRevisionId",
-}, smithy.ShapeTypeString, 0)
-
-var PublicPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PublicPolicyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var PublicPolicyException_Message *smithy.Schema
-
-var PutEventsRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsRequestEntry",
-}, smithy.ShapeTypeStructure, 6)
-var PutEventsRequestEntry_Source *smithy.Schema
-
-var PutEventsRequestEntry_DetailType *smithy.Schema
-
-var PutEventsRequestEntry_Detail *smithy.Schema
-
-var PutEventsRequestEntry_Resources *smithy.Schema
-
-var PutEventsRequestEntry_Time *smithy.Schema
-
-var PutEventsRequestEntry_SystemMetadata *smithy.Schema
-
-var _PutEventsRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutEventsRequestEntryList_member *smithy.Schema
-
-var _PutEventsResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsResourceList",
-}, smithy.ShapeTypeList, 1)
-var _PutEventsResourceList_member *smithy.Schema
-
-var PutEventsResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsResultEntry",
-}, smithy.ShapeTypeStructure, 5)
-var PutEventsResultEntry_EventId *smithy.Schema
-
-var PutEventsResultEntry_SequenceNumber *smithy.Schema
-
-var PutEventsResultEntry_SuccessCode *smithy.Schema
-
-var PutEventsResultEntry_ErrorCode *smithy.Schema
-
-var PutEventsResultEntry_ErrorMessage *smithy.Schema
-
-var _PutEventsResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutEventsResultEntryList_member *smithy.Schema
-
-var PutEventsSystemMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsSystemMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var PutEventsSystemMetadata_EventGroupId *smithy.Schema
-
-var PutEventsSystemMetadata_DeduplicationId *smithy.Schema
-
-var PutRawEventsRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsRequestEntry",
-}, smithy.ShapeTypeStructure, 3)
-var PutRawEventsRequestEntry_Data *smithy.Schema
-
-var PutRawEventsRequestEntry_Metadata *smithy.Schema
-
-var PutRawEventsRequestEntry_SystemMetadata *smithy.Schema
-
-var _PutRawEventsRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutRawEventsRequestEntryList_member *smithy.Schema
-
-var PutRawEventsResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsResultEntry",
-}, smithy.ShapeTypeStructure, 5)
-var PutRawEventsResultEntry_EventId *smithy.Schema
-
-var PutRawEventsResultEntry_SequenceNumber *smithy.Schema
-
-var PutRawEventsResultEntry_SuccessCode *smithy.Schema
-
-var PutRawEventsResultEntry_ErrorCode *smithy.Schema
-
-var PutRawEventsResultEntry_ErrorMessage *smithy.Schema
-
-var _PutRawEventsResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutRawEventsResultEntryList_member *smithy.Schema
-
-var PutRawEventsSystemMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsSystemMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var PutRawEventsSystemMetadata_ContentType *smithy.Schema
-
-var PutRawEventsSystemMetadata_DeduplicationId *smithy.Schema
-
-var PutRawEventsSystemMetadata_EventGroupId *smithy.Schema
-
-var _QueryStringKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "QueryStringKey",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryStringParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "QueryStringParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _QueryStringParametersMap_key *smithy.Schema
-
-var _QueryStringParametersMap_value *smithy.Schema
-
-var _QueryStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "QueryStringValue",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceAlreadyExistsException_Message *smithy.Schema
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceInUseException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourcePolicySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResourcePolicySummary",
-}, smithy.ShapeTypeStructure, 2)
-var ResourcePolicySummary_PolicyName *smithy.Schema
-
-var ResourcePolicySummary_RevisionId *smithy.Schema
-
-var _ResourcePolicySummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResourcePolicySummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ResourcePolicySummaryList_member *smithy.Schema
-
-var ResumePosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ResumePosition",
-}, smithy.ShapeTypeEnum, 2)
-var ResumePosition_LAST_PROCESSED *smithy.Schema
-
-var ResumePosition_LATEST *smithy.Schema
-
-var _RetentionPeriodInDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RetentionPeriodInDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var RetryPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RetryPolicy",
-}, smithy.ShapeTypeStructure, 3)
-var RetryPolicy_MaxRetryAttempts *smithy.Schema
-
-var RetryPolicy_MaxEventAgeInSeconds *smithy.Schema
-
-var RetryPolicy_RetryStrategy *smithy.Schema
-
-var RetryStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RetryStrategy",
-}, smithy.ShapeTypeEnum, 1)
-var RetryStrategy_ALL *smithy.Schema
-
-var _RevocableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RevocableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var SchemaRegistryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SchemaRegistryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SchemaRegistryConfiguration_RegistryUri *smithy.Schema
-
-var SchemaRegistryConfiguration_ConfluentPublicRegistryConfiguration *smithy.Schema
-
-var SchemaRegistryUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SchemaRegistryUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var SchemaRegistryUnavailableException_Message *smithy.Schema
-
-var _SchemaRegistryUri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SchemaRegistryUri",
-}, smithy.ShapeTypeString, 0)
-
-var _SequenceNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SequenceNumber",
-}, smithy.ShapeTypeString, 0)
-
-var _SnsMessageAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SnsMessageAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _SnsMessageAttributeMap_key *smithy.Schema
-
-var _SnsMessageAttributeMap_value *smithy.Schema
-
-var SnsMessageAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SnsMessageAttributeValue",
-}, smithy.ShapeTypeStructure, 3)
-var SnsMessageAttributeValue_DataType *smithy.Schema
-
-var SnsMessageAttributeValue_StringValue *smithy.Schema
-
-var SnsMessageAttributeValue_BinaryValue *smithy.Schema
-
-var SnsParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SnsParameters",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var SnsParameters_MessageGroupId *smithy.Schema
-
-var SnsParameters_MessageDeduplicationId *smithy.Schema
-
-var SnsParameters_Subject *smithy.Schema
-
-var SnsParameters_MessageStructure *smithy.Schema
-
-var SnsParameters_MessageAttributes *smithy.Schema
-
-var _Source = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Source",
-}, smithy.ShapeTypeString, 0)
-
-var _SqsMessageAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SqsMessageAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _SqsMessageAttributeMap_key *smithy.Schema
-
-var _SqsMessageAttributeMap_value *smithy.Schema
-
-var SqsMessageAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SqsMessageAttributeValue",
-}, smithy.ShapeTypeStructure, 3)
-var SqsMessageAttributeValue_DataType *smithy.Schema
-
-var SqsMessageAttributeValue_StringValue *smithy.Schema
-
-var SqsMessageAttributeValue_BinaryValue *smithy.Schema
-
-var SqsParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SqsParameters",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var SqsParameters_MessageGroupId *smithy.Schema
-
-var SqsParameters_MessageDeduplicationId *smithy.Schema
-
-var SqsParameters_DelaySeconds *smithy.Schema
-
-var SqsParameters_MessageAttributes *smithy.Schema
-
-var SqsParameters_MessageSystemAttributes *smithy.Schema
-
-var StartingPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "StartingPosition",
-}, smithy.ShapeTypeEnum, 2)
-var StartingPosition_LATEST *smithy.Schema
-
-var StartingPosition_POINT_IN_TIME *smithy.Schema
-
-var _StateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "StateReason",
-}, smithy.ShapeTypeString, 0)
-
-var StepFunctionsParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "StepFunctionsParameters",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var StepFunctionsParameters_InvocationType *smithy.Schema
-
-var StepFunctionsParameters_Name *smithy.Schema
-
-var StepFunctionsParameters_TraceHeader *smithy.Schema
-
-var StepFunctionsParameters_InvocationTimeoutSeconds *smithy.Schema
-
-var StorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "StorageConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var StorageConfiguration_RetentionPeriodInDays *smithy.Schema
-
-var StorageConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "StorageConfigurationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StorageConfigurationOutput_RetentionPeriodInDays *smithy.Schema
-
-var StorageConfigurationOutput_RetentionWindowStartTime *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubscriberArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SubscriberArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SubscriberName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SubscriberName",
-}, smithy.ShapeTypeString, 0)
-
-var SubscriberState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SubscriberState",
-}, smithy.ShapeTypeEnum, 2)
-var SubscriberState_RUNNING *smithy.Schema
-
-var SubscriberState_STOPPED *smithy.Schema
-
-var SubscriberSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SubscriberSummary",
-}, smithy.ShapeTypeStructure, 10)
-var SubscriberSummary_SubscriberArn *smithy.Schema
-
-var SubscriberSummary_Name *smithy.Schema
-
-var SubscriberSummary_EventBusArn *smithy.Schema
-
-var SubscriberSummary_TargetArn *smithy.Schema
-
-var SubscriberSummary_Type *smithy.Schema
-
-var SubscriberSummary_Revoked *smithy.Schema
-
-var SubscriberSummary_State *smithy.Schema
-
-var SubscriberSummary_CreationTime *smithy.Schema
-
-var SubscriberSummary_LastModifiedTime *smithy.Schema
-
-var SubscriberSummary_SubscriberAccountId *smithy.Schema
-
-var _SubscriberSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SubscriberSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriberSummaryList_member *smithy.Schema
-
-var SuccessCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "SuccessCode",
-}, smithy.ShapeTypeEnum, 2)
-var SuccessCode_PUBLISHED *smithy.Schema
-
-var SuccessCode_DEDUPLICATED *smithy.Schema
-
-var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TaggableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TargetResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Transformer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "Transformer",
-}, smithy.ShapeTypeStructure, 2)
-var Transformer_Type *smithy.Schema
-
-var Transformer_JsonataConfiguration *smithy.Schema
-
-var TransformerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TransformerType",
-}, smithy.ShapeTypeEnum, 3)
-var TransformerType_RAW *smithy.Schema
-
-var TransformerType_WITH_METADATA *smithy.Schema
-
-var TransformerType_JSONATA *smithy.Schema
-
-var _UniversalTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UniversalTargetInput",
-}, smithy.ShapeTypeString, 0)
-
-var UniversalTargetParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UniversalTargetParameters",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var UniversalTargetParameters_Input *smithy.Schema
-
-var UniversalTargetParameters_InvocationTimeoutSeconds *smithy.Schema
-
-var UpdateInvokeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateInvokeConfiguration",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateInvokeConfiguration_RoleArn *smithy.Schema
-
-var UpdateInvokeConfiguration_LambdaParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_SqsParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_SnsParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_KinesisParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_StepFunctionsParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_HttpParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_UniversalTargetParameters *smithy.Schema
-
-var UpdateInvokeConfiguration_EventBusV2Parameters *smithy.Schema
-
-var CreateEventBusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventBusRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateEventBusRequest_Name *smithy.Schema
-
-var CreateEventBusRequest_Description *smithy.Schema
-
-var CreateEventBusRequest_EncryptionConfiguration *smithy.Schema
-
-var CreateEventBusRequest_StorageConfiguration *smithy.Schema
-
-var CreateEventBusRequest_Tags *smithy.Schema
-
-var CreateEventBusRequest_ClientToken *smithy.Schema
-
-var CreateEventBusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventBusResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateEventBusResponse_EventBusArn *smithy.Schema
-
-var CreateEventBusResponse_Name *smithy.Schema
-
-var CreateEventBusResponse_Description *smithy.Schema
-
-var CreateEventBusResponse_EncryptionConfiguration *smithy.Schema
-
-var CreateEventBusResponse_StorageConfiguration *smithy.Schema
-
-var CreateEventBusResponse_State *smithy.Schema
-
-var CreateEventBusResponse_StateReason *smithy.Schema
-
-var CreateEventBusResponse_CreationTime *smithy.Schema
-
-var CreateEventSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventSourceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateEventSourceRequest_Name *smithy.Schema
-
-var CreateEventSourceRequest_EventBusArn *smithy.Schema
-
-var CreateEventSourceRequest_Configuration *smithy.Schema
-
-var CreateEventSourceRequest_Description *smithy.Schema
-
-var CreateEventSourceRequest_Tags *smithy.Schema
-
-var CreateEventSourceRequest_ClientToken *smithy.Schema
-
-var CreateEventSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateEventSourceResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CreateEventSourceResponse_EventSourceArn *smithy.Schema
-
-var CreateEventSourceResponse_Name *smithy.Schema
-
-var CreateEventSourceResponse_EventBusArn *smithy.Schema
-
-var CreateEventSourceResponse_State *smithy.Schema
-
-var CreateEventSourceResponse_CreationTime *smithy.Schema
-
-var CreateSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateSubscriberRequest",
-}, smithy.ShapeTypeStructure, 16)
-var CreateSubscriberRequest_Name *smithy.Schema
-
-var CreateSubscriberRequest_EventBusArn *smithy.Schema
-
-var CreateSubscriberRequest_InvokeConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_Description *smithy.Schema
-
-var CreateSubscriberRequest_FilterConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_Type *smithy.Schema
-
-var CreateSubscriberRequest_StartingPosition *smithy.Schema
-
-var CreateSubscriberRequest_PointInTimeConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_BatchConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_Transformer *smithy.Schema
-
-var CreateSubscriberRequest_RetryPolicy *smithy.Schema
-
-var CreateSubscriberRequest_OnFailureConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_LogConfiguration *smithy.Schema
-
-var CreateSubscriberRequest_State *smithy.Schema
-
-var CreateSubscriberRequest_Tags *smithy.Schema
-
-var CreateSubscriberRequest_ClientToken *smithy.Schema
-
-var CreateSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "CreateSubscriberResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateSubscriberResponse_SubscriberArn *smithy.Schema
-
-var CreateSubscriberResponse_Name *smithy.Schema
-
-var CreateSubscriberResponse_EventBusArn *smithy.Schema
-
-var CreateSubscriberResponse_Type *smithy.Schema
-
-var CreateSubscriberResponse_StartingPosition *smithy.Schema
-
-var CreateSubscriberResponse_PointInTimeConfiguration *smithy.Schema
-
-var CreateSubscriberResponse_State *smithy.Schema
-
-var CreateSubscriberResponse_CreationTime *smithy.Schema
-
-var DeleteEventBusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventBusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEventBusRequest_EventBusArn *smithy.Schema
-
-var DeleteEventBusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventBusResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEventSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventSourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEventSourceRequest_EventSourceArn *smithy.Schema
-
-var DeleteEventSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteEventSourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var DeleteResourcePolicyRequest_PolicyName *smithy.Schema
-
-var DeleteResourcePolicyRequest_ExpectedRevisionId *smithy.Schema
-
-var DeleteResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourcePolicyResponse_RevisionId *smithy.Schema
-
-var DeleteSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteSubscriberRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSubscriberRequest_SubscriberArn *smithy.Schema
-
-var DeleteSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DeleteSubscriberResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeEventBusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventBusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEventBusRequest_EventBusArn *smithy.Schema
-
-var DescribeEventBusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventBusResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeEventBusResponse_EventBusArn *smithy.Schema
-
-var DescribeEventBusResponse_Name *smithy.Schema
-
-var DescribeEventBusResponse_Description *smithy.Schema
-
-var DescribeEventBusResponse_EncryptionConfiguration *smithy.Schema
-
-var DescribeEventBusResponse_StorageConfiguration *smithy.Schema
-
-var DescribeEventBusResponse_CreationTime *smithy.Schema
-
-var DescribeEventBusResponse_LastModifiedTime *smithy.Schema
-
-var DescribeEventBusResponse_State *smithy.Schema
-
-var DescribeEventBusResponse_StateReason *smithy.Schema
-
-var DescribeEventSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventSourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEventSourceRequest_EventSourceArn *smithy.Schema
-
-var DescribeEventSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeEventSourceResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeEventSourceResponse_EventSourceArn *smithy.Schema
-
-var DescribeEventSourceResponse_Name *smithy.Schema
-
-var DescribeEventSourceResponse_EventBusArn *smithy.Schema
-
-var DescribeEventSourceResponse_Configuration *smithy.Schema
-
-var DescribeEventSourceResponse_Description *smithy.Schema
-
-var DescribeEventSourceResponse_State *smithy.Schema
-
-var DescribeEventSourceResponse_Revoked *smithy.Schema
-
-var DescribeEventSourceResponse_CreationTime *smithy.Schema
-
-var DescribeEventSourceResponse_LastModifiedTime *smithy.Schema
-
-var DescribeSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeSubscriberRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSubscriberRequest_SubscriberArn *smithy.Schema
-
-var DescribeSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "DescribeSubscriberResponse",
-}, smithy.ShapeTypeStructure, 18)
-var DescribeSubscriberResponse_SubscriberArn *smithy.Schema
-
-var DescribeSubscriberResponse_Name *smithy.Schema
-
-var DescribeSubscriberResponse_EventBusArn *smithy.Schema
-
-var DescribeSubscriberResponse_InvokeConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_Description *smithy.Schema
-
-var DescribeSubscriberResponse_FilterConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_Type *smithy.Schema
-
-var DescribeSubscriberResponse_StartingPosition *smithy.Schema
-
-var DescribeSubscriberResponse_PointInTimeConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_BatchConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_Transformer *smithy.Schema
-
-var DescribeSubscriberResponse_RetryPolicy *smithy.Schema
-
-var DescribeSubscriberResponse_OnFailureConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_LogConfiguration *smithy.Schema
-
-var DescribeSubscriberResponse_State *smithy.Schema
-
-var DescribeSubscriberResponse_Revoked *smithy.Schema
-
-var DescribeSubscriberResponse_CreationTime *smithy.Schema
-
-var DescribeSubscriberResponse_LastModifiedTime *smithy.Schema
-
-var GetResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "GetResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var GetResourcePolicyRequest_PolicyName *smithy.Schema
-
-var GetResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "GetResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetResourcePolicyResponse_ResourceArn *smithy.Schema
-
-var GetResourcePolicyResponse_PolicyDocument *smithy.Schema
-
-var GetResourcePolicyResponse_PolicyName *smithy.Schema
-
-var GetResourcePolicyResponse_RevisionId *smithy.Schema
-
-var ListEventBusesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventBusesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListEventBusesRequest_NamePrefix *smithy.Schema
-
-var ListEventBusesRequest_EventBusAccountId *smithy.Schema
-
-var ListEventBusesRequest_NextToken *smithy.Schema
-
-var ListEventBusesRequest_MaxResults *smithy.Schema
-
-var ListEventBusesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventBusesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventBusesResponse_EventBuses *smithy.Schema
-
-var ListEventBusesResponse_NextToken *smithy.Schema
-
-var ListEventSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventSourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListEventSourcesRequest_EventBusArn *smithy.Schema
-
-var ListEventSourcesRequest_NamePrefix *smithy.Schema
-
-var ListEventSourcesRequest_NextToken *smithy.Schema
-
-var ListEventSourcesRequest_MaxResults *smithy.Schema
-
-var ListEventSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListEventSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventSourcesResponse_EventSources *smithy.Schema
-
-var ListEventSourcesResponse_NextToken *smithy.Schema
-
-var ListResourcePoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListResourcePoliciesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourcePoliciesRequest_ResourceArn *smithy.Schema
-
-var ListResourcePoliciesRequest_NextToken *smithy.Schema
-
-var ListResourcePoliciesRequest_MaxResults *smithy.Schema
-
-var ListResourcePoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListResourcePoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourcePoliciesResponse_PolicySummaries *smithy.Schema
-
-var ListResourcePoliciesResponse_NextToken *smithy.Schema
-
-var ListSubscribersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListSubscribersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSubscribersRequest_EventBusArn *smithy.Schema
-
-var ListSubscribersRequest_NamePrefix *smithy.Schema
-
-var ListSubscribersRequest_NextToken *smithy.Schema
-
-var ListSubscribersRequest_MaxResults *smithy.Schema
-
-var ListSubscribersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListSubscribersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscribersResponse_Subscribers *smithy.Schema
-
-var ListSubscribersResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutEventsRequest_EventBusArn *smithy.Schema
-
-var PutEventsRequest_Entries *smithy.Schema
-
-var PutEventsRequest_DeduplicationConfiguration *smithy.Schema
-
-var PutEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutEventsResponse_FailedEntryCount *smithy.Schema
-
-var PutEventsResponse_Entries *smithy.Schema
-
-var PutRawEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutRawEventsRequest_EventBusArn *smithy.Schema
-
-var PutRawEventsRequest_Entries *smithy.Schema
-
-var PutRawEventsRequest_SchemaRegistryConfiguration *smithy.Schema
-
-var PutRawEventsRequest_DeduplicationConfiguration *smithy.Schema
-
-var PutRawEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutRawEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutRawEventsResponse_FailedEntryCount *smithy.Schema
-
-var PutRawEventsResponse_Entries *smithy.Schema
-
-var PutResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var PutResourcePolicyRequest_PolicyDocument *smithy.Schema
-
-var PutResourcePolicyRequest_PolicyName *smithy.Schema
-
-var PutResourcePolicyRequest_ExpectedRevisionId *smithy.Schema
-
-var PutResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "PutResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PutResourcePolicyResponse_ResourceArn *smithy.Schema
-
-var PutResourcePolicyResponse_PolicyName *smithy.Schema
-
-var PutResourcePolicyResponse_RevisionId *smithy.Schema
-
-var RevokeResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RevokeResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RevokeResourceRequest_Arn *smithy.Schema
-
-var RevokeResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "RevokeResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RevokeResourceResponse_Arn *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEventBusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventBusRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateEventBusRequest_EventBusArn *smithy.Schema
-
-var UpdateEventBusRequest_Description *smithy.Schema
-
-var UpdateEventBusRequest_EncryptionConfiguration *smithy.Schema
-
-var UpdateEventBusRequest_StorageConfiguration *smithy.Schema
-
-var UpdateEventBusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventBusResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateEventBusResponse_EventBusArn *smithy.Schema
-
-var UpdateEventBusResponse_Name *smithy.Schema
-
-var UpdateEventBusResponse_Description *smithy.Schema
-
-var UpdateEventBusResponse_EncryptionConfiguration *smithy.Schema
-
-var UpdateEventBusResponse_StorageConfiguration *smithy.Schema
-
-var UpdateEventBusResponse_State *smithy.Schema
-
-var UpdateEventBusResponse_StateReason *smithy.Schema
-
-var UpdateEventBusResponse_LastModifiedTime *smithy.Schema
-
-var UpdateEventSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventSourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateEventSourceRequest_EventSourceArn *smithy.Schema
-
-var UpdateEventSourceRequest_Configuration *smithy.Schema
-
-var UpdateEventSourceRequest_Description *smithy.Schema
-
-var UpdateEventSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateEventSourceResponse",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateEventSourceResponse_EventSourceArn *smithy.Schema
-
-var UpdateEventSourceResponse_Name *smithy.Schema
-
-var UpdateEventSourceResponse_EventBusArn *smithy.Schema
-
-var UpdateEventSourceResponse_State *smithy.Schema
-
-var UpdateEventSourceResponse_LastModifiedTime *smithy.Schema
-
-var UpdateSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateSubscriberRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateSubscriberRequest_SubscriberArn *smithy.Schema
-
-var UpdateSubscriberRequest_Description *smithy.Schema
-
-var UpdateSubscriberRequest_State *smithy.Schema
-
-var UpdateSubscriberRequest_ResumePosition *smithy.Schema
-
-var UpdateSubscriberRequest_InvokeConfiguration *smithy.Schema
-
-var UpdateSubscriberRequest_FilterConfiguration *smithy.Schema
-
-var UpdateSubscriberRequest_BatchConfiguration *smithy.Schema
-
-var UpdateSubscriberRequest_Transformer *smithy.Schema
-
-var UpdateSubscriberRequest_RetryPolicy *smithy.Schema
-
-var UpdateSubscriberRequest_OnFailureConfiguration *smithy.Schema
-
-var UpdateSubscriberRequest_LogConfiguration *smithy.Schema
-
-var UpdateSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.eventbridgev2",
-	Name:      "UpdateSubscriberResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateSubscriberResponse_SubscriberArn *smithy.Schema
-
-var UpdateSubscriberResponse_Name *smithy.Schema
-
-var UpdateSubscriberResponse_EventBusArn *smithy.Schema
-
-var UpdateSubscriberResponse_Type *smithy.Schema
-
-var UpdateSubscriberResponse_StartingPosition *smithy.Schema
-
-var UpdateSubscriberResponse_PointInTimeConfiguration *smithy.Schema
-
-var UpdateSubscriberResponse_State *smithy.Schema
-
-var UpdateSubscriberResponse_LastModifiedTime *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	OnFailureConfiguration_Arn = OnFailureConfiguration.AddMember("Arn", _DeadLetterQueueArn)
-
-	AwsServiceEventsSourceConfiguration_AwsService = AwsServiceEventsSourceConfiguration.AddMember("AwsService", _AwsServiceSource)
-
-	AwsServiceEventsSourceConfiguration_Pattern = AwsServiceEventsSourceConfiguration.AddMember("Pattern", _EventPattern)
-
-	AwsServiceEventsSourceConfiguration_OnFailureConfiguration = AwsServiceEventsSourceConfiguration.AddMember("OnFailureConfiguration", OnFailureConfiguration)
-
-	BatchConfiguration_MaxBatchSize = BatchConfiguration.AddMember("MaxBatchSize", _NullableInteger)
-
-	BatchConfiguration_MaxBatchWindowInSeconds = BatchConfiguration.AddMember("MaxBatchWindowInSeconds", _NullableInteger)
-
-	BusState_CREATING = BusState.AddMember("CREATING", smithyprelude.Unit)
-
-	BusState_CREATE_FAILED = BusState.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	BusState_UPDATING = BusState.AddMember("UPDATING", smithyprelude.Unit)
-
-	BusState_UPDATE_FAILED = BusState.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	BusState_DELETING = BusState.AddMember("DELETING", smithyprelude.Unit)
-
-	BusState_ACTIVE = BusState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	BusState_DELETE_FAILED = BusState.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	ConcurrentModificationException_Message = ConcurrentModificationException.AddMember("Message", smithyprelude.String)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	ConfluentPublicRegistryConfiguration_ConnectionArn = ConfluentPublicRegistryConfiguration.AddMember("ConnectionArn", _ConnectionArn)
-
-	DeduplicationType_CONTENT_BASED = DeduplicationType.AddMember("CONTENT_BASED", smithyprelude.Unit)
-
-	DeduplicationConfiguration_DeduplicationType = DeduplicationConfiguration.AddMember("DeduplicationType", DeduplicationType)
-
-	EncryptionConfiguration_KmsKeyIdentifier = EncryptionConfiguration.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	EventBusSummary_Name = EventBusSummary.AddMember("Name", _EventBusName)
-
-	EventBusSummary_EventBusArn = EventBusSummary.AddMember("EventBusArn", _EventBusArn)
-
-	EventBusSummary_Description = EventBusSummary.AddMember("Description", _Description)
-
-	EventBusSummary_CreationTime = EventBusSummary.AddMember("CreationTime", _Timestamp)
-
-	EventBusSummary_LastModifiedTime = EventBusSummary.AddMember("LastModifiedTime", _Timestamp)
-
-	EventBusSummary_State = EventBusSummary.AddMember("State", BusState)
-
-	EventBusSummary_StateReason = EventBusSummary.AddMember("StateReason", _StateReason)
-
-	EventBusSummary_EventBusAccountId = EventBusSummary.AddMember("EventBusAccountId", _AccountId)
-
-	_EventBusSummaryList_member = _EventBusSummaryList.AddMember("member", EventBusSummary)
-
-	_EventBusV2MetadataMap_key = _EventBusV2MetadataMap.AddMember("key", _String)
-
-	_EventBusV2MetadataMap_value = _EventBusV2MetadataMap.AddMember("value", _String)
-
-	EventBusV2SystemMetadata_EventGroupId = EventBusV2SystemMetadata.AddMember("EventGroupId", _String)
-
-	EventBusV2SystemMetadata_DeduplicationId = EventBusV2SystemMetadata.AddMember("DeduplicationId", _String)
-
-	EventBusV2Parameters_Metadata = EventBusV2Parameters.AddMember("Metadata", _EventBusV2MetadataMap)
-
-	EventBusV2Parameters_SystemMetadata = EventBusV2Parameters.AddMember("SystemMetadata", EventBusV2SystemMetadata)
-
-	EventBusV2Parameters_DeduplicationConfiguration = EventBusV2Parameters.AddMember("DeduplicationConfiguration", DeduplicationConfiguration)
-
-	_EventMetadataMap_key = _EventMetadataMap.AddMember("key", _EventMetadataKey)
-
-	_EventMetadataMap_value = _EventMetadataMap.AddMember("value", _EventMetadataValue)
-
-	PartnerEventsSourceConfiguration_PartnerEventSourceArn = PartnerEventsSourceConfiguration.AddMember("PartnerEventSourceArn", _PartnerEventSourceArn)
-
-	PartnerEventsSourceConfiguration_Pattern = PartnerEventsSourceConfiguration.AddMember("Pattern", _EventPattern)
-
-	PartnerEventsSourceConfiguration_PartnerBusKmsKeyIdentifier = PartnerEventsSourceConfiguration.AddMember("PartnerBusKmsKeyIdentifier", _KmsKeyIdentifier)
-
-	PartnerEventsSourceConfiguration_OnFailureConfiguration = PartnerEventsSourceConfiguration.AddMember("OnFailureConfiguration", OnFailureConfiguration)
-
-	EventSourceConfiguration_AwsServiceEventsConfiguration = EventSourceConfiguration.AddMember("AwsServiceEventsConfiguration", AwsServiceEventsSourceConfiguration)
-
-	EventSourceConfiguration_PartnerEventsConfiguration = EventSourceConfiguration.AddMember("PartnerEventsConfiguration", PartnerEventsSourceConfiguration)
-
-	EventSourceState_CREATING = EventSourceState.AddMember("CREATING", smithyprelude.Unit)
-
-	EventSourceState_ACTIVE = EventSourceState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EventSourceState_UPDATING = EventSourceState.AddMember("UPDATING", smithyprelude.Unit)
-
-	EventSourceState_CREATE_FAILED = EventSourceState.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	EventSourceState_UPDATE_FAILED = EventSourceState.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	EventSourceState_DELETING = EventSourceState.AddMember("DELETING", smithyprelude.Unit)
-
-	EventSourceState_DELETE_FAILED = EventSourceState.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	EventSourceType_AWS_SERVICE_EVENTS = EventSourceType.AddMember("AWS_SERVICE_EVENTS", smithyprelude.Unit)
-
-	EventSourceType_PARTNER_EVENTS = EventSourceType.AddMember("PARTNER_EVENTS", smithyprelude.Unit)
-
-	EventSourceSummary_EventSourceArn = EventSourceSummary.AddMember("EventSourceArn", _EventSourceArn)
-
-	EventSourceSummary_Name = EventSourceSummary.AddMember("Name", _EventSourceName)
-
-	EventSourceSummary_EventBusArn = EventSourceSummary.AddMember("EventBusArn", _EventBusArn)
-
-	EventSourceSummary_Type = EventSourceSummary.AddMember("Type", EventSourceType)
-
-	EventSourceSummary_State = EventSourceSummary.AddMember("State", EventSourceState)
-
-	EventSourceSummary_Revoked = EventSourceSummary.AddMember("Revoked", smithyprelude.Boolean)
-
-	EventSourceSummary_CreationTime = EventSourceSummary.AddMember("CreationTime", _Timestamp)
-
-	EventSourceSummary_LastModifiedTime = EventSourceSummary.AddMember("LastModifiedTime", _Timestamp)
-
-	EventSourceSummary_EventSourceAccountId = EventSourceSummary.AddMember("EventSourceAccountId", _AccountId)
-
-	_EventSourceSummaryList_member = _EventSourceSummaryList.AddMember("member", EventSourceSummary)
-
-	FilterScope_DATA = FilterScope.AddMember("DATA", smithyprelude.Unit)
-
-	FilterScope_METADATA = FilterScope.AddMember("METADATA", smithyprelude.Unit)
-
-	FilterScope_SYSTEM_METADATA = FilterScope.AddMember("SYSTEM_METADATA", smithyprelude.Unit)
-
-	Filter_Pattern = Filter.AddMember("Pattern", _EventPattern)
-
-	Filter_Scope = Filter.AddMember("Scope", FilterScope)
-
-	FilterLanguage_EVENT_BRIDGE_PATTERN = FilterLanguage.AddMember("EVENT_BRIDGE_PATTERN", smithyprelude.Unit)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	FilterConfiguration_Language = FilterConfiguration.AddMember("Language", FilterLanguage)
-
-	FilterConfiguration_Filters = FilterConfiguration.AddMember("Filters", _FilterList)
-
-	_HeaderParametersMap_key = _HeaderParametersMap.AddMember("key", _HeaderKey)
-
-	_HeaderParametersMap_value = _HeaderParametersMap.AddMember("value", _HeaderValue)
-
-	_PathParameterList_member = _PathParameterList.AddMember("member", _PathParameter)
-
-	_QueryStringParametersMap_key = _QueryStringParametersMap.AddMember("key", _QueryStringKey)
-
-	_QueryStringParametersMap_value = _QueryStringParametersMap.AddMember("value", _QueryStringValue)
-
-	HttpParameters_PathParameterValues = HttpParameters.AddMember("PathParameterValues", _PathParameterList)
-
-	HttpParameters_HeaderParameters = HttpParameters.AddMember("HeaderParameters", _HeaderParametersMap)
-
-	HttpParameters_QueryStringParameters = HttpParameters.AddMember("QueryStringParameters", _QueryStringParametersMap)
-
-	HttpParameters_InvocationTimeoutSeconds = HttpParameters.AddMember("InvocationTimeoutSeconds", _String)
-
-	IdempotentParameterMismatchException_Message = IdempotentParameterMismatchException.AddMember("Message", smithyprelude.String)
-
-	IncludePayload_FULL = IncludePayload.AddMember("FULL", smithyprelude.Unit)
-
-	IncludePayload_ON_ERROR_ONLY = IncludePayload.AddMember("ON_ERROR_ONLY", smithyprelude.Unit)
-
-	InternalException_Message = InternalException.AddMember("Message", smithyprelude.String)
-
-	InvalidInputException_Message = InvalidInputException.AddMember("Message", smithyprelude.String)
-
-	InvalidStateException_Message = InvalidStateException.AddMember("Message", smithyprelude.String)
-
-	InvocationType_EVENT = InvocationType.AddMember("EVENT", smithyprelude.Unit)
-
-	InvocationType_REQUEST_RESPONSE = InvocationType.AddMember("REQUEST_RESPONSE", smithyprelude.Unit)
-
-	LambdaParameters_InvocationType = LambdaParameters.AddMember("InvocationType", InvocationType)
-
-	LambdaParameters_Qualifier = LambdaParameters.AddMember("Qualifier", _String)
-
-	LambdaParameters_DurableExecutionName = LambdaParameters.AddMember("DurableExecutionName", _String)
-
-	LambdaParameters_TenantId = LambdaParameters.AddMember("TenantId", _String)
-
-	LambdaParameters_InvocationTimeoutSeconds = LambdaParameters.AddMember("InvocationTimeoutSeconds", _String)
-
-	SqsMessageAttributeValue_DataType = SqsMessageAttributeValue.AddMember("DataType", _String)
-
-	SqsMessageAttributeValue_StringValue = SqsMessageAttributeValue.AddMember("StringValue", _String)
-
-	SqsMessageAttributeValue_BinaryValue = SqsMessageAttributeValue.AddMember("BinaryValue", _String)
-
-	_SqsMessageAttributeMap_key = _SqsMessageAttributeMap.AddMember("key", _MessageAttributeName)
-
-	_SqsMessageAttributeMap_value = _SqsMessageAttributeMap.AddMember("value", SqsMessageAttributeValue)
-
-	SqsParameters_MessageGroupId = SqsParameters.AddMember("MessageGroupId", _String)
-
-	SqsParameters_MessageDeduplicationId = SqsParameters.AddMember("MessageDeduplicationId", _String)
-
-	SqsParameters_DelaySeconds = SqsParameters.AddMember("DelaySeconds", _String)
-
-	SqsParameters_MessageAttributes = SqsParameters.AddMember("MessageAttributes", _SqsMessageAttributeMap)
-
-	SqsParameters_MessageSystemAttributes = SqsParameters.AddMember("MessageSystemAttributes", _SqsMessageAttributeMap)
-
-	SnsMessageAttributeValue_DataType = SnsMessageAttributeValue.AddMember("DataType", _String)
-
-	SnsMessageAttributeValue_StringValue = SnsMessageAttributeValue.AddMember("StringValue", _String)
-
-	SnsMessageAttributeValue_BinaryValue = SnsMessageAttributeValue.AddMember("BinaryValue", _String)
-
-	_SnsMessageAttributeMap_key = _SnsMessageAttributeMap.AddMember("key", _MessageAttributeName)
-
-	_SnsMessageAttributeMap_value = _SnsMessageAttributeMap.AddMember("value", SnsMessageAttributeValue)
-
-	SnsParameters_MessageGroupId = SnsParameters.AddMember("MessageGroupId", _String)
-
-	SnsParameters_MessageDeduplicationId = SnsParameters.AddMember("MessageDeduplicationId", _String)
-
-	SnsParameters_Subject = SnsParameters.AddMember("Subject", _String)
-
-	SnsParameters_MessageStructure = SnsParameters.AddMember("MessageStructure", _String)
-
-	SnsParameters_MessageAttributes = SnsParameters.AddMember("MessageAttributes", _SnsMessageAttributeMap)
-
-	KinesisParameters_PartitionKey = KinesisParameters.AddMember("PartitionKey", _String)
-
-	KinesisParameters_ExplicitHashKey = KinesisParameters.AddMember("ExplicitHashKey", _String)
-
-	StepFunctionsParameters_InvocationType = StepFunctionsParameters.AddMember("InvocationType", InvocationType)
-
-	StepFunctionsParameters_Name = StepFunctionsParameters.AddMember("Name", _String)
-
-	StepFunctionsParameters_TraceHeader = StepFunctionsParameters.AddMember("TraceHeader", _String)
-
-	StepFunctionsParameters_InvocationTimeoutSeconds = StepFunctionsParameters.AddMember("InvocationTimeoutSeconds", _String)
-
-	UniversalTargetParameters_Input = UniversalTargetParameters.AddMember("Input", _UniversalTargetInput)
-
-	UniversalTargetParameters_InvocationTimeoutSeconds = UniversalTargetParameters.AddMember("InvocationTimeoutSeconds", _String)
-
-	InvokeConfiguration_RoleArn = InvokeConfiguration.AddMember("RoleArn", _RoleArn)
-
-	InvokeConfiguration_LambdaParameters = InvokeConfiguration.AddMember("LambdaParameters", LambdaParameters)
-
-	InvokeConfiguration_SqsParameters = InvokeConfiguration.AddMember("SqsParameters", SqsParameters)
-
-	InvokeConfiguration_SnsParameters = InvokeConfiguration.AddMember("SnsParameters", SnsParameters)
-
-	InvokeConfiguration_KinesisParameters = InvokeConfiguration.AddMember("KinesisParameters", KinesisParameters)
-
-	InvokeConfiguration_StepFunctionsParameters = InvokeConfiguration.AddMember("StepFunctionsParameters", StepFunctionsParameters)
-
-	InvokeConfiguration_HttpParameters = InvokeConfiguration.AddMember("HttpParameters", HttpParameters)
-
-	InvokeConfiguration_UniversalTargetParameters = InvokeConfiguration.AddMember("UniversalTargetParameters", UniversalTargetParameters)
-
-	InvokeConfiguration_EventBusV2Parameters = InvokeConfiguration.AddMember("EventBusV2Parameters", EventBusV2Parameters)
-
-	InvokeConfiguration_TargetArn = InvokeConfiguration.AddMember("TargetArn", _TargetResourceArn)
-
-	JsonataConfiguration_Expression = JsonataConfiguration.AddMember("Expression", _String)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", smithyprelude.String)
-
-	LogLevel_OFF = LogLevel.AddMember("OFF", smithyprelude.Unit)
-
-	LogLevel_ERROR = LogLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	LogLevel_INFO = LogLevel.AddMember("INFO", smithyprelude.Unit)
-
-	LogConfiguration_Level = LogConfiguration.AddMember("Level", LogLevel)
-
-	LogConfiguration_IncludePayload = LogConfiguration.AddMember("IncludePayload", IncludePayload)
-
-	OrderingType_FIFO = OrderingType.AddMember("FIFO", smithyprelude.Unit)
-
-	OrderingType_UNORDERED = OrderingType.AddMember("UNORDERED", smithyprelude.Unit)
-
-	PointType_HORIZON = PointType.AddMember("HORIZON", smithyprelude.Unit)
-
-	PointType_TIMESTAMP = PointType.AddMember("TIMESTAMP", smithyprelude.Unit)
-
-	PointInTimeConfiguration_PointType = PointInTimeConfiguration.AddMember("PointType", PointType)
-
-	PointInTimeConfiguration_StartingPoint = PointInTimeConfiguration.AddMember("StartingPoint", _Timestamp)
-
-	PointInTimeConfiguration_EndPoint = PointInTimeConfiguration.AddMember("EndPoint", _Timestamp)
-
-	PolicyLengthExceededException_Message = PolicyLengthExceededException.AddMember("Message", smithyprelude.String)
-
-	PublicPolicyException_Message = PublicPolicyException.AddMember("Message", smithyprelude.String)
-
-	_PutEventsResourceList_member = _PutEventsResourceList.AddMember("member", _EventResource)
-
-	PutEventsSystemMetadata_EventGroupId = PutEventsSystemMetadata.AddMember("EventGroupId", _EventGroupId)
-
-	PutEventsSystemMetadata_DeduplicationId = PutEventsSystemMetadata.AddMember("DeduplicationId", _EventDeduplicationId)
-
-	PutEventsRequestEntry_Source = PutEventsRequestEntry.AddMember("Source", _Source)
-
-	PutEventsRequestEntry_DetailType = PutEventsRequestEntry.AddMember("DetailType", _DetailType)
-
-	PutEventsRequestEntry_Detail = PutEventsRequestEntry.AddMember("Detail", _EventDetail)
-
-	PutEventsRequestEntry_Resources = PutEventsRequestEntry.AddMember("Resources", _PutEventsResourceList)
-
-	PutEventsRequestEntry_Time = PutEventsRequestEntry.AddMember("Time", _Timestamp)
-
-	PutEventsRequestEntry_SystemMetadata = PutEventsRequestEntry.AddMember("SystemMetadata", PutEventsSystemMetadata)
-
-	_PutEventsRequestEntryList_member = _PutEventsRequestEntryList.AddMember("member", PutEventsRequestEntry)
-
-	SuccessCode_PUBLISHED = SuccessCode.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	SuccessCode_DEDUPLICATED = SuccessCode.AddMember("DEDUPLICATED", smithyprelude.Unit)
-
-	PutEventsResultEntry_EventId = PutEventsResultEntry.AddMember("EventId", _EventId)
-
-	PutEventsResultEntry_SequenceNumber = PutEventsResultEntry.AddMember("SequenceNumber", _SequenceNumber)
-
-	PutEventsResultEntry_SuccessCode = PutEventsResultEntry.AddMember("SuccessCode", SuccessCode)
-
-	PutEventsResultEntry_ErrorCode = PutEventsResultEntry.AddMember("ErrorCode", _ErrorCode)
-
-	PutEventsResultEntry_ErrorMessage = PutEventsResultEntry.AddMember("ErrorMessage", _ErrorMessage)
-
-	_PutEventsResultEntryList_member = _PutEventsResultEntryList.AddMember("member", PutEventsResultEntry)
-
-	PutRawEventsSystemMetadata_ContentType = PutRawEventsSystemMetadata.AddMember("ContentType", _ContentType)
-
-	PutRawEventsSystemMetadata_DeduplicationId = PutRawEventsSystemMetadata.AddMember("DeduplicationId", _EventDeduplicationId)
-
-	PutRawEventsSystemMetadata_EventGroupId = PutRawEventsSystemMetadata.AddMember("EventGroupId", _EventGroupId)
-
-	PutRawEventsRequestEntry_Data = PutRawEventsRequestEntry.AddMember("Data", _EventData)
-
-	PutRawEventsRequestEntry_Metadata = PutRawEventsRequestEntry.AddMember("Metadata", _EventMetadataMap)
-
-	PutRawEventsRequestEntry_SystemMetadata = PutRawEventsRequestEntry.AddMember("SystemMetadata", PutRawEventsSystemMetadata)
-
-	_PutRawEventsRequestEntryList_member = _PutRawEventsRequestEntryList.AddMember("member", PutRawEventsRequestEntry)
-
-	PutRawEventsResultEntry_EventId = PutRawEventsResultEntry.AddMember("EventId", _EventId)
-
-	PutRawEventsResultEntry_SequenceNumber = PutRawEventsResultEntry.AddMember("SequenceNumber", _SequenceNumber)
-
-	PutRawEventsResultEntry_SuccessCode = PutRawEventsResultEntry.AddMember("SuccessCode", SuccessCode)
-
-	PutRawEventsResultEntry_ErrorCode = PutRawEventsResultEntry.AddMember("ErrorCode", _ErrorCode)
-
-	PutRawEventsResultEntry_ErrorMessage = PutRawEventsResultEntry.AddMember("ErrorMessage", _ErrorMessage)
-
-	_PutRawEventsResultEntryList_member = _PutRawEventsResultEntryList.AddMember("member", PutRawEventsResultEntry)
-
-	ResourceAlreadyExistsException_Message = ResourceAlreadyExistsException.AddMember("Message", smithyprelude.String)
-
-	ResourceInUseException_Message = ResourceInUseException.AddMember("Message", smithyprelude.String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	ResourcePolicySummary_PolicyName = ResourcePolicySummary.AddMember("PolicyName", _PolicyName)
-
-	ResourcePolicySummary_RevisionId = ResourcePolicySummary.AddMember("RevisionId", _PolicyRevisionId)
-
-	_ResourcePolicySummaryList_member = _ResourcePolicySummaryList.AddMember("member", ResourcePolicySummary)
-
-	ResumePosition_LAST_PROCESSED = ResumePosition.AddMember("LAST_PROCESSED", smithyprelude.Unit)
-
-	ResumePosition_LATEST = ResumePosition.AddMember("LATEST", smithyprelude.Unit)
-
-	RetryStrategy_ALL = RetryStrategy.AddMember("ALL", smithyprelude.Unit)
-
-	RetryPolicy_MaxRetryAttempts = RetryPolicy.AddMember("MaxRetryAttempts", _NullableInteger)
-
-	RetryPolicy_MaxEventAgeInSeconds = RetryPolicy.AddMember("MaxEventAgeInSeconds", _NullableInteger)
-
-	RetryPolicy_RetryStrategy = RetryPolicy.AddMember("RetryStrategy", RetryStrategy)
-
-	SchemaRegistryConfiguration_RegistryUri = SchemaRegistryConfiguration.AddMember("RegistryUri", _SchemaRegistryUri)
-
-	SchemaRegistryConfiguration_ConfluentPublicRegistryConfiguration = SchemaRegistryConfiguration.AddMember("ConfluentPublicRegistryConfiguration", ConfluentPublicRegistryConfiguration)
-
-	SchemaRegistryUnavailableException_Message = SchemaRegistryUnavailableException.AddMember("Message", smithyprelude.String)
-
-	StartingPosition_LATEST = StartingPosition.AddMember("LATEST", smithyprelude.Unit)
-
-	StartingPosition_POINT_IN_TIME = StartingPosition.AddMember("POINT_IN_TIME", smithyprelude.Unit)
-
-	StorageConfiguration_RetentionPeriodInDays = StorageConfiguration.AddMember("RetentionPeriodInDays", _RetentionPeriodInDays)
-
-	StorageConfigurationOutput_RetentionPeriodInDays = StorageConfigurationOutput.AddMember("RetentionPeriodInDays", _RetentionPeriodInDays)
-
-	StorageConfigurationOutput_RetentionWindowStartTime = StorageConfigurationOutput.AddMember("RetentionWindowStartTime", _Timestamp)
-
-	SubscriberState_RUNNING = SubscriberState.AddMember("RUNNING", smithyprelude.Unit)
-
-	SubscriberState_STOPPED = SubscriberState.AddMember("STOPPED", smithyprelude.Unit)
-
-	SubscriberSummary_SubscriberArn = SubscriberSummary.AddMember("SubscriberArn", _SubscriberArn)
-
-	SubscriberSummary_Name = SubscriberSummary.AddMember("Name", _SubscriberName)
-
-	SubscriberSummary_EventBusArn = SubscriberSummary.AddMember("EventBusArn", _EventBusArn)
-
-	SubscriberSummary_TargetArn = SubscriberSummary.AddMember("TargetArn", _TargetResourceArn)
-
-	SubscriberSummary_Type = SubscriberSummary.AddMember("Type", OrderingType)
-
-	SubscriberSummary_Revoked = SubscriberSummary.AddMember("Revoked", smithyprelude.Boolean)
-
-	SubscriberSummary_State = SubscriberSummary.AddMember("State", SubscriberState)
-
-	SubscriberSummary_CreationTime = SubscriberSummary.AddMember("CreationTime", _Timestamp)
-
-	SubscriberSummary_LastModifiedTime = SubscriberSummary.AddMember("LastModifiedTime", _Timestamp)
-
-	SubscriberSummary_SubscriberAccountId = SubscriberSummary.AddMember("SubscriberAccountId", _AccountId)
-
-	_SubscriberSummaryList_member = _SubscriberSummaryList.AddMember("member", SubscriberSummary)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	TransformerType_RAW = TransformerType.AddMember("RAW", smithyprelude.Unit)
-
-	TransformerType_WITH_METADATA = TransformerType.AddMember("WITH_METADATA", smithyprelude.Unit)
-
-	TransformerType_JSONATA = TransformerType.AddMember("JSONATA", smithyprelude.Unit)
-
-	Transformer_Type = Transformer.AddMember("Type", TransformerType)
-
-	Transformer_JsonataConfiguration = Transformer.AddMember("JsonataConfiguration", JsonataConfiguration)
-
-	UpdateInvokeConfiguration_RoleArn = UpdateInvokeConfiguration.AddMember("RoleArn", _RoleArn)
-
-	UpdateInvokeConfiguration_LambdaParameters = UpdateInvokeConfiguration.AddMember("LambdaParameters", LambdaParameters)
-
-	UpdateInvokeConfiguration_SqsParameters = UpdateInvokeConfiguration.AddMember("SqsParameters", SqsParameters)
-
-	UpdateInvokeConfiguration_SnsParameters = UpdateInvokeConfiguration.AddMember("SnsParameters", SnsParameters)
-
-	UpdateInvokeConfiguration_KinesisParameters = UpdateInvokeConfiguration.AddMember("KinesisParameters", KinesisParameters)
-
-	UpdateInvokeConfiguration_StepFunctionsParameters = UpdateInvokeConfiguration.AddMember("StepFunctionsParameters", StepFunctionsParameters)
-
-	UpdateInvokeConfiguration_HttpParameters = UpdateInvokeConfiguration.AddMember("HttpParameters", HttpParameters)
-
-	UpdateInvokeConfiguration_UniversalTargetParameters = UpdateInvokeConfiguration.AddMember("UniversalTargetParameters", UniversalTargetParameters)
-
-	UpdateInvokeConfiguration_EventBusV2Parameters = UpdateInvokeConfiguration.AddMember("EventBusV2Parameters", EventBusV2Parameters)
-
-	CreateEventBusRequest_Name = CreateEventBusRequest.AddMember("Name", _EventBusName)
-
-	CreateEventBusRequest_Description = CreateEventBusRequest.AddMember("Description", _Description)
-
-	CreateEventBusRequest_EncryptionConfiguration = CreateEventBusRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	CreateEventBusRequest_StorageConfiguration = CreateEventBusRequest.AddMember("StorageConfiguration", StorageConfiguration)
-
-	CreateEventBusRequest_Tags = CreateEventBusRequest.AddMember("Tags", _TagMap)
-
-	CreateEventBusRequest_ClientToken = CreateEventBusRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateEventBusResponse_EventBusArn = CreateEventBusResponse.AddMember("EventBusArn", _EventBusArn)
-
-	CreateEventBusResponse_Name = CreateEventBusResponse.AddMember("Name", _EventBusName)
-
-	CreateEventBusResponse_Description = CreateEventBusResponse.AddMember("Description", _Description)
-
-	CreateEventBusResponse_EncryptionConfiguration = CreateEventBusResponse.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	CreateEventBusResponse_StorageConfiguration = CreateEventBusResponse.AddMember("StorageConfiguration", StorageConfigurationOutput)
-
-	CreateEventBusResponse_State = CreateEventBusResponse.AddMember("State", BusState)
-
-	CreateEventBusResponse_StateReason = CreateEventBusResponse.AddMember("StateReason", _StateReason)
-
-	CreateEventBusResponse_CreationTime = CreateEventBusResponse.AddMember("CreationTime", _Timestamp)
-
-	CreateEventSourceRequest_Name = CreateEventSourceRequest.AddMember("Name", _EventSourceName)
-
-	CreateEventSourceRequest_EventBusArn = CreateEventSourceRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	CreateEventSourceRequest_Configuration = CreateEventSourceRequest.AddMember("Configuration", EventSourceConfiguration)
-
-	CreateEventSourceRequest_Description = CreateEventSourceRequest.AddMember("Description", _Description)
-
-	CreateEventSourceRequest_Tags = CreateEventSourceRequest.AddMember("Tags", _TagMap)
-
-	CreateEventSourceRequest_ClientToken = CreateEventSourceRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateEventSourceResponse_EventSourceArn = CreateEventSourceResponse.AddMember("EventSourceArn", _EventSourceArn)
-
-	CreateEventSourceResponse_Name = CreateEventSourceResponse.AddMember("Name", _EventSourceName)
-
-	CreateEventSourceResponse_EventBusArn = CreateEventSourceResponse.AddMember("EventBusArn", _EventBusArn)
-
-	CreateEventSourceResponse_State = CreateEventSourceResponse.AddMember("State", EventSourceState)
-
-	CreateEventSourceResponse_CreationTime = CreateEventSourceResponse.AddMember("CreationTime", _Timestamp)
-
-	CreateSubscriberRequest_Name = CreateSubscriberRequest.AddMember("Name", _SubscriberName)
-
-	CreateSubscriberRequest_EventBusArn = CreateSubscriberRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	CreateSubscriberRequest_InvokeConfiguration = CreateSubscriberRequest.AddMember("InvokeConfiguration", InvokeConfiguration)
-
-	CreateSubscriberRequest_Description = CreateSubscriberRequest.AddMember("Description", _Description)
-
-	CreateSubscriberRequest_FilterConfiguration = CreateSubscriberRequest.AddMember("FilterConfiguration", FilterConfiguration)
-
-	CreateSubscriberRequest_Type = CreateSubscriberRequest.AddMember("Type", OrderingType)
-
-	CreateSubscriberRequest_StartingPosition = CreateSubscriberRequest.AddMember("StartingPosition", StartingPosition)
-
-	CreateSubscriberRequest_PointInTimeConfiguration = CreateSubscriberRequest.AddMember("PointInTimeConfiguration", PointInTimeConfiguration)
-
-	CreateSubscriberRequest_BatchConfiguration = CreateSubscriberRequest.AddMember("BatchConfiguration", BatchConfiguration)
-
-	CreateSubscriberRequest_Transformer = CreateSubscriberRequest.AddMember("Transformer", Transformer)
-
-	CreateSubscriberRequest_RetryPolicy = CreateSubscriberRequest.AddMember("RetryPolicy", RetryPolicy)
-
-	CreateSubscriberRequest_OnFailureConfiguration = CreateSubscriberRequest.AddMember("OnFailureConfiguration", OnFailureConfiguration)
-
-	CreateSubscriberRequest_LogConfiguration = CreateSubscriberRequest.AddMember("LogConfiguration", LogConfiguration)
-
-	CreateSubscriberRequest_State = CreateSubscriberRequest.AddMember("State", SubscriberState)
-
-	CreateSubscriberRequest_Tags = CreateSubscriberRequest.AddMember("Tags", _TagMap)
-
-	CreateSubscriberRequest_ClientToken = CreateSubscriberRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateSubscriberResponse_SubscriberArn = CreateSubscriberResponse.AddMember("SubscriberArn", _SubscriberArn)
-
-	CreateSubscriberResponse_Name = CreateSubscriberResponse.AddMember("Name", _SubscriberName)
-
-	CreateSubscriberResponse_EventBusArn = CreateSubscriberResponse.AddMember("EventBusArn", _EventBusArn)
-
-	CreateSubscriberResponse_Type = CreateSubscriberResponse.AddMember("Type", OrderingType)
-
-	CreateSubscriberResponse_StartingPosition = CreateSubscriberResponse.AddMember("StartingPosition", StartingPosition)
-
-	CreateSubscriberResponse_PointInTimeConfiguration = CreateSubscriberResponse.AddMember("PointInTimeConfiguration", PointInTimeConfiguration)
-
-	CreateSubscriberResponse_State = CreateSubscriberResponse.AddMember("State", SubscriberState)
-
-	CreateSubscriberResponse_CreationTime = CreateSubscriberResponse.AddMember("CreationTime", _Timestamp)
-
-	DeleteEventBusRequest_EventBusArn = DeleteEventBusRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	DeleteEventSourceRequest_EventSourceArn = DeleteEventSourceRequest.AddMember("EventSourceArn", _EventSourceArn)
-
-	DeleteResourcePolicyRequest_ResourceArn = DeleteResourcePolicyRequest.AddMember("ResourceArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	DeleteResourcePolicyRequest_PolicyName = DeleteResourcePolicyRequest.AddMember("PolicyName", _PolicyName)
-
-	DeleteResourcePolicyRequest_ExpectedRevisionId = DeleteResourcePolicyRequest.AddMember("ExpectedRevisionId", _PolicyRevisionId)
-
-	DeleteResourcePolicyResponse_RevisionId = DeleteResourcePolicyResponse.AddMember("RevisionId", _PolicyRevisionId)
-
-	DeleteSubscriberRequest_SubscriberArn = DeleteSubscriberRequest.AddMember("SubscriberArn", _SubscriberArn)
-
-	DescribeEventBusRequest_EventBusArn = DescribeEventBusRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	DescribeEventBusResponse_EventBusArn = DescribeEventBusResponse.AddMember("EventBusArn", _EventBusArn)
-
-	DescribeEventBusResponse_Name = DescribeEventBusResponse.AddMember("Name", _EventBusName)
-
-	DescribeEventBusResponse_Description = DescribeEventBusResponse.AddMember("Description", _Description)
-
-	DescribeEventBusResponse_EncryptionConfiguration = DescribeEventBusResponse.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	DescribeEventBusResponse_StorageConfiguration = DescribeEventBusResponse.AddMember("StorageConfiguration", StorageConfigurationOutput)
-
-	DescribeEventBusResponse_CreationTime = DescribeEventBusResponse.AddMember("CreationTime", _Timestamp)
-
-	DescribeEventBusResponse_LastModifiedTime = DescribeEventBusResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DescribeEventBusResponse_State = DescribeEventBusResponse.AddMember("State", BusState)
-
-	DescribeEventBusResponse_StateReason = DescribeEventBusResponse.AddMember("StateReason", _StateReason)
-
-	DescribeEventSourceRequest_EventSourceArn = DescribeEventSourceRequest.AddMember("EventSourceArn", _EventSourceArn)
-
-	DescribeEventSourceResponse_EventSourceArn = DescribeEventSourceResponse.AddMember("EventSourceArn", _EventSourceArn)
-
-	DescribeEventSourceResponse_Name = DescribeEventSourceResponse.AddMember("Name", _EventSourceName)
-
-	DescribeEventSourceResponse_EventBusArn = DescribeEventSourceResponse.AddMember("EventBusArn", _EventBusArn)
-
-	DescribeEventSourceResponse_Configuration = DescribeEventSourceResponse.AddMember("Configuration", EventSourceConfiguration)
-
-	DescribeEventSourceResponse_Description = DescribeEventSourceResponse.AddMember("Description", _Description)
-
-	DescribeEventSourceResponse_State = DescribeEventSourceResponse.AddMember("State", EventSourceState)
-
-	DescribeEventSourceResponse_Revoked = DescribeEventSourceResponse.AddMember("Revoked", smithyprelude.Boolean)
-
-	DescribeEventSourceResponse_CreationTime = DescribeEventSourceResponse.AddMember("CreationTime", _Timestamp)
-
-	DescribeEventSourceResponse_LastModifiedTime = DescribeEventSourceResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DescribeSubscriberRequest_SubscriberArn = DescribeSubscriberRequest.AddMember("SubscriberArn", _SubscriberArn)
-
-	DescribeSubscriberResponse_SubscriberArn = DescribeSubscriberResponse.AddMember("SubscriberArn", _SubscriberArn)
-
-	DescribeSubscriberResponse_Name = DescribeSubscriberResponse.AddMember("Name", _SubscriberName)
-
-	DescribeSubscriberResponse_EventBusArn = DescribeSubscriberResponse.AddMember("EventBusArn", _EventBusArn)
-
-	DescribeSubscriberResponse_InvokeConfiguration = DescribeSubscriberResponse.AddMember("InvokeConfiguration", InvokeConfiguration)
-
-	DescribeSubscriberResponse_Description = DescribeSubscriberResponse.AddMember("Description", _Description)
-
-	DescribeSubscriberResponse_FilterConfiguration = DescribeSubscriberResponse.AddMember("FilterConfiguration", FilterConfiguration)
-
-	DescribeSubscriberResponse_Type = DescribeSubscriberResponse.AddMember("Type", OrderingType)
-
-	DescribeSubscriberResponse_StartingPosition = DescribeSubscriberResponse.AddMember("StartingPosition", StartingPosition)
-
-	DescribeSubscriberResponse_PointInTimeConfiguration = DescribeSubscriberResponse.AddMember("PointInTimeConfiguration", PointInTimeConfiguration)
-
-	DescribeSubscriberResponse_BatchConfiguration = DescribeSubscriberResponse.AddMember("BatchConfiguration", BatchConfiguration)
-
-	DescribeSubscriberResponse_Transformer = DescribeSubscriberResponse.AddMember("Transformer", Transformer)
-
-	DescribeSubscriberResponse_RetryPolicy = DescribeSubscriberResponse.AddMember("RetryPolicy", RetryPolicy)
-
-	DescribeSubscriberResponse_OnFailureConfiguration = DescribeSubscriberResponse.AddMember("OnFailureConfiguration", OnFailureConfiguration)
-
-	DescribeSubscriberResponse_LogConfiguration = DescribeSubscriberResponse.AddMember("LogConfiguration", LogConfiguration)
-
-	DescribeSubscriberResponse_State = DescribeSubscriberResponse.AddMember("State", SubscriberState)
-
-	DescribeSubscriberResponse_Revoked = DescribeSubscriberResponse.AddMember("Revoked", smithyprelude.Boolean)
-
-	DescribeSubscriberResponse_CreationTime = DescribeSubscriberResponse.AddMember("CreationTime", _Timestamp)
-
-	DescribeSubscriberResponse_LastModifiedTime = DescribeSubscriberResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	GetResourcePolicyRequest_ResourceArn = GetResourcePolicyRequest.AddMember("ResourceArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	GetResourcePolicyRequest_PolicyName = GetResourcePolicyRequest.AddMember("PolicyName", _PolicyName)
-
-	GetResourcePolicyResponse_ResourceArn = GetResourcePolicyResponse.AddMember("ResourceArn", _EventBusArn)
-
-	GetResourcePolicyResponse_PolicyDocument = GetResourcePolicyResponse.AddMember("PolicyDocument", _PolicyDocument)
-
-	GetResourcePolicyResponse_PolicyName = GetResourcePolicyResponse.AddMember("PolicyName", _PolicyName)
-
-	GetResourcePolicyResponse_RevisionId = GetResourcePolicyResponse.AddMember("RevisionId", _PolicyRevisionId)
-
-	ListEventBusesRequest_NamePrefix = ListEventBusesRequest.AddMember("NamePrefix", _EventBusName)
-
-	ListEventBusesRequest_EventBusAccountId = ListEventBusesRequest.AddMember("EventBusAccountId", _AccountId)
-
-	ListEventBusesRequest_NextToken = ListEventBusesRequest.AddMember("NextToken", _NextToken)
-
-	ListEventBusesRequest_MaxResults = ListEventBusesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListEventBusesResponse_EventBuses = ListEventBusesResponse.AddMember("EventBuses", _EventBusSummaryList)
-
-	ListEventBusesResponse_NextToken = ListEventBusesResponse.AddMember("NextToken", _NextToken)
-
-	ListEventSourcesRequest_EventBusArn = ListEventSourcesRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	ListEventSourcesRequest_NamePrefix = ListEventSourcesRequest.AddMember("NamePrefix", _EventSourceName)
-
-	ListEventSourcesRequest_NextToken = ListEventSourcesRequest.AddMember("NextToken", _NextToken)
-
-	ListEventSourcesRequest_MaxResults = ListEventSourcesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListEventSourcesResponse_EventSources = ListEventSourcesResponse.AddMember("EventSources", _EventSourceSummaryList)
-
-	ListEventSourcesResponse_NextToken = ListEventSourcesResponse.AddMember("NextToken", _NextToken)
-
-	ListResourcePoliciesRequest_ResourceArn = ListResourcePoliciesRequest.AddMember("ResourceArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	ListResourcePoliciesRequest_NextToken = ListResourcePoliciesRequest.AddMember("NextToken", _NextToken)
-
-	ListResourcePoliciesRequest_MaxResults = ListResourcePoliciesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListResourcePoliciesResponse_PolicySummaries = ListResourcePoliciesResponse.AddMember("PolicySummaries", _ResourcePolicySummaryList)
-
-	ListResourcePoliciesResponse_NextToken = ListResourcePoliciesResponse.AddMember("NextToken", _NextToken)
-
-	ListSubscribersRequest_EventBusArn = ListSubscribersRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	ListSubscribersRequest_NamePrefix = ListSubscribersRequest.AddMember("NamePrefix", _SubscriberName)
-
-	ListSubscribersRequest_NextToken = ListSubscribersRequest.AddMember("NextToken", _NextToken)
-
-	ListSubscribersRequest_MaxResults = ListSubscribersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListSubscribersResponse_Subscribers = ListSubscribersResponse.AddMember("Subscribers", _SubscriberSummaryList)
-
-	ListSubscribersResponse_NextToken = ListSubscribersResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	PutEventsRequest_EventBusArn = PutEventsRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	PutEventsRequest_Entries = PutEventsRequest.AddMember("Entries", _PutEventsRequestEntryList)
-
-	PutEventsRequest_DeduplicationConfiguration = PutEventsRequest.AddMember("DeduplicationConfiguration", DeduplicationConfiguration)
-
-	PutEventsResponse_FailedEntryCount = PutEventsResponse.AddMember("FailedEntryCount", _Integer)
-
-	PutEventsResponse_Entries = PutEventsResponse.AddMember("Entries", _PutEventsResultEntryList)
-
-	PutRawEventsRequest_EventBusArn = PutRawEventsRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	PutRawEventsRequest_Entries = PutRawEventsRequest.AddMember("Entries", _PutRawEventsRequestEntryList)
-
-	PutRawEventsRequest_SchemaRegistryConfiguration = PutRawEventsRequest.AddMember("SchemaRegistryConfiguration", SchemaRegistryConfiguration)
-
-	PutRawEventsRequest_DeduplicationConfiguration = PutRawEventsRequest.AddMember("DeduplicationConfiguration", DeduplicationConfiguration)
-
-	PutRawEventsResponse_FailedEntryCount = PutRawEventsResponse.AddMember("FailedEntryCount", _Integer)
-
-	PutRawEventsResponse_Entries = PutRawEventsResponse.AddMember("Entries", _PutRawEventsResultEntryList)
-
-	PutResourcePolicyRequest_ResourceArn = PutResourcePolicyRequest.AddMember("ResourceArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	PutResourcePolicyRequest_PolicyDocument = PutResourcePolicyRequest.AddMember("PolicyDocument", _PolicyDocument)
-
-	PutResourcePolicyRequest_PolicyName = PutResourcePolicyRequest.AddMember("PolicyName", _PolicyName)
-
-	PutResourcePolicyRequest_ExpectedRevisionId = PutResourcePolicyRequest.AddMember("ExpectedRevisionId", _PolicyRevisionId)
-
-	PutResourcePolicyResponse_ResourceArn = PutResourcePolicyResponse.AddMember("ResourceArn", _EventBusArn)
-
-	PutResourcePolicyResponse_PolicyName = PutResourcePolicyResponse.AddMember("PolicyName", _PolicyName)
-
-	PutResourcePolicyResponse_RevisionId = PutResourcePolicyResponse.AddMember("RevisionId", _PolicyRevisionId)
-
-	RevokeResourceRequest_Arn = RevokeResourceRequest.AddMember("Arn", _RevocableResourceArn)
-
-	RevokeResourceResponse_Arn = RevokeResourceResponse.AddMember("Arn", _RevocableResourceArn)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateEventBusRequest_EventBusArn = UpdateEventBusRequest.AddMember("EventBusArn", _EventBusArn, &smithytraits.ContextParam{})
-
-	UpdateEventBusRequest_Description = UpdateEventBusRequest.AddMember("Description", _Description)
-
-	UpdateEventBusRequest_EncryptionConfiguration = UpdateEventBusRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	UpdateEventBusRequest_StorageConfiguration = UpdateEventBusRequest.AddMember("StorageConfiguration", StorageConfiguration)
-
-	UpdateEventBusResponse_EventBusArn = UpdateEventBusResponse.AddMember("EventBusArn", _EventBusArn)
-
-	UpdateEventBusResponse_Name = UpdateEventBusResponse.AddMember("Name", _EventBusName)
-
-	UpdateEventBusResponse_Description = UpdateEventBusResponse.AddMember("Description", _Description)
-
-	UpdateEventBusResponse_EncryptionConfiguration = UpdateEventBusResponse.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	UpdateEventBusResponse_StorageConfiguration = UpdateEventBusResponse.AddMember("StorageConfiguration", StorageConfigurationOutput)
-
-	UpdateEventBusResponse_State = UpdateEventBusResponse.AddMember("State", BusState)
-
-	UpdateEventBusResponse_StateReason = UpdateEventBusResponse.AddMember("StateReason", _StateReason)
-
-	UpdateEventBusResponse_LastModifiedTime = UpdateEventBusResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	UpdateEventSourceRequest_EventSourceArn = UpdateEventSourceRequest.AddMember("EventSourceArn", _EventSourceArn)
-
-	UpdateEventSourceRequest_Configuration = UpdateEventSourceRequest.AddMember("Configuration", EventSourceConfiguration)
-
-	UpdateEventSourceRequest_Description = UpdateEventSourceRequest.AddMember("Description", _Description)
-
-	UpdateEventSourceResponse_EventSourceArn = UpdateEventSourceResponse.AddMember("EventSourceArn", _EventSourceArn)
-
-	UpdateEventSourceResponse_Name = UpdateEventSourceResponse.AddMember("Name", _EventSourceName)
-
-	UpdateEventSourceResponse_EventBusArn = UpdateEventSourceResponse.AddMember("EventBusArn", _EventBusArn)
-
-	UpdateEventSourceResponse_State = UpdateEventSourceResponse.AddMember("State", EventSourceState)
-
-	UpdateEventSourceResponse_LastModifiedTime = UpdateEventSourceResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	UpdateSubscriberRequest_SubscriberArn = UpdateSubscriberRequest.AddMember("SubscriberArn", _SubscriberArn)
-
-	UpdateSubscriberRequest_Description = UpdateSubscriberRequest.AddMember("Description", _Description)
-
-	UpdateSubscriberRequest_State = UpdateSubscriberRequest.AddMember("State", SubscriberState)
-
-	UpdateSubscriberRequest_ResumePosition = UpdateSubscriberRequest.AddMember("ResumePosition", ResumePosition)
-
-	UpdateSubscriberRequest_InvokeConfiguration = UpdateSubscriberRequest.AddMember("InvokeConfiguration", UpdateInvokeConfiguration)
-
-	UpdateSubscriberRequest_FilterConfiguration = UpdateSubscriberRequest.AddMember("FilterConfiguration", FilterConfiguration)
-
-	UpdateSubscriberRequest_BatchConfiguration = UpdateSubscriberRequest.AddMember("BatchConfiguration", BatchConfiguration)
-
-	UpdateSubscriberRequest_Transformer = UpdateSubscriberRequest.AddMember("Transformer", Transformer)
-
-	UpdateSubscriberRequest_RetryPolicy = UpdateSubscriberRequest.AddMember("RetryPolicy", RetryPolicy)
-
-	UpdateSubscriberRequest_OnFailureConfiguration = UpdateSubscriberRequest.AddMember("OnFailureConfiguration", OnFailureConfiguration)
-
-	UpdateSubscriberRequest_LogConfiguration = UpdateSubscriberRequest.AddMember("LogConfiguration", LogConfiguration)
-
-	UpdateSubscriberResponse_SubscriberArn = UpdateSubscriberResponse.AddMember("SubscriberArn", _SubscriberArn)
-
-	UpdateSubscriberResponse_Name = UpdateSubscriberResponse.AddMember("Name", _SubscriberName)
-
-	UpdateSubscriberResponse_EventBusArn = UpdateSubscriberResponse.AddMember("EventBusArn", _EventBusArn)
-
-	UpdateSubscriberResponse_Type = UpdateSubscriberResponse.AddMember("Type", OrderingType)
-
-	UpdateSubscriberResponse_StartingPosition = UpdateSubscriberResponse.AddMember("StartingPosition", StartingPosition)
-
-	UpdateSubscriberResponse_PointInTimeConfiguration = UpdateSubscriberResponse.AddMember("PointInTimeConfiguration", PointInTimeConfiguration)
-
-	UpdateSubscriberResponse_State = UpdateSubscriberResponse.AddMember("State", SubscriberState)
-
-	UpdateSubscriberResponse_LastModifiedTime = UpdateSubscriberResponse.AddMember("LastModifiedTime", _Timestamp)
-
+const ns = "com.amazonaws.eventbridgev2"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVC5m,
+	e6Xw5,
+	ePMNw,
+	eESh7,
+	eeZUk,
+	e3kzo,
+	e9ciq,
+	ea7re,
+	e1ofy,
+	exntl,
+	ebnaL,
+	etp6E,
+	elLlz,
+	eOPoH,
+	eKLaW,
+	eM9Sf,
+	eMahm,
+	eDMbA,
+	eoTjO,
+	eP8v9,
+	eYndK,
+	eTF9d,
+	edZFM,
+	eVDsi,
+	eOphy,
+	eVhKb,
+	enfO1,
+	erhKV, exSnA,
+	eB6R6,
+	ewGiD, evXoP, eCm1R, eGQcD,
+	eOuPi,
+	eYjAR, eCzTI, eIoCC,
+	egQWV, eN3oi, eiIgQ, e7MEB, eXA5p, etWnn, ek4AW, ejEsP,
+	eMQq9,
+	eXhbY, eBycr,
+	erXRE, eNc7w,
+	eUzUc, ekk8u,
+	ef4SA,
+	efhaV, em9ph, ewvgN, eSG61,
+	euBZk,
+	eXneF,
+	eAfcz, eQiy0,
+	eO83R, eX6F5,
+	eaKgY,
+	e9DAG,
+	eNS4F, eyta2,
+	ew8IN,
+	euPT3,
+	eCAHW,
+	e0pdO,
+	e9bHt, eXpfn, e7msp, ejN3W, e1HoH, e2Mpo, eMpXP, eKtoE, e9Rgn,
+	e7trr, egVYX,
+	eQypO, eq5s8, eZI3I,
+	eMZEM, e1Due, e9C0K, e7eS3,
+	eyION, eFi9N, eaUk9,
+	eMKMZ,
+	eNZ6a,
+	eO6ne,
+	ecMcA,
+	eHUnT,
+	evLyU,
+	eijGx, eUxPh, eqCQC,
+	eOAGj,
+	elLa6,
+	er3Tl,
+	e53tT,
+	e0MSw, enQO4, esMsj, eqDUl,
+	eUeJu, ekqPq,
+	eDngo,
+	eznEx, eid5g, e1su1, exy7K, eniMJ, eCrSu, eoC8n, eLEzm,
+	eiqF3, e8ZfY, eqz8g, eahSV, efFGX, e6tpc, eG5Xa, eakjW, eJ3X2, eyMNo,
+	eFC9O, e2S3c,
+	e2Hf0, eW0oC, eFVRJ, eX74m,
+	eq2Rq, eIXdy, eRu36,
+	ezLpD, eDHMj, e22L7,
+	eWygK, eqVZN,
+	eWXeG, eYLE4,
+	eVtI3, eMqVp, ejPzN, e9dRs,
+	ektW4,
+	eovMs, eZGjX, ehL2p,
+	ekY0n,
+	etCMA, ee3q1, e5ZJR, eYwNd, eLRAv,
+	e8CHn, eTT2m,
+	e8Hfz, eoWMh, eKlpX,
+	eaffA,
+	eWH49, eV6C5,
+	eHciu, eg5db,
+	ekhQe, eAFPu,
+	eJtYz, e6WqX, eakxQ,
+	e1Qbi, efRqc, eavah, eZUP7, eCFsn, ewalo, ea5ZT, eeE7z, eCZOA, ebTNO, egiqn, ei4kz,
+	eNQHU, eg8mR,
+	egVcP, et593, eKF2c,
+	eBctP,
+	eQChM, eTdne, eRG0H, eH2r9, e11UF, e9y9B,
+	eeC8n, eSrIW,
+	eNHzv, eqOL6, eEzru,
+	eEq02, e8WSX, epGBv, ePEIy,
+	eXYwW,
+	ecDPI,
+	eLYDv, eKdZI, eKodO,
+	eiTLx,
+	eqwGK, etOOd, eWXFx, eRuv8, eAnZd, eDlaK,
+	eqvNL, eqj1V, eciMO,
+	eKCoA, eO9Dy, ecTIm, ep6AX,
+	esuB0, eIekc, eDo7V,
+	eFanX, ebpAQ,
+	eyH1L, e5vXW, eco0J, eM6lt, eVMIH, eMhXh, e4vL6, eOYyE,
+	eUiva,
+	eEW8R,
+	edvhv,
+	eWLbZ, e1Gpp,
+	eC23p, eRRwg, eEVJF,
+	eW0pQ,
+	e597H, ec58d, eb5A6, ejpaL, ezbsp,
+	eKhTb,
+	eTwR0, eWNNR,
+	eHc6K, eJhrp, ePqFs, euNXI,
+	e6Fha, eBEUa, e64Ia,
+	eYAeA,
+	e93Qe, eH7cQ,
+	e6xO3,
+	evNMf,
+	ecVei, eLUlp,
+	eMMVb, eVDoK, ej2Xs, ehhhV, e4LtA, eruUy, eBGri,
+	e9jvL, eBJNC,
+	eofxZ, eEgyf,
+	eWnHv, e7OZ0, ecZNr, etRp3, ekc5q, e5s7P,
+	eqEBB, evuIw,
+	eLjCA, eQy7T, eCldM,
+	eHRSJ, e64qF, eBY81, egdBd,
+	eT36H, eHCYH,
+	eAdwc, enCQJ, eoscI, ef0fr, eaf0f, eoKDq,
+	eevWb, e91Bg,
+	eJUwq, eDfk0, exqtd, eXgQJ,
+	e1z53,
+	eQZEV, ejlP4, e5A9V,
+	eFgoX,
+	emHkZ, er4tv,
+	eLBAp, eZKgt,
+	evunP, eYgrR,
+	eVtUw, eAABj, erOO5,
+	etFkz, eB95x,
+	eKf8C, eMXVd, epgAM,
+	eJj7y,
+	e0leO, ebV1s, eXxee, eITwY,
+	e91fP, eKM2E,
+	epyUO,
+	eRsV6,
+	eaqch, eeiRy, ePRDf,
+	eDiFS, e9dBo,
+	eDuC7,
+	eumV2,
+	e76T4, eecNL, e5bhj,
+	e4HB0, ewBOS, ez75R, eLzYM,
+	e3RY7, ePLZ0, edzVA, erwF7, ePcM5, e5X6L,
+	eaOad,
+	enwZU, e4k26, eJsZM,
+	eXy4M, eNkNZ, ezcmd, eXHPr,
+	eh6BN, e39kB, eu8qS, eVHOY, ekZc7, eVism,
+	eReCg, eulhf, efSLl,
+	em5Eb,
+	eNEnR, eQn3K, edqkH, eRC9w, etqyc,
+	etZrR, e7CZt,
+	eUjQm, eq7rD, e5mlL,
+	eLdlk,
+	exLGP,
+	eS1ZF, ePOzd,
+	eCB6s,
+	eyxt8, eJmVD, e5l0T,
+	e1Bo6, eC8sL, eV9kW, eml9X, eiAVf, eyFrE, ex4nG, eWvkd, e8W4s, eQzhC, eWNPQ,
+	eeyHf, ea9vY,
+	e0nCW, e6xPM, eRXJe,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	exvST,
+	eOkKV, emGb8,
+	enIVj,
+	en1h5, es8mo, exlAl,
+	ejZI4, eyqhQ, egGwO, eXGb2,
+	eJX2V,
+	ehvO1, elcNF, e4e1X,
+	exP3m, e2Dxk, eMN5C, ecqW5, ezpS9, eqqrK, ekSAn, erOMu, eArJI, eaQt0, ecCz8,
+	ew2H5,
+	e4fcJ, eEoRI, ecl9A, eRuF3,
+	ek8ey, eq1hj, eM35X,
+	eLAvw, eksdm, eKqsE, eyC5T,
+	eYuBc, etGM3,
+	esa0A, e7rmT,
+	e4MF6,
+	eGWF3, eC2WO, eJhuI,
+	ezlaj,
+	ehQnj, e9wty, eEcad, e0TA1, eJcir, eQjKq, en01G,
+	elev6,
+	e8zJp, eBTR9, evCFh,
+	elOh7, eRRSx, epyyd, eqI4H, eRLgA, eU8RO, eOTCj, emoMM, eJxgr, eQPjS, eDikw, e2MEc, exjTw,
+	eHXyh, eF6Nc, etDjH,
+	eg3Df, eDOsT,
+	e0Mcy,
+	ednGT,
+	eCU0B, epIju, eJK9F,
+	e1OM4,
+	eZXjL,
+	eqycp, eTjDk, ePLtF, ezJXr,
+	eHUVp, el9lR, ePnZY,
+	e4AGO,
+	emiep,
+	eIHps,
+	eOXO2,
+	eQnCr, eGtRw, eSMI9, eE3D2, ef4QM, eHQyz, edb4w,
+	eiejp, eF0ng, ejspC, eCSBC, enfEb, eCu20, eVZ71, e3evY, eqK7e,
+	ecGXy, eTFON, etA1Z, ehoiN, e8t49, el0ca, eQutf,
+	esOhV, edMXN, ewvDq, ec5T3, egXkY, etl0s, eJWqZ,
+	es8hu, ekBIP, ekei4, ecnJZ, enAvf, eFrGc, e0Gd2, ebxRy, eDtbK, eOmw2, ekQne, eZkgB, eGs1c, eUfVm, ePOo9, e34DU, e3RhE,
+	eYBH8, eWb8q, eKVtu, enIok, e8rGf, eh5Pl, eFAkA, ePMve, ev0qH, eAfaj,
+	eYqy6, ea3OH,
+	e733H,
+	ecdoy, eZdEC,
+	ewkEr,
+	egsIJ, ehmXI, eOtbu, ekq0w,
+	egnOp, eUGoS,
+	egxPB, eim0s,
+	e54am,
+	egro9, ejWf3,
+	eY4Zy, eatFn, enivp, eM4Q3, eBZbi, ewwCI, e6qlt, ezHNq, eKVP1, e4GsX,
+	ecyJ1, eFfGv,
+	ePes7, ehZ6d, eAdU6, eAD6v, e9lVW, eEYvV, eUpRD, eblq1, ej4e4, eO13Z, eTTDF,
+	eXJDD, eDrlS,
+	eKsHc, e0MCo, eYOcS, eYEm5, e1r0G, erplA, elHIA, eaRRN, epaRG, eRQe7, ezWLv, eHahA, eoKD4, e0qXk, etTa4, eth5k, eDyNg, emS04, eEqZz, e2R31,
+	eibBv, escNp, emAOy,
+	ePhhM, eqa0C, ec3ix, ep73U, ewiEO,
+	eXvkE, e6LOR, eevMk, epHb3, eGVRU,
+	eeUDg, eIh5k, eqWQC,
+	eMy30, e0qPM, eRvaQ, exp0B, eDWte,
+	etFPO, e5jzt, eY0gb,
+	el2Eh, e5pKW, eh4lh, ej4Om,
+	eU67G, eA9r4, evtd6,
+	eRjG3, eJXxj, eJYWi, eV8g4, e69Fd,
+	emfFc, evxJV, eX5fk,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eWB1J, e2uYA, einJ7, eaAYR,
+	e1GGY, ea5oS, e1EF3,
+	eCfyq, eGmBY, ejMCD, ekSXh, eSLgk,
+	eGG4x, eGPUa, e9Edb,
+	ehSGw, eInC0, eGTMM, eXCvS, edZBP,
+	eV188, eI1am, eTLhh, eeHmV,
+	eJiRx, evjqb,
+	eYyIk, elhvh,
+	exS6A, ebIzQ, eJhQl, eo5G8,
+	eeTeE, ekRat,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eDY7p, eKrkZ, e8SXY, eD1rZ, ee21D,
+	edMdo, eRl7m, eEzRi, eTCeU, ew5VM, enxju, egB9C, ep0wX, eelao,
+	e0X3h, eaY0q, e1pLh, eOvxd,
+	egpzd, eXa0j, eEpR9, e9De3, ep71e, evCLM,
+	eOCOr, eeEwW, eQeMb, eCJZQ, emax4, eoUmP, e1aLv, e8pvd, ekGrn, e7NyE, eHeRZ, eis3Z,
+	eBnTY, epeXp, eEDl3, e7OIO, eVOuX, e4XKi, ezJrV, eXxfR, eBGzK, eAoHg smithy.SchemaExtensions
+
+var iVC5m = n("CreateEventBus")
+var i6Xw5 = n("CreateEventSource")
+var iPMNw = n("CreateSubscriber")
+var iESh7 = n("DeleteEventBus")
+var ieZUk = n("DeleteEventSource")
+var i3kzo = n("DeleteResourcePolicy")
+var i9ciq = n("DeleteSubscriber")
+var ia7re = n("DescribeEventBus")
+var i1ofy = n("DescribeEventSource")
+var ixntl = n("DescribeSubscriber")
+var ibnaL = n("GetResourcePolicy")
+var itp6E = n("ListEventBuses")
+var ilLlz = n("ListEventSources")
+var iOPoH = n("ListResourcePolicies")
+var iKLaW = n("ListSubscribers")
+var iM9Sf = n("ListTagsForResource")
+var iMahm = n("PutEvents")
+var iDMbA = n("PutRawEvents")
+var ioTjO = n("PutResourcePolicy")
+var iP8v9 = n("RevokeResource")
+var iYndK = n("RotateWebhookCredentials")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iVDsi = n("UpdateEventBus")
+var iOphy = n("UpdateEventSource")
+var iVhKb = n("UpdateSubscriber")
+var infO1 = n("AWSEventsV2")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iwGiD = n("AwsServiceEventsSourceConfiguration")
+var iOuPi = n("AwsServiceSource")
+var iYjAR = n("BatchConfiguration")
+var igQWV = n("BusState")
+var iMQq9 = n("ClientToken")
+var iXhbY = n("ConcurrentModificationException")
+var irXRE = n("ConflictException")
+var iUzUc = n("ConfluentPublicRegistryConfiguration")
+var if4SA = n("ConnectionArn")
+var ifhaV = n("ConnectivityState")
+var iuBZk = n("ContentType")
+var iXneF = n("DeadLetterQueueArn")
+var iAfcz = n("DeduplicationConfiguration")
+var iO83R = n("DeduplicationType")
+var iaKgY = n("Description")
+var i9DAG = n("DetailType")
+var iNS4F = n("EncryptionConfiguration")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iCAHW = n("EventBusArn")
+var i0pdO = n("EventBusName")
+var i9bHt = n("EventBusSummary")
+var i7trr = n("EventBusSummaryList")
+var iQypO = n("EventBusV2MetadataMap")
+var iMZEM = n("EventBusV2Parameters")
+var iyION = n("EventBusV2SystemMetadata")
+var iMKMZ = n("EventData")
+var iNZ6a = n("EventDeduplicationId")
+var iO6ne = n("EventDetail")
+var icMcA = n("EventGroupId")
+var iHUnT = n("EventId")
+var ivLyU = n("EventMetadataKey")
+var iijGx = n("EventMetadataMap")
+var iOAGj = n("EventMetadataValue")
+var ilLa6 = n("EventPattern")
+var ir3Tl = n("EventResource")
+var i53tT = n("EventSourceArn")
+var i0MSw = n("EventSourceConfiguration")
+var iUeJu = n("EventSourceDetails")
+var iDngo = n("EventSourceName")
+var iznEx = n("EventSourceState")
+var iiqF3 = n("EventSourceSummary")
+var iFC9O = n("EventSourceSummaryList")
+var i2Hf0 = n("EventSourceType")
+var iq2Rq = n("Filter")
+var izLpD = n("FilterConfiguration")
+var iWygK = n("FilterLanguage")
+var iWXeG = n("FilterList")
+var iVtI3 = n("FilterScope")
+var iktW4 = n("HeaderKey")
+var iovMs = n("HeaderParametersMap")
+var ikY0n = n("HeaderValue")
+var itCMA = n("HttpParameters")
+var i8CHn = n("IdempotentParameterMismatchException")
+var i8Hfz = n("IncludePayload")
+var iaffA = n("Integer")
+var iWH49 = n("InternalException")
+var iHciu = n("InvalidInputException")
+var ikhQe = n("InvalidStateException")
+var iJtYz = n("InvocationType")
+var i1Qbi = n("InvokeConfiguration")
+var iNQHU = n("JsonataConfiguration")
+var igVcP = n("KinesisParameters")
+var iBctP = n("KmsKeyIdentifier")
+var iQChM = n("LambdaParameters")
+var ieC8n = n("LimitExceededException")
+var iNHzv = n("LogConfiguration")
+var iEq02 = n("LogLevel")
+var iXYwW = n("MaxResults")
+var icDPI = n("MessageAttributeName")
+var iLYDv = n("MskAcks")
+var iiTLx = n("MskClientId")
+var iqwGK = n("MskCompression")
+var iqvNL = n("MskConnectivity")
+var iKCoA = n("MskDetails")
+var isuB0 = n("MskHeader")
+var iFanX = n("MskHeaderList")
+var iyH1L = n("MskParameters")
+var iUiva = n("MskTopicName")
+var iEW8R = n("NextToken")
+var idvhv = n("NullableInteger")
+var iWLbZ = n("OnFailureConfiguration")
+var iC23p = n("OrderingType")
+var iW0pQ = n("PartnerEventSourceArn")
+var i597H = n("PartnerEventsSourceConfiguration")
+var iKhTb = n("PathParameter")
+var iTwR0 = n("PathParameterList")
+var iHc6K = n("PointInTimeConfiguration")
+var i6Fha = n("PointType")
+var iYAeA = n("PolicyDocument")
+var i93Qe = n("PolicyLengthExceededException")
+var i6xO3 = n("PolicyName")
+var ivNMf = n("PolicyRevisionId")
+var icVei = n("PublicPolicyException")
+var iMMVb = n("PutEventsRequestEntry")
+var i9jvL = n("PutEventsRequestEntryList")
+var iofxZ = n("PutEventsResourceList")
+var iWnHv = n("PutEventsResultEntry")
+var iqEBB = n("PutEventsResultEntryList")
+var iLjCA = n("PutEventsSystemMetadata")
+var iHRSJ = n("PutRawEventsRequestEntry")
+var iT36H = n("PutRawEventsRequestEntryList")
+var iAdwc = n("PutRawEventsResultEntry")
+var ievWb = n("PutRawEventsResultEntryList")
+var iJUwq = n("PutRawEventsSystemMetadata")
+var i1z53 = n("QueryStringKey")
+var iQZEV = n("QueryStringParametersMap")
+var iFgoX = n("QueryStringValue")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iVtUw = n("ResourcePolicySummary")
+var itFkz = n("ResourcePolicySummaryList")
+var iKf8C = n("ResumePosition")
+var iJj7y = n("RetentionPeriodInDays")
+var i0leO = n("RetryPolicy")
+var i91fP = n("RetryStrategy")
+var ipyUO = n("RevocableResourceArn")
+var iRsV6 = n("RoleArn")
+var iaqch = n("SchemaRegistryConfiguration")
+var iDiFS = n("SchemaRegistryUnavailableException")
+var iDuC7 = n("SchemaRegistryUri")
+var iumV2 = n("SequenceNumber")
+var i76T4 = n("SnsMessageAttributeMap")
+var i4HB0 = n("SnsMessageAttributeValue")
+var i3RY7 = n("SnsParameters")
+var iaOad = n("Source")
+var inwZU = n("SqsMessageAttributeMap")
+var iXy4M = n("SqsMessageAttributeValue")
+var ih6BN = n("SqsParameters")
+var iReCg = n("StartingPosition")
+var im5Eb = n("StateReason")
+var iNEnR = n("StepFunctionsParameters")
+var itZrR = n("StorageConfiguration")
+var iUjQm = n("StorageConfigurationOutput")
+var iLdlk = n("String")
+var ixLGP = n("SubscriberArn")
+var iS1ZF = n("SubscriberDetails")
+var iCB6s = n("SubscriberName")
+var iyxt8 = n("SubscriberState")
+var i1Bo6 = n("SubscriberSummary")
+var ieyHf = n("SubscriberSummaryList")
+var i0nCW = n("SuccessCode")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ixvST = n("TargetResourceArn")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var in1h5 = n("Transformer")
+var ijZI4 = n("TransformerType")
+var iJX2V = n("UniversalTargetInput")
+var ihvO1 = n("UniversalTargetParameters")
+var ixP3m = n("UpdateInvokeConfiguration")
+var iw2H5 = n("VpcConnectionArn")
+var i4fcJ = n("WebhookAuthConfiguration")
+var ik8ey = n("WebhookBasicHttpAuthConfiguration")
+var iLAvw = n("WebhookCredential")
+var iYuBc = n("WebhookDeduplicationConfiguration")
+var isa0A = n("WebhookDeduplicationType")
+var i4MF6 = n("WebhookDelimiter")
+var iGWF3 = n("WebhookDetails")
+var izlaj = n("WebhookEventSourceArn")
+var ihQnj = n("WebhookEventsSourceConfiguration")
+var ilev6 = n("WebhookHeaderName")
+var i8zJp = n("WebhookHmacAlgorithm")
+var ilOh7 = n("WebhookHmacAuthConfiguration")
+var iHXyh = n("WebhookHmacEncoding")
+var ig3Df = n("WebhookMetadataHttpHeaderList")
+var i0Mcy = n("WebhookMetadataHttpHeaderName")
+var idnGT = n("WebhookSecretArn")
+var iCU0B = n("WebhookSecretEncoding")
+var i1OM4 = n("WebhookSecretValue")
+var iZXjL = n("WebhookSignaturePrefix")
+var iqycp = n("WebhookSignedMessageComposition")
+var iHUVp = n("WebhookStaticTokenAuthConfiguration")
+var i4AGO = n("WebhookTimestampPrefix")
+var imiep = n("WebhookTimestampToleranceInSeconds")
+var iIHps = n("WebhookUrl")
+var iOXO2 = n("WebhookUsername")
+var iQnCr = n("CreateEventBusRequest")
+var iiejp = n("CreateEventBusResponse")
+var icGXy = n("CreateEventSourceRequest")
+var isOhV = n("CreateEventSourceResponse")
+var is8hu = n("CreateSubscriberRequest")
+var iYBH8 = n("CreateSubscriberResponse")
+var iYqy6 = n("DeleteEventBusRequest")
+var i733H = n("DeleteEventBusResponse")
+var icdoy = n("DeleteEventSourceRequest")
+var iwkEr = n("DeleteEventSourceResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var igxPB = n("DeleteSubscriberRequest")
+var i54am = n("DeleteSubscriberResponse")
+var igro9 = n("DescribeEventBusRequest")
+var iY4Zy = n("DescribeEventBusResponse")
+var icyJ1 = n("DescribeEventSourceRequest")
+var iPes7 = n("DescribeEventSourceResponse")
+var iXJDD = n("DescribeSubscriberRequest")
+var iKsHc = n("DescribeSubscriberResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iXvkE = n("ListEventBusesRequest")
+var ieUDg = n("ListEventBusesResponse")
+var iMy30 = n("ListEventSourcesRequest")
+var itFPO = n("ListEventSourcesResponse")
+var il2Eh = n("ListResourcePoliciesRequest")
+var iU67G = n("ListResourcePoliciesResponse")
+var iRjG3 = n("ListSubscribersRequest")
+var imfFc = n("ListSubscribersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iWB1J = n("PutEventsRequest")
+var i1GGY = n("PutEventsResponse")
+var iCfyq = n("PutRawEventsRequest")
+var iGG4x = n("PutRawEventsResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iJiRx = n("RevokeResourceRequest")
+var iYyIk = n("RevokeResourceResponse")
+var ixS6A = n("RotateWebhookCredentialsRequest")
+var ieTeE = n("RotateWebhookCredentialsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iDY7p = n("UpdateEventBusRequest")
+var idMdo = n("UpdateEventBusResponse")
+var i0X3h = n("UpdateEventSourceRequest")
+var igpzd = n("UpdateEventSourceResponse")
+var iOCOr = n("UpdateSubscriberRequest")
+var iBnTY = n("UpdateSubscriberResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://eventsv2.amazonaws.com/doc/2025-05-15"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+
+var mrhKV = l(&sxSnA)
+var mwGiD = l(&svXoP, &sCm1R, &sGQcD)
+var mYjAR = l(&sCzTI, &sIoCC)
+var mgQWV = l(&sN3oi, &siIgQ, &s7MEB, &sXA5p, &stWnn, &sk4AW, &sjEsP)
+var mXhbY = l(&sBycr)
+var mrXRE = l(&sNc7w)
+var mUzUc = l(&skk8u)
+var mfhaV = l(&sm9ph, &swvgN, &sSG61)
+var mAfcz = l(&sQiy0)
+var mO83R = l(&sX6F5)
+var mNS4F = l(&syta2)
+var m9bHt = l(&sXpfn, &s7msp, &sjN3W, &s1HoH, &s2Mpo, &sMpXP, &sKtoE, &s9Rgn)
+var m7trr = l(&sgVYX)
+var mQypO = l(&sq5s8, &sZI3I)
+var mMZEM = l(&s1Due, &s9C0K, &s7eS3)
+var myION = l(&sFi9N, &saUk9)
+var mijGx = l(&sUxPh, &sqCQC)
+var m0MSw = l(&snQO4, &ssMsj, &sqDUl)
+var mUeJu = l(&skqPq)
+var mznEx = l(&sid5g, &s1su1, &sxy7K, &sniMJ, &sCrSu, &soC8n, &sLEzm)
+var miqF3 = lh(&hiqF3, &s8ZfY, &sqz8g, &sahSV, &sfFGX, &s6tpc, &sG5Xa, &sakjW, &sJ3X2, &syMNo)
+var mFC9O = l(&s2S3c)
+var m2Hf0 = l(&sW0oC, &sFVRJ, &sX74m)
+var mq2Rq = l(&sIXdy, &sRu36)
+var mzLpD = l(&sDHMj, &s22L7)
+var mWygK = l(&sqVZN)
+var mWXeG = l(&sYLE4)
+var mVtI3 = l(&sMqVp, &sjPzN, &s9dRs)
+var movMs = l(&sZGjX, &shL2p)
+var mtCMA = l(&se3q1, &s5ZJR, &sYwNd, &sLRAv)
+var m8CHn = l(&sTT2m)
+var m8Hfz = l(&soWMh, &sKlpX)
+var mWH49 = l(&sV6C5)
+var mHciu = l(&sg5db)
+var mkhQe = l(&sAFPu)
+var mJtYz = l(&s6WqX, &sakxQ)
+var m1Qbi = lh(&h1Qbi, &sfRqc, &savah, &sZUP7, &sCFsn, &swalo, &sa5ZT, &seE7z, &sCZOA, &sbTNO, &sgiqn, &si4kz)
+var mNQHU = l(&sg8mR)
+var mgVcP = l(&st593, &sKF2c)
+var mQChM = l(&sTdne, &sRG0H, &sH2r9, &s11UF, &s9y9B)
+var meC8n = l(&sSrIW)
+var mNHzv = l(&sqOL6, &sEzru)
+var mEq02 = l(&s8WSX, &spGBv, &sPEIy)
+var mLYDv = l(&sKdZI, &sKodO)
+var mqwGK = l(&stOOd, &sWXFx, &sRuv8, &sAnZd, &sDlaK)
+var mqvNL = l(&sqj1V, &sciMO)
+var mKCoA = l(&sO9Dy, &scTIm, &sp6AX)
+var msuB0 = l(&sIekc, &sDo7V)
+var mFanX = l(&sbpAQ)
+var myH1L = l(&s5vXW, &sco0J, &sM6lt, &sVMIH, &sMhXh, &s4vL6, &sOYyE)
+var mWLbZ = l(&s1Gpp)
+var mC23p = l(&sRRwg, &sEVJF)
+var m597H = l(&sc58d, &sb5A6, &sjpaL, &szbsp)
+var mTwR0 = l(&sWNNR)
+var mHc6K = l(&sJhrp, &sPqFs, &suNXI)
+var m6Fha = l(&sBEUa, &s64Ia)
+var m93Qe = l(&sH7cQ)
+var mcVei = l(&sLUlp)
+var mMMVb = l(&sVDoK, &sj2Xs, &shhhV, &s4LtA, &sruUy, &sBGri)
+var m9jvL = l(&sBJNC)
+var mofxZ = l(&sEgyf)
+var mWnHv = l(&s7OZ0, &scZNr, &stRp3, &skc5q, &s5s7P)
+var mqEBB = l(&svuIw)
+var mLjCA = l(&sQy7T, &sCldM)
+var mHRSJ = l(&s64qF, &sBY81, &sgdBd)
+var mT36H = l(&sHCYH)
+var mAdwc = l(&snCQJ, &soscI, &sf0fr, &saf0f, &soKDq)
+var mevWb = l(&s91Bg)
+var mJUwq = l(&sDfk0, &sxqtd, &sXgQJ)
+var mQZEV = l(&sjlP4, &s5A9V)
+var mmHkZ = l(&sr4tv)
+var mLBAp = l(&sZKgt)
+var mvunP = l(&sYgrR)
+var mVtUw = l(&sAABj, &srOO5)
+var mtFkz = l(&sB95x)
+var mKf8C = l(&sMXVd, &spgAM)
+var m0leO = l(&sbV1s, &sXxee, &sITwY)
+var m91fP = l(&sKM2E)
+var maqch = l(&seiRy, &sPRDf)
+var mDiFS = l(&s9dBo)
+var m76T4 = l(&secNL, &s5bhj)
+var m4HB0 = l(&swBOS, &sz75R, &sLzYM)
+var m3RY7 = l(&sPLZ0, &sdzVA, &srwF7, &sPcM5, &s5X6L)
+var mnwZU = l(&s4k26, &sJsZM)
+var mXy4M = l(&sNkNZ, &szcmd, &sXHPr)
+var mh6BN = l(&s39kB, &su8qS, &sVHOY, &skZc7, &sVism)
+var mReCg = l(&sulhf, &sfSLl)
+var mNEnR = l(&sQn3K, &sdqkH, &sRC9w, &stqyc)
+var mtZrR = l(&s7CZt)
+var mUjQm = l(&sq7rD, &s5mlL)
+var mS1ZF = l(&sPOzd)
+var myxt8 = l(&sJmVD, &s5l0T)
+var m1Bo6 = lh(&h1Bo6, &sC8sL, &sV9kW, &sml9X, &siAVf, &syFrE, &sx4nG, &sWvkd, &s8W4s, &sQzhC, &sWNPQ)
+var meyHf = l(&sa9vY)
+var m0nCW = l(&s6xPM, &sRXJe)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var mn1h5 = l(&ss8mo, &sxlAl)
+var mjZI4 = l(&syqhQ, &sgGwO, &sXGb2)
+var mhvO1 = l(&slcNF, &s4e1X)
+var mxP3m = lh(&hxP3m, &s2Dxk, &sMN5C, &scqW5, &szpS9, &sqqrK, &skSAn, &srOMu, &sArJI, &saQt0, &scCz8)
+var m4fcJ = l(&sEoRI, &scl9A, &sRuF3)
+var mk8ey = l(&sq1hj, &sM35X)
+var mLAvw = l(&sksdm, &sKqsE, &syC5T)
+var mYuBc = l(&stGM3)
+var msa0A = l(&s7rmT)
+var mGWF3 = l(&sC2WO, &sJhuI)
+var mhQnj = l(&s9wty, &sEcad, &s0TA1, &sJcir, &sQjKq, &sn01G)
+var m8zJp = l(&sBTR9, &svCFh)
+var mlOh7 = lh(&hlOh7, &sRRSx, &spyyd, &sqI4H, &sRLgA, &sU8RO, &sOTCj, &smoMM, &sJxgr, &sQPjS, &sDikw, &s2MEc, &sxjTw)
+var mHXyh = l(&sF6Nc, &stDjH)
+var mg3Df = l(&sDOsT)
+var mCU0B = l(&spIju, &sJK9F)
+var mqycp = l(&sTjDk, &sPLtF, &szJXr)
+var mHUVp = l(&sl9lR, &sPnZY)
+var mQnCr = l(&sGtRw, &sSMI9, &sE3D2, &sf4QM, &sHQyz, &sdb4w)
+var miejp = l(&sF0ng, &sjspC, &sCSBC, &snfEb, &sCu20, &sVZ71, &s3evY, &sqK7e)
+var mcGXy = l(&sTFON, &stA1Z, &shoiN, &s8t49, &sl0ca, &sQutf)
+var msOhV = l(&sdMXN, &swvDq, &sc5T3, &sgXkY, &stl0s, &sJWqZ)
+var ms8hu = lh(&hs8hu, &skBIP, &skei4, &scnJZ, &snAvf, &sFrGc, &s0Gd2, &sbxRy, &sDtbK, &sOmw2, &skQne, &sZkgB, &sGs1c, &sUfVm, &sPOo9, &s34DU, &s3RhE)
+var mYBH8 = lh(&hYBH8, &sWb8q, &sKVtu, &snIok, &s8rGf, &sh5Pl, &sFAkA, &sPMve, &sv0qH, &sAfaj)
+var mYqy6 = l(&sa3OH)
+var mcdoy = l(&sZdEC)
+var mgsIJ = l(&shmXI, &sOtbu, &skq0w)
+var mgnOp = l(&sUGoS)
+var mgxPB = l(&sim0s)
+var mgro9 = l(&sjWf3)
+var mY4Zy = lh(&hY4Zy, &satFn, &snivp, &sM4Q3, &sBZbi, &swwCI, &s6qlt, &szHNq, &sKVP1, &s4GsX)
+var mcyJ1 = l(&sFfGv)
+var mPes7 = lh(&hPes7, &shZ6d, &sAdU6, &sAD6v, &s9lVW, &sEYvV, &sUpRD, &sblq1, &sj4e4, &sO13Z, &sTTDF)
+var mXJDD = l(&sDrlS)
+var mKsHc = lh(&hKsHc, &s0MCo, &sYOcS, &sYEm5, &s1r0G, &srplA, &slHIA, &saRRN, &spaRG, &sRQe7, &szWLv, &sHahA, &soKD4, &s0qXk, &stTa4, &sth5k, &sDyNg, &smS04, &sEqZz, &s2R31)
+var mibBv = l(&sscNp, &smAOy)
+var mPhhM = l(&sqa0C, &sc3ix, &sp73U, &swiEO)
+var mXvkE = l(&s6LOR, &sevMk, &spHb3, &sGVRU)
+var meUDg = l(&sIh5k, &sqWQC)
+var mMy30 = l(&s0qPM, &sRvaQ, &sxp0B, &sDWte)
+var mtFPO = l(&s5jzt, &sY0gb)
+var ml2Eh = l(&s5pKW, &sh4lh, &sj4Om)
+var mU67G = l(&sA9r4, &svtd6)
+var mRjG3 = l(&sJXxj, &sJYWi, &sV8g4, &s69Fd)
+var mmfFc = l(&svxJV, &sX5fk)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mWB1J = l(&s2uYA, &sinJ7, &saAYR)
+var m1GGY = l(&sa5oS, &s1EF3)
+var mCfyq = l(&sGmBY, &sjMCD, &skSXh, &sSLgk)
+var mGG4x = l(&sGPUa, &s9Edb)
+var mhSGw = l(&sInC0, &sGTMM, &sXCvS, &sdZBP)
+var mV188 = l(&sI1am, &sTLhh, &seHmV)
+var mJiRx = l(&svjqb)
+var mYyIk = l(&slhvh)
+var mxS6A = l(&sbIzQ, &sJhQl, &so5G8)
+var meTeE = l(&skRat)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mDY7p = l(&sKrkZ, &s8SXY, &sD1rZ, &se21D)
+var mdMdo = l(&sRl7m, &sEzRi, &sTCeU, &sw5VM, &snxju, &sgB9C, &sp0wX, &selao)
+var m0X3h = l(&saY0q, &s1pLh, &sOvxd)
+var mgpzd = l(&sXa0j, &sEpR9, &s9De3, &sp71e, &svCLM)
+var mOCOr = lh(&hOCOr, &seEwW, &sQeMb, &sCJZQ, &smax4, &soUmP, &s1aLv, &s8pvd, &skGrn, &s7NyE, &sHeRZ, &sis3Z)
+var mBnTY = lh(&hBnTY, &speXp, &sEDl3, &s7OIO, &sVOuX, &s4XKi, &szJrV, &sXxfR, &sBGzK, &sAoHg)
+
+var hiqF3 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	7, 0, 0, 9, 0, 3, 0, 0, 0, 6, 0, 0, 4, 0, 2, 0, 0, 0, 8, 1, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 5, 0,
+}}
+var h1Qbi = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	10, 11, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 3, 8, 0, 6, 0, 0, 5, 0, 7, 0, 0,
+	0, 0, 0, 9, 0, 4, 0, 0,
+}}
+var h1Bo6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 4, 2, 0, 7, 0, 5, 10, 0, 0, 9, 0, 0, 8, 3, 0, 1, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hxP3m = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 3, 8, 0, 6, 0, 0, 5, 0, 7, 0, 0,
+	0, 0, 0, 9, 0, 4, 0, 0,
+}}
+var hlOh7 = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 9, 7, 0, 2, 0, 0, 12, 0, 11, 0, 10, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0,
+	3, 0, 6, 8, 0, 5, 0, 0,
+}}
+var hs8hu = smithy.MemberHash{Seed: 92, Slots: []uint16{
+	4, 6, 0, 5, 0, 0, 0, 15, 12, 0, 16, 7, 9, 2, 3, 0, 14, 0, 0, 11, 0, 1, 0, 10,
+	13, 0, 0, 8, 0, 0, 0, 0,
+}}
+var hYBH8 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 2, 0, 7, 0, 4, 5, 0, 0, 0, 0, 0, 8, 3, 0, 1, 0, 0, 0, 0, 0, 0,
+	0, 0, 6, 0, 9, 0, 0, 0,
+}}
+var hY4Zy = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 2, 0, 8, 0, 0, 0, 0, 0, 7, 0, 4, 6, 1, 0, 5, 0, 0, 3, 9, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hPes7 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	9, 0, 0, 8, 0, 3, 0, 0, 5, 7, 0, 0, 0, 0, 2, 0, 0, 0, 10, 1, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 4, 6, 0,
+}}
+var hKsHc = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 2, 0, 15, 0, 0, 8, 0, 0, 0, 0, 0, 17, 13, 0, 0, 14, 0, 5, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 6, 0, 7, 12, 0, 0, 18, 0, 0, 0, 3,
+	10, 1, 0, 0, 0, 0, 0, 0, 0, 11, 9, 0, 19, 0, 0, 0,
+}}
+var hOCOr = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	10, 0, 0, 0, 0, 5, 0, 9, 0, 1, 0, 0, 0, 0, 0, 3, 4, 0, 0, 0, 11, 6, 0, 7,
+	0, 0, 8, 0, 0, 0, 0, 2,
+}}
+var hBnTY = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 2, 0, 7, 0, 4, 5, 0, 0, 8, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0,
+	0, 0, 6, 0, 9, 0, 0, 0,
+}}
+
+var sVC5m = s(&iVC5m, nil, nil, kO, &eVC5m)
+var s6Xw5 = s(&i6Xw5, nil, nil, kO, &e6Xw5)
+var sPMNw = s(&iPMNw, nil, nil, kO, &ePMNw)
+var sESh7 = s(&iESh7, nil, nil, kO, &eESh7)
+var seZUk = s(&ieZUk, nil, nil, kO, &eeZUk)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var s9ciq = s(&i9ciq, nil, nil, kO, &e9ciq)
+var sa7re = s(&ia7re, nil, nil, kO, &ea7re)
+var s1ofy = s(&i1ofy, nil, nil, kO, &e1ofy)
+var sxntl = s(&ixntl, nil, nil, kO, &exntl)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var stp6E = s(&itp6E, nil, nil, kO, &etp6E)
+var slLlz = s(&ilLlz, nil, nil, kO, &elLlz)
+var sOPoH = s(&iOPoH, nil, nil, kO, &eOPoH)
+var sKLaW = s(&iKLaW, nil, nil, kO, &eKLaW)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sMahm = s(&iMahm, nil, nil, kO, &eMahm)
+var sDMbA = s(&iDMbA, nil, nil, kO, &eDMbA)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sP8v9 = s(&iP8v9, nil, nil, kO, &eP8v9)
+var sYndK = s(&iYndK, nil, nil, kO, &eYndK)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sVDsi = s(&iVDsi, nil, nil, kO, &eVDsi)
+var sOphy = s(&iOphy, nil, nil, kO, &eOphy)
+var sVhKb = s(&iVhKb, nil, nil, kO, &eVhKb)
+var snfO1 = s(&infO1, nil, &t1, kV, &enfO1)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var swGiD = s(&iwGiD, &mwGiD, nil, kT, &ewGiD)
+var svXoP = f("AwsService", &iOuPi, nil, nil, ks, &evXoP)
+var sCm1R = f("Pattern", &ilLa6, nil, &t3, ks, &eCm1R)
+var sGQcD = f("OnFailureConfiguration", &iWLbZ, &mWLbZ, nil, kT, &eGQcD)
+var sOuPi = s(&iOuPi, nil, nil, ks, &eOuPi)
+var sYjAR = s(&iYjAR, &mYjAR, nil, kT, &eYjAR)
+var sCzTI = f("MaxBatchSize", &idvhv, nil, nil, ki, &eCzTI)
+var sIoCC = f("MaxBatchWindowInSeconds", &idvhv, nil, nil, ki, &eIoCC)
+var sgQWV = s(&igQWV, &mgQWV, nil, ke, &egQWV)
+var sN3oi = f("CREATING", &pUnit, nil, nil, kT, &eN3oi)
+var siIgQ = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eiIgQ)
+var s7MEB = f("UPDATING", &pUnit, nil, nil, kT, &e7MEB)
+var sXA5p = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eXA5p)
+var stWnn = f("DELETING", &pUnit, nil, nil, kT, &etWnn)
+var sk4AW = f("ACTIVE", &pUnit, nil, nil, kT, &ek4AW)
+var sjEsP = f("DELETE_FAILED", &pUnit, nil, nil, kT, &ejEsP)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sXhbY = s(&iXhbY, &mXhbY, &t4, kT, &eXhbY)
+var sBycr = f("Message", &pString, nil, nil, ks, &eBycr)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sUzUc = s(&iUzUc, &mUzUc, nil, kT, &eUzUc)
+var skk8u = f("ConnectionArn", &if4SA, nil, nil, ks, &ekk8u)
+var sf4SA = s(&if4SA, nil, nil, ks, &ef4SA)
+var sfhaV = s(&ifhaV, &mfhaV, nil, ke, &efhaV)
+var sm9ph = f("PROVISIONING", &pUnit, nil, nil, kT, &em9ph)
+var swvgN = f("PROVISION_FAILED", &pUnit, nil, nil, kT, &ewvgN)
+var sSG61 = f("ACTIVE", &pUnit, nil, nil, kT, &eSG61)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sXneF = s(&iXneF, nil, nil, ks, &eXneF)
+var sAfcz = s(&iAfcz, &mAfcz, nil, kT, &eAfcz)
+var sQiy0 = f("DeduplicationType", &iO83R, &mO83R, nil, ke, &eQiy0)
+var sO83R = s(&iO83R, &mO83R, nil, ke, &eO83R)
+var sX6F5 = f("CONTENT_BASED", &pUnit, nil, nil, kT, &eX6F5)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var s9DAG = s(&i9DAG, nil, nil, ks, &e9DAG)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var syta2 = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eyta2)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sCAHW = s(&iCAHW, nil, nil, ks, &eCAHW)
+var s0pdO = s(&i0pdO, nil, nil, ks, &e0pdO)
+var s9bHt = s(&i9bHt, &m9bHt, nil, kT, &e9bHt)
+var sXpfn = f("Name", &i0pdO, nil, nil, ks, &eXpfn)
+var s7msp = f("EventBusArn", &iCAHW, nil, nil, ks, &e7msp)
+var sjN3W = f("Description", &iaKgY, nil, nil, ks, &ejN3W)
+var s1HoH = f("CreationTime", &inIVj, nil, nil, kt, &e1HoH)
+var s2Mpo = f("LastModifiedTime", &inIVj, nil, nil, kt, &e2Mpo)
+var sMpXP = f("State", &igQWV, &mgQWV, nil, ke, &eMpXP)
+var sKtoE = f("StateReason", &im5Eb, nil, nil, ks, &eKtoE)
+var s9Rgn = f("EventBusAccountId", &iB6R6, nil, nil, ks, &e9Rgn)
+var s7trr = s(&i7trr, &m7trr, nil, kL, &e7trr)
+var sgVYX = f("member", &i9bHt, &m9bHt, nil, kT, &egVYX)
+var sQypO = s(&iQypO, &mQypO, nil, kM, &eQypO)
+var sq5s8 = f("key", &iLdlk, nil, nil, ks, &eq5s8)
+var sZI3I = f("value", &iLdlk, nil, nil, ks, &eZI3I)
+var sMZEM = s(&iMZEM, &mMZEM, &t5, kT, &eMZEM)
+var s1Due = f("Metadata", &iQypO, &mQypO, nil, kM, &e1Due)
+var s9C0K = f("SystemMetadata", &iyION, &myION, nil, kT, &e9C0K)
+var s7eS3 = f("DeduplicationConfiguration", &iAfcz, &mAfcz, nil, kT, &e7eS3)
+var syION = s(&iyION, &myION, nil, kT, &eyION)
+var sFi9N = f("EventGroupId", &iLdlk, nil, nil, ks, &eFi9N)
+var saUk9 = f("DeduplicationId", &iLdlk, nil, nil, ks, &eaUk9)
+var sMKMZ = s(&iMKMZ, nil, &t5, kb, &eMKMZ)
+var sNZ6a = s(&iNZ6a, nil, nil, ks, &eNZ6a)
+var sO6ne = s(&iO6ne, nil, &t5, ks, &eO6ne)
+var scMcA = s(&icMcA, nil, nil, ks, &ecMcA)
+var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
+var svLyU = s(&ivLyU, nil, nil, ks, &evLyU)
+var sijGx = s(&iijGx, &mijGx, nil, kM, &eijGx)
+var sUxPh = f("key", &ivLyU, nil, nil, ks, &eUxPh)
+var sqCQC = f("value", &iOAGj, nil, &t3, ks, &eqCQC)
+var sOAGj = s(&iOAGj, nil, &t5, ks, &eOAGj)
+var slLa6 = s(&ilLa6, nil, &t5, ks, &elLa6)
+var sr3Tl = s(&ir3Tl, nil, nil, ks, &er3Tl)
+var s53tT = s(&i53tT, nil, nil, ks, &e53tT)
+var s0MSw = s(&i0MSw, &m0MSw, nil, kU, &e0MSw)
+var snQO4 = f("AwsServiceEventsConfiguration", &iwGiD, &mwGiD, nil, kT, &enQO4)
+var ssMsj = f("PartnerEventsConfiguration", &i597H, &m597H, nil, kT, &esMsj)
+var sqDUl = f("WebhookEventsConfiguration", &ihQnj, &mhQnj, nil, kT, &eqDUl)
+var sUeJu = s(&iUeJu, &mUeJu, nil, kT, &eUeJu)
+var skqPq = f("WebhookDetails", &iGWF3, &mGWF3, nil, kT, &ekqPq)
+var sDngo = s(&iDngo, nil, nil, ks, &eDngo)
+var sznEx = s(&iznEx, &mznEx, nil, ke, &eznEx)
+var sid5g = f("CREATING", &pUnit, nil, nil, kT, &eid5g)
+var s1su1 = f("ACTIVE", &pUnit, nil, nil, kT, &e1su1)
+var sxy7K = f("UPDATING", &pUnit, nil, nil, kT, &exy7K)
+var sniMJ = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eniMJ)
+var sCrSu = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eCrSu)
+var soC8n = f("DELETING", &pUnit, nil, nil, kT, &eoC8n)
+var sLEzm = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eLEzm)
+var siqF3 = s(&iiqF3, &miqF3, nil, kT, &eiqF3)
+var s8ZfY = f("EventSourceArn", &i53tT, nil, nil, ks, &e8ZfY)
+var sqz8g = f("Name", &iDngo, nil, nil, ks, &eqz8g)
+var sahSV = f("EventBusArn", &iCAHW, nil, nil, ks, &eahSV)
+var sfFGX = f("Type", &i2Hf0, &m2Hf0, nil, ke, &efFGX)
+var s6tpc = f("State", &iznEx, &mznEx, nil, ke, &e6tpc)
+var sG5Xa = f("Revoked", &pBoolean, nil, nil, kz, &eG5Xa)
+var sakjW = f("CreationTime", &inIVj, nil, nil, kt, &eakjW)
+var sJ3X2 = f("LastModifiedTime", &inIVj, nil, nil, kt, &eJ3X2)
+var syMNo = f("EventSourceAccountId", &iB6R6, nil, nil, ks, &eyMNo)
+var sFC9O = s(&iFC9O, &mFC9O, nil, kL, &eFC9O)
+var s2S3c = f("member", &iiqF3, &miqF3, nil, kT, &e2S3c)
+var s2Hf0 = s(&i2Hf0, &m2Hf0, nil, ke, &e2Hf0)
+var sW0oC = f("AWS_SERVICE_EVENTS", &pUnit, nil, nil, kT, &eW0oC)
+var sFVRJ = f("PARTNER_EVENTS", &pUnit, nil, nil, kT, &eFVRJ)
+var sX74m = f("WEBHOOK_EVENTS", &pUnit, nil, nil, kT, &eX74m)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sIXdy = f("Pattern", &ilLa6, nil, &t3, ks, &eIXdy)
+var sRu36 = f("Scope", &iVtI3, &mVtI3, nil, ke, &eRu36)
+var szLpD = s(&izLpD, &mzLpD, nil, kT, &ezLpD)
+var sDHMj = f("Language", &iWygK, &mWygK, nil, ke, &eDHMj)
+var s22L7 = f("Filters", &iWXeG, &mWXeG, nil, kL, &e22L7)
+var sWygK = s(&iWygK, &mWygK, nil, ke, &eWygK)
+var sqVZN = f("EVENT_BRIDGE_PATTERN", &pUnit, nil, nil, kT, &eqVZN)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sVtI3 = s(&iVtI3, &mVtI3, nil, ke, &eVtI3)
+var sMqVp = f("DATA", &pUnit, nil, nil, kT, &eMqVp)
+var sjPzN = f("METADATA", &pUnit, nil, nil, kT, &ejPzN)
+var s9dRs = f("SYSTEM_METADATA", &pUnit, nil, nil, kT, &e9dRs)
+var sktW4 = s(&iktW4, nil, nil, ks, &ektW4)
+var sovMs = s(&iovMs, &movMs, nil, kM, &eovMs)
+var sZGjX = f("key", &iktW4, nil, nil, ks, &eZGjX)
+var shL2p = f("value", &ikY0n, nil, nil, ks, &ehL2p)
+var skY0n = s(&ikY0n, nil, nil, ks, &ekY0n)
+var stCMA = s(&itCMA, &mtCMA, &t5, kT, &etCMA)
+var se3q1 = f("PathParameterValues", &iTwR0, &mTwR0, nil, kL, &ee3q1)
+var s5ZJR = f("HeaderParameters", &iovMs, &movMs, nil, kM, &e5ZJR)
+var sYwNd = f("QueryStringParameters", &iQZEV, &mQZEV, nil, kM, &eYwNd)
+var sLRAv = f("InvocationTimeoutSeconds", &iLdlk, nil, nil, ks, &eLRAv)
+var s8CHn = s(&i8CHn, &m8CHn, &t4, kT, &e8CHn)
+var sTT2m = f("Message", &pString, nil, nil, ks, &eTT2m)
+var s8Hfz = s(&i8Hfz, &m8Hfz, nil, ke, &e8Hfz)
+var soWMh = f("FULL", &pUnit, nil, nil, kT, &eoWMh)
+var sKlpX = f("ON_ERROR_ONLY", &pUnit, nil, nil, kT, &eKlpX)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sWH49 = s(&iWH49, &mWH49, &t6, kT, &eWH49)
+var sV6C5 = f("Message", &pString, nil, nil, ks, &eV6C5)
+var sHciu = s(&iHciu, &mHciu, &t7, kT, &eHciu)
+var sg5db = f("Message", &pString, nil, nil, ks, &eg5db)
+var skhQe = s(&ikhQe, &mkhQe, &t4, kT, &ekhQe)
+var sAFPu = f("Message", &pString, nil, nil, ks, &eAFPu)
+var sJtYz = s(&iJtYz, &mJtYz, nil, ke, &eJtYz)
+var s6WqX = f("EVENT", &pUnit, nil, nil, kT, &e6WqX)
+var sakxQ = f("REQUEST_RESPONSE", &pUnit, nil, nil, kT, &eakxQ)
+var s1Qbi = s(&i1Qbi, &m1Qbi, nil, kT, &e1Qbi)
+var sfRqc = f("RoleArn", &iRsV6, nil, nil, ks, &efRqc)
+var savah = f("LambdaParameters", &iQChM, &mQChM, &t3, kT, &eavah)
+var sZUP7 = f("SqsParameters", &ih6BN, &mh6BN, &t3, kT, &eZUP7)
+var sCFsn = f("SnsParameters", &i3RY7, &m3RY7, &t3, kT, &eCFsn)
+var swalo = f("KinesisParameters", &igVcP, &mgVcP, &t3, kT, &ewalo)
+var sa5ZT = f("StepFunctionsParameters", &iNEnR, &mNEnR, &t3, kT, &ea5ZT)
+var seE7z = f("HttpParameters", &itCMA, &mtCMA, &t3, kT, &eeE7z)
+var sCZOA = f("UniversalTargetParameters", &ihvO1, &mhvO1, &t3, kT, &eCZOA)
+var sbTNO = f("EventBusV2Parameters", &iMZEM, &mMZEM, &t3, kT, &ebTNO)
+var sgiqn = f("MskParameters", &iyH1L, &myH1L, &t3, kT, &egiqn)
+var si4kz = f("TargetArn", &ixvST, nil, nil, ks, &ei4kz)
+var sNQHU = s(&iNQHU, &mNQHU, &t5, kT, &eNQHU)
+var sg8mR = f("Expression", &iLdlk, nil, nil, ks, &eg8mR)
+var sgVcP = s(&igVcP, &mgVcP, &t5, kT, &egVcP)
+var st593 = f("PartitionKey", &iLdlk, nil, nil, ks, &et593)
+var sKF2c = f("ExplicitHashKey", &iLdlk, nil, nil, ks, &eKF2c)
+var sBctP = s(&iBctP, nil, nil, ks, &eBctP)
+var sQChM = s(&iQChM, &mQChM, &t5, kT, &eQChM)
+var sTdne = f("InvocationType", &iJtYz, &mJtYz, nil, ke, &eTdne)
+var sRG0H = f("Qualifier", &iLdlk, nil, nil, ks, &eRG0H)
+var sH2r9 = f("DurableExecutionName", &iLdlk, nil, nil, ks, &eH2r9)
+var s11UF = f("TenantId", &iLdlk, nil, nil, ks, &e11UF)
+var s9y9B = f("InvocationTimeoutSeconds", &iLdlk, nil, nil, ks, &e9y9B)
+var seC8n = s(&ieC8n, &meC8n, &t7, kT, &eeC8n)
+var sSrIW = f("Message", &pString, nil, nil, ks, &eSrIW)
+var sNHzv = s(&iNHzv, &mNHzv, nil, kT, &eNHzv)
+var sqOL6 = f("Level", &iEq02, &mEq02, nil, ke, &eqOL6)
+var sEzru = f("IncludePayload", &i8Hfz, &m8Hfz, nil, ke, &eEzru)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var s8WSX = f("OFF", &pUnit, nil, nil, kT, &e8WSX)
+var spGBv = f("ERROR", &pUnit, nil, nil, kT, &epGBv)
+var sPEIy = f("INFO", &pUnit, nil, nil, kT, &ePEIy)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var scDPI = s(&icDPI, nil, nil, ks, &ecDPI)
+var sLYDv = s(&iLYDv, &mLYDv, nil, ke, &eLYDv)
+var sKdZI = f("ALL", &pUnit, nil, nil, kT, &eKdZI)
+var sKodO = f("LEADER", &pUnit, nil, nil, kT, &eKodO)
+var siTLx = s(&iiTLx, nil, nil, ks, &eiTLx)
+var sqwGK = s(&iqwGK, &mqwGK, nil, ke, &eqwGK)
+var stOOd = f("NONE", &pUnit, nil, nil, kT, &etOOd)
+var sWXFx = f("GZIP", &pUnit, nil, nil, kT, &eWXFx)
+var sRuv8 = f("SNAPPY", &pUnit, nil, nil, kT, &eRuv8)
+var sAnZd = f("LZ4", &pUnit, nil, nil, kT, &eAnZd)
+var sDlaK = f("ZSTD", &pUnit, nil, nil, kT, &eDlaK)
+var sqvNL = s(&iqvNL, &mqvNL, nil, ke, &eqvNL)
+var sqj1V = f("PUBLIC", &pUnit, nil, nil, kT, &eqj1V)
+var sciMO = f("PRIVATE", &pUnit, nil, nil, kT, &eciMO)
+var sKCoA = s(&iKCoA, &mKCoA, nil, kT, &eKCoA)
+var sO9Dy = f("ConnectivityState", &ifhaV, &mfhaV, nil, ke, &eO9Dy)
+var scTIm = f("StateReason", &im5Eb, nil, nil, ks, &ecTIm)
+var sp6AX = f("VpcConnectionArn", &iw2H5, nil, nil, ks, &ep6AX)
+var ssuB0 = s(&isuB0, &msuB0, nil, kT, &esuB0)
+var sIekc = f("Key", &iLdlk, nil, nil, ks, &eIekc)
+var sDo7V = f("Value", &iLdlk, nil, nil, ks, &eDo7V)
+var sFanX = s(&iFanX, &mFanX, nil, kL, &eFanX)
+var sbpAQ = f("member", &isuB0, &msuB0, nil, kT, &ebpAQ)
+var syH1L = s(&iyH1L, &myH1L, &t5, kT, &eyH1L)
+var s5vXW = f("TopicName", &iUiva, nil, nil, ks, &e5vXW)
+var sco0J = f("Compression", &iqwGK, &mqwGK, nil, ke, &eco0J)
+var sM6lt = f("Acks", &iLYDv, &mLYDv, nil, ke, &eM6lt)
+var sVMIH = f("PartitionKey", &iLdlk, nil, nil, ks, &eVMIH)
+var sMhXh = f("Headers", &iFanX, &mFanX, nil, kL, &eMhXh)
+var s4vL6 = f("ClientId", &iiTLx, nil, nil, ks, &e4vL6)
+var sOYyE = f("Connectivity", &iqvNL, &mqvNL, nil, ke, &eOYyE)
+var sUiva = s(&iUiva, nil, nil, ks, &eUiva)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sdvhv = s(&idvhv, nil, nil, ki, &edvhv)
+var sWLbZ = s(&iWLbZ, &mWLbZ, nil, kT, &eWLbZ)
+var s1Gpp = f("Arn", &iXneF, nil, nil, ks, &e1Gpp)
+var sC23p = s(&iC23p, &mC23p, nil, ke, &eC23p)
+var sRRwg = f("FIFO", &pUnit, nil, nil, kT, &eRRwg)
+var sEVJF = f("UNORDERED", &pUnit, nil, nil, kT, &eEVJF)
+var sW0pQ = s(&iW0pQ, nil, nil, ks, &eW0pQ)
+var s597H = s(&i597H, &m597H, nil, kT, &e597H)
+var sc58d = f("PartnerEventSourceArn", &iW0pQ, nil, nil, ks, &ec58d)
+var sb5A6 = f("Pattern", &ilLa6, nil, &t3, ks, &eb5A6)
+var sjpaL = f("PartnerBusKmsKeyIdentifier", &iBctP, nil, nil, ks, &ejpaL)
+var szbsp = f("OnFailureConfiguration", &iWLbZ, &mWLbZ, nil, kT, &ezbsp)
+var sKhTb = s(&iKhTb, nil, nil, ks, &eKhTb)
+var sTwR0 = s(&iTwR0, &mTwR0, nil, kL, &eTwR0)
+var sWNNR = f("member", &iKhTb, nil, nil, ks, &eWNNR)
+var sHc6K = s(&iHc6K, &mHc6K, nil, kT, &eHc6K)
+var sJhrp = f("PointType", &i6Fha, &m6Fha, nil, ke, &eJhrp)
+var sPqFs = f("StartingPoint", &inIVj, nil, nil, kt, &ePqFs)
+var suNXI = f("EndPoint", &inIVj, nil, nil, kt, &euNXI)
+var s6Fha = s(&i6Fha, &m6Fha, nil, ke, &e6Fha)
+var sBEUa = f("HORIZON", &pUnit, nil, nil, kT, &eBEUa)
+var s64Ia = f("TIMESTAMP", &pUnit, nil, nil, kT, &e64Ia)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var s93Qe = s(&i93Qe, &m93Qe, &t7, kT, &e93Qe)
+var sH7cQ = f("Message", &pString, nil, nil, ks, &eH7cQ)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var svNMf = s(&ivNMf, nil, nil, ks, &evNMf)
+var scVei = s(&icVei, &mcVei, &t7, kT, &ecVei)
+var sLUlp = f("Message", &pString, nil, nil, ks, &eLUlp)
+var sMMVb = s(&iMMVb, &mMMVb, nil, kT, &eMMVb)
+var sVDoK = f("Source", &iaOad, nil, nil, ks, &eVDoK)
+var sj2Xs = f("DetailType", &i9DAG, nil, nil, ks, &ej2Xs)
+var shhhV = f("Detail", &iO6ne, nil, &t3, ks, &ehhhV)
+var s4LtA = f("Resources", &iofxZ, &mofxZ, nil, kL, &e4LtA)
+var sruUy = f("Time", &inIVj, nil, nil, kt, &eruUy)
+var sBGri = f("SystemMetadata", &iLjCA, &mLjCA, nil, kT, &eBGri)
+var s9jvL = s(&i9jvL, &m9jvL, nil, kL, &e9jvL)
+var sBJNC = f("member", &iMMVb, &mMMVb, nil, kT, &eBJNC)
+var sofxZ = s(&iofxZ, &mofxZ, nil, kL, &eofxZ)
+var sEgyf = f("member", &ir3Tl, nil, nil, ks, &eEgyf)
+var sWnHv = s(&iWnHv, &mWnHv, nil, kT, &eWnHv)
+var s7OZ0 = f("EventId", &iHUnT, nil, nil, ks, &e7OZ0)
+var scZNr = f("SequenceNumber", &iumV2, nil, nil, ks, &ecZNr)
+var stRp3 = f("SuccessCode", &i0nCW, &m0nCW, nil, ke, &etRp3)
+var skc5q = f("ErrorCode", &iw8IN, nil, nil, ks, &ekc5q)
+var s5s7P = f("ErrorMessage", &iuPT3, nil, nil, ks, &e5s7P)
+var sqEBB = s(&iqEBB, &mqEBB, nil, kL, &eqEBB)
+var svuIw = f("member", &iWnHv, &mWnHv, nil, kT, &evuIw)
+var sLjCA = s(&iLjCA, &mLjCA, nil, kT, &eLjCA)
+var sQy7T = f("EventGroupId", &icMcA, nil, nil, ks, &eQy7T)
+var sCldM = f("DeduplicationId", &iNZ6a, nil, nil, ks, &eCldM)
+var sHRSJ = s(&iHRSJ, &mHRSJ, nil, kT, &eHRSJ)
+var s64qF = f("Data", &iMKMZ, nil, &t3, kb, &e64qF)
+var sBY81 = f("Metadata", &iijGx, &mijGx, nil, kM, &eBY81)
+var sgdBd = f("SystemMetadata", &iJUwq, &mJUwq, nil, kT, &egdBd)
+var sT36H = s(&iT36H, &mT36H, nil, kL, &eT36H)
+var sHCYH = f("member", &iHRSJ, &mHRSJ, nil, kT, &eHCYH)
+var sAdwc = s(&iAdwc, &mAdwc, nil, kT, &eAdwc)
+var snCQJ = f("EventId", &iHUnT, nil, nil, ks, &enCQJ)
+var soscI = f("SequenceNumber", &iumV2, nil, nil, ks, &eoscI)
+var sf0fr = f("SuccessCode", &i0nCW, &m0nCW, nil, ke, &ef0fr)
+var saf0f = f("ErrorCode", &iw8IN, nil, nil, ks, &eaf0f)
+var soKDq = f("ErrorMessage", &iuPT3, nil, nil, ks, &eoKDq)
+var sevWb = s(&ievWb, &mevWb, nil, kL, &eevWb)
+var s91Bg = f("member", &iAdwc, &mAdwc, nil, kT, &e91Bg)
+var sJUwq = s(&iJUwq, &mJUwq, nil, kT, &eJUwq)
+var sDfk0 = f("ContentType", &iuBZk, nil, nil, ks, &eDfk0)
+var sxqtd = f("DeduplicationId", &iNZ6a, nil, nil, ks, &exqtd)
+var sXgQJ = f("EventGroupId", &icMcA, nil, nil, ks, &eXgQJ)
+var s1z53 = s(&i1z53, nil, nil, ks, &e1z53)
+var sQZEV = s(&iQZEV, &mQZEV, nil, kM, &eQZEV)
+var sjlP4 = f("key", &i1z53, nil, nil, ks, &ejlP4)
+var s5A9V = f("value", &iFgoX, nil, nil, ks, &e5A9V)
+var sFgoX = s(&iFgoX, nil, nil, ks, &eFgoX)
+var smHkZ = s(&imHkZ, &mmHkZ, &t4, kT, &emHkZ)
+var sr4tv = f("Message", &pString, nil, nil, ks, &er4tv)
+var sLBAp = s(&iLBAp, &mLBAp, &t4, kT, &eLBAp)
+var sZKgt = f("Message", &pString, nil, nil, ks, &eZKgt)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sVtUw = s(&iVtUw, &mVtUw, nil, kT, &eVtUw)
+var sAABj = f("PolicyName", &i6xO3, nil, nil, ks, &eAABj)
+var srOO5 = f("RevisionId", &ivNMf, nil, nil, ks, &erOO5)
+var stFkz = s(&itFkz, &mtFkz, nil, kL, &etFkz)
+var sB95x = f("member", &iVtUw, &mVtUw, nil, kT, &eB95x)
+var sKf8C = s(&iKf8C, &mKf8C, nil, ke, &eKf8C)
+var sMXVd = f("LAST_PROCESSED", &pUnit, nil, nil, kT, &eMXVd)
+var spgAM = f("LATEST", &pUnit, nil, nil, kT, &epgAM)
+var sJj7y = s(&iJj7y, nil, nil, ki, &eJj7y)
+var s0leO = s(&i0leO, &m0leO, nil, kT, &e0leO)
+var sbV1s = f("MaxRetryAttempts", &idvhv, nil, nil, ki, &ebV1s)
+var sXxee = f("MaxEventAgeInSeconds", &idvhv, nil, nil, ki, &eXxee)
+var sITwY = f("RetryStrategy", &i91fP, &m91fP, nil, ke, &eITwY)
+var s91fP = s(&i91fP, &m91fP, nil, ke, &e91fP)
+var sKM2E = f("ALL", &pUnit, nil, nil, kT, &eKM2E)
+var spyUO = s(&ipyUO, nil, nil, ks, &epyUO)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var saqch = s(&iaqch, &maqch, nil, kT, &eaqch)
+var seiRy = f("RegistryUri", &iDuC7, nil, nil, ks, &eeiRy)
+var sPRDf = f("ConfluentPublicRegistryConfiguration", &iUzUc, &mUzUc, nil, kT, &ePRDf)
+var sDiFS = s(&iDiFS, &mDiFS, &t7, kT, &eDiFS)
+var s9dBo = f("Message", &pString, nil, nil, ks, &e9dBo)
+var sDuC7 = s(&iDuC7, nil, nil, ks, &eDuC7)
+var sumV2 = s(&iumV2, nil, nil, ks, &eumV2)
+var s76T4 = s(&i76T4, &m76T4, nil, kM, &e76T4)
+var secNL = f("key", &icDPI, nil, nil, ks, &eecNL)
+var s5bhj = f("value", &i4HB0, &m4HB0, nil, kT, &e5bhj)
+var s4HB0 = s(&i4HB0, &m4HB0, nil, kT, &e4HB0)
+var swBOS = f("DataType", &iLdlk, nil, nil, ks, &ewBOS)
+var sz75R = f("StringValue", &iLdlk, nil, nil, ks, &ez75R)
+var sLzYM = f("BinaryValue", &iLdlk, nil, nil, ks, &eLzYM)
+var s3RY7 = s(&i3RY7, &m3RY7, &t5, kT, &e3RY7)
+var sPLZ0 = f("MessageGroupId", &iLdlk, nil, nil, ks, &ePLZ0)
+var sdzVA = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &edzVA)
+var srwF7 = f("Subject", &iLdlk, nil, nil, ks, &erwF7)
+var sPcM5 = f("MessageStructure", &iLdlk, nil, nil, ks, &ePcM5)
+var s5X6L = f("MessageAttributes", &i76T4, &m76T4, nil, kM, &e5X6L)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var snwZU = s(&inwZU, &mnwZU, nil, kM, &enwZU)
+var s4k26 = f("key", &icDPI, nil, nil, ks, &e4k26)
+var sJsZM = f("value", &iXy4M, &mXy4M, nil, kT, &eJsZM)
+var sXy4M = s(&iXy4M, &mXy4M, nil, kT, &eXy4M)
+var sNkNZ = f("DataType", &iLdlk, nil, nil, ks, &eNkNZ)
+var szcmd = f("StringValue", &iLdlk, nil, nil, ks, &ezcmd)
+var sXHPr = f("BinaryValue", &iLdlk, nil, nil, ks, &eXHPr)
+var sh6BN = s(&ih6BN, &mh6BN, &t5, kT, &eh6BN)
+var s39kB = f("MessageGroupId", &iLdlk, nil, nil, ks, &e39kB)
+var su8qS = f("MessageDeduplicationId", &iLdlk, nil, nil, ks, &eu8qS)
+var sVHOY = f("DelaySeconds", &iLdlk, nil, nil, ks, &eVHOY)
+var skZc7 = f("MessageAttributes", &inwZU, &mnwZU, nil, kM, &ekZc7)
+var sVism = f("MessageSystemAttributes", &inwZU, &mnwZU, nil, kM, &eVism)
+var sReCg = s(&iReCg, &mReCg, nil, ke, &eReCg)
+var sulhf = f("LATEST", &pUnit, nil, nil, kT, &eulhf)
+var sfSLl = f("POINT_IN_TIME", &pUnit, nil, nil, kT, &efSLl)
+var sm5Eb = s(&im5Eb, nil, nil, ks, &em5Eb)
+var sNEnR = s(&iNEnR, &mNEnR, &t5, kT, &eNEnR)
+var sQn3K = f("InvocationType", &iJtYz, &mJtYz, nil, ke, &eQn3K)
+var sdqkH = f("Name", &iLdlk, nil, nil, ks, &edqkH)
+var sRC9w = f("TraceHeader", &iLdlk, nil, nil, ks, &eRC9w)
+var stqyc = f("InvocationTimeoutSeconds", &iLdlk, nil, nil, ks, &etqyc)
+var stZrR = s(&itZrR, &mtZrR, nil, kT, &etZrR)
+var s7CZt = f("RetentionPeriodInDays", &iJj7y, nil, nil, ki, &e7CZt)
+var sUjQm = s(&iUjQm, &mUjQm, nil, kT, &eUjQm)
+var sq7rD = f("RetentionPeriodInDays", &iJj7y, nil, nil, ki, &eq7rD)
+var s5mlL = f("RetentionWindowStartTime", &inIVj, nil, nil, kt, &e5mlL)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sxLGP = s(&ixLGP, nil, nil, ks, &exLGP)
+var sS1ZF = s(&iS1ZF, &mS1ZF, nil, kT, &eS1ZF)
+var sPOzd = f("MskDetails", &iKCoA, &mKCoA, nil, kT, &ePOzd)
+var sCB6s = s(&iCB6s, nil, nil, ks, &eCB6s)
+var syxt8 = s(&iyxt8, &myxt8, nil, ke, &eyxt8)
+var sJmVD = f("RUNNING", &pUnit, nil, nil, kT, &eJmVD)
+var s5l0T = f("STOPPED", &pUnit, nil, nil, kT, &e5l0T)
+var s1Bo6 = s(&i1Bo6, &m1Bo6, nil, kT, &e1Bo6)
+var sC8sL = f("SubscriberArn", &ixLGP, nil, nil, ks, &eC8sL)
+var sV9kW = f("Name", &iCB6s, nil, nil, ks, &eV9kW)
+var sml9X = f("EventBusArn", &iCAHW, nil, nil, ks, &eml9X)
+var siAVf = f("TargetArn", &ixvST, nil, nil, ks, &eiAVf)
+var syFrE = f("Type", &iC23p, &mC23p, nil, ke, &eyFrE)
+var sx4nG = f("Revoked", &pBoolean, nil, nil, kz, &ex4nG)
+var sWvkd = f("State", &iyxt8, &myxt8, nil, ke, &eWvkd)
+var s8W4s = f("CreationTime", &inIVj, nil, nil, kt, &e8W4s)
+var sQzhC = f("LastModifiedTime", &inIVj, nil, nil, kt, &eQzhC)
+var sWNPQ = f("SubscriberAccountId", &iB6R6, nil, nil, ks, &eWNPQ)
+var seyHf = s(&ieyHf, &meyHf, nil, kL, &eeyHf)
+var sa9vY = f("member", &i1Bo6, &m1Bo6, nil, kT, &ea9vY)
+var s0nCW = s(&i0nCW, &m0nCW, nil, ke, &e0nCW)
+var s6xPM = f("PUBLISHED", &pUnit, nil, nil, kT, &e6xPM)
+var sRXJe = f("DEDUPLICATED", &pUnit, nil, nil, kT, &eRXJe)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sxvST = s(&ixvST, nil, nil, ks, &exvST)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sn1h5 = s(&in1h5, &mn1h5, nil, kT, &en1h5)
+var ss8mo = f("Type", &ijZI4, &mjZI4, nil, ke, &es8mo)
+var sxlAl = f("JsonataConfiguration", &iNQHU, &mNQHU, &t3, kT, &exlAl)
+var sjZI4 = s(&ijZI4, &mjZI4, nil, ke, &ejZI4)
+var syqhQ = f("RAW", &pUnit, nil, nil, kT, &eyqhQ)
+var sgGwO = f("WITH_METADATA", &pUnit, nil, nil, kT, &egGwO)
+var sXGb2 = f("JSONATA", &pUnit, nil, nil, kT, &eXGb2)
+var sJX2V = s(&iJX2V, nil, nil, ks, &eJX2V)
+var shvO1 = s(&ihvO1, &mhvO1, &t5, kT, &ehvO1)
+var slcNF = f("Input", &iJX2V, nil, nil, ks, &elcNF)
+var s4e1X = f("InvocationTimeoutSeconds", &iLdlk, nil, nil, ks, &e4e1X)
+var sxP3m = s(&ixP3m, &mxP3m, nil, kT, &exP3m)
+var s2Dxk = f("RoleArn", &iRsV6, nil, nil, ks, &e2Dxk)
+var sMN5C = f("LambdaParameters", &iQChM, &mQChM, &t3, kT, &eMN5C)
+var scqW5 = f("SqsParameters", &ih6BN, &mh6BN, &t3, kT, &ecqW5)
+var szpS9 = f("SnsParameters", &i3RY7, &m3RY7, &t3, kT, &ezpS9)
+var sqqrK = f("KinesisParameters", &igVcP, &mgVcP, &t3, kT, &eqqrK)
+var skSAn = f("StepFunctionsParameters", &iNEnR, &mNEnR, &t3, kT, &ekSAn)
+var srOMu = f("HttpParameters", &itCMA, &mtCMA, &t3, kT, &erOMu)
+var sArJI = f("UniversalTargetParameters", &ihvO1, &mhvO1, &t3, kT, &eArJI)
+var saQt0 = f("EventBusV2Parameters", &iMZEM, &mMZEM, &t3, kT, &eaQt0)
+var scCz8 = f("MskParameters", &iyH1L, &myH1L, &t3, kT, &ecCz8)
+var sw2H5 = s(&iw2H5, nil, nil, ks, &ew2H5)
+var s4fcJ = s(&i4fcJ, &m4fcJ, nil, kU, &e4fcJ)
+var sEoRI = f("StaticTokenAuthConfiguration", &iHUVp, &mHUVp, nil, kT, &eEoRI)
+var scl9A = f("BasicHttpAuthConfiguration", &ik8ey, &mk8ey, nil, kT, &ecl9A)
+var sRuF3 = f("HmacAuthConfiguration", &ilOh7, &mlOh7, nil, kT, &eRuF3)
+var sk8ey = s(&ik8ey, &mk8ey, nil, kT, &ek8ey)
+var sq1hj = f("Username", &iOXO2, nil, nil, ks, &eq1hj)
+var sM35X = f("Password", &i1OM4, nil, &t3, ks, &eM35X)
+var sLAvw = s(&iLAvw, &mLAvw, nil, kU, &eLAvw)
+var sksdm = f("StaticTokenSecretValue", &i1OM4, nil, &t3, ks, &eksdm)
+var sKqsE = f("BasicHttpPassword", &i1OM4, nil, &t3, ks, &eKqsE)
+var syC5T = f("HmacSecretValue", &i1OM4, nil, &t3, ks, &eyC5T)
+var sYuBc = s(&iYuBc, &mYuBc, nil, kT, &eYuBc)
+var stGM3 = f("DeduplicationType", &isa0A, &msa0A, nil, ke, &etGM3)
+var ssa0A = s(&isa0A, &msa0A, nil, ke, &esa0A)
+var s7rmT = f("CONTENT_BASED", &pUnit, nil, nil, kT, &e7rmT)
+var s4MF6 = s(&i4MF6, nil, nil, ks, &e4MF6)
+var sGWF3 = s(&iGWF3, &mGWF3, nil, kT, &eGWF3)
+var sC2WO = f("WebhookUrl", &iIHps, nil, &t3, ks, &eC2WO)
+var sJhuI = f("SecretArn", &idnGT, nil, nil, ks, &eJhuI)
+var szlaj = s(&izlaj, nil, nil, ks, &ezlaj)
+var shQnj = s(&ihQnj, &mhQnj, nil, kT, &ehQnj)
+var s9wty = f("AuthConfiguration", &i4fcJ, &m4fcJ, nil, kU, &e9wty)
+var sEcad = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eEcad)
+var s0TA1 = f("RoleArn", &iRsV6, nil, nil, ks, &e0TA1)
+var sJcir = f("MetadataHttpHeaders", &ig3Df, &mg3Df, nil, kL, &eJcir)
+var sQjKq = f("DeduplicationConfiguration", &iYuBc, &mYuBc, nil, kT, &eQjKq)
+var sn01G = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &en01G)
+var slev6 = s(&ilev6, nil, nil, ks, &elev6)
+var s8zJp = s(&i8zJp, &m8zJp, nil, ke, &e8zJp)
+var sBTR9 = f("SHA256", &pUnit, nil, nil, kT, &eBTR9)
+var svCFh = f("SHA1", &pUnit, nil, nil, kT, &evCFh)
+var slOh7 = s(&ilOh7, &mlOh7, nil, kT, &elOh7)
+var sRRSx = f("Algorithm", &i8zJp, &m8zJp, nil, ke, &eRRSx)
+var spyyd = f("Encoding", &iHXyh, &mHXyh, nil, ke, &epyyd)
+var sqI4H = f("SignatureHttpHeader", &ilev6, nil, nil, ks, &eqI4H)
+var sRLgA = f("SignaturePrefix", &iZXjL, nil, nil, ks, &eRLgA)
+var sU8RO = f("Delimiter", &i4MF6, nil, nil, ks, &eU8RO)
+var sOTCj = f("TimestampHttpHeader", &ilev6, nil, nil, ks, &eOTCj)
+var smoMM = f("TimestampPrefix", &i4AGO, nil, nil, ks, &emoMM)
+var sJxgr = f("TimestampToleranceInSeconds", &imiep, nil, nil, ki, &eJxgr)
+var sQPjS = f("MessageIdHttpHeader", &ilev6, nil, nil, ks, &eQPjS)
+var sDikw = f("SignedMessageComposition", &iqycp, &mqycp, nil, ke, &eDikw)
+var s2MEc = f("SecretValue", &i1OM4, nil, &t3, ks, &e2MEc)
+var sxjTw = f("SecretEncoding", &iCU0B, &mCU0B, nil, ke, &exjTw)
+var sHXyh = s(&iHXyh, &mHXyh, nil, ke, &eHXyh)
+var sF6Nc = f("HEX", &pUnit, nil, nil, kT, &eF6Nc)
+var stDjH = f("BASE64", &pUnit, nil, nil, kT, &etDjH)
+var sg3Df = s(&ig3Df, &mg3Df, nil, kL, &eg3Df)
+var sDOsT = f("member", &i0Mcy, nil, nil, ks, &eDOsT)
+var s0Mcy = s(&i0Mcy, nil, nil, ks, &e0Mcy)
+var sdnGT = s(&idnGT, nil, nil, ks, &ednGT)
+var sCU0B = s(&iCU0B, &mCU0B, nil, ke, &eCU0B)
+var spIju = f("RAW", &pUnit, nil, nil, kT, &epIju)
+var sJK9F = f("BASE64", &pUnit, nil, nil, kT, &eJK9F)
+var s1OM4 = s(&i1OM4, nil, &t5, ks, &e1OM4)
+var sZXjL = s(&iZXjL, nil, nil, ks, &eZXjL)
+var sqycp = s(&iqycp, &mqycp, nil, ke, &eqycp)
+var sTjDk = f("BODY", &pUnit, nil, nil, kT, &eTjDk)
+var sPLtF = f("TIMESTAMP_DOT_BODY", &pUnit, nil, nil, kT, &ePLtF)
+var szJXr = f("MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY", &pUnit, nil, nil, kT, &ezJXr)
+var sHUVp = s(&iHUVp, &mHUVp, nil, kT, &eHUVp)
+var sl9lR = f("TokenHttpHeader", &ilev6, nil, nil, ks, &el9lR)
+var sPnZY = f("SecretValue", &i1OM4, nil, &t3, ks, &ePnZY)
+var s4AGO = s(&i4AGO, nil, nil, ks, &e4AGO)
+var smiep = s(&imiep, nil, nil, ki, &emiep)
+var sIHps = s(&iIHps, nil, &t5, ks, &eIHps)
+var sOXO2 = s(&iOXO2, nil, nil, ks, &eOXO2)
+var sQnCr = s(&iQnCr, &mQnCr, nil, kT, &eQnCr)
+var sGtRw = f("Name", &i0pdO, nil, nil, ks, &eGtRw)
+var sSMI9 = f("Description", &iaKgY, nil, nil, ks, &eSMI9)
+var sE3D2 = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eE3D2)
+var sf4QM = f("StorageConfiguration", &itZrR, &mtZrR, nil, kT, &ef4QM)
+var sHQyz = f("Tags", &i3suJ, &m3suJ, nil, kM, &eHQyz)
+var sdb4w = f("ClientToken", &iMQq9, nil, nil, ks, &edb4w)
+var siejp = s(&iiejp, &miejp, nil, kT, &eiejp)
+var sF0ng = f("EventBusArn", &iCAHW, nil, nil, ks, &eF0ng)
+var sjspC = f("Name", &i0pdO, nil, nil, ks, &ejspC)
+var sCSBC = f("Description", &iaKgY, nil, nil, ks, &eCSBC)
+var snfEb = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &enfEb)
+var sCu20 = f("StorageConfiguration", &iUjQm, &mUjQm, nil, kT, &eCu20)
+var sVZ71 = f("State", &igQWV, &mgQWV, nil, ke, &eVZ71)
+var s3evY = f("StateReason", &im5Eb, nil, nil, ks, &e3evY)
+var sqK7e = f("CreationTime", &inIVj, nil, nil, kt, &eqK7e)
+var scGXy = s(&icGXy, &mcGXy, nil, kT, &ecGXy)
+var sTFON = f("Name", &iDngo, nil, nil, ks, &eTFON)
+var stA1Z = f("EventBusArn", &iCAHW, nil, &t10, ks, &etA1Z)
+var shoiN = f("Configuration", &i0MSw, &m0MSw, nil, kU, &ehoiN)
+var s8t49 = f("Description", &iaKgY, nil, nil, ks, &e8t49)
+var sl0ca = f("Tags", &i3suJ, &m3suJ, nil, kM, &el0ca)
+var sQutf = f("ClientToken", &iMQq9, nil, nil, ks, &eQutf)
+var ssOhV = s(&isOhV, &msOhV, nil, kT, &esOhV)
+var sdMXN = f("EventSourceArn", &i53tT, nil, nil, ks, &edMXN)
+var swvDq = f("Name", &iDngo, nil, nil, ks, &ewvDq)
+var sc5T3 = f("EventBusArn", &iCAHW, nil, nil, ks, &ec5T3)
+var sgXkY = f("State", &iznEx, &mznEx, nil, ke, &egXkY)
+var stl0s = f("EventSourceDetails", &iUeJu, &mUeJu, nil, kT, &etl0s)
+var sJWqZ = f("CreationTime", &inIVj, nil, nil, kt, &eJWqZ)
+var ss8hu = s(&is8hu, &ms8hu, nil, kT, &es8hu)
+var skBIP = f("Name", &iCB6s, nil, nil, ks, &ekBIP)
+var skei4 = f("EventBusArn", &iCAHW, nil, &t10, ks, &ekei4)
+var scnJZ = f("InvokeConfiguration", &i1Qbi, &m1Qbi, nil, kT, &ecnJZ)
+var snAvf = f("Description", &iaKgY, nil, nil, ks, &enAvf)
+var sFrGc = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &eFrGc)
+var s0Gd2 = f("Type", &iC23p, &mC23p, nil, ke, &e0Gd2)
+var sbxRy = f("StartingPosition", &iReCg, &mReCg, nil, ke, &ebxRy)
+var sDtbK = f("PointInTimeConfiguration", &iHc6K, &mHc6K, nil, kT, &eDtbK)
+var sOmw2 = f("BatchConfiguration", &iYjAR, &mYjAR, nil, kT, &eOmw2)
+var skQne = f("Transformer", &in1h5, &mn1h5, nil, kT, &ekQne)
+var sZkgB = f("RetryPolicy", &i0leO, &m0leO, nil, kT, &eZkgB)
+var sGs1c = f("OnFailureConfiguration", &iWLbZ, &mWLbZ, nil, kT, &eGs1c)
+var sUfVm = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &eUfVm)
+var sPOo9 = f("State", &iyxt8, &myxt8, nil, ke, &ePOo9)
+var s34DU = f("Tags", &i3suJ, &m3suJ, nil, kM, &e34DU)
+var s3RhE = f("ClientToken", &iMQq9, nil, nil, ks, &e3RhE)
+var sYBH8 = s(&iYBH8, &mYBH8, nil, kT, &eYBH8)
+var sWb8q = f("SubscriberArn", &ixLGP, nil, nil, ks, &eWb8q)
+var sKVtu = f("Name", &iCB6s, nil, nil, ks, &eKVtu)
+var snIok = f("EventBusArn", &iCAHW, nil, nil, ks, &enIok)
+var s8rGf = f("Type", &iC23p, &mC23p, nil, ke, &e8rGf)
+var sh5Pl = f("StartingPosition", &iReCg, &mReCg, nil, ke, &eh5Pl)
+var sFAkA = f("PointInTimeConfiguration", &iHc6K, &mHc6K, nil, kT, &eFAkA)
+var sPMve = f("State", &iyxt8, &myxt8, nil, ke, &ePMve)
+var sv0qH = f("CreationTime", &inIVj, nil, nil, kt, &ev0qH)
+var sAfaj = f("SubscriberDetails", &iS1ZF, &mS1ZF, nil, kT, &eAfaj)
+var sYqy6 = s(&iYqy6, &mYqy6, nil, kT, &eYqy6)
+var sa3OH = f("EventBusArn", &iCAHW, nil, &t10, ks, &ea3OH)
+var s733H = s(&i733H, nil, nil, kT, &e733H)
+var scdoy = s(&icdoy, &mcdoy, nil, kT, &ecdoy)
+var sZdEC = f("EventSourceArn", &i53tT, nil, nil, ks, &eZdEC)
+var swkEr = s(&iwkEr, nil, nil, kT, &ewkEr)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &iCAHW, nil, &t10, ks, &ehmXI)
+var sOtbu = f("PolicyName", &i6xO3, nil, nil, ks, &eOtbu)
+var skq0w = f("ExpectedRevisionId", &ivNMf, nil, nil, ks, &ekq0w)
+var sgnOp = s(&ignOp, &mgnOp, nil, kT, &egnOp)
+var sUGoS = f("RevisionId", &ivNMf, nil, nil, ks, &eUGoS)
+var sgxPB = s(&igxPB, &mgxPB, nil, kT, &egxPB)
+var sim0s = f("SubscriberArn", &ixLGP, nil, nil, ks, &eim0s)
+var s54am = s(&i54am, nil, nil, kT, &e54am)
+var sgro9 = s(&igro9, &mgro9, nil, kT, &egro9)
+var sjWf3 = f("EventBusArn", &iCAHW, nil, &t10, ks, &ejWf3)
+var sY4Zy = s(&iY4Zy, &mY4Zy, nil, kT, &eY4Zy)
+var satFn = f("EventBusArn", &iCAHW, nil, nil, ks, &eatFn)
+var snivp = f("Name", &i0pdO, nil, nil, ks, &enivp)
+var sM4Q3 = f("Description", &iaKgY, nil, nil, ks, &eM4Q3)
+var sBZbi = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eBZbi)
+var swwCI = f("StorageConfiguration", &iUjQm, &mUjQm, nil, kT, &ewwCI)
+var s6qlt = f("CreationTime", &inIVj, nil, nil, kt, &e6qlt)
+var szHNq = f("LastModifiedTime", &inIVj, nil, nil, kt, &ezHNq)
+var sKVP1 = f("State", &igQWV, &mgQWV, nil, ke, &eKVP1)
+var s4GsX = f("StateReason", &im5Eb, nil, nil, ks, &e4GsX)
+var scyJ1 = s(&icyJ1, &mcyJ1, nil, kT, &ecyJ1)
+var sFfGv = f("EventSourceArn", &i53tT, nil, nil, ks, &eFfGv)
+var sPes7 = s(&iPes7, &mPes7, nil, kT, &ePes7)
+var shZ6d = f("EventSourceArn", &i53tT, nil, nil, ks, &ehZ6d)
+var sAdU6 = f("Name", &iDngo, nil, nil, ks, &eAdU6)
+var sAD6v = f("EventBusArn", &iCAHW, nil, nil, ks, &eAD6v)
+var s9lVW = f("Configuration", &i0MSw, &m0MSw, nil, kU, &e9lVW)
+var sEYvV = f("Description", &iaKgY, nil, nil, ks, &eEYvV)
+var sUpRD = f("State", &iznEx, &mznEx, nil, ke, &eUpRD)
+var sblq1 = f("Revoked", &pBoolean, nil, nil, kz, &eblq1)
+var sj4e4 = f("EventSourceDetails", &iUeJu, &mUeJu, nil, kT, &ej4e4)
+var sO13Z = f("CreationTime", &inIVj, nil, nil, kt, &eO13Z)
+var sTTDF = f("LastModifiedTime", &inIVj, nil, nil, kt, &eTTDF)
+var sXJDD = s(&iXJDD, &mXJDD, nil, kT, &eXJDD)
+var sDrlS = f("SubscriberArn", &ixLGP, nil, nil, ks, &eDrlS)
+var sKsHc = s(&iKsHc, &mKsHc, nil, kT, &eKsHc)
+var s0MCo = f("SubscriberArn", &ixLGP, nil, nil, ks, &e0MCo)
+var sYOcS = f("Name", &iCB6s, nil, nil, ks, &eYOcS)
+var sYEm5 = f("EventBusArn", &iCAHW, nil, nil, ks, &eYEm5)
+var s1r0G = f("InvokeConfiguration", &i1Qbi, &m1Qbi, nil, kT, &e1r0G)
+var srplA = f("Description", &iaKgY, nil, nil, ks, &erplA)
+var slHIA = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &elHIA)
+var saRRN = f("Type", &iC23p, &mC23p, nil, ke, &eaRRN)
+var spaRG = f("StartingPosition", &iReCg, &mReCg, nil, ke, &epaRG)
+var sRQe7 = f("PointInTimeConfiguration", &iHc6K, &mHc6K, nil, kT, &eRQe7)
+var szWLv = f("BatchConfiguration", &iYjAR, &mYjAR, nil, kT, &ezWLv)
+var sHahA = f("Transformer", &in1h5, &mn1h5, nil, kT, &eHahA)
+var soKD4 = f("RetryPolicy", &i0leO, &m0leO, nil, kT, &eoKD4)
+var s0qXk = f("OnFailureConfiguration", &iWLbZ, &mWLbZ, nil, kT, &e0qXk)
+var stTa4 = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &etTa4)
+var sth5k = f("State", &iyxt8, &myxt8, nil, ke, &eth5k)
+var sDyNg = f("Revoked", &pBoolean, nil, nil, kz, &eDyNg)
+var smS04 = f("CreationTime", &inIVj, nil, nil, kt, &emS04)
+var sEqZz = f("LastModifiedTime", &inIVj, nil, nil, kt, &eEqZz)
+var s2R31 = f("SubscriberDetails", &iS1ZF, &mS1ZF, nil, kT, &e2R31)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &iCAHW, nil, &t10, ks, &escNp)
+var smAOy = f("PolicyName", &i6xO3, nil, nil, ks, &emAOy)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var sqa0C = f("ResourceArn", &iCAHW, nil, nil, ks, &eqa0C)
+var sc3ix = f("PolicyDocument", &iYAeA, nil, nil, ks, &ec3ix)
+var sp73U = f("PolicyName", &i6xO3, nil, nil, ks, &ep73U)
+var swiEO = f("RevisionId", &ivNMf, nil, nil, ks, &ewiEO)
+var sXvkE = s(&iXvkE, &mXvkE, nil, kT, &eXvkE)
+var s6LOR = f("NamePrefix", &i0pdO, nil, nil, ks, &e6LOR)
+var sevMk = f("EventBusAccountId", &iB6R6, nil, nil, ks, &eevMk)
+var spHb3 = f("NextToken", &iEW8R, nil, nil, ks, &epHb3)
+var sGVRU = f("MaxResults", &iXYwW, nil, nil, ki, &eGVRU)
+var seUDg = s(&ieUDg, &meUDg, nil, kT, &eeUDg)
+var sIh5k = f("EventBuses", &i7trr, &m7trr, nil, kL, &eIh5k)
+var sqWQC = f("NextToken", &iEW8R, nil, nil, ks, &eqWQC)
+var sMy30 = s(&iMy30, &mMy30, nil, kT, &eMy30)
+var s0qPM = f("EventBusArn", &iCAHW, nil, &t10, ks, &e0qPM)
+var sRvaQ = f("NamePrefix", &iDngo, nil, nil, ks, &eRvaQ)
+var sxp0B = f("NextToken", &iEW8R, nil, nil, ks, &exp0B)
+var sDWte = f("MaxResults", &iXYwW, nil, nil, ki, &eDWte)
+var stFPO = s(&itFPO, &mtFPO, nil, kT, &etFPO)
+var s5jzt = f("EventSources", &iFC9O, &mFC9O, nil, kL, &e5jzt)
+var sY0gb = f("NextToken", &iEW8R, nil, nil, ks, &eY0gb)
+var sl2Eh = s(&il2Eh, &ml2Eh, nil, kT, &el2Eh)
+var s5pKW = f("ResourceArn", &iCAHW, nil, &t10, ks, &e5pKW)
+var sh4lh = f("NextToken", &iEW8R, nil, nil, ks, &eh4lh)
+var sj4Om = f("MaxResults", &iXYwW, nil, nil, ki, &ej4Om)
+var sU67G = s(&iU67G, &mU67G, nil, kT, &eU67G)
+var sA9r4 = f("PolicySummaries", &itFkz, &mtFkz, nil, kL, &eA9r4)
+var svtd6 = f("NextToken", &iEW8R, nil, nil, ks, &evtd6)
+var sRjG3 = s(&iRjG3, &mRjG3, nil, kT, &eRjG3)
+var sJXxj = f("EventBusArn", &iCAHW, nil, &t10, ks, &eJXxj)
+var sJYWi = f("NamePrefix", &iCB6s, nil, nil, ks, &eJYWi)
+var sV8g4 = f("NextToken", &iEW8R, nil, nil, ks, &eV8g4)
+var s69Fd = f("MaxResults", &iXYwW, nil, nil, ki, &e69Fd)
+var smfFc = s(&imfFc, &mmfFc, nil, kT, &emfFc)
+var svxJV = f("Subscribers", &ieyHf, &meyHf, nil, kL, &evxJV)
+var sX5fk = f("NextToken", &iEW8R, nil, nil, ks, &eX5fk)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ivEEy, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sWB1J = s(&iWB1J, &mWB1J, nil, kT, &eWB1J)
+var s2uYA = f("EventBusArn", &iCAHW, nil, &t10, ks, &e2uYA)
+var sinJ7 = f("Entries", &i9jvL, &m9jvL, nil, kL, &einJ7)
+var saAYR = f("DeduplicationConfiguration", &iAfcz, &mAfcz, nil, kT, &eaAYR)
+var s1GGY = s(&i1GGY, &m1GGY, nil, kT, &e1GGY)
+var sa5oS = f("FailedEntryCount", &iaffA, nil, nil, ki, &ea5oS)
+var s1EF3 = f("Entries", &iqEBB, &mqEBB, nil, kL, &e1EF3)
+var sCfyq = s(&iCfyq, &mCfyq, nil, kT, &eCfyq)
+var sGmBY = f("EventBusArn", &iCAHW, nil, &t10, ks, &eGmBY)
+var sjMCD = f("Entries", &iT36H, &mT36H, nil, kL, &ejMCD)
+var skSXh = f("SchemaRegistryConfiguration", &iaqch, &maqch, nil, kT, &ekSXh)
+var sSLgk = f("DeduplicationConfiguration", &iAfcz, &mAfcz, nil, kT, &eSLgk)
+var sGG4x = s(&iGG4x, &mGG4x, nil, kT, &eGG4x)
+var sGPUa = f("FailedEntryCount", &iaffA, nil, nil, ki, &eGPUa)
+var s9Edb = f("Entries", &ievWb, &mevWb, nil, kL, &e9Edb)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &iCAHW, nil, &t10, ks, &eInC0)
+var sGTMM = f("PolicyDocument", &iYAeA, nil, nil, ks, &eGTMM)
+var sXCvS = f("PolicyName", &i6xO3, nil, nil, ks, &eXCvS)
+var sdZBP = f("ExpectedRevisionId", &ivNMf, nil, nil, ks, &edZBP)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sI1am = f("ResourceArn", &iCAHW, nil, nil, ks, &eI1am)
+var sTLhh = f("PolicyName", &i6xO3, nil, nil, ks, &eTLhh)
+var seHmV = f("RevisionId", &ivNMf, nil, nil, ks, &eeHmV)
+var sJiRx = s(&iJiRx, &mJiRx, nil, kT, &eJiRx)
+var svjqb = f("Arn", &ipyUO, nil, nil, ks, &evjqb)
+var sYyIk = s(&iYyIk, &mYyIk, nil, kT, &eYyIk)
+var slhvh = f("Arn", &ipyUO, nil, nil, ks, &elhvh)
+var sxS6A = s(&ixS6A, &mxS6A, nil, kT, &exS6A)
+var sbIzQ = f("EventSourceArn", &izlaj, nil, nil, ks, &ebIzQ)
+var sJhQl = f("Credential", &iLAvw, &mLAvw, nil, kU, &eJhQl)
+var so5G8 = f("ClientToken", &iMQq9, nil, nil, ks, &eo5G8)
+var seTeE = s(&ieTeE, &meTeE, nil, kT, &eeTeE)
+var skRat = f("SecretArn", &idnGT, nil, nil, ks, &ekRat)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ivEEy, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ivEEy, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sDY7p = s(&iDY7p, &mDY7p, nil, kT, &eDY7p)
+var sKrkZ = f("EventBusArn", &iCAHW, nil, &t10, ks, &eKrkZ)
+var s8SXY = f("Description", &iaKgY, nil, nil, ks, &e8SXY)
+var sD1rZ = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eD1rZ)
+var se21D = f("StorageConfiguration", &itZrR, &mtZrR, nil, kT, &ee21D)
+var sdMdo = s(&idMdo, &mdMdo, nil, kT, &edMdo)
+var sRl7m = f("EventBusArn", &iCAHW, nil, nil, ks, &eRl7m)
+var sEzRi = f("Name", &i0pdO, nil, nil, ks, &eEzRi)
+var sTCeU = f("Description", &iaKgY, nil, nil, ks, &eTCeU)
+var sw5VM = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ew5VM)
+var snxju = f("StorageConfiguration", &iUjQm, &mUjQm, nil, kT, &enxju)
+var sgB9C = f("State", &igQWV, &mgQWV, nil, ke, &egB9C)
+var sp0wX = f("StateReason", &im5Eb, nil, nil, ks, &ep0wX)
+var selao = f("LastModifiedTime", &inIVj, nil, nil, kt, &eelao)
+var s0X3h = s(&i0X3h, &m0X3h, nil, kT, &e0X3h)
+var saY0q = f("EventSourceArn", &i53tT, nil, nil, ks, &eaY0q)
+var s1pLh = f("Configuration", &i0MSw, &m0MSw, nil, kU, &e1pLh)
+var sOvxd = f("Description", &iaKgY, nil, nil, ks, &eOvxd)
+var sgpzd = s(&igpzd, &mgpzd, nil, kT, &egpzd)
+var sXa0j = f("EventSourceArn", &i53tT, nil, nil, ks, &eXa0j)
+var sEpR9 = f("Name", &iDngo, nil, nil, ks, &eEpR9)
+var s9De3 = f("EventBusArn", &iCAHW, nil, nil, ks, &e9De3)
+var sp71e = f("State", &iznEx, &mznEx, nil, ke, &ep71e)
+var svCLM = f("LastModifiedTime", &inIVj, nil, nil, kt, &evCLM)
+var sOCOr = s(&iOCOr, &mOCOr, nil, kT, &eOCOr)
+var seEwW = f("SubscriberArn", &ixLGP, nil, nil, ks, &eeEwW)
+var sQeMb = f("Description", &iaKgY, nil, nil, ks, &eQeMb)
+var sCJZQ = f("State", &iyxt8, &myxt8, nil, ke, &eCJZQ)
+var smax4 = f("ResumePosition", &iKf8C, &mKf8C, nil, ke, &emax4)
+var soUmP = f("InvokeConfiguration", &ixP3m, &mxP3m, nil, kT, &eoUmP)
+var s1aLv = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &e1aLv)
+var s8pvd = f("BatchConfiguration", &iYjAR, &mYjAR, nil, kT, &e8pvd)
+var skGrn = f("Transformer", &in1h5, &mn1h5, nil, kT, &ekGrn)
+var s7NyE = f("RetryPolicy", &i0leO, &m0leO, nil, kT, &e7NyE)
+var sHeRZ = f("OnFailureConfiguration", &iWLbZ, &mWLbZ, nil, kT, &eHeRZ)
+var sis3Z = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &eis3Z)
+var sBnTY = s(&iBnTY, &mBnTY, nil, kT, &eBnTY)
+var speXp = f("SubscriberArn", &ixLGP, nil, nil, ks, &epeXp)
+var sEDl3 = f("Name", &iCB6s, nil, nil, ks, &eEDl3)
+var s7OIO = f("EventBusArn", &iCAHW, nil, nil, ks, &e7OIO)
+var sVOuX = f("Type", &iC23p, &mC23p, nil, ke, &eVOuX)
+var s4XKi = f("StartingPosition", &iReCg, &mReCg, nil, ke, &e4XKi)
+var szJrV = f("PointInTimeConfiguration", &iHc6K, &mHc6K, nil, kT, &ezJrV)
+var sXxfR = f("State", &iyxt8, &myxt8, nil, ke, &eXxfR)
+var sBGzK = f("LastModifiedTime", &inIVj, nil, nil, kt, &eBGzK)
+var sAoHg = f("SubscriberDetails", &iS1ZF, &mS1ZF, nil, kT, &eAoHg)
+
+var CreateEventBus = &sVC5m
+
+var CreateEventSource = &s6Xw5
+
+var CreateSubscriber = &sPMNw
+
+var DeleteEventBus = &sESh7
+
+var DeleteEventSource = &seZUk
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteSubscriber = &s9ciq
+
+var DescribeEventBus = &sa7re
+
+var DescribeEventSource = &s1ofy
+
+var DescribeSubscriber = &sxntl
+
+var GetResourcePolicy = &sbnaL
+
+var ListEventBuses = &stp6E
+
+var ListEventSources = &slLlz
+
+var ListResourcePolicies = &sOPoH
+
+var ListSubscribers = &sKLaW
+
+var ListTagsForResource = &sM9Sf
+
+var PutEvents = &sMahm
+
+var PutRawEvents = &sDMbA
+
+var PutResourcePolicy = &soTjO
+
+var RevokeResource = &sP8v9
+
+var RotateWebhookCredentials = &sYndK
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEventBus = &sVDsi
+
+var UpdateEventSource = &sOphy
+
+var UpdateSubscriber = &sVhKb
+
+var _AWSEventsV2 = &snfO1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var AwsServiceEventsSourceConfiguration = &swGiD
+var AwsServiceEventsSourceConfiguration_AwsService = &svXoP
+var AwsServiceEventsSourceConfiguration_Pattern = &sCm1R
+var AwsServiceEventsSourceConfiguration_OnFailureConfiguration = &sGQcD
+
+var _AwsServiceSource = &sOuPi
+
+var BatchConfiguration = &sYjAR
+var BatchConfiguration_MaxBatchSize = &sCzTI
+var BatchConfiguration_MaxBatchWindowInSeconds = &sIoCC
+
+var BusState = &sgQWV
+var BusState_CREATING = &sN3oi
+var BusState_CREATE_FAILED = &siIgQ
+var BusState_UPDATING = &s7MEB
+var BusState_UPDATE_FAILED = &sXA5p
+var BusState_DELETING = &stWnn
+var BusState_ACTIVE = &sk4AW
+var BusState_DELETE_FAILED = &sjEsP
+
+var _ClientToken = &sMQq9
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConfluentPublicRegistryConfiguration = &sUzUc
+var ConfluentPublicRegistryConfiguration_ConnectionArn = &skk8u
+
+var _ConnectionArn = &sf4SA
+
+var ConnectivityState = &sfhaV
+var ConnectivityState_PROVISIONING = &sm9ph
+var ConnectivityState_PROVISION_FAILED = &swvgN
+var ConnectivityState_ACTIVE = &sSG61
+
+var _ContentType = &suBZk
+
+var _DeadLetterQueueArn = &sXneF
+
+var DeduplicationConfiguration = &sAfcz
+var DeduplicationConfiguration_DeduplicationType = &sQiy0
+
+var DeduplicationType = &sO83R
+var DeduplicationType_CONTENT_BASED = &sX6F5
+
+var _Description = &saKgY
+
+var _DetailType = &s9DAG
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_KmsKeyIdentifier = &syta2
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _EventBusArn = &sCAHW
+
+var _EventBusName = &s0pdO
+
+var EventBusSummary = &s9bHt
+var EventBusSummary_Name = &sXpfn
+var EventBusSummary_EventBusArn = &s7msp
+var EventBusSummary_Description = &sjN3W
+var EventBusSummary_CreationTime = &s1HoH
+var EventBusSummary_LastModifiedTime = &s2Mpo
+var EventBusSummary_State = &sMpXP
+var EventBusSummary_StateReason = &sKtoE
+var EventBusSummary_EventBusAccountId = &s9Rgn
+
+var _EventBusSummaryList = &s7trr
+var _EventBusSummaryList_member = &sgVYX
+
+var _EventBusV2MetadataMap = &sQypO
+var _EventBusV2MetadataMap_key = &sq5s8
+var _EventBusV2MetadataMap_value = &sZI3I
+
+var EventBusV2Parameters = &sMZEM
+var EventBusV2Parameters_Metadata = &s1Due
+var EventBusV2Parameters_SystemMetadata = &s9C0K
+var EventBusV2Parameters_DeduplicationConfiguration = &s7eS3
+
+var EventBusV2SystemMetadata = &syION
+var EventBusV2SystemMetadata_EventGroupId = &sFi9N
+var EventBusV2SystemMetadata_DeduplicationId = &saUk9
+
+var _EventData = &sMKMZ
+
+var _EventDeduplicationId = &sNZ6a
+
+var _EventDetail = &sO6ne
+
+var _EventGroupId = &scMcA
+
+var _EventId = &sHUnT
+
+var _EventMetadataKey = &svLyU
+
+var _EventMetadataMap = &sijGx
+var _EventMetadataMap_key = &sUxPh
+var _EventMetadataMap_value = &sqCQC
+
+var _EventMetadataValue = &sOAGj
+
+var _EventPattern = &slLa6
+
+var _EventResource = &sr3Tl
+
+var _EventSourceArn = &s53tT
+
+var EventSourceConfiguration = &s0MSw
+var EventSourceConfiguration_AwsServiceEventsConfiguration = &snQO4
+var EventSourceConfiguration_PartnerEventsConfiguration = &ssMsj
+var EventSourceConfiguration_WebhookEventsConfiguration = &sqDUl
+
+var EventSourceDetails = &sUeJu
+var EventSourceDetails_WebhookDetails = &skqPq
+
+var _EventSourceName = &sDngo
+
+var EventSourceState = &sznEx
+var EventSourceState_CREATING = &sid5g
+var EventSourceState_ACTIVE = &s1su1
+var EventSourceState_UPDATING = &sxy7K
+var EventSourceState_CREATE_FAILED = &sniMJ
+var EventSourceState_UPDATE_FAILED = &sCrSu
+var EventSourceState_DELETING = &soC8n
+var EventSourceState_DELETE_FAILED = &sLEzm
+
+var EventSourceSummary = &siqF3
+var EventSourceSummary_EventSourceArn = &s8ZfY
+var EventSourceSummary_Name = &sqz8g
+var EventSourceSummary_EventBusArn = &sahSV
+var EventSourceSummary_Type = &sfFGX
+var EventSourceSummary_State = &s6tpc
+var EventSourceSummary_Revoked = &sG5Xa
+var EventSourceSummary_CreationTime = &sakjW
+var EventSourceSummary_LastModifiedTime = &sJ3X2
+var EventSourceSummary_EventSourceAccountId = &syMNo
+
+var _EventSourceSummaryList = &sFC9O
+var _EventSourceSummaryList_member = &s2S3c
+
+var EventSourceType = &s2Hf0
+var EventSourceType_AWS_SERVICE_EVENTS = &sW0oC
+var EventSourceType_PARTNER_EVENTS = &sFVRJ
+var EventSourceType_WEBHOOK_EVENTS = &sX74m
+
+var Filter = &sq2Rq
+var Filter_Pattern = &sIXdy
+var Filter_Scope = &sRu36
+
+var FilterConfiguration = &szLpD
+var FilterConfiguration_Language = &sDHMj
+var FilterConfiguration_Filters = &s22L7
+
+var FilterLanguage = &sWygK
+var FilterLanguage_EVENT_BRIDGE_PATTERN = &sqVZN
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var FilterScope = &sVtI3
+var FilterScope_DATA = &sMqVp
+var FilterScope_METADATA = &sjPzN
+var FilterScope_SYSTEM_METADATA = &s9dRs
+
+var _HeaderKey = &sktW4
+
+var _HeaderParametersMap = &sovMs
+var _HeaderParametersMap_key = &sZGjX
+var _HeaderParametersMap_value = &shL2p
+
+var _HeaderValue = &skY0n
+
+var HttpParameters = &stCMA
+var HttpParameters_PathParameterValues = &se3q1
+var HttpParameters_HeaderParameters = &s5ZJR
+var HttpParameters_QueryStringParameters = &sYwNd
+var HttpParameters_InvocationTimeoutSeconds = &sLRAv
+
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_Message = &sTT2m
+
+var IncludePayload = &s8Hfz
+var IncludePayload_FULL = &soWMh
+var IncludePayload_ON_ERROR_ONLY = &sKlpX
+
+var _Integer = &saffA
+
+var InternalException = &sWH49
+var InternalException_Message = &sV6C5
+
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
+
+var InvalidStateException = &skhQe
+var InvalidStateException_Message = &sAFPu
+
+var InvocationType = &sJtYz
+var InvocationType_EVENT = &s6WqX
+var InvocationType_REQUEST_RESPONSE = &sakxQ
+
+var InvokeConfiguration = &s1Qbi
+var InvokeConfiguration_RoleArn = &sfRqc
+var InvokeConfiguration_LambdaParameters = &savah
+var InvokeConfiguration_SqsParameters = &sZUP7
+var InvokeConfiguration_SnsParameters = &sCFsn
+var InvokeConfiguration_KinesisParameters = &swalo
+var InvokeConfiguration_StepFunctionsParameters = &sa5ZT
+var InvokeConfiguration_HttpParameters = &seE7z
+var InvokeConfiguration_UniversalTargetParameters = &sCZOA
+var InvokeConfiguration_EventBusV2Parameters = &sbTNO
+var InvokeConfiguration_MskParameters = &sgiqn
+var InvokeConfiguration_TargetArn = &si4kz
+
+var JsonataConfiguration = &sNQHU
+var JsonataConfiguration_Expression = &sg8mR
+
+var KinesisParameters = &sgVcP
+var KinesisParameters_PartitionKey = &st593
+var KinesisParameters_ExplicitHashKey = &sKF2c
+
+var _KmsKeyIdentifier = &sBctP
+
+var LambdaParameters = &sQChM
+var LambdaParameters_InvocationType = &sTdne
+var LambdaParameters_Qualifier = &sRG0H
+var LambdaParameters_DurableExecutionName = &sH2r9
+var LambdaParameters_TenantId = &s11UF
+var LambdaParameters_InvocationTimeoutSeconds = &s9y9B
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LogConfiguration = &sNHzv
+var LogConfiguration_Level = &sqOL6
+var LogConfiguration_IncludePayload = &sEzru
+
+var LogLevel = &sEq02
+var LogLevel_OFF = &s8WSX
+var LogLevel_ERROR = &spGBv
+var LogLevel_INFO = &sPEIy
+
+var _MaxResults = &sXYwW
+
+var _MessageAttributeName = &scDPI
+
+var MskAcks = &sLYDv
+var MskAcks_ALL = &sKdZI
+var MskAcks_LEADER = &sKodO
+
+var _MskClientId = &siTLx
+
+var MskCompression = &sqwGK
+var MskCompression_NONE = &stOOd
+var MskCompression_GZIP = &sWXFx
+var MskCompression_SNAPPY = &sRuv8
+var MskCompression_LZ4 = &sAnZd
+var MskCompression_ZSTD = &sDlaK
+
+var MskConnectivity = &sqvNL
+var MskConnectivity_PUBLIC = &sqj1V
+var MskConnectivity_PRIVATE = &sciMO
+
+var MskDetails = &sKCoA
+var MskDetails_ConnectivityState = &sO9Dy
+var MskDetails_StateReason = &scTIm
+var MskDetails_VpcConnectionArn = &sp6AX
+
+var MskHeader = &ssuB0
+var MskHeader_Key = &sIekc
+var MskHeader_Value = &sDo7V
+
+var _MskHeaderList = &sFanX
+var _MskHeaderList_member = &sbpAQ
+
+var MskParameters = &syH1L
+var MskParameters_TopicName = &s5vXW
+var MskParameters_Compression = &sco0J
+var MskParameters_Acks = &sM6lt
+var MskParameters_PartitionKey = &sVMIH
+var MskParameters_Headers = &sMhXh
+var MskParameters_ClientId = &s4vL6
+var MskParameters_Connectivity = &sOYyE
+
+var _MskTopicName = &sUiva
+
+var _NextToken = &sEW8R
+
+var _NullableInteger = &sdvhv
+
+var OnFailureConfiguration = &sWLbZ
+var OnFailureConfiguration_Arn = &s1Gpp
+
+var OrderingType = &sC23p
+var OrderingType_FIFO = &sRRwg
+var OrderingType_UNORDERED = &sEVJF
+
+var _PartnerEventSourceArn = &sW0pQ
+
+var PartnerEventsSourceConfiguration = &s597H
+var PartnerEventsSourceConfiguration_PartnerEventSourceArn = &sc58d
+var PartnerEventsSourceConfiguration_Pattern = &sb5A6
+var PartnerEventsSourceConfiguration_PartnerBusKmsKeyIdentifier = &sjpaL
+var PartnerEventsSourceConfiguration_OnFailureConfiguration = &szbsp
+
+var _PathParameter = &sKhTb
+
+var _PathParameterList = &sTwR0
+var _PathParameterList_member = &sWNNR
+
+var PointInTimeConfiguration = &sHc6K
+var PointInTimeConfiguration_PointType = &sJhrp
+var PointInTimeConfiguration_StartingPoint = &sPqFs
+var PointInTimeConfiguration_EndPoint = &suNXI
+
+var PointType = &s6Fha
+var PointType_HORIZON = &sBEUa
+var PointType_TIMESTAMP = &s64Ia
+
+var _PolicyDocument = &sYAeA
+
+var PolicyLengthExceededException = &s93Qe
+var PolicyLengthExceededException_Message = &sH7cQ
+
+var _PolicyName = &s6xO3
+
+var _PolicyRevisionId = &svNMf
+
+var PublicPolicyException = &scVei
+var PublicPolicyException_Message = &sLUlp
+
+var PutEventsRequestEntry = &sMMVb
+var PutEventsRequestEntry_Source = &sVDoK
+var PutEventsRequestEntry_DetailType = &sj2Xs
+var PutEventsRequestEntry_Detail = &shhhV
+var PutEventsRequestEntry_Resources = &s4LtA
+var PutEventsRequestEntry_Time = &sruUy
+var PutEventsRequestEntry_SystemMetadata = &sBGri
+
+var _PutEventsRequestEntryList = &s9jvL
+var _PutEventsRequestEntryList_member = &sBJNC
+
+var _PutEventsResourceList = &sofxZ
+var _PutEventsResourceList_member = &sEgyf
+
+var PutEventsResultEntry = &sWnHv
+var PutEventsResultEntry_EventId = &s7OZ0
+var PutEventsResultEntry_SequenceNumber = &scZNr
+var PutEventsResultEntry_SuccessCode = &stRp3
+var PutEventsResultEntry_ErrorCode = &skc5q
+var PutEventsResultEntry_ErrorMessage = &s5s7P
+
+var _PutEventsResultEntryList = &sqEBB
+var _PutEventsResultEntryList_member = &svuIw
+
+var PutEventsSystemMetadata = &sLjCA
+var PutEventsSystemMetadata_EventGroupId = &sQy7T
+var PutEventsSystemMetadata_DeduplicationId = &sCldM
+
+var PutRawEventsRequestEntry = &sHRSJ
+var PutRawEventsRequestEntry_Data = &s64qF
+var PutRawEventsRequestEntry_Metadata = &sBY81
+var PutRawEventsRequestEntry_SystemMetadata = &sgdBd
+
+var _PutRawEventsRequestEntryList = &sT36H
+var _PutRawEventsRequestEntryList_member = &sHCYH
+
+var PutRawEventsResultEntry = &sAdwc
+var PutRawEventsResultEntry_EventId = &snCQJ
+var PutRawEventsResultEntry_SequenceNumber = &soscI
+var PutRawEventsResultEntry_SuccessCode = &sf0fr
+var PutRawEventsResultEntry_ErrorCode = &saf0f
+var PutRawEventsResultEntry_ErrorMessage = &soKDq
+
+var _PutRawEventsResultEntryList = &sevWb
+var _PutRawEventsResultEntryList_member = &s91Bg
+
+var PutRawEventsSystemMetadata = &sJUwq
+var PutRawEventsSystemMetadata_ContentType = &sDfk0
+var PutRawEventsSystemMetadata_DeduplicationId = &sxqtd
+var PutRawEventsSystemMetadata_EventGroupId = &sXgQJ
+
+var _QueryStringKey = &s1z53
+
+var _QueryStringParametersMap = &sQZEV
+var _QueryStringParametersMap_key = &sjlP4
+var _QueryStringParametersMap_value = &s5A9V
+
+var _QueryStringValue = &sFgoX
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourcePolicySummary = &sVtUw
+var ResourcePolicySummary_PolicyName = &sAABj
+var ResourcePolicySummary_RevisionId = &srOO5
+
+var _ResourcePolicySummaryList = &stFkz
+var _ResourcePolicySummaryList_member = &sB95x
+
+var ResumePosition = &sKf8C
+var ResumePosition_LAST_PROCESSED = &sMXVd
+var ResumePosition_LATEST = &spgAM
+
+var _RetentionPeriodInDays = &sJj7y
+
+var RetryPolicy = &s0leO
+var RetryPolicy_MaxRetryAttempts = &sbV1s
+var RetryPolicy_MaxEventAgeInSeconds = &sXxee
+var RetryPolicy_RetryStrategy = &sITwY
+
+var RetryStrategy = &s91fP
+var RetryStrategy_ALL = &sKM2E
+
+var _RevocableResourceArn = &spyUO
+
+var _RoleArn = &sRsV6
+
+var SchemaRegistryConfiguration = &saqch
+var SchemaRegistryConfiguration_RegistryUri = &seiRy
+var SchemaRegistryConfiguration_ConfluentPublicRegistryConfiguration = &sPRDf
+
+var SchemaRegistryUnavailableException = &sDiFS
+var SchemaRegistryUnavailableException_Message = &s9dBo
+
+var _SchemaRegistryUri = &sDuC7
+
+var _SequenceNumber = &sumV2
+
+var _SnsMessageAttributeMap = &s76T4
+var _SnsMessageAttributeMap_key = &secNL
+var _SnsMessageAttributeMap_value = &s5bhj
+
+var SnsMessageAttributeValue = &s4HB0
+var SnsMessageAttributeValue_DataType = &swBOS
+var SnsMessageAttributeValue_StringValue = &sz75R
+var SnsMessageAttributeValue_BinaryValue = &sLzYM
+
+var SnsParameters = &s3RY7
+var SnsParameters_MessageGroupId = &sPLZ0
+var SnsParameters_MessageDeduplicationId = &sdzVA
+var SnsParameters_Subject = &srwF7
+var SnsParameters_MessageStructure = &sPcM5
+var SnsParameters_MessageAttributes = &s5X6L
+
+var _Source = &saOad
+
+var _SqsMessageAttributeMap = &snwZU
+var _SqsMessageAttributeMap_key = &s4k26
+var _SqsMessageAttributeMap_value = &sJsZM
+
+var SqsMessageAttributeValue = &sXy4M
+var SqsMessageAttributeValue_DataType = &sNkNZ
+var SqsMessageAttributeValue_StringValue = &szcmd
+var SqsMessageAttributeValue_BinaryValue = &sXHPr
+
+var SqsParameters = &sh6BN
+var SqsParameters_MessageGroupId = &s39kB
+var SqsParameters_MessageDeduplicationId = &su8qS
+var SqsParameters_DelaySeconds = &sVHOY
+var SqsParameters_MessageAttributes = &skZc7
+var SqsParameters_MessageSystemAttributes = &sVism
+
+var StartingPosition = &sReCg
+var StartingPosition_LATEST = &sulhf
+var StartingPosition_POINT_IN_TIME = &sfSLl
+
+var _StateReason = &sm5Eb
+
+var StepFunctionsParameters = &sNEnR
+var StepFunctionsParameters_InvocationType = &sQn3K
+var StepFunctionsParameters_Name = &sdqkH
+var StepFunctionsParameters_TraceHeader = &sRC9w
+var StepFunctionsParameters_InvocationTimeoutSeconds = &stqyc
+
+var StorageConfiguration = &stZrR
+var StorageConfiguration_RetentionPeriodInDays = &s7CZt
+
+var StorageConfigurationOutput = &sUjQm
+var StorageConfigurationOutput_RetentionPeriodInDays = &sq7rD
+var StorageConfigurationOutput_RetentionWindowStartTime = &s5mlL
+
+var _String = &sLdlk
+
+var _SubscriberArn = &sxLGP
+
+var SubscriberDetails = &sS1ZF
+var SubscriberDetails_MskDetails = &sPOzd
+
+var _SubscriberName = &sCB6s
+
+var SubscriberState = &syxt8
+var SubscriberState_RUNNING = &sJmVD
+var SubscriberState_STOPPED = &s5l0T
+
+var SubscriberSummary = &s1Bo6
+var SubscriberSummary_SubscriberArn = &sC8sL
+var SubscriberSummary_Name = &sV9kW
+var SubscriberSummary_EventBusArn = &sml9X
+var SubscriberSummary_TargetArn = &siAVf
+var SubscriberSummary_Type = &syFrE
+var SubscriberSummary_Revoked = &sx4nG
+var SubscriberSummary_State = &sWvkd
+var SubscriberSummary_CreationTime = &s8W4s
+var SubscriberSummary_LastModifiedTime = &sQzhC
+var SubscriberSummary_SubscriberAccountId = &sWNPQ
+
+var _SubscriberSummaryList = &seyHf
+var _SubscriberSummaryList_member = &sa9vY
+
+var SuccessCode = &s0nCW
+var SuccessCode_PUBLISHED = &s6xPM
+var SuccessCode_DEDUPLICATED = &sRXJe
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TargetResourceArn = &sxvST
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var Transformer = &sn1h5
+var Transformer_Type = &ss8mo
+var Transformer_JsonataConfiguration = &sxlAl
+
+var TransformerType = &sjZI4
+var TransformerType_RAW = &syqhQ
+var TransformerType_WITH_METADATA = &sgGwO
+var TransformerType_JSONATA = &sXGb2
+
+var _UniversalTargetInput = &sJX2V
+
+var UniversalTargetParameters = &shvO1
+var UniversalTargetParameters_Input = &slcNF
+var UniversalTargetParameters_InvocationTimeoutSeconds = &s4e1X
+
+var UpdateInvokeConfiguration = &sxP3m
+var UpdateInvokeConfiguration_RoleArn = &s2Dxk
+var UpdateInvokeConfiguration_LambdaParameters = &sMN5C
+var UpdateInvokeConfiguration_SqsParameters = &scqW5
+var UpdateInvokeConfiguration_SnsParameters = &szpS9
+var UpdateInvokeConfiguration_KinesisParameters = &sqqrK
+var UpdateInvokeConfiguration_StepFunctionsParameters = &skSAn
+var UpdateInvokeConfiguration_HttpParameters = &srOMu
+var UpdateInvokeConfiguration_UniversalTargetParameters = &sArJI
+var UpdateInvokeConfiguration_EventBusV2Parameters = &saQt0
+var UpdateInvokeConfiguration_MskParameters = &scCz8
+
+var _VpcConnectionArn = &sw2H5
+
+var WebhookAuthConfiguration = &s4fcJ
+var WebhookAuthConfiguration_StaticTokenAuthConfiguration = &sEoRI
+var WebhookAuthConfiguration_BasicHttpAuthConfiguration = &scl9A
+var WebhookAuthConfiguration_HmacAuthConfiguration = &sRuF3
+
+var WebhookBasicHttpAuthConfiguration = &sk8ey
+var WebhookBasicHttpAuthConfiguration_Username = &sq1hj
+var WebhookBasicHttpAuthConfiguration_Password = &sM35X
+
+var WebhookCredential = &sLAvw
+var WebhookCredential_StaticTokenSecretValue = &sksdm
+var WebhookCredential_BasicHttpPassword = &sKqsE
+var WebhookCredential_HmacSecretValue = &syC5T
+
+var WebhookDeduplicationConfiguration = &sYuBc
+var WebhookDeduplicationConfiguration_DeduplicationType = &stGM3
+
+var WebhookDeduplicationType = &ssa0A
+var WebhookDeduplicationType_CONTENT_BASED = &s7rmT
+
+var _WebhookDelimiter = &s4MF6
+
+var WebhookDetails = &sGWF3
+var WebhookDetails_WebhookUrl = &sC2WO
+var WebhookDetails_SecretArn = &sJhuI
+
+var _WebhookEventSourceArn = &szlaj
+
+var WebhookEventsSourceConfiguration = &shQnj
+var WebhookEventsSourceConfiguration_AuthConfiguration = &s9wty
+var WebhookEventsSourceConfiguration_KmsKeyIdentifier = &sEcad
+var WebhookEventsSourceConfiguration_RoleArn = &s0TA1
+var WebhookEventsSourceConfiguration_MetadataHttpHeaders = &sJcir
+var WebhookEventsSourceConfiguration_DeduplicationConfiguration = &sQjKq
+var WebhookEventsSourceConfiguration_LogConfiguration = &sn01G
+
+var _WebhookHeaderName = &slev6
+
+var WebhookHmacAlgorithm = &s8zJp
+var WebhookHmacAlgorithm_SHA256 = &sBTR9
+var WebhookHmacAlgorithm_SHA1 = &svCFh
+
+var WebhookHmacAuthConfiguration = &slOh7
+var WebhookHmacAuthConfiguration_Algorithm = &sRRSx
+var WebhookHmacAuthConfiguration_Encoding = &spyyd
+var WebhookHmacAuthConfiguration_SignatureHttpHeader = &sqI4H
+var WebhookHmacAuthConfiguration_SignaturePrefix = &sRLgA
+var WebhookHmacAuthConfiguration_Delimiter = &sU8RO
+var WebhookHmacAuthConfiguration_TimestampHttpHeader = &sOTCj
+var WebhookHmacAuthConfiguration_TimestampPrefix = &smoMM
+var WebhookHmacAuthConfiguration_TimestampToleranceInSeconds = &sJxgr
+var WebhookHmacAuthConfiguration_MessageIdHttpHeader = &sQPjS
+var WebhookHmacAuthConfiguration_SignedMessageComposition = &sDikw
+var WebhookHmacAuthConfiguration_SecretValue = &s2MEc
+var WebhookHmacAuthConfiguration_SecretEncoding = &sxjTw
+
+var WebhookHmacEncoding = &sHXyh
+var WebhookHmacEncoding_HEX = &sF6Nc
+var WebhookHmacEncoding_BASE64 = &stDjH
+
+var _WebhookMetadataHttpHeaderList = &sg3Df
+var _WebhookMetadataHttpHeaderList_member = &sDOsT
+
+var _WebhookMetadataHttpHeaderName = &s0Mcy
+
+var _WebhookSecretArn = &sdnGT
+
+var WebhookSecretEncoding = &sCU0B
+var WebhookSecretEncoding_RAW = &spIju
+var WebhookSecretEncoding_BASE64 = &sJK9F
+
+var _WebhookSecretValue = &s1OM4
+
+var _WebhookSignaturePrefix = &sZXjL
+
+var WebhookSignedMessageComposition = &sqycp
+var WebhookSignedMessageComposition_BODY = &sTjDk
+var WebhookSignedMessageComposition_TIMESTAMP_DOT_BODY = &sPLtF
+var WebhookSignedMessageComposition_MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY = &szJXr
+
+var WebhookStaticTokenAuthConfiguration = &sHUVp
+var WebhookStaticTokenAuthConfiguration_TokenHttpHeader = &sl9lR
+var WebhookStaticTokenAuthConfiguration_SecretValue = &sPnZY
+
+var _WebhookTimestampPrefix = &s4AGO
+
+var _WebhookTimestampToleranceInSeconds = &smiep
+
+var _WebhookUrl = &sIHps
+
+var _WebhookUsername = &sOXO2
+
+var CreateEventBusRequest = &sQnCr
+var CreateEventBusRequest_Name = &sGtRw
+var CreateEventBusRequest_Description = &sSMI9
+var CreateEventBusRequest_EncryptionConfiguration = &sE3D2
+var CreateEventBusRequest_StorageConfiguration = &sf4QM
+var CreateEventBusRequest_Tags = &sHQyz
+var CreateEventBusRequest_ClientToken = &sdb4w
+
+var CreateEventBusResponse = &siejp
+var CreateEventBusResponse_EventBusArn = &sF0ng
+var CreateEventBusResponse_Name = &sjspC
+var CreateEventBusResponse_Description = &sCSBC
+var CreateEventBusResponse_EncryptionConfiguration = &snfEb
+var CreateEventBusResponse_StorageConfiguration = &sCu20
+var CreateEventBusResponse_State = &sVZ71
+var CreateEventBusResponse_StateReason = &s3evY
+var CreateEventBusResponse_CreationTime = &sqK7e
+
+var CreateEventSourceRequest = &scGXy
+var CreateEventSourceRequest_Name = &sTFON
+var CreateEventSourceRequest_EventBusArn = &stA1Z
+var CreateEventSourceRequest_Configuration = &shoiN
+var CreateEventSourceRequest_Description = &s8t49
+var CreateEventSourceRequest_Tags = &sl0ca
+var CreateEventSourceRequest_ClientToken = &sQutf
+
+var CreateEventSourceResponse = &ssOhV
+var CreateEventSourceResponse_EventSourceArn = &sdMXN
+var CreateEventSourceResponse_Name = &swvDq
+var CreateEventSourceResponse_EventBusArn = &sc5T3
+var CreateEventSourceResponse_State = &sgXkY
+var CreateEventSourceResponse_EventSourceDetails = &stl0s
+var CreateEventSourceResponse_CreationTime = &sJWqZ
+
+var CreateSubscriberRequest = &ss8hu
+var CreateSubscriberRequest_Name = &skBIP
+var CreateSubscriberRequest_EventBusArn = &skei4
+var CreateSubscriberRequest_InvokeConfiguration = &scnJZ
+var CreateSubscriberRequest_Description = &snAvf
+var CreateSubscriberRequest_FilterConfiguration = &sFrGc
+var CreateSubscriberRequest_Type = &s0Gd2
+var CreateSubscriberRequest_StartingPosition = &sbxRy
+var CreateSubscriberRequest_PointInTimeConfiguration = &sDtbK
+var CreateSubscriberRequest_BatchConfiguration = &sOmw2
+var CreateSubscriberRequest_Transformer = &skQne
+var CreateSubscriberRequest_RetryPolicy = &sZkgB
+var CreateSubscriberRequest_OnFailureConfiguration = &sGs1c
+var CreateSubscriberRequest_LogConfiguration = &sUfVm
+var CreateSubscriberRequest_State = &sPOo9
+var CreateSubscriberRequest_Tags = &s34DU
+var CreateSubscriberRequest_ClientToken = &s3RhE
+
+var CreateSubscriberResponse = &sYBH8
+var CreateSubscriberResponse_SubscriberArn = &sWb8q
+var CreateSubscriberResponse_Name = &sKVtu
+var CreateSubscriberResponse_EventBusArn = &snIok
+var CreateSubscriberResponse_Type = &s8rGf
+var CreateSubscriberResponse_StartingPosition = &sh5Pl
+var CreateSubscriberResponse_PointInTimeConfiguration = &sFAkA
+var CreateSubscriberResponse_State = &sPMve
+var CreateSubscriberResponse_CreationTime = &sv0qH
+var CreateSubscriberResponse_SubscriberDetails = &sAfaj
+
+var DeleteEventBusRequest = &sYqy6
+var DeleteEventBusRequest_EventBusArn = &sa3OH
+
+var DeleteEventBusResponse = &s733H
+
+var DeleteEventSourceRequest = &scdoy
+var DeleteEventSourceRequest_EventSourceArn = &sZdEC
+
+var DeleteEventSourceResponse = &swkEr
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+var DeleteResourcePolicyRequest_PolicyName = &sOtbu
+var DeleteResourcePolicyRequest_ExpectedRevisionId = &skq0w
+
+var DeleteResourcePolicyResponse = &sgnOp
+var DeleteResourcePolicyResponse_RevisionId = &sUGoS
+
+var DeleteSubscriberRequest = &sgxPB
+var DeleteSubscriberRequest_SubscriberArn = &sim0s
+
+var DeleteSubscriberResponse = &s54am
+
+var DescribeEventBusRequest = &sgro9
+var DescribeEventBusRequest_EventBusArn = &sjWf3
+
+var DescribeEventBusResponse = &sY4Zy
+var DescribeEventBusResponse_EventBusArn = &satFn
+var DescribeEventBusResponse_Name = &snivp
+var DescribeEventBusResponse_Description = &sM4Q3
+var DescribeEventBusResponse_EncryptionConfiguration = &sBZbi
+var DescribeEventBusResponse_StorageConfiguration = &swwCI
+var DescribeEventBusResponse_CreationTime = &s6qlt
+var DescribeEventBusResponse_LastModifiedTime = &szHNq
+var DescribeEventBusResponse_State = &sKVP1
+var DescribeEventBusResponse_StateReason = &s4GsX
+
+var DescribeEventSourceRequest = &scyJ1
+var DescribeEventSourceRequest_EventSourceArn = &sFfGv
+
+var DescribeEventSourceResponse = &sPes7
+var DescribeEventSourceResponse_EventSourceArn = &shZ6d
+var DescribeEventSourceResponse_Name = &sAdU6
+var DescribeEventSourceResponse_EventBusArn = &sAD6v
+var DescribeEventSourceResponse_Configuration = &s9lVW
+var DescribeEventSourceResponse_Description = &sEYvV
+var DescribeEventSourceResponse_State = &sUpRD
+var DescribeEventSourceResponse_Revoked = &sblq1
+var DescribeEventSourceResponse_EventSourceDetails = &sj4e4
+var DescribeEventSourceResponse_CreationTime = &sO13Z
+var DescribeEventSourceResponse_LastModifiedTime = &sTTDF
+
+var DescribeSubscriberRequest = &sXJDD
+var DescribeSubscriberRequest_SubscriberArn = &sDrlS
+
+var DescribeSubscriberResponse = &sKsHc
+var DescribeSubscriberResponse_SubscriberArn = &s0MCo
+var DescribeSubscriberResponse_Name = &sYOcS
+var DescribeSubscriberResponse_EventBusArn = &sYEm5
+var DescribeSubscriberResponse_InvokeConfiguration = &s1r0G
+var DescribeSubscriberResponse_Description = &srplA
+var DescribeSubscriberResponse_FilterConfiguration = &slHIA
+var DescribeSubscriberResponse_Type = &saRRN
+var DescribeSubscriberResponse_StartingPosition = &spaRG
+var DescribeSubscriberResponse_PointInTimeConfiguration = &sRQe7
+var DescribeSubscriberResponse_BatchConfiguration = &szWLv
+var DescribeSubscriberResponse_Transformer = &sHahA
+var DescribeSubscriberResponse_RetryPolicy = &soKD4
+var DescribeSubscriberResponse_OnFailureConfiguration = &s0qXk
+var DescribeSubscriberResponse_LogConfiguration = &stTa4
+var DescribeSubscriberResponse_State = &sth5k
+var DescribeSubscriberResponse_Revoked = &sDyNg
+var DescribeSubscriberResponse_CreationTime = &smS04
+var DescribeSubscriberResponse_LastModifiedTime = &sEqZz
+var DescribeSubscriberResponse_SubscriberDetails = &s2R31
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+var GetResourcePolicyRequest_PolicyName = &smAOy
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_ResourceArn = &sqa0C
+var GetResourcePolicyResponse_PolicyDocument = &sc3ix
+var GetResourcePolicyResponse_PolicyName = &sp73U
+var GetResourcePolicyResponse_RevisionId = &swiEO
+
+var ListEventBusesRequest = &sXvkE
+var ListEventBusesRequest_NamePrefix = &s6LOR
+var ListEventBusesRequest_EventBusAccountId = &sevMk
+var ListEventBusesRequest_NextToken = &spHb3
+var ListEventBusesRequest_MaxResults = &sGVRU
+
+var ListEventBusesResponse = &seUDg
+var ListEventBusesResponse_EventBuses = &sIh5k
+var ListEventBusesResponse_NextToken = &sqWQC
+
+var ListEventSourcesRequest = &sMy30
+var ListEventSourcesRequest_EventBusArn = &s0qPM
+var ListEventSourcesRequest_NamePrefix = &sRvaQ
+var ListEventSourcesRequest_NextToken = &sxp0B
+var ListEventSourcesRequest_MaxResults = &sDWte
+
+var ListEventSourcesResponse = &stFPO
+var ListEventSourcesResponse_EventSources = &s5jzt
+var ListEventSourcesResponse_NextToken = &sY0gb
+
+var ListResourcePoliciesRequest = &sl2Eh
+var ListResourcePoliciesRequest_ResourceArn = &s5pKW
+var ListResourcePoliciesRequest_NextToken = &sh4lh
+var ListResourcePoliciesRequest_MaxResults = &sj4Om
+
+var ListResourcePoliciesResponse = &sU67G
+var ListResourcePoliciesResponse_PolicySummaries = &sA9r4
+var ListResourcePoliciesResponse_NextToken = &svtd6
+
+var ListSubscribersRequest = &sRjG3
+var ListSubscribersRequest_EventBusArn = &sJXxj
+var ListSubscribersRequest_NamePrefix = &sJYWi
+var ListSubscribersRequest_NextToken = &sV8g4
+var ListSubscribersRequest_MaxResults = &s69Fd
+
+var ListSubscribersResponse = &smfFc
+var ListSubscribersResponse_Subscribers = &svxJV
+var ListSubscribersResponse_NextToken = &sX5fk
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutEventsRequest = &sWB1J
+var PutEventsRequest_EventBusArn = &s2uYA
+var PutEventsRequest_Entries = &sinJ7
+var PutEventsRequest_DeduplicationConfiguration = &saAYR
+
+var PutEventsResponse = &s1GGY
+var PutEventsResponse_FailedEntryCount = &sa5oS
+var PutEventsResponse_Entries = &s1EF3
+
+var PutRawEventsRequest = &sCfyq
+var PutRawEventsRequest_EventBusArn = &sGmBY
+var PutRawEventsRequest_Entries = &sjMCD
+var PutRawEventsRequest_SchemaRegistryConfiguration = &skSXh
+var PutRawEventsRequest_DeduplicationConfiguration = &sSLgk
+
+var PutRawEventsResponse = &sGG4x
+var PutRawEventsResponse_FailedEntryCount = &sGPUa
+var PutRawEventsResponse_Entries = &s9Edb
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_PolicyDocument = &sGTMM
+var PutResourcePolicyRequest_PolicyName = &sXCvS
+var PutResourcePolicyRequest_ExpectedRevisionId = &sdZBP
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ResourceArn = &sI1am
+var PutResourcePolicyResponse_PolicyName = &sTLhh
+var PutResourcePolicyResponse_RevisionId = &seHmV
+
+var RevokeResourceRequest = &sJiRx
+var RevokeResourceRequest_Arn = &svjqb
+
+var RevokeResourceResponse = &sYyIk
+var RevokeResourceResponse_Arn = &slhvh
+
+var RotateWebhookCredentialsRequest = &sxS6A
+var RotateWebhookCredentialsRequest_EventSourceArn = &sbIzQ
+var RotateWebhookCredentialsRequest_Credential = &sJhQl
+var RotateWebhookCredentialsRequest_ClientToken = &so5G8
+
+var RotateWebhookCredentialsResponse = &seTeE
+var RotateWebhookCredentialsResponse_SecretArn = &skRat
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateEventBusRequest = &sDY7p
+var UpdateEventBusRequest_EventBusArn = &sKrkZ
+var UpdateEventBusRequest_Description = &s8SXY
+var UpdateEventBusRequest_EncryptionConfiguration = &sD1rZ
+var UpdateEventBusRequest_StorageConfiguration = &se21D
+
+var UpdateEventBusResponse = &sdMdo
+var UpdateEventBusResponse_EventBusArn = &sRl7m
+var UpdateEventBusResponse_Name = &sEzRi
+var UpdateEventBusResponse_Description = &sTCeU
+var UpdateEventBusResponse_EncryptionConfiguration = &sw5VM
+var UpdateEventBusResponse_StorageConfiguration = &snxju
+var UpdateEventBusResponse_State = &sgB9C
+var UpdateEventBusResponse_StateReason = &sp0wX
+var UpdateEventBusResponse_LastModifiedTime = &selao
+
+var UpdateEventSourceRequest = &s0X3h
+var UpdateEventSourceRequest_EventSourceArn = &saY0q
+var UpdateEventSourceRequest_Configuration = &s1pLh
+var UpdateEventSourceRequest_Description = &sOvxd
+
+var UpdateEventSourceResponse = &sgpzd
+var UpdateEventSourceResponse_EventSourceArn = &sXa0j
+var UpdateEventSourceResponse_Name = &sEpR9
+var UpdateEventSourceResponse_EventBusArn = &s9De3
+var UpdateEventSourceResponse_State = &sp71e
+var UpdateEventSourceResponse_LastModifiedTime = &svCLM
+
+var UpdateSubscriberRequest = &sOCOr
+var UpdateSubscriberRequest_SubscriberArn = &seEwW
+var UpdateSubscriberRequest_Description = &sQeMb
+var UpdateSubscriberRequest_State = &sCJZQ
+var UpdateSubscriberRequest_ResumePosition = &smax4
+var UpdateSubscriberRequest_InvokeConfiguration = &soUmP
+var UpdateSubscriberRequest_FilterConfiguration = &s1aLv
+var UpdateSubscriberRequest_BatchConfiguration = &s8pvd
+var UpdateSubscriberRequest_Transformer = &skGrn
+var UpdateSubscriberRequest_RetryPolicy = &s7NyE
+var UpdateSubscriberRequest_OnFailureConfiguration = &sHeRZ
+var UpdateSubscriberRequest_LogConfiguration = &sis3Z
+
+var UpdateSubscriberResponse = &sBnTY
+var UpdateSubscriberResponse_SubscriberArn = &speXp
+var UpdateSubscriberResponse_Name = &sEDl3
+var UpdateSubscriberResponse_EventBusArn = &s7OIO
+var UpdateSubscriberResponse_Type = &sVOuX
+var UpdateSubscriberResponse_StartingPosition = &s4XKi
+var UpdateSubscriberResponse_PointInTimeConfiguration = &szJrV
+var UpdateSubscriberResponse_State = &sXxfR
+var UpdateSubscriberResponse_LastModifiedTime = &sBGzK
+var UpdateSubscriberResponse_SubscriberDetails = &sAoHg
+
+var AWSEventsV2 = &smithy.ServiceSchema{Schema: &snfO1, Version: "2025-05-15"}

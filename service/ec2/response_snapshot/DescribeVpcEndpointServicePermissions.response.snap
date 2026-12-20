@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVpcEndpointServicePermissionsResponse><allowedPrincipals><item><permissionType>vpc-endpoint</permissionType><principal>__Principal__</principal><principalType>All</principalType><serviceId>__ServiceId__</serviceId><servicePermissionId>__ServicePermissionId__</servicePermissionId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><permissionType>vpc-endpoint</permissionType><principal>__Principal__</principal><principalType>All</principalType><serviceId>__ServiceId__</serviceId><servicePermissionId>__ServicePermissionId__</servicePermissionId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></allowedPrincipals><nextToken>__NextToken__</nextToken></DescribeVpcEndpointServicePermissionsResponse>

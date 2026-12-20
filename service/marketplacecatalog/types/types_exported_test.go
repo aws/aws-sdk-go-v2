@@ -7,6 +7,58 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/marketplacecatalog/types"
 )
 
+func ExampleContentAlternatives_outputUsage() {
+	var union types.ContentAlternatives
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ContentAlternativesMemberAdditionalResources:
+		_ = v.Value // Value is []types.AdditionalResourcesAlternative
+
+	case *types.ContentAlternativesMemberCaseStudies:
+		_ = v.Value // Value is []types.CaseStudiesAlternative
+
+	case *types.ContentAlternativesMemberText:
+		_ = v.Value // Value is []types.TextAlternative
+
+	case *types.ContentAlternativesMemberTextList:
+		_ = v.Value // Value is []types.TextListAlternative
+
+	case *types.ContentAlternativesMemberUseCases:
+		_ = v.Value // Value is []types.UseCasesAlternative
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ []types.TextListAlternative
+var _ []types.UseCasesAlternative
+var _ []types.TextAlternative
+var _ []types.AdditionalResourcesAlternative
+var _ []types.CaseStudiesAlternative
+
+func ExampleControlSummary_outputUsage() {
+	var union types.ControlSummary
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ControlSummaryMemberListingRecommendations:
+		_ = v.Value // Value is types.ListingRecommendations
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ types.ListingRecommendations
+
 func ExampleEntityTypeFilters_outputUsage() {
 	var union types.EntityTypeFilters
 	// type switches can be used to check the union value
@@ -20,6 +72,9 @@ func ExampleEntityTypeFilters_outputUsage() {
 	case *types.EntityTypeFiltersMemberDataProductFilters:
 		_ = v.Value // Value is types.DataProductFilters
 
+	case *types.EntityTypeFiltersMemberExpressPrivateOfferConfigurationFilters:
+		_ = v.Value // Value is types.ExpressPrivateOfferConfigurationFilters
+
 	case *types.EntityTypeFiltersMemberMachineLearningProductFilters:
 		_ = v.Value // Value is types.MachineLearningProductFilters
 
@@ -29,11 +84,17 @@ func ExampleEntityTypeFilters_outputUsage() {
 	case *types.EntityTypeFiltersMemberOfferSetFilters:
 		_ = v.Value // Value is types.OfferSetFilters
 
+	case *types.EntityTypeFiltersMemberPrincipalOfferFilters:
+		_ = v.Value // Value is types.PrincipalOfferFilters
+
 	case *types.EntityTypeFiltersMemberResaleAuthorizationFilters:
 		_ = v.Value // Value is types.ResaleAuthorizationFilters
 
 	case *types.EntityTypeFiltersMemberSaaSProductFilters:
 		_ = v.Value // Value is types.SaaSProductFilters
+
+	case *types.EntityTypeFiltersMemberSubsidiaryAuthorizationFilters:
+		_ = v.Value // Value is types.SubsidiaryAuthorizationFilters
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -45,13 +106,16 @@ func ExampleEntityTypeFilters_outputUsage() {
 }
 
 var _ *types.AmiProductFilters
+var _ *types.PrincipalOfferFilters
 var _ *types.ContainerProductFilters
 var _ *types.SaaSProductFilters
 var _ *types.OfferFilters
 var _ *types.MachineLearningProductFilters
+var _ *types.ExpressPrivateOfferConfigurationFilters
 var _ *types.ResaleAuthorizationFilters
 var _ *types.DataProductFilters
 var _ *types.OfferSetFilters
+var _ *types.SubsidiaryAuthorizationFilters
 
 func ExampleEntityTypeSort_outputUsage() {
 	var union types.EntityTypeSort
@@ -66,6 +130,9 @@ func ExampleEntityTypeSort_outputUsage() {
 	case *types.EntityTypeSortMemberDataProductSort:
 		_ = v.Value // Value is types.DataProductSort
 
+	case *types.EntityTypeSortMemberExpressPrivateOfferConfigurationSort:
+		_ = v.Value // Value is types.ExpressPrivateOfferConfigurationSort
+
 	case *types.EntityTypeSortMemberMachineLearningProductSort:
 		_ = v.Value // Value is types.MachineLearningProductSort
 
@@ -75,11 +142,17 @@ func ExampleEntityTypeSort_outputUsage() {
 	case *types.EntityTypeSortMemberOfferSort:
 		_ = v.Value // Value is types.OfferSort
 
+	case *types.EntityTypeSortMemberPrincipalOfferSort:
+		_ = v.Value // Value is types.PrincipalOfferSort
+
 	case *types.EntityTypeSortMemberResaleAuthorizationSort:
 		_ = v.Value // Value is types.ResaleAuthorizationSort
 
 	case *types.EntityTypeSortMemberSaaSProductSort:
 		_ = v.Value // Value is types.SaaSProductSort
+
+	case *types.EntityTypeSortMemberSubsidiaryAuthorizationSort:
+		_ = v.Value // Value is types.SubsidiaryAuthorizationSort
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -91,12 +164,15 @@ func ExampleEntityTypeSort_outputUsage() {
 }
 
 var _ *types.MachineLearningProductSort
+var _ *types.ExpressPrivateOfferConfigurationSort
 var _ *types.SaaSProductSort
 var _ *types.AmiProductSort
 var _ *types.OfferSetSort
 var _ *types.OfferSort
 var _ *types.DataProductSort
+var _ *types.PrincipalOfferSort
 var _ *types.ResaleAuthorizationSort
+var _ *types.SubsidiaryAuthorizationSort
 var _ *types.ContainerProductSort
 
 func ExampleFrameworkFilters_outputUsage() {
@@ -131,6 +207,12 @@ func ExampleFrameworkSummary_outputUsage() {
 	case *types.FrameworkSummaryMemberContainerSecuritySummary:
 		_ = v.Value // Value is types.ContainerSecuritySummary
 
+	case *types.FrameworkSummaryMemberListingQualitySummary:
+		_ = v.Value // Value is types.ListingQualitySummary
+
+	case *types.FrameworkSummaryMemberListingRecommendationsSummary:
+		_ = v.Value // Value is types.ListingRecommendationsSummary
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -141,4 +223,32 @@ func ExampleFrameworkSummary_outputUsage() {
 }
 
 var _ *types.ContainerSecuritySummary
+var _ *types.ListingQualitySummary
 var _ *types.AMISecuritySummary
+var _ *types.ListingRecommendationsSummary
+
+func ExampleListingRecommendations_outputUsage() {
+	var union types.ListingRecommendations
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ListingRecommendationsMemberFeatureRecommendations:
+		_ = v.Value // Value is types.FeatureRecommendations
+
+	case *types.ListingRecommendationsMemberProductContentRecommendations:
+		_ = v.Value // Value is types.ProductContentRecommendations
+
+	case *types.ListingRecommendationsMemberSolutionContentRecommendations:
+		_ = v.Value // Value is types.SolutionContentRecommendations
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SolutionContentRecommendations
+var _ *types.ProductContentRecommendations
+var _ *types.FeatureRecommendations

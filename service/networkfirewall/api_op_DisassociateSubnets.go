@@ -13,6 +13,12 @@ import (
 // Removes the specified subnet associations from the firewall. This removes the
 // firewall endpoints from the subnets and removes any network filtering
 // protections that the endpoints were providing.
+//
+// For a proxy mode firewall, this also removes the firewall's proxy DNS record in
+// the Availability Zone and detaches the Availability Zone's NAT gateway from the
+// firewall. Network Firewall keeps the NAT gateway. You can't remove the
+// firewall's last Availability Zone. To do that, delete the firewall. If a VPC
+// endpoint association exists in the Availability Zone, delete it first.
 func (c *Client) DisassociateSubnets(ctx context.Context, params *DisassociateSubnetsInput, optFns ...func(*Options)) (*DisassociateSubnetsOutput, error) {
 	if params == nil {
 		params = &DisassociateSubnetsInput{}
@@ -78,7 +84,9 @@ func (v *DisassociateSubnetsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FirewallName != nil {
 		s.WriteString(schemas.DisassociateSubnetsRequest_FirewallName, *v.FirewallName)
 	}
-	serializeAzSubnets(s, schemas.DisassociateSubnetsRequest_SubnetIds, v.SubnetIds)
+	if v.SubnetIds != nil {
+		serializeAzSubnets(s, schemas.DisassociateSubnetsRequest_SubnetIds, v.SubnetIds)
+	}
 	if v.UpdateToken != nil {
 		s.WriteString(schemas.DisassociateSubnetsRequest_UpdateToken, *v.UpdateToken)
 	}
@@ -131,7 +139,9 @@ func (v *DisassociateSubnetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FirewallName != nil {
 		s.WriteString(schemas.DisassociateSubnetsResponse_FirewallName, *v.FirewallName)
 	}
-	serializeSubnetMappings(s, schemas.DisassociateSubnetsResponse_SubnetMappings, v.SubnetMappings)
+	if v.SubnetMappings != nil {
+		serializeSubnetMappings(s, schemas.DisassociateSubnetsResponse_SubnetMappings, v.SubnetMappings)
+	}
 	if v.UpdateToken != nil {
 		s.WriteString(schemas.DisassociateSubnetsResponse_UpdateToken, *v.UpdateToken)
 	}
@@ -169,6 +179,9 @@ func (c *Client) addOperationDisassociateSubnetsMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

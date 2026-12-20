@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AttachVolumeResponse><associatedResource>__AssociatedResource__</associatedResource><attachTime>2000-01-01T00:00:00Z</attachTime><availabilityZone>__AvailabilityZone__</availabilityZone><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><deleteOnTermination>true</deleteOnTermination><device>__Device__</device><ebsCardIndex>1</ebsCardIndex><instanceId>__InstanceId__</instanceId><instanceOwningService>__InstanceOwningService__</instanceOwningService><status>attaching</status><trimState>enabled</trimState><volumeId>__VolumeId__</volumeId></AttachVolumeResponse>

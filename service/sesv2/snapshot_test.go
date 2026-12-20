@@ -182,6 +182,18 @@ func TestCheckSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDnsSetupUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDnsSetupUrl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateEmailIdentity(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateEmailIdentity(context.Background(), nil, func(o *Options) {
@@ -674,6 +686,18 @@ func TestCheckSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetHealth(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetHealth(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetHealth")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetImportJob(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetImportJob(context.Background(), nil, func(o *Options) {
@@ -703,6 +727,18 @@ func TestCheckSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 	_, err := svc.GetMultiRegionEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetMultiRegionEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetRecommendation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRecommendation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetRecommendation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -902,6 +938,18 @@ func TestCheckSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListRecommendationEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListRecommendationEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListRecommendationEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListRecommendations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListRecommendations(context.Background(), nil, func(o *Options) {
@@ -991,6 +1039,18 @@ func TestCheckSnapshot_PutAccountDedicatedIpWarmupAttributes(t *testing.T) {
 	_, err := svc.PutAccountDedicatedIpWarmupAttributes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutAccountDedicatedIpWarmupAttributes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutAccountDeliveryAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAccountDeliveryAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutAccountDeliveryAttributes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1430,6 +1490,18 @@ func TestCheckSnapshot_UpdateEmailTemplate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateRecommendation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateRecommendation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateRecommendation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateReputationEntityCustomerManagedStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateReputationEntityCustomerManagedStatus(context.Background(), nil, func(o *Options) {
@@ -1566,6 +1638,18 @@ func TestUpdateSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 	_, err := svc.CreateDeliverabilityTestReport(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateDeliverabilityTestReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDnsSetupUrl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDnsSetupUrl")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2065,6 +2149,18 @@ func TestUpdateSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetHealth(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetHealth(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetHealth")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetImportJob(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetImportJob(context.Background(), nil, func(o *Options) {
@@ -2094,6 +2190,18 @@ func TestUpdateSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 	_, err := svc.GetMultiRegionEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetMultiRegionEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetRecommendation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRecommendation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetRecommendation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2293,6 +2401,18 @@ func TestUpdateSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListRecommendationEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListRecommendationEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListRecommendationEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListRecommendations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListRecommendations(context.Background(), nil, func(o *Options) {
@@ -2382,6 +2502,18 @@ func TestUpdateSnapshot_PutAccountDedicatedIpWarmupAttributes(t *testing.T) {
 	_, err := svc.PutAccountDedicatedIpWarmupAttributes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutAccountDedicatedIpWarmupAttributes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutAccountDeliveryAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutAccountDeliveryAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutAccountDeliveryAttributes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2814,6 +2946,18 @@ func TestUpdateSnapshot_UpdateEmailTemplate(t *testing.T) {
 	_, err := svc.UpdateEmailTemplate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateEmailTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateRecommendation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateRecommendation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateRecommendation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -100,6 +100,13 @@ type CreateReplicationConfigurationTemplateInput struct {
 	// Request to configure the internet protocol to IPv4 or IPv6.
 	InternetProtocol types.InternetProtocol
 
+	// Request to set the location of replication snapshots when the staging area
+	// subnet is on an AWS Outpost during Replication Settings template creation. Set
+	// to OUTPOST to keep replication snapshots on the Outpost, or REGION to store
+	// them in the AWS Region. Required when the staging area subnet is on an Outpost,
+	// and not allowed otherwise.
+	OutpostSnapshotLocation types.OutpostSnapshotLocation
+
 	// Request to configure storage during Replication Settings template creation.
 	StorageConfiguration *types.StorageConfiguration
 
@@ -145,14 +152,21 @@ func (v *CreateReplicationConfigurationTemplateInput) SerializeMembers(s smithy.
 	if v.InternetProtocol != "" {
 		s.WriteString(schemas.CreateReplicationConfigurationTemplateRequest_internetProtocol, string(v.InternetProtocol))
 	}
+	if v.OutpostSnapshotLocation != "" {
+		s.WriteString(schemas.CreateReplicationConfigurationTemplateRequest_outpostSnapshotLocation, string(v.OutpostSnapshotLocation))
+	}
 	if v.ReplicationServerInstanceType != nil {
 		s.WriteString(schemas.CreateReplicationConfigurationTemplateRequest_replicationServerInstanceType, *v.ReplicationServerInstanceType)
 	}
-	serializeReplicationServersSecurityGroupsIDs(s, schemas.CreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs, v.ReplicationServersSecurityGroupsIDs)
+	if v.ReplicationServersSecurityGroupsIDs != nil {
+		serializeReplicationServersSecurityGroupsIDs(s, schemas.CreateReplicationConfigurationTemplateRequest_replicationServersSecurityGroupsIDs, v.ReplicationServersSecurityGroupsIDs)
+	}
 	if v.StagingAreaSubnetId != nil {
 		s.WriteString(schemas.CreateReplicationConfigurationTemplateRequest_stagingAreaSubnetId, *v.StagingAreaSubnetId)
 	}
-	serializeTagsMap(s, schemas.CreateReplicationConfigurationTemplateRequest_stagingAreaTags, v.StagingAreaTags)
+	if v.StagingAreaTags != nil {
+		serializeTagsMap(s, schemas.CreateReplicationConfigurationTemplateRequest_stagingAreaTags, v.StagingAreaTags)
+	}
 	if v.StorageConfiguration != nil {
 		s.WriteStruct(schemas.CreateReplicationConfigurationTemplateRequest_storageConfiguration)
 		v.StorageConfiguration.SerializeMembers(s)
@@ -161,7 +175,9 @@ func (v *CreateReplicationConfigurationTemplateInput) SerializeMembers(s smithy.
 	if v.StoreSnapshotOnLocalZone != nil {
 		s.WriteBool(schemas.CreateReplicationConfigurationTemplateRequest_storeSnapshotOnLocalZone, *v.StoreSnapshotOnLocalZone)
 	}
-	serializeTagsMap(s, schemas.CreateReplicationConfigurationTemplateRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateReplicationConfigurationTemplateRequest_tags, v.Tags)
+	}
 	if v.UseDedicatedReplicationServer != nil {
 		s.WriteBool(schemas.CreateReplicationConfigurationTemplateRequest_useDedicatedReplicationServer, *v.UseDedicatedReplicationServer)
 	}
@@ -210,6 +226,13 @@ func (v *CreateReplicationConfigurationTemplateInput) Deserialize(d smithy.Shape
 				return err
 			}
 			v.InternetProtocol = types.InternetProtocol(ev)
+			return nil
+		case schemas.CreateReplicationConfigurationTemplateRequest_outpostSnapshotLocation:
+			var ev string
+			if err := d.ReadString(schemas.CreateReplicationConfigurationTemplateRequest_outpostSnapshotLocation, &ev); err != nil {
+				return err
+			}
+			v.OutpostSnapshotLocation = types.OutpostSnapshotLocation(ev)
 			return nil
 		case schemas.CreateReplicationConfigurationTemplateRequest_replicationServerInstanceType:
 			v.ReplicationServerInstanceType = new(string)
@@ -274,6 +297,12 @@ type CreateReplicationConfigurationTemplateOutput struct {
 
 	// Replication Configuration template internet protocol.
 	InternetProtocol types.InternetProtocol
+
+	// Indicates the location of replication snapshots in the Replication
+	// Configuration template when the staging area subnet is on an AWS Outpost.
+	// OUTPOST keeps replication snapshots on the Outpost, and REGION stores them in
+	// the AWS Region.
+	OutpostSnapshotLocation types.OutpostSnapshotLocation
 
 	// Replication Configuration template server instance type.
 	ReplicationServerInstanceType *string
@@ -342,17 +371,24 @@ func (v *CreateReplicationConfigurationTemplateOutput) SerializeMembers(s smithy
 	if v.InternetProtocol != "" {
 		s.WriteString(schemas.ReplicationConfigurationTemplate_internetProtocol, string(v.InternetProtocol))
 	}
+	if v.OutpostSnapshotLocation != "" {
+		s.WriteString(schemas.ReplicationConfigurationTemplate_outpostSnapshotLocation, string(v.OutpostSnapshotLocation))
+	}
 	if v.ReplicationConfigurationTemplateID != nil {
 		s.WriteString(schemas.ReplicationConfigurationTemplate_replicationConfigurationTemplateID, *v.ReplicationConfigurationTemplateID)
 	}
 	if v.ReplicationServerInstanceType != nil {
 		s.WriteString(schemas.ReplicationConfigurationTemplate_replicationServerInstanceType, *v.ReplicationServerInstanceType)
 	}
-	serializeReplicationServersSecurityGroupsIDs(s, schemas.ReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs, v.ReplicationServersSecurityGroupsIDs)
+	if v.ReplicationServersSecurityGroupsIDs != nil {
+		serializeReplicationServersSecurityGroupsIDs(s, schemas.ReplicationConfigurationTemplate_replicationServersSecurityGroupsIDs, v.ReplicationServersSecurityGroupsIDs)
+	}
 	if v.StagingAreaSubnetId != nil {
 		s.WriteString(schemas.ReplicationConfigurationTemplate_stagingAreaSubnetId, *v.StagingAreaSubnetId)
 	}
-	serializeTagsMap(s, schemas.ReplicationConfigurationTemplate_stagingAreaTags, v.StagingAreaTags)
+	if v.StagingAreaTags != nil {
+		serializeTagsMap(s, schemas.ReplicationConfigurationTemplate_stagingAreaTags, v.StagingAreaTags)
+	}
 	if v.StorageConfiguration != nil {
 		s.WriteStruct(schemas.ReplicationConfigurationTemplate_storageConfiguration)
 		v.StorageConfiguration.SerializeMembers(s)
@@ -361,7 +397,9 @@ func (v *CreateReplicationConfigurationTemplateOutput) SerializeMembers(s smithy
 	if v.StoreSnapshotOnLocalZone != nil {
 		s.WriteBool(schemas.ReplicationConfigurationTemplate_storeSnapshotOnLocalZone, *v.StoreSnapshotOnLocalZone)
 	}
-	serializeTagsMap(s, schemas.ReplicationConfigurationTemplate_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.ReplicationConfigurationTemplate_tags, v.Tags)
+	}
 	if v.UseDedicatedReplicationServer != nil {
 		s.WriteBool(schemas.ReplicationConfigurationTemplate_useDedicatedReplicationServer, *v.UseDedicatedReplicationServer)
 	}
@@ -413,6 +451,13 @@ func (v *CreateReplicationConfigurationTemplateOutput) Deserialize(d smithy.Shap
 				return err
 			}
 			v.InternetProtocol = types.InternetProtocol(ev)
+			return nil
+		case schemas.ReplicationConfigurationTemplate_outpostSnapshotLocation:
+			var ev string
+			if err := d.ReadString(schemas.ReplicationConfigurationTemplate_outpostSnapshotLocation, &ev); err != nil {
+				return err
+			}
+			v.OutpostSnapshotLocation = types.OutpostSnapshotLocation(ev)
 			return nil
 		case schemas.ReplicationConfigurationTemplate_replicationConfigurationTemplateID:
 			v.ReplicationConfigurationTemplateID = new(string)

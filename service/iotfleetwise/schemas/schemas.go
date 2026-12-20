@@ -4,5278 +4,4282 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateVehicleFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "AssociateVehicleFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/vehicles/{vehicleName}/associate",
-	Code: 204})
-
-var BatchCreateVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchCreateVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/vehicles",
-	Code: 200})
-
-var BatchUpdateVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchUpdateVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/vehicles",
-	Code: 200})
-
-var CreateCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateCampaign",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/campaigns/{name}",
-	Code: 200})
-
-var CreateDecoderManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateDecoderManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/decoder-manifests/{name}",
-	Code: 200})
-
-var CreateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/fleets/{fleetId}",
-	Code: 201})
-
-var CreateModelManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateModelManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/model-manifests/{name}",
-	Code: 200})
-
-var CreateSignalCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateSignalCatalog",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/signal-catalogs/{name}",
-	Code: 200})
-
-var CreateStateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateStateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/state-templates/{name}",
-	Code: 200})
-
-var CreateVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/vehicles/{vehicleName}",
-	Code: 201})
-
-var DeleteCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteCampaign",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/campaigns/{name}",
-	Code: 204})
-
-var DeleteDecoderManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteDecoderManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/decoder-manifests/{name}",
-	Code: 200})
-
-var DeleteFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/fleets/{fleetId}",
-	Code: 200})
-
-var DeleteModelManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteModelManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/model-manifests/{name}",
-	Code: 200})
-
-var DeleteSignalCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteSignalCatalog",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/signal-catalogs/{name}",
-	Code: 200})
-
-var DeleteStateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteStateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/state-templates/{identifier}",
-	Code: 200})
-
-var DeleteVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/vehicles/{vehicleName}",
-	Code: 204})
-
-var DisassociateVehicleFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DisassociateVehicleFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/vehicles/{vehicleName}/disassociate",
-	Code: 204})
-
-var GetCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetCampaign",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/campaigns/{name}",
-	Code: 200})
-
-var GetDecoderManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetDecoderManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/decoder-manifests/{name}",
-	Code: 200})
-
-var GetEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetEncryptionConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/encryptionConfiguration",
-	Code: 200})
-
-var GetFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/fleets/{fleetId}",
-	Code: 200})
-
-var GetLoggingOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetLoggingOptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/loggingOptions",
-	Code: 200})
-
-var GetModelManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetModelManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/model-manifests/{name}",
-	Code: 200})
-
-var GetRegisterAccountStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetRegisterAccountStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/account/registration_status",
-	Code: 200})
-
-var GetSignalCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetSignalCatalog",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signal-catalogs/{name}",
-	Code: 200})
-
-var GetStateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetStateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/state-templates/{identifier}",
-	Code: 200})
-
-var GetVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vehicles/{vehicleName}",
-	Code: 200})
-
-var GetVehicleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicleStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vehicles/{vehicleName}/status",
-	Code: 200})
-
-var ImportDecoderManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportDecoderManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/decoder-manifests/{name}",
-	Code: 200})
-
-var ImportSignalCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportSignalCatalog",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/signal-catalogs/{name}/nodes",
-	Code: 200})
-
-var ListCampaigns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListCampaigns",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/campaigns",
-	Code: 200})
-
-var ListDecoderManifestNetworkInterfaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestNetworkInterfaces",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/decoder-manifests/{name}/network-interfaces",
-	Code: 200})
-
-var ListDecoderManifests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifests",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/decoder-manifests",
-	Code: 200})
-
-var ListDecoderManifestSignals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestSignals",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/decoder-manifests/{name}/signals",
-	Code: 200})
-
-var ListFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/fleets",
-	Code: 200})
-
-var ListFleetsForVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleetsForVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vehicles/{vehicleName}/fleets",
-	Code: 200})
-
-var ListModelManifestNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifestNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/model-manifests/{name}/nodes",
-	Code: 200})
-
-var ListModelManifests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifests",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/model-manifests",
-	Code: 200})
-
-var ListSignalCatalogNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signal-catalogs/{name}/nodes",
-	Code: 200})
-
-var ListSignalCatalogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/signal-catalogs",
-	Code: 200})
-
-var ListStateTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListStateTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/state-templates",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var ListVehicles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehicles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vehicles",
-	Code: 200})
-
-var ListVehiclesInFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehiclesInFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/fleets/{fleetId}/vehicles",
-	Code: 200})
-
-var PutEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutEncryptionConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/encryptionConfiguration",
-	Code: 200})
-
-var PutLoggingOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutLoggingOptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/loggingOptions",
-	Code: 204})
-
-var RegisterAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "RegisterAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/account/registration",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags",
-	Code: 204})
-
-var UpdateCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateCampaign",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/campaigns/{name}",
-	Code: 200})
-
-var UpdateDecoderManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateDecoderManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/decoder-manifests/{name}",
-	Code: 200})
-
-var UpdateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/fleets/{fleetId}",
-	Code: 204})
-
-var UpdateModelManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateModelManifest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/model-manifests/{name}",
-	Code: 200})
-
-var UpdateSignalCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateSignalCatalog",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/signal-catalogs/{name}",
-	Code: 200})
-
-var UpdateStateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateStateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/state-templates/{identifier}",
-	Code: 200})
-
-var UpdateVehicle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/vehicles/{vehicleName}",
-	Code: 204})
-
-var _IoTAutobahnControlPlane = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "IoTAutobahnControlPlane",
-}, smithy.ShapeTypeService, 0)
-
-var IoTAutobahnControlPlane = smithy.NewServiceSchema(_IoTAutobahnControlPlane, "2021-06-17")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _actionEventExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "actionEventExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Actuator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Actuator",
-}, smithy.ShapeTypeStructure, 11)
-var Actuator_fullyQualifiedName *smithy.Schema
-
-var Actuator_dataType *smithy.Schema
-
-var Actuator_description *smithy.Schema
-
-var Actuator_unit *smithy.Schema
-
-var Actuator_allowedValues *smithy.Schema
-
-var Actuator_min *smithy.Schema
-
-var Actuator_max *smithy.Schema
-
-var Actuator_assignedValue *smithy.Schema
-
-var Actuator_deprecationMessage *smithy.Schema
-
-var Actuator_comment *smithy.Schema
-
-var Actuator_structFullyQualifiedName *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "arn",
-}, smithy.ShapeTypeString, 0)
-
-var Attribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Attribute",
-}, smithy.ShapeTypeStructure, 11)
-var Attribute_fullyQualifiedName *smithy.Schema
-
-var Attribute_dataType *smithy.Schema
-
-var Attribute_description *smithy.Schema
-
-var Attribute_unit *smithy.Schema
-
-var Attribute_allowedValues *smithy.Schema
-
-var Attribute_min *smithy.Schema
-
-var Attribute_max *smithy.Schema
-
-var Attribute_assignedValue *smithy.Schema
-
-var Attribute_defaultValue *smithy.Schema
-
-var Attribute_deprecationMessage *smithy.Schema
-
-var Attribute_comment *smithy.Schema
-
-var _attributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "attributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _attributeNamesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "attributeNamesList",
-}, smithy.ShapeTypeList, 1)
-var _attributeNamesList_member *smithy.Schema
-
-var _attributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "attributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _attributesMap_key *smithy.Schema
-
-var _attributesMap_value *smithy.Schema
-
-var _attributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "attributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _attributeValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "attributeValuesList",
-}, smithy.ShapeTypeList, 1)
-var _attributeValuesList_member *smithy.Schema
-
-var Branch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Branch",
-}, smithy.ShapeTypeStructure, 4)
-var Branch_fullyQualifiedName *smithy.Schema
-
-var Branch_description *smithy.Schema
-
-var Branch_deprecationMessage *smithy.Schema
-
-var Branch_comment *smithy.Schema
-
-var _campaignArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "campaignArn",
-}, smithy.ShapeTypeString, 0)
-
-var _campaignName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "campaignName",
-}, smithy.ShapeTypeString, 0)
-
-var CampaignStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CampaignStatus",
-}, smithy.ShapeTypeEnum, 4)
-var CampaignStatus_CREATING *smithy.Schema
-
-var CampaignStatus_WAITING_FOR_APPROVAL *smithy.Schema
-
-var CampaignStatus_RUNNING *smithy.Schema
-
-var CampaignStatus_SUSPENDED *smithy.Schema
-
-var _campaignSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "campaignSummaries",
-}, smithy.ShapeTypeList, 1)
-var _campaignSummaries_member *smithy.Schema
-
-var CampaignSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CampaignSummary",
-}, smithy.ShapeTypeStructure, 8)
-var CampaignSummary_arn *smithy.Schema
-
-var CampaignSummary_name *smithy.Schema
-
-var CampaignSummary_description *smithy.Schema
-
-var CampaignSummary_signalCatalogArn *smithy.Schema
-
-var CampaignSummary_targetArn *smithy.Schema
-
-var CampaignSummary_status *smithy.Schema
-
-var CampaignSummary_creationTime *smithy.Schema
-
-var CampaignSummary_lastModificationTime *smithy.Schema
-
-var CanDbcDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CanDbcDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var CanDbcDefinition_networkInterface *smithy.Schema
-
-var CanDbcDefinition_canDbcFiles *smithy.Schema
-
-var CanDbcDefinition_signalsMap *smithy.Schema
-
-var CanInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CanInterface",
-}, smithy.ShapeTypeStructure, 3)
-var CanInterface_name *smithy.Schema
-
-var CanInterface_protocolName *smithy.Schema
-
-var CanInterface_protocolVersion *smithy.Schema
-
-var _CanInterfaceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CanInterfaceName",
-}, smithy.ShapeTypeString, 0)
-
-var CanSignal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CanSignal",
-}, smithy.ShapeTypeStructure, 9)
-var CanSignal_messageId *smithy.Schema
-
-var CanSignal_isBigEndian *smithy.Schema
-
-var CanSignal_isSigned *smithy.Schema
-
-var CanSignal_startBit *smithy.Schema
-
-var CanSignal_offset *smithy.Schema
-
-var CanSignal_factor *smithy.Schema
-
-var CanSignal_length *smithy.Schema
-
-var CanSignal_name *smithy.Schema
-
-var CanSignal_signalValueType *smithy.Schema
-
-var _CanSignalName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CanSignalName",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchLogDeliveryOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CloudWatchLogDeliveryOptions",
-}, smithy.ShapeTypeStructure, 2)
-var CloudWatchLogDeliveryOptions_logType *smithy.Schema
-
-var CloudWatchLogDeliveryOptions_logGroupName *smithy.Schema
-
-var _CloudWatchLogGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CloudWatchLogGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _collectionPeriodMs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "collectionPeriodMs",
-}, smithy.ShapeTypeLong, 0)
-
-var CollectionScheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CollectionScheme",
-}, smithy.ShapeTypeUnion, 2)
-var CollectionScheme_timeBasedCollectionScheme *smithy.Schema
-
-var CollectionScheme_conditionBasedCollectionScheme *smithy.Schema
-
-var Compression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Compression",
-}, smithy.ShapeTypeEnum, 2)
-var Compression_OFF *smithy.Schema
-
-var Compression_SNAPPY *smithy.Schema
-
-var ConditionBasedCollectionScheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ConditionBasedCollectionScheme",
-}, smithy.ShapeTypeStructure, 4)
-var ConditionBasedCollectionScheme_expression *smithy.Schema
-
-var ConditionBasedCollectionScheme_minimumTriggerIntervalMs *smithy.Schema
-
-var ConditionBasedCollectionScheme_triggerMode *smithy.Schema
-
-var ConditionBasedCollectionScheme_conditionLanguageVersion *smithy.Schema
-
-var ConditionBasedSignalFetchConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ConditionBasedSignalFetchConfig",
-}, smithy.ShapeTypeStructure, 2)
-var ConditionBasedSignalFetchConfig_conditionExpression *smithy.Schema
-
-var ConditionBasedSignalFetchConfig_triggerMode *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resource *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var CreateVehicleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicleError",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVehicleError_vehicleName *smithy.Schema
-
-var CreateVehicleError_code *smithy.Schema
-
-var CreateVehicleError_message *smithy.Schema
-
-var _createVehicleErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "createVehicleErrors",
-}, smithy.ShapeTypeList, 1)
-var _createVehicleErrors_member *smithy.Schema
-
-var CreateVehicleRequestItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicleRequestItem",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVehicleRequestItem_vehicleName *smithy.Schema
-
-var CreateVehicleRequestItem_modelManifestArn *smithy.Schema
-
-var CreateVehicleRequestItem_decoderManifestArn *smithy.Schema
-
-var CreateVehicleRequestItem_attributes *smithy.Schema
-
-var CreateVehicleRequestItem_associationBehavior *smithy.Schema
-
-var CreateVehicleRequestItem_tags *smithy.Schema
-
-var CreateVehicleRequestItem_stateTemplates *smithy.Schema
-
-var _createVehicleRequestItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "createVehicleRequestItems",
-}, smithy.ShapeTypeList, 1)
-var _createVehicleRequestItems_member *smithy.Schema
-
-var CreateVehicleResponseItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicleResponseItem",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVehicleResponseItem_vehicleName *smithy.Schema
-
-var CreateVehicleResponseItem_arn *smithy.Schema
-
-var CreateVehicleResponseItem_thingArn *smithy.Schema
-
-var _createVehicleResponses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "createVehicleResponses",
-}, smithy.ShapeTypeList, 1)
-var _createVehicleResponses_member *smithy.Schema
-
-var _CustomDecodingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomDecodingId",
-}, smithy.ShapeTypeString, 0)
-
-var CustomDecodingInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomDecodingInterface",
-}, smithy.ShapeTypeStructure, 1)
-var CustomDecodingInterface_name *smithy.Schema
-
-var CustomDecodingSignal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomDecodingSignal",
-}, smithy.ShapeTypeStructure, 1)
-var CustomDecodingSignal_id *smithy.Schema
-
-var _CustomDecodingSignalInterfaceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomDecodingSignalInterfaceName",
-}, smithy.ShapeTypeString, 0)
-
-var _customerAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "customerAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var CustomProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomProperty",
-}, smithy.ShapeTypeStructure, 7)
-var CustomProperty_fullyQualifiedName *smithy.Schema
-
-var CustomProperty_dataType *smithy.Schema
-
-var CustomProperty_dataEncoding *smithy.Schema
-
-var CustomProperty_description *smithy.Schema
-
-var CustomProperty_deprecationMessage *smithy.Schema
-
-var CustomProperty_comment *smithy.Schema
-
-var CustomProperty_structFullyQualifiedName *smithy.Schema
-
-var CustomStruct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CustomStruct",
-}, smithy.ShapeTypeStructure, 4)
-var CustomStruct_fullyQualifiedName *smithy.Schema
-
-var CustomStruct_description *smithy.Schema
-
-var CustomStruct_deprecationMessage *smithy.Schema
-
-var CustomStruct_comment *smithy.Schema
-
-var DataDestinationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataDestinationConfig",
-}, smithy.ShapeTypeUnion, 3)
-var DataDestinationConfig_s3Config *smithy.Schema
-
-var DataDestinationConfig_timestreamConfig *smithy.Schema
-
-var DataDestinationConfig_mqttTopicConfig *smithy.Schema
-
-var _DataDestinationConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataDestinationConfigs",
-}, smithy.ShapeTypeList, 1)
-var _DataDestinationConfigs_member *smithy.Schema
-
-var _DataExtraDimensionNodePathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataExtraDimensionNodePathList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _DataExtraDimensionNodePathList_member *smithy.Schema
-
-var DataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var DataFormat_JSON *smithy.Schema
-
-var DataFormat_PARQUET *smithy.Schema
-
-var DataPartition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataPartition",
-}, smithy.ShapeTypeStructure, 3)
-var DataPartition_id *smithy.Schema
-
-var DataPartition_storageOptions *smithy.Schema
-
-var DataPartition_uploadOptions *smithy.Schema
-
-var _DataPartitionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataPartitionId",
-}, smithy.ShapeTypeString, 0)
-
-var _DataPartitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataPartitions",
-}, smithy.ShapeTypeList, 1)
-var _DataPartitions_member *smithy.Schema
-
-var DataPartitionStorageOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataPartitionStorageOptions",
-}, smithy.ShapeTypeStructure, 3)
-var DataPartitionStorageOptions_maximumSize *smithy.Schema
-
-var DataPartitionStorageOptions_storageLocation *smithy.Schema
-
-var DataPartitionStorageOptions_minimumTimeToLive *smithy.Schema
-
-var DataPartitionUploadOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DataPartitionUploadOptions",
-}, smithy.ShapeTypeStructure, 2)
-var DataPartitionUploadOptions_expression *smithy.Schema
-
-var DataPartitionUploadOptions_conditionLanguageVersion *smithy.Schema
-
-var _decoderManifestSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "decoderManifestSummaries",
-}, smithy.ShapeTypeList, 1)
-var _decoderManifestSummaries_member *smithy.Schema
-
-var DecoderManifestSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DecoderManifestSummary",
-}, smithy.ShapeTypeStructure, 8)
-var DecoderManifestSummary_name *smithy.Schema
-
-var DecoderManifestSummary_arn *smithy.Schema
-
-var DecoderManifestSummary_modelManifestArn *smithy.Schema
-
-var DecoderManifestSummary_description *smithy.Schema
-
-var DecoderManifestSummary_status *smithy.Schema
-
-var DecoderManifestSummary_creationTime *smithy.Schema
-
-var DecoderManifestSummary_lastModificationTime *smithy.Schema
-
-var DecoderManifestSummary_message *smithy.Schema
-
-var DecoderManifestValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DecoderManifestValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var DecoderManifestValidationException_invalidSignals *smithy.Schema
-
-var DecoderManifestValidationException_invalidNetworkInterfaces *smithy.Schema
-
-var DecoderManifestValidationException_message *smithy.Schema
-
-var DefaultForUnmappedSignalsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DefaultForUnmappedSignalsType",
-}, smithy.ShapeTypeEnum, 1)
-var DefaultForUnmappedSignalsType_CUSTOM_DECODING *smithy.Schema
-
-var _description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "description",
-}, smithy.ShapeTypeString, 0)
-
-var DiagnosticsMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DiagnosticsMode",
-}, smithy.ShapeTypeEnum, 2)
-var DiagnosticsMode_OFF *smithy.Schema
-
-var DiagnosticsMode_SEND_ACTIVE_DTCS *smithy.Schema
-
-var _double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "double",
-}, smithy.ShapeTypeDouble, 0)
-
-var EncryptionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "EncryptionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var EncryptionStatus_PENDING *smithy.Schema
-
-var EncryptionStatus_SUCCESS *smithy.Schema
-
-var EncryptionStatus_FAILURE *smithy.Schema
-
-var EncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "EncryptionType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionType_KMS_BASED_ENCRYPTION *smithy.Schema
-
-var EncryptionType_FLEETWISE_DEFAULT_ENCRYPTION *smithy.Schema
-
-var _errorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "errorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _eventExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "eventExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventExpressionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "EventExpressionList",
-}, smithy.ShapeTypeList, 1)
-var _EventExpressionList_member *smithy.Schema
-
-var _fetchConfigEventExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "fetchConfigEventExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _fleetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "fleetId",
-}, smithy.ShapeTypeString, 0)
-
-var _fleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "fleets",
-}, smithy.ShapeTypeList, 1)
-var _fleets_member *smithy.Schema
-
-var _fleetSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "fleetSummaries",
-}, smithy.ShapeTypeList, 1)
-var _fleetSummaries_member *smithy.Schema
-
-var FleetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "FleetSummary",
-}, smithy.ShapeTypeStructure, 6)
-var FleetSummary_id *smithy.Schema
-
-var FleetSummary_arn *smithy.Schema
-
-var FleetSummary_description *smithy.Schema
-
-var FleetSummary_signalCatalogArn *smithy.Schema
-
-var FleetSummary_creationTime *smithy.Schema
-
-var FleetSummary_lastModificationTime *smithy.Schema
-
-var FormattedVss = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "FormattedVss",
-}, smithy.ShapeTypeUnion, 1)
-var FormattedVss_vssJson *smithy.Schema
-
-var _Fqns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Fqns",
-}, smithy.ShapeTypeList, 1)
-var _Fqns_member *smithy.Schema
-
-var _FullyQualifiedName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "FullyQualifiedName",
-}, smithy.ShapeTypeString, 0)
-
-var IamRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "IamRegistrationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var IamRegistrationResponse_roleArn *smithy.Schema
-
-var IamRegistrationResponse_registrationStatus *smithy.Schema
-
-var IamRegistrationResponse_errorMessage *smithy.Schema
-
-var IamResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "IamResources",
-}, smithy.ShapeTypeStructure, 1)
-var IamResources_roleArn *smithy.Schema
-
-var _IAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "IAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InterfaceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InterfaceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InterfaceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InterfaceIds",
-}, smithy.ShapeTypeList, 1)
-var _InterfaceIds_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var InvalidNetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidNetworkInterface",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidNetworkInterface_interfaceId *smithy.Schema
-
-var InvalidNetworkInterface_reason *smithy.Schema
-
-var _InvalidNetworkInterfaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidNetworkInterfaces",
-}, smithy.ShapeTypeList, 1)
-var _InvalidNetworkInterfaces_member *smithy.Schema
-
-var InvalidNodeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidNodeException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var InvalidNodeException_invalidNodes *smithy.Schema
-
-var InvalidNodeException_reason *smithy.Schema
-
-var InvalidNodeException_message *smithy.Schema
-
-var InvalidSignal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidSignal",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidSignal_name *smithy.Schema
-
-var InvalidSignal_reason *smithy.Schema
-
-var InvalidSignalDecoder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidSignalDecoder",
-}, smithy.ShapeTypeStructure, 3)
-var InvalidSignalDecoder_name *smithy.Schema
-
-var InvalidSignalDecoder_reason *smithy.Schema
-
-var InvalidSignalDecoder_hint *smithy.Schema
-
-var _InvalidSignalDecoders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidSignalDecoders",
-}, smithy.ShapeTypeList, 1)
-var _InvalidSignalDecoders_member *smithy.Schema
-
-var _InvalidSignals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidSignals",
-}, smithy.ShapeTypeList, 1)
-var _InvalidSignals_member *smithy.Schema
-
-var InvalidSignalsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "InvalidSignalsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var InvalidSignalsException_message *smithy.Schema
-
-var InvalidSignalsException_invalidSignals *smithy.Schema
-
-var _languageVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "languageVersion",
-}, smithy.ShapeTypeInteger, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_message *smithy.Schema
-
-var LimitExceededException_resourceId *smithy.Schema
-
-var LimitExceededException_resourceType *smithy.Schema
-
-var _listOfStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "listOfStrings",
-}, smithy.ShapeTypeList, 1)
-var _listOfStrings_member *smithy.Schema
-
-var ListResponseScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListResponseScope",
-}, smithy.ShapeTypeEnum, 1)
-var ListResponseScope_METADATA_ONLY *smithy.Schema
-
-var _listVehiclesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "listVehiclesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var LogType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "LogType",
-}, smithy.ShapeTypeEnum, 2)
-var LogType_OFF *smithy.Schema
-
-var LogType_ERROR *smithy.Schema
-
-var ManifestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ManifestStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ManifestStatus_ACTIVE *smithy.Schema
-
-var ManifestStatus_DRAFT *smithy.Schema
-
-var ManifestStatus_INVALID *smithy.Schema
-
-var ManifestStatus_VALIDATING *smithy.Schema
-
-var _maxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "maxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _maxSampleCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "maxSampleCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _maxStringSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "maxStringSize",
-}, smithy.ShapeTypeLong, 0)
-
-var _message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "message",
-}, smithy.ShapeTypeString, 0)
-
-var MessageSignal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "MessageSignal",
-}, smithy.ShapeTypeStructure, 2)
-var MessageSignal_topicName *smithy.Schema
-
-var MessageSignal_structuredMessage *smithy.Schema
-
-var _modelManifestSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "modelManifestSummaries",
-}, smithy.ShapeTypeList, 1)
-var _modelManifestSummaries_member *smithy.Schema
-
-var ModelManifestSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ModelManifestSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ModelManifestSummary_name *smithy.Schema
-
-var ModelManifestSummary_arn *smithy.Schema
-
-var ModelManifestSummary_signalCatalogArn *smithy.Schema
-
-var ModelManifestSummary_description *smithy.Schema
-
-var ModelManifestSummary_status *smithy.Schema
-
-var ModelManifestSummary_creationTime *smithy.Schema
-
-var ModelManifestSummary_lastModificationTime *smithy.Schema
-
-var _ModelSignalsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ModelSignalsMap",
-}, smithy.ShapeTypeMap, 2)
-var _ModelSignalsMap_key *smithy.Schema
-
-var _ModelSignalsMap_value *smithy.Schema
-
-var _MqttTopicArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "MqttTopicArn",
-}, smithy.ShapeTypeString, 0)
-
-var MqttTopicConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "MqttTopicConfig",
-}, smithy.ShapeTypeStructure, 2)
-var MqttTopicConfig_mqttTopicArn *smithy.Schema
-
-var MqttTopicConfig_executionRoleArn *smithy.Schema
-
-var _NetworkFileBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkFileBlob",
-}, smithy.ShapeTypeBlob, 0)
-
-var NetworkFileDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkFileDefinition",
-}, smithy.ShapeTypeUnion, 1)
-var NetworkFileDefinition_canDbc *smithy.Schema
-
-var _NetworkFileDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkFileDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _NetworkFileDefinitions_member *smithy.Schema
-
-var _NetworkFilesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkFilesList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkFilesList_member *smithy.Schema
-
-var NetworkInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkInterface",
-}, smithy.ShapeTypeStructure, 6)
-var NetworkInterface_interfaceId *smithy.Schema
-
-var NetworkInterface_type *smithy.Schema
-
-var NetworkInterface_canInterface *smithy.Schema
-
-var NetworkInterface_obdInterface *smithy.Schema
-
-var NetworkInterface_vehicleMiddleware *smithy.Schema
-
-var NetworkInterface_customDecodingInterface *smithy.Schema
-
-var NetworkInterfaceFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkInterfaceFailureReason",
-}, smithy.ShapeTypeEnum, 8)
-var NetworkInterfaceFailureReason_DUPLICATE_INTERFACE *smithy.Schema
-
-var NetworkInterfaceFailureReason_CONFLICTING_NETWORK_INTERFACE *smithy.Schema
-
-var NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS *smithy.Schema
-
-var NetworkInterfaceFailureReason_CAN_NETWORK_INTERFACE_INFO_IS_NULL *smithy.Schema
-
-var NetworkInterfaceFailureReason_OBD_NETWORK_INTERFACE_INFO_IS_NULL *smithy.Schema
-
-var NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_REMOVE_ASSOCIATED_WITH_SIGNALS *smithy.Schema
-
-var NetworkInterfaceFailureReason_VEHICLE_MIDDLEWARE_NETWORK_INTERFACE_INFO_IS_NULL *smithy.Schema
-
-var NetworkInterfaceFailureReason_CUSTOM_DECODING_SIGNAL_NETWORK_INTERFACE_INFO_IS_NULL *smithy.Schema
-
-var _NetworkInterfaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkInterfaces",
-}, smithy.ShapeTypeList, 1)
-var _NetworkInterfaces_member *smithy.Schema
-
-var NetworkInterfaceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NetworkInterfaceType",
-}, smithy.ShapeTypeEnum, 4)
-var NetworkInterfaceType_CAN_INTERFACE *smithy.Schema
-
-var NetworkInterfaceType_OBD_INTERFACE *smithy.Schema
-
-var NetworkInterfaceType_VEHICLE_MIDDLEWARE *smithy.Schema
-
-var NetworkInterfaceType_CUSTOM_DECODING_INTERFACE *smithy.Schema
-
-var _nextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "nextToken",
-}, smithy.ShapeTypeString, 0)
-
-var Node = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Node",
-}, smithy.ShapeTypeUnion, 6)
-var Node_branch *smithy.Schema
-
-var Node_sensor *smithy.Schema
-
-var Node_actuator *smithy.Schema
-
-var Node_attribute *smithy.Schema
-
-var Node_struct *smithy.Schema
-
-var Node_property *smithy.Schema
-
-var NodeCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NodeCounts",
-}, smithy.ShapeTypeStructure, 7)
-var NodeCounts_totalNodes *smithy.Schema
-
-var NodeCounts_totalBranches *smithy.Schema
-
-var NodeCounts_totalSensors *smithy.Schema
-
-var NodeCounts_totalAttributes *smithy.Schema
-
-var NodeCounts_totalActuators *smithy.Schema
-
-var NodeCounts_totalStructs *smithy.Schema
-
-var NodeCounts_totalProperties *smithy.Schema
-
-var NodeDataEncoding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NodeDataEncoding",
-}, smithy.ShapeTypeEnum, 2)
-var NodeDataEncoding_BINARY *smithy.Schema
-
-var NodeDataEncoding_TYPED *smithy.Schema
-
-var NodeDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NodeDataType",
-}, smithy.ShapeTypeEnum, 29)
-var NodeDataType_INT8 *smithy.Schema
-
-var NodeDataType_UINT8 *smithy.Schema
-
-var NodeDataType_INT16 *smithy.Schema
-
-var NodeDataType_UINT16 *smithy.Schema
-
-var NodeDataType_INT32 *smithy.Schema
-
-var NodeDataType_UINT32 *smithy.Schema
-
-var NodeDataType_INT64 *smithy.Schema
-
-var NodeDataType_UINT64 *smithy.Schema
-
-var NodeDataType_BOOLEAN *smithy.Schema
-
-var NodeDataType_FLOAT *smithy.Schema
-
-var NodeDataType_DOUBLE *smithy.Schema
-
-var NodeDataType_STRING *smithy.Schema
-
-var NodeDataType_UNIX_TIMESTAMP *smithy.Schema
-
-var NodeDataType_INT8_ARRAY *smithy.Schema
-
-var NodeDataType_UINT8_ARRAY *smithy.Schema
-
-var NodeDataType_INT16_ARRAY *smithy.Schema
-
-var NodeDataType_UINT16_ARRAY *smithy.Schema
-
-var NodeDataType_INT32_ARRAY *smithy.Schema
-
-var NodeDataType_UINT32_ARRAY *smithy.Schema
-
-var NodeDataType_INT64_ARRAY *smithy.Schema
-
-var NodeDataType_UINT64_ARRAY *smithy.Schema
-
-var NodeDataType_BOOLEAN_ARRAY *smithy.Schema
-
-var NodeDataType_FLOAT_ARRAY *smithy.Schema
-
-var NodeDataType_DOUBLE_ARRAY *smithy.Schema
-
-var NodeDataType_STRING_ARRAY *smithy.Schema
-
-var NodeDataType_UNIX_TIMESTAMP_ARRAY *smithy.Schema
-
-var NodeDataType_UNKNOWN *smithy.Schema
-
-var NodeDataType_STRUCT *smithy.Schema
-
-var NodeDataType_STRUCT_ARRAY *smithy.Schema
-
-var _NodePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NodePath",
-}, smithy.ShapeTypeString, 0)
-
-var _NodePaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "NodePaths",
-}, smithy.ShapeTypeList, 1)
-var _NodePaths_member *smithy.Schema
-
-var _Nodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Nodes",
-}, smithy.ShapeTypeList, 1)
-var _Nodes_member *smithy.Schema
-
-var _nonNegativeInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "nonNegativeInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _number = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "number",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ObdBitmaskLength = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdBitmaskLength",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ObdByteLength = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdByteLength",
-}, smithy.ShapeTypeInteger, 0)
-
-var ObdInterface = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdInterface",
-}, smithy.ShapeTypeStructure, 7)
-var ObdInterface_name *smithy.Schema
-
-var ObdInterface_requestMessageId *smithy.Schema
-
-var ObdInterface_obdStandard *smithy.Schema
-
-var ObdInterface_pidRequestIntervalSeconds *smithy.Schema
-
-var ObdInterface_dtcRequestIntervalSeconds *smithy.Schema
-
-var ObdInterface_useExtendedIds *smithy.Schema
-
-var ObdInterface_hasTransmissionEcu *smithy.Schema
-
-var _ObdInterfaceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdInterfaceName",
-}, smithy.ShapeTypeString, 0)
-
-var ObdSignal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdSignal",
-}, smithy.ShapeTypeStructure, 11)
-var ObdSignal_pidResponseLength *smithy.Schema
-
-var ObdSignal_serviceMode *smithy.Schema
-
-var ObdSignal_pid *smithy.Schema
-
-var ObdSignal_scaling *smithy.Schema
-
-var ObdSignal_offset *smithy.Schema
-
-var ObdSignal_startByte *smithy.Schema
-
-var ObdSignal_byteLength *smithy.Schema
-
-var ObdSignal_bitRightShift *smithy.Schema
-
-var ObdSignal_bitMaskLength *smithy.Schema
-
-var ObdSignal_isSigned *smithy.Schema
-
-var ObdSignal_signalValueType *smithy.Schema
-
-var _ObdStandard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ObdStandard",
-}, smithy.ShapeTypeString, 0)
-
-var OnChangeStateTemplateUpdateStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "OnChangeStateTemplateUpdateStrategy",
-}, smithy.ShapeTypeStructure, 0)
-
-var PeriodicStateTemplateUpdateStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PeriodicStateTemplateUpdateStrategy",
-}, smithy.ShapeTypeStructure, 1)
-var PeriodicStateTemplateUpdateStrategy_stateTemplateUpdateRate *smithy.Schema
-
-var _positiveInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "positiveInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _positiveLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "positiveLong",
-}, smithy.ShapeTypeLong, 0)
-
-var _Prefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Prefix",
-}, smithy.ShapeTypeString, 0)
-
-var PrimitiveMessageDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PrimitiveMessageDefinition",
-}, smithy.ShapeTypeUnion, 1)
-var PrimitiveMessageDefinition_ros2PrimitiveMessageDefinition *smithy.Schema
-
-var _priority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "priority",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ProtocolName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ProtocolName",
-}, smithy.ShapeTypeString, 0)
-
-var _ProtocolVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ProtocolVersion",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "RegistrationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var RegistrationStatus_REGISTRATION_PENDING *smithy.Schema
-
-var RegistrationStatus_REGISTRATION_SUCCESS *smithy.Schema
-
-var RegistrationStatus_REGISTRATION_FAILURE *smithy.Schema
-
-var _ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ResourceIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _resourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "resourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var _ResourceUniqueId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ResourceUniqueId",
-}, smithy.ShapeTypeString, 0)
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ROS2PrimitiveMessageDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ROS2PrimitiveMessageDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var ROS2PrimitiveMessageDefinition_primitiveType *smithy.Schema
-
-var ROS2PrimitiveMessageDefinition_offset *smithy.Schema
-
-var ROS2PrimitiveMessageDefinition_scaling *smithy.Schema
-
-var ROS2PrimitiveMessageDefinition_upperBound *smithy.Schema
-
-var ROS2PrimitiveType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ROS2PrimitiveType",
-}, smithy.ShapeTypeEnum, 15)
-var ROS2PrimitiveType_BOOL *smithy.Schema
-
-var ROS2PrimitiveType_BYTE *smithy.Schema
-
-var ROS2PrimitiveType_CHAR *smithy.Schema
-
-var ROS2PrimitiveType_FLOAT32 *smithy.Schema
-
-var ROS2PrimitiveType_FLOAT64 *smithy.Schema
-
-var ROS2PrimitiveType_INT8 *smithy.Schema
-
-var ROS2PrimitiveType_UINT8 *smithy.Schema
-
-var ROS2PrimitiveType_INT16 *smithy.Schema
-
-var ROS2PrimitiveType_UINT16 *smithy.Schema
-
-var ROS2PrimitiveType_INT32 *smithy.Schema
-
-var ROS2PrimitiveType_UINT32 *smithy.Schema
-
-var ROS2PrimitiveType_INT64 *smithy.Schema
-
-var ROS2PrimitiveType_UINT64 *smithy.Schema
-
-var ROS2PrimitiveType_STRING *smithy.Schema
-
-var ROS2PrimitiveType_WSTRING *smithy.Schema
-
-var _S3BucketArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "S3BucketArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3Config = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "S3Config",
-}, smithy.ShapeTypeStructure, 4)
-var S3Config_bucketArn *smithy.Schema
-
-var S3Config_dataFormat *smithy.Schema
-
-var S3Config_storageCompressionFormat *smithy.Schema
-
-var S3Config_prefix *smithy.Schema
-
-var Sensor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Sensor",
-}, smithy.ShapeTypeStructure, 10)
-var Sensor_fullyQualifiedName *smithy.Schema
-
-var Sensor_dataType *smithy.Schema
-
-var Sensor_description *smithy.Schema
-
-var Sensor_unit *smithy.Schema
-
-var Sensor_allowedValues *smithy.Schema
-
-var Sensor_min *smithy.Schema
-
-var Sensor_max *smithy.Schema
-
-var Sensor_deprecationMessage *smithy.Schema
-
-var Sensor_comment *smithy.Schema
-
-var Sensor_structFullyQualifiedName *smithy.Schema
-
-var _signalCatalogSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "signalCatalogSummaries",
-}, smithy.ShapeTypeList, 1)
-var _signalCatalogSummaries_member *smithy.Schema
-
-var SignalCatalogSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalCatalogSummary",
-}, smithy.ShapeTypeStructure, 4)
-var SignalCatalogSummary_name *smithy.Schema
-
-var SignalCatalogSummary_arn *smithy.Schema
-
-var SignalCatalogSummary_creationTime *smithy.Schema
-
-var SignalCatalogSummary_lastModificationTime *smithy.Schema
-
-var SignalDecoder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalDecoder",
-}, smithy.ShapeTypeStructure, 7)
-var SignalDecoder_fullyQualifiedName *smithy.Schema
-
-var SignalDecoder_type *smithy.Schema
-
-var SignalDecoder_interfaceId *smithy.Schema
-
-var SignalDecoder_canSignal *smithy.Schema
-
-var SignalDecoder_obdSignal *smithy.Schema
-
-var SignalDecoder_messageSignal *smithy.Schema
-
-var SignalDecoder_customDecodingSignal *smithy.Schema
-
-var SignalDecoderFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalDecoderFailureReason",
-}, smithy.ShapeTypeEnum, 16)
-var SignalDecoderFailureReason_DUPLICATE_SIGNAL *smithy.Schema
-
-var SignalDecoderFailureReason_CONFLICTING_SIGNAL *smithy.Schema
-
-var SignalDecoderFailureReason_SIGNAL_TO_ADD_ALREADY_EXISTS *smithy.Schema
-
-var SignalDecoderFailureReason_SIGNAL_NOT_ASSOCIATED_WITH_NETWORK_INTERFACE *smithy.Schema
-
-var SignalDecoderFailureReason_NETWORK_INTERFACE_TYPE_INCOMPATIBLE_WITH_SIGNAL_DECODER_TYPE *smithy.Schema
-
-var SignalDecoderFailureReason_SIGNAL_NOT_IN_MODEL *smithy.Schema
-
-var SignalDecoderFailureReason_CAN_SIGNAL_INFO_IS_NULL *smithy.Schema
-
-var SignalDecoderFailureReason_OBD_SIGNAL_INFO_IS_NULL *smithy.Schema
-
-var SignalDecoderFailureReason_NO_DECODER_INFO_FOR_SIGNAL_IN_MODEL *smithy.Schema
-
-var SignalDecoderFailureReason_MESSAGE_SIGNAL_INFO_IS_NULL *smithy.Schema
-
-var SignalDecoderFailureReason_SIGNAL_DECODER_TYPE_INCOMPATIBLE_WITH_MESSAGE_SIGNAL_TYPE *smithy.Schema
-
-var SignalDecoderFailureReason_STRUCT_SIZE_MISMATCH *smithy.Schema
-
-var SignalDecoderFailureReason_NO_SIGNAL_IN_CATALOG_FOR_DECODER_SIGNAL *smithy.Schema
-
-var SignalDecoderFailureReason_SIGNAL_DECODER_INCOMPATIBLE_WITH_SIGNAL_CATALOG *smithy.Schema
-
-var SignalDecoderFailureReason_EMPTY_MESSAGE_SIGNAL *smithy.Schema
-
-var SignalDecoderFailureReason_CUSTOM_DECODING_SIGNAL_INFO_IS_NULL *smithy.Schema
-
-var _SignalDecoders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalDecoders",
-}, smithy.ShapeTypeList, 1)
-var _SignalDecoders_member *smithy.Schema
-
-var SignalDecoderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalDecoderType",
-}, smithy.ShapeTypeEnum, 4)
-var SignalDecoderType_CAN_SIGNAL *smithy.Schema
-
-var SignalDecoderType_OBD_SIGNAL *smithy.Schema
-
-var SignalDecoderType_MESSAGE_SIGNAL *smithy.Schema
-
-var SignalDecoderType_CUSTOM_DECODING_SIGNAL *smithy.Schema
-
-var SignalFetchConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalFetchConfig",
-}, smithy.ShapeTypeUnion, 2)
-var SignalFetchConfig_timeBased *smithy.Schema
-
-var SignalFetchConfig_conditionBased *smithy.Schema
-
-var SignalFetchInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalFetchInformation",
-}, smithy.ShapeTypeStructure, 4)
-var SignalFetchInformation_fullyQualifiedName *smithy.Schema
-
-var SignalFetchInformation_signalFetchConfig *smithy.Schema
-
-var SignalFetchInformation_conditionLanguageVersion *smithy.Schema
-
-var SignalFetchInformation_actions *smithy.Schema
-
-var _SignalFetchInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalFetchInformationList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _SignalFetchInformationList_member *smithy.Schema
-
-var SignalInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalInformation",
-}, smithy.ShapeTypeStructure, 4)
-var SignalInformation_name *smithy.Schema
-
-var SignalInformation_maxSampleCount *smithy.Schema
-
-var SignalInformation_minimumSamplingIntervalMs *smithy.Schema
-
-var SignalInformation_dataPartitionId *smithy.Schema
-
-var _SignalInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalInformationList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _SignalInformationList_member *smithy.Schema
-
-var SignalNodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalNodeType",
-}, smithy.ShapeTypeEnum, 6)
-var SignalNodeType_SENSOR *smithy.Schema
-
-var SignalNodeType_ACTUATOR *smithy.Schema
-
-var SignalNodeType_ATTRIBUTE *smithy.Schema
-
-var SignalNodeType_BRANCH *smithy.Schema
-
-var SignalNodeType_CUSTOM_STRUCT *smithy.Schema
-
-var SignalNodeType_CUSTOM_PROPERTY *smithy.Schema
-
-var SignalValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SignalValueType",
-}, smithy.ShapeTypeEnum, 2)
-var SignalValueType_INTEGER *smithy.Schema
-
-var SignalValueType_FLOATING_POINT *smithy.Schema
-
-var SpoolingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "SpoolingMode",
-}, smithy.ShapeTypeEnum, 2)
-var SpoolingMode_OFF *smithy.Schema
-
-var SpoolingMode_TO_DISK *smithy.Schema
-
-var StateTemplateAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateAssociation",
-}, smithy.ShapeTypeStructure, 2)
-var StateTemplateAssociation_identifier *smithy.Schema
-
-var StateTemplateAssociation_stateTemplateUpdateStrategy *smithy.Schema
-
-var _StateTemplateAssociationIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateAssociationIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateAssociationIdentifiers_member *smithy.Schema
-
-var _StateTemplateAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateAssociations",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateAssociations_member *smithy.Schema
-
-var _StateTemplateDataExtraDimensionNodePathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateDataExtraDimensionNodePathList",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateDataExtraDimensionNodePathList_member *smithy.Schema
-
-var _StateTemplateMetadataExtraDimensionNodePathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateMetadataExtraDimensionNodePathList",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateMetadataExtraDimensionNodePathList_member *smithy.Schema
-
-var _StateTemplateProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateProperties",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateProperties_member *smithy.Schema
-
-var _StateTemplateSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateSummaries",
-}, smithy.ShapeTypeList, 1)
-var _StateTemplateSummaries_member *smithy.Schema
-
-var StateTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateSummary",
-}, smithy.ShapeTypeStructure, 7)
-var StateTemplateSummary_name *smithy.Schema
-
-var StateTemplateSummary_arn *smithy.Schema
-
-var StateTemplateSummary_signalCatalogArn *smithy.Schema
-
-var StateTemplateSummary_description *smithy.Schema
-
-var StateTemplateSummary_creationTime *smithy.Schema
-
-var StateTemplateSummary_lastModificationTime *smithy.Schema
-
-var StateTemplateSummary_id *smithy.Schema
-
-var StateTemplateUpdateStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StateTemplateUpdateStrategy",
-}, smithy.ShapeTypeUnion, 2)
-var StateTemplateUpdateStrategy_periodic *smithy.Schema
-
-var StateTemplateUpdateStrategy_onChange *smithy.Schema
-
-var _statusStr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "statusStr",
-}, smithy.ShapeTypeString, 0)
-
-var StorageCompressionFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageCompressionFormat",
-}, smithy.ShapeTypeEnum, 2)
-var StorageCompressionFormat_NONE *smithy.Schema
-
-var StorageCompressionFormat_GZIP *smithy.Schema
-
-var _StorageLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageLocation",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var StorageMaximumSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMaximumSize",
-}, smithy.ShapeTypeStructure, 2)
-var StorageMaximumSize_unit *smithy.Schema
-
-var StorageMaximumSize_value *smithy.Schema
-
-var StorageMaximumSizeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMaximumSizeUnit",
-}, smithy.ShapeTypeEnum, 3)
-var StorageMaximumSizeUnit_MB *smithy.Schema
-
-var StorageMaximumSizeUnit_GB *smithy.Schema
-
-var StorageMaximumSizeUnit_TB *smithy.Schema
-
-var _StorageMaximumSizeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMaximumSizeValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var StorageMinimumTimeToLive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMinimumTimeToLive",
-}, smithy.ShapeTypeStructure, 2)
-var StorageMinimumTimeToLive_unit *smithy.Schema
-
-var StorageMinimumTimeToLive_value *smithy.Schema
-
-var StorageMinimumTimeToLiveUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMinimumTimeToLiveUnit",
-}, smithy.ShapeTypeEnum, 3)
-var StorageMinimumTimeToLiveUnit_HOURS *smithy.Schema
-
-var StorageMinimumTimeToLiveUnit_DAYS *smithy.Schema
-
-var StorageMinimumTimeToLiveUnit_WEEKS *smithy.Schema
-
-var _StorageMinimumTimeToLiveValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StorageMinimumTimeToLiveValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "string",
-}, smithy.ShapeTypeString, 0)
-
-var StructuredMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructuredMessage",
-}, smithy.ShapeTypeUnion, 3)
-var StructuredMessage_primitiveMessageDefinition *smithy.Schema
-
-var StructuredMessage_structuredMessageListDefinition *smithy.Schema
-
-var StructuredMessage_structuredMessageDefinition *smithy.Schema
-
-var _StructuredMessageDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructuredMessageDefinition",
-}, smithy.ShapeTypeList, 1)
-var _StructuredMessageDefinition_member *smithy.Schema
-
-var StructuredMessageFieldNameAndDataTypePair = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructuredMessageFieldNameAndDataTypePair",
-}, smithy.ShapeTypeStructure, 2)
-var StructuredMessageFieldNameAndDataTypePair_fieldName *smithy.Schema
-
-var StructuredMessageFieldNameAndDataTypePair_dataType *smithy.Schema
-
-var StructuredMessageListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructuredMessageListDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var StructuredMessageListDefinition_name *smithy.Schema
-
-var StructuredMessageListDefinition_memberType *smithy.Schema
-
-var StructuredMessageListDefinition_listType *smithy.Schema
-
-var StructuredMessageListDefinition_capacity *smithy.Schema
-
-var StructuredMessageListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructuredMessageListType",
-}, smithy.ShapeTypeEnum, 3)
-var StructuredMessageListType_FIXED_CAPACITY *smithy.Schema
-
-var StructuredMessageListType_DYNAMIC_UNBOUNDED_CAPACITY *smithy.Schema
-
-var StructuredMessageListType_DYNAMIC_BOUNDED_CAPACITY *smithy.Schema
-
-var _StructureMessageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "StructureMessageName",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var TimeBasedCollectionScheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimeBasedCollectionScheme",
-}, smithy.ShapeTypeStructure, 1)
-var TimeBasedCollectionScheme_periodMs *smithy.Schema
-
-var TimeBasedSignalFetchConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimeBasedSignalFetchConfig",
-}, smithy.ShapeTypeStructure, 1)
-var TimeBasedSignalFetchConfig_executionFrequencyMs *smithy.Schema
-
-var TimePeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimePeriod",
-}, smithy.ShapeTypeStructure, 2)
-var TimePeriod_unit *smithy.Schema
-
-var TimePeriod_value *smithy.Schema
-
-var _timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TimestreamConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamConfig",
-}, smithy.ShapeTypeStructure, 2)
-var TimestreamConfig_timestreamTableArn *smithy.Schema
-
-var TimestreamConfig_executionRoleArn *smithy.Schema
-
-var _TimestreamDatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamDatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var TimestreamRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamRegistrationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var TimestreamRegistrationResponse_timestreamDatabaseName *smithy.Schema
-
-var TimestreamRegistrationResponse_timestreamTableName *smithy.Schema
-
-var TimestreamRegistrationResponse_timestreamDatabaseArn *smithy.Schema
-
-var TimestreamRegistrationResponse_timestreamTableArn *smithy.Schema
-
-var TimestreamRegistrationResponse_registrationStatus *smithy.Schema
-
-var TimestreamRegistrationResponse_errorMessage *smithy.Schema
-
-var TimestreamResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamResources",
-}, smithy.ShapeTypeStructure, 2)
-var TimestreamResources_timestreamDatabaseName *smithy.Schema
-
-var TimestreamResources_timestreamTableName *smithy.Schema
-
-var _TimestreamTableArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamTableArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TimestreamTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimestreamTableName",
-}, smithy.ShapeTypeString, 0)
-
-var TimeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TimeUnit",
-}, smithy.ShapeTypeEnum, 4)
-var TimeUnit_MILLISECOND *smithy.Schema
-
-var TimeUnit_SECOND *smithy.Schema
-
-var TimeUnit_MINUTE *smithy.Schema
-
-var TimeUnit_HOUR *smithy.Schema
-
-var _TopicName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TopicName",
-}, smithy.ShapeTypeString, 0)
-
-var TriggerMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TriggerMode",
-}, smithy.ShapeTypeEnum, 2)
-var TriggerMode_ALWAYS *smithy.Schema
-
-var TriggerMode_RISING_EDGE *smithy.Schema
-
-var _uint32 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "uint32",
-}, smithy.ShapeTypeLong, 0)
-
-var UpdateCampaignAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateCampaignAction",
-}, smithy.ShapeTypeEnum, 4)
-var UpdateCampaignAction_APPROVE *smithy.Schema
-
-var UpdateCampaignAction_SUSPEND *smithy.Schema
-
-var UpdateCampaignAction_RESUME *smithy.Schema
-
-var UpdateCampaignAction_UPDATE *smithy.Schema
-
-var UpdateMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateMode",
-}, smithy.ShapeTypeEnum, 2)
-var UpdateMode_OVERWRITE *smithy.Schema
-
-var UpdateMode_MERGE *smithy.Schema
-
-var UpdateVehicleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicleError",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateVehicleError_vehicleName *smithy.Schema
-
-var UpdateVehicleError_code *smithy.Schema
-
-var UpdateVehicleError_message *smithy.Schema
-
-var _updateVehicleErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "updateVehicleErrors",
-}, smithy.ShapeTypeList, 1)
-var _updateVehicleErrors_member *smithy.Schema
-
-var UpdateVehicleRequestItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicleRequestItem",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateVehicleRequestItem_vehicleName *smithy.Schema
-
-var UpdateVehicleRequestItem_modelManifestArn *smithy.Schema
-
-var UpdateVehicleRequestItem_decoderManifestArn *smithy.Schema
-
-var UpdateVehicleRequestItem_attributes *smithy.Schema
-
-var UpdateVehicleRequestItem_attributeUpdateMode *smithy.Schema
-
-var UpdateVehicleRequestItem_stateTemplatesToAdd *smithy.Schema
-
-var UpdateVehicleRequestItem_stateTemplatesToRemove *smithy.Schema
-
-var UpdateVehicleRequestItem_stateTemplatesToUpdate *smithy.Schema
-
-var _updateVehicleRequestItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "updateVehicleRequestItems",
-}, smithy.ShapeTypeList, 1)
-var _updateVehicleRequestItems_member *smithy.Schema
-
-var UpdateVehicleResponseItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicleResponseItem",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateVehicleResponseItem_vehicleName *smithy.Schema
-
-var UpdateVehicleResponseItem_arn *smithy.Schema
-
-var _updateVehicleResponseItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "updateVehicleResponseItems",
-}, smithy.ShapeTypeList, 1)
-var _updateVehicleResponseItems_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var VehicleAssociationBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleAssociationBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var VehicleAssociationBehavior_CREATE_IOT_THING *smithy.Schema
-
-var VehicleAssociationBehavior_VALIDATE_IOT_THING_EXISTS *smithy.Schema
-
-var VehicleMiddleware = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleMiddleware",
-}, smithy.ShapeTypeStructure, 2)
-var VehicleMiddleware_name *smithy.Schema
-
-var VehicleMiddleware_protocolName *smithy.Schema
-
-var _VehicleMiddlewareName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleMiddlewareName",
-}, smithy.ShapeTypeString, 0)
-
-var VehicleMiddlewareProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleMiddlewareProtocol",
-}, smithy.ShapeTypeEnum, 1)
-var VehicleMiddlewareProtocol_ROS_2 *smithy.Schema
-
-var _vehicleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "vehicleName",
-}, smithy.ShapeTypeString, 0)
-
-var _vehicles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "vehicles",
-}, smithy.ShapeTypeList, 1)
-var _vehicles_member *smithy.Schema
-
-var VehicleState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleState",
-}, smithy.ShapeTypeEnum, 6)
-var VehicleState_CREATED *smithy.Schema
-
-var VehicleState_READY *smithy.Schema
-
-var VehicleState_HEALTHY *smithy.Schema
-
-var VehicleState_SUSPENDED *smithy.Schema
-
-var VehicleState_DELETING *smithy.Schema
-
-var VehicleState_READY_FOR_CHECKIN *smithy.Schema
-
-var VehicleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleStatus",
-}, smithy.ShapeTypeStructure, 3)
-var VehicleStatus_campaignName *smithy.Schema
-
-var VehicleStatus_vehicleName *smithy.Schema
-
-var VehicleStatus_status *smithy.Schema
-
-var _VehicleStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleStatusList",
-}, smithy.ShapeTypeList, 1)
-var _VehicleStatusList_member *smithy.Schema
-
-var _vehicleSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "vehicleSummaries",
-}, smithy.ShapeTypeList, 1)
-var _vehicleSummaries_member *smithy.Schema
-
-var VehicleSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "VehicleSummary",
-}, smithy.ShapeTypeStructure, 7)
-var VehicleSummary_vehicleName *smithy.Schema
-
-var VehicleSummary_arn *smithy.Schema
-
-var VehicleSummary_modelManifestArn *smithy.Schema
-
-var VehicleSummary_decoderManifestArn *smithy.Schema
-
-var VehicleSummary_creationTime *smithy.Schema
-
-var VehicleSummary_lastModificationTime *smithy.Schema
-
-var VehicleSummary_attributes *smithy.Schema
-
-var _wildcardSignalName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "wildcardSignalName",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateVehicleFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "AssociateVehicleFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateVehicleFleetRequest_vehicleName *smithy.Schema
-
-var AssociateVehicleFleetRequest_fleetId *smithy.Schema
-
-var AssociateVehicleFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "AssociateVehicleFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var BatchCreateVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchCreateVehicleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchCreateVehicleRequest_vehicles *smithy.Schema
-
-var BatchCreateVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchCreateVehicleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateVehicleResponse_vehicles *smithy.Schema
-
-var BatchCreateVehicleResponse_errors *smithy.Schema
-
-var BatchUpdateVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchUpdateVehicleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchUpdateVehicleRequest_vehicles *smithy.Schema
-
-var BatchUpdateVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "BatchUpdateVehicleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateVehicleResponse_vehicles *smithy.Schema
-
-var BatchUpdateVehicleResponse_errors *smithy.Schema
-
-var CreateCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateCampaignRequest",
-}, smithy.ShapeTypeStructure, 18)
-var CreateCampaignRequest_name *smithy.Schema
-
-var CreateCampaignRequest_description *smithy.Schema
-
-var CreateCampaignRequest_signalCatalogArn *smithy.Schema
-
-var CreateCampaignRequest_targetArn *smithy.Schema
-
-var CreateCampaignRequest_startTime *smithy.Schema
-
-var CreateCampaignRequest_expiryTime *smithy.Schema
-
-var CreateCampaignRequest_postTriggerCollectionDuration *smithy.Schema
-
-var CreateCampaignRequest_diagnosticsMode *smithy.Schema
-
-var CreateCampaignRequest_spoolingMode *smithy.Schema
-
-var CreateCampaignRequest_compression *smithy.Schema
-
-var CreateCampaignRequest_priority *smithy.Schema
-
-var CreateCampaignRequest_signalsToCollect *smithy.Schema
-
-var CreateCampaignRequest_collectionScheme *smithy.Schema
-
-var CreateCampaignRequest_dataExtraDimensions *smithy.Schema
-
-var CreateCampaignRequest_tags *smithy.Schema
-
-var CreateCampaignRequest_dataDestinationConfigs *smithy.Schema
-
-var CreateCampaignRequest_dataPartitions *smithy.Schema
-
-var CreateCampaignRequest_signalsToFetch *smithy.Schema
-
-var CreateCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateCampaignResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCampaignResponse_name *smithy.Schema
-
-var CreateCampaignResponse_arn *smithy.Schema
-
-var CreateDecoderManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateDecoderManifestRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDecoderManifestRequest_name *smithy.Schema
-
-var CreateDecoderManifestRequest_description *smithy.Schema
-
-var CreateDecoderManifestRequest_modelManifestArn *smithy.Schema
-
-var CreateDecoderManifestRequest_signalDecoders *smithy.Schema
-
-var CreateDecoderManifestRequest_networkInterfaces *smithy.Schema
-
-var CreateDecoderManifestRequest_defaultForUnmappedSignals *smithy.Schema
-
-var CreateDecoderManifestRequest_tags *smithy.Schema
-
-var CreateDecoderManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateDecoderManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateDecoderManifestResponse_name *smithy.Schema
-
-var CreateDecoderManifestResponse_arn *smithy.Schema
-
-var CreateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateFleetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateFleetRequest_fleetId *smithy.Schema
-
-var CreateFleetRequest_description *smithy.Schema
-
-var CreateFleetRequest_signalCatalogArn *smithy.Schema
-
-var CreateFleetRequest_tags *smithy.Schema
-
-var CreateFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateFleetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFleetResponse_id *smithy.Schema
-
-var CreateFleetResponse_arn *smithy.Schema
-
-var CreateModelManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateModelManifestRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateModelManifestRequest_name *smithy.Schema
-
-var CreateModelManifestRequest_description *smithy.Schema
-
-var CreateModelManifestRequest_nodes *smithy.Schema
-
-var CreateModelManifestRequest_signalCatalogArn *smithy.Schema
-
-var CreateModelManifestRequest_tags *smithy.Schema
-
-var CreateModelManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateModelManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateModelManifestResponse_name *smithy.Schema
-
-var CreateModelManifestResponse_arn *smithy.Schema
-
-var CreateSignalCatalogRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateSignalCatalogRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSignalCatalogRequest_name *smithy.Schema
-
-var CreateSignalCatalogRequest_description *smithy.Schema
-
-var CreateSignalCatalogRequest_nodes *smithy.Schema
-
-var CreateSignalCatalogRequest_tags *smithy.Schema
-
-var CreateSignalCatalogResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateSignalCatalogResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSignalCatalogResponse_name *smithy.Schema
-
-var CreateSignalCatalogResponse_arn *smithy.Schema
-
-var CreateStateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateStateTemplateRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateStateTemplateRequest_name *smithy.Schema
-
-var CreateStateTemplateRequest_description *smithy.Schema
-
-var CreateStateTemplateRequest_signalCatalogArn *smithy.Schema
-
-var CreateStateTemplateRequest_stateTemplateProperties *smithy.Schema
-
-var CreateStateTemplateRequest_dataExtraDimensions *smithy.Schema
-
-var CreateStateTemplateRequest_metadataExtraDimensions *smithy.Schema
-
-var CreateStateTemplateRequest_tags *smithy.Schema
-
-var CreateStateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateStateTemplateResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateStateTemplateResponse_name *smithy.Schema
-
-var CreateStateTemplateResponse_arn *smithy.Schema
-
-var CreateStateTemplateResponse_id *smithy.Schema
-
-var CreateVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicleRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVehicleRequest_vehicleName *smithy.Schema
-
-var CreateVehicleRequest_modelManifestArn *smithy.Schema
-
-var CreateVehicleRequest_decoderManifestArn *smithy.Schema
-
-var CreateVehicleRequest_attributes *smithy.Schema
-
-var CreateVehicleRequest_associationBehavior *smithy.Schema
-
-var CreateVehicleRequest_tags *smithy.Schema
-
-var CreateVehicleRequest_stateTemplates *smithy.Schema
-
-var CreateVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "CreateVehicleResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVehicleResponse_vehicleName *smithy.Schema
-
-var CreateVehicleResponse_arn *smithy.Schema
-
-var CreateVehicleResponse_thingArn *smithy.Schema
-
-var DeleteCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteCampaignRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCampaignRequest_name *smithy.Schema
-
-var DeleteCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteCampaignResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCampaignResponse_name *smithy.Schema
-
-var DeleteCampaignResponse_arn *smithy.Schema
-
-var DeleteDecoderManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteDecoderManifestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDecoderManifestRequest_name *smithy.Schema
-
-var DeleteDecoderManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteDecoderManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDecoderManifestResponse_name *smithy.Schema
-
-var DeleteDecoderManifestResponse_arn *smithy.Schema
-
-var DeleteFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteFleetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFleetRequest_fleetId *smithy.Schema
-
-var DeleteFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteFleetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFleetResponse_id *smithy.Schema
-
-var DeleteFleetResponse_arn *smithy.Schema
-
-var DeleteModelManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteModelManifestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteModelManifestRequest_name *smithy.Schema
-
-var DeleteModelManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteModelManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteModelManifestResponse_name *smithy.Schema
-
-var DeleteModelManifestResponse_arn *smithy.Schema
-
-var DeleteSignalCatalogRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteSignalCatalogRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSignalCatalogRequest_name *smithy.Schema
-
-var DeleteSignalCatalogResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteSignalCatalogResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSignalCatalogResponse_name *smithy.Schema
-
-var DeleteSignalCatalogResponse_arn *smithy.Schema
-
-var DeleteStateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteStateTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStateTemplateRequest_identifier *smithy.Schema
-
-var DeleteStateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteStateTemplateResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteStateTemplateResponse_name *smithy.Schema
-
-var DeleteStateTemplateResponse_arn *smithy.Schema
-
-var DeleteStateTemplateResponse_id *smithy.Schema
-
-var DeleteVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteVehicleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVehicleRequest_vehicleName *smithy.Schema
-
-var DeleteVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DeleteVehicleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVehicleResponse_vehicleName *smithy.Schema
-
-var DeleteVehicleResponse_arn *smithy.Schema
-
-var DisassociateVehicleFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DisassociateVehicleFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateVehicleFleetRequest_vehicleName *smithy.Schema
-
-var DisassociateVehicleFleetRequest_fleetId *smithy.Schema
-
-var DisassociateVehicleFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "DisassociateVehicleFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetCampaignRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCampaignRequest_name *smithy.Schema
-
-var GetCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetCampaignResponse",
-}, smithy.ShapeTypeStructure, 21)
-var GetCampaignResponse_name *smithy.Schema
-
-var GetCampaignResponse_arn *smithy.Schema
-
-var GetCampaignResponse_description *smithy.Schema
-
-var GetCampaignResponse_signalCatalogArn *smithy.Schema
-
-var GetCampaignResponse_targetArn *smithy.Schema
-
-var GetCampaignResponse_status *smithy.Schema
-
-var GetCampaignResponse_startTime *smithy.Schema
-
-var GetCampaignResponse_expiryTime *smithy.Schema
-
-var GetCampaignResponse_postTriggerCollectionDuration *smithy.Schema
-
-var GetCampaignResponse_diagnosticsMode *smithy.Schema
-
-var GetCampaignResponse_spoolingMode *smithy.Schema
-
-var GetCampaignResponse_compression *smithy.Schema
-
-var GetCampaignResponse_priority *smithy.Schema
-
-var GetCampaignResponse_signalsToCollect *smithy.Schema
-
-var GetCampaignResponse_collectionScheme *smithy.Schema
-
-var GetCampaignResponse_dataExtraDimensions *smithy.Schema
-
-var GetCampaignResponse_creationTime *smithy.Schema
-
-var GetCampaignResponse_lastModificationTime *smithy.Schema
-
-var GetCampaignResponse_dataDestinationConfigs *smithy.Schema
-
-var GetCampaignResponse_dataPartitions *smithy.Schema
-
-var GetCampaignResponse_signalsToFetch *smithy.Schema
-
-var GetDecoderManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetDecoderManifestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDecoderManifestRequest_name *smithy.Schema
-
-var GetDecoderManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetDecoderManifestResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetDecoderManifestResponse_name *smithy.Schema
-
-var GetDecoderManifestResponse_arn *smithy.Schema
-
-var GetDecoderManifestResponse_description *smithy.Schema
-
-var GetDecoderManifestResponse_modelManifestArn *smithy.Schema
-
-var GetDecoderManifestResponse_status *smithy.Schema
-
-var GetDecoderManifestResponse_creationTime *smithy.Schema
-
-var GetDecoderManifestResponse_lastModificationTime *smithy.Schema
-
-var GetDecoderManifestResponse_message *smithy.Schema
-
-var GetEncryptionConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetEncryptionConfigurationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetEncryptionConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetEncryptionConfigurationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetEncryptionConfigurationResponse_kmsKeyId *smithy.Schema
-
-var GetEncryptionConfigurationResponse_encryptionStatus *smithy.Schema
-
-var GetEncryptionConfigurationResponse_encryptionType *smithy.Schema
-
-var GetEncryptionConfigurationResponse_errorMessage *smithy.Schema
-
-var GetEncryptionConfigurationResponse_creationTime *smithy.Schema
-
-var GetEncryptionConfigurationResponse_lastModificationTime *smithy.Schema
-
-var GetFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetFleetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFleetRequest_fleetId *smithy.Schema
-
-var GetFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetFleetResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetFleetResponse_id *smithy.Schema
-
-var GetFleetResponse_arn *smithy.Schema
-
-var GetFleetResponse_description *smithy.Schema
-
-var GetFleetResponse_signalCatalogArn *smithy.Schema
-
-var GetFleetResponse_creationTime *smithy.Schema
-
-var GetFleetResponse_lastModificationTime *smithy.Schema
-
-var GetLoggingOptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetLoggingOptionsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetLoggingOptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetLoggingOptionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLoggingOptionsResponse_cloudWatchLogDelivery *smithy.Schema
-
-var GetModelManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetModelManifestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetModelManifestRequest_name *smithy.Schema
-
-var GetModelManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetModelManifestResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetModelManifestResponse_name *smithy.Schema
-
-var GetModelManifestResponse_arn *smithy.Schema
-
-var GetModelManifestResponse_description *smithy.Schema
-
-var GetModelManifestResponse_signalCatalogArn *smithy.Schema
-
-var GetModelManifestResponse_status *smithy.Schema
-
-var GetModelManifestResponse_creationTime *smithy.Schema
-
-var GetModelManifestResponse_lastModificationTime *smithy.Schema
-
-var GetRegisterAccountStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetRegisterAccountStatusRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetRegisterAccountStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetRegisterAccountStatusResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetRegisterAccountStatusResponse_customerAccountId *smithy.Schema
-
-var GetRegisterAccountStatusResponse_accountStatus *smithy.Schema
-
-var GetRegisterAccountStatusResponse_timestreamRegistrationResponse *smithy.Schema
-
-var GetRegisterAccountStatusResponse_iamRegistrationResponse *smithy.Schema
-
-var GetRegisterAccountStatusResponse_creationTime *smithy.Schema
-
-var GetRegisterAccountStatusResponse_lastModificationTime *smithy.Schema
-
-var GetSignalCatalogRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetSignalCatalogRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSignalCatalogRequest_name *smithy.Schema
-
-var GetSignalCatalogResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetSignalCatalogResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetSignalCatalogResponse_name *smithy.Schema
-
-var GetSignalCatalogResponse_arn *smithy.Schema
-
-var GetSignalCatalogResponse_description *smithy.Schema
-
-var GetSignalCatalogResponse_nodeCounts *smithy.Schema
-
-var GetSignalCatalogResponse_creationTime *smithy.Schema
-
-var GetSignalCatalogResponse_lastModificationTime *smithy.Schema
-
-var GetStateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetStateTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetStateTemplateRequest_identifier *smithy.Schema
-
-var GetStateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetStateTemplateResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetStateTemplateResponse_name *smithy.Schema
-
-var GetStateTemplateResponse_arn *smithy.Schema
-
-var GetStateTemplateResponse_description *smithy.Schema
-
-var GetStateTemplateResponse_signalCatalogArn *smithy.Schema
-
-var GetStateTemplateResponse_stateTemplateProperties *smithy.Schema
-
-var GetStateTemplateResponse_dataExtraDimensions *smithy.Schema
-
-var GetStateTemplateResponse_metadataExtraDimensions *smithy.Schema
-
-var GetStateTemplateResponse_creationTime *smithy.Schema
-
-var GetStateTemplateResponse_lastModificationTime *smithy.Schema
-
-var GetStateTemplateResponse_id *smithy.Schema
-
-var GetVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetVehicleRequest_vehicleName *smithy.Schema
-
-var GetVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicleResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetVehicleResponse_vehicleName *smithy.Schema
-
-var GetVehicleResponse_arn *smithy.Schema
-
-var GetVehicleResponse_modelManifestArn *smithy.Schema
-
-var GetVehicleResponse_decoderManifestArn *smithy.Schema
-
-var GetVehicleResponse_attributes *smithy.Schema
-
-var GetVehicleResponse_stateTemplates *smithy.Schema
-
-var GetVehicleResponse_creationTime *smithy.Schema
-
-var GetVehicleResponse_lastModificationTime *smithy.Schema
-
-var GetVehicleStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicleStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetVehicleStatusRequest_nextToken *smithy.Schema
-
-var GetVehicleStatusRequest_maxResults *smithy.Schema
-
-var GetVehicleStatusRequest_vehicleName *smithy.Schema
-
-var GetVehicleStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "GetVehicleStatusResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetVehicleStatusResponse_campaigns *smithy.Schema
-
-var GetVehicleStatusResponse_nextToken *smithy.Schema
-
-var ImportDecoderManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportDecoderManifestRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ImportDecoderManifestRequest_name *smithy.Schema
-
-var ImportDecoderManifestRequest_networkFileDefinitions *smithy.Schema
-
-var ImportDecoderManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportDecoderManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ImportDecoderManifestResponse_name *smithy.Schema
-
-var ImportDecoderManifestResponse_arn *smithy.Schema
-
-var ImportSignalCatalogRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportSignalCatalogRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ImportSignalCatalogRequest_name *smithy.Schema
-
-var ImportSignalCatalogRequest_description *smithy.Schema
-
-var ImportSignalCatalogRequest_vss *smithy.Schema
-
-var ImportSignalCatalogRequest_tags *smithy.Schema
-
-var ImportSignalCatalogResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ImportSignalCatalogResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ImportSignalCatalogResponse_name *smithy.Schema
-
-var ImportSignalCatalogResponse_arn *smithy.Schema
-
-var ListCampaignsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListCampaignsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCampaignsRequest_nextToken *smithy.Schema
-
-var ListCampaignsRequest_maxResults *smithy.Schema
-
-var ListCampaignsRequest_status *smithy.Schema
-
-var ListCampaignsRequest_listResponseScope *smithy.Schema
-
-var ListCampaignsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListCampaignsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCampaignsResponse_campaignSummaries *smithy.Schema
-
-var ListCampaignsResponse_nextToken *smithy.Schema
-
-var ListDecoderManifestNetworkInterfacesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestNetworkInterfacesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDecoderManifestNetworkInterfacesRequest_name *smithy.Schema
-
-var ListDecoderManifestNetworkInterfacesRequest_nextToken *smithy.Schema
-
-var ListDecoderManifestNetworkInterfacesRequest_maxResults *smithy.Schema
-
-var ListDecoderManifestNetworkInterfacesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestNetworkInterfacesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDecoderManifestNetworkInterfacesResponse_networkInterfaces *smithy.Schema
-
-var ListDecoderManifestNetworkInterfacesResponse_nextToken *smithy.Schema
-
-var ListDecoderManifestSignalsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestSignalsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDecoderManifestSignalsRequest_name *smithy.Schema
-
-var ListDecoderManifestSignalsRequest_nextToken *smithy.Schema
-
-var ListDecoderManifestSignalsRequest_maxResults *smithy.Schema
-
-var ListDecoderManifestSignalsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestSignalsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDecoderManifestSignalsResponse_signalDecoders *smithy.Schema
-
-var ListDecoderManifestSignalsResponse_nextToken *smithy.Schema
-
-var ListDecoderManifestsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListDecoderManifestsRequest_modelManifestArn *smithy.Schema
-
-var ListDecoderManifestsRequest_nextToken *smithy.Schema
-
-var ListDecoderManifestsRequest_maxResults *smithy.Schema
-
-var ListDecoderManifestsRequest_listResponseScope *smithy.Schema
-
-var ListDecoderManifestsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListDecoderManifestsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDecoderManifestsResponse_summaries *smithy.Schema
-
-var ListDecoderManifestsResponse_nextToken *smithy.Schema
-
-var ListFleetsForVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleetsForVehicleRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFleetsForVehicleRequest_vehicleName *smithy.Schema
-
-var ListFleetsForVehicleRequest_nextToken *smithy.Schema
-
-var ListFleetsForVehicleRequest_maxResults *smithy.Schema
-
-var ListFleetsForVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleetsForVehicleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetsForVehicleResponse_fleets *smithy.Schema
-
-var ListFleetsForVehicleResponse_nextToken *smithy.Schema
-
-var ListFleetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleetsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFleetsRequest_nextToken *smithy.Schema
-
-var ListFleetsRequest_maxResults *smithy.Schema
-
-var ListFleetsRequest_listResponseScope *smithy.Schema
-
-var ListFleetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListFleetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetsResponse_fleetSummaries *smithy.Schema
-
-var ListFleetsResponse_nextToken *smithy.Schema
-
-var ListModelManifestNodesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifestNodesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListModelManifestNodesRequest_name *smithy.Schema
-
-var ListModelManifestNodesRequest_nextToken *smithy.Schema
-
-var ListModelManifestNodesRequest_maxResults *smithy.Schema
-
-var ListModelManifestNodesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifestNodesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListModelManifestNodesResponse_nodes *smithy.Schema
-
-var ListModelManifestNodesResponse_nextToken *smithy.Schema
-
-var ListModelManifestsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifestsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListModelManifestsRequest_signalCatalogArn *smithy.Schema
-
-var ListModelManifestsRequest_nextToken *smithy.Schema
-
-var ListModelManifestsRequest_maxResults *smithy.Schema
-
-var ListModelManifestsRequest_listResponseScope *smithy.Schema
-
-var ListModelManifestsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListModelManifestsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListModelManifestsResponse_summaries *smithy.Schema
-
-var ListModelManifestsResponse_nextToken *smithy.Schema
-
-var ListSignalCatalogNodesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogNodesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSignalCatalogNodesRequest_name *smithy.Schema
-
-var ListSignalCatalogNodesRequest_nextToken *smithy.Schema
-
-var ListSignalCatalogNodesRequest_maxResults *smithy.Schema
-
-var ListSignalCatalogNodesRequest_signalNodeType *smithy.Schema
-
-var ListSignalCatalogNodesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogNodesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSignalCatalogNodesResponse_nodes *smithy.Schema
-
-var ListSignalCatalogNodesResponse_nextToken *smithy.Schema
-
-var ListSignalCatalogsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSignalCatalogsRequest_nextToken *smithy.Schema
-
-var ListSignalCatalogsRequest_maxResults *smithy.Schema
-
-var ListSignalCatalogsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListSignalCatalogsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSignalCatalogsResponse_summaries *smithy.Schema
-
-var ListSignalCatalogsResponse_nextToken *smithy.Schema
-
-var ListStateTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListStateTemplatesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListStateTemplatesRequest_nextToken *smithy.Schema
-
-var ListStateTemplatesRequest_maxResults *smithy.Schema
-
-var ListStateTemplatesRequest_listResponseScope *smithy.Schema
-
-var ListStateTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListStateTemplatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStateTemplatesResponse_summaries *smithy.Schema
-
-var ListStateTemplatesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListVehiclesInFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehiclesInFleetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListVehiclesInFleetRequest_fleetId *smithy.Schema
-
-var ListVehiclesInFleetRequest_nextToken *smithy.Schema
-
-var ListVehiclesInFleetRequest_maxResults *smithy.Schema
-
-var ListVehiclesInFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehiclesInFleetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVehiclesInFleetResponse_vehicles *smithy.Schema
-
-var ListVehiclesInFleetResponse_nextToken *smithy.Schema
-
-var ListVehiclesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehiclesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListVehiclesRequest_modelManifestArn *smithy.Schema
-
-var ListVehiclesRequest_attributeNames *smithy.Schema
-
-var ListVehiclesRequest_attributeValues *smithy.Schema
-
-var ListVehiclesRequest_nextToken *smithy.Schema
-
-var ListVehiclesRequest_maxResults *smithy.Schema
-
-var ListVehiclesRequest_listResponseScope *smithy.Schema
-
-var ListVehiclesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "ListVehiclesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVehiclesResponse_vehicleSummaries *smithy.Schema
-
-var ListVehiclesResponse_nextToken *smithy.Schema
-
-var PutEncryptionConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutEncryptionConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutEncryptionConfigurationRequest_kmsKeyId *smithy.Schema
-
-var PutEncryptionConfigurationRequest_encryptionType *smithy.Schema
-
-var PutEncryptionConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutEncryptionConfigurationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PutEncryptionConfigurationResponse_kmsKeyId *smithy.Schema
-
-var PutEncryptionConfigurationResponse_encryptionStatus *smithy.Schema
-
-var PutEncryptionConfigurationResponse_encryptionType *smithy.Schema
-
-var PutLoggingOptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutLoggingOptionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PutLoggingOptionsRequest_cloudWatchLogDelivery *smithy.Schema
-
-var PutLoggingOptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "PutLoggingOptionsResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var RegisterAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "RegisterAccountRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RegisterAccountRequest_timestreamResources *smithy.Schema
-
-var RegisterAccountRequest_iamResources *smithy.Schema
-
-var RegisterAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "RegisterAccountResponse",
-}, smithy.ShapeTypeStructure, 5)
-var RegisterAccountResponse_registerAccountStatus *smithy.Schema
-
-var RegisterAccountResponse_timestreamResources *smithy.Schema
-
-var RegisterAccountResponse_iamResources *smithy.Schema
-
-var RegisterAccountResponse_creationTime *smithy.Schema
-
-var RegisterAccountResponse_lastModificationTime *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateCampaignRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCampaignRequest_name *smithy.Schema
-
-var UpdateCampaignRequest_description *smithy.Schema
-
-var UpdateCampaignRequest_dataExtraDimensions *smithy.Schema
-
-var UpdateCampaignRequest_action *smithy.Schema
-
-var UpdateCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateCampaignResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateCampaignResponse_arn *smithy.Schema
-
-var UpdateCampaignResponse_name *smithy.Schema
-
-var UpdateCampaignResponse_status *smithy.Schema
-
-var UpdateDecoderManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateDecoderManifestRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateDecoderManifestRequest_name *smithy.Schema
-
-var UpdateDecoderManifestRequest_description *smithy.Schema
-
-var UpdateDecoderManifestRequest_signalDecodersToAdd *smithy.Schema
-
-var UpdateDecoderManifestRequest_signalDecodersToUpdate *smithy.Schema
-
-var UpdateDecoderManifestRequest_signalDecodersToRemove *smithy.Schema
-
-var UpdateDecoderManifestRequest_networkInterfacesToAdd *smithy.Schema
-
-var UpdateDecoderManifestRequest_networkInterfacesToUpdate *smithy.Schema
-
-var UpdateDecoderManifestRequest_networkInterfacesToRemove *smithy.Schema
-
-var UpdateDecoderManifestRequest_status *smithy.Schema
-
-var UpdateDecoderManifestRequest_defaultForUnmappedSignals *smithy.Schema
-
-var UpdateDecoderManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateDecoderManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateDecoderManifestResponse_name *smithy.Schema
-
-var UpdateDecoderManifestResponse_arn *smithy.Schema
-
-var UpdateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFleetRequest_fleetId *smithy.Schema
-
-var UpdateFleetRequest_description *smithy.Schema
-
-var UpdateFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateFleetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFleetResponse_id *smithy.Schema
-
-var UpdateFleetResponse_arn *smithy.Schema
-
-var UpdateModelManifestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateModelManifestRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateModelManifestRequest_name *smithy.Schema
-
-var UpdateModelManifestRequest_description *smithy.Schema
-
-var UpdateModelManifestRequest_nodesToAdd *smithy.Schema
-
-var UpdateModelManifestRequest_nodesToRemove *smithy.Schema
-
-var UpdateModelManifestRequest_status *smithy.Schema
-
-var UpdateModelManifestResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateModelManifestResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateModelManifestResponse_name *smithy.Schema
-
-var UpdateModelManifestResponse_arn *smithy.Schema
-
-var UpdateSignalCatalogRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateSignalCatalogRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateSignalCatalogRequest_name *smithy.Schema
-
-var UpdateSignalCatalogRequest_description *smithy.Schema
-
-var UpdateSignalCatalogRequest_nodesToAdd *smithy.Schema
-
-var UpdateSignalCatalogRequest_nodesToUpdate *smithy.Schema
-
-var UpdateSignalCatalogRequest_nodesToRemove *smithy.Schema
-
-var UpdateSignalCatalogResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateSignalCatalogResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSignalCatalogResponse_name *smithy.Schema
-
-var UpdateSignalCatalogResponse_arn *smithy.Schema
-
-var UpdateStateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateStateTemplateRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateStateTemplateRequest_identifier *smithy.Schema
-
-var UpdateStateTemplateRequest_description *smithy.Schema
-
-var UpdateStateTemplateRequest_stateTemplatePropertiesToAdd *smithy.Schema
-
-var UpdateStateTemplateRequest_stateTemplatePropertiesToRemove *smithy.Schema
-
-var UpdateStateTemplateRequest_dataExtraDimensions *smithy.Schema
-
-var UpdateStateTemplateRequest_metadataExtraDimensions *smithy.Schema
-
-var UpdateStateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateStateTemplateResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStateTemplateResponse_name *smithy.Schema
-
-var UpdateStateTemplateResponse_arn *smithy.Schema
-
-var UpdateStateTemplateResponse_id *smithy.Schema
-
-var UpdateVehicleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicleRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateVehicleRequest_vehicleName *smithy.Schema
-
-var UpdateVehicleRequest_modelManifestArn *smithy.Schema
-
-var UpdateVehicleRequest_decoderManifestArn *smithy.Schema
-
-var UpdateVehicleRequest_attributes *smithy.Schema
-
-var UpdateVehicleRequest_attributeUpdateMode *smithy.Schema
-
-var UpdateVehicleRequest_stateTemplatesToAdd *smithy.Schema
-
-var UpdateVehicleRequest_stateTemplatesToRemove *smithy.Schema
-
-var UpdateVehicleRequest_stateTemplatesToUpdate *smithy.Schema
-
-var UpdateVehicleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iotfleetwise",
-	Name:      "UpdateVehicleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateVehicleResponse_vehicleName *smithy.Schema
-
-var UpdateVehicleResponse_arn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _string)
-
-	NodeDataType_INT8 = NodeDataType.AddMember("INT8", smithyprelude.Unit)
-
-	NodeDataType_UINT8 = NodeDataType.AddMember("UINT8", smithyprelude.Unit)
-
-	NodeDataType_INT16 = NodeDataType.AddMember("INT16", smithyprelude.Unit)
-
-	NodeDataType_UINT16 = NodeDataType.AddMember("UINT16", smithyprelude.Unit)
-
-	NodeDataType_INT32 = NodeDataType.AddMember("INT32", smithyprelude.Unit)
-
-	NodeDataType_UINT32 = NodeDataType.AddMember("UINT32", smithyprelude.Unit)
-
-	NodeDataType_INT64 = NodeDataType.AddMember("INT64", smithyprelude.Unit)
-
-	NodeDataType_UINT64 = NodeDataType.AddMember("UINT64", smithyprelude.Unit)
-
-	NodeDataType_BOOLEAN = NodeDataType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	NodeDataType_FLOAT = NodeDataType.AddMember("FLOAT", smithyprelude.Unit)
-
-	NodeDataType_DOUBLE = NodeDataType.AddMember("DOUBLE", smithyprelude.Unit)
-
-	NodeDataType_STRING = NodeDataType.AddMember("STRING", smithyprelude.Unit)
-
-	NodeDataType_UNIX_TIMESTAMP = NodeDataType.AddMember("UNIX_TIMESTAMP", smithyprelude.Unit)
-
-	NodeDataType_INT8_ARRAY = NodeDataType.AddMember("INT8_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UINT8_ARRAY = NodeDataType.AddMember("UINT8_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_INT16_ARRAY = NodeDataType.AddMember("INT16_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UINT16_ARRAY = NodeDataType.AddMember("UINT16_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_INT32_ARRAY = NodeDataType.AddMember("INT32_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UINT32_ARRAY = NodeDataType.AddMember("UINT32_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_INT64_ARRAY = NodeDataType.AddMember("INT64_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UINT64_ARRAY = NodeDataType.AddMember("UINT64_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_BOOLEAN_ARRAY = NodeDataType.AddMember("BOOLEAN_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_FLOAT_ARRAY = NodeDataType.AddMember("FLOAT_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_DOUBLE_ARRAY = NodeDataType.AddMember("DOUBLE_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_STRING_ARRAY = NodeDataType.AddMember("STRING_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UNIX_TIMESTAMP_ARRAY = NodeDataType.AddMember("UNIX_TIMESTAMP_ARRAY", smithyprelude.Unit)
-
-	NodeDataType_UNKNOWN = NodeDataType.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	NodeDataType_STRUCT = NodeDataType.AddMember("STRUCT", smithyprelude.Unit)
-
-	NodeDataType_STRUCT_ARRAY = NodeDataType.AddMember("STRUCT_ARRAY", smithyprelude.Unit)
-
-	_listOfStrings_member = _listOfStrings.AddMember("member", _string)
-
-	Actuator_fullyQualifiedName = Actuator.AddMember("fullyQualifiedName", _string)
-
-	Actuator_dataType = Actuator.AddMember("dataType", NodeDataType)
-
-	Actuator_description = Actuator.AddMember("description", _description)
-
-	Actuator_unit = Actuator.AddMember("unit", _string)
-
-	Actuator_allowedValues = Actuator.AddMember("allowedValues", _listOfStrings)
-
-	Actuator_min = Actuator.AddMember("min", _double)
-
-	Actuator_max = Actuator.AddMember("max", _double)
-
-	Actuator_assignedValue = Actuator.AddMember("assignedValue", _string)
-
-	Actuator_deprecationMessage = Actuator.AddMember("deprecationMessage", _message)
-
-	Actuator_comment = Actuator.AddMember("comment", _message)
-
-	Actuator_structFullyQualifiedName = Actuator.AddMember("structFullyQualifiedName", _NodePath)
-
-	Attribute_fullyQualifiedName = Attribute.AddMember("fullyQualifiedName", _string)
-
-	Attribute_dataType = Attribute.AddMember("dataType", NodeDataType)
-
-	Attribute_description = Attribute.AddMember("description", _description)
-
-	Attribute_unit = Attribute.AddMember("unit", _string)
-
-	Attribute_allowedValues = Attribute.AddMember("allowedValues", _listOfStrings)
-
-	Attribute_min = Attribute.AddMember("min", _double)
-
-	Attribute_max = Attribute.AddMember("max", _double)
-
-	Attribute_assignedValue = Attribute.AddMember("assignedValue", _string)
-
-	Attribute_defaultValue = Attribute.AddMember("defaultValue", _string)
-
-	Attribute_deprecationMessage = Attribute.AddMember("deprecationMessage", _message)
-
-	Attribute_comment = Attribute.AddMember("comment", _message)
-
-	_attributeNamesList_member = _attributeNamesList.AddMember("member", _attributeName)
-
-	_attributesMap_key = _attributesMap.AddMember("key", _attributeName)
-
-	_attributesMap_value = _attributesMap.AddMember("value", _attributeValue)
-
-	_attributeValuesList_member = _attributeValuesList.AddMember("member", _attributeValue)
-
-	Branch_fullyQualifiedName = Branch.AddMember("fullyQualifiedName", _string)
-
-	Branch_description = Branch.AddMember("description", _description)
-
-	Branch_deprecationMessage = Branch.AddMember("deprecationMessage", _message)
-
-	Branch_comment = Branch.AddMember("comment", _message)
-
-	CampaignStatus_CREATING = CampaignStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	CampaignStatus_WAITING_FOR_APPROVAL = CampaignStatus.AddMember("WAITING_FOR_APPROVAL", smithyprelude.Unit)
-
-	CampaignStatus_RUNNING = CampaignStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	CampaignStatus_SUSPENDED = CampaignStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	CampaignSummary_arn = CampaignSummary.AddMember("arn", _campaignArn)
-
-	CampaignSummary_name = CampaignSummary.AddMember("name", _campaignName)
-
-	CampaignSummary_description = CampaignSummary.AddMember("description", _description)
-
-	CampaignSummary_signalCatalogArn = CampaignSummary.AddMember("signalCatalogArn", _arn)
-
-	CampaignSummary_targetArn = CampaignSummary.AddMember("targetArn", _arn)
-
-	CampaignSummary_status = CampaignSummary.AddMember("status", CampaignStatus)
-
-	CampaignSummary_creationTime = CampaignSummary.AddMember("creationTime", _timestamp)
-
-	CampaignSummary_lastModificationTime = CampaignSummary.AddMember("lastModificationTime", _timestamp)
-
-	_campaignSummaries_member = _campaignSummaries.AddMember("member", CampaignSummary)
-
-	_NetworkFilesList_member = _NetworkFilesList.AddMember("member", _NetworkFileBlob)
-
-	_ModelSignalsMap_key = _ModelSignalsMap.AddMember("key", _string)
-
-	_ModelSignalsMap_value = _ModelSignalsMap.AddMember("value", _string)
-
-	CanDbcDefinition_networkInterface = CanDbcDefinition.AddMember("networkInterface", _InterfaceId)
-
-	CanDbcDefinition_canDbcFiles = CanDbcDefinition.AddMember("canDbcFiles", _NetworkFilesList)
-
-	CanDbcDefinition_signalsMap = CanDbcDefinition.AddMember("signalsMap", _ModelSignalsMap)
-
-	CanInterface_name = CanInterface.AddMember("name", _CanInterfaceName)
-
-	CanInterface_protocolName = CanInterface.AddMember("protocolName", _ProtocolName)
-
-	CanInterface_protocolVersion = CanInterface.AddMember("protocolVersion", _ProtocolVersion)
-
-	SignalValueType_INTEGER = SignalValueType.AddMember("INTEGER", smithyprelude.Unit)
-
-	SignalValueType_FLOATING_POINT = SignalValueType.AddMember("FLOATING_POINT", smithyprelude.Unit)
-
-	CanSignal_messageId = CanSignal.AddMember("messageId", _nonNegativeInteger)
-
-	CanSignal_isBigEndian = CanSignal.AddMember("isBigEndian", smithyprelude.PrimitiveBoolean)
-
-	CanSignal_isSigned = CanSignal.AddMember("isSigned", smithyprelude.PrimitiveBoolean)
-
-	CanSignal_startBit = CanSignal.AddMember("startBit", _nonNegativeInteger)
-
-	CanSignal_offset = CanSignal.AddMember("offset", _double)
-
-	CanSignal_factor = CanSignal.AddMember("factor", _double)
-
-	CanSignal_length = CanSignal.AddMember("length", _nonNegativeInteger)
-
-	CanSignal_name = CanSignal.AddMember("name", _CanSignalName)
-
-	CanSignal_signalValueType = CanSignal.AddMember("signalValueType", SignalValueType)
-
-	LogType_OFF = LogType.AddMember("OFF", smithyprelude.Unit)
-
-	LogType_ERROR = LogType.AddMember("ERROR", smithyprelude.Unit)
-
-	CloudWatchLogDeliveryOptions_logType = CloudWatchLogDeliveryOptions.AddMember("logType", LogType)
-
-	CloudWatchLogDeliveryOptions_logGroupName = CloudWatchLogDeliveryOptions.AddMember("logGroupName", _CloudWatchLogGroupName)
-
-	TimeBasedCollectionScheme_periodMs = TimeBasedCollectionScheme.AddMember("periodMs", _collectionPeriodMs)
-
-	TriggerMode_ALWAYS = TriggerMode.AddMember("ALWAYS", smithyprelude.Unit)
-
-	TriggerMode_RISING_EDGE = TriggerMode.AddMember("RISING_EDGE", smithyprelude.Unit)
-
-	ConditionBasedCollectionScheme_expression = ConditionBasedCollectionScheme.AddMember("expression", _eventExpression)
-
-	ConditionBasedCollectionScheme_minimumTriggerIntervalMs = ConditionBasedCollectionScheme.AddMember("minimumTriggerIntervalMs", _uint32)
-
-	ConditionBasedCollectionScheme_triggerMode = ConditionBasedCollectionScheme.AddMember("triggerMode", TriggerMode)
-
-	ConditionBasedCollectionScheme_conditionLanguageVersion = ConditionBasedCollectionScheme.AddMember("conditionLanguageVersion", _languageVersion)
-
-	CollectionScheme_timeBasedCollectionScheme = CollectionScheme.AddMember("timeBasedCollectionScheme", TimeBasedCollectionScheme)
-
-	CollectionScheme_conditionBasedCollectionScheme = CollectionScheme.AddMember("conditionBasedCollectionScheme", ConditionBasedCollectionScheme)
-
-	Compression_OFF = Compression.AddMember("OFF", smithyprelude.Unit)
-
-	Compression_SNAPPY = Compression.AddMember("SNAPPY", smithyprelude.Unit)
-
-	ConditionBasedSignalFetchConfig_conditionExpression = ConditionBasedSignalFetchConfig.AddMember("conditionExpression", _fetchConfigEventExpression)
-
-	ConditionBasedSignalFetchConfig_triggerMode = ConditionBasedSignalFetchConfig.AddMember("triggerMode", TriggerMode)
-
-	ConflictException_message = ConflictException.AddMember("message", _string)
-
-	ConflictException_resource = ConflictException.AddMember("resource", _string)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", _string)
-
-	CreateVehicleError_vehicleName = CreateVehicleError.AddMember("vehicleName", _vehicleName)
-
-	CreateVehicleError_code = CreateVehicleError.AddMember("code", _string)
-
-	CreateVehicleError_message = CreateVehicleError.AddMember("message", _string)
-
-	_createVehicleErrors_member = _createVehicleErrors.AddMember("member", CreateVehicleError)
-
-	VehicleAssociationBehavior_CREATE_IOT_THING = VehicleAssociationBehavior.AddMember("CREATE_IOT_THING", smithyprelude.Unit)
-
-	VehicleAssociationBehavior_VALIDATE_IOT_THING_EXISTS = VehicleAssociationBehavior.AddMember("VALIDATE_IOT_THING_EXISTS", smithyprelude.Unit)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TimeUnit_MILLISECOND = TimeUnit.AddMember("MILLISECOND", smithyprelude.Unit)
-
-	TimeUnit_SECOND = TimeUnit.AddMember("SECOND", smithyprelude.Unit)
-
-	TimeUnit_MINUTE = TimeUnit.AddMember("MINUTE", smithyprelude.Unit)
-
-	TimeUnit_HOUR = TimeUnit.AddMember("HOUR", smithyprelude.Unit)
-
-	TimePeriod_unit = TimePeriod.AddMember("unit", TimeUnit)
-
-	TimePeriod_value = TimePeriod.AddMember("value", _positiveInteger)
-
-	PeriodicStateTemplateUpdateStrategy_stateTemplateUpdateRate = PeriodicStateTemplateUpdateStrategy.AddMember("stateTemplateUpdateRate", TimePeriod)
-
-	StateTemplateUpdateStrategy_periodic = StateTemplateUpdateStrategy.AddMember("periodic", PeriodicStateTemplateUpdateStrategy)
-
-	StateTemplateUpdateStrategy_onChange = StateTemplateUpdateStrategy.AddMember("onChange", OnChangeStateTemplateUpdateStrategy)
-
-	StateTemplateAssociation_identifier = StateTemplateAssociation.AddMember("identifier", _ResourceIdentifier)
-
-	StateTemplateAssociation_stateTemplateUpdateStrategy = StateTemplateAssociation.AddMember("stateTemplateUpdateStrategy", StateTemplateUpdateStrategy)
-
-	_StateTemplateAssociations_member = _StateTemplateAssociations.AddMember("member", StateTemplateAssociation)
-
-	CreateVehicleRequestItem_vehicleName = CreateVehicleRequestItem.AddMember("vehicleName", _vehicleName)
-
-	CreateVehicleRequestItem_modelManifestArn = CreateVehicleRequestItem.AddMember("modelManifestArn", _arn)
-
-	CreateVehicleRequestItem_decoderManifestArn = CreateVehicleRequestItem.AddMember("decoderManifestArn", _arn)
-
-	CreateVehicleRequestItem_attributes = CreateVehicleRequestItem.AddMember("attributes", _attributesMap)
-
-	CreateVehicleRequestItem_associationBehavior = CreateVehicleRequestItem.AddMember("associationBehavior", VehicleAssociationBehavior)
-
-	CreateVehicleRequestItem_tags = CreateVehicleRequestItem.AddMember("tags", _TagList)
-
-	CreateVehicleRequestItem_stateTemplates = CreateVehicleRequestItem.AddMember("stateTemplates", _StateTemplateAssociations)
-
-	_createVehicleRequestItems_member = _createVehicleRequestItems.AddMember("member", CreateVehicleRequestItem)
-
-	CreateVehicleResponseItem_vehicleName = CreateVehicleResponseItem.AddMember("vehicleName", _vehicleName)
-
-	CreateVehicleResponseItem_arn = CreateVehicleResponseItem.AddMember("arn", _arn)
-
-	CreateVehicleResponseItem_thingArn = CreateVehicleResponseItem.AddMember("thingArn", _arn)
-
-	_createVehicleResponses_member = _createVehicleResponses.AddMember("member", CreateVehicleResponseItem)
-
-	CustomDecodingInterface_name = CustomDecodingInterface.AddMember("name", _CustomDecodingSignalInterfaceName)
-
-	CustomDecodingSignal_id = CustomDecodingSignal.AddMember("id", _CustomDecodingId)
-
-	NodeDataEncoding_BINARY = NodeDataEncoding.AddMember("BINARY", smithyprelude.Unit)
-
-	NodeDataEncoding_TYPED = NodeDataEncoding.AddMember("TYPED", smithyprelude.Unit)
-
-	CustomProperty_fullyQualifiedName = CustomProperty.AddMember("fullyQualifiedName", _string)
-
-	CustomProperty_dataType = CustomProperty.AddMember("dataType", NodeDataType)
-
-	CustomProperty_dataEncoding = CustomProperty.AddMember("dataEncoding", NodeDataEncoding)
-
-	CustomProperty_description = CustomProperty.AddMember("description", _description)
-
-	CustomProperty_deprecationMessage = CustomProperty.AddMember("deprecationMessage", _message)
-
-	CustomProperty_comment = CustomProperty.AddMember("comment", _message)
-
-	CustomProperty_structFullyQualifiedName = CustomProperty.AddMember("structFullyQualifiedName", _NodePath)
-
-	CustomStruct_fullyQualifiedName = CustomStruct.AddMember("fullyQualifiedName", _string)
-
-	CustomStruct_description = CustomStruct.AddMember("description", _description)
-
-	CustomStruct_deprecationMessage = CustomStruct.AddMember("deprecationMessage", _message)
-
-	CustomStruct_comment = CustomStruct.AddMember("comment", _message)
-
-	DataFormat_JSON = DataFormat.AddMember("JSON", smithyprelude.Unit)
-
-	DataFormat_PARQUET = DataFormat.AddMember("PARQUET", smithyprelude.Unit)
-
-	StorageCompressionFormat_NONE = StorageCompressionFormat.AddMember("NONE", smithyprelude.Unit)
-
-	StorageCompressionFormat_GZIP = StorageCompressionFormat.AddMember("GZIP", smithyprelude.Unit)
-
-	S3Config_bucketArn = S3Config.AddMember("bucketArn", _S3BucketArn)
-
-	S3Config_dataFormat = S3Config.AddMember("dataFormat", DataFormat)
-
-	S3Config_storageCompressionFormat = S3Config.AddMember("storageCompressionFormat", StorageCompressionFormat)
-
-	S3Config_prefix = S3Config.AddMember("prefix", _Prefix)
-
-	TimestreamConfig_timestreamTableArn = TimestreamConfig.AddMember("timestreamTableArn", _TimestreamTableArn)
-
-	TimestreamConfig_executionRoleArn = TimestreamConfig.AddMember("executionRoleArn", _IAMRoleArn)
-
-	MqttTopicConfig_mqttTopicArn = MqttTopicConfig.AddMember("mqttTopicArn", _MqttTopicArn)
-
-	MqttTopicConfig_executionRoleArn = MqttTopicConfig.AddMember("executionRoleArn", _IAMRoleArn)
-
-	DataDestinationConfig_s3Config = DataDestinationConfig.AddMember("s3Config", S3Config)
-
-	DataDestinationConfig_timestreamConfig = DataDestinationConfig.AddMember("timestreamConfig", TimestreamConfig)
-
-	DataDestinationConfig_mqttTopicConfig = DataDestinationConfig.AddMember("mqttTopicConfig", MqttTopicConfig)
-
-	_DataDestinationConfigs_member = _DataDestinationConfigs.AddMember("member", DataDestinationConfig)
-
-	_DataExtraDimensionNodePathList_member = _DataExtraDimensionNodePathList.AddMember("member", _NodePath)
-
-	StorageMaximumSizeUnit_MB = StorageMaximumSizeUnit.AddMember("MB", smithyprelude.Unit)
-
-	StorageMaximumSizeUnit_GB = StorageMaximumSizeUnit.AddMember("GB", smithyprelude.Unit)
-
-	StorageMaximumSizeUnit_TB = StorageMaximumSizeUnit.AddMember("TB", smithyprelude.Unit)
-
-	StorageMaximumSize_unit = StorageMaximumSize.AddMember("unit", StorageMaximumSizeUnit)
-
-	StorageMaximumSize_value = StorageMaximumSize.AddMember("value", _StorageMaximumSizeValue)
-
-	StorageMinimumTimeToLiveUnit_HOURS = StorageMinimumTimeToLiveUnit.AddMember("HOURS", smithyprelude.Unit)
-
-	StorageMinimumTimeToLiveUnit_DAYS = StorageMinimumTimeToLiveUnit.AddMember("DAYS", smithyprelude.Unit)
-
-	StorageMinimumTimeToLiveUnit_WEEKS = StorageMinimumTimeToLiveUnit.AddMember("WEEKS", smithyprelude.Unit)
-
-	StorageMinimumTimeToLive_unit = StorageMinimumTimeToLive.AddMember("unit", StorageMinimumTimeToLiveUnit)
-
-	StorageMinimumTimeToLive_value = StorageMinimumTimeToLive.AddMember("value", _StorageMinimumTimeToLiveValue)
-
-	DataPartitionStorageOptions_maximumSize = DataPartitionStorageOptions.AddMember("maximumSize", StorageMaximumSize)
-
-	DataPartitionStorageOptions_storageLocation = DataPartitionStorageOptions.AddMember("storageLocation", _StorageLocation)
-
-	DataPartitionStorageOptions_minimumTimeToLive = DataPartitionStorageOptions.AddMember("minimumTimeToLive", StorageMinimumTimeToLive)
-
-	DataPartitionUploadOptions_expression = DataPartitionUploadOptions.AddMember("expression", _eventExpression)
-
-	DataPartitionUploadOptions_conditionLanguageVersion = DataPartitionUploadOptions.AddMember("conditionLanguageVersion", _languageVersion)
-
-	DataPartition_id = DataPartition.AddMember("id", _DataPartitionId)
-
-	DataPartition_storageOptions = DataPartition.AddMember("storageOptions", DataPartitionStorageOptions)
-
-	DataPartition_uploadOptions = DataPartition.AddMember("uploadOptions", DataPartitionUploadOptions)
-
-	_DataPartitions_member = _DataPartitions.AddMember("member", DataPartition)
-
-	ManifestStatus_ACTIVE = ManifestStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ManifestStatus_DRAFT = ManifestStatus.AddMember("DRAFT", smithyprelude.Unit)
-
-	ManifestStatus_INVALID = ManifestStatus.AddMember("INVALID", smithyprelude.Unit)
-
-	ManifestStatus_VALIDATING = ManifestStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	DecoderManifestSummary_name = DecoderManifestSummary.AddMember("name", _string)
-
-	DecoderManifestSummary_arn = DecoderManifestSummary.AddMember("arn", _arn)
-
-	DecoderManifestSummary_modelManifestArn = DecoderManifestSummary.AddMember("modelManifestArn", _arn)
-
-	DecoderManifestSummary_description = DecoderManifestSummary.AddMember("description", _description)
-
-	DecoderManifestSummary_status = DecoderManifestSummary.AddMember("status", ManifestStatus)
-
-	DecoderManifestSummary_creationTime = DecoderManifestSummary.AddMember("creationTime", _timestamp)
-
-	DecoderManifestSummary_lastModificationTime = DecoderManifestSummary.AddMember("lastModificationTime", _timestamp)
-
-	DecoderManifestSummary_message = DecoderManifestSummary.AddMember("message", _message)
-
-	_decoderManifestSummaries_member = _decoderManifestSummaries.AddMember("member", DecoderManifestSummary)
-
-	SignalDecoderFailureReason_DUPLICATE_SIGNAL = SignalDecoderFailureReason.AddMember("DUPLICATE_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_CONFLICTING_SIGNAL = SignalDecoderFailureReason.AddMember("CONFLICTING_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_SIGNAL_TO_ADD_ALREADY_EXISTS = SignalDecoderFailureReason.AddMember("SIGNAL_TO_ADD_ALREADY_EXISTS", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_SIGNAL_NOT_ASSOCIATED_WITH_NETWORK_INTERFACE = SignalDecoderFailureReason.AddMember("SIGNAL_NOT_ASSOCIATED_WITH_NETWORK_INTERFACE", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_NETWORK_INTERFACE_TYPE_INCOMPATIBLE_WITH_SIGNAL_DECODER_TYPE = SignalDecoderFailureReason.AddMember("NETWORK_INTERFACE_TYPE_INCOMPATIBLE_WITH_SIGNAL_DECODER_TYPE", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_SIGNAL_NOT_IN_MODEL = SignalDecoderFailureReason.AddMember("SIGNAL_NOT_IN_MODEL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_CAN_SIGNAL_INFO_IS_NULL = SignalDecoderFailureReason.AddMember("CAN_SIGNAL_INFO_IS_NULL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_OBD_SIGNAL_INFO_IS_NULL = SignalDecoderFailureReason.AddMember("OBD_SIGNAL_INFO_IS_NULL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_NO_DECODER_INFO_FOR_SIGNAL_IN_MODEL = SignalDecoderFailureReason.AddMember("NO_DECODER_INFO_FOR_SIGNAL_IN_MODEL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_MESSAGE_SIGNAL_INFO_IS_NULL = SignalDecoderFailureReason.AddMember("MESSAGE_SIGNAL_INFO_IS_NULL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_SIGNAL_DECODER_TYPE_INCOMPATIBLE_WITH_MESSAGE_SIGNAL_TYPE = SignalDecoderFailureReason.AddMember("SIGNAL_DECODER_TYPE_INCOMPATIBLE_WITH_MESSAGE_SIGNAL_TYPE", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_STRUCT_SIZE_MISMATCH = SignalDecoderFailureReason.AddMember("STRUCT_SIZE_MISMATCH", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_NO_SIGNAL_IN_CATALOG_FOR_DECODER_SIGNAL = SignalDecoderFailureReason.AddMember("NO_SIGNAL_IN_CATALOG_FOR_DECODER_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_SIGNAL_DECODER_INCOMPATIBLE_WITH_SIGNAL_CATALOG = SignalDecoderFailureReason.AddMember("SIGNAL_DECODER_INCOMPATIBLE_WITH_SIGNAL_CATALOG", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_EMPTY_MESSAGE_SIGNAL = SignalDecoderFailureReason.AddMember("EMPTY_MESSAGE_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderFailureReason_CUSTOM_DECODING_SIGNAL_INFO_IS_NULL = SignalDecoderFailureReason.AddMember("CUSTOM_DECODING_SIGNAL_INFO_IS_NULL", smithyprelude.Unit)
-
-	InvalidSignalDecoder_name = InvalidSignalDecoder.AddMember("name", _FullyQualifiedName)
-
-	InvalidSignalDecoder_reason = InvalidSignalDecoder.AddMember("reason", SignalDecoderFailureReason)
-
-	InvalidSignalDecoder_hint = InvalidSignalDecoder.AddMember("hint", _message)
-
-	_InvalidSignalDecoders_member = _InvalidSignalDecoders.AddMember("member", InvalidSignalDecoder)
-
-	NetworkInterfaceFailureReason_DUPLICATE_INTERFACE = NetworkInterfaceFailureReason.AddMember("DUPLICATE_INTERFACE", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_CONFLICTING_NETWORK_INTERFACE = NetworkInterfaceFailureReason.AddMember("CONFLICTING_NETWORK_INTERFACE", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS = NetworkInterfaceFailureReason.AddMember("NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_CAN_NETWORK_INTERFACE_INFO_IS_NULL = NetworkInterfaceFailureReason.AddMember("CAN_NETWORK_INTERFACE_INFO_IS_NULL", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_OBD_NETWORK_INTERFACE_INFO_IS_NULL = NetworkInterfaceFailureReason.AddMember("OBD_NETWORK_INTERFACE_INFO_IS_NULL", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_REMOVE_ASSOCIATED_WITH_SIGNALS = NetworkInterfaceFailureReason.AddMember("NETWORK_INTERFACE_TO_REMOVE_ASSOCIATED_WITH_SIGNALS", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_VEHICLE_MIDDLEWARE_NETWORK_INTERFACE_INFO_IS_NULL = NetworkInterfaceFailureReason.AddMember("VEHICLE_MIDDLEWARE_NETWORK_INTERFACE_INFO_IS_NULL", smithyprelude.Unit)
-
-	NetworkInterfaceFailureReason_CUSTOM_DECODING_SIGNAL_NETWORK_INTERFACE_INFO_IS_NULL = NetworkInterfaceFailureReason.AddMember("CUSTOM_DECODING_SIGNAL_NETWORK_INTERFACE_INFO_IS_NULL", smithyprelude.Unit)
-
-	InvalidNetworkInterface_interfaceId = InvalidNetworkInterface.AddMember("interfaceId", _InterfaceId)
-
-	InvalidNetworkInterface_reason = InvalidNetworkInterface.AddMember("reason", NetworkInterfaceFailureReason)
-
-	_InvalidNetworkInterfaces_member = _InvalidNetworkInterfaces.AddMember("member", InvalidNetworkInterface)
-
-	DecoderManifestValidationException_invalidSignals = DecoderManifestValidationException.AddMember("invalidSignals", _InvalidSignalDecoders)
-
-	DecoderManifestValidationException_invalidNetworkInterfaces = DecoderManifestValidationException.AddMember("invalidNetworkInterfaces", _InvalidNetworkInterfaces)
-
-	DecoderManifestValidationException_message = DecoderManifestValidationException.AddMember("message", _string)
-
-	DefaultForUnmappedSignalsType_CUSTOM_DECODING = DefaultForUnmappedSignalsType.AddMember("CUSTOM_DECODING", smithyprelude.Unit)
-
-	DiagnosticsMode_OFF = DiagnosticsMode.AddMember("OFF", smithyprelude.Unit)
-
-	DiagnosticsMode_SEND_ACTIVE_DTCS = DiagnosticsMode.AddMember("SEND_ACTIVE_DTCS", smithyprelude.Unit)
-
-	EncryptionStatus_PENDING = EncryptionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	EncryptionStatus_SUCCESS = EncryptionStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	EncryptionStatus_FAILURE = EncryptionStatus.AddMember("FAILURE", smithyprelude.Unit)
-
-	EncryptionType_KMS_BASED_ENCRYPTION = EncryptionType.AddMember("KMS_BASED_ENCRYPTION", smithyprelude.Unit)
-
-	EncryptionType_FLEETWISE_DEFAULT_ENCRYPTION = EncryptionType.AddMember("FLEETWISE_DEFAULT_ENCRYPTION", smithyprelude.Unit)
-
-	_EventExpressionList_member = _EventExpressionList.AddMember("member", _actionEventExpression)
-
-	_fleets_member = _fleets.AddMember("member", _fleetId)
-
-	FleetSummary_id = FleetSummary.AddMember("id", _fleetId)
-
-	FleetSummary_arn = FleetSummary.AddMember("arn", _arn)
-
-	FleetSummary_description = FleetSummary.AddMember("description", _description)
-
-	FleetSummary_signalCatalogArn = FleetSummary.AddMember("signalCatalogArn", _arn)
-
-	FleetSummary_creationTime = FleetSummary.AddMember("creationTime", _timestamp)
-
-	FleetSummary_lastModificationTime = FleetSummary.AddMember("lastModificationTime", _timestamp)
-
-	_fleetSummaries_member = _fleetSummaries.AddMember("member", FleetSummary)
-
-	FormattedVss_vssJson = FormattedVss.AddMember("vssJson", smithyprelude.String)
-
-	_Fqns_member = _Fqns.AddMember("member", _FullyQualifiedName)
-
-	RegistrationStatus_REGISTRATION_PENDING = RegistrationStatus.AddMember("REGISTRATION_PENDING", smithyprelude.Unit)
-
-	RegistrationStatus_REGISTRATION_SUCCESS = RegistrationStatus.AddMember("REGISTRATION_SUCCESS", smithyprelude.Unit)
-
-	RegistrationStatus_REGISTRATION_FAILURE = RegistrationStatus.AddMember("REGISTRATION_FAILURE", smithyprelude.Unit)
-
-	IamRegistrationResponse_roleArn = IamRegistrationResponse.AddMember("roleArn", _arn)
-
-	IamRegistrationResponse_registrationStatus = IamRegistrationResponse.AddMember("registrationStatus", RegistrationStatus)
-
-	IamRegistrationResponse_errorMessage = IamRegistrationResponse.AddMember("errorMessage", _errorMessage)
-
-	IamResources_roleArn = IamResources.AddMember("roleArn", _IAMRoleArn)
-
-	_InterfaceIds_member = _InterfaceIds.AddMember("member", _InterfaceId)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _string)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	Sensor_fullyQualifiedName = Sensor.AddMember("fullyQualifiedName", _string)
-
-	Sensor_dataType = Sensor.AddMember("dataType", NodeDataType)
-
-	Sensor_description = Sensor.AddMember("description", _description)
-
-	Sensor_unit = Sensor.AddMember("unit", _string)
-
-	Sensor_allowedValues = Sensor.AddMember("allowedValues", _listOfStrings)
-
-	Sensor_min = Sensor.AddMember("min", _double)
-
-	Sensor_max = Sensor.AddMember("max", _double)
-
-	Sensor_deprecationMessage = Sensor.AddMember("deprecationMessage", _message)
-
-	Sensor_comment = Sensor.AddMember("comment", _message)
-
-	Sensor_structFullyQualifiedName = Sensor.AddMember("structFullyQualifiedName", _NodePath)
-
-	Node_branch = Node.AddMember("branch", Branch)
-
-	Node_sensor = Node.AddMember("sensor", Sensor)
-
-	Node_actuator = Node.AddMember("actuator", Actuator)
-
-	Node_attribute = Node.AddMember("attribute", Attribute)
-
-	Node_struct = Node.AddMember("struct", CustomStruct)
-
-	Node_property = Node.AddMember("property", CustomProperty)
-
-	_Nodes_member = _Nodes.AddMember("member", Node)
-
-	InvalidNodeException_invalidNodes = InvalidNodeException.AddMember("invalidNodes", _Nodes)
-
-	InvalidNodeException_reason = InvalidNodeException.AddMember("reason", _string)
-
-	InvalidNodeException_message = InvalidNodeException.AddMember("message", _string)
-
-	InvalidSignal_name = InvalidSignal.AddMember("name", _FullyQualifiedName)
-
-	InvalidSignal_reason = InvalidSignal.AddMember("reason", _string)
-
-	_InvalidSignals_member = _InvalidSignals.AddMember("member", InvalidSignal)
-
-	InvalidSignalsException_message = InvalidSignalsException.AddMember("message", _string)
-
-	InvalidSignalsException_invalidSignals = InvalidSignalsException.AddMember("invalidSignals", _InvalidSignals)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _string)
-
-	LimitExceededException_resourceId = LimitExceededException.AddMember("resourceId", _string)
-
-	LimitExceededException_resourceType = LimitExceededException.AddMember("resourceType", _string)
-
-	ListResponseScope_METADATA_ONLY = ListResponseScope.AddMember("METADATA_ONLY", smithyprelude.Unit)
-
-	ROS2PrimitiveType_BOOL = ROS2PrimitiveType.AddMember("BOOL", smithyprelude.Unit)
-
-	ROS2PrimitiveType_BYTE = ROS2PrimitiveType.AddMember("BYTE", smithyprelude.Unit)
-
-	ROS2PrimitiveType_CHAR = ROS2PrimitiveType.AddMember("CHAR", smithyprelude.Unit)
-
-	ROS2PrimitiveType_FLOAT32 = ROS2PrimitiveType.AddMember("FLOAT32", smithyprelude.Unit)
-
-	ROS2PrimitiveType_FLOAT64 = ROS2PrimitiveType.AddMember("FLOAT64", smithyprelude.Unit)
-
-	ROS2PrimitiveType_INT8 = ROS2PrimitiveType.AddMember("INT8", smithyprelude.Unit)
-
-	ROS2PrimitiveType_UINT8 = ROS2PrimitiveType.AddMember("UINT8", smithyprelude.Unit)
-
-	ROS2PrimitiveType_INT16 = ROS2PrimitiveType.AddMember("INT16", smithyprelude.Unit)
-
-	ROS2PrimitiveType_UINT16 = ROS2PrimitiveType.AddMember("UINT16", smithyprelude.Unit)
-
-	ROS2PrimitiveType_INT32 = ROS2PrimitiveType.AddMember("INT32", smithyprelude.Unit)
-
-	ROS2PrimitiveType_UINT32 = ROS2PrimitiveType.AddMember("UINT32", smithyprelude.Unit)
-
-	ROS2PrimitiveType_INT64 = ROS2PrimitiveType.AddMember("INT64", smithyprelude.Unit)
-
-	ROS2PrimitiveType_UINT64 = ROS2PrimitiveType.AddMember("UINT64", smithyprelude.Unit)
-
-	ROS2PrimitiveType_STRING = ROS2PrimitiveType.AddMember("STRING", smithyprelude.Unit)
-
-	ROS2PrimitiveType_WSTRING = ROS2PrimitiveType.AddMember("WSTRING", smithyprelude.Unit)
-
-	ROS2PrimitiveMessageDefinition_primitiveType = ROS2PrimitiveMessageDefinition.AddMember("primitiveType", ROS2PrimitiveType)
-
-	ROS2PrimitiveMessageDefinition_offset = ROS2PrimitiveMessageDefinition.AddMember("offset", _double)
-
-	ROS2PrimitiveMessageDefinition_scaling = ROS2PrimitiveMessageDefinition.AddMember("scaling", _double)
-
-	ROS2PrimitiveMessageDefinition_upperBound = ROS2PrimitiveMessageDefinition.AddMember("upperBound", _maxStringSize)
-
-	PrimitiveMessageDefinition_ros2PrimitiveMessageDefinition = PrimitiveMessageDefinition.AddMember("ros2PrimitiveMessageDefinition", ROS2PrimitiveMessageDefinition)
-
-	StructuredMessageListType_FIXED_CAPACITY = StructuredMessageListType.AddMember("FIXED_CAPACITY", smithyprelude.Unit)
-
-	StructuredMessageListType_DYNAMIC_UNBOUNDED_CAPACITY = StructuredMessageListType.AddMember("DYNAMIC_UNBOUNDED_CAPACITY", smithyprelude.Unit)
-
-	StructuredMessageListType_DYNAMIC_BOUNDED_CAPACITY = StructuredMessageListType.AddMember("DYNAMIC_BOUNDED_CAPACITY", smithyprelude.Unit)
-
-	StructuredMessageListDefinition_name = StructuredMessageListDefinition.AddMember("name", _StructureMessageName)
-
-	StructuredMessageListDefinition_memberType = StructuredMessageListDefinition.AddMember("memberType", StructuredMessage)
-
-	StructuredMessageListDefinition_listType = StructuredMessageListDefinition.AddMember("listType", StructuredMessageListType)
-
-	StructuredMessageListDefinition_capacity = StructuredMessageListDefinition.AddMember("capacity", _nonNegativeInteger)
-
-	StructuredMessageFieldNameAndDataTypePair_fieldName = StructuredMessageFieldNameAndDataTypePair.AddMember("fieldName", _StructureMessageName)
-
-	StructuredMessageFieldNameAndDataTypePair_dataType = StructuredMessageFieldNameAndDataTypePair.AddMember("dataType", StructuredMessage)
-
-	_StructuredMessageDefinition_member = _StructuredMessageDefinition.AddMember("member", StructuredMessageFieldNameAndDataTypePair)
-
-	StructuredMessage_primitiveMessageDefinition = StructuredMessage.AddMember("primitiveMessageDefinition", PrimitiveMessageDefinition)
-
-	StructuredMessage_structuredMessageListDefinition = StructuredMessage.AddMember("structuredMessageListDefinition", StructuredMessageListDefinition)
-
-	StructuredMessage_structuredMessageDefinition = StructuredMessage.AddMember("structuredMessageDefinition", _StructuredMessageDefinition)
-
-	MessageSignal_topicName = MessageSignal.AddMember("topicName", _TopicName)
-
-	MessageSignal_structuredMessage = MessageSignal.AddMember("structuredMessage", StructuredMessage)
-
-	ModelManifestSummary_name = ModelManifestSummary.AddMember("name", _string)
-
-	ModelManifestSummary_arn = ModelManifestSummary.AddMember("arn", _arn)
-
-	ModelManifestSummary_signalCatalogArn = ModelManifestSummary.AddMember("signalCatalogArn", _arn)
-
-	ModelManifestSummary_description = ModelManifestSummary.AddMember("description", _description)
-
-	ModelManifestSummary_status = ModelManifestSummary.AddMember("status", ManifestStatus)
-
-	ModelManifestSummary_creationTime = ModelManifestSummary.AddMember("creationTime", _timestamp)
-
-	ModelManifestSummary_lastModificationTime = ModelManifestSummary.AddMember("lastModificationTime", _timestamp)
-
-	_modelManifestSummaries_member = _modelManifestSummaries.AddMember("member", ModelManifestSummary)
-
-	NetworkFileDefinition_canDbc = NetworkFileDefinition.AddMember("canDbc", CanDbcDefinition)
-
-	_NetworkFileDefinitions_member = _NetworkFileDefinitions.AddMember("member", NetworkFileDefinition)
-
-	NetworkInterfaceType_CAN_INTERFACE = NetworkInterfaceType.AddMember("CAN_INTERFACE", smithyprelude.Unit)
-
-	NetworkInterfaceType_OBD_INTERFACE = NetworkInterfaceType.AddMember("OBD_INTERFACE", smithyprelude.Unit)
-
-	NetworkInterfaceType_VEHICLE_MIDDLEWARE = NetworkInterfaceType.AddMember("VEHICLE_MIDDLEWARE", smithyprelude.Unit)
-
-	NetworkInterfaceType_CUSTOM_DECODING_INTERFACE = NetworkInterfaceType.AddMember("CUSTOM_DECODING_INTERFACE", smithyprelude.Unit)
-
-	ObdInterface_name = ObdInterface.AddMember("name", _ObdInterfaceName)
-
-	ObdInterface_requestMessageId = ObdInterface.AddMember("requestMessageId", _nonNegativeInteger)
-
-	ObdInterface_obdStandard = ObdInterface.AddMember("obdStandard", _ObdStandard)
-
-	ObdInterface_pidRequestIntervalSeconds = ObdInterface.AddMember("pidRequestIntervalSeconds", _nonNegativeInteger)
-
-	ObdInterface_dtcRequestIntervalSeconds = ObdInterface.AddMember("dtcRequestIntervalSeconds", _nonNegativeInteger)
-
-	ObdInterface_useExtendedIds = ObdInterface.AddMember("useExtendedIds", smithyprelude.PrimitiveBoolean)
-
-	ObdInterface_hasTransmissionEcu = ObdInterface.AddMember("hasTransmissionEcu", smithyprelude.PrimitiveBoolean)
-
-	VehicleMiddlewareProtocol_ROS_2 = VehicleMiddlewareProtocol.AddMember("ROS_2", smithyprelude.Unit)
-
-	VehicleMiddleware_name = VehicleMiddleware.AddMember("name", _VehicleMiddlewareName)
-
-	VehicleMiddleware_protocolName = VehicleMiddleware.AddMember("protocolName", VehicleMiddlewareProtocol)
-
-	NetworkInterface_interfaceId = NetworkInterface.AddMember("interfaceId", _InterfaceId)
-
-	NetworkInterface_type = NetworkInterface.AddMember("type", NetworkInterfaceType)
-
-	NetworkInterface_canInterface = NetworkInterface.AddMember("canInterface", CanInterface)
-
-	NetworkInterface_obdInterface = NetworkInterface.AddMember("obdInterface", ObdInterface)
-
-	NetworkInterface_vehicleMiddleware = NetworkInterface.AddMember("vehicleMiddleware", VehicleMiddleware)
-
-	NetworkInterface_customDecodingInterface = NetworkInterface.AddMember("customDecodingInterface", CustomDecodingInterface)
-
-	_NetworkInterfaces_member = _NetworkInterfaces.AddMember("member", NetworkInterface)
-
-	NodeCounts_totalNodes = NodeCounts.AddMember("totalNodes", _number)
-
-	NodeCounts_totalBranches = NodeCounts.AddMember("totalBranches", _number)
-
-	NodeCounts_totalSensors = NodeCounts.AddMember("totalSensors", _number)
-
-	NodeCounts_totalAttributes = NodeCounts.AddMember("totalAttributes", _number)
-
-	NodeCounts_totalActuators = NodeCounts.AddMember("totalActuators", _number)
-
-	NodeCounts_totalStructs = NodeCounts.AddMember("totalStructs", _number)
-
-	NodeCounts_totalProperties = NodeCounts.AddMember("totalProperties", _number)
-
-	_NodePaths_member = _NodePaths.AddMember("member", _NodePath)
-
-	ObdSignal_pidResponseLength = ObdSignal.AddMember("pidResponseLength", _positiveInteger)
-
-	ObdSignal_serviceMode = ObdSignal.AddMember("serviceMode", _nonNegativeInteger)
-
-	ObdSignal_pid = ObdSignal.AddMember("pid", _nonNegativeInteger)
-
-	ObdSignal_scaling = ObdSignal.AddMember("scaling", _double)
-
-	ObdSignal_offset = ObdSignal.AddMember("offset", _double)
-
-	ObdSignal_startByte = ObdSignal.AddMember("startByte", _nonNegativeInteger)
-
-	ObdSignal_byteLength = ObdSignal.AddMember("byteLength", _ObdByteLength)
-
-	ObdSignal_bitRightShift = ObdSignal.AddMember("bitRightShift", _nonNegativeInteger)
-
-	ObdSignal_bitMaskLength = ObdSignal.AddMember("bitMaskLength", _ObdBitmaskLength)
-
-	ObdSignal_isSigned = ObdSignal.AddMember("isSigned", smithyprelude.PrimitiveBoolean)
-
-	ObdSignal_signalValueType = ObdSignal.AddMember("signalValueType", SignalValueType)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _string)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", _string)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", _string)
-
-	SignalCatalogSummary_name = SignalCatalogSummary.AddMember("name", _string)
-
-	SignalCatalogSummary_arn = SignalCatalogSummary.AddMember("arn", _arn)
-
-	SignalCatalogSummary_creationTime = SignalCatalogSummary.AddMember("creationTime", _timestamp)
-
-	SignalCatalogSummary_lastModificationTime = SignalCatalogSummary.AddMember("lastModificationTime", _timestamp)
-
-	_signalCatalogSummaries_member = _signalCatalogSummaries.AddMember("member", SignalCatalogSummary)
-
-	SignalDecoderType_CAN_SIGNAL = SignalDecoderType.AddMember("CAN_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderType_OBD_SIGNAL = SignalDecoderType.AddMember("OBD_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderType_MESSAGE_SIGNAL = SignalDecoderType.AddMember("MESSAGE_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoderType_CUSTOM_DECODING_SIGNAL = SignalDecoderType.AddMember("CUSTOM_DECODING_SIGNAL", smithyprelude.Unit)
-
-	SignalDecoder_fullyQualifiedName = SignalDecoder.AddMember("fullyQualifiedName", _FullyQualifiedName)
-
-	SignalDecoder_type = SignalDecoder.AddMember("type", SignalDecoderType)
-
-	SignalDecoder_interfaceId = SignalDecoder.AddMember("interfaceId", _InterfaceId)
-
-	SignalDecoder_canSignal = SignalDecoder.AddMember("canSignal", CanSignal)
-
-	SignalDecoder_obdSignal = SignalDecoder.AddMember("obdSignal", ObdSignal)
-
-	SignalDecoder_messageSignal = SignalDecoder.AddMember("messageSignal", MessageSignal)
-
-	SignalDecoder_customDecodingSignal = SignalDecoder.AddMember("customDecodingSignal", CustomDecodingSignal)
-
-	_SignalDecoders_member = _SignalDecoders.AddMember("member", SignalDecoder)
-
-	TimeBasedSignalFetchConfig_executionFrequencyMs = TimeBasedSignalFetchConfig.AddMember("executionFrequencyMs", _positiveLong)
-
-	SignalFetchConfig_timeBased = SignalFetchConfig.AddMember("timeBased", TimeBasedSignalFetchConfig)
-
-	SignalFetchConfig_conditionBased = SignalFetchConfig.AddMember("conditionBased", ConditionBasedSignalFetchConfig)
-
-	SignalFetchInformation_fullyQualifiedName = SignalFetchInformation.AddMember("fullyQualifiedName", _NodePath)
-
-	SignalFetchInformation_signalFetchConfig = SignalFetchInformation.AddMember("signalFetchConfig", SignalFetchConfig)
-
-	SignalFetchInformation_conditionLanguageVersion = SignalFetchInformation.AddMember("conditionLanguageVersion", _languageVersion)
-
-	SignalFetchInformation_actions = SignalFetchInformation.AddMember("actions", _EventExpressionList)
-
-	_SignalFetchInformationList_member = _SignalFetchInformationList.AddMember("member", SignalFetchInformation)
-
-	SignalInformation_name = SignalInformation.AddMember("name", _wildcardSignalName)
-
-	SignalInformation_maxSampleCount = SignalInformation.AddMember("maxSampleCount", _maxSampleCount)
-
-	SignalInformation_minimumSamplingIntervalMs = SignalInformation.AddMember("minimumSamplingIntervalMs", _uint32)
-
-	SignalInformation_dataPartitionId = SignalInformation.AddMember("dataPartitionId", _DataPartitionId)
-
-	_SignalInformationList_member = _SignalInformationList.AddMember("member", SignalInformation)
-
-	SignalNodeType_SENSOR = SignalNodeType.AddMember("SENSOR", smithyprelude.Unit)
-
-	SignalNodeType_ACTUATOR = SignalNodeType.AddMember("ACTUATOR", smithyprelude.Unit)
-
-	SignalNodeType_ATTRIBUTE = SignalNodeType.AddMember("ATTRIBUTE", smithyprelude.Unit)
-
-	SignalNodeType_BRANCH = SignalNodeType.AddMember("BRANCH", smithyprelude.Unit)
-
-	SignalNodeType_CUSTOM_STRUCT = SignalNodeType.AddMember("CUSTOM_STRUCT", smithyprelude.Unit)
-
-	SignalNodeType_CUSTOM_PROPERTY = SignalNodeType.AddMember("CUSTOM_PROPERTY", smithyprelude.Unit)
-
-	SpoolingMode_OFF = SpoolingMode.AddMember("OFF", smithyprelude.Unit)
-
-	SpoolingMode_TO_DISK = SpoolingMode.AddMember("TO_DISK", smithyprelude.Unit)
-
-	_StateTemplateAssociationIdentifiers_member = _StateTemplateAssociationIdentifiers.AddMember("member", _ResourceIdentifier)
-
-	_StateTemplateDataExtraDimensionNodePathList_member = _StateTemplateDataExtraDimensionNodePathList.AddMember("member", _NodePath)
-
-	_StateTemplateMetadataExtraDimensionNodePathList_member = _StateTemplateMetadataExtraDimensionNodePathList.AddMember("member", _NodePath)
-
-	_StateTemplateProperties_member = _StateTemplateProperties.AddMember("member", _NodePath)
-
-	StateTemplateSummary_name = StateTemplateSummary.AddMember("name", _resourceName)
-
-	StateTemplateSummary_arn = StateTemplateSummary.AddMember("arn", _arn)
-
-	StateTemplateSummary_signalCatalogArn = StateTemplateSummary.AddMember("signalCatalogArn", _arn)
-
-	StateTemplateSummary_description = StateTemplateSummary.AddMember("description", _description)
-
-	StateTemplateSummary_creationTime = StateTemplateSummary.AddMember("creationTime", _timestamp)
-
-	StateTemplateSummary_lastModificationTime = StateTemplateSummary.AddMember("lastModificationTime", _timestamp)
-
-	StateTemplateSummary_id = StateTemplateSummary.AddMember("id", _ResourceUniqueId)
-
-	_StateTemplateSummaries_member = _StateTemplateSummaries.AddMember("member", StateTemplateSummary)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _string)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", _string)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", _string)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	TimestreamRegistrationResponse_timestreamDatabaseName = TimestreamRegistrationResponse.AddMember("timestreamDatabaseName", _TimestreamDatabaseName)
-
-	TimestreamRegistrationResponse_timestreamTableName = TimestreamRegistrationResponse.AddMember("timestreamTableName", _TimestreamTableName)
-
-	TimestreamRegistrationResponse_timestreamDatabaseArn = TimestreamRegistrationResponse.AddMember("timestreamDatabaseArn", _arn)
-
-	TimestreamRegistrationResponse_timestreamTableArn = TimestreamRegistrationResponse.AddMember("timestreamTableArn", _arn)
-
-	TimestreamRegistrationResponse_registrationStatus = TimestreamRegistrationResponse.AddMember("registrationStatus", RegistrationStatus)
-
-	TimestreamRegistrationResponse_errorMessage = TimestreamRegistrationResponse.AddMember("errorMessage", _errorMessage)
-
-	TimestreamResources_timestreamDatabaseName = TimestreamResources.AddMember("timestreamDatabaseName", _TimestreamDatabaseName)
-
-	TimestreamResources_timestreamTableName = TimestreamResources.AddMember("timestreamTableName", _TimestreamTableName)
-
-	UpdateCampaignAction_APPROVE = UpdateCampaignAction.AddMember("APPROVE", smithyprelude.Unit)
-
-	UpdateCampaignAction_SUSPEND = UpdateCampaignAction.AddMember("SUSPEND", smithyprelude.Unit)
-
-	UpdateCampaignAction_RESUME = UpdateCampaignAction.AddMember("RESUME", smithyprelude.Unit)
-
-	UpdateCampaignAction_UPDATE = UpdateCampaignAction.AddMember("UPDATE", smithyprelude.Unit)
-
-	UpdateMode_OVERWRITE = UpdateMode.AddMember("OVERWRITE", smithyprelude.Unit)
-
-	UpdateMode_MERGE = UpdateMode.AddMember("MERGE", smithyprelude.Unit)
-
-	UpdateVehicleError_vehicleName = UpdateVehicleError.AddMember("vehicleName", _vehicleName)
-
-	UpdateVehicleError_code = UpdateVehicleError.AddMember("code", _number)
-
-	UpdateVehicleError_message = UpdateVehicleError.AddMember("message", _string)
-
-	_updateVehicleErrors_member = _updateVehicleErrors.AddMember("member", UpdateVehicleError)
-
-	UpdateVehicleRequestItem_vehicleName = UpdateVehicleRequestItem.AddMember("vehicleName", _vehicleName)
-
-	UpdateVehicleRequestItem_modelManifestArn = UpdateVehicleRequestItem.AddMember("modelManifestArn", _arn)
-
-	UpdateVehicleRequestItem_decoderManifestArn = UpdateVehicleRequestItem.AddMember("decoderManifestArn", _arn)
-
-	UpdateVehicleRequestItem_attributes = UpdateVehicleRequestItem.AddMember("attributes", _attributesMap)
-
-	UpdateVehicleRequestItem_attributeUpdateMode = UpdateVehicleRequestItem.AddMember("attributeUpdateMode", UpdateMode)
-
-	UpdateVehicleRequestItem_stateTemplatesToAdd = UpdateVehicleRequestItem.AddMember("stateTemplatesToAdd", _StateTemplateAssociations)
-
-	UpdateVehicleRequestItem_stateTemplatesToRemove = UpdateVehicleRequestItem.AddMember("stateTemplatesToRemove", _StateTemplateAssociationIdentifiers)
-
-	UpdateVehicleRequestItem_stateTemplatesToUpdate = UpdateVehicleRequestItem.AddMember("stateTemplatesToUpdate", _StateTemplateAssociations)
-
-	_updateVehicleRequestItems_member = _updateVehicleRequestItems.AddMember("member", UpdateVehicleRequestItem)
-
-	UpdateVehicleResponseItem_vehicleName = UpdateVehicleResponseItem.AddMember("vehicleName", _vehicleName)
-
-	UpdateVehicleResponseItem_arn = UpdateVehicleResponseItem.AddMember("arn", _arn)
-
-	_updateVehicleResponseItems_member = _updateVehicleResponseItems.AddMember("member", UpdateVehicleResponseItem)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", _string)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	_vehicles_member = _vehicles.AddMember("member", _vehicleName)
-
-	VehicleState_CREATED = VehicleState.AddMember("CREATED", smithyprelude.Unit)
-
-	VehicleState_READY = VehicleState.AddMember("READY", smithyprelude.Unit)
-
-	VehicleState_HEALTHY = VehicleState.AddMember("HEALTHY", smithyprelude.Unit)
-
-	VehicleState_SUSPENDED = VehicleState.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	VehicleState_DELETING = VehicleState.AddMember("DELETING", smithyprelude.Unit)
-
-	VehicleState_READY_FOR_CHECKIN = VehicleState.AddMember("READY_FOR_CHECKIN", smithyprelude.Unit)
-
-	VehicleStatus_campaignName = VehicleStatus.AddMember("campaignName", _campaignName)
-
-	VehicleStatus_vehicleName = VehicleStatus.AddMember("vehicleName", _vehicleName)
-
-	VehicleStatus_status = VehicleStatus.AddMember("status", VehicleState)
-
-	_VehicleStatusList_member = _VehicleStatusList.AddMember("member", VehicleStatus)
-
-	VehicleSummary_vehicleName = VehicleSummary.AddMember("vehicleName", _vehicleName)
-
-	VehicleSummary_arn = VehicleSummary.AddMember("arn", _arn)
-
-	VehicleSummary_modelManifestArn = VehicleSummary.AddMember("modelManifestArn", _arn)
-
-	VehicleSummary_decoderManifestArn = VehicleSummary.AddMember("decoderManifestArn", _arn)
-
-	VehicleSummary_creationTime = VehicleSummary.AddMember("creationTime", _timestamp)
-
-	VehicleSummary_lastModificationTime = VehicleSummary.AddMember("lastModificationTime", _timestamp)
-
-	VehicleSummary_attributes = VehicleSummary.AddMember("attributes", _attributesMap)
-
-	_vehicleSummaries_member = _vehicleSummaries.AddMember("member", VehicleSummary)
-
-	AssociateVehicleFleetRequest_vehicleName = AssociateVehicleFleetRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	AssociateVehicleFleetRequest_fleetId = AssociateVehicleFleetRequest.AddMember("fleetId", _fleetId)
-
-	BatchCreateVehicleRequest_vehicles = BatchCreateVehicleRequest.AddMember("vehicles", _createVehicleRequestItems)
-
-	BatchCreateVehicleResponse_vehicles = BatchCreateVehicleResponse.AddMember("vehicles", _createVehicleResponses)
-
-	BatchCreateVehicleResponse_errors = BatchCreateVehicleResponse.AddMember("errors", _createVehicleErrors)
-
-	BatchUpdateVehicleRequest_vehicles = BatchUpdateVehicleRequest.AddMember("vehicles", _updateVehicleRequestItems)
-
-	BatchUpdateVehicleResponse_vehicles = BatchUpdateVehicleResponse.AddMember("vehicles", _updateVehicleResponseItems)
-
-	BatchUpdateVehicleResponse_errors = BatchUpdateVehicleResponse.AddMember("errors", _updateVehicleErrors)
-
-	CreateCampaignRequest_name = CreateCampaignRequest.AddMember("name", _campaignName, &smithytraits.HTTPLabel{})
-
-	CreateCampaignRequest_description = CreateCampaignRequest.AddMember("description", _description)
-
-	CreateCampaignRequest_signalCatalogArn = CreateCampaignRequest.AddMember("signalCatalogArn", _arn)
-
-	CreateCampaignRequest_targetArn = CreateCampaignRequest.AddMember("targetArn", _arn)
-
-	CreateCampaignRequest_startTime = CreateCampaignRequest.AddMember("startTime", _timestamp)
-
-	CreateCampaignRequest_expiryTime = CreateCampaignRequest.AddMember("expiryTime", _timestamp)
-
-	CreateCampaignRequest_postTriggerCollectionDuration = CreateCampaignRequest.AddMember("postTriggerCollectionDuration", _uint32)
-
-	CreateCampaignRequest_diagnosticsMode = CreateCampaignRequest.AddMember("diagnosticsMode", DiagnosticsMode)
-
-	CreateCampaignRequest_spoolingMode = CreateCampaignRequest.AddMember("spoolingMode", SpoolingMode)
-
-	CreateCampaignRequest_compression = CreateCampaignRequest.AddMember("compression", Compression)
-
-	CreateCampaignRequest_priority = CreateCampaignRequest.AddMember("priority", _priority)
-
-	CreateCampaignRequest_signalsToCollect = CreateCampaignRequest.AddMember("signalsToCollect", _SignalInformationList)
-
-	CreateCampaignRequest_collectionScheme = CreateCampaignRequest.AddMember("collectionScheme", CollectionScheme)
-
-	CreateCampaignRequest_dataExtraDimensions = CreateCampaignRequest.AddMember("dataExtraDimensions", _DataExtraDimensionNodePathList)
-
-	CreateCampaignRequest_tags = CreateCampaignRequest.AddMember("tags", _TagList)
-
-	CreateCampaignRequest_dataDestinationConfigs = CreateCampaignRequest.AddMember("dataDestinationConfigs", _DataDestinationConfigs)
-
-	CreateCampaignRequest_dataPartitions = CreateCampaignRequest.AddMember("dataPartitions", _DataPartitions)
-
-	CreateCampaignRequest_signalsToFetch = CreateCampaignRequest.AddMember("signalsToFetch", _SignalFetchInformationList)
-
-	CreateCampaignResponse_name = CreateCampaignResponse.AddMember("name", _campaignName)
-
-	CreateCampaignResponse_arn = CreateCampaignResponse.AddMember("arn", _campaignArn)
-
-	CreateDecoderManifestRequest_name = CreateDecoderManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	CreateDecoderManifestRequest_description = CreateDecoderManifestRequest.AddMember("description", _description)
-
-	CreateDecoderManifestRequest_modelManifestArn = CreateDecoderManifestRequest.AddMember("modelManifestArn", _arn)
-
-	CreateDecoderManifestRequest_signalDecoders = CreateDecoderManifestRequest.AddMember("signalDecoders", _SignalDecoders)
-
-	CreateDecoderManifestRequest_networkInterfaces = CreateDecoderManifestRequest.AddMember("networkInterfaces", _NetworkInterfaces)
-
-	CreateDecoderManifestRequest_defaultForUnmappedSignals = CreateDecoderManifestRequest.AddMember("defaultForUnmappedSignals", DefaultForUnmappedSignalsType)
-
-	CreateDecoderManifestRequest_tags = CreateDecoderManifestRequest.AddMember("tags", _TagList)
-
-	CreateDecoderManifestResponse_name = CreateDecoderManifestResponse.AddMember("name", _resourceName)
-
-	CreateDecoderManifestResponse_arn = CreateDecoderManifestResponse.AddMember("arn", _arn)
-
-	CreateFleetRequest_fleetId = CreateFleetRequest.AddMember("fleetId", _fleetId, &smithytraits.HTTPLabel{})
-
-	CreateFleetRequest_description = CreateFleetRequest.AddMember("description", _description)
-
-	CreateFleetRequest_signalCatalogArn = CreateFleetRequest.AddMember("signalCatalogArn", _arn)
-
-	CreateFleetRequest_tags = CreateFleetRequest.AddMember("tags", _TagList)
-
-	CreateFleetResponse_id = CreateFleetResponse.AddMember("id", _fleetId)
-
-	CreateFleetResponse_arn = CreateFleetResponse.AddMember("arn", _arn)
-
-	CreateModelManifestRequest_name = CreateModelManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	CreateModelManifestRequest_description = CreateModelManifestRequest.AddMember("description", _description)
-
-	CreateModelManifestRequest_nodes = CreateModelManifestRequest.AddMember("nodes", _listOfStrings)
-
-	CreateModelManifestRequest_signalCatalogArn = CreateModelManifestRequest.AddMember("signalCatalogArn", _arn)
-
-	CreateModelManifestRequest_tags = CreateModelManifestRequest.AddMember("tags", _TagList)
-
-	CreateModelManifestResponse_name = CreateModelManifestResponse.AddMember("name", _resourceName)
-
-	CreateModelManifestResponse_arn = CreateModelManifestResponse.AddMember("arn", _arn)
-
-	CreateSignalCatalogRequest_name = CreateSignalCatalogRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	CreateSignalCatalogRequest_description = CreateSignalCatalogRequest.AddMember("description", _description)
-
-	CreateSignalCatalogRequest_nodes = CreateSignalCatalogRequest.AddMember("nodes", _Nodes)
-
-	CreateSignalCatalogRequest_tags = CreateSignalCatalogRequest.AddMember("tags", _TagList)
-
-	CreateSignalCatalogResponse_name = CreateSignalCatalogResponse.AddMember("name", _resourceName)
-
-	CreateSignalCatalogResponse_arn = CreateSignalCatalogResponse.AddMember("arn", _arn)
-
-	CreateStateTemplateRequest_name = CreateStateTemplateRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	CreateStateTemplateRequest_description = CreateStateTemplateRequest.AddMember("description", _description)
-
-	CreateStateTemplateRequest_signalCatalogArn = CreateStateTemplateRequest.AddMember("signalCatalogArn", _arn)
-
-	CreateStateTemplateRequest_stateTemplateProperties = CreateStateTemplateRequest.AddMember("stateTemplateProperties", _StateTemplateProperties)
-
-	CreateStateTemplateRequest_dataExtraDimensions = CreateStateTemplateRequest.AddMember("dataExtraDimensions", _StateTemplateDataExtraDimensionNodePathList)
-
-	CreateStateTemplateRequest_metadataExtraDimensions = CreateStateTemplateRequest.AddMember("metadataExtraDimensions", _StateTemplateMetadataExtraDimensionNodePathList)
-
-	CreateStateTemplateRequest_tags = CreateStateTemplateRequest.AddMember("tags", _TagList)
-
-	CreateStateTemplateResponse_name = CreateStateTemplateResponse.AddMember("name", _resourceName)
-
-	CreateStateTemplateResponse_arn = CreateStateTemplateResponse.AddMember("arn", _arn)
-
-	CreateStateTemplateResponse_id = CreateStateTemplateResponse.AddMember("id", _ResourceUniqueId)
-
-	CreateVehicleRequest_vehicleName = CreateVehicleRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	CreateVehicleRequest_modelManifestArn = CreateVehicleRequest.AddMember("modelManifestArn", _arn)
-
-	CreateVehicleRequest_decoderManifestArn = CreateVehicleRequest.AddMember("decoderManifestArn", _arn)
-
-	CreateVehicleRequest_attributes = CreateVehicleRequest.AddMember("attributes", _attributesMap)
-
-	CreateVehicleRequest_associationBehavior = CreateVehicleRequest.AddMember("associationBehavior", VehicleAssociationBehavior)
-
-	CreateVehicleRequest_tags = CreateVehicleRequest.AddMember("tags", _TagList)
-
-	CreateVehicleRequest_stateTemplates = CreateVehicleRequest.AddMember("stateTemplates", _StateTemplateAssociations)
-
-	CreateVehicleResponse_vehicleName = CreateVehicleResponse.AddMember("vehicleName", _vehicleName)
-
-	CreateVehicleResponse_arn = CreateVehicleResponse.AddMember("arn", _arn)
-
-	CreateVehicleResponse_thingArn = CreateVehicleResponse.AddMember("thingArn", _arn)
-
-	DeleteCampaignRequest_name = DeleteCampaignRequest.AddMember("name", _campaignName, &smithytraits.HTTPLabel{})
-
-	DeleteCampaignResponse_name = DeleteCampaignResponse.AddMember("name", _campaignName)
-
-	DeleteCampaignResponse_arn = DeleteCampaignResponse.AddMember("arn", _campaignArn)
-
-	DeleteDecoderManifestRequest_name = DeleteDecoderManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	DeleteDecoderManifestResponse_name = DeleteDecoderManifestResponse.AddMember("name", _resourceName)
-
-	DeleteDecoderManifestResponse_arn = DeleteDecoderManifestResponse.AddMember("arn", _arn)
-
-	DeleteFleetRequest_fleetId = DeleteFleetRequest.AddMember("fleetId", _fleetId, &smithytraits.HTTPLabel{})
-
-	DeleteFleetResponse_id = DeleteFleetResponse.AddMember("id", _fleetId)
-
-	DeleteFleetResponse_arn = DeleteFleetResponse.AddMember("arn", _arn)
-
-	DeleteModelManifestRequest_name = DeleteModelManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	DeleteModelManifestResponse_name = DeleteModelManifestResponse.AddMember("name", _resourceName)
-
-	DeleteModelManifestResponse_arn = DeleteModelManifestResponse.AddMember("arn", _arn)
-
-	DeleteSignalCatalogRequest_name = DeleteSignalCatalogRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	DeleteSignalCatalogResponse_name = DeleteSignalCatalogResponse.AddMember("name", _resourceName)
-
-	DeleteSignalCatalogResponse_arn = DeleteSignalCatalogResponse.AddMember("arn", _arn)
-
-	DeleteStateTemplateRequest_identifier = DeleteStateTemplateRequest.AddMember("identifier", _ResourceIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteStateTemplateResponse_name = DeleteStateTemplateResponse.AddMember("name", _resourceName)
-
-	DeleteStateTemplateResponse_arn = DeleteStateTemplateResponse.AddMember("arn", _arn)
-
-	DeleteStateTemplateResponse_id = DeleteStateTemplateResponse.AddMember("id", _ResourceUniqueId)
-
-	DeleteVehicleRequest_vehicleName = DeleteVehicleRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	DeleteVehicleResponse_vehicleName = DeleteVehicleResponse.AddMember("vehicleName", _vehicleName)
-
-	DeleteVehicleResponse_arn = DeleteVehicleResponse.AddMember("arn", _arn)
-
-	DisassociateVehicleFleetRequest_vehicleName = DisassociateVehicleFleetRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	DisassociateVehicleFleetRequest_fleetId = DisassociateVehicleFleetRequest.AddMember("fleetId", _fleetId)
-
-	GetCampaignRequest_name = GetCampaignRequest.AddMember("name", _campaignName, &smithytraits.HTTPLabel{})
-
-	GetCampaignResponse_name = GetCampaignResponse.AddMember("name", _campaignName)
-
-	GetCampaignResponse_arn = GetCampaignResponse.AddMember("arn", _campaignArn)
-
-	GetCampaignResponse_description = GetCampaignResponse.AddMember("description", _description)
-
-	GetCampaignResponse_signalCatalogArn = GetCampaignResponse.AddMember("signalCatalogArn", _arn)
-
-	GetCampaignResponse_targetArn = GetCampaignResponse.AddMember("targetArn", _arn)
-
-	GetCampaignResponse_status = GetCampaignResponse.AddMember("status", CampaignStatus)
-
-	GetCampaignResponse_startTime = GetCampaignResponse.AddMember("startTime", _timestamp)
-
-	GetCampaignResponse_expiryTime = GetCampaignResponse.AddMember("expiryTime", _timestamp)
-
-	GetCampaignResponse_postTriggerCollectionDuration = GetCampaignResponse.AddMember("postTriggerCollectionDuration", _uint32)
-
-	GetCampaignResponse_diagnosticsMode = GetCampaignResponse.AddMember("diagnosticsMode", DiagnosticsMode)
-
-	GetCampaignResponse_spoolingMode = GetCampaignResponse.AddMember("spoolingMode", SpoolingMode)
-
-	GetCampaignResponse_compression = GetCampaignResponse.AddMember("compression", Compression)
-
-	GetCampaignResponse_priority = GetCampaignResponse.AddMember("priority", _priority)
-
-	GetCampaignResponse_signalsToCollect = GetCampaignResponse.AddMember("signalsToCollect", _SignalInformationList)
-
-	GetCampaignResponse_collectionScheme = GetCampaignResponse.AddMember("collectionScheme", CollectionScheme)
-
-	GetCampaignResponse_dataExtraDimensions = GetCampaignResponse.AddMember("dataExtraDimensions", _DataExtraDimensionNodePathList)
-
-	GetCampaignResponse_creationTime = GetCampaignResponse.AddMember("creationTime", _timestamp)
-
-	GetCampaignResponse_lastModificationTime = GetCampaignResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetCampaignResponse_dataDestinationConfigs = GetCampaignResponse.AddMember("dataDestinationConfigs", _DataDestinationConfigs)
-
-	GetCampaignResponse_dataPartitions = GetCampaignResponse.AddMember("dataPartitions", _DataPartitions)
-
-	GetCampaignResponse_signalsToFetch = GetCampaignResponse.AddMember("signalsToFetch", _SignalFetchInformationList)
-
-	GetDecoderManifestRequest_name = GetDecoderManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	GetDecoderManifestResponse_name = GetDecoderManifestResponse.AddMember("name", _string)
-
-	GetDecoderManifestResponse_arn = GetDecoderManifestResponse.AddMember("arn", _arn)
-
-	GetDecoderManifestResponse_description = GetDecoderManifestResponse.AddMember("description", _description)
-
-	GetDecoderManifestResponse_modelManifestArn = GetDecoderManifestResponse.AddMember("modelManifestArn", _arn)
-
-	GetDecoderManifestResponse_status = GetDecoderManifestResponse.AddMember("status", ManifestStatus)
-
-	GetDecoderManifestResponse_creationTime = GetDecoderManifestResponse.AddMember("creationTime", _timestamp)
-
-	GetDecoderManifestResponse_lastModificationTime = GetDecoderManifestResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetDecoderManifestResponse_message = GetDecoderManifestResponse.AddMember("message", _message)
-
-	GetEncryptionConfigurationResponse_kmsKeyId = GetEncryptionConfigurationResponse.AddMember("kmsKeyId", smithyprelude.String)
-
-	GetEncryptionConfigurationResponse_encryptionStatus = GetEncryptionConfigurationResponse.AddMember("encryptionStatus", EncryptionStatus)
-
-	GetEncryptionConfigurationResponse_encryptionType = GetEncryptionConfigurationResponse.AddMember("encryptionType", EncryptionType)
-
-	GetEncryptionConfigurationResponse_errorMessage = GetEncryptionConfigurationResponse.AddMember("errorMessage", _errorMessage)
-
-	GetEncryptionConfigurationResponse_creationTime = GetEncryptionConfigurationResponse.AddMember("creationTime", _timestamp)
-
-	GetEncryptionConfigurationResponse_lastModificationTime = GetEncryptionConfigurationResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetFleetRequest_fleetId = GetFleetRequest.AddMember("fleetId", _fleetId, &smithytraits.HTTPLabel{})
-
-	GetFleetResponse_id = GetFleetResponse.AddMember("id", _fleetId)
-
-	GetFleetResponse_arn = GetFleetResponse.AddMember("arn", _arn)
-
-	GetFleetResponse_description = GetFleetResponse.AddMember("description", _description)
-
-	GetFleetResponse_signalCatalogArn = GetFleetResponse.AddMember("signalCatalogArn", _arn)
-
-	GetFleetResponse_creationTime = GetFleetResponse.AddMember("creationTime", _timestamp)
-
-	GetFleetResponse_lastModificationTime = GetFleetResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetLoggingOptionsResponse_cloudWatchLogDelivery = GetLoggingOptionsResponse.AddMember("cloudWatchLogDelivery", CloudWatchLogDeliveryOptions)
-
-	GetModelManifestRequest_name = GetModelManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	GetModelManifestResponse_name = GetModelManifestResponse.AddMember("name", _resourceName)
-
-	GetModelManifestResponse_arn = GetModelManifestResponse.AddMember("arn", _arn)
-
-	GetModelManifestResponse_description = GetModelManifestResponse.AddMember("description", _description)
-
-	GetModelManifestResponse_signalCatalogArn = GetModelManifestResponse.AddMember("signalCatalogArn", _arn)
-
-	GetModelManifestResponse_status = GetModelManifestResponse.AddMember("status", ManifestStatus)
-
-	GetModelManifestResponse_creationTime = GetModelManifestResponse.AddMember("creationTime", _timestamp)
-
-	GetModelManifestResponse_lastModificationTime = GetModelManifestResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetRegisterAccountStatusResponse_customerAccountId = GetRegisterAccountStatusResponse.AddMember("customerAccountId", _customerAccountId)
-
-	GetRegisterAccountStatusResponse_accountStatus = GetRegisterAccountStatusResponse.AddMember("accountStatus", RegistrationStatus)
-
-	GetRegisterAccountStatusResponse_timestreamRegistrationResponse = GetRegisterAccountStatusResponse.AddMember("timestreamRegistrationResponse", TimestreamRegistrationResponse)
-
-	GetRegisterAccountStatusResponse_iamRegistrationResponse = GetRegisterAccountStatusResponse.AddMember("iamRegistrationResponse", IamRegistrationResponse)
-
-	GetRegisterAccountStatusResponse_creationTime = GetRegisterAccountStatusResponse.AddMember("creationTime", _timestamp)
-
-	GetRegisterAccountStatusResponse_lastModificationTime = GetRegisterAccountStatusResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetSignalCatalogRequest_name = GetSignalCatalogRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	GetSignalCatalogResponse_name = GetSignalCatalogResponse.AddMember("name", _resourceName)
-
-	GetSignalCatalogResponse_arn = GetSignalCatalogResponse.AddMember("arn", _arn)
-
-	GetSignalCatalogResponse_description = GetSignalCatalogResponse.AddMember("description", _description)
-
-	GetSignalCatalogResponse_nodeCounts = GetSignalCatalogResponse.AddMember("nodeCounts", NodeCounts)
-
-	GetSignalCatalogResponse_creationTime = GetSignalCatalogResponse.AddMember("creationTime", _timestamp)
-
-	GetSignalCatalogResponse_lastModificationTime = GetSignalCatalogResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetStateTemplateRequest_identifier = GetStateTemplateRequest.AddMember("identifier", _ResourceIdentifier, &smithytraits.HTTPLabel{})
-
-	GetStateTemplateResponse_name = GetStateTemplateResponse.AddMember("name", _resourceName)
-
-	GetStateTemplateResponse_arn = GetStateTemplateResponse.AddMember("arn", _arn)
-
-	GetStateTemplateResponse_description = GetStateTemplateResponse.AddMember("description", _description)
-
-	GetStateTemplateResponse_signalCatalogArn = GetStateTemplateResponse.AddMember("signalCatalogArn", _arn)
-
-	GetStateTemplateResponse_stateTemplateProperties = GetStateTemplateResponse.AddMember("stateTemplateProperties", _StateTemplateProperties)
-
-	GetStateTemplateResponse_dataExtraDimensions = GetStateTemplateResponse.AddMember("dataExtraDimensions", _StateTemplateDataExtraDimensionNodePathList)
-
-	GetStateTemplateResponse_metadataExtraDimensions = GetStateTemplateResponse.AddMember("metadataExtraDimensions", _StateTemplateMetadataExtraDimensionNodePathList)
-
-	GetStateTemplateResponse_creationTime = GetStateTemplateResponse.AddMember("creationTime", _timestamp)
-
-	GetStateTemplateResponse_lastModificationTime = GetStateTemplateResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetStateTemplateResponse_id = GetStateTemplateResponse.AddMember("id", _ResourceUniqueId)
-
-	GetVehicleRequest_vehicleName = GetVehicleRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	GetVehicleResponse_vehicleName = GetVehicleResponse.AddMember("vehicleName", _vehicleName)
-
-	GetVehicleResponse_arn = GetVehicleResponse.AddMember("arn", _arn)
-
-	GetVehicleResponse_modelManifestArn = GetVehicleResponse.AddMember("modelManifestArn", _arn)
-
-	GetVehicleResponse_decoderManifestArn = GetVehicleResponse.AddMember("decoderManifestArn", _arn)
-
-	GetVehicleResponse_attributes = GetVehicleResponse.AddMember("attributes", _attributesMap)
-
-	GetVehicleResponse_stateTemplates = GetVehicleResponse.AddMember("stateTemplates", _StateTemplateAssociations)
-
-	GetVehicleResponse_creationTime = GetVehicleResponse.AddMember("creationTime", _timestamp)
-
-	GetVehicleResponse_lastModificationTime = GetVehicleResponse.AddMember("lastModificationTime", _timestamp)
-
-	GetVehicleStatusRequest_nextToken = GetVehicleStatusRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetVehicleStatusRequest_maxResults = GetVehicleStatusRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetVehicleStatusRequest_vehicleName = GetVehicleStatusRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	GetVehicleStatusResponse_campaigns = GetVehicleStatusResponse.AddMember("campaigns", _VehicleStatusList)
-
-	GetVehicleStatusResponse_nextToken = GetVehicleStatusResponse.AddMember("nextToken", _nextToken)
-
-	ImportDecoderManifestRequest_name = ImportDecoderManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ImportDecoderManifestRequest_networkFileDefinitions = ImportDecoderManifestRequest.AddMember("networkFileDefinitions", _NetworkFileDefinitions)
-
-	ImportDecoderManifestResponse_name = ImportDecoderManifestResponse.AddMember("name", _resourceName)
-
-	ImportDecoderManifestResponse_arn = ImportDecoderManifestResponse.AddMember("arn", _arn)
-
-	ImportSignalCatalogRequest_name = ImportSignalCatalogRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ImportSignalCatalogRequest_description = ImportSignalCatalogRequest.AddMember("description", _description)
-
-	ImportSignalCatalogRequest_vss = ImportSignalCatalogRequest.AddMember("vss", FormattedVss)
-
-	ImportSignalCatalogRequest_tags = ImportSignalCatalogRequest.AddMember("tags", _TagList)
-
-	ImportSignalCatalogResponse_name = ImportSignalCatalogResponse.AddMember("name", _resourceName)
-
-	ImportSignalCatalogResponse_arn = ImportSignalCatalogResponse.AddMember("arn", _arn)
-
-	ListCampaignsRequest_nextToken = ListCampaignsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCampaignsRequest_maxResults = ListCampaignsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCampaignsRequest_status = ListCampaignsRequest.AddMember("status", _statusStr, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListCampaignsRequest_listResponseScope = ListCampaignsRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListCampaignsResponse_campaignSummaries = ListCampaignsResponse.AddMember("campaignSummaries", _campaignSummaries)
-
-	ListCampaignsResponse_nextToken = ListCampaignsResponse.AddMember("nextToken", _nextToken)
-
-	ListDecoderManifestNetworkInterfacesRequest_name = ListDecoderManifestNetworkInterfacesRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ListDecoderManifestNetworkInterfacesRequest_nextToken = ListDecoderManifestNetworkInterfacesRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDecoderManifestNetworkInterfacesRequest_maxResults = ListDecoderManifestNetworkInterfacesRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDecoderManifestNetworkInterfacesResponse_networkInterfaces = ListDecoderManifestNetworkInterfacesResponse.AddMember("networkInterfaces", _NetworkInterfaces)
-
-	ListDecoderManifestNetworkInterfacesResponse_nextToken = ListDecoderManifestNetworkInterfacesResponse.AddMember("nextToken", _nextToken)
-
-	ListDecoderManifestSignalsRequest_name = ListDecoderManifestSignalsRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ListDecoderManifestSignalsRequest_nextToken = ListDecoderManifestSignalsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDecoderManifestSignalsRequest_maxResults = ListDecoderManifestSignalsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDecoderManifestSignalsResponse_signalDecoders = ListDecoderManifestSignalsResponse.AddMember("signalDecoders", _SignalDecoders)
-
-	ListDecoderManifestSignalsResponse_nextToken = ListDecoderManifestSignalsResponse.AddMember("nextToken", _nextToken)
-
-	ListDecoderManifestsRequest_modelManifestArn = ListDecoderManifestsRequest.AddMember("modelManifestArn", _arn, &smithytraits.HTTPQuery{Name: "modelManifestArn"})
-
-	ListDecoderManifestsRequest_nextToken = ListDecoderManifestsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDecoderManifestsRequest_maxResults = ListDecoderManifestsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDecoderManifestsRequest_listResponseScope = ListDecoderManifestsRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListDecoderManifestsResponse_summaries = ListDecoderManifestsResponse.AddMember("summaries", _decoderManifestSummaries)
-
-	ListDecoderManifestsResponse_nextToken = ListDecoderManifestsResponse.AddMember("nextToken", _nextToken)
-
-	ListFleetsForVehicleRequest_vehicleName = ListFleetsForVehicleRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	ListFleetsForVehicleRequest_nextToken = ListFleetsForVehicleRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFleetsForVehicleRequest_maxResults = ListFleetsForVehicleRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFleetsForVehicleResponse_fleets = ListFleetsForVehicleResponse.AddMember("fleets", _fleets)
-
-	ListFleetsForVehicleResponse_nextToken = ListFleetsForVehicleResponse.AddMember("nextToken", _nextToken)
-
-	ListFleetsRequest_nextToken = ListFleetsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFleetsRequest_maxResults = ListFleetsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFleetsRequest_listResponseScope = ListFleetsRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListFleetsResponse_fleetSummaries = ListFleetsResponse.AddMember("fleetSummaries", _fleetSummaries)
-
-	ListFleetsResponse_nextToken = ListFleetsResponse.AddMember("nextToken", _nextToken)
-
-	ListModelManifestNodesRequest_name = ListModelManifestNodesRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ListModelManifestNodesRequest_nextToken = ListModelManifestNodesRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListModelManifestNodesRequest_maxResults = ListModelManifestNodesRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListModelManifestNodesResponse_nodes = ListModelManifestNodesResponse.AddMember("nodes", _Nodes)
-
-	ListModelManifestNodesResponse_nextToken = ListModelManifestNodesResponse.AddMember("nextToken", _nextToken)
-
-	ListModelManifestsRequest_signalCatalogArn = ListModelManifestsRequest.AddMember("signalCatalogArn", _arn, &smithytraits.HTTPQuery{Name: "signalCatalogArn"})
-
-	ListModelManifestsRequest_nextToken = ListModelManifestsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListModelManifestsRequest_maxResults = ListModelManifestsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListModelManifestsRequest_listResponseScope = ListModelManifestsRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListModelManifestsResponse_summaries = ListModelManifestsResponse.AddMember("summaries", _modelManifestSummaries)
-
-	ListModelManifestsResponse_nextToken = ListModelManifestsResponse.AddMember("nextToken", _nextToken)
-
-	ListSignalCatalogNodesRequest_name = ListSignalCatalogNodesRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	ListSignalCatalogNodesRequest_nextToken = ListSignalCatalogNodesRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSignalCatalogNodesRequest_maxResults = ListSignalCatalogNodesRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSignalCatalogNodesRequest_signalNodeType = ListSignalCatalogNodesRequest.AddMember("signalNodeType", SignalNodeType, &smithytraits.HTTPQuery{Name: "signalNodeType"})
-
-	ListSignalCatalogNodesResponse_nodes = ListSignalCatalogNodesResponse.AddMember("nodes", _Nodes)
-
-	ListSignalCatalogNodesResponse_nextToken = ListSignalCatalogNodesResponse.AddMember("nextToken", _nextToken)
-
-	ListSignalCatalogsRequest_nextToken = ListSignalCatalogsRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSignalCatalogsRequest_maxResults = ListSignalCatalogsRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSignalCatalogsResponse_summaries = ListSignalCatalogsResponse.AddMember("summaries", _signalCatalogSummaries)
-
-	ListSignalCatalogsResponse_nextToken = ListSignalCatalogsResponse.AddMember("nextToken", _nextToken)
-
-	ListStateTemplatesRequest_nextToken = ListStateTemplatesRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStateTemplatesRequest_maxResults = ListStateTemplatesRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStateTemplatesRequest_listResponseScope = ListStateTemplatesRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListStateTemplatesResponse_summaries = ListStateTemplatesResponse.AddMember("summaries", _StateTemplateSummaries)
-
-	ListStateTemplatesResponse_nextToken = ListStateTemplatesResponse.AddMember("nextToken", _nextToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListVehiclesInFleetRequest_fleetId = ListVehiclesInFleetRequest.AddMember("fleetId", _fleetId, &smithytraits.HTTPLabel{})
-
-	ListVehiclesInFleetRequest_nextToken = ListVehiclesInFleetRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVehiclesInFleetRequest_maxResults = ListVehiclesInFleetRequest.AddMember("maxResults", _maxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVehiclesInFleetResponse_vehicles = ListVehiclesInFleetResponse.AddMember("vehicles", _vehicles)
-
-	ListVehiclesInFleetResponse_nextToken = ListVehiclesInFleetResponse.AddMember("nextToken", _nextToken)
-
-	ListVehiclesRequest_modelManifestArn = ListVehiclesRequest.AddMember("modelManifestArn", _arn, &smithytraits.HTTPQuery{Name: "modelManifestArn"})
-
-	ListVehiclesRequest_attributeNames = ListVehiclesRequest.AddMember("attributeNames", _attributeNamesList, &smithytraits.HTTPQuery{Name: "attributeNames"})
-
-	ListVehiclesRequest_attributeValues = ListVehiclesRequest.AddMember("attributeValues", _attributeValuesList, &smithytraits.HTTPQuery{Name: "attributeValues"})
-
-	ListVehiclesRequest_nextToken = ListVehiclesRequest.AddMember("nextToken", _nextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVehiclesRequest_maxResults = ListVehiclesRequest.AddMember("maxResults", _listVehiclesMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVehiclesRequest_listResponseScope = ListVehiclesRequest.AddMember("listResponseScope", ListResponseScope, &smithytraits.HTTPQuery{Name: "listResponseScope"})
-
-	ListVehiclesResponse_vehicleSummaries = ListVehiclesResponse.AddMember("vehicleSummaries", _vehicleSummaries)
-
-	ListVehiclesResponse_nextToken = ListVehiclesResponse.AddMember("nextToken", _nextToken)
-
-	PutEncryptionConfigurationRequest_kmsKeyId = PutEncryptionConfigurationRequest.AddMember("kmsKeyId", smithyprelude.String)
-
-	PutEncryptionConfigurationRequest_encryptionType = PutEncryptionConfigurationRequest.AddMember("encryptionType", EncryptionType)
-
-	PutEncryptionConfigurationResponse_kmsKeyId = PutEncryptionConfigurationResponse.AddMember("kmsKeyId", smithyprelude.String)
-
-	PutEncryptionConfigurationResponse_encryptionStatus = PutEncryptionConfigurationResponse.AddMember("encryptionStatus", EncryptionStatus)
-
-	PutEncryptionConfigurationResponse_encryptionType = PutEncryptionConfigurationResponse.AddMember("encryptionType", EncryptionType)
-
-	PutLoggingOptionsRequest_cloudWatchLogDelivery = PutLoggingOptionsRequest.AddMember("cloudWatchLogDelivery", CloudWatchLogDeliveryOptions)
-
-	RegisterAccountRequest_timestreamResources = RegisterAccountRequest.AddMember("timestreamResources", TimestreamResources)
-
-	RegisterAccountRequest_iamResources = RegisterAccountRequest.AddMember("iamResources", IamResources)
-
-	RegisterAccountResponse_registerAccountStatus = RegisterAccountResponse.AddMember("registerAccountStatus", RegistrationStatus)
-
-	RegisterAccountResponse_timestreamResources = RegisterAccountResponse.AddMember("timestreamResources", TimestreamResources)
-
-	RegisterAccountResponse_iamResources = RegisterAccountResponse.AddMember("iamResources", IamResources)
-
-	RegisterAccountResponse_creationTime = RegisterAccountResponse.AddMember("creationTime", _timestamp)
-
-	RegisterAccountResponse_lastModificationTime = RegisterAccountResponse.AddMember("lastModificationTime", _timestamp)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateCampaignRequest_name = UpdateCampaignRequest.AddMember("name", _campaignName, &smithytraits.HTTPLabel{})
-
-	UpdateCampaignRequest_description = UpdateCampaignRequest.AddMember("description", _description)
-
-	UpdateCampaignRequest_dataExtraDimensions = UpdateCampaignRequest.AddMember("dataExtraDimensions", _DataExtraDimensionNodePathList)
-
-	UpdateCampaignRequest_action = UpdateCampaignRequest.AddMember("action", UpdateCampaignAction)
-
-	UpdateCampaignResponse_arn = UpdateCampaignResponse.AddMember("arn", _campaignArn)
-
-	UpdateCampaignResponse_name = UpdateCampaignResponse.AddMember("name", _campaignName)
-
-	UpdateCampaignResponse_status = UpdateCampaignResponse.AddMember("status", CampaignStatus)
-
-	UpdateDecoderManifestRequest_name = UpdateDecoderManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	UpdateDecoderManifestRequest_description = UpdateDecoderManifestRequest.AddMember("description", _description)
-
-	UpdateDecoderManifestRequest_signalDecodersToAdd = UpdateDecoderManifestRequest.AddMember("signalDecodersToAdd", _SignalDecoders)
-
-	UpdateDecoderManifestRequest_signalDecodersToUpdate = UpdateDecoderManifestRequest.AddMember("signalDecodersToUpdate", _SignalDecoders)
-
-	UpdateDecoderManifestRequest_signalDecodersToRemove = UpdateDecoderManifestRequest.AddMember("signalDecodersToRemove", _Fqns)
-
-	UpdateDecoderManifestRequest_networkInterfacesToAdd = UpdateDecoderManifestRequest.AddMember("networkInterfacesToAdd", _NetworkInterfaces)
-
-	UpdateDecoderManifestRequest_networkInterfacesToUpdate = UpdateDecoderManifestRequest.AddMember("networkInterfacesToUpdate", _NetworkInterfaces)
-
-	UpdateDecoderManifestRequest_networkInterfacesToRemove = UpdateDecoderManifestRequest.AddMember("networkInterfacesToRemove", _InterfaceIds)
-
-	UpdateDecoderManifestRequest_status = UpdateDecoderManifestRequest.AddMember("status", ManifestStatus)
-
-	UpdateDecoderManifestRequest_defaultForUnmappedSignals = UpdateDecoderManifestRequest.AddMember("defaultForUnmappedSignals", DefaultForUnmappedSignalsType)
-
-	UpdateDecoderManifestResponse_name = UpdateDecoderManifestResponse.AddMember("name", _resourceName)
-
-	UpdateDecoderManifestResponse_arn = UpdateDecoderManifestResponse.AddMember("arn", _arn)
-
-	UpdateFleetRequest_fleetId = UpdateFleetRequest.AddMember("fleetId", _fleetId, &smithytraits.HTTPLabel{})
-
-	UpdateFleetRequest_description = UpdateFleetRequest.AddMember("description", _description)
-
-	UpdateFleetResponse_id = UpdateFleetResponse.AddMember("id", _fleetId)
-
-	UpdateFleetResponse_arn = UpdateFleetResponse.AddMember("arn", _arn)
-
-	UpdateModelManifestRequest_name = UpdateModelManifestRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	UpdateModelManifestRequest_description = UpdateModelManifestRequest.AddMember("description", _description)
-
-	UpdateModelManifestRequest_nodesToAdd = UpdateModelManifestRequest.AddMember("nodesToAdd", _NodePaths)
-
-	UpdateModelManifestRequest_nodesToRemove = UpdateModelManifestRequest.AddMember("nodesToRemove", _NodePaths)
-
-	UpdateModelManifestRequest_status = UpdateModelManifestRequest.AddMember("status", ManifestStatus)
-
-	UpdateModelManifestResponse_name = UpdateModelManifestResponse.AddMember("name", _resourceName)
-
-	UpdateModelManifestResponse_arn = UpdateModelManifestResponse.AddMember("arn", _arn)
-
-	UpdateSignalCatalogRequest_name = UpdateSignalCatalogRequest.AddMember("name", _resourceName, &smithytraits.HTTPLabel{})
-
-	UpdateSignalCatalogRequest_description = UpdateSignalCatalogRequest.AddMember("description", _description)
-
-	UpdateSignalCatalogRequest_nodesToAdd = UpdateSignalCatalogRequest.AddMember("nodesToAdd", _Nodes)
-
-	UpdateSignalCatalogRequest_nodesToUpdate = UpdateSignalCatalogRequest.AddMember("nodesToUpdate", _Nodes)
-
-	UpdateSignalCatalogRequest_nodesToRemove = UpdateSignalCatalogRequest.AddMember("nodesToRemove", _NodePaths)
-
-	UpdateSignalCatalogResponse_name = UpdateSignalCatalogResponse.AddMember("name", _resourceName)
-
-	UpdateSignalCatalogResponse_arn = UpdateSignalCatalogResponse.AddMember("arn", _arn)
-
-	UpdateStateTemplateRequest_identifier = UpdateStateTemplateRequest.AddMember("identifier", _ResourceIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateStateTemplateRequest_description = UpdateStateTemplateRequest.AddMember("description", _description)
-
-	UpdateStateTemplateRequest_stateTemplatePropertiesToAdd = UpdateStateTemplateRequest.AddMember("stateTemplatePropertiesToAdd", _StateTemplateProperties)
-
-	UpdateStateTemplateRequest_stateTemplatePropertiesToRemove = UpdateStateTemplateRequest.AddMember("stateTemplatePropertiesToRemove", _StateTemplateProperties)
-
-	UpdateStateTemplateRequest_dataExtraDimensions = UpdateStateTemplateRequest.AddMember("dataExtraDimensions", _StateTemplateDataExtraDimensionNodePathList)
-
-	UpdateStateTemplateRequest_metadataExtraDimensions = UpdateStateTemplateRequest.AddMember("metadataExtraDimensions", _StateTemplateMetadataExtraDimensionNodePathList)
-
-	UpdateStateTemplateResponse_name = UpdateStateTemplateResponse.AddMember("name", _resourceName)
-
-	UpdateStateTemplateResponse_arn = UpdateStateTemplateResponse.AddMember("arn", _arn)
-
-	UpdateStateTemplateResponse_id = UpdateStateTemplateResponse.AddMember("id", _ResourceUniqueId)
-
-	UpdateVehicleRequest_vehicleName = UpdateVehicleRequest.AddMember("vehicleName", _vehicleName, &smithytraits.HTTPLabel{})
-
-	UpdateVehicleRequest_modelManifestArn = UpdateVehicleRequest.AddMember("modelManifestArn", _arn)
-
-	UpdateVehicleRequest_decoderManifestArn = UpdateVehicleRequest.AddMember("decoderManifestArn", _arn)
-
-	UpdateVehicleRequest_attributes = UpdateVehicleRequest.AddMember("attributes", _attributesMap)
-
-	UpdateVehicleRequest_attributeUpdateMode = UpdateVehicleRequest.AddMember("attributeUpdateMode", UpdateMode)
-
-	UpdateVehicleRequest_stateTemplatesToAdd = UpdateVehicleRequest.AddMember("stateTemplatesToAdd", _StateTemplateAssociations)
-
-	UpdateVehicleRequest_stateTemplatesToRemove = UpdateVehicleRequest.AddMember("stateTemplatesToRemove", _StateTemplateAssociationIdentifiers)
-
-	UpdateVehicleRequest_stateTemplatesToUpdate = UpdateVehicleRequest.AddMember("stateTemplatesToUpdate", _StateTemplateAssociations)
-
-	UpdateVehicleResponse_vehicleName = UpdateVehicleResponse.AddMember("vehicleName", _vehicleName)
-
-	UpdateVehicleResponse_arn = UpdateVehicleResponse.AddMember("arn", _arn)
-
+const ns = "com.amazonaws.iotfleetwise"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2D1p,
+	e5bBD,
+	eGtzG,
+	eQ6MD,
+	eha3h,
+	eFrOj,
+	e9fhP,
+	ekItR,
+	edi4p,
+	ePs3Y,
+	eHJce,
+	e3cm7,
+	eGvjJ,
+	edOIs,
+	eeVhw,
+	eRxuW,
+	e90DB,
+	eeTXY,
+	ePzHf,
+	eoHmA,
+	ealY6,
+	ekyYK,
+	exNOS,
+	eNqlo,
+	ea3OF,
+	e664a,
+	el0WI,
+	e4t1r,
+	esnpm,
+	exVMl,
+	e2W5Y,
+	e5Wa2,
+	efeNX,
+	e2wkw,
+	eRbiu,
+	eJAa1,
+	e5AJO,
+	eAA3i,
+	ehOI2,
+	eVy6F,
+	eJaq4,
+	em9DP,
+	eM9Sf,
+	eLQXp,
+	epcOt,
+	eQNb2,
+	eiwcJ,
+	ePy8S,
+	eTF9d,
+	edZFM,
+	eIiA3,
+	e7v2D,
+	exUwW,
+	eJH2n,
+	eS3ro,
+	eP9tY,
+	ew31I,
+	eaKL9,
+	erhKV, eeVOu,
+	ebFqP,
+	eg4mE, e7F4g, eTsWT, elH1Y, eBeSf, e4Yw9, eStM5, eIi3U, eq4wY, eHTrA, eE2h1, eTfHo,
+	e5dau,
+	e6Yk3,
+	e1mJU, ehKzD, eGPhB, eS1ek, eh5s7, eIVw7, ek1uz, evaPP, ee4pg, e2GZI, el26x, ejNnz,
+	ei7RE,
+	e6YJt, e1W7t,
+	ei57K, eAqBC, eoE59,
+	eoIjJ,
+	eTSAr, eLxkR,
+	eyx8V, eekGw, ewNTV, eaifO, emMVa,
+	e9UXb,
+	eBFNK,
+	eaFyi, eb2dc, e0VlQ, eR0lj, e6l7l,
+	enkmq, eMgpy,
+	eQ7Et, ep2LE, eAiBU, eCWt5, ezP2J, eNsMb, ehg9g, ekDwg, eHLEH,
+	e0Edl, eWxaA, eRvEV, ecbMd,
+	etLNc, eBO4R, eV6Dm, eQtba,
+	ePjZE,
+	ecvb6, eQSEG, eDAB6, eYfkF, eCkIV, eTMOW, et1uE, ew5hp, ertBj, eT0HY,
+	e6ezG,
+	e2FjM, eMpgW, esXYu,
+	e2SPV,
+	eEZBV,
+	eQjhH, eVYKe, eK4Io,
+	eZfor, eUzhP, egyhH,
+	eGV8X, eJAhk, egjrr, eiJy7, ecfDS,
+	ePgOr, epQUU, exd6Q,
+	erXRE, eXdI4, eNvu7, erLQn,
+	eL0Mo, etq4N, ec3Zc, eJqQA,
+	e784K, eOVms,
+	eSNAo, enzWY, eNtLw, eWq1c, eO7dd, eHmKa, e9Rfn, eU5Ty,
+	eM36B, euFAy,
+	emb4V, ekWsS, eVqB0, eWB3q,
+	equwz, eXN4R,
+	ek2o2,
+	e9BY4, eJJPJ,
+	eQzIV, eyzIs,
+	e2hY7,
+	eSHhP,
+	ezwjL, eUzWR, ePQHq, eaBvj, eLLXm, eXHvZ, e9PW7, euPiv,
+	epmfC, eu8ZQ, eAEpF, etuIz, eFKmT,
+	et2s0, errrx, eBKtc, en7YC,
+	eqhUt, eKNR3,
+	evEaX, eqMvI,
+	eKlzg, ebECL, ezLUi,
+	eHZDj, e5z6d, eDyZf, e6COT,
+	eNZeR,
+	eKcpH, e30QI,
+	ehaVM, eboyY, e5az6, eLAjL,
+	eYeZp, eqiia, eKxQo,
+	eQhva, e2Svb,
+	eeC6r, e7brj, eWH2F, eACrs, e38fn, eY72j, eGpgH, eG0Ej, eOYWE,
+	e2KNQ, e9HaU, eAd1Q, eY6VJ,
+	e01bz, eaqde,
+	ep4qz,
+	eHH6D, eoond, epysY,
+	eSaLE,
+	eakYP, eFVu3, el5xr, e3u0e,
+	eg8Uk, eolyb, eHpov,
+	elIeI,
+	eQo6E,
+	eJvgu, eAL9b,
+	esrBE,
+	evIRF,
+	euBXJ, eld6Z,
+	e32IR, eJpuS,
+	ezCOD, eOJP2, ecvsW, eH9WW, ei9KW, eHPPx, eKPgr,
+	etKYT, eVRnW,
+	e1xCG, eevav,
+	elIQh,
+	eaxht, ebUuq, eharo, emGKr,
+	evm4l, eDvg4,
+	eMBZB,
+	esXAs,
+	edzd4, eLUL4,
+	ew1MU, eFXmQ, eYgVK,
+	eWwll, eCuKX, eHifQ,
+	erxbP, eMKtL,
+	e5Sec, eVdNJ, eV1em, eZ0rm,
+	eG00X, enmDz, ehSqF,
+	ezKLT, eoyqa, ehx40, eZozm,
+	ebUoI, eXUgE,
+	egkpR, e6ZEw,
+	egN4k, eZXhd, eF1UF,
+	eaplh,
+	eeC8n, ejZ9s, exBM7, erYEs,
+	eoJ81, eXYGV,
+	exLN2, eYS76,
+	e30g0,
+	eRHSF, erEFW, eivFp,
+	el4ns, eKMyS, eVUSm, e45eR, eZXQ2,
+	eeo3v,
+	e92MO,
+	eHdZF,
+	ebNMa,
+	eWOGu, eiJHQ, emYQz,
+	el9kq, eVbge,
+	ei3Y5, eQfBc, eOHrP, eFCd9, ebvlV, e6U6E, e3wnH, euhVb,
+	eL62a, eY6Nt, eWdxO,
+	ej4rl,
+	eAYH6, eKYWG, e3svd,
+	eTcFM,
+	e9SDq, eaHHw,
+	eyUYl, eYj5c,
+	eqrXJ, ewjQB,
+	ei8co, e8IV3, edUFe, eUXYA, eJvGz, eBopV, ewHf5,
+	ek6ht, eEA4c, eR5LU, eNHQz, eyBJo, ezSbZ, eT6sg, eKDD1, eenvg,
+	e2vsS, ewRmO,
+	egVy5, elc2X, eNnMM, ekoq7, e2sgD,
+	e0qW6,
+	ebhnx, e84PX, ewFoN, e3dq0, ecEty, etOxR, e50CR,
+	e0vav, ezXdh, eLFYA, eA3pD, ePcAK, eTE3L, eGN4V, eoXmQ,
+	e24RJ, e98tS, eoUSr,
+	epUSF, eVYoX, eAM2P, eiPvW, eJPZ1, ehh16, eUFl1, emhmE, ehdMQ, exBtZ, eE9l2, eerpN, ekrxF, eS0ve, e4WiQ, eYRdX, e2lWH, e9tit, eqqs6, eIj69, eGII6, eKkWA, e9G0D, etZ0H, ezkov, eCCsX, eBkOj, eKXM5, e6X1E, e0ilu,
+	eg3UF,
+	ezalL, eLqDK,
+	ekMb5, eomiJ,
+	eq6ta,
+	ehSm7,
+	eLeak,
+	e00S0,
+	eDO9A, ecE9b, eY5vt, e0GcO, eQHBP, eUxtg, eyEpd, eBCnb,
+	eLXRS,
+	eq4l3, eYCmz, etP8p, e4x7S, eJMdC, ehBsF, eUg42, esVCi, eYOfP, eopFu, ezLcY, eSqeS,
+	eMN2s,
+	e4i7v,
+	esHqj, ecIyy,
+	epBrp,
+	e5idq,
+	eQp43,
+	enYMv, eBhNJ,
+	eHmd0,
+	egeNx,
+	e2aVu,
+	ebhVw, eEybL, esCW3, eqtk5,
+	ePXC9,
+	eAfIJ,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eUGDE,
+	eidPf,
+	eH1PN, etsKD, eUfUl, e6kjV, eHAC7,
+	eIStJ, e3LiH, ewWMK, ej79g, eHAua, etKdQ, ewNgs, eRiQQ, eWsKR, eytWG, ei8ZG, evYGv, eXeWz, e3OT0, ewbag, eqOFJ,
+	eNCdc,
+	egIOO, eDsJ9, ewGqq, efNGV, ejBfV,
+	espD3, e6Scd, e5V41, eJNXX, eUpOe, e8alY, e5X0l, efja6, eugIS, eVHgD, eAuaj,
+	ekss5, ewLlZ,
+	euIRE, ecXFZ, eCnJK, eZurM, ey6CA,
+	euPgI, eHuzq, ekz8r, exc3V, ek1C3, efJYm, eIbNp, eZKgN,
+	exhgP, edffE, eYjtD, eGx3w, ekMPQ, eeBIG, eu6AM, esI2I, ekY5e, eRY0Q, efvbw, e7fzU, elW0s, e23sT, eBBHa, euyOn, eHPqe,
+	ed9Yu, eBppR,
+	e1qAD, eKD07, ezQXO, erKYu, e3KL4,
+	eF8LB, eEqTU, ektnr,
+	eeAkm, ezxPY, eNL1W, ecLrc, eYvAV,
+	eXkKk, ezXtH,
+	ecjSa, efCDG, eACFO, e3ARM, eQ7sM,
+	eiXTV, eT53v,
+	ebH3p, eKnrY, e6HIq, eRh5i, e8dzC, efz1u, eOFvt,
+	eWki4, elMwT, eppkn,
+	euK7w, euk34, eNdg7,
+	etfnl, eFVGa, e7qqz,
+	ejrDE, epioQ,
+	eFfXH, ekMxd,
+	eG5xE, epzB2,
+	e3NEU, eW6gQ,
+	eYr3y, emnrA,
+	e5aT9, eEHtb,
+	ezSFh, eORS6, eDOlf, ebp99, eESLr, eHZqt, et5zL, e7GTx,
+	e4dvZ, e7vb9, esXlV,
+	emAtT,
+	ewC3o, eEvTe, ec2uz,
+	emdUD,
+	eZLSJ, e60J4, epBlq,
+	eU5Y3, e1k8p, eWCkT, eDBHH,
+	eyLQ9,
+	eRifP, e609U, eJ4Sr,
+	edMGy, e7R2h, eT5vn, eVY8S,
+	eON3X,
+	e3cUl,
+	eXyoT, eyxaq, ecM6J, e2pU5,
+	edclt, eE2os,
+	eB0ZL, efaJH, egh2e,
+	eiypt, ebpfN, e76q1, ev7sB, eq3uP,
+	eO8hM, eNsr0, eJSxH, e4Ob5,
+	e3SqX,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b, egRGk, e5seQ, ezMF9,
+	efpKB, eV7hV,
+	eCD53, eVVKt,
+	e3ku2, ejpTS, eajA8,
+	eZrIO,
+	eoMPJ, eVs5K, eOdUM,
+	ej9rV,
+	ebgiq, eiop3, e9DTT, eX39H, eLQoY, erCiU, e0OJ5,
+	eub1R, eXmqm, eHwtQ,
+	eCDoO,
+	eLVQG,
+	eCt3N, eh0Rk, eR0Ec, eQeHC, e1kU5,
+	eIv3H,
+	erKys, eaf9o, e6z9Y,
+	e3Sq5,
+	eeSPH, eXRXs, eBcKB, ePXlV, e5ync,
+	euqWc, eK97N, eYMLz,
+	eHUMC, eVilO, ekFoT, e8ld3,
+	ez9er, eUXaf,
+	eERbY, eNL3G, ecuJX, eFf3M, es9y0, eZwcN, eGpzC, edsFG, egE7C,
+	ef9bm, ea0Ky,
+	e8xzN, eroUI, e0IUa,
+	eiBRF, e1YtX,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	e5cdX, epq9J, eBg1a,
+	eGZy3, elwp5, eciGW,
+	eQbLq,
+	eJmqb, e6quS,
+	eN5QG,
+	ep62Q, epcfk,
+	eB5D1, e8q5p, ebqGs, e8LsD, epZm7, eUsjG, eZMjB,
+	eiwk6, eub96, ejvbl, eT1Qm,
+	eJSez, ed98h,
+	esU0J, emIiC,
+	eQJ9S, ecZeg, eCVlu, exbSq, emi5n, eRmgl, e77TJ, ezTc6,
+	eukw4,
+	euG8w, eGB84, e0aZW,
+	eGZsM,
+	e0Kcl, eN5PQ,
+	eqGvV, ehYa0, eJ3hd,
+	ekOJW, eSB6K,
+	exlNV, epxyC, ekFg3,
+	eiurF, eczlR, ekoSy, e8XZ8, ew4l4, ey1gM, ePxi7, eMJpo, epDpH, eehDl, eUQ32, eKkRj, eGYtI, eGZM6, eKIb2, es97l, em3PD, exLpC, e2yrN,
+	eIopV, ebBhU, eO2nv,
+	eqxBN, e9jMu, eD8pK, e2hqu, eykD1, exjer, e96NQ, eqEc0,
+	eFLrw, eBmhv, eQFU2,
+	enmcW, eDLgv, eVaux, eiJd0, e5r34,
+	e0xMf, eopYb, e48Dr,
+	ev1ma, e8u22, eHZBC, erD0G, eRqv3, eSwiM,
+	e5enG, ecjIZ, e669C,
+	ewrf2, e8QAo, egX6P, elT7h, ecOza,
+	eDPxE, e5gJv, eeQgV,
+	elBD2, eziAT, e0Ews, ePfXz, eTMlB, ea6bG, erW99, eHGHI,
+	eYIaH, ewdC2, eNq3a, eQFci,
+	er1LG, eDfqZ, eltYb, e3HPQ, egBJg, engBM, eNOB2, eBjMH,
+	edniS, eX0oz, ev7h2, ev0Op,
+	e7dvi, e8BBZ,
+	elGZH, eUxAo, eRpjQ,
+	ePmGU, eKyfz,
+	e7lNq, erkz5, eVfEa,
+	e7UIn, ewCVj,
+	eCCln, erD75, edhxr,
+	eQJmz, eDMz2,
+	e7f9Q, e3PA3, eAUC2,
+	eUQpB, eyNIu,
+	evjLM, elqlW, elEFO,
+	etvyQ, eNaAl,
+	ejSQF, eHmQL, ehsQ8, ewVhX,
+	e3x0c, e0Rgp,
+	eX2y0, eKEpE, eoxKx,
+	eSoCK, ejZqX, eQeHB,
+	eW72u,
+	eGne8, eXJSX,
+	eXQEP, eMGQQ, e4Wpv, eNS6B, esXEU, e5f71, eWCZd, ewRNt, eg02O, eXbPq, e8g20, e8mj7, einP7, eYU1A, eSbPx, ey6YQ, eSRQ8, eWemd, eofF6, emB2n, efeZl, euWaB,
+	ePN7b, en5a5,
+	ea0c9, etTEC, ezECg, eZRdW, ekTjK, efOnO, e8VvN, eYTCa, evIpG,
+	e2WF7,
+	epiCI, eOo8D, eUZFh, eOsWU, eIyyS, eSTZl, ezHpz,
+	eDkxA, eVRuH,
+	etSQv, eOhly, ecAkc, eHMwR, ecxQQ, edpU8, epfEb,
+	e5bpP,
+	enGJd, e4s67,
+	eYPsx, eCeyM,
+	e3tln, emPyi, e87Sv, ena2s, enZyy, ePdqU, eBGzO, ewNOq,
+	eDQxj,
+	eSGTu, eCIYD, evVMV, eWSvE, eHv8A, eGaQp, eyDMW,
+	eG23G, e77cD,
+	e4eS8, eL5Sw, et4Uj, evAvJ, efIkS, e3WEM, ePE4C,
+	e8Kg3, ei1pX,
+	eCL0T, ebKbs, eY2jt, eG1gb, emPJk, eJq2b, eIET1, e7QVC, eipB8, erxJX, eQ2Cx,
+	e2FD6, eMs2b,
+	eZa3p, eajsd, eajuL, ev5YU, eoejX, e0uAB, eXkE4, e3bjG, eYQ8r,
+	eduE5, eRCh5, eW3DV, eQlxC,
+	eMs9A, eWP7a, eiAl4,
+	eWmjF, e11zL, eBG87,
+	e1CrQ, ejBGM, eO8G1,
+	e5wX6, eohJ3, ebRb8, e5lVo, eyAsX,
+	egzau, ekcKv, eUkC4,
+	eyr8T, e63Bg, ePhQC, en5WK, eCXip,
+	ecaMa, eQAaE, ePNF7,
+	eJqjq, efpDY, eYY3c, eDwKs,
+	eAlMO, ePrYy, eX5N9,
+	evrnC, eo9sk, exjlX, e4bHP,
+	emFE0, eNbXB, eG7RQ,
+	eUDG7, eDoW6, eALmg, ebw0w, en7lO,
+	ephHN, e5wpq, eGx2E,
+	ePRrp, eCY3r, eLKBs, el50B,
+	e8NNL, efTog, edToV,
+	eFUyM, eiWJ7, e7T3j, edCEa,
+	ejOqK, eWp1l, eM5ai,
+	ea9sD, eiOtL, ea8uo, e8a83,
+	ew791, e5Pfk, evZ5k,
+	emU1w, el8CG, e9CSp, e7BsS, ezo06,
+	exTxD, epYv3, epyRV,
+	eNytY, eYztQ, e8Jqe, eTQax, eeGw8,
+	ezWKT, eocGo, euwuu,
+	e9rCh, eVn06, eaD15,
+	ejmyx, eZ47s, esaSF,
+	eKsv9, eJnWN, eonFu, e2wTP,
+	eDZAn, ePSoe, eMv1b,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eyFAZ, e8mNA, eSHUd, eTLES,
+	eHTCV, eDllh, e3T9k,
+	eSI1f, eXqW6, eKgnj, e814A, eLNy6, ePB2Y, eXqEw,
+	egbOI, eoD7h, eMo9n,
+	eViF9, e8fVx, enMHo,
+	esar9, elAsG, eWrss, eJMVz,
+	epy5g, eaL7k,
+	e3YSE,
+	et4pf, eW6ae, eO7Pc,
+	eyxVi, eQZ8A, elq6U, eZV4n, eecGP, eHyzU,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	erEll, ejeHC, e1626, esDTu, eaGAG,
+	es4U7, eEoHv, eHglW, eGayp,
+	exRbr, erNj3, eMVvA, e7h9v, eiHaP, eKd4L, ehjAF, e5k5K, eDAEC, effca, eFvBB,
+	eZ2sv, eqlm1, eT5VX,
+	eNpqK, emRTQ, ep449,
+	e6EdC, e02Nt, eBfOm,
+	eXzWU, e292V, erDs3, eVjMQ, eNWH7, eeH3I,
+	esAH7, euyzM, eMA9D,
+	eMnSS, e4tFJ, e7orG, evHDG, eVluO, e3EeA,
+	edO5w, esOfu, eVMTh,
+	ecRsr, e7kCh, enP4Q, e31Ku, eKmGu, eWgFN, enB5k,
+	eLf0K, eWWJT, euBuz, ed1dC,
+	eXupL, eYL9e, efvzj, ebh0G, eE1by, epj3T, eoaaW, ejncC, e3bC8,
+	eT3L2, eEFim, e4ryU smithy.SchemaExtensions
+
+var i2D1p = n("AssociateVehicleFleet")
+var i5bBD = n("BatchCreateVehicle")
+var iGtzG = n("BatchUpdateVehicle")
+var iQ6MD = n("CreateCampaign")
+var iha3h = n("CreateDecoderManifest")
+var iFrOj = n("CreateFleet")
+var i9fhP = n("CreateModelManifest")
+var ikItR = n("CreateSignalCatalog")
+var idi4p = n("CreateStateTemplate")
+var iPs3Y = n("CreateVehicle")
+var iHJce = n("DeleteCampaign")
+var i3cm7 = n("DeleteDecoderManifest")
+var iGvjJ = n("DeleteFleet")
+var idOIs = n("DeleteModelManifest")
+var ieVhw = n("DeleteSignalCatalog")
+var iRxuW = n("DeleteStateTemplate")
+var i90DB = n("DeleteVehicle")
+var ieTXY = n("DisassociateVehicleFleet")
+var iPzHf = n("GetCampaign")
+var ioHmA = n("GetDecoderManifest")
+var ialY6 = n("GetEncryptionConfiguration")
+var ikyYK = n("GetFleet")
+var ixNOS = n("GetLoggingOptions")
+var iNqlo = n("GetModelManifest")
+var ia3OF = n("GetRegisterAccountStatus")
+var i664a = n("GetSignalCatalog")
+var il0WI = n("GetStateTemplate")
+var i4t1r = n("GetVehicle")
+var isnpm = n("GetVehicleStatus")
+var ixVMl = n("ImportDecoderManifest")
+var i2W5Y = n("ImportSignalCatalog")
+var i5Wa2 = n("ListCampaigns")
+var ifeNX = n("ListDecoderManifestNetworkInterfaces")
+var i2wkw = n("ListDecoderManifests")
+var iRbiu = n("ListDecoderManifestSignals")
+var iJAa1 = n("ListFleets")
+var i5AJO = n("ListFleetsForVehicle")
+var iAA3i = n("ListModelManifestNodes")
+var ihOI2 = n("ListModelManifests")
+var iVy6F = n("ListSignalCatalogNodes")
+var iJaq4 = n("ListSignalCatalogs")
+var im9DP = n("ListStateTemplates")
+var iM9Sf = n("ListTagsForResource")
+var iLQXp = n("ListVehicles")
+var ipcOt = n("ListVehiclesInFleet")
+var iQNb2 = n("PutEncryptionConfiguration")
+var iiwcJ = n("PutLoggingOptions")
+var iPy8S = n("RegisterAccount")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iIiA3 = n("UpdateCampaign")
+var i7v2D = n("UpdateDecoderManifest")
+var ixUwW = n("UpdateFleet")
+var iJH2n = n("UpdateModelManifest")
+var iS3ro = n("UpdateSignalCatalog")
+var iP9tY = n("UpdateStateTemplate")
+var iw31I = n("UpdateVehicle")
+var iaKL9 = n("IoTAutobahnControlPlane")
+var irhKV = n("AccessDeniedException")
+var ibFqP = n("actionEventExpression")
+var ig4mE = n("Actuator")
+var i5dau = n("AmazonResourceName")
+var i6Yk3 = n("arn")
+var i1mJU = n("Attribute")
+var ii7RE = n("attributeName")
+var i6YJt = n("attributeNamesList")
+var ii57K = n("attributesMap")
+var ioIjJ = n("attributeValue")
+var iTSAr = n("attributeValuesList")
+var iyx8V = n("Branch")
+var i9UXb = n("campaignArn")
+var iBFNK = n("campaignName")
+var iaFyi = n("CampaignStatus")
+var inkmq = n("campaignSummaries")
+var iQ7Et = n("CampaignSummary")
+var i0Edl = n("CanDbcDefinition")
+var itLNc = n("CanInterface")
+var iPjZE = n("CanInterfaceName")
+var icvb6 = n("CanSignal")
+var i6ezG = n("CanSignalName")
+var i2FjM = n("CloudWatchLogDeliveryOptions")
+var i2SPV = n("CloudWatchLogGroupName")
+var iEZBV = n("collectionPeriodMs")
+var iQjhH = n("CollectionScheme")
+var iZfor = n("Compression")
+var iGV8X = n("ConditionBasedCollectionScheme")
+var iPgOr = n("ConditionBasedSignalFetchConfig")
+var irXRE = n("ConflictException")
+var iL0Mo = n("CreateVehicleError")
+var i784K = n("createVehicleErrors")
+var iSNAo = n("CreateVehicleRequestItem")
+var iM36B = n("createVehicleRequestItems")
+var imb4V = n("CreateVehicleResponseItem")
+var iquwz = n("createVehicleResponses")
+var ik2o2 = n("CustomDecodingId")
+var i9BY4 = n("CustomDecodingInterface")
+var iQzIV = n("CustomDecodingSignal")
+var i2hY7 = n("CustomDecodingSignalInterfaceName")
+var iSHhP = n("customerAccountId")
+var izwjL = n("CustomProperty")
+var ipmfC = n("CustomStruct")
+var it2s0 = n("DataDestinationConfig")
+var iqhUt = n("DataDestinationConfigs")
+var ivEaX = n("DataExtraDimensionNodePathList")
+var iKlzg = n("DataFormat")
+var iHZDj = n("DataPartition")
+var iNZeR = n("DataPartitionId")
+var iKcpH = n("DataPartitions")
+var ihaVM = n("DataPartitionStorageOptions")
+var iYeZp = n("DataPartitionUploadOptions")
+var iQhva = n("decoderManifestSummaries")
+var ieC6r = n("DecoderManifestSummary")
+var i2KNQ = n("DecoderManifestValidationException")
+var i01bz = n("DefaultForUnmappedSignalsType")
+var ip4qz = n("description")
+var iHH6D = n("DiagnosticsMode")
+var iSaLE = n("double")
+var iakYP = n("EncryptionStatus")
+var ig8Uk = n("EncryptionType")
+var ilIeI = n("errorMessage")
+var iQo6E = n("eventExpression")
+var iJvgu = n("EventExpressionList")
+var isrBE = n("fetchConfigEventExpression")
+var ivIRF = n("fleetId")
+var iuBXJ = n("fleets")
+var i32IR = n("fleetSummaries")
+var izCOD = n("FleetSummary")
+var itKYT = n("FormattedVss")
+var i1xCG = n("Fqns")
+var ilIQh = n("FullyQualifiedName")
+var iaxht = n("IamRegistrationResponse")
+var ivm4l = n("IamResources")
+var iMBZB = n("IAMRoleArn")
+var isXAs = n("InterfaceId")
+var idzd4 = n("InterfaceIds")
+var iw1MU = n("InternalServerException")
+var iWwll = n("InvalidNetworkInterface")
+var irxbP = n("InvalidNetworkInterfaces")
+var i5Sec = n("InvalidNodeException")
+var iG00X = n("InvalidSignal")
+var izKLT = n("InvalidSignalDecoder")
+var ibUoI = n("InvalidSignalDecoders")
+var igkpR = n("InvalidSignals")
+var igN4k = n("InvalidSignalsException")
+var iaplh = n("languageVersion")
+var ieC8n = n("LimitExceededException")
+var ioJ81 = n("listOfStrings")
+var ixLN2 = n("ListResponseScope")
+var i30g0 = n("listVehiclesMaxResults")
+var iRHSF = n("LogType")
+var il4ns = n("ManifestStatus")
+var ieo3v = n("maxResults")
+var i92MO = n("maxSampleCount")
+var iHdZF = n("maxStringSize")
+var ibNMa = n("message")
+var iWOGu = n("MessageSignal")
+var il9kq = n("modelManifestSummaries")
+var ii3Y5 = n("ModelManifestSummary")
+var iL62a = n("ModelSignalsMap")
+var ij4rl = n("MqttTopicArn")
+var iAYH6 = n("MqttTopicConfig")
+var iTcFM = n("NetworkFileBlob")
+var i9SDq = n("NetworkFileDefinition")
+var iyUYl = n("NetworkFileDefinitions")
+var iqrXJ = n("NetworkFilesList")
+var ii8co = n("NetworkInterface")
+var ik6ht = n("NetworkInterfaceFailureReason")
+var i2vsS = n("NetworkInterfaces")
+var igVy5 = n("NetworkInterfaceType")
+var i0qW6 = n("nextToken")
+var ibhnx = n("Node")
+var i0vav = n("NodeCounts")
+var i24RJ = n("NodeDataEncoding")
+var ipUSF = n("NodeDataType")
+var ig3UF = n("NodePath")
+var izalL = n("NodePaths")
+var ikMb5 = n("Nodes")
+var iq6ta = n("nonNegativeInteger")
+var ihSm7 = n("number")
+var iLeak = n("ObdBitmaskLength")
+var i00S0 = n("ObdByteLength")
+var iDO9A = n("ObdInterface")
+var iLXRS = n("ObdInterfaceName")
+var iq4l3 = n("ObdSignal")
+var iMN2s = n("ObdStandard")
+var i4i7v = n("OnChangeStateTemplateUpdateStrategy")
+var isHqj = n("PeriodicStateTemplateUpdateStrategy")
+var ipBrp = n("positiveInteger")
+var i5idq = n("positiveLong")
+var iQp43 = n("Prefix")
+var inYMv = n("PrimitiveMessageDefinition")
+var iHmd0 = n("priority")
+var igeNx = n("ProtocolName")
+var i2aVu = n("ProtocolVersion")
+var ibhVw = n("RegistrationStatus")
+var iPXC9 = n("ResourceIdentifier")
+var iAfIJ = n("resourceName")
+var ivunP = n("ResourceNotFoundException")
+var iUGDE = n("ResourceUniqueId")
+var iidPf = n("RetryAfterSeconds")
+var iH1PN = n("ROS2PrimitiveMessageDefinition")
+var iIStJ = n("ROS2PrimitiveType")
+var iNCdc = n("S3BucketArn")
+var igIOO = n("S3Config")
+var ispD3 = n("Sensor")
+var ikss5 = n("signalCatalogSummaries")
+var iuIRE = n("SignalCatalogSummary")
+var iuPgI = n("SignalDecoder")
+var ixhgP = n("SignalDecoderFailureReason")
+var id9Yu = n("SignalDecoders")
+var i1qAD = n("SignalDecoderType")
+var iF8LB = n("SignalFetchConfig")
+var ieAkm = n("SignalFetchInformation")
+var iXkKk = n("SignalFetchInformationList")
+var icjSa = n("SignalInformation")
+var iiXTV = n("SignalInformationList")
+var ibH3p = n("SignalNodeType")
+var iWki4 = n("SignalValueType")
+var iuK7w = n("SpoolingMode")
+var itfnl = n("StateTemplateAssociation")
+var ijrDE = n("StateTemplateAssociationIdentifiers")
+var iFfXH = n("StateTemplateAssociations")
+var iG5xE = n("StateTemplateDataExtraDimensionNodePathList")
+var i3NEU = n("StateTemplateMetadataExtraDimensionNodePathList")
+var iYr3y = n("StateTemplateProperties")
+var i5aT9 = n("StateTemplateSummaries")
+var izSFh = n("StateTemplateSummary")
+var i4dvZ = n("StateTemplateUpdateStrategy")
+var imAtT = n("statusStr")
+var iwC3o = n("StorageCompressionFormat")
+var imdUD = n("StorageLocation")
+var iZLSJ = n("StorageMaximumSize")
+var iU5Y3 = n("StorageMaximumSizeUnit")
+var iyLQ9 = n("StorageMaximumSizeValue")
+var iRifP = n("StorageMinimumTimeToLive")
+var idMGy = n("StorageMinimumTimeToLiveUnit")
+var iON3X = n("StorageMinimumTimeToLiveValue")
+var i3cUl = n("string")
+var iXyoT = n("StructuredMessage")
+var idclt = n("StructuredMessageDefinition")
+var iB0ZL = n("StructuredMessageFieldNameAndDataTypePair")
+var iiypt = n("StructuredMessageListDefinition")
+var iO8hM = n("StructuredMessageListType")
+var i3SqX = n("StructureMessageName")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ifpKB = n("TimeBasedCollectionScheme")
+var iCD53 = n("TimeBasedSignalFetchConfig")
+var i3ku2 = n("TimePeriod")
+var iZrIO = n("timestamp")
+var ioMPJ = n("TimestreamConfig")
+var ij9rV = n("TimestreamDatabaseName")
+var ibgiq = n("TimestreamRegistrationResponse")
+var iub1R = n("TimestreamResources")
+var iCDoO = n("TimestreamTableArn")
+var iLVQG = n("TimestreamTableName")
+var iCt3N = n("TimeUnit")
+var iIv3H = n("TopicName")
+var irKys = n("TriggerMode")
+var i3Sq5 = n("uint32")
+var ieSPH = n("UpdateCampaignAction")
+var iuqWc = n("UpdateMode")
+var iHUMC = n("UpdateVehicleError")
+var iz9er = n("updateVehicleErrors")
+var iERbY = n("UpdateVehicleRequestItem")
+var if9bm = n("updateVehicleRequestItems")
+var i8xzN = n("UpdateVehicleResponseItem")
+var iiBRF = n("updateVehicleResponseItems")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i5cdX = n("VehicleAssociationBehavior")
+var iGZy3 = n("VehicleMiddleware")
+var iQbLq = n("VehicleMiddlewareName")
+var iJmqb = n("VehicleMiddlewareProtocol")
+var iN5QG = n("vehicleName")
+var ip62Q = n("vehicles")
+var iB5D1 = n("VehicleState")
+var iiwk6 = n("VehicleStatus")
+var iJSez = n("VehicleStatusList")
+var isU0J = n("vehicleSummaries")
+var iQJ9S = n("VehicleSummary")
+var iukw4 = n("wildcardSignalName")
+var iuG8w = n("AssociateVehicleFleetRequest")
+var iGZsM = n("AssociateVehicleFleetResponse")
+var i0Kcl = n("BatchCreateVehicleRequest")
+var iqGvV = n("BatchCreateVehicleResponse")
+var ikOJW = n("BatchUpdateVehicleRequest")
+var ixlNV = n("BatchUpdateVehicleResponse")
+var iiurF = n("CreateCampaignRequest")
+var iIopV = n("CreateCampaignResponse")
+var iqxBN = n("CreateDecoderManifestRequest")
+var iFLrw = n("CreateDecoderManifestResponse")
+var inmcW = n("CreateFleetRequest")
+var i0xMf = n("CreateFleetResponse")
+var iv1ma = n("CreateModelManifestRequest")
+var i5enG = n("CreateModelManifestResponse")
+var iwrf2 = n("CreateSignalCatalogRequest")
+var iDPxE = n("CreateSignalCatalogResponse")
+var ilBD2 = n("CreateStateTemplateRequest")
+var iYIaH = n("CreateStateTemplateResponse")
+var ir1LG = n("CreateVehicleRequest")
+var idniS = n("CreateVehicleResponse")
+var i7dvi = n("DeleteCampaignRequest")
+var ilGZH = n("DeleteCampaignResponse")
+var iPmGU = n("DeleteDecoderManifestRequest")
+var i7lNq = n("DeleteDecoderManifestResponse")
+var i7UIn = n("DeleteFleetRequest")
+var iCCln = n("DeleteFleetResponse")
+var iQJmz = n("DeleteModelManifestRequest")
+var i7f9Q = n("DeleteModelManifestResponse")
+var iUQpB = n("DeleteSignalCatalogRequest")
+var ivjLM = n("DeleteSignalCatalogResponse")
+var itvyQ = n("DeleteStateTemplateRequest")
+var ijSQF = n("DeleteStateTemplateResponse")
+var i3x0c = n("DeleteVehicleRequest")
+var iX2y0 = n("DeleteVehicleResponse")
+var iSoCK = n("DisassociateVehicleFleetRequest")
+var iW72u = n("DisassociateVehicleFleetResponse")
+var iGne8 = n("GetCampaignRequest")
+var iXQEP = n("GetCampaignResponse")
+var iPN7b = n("GetDecoderManifestRequest")
+var ia0c9 = n("GetDecoderManifestResponse")
+var i2WF7 = n("GetEncryptionConfigurationRequest")
+var ipiCI = n("GetEncryptionConfigurationResponse")
+var iDkxA = n("GetFleetRequest")
+var itSQv = n("GetFleetResponse")
+var i5bpP = n("GetLoggingOptionsRequest")
+var inGJd = n("GetLoggingOptionsResponse")
+var iYPsx = n("GetModelManifestRequest")
+var i3tln = n("GetModelManifestResponse")
+var iDQxj = n("GetRegisterAccountStatusRequest")
+var iSGTu = n("GetRegisterAccountStatusResponse")
+var iG23G = n("GetSignalCatalogRequest")
+var i4eS8 = n("GetSignalCatalogResponse")
+var i8Kg3 = n("GetStateTemplateRequest")
+var iCL0T = n("GetStateTemplateResponse")
+var i2FD6 = n("GetVehicleRequest")
+var iZa3p = n("GetVehicleResponse")
+var iduE5 = n("GetVehicleStatusRequest")
+var iMs9A = n("GetVehicleStatusResponse")
+var iWmjF = n("ImportDecoderManifestRequest")
+var i1CrQ = n("ImportDecoderManifestResponse")
+var i5wX6 = n("ImportSignalCatalogRequest")
+var igzau = n("ImportSignalCatalogResponse")
+var iyr8T = n("ListCampaignsRequest")
+var icaMa = n("ListCampaignsResponse")
+var iJqjq = n("ListDecoderManifestNetworkInterfacesRequest")
+var iAlMO = n("ListDecoderManifestNetworkInterfacesResponse")
+var ivrnC = n("ListDecoderManifestSignalsRequest")
+var imFE0 = n("ListDecoderManifestSignalsResponse")
+var iUDG7 = n("ListDecoderManifestsRequest")
+var iphHN = n("ListDecoderManifestsResponse")
+var iPRrp = n("ListFleetsForVehicleRequest")
+var i8NNL = n("ListFleetsForVehicleResponse")
+var iFUyM = n("ListFleetsRequest")
+var ijOqK = n("ListFleetsResponse")
+var ia9sD = n("ListModelManifestNodesRequest")
+var iw791 = n("ListModelManifestNodesResponse")
+var imU1w = n("ListModelManifestsRequest")
+var ixTxD = n("ListModelManifestsResponse")
+var iNytY = n("ListSignalCatalogNodesRequest")
+var izWKT = n("ListSignalCatalogNodesResponse")
+var i9rCh = n("ListSignalCatalogsRequest")
+var ijmyx = n("ListSignalCatalogsResponse")
+var iKsv9 = n("ListStateTemplatesRequest")
+var iDZAn = n("ListStateTemplatesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iyFAZ = n("ListVehiclesInFleetRequest")
+var iHTCV = n("ListVehiclesInFleetResponse")
+var iSI1f = n("ListVehiclesRequest")
+var igbOI = n("ListVehiclesResponse")
+var iViF9 = n("PutEncryptionConfigurationRequest")
+var isar9 = n("PutEncryptionConfigurationResponse")
+var ipy5g = n("PutLoggingOptionsRequest")
+var i3YSE = n("PutLoggingOptionsResponse")
+var it4pf = n("RegisterAccountRequest")
+var iyxVi = n("RegisterAccountResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var irEll = n("UpdateCampaignRequest")
+var is4U7 = n("UpdateCampaignResponse")
+var ixRbr = n("UpdateDecoderManifestRequest")
+var iZ2sv = n("UpdateDecoderManifestResponse")
+var iNpqK = n("UpdateFleetRequest")
+var i6EdC = n("UpdateFleetResponse")
+var iXzWU = n("UpdateModelManifestRequest")
+var isAH7 = n("UpdateModelManifestResponse")
+var iMnSS = n("UpdateSignalCatalogRequest")
+var idO5w = n("UpdateSignalCatalogResponse")
+var icRsr = n("UpdateStateTemplateRequest")
+var iLf0K = n("UpdateStateTemplateResponse")
+var iXupL = n("UpdateVehicleRequest")
+var iT3L2 = n("UpdateVehicleResponse")
+var pUnit = p("Unit")
+var pPrimitiveBoolean = p("PrimitiveBoolean")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/vehicles/{vehicleName}/associate",
+	Code: 204}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/vehicles",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/vehicles",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/campaigns/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/decoder-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/fleets/{fleetId}",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/model-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/signal-catalogs/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/state-templates/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/vehicles/{vehicleName}",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/campaigns/{name}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/decoder-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/fleets/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/model-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/signal-catalogs/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/state-templates/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/vehicles/{vehicleName}",
+	Code: 204}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/vehicles/{vehicleName}/disassociate",
+	Code: 204}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/campaigns/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/decoder-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/encryptionConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/fleets/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/loggingOptions",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/model-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/account/registration_status",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signal-catalogs/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/state-templates/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vehicles/{vehicleName}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vehicles/{vehicleName}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/decoder-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/signal-catalogs/{name}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/campaigns",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/decoder-manifests/{name}/network-interfaces",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/decoder-manifests",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/decoder-manifests/{name}/signals",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/fleets",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vehicles/{vehicleName}/fleets",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/model-manifests/{name}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/model-manifests",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signal-catalogs/{name}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/signal-catalogs",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/state-templates",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vehicles",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/fleets/{fleetId}/vehicles",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/encryptionConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/loggingOptions",
+	Code: 204}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/account/registration",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags",
+	Code: 204}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags",
+	Code: 204}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/campaigns/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/decoder-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/fleets/{fleetId}",
+	Code: 204}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/model-manifests/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/signal-catalogs/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/state-templates/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/vehicles/{vehicleName}",
+	Code: 204}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "listResponseScope"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "modelManifestArn"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signalCatalogArn"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signalNodeType"}}, DirectMask: 0x10}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attributeNames"}}, DirectMask: 0x10}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attributeValues"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mg4mE = lh(&hg4mE, &s7F4g, &sTsWT, &slH1Y, &sBeSf, &s4Yw9, &sStM5, &sIi3U, &sq4wY, &sHTrA, &sE2h1, &sTfHo)
+var m1mJU = lh(&h1mJU, &shKzD, &sGPhB, &sS1ek, &sh5s7, &sIVw7, &sk1uz, &svaPP, &se4pg, &s2GZI, &sl26x, &sjNnz)
+var m6YJt = l(&s1W7t)
+var mi57K = l(&sAqBC, &soE59)
+var mTSAr = l(&sLxkR)
+var myx8V = l(&sekGw, &swNTV, &saifO, &smMVa)
+var maFyi = l(&sb2dc, &s0VlQ, &sR0lj, &s6l7l)
+var mnkmq = l(&sMgpy)
+var mQ7Et = l(&sp2LE, &sAiBU, &sCWt5, &szP2J, &sNsMb, &shg9g, &skDwg, &sHLEH)
+var m0Edl = l(&sWxaA, &sRvEV, &scbMd)
+var mtLNc = l(&sBO4R, &sV6Dm, &sQtba)
+var mcvb6 = lh(&hcvb6, &sQSEG, &sDAB6, &sYfkF, &sCkIV, &sTMOW, &st1uE, &sw5hp, &srtBj, &sT0HY)
+var m2FjM = l(&sMpgW, &ssXYu)
+var mQjhH = l(&sVYKe, &sK4Io)
+var mZfor = l(&sUzhP, &sgyhH)
+var mGV8X = l(&sJAhk, &sgjrr, &siJy7, &scfDS)
+var mPgOr = l(&spQUU, &sxd6Q)
+var mrXRE = l(&sXdI4, &sNvu7, &srLQn)
+var mL0Mo = l(&stq4N, &sc3Zc, &sJqQA)
+var m784K = l(&sOVms)
+var mSNAo = l(&snzWY, &sNtLw, &sWq1c, &sO7dd, &sHmKa, &s9Rfn, &sU5Ty)
+var mM36B = l(&suFAy)
+var mmb4V = l(&skWsS, &sVqB0, &sWB3q)
+var mquwz = l(&sXN4R)
+var m9BY4 = l(&sJJPJ)
+var mQzIV = l(&syzIs)
+var mzwjL = l(&sUzWR, &sPQHq, &saBvj, &sLLXm, &sXHvZ, &s9PW7, &suPiv)
+var mpmfC = l(&su8ZQ, &sAEpF, &stuIz, &sFKmT)
+var mt2s0 = l(&srrrx, &sBKtc, &sn7YC)
+var mqhUt = l(&sKNR3)
+var mvEaX = l(&sqMvI)
+var mKlzg = l(&sbECL, &szLUi)
+var mHZDj = l(&s5z6d, &sDyZf, &s6COT)
+var mKcpH = l(&s30QI)
+var mhaVM = l(&sboyY, &s5az6, &sLAjL)
+var mYeZp = l(&sqiia, &sKxQo)
+var mQhva = l(&s2Svb)
+var meC6r = l(&s7brj, &sWH2F, &sACrs, &s38fn, &sY72j, &sGpgH, &sG0Ej, &sOYWE)
+var m2KNQ = l(&s9HaU, &sAd1Q, &sY6VJ)
+var m01bz = l(&saqde)
+var mHH6D = l(&soond, &spysY)
+var makYP = l(&sFVu3, &sl5xr, &s3u0e)
+var mg8Uk = l(&solyb, &sHpov)
+var mJvgu = l(&sAL9b)
+var muBXJ = l(&sld6Z)
+var m32IR = l(&sJpuS)
+var mzCOD = l(&sOJP2, &scvsW, &sH9WW, &si9KW, &sHPPx, &sKPgr)
+var mtKYT = l(&sVRnW)
+var m1xCG = l(&sevav)
+var maxht = l(&sbUuq, &sharo, &smGKr)
+var mvm4l = l(&sDvg4)
+var mdzd4 = l(&sLUL4)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mWwll = l(&sCuKX, &sHifQ)
+var mrxbP = l(&sMKtL)
+var m5Sec = l(&sVdNJ, &sV1em, &sZ0rm)
+var mG00X = l(&snmDz, &shSqF)
+var mzKLT = l(&soyqa, &shx40, &sZozm)
+var mbUoI = l(&sXUgE)
+var mgkpR = l(&s6ZEw)
+var mgN4k = l(&sZXhd, &sF1UF)
+var meC8n = l(&sjZ9s, &sxBM7, &srYEs)
+var moJ81 = l(&sXYGV)
+var mxLN2 = l(&sYS76)
+var mRHSF = l(&srEFW, &sivFp)
+var ml4ns = l(&sKMyS, &sVUSm, &s45eR, &sZXQ2)
+var mWOGu = l(&siJHQ, &smYQz)
+var ml9kq = l(&sVbge)
+var mi3Y5 = l(&sQfBc, &sOHrP, &sFCd9, &sbvlV, &s6U6E, &s3wnH, &suhVb)
+var mL62a = l(&sY6Nt, &sWdxO)
+var mAYH6 = l(&sKYWG, &s3svd)
+var m9SDq = l(&saHHw)
+var myUYl = l(&sYj5c)
+var mqrXJ = l(&swjQB)
+var mi8co = l(&s8IV3, &sdUFe, &sUXYA, &sJvGz, &sBopV, &swHf5)
+var mk6ht = l(&sEA4c, &sR5LU, &sNHQz, &syBJo, &szSbZ, &sT6sg, &sKDD1, &senvg)
+var m2vsS = l(&swRmO)
+var mgVy5 = l(&slc2X, &sNnMM, &skoq7, &s2sgD)
+var mbhnx = l(&s84PX, &swFoN, &s3dq0, &scEty, &stOxR, &s50CR)
+var m0vav = l(&szXdh, &sLFYA, &sA3pD, &sPcAK, &sTE3L, &sGN4V, &soXmQ)
+var m24RJ = l(&s98tS, &soUSr)
+var mpUSF = lh(&hpUSF, &sVYoX, &sAM2P, &siPvW, &sJPZ1, &shh16, &sUFl1, &smhmE, &shdMQ, &sxBtZ, &sE9l2, &serpN, &skrxF, &sS0ve, &s4WiQ, &sYRdX, &s2lWH, &s9tit, &sqqs6, &sIj69, &sGII6, &sKkWA, &s9G0D, &stZ0H, &szkov, &sCCsX, &sBkOj, &sKXM5, &s6X1E, &s0ilu)
+var mzalL = l(&sLqDK)
+var mkMb5 = l(&somiJ)
+var mDO9A = l(&scE9b, &sY5vt, &s0GcO, &sQHBP, &sUxtg, &syEpd, &sBCnb)
+var mq4l3 = lh(&hq4l3, &sYCmz, &stP8p, &s4x7S, &sJMdC, &shBsF, &sUg42, &ssVCi, &sYOfP, &sopFu, &szLcY, &sSqeS)
+var msHqj = l(&scIyy)
+var mnYMv = l(&sBhNJ)
+var mbhVw = l(&sEybL, &ssCW3, &sqtk5)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mH1PN = l(&stsKD, &sUfUl, &s6kjV, &sHAC7)
+var mIStJ = lh(&hIStJ, &s3LiH, &swWMK, &sj79g, &sHAua, &stKdQ, &swNgs, &sRiQQ, &sWsKR, &sytWG, &si8ZG, &svYGv, &sXeWz, &s3OT0, &swbag, &sqOFJ)
+var mgIOO = l(&sDsJ9, &swGqq, &sfNGV, &sjBfV)
+var mspD3 = lh(&hspD3, &s6Scd, &s5V41, &sJNXX, &sUpOe, &s8alY, &s5X0l, &sfja6, &sugIS, &sVHgD, &sAuaj)
+var mkss5 = l(&swLlZ)
+var muIRE = l(&scXFZ, &sCnJK, &sZurM, &sy6CA)
+var muPgI = l(&sHuzq, &skz8r, &sxc3V, &sk1C3, &sfJYm, &sIbNp, &sZKgN)
+var mxhgP = lh(&hxhgP, &sdffE, &sYjtD, &sGx3w, &skMPQ, &seBIG, &su6AM, &ssI2I, &skY5e, &sRY0Q, &sfvbw, &s7fzU, &slW0s, &s23sT, &sBBHa, &suyOn, &sHPqe)
+var md9Yu = l(&sBppR)
+var m1qAD = l(&sKD07, &szQXO, &srKYu, &s3KL4)
+var mF8LB = l(&sEqTU, &sktnr)
+var meAkm = l(&szxPY, &sNL1W, &scLrc, &sYvAV)
+var mXkKk = l(&szXtH)
+var mcjSa = l(&sfCDG, &sACFO, &s3ARM, &sQ7sM)
+var miXTV = l(&sT53v)
+var mbH3p = l(&sKnrY, &s6HIq, &sRh5i, &s8dzC, &sfz1u, &sOFvt)
+var mWki4 = l(&slMwT, &sppkn)
+var muK7w = l(&suk34, &sNdg7)
+var mtfnl = l(&sFVGa, &s7qqz)
+var mjrDE = l(&spioQ)
+var mFfXH = l(&skMxd)
+var mG5xE = l(&spzB2)
+var m3NEU = l(&sW6gQ)
+var mYr3y = l(&smnrA)
+var m5aT9 = l(&sEHtb)
+var mzSFh = l(&sORS6, &sDOlf, &sbp99, &sESLr, &sHZqt, &st5zL, &s7GTx)
+var m4dvZ = l(&s7vb9, &ssXlV)
+var mwC3o = l(&sEvTe, &sc2uz)
+var mZLSJ = l(&s60J4, &spBlq)
+var mU5Y3 = l(&s1k8p, &sWCkT, &sDBHH)
+var mRifP = l(&s609U, &sJ4Sr)
+var mdMGy = l(&s7R2h, &sT5vn, &sVY8S)
+var mXyoT = l(&syxaq, &scM6J, &s2pU5)
+var mdclt = l(&sE2os)
+var mB0ZL = l(&sfaJH, &sgh2e)
+var miypt = l(&sbpfN, &s76q1, &sv7sB, &sq3uP)
+var mO8hM = l(&sNsr0, &sJSxH, &s4Ob5)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b, &sgRGk, &s5seQ, &szMF9)
+var mfpKB = l(&sV7hV)
+var mCD53 = l(&sVVKt)
+var m3ku2 = l(&sjpTS, &sajA8)
+var moMPJ = l(&sVs5K, &sOdUM)
+var mbgiq = l(&siop3, &s9DTT, &sX39H, &sLQoY, &srCiU, &s0OJ5)
+var mub1R = l(&sXmqm, &sHwtQ)
+var mCt3N = l(&sh0Rk, &sR0Ec, &sQeHC, &s1kU5)
+var mrKys = l(&saf9o, &s6z9Y)
+var meSPH = l(&sXRXs, &sBcKB, &sPXlV, &s5ync)
+var muqWc = l(&sK97N, &sYMLz)
+var mHUMC = l(&sVilO, &skFoT, &s8ld3)
+var mz9er = l(&sUXaf)
+var mERbY = l(&sNL3G, &scuJX, &sFf3M, &ss9y0, &sZwcN, &sGpzC, &sdsFG, &sgE7C)
+var mf9bm = l(&sa0Ky)
+var m8xzN = l(&sroUI, &s0IUa)
+var miBRF = l(&s1YtX)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var m5cdX = l(&spq9J, &sBg1a)
+var mGZy3 = l(&slwp5, &sciGW)
+var mJmqb = l(&s6quS)
+var mp62Q = l(&spcfk)
+var mB5D1 = l(&s8q5p, &sbqGs, &s8LsD, &spZm7, &sUsjG, &sZMjB)
+var miwk6 = l(&sub96, &sjvbl, &sT1Qm)
+var mJSez = l(&sd98h)
+var msU0J = l(&smIiC)
+var mQJ9S = l(&scZeg, &sCVlu, &sxbSq, &smi5n, &sRmgl, &s77TJ, &szTc6)
+var muG8w = l(&sGB84, &s0aZW)
+var m0Kcl = l(&sN5PQ)
+var mqGvV = l(&shYa0, &sJ3hd)
+var mkOJW = l(&sSB6K)
+var mxlNV = l(&spxyC, &skFg3)
+var miurF = lh(&hiurF, &sczlR, &skoSy, &s8XZ8, &sw4l4, &sy1gM, &sPxi7, &sMJpo, &spDpH, &sehDl, &sUQ32, &sKkRj, &sGYtI, &sGZM6, &sKIb2, &ss97l, &sm3PD, &sxLpC, &s2yrN)
+var mIopV = l(&sbBhU, &sO2nv)
+var mqxBN = l(&s9jMu, &sD8pK, &s2hqu, &sykD1, &sxjer, &s96NQ, &sqEc0)
+var mFLrw = l(&sBmhv, &sQFU2)
+var mnmcW = l(&sDLgv, &sVaux, &siJd0, &s5r34)
+var m0xMf = l(&sopYb, &s48Dr)
+var mv1ma = l(&s8u22, &sHZBC, &srD0G, &sRqv3, &sSwiM)
+var m5enG = l(&scjIZ, &s669C)
+var mwrf2 = l(&s8QAo, &sgX6P, &slT7h, &scOza)
+var mDPxE = l(&s5gJv, &seQgV)
+var mlBD2 = l(&sziAT, &s0Ews, &sPfXz, &sTMlB, &sa6bG, &srW99, &sHGHI)
+var mYIaH = l(&swdC2, &sNq3a, &sQFci)
+var mr1LG = l(&sDfqZ, &sltYb, &s3HPQ, &sgBJg, &sngBM, &sNOB2, &sBjMH)
+var mdniS = l(&sX0oz, &sv7h2, &sv0Op)
+var m7dvi = l(&s8BBZ)
+var mlGZH = l(&sUxAo, &sRpjQ)
+var mPmGU = l(&sKyfz)
+var m7lNq = l(&srkz5, &sVfEa)
+var m7UIn = l(&swCVj)
+var mCCln = l(&srD75, &sdhxr)
+var mQJmz = l(&sDMz2)
+var m7f9Q = l(&s3PA3, &sAUC2)
+var mUQpB = l(&syNIu)
+var mvjLM = l(&slqlW, &slEFO)
+var mtvyQ = l(&sNaAl)
+var mjSQF = l(&sHmQL, &shsQ8, &swVhX)
+var m3x0c = l(&s0Rgp)
+var mX2y0 = l(&sKEpE, &soxKx)
+var mSoCK = l(&sjZqX, &sQeHB)
+var mGne8 = l(&sXJSX)
+var mXQEP = lh(&hXQEP, &sMGQQ, &s4Wpv, &sNS6B, &ssXEU, &s5f71, &sWCZd, &swRNt, &sg02O, &sXbPq, &s8g20, &s8mj7, &sinP7, &sYU1A, &sSbPx, &sy6YQ, &sSRQ8, &sWemd, &sofF6, &smB2n, &sfeZl, &suWaB)
+var mPN7b = l(&sn5a5)
+var ma0c9 = l(&stTEC, &szECg, &sZRdW, &skTjK, &sfOnO, &s8VvN, &sYTCa, &svIpG)
+var mpiCI = l(&sOo8D, &sUZFh, &sOsWU, &sIyyS, &sSTZl, &szHpz)
+var mDkxA = l(&sVRuH)
+var mtSQv = l(&sOhly, &scAkc, &sHMwR, &scxQQ, &sdpU8, &spfEb)
+var mnGJd = l(&s4s67)
+var mYPsx = l(&sCeyM)
+var m3tln = l(&smPyi, &s87Sv, &sna2s, &snZyy, &sPdqU, &sBGzO, &swNOq)
+var mSGTu = l(&sCIYD, &svVMV, &sWSvE, &sHv8A, &sGaQp, &syDMW)
+var mG23G = l(&s77cD)
+var m4eS8 = l(&sL5Sw, &st4Uj, &svAvJ, &sfIkS, &s3WEM, &sPE4C)
+var m8Kg3 = l(&si1pX)
+var mCL0T = lh(&hCL0T, &sbKbs, &sY2jt, &sG1gb, &smPJk, &sJq2b, &sIET1, &s7QVC, &sipB8, &srxJX, &sQ2Cx)
+var m2FD6 = l(&sMs2b)
+var mZa3p = l(&sajsd, &sajuL, &sv5YU, &soejX, &s0uAB, &sXkE4, &s3bjG, &sYQ8r)
+var mduE5 = l(&sRCh5, &sW3DV, &sQlxC)
+var mMs9A = l(&sWP7a, &siAl4)
+var mWmjF = l(&s11zL, &sBG87)
+var m1CrQ = l(&sjBGM, &sO8G1)
+var m5wX6 = l(&sohJ3, &sbRb8, &s5lVo, &syAsX)
+var mgzau = l(&skcKv, &sUkC4)
+var myr8T = l(&s63Bg, &sPhQC, &sn5WK, &sCXip)
+var mcaMa = l(&sQAaE, &sPNF7)
+var mJqjq = l(&sfpDY, &sYY3c, &sDwKs)
+var mAlMO = l(&sPrYy, &sX5N9)
+var mvrnC = l(&so9sk, &sxjlX, &s4bHP)
+var mmFE0 = l(&sNbXB, &sG7RQ)
+var mUDG7 = l(&sDoW6, &sALmg, &sbw0w, &sn7lO)
+var mphHN = l(&s5wpq, &sGx2E)
+var mPRrp = l(&sCY3r, &sLKBs, &sl50B)
+var m8NNL = l(&sfTog, &sdToV)
+var mFUyM = l(&siWJ7, &s7T3j, &sdCEa)
+var mjOqK = l(&sWp1l, &sM5ai)
+var ma9sD = l(&siOtL, &sa8uo, &s8a83)
+var mw791 = l(&s5Pfk, &svZ5k)
+var mmU1w = l(&sl8CG, &s9CSp, &s7BsS, &szo06)
+var mxTxD = l(&spYv3, &spyRV)
+var mNytY = l(&sYztQ, &s8Jqe, &sTQax, &seGw8)
+var mzWKT = l(&socGo, &suwuu)
+var m9rCh = l(&sVn06, &saD15)
+var mjmyx = l(&sZ47s, &ssaSF)
+var mKsv9 = l(&sJnWN, &sonFu, &s2wTP)
+var mDZAn = l(&sPSoe, &sMv1b)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var myFAZ = l(&s8mNA, &sSHUd, &sTLES)
+var mHTCV = l(&sDllh, &s3T9k)
+var mSI1f = l(&sXqW6, &sKgnj, &s814A, &sLNy6, &sPB2Y, &sXqEw)
+var mgbOI = l(&soD7h, &sMo9n)
+var mViF9 = l(&s8fVx, &snMHo)
+var msar9 = l(&slAsG, &sWrss, &sJMVz)
+var mpy5g = l(&saL7k)
+var mt4pf = l(&sW6ae, &sO7Pc)
+var myxVi = l(&sQZ8A, &slq6U, &sZV4n, &secGP, &sHyzU)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mrEll = l(&sjeHC, &s1626, &ssDTu, &saGAG)
+var ms4U7 = l(&sEoHv, &sHglW, &sGayp)
+var mxRbr = lh(&hxRbr, &srNj3, &sMVvA, &s7h9v, &siHaP, &sKd4L, &shjAF, &s5k5K, &sDAEC, &sffca, &sFvBB)
+var mZ2sv = l(&sqlm1, &sT5VX)
+var mNpqK = l(&smRTQ, &sp449)
+var m6EdC = l(&s02Nt, &sBfOm)
+var mXzWU = l(&s292V, &srDs3, &sVjMQ, &sNWH7, &seH3I)
+var msAH7 = l(&suyzM, &sMA9D)
+var mMnSS = l(&s4tFJ, &s7orG, &svHDG, &sVluO, &s3EeA)
+var mdO5w = l(&ssOfu, &sVMTh)
+var mcRsr = l(&s7kCh, &snP4Q, &s31Ku, &sKmGu, &sWgFN, &snB5k)
+var mLf0K = l(&sWWJT, &suBuz, &sd1dC)
+var mXupL = l(&sYL9e, &sfvzj, &sbh0G, &sE1by, &spj3T, &soaaW, &sjncC, &s3bC8)
+var mT3L2 = l(&sEFim, &s4ryU)
+
+var hg4mE = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 7, 0, 0, 0, 0, 5, 8, 9, 3, 10, 1, 0, 0, 0, 0, 0, 0, 11, 0,
+	0, 0, 0, 2, 0, 6, 0, 0,
+}}
+var h1mJU = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 7, 0, 0, 0, 0, 5, 8, 10, 3, 11, 1, 0, 0, 0, 0, 0, 0, 9, 0,
+	0, 0, 0, 2, 0, 6, 0, 0,
+}}
+var hcvb6 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 4, 0, 0, 0, 0, 0, 6, 5, 0, 0, 0, 0, 0, 3, 7, 0, 0, 2, 0, 0, 0, 0, 0,
+	0, 0, 0, 9, 1, 0, 0, 8,
+}}
+var hpUSF = smithy.MemberHash{Seed: 10321, Slots: []uint16{
+	11, 0, 0, 0, 24, 22, 15, 0, 6, 0, 0, 0, 0, 27, 19, 23, 0, 28, 0, 3, 0, 21, 0, 0,
+	0, 7, 29, 16, 0, 20, 0, 9, 1, 14, 0, 2, 0, 0, 0, 10, 0, 8, 25, 0, 0, 18, 4, 0,
+	13, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 5, 26,
+}}
+var hq4l3 = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 0, 0, 11, 0, 0, 9, 0, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 6, 7, 3, 0,
+	4, 2, 0, 5, 0, 0, 0, 10,
+}}
+var hIStJ = smithy.MemberHash{Seed: 1356, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 0, 8, 4, 12, 10, 5, 11, 13, 9, 0, 0, 0, 0, 0, 15, 0, 2, 0,
+	0, 14, 6, 7, 0, 1, 0, 0,
+}}
+var hspD3 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 7, 0, 0, 0, 0, 5, 0, 8, 3, 9, 1, 0, 0, 0, 0, 0, 0, 10, 0,
+	0, 0, 0, 2, 0, 6, 0, 0,
+}}
+var hxhgP = smithy.MemberHash{Seed: 141, Slots: []uint16{
+	6, 11, 13, 15, 0, 1, 7, 0, 0, 9, 0, 0, 0, 12, 5, 0, 0, 0, 0, 2, 0, 0, 8, 3,
+	4, 16, 10, 0, 14, 0, 0, 0,
+}}
+var hiurF = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 0, 0, 7, 0, 0, 0, 4, 2, 0, 0, 0, 16, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15,
+	0, 13, 0, 1, 0, 5, 0, 11, 0, 6, 10, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 14, 0, 8, 9, 0, 0, 12, 0, 0, 0, 0, 18, 0, 0, 0,
+}}
+var hXQEP = smithy.MemberHash{Seed: 35, Slots: []uint16{
+	0, 15, 0, 0, 0, 0, 18, 0, 20, 0, 0, 0, 10, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	17, 8, 0, 0, 0, 0, 0, 12, 0, 6, 0, 7, 14, 0, 3, 0, 5, 0, 4, 16, 0, 0, 0, 0,
+	0, 1, 0, 0, 2, 0, 0, 13, 0, 0, 21, 0, 11, 0, 9, 0,
+}}
+var hCL0T = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 0, 10, 0, 0, 2, 7, 0, 6, 5, 0, 8, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 9, 0, 0, 4, 0, 0,
+}}
+var hxRbr = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 0, 0, 4, 0, 0, 0, 9, 6, 3, 0, 0, 0, 1, 0, 0, 8, 0, 0, 0, 0, 0, 10, 5,
+	0, 7, 0, 0, 2, 0, 0, 0,
+}}
+
+var s2D1p = s(&i2D1p, nil, &t1, kO, &e2D1p)
+var s5bBD = s(&i5bBD, nil, &t2, kO, &e5bBD)
+var sGtzG = s(&iGtzG, nil, &t3, kO, &eGtzG)
+var sQ6MD = s(&iQ6MD, nil, &t4, kO, &eQ6MD)
+var sha3h = s(&iha3h, nil, &t5, kO, &eha3h)
+var sFrOj = s(&iFrOj, nil, &t6, kO, &eFrOj)
+var s9fhP = s(&i9fhP, nil, &t7, kO, &e9fhP)
+var skItR = s(&ikItR, nil, &t8, kO, &ekItR)
+var sdi4p = s(&idi4p, nil, &t9, kO, &edi4p)
+var sPs3Y = s(&iPs3Y, nil, &t10, kO, &ePs3Y)
+var sHJce = s(&iHJce, nil, &t11, kO, &eHJce)
+var s3cm7 = s(&i3cm7, nil, &t12, kO, &e3cm7)
+var sGvjJ = s(&iGvjJ, nil, &t13, kO, &eGvjJ)
+var sdOIs = s(&idOIs, nil, &t14, kO, &edOIs)
+var seVhw = s(&ieVhw, nil, &t15, kO, &eeVhw)
+var sRxuW = s(&iRxuW, nil, &t16, kO, &eRxuW)
+var s90DB = s(&i90DB, nil, &t17, kO, &e90DB)
+var seTXY = s(&ieTXY, nil, &t18, kO, &eeTXY)
+var sPzHf = s(&iPzHf, nil, &t19, kO, &ePzHf)
+var soHmA = s(&ioHmA, nil, &t20, kO, &eoHmA)
+var salY6 = s(&ialY6, nil, &t21, kO, &ealY6)
+var skyYK = s(&ikyYK, nil, &t22, kO, &ekyYK)
+var sxNOS = s(&ixNOS, nil, &t23, kO, &exNOS)
+var sNqlo = s(&iNqlo, nil, &t24, kO, &eNqlo)
+var sa3OF = s(&ia3OF, nil, &t25, kO, &ea3OF)
+var s664a = s(&i664a, nil, &t26, kO, &e664a)
+var sl0WI = s(&il0WI, nil, &t27, kO, &el0WI)
+var s4t1r = s(&i4t1r, nil, &t28, kO, &e4t1r)
+var ssnpm = s(&isnpm, nil, &t29, kO, &esnpm)
+var sxVMl = s(&ixVMl, nil, &t30, kO, &exVMl)
+var s2W5Y = s(&i2W5Y, nil, &t31, kO, &e2W5Y)
+var s5Wa2 = s(&i5Wa2, nil, &t32, kO, &e5Wa2)
+var sfeNX = s(&ifeNX, nil, &t33, kO, &efeNX)
+var s2wkw = s(&i2wkw, nil, &t34, kO, &e2wkw)
+var sRbiu = s(&iRbiu, nil, &t35, kO, &eRbiu)
+var sJAa1 = s(&iJAa1, nil, &t36, kO, &eJAa1)
+var s5AJO = s(&i5AJO, nil, &t37, kO, &e5AJO)
+var sAA3i = s(&iAA3i, nil, &t38, kO, &eAA3i)
+var shOI2 = s(&ihOI2, nil, &t39, kO, &ehOI2)
+var sVy6F = s(&iVy6F, nil, &t40, kO, &eVy6F)
+var sJaq4 = s(&iJaq4, nil, &t41, kO, &eJaq4)
+var sm9DP = s(&im9DP, nil, &t42, kO, &em9DP)
+var sM9Sf = s(&iM9Sf, nil, &t43, kO, &eM9Sf)
+var sLQXp = s(&iLQXp, nil, &t44, kO, &eLQXp)
+var spcOt = s(&ipcOt, nil, &t45, kO, &epcOt)
+var sQNb2 = s(&iQNb2, nil, &t46, kO, &eQNb2)
+var siwcJ = s(&iiwcJ, nil, &t47, kO, &eiwcJ)
+var sPy8S = s(&iPy8S, nil, &t48, kO, &ePy8S)
+var sTF9d = s(&iTF9d, nil, &t49, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t50, kO, &edZFM)
+var sIiA3 = s(&iIiA3, nil, &t51, kO, &eIiA3)
+var s7v2D = s(&i7v2D, nil, &t52, kO, &e7v2D)
+var sxUwW = s(&ixUwW, nil, &t53, kO, &exUwW)
+var sJH2n = s(&iJH2n, nil, &t54, kO, &eJH2n)
+var sS3ro = s(&iS3ro, nil, &t55, kO, &eS3ro)
+var sP9tY = s(&iP9tY, nil, &t56, kO, &eP9tY)
+var sw31I = s(&iw31I, nil, &t57, kO, &ew31I)
+var saKL9 = s(&iaKL9, nil, nil, kV, &eaKL9)
+var srhKV = s(&irhKV, &mrhKV, &t58, kT, &erhKV)
+var seVOu = f("message", &i3cUl, nil, nil, ks, &eeVOu)
+var sbFqP = s(&ibFqP, nil, &t59, ks, &ebFqP)
+var sg4mE = s(&ig4mE, &mg4mE, nil, kT, &eg4mE)
+var s7F4g = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &e7F4g)
+var sTsWT = f("dataType", &ipUSF, &mpUSF, nil, ke, &eTsWT)
+var slH1Y = f("description", &ip4qz, nil, nil, ks, &elH1Y)
+var sBeSf = f("unit", &i3cUl, nil, nil, ks, &eBeSf)
+var s4Yw9 = f("allowedValues", &ioJ81, &moJ81, nil, kL, &e4Yw9)
+var sStM5 = f("min", &iSaLE, nil, nil, kx, &eStM5)
+var sIi3U = f("max", &iSaLE, nil, nil, kx, &eIi3U)
+var sq4wY = f("assignedValue", &i3cUl, nil, nil, ks, &eq4wY)
+var sHTrA = f("deprecationMessage", &ibNMa, nil, nil, ks, &eHTrA)
+var sE2h1 = f("comment", &ibNMa, nil, nil, ks, &eE2h1)
+var sTfHo = f("structFullyQualifiedName", &ig3UF, nil, nil, ks, &eTfHo)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s6Yk3 = s(&i6Yk3, nil, nil, ks, &e6Yk3)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var shKzD = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &ehKzD)
+var sGPhB = f("dataType", &ipUSF, &mpUSF, nil, ke, &eGPhB)
+var sS1ek = f("description", &ip4qz, nil, nil, ks, &eS1ek)
+var sh5s7 = f("unit", &i3cUl, nil, nil, ks, &eh5s7)
+var sIVw7 = f("allowedValues", &ioJ81, &moJ81, nil, kL, &eIVw7)
+var sk1uz = f("min", &iSaLE, nil, nil, kx, &ek1uz)
+var svaPP = f("max", &iSaLE, nil, nil, kx, &evaPP)
+var se4pg = f("assignedValue", &i3cUl, nil, nil, ks, &ee4pg)
+var s2GZI = f("defaultValue", &i3cUl, nil, nil, ks, &e2GZI)
+var sl26x = f("deprecationMessage", &ibNMa, nil, nil, ks, &el26x)
+var sjNnz = f("comment", &ibNMa, nil, nil, ks, &ejNnz)
+var si7RE = s(&ii7RE, nil, nil, ks, &ei7RE)
+var s6YJt = s(&i6YJt, &m6YJt, nil, kL, &e6YJt)
+var s1W7t = f("member", &ii7RE, nil, nil, ks, &e1W7t)
+var si57K = s(&ii57K, &mi57K, nil, kM, &ei57K)
+var sAqBC = f("key", &ii7RE, nil, nil, ks, &eAqBC)
+var soE59 = f("value", &ioIjJ, nil, nil, ks, &eoE59)
+var soIjJ = s(&ioIjJ, nil, nil, ks, &eoIjJ)
+var sTSAr = s(&iTSAr, &mTSAr, nil, kL, &eTSAr)
+var sLxkR = f("member", &ioIjJ, nil, nil, ks, &eLxkR)
+var syx8V = s(&iyx8V, &myx8V, nil, kT, &eyx8V)
+var sekGw = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &eekGw)
+var swNTV = f("description", &ip4qz, nil, nil, ks, &ewNTV)
+var saifO = f("deprecationMessage", &ibNMa, nil, nil, ks, &eaifO)
+var smMVa = f("comment", &ibNMa, nil, nil, ks, &emMVa)
+var s9UXb = s(&i9UXb, nil, nil, ks, &e9UXb)
+var sBFNK = s(&iBFNK, nil, nil, ks, &eBFNK)
+var saFyi = s(&iaFyi, &maFyi, nil, ke, &eaFyi)
+var sb2dc = f("CREATING", &pUnit, nil, nil, kT, &eb2dc)
+var s0VlQ = f("WAITING_FOR_APPROVAL", &pUnit, nil, nil, kT, &e0VlQ)
+var sR0lj = f("RUNNING", &pUnit, nil, nil, kT, &eR0lj)
+var s6l7l = f("SUSPENDED", &pUnit, nil, nil, kT, &e6l7l)
+var snkmq = s(&inkmq, &mnkmq, nil, kL, &enkmq)
+var sMgpy = f("member", &iQ7Et, &mQ7Et, nil, kT, &eMgpy)
+var sQ7Et = s(&iQ7Et, &mQ7Et, nil, kT, &eQ7Et)
+var sp2LE = f("arn", &i9UXb, nil, nil, ks, &ep2LE)
+var sAiBU = f("name", &iBFNK, nil, nil, ks, &eAiBU)
+var sCWt5 = f("description", &ip4qz, nil, nil, ks, &eCWt5)
+var szP2J = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &ezP2J)
+var sNsMb = f("targetArn", &i6Yk3, nil, nil, ks, &eNsMb)
+var shg9g = f("status", &iaFyi, &maFyi, nil, ke, &ehg9g)
+var skDwg = f("creationTime", &iZrIO, nil, nil, kt, &ekDwg)
+var sHLEH = f("lastModificationTime", &iZrIO, nil, nil, kt, &eHLEH)
+var s0Edl = s(&i0Edl, &m0Edl, nil, kT, &e0Edl)
+var sWxaA = f("networkInterface", &isXAs, nil, nil, ks, &eWxaA)
+var sRvEV = f("canDbcFiles", &iqrXJ, &mqrXJ, nil, kL, &eRvEV)
+var scbMd = f("signalsMap", &iL62a, &mL62a, nil, kM, &ecbMd)
+var stLNc = s(&itLNc, &mtLNc, nil, kT, &etLNc)
+var sBO4R = f("name", &iPjZE, nil, nil, ks, &eBO4R)
+var sV6Dm = f("protocolName", &igeNx, nil, nil, ks, &eV6Dm)
+var sQtba = f("protocolVersion", &i2aVu, nil, nil, ks, &eQtba)
+var sPjZE = s(&iPjZE, nil, nil, ks, &ePjZE)
+var scvb6 = s(&icvb6, &mcvb6, nil, kT, &ecvb6)
+var sQSEG = f("messageId", &iq6ta, nil, nil, ki, &eQSEG)
+var sDAB6 = f("isBigEndian", &pPrimitiveBoolean, nil, nil, kz, &eDAB6)
+var sYfkF = f("isSigned", &pPrimitiveBoolean, nil, nil, kz, &eYfkF)
+var sCkIV = f("startBit", &iq6ta, nil, nil, ki, &eCkIV)
+var sTMOW = f("offset", &iSaLE, nil, nil, kx, &eTMOW)
+var st1uE = f("factor", &iSaLE, nil, nil, kx, &et1uE)
+var sw5hp = f("length", &iq6ta, nil, nil, ki, &ew5hp)
+var srtBj = f("name", &i6ezG, nil, nil, ks, &ertBj)
+var sT0HY = f("signalValueType", &iWki4, &mWki4, nil, ke, &eT0HY)
+var s6ezG = s(&i6ezG, nil, nil, ks, &e6ezG)
+var s2FjM = s(&i2FjM, &m2FjM, nil, kT, &e2FjM)
+var sMpgW = f("logType", &iRHSF, &mRHSF, nil, ke, &eMpgW)
+var ssXYu = f("logGroupName", &i2SPV, nil, nil, ks, &esXYu)
+var s2SPV = s(&i2SPV, nil, nil, ks, &e2SPV)
+var sEZBV = s(&iEZBV, nil, nil, kl, &eEZBV)
+var sQjhH = s(&iQjhH, &mQjhH, nil, kU, &eQjhH)
+var sVYKe = f("timeBasedCollectionScheme", &ifpKB, &mfpKB, nil, kT, &eVYKe)
+var sK4Io = f("conditionBasedCollectionScheme", &iGV8X, &mGV8X, nil, kT, &eK4Io)
+var sZfor = s(&iZfor, &mZfor, nil, ke, &eZfor)
+var sUzhP = f("OFF", &pUnit, nil, nil, kT, &eUzhP)
+var sgyhH = f("SNAPPY", &pUnit, nil, nil, kT, &egyhH)
+var sGV8X = s(&iGV8X, &mGV8X, nil, kT, &eGV8X)
+var sJAhk = f("expression", &iQo6E, nil, &t60, ks, &eJAhk)
+var sgjrr = f("minimumTriggerIntervalMs", &i3Sq5, nil, nil, kl, &egjrr)
+var siJy7 = f("triggerMode", &irKys, &mrKys, nil, ke, &eiJy7)
+var scfDS = f("conditionLanguageVersion", &iaplh, nil, nil, ki, &ecfDS)
+var sPgOr = s(&iPgOr, &mPgOr, nil, kT, &ePgOr)
+var spQUU = f("conditionExpression", &isrBE, nil, &t60, ks, &epQUU)
+var sxd6Q = f("triggerMode", &irKys, &mrKys, nil, ke, &exd6Q)
+var srXRE = s(&irXRE, &mrXRE, &t61, kT, &erXRE)
+var sXdI4 = f("message", &i3cUl, nil, nil, ks, &eXdI4)
+var sNvu7 = f("resource", &i3cUl, nil, nil, ks, &eNvu7)
+var srLQn = f("resourceType", &i3cUl, nil, nil, ks, &erLQn)
+var sL0Mo = s(&iL0Mo, &mL0Mo, nil, kT, &eL0Mo)
+var stq4N = f("vehicleName", &iN5QG, nil, nil, ks, &etq4N)
+var sc3Zc = f("code", &i3cUl, nil, nil, ks, &ec3Zc)
+var sJqQA = f("message", &i3cUl, nil, nil, ks, &eJqQA)
+var s784K = s(&i784K, &m784K, nil, kL, &e784K)
+var sOVms = f("member", &iL0Mo, &mL0Mo, nil, kT, &eOVms)
+var sSNAo = s(&iSNAo, &mSNAo, nil, kT, &eSNAo)
+var snzWY = f("vehicleName", &iN5QG, nil, nil, ks, &enzWY)
+var sNtLw = f("modelManifestArn", &i6Yk3, nil, nil, ks, &eNtLw)
+var sWq1c = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &eWq1c)
+var sO7dd = f("attributes", &ii57K, &mi57K, nil, kM, &eO7dd)
+var sHmKa = f("associationBehavior", &i5cdX, &m5cdX, nil, ke, &eHmKa)
+var s9Rfn = f("tags", &ivT8A, &mvT8A, nil, kL, &e9Rfn)
+var sU5Ty = f("stateTemplates", &iFfXH, &mFfXH, nil, kL, &eU5Ty)
+var sM36B = s(&iM36B, &mM36B, nil, kL, &eM36B)
+var suFAy = f("member", &iSNAo, &mSNAo, nil, kT, &euFAy)
+var smb4V = s(&imb4V, &mmb4V, nil, kT, &emb4V)
+var skWsS = f("vehicleName", &iN5QG, nil, nil, ks, &ekWsS)
+var sVqB0 = f("arn", &i6Yk3, nil, nil, ks, &eVqB0)
+var sWB3q = f("thingArn", &i6Yk3, nil, nil, ks, &eWB3q)
+var squwz = s(&iquwz, &mquwz, nil, kL, &equwz)
+var sXN4R = f("member", &imb4V, &mmb4V, nil, kT, &eXN4R)
+var sk2o2 = s(&ik2o2, nil, nil, ks, &ek2o2)
+var s9BY4 = s(&i9BY4, &m9BY4, nil, kT, &e9BY4)
+var sJJPJ = f("name", &i2hY7, nil, nil, ks, &eJJPJ)
+var sQzIV = s(&iQzIV, &mQzIV, nil, kT, &eQzIV)
+var syzIs = f("id", &ik2o2, nil, nil, ks, &eyzIs)
+var s2hY7 = s(&i2hY7, nil, nil, ks, &e2hY7)
+var sSHhP = s(&iSHhP, nil, nil, ks, &eSHhP)
+var szwjL = s(&izwjL, &mzwjL, nil, kT, &ezwjL)
+var sUzWR = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &eUzWR)
+var sPQHq = f("dataType", &ipUSF, &mpUSF, nil, ke, &ePQHq)
+var saBvj = f("dataEncoding", &i24RJ, &m24RJ, nil, ke, &eaBvj)
+var sLLXm = f("description", &ip4qz, nil, nil, ks, &eLLXm)
+var sXHvZ = f("deprecationMessage", &ibNMa, nil, nil, ks, &eXHvZ)
+var s9PW7 = f("comment", &ibNMa, nil, nil, ks, &e9PW7)
+var suPiv = f("structFullyQualifiedName", &ig3UF, nil, nil, ks, &euPiv)
+var spmfC = s(&ipmfC, &mpmfC, nil, kT, &epmfC)
+var su8ZQ = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &eu8ZQ)
+var sAEpF = f("description", &ip4qz, nil, nil, ks, &eAEpF)
+var stuIz = f("deprecationMessage", &ibNMa, nil, nil, ks, &etuIz)
+var sFKmT = f("comment", &ibNMa, nil, nil, ks, &eFKmT)
+var st2s0 = s(&it2s0, &mt2s0, nil, kU, &et2s0)
+var srrrx = f("s3Config", &igIOO, &mgIOO, nil, kT, &errrx)
+var sBKtc = f("timestreamConfig", &ioMPJ, &moMPJ, nil, kT, &eBKtc)
+var sn7YC = f("mqttTopicConfig", &iAYH6, &mAYH6, nil, kT, &en7YC)
+var sqhUt = s(&iqhUt, &mqhUt, nil, kL, &eqhUt)
+var sKNR3 = f("member", &it2s0, &mt2s0, nil, kU, &eKNR3)
+var svEaX = s(&ivEaX, &mvEaX, &t59, kL, &evEaX)
+var sqMvI = f("member", &ig3UF, nil, nil, ks, &eqMvI)
+var sKlzg = s(&iKlzg, &mKlzg, nil, ke, &eKlzg)
+var sbECL = f("JSON", &pUnit, nil, nil, kT, &ebECL)
+var szLUi = f("PARQUET", &pUnit, nil, nil, kT, &ezLUi)
+var sHZDj = s(&iHZDj, &mHZDj, nil, kT, &eHZDj)
+var s5z6d = f("id", &iNZeR, nil, nil, ks, &e5z6d)
+var sDyZf = f("storageOptions", &ihaVM, &mhaVM, nil, kT, &eDyZf)
+var s6COT = f("uploadOptions", &iYeZp, &mYeZp, nil, kT, &e6COT)
+var sNZeR = s(&iNZeR, nil, nil, ks, &eNZeR)
+var sKcpH = s(&iKcpH, &mKcpH, nil, kL, &eKcpH)
+var s30QI = f("member", &iHZDj, &mHZDj, nil, kT, &e30QI)
+var shaVM = s(&ihaVM, &mhaVM, nil, kT, &ehaVM)
+var sboyY = f("maximumSize", &iZLSJ, &mZLSJ, nil, kT, &eboyY)
+var s5az6 = f("storageLocation", &imdUD, nil, &t60, ks, &e5az6)
+var sLAjL = f("minimumTimeToLive", &iRifP, &mRifP, nil, kT, &eLAjL)
+var sYeZp = s(&iYeZp, &mYeZp, nil, kT, &eYeZp)
+var sqiia = f("expression", &iQo6E, nil, &t60, ks, &eqiia)
+var sKxQo = f("conditionLanguageVersion", &iaplh, nil, nil, ki, &eKxQo)
+var sQhva = s(&iQhva, &mQhva, nil, kL, &eQhva)
+var s2Svb = f("member", &ieC6r, &meC6r, nil, kT, &e2Svb)
+var seC6r = s(&ieC6r, &meC6r, nil, kT, &eeC6r)
+var s7brj = f("name", &i3cUl, nil, nil, ks, &e7brj)
+var sWH2F = f("arn", &i6Yk3, nil, nil, ks, &eWH2F)
+var sACrs = f("modelManifestArn", &i6Yk3, nil, nil, ks, &eACrs)
+var s38fn = f("description", &ip4qz, nil, nil, ks, &e38fn)
+var sY72j = f("status", &il4ns, &ml4ns, nil, ke, &eY72j)
+var sGpgH = f("creationTime", &iZrIO, nil, nil, kt, &eGpgH)
+var sG0Ej = f("lastModificationTime", &iZrIO, nil, nil, kt, &eG0Ej)
+var sOYWE = f("message", &ibNMa, nil, nil, ks, &eOYWE)
+var s2KNQ = s(&i2KNQ, &m2KNQ, &t62, kT, &e2KNQ)
+var s9HaU = f("invalidSignals", &ibUoI, &mbUoI, nil, kL, &e9HaU)
+var sAd1Q = f("invalidNetworkInterfaces", &irxbP, &mrxbP, nil, kL, &eAd1Q)
+var sY6VJ = f("message", &i3cUl, nil, nil, ks, &eY6VJ)
+var s01bz = s(&i01bz, &m01bz, nil, ke, &e01bz)
+var saqde = f("CUSTOM_DECODING", &pUnit, nil, nil, kT, &eaqde)
+var sp4qz = s(&ip4qz, nil, nil, ks, &ep4qz)
+var sHH6D = s(&iHH6D, &mHH6D, nil, ke, &eHH6D)
+var soond = f("OFF", &pUnit, nil, nil, kT, &eoond)
+var spysY = f("SEND_ACTIVE_DTCS", &pUnit, nil, nil, kT, &epysY)
+var sSaLE = s(&iSaLE, nil, nil, kx, &eSaLE)
+var sakYP = s(&iakYP, &makYP, nil, ke, &eakYP)
+var sFVu3 = f("PENDING", &pUnit, nil, nil, kT, &eFVu3)
+var sl5xr = f("SUCCESS", &pUnit, nil, nil, kT, &el5xr)
+var s3u0e = f("FAILURE", &pUnit, nil, nil, kT, &e3u0e)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var solyb = f("KMS_BASED_ENCRYPTION", &pUnit, nil, nil, kT, &eolyb)
+var sHpov = f("FLEETWISE_DEFAULT_ENCRYPTION", &pUnit, nil, nil, kT, &eHpov)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sQo6E = s(&iQo6E, nil, &t59, ks, &eQo6E)
+var sJvgu = s(&iJvgu, &mJvgu, nil, kL, &eJvgu)
+var sAL9b = f("member", &ibFqP, nil, &t60, ks, &eAL9b)
+var ssrBE = s(&isrBE, nil, &t59, ks, &esrBE)
+var svIRF = s(&ivIRF, nil, nil, ks, &evIRF)
+var suBXJ = s(&iuBXJ, &muBXJ, nil, kL, &euBXJ)
+var sld6Z = f("member", &ivIRF, nil, nil, ks, &eld6Z)
+var s32IR = s(&i32IR, &m32IR, nil, kL, &e32IR)
+var sJpuS = f("member", &izCOD, &mzCOD, nil, kT, &eJpuS)
+var szCOD = s(&izCOD, &mzCOD, nil, kT, &ezCOD)
+var sOJP2 = f("id", &ivIRF, nil, nil, ks, &eOJP2)
+var scvsW = f("arn", &i6Yk3, nil, nil, ks, &ecvsW)
+var sH9WW = f("description", &ip4qz, nil, nil, ks, &eH9WW)
+var si9KW = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &ei9KW)
+var sHPPx = f("creationTime", &iZrIO, nil, nil, kt, &eHPPx)
+var sKPgr = f("lastModificationTime", &iZrIO, nil, nil, kt, &eKPgr)
+var stKYT = s(&itKYT, &mtKYT, nil, kU, &etKYT)
+var sVRnW = f("vssJson", &pString, nil, nil, ks, &eVRnW)
+var s1xCG = s(&i1xCG, &m1xCG, nil, kL, &e1xCG)
+var sevav = f("member", &ilIQh, nil, nil, ks, &eevav)
+var slIQh = s(&ilIQh, nil, nil, ks, &elIQh)
+var saxht = s(&iaxht, &maxht, nil, kT, &eaxht)
+var sbUuq = f("roleArn", &i6Yk3, nil, nil, ks, &ebUuq)
+var sharo = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eharo)
+var smGKr = f("errorMessage", &ilIeI, nil, nil, ks, &emGKr)
+var svm4l = s(&ivm4l, &mvm4l, nil, kT, &evm4l)
+var sDvg4 = f("roleArn", &iMBZB, nil, nil, ks, &eDvg4)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var ssXAs = s(&isXAs, nil, nil, ks, &esXAs)
+var sdzd4 = s(&idzd4, &mdzd4, nil, kL, &edzd4)
+var sLUL4 = f("member", &isXAs, nil, nil, ks, &eLUL4)
+var sw1MU = s(&iw1MU, &mw1MU, &t63, kT, &ew1MU)
+var sFXmQ = f("message", &i3cUl, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &iidPf, nil, &t64, ki, &eYgVK)
+var sWwll = s(&iWwll, &mWwll, nil, kT, &eWwll)
+var sCuKX = f("interfaceId", &isXAs, nil, nil, ks, &eCuKX)
+var sHifQ = f("reason", &ik6ht, &mk6ht, nil, ke, &eHifQ)
+var srxbP = s(&irxbP, &mrxbP, nil, kL, &erxbP)
+var sMKtL = f("member", &iWwll, &mWwll, nil, kT, &eMKtL)
+var s5Sec = s(&i5Sec, &m5Sec, &t62, kT, &e5Sec)
+var sVdNJ = f("invalidNodes", &ikMb5, &mkMb5, nil, kL, &eVdNJ)
+var sV1em = f("reason", &i3cUl, nil, nil, ks, &eV1em)
+var sZ0rm = f("message", &i3cUl, nil, nil, ks, &eZ0rm)
+var sG00X = s(&iG00X, &mG00X, nil, kT, &eG00X)
+var snmDz = f("name", &ilIQh, nil, nil, ks, &enmDz)
+var shSqF = f("reason", &i3cUl, nil, nil, ks, &ehSqF)
+var szKLT = s(&izKLT, &mzKLT, nil, kT, &ezKLT)
+var soyqa = f("name", &ilIQh, nil, nil, ks, &eoyqa)
+var shx40 = f("reason", &ixhgP, &mxhgP, nil, ke, &ehx40)
+var sZozm = f("hint", &ibNMa, nil, nil, ks, &eZozm)
+var sbUoI = s(&ibUoI, &mbUoI, nil, kL, &ebUoI)
+var sXUgE = f("member", &izKLT, &mzKLT, nil, kT, &eXUgE)
+var sgkpR = s(&igkpR, &mgkpR, nil, kL, &egkpR)
+var s6ZEw = f("member", &iG00X, &mG00X, nil, kT, &e6ZEw)
+var sgN4k = s(&igN4k, &mgN4k, &t62, kT, &egN4k)
+var sZXhd = f("message", &i3cUl, nil, nil, ks, &eZXhd)
+var sF1UF = f("invalidSignals", &igkpR, &mgkpR, nil, kL, &eF1UF)
+var saplh = s(&iaplh, nil, nil, ki, &eaplh)
+var seC8n = s(&ieC8n, &meC8n, &t62, kT, &eeC8n)
+var sjZ9s = f("message", &i3cUl, nil, nil, ks, &ejZ9s)
+var sxBM7 = f("resourceId", &i3cUl, nil, nil, ks, &exBM7)
+var srYEs = f("resourceType", &i3cUl, nil, nil, ks, &erYEs)
+var soJ81 = s(&ioJ81, &moJ81, nil, kL, &eoJ81)
+var sXYGV = f("member", &i3cUl, nil, nil, ks, &eXYGV)
+var sxLN2 = s(&ixLN2, &mxLN2, nil, ke, &exLN2)
+var sYS76 = f("METADATA_ONLY", &pUnit, nil, nil, kT, &eYS76)
+var s30g0 = s(&i30g0, nil, nil, ki, &e30g0)
+var sRHSF = s(&iRHSF, &mRHSF, nil, ke, &eRHSF)
+var srEFW = f("OFF", &pUnit, nil, nil, kT, &erEFW)
+var sivFp = f("ERROR", &pUnit, nil, nil, kT, &eivFp)
+var sl4ns = s(&il4ns, &ml4ns, nil, ke, &el4ns)
+var sKMyS = f("ACTIVE", &pUnit, nil, nil, kT, &eKMyS)
+var sVUSm = f("DRAFT", &pUnit, nil, nil, kT, &eVUSm)
+var s45eR = f("INVALID", &pUnit, nil, nil, kT, &e45eR)
+var sZXQ2 = f("VALIDATING", &pUnit, nil, nil, kT, &eZXQ2)
+var seo3v = s(&ieo3v, nil, nil, ki, &eeo3v)
+var s92MO = s(&i92MO, nil, nil, kl, &e92MO)
+var sHdZF = s(&iHdZF, nil, nil, kl, &eHdZF)
+var sbNMa = s(&ibNMa, nil, nil, ks, &ebNMa)
+var sWOGu = s(&iWOGu, &mWOGu, nil, kT, &eWOGu)
+var siJHQ = f("topicName", &iIv3H, nil, nil, ks, &eiJHQ)
+var smYQz = f("structuredMessage", &iXyoT, &mXyoT, nil, kU, &emYQz)
+var sl9kq = s(&il9kq, &ml9kq, nil, kL, &el9kq)
+var sVbge = f("member", &ii3Y5, &mi3Y5, nil, kT, &eVbge)
+var si3Y5 = s(&ii3Y5, &mi3Y5, nil, kT, &ei3Y5)
+var sQfBc = f("name", &i3cUl, nil, nil, ks, &eQfBc)
+var sOHrP = f("arn", &i6Yk3, nil, nil, ks, &eOHrP)
+var sFCd9 = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &eFCd9)
+var sbvlV = f("description", &ip4qz, nil, nil, ks, &ebvlV)
+var s6U6E = f("status", &il4ns, &ml4ns, nil, ke, &e6U6E)
+var s3wnH = f("creationTime", &iZrIO, nil, nil, kt, &e3wnH)
+var suhVb = f("lastModificationTime", &iZrIO, nil, nil, kt, &euhVb)
+var sL62a = s(&iL62a, &mL62a, nil, kM, &eL62a)
+var sY6Nt = f("key", &i3cUl, nil, nil, ks, &eY6Nt)
+var sWdxO = f("value", &i3cUl, nil, nil, ks, &eWdxO)
+var sj4rl = s(&ij4rl, nil, nil, ks, &ej4rl)
+var sAYH6 = s(&iAYH6, &mAYH6, nil, kT, &eAYH6)
+var sKYWG = f("mqttTopicArn", &ij4rl, nil, nil, ks, &eKYWG)
+var s3svd = f("executionRoleArn", &iMBZB, nil, nil, ks, &e3svd)
+var sTcFM = s(&iTcFM, nil, nil, kb, &eTcFM)
+var s9SDq = s(&i9SDq, &m9SDq, nil, kU, &e9SDq)
+var saHHw = f("canDbc", &i0Edl, &m0Edl, nil, kT, &eaHHw)
+var syUYl = s(&iyUYl, &myUYl, nil, kL, &eyUYl)
+var sYj5c = f("member", &i9SDq, &m9SDq, nil, kU, &eYj5c)
+var sqrXJ = s(&iqrXJ, &mqrXJ, nil, kL, &eqrXJ)
+var swjQB = f("member", &iTcFM, nil, nil, kb, &ewjQB)
+var si8co = s(&ii8co, &mi8co, nil, kT, &ei8co)
+var s8IV3 = f("interfaceId", &isXAs, nil, nil, ks, &e8IV3)
+var sdUFe = f("type", &igVy5, &mgVy5, nil, ke, &edUFe)
+var sUXYA = f("canInterface", &itLNc, &mtLNc, nil, kT, &eUXYA)
+var sJvGz = f("obdInterface", &iDO9A, &mDO9A, nil, kT, &eJvGz)
+var sBopV = f("vehicleMiddleware", &iGZy3, &mGZy3, nil, kT, &eBopV)
+var swHf5 = f("customDecodingInterface", &i9BY4, &m9BY4, nil, kT, &ewHf5)
+var sk6ht = s(&ik6ht, &mk6ht, nil, ke, &ek6ht)
+var sEA4c = f("DUPLICATE_INTERFACE", &pUnit, nil, nil, kT, &eEA4c)
+var sR5LU = f("CONFLICTING_NETWORK_INTERFACE", &pUnit, nil, nil, kT, &eR5LU)
+var sNHQz = f("NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eNHQz)
+var syBJo = f("CAN_NETWORK_INTERFACE_INFO_IS_NULL", &pUnit, nil, nil, kT, &eyBJo)
+var szSbZ = f("OBD_NETWORK_INTERFACE_INFO_IS_NULL", &pUnit, nil, nil, kT, &ezSbZ)
+var sT6sg = f("NETWORK_INTERFACE_TO_REMOVE_ASSOCIATED_WITH_SIGNALS", &pUnit, nil, nil, kT, &eT6sg)
+var sKDD1 = f("VEHICLE_MIDDLEWARE_NETWORK_INTERFACE_INFO_IS_NULL", &pUnit, nil, nil, kT, &eKDD1)
+var senvg = f("CUSTOM_DECODING_SIGNAL_NETWORK_INTERFACE_INFO_IS_NULL", &pUnit, nil, nil, kT, &eenvg)
+var s2vsS = s(&i2vsS, &m2vsS, nil, kL, &e2vsS)
+var swRmO = f("member", &ii8co, &mi8co, nil, kT, &ewRmO)
+var sgVy5 = s(&igVy5, &mgVy5, nil, ke, &egVy5)
+var slc2X = f("CAN_INTERFACE", &pUnit, nil, nil, kT, &elc2X)
+var sNnMM = f("OBD_INTERFACE", &pUnit, nil, nil, kT, &eNnMM)
+var skoq7 = f("VEHICLE_MIDDLEWARE", &pUnit, nil, nil, kT, &ekoq7)
+var s2sgD = f("CUSTOM_DECODING_INTERFACE", &pUnit, nil, nil, kT, &e2sgD)
+var s0qW6 = s(&i0qW6, nil, nil, ks, &e0qW6)
+var sbhnx = s(&ibhnx, &mbhnx, nil, kU, &ebhnx)
+var s84PX = f("branch", &iyx8V, &myx8V, nil, kT, &e84PX)
+var swFoN = f("sensor", &ispD3, &mspD3, nil, kT, &ewFoN)
+var s3dq0 = f("actuator", &ig4mE, &mg4mE, nil, kT, &e3dq0)
+var scEty = f("attribute", &i1mJU, &m1mJU, nil, kT, &ecEty)
+var stOxR = f("struct", &ipmfC, &mpmfC, nil, kT, &etOxR)
+var s50CR = f("property", &izwjL, &mzwjL, nil, kT, &e50CR)
+var s0vav = s(&i0vav, &m0vav, nil, kT, &e0vav)
+var szXdh = f("totalNodes", &ihSm7, nil, nil, ki, &ezXdh)
+var sLFYA = f("totalBranches", &ihSm7, nil, nil, ki, &eLFYA)
+var sA3pD = f("totalSensors", &ihSm7, nil, nil, ki, &eA3pD)
+var sPcAK = f("totalAttributes", &ihSm7, nil, nil, ki, &ePcAK)
+var sTE3L = f("totalActuators", &ihSm7, nil, nil, ki, &eTE3L)
+var sGN4V = f("totalStructs", &ihSm7, nil, nil, ki, &eGN4V)
+var soXmQ = f("totalProperties", &ihSm7, nil, nil, ki, &eoXmQ)
+var s24RJ = s(&i24RJ, &m24RJ, nil, ke, &e24RJ)
+var s98tS = f("BINARY", &pUnit, nil, nil, kT, &e98tS)
+var soUSr = f("TYPED", &pUnit, nil, nil, kT, &eoUSr)
+var spUSF = s(&ipUSF, &mpUSF, nil, ke, &epUSF)
+var sVYoX = f("INT8", &pUnit, nil, nil, kT, &eVYoX)
+var sAM2P = f("UINT8", &pUnit, nil, nil, kT, &eAM2P)
+var siPvW = f("INT16", &pUnit, nil, nil, kT, &eiPvW)
+var sJPZ1 = f("UINT16", &pUnit, nil, nil, kT, &eJPZ1)
+var shh16 = f("INT32", &pUnit, nil, nil, kT, &ehh16)
+var sUFl1 = f("UINT32", &pUnit, nil, nil, kT, &eUFl1)
+var smhmE = f("INT64", &pUnit, nil, nil, kT, &emhmE)
+var shdMQ = f("UINT64", &pUnit, nil, nil, kT, &ehdMQ)
+var sxBtZ = f("BOOLEAN", &pUnit, nil, nil, kT, &exBtZ)
+var sE9l2 = f("FLOAT", &pUnit, nil, nil, kT, &eE9l2)
+var serpN = f("DOUBLE", &pUnit, nil, nil, kT, &eerpN)
+var skrxF = f("STRING", &pUnit, nil, nil, kT, &ekrxF)
+var sS0ve = f("UNIX_TIMESTAMP", &pUnit, nil, nil, kT, &eS0ve)
+var s4WiQ = f("INT8_ARRAY", &pUnit, nil, nil, kT, &e4WiQ)
+var sYRdX = f("UINT8_ARRAY", &pUnit, nil, nil, kT, &eYRdX)
+var s2lWH = f("INT16_ARRAY", &pUnit, nil, nil, kT, &e2lWH)
+var s9tit = f("UINT16_ARRAY", &pUnit, nil, nil, kT, &e9tit)
+var sqqs6 = f("INT32_ARRAY", &pUnit, nil, nil, kT, &eqqs6)
+var sIj69 = f("UINT32_ARRAY", &pUnit, nil, nil, kT, &eIj69)
+var sGII6 = f("INT64_ARRAY", &pUnit, nil, nil, kT, &eGII6)
+var sKkWA = f("UINT64_ARRAY", &pUnit, nil, nil, kT, &eKkWA)
+var s9G0D = f("BOOLEAN_ARRAY", &pUnit, nil, nil, kT, &e9G0D)
+var stZ0H = f("FLOAT_ARRAY", &pUnit, nil, nil, kT, &etZ0H)
+var szkov = f("DOUBLE_ARRAY", &pUnit, nil, nil, kT, &ezkov)
+var sCCsX = f("STRING_ARRAY", &pUnit, nil, nil, kT, &eCCsX)
+var sBkOj = f("UNIX_TIMESTAMP_ARRAY", &pUnit, nil, nil, kT, &eBkOj)
+var sKXM5 = f("UNKNOWN", &pUnit, nil, nil, kT, &eKXM5)
+var s6X1E = f("STRUCT", &pUnit, nil, nil, kT, &e6X1E)
+var s0ilu = f("STRUCT_ARRAY", &pUnit, nil, nil, kT, &e0ilu)
+var sg3UF = s(&ig3UF, nil, nil, ks, &eg3UF)
+var szalL = s(&izalL, &mzalL, nil, kL, &ezalL)
+var sLqDK = f("member", &ig3UF, nil, nil, ks, &eLqDK)
+var skMb5 = s(&ikMb5, &mkMb5, nil, kL, &ekMb5)
+var somiJ = f("member", &ibhnx, &mbhnx, nil, kU, &eomiJ)
+var sq6ta = s(&iq6ta, nil, nil, ki, &eq6ta)
+var shSm7 = s(&ihSm7, nil, nil, ki, &ehSm7)
+var sLeak = s(&iLeak, nil, nil, ki, &eLeak)
+var s00S0 = s(&i00S0, nil, nil, ki, &e00S0)
+var sDO9A = s(&iDO9A, &mDO9A, nil, kT, &eDO9A)
+var scE9b = f("name", &iLXRS, nil, nil, ks, &ecE9b)
+var sY5vt = f("requestMessageId", &iq6ta, nil, nil, ki, &eY5vt)
+var s0GcO = f("obdStandard", &iMN2s, nil, nil, ks, &e0GcO)
+var sQHBP = f("pidRequestIntervalSeconds", &iq6ta, nil, nil, ki, &eQHBP)
+var sUxtg = f("dtcRequestIntervalSeconds", &iq6ta, nil, nil, ki, &eUxtg)
+var syEpd = f("useExtendedIds", &pPrimitiveBoolean, nil, nil, kz, &eyEpd)
+var sBCnb = f("hasTransmissionEcu", &pPrimitiveBoolean, nil, nil, kz, &eBCnb)
+var sLXRS = s(&iLXRS, nil, nil, ks, &eLXRS)
+var sq4l3 = s(&iq4l3, &mq4l3, nil, kT, &eq4l3)
+var sYCmz = f("pidResponseLength", &ipBrp, nil, nil, ki, &eYCmz)
+var stP8p = f("serviceMode", &iq6ta, nil, nil, ki, &etP8p)
+var s4x7S = f("pid", &iq6ta, nil, nil, ki, &e4x7S)
+var sJMdC = f("scaling", &iSaLE, nil, nil, kx, &eJMdC)
+var shBsF = f("offset", &iSaLE, nil, nil, kx, &ehBsF)
+var sUg42 = f("startByte", &iq6ta, nil, nil, ki, &eUg42)
+var ssVCi = f("byteLength", &i00S0, nil, nil, ki, &esVCi)
+var sYOfP = f("bitRightShift", &iq6ta, nil, nil, ki, &eYOfP)
+var sopFu = f("bitMaskLength", &iLeak, nil, nil, ki, &eopFu)
+var szLcY = f("isSigned", &pPrimitiveBoolean, nil, nil, kz, &ezLcY)
+var sSqeS = f("signalValueType", &iWki4, &mWki4, nil, ke, &eSqeS)
+var sMN2s = s(&iMN2s, nil, nil, ks, &eMN2s)
+var s4i7v = s(&i4i7v, nil, nil, kT, &e4i7v)
+var ssHqj = s(&isHqj, &msHqj, nil, kT, &esHqj)
+var scIyy = f("stateTemplateUpdateRate", &i3ku2, &m3ku2, nil, kT, &ecIyy)
+var spBrp = s(&ipBrp, nil, nil, ki, &epBrp)
+var s5idq = s(&i5idq, nil, nil, kl, &e5idq)
+var sQp43 = s(&iQp43, nil, nil, ks, &eQp43)
+var snYMv = s(&inYMv, &mnYMv, nil, kU, &enYMv)
+var sBhNJ = f("ros2PrimitiveMessageDefinition", &iH1PN, &mH1PN, nil, kT, &eBhNJ)
+var sHmd0 = s(&iHmd0, nil, nil, ki, &eHmd0)
+var sgeNx = s(&igeNx, nil, nil, ks, &egeNx)
+var s2aVu = s(&i2aVu, nil, nil, ks, &e2aVu)
+var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
+var sEybL = f("REGISTRATION_PENDING", &pUnit, nil, nil, kT, &eEybL)
+var ssCW3 = f("REGISTRATION_SUCCESS", &pUnit, nil, nil, kT, &esCW3)
+var sqtk5 = f("REGISTRATION_FAILURE", &pUnit, nil, nil, kT, &eqtk5)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var sAfIJ = s(&iAfIJ, nil, nil, ks, &eAfIJ)
+var svunP = s(&ivunP, &mvunP, &t65, kT, &evunP)
+var szfzD = f("message", &i3cUl, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &i3cUl, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &i3cUl, nil, nil, ks, &eG52Y)
+var sUGDE = s(&iUGDE, nil, nil, ks, &eUGDE)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sH1PN = s(&iH1PN, &mH1PN, nil, kT, &eH1PN)
+var stsKD = f("primitiveType", &iIStJ, &mIStJ, nil, ke, &etsKD)
+var sUfUl = f("offset", &iSaLE, nil, nil, kx, &eUfUl)
+var s6kjV = f("scaling", &iSaLE, nil, nil, kx, &e6kjV)
+var sHAC7 = f("upperBound", &iHdZF, nil, nil, kl, &eHAC7)
+var sIStJ = s(&iIStJ, &mIStJ, nil, ke, &eIStJ)
+var s3LiH = f("BOOL", &pUnit, nil, nil, kT, &e3LiH)
+var swWMK = f("BYTE", &pUnit, nil, nil, kT, &ewWMK)
+var sj79g = f("CHAR", &pUnit, nil, nil, kT, &ej79g)
+var sHAua = f("FLOAT32", &pUnit, nil, nil, kT, &eHAua)
+var stKdQ = f("FLOAT64", &pUnit, nil, nil, kT, &etKdQ)
+var swNgs = f("INT8", &pUnit, nil, nil, kT, &ewNgs)
+var sRiQQ = f("UINT8", &pUnit, nil, nil, kT, &eRiQQ)
+var sWsKR = f("INT16", &pUnit, nil, nil, kT, &eWsKR)
+var sytWG = f("UINT16", &pUnit, nil, nil, kT, &eytWG)
+var si8ZG = f("INT32", &pUnit, nil, nil, kT, &ei8ZG)
+var svYGv = f("UINT32", &pUnit, nil, nil, kT, &evYGv)
+var sXeWz = f("INT64", &pUnit, nil, nil, kT, &eXeWz)
+var s3OT0 = f("UINT64", &pUnit, nil, nil, kT, &e3OT0)
+var swbag = f("STRING", &pUnit, nil, nil, kT, &ewbag)
+var sqOFJ = f("WSTRING", &pUnit, nil, nil, kT, &eqOFJ)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sgIOO = s(&igIOO, &mgIOO, nil, kT, &egIOO)
+var sDsJ9 = f("bucketArn", &iNCdc, nil, nil, ks, &eDsJ9)
+var swGqq = f("dataFormat", &iKlzg, &mKlzg, nil, ke, &ewGqq)
+var sfNGV = f("storageCompressionFormat", &iwC3o, &mwC3o, nil, ke, &efNGV)
+var sjBfV = f("prefix", &iQp43, nil, nil, ks, &ejBfV)
+var sspD3 = s(&ispD3, &mspD3, nil, kT, &espD3)
+var s6Scd = f("fullyQualifiedName", &i3cUl, nil, nil, ks, &e6Scd)
+var s5V41 = f("dataType", &ipUSF, &mpUSF, nil, ke, &e5V41)
+var sJNXX = f("description", &ip4qz, nil, nil, ks, &eJNXX)
+var sUpOe = f("unit", &i3cUl, nil, nil, ks, &eUpOe)
+var s8alY = f("allowedValues", &ioJ81, &moJ81, nil, kL, &e8alY)
+var s5X0l = f("min", &iSaLE, nil, nil, kx, &e5X0l)
+var sfja6 = f("max", &iSaLE, nil, nil, kx, &efja6)
+var sugIS = f("deprecationMessage", &ibNMa, nil, nil, ks, &eugIS)
+var sVHgD = f("comment", &ibNMa, nil, nil, ks, &eVHgD)
+var sAuaj = f("structFullyQualifiedName", &ig3UF, nil, nil, ks, &eAuaj)
+var skss5 = s(&ikss5, &mkss5, nil, kL, &ekss5)
+var swLlZ = f("member", &iuIRE, &muIRE, nil, kT, &ewLlZ)
+var suIRE = s(&iuIRE, &muIRE, nil, kT, &euIRE)
+var scXFZ = f("name", &i3cUl, nil, nil, ks, &ecXFZ)
+var sCnJK = f("arn", &i6Yk3, nil, nil, ks, &eCnJK)
+var sZurM = f("creationTime", &iZrIO, nil, nil, kt, &eZurM)
+var sy6CA = f("lastModificationTime", &iZrIO, nil, nil, kt, &ey6CA)
+var suPgI = s(&iuPgI, &muPgI, nil, kT, &euPgI)
+var sHuzq = f("fullyQualifiedName", &ilIQh, nil, nil, ks, &eHuzq)
+var skz8r = f("type", &i1qAD, &m1qAD, nil, ke, &ekz8r)
+var sxc3V = f("interfaceId", &isXAs, nil, nil, ks, &exc3V)
+var sk1C3 = f("canSignal", &icvb6, &mcvb6, nil, kT, &ek1C3)
+var sfJYm = f("obdSignal", &iq4l3, &mq4l3, nil, kT, &efJYm)
+var sIbNp = f("messageSignal", &iWOGu, &mWOGu, nil, kT, &eIbNp)
+var sZKgN = f("customDecodingSignal", &iQzIV, &mQzIV, nil, kT, &eZKgN)
+var sxhgP = s(&ixhgP, &mxhgP, nil, ke, &exhgP)
+var sdffE = f("DUPLICATE_SIGNAL", &pUnit, nil, nil, kT, &edffE)
+var sYjtD = f("CONFLICTING_SIGNAL", &pUnit, nil, nil, kT, &eYjtD)
+var sGx3w = f("SIGNAL_TO_ADD_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eGx3w)
+var skMPQ = f("SIGNAL_NOT_ASSOCIATED_WITH_NETWORK_INTERFACE", &pUnit, nil, nil, kT, &ekMPQ)
+var seBIG = f("NETWORK_INTERFACE_TYPE_INCOMPATIBLE_WITH_SIGNAL_DECODER_TYPE", &pUnit, nil, nil, kT, &eeBIG)
+var su6AM = f("SIGNAL_NOT_IN_MODEL", &pUnit, nil, nil, kT, &eu6AM)
+var ssI2I = f("CAN_SIGNAL_INFO_IS_NULL", &pUnit, nil, nil, kT, &esI2I)
+var skY5e = f("OBD_SIGNAL_INFO_IS_NULL", &pUnit, nil, nil, kT, &ekY5e)
+var sRY0Q = f("NO_DECODER_INFO_FOR_SIGNAL_IN_MODEL", &pUnit, nil, nil, kT, &eRY0Q)
+var sfvbw = f("MESSAGE_SIGNAL_INFO_IS_NULL", &pUnit, nil, nil, kT, &efvbw)
+var s7fzU = f("SIGNAL_DECODER_TYPE_INCOMPATIBLE_WITH_MESSAGE_SIGNAL_TYPE", &pUnit, nil, nil, kT, &e7fzU)
+var slW0s = f("STRUCT_SIZE_MISMATCH", &pUnit, nil, nil, kT, &elW0s)
+var s23sT = f("NO_SIGNAL_IN_CATALOG_FOR_DECODER_SIGNAL", &pUnit, nil, nil, kT, &e23sT)
+var sBBHa = f("SIGNAL_DECODER_INCOMPATIBLE_WITH_SIGNAL_CATALOG", &pUnit, nil, nil, kT, &eBBHa)
+var suyOn = f("EMPTY_MESSAGE_SIGNAL", &pUnit, nil, nil, kT, &euyOn)
+var sHPqe = f("CUSTOM_DECODING_SIGNAL_INFO_IS_NULL", &pUnit, nil, nil, kT, &eHPqe)
+var sd9Yu = s(&id9Yu, &md9Yu, nil, kL, &ed9Yu)
+var sBppR = f("member", &iuPgI, &muPgI, nil, kT, &eBppR)
+var s1qAD = s(&i1qAD, &m1qAD, nil, ke, &e1qAD)
+var sKD07 = f("CAN_SIGNAL", &pUnit, nil, nil, kT, &eKD07)
+var szQXO = f("OBD_SIGNAL", &pUnit, nil, nil, kT, &ezQXO)
+var srKYu = f("MESSAGE_SIGNAL", &pUnit, nil, nil, kT, &erKYu)
+var s3KL4 = f("CUSTOM_DECODING_SIGNAL", &pUnit, nil, nil, kT, &e3KL4)
+var sF8LB = s(&iF8LB, &mF8LB, nil, kU, &eF8LB)
+var sEqTU = f("timeBased", &iCD53, &mCD53, nil, kT, &eEqTU)
+var sktnr = f("conditionBased", &iPgOr, &mPgOr, nil, kT, &ektnr)
+var seAkm = s(&ieAkm, &meAkm, nil, kT, &eeAkm)
+var szxPY = f("fullyQualifiedName", &ig3UF, nil, nil, ks, &ezxPY)
+var sNL1W = f("signalFetchConfig", &iF8LB, &mF8LB, nil, kU, &eNL1W)
+var scLrc = f("conditionLanguageVersion", &iaplh, nil, nil, ki, &ecLrc)
+var sYvAV = f("actions", &iJvgu, &mJvgu, nil, kL, &eYvAV)
+var sXkKk = s(&iXkKk, &mXkKk, &t59, kL, &eXkKk)
+var szXtH = f("member", &ieAkm, &meAkm, nil, kT, &ezXtH)
+var scjSa = s(&icjSa, &mcjSa, nil, kT, &ecjSa)
+var sfCDG = f("name", &iukw4, nil, nil, ks, &efCDG)
+var sACFO = f("maxSampleCount", &i92MO, nil, nil, kl, &eACFO)
+var s3ARM = f("minimumSamplingIntervalMs", &i3Sq5, nil, nil, kl, &e3ARM)
+var sQ7sM = f("dataPartitionId", &iNZeR, nil, nil, ks, &eQ7sM)
+var siXTV = s(&iiXTV, &miXTV, &t59, kL, &eiXTV)
+var sT53v = f("member", &icjSa, &mcjSa, nil, kT, &eT53v)
+var sbH3p = s(&ibH3p, &mbH3p, nil, ke, &ebH3p)
+var sKnrY = f("SENSOR", &pUnit, nil, nil, kT, &eKnrY)
+var s6HIq = f("ACTUATOR", &pUnit, nil, nil, kT, &e6HIq)
+var sRh5i = f("ATTRIBUTE", &pUnit, nil, nil, kT, &eRh5i)
+var s8dzC = f("BRANCH", &pUnit, nil, nil, kT, &e8dzC)
+var sfz1u = f("CUSTOM_STRUCT", &pUnit, nil, nil, kT, &efz1u)
+var sOFvt = f("CUSTOM_PROPERTY", &pUnit, nil, nil, kT, &eOFvt)
+var sWki4 = s(&iWki4, &mWki4, nil, ke, &eWki4)
+var slMwT = f("INTEGER", &pUnit, nil, nil, kT, &elMwT)
+var sppkn = f("FLOATING_POINT", &pUnit, nil, nil, kT, &eppkn)
+var suK7w = s(&iuK7w, &muK7w, nil, ke, &euK7w)
+var suk34 = f("OFF", &pUnit, nil, nil, kT, &euk34)
+var sNdg7 = f("TO_DISK", &pUnit, nil, nil, kT, &eNdg7)
+var stfnl = s(&itfnl, &mtfnl, nil, kT, &etfnl)
+var sFVGa = f("identifier", &iPXC9, nil, nil, ks, &eFVGa)
+var s7qqz = f("stateTemplateUpdateStrategy", &i4dvZ, &m4dvZ, nil, kU, &e7qqz)
+var sjrDE = s(&ijrDE, &mjrDE, nil, kL, &ejrDE)
+var spioQ = f("member", &iPXC9, nil, nil, ks, &epioQ)
+var sFfXH = s(&iFfXH, &mFfXH, nil, kL, &eFfXH)
+var skMxd = f("member", &itfnl, &mtfnl, nil, kT, &ekMxd)
+var sG5xE = s(&iG5xE, &mG5xE, nil, kL, &eG5xE)
+var spzB2 = f("member", &ig3UF, nil, nil, ks, &epzB2)
+var s3NEU = s(&i3NEU, &m3NEU, nil, kL, &e3NEU)
+var sW6gQ = f("member", &ig3UF, nil, nil, ks, &eW6gQ)
+var sYr3y = s(&iYr3y, &mYr3y, nil, kL, &eYr3y)
+var smnrA = f("member", &ig3UF, nil, nil, ks, &emnrA)
+var s5aT9 = s(&i5aT9, &m5aT9, nil, kL, &e5aT9)
+var sEHtb = f("member", &izSFh, &mzSFh, nil, kT, &eEHtb)
+var szSFh = s(&izSFh, &mzSFh, nil, kT, &ezSFh)
+var sORS6 = f("name", &iAfIJ, nil, nil, ks, &eORS6)
+var sDOlf = f("arn", &i6Yk3, nil, nil, ks, &eDOlf)
+var sbp99 = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &ebp99)
+var sESLr = f("description", &ip4qz, nil, nil, ks, &eESLr)
+var sHZqt = f("creationTime", &iZrIO, nil, nil, kt, &eHZqt)
+var st5zL = f("lastModificationTime", &iZrIO, nil, nil, kt, &et5zL)
+var s7GTx = f("id", &iUGDE, nil, nil, ks, &e7GTx)
+var s4dvZ = s(&i4dvZ, &m4dvZ, nil, kU, &e4dvZ)
+var s7vb9 = f("periodic", &isHqj, &msHqj, nil, kT, &e7vb9)
+var ssXlV = f("onChange", &i4i7v, nil, nil, kT, &esXlV)
+var smAtT = s(&imAtT, nil, nil, ks, &emAtT)
+var swC3o = s(&iwC3o, &mwC3o, nil, ke, &ewC3o)
+var sEvTe = f("NONE", &pUnit, nil, nil, kT, &eEvTe)
+var sc2uz = f("GZIP", &pUnit, nil, nil, kT, &ec2uz)
+var smdUD = s(&imdUD, nil, &t59, ks, &emdUD)
+var sZLSJ = s(&iZLSJ, &mZLSJ, nil, kT, &eZLSJ)
+var s60J4 = f("unit", &iU5Y3, &mU5Y3, nil, ke, &e60J4)
+var spBlq = f("value", &iyLQ9, nil, nil, ki, &epBlq)
+var sU5Y3 = s(&iU5Y3, &mU5Y3, nil, ke, &eU5Y3)
+var s1k8p = f("MB", &pUnit, nil, nil, kT, &e1k8p)
+var sWCkT = f("GB", &pUnit, nil, nil, kT, &eWCkT)
+var sDBHH = f("TB", &pUnit, nil, nil, kT, &eDBHH)
+var syLQ9 = s(&iyLQ9, nil, nil, ki, &eyLQ9)
+var sRifP = s(&iRifP, &mRifP, nil, kT, &eRifP)
+var s609U = f("unit", &idMGy, &mdMGy, nil, ke, &e609U)
+var sJ4Sr = f("value", &iON3X, nil, nil, ki, &eJ4Sr)
+var sdMGy = s(&idMGy, &mdMGy, nil, ke, &edMGy)
+var s7R2h = f("HOURS", &pUnit, nil, nil, kT, &e7R2h)
+var sT5vn = f("DAYS", &pUnit, nil, nil, kT, &eT5vn)
+var sVY8S = f("WEEKS", &pUnit, nil, nil, kT, &eVY8S)
+var sON3X = s(&iON3X, nil, nil, ki, &eON3X)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var sXyoT = s(&iXyoT, &mXyoT, nil, kU, &eXyoT)
+var syxaq = f("primitiveMessageDefinition", &inYMv, &mnYMv, nil, kU, &eyxaq)
+var scM6J = f("structuredMessageListDefinition", &iiypt, &miypt, nil, kT, &ecM6J)
+var s2pU5 = f("structuredMessageDefinition", &idclt, &mdclt, nil, kL, &e2pU5)
+var sdclt = s(&idclt, &mdclt, nil, kL, &edclt)
+var sE2os = f("member", &iB0ZL, &mB0ZL, nil, kT, &eE2os)
+var sB0ZL = s(&iB0ZL, &mB0ZL, nil, kT, &eB0ZL)
+var sfaJH = f("fieldName", &i3SqX, nil, nil, ks, &efaJH)
+var sgh2e = f("dataType", &iXyoT, nil, nil, kU, &egh2e)
+var siypt = s(&iiypt, &miypt, nil, kT, &eiypt)
+var sbpfN = f("name", &i3SqX, nil, nil, ks, &ebpfN)
+var s76q1 = f("memberType", &iXyoT, nil, nil, kU, &e76q1)
+var sv7sB = f("listType", &iO8hM, &mO8hM, nil, ke, &ev7sB)
+var sq3uP = f("capacity", &iq6ta, nil, nil, ki, &eq3uP)
+var sO8hM = s(&iO8hM, &mO8hM, nil, ke, &eO8hM)
+var sNsr0 = f("FIXED_CAPACITY", &pUnit, nil, nil, kT, &eNsr0)
+var sJSxH = f("DYNAMIC_UNBOUNDED_CAPACITY", &pUnit, nil, nil, kT, &eJSxH)
+var s4Ob5 = f("DYNAMIC_BOUNDED_CAPACITY", &pUnit, nil, nil, kT, &e4Ob5)
+var s3SqX = s(&i3SqX, nil, nil, ks, &e3SqX)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t66, kT, &eOkKV)
+var sJb8b = f("message", &i3cUl, nil, nil, ks, &eJb8b)
+var sgRGk = f("quotaCode", &i3cUl, nil, nil, ks, &egRGk)
+var s5seQ = f("serviceCode", &i3cUl, nil, nil, ks, &e5seQ)
+var szMF9 = f("retryAfterSeconds", &iidPf, nil, &t64, ki, &ezMF9)
+var sfpKB = s(&ifpKB, &mfpKB, nil, kT, &efpKB)
+var sV7hV = f("periodMs", &iEZBV, nil, nil, kl, &eV7hV)
+var sCD53 = s(&iCD53, &mCD53, nil, kT, &eCD53)
+var sVVKt = f("executionFrequencyMs", &i5idq, nil, nil, kl, &eVVKt)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var sjpTS = f("unit", &iCt3N, &mCt3N, nil, ke, &ejpTS)
+var sajA8 = f("value", &ipBrp, nil, nil, ki, &eajA8)
+var sZrIO = s(&iZrIO, nil, nil, kt, &eZrIO)
+var soMPJ = s(&ioMPJ, &moMPJ, nil, kT, &eoMPJ)
+var sVs5K = f("timestreamTableArn", &iCDoO, nil, nil, ks, &eVs5K)
+var sOdUM = f("executionRoleArn", &iMBZB, nil, nil, ks, &eOdUM)
+var sj9rV = s(&ij9rV, nil, nil, ks, &ej9rV)
+var sbgiq = s(&ibgiq, &mbgiq, nil, kT, &ebgiq)
+var siop3 = f("timestreamDatabaseName", &ij9rV, nil, nil, ks, &eiop3)
+var s9DTT = f("timestreamTableName", &iLVQG, nil, nil, ks, &e9DTT)
+var sX39H = f("timestreamDatabaseArn", &i6Yk3, nil, nil, ks, &eX39H)
+var sLQoY = f("timestreamTableArn", &i6Yk3, nil, nil, ks, &eLQoY)
+var srCiU = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &erCiU)
+var s0OJ5 = f("errorMessage", &ilIeI, nil, nil, ks, &e0OJ5)
+var sub1R = s(&iub1R, &mub1R, nil, kT, &eub1R)
+var sXmqm = f("timestreamDatabaseName", &ij9rV, nil, nil, ks, &eXmqm)
+var sHwtQ = f("timestreamTableName", &iLVQG, nil, nil, ks, &eHwtQ)
+var sCDoO = s(&iCDoO, nil, nil, ks, &eCDoO)
+var sLVQG = s(&iLVQG, nil, nil, ks, &eLVQG)
+var sCt3N = s(&iCt3N, &mCt3N, nil, ke, &eCt3N)
+var sh0Rk = f("MILLISECOND", &pUnit, nil, nil, kT, &eh0Rk)
+var sR0Ec = f("SECOND", &pUnit, nil, nil, kT, &eR0Ec)
+var sQeHC = f("MINUTE", &pUnit, nil, nil, kT, &eQeHC)
+var s1kU5 = f("HOUR", &pUnit, nil, nil, kT, &e1kU5)
+var sIv3H = s(&iIv3H, nil, nil, ks, &eIv3H)
+var srKys = s(&irKys, &mrKys, nil, ke, &erKys)
+var saf9o = f("ALWAYS", &pUnit, nil, nil, kT, &eaf9o)
+var s6z9Y = f("RISING_EDGE", &pUnit, nil, nil, kT, &e6z9Y)
+var s3Sq5 = s(&i3Sq5, nil, nil, kl, &e3Sq5)
+var seSPH = s(&ieSPH, &meSPH, nil, ke, &eeSPH)
+var sXRXs = f("APPROVE", &pUnit, nil, nil, kT, &eXRXs)
+var sBcKB = f("SUSPEND", &pUnit, nil, nil, kT, &eBcKB)
+var sPXlV = f("RESUME", &pUnit, nil, nil, kT, &ePXlV)
+var s5ync = f("UPDATE", &pUnit, nil, nil, kT, &e5ync)
+var suqWc = s(&iuqWc, &muqWc, nil, ke, &euqWc)
+var sK97N = f("OVERWRITE", &pUnit, nil, nil, kT, &eK97N)
+var sYMLz = f("MERGE", &pUnit, nil, nil, kT, &eYMLz)
+var sHUMC = s(&iHUMC, &mHUMC, nil, kT, &eHUMC)
+var sVilO = f("vehicleName", &iN5QG, nil, nil, ks, &eVilO)
+var skFoT = f("code", &ihSm7, nil, nil, ki, &ekFoT)
+var s8ld3 = f("message", &i3cUl, nil, nil, ks, &e8ld3)
+var sz9er = s(&iz9er, &mz9er, nil, kL, &ez9er)
+var sUXaf = f("member", &iHUMC, &mHUMC, nil, kT, &eUXaf)
+var sERbY = s(&iERbY, &mERbY, nil, kT, &eERbY)
+var sNL3G = f("vehicleName", &iN5QG, nil, nil, ks, &eNL3G)
+var scuJX = f("modelManifestArn", &i6Yk3, nil, nil, ks, &ecuJX)
+var sFf3M = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &eFf3M)
+var ss9y0 = f("attributes", &ii57K, &mi57K, nil, kM, &es9y0)
+var sZwcN = f("attributeUpdateMode", &iuqWc, &muqWc, nil, ke, &eZwcN)
+var sGpzC = f("stateTemplatesToAdd", &iFfXH, &mFfXH, nil, kL, &eGpzC)
+var sdsFG = f("stateTemplatesToRemove", &ijrDE, &mjrDE, nil, kL, &edsFG)
+var sgE7C = f("stateTemplatesToUpdate", &iFfXH, &mFfXH, nil, kL, &egE7C)
+var sf9bm = s(&if9bm, &mf9bm, nil, kL, &ef9bm)
+var sa0Ky = f("member", &iERbY, &mERbY, nil, kT, &ea0Ky)
+var s8xzN = s(&i8xzN, &m8xzN, nil, kT, &e8xzN)
+var sroUI = f("vehicleName", &iN5QG, nil, nil, ks, &eroUI)
+var s0IUa = f("arn", &i6Yk3, nil, nil, ks, &e0IUa)
+var siBRF = s(&iiBRF, &miBRF, nil, kL, &eiBRF)
+var s1YtX = f("member", &i8xzN, &m8xzN, nil, kT, &e1YtX)
+var sOfYK = s(&iOfYK, &mOfYK, &t62, kT, &eOfYK)
+var sCVAt = f("message", &i3cUl, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s5cdX = s(&i5cdX, &m5cdX, nil, ke, &e5cdX)
+var spq9J = f("CREATE_IOT_THING", &pUnit, nil, nil, kT, &epq9J)
+var sBg1a = f("VALIDATE_IOT_THING_EXISTS", &pUnit, nil, nil, kT, &eBg1a)
+var sGZy3 = s(&iGZy3, &mGZy3, nil, kT, &eGZy3)
+var slwp5 = f("name", &iQbLq, nil, nil, ks, &elwp5)
+var sciGW = f("protocolName", &iJmqb, &mJmqb, nil, ke, &eciGW)
+var sQbLq = s(&iQbLq, nil, nil, ks, &eQbLq)
+var sJmqb = s(&iJmqb, &mJmqb, nil, ke, &eJmqb)
+var s6quS = f("ROS_2", &pUnit, nil, nil, kT, &e6quS)
+var sN5QG = s(&iN5QG, nil, nil, ks, &eN5QG)
+var sp62Q = s(&ip62Q, &mp62Q, nil, kL, &ep62Q)
+var spcfk = f("member", &iN5QG, nil, nil, ks, &epcfk)
+var sB5D1 = s(&iB5D1, &mB5D1, nil, ke, &eB5D1)
+var s8q5p = f("CREATED", &pUnit, nil, nil, kT, &e8q5p)
+var sbqGs = f("READY", &pUnit, nil, nil, kT, &ebqGs)
+var s8LsD = f("HEALTHY", &pUnit, nil, nil, kT, &e8LsD)
+var spZm7 = f("SUSPENDED", &pUnit, nil, nil, kT, &epZm7)
+var sUsjG = f("DELETING", &pUnit, nil, nil, kT, &eUsjG)
+var sZMjB = f("READY_FOR_CHECKIN", &pUnit, nil, nil, kT, &eZMjB)
+var siwk6 = s(&iiwk6, &miwk6, nil, kT, &eiwk6)
+var sub96 = f("campaignName", &iBFNK, nil, nil, ks, &eub96)
+var sjvbl = f("vehicleName", &iN5QG, nil, nil, ks, &ejvbl)
+var sT1Qm = f("status", &iB5D1, &mB5D1, nil, ke, &eT1Qm)
+var sJSez = s(&iJSez, &mJSez, nil, kL, &eJSez)
+var sd98h = f("member", &iiwk6, &miwk6, nil, kT, &ed98h)
+var ssU0J = s(&isU0J, &msU0J, nil, kL, &esU0J)
+var smIiC = f("member", &iQJ9S, &mQJ9S, nil, kT, &emIiC)
+var sQJ9S = s(&iQJ9S, &mQJ9S, nil, kT, &eQJ9S)
+var scZeg = f("vehicleName", &iN5QG, nil, nil, ks, &ecZeg)
+var sCVlu = f("arn", &i6Yk3, nil, nil, ks, &eCVlu)
+var sxbSq = f("modelManifestArn", &i6Yk3, nil, nil, ks, &exbSq)
+var smi5n = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &emi5n)
+var sRmgl = f("creationTime", &iZrIO, nil, nil, kt, &eRmgl)
+var s77TJ = f("lastModificationTime", &iZrIO, nil, nil, kt, &e77TJ)
+var szTc6 = f("attributes", &ii57K, &mi57K, nil, kM, &ezTc6)
+var sukw4 = s(&iukw4, nil, nil, ks, &eukw4)
+var suG8w = s(&iuG8w, &muG8w, nil, kT, &euG8w)
+var sGB84 = f("vehicleName", &iN5QG, nil, &t67, ks, &eGB84)
+var s0aZW = f("fleetId", &ivIRF, nil, nil, ks, &e0aZW)
+var sGZsM = s(&iGZsM, nil, nil, kT, &eGZsM)
+var s0Kcl = s(&i0Kcl, &m0Kcl, nil, kT, &e0Kcl)
+var sN5PQ = f("vehicles", &iM36B, &mM36B, nil, kL, &eN5PQ)
+var sqGvV = s(&iqGvV, &mqGvV, nil, kT, &eqGvV)
+var shYa0 = f("vehicles", &iquwz, &mquwz, nil, kL, &ehYa0)
+var sJ3hd = f("errors", &i784K, &m784K, nil, kL, &eJ3hd)
+var skOJW = s(&ikOJW, &mkOJW, nil, kT, &ekOJW)
+var sSB6K = f("vehicles", &if9bm, &mf9bm, nil, kL, &eSB6K)
+var sxlNV = s(&ixlNV, &mxlNV, nil, kT, &exlNV)
+var spxyC = f("vehicles", &iiBRF, &miBRF, nil, kL, &epxyC)
+var skFg3 = f("errors", &iz9er, &mz9er, nil, kL, &ekFg3)
+var siurF = s(&iiurF, &miurF, nil, kT, &eiurF)
+var sczlR = f("name", &iBFNK, nil, &t67, ks, &eczlR)
+var skoSy = f("description", &ip4qz, nil, nil, ks, &ekoSy)
+var s8XZ8 = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &e8XZ8)
+var sw4l4 = f("targetArn", &i6Yk3, nil, nil, ks, &ew4l4)
+var sy1gM = f("startTime", &iZrIO, nil, nil, kt, &ey1gM)
+var sPxi7 = f("expiryTime", &iZrIO, nil, nil, kt, &ePxi7)
+var sMJpo = f("postTriggerCollectionDuration", &i3Sq5, nil, nil, kl, &eMJpo)
+var spDpH = f("diagnosticsMode", &iHH6D, &mHH6D, nil, ke, &epDpH)
+var sehDl = f("spoolingMode", &iuK7w, &muK7w, nil, ke, &eehDl)
+var sUQ32 = f("compression", &iZfor, &mZfor, nil, ke, &eUQ32)
+var sKkRj = f("priority", &iHmd0, nil, nil, ki, &eKkRj)
+var sGYtI = f("signalsToCollect", &iiXTV, &miXTV, &t60, kL, &eGYtI)
+var sGZM6 = f("collectionScheme", &iQjhH, &mQjhH, nil, kU, &eGZM6)
+var sKIb2 = f("dataExtraDimensions", &ivEaX, &mvEaX, &t60, kL, &eKIb2)
+var ss97l = f("tags", &ivT8A, &mvT8A, nil, kL, &es97l)
+var sm3PD = f("dataDestinationConfigs", &iqhUt, &mqhUt, nil, kL, &em3PD)
+var sxLpC = f("dataPartitions", &iKcpH, &mKcpH, nil, kL, &exLpC)
+var s2yrN = f("signalsToFetch", &iXkKk, &mXkKk, &t60, kL, &e2yrN)
+var sIopV = s(&iIopV, &mIopV, nil, kT, &eIopV)
+var sbBhU = f("name", &iBFNK, nil, nil, ks, &ebBhU)
+var sO2nv = f("arn", &i9UXb, nil, nil, ks, &eO2nv)
+var sqxBN = s(&iqxBN, &mqxBN, nil, kT, &eqxBN)
+var s9jMu = f("name", &iAfIJ, nil, &t67, ks, &e9jMu)
+var sD8pK = f("description", &ip4qz, nil, nil, ks, &eD8pK)
+var s2hqu = f("modelManifestArn", &i6Yk3, nil, nil, ks, &e2hqu)
+var sykD1 = f("signalDecoders", &id9Yu, &md9Yu, nil, kL, &eykD1)
+var sxjer = f("networkInterfaces", &i2vsS, &m2vsS, nil, kL, &exjer)
+var s96NQ = f("defaultForUnmappedSignals", &i01bz, &m01bz, nil, ke, &e96NQ)
+var sqEc0 = f("tags", &ivT8A, &mvT8A, nil, kL, &eqEc0)
+var sFLrw = s(&iFLrw, &mFLrw, nil, kT, &eFLrw)
+var sBmhv = f("name", &iAfIJ, nil, nil, ks, &eBmhv)
+var sQFU2 = f("arn", &i6Yk3, nil, nil, ks, &eQFU2)
+var snmcW = s(&inmcW, &mnmcW, nil, kT, &enmcW)
+var sDLgv = f("fleetId", &ivIRF, nil, &t67, ks, &eDLgv)
+var sVaux = f("description", &ip4qz, nil, nil, ks, &eVaux)
+var siJd0 = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &eiJd0)
+var s5r34 = f("tags", &ivT8A, &mvT8A, nil, kL, &e5r34)
+var s0xMf = s(&i0xMf, &m0xMf, nil, kT, &e0xMf)
+var sopYb = f("id", &ivIRF, nil, nil, ks, &eopYb)
+var s48Dr = f("arn", &i6Yk3, nil, nil, ks, &e48Dr)
+var sv1ma = s(&iv1ma, &mv1ma, nil, kT, &ev1ma)
+var s8u22 = f("name", &iAfIJ, nil, &t67, ks, &e8u22)
+var sHZBC = f("description", &ip4qz, nil, nil, ks, &eHZBC)
+var srD0G = f("nodes", &ioJ81, &moJ81, nil, kL, &erD0G)
+var sRqv3 = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &eRqv3)
+var sSwiM = f("tags", &ivT8A, &mvT8A, nil, kL, &eSwiM)
+var s5enG = s(&i5enG, &m5enG, nil, kT, &e5enG)
+var scjIZ = f("name", &iAfIJ, nil, nil, ks, &ecjIZ)
+var s669C = f("arn", &i6Yk3, nil, nil, ks, &e669C)
+var swrf2 = s(&iwrf2, &mwrf2, nil, kT, &ewrf2)
+var s8QAo = f("name", &iAfIJ, nil, &t67, ks, &e8QAo)
+var sgX6P = f("description", &ip4qz, nil, nil, ks, &egX6P)
+var slT7h = f("nodes", &ikMb5, &mkMb5, nil, kL, &elT7h)
+var scOza = f("tags", &ivT8A, &mvT8A, nil, kL, &ecOza)
+var sDPxE = s(&iDPxE, &mDPxE, nil, kT, &eDPxE)
+var s5gJv = f("name", &iAfIJ, nil, nil, ks, &e5gJv)
+var seQgV = f("arn", &i6Yk3, nil, nil, ks, &eeQgV)
+var slBD2 = s(&ilBD2, &mlBD2, nil, kT, &elBD2)
+var sziAT = f("name", &iAfIJ, nil, &t67, ks, &eziAT)
+var s0Ews = f("description", &ip4qz, nil, nil, ks, &e0Ews)
+var sPfXz = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &ePfXz)
+var sTMlB = f("stateTemplateProperties", &iYr3y, &mYr3y, nil, kL, &eTMlB)
+var sa6bG = f("dataExtraDimensions", &iG5xE, &mG5xE, nil, kL, &ea6bG)
+var srW99 = f("metadataExtraDimensions", &i3NEU, &m3NEU, nil, kL, &erW99)
+var sHGHI = f("tags", &ivT8A, &mvT8A, nil, kL, &eHGHI)
+var sYIaH = s(&iYIaH, &mYIaH, nil, kT, &eYIaH)
+var swdC2 = f("name", &iAfIJ, nil, nil, ks, &ewdC2)
+var sNq3a = f("arn", &i6Yk3, nil, nil, ks, &eNq3a)
+var sQFci = f("id", &iUGDE, nil, nil, ks, &eQFci)
+var sr1LG = s(&ir1LG, &mr1LG, nil, kT, &er1LG)
+var sDfqZ = f("vehicleName", &iN5QG, nil, &t67, ks, &eDfqZ)
+var sltYb = f("modelManifestArn", &i6Yk3, nil, nil, ks, &eltYb)
+var s3HPQ = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &e3HPQ)
+var sgBJg = f("attributes", &ii57K, &mi57K, nil, kM, &egBJg)
+var sngBM = f("associationBehavior", &i5cdX, &m5cdX, nil, ke, &engBM)
+var sNOB2 = f("tags", &ivT8A, &mvT8A, nil, kL, &eNOB2)
+var sBjMH = f("stateTemplates", &iFfXH, &mFfXH, nil, kL, &eBjMH)
+var sdniS = s(&idniS, &mdniS, nil, kT, &edniS)
+var sX0oz = f("vehicleName", &iN5QG, nil, nil, ks, &eX0oz)
+var sv7h2 = f("arn", &i6Yk3, nil, nil, ks, &ev7h2)
+var sv0Op = f("thingArn", &i6Yk3, nil, nil, ks, &ev0Op)
+var s7dvi = s(&i7dvi, &m7dvi, nil, kT, &e7dvi)
+var s8BBZ = f("name", &iBFNK, nil, &t67, ks, &e8BBZ)
+var slGZH = s(&ilGZH, &mlGZH, nil, kT, &elGZH)
+var sUxAo = f("name", &iBFNK, nil, nil, ks, &eUxAo)
+var sRpjQ = f("arn", &i9UXb, nil, nil, ks, &eRpjQ)
+var sPmGU = s(&iPmGU, &mPmGU, nil, kT, &ePmGU)
+var sKyfz = f("name", &iAfIJ, nil, &t67, ks, &eKyfz)
+var s7lNq = s(&i7lNq, &m7lNq, nil, kT, &e7lNq)
+var srkz5 = f("name", &iAfIJ, nil, nil, ks, &erkz5)
+var sVfEa = f("arn", &i6Yk3, nil, nil, ks, &eVfEa)
+var s7UIn = s(&i7UIn, &m7UIn, nil, kT, &e7UIn)
+var swCVj = f("fleetId", &ivIRF, nil, &t67, ks, &ewCVj)
+var sCCln = s(&iCCln, &mCCln, nil, kT, &eCCln)
+var srD75 = f("id", &ivIRF, nil, nil, ks, &erD75)
+var sdhxr = f("arn", &i6Yk3, nil, nil, ks, &edhxr)
+var sQJmz = s(&iQJmz, &mQJmz, nil, kT, &eQJmz)
+var sDMz2 = f("name", &iAfIJ, nil, &t67, ks, &eDMz2)
+var s7f9Q = s(&i7f9Q, &m7f9Q, nil, kT, &e7f9Q)
+var s3PA3 = f("name", &iAfIJ, nil, nil, ks, &e3PA3)
+var sAUC2 = f("arn", &i6Yk3, nil, nil, ks, &eAUC2)
+var sUQpB = s(&iUQpB, &mUQpB, nil, kT, &eUQpB)
+var syNIu = f("name", &iAfIJ, nil, &t67, ks, &eyNIu)
+var svjLM = s(&ivjLM, &mvjLM, nil, kT, &evjLM)
+var slqlW = f("name", &iAfIJ, nil, nil, ks, &elqlW)
+var slEFO = f("arn", &i6Yk3, nil, nil, ks, &elEFO)
+var stvyQ = s(&itvyQ, &mtvyQ, nil, kT, &etvyQ)
+var sNaAl = f("identifier", &iPXC9, nil, &t67, ks, &eNaAl)
+var sjSQF = s(&ijSQF, &mjSQF, nil, kT, &ejSQF)
+var sHmQL = f("name", &iAfIJ, nil, nil, ks, &eHmQL)
+var shsQ8 = f("arn", &i6Yk3, nil, nil, ks, &ehsQ8)
+var swVhX = f("id", &iUGDE, nil, nil, ks, &ewVhX)
+var s3x0c = s(&i3x0c, &m3x0c, nil, kT, &e3x0c)
+var s0Rgp = f("vehicleName", &iN5QG, nil, &t67, ks, &e0Rgp)
+var sX2y0 = s(&iX2y0, &mX2y0, nil, kT, &eX2y0)
+var sKEpE = f("vehicleName", &iN5QG, nil, nil, ks, &eKEpE)
+var soxKx = f("arn", &i6Yk3, nil, nil, ks, &eoxKx)
+var sSoCK = s(&iSoCK, &mSoCK, nil, kT, &eSoCK)
+var sjZqX = f("vehicleName", &iN5QG, nil, &t67, ks, &ejZqX)
+var sQeHB = f("fleetId", &ivIRF, nil, nil, ks, &eQeHB)
+var sW72u = s(&iW72u, nil, nil, kT, &eW72u)
+var sGne8 = s(&iGne8, &mGne8, nil, kT, &eGne8)
+var sXJSX = f("name", &iBFNK, nil, &t67, ks, &eXJSX)
+var sXQEP = s(&iXQEP, &mXQEP, nil, kT, &eXQEP)
+var sMGQQ = f("name", &iBFNK, nil, nil, ks, &eMGQQ)
+var s4Wpv = f("arn", &i9UXb, nil, nil, ks, &e4Wpv)
+var sNS6B = f("description", &ip4qz, nil, nil, ks, &eNS6B)
+var ssXEU = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &esXEU)
+var s5f71 = f("targetArn", &i6Yk3, nil, nil, ks, &e5f71)
+var sWCZd = f("status", &iaFyi, &maFyi, nil, ke, &eWCZd)
+var swRNt = f("startTime", &iZrIO, nil, nil, kt, &ewRNt)
+var sg02O = f("expiryTime", &iZrIO, nil, nil, kt, &eg02O)
+var sXbPq = f("postTriggerCollectionDuration", &i3Sq5, nil, nil, kl, &eXbPq)
+var s8g20 = f("diagnosticsMode", &iHH6D, &mHH6D, nil, ke, &e8g20)
+var s8mj7 = f("spoolingMode", &iuK7w, &muK7w, nil, ke, &e8mj7)
+var sinP7 = f("compression", &iZfor, &mZfor, nil, ke, &einP7)
+var sYU1A = f("priority", &iHmd0, nil, nil, ki, &eYU1A)
+var sSbPx = f("signalsToCollect", &iiXTV, &miXTV, &t60, kL, &eSbPx)
+var sy6YQ = f("collectionScheme", &iQjhH, &mQjhH, nil, kU, &ey6YQ)
+var sSRQ8 = f("dataExtraDimensions", &ivEaX, &mvEaX, &t60, kL, &eSRQ8)
+var sWemd = f("creationTime", &iZrIO, nil, nil, kt, &eWemd)
+var sofF6 = f("lastModificationTime", &iZrIO, nil, nil, kt, &eofF6)
+var smB2n = f("dataDestinationConfigs", &iqhUt, &mqhUt, nil, kL, &emB2n)
+var sfeZl = f("dataPartitions", &iKcpH, &mKcpH, nil, kL, &efeZl)
+var suWaB = f("signalsToFetch", &iXkKk, &mXkKk, &t60, kL, &euWaB)
+var sPN7b = s(&iPN7b, &mPN7b, nil, kT, &ePN7b)
+var sn5a5 = f("name", &iAfIJ, nil, &t67, ks, &en5a5)
+var sa0c9 = s(&ia0c9, &ma0c9, nil, kT, &ea0c9)
+var stTEC = f("name", &i3cUl, nil, nil, ks, &etTEC)
+var szECg = f("arn", &i6Yk3, nil, nil, ks, &ezECg)
+var sZRdW = f("description", &ip4qz, nil, nil, ks, &eZRdW)
+var skTjK = f("modelManifestArn", &i6Yk3, nil, nil, ks, &ekTjK)
+var sfOnO = f("status", &il4ns, &ml4ns, nil, ke, &efOnO)
+var s8VvN = f("creationTime", &iZrIO, nil, nil, kt, &e8VvN)
+var sYTCa = f("lastModificationTime", &iZrIO, nil, nil, kt, &eYTCa)
+var svIpG = f("message", &ibNMa, nil, nil, ks, &evIpG)
+var s2WF7 = s(&i2WF7, nil, nil, kT, &e2WF7)
+var spiCI = s(&ipiCI, &mpiCI, nil, kT, &epiCI)
+var sOo8D = f("kmsKeyId", &pString, nil, nil, ks, &eOo8D)
+var sUZFh = f("encryptionStatus", &iakYP, &makYP, nil, ke, &eUZFh)
+var sOsWU = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eOsWU)
+var sIyyS = f("errorMessage", &ilIeI, nil, nil, ks, &eIyyS)
+var sSTZl = f("creationTime", &iZrIO, nil, nil, kt, &eSTZl)
+var szHpz = f("lastModificationTime", &iZrIO, nil, nil, kt, &ezHpz)
+var sDkxA = s(&iDkxA, &mDkxA, nil, kT, &eDkxA)
+var sVRuH = f("fleetId", &ivIRF, nil, &t67, ks, &eVRuH)
+var stSQv = s(&itSQv, &mtSQv, nil, kT, &etSQv)
+var sOhly = f("id", &ivIRF, nil, nil, ks, &eOhly)
+var scAkc = f("arn", &i6Yk3, nil, nil, ks, &ecAkc)
+var sHMwR = f("description", &ip4qz, nil, nil, ks, &eHMwR)
+var scxQQ = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &ecxQQ)
+var sdpU8 = f("creationTime", &iZrIO, nil, nil, kt, &edpU8)
+var spfEb = f("lastModificationTime", &iZrIO, nil, nil, kt, &epfEb)
+var s5bpP = s(&i5bpP, nil, nil, kT, &e5bpP)
+var snGJd = s(&inGJd, &mnGJd, nil, kT, &enGJd)
+var s4s67 = f("cloudWatchLogDelivery", &i2FjM, &m2FjM, nil, kT, &e4s67)
+var sYPsx = s(&iYPsx, &mYPsx, nil, kT, &eYPsx)
+var sCeyM = f("name", &iAfIJ, nil, &t67, ks, &eCeyM)
+var s3tln = s(&i3tln, &m3tln, nil, kT, &e3tln)
+var smPyi = f("name", &iAfIJ, nil, nil, ks, &emPyi)
+var s87Sv = f("arn", &i6Yk3, nil, nil, ks, &e87Sv)
+var sna2s = f("description", &ip4qz, nil, nil, ks, &ena2s)
+var snZyy = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &enZyy)
+var sPdqU = f("status", &il4ns, &ml4ns, nil, ke, &ePdqU)
+var sBGzO = f("creationTime", &iZrIO, nil, nil, kt, &eBGzO)
+var swNOq = f("lastModificationTime", &iZrIO, nil, nil, kt, &ewNOq)
+var sDQxj = s(&iDQxj, nil, nil, kT, &eDQxj)
+var sSGTu = s(&iSGTu, &mSGTu, nil, kT, &eSGTu)
+var sCIYD = f("customerAccountId", &iSHhP, nil, nil, ks, &eCIYD)
+var svVMV = f("accountStatus", &ibhVw, &mbhVw, nil, ke, &evVMV)
+var sWSvE = f("timestreamRegistrationResponse", &ibgiq, &mbgiq, nil, kT, &eWSvE)
+var sHv8A = f("iamRegistrationResponse", &iaxht, &maxht, nil, kT, &eHv8A)
+var sGaQp = f("creationTime", &iZrIO, nil, nil, kt, &eGaQp)
+var syDMW = f("lastModificationTime", &iZrIO, nil, nil, kt, &eyDMW)
+var sG23G = s(&iG23G, &mG23G, nil, kT, &eG23G)
+var s77cD = f("name", &iAfIJ, nil, &t67, ks, &e77cD)
+var s4eS8 = s(&i4eS8, &m4eS8, nil, kT, &e4eS8)
+var sL5Sw = f("name", &iAfIJ, nil, nil, ks, &eL5Sw)
+var st4Uj = f("arn", &i6Yk3, nil, nil, ks, &et4Uj)
+var svAvJ = f("description", &ip4qz, nil, nil, ks, &evAvJ)
+var sfIkS = f("nodeCounts", &i0vav, &m0vav, nil, kT, &efIkS)
+var s3WEM = f("creationTime", &iZrIO, nil, nil, kt, &e3WEM)
+var sPE4C = f("lastModificationTime", &iZrIO, nil, nil, kt, &ePE4C)
+var s8Kg3 = s(&i8Kg3, &m8Kg3, nil, kT, &e8Kg3)
+var si1pX = f("identifier", &iPXC9, nil, &t67, ks, &ei1pX)
+var sCL0T = s(&iCL0T, &mCL0T, nil, kT, &eCL0T)
+var sbKbs = f("name", &iAfIJ, nil, nil, ks, &ebKbs)
+var sY2jt = f("arn", &i6Yk3, nil, nil, ks, &eY2jt)
+var sG1gb = f("description", &ip4qz, nil, nil, ks, &eG1gb)
+var smPJk = f("signalCatalogArn", &i6Yk3, nil, nil, ks, &emPJk)
+var sJq2b = f("stateTemplateProperties", &iYr3y, &mYr3y, nil, kL, &eJq2b)
+var sIET1 = f("dataExtraDimensions", &iG5xE, &mG5xE, nil, kL, &eIET1)
+var s7QVC = f("metadataExtraDimensions", &i3NEU, &m3NEU, nil, kL, &e7QVC)
+var sipB8 = f("creationTime", &iZrIO, nil, nil, kt, &eipB8)
+var srxJX = f("lastModificationTime", &iZrIO, nil, nil, kt, &erxJX)
+var sQ2Cx = f("id", &iUGDE, nil, nil, ks, &eQ2Cx)
+var s2FD6 = s(&i2FD6, &m2FD6, nil, kT, &e2FD6)
+var sMs2b = f("vehicleName", &iN5QG, nil, &t67, ks, &eMs2b)
+var sZa3p = s(&iZa3p, &mZa3p, nil, kT, &eZa3p)
+var sajsd = f("vehicleName", &iN5QG, nil, nil, ks, &eajsd)
+var sajuL = f("arn", &i6Yk3, nil, nil, ks, &eajuL)
+var sv5YU = f("modelManifestArn", &i6Yk3, nil, nil, ks, &ev5YU)
+var soejX = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &eoejX)
+var s0uAB = f("attributes", &ii57K, &mi57K, nil, kM, &e0uAB)
+var sXkE4 = f("stateTemplates", &iFfXH, &mFfXH, nil, kL, &eXkE4)
+var s3bjG = f("creationTime", &iZrIO, nil, nil, kt, &e3bjG)
+var sYQ8r = f("lastModificationTime", &iZrIO, nil, nil, kt, &eYQ8r)
+var sduE5 = s(&iduE5, &mduE5, nil, kT, &eduE5)
+var sRCh5 = f("nextToken", &i0qW6, nil, &t68, ks, &eRCh5)
+var sW3DV = f("maxResults", &ieo3v, nil, &t69, ki, &eW3DV)
+var sQlxC = f("vehicleName", &iN5QG, nil, &t67, ks, &eQlxC)
+var sMs9A = s(&iMs9A, &mMs9A, nil, kT, &eMs9A)
+var sWP7a = f("campaigns", &iJSez, &mJSez, nil, kL, &eWP7a)
+var siAl4 = f("nextToken", &i0qW6, nil, nil, ks, &eiAl4)
+var sWmjF = s(&iWmjF, &mWmjF, nil, kT, &eWmjF)
+var s11zL = f("name", &iAfIJ, nil, &t67, ks, &e11zL)
+var sBG87 = f("networkFileDefinitions", &iyUYl, &myUYl, nil, kL, &eBG87)
+var s1CrQ = s(&i1CrQ, &m1CrQ, nil, kT, &e1CrQ)
+var sjBGM = f("name", &iAfIJ, nil, nil, ks, &ejBGM)
+var sO8G1 = f("arn", &i6Yk3, nil, nil, ks, &eO8G1)
+var s5wX6 = s(&i5wX6, &m5wX6, nil, kT, &e5wX6)
+var sohJ3 = f("name", &iAfIJ, nil, &t67, ks, &eohJ3)
+var sbRb8 = f("description", &ip4qz, nil, nil, ks, &ebRb8)
+var s5lVo = f("vss", &itKYT, &mtKYT, nil, kU, &e5lVo)
+var syAsX = f("tags", &ivT8A, &mvT8A, nil, kL, &eyAsX)
+var sgzau = s(&igzau, &mgzau, nil, kT, &egzau)
+var skcKv = f("name", &iAfIJ, nil, nil, ks, &ekcKv)
+var sUkC4 = f("arn", &i6Yk3, nil, nil, ks, &eUkC4)
+var syr8T = s(&iyr8T, &myr8T, nil, kT, &eyr8T)
+var s63Bg = f("nextToken", &i0qW6, nil, &t68, ks, &e63Bg)
+var sPhQC = f("maxResults", &ieo3v, nil, &t69, ki, &ePhQC)
+var sn5WK = f("status", &imAtT, nil, &t70, ks, &en5WK)
+var sCXip = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &eCXip)
+var scaMa = s(&icaMa, &mcaMa, nil, kT, &ecaMa)
+var sQAaE = f("campaignSummaries", &inkmq, &mnkmq, nil, kL, &eQAaE)
+var sPNF7 = f("nextToken", &i0qW6, nil, nil, ks, &ePNF7)
+var sJqjq = s(&iJqjq, &mJqjq, nil, kT, &eJqjq)
+var sfpDY = f("name", &iAfIJ, nil, &t67, ks, &efpDY)
+var sYY3c = f("nextToken", &i0qW6, nil, &t68, ks, &eYY3c)
+var sDwKs = f("maxResults", &ieo3v, nil, &t69, ki, &eDwKs)
+var sAlMO = s(&iAlMO, &mAlMO, nil, kT, &eAlMO)
+var sPrYy = f("networkInterfaces", &i2vsS, &m2vsS, nil, kL, &ePrYy)
+var sX5N9 = f("nextToken", &i0qW6, nil, nil, ks, &eX5N9)
+var svrnC = s(&ivrnC, &mvrnC, nil, kT, &evrnC)
+var so9sk = f("name", &iAfIJ, nil, &t67, ks, &eo9sk)
+var sxjlX = f("nextToken", &i0qW6, nil, &t68, ks, &exjlX)
+var s4bHP = f("maxResults", &ieo3v, nil, &t69, ki, &e4bHP)
+var smFE0 = s(&imFE0, &mmFE0, nil, kT, &emFE0)
+var sNbXB = f("signalDecoders", &id9Yu, &md9Yu, nil, kL, &eNbXB)
+var sG7RQ = f("nextToken", &i0qW6, nil, nil, ks, &eG7RQ)
+var sUDG7 = s(&iUDG7, &mUDG7, nil, kT, &eUDG7)
+var sDoW6 = f("modelManifestArn", &i6Yk3, nil, &t72, ks, &eDoW6)
+var sALmg = f("nextToken", &i0qW6, nil, &t68, ks, &eALmg)
+var sbw0w = f("maxResults", &ieo3v, nil, &t69, ki, &ebw0w)
+var sn7lO = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &en7lO)
+var sphHN = s(&iphHN, &mphHN, nil, kT, &ephHN)
+var s5wpq = f("summaries", &iQhva, &mQhva, nil, kL, &e5wpq)
+var sGx2E = f("nextToken", &i0qW6, nil, nil, ks, &eGx2E)
+var sPRrp = s(&iPRrp, &mPRrp, nil, kT, &ePRrp)
+var sCY3r = f("vehicleName", &iN5QG, nil, &t67, ks, &eCY3r)
+var sLKBs = f("nextToken", &i0qW6, nil, &t68, ks, &eLKBs)
+var sl50B = f("maxResults", &ieo3v, nil, &t69, ki, &el50B)
+var s8NNL = s(&i8NNL, &m8NNL, nil, kT, &e8NNL)
+var sfTog = f("fleets", &iuBXJ, &muBXJ, nil, kL, &efTog)
+var sdToV = f("nextToken", &i0qW6, nil, nil, ks, &edToV)
+var sFUyM = s(&iFUyM, &mFUyM, nil, kT, &eFUyM)
+var siWJ7 = f("nextToken", &i0qW6, nil, &t68, ks, &eiWJ7)
+var s7T3j = f("maxResults", &ieo3v, nil, &t69, ki, &e7T3j)
+var sdCEa = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &edCEa)
+var sjOqK = s(&ijOqK, &mjOqK, nil, kT, &ejOqK)
+var sWp1l = f("fleetSummaries", &i32IR, &m32IR, nil, kL, &eWp1l)
+var sM5ai = f("nextToken", &i0qW6, nil, nil, ks, &eM5ai)
+var sa9sD = s(&ia9sD, &ma9sD, nil, kT, &ea9sD)
+var siOtL = f("name", &iAfIJ, nil, &t67, ks, &eiOtL)
+var sa8uo = f("nextToken", &i0qW6, nil, &t68, ks, &ea8uo)
+var s8a83 = f("maxResults", &ieo3v, nil, &t69, ki, &e8a83)
+var sw791 = s(&iw791, &mw791, nil, kT, &ew791)
+var s5Pfk = f("nodes", &ikMb5, &mkMb5, nil, kL, &e5Pfk)
+var svZ5k = f("nextToken", &i0qW6, nil, nil, ks, &evZ5k)
+var smU1w = s(&imU1w, &mmU1w, nil, kT, &emU1w)
+var sl8CG = f("signalCatalogArn", &i6Yk3, nil, &t73, ks, &el8CG)
+var s9CSp = f("nextToken", &i0qW6, nil, &t68, ks, &e9CSp)
+var s7BsS = f("maxResults", &ieo3v, nil, &t69, ki, &e7BsS)
+var szo06 = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &ezo06)
+var sxTxD = s(&ixTxD, &mxTxD, nil, kT, &exTxD)
+var spYv3 = f("summaries", &il9kq, &ml9kq, nil, kL, &epYv3)
+var spyRV = f("nextToken", &i0qW6, nil, nil, ks, &epyRV)
+var sNytY = s(&iNytY, &mNytY, nil, kT, &eNytY)
+var sYztQ = f("name", &iAfIJ, nil, &t67, ks, &eYztQ)
+var s8Jqe = f("nextToken", &i0qW6, nil, &t68, ks, &e8Jqe)
+var sTQax = f("maxResults", &ieo3v, nil, &t69, ki, &eTQax)
+var seGw8 = f("signalNodeType", &ibH3p, &mbH3p, &t74, ke, &eeGw8)
+var szWKT = s(&izWKT, &mzWKT, nil, kT, &ezWKT)
+var socGo = f("nodes", &ikMb5, &mkMb5, nil, kL, &eocGo)
+var suwuu = f("nextToken", &i0qW6, nil, nil, ks, &euwuu)
+var s9rCh = s(&i9rCh, &m9rCh, nil, kT, &e9rCh)
+var sVn06 = f("nextToken", &i0qW6, nil, &t68, ks, &eVn06)
+var saD15 = f("maxResults", &ieo3v, nil, &t69, ki, &eaD15)
+var sjmyx = s(&ijmyx, &mjmyx, nil, kT, &ejmyx)
+var sZ47s = f("summaries", &ikss5, &mkss5, nil, kL, &eZ47s)
+var ssaSF = f("nextToken", &i0qW6, nil, nil, ks, &esaSF)
+var sKsv9 = s(&iKsv9, &mKsv9, nil, kT, &eKsv9)
+var sJnWN = f("nextToken", &i0qW6, nil, &t68, ks, &eJnWN)
+var sonFu = f("maxResults", &ieo3v, nil, &t69, ki, &eonFu)
+var s2wTP = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &e2wTP)
+var sDZAn = s(&iDZAn, &mDZAn, nil, kT, &eDZAn)
+var sPSoe = f("summaries", &i5aT9, &m5aT9, nil, kL, &ePSoe)
+var sMv1b = f("nextToken", &i0qW6, nil, nil, ks, &eMv1b)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, &t75, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var syFAZ = s(&iyFAZ, &myFAZ, nil, kT, &eyFAZ)
+var s8mNA = f("fleetId", &ivIRF, nil, &t67, ks, &e8mNA)
+var sSHUd = f("nextToken", &i0qW6, nil, &t68, ks, &eSHUd)
+var sTLES = f("maxResults", &ieo3v, nil, &t69, ki, &eTLES)
+var sHTCV = s(&iHTCV, &mHTCV, nil, kT, &eHTCV)
+var sDllh = f("vehicles", &ip62Q, &mp62Q, nil, kL, &eDllh)
+var s3T9k = f("nextToken", &i0qW6, nil, nil, ks, &e3T9k)
+var sSI1f = s(&iSI1f, &mSI1f, nil, kT, &eSI1f)
+var sXqW6 = f("modelManifestArn", &i6Yk3, nil, &t72, ks, &eXqW6)
+var sKgnj = f("attributeNames", &i6YJt, &m6YJt, &t76, kL, &eKgnj)
+var s814A = f("attributeValues", &iTSAr, &mTSAr, &t77, kL, &e814A)
+var sLNy6 = f("nextToken", &i0qW6, nil, &t68, ks, &eLNy6)
+var sPB2Y = f("maxResults", &i30g0, nil, &t69, ki, &ePB2Y)
+var sXqEw = f("listResponseScope", &ixLN2, &mxLN2, &t71, ke, &eXqEw)
+var sgbOI = s(&igbOI, &mgbOI, nil, kT, &egbOI)
+var soD7h = f("vehicleSummaries", &isU0J, &msU0J, nil, kL, &eoD7h)
+var sMo9n = f("nextToken", &i0qW6, nil, nil, ks, &eMo9n)
+var sViF9 = s(&iViF9, &mViF9, nil, kT, &eViF9)
+var s8fVx = f("kmsKeyId", &pString, nil, nil, ks, &e8fVx)
+var snMHo = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &enMHo)
+var ssar9 = s(&isar9, &msar9, nil, kT, &esar9)
+var slAsG = f("kmsKeyId", &pString, nil, nil, ks, &elAsG)
+var sWrss = f("encryptionStatus", &iakYP, &makYP, nil, ke, &eWrss)
+var sJMVz = f("encryptionType", &ig8Uk, &mg8Uk, nil, ke, &eJMVz)
+var spy5g = s(&ipy5g, &mpy5g, nil, kT, &epy5g)
+var saL7k = f("cloudWatchLogDelivery", &i2FjM, &m2FjM, nil, kT, &eaL7k)
+var s3YSE = s(&i3YSE, nil, nil, kT, &e3YSE)
+var st4pf = s(&it4pf, &mt4pf, nil, kT, &et4pf)
+var sW6ae = f("timestreamResources", &iub1R, &mub1R, nil, kT, &eW6ae)
+var sO7Pc = f("iamResources", &ivm4l, &mvm4l, nil, kT, &eO7Pc)
+var syxVi = s(&iyxVi, &myxVi, nil, kT, &eyxVi)
+var sQZ8A = f("registerAccountStatus", &ibhVw, &mbhVw, nil, ke, &eQZ8A)
+var slq6U = f("timestreamResources", &iub1R, &mub1R, nil, kT, &elq6U)
+var sZV4n = f("iamResources", &ivm4l, &mvm4l, nil, kT, &eZV4n)
+var secGP = f("creationTime", &iZrIO, nil, nil, kt, &eecGP)
+var sHyzU = f("lastModificationTime", &iZrIO, nil, nil, kt, &eHyzU)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, &t75, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, &t75, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t78, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var srEll = s(&irEll, &mrEll, nil, kT, &erEll)
+var sjeHC = f("name", &iBFNK, nil, &t67, ks, &ejeHC)
+var s1626 = f("description", &ip4qz, nil, nil, ks, &e1626)
+var ssDTu = f("dataExtraDimensions", &ivEaX, &mvEaX, &t60, kL, &esDTu)
+var saGAG = f("action", &ieSPH, &meSPH, nil, ke, &eaGAG)
+var ss4U7 = s(&is4U7, &ms4U7, nil, kT, &es4U7)
+var sEoHv = f("arn", &i9UXb, nil, nil, ks, &eEoHv)
+var sHglW = f("name", &iBFNK, nil, nil, ks, &eHglW)
+var sGayp = f("status", &iaFyi, &maFyi, nil, ke, &eGayp)
+var sxRbr = s(&ixRbr, &mxRbr, nil, kT, &exRbr)
+var srNj3 = f("name", &iAfIJ, nil, &t67, ks, &erNj3)
+var sMVvA = f("description", &ip4qz, nil, nil, ks, &eMVvA)
+var s7h9v = f("signalDecodersToAdd", &id9Yu, &md9Yu, nil, kL, &e7h9v)
+var siHaP = f("signalDecodersToUpdate", &id9Yu, &md9Yu, nil, kL, &eiHaP)
+var sKd4L = f("signalDecodersToRemove", &i1xCG, &m1xCG, nil, kL, &eKd4L)
+var shjAF = f("networkInterfacesToAdd", &i2vsS, &m2vsS, nil, kL, &ehjAF)
+var s5k5K = f("networkInterfacesToUpdate", &i2vsS, &m2vsS, nil, kL, &e5k5K)
+var sDAEC = f("networkInterfacesToRemove", &idzd4, &mdzd4, nil, kL, &eDAEC)
+var sffca = f("status", &il4ns, &ml4ns, nil, ke, &effca)
+var sFvBB = f("defaultForUnmappedSignals", &i01bz, &m01bz, nil, ke, &eFvBB)
+var sZ2sv = s(&iZ2sv, &mZ2sv, nil, kT, &eZ2sv)
+var sqlm1 = f("name", &iAfIJ, nil, nil, ks, &eqlm1)
+var sT5VX = f("arn", &i6Yk3, nil, nil, ks, &eT5VX)
+var sNpqK = s(&iNpqK, &mNpqK, nil, kT, &eNpqK)
+var smRTQ = f("fleetId", &ivIRF, nil, &t67, ks, &emRTQ)
+var sp449 = f("description", &ip4qz, nil, nil, ks, &ep449)
+var s6EdC = s(&i6EdC, &m6EdC, nil, kT, &e6EdC)
+var s02Nt = f("id", &ivIRF, nil, nil, ks, &e02Nt)
+var sBfOm = f("arn", &i6Yk3, nil, nil, ks, &eBfOm)
+var sXzWU = s(&iXzWU, &mXzWU, nil, kT, &eXzWU)
+var s292V = f("name", &iAfIJ, nil, &t67, ks, &e292V)
+var srDs3 = f("description", &ip4qz, nil, nil, ks, &erDs3)
+var sVjMQ = f("nodesToAdd", &izalL, &mzalL, nil, kL, &eVjMQ)
+var sNWH7 = f("nodesToRemove", &izalL, &mzalL, nil, kL, &eNWH7)
+var seH3I = f("status", &il4ns, &ml4ns, nil, ke, &eeH3I)
+var ssAH7 = s(&isAH7, &msAH7, nil, kT, &esAH7)
+var suyzM = f("name", &iAfIJ, nil, nil, ks, &euyzM)
+var sMA9D = f("arn", &i6Yk3, nil, nil, ks, &eMA9D)
+var sMnSS = s(&iMnSS, &mMnSS, nil, kT, &eMnSS)
+var s4tFJ = f("name", &iAfIJ, nil, &t67, ks, &e4tFJ)
+var s7orG = f("description", &ip4qz, nil, nil, ks, &e7orG)
+var svHDG = f("nodesToAdd", &ikMb5, &mkMb5, nil, kL, &evHDG)
+var sVluO = f("nodesToUpdate", &ikMb5, &mkMb5, nil, kL, &eVluO)
+var s3EeA = f("nodesToRemove", &izalL, &mzalL, nil, kL, &e3EeA)
+var sdO5w = s(&idO5w, &mdO5w, nil, kT, &edO5w)
+var ssOfu = f("name", &iAfIJ, nil, nil, ks, &esOfu)
+var sVMTh = f("arn", &i6Yk3, nil, nil, ks, &eVMTh)
+var scRsr = s(&icRsr, &mcRsr, nil, kT, &ecRsr)
+var s7kCh = f("identifier", &iPXC9, nil, &t67, ks, &e7kCh)
+var snP4Q = f("description", &ip4qz, nil, nil, ks, &enP4Q)
+var s31Ku = f("stateTemplatePropertiesToAdd", &iYr3y, &mYr3y, nil, kL, &e31Ku)
+var sKmGu = f("stateTemplatePropertiesToRemove", &iYr3y, &mYr3y, nil, kL, &eKmGu)
+var sWgFN = f("dataExtraDimensions", &iG5xE, &mG5xE, nil, kL, &eWgFN)
+var snB5k = f("metadataExtraDimensions", &i3NEU, &m3NEU, nil, kL, &enB5k)
+var sLf0K = s(&iLf0K, &mLf0K, nil, kT, &eLf0K)
+var sWWJT = f("name", &iAfIJ, nil, nil, ks, &eWWJT)
+var suBuz = f("arn", &i6Yk3, nil, nil, ks, &euBuz)
+var sd1dC = f("id", &iUGDE, nil, nil, ks, &ed1dC)
+var sXupL = s(&iXupL, &mXupL, nil, kT, &eXupL)
+var sYL9e = f("vehicleName", &iN5QG, nil, &t67, ks, &eYL9e)
+var sfvzj = f("modelManifestArn", &i6Yk3, nil, nil, ks, &efvzj)
+var sbh0G = f("decoderManifestArn", &i6Yk3, nil, nil, ks, &ebh0G)
+var sE1by = f("attributes", &ii57K, &mi57K, nil, kM, &eE1by)
+var spj3T = f("attributeUpdateMode", &iuqWc, &muqWc, nil, ke, &epj3T)
+var soaaW = f("stateTemplatesToAdd", &iFfXH, &mFfXH, nil, kL, &eoaaW)
+var sjncC = f("stateTemplatesToRemove", &ijrDE, &mjrDE, nil, kL, &ejncC)
+var s3bC8 = f("stateTemplatesToUpdate", &iFfXH, &mFfXH, nil, kL, &e3bC8)
+var sT3L2 = s(&iT3L2, &mT3L2, nil, kT, &eT3L2)
+var sEFim = f("vehicleName", &iN5QG, nil, nil, ks, &eEFim)
+var s4ryU = f("arn", &i6Yk3, nil, nil, ks, &e4ryU)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sgh2e = f("dataType", &iXyoT, &mXyoT, nil, kU, &egh2e)
+	s76q1 = f("memberType", &iXyoT, &mXyoT, nil, kU, &e76q1)
+}
+
+var AssociateVehicleFleet = &s2D1p
+
+var BatchCreateVehicle = &s5bBD
+
+var BatchUpdateVehicle = &sGtzG
+
+var CreateCampaign = &sQ6MD
+
+var CreateDecoderManifest = &sha3h
+
+var CreateFleet = &sFrOj
+
+var CreateModelManifest = &s9fhP
+
+var CreateSignalCatalog = &skItR
+
+var CreateStateTemplate = &sdi4p
+
+var CreateVehicle = &sPs3Y
+
+var DeleteCampaign = &sHJce
+
+var DeleteDecoderManifest = &s3cm7
+
+var DeleteFleet = &sGvjJ
+
+var DeleteModelManifest = &sdOIs
+
+var DeleteSignalCatalog = &seVhw
+
+var DeleteStateTemplate = &sRxuW
+
+var DeleteVehicle = &s90DB
+
+var DisassociateVehicleFleet = &seTXY
+
+var GetCampaign = &sPzHf
+
+var GetDecoderManifest = &soHmA
+
+var GetEncryptionConfiguration = &salY6
+
+var GetFleet = &skyYK
+
+var GetLoggingOptions = &sxNOS
+
+var GetModelManifest = &sNqlo
+
+var GetRegisterAccountStatus = &sa3OF
+
+var GetSignalCatalog = &s664a
+
+var GetStateTemplate = &sl0WI
+
+var GetVehicle = &s4t1r
+
+var GetVehicleStatus = &ssnpm
+
+var ImportDecoderManifest = &sxVMl
+
+var ImportSignalCatalog = &s2W5Y
+
+var ListCampaigns = &s5Wa2
+
+var ListDecoderManifestNetworkInterfaces = &sfeNX
+
+var ListDecoderManifests = &s2wkw
+
+var ListDecoderManifestSignals = &sRbiu
+
+var ListFleets = &sJAa1
+
+var ListFleetsForVehicle = &s5AJO
+
+var ListModelManifestNodes = &sAA3i
+
+var ListModelManifests = &shOI2
+
+var ListSignalCatalogNodes = &sVy6F
+
+var ListSignalCatalogs = &sJaq4
+
+var ListStateTemplates = &sm9DP
+
+var ListTagsForResource = &sM9Sf
+
+var ListVehicles = &sLQXp
+
+var ListVehiclesInFleet = &spcOt
+
+var PutEncryptionConfiguration = &sQNb2
+
+var PutLoggingOptions = &siwcJ
+
+var RegisterAccount = &sPy8S
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCampaign = &sIiA3
+
+var UpdateDecoderManifest = &s7v2D
+
+var UpdateFleet = &sxUwW
+
+var UpdateModelManifest = &sJH2n
+
+var UpdateSignalCatalog = &sS3ro
+
+var UpdateStateTemplate = &sP9tY
+
+var UpdateVehicle = &sw31I
+
+var _IoTAutobahnControlPlane = &saKL9
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _actionEventExpression = &sbFqP
+
+var Actuator = &sg4mE
+var Actuator_fullyQualifiedName = &s7F4g
+var Actuator_dataType = &sTsWT
+var Actuator_description = &slH1Y
+var Actuator_unit = &sBeSf
+var Actuator_allowedValues = &s4Yw9
+var Actuator_min = &sStM5
+var Actuator_max = &sIi3U
+var Actuator_assignedValue = &sq4wY
+var Actuator_deprecationMessage = &sHTrA
+var Actuator_comment = &sE2h1
+var Actuator_structFullyQualifiedName = &sTfHo
+
+var _AmazonResourceName = &s5dau
+
+var _arn = &s6Yk3
+
+var Attribute = &s1mJU
+var Attribute_fullyQualifiedName = &shKzD
+var Attribute_dataType = &sGPhB
+var Attribute_description = &sS1ek
+var Attribute_unit = &sh5s7
+var Attribute_allowedValues = &sIVw7
+var Attribute_min = &sk1uz
+var Attribute_max = &svaPP
+var Attribute_assignedValue = &se4pg
+var Attribute_defaultValue = &s2GZI
+var Attribute_deprecationMessage = &sl26x
+var Attribute_comment = &sjNnz
+
+var _attributeName = &si7RE
+
+var _attributeNamesList = &s6YJt
+var _attributeNamesList_member = &s1W7t
+
+var _attributesMap = &si57K
+var _attributesMap_key = &sAqBC
+var _attributesMap_value = &soE59
+
+var _attributeValue = &soIjJ
+
+var _attributeValuesList = &sTSAr
+var _attributeValuesList_member = &sLxkR
+
+var Branch = &syx8V
+var Branch_fullyQualifiedName = &sekGw
+var Branch_description = &swNTV
+var Branch_deprecationMessage = &saifO
+var Branch_comment = &smMVa
+
+var _campaignArn = &s9UXb
+
+var _campaignName = &sBFNK
+
+var CampaignStatus = &saFyi
+var CampaignStatus_CREATING = &sb2dc
+var CampaignStatus_WAITING_FOR_APPROVAL = &s0VlQ
+var CampaignStatus_RUNNING = &sR0lj
+var CampaignStatus_SUSPENDED = &s6l7l
+
+var _campaignSummaries = &snkmq
+var _campaignSummaries_member = &sMgpy
+
+var CampaignSummary = &sQ7Et
+var CampaignSummary_arn = &sp2LE
+var CampaignSummary_name = &sAiBU
+var CampaignSummary_description = &sCWt5
+var CampaignSummary_signalCatalogArn = &szP2J
+var CampaignSummary_targetArn = &sNsMb
+var CampaignSummary_status = &shg9g
+var CampaignSummary_creationTime = &skDwg
+var CampaignSummary_lastModificationTime = &sHLEH
+
+var CanDbcDefinition = &s0Edl
+var CanDbcDefinition_networkInterface = &sWxaA
+var CanDbcDefinition_canDbcFiles = &sRvEV
+var CanDbcDefinition_signalsMap = &scbMd
+
+var CanInterface = &stLNc
+var CanInterface_name = &sBO4R
+var CanInterface_protocolName = &sV6Dm
+var CanInterface_protocolVersion = &sQtba
+
+var _CanInterfaceName = &sPjZE
+
+var CanSignal = &scvb6
+var CanSignal_messageId = &sQSEG
+var CanSignal_isBigEndian = &sDAB6
+var CanSignal_isSigned = &sYfkF
+var CanSignal_startBit = &sCkIV
+var CanSignal_offset = &sTMOW
+var CanSignal_factor = &st1uE
+var CanSignal_length = &sw5hp
+var CanSignal_name = &srtBj
+var CanSignal_signalValueType = &sT0HY
+
+var _CanSignalName = &s6ezG
+
+var CloudWatchLogDeliveryOptions = &s2FjM
+var CloudWatchLogDeliveryOptions_logType = &sMpgW
+var CloudWatchLogDeliveryOptions_logGroupName = &ssXYu
+
+var _CloudWatchLogGroupName = &s2SPV
+
+var _collectionPeriodMs = &sEZBV
+
+var CollectionScheme = &sQjhH
+var CollectionScheme_timeBasedCollectionScheme = &sVYKe
+var CollectionScheme_conditionBasedCollectionScheme = &sK4Io
+
+var Compression = &sZfor
+var Compression_OFF = &sUzhP
+var Compression_SNAPPY = &sgyhH
+
+var ConditionBasedCollectionScheme = &sGV8X
+var ConditionBasedCollectionScheme_expression = &sJAhk
+var ConditionBasedCollectionScheme_minimumTriggerIntervalMs = &sgjrr
+var ConditionBasedCollectionScheme_triggerMode = &siJy7
+var ConditionBasedCollectionScheme_conditionLanguageVersion = &scfDS
+
+var ConditionBasedSignalFetchConfig = &sPgOr
+var ConditionBasedSignalFetchConfig_conditionExpression = &spQUU
+var ConditionBasedSignalFetchConfig_triggerMode = &sxd6Q
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resource = &sNvu7
+var ConflictException_resourceType = &srLQn
+
+var CreateVehicleError = &sL0Mo
+var CreateVehicleError_vehicleName = &stq4N
+var CreateVehicleError_code = &sc3Zc
+var CreateVehicleError_message = &sJqQA
+
+var _createVehicleErrors = &s784K
+var _createVehicleErrors_member = &sOVms
+
+var CreateVehicleRequestItem = &sSNAo
+var CreateVehicleRequestItem_vehicleName = &snzWY
+var CreateVehicleRequestItem_modelManifestArn = &sNtLw
+var CreateVehicleRequestItem_decoderManifestArn = &sWq1c
+var CreateVehicleRequestItem_attributes = &sO7dd
+var CreateVehicleRequestItem_associationBehavior = &sHmKa
+var CreateVehicleRequestItem_tags = &s9Rfn
+var CreateVehicleRequestItem_stateTemplates = &sU5Ty
+
+var _createVehicleRequestItems = &sM36B
+var _createVehicleRequestItems_member = &suFAy
+
+var CreateVehicleResponseItem = &smb4V
+var CreateVehicleResponseItem_vehicleName = &skWsS
+var CreateVehicleResponseItem_arn = &sVqB0
+var CreateVehicleResponseItem_thingArn = &sWB3q
+
+var _createVehicleResponses = &squwz
+var _createVehicleResponses_member = &sXN4R
+
+var _CustomDecodingId = &sk2o2
+
+var CustomDecodingInterface = &s9BY4
+var CustomDecodingInterface_name = &sJJPJ
+
+var CustomDecodingSignal = &sQzIV
+var CustomDecodingSignal_id = &syzIs
+
+var _CustomDecodingSignalInterfaceName = &s2hY7
+
+var _customerAccountId = &sSHhP
+
+var CustomProperty = &szwjL
+var CustomProperty_fullyQualifiedName = &sUzWR
+var CustomProperty_dataType = &sPQHq
+var CustomProperty_dataEncoding = &saBvj
+var CustomProperty_description = &sLLXm
+var CustomProperty_deprecationMessage = &sXHvZ
+var CustomProperty_comment = &s9PW7
+var CustomProperty_structFullyQualifiedName = &suPiv
+
+var CustomStruct = &spmfC
+var CustomStruct_fullyQualifiedName = &su8ZQ
+var CustomStruct_description = &sAEpF
+var CustomStruct_deprecationMessage = &stuIz
+var CustomStruct_comment = &sFKmT
+
+var DataDestinationConfig = &st2s0
+var DataDestinationConfig_s3Config = &srrrx
+var DataDestinationConfig_timestreamConfig = &sBKtc
+var DataDestinationConfig_mqttTopicConfig = &sn7YC
+
+var _DataDestinationConfigs = &sqhUt
+var _DataDestinationConfigs_member = &sKNR3
+
+var _DataExtraDimensionNodePathList = &svEaX
+var _DataExtraDimensionNodePathList_member = &sqMvI
+
+var DataFormat = &sKlzg
+var DataFormat_JSON = &sbECL
+var DataFormat_PARQUET = &szLUi
+
+var DataPartition = &sHZDj
+var DataPartition_id = &s5z6d
+var DataPartition_storageOptions = &sDyZf
+var DataPartition_uploadOptions = &s6COT
+
+var _DataPartitionId = &sNZeR
+
+var _DataPartitions = &sKcpH
+var _DataPartitions_member = &s30QI
+
+var DataPartitionStorageOptions = &shaVM
+var DataPartitionStorageOptions_maximumSize = &sboyY
+var DataPartitionStorageOptions_storageLocation = &s5az6
+var DataPartitionStorageOptions_minimumTimeToLive = &sLAjL
+
+var DataPartitionUploadOptions = &sYeZp
+var DataPartitionUploadOptions_expression = &sqiia
+var DataPartitionUploadOptions_conditionLanguageVersion = &sKxQo
+
+var _decoderManifestSummaries = &sQhva
+var _decoderManifestSummaries_member = &s2Svb
+
+var DecoderManifestSummary = &seC6r
+var DecoderManifestSummary_name = &s7brj
+var DecoderManifestSummary_arn = &sWH2F
+var DecoderManifestSummary_modelManifestArn = &sACrs
+var DecoderManifestSummary_description = &s38fn
+var DecoderManifestSummary_status = &sY72j
+var DecoderManifestSummary_creationTime = &sGpgH
+var DecoderManifestSummary_lastModificationTime = &sG0Ej
+var DecoderManifestSummary_message = &sOYWE
+
+var DecoderManifestValidationException = &s2KNQ
+var DecoderManifestValidationException_invalidSignals = &s9HaU
+var DecoderManifestValidationException_invalidNetworkInterfaces = &sAd1Q
+var DecoderManifestValidationException_message = &sY6VJ
+
+var DefaultForUnmappedSignalsType = &s01bz
+var DefaultForUnmappedSignalsType_CUSTOM_DECODING = &saqde
+
+var _description = &sp4qz
+
+var DiagnosticsMode = &sHH6D
+var DiagnosticsMode_OFF = &soond
+var DiagnosticsMode_SEND_ACTIVE_DTCS = &spysY
+
+var _double = &sSaLE
+
+var EncryptionStatus = &sakYP
+var EncryptionStatus_PENDING = &sFVu3
+var EncryptionStatus_SUCCESS = &sl5xr
+var EncryptionStatus_FAILURE = &s3u0e
+
+var EncryptionType = &sg8Uk
+var EncryptionType_KMS_BASED_ENCRYPTION = &solyb
+var EncryptionType_FLEETWISE_DEFAULT_ENCRYPTION = &sHpov
+
+var _errorMessage = &slIeI
+
+var _eventExpression = &sQo6E
+
+var _EventExpressionList = &sJvgu
+var _EventExpressionList_member = &sAL9b
+
+var _fetchConfigEventExpression = &ssrBE
+
+var _fleetId = &svIRF
+
+var _fleets = &suBXJ
+var _fleets_member = &sld6Z
+
+var _fleetSummaries = &s32IR
+var _fleetSummaries_member = &sJpuS
+
+var FleetSummary = &szCOD
+var FleetSummary_id = &sOJP2
+var FleetSummary_arn = &scvsW
+var FleetSummary_description = &sH9WW
+var FleetSummary_signalCatalogArn = &si9KW
+var FleetSummary_creationTime = &sHPPx
+var FleetSummary_lastModificationTime = &sKPgr
+
+var FormattedVss = &stKYT
+var FormattedVss_vssJson = &sVRnW
+
+var _Fqns = &s1xCG
+var _Fqns_member = &sevav
+
+var _FullyQualifiedName = &slIQh
+
+var IamRegistrationResponse = &saxht
+var IamRegistrationResponse_roleArn = &sbUuq
+var IamRegistrationResponse_registrationStatus = &sharo
+var IamRegistrationResponse_errorMessage = &smGKr
+
+var IamResources = &svm4l
+var IamResources_roleArn = &sDvg4
+
+var _IAMRoleArn = &sMBZB
+
+var _InterfaceId = &ssXAs
+
+var _InterfaceIds = &sdzd4
+var _InterfaceIds_member = &sLUL4
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var InvalidNetworkInterface = &sWwll
+var InvalidNetworkInterface_interfaceId = &sCuKX
+var InvalidNetworkInterface_reason = &sHifQ
+
+var _InvalidNetworkInterfaces = &srxbP
+var _InvalidNetworkInterfaces_member = &sMKtL
+
+var InvalidNodeException = &s5Sec
+var InvalidNodeException_invalidNodes = &sVdNJ
+var InvalidNodeException_reason = &sV1em
+var InvalidNodeException_message = &sZ0rm
+
+var InvalidSignal = &sG00X
+var InvalidSignal_name = &snmDz
+var InvalidSignal_reason = &shSqF
+
+var InvalidSignalDecoder = &szKLT
+var InvalidSignalDecoder_name = &soyqa
+var InvalidSignalDecoder_reason = &shx40
+var InvalidSignalDecoder_hint = &sZozm
+
+var _InvalidSignalDecoders = &sbUoI
+var _InvalidSignalDecoders_member = &sXUgE
+
+var _InvalidSignals = &sgkpR
+var _InvalidSignals_member = &s6ZEw
+
+var InvalidSignalsException = &sgN4k
+var InvalidSignalsException_message = &sZXhd
+var InvalidSignalsException_invalidSignals = &sF1UF
+
+var _languageVersion = &saplh
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+var LimitExceededException_resourceId = &sxBM7
+var LimitExceededException_resourceType = &srYEs
+
+var _listOfStrings = &soJ81
+var _listOfStrings_member = &sXYGV
+
+var ListResponseScope = &sxLN2
+var ListResponseScope_METADATA_ONLY = &sYS76
+
+var _listVehiclesMaxResults = &s30g0
+
+var LogType = &sRHSF
+var LogType_OFF = &srEFW
+var LogType_ERROR = &sivFp
+
+var ManifestStatus = &sl4ns
+var ManifestStatus_ACTIVE = &sKMyS
+var ManifestStatus_DRAFT = &sVUSm
+var ManifestStatus_INVALID = &s45eR
+var ManifestStatus_VALIDATING = &sZXQ2
+
+var _maxResults = &seo3v
+
+var _maxSampleCount = &s92MO
+
+var _maxStringSize = &sHdZF
+
+var _message = &sbNMa
+
+var MessageSignal = &sWOGu
+var MessageSignal_topicName = &siJHQ
+var MessageSignal_structuredMessage = &smYQz
+
+var _modelManifestSummaries = &sl9kq
+var _modelManifestSummaries_member = &sVbge
+
+var ModelManifestSummary = &si3Y5
+var ModelManifestSummary_name = &sQfBc
+var ModelManifestSummary_arn = &sOHrP
+var ModelManifestSummary_signalCatalogArn = &sFCd9
+var ModelManifestSummary_description = &sbvlV
+var ModelManifestSummary_status = &s6U6E
+var ModelManifestSummary_creationTime = &s3wnH
+var ModelManifestSummary_lastModificationTime = &suhVb
+
+var _ModelSignalsMap = &sL62a
+var _ModelSignalsMap_key = &sY6Nt
+var _ModelSignalsMap_value = &sWdxO
+
+var _MqttTopicArn = &sj4rl
+
+var MqttTopicConfig = &sAYH6
+var MqttTopicConfig_mqttTopicArn = &sKYWG
+var MqttTopicConfig_executionRoleArn = &s3svd
+
+var _NetworkFileBlob = &sTcFM
+
+var NetworkFileDefinition = &s9SDq
+var NetworkFileDefinition_canDbc = &saHHw
+
+var _NetworkFileDefinitions = &syUYl
+var _NetworkFileDefinitions_member = &sYj5c
+
+var _NetworkFilesList = &sqrXJ
+var _NetworkFilesList_member = &swjQB
+
+var NetworkInterface = &si8co
+var NetworkInterface_interfaceId = &s8IV3
+var NetworkInterface_type = &sdUFe
+var NetworkInterface_canInterface = &sUXYA
+var NetworkInterface_obdInterface = &sJvGz
+var NetworkInterface_vehicleMiddleware = &sBopV
+var NetworkInterface_customDecodingInterface = &swHf5
+
+var NetworkInterfaceFailureReason = &sk6ht
+var NetworkInterfaceFailureReason_DUPLICATE_INTERFACE = &sEA4c
+var NetworkInterfaceFailureReason_CONFLICTING_NETWORK_INTERFACE = &sR5LU
+var NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_ADD_ALREADY_EXISTS = &sNHQz
+var NetworkInterfaceFailureReason_CAN_NETWORK_INTERFACE_INFO_IS_NULL = &syBJo
+var NetworkInterfaceFailureReason_OBD_NETWORK_INTERFACE_INFO_IS_NULL = &szSbZ
+var NetworkInterfaceFailureReason_NETWORK_INTERFACE_TO_REMOVE_ASSOCIATED_WITH_SIGNALS = &sT6sg
+var NetworkInterfaceFailureReason_VEHICLE_MIDDLEWARE_NETWORK_INTERFACE_INFO_IS_NULL = &sKDD1
+var NetworkInterfaceFailureReason_CUSTOM_DECODING_SIGNAL_NETWORK_INTERFACE_INFO_IS_NULL = &senvg
+
+var _NetworkInterfaces = &s2vsS
+var _NetworkInterfaces_member = &swRmO
+
+var NetworkInterfaceType = &sgVy5
+var NetworkInterfaceType_CAN_INTERFACE = &slc2X
+var NetworkInterfaceType_OBD_INTERFACE = &sNnMM
+var NetworkInterfaceType_VEHICLE_MIDDLEWARE = &skoq7
+var NetworkInterfaceType_CUSTOM_DECODING_INTERFACE = &s2sgD
+
+var _nextToken = &s0qW6
+
+var Node = &sbhnx
+var Node_branch = &s84PX
+var Node_sensor = &swFoN
+var Node_actuator = &s3dq0
+var Node_attribute = &scEty
+var Node_struct = &stOxR
+var Node_property = &s50CR
+
+var NodeCounts = &s0vav
+var NodeCounts_totalNodes = &szXdh
+var NodeCounts_totalBranches = &sLFYA
+var NodeCounts_totalSensors = &sA3pD
+var NodeCounts_totalAttributes = &sPcAK
+var NodeCounts_totalActuators = &sTE3L
+var NodeCounts_totalStructs = &sGN4V
+var NodeCounts_totalProperties = &soXmQ
+
+var NodeDataEncoding = &s24RJ
+var NodeDataEncoding_BINARY = &s98tS
+var NodeDataEncoding_TYPED = &soUSr
+
+var NodeDataType = &spUSF
+var NodeDataType_INT8 = &sVYoX
+var NodeDataType_UINT8 = &sAM2P
+var NodeDataType_INT16 = &siPvW
+var NodeDataType_UINT16 = &sJPZ1
+var NodeDataType_INT32 = &shh16
+var NodeDataType_UINT32 = &sUFl1
+var NodeDataType_INT64 = &smhmE
+var NodeDataType_UINT64 = &shdMQ
+var NodeDataType_BOOLEAN = &sxBtZ
+var NodeDataType_FLOAT = &sE9l2
+var NodeDataType_DOUBLE = &serpN
+var NodeDataType_STRING = &skrxF
+var NodeDataType_UNIX_TIMESTAMP = &sS0ve
+var NodeDataType_INT8_ARRAY = &s4WiQ
+var NodeDataType_UINT8_ARRAY = &sYRdX
+var NodeDataType_INT16_ARRAY = &s2lWH
+var NodeDataType_UINT16_ARRAY = &s9tit
+var NodeDataType_INT32_ARRAY = &sqqs6
+var NodeDataType_UINT32_ARRAY = &sIj69
+var NodeDataType_INT64_ARRAY = &sGII6
+var NodeDataType_UINT64_ARRAY = &sKkWA
+var NodeDataType_BOOLEAN_ARRAY = &s9G0D
+var NodeDataType_FLOAT_ARRAY = &stZ0H
+var NodeDataType_DOUBLE_ARRAY = &szkov
+var NodeDataType_STRING_ARRAY = &sCCsX
+var NodeDataType_UNIX_TIMESTAMP_ARRAY = &sBkOj
+var NodeDataType_UNKNOWN = &sKXM5
+var NodeDataType_STRUCT = &s6X1E
+var NodeDataType_STRUCT_ARRAY = &s0ilu
+
+var _NodePath = &sg3UF
+
+var _NodePaths = &szalL
+var _NodePaths_member = &sLqDK
+
+var _Nodes = &skMb5
+var _Nodes_member = &somiJ
+
+var _nonNegativeInteger = &sq6ta
+
+var _number = &shSm7
+
+var _ObdBitmaskLength = &sLeak
+
+var _ObdByteLength = &s00S0
+
+var ObdInterface = &sDO9A
+var ObdInterface_name = &scE9b
+var ObdInterface_requestMessageId = &sY5vt
+var ObdInterface_obdStandard = &s0GcO
+var ObdInterface_pidRequestIntervalSeconds = &sQHBP
+var ObdInterface_dtcRequestIntervalSeconds = &sUxtg
+var ObdInterface_useExtendedIds = &syEpd
+var ObdInterface_hasTransmissionEcu = &sBCnb
+
+var _ObdInterfaceName = &sLXRS
+
+var ObdSignal = &sq4l3
+var ObdSignal_pidResponseLength = &sYCmz
+var ObdSignal_serviceMode = &stP8p
+var ObdSignal_pid = &s4x7S
+var ObdSignal_scaling = &sJMdC
+var ObdSignal_offset = &shBsF
+var ObdSignal_startByte = &sUg42
+var ObdSignal_byteLength = &ssVCi
+var ObdSignal_bitRightShift = &sYOfP
+var ObdSignal_bitMaskLength = &sopFu
+var ObdSignal_isSigned = &szLcY
+var ObdSignal_signalValueType = &sSqeS
+
+var _ObdStandard = &sMN2s
+
+var OnChangeStateTemplateUpdateStrategy = &s4i7v
+
+var PeriodicStateTemplateUpdateStrategy = &ssHqj
+var PeriodicStateTemplateUpdateStrategy_stateTemplateUpdateRate = &scIyy
+
+var _positiveInteger = &spBrp
+
+var _positiveLong = &s5idq
+
+var _Prefix = &sQp43
+
+var PrimitiveMessageDefinition = &snYMv
+var PrimitiveMessageDefinition_ros2PrimitiveMessageDefinition = &sBhNJ
+
+var _priority = &sHmd0
+
+var _ProtocolName = &sgeNx
+
+var _ProtocolVersion = &s2aVu
+
+var RegistrationStatus = &sbhVw
+var RegistrationStatus_REGISTRATION_PENDING = &sEybL
+var RegistrationStatus_REGISTRATION_SUCCESS = &ssCW3
+var RegistrationStatus_REGISTRATION_FAILURE = &sqtk5
+
+var _ResourceIdentifier = &sPXC9
+
+var _resourceName = &sAfIJ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourceUniqueId = &sUGDE
+
+var _RetryAfterSeconds = &sidPf
+
+var ROS2PrimitiveMessageDefinition = &sH1PN
+var ROS2PrimitiveMessageDefinition_primitiveType = &stsKD
+var ROS2PrimitiveMessageDefinition_offset = &sUfUl
+var ROS2PrimitiveMessageDefinition_scaling = &s6kjV
+var ROS2PrimitiveMessageDefinition_upperBound = &sHAC7
+
+var ROS2PrimitiveType = &sIStJ
+var ROS2PrimitiveType_BOOL = &s3LiH
+var ROS2PrimitiveType_BYTE = &swWMK
+var ROS2PrimitiveType_CHAR = &sj79g
+var ROS2PrimitiveType_FLOAT32 = &sHAua
+var ROS2PrimitiveType_FLOAT64 = &stKdQ
+var ROS2PrimitiveType_INT8 = &swNgs
+var ROS2PrimitiveType_UINT8 = &sRiQQ
+var ROS2PrimitiveType_INT16 = &sWsKR
+var ROS2PrimitiveType_UINT16 = &sytWG
+var ROS2PrimitiveType_INT32 = &si8ZG
+var ROS2PrimitiveType_UINT32 = &svYGv
+var ROS2PrimitiveType_INT64 = &sXeWz
+var ROS2PrimitiveType_UINT64 = &s3OT0
+var ROS2PrimitiveType_STRING = &swbag
+var ROS2PrimitiveType_WSTRING = &sqOFJ
+
+var _S3BucketArn = &sNCdc
+
+var S3Config = &sgIOO
+var S3Config_bucketArn = &sDsJ9
+var S3Config_dataFormat = &swGqq
+var S3Config_storageCompressionFormat = &sfNGV
+var S3Config_prefix = &sjBfV
+
+var Sensor = &sspD3
+var Sensor_fullyQualifiedName = &s6Scd
+var Sensor_dataType = &s5V41
+var Sensor_description = &sJNXX
+var Sensor_unit = &sUpOe
+var Sensor_allowedValues = &s8alY
+var Sensor_min = &s5X0l
+var Sensor_max = &sfja6
+var Sensor_deprecationMessage = &sugIS
+var Sensor_comment = &sVHgD
+var Sensor_structFullyQualifiedName = &sAuaj
+
+var _signalCatalogSummaries = &skss5
+var _signalCatalogSummaries_member = &swLlZ
+
+var SignalCatalogSummary = &suIRE
+var SignalCatalogSummary_name = &scXFZ
+var SignalCatalogSummary_arn = &sCnJK
+var SignalCatalogSummary_creationTime = &sZurM
+var SignalCatalogSummary_lastModificationTime = &sy6CA
+
+var SignalDecoder = &suPgI
+var SignalDecoder_fullyQualifiedName = &sHuzq
+var SignalDecoder_type = &skz8r
+var SignalDecoder_interfaceId = &sxc3V
+var SignalDecoder_canSignal = &sk1C3
+var SignalDecoder_obdSignal = &sfJYm
+var SignalDecoder_messageSignal = &sIbNp
+var SignalDecoder_customDecodingSignal = &sZKgN
+
+var SignalDecoderFailureReason = &sxhgP
+var SignalDecoderFailureReason_DUPLICATE_SIGNAL = &sdffE
+var SignalDecoderFailureReason_CONFLICTING_SIGNAL = &sYjtD
+var SignalDecoderFailureReason_SIGNAL_TO_ADD_ALREADY_EXISTS = &sGx3w
+var SignalDecoderFailureReason_SIGNAL_NOT_ASSOCIATED_WITH_NETWORK_INTERFACE = &skMPQ
+var SignalDecoderFailureReason_NETWORK_INTERFACE_TYPE_INCOMPATIBLE_WITH_SIGNAL_DECODER_TYPE = &seBIG
+var SignalDecoderFailureReason_SIGNAL_NOT_IN_MODEL = &su6AM
+var SignalDecoderFailureReason_CAN_SIGNAL_INFO_IS_NULL = &ssI2I
+var SignalDecoderFailureReason_OBD_SIGNAL_INFO_IS_NULL = &skY5e
+var SignalDecoderFailureReason_NO_DECODER_INFO_FOR_SIGNAL_IN_MODEL = &sRY0Q
+var SignalDecoderFailureReason_MESSAGE_SIGNAL_INFO_IS_NULL = &sfvbw
+var SignalDecoderFailureReason_SIGNAL_DECODER_TYPE_INCOMPATIBLE_WITH_MESSAGE_SIGNAL_TYPE = &s7fzU
+var SignalDecoderFailureReason_STRUCT_SIZE_MISMATCH = &slW0s
+var SignalDecoderFailureReason_NO_SIGNAL_IN_CATALOG_FOR_DECODER_SIGNAL = &s23sT
+var SignalDecoderFailureReason_SIGNAL_DECODER_INCOMPATIBLE_WITH_SIGNAL_CATALOG = &sBBHa
+var SignalDecoderFailureReason_EMPTY_MESSAGE_SIGNAL = &suyOn
+var SignalDecoderFailureReason_CUSTOM_DECODING_SIGNAL_INFO_IS_NULL = &sHPqe
+
+var _SignalDecoders = &sd9Yu
+var _SignalDecoders_member = &sBppR
+
+var SignalDecoderType = &s1qAD
+var SignalDecoderType_CAN_SIGNAL = &sKD07
+var SignalDecoderType_OBD_SIGNAL = &szQXO
+var SignalDecoderType_MESSAGE_SIGNAL = &srKYu
+var SignalDecoderType_CUSTOM_DECODING_SIGNAL = &s3KL4
+
+var SignalFetchConfig = &sF8LB
+var SignalFetchConfig_timeBased = &sEqTU
+var SignalFetchConfig_conditionBased = &sktnr
+
+var SignalFetchInformation = &seAkm
+var SignalFetchInformation_fullyQualifiedName = &szxPY
+var SignalFetchInformation_signalFetchConfig = &sNL1W
+var SignalFetchInformation_conditionLanguageVersion = &scLrc
+var SignalFetchInformation_actions = &sYvAV
+
+var _SignalFetchInformationList = &sXkKk
+var _SignalFetchInformationList_member = &szXtH
+
+var SignalInformation = &scjSa
+var SignalInformation_name = &sfCDG
+var SignalInformation_maxSampleCount = &sACFO
+var SignalInformation_minimumSamplingIntervalMs = &s3ARM
+var SignalInformation_dataPartitionId = &sQ7sM
+
+var _SignalInformationList = &siXTV
+var _SignalInformationList_member = &sT53v
+
+var SignalNodeType = &sbH3p
+var SignalNodeType_SENSOR = &sKnrY
+var SignalNodeType_ACTUATOR = &s6HIq
+var SignalNodeType_ATTRIBUTE = &sRh5i
+var SignalNodeType_BRANCH = &s8dzC
+var SignalNodeType_CUSTOM_STRUCT = &sfz1u
+var SignalNodeType_CUSTOM_PROPERTY = &sOFvt
+
+var SignalValueType = &sWki4
+var SignalValueType_INTEGER = &slMwT
+var SignalValueType_FLOATING_POINT = &sppkn
+
+var SpoolingMode = &suK7w
+var SpoolingMode_OFF = &suk34
+var SpoolingMode_TO_DISK = &sNdg7
+
+var StateTemplateAssociation = &stfnl
+var StateTemplateAssociation_identifier = &sFVGa
+var StateTemplateAssociation_stateTemplateUpdateStrategy = &s7qqz
+
+var _StateTemplateAssociationIdentifiers = &sjrDE
+var _StateTemplateAssociationIdentifiers_member = &spioQ
+
+var _StateTemplateAssociations = &sFfXH
+var _StateTemplateAssociations_member = &skMxd
+
+var _StateTemplateDataExtraDimensionNodePathList = &sG5xE
+var _StateTemplateDataExtraDimensionNodePathList_member = &spzB2
+
+var _StateTemplateMetadataExtraDimensionNodePathList = &s3NEU
+var _StateTemplateMetadataExtraDimensionNodePathList_member = &sW6gQ
+
+var _StateTemplateProperties = &sYr3y
+var _StateTemplateProperties_member = &smnrA
+
+var _StateTemplateSummaries = &s5aT9
+var _StateTemplateSummaries_member = &sEHtb
+
+var StateTemplateSummary = &szSFh
+var StateTemplateSummary_name = &sORS6
+var StateTemplateSummary_arn = &sDOlf
+var StateTemplateSummary_signalCatalogArn = &sbp99
+var StateTemplateSummary_description = &sESLr
+var StateTemplateSummary_creationTime = &sHZqt
+var StateTemplateSummary_lastModificationTime = &st5zL
+var StateTemplateSummary_id = &s7GTx
+
+var StateTemplateUpdateStrategy = &s4dvZ
+var StateTemplateUpdateStrategy_periodic = &s7vb9
+var StateTemplateUpdateStrategy_onChange = &ssXlV
+
+var _statusStr = &smAtT
+
+var StorageCompressionFormat = &swC3o
+var StorageCompressionFormat_NONE = &sEvTe
+var StorageCompressionFormat_GZIP = &sc2uz
+
+var _StorageLocation = &smdUD
+
+var StorageMaximumSize = &sZLSJ
+var StorageMaximumSize_unit = &s60J4
+var StorageMaximumSize_value = &spBlq
+
+var StorageMaximumSizeUnit = &sU5Y3
+var StorageMaximumSizeUnit_MB = &s1k8p
+var StorageMaximumSizeUnit_GB = &sWCkT
+var StorageMaximumSizeUnit_TB = &sDBHH
+
+var _StorageMaximumSizeValue = &syLQ9
+
+var StorageMinimumTimeToLive = &sRifP
+var StorageMinimumTimeToLive_unit = &s609U
+var StorageMinimumTimeToLive_value = &sJ4Sr
+
+var StorageMinimumTimeToLiveUnit = &sdMGy
+var StorageMinimumTimeToLiveUnit_HOURS = &s7R2h
+var StorageMinimumTimeToLiveUnit_DAYS = &sT5vn
+var StorageMinimumTimeToLiveUnit_WEEKS = &sVY8S
+
+var _StorageMinimumTimeToLiveValue = &sON3X
+
+var _string = &s3cUl
+
+var StructuredMessage = &sXyoT
+var StructuredMessage_primitiveMessageDefinition = &syxaq
+var StructuredMessage_structuredMessageListDefinition = &scM6J
+var StructuredMessage_structuredMessageDefinition = &s2pU5
+
+var _StructuredMessageDefinition = &sdclt
+var _StructuredMessageDefinition_member = &sE2os
+
+var StructuredMessageFieldNameAndDataTypePair = &sB0ZL
+var StructuredMessageFieldNameAndDataTypePair_fieldName = &sfaJH
+var StructuredMessageFieldNameAndDataTypePair_dataType = &sgh2e
+
+var StructuredMessageListDefinition = &siypt
+var StructuredMessageListDefinition_name = &sbpfN
+var StructuredMessageListDefinition_memberType = &s76q1
+var StructuredMessageListDefinition_listType = &sv7sB
+var StructuredMessageListDefinition_capacity = &sq3uP
+
+var StructuredMessageListType = &sO8hM
+var StructuredMessageListType_FIXED_CAPACITY = &sNsr0
+var StructuredMessageListType_DYNAMIC_UNBOUNDED_CAPACITY = &sJSxH
+var StructuredMessageListType_DYNAMIC_BOUNDED_CAPACITY = &s4Ob5
+
+var _StructureMessageName = &s3SqX
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TimeBasedCollectionScheme = &sfpKB
+var TimeBasedCollectionScheme_periodMs = &sV7hV
+
+var TimeBasedSignalFetchConfig = &sCD53
+var TimeBasedSignalFetchConfig_executionFrequencyMs = &sVVKt
+
+var TimePeriod = &s3ku2
+var TimePeriod_unit = &sjpTS
+var TimePeriod_value = &sajA8
+
+var _timestamp = &sZrIO
+
+var TimestreamConfig = &soMPJ
+var TimestreamConfig_timestreamTableArn = &sVs5K
+var TimestreamConfig_executionRoleArn = &sOdUM
+
+var _TimestreamDatabaseName = &sj9rV
+
+var TimestreamRegistrationResponse = &sbgiq
+var TimestreamRegistrationResponse_timestreamDatabaseName = &siop3
+var TimestreamRegistrationResponse_timestreamTableName = &s9DTT
+var TimestreamRegistrationResponse_timestreamDatabaseArn = &sX39H
+var TimestreamRegistrationResponse_timestreamTableArn = &sLQoY
+var TimestreamRegistrationResponse_registrationStatus = &srCiU
+var TimestreamRegistrationResponse_errorMessage = &s0OJ5
+
+var TimestreamResources = &sub1R
+var TimestreamResources_timestreamDatabaseName = &sXmqm
+var TimestreamResources_timestreamTableName = &sHwtQ
+
+var _TimestreamTableArn = &sCDoO
+
+var _TimestreamTableName = &sLVQG
+
+var TimeUnit = &sCt3N
+var TimeUnit_MILLISECOND = &sh0Rk
+var TimeUnit_SECOND = &sR0Ec
+var TimeUnit_MINUTE = &sQeHC
+var TimeUnit_HOUR = &s1kU5
+
+var _TopicName = &sIv3H
+
+var TriggerMode = &srKys
+var TriggerMode_ALWAYS = &saf9o
+var TriggerMode_RISING_EDGE = &s6z9Y
+
+var _uint32 = &s3Sq5
+
+var UpdateCampaignAction = &seSPH
+var UpdateCampaignAction_APPROVE = &sXRXs
+var UpdateCampaignAction_SUSPEND = &sBcKB
+var UpdateCampaignAction_RESUME = &sPXlV
+var UpdateCampaignAction_UPDATE = &s5ync
+
+var UpdateMode = &suqWc
+var UpdateMode_OVERWRITE = &sK97N
+var UpdateMode_MERGE = &sYMLz
+
+var UpdateVehicleError = &sHUMC
+var UpdateVehicleError_vehicleName = &sVilO
+var UpdateVehicleError_code = &skFoT
+var UpdateVehicleError_message = &s8ld3
+
+var _updateVehicleErrors = &sz9er
+var _updateVehicleErrors_member = &sUXaf
+
+var UpdateVehicleRequestItem = &sERbY
+var UpdateVehicleRequestItem_vehicleName = &sNL3G
+var UpdateVehicleRequestItem_modelManifestArn = &scuJX
+var UpdateVehicleRequestItem_decoderManifestArn = &sFf3M
+var UpdateVehicleRequestItem_attributes = &ss9y0
+var UpdateVehicleRequestItem_attributeUpdateMode = &sZwcN
+var UpdateVehicleRequestItem_stateTemplatesToAdd = &sGpzC
+var UpdateVehicleRequestItem_stateTemplatesToRemove = &sdsFG
+var UpdateVehicleRequestItem_stateTemplatesToUpdate = &sgE7C
+
+var _updateVehicleRequestItems = &sf9bm
+var _updateVehicleRequestItems_member = &sa0Ky
+
+var UpdateVehicleResponseItem = &s8xzN
+var UpdateVehicleResponseItem_vehicleName = &sroUI
+var UpdateVehicleResponseItem_arn = &s0IUa
+
+var _updateVehicleResponseItems = &siBRF
+var _updateVehicleResponseItems_member = &s1YtX
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var VehicleAssociationBehavior = &s5cdX
+var VehicleAssociationBehavior_CREATE_IOT_THING = &spq9J
+var VehicleAssociationBehavior_VALIDATE_IOT_THING_EXISTS = &sBg1a
+
+var VehicleMiddleware = &sGZy3
+var VehicleMiddleware_name = &slwp5
+var VehicleMiddleware_protocolName = &sciGW
+
+var _VehicleMiddlewareName = &sQbLq
+
+var VehicleMiddlewareProtocol = &sJmqb
+var VehicleMiddlewareProtocol_ROS_2 = &s6quS
+
+var _vehicleName = &sN5QG
+
+var _vehicles = &sp62Q
+var _vehicles_member = &spcfk
+
+var VehicleState = &sB5D1
+var VehicleState_CREATED = &s8q5p
+var VehicleState_READY = &sbqGs
+var VehicleState_HEALTHY = &s8LsD
+var VehicleState_SUSPENDED = &spZm7
+var VehicleState_DELETING = &sUsjG
+var VehicleState_READY_FOR_CHECKIN = &sZMjB
+
+var VehicleStatus = &siwk6
+var VehicleStatus_campaignName = &sub96
+var VehicleStatus_vehicleName = &sjvbl
+var VehicleStatus_status = &sT1Qm
+
+var _VehicleStatusList = &sJSez
+var _VehicleStatusList_member = &sd98h
+
+var _vehicleSummaries = &ssU0J
+var _vehicleSummaries_member = &smIiC
+
+var VehicleSummary = &sQJ9S
+var VehicleSummary_vehicleName = &scZeg
+var VehicleSummary_arn = &sCVlu
+var VehicleSummary_modelManifestArn = &sxbSq
+var VehicleSummary_decoderManifestArn = &smi5n
+var VehicleSummary_creationTime = &sRmgl
+var VehicleSummary_lastModificationTime = &s77TJ
+var VehicleSummary_attributes = &szTc6
+
+var _wildcardSignalName = &sukw4
+
+var AssociateVehicleFleetRequest = &suG8w
+var AssociateVehicleFleetRequest_vehicleName = &sGB84
+var AssociateVehicleFleetRequest_fleetId = &s0aZW
+
+var AssociateVehicleFleetResponse = &sGZsM
+
+var BatchCreateVehicleRequest = &s0Kcl
+var BatchCreateVehicleRequest_vehicles = &sN5PQ
+
+var BatchCreateVehicleResponse = &sqGvV
+var BatchCreateVehicleResponse_vehicles = &shYa0
+var BatchCreateVehicleResponse_errors = &sJ3hd
+
+var BatchUpdateVehicleRequest = &skOJW
+var BatchUpdateVehicleRequest_vehicles = &sSB6K
+
+var BatchUpdateVehicleResponse = &sxlNV
+var BatchUpdateVehicleResponse_vehicles = &spxyC
+var BatchUpdateVehicleResponse_errors = &skFg3
+
+var CreateCampaignRequest = &siurF
+var CreateCampaignRequest_name = &sczlR
+var CreateCampaignRequest_description = &skoSy
+var CreateCampaignRequest_signalCatalogArn = &s8XZ8
+var CreateCampaignRequest_targetArn = &sw4l4
+var CreateCampaignRequest_startTime = &sy1gM
+var CreateCampaignRequest_expiryTime = &sPxi7
+var CreateCampaignRequest_postTriggerCollectionDuration = &sMJpo
+var CreateCampaignRequest_diagnosticsMode = &spDpH
+var CreateCampaignRequest_spoolingMode = &sehDl
+var CreateCampaignRequest_compression = &sUQ32
+var CreateCampaignRequest_priority = &sKkRj
+var CreateCampaignRequest_signalsToCollect = &sGYtI
+var CreateCampaignRequest_collectionScheme = &sGZM6
+var CreateCampaignRequest_dataExtraDimensions = &sKIb2
+var CreateCampaignRequest_tags = &ss97l
+var CreateCampaignRequest_dataDestinationConfigs = &sm3PD
+var CreateCampaignRequest_dataPartitions = &sxLpC
+var CreateCampaignRequest_signalsToFetch = &s2yrN
+
+var CreateCampaignResponse = &sIopV
+var CreateCampaignResponse_name = &sbBhU
+var CreateCampaignResponse_arn = &sO2nv
+
+var CreateDecoderManifestRequest = &sqxBN
+var CreateDecoderManifestRequest_name = &s9jMu
+var CreateDecoderManifestRequest_description = &sD8pK
+var CreateDecoderManifestRequest_modelManifestArn = &s2hqu
+var CreateDecoderManifestRequest_signalDecoders = &sykD1
+var CreateDecoderManifestRequest_networkInterfaces = &sxjer
+var CreateDecoderManifestRequest_defaultForUnmappedSignals = &s96NQ
+var CreateDecoderManifestRequest_tags = &sqEc0
+
+var CreateDecoderManifestResponse = &sFLrw
+var CreateDecoderManifestResponse_name = &sBmhv
+var CreateDecoderManifestResponse_arn = &sQFU2
+
+var CreateFleetRequest = &snmcW
+var CreateFleetRequest_fleetId = &sDLgv
+var CreateFleetRequest_description = &sVaux
+var CreateFleetRequest_signalCatalogArn = &siJd0
+var CreateFleetRequest_tags = &s5r34
+
+var CreateFleetResponse = &s0xMf
+var CreateFleetResponse_id = &sopYb
+var CreateFleetResponse_arn = &s48Dr
+
+var CreateModelManifestRequest = &sv1ma
+var CreateModelManifestRequest_name = &s8u22
+var CreateModelManifestRequest_description = &sHZBC
+var CreateModelManifestRequest_nodes = &srD0G
+var CreateModelManifestRequest_signalCatalogArn = &sRqv3
+var CreateModelManifestRequest_tags = &sSwiM
+
+var CreateModelManifestResponse = &s5enG
+var CreateModelManifestResponse_name = &scjIZ
+var CreateModelManifestResponse_arn = &s669C
+
+var CreateSignalCatalogRequest = &swrf2
+var CreateSignalCatalogRequest_name = &s8QAo
+var CreateSignalCatalogRequest_description = &sgX6P
+var CreateSignalCatalogRequest_nodes = &slT7h
+var CreateSignalCatalogRequest_tags = &scOza
+
+var CreateSignalCatalogResponse = &sDPxE
+var CreateSignalCatalogResponse_name = &s5gJv
+var CreateSignalCatalogResponse_arn = &seQgV
+
+var CreateStateTemplateRequest = &slBD2
+var CreateStateTemplateRequest_name = &sziAT
+var CreateStateTemplateRequest_description = &s0Ews
+var CreateStateTemplateRequest_signalCatalogArn = &sPfXz
+var CreateStateTemplateRequest_stateTemplateProperties = &sTMlB
+var CreateStateTemplateRequest_dataExtraDimensions = &sa6bG
+var CreateStateTemplateRequest_metadataExtraDimensions = &srW99
+var CreateStateTemplateRequest_tags = &sHGHI
+
+var CreateStateTemplateResponse = &sYIaH
+var CreateStateTemplateResponse_name = &swdC2
+var CreateStateTemplateResponse_arn = &sNq3a
+var CreateStateTemplateResponse_id = &sQFci
+
+var CreateVehicleRequest = &sr1LG
+var CreateVehicleRequest_vehicleName = &sDfqZ
+var CreateVehicleRequest_modelManifestArn = &sltYb
+var CreateVehicleRequest_decoderManifestArn = &s3HPQ
+var CreateVehicleRequest_attributes = &sgBJg
+var CreateVehicleRequest_associationBehavior = &sngBM
+var CreateVehicleRequest_tags = &sNOB2
+var CreateVehicleRequest_stateTemplates = &sBjMH
+
+var CreateVehicleResponse = &sdniS
+var CreateVehicleResponse_vehicleName = &sX0oz
+var CreateVehicleResponse_arn = &sv7h2
+var CreateVehicleResponse_thingArn = &sv0Op
+
+var DeleteCampaignRequest = &s7dvi
+var DeleteCampaignRequest_name = &s8BBZ
+
+var DeleteCampaignResponse = &slGZH
+var DeleteCampaignResponse_name = &sUxAo
+var DeleteCampaignResponse_arn = &sRpjQ
+
+var DeleteDecoderManifestRequest = &sPmGU
+var DeleteDecoderManifestRequest_name = &sKyfz
+
+var DeleteDecoderManifestResponse = &s7lNq
+var DeleteDecoderManifestResponse_name = &srkz5
+var DeleteDecoderManifestResponse_arn = &sVfEa
+
+var DeleteFleetRequest = &s7UIn
+var DeleteFleetRequest_fleetId = &swCVj
+
+var DeleteFleetResponse = &sCCln
+var DeleteFleetResponse_id = &srD75
+var DeleteFleetResponse_arn = &sdhxr
+
+var DeleteModelManifestRequest = &sQJmz
+var DeleteModelManifestRequest_name = &sDMz2
+
+var DeleteModelManifestResponse = &s7f9Q
+var DeleteModelManifestResponse_name = &s3PA3
+var DeleteModelManifestResponse_arn = &sAUC2
+
+var DeleteSignalCatalogRequest = &sUQpB
+var DeleteSignalCatalogRequest_name = &syNIu
+
+var DeleteSignalCatalogResponse = &svjLM
+var DeleteSignalCatalogResponse_name = &slqlW
+var DeleteSignalCatalogResponse_arn = &slEFO
+
+var DeleteStateTemplateRequest = &stvyQ
+var DeleteStateTemplateRequest_identifier = &sNaAl
+
+var DeleteStateTemplateResponse = &sjSQF
+var DeleteStateTemplateResponse_name = &sHmQL
+var DeleteStateTemplateResponse_arn = &shsQ8
+var DeleteStateTemplateResponse_id = &swVhX
+
+var DeleteVehicleRequest = &s3x0c
+var DeleteVehicleRequest_vehicleName = &s0Rgp
+
+var DeleteVehicleResponse = &sX2y0
+var DeleteVehicleResponse_vehicleName = &sKEpE
+var DeleteVehicleResponse_arn = &soxKx
+
+var DisassociateVehicleFleetRequest = &sSoCK
+var DisassociateVehicleFleetRequest_vehicleName = &sjZqX
+var DisassociateVehicleFleetRequest_fleetId = &sQeHB
+
+var DisassociateVehicleFleetResponse = &sW72u
+
+var GetCampaignRequest = &sGne8
+var GetCampaignRequest_name = &sXJSX
+
+var GetCampaignResponse = &sXQEP
+var GetCampaignResponse_name = &sMGQQ
+var GetCampaignResponse_arn = &s4Wpv
+var GetCampaignResponse_description = &sNS6B
+var GetCampaignResponse_signalCatalogArn = &ssXEU
+var GetCampaignResponse_targetArn = &s5f71
+var GetCampaignResponse_status = &sWCZd
+var GetCampaignResponse_startTime = &swRNt
+var GetCampaignResponse_expiryTime = &sg02O
+var GetCampaignResponse_postTriggerCollectionDuration = &sXbPq
+var GetCampaignResponse_diagnosticsMode = &s8g20
+var GetCampaignResponse_spoolingMode = &s8mj7
+var GetCampaignResponse_compression = &sinP7
+var GetCampaignResponse_priority = &sYU1A
+var GetCampaignResponse_signalsToCollect = &sSbPx
+var GetCampaignResponse_collectionScheme = &sy6YQ
+var GetCampaignResponse_dataExtraDimensions = &sSRQ8
+var GetCampaignResponse_creationTime = &sWemd
+var GetCampaignResponse_lastModificationTime = &sofF6
+var GetCampaignResponse_dataDestinationConfigs = &smB2n
+var GetCampaignResponse_dataPartitions = &sfeZl
+var GetCampaignResponse_signalsToFetch = &suWaB
+
+var GetDecoderManifestRequest = &sPN7b
+var GetDecoderManifestRequest_name = &sn5a5
+
+var GetDecoderManifestResponse = &sa0c9
+var GetDecoderManifestResponse_name = &stTEC
+var GetDecoderManifestResponse_arn = &szECg
+var GetDecoderManifestResponse_description = &sZRdW
+var GetDecoderManifestResponse_modelManifestArn = &skTjK
+var GetDecoderManifestResponse_status = &sfOnO
+var GetDecoderManifestResponse_creationTime = &s8VvN
+var GetDecoderManifestResponse_lastModificationTime = &sYTCa
+var GetDecoderManifestResponse_message = &svIpG
+
+var GetEncryptionConfigurationRequest = &s2WF7
+
+var GetEncryptionConfigurationResponse = &spiCI
+var GetEncryptionConfigurationResponse_kmsKeyId = &sOo8D
+var GetEncryptionConfigurationResponse_encryptionStatus = &sUZFh
+var GetEncryptionConfigurationResponse_encryptionType = &sOsWU
+var GetEncryptionConfigurationResponse_errorMessage = &sIyyS
+var GetEncryptionConfigurationResponse_creationTime = &sSTZl
+var GetEncryptionConfigurationResponse_lastModificationTime = &szHpz
+
+var GetFleetRequest = &sDkxA
+var GetFleetRequest_fleetId = &sVRuH
+
+var GetFleetResponse = &stSQv
+var GetFleetResponse_id = &sOhly
+var GetFleetResponse_arn = &scAkc
+var GetFleetResponse_description = &sHMwR
+var GetFleetResponse_signalCatalogArn = &scxQQ
+var GetFleetResponse_creationTime = &sdpU8
+var GetFleetResponse_lastModificationTime = &spfEb
+
+var GetLoggingOptionsRequest = &s5bpP
+
+var GetLoggingOptionsResponse = &snGJd
+var GetLoggingOptionsResponse_cloudWatchLogDelivery = &s4s67
+
+var GetModelManifestRequest = &sYPsx
+var GetModelManifestRequest_name = &sCeyM
+
+var GetModelManifestResponse = &s3tln
+var GetModelManifestResponse_name = &smPyi
+var GetModelManifestResponse_arn = &s87Sv
+var GetModelManifestResponse_description = &sna2s
+var GetModelManifestResponse_signalCatalogArn = &snZyy
+var GetModelManifestResponse_status = &sPdqU
+var GetModelManifestResponse_creationTime = &sBGzO
+var GetModelManifestResponse_lastModificationTime = &swNOq
+
+var GetRegisterAccountStatusRequest = &sDQxj
+
+var GetRegisterAccountStatusResponse = &sSGTu
+var GetRegisterAccountStatusResponse_customerAccountId = &sCIYD
+var GetRegisterAccountStatusResponse_accountStatus = &svVMV
+var GetRegisterAccountStatusResponse_timestreamRegistrationResponse = &sWSvE
+var GetRegisterAccountStatusResponse_iamRegistrationResponse = &sHv8A
+var GetRegisterAccountStatusResponse_creationTime = &sGaQp
+var GetRegisterAccountStatusResponse_lastModificationTime = &syDMW
+
+var GetSignalCatalogRequest = &sG23G
+var GetSignalCatalogRequest_name = &s77cD
+
+var GetSignalCatalogResponse = &s4eS8
+var GetSignalCatalogResponse_name = &sL5Sw
+var GetSignalCatalogResponse_arn = &st4Uj
+var GetSignalCatalogResponse_description = &svAvJ
+var GetSignalCatalogResponse_nodeCounts = &sfIkS
+var GetSignalCatalogResponse_creationTime = &s3WEM
+var GetSignalCatalogResponse_lastModificationTime = &sPE4C
+
+var GetStateTemplateRequest = &s8Kg3
+var GetStateTemplateRequest_identifier = &si1pX
+
+var GetStateTemplateResponse = &sCL0T
+var GetStateTemplateResponse_name = &sbKbs
+var GetStateTemplateResponse_arn = &sY2jt
+var GetStateTemplateResponse_description = &sG1gb
+var GetStateTemplateResponse_signalCatalogArn = &smPJk
+var GetStateTemplateResponse_stateTemplateProperties = &sJq2b
+var GetStateTemplateResponse_dataExtraDimensions = &sIET1
+var GetStateTemplateResponse_metadataExtraDimensions = &s7QVC
+var GetStateTemplateResponse_creationTime = &sipB8
+var GetStateTemplateResponse_lastModificationTime = &srxJX
+var GetStateTemplateResponse_id = &sQ2Cx
+
+var GetVehicleRequest = &s2FD6
+var GetVehicleRequest_vehicleName = &sMs2b
+
+var GetVehicleResponse = &sZa3p
+var GetVehicleResponse_vehicleName = &sajsd
+var GetVehicleResponse_arn = &sajuL
+var GetVehicleResponse_modelManifestArn = &sv5YU
+var GetVehicleResponse_decoderManifestArn = &soejX
+var GetVehicleResponse_attributes = &s0uAB
+var GetVehicleResponse_stateTemplates = &sXkE4
+var GetVehicleResponse_creationTime = &s3bjG
+var GetVehicleResponse_lastModificationTime = &sYQ8r
+
+var GetVehicleStatusRequest = &sduE5
+var GetVehicleStatusRequest_nextToken = &sRCh5
+var GetVehicleStatusRequest_maxResults = &sW3DV
+var GetVehicleStatusRequest_vehicleName = &sQlxC
+
+var GetVehicleStatusResponse = &sMs9A
+var GetVehicleStatusResponse_campaigns = &sWP7a
+var GetVehicleStatusResponse_nextToken = &siAl4
+
+var ImportDecoderManifestRequest = &sWmjF
+var ImportDecoderManifestRequest_name = &s11zL
+var ImportDecoderManifestRequest_networkFileDefinitions = &sBG87
+
+var ImportDecoderManifestResponse = &s1CrQ
+var ImportDecoderManifestResponse_name = &sjBGM
+var ImportDecoderManifestResponse_arn = &sO8G1
+
+var ImportSignalCatalogRequest = &s5wX6
+var ImportSignalCatalogRequest_name = &sohJ3
+var ImportSignalCatalogRequest_description = &sbRb8
+var ImportSignalCatalogRequest_vss = &s5lVo
+var ImportSignalCatalogRequest_tags = &syAsX
+
+var ImportSignalCatalogResponse = &sgzau
+var ImportSignalCatalogResponse_name = &skcKv
+var ImportSignalCatalogResponse_arn = &sUkC4
+
+var ListCampaignsRequest = &syr8T
+var ListCampaignsRequest_nextToken = &s63Bg
+var ListCampaignsRequest_maxResults = &sPhQC
+var ListCampaignsRequest_status = &sn5WK
+var ListCampaignsRequest_listResponseScope = &sCXip
+
+var ListCampaignsResponse = &scaMa
+var ListCampaignsResponse_campaignSummaries = &sQAaE
+var ListCampaignsResponse_nextToken = &sPNF7
+
+var ListDecoderManifestNetworkInterfacesRequest = &sJqjq
+var ListDecoderManifestNetworkInterfacesRequest_name = &sfpDY
+var ListDecoderManifestNetworkInterfacesRequest_nextToken = &sYY3c
+var ListDecoderManifestNetworkInterfacesRequest_maxResults = &sDwKs
+
+var ListDecoderManifestNetworkInterfacesResponse = &sAlMO
+var ListDecoderManifestNetworkInterfacesResponse_networkInterfaces = &sPrYy
+var ListDecoderManifestNetworkInterfacesResponse_nextToken = &sX5N9
+
+var ListDecoderManifestSignalsRequest = &svrnC
+var ListDecoderManifestSignalsRequest_name = &so9sk
+var ListDecoderManifestSignalsRequest_nextToken = &sxjlX
+var ListDecoderManifestSignalsRequest_maxResults = &s4bHP
+
+var ListDecoderManifestSignalsResponse = &smFE0
+var ListDecoderManifestSignalsResponse_signalDecoders = &sNbXB
+var ListDecoderManifestSignalsResponse_nextToken = &sG7RQ
+
+var ListDecoderManifestsRequest = &sUDG7
+var ListDecoderManifestsRequest_modelManifestArn = &sDoW6
+var ListDecoderManifestsRequest_nextToken = &sALmg
+var ListDecoderManifestsRequest_maxResults = &sbw0w
+var ListDecoderManifestsRequest_listResponseScope = &sn7lO
+
+var ListDecoderManifestsResponse = &sphHN
+var ListDecoderManifestsResponse_summaries = &s5wpq
+var ListDecoderManifestsResponse_nextToken = &sGx2E
+
+var ListFleetsForVehicleRequest = &sPRrp
+var ListFleetsForVehicleRequest_vehicleName = &sCY3r
+var ListFleetsForVehicleRequest_nextToken = &sLKBs
+var ListFleetsForVehicleRequest_maxResults = &sl50B
+
+var ListFleetsForVehicleResponse = &s8NNL
+var ListFleetsForVehicleResponse_fleets = &sfTog
+var ListFleetsForVehicleResponse_nextToken = &sdToV
+
+var ListFleetsRequest = &sFUyM
+var ListFleetsRequest_nextToken = &siWJ7
+var ListFleetsRequest_maxResults = &s7T3j
+var ListFleetsRequest_listResponseScope = &sdCEa
+
+var ListFleetsResponse = &sjOqK
+var ListFleetsResponse_fleetSummaries = &sWp1l
+var ListFleetsResponse_nextToken = &sM5ai
+
+var ListModelManifestNodesRequest = &sa9sD
+var ListModelManifestNodesRequest_name = &siOtL
+var ListModelManifestNodesRequest_nextToken = &sa8uo
+var ListModelManifestNodesRequest_maxResults = &s8a83
+
+var ListModelManifestNodesResponse = &sw791
+var ListModelManifestNodesResponse_nodes = &s5Pfk
+var ListModelManifestNodesResponse_nextToken = &svZ5k
+
+var ListModelManifestsRequest = &smU1w
+var ListModelManifestsRequest_signalCatalogArn = &sl8CG
+var ListModelManifestsRequest_nextToken = &s9CSp
+var ListModelManifestsRequest_maxResults = &s7BsS
+var ListModelManifestsRequest_listResponseScope = &szo06
+
+var ListModelManifestsResponse = &sxTxD
+var ListModelManifestsResponse_summaries = &spYv3
+var ListModelManifestsResponse_nextToken = &spyRV
+
+var ListSignalCatalogNodesRequest = &sNytY
+var ListSignalCatalogNodesRequest_name = &sYztQ
+var ListSignalCatalogNodesRequest_nextToken = &s8Jqe
+var ListSignalCatalogNodesRequest_maxResults = &sTQax
+var ListSignalCatalogNodesRequest_signalNodeType = &seGw8
+
+var ListSignalCatalogNodesResponse = &szWKT
+var ListSignalCatalogNodesResponse_nodes = &socGo
+var ListSignalCatalogNodesResponse_nextToken = &suwuu
+
+var ListSignalCatalogsRequest = &s9rCh
+var ListSignalCatalogsRequest_nextToken = &sVn06
+var ListSignalCatalogsRequest_maxResults = &saD15
+
+var ListSignalCatalogsResponse = &sjmyx
+var ListSignalCatalogsResponse_summaries = &sZ47s
+var ListSignalCatalogsResponse_nextToken = &ssaSF
+
+var ListStateTemplatesRequest = &sKsv9
+var ListStateTemplatesRequest_nextToken = &sJnWN
+var ListStateTemplatesRequest_maxResults = &sonFu
+var ListStateTemplatesRequest_listResponseScope = &s2wTP
+
+var ListStateTemplatesResponse = &sDZAn
+var ListStateTemplatesResponse_summaries = &sPSoe
+var ListStateTemplatesResponse_nextToken = &sMv1b
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListVehiclesInFleetRequest = &syFAZ
+var ListVehiclesInFleetRequest_fleetId = &s8mNA
+var ListVehiclesInFleetRequest_nextToken = &sSHUd
+var ListVehiclesInFleetRequest_maxResults = &sTLES
+
+var ListVehiclesInFleetResponse = &sHTCV
+var ListVehiclesInFleetResponse_vehicles = &sDllh
+var ListVehiclesInFleetResponse_nextToken = &s3T9k
+
+var ListVehiclesRequest = &sSI1f
+var ListVehiclesRequest_modelManifestArn = &sXqW6
+var ListVehiclesRequest_attributeNames = &sKgnj
+var ListVehiclesRequest_attributeValues = &s814A
+var ListVehiclesRequest_nextToken = &sLNy6
+var ListVehiclesRequest_maxResults = &sPB2Y
+var ListVehiclesRequest_listResponseScope = &sXqEw
+
+var ListVehiclesResponse = &sgbOI
+var ListVehiclesResponse_vehicleSummaries = &soD7h
+var ListVehiclesResponse_nextToken = &sMo9n
+
+var PutEncryptionConfigurationRequest = &sViF9
+var PutEncryptionConfigurationRequest_kmsKeyId = &s8fVx
+var PutEncryptionConfigurationRequest_encryptionType = &snMHo
+
+var PutEncryptionConfigurationResponse = &ssar9
+var PutEncryptionConfigurationResponse_kmsKeyId = &slAsG
+var PutEncryptionConfigurationResponse_encryptionStatus = &sWrss
+var PutEncryptionConfigurationResponse_encryptionType = &sJMVz
+
+var PutLoggingOptionsRequest = &spy5g
+var PutLoggingOptionsRequest_cloudWatchLogDelivery = &saL7k
+
+var PutLoggingOptionsResponse = &s3YSE
+
+var RegisterAccountRequest = &st4pf
+var RegisterAccountRequest_timestreamResources = &sW6ae
+var RegisterAccountRequest_iamResources = &sO7Pc
+
+var RegisterAccountResponse = &syxVi
+var RegisterAccountResponse_registerAccountStatus = &sQZ8A
+var RegisterAccountResponse_timestreamResources = &slq6U
+var RegisterAccountResponse_iamResources = &sZV4n
+var RegisterAccountResponse_creationTime = &secGP
+var RegisterAccountResponse_lastModificationTime = &sHyzU
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateCampaignRequest = &srEll
+var UpdateCampaignRequest_name = &sjeHC
+var UpdateCampaignRequest_description = &s1626
+var UpdateCampaignRequest_dataExtraDimensions = &ssDTu
+var UpdateCampaignRequest_action = &saGAG
+
+var UpdateCampaignResponse = &ss4U7
+var UpdateCampaignResponse_arn = &sEoHv
+var UpdateCampaignResponse_name = &sHglW
+var UpdateCampaignResponse_status = &sGayp
+
+var UpdateDecoderManifestRequest = &sxRbr
+var UpdateDecoderManifestRequest_name = &srNj3
+var UpdateDecoderManifestRequest_description = &sMVvA
+var UpdateDecoderManifestRequest_signalDecodersToAdd = &s7h9v
+var UpdateDecoderManifestRequest_signalDecodersToUpdate = &siHaP
+var UpdateDecoderManifestRequest_signalDecodersToRemove = &sKd4L
+var UpdateDecoderManifestRequest_networkInterfacesToAdd = &shjAF
+var UpdateDecoderManifestRequest_networkInterfacesToUpdate = &s5k5K
+var UpdateDecoderManifestRequest_networkInterfacesToRemove = &sDAEC
+var UpdateDecoderManifestRequest_status = &sffca
+var UpdateDecoderManifestRequest_defaultForUnmappedSignals = &sFvBB
+
+var UpdateDecoderManifestResponse = &sZ2sv
+var UpdateDecoderManifestResponse_name = &sqlm1
+var UpdateDecoderManifestResponse_arn = &sT5VX
+
+var UpdateFleetRequest = &sNpqK
+var UpdateFleetRequest_fleetId = &smRTQ
+var UpdateFleetRequest_description = &sp449
+
+var UpdateFleetResponse = &s6EdC
+var UpdateFleetResponse_id = &s02Nt
+var UpdateFleetResponse_arn = &sBfOm
+
+var UpdateModelManifestRequest = &sXzWU
+var UpdateModelManifestRequest_name = &s292V
+var UpdateModelManifestRequest_description = &srDs3
+var UpdateModelManifestRequest_nodesToAdd = &sVjMQ
+var UpdateModelManifestRequest_nodesToRemove = &sNWH7
+var UpdateModelManifestRequest_status = &seH3I
+
+var UpdateModelManifestResponse = &ssAH7
+var UpdateModelManifestResponse_name = &suyzM
+var UpdateModelManifestResponse_arn = &sMA9D
+
+var UpdateSignalCatalogRequest = &sMnSS
+var UpdateSignalCatalogRequest_name = &s4tFJ
+var UpdateSignalCatalogRequest_description = &s7orG
+var UpdateSignalCatalogRequest_nodesToAdd = &svHDG
+var UpdateSignalCatalogRequest_nodesToUpdate = &sVluO
+var UpdateSignalCatalogRequest_nodesToRemove = &s3EeA
+
+var UpdateSignalCatalogResponse = &sdO5w
+var UpdateSignalCatalogResponse_name = &ssOfu
+var UpdateSignalCatalogResponse_arn = &sVMTh
+
+var UpdateStateTemplateRequest = &scRsr
+var UpdateStateTemplateRequest_identifier = &s7kCh
+var UpdateStateTemplateRequest_description = &snP4Q
+var UpdateStateTemplateRequest_stateTemplatePropertiesToAdd = &s31Ku
+var UpdateStateTemplateRequest_stateTemplatePropertiesToRemove = &sKmGu
+var UpdateStateTemplateRequest_dataExtraDimensions = &sWgFN
+var UpdateStateTemplateRequest_metadataExtraDimensions = &snB5k
+
+var UpdateStateTemplateResponse = &sLf0K
+var UpdateStateTemplateResponse_name = &sWWJT
+var UpdateStateTemplateResponse_arn = &suBuz
+var UpdateStateTemplateResponse_id = &sd1dC
+
+var UpdateVehicleRequest = &sXupL
+var UpdateVehicleRequest_vehicleName = &sYL9e
+var UpdateVehicleRequest_modelManifestArn = &sfvzj
+var UpdateVehicleRequest_decoderManifestArn = &sbh0G
+var UpdateVehicleRequest_attributes = &sE1by
+var UpdateVehicleRequest_attributeUpdateMode = &spj3T
+var UpdateVehicleRequest_stateTemplatesToAdd = &soaaW
+var UpdateVehicleRequest_stateTemplatesToRemove = &sjncC
+var UpdateVehicleRequest_stateTemplatesToUpdate = &s3bC8
+
+var UpdateVehicleResponse = &sT3L2
+var UpdateVehicleResponse_vehicleName = &sEFim
+var UpdateVehicleResponse_arn = &s4ryU
+
+var IoTAutobahnControlPlane = &smithy.ServiceSchema{Schema: &saKL9, Version: "2021-06-17"}

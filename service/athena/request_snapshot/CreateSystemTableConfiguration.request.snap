@@ -1,0 +1,5 @@
+POST /system-tables/configurations
+
+Content-Type: application/json
+
+{"ClientRequestToken":"__ClientRequestToken__","KmsKeyArn":"__KmsKeyArn__","TableName":"ALL","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

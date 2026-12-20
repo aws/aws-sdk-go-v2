@@ -4,1288 +4,1152 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateIdentityPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CreateIdentityPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIdentities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeleteIdentities",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIdentityPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeleteIdentityPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DescribeIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeIdentityPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DescribeIdentityPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCredentialsForIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetCredentialsForIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetId",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetIdentityPoolRoles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetIdentityPoolRoles",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOpenIdToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOpenIdTokenForDeveloperIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdTokenForDeveloperIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPrincipalTagAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetPrincipalTagAttributeMap",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListIdentities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentities",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListIdentityPools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentityPools",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var LookupDeveloperIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LookupDeveloperIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var MergeDeveloperIdentities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MergeDeveloperIdentities",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetIdentityPoolRoles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SetIdentityPoolRoles",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetPrincipalTagAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SetPrincipalTagAttributeMap",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UnlinkDeveloperIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnlinkDeveloperIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var UnlinkIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnlinkIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateIdentityPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UpdateIdentityPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSCognitoIdentityService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "AWSCognitoIdentityService",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://cognito-identity.amazonaws.com/doc/2014-06-30/"})
-
-var AWSCognitoIdentityService = smithy.NewServiceSchema(_AWSCognitoIdentityService, "2014-06-30")
-
-var _AccessKeyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "AccessKeyString",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AmbiguousRoleResolutionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "AmbiguousRoleResolutionType",
-}, smithy.ShapeTypeEnum, 2)
-var AmbiguousRoleResolutionType_AUTHENTICATED_ROLE *smithy.Schema
-
-var AmbiguousRoleResolutionType_DENY *smithy.Schema
-
-var _ARNString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ARNString",
-}, smithy.ShapeTypeString, 0)
-
-var _ClaimName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ClaimName",
-}, smithy.ShapeTypeString, 0)
-
-var _ClaimValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ClaimValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ClassicFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ClassicFlow",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CognitoIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CognitoIdentityProvider",
-}, smithy.ShapeTypeStructure, 3)
-var CognitoIdentityProvider_ProviderName *smithy.Schema
-
-var CognitoIdentityProvider_ClientId *smithy.Schema
-
-var CognitoIdentityProvider_ServerSideTokenCheck *smithy.Schema
-
-var _CognitoIdentityProviderClientId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CognitoIdentityProviderClientId",
-}, smithy.ShapeTypeString, 0)
-
-var _CognitoIdentityProviderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CognitoIdentityProviderList",
-}, smithy.ShapeTypeList, 1)
-var _CognitoIdentityProviderList_member *smithy.Schema
-
-var _CognitoIdentityProviderName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CognitoIdentityProviderName",
-}, smithy.ShapeTypeString, 0)
-
-var _CognitoIdentityProviderTokenCheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CognitoIdentityProviderTokenCheck",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ConcurrentModificationException_message *smithy.Schema
-
-var Credentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "Credentials",
-}, smithy.ShapeTypeStructure, 4)
-var Credentials_AccessKeyId *smithy.Schema
-
-var Credentials_SecretKey *smithy.Schema
-
-var Credentials_SessionToken *smithy.Schema
-
-var Credentials_Expiration *smithy.Schema
-
-var _DateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DeveloperProviderName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeveloperProviderName",
-}, smithy.ShapeTypeString, 0)
-
-var DeveloperUserAlreadyRegisteredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeveloperUserAlreadyRegisteredException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var DeveloperUserAlreadyRegisteredException_message *smithy.Schema
-
-var _DeveloperUserIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeveloperUserIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _DeveloperUserIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeveloperUserIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _DeveloperUserIdentifierList_member *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 2)
-var ErrorCode_ACCESS_DENIED *smithy.Schema
-
-var ErrorCode_INTERNAL_SERVER_ERROR *smithy.Schema
-
-var ExternalServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ExternalServiceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ExternalServiceException_message *smithy.Schema
-
-var _HideDisabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "HideDisabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IdentitiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentitiesList",
-}, smithy.ShapeTypeList, 1)
-var _IdentitiesList_member *smithy.Schema
-
-var IdentityDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityDescription",
-}, smithy.ShapeTypeStructure, 4)
-var IdentityDescription_IdentityId *smithy.Schema
-
-var IdentityDescription_Logins *smithy.Schema
-
-var IdentityDescription_CreationDate *smithy.Schema
-
-var IdentityDescription_LastModifiedDate *smithy.Schema
-
-var _IdentityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityId",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityIdList",
-}, smithy.ShapeTypeList, 1)
-var _IdentityIdList_member *smithy.Schema
-
-var _IdentityPoolId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolId",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityPoolName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolName",
-}, smithy.ShapeTypeString, 0)
-
-var IdentityPoolShortDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolShortDescription",
-}, smithy.ShapeTypeStructure, 2)
-var IdentityPoolShortDescription_IdentityPoolId *smithy.Schema
-
-var IdentityPoolShortDescription_IdentityPoolName *smithy.Schema
-
-var _IdentityPoolsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolsList",
-}, smithy.ShapeTypeList, 1)
-var _IdentityPoolsList_member *smithy.Schema
-
-var _IdentityPoolTagsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolTagsListType",
-}, smithy.ShapeTypeList, 1)
-var _IdentityPoolTagsListType_member *smithy.Schema
-
-var _IdentityPoolTagsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolTagsType",
-}, smithy.ShapeTypeMap, 2)
-var _IdentityPoolTagsType_key *smithy.Schema
-
-var _IdentityPoolTagsType_value *smithy.Schema
-
-var _IdentityPoolUnauthenticated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPoolUnauthenticated",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IdentityProviderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityProviderId",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityProviderName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityProviderName",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityProviders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityProviders",
-}, smithy.ShapeTypeMap, 2)
-var _IdentityProviders_key *smithy.Schema
-
-var _IdentityProviders_value *smithy.Schema
-
-var _IdentityProviderToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityProviderToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var InternalErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "InternalErrorException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalErrorException_message *smithy.Schema
-
-var InvalidIdentityPoolConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "InvalidIdentityPoolConfigurationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidIdentityPoolConfigurationException_message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterException_message *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_message *smithy.Schema
-
-var _LoginsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LoginsList",
-}, smithy.ShapeTypeList, 1)
-var _LoginsList_member *smithy.Schema
-
-var _LoginsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LoginsMap",
-}, smithy.ShapeTypeMap, 2)
-var _LoginsMap_key *smithy.Schema
-
-var _LoginsMap_value *smithy.Schema
-
-var MappingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MappingRule",
-}, smithy.ShapeTypeStructure, 4)
-var MappingRule_Claim *smithy.Schema
-
-var MappingRule_MatchType *smithy.Schema
-
-var MappingRule_Value *smithy.Schema
-
-var MappingRule_RoleARN *smithy.Schema
-
-var MappingRuleMatchType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MappingRuleMatchType",
-}, smithy.ShapeTypeEnum, 4)
-var MappingRuleMatchType_EQUALS *smithy.Schema
-
-var MappingRuleMatchType_CONTAINS *smithy.Schema
-
-var MappingRuleMatchType_STARTS_WITH *smithy.Schema
-
-var MappingRuleMatchType_NOT_EQUAL *smithy.Schema
-
-var _MappingRulesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MappingRulesList",
-}, smithy.ShapeTypeList, 1)
-var _MappingRulesList_member *smithy.Schema
-
-var NotAuthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "NotAuthorizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var NotAuthorizedException_message *smithy.Schema
-
-var _OIDCProviderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "OIDCProviderList",
-}, smithy.ShapeTypeList, 1)
-var _OIDCProviderList_member *smithy.Schema
-
-var _OIDCToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "OIDCToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PaginationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "PaginationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _PrincipalTagID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "PrincipalTagID",
-}, smithy.ShapeTypeString, 0)
-
-var _PrincipalTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "PrincipalTags",
-}, smithy.ShapeTypeMap, 2)
-var _PrincipalTags_key *smithy.Schema
-
-var _PrincipalTags_value *smithy.Schema
-
-var _PrincipalTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "PrincipalTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "QueryLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var ResourceConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ResourceConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceConflictException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var RoleMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RoleMapping",
-}, smithy.ShapeTypeStructure, 3)
-var RoleMapping_Type *smithy.Schema
-
-var RoleMapping_AmbiguousRoleResolution *smithy.Schema
-
-var RoleMapping_RulesConfiguration *smithy.Schema
-
-var _RoleMappingMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RoleMappingMap",
-}, smithy.ShapeTypeMap, 2)
-var _RoleMappingMap_key *smithy.Schema
-
-var _RoleMappingMap_value *smithy.Schema
-
-var RoleMappingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RoleMappingType",
-}, smithy.ShapeTypeEnum, 2)
-var RoleMappingType_TOKEN *smithy.Schema
-
-var RoleMappingType_RULES *smithy.Schema
-
-var _RolesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RolesMap",
-}, smithy.ShapeTypeMap, 2)
-var _RolesMap_key *smithy.Schema
-
-var _RolesMap_value *smithy.Schema
-
-var _RoleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RoleType",
-}, smithy.ShapeTypeString, 0)
-
-var RulesConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "RulesConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var RulesConfigurationType_Rules *smithy.Schema
-
-var _SAMLProviderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SAMLProviderList",
-}, smithy.ShapeTypeList, 1)
-var _SAMLProviderList_member *smithy.Schema
-
-var _SecretKeyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SecretKeyString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SessionTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SessionTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TagKeysType",
-}, smithy.ShapeTypeString, 0)
-
-var _TagValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TagValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _TokenDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TokenDuration",
-}, smithy.ShapeTypeLong, 0)
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_message *smithy.Schema
-
-var UnprocessedIdentityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnprocessedIdentityId",
-}, smithy.ShapeTypeStructure, 2)
-var UnprocessedIdentityId_IdentityId *smithy.Schema
-
-var UnprocessedIdentityId_ErrorCode *smithy.Schema
-
-var _UnprocessedIdentityIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnprocessedIdentityIdList",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedIdentityIdList_member *smithy.Schema
-
-var _UseDefaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UseDefaults",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CreateIdentityPoolInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "CreateIdentityPoolInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateIdentityPoolInput_IdentityPoolName *smithy.Schema
-
-var CreateIdentityPoolInput_AllowUnauthenticatedIdentities *smithy.Schema
-
-var CreateIdentityPoolInput_AllowClassicFlow *smithy.Schema
-
-var CreateIdentityPoolInput_SupportedLoginProviders *smithy.Schema
-
-var CreateIdentityPoolInput_DeveloperProviderName *smithy.Schema
-
-var CreateIdentityPoolInput_OpenIdConnectProviderARNs *smithy.Schema
-
-var CreateIdentityPoolInput_CognitoIdentityProviders *smithy.Schema
-
-var CreateIdentityPoolInput_SamlProviderARNs *smithy.Schema
-
-var CreateIdentityPoolInput_IdentityPoolTags *smithy.Schema
-
-var IdentityPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "IdentityPool",
-}, smithy.ShapeTypeStructure, 10)
-var IdentityPool_IdentityPoolId *smithy.Schema
-
-var IdentityPool_IdentityPoolName *smithy.Schema
-
-var IdentityPool_AllowUnauthenticatedIdentities *smithy.Schema
-
-var IdentityPool_AllowClassicFlow *smithy.Schema
-
-var IdentityPool_SupportedLoginProviders *smithy.Schema
-
-var IdentityPool_DeveloperProviderName *smithy.Schema
-
-var IdentityPool_OpenIdConnectProviderARNs *smithy.Schema
-
-var IdentityPool_CognitoIdentityProviders *smithy.Schema
-
-var IdentityPool_SamlProviderARNs *smithy.Schema
-
-var IdentityPool_IdentityPoolTags *smithy.Schema
-
-var DeleteIdentitiesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeleteIdentitiesInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIdentitiesInput_IdentityIdsToDelete *smithy.Schema
-
-var DeleteIdentitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeleteIdentitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIdentitiesResponse_UnprocessedIdentityIds *smithy.Schema
-
-var DeleteIdentityPoolInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DeleteIdentityPoolInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIdentityPoolInput_IdentityPoolId *smithy.Schema
-
-var DescribeIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DescribeIdentityInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeIdentityInput_IdentityId *smithy.Schema
-
-var DescribeIdentityPoolInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "DescribeIdentityPoolInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeIdentityPoolInput_IdentityPoolId *smithy.Schema
-
-var GetCredentialsForIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetCredentialsForIdentityInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetCredentialsForIdentityInput_IdentityId *smithy.Schema
-
-var GetCredentialsForIdentityInput_Logins *smithy.Schema
-
-var GetCredentialsForIdentityInput_CustomRoleArn *smithy.Schema
-
-var GetCredentialsForIdentityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetCredentialsForIdentityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCredentialsForIdentityResponse_IdentityId *smithy.Schema
-
-var GetCredentialsForIdentityResponse_Credentials *smithy.Schema
-
-var GetIdentityPoolRolesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetIdentityPoolRolesInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetIdentityPoolRolesInput_IdentityPoolId *smithy.Schema
-
-var GetIdentityPoolRolesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetIdentityPoolRolesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetIdentityPoolRolesResponse_IdentityPoolId *smithy.Schema
-
-var GetIdentityPoolRolesResponse_Roles *smithy.Schema
-
-var GetIdentityPoolRolesResponse_RoleMappings *smithy.Schema
-
-var GetIdInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetIdInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetIdInput_AccountId *smithy.Schema
-
-var GetIdInput_IdentityPoolId *smithy.Schema
-
-var GetIdInput_Logins *smithy.Schema
-
-var GetIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetIdResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIdResponse_IdentityId *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdTokenForDeveloperIdentityInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetOpenIdTokenForDeveloperIdentityInput_IdentityPoolId *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityInput_IdentityId *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityInput_Logins *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityInput_PrincipalTags *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityInput_TokenDuration *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdTokenForDeveloperIdentityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetOpenIdTokenForDeveloperIdentityResponse_IdentityId *smithy.Schema
-
-var GetOpenIdTokenForDeveloperIdentityResponse_Token *smithy.Schema
-
-var GetOpenIdTokenInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdTokenInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetOpenIdTokenInput_IdentityId *smithy.Schema
-
-var GetOpenIdTokenInput_Logins *smithy.Schema
-
-var GetOpenIdTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetOpenIdTokenResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetOpenIdTokenResponse_IdentityId *smithy.Schema
-
-var GetOpenIdTokenResponse_Token *smithy.Schema
-
-var GetPrincipalTagAttributeMapInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetPrincipalTagAttributeMapInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPrincipalTagAttributeMapInput_IdentityPoolId *smithy.Schema
-
-var GetPrincipalTagAttributeMapInput_IdentityProviderName *smithy.Schema
-
-var GetPrincipalTagAttributeMapResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "GetPrincipalTagAttributeMapResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetPrincipalTagAttributeMapResponse_IdentityPoolId *smithy.Schema
-
-var GetPrincipalTagAttributeMapResponse_IdentityProviderName *smithy.Schema
-
-var GetPrincipalTagAttributeMapResponse_UseDefaults *smithy.Schema
-
-var GetPrincipalTagAttributeMapResponse_PrincipalTags *smithy.Schema
-
-var ListIdentitiesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentitiesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListIdentitiesInput_IdentityPoolId *smithy.Schema
-
-var ListIdentitiesInput_MaxResults *smithy.Schema
-
-var ListIdentitiesInput_NextToken *smithy.Schema
-
-var ListIdentitiesInput_HideDisabled *smithy.Schema
-
-var ListIdentitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentitiesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListIdentitiesResponse_IdentityPoolId *smithy.Schema
-
-var ListIdentitiesResponse_Identities *smithy.Schema
-
-var ListIdentitiesResponse_NextToken *smithy.Schema
-
-var ListIdentityPoolsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentityPoolsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIdentityPoolsInput_MaxResults *smithy.Schema
-
-var ListIdentityPoolsInput_NextToken *smithy.Schema
-
-var ListIdentityPoolsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListIdentityPoolsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListIdentityPoolsResponse_IdentityPools *smithy.Schema
-
-var ListIdentityPoolsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var LookupDeveloperIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LookupDeveloperIdentityInput",
-}, smithy.ShapeTypeStructure, 5)
-var LookupDeveloperIdentityInput_IdentityPoolId *smithy.Schema
-
-var LookupDeveloperIdentityInput_IdentityId *smithy.Schema
-
-var LookupDeveloperIdentityInput_DeveloperUserIdentifier *smithy.Schema
-
-var LookupDeveloperIdentityInput_MaxResults *smithy.Schema
-
-var LookupDeveloperIdentityInput_NextToken *smithy.Schema
-
-var LookupDeveloperIdentityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "LookupDeveloperIdentityResponse",
-}, smithy.ShapeTypeStructure, 3)
-var LookupDeveloperIdentityResponse_IdentityId *smithy.Schema
-
-var LookupDeveloperIdentityResponse_DeveloperUserIdentifierList *smithy.Schema
-
-var LookupDeveloperIdentityResponse_NextToken *smithy.Schema
-
-var MergeDeveloperIdentitiesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MergeDeveloperIdentitiesInput",
-}, smithy.ShapeTypeStructure, 4)
-var MergeDeveloperIdentitiesInput_SourceUserIdentifier *smithy.Schema
-
-var MergeDeveloperIdentitiesInput_DestinationUserIdentifier *smithy.Schema
-
-var MergeDeveloperIdentitiesInput_DeveloperProviderName *smithy.Schema
-
-var MergeDeveloperIdentitiesInput_IdentityPoolId *smithy.Schema
-
-var MergeDeveloperIdentitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "MergeDeveloperIdentitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var MergeDeveloperIdentitiesResponse_IdentityId *smithy.Schema
-
-var SetIdentityPoolRolesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SetIdentityPoolRolesInput",
-}, smithy.ShapeTypeStructure, 3)
-var SetIdentityPoolRolesInput_IdentityPoolId *smithy.Schema
-
-var SetIdentityPoolRolesInput_Roles *smithy.Schema
-
-var SetIdentityPoolRolesInput_RoleMappings *smithy.Schema
-
-var SetPrincipalTagAttributeMapInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SetPrincipalTagAttributeMapInput",
-}, smithy.ShapeTypeStructure, 4)
-var SetPrincipalTagAttributeMapInput_IdentityPoolId *smithy.Schema
-
-var SetPrincipalTagAttributeMapInput_IdentityProviderName *smithy.Schema
-
-var SetPrincipalTagAttributeMapInput_UseDefaults *smithy.Schema
-
-var SetPrincipalTagAttributeMapInput_PrincipalTags *smithy.Schema
-
-var SetPrincipalTagAttributeMapResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "SetPrincipalTagAttributeMapResponse",
-}, smithy.ShapeTypeStructure, 4)
-var SetPrincipalTagAttributeMapResponse_IdentityPoolId *smithy.Schema
-
-var SetPrincipalTagAttributeMapResponse_IdentityProviderName *smithy.Schema
-
-var SetPrincipalTagAttributeMapResponse_UseDefaults *smithy.Schema
-
-var SetPrincipalTagAttributeMapResponse_PrincipalTags *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UnlinkDeveloperIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnlinkDeveloperIdentityInput",
-}, smithy.ShapeTypeStructure, 4)
-var UnlinkDeveloperIdentityInput_IdentityId *smithy.Schema
-
-var UnlinkDeveloperIdentityInput_IdentityPoolId *smithy.Schema
-
-var UnlinkDeveloperIdentityInput_DeveloperProviderName *smithy.Schema
-
-var UnlinkDeveloperIdentityInput_DeveloperUserIdentifier *smithy.Schema
-
-var UnlinkIdentityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UnlinkIdentityInput",
-}, smithy.ShapeTypeStructure, 3)
-var UnlinkIdentityInput_IdentityId *smithy.Schema
-
-var UnlinkIdentityInput_Logins *smithy.Schema
-
-var UnlinkIdentityInput_LoginsToRemove *smithy.Schema
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentity",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AmbiguousRoleResolutionType_AUTHENTICATED_ROLE = AmbiguousRoleResolutionType.AddMember("AUTHENTICATED_ROLE", smithyprelude.Unit)
-
-	AmbiguousRoleResolutionType_DENY = AmbiguousRoleResolutionType.AddMember("DENY", smithyprelude.Unit)
-
-	CognitoIdentityProvider_ProviderName = CognitoIdentityProvider.AddMember("ProviderName", _CognitoIdentityProviderName)
-
-	CognitoIdentityProvider_ClientId = CognitoIdentityProvider.AddMember("ClientId", _CognitoIdentityProviderClientId)
-
-	CognitoIdentityProvider_ServerSideTokenCheck = CognitoIdentityProvider.AddMember("ServerSideTokenCheck", _CognitoIdentityProviderTokenCheck)
-
-	_CognitoIdentityProviderList_member = _CognitoIdentityProviderList.AddMember("member", CognitoIdentityProvider)
-
-	ConcurrentModificationException_message = ConcurrentModificationException.AddMember("message", _String)
-
-	Credentials_AccessKeyId = Credentials.AddMember("AccessKeyId", _AccessKeyString)
-
-	Credentials_SecretKey = Credentials.AddMember("SecretKey", _SecretKeyString)
-
-	Credentials_SessionToken = Credentials.AddMember("SessionToken", _SessionTokenString)
-
-	Credentials_Expiration = Credentials.AddMember("Expiration", _DateType)
-
-	DeveloperUserAlreadyRegisteredException_message = DeveloperUserAlreadyRegisteredException.AddMember("message", _String)
-
-	_DeveloperUserIdentifierList_member = _DeveloperUserIdentifierList.AddMember("member", _DeveloperUserIdentifier)
-
-	ErrorCode_ACCESS_DENIED = ErrorCode.AddMember("ACCESS_DENIED", smithyprelude.Unit)
-
-	ErrorCode_INTERNAL_SERVER_ERROR = ErrorCode.AddMember("INTERNAL_SERVER_ERROR", smithyprelude.Unit)
-
-	ExternalServiceException_message = ExternalServiceException.AddMember("message", _String)
-
-	_LoginsList_member = _LoginsList.AddMember("member", _IdentityProviderName)
-
-	IdentityDescription_IdentityId = IdentityDescription.AddMember("IdentityId", _IdentityId)
-
-	IdentityDescription_Logins = IdentityDescription.AddMember("Logins", _LoginsList)
-
-	IdentityDescription_CreationDate = IdentityDescription.AddMember("CreationDate", _DateType)
-
-	IdentityDescription_LastModifiedDate = IdentityDescription.AddMember("LastModifiedDate", _DateType)
-
-	_IdentitiesList_member = _IdentitiesList.AddMember("member", IdentityDescription)
-
-	_IdentityIdList_member = _IdentityIdList.AddMember("member", _IdentityId)
-
-	IdentityPoolShortDescription_IdentityPoolId = IdentityPoolShortDescription.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	IdentityPoolShortDescription_IdentityPoolName = IdentityPoolShortDescription.AddMember("IdentityPoolName", _IdentityPoolName)
-
-	_IdentityPoolsList_member = _IdentityPoolsList.AddMember("member", IdentityPoolShortDescription)
-
-	_IdentityPoolTagsListType_member = _IdentityPoolTagsListType.AddMember("member", _TagKeysType)
-
-	_IdentityPoolTagsType_key = _IdentityPoolTagsType.AddMember("key", _TagKeysType)
-
-	_IdentityPoolTagsType_value = _IdentityPoolTagsType.AddMember("value", _TagValueType)
-
-	_IdentityProviders_key = _IdentityProviders.AddMember("key", _IdentityProviderName)
-
-	_IdentityProviders_value = _IdentityProviders.AddMember("value", _IdentityProviderId)
-
-	InternalErrorException_message = InternalErrorException.AddMember("message", _String)
-
-	InvalidIdentityPoolConfigurationException_message = InvalidIdentityPoolConfigurationException.AddMember("message", _String)
-
-	InvalidParameterException_message = InvalidParameterException.AddMember("message", _String)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _String)
-
-	_LoginsMap_key = _LoginsMap.AddMember("key", _IdentityProviderName)
-
-	_LoginsMap_value = _LoginsMap.AddMember("value", _IdentityProviderToken)
-
-	MappingRuleMatchType_EQUALS = MappingRuleMatchType.AddMember("EQUALS", smithyprelude.Unit)
-
-	MappingRuleMatchType_CONTAINS = MappingRuleMatchType.AddMember("CONTAINS", smithyprelude.Unit)
-
-	MappingRuleMatchType_STARTS_WITH = MappingRuleMatchType.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	MappingRuleMatchType_NOT_EQUAL = MappingRuleMatchType.AddMember("NOT_EQUAL", smithyprelude.Unit)
-
-	MappingRule_Claim = MappingRule.AddMember("Claim", _ClaimName)
-
-	MappingRule_MatchType = MappingRule.AddMember("MatchType", MappingRuleMatchType)
-
-	MappingRule_Value = MappingRule.AddMember("Value", _ClaimValue)
-
-	MappingRule_RoleARN = MappingRule.AddMember("RoleARN", _ARNString)
-
-	_MappingRulesList_member = _MappingRulesList.AddMember("member", MappingRule)
-
-	NotAuthorizedException_message = NotAuthorizedException.AddMember("message", _String)
-
-	_OIDCProviderList_member = _OIDCProviderList.AddMember("member", _ARNString)
-
-	_PrincipalTags_key = _PrincipalTags.AddMember("key", _PrincipalTagID)
-
-	_PrincipalTags_value = _PrincipalTags.AddMember("value", _PrincipalTagValue)
-
-	ResourceConflictException_message = ResourceConflictException.AddMember("message", _String)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _String)
-
-	RoleMappingType_TOKEN = RoleMappingType.AddMember("TOKEN", smithyprelude.Unit)
-
-	RoleMappingType_RULES = RoleMappingType.AddMember("RULES", smithyprelude.Unit)
-
-	RulesConfigurationType_Rules = RulesConfigurationType.AddMember("Rules", _MappingRulesList)
-
-	RoleMapping_Type = RoleMapping.AddMember("Type", RoleMappingType)
-
-	RoleMapping_AmbiguousRoleResolution = RoleMapping.AddMember("AmbiguousRoleResolution", AmbiguousRoleResolutionType)
-
-	RoleMapping_RulesConfiguration = RoleMapping.AddMember("RulesConfiguration", RulesConfigurationType)
-
-	_RoleMappingMap_key = _RoleMappingMap.AddMember("key", _IdentityProviderName)
-
-	_RoleMappingMap_value = _RoleMappingMap.AddMember("value", RoleMapping)
-
-	_RolesMap_key = _RolesMap.AddMember("key", _RoleType)
-
-	_RolesMap_value = _RolesMap.AddMember("value", _ARNString)
-
-	_SAMLProviderList_member = _SAMLProviderList.AddMember("member", _ARNString)
-
-	TooManyRequestsException_message = TooManyRequestsException.AddMember("message", _String)
-
-	UnprocessedIdentityId_IdentityId = UnprocessedIdentityId.AddMember("IdentityId", _IdentityId)
-
-	UnprocessedIdentityId_ErrorCode = UnprocessedIdentityId.AddMember("ErrorCode", ErrorCode)
-
-	_UnprocessedIdentityIdList_member = _UnprocessedIdentityIdList.AddMember("member", UnprocessedIdentityId)
-
-	CreateIdentityPoolInput_IdentityPoolName = CreateIdentityPoolInput.AddMember("IdentityPoolName", _IdentityPoolName)
-
-	CreateIdentityPoolInput_AllowUnauthenticatedIdentities = CreateIdentityPoolInput.AddMember("AllowUnauthenticatedIdentities", _IdentityPoolUnauthenticated)
-
-	CreateIdentityPoolInput_AllowClassicFlow = CreateIdentityPoolInput.AddMember("AllowClassicFlow", _ClassicFlow)
-
-	CreateIdentityPoolInput_SupportedLoginProviders = CreateIdentityPoolInput.AddMember("SupportedLoginProviders", _IdentityProviders)
-
-	CreateIdentityPoolInput_DeveloperProviderName = CreateIdentityPoolInput.AddMember("DeveloperProviderName", _DeveloperProviderName)
-
-	CreateIdentityPoolInput_OpenIdConnectProviderARNs = CreateIdentityPoolInput.AddMember("OpenIdConnectProviderARNs", _OIDCProviderList)
-
-	CreateIdentityPoolInput_CognitoIdentityProviders = CreateIdentityPoolInput.AddMember("CognitoIdentityProviders", _CognitoIdentityProviderList)
-
-	CreateIdentityPoolInput_SamlProviderARNs = CreateIdentityPoolInput.AddMember("SamlProviderARNs", _SAMLProviderList)
-
-	CreateIdentityPoolInput_IdentityPoolTags = CreateIdentityPoolInput.AddMember("IdentityPoolTags", _IdentityPoolTagsType)
-
-	IdentityPool_IdentityPoolId = IdentityPool.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	IdentityPool_IdentityPoolName = IdentityPool.AddMember("IdentityPoolName", _IdentityPoolName)
-
-	IdentityPool_AllowUnauthenticatedIdentities = IdentityPool.AddMember("AllowUnauthenticatedIdentities", _IdentityPoolUnauthenticated)
-
-	IdentityPool_AllowClassicFlow = IdentityPool.AddMember("AllowClassicFlow", _ClassicFlow)
-
-	IdentityPool_SupportedLoginProviders = IdentityPool.AddMember("SupportedLoginProviders", _IdentityProviders)
-
-	IdentityPool_DeveloperProviderName = IdentityPool.AddMember("DeveloperProviderName", _DeveloperProviderName)
-
-	IdentityPool_OpenIdConnectProviderARNs = IdentityPool.AddMember("OpenIdConnectProviderARNs", _OIDCProviderList)
-
-	IdentityPool_CognitoIdentityProviders = IdentityPool.AddMember("CognitoIdentityProviders", _CognitoIdentityProviderList)
-
-	IdentityPool_SamlProviderARNs = IdentityPool.AddMember("SamlProviderARNs", _SAMLProviderList)
-
-	IdentityPool_IdentityPoolTags = IdentityPool.AddMember("IdentityPoolTags", _IdentityPoolTagsType)
-
-	DeleteIdentitiesInput_IdentityIdsToDelete = DeleteIdentitiesInput.AddMember("IdentityIdsToDelete", _IdentityIdList)
-
-	DeleteIdentitiesResponse_UnprocessedIdentityIds = DeleteIdentitiesResponse.AddMember("UnprocessedIdentityIds", _UnprocessedIdentityIdList)
-
-	DeleteIdentityPoolInput_IdentityPoolId = DeleteIdentityPoolInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	DescribeIdentityInput_IdentityId = DescribeIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	DescribeIdentityPoolInput_IdentityPoolId = DescribeIdentityPoolInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetCredentialsForIdentityInput_IdentityId = GetCredentialsForIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	GetCredentialsForIdentityInput_Logins = GetCredentialsForIdentityInput.AddMember("Logins", _LoginsMap)
-
-	GetCredentialsForIdentityInput_CustomRoleArn = GetCredentialsForIdentityInput.AddMember("CustomRoleArn", _ARNString)
-
-	GetCredentialsForIdentityResponse_IdentityId = GetCredentialsForIdentityResponse.AddMember("IdentityId", _IdentityId)
-
-	GetCredentialsForIdentityResponse_Credentials = GetCredentialsForIdentityResponse.AddMember("Credentials", Credentials)
-
-	GetIdentityPoolRolesInput_IdentityPoolId = GetIdentityPoolRolesInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetIdentityPoolRolesResponse_IdentityPoolId = GetIdentityPoolRolesResponse.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetIdentityPoolRolesResponse_Roles = GetIdentityPoolRolesResponse.AddMember("Roles", _RolesMap)
-
-	GetIdentityPoolRolesResponse_RoleMappings = GetIdentityPoolRolesResponse.AddMember("RoleMappings", _RoleMappingMap)
-
-	GetIdInput_AccountId = GetIdInput.AddMember("AccountId", _AccountId)
-
-	GetIdInput_IdentityPoolId = GetIdInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetIdInput_Logins = GetIdInput.AddMember("Logins", _LoginsMap)
-
-	GetIdResponse_IdentityId = GetIdResponse.AddMember("IdentityId", _IdentityId)
-
-	GetOpenIdTokenForDeveloperIdentityInput_IdentityPoolId = GetOpenIdTokenForDeveloperIdentityInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetOpenIdTokenForDeveloperIdentityInput_IdentityId = GetOpenIdTokenForDeveloperIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	GetOpenIdTokenForDeveloperIdentityInput_Logins = GetOpenIdTokenForDeveloperIdentityInput.AddMember("Logins", _LoginsMap)
-
-	GetOpenIdTokenForDeveloperIdentityInput_PrincipalTags = GetOpenIdTokenForDeveloperIdentityInput.AddMember("PrincipalTags", _PrincipalTags)
-
-	GetOpenIdTokenForDeveloperIdentityInput_TokenDuration = GetOpenIdTokenForDeveloperIdentityInput.AddMember("TokenDuration", _TokenDuration)
-
-	GetOpenIdTokenForDeveloperIdentityResponse_IdentityId = GetOpenIdTokenForDeveloperIdentityResponse.AddMember("IdentityId", _IdentityId)
-
-	GetOpenIdTokenForDeveloperIdentityResponse_Token = GetOpenIdTokenForDeveloperIdentityResponse.AddMember("Token", _OIDCToken)
-
-	GetOpenIdTokenInput_IdentityId = GetOpenIdTokenInput.AddMember("IdentityId", _IdentityId)
-
-	GetOpenIdTokenInput_Logins = GetOpenIdTokenInput.AddMember("Logins", _LoginsMap)
-
-	GetOpenIdTokenResponse_IdentityId = GetOpenIdTokenResponse.AddMember("IdentityId", _IdentityId)
-
-	GetOpenIdTokenResponse_Token = GetOpenIdTokenResponse.AddMember("Token", _OIDCToken)
-
-	GetPrincipalTagAttributeMapInput_IdentityPoolId = GetPrincipalTagAttributeMapInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetPrincipalTagAttributeMapInput_IdentityProviderName = GetPrincipalTagAttributeMapInput.AddMember("IdentityProviderName", _IdentityProviderName)
-
-	GetPrincipalTagAttributeMapResponse_IdentityPoolId = GetPrincipalTagAttributeMapResponse.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	GetPrincipalTagAttributeMapResponse_IdentityProviderName = GetPrincipalTagAttributeMapResponse.AddMember("IdentityProviderName", _IdentityProviderName)
-
-	GetPrincipalTagAttributeMapResponse_UseDefaults = GetPrincipalTagAttributeMapResponse.AddMember("UseDefaults", _UseDefaults)
-
-	GetPrincipalTagAttributeMapResponse_PrincipalTags = GetPrincipalTagAttributeMapResponse.AddMember("PrincipalTags", _PrincipalTags)
-
-	ListIdentitiesInput_IdentityPoolId = ListIdentitiesInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	ListIdentitiesInput_MaxResults = ListIdentitiesInput.AddMember("MaxResults", _QueryLimit)
-
-	ListIdentitiesInput_NextToken = ListIdentitiesInput.AddMember("NextToken", _PaginationKey)
-
-	ListIdentitiesInput_HideDisabled = ListIdentitiesInput.AddMember("HideDisabled", _HideDisabled)
-
-	ListIdentitiesResponse_IdentityPoolId = ListIdentitiesResponse.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	ListIdentitiesResponse_Identities = ListIdentitiesResponse.AddMember("Identities", _IdentitiesList)
-
-	ListIdentitiesResponse_NextToken = ListIdentitiesResponse.AddMember("NextToken", _PaginationKey)
-
-	ListIdentityPoolsInput_MaxResults = ListIdentityPoolsInput.AddMember("MaxResults", _QueryLimit)
-
-	ListIdentityPoolsInput_NextToken = ListIdentityPoolsInput.AddMember("NextToken", _PaginationKey)
-
-	ListIdentityPoolsResponse_IdentityPools = ListIdentityPoolsResponse.AddMember("IdentityPools", _IdentityPoolsList)
-
-	ListIdentityPoolsResponse_NextToken = ListIdentityPoolsResponse.AddMember("NextToken", _PaginationKey)
-
-	ListTagsForResourceInput_ResourceArn = ListTagsForResourceInput.AddMember("ResourceArn", _ARNString)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _IdentityPoolTagsType)
-
-	LookupDeveloperIdentityInput_IdentityPoolId = LookupDeveloperIdentityInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	LookupDeveloperIdentityInput_IdentityId = LookupDeveloperIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	LookupDeveloperIdentityInput_DeveloperUserIdentifier = LookupDeveloperIdentityInput.AddMember("DeveloperUserIdentifier", _DeveloperUserIdentifier)
-
-	LookupDeveloperIdentityInput_MaxResults = LookupDeveloperIdentityInput.AddMember("MaxResults", _QueryLimit)
-
-	LookupDeveloperIdentityInput_NextToken = LookupDeveloperIdentityInput.AddMember("NextToken", _PaginationKey)
-
-	LookupDeveloperIdentityResponse_IdentityId = LookupDeveloperIdentityResponse.AddMember("IdentityId", _IdentityId)
-
-	LookupDeveloperIdentityResponse_DeveloperUserIdentifierList = LookupDeveloperIdentityResponse.AddMember("DeveloperUserIdentifierList", _DeveloperUserIdentifierList)
-
-	LookupDeveloperIdentityResponse_NextToken = LookupDeveloperIdentityResponse.AddMember("NextToken", _PaginationKey)
-
-	MergeDeveloperIdentitiesInput_SourceUserIdentifier = MergeDeveloperIdentitiesInput.AddMember("SourceUserIdentifier", _DeveloperUserIdentifier)
-
-	MergeDeveloperIdentitiesInput_DestinationUserIdentifier = MergeDeveloperIdentitiesInput.AddMember("DestinationUserIdentifier", _DeveloperUserIdentifier)
-
-	MergeDeveloperIdentitiesInput_DeveloperProviderName = MergeDeveloperIdentitiesInput.AddMember("DeveloperProviderName", _DeveloperProviderName)
-
-	MergeDeveloperIdentitiesInput_IdentityPoolId = MergeDeveloperIdentitiesInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	MergeDeveloperIdentitiesResponse_IdentityId = MergeDeveloperIdentitiesResponse.AddMember("IdentityId", _IdentityId)
-
-	SetIdentityPoolRolesInput_IdentityPoolId = SetIdentityPoolRolesInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	SetIdentityPoolRolesInput_Roles = SetIdentityPoolRolesInput.AddMember("Roles", _RolesMap)
-
-	SetIdentityPoolRolesInput_RoleMappings = SetIdentityPoolRolesInput.AddMember("RoleMappings", _RoleMappingMap)
-
-	SetPrincipalTagAttributeMapInput_IdentityPoolId = SetPrincipalTagAttributeMapInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	SetPrincipalTagAttributeMapInput_IdentityProviderName = SetPrincipalTagAttributeMapInput.AddMember("IdentityProviderName", _IdentityProviderName)
-
-	SetPrincipalTagAttributeMapInput_UseDefaults = SetPrincipalTagAttributeMapInput.AddMember("UseDefaults", _UseDefaults)
-
-	SetPrincipalTagAttributeMapInput_PrincipalTags = SetPrincipalTagAttributeMapInput.AddMember("PrincipalTags", _PrincipalTags)
-
-	SetPrincipalTagAttributeMapResponse_IdentityPoolId = SetPrincipalTagAttributeMapResponse.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	SetPrincipalTagAttributeMapResponse_IdentityProviderName = SetPrincipalTagAttributeMapResponse.AddMember("IdentityProviderName", _IdentityProviderName)
-
-	SetPrincipalTagAttributeMapResponse_UseDefaults = SetPrincipalTagAttributeMapResponse.AddMember("UseDefaults", _UseDefaults)
-
-	SetPrincipalTagAttributeMapResponse_PrincipalTags = SetPrincipalTagAttributeMapResponse.AddMember("PrincipalTags", _PrincipalTags)
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", _ARNString)
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _IdentityPoolTagsType)
-
-	UnlinkDeveloperIdentityInput_IdentityId = UnlinkDeveloperIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	UnlinkDeveloperIdentityInput_IdentityPoolId = UnlinkDeveloperIdentityInput.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	UnlinkDeveloperIdentityInput_DeveloperProviderName = UnlinkDeveloperIdentityInput.AddMember("DeveloperProviderName", _DeveloperProviderName)
-
-	UnlinkDeveloperIdentityInput_DeveloperUserIdentifier = UnlinkDeveloperIdentityInput.AddMember("DeveloperUserIdentifier", _DeveloperUserIdentifier)
-
-	UnlinkIdentityInput_IdentityId = UnlinkIdentityInput.AddMember("IdentityId", _IdentityId)
-
-	UnlinkIdentityInput_Logins = UnlinkIdentityInput.AddMember("Logins", _LoginsMap)
-
-	UnlinkIdentityInput_LoginsToRemove = UnlinkIdentityInput.AddMember("LoginsToRemove", _LoginsList)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", _ARNString)
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _IdentityPoolTagsListType)
-
+const ns = "com.amazonaws.cognitoidentity"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e6mJ2,
+	e3nrb,
+	ejlUR,
+	e7E35,
+	ebnr5,
+	ezso4,
+	eDQFk,
+	eTxfW,
+	ex4x8,
+	etQJ6,
+	eE0mJ,
+	eIgc0,
+	eRKl2,
+	eM9Sf,
+	eb0v8,
+	eD2YG,
+	eYlbl,
+	eqP82,
+	eTF9d,
+	eIvoW,
+	emW1W,
+	edZFM,
+	ezdoY,
+	eEdEx,
+	eCssO,
+	eB6R6,
+	ekWSb, eydyp, e4OKB,
+	eXopC,
+	e6ScG,
+	ewfVl,
+	eCEga,
+	eEnjQ, ecOJo, ewF0i, eTsKf,
+	epiSW,
+	eCJyA, e8aiQ,
+	e8pWe,
+	eUokQ,
+	eXhbY, eUGpQ,
+	eC5T6, evZVe, e53yg, eiFkh, eNEgl,
+	erPZ3,
+	eFAqY,
+	etnZK, ecoNh,
+	ema4E,
+	emM40, ehO0Q,
+	eqfQd, eQVwE, eZBZU,
+	eDA9p, eOdmm,
+	ey89g,
+	efyaq, eg2YK,
+	eQZUv, eZGxi, eek3z, eOLjy, eGb3S,
+	eNgEp,
+	eyApW, eAK7M,
+	eBXzg,
+	e0pMm,
+	eeXUf, eG8EF, ehJIl,
+	einrv, epMyU,
+	e3rn3, eiq3s,
+	eztgy, eqHDN, es2XF,
+	eN3Rt,
+	eonIA,
+	eX5Fr,
+	e4rNE, emGmt, eFSur,
+	eAXXG,
+	eTIPd, eDNYb,
+	eiJ4m, e5xVb,
+	eYGNY, e0pch,
+	eeC8n, ejZ9s,
+	eGwwF, eMxVD,
+	exeSh, eBmZQ, epJfR,
+	eF6c8, ea3yI, ekDA9, e7vLF, eBd9j,
+	eSMrK, e0DBI, eZHec, e0ilD, eOi5j,
+	e4IO9, evzcK,
+	e6Yds, egaRT,
+	e6Djx, e3LIZ,
+	ed1uT,
+	eh206,
+	ehPlw,
+	eWazR, eKEsf, e7ruH,
+	eL7mV,
+	exD74,
+	eaY7k, eFElH,
+	evunP, ezfzD,
+	eLlPj, eMdmg, eccZB, eVnO2,
+	eDDss, e43pg, eiQvo,
+	eUuCJ, eKXpH, eaFKB,
+	egZJj, e1q2h, ezC57,
+	eEH8t,
+	eqdFr, e5kK0,
+	euCdV, eTjje,
+	ekkHP,
+	efz1q,
+	eLdlk,
+	eiZmE,
+	edqK5,
+	e5dPo,
+	erBxz, eYs1K,
+	e8RhY, ewHTZ, eJ2eL,
+	eTcOc, ef8Is,
+	emPXS,
+	eWVW0, eR1zG, e6PjL, eaFLn, eRdse, edWxT, ezpQp, ewFmX, emh3j, egysY,
+	etCSp, etYWf, eUld4, ex1Fo, eCh38, ebtOb, eBO1f, etlL0, ew5sj, eEHkN, eYL4y,
+	eqJvF, eKQHz,
+	eFq2B, eYUHe,
+	eiHJ6, eA0id,
+	e7xOD, e1UyP,
+	esAOt, e6TXP,
+	ebt8G, eKD0Q, ezKZy, ep474,
+	eggcA, eBaie, eWW7I,
+	e9f0V, eK4wT,
+	eLI2A, ezB5O, eihH6, eAwib,
+	eawco, e057m, e9pTe, eSsBt,
+	e4PHh, eYOt5,
+	eP6oT, eHkdS, eJMOW, e8rnq, euTJk, eaYEk,
+	eCkpJ, eVJtC, eDJm4,
+	eFKaf, egrgr, e1Q4S,
+	epoUi, ekt0I, ebfjj,
+	eehAX, eL0nb, eVmz9,
+	ezepC, e1Cl2, ekQSj, egn5E, e77by,
+	eTW9E, e5Awf, ex3MO, eRhqU, eVMse,
+	eMc8B, eKlWv, eW0CO, euSzo,
+	e9RNM, etCSA, euL5g,
+	epQNh, eGpOK, eGKtv,
+	eICp0, ee0xn,
+	eafXZ, eXaSM,
+	eXGGI, ewJBo, egVHG, eY49M, efaqR, eRUzw,
+	ePkZf, eZJBi, eyFkD, eNrjM,
+	ehZy3, e6OMI, evY6K, ea6zb, e3E0C,
+	eaBq5, eCuAL,
+	eDgml, eu0up, eYKlj, eoy6K,
+	euVNf, eQMm2, ekoYX, eLVfn, e2K1s,
+	ekvO4, eSMIi, e8f2G, eJHat, ey0wI,
+	eC116, e1qS3, eKSNS,
+	euaLD,
+	eQZkw, euWfA, es7pF, eqgu0, e3Zo2,
+	eGyN9, eWGCW, eztDz, eEEJU,
+	esgWv, esuQ9, e6zNB,
+	eR4oi smithy.SchemaExtensions
+
+var i6mJ2 = n("CreateIdentityPool")
+var i3nrb = n("DeleteIdentities")
+var ijlUR = n("DeleteIdentityPool")
+var i7E35 = n("DescribeIdentity")
+var ibnr5 = n("DescribeIdentityPool")
+var izso4 = n("GetCredentialsForIdentity")
+var iDQFk = n("GetId")
+var iTxfW = n("GetIdentityPoolRoles")
+var ix4x8 = n("GetOpenIdToken")
+var itQJ6 = n("GetOpenIdTokenForDeveloperIdentity")
+var iE0mJ = n("GetPrincipalTagAttributeMap")
+var iIgc0 = n("ListIdentities")
+var iRKl2 = n("ListIdentityPools")
+var iM9Sf = n("ListTagsForResource")
+var ib0v8 = n("LookupDeveloperIdentity")
+var iD2YG = n("MergeDeveloperIdentities")
+var iYlbl = n("SetIdentityPoolRoles")
+var iqP82 = n("SetPrincipalTagAttributeMap")
+var iTF9d = n("TagResource")
+var iIvoW = n("UnlinkDeveloperIdentity")
+var imW1W = n("UnlinkIdentity")
+var idZFM = n("UntagResource")
+var izdoY = n("UpdateIdentityPool")
+var iEdEx = n("AWSCognitoIdentityService")
+var iCssO = n("AccessKeyString")
+var iB6R6 = n("AccountId")
+var ikWSb = n("AmbiguousRoleResolutionType")
+var iXopC = n("ARNString")
+var i6ScG = n("ClaimName")
+var iwfVl = n("ClaimValue")
+var iCEga = n("ClassicFlow")
+var iEnjQ = n("CognitoIdentityProvider")
+var ipiSW = n("CognitoIdentityProviderClientId")
+var iCJyA = n("CognitoIdentityProviderList")
+var i8pWe = n("CognitoIdentityProviderName")
+var iUokQ = n("CognitoIdentityProviderTokenCheck")
+var iXhbY = n("ConcurrentModificationException")
+var iC5T6 = n("Credentials")
+var irPZ3 = n("DateType")
+var iFAqY = n("DeveloperProviderName")
+var itnZK = n("DeveloperUserAlreadyRegisteredException")
+var ima4E = n("DeveloperUserIdentifier")
+var imM40 = n("DeveloperUserIdentifierList")
+var iqfQd = n("ErrorCode")
+var iDA9p = n("ExternalServiceException")
+var iy89g = n("HideDisabled")
+var ifyaq = n("IdentitiesList")
+var iQZUv = n("IdentityDescription")
+var iNgEp = n("IdentityId")
+var iyApW = n("IdentityIdList")
+var iBXzg = n("IdentityPoolId")
+var i0pMm = n("IdentityPoolName")
+var ieXUf = n("IdentityPoolShortDescription")
+var iinrv = n("IdentityPoolsList")
+var i3rn3 = n("IdentityPoolTagsListType")
+var iztgy = n("IdentityPoolTagsType")
+var iN3Rt = n("IdentityPoolUnauthenticated")
+var ionIA = n("IdentityProviderId")
+var iX5Fr = n("IdentityProviderName")
+var i4rNE = n("IdentityProviders")
+var iAXXG = n("IdentityProviderToken")
+var iTIPd = n("InternalErrorException")
+var iiJ4m = n("InvalidIdentityPoolConfigurationException")
+var iYGNY = n("InvalidParameterException")
+var ieC8n = n("LimitExceededException")
+var iGwwF = n("LoginsList")
+var ixeSh = n("LoginsMap")
+var iF6c8 = n("MappingRule")
+var iSMrK = n("MappingRuleMatchType")
+var i4IO9 = n("MappingRulesList")
+var i6Yds = n("NotAuthorizedException")
+var i6Djx = n("OIDCProviderList")
+var id1uT = n("OIDCToken")
+var ih206 = n("PaginationKey")
+var ihPlw = n("PrincipalTagID")
+var iWazR = n("PrincipalTags")
+var iL7mV = n("PrincipalTagValue")
+var ixD74 = n("QueryLimit")
+var iaY7k = n("ResourceConflictException")
+var ivunP = n("ResourceNotFoundException")
+var iLlPj = n("RoleMapping")
+var iDDss = n("RoleMappingMap")
+var iUuCJ = n("RoleMappingType")
+var igZJj = n("RolesMap")
+var iEH8t = n("RoleType")
+var iqdFr = n("RulesConfigurationType")
+var iuCdV = n("SAMLProviderList")
+var ikkHP = n("SecretKeyString")
+var ifz1q = n("SessionTokenString")
+var iLdlk = n("String")
+var iiZmE = n("TagKeysType")
+var idqK5 = n("TagValueType")
+var i5dPo = n("TokenDuration")
+var irBxz = n("TooManyRequestsException")
+var i8RhY = n("UnprocessedIdentityId")
+var iTcOc = n("UnprocessedIdentityIdList")
+var imPXS = n("UseDefaults")
+var iWVW0 = n("CreateIdentityPoolInput")
+var itCSp = n("IdentityPool")
+var iqJvF = n("DeleteIdentitiesInput")
+var iFq2B = n("DeleteIdentitiesResponse")
+var iiHJ6 = n("DeleteIdentityPoolInput")
+var i7xOD = n("DescribeIdentityInput")
+var isAOt = n("DescribeIdentityPoolInput")
+var ibt8G = n("GetCredentialsForIdentityInput")
+var iggcA = n("GetCredentialsForIdentityResponse")
+var i9f0V = n("GetIdentityPoolRolesInput")
+var iLI2A = n("GetIdentityPoolRolesResponse")
+var iawco = n("GetIdInput")
+var i4PHh = n("GetIdResponse")
+var iP6oT = n("GetOpenIdTokenForDeveloperIdentityInput")
+var iCkpJ = n("GetOpenIdTokenForDeveloperIdentityResponse")
+var iFKaf = n("GetOpenIdTokenInput")
+var ipoUi = n("GetOpenIdTokenResponse")
+var iehAX = n("GetPrincipalTagAttributeMapInput")
+var izepC = n("GetPrincipalTagAttributeMapResponse")
+var iTW9E = n("ListIdentitiesInput")
+var iMc8B = n("ListIdentitiesResponse")
+var i9RNM = n("ListIdentityPoolsInput")
+var ipQNh = n("ListIdentityPoolsResponse")
+var iICp0 = n("ListTagsForResourceInput")
+var iafXZ = n("ListTagsForResourceResponse")
+var iXGGI = n("LookupDeveloperIdentityInput")
+var iPkZf = n("LookupDeveloperIdentityResponse")
+var ihZy3 = n("MergeDeveloperIdentitiesInput")
+var iaBq5 = n("MergeDeveloperIdentitiesResponse")
+var iDgml = n("SetIdentityPoolRolesInput")
+var iuVNf = n("SetPrincipalTagAttributeMapInput")
+var ikvO4 = n("SetPrincipalTagAttributeMapResponse")
+var iC116 = n("TagResourceInput")
+var iuaLD = n("TagResourceResponse")
+var iQZkw = n("UnlinkDeveloperIdentityInput")
+var iGyN9 = n("UnlinkIdentityInput")
+var isgWv = n("UntagResourceInput")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cognito-identity.amazonaws.com/doc/2014-06-30/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mkWSb = l(&sydyp, &s4OKB)
+var mEnjQ = l(&scOJo, &swF0i, &sTsKf)
+var mCJyA = l(&s8aiQ)
+var mXhbY = l(&sUGpQ)
+var mC5T6 = l(&svZVe, &s53yg, &siFkh, &sNEgl)
+var mtnZK = l(&scoNh)
+var mmM40 = l(&shO0Q)
+var mqfQd = l(&sQVwE, &sZBZU)
+var mDA9p = l(&sOdmm)
+var mfyaq = l(&sg2YK)
+var mQZUv = l(&sZGxi, &sek3z, &sOLjy, &sGb3S)
+var myApW = l(&sAK7M)
+var meXUf = l(&sG8EF, &shJIl)
+var minrv = l(&spMyU)
+var m3rn3 = l(&siq3s)
+var mztgy = l(&sqHDN, &ss2XF)
+var m4rNE = l(&smGmt, &sFSur)
+var mTIPd = l(&sDNYb)
+var miJ4m = l(&s5xVb)
+var mYGNY = l(&s0pch)
+var meC8n = l(&sjZ9s)
+var mGwwF = l(&sMxVD)
+var mxeSh = l(&sBmZQ, &spJfR)
+var mF6c8 = l(&sa3yI, &skDA9, &s7vLF, &sBd9j)
+var mSMrK = l(&s0DBI, &sZHec, &s0ilD, &sOi5j)
+var m4IO9 = l(&svzcK)
+var m6Yds = l(&sgaRT)
+var m6Djx = l(&s3LIZ)
+var mWazR = l(&sKEsf, &s7ruH)
+var maY7k = l(&sFElH)
+var mvunP = l(&szfzD)
+var mLlPj = l(&sMdmg, &sccZB, &sVnO2)
+var mDDss = l(&s43pg, &siQvo)
+var mUuCJ = l(&sKXpH, &saFKB)
+var mgZJj = l(&s1q2h, &szC57)
+var mqdFr = l(&s5kK0)
+var muCdV = l(&sTjje)
+var mrBxz = l(&sYs1K)
+var m8RhY = l(&swHTZ, &sJ2eL)
+var mTcOc = l(&sf8Is)
+var mWVW0 = lh(&hWVW0, &sR1zG, &s6PjL, &saFLn, &sRdse, &sdWxT, &szpQp, &swFmX, &smh3j, &sgysY)
+var mtCSp = lh(&htCSp, &stYWf, &sUld4, &sx1Fo, &sCh38, &sbtOb, &sBO1f, &stlL0, &sw5sj, &sEHkN, &sYL4y)
+var mqJvF = l(&sKQHz)
+var mFq2B = l(&sYUHe)
+var miHJ6 = l(&sA0id)
+var m7xOD = l(&s1UyP)
+var msAOt = l(&s6TXP)
+var mbt8G = l(&sKD0Q, &szKZy, &sp474)
+var mggcA = l(&sBaie, &sWW7I)
+var m9f0V = l(&sK4wT)
+var mLI2A = l(&szB5O, &sihH6, &sAwib)
+var mawco = l(&s057m, &s9pTe, &sSsBt)
+var m4PHh = l(&sYOt5)
+var mP6oT = l(&sHkdS, &sJMOW, &s8rnq, &suTJk, &saYEk)
+var mCkpJ = l(&sVJtC, &sDJm4)
+var mFKaf = l(&sgrgr, &s1Q4S)
+var mpoUi = l(&skt0I, &sbfjj)
+var mehAX = l(&sL0nb, &sVmz9)
+var mzepC = l(&s1Cl2, &skQSj, &sgn5E, &s77by)
+var mTW9E = l(&s5Awf, &sx3MO, &sRhqU, &sVMse)
+var mMc8B = l(&sKlWv, &sW0CO, &suSzo)
+var m9RNM = l(&stCSA, &suL5g)
+var mpQNh = l(&sGpOK, &sGKtv)
+var mICp0 = l(&se0xn)
+var mafXZ = l(&sXaSM)
+var mXGGI = l(&swJBo, &sgVHG, &sY49M, &sfaqR, &sRUzw)
+var mPkZf = l(&sZJBi, &syFkD, &sNrjM)
+var mhZy3 = l(&s6OMI, &svY6K, &sa6zb, &s3E0C)
+var maBq5 = l(&sCuAL)
+var mDgml = l(&su0up, &sYKlj, &soy6K)
+var muVNf = l(&sQMm2, &skoYX, &sLVfn, &s2K1s)
+var mkvO4 = l(&sSMIi, &s8f2G, &sJHat, &sy0wI)
+var mC116 = l(&s1qS3, &sKSNS)
+var mQZkw = l(&suWfA, &ss7pF, &sqgu0, &s3Zo2)
+var mGyN9 = l(&sWGCW, &sztDz, &sEEJU)
+var msgWv = l(&ssuQ9, &s6zNB)
+
+var hWVW0 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 8, 0, 0, 5, 0, 0, 0, 0,
+	9, 6, 0, 0, 0, 7, 0, 0,
+}}
+var htCSp = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 0, 0, 1, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 5, 9, 0, 0, 6, 0, 0, 0, 0,
+	10, 7, 0, 0, 0, 8, 0, 0,
+}}
+
+var s6mJ2 = s(&i6mJ2, nil, nil, kO, &e6mJ2)
+var s3nrb = s(&i3nrb, nil, nil, kO, &e3nrb)
+var sjlUR = s(&ijlUR, nil, nil, kO, &ejlUR)
+var s7E35 = s(&i7E35, nil, nil, kO, &e7E35)
+var sbnr5 = s(&ibnr5, nil, nil, kO, &ebnr5)
+var szso4 = s(&izso4, nil, nil, kO, &ezso4)
+var sDQFk = s(&iDQFk, nil, nil, kO, &eDQFk)
+var sTxfW = s(&iTxfW, nil, nil, kO, &eTxfW)
+var sx4x8 = s(&ix4x8, nil, nil, kO, &ex4x8)
+var stQJ6 = s(&itQJ6, nil, nil, kO, &etQJ6)
+var sE0mJ = s(&iE0mJ, nil, nil, kO, &eE0mJ)
+var sIgc0 = s(&iIgc0, nil, nil, kO, &eIgc0)
+var sRKl2 = s(&iRKl2, nil, nil, kO, &eRKl2)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sb0v8 = s(&ib0v8, nil, nil, kO, &eb0v8)
+var sD2YG = s(&iD2YG, nil, nil, kO, &eD2YG)
+var sYlbl = s(&iYlbl, nil, nil, kO, &eYlbl)
+var sqP82 = s(&iqP82, nil, nil, kO, &eqP82)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sIvoW = s(&iIvoW, nil, nil, kO, &eIvoW)
+var smW1W = s(&imW1W, nil, nil, kO, &emW1W)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var szdoY = s(&izdoY, nil, nil, kO, &ezdoY)
+var sEdEx = s(&iEdEx, nil, &t1, kV, &eEdEx)
+var sCssO = s(&iCssO, nil, nil, ks, &eCssO)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var skWSb = s(&ikWSb, &mkWSb, nil, ke, &ekWSb)
+var sydyp = f("AUTHENTICATED_ROLE", &pUnit, nil, nil, kT, &eydyp)
+var s4OKB = f("DENY", &pUnit, nil, nil, kT, &e4OKB)
+var sXopC = s(&iXopC, nil, nil, ks, &eXopC)
+var s6ScG = s(&i6ScG, nil, nil, ks, &e6ScG)
+var swfVl = s(&iwfVl, nil, nil, ks, &ewfVl)
+var sCEga = s(&iCEga, nil, nil, kz, &eCEga)
+var sEnjQ = s(&iEnjQ, &mEnjQ, nil, kT, &eEnjQ)
+var scOJo = f("ProviderName", &i8pWe, nil, nil, ks, &ecOJo)
+var swF0i = f("ClientId", &ipiSW, nil, nil, ks, &ewF0i)
+var sTsKf = f("ServerSideTokenCheck", &iUokQ, nil, nil, kz, &eTsKf)
+var spiSW = s(&ipiSW, nil, nil, ks, &epiSW)
+var sCJyA = s(&iCJyA, &mCJyA, nil, kL, &eCJyA)
+var s8aiQ = f("member", &iEnjQ, &mEnjQ, nil, kT, &e8aiQ)
+var s8pWe = s(&i8pWe, nil, nil, ks, &e8pWe)
+var sUokQ = s(&iUokQ, nil, nil, kz, &eUokQ)
+var sXhbY = s(&iXhbY, &mXhbY, &t2, kT, &eXhbY)
+var sUGpQ = f("message", &iLdlk, nil, nil, ks, &eUGpQ)
+var sC5T6 = s(&iC5T6, &mC5T6, nil, kT, &eC5T6)
+var svZVe = f("AccessKeyId", &iCssO, nil, nil, ks, &evZVe)
+var s53yg = f("SecretKey", &ikkHP, nil, &t3, ks, &e53yg)
+var siFkh = f("SessionToken", &ifz1q, nil, nil, ks, &eiFkh)
+var sNEgl = f("Expiration", &irPZ3, nil, nil, kt, &eNEgl)
+var srPZ3 = s(&irPZ3, nil, nil, kt, &erPZ3)
+var sFAqY = s(&iFAqY, nil, nil, ks, &eFAqY)
+var stnZK = s(&itnZK, &mtnZK, &t2, kT, &etnZK)
+var scoNh = f("message", &iLdlk, nil, nil, ks, &ecoNh)
+var sma4E = s(&ima4E, nil, nil, ks, &ema4E)
+var smM40 = s(&imM40, &mmM40, nil, kL, &emM40)
+var shO0Q = f("member", &ima4E, nil, nil, ks, &ehO0Q)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var sQVwE = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eQVwE)
+var sZBZU = f("INTERNAL_SERVER_ERROR", &pUnit, nil, nil, kT, &eZBZU)
+var sDA9p = s(&iDA9p, &mDA9p, &t2, kT, &eDA9p)
+var sOdmm = f("message", &iLdlk, nil, nil, ks, &eOdmm)
+var sy89g = s(&iy89g, nil, nil, kz, &ey89g)
+var sfyaq = s(&ifyaq, &mfyaq, nil, kL, &efyaq)
+var sg2YK = f("member", &iQZUv, &mQZUv, nil, kT, &eg2YK)
+var sQZUv = s(&iQZUv, &mQZUv, nil, kT, &eQZUv)
+var sZGxi = f("IdentityId", &iNgEp, nil, nil, ks, &eZGxi)
+var sek3z = f("Logins", &iGwwF, &mGwwF, nil, kL, &eek3z)
+var sOLjy = f("CreationDate", &irPZ3, nil, nil, kt, &eOLjy)
+var sGb3S = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eGb3S)
+var sNgEp = s(&iNgEp, nil, nil, ks, &eNgEp)
+var syApW = s(&iyApW, &myApW, nil, kL, &eyApW)
+var sAK7M = f("member", &iNgEp, nil, nil, ks, &eAK7M)
+var sBXzg = s(&iBXzg, nil, nil, ks, &eBXzg)
+var s0pMm = s(&i0pMm, nil, nil, ks, &e0pMm)
+var seXUf = s(&ieXUf, &meXUf, nil, kT, &eeXUf)
+var sG8EF = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eG8EF)
+var shJIl = f("IdentityPoolName", &i0pMm, nil, nil, ks, &ehJIl)
+var sinrv = s(&iinrv, &minrv, nil, kL, &einrv)
+var spMyU = f("member", &ieXUf, &meXUf, nil, kT, &epMyU)
+var s3rn3 = s(&i3rn3, &m3rn3, nil, kL, &e3rn3)
+var siq3s = f("member", &iiZmE, nil, nil, ks, &eiq3s)
+var sztgy = s(&iztgy, &mztgy, nil, kM, &eztgy)
+var sqHDN = f("key", &iiZmE, nil, nil, ks, &eqHDN)
+var ss2XF = f("value", &idqK5, nil, nil, ks, &es2XF)
+var sN3Rt = s(&iN3Rt, nil, nil, kz, &eN3Rt)
+var sonIA = s(&ionIA, nil, nil, ks, &eonIA)
+var sX5Fr = s(&iX5Fr, nil, nil, ks, &eX5Fr)
+var s4rNE = s(&i4rNE, &m4rNE, nil, kM, &e4rNE)
+var smGmt = f("key", &iX5Fr, nil, nil, ks, &emGmt)
+var sFSur = f("value", &ionIA, nil, nil, ks, &eFSur)
+var sAXXG = s(&iAXXG, nil, &t4, ks, &eAXXG)
+var sTIPd = s(&iTIPd, &mTIPd, &t5, kT, &eTIPd)
+var sDNYb = f("message", &iLdlk, nil, nil, ks, &eDNYb)
+var siJ4m = s(&iiJ4m, &miJ4m, &t2, kT, &eiJ4m)
+var s5xVb = f("message", &iLdlk, nil, nil, ks, &e5xVb)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var s0pch = f("message", &iLdlk, nil, nil, ks, &e0pch)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iLdlk, nil, nil, ks, &ejZ9s)
+var sGwwF = s(&iGwwF, &mGwwF, nil, kL, &eGwwF)
+var sMxVD = f("member", &iX5Fr, nil, nil, ks, &eMxVD)
+var sxeSh = s(&ixeSh, &mxeSh, nil, kM, &exeSh)
+var sBmZQ = f("key", &iX5Fr, nil, nil, ks, &eBmZQ)
+var spJfR = f("value", &iAXXG, nil, &t3, ks, &epJfR)
+var sF6c8 = s(&iF6c8, &mF6c8, nil, kT, &eF6c8)
+var sa3yI = f("Claim", &i6ScG, nil, nil, ks, &ea3yI)
+var skDA9 = f("MatchType", &iSMrK, &mSMrK, nil, ke, &ekDA9)
+var s7vLF = f("Value", &iwfVl, nil, nil, ks, &e7vLF)
+var sBd9j = f("RoleARN", &iXopC, nil, nil, ks, &eBd9j)
+var sSMrK = s(&iSMrK, &mSMrK, nil, ke, &eSMrK)
+var s0DBI = f("EQUALS", &pUnit, nil, nil, kT, &e0DBI)
+var sZHec = f("CONTAINS", &pUnit, nil, nil, kT, &eZHec)
+var s0ilD = f("STARTS_WITH", &pUnit, nil, nil, kT, &e0ilD)
+var sOi5j = f("NOT_EQUAL", &pUnit, nil, nil, kT, &eOi5j)
+var s4IO9 = s(&i4IO9, &m4IO9, nil, kL, &e4IO9)
+var svzcK = f("member", &iF6c8, &mF6c8, nil, kT, &evzcK)
+var s6Yds = s(&i6Yds, &m6Yds, &t6, kT, &e6Yds)
+var sgaRT = f("message", &iLdlk, nil, nil, ks, &egaRT)
+var s6Djx = s(&i6Djx, &m6Djx, nil, kL, &e6Djx)
+var s3LIZ = f("member", &iXopC, nil, nil, ks, &e3LIZ)
+var sd1uT = s(&id1uT, nil, &t4, ks, &ed1uT)
+var sh206 = s(&ih206, nil, nil, ks, &eh206)
+var shPlw = s(&ihPlw, nil, nil, ks, &ehPlw)
+var sWazR = s(&iWazR, &mWazR, nil, kM, &eWazR)
+var sKEsf = f("key", &ihPlw, nil, nil, ks, &eKEsf)
+var s7ruH = f("value", &iL7mV, nil, nil, ks, &e7ruH)
+var sL7mV = s(&iL7mV, nil, nil, ks, &eL7mV)
+var sxD74 = s(&ixD74, nil, nil, ki, &exD74)
+var saY7k = s(&iaY7k, &maY7k, &t7, kT, &eaY7k)
+var sFElH = f("message", &iLdlk, nil, nil, ks, &eFElH)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sLlPj = s(&iLlPj, &mLlPj, nil, kT, &eLlPj)
+var sMdmg = f("Type", &iUuCJ, &mUuCJ, nil, ke, &eMdmg)
+var sccZB = f("AmbiguousRoleResolution", &ikWSb, &mkWSb, nil, ke, &eccZB)
+var sVnO2 = f("RulesConfiguration", &iqdFr, &mqdFr, nil, kT, &eVnO2)
+var sDDss = s(&iDDss, &mDDss, nil, kM, &eDDss)
+var s43pg = f("key", &iX5Fr, nil, nil, ks, &e43pg)
+var siQvo = f("value", &iLlPj, &mLlPj, nil, kT, &eiQvo)
+var sUuCJ = s(&iUuCJ, &mUuCJ, nil, ke, &eUuCJ)
+var sKXpH = f("TOKEN", &pUnit, nil, nil, kT, &eKXpH)
+var saFKB = f("RULES", &pUnit, nil, nil, kT, &eaFKB)
+var sgZJj = s(&igZJj, &mgZJj, nil, kM, &egZJj)
+var s1q2h = f("key", &iEH8t, nil, nil, ks, &e1q2h)
+var szC57 = f("value", &iXopC, nil, nil, ks, &ezC57)
+var sEH8t = s(&iEH8t, nil, nil, ks, &eEH8t)
+var sqdFr = s(&iqdFr, &mqdFr, nil, kT, &eqdFr)
+var s5kK0 = f("Rules", &i4IO9, &m4IO9, nil, kL, &e5kK0)
+var suCdV = s(&iuCdV, &muCdV, nil, kL, &euCdV)
+var sTjje = f("member", &iXopC, nil, nil, ks, &eTjje)
+var skkHP = s(&ikkHP, nil, &t4, ks, &ekkHP)
+var sfz1q = s(&ifz1q, nil, nil, ks, &efz1q)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var siZmE = s(&iiZmE, nil, nil, ks, &eiZmE)
+var sdqK5 = s(&idqK5, nil, nil, ks, &edqK5)
+var s5dPo = s(&i5dPo, nil, nil, kl, &e5dPo)
+var srBxz = s(&irBxz, &mrBxz, &t9, kT, &erBxz)
+var sYs1K = f("message", &iLdlk, nil, nil, ks, &eYs1K)
+var s8RhY = s(&i8RhY, &m8RhY, nil, kT, &e8RhY)
+var swHTZ = f("IdentityId", &iNgEp, nil, nil, ks, &ewHTZ)
+var sJ2eL = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eJ2eL)
+var sTcOc = s(&iTcOc, &mTcOc, nil, kL, &eTcOc)
+var sf8Is = f("member", &i8RhY, &m8RhY, nil, kT, &ef8Is)
+var smPXS = s(&imPXS, nil, nil, kz, &emPXS)
+var sWVW0 = s(&iWVW0, &mWVW0, nil, kT, &eWVW0)
+var sR1zG = f("IdentityPoolName", &i0pMm, nil, nil, ks, &eR1zG)
+var s6PjL = f("AllowUnauthenticatedIdentities", &iN3Rt, nil, nil, kz, &e6PjL)
+var saFLn = f("AllowClassicFlow", &iCEga, nil, nil, kz, &eaFLn)
+var sRdse = f("SupportedLoginProviders", &i4rNE, &m4rNE, nil, kM, &eRdse)
+var sdWxT = f("DeveloperProviderName", &iFAqY, nil, nil, ks, &edWxT)
+var szpQp = f("OpenIdConnectProviderARNs", &i6Djx, &m6Djx, nil, kL, &ezpQp)
+var swFmX = f("CognitoIdentityProviders", &iCJyA, &mCJyA, nil, kL, &ewFmX)
+var smh3j = f("SamlProviderARNs", &iuCdV, &muCdV, nil, kL, &emh3j)
+var sgysY = f("IdentityPoolTags", &iztgy, &mztgy, nil, kM, &egysY)
+var stCSp = s(&itCSp, &mtCSp, nil, kT, &etCSp)
+var stYWf = f("IdentityPoolId", &iBXzg, nil, nil, ks, &etYWf)
+var sUld4 = f("IdentityPoolName", &i0pMm, nil, nil, ks, &eUld4)
+var sx1Fo = f("AllowUnauthenticatedIdentities", &iN3Rt, nil, nil, kz, &ex1Fo)
+var sCh38 = f("AllowClassicFlow", &iCEga, nil, nil, kz, &eCh38)
+var sbtOb = f("SupportedLoginProviders", &i4rNE, &m4rNE, nil, kM, &ebtOb)
+var sBO1f = f("DeveloperProviderName", &iFAqY, nil, nil, ks, &eBO1f)
+var stlL0 = f("OpenIdConnectProviderARNs", &i6Djx, &m6Djx, nil, kL, &etlL0)
+var sw5sj = f("CognitoIdentityProviders", &iCJyA, &mCJyA, nil, kL, &ew5sj)
+var sEHkN = f("SamlProviderARNs", &iuCdV, &muCdV, nil, kL, &eEHkN)
+var sYL4y = f("IdentityPoolTags", &iztgy, &mztgy, nil, kM, &eYL4y)
+var sqJvF = s(&iqJvF, &mqJvF, nil, kT, &eqJvF)
+var sKQHz = f("IdentityIdsToDelete", &iyApW, &myApW, nil, kL, &eKQHz)
+var sFq2B = s(&iFq2B, &mFq2B, nil, kT, &eFq2B)
+var sYUHe = f("UnprocessedIdentityIds", &iTcOc, &mTcOc, nil, kL, &eYUHe)
+var siHJ6 = s(&iiHJ6, &miHJ6, nil, kT, &eiHJ6)
+var sA0id = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eA0id)
+var s7xOD = s(&i7xOD, &m7xOD, nil, kT, &e7xOD)
+var s1UyP = f("IdentityId", &iNgEp, nil, nil, ks, &e1UyP)
+var ssAOt = s(&isAOt, &msAOt, nil, kT, &esAOt)
+var s6TXP = f("IdentityPoolId", &iBXzg, nil, nil, ks, &e6TXP)
+var sbt8G = s(&ibt8G, &mbt8G, nil, kT, &ebt8G)
+var sKD0Q = f("IdentityId", &iNgEp, nil, nil, ks, &eKD0Q)
+var szKZy = f("Logins", &ixeSh, &mxeSh, nil, kM, &ezKZy)
+var sp474 = f("CustomRoleArn", &iXopC, nil, nil, ks, &ep474)
+var sggcA = s(&iggcA, &mggcA, nil, kT, &eggcA)
+var sBaie = f("IdentityId", &iNgEp, nil, nil, ks, &eBaie)
+var sWW7I = f("Credentials", &iC5T6, &mC5T6, nil, kT, &eWW7I)
+var s9f0V = s(&i9f0V, &m9f0V, nil, kT, &e9f0V)
+var sK4wT = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eK4wT)
+var sLI2A = s(&iLI2A, &mLI2A, nil, kT, &eLI2A)
+var szB5O = f("IdentityPoolId", &iBXzg, nil, nil, ks, &ezB5O)
+var sihH6 = f("Roles", &igZJj, &mgZJj, nil, kM, &eihH6)
+var sAwib = f("RoleMappings", &iDDss, &mDDss, nil, kM, &eAwib)
+var sawco = s(&iawco, &mawco, nil, kT, &eawco)
+var s057m = f("AccountId", &iB6R6, nil, nil, ks, &e057m)
+var s9pTe = f("IdentityPoolId", &iBXzg, nil, nil, ks, &e9pTe)
+var sSsBt = f("Logins", &ixeSh, &mxeSh, nil, kM, &eSsBt)
+var s4PHh = s(&i4PHh, &m4PHh, nil, kT, &e4PHh)
+var sYOt5 = f("IdentityId", &iNgEp, nil, nil, ks, &eYOt5)
+var sP6oT = s(&iP6oT, &mP6oT, nil, kT, &eP6oT)
+var sHkdS = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eHkdS)
+var sJMOW = f("IdentityId", &iNgEp, nil, nil, ks, &eJMOW)
+var s8rnq = f("Logins", &ixeSh, &mxeSh, nil, kM, &e8rnq)
+var suTJk = f("PrincipalTags", &iWazR, &mWazR, nil, kM, &euTJk)
+var saYEk = f("TokenDuration", &i5dPo, nil, nil, kl, &eaYEk)
+var sCkpJ = s(&iCkpJ, &mCkpJ, nil, kT, &eCkpJ)
+var sVJtC = f("IdentityId", &iNgEp, nil, nil, ks, &eVJtC)
+var sDJm4 = f("Token", &id1uT, nil, &t3, ks, &eDJm4)
+var sFKaf = s(&iFKaf, &mFKaf, nil, kT, &eFKaf)
+var sgrgr = f("IdentityId", &iNgEp, nil, nil, ks, &egrgr)
+var s1Q4S = f("Logins", &ixeSh, &mxeSh, nil, kM, &e1Q4S)
+var spoUi = s(&ipoUi, &mpoUi, nil, kT, &epoUi)
+var skt0I = f("IdentityId", &iNgEp, nil, nil, ks, &ekt0I)
+var sbfjj = f("Token", &id1uT, nil, &t3, ks, &ebfjj)
+var sehAX = s(&iehAX, &mehAX, nil, kT, &eehAX)
+var sL0nb = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eL0nb)
+var sVmz9 = f("IdentityProviderName", &iX5Fr, nil, nil, ks, &eVmz9)
+var szepC = s(&izepC, &mzepC, nil, kT, &ezepC)
+var s1Cl2 = f("IdentityPoolId", &iBXzg, nil, nil, ks, &e1Cl2)
+var skQSj = f("IdentityProviderName", &iX5Fr, nil, nil, ks, &ekQSj)
+var sgn5E = f("UseDefaults", &imPXS, nil, nil, kz, &egn5E)
+var s77by = f("PrincipalTags", &iWazR, &mWazR, nil, kM, &e77by)
+var sTW9E = s(&iTW9E, &mTW9E, nil, kT, &eTW9E)
+var s5Awf = f("IdentityPoolId", &iBXzg, nil, nil, ks, &e5Awf)
+var sx3MO = f("MaxResults", &ixD74, nil, nil, ki, &ex3MO)
+var sRhqU = f("NextToken", &ih206, nil, nil, ks, &eRhqU)
+var sVMse = f("HideDisabled", &iy89g, nil, nil, kz, &eVMse)
+var sMc8B = s(&iMc8B, &mMc8B, nil, kT, &eMc8B)
+var sKlWv = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eKlWv)
+var sW0CO = f("Identities", &ifyaq, &mfyaq, nil, kL, &eW0CO)
+var suSzo = f("NextToken", &ih206, nil, nil, ks, &euSzo)
+var s9RNM = s(&i9RNM, &m9RNM, nil, kT, &e9RNM)
+var stCSA = f("MaxResults", &ixD74, nil, nil, ki, &etCSA)
+var suL5g = f("NextToken", &ih206, nil, nil, ks, &euL5g)
+var spQNh = s(&ipQNh, &mpQNh, nil, kT, &epQNh)
+var sGpOK = f("IdentityPools", &iinrv, &minrv, nil, kL, &eGpOK)
+var sGKtv = f("NextToken", &ih206, nil, nil, ks, &eGKtv)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &iXopC, nil, nil, ks, &ee0xn)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &iztgy, &mztgy, nil, kM, &eXaSM)
+var sXGGI = s(&iXGGI, &mXGGI, nil, kT, &eXGGI)
+var swJBo = f("IdentityPoolId", &iBXzg, nil, nil, ks, &ewJBo)
+var sgVHG = f("IdentityId", &iNgEp, nil, nil, ks, &egVHG)
+var sY49M = f("DeveloperUserIdentifier", &ima4E, nil, nil, ks, &eY49M)
+var sfaqR = f("MaxResults", &ixD74, nil, nil, ki, &efaqR)
+var sRUzw = f("NextToken", &ih206, nil, nil, ks, &eRUzw)
+var sPkZf = s(&iPkZf, &mPkZf, nil, kT, &ePkZf)
+var sZJBi = f("IdentityId", &iNgEp, nil, nil, ks, &eZJBi)
+var syFkD = f("DeveloperUserIdentifierList", &imM40, &mmM40, nil, kL, &eyFkD)
+var sNrjM = f("NextToken", &ih206, nil, nil, ks, &eNrjM)
+var shZy3 = s(&ihZy3, &mhZy3, nil, kT, &ehZy3)
+var s6OMI = f("SourceUserIdentifier", &ima4E, nil, nil, ks, &e6OMI)
+var svY6K = f("DestinationUserIdentifier", &ima4E, nil, nil, ks, &evY6K)
+var sa6zb = f("DeveloperProviderName", &iFAqY, nil, nil, ks, &ea6zb)
+var s3E0C = f("IdentityPoolId", &iBXzg, nil, nil, ks, &e3E0C)
+var saBq5 = s(&iaBq5, &maBq5, nil, kT, &eaBq5)
+var sCuAL = f("IdentityId", &iNgEp, nil, nil, ks, &eCuAL)
+var sDgml = s(&iDgml, &mDgml, nil, kT, &eDgml)
+var su0up = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eu0up)
+var sYKlj = f("Roles", &igZJj, &mgZJj, nil, kM, &eYKlj)
+var soy6K = f("RoleMappings", &iDDss, &mDDss, nil, kM, &eoy6K)
+var suVNf = s(&iuVNf, &muVNf, nil, kT, &euVNf)
+var sQMm2 = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eQMm2)
+var skoYX = f("IdentityProviderName", &iX5Fr, nil, nil, ks, &ekoYX)
+var sLVfn = f("UseDefaults", &imPXS, nil, nil, kz, &eLVfn)
+var s2K1s = f("PrincipalTags", &iWazR, &mWazR, nil, kM, &e2K1s)
+var skvO4 = s(&ikvO4, &mkvO4, nil, kT, &ekvO4)
+var sSMIi = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eSMIi)
+var s8f2G = f("IdentityProviderName", &iX5Fr, nil, nil, ks, &e8f2G)
+var sJHat = f("UseDefaults", &imPXS, nil, nil, kz, &eJHat)
+var sy0wI = f("PrincipalTags", &iWazR, &mWazR, nil, kM, &ey0wI)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &iXopC, nil, nil, ks, &e1qS3)
+var sKSNS = f("Tags", &iztgy, &mztgy, nil, kM, &eKSNS)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sQZkw = s(&iQZkw, &mQZkw, nil, kT, &eQZkw)
+var suWfA = f("IdentityId", &iNgEp, nil, nil, ks, &euWfA)
+var ss7pF = f("IdentityPoolId", &iBXzg, nil, nil, ks, &es7pF)
+var sqgu0 = f("DeveloperProviderName", &iFAqY, nil, nil, ks, &eqgu0)
+var s3Zo2 = f("DeveloperUserIdentifier", &ima4E, nil, nil, ks, &e3Zo2)
+var sGyN9 = s(&iGyN9, &mGyN9, nil, kT, &eGyN9)
+var sWGCW = f("IdentityId", &iNgEp, nil, nil, ks, &eWGCW)
+var sztDz = f("Logins", &ixeSh, &mxeSh, nil, kM, &eztDz)
+var sEEJU = f("LoginsToRemove", &iGwwF, &mGwwF, nil, kL, &eEEJU)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &iXopC, nil, nil, ks, &esuQ9)
+var s6zNB = f("TagKeys", &i3rn3, &m3rn3, nil, kL, &e6zNB)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CreateIdentityPool = &s6mJ2
+
+var DeleteIdentities = &s3nrb
+
+var DeleteIdentityPool = &sjlUR
+
+var DescribeIdentity = &s7E35
+
+var DescribeIdentityPool = &sbnr5
+
+var GetCredentialsForIdentity = &szso4
+
+var GetId = &sDQFk
+
+var GetIdentityPoolRoles = &sTxfW
+
+var GetOpenIdToken = &sx4x8
+
+var GetOpenIdTokenForDeveloperIdentity = &stQJ6
+
+var GetPrincipalTagAttributeMap = &sE0mJ
+
+var ListIdentities = &sIgc0
+
+var ListIdentityPools = &sRKl2
+
+var ListTagsForResource = &sM9Sf
+
+var LookupDeveloperIdentity = &sb0v8
+
+var MergeDeveloperIdentities = &sD2YG
+
+var SetIdentityPoolRoles = &sYlbl
+
+var SetPrincipalTagAttributeMap = &sqP82
+
+var TagResource = &sTF9d
+
+var UnlinkDeveloperIdentity = &sIvoW
+
+var UnlinkIdentity = &smW1W
+
+var UntagResource = &sdZFM
+
+var UpdateIdentityPool = &szdoY
+
+var _AWSCognitoIdentityService = &sEdEx
+
+var _AccessKeyString = &sCssO
+
+var _AccountId = &sB6R6
+
+var AmbiguousRoleResolutionType = &skWSb
+var AmbiguousRoleResolutionType_AUTHENTICATED_ROLE = &sydyp
+var AmbiguousRoleResolutionType_DENY = &s4OKB
+
+var _ARNString = &sXopC
+
+var _ClaimName = &s6ScG
+
+var _ClaimValue = &swfVl
+
+var _ClassicFlow = &sCEga
+
+var CognitoIdentityProvider = &sEnjQ
+var CognitoIdentityProvider_ProviderName = &scOJo
+var CognitoIdentityProvider_ClientId = &swF0i
+var CognitoIdentityProvider_ServerSideTokenCheck = &sTsKf
+
+var _CognitoIdentityProviderClientId = &spiSW
+
+var _CognitoIdentityProviderList = &sCJyA
+var _CognitoIdentityProviderList_member = &s8aiQ
+
+var _CognitoIdentityProviderName = &s8pWe
+
+var _CognitoIdentityProviderTokenCheck = &sUokQ
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var Credentials = &sC5T6
+var Credentials_AccessKeyId = &svZVe
+var Credentials_SecretKey = &s53yg
+var Credentials_SessionToken = &siFkh
+var Credentials_Expiration = &sNEgl
+
+var _DateType = &srPZ3
+
+var _DeveloperProviderName = &sFAqY
+
+var DeveloperUserAlreadyRegisteredException = &stnZK
+var DeveloperUserAlreadyRegisteredException_message = &scoNh
+
+var _DeveloperUserIdentifier = &sma4E
+
+var _DeveloperUserIdentifierList = &smM40
+var _DeveloperUserIdentifierList_member = &shO0Q
+
+var ErrorCode = &sqfQd
+var ErrorCode_ACCESS_DENIED = &sQVwE
+var ErrorCode_INTERNAL_SERVER_ERROR = &sZBZU
+
+var ExternalServiceException = &sDA9p
+var ExternalServiceException_message = &sOdmm
+
+var _HideDisabled = &sy89g
+
+var _IdentitiesList = &sfyaq
+var _IdentitiesList_member = &sg2YK
+
+var IdentityDescription = &sQZUv
+var IdentityDescription_IdentityId = &sZGxi
+var IdentityDescription_Logins = &sek3z
+var IdentityDescription_CreationDate = &sOLjy
+var IdentityDescription_LastModifiedDate = &sGb3S
+
+var _IdentityId = &sNgEp
+
+var _IdentityIdList = &syApW
+var _IdentityIdList_member = &sAK7M
+
+var _IdentityPoolId = &sBXzg
+
+var _IdentityPoolName = &s0pMm
+
+var IdentityPoolShortDescription = &seXUf
+var IdentityPoolShortDescription_IdentityPoolId = &sG8EF
+var IdentityPoolShortDescription_IdentityPoolName = &shJIl
+
+var _IdentityPoolsList = &sinrv
+var _IdentityPoolsList_member = &spMyU
+
+var _IdentityPoolTagsListType = &s3rn3
+var _IdentityPoolTagsListType_member = &siq3s
+
+var _IdentityPoolTagsType = &sztgy
+var _IdentityPoolTagsType_key = &sqHDN
+var _IdentityPoolTagsType_value = &ss2XF
+
+var _IdentityPoolUnauthenticated = &sN3Rt
+
+var _IdentityProviderId = &sonIA
+
+var _IdentityProviderName = &sX5Fr
+
+var _IdentityProviders = &s4rNE
+var _IdentityProviders_key = &smGmt
+var _IdentityProviders_value = &sFSur
+
+var _IdentityProviderToken = &sAXXG
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_message = &sDNYb
+
+var InvalidIdentityPoolConfigurationException = &siJ4m
+var InvalidIdentityPoolConfigurationException_message = &s5xVb
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LoginsList = &sGwwF
+var _LoginsList_member = &sMxVD
+
+var _LoginsMap = &sxeSh
+var _LoginsMap_key = &sBmZQ
+var _LoginsMap_value = &spJfR
+
+var MappingRule = &sF6c8
+var MappingRule_Claim = &sa3yI
+var MappingRule_MatchType = &skDA9
+var MappingRule_Value = &s7vLF
+var MappingRule_RoleARN = &sBd9j
+
+var MappingRuleMatchType = &sSMrK
+var MappingRuleMatchType_EQUALS = &s0DBI
+var MappingRuleMatchType_CONTAINS = &sZHec
+var MappingRuleMatchType_STARTS_WITH = &s0ilD
+var MappingRuleMatchType_NOT_EQUAL = &sOi5j
+
+var _MappingRulesList = &s4IO9
+var _MappingRulesList_member = &svzcK
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_message = &sgaRT
+
+var _OIDCProviderList = &s6Djx
+var _OIDCProviderList_member = &s3LIZ
+
+var _OIDCToken = &sd1uT
+
+var _PaginationKey = &sh206
+
+var _PrincipalTagID = &shPlw
+
+var _PrincipalTags = &sWazR
+var _PrincipalTags_key = &sKEsf
+var _PrincipalTags_value = &s7ruH
+
+var _PrincipalTagValue = &sL7mV
+
+var _QueryLimit = &sxD74
+
+var ResourceConflictException = &saY7k
+var ResourceConflictException_message = &sFElH
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RoleMapping = &sLlPj
+var RoleMapping_Type = &sMdmg
+var RoleMapping_AmbiguousRoleResolution = &sccZB
+var RoleMapping_RulesConfiguration = &sVnO2
+
+var _RoleMappingMap = &sDDss
+var _RoleMappingMap_key = &s43pg
+var _RoleMappingMap_value = &siQvo
+
+var RoleMappingType = &sUuCJ
+var RoleMappingType_TOKEN = &sKXpH
+var RoleMappingType_RULES = &saFKB
+
+var _RolesMap = &sgZJj
+var _RolesMap_key = &s1q2h
+var _RolesMap_value = &szC57
+
+var _RoleType = &sEH8t
+
+var RulesConfigurationType = &sqdFr
+var RulesConfigurationType_Rules = &s5kK0
+
+var _SAMLProviderList = &suCdV
+var _SAMLProviderList_member = &sTjje
+
+var _SecretKeyString = &skkHP
+
+var _SessionTokenString = &sfz1q
+
+var _String = &sLdlk
+
+var _TagKeysType = &siZmE
+
+var _TagValueType = &sdqK5
+
+var _TokenDuration = &s5dPo
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var UnprocessedIdentityId = &s8RhY
+var UnprocessedIdentityId_IdentityId = &swHTZ
+var UnprocessedIdentityId_ErrorCode = &sJ2eL
+
+var _UnprocessedIdentityIdList = &sTcOc
+var _UnprocessedIdentityIdList_member = &sf8Is
+
+var _UseDefaults = &smPXS
+
+var CreateIdentityPoolInput = &sWVW0
+var CreateIdentityPoolInput_IdentityPoolName = &sR1zG
+var CreateIdentityPoolInput_AllowUnauthenticatedIdentities = &s6PjL
+var CreateIdentityPoolInput_AllowClassicFlow = &saFLn
+var CreateIdentityPoolInput_SupportedLoginProviders = &sRdse
+var CreateIdentityPoolInput_DeveloperProviderName = &sdWxT
+var CreateIdentityPoolInput_OpenIdConnectProviderARNs = &szpQp
+var CreateIdentityPoolInput_CognitoIdentityProviders = &swFmX
+var CreateIdentityPoolInput_SamlProviderARNs = &smh3j
+var CreateIdentityPoolInput_IdentityPoolTags = &sgysY
+
+var IdentityPool = &stCSp
+var IdentityPool_IdentityPoolId = &stYWf
+var IdentityPool_IdentityPoolName = &sUld4
+var IdentityPool_AllowUnauthenticatedIdentities = &sx1Fo
+var IdentityPool_AllowClassicFlow = &sCh38
+var IdentityPool_SupportedLoginProviders = &sbtOb
+var IdentityPool_DeveloperProviderName = &sBO1f
+var IdentityPool_OpenIdConnectProviderARNs = &stlL0
+var IdentityPool_CognitoIdentityProviders = &sw5sj
+var IdentityPool_SamlProviderARNs = &sEHkN
+var IdentityPool_IdentityPoolTags = &sYL4y
+
+var DeleteIdentitiesInput = &sqJvF
+var DeleteIdentitiesInput_IdentityIdsToDelete = &sKQHz
+
+var DeleteIdentitiesResponse = &sFq2B
+var DeleteIdentitiesResponse_UnprocessedIdentityIds = &sYUHe
+
+var DeleteIdentityPoolInput = &siHJ6
+var DeleteIdentityPoolInput_IdentityPoolId = &sA0id
+
+var DescribeIdentityInput = &s7xOD
+var DescribeIdentityInput_IdentityId = &s1UyP
+
+var DescribeIdentityPoolInput = &ssAOt
+var DescribeIdentityPoolInput_IdentityPoolId = &s6TXP
+
+var GetCredentialsForIdentityInput = &sbt8G
+var GetCredentialsForIdentityInput_IdentityId = &sKD0Q
+var GetCredentialsForIdentityInput_Logins = &szKZy
+var GetCredentialsForIdentityInput_CustomRoleArn = &sp474
+
+var GetCredentialsForIdentityResponse = &sggcA
+var GetCredentialsForIdentityResponse_IdentityId = &sBaie
+var GetCredentialsForIdentityResponse_Credentials = &sWW7I
+
+var GetIdentityPoolRolesInput = &s9f0V
+var GetIdentityPoolRolesInput_IdentityPoolId = &sK4wT
+
+var GetIdentityPoolRolesResponse = &sLI2A
+var GetIdentityPoolRolesResponse_IdentityPoolId = &szB5O
+var GetIdentityPoolRolesResponse_Roles = &sihH6
+var GetIdentityPoolRolesResponse_RoleMappings = &sAwib
+
+var GetIdInput = &sawco
+var GetIdInput_AccountId = &s057m
+var GetIdInput_IdentityPoolId = &s9pTe
+var GetIdInput_Logins = &sSsBt
+
+var GetIdResponse = &s4PHh
+var GetIdResponse_IdentityId = &sYOt5
+
+var GetOpenIdTokenForDeveloperIdentityInput = &sP6oT
+var GetOpenIdTokenForDeveloperIdentityInput_IdentityPoolId = &sHkdS
+var GetOpenIdTokenForDeveloperIdentityInput_IdentityId = &sJMOW
+var GetOpenIdTokenForDeveloperIdentityInput_Logins = &s8rnq
+var GetOpenIdTokenForDeveloperIdentityInput_PrincipalTags = &suTJk
+var GetOpenIdTokenForDeveloperIdentityInput_TokenDuration = &saYEk
+
+var GetOpenIdTokenForDeveloperIdentityResponse = &sCkpJ
+var GetOpenIdTokenForDeveloperIdentityResponse_IdentityId = &sVJtC
+var GetOpenIdTokenForDeveloperIdentityResponse_Token = &sDJm4
+
+var GetOpenIdTokenInput = &sFKaf
+var GetOpenIdTokenInput_IdentityId = &sgrgr
+var GetOpenIdTokenInput_Logins = &s1Q4S
+
+var GetOpenIdTokenResponse = &spoUi
+var GetOpenIdTokenResponse_IdentityId = &skt0I
+var GetOpenIdTokenResponse_Token = &sbfjj
+
+var GetPrincipalTagAttributeMapInput = &sehAX
+var GetPrincipalTagAttributeMapInput_IdentityPoolId = &sL0nb
+var GetPrincipalTagAttributeMapInput_IdentityProviderName = &sVmz9
+
+var GetPrincipalTagAttributeMapResponse = &szepC
+var GetPrincipalTagAttributeMapResponse_IdentityPoolId = &s1Cl2
+var GetPrincipalTagAttributeMapResponse_IdentityProviderName = &skQSj
+var GetPrincipalTagAttributeMapResponse_UseDefaults = &sgn5E
+var GetPrincipalTagAttributeMapResponse_PrincipalTags = &s77by
+
+var ListIdentitiesInput = &sTW9E
+var ListIdentitiesInput_IdentityPoolId = &s5Awf
+var ListIdentitiesInput_MaxResults = &sx3MO
+var ListIdentitiesInput_NextToken = &sRhqU
+var ListIdentitiesInput_HideDisabled = &sVMse
+
+var ListIdentitiesResponse = &sMc8B
+var ListIdentitiesResponse_IdentityPoolId = &sKlWv
+var ListIdentitiesResponse_Identities = &sW0CO
+var ListIdentitiesResponse_NextToken = &suSzo
+
+var ListIdentityPoolsInput = &s9RNM
+var ListIdentityPoolsInput_MaxResults = &stCSA
+var ListIdentityPoolsInput_NextToken = &suL5g
+
+var ListIdentityPoolsResponse = &spQNh
+var ListIdentityPoolsResponse_IdentityPools = &sGpOK
+var ListIdentityPoolsResponse_NextToken = &sGKtv
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var LookupDeveloperIdentityInput = &sXGGI
+var LookupDeveloperIdentityInput_IdentityPoolId = &swJBo
+var LookupDeveloperIdentityInput_IdentityId = &sgVHG
+var LookupDeveloperIdentityInput_DeveloperUserIdentifier = &sY49M
+var LookupDeveloperIdentityInput_MaxResults = &sfaqR
+var LookupDeveloperIdentityInput_NextToken = &sRUzw
+
+var LookupDeveloperIdentityResponse = &sPkZf
+var LookupDeveloperIdentityResponse_IdentityId = &sZJBi
+var LookupDeveloperIdentityResponse_DeveloperUserIdentifierList = &syFkD
+var LookupDeveloperIdentityResponse_NextToken = &sNrjM
+
+var MergeDeveloperIdentitiesInput = &shZy3
+var MergeDeveloperIdentitiesInput_SourceUserIdentifier = &s6OMI
+var MergeDeveloperIdentitiesInput_DestinationUserIdentifier = &svY6K
+var MergeDeveloperIdentitiesInput_DeveloperProviderName = &sa6zb
+var MergeDeveloperIdentitiesInput_IdentityPoolId = &s3E0C
+
+var MergeDeveloperIdentitiesResponse = &saBq5
+var MergeDeveloperIdentitiesResponse_IdentityId = &sCuAL
+
+var SetIdentityPoolRolesInput = &sDgml
+var SetIdentityPoolRolesInput_IdentityPoolId = &su0up
+var SetIdentityPoolRolesInput_Roles = &sYKlj
+var SetIdentityPoolRolesInput_RoleMappings = &soy6K
+
+var SetPrincipalTagAttributeMapInput = &suVNf
+var SetPrincipalTagAttributeMapInput_IdentityPoolId = &sQMm2
+var SetPrincipalTagAttributeMapInput_IdentityProviderName = &skoYX
+var SetPrincipalTagAttributeMapInput_UseDefaults = &sLVfn
+var SetPrincipalTagAttributeMapInput_PrincipalTags = &s2K1s
+
+var SetPrincipalTagAttributeMapResponse = &skvO4
+var SetPrincipalTagAttributeMapResponse_IdentityPoolId = &sSMIi
+var SetPrincipalTagAttributeMapResponse_IdentityProviderName = &s8f2G
+var SetPrincipalTagAttributeMapResponse_UseDefaults = &sJHat
+var SetPrincipalTagAttributeMapResponse_PrincipalTags = &sy0wI
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceResponse = &suaLD
+
+var UnlinkDeveloperIdentityInput = &sQZkw
+var UnlinkDeveloperIdentityInput_IdentityId = &suWfA
+var UnlinkDeveloperIdentityInput_IdentityPoolId = &ss7pF
+var UnlinkDeveloperIdentityInput_DeveloperProviderName = &sqgu0
+var UnlinkDeveloperIdentityInput_DeveloperUserIdentifier = &s3Zo2
+
+var UnlinkIdentityInput = &sGyN9
+var UnlinkIdentityInput_IdentityId = &sWGCW
+var UnlinkIdentityInput_Logins = &sztDz
+var UnlinkIdentityInput_LoginsToRemove = &sEEJU
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceResponse = &sR4oi
+
+var AWSCognitoIdentityService = &smithy.ServiceSchema{Schema: &sEdEx, Version: "2014-06-30"}

@@ -29,7 +29,8 @@ func (c *Client) ListRuleGroups(ctx context.Context, params *ListRuleGroupsInput
 type ListRuleGroupsInput struct {
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -102,7 +103,9 @@ func (v *ListRuleGroupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextMarker != nil {
 		s.WriteString(schemas.ListRuleGroupsResponse_NextMarker, *v.NextMarker)
 	}
-	serializeRuleGroupSummaries(s, schemas.ListRuleGroupsResponse_RuleGroups, v.RuleGroups)
+	if v.RuleGroups != nil {
+		serializeRuleGroupSummaries(s, schemas.ListRuleGroupsResponse_RuleGroups, v.RuleGroups)
+	}
 }
 func (v *ListRuleGroupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListRuleGroupsResponse, func(s *smithy.Schema) error {

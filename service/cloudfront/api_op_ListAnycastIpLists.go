@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,21 @@ type ListAnycastIpListsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAnycastIpListsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAnycastIpListsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAnycastIpListsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListAnycastIpListsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListAnycastIpListsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListAnycastIpListsOutput struct {
 
 	// Root level tag for the AnycastIpLists parameters.
@@ -50,13 +67,34 @@ type ListAnycastIpListsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAnycastIpListsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAnycastIpListsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAnycastIpListsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpLists != nil {
+		s.WriteStruct(schemas.ListAnycastIpListsResult_AnycastIpLists)
+		v.AnycastIpLists.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListAnycastIpListsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListAnycastIpListsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListAnycastIpListsResult_AnycastIpLists:
+			v.AnycastIpLists = &types.AnycastIpListCollection{}
+			return v.AnycastIpLists.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAnycastIpListsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListAnycastIpLists{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAnycastIpLists, schemas.ListAnycastIpListsRequest, schemas.ListAnycastIpListsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListAnycastIpLists{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAnycastIpLists, schemas.ListAnycastIpListsRequest, schemas.ListAnycastIpListsResult), output: &ListAnycastIpListsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -133,6 +133,116 @@ func TestCheckResponseSnapshot_AddAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AddCandidate(t *testing.T) {
+	want := &AddCandidateOutput{
+		CandidateId: ptr.String("__CandidateId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AddCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AddCandidate(context.Background(), &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AddCandidate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AddInferenceGateway(t *testing.T) {
+	want := &AddInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+		Gateway: &types.GlobalInferenceGatewayMember{
+			Name:       ptr.String("__Name__"),
+			Namespace:  ptr.String("__Namespace__"),
+			ClusterArn: ptr.String("__ClusterArn__"),
+		},
+		Status: types.GlobalInferenceGatewayMemberStatus("ADDING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AddInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AddInferenceGateway(context.Background(), &AddInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AddInferenceGateway.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AddTags(t *testing.T) {
 	want := &AddTagsOutput{
 		Tags: []types.Tag{
@@ -878,9 +988,13 @@ func TestCheckResponseSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -899,6 +1013,44 @@ func TestCheckResponseSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -2278,6 +2430,11 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -2411,6 +2568,11 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -2620,6 +2782,12 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 		NodeRecovery: types.ClusterNodeRecovery("Automatic"),
@@ -2639,6 +2807,43 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateCluster.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateClusterExtension(t *testing.T) {
+	want := &CreateClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateClusterExtension.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateClusterExtension(context.Background(), &CreateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionName:       ptr.String("__ExtensionName__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateClusterExtension.response", err)
 	}
 }
 
@@ -3411,6 +3616,10 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -3937,6 +4146,20 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -3992,6 +4215,20 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 				CapacityReservationConfig: &types.ProductionVariantCapacityReservationConfig{
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -4145,6 +4382,20 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -4201,6 +4452,20 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -4219,6 +4484,16 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	})
 	if err != nil {
@@ -4416,6 +4691,85 @@ func TestCheckResponseSnapshot_CreateFlowDefinition(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateFlowDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateGlobalInferenceGateway(t *testing.T) {
+	want := &CreateGlobalInferenceGatewayOutput{
+		Arn:              ptr.String("__Arn__"),
+		Id:               ptr.String("__Id__"),
+		Name:             ptr.String("__Name__"),
+		Status:           types.GlobalInferenceGatewayStatus("CREATING"),
+		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		Gateways: []types.GlobalInferenceGatewayMember{
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateGlobalInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateGlobalInferenceGateway(context.Background(), &CreateGlobalInferenceGatewayInput{
+		Name: ptr.String("__Name__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+		Gateways: []types.GlobalInferenceGatewayMember{
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateGlobalInferenceGateway.response", err)
 	}
 }
 
@@ -5636,6 +5990,7 @@ func TestCheckResponseSnapshot_CreateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -5681,6 +6036,7 @@ func TestCheckResponseSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -5725,6 +6081,7 @@ func TestCheckResponseSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -6038,6 +6395,98 @@ func TestCheckResponseSnapshot_CreateInferenceRecommendationsJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateInferenceRouter(t *testing.T) {
+	want := &CreateInferenceRouterOutput{
+		InferenceRouterArn: ptr.String("__InferenceRouterArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateInferenceRouter.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateInferenceRouter(context.Background(), &CreateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateInferenceRouter.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateJob(t *testing.T) {
 	want := &CreateJobOutput{
 		JobArn: ptr.String("__JobArn__"),
@@ -6181,6 +6630,58 @@ func TestCheckResponseSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateLeaderboard(t *testing.T) {
+	want := &CreateLeaderboardOutput{
+		Arn: ptr.String("__Arn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLeaderboard(context.Background(), &CreateLeaderboardInput{
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLeaderboard.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateMlflowApp(t *testing.T) {
 	want := &CreateMlflowAppOutput{
 		Arn: ptr.String("__Arn__"),
@@ -6194,10 +6695,14 @@ func TestCheckResponseSnapshot_CreateMlflowApp(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateMlflowApp(context.Background(), &CreateMlflowAppInput{
-		Name:                         ptr.String("__Name__"),
-		ArtifactStoreUri:             ptr.String("__ArtifactStoreUri__"),
-		RoleArn:                      ptr.String("__RoleArn__"),
-		KmsKeyId:                     ptr.String("__KmsKeyId__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		ModelRegistrationMode:        types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		WeeklyMaintenanceWindowStart: ptr.String("__WeeklyMaintenanceWindowStart__"),
 		AccountDefaultStatus:         types.AccountDefaultStatus("ENABLED"),
@@ -6889,6 +7394,60 @@ func TestCheckResponseSnapshot_CreateModelExplainabilityJobDefinition(t *testing
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateModelExplainabilityJobDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	want := &CreateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateModelMonitorConfig(context.Background(), &CreateModelMonitorConfigInput{
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateModelMonitorConfig.response", err)
 	}
 }
 
@@ -8353,6 +8912,9 @@ func TestCheckResponseSnapshot_CreatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -8441,6 +9003,10 @@ func TestCheckResponseSnapshot_CreatePipeline(t *testing.T) {
 		},
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	})
 	if err != nil {
@@ -8827,6 +9393,14 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 					},
 				},
 			},
+		},
+		ProjectConfig: &types.ProjectConfig{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
 		},
 	})
 	if err != nil {
@@ -9362,6 +9936,20 @@ func TestCheckResponseSnapshot_CreateTrainingJob(t *testing.T) {
 			ModelPackageGroupArn:  ptr.String("__ModelPackageGroupArn__"),
 			SourceModelPackageArn: ptr.String("__SourceModelPackageArn__"),
 		},
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -9403,6 +9991,65 @@ func TestCheckResponseSnapshot_CreateTrainingPlan(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateTrainingPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateTrainingSession(t *testing.T) {
+	want := &CreateTrainingSessionOutput{
+		TrainingSessionArn: ptr.String("__TrainingSessionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateTrainingSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateTrainingSession(context.Background(), &CreateTrainingSessionInput{
+		TrainingSessionName:  ptr.String("__TrainingSessionName__"),
+		ModelPackageGroupArn: ptr.String("__ModelPackageGroupArn__"),
+		LoraConfig: &types.LoraConfig{
+			Rank:  ptr.Int32(1),
+			Alpha: ptr.Int32(1),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		VpcConfig: &types.VpcConfig{
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Subnets: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ModelConfig: &types.TrainingSessionModelConfig{
+			BaseModelArn: ptr.String("__BaseModelArn__"),
+			AcceptEula:   ptr.Bool(true),
+		},
+		OutputConfig: &types.TrainingSessionOutputConfig{
+			S3Location: &types.TrainingSessionS3Location{
+				Path:      ptr.String("__Path__"),
+				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateTrainingSession.response", err)
 	}
 }
 
@@ -9898,6 +10545,10 @@ func TestCheckResponseSnapshot_CreateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -10273,6 +10924,28 @@ func TestCheckResponseSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteCandidate(t *testing.T) {
+	want := &DeleteCandidateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteCandidate(context.Background(), &DeleteCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCandidate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteCluster(t *testing.T) {
 	want := &DeleteClusterOutput{
 		ClusterArn: ptr.String("__ClusterArn__"),
@@ -10293,6 +10966,30 @@ func TestCheckResponseSnapshot_DeleteCluster(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCluster.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteClusterExtension(t *testing.T) {
+	want := &DeleteClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteClusterExtension.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteClusterExtension(context.Background(), &DeleteClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteClusterExtension.response", err)
 	}
 }
 
@@ -10554,6 +11251,27 @@ func TestCheckResponseSnapshot_DeleteEndpointConfig(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteEndpointPolicy(t *testing.T) {
+	want := &DeleteEndpointPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteEndpointPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteEndpointPolicy(context.Background(), &DeleteEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteEndpointPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteExperiment(t *testing.T) {
 	want := &DeleteExperimentOutput{
 		ExperimentArn: ptr.String("__ExperimentArn__"),
@@ -10616,6 +11334,31 @@ func TestCheckResponseSnapshot_DeleteFlowDefinition(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteFlowDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteGlobalInferenceGateway(t *testing.T) {
+	want := &DeleteGlobalInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteGlobalInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteGlobalInferenceGateway(context.Background(), &DeleteGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteGlobalInferenceGateway.response", err)
 	}
 }
 
@@ -10817,6 +11560,27 @@ func TestCheckResponseSnapshot_DeleteInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteInferenceRouter(t *testing.T) {
+	want := &DeleteInferenceRouterOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteInferenceRouter.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteInferenceRouter(context.Background(), &DeleteInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteInferenceRouter.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteJob(t *testing.T) {
 	want := &DeleteJobOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteJob.response")
@@ -10836,6 +11600,27 @@ func TestCheckResponseSnapshot_DeleteJob(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteLeaderboard(t *testing.T) {
+	want := &DeleteLeaderboardOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteLeaderboard(context.Background(), &DeleteLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLeaderboard.response", err)
 	}
 }
 
@@ -10966,6 +11751,27 @@ func TestCheckResponseSnapshot_DeleteModelExplainabilityJobDefinition(t *testing
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteModelExplainabilityJobDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	want := &DeleteModelMonitorConfigOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteModelMonitorConfig(context.Background(), &DeleteModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteModelMonitorConfig.response", err)
 	}
 }
 
@@ -11316,6 +12122,27 @@ func TestCheckResponseSnapshot_DeleteTrainingJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteTrainingSession(t *testing.T) {
+	want := &DeleteTrainingSessionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteTrainingSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteTrainingSession(context.Background(), &DeleteTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTrainingSession.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteTrial(t *testing.T) {
 	want := &DeleteTrialOutput{
 		TrialArn: ptr.String("__TrialArn__"),
@@ -11567,9 +12394,13 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -11625,6 +12456,9 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						"key0": "__Value__",
 					},
 					MinCpuMemoryRequiredInMb: ptr.Int32(1),
+					RoutingConfig: &types.AIRecommendationRoutingConfig{
+						RoutingStrategy: types.AIRecommendationRoutingStrategy("LEAST_OUTSTANDING_REQUESTS"),
+					},
 				},
 				AIBenchmarkJobArn: ptr.String("__AIBenchmarkJobArn__"),
 				ExpectedPerformance: []types.AIRecommendationPerformanceMetric{
@@ -11660,6 +12494,40 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						{
 							AdapterId: ptr.String("__AdapterId__"),
 							S3Uri:     ptr.String("__S3Uri__"),
+						},
+					},
+				},
+				TargetEvaluations: []types.AIRecommendationTargetEvaluation{
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+				},
+				EstimatedCost: &types.AIRecommendationEstimatedCost{
+					HourlyPrice:          ptr.Float64(1.0),
+					CostPerMillionTokens: ptr.Float64(1.0),
+					Currency:             types.AIRecommendationCurrency("USD"),
+					PriceSource: &types.AIRecommendationPriceSource{
+						ServiceCode: ptr.String("__ServiceCode__"),
+						Filters: []types.AIRecommendationPriceFilter{
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
 						},
 					},
 				},
@@ -11715,6 +12583,9 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						"key0": "__Value__",
 					},
 					MinCpuMemoryRequiredInMb: ptr.Int32(1),
+					RoutingConfig: &types.AIRecommendationRoutingConfig{
+						RoutingStrategy: types.AIRecommendationRoutingStrategy("LEAST_OUTSTANDING_REQUESTS"),
+					},
 				},
 				AIBenchmarkJobArn: ptr.String("__AIBenchmarkJobArn__"),
 				ExpectedPerformance: []types.AIRecommendationPerformanceMetric{
@@ -11753,6 +12624,40 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						},
 					},
 				},
+				TargetEvaluations: []types.AIRecommendationTargetEvaluation{
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+				},
+				EstimatedCost: &types.AIRecommendationEstimatedCost{
+					HourlyPrice:          ptr.Float64(1.0),
+					CostPerMillionTokens: ptr.Float64(1.0),
+					Currency:             types.AIRecommendationCurrency("USD"),
+					PriceSource: &types.AIRecommendationPriceSource{
+						ServiceCode: ptr.String("__ServiceCode__"),
+						Filters: []types.AIRecommendationPriceFilter{
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
 			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
@@ -11766,6 +12671,44 @@ func TestCheckResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -13304,6 +14247,41 @@ func TestCheckResponseSnapshot_DescribeAutoMLJobV2(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeCapacityReservation(t *testing.T) {
+	want := &DescribeCapacityReservationOutput{
+		CapacityReservation: &types.CapacityReservationDetail{
+			SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+			SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+			Owner:                    ptr.String("__Owner__"),
+			Status:                   types.CapacityReservationStatus("Scheduled"),
+			InstanceType:             ptr.String("__InstanceType__"),
+			AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+			TotalInstanceCount:       ptr.Int32(1),
+			StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeCapacityReservation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeCapacityReservation(context.Background(), &DescribeCapacityReservationInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeCapacityReservation.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeCluster(t *testing.T) {
 	want := &DescribeClusterOutput{
 		ClusterArn:     ptr.String("__ClusterArn__"),
@@ -13432,6 +14410,11 @@ func TestCheckResponseSnapshot_DescribeCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				CurrentImageId:             ptr.String("__CurrentImageId__"),
@@ -13632,6 +14615,11 @@ func TestCheckResponseSnapshot_DescribeCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				CurrentImageId:             ptr.String("__CurrentImageId__"),
@@ -13889,6 +14877,12 @@ func TestCheckResponseSnapshot_DescribeCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 		TieredStorageConfig: &types.ClusterTieredStorageConfig{
@@ -13948,6 +14942,7 @@ func TestCheckResponseSnapshot_DescribeClusterEvent(t *testing.T) {
 			},
 			Description: ptr.String("__Description__"),
 			EventLevel:  types.ClusterEventLevel("Info"),
+			OperationId: ptr.String("__OperationId__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeClusterEvent.response")
@@ -13967,6 +14962,57 @@ func TestCheckResponseSnapshot_DescribeClusterEvent(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeClusterEvent.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeClusterExtension(t *testing.T) {
+	want := &DescribeClusterExtensionOutput{
+		ExtensionDetails: &types.ExtensionDetails{
+			ClusterArn:          ptr.String("__ClusterArn__"),
+			ExtensionArn:        ptr.String("__ExtensionArn__"),
+			ExtensionName:       ptr.String("__ExtensionName__"),
+			ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+			Status:              types.ExtensionStatus("Creating"),
+			ConfigurationValues: ptr.String("__ConfigurationValues__"),
+			CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		NodeSummary: &types.ExtensionNodeSummary{
+			TotalCount:  ptr.Int32(1),
+			ActiveCount: ptr.Int32(1),
+		},
+		Health: &types.ExtensionHealth{
+			Issues: []types.ExtensionHealthIssue{
+				{
+					Code:      types.ExtensionHealthIssueCode("InvalidConfiguration"),
+					Message:   ptr.String("__Message__"),
+					NodeCount: ptr.Int32(1),
+				},
+				{
+					Code:      types.ExtensionHealthIssueCode("InvalidConfiguration"),
+					Message:   ptr.String("__Message__"),
+					NodeCount: ptr.Int32(1),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeClusterExtension.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeClusterExtension(context.Background(), &DescribeClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeClusterExtension.response", err)
 	}
 }
 
@@ -14087,6 +15133,88 @@ func TestCheckResponseSnapshot_DescribeClusterNode(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeClusterNode.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeClusterOperation(t *testing.T) {
+	want := &DescribeClusterOperationOutput{
+		OperationId:  ptr.String("__OperationId__"),
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		Type:         types.ClusterOperationType("Scaling"),
+		Status:       types.ClusterOperationStatus("InProgress"),
+		CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScalingDetails: []types.ClusterOperationScalingDetails{
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				Status:            types.ClusterOperationStatus("InProgress"),
+				Original: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+				Desired: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+			},
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				Status:            types.ClusterOperationStatus("InProgress"),
+				Original: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+				Desired: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+			},
+		},
+		DeepHealthCheckDetails: []types.InstanceGroupHealthCheckConfiguration{
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				InstanceIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				DeepHealthChecks: []types.DeepHealthCheckType{
+					types.DeepHealthCheckType("InstanceStress"),
+					types.DeepHealthCheckType("InstanceStress"),
+				},
+			},
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				InstanceIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				DeepHealthChecks: []types.DeepHealthCheckType{
+					types.DeepHealthCheckType("InstanceStress"),
+					types.DeepHealthCheckType("InstanceStress"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeClusterOperation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeClusterOperation(context.Background(), &DescribeClusterOperationInput{
+		ClusterName: ptr.String("__ClusterName__"),
+		OperationId: ptr.String("__OperationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeClusterOperation.response", err)
 	}
 }
 
@@ -14942,6 +16070,10 @@ func TestCheckResponseSnapshot_DescribeDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -15387,6 +16519,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName: ptr.String("__VariantName__"),
@@ -15473,6 +16619,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							TotalInstanceCount:       ptr.Int32(1),
 							AvailableInstanceCount:   ptr.Int32(1),
 							UsedByCurrentEndpoint:    ptr.Int32(1),
+						},
+					},
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
 						},
 					},
 				},
@@ -15619,6 +16779,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							ConcurrencyThreshold: ptr.Int32(1),
 						},
 					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				{
 					VariantName: ptr.String("__VariantName__"),
@@ -15687,6 +16861,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						PrefixAwareRoutingConfig: &types.PrefixAwareRoutingConfig{
 							PrefixLength:         ptr.Int32(1),
 							ConcurrencyThreshold: ptr.Int32(1),
+						},
+					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 				},
@@ -15762,6 +16950,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							ConcurrencyThreshold: ptr.Int32(1),
 						},
 					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				{
 					VariantName: ptr.String("__VariantName__"),
@@ -15830,6 +17032,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						PrefixAwareRoutingConfig: &types.PrefixAwareRoutingConfig{
 							PrefixLength:         ptr.Int32(1),
 							ConcurrencyThreshold: ptr.Int32(1),
+						},
+					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 				},
@@ -15965,6 +17181,20 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName: ptr.String("__VariantName__"),
@@ -16054,12 +17284,36 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		MetricsConfig: &types.MetricsConfig{
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeEndpoint.response")
@@ -16141,6 +17395,20 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -16196,6 +17464,20 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 				CapacityReservationConfig: &types.ProductionVariantCapacityReservationConfig{
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -16340,6 +17622,20 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -16396,6 +17692,20 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -16414,6 +17724,16 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeEndpointConfig.response")
@@ -16682,6 +18002,45 @@ func TestCheckResponseSnapshot_DescribeFlowDefinition(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeGlobalInferenceGateway(t *testing.T) {
+	want := &DescribeGlobalInferenceGatewayOutput{
+		Arn:                    ptr.String("__Arn__"),
+		Id:                     ptr.String("__Id__"),
+		Name:                   ptr.String("__Name__"),
+		ExecutionRoleArn:       ptr.String("__ExecutionRoleArn__"),
+		Status:                 types.GlobalInferenceGatewayStatus("CREATING"),
+		EndpointUrl:            ptr.String("__EndpointUrl__"),
+		VpcEndpointServiceName: ptr.String("__VpcEndpointServiceName__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		CreationTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason: ptr.String("__FailureReason__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeGlobalInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeGlobalInferenceGateway(context.Background(), &DescribeGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeGlobalInferenceGateway.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeHub(t *testing.T) {
 	want := &DescribeHubOutput{
 		HubName:        ptr.String("__HubName__"),
@@ -16699,6 +18058,26 @@ func TestCheckResponseSnapshot_DescribeHub(t *testing.T) {
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
+		LastModifiedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeHub.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -16753,6 +18132,26 @@ func TestCheckResponseSnapshot_DescribeHubContent(t *testing.T) {
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
+		LastModifiedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeHubContent.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -17916,6 +19315,7 @@ func TestCheckResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -17965,6 +19365,7 @@ func TestCheckResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -18013,6 +19414,7 @@ func TestCheckResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -18462,6 +19864,92 @@ func TestCheckResponseSnapshot_DescribeInferenceRecommendationsJob(t *testing.T)
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeInferenceRouter(t *testing.T) {
+	want := &DescribeInferenceRouterOutput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		Status:           types.InferenceRouterStatus("InService"),
+		StatusReason:     ptr.String("__StatusReason__"),
+		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeInferenceRouter.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeInferenceRouter(context.Background(), &DescribeInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeInferenceRouter.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeJob(t *testing.T) {
 	want := &DescribeJobOutput{
 		JobName:                ptr.String("__JobName__"),
@@ -18720,12 +20208,16 @@ func TestCheckResponseSnapshot_DescribeLineageGroup(t *testing.T) {
 
 func TestCheckResponseSnapshot_DescribeMlflowApp(t *testing.T) {
 	want := &DescribeMlflowAppOutput{
-		Arn:                   ptr.String("__Arn__"),
-		Name:                  ptr.String("__Name__"),
-		ArtifactStoreUri:      ptr.String("__ArtifactStoreUri__"),
-		MlflowVersion:         ptr.String("__MlflowVersion__"),
-		RoleArn:               ptr.String("__RoleArn__"),
-		KmsKeyId:              ptr.String("__KmsKeyId__"),
+		Arn:              ptr.String("__Arn__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		MlflowVersion:    ptr.String("__MlflowVersion__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		Status:                types.MlflowAppStatus("Creating"),
 		ModelRegistrationMode: types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		AccountDefaultStatus:  types.AccountDefaultStatus("ENABLED"),
@@ -20974,6 +22466,9 @@ func TestCheckResponseSnapshot_DescribePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		AuthType:                      types.PartnerAppAuthType("IAM"),
 		EnableIamSessionBasedIdentity: ptr.Bool(true),
@@ -21052,6 +22547,10 @@ func TestCheckResponseSnapshot_DescribePipeline(t *testing.T) {
 		},
 		PipelineVersionDisplayName: ptr.String("__PipelineVersionDisplayName__"),
 		PipelineVersionDescription: ptr.String("__PipelineVersionDescription__"),
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribePipeline.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -21062,8 +22561,9 @@ func TestCheckResponseSnapshot_DescribePipeline(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DescribePipeline(context.Background(), &DescribePipelineInput{
-		PipelineName:      ptr.String("__PipelineName__"),
-		PipelineVersionId: ptr.Int64(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		PipelineVersionId:    ptr.Int64(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -21150,6 +22650,11 @@ func TestCheckResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 			MlflowResourceArn:    ptr.String("__MlflowResourceArn__"),
 			MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
 		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RoleArn: ptr.String("__RoleArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribePipelineExecution.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -21463,6 +22968,17 @@ func TestCheckResponseSnapshot_DescribeProject(t *testing.T) {
 				SourceIdentity: ptr.String("__SourceIdentity__"),
 			},
 		},
+		ProjectType: types.ProjectType("CLASSIC"),
+		ProjectConfigDetails: &types.ProjectConfigDetails{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
+			StatusMessage:  ptr.String("__StatusMessage__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeProject.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -21489,6 +23005,7 @@ func TestCheckResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 		ReservedCapacityType:   types.ReservedCapacityType("UltraServer"),
 		Status:                 types.ReservedCapacityStatus("Pending"),
 		AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
 		DurationHours:          ptr.Int64(1),
 		DurationMinutes:        ptr.Int64(1),
 		StartTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -21521,6 +23038,49 @@ func TestCheckResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeReservedCapacity.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeResourceAssociations(t *testing.T) {
+	want := &DescribeResourceAssociationsOutput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+		ResourceAssociations: []types.CapacityReservationResourceAssociation{
+			&types.CapacityReservationResourceAssociationMemberHyperPodClusters{
+				Value: types.CapacityReservationHyperPodClustersAssociation{
+					Status:         types.CapacityReservationOptInStatus("Pending"),
+					FailureReason:  ptr.String("__FailureReason__"),
+					AssociatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			&types.CapacityReservationResourceAssociationMemberHyperPodClusters{
+				Value: types.CapacityReservationHyperPodClustersAssociation{
+					Status:         types.CapacityReservationOptInStatus("Pending"),
+					FailureReason:  ptr.String("__FailureReason__"),
+					AssociatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeResourceAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeResourceAssociations(context.Background(), &DescribeResourceAssociationsInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeResourceAssociations.response", err)
 	}
 }
 
@@ -22137,6 +23697,20 @@ func TestCheckResponseSnapshot_DescribeTrainingJob(t *testing.T) {
 			MaxEpoch:               ptr.Int64(1),
 		},
 		OutputModelPackageArn: ptr.String("__OutputModelPackageArn__"),
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeTrainingJob.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -22178,6 +23752,16 @@ func TestCheckResponseSnapshot_DescribeTrainingPlan(t *testing.T) {
 		TargetResources: []types.SageMakerResourceName{
 			types.SageMakerResourceName("training-job"),
 			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
 		},
 		ReservedCapacitySummaries: []types.ReservedCapacitySummary{
 			{
@@ -22281,6 +23865,79 @@ func TestCheckResponseSnapshot_DescribeTrainingPlanExtensionHistory(t *testing.T
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeTrainingPlanExtensionHistory.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeTrainingSession(t *testing.T) {
+	want := &DescribeTrainingSessionOutput{
+		TrainingSessionDetail: &types.TrainingSessionDetail{
+			TrainingSessionArn:         ptr.String("__TrainingSessionArn__"),
+			TrainingSessionName:        ptr.String("__TrainingSessionName__"),
+			TrainingSessionStatus:      types.TrainingSessionStatus("Created"),
+			ModelPackageGroupArn:       ptr.String("__ModelPackageGroupArn__"),
+			CreationTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedTime:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EndTime:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ErrorDetails:               ptr.String("__ErrorDetails__"),
+			LastReceivedSequenceNumber: ptr.Int32(1),
+			BillableTokenUsage: &types.BillableTokenUsage{
+				PrefillTokenCount:  ptr.Int64(1),
+				SampleTokenCount:   ptr.Int64(1),
+				TrainingTokenCount: ptr.Int64(1),
+			},
+			VpcConfig: &types.VpcConfig{
+				SecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Subnets: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			RoleArn: ptr.String("__RoleArn__"),
+			LoraConfig: &types.LoraConfig{
+				Rank:  ptr.Int32(1),
+				Alpha: ptr.Int32(1),
+			},
+			ModelConfig: &types.TrainingSessionModelConfig{
+				BaseModelArn: ptr.String("__BaseModelArn__"),
+				AcceptEula:   ptr.Bool(true),
+			},
+			OutputConfig: &types.TrainingSessionOutputConfig{
+				S3Location: &types.TrainingSessionS3Location{
+					Path:      ptr.String("__Path__"),
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeTrainingSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeTrainingSession(context.Background(), &DescribeTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeTrainingSession.response", err)
 	}
 }
 
@@ -22828,6 +24485,10 @@ func TestCheckResponseSnapshot_DescribeUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -23136,6 +24797,144 @@ func TestCheckResponseSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetCandidate(t *testing.T) {
+	want := &GetCandidateOutput{
+		CandidateId:    ptr.String("__CandidateId__"),
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCandidate(context.Background(), &GetCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCandidate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetCapacityReservationUsage(t *testing.T) {
+	want := &GetCapacityReservationUsageOutput{
+		SMCapacityReservationId: ptr.String("__SMCapacityReservationId__"),
+		TotalInstanceCount:      ptr.Int32(1),
+		AvailableInstanceCount:  ptr.Int32(1),
+		LastRefreshTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		InstanceUsageSet: []types.CapacityReservationInstanceUsage{
+			{
+				AccountId:          ptr.String("__AccountId__"),
+				InUseInstanceCount: ptr.Int32(1),
+				ResourcesUsage: []types.CapacityReservationResourceUsage{
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+				},
+			},
+			{
+				AccountId:          ptr.String("__AccountId__"),
+				InUseInstanceCount: ptr.Int32(1),
+				ResourcesUsage: []types.CapacityReservationResourceUsage{
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCapacityReservationUsage.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCapacityReservationUsage(context.Background(), &GetCapacityReservationUsageInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCapacityReservationUsage.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetDeviceFleetReport(t *testing.T) {
 	want := &GetDeviceFleetReportOutput{
 		DeviceFleetArn:  ptr.String("__DeviceFleetArn__"),
@@ -23200,6 +24999,84 @@ func TestCheckResponseSnapshot_GetDeviceFleetReport(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetEndpointPolicy(t *testing.T) {
+	want := &GetEndpointPolicyOutput{
+		EndpointName:   ptr.String("__EndpointName__"),
+		EndpointArn:    ptr.String("__EndpointArn__"),
+		ResourcePolicy: ptr.String("__ResourcePolicy__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetEndpointPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetEndpointPolicy(context.Background(), &GetEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetEndpointPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetLeaderboard(t *testing.T) {
+	want := &GetLeaderboardOutput{
+		Arn:         ptr.String("__Arn__"),
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLeaderboard(context.Background(), &GetLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLeaderboard.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	want := &GetLineageGroupPolicyOutput{
 		LineageGroupArn: ptr.String("__LineageGroupArn__"),
@@ -23221,6 +25098,110 @@ func TestCheckResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetLineageGroupPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetModelMonitorConfig(t *testing.T) {
+	want := &GetModelMonitorConfigOutput{
+		ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		Status:       types.ModelMonitorConfigStatus("Creating"),
+		StatusReason: ptr.String("__StatusReason__"),
+		Version:      ptr.Int64(1),
+		RoleArn:      ptr.String("__RoleArn__"),
+		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetModelMonitorConfig(context.Background(), &GetModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetModelMonitorConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetModelMonitorExecution(t *testing.T) {
+	want := &GetModelMonitorExecutionOutput{
+		ModelMonitorConfigArn:      ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName:     ptr.String("__ModelMonitorConfigName__"),
+		ConfigVersion:              ptr.Int64(1),
+		ScheduledAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StartedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                     types.ModelMonitorExecutionStatus("Pending"),
+		FailureReason:              ptr.String("__FailureReason__"),
+		ReasonCode:                 types.ModelMonitorExecutionReasonCode("NoTraffic"),
+		TracesRead:                 ptr.Int64(1),
+		TracesSampled:              ptr.Int64(1),
+		ScorerCount:                ptr.Int32(1),
+		ScorerInvocationsRun:       ptr.Int64(1),
+		ScorerInvocationsSucceeded: ptr.Int64(1),
+		ScorerInvocationsFailed:    ptr.Int64(1),
+		PerScorer: []types.ModelMonitorScorerStat{
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+		},
+		EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetModelMonitorExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetModelMonitorExecution(context.Background(), &GetModelMonitorExecutionInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		ScheduledAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetModelMonitorExecution.response", err)
 	}
 }
 
@@ -24129,6 +26110,129 @@ func TestCheckResponseSnapshot_ListAutoMLJobs(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListCandidates(t *testing.T) {
+	want := &ListCandidatesOutput{
+		Items: []types.LeaderboardCandidateSummary{
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCandidates.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCandidates(context.Background(), &ListCandidatesInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		Filters: &types.LeaderboardCandidateFilters{
+			DatasetArn:      ptr.String("__DatasetArn__"),
+			EvalCriteriaArn: ptr.String("__EvalCriteriaArn__"),
+		},
+		SortBy: types.LeaderboardSortBy("CREATION_TIME"),
+		SortMetric: &types.LeaderboardSortMetric{
+			CriterionName: ptr.String("__CriterionName__"),
+			MetricName:    ptr.String("__MetricName__"),
+		},
+		SortOrder:  types.LeaderboardSortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCandidates.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	want := &ListCandidatesForAutoMLJobOutput{
 		Candidates: []types.AutoMLCandidate{
@@ -24324,6 +26428,74 @@ func TestCheckResponseSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListCapacityReservations(t *testing.T) {
+	want := &ListCapacityReservationsOutput{
+		CapacityReservationSummaries: []types.CapacityReservationSummary{
+			{
+				SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+				SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+				Owner:                    ptr.String("__Owner__"),
+				Status:                   types.CapacityReservationStatus("Scheduled"),
+				InstanceType:             ptr.String("__InstanceType__"),
+				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+				TotalInstanceCount:       ptr.Int32(1),
+				StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+				SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+				Owner:                    ptr.String("__Owner__"),
+				Status:                   types.CapacityReservationStatus("Scheduled"),
+				InstanceType:             ptr.String("__InstanceType__"),
+				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+				TotalInstanceCount:       ptr.Int32(1),
+				StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCapacityReservations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCapacityReservations(context.Background(), &ListCapacityReservationsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.CapacityReservationFilter{
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCapacityReservations.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListClusterEvents(t *testing.T) {
 	want := &ListClusterEventsOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -24338,6 +26510,7 @@ func TestCheckResponseSnapshot_ListClusterEvents(t *testing.T) {
 				EventTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Description:       ptr.String("__Description__"),
 				EventLevel:        types.ClusterEventLevel("Info"),
+				OperationId:       ptr.String("__OperationId__"),
 			},
 			{
 				EventId:           ptr.String("__EventId__"),
@@ -24349,6 +26522,7 @@ func TestCheckResponseSnapshot_ListClusterEvents(t *testing.T) {
 				EventTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Description:       ptr.String("__Description__"),
 				EventLevel:        types.ClusterEventLevel("Info"),
+				OperationId:       ptr.String("__OperationId__"),
 			},
 		},
 	}
@@ -24369,6 +26543,7 @@ func TestCheckResponseSnapshot_ListClusterEvents(t *testing.T) {
 		SortBy:            types.EventSortBy("EventTime"),
 		SortOrder:         types.SortOrder("Ascending"),
 		ResourceType:      types.ClusterEventResourceType("Cluster"),
+		OperationId:       ptr.String("__OperationId__"),
 		MaxResults:        ptr.Int32(1),
 		NextToken:         ptr.String("__NextToken__"),
 	})
@@ -24377,6 +26552,82 @@ func TestCheckResponseSnapshot_ListClusterEvents(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListClusterEvents.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListClusterExtensionVersions(t *testing.T) {
+	want := &ListClusterExtensionVersionsOutput{
+		ExtensionVersions: []types.ExtensionVersionSummary{
+			{
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+			},
+			{
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListClusterExtensionVersions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListClusterExtensionVersions(context.Background(), &ListClusterExtensionVersionsInput{
+		ExtensionName: ptr.String("__ExtensionName__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListClusterExtensionVersions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListClusterExtensions(t *testing.T) {
+	want := &ListClusterExtensionsOutput{
+		Extensions: []types.ExtensionSummary{
+			{
+				ExtensionArn:     ptr.String("__ExtensionArn__"),
+				ExtensionName:    ptr.String("__ExtensionName__"),
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+				Status:           types.ExtensionStatus("Creating"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ExtensionArn:     ptr.String("__ExtensionArn__"),
+				ExtensionName:    ptr.String("__ExtensionName__"),
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+				Status:           types.ExtensionStatus("Creating"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListClusterExtensions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListClusterExtensions(context.Background(), &ListClusterExtensionsInput{
+		ClusterArn:         ptr.String("__ClusterArn__"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListClusterExtensions.response", err)
 	}
 }
 
@@ -24448,6 +26699,53 @@ func TestCheckResponseSnapshot_ListClusterNodes(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListClusterNodes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListClusterOperations(t *testing.T) {
+	want := &ListClusterOperationsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		ClusterOperationSummaries: []types.ClusterOperationSummary{
+			{
+				OperationId:  ptr.String("__OperationId__"),
+				ClusterArn:   ptr.String("__ClusterArn__"),
+				Type:         types.ClusterOperationType("Scaling"),
+				Status:       types.ClusterOperationStatus("InProgress"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				OperationId:  ptr.String("__OperationId__"),
+				ClusterArn:   ptr.String("__ClusterArn__"),
+				Type:         types.ClusterOperationType("Scaling"),
+				Status:       types.ClusterOperationStatus("InProgress"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListClusterOperations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListClusterOperations(context.Background(), &ListClusterOperationsInput{
+		ClusterName:        ptr.String("__ClusterName__"),
+		Status:             types.ClusterOperationStatus("InProgress"),
+		Type:               types.ClusterOperationType("Scaling"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:             types.ClusterOperationSortBy("CreationTime"),
+		SortOrder:          types.SortOrder("Ascending"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListClusterOperations.response", err)
 	}
 }
 
@@ -25450,6 +27748,56 @@ func TestCheckResponseSnapshot_ListFlowDefinitions(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListGlobalInferenceGateways(t *testing.T) {
+	want := &ListGlobalInferenceGatewaysOutput{
+		GlobalInferenceGatewaySummaries: []types.GlobalInferenceGatewaySummary{
+			{
+				Arn:          ptr.String("__Arn__"),
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Status:       types.GlobalInferenceGatewayStatus("CREATING"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:          ptr.String("__Arn__"),
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Status:       types.GlobalInferenceGatewayStatus("CREATING"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListGlobalInferenceGateways.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListGlobalInferenceGateways(context.Background(), &ListGlobalInferenceGatewaysInput{
+		Filters: []types.GlobalInferenceGatewayFilter{
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListGlobalInferenceGateways.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListHubContentVersions(t *testing.T) {
 	want := &ListHubContentVersionsOutput{
 		HubContentSummaries: []types.HubContentInfo{
@@ -26000,6 +28348,57 @@ func TestCheckResponseSnapshot_ListInferenceExperiments(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListInferenceGateways(t *testing.T) {
+	want := &ListInferenceGatewaysOutput{
+		InferenceGatewaySummaries: []types.GlobalInferenceGatewayMemberSummary{
+			{
+				Name:          ptr.String("__Name__"),
+				Namespace:     ptr.String("__Namespace__"),
+				ClusterArn:    ptr.String("__ClusterArn__"),
+				Status:        types.GlobalInferenceGatewayMemberStatus("ADDING"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+			{
+				Name:          ptr.String("__Name__"),
+				Namespace:     ptr.String("__Namespace__"),
+				ClusterArn:    ptr.String("__ClusterArn__"),
+				Status:        types.GlobalInferenceGatewayMemberStatus("ADDING"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListInferenceGateways.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListInferenceGateways(context.Background(), &ListInferenceGatewaysInput{
+		Identifier: ptr.String("__Identifier__"),
+		Filters: []types.GlobalInferenceGatewayMemberFilter{
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListInferenceGateways.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListInferenceRecommendationsJobSteps(t *testing.T) {
 	want := &ListInferenceRecommendationsJobStepsOutput{
 		Steps: []types.InferenceRecommendationsJobStep{
@@ -26192,6 +28591,44 @@ func TestCheckResponseSnapshot_ListInferenceRecommendationsJobs(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListInferenceRecommendationsJobs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListInferenceRouters(t *testing.T) {
+	want := &ListInferenceRoutersOutput{
+		InferenceRouters: []types.InferenceRouterSummary{
+			{
+				InferenceRouterName: ptr.String("__InferenceRouterName__"),
+				InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				InferenceRouterName: ptr.String("__InferenceRouterName__"),
+				InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListInferenceRouters.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListInferenceRouters(context.Background(), &ListInferenceRoutersInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListInferenceRouters.response", err)
 	}
 }
 
@@ -26446,6 +28883,44 @@ func TestCheckResponseSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListLabelingJobsForWorkteam.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListLeaderboards(t *testing.T) {
+	want := &ListLeaderboardsOutput{
+		Items: []types.LeaderboardSummary{
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListLeaderboards.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListLeaderboards(context.Background(), &ListLeaderboardsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListLeaderboards.response", err)
 	}
 }
 
@@ -26876,6 +29351,100 @@ func TestCheckResponseSnapshot_ListModelMetadata(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMetadata.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	want := &ListModelMonitorConfigsOutput{
+		ModelMonitorConfigSummaries: []types.ModelMonitorConfigSummary{
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListModelMonitorConfigs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListModelMonitorConfigs(context.Background(), &ListModelMonitorConfigsInput{
+		TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+		TargetName: ptr.String("__TargetName__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMonitorConfigs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	want := &ListModelMonitorExecutionsOutput{
+		ModelMonitorExecutionSummaries: []types.ModelMonitorExecutionSummary{
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListModelMonitorExecutions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListModelMonitorExecutions(context.Background(), &ListModelMonitorExecutionsInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		StatusEquals:                types.ModelMonitorExecutionStatus("Pending"),
+		ScheduledAfter:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScheduledBefore:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NextToken:                   ptr.String("__NextToken__"),
+		MaxResults:                  ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMonitorExecutions.response", err)
 	}
 }
 
@@ -27586,6 +30155,12 @@ func TestCheckResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 						StepName:    ptr.String("__StepName__"),
 						LogFilePath: ptr.String("__LogFilePath__"),
 					},
+					EMRServerless: &types.EMRServerlessStepMetadata{
+						ApplicationId: ptr.String("__ApplicationId__"),
+						JobRunId:      ptr.String("__JobRunId__"),
+						JobRunName:    ptr.String("__JobRunName__"),
+						LogFilePath:   ptr.String("__LogFilePath__"),
+					},
 					QualityCheck: &types.QualityCheckStepMetadata{
 						CheckType:                            ptr.String("__CheckType__"),
 						BaselineUsedForDriftCheckStatistics:  ptr.String("__BaselineUsedForDriftCheckStatistics__"),
@@ -27659,10 +30234,57 @@ func TestCheckResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 					Job: &types.JobStepMetadata{
 						Arn: ptr.String("__Arn__"),
 					},
+					Athena: &types.AthenaStepMetadata{
+						QueryExecutionId: ptr.String("__QueryExecutionId__"),
+						S3OutputLocation: ptr.String("__S3OutputLocation__"),
+					},
+					Cleanup: &types.CleanupStepMetadata{
+						CleanedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FailedSteps: []types.CleanupFailure{
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+						SkippedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ForEach: &types.ForEachStepMetadata{
+						Status:             types.ForEachStatus("Succeeded"),
+						InputItemCount:     ptr.Int32(1),
+						TotalStepCount:     ptr.Int32(1),
+						SucceededStepCount: ptr.Int32(1),
+						FailedStepCount:    ptr.Int32(1),
+						StoppedStepCount:   ptr.Int32(1),
+						Selector: &types.ForEachSelectorResult{
+							StepName: ptr.String("__StepName__"),
+							Index:    ptr.Int32(1),
+						},
+					},
+					HubContent: &types.HubContentStepMetadata{
+						HubArn:        ptr.String("__HubArn__"),
+						HubContentArn: ptr.String("__HubContentArn__"),
+					},
 				},
 				AttemptCount: ptr.Int32(1),
 				SelectiveExecutionResult: &types.SelectiveExecutionResult{
 					SourcePipelineExecutionArn: ptr.String("__SourcePipelineExecutionArn__"),
+				},
+				IterationContext: &types.IterationContext{
+					ParentStepName: ptr.String("__ParentStepName__"),
+					Index:          ptr.Int32(1),
+					Item:           ptr.String("__Item__"),
 				},
 			},
 			{
@@ -27731,6 +30353,12 @@ func TestCheckResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 						StepName:    ptr.String("__StepName__"),
 						LogFilePath: ptr.String("__LogFilePath__"),
 					},
+					EMRServerless: &types.EMRServerlessStepMetadata{
+						ApplicationId: ptr.String("__ApplicationId__"),
+						JobRunId:      ptr.String("__JobRunId__"),
+						JobRunName:    ptr.String("__JobRunName__"),
+						LogFilePath:   ptr.String("__LogFilePath__"),
+					},
 					QualityCheck: &types.QualityCheckStepMetadata{
 						CheckType:                            ptr.String("__CheckType__"),
 						BaselineUsedForDriftCheckStatistics:  ptr.String("__BaselineUsedForDriftCheckStatistics__"),
@@ -27804,10 +30432,57 @@ func TestCheckResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 					Job: &types.JobStepMetadata{
 						Arn: ptr.String("__Arn__"),
 					},
+					Athena: &types.AthenaStepMetadata{
+						QueryExecutionId: ptr.String("__QueryExecutionId__"),
+						S3OutputLocation: ptr.String("__S3OutputLocation__"),
+					},
+					Cleanup: &types.CleanupStepMetadata{
+						CleanedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FailedSteps: []types.CleanupFailure{
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+						SkippedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ForEach: &types.ForEachStepMetadata{
+						Status:             types.ForEachStatus("Succeeded"),
+						InputItemCount:     ptr.Int32(1),
+						TotalStepCount:     ptr.Int32(1),
+						SucceededStepCount: ptr.Int32(1),
+						FailedStepCount:    ptr.Int32(1),
+						StoppedStepCount:   ptr.Int32(1),
+						Selector: &types.ForEachSelectorResult{
+							StepName: ptr.String("__StepName__"),
+							Index:    ptr.Int32(1),
+						},
+					},
+					HubContent: &types.HubContentStepMetadata{
+						HubArn:        ptr.String("__HubArn__"),
+						HubContentArn: ptr.String("__HubContentArn__"),
+					},
 				},
 				AttemptCount: ptr.Int32(1),
 				SelectiveExecutionResult: &types.SelectiveExecutionResult{
 					SourcePipelineExecutionArn: ptr.String("__SourcePipelineExecutionArn__"),
+				},
+				IterationContext: &types.IterationContext{
+					ParentStepName: ptr.String("__ParentStepName__"),
+					Index:          ptr.Int32(1),
+					Item:           ptr.String("__Item__"),
 				},
 			},
 		},
@@ -27845,6 +30520,10 @@ func TestCheckResponseSnapshot_ListPipelineExecutions(t *testing.T) {
 				PipelineExecutionDescription:   ptr.String("__PipelineExecutionDescription__"),
 				PipelineExecutionDisplayName:   ptr.String("__PipelineExecutionDisplayName__"),
 				PipelineExecutionFailureReason: ptr.String("__PipelineExecutionFailureReason__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
 				PipelineExecutionArn:           ptr.String("__PipelineExecutionArn__"),
@@ -27853,6 +30532,10 @@ func TestCheckResponseSnapshot_ListPipelineExecutions(t *testing.T) {
 				PipelineExecutionDescription:   ptr.String("__PipelineExecutionDescription__"),
 				PipelineExecutionDisplayName:   ptr.String("__PipelineExecutionDisplayName__"),
 				PipelineExecutionFailureReason: ptr.String("__PipelineExecutionFailureReason__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -27866,13 +30549,14 @@ func TestCheckResponseSnapshot_ListPipelineExecutions(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListPipelineExecutions(context.Background(), &ListPipelineExecutionsInput{
-		PipelineName:  ptr.String("__PipelineName__"),
-		CreatedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		CreatedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		SortBy:        types.SortPipelineExecutionsBy("CreationTime"),
-		SortOrder:     types.SortOrder("Ascending"),
-		NextToken:     ptr.String("__NextToken__"),
-		MaxResults:    ptr.Int32(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		CreatedAfter:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:               types.SortPipelineExecutionsBy("CreationTime"),
+		SortOrder:            types.SortOrder("Ascending"),
+		NextToken:            ptr.String("__NextToken__"),
+		MaxResults:           ptr.Int32(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -27927,6 +30611,10 @@ func TestCheckResponseSnapshot_ListPipelineVersions(t *testing.T) {
 				PipelineVersionDescription:        ptr.String("__PipelineVersionDescription__"),
 				PipelineVersionDisplayName:        ptr.String("__PipelineVersionDisplayName__"),
 				LastExecutionPipelineExecutionArn: ptr.String("__LastExecutionPipelineExecutionArn__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
 				PipelineArn:                       ptr.String("__PipelineArn__"),
@@ -27935,6 +30623,10 @@ func TestCheckResponseSnapshot_ListPipelineVersions(t *testing.T) {
 				PipelineVersionDescription:        ptr.String("__PipelineVersionDescription__"),
 				PipelineVersionDisplayName:        ptr.String("__PipelineVersionDisplayName__"),
 				LastExecutionPipelineExecutionArn: ptr.String("__LastExecutionPipelineExecutionArn__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -28005,6 +30697,7 @@ func TestCheckResponseSnapshot_ListPipelines(t *testing.T) {
 		SortOrder:          types.SortOrder("Ascending"),
 		NextToken:          ptr.String("__NextToken__"),
 		MaxResults:         ptr.Int32(1),
+		ManagedBy:          types.PipelineManagedBy("AWS"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -28078,6 +30771,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 			{
 				ProjectName:        ptr.String("__ProjectName__"),
@@ -28086,6 +30780,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -28106,6 +30801,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 		NextToken:          ptr.String("__NextToken__"),
 		SortBy:             types.ProjectSortBy("Name"),
 		SortOrder:          types.ProjectSortOrder("Ascending"),
+		ProjectType:        types.ProjectType("CLASSIC"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -28693,6 +31389,48 @@ func TestCheckResponseSnapshot_ListTrainingPlans(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListTrainingSessions(t *testing.T) {
+	want := &ListTrainingSessionsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		TrainingSessionSummaries: []types.TrainingSessionSummary{
+			{
+				TrainingSessionArn:    ptr.String("__TrainingSessionArn__"),
+				TrainingSessionStatus: types.TrainingSessionStatus("Created"),
+				CreationTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				TrainingSessionArn:    ptr.String("__TrainingSessionArn__"),
+				TrainingSessionStatus: types.TrainingSessionStatus("Created"),
+				CreationTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTrainingSessions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTrainingSessions(context.Background(), &ListTrainingSessionsInput{
+		NextToken:          ptr.String("__NextToken__"),
+		MaxResults:         ptr.Int32(1),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NameContains:       ptr.String("__NameContains__"),
+		StatusEquals:       types.TrainingSessionStatus("Created"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTrainingSessions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTransformJobs(t *testing.T) {
 	want := &ListTransformJobsOutput{
 		TransformJobSummaries: []types.TransformJobSummary{
@@ -29255,6 +31993,97 @@ func TestCheckResponseSnapshot_ListWorkteams(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_MoveClusterNodes(t *testing.T) {
+	want := &MoveClusterNodesOutput{
+		Successful: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Failed: []types.MoveClusterNodesError{
+			{
+				Code:    types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message: ptr.String("__Message__"),
+				NodeId:  ptr.String("__NodeId__"),
+			},
+			{
+				Code:    types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message: ptr.String("__Message__"),
+				NodeId:  ptr.String("__NodeId__"),
+			},
+		},
+		SuccessfulNodeLogicalIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FailedNodeLogicalIds: []types.MoveClusterNodeLogicalIdsError{
+			{
+				Code:          types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message:       ptr.String("__Message__"),
+				NodeLogicalId: ptr.String("__NodeLogicalId__"),
+			},
+			{
+				Code:          types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message:       ptr.String("__Message__"),
+				NodeLogicalId: ptr.String("__NodeLogicalId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("MoveClusterNodes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.MoveClusterNodes(context.Background(), &MoveClusterNodesInput{
+		SourceClusterArn:        ptr.String("__SourceClusterArn__"),
+		SourceInstanceGroupName: ptr.String("__SourceInstanceGroupName__"),
+		TargetClusterArn:        ptr.String("__TargetClusterArn__"),
+		TargetInstanceGroupName: ptr.String("__TargetInstanceGroupName__"),
+		InstanceCount:           ptr.Int32(1),
+		NodeIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NodeLogicalIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "MoveClusterNodes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutEndpointPolicy(t *testing.T) {
+	want := &PutEndpointPolicyOutput{
+		EndpointArn: ptr.String("__EndpointArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutEndpointPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutEndpointPolicy(context.Background(), &PutEndpointPolicyInput{
+		EndpointName:   ptr.String("__EndpointName__"),
+		ResourcePolicy: ptr.String("__ResourcePolicy__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutEndpointPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutModelPackageGroupPolicy(t *testing.T) {
 	want := &PutModelPackageGroupPolicyOutput{
 		ModelPackageGroupArn: ptr.String("__ModelPackageGroupArn__"),
@@ -29286,11 +32115,17 @@ func TestCheckResponseSnapshot_QueryLineage(t *testing.T) {
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 			{
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 		},
 		Edges: []types.Edge{
@@ -29320,8 +32155,9 @@ func TestCheckResponseSnapshot_QueryLineage(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		Direction:    types.Direction("Both"),
-		IncludeEdges: ptr.Bool(true),
+		Direction:     types.Direction("Both"),
+		IncludeEdges:  ptr.Bool(true),
+		IncludeSource: ptr.Bool(true),
 		Filters: &types.QueryFilters{
 			Types: []string{
 				"__Member__",
@@ -29391,6 +32227,40 @@ func TestCheckResponseSnapshot_RegisterDevices(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RegisterDevices.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RemoveInferenceGateway(t *testing.T) {
+	want := &RemoveInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+		Gateway: &types.GlobalInferenceGatewayMember{
+			Name:       ptr.String("__Name__"),
+			Namespace:  ptr.String("__Namespace__"),
+			ClusterArn: ptr.String("__ClusterArn__"),
+		},
+		Status: types.GlobalInferenceGatewayMemberStatus("ADDING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RemoveInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RemoveInferenceGateway(context.Background(), &RemoveInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RemoveInferenceGateway.response", err)
 	}
 }
 
@@ -30749,6 +33619,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -30835,6 +33719,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -31330,6 +34228,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -31416,6 +34328,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -32455,6 +35381,10 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 					LastExecutedPipelineExecutionArn:         ptr.String("__LastExecutedPipelineExecutionArn__"),
 					LastExecutedPipelineExecutionDisplayName: ptr.String("__LastExecutedPipelineExecutionDisplayName__"),
 					LastExecutedPipelineExecutionStatus:      types.PipelineExecutionStatus("Executing"),
+					PipelineVersionAliases: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				FeatureGroup: &types.FeatureGroup{
 					FeatureGroupArn:             ptr.String("__FeatureGroupArn__"),
@@ -32654,6 +35584,17 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -34650,6 +37591,26 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 					FailureReason:    ptr.String("__FailureReason__"),
 					CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CreatedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
+					LastModifiedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
 					Tags: []types.Tag{
 						{
 							Key:   ptr.String("__Key__"),
@@ -35947,6 +38908,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -36033,6 +39008,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -36528,6 +39517,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -36614,6 +39617,20 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -37653,6 +40670,10 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 					LastExecutedPipelineExecutionArn:         ptr.String("__LastExecutedPipelineExecutionArn__"),
 					LastExecutedPipelineExecutionDisplayName: ptr.String("__LastExecutedPipelineExecutionDisplayName__"),
 					LastExecutedPipelineExecutionStatus:      types.PipelineExecutionStatus("Executing"),
+					PipelineVersionAliases: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				FeatureGroup: &types.FeatureGroup{
 					FeatureGroupArn:             ptr.String("__FeatureGroupArn__"),
@@ -37852,6 +40873,17 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -39848,6 +42880,26 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 					FailureReason:    ptr.String("__FailureReason__"),
 					CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CreatedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
+					LastModifiedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
 					Tags: []types.Tag{
 						{
 							Key:   ptr.String("__Key__"),
@@ -39961,6 +43013,10 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -39975,6 +43031,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -39989,6 +43046,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -40004,6 +43062,10 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -40018,6 +43080,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -40032,6 +43095,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -40352,6 +43416,8 @@ func TestCheckResponseSnapshot_StartPipelineExecution(t *testing.T) {
 		},
 		PipelineVersionId:    ptr.Int64(1),
 		MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
+		RoleArn:              ptr.String("__RoleArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -40806,6 +43872,27 @@ func TestCheckResponseSnapshot_StopTrainingJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StopTrainingSession(t *testing.T) {
+	want := &StopTrainingSessionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("StopTrainingSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopTrainingSession(context.Background(), &StopTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopTrainingSession.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StopTransformJob(t *testing.T) {
 	want := &StopTransformJobOutput{}
 	status, header, body, err := serdeRespReadSnapshot("StopTransformJob.response")
@@ -41085,6 +44172,11 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -41218,6 +44310,11 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -41422,6 +44519,12 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 	})
@@ -41430,6 +44533,33 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCluster.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateClusterExtension(t *testing.T) {
+	want := &UpdateClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateClusterExtension.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateClusterExtension(context.Background(), &UpdateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionArn:        ptr.String("__ExtensionArn__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateClusterExtension.response", err)
 	}
 }
 
@@ -42026,6 +45156,10 @@ func TestCheckResponseSnapshot_UpdateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -42461,6 +45595,48 @@ func TestCheckResponseSnapshot_UpdateFeatureMetadata(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateGlobalInferenceGateway(t *testing.T) {
+	want := &UpdateGlobalInferenceGatewayOutput{
+		Arn:    ptr.String("__Arn__"),
+		Id:     ptr.String("__Id__"),
+		Name:   ptr.String("__Name__"),
+		Status: types.GlobalInferenceGatewayStatus("CREATING"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateGlobalInferenceGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateGlobalInferenceGateway(context.Background(), &UpdateGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateGlobalInferenceGateway.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateHub(t *testing.T) {
 	want := &UpdateHubOutput{
 		HubArn: ptr.String("__HubArn__"),
@@ -42667,6 +45843,7 @@ func TestCheckResponseSnapshot_UpdateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -42712,6 +45889,7 @@ func TestCheckResponseSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -42756,6 +45934,7 @@ func TestCheckResponseSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -42911,6 +46090,87 @@ func TestCheckResponseSnapshot_UpdateInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateInferenceRouter(t *testing.T) {
+	want := &UpdateInferenceRouterOutput{
+		InferenceRouterArn: ptr.String("__InferenceRouterArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateInferenceRouter.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateInferenceRouter(context.Background(), &UpdateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateInferenceRouter.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateMlflowApp(t *testing.T) {
 	want := &UpdateMlflowAppOutput{
 		Arn: ptr.String("__Arn__"),
@@ -42934,6 +46194,10 @@ func TestCheckResponseSnapshot_UpdateMlflowApp(t *testing.T) {
 			"__Member__",
 		},
 		AccountDefaultStatus: types.AccountDefaultStatus("ENABLED"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -42994,6 +46258,47 @@ func TestCheckResponseSnapshot_UpdateModelCard(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateModelCard.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	want := &UpdateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+		Version:               ptr.Int64(1),
+		Status:                types.ModelMonitorConfigStatus("Creating"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateModelMonitorConfig(context.Background(), &UpdateModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn:     ptr.String("__RoleArn__"),
+		Enabled:     ptr.Bool(true),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateModelMonitorConfig.response", err)
 	}
 }
 
@@ -43927,6 +47232,9 @@ func TestCheckResponseSnapshot_UpdatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -43981,6 +47289,10 @@ func TestCheckResponseSnapshot_UpdatePipeline(t *testing.T) {
 		RoleArn:             ptr.String("__RoleArn__"),
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	})
 	if err != nil {
@@ -44037,6 +47349,16 @@ func TestCheckResponseSnapshot_UpdatePipelineVersion(t *testing.T) {
 		PipelineVersionId:          ptr.Int64(1),
 		PipelineVersionDisplayName: ptr.String("__PipelineVersionDisplayName__"),
 		PipelineVersionDescription: ptr.String("__PipelineVersionDescription__"),
+		PipelineVersionAliasOperations: &types.AliasOperations{
+			Add: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Remove: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -44318,6 +47640,48 @@ func TestCheckResponseSnapshot_UpdateTrainingJob(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTrainingJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateTrainingPlan(t *testing.T) {
+	want := &UpdateTrainingPlanOutput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		Status:          types.TrainingPlanStatus("Pending"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateTrainingPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateTrainingPlan(context.Background(), &UpdateTrainingPlanInput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTrainingPlan.response", err)
 	}
 }
 
@@ -44697,6 +48061,10 @@ func TestCheckResponseSnapshot_UpdateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -44934,24 +48302,147 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateClusterSchedulerConfig(context.Background(), &CreateClusterSchedulerConfigInput{
-		Name:       ptr.String("__Name__"),
-		ClusterArn: ptr.String("__ClusterArn__"),
-		SchedulerConfig: &types.SchedulerConfig{
-			PriorityClasses: []types.PriorityClass{
-				{
-					Name:   ptr.String("__Name__"),
-					Weight: ptr.Int32(1),
-				},
-				{
-					Name:   ptr.String("__Name__"),
-					Weight: ptr.Int32(1),
+	_, opErr := svc.AddCandidate(context.Background(), &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
 				},
 			},
-			FairShare:           types.FairShare("Enabled"),
-			IdleResourceSharing: types.IdleResourceSharing("Enabled"),
 		},
-		Description: ptr.String("__Description__"),
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ResourceAlreadyExists(t *testing.T) {
+	want := &types.ResourceAlreadyExists{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResourceAlreadyExists.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateInferenceRouter(context.Background(), &CreateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -44966,12 +48457,12 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
 	}
-	var got *types.ConflictException
+	var got *types.ResourceAlreadyExists
 	if !errors.As(opErr, &got) {
-		t.Fatalf("expected types.ConflictException, got %v", opErr)
+		t.Fatalf("expected types.ResourceAlreadyExists, got %v", opErr)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceAlreadyExists.error", err)
 	}
 }
 
@@ -44987,54 +48478,11 @@ func TestCheckResponseSnapshot_Error_ResourceInUse(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAIBenchmarkJob(context.Background(), &CreateAIBenchmarkJobInput{
-		AIBenchmarkJobName: ptr.String("__AIBenchmarkJobName__"),
-		BenchmarkTarget: &types.AIBenchmarkTargetMemberEndpoint{
-			Value: types.AIBenchmarkEndpoint{
-				Identifier:              ptr.String("__Identifier__"),
-				TargetContainerHostname: ptr.String("__TargetContainerHostname__"),
-				InferenceComponents: []types.AIBenchmarkInferenceComponent{
-					{
-						Identifier: ptr.String("__Identifier__"),
-					},
-					{
-						Identifier: ptr.String("__Identifier__"),
-					},
-				},
-			},
-		},
-		OutputConfig: &types.AIBenchmarkOutputConfig{
-			S3OutputLocation: ptr.String("__S3OutputLocation__"),
-			MlflowConfig: &types.AIMlflowConfig{
-				MlflowResourceArn:    ptr.String("__MlflowResourceArn__"),
-				MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
-				MlflowRunName:        ptr.String("__MlflowRunName__"),
-			},
-		},
-		AIWorkloadConfigIdentifier: ptr.String("__AIWorkloadConfigIdentifier__"),
-		RoleArn:                    ptr.String("__RoleArn__"),
-		NetworkConfig: &types.AIBenchmarkNetworkConfig{
-			VpcConfig: &types.VpcConfig{
-				SecurityGroupIds: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Subnets: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
+	_, opErr := svc.AddInferenceGateway(context.Background(), &AddInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

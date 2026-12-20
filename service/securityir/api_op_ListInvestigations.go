@@ -5,11 +5,15 @@ package securityir
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Investigation performed by an agent for a security incident...
+// Lists all investigations associated with cases that the requester has access
+// to. Investigations are performed by agents to analyze and respond to security
+// incidents.
 func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigationsInput, optFns ...func(*Options)) (*ListInvestigationsOutput, error) {
 	if params == nil {
 		params = &ListInvestigationsInput{}
@@ -27,30 +31,52 @@ func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigati
 
 type ListInvestigationsInput struct {
 
-	// Investigation performed by an agent for a security incident per caseID
+	// Required element that specifies the unique identifier of the case for which to
+	// list investigations.
 	//
 	// This member is required.
 	CaseId *string
 
-	// Investigation performed by an agent for a security incident request, returning
-	// max results
+	// Optional element for ListInvestigations to limit the number of responses.
 	MaxResults *int32
 
-	// Investigation performed by an agent for a security incident request
+	// An optional string that, if supplied, must be copied from the output of a
+	// previous call to ListInvestigations. When provided in this manner, the API
+	// fetches the next page of results.
 	NextToken *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *ListInvestigationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInvestigationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInvestigationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.ListInvestigationsRequest_caseId, *v.CaseId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListInvestigationsRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListInvestigationsRequest_nextToken, *v.NextToken)
+	}
+}
+
 type ListInvestigationsOutput struct {
 
-	// Investigation performed by an agent for a security incid…Unique identifier for
-	// the specific investigation>
+	// A list of investigation actions associated with the returned investigations.
+	// Each action represents a specific step or activity performed during the
+	// investigation process.
 	//
 	// This member is required.
 	InvestigationActions []types.InvestigationAction
 
-	// Investigation performed by an agent for a security incident for next Token
+	// An optional string that, if supplied on subsequent calls to ListInvestigations,
+	// allows the API to fetch the next page of results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -59,13 +85,37 @@ type ListInvestigationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListInvestigationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInvestigationsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInvestigationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InvestigationActions != nil {
+		serializeInvestigationActionList(s, schemas.ListInvestigationsResponse_investigationActions, v.InvestigationActions)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListInvestigationsResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListInvestigationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListInvestigationsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListInvestigationsResponse_investigationActions:
+			return deserializeInvestigationActionList(d, schemas.ListInvestigationsResponse_investigationActions, &v.InvestigationActions)
+		case schemas.ListInvestigationsResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListInvestigationsResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListInvestigationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListInvestigations{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInvestigations, schemas.ListInvestigationsRequest, schemas.ListInvestigationsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListInvestigations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInvestigations, schemas.ListInvestigationsRequest, schemas.ListInvestigationsResponse), output: &ListInvestigationsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -105,8 +155,7 @@ func (c *Client) addOperationListInvestigationsMiddlewares(stack *middleware.Sta
 // ListInvestigationsPaginatorOptions is the paginator options for
 // ListInvestigations
 type ListInvestigationsPaginatorOptions struct {
-	// Investigation performed by an agent for a security incident request, returning
-	// max results
+	// Optional element for ListInvestigations to limit the number of responses.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

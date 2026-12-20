@@ -1,0 +1,7 @@
+POST /service/Context/operation/UpdateChangeSet
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nagentContextIdr__AgentContextId__kchangeSetIdo__ChangeSetId__pchangeSetVersionkclientTokeno__ClientToken__roperationsToRemoveŸ¡cput¿fentity¡fnodeIdv__EntityMemberNodeId__jproperties¿dkey0¡kstringValuex__AnyValueMemberStringValue__ÿÿ¡cput¿fentity¡fnodeIdv__EntityMemberNodeId__jproperties¿dkey0¡kstringValuex__AnyValueMemberStringValue__ÿÿÿÿ

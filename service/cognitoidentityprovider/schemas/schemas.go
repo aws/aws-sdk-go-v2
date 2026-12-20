@@ -4,8916 +4,8331 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddCustomAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddCustomAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddUserPoolClientSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddUserPoolClientSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminAddUserToGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminAddUserToGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminConfirmSignUp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminConfirmSignUp",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminCreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminCreateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminDeleteSoftwareToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteSoftwareToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminDeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminDeleteUserAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteUserAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminDisableProviderForUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableProviderForUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminDisableUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminEnableUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminEnableUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminForgetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminForgetDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminGetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminGetUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminGetUserAuthFactors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUserAuthFactors",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminInitiateAuth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminInitiateAuth",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminLinkProviderForUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminLinkProviderForUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminListDevices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListDevices",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminListGroupsForUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListGroupsForUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminListUserAuthEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListUserAuthEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminRemoveUserFromGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminRemoveUserFromGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminResetUserPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminResetUserPassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminRespondToAuthChallenge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminRespondToAuthChallenge",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminSetUserMFAPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserMFAPreference",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminSetUserPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserPassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminSetUserSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminUpdateAuthEventFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateAuthEventFeedback",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminUpdateDeviceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateDeviceStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminUpdateUserAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateUserAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdminUserGlobalSignOut = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUserGlobalSignOut",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateSoftwareToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssociateSoftwareToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var ChangePassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChangePassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var CompleteWebAuthnRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompleteWebAuthnRegistration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ConfirmDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var ConfirmForgotPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmForgotPassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var ConfirmSignUp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmSignUp",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateIdentityProvider",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateManagedLoginBranding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateManagedLoginBranding",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateResourceServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateResourceServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUserImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUserPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUserPoolClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUserPoolDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUserPoolReplica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolReplica",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteIdentityProvider",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteManagedLoginBranding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteManagedLoginBranding",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourceServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteResourceServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserPoolClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserPoolClientSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolClientSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserPoolDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUserPoolReplica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolReplica",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteWebAuthnCredential = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteWebAuthnCredential",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeIdentityProvider",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeManagedLoginBranding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBranding",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeManagedLoginBrandingByClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBrandingByClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeResourceServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeResourceServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRiskConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeRiskConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeTermsByClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTermsByClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUserImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUserPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUserPoolClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUserPoolDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var ForgetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForgetDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var ForgotPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForgotPassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetClientToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCSVHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetCSVHeader",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetIdentityProviderByIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetIdentityProviderByIdentifier",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLogDeliveryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetLogDeliveryConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetProvisionedLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetProvisionedLimit",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSigningCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetSigningCertificate",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTokensFromRefreshToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetTokensFromRefreshToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUICustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUICustomization",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUserAttributeVerificationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAttributeVerificationCode",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUserAuthFactors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAuthFactors",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUserPoolMfaConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserPoolMfaConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GlobalSignOut = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GlobalSignOut",
-}, smithy.ShapeTypeOperation, 0)
-
-var InitiateAuth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InitiateAuth",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDevices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListDevices",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListIdentityProviders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListIdentityProviders",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResourceServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListResourceServers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUserImportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserImportJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUserPoolClients = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClients",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUserPoolClientSecrets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClientSecrets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUserPoolReplicas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolReplicas",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUserPools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPools",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUsersInGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsersInGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListWebAuthnCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListWebAuthnCredentials",
-}, smithy.ShapeTypeOperation, 0)
-
-var ResendConfirmationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResendConfirmationCode",
-}, smithy.ShapeTypeOperation, 0)
-
-var RespondToAuthChallenge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RespondToAuthChallenge",
-}, smithy.ShapeTypeOperation, 0)
-
-var RevokeToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RevokeToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetLogDeliveryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetLogDeliveryConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetRiskConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetRiskConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetUICustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUICustomization",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetUserMFAPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserMFAPreference",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetUserPoolMfaConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserPoolMfaConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetUserSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var SignUp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SignUp",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartUserImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartUserImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartWebAuthnRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartWebAuthnRegistration",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopUserImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StopUserImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAuthEventFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateAuthEventFeedback",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDeviceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateDeviceStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateIdentityProvider",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateManagedLoginBranding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateManagedLoginBranding",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProvisionedLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateProvisionedLimit",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResourceServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateResourceServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUserAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUserPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPool",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUserPoolClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUserPoolDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolDomain",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUserPoolReplica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolReplica",
-}, smithy.ShapeTypeOperation, 0)
-
-var VerifySoftwareToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifySoftwareToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var VerifyUserAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifyUserAttribute",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSCognitoIdentityProviderService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AWSCognitoIdentityProviderService",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://cognito-idp.amazonaws.com/doc/2016-04-18/"})
-
-var AWSCognitoIdentityProviderService = smithy.NewServiceSchema(_AWSCognitoIdentityProviderService, "2016-04-18")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccessTokenValidityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccessTokenValidityType",
-}, smithy.ShapeTypeInteger, 0)
-
-var AccountRecoverySettingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountRecoverySettingType",
-}, smithy.ShapeTypeStructure, 1)
-var AccountRecoverySettingType_RecoveryMechanisms *smithy.Schema
-
-var _AccountTakeoverActionNotifyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountTakeoverActionNotifyType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var AccountTakeoverActionsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountTakeoverActionsType",
-}, smithy.ShapeTypeStructure, 3)
-var AccountTakeoverActionsType_LowAction *smithy.Schema
-
-var AccountTakeoverActionsType_MediumAction *smithy.Schema
-
-var AccountTakeoverActionsType_HighAction *smithy.Schema
-
-var AccountTakeoverActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountTakeoverActionType",
-}, smithy.ShapeTypeStructure, 2)
-var AccountTakeoverActionType_Notify *smithy.Schema
-
-var AccountTakeoverActionType_EventAction *smithy.Schema
-
-var AccountTakeoverEventActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountTakeoverEventActionType",
-}, smithy.ShapeTypeEnum, 4)
-var AccountTakeoverEventActionType_BLOCK *smithy.Schema
-
-var AccountTakeoverEventActionType_MFA_IF_CONFIGURED *smithy.Schema
-
-var AccountTakeoverEventActionType_MFA_REQUIRED *smithy.Schema
-
-var AccountTakeoverEventActionType_NO_ACTION *smithy.Schema
-
-var AccountTakeoverRiskConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AccountTakeoverRiskConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var AccountTakeoverRiskConfigurationType_NotifyConfiguration *smithy.Schema
-
-var AccountTakeoverRiskConfigurationType_Actions *smithy.Schema
-
-var AdminCreateUserConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminCreateUserConfigType",
-}, smithy.ShapeTypeStructure, 3)
-var AdminCreateUserConfigType_AllowAdminCreateUserOnly *smithy.Schema
-
-var AdminCreateUserConfigType_UnusedAccountValidityDays *smithy.Schema
-
-var AdminCreateUserConfigType_InviteMessageTemplate *smithy.Schema
-
-var _AdminCreateUserUnusedAccountValidityDaysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminCreateUserUnusedAccountValidityDaysType",
-}, smithy.ShapeTypeInteger, 0)
-
-var AdvancedSecurityAdditionalFlowsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdvancedSecurityAdditionalFlowsType",
-}, smithy.ShapeTypeStructure, 1)
-var AdvancedSecurityAdditionalFlowsType_CustomAuthMode *smithy.Schema
-
-var AdvancedSecurityEnabledModeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdvancedSecurityEnabledModeType",
-}, smithy.ShapeTypeEnum, 2)
-var AdvancedSecurityEnabledModeType_AUDIT *smithy.Schema
-
-var AdvancedSecurityEnabledModeType_ENFORCED *smithy.Schema
-
-var AdvancedSecurityModeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdvancedSecurityModeType",
-}, smithy.ShapeTypeEnum, 3)
-var AdvancedSecurityModeType_OFF *smithy.Schema
-
-var AdvancedSecurityModeType_AUDIT *smithy.Schema
-
-var AdvancedSecurityModeType_ENFORCED *smithy.Schema
-
-var _AliasAttributesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AliasAttributesListType",
-}, smithy.ShapeTypeList, 1)
-var _AliasAttributesListType_member *smithy.Schema
-
-var AliasAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AliasAttributeType",
-}, smithy.ShapeTypeEnum, 3)
-var AliasAttributeType_PHONE_NUMBER *smithy.Schema
-
-var AliasAttributeType_EMAIL *smithy.Schema
-
-var AliasAttributeType_PREFERRED_USERNAME *smithy.Schema
-
-var AliasExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AliasExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var AliasExistsException_message *smithy.Schema
-
-var _AllowedFirstAuthFactorsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AllowedFirstAuthFactorsListType",
-}, smithy.ShapeTypeList, 1)
-var _AllowedFirstAuthFactorsListType_member *smithy.Schema
-
-var AnalyticsConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AnalyticsConfigurationType",
-}, smithy.ShapeTypeStructure, 5)
-var AnalyticsConfigurationType_ApplicationId *smithy.Schema
-
-var AnalyticsConfigurationType_ApplicationArn *smithy.Schema
-
-var AnalyticsConfigurationType_RoleArn *smithy.Schema
-
-var AnalyticsConfigurationType_ExternalId *smithy.Schema
-
-var AnalyticsConfigurationType_UserDataShared *smithy.Schema
-
-var AnalyticsMetadataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AnalyticsMetadataType",
-}, smithy.ShapeTypeStructure, 1)
-var AnalyticsMetadataType_AnalyticsEndpointId *smithy.Schema
-
-var _ArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ArnType",
-}, smithy.ShapeTypeString, 0)
-
-var _AssetBytesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssetBytesType",
-}, smithy.ShapeTypeBlob, 0)
-
-var AssetCategoryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssetCategoryType",
-}, smithy.ShapeTypeEnum, 15)
-var AssetCategoryType_FAVICON_ICO *smithy.Schema
-
-var AssetCategoryType_FAVICON_SVG *smithy.Schema
-
-var AssetCategoryType_EMAIL_GRAPHIC *smithy.Schema
-
-var AssetCategoryType_SMS_GRAPHIC *smithy.Schema
-
-var AssetCategoryType_AUTH_APP_GRAPHIC *smithy.Schema
-
-var AssetCategoryType_PASSWORD_GRAPHIC *smithy.Schema
-
-var AssetCategoryType_PASSKEY_GRAPHIC *smithy.Schema
-
-var AssetCategoryType_PAGE_HEADER_LOGO *smithy.Schema
-
-var AssetCategoryType_PAGE_HEADER_BACKGROUND *smithy.Schema
-
-var AssetCategoryType_PAGE_FOOTER_LOGO *smithy.Schema
-
-var AssetCategoryType_PAGE_FOOTER_BACKGROUND *smithy.Schema
-
-var AssetCategoryType_PAGE_BACKGROUND *smithy.Schema
-
-var AssetCategoryType_FORM_BACKGROUND *smithy.Schema
-
-var AssetCategoryType_FORM_LOGO *smithy.Schema
-
-var AssetCategoryType_IDP_BUTTON_ICON *smithy.Schema
-
-var AssetExtensionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssetExtensionType",
-}, smithy.ShapeTypeEnum, 5)
-var AssetExtensionType_ICO *smithy.Schema
-
-var AssetExtensionType_JPEG *smithy.Schema
-
-var AssetExtensionType_PNG *smithy.Schema
-
-var AssetExtensionType_SVG *smithy.Schema
-
-var AssetExtensionType_WEBP *smithy.Schema
-
-var _AssetListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssetListType",
-}, smithy.ShapeTypeList, 1)
-var _AssetListType_member *smithy.Schema
-
-var AssetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssetType",
-}, smithy.ShapeTypeStructure, 5)
-var AssetType_Category *smithy.Schema
-
-var AssetType_ColorMode *smithy.Schema
-
-var AssetType_Extension *smithy.Schema
-
-var AssetType_Bytes *smithy.Schema
-
-var AssetType_ResourceId *smithy.Schema
-
-var AttributeDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeDataType",
-}, smithy.ShapeTypeEnum, 4)
-var AttributeDataType_STRING *smithy.Schema
-
-var AttributeDataType_NUMBER *smithy.Schema
-
-var AttributeDataType_DATETIME *smithy.Schema
-
-var AttributeDataType_BOOLEAN *smithy.Schema
-
-var _AttributeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeListType",
-}, smithy.ShapeTypeList, 1)
-var _AttributeListType_member *smithy.Schema
-
-var _AttributeMappingKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeMappingKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeMappingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeMappingType",
-}, smithy.ShapeTypeMap, 2)
-var _AttributeMappingType_key *smithy.Schema
-
-var _AttributeMappingType_value *smithy.Schema
-
-var _AttributeNameListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeNameListType",
-}, smithy.ShapeTypeList, 1)
-var _AttributeNameListType_member *smithy.Schema
-
-var _AttributeNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributesRequireVerificationBeforeUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributesRequireVerificationBeforeUpdateType",
-}, smithy.ShapeTypeList, 1)
-var _AttributesRequireVerificationBeforeUpdateType_member *smithy.Schema
-
-var AttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeType",
-}, smithy.ShapeTypeStructure, 2)
-var AttributeType_Name *smithy.Schema
-
-var AttributeType_Value *smithy.Schema
-
-var _AttributeValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AttributeValueType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AuthenticationResultType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthenticationResultType",
-}, smithy.ShapeTypeStructure, 6)
-var AuthenticationResultType_AccessToken *smithy.Schema
-
-var AuthenticationResultType_ExpiresIn *smithy.Schema
-
-var AuthenticationResultType_TokenType *smithy.Schema
-
-var AuthenticationResultType_RefreshToken *smithy.Schema
-
-var AuthenticationResultType_IdToken *smithy.Schema
-
-var AuthenticationResultType_NewDeviceMetadata *smithy.Schema
-
-var _AuthEventsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthEventsType",
-}, smithy.ShapeTypeList, 1)
-var _AuthEventsType_member *smithy.Schema
-
-var AuthEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthEventType",
-}, smithy.ShapeTypeStructure, 8)
-var AuthEventType_EventId *smithy.Schema
-
-var AuthEventType_EventType *smithy.Schema
-
-var AuthEventType_CreationDate *smithy.Schema
-
-var AuthEventType_EventResponse *smithy.Schema
-
-var AuthEventType_EventRisk *smithy.Schema
-
-var AuthEventType_ChallengeResponses *smithy.Schema
-
-var AuthEventType_EventContextData *smithy.Schema
-
-var AuthEventType_EventFeedback *smithy.Schema
-
-var AuthFactorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthFactorType",
-}, smithy.ShapeTypeEnum, 5)
-var AuthFactorType_PASSWORD *smithy.Schema
-
-var AuthFactorType_EMAIL_OTP *smithy.Schema
-
-var AuthFactorType_SMS_OTP *smithy.Schema
-
-var AuthFactorType_WEB_AUTHN *smithy.Schema
-
-var AuthFactorType_SOFTWARE_TOKEN *smithy.Schema
-
-var AuthFlowType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthFlowType",
-}, smithy.ShapeTypeEnum, 8)
-var AuthFlowType_USER_SRP_AUTH *smithy.Schema
-
-var AuthFlowType_REFRESH_TOKEN_AUTH *smithy.Schema
-
-var AuthFlowType_REFRESH_TOKEN *smithy.Schema
-
-var AuthFlowType_CUSTOM_AUTH *smithy.Schema
-
-var AuthFlowType_ADMIN_NO_SRP_AUTH *smithy.Schema
-
-var AuthFlowType_USER_PASSWORD_AUTH *smithy.Schema
-
-var AuthFlowType_ADMIN_USER_PASSWORD_AUTH *smithy.Schema
-
-var AuthFlowType_USER_AUTH *smithy.Schema
-
-var _AuthParametersType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthParametersType",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _AuthParametersType_key *smithy.Schema
-
-var _AuthParametersType_value *smithy.Schema
-
-var _AuthSessionValidityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AuthSessionValidityType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _AvailableChallengeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AvailableChallengeListType",
-}, smithy.ShapeTypeList, 1)
-var _AvailableChallengeListType_member *smithy.Schema
-
-var _AWSAccountIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AWSAccountIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _BlockedIPRangeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "BlockedIPRangeListType",
-}, smithy.ShapeTypeList, 1)
-var _BlockedIPRangeListType_member *smithy.Schema
-
-var _BooleanType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "BooleanType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _CallbackURLsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CallbackURLsListType",
-}, smithy.ShapeTypeList, 1)
-var _CallbackURLsListType_member *smithy.Schema
-
-var ChallengeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeName",
-}, smithy.ShapeTypeEnum, 2)
-var ChallengeName_Password *smithy.Schema
-
-var ChallengeName_Mfa *smithy.Schema
-
-var ChallengeNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeNameType",
-}, smithy.ShapeTypeEnum, 16)
-var ChallengeNameType_SMS_MFA *smithy.Schema
-
-var ChallengeNameType_EMAIL_OTP *smithy.Schema
-
-var ChallengeNameType_SOFTWARE_TOKEN_MFA *smithy.Schema
-
-var ChallengeNameType_SELECT_MFA_TYPE *smithy.Schema
-
-var ChallengeNameType_MFA_SETUP *smithy.Schema
-
-var ChallengeNameType_PASSWORD_VERIFIER *smithy.Schema
-
-var ChallengeNameType_CUSTOM_CHALLENGE *smithy.Schema
-
-var ChallengeNameType_SELECT_CHALLENGE *smithy.Schema
-
-var ChallengeNameType_DEVICE_SRP_AUTH *smithy.Schema
-
-var ChallengeNameType_DEVICE_PASSWORD_VERIFIER *smithy.Schema
-
-var ChallengeNameType_ADMIN_NO_SRP_AUTH *smithy.Schema
-
-var ChallengeNameType_NEW_PASSWORD_REQUIRED *smithy.Schema
-
-var ChallengeNameType_SMS_OTP *smithy.Schema
-
-var ChallengeNameType_PASSWORD *smithy.Schema
-
-var ChallengeNameType_WEB_AUTHN *smithy.Schema
-
-var ChallengeNameType_PASSWORD_SRP *smithy.Schema
-
-var _ChallengeParametersType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeParametersType",
-}, smithy.ShapeTypeMap, 2)
-var _ChallengeParametersType_key *smithy.Schema
-
-var _ChallengeParametersType_value *smithy.Schema
-
-var ChallengeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeResponse",
-}, smithy.ShapeTypeEnum, 2)
-var ChallengeResponse_Success *smithy.Schema
-
-var ChallengeResponse_Failure *smithy.Schema
-
-var _ChallengeResponseListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeResponseListType",
-}, smithy.ShapeTypeList, 1)
-var _ChallengeResponseListType_member *smithy.Schema
-
-var _ChallengeResponsesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeResponsesType",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _ChallengeResponsesType_key *smithy.Schema
-
-var _ChallengeResponsesType_value *smithy.Schema
-
-var ChallengeResponseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChallengeResponseType",
-}, smithy.ShapeTypeStructure, 2)
-var ChallengeResponseType_ChallengeName *smithy.Schema
-
-var ChallengeResponseType_ChallengeResponse *smithy.Schema
-
-var ClientAuthenticationResultType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientAuthenticationResultType",
-}, smithy.ShapeTypeStructure, 3)
-var ClientAuthenticationResultType_AccessToken *smithy.Schema
-
-var ClientAuthenticationResultType_ExpiresIn *smithy.Schema
-
-var ClientAuthenticationResultType_TokenType *smithy.Schema
-
-var _ClientIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientIdType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ClientMetadataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientMetadataType",
-}, smithy.ShapeTypeMap, 2)
-var _ClientMetadataType_key *smithy.Schema
-
-var _ClientMetadataType_value *smithy.Schema
-
-var _ClientNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientPermissionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientPermissionListType",
-}, smithy.ShapeTypeList, 1)
-var _ClientPermissionListType_member *smithy.Schema
-
-var _ClientPermissionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientPermissionType",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientSecretDescriptorListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientSecretDescriptorListType",
-}, smithy.ShapeTypeList, 1)
-var _ClientSecretDescriptorListType_member *smithy.Schema
-
-var ClientSecretDescriptorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientSecretDescriptorType",
-}, smithy.ShapeTypeStructure, 3)
-var ClientSecretDescriptorType_ClientSecretId *smithy.Schema
-
-var ClientSecretDescriptorType_ClientSecretValue *smithy.Schema
-
-var ClientSecretDescriptorType_ClientSecretCreateDate *smithy.Schema
-
-var _ClientSecretIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientSecretIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientSecretType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ClientSecretType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CloudWatchLogsConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CloudWatchLogsConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var CloudWatchLogsConfigurationType_LogGroupArn *smithy.Schema
-
-var _CodeDeliveryDetailsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CodeDeliveryDetailsListType",
-}, smithy.ShapeTypeList, 1)
-var _CodeDeliveryDetailsListType_member *smithy.Schema
-
-var CodeDeliveryDetailsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CodeDeliveryDetailsType",
-}, smithy.ShapeTypeStructure, 3)
-var CodeDeliveryDetailsType_Destination *smithy.Schema
-
-var CodeDeliveryDetailsType_DeliveryMedium *smithy.Schema
-
-var CodeDeliveryDetailsType_AttributeName *smithy.Schema
-
-var CodeDeliveryFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CodeDeliveryFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var CodeDeliveryFailureException_message *smithy.Schema
-
-var CodeMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CodeMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var CodeMismatchException_message *smithy.Schema
-
-var ColorSchemeModeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ColorSchemeModeType",
-}, smithy.ShapeTypeEnum, 3)
-var ColorSchemeModeType_LIGHT *smithy.Schema
-
-var ColorSchemeModeType_DARK *smithy.Schema
-
-var ColorSchemeModeType_DYNAMIC *smithy.Schema
-
-var _CompletionMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompletionMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var CompromisedCredentialsActionsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompromisedCredentialsActionsType",
-}, smithy.ShapeTypeStructure, 1)
-var CompromisedCredentialsActionsType_EventAction *smithy.Schema
-
-var CompromisedCredentialsEventActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompromisedCredentialsEventActionType",
-}, smithy.ShapeTypeEnum, 2)
-var CompromisedCredentialsEventActionType_BLOCK *smithy.Schema
-
-var CompromisedCredentialsEventActionType_NO_ACTION *smithy.Schema
-
-var CompromisedCredentialsRiskConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompromisedCredentialsRiskConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var CompromisedCredentialsRiskConfigurationType_EventFilter *smithy.Schema
-
-var CompromisedCredentialsRiskConfigurationType_Actions *smithy.Schema
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ConcurrentModificationException_message *smithy.Schema
-
-var _ConfiguredUserAuthFactorsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfiguredUserAuthFactorsListType",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredUserAuthFactorsListType_member *smithy.Schema
-
-var _ConfirmationCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmationCodeType",
-}, smithy.ShapeTypeString, 0)
-
-var ContextDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ContextDataType",
-}, smithy.ShapeTypeStructure, 5)
-var ContextDataType_IpAddress *smithy.Schema
-
-var ContextDataType_ServerName *smithy.Schema
-
-var ContextDataType_ServerPath *smithy.Schema
-
-var ContextDataType_HttpHeaders *smithy.Schema
-
-var ContextDataType_EncodedData *smithy.Schema
-
-var _CSSType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CSSType",
-}, smithy.ShapeTypeString, 0)
-
-var _CSSVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CSSVersionType",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomAttributeNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomAttributeNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomAttributesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomAttributesListType",
-}, smithy.ShapeTypeList, 1)
-var _CustomAttributesListType_member *smithy.Schema
-
-var CustomDomainConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomDomainConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var CustomDomainConfigType_CertificateArn *smithy.Schema
-
-var CustomDomainConfigType_SecurityPolicy *smithy.Schema
-
-var CustomEmailLambdaVersionConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomEmailLambdaVersionConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var CustomEmailLambdaVersionConfigType_LambdaVersion *smithy.Schema
-
-var CustomEmailLambdaVersionConfigType_LambdaArn *smithy.Schema
-
-var CustomEmailSenderLambdaVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomEmailSenderLambdaVersionType",
-}, smithy.ShapeTypeEnum, 1)
-var CustomEmailSenderLambdaVersionType_V1_0 *smithy.Schema
-
-var CustomSMSLambdaVersionConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomSMSLambdaVersionConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var CustomSMSLambdaVersionConfigType_LambdaVersion *smithy.Schema
-
-var CustomSMSLambdaVersionConfigType_LambdaArn *smithy.Schema
-
-var CustomSMSSenderLambdaVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CustomSMSSenderLambdaVersionType",
-}, smithy.ShapeTypeEnum, 1)
-var CustomSMSSenderLambdaVersionType_V1_0 *smithy.Schema
-
-var _DateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DefaultEmailOptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DefaultEmailOptionType",
-}, smithy.ShapeTypeEnum, 2)
-var DefaultEmailOptionType_CONFIRM_WITH_LINK *smithy.Schema
-
-var DefaultEmailOptionType_CONFIRM_WITH_CODE *smithy.Schema
-
-var DeletionProtectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeletionProtectionType",
-}, smithy.ShapeTypeEnum, 2)
-var DeletionProtectionType_ACTIVE *smithy.Schema
-
-var DeletionProtectionType_INACTIVE *smithy.Schema
-
-var _DeliveryMediumListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeliveryMediumListType",
-}, smithy.ShapeTypeList, 1)
-var _DeliveryMediumListType_member *smithy.Schema
-
-var DeliveryMediumType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeliveryMediumType",
-}, smithy.ShapeTypeEnum, 2)
-var DeliveryMediumType_SMS *smithy.Schema
-
-var DeliveryMediumType_EMAIL *smithy.Schema
-
-var _DescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescriptionType",
-}, smithy.ShapeTypeString, 0)
-
-var DeviceConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var DeviceConfigurationType_ChallengeRequiredOnNewDevice *smithy.Schema
-
-var DeviceConfigurationType_DeviceOnlyRememberedOnUserPrompt *smithy.Schema
-
-var DeviceKeyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceKeyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var DeviceKeyExistsException_message *smithy.Schema
-
-var _DeviceKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceListType",
-}, smithy.ShapeTypeList, 1)
-var _DeviceListType_member *smithy.Schema
-
-var _DeviceNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceNameType",
-}, smithy.ShapeTypeString, 0)
-
-var DeviceRememberedStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceRememberedStatusType",
-}, smithy.ShapeTypeEnum, 2)
-var DeviceRememberedStatusType_REMEMBERED *smithy.Schema
-
-var DeviceRememberedStatusType_NOT_REMEMBERED *smithy.Schema
-
-var DeviceSecretVerifierConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceSecretVerifierConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var DeviceSecretVerifierConfigType_PasswordVerifier *smithy.Schema
-
-var DeviceSecretVerifierConfigType_Salt *smithy.Schema
-
-var DeviceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeviceType",
-}, smithy.ShapeTypeStructure, 5)
-var DeviceType_DeviceKey *smithy.Schema
-
-var DeviceType_DeviceAttributes *smithy.Schema
-
-var DeviceType_DeviceCreateDate *smithy.Schema
-
-var DeviceType_DeviceLastModifiedDate *smithy.Schema
-
-var DeviceType_DeviceLastAuthenticatedDate *smithy.Schema
-
-var _Document = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "Document",
-}, smithy.ShapeTypeDocument, 0)
-
-var DomainDescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DomainDescriptionType",
-}, smithy.ShapeTypeStructure, 10)
-var DomainDescriptionType_UserPoolId *smithy.Schema
-
-var DomainDescriptionType_AWSAccountId *smithy.Schema
-
-var DomainDescriptionType_Domain *smithy.Schema
-
-var DomainDescriptionType_S3Bucket *smithy.Schema
-
-var DomainDescriptionType_CloudFrontDistribution *smithy.Schema
-
-var DomainDescriptionType_Version *smithy.Schema
-
-var DomainDescriptionType_Status *smithy.Schema
-
-var DomainDescriptionType_CustomDomainConfig *smithy.Schema
-
-var DomainDescriptionType_ManagedLoginVersion *smithy.Schema
-
-var DomainDescriptionType_Routing *smithy.Schema
-
-var DomainStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DomainStatusType",
-}, smithy.ShapeTypeEnum, 5)
-var DomainStatusType_CREATING *smithy.Schema
-
-var DomainStatusType_DELETING *smithy.Schema
-
-var DomainStatusType_UPDATING *smithy.Schema
-
-var DomainStatusType_ACTIVE *smithy.Schema
-
-var DomainStatusType_FAILED *smithy.Schema
-
-var _DomainType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DomainType",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DomainVersionType",
-}, smithy.ShapeTypeString, 0)
-
-var DuplicateProviderException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DuplicateProviderException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var DuplicateProviderException_message *smithy.Schema
-
-var _EmailAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailAddressType",
-}, smithy.ShapeTypeString, 0)
-
-var EmailConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailConfigurationType",
-}, smithy.ShapeTypeStructure, 5)
-var EmailConfigurationType_SourceArn *smithy.Schema
-
-var EmailConfigurationType_ReplyToEmailAddress *smithy.Schema
-
-var EmailConfigurationType_EmailSendingAccount *smithy.Schema
-
-var EmailConfigurationType_From *smithy.Schema
-
-var EmailConfigurationType_ConfigurationSet *smithy.Schema
-
-var _EmailInviteMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailInviteMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var EmailMfaConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailMfaConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var EmailMfaConfigType_Message *smithy.Schema
-
-var EmailMfaConfigType_Subject *smithy.Schema
-
-var _EmailMfaMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailMfaMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var EmailMfaSettingsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailMfaSettingsType",
-}, smithy.ShapeTypeStructure, 2)
-var EmailMfaSettingsType_Enabled *smithy.Schema
-
-var EmailMfaSettingsType_PreferredMfa *smithy.Schema
-
-var _EmailMfaSubjectType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailMfaSubjectType",
-}, smithy.ShapeTypeString, 0)
-
-var _EmailNotificationBodyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailNotificationBodyType",
-}, smithy.ShapeTypeString, 0)
-
-var _EmailNotificationSubjectType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailNotificationSubjectType",
-}, smithy.ShapeTypeString, 0)
-
-var EmailSendingAccountType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailSendingAccountType",
-}, smithy.ShapeTypeEnum, 2)
-var EmailSendingAccountType_COGNITO_DEFAULT *smithy.Schema
-
-var EmailSendingAccountType_DEVELOPER *smithy.Schema
-
-var _EmailVerificationMessageByLinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailVerificationMessageByLinkType",
-}, smithy.ShapeTypeString, 0)
-
-var _EmailVerificationMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailVerificationMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var _EmailVerificationSubjectByLinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailVerificationSubjectByLinkType",
-}, smithy.ShapeTypeString, 0)
-
-var _EmailVerificationSubjectType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EmailVerificationSubjectType",
-}, smithy.ShapeTypeString, 0)
-
-var EnableSoftwareTokenMFAException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EnableSoftwareTokenMFAException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EnableSoftwareTokenMFAException_message *smithy.Schema
-
-var _EncryptionKeyArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EncryptionKeyArnType",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EncryptionKeyType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionKeyType_AWS_OWNED_KEY *smithy.Schema
-
-var EncryptionKeyType_CUSTOMER_MANAGED_KEY *smithy.Schema
-
-var EumsSmsConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EumsSmsConfigurationType",
-}, smithy.ShapeTypeStructure, 7)
-var EumsSmsConfigurationType_CallerArn *smithy.Schema
-
-var EumsSmsConfigurationType_ExternalId *smithy.Schema
-
-var EumsSmsConfigurationType_OriginationIdentity *smithy.Schema
-
-var EumsSmsConfigurationType_ConfigurationSetName *smithy.Schema
-
-var EumsSmsConfigurationType_InEntityId *smithy.Schema
-
-var EumsSmsConfigurationType_InTemplateId *smithy.Schema
-
-var EumsSmsConfigurationType_Region *smithy.Schema
-
-var EventContextDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventContextDataType",
-}, smithy.ShapeTypeStructure, 5)
-var EventContextDataType_IpAddress *smithy.Schema
-
-var EventContextDataType_DeviceName *smithy.Schema
-
-var EventContextDataType_Timezone *smithy.Schema
-
-var EventContextDataType_City *smithy.Schema
-
-var EventContextDataType_Country *smithy.Schema
-
-var EventFeedbackType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventFeedbackType",
-}, smithy.ShapeTypeStructure, 3)
-var EventFeedbackType_FeedbackValue *smithy.Schema
-
-var EventFeedbackType_Provider *smithy.Schema
-
-var EventFeedbackType_FeedbackDate *smithy.Schema
-
-var _EventFiltersType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventFiltersType",
-}, smithy.ShapeTypeList, 1)
-var _EventFiltersType_member *smithy.Schema
-
-var EventFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventFilterType",
-}, smithy.ShapeTypeEnum, 3)
-var EventFilterType_SIGN_IN *smithy.Schema
-
-var EventFilterType_PASSWORD_CHANGE *smithy.Schema
-
-var EventFilterType_SIGN_UP *smithy.Schema
-
-var _EventIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventIdType",
-}, smithy.ShapeTypeString, 0)
-
-var EventResponseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventResponseType",
-}, smithy.ShapeTypeEnum, 3)
-var EventResponseType_Pass *smithy.Schema
-
-var EventResponseType_Fail *smithy.Schema
-
-var EventResponseType_InProgress *smithy.Schema
-
-var EventRiskType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventRiskType",
-}, smithy.ShapeTypeStructure, 3)
-var EventRiskType_RiskDecision *smithy.Schema
-
-var EventRiskType_RiskLevel *smithy.Schema
-
-var EventRiskType_CompromisedCredentialsDetected *smithy.Schema
-
-var EventSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventSourceName",
-}, smithy.ShapeTypeEnum, 2)
-var EventSourceName_USER_NOTIFICATION *smithy.Schema
-
-var EventSourceName_USER_AUTH_EVENTS *smithy.Schema
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "EventType",
-}, smithy.ShapeTypeEnum, 5)
-var EventType_SignIn *smithy.Schema
-
-var EventType_SignUp *smithy.Schema
-
-var EventType_ForgotPassword *smithy.Schema
-
-var EventType_PasswordChange *smithy.Schema
-
-var EventType_ResendCode *smithy.Schema
-
-var ExpiredCodeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ExpiredCodeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ExpiredCodeException_message *smithy.Schema
-
-var _ExplicitAuthFlowsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ExplicitAuthFlowsListType",
-}, smithy.ShapeTypeList, 1)
-var _ExplicitAuthFlowsListType_member *smithy.Schema
-
-var ExplicitAuthFlowsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ExplicitAuthFlowsType",
-}, smithy.ShapeTypeEnum, 9)
-var ExplicitAuthFlowsType_ADMIN_NO_SRP_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_CUSTOM_AUTH_FLOW_ONLY *smithy.Schema
-
-var ExplicitAuthFlowsType_USER_PASSWORD_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_ADMIN_USER_PASSWORD_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_CUSTOM_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_USER_PASSWORD_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_USER_SRP_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_REFRESH_TOKEN_AUTH *smithy.Schema
-
-var ExplicitAuthFlowsType_ALLOW_USER_AUTH *smithy.Schema
-
-var FailoverType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "FailoverType",
-}, smithy.ShapeTypeStructure, 2)
-var FailoverType_SecondaryRegion *smithy.Schema
-
-var FailoverType_PrimaryRoute53HealthCheckId *smithy.Schema
-
-var FeatureType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "FeatureType",
-}, smithy.ShapeTypeEnum, 2)
-var FeatureType_ENABLED *smithy.Schema
-
-var FeatureType_DISABLED *smithy.Schema
-
-var FeatureUnavailableInTierException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "FeatureUnavailableInTierException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var FeatureUnavailableInTierException_message *smithy.Schema
-
-var FeedbackValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "FeedbackValueType",
-}, smithy.ShapeTypeEnum, 2)
-var FeedbackValueType_VALID *smithy.Schema
-
-var FeedbackValueType_INVALID *smithy.Schema
-
-var FirehoseConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "FirehoseConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var FirehoseConfigurationType_StreamArn *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_message *smithy.Schema
-
-var _ForceAliasCreation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForceAliasCreation",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _GenerateSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GenerateSecret",
-}, smithy.ShapeTypeBoolean, 0)
-
-var GroupExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GroupExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var GroupExistsException_message *smithy.Schema
-
-var _GroupListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GroupListType",
-}, smithy.ShapeTypeList, 1)
-var _GroupListType_member *smithy.Schema
-
-var _GroupNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GroupNameType",
-}, smithy.ShapeTypeString, 0)
-
-var GroupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GroupType",
-}, smithy.ShapeTypeStructure, 7)
-var GroupType_GroupName *smithy.Schema
-
-var GroupType_UserPoolId *smithy.Schema
-
-var GroupType_Description *smithy.Schema
-
-var GroupType_RoleArn *smithy.Schema
-
-var GroupType_Precedence *smithy.Schema
-
-var GroupType_LastModifiedDate *smithy.Schema
-
-var GroupType_CreationDate *smithy.Schema
-
-var _HealthCheckIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "HealthCheckIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _HexStringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "HexStringType",
-}, smithy.ShapeTypeString, 0)
-
-var HttpHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "HttpHeader",
-}, smithy.ShapeTypeStructure, 2)
-var HttpHeader_headerName *smithy.Schema
-
-var HttpHeader_headerValue *smithy.Schema
-
-var _HttpHeaderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "HttpHeaderList",
-}, smithy.ShapeTypeList, 1)
-var _HttpHeaderList_member *smithy.Schema
-
-var IdentityProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IdentityProviderType",
-}, smithy.ShapeTypeStructure, 8)
-var IdentityProviderType_UserPoolId *smithy.Schema
-
-var IdentityProviderType_ProviderName *smithy.Schema
-
-var IdentityProviderType_ProviderType *smithy.Schema
-
-var IdentityProviderType_ProviderDetails *smithy.Schema
-
-var IdentityProviderType_AttributeMapping *smithy.Schema
-
-var IdentityProviderType_IdpIdentifiers *smithy.Schema
-
-var IdentityProviderType_LastModifiedDate *smithy.Schema
-
-var IdentityProviderType_CreationDate *smithy.Schema
-
-var IdentityProviderTypeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IdentityProviderTypeType",
-}, smithy.ShapeTypeEnum, 6)
-var IdentityProviderTypeType_SAML *smithy.Schema
-
-var IdentityProviderTypeType_Facebook *smithy.Schema
-
-var IdentityProviderTypeType_Google *smithy.Schema
-
-var IdentityProviderTypeType_LoginWithAmazon *smithy.Schema
-
-var IdentityProviderTypeType_SignInWithApple *smithy.Schema
-
-var IdentityProviderTypeType_OIDC *smithy.Schema
-
-var _IdpIdentifiersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IdpIdentifiersListType",
-}, smithy.ShapeTypeList, 1)
-var _IdpIdentifiersListType_member *smithy.Schema
-
-var _IdpIdentifierType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IdpIdentifierType",
-}, smithy.ShapeTypeString, 0)
-
-var _IdTokenValidityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IdTokenValidityType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ImageFileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ImageFileType",
-}, smithy.ShapeTypeBlob, 0)
-
-var _ImageUrlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ImageUrlType",
-}, smithy.ShapeTypeString, 0)
-
-var InboundFederationLambdaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InboundFederationLambdaType",
-}, smithy.ShapeTypeStructure, 2)
-var InboundFederationLambdaType_LambdaVersion *smithy.Schema
-
-var InboundFederationLambdaType_LambdaArn *smithy.Schema
-
-var InboundFederationLambdaVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InboundFederationLambdaVersionType",
-}, smithy.ShapeTypeEnum, 1)
-var InboundFederationLambdaVersionType_V1_0 *smithy.Schema
-
-var _IntegerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IntegerType",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InternalErrorException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalErrorException_message *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerException_message *smithy.Schema
-
-var InvalidEmailRoleAccessPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidEmailRoleAccessPolicyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidEmailRoleAccessPolicyException_message *smithy.Schema
-
-var InvalidLambdaResponseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidLambdaResponseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidLambdaResponseException_message *smithy.Schema
-
-var InvalidOAuthFlowException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidOAuthFlowException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidOAuthFlowException_message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterException_message *smithy.Schema
-
-var InvalidParameterException_reasonCode *smithy.Schema
-
-var _InvalidParameterExceptionReasonCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidParameterExceptionReasonCodeType",
-}, smithy.ShapeTypeString, 0)
-
-var InvalidPasswordException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidPasswordException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidPasswordException_message *smithy.Schema
-
-var InvalidSmsRoleAccessPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidSmsRoleAccessPolicyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidSmsRoleAccessPolicyException_message *smithy.Schema
-
-var InvalidSmsRoleTrustRelationshipException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidSmsRoleTrustRelationshipException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidSmsRoleTrustRelationshipException_message *smithy.Schema
-
-var InvalidUserPoolConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InvalidUserPoolConfigurationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidUserPoolConfigurationException_message *smithy.Schema
-
-var IssuerConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IssuerConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var IssuerConfigurationType_Type *smithy.Schema
-
-var IssuerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "IssuerType",
-}, smithy.ShapeTypeEnum, 2)
-var IssuerType_ORIGINAL *smithy.Schema
-
-var IssuerType_UPDATED *smithy.Schema
-
-var KeyConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "KeyConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var KeyConfigurationType_KeyType *smithy.Schema
-
-var KeyConfigurationType_KmsKeyArn *smithy.Schema
-
-var LambdaConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LambdaConfigType",
-}, smithy.ShapeTypeStructure, 15)
-var LambdaConfigType_PreSignUp *smithy.Schema
-
-var LambdaConfigType_CustomMessage *smithy.Schema
-
-var LambdaConfigType_PostConfirmation *smithy.Schema
-
-var LambdaConfigType_PreAuthentication *smithy.Schema
-
-var LambdaConfigType_PostAuthentication *smithy.Schema
-
-var LambdaConfigType_DefineAuthChallenge *smithy.Schema
-
-var LambdaConfigType_CreateAuthChallenge *smithy.Schema
-
-var LambdaConfigType_VerifyAuthChallengeResponse *smithy.Schema
-
-var LambdaConfigType_PreTokenGeneration *smithy.Schema
-
-var LambdaConfigType_UserMigration *smithy.Schema
-
-var LambdaConfigType_PreTokenGenerationConfig *smithy.Schema
-
-var LambdaConfigType_CustomSMSSender *smithy.Schema
-
-var LambdaConfigType_CustomEmailSender *smithy.Schema
-
-var LambdaConfigType_KMSKeyID *smithy.Schema
-
-var LambdaConfigType_InboundFederation *smithy.Schema
-
-var _LanguageIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LanguageIdType",
-}, smithy.ShapeTypeString, 0)
-
-var LimitClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LimitClass",
-}, smithy.ShapeTypeEnum, 1)
-var LimitClass_API_CATEGORY *smithy.Schema
-
-var LimitDefinitionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LimitDefinitionType",
-}, smithy.ShapeTypeStructure, 2)
-var LimitDefinitionType_LimitClass *smithy.Schema
-
-var LimitDefinitionType_Attributes *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_message *smithy.Schema
-
-var LimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LimitType",
-}, smithy.ShapeTypeStructure, 3)
-var LimitType_LimitDefinition *smithy.Schema
-
-var LimitType_ProvisionedLimitValue *smithy.Schema
-
-var LimitType_FreeLimitValue *smithy.Schema
-
-var _LinksType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LinksType",
-}, smithy.ShapeTypeMap, 2)
-var _LinksType_key *smithy.Schema
-
-var _LinksType_value *smithy.Schema
-
-var _LinkUrlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LinkUrlType",
-}, smithy.ShapeTypeString, 0)
-
-var _ListOfStringTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListOfStringTypes",
-}, smithy.ShapeTypeList, 1)
-var _ListOfStringTypes_member *smithy.Schema
-
-var _ListProvidersLimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListProvidersLimitType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListResourceServersLimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListResourceServersLimitType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListTermsRequestMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTermsRequestMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LogConfigurationListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LogConfigurationListType",
-}, smithy.ShapeTypeList, 1)
-var _LogConfigurationListType_member *smithy.Schema
-
-var LogConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LogConfigurationType",
-}, smithy.ShapeTypeStructure, 5)
-var LogConfigurationType_LogLevel *smithy.Schema
-
-var LogConfigurationType_EventSource *smithy.Schema
-
-var LogConfigurationType_CloudWatchLogsConfiguration *smithy.Schema
-
-var LogConfigurationType_S3Configuration *smithy.Schema
-
-var LogConfigurationType_FirehoseConfiguration *smithy.Schema
-
-var LogDeliveryConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LogDeliveryConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var LogDeliveryConfigurationType_UserPoolId *smithy.Schema
-
-var LogDeliveryConfigurationType_LogConfigurations *smithy.Schema
-
-var LogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LogLevel",
-}, smithy.ShapeTypeEnum, 2)
-var LogLevel_ERROR *smithy.Schema
-
-var LogLevel_INFO *smithy.Schema
-
-var _LogoutURLsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LogoutURLsListType",
-}, smithy.ShapeTypeList, 1)
-var _LogoutURLsListType_member *smithy.Schema
-
-var _LongType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "LongType",
-}, smithy.ShapeTypeLong, 0)
-
-var ManagedLoginBrandingExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ManagedLoginBrandingExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ManagedLoginBrandingExistsException_message *smithy.Schema
-
-var _ManagedLoginBrandingIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ManagedLoginBrandingIdType",
-}, smithy.ShapeTypeString, 0)
-
-var ManagedLoginBrandingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ManagedLoginBrandingType",
-}, smithy.ShapeTypeStructure, 7)
-var ManagedLoginBrandingType_ManagedLoginBrandingId *smithy.Schema
-
-var ManagedLoginBrandingType_UserPoolId *smithy.Schema
-
-var ManagedLoginBrandingType_UseCognitoProvidedValues *smithy.Schema
-
-var ManagedLoginBrandingType_Settings *smithy.Schema
-
-var ManagedLoginBrandingType_Assets *smithy.Schema
-
-var ManagedLoginBrandingType_CreationDate *smithy.Schema
-
-var ManagedLoginBrandingType_LastModifiedDate *smithy.Schema
-
-var MessageActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MessageActionType",
-}, smithy.ShapeTypeEnum, 2)
-var MessageActionType_RESEND *smithy.Schema
-
-var MessageActionType_SUPPRESS *smithy.Schema
-
-var MessageTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MessageTemplateType",
-}, smithy.ShapeTypeStructure, 3)
-var MessageTemplateType_SMSMessage *smithy.Schema
-
-var MessageTemplateType_EmailMessage *smithy.Schema
-
-var MessageTemplateType_EmailSubject *smithy.Schema
-
-var _MessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MessageType",
-}, smithy.ShapeTypeString, 0)
-
-var MFAMethodNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MFAMethodNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var MFAMethodNotFoundException_message *smithy.Schema
-
-var _MFAOptionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MFAOptionListType",
-}, smithy.ShapeTypeList, 1)
-var _MFAOptionListType_member *smithy.Schema
-
-var MFAOptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "MFAOptionType",
-}, smithy.ShapeTypeStructure, 2)
-var MFAOptionType_DeliveryMedium *smithy.Schema
-
-var MFAOptionType_AttributeName *smithy.Schema
-
-var NewDeviceMetadataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "NewDeviceMetadataType",
-}, smithy.ShapeTypeStructure, 2)
-var NewDeviceMetadataType_DeviceKey *smithy.Schema
-
-var NewDeviceMetadataType_DeviceGroupKey *smithy.Schema
-
-var NotAuthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "NotAuthorizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var NotAuthorizedException_message *smithy.Schema
-
-var NotifyConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "NotifyConfigurationType",
-}, smithy.ShapeTypeStructure, 6)
-var NotifyConfigurationType_From *smithy.Schema
-
-var NotifyConfigurationType_ReplyTo *smithy.Schema
-
-var NotifyConfigurationType_SourceArn *smithy.Schema
-
-var NotifyConfigurationType_BlockEmail *smithy.Schema
-
-var NotifyConfigurationType_NoActionEmail *smithy.Schema
-
-var NotifyConfigurationType_MfaEmail *smithy.Schema
-
-var NotifyEmailType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "NotifyEmailType",
-}, smithy.ShapeTypeStructure, 3)
-var NotifyEmailType_Subject *smithy.Schema
-
-var NotifyEmailType_HtmlBody *smithy.Schema
-
-var NotifyEmailType_TextBody *smithy.Schema
-
-var NumberAttributeConstraintsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "NumberAttributeConstraintsType",
-}, smithy.ShapeTypeStructure, 2)
-var NumberAttributeConstraintsType_MinValue *smithy.Schema
-
-var NumberAttributeConstraintsType_MaxValue *smithy.Schema
-
-var _OAuthFlowsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "OAuthFlowsType",
-}, smithy.ShapeTypeList, 1)
-var _OAuthFlowsType_member *smithy.Schema
-
-var OAuthFlowType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "OAuthFlowType",
-}, smithy.ShapeTypeEnum, 3)
-var OAuthFlowType_code *smithy.Schema
-
-var OAuthFlowType_implicit *smithy.Schema
-
-var OAuthFlowType_client_credentials *smithy.Schema
-
-var OperationNotEnabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "OperationNotEnabledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var OperationNotEnabledException_message *smithy.Schema
-
-var _OptionalArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "OptionalArnType",
-}, smithy.ShapeTypeString, 0)
-
-var _PaginationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PaginationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _PaginationKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PaginationKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var PasswordHashingAlgorithmType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordHashingAlgorithmType",
-}, smithy.ShapeTypeEnum, 4)
-var PasswordHashingAlgorithmType_BCRYPT *smithy.Schema
-
-var PasswordHashingAlgorithmType_SCRYPT *smithy.Schema
-
-var PasswordHashingAlgorithmType_ARGON2ID *smithy.Schema
-
-var PasswordHashingAlgorithmType_PBKDF2_SHA256 *smithy.Schema
-
-var PasswordHistoryPolicyViolationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordHistoryPolicyViolationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var PasswordHistoryPolicyViolationException_message *smithy.Schema
-
-var _PasswordHistorySizeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordHistorySizeType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PasswordPolicyMinLengthType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordPolicyMinLengthType",
-}, smithy.ShapeTypeInteger, 0)
-
-var PasswordPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordPolicyType",
-}, smithy.ShapeTypeStructure, 7)
-var PasswordPolicyType_MinimumLength *smithy.Schema
-
-var PasswordPolicyType_RequireUppercase *smithy.Schema
-
-var PasswordPolicyType_RequireLowercase *smithy.Schema
-
-var PasswordPolicyType_RequireNumbers *smithy.Schema
-
-var PasswordPolicyType_RequireSymbols *smithy.Schema
-
-var PasswordPolicyType_PasswordHistorySize *smithy.Schema
-
-var PasswordPolicyType_TemporaryPasswordValidityDays *smithy.Schema
-
-var PasswordResetRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordResetRequiredException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var PasswordResetRequiredException_message *smithy.Schema
-
-var _PasswordType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PasswordType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PoolQueryLimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PoolQueryLimitType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PrecedenceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PrecedenceType",
-}, smithy.ShapeTypeInteger, 0)
-
-var PreconditionNotMetException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PreconditionNotMetException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var PreconditionNotMetException_message *smithy.Schema
-
-var _PreSignedUrlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PreSignedUrlType",
-}, smithy.ShapeTypeString, 0)
-
-var PreTokenGenerationLambdaVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PreTokenGenerationLambdaVersionType",
-}, smithy.ShapeTypeEnum, 3)
-var PreTokenGenerationLambdaVersionType_V1_0 *smithy.Schema
-
-var PreTokenGenerationLambdaVersionType_V2_0 *smithy.Schema
-
-var PreTokenGenerationLambdaVersionType_V3_0 *smithy.Schema
-
-var PreTokenGenerationVersionConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PreTokenGenerationVersionConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var PreTokenGenerationVersionConfigType_LambdaVersion *smithy.Schema
-
-var PreTokenGenerationVersionConfigType_LambdaArn *smithy.Schema
-
-var PreventUserExistenceErrorTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PreventUserExistenceErrorTypes",
-}, smithy.ShapeTypeEnum, 2)
-var PreventUserExistenceErrorTypes_LEGACY *smithy.Schema
-
-var PreventUserExistenceErrorTypes_ENABLED *smithy.Schema
-
-var _PriorityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "PriorityType",
-}, smithy.ShapeTypeInteger, 0)
-
-var ProviderDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProviderDescription",
-}, smithy.ShapeTypeStructure, 4)
-var ProviderDescription_ProviderName *smithy.Schema
-
-var ProviderDescription_ProviderType *smithy.Schema
-
-var ProviderDescription_LastModifiedDate *smithy.Schema
-
-var ProviderDescription_CreationDate *smithy.Schema
-
-var _ProviderDetailsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProviderDetailsType",
-}, smithy.ShapeTypeMap, 2)
-var _ProviderDetailsType_key *smithy.Schema
-
-var _ProviderDetailsType_value *smithy.Schema
-
-var _ProviderNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProviderNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _ProviderNameTypeV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProviderNameTypeV2",
-}, smithy.ShapeTypeString, 0)
-
-var _ProvidersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProvidersListType",
-}, smithy.ShapeTypeList, 1)
-var _ProvidersListType_member *smithy.Schema
-
-var ProviderUserIdentifierType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ProviderUserIdentifierType",
-}, smithy.ShapeTypeStructure, 3)
-var ProviderUserIdentifierType_ProviderName *smithy.Schema
-
-var ProviderUserIdentifierType_ProviderAttributeName *smithy.Schema
-
-var ProviderUserIdentifierType_ProviderAttributeValue *smithy.Schema
-
-var _QueryLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "QueryLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryLimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "QueryLimitType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RecoveryMechanismsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RecoveryMechanismsType",
-}, smithy.ShapeTypeList, 1)
-var _RecoveryMechanismsType_member *smithy.Schema
-
-var RecoveryOptionNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RecoveryOptionNameType",
-}, smithy.ShapeTypeEnum, 3)
-var RecoveryOptionNameType_VERIFIED_EMAIL *smithy.Schema
-
-var RecoveryOptionNameType_VERIFIED_PHONE_NUMBER *smithy.Schema
-
-var RecoveryOptionNameType_ADMIN_ONLY *smithy.Schema
-
-var RecoveryOptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RecoveryOptionType",
-}, smithy.ShapeTypeStructure, 2)
-var RecoveryOptionType_Priority *smithy.Schema
-
-var RecoveryOptionType_Name *smithy.Schema
-
-var _RedirectUrlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RedirectUrlType",
-}, smithy.ShapeTypeString, 0)
-
-var RefreshTokenReuseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RefreshTokenReuseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var RefreshTokenReuseException_message *smithy.Schema
-
-var RefreshTokenRotationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RefreshTokenRotationType",
-}, smithy.ShapeTypeStructure, 2)
-var RefreshTokenRotationType_Feature *smithy.Schema
-
-var RefreshTokenRotationType_RetryGracePeriodSeconds *smithy.Schema
-
-var _RefreshTokenValidityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RefreshTokenValidityType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RegionCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RegionCodeType",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RegionNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _RelyingPartyIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RelyingPartyIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _ReplicaRegionsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ReplicaRegionsType",
-}, smithy.ShapeTypeList, 1)
-var _ReplicaRegionsType_member *smithy.Schema
-
-var ReplicaRoleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ReplicaRoleType",
-}, smithy.ShapeTypeEnum, 2)
-var ReplicaRoleType_PRIMARY *smithy.Schema
-
-var ReplicaRoleType_SECONDARY *smithy.Schema
-
-var ReplicaStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ReplicaStatusType",
-}, smithy.ShapeTypeEnum, 4)
-var ReplicaStatusType_CREATING *smithy.Schema
-
-var ReplicaStatusType_ACTIVE *smithy.Schema
-
-var ReplicaStatusType_INACTIVE *smithy.Schema
-
-var ReplicaStatusType_DELETING *smithy.Schema
-
-var _ResourceIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceIdType",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _ResourceServerIdentifierType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerIdentifierType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceServerNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceServerScopeDescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerScopeDescriptionType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceServerScopeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerScopeListType",
-}, smithy.ShapeTypeList, 1)
-var _ResourceServerScopeListType_member *smithy.Schema
-
-var _ResourceServerScopeNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerScopeNameType",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceServerScopeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerScopeType",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceServerScopeType_ScopeName *smithy.Schema
-
-var ResourceServerScopeType_ScopeDescription *smithy.Schema
-
-var _ResourceServersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServersListType",
-}, smithy.ShapeTypeList, 1)
-var _ResourceServersListType_member *smithy.Schema
-
-var ResourceServerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResourceServerType",
-}, smithy.ShapeTypeStructure, 4)
-var ResourceServerType_UserPoolId *smithy.Schema
-
-var ResourceServerType_Identifier *smithy.Schema
-
-var ResourceServerType_Name *smithy.Schema
-
-var ResourceServerType_Scopes *smithy.Schema
-
-var _RetryGracePeriodSecondsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RetryGracePeriodSecondsType",
-}, smithy.ShapeTypeInteger, 0)
-
-var RiskConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RiskConfigurationType",
-}, smithy.ShapeTypeStructure, 6)
-var RiskConfigurationType_UserPoolId *smithy.Schema
-
-var RiskConfigurationType_ClientId *smithy.Schema
-
-var RiskConfigurationType_CompromisedCredentialsRiskConfiguration *smithy.Schema
-
-var RiskConfigurationType_AccountTakeoverRiskConfiguration *smithy.Schema
-
-var RiskConfigurationType_RiskExceptionConfiguration *smithy.Schema
-
-var RiskConfigurationType_LastModifiedDate *smithy.Schema
-
-var RiskDecisionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RiskDecisionType",
-}, smithy.ShapeTypeEnum, 3)
-var RiskDecisionType_NoRisk *smithy.Schema
-
-var RiskDecisionType_AccountTakeover *smithy.Schema
-
-var RiskDecisionType_Block *smithy.Schema
-
-var RiskExceptionConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RiskExceptionConfigurationType",
-}, smithy.ShapeTypeStructure, 2)
-var RiskExceptionConfigurationType_BlockedIPRangeList *smithy.Schema
-
-var RiskExceptionConfigurationType_SkippedIPRangeList *smithy.Schema
-
-var RiskLevelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RiskLevelType",
-}, smithy.ShapeTypeEnum, 3)
-var RiskLevelType_Low *smithy.Schema
-
-var RiskLevelType_Medium *smithy.Schema
-
-var RiskLevelType_High *smithy.Schema
-
-var RoutingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RoutingType",
-}, smithy.ShapeTypeStructure, 1)
-var RoutingType_Failover *smithy.Schema
-
-var _S3ArnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "S3ArnType",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "S3BucketType",
-}, smithy.ShapeTypeString, 0)
-
-var S3ConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "S3ConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var S3ConfigurationType_BucketArn *smithy.Schema
-
-var _SchemaAttributesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SchemaAttributesListType",
-}, smithy.ShapeTypeList, 1)
-var _SchemaAttributesListType_member *smithy.Schema
-
-var SchemaAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SchemaAttributeType",
-}, smithy.ShapeTypeStructure, 7)
-var SchemaAttributeType_Name *smithy.Schema
-
-var SchemaAttributeType_AttributeDataType *smithy.Schema
-
-var SchemaAttributeType_DeveloperOnlyAttribute *smithy.Schema
-
-var SchemaAttributeType_Mutable *smithy.Schema
-
-var SchemaAttributeType_Required *smithy.Schema
-
-var SchemaAttributeType_NumberAttributeConstraints *smithy.Schema
-
-var SchemaAttributeType_StringAttributeConstraints *smithy.Schema
-
-var ScopeDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ScopeDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ScopeDoesNotExistException_message *smithy.Schema
-
-var _ScopeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ScopeListType",
-}, smithy.ShapeTypeList, 1)
-var _ScopeListType_member *smithy.Schema
-
-var _ScopeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ScopeType",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchedAttributeNamesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SearchedAttributeNamesListType",
-}, smithy.ShapeTypeList, 1)
-var _SearchedAttributeNamesListType_member *smithy.Schema
-
-var _SearchPaginationTokenType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SearchPaginationTokenType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SecretCodeType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SecretHashType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SecretHashType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SecurityPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SecurityPolicyType",
-}, smithy.ShapeTypeEnum, 3)
-var SecurityPolicyType_TLS_V1 *smithy.Schema
-
-var SecurityPolicyType_TLS_V1_2_2021 *smithy.Schema
-
-var SecurityPolicyType_TLS_V1_3_2025 *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _SESConfigurationSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SESConfigurationSet",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SessionType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SignInPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SignInPolicyType",
-}, smithy.ShapeTypeStructure, 1)
-var SignInPolicyType_AllowedFirstAuthFactors *smithy.Schema
-
-var _SkippedIPRangeListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SkippedIPRangeListType",
-}, smithy.ShapeTypeList, 1)
-var _SkippedIPRangeListType_member *smithy.Schema
-
-var SmsConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SmsConfigurationType",
-}, smithy.ShapeTypeStructure, 4)
-var SmsConfigurationType_SnsCallerArn *smithy.Schema
-
-var SmsConfigurationType_ExternalId *smithy.Schema
-
-var SmsConfigurationType_SnsRegion *smithy.Schema
-
-var SmsConfigurationType_EumsSms *smithy.Schema
-
-var _SmsInviteMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SmsInviteMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var SmsMfaConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SmsMfaConfigType",
-}, smithy.ShapeTypeStructure, 2)
-var SmsMfaConfigType_SmsAuthenticationMessage *smithy.Schema
-
-var SmsMfaConfigType_SmsConfiguration *smithy.Schema
-
-var SMSMfaSettingsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SMSMfaSettingsType",
-}, smithy.ShapeTypeStructure, 2)
-var SMSMfaSettingsType_Enabled *smithy.Schema
-
-var SMSMfaSettingsType_PreferredMfa *smithy.Schema
-
-var _SmsVerificationMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SmsVerificationMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var SoftwareTokenMfaConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SoftwareTokenMfaConfigType",
-}, smithy.ShapeTypeStructure, 1)
-var SoftwareTokenMfaConfigType_Enabled *smithy.Schema
-
-var SoftwareTokenMFANotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SoftwareTokenMFANotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var SoftwareTokenMFANotFoundException_message *smithy.Schema
-
-var SoftwareTokenMfaSettingsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SoftwareTokenMfaSettingsType",
-}, smithy.ShapeTypeStructure, 2)
-var SoftwareTokenMfaSettingsType_Enabled *smithy.Schema
-
-var SoftwareTokenMfaSettingsType_PreferredMfa *smithy.Schema
-
-var _SoftwareTokenMFAUserCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SoftwareTokenMFAUserCodeType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var StatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StatusType",
-}, smithy.ShapeTypeEnum, 2)
-var StatusType_Enabled *smithy.Schema
-
-var StatusType_Disabled *smithy.Schema
-
-var StringAttributeConstraintsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StringAttributeConstraintsType",
-}, smithy.ShapeTypeStructure, 2)
-var StringAttributeConstraintsType_MinLength *smithy.Schema
-
-var StringAttributeConstraintsType_MaxLength *smithy.Schema
-
-var _StringToStringMapType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StringToStringMapType",
-}, smithy.ShapeTypeMap, 2)
-var _StringToStringMapType_key *smithy.Schema
-
-var _StringToStringMapType_value *smithy.Schema
-
-var _StringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StringType",
-}, smithy.ShapeTypeString, 0)
-
-var _SupportedIdentityProvidersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SupportedIdentityProvidersListType",
-}, smithy.ShapeTypeList, 1)
-var _SupportedIdentityProvidersListType_member *smithy.Schema
-
-var _TagKeysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TagKeysType",
-}, smithy.ShapeTypeString, 0)
-
-var _TagValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TagValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _TemporaryPasswordValidityDaysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TemporaryPasswordValidityDaysType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TermsDescriptionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsDescriptionListType",
-}, smithy.ShapeTypeList, 1)
-var _TermsDescriptionListType_member *smithy.Schema
-
-var TermsDescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsDescriptionType",
-}, smithy.ShapeTypeStructure, 5)
-var TermsDescriptionType_TermsId *smithy.Schema
-
-var TermsDescriptionType_TermsName *smithy.Schema
-
-var TermsDescriptionType_Enforcement *smithy.Schema
-
-var TermsDescriptionType_CreationDate *smithy.Schema
-
-var TermsDescriptionType_LastModifiedDate *smithy.Schema
-
-var TermsEnforcementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsEnforcementType",
-}, smithy.ShapeTypeEnum, 1)
-var TermsEnforcementType_NONE *smithy.Schema
-
-var TermsExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TermsExistsException_message *smithy.Schema
-
-var _TermsIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _TermsNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsNameType",
-}, smithy.ShapeTypeString, 0)
-
-var TermsSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsSourceType",
-}, smithy.ShapeTypeEnum, 1)
-var TermsSourceType_LINK *smithy.Schema
-
-var TermsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TermsType",
-}, smithy.ShapeTypeStructure, 9)
-var TermsType_TermsId *smithy.Schema
-
-var TermsType_UserPoolId *smithy.Schema
-
-var TermsType_ClientId *smithy.Schema
-
-var TermsType_TermsName *smithy.Schema
-
-var TermsType_TermsSource *smithy.Schema
-
-var TermsType_Enforcement *smithy.Schema
-
-var TermsType_Links *smithy.Schema
-
-var TermsType_CreationDate *smithy.Schema
-
-var TermsType_LastModifiedDate *smithy.Schema
-
-var TierChangeNotAllowedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TierChangeNotAllowedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var TierChangeNotAllowedException_message *smithy.Schema
-
-var TimeUnitsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TimeUnitsType",
-}, smithy.ShapeTypeEnum, 4)
-var TimeUnitsType_SECONDS *smithy.Schema
-
-var TimeUnitsType_MINUTES *smithy.Schema
-
-var TimeUnitsType_HOURS *smithy.Schema
-
-var TimeUnitsType_DAYS *smithy.Schema
-
-var _TokenModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TokenModelType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var TokenValidityUnitsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TokenValidityUnitsType",
-}, smithy.ShapeTypeStructure, 3)
-var TokenValidityUnitsType_AccessToken *smithy.Schema
-
-var TokenValidityUnitsType_IdToken *smithy.Schema
-
-var TokenValidityUnitsType_RefreshToken *smithy.Schema
-
-var TooManyFailedAttemptsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TooManyFailedAttemptsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyFailedAttemptsException_message *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_message *smithy.Schema
-
-var UICustomizationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UICustomizationType",
-}, smithy.ShapeTypeStructure, 7)
-var UICustomizationType_UserPoolId *smithy.Schema
-
-var UICustomizationType_ClientId *smithy.Schema
-
-var UICustomizationType_ImageUrl *smithy.Schema
-
-var UICustomizationType_CSS *smithy.Schema
-
-var UICustomizationType_CSSVersion *smithy.Schema
-
-var UICustomizationType_LastModifiedDate *smithy.Schema
-
-var UICustomizationType_CreationDate *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_message *smithy.Schema
-
-var UnexpectedLambdaException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnexpectedLambdaException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnexpectedLambdaException_message *smithy.Schema
-
-var UnsupportedIdentityProviderException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnsupportedIdentityProviderException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedIdentityProviderException_message *smithy.Schema
-
-var UnsupportedOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnsupportedOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedOperationException_message *smithy.Schema
-
-var UnsupportedTokenTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnsupportedTokenTypeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedTokenTypeException_message *smithy.Schema
-
-var UnsupportedUserStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UnsupportedUserStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedUserStateException_message *smithy.Schema
-
-var UpdateReplicaStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateReplicaStatusType",
-}, smithy.ShapeTypeEnum, 2)
-var UpdateReplicaStatusType_ACTIVE *smithy.Schema
-
-var UpdateReplicaStatusType_INACTIVE *smithy.Schema
-
-var UserAttributeUpdateSettingsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserAttributeUpdateSettingsType",
-}, smithy.ShapeTypeStructure, 1)
-var UserAttributeUpdateSettingsType_AttributesRequireVerificationBeforeUpdate *smithy.Schema
-
-var UserContextDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserContextDataType",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var UserContextDataType_IpAddress *smithy.Schema
-
-var UserContextDataType_EncodedData *smithy.Schema
-
-var _UserFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserFilterType",
-}, smithy.ShapeTypeString, 0)
-
-var UserImportInProgressException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportInProgressException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UserImportInProgressException_message *smithy.Schema
-
-var _UserImportJobIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportJobIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _UserImportJobNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportJobNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _UserImportJobsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportJobsListType",
-}, smithy.ShapeTypeList, 1)
-var _UserImportJobsListType_member *smithy.Schema
-
-var UserImportJobStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportJobStatusType",
-}, smithy.ShapeTypeEnum, 8)
-var UserImportJobStatusType_Created *smithy.Schema
-
-var UserImportJobStatusType_Pending *smithy.Schema
-
-var UserImportJobStatusType_InProgress *smithy.Schema
-
-var UserImportJobStatusType_Stopping *smithy.Schema
-
-var UserImportJobStatusType_Expired *smithy.Schema
-
-var UserImportJobStatusType_Stopped *smithy.Schema
-
-var UserImportJobStatusType_Failed *smithy.Schema
-
-var UserImportJobStatusType_Succeeded *smithy.Schema
-
-var UserImportJobType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserImportJobType",
-}, smithy.ShapeTypeStructure, 14)
-var UserImportJobType_JobName *smithy.Schema
-
-var UserImportJobType_JobId *smithy.Schema
-
-var UserImportJobType_UserPoolId *smithy.Schema
-
-var UserImportJobType_PreSignedUrl *smithy.Schema
-
-var UserImportJobType_CreationDate *smithy.Schema
-
-var UserImportJobType_StartDate *smithy.Schema
-
-var UserImportJobType_CompletionDate *smithy.Schema
-
-var UserImportJobType_Status *smithy.Schema
-
-var UserImportJobType_CloudWatchLogsRoleArn *smithy.Schema
-
-var UserImportJobType_ImportedUsers *smithy.Schema
-
-var UserImportJobType_SkippedUsers *smithy.Schema
-
-var UserImportJobType_FailedUsers *smithy.Schema
-
-var UserImportJobType_CompletionMessage *smithy.Schema
-
-var UserImportJobType_PasswordHashingAlgorithm *smithy.Schema
-
-var UserLambdaValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserLambdaValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UserLambdaValidationException_message *smithy.Schema
-
-var _UserMFASettingListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserMFASettingListType",
-}, smithy.ShapeTypeList, 1)
-var _UserMFASettingListType_member *smithy.Schema
-
-var _UsernameAttributesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsernameAttributesListType",
-}, smithy.ShapeTypeList, 1)
-var _UsernameAttributesListType_member *smithy.Schema
-
-var UsernameAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsernameAttributeType",
-}, smithy.ShapeTypeEnum, 2)
-var UsernameAttributeType_PHONE_NUMBER *smithy.Schema
-
-var UsernameAttributeType_EMAIL *smithy.Schema
-
-var UsernameConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsernameConfigurationType",
-}, smithy.ShapeTypeStructure, 1)
-var UsernameConfigurationType_CaseSensitive *smithy.Schema
-
-var UsernameExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsernameExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UsernameExistsException_message *smithy.Schema
-
-var _UsernameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsernameType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var UserNotConfirmedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserNotConfirmedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UserNotConfirmedException_message *smithy.Schema
-
-var UserNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var UserNotFoundException_message *smithy.Schema
-
-var UserPoolAddOnNotEnabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolAddOnNotEnabledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UserPoolAddOnNotEnabledException_message *smithy.Schema
-
-var UserPoolAddOnsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolAddOnsType",
-}, smithy.ShapeTypeStructure, 2)
-var UserPoolAddOnsType_AdvancedSecurityMode *smithy.Schema
-
-var UserPoolAddOnsType_AdvancedSecurityAdditionalFlows *smithy.Schema
-
-var UserPoolClientDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolClientDescription",
-}, smithy.ShapeTypeStructure, 3)
-var UserPoolClientDescription_ClientId *smithy.Schema
-
-var UserPoolClientDescription_UserPoolId *smithy.Schema
-
-var UserPoolClientDescription_ClientName *smithy.Schema
-
-var _UserPoolClientListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolClientListType",
-}, smithy.ShapeTypeList, 1)
-var _UserPoolClientListType_member *smithy.Schema
-
-var UserPoolClientType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolClientType",
-}, smithy.ShapeTypeStructure, 26)
-var UserPoolClientType_UserPoolId *smithy.Schema
-
-var UserPoolClientType_ClientName *smithy.Schema
-
-var UserPoolClientType_ClientId *smithy.Schema
-
-var UserPoolClientType_ClientSecret *smithy.Schema
-
-var UserPoolClientType_LastModifiedDate *smithy.Schema
-
-var UserPoolClientType_CreationDate *smithy.Schema
-
-var UserPoolClientType_RefreshTokenValidity *smithy.Schema
-
-var UserPoolClientType_AccessTokenValidity *smithy.Schema
-
-var UserPoolClientType_IdTokenValidity *smithy.Schema
-
-var UserPoolClientType_TokenValidityUnits *smithy.Schema
-
-var UserPoolClientType_ReadAttributes *smithy.Schema
-
-var UserPoolClientType_WriteAttributes *smithy.Schema
-
-var UserPoolClientType_ExplicitAuthFlows *smithy.Schema
-
-var UserPoolClientType_SupportedIdentityProviders *smithy.Schema
-
-var UserPoolClientType_CallbackURLs *smithy.Schema
-
-var UserPoolClientType_LogoutURLs *smithy.Schema
-
-var UserPoolClientType_DefaultRedirectURI *smithy.Schema
-
-var UserPoolClientType_AllowedOAuthFlows *smithy.Schema
-
-var UserPoolClientType_AllowedOAuthScopes *smithy.Schema
-
-var UserPoolClientType_AllowedOAuthFlowsUserPoolClient *smithy.Schema
-
-var UserPoolClientType_AnalyticsConfiguration *smithy.Schema
-
-var UserPoolClientType_PreventUserExistenceErrors *smithy.Schema
-
-var UserPoolClientType_EnableTokenRevocation *smithy.Schema
-
-var UserPoolClientType_EnablePropagateAdditionalUserContextData *smithy.Schema
-
-var UserPoolClientType_AuthSessionValidity *smithy.Schema
-
-var UserPoolClientType_RefreshTokenRotation *smithy.Schema
-
-var UserPoolDescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolDescriptionType",
-}, smithy.ShapeTypeStructure, 7)
-var UserPoolDescriptionType_Id *smithy.Schema
-
-var UserPoolDescriptionType_Name *smithy.Schema
-
-var UserPoolDescriptionType_LambdaConfig *smithy.Schema
-
-var UserPoolDescriptionType_Status *smithy.Schema
-
-var UserPoolDescriptionType_LastModifiedDate *smithy.Schema
-
-var UserPoolDescriptionType_CreationDate *smithy.Schema
-
-var UserPoolDescriptionType_ReplicaRegions *smithy.Schema
-
-var _UserPoolIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _UserPoolListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolListType",
-}, smithy.ShapeTypeList, 1)
-var _UserPoolListType_member *smithy.Schema
-
-var UserPoolMfaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolMfaType",
-}, smithy.ShapeTypeEnum, 3)
-var UserPoolMfaType_OFF *smithy.Schema
-
-var UserPoolMfaType_ON *smithy.Schema
-
-var UserPoolMfaType_OPTIONAL *smithy.Schema
-
-var _UserPoolNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolNameType",
-}, smithy.ShapeTypeString, 0)
-
-var UserPoolPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolPolicyType",
-}, smithy.ShapeTypeStructure, 2)
-var UserPoolPolicyType_PasswordPolicy *smithy.Schema
-
-var UserPoolPolicyType_SignInPolicy *smithy.Schema
-
-var _UserPoolReplicaListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolReplicaListType",
-}, smithy.ShapeTypeList, 1)
-var _UserPoolReplicaListType_member *smithy.Schema
-
-var UserPoolReplicaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolReplicaType",
-}, smithy.ShapeTypeStructure, 4)
-var UserPoolReplicaType_RegionName *smithy.Schema
-
-var UserPoolReplicaType_Status *smithy.Schema
-
-var UserPoolReplicaType_Role *smithy.Schema
-
-var UserPoolReplicaType_UserPoolArn *smithy.Schema
-
-var UserPoolTaggingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolTaggingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UserPoolTaggingException_message *smithy.Schema
-
-var _UserPoolTagsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolTagsListType",
-}, smithy.ShapeTypeList, 1)
-var _UserPoolTagsListType_member *smithy.Schema
-
-var _UserPoolTagsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolTagsType",
-}, smithy.ShapeTypeMap, 2)
-var _UserPoolTagsType_key *smithy.Schema
-
-var _UserPoolTagsType_value *smithy.Schema
-
-var UserPoolTierType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolTierType",
-}, smithy.ShapeTypeEnum, 3)
-var UserPoolTierType_LITE *smithy.Schema
-
-var UserPoolTierType_ESSENTIALS *smithy.Schema
-
-var UserPoolTierType_PLUS *smithy.Schema
-
-var UserPoolType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserPoolType",
-}, smithy.ShapeTypeStructure, 36)
-var UserPoolType_Id *smithy.Schema
-
-var UserPoolType_Name *smithy.Schema
-
-var UserPoolType_Policies *smithy.Schema
-
-var UserPoolType_DeletionProtection *smithy.Schema
-
-var UserPoolType_LambdaConfig *smithy.Schema
-
-var UserPoolType_Status *smithy.Schema
-
-var UserPoolType_LastModifiedDate *smithy.Schema
-
-var UserPoolType_CreationDate *smithy.Schema
-
-var UserPoolType_SchemaAttributes *smithy.Schema
-
-var UserPoolType_AutoVerifiedAttributes *smithy.Schema
-
-var UserPoolType_AliasAttributes *smithy.Schema
-
-var UserPoolType_UsernameAttributes *smithy.Schema
-
-var UserPoolType_SmsVerificationMessage *smithy.Schema
-
-var UserPoolType_EmailVerificationMessage *smithy.Schema
-
-var UserPoolType_EmailVerificationSubject *smithy.Schema
-
-var UserPoolType_VerificationMessageTemplate *smithy.Schema
-
-var UserPoolType_SmsAuthenticationMessage *smithy.Schema
-
-var UserPoolType_UserAttributeUpdateSettings *smithy.Schema
-
-var UserPoolType_MfaConfiguration *smithy.Schema
-
-var UserPoolType_DeviceConfiguration *smithy.Schema
-
-var UserPoolType_EstimatedNumberOfUsers *smithy.Schema
-
-var UserPoolType_EmailConfiguration *smithy.Schema
-
-var UserPoolType_SmsConfiguration *smithy.Schema
-
-var UserPoolType_UserPoolTags *smithy.Schema
-
-var UserPoolType_SmsConfigurationFailure *smithy.Schema
-
-var UserPoolType_EmailConfigurationFailure *smithy.Schema
-
-var UserPoolType_Domain *smithy.Schema
-
-var UserPoolType_CustomDomain *smithy.Schema
-
-var UserPoolType_AdminCreateUserConfig *smithy.Schema
-
-var UserPoolType_UserPoolAddOns *smithy.Schema
-
-var UserPoolType_UsernameConfiguration *smithy.Schema
-
-var UserPoolType_Arn *smithy.Schema
-
-var UserPoolType_AccountRecoverySetting *smithy.Schema
-
-var UserPoolType_UserPoolTier *smithy.Schema
-
-var UserPoolType_KeyConfiguration *smithy.Schema
-
-var UserPoolType_IssuerConfiguration *smithy.Schema
-
-var _UsersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UsersListType",
-}, smithy.ShapeTypeList, 1)
-var _UsersListType_member *smithy.Schema
-
-var UserStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserStatusType",
-}, smithy.ShapeTypeEnum, 8)
-var UserStatusType_UNCONFIRMED *smithy.Schema
-
-var UserStatusType_CONFIRMED *smithy.Schema
-
-var UserStatusType_ARCHIVED *smithy.Schema
-
-var UserStatusType_COMPROMISED *smithy.Schema
-
-var UserStatusType_UNKNOWN *smithy.Schema
-
-var UserStatusType_RESET_REQUIRED *smithy.Schema
-
-var UserStatusType_FORCE_CHANGE_PASSWORD *smithy.Schema
-
-var UserStatusType_EXTERNAL_PROVIDER *smithy.Schema
-
-var UserType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserType",
-}, smithy.ShapeTypeStructure, 7)
-var UserType_Username *smithy.Schema
-
-var UserType_Attributes *smithy.Schema
-
-var UserType_UserCreateDate *smithy.Schema
-
-var UserType_UserLastModifiedDate *smithy.Schema
-
-var UserType_Enabled *smithy.Schema
-
-var UserType_UserStatus *smithy.Schema
-
-var UserType_MFAOptions *smithy.Schema
-
-var UserVerificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UserVerificationType",
-}, smithy.ShapeTypeEnum, 2)
-var UserVerificationType_REQUIRED *smithy.Schema
-
-var UserVerificationType_PREFERRED *smithy.Schema
-
-var VerificationMessageTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerificationMessageTemplateType",
-}, smithy.ShapeTypeStructure, 6)
-var VerificationMessageTemplateType_SmsMessage *smithy.Schema
-
-var VerificationMessageTemplateType_EmailMessage *smithy.Schema
-
-var VerificationMessageTemplateType_EmailSubject *smithy.Schema
-
-var VerificationMessageTemplateType_EmailMessageByLink *smithy.Schema
-
-var VerificationMessageTemplateType_EmailSubjectByLink *smithy.Schema
-
-var VerificationMessageTemplateType_DefaultEmailOption *smithy.Schema
-
-var _VerifiedAttributesListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifiedAttributesListType",
-}, smithy.ShapeTypeList, 1)
-var _VerifiedAttributesListType_member *smithy.Schema
-
-var VerifiedAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifiedAttributeType",
-}, smithy.ShapeTypeEnum, 2)
-var VerifiedAttributeType_PHONE_NUMBER *smithy.Schema
-
-var VerifiedAttributeType_EMAIL *smithy.Schema
-
-var VerifySoftwareTokenResponseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifySoftwareTokenResponseType",
-}, smithy.ShapeTypeEnum, 2)
-var VerifySoftwareTokenResponseType_SUCCESS *smithy.Schema
-
-var VerifySoftwareTokenResponseType_ERROR *smithy.Schema
-
-var _WebAuthnAuthenticatorAttachmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnAuthenticatorAttachmentType",
-}, smithy.ShapeTypeString, 0)
-
-var _WebAuthnAuthenticatorTransportsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnAuthenticatorTransportsList",
-}, smithy.ShapeTypeList, 1)
-var _WebAuthnAuthenticatorTransportsList_member *smithy.Schema
-
-var _WebAuthnAuthenticatorTransportType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnAuthenticatorTransportType",
-}, smithy.ShapeTypeString, 0)
-
-var WebAuthnChallengeNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnChallengeNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnChallengeNotFoundException_message *smithy.Schema
-
-var WebAuthnClientMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnClientMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnClientMismatchException_message *smithy.Schema
-
-var WebAuthnConfigurationMissingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnConfigurationMissingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnConfigurationMissingException_message *smithy.Schema
-
-var WebAuthnConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnConfigurationType",
-}, smithy.ShapeTypeStructure, 3)
-var WebAuthnConfigurationType_RelyingPartyId *smithy.Schema
-
-var WebAuthnConfigurationType_UserVerification *smithy.Schema
-
-var WebAuthnConfigurationType_FactorConfiguration *smithy.Schema
-
-var WebAuthnCredentialDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnCredentialDescription",
-}, smithy.ShapeTypeStructure, 6)
-var WebAuthnCredentialDescription_CredentialId *smithy.Schema
-
-var WebAuthnCredentialDescription_FriendlyCredentialName *smithy.Schema
-
-var WebAuthnCredentialDescription_RelyingPartyId *smithy.Schema
-
-var WebAuthnCredentialDescription_AuthenticatorAttachment *smithy.Schema
-
-var WebAuthnCredentialDescription_AuthenticatorTransports *smithy.Schema
-
-var WebAuthnCredentialDescription_CreatedAt *smithy.Schema
-
-var _WebAuthnCredentialDescriptionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnCredentialDescriptionListType",
-}, smithy.ShapeTypeList, 1)
-var _WebAuthnCredentialDescriptionListType_member *smithy.Schema
-
-var WebAuthnCredentialNotSupportedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnCredentialNotSupportedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnCredentialNotSupportedException_message *smithy.Schema
-
-var _WebAuthnCredentialsQueryLimitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnCredentialsQueryLimitType",
-}, smithy.ShapeTypeInteger, 0)
-
-var WebAuthnFactorConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnFactorConfigurationType",
-}, smithy.ShapeTypeEnum, 2)
-var WebAuthnFactorConfigurationType_SINGLE_FACTOR *smithy.Schema
-
-var WebAuthnFactorConfigurationType_MULTI_FACTOR_WITH_USER_VERIFICATION *smithy.Schema
-
-var WebAuthnMfaSettingsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnMfaSettingsType",
-}, smithy.ShapeTypeStructure, 1)
-var WebAuthnMfaSettingsType_Enabled *smithy.Schema
-
-var WebAuthnNotEnabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnNotEnabledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnNotEnabledException_message *smithy.Schema
-
-var WebAuthnOriginNotAllowedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnOriginNotAllowedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnOriginNotAllowedException_message *smithy.Schema
-
-var WebAuthnRelyingPartyMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WebAuthnRelyingPartyMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var WebAuthnRelyingPartyMismatchException_message *smithy.Schema
-
-var _WrappedBooleanType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WrappedBooleanType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _WrappedIntegerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "WrappedIntegerType",
-}, smithy.ShapeTypeInteger, 0)
-
-var AddCustomAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddCustomAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddCustomAttributesRequest_UserPoolId *smithy.Schema
-
-var AddCustomAttributesRequest_CustomAttributes *smithy.Schema
-
-var AddCustomAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddCustomAttributesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AddUserPoolClientSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddUserPoolClientSecretRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AddUserPoolClientSecretRequest_UserPoolId *smithy.Schema
-
-var AddUserPoolClientSecretRequest_ClientId *smithy.Schema
-
-var AddUserPoolClientSecretRequest_ClientSecret *smithy.Schema
-
-var AddUserPoolClientSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AddUserPoolClientSecretResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AddUserPoolClientSecretResponse_ClientSecretDescriptor *smithy.Schema
-
-var AdminAddUserToGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminAddUserToGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminAddUserToGroupRequest_UserPoolId *smithy.Schema
-
-var AdminAddUserToGroupRequest_Username *smithy.Schema
-
-var AdminAddUserToGroupRequest_GroupName *smithy.Schema
-
-var AdminConfirmSignUpRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminConfirmSignUpRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminConfirmSignUpRequest_UserPoolId *smithy.Schema
-
-var AdminConfirmSignUpRequest_Username *smithy.Schema
-
-var AdminConfirmSignUpRequest_ClientMetadata *smithy.Schema
-
-var AdminConfirmSignUpResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminConfirmSignUpResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminCreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminCreateUserRequest",
-}, smithy.ShapeTypeStructure, 9)
-var AdminCreateUserRequest_UserPoolId *smithy.Schema
-
-var AdminCreateUserRequest_Username *smithy.Schema
-
-var AdminCreateUserRequest_UserAttributes *smithy.Schema
-
-var AdminCreateUserRequest_ValidationData *smithy.Schema
-
-var AdminCreateUserRequest_TemporaryPassword *smithy.Schema
-
-var AdminCreateUserRequest_ForceAliasCreation *smithy.Schema
-
-var AdminCreateUserRequest_MessageAction *smithy.Schema
-
-var AdminCreateUserRequest_DesiredDeliveryMediums *smithy.Schema
-
-var AdminCreateUserRequest_ClientMetadata *smithy.Schema
-
-var AdminCreateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminCreateUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AdminCreateUserResponse_User *smithy.Schema
-
-var AdminDeleteSoftwareTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteSoftwareTokenRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminDeleteSoftwareTokenRequest_UserPoolId *smithy.Schema
-
-var AdminDeleteSoftwareTokenRequest_Username *smithy.Schema
-
-var AdminDeleteSoftwareTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteSoftwareTokenResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminDeleteUserAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteUserAttributesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminDeleteUserAttributesRequest_UserPoolId *smithy.Schema
-
-var AdminDeleteUserAttributesRequest_Username *smithy.Schema
-
-var AdminDeleteUserAttributesRequest_UserAttributeNames *smithy.Schema
-
-var AdminDeleteUserAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteUserAttributesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminDeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDeleteUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminDeleteUserRequest_UserPoolId *smithy.Schema
-
-var AdminDeleteUserRequest_Username *smithy.Schema
-
-var AdminDisableProviderForUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableProviderForUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminDisableProviderForUserRequest_UserPoolId *smithy.Schema
-
-var AdminDisableProviderForUserRequest_User *smithy.Schema
-
-var AdminDisableProviderForUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableProviderForUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminDisableUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminDisableUserRequest_UserPoolId *smithy.Schema
-
-var AdminDisableUserRequest_Username *smithy.Schema
-
-var AdminDisableUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminDisableUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminEnableUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminEnableUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminEnableUserRequest_UserPoolId *smithy.Schema
-
-var AdminEnableUserRequest_Username *smithy.Schema
-
-var AdminEnableUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminEnableUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminForgetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminForgetDeviceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminForgetDeviceRequest_UserPoolId *smithy.Schema
-
-var AdminForgetDeviceRequest_Username *smithy.Schema
-
-var AdminForgetDeviceRequest_DeviceKey *smithy.Schema
-
-var AdminGetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetDeviceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminGetDeviceRequest_DeviceKey *smithy.Schema
-
-var AdminGetDeviceRequest_UserPoolId *smithy.Schema
-
-var AdminGetDeviceRequest_Username *smithy.Schema
-
-var AdminGetDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AdminGetDeviceResponse_Device *smithy.Schema
-
-var AdminGetUserAuthFactorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUserAuthFactorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminGetUserAuthFactorsRequest_UserPoolId *smithy.Schema
-
-var AdminGetUserAuthFactorsRequest_Username *smithy.Schema
-
-var AdminGetUserAuthFactorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUserAuthFactorsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var AdminGetUserAuthFactorsResponse_Username *smithy.Schema
-
-var AdminGetUserAuthFactorsResponse_PreferredMfaSetting *smithy.Schema
-
-var AdminGetUserAuthFactorsResponse_UserMFASettingList *smithy.Schema
-
-var AdminGetUserAuthFactorsResponse_ConfiguredUserAuthFactors *smithy.Schema
-
-var AdminGetUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminGetUserRequest_UserPoolId *smithy.Schema
-
-var AdminGetUserRequest_Username *smithy.Schema
-
-var AdminGetUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminGetUserResponse",
-}, smithy.ShapeTypeStructure, 9)
-var AdminGetUserResponse_Username *smithy.Schema
-
-var AdminGetUserResponse_UserAttributes *smithy.Schema
-
-var AdminGetUserResponse_UserCreateDate *smithy.Schema
-
-var AdminGetUserResponse_UserLastModifiedDate *smithy.Schema
-
-var AdminGetUserResponse_Enabled *smithy.Schema
-
-var AdminGetUserResponse_UserStatus *smithy.Schema
-
-var AdminGetUserResponse_MFAOptions *smithy.Schema
-
-var AdminGetUserResponse_PreferredMfaSetting *smithy.Schema
-
-var AdminGetUserResponse_UserMFASettingList *smithy.Schema
-
-var AdminInitiateAuthRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminInitiateAuthRequest",
-}, smithy.ShapeTypeStructure, 8)
-var AdminInitiateAuthRequest_UserPoolId *smithy.Schema
-
-var AdminInitiateAuthRequest_ClientId *smithy.Schema
-
-var AdminInitiateAuthRequest_AuthFlow *smithy.Schema
-
-var AdminInitiateAuthRequest_AuthParameters *smithy.Schema
-
-var AdminInitiateAuthRequest_ClientMetadata *smithy.Schema
-
-var AdminInitiateAuthRequest_AnalyticsMetadata *smithy.Schema
-
-var AdminInitiateAuthRequest_ContextData *smithy.Schema
-
-var AdminInitiateAuthRequest_Session *smithy.Schema
-
-var AdminInitiateAuthResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminInitiateAuthResponse",
-}, smithy.ShapeTypeStructure, 5)
-var AdminInitiateAuthResponse_ChallengeName *smithy.Schema
-
-var AdminInitiateAuthResponse_Session *smithy.Schema
-
-var AdminInitiateAuthResponse_ChallengeParameters *smithy.Schema
-
-var AdminInitiateAuthResponse_AuthenticationResult *smithy.Schema
-
-var AdminInitiateAuthResponse_AvailableChallenges *smithy.Schema
-
-var AdminLinkProviderForUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminLinkProviderForUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminLinkProviderForUserRequest_UserPoolId *smithy.Schema
-
-var AdminLinkProviderForUserRequest_DestinationUser *smithy.Schema
-
-var AdminLinkProviderForUserRequest_SourceUser *smithy.Schema
-
-var AdminLinkProviderForUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminLinkProviderForUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminListDevicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListDevicesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminListDevicesRequest_UserPoolId *smithy.Schema
-
-var AdminListDevicesRequest_Username *smithy.Schema
-
-var AdminListDevicesRequest_Limit *smithy.Schema
-
-var AdminListDevicesRequest_PaginationToken *smithy.Schema
-
-var AdminListDevicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListDevicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AdminListDevicesResponse_Devices *smithy.Schema
-
-var AdminListDevicesResponse_PaginationToken *smithy.Schema
-
-var AdminListGroupsForUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListGroupsForUserRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminListGroupsForUserRequest_Username *smithy.Schema
-
-var AdminListGroupsForUserRequest_UserPoolId *smithy.Schema
-
-var AdminListGroupsForUserRequest_Limit *smithy.Schema
-
-var AdminListGroupsForUserRequest_NextToken *smithy.Schema
-
-var AdminListGroupsForUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListGroupsForUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AdminListGroupsForUserResponse_Groups *smithy.Schema
-
-var AdminListGroupsForUserResponse_NextToken *smithy.Schema
-
-var AdminListUserAuthEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListUserAuthEventsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminListUserAuthEventsRequest_UserPoolId *smithy.Schema
-
-var AdminListUserAuthEventsRequest_Username *smithy.Schema
-
-var AdminListUserAuthEventsRequest_MaxResults *smithy.Schema
-
-var AdminListUserAuthEventsRequest_NextToken *smithy.Schema
-
-var AdminListUserAuthEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminListUserAuthEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AdminListUserAuthEventsResponse_AuthEvents *smithy.Schema
-
-var AdminListUserAuthEventsResponse_NextToken *smithy.Schema
-
-var AdminRemoveUserFromGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminRemoveUserFromGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminRemoveUserFromGroupRequest_UserPoolId *smithy.Schema
-
-var AdminRemoveUserFromGroupRequest_Username *smithy.Schema
-
-var AdminRemoveUserFromGroupRequest_GroupName *smithy.Schema
-
-var AdminResetUserPasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminResetUserPasswordRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminResetUserPasswordRequest_UserPoolId *smithy.Schema
-
-var AdminResetUserPasswordRequest_Username *smithy.Schema
-
-var AdminResetUserPasswordRequest_ClientMetadata *smithy.Schema
-
-var AdminResetUserPasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminResetUserPasswordResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminRespondToAuthChallengeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminRespondToAuthChallengeRequest",
-}, smithy.ShapeTypeStructure, 8)
-var AdminRespondToAuthChallengeRequest_UserPoolId *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_ClientId *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_ChallengeName *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_ChallengeResponses *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_Session *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_AnalyticsMetadata *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_ContextData *smithy.Schema
-
-var AdminRespondToAuthChallengeRequest_ClientMetadata *smithy.Schema
-
-var AdminRespondToAuthChallengeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminRespondToAuthChallengeResponse",
-}, smithy.ShapeTypeStructure, 4)
-var AdminRespondToAuthChallengeResponse_ChallengeName *smithy.Schema
-
-var AdminRespondToAuthChallengeResponse_Session *smithy.Schema
-
-var AdminRespondToAuthChallengeResponse_ChallengeParameters *smithy.Schema
-
-var AdminRespondToAuthChallengeResponse_AuthenticationResult *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserMFAPreferenceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var AdminSetUserMFAPreferenceRequest_SMSMfaSettings *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest_SoftwareTokenMfaSettings *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest_EmailMfaSettings *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest_WebAuthnMfaSettings *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest_Username *smithy.Schema
-
-var AdminSetUserMFAPreferenceRequest_UserPoolId *smithy.Schema
-
-var AdminSetUserMFAPreferenceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserMFAPreferenceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminSetUserPasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserPasswordRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminSetUserPasswordRequest_UserPoolId *smithy.Schema
-
-var AdminSetUserPasswordRequest_Username *smithy.Schema
-
-var AdminSetUserPasswordRequest_Password *smithy.Schema
-
-var AdminSetUserPasswordRequest_Permanent *smithy.Schema
-
-var AdminSetUserPasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserPasswordResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminSetUserSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserSettingsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AdminSetUserSettingsRequest_UserPoolId *smithy.Schema
-
-var AdminSetUserSettingsRequest_Username *smithy.Schema
-
-var AdminSetUserSettingsRequest_MFAOptions *smithy.Schema
-
-var AdminSetUserSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminSetUserSettingsResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminUpdateAuthEventFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateAuthEventFeedbackRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminUpdateAuthEventFeedbackRequest_UserPoolId *smithy.Schema
-
-var AdminUpdateAuthEventFeedbackRequest_Username *smithy.Schema
-
-var AdminUpdateAuthEventFeedbackRequest_EventId *smithy.Schema
-
-var AdminUpdateAuthEventFeedbackRequest_FeedbackValue *smithy.Schema
-
-var AdminUpdateAuthEventFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateAuthEventFeedbackResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminUpdateDeviceStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateDeviceStatusRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminUpdateDeviceStatusRequest_UserPoolId *smithy.Schema
-
-var AdminUpdateDeviceStatusRequest_Username *smithy.Schema
-
-var AdminUpdateDeviceStatusRequest_DeviceKey *smithy.Schema
-
-var AdminUpdateDeviceStatusRequest_DeviceRememberedStatus *smithy.Schema
-
-var AdminUpdateDeviceStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateDeviceStatusResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminUpdateUserAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateUserAttributesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AdminUpdateUserAttributesRequest_UserPoolId *smithy.Schema
-
-var AdminUpdateUserAttributesRequest_Username *smithy.Schema
-
-var AdminUpdateUserAttributesRequest_UserAttributes *smithy.Schema
-
-var AdminUpdateUserAttributesRequest_ClientMetadata *smithy.Schema
-
-var AdminUpdateUserAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUpdateUserAttributesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AdminUserGlobalSignOutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUserGlobalSignOutRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AdminUserGlobalSignOutRequest_UserPoolId *smithy.Schema
-
-var AdminUserGlobalSignOutRequest_Username *smithy.Schema
-
-var AdminUserGlobalSignOutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AdminUserGlobalSignOutResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateSoftwareTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssociateSoftwareTokenRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateSoftwareTokenRequest_AccessToken *smithy.Schema
-
-var AssociateSoftwareTokenRequest_Session *smithy.Schema
-
-var AssociateSoftwareTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "AssociateSoftwareTokenResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateSoftwareTokenResponse_SecretCode *smithy.Schema
-
-var AssociateSoftwareTokenResponse_Session *smithy.Schema
-
-var ChangePasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChangePasswordRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ChangePasswordRequest_PreviousPassword *smithy.Schema
-
-var ChangePasswordRequest_ProposedPassword *smithy.Schema
-
-var ChangePasswordRequest_AccessToken *smithy.Schema
-
-var ChangePasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ChangePasswordResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CompleteWebAuthnRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompleteWebAuthnRegistrationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CompleteWebAuthnRegistrationRequest_AccessToken *smithy.Schema
-
-var CompleteWebAuthnRegistrationRequest_Credential *smithy.Schema
-
-var CompleteWebAuthnRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CompleteWebAuthnRegistrationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var ConfirmDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmDeviceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ConfirmDeviceRequest_AccessToken *smithy.Schema
-
-var ConfirmDeviceRequest_DeviceKey *smithy.Schema
-
-var ConfirmDeviceRequest_DeviceSecretVerifierConfig *smithy.Schema
-
-var ConfirmDeviceRequest_DeviceName *smithy.Schema
-
-var ConfirmDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ConfirmDeviceResponse_UserConfirmationNecessary *smithy.Schema
-
-var ConfirmForgotPasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmForgotPasswordRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ConfirmForgotPasswordRequest_ClientId *smithy.Schema
-
-var ConfirmForgotPasswordRequest_SecretHash *smithy.Schema
-
-var ConfirmForgotPasswordRequest_Username *smithy.Schema
-
-var ConfirmForgotPasswordRequest_ConfirmationCode *smithy.Schema
-
-var ConfirmForgotPasswordRequest_Password *smithy.Schema
-
-var ConfirmForgotPasswordRequest_AnalyticsMetadata *smithy.Schema
-
-var ConfirmForgotPasswordRequest_UserContextData *smithy.Schema
-
-var ConfirmForgotPasswordRequest_ClientMetadata *smithy.Schema
-
-var ConfirmForgotPasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmForgotPasswordResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var ConfirmSignUpRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmSignUpRequest",
-}, smithy.ShapeTypeStructure, 9)
-var ConfirmSignUpRequest_ClientId *smithy.Schema
-
-var ConfirmSignUpRequest_SecretHash *smithy.Schema
-
-var ConfirmSignUpRequest_Username *smithy.Schema
-
-var ConfirmSignUpRequest_ConfirmationCode *smithy.Schema
-
-var ConfirmSignUpRequest_ForceAliasCreation *smithy.Schema
-
-var ConfirmSignUpRequest_AnalyticsMetadata *smithy.Schema
-
-var ConfirmSignUpRequest_UserContextData *smithy.Schema
-
-var ConfirmSignUpRequest_ClientMetadata *smithy.Schema
-
-var ConfirmSignUpRequest_Session *smithy.Schema
-
-var ConfirmSignUpResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ConfirmSignUpResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ConfirmSignUpResponse_Session *smithy.Schema
-
-var CreateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateGroupRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateGroupRequest_GroupName *smithy.Schema
-
-var CreateGroupRequest_UserPoolId *smithy.Schema
-
-var CreateGroupRequest_Description *smithy.Schema
-
-var CreateGroupRequest_RoleArn *smithy.Schema
-
-var CreateGroupRequest_Precedence *smithy.Schema
-
-var CreateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGroupResponse_Group *smithy.Schema
-
-var CreateIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateIdentityProviderRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateIdentityProviderRequest_UserPoolId *smithy.Schema
-
-var CreateIdentityProviderRequest_ProviderName *smithy.Schema
-
-var CreateIdentityProviderRequest_ProviderType *smithy.Schema
-
-var CreateIdentityProviderRequest_ProviderDetails *smithy.Schema
-
-var CreateIdentityProviderRequest_AttributeMapping *smithy.Schema
-
-var CreateIdentityProviderRequest_IdpIdentifiers *smithy.Schema
-
-var CreateIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateIdentityProviderResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIdentityProviderResponse_IdentityProvider *smithy.Schema
-
-var CreateManagedLoginBrandingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateManagedLoginBrandingRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateManagedLoginBrandingRequest_UserPoolId *smithy.Schema
-
-var CreateManagedLoginBrandingRequest_ClientId *smithy.Schema
-
-var CreateManagedLoginBrandingRequest_UseCognitoProvidedValues *smithy.Schema
-
-var CreateManagedLoginBrandingRequest_Settings *smithy.Schema
-
-var CreateManagedLoginBrandingRequest_Assets *smithy.Schema
-
-var CreateManagedLoginBrandingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateManagedLoginBrandingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateManagedLoginBrandingResponse_ManagedLoginBranding *smithy.Schema
-
-var CreateResourceServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateResourceServerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateResourceServerRequest_UserPoolId *smithy.Schema
-
-var CreateResourceServerRequest_Identifier *smithy.Schema
-
-var CreateResourceServerRequest_Name *smithy.Schema
-
-var CreateResourceServerRequest_Scopes *smithy.Schema
-
-var CreateResourceServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateResourceServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResourceServerResponse_ResourceServer *smithy.Schema
-
-var CreateTermsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateTermsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateTermsRequest_UserPoolId *smithy.Schema
-
-var CreateTermsRequest_ClientId *smithy.Schema
-
-var CreateTermsRequest_TermsName *smithy.Schema
-
-var CreateTermsRequest_TermsSource *smithy.Schema
-
-var CreateTermsRequest_Enforcement *smithy.Schema
-
-var CreateTermsRequest_Links *smithy.Schema
-
-var CreateTermsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateTermsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTermsResponse_Terms *smithy.Schema
-
-var CreateUserImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserImportJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateUserImportJobRequest_JobName *smithy.Schema
-
-var CreateUserImportJobRequest_UserPoolId *smithy.Schema
-
-var CreateUserImportJobRequest_CloudWatchLogsRoleArn *smithy.Schema
-
-var CreateUserImportJobRequest_PasswordHashingAlgorithm *smithy.Schema
-
-var CreateUserImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserImportJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUserImportJobResponse_UserImportJob *smithy.Schema
-
-var CreateUserPoolClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolClientRequest",
-}, smithy.ShapeTypeStructure, 24)
-var CreateUserPoolClientRequest_UserPoolId *smithy.Schema
-
-var CreateUserPoolClientRequest_ClientName *smithy.Schema
-
-var CreateUserPoolClientRequest_GenerateSecret *smithy.Schema
-
-var CreateUserPoolClientRequest_ClientSecret *smithy.Schema
-
-var CreateUserPoolClientRequest_RefreshTokenValidity *smithy.Schema
-
-var CreateUserPoolClientRequest_AccessTokenValidity *smithy.Schema
-
-var CreateUserPoolClientRequest_IdTokenValidity *smithy.Schema
-
-var CreateUserPoolClientRequest_TokenValidityUnits *smithy.Schema
-
-var CreateUserPoolClientRequest_ReadAttributes *smithy.Schema
-
-var CreateUserPoolClientRequest_WriteAttributes *smithy.Schema
-
-var CreateUserPoolClientRequest_ExplicitAuthFlows *smithy.Schema
-
-var CreateUserPoolClientRequest_SupportedIdentityProviders *smithy.Schema
-
-var CreateUserPoolClientRequest_CallbackURLs *smithy.Schema
-
-var CreateUserPoolClientRequest_LogoutURLs *smithy.Schema
-
-var CreateUserPoolClientRequest_DefaultRedirectURI *smithy.Schema
-
-var CreateUserPoolClientRequest_AllowedOAuthFlows *smithy.Schema
-
-var CreateUserPoolClientRequest_AllowedOAuthScopes *smithy.Schema
-
-var CreateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient *smithy.Schema
-
-var CreateUserPoolClientRequest_AnalyticsConfiguration *smithy.Schema
-
-var CreateUserPoolClientRequest_PreventUserExistenceErrors *smithy.Schema
-
-var CreateUserPoolClientRequest_EnableTokenRevocation *smithy.Schema
-
-var CreateUserPoolClientRequest_EnablePropagateAdditionalUserContextData *smithy.Schema
-
-var CreateUserPoolClientRequest_AuthSessionValidity *smithy.Schema
-
-var CreateUserPoolClientRequest_RefreshTokenRotation *smithy.Schema
-
-var CreateUserPoolClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUserPoolClientResponse_UserPoolClient *smithy.Schema
-
-var CreateUserPoolDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolDomainRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateUserPoolDomainRequest_Domain *smithy.Schema
-
-var CreateUserPoolDomainRequest_UserPoolId *smithy.Schema
-
-var CreateUserPoolDomainRequest_ManagedLoginVersion *smithy.Schema
-
-var CreateUserPoolDomainRequest_CustomDomainConfig *smithy.Schema
-
-var CreateUserPoolDomainRequest_Routing *smithy.Schema
-
-var CreateUserPoolDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolDomainResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateUserPoolDomainResponse_ManagedLoginVersion *smithy.Schema
-
-var CreateUserPoolDomainResponse_CloudFrontDomain *smithy.Schema
-
-var CreateUserPoolDomainResponse_Routing *smithy.Schema
-
-var CreateUserPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolRequest",
-}, smithy.ShapeTypeStructure, 26)
-var CreateUserPoolRequest_PoolName *smithy.Schema
-
-var CreateUserPoolRequest_Policies *smithy.Schema
-
-var CreateUserPoolRequest_DeletionProtection *smithy.Schema
-
-var CreateUserPoolRequest_LambdaConfig *smithy.Schema
-
-var CreateUserPoolRequest_AutoVerifiedAttributes *smithy.Schema
-
-var CreateUserPoolRequest_AliasAttributes *smithy.Schema
-
-var CreateUserPoolRequest_UsernameAttributes *smithy.Schema
-
-var CreateUserPoolRequest_SmsVerificationMessage *smithy.Schema
-
-var CreateUserPoolRequest_EmailVerificationMessage *smithy.Schema
-
-var CreateUserPoolRequest_EmailVerificationSubject *smithy.Schema
-
-var CreateUserPoolRequest_VerificationMessageTemplate *smithy.Schema
-
-var CreateUserPoolRequest_SmsAuthenticationMessage *smithy.Schema
-
-var CreateUserPoolRequest_MfaConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_UserAttributeUpdateSettings *smithy.Schema
-
-var CreateUserPoolRequest_DeviceConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_EmailConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_SmsConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_UserPoolTags *smithy.Schema
-
-var CreateUserPoolRequest_AdminCreateUserConfig *smithy.Schema
-
-var CreateUserPoolRequest_Schema *smithy.Schema
-
-var CreateUserPoolRequest_UserPoolAddOns *smithy.Schema
-
-var CreateUserPoolRequest_UsernameConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_AccountRecoverySetting *smithy.Schema
-
-var CreateUserPoolRequest_UserPoolTier *smithy.Schema
-
-var CreateUserPoolRequest_KeyConfiguration *smithy.Schema
-
-var CreateUserPoolRequest_IssuerConfiguration *smithy.Schema
-
-var CreateUserPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUserPoolResponse_UserPool *smithy.Schema
-
-var CreateUserPoolReplicaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolReplicaRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateUserPoolReplicaRequest_UserPoolId *smithy.Schema
-
-var CreateUserPoolReplicaRequest_RegionName *smithy.Schema
-
-var CreateUserPoolReplicaRequest_UserPoolTags *smithy.Schema
-
-var CreateUserPoolReplicaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "CreateUserPoolReplicaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUserPoolReplicaResponse_UserPoolReplica *smithy.Schema
-
-var DeleteGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGroupRequest_GroupName *smithy.Schema
-
-var DeleteGroupRequest_UserPoolId *smithy.Schema
-
-var DeleteIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteIdentityProviderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIdentityProviderRequest_UserPoolId *smithy.Schema
-
-var DeleteIdentityProviderRequest_ProviderName *smithy.Schema
-
-var DeleteManagedLoginBrandingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteManagedLoginBrandingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteManagedLoginBrandingRequest_ManagedLoginBrandingId *smithy.Schema
-
-var DeleteManagedLoginBrandingRequest_UserPoolId *smithy.Schema
-
-var DeleteResourceServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteResourceServerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourceServerRequest_UserPoolId *smithy.Schema
-
-var DeleteResourceServerRequest_Identifier *smithy.Schema
-
-var DeleteTermsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteTermsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteTermsRequest_TermsId *smithy.Schema
-
-var DeleteTermsRequest_UserPoolId *smithy.Schema
-
-var DeleteUserAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserAttributesRequest_UserAttributeNames *smithy.Schema
-
-var DeleteUserAttributesRequest_AccessToken *smithy.Schema
-
-var DeleteUserAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserAttributesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUserRequest_AccessToken *smithy.Schema
-
-var DeleteUserPoolClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolClientRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserPoolClientRequest_UserPoolId *smithy.Schema
-
-var DeleteUserPoolClientRequest_ClientId *smithy.Schema
-
-var DeleteUserPoolClientSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolClientSecretRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteUserPoolClientSecretRequest_UserPoolId *smithy.Schema
-
-var DeleteUserPoolClientSecretRequest_ClientId *smithy.Schema
-
-var DeleteUserPoolClientSecretRequest_ClientSecretId *smithy.Schema
-
-var DeleteUserPoolClientSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolClientSecretResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUserPoolDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolDomainRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserPoolDomainRequest_Domain *smithy.Schema
-
-var DeleteUserPoolDomainRequest_UserPoolId *smithy.Schema
-
-var DeleteUserPoolDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolDomainResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUserPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUserPoolRequest_UserPoolId *smithy.Schema
-
-var DeleteUserPoolReplicaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolReplicaRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserPoolReplicaRequest_UserPoolId *smithy.Schema
-
-var DeleteUserPoolReplicaRequest_RegionName *smithy.Schema
-
-var DeleteUserPoolReplicaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteUserPoolReplicaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUserPoolReplicaResponse_UserPoolReplica *smithy.Schema
-
-var DeleteWebAuthnCredentialRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteWebAuthnCredentialRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteWebAuthnCredentialRequest_AccessToken *smithy.Schema
-
-var DeleteWebAuthnCredentialRequest_CredentialId *smithy.Schema
-
-var DeleteWebAuthnCredentialResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DeleteWebAuthnCredentialResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeIdentityProviderRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeIdentityProviderRequest_UserPoolId *smithy.Schema
-
-var DescribeIdentityProviderRequest_ProviderName *smithy.Schema
-
-var DescribeIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeIdentityProviderResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeIdentityProviderResponse_IdentityProvider *smithy.Schema
-
-var DescribeManagedLoginBrandingByClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBrandingByClientRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeManagedLoginBrandingByClientRequest_UserPoolId *smithy.Schema
-
-var DescribeManagedLoginBrandingByClientRequest_ClientId *smithy.Schema
-
-var DescribeManagedLoginBrandingByClientRequest_ReturnMergedResources *smithy.Schema
-
-var DescribeManagedLoginBrandingByClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBrandingByClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeManagedLoginBrandingByClientResponse_ManagedLoginBranding *smithy.Schema
-
-var DescribeManagedLoginBrandingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBrandingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeManagedLoginBrandingRequest_UserPoolId *smithy.Schema
-
-var DescribeManagedLoginBrandingRequest_ManagedLoginBrandingId *smithy.Schema
-
-var DescribeManagedLoginBrandingRequest_ReturnMergedResources *smithy.Schema
-
-var DescribeManagedLoginBrandingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeManagedLoginBrandingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeManagedLoginBrandingResponse_ManagedLoginBranding *smithy.Schema
-
-var DescribeResourceServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeResourceServerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeResourceServerRequest_UserPoolId *smithy.Schema
-
-var DescribeResourceServerRequest_Identifier *smithy.Schema
-
-var DescribeResourceServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeResourceServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeResourceServerResponse_ResourceServer *smithy.Schema
-
-var DescribeRiskConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeRiskConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRiskConfigurationRequest_UserPoolId *smithy.Schema
-
-var DescribeRiskConfigurationRequest_ClientId *smithy.Schema
-
-var DescribeRiskConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeRiskConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRiskConfigurationResponse_RiskConfiguration *smithy.Schema
-
-var DescribeTermsByClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTermsByClientRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeTermsByClientRequest_ClientId *smithy.Schema
-
-var DescribeTermsByClientRequest_UserPoolId *smithy.Schema
-
-var DescribeTermsByClientRequest_TermsName *smithy.Schema
-
-var DescribeTermsByClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTermsByClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTermsByClientResponse_Terms *smithy.Schema
-
-var DescribeTermsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTermsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeTermsRequest_TermsId *smithy.Schema
-
-var DescribeTermsRequest_UserPoolId *smithy.Schema
-
-var DescribeTermsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeTermsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTermsResponse_Terms *smithy.Schema
-
-var DescribeUserImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserImportJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserImportJobRequest_UserPoolId *smithy.Schema
-
-var DescribeUserImportJobRequest_JobId *smithy.Schema
-
-var DescribeUserImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserImportJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserImportJobResponse_UserImportJob *smithy.Schema
-
-var DescribeUserPoolClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolClientRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserPoolClientRequest_UserPoolId *smithy.Schema
-
-var DescribeUserPoolClientRequest_ClientId *smithy.Schema
-
-var DescribeUserPoolClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserPoolClientResponse_UserPoolClient *smithy.Schema
-
-var DescribeUserPoolDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserPoolDomainRequest_Domain *smithy.Schema
-
-var DescribeUserPoolDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserPoolDomainResponse_DomainDescription *smithy.Schema
-
-var DescribeUserPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserPoolRequest_UserPoolId *smithy.Schema
-
-var DescribeUserPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "DescribeUserPoolResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeUserPoolResponse_UserPool *smithy.Schema
-
-var ForgetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForgetDeviceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ForgetDeviceRequest_AccessToken *smithy.Schema
-
-var ForgetDeviceRequest_DeviceKey *smithy.Schema
-
-var ForgotPasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForgotPasswordRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ForgotPasswordRequest_ClientId *smithy.Schema
-
-var ForgotPasswordRequest_SecretHash *smithy.Schema
-
-var ForgotPasswordRequest_UserContextData *smithy.Schema
-
-var ForgotPasswordRequest_Username *smithy.Schema
-
-var ForgotPasswordRequest_AnalyticsMetadata *smithy.Schema
-
-var ForgotPasswordRequest_ClientMetadata *smithy.Schema
-
-var ForgotPasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ForgotPasswordResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ForgotPasswordResponse_CodeDeliveryDetails *smithy.Schema
-
-var GetClientTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetClientTokenRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetClientTokenRequest_ClientId *smithy.Schema
-
-var GetClientTokenRequest_Secret *smithy.Schema
-
-var GetClientTokenRequest_Scopes *smithy.Schema
-
-var GetClientTokenRequest_ClientMetadata *smithy.Schema
-
-var GetClientTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetClientTokenResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetClientTokenResponse_ClientAuthenticationResult *smithy.Schema
-
-var GetCSVHeaderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetCSVHeaderRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCSVHeaderRequest_UserPoolId *smithy.Schema
-
-var GetCSVHeaderResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetCSVHeaderResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCSVHeaderResponse_UserPoolId *smithy.Schema
-
-var GetCSVHeaderResponse_CSVHeader *smithy.Schema
-
-var GetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetDeviceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeviceRequest_DeviceKey *smithy.Schema
-
-var GetDeviceRequest_AccessToken *smithy.Schema
-
-var GetDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceResponse_Device *smithy.Schema
-
-var GetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupRequest_GroupName *smithy.Schema
-
-var GetGroupRequest_UserPoolId *smithy.Schema
-
-var GetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupResponse_Group *smithy.Schema
-
-var GetIdentityProviderByIdentifierRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetIdentityProviderByIdentifierRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetIdentityProviderByIdentifierRequest_UserPoolId *smithy.Schema
-
-var GetIdentityProviderByIdentifierRequest_IdpIdentifier *smithy.Schema
-
-var GetIdentityProviderByIdentifierResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetIdentityProviderByIdentifierResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIdentityProviderByIdentifierResponse_IdentityProvider *smithy.Schema
-
-var GetLogDeliveryConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetLogDeliveryConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLogDeliveryConfigurationRequest_UserPoolId *smithy.Schema
-
-var GetLogDeliveryConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetLogDeliveryConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLogDeliveryConfigurationResponse_LogDeliveryConfiguration *smithy.Schema
-
-var GetProvisionedLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetProvisionedLimitRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetProvisionedLimitRequest_LimitDefinition *smithy.Schema
-
-var GetProvisionedLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetProvisionedLimitResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetProvisionedLimitResponse_Limit *smithy.Schema
-
-var GetSigningCertificateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetSigningCertificateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSigningCertificateRequest_UserPoolId *smithy.Schema
-
-var GetSigningCertificateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetSigningCertificateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSigningCertificateResponse_Certificate *smithy.Schema
-
-var GetTokensFromRefreshTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetTokensFromRefreshTokenRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetTokensFromRefreshTokenRequest_RefreshToken *smithy.Schema
-
-var GetTokensFromRefreshTokenRequest_ClientId *smithy.Schema
-
-var GetTokensFromRefreshTokenRequest_ClientSecret *smithy.Schema
-
-var GetTokensFromRefreshTokenRequest_DeviceKey *smithy.Schema
-
-var GetTokensFromRefreshTokenRequest_ClientMetadata *smithy.Schema
-
-var GetTokensFromRefreshTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetTokensFromRefreshTokenResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTokensFromRefreshTokenResponse_AuthenticationResult *smithy.Schema
-
-var GetUICustomizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUICustomizationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetUICustomizationRequest_UserPoolId *smithy.Schema
-
-var GetUICustomizationRequest_ClientId *smithy.Schema
-
-var GetUICustomizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUICustomizationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetUICustomizationResponse_UICustomization *smithy.Schema
-
-var GetUserAttributeVerificationCodeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAttributeVerificationCodeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetUserAttributeVerificationCodeRequest_AccessToken *smithy.Schema
-
-var GetUserAttributeVerificationCodeRequest_AttributeName *smithy.Schema
-
-var GetUserAttributeVerificationCodeRequest_ClientMetadata *smithy.Schema
-
-var GetUserAttributeVerificationCodeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAttributeVerificationCodeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetUserAttributeVerificationCodeResponse_CodeDeliveryDetails *smithy.Schema
-
-var GetUserAuthFactorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAuthFactorsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetUserAuthFactorsRequest_AccessToken *smithy.Schema
-
-var GetUserAuthFactorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserAuthFactorsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetUserAuthFactorsResponse_Username *smithy.Schema
-
-var GetUserAuthFactorsResponse_PreferredMfaSetting *smithy.Schema
-
-var GetUserAuthFactorsResponse_UserMFASettingList *smithy.Schema
-
-var GetUserAuthFactorsResponse_ConfiguredUserAuthFactors *smithy.Schema
-
-var GetUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetUserRequest_AccessToken *smithy.Schema
-
-var GetUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetUserResponse_Username *smithy.Schema
-
-var GetUserResponse_UserAttributes *smithy.Schema
-
-var GetUserResponse_MFAOptions *smithy.Schema
-
-var GetUserResponse_PreferredMfaSetting *smithy.Schema
-
-var GetUserResponse_UserMFASettingList *smithy.Schema
-
-var GetUserPoolMfaConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserPoolMfaConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetUserPoolMfaConfigRequest_UserPoolId *smithy.Schema
-
-var GetUserPoolMfaConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GetUserPoolMfaConfigResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetUserPoolMfaConfigResponse_SmsMfaConfiguration *smithy.Schema
-
-var GetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration *smithy.Schema
-
-var GetUserPoolMfaConfigResponse_EmailMfaConfiguration *smithy.Schema
-
-var GetUserPoolMfaConfigResponse_MfaConfiguration *smithy.Schema
-
-var GetUserPoolMfaConfigResponse_WebAuthnConfiguration *smithy.Schema
-
-var GlobalSignOutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GlobalSignOutRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GlobalSignOutRequest_AccessToken *smithy.Schema
-
-var GlobalSignOutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "GlobalSignOutResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var InitiateAuthRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InitiateAuthRequest",
-}, smithy.ShapeTypeStructure, 7)
-var InitiateAuthRequest_AuthFlow *smithy.Schema
-
-var InitiateAuthRequest_AuthParameters *smithy.Schema
-
-var InitiateAuthRequest_ClientMetadata *smithy.Schema
-
-var InitiateAuthRequest_ClientId *smithy.Schema
-
-var InitiateAuthRequest_AnalyticsMetadata *smithy.Schema
-
-var InitiateAuthRequest_UserContextData *smithy.Schema
-
-var InitiateAuthRequest_Session *smithy.Schema
-
-var InitiateAuthResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "InitiateAuthResponse",
-}, smithy.ShapeTypeStructure, 5)
-var InitiateAuthResponse_ChallengeName *smithy.Schema
-
-var InitiateAuthResponse_Session *smithy.Schema
-
-var InitiateAuthResponse_ChallengeParameters *smithy.Schema
-
-var InitiateAuthResponse_AuthenticationResult *smithy.Schema
-
-var InitiateAuthResponse_AvailableChallenges *smithy.Schema
-
-var ListDevicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListDevicesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDevicesRequest_AccessToken *smithy.Schema
-
-var ListDevicesRequest_Limit *smithy.Schema
-
-var ListDevicesRequest_PaginationToken *smithy.Schema
-
-var ListDevicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListDevicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDevicesResponse_Devices *smithy.Schema
-
-var ListDevicesResponse_PaginationToken *smithy.Schema
-
-var ListGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupsRequest_UserPoolId *smithy.Schema
-
-var ListGroupsRequest_Limit *smithy.Schema
-
-var ListGroupsRequest_NextToken *smithy.Schema
-
-var ListGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupsResponse_Groups *smithy.Schema
-
-var ListGroupsResponse_NextToken *smithy.Schema
-
-var ListIdentityProvidersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListIdentityProvidersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListIdentityProvidersRequest_UserPoolId *smithy.Schema
-
-var ListIdentityProvidersRequest_MaxResults *smithy.Schema
-
-var ListIdentityProvidersRequest_NextToken *smithy.Schema
-
-var ListIdentityProvidersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListIdentityProvidersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListIdentityProvidersResponse_Providers *smithy.Schema
-
-var ListIdentityProvidersResponse_NextToken *smithy.Schema
-
-var ListResourceServersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListResourceServersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceServersRequest_UserPoolId *smithy.Schema
-
-var ListResourceServersRequest_MaxResults *smithy.Schema
-
-var ListResourceServersRequest_NextToken *smithy.Schema
-
-var ListResourceServersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListResourceServersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceServersResponse_ResourceServers *smithy.Schema
-
-var ListResourceServersResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTermsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTermsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTermsRequest_UserPoolId *smithy.Schema
-
-var ListTermsRequest_MaxResults *smithy.Schema
-
-var ListTermsRequest_NextToken *smithy.Schema
-
-var ListTermsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListTermsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTermsResponse_Terms *smithy.Schema
-
-var ListTermsResponse_NextToken *smithy.Schema
-
-var ListUserImportJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserImportJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUserImportJobsRequest_UserPoolId *smithy.Schema
-
-var ListUserImportJobsRequest_MaxResults *smithy.Schema
-
-var ListUserImportJobsRequest_PaginationToken *smithy.Schema
-
-var ListUserImportJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserImportJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserImportJobsResponse_UserImportJobs *smithy.Schema
-
-var ListUserImportJobsResponse_PaginationToken *smithy.Schema
-
-var ListUserPoolClientSecretsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClientSecretsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUserPoolClientSecretsRequest_UserPoolId *smithy.Schema
-
-var ListUserPoolClientSecretsRequest_ClientId *smithy.Schema
-
-var ListUserPoolClientSecretsRequest_NextToken *smithy.Schema
-
-var ListUserPoolClientSecretsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClientSecretsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolClientSecretsResponse_ClientSecrets *smithy.Schema
-
-var ListUserPoolClientSecretsResponse_NextToken *smithy.Schema
-
-var ListUserPoolClientsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClientsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUserPoolClientsRequest_UserPoolId *smithy.Schema
-
-var ListUserPoolClientsRequest_MaxResults *smithy.Schema
-
-var ListUserPoolClientsRequest_NextToken *smithy.Schema
-
-var ListUserPoolClientsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolClientsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolClientsResponse_UserPoolClients *smithy.Schema
-
-var ListUserPoolClientsResponse_NextToken *smithy.Schema
-
-var ListUserPoolReplicasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolReplicasRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolReplicasRequest_UserPoolId *smithy.Schema
-
-var ListUserPoolReplicasRequest_NextToken *smithy.Schema
-
-var ListUserPoolReplicasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolReplicasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolReplicasResponse_UserPoolReplicas *smithy.Schema
-
-var ListUserPoolReplicasResponse_NextToken *smithy.Schema
-
-var ListUserPoolsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolsRequest_NextToken *smithy.Schema
-
-var ListUserPoolsRequest_MaxResults *smithy.Schema
-
-var ListUserPoolsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUserPoolsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUserPoolsResponse_UserPools *smithy.Schema
-
-var ListUserPoolsResponse_NextToken *smithy.Schema
-
-var ListUsersInGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsersInGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListUsersInGroupRequest_UserPoolId *smithy.Schema
-
-var ListUsersInGroupRequest_GroupName *smithy.Schema
-
-var ListUsersInGroupRequest_Limit *smithy.Schema
-
-var ListUsersInGroupRequest_NextToken *smithy.Schema
-
-var ListUsersInGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsersInGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUsersInGroupResponse_Users *smithy.Schema
-
-var ListUsersInGroupResponse_NextToken *smithy.Schema
-
-var ListUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListUsersRequest_UserPoolId *smithy.Schema
-
-var ListUsersRequest_AttributesToGet *smithy.Schema
-
-var ListUsersRequest_Limit *smithy.Schema
-
-var ListUsersRequest_PaginationToken *smithy.Schema
-
-var ListUsersRequest_Filter *smithy.Schema
-
-var ListUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListUsersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUsersResponse_Users *smithy.Schema
-
-var ListUsersResponse_PaginationToken *smithy.Schema
-
-var ListWebAuthnCredentialsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListWebAuthnCredentialsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListWebAuthnCredentialsRequest_AccessToken *smithy.Schema
-
-var ListWebAuthnCredentialsRequest_NextToken *smithy.Schema
-
-var ListWebAuthnCredentialsRequest_MaxResults *smithy.Schema
-
-var ListWebAuthnCredentialsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ListWebAuthnCredentialsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWebAuthnCredentialsResponse_Credentials *smithy.Schema
-
-var ListWebAuthnCredentialsResponse_NextToken *smithy.Schema
-
-var ResendConfirmationCodeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResendConfirmationCodeRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ResendConfirmationCodeRequest_ClientId *smithy.Schema
-
-var ResendConfirmationCodeRequest_SecretHash *smithy.Schema
-
-var ResendConfirmationCodeRequest_UserContextData *smithy.Schema
-
-var ResendConfirmationCodeRequest_Username *smithy.Schema
-
-var ResendConfirmationCodeRequest_AnalyticsMetadata *smithy.Schema
-
-var ResendConfirmationCodeRequest_ClientMetadata *smithy.Schema
-
-var ResendConfirmationCodeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "ResendConfirmationCodeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ResendConfirmationCodeResponse_CodeDeliveryDetails *smithy.Schema
-
-var RespondToAuthChallengeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RespondToAuthChallengeRequest",
-}, smithy.ShapeTypeStructure, 7)
-var RespondToAuthChallengeRequest_ClientId *smithy.Schema
-
-var RespondToAuthChallengeRequest_ChallengeName *smithy.Schema
-
-var RespondToAuthChallengeRequest_Session *smithy.Schema
-
-var RespondToAuthChallengeRequest_ChallengeResponses *smithy.Schema
-
-var RespondToAuthChallengeRequest_AnalyticsMetadata *smithy.Schema
-
-var RespondToAuthChallengeRequest_UserContextData *smithy.Schema
-
-var RespondToAuthChallengeRequest_ClientMetadata *smithy.Schema
-
-var RespondToAuthChallengeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RespondToAuthChallengeResponse",
-}, smithy.ShapeTypeStructure, 4)
-var RespondToAuthChallengeResponse_ChallengeName *smithy.Schema
-
-var RespondToAuthChallengeResponse_Session *smithy.Schema
-
-var RespondToAuthChallengeResponse_ChallengeParameters *smithy.Schema
-
-var RespondToAuthChallengeResponse_AuthenticationResult *smithy.Schema
-
-var RevokeTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RevokeTokenRequest",
-}, smithy.ShapeTypeStructure, 3)
-var RevokeTokenRequest_Token *smithy.Schema
-
-var RevokeTokenRequest_ClientId *smithy.Schema
-
-var RevokeTokenRequest_ClientSecret *smithy.Schema
-
-var RevokeTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "RevokeTokenResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var SetLogDeliveryConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetLogDeliveryConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetLogDeliveryConfigurationRequest_UserPoolId *smithy.Schema
-
-var SetLogDeliveryConfigurationRequest_LogConfigurations *smithy.Schema
-
-var SetLogDeliveryConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetLogDeliveryConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var SetLogDeliveryConfigurationResponse_LogDeliveryConfiguration *smithy.Schema
-
-var SetRiskConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetRiskConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var SetRiskConfigurationRequest_UserPoolId *smithy.Schema
-
-var SetRiskConfigurationRequest_ClientId *smithy.Schema
-
-var SetRiskConfigurationRequest_CompromisedCredentialsRiskConfiguration *smithy.Schema
-
-var SetRiskConfigurationRequest_AccountTakeoverRiskConfiguration *smithy.Schema
-
-var SetRiskConfigurationRequest_RiskExceptionConfiguration *smithy.Schema
-
-var SetRiskConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetRiskConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var SetRiskConfigurationResponse_RiskConfiguration *smithy.Schema
-
-var SetUICustomizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUICustomizationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SetUICustomizationRequest_UserPoolId *smithy.Schema
-
-var SetUICustomizationRequest_ClientId *smithy.Schema
-
-var SetUICustomizationRequest_CSS *smithy.Schema
-
-var SetUICustomizationRequest_ImageFile *smithy.Schema
-
-var SetUICustomizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUICustomizationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var SetUICustomizationResponse_UICustomization *smithy.Schema
-
-var SetUserMFAPreferenceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserMFAPreferenceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var SetUserMFAPreferenceRequest_SMSMfaSettings *smithy.Schema
-
-var SetUserMFAPreferenceRequest_SoftwareTokenMfaSettings *smithy.Schema
-
-var SetUserMFAPreferenceRequest_EmailMfaSettings *smithy.Schema
-
-var SetUserMFAPreferenceRequest_WebAuthnMfaSettings *smithy.Schema
-
-var SetUserMFAPreferenceRequest_AccessToken *smithy.Schema
-
-var SetUserMFAPreferenceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserMFAPreferenceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var SetUserPoolMfaConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserPoolMfaConfigRequest",
-}, smithy.ShapeTypeStructure, 6)
-var SetUserPoolMfaConfigRequest_UserPoolId *smithy.Schema
-
-var SetUserPoolMfaConfigRequest_SmsMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigRequest_SoftwareTokenMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigRequest_EmailMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigRequest_MfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigRequest_WebAuthnConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserPoolMfaConfigResponse",
-}, smithy.ShapeTypeStructure, 5)
-var SetUserPoolMfaConfigResponse_SmsMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigResponse_EmailMfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigResponse_MfaConfiguration *smithy.Schema
-
-var SetUserPoolMfaConfigResponse_WebAuthnConfiguration *smithy.Schema
-
-var SetUserSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetUserSettingsRequest_AccessToken *smithy.Schema
-
-var SetUserSettingsRequest_MFAOptions *smithy.Schema
-
-var SetUserSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SetUserSettingsResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var SignUpRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SignUpRequest",
-}, smithy.ShapeTypeStructure, 9)
-var SignUpRequest_ClientId *smithy.Schema
-
-var SignUpRequest_SecretHash *smithy.Schema
-
-var SignUpRequest_Username *smithy.Schema
-
-var SignUpRequest_Password *smithy.Schema
-
-var SignUpRequest_UserAttributes *smithy.Schema
-
-var SignUpRequest_ValidationData *smithy.Schema
-
-var SignUpRequest_AnalyticsMetadata *smithy.Schema
-
-var SignUpRequest_UserContextData *smithy.Schema
-
-var SignUpRequest_ClientMetadata *smithy.Schema
-
-var SignUpResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "SignUpResponse",
-}, smithy.ShapeTypeStructure, 4)
-var SignUpResponse_UserConfirmed *smithy.Schema
-
-var SignUpResponse_CodeDeliveryDetails *smithy.Schema
-
-var SignUpResponse_UserSub *smithy.Schema
-
-var SignUpResponse_Session *smithy.Schema
-
-var StartUserImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartUserImportJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartUserImportJobRequest_UserPoolId *smithy.Schema
-
-var StartUserImportJobRequest_JobId *smithy.Schema
-
-var StartUserImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartUserImportJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartUserImportJobResponse_UserImportJob *smithy.Schema
-
-var StartWebAuthnRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartWebAuthnRegistrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartWebAuthnRegistrationRequest_AccessToken *smithy.Schema
-
-var StartWebAuthnRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StartWebAuthnRegistrationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartWebAuthnRegistrationResponse_CredentialCreationOptions *smithy.Schema
-
-var StopUserImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StopUserImportJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StopUserImportJobRequest_UserPoolId *smithy.Schema
-
-var StopUserImportJobRequest_JobId *smithy.Schema
-
-var StopUserImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "StopUserImportJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopUserImportJobResponse_UserImportJob *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAuthEventFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateAuthEventFeedbackRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateAuthEventFeedbackRequest_UserPoolId *smithy.Schema
-
-var UpdateAuthEventFeedbackRequest_Username *smithy.Schema
-
-var UpdateAuthEventFeedbackRequest_EventId *smithy.Schema
-
-var UpdateAuthEventFeedbackRequest_FeedbackToken *smithy.Schema
-
-var UpdateAuthEventFeedbackRequest_FeedbackValue *smithy.Schema
-
-var UpdateAuthEventFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateAuthEventFeedbackResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDeviceStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateDeviceStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDeviceStatusRequest_AccessToken *smithy.Schema
-
-var UpdateDeviceStatusRequest_DeviceKey *smithy.Schema
-
-var UpdateDeviceStatusRequest_DeviceRememberedStatus *smithy.Schema
-
-var UpdateDeviceStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateDeviceStatusResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateGroupRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateGroupRequest_GroupName *smithy.Schema
-
-var UpdateGroupRequest_UserPoolId *smithy.Schema
-
-var UpdateGroupRequest_Description *smithy.Schema
-
-var UpdateGroupRequest_RoleArn *smithy.Schema
-
-var UpdateGroupRequest_Precedence *smithy.Schema
-
-var UpdateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGroupResponse_Group *smithy.Schema
-
-var UpdateIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateIdentityProviderRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateIdentityProviderRequest_UserPoolId *smithy.Schema
-
-var UpdateIdentityProviderRequest_ProviderName *smithy.Schema
-
-var UpdateIdentityProviderRequest_ProviderDetails *smithy.Schema
-
-var UpdateIdentityProviderRequest_AttributeMapping *smithy.Schema
-
-var UpdateIdentityProviderRequest_IdpIdentifiers *smithy.Schema
-
-var UpdateIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateIdentityProviderResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIdentityProviderResponse_IdentityProvider *smithy.Schema
-
-var UpdateManagedLoginBrandingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateManagedLoginBrandingRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateManagedLoginBrandingRequest_UserPoolId *smithy.Schema
-
-var UpdateManagedLoginBrandingRequest_ManagedLoginBrandingId *smithy.Schema
-
-var UpdateManagedLoginBrandingRequest_UseCognitoProvidedValues *smithy.Schema
-
-var UpdateManagedLoginBrandingRequest_Settings *smithy.Schema
-
-var UpdateManagedLoginBrandingRequest_Assets *smithy.Schema
-
-var UpdateManagedLoginBrandingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateManagedLoginBrandingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateManagedLoginBrandingResponse_ManagedLoginBranding *smithy.Schema
-
-var UpdateProvisionedLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateProvisionedLimitRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateProvisionedLimitRequest_LimitDefinition *smithy.Schema
-
-var UpdateProvisionedLimitRequest_RequestedLimitValue *smithy.Schema
-
-var UpdateProvisionedLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateProvisionedLimitResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProvisionedLimitResponse_Limit *smithy.Schema
-
-var UpdateResourceServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateResourceServerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateResourceServerRequest_UserPoolId *smithy.Schema
-
-var UpdateResourceServerRequest_Identifier *smithy.Schema
-
-var UpdateResourceServerRequest_Name *smithy.Schema
-
-var UpdateResourceServerRequest_Scopes *smithy.Schema
-
-var UpdateResourceServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateResourceServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResourceServerResponse_ResourceServer *smithy.Schema
-
-var UpdateTermsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateTermsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateTermsRequest_TermsId *smithy.Schema
-
-var UpdateTermsRequest_UserPoolId *smithy.Schema
-
-var UpdateTermsRequest_TermsName *smithy.Schema
-
-var UpdateTermsRequest_TermsSource *smithy.Schema
-
-var UpdateTermsRequest_Enforcement *smithy.Schema
-
-var UpdateTermsRequest_Links *smithy.Schema
-
-var UpdateTermsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateTermsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateTermsResponse_Terms *smithy.Schema
-
-var UpdateUserAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserAttributesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateUserAttributesRequest_UserAttributes *smithy.Schema
-
-var UpdateUserAttributesRequest_AccessToken *smithy.Schema
-
-var UpdateUserAttributesRequest_ClientMetadata *smithy.Schema
-
-var UpdateUserAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserAttributesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateUserAttributesResponse_CodeDeliveryDetailsList *smithy.Schema
-
-var UpdateUserPoolClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolClientRequest",
-}, smithy.ShapeTypeStructure, 23)
-var UpdateUserPoolClientRequest_UserPoolId *smithy.Schema
-
-var UpdateUserPoolClientRequest_ClientId *smithy.Schema
-
-var UpdateUserPoolClientRequest_ClientName *smithy.Schema
-
-var UpdateUserPoolClientRequest_RefreshTokenValidity *smithy.Schema
-
-var UpdateUserPoolClientRequest_AccessTokenValidity *smithy.Schema
-
-var UpdateUserPoolClientRequest_IdTokenValidity *smithy.Schema
-
-var UpdateUserPoolClientRequest_TokenValidityUnits *smithy.Schema
-
-var UpdateUserPoolClientRequest_ReadAttributes *smithy.Schema
-
-var UpdateUserPoolClientRequest_WriteAttributes *smithy.Schema
-
-var UpdateUserPoolClientRequest_ExplicitAuthFlows *smithy.Schema
-
-var UpdateUserPoolClientRequest_SupportedIdentityProviders *smithy.Schema
-
-var UpdateUserPoolClientRequest_CallbackURLs *smithy.Schema
-
-var UpdateUserPoolClientRequest_LogoutURLs *smithy.Schema
-
-var UpdateUserPoolClientRequest_DefaultRedirectURI *smithy.Schema
-
-var UpdateUserPoolClientRequest_AllowedOAuthFlows *smithy.Schema
-
-var UpdateUserPoolClientRequest_AllowedOAuthScopes *smithy.Schema
-
-var UpdateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient *smithy.Schema
-
-var UpdateUserPoolClientRequest_AnalyticsConfiguration *smithy.Schema
-
-var UpdateUserPoolClientRequest_PreventUserExistenceErrors *smithy.Schema
-
-var UpdateUserPoolClientRequest_EnableTokenRevocation *smithy.Schema
-
-var UpdateUserPoolClientRequest_EnablePropagateAdditionalUserContextData *smithy.Schema
-
-var UpdateUserPoolClientRequest_AuthSessionValidity *smithy.Schema
-
-var UpdateUserPoolClientRequest_RefreshTokenRotation *smithy.Schema
-
-var UpdateUserPoolClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateUserPoolClientResponse_UserPoolClient *smithy.Schema
-
-var UpdateUserPoolDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolDomainRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateUserPoolDomainRequest_Domain *smithy.Schema
-
-var UpdateUserPoolDomainRequest_UserPoolId *smithy.Schema
-
-var UpdateUserPoolDomainRequest_ManagedLoginVersion *smithy.Schema
-
-var UpdateUserPoolDomainRequest_CustomDomainConfig *smithy.Schema
-
-var UpdateUserPoolDomainRequest_Routing *smithy.Schema
-
-var UpdateUserPoolDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolDomainResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateUserPoolDomainResponse_ManagedLoginVersion *smithy.Schema
-
-var UpdateUserPoolDomainResponse_CloudFrontDomain *smithy.Schema
-
-var UpdateUserPoolDomainResponse_Routing *smithy.Schema
-
-var UpdateUserPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolRequest",
-}, smithy.ShapeTypeStructure, 23)
-var UpdateUserPoolRequest_UserPoolId *smithy.Schema
-
-var UpdateUserPoolRequest_Policies *smithy.Schema
-
-var UpdateUserPoolRequest_DeletionProtection *smithy.Schema
-
-var UpdateUserPoolRequest_LambdaConfig *smithy.Schema
-
-var UpdateUserPoolRequest_AutoVerifiedAttributes *smithy.Schema
-
-var UpdateUserPoolRequest_SmsVerificationMessage *smithy.Schema
-
-var UpdateUserPoolRequest_EmailVerificationMessage *smithy.Schema
-
-var UpdateUserPoolRequest_EmailVerificationSubject *smithy.Schema
-
-var UpdateUserPoolRequest_VerificationMessageTemplate *smithy.Schema
-
-var UpdateUserPoolRequest_SmsAuthenticationMessage *smithy.Schema
-
-var UpdateUserPoolRequest_UserAttributeUpdateSettings *smithy.Schema
-
-var UpdateUserPoolRequest_MfaConfiguration *smithy.Schema
-
-var UpdateUserPoolRequest_DeviceConfiguration *smithy.Schema
-
-var UpdateUserPoolRequest_EmailConfiguration *smithy.Schema
-
-var UpdateUserPoolRequest_SmsConfiguration *smithy.Schema
-
-var UpdateUserPoolRequest_UserPoolTags *smithy.Schema
-
-var UpdateUserPoolRequest_AdminCreateUserConfig *smithy.Schema
-
-var UpdateUserPoolRequest_UserPoolAddOns *smithy.Schema
-
-var UpdateUserPoolRequest_AccountRecoverySetting *smithy.Schema
-
-var UpdateUserPoolRequest_PoolName *smithy.Schema
-
-var UpdateUserPoolRequest_UserPoolTier *smithy.Schema
-
-var UpdateUserPoolRequest_KeyConfiguration *smithy.Schema
-
-var UpdateUserPoolRequest_IssuerConfiguration *smithy.Schema
-
-var UpdateUserPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateUserPoolReplicaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolReplicaRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateUserPoolReplicaRequest_UserPoolId *smithy.Schema
-
-var UpdateUserPoolReplicaRequest_RegionName *smithy.Schema
-
-var UpdateUserPoolReplicaRequest_Status *smithy.Schema
-
-var UpdateUserPoolReplicaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "UpdateUserPoolReplicaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateUserPoolReplicaResponse_UserPoolReplica *smithy.Schema
-
-var VerifySoftwareTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifySoftwareTokenRequest",
-}, smithy.ShapeTypeStructure, 4)
-var VerifySoftwareTokenRequest_AccessToken *smithy.Schema
-
-var VerifySoftwareTokenRequest_Session *smithy.Schema
-
-var VerifySoftwareTokenRequest_UserCode *smithy.Schema
-
-var VerifySoftwareTokenRequest_FriendlyDeviceName *smithy.Schema
-
-var VerifySoftwareTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifySoftwareTokenResponse",
-}, smithy.ShapeTypeStructure, 2)
-var VerifySoftwareTokenResponse_Status *smithy.Schema
-
-var VerifySoftwareTokenResponse_Session *smithy.Schema
-
-var VerifyUserAttributeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifyUserAttributeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var VerifyUserAttributeRequest_AccessToken *smithy.Schema
-
-var VerifyUserAttributeRequest_AttributeName *smithy.Schema
-
-var VerifyUserAttributeRequest_Code *smithy.Schema
-
-var VerifyUserAttributeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cognitoidentityprovider",
-	Name:      "VerifyUserAttributeResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _MessageType)
-
-	RecoveryOptionNameType_VERIFIED_EMAIL = RecoveryOptionNameType.AddMember("VERIFIED_EMAIL", smithyprelude.Unit)
-
-	RecoveryOptionNameType_VERIFIED_PHONE_NUMBER = RecoveryOptionNameType.AddMember("VERIFIED_PHONE_NUMBER", smithyprelude.Unit)
-
-	RecoveryOptionNameType_ADMIN_ONLY = RecoveryOptionNameType.AddMember("ADMIN_ONLY", smithyprelude.Unit)
-
-	RecoveryOptionType_Priority = RecoveryOptionType.AddMember("Priority", _PriorityType)
-
-	RecoveryOptionType_Name = RecoveryOptionType.AddMember("Name", RecoveryOptionNameType)
-
-	_RecoveryMechanismsType_member = _RecoveryMechanismsType.AddMember("member", RecoveryOptionType)
-
-	AccountRecoverySettingType_RecoveryMechanisms = AccountRecoverySettingType.AddMember("RecoveryMechanisms", _RecoveryMechanismsType)
-
-	AccountTakeoverEventActionType_BLOCK = AccountTakeoverEventActionType.AddMember("BLOCK", smithyprelude.Unit)
-
-	AccountTakeoverEventActionType_MFA_IF_CONFIGURED = AccountTakeoverEventActionType.AddMember("MFA_IF_CONFIGURED", smithyprelude.Unit)
-
-	AccountTakeoverEventActionType_MFA_REQUIRED = AccountTakeoverEventActionType.AddMember("MFA_REQUIRED", smithyprelude.Unit)
-
-	AccountTakeoverEventActionType_NO_ACTION = AccountTakeoverEventActionType.AddMember("NO_ACTION", smithyprelude.Unit)
-
-	AccountTakeoverActionType_Notify = AccountTakeoverActionType.AddMember("Notify", _AccountTakeoverActionNotifyType)
-
-	AccountTakeoverActionType_EventAction = AccountTakeoverActionType.AddMember("EventAction", AccountTakeoverEventActionType)
-
-	AccountTakeoverActionsType_LowAction = AccountTakeoverActionsType.AddMember("LowAction", AccountTakeoverActionType)
-
-	AccountTakeoverActionsType_MediumAction = AccountTakeoverActionsType.AddMember("MediumAction", AccountTakeoverActionType)
-
-	AccountTakeoverActionsType_HighAction = AccountTakeoverActionsType.AddMember("HighAction", AccountTakeoverActionType)
-
-	NotifyEmailType_Subject = NotifyEmailType.AddMember("Subject", _EmailNotificationSubjectType)
-
-	NotifyEmailType_HtmlBody = NotifyEmailType.AddMember("HtmlBody", _EmailNotificationBodyType)
-
-	NotifyEmailType_TextBody = NotifyEmailType.AddMember("TextBody", _EmailNotificationBodyType)
-
-	NotifyConfigurationType_From = NotifyConfigurationType.AddMember("From", _StringType)
-
-	NotifyConfigurationType_ReplyTo = NotifyConfigurationType.AddMember("ReplyTo", _StringType)
-
-	NotifyConfigurationType_SourceArn = NotifyConfigurationType.AddMember("SourceArn", _ArnType)
-
-	NotifyConfigurationType_BlockEmail = NotifyConfigurationType.AddMember("BlockEmail", NotifyEmailType)
-
-	NotifyConfigurationType_NoActionEmail = NotifyConfigurationType.AddMember("NoActionEmail", NotifyEmailType)
-
-	NotifyConfigurationType_MfaEmail = NotifyConfigurationType.AddMember("MfaEmail", NotifyEmailType)
-
-	AccountTakeoverRiskConfigurationType_NotifyConfiguration = AccountTakeoverRiskConfigurationType.AddMember("NotifyConfiguration", NotifyConfigurationType)
-
-	AccountTakeoverRiskConfigurationType_Actions = AccountTakeoverRiskConfigurationType.AddMember("Actions", AccountTakeoverActionsType)
-
-	MessageTemplateType_SMSMessage = MessageTemplateType.AddMember("SMSMessage", _SmsInviteMessageType)
-
-	MessageTemplateType_EmailMessage = MessageTemplateType.AddMember("EmailMessage", _EmailInviteMessageType)
-
-	MessageTemplateType_EmailSubject = MessageTemplateType.AddMember("EmailSubject", _EmailVerificationSubjectType)
-
-	AdminCreateUserConfigType_AllowAdminCreateUserOnly = AdminCreateUserConfigType.AddMember("AllowAdminCreateUserOnly", _BooleanType)
-
-	AdminCreateUserConfigType_UnusedAccountValidityDays = AdminCreateUserConfigType.AddMember("UnusedAccountValidityDays", _AdminCreateUserUnusedAccountValidityDaysType)
-
-	AdminCreateUserConfigType_InviteMessageTemplate = AdminCreateUserConfigType.AddMember("InviteMessageTemplate", MessageTemplateType)
-
-	AdvancedSecurityEnabledModeType_AUDIT = AdvancedSecurityEnabledModeType.AddMember("AUDIT", smithyprelude.Unit)
-
-	AdvancedSecurityEnabledModeType_ENFORCED = AdvancedSecurityEnabledModeType.AddMember("ENFORCED", smithyprelude.Unit)
-
-	AdvancedSecurityAdditionalFlowsType_CustomAuthMode = AdvancedSecurityAdditionalFlowsType.AddMember("CustomAuthMode", AdvancedSecurityEnabledModeType)
-
-	AdvancedSecurityModeType_OFF = AdvancedSecurityModeType.AddMember("OFF", smithyprelude.Unit)
-
-	AdvancedSecurityModeType_AUDIT = AdvancedSecurityModeType.AddMember("AUDIT", smithyprelude.Unit)
-
-	AdvancedSecurityModeType_ENFORCED = AdvancedSecurityModeType.AddMember("ENFORCED", smithyprelude.Unit)
-
-	AliasAttributeType_PHONE_NUMBER = AliasAttributeType.AddMember("PHONE_NUMBER", smithyprelude.Unit)
-
-	AliasAttributeType_EMAIL = AliasAttributeType.AddMember("EMAIL", smithyprelude.Unit)
-
-	AliasAttributeType_PREFERRED_USERNAME = AliasAttributeType.AddMember("PREFERRED_USERNAME", smithyprelude.Unit)
-
-	_AliasAttributesListType_member = _AliasAttributesListType.AddMember("member", AliasAttributeType)
-
-	AliasExistsException_message = AliasExistsException.AddMember("message", _MessageType)
-
-	AuthFactorType_PASSWORD = AuthFactorType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	AuthFactorType_EMAIL_OTP = AuthFactorType.AddMember("EMAIL_OTP", smithyprelude.Unit)
-
-	AuthFactorType_SMS_OTP = AuthFactorType.AddMember("SMS_OTP", smithyprelude.Unit)
-
-	AuthFactorType_WEB_AUTHN = AuthFactorType.AddMember("WEB_AUTHN", smithyprelude.Unit)
-
-	AuthFactorType_SOFTWARE_TOKEN = AuthFactorType.AddMember("SOFTWARE_TOKEN", smithyprelude.Unit)
-
-	_AllowedFirstAuthFactorsListType_member = _AllowedFirstAuthFactorsListType.AddMember("member", AuthFactorType)
-
-	AnalyticsConfigurationType_ApplicationId = AnalyticsConfigurationType.AddMember("ApplicationId", _HexStringType)
-
-	AnalyticsConfigurationType_ApplicationArn = AnalyticsConfigurationType.AddMember("ApplicationArn", _ArnType)
-
-	AnalyticsConfigurationType_RoleArn = AnalyticsConfigurationType.AddMember("RoleArn", _ArnType)
-
-	AnalyticsConfigurationType_ExternalId = AnalyticsConfigurationType.AddMember("ExternalId", _StringType)
-
-	AnalyticsConfigurationType_UserDataShared = AnalyticsConfigurationType.AddMember("UserDataShared", _BooleanType)
-
-	AnalyticsMetadataType_AnalyticsEndpointId = AnalyticsMetadataType.AddMember("AnalyticsEndpointId", _StringType)
-
-	AssetCategoryType_FAVICON_ICO = AssetCategoryType.AddMember("FAVICON_ICO", smithyprelude.Unit)
-
-	AssetCategoryType_FAVICON_SVG = AssetCategoryType.AddMember("FAVICON_SVG", smithyprelude.Unit)
-
-	AssetCategoryType_EMAIL_GRAPHIC = AssetCategoryType.AddMember("EMAIL_GRAPHIC", smithyprelude.Unit)
-
-	AssetCategoryType_SMS_GRAPHIC = AssetCategoryType.AddMember("SMS_GRAPHIC", smithyprelude.Unit)
-
-	AssetCategoryType_AUTH_APP_GRAPHIC = AssetCategoryType.AddMember("AUTH_APP_GRAPHIC", smithyprelude.Unit)
-
-	AssetCategoryType_PASSWORD_GRAPHIC = AssetCategoryType.AddMember("PASSWORD_GRAPHIC", smithyprelude.Unit)
-
-	AssetCategoryType_PASSKEY_GRAPHIC = AssetCategoryType.AddMember("PASSKEY_GRAPHIC", smithyprelude.Unit)
-
-	AssetCategoryType_PAGE_HEADER_LOGO = AssetCategoryType.AddMember("PAGE_HEADER_LOGO", smithyprelude.Unit)
-
-	AssetCategoryType_PAGE_HEADER_BACKGROUND = AssetCategoryType.AddMember("PAGE_HEADER_BACKGROUND", smithyprelude.Unit)
-
-	AssetCategoryType_PAGE_FOOTER_LOGO = AssetCategoryType.AddMember("PAGE_FOOTER_LOGO", smithyprelude.Unit)
-
-	AssetCategoryType_PAGE_FOOTER_BACKGROUND = AssetCategoryType.AddMember("PAGE_FOOTER_BACKGROUND", smithyprelude.Unit)
-
-	AssetCategoryType_PAGE_BACKGROUND = AssetCategoryType.AddMember("PAGE_BACKGROUND", smithyprelude.Unit)
-
-	AssetCategoryType_FORM_BACKGROUND = AssetCategoryType.AddMember("FORM_BACKGROUND", smithyprelude.Unit)
-
-	AssetCategoryType_FORM_LOGO = AssetCategoryType.AddMember("FORM_LOGO", smithyprelude.Unit)
-
-	AssetCategoryType_IDP_BUTTON_ICON = AssetCategoryType.AddMember("IDP_BUTTON_ICON", smithyprelude.Unit)
-
-	AssetExtensionType_ICO = AssetExtensionType.AddMember("ICO", smithyprelude.Unit)
-
-	AssetExtensionType_JPEG = AssetExtensionType.AddMember("JPEG", smithyprelude.Unit)
-
-	AssetExtensionType_PNG = AssetExtensionType.AddMember("PNG", smithyprelude.Unit)
-
-	AssetExtensionType_SVG = AssetExtensionType.AddMember("SVG", smithyprelude.Unit)
-
-	AssetExtensionType_WEBP = AssetExtensionType.AddMember("WEBP", smithyprelude.Unit)
-
-	ColorSchemeModeType_LIGHT = ColorSchemeModeType.AddMember("LIGHT", smithyprelude.Unit)
-
-	ColorSchemeModeType_DARK = ColorSchemeModeType.AddMember("DARK", smithyprelude.Unit)
-
-	ColorSchemeModeType_DYNAMIC = ColorSchemeModeType.AddMember("DYNAMIC", smithyprelude.Unit)
-
-	AssetType_Category = AssetType.AddMember("Category", AssetCategoryType)
-
-	AssetType_ColorMode = AssetType.AddMember("ColorMode", ColorSchemeModeType)
-
-	AssetType_Extension = AssetType.AddMember("Extension", AssetExtensionType)
-
-	AssetType_Bytes = AssetType.AddMember("Bytes", _AssetBytesType)
-
-	AssetType_ResourceId = AssetType.AddMember("ResourceId", _ResourceIdType)
-
-	_AssetListType_member = _AssetListType.AddMember("member", AssetType)
-
-	AttributeDataType_STRING = AttributeDataType.AddMember("STRING", smithyprelude.Unit)
-
-	AttributeDataType_NUMBER = AttributeDataType.AddMember("NUMBER", smithyprelude.Unit)
-
-	AttributeDataType_DATETIME = AttributeDataType.AddMember("DATETIME", smithyprelude.Unit)
-
-	AttributeDataType_BOOLEAN = AttributeDataType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	AttributeType_Name = AttributeType.AddMember("Name", _AttributeNameType)
-
-	AttributeType_Value = AttributeType.AddMember("Value", _AttributeValueType)
-
-	_AttributeListType_member = _AttributeListType.AddMember("member", AttributeType)
-
-	_AttributeMappingType_key = _AttributeMappingType.AddMember("key", _AttributeMappingKeyType)
-
-	_AttributeMappingType_value = _AttributeMappingType.AddMember("value", _StringType)
-
-	_AttributeNameListType_member = _AttributeNameListType.AddMember("member", _AttributeNameType)
-
-	VerifiedAttributeType_PHONE_NUMBER = VerifiedAttributeType.AddMember("PHONE_NUMBER", smithyprelude.Unit)
-
-	VerifiedAttributeType_EMAIL = VerifiedAttributeType.AddMember("EMAIL", smithyprelude.Unit)
-
-	_AttributesRequireVerificationBeforeUpdateType_member = _AttributesRequireVerificationBeforeUpdateType.AddMember("member", VerifiedAttributeType)
-
-	NewDeviceMetadataType_DeviceKey = NewDeviceMetadataType.AddMember("DeviceKey", _DeviceKeyType)
-
-	NewDeviceMetadataType_DeviceGroupKey = NewDeviceMetadataType.AddMember("DeviceGroupKey", _StringType)
-
-	AuthenticationResultType_AccessToken = AuthenticationResultType.AddMember("AccessToken", _TokenModelType)
-
-	AuthenticationResultType_ExpiresIn = AuthenticationResultType.AddMember("ExpiresIn", _IntegerType)
-
-	AuthenticationResultType_TokenType = AuthenticationResultType.AddMember("TokenType", _StringType)
-
-	AuthenticationResultType_RefreshToken = AuthenticationResultType.AddMember("RefreshToken", _TokenModelType)
-
-	AuthenticationResultType_IdToken = AuthenticationResultType.AddMember("IdToken", _TokenModelType)
-
-	AuthenticationResultType_NewDeviceMetadata = AuthenticationResultType.AddMember("NewDeviceMetadata", NewDeviceMetadataType)
-
-	EventType_SignIn = EventType.AddMember("SignIn", smithyprelude.Unit)
-
-	EventType_SignUp = EventType.AddMember("SignUp", smithyprelude.Unit)
-
-	EventType_ForgotPassword = EventType.AddMember("ForgotPassword", smithyprelude.Unit)
-
-	EventType_PasswordChange = EventType.AddMember("PasswordChange", smithyprelude.Unit)
-
-	EventType_ResendCode = EventType.AddMember("ResendCode", smithyprelude.Unit)
-
-	EventResponseType_Pass = EventResponseType.AddMember("Pass", smithyprelude.Unit)
-
-	EventResponseType_Fail = EventResponseType.AddMember("Fail", smithyprelude.Unit)
-
-	EventResponseType_InProgress = EventResponseType.AddMember("InProgress", smithyprelude.Unit)
-
-	RiskDecisionType_NoRisk = RiskDecisionType.AddMember("NoRisk", smithyprelude.Unit)
-
-	RiskDecisionType_AccountTakeover = RiskDecisionType.AddMember("AccountTakeover", smithyprelude.Unit)
-
-	RiskDecisionType_Block = RiskDecisionType.AddMember("Block", smithyprelude.Unit)
-
-	RiskLevelType_Low = RiskLevelType.AddMember("Low", smithyprelude.Unit)
-
-	RiskLevelType_Medium = RiskLevelType.AddMember("Medium", smithyprelude.Unit)
-
-	RiskLevelType_High = RiskLevelType.AddMember("High", smithyprelude.Unit)
-
-	EventRiskType_RiskDecision = EventRiskType.AddMember("RiskDecision", RiskDecisionType)
-
-	EventRiskType_RiskLevel = EventRiskType.AddMember("RiskLevel", RiskLevelType)
-
-	EventRiskType_CompromisedCredentialsDetected = EventRiskType.AddMember("CompromisedCredentialsDetected", _WrappedBooleanType)
-
-	ChallengeName_Password = ChallengeName.AddMember("Password", smithyprelude.Unit)
-
-	ChallengeName_Mfa = ChallengeName.AddMember("Mfa", smithyprelude.Unit)
-
-	ChallengeResponse_Success = ChallengeResponse.AddMember("Success", smithyprelude.Unit)
-
-	ChallengeResponse_Failure = ChallengeResponse.AddMember("Failure", smithyprelude.Unit)
-
-	ChallengeResponseType_ChallengeName = ChallengeResponseType.AddMember("ChallengeName", ChallengeName)
-
-	ChallengeResponseType_ChallengeResponse = ChallengeResponseType.AddMember("ChallengeResponse", ChallengeResponse)
-
-	_ChallengeResponseListType_member = _ChallengeResponseListType.AddMember("member", ChallengeResponseType)
-
-	EventContextDataType_IpAddress = EventContextDataType.AddMember("IpAddress", _StringType)
-
-	EventContextDataType_DeviceName = EventContextDataType.AddMember("DeviceName", _StringType)
-
-	EventContextDataType_Timezone = EventContextDataType.AddMember("Timezone", _StringType)
-
-	EventContextDataType_City = EventContextDataType.AddMember("City", _StringType)
-
-	EventContextDataType_Country = EventContextDataType.AddMember("Country", _StringType)
-
-	FeedbackValueType_VALID = FeedbackValueType.AddMember("VALID", smithyprelude.Unit)
-
-	FeedbackValueType_INVALID = FeedbackValueType.AddMember("INVALID", smithyprelude.Unit)
-
-	EventFeedbackType_FeedbackValue = EventFeedbackType.AddMember("FeedbackValue", FeedbackValueType)
-
-	EventFeedbackType_Provider = EventFeedbackType.AddMember("Provider", _StringType)
-
-	EventFeedbackType_FeedbackDate = EventFeedbackType.AddMember("FeedbackDate", _DateType)
-
-	AuthEventType_EventId = AuthEventType.AddMember("EventId", _StringType)
-
-	AuthEventType_EventType = AuthEventType.AddMember("EventType", EventType)
-
-	AuthEventType_CreationDate = AuthEventType.AddMember("CreationDate", _DateType)
-
-	AuthEventType_EventResponse = AuthEventType.AddMember("EventResponse", EventResponseType)
-
-	AuthEventType_EventRisk = AuthEventType.AddMember("EventRisk", EventRiskType)
-
-	AuthEventType_ChallengeResponses = AuthEventType.AddMember("ChallengeResponses", _ChallengeResponseListType)
-
-	AuthEventType_EventContextData = AuthEventType.AddMember("EventContextData", EventContextDataType)
-
-	AuthEventType_EventFeedback = AuthEventType.AddMember("EventFeedback", EventFeedbackType)
-
-	_AuthEventsType_member = _AuthEventsType.AddMember("member", AuthEventType)
-
-	AuthFlowType_USER_SRP_AUTH = AuthFlowType.AddMember("USER_SRP_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_REFRESH_TOKEN_AUTH = AuthFlowType.AddMember("REFRESH_TOKEN_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_REFRESH_TOKEN = AuthFlowType.AddMember("REFRESH_TOKEN", smithyprelude.Unit)
-
-	AuthFlowType_CUSTOM_AUTH = AuthFlowType.AddMember("CUSTOM_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_ADMIN_NO_SRP_AUTH = AuthFlowType.AddMember("ADMIN_NO_SRP_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_USER_PASSWORD_AUTH = AuthFlowType.AddMember("USER_PASSWORD_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_ADMIN_USER_PASSWORD_AUTH = AuthFlowType.AddMember("ADMIN_USER_PASSWORD_AUTH", smithyprelude.Unit)
-
-	AuthFlowType_USER_AUTH = AuthFlowType.AddMember("USER_AUTH", smithyprelude.Unit)
-
-	_AuthParametersType_key = _AuthParametersType.AddMember("key", _StringType)
-
-	_AuthParametersType_value = _AuthParametersType.AddMember("value", _StringType)
-
-	ChallengeNameType_SMS_MFA = ChallengeNameType.AddMember("SMS_MFA", smithyprelude.Unit)
-
-	ChallengeNameType_EMAIL_OTP = ChallengeNameType.AddMember("EMAIL_OTP", smithyprelude.Unit)
-
-	ChallengeNameType_SOFTWARE_TOKEN_MFA = ChallengeNameType.AddMember("SOFTWARE_TOKEN_MFA", smithyprelude.Unit)
-
-	ChallengeNameType_SELECT_MFA_TYPE = ChallengeNameType.AddMember("SELECT_MFA_TYPE", smithyprelude.Unit)
-
-	ChallengeNameType_MFA_SETUP = ChallengeNameType.AddMember("MFA_SETUP", smithyprelude.Unit)
-
-	ChallengeNameType_PASSWORD_VERIFIER = ChallengeNameType.AddMember("PASSWORD_VERIFIER", smithyprelude.Unit)
-
-	ChallengeNameType_CUSTOM_CHALLENGE = ChallengeNameType.AddMember("CUSTOM_CHALLENGE", smithyprelude.Unit)
-
-	ChallengeNameType_SELECT_CHALLENGE = ChallengeNameType.AddMember("SELECT_CHALLENGE", smithyprelude.Unit)
-
-	ChallengeNameType_DEVICE_SRP_AUTH = ChallengeNameType.AddMember("DEVICE_SRP_AUTH", smithyprelude.Unit)
-
-	ChallengeNameType_DEVICE_PASSWORD_VERIFIER = ChallengeNameType.AddMember("DEVICE_PASSWORD_VERIFIER", smithyprelude.Unit)
-
-	ChallengeNameType_ADMIN_NO_SRP_AUTH = ChallengeNameType.AddMember("ADMIN_NO_SRP_AUTH", smithyprelude.Unit)
-
-	ChallengeNameType_NEW_PASSWORD_REQUIRED = ChallengeNameType.AddMember("NEW_PASSWORD_REQUIRED", smithyprelude.Unit)
-
-	ChallengeNameType_SMS_OTP = ChallengeNameType.AddMember("SMS_OTP", smithyprelude.Unit)
-
-	ChallengeNameType_PASSWORD = ChallengeNameType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	ChallengeNameType_WEB_AUTHN = ChallengeNameType.AddMember("WEB_AUTHN", smithyprelude.Unit)
-
-	ChallengeNameType_PASSWORD_SRP = ChallengeNameType.AddMember("PASSWORD_SRP", smithyprelude.Unit)
-
-	_AvailableChallengeListType_member = _AvailableChallengeListType.AddMember("member", ChallengeNameType)
-
-	_BlockedIPRangeListType_member = _BlockedIPRangeListType.AddMember("member", _StringType)
-
-	_CallbackURLsListType_member = _CallbackURLsListType.AddMember("member", _RedirectUrlType)
-
-	_ChallengeParametersType_key = _ChallengeParametersType.AddMember("key", _StringType)
-
-	_ChallengeParametersType_value = _ChallengeParametersType.AddMember("value", _StringType)
-
-	_ChallengeResponsesType_key = _ChallengeResponsesType.AddMember("key", _StringType)
-
-	_ChallengeResponsesType_value = _ChallengeResponsesType.AddMember("value", _StringType)
-
-	ClientAuthenticationResultType_AccessToken = ClientAuthenticationResultType.AddMember("AccessToken", _TokenModelType)
-
-	ClientAuthenticationResultType_ExpiresIn = ClientAuthenticationResultType.AddMember("ExpiresIn", _IntegerType)
-
-	ClientAuthenticationResultType_TokenType = ClientAuthenticationResultType.AddMember("TokenType", _StringType)
-
-	_ClientMetadataType_key = _ClientMetadataType.AddMember("key", _StringType)
-
-	_ClientMetadataType_value = _ClientMetadataType.AddMember("value", _StringType)
-
-	_ClientPermissionListType_member = _ClientPermissionListType.AddMember("member", _ClientPermissionType)
-
-	ClientSecretDescriptorType_ClientSecretId = ClientSecretDescriptorType.AddMember("ClientSecretId", _ClientSecretIdType)
-
-	ClientSecretDescriptorType_ClientSecretValue = ClientSecretDescriptorType.AddMember("ClientSecretValue", _ClientSecretType)
-
-	ClientSecretDescriptorType_ClientSecretCreateDate = ClientSecretDescriptorType.AddMember("ClientSecretCreateDate", _DateType)
-
-	_ClientSecretDescriptorListType_member = _ClientSecretDescriptorListType.AddMember("member", ClientSecretDescriptorType)
-
-	CloudWatchLogsConfigurationType_LogGroupArn = CloudWatchLogsConfigurationType.AddMember("LogGroupArn", _ArnType)
-
-	DeliveryMediumType_SMS = DeliveryMediumType.AddMember("SMS", smithyprelude.Unit)
-
-	DeliveryMediumType_EMAIL = DeliveryMediumType.AddMember("EMAIL", smithyprelude.Unit)
-
-	CodeDeliveryDetailsType_Destination = CodeDeliveryDetailsType.AddMember("Destination", _StringType)
-
-	CodeDeliveryDetailsType_DeliveryMedium = CodeDeliveryDetailsType.AddMember("DeliveryMedium", DeliveryMediumType)
-
-	CodeDeliveryDetailsType_AttributeName = CodeDeliveryDetailsType.AddMember("AttributeName", _AttributeNameType)
-
-	_CodeDeliveryDetailsListType_member = _CodeDeliveryDetailsListType.AddMember("member", CodeDeliveryDetailsType)
-
-	CodeDeliveryFailureException_message = CodeDeliveryFailureException.AddMember("message", _MessageType)
-
-	CodeMismatchException_message = CodeMismatchException.AddMember("message", _MessageType)
-
-	CompromisedCredentialsEventActionType_BLOCK = CompromisedCredentialsEventActionType.AddMember("BLOCK", smithyprelude.Unit)
-
-	CompromisedCredentialsEventActionType_NO_ACTION = CompromisedCredentialsEventActionType.AddMember("NO_ACTION", smithyprelude.Unit)
-
-	CompromisedCredentialsActionsType_EventAction = CompromisedCredentialsActionsType.AddMember("EventAction", CompromisedCredentialsEventActionType)
-
-	EventFilterType_SIGN_IN = EventFilterType.AddMember("SIGN_IN", smithyprelude.Unit)
-
-	EventFilterType_PASSWORD_CHANGE = EventFilterType.AddMember("PASSWORD_CHANGE", smithyprelude.Unit)
-
-	EventFilterType_SIGN_UP = EventFilterType.AddMember("SIGN_UP", smithyprelude.Unit)
-
-	_EventFiltersType_member = _EventFiltersType.AddMember("member", EventFilterType)
-
-	CompromisedCredentialsRiskConfigurationType_EventFilter = CompromisedCredentialsRiskConfigurationType.AddMember("EventFilter", _EventFiltersType)
-
-	CompromisedCredentialsRiskConfigurationType_Actions = CompromisedCredentialsRiskConfigurationType.AddMember("Actions", CompromisedCredentialsActionsType)
-
-	ConcurrentModificationException_message = ConcurrentModificationException.AddMember("message", _MessageType)
-
-	_ConfiguredUserAuthFactorsListType_member = _ConfiguredUserAuthFactorsListType.AddMember("member", AuthFactorType)
-
-	HttpHeader_headerName = HttpHeader.AddMember("headerName", _StringType)
-
-	HttpHeader_headerValue = HttpHeader.AddMember("headerValue", _StringType)
-
-	_HttpHeaderList_member = _HttpHeaderList.AddMember("member", HttpHeader)
-
-	ContextDataType_IpAddress = ContextDataType.AddMember("IpAddress", _StringType)
-
-	ContextDataType_ServerName = ContextDataType.AddMember("ServerName", _StringType)
-
-	ContextDataType_ServerPath = ContextDataType.AddMember("ServerPath", _StringType)
-
-	ContextDataType_HttpHeaders = ContextDataType.AddMember("HttpHeaders", _HttpHeaderList)
-
-	ContextDataType_EncodedData = ContextDataType.AddMember("EncodedData", _StringType)
-
-	NumberAttributeConstraintsType_MinValue = NumberAttributeConstraintsType.AddMember("MinValue", _StringType)
-
-	NumberAttributeConstraintsType_MaxValue = NumberAttributeConstraintsType.AddMember("MaxValue", _StringType)
-
-	StringAttributeConstraintsType_MinLength = StringAttributeConstraintsType.AddMember("MinLength", _StringType)
-
-	StringAttributeConstraintsType_MaxLength = StringAttributeConstraintsType.AddMember("MaxLength", _StringType)
-
-	SchemaAttributeType_Name = SchemaAttributeType.AddMember("Name", _CustomAttributeNameType)
-
-	SchemaAttributeType_AttributeDataType = SchemaAttributeType.AddMember("AttributeDataType", AttributeDataType)
-
-	SchemaAttributeType_DeveloperOnlyAttribute = SchemaAttributeType.AddMember("DeveloperOnlyAttribute", _BooleanType)
-
-	SchemaAttributeType_Mutable = SchemaAttributeType.AddMember("Mutable", _BooleanType)
-
-	SchemaAttributeType_Required = SchemaAttributeType.AddMember("Required", _BooleanType)
-
-	SchemaAttributeType_NumberAttributeConstraints = SchemaAttributeType.AddMember("NumberAttributeConstraints", NumberAttributeConstraintsType)
-
-	SchemaAttributeType_StringAttributeConstraints = SchemaAttributeType.AddMember("StringAttributeConstraints", StringAttributeConstraintsType)
-
-	_CustomAttributesListType_member = _CustomAttributesListType.AddMember("member", SchemaAttributeType)
-
-	SecurityPolicyType_TLS_V1 = SecurityPolicyType.AddMember("TLS_V1", smithyprelude.Unit)
-
-	SecurityPolicyType_TLS_V1_2_2021 = SecurityPolicyType.AddMember("TLS_V1_2_2021", smithyprelude.Unit)
-
-	SecurityPolicyType_TLS_V1_3_2025 = SecurityPolicyType.AddMember("TLS_V1_3_2025", smithyprelude.Unit)
-
-	CustomDomainConfigType_CertificateArn = CustomDomainConfigType.AddMember("CertificateArn", _ArnType)
-
-	CustomDomainConfigType_SecurityPolicy = CustomDomainConfigType.AddMember("SecurityPolicy", SecurityPolicyType)
-
-	CustomEmailSenderLambdaVersionType_V1_0 = CustomEmailSenderLambdaVersionType.AddMember("V1_0", smithyprelude.Unit)
-
-	CustomEmailLambdaVersionConfigType_LambdaVersion = CustomEmailLambdaVersionConfigType.AddMember("LambdaVersion", CustomEmailSenderLambdaVersionType)
-
-	CustomEmailLambdaVersionConfigType_LambdaArn = CustomEmailLambdaVersionConfigType.AddMember("LambdaArn", _ArnType)
-
-	CustomSMSSenderLambdaVersionType_V1_0 = CustomSMSSenderLambdaVersionType.AddMember("V1_0", smithyprelude.Unit)
-
-	CustomSMSLambdaVersionConfigType_LambdaVersion = CustomSMSLambdaVersionConfigType.AddMember("LambdaVersion", CustomSMSSenderLambdaVersionType)
-
-	CustomSMSLambdaVersionConfigType_LambdaArn = CustomSMSLambdaVersionConfigType.AddMember("LambdaArn", _ArnType)
-
-	DefaultEmailOptionType_CONFIRM_WITH_LINK = DefaultEmailOptionType.AddMember("CONFIRM_WITH_LINK", smithyprelude.Unit)
-
-	DefaultEmailOptionType_CONFIRM_WITH_CODE = DefaultEmailOptionType.AddMember("CONFIRM_WITH_CODE", smithyprelude.Unit)
-
-	DeletionProtectionType_ACTIVE = DeletionProtectionType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DeletionProtectionType_INACTIVE = DeletionProtectionType.AddMember("INACTIVE", smithyprelude.Unit)
-
-	_DeliveryMediumListType_member = _DeliveryMediumListType.AddMember("member", DeliveryMediumType)
-
-	DeviceConfigurationType_ChallengeRequiredOnNewDevice = DeviceConfigurationType.AddMember("ChallengeRequiredOnNewDevice", _BooleanType)
-
-	DeviceConfigurationType_DeviceOnlyRememberedOnUserPrompt = DeviceConfigurationType.AddMember("DeviceOnlyRememberedOnUserPrompt", _BooleanType)
-
-	DeviceKeyExistsException_message = DeviceKeyExistsException.AddMember("message", _MessageType)
-
-	DeviceType_DeviceKey = DeviceType.AddMember("DeviceKey", _DeviceKeyType)
-
-	DeviceType_DeviceAttributes = DeviceType.AddMember("DeviceAttributes", _AttributeListType)
-
-	DeviceType_DeviceCreateDate = DeviceType.AddMember("DeviceCreateDate", _DateType)
-
-	DeviceType_DeviceLastModifiedDate = DeviceType.AddMember("DeviceLastModifiedDate", _DateType)
-
-	DeviceType_DeviceLastAuthenticatedDate = DeviceType.AddMember("DeviceLastAuthenticatedDate", _DateType)
-
-	_DeviceListType_member = _DeviceListType.AddMember("member", DeviceType)
-
-	DeviceRememberedStatusType_REMEMBERED = DeviceRememberedStatusType.AddMember("REMEMBERED", smithyprelude.Unit)
-
-	DeviceRememberedStatusType_NOT_REMEMBERED = DeviceRememberedStatusType.AddMember("NOT_REMEMBERED", smithyprelude.Unit)
-
-	DeviceSecretVerifierConfigType_PasswordVerifier = DeviceSecretVerifierConfigType.AddMember("PasswordVerifier", _StringType)
-
-	DeviceSecretVerifierConfigType_Salt = DeviceSecretVerifierConfigType.AddMember("Salt", _StringType)
-
-	DomainStatusType_CREATING = DomainStatusType.AddMember("CREATING", smithyprelude.Unit)
-
-	DomainStatusType_DELETING = DomainStatusType.AddMember("DELETING", smithyprelude.Unit)
-
-	DomainStatusType_UPDATING = DomainStatusType.AddMember("UPDATING", smithyprelude.Unit)
-
-	DomainStatusType_ACTIVE = DomainStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DomainStatusType_FAILED = DomainStatusType.AddMember("FAILED", smithyprelude.Unit)
-
-	FailoverType_SecondaryRegion = FailoverType.AddMember("SecondaryRegion", _RegionNameType)
-
-	FailoverType_PrimaryRoute53HealthCheckId = FailoverType.AddMember("PrimaryRoute53HealthCheckId", _HealthCheckIdType)
-
-	RoutingType_Failover = RoutingType.AddMember("Failover", FailoverType)
-
-	DomainDescriptionType_UserPoolId = DomainDescriptionType.AddMember("UserPoolId", _UserPoolIdType)
-
-	DomainDescriptionType_AWSAccountId = DomainDescriptionType.AddMember("AWSAccountId", _AWSAccountIdType)
-
-	DomainDescriptionType_Domain = DomainDescriptionType.AddMember("Domain", _DomainType)
-
-	DomainDescriptionType_S3Bucket = DomainDescriptionType.AddMember("S3Bucket", _S3BucketType)
-
-	DomainDescriptionType_CloudFrontDistribution = DomainDescriptionType.AddMember("CloudFrontDistribution", _StringType)
-
-	DomainDescriptionType_Version = DomainDescriptionType.AddMember("Version", _DomainVersionType)
-
-	DomainDescriptionType_Status = DomainDescriptionType.AddMember("Status", DomainStatusType)
-
-	DomainDescriptionType_CustomDomainConfig = DomainDescriptionType.AddMember("CustomDomainConfig", CustomDomainConfigType)
-
-	DomainDescriptionType_ManagedLoginVersion = DomainDescriptionType.AddMember("ManagedLoginVersion", _WrappedIntegerType)
-
-	DomainDescriptionType_Routing = DomainDescriptionType.AddMember("Routing", RoutingType)
-
-	DuplicateProviderException_message = DuplicateProviderException.AddMember("message", _MessageType)
-
-	EmailSendingAccountType_COGNITO_DEFAULT = EmailSendingAccountType.AddMember("COGNITO_DEFAULT", smithyprelude.Unit)
-
-	EmailSendingAccountType_DEVELOPER = EmailSendingAccountType.AddMember("DEVELOPER", smithyprelude.Unit)
-
-	EmailConfigurationType_SourceArn = EmailConfigurationType.AddMember("SourceArn", _ArnType)
-
-	EmailConfigurationType_ReplyToEmailAddress = EmailConfigurationType.AddMember("ReplyToEmailAddress", _EmailAddressType)
-
-	EmailConfigurationType_EmailSendingAccount = EmailConfigurationType.AddMember("EmailSendingAccount", EmailSendingAccountType)
-
-	EmailConfigurationType_From = EmailConfigurationType.AddMember("From", _StringType)
-
-	EmailConfigurationType_ConfigurationSet = EmailConfigurationType.AddMember("ConfigurationSet", _SESConfigurationSet)
-
-	EmailMfaConfigType_Message = EmailMfaConfigType.AddMember("Message", _EmailMfaMessageType)
-
-	EmailMfaConfigType_Subject = EmailMfaConfigType.AddMember("Subject", _EmailMfaSubjectType)
-
-	EmailMfaSettingsType_Enabled = EmailMfaSettingsType.AddMember("Enabled", _BooleanType)
-
-	EmailMfaSettingsType_PreferredMfa = EmailMfaSettingsType.AddMember("PreferredMfa", _BooleanType)
-
-	EnableSoftwareTokenMFAException_message = EnableSoftwareTokenMFAException.AddMember("message", _MessageType)
-
-	EncryptionKeyType_AWS_OWNED_KEY = EncryptionKeyType.AddMember("AWS_OWNED_KEY", smithyprelude.Unit)
-
-	EncryptionKeyType_CUSTOMER_MANAGED_KEY = EncryptionKeyType.AddMember("CUSTOMER_MANAGED_KEY", smithyprelude.Unit)
-
-	EumsSmsConfigurationType_CallerArn = EumsSmsConfigurationType.AddMember("CallerArn", _ArnType)
-
-	EumsSmsConfigurationType_ExternalId = EumsSmsConfigurationType.AddMember("ExternalId", _StringType)
-
-	EumsSmsConfigurationType_OriginationIdentity = EumsSmsConfigurationType.AddMember("OriginationIdentity", _StringType)
-
-	EumsSmsConfigurationType_ConfigurationSetName = EumsSmsConfigurationType.AddMember("ConfigurationSetName", _StringType)
-
-	EumsSmsConfigurationType_InEntityId = EumsSmsConfigurationType.AddMember("InEntityId", _StringType)
-
-	EumsSmsConfigurationType_InTemplateId = EumsSmsConfigurationType.AddMember("InTemplateId", _StringType)
-
-	EumsSmsConfigurationType_Region = EumsSmsConfigurationType.AddMember("Region", _RegionCodeType)
-
-	EventSourceName_USER_NOTIFICATION = EventSourceName.AddMember("USER_NOTIFICATION", smithyprelude.Unit)
-
-	EventSourceName_USER_AUTH_EVENTS = EventSourceName.AddMember("USER_AUTH_EVENTS", smithyprelude.Unit)
-
-	ExpiredCodeException_message = ExpiredCodeException.AddMember("message", _MessageType)
-
-	ExplicitAuthFlowsType_ADMIN_NO_SRP_AUTH = ExplicitAuthFlowsType.AddMember("ADMIN_NO_SRP_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_CUSTOM_AUTH_FLOW_ONLY = ExplicitAuthFlowsType.AddMember("CUSTOM_AUTH_FLOW_ONLY", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_USER_PASSWORD_AUTH = ExplicitAuthFlowsType.AddMember("USER_PASSWORD_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_ADMIN_USER_PASSWORD_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_ADMIN_USER_PASSWORD_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_CUSTOM_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_CUSTOM_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_USER_PASSWORD_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_USER_PASSWORD_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_USER_SRP_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_USER_SRP_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_REFRESH_TOKEN_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_REFRESH_TOKEN_AUTH", smithyprelude.Unit)
-
-	ExplicitAuthFlowsType_ALLOW_USER_AUTH = ExplicitAuthFlowsType.AddMember("ALLOW_USER_AUTH", smithyprelude.Unit)
-
-	_ExplicitAuthFlowsListType_member = _ExplicitAuthFlowsListType.AddMember("member", ExplicitAuthFlowsType)
-
-	FeatureType_ENABLED = FeatureType.AddMember("ENABLED", smithyprelude.Unit)
-
-	FeatureType_DISABLED = FeatureType.AddMember("DISABLED", smithyprelude.Unit)
-
-	FeatureUnavailableInTierException_message = FeatureUnavailableInTierException.AddMember("message", _MessageType)
-
-	FirehoseConfigurationType_StreamArn = FirehoseConfigurationType.AddMember("StreamArn", _ArnType)
-
-	ForbiddenException_message = ForbiddenException.AddMember("message", _MessageType)
-
-	GroupExistsException_message = GroupExistsException.AddMember("message", _MessageType)
-
-	GroupType_GroupName = GroupType.AddMember("GroupName", _GroupNameType)
-
-	GroupType_UserPoolId = GroupType.AddMember("UserPoolId", _UserPoolIdType)
-
-	GroupType_Description = GroupType.AddMember("Description", _DescriptionType)
-
-	GroupType_RoleArn = GroupType.AddMember("RoleArn", _ArnType)
-
-	GroupType_Precedence = GroupType.AddMember("Precedence", _PrecedenceType)
-
-	GroupType_LastModifiedDate = GroupType.AddMember("LastModifiedDate", _DateType)
-
-	GroupType_CreationDate = GroupType.AddMember("CreationDate", _DateType)
-
-	_GroupListType_member = _GroupListType.AddMember("member", GroupType)
-
-	IdentityProviderTypeType_SAML = IdentityProviderTypeType.AddMember("SAML", smithyprelude.Unit)
-
-	IdentityProviderTypeType_Facebook = IdentityProviderTypeType.AddMember("Facebook", smithyprelude.Unit)
-
-	IdentityProviderTypeType_Google = IdentityProviderTypeType.AddMember("Google", smithyprelude.Unit)
-
-	IdentityProviderTypeType_LoginWithAmazon = IdentityProviderTypeType.AddMember("LoginWithAmazon", smithyprelude.Unit)
-
-	IdentityProviderTypeType_SignInWithApple = IdentityProviderTypeType.AddMember("SignInWithApple", smithyprelude.Unit)
-
-	IdentityProviderTypeType_OIDC = IdentityProviderTypeType.AddMember("OIDC", smithyprelude.Unit)
-
-	_ProviderDetailsType_key = _ProviderDetailsType.AddMember("key", _StringType)
-
-	_ProviderDetailsType_value = _ProviderDetailsType.AddMember("value", _StringType)
-
-	_IdpIdentifiersListType_member = _IdpIdentifiersListType.AddMember("member", _IdpIdentifierType)
-
-	IdentityProviderType_UserPoolId = IdentityProviderType.AddMember("UserPoolId", _UserPoolIdType)
-
-	IdentityProviderType_ProviderName = IdentityProviderType.AddMember("ProviderName", _ProviderNameType)
-
-	IdentityProviderType_ProviderType = IdentityProviderType.AddMember("ProviderType", IdentityProviderTypeType)
-
-	IdentityProviderType_ProviderDetails = IdentityProviderType.AddMember("ProviderDetails", _ProviderDetailsType)
-
-	IdentityProviderType_AttributeMapping = IdentityProviderType.AddMember("AttributeMapping", _AttributeMappingType)
-
-	IdentityProviderType_IdpIdentifiers = IdentityProviderType.AddMember("IdpIdentifiers", _IdpIdentifiersListType)
-
-	IdentityProviderType_LastModifiedDate = IdentityProviderType.AddMember("LastModifiedDate", _DateType)
-
-	IdentityProviderType_CreationDate = IdentityProviderType.AddMember("CreationDate", _DateType)
-
-	InboundFederationLambdaVersionType_V1_0 = InboundFederationLambdaVersionType.AddMember("V1_0", smithyprelude.Unit)
-
-	InboundFederationLambdaType_LambdaVersion = InboundFederationLambdaType.AddMember("LambdaVersion", InboundFederationLambdaVersionType)
-
-	InboundFederationLambdaType_LambdaArn = InboundFederationLambdaType.AddMember("LambdaArn", _ArnType)
-
-	InternalErrorException_message = InternalErrorException.AddMember("message", _MessageType)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _MessageType)
-
-	InvalidEmailRoleAccessPolicyException_message = InvalidEmailRoleAccessPolicyException.AddMember("message", _MessageType)
-
-	InvalidLambdaResponseException_message = InvalidLambdaResponseException.AddMember("message", _MessageType)
-
-	InvalidOAuthFlowException_message = InvalidOAuthFlowException.AddMember("message", _MessageType)
-
-	InvalidParameterException_message = InvalidParameterException.AddMember("message", _MessageType)
-
-	InvalidParameterException_reasonCode = InvalidParameterException.AddMember("reasonCode", _InvalidParameterExceptionReasonCodeType)
-
-	InvalidPasswordException_message = InvalidPasswordException.AddMember("message", _MessageType)
-
-	InvalidSmsRoleAccessPolicyException_message = InvalidSmsRoleAccessPolicyException.AddMember("message", _MessageType)
-
-	InvalidSmsRoleTrustRelationshipException_message = InvalidSmsRoleTrustRelationshipException.AddMember("message", _MessageType)
-
-	InvalidUserPoolConfigurationException_message = InvalidUserPoolConfigurationException.AddMember("message", _MessageType)
-
-	IssuerType_ORIGINAL = IssuerType.AddMember("ORIGINAL", smithyprelude.Unit)
-
-	IssuerType_UPDATED = IssuerType.AddMember("UPDATED", smithyprelude.Unit)
-
-	IssuerConfigurationType_Type = IssuerConfigurationType.AddMember("Type", IssuerType)
-
-	KeyConfigurationType_KeyType = KeyConfigurationType.AddMember("KeyType", EncryptionKeyType)
-
-	KeyConfigurationType_KmsKeyArn = KeyConfigurationType.AddMember("KmsKeyArn", _EncryptionKeyArnType)
-
-	PreTokenGenerationLambdaVersionType_V1_0 = PreTokenGenerationLambdaVersionType.AddMember("V1_0", smithyprelude.Unit)
-
-	PreTokenGenerationLambdaVersionType_V2_0 = PreTokenGenerationLambdaVersionType.AddMember("V2_0", smithyprelude.Unit)
-
-	PreTokenGenerationLambdaVersionType_V3_0 = PreTokenGenerationLambdaVersionType.AddMember("V3_0", smithyprelude.Unit)
-
-	PreTokenGenerationVersionConfigType_LambdaVersion = PreTokenGenerationVersionConfigType.AddMember("LambdaVersion", PreTokenGenerationLambdaVersionType)
-
-	PreTokenGenerationVersionConfigType_LambdaArn = PreTokenGenerationVersionConfigType.AddMember("LambdaArn", _ArnType)
-
-	LambdaConfigType_PreSignUp = LambdaConfigType.AddMember("PreSignUp", _ArnType)
-
-	LambdaConfigType_CustomMessage = LambdaConfigType.AddMember("CustomMessage", _ArnType)
-
-	LambdaConfigType_PostConfirmation = LambdaConfigType.AddMember("PostConfirmation", _ArnType)
-
-	LambdaConfigType_PreAuthentication = LambdaConfigType.AddMember("PreAuthentication", _ArnType)
-
-	LambdaConfigType_PostAuthentication = LambdaConfigType.AddMember("PostAuthentication", _ArnType)
-
-	LambdaConfigType_DefineAuthChallenge = LambdaConfigType.AddMember("DefineAuthChallenge", _ArnType)
-
-	LambdaConfigType_CreateAuthChallenge = LambdaConfigType.AddMember("CreateAuthChallenge", _ArnType)
-
-	LambdaConfigType_VerifyAuthChallengeResponse = LambdaConfigType.AddMember("VerifyAuthChallengeResponse", _ArnType)
-
-	LambdaConfigType_PreTokenGeneration = LambdaConfigType.AddMember("PreTokenGeneration", _ArnType)
-
-	LambdaConfigType_UserMigration = LambdaConfigType.AddMember("UserMigration", _ArnType)
-
-	LambdaConfigType_PreTokenGenerationConfig = LambdaConfigType.AddMember("PreTokenGenerationConfig", PreTokenGenerationVersionConfigType)
-
-	LambdaConfigType_CustomSMSSender = LambdaConfigType.AddMember("CustomSMSSender", CustomSMSLambdaVersionConfigType)
-
-	LambdaConfigType_CustomEmailSender = LambdaConfigType.AddMember("CustomEmailSender", CustomEmailLambdaVersionConfigType)
-
-	LambdaConfigType_KMSKeyID = LambdaConfigType.AddMember("KMSKeyID", _ArnType)
-
-	LambdaConfigType_InboundFederation = LambdaConfigType.AddMember("InboundFederation", InboundFederationLambdaType)
-
-	LimitClass_API_CATEGORY = LimitClass.AddMember("API_CATEGORY", smithyprelude.Unit)
-
-	_StringToStringMapType_key = _StringToStringMapType.AddMember("key", _StringType)
-
-	_StringToStringMapType_value = _StringToStringMapType.AddMember("value", _StringType)
-
-	LimitDefinitionType_LimitClass = LimitDefinitionType.AddMember("LimitClass", LimitClass)
-
-	LimitDefinitionType_Attributes = LimitDefinitionType.AddMember("Attributes", _StringToStringMapType)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _MessageType)
-
-	LimitType_LimitDefinition = LimitType.AddMember("LimitDefinition", LimitDefinitionType)
-
-	LimitType_ProvisionedLimitValue = LimitType.AddMember("ProvisionedLimitValue", _IntegerType)
-
-	LimitType_FreeLimitValue = LimitType.AddMember("FreeLimitValue", _IntegerType)
-
-	_LinksType_key = _LinksType.AddMember("key", _LanguageIdType)
-
-	_LinksType_value = _LinksType.AddMember("value", _LinkUrlType)
-
-	_ListOfStringTypes_member = _ListOfStringTypes.AddMember("member", _StringType)
-
-	LogLevel_ERROR = LogLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	LogLevel_INFO = LogLevel.AddMember("INFO", smithyprelude.Unit)
-
-	S3ConfigurationType_BucketArn = S3ConfigurationType.AddMember("BucketArn", _S3ArnType)
-
-	LogConfigurationType_LogLevel = LogConfigurationType.AddMember("LogLevel", LogLevel)
-
-	LogConfigurationType_EventSource = LogConfigurationType.AddMember("EventSource", EventSourceName)
-
-	LogConfigurationType_CloudWatchLogsConfiguration = LogConfigurationType.AddMember("CloudWatchLogsConfiguration", CloudWatchLogsConfigurationType)
-
-	LogConfigurationType_S3Configuration = LogConfigurationType.AddMember("S3Configuration", S3ConfigurationType)
-
-	LogConfigurationType_FirehoseConfiguration = LogConfigurationType.AddMember("FirehoseConfiguration", FirehoseConfigurationType)
-
-	_LogConfigurationListType_member = _LogConfigurationListType.AddMember("member", LogConfigurationType)
-
-	LogDeliveryConfigurationType_UserPoolId = LogDeliveryConfigurationType.AddMember("UserPoolId", _UserPoolIdType)
-
-	LogDeliveryConfigurationType_LogConfigurations = LogDeliveryConfigurationType.AddMember("LogConfigurations", _LogConfigurationListType)
-
-	_LogoutURLsListType_member = _LogoutURLsListType.AddMember("member", _RedirectUrlType)
-
-	ManagedLoginBrandingExistsException_message = ManagedLoginBrandingExistsException.AddMember("message", _MessageType)
-
-	ManagedLoginBrandingType_ManagedLoginBrandingId = ManagedLoginBrandingType.AddMember("ManagedLoginBrandingId", _ManagedLoginBrandingIdType)
-
-	ManagedLoginBrandingType_UserPoolId = ManagedLoginBrandingType.AddMember("UserPoolId", _UserPoolIdType)
-
-	ManagedLoginBrandingType_UseCognitoProvidedValues = ManagedLoginBrandingType.AddMember("UseCognitoProvidedValues", _BooleanType)
-
-	ManagedLoginBrandingType_Settings = ManagedLoginBrandingType.AddMember("Settings", _Document)
-
-	ManagedLoginBrandingType_Assets = ManagedLoginBrandingType.AddMember("Assets", _AssetListType)
-
-	ManagedLoginBrandingType_CreationDate = ManagedLoginBrandingType.AddMember("CreationDate", _DateType)
-
-	ManagedLoginBrandingType_LastModifiedDate = ManagedLoginBrandingType.AddMember("LastModifiedDate", _DateType)
-
-	MessageActionType_RESEND = MessageActionType.AddMember("RESEND", smithyprelude.Unit)
-
-	MessageActionType_SUPPRESS = MessageActionType.AddMember("SUPPRESS", smithyprelude.Unit)
-
-	MFAMethodNotFoundException_message = MFAMethodNotFoundException.AddMember("message", _MessageType)
-
-	MFAOptionType_DeliveryMedium = MFAOptionType.AddMember("DeliveryMedium", DeliveryMediumType)
-
-	MFAOptionType_AttributeName = MFAOptionType.AddMember("AttributeName", _AttributeNameType)
-
-	_MFAOptionListType_member = _MFAOptionListType.AddMember("member", MFAOptionType)
-
-	NotAuthorizedException_message = NotAuthorizedException.AddMember("message", _MessageType)
-
-	OAuthFlowType_code = OAuthFlowType.AddMember("code", smithyprelude.Unit)
-
-	OAuthFlowType_implicit = OAuthFlowType.AddMember("implicit", smithyprelude.Unit)
-
-	OAuthFlowType_client_credentials = OAuthFlowType.AddMember("client_credentials", smithyprelude.Unit)
-
-	_OAuthFlowsType_member = _OAuthFlowsType.AddMember("member", OAuthFlowType)
-
-	OperationNotEnabledException_message = OperationNotEnabledException.AddMember("message", _MessageType)
-
-	PasswordHashingAlgorithmType_BCRYPT = PasswordHashingAlgorithmType.AddMember("BCRYPT", smithyprelude.Unit)
-
-	PasswordHashingAlgorithmType_SCRYPT = PasswordHashingAlgorithmType.AddMember("SCRYPT", smithyprelude.Unit)
-
-	PasswordHashingAlgorithmType_ARGON2ID = PasswordHashingAlgorithmType.AddMember("ARGON2ID", smithyprelude.Unit)
-
-	PasswordHashingAlgorithmType_PBKDF2_SHA256 = PasswordHashingAlgorithmType.AddMember("PBKDF2_SHA256", smithyprelude.Unit)
-
-	PasswordHistoryPolicyViolationException_message = PasswordHistoryPolicyViolationException.AddMember("message", _MessageType)
-
-	PasswordPolicyType_MinimumLength = PasswordPolicyType.AddMember("MinimumLength", _PasswordPolicyMinLengthType)
-
-	PasswordPolicyType_RequireUppercase = PasswordPolicyType.AddMember("RequireUppercase", _BooleanType)
-
-	PasswordPolicyType_RequireLowercase = PasswordPolicyType.AddMember("RequireLowercase", _BooleanType)
-
-	PasswordPolicyType_RequireNumbers = PasswordPolicyType.AddMember("RequireNumbers", _BooleanType)
-
-	PasswordPolicyType_RequireSymbols = PasswordPolicyType.AddMember("RequireSymbols", _BooleanType)
-
-	PasswordPolicyType_PasswordHistorySize = PasswordPolicyType.AddMember("PasswordHistorySize", _PasswordHistorySizeType)
-
-	PasswordPolicyType_TemporaryPasswordValidityDays = PasswordPolicyType.AddMember("TemporaryPasswordValidityDays", _TemporaryPasswordValidityDaysType)
-
-	PasswordResetRequiredException_message = PasswordResetRequiredException.AddMember("message", _MessageType)
-
-	PreconditionNotMetException_message = PreconditionNotMetException.AddMember("message", _MessageType)
-
-	PreventUserExistenceErrorTypes_LEGACY = PreventUserExistenceErrorTypes.AddMember("LEGACY", smithyprelude.Unit)
-
-	PreventUserExistenceErrorTypes_ENABLED = PreventUserExistenceErrorTypes.AddMember("ENABLED", smithyprelude.Unit)
-
-	ProviderDescription_ProviderName = ProviderDescription.AddMember("ProviderName", _ProviderNameType)
-
-	ProviderDescription_ProviderType = ProviderDescription.AddMember("ProviderType", IdentityProviderTypeType)
-
-	ProviderDescription_LastModifiedDate = ProviderDescription.AddMember("LastModifiedDate", _DateType)
-
-	ProviderDescription_CreationDate = ProviderDescription.AddMember("CreationDate", _DateType)
-
-	_ProvidersListType_member = _ProvidersListType.AddMember("member", ProviderDescription)
-
-	ProviderUserIdentifierType_ProviderName = ProviderUserIdentifierType.AddMember("ProviderName", _ProviderNameType)
-
-	ProviderUserIdentifierType_ProviderAttributeName = ProviderUserIdentifierType.AddMember("ProviderAttributeName", _StringType)
-
-	ProviderUserIdentifierType_ProviderAttributeValue = ProviderUserIdentifierType.AddMember("ProviderAttributeValue", _StringType)
-
-	RefreshTokenReuseException_message = RefreshTokenReuseException.AddMember("message", _MessageType)
-
-	RefreshTokenRotationType_Feature = RefreshTokenRotationType.AddMember("Feature", FeatureType)
-
-	RefreshTokenRotationType_RetryGracePeriodSeconds = RefreshTokenRotationType.AddMember("RetryGracePeriodSeconds", _RetryGracePeriodSecondsType)
-
-	_ReplicaRegionsType_member = _ReplicaRegionsType.AddMember("member", _StringType)
-
-	ReplicaRoleType_PRIMARY = ReplicaRoleType.AddMember("PRIMARY", smithyprelude.Unit)
-
-	ReplicaRoleType_SECONDARY = ReplicaRoleType.AddMember("SECONDARY", smithyprelude.Unit)
-
-	ReplicaStatusType_CREATING = ReplicaStatusType.AddMember("CREATING", smithyprelude.Unit)
-
-	ReplicaStatusType_ACTIVE = ReplicaStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ReplicaStatusType_INACTIVE = ReplicaStatusType.AddMember("INACTIVE", smithyprelude.Unit)
-
-	ReplicaStatusType_DELETING = ReplicaStatusType.AddMember("DELETING", smithyprelude.Unit)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _MessageType)
-
-	ResourceServerScopeType_ScopeName = ResourceServerScopeType.AddMember("ScopeName", _ResourceServerScopeNameType)
-
-	ResourceServerScopeType_ScopeDescription = ResourceServerScopeType.AddMember("ScopeDescription", _ResourceServerScopeDescriptionType)
-
-	_ResourceServerScopeListType_member = _ResourceServerScopeListType.AddMember("member", ResourceServerScopeType)
-
-	ResourceServerType_UserPoolId = ResourceServerType.AddMember("UserPoolId", _UserPoolIdType)
-
-	ResourceServerType_Identifier = ResourceServerType.AddMember("Identifier", _ResourceServerIdentifierType)
-
-	ResourceServerType_Name = ResourceServerType.AddMember("Name", _ResourceServerNameType)
-
-	ResourceServerType_Scopes = ResourceServerType.AddMember("Scopes", _ResourceServerScopeListType)
-
-	_ResourceServersListType_member = _ResourceServersListType.AddMember("member", ResourceServerType)
-
-	_SkippedIPRangeListType_member = _SkippedIPRangeListType.AddMember("member", _StringType)
-
-	RiskExceptionConfigurationType_BlockedIPRangeList = RiskExceptionConfigurationType.AddMember("BlockedIPRangeList", _BlockedIPRangeListType)
-
-	RiskExceptionConfigurationType_SkippedIPRangeList = RiskExceptionConfigurationType.AddMember("SkippedIPRangeList", _SkippedIPRangeListType)
-
-	RiskConfigurationType_UserPoolId = RiskConfigurationType.AddMember("UserPoolId", _UserPoolIdType)
-
-	RiskConfigurationType_ClientId = RiskConfigurationType.AddMember("ClientId", _ClientIdType)
-
-	RiskConfigurationType_CompromisedCredentialsRiskConfiguration = RiskConfigurationType.AddMember("CompromisedCredentialsRiskConfiguration", CompromisedCredentialsRiskConfigurationType)
-
-	RiskConfigurationType_AccountTakeoverRiskConfiguration = RiskConfigurationType.AddMember("AccountTakeoverRiskConfiguration", AccountTakeoverRiskConfigurationType)
-
-	RiskConfigurationType_RiskExceptionConfiguration = RiskConfigurationType.AddMember("RiskExceptionConfiguration", RiskExceptionConfigurationType)
-
-	RiskConfigurationType_LastModifiedDate = RiskConfigurationType.AddMember("LastModifiedDate", _DateType)
-
-	_SchemaAttributesListType_member = _SchemaAttributesListType.AddMember("member", SchemaAttributeType)
-
-	ScopeDoesNotExistException_message = ScopeDoesNotExistException.AddMember("message", _MessageType)
-
-	_ScopeListType_member = _ScopeListType.AddMember("member", _ScopeType)
-
-	_SearchedAttributeNamesListType_member = _SearchedAttributeNamesListType.AddMember("member", _AttributeNameType)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _MessageType)
-
-	SignInPolicyType_AllowedFirstAuthFactors = SignInPolicyType.AddMember("AllowedFirstAuthFactors", _AllowedFirstAuthFactorsListType)
-
-	SmsConfigurationType_SnsCallerArn = SmsConfigurationType.AddMember("SnsCallerArn", _OptionalArnType)
-
-	SmsConfigurationType_ExternalId = SmsConfigurationType.AddMember("ExternalId", _StringType)
-
-	SmsConfigurationType_SnsRegion = SmsConfigurationType.AddMember("SnsRegion", _RegionCodeType)
-
-	SmsConfigurationType_EumsSms = SmsConfigurationType.AddMember("EumsSms", EumsSmsConfigurationType)
-
-	SmsMfaConfigType_SmsAuthenticationMessage = SmsMfaConfigType.AddMember("SmsAuthenticationMessage", _SmsVerificationMessageType)
-
-	SmsMfaConfigType_SmsConfiguration = SmsMfaConfigType.AddMember("SmsConfiguration", SmsConfigurationType)
-
-	SMSMfaSettingsType_Enabled = SMSMfaSettingsType.AddMember("Enabled", _BooleanType)
-
-	SMSMfaSettingsType_PreferredMfa = SMSMfaSettingsType.AddMember("PreferredMfa", _BooleanType)
-
-	SoftwareTokenMfaConfigType_Enabled = SoftwareTokenMfaConfigType.AddMember("Enabled", _BooleanType)
-
-	SoftwareTokenMFANotFoundException_message = SoftwareTokenMFANotFoundException.AddMember("message", _MessageType)
-
-	SoftwareTokenMfaSettingsType_Enabled = SoftwareTokenMfaSettingsType.AddMember("Enabled", _BooleanType)
-
-	SoftwareTokenMfaSettingsType_PreferredMfa = SoftwareTokenMfaSettingsType.AddMember("PreferredMfa", _BooleanType)
-
-	StatusType_Enabled = StatusType.AddMember("Enabled", smithyprelude.Unit)
-
-	StatusType_Disabled = StatusType.AddMember("Disabled", smithyprelude.Unit)
-
-	_SupportedIdentityProvidersListType_member = _SupportedIdentityProvidersListType.AddMember("member", _ProviderNameType)
-
-	TermsEnforcementType_NONE = TermsEnforcementType.AddMember("NONE", smithyprelude.Unit)
-
-	TermsDescriptionType_TermsId = TermsDescriptionType.AddMember("TermsId", _TermsIdType)
-
-	TermsDescriptionType_TermsName = TermsDescriptionType.AddMember("TermsName", _TermsNameType)
-
-	TermsDescriptionType_Enforcement = TermsDescriptionType.AddMember("Enforcement", TermsEnforcementType)
-
-	TermsDescriptionType_CreationDate = TermsDescriptionType.AddMember("CreationDate", _DateType)
-
-	TermsDescriptionType_LastModifiedDate = TermsDescriptionType.AddMember("LastModifiedDate", _DateType)
-
-	_TermsDescriptionListType_member = _TermsDescriptionListType.AddMember("member", TermsDescriptionType)
-
-	TermsExistsException_message = TermsExistsException.AddMember("message", _MessageType)
-
-	TermsSourceType_LINK = TermsSourceType.AddMember("LINK", smithyprelude.Unit)
-
-	TermsType_TermsId = TermsType.AddMember("TermsId", _TermsIdType)
-
-	TermsType_UserPoolId = TermsType.AddMember("UserPoolId", _UserPoolIdType)
-
-	TermsType_ClientId = TermsType.AddMember("ClientId", _ClientIdType)
-
-	TermsType_TermsName = TermsType.AddMember("TermsName", _TermsNameType)
-
-	TermsType_TermsSource = TermsType.AddMember("TermsSource", TermsSourceType)
-
-	TermsType_Enforcement = TermsType.AddMember("Enforcement", TermsEnforcementType)
-
-	TermsType_Links = TermsType.AddMember("Links", _LinksType)
-
-	TermsType_CreationDate = TermsType.AddMember("CreationDate", _DateType)
-
-	TermsType_LastModifiedDate = TermsType.AddMember("LastModifiedDate", _DateType)
-
-	TierChangeNotAllowedException_message = TierChangeNotAllowedException.AddMember("message", _MessageType)
-
-	TimeUnitsType_SECONDS = TimeUnitsType.AddMember("SECONDS", smithyprelude.Unit)
-
-	TimeUnitsType_MINUTES = TimeUnitsType.AddMember("MINUTES", smithyprelude.Unit)
-
-	TimeUnitsType_HOURS = TimeUnitsType.AddMember("HOURS", smithyprelude.Unit)
-
-	TimeUnitsType_DAYS = TimeUnitsType.AddMember("DAYS", smithyprelude.Unit)
-
-	TokenValidityUnitsType_AccessToken = TokenValidityUnitsType.AddMember("AccessToken", TimeUnitsType)
-
-	TokenValidityUnitsType_IdToken = TokenValidityUnitsType.AddMember("IdToken", TimeUnitsType)
-
-	TokenValidityUnitsType_RefreshToken = TokenValidityUnitsType.AddMember("RefreshToken", TimeUnitsType)
-
-	TooManyFailedAttemptsException_message = TooManyFailedAttemptsException.AddMember("message", _MessageType)
-
-	TooManyRequestsException_message = TooManyRequestsException.AddMember("message", _MessageType)
-
-	UICustomizationType_UserPoolId = UICustomizationType.AddMember("UserPoolId", _UserPoolIdType)
-
-	UICustomizationType_ClientId = UICustomizationType.AddMember("ClientId", _ClientIdType)
-
-	UICustomizationType_ImageUrl = UICustomizationType.AddMember("ImageUrl", _ImageUrlType)
-
-	UICustomizationType_CSS = UICustomizationType.AddMember("CSS", _CSSType)
-
-	UICustomizationType_CSSVersion = UICustomizationType.AddMember("CSSVersion", _CSSVersionType)
-
-	UICustomizationType_LastModifiedDate = UICustomizationType.AddMember("LastModifiedDate", _DateType)
-
-	UICustomizationType_CreationDate = UICustomizationType.AddMember("CreationDate", _DateType)
-
-	UnauthorizedException_message = UnauthorizedException.AddMember("message", _MessageType)
-
-	UnexpectedLambdaException_message = UnexpectedLambdaException.AddMember("message", _MessageType)
-
-	UnsupportedIdentityProviderException_message = UnsupportedIdentityProviderException.AddMember("message", _MessageType)
-
-	UnsupportedOperationException_message = UnsupportedOperationException.AddMember("message", _MessageType)
-
-	UnsupportedTokenTypeException_message = UnsupportedTokenTypeException.AddMember("message", _MessageType)
-
-	UnsupportedUserStateException_message = UnsupportedUserStateException.AddMember("message", _MessageType)
-
-	UpdateReplicaStatusType_ACTIVE = UpdateReplicaStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	UpdateReplicaStatusType_INACTIVE = UpdateReplicaStatusType.AddMember("INACTIVE", smithyprelude.Unit)
-
-	UserAttributeUpdateSettingsType_AttributesRequireVerificationBeforeUpdate = UserAttributeUpdateSettingsType.AddMember("AttributesRequireVerificationBeforeUpdate", _AttributesRequireVerificationBeforeUpdateType)
-
-	UserContextDataType_IpAddress = UserContextDataType.AddMember("IpAddress", _StringType)
-
-	UserContextDataType_EncodedData = UserContextDataType.AddMember("EncodedData", _StringType)
-
-	UserImportInProgressException_message = UserImportInProgressException.AddMember("message", _MessageType)
-
-	UserImportJobStatusType_Created = UserImportJobStatusType.AddMember("Created", smithyprelude.Unit)
-
-	UserImportJobStatusType_Pending = UserImportJobStatusType.AddMember("Pending", smithyprelude.Unit)
-
-	UserImportJobStatusType_InProgress = UserImportJobStatusType.AddMember("InProgress", smithyprelude.Unit)
-
-	UserImportJobStatusType_Stopping = UserImportJobStatusType.AddMember("Stopping", smithyprelude.Unit)
-
-	UserImportJobStatusType_Expired = UserImportJobStatusType.AddMember("Expired", smithyprelude.Unit)
-
-	UserImportJobStatusType_Stopped = UserImportJobStatusType.AddMember("Stopped", smithyprelude.Unit)
-
-	UserImportJobStatusType_Failed = UserImportJobStatusType.AddMember("Failed", smithyprelude.Unit)
-
-	UserImportJobStatusType_Succeeded = UserImportJobStatusType.AddMember("Succeeded", smithyprelude.Unit)
-
-	UserImportJobType_JobName = UserImportJobType.AddMember("JobName", _UserImportJobNameType)
-
-	UserImportJobType_JobId = UserImportJobType.AddMember("JobId", _UserImportJobIdType)
-
-	UserImportJobType_UserPoolId = UserImportJobType.AddMember("UserPoolId", _UserPoolIdType)
-
-	UserImportJobType_PreSignedUrl = UserImportJobType.AddMember("PreSignedUrl", _PreSignedUrlType)
-
-	UserImportJobType_CreationDate = UserImportJobType.AddMember("CreationDate", _DateType)
-
-	UserImportJobType_StartDate = UserImportJobType.AddMember("StartDate", _DateType)
-
-	UserImportJobType_CompletionDate = UserImportJobType.AddMember("CompletionDate", _DateType)
-
-	UserImportJobType_Status = UserImportJobType.AddMember("Status", UserImportJobStatusType)
-
-	UserImportJobType_CloudWatchLogsRoleArn = UserImportJobType.AddMember("CloudWatchLogsRoleArn", _ArnType)
-
-	UserImportJobType_ImportedUsers = UserImportJobType.AddMember("ImportedUsers", _LongType)
-
-	UserImportJobType_SkippedUsers = UserImportJobType.AddMember("SkippedUsers", _LongType)
-
-	UserImportJobType_FailedUsers = UserImportJobType.AddMember("FailedUsers", _LongType)
-
-	UserImportJobType_CompletionMessage = UserImportJobType.AddMember("CompletionMessage", _CompletionMessageType)
-
-	UserImportJobType_PasswordHashingAlgorithm = UserImportJobType.AddMember("PasswordHashingAlgorithm", PasswordHashingAlgorithmType)
-
-	_UserImportJobsListType_member = _UserImportJobsListType.AddMember("member", UserImportJobType)
-
-	UserLambdaValidationException_message = UserLambdaValidationException.AddMember("message", _MessageType)
-
-	_UserMFASettingListType_member = _UserMFASettingListType.AddMember("member", _StringType)
-
-	UsernameAttributeType_PHONE_NUMBER = UsernameAttributeType.AddMember("PHONE_NUMBER", smithyprelude.Unit)
-
-	UsernameAttributeType_EMAIL = UsernameAttributeType.AddMember("EMAIL", smithyprelude.Unit)
-
-	_UsernameAttributesListType_member = _UsernameAttributesListType.AddMember("member", UsernameAttributeType)
-
-	UsernameConfigurationType_CaseSensitive = UsernameConfigurationType.AddMember("CaseSensitive", _WrappedBooleanType)
-
-	UsernameExistsException_message = UsernameExistsException.AddMember("message", _MessageType)
-
-	UserNotConfirmedException_message = UserNotConfirmedException.AddMember("message", _MessageType)
-
-	UserNotFoundException_message = UserNotFoundException.AddMember("message", _MessageType)
-
-	UserPoolAddOnNotEnabledException_message = UserPoolAddOnNotEnabledException.AddMember("message", _MessageType)
-
-	UserPoolAddOnsType_AdvancedSecurityMode = UserPoolAddOnsType.AddMember("AdvancedSecurityMode", AdvancedSecurityModeType)
-
-	UserPoolAddOnsType_AdvancedSecurityAdditionalFlows = UserPoolAddOnsType.AddMember("AdvancedSecurityAdditionalFlows", AdvancedSecurityAdditionalFlowsType)
-
-	UserPoolClientDescription_ClientId = UserPoolClientDescription.AddMember("ClientId", _ClientIdType)
-
-	UserPoolClientDescription_UserPoolId = UserPoolClientDescription.AddMember("UserPoolId", _UserPoolIdType)
-
-	UserPoolClientDescription_ClientName = UserPoolClientDescription.AddMember("ClientName", _ClientNameType)
-
-	_UserPoolClientListType_member = _UserPoolClientListType.AddMember("member", UserPoolClientDescription)
-
-	UserPoolClientType_UserPoolId = UserPoolClientType.AddMember("UserPoolId", _UserPoolIdType)
-
-	UserPoolClientType_ClientName = UserPoolClientType.AddMember("ClientName", _ClientNameType)
-
-	UserPoolClientType_ClientId = UserPoolClientType.AddMember("ClientId", _ClientIdType)
-
-	UserPoolClientType_ClientSecret = UserPoolClientType.AddMember("ClientSecret", _ClientSecretType)
-
-	UserPoolClientType_LastModifiedDate = UserPoolClientType.AddMember("LastModifiedDate", _DateType)
-
-	UserPoolClientType_CreationDate = UserPoolClientType.AddMember("CreationDate", _DateType)
-
-	UserPoolClientType_RefreshTokenValidity = UserPoolClientType.AddMember("RefreshTokenValidity", _RefreshTokenValidityType)
-
-	UserPoolClientType_AccessTokenValidity = UserPoolClientType.AddMember("AccessTokenValidity", _AccessTokenValidityType)
-
-	UserPoolClientType_IdTokenValidity = UserPoolClientType.AddMember("IdTokenValidity", _IdTokenValidityType)
-
-	UserPoolClientType_TokenValidityUnits = UserPoolClientType.AddMember("TokenValidityUnits", TokenValidityUnitsType)
-
-	UserPoolClientType_ReadAttributes = UserPoolClientType.AddMember("ReadAttributes", _ClientPermissionListType)
-
-	UserPoolClientType_WriteAttributes = UserPoolClientType.AddMember("WriteAttributes", _ClientPermissionListType)
-
-	UserPoolClientType_ExplicitAuthFlows = UserPoolClientType.AddMember("ExplicitAuthFlows", _ExplicitAuthFlowsListType)
-
-	UserPoolClientType_SupportedIdentityProviders = UserPoolClientType.AddMember("SupportedIdentityProviders", _SupportedIdentityProvidersListType)
-
-	UserPoolClientType_CallbackURLs = UserPoolClientType.AddMember("CallbackURLs", _CallbackURLsListType)
-
-	UserPoolClientType_LogoutURLs = UserPoolClientType.AddMember("LogoutURLs", _LogoutURLsListType)
-
-	UserPoolClientType_DefaultRedirectURI = UserPoolClientType.AddMember("DefaultRedirectURI", _RedirectUrlType)
-
-	UserPoolClientType_AllowedOAuthFlows = UserPoolClientType.AddMember("AllowedOAuthFlows", _OAuthFlowsType)
-
-	UserPoolClientType_AllowedOAuthScopes = UserPoolClientType.AddMember("AllowedOAuthScopes", _ScopeListType)
-
-	UserPoolClientType_AllowedOAuthFlowsUserPoolClient = UserPoolClientType.AddMember("AllowedOAuthFlowsUserPoolClient", _BooleanType)
-
-	UserPoolClientType_AnalyticsConfiguration = UserPoolClientType.AddMember("AnalyticsConfiguration", AnalyticsConfigurationType)
-
-	UserPoolClientType_PreventUserExistenceErrors = UserPoolClientType.AddMember("PreventUserExistenceErrors", PreventUserExistenceErrorTypes)
-
-	UserPoolClientType_EnableTokenRevocation = UserPoolClientType.AddMember("EnableTokenRevocation", _WrappedBooleanType)
-
-	UserPoolClientType_EnablePropagateAdditionalUserContextData = UserPoolClientType.AddMember("EnablePropagateAdditionalUserContextData", _WrappedBooleanType)
-
-	UserPoolClientType_AuthSessionValidity = UserPoolClientType.AddMember("AuthSessionValidity", _AuthSessionValidityType)
-
-	UserPoolClientType_RefreshTokenRotation = UserPoolClientType.AddMember("RefreshTokenRotation", RefreshTokenRotationType)
-
-	UserPoolDescriptionType_Id = UserPoolDescriptionType.AddMember("Id", _UserPoolIdType)
-
-	UserPoolDescriptionType_Name = UserPoolDescriptionType.AddMember("Name", _UserPoolNameType)
-
-	UserPoolDescriptionType_LambdaConfig = UserPoolDescriptionType.AddMember("LambdaConfig", LambdaConfigType)
-
-	UserPoolDescriptionType_Status = UserPoolDescriptionType.AddMember("Status", StatusType)
-
-	UserPoolDescriptionType_LastModifiedDate = UserPoolDescriptionType.AddMember("LastModifiedDate", _DateType)
-
-	UserPoolDescriptionType_CreationDate = UserPoolDescriptionType.AddMember("CreationDate", _DateType)
-
-	UserPoolDescriptionType_ReplicaRegions = UserPoolDescriptionType.AddMember("ReplicaRegions", _ReplicaRegionsType)
-
-	_UserPoolListType_member = _UserPoolListType.AddMember("member", UserPoolDescriptionType)
-
-	UserPoolMfaType_OFF = UserPoolMfaType.AddMember("OFF", smithyprelude.Unit)
-
-	UserPoolMfaType_ON = UserPoolMfaType.AddMember("ON", smithyprelude.Unit)
-
-	UserPoolMfaType_OPTIONAL = UserPoolMfaType.AddMember("OPTIONAL", smithyprelude.Unit)
-
-	UserPoolPolicyType_PasswordPolicy = UserPoolPolicyType.AddMember("PasswordPolicy", PasswordPolicyType)
-
-	UserPoolPolicyType_SignInPolicy = UserPoolPolicyType.AddMember("SignInPolicy", SignInPolicyType)
-
-	UserPoolReplicaType_RegionName = UserPoolReplicaType.AddMember("RegionName", _RegionNameType)
-
-	UserPoolReplicaType_Status = UserPoolReplicaType.AddMember("Status", ReplicaStatusType)
-
-	UserPoolReplicaType_Role = UserPoolReplicaType.AddMember("Role", ReplicaRoleType)
-
-	UserPoolReplicaType_UserPoolArn = UserPoolReplicaType.AddMember("UserPoolArn", _ArnType)
-
-	_UserPoolReplicaListType_member = _UserPoolReplicaListType.AddMember("member", UserPoolReplicaType)
-
-	UserPoolTaggingException_message = UserPoolTaggingException.AddMember("message", _MessageType)
-
-	_UserPoolTagsListType_member = _UserPoolTagsListType.AddMember("member", _TagKeysType)
-
-	_UserPoolTagsType_key = _UserPoolTagsType.AddMember("key", _TagKeysType)
-
-	_UserPoolTagsType_value = _UserPoolTagsType.AddMember("value", _TagValueType)
-
-	UserPoolTierType_LITE = UserPoolTierType.AddMember("LITE", smithyprelude.Unit)
-
-	UserPoolTierType_ESSENTIALS = UserPoolTierType.AddMember("ESSENTIALS", smithyprelude.Unit)
-
-	UserPoolTierType_PLUS = UserPoolTierType.AddMember("PLUS", smithyprelude.Unit)
-
-	_VerifiedAttributesListType_member = _VerifiedAttributesListType.AddMember("member", VerifiedAttributeType)
-
-	VerificationMessageTemplateType_SmsMessage = VerificationMessageTemplateType.AddMember("SmsMessage", _SmsVerificationMessageType)
-
-	VerificationMessageTemplateType_EmailMessage = VerificationMessageTemplateType.AddMember("EmailMessage", _EmailVerificationMessageType)
-
-	VerificationMessageTemplateType_EmailSubject = VerificationMessageTemplateType.AddMember("EmailSubject", _EmailVerificationSubjectType)
-
-	VerificationMessageTemplateType_EmailMessageByLink = VerificationMessageTemplateType.AddMember("EmailMessageByLink", _EmailVerificationMessageByLinkType)
-
-	VerificationMessageTemplateType_EmailSubjectByLink = VerificationMessageTemplateType.AddMember("EmailSubjectByLink", _EmailVerificationSubjectByLinkType)
-
-	VerificationMessageTemplateType_DefaultEmailOption = VerificationMessageTemplateType.AddMember("DefaultEmailOption", DefaultEmailOptionType)
-
-	UserPoolType_Id = UserPoolType.AddMember("Id", _UserPoolIdType)
-
-	UserPoolType_Name = UserPoolType.AddMember("Name", _UserPoolNameType)
-
-	UserPoolType_Policies = UserPoolType.AddMember("Policies", UserPoolPolicyType)
-
-	UserPoolType_DeletionProtection = UserPoolType.AddMember("DeletionProtection", DeletionProtectionType)
-
-	UserPoolType_LambdaConfig = UserPoolType.AddMember("LambdaConfig", LambdaConfigType)
-
-	UserPoolType_Status = UserPoolType.AddMember("Status", StatusType)
-
-	UserPoolType_LastModifiedDate = UserPoolType.AddMember("LastModifiedDate", _DateType)
-
-	UserPoolType_CreationDate = UserPoolType.AddMember("CreationDate", _DateType)
-
-	UserPoolType_SchemaAttributes = UserPoolType.AddMember("SchemaAttributes", _SchemaAttributesListType)
-
-	UserPoolType_AutoVerifiedAttributes = UserPoolType.AddMember("AutoVerifiedAttributes", _VerifiedAttributesListType)
-
-	UserPoolType_AliasAttributes = UserPoolType.AddMember("AliasAttributes", _AliasAttributesListType)
-
-	UserPoolType_UsernameAttributes = UserPoolType.AddMember("UsernameAttributes", _UsernameAttributesListType)
-
-	UserPoolType_SmsVerificationMessage = UserPoolType.AddMember("SmsVerificationMessage", _SmsVerificationMessageType)
-
-	UserPoolType_EmailVerificationMessage = UserPoolType.AddMember("EmailVerificationMessage", _EmailVerificationMessageType)
-
-	UserPoolType_EmailVerificationSubject = UserPoolType.AddMember("EmailVerificationSubject", _EmailVerificationSubjectType)
-
-	UserPoolType_VerificationMessageTemplate = UserPoolType.AddMember("VerificationMessageTemplate", VerificationMessageTemplateType)
-
-	UserPoolType_SmsAuthenticationMessage = UserPoolType.AddMember("SmsAuthenticationMessage", _SmsVerificationMessageType)
-
-	UserPoolType_UserAttributeUpdateSettings = UserPoolType.AddMember("UserAttributeUpdateSettings", UserAttributeUpdateSettingsType)
-
-	UserPoolType_MfaConfiguration = UserPoolType.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	UserPoolType_DeviceConfiguration = UserPoolType.AddMember("DeviceConfiguration", DeviceConfigurationType)
-
-	UserPoolType_EstimatedNumberOfUsers = UserPoolType.AddMember("EstimatedNumberOfUsers", _IntegerType)
-
-	UserPoolType_EmailConfiguration = UserPoolType.AddMember("EmailConfiguration", EmailConfigurationType)
-
-	UserPoolType_SmsConfiguration = UserPoolType.AddMember("SmsConfiguration", SmsConfigurationType)
-
-	UserPoolType_UserPoolTags = UserPoolType.AddMember("UserPoolTags", _UserPoolTagsType)
-
-	UserPoolType_SmsConfigurationFailure = UserPoolType.AddMember("SmsConfigurationFailure", _StringType)
-
-	UserPoolType_EmailConfigurationFailure = UserPoolType.AddMember("EmailConfigurationFailure", _StringType)
-
-	UserPoolType_Domain = UserPoolType.AddMember("Domain", _DomainType)
-
-	UserPoolType_CustomDomain = UserPoolType.AddMember("CustomDomain", _DomainType)
-
-	UserPoolType_AdminCreateUserConfig = UserPoolType.AddMember("AdminCreateUserConfig", AdminCreateUserConfigType)
-
-	UserPoolType_UserPoolAddOns = UserPoolType.AddMember("UserPoolAddOns", UserPoolAddOnsType)
-
-	UserPoolType_UsernameConfiguration = UserPoolType.AddMember("UsernameConfiguration", UsernameConfigurationType)
-
-	UserPoolType_Arn = UserPoolType.AddMember("Arn", _ArnType)
-
-	UserPoolType_AccountRecoverySetting = UserPoolType.AddMember("AccountRecoverySetting", AccountRecoverySettingType)
-
-	UserPoolType_UserPoolTier = UserPoolType.AddMember("UserPoolTier", UserPoolTierType)
-
-	UserPoolType_KeyConfiguration = UserPoolType.AddMember("KeyConfiguration", KeyConfigurationType)
-
-	UserPoolType_IssuerConfiguration = UserPoolType.AddMember("IssuerConfiguration", IssuerConfigurationType)
-
-	UserStatusType_UNCONFIRMED = UserStatusType.AddMember("UNCONFIRMED", smithyprelude.Unit)
-
-	UserStatusType_CONFIRMED = UserStatusType.AddMember("CONFIRMED", smithyprelude.Unit)
-
-	UserStatusType_ARCHIVED = UserStatusType.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	UserStatusType_COMPROMISED = UserStatusType.AddMember("COMPROMISED", smithyprelude.Unit)
-
-	UserStatusType_UNKNOWN = UserStatusType.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	UserStatusType_RESET_REQUIRED = UserStatusType.AddMember("RESET_REQUIRED", smithyprelude.Unit)
-
-	UserStatusType_FORCE_CHANGE_PASSWORD = UserStatusType.AddMember("FORCE_CHANGE_PASSWORD", smithyprelude.Unit)
-
-	UserStatusType_EXTERNAL_PROVIDER = UserStatusType.AddMember("EXTERNAL_PROVIDER", smithyprelude.Unit)
-
-	UserType_Username = UserType.AddMember("Username", _UsernameType)
-
-	UserType_Attributes = UserType.AddMember("Attributes", _AttributeListType)
-
-	UserType_UserCreateDate = UserType.AddMember("UserCreateDate", _DateType)
-
-	UserType_UserLastModifiedDate = UserType.AddMember("UserLastModifiedDate", _DateType)
-
-	UserType_Enabled = UserType.AddMember("Enabled", _BooleanType)
-
-	UserType_UserStatus = UserType.AddMember("UserStatus", UserStatusType)
-
-	UserType_MFAOptions = UserType.AddMember("MFAOptions", _MFAOptionListType)
-
-	_UsersListType_member = _UsersListType.AddMember("member", UserType)
-
-	UserVerificationType_REQUIRED = UserVerificationType.AddMember("REQUIRED", smithyprelude.Unit)
-
-	UserVerificationType_PREFERRED = UserVerificationType.AddMember("PREFERRED", smithyprelude.Unit)
-
-	VerifySoftwareTokenResponseType_SUCCESS = VerifySoftwareTokenResponseType.AddMember("SUCCESS", smithyprelude.Unit)
-
-	VerifySoftwareTokenResponseType_ERROR = VerifySoftwareTokenResponseType.AddMember("ERROR", smithyprelude.Unit)
-
-	_WebAuthnAuthenticatorTransportsList_member = _WebAuthnAuthenticatorTransportsList.AddMember("member", _WebAuthnAuthenticatorTransportType)
-
-	WebAuthnChallengeNotFoundException_message = WebAuthnChallengeNotFoundException.AddMember("message", _MessageType)
-
-	WebAuthnClientMismatchException_message = WebAuthnClientMismatchException.AddMember("message", _MessageType)
-
-	WebAuthnConfigurationMissingException_message = WebAuthnConfigurationMissingException.AddMember("message", _MessageType)
-
-	WebAuthnFactorConfigurationType_SINGLE_FACTOR = WebAuthnFactorConfigurationType.AddMember("SINGLE_FACTOR", smithyprelude.Unit)
-
-	WebAuthnFactorConfigurationType_MULTI_FACTOR_WITH_USER_VERIFICATION = WebAuthnFactorConfigurationType.AddMember("MULTI_FACTOR_WITH_USER_VERIFICATION", smithyprelude.Unit)
-
-	WebAuthnConfigurationType_RelyingPartyId = WebAuthnConfigurationType.AddMember("RelyingPartyId", _RelyingPartyIdType)
-
-	WebAuthnConfigurationType_UserVerification = WebAuthnConfigurationType.AddMember("UserVerification", UserVerificationType)
-
-	WebAuthnConfigurationType_FactorConfiguration = WebAuthnConfigurationType.AddMember("FactorConfiguration", WebAuthnFactorConfigurationType)
-
-	WebAuthnCredentialDescription_CredentialId = WebAuthnCredentialDescription.AddMember("CredentialId", _StringType)
-
-	WebAuthnCredentialDescription_FriendlyCredentialName = WebAuthnCredentialDescription.AddMember("FriendlyCredentialName", _StringType)
-
-	WebAuthnCredentialDescription_RelyingPartyId = WebAuthnCredentialDescription.AddMember("RelyingPartyId", _StringType)
-
-	WebAuthnCredentialDescription_AuthenticatorAttachment = WebAuthnCredentialDescription.AddMember("AuthenticatorAttachment", _WebAuthnAuthenticatorAttachmentType)
-
-	WebAuthnCredentialDescription_AuthenticatorTransports = WebAuthnCredentialDescription.AddMember("AuthenticatorTransports", _WebAuthnAuthenticatorTransportsList)
-
-	WebAuthnCredentialDescription_CreatedAt = WebAuthnCredentialDescription.AddMember("CreatedAt", _DateType)
-
-	_WebAuthnCredentialDescriptionListType_member = _WebAuthnCredentialDescriptionListType.AddMember("member", WebAuthnCredentialDescription)
-
-	WebAuthnCredentialNotSupportedException_message = WebAuthnCredentialNotSupportedException.AddMember("message", _MessageType)
-
-	WebAuthnMfaSettingsType_Enabled = WebAuthnMfaSettingsType.AddMember("Enabled", _BooleanType)
-
-	WebAuthnNotEnabledException_message = WebAuthnNotEnabledException.AddMember("message", _MessageType)
-
-	WebAuthnOriginNotAllowedException_message = WebAuthnOriginNotAllowedException.AddMember("message", _MessageType)
-
-	WebAuthnRelyingPartyMismatchException_message = WebAuthnRelyingPartyMismatchException.AddMember("message", _MessageType)
-
-	AddCustomAttributesRequest_UserPoolId = AddCustomAttributesRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AddCustomAttributesRequest_CustomAttributes = AddCustomAttributesRequest.AddMember("CustomAttributes", _CustomAttributesListType)
-
-	AddUserPoolClientSecretRequest_UserPoolId = AddUserPoolClientSecretRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AddUserPoolClientSecretRequest_ClientId = AddUserPoolClientSecretRequest.AddMember("ClientId", _ClientIdType)
-
-	AddUserPoolClientSecretRequest_ClientSecret = AddUserPoolClientSecretRequest.AddMember("ClientSecret", _ClientSecretType)
-
-	AddUserPoolClientSecretResponse_ClientSecretDescriptor = AddUserPoolClientSecretResponse.AddMember("ClientSecretDescriptor", ClientSecretDescriptorType)
-
-	AdminAddUserToGroupRequest_UserPoolId = AdminAddUserToGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminAddUserToGroupRequest_Username = AdminAddUserToGroupRequest.AddMember("Username", _UsernameType)
-
-	AdminAddUserToGroupRequest_GroupName = AdminAddUserToGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	AdminConfirmSignUpRequest_UserPoolId = AdminConfirmSignUpRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminConfirmSignUpRequest_Username = AdminConfirmSignUpRequest.AddMember("Username", _UsernameType)
-
-	AdminConfirmSignUpRequest_ClientMetadata = AdminConfirmSignUpRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminCreateUserRequest_UserPoolId = AdminCreateUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminCreateUserRequest_Username = AdminCreateUserRequest.AddMember("Username", _UsernameType)
-
-	AdminCreateUserRequest_UserAttributes = AdminCreateUserRequest.AddMember("UserAttributes", _AttributeListType)
-
-	AdminCreateUserRequest_ValidationData = AdminCreateUserRequest.AddMember("ValidationData", _AttributeListType)
-
-	AdminCreateUserRequest_TemporaryPassword = AdminCreateUserRequest.AddMember("TemporaryPassword", _PasswordType)
-
-	AdminCreateUserRequest_ForceAliasCreation = AdminCreateUserRequest.AddMember("ForceAliasCreation", _ForceAliasCreation)
-
-	AdminCreateUserRequest_MessageAction = AdminCreateUserRequest.AddMember("MessageAction", MessageActionType)
-
-	AdminCreateUserRequest_DesiredDeliveryMediums = AdminCreateUserRequest.AddMember("DesiredDeliveryMediums", _DeliveryMediumListType)
-
-	AdminCreateUserRequest_ClientMetadata = AdminCreateUserRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminCreateUserResponse_User = AdminCreateUserResponse.AddMember("User", UserType)
-
-	AdminDeleteSoftwareTokenRequest_UserPoolId = AdminDeleteSoftwareTokenRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminDeleteSoftwareTokenRequest_Username = AdminDeleteSoftwareTokenRequest.AddMember("Username", _UsernameType)
-
-	AdminDeleteUserAttributesRequest_UserPoolId = AdminDeleteUserAttributesRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminDeleteUserAttributesRequest_Username = AdminDeleteUserAttributesRequest.AddMember("Username", _UsernameType)
-
-	AdminDeleteUserAttributesRequest_UserAttributeNames = AdminDeleteUserAttributesRequest.AddMember("UserAttributeNames", _AttributeNameListType)
-
-	AdminDeleteUserRequest_UserPoolId = AdminDeleteUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminDeleteUserRequest_Username = AdminDeleteUserRequest.AddMember("Username", _UsernameType)
-
-	AdminDisableProviderForUserRequest_UserPoolId = AdminDisableProviderForUserRequest.AddMember("UserPoolId", _StringType)
-
-	AdminDisableProviderForUserRequest_User = AdminDisableProviderForUserRequest.AddMember("User", ProviderUserIdentifierType)
-
-	AdminDisableUserRequest_UserPoolId = AdminDisableUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminDisableUserRequest_Username = AdminDisableUserRequest.AddMember("Username", _UsernameType)
-
-	AdminEnableUserRequest_UserPoolId = AdminEnableUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminEnableUserRequest_Username = AdminEnableUserRequest.AddMember("Username", _UsernameType)
-
-	AdminForgetDeviceRequest_UserPoolId = AdminForgetDeviceRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminForgetDeviceRequest_Username = AdminForgetDeviceRequest.AddMember("Username", _UsernameType)
-
-	AdminForgetDeviceRequest_DeviceKey = AdminForgetDeviceRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	AdminGetDeviceRequest_DeviceKey = AdminGetDeviceRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	AdminGetDeviceRequest_UserPoolId = AdminGetDeviceRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminGetDeviceRequest_Username = AdminGetDeviceRequest.AddMember("Username", _UsernameType)
-
-	AdminGetDeviceResponse_Device = AdminGetDeviceResponse.AddMember("Device", DeviceType)
-
-	AdminGetUserAuthFactorsRequest_UserPoolId = AdminGetUserAuthFactorsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminGetUserAuthFactorsRequest_Username = AdminGetUserAuthFactorsRequest.AddMember("Username", _UsernameType)
-
-	AdminGetUserAuthFactorsResponse_Username = AdminGetUserAuthFactorsResponse.AddMember("Username", _UsernameType)
-
-	AdminGetUserAuthFactorsResponse_PreferredMfaSetting = AdminGetUserAuthFactorsResponse.AddMember("PreferredMfaSetting", _StringType)
-
-	AdminGetUserAuthFactorsResponse_UserMFASettingList = AdminGetUserAuthFactorsResponse.AddMember("UserMFASettingList", _UserMFASettingListType)
-
-	AdminGetUserAuthFactorsResponse_ConfiguredUserAuthFactors = AdminGetUserAuthFactorsResponse.AddMember("ConfiguredUserAuthFactors", _ConfiguredUserAuthFactorsListType)
-
-	AdminGetUserRequest_UserPoolId = AdminGetUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminGetUserRequest_Username = AdminGetUserRequest.AddMember("Username", _UsernameType)
-
-	AdminGetUserResponse_Username = AdminGetUserResponse.AddMember("Username", _UsernameType)
-
-	AdminGetUserResponse_UserAttributes = AdminGetUserResponse.AddMember("UserAttributes", _AttributeListType)
-
-	AdminGetUserResponse_UserCreateDate = AdminGetUserResponse.AddMember("UserCreateDate", _DateType)
-
-	AdminGetUserResponse_UserLastModifiedDate = AdminGetUserResponse.AddMember("UserLastModifiedDate", _DateType)
-
-	AdminGetUserResponse_Enabled = AdminGetUserResponse.AddMember("Enabled", _BooleanType)
-
-	AdminGetUserResponse_UserStatus = AdminGetUserResponse.AddMember("UserStatus", UserStatusType)
-
-	AdminGetUserResponse_MFAOptions = AdminGetUserResponse.AddMember("MFAOptions", _MFAOptionListType)
-
-	AdminGetUserResponse_PreferredMfaSetting = AdminGetUserResponse.AddMember("PreferredMfaSetting", _StringType)
-
-	AdminGetUserResponse_UserMFASettingList = AdminGetUserResponse.AddMember("UserMFASettingList", _UserMFASettingListType)
-
-	AdminInitiateAuthRequest_UserPoolId = AdminInitiateAuthRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminInitiateAuthRequest_ClientId = AdminInitiateAuthRequest.AddMember("ClientId", _ClientIdType)
-
-	AdminInitiateAuthRequest_AuthFlow = AdminInitiateAuthRequest.AddMember("AuthFlow", AuthFlowType)
-
-	AdminInitiateAuthRequest_AuthParameters = AdminInitiateAuthRequest.AddMember("AuthParameters", _AuthParametersType)
-
-	AdminInitiateAuthRequest_ClientMetadata = AdminInitiateAuthRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminInitiateAuthRequest_AnalyticsMetadata = AdminInitiateAuthRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	AdminInitiateAuthRequest_ContextData = AdminInitiateAuthRequest.AddMember("ContextData", ContextDataType)
-
-	AdminInitiateAuthRequest_Session = AdminInitiateAuthRequest.AddMember("Session", _SessionType)
-
-	AdminInitiateAuthResponse_ChallengeName = AdminInitiateAuthResponse.AddMember("ChallengeName", ChallengeNameType)
-
-	AdminInitiateAuthResponse_Session = AdminInitiateAuthResponse.AddMember("Session", _SessionType)
-
-	AdminInitiateAuthResponse_ChallengeParameters = AdminInitiateAuthResponse.AddMember("ChallengeParameters", _ChallengeParametersType)
-
-	AdminInitiateAuthResponse_AuthenticationResult = AdminInitiateAuthResponse.AddMember("AuthenticationResult", AuthenticationResultType)
-
-	AdminInitiateAuthResponse_AvailableChallenges = AdminInitiateAuthResponse.AddMember("AvailableChallenges", _AvailableChallengeListType)
-
-	AdminLinkProviderForUserRequest_UserPoolId = AdminLinkProviderForUserRequest.AddMember("UserPoolId", _StringType)
-
-	AdminLinkProviderForUserRequest_DestinationUser = AdminLinkProviderForUserRequest.AddMember("DestinationUser", ProviderUserIdentifierType)
-
-	AdminLinkProviderForUserRequest_SourceUser = AdminLinkProviderForUserRequest.AddMember("SourceUser", ProviderUserIdentifierType)
-
-	AdminListDevicesRequest_UserPoolId = AdminListDevicesRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminListDevicesRequest_Username = AdminListDevicesRequest.AddMember("Username", _UsernameType)
-
-	AdminListDevicesRequest_Limit = AdminListDevicesRequest.AddMember("Limit", _QueryLimitType)
-
-	AdminListDevicesRequest_PaginationToken = AdminListDevicesRequest.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	AdminListDevicesResponse_Devices = AdminListDevicesResponse.AddMember("Devices", _DeviceListType)
-
-	AdminListDevicesResponse_PaginationToken = AdminListDevicesResponse.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	AdminListGroupsForUserRequest_Username = AdminListGroupsForUserRequest.AddMember("Username", _UsernameType)
-
-	AdminListGroupsForUserRequest_UserPoolId = AdminListGroupsForUserRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminListGroupsForUserRequest_Limit = AdminListGroupsForUserRequest.AddMember("Limit", _QueryLimitType)
-
-	AdminListGroupsForUserRequest_NextToken = AdminListGroupsForUserRequest.AddMember("NextToken", _PaginationKey)
-
-	AdminListGroupsForUserResponse_Groups = AdminListGroupsForUserResponse.AddMember("Groups", _GroupListType)
-
-	AdminListGroupsForUserResponse_NextToken = AdminListGroupsForUserResponse.AddMember("NextToken", _PaginationKey)
-
-	AdminListUserAuthEventsRequest_UserPoolId = AdminListUserAuthEventsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminListUserAuthEventsRequest_Username = AdminListUserAuthEventsRequest.AddMember("Username", _UsernameType)
-
-	AdminListUserAuthEventsRequest_MaxResults = AdminListUserAuthEventsRequest.AddMember("MaxResults", _QueryLimitType)
-
-	AdminListUserAuthEventsRequest_NextToken = AdminListUserAuthEventsRequest.AddMember("NextToken", _PaginationKey)
-
-	AdminListUserAuthEventsResponse_AuthEvents = AdminListUserAuthEventsResponse.AddMember("AuthEvents", _AuthEventsType)
-
-	AdminListUserAuthEventsResponse_NextToken = AdminListUserAuthEventsResponse.AddMember("NextToken", _PaginationKey)
-
-	AdminRemoveUserFromGroupRequest_UserPoolId = AdminRemoveUserFromGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminRemoveUserFromGroupRequest_Username = AdminRemoveUserFromGroupRequest.AddMember("Username", _UsernameType)
-
-	AdminRemoveUserFromGroupRequest_GroupName = AdminRemoveUserFromGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	AdminResetUserPasswordRequest_UserPoolId = AdminResetUserPasswordRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminResetUserPasswordRequest_Username = AdminResetUserPasswordRequest.AddMember("Username", _UsernameType)
-
-	AdminResetUserPasswordRequest_ClientMetadata = AdminResetUserPasswordRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminRespondToAuthChallengeRequest_UserPoolId = AdminRespondToAuthChallengeRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminRespondToAuthChallengeRequest_ClientId = AdminRespondToAuthChallengeRequest.AddMember("ClientId", _ClientIdType)
-
-	AdminRespondToAuthChallengeRequest_ChallengeName = AdminRespondToAuthChallengeRequest.AddMember("ChallengeName", ChallengeNameType)
-
-	AdminRespondToAuthChallengeRequest_ChallengeResponses = AdminRespondToAuthChallengeRequest.AddMember("ChallengeResponses", _ChallengeResponsesType)
-
-	AdminRespondToAuthChallengeRequest_Session = AdminRespondToAuthChallengeRequest.AddMember("Session", _SessionType)
-
-	AdminRespondToAuthChallengeRequest_AnalyticsMetadata = AdminRespondToAuthChallengeRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	AdminRespondToAuthChallengeRequest_ContextData = AdminRespondToAuthChallengeRequest.AddMember("ContextData", ContextDataType)
-
-	AdminRespondToAuthChallengeRequest_ClientMetadata = AdminRespondToAuthChallengeRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminRespondToAuthChallengeResponse_ChallengeName = AdminRespondToAuthChallengeResponse.AddMember("ChallengeName", ChallengeNameType)
-
-	AdminRespondToAuthChallengeResponse_Session = AdminRespondToAuthChallengeResponse.AddMember("Session", _SessionType)
-
-	AdminRespondToAuthChallengeResponse_ChallengeParameters = AdminRespondToAuthChallengeResponse.AddMember("ChallengeParameters", _ChallengeParametersType)
-
-	AdminRespondToAuthChallengeResponse_AuthenticationResult = AdminRespondToAuthChallengeResponse.AddMember("AuthenticationResult", AuthenticationResultType)
-
-	AdminSetUserMFAPreferenceRequest_SMSMfaSettings = AdminSetUserMFAPreferenceRequest.AddMember("SMSMfaSettings", SMSMfaSettingsType)
-
-	AdminSetUserMFAPreferenceRequest_SoftwareTokenMfaSettings = AdminSetUserMFAPreferenceRequest.AddMember("SoftwareTokenMfaSettings", SoftwareTokenMfaSettingsType)
-
-	AdminSetUserMFAPreferenceRequest_EmailMfaSettings = AdminSetUserMFAPreferenceRequest.AddMember("EmailMfaSettings", EmailMfaSettingsType)
-
-	AdminSetUserMFAPreferenceRequest_WebAuthnMfaSettings = AdminSetUserMFAPreferenceRequest.AddMember("WebAuthnMfaSettings", WebAuthnMfaSettingsType)
-
-	AdminSetUserMFAPreferenceRequest_Username = AdminSetUserMFAPreferenceRequest.AddMember("Username", _UsernameType)
-
-	AdminSetUserMFAPreferenceRequest_UserPoolId = AdminSetUserMFAPreferenceRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminSetUserPasswordRequest_UserPoolId = AdminSetUserPasswordRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminSetUserPasswordRequest_Username = AdminSetUserPasswordRequest.AddMember("Username", _UsernameType)
-
-	AdminSetUserPasswordRequest_Password = AdminSetUserPasswordRequest.AddMember("Password", _PasswordType)
-
-	AdminSetUserPasswordRequest_Permanent = AdminSetUserPasswordRequest.AddMember("Permanent", _BooleanType)
-
-	AdminSetUserSettingsRequest_UserPoolId = AdminSetUserSettingsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminSetUserSettingsRequest_Username = AdminSetUserSettingsRequest.AddMember("Username", _UsernameType)
-
-	AdminSetUserSettingsRequest_MFAOptions = AdminSetUserSettingsRequest.AddMember("MFAOptions", _MFAOptionListType)
-
-	AdminUpdateAuthEventFeedbackRequest_UserPoolId = AdminUpdateAuthEventFeedbackRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminUpdateAuthEventFeedbackRequest_Username = AdminUpdateAuthEventFeedbackRequest.AddMember("Username", _UsernameType)
-
-	AdminUpdateAuthEventFeedbackRequest_EventId = AdminUpdateAuthEventFeedbackRequest.AddMember("EventId", _EventIdType)
-
-	AdminUpdateAuthEventFeedbackRequest_FeedbackValue = AdminUpdateAuthEventFeedbackRequest.AddMember("FeedbackValue", FeedbackValueType)
-
-	AdminUpdateDeviceStatusRequest_UserPoolId = AdminUpdateDeviceStatusRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminUpdateDeviceStatusRequest_Username = AdminUpdateDeviceStatusRequest.AddMember("Username", _UsernameType)
-
-	AdminUpdateDeviceStatusRequest_DeviceKey = AdminUpdateDeviceStatusRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	AdminUpdateDeviceStatusRequest_DeviceRememberedStatus = AdminUpdateDeviceStatusRequest.AddMember("DeviceRememberedStatus", DeviceRememberedStatusType)
-
-	AdminUpdateUserAttributesRequest_UserPoolId = AdminUpdateUserAttributesRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminUpdateUserAttributesRequest_Username = AdminUpdateUserAttributesRequest.AddMember("Username", _UsernameType)
-
-	AdminUpdateUserAttributesRequest_UserAttributes = AdminUpdateUserAttributesRequest.AddMember("UserAttributes", _AttributeListType)
-
-	AdminUpdateUserAttributesRequest_ClientMetadata = AdminUpdateUserAttributesRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	AdminUserGlobalSignOutRequest_UserPoolId = AdminUserGlobalSignOutRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	AdminUserGlobalSignOutRequest_Username = AdminUserGlobalSignOutRequest.AddMember("Username", _UsernameType)
-
-	AssociateSoftwareTokenRequest_AccessToken = AssociateSoftwareTokenRequest.AddMember("AccessToken", _TokenModelType)
-
-	AssociateSoftwareTokenRequest_Session = AssociateSoftwareTokenRequest.AddMember("Session", _SessionType)
-
-	AssociateSoftwareTokenResponse_SecretCode = AssociateSoftwareTokenResponse.AddMember("SecretCode", _SecretCodeType)
-
-	AssociateSoftwareTokenResponse_Session = AssociateSoftwareTokenResponse.AddMember("Session", _SessionType)
-
-	ChangePasswordRequest_PreviousPassword = ChangePasswordRequest.AddMember("PreviousPassword", _PasswordType)
-
-	ChangePasswordRequest_ProposedPassword = ChangePasswordRequest.AddMember("ProposedPassword", _PasswordType)
-
-	ChangePasswordRequest_AccessToken = ChangePasswordRequest.AddMember("AccessToken", _TokenModelType)
-
-	CompleteWebAuthnRegistrationRequest_AccessToken = CompleteWebAuthnRegistrationRequest.AddMember("AccessToken", _TokenModelType)
-
-	CompleteWebAuthnRegistrationRequest_Credential = CompleteWebAuthnRegistrationRequest.AddMember("Credential", _Document)
-
-	ConfirmDeviceRequest_AccessToken = ConfirmDeviceRequest.AddMember("AccessToken", _TokenModelType)
-
-	ConfirmDeviceRequest_DeviceKey = ConfirmDeviceRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	ConfirmDeviceRequest_DeviceSecretVerifierConfig = ConfirmDeviceRequest.AddMember("DeviceSecretVerifierConfig", DeviceSecretVerifierConfigType)
-
-	ConfirmDeviceRequest_DeviceName = ConfirmDeviceRequest.AddMember("DeviceName", _DeviceNameType)
-
-	ConfirmDeviceResponse_UserConfirmationNecessary = ConfirmDeviceResponse.AddMember("UserConfirmationNecessary", _BooleanType)
-
-	ConfirmForgotPasswordRequest_ClientId = ConfirmForgotPasswordRequest.AddMember("ClientId", _ClientIdType)
-
-	ConfirmForgotPasswordRequest_SecretHash = ConfirmForgotPasswordRequest.AddMember("SecretHash", _SecretHashType)
-
-	ConfirmForgotPasswordRequest_Username = ConfirmForgotPasswordRequest.AddMember("Username", _UsernameType)
-
-	ConfirmForgotPasswordRequest_ConfirmationCode = ConfirmForgotPasswordRequest.AddMember("ConfirmationCode", _ConfirmationCodeType)
-
-	ConfirmForgotPasswordRequest_Password = ConfirmForgotPasswordRequest.AddMember("Password", _PasswordType)
-
-	ConfirmForgotPasswordRequest_AnalyticsMetadata = ConfirmForgotPasswordRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	ConfirmForgotPasswordRequest_UserContextData = ConfirmForgotPasswordRequest.AddMember("UserContextData", UserContextDataType)
-
-	ConfirmForgotPasswordRequest_ClientMetadata = ConfirmForgotPasswordRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	ConfirmSignUpRequest_ClientId = ConfirmSignUpRequest.AddMember("ClientId", _ClientIdType)
-
-	ConfirmSignUpRequest_SecretHash = ConfirmSignUpRequest.AddMember("SecretHash", _SecretHashType)
-
-	ConfirmSignUpRequest_Username = ConfirmSignUpRequest.AddMember("Username", _UsernameType)
-
-	ConfirmSignUpRequest_ConfirmationCode = ConfirmSignUpRequest.AddMember("ConfirmationCode", _ConfirmationCodeType)
-
-	ConfirmSignUpRequest_ForceAliasCreation = ConfirmSignUpRequest.AddMember("ForceAliasCreation", _ForceAliasCreation)
-
-	ConfirmSignUpRequest_AnalyticsMetadata = ConfirmSignUpRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	ConfirmSignUpRequest_UserContextData = ConfirmSignUpRequest.AddMember("UserContextData", UserContextDataType)
-
-	ConfirmSignUpRequest_ClientMetadata = ConfirmSignUpRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	ConfirmSignUpRequest_Session = ConfirmSignUpRequest.AddMember("Session", _SessionType)
-
-	ConfirmSignUpResponse_Session = ConfirmSignUpResponse.AddMember("Session", _SessionType)
-
-	CreateGroupRequest_GroupName = CreateGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	CreateGroupRequest_UserPoolId = CreateGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateGroupRequest_Description = CreateGroupRequest.AddMember("Description", _DescriptionType)
-
-	CreateGroupRequest_RoleArn = CreateGroupRequest.AddMember("RoleArn", _ArnType)
-
-	CreateGroupRequest_Precedence = CreateGroupRequest.AddMember("Precedence", _PrecedenceType)
-
-	CreateGroupResponse_Group = CreateGroupResponse.AddMember("Group", GroupType)
-
-	CreateIdentityProviderRequest_UserPoolId = CreateIdentityProviderRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateIdentityProviderRequest_ProviderName = CreateIdentityProviderRequest.AddMember("ProviderName", _ProviderNameTypeV2)
-
-	CreateIdentityProviderRequest_ProviderType = CreateIdentityProviderRequest.AddMember("ProviderType", IdentityProviderTypeType)
-
-	CreateIdentityProviderRequest_ProviderDetails = CreateIdentityProviderRequest.AddMember("ProviderDetails", _ProviderDetailsType)
-
-	CreateIdentityProviderRequest_AttributeMapping = CreateIdentityProviderRequest.AddMember("AttributeMapping", _AttributeMappingType)
-
-	CreateIdentityProviderRequest_IdpIdentifiers = CreateIdentityProviderRequest.AddMember("IdpIdentifiers", _IdpIdentifiersListType)
-
-	CreateIdentityProviderResponse_IdentityProvider = CreateIdentityProviderResponse.AddMember("IdentityProvider", IdentityProviderType)
-
-	CreateManagedLoginBrandingRequest_UserPoolId = CreateManagedLoginBrandingRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateManagedLoginBrandingRequest_ClientId = CreateManagedLoginBrandingRequest.AddMember("ClientId", _ClientIdType)
-
-	CreateManagedLoginBrandingRequest_UseCognitoProvidedValues = CreateManagedLoginBrandingRequest.AddMember("UseCognitoProvidedValues", _BooleanType)
-
-	CreateManagedLoginBrandingRequest_Settings = CreateManagedLoginBrandingRequest.AddMember("Settings", _Document)
-
-	CreateManagedLoginBrandingRequest_Assets = CreateManagedLoginBrandingRequest.AddMember("Assets", _AssetListType)
-
-	CreateManagedLoginBrandingResponse_ManagedLoginBranding = CreateManagedLoginBrandingResponse.AddMember("ManagedLoginBranding", ManagedLoginBrandingType)
-
-	CreateResourceServerRequest_UserPoolId = CreateResourceServerRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateResourceServerRequest_Identifier = CreateResourceServerRequest.AddMember("Identifier", _ResourceServerIdentifierType)
-
-	CreateResourceServerRequest_Name = CreateResourceServerRequest.AddMember("Name", _ResourceServerNameType)
-
-	CreateResourceServerRequest_Scopes = CreateResourceServerRequest.AddMember("Scopes", _ResourceServerScopeListType)
-
-	CreateResourceServerResponse_ResourceServer = CreateResourceServerResponse.AddMember("ResourceServer", ResourceServerType)
-
-	CreateTermsRequest_UserPoolId = CreateTermsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateTermsRequest_ClientId = CreateTermsRequest.AddMember("ClientId", _ClientIdType)
-
-	CreateTermsRequest_TermsName = CreateTermsRequest.AddMember("TermsName", _TermsNameType)
-
-	CreateTermsRequest_TermsSource = CreateTermsRequest.AddMember("TermsSource", TermsSourceType)
-
-	CreateTermsRequest_Enforcement = CreateTermsRequest.AddMember("Enforcement", TermsEnforcementType)
-
-	CreateTermsRequest_Links = CreateTermsRequest.AddMember("Links", _LinksType)
-
-	CreateTermsResponse_Terms = CreateTermsResponse.AddMember("Terms", TermsType)
-
-	CreateUserImportJobRequest_JobName = CreateUserImportJobRequest.AddMember("JobName", _UserImportJobNameType)
-
-	CreateUserImportJobRequest_UserPoolId = CreateUserImportJobRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateUserImportJobRequest_CloudWatchLogsRoleArn = CreateUserImportJobRequest.AddMember("CloudWatchLogsRoleArn", _ArnType)
-
-	CreateUserImportJobRequest_PasswordHashingAlgorithm = CreateUserImportJobRequest.AddMember("PasswordHashingAlgorithm", PasswordHashingAlgorithmType)
-
-	CreateUserImportJobResponse_UserImportJob = CreateUserImportJobResponse.AddMember("UserImportJob", UserImportJobType)
-
-	CreateUserPoolClientRequest_UserPoolId = CreateUserPoolClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateUserPoolClientRequest_ClientName = CreateUserPoolClientRequest.AddMember("ClientName", _ClientNameType)
-
-	CreateUserPoolClientRequest_GenerateSecret = CreateUserPoolClientRequest.AddMember("GenerateSecret", _GenerateSecret)
-
-	CreateUserPoolClientRequest_ClientSecret = CreateUserPoolClientRequest.AddMember("ClientSecret", _ClientSecretType)
-
-	CreateUserPoolClientRequest_RefreshTokenValidity = CreateUserPoolClientRequest.AddMember("RefreshTokenValidity", _RefreshTokenValidityType)
-
-	CreateUserPoolClientRequest_AccessTokenValidity = CreateUserPoolClientRequest.AddMember("AccessTokenValidity", _AccessTokenValidityType)
-
-	CreateUserPoolClientRequest_IdTokenValidity = CreateUserPoolClientRequest.AddMember("IdTokenValidity", _IdTokenValidityType)
-
-	CreateUserPoolClientRequest_TokenValidityUnits = CreateUserPoolClientRequest.AddMember("TokenValidityUnits", TokenValidityUnitsType)
-
-	CreateUserPoolClientRequest_ReadAttributes = CreateUserPoolClientRequest.AddMember("ReadAttributes", _ClientPermissionListType)
-
-	CreateUserPoolClientRequest_WriteAttributes = CreateUserPoolClientRequest.AddMember("WriteAttributes", _ClientPermissionListType)
-
-	CreateUserPoolClientRequest_ExplicitAuthFlows = CreateUserPoolClientRequest.AddMember("ExplicitAuthFlows", _ExplicitAuthFlowsListType)
-
-	CreateUserPoolClientRequest_SupportedIdentityProviders = CreateUserPoolClientRequest.AddMember("SupportedIdentityProviders", _SupportedIdentityProvidersListType)
-
-	CreateUserPoolClientRequest_CallbackURLs = CreateUserPoolClientRequest.AddMember("CallbackURLs", _CallbackURLsListType)
-
-	CreateUserPoolClientRequest_LogoutURLs = CreateUserPoolClientRequest.AddMember("LogoutURLs", _LogoutURLsListType)
-
-	CreateUserPoolClientRequest_DefaultRedirectURI = CreateUserPoolClientRequest.AddMember("DefaultRedirectURI", _RedirectUrlType)
-
-	CreateUserPoolClientRequest_AllowedOAuthFlows = CreateUserPoolClientRequest.AddMember("AllowedOAuthFlows", _OAuthFlowsType)
-
-	CreateUserPoolClientRequest_AllowedOAuthScopes = CreateUserPoolClientRequest.AddMember("AllowedOAuthScopes", _ScopeListType)
-
-	CreateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient = CreateUserPoolClientRequest.AddMember("AllowedOAuthFlowsUserPoolClient", _BooleanType)
-
-	CreateUserPoolClientRequest_AnalyticsConfiguration = CreateUserPoolClientRequest.AddMember("AnalyticsConfiguration", AnalyticsConfigurationType)
-
-	CreateUserPoolClientRequest_PreventUserExistenceErrors = CreateUserPoolClientRequest.AddMember("PreventUserExistenceErrors", PreventUserExistenceErrorTypes)
-
-	CreateUserPoolClientRequest_EnableTokenRevocation = CreateUserPoolClientRequest.AddMember("EnableTokenRevocation", _WrappedBooleanType)
-
-	CreateUserPoolClientRequest_EnablePropagateAdditionalUserContextData = CreateUserPoolClientRequest.AddMember("EnablePropagateAdditionalUserContextData", _WrappedBooleanType)
-
-	CreateUserPoolClientRequest_AuthSessionValidity = CreateUserPoolClientRequest.AddMember("AuthSessionValidity", _AuthSessionValidityType)
-
-	CreateUserPoolClientRequest_RefreshTokenRotation = CreateUserPoolClientRequest.AddMember("RefreshTokenRotation", RefreshTokenRotationType)
-
-	CreateUserPoolClientResponse_UserPoolClient = CreateUserPoolClientResponse.AddMember("UserPoolClient", UserPoolClientType)
-
-	CreateUserPoolDomainRequest_Domain = CreateUserPoolDomainRequest.AddMember("Domain", _DomainType)
-
-	CreateUserPoolDomainRequest_UserPoolId = CreateUserPoolDomainRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateUserPoolDomainRequest_ManagedLoginVersion = CreateUserPoolDomainRequest.AddMember("ManagedLoginVersion", _WrappedIntegerType)
-
-	CreateUserPoolDomainRequest_CustomDomainConfig = CreateUserPoolDomainRequest.AddMember("CustomDomainConfig", CustomDomainConfigType)
-
-	CreateUserPoolDomainRequest_Routing = CreateUserPoolDomainRequest.AddMember("Routing", RoutingType)
-
-	CreateUserPoolDomainResponse_ManagedLoginVersion = CreateUserPoolDomainResponse.AddMember("ManagedLoginVersion", _WrappedIntegerType)
-
-	CreateUserPoolDomainResponse_CloudFrontDomain = CreateUserPoolDomainResponse.AddMember("CloudFrontDomain", _DomainType)
-
-	CreateUserPoolDomainResponse_Routing = CreateUserPoolDomainResponse.AddMember("Routing", RoutingType)
-
-	CreateUserPoolRequest_PoolName = CreateUserPoolRequest.AddMember("PoolName", _UserPoolNameType)
-
-	CreateUserPoolRequest_Policies = CreateUserPoolRequest.AddMember("Policies", UserPoolPolicyType)
-
-	CreateUserPoolRequest_DeletionProtection = CreateUserPoolRequest.AddMember("DeletionProtection", DeletionProtectionType)
-
-	CreateUserPoolRequest_LambdaConfig = CreateUserPoolRequest.AddMember("LambdaConfig", LambdaConfigType)
-
-	CreateUserPoolRequest_AutoVerifiedAttributes = CreateUserPoolRequest.AddMember("AutoVerifiedAttributes", _VerifiedAttributesListType)
-
-	CreateUserPoolRequest_AliasAttributes = CreateUserPoolRequest.AddMember("AliasAttributes", _AliasAttributesListType)
-
-	CreateUserPoolRequest_UsernameAttributes = CreateUserPoolRequest.AddMember("UsernameAttributes", _UsernameAttributesListType)
-
-	CreateUserPoolRequest_SmsVerificationMessage = CreateUserPoolRequest.AddMember("SmsVerificationMessage", _SmsVerificationMessageType)
-
-	CreateUserPoolRequest_EmailVerificationMessage = CreateUserPoolRequest.AddMember("EmailVerificationMessage", _EmailVerificationMessageType)
-
-	CreateUserPoolRequest_EmailVerificationSubject = CreateUserPoolRequest.AddMember("EmailVerificationSubject", _EmailVerificationSubjectType)
-
-	CreateUserPoolRequest_VerificationMessageTemplate = CreateUserPoolRequest.AddMember("VerificationMessageTemplate", VerificationMessageTemplateType)
-
-	CreateUserPoolRequest_SmsAuthenticationMessage = CreateUserPoolRequest.AddMember("SmsAuthenticationMessage", _SmsVerificationMessageType)
-
-	CreateUserPoolRequest_MfaConfiguration = CreateUserPoolRequest.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	CreateUserPoolRequest_UserAttributeUpdateSettings = CreateUserPoolRequest.AddMember("UserAttributeUpdateSettings", UserAttributeUpdateSettingsType)
-
-	CreateUserPoolRequest_DeviceConfiguration = CreateUserPoolRequest.AddMember("DeviceConfiguration", DeviceConfigurationType)
-
-	CreateUserPoolRequest_EmailConfiguration = CreateUserPoolRequest.AddMember("EmailConfiguration", EmailConfigurationType)
-
-	CreateUserPoolRequest_SmsConfiguration = CreateUserPoolRequest.AddMember("SmsConfiguration", SmsConfigurationType)
-
-	CreateUserPoolRequest_UserPoolTags = CreateUserPoolRequest.AddMember("UserPoolTags", _UserPoolTagsType)
-
-	CreateUserPoolRequest_AdminCreateUserConfig = CreateUserPoolRequest.AddMember("AdminCreateUserConfig", AdminCreateUserConfigType)
-
-	CreateUserPoolRequest_Schema = CreateUserPoolRequest.AddMember("Schema", _SchemaAttributesListType)
-
-	CreateUserPoolRequest_UserPoolAddOns = CreateUserPoolRequest.AddMember("UserPoolAddOns", UserPoolAddOnsType)
-
-	CreateUserPoolRequest_UsernameConfiguration = CreateUserPoolRequest.AddMember("UsernameConfiguration", UsernameConfigurationType)
-
-	CreateUserPoolRequest_AccountRecoverySetting = CreateUserPoolRequest.AddMember("AccountRecoverySetting", AccountRecoverySettingType)
-
-	CreateUserPoolRequest_UserPoolTier = CreateUserPoolRequest.AddMember("UserPoolTier", UserPoolTierType)
-
-	CreateUserPoolRequest_KeyConfiguration = CreateUserPoolRequest.AddMember("KeyConfiguration", KeyConfigurationType)
-
-	CreateUserPoolRequest_IssuerConfiguration = CreateUserPoolRequest.AddMember("IssuerConfiguration", IssuerConfigurationType)
-
-	CreateUserPoolResponse_UserPool = CreateUserPoolResponse.AddMember("UserPool", UserPoolType)
-
-	CreateUserPoolReplicaRequest_UserPoolId = CreateUserPoolReplicaRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	CreateUserPoolReplicaRequest_RegionName = CreateUserPoolReplicaRequest.AddMember("RegionName", _RegionNameType)
-
-	CreateUserPoolReplicaRequest_UserPoolTags = CreateUserPoolReplicaRequest.AddMember("UserPoolTags", _UserPoolTagsType)
-
-	CreateUserPoolReplicaResponse_UserPoolReplica = CreateUserPoolReplicaResponse.AddMember("UserPoolReplica", UserPoolReplicaType)
-
-	DeleteGroupRequest_GroupName = DeleteGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	DeleteGroupRequest_UserPoolId = DeleteGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteIdentityProviderRequest_UserPoolId = DeleteIdentityProviderRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteIdentityProviderRequest_ProviderName = DeleteIdentityProviderRequest.AddMember("ProviderName", _ProviderNameType)
-
-	DeleteManagedLoginBrandingRequest_ManagedLoginBrandingId = DeleteManagedLoginBrandingRequest.AddMember("ManagedLoginBrandingId", _ManagedLoginBrandingIdType)
-
-	DeleteManagedLoginBrandingRequest_UserPoolId = DeleteManagedLoginBrandingRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteResourceServerRequest_UserPoolId = DeleteResourceServerRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteResourceServerRequest_Identifier = DeleteResourceServerRequest.AddMember("Identifier", _ResourceServerIdentifierType)
-
-	DeleteTermsRequest_TermsId = DeleteTermsRequest.AddMember("TermsId", _TermsIdType)
-
-	DeleteTermsRequest_UserPoolId = DeleteTermsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserAttributesRequest_UserAttributeNames = DeleteUserAttributesRequest.AddMember("UserAttributeNames", _AttributeNameListType)
-
-	DeleteUserAttributesRequest_AccessToken = DeleteUserAttributesRequest.AddMember("AccessToken", _TokenModelType)
-
-	DeleteUserRequest_AccessToken = DeleteUserRequest.AddMember("AccessToken", _TokenModelType)
-
-	DeleteUserPoolClientRequest_UserPoolId = DeleteUserPoolClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserPoolClientRequest_ClientId = DeleteUserPoolClientRequest.AddMember("ClientId", _ClientIdType)
-
-	DeleteUserPoolClientSecretRequest_UserPoolId = DeleteUserPoolClientSecretRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserPoolClientSecretRequest_ClientId = DeleteUserPoolClientSecretRequest.AddMember("ClientId", _ClientIdType)
-
-	DeleteUserPoolClientSecretRequest_ClientSecretId = DeleteUserPoolClientSecretRequest.AddMember("ClientSecretId", _ClientSecretIdType)
-
-	DeleteUserPoolDomainRequest_Domain = DeleteUserPoolDomainRequest.AddMember("Domain", _DomainType)
-
-	DeleteUserPoolDomainRequest_UserPoolId = DeleteUserPoolDomainRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserPoolRequest_UserPoolId = DeleteUserPoolRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserPoolReplicaRequest_UserPoolId = DeleteUserPoolReplicaRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DeleteUserPoolReplicaRequest_RegionName = DeleteUserPoolReplicaRequest.AddMember("RegionName", _RegionNameType)
-
-	DeleteUserPoolReplicaResponse_UserPoolReplica = DeleteUserPoolReplicaResponse.AddMember("UserPoolReplica", UserPoolReplicaType)
-
-	DeleteWebAuthnCredentialRequest_AccessToken = DeleteWebAuthnCredentialRequest.AddMember("AccessToken", _TokenModelType)
-
-	DeleteWebAuthnCredentialRequest_CredentialId = DeleteWebAuthnCredentialRequest.AddMember("CredentialId", _StringType)
-
-	DescribeIdentityProviderRequest_UserPoolId = DescribeIdentityProviderRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeIdentityProviderRequest_ProviderName = DescribeIdentityProviderRequest.AddMember("ProviderName", _ProviderNameType)
-
-	DescribeIdentityProviderResponse_IdentityProvider = DescribeIdentityProviderResponse.AddMember("IdentityProvider", IdentityProviderType)
-
-	DescribeManagedLoginBrandingByClientRequest_UserPoolId = DescribeManagedLoginBrandingByClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeManagedLoginBrandingByClientRequest_ClientId = DescribeManagedLoginBrandingByClientRequest.AddMember("ClientId", _ClientIdType)
-
-	DescribeManagedLoginBrandingByClientRequest_ReturnMergedResources = DescribeManagedLoginBrandingByClientRequest.AddMember("ReturnMergedResources", _BooleanType)
-
-	DescribeManagedLoginBrandingByClientResponse_ManagedLoginBranding = DescribeManagedLoginBrandingByClientResponse.AddMember("ManagedLoginBranding", ManagedLoginBrandingType)
-
-	DescribeManagedLoginBrandingRequest_UserPoolId = DescribeManagedLoginBrandingRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeManagedLoginBrandingRequest_ManagedLoginBrandingId = DescribeManagedLoginBrandingRequest.AddMember("ManagedLoginBrandingId", _ManagedLoginBrandingIdType)
-
-	DescribeManagedLoginBrandingRequest_ReturnMergedResources = DescribeManagedLoginBrandingRequest.AddMember("ReturnMergedResources", _BooleanType)
-
-	DescribeManagedLoginBrandingResponse_ManagedLoginBranding = DescribeManagedLoginBrandingResponse.AddMember("ManagedLoginBranding", ManagedLoginBrandingType)
-
-	DescribeResourceServerRequest_UserPoolId = DescribeResourceServerRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeResourceServerRequest_Identifier = DescribeResourceServerRequest.AddMember("Identifier", _ResourceServerIdentifierType)
-
-	DescribeResourceServerResponse_ResourceServer = DescribeResourceServerResponse.AddMember("ResourceServer", ResourceServerType)
-
-	DescribeRiskConfigurationRequest_UserPoolId = DescribeRiskConfigurationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeRiskConfigurationRequest_ClientId = DescribeRiskConfigurationRequest.AddMember("ClientId", _ClientIdType)
-
-	DescribeRiskConfigurationResponse_RiskConfiguration = DescribeRiskConfigurationResponse.AddMember("RiskConfiguration", RiskConfigurationType)
-
-	DescribeTermsByClientRequest_ClientId = DescribeTermsByClientRequest.AddMember("ClientId", _ClientIdType)
-
-	DescribeTermsByClientRequest_UserPoolId = DescribeTermsByClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeTermsByClientRequest_TermsName = DescribeTermsByClientRequest.AddMember("TermsName", _TermsNameType)
-
-	DescribeTermsByClientResponse_Terms = DescribeTermsByClientResponse.AddMember("Terms", TermsType)
-
-	DescribeTermsRequest_TermsId = DescribeTermsRequest.AddMember("TermsId", _TermsIdType)
-
-	DescribeTermsRequest_UserPoolId = DescribeTermsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeTermsResponse_Terms = DescribeTermsResponse.AddMember("Terms", TermsType)
-
-	DescribeUserImportJobRequest_UserPoolId = DescribeUserImportJobRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeUserImportJobRequest_JobId = DescribeUserImportJobRequest.AddMember("JobId", _UserImportJobIdType)
-
-	DescribeUserImportJobResponse_UserImportJob = DescribeUserImportJobResponse.AddMember("UserImportJob", UserImportJobType)
-
-	DescribeUserPoolClientRequest_UserPoolId = DescribeUserPoolClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeUserPoolClientRequest_ClientId = DescribeUserPoolClientRequest.AddMember("ClientId", _ClientIdType)
-
-	DescribeUserPoolClientResponse_UserPoolClient = DescribeUserPoolClientResponse.AddMember("UserPoolClient", UserPoolClientType)
-
-	DescribeUserPoolDomainRequest_Domain = DescribeUserPoolDomainRequest.AddMember("Domain", _DomainType)
-
-	DescribeUserPoolDomainResponse_DomainDescription = DescribeUserPoolDomainResponse.AddMember("DomainDescription", DomainDescriptionType)
-
-	DescribeUserPoolRequest_UserPoolId = DescribeUserPoolRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	DescribeUserPoolResponse_UserPool = DescribeUserPoolResponse.AddMember("UserPool", UserPoolType)
-
-	ForgetDeviceRequest_AccessToken = ForgetDeviceRequest.AddMember("AccessToken", _TokenModelType)
-
-	ForgetDeviceRequest_DeviceKey = ForgetDeviceRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	ForgotPasswordRequest_ClientId = ForgotPasswordRequest.AddMember("ClientId", _ClientIdType)
-
-	ForgotPasswordRequest_SecretHash = ForgotPasswordRequest.AddMember("SecretHash", _SecretHashType)
-
-	ForgotPasswordRequest_UserContextData = ForgotPasswordRequest.AddMember("UserContextData", UserContextDataType)
-
-	ForgotPasswordRequest_Username = ForgotPasswordRequest.AddMember("Username", _UsernameType)
-
-	ForgotPasswordRequest_AnalyticsMetadata = ForgotPasswordRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	ForgotPasswordRequest_ClientMetadata = ForgotPasswordRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	ForgotPasswordResponse_CodeDeliveryDetails = ForgotPasswordResponse.AddMember("CodeDeliveryDetails", CodeDeliveryDetailsType)
-
-	GetClientTokenRequest_ClientId = GetClientTokenRequest.AddMember("ClientId", _ClientIdType)
-
-	GetClientTokenRequest_Secret = GetClientTokenRequest.AddMember("Secret", _ClientSecretType)
-
-	GetClientTokenRequest_Scopes = GetClientTokenRequest.AddMember("Scopes", _ScopeListType)
-
-	GetClientTokenRequest_ClientMetadata = GetClientTokenRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	GetClientTokenResponse_ClientAuthenticationResult = GetClientTokenResponse.AddMember("ClientAuthenticationResult", ClientAuthenticationResultType)
-
-	GetCSVHeaderRequest_UserPoolId = GetCSVHeaderRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetCSVHeaderResponse_UserPoolId = GetCSVHeaderResponse.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetCSVHeaderResponse_CSVHeader = GetCSVHeaderResponse.AddMember("CSVHeader", _ListOfStringTypes)
-
-	GetDeviceRequest_DeviceKey = GetDeviceRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	GetDeviceRequest_AccessToken = GetDeviceRequest.AddMember("AccessToken", _TokenModelType)
-
-	GetDeviceResponse_Device = GetDeviceResponse.AddMember("Device", DeviceType)
-
-	GetGroupRequest_GroupName = GetGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	GetGroupRequest_UserPoolId = GetGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetGroupResponse_Group = GetGroupResponse.AddMember("Group", GroupType)
-
-	GetIdentityProviderByIdentifierRequest_UserPoolId = GetIdentityProviderByIdentifierRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetIdentityProviderByIdentifierRequest_IdpIdentifier = GetIdentityProviderByIdentifierRequest.AddMember("IdpIdentifier", _IdpIdentifierType)
-
-	GetIdentityProviderByIdentifierResponse_IdentityProvider = GetIdentityProviderByIdentifierResponse.AddMember("IdentityProvider", IdentityProviderType)
-
-	GetLogDeliveryConfigurationRequest_UserPoolId = GetLogDeliveryConfigurationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetLogDeliveryConfigurationResponse_LogDeliveryConfiguration = GetLogDeliveryConfigurationResponse.AddMember("LogDeliveryConfiguration", LogDeliveryConfigurationType)
-
-	GetProvisionedLimitRequest_LimitDefinition = GetProvisionedLimitRequest.AddMember("LimitDefinition", LimitDefinitionType)
-
-	GetProvisionedLimitResponse_Limit = GetProvisionedLimitResponse.AddMember("Limit", LimitType)
-
-	GetSigningCertificateRequest_UserPoolId = GetSigningCertificateRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetSigningCertificateResponse_Certificate = GetSigningCertificateResponse.AddMember("Certificate", _StringType)
-
-	GetTokensFromRefreshTokenRequest_RefreshToken = GetTokensFromRefreshTokenRequest.AddMember("RefreshToken", _TokenModelType)
-
-	GetTokensFromRefreshTokenRequest_ClientId = GetTokensFromRefreshTokenRequest.AddMember("ClientId", _ClientIdType)
-
-	GetTokensFromRefreshTokenRequest_ClientSecret = GetTokensFromRefreshTokenRequest.AddMember("ClientSecret", _ClientSecretType)
-
-	GetTokensFromRefreshTokenRequest_DeviceKey = GetTokensFromRefreshTokenRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	GetTokensFromRefreshTokenRequest_ClientMetadata = GetTokensFromRefreshTokenRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	GetTokensFromRefreshTokenResponse_AuthenticationResult = GetTokensFromRefreshTokenResponse.AddMember("AuthenticationResult", AuthenticationResultType)
-
-	GetUICustomizationRequest_UserPoolId = GetUICustomizationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetUICustomizationRequest_ClientId = GetUICustomizationRequest.AddMember("ClientId", _ClientIdType)
-
-	GetUICustomizationResponse_UICustomization = GetUICustomizationResponse.AddMember("UICustomization", UICustomizationType)
-
-	GetUserAttributeVerificationCodeRequest_AccessToken = GetUserAttributeVerificationCodeRequest.AddMember("AccessToken", _TokenModelType)
-
-	GetUserAttributeVerificationCodeRequest_AttributeName = GetUserAttributeVerificationCodeRequest.AddMember("AttributeName", _AttributeNameType)
-
-	GetUserAttributeVerificationCodeRequest_ClientMetadata = GetUserAttributeVerificationCodeRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	GetUserAttributeVerificationCodeResponse_CodeDeliveryDetails = GetUserAttributeVerificationCodeResponse.AddMember("CodeDeliveryDetails", CodeDeliveryDetailsType)
-
-	GetUserAuthFactorsRequest_AccessToken = GetUserAuthFactorsRequest.AddMember("AccessToken", _TokenModelType)
-
-	GetUserAuthFactorsResponse_Username = GetUserAuthFactorsResponse.AddMember("Username", _UsernameType)
-
-	GetUserAuthFactorsResponse_PreferredMfaSetting = GetUserAuthFactorsResponse.AddMember("PreferredMfaSetting", _StringType)
-
-	GetUserAuthFactorsResponse_UserMFASettingList = GetUserAuthFactorsResponse.AddMember("UserMFASettingList", _UserMFASettingListType)
-
-	GetUserAuthFactorsResponse_ConfiguredUserAuthFactors = GetUserAuthFactorsResponse.AddMember("ConfiguredUserAuthFactors", _ConfiguredUserAuthFactorsListType)
-
-	GetUserRequest_AccessToken = GetUserRequest.AddMember("AccessToken", _TokenModelType)
-
-	GetUserResponse_Username = GetUserResponse.AddMember("Username", _UsernameType)
-
-	GetUserResponse_UserAttributes = GetUserResponse.AddMember("UserAttributes", _AttributeListType)
-
-	GetUserResponse_MFAOptions = GetUserResponse.AddMember("MFAOptions", _MFAOptionListType)
-
-	GetUserResponse_PreferredMfaSetting = GetUserResponse.AddMember("PreferredMfaSetting", _StringType)
-
-	GetUserResponse_UserMFASettingList = GetUserResponse.AddMember("UserMFASettingList", _UserMFASettingListType)
-
-	GetUserPoolMfaConfigRequest_UserPoolId = GetUserPoolMfaConfigRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	GetUserPoolMfaConfigResponse_SmsMfaConfiguration = GetUserPoolMfaConfigResponse.AddMember("SmsMfaConfiguration", SmsMfaConfigType)
-
-	GetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration = GetUserPoolMfaConfigResponse.AddMember("SoftwareTokenMfaConfiguration", SoftwareTokenMfaConfigType)
-
-	GetUserPoolMfaConfigResponse_EmailMfaConfiguration = GetUserPoolMfaConfigResponse.AddMember("EmailMfaConfiguration", EmailMfaConfigType)
-
-	GetUserPoolMfaConfigResponse_MfaConfiguration = GetUserPoolMfaConfigResponse.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	GetUserPoolMfaConfigResponse_WebAuthnConfiguration = GetUserPoolMfaConfigResponse.AddMember("WebAuthnConfiguration", WebAuthnConfigurationType)
-
-	GlobalSignOutRequest_AccessToken = GlobalSignOutRequest.AddMember("AccessToken", _TokenModelType)
-
-	InitiateAuthRequest_AuthFlow = InitiateAuthRequest.AddMember("AuthFlow", AuthFlowType)
-
-	InitiateAuthRequest_AuthParameters = InitiateAuthRequest.AddMember("AuthParameters", _AuthParametersType)
-
-	InitiateAuthRequest_ClientMetadata = InitiateAuthRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	InitiateAuthRequest_ClientId = InitiateAuthRequest.AddMember("ClientId", _ClientIdType)
-
-	InitiateAuthRequest_AnalyticsMetadata = InitiateAuthRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	InitiateAuthRequest_UserContextData = InitiateAuthRequest.AddMember("UserContextData", UserContextDataType)
-
-	InitiateAuthRequest_Session = InitiateAuthRequest.AddMember("Session", _SessionType)
-
-	InitiateAuthResponse_ChallengeName = InitiateAuthResponse.AddMember("ChallengeName", ChallengeNameType)
-
-	InitiateAuthResponse_Session = InitiateAuthResponse.AddMember("Session", _SessionType)
-
-	InitiateAuthResponse_ChallengeParameters = InitiateAuthResponse.AddMember("ChallengeParameters", _ChallengeParametersType)
-
-	InitiateAuthResponse_AuthenticationResult = InitiateAuthResponse.AddMember("AuthenticationResult", AuthenticationResultType)
-
-	InitiateAuthResponse_AvailableChallenges = InitiateAuthResponse.AddMember("AvailableChallenges", _AvailableChallengeListType)
-
-	ListDevicesRequest_AccessToken = ListDevicesRequest.AddMember("AccessToken", _TokenModelType)
-
-	ListDevicesRequest_Limit = ListDevicesRequest.AddMember("Limit", _QueryLimitType)
-
-	ListDevicesRequest_PaginationToken = ListDevicesRequest.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	ListDevicesResponse_Devices = ListDevicesResponse.AddMember("Devices", _DeviceListType)
-
-	ListDevicesResponse_PaginationToken = ListDevicesResponse.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	ListGroupsRequest_UserPoolId = ListGroupsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListGroupsRequest_Limit = ListGroupsRequest.AddMember("Limit", _QueryLimitType)
-
-	ListGroupsRequest_NextToken = ListGroupsRequest.AddMember("NextToken", _PaginationKey)
-
-	ListGroupsResponse_Groups = ListGroupsResponse.AddMember("Groups", _GroupListType)
-
-	ListGroupsResponse_NextToken = ListGroupsResponse.AddMember("NextToken", _PaginationKey)
-
-	ListIdentityProvidersRequest_UserPoolId = ListIdentityProvidersRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListIdentityProvidersRequest_MaxResults = ListIdentityProvidersRequest.AddMember("MaxResults", _ListProvidersLimitType)
-
-	ListIdentityProvidersRequest_NextToken = ListIdentityProvidersRequest.AddMember("NextToken", _PaginationKeyType)
-
-	ListIdentityProvidersResponse_Providers = ListIdentityProvidersResponse.AddMember("Providers", _ProvidersListType)
-
-	ListIdentityProvidersResponse_NextToken = ListIdentityProvidersResponse.AddMember("NextToken", _PaginationKeyType)
-
-	ListResourceServersRequest_UserPoolId = ListResourceServersRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListResourceServersRequest_MaxResults = ListResourceServersRequest.AddMember("MaxResults", _ListResourceServersLimitType)
-
-	ListResourceServersRequest_NextToken = ListResourceServersRequest.AddMember("NextToken", _PaginationKeyType)
-
-	ListResourceServersResponse_ResourceServers = ListResourceServersResponse.AddMember("ResourceServers", _ResourceServersListType)
-
-	ListResourceServersResponse_NextToken = ListResourceServersResponse.AddMember("NextToken", _PaginationKeyType)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ArnType)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _UserPoolTagsType)
-
-	ListTermsRequest_UserPoolId = ListTermsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListTermsRequest_MaxResults = ListTermsRequest.AddMember("MaxResults", _ListTermsRequestMaxResultsInteger)
-
-	ListTermsRequest_NextToken = ListTermsRequest.AddMember("NextToken", _StringType)
-
-	ListTermsResponse_Terms = ListTermsResponse.AddMember("Terms", _TermsDescriptionListType)
-
-	ListTermsResponse_NextToken = ListTermsResponse.AddMember("NextToken", _StringType)
-
-	ListUserImportJobsRequest_UserPoolId = ListUserImportJobsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUserImportJobsRequest_MaxResults = ListUserImportJobsRequest.AddMember("MaxResults", _PoolQueryLimitType)
-
-	ListUserImportJobsRequest_PaginationToken = ListUserImportJobsRequest.AddMember("PaginationToken", _PaginationKeyType)
-
-	ListUserImportJobsResponse_UserImportJobs = ListUserImportJobsResponse.AddMember("UserImportJobs", _UserImportJobsListType)
-
-	ListUserImportJobsResponse_PaginationToken = ListUserImportJobsResponse.AddMember("PaginationToken", _PaginationKeyType)
-
-	ListUserPoolClientSecretsRequest_UserPoolId = ListUserPoolClientSecretsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUserPoolClientSecretsRequest_ClientId = ListUserPoolClientSecretsRequest.AddMember("ClientId", _ClientIdType)
-
-	ListUserPoolClientSecretsRequest_NextToken = ListUserPoolClientSecretsRequest.AddMember("NextToken", _PaginationKey)
-
-	ListUserPoolClientSecretsResponse_ClientSecrets = ListUserPoolClientSecretsResponse.AddMember("ClientSecrets", _ClientSecretDescriptorListType)
-
-	ListUserPoolClientSecretsResponse_NextToken = ListUserPoolClientSecretsResponse.AddMember("NextToken", _PaginationKey)
-
-	ListUserPoolClientsRequest_UserPoolId = ListUserPoolClientsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUserPoolClientsRequest_MaxResults = ListUserPoolClientsRequest.AddMember("MaxResults", _QueryLimit)
-
-	ListUserPoolClientsRequest_NextToken = ListUserPoolClientsRequest.AddMember("NextToken", _PaginationKey)
-
-	ListUserPoolClientsResponse_UserPoolClients = ListUserPoolClientsResponse.AddMember("UserPoolClients", _UserPoolClientListType)
-
-	ListUserPoolClientsResponse_NextToken = ListUserPoolClientsResponse.AddMember("NextToken", _PaginationKey)
-
-	ListUserPoolReplicasRequest_UserPoolId = ListUserPoolReplicasRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUserPoolReplicasRequest_NextToken = ListUserPoolReplicasRequest.AddMember("NextToken", _PaginationKeyType)
-
-	ListUserPoolReplicasResponse_UserPoolReplicas = ListUserPoolReplicasResponse.AddMember("UserPoolReplicas", _UserPoolReplicaListType)
-
-	ListUserPoolReplicasResponse_NextToken = ListUserPoolReplicasResponse.AddMember("NextToken", _PaginationKeyType)
-
-	ListUserPoolsRequest_NextToken = ListUserPoolsRequest.AddMember("NextToken", _PaginationKeyType)
-
-	ListUserPoolsRequest_MaxResults = ListUserPoolsRequest.AddMember("MaxResults", _PoolQueryLimitType)
-
-	ListUserPoolsResponse_UserPools = ListUserPoolsResponse.AddMember("UserPools", _UserPoolListType)
-
-	ListUserPoolsResponse_NextToken = ListUserPoolsResponse.AddMember("NextToken", _PaginationKeyType)
-
-	ListUsersInGroupRequest_UserPoolId = ListUsersInGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUsersInGroupRequest_GroupName = ListUsersInGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	ListUsersInGroupRequest_Limit = ListUsersInGroupRequest.AddMember("Limit", _QueryLimitType)
-
-	ListUsersInGroupRequest_NextToken = ListUsersInGroupRequest.AddMember("NextToken", _PaginationKey)
-
-	ListUsersInGroupResponse_Users = ListUsersInGroupResponse.AddMember("Users", _UsersListType)
-
-	ListUsersInGroupResponse_NextToken = ListUsersInGroupResponse.AddMember("NextToken", _PaginationKey)
-
-	ListUsersRequest_UserPoolId = ListUsersRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	ListUsersRequest_AttributesToGet = ListUsersRequest.AddMember("AttributesToGet", _SearchedAttributeNamesListType)
-
-	ListUsersRequest_Limit = ListUsersRequest.AddMember("Limit", _QueryLimitType)
-
-	ListUsersRequest_PaginationToken = ListUsersRequest.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	ListUsersRequest_Filter = ListUsersRequest.AddMember("Filter", _UserFilterType)
-
-	ListUsersResponse_Users = ListUsersResponse.AddMember("Users", _UsersListType)
-
-	ListUsersResponse_PaginationToken = ListUsersResponse.AddMember("PaginationToken", _SearchPaginationTokenType)
-
-	ListWebAuthnCredentialsRequest_AccessToken = ListWebAuthnCredentialsRequest.AddMember("AccessToken", _TokenModelType)
-
-	ListWebAuthnCredentialsRequest_NextToken = ListWebAuthnCredentialsRequest.AddMember("NextToken", _PaginationKey)
-
-	ListWebAuthnCredentialsRequest_MaxResults = ListWebAuthnCredentialsRequest.AddMember("MaxResults", _WebAuthnCredentialsQueryLimitType)
-
-	ListWebAuthnCredentialsResponse_Credentials = ListWebAuthnCredentialsResponse.AddMember("Credentials", _WebAuthnCredentialDescriptionListType)
-
-	ListWebAuthnCredentialsResponse_NextToken = ListWebAuthnCredentialsResponse.AddMember("NextToken", _PaginationKey)
-
-	ResendConfirmationCodeRequest_ClientId = ResendConfirmationCodeRequest.AddMember("ClientId", _ClientIdType)
-
-	ResendConfirmationCodeRequest_SecretHash = ResendConfirmationCodeRequest.AddMember("SecretHash", _SecretHashType)
-
-	ResendConfirmationCodeRequest_UserContextData = ResendConfirmationCodeRequest.AddMember("UserContextData", UserContextDataType)
-
-	ResendConfirmationCodeRequest_Username = ResendConfirmationCodeRequest.AddMember("Username", _UsernameType)
-
-	ResendConfirmationCodeRequest_AnalyticsMetadata = ResendConfirmationCodeRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	ResendConfirmationCodeRequest_ClientMetadata = ResendConfirmationCodeRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	ResendConfirmationCodeResponse_CodeDeliveryDetails = ResendConfirmationCodeResponse.AddMember("CodeDeliveryDetails", CodeDeliveryDetailsType)
-
-	RespondToAuthChallengeRequest_ClientId = RespondToAuthChallengeRequest.AddMember("ClientId", _ClientIdType)
-
-	RespondToAuthChallengeRequest_ChallengeName = RespondToAuthChallengeRequest.AddMember("ChallengeName", ChallengeNameType)
-
-	RespondToAuthChallengeRequest_Session = RespondToAuthChallengeRequest.AddMember("Session", _SessionType)
-
-	RespondToAuthChallengeRequest_ChallengeResponses = RespondToAuthChallengeRequest.AddMember("ChallengeResponses", _ChallengeResponsesType)
-
-	RespondToAuthChallengeRequest_AnalyticsMetadata = RespondToAuthChallengeRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	RespondToAuthChallengeRequest_UserContextData = RespondToAuthChallengeRequest.AddMember("UserContextData", UserContextDataType)
-
-	RespondToAuthChallengeRequest_ClientMetadata = RespondToAuthChallengeRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	RespondToAuthChallengeResponse_ChallengeName = RespondToAuthChallengeResponse.AddMember("ChallengeName", ChallengeNameType)
-
-	RespondToAuthChallengeResponse_Session = RespondToAuthChallengeResponse.AddMember("Session", _SessionType)
-
-	RespondToAuthChallengeResponse_ChallengeParameters = RespondToAuthChallengeResponse.AddMember("ChallengeParameters", _ChallengeParametersType)
-
-	RespondToAuthChallengeResponse_AuthenticationResult = RespondToAuthChallengeResponse.AddMember("AuthenticationResult", AuthenticationResultType)
-
-	RevokeTokenRequest_Token = RevokeTokenRequest.AddMember("Token", _TokenModelType)
-
-	RevokeTokenRequest_ClientId = RevokeTokenRequest.AddMember("ClientId", _ClientIdType)
-
-	RevokeTokenRequest_ClientSecret = RevokeTokenRequest.AddMember("ClientSecret", _ClientSecretType)
-
-	SetLogDeliveryConfigurationRequest_UserPoolId = SetLogDeliveryConfigurationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	SetLogDeliveryConfigurationRequest_LogConfigurations = SetLogDeliveryConfigurationRequest.AddMember("LogConfigurations", _LogConfigurationListType)
-
-	SetLogDeliveryConfigurationResponse_LogDeliveryConfiguration = SetLogDeliveryConfigurationResponse.AddMember("LogDeliveryConfiguration", LogDeliveryConfigurationType)
-
-	SetRiskConfigurationRequest_UserPoolId = SetRiskConfigurationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	SetRiskConfigurationRequest_ClientId = SetRiskConfigurationRequest.AddMember("ClientId", _ClientIdType)
-
-	SetRiskConfigurationRequest_CompromisedCredentialsRiskConfiguration = SetRiskConfigurationRequest.AddMember("CompromisedCredentialsRiskConfiguration", CompromisedCredentialsRiskConfigurationType)
-
-	SetRiskConfigurationRequest_AccountTakeoverRiskConfiguration = SetRiskConfigurationRequest.AddMember("AccountTakeoverRiskConfiguration", AccountTakeoverRiskConfigurationType)
-
-	SetRiskConfigurationRequest_RiskExceptionConfiguration = SetRiskConfigurationRequest.AddMember("RiskExceptionConfiguration", RiskExceptionConfigurationType)
-
-	SetRiskConfigurationResponse_RiskConfiguration = SetRiskConfigurationResponse.AddMember("RiskConfiguration", RiskConfigurationType)
-
-	SetUICustomizationRequest_UserPoolId = SetUICustomizationRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	SetUICustomizationRequest_ClientId = SetUICustomizationRequest.AddMember("ClientId", _ClientIdType)
-
-	SetUICustomizationRequest_CSS = SetUICustomizationRequest.AddMember("CSS", _CSSType)
-
-	SetUICustomizationRequest_ImageFile = SetUICustomizationRequest.AddMember("ImageFile", _ImageFileType)
-
-	SetUICustomizationResponse_UICustomization = SetUICustomizationResponse.AddMember("UICustomization", UICustomizationType)
-
-	SetUserMFAPreferenceRequest_SMSMfaSettings = SetUserMFAPreferenceRequest.AddMember("SMSMfaSettings", SMSMfaSettingsType)
-
-	SetUserMFAPreferenceRequest_SoftwareTokenMfaSettings = SetUserMFAPreferenceRequest.AddMember("SoftwareTokenMfaSettings", SoftwareTokenMfaSettingsType)
-
-	SetUserMFAPreferenceRequest_EmailMfaSettings = SetUserMFAPreferenceRequest.AddMember("EmailMfaSettings", EmailMfaSettingsType)
-
-	SetUserMFAPreferenceRequest_WebAuthnMfaSettings = SetUserMFAPreferenceRequest.AddMember("WebAuthnMfaSettings", WebAuthnMfaSettingsType)
-
-	SetUserMFAPreferenceRequest_AccessToken = SetUserMFAPreferenceRequest.AddMember("AccessToken", _TokenModelType)
-
-	SetUserPoolMfaConfigRequest_UserPoolId = SetUserPoolMfaConfigRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	SetUserPoolMfaConfigRequest_SmsMfaConfiguration = SetUserPoolMfaConfigRequest.AddMember("SmsMfaConfiguration", SmsMfaConfigType)
-
-	SetUserPoolMfaConfigRequest_SoftwareTokenMfaConfiguration = SetUserPoolMfaConfigRequest.AddMember("SoftwareTokenMfaConfiguration", SoftwareTokenMfaConfigType)
-
-	SetUserPoolMfaConfigRequest_EmailMfaConfiguration = SetUserPoolMfaConfigRequest.AddMember("EmailMfaConfiguration", EmailMfaConfigType)
-
-	SetUserPoolMfaConfigRequest_MfaConfiguration = SetUserPoolMfaConfigRequest.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	SetUserPoolMfaConfigRequest_WebAuthnConfiguration = SetUserPoolMfaConfigRequest.AddMember("WebAuthnConfiguration", WebAuthnConfigurationType)
-
-	SetUserPoolMfaConfigResponse_SmsMfaConfiguration = SetUserPoolMfaConfigResponse.AddMember("SmsMfaConfiguration", SmsMfaConfigType)
-
-	SetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration = SetUserPoolMfaConfigResponse.AddMember("SoftwareTokenMfaConfiguration", SoftwareTokenMfaConfigType)
-
-	SetUserPoolMfaConfigResponse_EmailMfaConfiguration = SetUserPoolMfaConfigResponse.AddMember("EmailMfaConfiguration", EmailMfaConfigType)
-
-	SetUserPoolMfaConfigResponse_MfaConfiguration = SetUserPoolMfaConfigResponse.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	SetUserPoolMfaConfigResponse_WebAuthnConfiguration = SetUserPoolMfaConfigResponse.AddMember("WebAuthnConfiguration", WebAuthnConfigurationType)
-
-	SetUserSettingsRequest_AccessToken = SetUserSettingsRequest.AddMember("AccessToken", _TokenModelType)
-
-	SetUserSettingsRequest_MFAOptions = SetUserSettingsRequest.AddMember("MFAOptions", _MFAOptionListType)
-
-	SignUpRequest_ClientId = SignUpRequest.AddMember("ClientId", _ClientIdType)
-
-	SignUpRequest_SecretHash = SignUpRequest.AddMember("SecretHash", _SecretHashType)
-
-	SignUpRequest_Username = SignUpRequest.AddMember("Username", _UsernameType)
-
-	SignUpRequest_Password = SignUpRequest.AddMember("Password", _PasswordType)
-
-	SignUpRequest_UserAttributes = SignUpRequest.AddMember("UserAttributes", _AttributeListType)
-
-	SignUpRequest_ValidationData = SignUpRequest.AddMember("ValidationData", _AttributeListType)
-
-	SignUpRequest_AnalyticsMetadata = SignUpRequest.AddMember("AnalyticsMetadata", AnalyticsMetadataType)
-
-	SignUpRequest_UserContextData = SignUpRequest.AddMember("UserContextData", UserContextDataType)
-
-	SignUpRequest_ClientMetadata = SignUpRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	SignUpResponse_UserConfirmed = SignUpResponse.AddMember("UserConfirmed", _BooleanType)
-
-	SignUpResponse_CodeDeliveryDetails = SignUpResponse.AddMember("CodeDeliveryDetails", CodeDeliveryDetailsType)
-
-	SignUpResponse_UserSub = SignUpResponse.AddMember("UserSub", _StringType)
-
-	SignUpResponse_Session = SignUpResponse.AddMember("Session", _SessionType)
-
-	StartUserImportJobRequest_UserPoolId = StartUserImportJobRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	StartUserImportJobRequest_JobId = StartUserImportJobRequest.AddMember("JobId", _UserImportJobIdType)
-
-	StartUserImportJobResponse_UserImportJob = StartUserImportJobResponse.AddMember("UserImportJob", UserImportJobType)
-
-	StartWebAuthnRegistrationRequest_AccessToken = StartWebAuthnRegistrationRequest.AddMember("AccessToken", _TokenModelType)
-
-	StartWebAuthnRegistrationResponse_CredentialCreationOptions = StartWebAuthnRegistrationResponse.AddMember("CredentialCreationOptions", _Document)
-
-	StopUserImportJobRequest_UserPoolId = StopUserImportJobRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	StopUserImportJobRequest_JobId = StopUserImportJobRequest.AddMember("JobId", _UserImportJobIdType)
-
-	StopUserImportJobResponse_UserImportJob = StopUserImportJobResponse.AddMember("UserImportJob", UserImportJobType)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ArnType)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _UserPoolTagsType)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ArnType)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _UserPoolTagsListType)
-
-	UpdateAuthEventFeedbackRequest_UserPoolId = UpdateAuthEventFeedbackRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateAuthEventFeedbackRequest_Username = UpdateAuthEventFeedbackRequest.AddMember("Username", _UsernameType)
-
-	UpdateAuthEventFeedbackRequest_EventId = UpdateAuthEventFeedbackRequest.AddMember("EventId", _EventIdType)
-
-	UpdateAuthEventFeedbackRequest_FeedbackToken = UpdateAuthEventFeedbackRequest.AddMember("FeedbackToken", _TokenModelType)
-
-	UpdateAuthEventFeedbackRequest_FeedbackValue = UpdateAuthEventFeedbackRequest.AddMember("FeedbackValue", FeedbackValueType)
-
-	UpdateDeviceStatusRequest_AccessToken = UpdateDeviceStatusRequest.AddMember("AccessToken", _TokenModelType)
-
-	UpdateDeviceStatusRequest_DeviceKey = UpdateDeviceStatusRequest.AddMember("DeviceKey", _DeviceKeyType)
-
-	UpdateDeviceStatusRequest_DeviceRememberedStatus = UpdateDeviceStatusRequest.AddMember("DeviceRememberedStatus", DeviceRememberedStatusType)
-
-	UpdateGroupRequest_GroupName = UpdateGroupRequest.AddMember("GroupName", _GroupNameType)
-
-	UpdateGroupRequest_UserPoolId = UpdateGroupRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateGroupRequest_Description = UpdateGroupRequest.AddMember("Description", _DescriptionType)
-
-	UpdateGroupRequest_RoleArn = UpdateGroupRequest.AddMember("RoleArn", _ArnType)
-
-	UpdateGroupRequest_Precedence = UpdateGroupRequest.AddMember("Precedence", _PrecedenceType)
-
-	UpdateGroupResponse_Group = UpdateGroupResponse.AddMember("Group", GroupType)
-
-	UpdateIdentityProviderRequest_UserPoolId = UpdateIdentityProviderRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateIdentityProviderRequest_ProviderName = UpdateIdentityProviderRequest.AddMember("ProviderName", _ProviderNameType)
-
-	UpdateIdentityProviderRequest_ProviderDetails = UpdateIdentityProviderRequest.AddMember("ProviderDetails", _ProviderDetailsType)
-
-	UpdateIdentityProviderRequest_AttributeMapping = UpdateIdentityProviderRequest.AddMember("AttributeMapping", _AttributeMappingType)
-
-	UpdateIdentityProviderRequest_IdpIdentifiers = UpdateIdentityProviderRequest.AddMember("IdpIdentifiers", _IdpIdentifiersListType)
-
-	UpdateIdentityProviderResponse_IdentityProvider = UpdateIdentityProviderResponse.AddMember("IdentityProvider", IdentityProviderType)
-
-	UpdateManagedLoginBrandingRequest_UserPoolId = UpdateManagedLoginBrandingRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateManagedLoginBrandingRequest_ManagedLoginBrandingId = UpdateManagedLoginBrandingRequest.AddMember("ManagedLoginBrandingId", _ManagedLoginBrandingIdType)
-
-	UpdateManagedLoginBrandingRequest_UseCognitoProvidedValues = UpdateManagedLoginBrandingRequest.AddMember("UseCognitoProvidedValues", _BooleanType)
-
-	UpdateManagedLoginBrandingRequest_Settings = UpdateManagedLoginBrandingRequest.AddMember("Settings", _Document)
-
-	UpdateManagedLoginBrandingRequest_Assets = UpdateManagedLoginBrandingRequest.AddMember("Assets", _AssetListType)
-
-	UpdateManagedLoginBrandingResponse_ManagedLoginBranding = UpdateManagedLoginBrandingResponse.AddMember("ManagedLoginBranding", ManagedLoginBrandingType)
-
-	UpdateProvisionedLimitRequest_LimitDefinition = UpdateProvisionedLimitRequest.AddMember("LimitDefinition", LimitDefinitionType)
-
-	UpdateProvisionedLimitRequest_RequestedLimitValue = UpdateProvisionedLimitRequest.AddMember("RequestedLimitValue", _IntegerType)
-
-	UpdateProvisionedLimitResponse_Limit = UpdateProvisionedLimitResponse.AddMember("Limit", LimitType)
-
-	UpdateResourceServerRequest_UserPoolId = UpdateResourceServerRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateResourceServerRequest_Identifier = UpdateResourceServerRequest.AddMember("Identifier", _ResourceServerIdentifierType)
-
-	UpdateResourceServerRequest_Name = UpdateResourceServerRequest.AddMember("Name", _ResourceServerNameType)
-
-	UpdateResourceServerRequest_Scopes = UpdateResourceServerRequest.AddMember("Scopes", _ResourceServerScopeListType)
-
-	UpdateResourceServerResponse_ResourceServer = UpdateResourceServerResponse.AddMember("ResourceServer", ResourceServerType)
-
-	UpdateTermsRequest_TermsId = UpdateTermsRequest.AddMember("TermsId", _TermsIdType)
-
-	UpdateTermsRequest_UserPoolId = UpdateTermsRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateTermsRequest_TermsName = UpdateTermsRequest.AddMember("TermsName", _TermsNameType)
-
-	UpdateTermsRequest_TermsSource = UpdateTermsRequest.AddMember("TermsSource", TermsSourceType)
-
-	UpdateTermsRequest_Enforcement = UpdateTermsRequest.AddMember("Enforcement", TermsEnforcementType)
-
-	UpdateTermsRequest_Links = UpdateTermsRequest.AddMember("Links", _LinksType)
-
-	UpdateTermsResponse_Terms = UpdateTermsResponse.AddMember("Terms", TermsType)
-
-	UpdateUserAttributesRequest_UserAttributes = UpdateUserAttributesRequest.AddMember("UserAttributes", _AttributeListType)
-
-	UpdateUserAttributesRequest_AccessToken = UpdateUserAttributesRequest.AddMember("AccessToken", _TokenModelType)
-
-	UpdateUserAttributesRequest_ClientMetadata = UpdateUserAttributesRequest.AddMember("ClientMetadata", _ClientMetadataType)
-
-	UpdateUserAttributesResponse_CodeDeliveryDetailsList = UpdateUserAttributesResponse.AddMember("CodeDeliveryDetailsList", _CodeDeliveryDetailsListType)
-
-	UpdateUserPoolClientRequest_UserPoolId = UpdateUserPoolClientRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateUserPoolClientRequest_ClientId = UpdateUserPoolClientRequest.AddMember("ClientId", _ClientIdType)
-
-	UpdateUserPoolClientRequest_ClientName = UpdateUserPoolClientRequest.AddMember("ClientName", _ClientNameType)
-
-	UpdateUserPoolClientRequest_RefreshTokenValidity = UpdateUserPoolClientRequest.AddMember("RefreshTokenValidity", _RefreshTokenValidityType)
-
-	UpdateUserPoolClientRequest_AccessTokenValidity = UpdateUserPoolClientRequest.AddMember("AccessTokenValidity", _AccessTokenValidityType)
-
-	UpdateUserPoolClientRequest_IdTokenValidity = UpdateUserPoolClientRequest.AddMember("IdTokenValidity", _IdTokenValidityType)
-
-	UpdateUserPoolClientRequest_TokenValidityUnits = UpdateUserPoolClientRequest.AddMember("TokenValidityUnits", TokenValidityUnitsType)
-
-	UpdateUserPoolClientRequest_ReadAttributes = UpdateUserPoolClientRequest.AddMember("ReadAttributes", _ClientPermissionListType)
-
-	UpdateUserPoolClientRequest_WriteAttributes = UpdateUserPoolClientRequest.AddMember("WriteAttributes", _ClientPermissionListType)
-
-	UpdateUserPoolClientRequest_ExplicitAuthFlows = UpdateUserPoolClientRequest.AddMember("ExplicitAuthFlows", _ExplicitAuthFlowsListType)
-
-	UpdateUserPoolClientRequest_SupportedIdentityProviders = UpdateUserPoolClientRequest.AddMember("SupportedIdentityProviders", _SupportedIdentityProvidersListType)
-
-	UpdateUserPoolClientRequest_CallbackURLs = UpdateUserPoolClientRequest.AddMember("CallbackURLs", _CallbackURLsListType)
-
-	UpdateUserPoolClientRequest_LogoutURLs = UpdateUserPoolClientRequest.AddMember("LogoutURLs", _LogoutURLsListType)
-
-	UpdateUserPoolClientRequest_DefaultRedirectURI = UpdateUserPoolClientRequest.AddMember("DefaultRedirectURI", _RedirectUrlType)
-
-	UpdateUserPoolClientRequest_AllowedOAuthFlows = UpdateUserPoolClientRequest.AddMember("AllowedOAuthFlows", _OAuthFlowsType)
-
-	UpdateUserPoolClientRequest_AllowedOAuthScopes = UpdateUserPoolClientRequest.AddMember("AllowedOAuthScopes", _ScopeListType)
-
-	UpdateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient = UpdateUserPoolClientRequest.AddMember("AllowedOAuthFlowsUserPoolClient", _BooleanType)
-
-	UpdateUserPoolClientRequest_AnalyticsConfiguration = UpdateUserPoolClientRequest.AddMember("AnalyticsConfiguration", AnalyticsConfigurationType)
-
-	UpdateUserPoolClientRequest_PreventUserExistenceErrors = UpdateUserPoolClientRequest.AddMember("PreventUserExistenceErrors", PreventUserExistenceErrorTypes)
-
-	UpdateUserPoolClientRequest_EnableTokenRevocation = UpdateUserPoolClientRequest.AddMember("EnableTokenRevocation", _WrappedBooleanType)
-
-	UpdateUserPoolClientRequest_EnablePropagateAdditionalUserContextData = UpdateUserPoolClientRequest.AddMember("EnablePropagateAdditionalUserContextData", _WrappedBooleanType)
-
-	UpdateUserPoolClientRequest_AuthSessionValidity = UpdateUserPoolClientRequest.AddMember("AuthSessionValidity", _AuthSessionValidityType)
-
-	UpdateUserPoolClientRequest_RefreshTokenRotation = UpdateUserPoolClientRequest.AddMember("RefreshTokenRotation", RefreshTokenRotationType)
-
-	UpdateUserPoolClientResponse_UserPoolClient = UpdateUserPoolClientResponse.AddMember("UserPoolClient", UserPoolClientType)
-
-	UpdateUserPoolDomainRequest_Domain = UpdateUserPoolDomainRequest.AddMember("Domain", _DomainType)
-
-	UpdateUserPoolDomainRequest_UserPoolId = UpdateUserPoolDomainRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateUserPoolDomainRequest_ManagedLoginVersion = UpdateUserPoolDomainRequest.AddMember("ManagedLoginVersion", _WrappedIntegerType)
-
-	UpdateUserPoolDomainRequest_CustomDomainConfig = UpdateUserPoolDomainRequest.AddMember("CustomDomainConfig", CustomDomainConfigType)
-
-	UpdateUserPoolDomainRequest_Routing = UpdateUserPoolDomainRequest.AddMember("Routing", RoutingType)
-
-	UpdateUserPoolDomainResponse_ManagedLoginVersion = UpdateUserPoolDomainResponse.AddMember("ManagedLoginVersion", _WrappedIntegerType)
-
-	UpdateUserPoolDomainResponse_CloudFrontDomain = UpdateUserPoolDomainResponse.AddMember("CloudFrontDomain", _DomainType)
-
-	UpdateUserPoolDomainResponse_Routing = UpdateUserPoolDomainResponse.AddMember("Routing", RoutingType)
-
-	UpdateUserPoolRequest_UserPoolId = UpdateUserPoolRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateUserPoolRequest_Policies = UpdateUserPoolRequest.AddMember("Policies", UserPoolPolicyType)
-
-	UpdateUserPoolRequest_DeletionProtection = UpdateUserPoolRequest.AddMember("DeletionProtection", DeletionProtectionType)
-
-	UpdateUserPoolRequest_LambdaConfig = UpdateUserPoolRequest.AddMember("LambdaConfig", LambdaConfigType)
-
-	UpdateUserPoolRequest_AutoVerifiedAttributes = UpdateUserPoolRequest.AddMember("AutoVerifiedAttributes", _VerifiedAttributesListType)
-
-	UpdateUserPoolRequest_SmsVerificationMessage = UpdateUserPoolRequest.AddMember("SmsVerificationMessage", _SmsVerificationMessageType)
-
-	UpdateUserPoolRequest_EmailVerificationMessage = UpdateUserPoolRequest.AddMember("EmailVerificationMessage", _EmailVerificationMessageType)
-
-	UpdateUserPoolRequest_EmailVerificationSubject = UpdateUserPoolRequest.AddMember("EmailVerificationSubject", _EmailVerificationSubjectType)
-
-	UpdateUserPoolRequest_VerificationMessageTemplate = UpdateUserPoolRequest.AddMember("VerificationMessageTemplate", VerificationMessageTemplateType)
-
-	UpdateUserPoolRequest_SmsAuthenticationMessage = UpdateUserPoolRequest.AddMember("SmsAuthenticationMessage", _SmsVerificationMessageType)
-
-	UpdateUserPoolRequest_UserAttributeUpdateSettings = UpdateUserPoolRequest.AddMember("UserAttributeUpdateSettings", UserAttributeUpdateSettingsType)
-
-	UpdateUserPoolRequest_MfaConfiguration = UpdateUserPoolRequest.AddMember("MfaConfiguration", UserPoolMfaType)
-
-	UpdateUserPoolRequest_DeviceConfiguration = UpdateUserPoolRequest.AddMember("DeviceConfiguration", DeviceConfigurationType)
-
-	UpdateUserPoolRequest_EmailConfiguration = UpdateUserPoolRequest.AddMember("EmailConfiguration", EmailConfigurationType)
-
-	UpdateUserPoolRequest_SmsConfiguration = UpdateUserPoolRequest.AddMember("SmsConfiguration", SmsConfigurationType)
-
-	UpdateUserPoolRequest_UserPoolTags = UpdateUserPoolRequest.AddMember("UserPoolTags", _UserPoolTagsType)
-
-	UpdateUserPoolRequest_AdminCreateUserConfig = UpdateUserPoolRequest.AddMember("AdminCreateUserConfig", AdminCreateUserConfigType)
-
-	UpdateUserPoolRequest_UserPoolAddOns = UpdateUserPoolRequest.AddMember("UserPoolAddOns", UserPoolAddOnsType)
-
-	UpdateUserPoolRequest_AccountRecoverySetting = UpdateUserPoolRequest.AddMember("AccountRecoverySetting", AccountRecoverySettingType)
-
-	UpdateUserPoolRequest_PoolName = UpdateUserPoolRequest.AddMember("PoolName", _UserPoolNameType)
-
-	UpdateUserPoolRequest_UserPoolTier = UpdateUserPoolRequest.AddMember("UserPoolTier", UserPoolTierType)
-
-	UpdateUserPoolRequest_KeyConfiguration = UpdateUserPoolRequest.AddMember("KeyConfiguration", KeyConfigurationType)
-
-	UpdateUserPoolRequest_IssuerConfiguration = UpdateUserPoolRequest.AddMember("IssuerConfiguration", IssuerConfigurationType)
-
-	UpdateUserPoolReplicaRequest_UserPoolId = UpdateUserPoolReplicaRequest.AddMember("UserPoolId", _UserPoolIdType)
-
-	UpdateUserPoolReplicaRequest_RegionName = UpdateUserPoolReplicaRequest.AddMember("RegionName", _RegionNameType)
-
-	UpdateUserPoolReplicaRequest_Status = UpdateUserPoolReplicaRequest.AddMember("Status", UpdateReplicaStatusType)
-
-	UpdateUserPoolReplicaResponse_UserPoolReplica = UpdateUserPoolReplicaResponse.AddMember("UserPoolReplica", UserPoolReplicaType)
-
-	VerifySoftwareTokenRequest_AccessToken = VerifySoftwareTokenRequest.AddMember("AccessToken", _TokenModelType)
-
-	VerifySoftwareTokenRequest_Session = VerifySoftwareTokenRequest.AddMember("Session", _SessionType)
-
-	VerifySoftwareTokenRequest_UserCode = VerifySoftwareTokenRequest.AddMember("UserCode", _SoftwareTokenMFAUserCodeType)
-
-	VerifySoftwareTokenRequest_FriendlyDeviceName = VerifySoftwareTokenRequest.AddMember("FriendlyDeviceName", _StringType)
-
-	VerifySoftwareTokenResponse_Status = VerifySoftwareTokenResponse.AddMember("Status", VerifySoftwareTokenResponseType)
-
-	VerifySoftwareTokenResponse_Session = VerifySoftwareTokenResponse.AddMember("Session", _SessionType)
-
-	VerifyUserAttributeRequest_AccessToken = VerifyUserAttributeRequest.AddMember("AccessToken", _TokenModelType)
-
-	VerifyUserAttributeRequest_AttributeName = VerifyUserAttributeRequest.AddMember("AttributeName", _AttributeNameType)
-
-	VerifyUserAttributeRequest_Code = VerifyUserAttributeRequest.AddMember("Code", _ConfirmationCodeType)
-
+const ns = "com.amazonaws.cognitoidentityprovider"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eY50l,
+	eWy75,
+	evLPQ,
+	evfrO,
+	es5tX,
+	e596G,
+	e2fOS,
+	ebBr8,
+	erdE2,
+	e3jKO,
+	eImGA,
+	en254,
+	eazmW,
+	ex7Xf,
+	eXb7h,
+	eKMag,
+	eePsk,
+	eXfAb,
+	ed3Tp,
+	e4wCt,
+	e7WAR,
+	eOtHI,
+	eiC4n,
+	eAiYk,
+	ewSRU,
+	ela2h,
+	e7Re9,
+	eEiam,
+	ee9dm,
+	ej0Bo,
+	egcJw,
+	eWRc8,
+	ezZhV,
+	eJDoW,
+	eXbdS,
+	eAshJ,
+	eJg5L,
+	eMuRt,
+	eLhoO,
+	eWMDQ,
+	ePU5s,
+	eNaPv,
+	eHG88,
+	ev2Sz,
+	ebW9j,
+	eZxzS,
+	ejneG,
+	esQEu,
+	eC5K0,
+	e7gT2,
+	ev2ON,
+	ebPfK,
+	eUyFS,
+	eb8Ap,
+	eYuPU,
+	eOgtG,
+	eP3Ut,
+	eqEPC,
+	e5YAG,
+	evdM2,
+	eCKsB,
+	ek8h5,
+	ea5Bq,
+	egWot,
+	er26X,
+	ezEiu,
+	eagLJ,
+	ecEBE,
+	eJg9a,
+	eIbvX,
+	e5LM0,
+	eLBbP,
+	eO20Y,
+	etnWo,
+	eLg0x,
+	ehchC,
+	eSA0V,
+	eu0aO,
+	eZDJd,
+	egKYx,
+	ezaGD,
+	e8ujJ,
+	eeegu,
+	ed5st,
+	ejBz2,
+	egxxB,
+	eup8B,
+	e86FC,
+	eC0G2,
+	eKPbg,
+	eTZxp,
+	eV5yh,
+	eHXsM,
+	ezemI,
+	eHj7X,
+	epU08,
+	edff2,
+	eqPrh,
+	e9cLG,
+	epVeO,
+	eCacO,
+	enkyP,
+	eS8kT,
+	eHsCh,
+	e9w64,
+	eF5RW,
+	eM9Sf,
+	eLQ85,
+	ebkhD,
+	eq7im,
+	efcrN,
+	epP0p,
+	exkPr,
+	eTUME,
+	eaST2,
+	e8cBJ,
+	efehB,
+	eoSEQ,
+	eqaAW,
+	eNhgl,
+	ekKiT,
+	eeiGo,
+	et320,
+	eGRyw,
+	em7IU,
+	e98DC,
+	eegCo,
+	egiRz,
+	eboJn,
+	e1yVf,
+	ePAcF,
+	evFnb,
+	eswG1,
+	euStM,
+	eTF9d,
+	edZFM,
+	e437Q,
+	eyEXT,
+	ez7tN,
+	eRgOl,
+	en7Qa,
+	eOSV1,
+	ezXOw,
+	e0GVg,
+	eBKTB,
+	elNWH,
+	eKkk3,
+	egu4r,
+	eRzAw,
+	eeKjC,
+	eMxuy,
+	eGOEj,
+	erzrH,
+	e8MDD,
+	erhKV, eeVOu,
+	esujK,
+	eaC7k, e4c9v,
+	emjx7,
+	exat4, eJzLS, eJR7k, eL2In,
+	e0DDT, e3zuG, eBn4I,
+	e0n6R, eCprY, ecnT8, e5DeM, eyAHr,
+	ejzjh, eSgtZ, ehUYF,
+	eXxMq, exkLk, egCnp,
+	ePFJq, eqFNJ,
+	eVpzy,
+	eewcn,
+	eUtVw, e5YEX, e0ETI,
+	eQxKl,
+	efrfE, eZiZs, ekaHj, e82Q9,
+	egSLN,
+	emc1Y, eIhaw,
+	eKaWm, eQH34, eH6mJ,
+	eqA2S, eIjZG, edk4I, eqA0S,
+	eipjM, e7UJ0,
+	eRhJY, e2H91, eyTqX, elj96,
+	eybsy, eeWXy,
+	ehXBM, eXS2U,
+	elxoY, evCGa, endwA, ep7IB, efhs6, eJZ6s,
+	elVzP, e7QwI,
+	eUcDb,
+	ekwOY,
+	eK5rb, e6Fgs, eSUJj, eFiom, eDvvm, eBaWr, eHWx6, eZqQ7, e4W05, ehhQ3, eOHVk, e55Ze, exYUT, eOrmI, e2Qa8, e4KqN,
+	eD9Uv, eCcCb, e9k5S, esQwh, eDbQs, eNCGb,
+	ehn7w, eAnLa,
+	eTzbP, eSglv, exOkP, eEpvy, ezIae, eDVWw,
+	eGUWV, eEKmK, eLtw8, eUwaK, etRLf,
+	eJrGN, eUVGf,
+	e6XmU,
+	e9ubR, eqAyl, ehVJx,
+	eH9h4, e5jzo,
+	ezkes,
+	e7y4m, efBuJ,
+	eOgqL, eB59b, e20ku,
+	eV2iP,
+	eGmmZ, etwI8,
+	e37JT,
+	elASq, easSL, ep9no, e6Mt3, eL7RR, edOjL, eRJX4,
+	eji3l, ebSZs,
+	eX9lB, eXYQ7, erGSk, eZpMr, eOPbK, eg6xf, ec35u, eCYTh, eBgpx,
+	eqYXl, eJBU5, eZJJQ, eEDpW, eRdkS, eq1KH,
+	eEbL9, efeo6, euLni, eg2Iu, eSLGx, eSxGv, emah5, eIa2Q, eUrd0,
+	e77qG, e5qxn, et9LS,
+	erX8X,
+	eNgAP, e4qky,
+	eTB5D,
+	eECb2, ezsK1,
+	e0Rrf,
+	exG2l, ecn9v,
+	eZW1N,
+	e2IRb, eRRdo,
+	euaIW, eL17t, eHwaJ,
+	etKaj, eWgjr, eC1Q8, eOTDf, eDyoo, eQJ8M, ewlfq, e2nwq, elQ8d, ep6oV, ef1uP, eb5VN, e2baA, eC3m3, eGsWV, eLHQV, epRlO,
+	e24Ni, eYr57, eC1jB,
+	eY7t2, eCdfO, eXNoy,
+	ektN2, ehDqE,
+	eZPst, egT8y, exdXP,
+	eB4AD, e4OGP, e2kdP,
+	eMR9C, ezpQF, evlGu,
+	eNA4E,
+	e8ylE,
+	edXrm, ew0bL,
+	ezXAB, eYUsE, e8X6S, eX5Cp, e2z4f, erLxQ, eWvBc,
+	eaUvW, epF8P, eIdGm, e2zhM, ePLBB, ebn6O, eH8CC, esOUT, e61ar,
+	epDUB, eFkjK, eikz3, eTpUa,
+	eFGOk,
+	ehnd6, efdrQ, e6H8m,
+	ejUAY, e5pSV,
+	enkkn, eRQoz, egC9s, eA8fY,
+	eydGr,
+	etG4k, eYMP8,
+	eqeTu,
+	evUvQ,
+	e3pZt, eOorI,
+	eCtU0, ealHP, enDyh, eADS4,
+	ebI05,
+	eC760,
+	e112j, e7Q08,
+	elwd3, e07Vh, ePSE1,
+	eAfJA, ev7fd,
+	e01TD, eWI8U,
+	euAwi, eHKQQ, eIknB, eGJgg,
+	eAXsN, e1HI4,
+	eztU8, eQvTU,
+	eUZfv, eD0qR, e0bCx, eyjED,
+	eTJPn,
+	edfzy, eArVr,
+	eZ2az, eXgTU, eo6z1,
+	ebOtU, eNIM1, evOpc,
+	eXhbY, eUGpQ,
+	eB1UR, eljwY,
+	eNI1G,
+	eAKXs, e5A2H, eDuUs, eCWdO, eI422, eYWtm,
+	ePaMx,
+	eaAnN,
+	ergc8,
+	eX8Mx, eQ8NR,
+	e3Iug, eRFfM, e9TEO,
+	eZAIg, eHn97, e9N46,
+	enF1G, evGAj,
+	egD8E, eiIZN, eD9rg,
+	eOVMf, en8Qg,
+	erPZ3,
+	eauep, e9k1y, enkO0, eGa4W, enZ43, e7jvy,
+	eoX89, eXKBr, eYrEN,
+	ej3EN, eyWLU, eUu2R,
+	eP66k, eYyzC,
+	etHrL, e8Ra1, ey3Yy,
+	eRQsW,
+	eDprl, eSdAH, ef2DA,
+	eRcYW, eSbuT,
+	eipgb,
+	eh6kQ, ejz4J,
+	ed3kI,
+	e7Cn4, eZqYI, eLBkv,
+	empRM, eA4UZ, e4IVH,
+	eP7Rd, ed8Yf, eMqz0, erXTz, edvZL, eu9dh,
+	eoAB3,
+	epSQY, emZK2, eNccd, egFU0, eS64H, ewpzw, eF10c, epJvX, eZMcS, eLIPc, erlik,
+	eKmDF, etoXX, eQk3m, evOd4, eZ865, e7Xax,
+	eC52C,
+	eVyQE,
+	edWxk, ezkxC,
+	eDXpA,
+	e3n8U, eqE6r, eh2l2, eG68h, ejCVS, exPyY,
+	e1eKZ,
+	eW4vW, eDPRo, eyG2Q,
+	ecZat,
+	eTxMQ, eoJqS, eUE2Y,
+	eLVOH,
+	e1BtP,
+	eprSU,
+	e5SM3, e2EB1, eYgI3,
+	eJ0Qg,
+	exFII,
+	eD1gB,
+	eZz94,
+	ebgmO, e0k6C,
+	ebB59,
+	eeP2r, eoZ3D, ePzAD,
+	erDbU, ey5ei, e9iMO, e7ORG, eo4VU, e8lbN, eynTo, er3Mw,
+	eLnyh, eqfRP, eGBXM, ew20w, eBveY, e0R2i,
+	eX1zc, e36SY, eAii9, eWbZ5,
+	eFqFq, egwgt,
+	e24Qm, eavqP, eIQEI, eerVw,
+	ea4S7,
+	e5fJJ, eRZmV, engkb, eFv7P,
+	eWasN, e5Twz, elFbg, exJin,
+	eoFu6, ewxoY, ecSFe,
+	eTc7z, euIec, eEDNB, ePdTA, eivUA, eVyMu,
+	e83V8, euesE,
+	e4zSm, ek7xI,
+	eTia8, exDbX, etX5f, emdvo, ekYwp, eljLv, elUNm, eUnBI, ehCbu, edSGT, eiMCq, efzw1,
+	eN9el, eNpyF, eeBen,
+	e1YQt, eWVFw, eiQwR,
+	e1xMg, eG8bd,
+	eVaTj, eIcI7, eMGiS,
+	eRwen, eylZi,
+	ejwP3, euAIt,
+	eUzFr,
+	ew2gb,
+	eSYRL,
+	eGDXx, eDUmG,
+	egtpM, eRaG6,
+	eahoJ,
+	ecYXy, e36eY, e7L4n, eBblm, eS4NL, e8gDe, eKCIf, eJ75n,
+	eyQgu,
+	eZS0M,
+	eZiUe, exOeK, ewNnN,
+	e32VG, eh8zc,
+	e0UrI, ef8Dy, egaLi, e7Xy4, eb0pX, elPGY, ewnAG, eqFk8, eT83E, eoccr,
+	eIJXd, e2MFY, eB02M, ed7Sf, eqNuW, eqH4f, eaycz,
+	ekNFB, em2ex,
+	euaSC,
+	exFy4,
+	eJxea,
+	edcoA,
+	ecrmd, ehU9b, ecPL0,
+	elLN9, efkNE,
+	eIuT7,
+	eTIPd, eDNYb,
+	ew1MU, eFXmQ,
+	eBjvV, etUvr,
+	eFAX0, edHAU,
+	eVJI6, eDS4a,
+	eYGNY, e0pch, evR0p,
+	eWJUa,
+	e1y6V, eleeZ,
+	edRs3, eN93Q,
+	eI9mk, eWjUK,
+	euIDw, ep2cX,
+	eOFSt, eJaYn, edP15,
+	eocbN, eb4PV,
+	eBvlb, eB1S5, ekZtp,
+	ehQIS, etrLH, eokWd,
+	e4uVY, eLdbz, elztt, eFtvw, eDbDH, er6qu, eavGH, etBYN, e68Wm, exzTk, e2qdt, e0FgE, eFweO, eJNAK, eg18A, eKYOa,
+	eSqzL,
+	egHDt, eTd3k,
+	ehFhU, edQap, e7OwT,
+	eeC8n, ejZ9s,
+	e3TP0, ejJKb, elSdY, eWQYm,
+	eO3Fu, eW6s6, eypic,
+	eCs4X,
+	eePpd, e3qnU,
+	eBoN8,
+	eHgkU,
+	ejTXs,
+	e0Jka, eTMUA,
+	e5DG4, ePZKc, efegT, eIC2B, eQDAl, eNVyf,
+	esSur, eid3X, ed63H,
+	eEq02, epGBv, ePEIy,
+	e5fhe, e2YsO,
+	eWydy,
+	eS2Sy, eK5Ur,
+	eyUAH,
+	erwKn, enNhy, eE8E8, eyk4O, e5nUN, esnOh, eiDH6, eJ7he,
+	eMMIb,
+	eotJz, eJ3XZ, eqj8w,
+	eOSo5, emr1a, eHOWm, eyLTH,
+	eWcDz,
+	eXaxD,
+	eKnmq, eawcA,
+	e7Q2N, eYtQt,
+	e61ds, eiref, eQRG5,
+	eifNt, eOBca, espO8,
+	e6Yds, egaRT,
+	eiQGx, euAf1, eNVIh, e8ocB, eVI5a, epc6H, eUimw,
+	ecmF9, eD5Sa, egPTl, eX12n,
+	eHiB2, egxl0, eR3GU,
+	eIUQU, ermbt,
+	e7xXh, eAauo, eYI8k, eEZnC,
+	egcKO, evg9I, eiD88,
+	e4PHY, ewDRE,
+	eC5Ls,
+	eh206,
+	eXFk3,
+	e4W22, eT8wB, eyoyZ, ekTJY, e6JmT,
+	eMsGj, e99ed,
+	egE2v,
+	e0uup,
+	eIahx, et8dy, eWnw0, eThF6, eFvU6, eIaJO, eoTcZ, ejuYy,
+	eU7t5, e0rLR,
+	eg9XV,
+	ednTL,
+	eDiag,
+	eYZGb, eiDW9,
+	ernTp,
+	eoZ04, e6d2K, e0sSn, ey6Y6,
+	eYbp2, etpe8, eglmx,
+	eThRf, eH4pm, ejMxT,
+	ehzGD,
+	egnF2, exUzA, ejmyp, em1DT, e7nSX,
+	eG6WW, ePxhJ, eAsW5,
+	e3j5m,
+	eLArm,
+	etDja, eyNFA,
+	ey65e, e3jQb, eCi5m, eClPF,
+	exD74,
+	eV6J2,
+	ees3N, e3qN4,
+	e6Jx6, eHiPm, ew3Xx, eonT5,
+	ed4HZ, exvQe, eEa9b,
+	eVcMU,
+	e9nQC, eFUnD,
+	eSuTL, ed5sZ, e06of,
+	epynt,
+	ez5ah,
+	eyakJ,
+	e4OXn,
+	eJoop, eY43Z,
+	egsYz, e2plP, efQuH,
+	eSdg3, elZLP, eI4No, eXCG2, e5hNU,
+	eOzJw,
+	eLxGd, eQvjv,
+	evunP, ezfzD,
+	eRfyr,
+	erSUk, efRZV,
+	eXaxj,
+	eWXHD,
+	exThS, eOtU0,
+	ea4Mj,
+	epXgJ, eCcg4, eojud,
+	eOJ4j, eDJJA,
+	e3SS1, e8QXj, eI3KT, e3nFP, eP3Lo, e7Ul9,
+	e7QI9, eWca2, eDg9W, eLQCH,
+	en8M6, e7uSJ,
+	e3x2t, eGweV, eFJf4, eRBrq, eEwEI, evoPj,
+	e4cdd,
+	erk56, e332Y,
+	ekiyC, e11Sw, eKz2e, elyA4, eJRuU,
+	edYAQ, eePTl, edi5F, echOZ, e3Jvo, eDUrZ, ePMkC, eazkt, e15pm, eByRR,
+	eWHi8,
+	e8ZPe, eR2t4, eAGOB,
+	eyy9f, eHUoJ, e4irW, erUUD, eBl4K, enhFZ, eVBmS,
+	eB2YX, eRJQl, e5sbL, etqWk,
+	eaRsS, ebK61, eUI5Y,
+	ecHtI, eAtZ6, ewau8, ePy2z,
+	ekldz, e4iiu,
+	eMbWV,
+	eo0l6,
+	ecFIy, e2uvZ,
+	ePePW, eY9fF,
+	ezBR9, eVKOh, eSCYg, eRrsu, eqAge, egsLB, eM9DU, eUv38,
+	enlWK, ef6A6,
+	eQTih, eujui,
+	eFdnv,
+	eoLgB, eA1YQ,
+	eEeW1,
+	eA8fc,
+	e2pjH,
+	eFng6, ejmNw, elox1, eRxuP,
+	e0a0b, eqpX5,
+	ec8Dt,
+	eoyIY, eJb3P, ezTLY, eUhc7, eGL6L, eJ4Ts, eockQ, e1Ai1, eOJxT, eVale, ep7mZ,
+	eqsk9,
+	edKR4,
+	eJhOq,
+	eM7aS,
+	eusv9,
+	e4lxI, eLcth, eRhns,
+	eqbQg, e4qVT,
+	edEcD,
+	eCanB, e69Xk, egQdF,
+	e5aBp, ep0Nc,
+	eyljc, eNkxP,
+	eacZr, eL3gR, eHT9w, evPbe, e1A6y,
+	erTzJ,
+	eqSir, ez6Vy, efyZq,
+	efMJi, eS5To, exiqc,
+	eG7PM,
+	eltjP, eHzUt,
+	eUB1Z, eP1hy,
+	eBR97, eqlgT, e8yLO,
+	et7fZ,
+	eITOY,
+	eDStX, eaL64, edGKv,
+	e5FX0, eGLvH, e0Gnb,
+	ePaks, ePbFn, efEul,
+	eJAOs,
+	ea3tE, eHVQ5,
+	eiZmE,
+	edqK5,
+	eYvUR,
+	eTeY2, eINg1,
+	eaEts, eB8tE, e6c5o, e1oys, emC25, eaO3g,
+	ephic, e4fXk,
+	eDsDa, e1FvY,
+	e18x6,
+	eq4O1,
+	enu5R, e2qFk,
+	e8aaY, eAIkj, eVDNs, eRTaa, egE5g, efpmz, e3rdq, e8fBt, eDct3, eJDvE,
+	e6Mki, e3lM5,
+	elbbB, eTsGu, e8N2n, eLhLc, eBFvY,
+	enk4Q,
+	eGVLW, eprva, eBAup, eyxxG,
+	eX8IP, e0MEK, eAOJv, elDqt,
+	eVrhZ, eRb35,
+	erBxz, eYs1K,
+	eEroS, en7cN, eBmrn, eQ2ef, efxC6, eKn5Z, e4AUA, eot2Y,
+	eZNCy, e0Bcp,
+	eYYBM, e5SDf,
+	emVzF, eSG2g,
+	e1xfn, eCawu,
+	eIpQr, ehCu6,
+	etiDv, eaXct,
+	eZFPH, ebgwA, ehzN2,
+	e740j, e1WTA,
+	eRiFt,
+	eOEWO, eqx3I,
+	eQNRJ, esUy1, eGyxU,
+	eWyzq,
+	ecPxl, e7HSz,
+	e8e7M,
+	erc96,
+	eVXt6, ewCto,
+	e5yUB, e2fGB, eKnP6, ebYS9, e3rhS, eovns, eRaTh, ey1tv, eZsdH,
+	enDJ2, eoOAw, ecnK0, eIBZ5, eEvVX, eQ9OU, eZLpw, eRTzS, eq61i, eSTlm, ewbVG, ewhta, e61Z2, eJJAa, eficL,
+	eR6Qt, eaSMC,
+	eFpSf, eASP7,
+	e7rYv, eCxcZ,
+	e7qWU, eI0E6, eVAHi,
+	e37RN, ep2Jw,
+	efRE7, evOUW,
+	eYqhq,
+	ezO8J, ebW47,
+	exR4Y, eJoBR,
+	eBbj9, eu6Om,
+	enDBy, erg9U, euKQz,
+	e6J8V, eNOt4, eU9Re, eWktj,
+	eCCHc, eBcbH,
+	ewzsM, enjuU, eBtpd, e65MZ, eL03y, e2Qk8, eO0yP, ee7iF, ercUj, eE8PW, ecgAE, e5sbI, eBbmF, eTUVW, eCxqw, epFV1, eGws1, eqUvy, eNgMX, ephQ5, eixmA, ek5vw, ezIC8, e5f9J, eOfYJ, elmGe, eHJSu, eCbfK, edn8U,
+	ewOon, elzAb, es4vD, eTSR8, eqpBa, eTkXe, eEp6L, eu1WK,
+	ekTnu,
+	ekxs4, eXvva,
+	eGCC4, e6HLB, eoq4p, ePSbf,
+	e0Dvx,
+	esdPi, eeANK, eNGjI,
+	eOwPi, etFVh,
+	e3eAT, eBJwr, eINeW, eMIiR, e4Wlx,
+	eekxL, eIQDw,
+	eNpCm, eXD9Z,
+	eLR9S, etq0a, eUFCe,
+	eU1Zc, eTJZs, eQZ4I, eTUz2,
+	eRCvX, eOfNX,
+	e3ad5, es9OZ, eAWrl, e2a8O, erVKb, eVqFg, eoqcZ, ezMOo, elsZc, elHap, eGyG4, eHgnP, edkQG, eZvha, ez2XV, ekHiw, eOTBY, eXgPl, eInur, en7W1, eshUj, eHCeH, e86kl, e8D9Q, evFjf, euqzL, eS6MX, ePMfN, e1v8G, eWFZD, egCxh, eDM7C, equN4, ec8Hz, e6npN, et99V, eXamx, eeHkj, eAEer,
+	eRqPt, etvQG, e6wzh,
+	esGHN, ebODu,
+	e1AcW, eghQ1, eu7MI, eW4hk, eSKA8, er3f9, e8uVX, eYBtw, eRZrt,
+	eZB06, etEOF, eJRg9, eeW1s, eMEun, eohh6, e849s, ezwYL,
+	e3DfW, e8L1w, eOiON,
+	ekotk, eQcze, efdNt, e4iyN, eKrFF, exQYU, e2ezn,
+	eErP5, eX4AE,
+	e8tzu, eRLAN, eejIq,
+	eLOyP, eHVHd, eKpe8,
+	eUzOw,
+	e7wwl, e4ww5,
+	ecDil,
+	e1DvB, ePMCY,
+	eIsob, ekk5k,
+	eHNve, eXFBU,
+	eSUPq, eq56P, eNVvv, elq5o,
+	eufQP, eclTC, enHTp, eMEMr, eGFnX, eJ7sg, e8UZh,
+	e1V1t, eBVA2,
+	eTORf, eY2Io,
+	efV1s,
+	e534g, e8N8E, eYq2C,
+	e5xfb, eA8wJ,
+	eePbJ, eRD3e,
+	e6H85, e3P9G,
+	erUJU, e4sB5,
+	eBgwv,
+	eg2lF,
+	eMVTb, eW6yW, eZUfB,
+	eiUa0,
+	e6gk4, eIMwo, e2Xor, en8H0,
+	eKsAm, eBja9,
+	er7lK, eYhbD, e0ql0, eWAMg,
+	e8sTb, eJ4b8, evN2V, eFxUg,
+	eNSb6,
+	eiXF5, eJaXg, euKHx, ev0To, epADq, eRjE3, eGkov, eLaTk, eIq9A, e9P6U,
+	eMBbw, enrOf,
+	ejBU8, e0nry, eLfYR,
+	eTl44,
+	et1xj, eSJWC, eRCcP, ekFhR,
+	efPsl,
+	ew1Wd, eBoZc, eLKUz,
+	eqMD3, eYigD, e4nYi,
+	eQdyr,
+	eb8GB, eNbE1, e5pL4,
+	e5bXR,
+	eUgcM, elAQ9, emSeq,
+	eFIPR,
+	eiyUH, eqzwl, eAOWp, erGKE,
+	eMgXK, ephxF, evKFq, euoWm,
+	ex95S, eSesM,
+	eVYJQ, ezPNP, e8KCR,
+	eJbXe, e2jgw, e098f, eXcwr, eZdmp,
+	euDdB, ecxyP, exjKp,
+	eBjjY, eelyo, ehFwg, eikRj, eh7pe, eacI8, egcUd, eDR9F, enlOH, e7nYD,
+	eVtWB, eiUYt, esvgu, e65nE, eLrIO, ehjQ7, ejEeZ, eO4vM, eYGeV,
+	eIn4h, ez3n0, e8ptc, em76L, evut2, enYz3,
+	esYff, ejDUE, eiUVt, eVwLB,
+	epUAi,
+	eYcyG, eaDdN, eJgJz, eWYqa, eTaNO,
+	eEm3B, eZXjJ, et8D0,
+	egPBs, eMgHM, eGBDU, euB6H, ekQU3,
+	e8ZuH, e6jG2, evPMN,
+	edjBM, eplzQ, eCH8z, ectPm, e3VN2,
+	e5Nbh, edwFX, er6s4,
+	ezuXG, eXAjT, eG0lx, ed2Ha,
+	eHAJG, eFik9, ekveG,
+	e8VZi, eXPls, e12zz, eTFKk,
+	ey3hz, esyFa, eP77d, eZhML,
+	e8oyZ,
+	e0r9P, e0vuQ, eJwrH, eIDwX, ebe4z, eAEca, ePmjd, ewU0i, eWVD6,
+	eot9A, e0OCN, enbzf, e3Wk6, eBODv, ekKfW,
+	eYgle, eGfEo, eU3od, eJcRH, eVhoN,
+	eSOjS,
+	el2vn, ewTNB, e9gz6, e9Qvp, eacim, eaOgd, exyhZ,
+	ejBDv,
+	efsCm, eYXbP, e3BJi, eSPGI, evSC8,
+	ewcl5,
+	evPUM, eYGpI, ef6mp, e5cQa,
+	e7lUE,
+	e4itq, eYI33, eEvNb, eNAvr, ewkKy,
+	eiyzs,
+	eXIls, eXW8L, efOKz, eqoQp, eW64V,
+	eE4pr,
+	eBuAH, e7x7v, erIZA, eoLXZ, efQhF,
+	ezPi1,
+	eteu8, eDUjc, efKPQ,
+	eltpr,
+	eQQR8, eKBTj, eZycT,
+	ewokG, eKc0M, euM51,
+	eOEbw, euxXH, eP81q,
+	e89ZC, eJTDL,
+	e6ixs, eym2b, eNdP0, egaQZ,
+	elpLr,
+	eVWCC, eATER, eyvwn,
+	e5c9y,
+	eJPTv, e5pzX, eKogC, e3kJN, ee5Lb,
+	exc8N, eHxCZ,
+	exihz, e6eK1, eQDTR, eMiFU, eOkOM, eXZ6s, elYwy, eAWeN, epMDj,
+	e3Snf,
+	eyFv0, exh3C, ekcFo, ecdaN, eylWM, eWqYa, eS2jg, eH3vS, eav8K, eEVQJ,
+	e01nY, ei4bt,
+	eVavK, em4v9, esgiZ, eu6uW, eCyMu, eDyLm,
+	e9QLg, eMsGz,
+	erbql, e0lbr, eFUGY, ewfsO, eVras, ebaKZ,
+	eAymr, envIk,
+	eiNPg, eWBj8, e3750, eJQJG, e6z1V, ejDNj, e6Yf9, eMfBa,
+	eDvWD, eyYkN,
+	eZiyX, eNZz5, eVhAW, ezxg0, eVkZT, efArF,
+	ekDwM, ewjHh,
+	ebP9A, e7W6d, eyDZg, elxci, elV0p,
+	eDAZT, e4ND9,
+	eIdwW, evK0q, ep22T, ekLab, e3PS1, ec7Y4, eCtdI,
+	e5nz1, exeEq,
+	e2xNH, e0KO5, eoaRx, eYBfA, ejvdY,
+	eAKZ6, eh9Am,
+	e67MG, eXonW, eSvew, e0kaF, e1Gll, eJGfA, emEFj, e2iJH, erSxC, eCPCq, eKBIl, e9Jmi, eJfhF, esv2n, etQbU, exs8r, eTGIX, eyAfK, e0SHU, eAroX, eb44V, eeMSy, e4VfD, e6eis, eufPf, eXEiX,
+	ecbt2, e9ou7,
+	eXlbv, eARWh, eDWCw, erqBz, ezGC9, eoBWD,
+	e8PXU, eLIyt, etreN, epwyt,
+	eTxWq, ee3aI, efVFm, elf6W, eAer9, eSL95, eptv7, e6OpA, ehDty, eJUzd, eUHlE, edTIc, eaENw, ed7i6, esPXR, etKyY, exCQ7, e4Io2, eCMW4, ePERb, e2dEE, e8K6s, e523s, e6PNO, eueh2, eJ9tz, evtoo, eFeJL, eTW6N,
+	etMmK, ef9j2,
+	ep1Ey, e4n4c, eYQTH, ehmk6,
+	epzDd, es9Li,
+	eLzPn, ebIFR, eJLUX,
+	e6q09,
+	e2WgV, e3jHY, emyOy,
+	eOx37, egtuC, ev20Y,
+	ecCkB, efl98, eJH7u,
+	epz7c, ent5Z, eG2ZY,
+	eLzGl, erlW6, eotDN,
+	el3Ts, eSTRp, e99v9,
+	eAOxg,
+	eVr6d, e73Qu,
+	eY2W9, eCXdv, efivC,
+	ekpjn, eBuUY, en8hf, ejsoU,
+	e1EN0,
+	eyVvZ, ePC6V, eOCAX,
+	e4JvW,
+	eShPh, e5Xnc,
+	egzKS, eBuoX, eIq0K,
+	eVis2, ehrZO,
+	ew4vd, eaQvK, eH5aY,
+	evk1c,
+	eF5nB, eq7qI, eh3Ug,
+	ezwvZ, eU39K,
+	eWBDC, eT61p, eOgep,
+	eAmHx, euhLz,
+	e6sBM, eSEqP, eNVha, e5jSY,
+	e9XBN, elfDW,
+	erZBe, eJMbP, e9QFv, eoeKc,
+	e8Ky1, eEHQK,
+	eOapn, euImx, ewJJu,
+	eR1dZ, eqUpk,
+	erQoT, ew7wR, eilYw,
+	eaL2C, eOin1,
+	efHoV, e0Ro7, eouxX,
+	eP8XQ, elWy1,
+	eCwvz, eTd0B, eFwb0, eqlvk,
+	eAd5V, eoPg1,
+	ew5kR, eBxpq, ecBrW,
+	e4wpQ, eEecg,
+	eyTNn, ejZMZ, ed8A8,
+	eRH37, eDIGk,
+	e3eNa, ewbJy, e63FG,
+	eQPl7, eNAYA,
+	eOMEr, emRV3,
+	eP7bP, e8YC3,
+	e2ZuF, eSSXI,
+	eJefv, ebr53,
+	eRJ9H, euyU0, esWKU,
+	e9DbN, e70Kc, e90l8, etBTK, enG8p, eSqMZ, eUFHz,
+	eu1Qa, emyFW,
+	eT1pQ, eQuZv, eMrLk, ewUzR, eWfAu,
+	eGnAx, esfrk,
+	ez0PJ, ehtGN,
+	eBqB1, evYdV, eixxQ,
+	eIFMI, eaoEH, ebFPM, epWpi, eA65T, eZpdn, e2bTF, e2cth, eaVZ8, ejkx4, eEg33, eJhev, eRcD7,
+	e70Jj, eGbZ2, eh1vh, eP8bW, eXJS0, eZM0Q,
+	eCkcv, eCl5p, e73lf,
+	eBbyo, exYxW,
+	esCBM, eNGgp, ex3Uk,
+	eHoun, eTdF5,
+	eHGxs, ekGku, eqazp,
+	eOT4N, eqifM,
+	eLo0h, esUam,
+	eFP5L, eHntR,
+	eURgM, eS36N,
+	ebNtO, edyoY,
+	ek7hX, e53HB,
+	eSgKZ, eXdch,
+	eaiJ6, eN35x, edBZ9, e72Yi, ePDlS, eFzcw,
+	e7DzL, eQeZf,
+	eHBTX, eFma6, eceAU,
+	e8lkv, eWHJX,
+	etTqk, ekeGk, eQQSJ, es663,
+	eyoZg, eN3nx,
+	eU6Lq, epfIX,
+	efvtI, euVMl, elh1X, eJSA0, eDnDb,
+	eLYdM, epR73,
+	ewjOh, ePVBP, e3TKP, ezMZE, eiDkn, eHaZV,
+	evrfM, eGWBw, eZLQW,
+	eXDuC, eBNP0, elxZ8, ebDjH,
+	eHaGg, ehc1W,
+	edFUU, eyluM, ebxAG, eh8DG, eiUGl, ejiG1,
+	eoEnF, e29jf,
+	eC7Cs, ergCe, eYzjP, ePdKE,
+	eGNIA, eomJZ,
+	ebuzM,
+	eBcQM, eJqwj, ecwAi, eia03, ed08D, eCdKI, eNY8M, eN7Os,
+	ePfql, e8Gcl, ebyxU, eWbxZ, eSLck, eXhFu,
+	e7B5e, ebXjG, e9m72,
+	e4UGw, epG2E,
+	eAoMg, eLL70, eglMl, e6WjJ,
+	e7yBV, epMuo, eKAXm,
+	ew2bP, eQAOB, eItdK, eTDY0, eJA7r,
+	eJo1B, ek5P9, enhKE,
+	eOU9C, eij7X, eQpzs, e1Wgn,
+	eUT2c, etyKf, eyJ1s,
+	elRfA, ex3KJ, eYC1u, e7lZ6,
+	eER2J, etXVM, enPxO,
+	ea7cz, efz3v, ecUCJ, eDBzs,
+	eJU3D, emEDJ, eR4aJ,
+	eMund, eqQbS, eVyoS, ehemT,
+	eQ4eu, emxNW, eac82,
+	eDCeQ, eH1Tf, ebqiM, eamLd,
+	easxr, eewdo, eTRQ3,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eJSUY, eOdLc, eq8rz, expcl,
+	eYuvo, eSHoa, eLeCi,
+	edGND, eVISs, eVNBQ, eNc89,
+	eGmmp, emJrp, eQfAO,
+	ezsqw, eAxba, eVuBM, e3KHy,
+	enSfQ, ecXmX, eV9ZG,
+	e2bq2, eWR7p, eC471, e7lVf, enwmN,
+	eodm9, eHicl, enHdA,
+	eXBUC, eovJn, eOvNx,
+	eWEn8, e4gtu, ePbOf,
+	ebjQj, ehE12, evhgA,
+	e837V, ejEeV, enJSR,
+	ehQ2M, evWs0, e8hpF,
+	e5RRG, ej8rV, ecWRh,
+	eRFa4, eigkH, e3aLp, ePeac, eC9SQ,
+	evcse, e1EIp, e0umj,
+	eSB9s, eMGGK, et9Tu, eSGXy, etgIk, evk6O,
+	e8GFG, eXsaM, eF8Ya,
+	e4AEh, eZjao, eQUKm, eZosR,
+	eW4ek, e2MKe, eZWwe,
+	eqQ5D, e0RXn, eKqML, eWdQy, eWTgq, egiWB, eGyJq,
+	eyi0P, erXFp,
+	eJyAc, eDh6K, ecsQJ, eEcs0, eNf7C, eRJRw, eLFIa, el0b2,
+	eHyPw, eYHuo, eehVQ, euKpg, e93ve, egDba,
+	eK6hh, e2CAC, ezn5I, eajIM, eKuNe,
+	eno1q,
+	eARcQ, eh7qU, erXzQ, epRgB,
+	eskO1,
+	e0mA4, emPjm, eqUlx,
+	e5jYK, eHBgL,
+	egvu6, eKw9H, eqFWf, eZ38S, eu2bB, eVZPV,
+	eVCcX, ex95T,
+	eJyuN, ey2CA, eS7rV, etG2H, enEYg,
+	eHJAv, e5pYT,
+	e1vq6, eIsaz, eSCQD, eVRcN, eWoAF, e4chE,
+	eOM6P,
+	eEbhV, eB0pN, ecPQ0, eDjpU,
+	eyBQo, ehP6I, ePR42, eAtto,
+	eglRM, eC3PH, ePmHi, eE5MU, evNAG, etq62, eKLrb,
+	eneTV, ekS6z, ecqfE, eEQFh, e3pkH, eNuZW,
+	eNe1b, eYf4m, eH9hd, egJds,
+	exUST, edygX, ebMZM, e5RbM,
+	e9GNQ, eP2ci, eCoCT,
+	e6hzB,
+	ex6Li, eqq2A, eEzr7, eLhHu, e7mtg, ePTLy, eR95B, eh0M7, ewequ, eQzat,
+	e6ATx, eAItH, eBikF, eLN5Q, eIALj,
+	etFYJ, e7uEa, eKkTG,
+	e5lRh, esJf9,
+	eAKwp, eje2v, eSFP9,
+	ePlEl, efYng,
+	eyq1b, e53SD,
+	eOHK5, eu5zg,
+	eQ3HU, eVZY1, eszSO,
+	elBsI, emP6e,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eBgHV, e0DIW, erbdG, eq578, efEAC, eTqXB,
+	eLDPp,
+	eVCC2, eGgN6, eS5gx, eyAyK, evTGl, eKGaJ, eWwhe,
+	eGVQ3, eYBsJ,
+	eJ9D2, eN0zK, eOVXB, egMqe, exPPs,
+	e8F2X,
+	eV5CH, egf5Z, ePAoH, e6n16,
+	eishV,
+	epjV1, erdWB, eeanX, evWQg, eyPZN, euo68,
+	egBYo, e6k5S,
+	eonVA, eaFA4, e29sk, exkzP, emIZS, eYVME, ezimS,
+	eDu4p, eLpQQ,
+	eeRUt, eQniU, ersI1, et9pU, eWdK3, e1V7O,
+	eK94r, ek4iG,
+	ez5lq, eM78l, eqays,
+	eD8i4, e1bbZ,
+	eAuZV, eeRh2, e8hAw, eXtyz, epEop,
+	ee0R3, e5RUp,
+	ewquZ, eP50v, eBNJL, e3aCi, eWHix, eaDba, eu9mn,
+	euchC, eeKlj,
+	e3hSR, eHnzr, emXef, eFzQc,
+	eWvbp, eswl5,
+	eKsr3, eBNct, eZfe8, e66pu, eh1Du, eMiA5, eUtVS, eP6eA, eFhtK, evEFS, ezLnK, ebxDQ, e1YWk, e46q3, eAQjb, eSZxP, e6Jkz, e3x4U, eO8ST, eVgT5, eRv6q, e0pbD, ekIob, eRUG3, etPpP,
+	ep7s6, eyGGv,
+	eUFKO, egE4x, ej4Ta, evZGU, er3mq, e4SI2,
+	eJYK9, eaMdt, elSL1, e0LP3,
+	eAZgP, e62dY, e0gSD, eJOz7, e6QC7, eqnDn, e7kdg, eO2UW, eQbeq, eltx8, eON6v, eSGL2, eNGiz, egqMb, ewGSR, e8iJW, ecAEo, e7aWO, eurOM, eZZ2v, exWat, egygK, e5SER, ei0Pv, e8DhP, eCCcd,
+	eFldn,
+	efm8p, eKEDT, eUkiC, eXKZA,
+	e29Sv, eFXkS,
+	e6tOQ, ejI6p, emQQg, eMVih, expTy,
+	e1jn7, ewqCB, egySS,
+	e4Hu4, eITyS, eYvmW, eD8sW,
+	evun8 smithy.SchemaExtensions
+
+var iY50l = n("AddCustomAttributes")
+var iWy75 = n("AddUserPoolClientSecret")
+var ivLPQ = n("AdminAddUserToGroup")
+var ivfrO = n("AdminConfirmSignUp")
+var is5tX = n("AdminCreateUser")
+var i596G = n("AdminDeleteSoftwareToken")
+var i2fOS = n("AdminDeleteUser")
+var ibBr8 = n("AdminDeleteUserAttributes")
+var irdE2 = n("AdminDisableProviderForUser")
+var i3jKO = n("AdminDisableUser")
+var iImGA = n("AdminEnableUser")
+var in254 = n("AdminForgetDevice")
+var iazmW = n("AdminGetDevice")
+var ix7Xf = n("AdminGetUser")
+var iXb7h = n("AdminGetUserAuthFactors")
+var iKMag = n("AdminInitiateAuth")
+var iePsk = n("AdminLinkProviderForUser")
+var iXfAb = n("AdminListDevices")
+var id3Tp = n("AdminListGroupsForUser")
+var i4wCt = n("AdminListUserAuthEvents")
+var i7WAR = n("AdminListUserSessions")
+var iOtHI = n("AdminRemoveUserFromGroup")
+var iiC4n = n("AdminResetUserPassword")
+var iAiYk = n("AdminRespondToAuthChallenge")
+var iwSRU = n("AdminRevokeUserSession")
+var ila2h = n("AdminSetUserMFAPreference")
+var i7Re9 = n("AdminSetUserPassword")
+var iEiam = n("AdminSetUserSettings")
+var ie9dm = n("AdminUpdateAuthEventFeedback")
+var ij0Bo = n("AdminUpdateDeviceStatus")
+var igcJw = n("AdminUpdateUserAttributes")
+var iWRc8 = n("AdminUserGlobalSignOut")
+var izZhV = n("AssociateSoftwareToken")
+var iJDoW = n("CancelPointInTimeRecovery")
+var iXbdS = n("ChangePassword")
+var iAshJ = n("CompleteWebAuthnRegistration")
+var iJg5L = n("ConfirmDevice")
+var iMuRt = n("ConfirmForgotPassword")
+var iLhoO = n("ConfirmSignUp")
+var iWMDQ = n("CreateCIMDPolicy")
+var iPU5s = n("CreateGroup")
+var iNaPv = n("CreateIdentityProvider")
+var iHG88 = n("CreateManagedLoginBranding")
+var iv2Sz = n("CreateResourceServer")
+var ibW9j = n("CreateTerms")
+var iZxzS = n("CreateUserImportJob")
+var ijneG = n("CreateUserPool")
+var isQEu = n("CreateUserPoolClient")
+var iC5K0 = n("CreateUserPoolDomain")
+var i7gT2 = n("CreateUserPoolReplica")
+var iv2ON = n("DeleteCIMDPolicy")
+var ibPfK = n("DeleteGroup")
+var iUyFS = n("DeleteIdentityProvider")
+var ib8Ap = n("DeleteManagedLoginBranding")
+var iYuPU = n("DeleteResourceServer")
+var iOgtG = n("DeleteTerms")
+var iP3Ut = n("DeleteUser")
+var iqEPC = n("DeleteUserAttributes")
+var i5YAG = n("DeleteUserPool")
+var ivdM2 = n("DeleteUserPoolClient")
+var iCKsB = n("DeleteUserPoolClientSecret")
+var ik8h5 = n("DeleteUserPoolDomain")
+var ia5Bq = n("DeleteUserPoolReplica")
+var igWot = n("DeleteWebAuthnCredential")
+var ir26X = n("DescribeCIMDPolicy")
+var izEiu = n("DescribeIdentityProvider")
+var iagLJ = n("DescribeManagedLoginBranding")
+var icEBE = n("DescribeManagedLoginBrandingByClient")
+var iJg9a = n("DescribePointInTimeRecovery")
+var iIbvX = n("DescribeResourceServer")
+var i5LM0 = n("DescribeRiskConfiguration")
+var iLBbP = n("DescribeTerms")
+var iO20Y = n("DescribeTermsByClient")
+var itnWo = n("DescribeUserImportJob")
+var iLg0x = n("DescribeUserPool")
+var ihchC = n("DescribeUserPoolClient")
+var iSA0V = n("DescribeUserPoolDomain")
+var iu0aO = n("ForgetDevice")
+var iZDJd = n("ForgotPassword")
+var igKYx = n("GetClientToken")
+var izaGD = n("GetCSVHeader")
+var i8ujJ = n("GetDerivedToken")
+var ieegu = n("GetDevice")
+var id5st = n("GetGroup")
+var ijBz2 = n("GetIdentityProviderByIdentifier")
+var igxxB = n("GetLogDeliveryConfiguration")
+var iup8B = n("GetProvisionedLimit")
+var i86FC = n("GetSigningCertificate")
+var iC0G2 = n("GetTokensFromRefreshToken")
+var iKPbg = n("GetUICustomization")
+var iTZxp = n("GetUser")
+var iV5yh = n("GetUserAttributeVerificationCode")
+var iHXsM = n("GetUserAuthFactors")
+var izemI = n("GetUserPoolClientSessionConfiguration")
+var iHj7X = n("GetUserPoolMfaConfig")
+var ipU08 = n("GetUserPoolSessionConfiguration")
+var idff2 = n("GlobalSignOut")
+var iqPrh = n("InitiateAuth")
+var i9cLG = n("InitiatePointInTimeRecovery")
+var ipVeO = n("ListCIMDPolicies")
+var iCacO = n("ListClientMetadataURLs")
+var inkyP = n("ListDevices")
+var iS8kT = n("ListGroups")
+var iHsCh = n("ListIdentityProviders")
+var i9w64 = n("ListPointInTimeRecoveries")
+var iF5RW = n("ListResourceServers")
+var iM9Sf = n("ListTagsForResource")
+var iLQ85 = n("ListTerms")
+var ibkhD = n("ListUserImportJobs")
+var iq7im = n("ListUserPoolClients")
+var ifcrN = n("ListUserPoolClientSecrets")
+var ipP0p = n("ListUserPoolReplicas")
+var ixkPr = n("ListUserPools")
+var iTUME = n("ListUsers")
+var iaST2 = n("ListUserSessions")
+var i8cBJ = n("ListUsersInGroup")
+var ifehB = n("ListWebAuthnCredentials")
+var ioSEQ = n("ResendConfirmationCode")
+var iqaAW = n("RespondToAuthChallenge")
+var iNhgl = n("RevokeToken")
+var ikKiT = n("RevokeUserSession")
+var ieiGo = n("SetLogDeliveryConfiguration")
+var it320 = n("SetRiskConfiguration")
+var iGRyw = n("SetUICustomization")
+var im7IU = n("SetUserMFAPreference")
+var i98DC = n("SetUserPoolClientSessionConfiguration")
+var iegCo = n("SetUserPoolMfaConfig")
+var igiRz = n("SetUserPoolSessionConfiguration")
+var iboJn = n("SetUserSettings")
+var i1yVf = n("SignUp")
+var iPAcF = n("StartPointInTimeRecovery")
+var ivFnb = n("StartUserImportJob")
+var iswG1 = n("StartWebAuthnRegistration")
+var iuStM = n("StopUserImportJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i437Q = n("UpdateAuthEventFeedback")
+var iyEXT = n("UpdateCIMDPolicy")
+var iz7tN = n("UpdateClientMetadataURLState")
+var iRgOl = n("UpdateDeviceStatus")
+var in7Qa = n("UpdateGroup")
+var iOSV1 = n("UpdateIdentityProvider")
+var izXOw = n("UpdateManagedLoginBranding")
+var i0GVg = n("UpdateProvisionedLimit")
+var iBKTB = n("UpdateResourceServer")
+var ilNWH = n("UpdateTerms")
+var iKkk3 = n("UpdateUserAttributes")
+var igu4r = n("UpdateUserPool")
+var iRzAw = n("UpdateUserPoolClient")
+var ieKjC = n("UpdateUserPoolDomain")
+var iMxuy = n("UpdateUserPoolReplica")
+var iGOEj = n("VerifySoftwareToken")
+var irzrH = n("VerifyUserAttribute")
+var i8MDD = n("AWSCognitoIdentityProviderService")
+var irhKV = n("AccessDeniedException")
+var isujK = n("AccessTokenValidityType")
+var iaC7k = n("AccountRecoverySettingType")
+var imjx7 = n("AccountTakeoverActionNotifyType")
+var ixat4 = n("AccountTakeoverActionsType")
+var i0DDT = n("AccountTakeoverActionType")
+var i0n6R = n("AccountTakeoverEventActionType")
+var ijzjh = n("AccountTakeoverRiskConfigurationType")
+var iXxMq = n("AcrConfigurationType")
+var iPFJq = n("AcrLevelConfigType")
+var iVpzy = n("AcrLevelKeyType")
+var iewcn = n("AcrMappingKeyType")
+var iUtVw = n("AcrMappingType")
+var iQxKl = n("AcrValueType")
+var ifrfE = n("AdminCreateUserConfigType")
+var igSLN = n("AdminCreateUserUnusedAccountValidityDaysType")
+var imc1Y = n("AdvancedSecurityAdditionalFlowsType")
+var iKaWm = n("AdvancedSecurityEnabledModeType")
+var iqA2S = n("AdvancedSecurityModeType")
+var iipjM = n("AliasAttributesListType")
+var iRhJY = n("AliasAttributeType")
+var iybsy = n("AliasExistsException")
+var ihXBM = n("AllowedFirstAuthFactorsListType")
+var ilxoY = n("AnalyticsConfigurationType")
+var ilVzP = n("AnalyticsMetadataType")
+var iUcDb = n("ArnType")
+var ikwOY = n("AssetBytesType")
+var iK5rb = n("AssetCategoryType")
+var iD9Uv = n("AssetExtensionType")
+var ihn7w = n("AssetListType")
+var iTzbP = n("AssetType")
+var iGUWV = n("AttributeDataType")
+var iJrGN = n("AttributeListType")
+var i6XmU = n("AttributeMappingKeyType")
+var i9ubR = n("AttributeMappingType")
+var iH9h4 = n("AttributeNameListType")
+var izkes = n("AttributeNameType")
+var i7y4m = n("AttributesRequireVerificationBeforeUpdateType")
+var iOgqL = n("AttributeType")
+var iV2iP = n("AttributeValueType")
+var iGmmZ = n("AudienceListType")
+var i37JT = n("AudienceType")
+var ilASq = n("AuthenticationResultType")
+var iji3l = n("AuthEventsType")
+var iX9lB = n("AuthEventType")
+var iqYXl = n("AuthFactorType")
+var iEbL9 = n("AuthFlowType")
+var i77qG = n("AuthParametersType")
+var irX8X = n("AuthSessionValidityType")
+var iNgAP = n("AvailableChallengeListType")
+var iTB5D = n("AWSAccountIdType")
+var iECb2 = n("BlockedIPRangeListType")
+var i0Rrf = n("BooleanType")
+var ixG2l = n("CachedCIMDURLDoesNotExistException")
+var iZW1N = n("CacheDurationType")
+var i2IRb = n("CallbackURLsListType")
+var iuaIW = n("ChallengeName")
+var itKaj = n("ChallengeNameType")
+var i24Ni = n("ChallengeParametersType")
+var iY7t2 = n("ChallengeResponse")
+var iktN2 = n("ChallengeResponseListType")
+var iZPst = n("ChallengeResponsesType")
+var iB4AD = n("ChallengeResponseType")
+var iMR9C = n("CIMDCacheActionType")
+var iNA4E = n("CIMDPolicyIdType")
+var i8ylE = n("CIMDPolicyNameType")
+var idXrm = n("CIMDPolicySummaryListType")
+var izXAB = n("CIMDPolicySummaryType")
+var iaUvW = n("CIMDPolicyType")
+var ipDUB = n("ClientAuthenticationResultType")
+var iFGOk = n("ClientIdType")
+var ihnd6 = n("ClientMetadataType")
+var ijUAY = n("ClientMetadataURLListType")
+var inkkn = n("ClientMetadataURLType")
+var iydGr = n("ClientNameType")
+var itG4k = n("ClientPermissionListType")
+var iqeTu = n("ClientPermissionType")
+var ivUvQ = n("ClientSecretArnType")
+var i3pZt = n("ClientSecretDescriptorListType")
+var iCtU0 = n("ClientSecretDescriptorType")
+var ibI05 = n("ClientSecretIdType")
+var iC760 = n("ClientSecretType")
+var i112j = n("ClientSSOSessionConfigType")
+var ilwd3 = n("ClientTypeType")
+var iAfJA = n("CloudWatchLogsConfigurationType")
+var i01TD = n("CodeDeliveryDetailsListType")
+var iuAwi = n("CodeDeliveryDetailsType")
+var iAXsN = n("CodeDeliveryFailureException")
+var iztU8 = n("CodeMismatchException")
+var iUZfv = n("ColorSchemeModeType")
+var iTJPn = n("CompletionMessageType")
+var idfzy = n("CompromisedCredentialsActionsType")
+var iZ2az = n("CompromisedCredentialsEventActionType")
+var ibOtU = n("CompromisedCredentialsRiskConfigurationType")
+var iXhbY = n("ConcurrentModificationException")
+var iB1UR = n("ConfiguredUserAuthFactorsListType")
+var iNI1G = n("ConfirmationCodeType")
+var iAKXs = n("ContextDataType")
+var iPaMx = n("CSSType")
+var iaAnN = n("CSSVersionType")
+var irgc8 = n("CustomAttributeNameType")
+var iX8Mx = n("CustomAttributesListType")
+var i3Iug = n("CustomDomainConfigType")
+var iZAIg = n("CustomEmailLambdaVersionConfigType")
+var inF1G = n("CustomEmailSenderLambdaVersionType")
+var igD8E = n("CustomSMSLambdaVersionConfigType")
+var iOVMf = n("CustomSMSSenderLambdaVersionType")
+var irPZ3 = n("DateType")
+var iauep = n("DcrConfigurationType")
+var ioX89 = n("DefaultEmailOptionType")
+var ij3EN = n("DeletionProtectionType")
+var iP66k = n("DeliveryMediumListType")
+var itHrL = n("DeliveryMediumType")
+var iRQsW = n("DescriptionType")
+var iDprl = n("DeviceConfigurationType")
+var iRcYW = n("DeviceKeyExistsException")
+var iipgb = n("DeviceKeyType")
+var ih6kQ = n("DeviceListType")
+var id3kI = n("DeviceNameType")
+var i7Cn4 = n("DeviceRememberedStatusType")
+var impRM = n("DeviceSecretVerifierConfigType")
+var iP7Rd = n("DeviceType")
+var ioAB3 = n("Document")
+var ipSQY = n("DomainDescriptionType")
+var iKmDF = n("DomainStatusType")
+var iC52C = n("DomainType")
+var iVyQE = n("DomainVersionType")
+var idWxk = n("DuplicateProviderException")
+var iDXpA = n("EmailAddressType")
+var i3n8U = n("EmailConfigurationType")
+var i1eKZ = n("EmailInviteMessageType")
+var iW4vW = n("EmailMfaConfigType")
+var icZat = n("EmailMfaMessageType")
+var iTxMQ = n("EmailMfaSettingsType")
+var iLVOH = n("EmailMfaSubjectType")
+var i1BtP = n("EmailNotificationBodyType")
+var iprSU = n("EmailNotificationSubjectType")
+var i5SM3 = n("EmailSendingAccountType")
+var iJ0Qg = n("EmailVerificationMessageByLinkType")
+var ixFII = n("EmailVerificationMessageType")
+var iD1gB = n("EmailVerificationSubjectByLinkType")
+var iZz94 = n("EmailVerificationSubjectType")
+var ibgmO = n("EnableSoftwareTokenMFAException")
+var ibB59 = n("EncryptionKeyArnType")
+var ieP2r = n("EncryptionKeyType")
+var irDbU = n("EumsSmsConfigurationType")
+var iLnyh = n("EventContextDataType")
+var iX1zc = n("EventFeedbackType")
+var iFqFq = n("EventFiltersType")
+var i24Qm = n("EventFilterType")
+var ia4S7 = n("EventIdType")
+var i5fJJ = n("EventResponseType")
+var iWasN = n("EventRiskType")
+var ioFu6 = n("EventSourceName")
+var iTc7z = n("EventType")
+var i83V8 = n("ExpiredCodeException")
+var i4zSm = n("ExplicitAuthFlowsListType")
+var iTia8 = n("ExplicitAuthFlowsType")
+var iN9el = n("FailoverType")
+var i1YQt = n("FeatureType")
+var i1xMg = n("FeatureUnavailableInTierException")
+var iVaTj = n("FeedbackValueType")
+var iRwen = n("FirehoseConfigurationType")
+var ijwP3 = n("ForbiddenException")
+var iUzFr = n("ForceAliasCreation")
+var iw2gb = n("GenerateSecret")
+var iSYRL = n("GetDerivedTokenTokenModelType")
+var iGDXx = n("GroupExistsException")
+var igtpM = n("GroupListType")
+var iahoJ = n("GroupNameType")
+var icYXy = n("GroupType")
+var iyQgu = n("HealthCheckIdType")
+var iZS0M = n("HexStringType")
+var iZiUe = n("HttpHeader")
+var i32VG = n("HttpHeaderList")
+var i0UrI = n("IdentityProviderType")
+var iIJXd = n("IdentityProviderTypeType")
+var ikNFB = n("IdpIdentifiersListType")
+var iuaSC = n("IdpIdentifierType")
+var ixFy4 = n("IdTokenValidityType")
+var iJxea = n("ImageFileType")
+var idcoA = n("ImageUrlType")
+var icrmd = n("InboundFederationLambdaType")
+var ilLN9 = n("InboundFederationLambdaVersionType")
+var iIuT7 = n("IntegerType")
+var iTIPd = n("InternalErrorException")
+var iw1MU = n("InternalServerException")
+var iBjvV = n("InvalidEmailRoleAccessPolicyException")
+var iFAX0 = n("InvalidLambdaResponseException")
+var iVJI6 = n("InvalidOAuthFlowException")
+var iYGNY = n("InvalidParameterException")
+var iWJUa = n("InvalidParameterExceptionReasonCodeType")
+var i1y6V = n("InvalidPasswordException")
+var idRs3 = n("InvalidSmsRoleAccessPolicyException")
+var iI9mk = n("InvalidSmsRoleTrustRelationshipException")
+var iuIDw = n("InvalidUserPoolConfigurationException")
+var iOFSt = n("IssuedTokenTypeIdentifierType")
+var iocbN = n("IssuerConfigurationType")
+var iBvlb = n("IssuerType")
+var ihQIS = n("KeyConfigurationType")
+var i4uVY = n("LambdaConfigType")
+var iSqzL = n("LanguageIdType")
+var igHDt = n("LimitClass")
+var ihFhU = n("LimitDefinitionType")
+var ieC8n = n("LimitExceededException")
+var i3TP0 = n("LimitType")
+var iO3Fu = n("LinksType")
+var iCs4X = n("LinkUrlType")
+var iePpd = n("ListOfStringTypes")
+var iBoN8 = n("ListProvidersLimitType")
+var iHgkU = n("ListResourceServersLimitType")
+var ijTXs = n("ListTermsRequestMaxResultsInteger")
+var i0Jka = n("LogConfigurationListType")
+var i5DG4 = n("LogConfigurationType")
+var isSur = n("LogDeliveryConfigurationType")
+var iEq02 = n("LogLevel")
+var i5fhe = n("LogoutURLsListType")
+var iWydy = n("LongType")
+var iS2Sy = n("ManagedLoginBrandingExistsException")
+var iyUAH = n("ManagedLoginBrandingIdType")
+var irwKn = n("ManagedLoginBrandingType")
+var iMMIb = n("MaxSessionsPerUserType")
+var iotJz = n("MessageActionType")
+var iOSo5 = n("MessageTemplateType")
+var iWcDz = n("MessageType")
+var iXaxD = n("MetadataURLType")
+var iKnmq = n("MFAMethodNotFoundException")
+var i7Q2N = n("MFAOptionListType")
+var i61ds = n("MFAOptionType")
+var iifNt = n("NewDeviceMetadataType")
+var i6Yds = n("NotAuthorizedException")
+var iiQGx = n("NotifyConfigurationType")
+var icmF9 = n("NotifyEmailType")
+var iHiB2 = n("NumberAttributeConstraintsType")
+var iIUQU = n("OAuthFlowsType")
+var i7xXh = n("OAuthFlowType")
+var igcKO = n("OAuthTokenTypeType")
+var i4PHY = n("OperationNotEnabledException")
+var iC5Ls = n("OptionalArnType")
+var ih206 = n("PaginationKey")
+var iXFk3 = n("PaginationKeyType")
+var i4W22 = n("PasswordHashingAlgorithmType")
+var iMsGj = n("PasswordHistoryPolicyViolationException")
+var igE2v = n("PasswordHistorySizeType")
+var i0uup = n("PasswordPolicyMinLengthType")
+var iIahx = n("PasswordPolicyType")
+var iU7t5 = n("PasswordResetRequiredException")
+var ig9XV = n("PasswordType")
+var idnTL = n("PoolQueryLimitType")
+var iDiag = n("PrecedenceType")
+var iYZGb = n("PreconditionNotMetException")
+var irnTp = n("PreSignedUrlType")
+var ioZ04 = n("PreTokenGenerationLambdaVersionType")
+var iYbp2 = n("PreTokenGenerationVersionConfigType")
+var iThRf = n("PreventUserExistenceErrorTypes")
+var ihzGD = n("PriorityType")
+var ignF2 = n("ProviderDescription")
+var iG6WW = n("ProviderDetailsType")
+var i3j5m = n("ProviderNameType")
+var iLArm = n("ProviderNameTypeV2")
+var itDja = n("ProvidersListType")
+var iy65e = n("ProviderUserIdentifierType")
+var ixD74 = n("QueryLimit")
+var iV6J2 = n("QueryLimitType")
+var ies3N = n("RecoveryMechanismsType")
+var i6Jx6 = n("RecoveryOptionNameType")
+var id4HZ = n("RecoveryOptionType")
+var iVcMU = n("RedirectUrlType")
+var i9nQC = n("RefreshTokenReuseException")
+var iSuTL = n("RefreshTokenRotationType")
+var ipynt = n("RefreshTokenValidityType")
+var iz5ah = n("RegionCodeType")
+var iyakJ = n("RegionNameType")
+var i4OXn = n("RelyingPartyIdType")
+var iJoop = n("ReplicaRegionsType")
+var igsYz = n("ReplicaRoleType")
+var iSdg3 = n("ReplicaStatusType")
+var iOzJw = n("ResourceIdType")
+var iLxGd = n("ResourceListType")
+var ivunP = n("ResourceNotFoundException")
+var iRfyr = n("ResourceServerIdentifierType")
+var irSUk = n("ResourceServerManagedByType")
+var iXaxj = n("ResourceServerNameType")
+var iWXHD = n("ResourceServerScopeDescriptionType")
+var ixThS = n("ResourceServerScopeListType")
+var ia4Mj = n("ResourceServerScopeNameType")
+var ipXgJ = n("ResourceServerScopeType")
+var iOJ4j = n("ResourceServersListType")
+var i3SS1 = n("ResourceServerType")
+var i7QI9 = n("RestorationDescriptionType")
+var in8M6 = n("RestorationListType")
+var i3x2t = n("RestorationType")
+var i4cdd = n("RestoreIdType")
+var irk56 = n("RestorePreviewListType")
+var ikiyC = n("RestorePreviewType")
+var idYAQ = n("RestoreStatusType")
+var iWHi8 = n("RetryGracePeriodSecondsType")
+var i8ZPe = n("RevokeAssociatedSessionsType")
+var iyy9f = n("RiskConfigurationType")
+var iB2YX = n("RiskDecisionType")
+var iaRsS = n("RiskExceptionConfigurationType")
+var icHtI = n("RiskLevelType")
+var ikldz = n("RoutingType")
+var iMbWV = n("S3ArnType")
+var io0l6 = n("S3BucketType")
+var icFIy = n("S3ConfigurationType")
+var iPePW = n("SchemaAttributesListType")
+var izBR9 = n("SchemaAttributeType")
+var inlWK = n("ScopeDoesNotExistException")
+var iQTih = n("ScopeListType")
+var iFdnv = n("ScopeType")
+var ioLgB = n("SearchedAttributeNamesListType")
+var iEeW1 = n("SearchPaginationTokenType")
+var iA8fc = n("SecretCodeType")
+var i2pjH = n("SecretHashType")
+var iFng6 = n("SecurityPolicyType")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Dt = n("SESConfigurationSet")
+var ioyIY = n("SessionDescriptionType")
+var iqsk9 = n("SessionDeviceType")
+var idKR4 = n("SessionIdType")
+var iJhOq = n("SessionIpAddressType")
+var iM7aS = n("SessionLocationCityType")
+var iusv9 = n("SessionLocationCountryType")
+var i4lxI = n("SessionLocationType")
+var iqbQg = n("SessionsListType")
+var idEcD = n("SessionType")
+var iCanB = n("SessionTypeType")
+var i5aBp = n("SignInPolicyType")
+var iyljc = n("SkippedIPRangeListType")
+var iacZr = n("SmsConfigurationType")
+var irTzJ = n("SmsInviteMessageType")
+var iqSir = n("SmsMfaConfigType")
+var ifMJi = n("SMSMfaSettingsType")
+var iG7PM = n("SmsVerificationMessageType")
+var iltjP = n("SoftwareTokenMfaConfigType")
+var iUB1Z = n("SoftwareTokenMFANotFoundException")
+var iBR97 = n("SoftwareTokenMfaSettingsType")
+var it7fZ = n("SoftwareTokenMFAUserCodeType")
+var iITOY = n("SSOSessionMaxValidityMinutesType")
+var iDStX = n("StatusType")
+var i5FX0 = n("StringAttributeConstraintsType")
+var iPaks = n("StringToStringMapType")
+var iJAOs = n("StringType")
+var ia3tE = n("SupportedIdentityProvidersListType")
+var iiZmE = n("TagKeysType")
+var idqK5 = n("TagValueType")
+var iYvUR = n("TemporaryPasswordValidityDaysType")
+var iTeY2 = n("TermsDescriptionListType")
+var iaEts = n("TermsDescriptionType")
+var iphic = n("TermsEnforcementType")
+var iDsDa = n("TermsExistsException")
+var i18x6 = n("TermsIdType")
+var iq4O1 = n("TermsNameType")
+var inu5R = n("TermsSourceType")
+var i8aaY = n("TermsType")
+var i6Mki = n("TierChangeNotAllowedException")
+var ilbbB = n("TimeUnitsType")
+var ink4Q = n("TokenModelType")
+var iGVLW = n("TokenTypeIdentifierType")
+var iX8IP = n("TokenValidityUnitsType")
+var iVrhZ = n("TooManyFailedAttemptsException")
+var irBxz = n("TooManyRequestsException")
+var iEroS = n("UICustomizationType")
+var iZNCy = n("UnauthorizedException")
+var iYYBM = n("UnexpectedLambdaException")
+var imVzF = n("UnsupportedIdentityProviderException")
+var i1xfn = n("UnsupportedOperationException")
+var iIpQr = n("UnsupportedTokenTypeException")
+var itiDv = n("UnsupportedUserStateException")
+var iZFPH = n("UpdateReplicaStatusType")
+var i740j = n("URLPatternListType")
+var iRiFt = n("URLPatternType")
+var iOEWO = n("UserAttributeUpdateSettingsType")
+var iQNRJ = n("UserContextDataType")
+var iWyzq = n("UserFilterType")
+var icPxl = n("UserImportInProgressException")
+var i8e7M = n("UserImportJobIdType")
+var irc96 = n("UserImportJobNameType")
+var iVXt6 = n("UserImportJobsListType")
+var i5yUB = n("UserImportJobStatusType")
+var inDJ2 = n("UserImportJobType")
+var iR6Qt = n("UserLambdaValidationException")
+var iFpSf = n("UserMFASettingListType")
+var i7rYv = n("UsernameAttributesListType")
+var i7qWU = n("UsernameAttributeType")
+var i37RN = n("UsernameConfigurationType")
+var ifRE7 = n("UsernameExistsException")
+var iYqhq = n("UsernameType")
+var izO8J = n("UserNotConfirmedException")
+var ixR4Y = n("UserNotFoundException")
+var iBbj9 = n("UserPoolAddOnNotEnabledException")
+var inDBy = n("UserPoolAddOnsType")
+var i6J8V = n("UserPoolClientDescription")
+var iCCHc = n("UserPoolClientListType")
+var iwzsM = n("UserPoolClientType")
+var iwOon = n("UserPoolDescriptionType")
+var ikTnu = n("UserPoolIdType")
+var ikxs4 = n("UserPoolListType")
+var iGCC4 = n("UserPoolMfaType")
+var i0Dvx = n("UserPoolNameType")
+var isdPi = n("UserPoolPolicyType")
+var iOwPi = n("UserPoolReplicaListType")
+var i3eAT = n("UserPoolReplicaType")
+var iekxL = n("UserPoolTaggingException")
+var iNpCm = n("UserPoolTagsListType")
+var iLR9S = n("UserPoolTagsType")
+var iU1Zc = n("UserPoolTierType")
+var iRCvX = n("UserPoolTokenSessionConfigType")
+var i3ad5 = n("UserPoolType")
+var iRqPt = n("UserSessionTrackingType")
+var isGHN = n("UsersListType")
+var i1AcW = n("UserStatusType")
+var iZB06 = n("UserType")
+var i3DfW = n("UserVerificationType")
+var ikotk = n("VerificationMessageTemplateType")
+var iErP5 = n("VerifiedAttributesListType")
+var i8tzu = n("VerifiedAttributeType")
+var iLOyP = n("VerifySoftwareTokenResponseType")
+var iUzOw = n("WebAuthnAuthenticatorAttachmentType")
+var i7wwl = n("WebAuthnAuthenticatorTransportsList")
+var icDil = n("WebAuthnAuthenticatorTransportType")
+var i1DvB = n("WebAuthnChallengeNotFoundException")
+var iIsob = n("WebAuthnClientMismatchException")
+var iHNve = n("WebAuthnConfigurationMissingException")
+var iSUPq = n("WebAuthnConfigurationType")
+var iufQP = n("WebAuthnCredentialDescription")
+var i1V1t = n("WebAuthnCredentialDescriptionListType")
+var iTORf = n("WebAuthnCredentialNotSupportedException")
+var ifV1s = n("WebAuthnCredentialsQueryLimitType")
+var i534g = n("WebAuthnFactorConfigurationType")
+var i5xfb = n("WebAuthnMfaSettingsType")
+var iePbJ = n("WebAuthnNotEnabledException")
+var i6H85 = n("WebAuthnOriginNotAllowedException")
+var irUJU = n("WebAuthnRelyingPartyMismatchException")
+var iBgwv = n("WrappedBooleanType")
+var ig2lF = n("WrappedIntegerType")
+var iMVTb = n("AddCustomAttributesRequest")
+var iiUa0 = n("AddCustomAttributesResponse")
+var i6gk4 = n("AddUserPoolClientSecretRequest")
+var iKsAm = n("AddUserPoolClientSecretResponse")
+var ir7lK = n("AdminAddUserToGroupRequest")
+var i8sTb = n("AdminConfirmSignUpRequest")
+var iNSb6 = n("AdminConfirmSignUpResponse")
+var iiXF5 = n("AdminCreateUserRequest")
+var iMBbw = n("AdminCreateUserResponse")
+var ijBU8 = n("AdminDeleteSoftwareTokenRequest")
+var iTl44 = n("AdminDeleteSoftwareTokenResponse")
+var it1xj = n("AdminDeleteUserAttributesRequest")
+var ifPsl = n("AdminDeleteUserAttributesResponse")
+var iw1Wd = n("AdminDeleteUserRequest")
+var iqMD3 = n("AdminDisableProviderForUserRequest")
+var iQdyr = n("AdminDisableProviderForUserResponse")
+var ib8GB = n("AdminDisableUserRequest")
+var i5bXR = n("AdminDisableUserResponse")
+var iUgcM = n("AdminEnableUserRequest")
+var iFIPR = n("AdminEnableUserResponse")
+var iiyUH = n("AdminForgetDeviceRequest")
+var iMgXK = n("AdminGetDeviceRequest")
+var ix95S = n("AdminGetDeviceResponse")
+var iVYJQ = n("AdminGetUserAuthFactorsRequest")
+var iJbXe = n("AdminGetUserAuthFactorsResponse")
+var iuDdB = n("AdminGetUserRequest")
+var iBjjY = n("AdminGetUserResponse")
+var iVtWB = n("AdminInitiateAuthRequest")
+var iIn4h = n("AdminInitiateAuthResponse")
+var isYff = n("AdminLinkProviderForUserRequest")
+var ipUAi = n("AdminLinkProviderForUserResponse")
+var iYcyG = n("AdminListDevicesRequest")
+var iEm3B = n("AdminListDevicesResponse")
+var igPBs = n("AdminListGroupsForUserRequest")
+var i8ZuH = n("AdminListGroupsForUserResponse")
+var idjBM = n("AdminListUserAuthEventsRequest")
+var i5Nbh = n("AdminListUserAuthEventsResponse")
+var izuXG = n("AdminListUserSessionsRequest")
+var iHAJG = n("AdminListUserSessionsResponse")
+var i8VZi = n("AdminRemoveUserFromGroupRequest")
+var iy3hz = n("AdminResetUserPasswordRequest")
+var i8oyZ = n("AdminResetUserPasswordResponse")
+var i0r9P = n("AdminRespondToAuthChallengeRequest")
+var iot9A = n("AdminRespondToAuthChallengeResponse")
+var iYgle = n("AdminRevokeUserSessionRequest")
+var iSOjS = n("AdminRevokeUserSessionResponse")
+var il2vn = n("AdminSetUserMFAPreferenceRequest")
+var ijBDv = n("AdminSetUserMFAPreferenceResponse")
+var ifsCm = n("AdminSetUserPasswordRequest")
+var iwcl5 = n("AdminSetUserPasswordResponse")
+var ivPUM = n("AdminSetUserSettingsRequest")
+var i7lUE = n("AdminSetUserSettingsResponse")
+var i4itq = n("AdminUpdateAuthEventFeedbackRequest")
+var iiyzs = n("AdminUpdateAuthEventFeedbackResponse")
+var iXIls = n("AdminUpdateDeviceStatusRequest")
+var iE4pr = n("AdminUpdateDeviceStatusResponse")
+var iBuAH = n("AdminUpdateUserAttributesRequest")
+var izPi1 = n("AdminUpdateUserAttributesResponse")
+var iteu8 = n("AdminUserGlobalSignOutRequest")
+var iltpr = n("AdminUserGlobalSignOutResponse")
+var iQQR8 = n("AssociateSoftwareTokenRequest")
+var iwokG = n("AssociateSoftwareTokenResponse")
+var iOEbw = n("CancelPointInTimeRecoveryRequest")
+var i89ZC = n("CancelPointInTimeRecoveryResponse")
+var i6ixs = n("ChangePasswordRequest")
+var ilpLr = n("ChangePasswordResponse")
+var iVWCC = n("CompleteWebAuthnRegistrationRequest")
+var i5c9y = n("CompleteWebAuthnRegistrationResponse")
+var iJPTv = n("ConfirmDeviceRequest")
+var ixc8N = n("ConfirmDeviceResponse")
+var ixihz = n("ConfirmForgotPasswordRequest")
+var i3Snf = n("ConfirmForgotPasswordResponse")
+var iyFv0 = n("ConfirmSignUpRequest")
+var i01nY = n("ConfirmSignUpResponse")
+var iVavK = n("CreateCIMDPolicyRequest")
+var i9QLg = n("CreateCIMDPolicyResponse")
+var irbql = n("CreateGroupRequest")
+var iAymr = n("CreateGroupResponse")
+var iiNPg = n("CreateIdentityProviderRequest")
+var iDvWD = n("CreateIdentityProviderResponse")
+var iZiyX = n("CreateManagedLoginBrandingRequest")
+var ikDwM = n("CreateManagedLoginBrandingResponse")
+var ibP9A = n("CreateResourceServerRequest")
+var iDAZT = n("CreateResourceServerResponse")
+var iIdwW = n("CreateTermsRequest")
+var i5nz1 = n("CreateTermsResponse")
+var i2xNH = n("CreateUserImportJobRequest")
+var iAKZ6 = n("CreateUserImportJobResponse")
+var i67MG = n("CreateUserPoolClientRequest")
+var icbt2 = n("CreateUserPoolClientResponse")
+var iXlbv = n("CreateUserPoolDomainRequest")
+var i8PXU = n("CreateUserPoolDomainResponse")
+var iTxWq = n("CreateUserPoolRequest")
+var itMmK = n("CreateUserPoolResponse")
+var ip1Ey = n("CreateUserPoolReplicaRequest")
+var ipzDd = n("CreateUserPoolReplicaResponse")
+var iLzPn = n("DeleteCIMDPolicyRequest")
+var i6q09 = n("DeleteCIMDPolicyResponse")
+var i2WgV = n("DeleteGroupRequest")
+var iOx37 = n("DeleteIdentityProviderRequest")
+var icCkB = n("DeleteManagedLoginBrandingRequest")
+var ipz7c = n("DeleteResourceServerRequest")
+var iLzGl = n("DeleteTermsRequest")
+var il3Ts = n("DeleteUserAttributesRequest")
+var iAOxg = n("DeleteUserAttributesResponse")
+var iVr6d = n("DeleteUserRequest")
+var iY2W9 = n("DeleteUserPoolClientRequest")
+var ikpjn = n("DeleteUserPoolClientSecretRequest")
+var i1EN0 = n("DeleteUserPoolClientSecretResponse")
+var iyVvZ = n("DeleteUserPoolDomainRequest")
+var i4JvW = n("DeleteUserPoolDomainResponse")
+var iShPh = n("DeleteUserPoolRequest")
+var igzKS = n("DeleteUserPoolReplicaRequest")
+var iVis2 = n("DeleteUserPoolReplicaResponse")
+var iw4vd = n("DeleteWebAuthnCredentialRequest")
+var ivk1c = n("DeleteWebAuthnCredentialResponse")
+var iF5nB = n("DescribeCIMDPolicyRequest")
+var izwvZ = n("DescribeCIMDPolicyResponse")
+var iWBDC = n("DescribeIdentityProviderRequest")
+var iAmHx = n("DescribeIdentityProviderResponse")
+var i6sBM = n("DescribeManagedLoginBrandingByClientRequest")
+var i9XBN = n("DescribeManagedLoginBrandingByClientResponse")
+var irZBe = n("DescribeManagedLoginBrandingRequest")
+var i8Ky1 = n("DescribeManagedLoginBrandingResponse")
+var iOapn = n("DescribePointInTimeRecoveryRequest")
+var iR1dZ = n("DescribePointInTimeRecoveryResponse")
+var irQoT = n("DescribeResourceServerRequest")
+var iaL2C = n("DescribeResourceServerResponse")
+var ifHoV = n("DescribeRiskConfigurationRequest")
+var iP8XQ = n("DescribeRiskConfigurationResponse")
+var iCwvz = n("DescribeTermsByClientRequest")
+var iAd5V = n("DescribeTermsByClientResponse")
+var iw5kR = n("DescribeTermsRequest")
+var i4wpQ = n("DescribeTermsResponse")
+var iyTNn = n("DescribeUserImportJobRequest")
+var iRH37 = n("DescribeUserImportJobResponse")
+var i3eNa = n("DescribeUserPoolClientRequest")
+var iQPl7 = n("DescribeUserPoolClientResponse")
+var iOMEr = n("DescribeUserPoolDomainRequest")
+var iP7bP = n("DescribeUserPoolDomainResponse")
+var i2ZuF = n("DescribeUserPoolRequest")
+var iJefv = n("DescribeUserPoolResponse")
+var iRJ9H = n("ForgetDeviceRequest")
+var i9DbN = n("ForgotPasswordRequest")
+var iu1Qa = n("ForgotPasswordResponse")
+var iT1pQ = n("GetClientTokenRequest")
+var iGnAx = n("GetClientTokenResponse")
+var iz0PJ = n("GetCSVHeaderRequest")
+var iBqB1 = n("GetCSVHeaderResponse")
+var iIFMI = n("GetDerivedTokenRequest")
+var i70Jj = n("GetDerivedTokenResponse")
+var iCkcv = n("GetDeviceRequest")
+var iBbyo = n("GetDeviceResponse")
+var isCBM = n("GetGroupRequest")
+var iHoun = n("GetGroupResponse")
+var iHGxs = n("GetIdentityProviderByIdentifierRequest")
+var iOT4N = n("GetIdentityProviderByIdentifierResponse")
+var iLo0h = n("GetLogDeliveryConfigurationRequest")
+var iFP5L = n("GetLogDeliveryConfigurationResponse")
+var iURgM = n("GetProvisionedLimitRequest")
+var ibNtO = n("GetProvisionedLimitResponse")
+var ik7hX = n("GetSigningCertificateRequest")
+var iSgKZ = n("GetSigningCertificateResponse")
+var iaiJ6 = n("GetTokensFromRefreshTokenRequest")
+var i7DzL = n("GetTokensFromRefreshTokenResponse")
+var iHBTX = n("GetUICustomizationRequest")
+var i8lkv = n("GetUICustomizationResponse")
+var itTqk = n("GetUserAttributeVerificationCodeRequest")
+var iyoZg = n("GetUserAttributeVerificationCodeResponse")
+var iU6Lq = n("GetUserAuthFactorsRequest")
+var ifvtI = n("GetUserAuthFactorsResponse")
+var iLYdM = n("GetUserRequest")
+var iwjOh = n("GetUserResponse")
+var ivrfM = n("GetUserPoolClientSessionConfigurationRequest")
+var iXDuC = n("GetUserPoolClientSessionConfigurationResponse")
+var iHaGg = n("GetUserPoolMfaConfigRequest")
+var idFUU = n("GetUserPoolMfaConfigResponse")
+var ioEnF = n("GetUserPoolSessionConfigurationRequest")
+var iC7Cs = n("GetUserPoolSessionConfigurationResponse")
+var iGNIA = n("GlobalSignOutRequest")
+var ibuzM = n("GlobalSignOutResponse")
+var iBcQM = n("InitiateAuthRequest")
+var iPfql = n("InitiateAuthResponse")
+var i7B5e = n("InitiatePointInTimeRecoveryRequest")
+var i4UGw = n("InitiatePointInTimeRecoveryResponse")
+var iAoMg = n("ListCIMDPoliciesRequest")
+var i7yBV = n("ListCIMDPoliciesResponse")
+var iw2bP = n("ListClientMetadataURLsRequest")
+var iJo1B = n("ListClientMetadataURLsResponse")
+var iOU9C = n("ListDevicesRequest")
+var iUT2c = n("ListDevicesResponse")
+var ilRfA = n("ListGroupsRequest")
+var iER2J = n("ListGroupsResponse")
+var ia7cz = n("ListIdentityProvidersRequest")
+var iJU3D = n("ListIdentityProvidersResponse")
+var iMund = n("ListPointInTimeRecoveriesRequest")
+var iQ4eu = n("ListPointInTimeRecoveriesResponse")
+var iDCeQ = n("ListResourceServersRequest")
+var iasxr = n("ListResourceServersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iJSUY = n("ListTermsRequest")
+var iYuvo = n("ListTermsResponse")
+var idGND = n("ListUserImportJobsRequest")
+var iGmmp = n("ListUserImportJobsResponse")
+var izsqw = n("ListUserPoolClientSecretsRequest")
+var inSfQ = n("ListUserPoolClientSecretsResponse")
+var i2bq2 = n("ListUserPoolClientsRequest")
+var iodm9 = n("ListUserPoolClientsResponse")
+var iXBUC = n("ListUserPoolReplicasRequest")
+var iWEn8 = n("ListUserPoolReplicasResponse")
+var ibjQj = n("ListUserPoolsRequest")
+var i837V = n("ListUserPoolsResponse")
+var ihQ2M = n("ListUserSessionsRequest")
+var i5RRG = n("ListUserSessionsResponse")
+var iRFa4 = n("ListUsersInGroupRequest")
+var ivcse = n("ListUsersInGroupResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var i4AEh = n("ListWebAuthnCredentialsRequest")
+var iW4ek = n("ListWebAuthnCredentialsResponse")
+var iqQ5D = n("ResendConfirmationCodeRequest")
+var iyi0P = n("ResendConfirmationCodeResponse")
+var iJyAc = n("RespondToAuthChallengeRequest")
+var iHyPw = n("RespondToAuthChallengeResponse")
+var iK6hh = n("RevokeTokenRequest")
+var ino1q = n("RevokeTokenResponse")
+var iARcQ = n("RevokeUserSessionRequest")
+var iskO1 = n("RevokeUserSessionResponse")
+var i0mA4 = n("SetLogDeliveryConfigurationRequest")
+var i5jYK = n("SetLogDeliveryConfigurationResponse")
+var igvu6 = n("SetRiskConfigurationRequest")
+var iVCcX = n("SetRiskConfigurationResponse")
+var iJyuN = n("SetUICustomizationRequest")
+var iHJAv = n("SetUICustomizationResponse")
+var i1vq6 = n("SetUserMFAPreferenceRequest")
+var iOM6P = n("SetUserMFAPreferenceResponse")
+var iEbhV = n("SetUserPoolClientSessionConfigurationRequest")
+var iyBQo = n("SetUserPoolClientSessionConfigurationResponse")
+var iglRM = n("SetUserPoolMfaConfigRequest")
+var ineTV = n("SetUserPoolMfaConfigResponse")
+var iNe1b = n("SetUserPoolSessionConfigurationRequest")
+var ixUST = n("SetUserPoolSessionConfigurationResponse")
+var i9GNQ = n("SetUserSettingsRequest")
+var i6hzB = n("SetUserSettingsResponse")
+var ix6Li = n("SignUpRequest")
+var i6ATx = n("SignUpResponse")
+var itFYJ = n("StartPointInTimeRecoveryRequest")
+var i5lRh = n("StartPointInTimeRecoveryResponse")
+var iAKwp = n("StartUserImportJobRequest")
+var iPlEl = n("StartUserImportJobResponse")
+var iyq1b = n("StartWebAuthnRegistrationRequest")
+var iOHK5 = n("StartWebAuthnRegistrationResponse")
+var iQ3HU = n("StopUserImportJobRequest")
+var ilBsI = n("StopUserImportJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iBgHV = n("UpdateAuthEventFeedbackRequest")
+var iLDPp = n("UpdateAuthEventFeedbackResponse")
+var iVCC2 = n("UpdateCIMDPolicyRequest")
+var iGVQ3 = n("UpdateCIMDPolicyResponse")
+var iJ9D2 = n("UpdateClientMetadataURLStateRequest")
+var i8F2X = n("UpdateClientMetadataURLStateResponse")
+var iV5CH = n("UpdateDeviceStatusRequest")
+var iishV = n("UpdateDeviceStatusResponse")
+var ipjV1 = n("UpdateGroupRequest")
+var igBYo = n("UpdateGroupResponse")
+var ionVA = n("UpdateIdentityProviderRequest")
+var iDu4p = n("UpdateIdentityProviderResponse")
+var ieRUt = n("UpdateManagedLoginBrandingRequest")
+var iK94r = n("UpdateManagedLoginBrandingResponse")
+var iz5lq = n("UpdateProvisionedLimitRequest")
+var iD8i4 = n("UpdateProvisionedLimitResponse")
+var iAuZV = n("UpdateResourceServerRequest")
+var ie0R3 = n("UpdateResourceServerResponse")
+var iwquZ = n("UpdateTermsRequest")
+var iuchC = n("UpdateTermsResponse")
+var i3hSR = n("UpdateUserAttributesRequest")
+var iWvbp = n("UpdateUserAttributesResponse")
+var iKsr3 = n("UpdateUserPoolClientRequest")
+var ip7s6 = n("UpdateUserPoolClientResponse")
+var iUFKO = n("UpdateUserPoolDomainRequest")
+var iJYK9 = n("UpdateUserPoolDomainResponse")
+var iAZgP = n("UpdateUserPoolRequest")
+var iFldn = n("UpdateUserPoolResponse")
+var ifm8p = n("UpdateUserPoolReplicaRequest")
+var i29Sv = n("UpdateUserPoolReplicaResponse")
+var i6tOQ = n("VerifySoftwareTokenRequest")
+var i1jn7 = n("VerifySoftwareTokenResponse")
+var i4Hu4 = n("VerifyUserAttributeRequest")
+var ivun8 = n("VerifyUserAttributeResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://cognito-idp.amazonaws.com/doc/2016-04-18/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var maC7k = l(&s4c9v)
+var mxat4 = l(&sJzLS, &sJR7k, &sL2In)
+var m0DDT = l(&s3zuG, &sBn4I)
+var m0n6R = l(&sCprY, &scnT8, &s5DeM, &syAHr)
+var mjzjh = l(&sSgtZ, &shUYF)
+var mXxMq = l(&sxkLk, &sgCnp)
+var mPFJq = l(&sqFNJ)
+var mUtVw = l(&s5YEX, &s0ETI)
+var mfrfE = l(&sZiZs, &skaHj, &s82Q9)
+var mmc1Y = l(&sIhaw)
+var mKaWm = l(&sQH34, &sH6mJ)
+var mqA2S = l(&sIjZG, &sdk4I, &sqA0S)
+var mipjM = l(&s7UJ0)
+var mRhJY = l(&s2H91, &syTqX, &slj96)
+var mybsy = l(&seWXy)
+var mhXBM = l(&sXS2U)
+var mlxoY = l(&svCGa, &sndwA, &sp7IB, &sfhs6, &sJZ6s)
+var mlVzP = l(&s7QwI)
+var mK5rb = lh(&hK5rb, &s6Fgs, &sSUJj, &sFiom, &sDvvm, &sBaWr, &sHWx6, &sZqQ7, &s4W05, &shhQ3, &sOHVk, &s55Ze, &sxYUT, &sOrmI, &s2Qa8, &s4KqN)
+var mD9Uv = l(&sCcCb, &s9k5S, &ssQwh, &sDbQs, &sNCGb)
+var mhn7w = l(&sAnLa)
+var mTzbP = l(&sSglv, &sxOkP, &sEpvy, &szIae, &sDVWw)
+var mGUWV = l(&sEKmK, &sLtw8, &sUwaK, &stRLf)
+var mJrGN = l(&sUVGf)
+var m9ubR = l(&sqAyl, &shVJx)
+var mH9h4 = l(&s5jzo)
+var m7y4m = l(&sfBuJ)
+var mOgqL = l(&sB59b, &s20ku)
+var mGmmZ = l(&stwI8)
+var mlASq = l(&sasSL, &sp9no, &s6Mt3, &sL7RR, &sdOjL, &sRJX4)
+var mji3l = l(&sbSZs)
+var mX9lB = l(&sXYQ7, &srGSk, &sZpMr, &sOPbK, &sg6xf, &sc35u, &sCYTh, &sBgpx)
+var mqYXl = l(&sJBU5, &sZJJQ, &sEDpW, &sRdkS, &sq1KH)
+var mEbL9 = l(&sfeo6, &suLni, &sg2Iu, &sSLGx, &sSxGv, &smah5, &sIa2Q, &sUrd0)
+var m77qG = l(&s5qxn, &st9LS)
+var mNgAP = l(&s4qky)
+var mECb2 = l(&szsK1)
+var mxG2l = l(&scn9v)
+var m2IRb = l(&sRRdo)
+var muaIW = l(&sL17t, &sHwaJ)
+var mtKaj = lh(&htKaj, &sWgjr, &sC1Q8, &sOTDf, &sDyoo, &sQJ8M, &swlfq, &s2nwq, &slQ8d, &sp6oV, &sf1uP, &sb5VN, &s2baA, &sC3m3, &sGsWV, &sLHQV, &spRlO)
+var m24Ni = l(&sYr57, &sC1jB)
+var mY7t2 = l(&sCdfO, &sXNoy)
+var mktN2 = l(&shDqE)
+var mZPst = l(&sgT8y, &sxdXP)
+var mB4AD = l(&s4OGP, &s2kdP)
+var mMR9C = l(&szpQF, &svlGu)
+var mdXrm = l(&sw0bL)
+var mzXAB = l(&sYUsE, &s8X6S, &sX5Cp, &s2z4f, &srLxQ, &sWvBc)
+var maUvW = l(&spF8P, &sIdGm, &s2zhM, &sPLBB, &sbn6O, &sH8CC, &ssOUT, &s61ar)
+var mpDUB = l(&sFkjK, &sikz3, &sTpUa)
+var mhnd6 = l(&sfdrQ, &s6H8m)
+var mjUAY = l(&s5pSV)
+var mnkkn = l(&sRQoz, &sgC9s, &sA8fY)
+var mtG4k = l(&sYMP8)
+var m3pZt = l(&sOorI)
+var mCtU0 = l(&salHP, &snDyh, &sADS4)
+var m112j = l(&s7Q08)
+var mlwd3 = l(&s07Vh, &sPSE1)
+var mAfJA = l(&sv7fd)
+var m01TD = l(&sWI8U)
+var muAwi = l(&sHKQQ, &sIknB, &sGJgg)
+var mAXsN = l(&s1HI4)
+var mztU8 = l(&sQvTU)
+var mUZfv = l(&sD0qR, &s0bCx, &syjED)
+var mdfzy = l(&sArVr)
+var mZ2az = l(&sXgTU, &so6z1)
+var mbOtU = l(&sNIM1, &svOpc)
+var mXhbY = l(&sUGpQ)
+var mB1UR = l(&sljwY)
+var mAKXs = l(&s5A2H, &sDuUs, &sCWdO, &sI422, &sYWtm)
+var mX8Mx = l(&sQ8NR)
+var m3Iug = l(&sRFfM, &s9TEO)
+var mZAIg = l(&sHn97, &s9N46)
+var mnF1G = l(&svGAj)
+var mgD8E = l(&siIZN, &sD9rg)
+var mOVMf = l(&sn8Qg)
+var mauep = l(&s9k1y, &snkO0, &sGa4W, &snZ43, &s7jvy)
+var moX89 = l(&sXKBr, &sYrEN)
+var mj3EN = l(&syWLU, &sUu2R)
+var mP66k = l(&sYyzC)
+var mtHrL = l(&s8Ra1, &sy3Yy)
+var mDprl = l(&sSdAH, &sf2DA)
+var mRcYW = l(&sSbuT)
+var mh6kQ = l(&sjz4J)
+var m7Cn4 = l(&sZqYI, &sLBkv)
+var mmpRM = l(&sA4UZ, &s4IVH)
+var mP7Rd = l(&sd8Yf, &sMqz0, &srXTz, &sdvZL, &su9dh)
+var mpSQY = lh(&hpSQY, &smZK2, &sNccd, &sgFU0, &sS64H, &swpzw, &sF10c, &spJvX, &sZMcS, &sLIPc, &srlik)
+var mKmDF = l(&stoXX, &sQk3m, &svOd4, &sZ865, &s7Xax)
+var mdWxk = l(&szkxC)
+var m3n8U = l(&sqE6r, &sh2l2, &sG68h, &sjCVS, &sxPyY)
+var mW4vW = l(&sDPRo, &syG2Q)
+var mTxMQ = l(&soJqS, &sUE2Y)
+var m5SM3 = l(&s2EB1, &sYgI3)
+var mbgmO = l(&s0k6C)
+var meP2r = l(&soZ3D, &sPzAD)
+var mrDbU = l(&sy5ei, &s9iMO, &s7ORG, &so4VU, &s8lbN, &synTo, &sr3Mw)
+var mLnyh = l(&sqfRP, &sGBXM, &sw20w, &sBveY, &s0R2i)
+var mX1zc = l(&s36SY, &sAii9, &sWbZ5)
+var mFqFq = l(&sgwgt)
+var m24Qm = l(&savqP, &sIQEI, &serVw)
+var m5fJJ = l(&sRZmV, &sngkb, &sFv7P)
+var mWasN = l(&s5Twz, &slFbg, &sxJin)
+var moFu6 = l(&swxoY, &scSFe)
+var mTc7z = l(&suIec, &sEDNB, &sPdTA, &sivUA, &sVyMu)
+var m83V8 = l(&suesE)
+var m4zSm = l(&sk7xI)
+var mTia8 = lh(&hTia8, &sxDbX, &stX5f, &smdvo, &skYwp, &sljLv, &slUNm, &sUnBI, &shCbu, &sdSGT, &siMCq, &sfzw1)
+var mN9el = l(&sNpyF, &seBen)
+var m1YQt = l(&sWVFw, &siQwR)
+var m1xMg = l(&sG8bd)
+var mVaTj = l(&sIcI7, &sMGiS)
+var mRwen = l(&sylZi)
+var mjwP3 = l(&suAIt)
+var mGDXx = l(&sDUmG)
+var mgtpM = l(&sRaG6)
+var mcYXy = l(&s36eY, &s7L4n, &sBblm, &sS4NL, &s8gDe, &sKCIf, &sJ75n)
+var mZiUe = l(&sxOeK, &swNnN)
+var m32VG = l(&sh8zc)
+var m0UrI = lh(&h0UrI, &sf8Dy, &sgaLi, &s7Xy4, &sb0pX, &slPGY, &swnAG, &sqFk8, &sT83E, &soccr)
+var mIJXd = l(&s2MFY, &sB02M, &sd7Sf, &sqNuW, &sqH4f, &saycz)
+var mkNFB = l(&sm2ex)
+var mcrmd = l(&shU9b, &scPL0)
+var mlLN9 = l(&sfkNE)
+var mTIPd = l(&sDNYb)
+var mw1MU = l(&sFXmQ)
+var mBjvV = l(&stUvr)
+var mFAX0 = l(&sdHAU)
+var mVJI6 = l(&sDS4a)
+var mYGNY = l(&s0pch, &svR0p)
+var m1y6V = l(&sleeZ)
+var mdRs3 = l(&sN93Q)
+var mI9mk = l(&sWjUK)
+var muIDw = l(&sp2cX)
+var mOFSt = l(&sJaYn, &sdP15)
+var mocbN = l(&sb4PV)
+var mBvlb = l(&sB1S5, &skZtp)
+var mhQIS = l(&strLH, &sokWd)
+var m4uVY = lh(&h4uVY, &sLdbz, &slztt, &sFtvw, &sDbDH, &sr6qu, &savGH, &stBYN, &s68Wm, &sxzTk, &s2qdt, &s0FgE, &sFweO, &sJNAK, &sg18A, &sKYOa)
+var mgHDt = l(&sTd3k)
+var mhFhU = l(&sdQap, &s7OwT)
+var meC8n = l(&sjZ9s)
+var m3TP0 = l(&sjJKb, &slSdY, &sWQYm)
+var mO3Fu = l(&sW6s6, &sypic)
+var mePpd = l(&s3qnU)
+var m0Jka = l(&sTMUA)
+var m5DG4 = l(&sPZKc, &sfegT, &sIC2B, &sQDAl, &sNVyf)
+var msSur = l(&sid3X, &sd63H)
+var mEq02 = l(&spGBv, &sPEIy)
+var m5fhe = l(&s2YsO)
+var mS2Sy = l(&sK5Ur)
+var mrwKn = l(&snNhy, &sE8E8, &syk4O, &s5nUN, &ssnOh, &siDH6, &sJ7he)
+var motJz = l(&sJ3XZ, &sqj8w)
+var mOSo5 = l(&smr1a, &sHOWm, &syLTH)
+var mKnmq = l(&sawcA)
+var m7Q2N = l(&sYtQt)
+var m61ds = l(&siref, &sQRG5)
+var mifNt = l(&sOBca, &sspO8)
+var m6Yds = l(&sgaRT)
+var miQGx = l(&suAf1, &sNVIh, &s8ocB, &sVI5a, &spc6H, &sUimw)
+var mcmF9 = l(&sD5Sa, &sgPTl, &sX12n)
+var mHiB2 = l(&sgxl0, &sR3GU)
+var mIUQU = l(&srmbt)
+var m7xXh = l(&sAauo, &sYI8k, &sEZnC)
+var mgcKO = l(&svg9I, &siD88)
+var m4PHY = l(&swDRE)
+var m4W22 = l(&sT8wB, &syoyZ, &skTJY, &s6JmT)
+var mMsGj = l(&s99ed)
+var mIahx = l(&st8dy, &sWnw0, &sThF6, &sFvU6, &sIaJO, &soTcZ, &sjuYy)
+var mU7t5 = l(&s0rLR)
+var mYZGb = l(&siDW9)
+var moZ04 = l(&s6d2K, &s0sSn, &sy6Y6)
+var mYbp2 = l(&stpe8, &sglmx)
+var mThRf = l(&sH4pm, &sjMxT)
+var mgnF2 = l(&sxUzA, &sjmyp, &sm1DT, &s7nSX)
+var mG6WW = l(&sPxhJ, &sAsW5)
+var mtDja = l(&syNFA)
+var my65e = l(&s3jQb, &sCi5m, &sClPF)
+var mes3N = l(&s3qN4)
+var m6Jx6 = l(&sHiPm, &sw3Xx, &sonT5)
+var md4HZ = l(&sxvQe, &sEa9b)
+var m9nQC = l(&sFUnD)
+var mSuTL = l(&sd5sZ, &s06of)
+var mJoop = l(&sY43Z)
+var mgsYz = l(&s2plP, &sfQuH)
+var mSdg3 = l(&slZLP, &sI4No, &sXCG2, &s5hNU)
+var mLxGd = l(&sQvjv)
+var mvunP = l(&szfzD)
+var mrSUk = l(&sfRZV)
+var mxThS = l(&sOtU0)
+var mpXgJ = l(&sCcg4, &sojud)
+var mOJ4j = l(&sDJJA)
+var m3SS1 = l(&s8QXj, &sI3KT, &s3nFP, &sP3Lo, &s7Ul9)
+var m7QI9 = l(&sWca2, &sDg9W, &sLQCH)
+var mn8M6 = l(&s7uSJ)
+var m3x2t = l(&sGweV, &sFJf4, &sRBrq, &sEwEI, &svoPj)
+var mrk56 = l(&s332Y)
+var mkiyC = l(&s11Sw, &sKz2e, &slyA4, &sJRuU)
+var mdYAQ = lh(&hdYAQ, &sePTl, &sdi5F, &schOZ, &s3Jvo, &sDUrZ, &sPMkC, &sazkt, &s15pm, &sByRR)
+var m8ZPe = l(&sR2t4, &sAGOB)
+var myy9f = l(&sHUoJ, &s4irW, &srUUD, &sBl4K, &snhFZ, &sVBmS)
+var mB2YX = l(&sRJQl, &s5sbL, &stqWk)
+var maRsS = l(&sbK61, &sUI5Y)
+var mcHtI = l(&sAtZ6, &swau8, &sPy2z)
+var mkldz = l(&s4iiu)
+var mcFIy = l(&s2uvZ)
+var mPePW = l(&sY9fF)
+var mzBR9 = l(&sVKOh, &sSCYg, &sRrsu, &sqAge, &sgsLB, &sM9DU, &sUv38)
+var mnlWK = l(&sf6A6)
+var mQTih = l(&sujui)
+var moLgB = l(&sA1YQ)
+var mFng6 = l(&sjmNw, &slox1, &sRxuP)
+var m0a0b = l(&sqpX5)
+var moyIY = lh(&hoyIY, &sJb3P, &szTLY, &sUhc7, &sGL6L, &sJ4Ts, &sockQ, &s1Ai1, &sOJxT, &sVale, &sp7mZ)
+var m4lxI = l(&sLcth, &sRhns)
+var mqbQg = l(&s4qVT)
+var mCanB = l(&s69Xk, &sgQdF)
+var m5aBp = l(&sp0Nc)
+var myljc = l(&sNkxP)
+var macZr = l(&sL3gR, &sHT9w, &svPbe, &s1A6y)
+var mqSir = l(&sz6Vy, &sfyZq)
+var mfMJi = l(&sS5To, &sxiqc)
+var mltjP = l(&sHzUt)
+var mUB1Z = l(&sP1hy)
+var mBR97 = l(&sqlgT, &s8yLO)
+var mDStX = l(&saL64, &sdGKv)
+var m5FX0 = l(&sGLvH, &s0Gnb)
+var mPaks = l(&sPbFn, &sfEul)
+var ma3tE = l(&sHVQ5)
+var mTeY2 = l(&sINg1)
+var maEts = l(&sB8tE, &s6c5o, &s1oys, &smC25, &saO3g)
+var mphic = l(&s4fXk)
+var mDsDa = l(&s1FvY)
+var mnu5R = l(&s2qFk)
+var m8aaY = lh(&h8aaY, &sAIkj, &sVDNs, &sRTaa, &sgE5g, &sfpmz, &s3rdq, &s8fBt, &sDct3, &sJDvE)
+var m6Mki = l(&s3lM5)
+var mlbbB = l(&sTsGu, &s8N2n, &sLhLc, &sBFvY)
+var mGVLW = l(&sprva, &sBAup, &syxxG)
+var mX8IP = l(&s0MEK, &sAOJv, &slDqt)
+var mVrhZ = l(&sRb35)
+var mrBxz = l(&sYs1K)
+var mEroS = l(&sn7cN, &sBmrn, &sQ2ef, &sfxC6, &sKn5Z, &s4AUA, &sot2Y)
+var mZNCy = l(&s0Bcp)
+var mYYBM = l(&s5SDf)
+var mmVzF = l(&sSG2g)
+var m1xfn = l(&sCawu)
+var mIpQr = l(&shCu6)
+var mtiDv = l(&saXct)
+var mZFPH = l(&sbgwA, &shzN2)
+var m740j = l(&s1WTA)
+var mOEWO = l(&sqx3I)
+var mQNRJ = l(&ssUy1, &sGyxU)
+var mcPxl = l(&s7HSz)
+var mVXt6 = l(&swCto)
+var m5yUB = l(&s2fGB, &sKnP6, &sbYS9, &s3rhS, &sovns, &sRaTh, &sy1tv, &sZsdH)
+var mnDJ2 = lh(&hnDJ2, &soOAw, &scnK0, &sIBZ5, &sEvVX, &sQ9OU, &sZLpw, &sRTzS, &sq61i, &sSTlm, &swbVG, &swhta, &s61Z2, &sJJAa, &sficL)
+var mR6Qt = l(&saSMC)
+var mFpSf = l(&sASP7)
+var m7rYv = l(&sCxcZ)
+var m7qWU = l(&sI0E6, &sVAHi)
+var m37RN = l(&sp2Jw)
+var mfRE7 = l(&svOUW)
+var mzO8J = l(&sbW47)
+var mxR4Y = l(&sJoBR)
+var mBbj9 = l(&su6Om)
+var mnDBy = l(&srg9U, &suKQz)
+var m6J8V = l(&sNOt4, &sU9Re, &sWktj)
+var mCCHc = l(&sBcbH)
+var mwzsM = lh(&hwzsM, &snjuU, &sBtpd, &s65MZ, &sL03y, &s2Qk8, &sO0yP, &se7iF, &srcUj, &sE8PW, &scgAE, &s5sbI, &sBbmF, &sTUVW, &sCxqw, &spFV1, &sGws1, &sqUvy, &sNgMX, &sphQ5, &sixmA, &sk5vw, &szIC8, &s5f9J, &sOfYJ, &slmGe, &sHJSu, &sCbfK, &sdn8U)
+var mwOon = l(&slzAb, &ss4vD, &sTSR8, &sqpBa, &sTkXe, &sEp6L, &su1WK)
+var mkxs4 = l(&sXvva)
+var mGCC4 = l(&s6HLB, &soq4p, &sPSbf)
+var msdPi = l(&seANK, &sNGjI)
+var mOwPi = l(&stFVh)
+var m3eAT = l(&sBJwr, &sINeW, &sMIiR, &s4Wlx)
+var mekxL = l(&sIQDw)
+var mNpCm = l(&sXD9Z)
+var mLR9S = l(&stq0a, &sUFCe)
+var mU1Zc = l(&sTJZs, &sQZ4I, &sTUz2)
+var mRCvX = l(&sOfNX)
+var m3ad5 = lh(&h3ad5, &ss9OZ, &sAWrl, &s2a8O, &srVKb, &sVqFg, &soqcZ, &szMOo, &slsZc, &slHap, &sGyG4, &sHgnP, &sdkQG, &sZvha, &sz2XV, &skHiw, &sOTBY, &sXgPl, &sInur, &sn7W1, &sshUj, &sHCeH, &s86kl, &s8D9Q, &svFjf, &suqzL, &sS6MX, &sPMfN, &s1v8G, &sWFZD, &sgCxh, &sDM7C, &squN4, &sc8Hz, &s6npN, &st99V, &sXamx, &seHkj, &sAEer)
+var mRqPt = l(&stvQG, &s6wzh)
+var msGHN = l(&sbODu)
+var m1AcW = l(&sghQ1, &su7MI, &sW4hk, &sSKA8, &sr3f9, &s8uVX, &sYBtw, &sRZrt)
+var mZB06 = l(&stEOF, &sJRg9, &seW1s, &sMEun, &sohh6, &s849s, &szwYL)
+var m3DfW = l(&s8L1w, &sOiON)
+var mkotk = l(&sQcze, &sfdNt, &s4iyN, &sKrFF, &sxQYU, &s2ezn)
+var mErP5 = l(&sX4AE)
+var m8tzu = l(&sRLAN, &sejIq)
+var mLOyP = l(&sHVHd, &sKpe8)
+var m7wwl = l(&s4ww5)
+var m1DvB = l(&sPMCY)
+var mIsob = l(&skk5k)
+var mHNve = l(&sXFBU)
+var mSUPq = l(&sq56P, &sNVvv, &slq5o)
+var mufQP = l(&sclTC, &snHTp, &sMEMr, &sGFnX, &sJ7sg, &s8UZh)
+var m1V1t = l(&sBVA2)
+var mTORf = l(&sY2Io)
+var m534g = l(&s8N8E, &sYq2C)
+var m5xfb = l(&sA8wJ)
+var mePbJ = l(&sRD3e)
+var m6H85 = l(&s3P9G)
+var mrUJU = l(&s4sB5)
+var mMVTb = l(&sW6yW, &sZUfB)
+var m6gk4 = l(&sIMwo, &s2Xor, &sn8H0)
+var mKsAm = l(&sBja9)
+var mr7lK = l(&sYhbD, &s0ql0, &sWAMg)
+var m8sTb = l(&sJ4b8, &svN2V, &sFxUg)
+var miXF5 = lh(&hiXF5, &sJaXg, &suKHx, &sv0To, &spADq, &sRjE3, &sGkov, &sLaTk, &sIq9A, &s9P6U)
+var mMBbw = l(&snrOf)
+var mjBU8 = l(&s0nry, &sLfYR)
+var mt1xj = l(&sSJWC, &sRCcP, &skFhR)
+var mw1Wd = l(&sBoZc, &sLKUz)
+var mqMD3 = l(&sYigD, &s4nYi)
+var mb8GB = l(&sNbE1, &s5pL4)
+var mUgcM = l(&slAQ9, &smSeq)
+var miyUH = l(&sqzwl, &sAOWp, &srGKE)
+var mMgXK = l(&sphxF, &svKFq, &suoWm)
+var mx95S = l(&sSesM)
+var mVYJQ = l(&szPNP, &s8KCR)
+var mJbXe = l(&s2jgw, &s098f, &sXcwr, &sZdmp)
+var muDdB = l(&scxyP, &sxjKp)
+var mBjjY = lh(&hBjjY, &selyo, &shFwg, &sikRj, &sh7pe, &sacI8, &sgcUd, &sDR9F, &snlOH, &s7nYD)
+var mVtWB = l(&siUYt, &ssvgu, &s65nE, &sLrIO, &shjQ7, &sjEeZ, &sO4vM, &sYGeV)
+var mIn4h = l(&sz3n0, &s8ptc, &sm76L, &svut2, &snYz3)
+var msYff = l(&sjDUE, &siUVt, &sVwLB)
+var mYcyG = l(&saDdN, &sJgJz, &sWYqa, &sTaNO)
+var mEm3B = l(&sZXjJ, &st8D0)
+var mgPBs = l(&sMgHM, &sGBDU, &suB6H, &skQU3)
+var m8ZuH = l(&s6jG2, &svPMN)
+var mdjBM = l(&splzQ, &sCH8z, &sctPm, &s3VN2)
+var m5Nbh = l(&sdwFX, &sr6s4)
+var mzuXG = l(&sXAjT, &sG0lx, &sd2Ha)
+var mHAJG = l(&sFik9, &skveG)
+var m8VZi = l(&sXPls, &s12zz, &sTFKk)
+var my3hz = l(&ssyFa, &sP77d, &sZhML)
+var m0r9P = l(&s0vuQ, &sJwrH, &sIDwX, &sbe4z, &sAEca, &sPmjd, &swU0i, &sWVD6)
+var mot9A = l(&s0OCN, &snbzf, &s3Wk6, &sBODv, &skKfW)
+var mYgle = l(&sGfEo, &sU3od, &sJcRH, &sVhoN)
+var ml2vn = l(&swTNB, &s9gz6, &s9Qvp, &sacim, &saOgd, &sxyhZ)
+var mfsCm = l(&sYXbP, &s3BJi, &sSPGI, &svSC8)
+var mvPUM = l(&sYGpI, &sf6mp, &s5cQa)
+var m4itq = l(&sYI33, &sEvNb, &sNAvr, &swkKy)
+var mXIls = l(&sXW8L, &sfOKz, &sqoQp, &sW64V)
+var mBuAH = l(&s7x7v, &srIZA, &soLXZ, &sfQhF)
+var mteu8 = l(&sDUjc, &sfKPQ)
+var mQQR8 = l(&sKBTj, &sZycT)
+var mwokG = l(&sKc0M, &suM51)
+var mOEbw = l(&suxXH, &sP81q)
+var m89ZC = l(&sJTDL)
+var m6ixs = l(&sym2b, &sNdP0, &sgaQZ)
+var mVWCC = l(&sATER, &syvwn)
+var mJPTv = l(&s5pzX, &sKogC, &s3kJN, &se5Lb)
+var mxc8N = l(&sHxCZ)
+var mxihz = l(&s6eK1, &sQDTR, &sMiFU, &sOkOM, &sXZ6s, &slYwy, &sAWeN, &spMDj)
+var myFv0 = lh(&hyFv0, &sxh3C, &skcFo, &scdaN, &sylWM, &sWqYa, &sS2jg, &sH3vS, &sav8K, &sEVQJ)
+var m01nY = l(&si4bt)
+var mVavK = l(&sm4v9, &ssgiZ, &su6uW, &sCyMu, &sDyLm)
+var m9QLg = l(&sMsGz)
+var mrbql = l(&s0lbr, &sFUGY, &swfsO, &sVras, &sbaKZ)
+var mAymr = l(&snvIk)
+var miNPg = l(&sWBj8, &s3750, &sJQJG, &s6z1V, &sjDNj, &s6Yf9, &sMfBa)
+var mDvWD = l(&syYkN)
+var mZiyX = l(&sNZz5, &sVhAW, &szxg0, &sVkZT, &sfArF)
+var mkDwM = l(&swjHh)
+var mbP9A = l(&s7W6d, &syDZg, &slxci, &slV0p)
+var mDAZT = l(&s4ND9)
+var mIdwW = l(&svK0q, &sp22T, &skLab, &s3PS1, &sc7Y4, &sCtdI)
+var m5nz1 = l(&sxeEq)
+var m2xNH = l(&s0KO5, &soaRx, &sYBfA, &sjvdY)
+var mAKZ6 = l(&sh9Am)
+var m67MG = lh(&h67MG, &sXonW, &sSvew, &s0kaF, &s1Gll, &sJGfA, &smEFj, &s2iJH, &srSxC, &sCPCq, &sKBIl, &s9Jmi, &sJfhF, &ssv2n, &stQbU, &sxs8r, &sTGIX, &syAfK, &s0SHU, &sAroX, &sb44V, &seMSy, &s4VfD, &s6eis, &sufPf, &sXEiX)
+var mcbt2 = l(&s9ou7)
+var mXlbv = l(&sARWh, &sDWCw, &srqBz, &szGC9, &soBWD)
+var m8PXU = l(&sLIyt, &streN, &spwyt)
+var mTxWq = lh(&hTxWq, &se3aI, &sfVFm, &slf6W, &sAer9, &sSL95, &sptv7, &s6OpA, &shDty, &sJUzd, &sUHlE, &sdTIc, &saENw, &sd7i6, &ssPXR, &stKyY, &sxCQ7, &s4Io2, &sCMW4, &sPERb, &s2dEE, &s8K6s, &s523s, &s6PNO, &sueh2, &sJ9tz, &svtoo, &sFeJL, &sTW6N)
+var mtMmK = l(&sf9j2)
+var mp1Ey = l(&s4n4c, &sYQTH, &shmk6)
+var mpzDd = l(&ss9Li)
+var mLzPn = l(&sbIFR, &sJLUX)
+var m2WgV = l(&s3jHY, &smyOy)
+var mOx37 = l(&sgtuC, &sv20Y)
+var mcCkB = l(&sfl98, &sJH7u)
+var mpz7c = l(&snt5Z, &sG2ZY)
+var mLzGl = l(&srlW6, &sotDN)
+var ml3Ts = l(&sSTRp, &s99v9)
+var mVr6d = l(&s73Qu)
+var mY2W9 = l(&sCXdv, &sfivC)
+var mkpjn = l(&sBuUY, &sn8hf, &sjsoU)
+var myVvZ = l(&sPC6V, &sOCAX)
+var mShPh = l(&s5Xnc)
+var mgzKS = l(&sBuoX, &sIq0K)
+var mVis2 = l(&shrZO)
+var mw4vd = l(&saQvK, &sH5aY)
+var mF5nB = l(&sq7qI, &sh3Ug)
+var mzwvZ = l(&sU39K)
+var mWBDC = l(&sT61p, &sOgep)
+var mAmHx = l(&suhLz)
+var m6sBM = l(&sSEqP, &sNVha, &s5jSY)
+var m9XBN = l(&slfDW)
+var mrZBe = l(&sJMbP, &s9QFv, &soeKc)
+var m8Ky1 = l(&sEHQK)
+var mOapn = l(&suImx, &swJJu)
+var mR1dZ = l(&sqUpk)
+var mrQoT = l(&sw7wR, &silYw)
+var maL2C = l(&sOin1)
+var mfHoV = l(&s0Ro7, &souxX)
+var mP8XQ = l(&slWy1)
+var mCwvz = l(&sTd0B, &sFwb0, &sqlvk)
+var mAd5V = l(&soPg1)
+var mw5kR = l(&sBxpq, &scBrW)
+var m4wpQ = l(&sEecg)
+var myTNn = l(&sjZMZ, &sd8A8)
+var mRH37 = l(&sDIGk)
+var m3eNa = l(&swbJy, &s63FG)
+var mQPl7 = l(&sNAYA)
+var mOMEr = l(&smRV3)
+var mP7bP = l(&s8YC3)
+var m2ZuF = l(&sSSXI)
+var mJefv = l(&sbr53)
+var mRJ9H = l(&suyU0, &ssWKU)
+var m9DbN = l(&s70Kc, &s90l8, &stBTK, &snG8p, &sSqMZ, &sUFHz)
+var mu1Qa = l(&smyFW)
+var mT1pQ = l(&sQuZv, &sMrLk, &swUzR, &sWfAu)
+var mGnAx = l(&ssfrk)
+var mz0PJ = l(&shtGN)
+var mBqB1 = l(&svYdV, &sixxQ)
+var mIFMI = lh(&hIFMI, &saoEH, &sbFPM, &spWpi, &sA65T, &sZpdn, &s2bTF, &s2cth, &saVZ8, &sjkx4, &sEg33, &sJhev, &sRcD7)
+var m70Jj = l(&sGbZ2, &sh1vh, &sP8bW, &sXJS0, &sZM0Q)
+var mCkcv = l(&sCl5p, &s73lf)
+var mBbyo = l(&sxYxW)
+var msCBM = l(&sNGgp, &sx3Uk)
+var mHoun = l(&sTdF5)
+var mHGxs = l(&skGku, &sqazp)
+var mOT4N = l(&sqifM)
+var mLo0h = l(&ssUam)
+var mFP5L = l(&sHntR)
+var mURgM = l(&sS36N)
+var mbNtO = l(&sdyoY)
+var mk7hX = l(&s53HB)
+var mSgKZ = l(&sXdch)
+var maiJ6 = l(&sN35x, &sdBZ9, &s72Yi, &sPDlS, &sFzcw)
+var m7DzL = l(&sQeZf)
+var mHBTX = l(&sFma6, &sceAU)
+var m8lkv = l(&sWHJX)
+var mtTqk = l(&skeGk, &sQQSJ, &ss663)
+var myoZg = l(&sN3nx)
+var mU6Lq = l(&spfIX)
+var mfvtI = l(&suVMl, &slh1X, &sJSA0, &sDnDb)
+var mLYdM = l(&spR73)
+var mwjOh = l(&sPVBP, &s3TKP, &szMZE, &siDkn, &sHaZV)
+var mvrfM = l(&sGWBw, &sZLQW)
+var mXDuC = l(&sBNP0, &slxZ8, &sbDjH)
+var mHaGg = l(&shc1W)
+var mdFUU = l(&syluM, &sbxAG, &sh8DG, &siUGl, &sjiG1)
+var moEnF = l(&s29jf)
+var mC7Cs = l(&srgCe, &sYzjP, &sPdKE)
+var mGNIA = l(&somJZ)
+var mBcQM = l(&sJqwj, &scwAi, &sia03, &sd08D, &sCdKI, &sNY8M, &sN7Os)
+var mPfql = l(&s8Gcl, &sbyxU, &sWbxZ, &sSLck, &sXhFu)
+var m7B5e = l(&sbXjG, &s9m72)
+var m4UGw = l(&spG2E)
+var mAoMg = l(&sLL70, &sglMl, &s6WjJ)
+var m7yBV = l(&spMuo, &sKAXm)
+var mw2bP = l(&sQAOB, &sItdK, &sTDY0, &sJA7r)
+var mJo1B = l(&sk5P9, &snhKE)
+var mOU9C = l(&sij7X, &sQpzs, &s1Wgn)
+var mUT2c = l(&styKf, &syJ1s)
+var mlRfA = l(&sx3KJ, &sYC1u, &s7lZ6)
+var mER2J = l(&stXVM, &snPxO)
+var ma7cz = l(&sfz3v, &scUCJ, &sDBzs)
+var mJU3D = l(&smEDJ, &sR4aJ)
+var mMund = l(&sqQbS, &sVyoS, &shemT)
+var mQ4eu = l(&smxNW, &sac82)
+var mDCeQ = l(&sH1Tf, &sbqiM, &samLd)
+var masxr = l(&sewdo, &sTRQ3)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mJSUY = l(&sOdLc, &sq8rz, &sxpcl)
+var mYuvo = l(&sSHoa, &sLeCi)
+var mdGND = l(&sVISs, &sVNBQ, &sNc89)
+var mGmmp = l(&smJrp, &sQfAO)
+var mzsqw = l(&sAxba, &sVuBM, &s3KHy)
+var mnSfQ = l(&scXmX, &sV9ZG)
+var m2bq2 = l(&sWR7p, &sC471, &s7lVf, &snwmN)
+var modm9 = l(&sHicl, &snHdA)
+var mXBUC = l(&sovJn, &sOvNx)
+var mWEn8 = l(&s4gtu, &sPbOf)
+var mbjQj = l(&shE12, &svhgA)
+var m837V = l(&sjEeV, &snJSR)
+var mhQ2M = l(&svWs0, &s8hpF)
+var m5RRG = l(&sj8rV, &scWRh)
+var mRFa4 = l(&sigkH, &s3aLp, &sPeac, &sC9SQ)
+var mvcse = l(&s1EIp, &s0umj)
+var mSB9s = l(&sMGGK, &st9Tu, &sSGXy, &stgIk, &svk6O)
+var m8GFG = l(&sXsaM, &sF8Ya)
+var m4AEh = l(&sZjao, &sQUKm, &sZosR)
+var mW4ek = l(&s2MKe, &sZWwe)
+var mqQ5D = l(&s0RXn, &sKqML, &sWdQy, &sWTgq, &sgiWB, &sGyJq)
+var myi0P = l(&srXFp)
+var mJyAc = l(&sDh6K, &scsQJ, &sEcs0, &sNf7C, &sRJRw, &sLFIa, &sl0b2)
+var mHyPw = l(&sYHuo, &sehVQ, &suKpg, &s93ve, &sgDba)
+var mK6hh = l(&s2CAC, &szn5I, &sajIM, &sKuNe)
+var mARcQ = l(&sh7qU, &srXzQ, &spRgB)
+var m0mA4 = l(&smPjm, &sqUlx)
+var m5jYK = l(&sHBgL)
+var mgvu6 = l(&sKw9H, &sqFWf, &sZ38S, &su2bB, &sVZPV)
+var mVCcX = l(&sx95T)
+var mJyuN = l(&sy2CA, &sS7rV, &stG2H, &snEYg)
+var mHJAv = l(&s5pYT)
+var m1vq6 = l(&sIsaz, &sSCQD, &sVRcN, &sWoAF, &s4chE)
+var mEbhV = l(&sB0pN, &scPQ0, &sDjpU)
+var myBQo = l(&shP6I, &sPR42, &sAtto)
+var mglRM = l(&sC3PH, &sPmHi, &sE5MU, &svNAG, &stq62, &sKLrb)
+var mneTV = l(&skS6z, &scqfE, &sEQFh, &s3pkH, &sNuZW)
+var mNe1b = l(&sYf4m, &sH9hd, &sgJds)
+var mxUST = l(&sdygX, &sbMZM, &s5RbM)
+var m9GNQ = l(&sP2ci, &sCoCT)
+var mx6Li = lh(&hx6Li, &sqq2A, &sEzr7, &sLhHu, &s7mtg, &sPTLy, &sR95B, &sh0M7, &swequ, &sQzat)
+var m6ATx = l(&sAItH, &sBikF, &sLN5Q, &sIALj)
+var mtFYJ = l(&s7uEa, &sKkTG)
+var m5lRh = l(&ssJf9)
+var mAKwp = l(&sje2v, &sSFP9)
+var mPlEl = l(&sfYng)
+var myq1b = l(&s53SD)
+var mOHK5 = l(&su5zg)
+var mQ3HU = l(&sVZY1, &sszSO)
+var mlBsI = l(&smP6e)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mBgHV = l(&s0DIW, &srbdG, &sq578, &sfEAC, &sTqXB)
+var mVCC2 = l(&sGgN6, &sS5gx, &syAyK, &svTGl, &sKGaJ, &sWwhe)
+var mGVQ3 = l(&sYBsJ)
+var mJ9D2 = l(&sN0zK, &sOVXB, &sgMqe, &sxPPs)
+var mV5CH = l(&sgf5Z, &sPAoH, &s6n16)
+var mpjV1 = l(&srdWB, &seanX, &svWQg, &syPZN, &suo68)
+var mgBYo = l(&s6k5S)
+var monVA = l(&saFA4, &s29sk, &sxkzP, &smIZS, &sYVME, &szimS)
+var mDu4p = l(&sLpQQ)
+var meRUt = l(&sQniU, &srsI1, &st9pU, &sWdK3, &s1V7O)
+var mK94r = l(&sk4iG)
+var mz5lq = l(&sM78l, &sqays)
+var mD8i4 = l(&s1bbZ)
+var mAuZV = l(&seRh2, &s8hAw, &sXtyz, &spEop)
+var me0R3 = l(&s5RUp)
+var mwquZ = l(&sP50v, &sBNJL, &s3aCi, &sWHix, &saDba, &su9mn)
+var muchC = l(&seKlj)
+var m3hSR = l(&sHnzr, &smXef, &sFzQc)
+var mWvbp = l(&sswl5)
+var mKsr3 = lh(&hKsr3, &sBNct, &sZfe8, &s66pu, &sh1Du, &sMiA5, &sUtVS, &sP6eA, &sFhtK, &svEFS, &szLnK, &sbxDQ, &s1YWk, &s46q3, &sAQjb, &sSZxP, &s6Jkz, &s3x4U, &sO8ST, &sVgT5, &sRv6q, &s0pbD, &skIob, &sRUG3, &stPpP)
+var mp7s6 = l(&syGGv)
+var mUFKO = l(&sgE4x, &sj4Ta, &svZGU, &sr3mq, &s4SI2)
+var mJYK9 = l(&saMdt, &slSL1, &s0LP3)
+var mAZgP = lh(&hAZgP, &s62dY, &s0gSD, &sJOz7, &s6QC7, &sqnDn, &s7kdg, &sO2UW, &sQbeq, &sltx8, &sON6v, &sSGL2, &sNGiz, &sgqMb, &swGSR, &s8iJW, &scAEo, &s7aWO, &surOM, &sZZ2v, &sxWat, &sgygK, &s5SER, &si0Pv, &s8DhP, &sCCcd)
+var mfm8p = l(&sKEDT, &sUkiC, &sXKZA)
+var m29Sv = l(&sFXkS)
+var m6tOQ = l(&sjI6p, &smQQg, &sMVih, &sxpTy)
+var m1jn7 = l(&swqCB, &sgySS)
+var m4Hu4 = l(&sITyS, &sYvmW, &sD8sW)
+
+var hK5rb = smithy.MemberHash{Seed: 184, Slots: []uint16{
+	14, 15, 0, 3, 0, 0, 0, 0, 9, 0, 8, 11, 0, 0, 6, 4, 12, 0, 13, 10, 1, 0, 0, 0,
+	2, 0, 0, 0, 7, 0, 0, 5,
+}}
+var htKaj = smithy.MemberHash{Seed: 113, Slots: []uint16{
+	16, 2, 12, 0, 13, 10, 1, 0, 0, 0, 15, 0, 0, 0, 14, 8, 4, 0, 11, 7, 9, 0, 6, 0,
+	0, 5, 0, 0, 0, 0, 0, 3,
+}}
+var hpSQY = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 3, 0, 0, 7, 0, 0, 6, 4, 0, 0, 0, 1, 2, 0, 0, 0, 0, 8, 0, 9, 0, 0, 0,
+	0, 5, 0, 0, 0, 0, 0, 10,
+}}
+var hTia8 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	3, 0, 0, 6, 0, 0, 0, 1, 0, 0, 10, 7, 2, 0, 0, 8, 0, 0, 0, 0, 0, 4, 0, 11,
+	0, 0, 9, 0, 0, 0, 5, 0,
+}}
+var h0UrI = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 0, 0, 0, 8, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 4, 0, 3, 0,
+	0, 0, 1, 0, 0, 6, 5, 0,
+}}
+var h4uVY = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	13, 0, 11, 0, 10, 14, 0, 2, 0, 8, 0, 7, 4, 0, 0, 15, 1, 6, 5, 0, 9, 0, 0, 0,
+	0, 0, 3, 0, 0, 0, 0, 12,
+}}
+var hdYAQ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 0, 0, 0, 6, 0, 0, 4, 0, 0, 0, 3, 1, 7, 0, 9, 2, 0, 0, 0, 8, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hoyIY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 6, 0, 0, 3, 0, 2, 9, 0, 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	0, 0, 4, 0, 8, 0, 7, 0,
+}}
+var h8aaY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 3, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 6, 5, 0, 8, 0, 0,
+	0, 0, 0, 0, 1, 9, 0, 0,
+}}
+var hnDJ2 = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	12, 1, 0, 7, 6, 10, 13, 0, 0, 0, 0, 11, 8, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0,
+	3, 0, 9, 0, 0, 14, 2, 5,
+}}
+var hwzsM = smithy.MemberHash{Seed: 5726, Slots: []uint16{
+	0, 0, 3, 13, 8, 0, 12, 0, 15, 21, 0, 26, 24, 0, 0, 17, 0, 2, 0, 0, 0, 11, 0, 0,
+	22, 0, 0, 27, 20, 0, 0, 0, 19, 5, 0, 1, 23, 0, 14, 0, 25, 6, 0, 0, 0, 0, 0, 0,
+	0, 0, 18, 0, 0, 4, 7, 9, 28, 0, 16, 0, 0, 10, 0, 0,
+}}
+var h3ad5 = smithy.MemberHash{Seed: 53, Slots: []uint16{
+	0, 0, 0, 0, 4, 0, 0, 22, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 3, 0, 0,
+	17, 0, 0, 0, 24, 27, 12, 0, 0, 33, 5, 0, 0, 6, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	14, 13, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 26, 0, 0, 0, 0, 19, 0,
+	0, 0, 8, 0, 11, 0, 20, 37, 0, 0, 31, 0, 28, 0, 32, 36, 0, 0, 38, 0, 0, 0, 0, 0,
+	0, 0, 0, 16, 0, 0, 9, 0, 25, 0, 34, 18, 0, 0, 0, 35, 0, 0, 0, 0, 0, 29, 0, 23,
+	0, 15, 1, 0, 0, 0, 0, 0,
+}}
+var hiXF5 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 5, 0, 0, 4, 8, 2, 3, 0, 0, 0, 9, 0, 0, 6, 0, 0, 0, 0, 0, 7, 0, 1,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hBjjY = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 1, 0, 0, 0, 7, 0, 0, 0, 9, 0, 4, 5, 0, 0, 0, 0, 0, 8, 2, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hyFv0 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 8, 0, 0, 0, 9, 0, 0, 7, 0, 0, 0, 2,
+	0, 0, 3, 0, 6, 0, 4, 0,
+}}
+var h67MG = smithy.MemberHash{Seed: 292, Slots: []uint16{
+	18, 0, 10, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 21, 7, 0, 0, 0, 3,
+	1, 4, 0, 22, 0, 11, 5, 0, 0, 13, 23, 0, 0, 20, 14, 24, 0, 6, 0, 0, 0, 0, 0, 0,
+	12, 0, 0, 15, 0, 16, 17, 19, 0, 2, 0, 8, 0, 0, 0, 0,
+}}
+var hTxWq = smithy.MemberHash{Seed: 53, Slots: []uint16{
+	0, 0, 0, 0, 3, 0, 13, 16, 0, 0, 0, 0, 6, 1, 15, 27, 0, 0, 22, 0, 0, 2, 23, 26,
+	12, 0, 28, 0, 18, 0, 7, 0, 0, 0, 4, 11, 0, 0, 5, 0, 0, 0, 24, 14, 0, 0, 20, 25,
+	9, 8, 0, 0, 0, 19, 0, 17, 0, 10, 0, 0, 0, 0, 0, 21,
+}}
+var hIFMI = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 5, 4, 7, 0, 0, 1, 0, 3, 11, 0, 8, 0, 12, 2, 0, 0, 9, 0, 0, 0, 0, 0, 6,
+	10, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hx6Li = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 0, 3, 0, 0, 0, 0, 0, 0, 0,
+	7, 8, 2, 0, 6, 0, 0, 9,
+}}
+var hKsr3 = smithy.MemberHash{Seed: 165, Slots: []uint16{
+	0, 0, 0, 0, 18, 20, 0, 24, 4, 0, 0, 11, 8, 0, 0, 0, 0, 0, 0, 21, 19, 0, 0, 9,
+	0, 10, 22, 7, 0, 13, 0, 0, 0, 0, 16, 0, 12, 3, 23, 17, 0, 0, 0, 0, 0, 0, 0, 14,
+	0, 0, 0, 0, 0, 0, 0, 1, 0, 6, 0, 2, 0, 0, 15, 5,
+}}
+var hAZgP = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	7, 20, 0, 25, 21, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 0, 15, 0, 0, 2, 0, 18, 0, 0,
+	0, 10, 0, 0, 0, 0, 0, 12, 9, 0, 1, 13, 17, 16, 24, 6, 14, 0, 0, 19, 4, 0, 0, 0,
+	0, 23, 0, 0, 22, 0, 0, 0, 0, 0, 8, 0, 0, 0, 3, 0,
+}}
+
+var sY50l = s(&iY50l, nil, nil, kO, &eY50l)
+var sWy75 = s(&iWy75, nil, nil, kO, &eWy75)
+var svLPQ = s(&ivLPQ, nil, nil, kO, &evLPQ)
+var svfrO = s(&ivfrO, nil, nil, kO, &evfrO)
+var ss5tX = s(&is5tX, nil, nil, kO, &es5tX)
+var s596G = s(&i596G, nil, nil, kO, &e596G)
+var s2fOS = s(&i2fOS, nil, nil, kO, &e2fOS)
+var sbBr8 = s(&ibBr8, nil, nil, kO, &ebBr8)
+var srdE2 = s(&irdE2, nil, nil, kO, &erdE2)
+var s3jKO = s(&i3jKO, nil, nil, kO, &e3jKO)
+var sImGA = s(&iImGA, nil, nil, kO, &eImGA)
+var sn254 = s(&in254, nil, nil, kO, &en254)
+var sazmW = s(&iazmW, nil, nil, kO, &eazmW)
+var sx7Xf = s(&ix7Xf, nil, nil, kO, &ex7Xf)
+var sXb7h = s(&iXb7h, nil, nil, kO, &eXb7h)
+var sKMag = s(&iKMag, nil, nil, kO, &eKMag)
+var sePsk = s(&iePsk, nil, nil, kO, &eePsk)
+var sXfAb = s(&iXfAb, nil, nil, kO, &eXfAb)
+var sd3Tp = s(&id3Tp, nil, nil, kO, &ed3Tp)
+var s4wCt = s(&i4wCt, nil, nil, kO, &e4wCt)
+var s7WAR = s(&i7WAR, nil, nil, kO, &e7WAR)
+var sOtHI = s(&iOtHI, nil, nil, kO, &eOtHI)
+var siC4n = s(&iiC4n, nil, nil, kO, &eiC4n)
+var sAiYk = s(&iAiYk, nil, nil, kO, &eAiYk)
+var swSRU = s(&iwSRU, nil, nil, kO, &ewSRU)
+var sla2h = s(&ila2h, nil, nil, kO, &ela2h)
+var s7Re9 = s(&i7Re9, nil, nil, kO, &e7Re9)
+var sEiam = s(&iEiam, nil, nil, kO, &eEiam)
+var se9dm = s(&ie9dm, nil, nil, kO, &ee9dm)
+var sj0Bo = s(&ij0Bo, nil, nil, kO, &ej0Bo)
+var sgcJw = s(&igcJw, nil, nil, kO, &egcJw)
+var sWRc8 = s(&iWRc8, nil, nil, kO, &eWRc8)
+var szZhV = s(&izZhV, nil, nil, kO, &ezZhV)
+var sJDoW = s(&iJDoW, nil, nil, kO, &eJDoW)
+var sXbdS = s(&iXbdS, nil, nil, kO, &eXbdS)
+var sAshJ = s(&iAshJ, nil, nil, kO, &eAshJ)
+var sJg5L = s(&iJg5L, nil, nil, kO, &eJg5L)
+var sMuRt = s(&iMuRt, nil, nil, kO, &eMuRt)
+var sLhoO = s(&iLhoO, nil, nil, kO, &eLhoO)
+var sWMDQ = s(&iWMDQ, nil, nil, kO, &eWMDQ)
+var sPU5s = s(&iPU5s, nil, nil, kO, &ePU5s)
+var sNaPv = s(&iNaPv, nil, nil, kO, &eNaPv)
+var sHG88 = s(&iHG88, nil, nil, kO, &eHG88)
+var sv2Sz = s(&iv2Sz, nil, nil, kO, &ev2Sz)
+var sbW9j = s(&ibW9j, nil, nil, kO, &ebW9j)
+var sZxzS = s(&iZxzS, nil, nil, kO, &eZxzS)
+var sjneG = s(&ijneG, nil, nil, kO, &ejneG)
+var ssQEu = s(&isQEu, nil, nil, kO, &esQEu)
+var sC5K0 = s(&iC5K0, nil, nil, kO, &eC5K0)
+var s7gT2 = s(&i7gT2, nil, nil, kO, &e7gT2)
+var sv2ON = s(&iv2ON, nil, nil, kO, &ev2ON)
+var sbPfK = s(&ibPfK, nil, nil, kO, &ebPfK)
+var sUyFS = s(&iUyFS, nil, nil, kO, &eUyFS)
+var sb8Ap = s(&ib8Ap, nil, nil, kO, &eb8Ap)
+var sYuPU = s(&iYuPU, nil, nil, kO, &eYuPU)
+var sOgtG = s(&iOgtG, nil, nil, kO, &eOgtG)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var sqEPC = s(&iqEPC, nil, nil, kO, &eqEPC)
+var s5YAG = s(&i5YAG, nil, nil, kO, &e5YAG)
+var svdM2 = s(&ivdM2, nil, nil, kO, &evdM2)
+var sCKsB = s(&iCKsB, nil, nil, kO, &eCKsB)
+var sk8h5 = s(&ik8h5, nil, nil, kO, &ek8h5)
+var sa5Bq = s(&ia5Bq, nil, nil, kO, &ea5Bq)
+var sgWot = s(&igWot, nil, nil, kO, &egWot)
+var sr26X = s(&ir26X, nil, nil, kO, &er26X)
+var szEiu = s(&izEiu, nil, nil, kO, &ezEiu)
+var sagLJ = s(&iagLJ, nil, nil, kO, &eagLJ)
+var scEBE = s(&icEBE, nil, nil, kO, &ecEBE)
+var sJg9a = s(&iJg9a, nil, nil, kO, &eJg9a)
+var sIbvX = s(&iIbvX, nil, nil, kO, &eIbvX)
+var s5LM0 = s(&i5LM0, nil, nil, kO, &e5LM0)
+var sLBbP = s(&iLBbP, nil, nil, kO, &eLBbP)
+var sO20Y = s(&iO20Y, nil, nil, kO, &eO20Y)
+var stnWo = s(&itnWo, nil, nil, kO, &etnWo)
+var sLg0x = s(&iLg0x, nil, nil, kO, &eLg0x)
+var shchC = s(&ihchC, nil, nil, kO, &ehchC)
+var sSA0V = s(&iSA0V, nil, nil, kO, &eSA0V)
+var su0aO = s(&iu0aO, nil, nil, kO, &eu0aO)
+var sZDJd = s(&iZDJd, nil, nil, kO, &eZDJd)
+var sgKYx = s(&igKYx, nil, nil, kO, &egKYx)
+var szaGD = s(&izaGD, nil, nil, kO, &ezaGD)
+var s8ujJ = s(&i8ujJ, nil, nil, kO, &e8ujJ)
+var seegu = s(&ieegu, nil, nil, kO, &eeegu)
+var sd5st = s(&id5st, nil, nil, kO, &ed5st)
+var sjBz2 = s(&ijBz2, nil, nil, kO, &ejBz2)
+var sgxxB = s(&igxxB, nil, nil, kO, &egxxB)
+var sup8B = s(&iup8B, nil, nil, kO, &eup8B)
+var s86FC = s(&i86FC, nil, nil, kO, &e86FC)
+var sC0G2 = s(&iC0G2, nil, nil, kO, &eC0G2)
+var sKPbg = s(&iKPbg, nil, nil, kO, &eKPbg)
+var sTZxp = s(&iTZxp, nil, nil, kO, &eTZxp)
+var sV5yh = s(&iV5yh, nil, nil, kO, &eV5yh)
+var sHXsM = s(&iHXsM, nil, nil, kO, &eHXsM)
+var szemI = s(&izemI, nil, nil, kO, &ezemI)
+var sHj7X = s(&iHj7X, nil, nil, kO, &eHj7X)
+var spU08 = s(&ipU08, nil, nil, kO, &epU08)
+var sdff2 = s(&idff2, nil, nil, kO, &edff2)
+var sqPrh = s(&iqPrh, nil, nil, kO, &eqPrh)
+var s9cLG = s(&i9cLG, nil, nil, kO, &e9cLG)
+var spVeO = s(&ipVeO, nil, nil, kO, &epVeO)
+var sCacO = s(&iCacO, nil, nil, kO, &eCacO)
+var snkyP = s(&inkyP, nil, nil, kO, &enkyP)
+var sS8kT = s(&iS8kT, nil, nil, kO, &eS8kT)
+var sHsCh = s(&iHsCh, nil, nil, kO, &eHsCh)
+var s9w64 = s(&i9w64, nil, nil, kO, &e9w64)
+var sF5RW = s(&iF5RW, nil, nil, kO, &eF5RW)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sLQ85 = s(&iLQ85, nil, nil, kO, &eLQ85)
+var sbkhD = s(&ibkhD, nil, nil, kO, &ebkhD)
+var sq7im = s(&iq7im, nil, nil, kO, &eq7im)
+var sfcrN = s(&ifcrN, nil, nil, kO, &efcrN)
+var spP0p = s(&ipP0p, nil, nil, kO, &epP0p)
+var sxkPr = s(&ixkPr, nil, nil, kO, &exkPr)
+var sTUME = s(&iTUME, nil, nil, kO, &eTUME)
+var saST2 = s(&iaST2, nil, nil, kO, &eaST2)
+var s8cBJ = s(&i8cBJ, nil, nil, kO, &e8cBJ)
+var sfehB = s(&ifehB, nil, nil, kO, &efehB)
+var soSEQ = s(&ioSEQ, nil, nil, kO, &eoSEQ)
+var sqaAW = s(&iqaAW, nil, nil, kO, &eqaAW)
+var sNhgl = s(&iNhgl, nil, nil, kO, &eNhgl)
+var skKiT = s(&ikKiT, nil, nil, kO, &ekKiT)
+var seiGo = s(&ieiGo, nil, nil, kO, &eeiGo)
+var st320 = s(&it320, nil, nil, kO, &et320)
+var sGRyw = s(&iGRyw, nil, nil, kO, &eGRyw)
+var sm7IU = s(&im7IU, nil, nil, kO, &em7IU)
+var s98DC = s(&i98DC, nil, nil, kO, &e98DC)
+var segCo = s(&iegCo, nil, nil, kO, &eegCo)
+var sgiRz = s(&igiRz, nil, nil, kO, &egiRz)
+var sboJn = s(&iboJn, nil, nil, kO, &eboJn)
+var s1yVf = s(&i1yVf, nil, nil, kO, &e1yVf)
+var sPAcF = s(&iPAcF, nil, nil, kO, &ePAcF)
+var svFnb = s(&ivFnb, nil, nil, kO, &evFnb)
+var sswG1 = s(&iswG1, nil, nil, kO, &eswG1)
+var suStM = s(&iuStM, nil, nil, kO, &euStM)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s437Q = s(&i437Q, nil, nil, kO, &e437Q)
+var syEXT = s(&iyEXT, nil, nil, kO, &eyEXT)
+var sz7tN = s(&iz7tN, nil, nil, kO, &ez7tN)
+var sRgOl = s(&iRgOl, nil, nil, kO, &eRgOl)
+var sn7Qa = s(&in7Qa, nil, nil, kO, &en7Qa)
+var sOSV1 = s(&iOSV1, nil, nil, kO, &eOSV1)
+var szXOw = s(&izXOw, nil, nil, kO, &ezXOw)
+var s0GVg = s(&i0GVg, nil, nil, kO, &e0GVg)
+var sBKTB = s(&iBKTB, nil, nil, kO, &eBKTB)
+var slNWH = s(&ilNWH, nil, nil, kO, &elNWH)
+var sKkk3 = s(&iKkk3, nil, nil, kO, &eKkk3)
+var sgu4r = s(&igu4r, nil, nil, kO, &egu4r)
+var sRzAw = s(&iRzAw, nil, nil, kO, &eRzAw)
+var seKjC = s(&ieKjC, nil, nil, kO, &eeKjC)
+var sMxuy = s(&iMxuy, nil, nil, kO, &eMxuy)
+var sGOEj = s(&iGOEj, nil, nil, kO, &eGOEj)
+var srzrH = s(&irzrH, nil, nil, kO, &erzrH)
+var s8MDD = s(&i8MDD, nil, &t1, kV, &e8MDD)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &iWcDz, nil, nil, ks, &eeVOu)
+var ssujK = s(&isujK, nil, nil, ki, &esujK)
+var saC7k = s(&iaC7k, &maC7k, nil, kT, &eaC7k)
+var s4c9v = f("RecoveryMechanisms", &ies3N, &mes3N, nil, kL, &e4c9v)
+var smjx7 = s(&imjx7, nil, nil, kz, &emjx7)
+var sxat4 = s(&ixat4, &mxat4, nil, kT, &exat4)
+var sJzLS = f("LowAction", &i0DDT, &m0DDT, nil, kT, &eJzLS)
+var sJR7k = f("MediumAction", &i0DDT, &m0DDT, nil, kT, &eJR7k)
+var sL2In = f("HighAction", &i0DDT, &m0DDT, nil, kT, &eL2In)
+var s0DDT = s(&i0DDT, &m0DDT, nil, kT, &e0DDT)
+var s3zuG = f("Notify", &imjx7, nil, nil, kz, &e3zuG)
+var sBn4I = f("EventAction", &i0n6R, &m0n6R, nil, ke, &eBn4I)
+var s0n6R = s(&i0n6R, &m0n6R, nil, ke, &e0n6R)
+var sCprY = f("BLOCK", &pUnit, nil, nil, kT, &eCprY)
+var scnT8 = f("MFA_IF_CONFIGURED", &pUnit, nil, nil, kT, &ecnT8)
+var s5DeM = f("MFA_REQUIRED", &pUnit, nil, nil, kT, &e5DeM)
+var syAHr = f("NO_ACTION", &pUnit, nil, nil, kT, &eyAHr)
+var sjzjh = s(&ijzjh, &mjzjh, nil, kT, &ejzjh)
+var sSgtZ = f("NotifyConfiguration", &iiQGx, &miQGx, nil, kT, &eSgtZ)
+var shUYF = f("Actions", &ixat4, &mxat4, nil, kT, &ehUYF)
+var sXxMq = s(&iXxMq, &mXxMq, nil, kM, &eXxMq)
+var sxkLk = f("key", &iVpzy, nil, nil, ks, &exkLk)
+var sgCnp = f("value", &iPFJq, &mPFJq, nil, kT, &egCnp)
+var sPFJq = s(&iPFJq, &mPFJq, nil, kT, &ePFJq)
+var sqFNJ = f("AcrValue", &iQxKl, nil, nil, ks, &eqFNJ)
+var sVpzy = s(&iVpzy, nil, nil, ks, &eVpzy)
+var sewcn = s(&iewcn, nil, nil, ks, &eewcn)
+var sUtVw = s(&iUtVw, &mUtVw, nil, kM, &eUtVw)
+var s5YEX = f("key", &iewcn, nil, nil, ks, &e5YEX)
+var s0ETI = f("value", &iQxKl, nil, nil, ks, &e0ETI)
+var sQxKl = s(&iQxKl, nil, nil, ks, &eQxKl)
+var sfrfE = s(&ifrfE, &mfrfE, nil, kT, &efrfE)
+var sZiZs = f("AllowAdminCreateUserOnly", &i0Rrf, nil, nil, kz, &eZiZs)
+var skaHj = f("UnusedAccountValidityDays", &igSLN, nil, nil, ki, &ekaHj)
+var s82Q9 = f("InviteMessageTemplate", &iOSo5, &mOSo5, nil, kT, &e82Q9)
+var sgSLN = s(&igSLN, nil, nil, ki, &egSLN)
+var smc1Y = s(&imc1Y, &mmc1Y, nil, kT, &emc1Y)
+var sIhaw = f("CustomAuthMode", &iKaWm, &mKaWm, nil, ke, &eIhaw)
+var sKaWm = s(&iKaWm, &mKaWm, nil, ke, &eKaWm)
+var sQH34 = f("AUDIT", &pUnit, nil, nil, kT, &eQH34)
+var sH6mJ = f("ENFORCED", &pUnit, nil, nil, kT, &eH6mJ)
+var sqA2S = s(&iqA2S, &mqA2S, nil, ke, &eqA2S)
+var sIjZG = f("OFF", &pUnit, nil, nil, kT, &eIjZG)
+var sdk4I = f("AUDIT", &pUnit, nil, nil, kT, &edk4I)
+var sqA0S = f("ENFORCED", &pUnit, nil, nil, kT, &eqA0S)
+var sipjM = s(&iipjM, &mipjM, nil, kL, &eipjM)
+var s7UJ0 = f("member", &iRhJY, &mRhJY, nil, ke, &e7UJ0)
+var sRhJY = s(&iRhJY, &mRhJY, nil, ke, &eRhJY)
+var s2H91 = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &e2H91)
+var syTqX = f("EMAIL", &pUnit, nil, nil, kT, &eyTqX)
+var slj96 = f("PREFERRED_USERNAME", &pUnit, nil, nil, kT, &elj96)
+var sybsy = s(&iybsy, &mybsy, &t3, kT, &eybsy)
+var seWXy = f("message", &iWcDz, nil, nil, ks, &eeWXy)
+var shXBM = s(&ihXBM, &mhXBM, nil, kL, &ehXBM)
+var sXS2U = f("member", &iqYXl, &mqYXl, nil, ke, &eXS2U)
+var slxoY = s(&ilxoY, &mlxoY, nil, kT, &elxoY)
+var svCGa = f("ApplicationId", &iZS0M, nil, nil, ks, &evCGa)
+var sndwA = f("ApplicationArn", &iUcDb, nil, nil, ks, &endwA)
+var sp7IB = f("RoleArn", &iUcDb, nil, nil, ks, &ep7IB)
+var sfhs6 = f("ExternalId", &iJAOs, nil, nil, ks, &efhs6)
+var sJZ6s = f("UserDataShared", &i0Rrf, nil, nil, kz, &eJZ6s)
+var slVzP = s(&ilVzP, &mlVzP, nil, kT, &elVzP)
+var s7QwI = f("AnalyticsEndpointId", &iJAOs, nil, nil, ks, &e7QwI)
+var sUcDb = s(&iUcDb, nil, nil, ks, &eUcDb)
+var skwOY = s(&ikwOY, nil, nil, kb, &ekwOY)
+var sK5rb = s(&iK5rb, &mK5rb, nil, ke, &eK5rb)
+var s6Fgs = f("FAVICON_ICO", &pUnit, nil, nil, kT, &e6Fgs)
+var sSUJj = f("FAVICON_SVG", &pUnit, nil, nil, kT, &eSUJj)
+var sFiom = f("EMAIL_GRAPHIC", &pUnit, nil, nil, kT, &eFiom)
+var sDvvm = f("SMS_GRAPHIC", &pUnit, nil, nil, kT, &eDvvm)
+var sBaWr = f("AUTH_APP_GRAPHIC", &pUnit, nil, nil, kT, &eBaWr)
+var sHWx6 = f("PASSWORD_GRAPHIC", &pUnit, nil, nil, kT, &eHWx6)
+var sZqQ7 = f("PASSKEY_GRAPHIC", &pUnit, nil, nil, kT, &eZqQ7)
+var s4W05 = f("PAGE_HEADER_LOGO", &pUnit, nil, nil, kT, &e4W05)
+var shhQ3 = f("PAGE_HEADER_BACKGROUND", &pUnit, nil, nil, kT, &ehhQ3)
+var sOHVk = f("PAGE_FOOTER_LOGO", &pUnit, nil, nil, kT, &eOHVk)
+var s55Ze = f("PAGE_FOOTER_BACKGROUND", &pUnit, nil, nil, kT, &e55Ze)
+var sxYUT = f("PAGE_BACKGROUND", &pUnit, nil, nil, kT, &exYUT)
+var sOrmI = f("FORM_BACKGROUND", &pUnit, nil, nil, kT, &eOrmI)
+var s2Qa8 = f("FORM_LOGO", &pUnit, nil, nil, kT, &e2Qa8)
+var s4KqN = f("IDP_BUTTON_ICON", &pUnit, nil, nil, kT, &e4KqN)
+var sD9Uv = s(&iD9Uv, &mD9Uv, nil, ke, &eD9Uv)
+var sCcCb = f("ICO", &pUnit, nil, nil, kT, &eCcCb)
+var s9k5S = f("JPEG", &pUnit, nil, nil, kT, &e9k5S)
+var ssQwh = f("PNG", &pUnit, nil, nil, kT, &esQwh)
+var sDbQs = f("SVG", &pUnit, nil, nil, kT, &eDbQs)
+var sNCGb = f("WEBP", &pUnit, nil, nil, kT, &eNCGb)
+var shn7w = s(&ihn7w, &mhn7w, nil, kL, &ehn7w)
+var sAnLa = f("member", &iTzbP, &mTzbP, nil, kT, &eAnLa)
+var sTzbP = s(&iTzbP, &mTzbP, nil, kT, &eTzbP)
+var sSglv = f("Category", &iK5rb, &mK5rb, nil, ke, &eSglv)
+var sxOkP = f("ColorMode", &iUZfv, &mUZfv, nil, ke, &exOkP)
+var sEpvy = f("Extension", &iD9Uv, &mD9Uv, nil, ke, &eEpvy)
+var szIae = f("Bytes", &ikwOY, nil, nil, kb, &ezIae)
+var sDVWw = f("ResourceId", &iOzJw, nil, nil, ks, &eDVWw)
+var sGUWV = s(&iGUWV, &mGUWV, nil, ke, &eGUWV)
+var sEKmK = f("STRING", &pUnit, nil, nil, kT, &eEKmK)
+var sLtw8 = f("NUMBER", &pUnit, nil, nil, kT, &eLtw8)
+var sUwaK = f("DATETIME", &pUnit, nil, nil, kT, &eUwaK)
+var stRLf = f("BOOLEAN", &pUnit, nil, nil, kT, &etRLf)
+var sJrGN = s(&iJrGN, &mJrGN, nil, kL, &eJrGN)
+var sUVGf = f("member", &iOgqL, &mOgqL, nil, kT, &eUVGf)
+var s6XmU = s(&i6XmU, nil, nil, ks, &e6XmU)
+var s9ubR = s(&i9ubR, &m9ubR, nil, kM, &e9ubR)
+var sqAyl = f("key", &i6XmU, nil, nil, ks, &eqAyl)
+var shVJx = f("value", &iJAOs, nil, nil, ks, &ehVJx)
+var sH9h4 = s(&iH9h4, &mH9h4, nil, kL, &eH9h4)
+var s5jzo = f("member", &izkes, nil, nil, ks, &e5jzo)
+var szkes = s(&izkes, nil, nil, ks, &ezkes)
+var s7y4m = s(&i7y4m, &m7y4m, nil, kL, &e7y4m)
+var sfBuJ = f("member", &i8tzu, &m8tzu, nil, ke, &efBuJ)
+var sOgqL = s(&iOgqL, &mOgqL, nil, kT, &eOgqL)
+var sB59b = f("Name", &izkes, nil, nil, ks, &eB59b)
+var s20ku = f("Value", &iV2iP, nil, &t4, ks, &e20ku)
+var sV2iP = s(&iV2iP, nil, &t5, ks, &eV2iP)
+var sGmmZ = s(&iGmmZ, &mGmmZ, nil, kL, &eGmmZ)
+var stwI8 = f("member", &i37JT, nil, nil, ks, &etwI8)
+var s37JT = s(&i37JT, nil, nil, ks, &e37JT)
+var slASq = s(&ilASq, &mlASq, nil, kT, &elASq)
+var sasSL = f("AccessToken", &ink4Q, nil, &t4, ks, &easSL)
+var sp9no = f("ExpiresIn", &iIuT7, nil, nil, ki, &ep9no)
+var s6Mt3 = f("TokenType", &iJAOs, nil, nil, ks, &e6Mt3)
+var sL7RR = f("RefreshToken", &ink4Q, nil, &t4, ks, &eL7RR)
+var sdOjL = f("IdToken", &ink4Q, nil, &t4, ks, &edOjL)
+var sRJX4 = f("NewDeviceMetadata", &iifNt, &mifNt, nil, kT, &eRJX4)
+var sji3l = s(&iji3l, &mji3l, nil, kL, &eji3l)
+var sbSZs = f("member", &iX9lB, &mX9lB, nil, kT, &ebSZs)
+var sX9lB = s(&iX9lB, &mX9lB, nil, kT, &eX9lB)
+var sXYQ7 = f("EventId", &iJAOs, nil, nil, ks, &eXYQ7)
+var srGSk = f("EventType", &iTc7z, &mTc7z, nil, ke, &erGSk)
+var sZpMr = f("CreationDate", &irPZ3, nil, nil, kt, &eZpMr)
+var sOPbK = f("EventResponse", &i5fJJ, &m5fJJ, nil, ke, &eOPbK)
+var sg6xf = f("EventRisk", &iWasN, &mWasN, nil, kT, &eg6xf)
+var sc35u = f("ChallengeResponses", &iktN2, &mktN2, nil, kL, &ec35u)
+var sCYTh = f("EventContextData", &iLnyh, &mLnyh, nil, kT, &eCYTh)
+var sBgpx = f("EventFeedback", &iX1zc, &mX1zc, nil, kT, &eBgpx)
+var sqYXl = s(&iqYXl, &mqYXl, nil, ke, &eqYXl)
+var sJBU5 = f("PASSWORD", &pUnit, nil, nil, kT, &eJBU5)
+var sZJJQ = f("EMAIL_OTP", &pUnit, nil, nil, kT, &eZJJQ)
+var sEDpW = f("SMS_OTP", &pUnit, nil, nil, kT, &eEDpW)
+var sRdkS = f("WEB_AUTHN", &pUnit, nil, nil, kT, &eRdkS)
+var sq1KH = f("SOFTWARE_TOKEN", &pUnit, nil, nil, kT, &eq1KH)
+var sEbL9 = s(&iEbL9, &mEbL9, nil, ke, &eEbL9)
+var sfeo6 = f("USER_SRP_AUTH", &pUnit, nil, nil, kT, &efeo6)
+var suLni = f("REFRESH_TOKEN_AUTH", &pUnit, nil, nil, kT, &euLni)
+var sg2Iu = f("REFRESH_TOKEN", &pUnit, nil, nil, kT, &eg2Iu)
+var sSLGx = f("CUSTOM_AUTH", &pUnit, nil, nil, kT, &eSLGx)
+var sSxGv = f("ADMIN_NO_SRP_AUTH", &pUnit, nil, nil, kT, &eSxGv)
+var smah5 = f("USER_PASSWORD_AUTH", &pUnit, nil, nil, kT, &emah5)
+var sIa2Q = f("ADMIN_USER_PASSWORD_AUTH", &pUnit, nil, nil, kT, &eIa2Q)
+var sUrd0 = f("USER_AUTH", &pUnit, nil, nil, kT, &eUrd0)
+var s77qG = s(&i77qG, &m77qG, &t5, kM, &e77qG)
+var s5qxn = f("key", &iJAOs, nil, nil, ks, &e5qxn)
+var st9LS = f("value", &iJAOs, nil, nil, ks, &et9LS)
+var srX8X = s(&irX8X, nil, nil, ki, &erX8X)
+var sNgAP = s(&iNgAP, &mNgAP, nil, kL, &eNgAP)
+var s4qky = f("member", &itKaj, &mtKaj, nil, ke, &e4qky)
+var sTB5D = s(&iTB5D, nil, nil, ks, &eTB5D)
+var sECb2 = s(&iECb2, &mECb2, nil, kL, &eECb2)
+var szsK1 = f("member", &iJAOs, nil, nil, ks, &ezsK1)
+var s0Rrf = s(&i0Rrf, nil, nil, kz, &e0Rrf)
+var sxG2l = s(&ixG2l, &mxG2l, &t6, kT, &exG2l)
+var scn9v = f("message", &iWcDz, nil, nil, ks, &ecn9v)
+var sZW1N = s(&iZW1N, nil, nil, ki, &eZW1N)
+var s2IRb = s(&i2IRb, &m2IRb, nil, kL, &e2IRb)
+var sRRdo = f("member", &iVcMU, nil, nil, ks, &eRRdo)
+var suaIW = s(&iuaIW, &muaIW, nil, ke, &euaIW)
+var sL17t = f("Password", &pUnit, nil, nil, kT, &eL17t)
+var sHwaJ = f("Mfa", &pUnit, nil, nil, kT, &eHwaJ)
+var stKaj = s(&itKaj, &mtKaj, nil, ke, &etKaj)
+var sWgjr = f("SMS_MFA", &pUnit, nil, nil, kT, &eWgjr)
+var sC1Q8 = f("EMAIL_OTP", &pUnit, nil, nil, kT, &eC1Q8)
+var sOTDf = f("SOFTWARE_TOKEN_MFA", &pUnit, nil, nil, kT, &eOTDf)
+var sDyoo = f("SELECT_MFA_TYPE", &pUnit, nil, nil, kT, &eDyoo)
+var sQJ8M = f("MFA_SETUP", &pUnit, nil, nil, kT, &eQJ8M)
+var swlfq = f("PASSWORD_VERIFIER", &pUnit, nil, nil, kT, &ewlfq)
+var s2nwq = f("CUSTOM_CHALLENGE", &pUnit, nil, nil, kT, &e2nwq)
+var slQ8d = f("SELECT_CHALLENGE", &pUnit, nil, nil, kT, &elQ8d)
+var sp6oV = f("DEVICE_SRP_AUTH", &pUnit, nil, nil, kT, &ep6oV)
+var sf1uP = f("DEVICE_PASSWORD_VERIFIER", &pUnit, nil, nil, kT, &ef1uP)
+var sb5VN = f("ADMIN_NO_SRP_AUTH", &pUnit, nil, nil, kT, &eb5VN)
+var s2baA = f("NEW_PASSWORD_REQUIRED", &pUnit, nil, nil, kT, &e2baA)
+var sC3m3 = f("SMS_OTP", &pUnit, nil, nil, kT, &eC3m3)
+var sGsWV = f("PASSWORD", &pUnit, nil, nil, kT, &eGsWV)
+var sLHQV = f("WEB_AUTHN", &pUnit, nil, nil, kT, &eLHQV)
+var spRlO = f("PASSWORD_SRP", &pUnit, nil, nil, kT, &epRlO)
+var s24Ni = s(&i24Ni, &m24Ni, nil, kM, &e24Ni)
+var sYr57 = f("key", &iJAOs, nil, nil, ks, &eYr57)
+var sC1jB = f("value", &iJAOs, nil, nil, ks, &eC1jB)
+var sY7t2 = s(&iY7t2, &mY7t2, nil, ke, &eY7t2)
+var sCdfO = f("Success", &pUnit, nil, nil, kT, &eCdfO)
+var sXNoy = f("Failure", &pUnit, nil, nil, kT, &eXNoy)
+var sktN2 = s(&iktN2, &mktN2, nil, kL, &ektN2)
+var shDqE = f("member", &iB4AD, &mB4AD, nil, kT, &ehDqE)
+var sZPst = s(&iZPst, &mZPst, &t5, kM, &eZPst)
+var sgT8y = f("key", &iJAOs, nil, nil, ks, &egT8y)
+var sxdXP = f("value", &iJAOs, nil, nil, ks, &exdXP)
+var sB4AD = s(&iB4AD, &mB4AD, nil, kT, &eB4AD)
+var s4OGP = f("ChallengeName", &iuaIW, &muaIW, nil, ke, &e4OGP)
+var s2kdP = f("ChallengeResponse", &iY7t2, &mY7t2, nil, ke, &e2kdP)
+var sMR9C = s(&iMR9C, &mMR9C, nil, ke, &eMR9C)
+var szpQF = f("REFRESH", &pUnit, nil, nil, kT, &ezpQF)
+var svlGu = f("INVALIDATE", &pUnit, nil, nil, kT, &evlGu)
+var sNA4E = s(&iNA4E, nil, nil, ks, &eNA4E)
+var s8ylE = s(&i8ylE, nil, nil, ks, &e8ylE)
+var sdXrm = s(&idXrm, &mdXrm, nil, kL, &edXrm)
+var sw0bL = f("member", &izXAB, &mzXAB, nil, kT, &ew0bL)
+var szXAB = s(&izXAB, &mzXAB, nil, kT, &ezXAB)
+var sYUsE = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eYUsE)
+var s8X6S = f("ClientId", &iFGOk, nil, &t4, ks, &e8X6S)
+var sX5Cp = f("PolicyName", &i8ylE, nil, nil, ks, &eX5Cp)
+var s2z4f = f("CacheDuration", &iZW1N, nil, nil, ki, &e2z4f)
+var srLxQ = f("CreationDate", &irPZ3, nil, nil, kt, &erLxQ)
+var sWvBc = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eWvBc)
+var saUvW = s(&iaUvW, &maUvW, nil, kT, &eaUvW)
+var spF8P = f("UserPoolId", &ikTnu, nil, nil, ks, &epF8P)
+var sIdGm = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eIdGm)
+var s2zhM = f("ClientId", &iFGOk, nil, &t4, ks, &e2zhM)
+var sPLBB = f("PolicyName", &i8ylE, nil, nil, ks, &ePLBB)
+var sbn6O = f("CacheDuration", &iZW1N, nil, nil, ki, &ebn6O)
+var sH8CC = f("URLPatterns", &i740j, &m740j, nil, kL, &eH8CC)
+var ssOUT = f("CreationDate", &irPZ3, nil, nil, kt, &esOUT)
+var s61ar = f("LastModifiedDate", &irPZ3, nil, nil, kt, &e61ar)
+var spDUB = s(&ipDUB, &mpDUB, nil, kT, &epDUB)
+var sFkjK = f("AccessToken", &ink4Q, nil, &t4, ks, &eFkjK)
+var sikz3 = f("ExpiresIn", &iIuT7, nil, nil, ki, &eikz3)
+var sTpUa = f("TokenType", &iJAOs, nil, nil, ks, &eTpUa)
+var sFGOk = s(&iFGOk, nil, &t5, ks, &eFGOk)
+var shnd6 = s(&ihnd6, &mhnd6, nil, kM, &ehnd6)
+var sfdrQ = f("key", &iJAOs, nil, nil, ks, &efdrQ)
+var s6H8m = f("value", &iJAOs, nil, nil, ks, &e6H8m)
+var sjUAY = s(&ijUAY, &mjUAY, nil, kL, &ejUAY)
+var s5pSV = f("member", &inkkn, &mnkkn, nil, kT, &e5pSV)
+var snkkn = s(&inkkn, &mnkkn, nil, kT, &enkkn)
+var sRQoz = f("URL", &iXaxD, nil, nil, ks, &eRQoz)
+var sgC9s = f("CachedDate", &irPZ3, nil, nil, kt, &egC9s)
+var sA8fY = f("ExpirationDate", &irPZ3, nil, nil, kt, &eA8fY)
+var sydGr = s(&iydGr, nil, nil, ks, &eydGr)
+var stG4k = s(&itG4k, &mtG4k, nil, kL, &etG4k)
+var sYMP8 = f("member", &iqeTu, nil, nil, ks, &eYMP8)
+var sqeTu = s(&iqeTu, nil, nil, ks, &eqeTu)
+var svUvQ = s(&ivUvQ, nil, nil, ks, &evUvQ)
+var s3pZt = s(&i3pZt, &m3pZt, nil, kL, &e3pZt)
+var sOorI = f("member", &iCtU0, &mCtU0, nil, kT, &eOorI)
+var sCtU0 = s(&iCtU0, &mCtU0, nil, kT, &eCtU0)
+var salHP = f("ClientSecretId", &ibI05, nil, nil, ks, &ealHP)
+var snDyh = f("ClientSecretValue", &iC760, nil, &t4, ks, &enDyh)
+var sADS4 = f("ClientSecretCreateDate", &irPZ3, nil, nil, kt, &eADS4)
+var sbI05 = s(&ibI05, nil, nil, ks, &ebI05)
+var sC760 = s(&iC760, nil, &t5, ks, &eC760)
+var s112j = s(&i112j, &m112j, nil, kT, &e112j)
+var s7Q08 = f("MaxValidityMinutes", &iITOY, nil, nil, ki, &e7Q08)
+var slwd3 = s(&ilwd3, &mlwd3, nil, ke, &elwd3)
+var s07Vh = f("REGULAR", &pUnit, nil, nil, kT, &e07Vh)
+var sPSE1 = f("DCR", &pUnit, nil, nil, kT, &ePSE1)
+var sAfJA = s(&iAfJA, &mAfJA, nil, kT, &eAfJA)
+var sv7fd = f("LogGroupArn", &iUcDb, nil, nil, ks, &ev7fd)
+var s01TD = s(&i01TD, &m01TD, nil, kL, &e01TD)
+var sWI8U = f("member", &iuAwi, &muAwi, nil, kT, &eWI8U)
+var suAwi = s(&iuAwi, &muAwi, nil, kT, &euAwi)
+var sHKQQ = f("Destination", &iJAOs, nil, nil, ks, &eHKQQ)
+var sIknB = f("DeliveryMedium", &itHrL, &mtHrL, nil, ke, &eIknB)
+var sGJgg = f("AttributeName", &izkes, nil, nil, ks, &eGJgg)
+var sAXsN = s(&iAXsN, &mAXsN, &t3, kT, &eAXsN)
+var s1HI4 = f("message", &iWcDz, nil, nil, ks, &e1HI4)
+var sztU8 = s(&iztU8, &mztU8, &t3, kT, &eztU8)
+var sQvTU = f("message", &iWcDz, nil, nil, ks, &eQvTU)
+var sUZfv = s(&iUZfv, &mUZfv, nil, ke, &eUZfv)
+var sD0qR = f("LIGHT", &pUnit, nil, nil, kT, &eD0qR)
+var s0bCx = f("DARK", &pUnit, nil, nil, kT, &e0bCx)
+var syjED = f("DYNAMIC", &pUnit, nil, nil, kT, &eyjED)
+var sTJPn = s(&iTJPn, nil, nil, ks, &eTJPn)
+var sdfzy = s(&idfzy, &mdfzy, nil, kT, &edfzy)
+var sArVr = f("EventAction", &iZ2az, &mZ2az, nil, ke, &eArVr)
+var sZ2az = s(&iZ2az, &mZ2az, nil, ke, &eZ2az)
+var sXgTU = f("BLOCK", &pUnit, nil, nil, kT, &eXgTU)
+var so6z1 = f("NO_ACTION", &pUnit, nil, nil, kT, &eo6z1)
+var sbOtU = s(&ibOtU, &mbOtU, nil, kT, &ebOtU)
+var sNIM1 = f("EventFilter", &iFqFq, &mFqFq, nil, kL, &eNIM1)
+var svOpc = f("Actions", &idfzy, &mdfzy, nil, kT, &evOpc)
+var sXhbY = s(&iXhbY, &mXhbY, &t3, kT, &eXhbY)
+var sUGpQ = f("message", &iWcDz, nil, nil, ks, &eUGpQ)
+var sB1UR = s(&iB1UR, &mB1UR, nil, kL, &eB1UR)
+var sljwY = f("member", &iqYXl, &mqYXl, nil, ke, &eljwY)
+var sNI1G = s(&iNI1G, nil, nil, ks, &eNI1G)
+var sAKXs = s(&iAKXs, &mAKXs, nil, kT, &eAKXs)
+var s5A2H = f("IpAddress", &iJAOs, nil, nil, ks, &e5A2H)
+var sDuUs = f("ServerName", &iJAOs, nil, nil, ks, &eDuUs)
+var sCWdO = f("ServerPath", &iJAOs, nil, nil, ks, &eCWdO)
+var sI422 = f("HttpHeaders", &i32VG, &m32VG, nil, kL, &eI422)
+var sYWtm = f("EncodedData", &iJAOs, nil, nil, ks, &eYWtm)
+var sPaMx = s(&iPaMx, nil, nil, ks, &ePaMx)
+var saAnN = s(&iaAnN, nil, nil, ks, &eaAnN)
+var srgc8 = s(&irgc8, nil, nil, ks, &ergc8)
+var sX8Mx = s(&iX8Mx, &mX8Mx, nil, kL, &eX8Mx)
+var sQ8NR = f("member", &izBR9, &mzBR9, nil, kT, &eQ8NR)
+var s3Iug = s(&i3Iug, &m3Iug, nil, kT, &e3Iug)
+var sRFfM = f("CertificateArn", &iUcDb, nil, nil, ks, &eRFfM)
+var s9TEO = f("SecurityPolicy", &iFng6, &mFng6, nil, ke, &e9TEO)
+var sZAIg = s(&iZAIg, &mZAIg, nil, kT, &eZAIg)
+var sHn97 = f("LambdaVersion", &inF1G, &mnF1G, nil, ke, &eHn97)
+var s9N46 = f("LambdaArn", &iUcDb, nil, nil, ks, &e9N46)
+var snF1G = s(&inF1G, &mnF1G, nil, ke, &enF1G)
+var svGAj = f("V1_0", &pUnit, nil, nil, kT, &evGAj)
+var sgD8E = s(&igD8E, &mgD8E, nil, kT, &egD8E)
+var siIZN = f("LambdaVersion", &iOVMf, &mOVMf, nil, ke, &eiIZN)
+var sD9rg = f("LambdaArn", &iUcDb, nil, nil, ks, &eD9rg)
+var sOVMf = s(&iOVMf, &mOVMf, nil, ke, &eOVMf)
+var sn8Qg = f("V1_0", &pUnit, nil, nil, kT, &en8Qg)
+var srPZ3 = s(&irPZ3, nil, nil, kt, &erPZ3)
+var sauep = s(&iauep, &mauep, nil, kT, &eauep)
+var s9k1y = f("EnableStatus", &iDStX, &mDStX, nil, ke, &e9k1y)
+var snkO0 = f("OpenDcrEnabled", &i0Rrf, nil, nil, kz, &enkO0)
+var sGa4W = f("AuthenticatedGrantTypes", &iIUQU, &mIUQU, nil, kL, &eGa4W)
+var snZ43 = f("OpenDcrGrantTypes", &iIUQU, &mIUQU, nil, kL, &enZ43)
+var s7jvy = f("AllowedScopes", &iQTih, &mQTih, nil, kL, &e7jvy)
+var soX89 = s(&ioX89, &moX89, nil, ke, &eoX89)
+var sXKBr = f("CONFIRM_WITH_LINK", &pUnit, nil, nil, kT, &eXKBr)
+var sYrEN = f("CONFIRM_WITH_CODE", &pUnit, nil, nil, kT, &eYrEN)
+var sj3EN = s(&ij3EN, &mj3EN, nil, ke, &ej3EN)
+var syWLU = f("ACTIVE", &pUnit, nil, nil, kT, &eyWLU)
+var sUu2R = f("INACTIVE", &pUnit, nil, nil, kT, &eUu2R)
+var sP66k = s(&iP66k, &mP66k, nil, kL, &eP66k)
+var sYyzC = f("member", &itHrL, &mtHrL, nil, ke, &eYyzC)
+var stHrL = s(&itHrL, &mtHrL, nil, ke, &etHrL)
+var s8Ra1 = f("SMS", &pUnit, nil, nil, kT, &e8Ra1)
+var sy3Yy = f("EMAIL", &pUnit, nil, nil, kT, &ey3Yy)
+var sRQsW = s(&iRQsW, nil, nil, ks, &eRQsW)
+var sDprl = s(&iDprl, &mDprl, nil, kT, &eDprl)
+var sSdAH = f("ChallengeRequiredOnNewDevice", &i0Rrf, nil, nil, kz, &eSdAH)
+var sf2DA = f("DeviceOnlyRememberedOnUserPrompt", &i0Rrf, nil, nil, kz, &ef2DA)
+var sRcYW = s(&iRcYW, &mRcYW, &t3, kT, &eRcYW)
+var sSbuT = f("message", &iWcDz, nil, nil, ks, &eSbuT)
+var sipgb = s(&iipgb, nil, nil, ks, &eipgb)
+var sh6kQ = s(&ih6kQ, &mh6kQ, nil, kL, &eh6kQ)
+var sjz4J = f("member", &iP7Rd, &mP7Rd, nil, kT, &ejz4J)
+var sd3kI = s(&id3kI, nil, nil, ks, &ed3kI)
+var s7Cn4 = s(&i7Cn4, &m7Cn4, nil, ke, &e7Cn4)
+var sZqYI = f("REMEMBERED", &pUnit, nil, nil, kT, &eZqYI)
+var sLBkv = f("NOT_REMEMBERED", &pUnit, nil, nil, kT, &eLBkv)
+var smpRM = s(&impRM, &mmpRM, nil, kT, &empRM)
+var sA4UZ = f("PasswordVerifier", &iJAOs, nil, nil, ks, &eA4UZ)
+var s4IVH = f("Salt", &iJAOs, nil, nil, ks, &e4IVH)
+var sP7Rd = s(&iP7Rd, &mP7Rd, nil, kT, &eP7Rd)
+var sd8Yf = f("DeviceKey", &iipgb, nil, nil, ks, &ed8Yf)
+var sMqz0 = f("DeviceAttributes", &iJrGN, &mJrGN, nil, kL, &eMqz0)
+var srXTz = f("DeviceCreateDate", &irPZ3, nil, nil, kt, &erXTz)
+var sdvZL = f("DeviceLastModifiedDate", &irPZ3, nil, nil, kt, &edvZL)
+var su9dh = f("DeviceLastAuthenticatedDate", &irPZ3, nil, nil, kt, &eu9dh)
+var soAB3 = s(&ioAB3, nil, nil, kd, &eoAB3)
+var spSQY = s(&ipSQY, &mpSQY, nil, kT, &epSQY)
+var smZK2 = f("UserPoolId", &ikTnu, nil, nil, ks, &emZK2)
+var sNccd = f("AWSAccountId", &iTB5D, nil, nil, ks, &eNccd)
+var sgFU0 = f("Domain", &iC52C, nil, nil, ks, &egFU0)
+var sS64H = f("S3Bucket", &io0l6, nil, nil, ks, &eS64H)
+var swpzw = f("CloudFrontDistribution", &iJAOs, nil, nil, ks, &ewpzw)
+var sF10c = f("Version", &iVyQE, nil, nil, ks, &eF10c)
+var spJvX = f("Status", &iKmDF, &mKmDF, nil, ke, &epJvX)
+var sZMcS = f("CustomDomainConfig", &i3Iug, &m3Iug, nil, kT, &eZMcS)
+var sLIPc = f("ManagedLoginVersion", &ig2lF, nil, nil, ki, &eLIPc)
+var srlik = f("Routing", &ikldz, &mkldz, nil, kT, &erlik)
+var sKmDF = s(&iKmDF, &mKmDF, nil, ke, &eKmDF)
+var stoXX = f("CREATING", &pUnit, nil, nil, kT, &etoXX)
+var sQk3m = f("DELETING", &pUnit, nil, nil, kT, &eQk3m)
+var svOd4 = f("UPDATING", &pUnit, nil, nil, kT, &evOd4)
+var sZ865 = f("ACTIVE", &pUnit, nil, nil, kT, &eZ865)
+var s7Xax = f("FAILED", &pUnit, nil, nil, kT, &e7Xax)
+var sC52C = s(&iC52C, nil, nil, ks, &eC52C)
+var sVyQE = s(&iVyQE, nil, nil, ks, &eVyQE)
+var sdWxk = s(&idWxk, &mdWxk, &t3, kT, &edWxk)
+var szkxC = f("message", &iWcDz, nil, nil, ks, &ezkxC)
+var sDXpA = s(&iDXpA, nil, nil, ks, &eDXpA)
+var s3n8U = s(&i3n8U, &m3n8U, nil, kT, &e3n8U)
+var sqE6r = f("SourceArn", &iUcDb, nil, nil, ks, &eqE6r)
+var sh2l2 = f("ReplyToEmailAddress", &iDXpA, nil, nil, ks, &eh2l2)
+var sG68h = f("EmailSendingAccount", &i5SM3, &m5SM3, nil, ke, &eG68h)
+var sjCVS = f("From", &iJAOs, nil, nil, ks, &ejCVS)
+var sxPyY = f("ConfigurationSet", &ic8Dt, nil, nil, ks, &exPyY)
+var s1eKZ = s(&i1eKZ, nil, nil, ks, &e1eKZ)
+var sW4vW = s(&iW4vW, &mW4vW, nil, kT, &eW4vW)
+var sDPRo = f("Message", &icZat, nil, nil, ks, &eDPRo)
+var syG2Q = f("Subject", &iLVOH, nil, nil, ks, &eyG2Q)
+var scZat = s(&icZat, nil, nil, ks, &ecZat)
+var sTxMQ = s(&iTxMQ, &mTxMQ, nil, kT, &eTxMQ)
+var soJqS = f("Enabled", &i0Rrf, nil, nil, kz, &eoJqS)
+var sUE2Y = f("PreferredMfa", &i0Rrf, nil, nil, kz, &eUE2Y)
+var sLVOH = s(&iLVOH, nil, nil, ks, &eLVOH)
+var s1BtP = s(&i1BtP, nil, nil, ks, &e1BtP)
+var sprSU = s(&iprSU, nil, nil, ks, &eprSU)
+var s5SM3 = s(&i5SM3, &m5SM3, nil, ke, &e5SM3)
+var s2EB1 = f("COGNITO_DEFAULT", &pUnit, nil, nil, kT, &e2EB1)
+var sYgI3 = f("DEVELOPER", &pUnit, nil, nil, kT, &eYgI3)
+var sJ0Qg = s(&iJ0Qg, nil, nil, ks, &eJ0Qg)
+var sxFII = s(&ixFII, nil, nil, ks, &exFII)
+var sD1gB = s(&iD1gB, nil, nil, ks, &eD1gB)
+var sZz94 = s(&iZz94, nil, nil, ks, &eZz94)
+var sbgmO = s(&ibgmO, &mbgmO, &t3, kT, &ebgmO)
+var s0k6C = f("message", &iWcDz, nil, nil, ks, &e0k6C)
+var sbB59 = s(&ibB59, nil, nil, ks, &ebB59)
+var seP2r = s(&ieP2r, &meP2r, nil, ke, &eeP2r)
+var soZ3D = f("AWS_OWNED_KEY", &pUnit, nil, nil, kT, &eoZ3D)
+var sPzAD = f("CUSTOMER_MANAGED_KEY", &pUnit, nil, nil, kT, &ePzAD)
+var srDbU = s(&irDbU, &mrDbU, nil, kT, &erDbU)
+var sy5ei = f("CallerArn", &iUcDb, nil, nil, ks, &ey5ei)
+var s9iMO = f("ExternalId", &iJAOs, nil, nil, ks, &e9iMO)
+var s7ORG = f("OriginationIdentity", &iJAOs, nil, nil, ks, &e7ORG)
+var so4VU = f("ConfigurationSetName", &iJAOs, nil, nil, ks, &eo4VU)
+var s8lbN = f("InEntityId", &iJAOs, nil, nil, ks, &e8lbN)
+var synTo = f("InTemplateId", &iJAOs, nil, nil, ks, &eynTo)
+var sr3Mw = f("Region", &iz5ah, nil, nil, ks, &er3Mw)
+var sLnyh = s(&iLnyh, &mLnyh, nil, kT, &eLnyh)
+var sqfRP = f("IpAddress", &iJAOs, nil, nil, ks, &eqfRP)
+var sGBXM = f("DeviceName", &iJAOs, nil, nil, ks, &eGBXM)
+var sw20w = f("Timezone", &iJAOs, nil, nil, ks, &ew20w)
+var sBveY = f("City", &iJAOs, nil, nil, ks, &eBveY)
+var s0R2i = f("Country", &iJAOs, nil, nil, ks, &e0R2i)
+var sX1zc = s(&iX1zc, &mX1zc, nil, kT, &eX1zc)
+var s36SY = f("FeedbackValue", &iVaTj, &mVaTj, nil, ke, &e36SY)
+var sAii9 = f("Provider", &iJAOs, nil, nil, ks, &eAii9)
+var sWbZ5 = f("FeedbackDate", &irPZ3, nil, nil, kt, &eWbZ5)
+var sFqFq = s(&iFqFq, &mFqFq, nil, kL, &eFqFq)
+var sgwgt = f("member", &i24Qm, &m24Qm, nil, ke, &egwgt)
+var s24Qm = s(&i24Qm, &m24Qm, nil, ke, &e24Qm)
+var savqP = f("SIGN_IN", &pUnit, nil, nil, kT, &eavqP)
+var sIQEI = f("PASSWORD_CHANGE", &pUnit, nil, nil, kT, &eIQEI)
+var serVw = f("SIGN_UP", &pUnit, nil, nil, kT, &eerVw)
+var sa4S7 = s(&ia4S7, nil, nil, ks, &ea4S7)
+var s5fJJ = s(&i5fJJ, &m5fJJ, nil, ke, &e5fJJ)
+var sRZmV = f("Pass", &pUnit, nil, nil, kT, &eRZmV)
+var sngkb = f("Fail", &pUnit, nil, nil, kT, &engkb)
+var sFv7P = f("InProgress", &pUnit, nil, nil, kT, &eFv7P)
+var sWasN = s(&iWasN, &mWasN, nil, kT, &eWasN)
+var s5Twz = f("RiskDecision", &iB2YX, &mB2YX, nil, ke, &e5Twz)
+var slFbg = f("RiskLevel", &icHtI, &mcHtI, nil, ke, &elFbg)
+var sxJin = f("CompromisedCredentialsDetected", &iBgwv, nil, nil, kz, &exJin)
+var soFu6 = s(&ioFu6, &moFu6, nil, ke, &eoFu6)
+var swxoY = f("USER_NOTIFICATION", &pUnit, nil, nil, kT, &ewxoY)
+var scSFe = f("USER_AUTH_EVENTS", &pUnit, nil, nil, kT, &ecSFe)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var suIec = f("SignIn", &pUnit, nil, nil, kT, &euIec)
+var sEDNB = f("SignUp", &pUnit, nil, nil, kT, &eEDNB)
+var sPdTA = f("ForgotPassword", &pUnit, nil, nil, kT, &ePdTA)
+var sivUA = f("PasswordChange", &pUnit, nil, nil, kT, &eivUA)
+var sVyMu = f("ResendCode", &pUnit, nil, nil, kT, &eVyMu)
+var s83V8 = s(&i83V8, &m83V8, &t3, kT, &e83V8)
+var suesE = f("message", &iWcDz, nil, nil, ks, &euesE)
+var s4zSm = s(&i4zSm, &m4zSm, nil, kL, &e4zSm)
+var sk7xI = f("member", &iTia8, &mTia8, nil, ke, &ek7xI)
+var sTia8 = s(&iTia8, &mTia8, nil, ke, &eTia8)
+var sxDbX = f("ADMIN_NO_SRP_AUTH", &pUnit, nil, nil, kT, &exDbX)
+var stX5f = f("CUSTOM_AUTH_FLOW_ONLY", &pUnit, nil, nil, kT, &etX5f)
+var smdvo = f("USER_PASSWORD_AUTH", &pUnit, nil, nil, kT, &emdvo)
+var skYwp = f("ALLOW_ADMIN_USER_PASSWORD_AUTH", &pUnit, nil, nil, kT, &ekYwp)
+var sljLv = f("ALLOW_CUSTOM_AUTH", &pUnit, nil, nil, kT, &eljLv)
+var slUNm = f("ALLOW_USER_PASSWORD_AUTH", &pUnit, nil, nil, kT, &elUNm)
+var sUnBI = f("ALLOW_USER_SRP_AUTH", &pUnit, nil, nil, kT, &eUnBI)
+var shCbu = f("ALLOW_REFRESH_TOKEN_AUTH", &pUnit, nil, nil, kT, &ehCbu)
+var sdSGT = f("ALLOW_USER_AUTH", &pUnit, nil, nil, kT, &edSGT)
+var siMCq = f("ALLOW_TOKEN_EXCHANGE_DELEGATION", &pUnit, nil, nil, kT, &eiMCq)
+var sfzw1 = f("ALLOW_TOKEN_EXCHANGE_IMPERSONATION", &pUnit, nil, nil, kT, &efzw1)
+var sN9el = s(&iN9el, &mN9el, nil, kT, &eN9el)
+var sNpyF = f("SecondaryRegion", &iyakJ, nil, nil, ks, &eNpyF)
+var seBen = f("PrimaryRoute53HealthCheckId", &iyQgu, nil, nil, ks, &eeBen)
+var s1YQt = s(&i1YQt, &m1YQt, nil, ke, &e1YQt)
+var sWVFw = f("ENABLED", &pUnit, nil, nil, kT, &eWVFw)
+var siQwR = f("DISABLED", &pUnit, nil, nil, kT, &eiQwR)
+var s1xMg = s(&i1xMg, &m1xMg, &t2, kT, &e1xMg)
+var sG8bd = f("message", &iWcDz, nil, nil, ks, &eG8bd)
+var sVaTj = s(&iVaTj, &mVaTj, nil, ke, &eVaTj)
+var sIcI7 = f("VALID", &pUnit, nil, nil, kT, &eIcI7)
+var sMGiS = f("INVALID", &pUnit, nil, nil, kT, &eMGiS)
+var sRwen = s(&iRwen, &mRwen, nil, kT, &eRwen)
+var sylZi = f("StreamArn", &iUcDb, nil, nil, ks, &eylZi)
+var sjwP3 = s(&ijwP3, &mjwP3, &t2, kT, &ejwP3)
+var suAIt = f("message", &iWcDz, nil, nil, ks, &euAIt)
+var sUzFr = s(&iUzFr, nil, nil, kz, &eUzFr)
+var sw2gb = s(&iw2gb, nil, nil, kz, &ew2gb)
+var sSYRL = s(&iSYRL, nil, &t5, ks, &eSYRL)
+var sGDXx = s(&iGDXx, &mGDXx, &t3, kT, &eGDXx)
+var sDUmG = f("message", &iWcDz, nil, nil, ks, &eDUmG)
+var sgtpM = s(&igtpM, &mgtpM, nil, kL, &egtpM)
+var sRaG6 = f("member", &icYXy, &mcYXy, nil, kT, &eRaG6)
+var sahoJ = s(&iahoJ, nil, nil, ks, &eahoJ)
+var scYXy = s(&icYXy, &mcYXy, nil, kT, &ecYXy)
+var s36eY = f("GroupName", &iahoJ, nil, nil, ks, &e36eY)
+var s7L4n = f("UserPoolId", &ikTnu, nil, nil, ks, &e7L4n)
+var sBblm = f("Description", &iRQsW, nil, nil, ks, &eBblm)
+var sS4NL = f("RoleArn", &iUcDb, nil, nil, ks, &eS4NL)
+var s8gDe = f("Precedence", &iDiag, nil, nil, ki, &e8gDe)
+var sKCIf = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eKCIf)
+var sJ75n = f("CreationDate", &irPZ3, nil, nil, kt, &eJ75n)
+var syQgu = s(&iyQgu, nil, nil, ks, &eyQgu)
+var sZS0M = s(&iZS0M, nil, nil, ks, &eZS0M)
+var sZiUe = s(&iZiUe, &mZiUe, nil, kT, &eZiUe)
+var sxOeK = f("headerName", &iJAOs, nil, nil, ks, &exOeK)
+var swNnN = f("headerValue", &iJAOs, nil, nil, ks, &ewNnN)
+var s32VG = s(&i32VG, &m32VG, nil, kL, &e32VG)
+var sh8zc = f("member", &iZiUe, &mZiUe, nil, kT, &eh8zc)
+var s0UrI = s(&i0UrI, &m0UrI, nil, kT, &e0UrI)
+var sf8Dy = f("UserPoolId", &ikTnu, nil, nil, ks, &ef8Dy)
+var sgaLi = f("ProviderName", &i3j5m, nil, nil, ks, &egaLi)
+var s7Xy4 = f("ProviderType", &iIJXd, &mIJXd, nil, ke, &e7Xy4)
+var sb0pX = f("ProviderDetails", &iG6WW, &mG6WW, nil, kM, &eb0pX)
+var slPGY = f("AttributeMapping", &i9ubR, &m9ubR, nil, kM, &elPGY)
+var swnAG = f("IdpIdentifiers", &ikNFB, &mkNFB, nil, kL, &ewnAG)
+var sqFk8 = f("AcrMapping", &iUtVw, &mUtVw, nil, kM, &eqFk8)
+var sT83E = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eT83E)
+var soccr = f("CreationDate", &irPZ3, nil, nil, kt, &eoccr)
+var sIJXd = s(&iIJXd, &mIJXd, nil, ke, &eIJXd)
+var s2MFY = f("SAML", &pUnit, nil, nil, kT, &e2MFY)
+var sB02M = f("Facebook", &pUnit, nil, nil, kT, &eB02M)
+var sd7Sf = f("Google", &pUnit, nil, nil, kT, &ed7Sf)
+var sqNuW = f("LoginWithAmazon", &pUnit, nil, nil, kT, &eqNuW)
+var sqH4f = f("SignInWithApple", &pUnit, nil, nil, kT, &eqH4f)
+var saycz = f("OIDC", &pUnit, nil, nil, kT, &eaycz)
+var skNFB = s(&ikNFB, &mkNFB, nil, kL, &ekNFB)
+var sm2ex = f("member", &iuaSC, nil, nil, ks, &em2ex)
+var suaSC = s(&iuaSC, nil, nil, ks, &euaSC)
+var sxFy4 = s(&ixFy4, nil, nil, ki, &exFy4)
+var sJxea = s(&iJxea, nil, nil, kb, &eJxea)
+var sdcoA = s(&idcoA, nil, nil, ks, &edcoA)
+var scrmd = s(&icrmd, &mcrmd, nil, kT, &ecrmd)
+var shU9b = f("LambdaVersion", &ilLN9, &mlLN9, nil, ke, &ehU9b)
+var scPL0 = f("LambdaArn", &iUcDb, nil, nil, ks, &ecPL0)
+var slLN9 = s(&ilLN9, &mlLN9, nil, ke, &elLN9)
+var sfkNE = f("V1_0", &pUnit, nil, nil, kT, &efkNE)
+var sIuT7 = s(&iIuT7, nil, nil, ki, &eIuT7)
+var sTIPd = s(&iTIPd, &mTIPd, &t7, kT, &eTIPd)
+var sDNYb = f("message", &iWcDz, nil, nil, ks, &eDNYb)
+var sw1MU = s(&iw1MU, &mw1MU, &t7, kT, &ew1MU)
+var sFXmQ = f("message", &iWcDz, nil, nil, ks, &eFXmQ)
+var sBjvV = s(&iBjvV, &mBjvV, &t3, kT, &eBjvV)
+var stUvr = f("message", &iWcDz, nil, nil, ks, &etUvr)
+var sFAX0 = s(&iFAX0, &mFAX0, &t3, kT, &eFAX0)
+var sdHAU = f("message", &iWcDz, nil, nil, ks, &edHAU)
+var sVJI6 = s(&iVJI6, &mVJI6, &t3, kT, &eVJI6)
+var sDS4a = f("message", &iWcDz, nil, nil, ks, &eDS4a)
+var sYGNY = s(&iYGNY, &mYGNY, &t3, kT, &eYGNY)
+var s0pch = f("message", &iWcDz, nil, nil, ks, &e0pch)
+var svR0p = f("reasonCode", &iWJUa, nil, nil, ks, &evR0p)
+var sWJUa = s(&iWJUa, nil, nil, ks, &eWJUa)
+var s1y6V = s(&i1y6V, &m1y6V, &t3, kT, &e1y6V)
+var sleeZ = f("message", &iWcDz, nil, nil, ks, &eleeZ)
+var sdRs3 = s(&idRs3, &mdRs3, &t3, kT, &edRs3)
+var sN93Q = f("message", &iWcDz, nil, nil, ks, &eN93Q)
+var sI9mk = s(&iI9mk, &mI9mk, &t3, kT, &eI9mk)
+var sWjUK = f("message", &iWcDz, nil, nil, ks, &eWjUK)
+var suIDw = s(&iuIDw, &muIDw, &t3, kT, &euIDw)
+var sp2cX = f("message", &iWcDz, nil, nil, ks, &ep2cX)
+var sOFSt = s(&iOFSt, &mOFSt, nil, ke, &eOFSt)
+var sJaYn = f("ACCESS_TOKEN", &pUnit, nil, nil, kT, &eJaYn)
+var sdP15 = f("ID_TOKEN", &pUnit, nil, nil, kT, &edP15)
+var socbN = s(&iocbN, &mocbN, nil, kT, &eocbN)
+var sb4PV = f("Type", &iBvlb, &mBvlb, nil, ke, &eb4PV)
+var sBvlb = s(&iBvlb, &mBvlb, nil, ke, &eBvlb)
+var sB1S5 = f("ORIGINAL", &pUnit, nil, nil, kT, &eB1S5)
+var skZtp = f("UPDATED", &pUnit, nil, nil, kT, &ekZtp)
+var shQIS = s(&ihQIS, &mhQIS, nil, kT, &ehQIS)
+var strLH = f("KeyType", &ieP2r, &meP2r, nil, ke, &etrLH)
+var sokWd = f("KmsKeyArn", &ibB59, nil, nil, ks, &eokWd)
+var s4uVY = s(&i4uVY, &m4uVY, nil, kT, &e4uVY)
+var sLdbz = f("PreSignUp", &iUcDb, nil, nil, ks, &eLdbz)
+var slztt = f("CustomMessage", &iUcDb, nil, nil, ks, &elztt)
+var sFtvw = f("PostConfirmation", &iUcDb, nil, nil, ks, &eFtvw)
+var sDbDH = f("PreAuthentication", &iUcDb, nil, nil, ks, &eDbDH)
+var sr6qu = f("PostAuthentication", &iUcDb, nil, nil, ks, &er6qu)
+var savGH = f("DefineAuthChallenge", &iUcDb, nil, nil, ks, &eavGH)
+var stBYN = f("CreateAuthChallenge", &iUcDb, nil, nil, ks, &etBYN)
+var s68Wm = f("VerifyAuthChallengeResponse", &iUcDb, nil, nil, ks, &e68Wm)
+var sxzTk = f("PreTokenGeneration", &iUcDb, nil, nil, ks, &exzTk)
+var s2qdt = f("UserMigration", &iUcDb, nil, nil, ks, &e2qdt)
+var s0FgE = f("PreTokenGenerationConfig", &iYbp2, &mYbp2, nil, kT, &e0FgE)
+var sFweO = f("CustomSMSSender", &igD8E, &mgD8E, nil, kT, &eFweO)
+var sJNAK = f("CustomEmailSender", &iZAIg, &mZAIg, nil, kT, &eJNAK)
+var sg18A = f("KMSKeyID", &iUcDb, nil, nil, ks, &eg18A)
+var sKYOa = f("InboundFederation", &icrmd, &mcrmd, nil, kT, &eKYOa)
+var sSqzL = s(&iSqzL, nil, nil, ks, &eSqzL)
+var sgHDt = s(&igHDt, &mgHDt, nil, ke, &egHDt)
+var sTd3k = f("API_CATEGORY", &pUnit, nil, nil, kT, &eTd3k)
+var shFhU = s(&ihFhU, &mhFhU, nil, kT, &ehFhU)
+var sdQap = f("LimitClass", &igHDt, &mgHDt, nil, ke, &edQap)
+var s7OwT = f("Attributes", &iPaks, &mPaks, nil, kM, &e7OwT)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sjZ9s = f("message", &iWcDz, nil, nil, ks, &ejZ9s)
+var s3TP0 = s(&i3TP0, &m3TP0, nil, kT, &e3TP0)
+var sjJKb = f("LimitDefinition", &ihFhU, &mhFhU, nil, kT, &ejJKb)
+var slSdY = f("ProvisionedLimitValue", &iIuT7, nil, nil, ki, &elSdY)
+var sWQYm = f("FreeLimitValue", &iIuT7, nil, nil, ki, &eWQYm)
+var sO3Fu = s(&iO3Fu, &mO3Fu, nil, kM, &eO3Fu)
+var sW6s6 = f("key", &iSqzL, nil, nil, ks, &eW6s6)
+var sypic = f("value", &iCs4X, nil, nil, ks, &eypic)
+var sCs4X = s(&iCs4X, nil, nil, ks, &eCs4X)
+var sePpd = s(&iePpd, &mePpd, nil, kL, &eePpd)
+var s3qnU = f("member", &iJAOs, nil, nil, ks, &e3qnU)
+var sBoN8 = s(&iBoN8, nil, nil, ki, &eBoN8)
+var sHgkU = s(&iHgkU, nil, nil, ki, &eHgkU)
+var sjTXs = s(&ijTXs, nil, nil, ki, &ejTXs)
+var s0Jka = s(&i0Jka, &m0Jka, nil, kL, &e0Jka)
+var sTMUA = f("member", &i5DG4, &m5DG4, nil, kT, &eTMUA)
+var s5DG4 = s(&i5DG4, &m5DG4, nil, kT, &e5DG4)
+var sPZKc = f("LogLevel", &iEq02, &mEq02, nil, ke, &ePZKc)
+var sfegT = f("EventSource", &ioFu6, &moFu6, nil, ke, &efegT)
+var sIC2B = f("CloudWatchLogsConfiguration", &iAfJA, &mAfJA, nil, kT, &eIC2B)
+var sQDAl = f("S3Configuration", &icFIy, &mcFIy, nil, kT, &eQDAl)
+var sNVyf = f("FirehoseConfiguration", &iRwen, &mRwen, nil, kT, &eNVyf)
+var ssSur = s(&isSur, &msSur, nil, kT, &esSur)
+var sid3X = f("UserPoolId", &ikTnu, nil, nil, ks, &eid3X)
+var sd63H = f("LogConfigurations", &i0Jka, &m0Jka, nil, kL, &ed63H)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var spGBv = f("ERROR", &pUnit, nil, nil, kT, &epGBv)
+var sPEIy = f("INFO", &pUnit, nil, nil, kT, &ePEIy)
+var s5fhe = s(&i5fhe, &m5fhe, nil, kL, &e5fhe)
+var s2YsO = f("member", &iVcMU, nil, nil, ks, &e2YsO)
+var sWydy = s(&iWydy, nil, nil, kl, &eWydy)
+var sS2Sy = s(&iS2Sy, &mS2Sy, &t3, kT, &eS2Sy)
+var sK5Ur = f("message", &iWcDz, nil, nil, ks, &eK5Ur)
+var syUAH = s(&iyUAH, nil, nil, ks, &eyUAH)
+var srwKn = s(&irwKn, &mrwKn, nil, kT, &erwKn)
+var snNhy = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &enNhy)
+var sE8E8 = f("UserPoolId", &ikTnu, nil, nil, ks, &eE8E8)
+var syk4O = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &eyk4O)
+var s5nUN = f("Settings", &ioAB3, nil, nil, kd, &e5nUN)
+var ssnOh = f("Assets", &ihn7w, &mhn7w, nil, kL, &esnOh)
+var siDH6 = f("CreationDate", &irPZ3, nil, nil, kt, &eiDH6)
+var sJ7he = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eJ7he)
+var sMMIb = s(&iMMIb, nil, nil, ki, &eMMIb)
+var sotJz = s(&iotJz, &motJz, nil, ke, &eotJz)
+var sJ3XZ = f("RESEND", &pUnit, nil, nil, kT, &eJ3XZ)
+var sqj8w = f("SUPPRESS", &pUnit, nil, nil, kT, &eqj8w)
+var sOSo5 = s(&iOSo5, &mOSo5, nil, kT, &eOSo5)
+var smr1a = f("SMSMessage", &irTzJ, nil, nil, ks, &emr1a)
+var sHOWm = f("EmailMessage", &i1eKZ, nil, nil, ks, &eHOWm)
+var syLTH = f("EmailSubject", &iZz94, nil, nil, ks, &eyLTH)
+var sWcDz = s(&iWcDz, nil, nil, ks, &eWcDz)
+var sXaxD = s(&iXaxD, nil, nil, ks, &eXaxD)
+var sKnmq = s(&iKnmq, &mKnmq, &t3, kT, &eKnmq)
+var sawcA = f("message", &iWcDz, nil, nil, ks, &eawcA)
+var s7Q2N = s(&i7Q2N, &m7Q2N, nil, kL, &e7Q2N)
+var sYtQt = f("member", &i61ds, &m61ds, nil, kT, &eYtQt)
+var s61ds = s(&i61ds, &m61ds, nil, kT, &e61ds)
+var siref = f("DeliveryMedium", &itHrL, &mtHrL, nil, ke, &eiref)
+var sQRG5 = f("AttributeName", &izkes, nil, nil, ks, &eQRG5)
+var sifNt = s(&iifNt, &mifNt, nil, kT, &eifNt)
+var sOBca = f("DeviceKey", &iipgb, nil, nil, ks, &eOBca)
+var sspO8 = f("DeviceGroupKey", &iJAOs, nil, nil, ks, &espO8)
+var s6Yds = s(&i6Yds, &m6Yds, &t2, kT, &e6Yds)
+var sgaRT = f("message", &iWcDz, nil, nil, ks, &egaRT)
+var siQGx = s(&iiQGx, &miQGx, nil, kT, &eiQGx)
+var suAf1 = f("From", &iJAOs, nil, nil, ks, &euAf1)
+var sNVIh = f("ReplyTo", &iJAOs, nil, nil, ks, &eNVIh)
+var s8ocB = f("SourceArn", &iUcDb, nil, nil, ks, &e8ocB)
+var sVI5a = f("BlockEmail", &icmF9, &mcmF9, nil, kT, &eVI5a)
+var spc6H = f("NoActionEmail", &icmF9, &mcmF9, nil, kT, &epc6H)
+var sUimw = f("MfaEmail", &icmF9, &mcmF9, nil, kT, &eUimw)
+var scmF9 = s(&icmF9, &mcmF9, nil, kT, &ecmF9)
+var sD5Sa = f("Subject", &iprSU, nil, nil, ks, &eD5Sa)
+var sgPTl = f("HtmlBody", &i1BtP, nil, nil, ks, &egPTl)
+var sX12n = f("TextBody", &i1BtP, nil, nil, ks, &eX12n)
+var sHiB2 = s(&iHiB2, &mHiB2, nil, kT, &eHiB2)
+var sgxl0 = f("MinValue", &iJAOs, nil, nil, ks, &egxl0)
+var sR3GU = f("MaxValue", &iJAOs, nil, nil, ks, &eR3GU)
+var sIUQU = s(&iIUQU, &mIUQU, nil, kL, &eIUQU)
+var srmbt = f("member", &i7xXh, &m7xXh, nil, ke, &ermbt)
+var s7xXh = s(&i7xXh, &m7xXh, nil, ke, &e7xXh)
+var sAauo = f("code", &pUnit, nil, nil, kT, &eAauo)
+var sYI8k = f("implicit", &pUnit, nil, nil, kT, &eYI8k)
+var sEZnC = f("client_credentials", &pUnit, nil, nil, kT, &eEZnC)
+var sgcKO = s(&igcKO, &mgcKO, nil, ke, &egcKO)
+var svg9I = f("BEARER", &pUnit, nil, nil, kT, &evg9I)
+var siD88 = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eiD88)
+var s4PHY = s(&i4PHY, &m4PHY, &t3, kT, &e4PHY)
+var swDRE = f("message", &iWcDz, nil, nil, ks, &ewDRE)
+var sC5Ls = s(&iC5Ls, nil, nil, ks, &eC5Ls)
+var sh206 = s(&ih206, nil, nil, ks, &eh206)
+var sXFk3 = s(&iXFk3, nil, nil, ks, &eXFk3)
+var s4W22 = s(&i4W22, &m4W22, nil, ke, &e4W22)
+var sT8wB = f("BCRYPT", &pUnit, nil, nil, kT, &eT8wB)
+var syoyZ = f("SCRYPT", &pUnit, nil, nil, kT, &eyoyZ)
+var skTJY = f("ARGON2ID", &pUnit, nil, nil, kT, &ekTJY)
+var s6JmT = f("PBKDF2_SHA256", &pUnit, nil, nil, kT, &e6JmT)
+var sMsGj = s(&iMsGj, &mMsGj, &t3, kT, &eMsGj)
+var s99ed = f("message", &iWcDz, nil, nil, ks, &e99ed)
+var sgE2v = s(&igE2v, nil, nil, ki, &egE2v)
+var s0uup = s(&i0uup, nil, nil, ki, &e0uup)
+var sIahx = s(&iIahx, &mIahx, nil, kT, &eIahx)
+var st8dy = f("MinimumLength", &i0uup, nil, nil, ki, &et8dy)
+var sWnw0 = f("RequireUppercase", &i0Rrf, nil, nil, kz, &eWnw0)
+var sThF6 = f("RequireLowercase", &i0Rrf, nil, nil, kz, &eThF6)
+var sFvU6 = f("RequireNumbers", &i0Rrf, nil, nil, kz, &eFvU6)
+var sIaJO = f("RequireSymbols", &i0Rrf, nil, nil, kz, &eIaJO)
+var soTcZ = f("PasswordHistorySize", &igE2v, nil, nil, ki, &eoTcZ)
+var sjuYy = f("TemporaryPasswordValidityDays", &iYvUR, nil, nil, ki, &ejuYy)
+var sU7t5 = s(&iU7t5, &mU7t5, &t3, kT, &eU7t5)
+var s0rLR = f("message", &iWcDz, nil, nil, ks, &e0rLR)
+var sg9XV = s(&ig9XV, nil, &t5, ks, &eg9XV)
+var sdnTL = s(&idnTL, nil, nil, ki, &ednTL)
+var sDiag = s(&iDiag, nil, nil, ki, &eDiag)
+var sYZGb = s(&iYZGb, &mYZGb, &t3, kT, &eYZGb)
+var siDW9 = f("message", &iWcDz, nil, nil, ks, &eiDW9)
+var srnTp = s(&irnTp, nil, nil, ks, &ernTp)
+var soZ04 = s(&ioZ04, &moZ04, nil, ke, &eoZ04)
+var s6d2K = f("V1_0", &pUnit, nil, nil, kT, &e6d2K)
+var s0sSn = f("V2_0", &pUnit, nil, nil, kT, &e0sSn)
+var sy6Y6 = f("V3_0", &pUnit, nil, nil, kT, &ey6Y6)
+var sYbp2 = s(&iYbp2, &mYbp2, nil, kT, &eYbp2)
+var stpe8 = f("LambdaVersion", &ioZ04, &moZ04, nil, ke, &etpe8)
+var sglmx = f("LambdaArn", &iUcDb, nil, nil, ks, &eglmx)
+var sThRf = s(&iThRf, &mThRf, nil, ke, &eThRf)
+var sH4pm = f("LEGACY", &pUnit, nil, nil, kT, &eH4pm)
+var sjMxT = f("ENABLED", &pUnit, nil, nil, kT, &ejMxT)
+var shzGD = s(&ihzGD, nil, nil, ki, &ehzGD)
+var sgnF2 = s(&ignF2, &mgnF2, nil, kT, &egnF2)
+var sxUzA = f("ProviderName", &i3j5m, nil, nil, ks, &exUzA)
+var sjmyp = f("ProviderType", &iIJXd, &mIJXd, nil, ke, &ejmyp)
+var sm1DT = f("LastModifiedDate", &irPZ3, nil, nil, kt, &em1DT)
+var s7nSX = f("CreationDate", &irPZ3, nil, nil, kt, &e7nSX)
+var sG6WW = s(&iG6WW, &mG6WW, nil, kM, &eG6WW)
+var sPxhJ = f("key", &iJAOs, nil, nil, ks, &ePxhJ)
+var sAsW5 = f("value", &iJAOs, nil, nil, ks, &eAsW5)
+var s3j5m = s(&i3j5m, nil, nil, ks, &e3j5m)
+var sLArm = s(&iLArm, nil, nil, ks, &eLArm)
+var stDja = s(&itDja, &mtDja, nil, kL, &etDja)
+var syNFA = f("member", &ignF2, &mgnF2, nil, kT, &eyNFA)
+var sy65e = s(&iy65e, &my65e, nil, kT, &ey65e)
+var s3jQb = f("ProviderName", &i3j5m, nil, nil, ks, &e3jQb)
+var sCi5m = f("ProviderAttributeName", &iJAOs, nil, nil, ks, &eCi5m)
+var sClPF = f("ProviderAttributeValue", &iJAOs, nil, nil, ks, &eClPF)
+var sxD74 = s(&ixD74, nil, nil, ki, &exD74)
+var sV6J2 = s(&iV6J2, nil, nil, ki, &eV6J2)
+var ses3N = s(&ies3N, &mes3N, nil, kL, &ees3N)
+var s3qN4 = f("member", &id4HZ, &md4HZ, nil, kT, &e3qN4)
+var s6Jx6 = s(&i6Jx6, &m6Jx6, nil, ke, &e6Jx6)
+var sHiPm = f("VERIFIED_EMAIL", &pUnit, nil, nil, kT, &eHiPm)
+var sw3Xx = f("VERIFIED_PHONE_NUMBER", &pUnit, nil, nil, kT, &ew3Xx)
+var sonT5 = f("ADMIN_ONLY", &pUnit, nil, nil, kT, &eonT5)
+var sd4HZ = s(&id4HZ, &md4HZ, nil, kT, &ed4HZ)
+var sxvQe = f("Priority", &ihzGD, nil, nil, ki, &exvQe)
+var sEa9b = f("Name", &i6Jx6, &m6Jx6, nil, ke, &eEa9b)
+var sVcMU = s(&iVcMU, nil, nil, ks, &eVcMU)
+var s9nQC = s(&i9nQC, &m9nQC, &t3, kT, &e9nQC)
+var sFUnD = f("message", &iWcDz, nil, nil, ks, &eFUnD)
+var sSuTL = s(&iSuTL, &mSuTL, nil, kT, &eSuTL)
+var sd5sZ = f("Feature", &i1YQt, &m1YQt, nil, ke, &ed5sZ)
+var s06of = f("RetryGracePeriodSeconds", &iWHi8, nil, nil, ki, &e06of)
+var spynt = s(&ipynt, nil, nil, ki, &epynt)
+var sz5ah = s(&iz5ah, nil, nil, ks, &ez5ah)
+var syakJ = s(&iyakJ, nil, nil, ks, &eyakJ)
+var s4OXn = s(&i4OXn, nil, nil, ks, &e4OXn)
+var sJoop = s(&iJoop, &mJoop, nil, kL, &eJoop)
+var sY43Z = f("member", &iJAOs, nil, nil, ks, &eY43Z)
+var sgsYz = s(&igsYz, &mgsYz, nil, ke, &egsYz)
+var s2plP = f("PRIMARY", &pUnit, nil, nil, kT, &e2plP)
+var sfQuH = f("SECONDARY", &pUnit, nil, nil, kT, &efQuH)
+var sSdg3 = s(&iSdg3, &mSdg3, nil, ke, &eSdg3)
+var slZLP = f("CREATING", &pUnit, nil, nil, kT, &elZLP)
+var sI4No = f("ACTIVE", &pUnit, nil, nil, kT, &eI4No)
+var sXCG2 = f("INACTIVE", &pUnit, nil, nil, kT, &eXCG2)
+var s5hNU = f("DELETING", &pUnit, nil, nil, kT, &e5hNU)
+var sOzJw = s(&iOzJw, nil, nil, ks, &eOzJw)
+var sLxGd = s(&iLxGd, &mLxGd, nil, kL, &eLxGd)
+var sQvjv = f("member", &iRfyr, nil, nil, ks, &eQvjv)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &iWcDz, nil, nil, ks, &ezfzD)
+var sRfyr = s(&iRfyr, nil, nil, ks, &eRfyr)
+var srSUk = s(&irSUk, &mrSUk, nil, ke, &erSUk)
+var sfRZV = f("COGNITO", &pUnit, nil, nil, kT, &efRZV)
+var sXaxj = s(&iXaxj, nil, nil, ks, &eXaxj)
+var sWXHD = s(&iWXHD, nil, nil, ks, &eWXHD)
+var sxThS = s(&ixThS, &mxThS, nil, kL, &exThS)
+var sOtU0 = f("member", &ipXgJ, &mpXgJ, nil, kT, &eOtU0)
+var sa4Mj = s(&ia4Mj, nil, nil, ks, &ea4Mj)
+var spXgJ = s(&ipXgJ, &mpXgJ, nil, kT, &epXgJ)
+var sCcg4 = f("ScopeName", &ia4Mj, nil, nil, ks, &eCcg4)
+var sojud = f("ScopeDescription", &iWXHD, nil, nil, ks, &eojud)
+var sOJ4j = s(&iOJ4j, &mOJ4j, nil, kL, &eOJ4j)
+var sDJJA = f("member", &i3SS1, &m3SS1, nil, kT, &eDJJA)
+var s3SS1 = s(&i3SS1, &m3SS1, nil, kT, &e3SS1)
+var s8QXj = f("UserPoolId", &ikTnu, nil, nil, ks, &e8QXj)
+var sI3KT = f("Identifier", &iRfyr, nil, nil, ks, &eI3KT)
+var s3nFP = f("Name", &iXaxj, nil, nil, ks, &e3nFP)
+var sP3Lo = f("Scopes", &ixThS, &mxThS, nil, kL, &eP3Lo)
+var s7Ul9 = f("ManagedBy", &irSUk, &mrSUk, nil, ke, &e7Ul9)
+var s7QI9 = s(&i7QI9, &m7QI9, nil, kT, &e7QI9)
+var sWca2 = f("RestoreId", &i4cdd, nil, nil, ks, &eWca2)
+var sDg9W = f("RestoreStatus", &idYAQ, &mdYAQ, nil, ke, &eDg9W)
+var sLQCH = f("RestoreTimestamp", &irPZ3, nil, nil, kt, &eLQCH)
+var sn8M6 = s(&in8M6, &mn8M6, nil, kL, &en8M6)
+var s7uSJ = f("member", &i7QI9, &m7QI9, nil, kT, &e7uSJ)
+var s3x2t = s(&i3x2t, &m3x2t, nil, kT, &e3x2t)
+var sGweV = f("RestoreId", &i4cdd, nil, nil, ks, &eGweV)
+var sFJf4 = f("RestoreStatus", &idYAQ, &mdYAQ, nil, ke, &eFJf4)
+var sRBrq = f("RestoreTimestamp", &irPZ3, nil, nil, kt, &eRBrq)
+var sEwEI = f("TriggerTimestamp", &irPZ3, nil, nil, kt, &eEwEI)
+var svoPj = f("RestorePreview", &irk56, &mrk56, nil, kL, &evoPj)
+var s4cdd = s(&i4cdd, nil, nil, ks, &e4cdd)
+var srk56 = s(&irk56, &mrk56, nil, kL, &erk56)
+var s332Y = f("member", &ikiyC, &mkiyC, nil, kT, &e332Y)
+var skiyC = s(&ikiyC, &mkiyC, nil, kT, &ekiyC)
+var s11Sw = f("Entity", &iJAOs, nil, nil, ks, &e11Sw)
+var sKz2e = f("CreateCount", &iWydy, nil, nil, kl, &eKz2e)
+var slyA4 = f("UpdateCount", &iWydy, nil, nil, kl, &elyA4)
+var sJRuU = f("DeleteCount", &iWydy, nil, nil, kl, &eJRuU)
+var sdYAQ = s(&idYAQ, &mdYAQ, nil, ke, &edYAQ)
+var sePTl = f("PREVIEW_GENERATING", &pUnit, nil, nil, kT, &eePTl)
+var sdi5F = f("PREVIEW_GENERATED", &pUnit, nil, nil, kT, &edi5F)
+var schOZ = f("PREVIEW_CANCELLED", &pUnit, nil, nil, kT, &echOZ)
+var s3Jvo = f("PREVIEW_GENERATION_FAILED", &pUnit, nil, nil, kT, &e3Jvo)
+var sDUrZ = f("PREVIEW_EXPIRED", &pUnit, nil, nil, kT, &eDUrZ)
+var sPMkC = f("RESTORING", &pUnit, nil, nil, kT, &ePMkC)
+var sazkt = f("RESTORE_COMPLETED", &pUnit, nil, nil, kT, &eazkt)
+var s15pm = f("TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE", &pUnit, nil, nil, kT, &e15pm)
+var sByRR = f("AWS_ABORTED", &pUnit, nil, nil, kT, &eByRR)
+var sWHi8 = s(&iWHi8, nil, nil, ki, &eWHi8)
+var s8ZPe = s(&i8ZPe, &m8ZPe, nil, ke, &e8ZPe)
+var sR2t4 = f("NONE", &pUnit, nil, nil, kT, &eR2t4)
+var sAGOB = f("LINKED", &pUnit, nil, nil, kT, &eAGOB)
+var syy9f = s(&iyy9f, &myy9f, nil, kT, &eyy9f)
+var sHUoJ = f("UserPoolId", &ikTnu, nil, nil, ks, &eHUoJ)
+var s4irW = f("ClientId", &iFGOk, nil, &t4, ks, &e4irW)
+var srUUD = f("CompromisedCredentialsRiskConfiguration", &ibOtU, &mbOtU, nil, kT, &erUUD)
+var sBl4K = f("AccountTakeoverRiskConfiguration", &ijzjh, &mjzjh, nil, kT, &eBl4K)
+var snhFZ = f("RiskExceptionConfiguration", &iaRsS, &maRsS, nil, kT, &enhFZ)
+var sVBmS = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eVBmS)
+var sB2YX = s(&iB2YX, &mB2YX, nil, ke, &eB2YX)
+var sRJQl = f("NoRisk", &pUnit, nil, nil, kT, &eRJQl)
+var s5sbL = f("AccountTakeover", &pUnit, nil, nil, kT, &e5sbL)
+var stqWk = f("Block", &pUnit, nil, nil, kT, &etqWk)
+var saRsS = s(&iaRsS, &maRsS, nil, kT, &eaRsS)
+var sbK61 = f("BlockedIPRangeList", &iECb2, &mECb2, nil, kL, &ebK61)
+var sUI5Y = f("SkippedIPRangeList", &iyljc, &myljc, nil, kL, &eUI5Y)
+var scHtI = s(&icHtI, &mcHtI, nil, ke, &ecHtI)
+var sAtZ6 = f("Low", &pUnit, nil, nil, kT, &eAtZ6)
+var swau8 = f("Medium", &pUnit, nil, nil, kT, &ewau8)
+var sPy2z = f("High", &pUnit, nil, nil, kT, &ePy2z)
+var skldz = s(&ikldz, &mkldz, nil, kT, &ekldz)
+var s4iiu = f("Failover", &iN9el, &mN9el, nil, kT, &e4iiu)
+var sMbWV = s(&iMbWV, nil, nil, ks, &eMbWV)
+var so0l6 = s(&io0l6, nil, nil, ks, &eo0l6)
+var scFIy = s(&icFIy, &mcFIy, nil, kT, &ecFIy)
+var s2uvZ = f("BucketArn", &iMbWV, nil, nil, ks, &e2uvZ)
+var sPePW = s(&iPePW, &mPePW, nil, kL, &ePePW)
+var sY9fF = f("member", &izBR9, &mzBR9, nil, kT, &eY9fF)
+var szBR9 = s(&izBR9, &mzBR9, nil, kT, &ezBR9)
+var sVKOh = f("Name", &irgc8, nil, nil, ks, &eVKOh)
+var sSCYg = f("AttributeDataType", &iGUWV, &mGUWV, nil, ke, &eSCYg)
+var sRrsu = f("DeveloperOnlyAttribute", &i0Rrf, nil, nil, kz, &eRrsu)
+var sqAge = f("Mutable", &i0Rrf, nil, nil, kz, &eqAge)
+var sgsLB = f("Required", &i0Rrf, nil, nil, kz, &egsLB)
+var sM9DU = f("NumberAttributeConstraints", &iHiB2, &mHiB2, nil, kT, &eM9DU)
+var sUv38 = f("StringAttributeConstraints", &i5FX0, &m5FX0, nil, kT, &eUv38)
+var snlWK = s(&inlWK, &mnlWK, &t3, kT, &enlWK)
+var sf6A6 = f("message", &iWcDz, nil, nil, ks, &ef6A6)
+var sQTih = s(&iQTih, &mQTih, nil, kL, &eQTih)
+var sujui = f("member", &iFdnv, nil, nil, ks, &eujui)
+var sFdnv = s(&iFdnv, nil, nil, ks, &eFdnv)
+var soLgB = s(&ioLgB, &moLgB, nil, kL, &eoLgB)
+var sA1YQ = f("member", &izkes, nil, nil, ks, &eA1YQ)
+var sEeW1 = s(&iEeW1, nil, nil, ks, &eEeW1)
+var sA8fc = s(&iA8fc, nil, &t5, ks, &eA8fc)
+var s2pjH = s(&i2pjH, nil, &t5, ks, &e2pjH)
+var sFng6 = s(&iFng6, &mFng6, nil, ke, &eFng6)
+var sjmNw = f("TLS_V1", &pUnit, nil, nil, kT, &ejmNw)
+var slox1 = f("TLS_V1_2_2021", &pUnit, nil, nil, kT, &elox1)
+var sRxuP = f("TLS_V1_3_2025", &pUnit, nil, nil, kT, &eRxuP)
+var s0a0b = s(&i0a0b, &m0a0b, &t3, kT, &e0a0b)
+var sqpX5 = f("message", &iWcDz, nil, nil, ks, &eqpX5)
+var sc8Dt = s(&ic8Dt, nil, nil, ks, &ec8Dt)
+var soyIY = s(&ioyIY, &moyIY, nil, kT, &eoyIY)
+var sJb3P = f("SessionId", &idKR4, nil, nil, ks, &eJb3P)
+var szTLY = f("SessionType", &iCanB, &mCanB, nil, ke, &ezTLY)
+var sUhc7 = f("ClientId", &iFGOk, nil, &t4, ks, &eUhc7)
+var sGL6L = f("CreateDate", &irPZ3, nil, nil, kt, &eGL6L)
+var sJ4Ts = f("LastActiveDate", &irPZ3, nil, nil, kt, &eJ4Ts)
+var sockQ = f("DeviceType", &iqsk9, nil, nil, ks, &eockQ)
+var s1Ai1 = f("LastIPAddress", &iJhOq, nil, &t4, ks, &e1Ai1)
+var sOJxT = f("LastLocation", &i4lxI, &m4lxI, nil, kT, &eOJxT)
+var sVale = f("OriginSessionId", &idKR4, nil, nil, ks, &eVale)
+var sp7mZ = f("IsCurrentSession", &iBgwv, nil, nil, kz, &ep7mZ)
+var sqsk9 = s(&iqsk9, nil, nil, ks, &eqsk9)
+var sdKR4 = s(&idKR4, nil, nil, ks, &edKR4)
+var sJhOq = s(&iJhOq, nil, &t5, ks, &eJhOq)
+var sM7aS = s(&iM7aS, nil, nil, ks, &eM7aS)
+var susv9 = s(&iusv9, nil, nil, ks, &eusv9)
+var s4lxI = s(&i4lxI, &m4lxI, nil, kT, &e4lxI)
+var sLcth = f("City", &iM7aS, nil, nil, ks, &eLcth)
+var sRhns = f("Country", &iusv9, nil, nil, ks, &eRhns)
+var sqbQg = s(&iqbQg, &mqbQg, nil, kL, &eqbQg)
+var s4qVT = f("member", &ioyIY, &moyIY, nil, kT, &e4qVT)
+var sdEcD = s(&idEcD, nil, &t5, ks, &edEcD)
+var sCanB = s(&iCanB, &mCanB, nil, ke, &eCanB)
+var s69Xk = f("TOKEN", &pUnit, nil, nil, kT, &e69Xk)
+var sgQdF = f("SSO", &pUnit, nil, nil, kT, &egQdF)
+var s5aBp = s(&i5aBp, &m5aBp, nil, kT, &e5aBp)
+var sp0Nc = f("AllowedFirstAuthFactors", &ihXBM, &mhXBM, nil, kL, &ep0Nc)
+var syljc = s(&iyljc, &myljc, nil, kL, &eyljc)
+var sNkxP = f("member", &iJAOs, nil, nil, ks, &eNkxP)
+var sacZr = s(&iacZr, &macZr, nil, kT, &eacZr)
+var sL3gR = f("SnsCallerArn", &iC5Ls, nil, nil, ks, &eL3gR)
+var sHT9w = f("ExternalId", &iJAOs, nil, nil, ks, &eHT9w)
+var svPbe = f("SnsRegion", &iz5ah, nil, nil, ks, &evPbe)
+var s1A6y = f("EumsSms", &irDbU, &mrDbU, nil, kT, &e1A6y)
+var srTzJ = s(&irTzJ, nil, nil, ks, &erTzJ)
+var sqSir = s(&iqSir, &mqSir, nil, kT, &eqSir)
+var sz6Vy = f("SmsAuthenticationMessage", &iG7PM, nil, nil, ks, &ez6Vy)
+var sfyZq = f("SmsConfiguration", &iacZr, &macZr, nil, kT, &efyZq)
+var sfMJi = s(&ifMJi, &mfMJi, nil, kT, &efMJi)
+var sS5To = f("Enabled", &i0Rrf, nil, nil, kz, &eS5To)
+var sxiqc = f("PreferredMfa", &i0Rrf, nil, nil, kz, &exiqc)
+var sG7PM = s(&iG7PM, nil, nil, ks, &eG7PM)
+var sltjP = s(&iltjP, &mltjP, nil, kT, &eltjP)
+var sHzUt = f("Enabled", &i0Rrf, nil, nil, kz, &eHzUt)
+var sUB1Z = s(&iUB1Z, &mUB1Z, &t3, kT, &eUB1Z)
+var sP1hy = f("message", &iWcDz, nil, nil, ks, &eP1hy)
+var sBR97 = s(&iBR97, &mBR97, nil, kT, &eBR97)
+var sqlgT = f("Enabled", &i0Rrf, nil, nil, kz, &eqlgT)
+var s8yLO = f("PreferredMfa", &i0Rrf, nil, nil, kz, &e8yLO)
+var st7fZ = s(&it7fZ, nil, &t5, ks, &et7fZ)
+var sITOY = s(&iITOY, nil, nil, ki, &eITOY)
+var sDStX = s(&iDStX, &mDStX, nil, ke, &eDStX)
+var saL64 = f("Enabled", &pUnit, nil, nil, kT, &eaL64)
+var sdGKv = f("Disabled", &pUnit, nil, nil, kT, &edGKv)
+var s5FX0 = s(&i5FX0, &m5FX0, nil, kT, &e5FX0)
+var sGLvH = f("MinLength", &iJAOs, nil, nil, ks, &eGLvH)
+var s0Gnb = f("MaxLength", &iJAOs, nil, nil, ks, &e0Gnb)
+var sPaks = s(&iPaks, &mPaks, nil, kM, &ePaks)
+var sPbFn = f("key", &iJAOs, nil, nil, ks, &ePbFn)
+var sfEul = f("value", &iJAOs, nil, nil, ks, &efEul)
+var sJAOs = s(&iJAOs, nil, nil, ks, &eJAOs)
+var sa3tE = s(&ia3tE, &ma3tE, nil, kL, &ea3tE)
+var sHVQ5 = f("member", &i3j5m, nil, nil, ks, &eHVQ5)
+var siZmE = s(&iiZmE, nil, nil, ks, &eiZmE)
+var sdqK5 = s(&idqK5, nil, nil, ks, &edqK5)
+var sYvUR = s(&iYvUR, nil, nil, ki, &eYvUR)
+var sTeY2 = s(&iTeY2, &mTeY2, nil, kL, &eTeY2)
+var sINg1 = f("member", &iaEts, &maEts, nil, kT, &eINg1)
+var saEts = s(&iaEts, &maEts, nil, kT, &eaEts)
+var sB8tE = f("TermsId", &i18x6, nil, nil, ks, &eB8tE)
+var s6c5o = f("TermsName", &iq4O1, nil, nil, ks, &e6c5o)
+var s1oys = f("Enforcement", &iphic, &mphic, nil, ke, &e1oys)
+var smC25 = f("CreationDate", &irPZ3, nil, nil, kt, &emC25)
+var saO3g = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eaO3g)
+var sphic = s(&iphic, &mphic, nil, ke, &ephic)
+var s4fXk = f("NONE", &pUnit, nil, nil, kT, &e4fXk)
+var sDsDa = s(&iDsDa, &mDsDa, &t3, kT, &eDsDa)
+var s1FvY = f("message", &iWcDz, nil, nil, ks, &e1FvY)
+var s18x6 = s(&i18x6, nil, nil, ks, &e18x6)
+var sq4O1 = s(&iq4O1, nil, nil, ks, &eq4O1)
+var snu5R = s(&inu5R, &mnu5R, nil, ke, &enu5R)
+var s2qFk = f("LINK", &pUnit, nil, nil, kT, &e2qFk)
+var s8aaY = s(&i8aaY, &m8aaY, nil, kT, &e8aaY)
+var sAIkj = f("TermsId", &i18x6, nil, nil, ks, &eAIkj)
+var sVDNs = f("UserPoolId", &ikTnu, nil, nil, ks, &eVDNs)
+var sRTaa = f("ClientId", &iFGOk, nil, &t4, ks, &eRTaa)
+var sgE5g = f("TermsName", &iq4O1, nil, nil, ks, &egE5g)
+var sfpmz = f("TermsSource", &inu5R, &mnu5R, nil, ke, &efpmz)
+var s3rdq = f("Enforcement", &iphic, &mphic, nil, ke, &e3rdq)
+var s8fBt = f("Links", &iO3Fu, &mO3Fu, nil, kM, &e8fBt)
+var sDct3 = f("CreationDate", &irPZ3, nil, nil, kt, &eDct3)
+var sJDvE = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eJDvE)
+var s6Mki = s(&i6Mki, &m6Mki, &t2, kT, &e6Mki)
+var s3lM5 = f("message", &iWcDz, nil, nil, ks, &e3lM5)
+var slbbB = s(&ilbbB, &mlbbB, nil, ke, &elbbB)
+var sTsGu = f("SECONDS", &pUnit, nil, nil, kT, &eTsGu)
+var s8N2n = f("MINUTES", &pUnit, nil, nil, kT, &e8N2n)
+var sLhLc = f("HOURS", &pUnit, nil, nil, kT, &eLhLc)
+var sBFvY = f("DAYS", &pUnit, nil, nil, kT, &eBFvY)
+var snk4Q = s(&ink4Q, nil, &t5, ks, &enk4Q)
+var sGVLW = s(&iGVLW, &mGVLW, nil, ke, &eGVLW)
+var sprva = f("ACCESS_TOKEN", &pUnit, nil, nil, kT, &eprva)
+var sBAup = f("ID_TOKEN", &pUnit, nil, nil, kT, &eBAup)
+var syxxG = f("SAML2", &pUnit, nil, nil, kT, &eyxxG)
+var sX8IP = s(&iX8IP, &mX8IP, nil, kT, &eX8IP)
+var s0MEK = f("AccessToken", &ilbbB, &mlbbB, nil, ke, &e0MEK)
+var sAOJv = f("IdToken", &ilbbB, &mlbbB, nil, ke, &eAOJv)
+var slDqt = f("RefreshToken", &ilbbB, &mlbbB, nil, ke, &elDqt)
+var sVrhZ = s(&iVrhZ, &mVrhZ, &t3, kT, &eVrhZ)
+var sRb35 = f("message", &iWcDz, nil, nil, ks, &eRb35)
+var srBxz = s(&irBxz, &mrBxz, &t8, kT, &erBxz)
+var sYs1K = f("message", &iWcDz, nil, nil, ks, &eYs1K)
+var sEroS = s(&iEroS, &mEroS, nil, kT, &eEroS)
+var sn7cN = f("UserPoolId", &ikTnu, nil, nil, ks, &en7cN)
+var sBmrn = f("ClientId", &iFGOk, nil, &t4, ks, &eBmrn)
+var sQ2ef = f("ImageUrl", &idcoA, nil, nil, ks, &eQ2ef)
+var sfxC6 = f("CSS", &iPaMx, nil, nil, ks, &efxC6)
+var sKn5Z = f("CSSVersion", &iaAnN, nil, nil, ks, &eKn5Z)
+var s4AUA = f("LastModifiedDate", &irPZ3, nil, nil, kt, &e4AUA)
+var sot2Y = f("CreationDate", &irPZ3, nil, nil, kt, &eot2Y)
+var sZNCy = s(&iZNCy, &mZNCy, &t9, kT, &eZNCy)
+var s0Bcp = f("message", &iWcDz, nil, nil, ks, &e0Bcp)
+var sYYBM = s(&iYYBM, &mYYBM, &t3, kT, &eYYBM)
+var s5SDf = f("message", &iWcDz, nil, nil, ks, &e5SDf)
+var smVzF = s(&imVzF, &mmVzF, &t3, kT, &emVzF)
+var sSG2g = f("message", &iWcDz, nil, nil, ks, &eSG2g)
+var s1xfn = s(&i1xfn, &m1xfn, &t3, kT, &e1xfn)
+var sCawu = f("message", &iWcDz, nil, nil, ks, &eCawu)
+var sIpQr = s(&iIpQr, &mIpQr, &t3, kT, &eIpQr)
+var shCu6 = f("message", &iWcDz, nil, nil, ks, &ehCu6)
+var stiDv = s(&itiDv, &mtiDv, &t3, kT, &etiDv)
+var saXct = f("message", &iWcDz, nil, nil, ks, &eaXct)
+var sZFPH = s(&iZFPH, &mZFPH, nil, ke, &eZFPH)
+var sbgwA = f("ACTIVE", &pUnit, nil, nil, kT, &ebgwA)
+var shzN2 = f("INACTIVE", &pUnit, nil, nil, kT, &ehzN2)
+var s740j = s(&i740j, &m740j, nil, kL, &e740j)
+var s1WTA = f("member", &iRiFt, nil, nil, ks, &e1WTA)
+var sRiFt = s(&iRiFt, nil, nil, ks, &eRiFt)
+var sOEWO = s(&iOEWO, &mOEWO, nil, kT, &eOEWO)
+var sqx3I = f("AttributesRequireVerificationBeforeUpdate", &i7y4m, &m7y4m, nil, kL, &eqx3I)
+var sQNRJ = s(&iQNRJ, &mQNRJ, &t5, kT, &eQNRJ)
+var ssUy1 = f("IpAddress", &iJAOs, nil, nil, ks, &esUy1)
+var sGyxU = f("EncodedData", &iJAOs, nil, nil, ks, &eGyxU)
+var sWyzq = s(&iWyzq, nil, nil, ks, &eWyzq)
+var scPxl = s(&icPxl, &mcPxl, &t3, kT, &ecPxl)
+var s7HSz = f("message", &iWcDz, nil, nil, ks, &e7HSz)
+var s8e7M = s(&i8e7M, nil, nil, ks, &e8e7M)
+var src96 = s(&irc96, nil, nil, ks, &erc96)
+var sVXt6 = s(&iVXt6, &mVXt6, nil, kL, &eVXt6)
+var swCto = f("member", &inDJ2, &mnDJ2, nil, kT, &ewCto)
+var s5yUB = s(&i5yUB, &m5yUB, nil, ke, &e5yUB)
+var s2fGB = f("Created", &pUnit, nil, nil, kT, &e2fGB)
+var sKnP6 = f("Pending", &pUnit, nil, nil, kT, &eKnP6)
+var sbYS9 = f("InProgress", &pUnit, nil, nil, kT, &ebYS9)
+var s3rhS = f("Stopping", &pUnit, nil, nil, kT, &e3rhS)
+var sovns = f("Expired", &pUnit, nil, nil, kT, &eovns)
+var sRaTh = f("Stopped", &pUnit, nil, nil, kT, &eRaTh)
+var sy1tv = f("Failed", &pUnit, nil, nil, kT, &ey1tv)
+var sZsdH = f("Succeeded", &pUnit, nil, nil, kT, &eZsdH)
+var snDJ2 = s(&inDJ2, &mnDJ2, nil, kT, &enDJ2)
+var soOAw = f("JobName", &irc96, nil, nil, ks, &eoOAw)
+var scnK0 = f("JobId", &i8e7M, nil, nil, ks, &ecnK0)
+var sIBZ5 = f("UserPoolId", &ikTnu, nil, nil, ks, &eIBZ5)
+var sEvVX = f("PreSignedUrl", &irnTp, nil, nil, ks, &eEvVX)
+var sQ9OU = f("CreationDate", &irPZ3, nil, nil, kt, &eQ9OU)
+var sZLpw = f("StartDate", &irPZ3, nil, nil, kt, &eZLpw)
+var sRTzS = f("CompletionDate", &irPZ3, nil, nil, kt, &eRTzS)
+var sq61i = f("Status", &i5yUB, &m5yUB, nil, ke, &eq61i)
+var sSTlm = f("CloudWatchLogsRoleArn", &iUcDb, nil, nil, ks, &eSTlm)
+var swbVG = f("ImportedUsers", &iWydy, nil, nil, kl, &ewbVG)
+var swhta = f("SkippedUsers", &iWydy, nil, nil, kl, &ewhta)
+var s61Z2 = f("FailedUsers", &iWydy, nil, nil, kl, &e61Z2)
+var sJJAa = f("CompletionMessage", &iTJPn, nil, nil, ks, &eJJAa)
+var sficL = f("PasswordHashingAlgorithm", &i4W22, &m4W22, nil, ke, &eficL)
+var sR6Qt = s(&iR6Qt, &mR6Qt, &t3, kT, &eR6Qt)
+var saSMC = f("message", &iWcDz, nil, nil, ks, &eaSMC)
+var sFpSf = s(&iFpSf, &mFpSf, nil, kL, &eFpSf)
+var sASP7 = f("member", &iJAOs, nil, nil, ks, &eASP7)
+var s7rYv = s(&i7rYv, &m7rYv, nil, kL, &e7rYv)
+var sCxcZ = f("member", &i7qWU, &m7qWU, nil, ke, &eCxcZ)
+var s7qWU = s(&i7qWU, &m7qWU, nil, ke, &e7qWU)
+var sI0E6 = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &eI0E6)
+var sVAHi = f("EMAIL", &pUnit, nil, nil, kT, &eVAHi)
+var s37RN = s(&i37RN, &m37RN, nil, kT, &e37RN)
+var sp2Jw = f("CaseSensitive", &iBgwv, nil, nil, kz, &ep2Jw)
+var sfRE7 = s(&ifRE7, &mfRE7, &t3, kT, &efRE7)
+var svOUW = f("message", &iWcDz, nil, nil, ks, &evOUW)
+var sYqhq = s(&iYqhq, nil, &t5, ks, &eYqhq)
+var szO8J = s(&izO8J, &mzO8J, &t3, kT, &ezO8J)
+var sbW47 = f("message", &iWcDz, nil, nil, ks, &ebW47)
+var sxR4Y = s(&ixR4Y, &mxR4Y, &t6, kT, &exR4Y)
+var sJoBR = f("message", &iWcDz, nil, nil, ks, &eJoBR)
+var sBbj9 = s(&iBbj9, &mBbj9, &t3, kT, &eBbj9)
+var su6Om = f("message", &iWcDz, nil, nil, ks, &eu6Om)
+var snDBy = s(&inDBy, &mnDBy, nil, kT, &enDBy)
+var srg9U = f("AdvancedSecurityMode", &iqA2S, &mqA2S, nil, ke, &erg9U)
+var suKQz = f("AdvancedSecurityAdditionalFlows", &imc1Y, &mmc1Y, nil, kT, &euKQz)
+var s6J8V = s(&i6J8V, &m6J8V, nil, kT, &e6J8V)
+var sNOt4 = f("ClientId", &iFGOk, nil, &t4, ks, &eNOt4)
+var sU9Re = f("UserPoolId", &ikTnu, nil, nil, ks, &eU9Re)
+var sWktj = f("ClientName", &iydGr, nil, nil, ks, &eWktj)
+var sCCHc = s(&iCCHc, &mCCHc, nil, kL, &eCCHc)
+var sBcbH = f("member", &i6J8V, &m6J8V, nil, kT, &eBcbH)
+var swzsM = s(&iwzsM, &mwzsM, nil, kT, &ewzsM)
+var snjuU = f("UserPoolId", &ikTnu, nil, nil, ks, &enjuU)
+var sBtpd = f("ClientName", &iydGr, nil, nil, ks, &eBtpd)
+var s65MZ = f("ClientId", &iFGOk, nil, &t4, ks, &e65MZ)
+var sL03y = f("ClientSecret", &iC760, nil, &t4, ks, &eL03y)
+var s2Qk8 = f("ClientSecretArn", &ivUvQ, nil, nil, ks, &e2Qk8)
+var sO0yP = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eO0yP)
+var se7iF = f("CreationDate", &irPZ3, nil, nil, kt, &ee7iF)
+var srcUj = f("RefreshTokenValidity", &ipynt, nil, nil, ki, &ercUj)
+var sE8PW = f("AccessTokenValidity", &isujK, nil, nil, ki, &eE8PW)
+var scgAE = f("IdTokenValidity", &ixFy4, nil, nil, ki, &ecgAE)
+var s5sbI = f("TokenValidityUnits", &iX8IP, &mX8IP, nil, kT, &e5sbI)
+var sBbmF = f("ReadAttributes", &itG4k, &mtG4k, nil, kL, &eBbmF)
+var sTUVW = f("WriteAttributes", &itG4k, &mtG4k, nil, kL, &eTUVW)
+var sCxqw = f("ExplicitAuthFlows", &i4zSm, &m4zSm, nil, kL, &eCxqw)
+var spFV1 = f("SupportedIdentityProviders", &ia3tE, &ma3tE, nil, kL, &epFV1)
+var sGws1 = f("CallbackURLs", &i2IRb, &m2IRb, nil, kL, &eGws1)
+var sqUvy = f("LogoutURLs", &i5fhe, &m5fhe, nil, kL, &eqUvy)
+var sNgMX = f("DefaultRedirectURI", &iVcMU, nil, nil, ks, &eNgMX)
+var sphQ5 = f("AllowedOAuthFlows", &iIUQU, &mIUQU, nil, kL, &ephQ5)
+var sixmA = f("AllowedOAuthScopes", &iQTih, &mQTih, nil, kL, &eixmA)
+var sk5vw = f("AllowedOAuthFlowsUserPoolClient", &i0Rrf, nil, nil, kz, &ek5vw)
+var szIC8 = f("AnalyticsConfiguration", &ilxoY, &mlxoY, nil, kT, &ezIC8)
+var s5f9J = f("PreventUserExistenceErrors", &iThRf, &mThRf, nil, ke, &e5f9J)
+var sOfYJ = f("EnableTokenRevocation", &iBgwv, nil, nil, kz, &eOfYJ)
+var slmGe = f("EnablePropagateAdditionalUserContextData", &iBgwv, nil, nil, kz, &elmGe)
+var sHJSu = f("AuthSessionValidity", &irX8X, nil, nil, ki, &eHJSu)
+var sCbfK = f("RefreshTokenRotation", &iSuTL, &mSuTL, nil, kT, &eCbfK)
+var sdn8U = f("ClientType", &ilwd3, &mlwd3, nil, ke, &edn8U)
+var swOon = s(&iwOon, &mwOon, nil, kT, &ewOon)
+var slzAb = f("Id", &ikTnu, nil, nil, ks, &elzAb)
+var ss4vD = f("Name", &i0Dvx, nil, nil, ks, &es4vD)
+var sTSR8 = f("LambdaConfig", &i4uVY, &m4uVY, nil, kT, &eTSR8)
+var sqpBa = f("Status", &iDStX, &mDStX, nil, ke, &eqpBa)
+var sTkXe = f("LastModifiedDate", &irPZ3, nil, nil, kt, &eTkXe)
+var sEp6L = f("CreationDate", &irPZ3, nil, nil, kt, &eEp6L)
+var su1WK = f("ReplicaRegions", &iJoop, &mJoop, nil, kL, &eu1WK)
+var skTnu = s(&ikTnu, nil, nil, ks, &ekTnu)
+var skxs4 = s(&ikxs4, &mkxs4, nil, kL, &ekxs4)
+var sXvva = f("member", &iwOon, &mwOon, nil, kT, &eXvva)
+var sGCC4 = s(&iGCC4, &mGCC4, nil, ke, &eGCC4)
+var s6HLB = f("OFF", &pUnit, nil, nil, kT, &e6HLB)
+var soq4p = f("ON", &pUnit, nil, nil, kT, &eoq4p)
+var sPSbf = f("OPTIONAL", &pUnit, nil, nil, kT, &ePSbf)
+var s0Dvx = s(&i0Dvx, nil, nil, ks, &e0Dvx)
+var ssdPi = s(&isdPi, &msdPi, nil, kT, &esdPi)
+var seANK = f("PasswordPolicy", &iIahx, &mIahx, nil, kT, &eeANK)
+var sNGjI = f("SignInPolicy", &i5aBp, &m5aBp, nil, kT, &eNGjI)
+var sOwPi = s(&iOwPi, &mOwPi, nil, kL, &eOwPi)
+var stFVh = f("member", &i3eAT, &m3eAT, nil, kT, &etFVh)
+var s3eAT = s(&i3eAT, &m3eAT, nil, kT, &e3eAT)
+var sBJwr = f("RegionName", &iyakJ, nil, nil, ks, &eBJwr)
+var sINeW = f("Status", &iSdg3, &mSdg3, nil, ke, &eINeW)
+var sMIiR = f("Role", &igsYz, &mgsYz, nil, ke, &eMIiR)
+var s4Wlx = f("UserPoolArn", &iUcDb, nil, nil, ks, &e4Wlx)
+var sekxL = s(&iekxL, &mekxL, &t3, kT, &eekxL)
+var sIQDw = f("message", &iWcDz, nil, nil, ks, &eIQDw)
+var sNpCm = s(&iNpCm, &mNpCm, nil, kL, &eNpCm)
+var sXD9Z = f("member", &iiZmE, nil, nil, ks, &eXD9Z)
+var sLR9S = s(&iLR9S, &mLR9S, nil, kM, &eLR9S)
+var stq0a = f("key", &iiZmE, nil, nil, ks, &etq0a)
+var sUFCe = f("value", &idqK5, nil, nil, ks, &eUFCe)
+var sU1Zc = s(&iU1Zc, &mU1Zc, nil, ke, &eU1Zc)
+var sTJZs = f("LITE", &pUnit, nil, nil, kT, &eTJZs)
+var sQZ4I = f("ESSENTIALS", &pUnit, nil, nil, kT, &eQZ4I)
+var sTUz2 = f("PLUS", &pUnit, nil, nil, kT, &eTUz2)
+var sRCvX = s(&iRCvX, &mRCvX, nil, kT, &eRCvX)
+var sOfNX = f("MaxPerUser", &iMMIb, nil, nil, ki, &eOfNX)
+var s3ad5 = s(&i3ad5, &m3ad5, nil, kT, &e3ad5)
+var ss9OZ = f("Id", &ikTnu, nil, nil, ks, &es9OZ)
+var sAWrl = f("Name", &i0Dvx, nil, nil, ks, &eAWrl)
+var s2a8O = f("Policies", &isdPi, &msdPi, nil, kT, &e2a8O)
+var srVKb = f("DeletionProtection", &ij3EN, &mj3EN, nil, ke, &erVKb)
+var sVqFg = f("LambdaConfig", &i4uVY, &m4uVY, nil, kT, &eVqFg)
+var soqcZ = f("Status", &iDStX, &mDStX, nil, ke, &eoqcZ)
+var szMOo = f("LastModifiedDate", &irPZ3, nil, nil, kt, &ezMOo)
+var slsZc = f("CreationDate", &irPZ3, nil, nil, kt, &elsZc)
+var slHap = f("SchemaAttributes", &iPePW, &mPePW, nil, kL, &elHap)
+var sGyG4 = f("AutoVerifiedAttributes", &iErP5, &mErP5, nil, kL, &eGyG4)
+var sHgnP = f("AliasAttributes", &iipjM, &mipjM, nil, kL, &eHgnP)
+var sdkQG = f("UsernameAttributes", &i7rYv, &m7rYv, nil, kL, &edkQG)
+var sZvha = f("SmsVerificationMessage", &iG7PM, nil, nil, ks, &eZvha)
+var sz2XV = f("EmailVerificationMessage", &ixFII, nil, nil, ks, &ez2XV)
+var skHiw = f("EmailVerificationSubject", &iZz94, nil, nil, ks, &ekHiw)
+var sOTBY = f("VerificationMessageTemplate", &ikotk, &mkotk, nil, kT, &eOTBY)
+var sXgPl = f("SmsAuthenticationMessage", &iG7PM, nil, nil, ks, &eXgPl)
+var sInur = f("UserAttributeUpdateSettings", &iOEWO, &mOEWO, nil, kT, &eInur)
+var sn7W1 = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &en7W1)
+var sshUj = f("DeviceConfiguration", &iDprl, &mDprl, nil, kT, &eshUj)
+var sHCeH = f("EstimatedNumberOfUsers", &iIuT7, nil, nil, ki, &eHCeH)
+var s86kl = f("EmailConfiguration", &i3n8U, &m3n8U, nil, kT, &e86kl)
+var s8D9Q = f("SmsConfiguration", &iacZr, &macZr, nil, kT, &e8D9Q)
+var svFjf = f("UserPoolTags", &iLR9S, &mLR9S, nil, kM, &evFjf)
+var suqzL = f("SmsConfigurationFailure", &iJAOs, nil, nil, ks, &euqzL)
+var sS6MX = f("EmailConfigurationFailure", &iJAOs, nil, nil, ks, &eS6MX)
+var sPMfN = f("Domain", &iC52C, nil, nil, ks, &ePMfN)
+var s1v8G = f("CustomDomain", &iC52C, nil, nil, ks, &e1v8G)
+var sWFZD = f("AdminCreateUserConfig", &ifrfE, &mfrfE, nil, kT, &eWFZD)
+var sgCxh = f("UserPoolAddOns", &inDBy, &mnDBy, nil, kT, &egCxh)
+var sDM7C = f("DcrConfiguration", &iauep, &mauep, nil, kT, &eDM7C)
+var squN4 = f("UsernameConfiguration", &i37RN, &m37RN, nil, kT, &equN4)
+var sc8Hz = f("Arn", &iUcDb, nil, nil, ks, &ec8Hz)
+var s6npN = f("AccountRecoverySetting", &iaC7k, &maC7k, nil, kT, &e6npN)
+var st99V = f("UserPoolTier", &iU1Zc, &mU1Zc, nil, ke, &et99V)
+var sXamx = f("KeyConfiguration", &ihQIS, &mhQIS, nil, kT, &eXamx)
+var seHkj = f("IssuerConfiguration", &iocbN, &mocbN, nil, kT, &eeHkj)
+var sAEer = f("AcrConfiguration", &iXxMq, &mXxMq, nil, kM, &eAEer)
+var sRqPt = s(&iRqPt, &mRqPt, nil, ke, &eRqPt)
+var stvQG = f("ENABLED", &pUnit, nil, nil, kT, &etvQG)
+var s6wzh = f("DISABLED", &pUnit, nil, nil, kT, &e6wzh)
+var ssGHN = s(&isGHN, &msGHN, nil, kL, &esGHN)
+var sbODu = f("member", &iZB06, &mZB06, nil, kT, &ebODu)
+var s1AcW = s(&i1AcW, &m1AcW, nil, ke, &e1AcW)
+var sghQ1 = f("UNCONFIRMED", &pUnit, nil, nil, kT, &eghQ1)
+var su7MI = f("CONFIRMED", &pUnit, nil, nil, kT, &eu7MI)
+var sW4hk = f("ARCHIVED", &pUnit, nil, nil, kT, &eW4hk)
+var sSKA8 = f("COMPROMISED", &pUnit, nil, nil, kT, &eSKA8)
+var sr3f9 = f("UNKNOWN", &pUnit, nil, nil, kT, &er3f9)
+var s8uVX = f("RESET_REQUIRED", &pUnit, nil, nil, kT, &e8uVX)
+var sYBtw = f("FORCE_CHANGE_PASSWORD", &pUnit, nil, nil, kT, &eYBtw)
+var sRZrt = f("EXTERNAL_PROVIDER", &pUnit, nil, nil, kT, &eRZrt)
+var sZB06 = s(&iZB06, &mZB06, nil, kT, &eZB06)
+var stEOF = f("Username", &iYqhq, nil, &t4, ks, &etEOF)
+var sJRg9 = f("Attributes", &iJrGN, &mJrGN, nil, kL, &eJRg9)
+var seW1s = f("UserCreateDate", &irPZ3, nil, nil, kt, &eeW1s)
+var sMEun = f("UserLastModifiedDate", &irPZ3, nil, nil, kt, &eMEun)
+var sohh6 = f("Enabled", &i0Rrf, nil, nil, kz, &eohh6)
+var s849s = f("UserStatus", &i1AcW, &m1AcW, nil, ke, &e849s)
+var szwYL = f("MFAOptions", &i7Q2N, &m7Q2N, nil, kL, &ezwYL)
+var s3DfW = s(&i3DfW, &m3DfW, nil, ke, &e3DfW)
+var s8L1w = f("REQUIRED", &pUnit, nil, nil, kT, &e8L1w)
+var sOiON = f("PREFERRED", &pUnit, nil, nil, kT, &eOiON)
+var skotk = s(&ikotk, &mkotk, nil, kT, &ekotk)
+var sQcze = f("SmsMessage", &iG7PM, nil, nil, ks, &eQcze)
+var sfdNt = f("EmailMessage", &ixFII, nil, nil, ks, &efdNt)
+var s4iyN = f("EmailSubject", &iZz94, nil, nil, ks, &e4iyN)
+var sKrFF = f("EmailMessageByLink", &iJ0Qg, nil, nil, ks, &eKrFF)
+var sxQYU = f("EmailSubjectByLink", &iD1gB, nil, nil, ks, &exQYU)
+var s2ezn = f("DefaultEmailOption", &ioX89, &moX89, nil, ke, &e2ezn)
+var sErP5 = s(&iErP5, &mErP5, nil, kL, &eErP5)
+var sX4AE = f("member", &i8tzu, &m8tzu, nil, ke, &eX4AE)
+var s8tzu = s(&i8tzu, &m8tzu, nil, ke, &e8tzu)
+var sRLAN = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &eRLAN)
+var sejIq = f("EMAIL", &pUnit, nil, nil, kT, &eejIq)
+var sLOyP = s(&iLOyP, &mLOyP, nil, ke, &eLOyP)
+var sHVHd = f("SUCCESS", &pUnit, nil, nil, kT, &eHVHd)
+var sKpe8 = f("ERROR", &pUnit, nil, nil, kT, &eKpe8)
+var sUzOw = s(&iUzOw, nil, nil, ks, &eUzOw)
+var s7wwl = s(&i7wwl, &m7wwl, nil, kL, &e7wwl)
+var s4ww5 = f("member", &icDil, nil, nil, ks, &e4ww5)
+var scDil = s(&icDil, nil, nil, ks, &ecDil)
+var s1DvB = s(&i1DvB, &m1DvB, &t3, kT, &e1DvB)
+var sPMCY = f("message", &iWcDz, nil, nil, ks, &ePMCY)
+var sIsob = s(&iIsob, &mIsob, &t3, kT, &eIsob)
+var skk5k = f("message", &iWcDz, nil, nil, ks, &ekk5k)
+var sHNve = s(&iHNve, &mHNve, &t3, kT, &eHNve)
+var sXFBU = f("message", &iWcDz, nil, nil, ks, &eXFBU)
+var sSUPq = s(&iSUPq, &mSUPq, nil, kT, &eSUPq)
+var sq56P = f("RelyingPartyId", &i4OXn, nil, nil, ks, &eq56P)
+var sNVvv = f("UserVerification", &i3DfW, &m3DfW, nil, ke, &eNVvv)
+var slq5o = f("FactorConfiguration", &i534g, &m534g, nil, ke, &elq5o)
+var sufQP = s(&iufQP, &mufQP, nil, kT, &eufQP)
+var sclTC = f("CredentialId", &iJAOs, nil, nil, ks, &eclTC)
+var snHTp = f("FriendlyCredentialName", &iJAOs, nil, nil, ks, &enHTp)
+var sMEMr = f("RelyingPartyId", &iJAOs, nil, nil, ks, &eMEMr)
+var sGFnX = f("AuthenticatorAttachment", &iUzOw, nil, nil, ks, &eGFnX)
+var sJ7sg = f("AuthenticatorTransports", &i7wwl, &m7wwl, nil, kL, &eJ7sg)
+var s8UZh = f("CreatedAt", &irPZ3, nil, nil, kt, &e8UZh)
+var s1V1t = s(&i1V1t, &m1V1t, nil, kL, &e1V1t)
+var sBVA2 = f("member", &iufQP, &mufQP, nil, kT, &eBVA2)
+var sTORf = s(&iTORf, &mTORf, &t3, kT, &eTORf)
+var sY2Io = f("message", &iWcDz, nil, nil, ks, &eY2Io)
+var sfV1s = s(&ifV1s, nil, nil, ki, &efV1s)
+var s534g = s(&i534g, &m534g, nil, ke, &e534g)
+var s8N8E = f("SINGLE_FACTOR", &pUnit, nil, nil, kT, &e8N8E)
+var sYq2C = f("MULTI_FACTOR_WITH_USER_VERIFICATION", &pUnit, nil, nil, kT, &eYq2C)
+var s5xfb = s(&i5xfb, &m5xfb, nil, kT, &e5xfb)
+var sA8wJ = f("Enabled", &i0Rrf, nil, nil, kz, &eA8wJ)
+var sePbJ = s(&iePbJ, &mePbJ, &t3, kT, &eePbJ)
+var sRD3e = f("message", &iWcDz, nil, nil, ks, &eRD3e)
+var s6H85 = s(&i6H85, &m6H85, &t3, kT, &e6H85)
+var s3P9G = f("message", &iWcDz, nil, nil, ks, &e3P9G)
+var srUJU = s(&irUJU, &mrUJU, &t3, kT, &erUJU)
+var s4sB5 = f("message", &iWcDz, nil, nil, ks, &e4sB5)
+var sBgwv = s(&iBgwv, nil, nil, kz, &eBgwv)
+var sg2lF = s(&ig2lF, nil, nil, ki, &eg2lF)
+var sMVTb = s(&iMVTb, &mMVTb, nil, kT, &eMVTb)
+var sW6yW = f("UserPoolId", &ikTnu, nil, nil, ks, &eW6yW)
+var sZUfB = f("CustomAttributes", &iX8Mx, &mX8Mx, nil, kL, &eZUfB)
+var siUa0 = s(&iiUa0, nil, nil, kT, &eiUa0)
+var s6gk4 = s(&i6gk4, &m6gk4, nil, kT, &e6gk4)
+var sIMwo = f("UserPoolId", &ikTnu, nil, nil, ks, &eIMwo)
+var s2Xor = f("ClientId", &iFGOk, nil, &t4, ks, &e2Xor)
+var sn8H0 = f("ClientSecret", &iC760, nil, &t4, ks, &en8H0)
+var sKsAm = s(&iKsAm, &mKsAm, nil, kT, &eKsAm)
+var sBja9 = f("ClientSecretDescriptor", &iCtU0, &mCtU0, nil, kT, &eBja9)
+var sr7lK = s(&ir7lK, &mr7lK, nil, kT, &er7lK)
+var sYhbD = f("UserPoolId", &ikTnu, nil, nil, ks, &eYhbD)
+var s0ql0 = f("Username", &iYqhq, nil, &t4, ks, &e0ql0)
+var sWAMg = f("GroupName", &iahoJ, nil, nil, ks, &eWAMg)
+var s8sTb = s(&i8sTb, &m8sTb, nil, kT, &e8sTb)
+var sJ4b8 = f("UserPoolId", &ikTnu, nil, nil, ks, &eJ4b8)
+var svN2V = f("Username", &iYqhq, nil, &t4, ks, &evN2V)
+var sFxUg = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eFxUg)
+var sNSb6 = s(&iNSb6, nil, nil, kT, &eNSb6)
+var siXF5 = s(&iiXF5, &miXF5, nil, kT, &eiXF5)
+var sJaXg = f("UserPoolId", &ikTnu, nil, nil, ks, &eJaXg)
+var suKHx = f("Username", &iYqhq, nil, &t4, ks, &euKHx)
+var sv0To = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &ev0To)
+var spADq = f("ValidationData", &iJrGN, &mJrGN, nil, kL, &epADq)
+var sRjE3 = f("TemporaryPassword", &ig9XV, nil, &t4, ks, &eRjE3)
+var sGkov = f("ForceAliasCreation", &iUzFr, nil, nil, kz, &eGkov)
+var sLaTk = f("MessageAction", &iotJz, &motJz, nil, ke, &eLaTk)
+var sIq9A = f("DesiredDeliveryMediums", &iP66k, &mP66k, nil, kL, &eIq9A)
+var s9P6U = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &e9P6U)
+var sMBbw = s(&iMBbw, &mMBbw, nil, kT, &eMBbw)
+var snrOf = f("User", &iZB06, &mZB06, nil, kT, &enrOf)
+var sjBU8 = s(&ijBU8, &mjBU8, nil, kT, &ejBU8)
+var s0nry = f("UserPoolId", &ikTnu, nil, nil, ks, &e0nry)
+var sLfYR = f("Username", &iYqhq, nil, &t4, ks, &eLfYR)
+var sTl44 = s(&iTl44, nil, nil, kT, &eTl44)
+var st1xj = s(&it1xj, &mt1xj, nil, kT, &et1xj)
+var sSJWC = f("UserPoolId", &ikTnu, nil, nil, ks, &eSJWC)
+var sRCcP = f("Username", &iYqhq, nil, &t4, ks, &eRCcP)
+var skFhR = f("UserAttributeNames", &iH9h4, &mH9h4, nil, kL, &ekFhR)
+var sfPsl = s(&ifPsl, nil, nil, kT, &efPsl)
+var sw1Wd = s(&iw1Wd, &mw1Wd, nil, kT, &ew1Wd)
+var sBoZc = f("UserPoolId", &ikTnu, nil, nil, ks, &eBoZc)
+var sLKUz = f("Username", &iYqhq, nil, &t4, ks, &eLKUz)
+var sqMD3 = s(&iqMD3, &mqMD3, nil, kT, &eqMD3)
+var sYigD = f("UserPoolId", &iJAOs, nil, nil, ks, &eYigD)
+var s4nYi = f("User", &iy65e, &my65e, nil, kT, &e4nYi)
+var sQdyr = s(&iQdyr, nil, nil, kT, &eQdyr)
+var sb8GB = s(&ib8GB, &mb8GB, nil, kT, &eb8GB)
+var sNbE1 = f("UserPoolId", &ikTnu, nil, nil, ks, &eNbE1)
+var s5pL4 = f("Username", &iYqhq, nil, &t4, ks, &e5pL4)
+var s5bXR = s(&i5bXR, nil, nil, kT, &e5bXR)
+var sUgcM = s(&iUgcM, &mUgcM, nil, kT, &eUgcM)
+var slAQ9 = f("UserPoolId", &ikTnu, nil, nil, ks, &elAQ9)
+var smSeq = f("Username", &iYqhq, nil, &t4, ks, &emSeq)
+var sFIPR = s(&iFIPR, nil, nil, kT, &eFIPR)
+var siyUH = s(&iiyUH, &miyUH, nil, kT, &eiyUH)
+var sqzwl = f("UserPoolId", &ikTnu, nil, nil, ks, &eqzwl)
+var sAOWp = f("Username", &iYqhq, nil, &t4, ks, &eAOWp)
+var srGKE = f("DeviceKey", &iipgb, nil, nil, ks, &erGKE)
+var sMgXK = s(&iMgXK, &mMgXK, nil, kT, &eMgXK)
+var sphxF = f("DeviceKey", &iipgb, nil, nil, ks, &ephxF)
+var svKFq = f("UserPoolId", &ikTnu, nil, nil, ks, &evKFq)
+var suoWm = f("Username", &iYqhq, nil, &t4, ks, &euoWm)
+var sx95S = s(&ix95S, &mx95S, nil, kT, &ex95S)
+var sSesM = f("Device", &iP7Rd, &mP7Rd, nil, kT, &eSesM)
+var sVYJQ = s(&iVYJQ, &mVYJQ, nil, kT, &eVYJQ)
+var szPNP = f("UserPoolId", &ikTnu, nil, nil, ks, &ezPNP)
+var s8KCR = f("Username", &iYqhq, nil, &t4, ks, &e8KCR)
+var sJbXe = s(&iJbXe, &mJbXe, nil, kT, &eJbXe)
+var s2jgw = f("Username", &iYqhq, nil, &t4, ks, &e2jgw)
+var s098f = f("PreferredMfaSetting", &iJAOs, nil, nil, ks, &e098f)
+var sXcwr = f("UserMFASettingList", &iFpSf, &mFpSf, nil, kL, &eXcwr)
+var sZdmp = f("ConfiguredUserAuthFactors", &iB1UR, &mB1UR, nil, kL, &eZdmp)
+var suDdB = s(&iuDdB, &muDdB, nil, kT, &euDdB)
+var scxyP = f("UserPoolId", &ikTnu, nil, nil, ks, &ecxyP)
+var sxjKp = f("Username", &iYqhq, nil, &t4, ks, &exjKp)
+var sBjjY = s(&iBjjY, &mBjjY, nil, kT, &eBjjY)
+var selyo = f("Username", &iYqhq, nil, &t4, ks, &eelyo)
+var shFwg = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &ehFwg)
+var sikRj = f("UserCreateDate", &irPZ3, nil, nil, kt, &eikRj)
+var sh7pe = f("UserLastModifiedDate", &irPZ3, nil, nil, kt, &eh7pe)
+var sacI8 = f("Enabled", &i0Rrf, nil, nil, kz, &eacI8)
+var sgcUd = f("UserStatus", &i1AcW, &m1AcW, nil, ke, &egcUd)
+var sDR9F = f("MFAOptions", &i7Q2N, &m7Q2N, nil, kL, &eDR9F)
+var snlOH = f("PreferredMfaSetting", &iJAOs, nil, nil, ks, &enlOH)
+var s7nYD = f("UserMFASettingList", &iFpSf, &mFpSf, nil, kL, &e7nYD)
+var sVtWB = s(&iVtWB, &mVtWB, nil, kT, &eVtWB)
+var siUYt = f("UserPoolId", &ikTnu, nil, nil, ks, &eiUYt)
+var ssvgu = f("ClientId", &iFGOk, nil, &t4, ks, &esvgu)
+var s65nE = f("AuthFlow", &iEbL9, &mEbL9, nil, ke, &e65nE)
+var sLrIO = f("AuthParameters", &i77qG, &m77qG, &t4, kM, &eLrIO)
+var shjQ7 = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &ehjQ7)
+var sjEeZ = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &ejEeZ)
+var sO4vM = f("ContextData", &iAKXs, &mAKXs, nil, kT, &eO4vM)
+var sYGeV = f("Session", &idEcD, nil, &t4, ks, &eYGeV)
+var sIn4h = s(&iIn4h, &mIn4h, nil, kT, &eIn4h)
+var sz3n0 = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &ez3n0)
+var s8ptc = f("Session", &idEcD, nil, &t4, ks, &e8ptc)
+var sm76L = f("ChallengeParameters", &i24Ni, &m24Ni, nil, kM, &em76L)
+var svut2 = f("AuthenticationResult", &ilASq, &mlASq, nil, kT, &evut2)
+var snYz3 = f("AvailableChallenges", &iNgAP, &mNgAP, nil, kL, &enYz3)
+var ssYff = s(&isYff, &msYff, nil, kT, &esYff)
+var sjDUE = f("UserPoolId", &iJAOs, nil, nil, ks, &ejDUE)
+var siUVt = f("DestinationUser", &iy65e, &my65e, nil, kT, &eiUVt)
+var sVwLB = f("SourceUser", &iy65e, &my65e, nil, kT, &eVwLB)
+var spUAi = s(&ipUAi, nil, nil, kT, &epUAi)
+var sYcyG = s(&iYcyG, &mYcyG, nil, kT, &eYcyG)
+var saDdN = f("UserPoolId", &ikTnu, nil, nil, ks, &eaDdN)
+var sJgJz = f("Username", &iYqhq, nil, &t4, ks, &eJgJz)
+var sWYqa = f("Limit", &iV6J2, nil, nil, ki, &eWYqa)
+var sTaNO = f("PaginationToken", &iEeW1, nil, nil, ks, &eTaNO)
+var sEm3B = s(&iEm3B, &mEm3B, nil, kT, &eEm3B)
+var sZXjJ = f("Devices", &ih6kQ, &mh6kQ, nil, kL, &eZXjJ)
+var st8D0 = f("PaginationToken", &iEeW1, nil, nil, ks, &et8D0)
+var sgPBs = s(&igPBs, &mgPBs, nil, kT, &egPBs)
+var sMgHM = f("Username", &iYqhq, nil, &t4, ks, &eMgHM)
+var sGBDU = f("UserPoolId", &ikTnu, nil, nil, ks, &eGBDU)
+var suB6H = f("Limit", &iV6J2, nil, nil, ki, &euB6H)
+var skQU3 = f("NextToken", &ih206, nil, nil, ks, &ekQU3)
+var s8ZuH = s(&i8ZuH, &m8ZuH, nil, kT, &e8ZuH)
+var s6jG2 = f("Groups", &igtpM, &mgtpM, nil, kL, &e6jG2)
+var svPMN = f("NextToken", &ih206, nil, nil, ks, &evPMN)
+var sdjBM = s(&idjBM, &mdjBM, nil, kT, &edjBM)
+var splzQ = f("UserPoolId", &ikTnu, nil, nil, ks, &eplzQ)
+var sCH8z = f("Username", &iYqhq, nil, &t4, ks, &eCH8z)
+var sctPm = f("MaxResults", &iV6J2, nil, nil, ki, &ectPm)
+var s3VN2 = f("NextToken", &ih206, nil, nil, ks, &e3VN2)
+var s5Nbh = s(&i5Nbh, &m5Nbh, nil, kT, &e5Nbh)
+var sdwFX = f("AuthEvents", &iji3l, &mji3l, nil, kL, &edwFX)
+var sr6s4 = f("NextToken", &ih206, nil, nil, ks, &er6s4)
+var szuXG = s(&izuXG, &mzuXG, nil, kT, &ezuXG)
+var sXAjT = f("UserPoolId", &ikTnu, nil, nil, ks, &eXAjT)
+var sG0lx = f("Username", &iYqhq, nil, &t4, ks, &eG0lx)
+var sd2Ha = f("NextToken", &ih206, nil, nil, ks, &ed2Ha)
+var sHAJG = s(&iHAJG, &mHAJG, nil, kT, &eHAJG)
+var sFik9 = f("Sessions", &iqbQg, &mqbQg, nil, kL, &eFik9)
+var skveG = f("NextToken", &ih206, nil, nil, ks, &ekveG)
+var s8VZi = s(&i8VZi, &m8VZi, nil, kT, &e8VZi)
+var sXPls = f("UserPoolId", &ikTnu, nil, nil, ks, &eXPls)
+var s12zz = f("Username", &iYqhq, nil, &t4, ks, &e12zz)
+var sTFKk = f("GroupName", &iahoJ, nil, nil, ks, &eTFKk)
+var sy3hz = s(&iy3hz, &my3hz, nil, kT, &ey3hz)
+var ssyFa = f("UserPoolId", &ikTnu, nil, nil, ks, &esyFa)
+var sP77d = f("Username", &iYqhq, nil, &t4, ks, &eP77d)
+var sZhML = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eZhML)
+var s8oyZ = s(&i8oyZ, nil, nil, kT, &e8oyZ)
+var s0r9P = s(&i0r9P, &m0r9P, nil, kT, &e0r9P)
+var s0vuQ = f("UserPoolId", &ikTnu, nil, nil, ks, &e0vuQ)
+var sJwrH = f("ClientId", &iFGOk, nil, &t4, ks, &eJwrH)
+var sIDwX = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &eIDwX)
+var sbe4z = f("ChallengeResponses", &iZPst, &mZPst, &t4, kM, &ebe4z)
+var sAEca = f("Session", &idEcD, nil, &t4, ks, &eAEca)
+var sPmjd = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &ePmjd)
+var swU0i = f("ContextData", &iAKXs, &mAKXs, nil, kT, &ewU0i)
+var sWVD6 = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eWVD6)
+var sot9A = s(&iot9A, &mot9A, nil, kT, &eot9A)
+var s0OCN = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &e0OCN)
+var snbzf = f("Session", &idEcD, nil, &t4, ks, &enbzf)
+var s3Wk6 = f("ChallengeParameters", &i24Ni, &m24Ni, nil, kM, &e3Wk6)
+var sBODv = f("AuthenticationResult", &ilASq, &mlASq, nil, kT, &eBODv)
+var skKfW = f("AvailableChallenges", &iNgAP, &mNgAP, nil, kL, &ekKfW)
+var sYgle = s(&iYgle, &mYgle, nil, kT, &eYgle)
+var sGfEo = f("UserPoolId", &ikTnu, nil, nil, ks, &eGfEo)
+var sU3od = f("Username", &iYqhq, nil, &t4, ks, &eU3od)
+var sJcRH = f("SessionId", &idKR4, nil, nil, ks, &eJcRH)
+var sVhoN = f("RevokeAssociatedSessions", &i8ZPe, &m8ZPe, nil, ke, &eVhoN)
+var sSOjS = s(&iSOjS, nil, nil, kT, &eSOjS)
+var sl2vn = s(&il2vn, &ml2vn, nil, kT, &el2vn)
+var swTNB = f("SMSMfaSettings", &ifMJi, &mfMJi, nil, kT, &ewTNB)
+var s9gz6 = f("SoftwareTokenMfaSettings", &iBR97, &mBR97, nil, kT, &e9gz6)
+var s9Qvp = f("EmailMfaSettings", &iTxMQ, &mTxMQ, nil, kT, &e9Qvp)
+var sacim = f("WebAuthnMfaSettings", &i5xfb, &m5xfb, nil, kT, &eacim)
+var saOgd = f("Username", &iYqhq, nil, &t4, ks, &eaOgd)
+var sxyhZ = f("UserPoolId", &ikTnu, nil, nil, ks, &exyhZ)
+var sjBDv = s(&ijBDv, nil, nil, kT, &ejBDv)
+var sfsCm = s(&ifsCm, &mfsCm, nil, kT, &efsCm)
+var sYXbP = f("UserPoolId", &ikTnu, nil, nil, ks, &eYXbP)
+var s3BJi = f("Username", &iYqhq, nil, &t4, ks, &e3BJi)
+var sSPGI = f("Password", &ig9XV, nil, &t4, ks, &eSPGI)
+var svSC8 = f("Permanent", &i0Rrf, nil, nil, kz, &evSC8)
+var swcl5 = s(&iwcl5, nil, nil, kT, &ewcl5)
+var svPUM = s(&ivPUM, &mvPUM, nil, kT, &evPUM)
+var sYGpI = f("UserPoolId", &ikTnu, nil, nil, ks, &eYGpI)
+var sf6mp = f("Username", &iYqhq, nil, &t4, ks, &ef6mp)
+var s5cQa = f("MFAOptions", &i7Q2N, &m7Q2N, nil, kL, &e5cQa)
+var s7lUE = s(&i7lUE, nil, nil, kT, &e7lUE)
+var s4itq = s(&i4itq, &m4itq, nil, kT, &e4itq)
+var sYI33 = f("UserPoolId", &ikTnu, nil, nil, ks, &eYI33)
+var sEvNb = f("Username", &iYqhq, nil, &t4, ks, &eEvNb)
+var sNAvr = f("EventId", &ia4S7, nil, nil, ks, &eNAvr)
+var swkKy = f("FeedbackValue", &iVaTj, &mVaTj, nil, ke, &ewkKy)
+var siyzs = s(&iiyzs, nil, nil, kT, &eiyzs)
+var sXIls = s(&iXIls, &mXIls, nil, kT, &eXIls)
+var sXW8L = f("UserPoolId", &ikTnu, nil, nil, ks, &eXW8L)
+var sfOKz = f("Username", &iYqhq, nil, &t4, ks, &efOKz)
+var sqoQp = f("DeviceKey", &iipgb, nil, nil, ks, &eqoQp)
+var sW64V = f("DeviceRememberedStatus", &i7Cn4, &m7Cn4, nil, ke, &eW64V)
+var sE4pr = s(&iE4pr, nil, nil, kT, &eE4pr)
+var sBuAH = s(&iBuAH, &mBuAH, nil, kT, &eBuAH)
+var s7x7v = f("UserPoolId", &ikTnu, nil, nil, ks, &e7x7v)
+var srIZA = f("Username", &iYqhq, nil, &t4, ks, &erIZA)
+var soLXZ = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &eoLXZ)
+var sfQhF = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &efQhF)
+var szPi1 = s(&izPi1, nil, nil, kT, &ezPi1)
+var steu8 = s(&iteu8, &mteu8, nil, kT, &eteu8)
+var sDUjc = f("UserPoolId", &ikTnu, nil, nil, ks, &eDUjc)
+var sfKPQ = f("Username", &iYqhq, nil, &t4, ks, &efKPQ)
+var sltpr = s(&iltpr, nil, nil, kT, &eltpr)
+var sQQR8 = s(&iQQR8, &mQQR8, nil, kT, &eQQR8)
+var sKBTj = f("AccessToken", &ink4Q, nil, &t4, ks, &eKBTj)
+var sZycT = f("Session", &idEcD, nil, &t4, ks, &eZycT)
+var swokG = s(&iwokG, &mwokG, nil, kT, &ewokG)
+var sKc0M = f("SecretCode", &iA8fc, nil, &t4, ks, &eKc0M)
+var suM51 = f("Session", &idEcD, nil, &t4, ks, &euM51)
+var sOEbw = s(&iOEbw, &mOEbw, nil, kT, &eOEbw)
+var suxXH = f("UserPoolId", &ikTnu, nil, nil, ks, &euxXH)
+var sP81q = f("RestoreId", &i4cdd, nil, nil, ks, &eP81q)
+var s89ZC = s(&i89ZC, &m89ZC, nil, kT, &e89ZC)
+var sJTDL = f("Restoration", &i3x2t, &m3x2t, nil, kT, &eJTDL)
+var s6ixs = s(&i6ixs, &m6ixs, nil, kT, &e6ixs)
+var sym2b = f("PreviousPassword", &ig9XV, nil, &t4, ks, &eym2b)
+var sNdP0 = f("ProposedPassword", &ig9XV, nil, &t4, ks, &eNdP0)
+var sgaQZ = f("AccessToken", &ink4Q, nil, &t4, ks, &egaQZ)
+var slpLr = s(&ilpLr, nil, nil, kT, &elpLr)
+var sVWCC = s(&iVWCC, &mVWCC, nil, kT, &eVWCC)
+var sATER = f("AccessToken", &ink4Q, nil, &t4, ks, &eATER)
+var syvwn = f("Credential", &ioAB3, nil, nil, kd, &eyvwn)
+var s5c9y = s(&i5c9y, nil, nil, kT, &e5c9y)
+var sJPTv = s(&iJPTv, &mJPTv, nil, kT, &eJPTv)
+var s5pzX = f("AccessToken", &ink4Q, nil, &t4, ks, &e5pzX)
+var sKogC = f("DeviceKey", &iipgb, nil, nil, ks, &eKogC)
+var s3kJN = f("DeviceSecretVerifierConfig", &impRM, &mmpRM, nil, kT, &e3kJN)
+var se5Lb = f("DeviceName", &id3kI, nil, nil, ks, &ee5Lb)
+var sxc8N = s(&ixc8N, &mxc8N, nil, kT, &exc8N)
+var sHxCZ = f("UserConfirmationNecessary", &i0Rrf, nil, nil, kz, &eHxCZ)
+var sxihz = s(&ixihz, &mxihz, nil, kT, &exihz)
+var s6eK1 = f("ClientId", &iFGOk, nil, &t4, ks, &e6eK1)
+var sQDTR = f("SecretHash", &i2pjH, nil, &t4, ks, &eQDTR)
+var sMiFU = f("Username", &iYqhq, nil, &t4, ks, &eMiFU)
+var sOkOM = f("ConfirmationCode", &iNI1G, nil, nil, ks, &eOkOM)
+var sXZ6s = f("Password", &ig9XV, nil, &t4, ks, &eXZ6s)
+var slYwy = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &elYwy)
+var sAWeN = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &eAWeN)
+var spMDj = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &epMDj)
+var s3Snf = s(&i3Snf, nil, nil, kT, &e3Snf)
+var syFv0 = s(&iyFv0, &myFv0, nil, kT, &eyFv0)
+var sxh3C = f("ClientId", &iFGOk, nil, &t4, ks, &exh3C)
+var skcFo = f("SecretHash", &i2pjH, nil, &t4, ks, &ekcFo)
+var scdaN = f("Username", &iYqhq, nil, &t4, ks, &ecdaN)
+var sylWM = f("ConfirmationCode", &iNI1G, nil, nil, ks, &eylWM)
+var sWqYa = f("ForceAliasCreation", &iUzFr, nil, nil, kz, &eWqYa)
+var sS2jg = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &eS2jg)
+var sH3vS = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &eH3vS)
+var sav8K = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eav8K)
+var sEVQJ = f("Session", &idEcD, nil, &t4, ks, &eEVQJ)
+var s01nY = s(&i01nY, &m01nY, nil, kT, &e01nY)
+var si4bt = f("Session", &idEcD, nil, &t4, ks, &ei4bt)
+var sVavK = s(&iVavK, &mVavK, nil, kT, &eVavK)
+var sm4v9 = f("UserPoolId", &ikTnu, nil, nil, ks, &em4v9)
+var ssgiZ = f("ClientId", &iFGOk, nil, &t4, ks, &esgiZ)
+var su6uW = f("PolicyName", &i8ylE, nil, nil, ks, &eu6uW)
+var sCyMu = f("CacheDuration", &iZW1N, nil, nil, ki, &eCyMu)
+var sDyLm = f("URLPatterns", &i740j, &m740j, nil, kL, &eDyLm)
+var s9QLg = s(&i9QLg, &m9QLg, nil, kT, &e9QLg)
+var sMsGz = f("CIMDPolicy", &iaUvW, &maUvW, nil, kT, &eMsGz)
+var srbql = s(&irbql, &mrbql, nil, kT, &erbql)
+var s0lbr = f("GroupName", &iahoJ, nil, nil, ks, &e0lbr)
+var sFUGY = f("UserPoolId", &ikTnu, nil, nil, ks, &eFUGY)
+var swfsO = f("Description", &iRQsW, nil, nil, ks, &ewfsO)
+var sVras = f("RoleArn", &iUcDb, nil, nil, ks, &eVras)
+var sbaKZ = f("Precedence", &iDiag, nil, nil, ki, &ebaKZ)
+var sAymr = s(&iAymr, &mAymr, nil, kT, &eAymr)
+var snvIk = f("Group", &icYXy, &mcYXy, nil, kT, &envIk)
+var siNPg = s(&iiNPg, &miNPg, nil, kT, &eiNPg)
+var sWBj8 = f("UserPoolId", &ikTnu, nil, nil, ks, &eWBj8)
+var s3750 = f("ProviderName", &iLArm, nil, nil, ks, &e3750)
+var sJQJG = f("ProviderType", &iIJXd, &mIJXd, nil, ke, &eJQJG)
+var s6z1V = f("ProviderDetails", &iG6WW, &mG6WW, nil, kM, &e6z1V)
+var sjDNj = f("AttributeMapping", &i9ubR, &m9ubR, nil, kM, &ejDNj)
+var s6Yf9 = f("IdpIdentifiers", &ikNFB, &mkNFB, nil, kL, &e6Yf9)
+var sMfBa = f("AcrMapping", &iUtVw, &mUtVw, nil, kM, &eMfBa)
+var sDvWD = s(&iDvWD, &mDvWD, nil, kT, &eDvWD)
+var syYkN = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &eyYkN)
+var sZiyX = s(&iZiyX, &mZiyX, nil, kT, &eZiyX)
+var sNZz5 = f("UserPoolId", &ikTnu, nil, nil, ks, &eNZz5)
+var sVhAW = f("ClientId", &iFGOk, nil, &t4, ks, &eVhAW)
+var szxg0 = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &ezxg0)
+var sVkZT = f("Settings", &ioAB3, nil, nil, kd, &eVkZT)
+var sfArF = f("Assets", &ihn7w, &mhn7w, nil, kL, &efArF)
+var skDwM = s(&ikDwM, &mkDwM, nil, kT, &ekDwM)
+var swjHh = f("ManagedLoginBranding", &irwKn, &mrwKn, nil, kT, &ewjHh)
+var sbP9A = s(&ibP9A, &mbP9A, nil, kT, &ebP9A)
+var s7W6d = f("UserPoolId", &ikTnu, nil, nil, ks, &e7W6d)
+var syDZg = f("Identifier", &iRfyr, nil, nil, ks, &eyDZg)
+var slxci = f("Name", &iXaxj, nil, nil, ks, &elxci)
+var slV0p = f("Scopes", &ixThS, &mxThS, nil, kL, &elV0p)
+var sDAZT = s(&iDAZT, &mDAZT, nil, kT, &eDAZT)
+var s4ND9 = f("ResourceServer", &i3SS1, &m3SS1, nil, kT, &e4ND9)
+var sIdwW = s(&iIdwW, &mIdwW, nil, kT, &eIdwW)
+var svK0q = f("UserPoolId", &ikTnu, nil, nil, ks, &evK0q)
+var sp22T = f("ClientId", &iFGOk, nil, &t4, ks, &ep22T)
+var skLab = f("TermsName", &iq4O1, nil, nil, ks, &ekLab)
+var s3PS1 = f("TermsSource", &inu5R, &mnu5R, nil, ke, &e3PS1)
+var sc7Y4 = f("Enforcement", &iphic, &mphic, nil, ke, &ec7Y4)
+var sCtdI = f("Links", &iO3Fu, &mO3Fu, nil, kM, &eCtdI)
+var s5nz1 = s(&i5nz1, &m5nz1, nil, kT, &e5nz1)
+var sxeEq = f("Terms", &i8aaY, &m8aaY, nil, kT, &exeEq)
+var s2xNH = s(&i2xNH, &m2xNH, nil, kT, &e2xNH)
+var s0KO5 = f("JobName", &irc96, nil, nil, ks, &e0KO5)
+var soaRx = f("UserPoolId", &ikTnu, nil, nil, ks, &eoaRx)
+var sYBfA = f("CloudWatchLogsRoleArn", &iUcDb, nil, nil, ks, &eYBfA)
+var sjvdY = f("PasswordHashingAlgorithm", &i4W22, &m4W22, nil, ke, &ejvdY)
+var sAKZ6 = s(&iAKZ6, &mAKZ6, nil, kT, &eAKZ6)
+var sh9Am = f("UserImportJob", &inDJ2, &mnDJ2, nil, kT, &eh9Am)
+var s67MG = s(&i67MG, &m67MG, nil, kT, &e67MG)
+var sXonW = f("UserPoolId", &ikTnu, nil, nil, ks, &eXonW)
+var sSvew = f("ClientName", &iydGr, nil, nil, ks, &eSvew)
+var s0kaF = f("GenerateSecret", &iw2gb, nil, nil, kz, &e0kaF)
+var s1Gll = f("ClientSecret", &iC760, nil, &t4, ks, &e1Gll)
+var sJGfA = f("RefreshTokenValidity", &ipynt, nil, nil, ki, &eJGfA)
+var smEFj = f("AccessTokenValidity", &isujK, nil, nil, ki, &emEFj)
+var s2iJH = f("IdTokenValidity", &ixFy4, nil, nil, ki, &e2iJH)
+var srSxC = f("TokenValidityUnits", &iX8IP, &mX8IP, nil, kT, &erSxC)
+var sCPCq = f("ReadAttributes", &itG4k, &mtG4k, nil, kL, &eCPCq)
+var sKBIl = f("WriteAttributes", &itG4k, &mtG4k, nil, kL, &eKBIl)
+var s9Jmi = f("ExplicitAuthFlows", &i4zSm, &m4zSm, nil, kL, &e9Jmi)
+var sJfhF = f("SupportedIdentityProviders", &ia3tE, &ma3tE, nil, kL, &eJfhF)
+var ssv2n = f("CallbackURLs", &i2IRb, &m2IRb, nil, kL, &esv2n)
+var stQbU = f("LogoutURLs", &i5fhe, &m5fhe, nil, kL, &etQbU)
+var sxs8r = f("DefaultRedirectURI", &iVcMU, nil, nil, ks, &exs8r)
+var sTGIX = f("AllowedOAuthFlows", &iIUQU, &mIUQU, nil, kL, &eTGIX)
+var syAfK = f("AllowedOAuthScopes", &iQTih, &mQTih, nil, kL, &eyAfK)
+var s0SHU = f("AllowedOAuthFlowsUserPoolClient", &i0Rrf, nil, nil, kz, &e0SHU)
+var sAroX = f("AnalyticsConfiguration", &ilxoY, &mlxoY, nil, kT, &eAroX)
+var sb44V = f("PreventUserExistenceErrors", &iThRf, &mThRf, nil, ke, &eb44V)
+var seMSy = f("EnableTokenRevocation", &iBgwv, nil, nil, kz, &eeMSy)
+var s4VfD = f("EnablePropagateAdditionalUserContextData", &iBgwv, nil, nil, kz, &e4VfD)
+var s6eis = f("AuthSessionValidity", &irX8X, nil, nil, ki, &e6eis)
+var sufPf = f("RefreshTokenRotation", &iSuTL, &mSuTL, nil, kT, &eufPf)
+var sXEiX = f("PublishSecretsInAWSSecretsManager", &iBgwv, nil, nil, kz, &eXEiX)
+var scbt2 = s(&icbt2, &mcbt2, nil, kT, &ecbt2)
+var s9ou7 = f("UserPoolClient", &iwzsM, &mwzsM, nil, kT, &e9ou7)
+var sXlbv = s(&iXlbv, &mXlbv, nil, kT, &eXlbv)
+var sARWh = f("Domain", &iC52C, nil, nil, ks, &eARWh)
+var sDWCw = f("UserPoolId", &ikTnu, nil, nil, ks, &eDWCw)
+var srqBz = f("ManagedLoginVersion", &ig2lF, nil, nil, ki, &erqBz)
+var szGC9 = f("CustomDomainConfig", &i3Iug, &m3Iug, nil, kT, &ezGC9)
+var soBWD = f("Routing", &ikldz, &mkldz, nil, kT, &eoBWD)
+var s8PXU = s(&i8PXU, &m8PXU, nil, kT, &e8PXU)
+var sLIyt = f("ManagedLoginVersion", &ig2lF, nil, nil, ki, &eLIyt)
+var streN = f("CloudFrontDomain", &iC52C, nil, nil, ks, &etreN)
+var spwyt = f("Routing", &ikldz, &mkldz, nil, kT, &epwyt)
+var sTxWq = s(&iTxWq, &mTxWq, nil, kT, &eTxWq)
+var se3aI = f("PoolName", &i0Dvx, nil, nil, ks, &ee3aI)
+var sfVFm = f("Policies", &isdPi, &msdPi, nil, kT, &efVFm)
+var slf6W = f("DeletionProtection", &ij3EN, &mj3EN, nil, ke, &elf6W)
+var sAer9 = f("LambdaConfig", &i4uVY, &m4uVY, nil, kT, &eAer9)
+var sSL95 = f("AutoVerifiedAttributes", &iErP5, &mErP5, nil, kL, &eSL95)
+var sptv7 = f("AliasAttributes", &iipjM, &mipjM, nil, kL, &eptv7)
+var s6OpA = f("UsernameAttributes", &i7rYv, &m7rYv, nil, kL, &e6OpA)
+var shDty = f("SmsVerificationMessage", &iG7PM, nil, nil, ks, &ehDty)
+var sJUzd = f("EmailVerificationMessage", &ixFII, nil, nil, ks, &eJUzd)
+var sUHlE = f("EmailVerificationSubject", &iZz94, nil, nil, ks, &eUHlE)
+var sdTIc = f("VerificationMessageTemplate", &ikotk, &mkotk, nil, kT, &edTIc)
+var saENw = f("SmsAuthenticationMessage", &iG7PM, nil, nil, ks, &eaENw)
+var sd7i6 = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &ed7i6)
+var ssPXR = f("UserAttributeUpdateSettings", &iOEWO, &mOEWO, nil, kT, &esPXR)
+var stKyY = f("DeviceConfiguration", &iDprl, &mDprl, nil, kT, &etKyY)
+var sxCQ7 = f("EmailConfiguration", &i3n8U, &m3n8U, nil, kT, &exCQ7)
+var s4Io2 = f("SmsConfiguration", &iacZr, &macZr, nil, kT, &e4Io2)
+var sCMW4 = f("UserPoolTags", &iLR9S, &mLR9S, nil, kM, &eCMW4)
+var sPERb = f("AdminCreateUserConfig", &ifrfE, &mfrfE, nil, kT, &ePERb)
+var s2dEE = f("Schema", &iPePW, &mPePW, nil, kL, &e2dEE)
+var s8K6s = f("UserPoolAddOns", &inDBy, &mnDBy, nil, kT, &e8K6s)
+var s523s = f("DcrConfiguration", &iauep, &mauep, nil, kT, &e523s)
+var s6PNO = f("UsernameConfiguration", &i37RN, &m37RN, nil, kT, &e6PNO)
+var sueh2 = f("AccountRecoverySetting", &iaC7k, &maC7k, nil, kT, &eueh2)
+var sJ9tz = f("UserPoolTier", &iU1Zc, &mU1Zc, nil, ke, &eJ9tz)
+var svtoo = f("KeyConfiguration", &ihQIS, &mhQIS, nil, kT, &evtoo)
+var sFeJL = f("IssuerConfiguration", &iocbN, &mocbN, nil, kT, &eFeJL)
+var sTW6N = f("AcrConfiguration", &iXxMq, &mXxMq, nil, kM, &eTW6N)
+var stMmK = s(&itMmK, &mtMmK, nil, kT, &etMmK)
+var sf9j2 = f("UserPool", &i3ad5, &m3ad5, nil, kT, &ef9j2)
+var sp1Ey = s(&ip1Ey, &mp1Ey, nil, kT, &ep1Ey)
+var s4n4c = f("UserPoolId", &ikTnu, nil, nil, ks, &e4n4c)
+var sYQTH = f("RegionName", &iyakJ, nil, nil, ks, &eYQTH)
+var shmk6 = f("UserPoolTags", &iLR9S, &mLR9S, nil, kM, &ehmk6)
+var spzDd = s(&ipzDd, &mpzDd, nil, kT, &epzDd)
+var ss9Li = f("UserPoolReplica", &i3eAT, &m3eAT, nil, kT, &es9Li)
+var sLzPn = s(&iLzPn, &mLzPn, nil, kT, &eLzPn)
+var sbIFR = f("UserPoolId", &ikTnu, nil, nil, ks, &ebIFR)
+var sJLUX = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eJLUX)
+var s6q09 = s(&i6q09, nil, nil, kT, &e6q09)
+var s2WgV = s(&i2WgV, &m2WgV, nil, kT, &e2WgV)
+var s3jHY = f("GroupName", &iahoJ, nil, nil, ks, &e3jHY)
+var smyOy = f("UserPoolId", &ikTnu, nil, nil, ks, &emyOy)
+var sOx37 = s(&iOx37, &mOx37, nil, kT, &eOx37)
+var sgtuC = f("UserPoolId", &ikTnu, nil, nil, ks, &egtuC)
+var sv20Y = f("ProviderName", &i3j5m, nil, nil, ks, &ev20Y)
+var scCkB = s(&icCkB, &mcCkB, nil, kT, &ecCkB)
+var sfl98 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &efl98)
+var sJH7u = f("UserPoolId", &ikTnu, nil, nil, ks, &eJH7u)
+var spz7c = s(&ipz7c, &mpz7c, nil, kT, &epz7c)
+var snt5Z = f("UserPoolId", &ikTnu, nil, nil, ks, &ent5Z)
+var sG2ZY = f("Identifier", &iRfyr, nil, nil, ks, &eG2ZY)
+var sLzGl = s(&iLzGl, &mLzGl, nil, kT, &eLzGl)
+var srlW6 = f("TermsId", &i18x6, nil, nil, ks, &erlW6)
+var sotDN = f("UserPoolId", &ikTnu, nil, nil, ks, &eotDN)
+var sl3Ts = s(&il3Ts, &ml3Ts, nil, kT, &el3Ts)
+var sSTRp = f("UserAttributeNames", &iH9h4, &mH9h4, nil, kL, &eSTRp)
+var s99v9 = f("AccessToken", &ink4Q, nil, &t4, ks, &e99v9)
+var sAOxg = s(&iAOxg, nil, nil, kT, &eAOxg)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var s73Qu = f("AccessToken", &ink4Q, nil, &t4, ks, &e73Qu)
+var sY2W9 = s(&iY2W9, &mY2W9, nil, kT, &eY2W9)
+var sCXdv = f("UserPoolId", &ikTnu, nil, nil, ks, &eCXdv)
+var sfivC = f("ClientId", &iFGOk, nil, &t4, ks, &efivC)
+var skpjn = s(&ikpjn, &mkpjn, nil, kT, &ekpjn)
+var sBuUY = f("UserPoolId", &ikTnu, nil, nil, ks, &eBuUY)
+var sn8hf = f("ClientId", &iFGOk, nil, &t4, ks, &en8hf)
+var sjsoU = f("ClientSecretId", &ibI05, nil, nil, ks, &ejsoU)
+var s1EN0 = s(&i1EN0, nil, nil, kT, &e1EN0)
+var syVvZ = s(&iyVvZ, &myVvZ, nil, kT, &eyVvZ)
+var sPC6V = f("Domain", &iC52C, nil, nil, ks, &ePC6V)
+var sOCAX = f("UserPoolId", &ikTnu, nil, nil, ks, &eOCAX)
+var s4JvW = s(&i4JvW, nil, nil, kT, &e4JvW)
+var sShPh = s(&iShPh, &mShPh, nil, kT, &eShPh)
+var s5Xnc = f("UserPoolId", &ikTnu, nil, nil, ks, &e5Xnc)
+var sgzKS = s(&igzKS, &mgzKS, nil, kT, &egzKS)
+var sBuoX = f("UserPoolId", &ikTnu, nil, nil, ks, &eBuoX)
+var sIq0K = f("RegionName", &iyakJ, nil, nil, ks, &eIq0K)
+var sVis2 = s(&iVis2, &mVis2, nil, kT, &eVis2)
+var shrZO = f("UserPoolReplica", &i3eAT, &m3eAT, nil, kT, &ehrZO)
+var sw4vd = s(&iw4vd, &mw4vd, nil, kT, &ew4vd)
+var saQvK = f("AccessToken", &ink4Q, nil, &t4, ks, &eaQvK)
+var sH5aY = f("CredentialId", &iJAOs, nil, nil, ks, &eH5aY)
+var svk1c = s(&ivk1c, nil, nil, kT, &evk1c)
+var sF5nB = s(&iF5nB, &mF5nB, nil, kT, &eF5nB)
+var sq7qI = f("UserPoolId", &ikTnu, nil, nil, ks, &eq7qI)
+var sh3Ug = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eh3Ug)
+var szwvZ = s(&izwvZ, &mzwvZ, nil, kT, &ezwvZ)
+var sU39K = f("CIMDPolicy", &iaUvW, &maUvW, nil, kT, &eU39K)
+var sWBDC = s(&iWBDC, &mWBDC, nil, kT, &eWBDC)
+var sT61p = f("UserPoolId", &ikTnu, nil, nil, ks, &eT61p)
+var sOgep = f("ProviderName", &i3j5m, nil, nil, ks, &eOgep)
+var sAmHx = s(&iAmHx, &mAmHx, nil, kT, &eAmHx)
+var suhLz = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &euhLz)
+var s6sBM = s(&i6sBM, &m6sBM, nil, kT, &e6sBM)
+var sSEqP = f("UserPoolId", &ikTnu, nil, nil, ks, &eSEqP)
+var sNVha = f("ClientId", &iFGOk, nil, &t4, ks, &eNVha)
+var s5jSY = f("ReturnMergedResources", &i0Rrf, nil, nil, kz, &e5jSY)
+var s9XBN = s(&i9XBN, &m9XBN, nil, kT, &e9XBN)
+var slfDW = f("ManagedLoginBranding", &irwKn, &mrwKn, nil, kT, &elfDW)
+var srZBe = s(&irZBe, &mrZBe, nil, kT, &erZBe)
+var sJMbP = f("UserPoolId", &ikTnu, nil, nil, ks, &eJMbP)
+var s9QFv = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &e9QFv)
+var soeKc = f("ReturnMergedResources", &i0Rrf, nil, nil, kz, &eoeKc)
+var s8Ky1 = s(&i8Ky1, &m8Ky1, nil, kT, &e8Ky1)
+var sEHQK = f("ManagedLoginBranding", &irwKn, &mrwKn, nil, kT, &eEHQK)
+var sOapn = s(&iOapn, &mOapn, nil, kT, &eOapn)
+var suImx = f("UserPoolId", &ikTnu, nil, nil, ks, &euImx)
+var swJJu = f("RestoreId", &i4cdd, nil, nil, ks, &ewJJu)
+var sR1dZ = s(&iR1dZ, &mR1dZ, nil, kT, &eR1dZ)
+var sqUpk = f("Restoration", &i3x2t, &m3x2t, nil, kT, &eqUpk)
+var srQoT = s(&irQoT, &mrQoT, nil, kT, &erQoT)
+var sw7wR = f("UserPoolId", &ikTnu, nil, nil, ks, &ew7wR)
+var silYw = f("Identifier", &iRfyr, nil, nil, ks, &eilYw)
+var saL2C = s(&iaL2C, &maL2C, nil, kT, &eaL2C)
+var sOin1 = f("ResourceServer", &i3SS1, &m3SS1, nil, kT, &eOin1)
+var sfHoV = s(&ifHoV, &mfHoV, nil, kT, &efHoV)
+var s0Ro7 = f("UserPoolId", &ikTnu, nil, nil, ks, &e0Ro7)
+var souxX = f("ClientId", &iFGOk, nil, &t4, ks, &eouxX)
+var sP8XQ = s(&iP8XQ, &mP8XQ, nil, kT, &eP8XQ)
+var slWy1 = f("RiskConfiguration", &iyy9f, &myy9f, nil, kT, &elWy1)
+var sCwvz = s(&iCwvz, &mCwvz, nil, kT, &eCwvz)
+var sTd0B = f("ClientId", &iFGOk, nil, &t4, ks, &eTd0B)
+var sFwb0 = f("UserPoolId", &ikTnu, nil, nil, ks, &eFwb0)
+var sqlvk = f("TermsName", &iq4O1, nil, nil, ks, &eqlvk)
+var sAd5V = s(&iAd5V, &mAd5V, nil, kT, &eAd5V)
+var soPg1 = f("Terms", &i8aaY, &m8aaY, nil, kT, &eoPg1)
+var sw5kR = s(&iw5kR, &mw5kR, nil, kT, &ew5kR)
+var sBxpq = f("TermsId", &i18x6, nil, nil, ks, &eBxpq)
+var scBrW = f("UserPoolId", &ikTnu, nil, nil, ks, &ecBrW)
+var s4wpQ = s(&i4wpQ, &m4wpQ, nil, kT, &e4wpQ)
+var sEecg = f("Terms", &i8aaY, &m8aaY, nil, kT, &eEecg)
+var syTNn = s(&iyTNn, &myTNn, nil, kT, &eyTNn)
+var sjZMZ = f("UserPoolId", &ikTnu, nil, nil, ks, &ejZMZ)
+var sd8A8 = f("JobId", &i8e7M, nil, nil, ks, &ed8A8)
+var sRH37 = s(&iRH37, &mRH37, nil, kT, &eRH37)
+var sDIGk = f("UserImportJob", &inDJ2, &mnDJ2, nil, kT, &eDIGk)
+var s3eNa = s(&i3eNa, &m3eNa, nil, kT, &e3eNa)
+var swbJy = f("UserPoolId", &ikTnu, nil, nil, ks, &ewbJy)
+var s63FG = f("ClientId", &iFGOk, nil, &t4, ks, &e63FG)
+var sQPl7 = s(&iQPl7, &mQPl7, nil, kT, &eQPl7)
+var sNAYA = f("UserPoolClient", &iwzsM, &mwzsM, nil, kT, &eNAYA)
+var sOMEr = s(&iOMEr, &mOMEr, nil, kT, &eOMEr)
+var smRV3 = f("Domain", &iC52C, nil, nil, ks, &emRV3)
+var sP7bP = s(&iP7bP, &mP7bP, nil, kT, &eP7bP)
+var s8YC3 = f("DomainDescription", &ipSQY, &mpSQY, nil, kT, &e8YC3)
+var s2ZuF = s(&i2ZuF, &m2ZuF, nil, kT, &e2ZuF)
+var sSSXI = f("UserPoolId", &ikTnu, nil, nil, ks, &eSSXI)
+var sJefv = s(&iJefv, &mJefv, nil, kT, &eJefv)
+var sbr53 = f("UserPool", &i3ad5, &m3ad5, nil, kT, &ebr53)
+var sRJ9H = s(&iRJ9H, &mRJ9H, nil, kT, &eRJ9H)
+var suyU0 = f("AccessToken", &ink4Q, nil, &t4, ks, &euyU0)
+var ssWKU = f("DeviceKey", &iipgb, nil, nil, ks, &esWKU)
+var s9DbN = s(&i9DbN, &m9DbN, nil, kT, &e9DbN)
+var s70Kc = f("ClientId", &iFGOk, nil, &t4, ks, &e70Kc)
+var s90l8 = f("SecretHash", &i2pjH, nil, &t4, ks, &e90l8)
+var stBTK = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &etBTK)
+var snG8p = f("Username", &iYqhq, nil, &t4, ks, &enG8p)
+var sSqMZ = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &eSqMZ)
+var sUFHz = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eUFHz)
+var su1Qa = s(&iu1Qa, &mu1Qa, nil, kT, &eu1Qa)
+var smyFW = f("CodeDeliveryDetails", &iuAwi, &muAwi, nil, kT, &emyFW)
+var sT1pQ = s(&iT1pQ, &mT1pQ, nil, kT, &eT1pQ)
+var sQuZv = f("ClientId", &iFGOk, nil, &t4, ks, &eQuZv)
+var sMrLk = f("Secret", &iC760, nil, &t4, ks, &eMrLk)
+var swUzR = f("Scopes", &iQTih, &mQTih, nil, kL, &ewUzR)
+var sWfAu = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eWfAu)
+var sGnAx = s(&iGnAx, &mGnAx, nil, kT, &eGnAx)
+var ssfrk = f("ClientAuthenticationResult", &ipDUB, &mpDUB, nil, kT, &esfrk)
+var sz0PJ = s(&iz0PJ, &mz0PJ, nil, kT, &ez0PJ)
+var shtGN = f("UserPoolId", &ikTnu, nil, nil, ks, &ehtGN)
+var sBqB1 = s(&iBqB1, &mBqB1, nil, kT, &eBqB1)
+var svYdV = f("UserPoolId", &ikTnu, nil, nil, ks, &evYdV)
+var sixxQ = f("CSVHeader", &iePpd, &mePpd, nil, kL, &eixxQ)
+var sIFMI = s(&iIFMI, &mIFMI, nil, kT, &eIFMI)
+var saoEH = f("ClientId", &iFGOk, nil, &t4, ks, &eaoEH)
+var sbFPM = f("ClientSecret", &iC760, nil, &t4, ks, &ebFPM)
+var spWpi = f("SubjectToken", &iSYRL, nil, &t4, ks, &epWpi)
+var sA65T = f("SubjectTokenType", &iGVLW, &mGVLW, nil, ke, &eA65T)
+var sZpdn = f("SubjectTokenProviderName", &i3j5m, nil, nil, ks, &eZpdn)
+var s2bTF = f("ActorToken", &iSYRL, nil, &t4, ks, &e2bTF)
+var s2cth = f("ActorTokenType", &iGVLW, &mGVLW, nil, ke, &e2cth)
+var saVZ8 = f("ActorTokenProviderName", &i3j5m, nil, nil, ks, &eaVZ8)
+var sjkx4 = f("Scopes", &iQTih, &mQTih, nil, kL, &ejkx4)
+var sEg33 = f("Audiences", &iGmmZ, &mGmmZ, nil, kL, &eEg33)
+var sJhev = f("Resources", &iLxGd, &mLxGd, nil, kL, &eJhev)
+var sRcD7 = f("RequestedTokenType", &iOFSt, &mOFSt, nil, ke, &eRcD7)
+var s70Jj = s(&i70Jj, &m70Jj, nil, kT, &e70Jj)
+var sGbZ2 = f("IssuedToken", &ink4Q, nil, &t4, ks, &eGbZ2)
+var sh1vh = f("IssuedTokenType", &iOFSt, &mOFSt, nil, ke, &eh1vh)
+var sP8bW = f("TokenType", &igcKO, &mgcKO, nil, ke, &eP8bW)
+var sXJS0 = f("ExpiresIn", &iIuT7, nil, nil, ki, &eXJS0)
+var sZM0Q = f("Scopes", &iQTih, &mQTih, nil, kL, &eZM0Q)
+var sCkcv = s(&iCkcv, &mCkcv, nil, kT, &eCkcv)
+var sCl5p = f("DeviceKey", &iipgb, nil, nil, ks, &eCl5p)
+var s73lf = f("AccessToken", &ink4Q, nil, &t4, ks, &e73lf)
+var sBbyo = s(&iBbyo, &mBbyo, nil, kT, &eBbyo)
+var sxYxW = f("Device", &iP7Rd, &mP7Rd, nil, kT, &exYxW)
+var ssCBM = s(&isCBM, &msCBM, nil, kT, &esCBM)
+var sNGgp = f("GroupName", &iahoJ, nil, nil, ks, &eNGgp)
+var sx3Uk = f("UserPoolId", &ikTnu, nil, nil, ks, &ex3Uk)
+var sHoun = s(&iHoun, &mHoun, nil, kT, &eHoun)
+var sTdF5 = f("Group", &icYXy, &mcYXy, nil, kT, &eTdF5)
+var sHGxs = s(&iHGxs, &mHGxs, nil, kT, &eHGxs)
+var skGku = f("UserPoolId", &ikTnu, nil, nil, ks, &ekGku)
+var sqazp = f("IdpIdentifier", &iuaSC, nil, nil, ks, &eqazp)
+var sOT4N = s(&iOT4N, &mOT4N, nil, kT, &eOT4N)
+var sqifM = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &eqifM)
+var sLo0h = s(&iLo0h, &mLo0h, nil, kT, &eLo0h)
+var ssUam = f("UserPoolId", &ikTnu, nil, nil, ks, &esUam)
+var sFP5L = s(&iFP5L, &mFP5L, nil, kT, &eFP5L)
+var sHntR = f("LogDeliveryConfiguration", &isSur, &msSur, nil, kT, &eHntR)
+var sURgM = s(&iURgM, &mURgM, nil, kT, &eURgM)
+var sS36N = f("LimitDefinition", &ihFhU, &mhFhU, nil, kT, &eS36N)
+var sbNtO = s(&ibNtO, &mbNtO, nil, kT, &ebNtO)
+var sdyoY = f("Limit", &i3TP0, &m3TP0, nil, kT, &edyoY)
+var sk7hX = s(&ik7hX, &mk7hX, nil, kT, &ek7hX)
+var s53HB = f("UserPoolId", &ikTnu, nil, nil, ks, &e53HB)
+var sSgKZ = s(&iSgKZ, &mSgKZ, nil, kT, &eSgKZ)
+var sXdch = f("Certificate", &iJAOs, nil, nil, ks, &eXdch)
+var saiJ6 = s(&iaiJ6, &maiJ6, nil, kT, &eaiJ6)
+var sN35x = f("RefreshToken", &ink4Q, nil, &t4, ks, &eN35x)
+var sdBZ9 = f("ClientId", &iFGOk, nil, &t4, ks, &edBZ9)
+var s72Yi = f("ClientSecret", &iC760, nil, &t4, ks, &e72Yi)
+var sPDlS = f("DeviceKey", &iipgb, nil, nil, ks, &ePDlS)
+var sFzcw = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eFzcw)
+var s7DzL = s(&i7DzL, &m7DzL, nil, kT, &e7DzL)
+var sQeZf = f("AuthenticationResult", &ilASq, &mlASq, nil, kT, &eQeZf)
+var sHBTX = s(&iHBTX, &mHBTX, nil, kT, &eHBTX)
+var sFma6 = f("UserPoolId", &ikTnu, nil, nil, ks, &eFma6)
+var sceAU = f("ClientId", &iFGOk, nil, &t4, ks, &eceAU)
+var s8lkv = s(&i8lkv, &m8lkv, nil, kT, &e8lkv)
+var sWHJX = f("UICustomization", &iEroS, &mEroS, nil, kT, &eWHJX)
+var stTqk = s(&itTqk, &mtTqk, nil, kT, &etTqk)
+var skeGk = f("AccessToken", &ink4Q, nil, &t4, ks, &ekeGk)
+var sQQSJ = f("AttributeName", &izkes, nil, nil, ks, &eQQSJ)
+var ss663 = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &es663)
+var syoZg = s(&iyoZg, &myoZg, nil, kT, &eyoZg)
+var sN3nx = f("CodeDeliveryDetails", &iuAwi, &muAwi, nil, kT, &eN3nx)
+var sU6Lq = s(&iU6Lq, &mU6Lq, nil, kT, &eU6Lq)
+var spfIX = f("AccessToken", &ink4Q, nil, &t4, ks, &epfIX)
+var sfvtI = s(&ifvtI, &mfvtI, nil, kT, &efvtI)
+var suVMl = f("Username", &iYqhq, nil, &t4, ks, &euVMl)
+var slh1X = f("PreferredMfaSetting", &iJAOs, nil, nil, ks, &elh1X)
+var sJSA0 = f("UserMFASettingList", &iFpSf, &mFpSf, nil, kL, &eJSA0)
+var sDnDb = f("ConfiguredUserAuthFactors", &iB1UR, &mB1UR, nil, kL, &eDnDb)
+var sLYdM = s(&iLYdM, &mLYdM, nil, kT, &eLYdM)
+var spR73 = f("AccessToken", &ink4Q, nil, &t4, ks, &epR73)
+var swjOh = s(&iwjOh, &mwjOh, nil, kT, &ewjOh)
+var sPVBP = f("Username", &iYqhq, nil, &t4, ks, &ePVBP)
+var s3TKP = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &e3TKP)
+var szMZE = f("MFAOptions", &i7Q2N, &m7Q2N, nil, kL, &ezMZE)
+var siDkn = f("PreferredMfaSetting", &iJAOs, nil, nil, ks, &eiDkn)
+var sHaZV = f("UserMFASettingList", &iFpSf, &mFpSf, nil, kL, &eHaZV)
+var svrfM = s(&ivrfM, &mvrfM, nil, kT, &evrfM)
+var sGWBw = f("UserPoolId", &ikTnu, nil, nil, ks, &eGWBw)
+var sZLQW = f("ClientId", &iFGOk, nil, &t4, ks, &eZLQW)
+var sXDuC = s(&iXDuC, &mXDuC, nil, kT, &eXDuC)
+var sBNP0 = f("UserPoolId", &ikTnu, nil, nil, ks, &eBNP0)
+var slxZ8 = f("ClientId", &iFGOk, nil, &t4, ks, &elxZ8)
+var sbDjH = f("SSOSession", &i112j, &m112j, nil, kT, &ebDjH)
+var sHaGg = s(&iHaGg, &mHaGg, nil, kT, &eHaGg)
+var shc1W = f("UserPoolId", &ikTnu, nil, nil, ks, &ehc1W)
+var sdFUU = s(&idFUU, &mdFUU, nil, kT, &edFUU)
+var syluM = f("SmsMfaConfiguration", &iqSir, &mqSir, nil, kT, &eyluM)
+var sbxAG = f("SoftwareTokenMfaConfiguration", &iltjP, &mltjP, nil, kT, &ebxAG)
+var sh8DG = f("EmailMfaConfiguration", &iW4vW, &mW4vW, nil, kT, &eh8DG)
+var siUGl = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &eiUGl)
+var sjiG1 = f("WebAuthnConfiguration", &iSUPq, &mSUPq, nil, kT, &ejiG1)
+var soEnF = s(&ioEnF, &moEnF, nil, kT, &eoEnF)
+var s29jf = f("UserPoolId", &ikTnu, nil, nil, ks, &e29jf)
+var sC7Cs = s(&iC7Cs, &mC7Cs, nil, kT, &eC7Cs)
+var srgCe = f("UserPoolId", &ikTnu, nil, nil, ks, &ergCe)
+var sYzjP = f("UserSessionTracking", &iRqPt, &mRqPt, nil, ke, &eYzjP)
+var sPdKE = f("TokenSession", &iRCvX, &mRCvX, nil, kT, &ePdKE)
+var sGNIA = s(&iGNIA, &mGNIA, nil, kT, &eGNIA)
+var somJZ = f("AccessToken", &ink4Q, nil, &t4, ks, &eomJZ)
+var sbuzM = s(&ibuzM, nil, nil, kT, &ebuzM)
+var sBcQM = s(&iBcQM, &mBcQM, nil, kT, &eBcQM)
+var sJqwj = f("AuthFlow", &iEbL9, &mEbL9, nil, ke, &eJqwj)
+var scwAi = f("AuthParameters", &i77qG, &m77qG, &t4, kM, &ecwAi)
+var sia03 = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eia03)
+var sd08D = f("ClientId", &iFGOk, nil, &t4, ks, &ed08D)
+var sCdKI = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &eCdKI)
+var sNY8M = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &eNY8M)
+var sN7Os = f("Session", &idEcD, nil, &t4, ks, &eN7Os)
+var sPfql = s(&iPfql, &mPfql, nil, kT, &ePfql)
+var s8Gcl = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &e8Gcl)
+var sbyxU = f("Session", &idEcD, nil, &t4, ks, &ebyxU)
+var sWbxZ = f("ChallengeParameters", &i24Ni, &m24Ni, nil, kM, &eWbxZ)
+var sSLck = f("AuthenticationResult", &ilASq, &mlASq, nil, kT, &eSLck)
+var sXhFu = f("AvailableChallenges", &iNgAP, &mNgAP, nil, kL, &eXhFu)
+var s7B5e = s(&i7B5e, &m7B5e, nil, kT, &e7B5e)
+var sbXjG = f("UserPoolId", &ikTnu, nil, nil, ks, &ebXjG)
+var s9m72 = f("RestoreTimestamp", &irPZ3, nil, nil, kt, &e9m72)
+var s4UGw = s(&i4UGw, &m4UGw, nil, kT, &e4UGw)
+var spG2E = f("Restoration", &i3x2t, &m3x2t, nil, kT, &epG2E)
+var sAoMg = s(&iAoMg, &mAoMg, nil, kT, &eAoMg)
+var sLL70 = f("UserPoolId", &ikTnu, nil, nil, ks, &eLL70)
+var sglMl = f("NextToken", &iXFk3, nil, nil, ks, &eglMl)
+var s6WjJ = f("MaxResults", &idnTL, nil, nil, ki, &e6WjJ)
+var s7yBV = s(&i7yBV, &m7yBV, nil, kT, &e7yBV)
+var spMuo = f("NextToken", &iXFk3, nil, nil, ks, &epMuo)
+var sKAXm = f("CIMDPolicies", &idXrm, &mdXrm, nil, kL, &eKAXm)
+var sw2bP = s(&iw2bP, &mw2bP, nil, kT, &ew2bP)
+var sQAOB = f("UserPoolId", &ikTnu, nil, nil, ks, &eQAOB)
+var sItdK = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eItdK)
+var sTDY0 = f("NextToken", &iXFk3, nil, nil, ks, &eTDY0)
+var sJA7r = f("MaxResults", &idnTL, nil, nil, ki, &eJA7r)
+var sJo1B = s(&iJo1B, &mJo1B, nil, kT, &eJo1B)
+var sk5P9 = f("NextToken", &iXFk3, nil, nil, ks, &ek5P9)
+var snhKE = f("ClientMetadataURLs", &ijUAY, &mjUAY, nil, kL, &enhKE)
+var sOU9C = s(&iOU9C, &mOU9C, nil, kT, &eOU9C)
+var sij7X = f("AccessToken", &ink4Q, nil, &t4, ks, &eij7X)
+var sQpzs = f("Limit", &iV6J2, nil, nil, ki, &eQpzs)
+var s1Wgn = f("PaginationToken", &iEeW1, nil, nil, ks, &e1Wgn)
+var sUT2c = s(&iUT2c, &mUT2c, nil, kT, &eUT2c)
+var styKf = f("Devices", &ih6kQ, &mh6kQ, nil, kL, &etyKf)
+var syJ1s = f("PaginationToken", &iEeW1, nil, nil, ks, &eyJ1s)
+var slRfA = s(&ilRfA, &mlRfA, nil, kT, &elRfA)
+var sx3KJ = f("UserPoolId", &ikTnu, nil, nil, ks, &ex3KJ)
+var sYC1u = f("Limit", &iV6J2, nil, nil, ki, &eYC1u)
+var s7lZ6 = f("NextToken", &ih206, nil, nil, ks, &e7lZ6)
+var sER2J = s(&iER2J, &mER2J, nil, kT, &eER2J)
+var stXVM = f("Groups", &igtpM, &mgtpM, nil, kL, &etXVM)
+var snPxO = f("NextToken", &ih206, nil, nil, ks, &enPxO)
+var sa7cz = s(&ia7cz, &ma7cz, nil, kT, &ea7cz)
+var sfz3v = f("UserPoolId", &ikTnu, nil, nil, ks, &efz3v)
+var scUCJ = f("MaxResults", &iBoN8, nil, nil, ki, &ecUCJ)
+var sDBzs = f("NextToken", &iXFk3, nil, nil, ks, &eDBzs)
+var sJU3D = s(&iJU3D, &mJU3D, nil, kT, &eJU3D)
+var smEDJ = f("Providers", &itDja, &mtDja, nil, kL, &emEDJ)
+var sR4aJ = f("NextToken", &iXFk3, nil, nil, ks, &eR4aJ)
+var sMund = s(&iMund, &mMund, nil, kT, &eMund)
+var sqQbS = f("UserPoolId", &ikTnu, nil, nil, ks, &eqQbS)
+var sVyoS = f("NextToken", &iXFk3, nil, nil, ks, &eVyoS)
+var shemT = f("MaxResults", &idnTL, nil, nil, ki, &ehemT)
+var sQ4eu = s(&iQ4eu, &mQ4eu, nil, kT, &eQ4eu)
+var smxNW = f("Restorations", &in8M6, &mn8M6, nil, kL, &emxNW)
+var sac82 = f("NextToken", &iXFk3, nil, nil, ks, &eac82)
+var sDCeQ = s(&iDCeQ, &mDCeQ, nil, kT, &eDCeQ)
+var sH1Tf = f("UserPoolId", &ikTnu, nil, nil, ks, &eH1Tf)
+var sbqiM = f("MaxResults", &iHgkU, nil, nil, ki, &ebqiM)
+var samLd = f("NextToken", &iXFk3, nil, nil, ks, &eamLd)
+var sasxr = s(&iasxr, &masxr, nil, kT, &easxr)
+var sewdo = f("ResourceServers", &iOJ4j, &mOJ4j, nil, kL, &eewdo)
+var sTRQ3 = f("NextToken", &iXFk3, nil, nil, ks, &eTRQ3)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iUcDb, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &iLR9S, &mLR9S, nil, kM, &eXaSM)
+var sJSUY = s(&iJSUY, &mJSUY, nil, kT, &eJSUY)
+var sOdLc = f("UserPoolId", &ikTnu, nil, nil, ks, &eOdLc)
+var sq8rz = f("MaxResults", &ijTXs, nil, nil, ki, &eq8rz)
+var sxpcl = f("NextToken", &iJAOs, nil, nil, ks, &expcl)
+var sYuvo = s(&iYuvo, &mYuvo, nil, kT, &eYuvo)
+var sSHoa = f("Terms", &iTeY2, &mTeY2, nil, kL, &eSHoa)
+var sLeCi = f("NextToken", &iJAOs, nil, nil, ks, &eLeCi)
+var sdGND = s(&idGND, &mdGND, nil, kT, &edGND)
+var sVISs = f("UserPoolId", &ikTnu, nil, nil, ks, &eVISs)
+var sVNBQ = f("MaxResults", &idnTL, nil, nil, ki, &eVNBQ)
+var sNc89 = f("PaginationToken", &iXFk3, nil, nil, ks, &eNc89)
+var sGmmp = s(&iGmmp, &mGmmp, nil, kT, &eGmmp)
+var smJrp = f("UserImportJobs", &iVXt6, &mVXt6, nil, kL, &emJrp)
+var sQfAO = f("PaginationToken", &iXFk3, nil, nil, ks, &eQfAO)
+var szsqw = s(&izsqw, &mzsqw, nil, kT, &ezsqw)
+var sAxba = f("UserPoolId", &ikTnu, nil, nil, ks, &eAxba)
+var sVuBM = f("ClientId", &iFGOk, nil, &t4, ks, &eVuBM)
+var s3KHy = f("NextToken", &ih206, nil, nil, ks, &e3KHy)
+var snSfQ = s(&inSfQ, &mnSfQ, nil, kT, &enSfQ)
+var scXmX = f("ClientSecrets", &i3pZt, &m3pZt, nil, kL, &ecXmX)
+var sV9ZG = f("NextToken", &ih206, nil, nil, ks, &eV9ZG)
+var s2bq2 = s(&i2bq2, &m2bq2, nil, kT, &e2bq2)
+var sWR7p = f("UserPoolId", &ikTnu, nil, nil, ks, &eWR7p)
+var sC471 = f("MaxResults", &ixD74, nil, nil, ki, &eC471)
+var s7lVf = f("NextToken", &ih206, nil, nil, ks, &e7lVf)
+var snwmN = f("ClientType", &ilwd3, &mlwd3, nil, ke, &enwmN)
+var sodm9 = s(&iodm9, &modm9, nil, kT, &eodm9)
+var sHicl = f("UserPoolClients", &iCCHc, &mCCHc, nil, kL, &eHicl)
+var snHdA = f("NextToken", &ih206, nil, nil, ks, &enHdA)
+var sXBUC = s(&iXBUC, &mXBUC, nil, kT, &eXBUC)
+var sovJn = f("UserPoolId", &ikTnu, nil, nil, ks, &eovJn)
+var sOvNx = f("NextToken", &iXFk3, nil, nil, ks, &eOvNx)
+var sWEn8 = s(&iWEn8, &mWEn8, nil, kT, &eWEn8)
+var s4gtu = f("UserPoolReplicas", &iOwPi, &mOwPi, nil, kL, &e4gtu)
+var sPbOf = f("NextToken", &iXFk3, nil, nil, ks, &ePbOf)
+var sbjQj = s(&ibjQj, &mbjQj, nil, kT, &ebjQj)
+var shE12 = f("NextToken", &iXFk3, nil, nil, ks, &ehE12)
+var svhgA = f("MaxResults", &idnTL, nil, nil, ki, &evhgA)
+var s837V = s(&i837V, &m837V, nil, kT, &e837V)
+var sjEeV = f("UserPools", &ikxs4, &mkxs4, nil, kL, &ejEeV)
+var snJSR = f("NextToken", &iXFk3, nil, nil, ks, &enJSR)
+var shQ2M = s(&ihQ2M, &mhQ2M, nil, kT, &ehQ2M)
+var svWs0 = f("AccessToken", &ink4Q, nil, &t4, ks, &evWs0)
+var s8hpF = f("NextToken", &ih206, nil, nil, ks, &e8hpF)
+var s5RRG = s(&i5RRG, &m5RRG, nil, kT, &e5RRG)
+var sj8rV = f("Sessions", &iqbQg, &mqbQg, nil, kL, &ej8rV)
+var scWRh = f("NextToken", &ih206, nil, nil, ks, &ecWRh)
+var sRFa4 = s(&iRFa4, &mRFa4, nil, kT, &eRFa4)
+var sigkH = f("UserPoolId", &ikTnu, nil, nil, ks, &eigkH)
+var s3aLp = f("GroupName", &iahoJ, nil, nil, ks, &e3aLp)
+var sPeac = f("Limit", &iV6J2, nil, nil, ki, &ePeac)
+var sC9SQ = f("NextToken", &ih206, nil, nil, ks, &eC9SQ)
+var svcse = s(&ivcse, &mvcse, nil, kT, &evcse)
+var s1EIp = f("Users", &isGHN, &msGHN, nil, kL, &e1EIp)
+var s0umj = f("NextToken", &ih206, nil, nil, ks, &e0umj)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var sMGGK = f("UserPoolId", &ikTnu, nil, nil, ks, &eMGGK)
+var st9Tu = f("AttributesToGet", &ioLgB, &moLgB, nil, kL, &et9Tu)
+var sSGXy = f("Limit", &iV6J2, nil, nil, ki, &eSGXy)
+var stgIk = f("PaginationToken", &iEeW1, nil, nil, ks, &etgIk)
+var svk6O = f("Filter", &iWyzq, nil, nil, ks, &evk6O)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var sXsaM = f("Users", &isGHN, &msGHN, nil, kL, &eXsaM)
+var sF8Ya = f("PaginationToken", &iEeW1, nil, nil, ks, &eF8Ya)
+var s4AEh = s(&i4AEh, &m4AEh, nil, kT, &e4AEh)
+var sZjao = f("AccessToken", &ink4Q, nil, &t4, ks, &eZjao)
+var sQUKm = f("NextToken", &ih206, nil, nil, ks, &eQUKm)
+var sZosR = f("MaxResults", &ifV1s, nil, nil, ki, &eZosR)
+var sW4ek = s(&iW4ek, &mW4ek, nil, kT, &eW4ek)
+var s2MKe = f("Credentials", &i1V1t, &m1V1t, nil, kL, &e2MKe)
+var sZWwe = f("NextToken", &ih206, nil, nil, ks, &eZWwe)
+var sqQ5D = s(&iqQ5D, &mqQ5D, nil, kT, &eqQ5D)
+var s0RXn = f("ClientId", &iFGOk, nil, &t4, ks, &e0RXn)
+var sKqML = f("SecretHash", &i2pjH, nil, &t4, ks, &eKqML)
+var sWdQy = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &eWdQy)
+var sWTgq = f("Username", &iYqhq, nil, &t4, ks, &eWTgq)
+var sgiWB = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &egiWB)
+var sGyJq = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eGyJq)
+var syi0P = s(&iyi0P, &myi0P, nil, kT, &eyi0P)
+var srXFp = f("CodeDeliveryDetails", &iuAwi, &muAwi, nil, kT, &erXFp)
+var sJyAc = s(&iJyAc, &mJyAc, nil, kT, &eJyAc)
+var sDh6K = f("ClientId", &iFGOk, nil, &t4, ks, &eDh6K)
+var scsQJ = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &ecsQJ)
+var sEcs0 = f("Session", &idEcD, nil, &t4, ks, &eEcs0)
+var sNf7C = f("ChallengeResponses", &iZPst, &mZPst, &t4, kM, &eNf7C)
+var sRJRw = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &eRJRw)
+var sLFIa = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &eLFIa)
+var sl0b2 = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &el0b2)
+var sHyPw = s(&iHyPw, &mHyPw, nil, kT, &eHyPw)
+var sYHuo = f("ChallengeName", &itKaj, &mtKaj, nil, ke, &eYHuo)
+var sehVQ = f("Session", &idEcD, nil, &t4, ks, &eehVQ)
+var suKpg = f("ChallengeParameters", &i24Ni, &m24Ni, nil, kM, &euKpg)
+var s93ve = f("AuthenticationResult", &ilASq, &mlASq, nil, kT, &e93ve)
+var sgDba = f("AvailableChallenges", &iNgAP, &mNgAP, nil, kL, &egDba)
+var sK6hh = s(&iK6hh, &mK6hh, nil, kT, &eK6hh)
+var s2CAC = f("Token", &ink4Q, nil, &t4, ks, &e2CAC)
+var szn5I = f("ClientId", &iFGOk, nil, &t4, ks, &ezn5I)
+var sajIM = f("ClientSecret", &iC760, nil, &t4, ks, &eajIM)
+var sKuNe = f("RevokeAssociatedSessions", &i8ZPe, &m8ZPe, nil, ke, &eKuNe)
+var sno1q = s(&ino1q, nil, nil, kT, &eno1q)
+var sARcQ = s(&iARcQ, &mARcQ, nil, kT, &eARcQ)
+var sh7qU = f("AccessToken", &ink4Q, nil, &t4, ks, &eh7qU)
+var srXzQ = f("SessionId", &idKR4, nil, nil, ks, &erXzQ)
+var spRgB = f("RevokeAssociatedSessions", &i8ZPe, &m8ZPe, nil, ke, &epRgB)
+var sskO1 = s(&iskO1, nil, nil, kT, &eskO1)
+var s0mA4 = s(&i0mA4, &m0mA4, nil, kT, &e0mA4)
+var smPjm = f("UserPoolId", &ikTnu, nil, nil, ks, &emPjm)
+var sqUlx = f("LogConfigurations", &i0Jka, &m0Jka, nil, kL, &eqUlx)
+var s5jYK = s(&i5jYK, &m5jYK, nil, kT, &e5jYK)
+var sHBgL = f("LogDeliveryConfiguration", &isSur, &msSur, nil, kT, &eHBgL)
+var sgvu6 = s(&igvu6, &mgvu6, nil, kT, &egvu6)
+var sKw9H = f("UserPoolId", &ikTnu, nil, nil, ks, &eKw9H)
+var sqFWf = f("ClientId", &iFGOk, nil, &t4, ks, &eqFWf)
+var sZ38S = f("CompromisedCredentialsRiskConfiguration", &ibOtU, &mbOtU, nil, kT, &eZ38S)
+var su2bB = f("AccountTakeoverRiskConfiguration", &ijzjh, &mjzjh, nil, kT, &eu2bB)
+var sVZPV = f("RiskExceptionConfiguration", &iaRsS, &maRsS, nil, kT, &eVZPV)
+var sVCcX = s(&iVCcX, &mVCcX, nil, kT, &eVCcX)
+var sx95T = f("RiskConfiguration", &iyy9f, &myy9f, nil, kT, &ex95T)
+var sJyuN = s(&iJyuN, &mJyuN, nil, kT, &eJyuN)
+var sy2CA = f("UserPoolId", &ikTnu, nil, nil, ks, &ey2CA)
+var sS7rV = f("ClientId", &iFGOk, nil, &t4, ks, &eS7rV)
+var stG2H = f("CSS", &iPaMx, nil, nil, ks, &etG2H)
+var snEYg = f("ImageFile", &iJxea, nil, nil, kb, &enEYg)
+var sHJAv = s(&iHJAv, &mHJAv, nil, kT, &eHJAv)
+var s5pYT = f("UICustomization", &iEroS, &mEroS, nil, kT, &e5pYT)
+var s1vq6 = s(&i1vq6, &m1vq6, nil, kT, &e1vq6)
+var sIsaz = f("SMSMfaSettings", &ifMJi, &mfMJi, nil, kT, &eIsaz)
+var sSCQD = f("SoftwareTokenMfaSettings", &iBR97, &mBR97, nil, kT, &eSCQD)
+var sVRcN = f("EmailMfaSettings", &iTxMQ, &mTxMQ, nil, kT, &eVRcN)
+var sWoAF = f("WebAuthnMfaSettings", &i5xfb, &m5xfb, nil, kT, &eWoAF)
+var s4chE = f("AccessToken", &ink4Q, nil, &t4, ks, &e4chE)
+var sOM6P = s(&iOM6P, nil, nil, kT, &eOM6P)
+var sEbhV = s(&iEbhV, &mEbhV, nil, kT, &eEbhV)
+var sB0pN = f("UserPoolId", &ikTnu, nil, nil, ks, &eB0pN)
+var scPQ0 = f("ClientId", &iFGOk, nil, &t4, ks, &ecPQ0)
+var sDjpU = f("SSOSession", &i112j, &m112j, nil, kT, &eDjpU)
+var syBQo = s(&iyBQo, &myBQo, nil, kT, &eyBQo)
+var shP6I = f("UserPoolId", &ikTnu, nil, nil, ks, &ehP6I)
+var sPR42 = f("ClientId", &iFGOk, nil, &t4, ks, &ePR42)
+var sAtto = f("SSOSession", &i112j, &m112j, nil, kT, &eAtto)
+var sglRM = s(&iglRM, &mglRM, nil, kT, &eglRM)
+var sC3PH = f("UserPoolId", &ikTnu, nil, nil, ks, &eC3PH)
+var sPmHi = f("SmsMfaConfiguration", &iqSir, &mqSir, nil, kT, &ePmHi)
+var sE5MU = f("SoftwareTokenMfaConfiguration", &iltjP, &mltjP, nil, kT, &eE5MU)
+var svNAG = f("EmailMfaConfiguration", &iW4vW, &mW4vW, nil, kT, &evNAG)
+var stq62 = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &etq62)
+var sKLrb = f("WebAuthnConfiguration", &iSUPq, &mSUPq, nil, kT, &eKLrb)
+var sneTV = s(&ineTV, &mneTV, nil, kT, &eneTV)
+var skS6z = f("SmsMfaConfiguration", &iqSir, &mqSir, nil, kT, &ekS6z)
+var scqfE = f("SoftwareTokenMfaConfiguration", &iltjP, &mltjP, nil, kT, &ecqfE)
+var sEQFh = f("EmailMfaConfiguration", &iW4vW, &mW4vW, nil, kT, &eEQFh)
+var s3pkH = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &e3pkH)
+var sNuZW = f("WebAuthnConfiguration", &iSUPq, &mSUPq, nil, kT, &eNuZW)
+var sNe1b = s(&iNe1b, &mNe1b, nil, kT, &eNe1b)
+var sYf4m = f("UserPoolId", &ikTnu, nil, nil, ks, &eYf4m)
+var sH9hd = f("UserSessionTracking", &iRqPt, &mRqPt, nil, ke, &eH9hd)
+var sgJds = f("TokenSession", &iRCvX, &mRCvX, nil, kT, &egJds)
+var sxUST = s(&ixUST, &mxUST, nil, kT, &exUST)
+var sdygX = f("UserPoolId", &ikTnu, nil, nil, ks, &edygX)
+var sbMZM = f("UserSessionTracking", &iRqPt, &mRqPt, nil, ke, &ebMZM)
+var s5RbM = f("TokenSession", &iRCvX, &mRCvX, nil, kT, &e5RbM)
+var s9GNQ = s(&i9GNQ, &m9GNQ, nil, kT, &e9GNQ)
+var sP2ci = f("AccessToken", &ink4Q, nil, &t4, ks, &eP2ci)
+var sCoCT = f("MFAOptions", &i7Q2N, &m7Q2N, nil, kL, &eCoCT)
+var s6hzB = s(&i6hzB, nil, nil, kT, &e6hzB)
+var sx6Li = s(&ix6Li, &mx6Li, nil, kT, &ex6Li)
+var sqq2A = f("ClientId", &iFGOk, nil, &t4, ks, &eqq2A)
+var sEzr7 = f("SecretHash", &i2pjH, nil, &t4, ks, &eEzr7)
+var sLhHu = f("Username", &iYqhq, nil, &t4, ks, &eLhHu)
+var s7mtg = f("Password", &ig9XV, nil, &t4, ks, &e7mtg)
+var sPTLy = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &ePTLy)
+var sR95B = f("ValidationData", &iJrGN, &mJrGN, nil, kL, &eR95B)
+var sh0M7 = f("AnalyticsMetadata", &ilVzP, &mlVzP, nil, kT, &eh0M7)
+var swequ = f("UserContextData", &iQNRJ, &mQNRJ, &t4, kT, &ewequ)
+var sQzat = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eQzat)
+var s6ATx = s(&i6ATx, &m6ATx, nil, kT, &e6ATx)
+var sAItH = f("UserConfirmed", &i0Rrf, nil, nil, kz, &eAItH)
+var sBikF = f("CodeDeliveryDetails", &iuAwi, &muAwi, nil, kT, &eBikF)
+var sLN5Q = f("UserSub", &iJAOs, nil, nil, ks, &eLN5Q)
+var sIALj = f("Session", &idEcD, nil, &t4, ks, &eIALj)
+var stFYJ = s(&itFYJ, &mtFYJ, nil, kT, &etFYJ)
+var s7uEa = f("UserPoolId", &ikTnu, nil, nil, ks, &e7uEa)
+var sKkTG = f("RestoreId", &i4cdd, nil, nil, ks, &eKkTG)
+var s5lRh = s(&i5lRh, &m5lRh, nil, kT, &e5lRh)
+var ssJf9 = f("Restoration", &i3x2t, &m3x2t, nil, kT, &esJf9)
+var sAKwp = s(&iAKwp, &mAKwp, nil, kT, &eAKwp)
+var sje2v = f("UserPoolId", &ikTnu, nil, nil, ks, &eje2v)
+var sSFP9 = f("JobId", &i8e7M, nil, nil, ks, &eSFP9)
+var sPlEl = s(&iPlEl, &mPlEl, nil, kT, &ePlEl)
+var sfYng = f("UserImportJob", &inDJ2, &mnDJ2, nil, kT, &efYng)
+var syq1b = s(&iyq1b, &myq1b, nil, kT, &eyq1b)
+var s53SD = f("AccessToken", &ink4Q, nil, &t4, ks, &e53SD)
+var sOHK5 = s(&iOHK5, &mOHK5, nil, kT, &eOHK5)
+var su5zg = f("CredentialCreationOptions", &ioAB3, nil, nil, kd, &eu5zg)
+var sQ3HU = s(&iQ3HU, &mQ3HU, nil, kT, &eQ3HU)
+var sVZY1 = f("UserPoolId", &ikTnu, nil, nil, ks, &eVZY1)
+var sszSO = f("JobId", &i8e7M, nil, nil, ks, &eszSO)
+var slBsI = s(&ilBsI, &mlBsI, nil, kT, &elBsI)
+var smP6e = f("UserImportJob", &inDJ2, &mnDJ2, nil, kT, &emP6e)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iUcDb, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &iLR9S, &mLR9S, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iUcDb, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iNpCm, &mNpCm, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sBgHV = s(&iBgHV, &mBgHV, nil, kT, &eBgHV)
+var s0DIW = f("UserPoolId", &ikTnu, nil, nil, ks, &e0DIW)
+var srbdG = f("Username", &iYqhq, nil, &t4, ks, &erbdG)
+var sq578 = f("EventId", &ia4S7, nil, nil, ks, &eq578)
+var sfEAC = f("FeedbackToken", &ink4Q, nil, &t4, ks, &efEAC)
+var sTqXB = f("FeedbackValue", &iVaTj, &mVaTj, nil, ke, &eTqXB)
+var sLDPp = s(&iLDPp, nil, nil, kT, &eLDPp)
+var sVCC2 = s(&iVCC2, &mVCC2, nil, kT, &eVCC2)
+var sGgN6 = f("UserPoolId", &ikTnu, nil, nil, ks, &eGgN6)
+var sS5gx = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eS5gx)
+var syAyK = f("ClientId", &iFGOk, nil, &t4, ks, &eyAyK)
+var svTGl = f("PolicyName", &i8ylE, nil, nil, ks, &evTGl)
+var sKGaJ = f("CacheDuration", &iZW1N, nil, nil, ki, &eKGaJ)
+var sWwhe = f("URLPatterns", &i740j, &m740j, nil, kL, &eWwhe)
+var sGVQ3 = s(&iGVQ3, &mGVQ3, nil, kT, &eGVQ3)
+var sYBsJ = f("CIMDPolicy", &iaUvW, &maUvW, nil, kT, &eYBsJ)
+var sJ9D2 = s(&iJ9D2, &mJ9D2, nil, kT, &eJ9D2)
+var sN0zK = f("UserPoolId", &ikTnu, nil, nil, ks, &eN0zK)
+var sOVXB = f("CIMDPolicyId", &iNA4E, nil, nil, ks, &eOVXB)
+var sgMqe = f("URL", &iXaxD, nil, nil, ks, &egMqe)
+var sxPPs = f("Action", &iMR9C, &mMR9C, nil, ke, &exPPs)
+var s8F2X = s(&i8F2X, nil, nil, kT, &e8F2X)
+var sV5CH = s(&iV5CH, &mV5CH, nil, kT, &eV5CH)
+var sgf5Z = f("AccessToken", &ink4Q, nil, &t4, ks, &egf5Z)
+var sPAoH = f("DeviceKey", &iipgb, nil, nil, ks, &ePAoH)
+var s6n16 = f("DeviceRememberedStatus", &i7Cn4, &m7Cn4, nil, ke, &e6n16)
+var sishV = s(&iishV, nil, nil, kT, &eishV)
+var spjV1 = s(&ipjV1, &mpjV1, nil, kT, &epjV1)
+var srdWB = f("GroupName", &iahoJ, nil, nil, ks, &erdWB)
+var seanX = f("UserPoolId", &ikTnu, nil, nil, ks, &eeanX)
+var svWQg = f("Description", &iRQsW, nil, nil, ks, &evWQg)
+var syPZN = f("RoleArn", &iUcDb, nil, nil, ks, &eyPZN)
+var suo68 = f("Precedence", &iDiag, nil, nil, ki, &euo68)
+var sgBYo = s(&igBYo, &mgBYo, nil, kT, &egBYo)
+var s6k5S = f("Group", &icYXy, &mcYXy, nil, kT, &e6k5S)
+var sonVA = s(&ionVA, &monVA, nil, kT, &eonVA)
+var saFA4 = f("UserPoolId", &ikTnu, nil, nil, ks, &eaFA4)
+var s29sk = f("ProviderName", &i3j5m, nil, nil, ks, &e29sk)
+var sxkzP = f("ProviderDetails", &iG6WW, &mG6WW, nil, kM, &exkzP)
+var smIZS = f("AttributeMapping", &i9ubR, &m9ubR, nil, kM, &emIZS)
+var sYVME = f("IdpIdentifiers", &ikNFB, &mkNFB, nil, kL, &eYVME)
+var szimS = f("AcrMapping", &iUtVw, &mUtVw, nil, kM, &ezimS)
+var sDu4p = s(&iDu4p, &mDu4p, nil, kT, &eDu4p)
+var sLpQQ = f("IdentityProvider", &i0UrI, &m0UrI, nil, kT, &eLpQQ)
+var seRUt = s(&ieRUt, &meRUt, nil, kT, &eeRUt)
+var sQniU = f("UserPoolId", &ikTnu, nil, nil, ks, &eQniU)
+var srsI1 = f("ManagedLoginBrandingId", &iyUAH, nil, nil, ks, &ersI1)
+var st9pU = f("UseCognitoProvidedValues", &i0Rrf, nil, nil, kz, &et9pU)
+var sWdK3 = f("Settings", &ioAB3, nil, nil, kd, &eWdK3)
+var s1V7O = f("Assets", &ihn7w, &mhn7w, nil, kL, &e1V7O)
+var sK94r = s(&iK94r, &mK94r, nil, kT, &eK94r)
+var sk4iG = f("ManagedLoginBranding", &irwKn, &mrwKn, nil, kT, &ek4iG)
+var sz5lq = s(&iz5lq, &mz5lq, nil, kT, &ez5lq)
+var sM78l = f("LimitDefinition", &ihFhU, &mhFhU, nil, kT, &eM78l)
+var sqays = f("RequestedLimitValue", &iIuT7, nil, nil, ki, &eqays)
+var sD8i4 = s(&iD8i4, &mD8i4, nil, kT, &eD8i4)
+var s1bbZ = f("Limit", &i3TP0, &m3TP0, nil, kT, &e1bbZ)
+var sAuZV = s(&iAuZV, &mAuZV, nil, kT, &eAuZV)
+var seRh2 = f("UserPoolId", &ikTnu, nil, nil, ks, &eeRh2)
+var s8hAw = f("Identifier", &iRfyr, nil, nil, ks, &e8hAw)
+var sXtyz = f("Name", &iXaxj, nil, nil, ks, &eXtyz)
+var spEop = f("Scopes", &ixThS, &mxThS, nil, kL, &epEop)
+var se0R3 = s(&ie0R3, &me0R3, nil, kT, &ee0R3)
+var s5RUp = f("ResourceServer", &i3SS1, &m3SS1, nil, kT, &e5RUp)
+var swquZ = s(&iwquZ, &mwquZ, nil, kT, &ewquZ)
+var sP50v = f("TermsId", &i18x6, nil, nil, ks, &eP50v)
+var sBNJL = f("UserPoolId", &ikTnu, nil, nil, ks, &eBNJL)
+var s3aCi = f("TermsName", &iq4O1, nil, nil, ks, &e3aCi)
+var sWHix = f("TermsSource", &inu5R, &mnu5R, nil, ke, &eWHix)
+var saDba = f("Enforcement", &iphic, &mphic, nil, ke, &eaDba)
+var su9mn = f("Links", &iO3Fu, &mO3Fu, nil, kM, &eu9mn)
+var suchC = s(&iuchC, &muchC, nil, kT, &euchC)
+var seKlj = f("Terms", &i8aaY, &m8aaY, nil, kT, &eeKlj)
+var s3hSR = s(&i3hSR, &m3hSR, nil, kT, &e3hSR)
+var sHnzr = f("UserAttributes", &iJrGN, &mJrGN, nil, kL, &eHnzr)
+var smXef = f("AccessToken", &ink4Q, nil, &t4, ks, &emXef)
+var sFzQc = f("ClientMetadata", &ihnd6, &mhnd6, nil, kM, &eFzQc)
+var sWvbp = s(&iWvbp, &mWvbp, nil, kT, &eWvbp)
+var sswl5 = f("CodeDeliveryDetailsList", &i01TD, &m01TD, nil, kL, &eswl5)
+var sKsr3 = s(&iKsr3, &mKsr3, nil, kT, &eKsr3)
+var sBNct = f("UserPoolId", &ikTnu, nil, nil, ks, &eBNct)
+var sZfe8 = f("ClientId", &iFGOk, nil, &t4, ks, &eZfe8)
+var s66pu = f("ClientName", &iydGr, nil, nil, ks, &e66pu)
+var sh1Du = f("RefreshTokenValidity", &ipynt, nil, nil, ki, &eh1Du)
+var sMiA5 = f("AccessTokenValidity", &isujK, nil, nil, ki, &eMiA5)
+var sUtVS = f("IdTokenValidity", &ixFy4, nil, nil, ki, &eUtVS)
+var sP6eA = f("TokenValidityUnits", &iX8IP, &mX8IP, nil, kT, &eP6eA)
+var sFhtK = f("ReadAttributes", &itG4k, &mtG4k, nil, kL, &eFhtK)
+var svEFS = f("WriteAttributes", &itG4k, &mtG4k, nil, kL, &evEFS)
+var szLnK = f("ExplicitAuthFlows", &i4zSm, &m4zSm, nil, kL, &ezLnK)
+var sbxDQ = f("SupportedIdentityProviders", &ia3tE, &ma3tE, nil, kL, &ebxDQ)
+var s1YWk = f("CallbackURLs", &i2IRb, &m2IRb, nil, kL, &e1YWk)
+var s46q3 = f("LogoutURLs", &i5fhe, &m5fhe, nil, kL, &e46q3)
+var sAQjb = f("DefaultRedirectURI", &iVcMU, nil, nil, ks, &eAQjb)
+var sSZxP = f("AllowedOAuthFlows", &iIUQU, &mIUQU, nil, kL, &eSZxP)
+var s6Jkz = f("AllowedOAuthScopes", &iQTih, &mQTih, nil, kL, &e6Jkz)
+var s3x4U = f("AllowedOAuthFlowsUserPoolClient", &i0Rrf, nil, nil, kz, &e3x4U)
+var sO8ST = f("AnalyticsConfiguration", &ilxoY, &mlxoY, nil, kT, &eO8ST)
+var sVgT5 = f("PreventUserExistenceErrors", &iThRf, &mThRf, nil, ke, &eVgT5)
+var sRv6q = f("EnableTokenRevocation", &iBgwv, nil, nil, kz, &eRv6q)
+var s0pbD = f("EnablePropagateAdditionalUserContextData", &iBgwv, nil, nil, kz, &e0pbD)
+var skIob = f("AuthSessionValidity", &irX8X, nil, nil, ki, &ekIob)
+var sRUG3 = f("RefreshTokenRotation", &iSuTL, &mSuTL, nil, kT, &eRUG3)
+var stPpP = f("PublishSecretsInAWSSecretsManager", &iBgwv, nil, nil, kz, &etPpP)
+var sp7s6 = s(&ip7s6, &mp7s6, nil, kT, &ep7s6)
+var syGGv = f("UserPoolClient", &iwzsM, &mwzsM, nil, kT, &eyGGv)
+var sUFKO = s(&iUFKO, &mUFKO, nil, kT, &eUFKO)
+var sgE4x = f("Domain", &iC52C, nil, nil, ks, &egE4x)
+var sj4Ta = f("UserPoolId", &ikTnu, nil, nil, ks, &ej4Ta)
+var svZGU = f("ManagedLoginVersion", &ig2lF, nil, nil, ki, &evZGU)
+var sr3mq = f("CustomDomainConfig", &i3Iug, &m3Iug, nil, kT, &er3mq)
+var s4SI2 = f("Routing", &ikldz, &mkldz, nil, kT, &e4SI2)
+var sJYK9 = s(&iJYK9, &mJYK9, nil, kT, &eJYK9)
+var saMdt = f("ManagedLoginVersion", &ig2lF, nil, nil, ki, &eaMdt)
+var slSL1 = f("CloudFrontDomain", &iC52C, nil, nil, ks, &elSL1)
+var s0LP3 = f("Routing", &ikldz, &mkldz, nil, kT, &e0LP3)
+var sAZgP = s(&iAZgP, &mAZgP, nil, kT, &eAZgP)
+var s62dY = f("UserPoolId", &ikTnu, nil, nil, ks, &e62dY)
+var s0gSD = f("Policies", &isdPi, &msdPi, nil, kT, &e0gSD)
+var sJOz7 = f("DeletionProtection", &ij3EN, &mj3EN, nil, ke, &eJOz7)
+var s6QC7 = f("LambdaConfig", &i4uVY, &m4uVY, nil, kT, &e6QC7)
+var sqnDn = f("AutoVerifiedAttributes", &iErP5, &mErP5, nil, kL, &eqnDn)
+var s7kdg = f("SmsVerificationMessage", &iG7PM, nil, nil, ks, &e7kdg)
+var sO2UW = f("EmailVerificationMessage", &ixFII, nil, nil, ks, &eO2UW)
+var sQbeq = f("EmailVerificationSubject", &iZz94, nil, nil, ks, &eQbeq)
+var sltx8 = f("VerificationMessageTemplate", &ikotk, &mkotk, nil, kT, &eltx8)
+var sON6v = f("SmsAuthenticationMessage", &iG7PM, nil, nil, ks, &eON6v)
+var sSGL2 = f("UserAttributeUpdateSettings", &iOEWO, &mOEWO, nil, kT, &eSGL2)
+var sNGiz = f("MfaConfiguration", &iGCC4, &mGCC4, nil, ke, &eNGiz)
+var sgqMb = f("DeviceConfiguration", &iDprl, &mDprl, nil, kT, &egqMb)
+var swGSR = f("EmailConfiguration", &i3n8U, &m3n8U, nil, kT, &ewGSR)
+var s8iJW = f("SmsConfiguration", &iacZr, &macZr, nil, kT, &e8iJW)
+var scAEo = f("UserPoolTags", &iLR9S, &mLR9S, nil, kM, &ecAEo)
+var s7aWO = f("AdminCreateUserConfig", &ifrfE, &mfrfE, nil, kT, &e7aWO)
+var surOM = f("UserPoolAddOns", &inDBy, &mnDBy, nil, kT, &eurOM)
+var sZZ2v = f("DcrConfiguration", &iauep, &mauep, nil, kT, &eZZ2v)
+var sxWat = f("AccountRecoverySetting", &iaC7k, &maC7k, nil, kT, &exWat)
+var sgygK = f("PoolName", &i0Dvx, nil, nil, ks, &egygK)
+var s5SER = f("UserPoolTier", &iU1Zc, &mU1Zc, nil, ke, &e5SER)
+var si0Pv = f("KeyConfiguration", &ihQIS, &mhQIS, nil, kT, &ei0Pv)
+var s8DhP = f("IssuerConfiguration", &iocbN, &mocbN, nil, kT, &e8DhP)
+var sCCcd = f("AcrConfiguration", &iXxMq, &mXxMq, nil, kM, &eCCcd)
+var sFldn = s(&iFldn, nil, nil, kT, &eFldn)
+var sfm8p = s(&ifm8p, &mfm8p, nil, kT, &efm8p)
+var sKEDT = f("UserPoolId", &ikTnu, nil, nil, ks, &eKEDT)
+var sUkiC = f("RegionName", &iyakJ, nil, nil, ks, &eUkiC)
+var sXKZA = f("Status", &iZFPH, &mZFPH, nil, ke, &eXKZA)
+var s29Sv = s(&i29Sv, &m29Sv, nil, kT, &e29Sv)
+var sFXkS = f("UserPoolReplica", &i3eAT, &m3eAT, nil, kT, &eFXkS)
+var s6tOQ = s(&i6tOQ, &m6tOQ, nil, kT, &e6tOQ)
+var sjI6p = f("AccessToken", &ink4Q, nil, &t4, ks, &ejI6p)
+var smQQg = f("Session", &idEcD, nil, &t4, ks, &emQQg)
+var sMVih = f("UserCode", &it7fZ, nil, &t4, ks, &eMVih)
+var sxpTy = f("FriendlyDeviceName", &iJAOs, nil, nil, ks, &expTy)
+var s1jn7 = s(&i1jn7, &m1jn7, nil, kT, &e1jn7)
+var swqCB = f("Status", &iLOyP, &mLOyP, nil, ke, &ewqCB)
+var sgySS = f("Session", &idEcD, nil, &t4, ks, &egySS)
+var s4Hu4 = s(&i4Hu4, &m4Hu4, nil, kT, &e4Hu4)
+var sITyS = f("AccessToken", &ink4Q, nil, &t4, ks, &eITyS)
+var sYvmW = f("AttributeName", &izkes, nil, nil, ks, &eYvmW)
+var sD8sW = f("Code", &iNI1G, nil, nil, ks, &eD8sW)
+var svun8 = s(&ivun8, nil, nil, kT, &evun8)
+
+var AddCustomAttributes = &sY50l
+
+var AddUserPoolClientSecret = &sWy75
+
+var AdminAddUserToGroup = &svLPQ
+
+var AdminConfirmSignUp = &svfrO
+
+var AdminCreateUser = &ss5tX
+
+var AdminDeleteSoftwareToken = &s596G
+
+var AdminDeleteUser = &s2fOS
+
+var AdminDeleteUserAttributes = &sbBr8
+
+var AdminDisableProviderForUser = &srdE2
+
+var AdminDisableUser = &s3jKO
+
+var AdminEnableUser = &sImGA
+
+var AdminForgetDevice = &sn254
+
+var AdminGetDevice = &sazmW
+
+var AdminGetUser = &sx7Xf
+
+var AdminGetUserAuthFactors = &sXb7h
+
+var AdminInitiateAuth = &sKMag
+
+var AdminLinkProviderForUser = &sePsk
+
+var AdminListDevices = &sXfAb
+
+var AdminListGroupsForUser = &sd3Tp
+
+var AdminListUserAuthEvents = &s4wCt
+
+var AdminListUserSessions = &s7WAR
+
+var AdminRemoveUserFromGroup = &sOtHI
+
+var AdminResetUserPassword = &siC4n
+
+var AdminRespondToAuthChallenge = &sAiYk
+
+var AdminRevokeUserSession = &swSRU
+
+var AdminSetUserMFAPreference = &sla2h
+
+var AdminSetUserPassword = &s7Re9
+
+var AdminSetUserSettings = &sEiam
+
+var AdminUpdateAuthEventFeedback = &se9dm
+
+var AdminUpdateDeviceStatus = &sj0Bo
+
+var AdminUpdateUserAttributes = &sgcJw
+
+var AdminUserGlobalSignOut = &sWRc8
+
+var AssociateSoftwareToken = &szZhV
+
+var CancelPointInTimeRecovery = &sJDoW
+
+var ChangePassword = &sXbdS
+
+var CompleteWebAuthnRegistration = &sAshJ
+
+var ConfirmDevice = &sJg5L
+
+var ConfirmForgotPassword = &sMuRt
+
+var ConfirmSignUp = &sLhoO
+
+var CreateCIMDPolicy = &sWMDQ
+
+var CreateGroup = &sPU5s
+
+var CreateIdentityProvider = &sNaPv
+
+var CreateManagedLoginBranding = &sHG88
+
+var CreateResourceServer = &sv2Sz
+
+var CreateTerms = &sbW9j
+
+var CreateUserImportJob = &sZxzS
+
+var CreateUserPool = &sjneG
+
+var CreateUserPoolClient = &ssQEu
+
+var CreateUserPoolDomain = &sC5K0
+
+var CreateUserPoolReplica = &s7gT2
+
+var DeleteCIMDPolicy = &sv2ON
+
+var DeleteGroup = &sbPfK
+
+var DeleteIdentityProvider = &sUyFS
+
+var DeleteManagedLoginBranding = &sb8Ap
+
+var DeleteResourceServer = &sYuPU
+
+var DeleteTerms = &sOgtG
+
+var DeleteUser = &sP3Ut
+
+var DeleteUserAttributes = &sqEPC
+
+var DeleteUserPool = &s5YAG
+
+var DeleteUserPoolClient = &svdM2
+
+var DeleteUserPoolClientSecret = &sCKsB
+
+var DeleteUserPoolDomain = &sk8h5
+
+var DeleteUserPoolReplica = &sa5Bq
+
+var DeleteWebAuthnCredential = &sgWot
+
+var DescribeCIMDPolicy = &sr26X
+
+var DescribeIdentityProvider = &szEiu
+
+var DescribeManagedLoginBranding = &sagLJ
+
+var DescribeManagedLoginBrandingByClient = &scEBE
+
+var DescribePointInTimeRecovery = &sJg9a
+
+var DescribeResourceServer = &sIbvX
+
+var DescribeRiskConfiguration = &s5LM0
+
+var DescribeTerms = &sLBbP
+
+var DescribeTermsByClient = &sO20Y
+
+var DescribeUserImportJob = &stnWo
+
+var DescribeUserPool = &sLg0x
+
+var DescribeUserPoolClient = &shchC
+
+var DescribeUserPoolDomain = &sSA0V
+
+var ForgetDevice = &su0aO
+
+var ForgotPassword = &sZDJd
+
+var GetClientToken = &sgKYx
+
+var GetCSVHeader = &szaGD
+
+var GetDerivedToken = &s8ujJ
+
+var GetDevice = &seegu
+
+var GetGroup = &sd5st
+
+var GetIdentityProviderByIdentifier = &sjBz2
+
+var GetLogDeliveryConfiguration = &sgxxB
+
+var GetProvisionedLimit = &sup8B
+
+var GetSigningCertificate = &s86FC
+
+var GetTokensFromRefreshToken = &sC0G2
+
+var GetUICustomization = &sKPbg
+
+var GetUser = &sTZxp
+
+var GetUserAttributeVerificationCode = &sV5yh
+
+var GetUserAuthFactors = &sHXsM
+
+var GetUserPoolClientSessionConfiguration = &szemI
+
+var GetUserPoolMfaConfig = &sHj7X
+
+var GetUserPoolSessionConfiguration = &spU08
+
+var GlobalSignOut = &sdff2
+
+var InitiateAuth = &sqPrh
+
+var InitiatePointInTimeRecovery = &s9cLG
+
+var ListCIMDPolicies = &spVeO
+
+var ListClientMetadataURLs = &sCacO
+
+var ListDevices = &snkyP
+
+var ListGroups = &sS8kT
+
+var ListIdentityProviders = &sHsCh
+
+var ListPointInTimeRecoveries = &s9w64
+
+var ListResourceServers = &sF5RW
+
+var ListTagsForResource = &sM9Sf
+
+var ListTerms = &sLQ85
+
+var ListUserImportJobs = &sbkhD
+
+var ListUserPoolClients = &sq7im
+
+var ListUserPoolClientSecrets = &sfcrN
+
+var ListUserPoolReplicas = &spP0p
+
+var ListUserPools = &sxkPr
+
+var ListUsers = &sTUME
+
+var ListUserSessions = &saST2
+
+var ListUsersInGroup = &s8cBJ
+
+var ListWebAuthnCredentials = &sfehB
+
+var ResendConfirmationCode = &soSEQ
+
+var RespondToAuthChallenge = &sqaAW
+
+var RevokeToken = &sNhgl
+
+var RevokeUserSession = &skKiT
+
+var SetLogDeliveryConfiguration = &seiGo
+
+var SetRiskConfiguration = &st320
+
+var SetUICustomization = &sGRyw
+
+var SetUserMFAPreference = &sm7IU
+
+var SetUserPoolClientSessionConfiguration = &s98DC
+
+var SetUserPoolMfaConfig = &segCo
+
+var SetUserPoolSessionConfiguration = &sgiRz
+
+var SetUserSettings = &sboJn
+
+var SignUp = &s1yVf
+
+var StartPointInTimeRecovery = &sPAcF
+
+var StartUserImportJob = &svFnb
+
+var StartWebAuthnRegistration = &sswG1
+
+var StopUserImportJob = &suStM
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAuthEventFeedback = &s437Q
+
+var UpdateCIMDPolicy = &syEXT
+
+var UpdateClientMetadataURLState = &sz7tN
+
+var UpdateDeviceStatus = &sRgOl
+
+var UpdateGroup = &sn7Qa
+
+var UpdateIdentityProvider = &sOSV1
+
+var UpdateManagedLoginBranding = &szXOw
+
+var UpdateProvisionedLimit = &s0GVg
+
+var UpdateResourceServer = &sBKTB
+
+var UpdateTerms = &slNWH
+
+var UpdateUserAttributes = &sKkk3
+
+var UpdateUserPool = &sgu4r
+
+var UpdateUserPoolClient = &sRzAw
+
+var UpdateUserPoolDomain = &seKjC
+
+var UpdateUserPoolReplica = &sMxuy
+
+var VerifySoftwareToken = &sGOEj
+
+var VerifyUserAttribute = &srzrH
+
+var _AWSCognitoIdentityProviderService = &s8MDD
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccessTokenValidityType = &ssujK
+
+var AccountRecoverySettingType = &saC7k
+var AccountRecoverySettingType_RecoveryMechanisms = &s4c9v
+
+var _AccountTakeoverActionNotifyType = &smjx7
+
+var AccountTakeoverActionsType = &sxat4
+var AccountTakeoverActionsType_LowAction = &sJzLS
+var AccountTakeoverActionsType_MediumAction = &sJR7k
+var AccountTakeoverActionsType_HighAction = &sL2In
+
+var AccountTakeoverActionType = &s0DDT
+var AccountTakeoverActionType_Notify = &s3zuG
+var AccountTakeoverActionType_EventAction = &sBn4I
+
+var AccountTakeoverEventActionType = &s0n6R
+var AccountTakeoverEventActionType_BLOCK = &sCprY
+var AccountTakeoverEventActionType_MFA_IF_CONFIGURED = &scnT8
+var AccountTakeoverEventActionType_MFA_REQUIRED = &s5DeM
+var AccountTakeoverEventActionType_NO_ACTION = &syAHr
+
+var AccountTakeoverRiskConfigurationType = &sjzjh
+var AccountTakeoverRiskConfigurationType_NotifyConfiguration = &sSgtZ
+var AccountTakeoverRiskConfigurationType_Actions = &shUYF
+
+var _AcrConfigurationType = &sXxMq
+var _AcrConfigurationType_key = &sxkLk
+var _AcrConfigurationType_value = &sgCnp
+
+var AcrLevelConfigType = &sPFJq
+var AcrLevelConfigType_AcrValue = &sqFNJ
+
+var _AcrLevelKeyType = &sVpzy
+
+var _AcrMappingKeyType = &sewcn
+
+var _AcrMappingType = &sUtVw
+var _AcrMappingType_key = &s5YEX
+var _AcrMappingType_value = &s0ETI
+
+var _AcrValueType = &sQxKl
+
+var AdminCreateUserConfigType = &sfrfE
+var AdminCreateUserConfigType_AllowAdminCreateUserOnly = &sZiZs
+var AdminCreateUserConfigType_UnusedAccountValidityDays = &skaHj
+var AdminCreateUserConfigType_InviteMessageTemplate = &s82Q9
+
+var _AdminCreateUserUnusedAccountValidityDaysType = &sgSLN
+
+var AdvancedSecurityAdditionalFlowsType = &smc1Y
+var AdvancedSecurityAdditionalFlowsType_CustomAuthMode = &sIhaw
+
+var AdvancedSecurityEnabledModeType = &sKaWm
+var AdvancedSecurityEnabledModeType_AUDIT = &sQH34
+var AdvancedSecurityEnabledModeType_ENFORCED = &sH6mJ
+
+var AdvancedSecurityModeType = &sqA2S
+var AdvancedSecurityModeType_OFF = &sIjZG
+var AdvancedSecurityModeType_AUDIT = &sdk4I
+var AdvancedSecurityModeType_ENFORCED = &sqA0S
+
+var _AliasAttributesListType = &sipjM
+var _AliasAttributesListType_member = &s7UJ0
+
+var AliasAttributeType = &sRhJY
+var AliasAttributeType_PHONE_NUMBER = &s2H91
+var AliasAttributeType_EMAIL = &syTqX
+var AliasAttributeType_PREFERRED_USERNAME = &slj96
+
+var AliasExistsException = &sybsy
+var AliasExistsException_message = &seWXy
+
+var _AllowedFirstAuthFactorsListType = &shXBM
+var _AllowedFirstAuthFactorsListType_member = &sXS2U
+
+var AnalyticsConfigurationType = &slxoY
+var AnalyticsConfigurationType_ApplicationId = &svCGa
+var AnalyticsConfigurationType_ApplicationArn = &sndwA
+var AnalyticsConfigurationType_RoleArn = &sp7IB
+var AnalyticsConfigurationType_ExternalId = &sfhs6
+var AnalyticsConfigurationType_UserDataShared = &sJZ6s
+
+var AnalyticsMetadataType = &slVzP
+var AnalyticsMetadataType_AnalyticsEndpointId = &s7QwI
+
+var _ArnType = &sUcDb
+
+var _AssetBytesType = &skwOY
+
+var AssetCategoryType = &sK5rb
+var AssetCategoryType_FAVICON_ICO = &s6Fgs
+var AssetCategoryType_FAVICON_SVG = &sSUJj
+var AssetCategoryType_EMAIL_GRAPHIC = &sFiom
+var AssetCategoryType_SMS_GRAPHIC = &sDvvm
+var AssetCategoryType_AUTH_APP_GRAPHIC = &sBaWr
+var AssetCategoryType_PASSWORD_GRAPHIC = &sHWx6
+var AssetCategoryType_PASSKEY_GRAPHIC = &sZqQ7
+var AssetCategoryType_PAGE_HEADER_LOGO = &s4W05
+var AssetCategoryType_PAGE_HEADER_BACKGROUND = &shhQ3
+var AssetCategoryType_PAGE_FOOTER_LOGO = &sOHVk
+var AssetCategoryType_PAGE_FOOTER_BACKGROUND = &s55Ze
+var AssetCategoryType_PAGE_BACKGROUND = &sxYUT
+var AssetCategoryType_FORM_BACKGROUND = &sOrmI
+var AssetCategoryType_FORM_LOGO = &s2Qa8
+var AssetCategoryType_IDP_BUTTON_ICON = &s4KqN
+
+var AssetExtensionType = &sD9Uv
+var AssetExtensionType_ICO = &sCcCb
+var AssetExtensionType_JPEG = &s9k5S
+var AssetExtensionType_PNG = &ssQwh
+var AssetExtensionType_SVG = &sDbQs
+var AssetExtensionType_WEBP = &sNCGb
+
+var _AssetListType = &shn7w
+var _AssetListType_member = &sAnLa
+
+var AssetType = &sTzbP
+var AssetType_Category = &sSglv
+var AssetType_ColorMode = &sxOkP
+var AssetType_Extension = &sEpvy
+var AssetType_Bytes = &szIae
+var AssetType_ResourceId = &sDVWw
+
+var AttributeDataType = &sGUWV
+var AttributeDataType_STRING = &sEKmK
+var AttributeDataType_NUMBER = &sLtw8
+var AttributeDataType_DATETIME = &sUwaK
+var AttributeDataType_BOOLEAN = &stRLf
+
+var _AttributeListType = &sJrGN
+var _AttributeListType_member = &sUVGf
+
+var _AttributeMappingKeyType = &s6XmU
+
+var _AttributeMappingType = &s9ubR
+var _AttributeMappingType_key = &sqAyl
+var _AttributeMappingType_value = &shVJx
+
+var _AttributeNameListType = &sH9h4
+var _AttributeNameListType_member = &s5jzo
+
+var _AttributeNameType = &szkes
+
+var _AttributesRequireVerificationBeforeUpdateType = &s7y4m
+var _AttributesRequireVerificationBeforeUpdateType_member = &sfBuJ
+
+var AttributeType = &sOgqL
+var AttributeType_Name = &sB59b
+var AttributeType_Value = &s20ku
+
+var _AttributeValueType = &sV2iP
+
+var _AudienceListType = &sGmmZ
+var _AudienceListType_member = &stwI8
+
+var _AudienceType = &s37JT
+
+var AuthenticationResultType = &slASq
+var AuthenticationResultType_AccessToken = &sasSL
+var AuthenticationResultType_ExpiresIn = &sp9no
+var AuthenticationResultType_TokenType = &s6Mt3
+var AuthenticationResultType_RefreshToken = &sL7RR
+var AuthenticationResultType_IdToken = &sdOjL
+var AuthenticationResultType_NewDeviceMetadata = &sRJX4
+
+var _AuthEventsType = &sji3l
+var _AuthEventsType_member = &sbSZs
+
+var AuthEventType = &sX9lB
+var AuthEventType_EventId = &sXYQ7
+var AuthEventType_EventType = &srGSk
+var AuthEventType_CreationDate = &sZpMr
+var AuthEventType_EventResponse = &sOPbK
+var AuthEventType_EventRisk = &sg6xf
+var AuthEventType_ChallengeResponses = &sc35u
+var AuthEventType_EventContextData = &sCYTh
+var AuthEventType_EventFeedback = &sBgpx
+
+var AuthFactorType = &sqYXl
+var AuthFactorType_PASSWORD = &sJBU5
+var AuthFactorType_EMAIL_OTP = &sZJJQ
+var AuthFactorType_SMS_OTP = &sEDpW
+var AuthFactorType_WEB_AUTHN = &sRdkS
+var AuthFactorType_SOFTWARE_TOKEN = &sq1KH
+
+var AuthFlowType = &sEbL9
+var AuthFlowType_USER_SRP_AUTH = &sfeo6
+var AuthFlowType_REFRESH_TOKEN_AUTH = &suLni
+var AuthFlowType_REFRESH_TOKEN = &sg2Iu
+var AuthFlowType_CUSTOM_AUTH = &sSLGx
+var AuthFlowType_ADMIN_NO_SRP_AUTH = &sSxGv
+var AuthFlowType_USER_PASSWORD_AUTH = &smah5
+var AuthFlowType_ADMIN_USER_PASSWORD_AUTH = &sIa2Q
+var AuthFlowType_USER_AUTH = &sUrd0
+
+var _AuthParametersType = &s77qG
+var _AuthParametersType_key = &s5qxn
+var _AuthParametersType_value = &st9LS
+
+var _AuthSessionValidityType = &srX8X
+
+var _AvailableChallengeListType = &sNgAP
+var _AvailableChallengeListType_member = &s4qky
+
+var _AWSAccountIdType = &sTB5D
+
+var _BlockedIPRangeListType = &sECb2
+var _BlockedIPRangeListType_member = &szsK1
+
+var _BooleanType = &s0Rrf
+
+var CachedCIMDURLDoesNotExistException = &sxG2l
+var CachedCIMDURLDoesNotExistException_message = &scn9v
+
+var _CacheDurationType = &sZW1N
+
+var _CallbackURLsListType = &s2IRb
+var _CallbackURLsListType_member = &sRRdo
+
+var ChallengeName = &suaIW
+var ChallengeName_Password = &sL17t
+var ChallengeName_Mfa = &sHwaJ
+
+var ChallengeNameType = &stKaj
+var ChallengeNameType_SMS_MFA = &sWgjr
+var ChallengeNameType_EMAIL_OTP = &sC1Q8
+var ChallengeNameType_SOFTWARE_TOKEN_MFA = &sOTDf
+var ChallengeNameType_SELECT_MFA_TYPE = &sDyoo
+var ChallengeNameType_MFA_SETUP = &sQJ8M
+var ChallengeNameType_PASSWORD_VERIFIER = &swlfq
+var ChallengeNameType_CUSTOM_CHALLENGE = &s2nwq
+var ChallengeNameType_SELECT_CHALLENGE = &slQ8d
+var ChallengeNameType_DEVICE_SRP_AUTH = &sp6oV
+var ChallengeNameType_DEVICE_PASSWORD_VERIFIER = &sf1uP
+var ChallengeNameType_ADMIN_NO_SRP_AUTH = &sb5VN
+var ChallengeNameType_NEW_PASSWORD_REQUIRED = &s2baA
+var ChallengeNameType_SMS_OTP = &sC3m3
+var ChallengeNameType_PASSWORD = &sGsWV
+var ChallengeNameType_WEB_AUTHN = &sLHQV
+var ChallengeNameType_PASSWORD_SRP = &spRlO
+
+var _ChallengeParametersType = &s24Ni
+var _ChallengeParametersType_key = &sYr57
+var _ChallengeParametersType_value = &sC1jB
+
+var ChallengeResponse = &sY7t2
+var ChallengeResponse_Success = &sCdfO
+var ChallengeResponse_Failure = &sXNoy
+
+var _ChallengeResponseListType = &sktN2
+var _ChallengeResponseListType_member = &shDqE
+
+var _ChallengeResponsesType = &sZPst
+var _ChallengeResponsesType_key = &sgT8y
+var _ChallengeResponsesType_value = &sxdXP
+
+var ChallengeResponseType = &sB4AD
+var ChallengeResponseType_ChallengeName = &s4OGP
+var ChallengeResponseType_ChallengeResponse = &s2kdP
+
+var CIMDCacheActionType = &sMR9C
+var CIMDCacheActionType_REFRESH = &szpQF
+var CIMDCacheActionType_INVALIDATE = &svlGu
+
+var _CIMDPolicyIdType = &sNA4E
+
+var _CIMDPolicyNameType = &s8ylE
+
+var _CIMDPolicySummaryListType = &sdXrm
+var _CIMDPolicySummaryListType_member = &sw0bL
+
+var CIMDPolicySummaryType = &szXAB
+var CIMDPolicySummaryType_CIMDPolicyId = &sYUsE
+var CIMDPolicySummaryType_ClientId = &s8X6S
+var CIMDPolicySummaryType_PolicyName = &sX5Cp
+var CIMDPolicySummaryType_CacheDuration = &s2z4f
+var CIMDPolicySummaryType_CreationDate = &srLxQ
+var CIMDPolicySummaryType_LastModifiedDate = &sWvBc
+
+var CIMDPolicyType = &saUvW
+var CIMDPolicyType_UserPoolId = &spF8P
+var CIMDPolicyType_CIMDPolicyId = &sIdGm
+var CIMDPolicyType_ClientId = &s2zhM
+var CIMDPolicyType_PolicyName = &sPLBB
+var CIMDPolicyType_CacheDuration = &sbn6O
+var CIMDPolicyType_URLPatterns = &sH8CC
+var CIMDPolicyType_CreationDate = &ssOUT
+var CIMDPolicyType_LastModifiedDate = &s61ar
+
+var ClientAuthenticationResultType = &spDUB
+var ClientAuthenticationResultType_AccessToken = &sFkjK
+var ClientAuthenticationResultType_ExpiresIn = &sikz3
+var ClientAuthenticationResultType_TokenType = &sTpUa
+
+var _ClientIdType = &sFGOk
+
+var _ClientMetadataType = &shnd6
+var _ClientMetadataType_key = &sfdrQ
+var _ClientMetadataType_value = &s6H8m
+
+var _ClientMetadataURLListType = &sjUAY
+var _ClientMetadataURLListType_member = &s5pSV
+
+var ClientMetadataURLType = &snkkn
+var ClientMetadataURLType_URL = &sRQoz
+var ClientMetadataURLType_CachedDate = &sgC9s
+var ClientMetadataURLType_ExpirationDate = &sA8fY
+
+var _ClientNameType = &sydGr
+
+var _ClientPermissionListType = &stG4k
+var _ClientPermissionListType_member = &sYMP8
+
+var _ClientPermissionType = &sqeTu
+
+var _ClientSecretArnType = &svUvQ
+
+var _ClientSecretDescriptorListType = &s3pZt
+var _ClientSecretDescriptorListType_member = &sOorI
+
+var ClientSecretDescriptorType = &sCtU0
+var ClientSecretDescriptorType_ClientSecretId = &salHP
+var ClientSecretDescriptorType_ClientSecretValue = &snDyh
+var ClientSecretDescriptorType_ClientSecretCreateDate = &sADS4
+
+var _ClientSecretIdType = &sbI05
+
+var _ClientSecretType = &sC760
+
+var ClientSSOSessionConfigType = &s112j
+var ClientSSOSessionConfigType_MaxValidityMinutes = &s7Q08
+
+var ClientTypeType = &slwd3
+var ClientTypeType_REGULAR = &s07Vh
+var ClientTypeType_DCR = &sPSE1
+
+var CloudWatchLogsConfigurationType = &sAfJA
+var CloudWatchLogsConfigurationType_LogGroupArn = &sv7fd
+
+var _CodeDeliveryDetailsListType = &s01TD
+var _CodeDeliveryDetailsListType_member = &sWI8U
+
+var CodeDeliveryDetailsType = &suAwi
+var CodeDeliveryDetailsType_Destination = &sHKQQ
+var CodeDeliveryDetailsType_DeliveryMedium = &sIknB
+var CodeDeliveryDetailsType_AttributeName = &sGJgg
+
+var CodeDeliveryFailureException = &sAXsN
+var CodeDeliveryFailureException_message = &s1HI4
+
+var CodeMismatchException = &sztU8
+var CodeMismatchException_message = &sQvTU
+
+var ColorSchemeModeType = &sUZfv
+var ColorSchemeModeType_LIGHT = &sD0qR
+var ColorSchemeModeType_DARK = &s0bCx
+var ColorSchemeModeType_DYNAMIC = &syjED
+
+var _CompletionMessageType = &sTJPn
+
+var CompromisedCredentialsActionsType = &sdfzy
+var CompromisedCredentialsActionsType_EventAction = &sArVr
+
+var CompromisedCredentialsEventActionType = &sZ2az
+var CompromisedCredentialsEventActionType_BLOCK = &sXgTU
+var CompromisedCredentialsEventActionType_NO_ACTION = &so6z1
+
+var CompromisedCredentialsRiskConfigurationType = &sbOtU
+var CompromisedCredentialsRiskConfigurationType_EventFilter = &sNIM1
+var CompromisedCredentialsRiskConfigurationType_Actions = &svOpc
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var _ConfiguredUserAuthFactorsListType = &sB1UR
+var _ConfiguredUserAuthFactorsListType_member = &sljwY
+
+var _ConfirmationCodeType = &sNI1G
+
+var ContextDataType = &sAKXs
+var ContextDataType_IpAddress = &s5A2H
+var ContextDataType_ServerName = &sDuUs
+var ContextDataType_ServerPath = &sCWdO
+var ContextDataType_HttpHeaders = &sI422
+var ContextDataType_EncodedData = &sYWtm
+
+var _CSSType = &sPaMx
+
+var _CSSVersionType = &saAnN
+
+var _CustomAttributeNameType = &srgc8
+
+var _CustomAttributesListType = &sX8Mx
+var _CustomAttributesListType_member = &sQ8NR
+
+var CustomDomainConfigType = &s3Iug
+var CustomDomainConfigType_CertificateArn = &sRFfM
+var CustomDomainConfigType_SecurityPolicy = &s9TEO
+
+var CustomEmailLambdaVersionConfigType = &sZAIg
+var CustomEmailLambdaVersionConfigType_LambdaVersion = &sHn97
+var CustomEmailLambdaVersionConfigType_LambdaArn = &s9N46
+
+var CustomEmailSenderLambdaVersionType = &snF1G
+var CustomEmailSenderLambdaVersionType_V1_0 = &svGAj
+
+var CustomSMSLambdaVersionConfigType = &sgD8E
+var CustomSMSLambdaVersionConfigType_LambdaVersion = &siIZN
+var CustomSMSLambdaVersionConfigType_LambdaArn = &sD9rg
+
+var CustomSMSSenderLambdaVersionType = &sOVMf
+var CustomSMSSenderLambdaVersionType_V1_0 = &sn8Qg
+
+var _DateType = &srPZ3
+
+var DcrConfigurationType = &sauep
+var DcrConfigurationType_EnableStatus = &s9k1y
+var DcrConfigurationType_OpenDcrEnabled = &snkO0
+var DcrConfigurationType_AuthenticatedGrantTypes = &sGa4W
+var DcrConfigurationType_OpenDcrGrantTypes = &snZ43
+var DcrConfigurationType_AllowedScopes = &s7jvy
+
+var DefaultEmailOptionType = &soX89
+var DefaultEmailOptionType_CONFIRM_WITH_LINK = &sXKBr
+var DefaultEmailOptionType_CONFIRM_WITH_CODE = &sYrEN
+
+var DeletionProtectionType = &sj3EN
+var DeletionProtectionType_ACTIVE = &syWLU
+var DeletionProtectionType_INACTIVE = &sUu2R
+
+var _DeliveryMediumListType = &sP66k
+var _DeliveryMediumListType_member = &sYyzC
+
+var DeliveryMediumType = &stHrL
+var DeliveryMediumType_SMS = &s8Ra1
+var DeliveryMediumType_EMAIL = &sy3Yy
+
+var _DescriptionType = &sRQsW
+
+var DeviceConfigurationType = &sDprl
+var DeviceConfigurationType_ChallengeRequiredOnNewDevice = &sSdAH
+var DeviceConfigurationType_DeviceOnlyRememberedOnUserPrompt = &sf2DA
+
+var DeviceKeyExistsException = &sRcYW
+var DeviceKeyExistsException_message = &sSbuT
+
+var _DeviceKeyType = &sipgb
+
+var _DeviceListType = &sh6kQ
+var _DeviceListType_member = &sjz4J
+
+var _DeviceNameType = &sd3kI
+
+var DeviceRememberedStatusType = &s7Cn4
+var DeviceRememberedStatusType_REMEMBERED = &sZqYI
+var DeviceRememberedStatusType_NOT_REMEMBERED = &sLBkv
+
+var DeviceSecretVerifierConfigType = &smpRM
+var DeviceSecretVerifierConfigType_PasswordVerifier = &sA4UZ
+var DeviceSecretVerifierConfigType_Salt = &s4IVH
+
+var DeviceType = &sP7Rd
+var DeviceType_DeviceKey = &sd8Yf
+var DeviceType_DeviceAttributes = &sMqz0
+var DeviceType_DeviceCreateDate = &srXTz
+var DeviceType_DeviceLastModifiedDate = &sdvZL
+var DeviceType_DeviceLastAuthenticatedDate = &su9dh
+
+var _Document = &soAB3
+
+var DomainDescriptionType = &spSQY
+var DomainDescriptionType_UserPoolId = &smZK2
+var DomainDescriptionType_AWSAccountId = &sNccd
+var DomainDescriptionType_Domain = &sgFU0
+var DomainDescriptionType_S3Bucket = &sS64H
+var DomainDescriptionType_CloudFrontDistribution = &swpzw
+var DomainDescriptionType_Version = &sF10c
+var DomainDescriptionType_Status = &spJvX
+var DomainDescriptionType_CustomDomainConfig = &sZMcS
+var DomainDescriptionType_ManagedLoginVersion = &sLIPc
+var DomainDescriptionType_Routing = &srlik
+
+var DomainStatusType = &sKmDF
+var DomainStatusType_CREATING = &stoXX
+var DomainStatusType_DELETING = &sQk3m
+var DomainStatusType_UPDATING = &svOd4
+var DomainStatusType_ACTIVE = &sZ865
+var DomainStatusType_FAILED = &s7Xax
+
+var _DomainType = &sC52C
+
+var _DomainVersionType = &sVyQE
+
+var DuplicateProviderException = &sdWxk
+var DuplicateProviderException_message = &szkxC
+
+var _EmailAddressType = &sDXpA
+
+var EmailConfigurationType = &s3n8U
+var EmailConfigurationType_SourceArn = &sqE6r
+var EmailConfigurationType_ReplyToEmailAddress = &sh2l2
+var EmailConfigurationType_EmailSendingAccount = &sG68h
+var EmailConfigurationType_From = &sjCVS
+var EmailConfigurationType_ConfigurationSet = &sxPyY
+
+var _EmailInviteMessageType = &s1eKZ
+
+var EmailMfaConfigType = &sW4vW
+var EmailMfaConfigType_Message = &sDPRo
+var EmailMfaConfigType_Subject = &syG2Q
+
+var _EmailMfaMessageType = &scZat
+
+var EmailMfaSettingsType = &sTxMQ
+var EmailMfaSettingsType_Enabled = &soJqS
+var EmailMfaSettingsType_PreferredMfa = &sUE2Y
+
+var _EmailMfaSubjectType = &sLVOH
+
+var _EmailNotificationBodyType = &s1BtP
+
+var _EmailNotificationSubjectType = &sprSU
+
+var EmailSendingAccountType = &s5SM3
+var EmailSendingAccountType_COGNITO_DEFAULT = &s2EB1
+var EmailSendingAccountType_DEVELOPER = &sYgI3
+
+var _EmailVerificationMessageByLinkType = &sJ0Qg
+
+var _EmailVerificationMessageType = &sxFII
+
+var _EmailVerificationSubjectByLinkType = &sD1gB
+
+var _EmailVerificationSubjectType = &sZz94
+
+var EnableSoftwareTokenMFAException = &sbgmO
+var EnableSoftwareTokenMFAException_message = &s0k6C
+
+var _EncryptionKeyArnType = &sbB59
+
+var EncryptionKeyType = &seP2r
+var EncryptionKeyType_AWS_OWNED_KEY = &soZ3D
+var EncryptionKeyType_CUSTOMER_MANAGED_KEY = &sPzAD
+
+var EumsSmsConfigurationType = &srDbU
+var EumsSmsConfigurationType_CallerArn = &sy5ei
+var EumsSmsConfigurationType_ExternalId = &s9iMO
+var EumsSmsConfigurationType_OriginationIdentity = &s7ORG
+var EumsSmsConfigurationType_ConfigurationSetName = &so4VU
+var EumsSmsConfigurationType_InEntityId = &s8lbN
+var EumsSmsConfigurationType_InTemplateId = &synTo
+var EumsSmsConfigurationType_Region = &sr3Mw
+
+var EventContextDataType = &sLnyh
+var EventContextDataType_IpAddress = &sqfRP
+var EventContextDataType_DeviceName = &sGBXM
+var EventContextDataType_Timezone = &sw20w
+var EventContextDataType_City = &sBveY
+var EventContextDataType_Country = &s0R2i
+
+var EventFeedbackType = &sX1zc
+var EventFeedbackType_FeedbackValue = &s36SY
+var EventFeedbackType_Provider = &sAii9
+var EventFeedbackType_FeedbackDate = &sWbZ5
+
+var _EventFiltersType = &sFqFq
+var _EventFiltersType_member = &sgwgt
+
+var EventFilterType = &s24Qm
+var EventFilterType_SIGN_IN = &savqP
+var EventFilterType_PASSWORD_CHANGE = &sIQEI
+var EventFilterType_SIGN_UP = &serVw
+
+var _EventIdType = &sa4S7
+
+var EventResponseType = &s5fJJ
+var EventResponseType_Pass = &sRZmV
+var EventResponseType_Fail = &sngkb
+var EventResponseType_InProgress = &sFv7P
+
+var EventRiskType = &sWasN
+var EventRiskType_RiskDecision = &s5Twz
+var EventRiskType_RiskLevel = &slFbg
+var EventRiskType_CompromisedCredentialsDetected = &sxJin
+
+var EventSourceName = &soFu6
+var EventSourceName_USER_NOTIFICATION = &swxoY
+var EventSourceName_USER_AUTH_EVENTS = &scSFe
+
+var EventType = &sTc7z
+var EventType_SignIn = &suIec
+var EventType_SignUp = &sEDNB
+var EventType_ForgotPassword = &sPdTA
+var EventType_PasswordChange = &sivUA
+var EventType_ResendCode = &sVyMu
+
+var ExpiredCodeException = &s83V8
+var ExpiredCodeException_message = &suesE
+
+var _ExplicitAuthFlowsListType = &s4zSm
+var _ExplicitAuthFlowsListType_member = &sk7xI
+
+var ExplicitAuthFlowsType = &sTia8
+var ExplicitAuthFlowsType_ADMIN_NO_SRP_AUTH = &sxDbX
+var ExplicitAuthFlowsType_CUSTOM_AUTH_FLOW_ONLY = &stX5f
+var ExplicitAuthFlowsType_USER_PASSWORD_AUTH = &smdvo
+var ExplicitAuthFlowsType_ALLOW_ADMIN_USER_PASSWORD_AUTH = &skYwp
+var ExplicitAuthFlowsType_ALLOW_CUSTOM_AUTH = &sljLv
+var ExplicitAuthFlowsType_ALLOW_USER_PASSWORD_AUTH = &slUNm
+var ExplicitAuthFlowsType_ALLOW_USER_SRP_AUTH = &sUnBI
+var ExplicitAuthFlowsType_ALLOW_REFRESH_TOKEN_AUTH = &shCbu
+var ExplicitAuthFlowsType_ALLOW_USER_AUTH = &sdSGT
+var ExplicitAuthFlowsType_ALLOW_TOKEN_EXCHANGE_DELEGATION = &siMCq
+var ExplicitAuthFlowsType_ALLOW_TOKEN_EXCHANGE_IMPERSONATION = &sfzw1
+
+var FailoverType = &sN9el
+var FailoverType_SecondaryRegion = &sNpyF
+var FailoverType_PrimaryRoute53HealthCheckId = &seBen
+
+var FeatureType = &s1YQt
+var FeatureType_ENABLED = &sWVFw
+var FeatureType_DISABLED = &siQwR
+
+var FeatureUnavailableInTierException = &s1xMg
+var FeatureUnavailableInTierException_message = &sG8bd
+
+var FeedbackValueType = &sVaTj
+var FeedbackValueType_VALID = &sIcI7
+var FeedbackValueType_INVALID = &sMGiS
+
+var FirehoseConfigurationType = &sRwen
+var FirehoseConfigurationType_StreamArn = &sylZi
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
+
+var _ForceAliasCreation = &sUzFr
+
+var _GenerateSecret = &sw2gb
+
+var _GetDerivedTokenTokenModelType = &sSYRL
+
+var GroupExistsException = &sGDXx
+var GroupExistsException_message = &sDUmG
+
+var _GroupListType = &sgtpM
+var _GroupListType_member = &sRaG6
+
+var _GroupNameType = &sahoJ
+
+var GroupType = &scYXy
+var GroupType_GroupName = &s36eY
+var GroupType_UserPoolId = &s7L4n
+var GroupType_Description = &sBblm
+var GroupType_RoleArn = &sS4NL
+var GroupType_Precedence = &s8gDe
+var GroupType_LastModifiedDate = &sKCIf
+var GroupType_CreationDate = &sJ75n
+
+var _HealthCheckIdType = &syQgu
+
+var _HexStringType = &sZS0M
+
+var HttpHeader = &sZiUe
+var HttpHeader_headerName = &sxOeK
+var HttpHeader_headerValue = &swNnN
+
+var _HttpHeaderList = &s32VG
+var _HttpHeaderList_member = &sh8zc
+
+var IdentityProviderType = &s0UrI
+var IdentityProviderType_UserPoolId = &sf8Dy
+var IdentityProviderType_ProviderName = &sgaLi
+var IdentityProviderType_ProviderType = &s7Xy4
+var IdentityProviderType_ProviderDetails = &sb0pX
+var IdentityProviderType_AttributeMapping = &slPGY
+var IdentityProviderType_IdpIdentifiers = &swnAG
+var IdentityProviderType_AcrMapping = &sqFk8
+var IdentityProviderType_LastModifiedDate = &sT83E
+var IdentityProviderType_CreationDate = &soccr
+
+var IdentityProviderTypeType = &sIJXd
+var IdentityProviderTypeType_SAML = &s2MFY
+var IdentityProviderTypeType_Facebook = &sB02M
+var IdentityProviderTypeType_Google = &sd7Sf
+var IdentityProviderTypeType_LoginWithAmazon = &sqNuW
+var IdentityProviderTypeType_SignInWithApple = &sqH4f
+var IdentityProviderTypeType_OIDC = &saycz
+
+var _IdpIdentifiersListType = &skNFB
+var _IdpIdentifiersListType_member = &sm2ex
+
+var _IdpIdentifierType = &suaSC
+
+var _IdTokenValidityType = &sxFy4
+
+var _ImageFileType = &sJxea
+
+var _ImageUrlType = &sdcoA
+
+var InboundFederationLambdaType = &scrmd
+var InboundFederationLambdaType_LambdaVersion = &shU9b
+var InboundFederationLambdaType_LambdaArn = &scPL0
+
+var InboundFederationLambdaVersionType = &slLN9
+var InboundFederationLambdaVersionType_V1_0 = &sfkNE
+
+var _IntegerType = &sIuT7
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_message = &sDNYb
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InvalidEmailRoleAccessPolicyException = &sBjvV
+var InvalidEmailRoleAccessPolicyException_message = &stUvr
+
+var InvalidLambdaResponseException = &sFAX0
+var InvalidLambdaResponseException_message = &sdHAU
+
+var InvalidOAuthFlowException = &sVJI6
+var InvalidOAuthFlowException_message = &sDS4a
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+var InvalidParameterException_reasonCode = &svR0p
+
+var _InvalidParameterExceptionReasonCodeType = &sWJUa
+
+var InvalidPasswordException = &s1y6V
+var InvalidPasswordException_message = &sleeZ
+
+var InvalidSmsRoleAccessPolicyException = &sdRs3
+var InvalidSmsRoleAccessPolicyException_message = &sN93Q
+
+var InvalidSmsRoleTrustRelationshipException = &sI9mk
+var InvalidSmsRoleTrustRelationshipException_message = &sWjUK
+
+var InvalidUserPoolConfigurationException = &suIDw
+var InvalidUserPoolConfigurationException_message = &sp2cX
+
+var IssuedTokenTypeIdentifierType = &sOFSt
+var IssuedTokenTypeIdentifierType_ACCESS_TOKEN = &sJaYn
+var IssuedTokenTypeIdentifierType_ID_TOKEN = &sdP15
+
+var IssuerConfigurationType = &socbN
+var IssuerConfigurationType_Type = &sb4PV
+
+var IssuerType = &sBvlb
+var IssuerType_ORIGINAL = &sB1S5
+var IssuerType_UPDATED = &skZtp
+
+var KeyConfigurationType = &shQIS
+var KeyConfigurationType_KeyType = &strLH
+var KeyConfigurationType_KmsKeyArn = &sokWd
+
+var LambdaConfigType = &s4uVY
+var LambdaConfigType_PreSignUp = &sLdbz
+var LambdaConfigType_CustomMessage = &slztt
+var LambdaConfigType_PostConfirmation = &sFtvw
+var LambdaConfigType_PreAuthentication = &sDbDH
+var LambdaConfigType_PostAuthentication = &sr6qu
+var LambdaConfigType_DefineAuthChallenge = &savGH
+var LambdaConfigType_CreateAuthChallenge = &stBYN
+var LambdaConfigType_VerifyAuthChallengeResponse = &s68Wm
+var LambdaConfigType_PreTokenGeneration = &sxzTk
+var LambdaConfigType_UserMigration = &s2qdt
+var LambdaConfigType_PreTokenGenerationConfig = &s0FgE
+var LambdaConfigType_CustomSMSSender = &sFweO
+var LambdaConfigType_CustomEmailSender = &sJNAK
+var LambdaConfigType_KMSKeyID = &sg18A
+var LambdaConfigType_InboundFederation = &sKYOa
+
+var _LanguageIdType = &sSqzL
+
+var LimitClass = &sgHDt
+var LimitClass_API_CATEGORY = &sTd3k
+
+var LimitDefinitionType = &shFhU
+var LimitDefinitionType_LimitClass = &sdQap
+var LimitDefinitionType_Attributes = &s7OwT
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var LimitType = &s3TP0
+var LimitType_LimitDefinition = &sjJKb
+var LimitType_ProvisionedLimitValue = &slSdY
+var LimitType_FreeLimitValue = &sWQYm
+
+var _LinksType = &sO3Fu
+var _LinksType_key = &sW6s6
+var _LinksType_value = &sypic
+
+var _LinkUrlType = &sCs4X
+
+var _ListOfStringTypes = &sePpd
+var _ListOfStringTypes_member = &s3qnU
+
+var _ListProvidersLimitType = &sBoN8
+
+var _ListResourceServersLimitType = &sHgkU
+
+var _ListTermsRequestMaxResultsInteger = &sjTXs
+
+var _LogConfigurationListType = &s0Jka
+var _LogConfigurationListType_member = &sTMUA
+
+var LogConfigurationType = &s5DG4
+var LogConfigurationType_LogLevel = &sPZKc
+var LogConfigurationType_EventSource = &sfegT
+var LogConfigurationType_CloudWatchLogsConfiguration = &sIC2B
+var LogConfigurationType_S3Configuration = &sQDAl
+var LogConfigurationType_FirehoseConfiguration = &sNVyf
+
+var LogDeliveryConfigurationType = &ssSur
+var LogDeliveryConfigurationType_UserPoolId = &sid3X
+var LogDeliveryConfigurationType_LogConfigurations = &sd63H
+
+var LogLevel = &sEq02
+var LogLevel_ERROR = &spGBv
+var LogLevel_INFO = &sPEIy
+
+var _LogoutURLsListType = &s5fhe
+var _LogoutURLsListType_member = &s2YsO
+
+var _LongType = &sWydy
+
+var ManagedLoginBrandingExistsException = &sS2Sy
+var ManagedLoginBrandingExistsException_message = &sK5Ur
+
+var _ManagedLoginBrandingIdType = &syUAH
+
+var ManagedLoginBrandingType = &srwKn
+var ManagedLoginBrandingType_ManagedLoginBrandingId = &snNhy
+var ManagedLoginBrandingType_UserPoolId = &sE8E8
+var ManagedLoginBrandingType_UseCognitoProvidedValues = &syk4O
+var ManagedLoginBrandingType_Settings = &s5nUN
+var ManagedLoginBrandingType_Assets = &ssnOh
+var ManagedLoginBrandingType_CreationDate = &siDH6
+var ManagedLoginBrandingType_LastModifiedDate = &sJ7he
+
+var _MaxSessionsPerUserType = &sMMIb
+
+var MessageActionType = &sotJz
+var MessageActionType_RESEND = &sJ3XZ
+var MessageActionType_SUPPRESS = &sqj8w
+
+var MessageTemplateType = &sOSo5
+var MessageTemplateType_SMSMessage = &smr1a
+var MessageTemplateType_EmailMessage = &sHOWm
+var MessageTemplateType_EmailSubject = &syLTH
+
+var _MessageType = &sWcDz
+
+var _MetadataURLType = &sXaxD
+
+var MFAMethodNotFoundException = &sKnmq
+var MFAMethodNotFoundException_message = &sawcA
+
+var _MFAOptionListType = &s7Q2N
+var _MFAOptionListType_member = &sYtQt
+
+var MFAOptionType = &s61ds
+var MFAOptionType_DeliveryMedium = &siref
+var MFAOptionType_AttributeName = &sQRG5
+
+var NewDeviceMetadataType = &sifNt
+var NewDeviceMetadataType_DeviceKey = &sOBca
+var NewDeviceMetadataType_DeviceGroupKey = &sspO8
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_message = &sgaRT
+
+var NotifyConfigurationType = &siQGx
+var NotifyConfigurationType_From = &suAf1
+var NotifyConfigurationType_ReplyTo = &sNVIh
+var NotifyConfigurationType_SourceArn = &s8ocB
+var NotifyConfigurationType_BlockEmail = &sVI5a
+var NotifyConfigurationType_NoActionEmail = &spc6H
+var NotifyConfigurationType_MfaEmail = &sUimw
+
+var NotifyEmailType = &scmF9
+var NotifyEmailType_Subject = &sD5Sa
+var NotifyEmailType_HtmlBody = &sgPTl
+var NotifyEmailType_TextBody = &sX12n
+
+var NumberAttributeConstraintsType = &sHiB2
+var NumberAttributeConstraintsType_MinValue = &sgxl0
+var NumberAttributeConstraintsType_MaxValue = &sR3GU
+
+var _OAuthFlowsType = &sIUQU
+var _OAuthFlowsType_member = &srmbt
+
+var OAuthFlowType = &s7xXh
+var OAuthFlowType_code = &sAauo
+var OAuthFlowType_implicit = &sYI8k
+var OAuthFlowType_client_credentials = &sEZnC
+
+var OAuthTokenTypeType = &sgcKO
+var OAuthTokenTypeType_BEARER = &svg9I
+var OAuthTokenTypeType_NOT_APPLICABLE = &siD88
+
+var OperationNotEnabledException = &s4PHY
+var OperationNotEnabledException_message = &swDRE
+
+var _OptionalArnType = &sC5Ls
+
+var _PaginationKey = &sh206
+
+var _PaginationKeyType = &sXFk3
+
+var PasswordHashingAlgorithmType = &s4W22
+var PasswordHashingAlgorithmType_BCRYPT = &sT8wB
+var PasswordHashingAlgorithmType_SCRYPT = &syoyZ
+var PasswordHashingAlgorithmType_ARGON2ID = &skTJY
+var PasswordHashingAlgorithmType_PBKDF2_SHA256 = &s6JmT
+
+var PasswordHistoryPolicyViolationException = &sMsGj
+var PasswordHistoryPolicyViolationException_message = &s99ed
+
+var _PasswordHistorySizeType = &sgE2v
+
+var _PasswordPolicyMinLengthType = &s0uup
+
+var PasswordPolicyType = &sIahx
+var PasswordPolicyType_MinimumLength = &st8dy
+var PasswordPolicyType_RequireUppercase = &sWnw0
+var PasswordPolicyType_RequireLowercase = &sThF6
+var PasswordPolicyType_RequireNumbers = &sFvU6
+var PasswordPolicyType_RequireSymbols = &sIaJO
+var PasswordPolicyType_PasswordHistorySize = &soTcZ
+var PasswordPolicyType_TemporaryPasswordValidityDays = &sjuYy
+
+var PasswordResetRequiredException = &sU7t5
+var PasswordResetRequiredException_message = &s0rLR
+
+var _PasswordType = &sg9XV
+
+var _PoolQueryLimitType = &sdnTL
+
+var _PrecedenceType = &sDiag
+
+var PreconditionNotMetException = &sYZGb
+var PreconditionNotMetException_message = &siDW9
+
+var _PreSignedUrlType = &srnTp
+
+var PreTokenGenerationLambdaVersionType = &soZ04
+var PreTokenGenerationLambdaVersionType_V1_0 = &s6d2K
+var PreTokenGenerationLambdaVersionType_V2_0 = &s0sSn
+var PreTokenGenerationLambdaVersionType_V3_0 = &sy6Y6
+
+var PreTokenGenerationVersionConfigType = &sYbp2
+var PreTokenGenerationVersionConfigType_LambdaVersion = &stpe8
+var PreTokenGenerationVersionConfigType_LambdaArn = &sglmx
+
+var PreventUserExistenceErrorTypes = &sThRf
+var PreventUserExistenceErrorTypes_LEGACY = &sH4pm
+var PreventUserExistenceErrorTypes_ENABLED = &sjMxT
+
+var _PriorityType = &shzGD
+
+var ProviderDescription = &sgnF2
+var ProviderDescription_ProviderName = &sxUzA
+var ProviderDescription_ProviderType = &sjmyp
+var ProviderDescription_LastModifiedDate = &sm1DT
+var ProviderDescription_CreationDate = &s7nSX
+
+var _ProviderDetailsType = &sG6WW
+var _ProviderDetailsType_key = &sPxhJ
+var _ProviderDetailsType_value = &sAsW5
+
+var _ProviderNameType = &s3j5m
+
+var _ProviderNameTypeV2 = &sLArm
+
+var _ProvidersListType = &stDja
+var _ProvidersListType_member = &syNFA
+
+var ProviderUserIdentifierType = &sy65e
+var ProviderUserIdentifierType_ProviderName = &s3jQb
+var ProviderUserIdentifierType_ProviderAttributeName = &sCi5m
+var ProviderUserIdentifierType_ProviderAttributeValue = &sClPF
+
+var _QueryLimit = &sxD74
+
+var _QueryLimitType = &sV6J2
+
+var _RecoveryMechanismsType = &ses3N
+var _RecoveryMechanismsType_member = &s3qN4
+
+var RecoveryOptionNameType = &s6Jx6
+var RecoveryOptionNameType_VERIFIED_EMAIL = &sHiPm
+var RecoveryOptionNameType_VERIFIED_PHONE_NUMBER = &sw3Xx
+var RecoveryOptionNameType_ADMIN_ONLY = &sonT5
+
+var RecoveryOptionType = &sd4HZ
+var RecoveryOptionType_Priority = &sxvQe
+var RecoveryOptionType_Name = &sEa9b
+
+var _RedirectUrlType = &sVcMU
+
+var RefreshTokenReuseException = &s9nQC
+var RefreshTokenReuseException_message = &sFUnD
+
+var RefreshTokenRotationType = &sSuTL
+var RefreshTokenRotationType_Feature = &sd5sZ
+var RefreshTokenRotationType_RetryGracePeriodSeconds = &s06of
+
+var _RefreshTokenValidityType = &spynt
+
+var _RegionCodeType = &sz5ah
+
+var _RegionNameType = &syakJ
+
+var _RelyingPartyIdType = &s4OXn
+
+var _ReplicaRegionsType = &sJoop
+var _ReplicaRegionsType_member = &sY43Z
+
+var ReplicaRoleType = &sgsYz
+var ReplicaRoleType_PRIMARY = &s2plP
+var ReplicaRoleType_SECONDARY = &sfQuH
+
+var ReplicaStatusType = &sSdg3
+var ReplicaStatusType_CREATING = &slZLP
+var ReplicaStatusType_ACTIVE = &sI4No
+var ReplicaStatusType_INACTIVE = &sXCG2
+var ReplicaStatusType_DELETING = &s5hNU
+
+var _ResourceIdType = &sOzJw
+
+var _ResourceListType = &sLxGd
+var _ResourceListType_member = &sQvjv
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _ResourceServerIdentifierType = &sRfyr
+
+var ResourceServerManagedByType = &srSUk
+var ResourceServerManagedByType_COGNITO = &sfRZV
+
+var _ResourceServerNameType = &sXaxj
+
+var _ResourceServerScopeDescriptionType = &sWXHD
+
+var _ResourceServerScopeListType = &sxThS
+var _ResourceServerScopeListType_member = &sOtU0
+
+var _ResourceServerScopeNameType = &sa4Mj
+
+var ResourceServerScopeType = &spXgJ
+var ResourceServerScopeType_ScopeName = &sCcg4
+var ResourceServerScopeType_ScopeDescription = &sojud
+
+var _ResourceServersListType = &sOJ4j
+var _ResourceServersListType_member = &sDJJA
+
+var ResourceServerType = &s3SS1
+var ResourceServerType_UserPoolId = &s8QXj
+var ResourceServerType_Identifier = &sI3KT
+var ResourceServerType_Name = &s3nFP
+var ResourceServerType_Scopes = &sP3Lo
+var ResourceServerType_ManagedBy = &s7Ul9
+
+var RestorationDescriptionType = &s7QI9
+var RestorationDescriptionType_RestoreId = &sWca2
+var RestorationDescriptionType_RestoreStatus = &sDg9W
+var RestorationDescriptionType_RestoreTimestamp = &sLQCH
+
+var _RestorationListType = &sn8M6
+var _RestorationListType_member = &s7uSJ
+
+var RestorationType = &s3x2t
+var RestorationType_RestoreId = &sGweV
+var RestorationType_RestoreStatus = &sFJf4
+var RestorationType_RestoreTimestamp = &sRBrq
+var RestorationType_TriggerTimestamp = &sEwEI
+var RestorationType_RestorePreview = &svoPj
+
+var _RestoreIdType = &s4cdd
+
+var _RestorePreviewListType = &srk56
+var _RestorePreviewListType_member = &s332Y
+
+var RestorePreviewType = &skiyC
+var RestorePreviewType_Entity = &s11Sw
+var RestorePreviewType_CreateCount = &sKz2e
+var RestorePreviewType_UpdateCount = &slyA4
+var RestorePreviewType_DeleteCount = &sJRuU
+
+var RestoreStatusType = &sdYAQ
+var RestoreStatusType_PREVIEW_GENERATING = &sePTl
+var RestoreStatusType_PREVIEW_GENERATED = &sdi5F
+var RestoreStatusType_PREVIEW_CANCELLED = &schOZ
+var RestoreStatusType_PREVIEW_GENERATION_FAILED = &s3Jvo
+var RestoreStatusType_PREVIEW_EXPIRED = &sDUrZ
+var RestoreStatusType_RESTORING = &sPMkC
+var RestoreStatusType_RESTORE_COMPLETED = &sazkt
+var RestoreStatusType_TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE = &s15pm
+var RestoreStatusType_AWS_ABORTED = &sByRR
+
+var _RetryGracePeriodSecondsType = &sWHi8
+
+var RevokeAssociatedSessionsType = &s8ZPe
+var RevokeAssociatedSessionsType_NONE = &sR2t4
+var RevokeAssociatedSessionsType_LINKED = &sAGOB
+
+var RiskConfigurationType = &syy9f
+var RiskConfigurationType_UserPoolId = &sHUoJ
+var RiskConfigurationType_ClientId = &s4irW
+var RiskConfigurationType_CompromisedCredentialsRiskConfiguration = &srUUD
+var RiskConfigurationType_AccountTakeoverRiskConfiguration = &sBl4K
+var RiskConfigurationType_RiskExceptionConfiguration = &snhFZ
+var RiskConfigurationType_LastModifiedDate = &sVBmS
+
+var RiskDecisionType = &sB2YX
+var RiskDecisionType_NoRisk = &sRJQl
+var RiskDecisionType_AccountTakeover = &s5sbL
+var RiskDecisionType_Block = &stqWk
+
+var RiskExceptionConfigurationType = &saRsS
+var RiskExceptionConfigurationType_BlockedIPRangeList = &sbK61
+var RiskExceptionConfigurationType_SkippedIPRangeList = &sUI5Y
+
+var RiskLevelType = &scHtI
+var RiskLevelType_Low = &sAtZ6
+var RiskLevelType_Medium = &swau8
+var RiskLevelType_High = &sPy2z
+
+var RoutingType = &skldz
+var RoutingType_Failover = &s4iiu
+
+var _S3ArnType = &sMbWV
+
+var _S3BucketType = &so0l6
+
+var S3ConfigurationType = &scFIy
+var S3ConfigurationType_BucketArn = &s2uvZ
+
+var _SchemaAttributesListType = &sPePW
+var _SchemaAttributesListType_member = &sY9fF
+
+var SchemaAttributeType = &szBR9
+var SchemaAttributeType_Name = &sVKOh
+var SchemaAttributeType_AttributeDataType = &sSCYg
+var SchemaAttributeType_DeveloperOnlyAttribute = &sRrsu
+var SchemaAttributeType_Mutable = &sqAge
+var SchemaAttributeType_Required = &sgsLB
+var SchemaAttributeType_NumberAttributeConstraints = &sM9DU
+var SchemaAttributeType_StringAttributeConstraints = &sUv38
+
+var ScopeDoesNotExistException = &snlWK
+var ScopeDoesNotExistException_message = &sf6A6
+
+var _ScopeListType = &sQTih
+var _ScopeListType_member = &sujui
+
+var _ScopeType = &sFdnv
+
+var _SearchedAttributeNamesListType = &soLgB
+var _SearchedAttributeNamesListType_member = &sA1YQ
+
+var _SearchPaginationTokenType = &sEeW1
+
+var _SecretCodeType = &sA8fc
+
+var _SecretHashType = &s2pjH
+
+var SecurityPolicyType = &sFng6
+var SecurityPolicyType_TLS_V1 = &sjmNw
+var SecurityPolicyType_TLS_V1_2_2021 = &slox1
+var SecurityPolicyType_TLS_V1_3_2025 = &sRxuP
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SESConfigurationSet = &sc8Dt
+
+var SessionDescriptionType = &soyIY
+var SessionDescriptionType_SessionId = &sJb3P
+var SessionDescriptionType_SessionType = &szTLY
+var SessionDescriptionType_ClientId = &sUhc7
+var SessionDescriptionType_CreateDate = &sGL6L
+var SessionDescriptionType_LastActiveDate = &sJ4Ts
+var SessionDescriptionType_DeviceType = &sockQ
+var SessionDescriptionType_LastIPAddress = &s1Ai1
+var SessionDescriptionType_LastLocation = &sOJxT
+var SessionDescriptionType_OriginSessionId = &sVale
+var SessionDescriptionType_IsCurrentSession = &sp7mZ
+
+var _SessionDeviceType = &sqsk9
+
+var _SessionIdType = &sdKR4
+
+var _SessionIpAddressType = &sJhOq
+
+var _SessionLocationCityType = &sM7aS
+
+var _SessionLocationCountryType = &susv9
+
+var SessionLocationType = &s4lxI
+var SessionLocationType_City = &sLcth
+var SessionLocationType_Country = &sRhns
+
+var _SessionsListType = &sqbQg
+var _SessionsListType_member = &s4qVT
+
+var _SessionType = &sdEcD
+
+var SessionTypeType = &sCanB
+var SessionTypeType_TOKEN = &s69Xk
+var SessionTypeType_SSO = &sgQdF
+
+var SignInPolicyType = &s5aBp
+var SignInPolicyType_AllowedFirstAuthFactors = &sp0Nc
+
+var _SkippedIPRangeListType = &syljc
+var _SkippedIPRangeListType_member = &sNkxP
+
+var SmsConfigurationType = &sacZr
+var SmsConfigurationType_SnsCallerArn = &sL3gR
+var SmsConfigurationType_ExternalId = &sHT9w
+var SmsConfigurationType_SnsRegion = &svPbe
+var SmsConfigurationType_EumsSms = &s1A6y
+
+var _SmsInviteMessageType = &srTzJ
+
+var SmsMfaConfigType = &sqSir
+var SmsMfaConfigType_SmsAuthenticationMessage = &sz6Vy
+var SmsMfaConfigType_SmsConfiguration = &sfyZq
+
+var SMSMfaSettingsType = &sfMJi
+var SMSMfaSettingsType_Enabled = &sS5To
+var SMSMfaSettingsType_PreferredMfa = &sxiqc
+
+var _SmsVerificationMessageType = &sG7PM
+
+var SoftwareTokenMfaConfigType = &sltjP
+var SoftwareTokenMfaConfigType_Enabled = &sHzUt
+
+var SoftwareTokenMFANotFoundException = &sUB1Z
+var SoftwareTokenMFANotFoundException_message = &sP1hy
+
+var SoftwareTokenMfaSettingsType = &sBR97
+var SoftwareTokenMfaSettingsType_Enabled = &sqlgT
+var SoftwareTokenMfaSettingsType_PreferredMfa = &s8yLO
+
+var _SoftwareTokenMFAUserCodeType = &st7fZ
+
+var _SSOSessionMaxValidityMinutesType = &sITOY
+
+var StatusType = &sDStX
+var StatusType_Enabled = &saL64
+var StatusType_Disabled = &sdGKv
+
+var StringAttributeConstraintsType = &s5FX0
+var StringAttributeConstraintsType_MinLength = &sGLvH
+var StringAttributeConstraintsType_MaxLength = &s0Gnb
+
+var _StringToStringMapType = &sPaks
+var _StringToStringMapType_key = &sPbFn
+var _StringToStringMapType_value = &sfEul
+
+var _StringType = &sJAOs
+
+var _SupportedIdentityProvidersListType = &sa3tE
+var _SupportedIdentityProvidersListType_member = &sHVQ5
+
+var _TagKeysType = &siZmE
+
+var _TagValueType = &sdqK5
+
+var _TemporaryPasswordValidityDaysType = &sYvUR
+
+var _TermsDescriptionListType = &sTeY2
+var _TermsDescriptionListType_member = &sINg1
+
+var TermsDescriptionType = &saEts
+var TermsDescriptionType_TermsId = &sB8tE
+var TermsDescriptionType_TermsName = &s6c5o
+var TermsDescriptionType_Enforcement = &s1oys
+var TermsDescriptionType_CreationDate = &smC25
+var TermsDescriptionType_LastModifiedDate = &saO3g
+
+var TermsEnforcementType = &sphic
+var TermsEnforcementType_NONE = &s4fXk
+
+var TermsExistsException = &sDsDa
+var TermsExistsException_message = &s1FvY
+
+var _TermsIdType = &s18x6
+
+var _TermsNameType = &sq4O1
+
+var TermsSourceType = &snu5R
+var TermsSourceType_LINK = &s2qFk
+
+var TermsType = &s8aaY
+var TermsType_TermsId = &sAIkj
+var TermsType_UserPoolId = &sVDNs
+var TermsType_ClientId = &sRTaa
+var TermsType_TermsName = &sgE5g
+var TermsType_TermsSource = &sfpmz
+var TermsType_Enforcement = &s3rdq
+var TermsType_Links = &s8fBt
+var TermsType_CreationDate = &sDct3
+var TermsType_LastModifiedDate = &sJDvE
+
+var TierChangeNotAllowedException = &s6Mki
+var TierChangeNotAllowedException_message = &s3lM5
+
+var TimeUnitsType = &slbbB
+var TimeUnitsType_SECONDS = &sTsGu
+var TimeUnitsType_MINUTES = &s8N2n
+var TimeUnitsType_HOURS = &sLhLc
+var TimeUnitsType_DAYS = &sBFvY
+
+var _TokenModelType = &snk4Q
+
+var TokenTypeIdentifierType = &sGVLW
+var TokenTypeIdentifierType_ACCESS_TOKEN = &sprva
+var TokenTypeIdentifierType_ID_TOKEN = &sBAup
+var TokenTypeIdentifierType_SAML2 = &syxxG
+
+var TokenValidityUnitsType = &sX8IP
+var TokenValidityUnitsType_AccessToken = &s0MEK
+var TokenValidityUnitsType_IdToken = &sAOJv
+var TokenValidityUnitsType_RefreshToken = &slDqt
+
+var TooManyFailedAttemptsException = &sVrhZ
+var TooManyFailedAttemptsException_message = &sRb35
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var UICustomizationType = &sEroS
+var UICustomizationType_UserPoolId = &sn7cN
+var UICustomizationType_ClientId = &sBmrn
+var UICustomizationType_ImageUrl = &sQ2ef
+var UICustomizationType_CSS = &sfxC6
+var UICustomizationType_CSSVersion = &sKn5Z
+var UICustomizationType_LastModifiedDate = &s4AUA
+var UICustomizationType_CreationDate = &sot2Y
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var UnexpectedLambdaException = &sYYBM
+var UnexpectedLambdaException_message = &s5SDf
+
+var UnsupportedIdentityProviderException = &smVzF
+var UnsupportedIdentityProviderException_message = &sSG2g
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_message = &sCawu
+
+var UnsupportedTokenTypeException = &sIpQr
+var UnsupportedTokenTypeException_message = &shCu6
+
+var UnsupportedUserStateException = &stiDv
+var UnsupportedUserStateException_message = &saXct
+
+var UpdateReplicaStatusType = &sZFPH
+var UpdateReplicaStatusType_ACTIVE = &sbgwA
+var UpdateReplicaStatusType_INACTIVE = &shzN2
+
+var _URLPatternListType = &s740j
+var _URLPatternListType_member = &s1WTA
+
+var _URLPatternType = &sRiFt
+
+var UserAttributeUpdateSettingsType = &sOEWO
+var UserAttributeUpdateSettingsType_AttributesRequireVerificationBeforeUpdate = &sqx3I
+
+var UserContextDataType = &sQNRJ
+var UserContextDataType_IpAddress = &ssUy1
+var UserContextDataType_EncodedData = &sGyxU
+
+var _UserFilterType = &sWyzq
+
+var UserImportInProgressException = &scPxl
+var UserImportInProgressException_message = &s7HSz
+
+var _UserImportJobIdType = &s8e7M
+
+var _UserImportJobNameType = &src96
+
+var _UserImportJobsListType = &sVXt6
+var _UserImportJobsListType_member = &swCto
+
+var UserImportJobStatusType = &s5yUB
+var UserImportJobStatusType_Created = &s2fGB
+var UserImportJobStatusType_Pending = &sKnP6
+var UserImportJobStatusType_InProgress = &sbYS9
+var UserImportJobStatusType_Stopping = &s3rhS
+var UserImportJobStatusType_Expired = &sovns
+var UserImportJobStatusType_Stopped = &sRaTh
+var UserImportJobStatusType_Failed = &sy1tv
+var UserImportJobStatusType_Succeeded = &sZsdH
+
+var UserImportJobType = &snDJ2
+var UserImportJobType_JobName = &soOAw
+var UserImportJobType_JobId = &scnK0
+var UserImportJobType_UserPoolId = &sIBZ5
+var UserImportJobType_PreSignedUrl = &sEvVX
+var UserImportJobType_CreationDate = &sQ9OU
+var UserImportJobType_StartDate = &sZLpw
+var UserImportJobType_CompletionDate = &sRTzS
+var UserImportJobType_Status = &sq61i
+var UserImportJobType_CloudWatchLogsRoleArn = &sSTlm
+var UserImportJobType_ImportedUsers = &swbVG
+var UserImportJobType_SkippedUsers = &swhta
+var UserImportJobType_FailedUsers = &s61Z2
+var UserImportJobType_CompletionMessage = &sJJAa
+var UserImportJobType_PasswordHashingAlgorithm = &sficL
+
+var UserLambdaValidationException = &sR6Qt
+var UserLambdaValidationException_message = &saSMC
+
+var _UserMFASettingListType = &sFpSf
+var _UserMFASettingListType_member = &sASP7
+
+var _UsernameAttributesListType = &s7rYv
+var _UsernameAttributesListType_member = &sCxcZ
+
+var UsernameAttributeType = &s7qWU
+var UsernameAttributeType_PHONE_NUMBER = &sI0E6
+var UsernameAttributeType_EMAIL = &sVAHi
+
+var UsernameConfigurationType = &s37RN
+var UsernameConfigurationType_CaseSensitive = &sp2Jw
+
+var UsernameExistsException = &sfRE7
+var UsernameExistsException_message = &svOUW
+
+var _UsernameType = &sYqhq
+
+var UserNotConfirmedException = &szO8J
+var UserNotConfirmedException_message = &sbW47
+
+var UserNotFoundException = &sxR4Y
+var UserNotFoundException_message = &sJoBR
+
+var UserPoolAddOnNotEnabledException = &sBbj9
+var UserPoolAddOnNotEnabledException_message = &su6Om
+
+var UserPoolAddOnsType = &snDBy
+var UserPoolAddOnsType_AdvancedSecurityMode = &srg9U
+var UserPoolAddOnsType_AdvancedSecurityAdditionalFlows = &suKQz
+
+var UserPoolClientDescription = &s6J8V
+var UserPoolClientDescription_ClientId = &sNOt4
+var UserPoolClientDescription_UserPoolId = &sU9Re
+var UserPoolClientDescription_ClientName = &sWktj
+
+var _UserPoolClientListType = &sCCHc
+var _UserPoolClientListType_member = &sBcbH
+
+var UserPoolClientType = &swzsM
+var UserPoolClientType_UserPoolId = &snjuU
+var UserPoolClientType_ClientName = &sBtpd
+var UserPoolClientType_ClientId = &s65MZ
+var UserPoolClientType_ClientSecret = &sL03y
+var UserPoolClientType_ClientSecretArn = &s2Qk8
+var UserPoolClientType_LastModifiedDate = &sO0yP
+var UserPoolClientType_CreationDate = &se7iF
+var UserPoolClientType_RefreshTokenValidity = &srcUj
+var UserPoolClientType_AccessTokenValidity = &sE8PW
+var UserPoolClientType_IdTokenValidity = &scgAE
+var UserPoolClientType_TokenValidityUnits = &s5sbI
+var UserPoolClientType_ReadAttributes = &sBbmF
+var UserPoolClientType_WriteAttributes = &sTUVW
+var UserPoolClientType_ExplicitAuthFlows = &sCxqw
+var UserPoolClientType_SupportedIdentityProviders = &spFV1
+var UserPoolClientType_CallbackURLs = &sGws1
+var UserPoolClientType_LogoutURLs = &sqUvy
+var UserPoolClientType_DefaultRedirectURI = &sNgMX
+var UserPoolClientType_AllowedOAuthFlows = &sphQ5
+var UserPoolClientType_AllowedOAuthScopes = &sixmA
+var UserPoolClientType_AllowedOAuthFlowsUserPoolClient = &sk5vw
+var UserPoolClientType_AnalyticsConfiguration = &szIC8
+var UserPoolClientType_PreventUserExistenceErrors = &s5f9J
+var UserPoolClientType_EnableTokenRevocation = &sOfYJ
+var UserPoolClientType_EnablePropagateAdditionalUserContextData = &slmGe
+var UserPoolClientType_AuthSessionValidity = &sHJSu
+var UserPoolClientType_RefreshTokenRotation = &sCbfK
+var UserPoolClientType_ClientType = &sdn8U
+
+var UserPoolDescriptionType = &swOon
+var UserPoolDescriptionType_Id = &slzAb
+var UserPoolDescriptionType_Name = &ss4vD
+var UserPoolDescriptionType_LambdaConfig = &sTSR8
+var UserPoolDescriptionType_Status = &sqpBa
+var UserPoolDescriptionType_LastModifiedDate = &sTkXe
+var UserPoolDescriptionType_CreationDate = &sEp6L
+var UserPoolDescriptionType_ReplicaRegions = &su1WK
+
+var _UserPoolIdType = &skTnu
+
+var _UserPoolListType = &skxs4
+var _UserPoolListType_member = &sXvva
+
+var UserPoolMfaType = &sGCC4
+var UserPoolMfaType_OFF = &s6HLB
+var UserPoolMfaType_ON = &soq4p
+var UserPoolMfaType_OPTIONAL = &sPSbf
+
+var _UserPoolNameType = &s0Dvx
+
+var UserPoolPolicyType = &ssdPi
+var UserPoolPolicyType_PasswordPolicy = &seANK
+var UserPoolPolicyType_SignInPolicy = &sNGjI
+
+var _UserPoolReplicaListType = &sOwPi
+var _UserPoolReplicaListType_member = &stFVh
+
+var UserPoolReplicaType = &s3eAT
+var UserPoolReplicaType_RegionName = &sBJwr
+var UserPoolReplicaType_Status = &sINeW
+var UserPoolReplicaType_Role = &sMIiR
+var UserPoolReplicaType_UserPoolArn = &s4Wlx
+
+var UserPoolTaggingException = &sekxL
+var UserPoolTaggingException_message = &sIQDw
+
+var _UserPoolTagsListType = &sNpCm
+var _UserPoolTagsListType_member = &sXD9Z
+
+var _UserPoolTagsType = &sLR9S
+var _UserPoolTagsType_key = &stq0a
+var _UserPoolTagsType_value = &sUFCe
+
+var UserPoolTierType = &sU1Zc
+var UserPoolTierType_LITE = &sTJZs
+var UserPoolTierType_ESSENTIALS = &sQZ4I
+var UserPoolTierType_PLUS = &sTUz2
+
+var UserPoolTokenSessionConfigType = &sRCvX
+var UserPoolTokenSessionConfigType_MaxPerUser = &sOfNX
+
+var UserPoolType = &s3ad5
+var UserPoolType_Id = &ss9OZ
+var UserPoolType_Name = &sAWrl
+var UserPoolType_Policies = &s2a8O
+var UserPoolType_DeletionProtection = &srVKb
+var UserPoolType_LambdaConfig = &sVqFg
+var UserPoolType_Status = &soqcZ
+var UserPoolType_LastModifiedDate = &szMOo
+var UserPoolType_CreationDate = &slsZc
+var UserPoolType_SchemaAttributes = &slHap
+var UserPoolType_AutoVerifiedAttributes = &sGyG4
+var UserPoolType_AliasAttributes = &sHgnP
+var UserPoolType_UsernameAttributes = &sdkQG
+var UserPoolType_SmsVerificationMessage = &sZvha
+var UserPoolType_EmailVerificationMessage = &sz2XV
+var UserPoolType_EmailVerificationSubject = &skHiw
+var UserPoolType_VerificationMessageTemplate = &sOTBY
+var UserPoolType_SmsAuthenticationMessage = &sXgPl
+var UserPoolType_UserAttributeUpdateSettings = &sInur
+var UserPoolType_MfaConfiguration = &sn7W1
+var UserPoolType_DeviceConfiguration = &sshUj
+var UserPoolType_EstimatedNumberOfUsers = &sHCeH
+var UserPoolType_EmailConfiguration = &s86kl
+var UserPoolType_SmsConfiguration = &s8D9Q
+var UserPoolType_UserPoolTags = &svFjf
+var UserPoolType_SmsConfigurationFailure = &suqzL
+var UserPoolType_EmailConfigurationFailure = &sS6MX
+var UserPoolType_Domain = &sPMfN
+var UserPoolType_CustomDomain = &s1v8G
+var UserPoolType_AdminCreateUserConfig = &sWFZD
+var UserPoolType_UserPoolAddOns = &sgCxh
+var UserPoolType_DcrConfiguration = &sDM7C
+var UserPoolType_UsernameConfiguration = &squN4
+var UserPoolType_Arn = &sc8Hz
+var UserPoolType_AccountRecoverySetting = &s6npN
+var UserPoolType_UserPoolTier = &st99V
+var UserPoolType_KeyConfiguration = &sXamx
+var UserPoolType_IssuerConfiguration = &seHkj
+var UserPoolType_AcrConfiguration = &sAEer
+
+var UserSessionTrackingType = &sRqPt
+var UserSessionTrackingType_ENABLED = &stvQG
+var UserSessionTrackingType_DISABLED = &s6wzh
+
+var _UsersListType = &ssGHN
+var _UsersListType_member = &sbODu
+
+var UserStatusType = &s1AcW
+var UserStatusType_UNCONFIRMED = &sghQ1
+var UserStatusType_CONFIRMED = &su7MI
+var UserStatusType_ARCHIVED = &sW4hk
+var UserStatusType_COMPROMISED = &sSKA8
+var UserStatusType_UNKNOWN = &sr3f9
+var UserStatusType_RESET_REQUIRED = &s8uVX
+var UserStatusType_FORCE_CHANGE_PASSWORD = &sYBtw
+var UserStatusType_EXTERNAL_PROVIDER = &sRZrt
+
+var UserType = &sZB06
+var UserType_Username = &stEOF
+var UserType_Attributes = &sJRg9
+var UserType_UserCreateDate = &seW1s
+var UserType_UserLastModifiedDate = &sMEun
+var UserType_Enabled = &sohh6
+var UserType_UserStatus = &s849s
+var UserType_MFAOptions = &szwYL
+
+var UserVerificationType = &s3DfW
+var UserVerificationType_REQUIRED = &s8L1w
+var UserVerificationType_PREFERRED = &sOiON
+
+var VerificationMessageTemplateType = &skotk
+var VerificationMessageTemplateType_SmsMessage = &sQcze
+var VerificationMessageTemplateType_EmailMessage = &sfdNt
+var VerificationMessageTemplateType_EmailSubject = &s4iyN
+var VerificationMessageTemplateType_EmailMessageByLink = &sKrFF
+var VerificationMessageTemplateType_EmailSubjectByLink = &sxQYU
+var VerificationMessageTemplateType_DefaultEmailOption = &s2ezn
+
+var _VerifiedAttributesListType = &sErP5
+var _VerifiedAttributesListType_member = &sX4AE
+
+var VerifiedAttributeType = &s8tzu
+var VerifiedAttributeType_PHONE_NUMBER = &sRLAN
+var VerifiedAttributeType_EMAIL = &sejIq
+
+var VerifySoftwareTokenResponseType = &sLOyP
+var VerifySoftwareTokenResponseType_SUCCESS = &sHVHd
+var VerifySoftwareTokenResponseType_ERROR = &sKpe8
+
+var _WebAuthnAuthenticatorAttachmentType = &sUzOw
+
+var _WebAuthnAuthenticatorTransportsList = &s7wwl
+var _WebAuthnAuthenticatorTransportsList_member = &s4ww5
+
+var _WebAuthnAuthenticatorTransportType = &scDil
+
+var WebAuthnChallengeNotFoundException = &s1DvB
+var WebAuthnChallengeNotFoundException_message = &sPMCY
+
+var WebAuthnClientMismatchException = &sIsob
+var WebAuthnClientMismatchException_message = &skk5k
+
+var WebAuthnConfigurationMissingException = &sHNve
+var WebAuthnConfigurationMissingException_message = &sXFBU
+
+var WebAuthnConfigurationType = &sSUPq
+var WebAuthnConfigurationType_RelyingPartyId = &sq56P
+var WebAuthnConfigurationType_UserVerification = &sNVvv
+var WebAuthnConfigurationType_FactorConfiguration = &slq5o
+
+var WebAuthnCredentialDescription = &sufQP
+var WebAuthnCredentialDescription_CredentialId = &sclTC
+var WebAuthnCredentialDescription_FriendlyCredentialName = &snHTp
+var WebAuthnCredentialDescription_RelyingPartyId = &sMEMr
+var WebAuthnCredentialDescription_AuthenticatorAttachment = &sGFnX
+var WebAuthnCredentialDescription_AuthenticatorTransports = &sJ7sg
+var WebAuthnCredentialDescription_CreatedAt = &s8UZh
+
+var _WebAuthnCredentialDescriptionListType = &s1V1t
+var _WebAuthnCredentialDescriptionListType_member = &sBVA2
+
+var WebAuthnCredentialNotSupportedException = &sTORf
+var WebAuthnCredentialNotSupportedException_message = &sY2Io
+
+var _WebAuthnCredentialsQueryLimitType = &sfV1s
+
+var WebAuthnFactorConfigurationType = &s534g
+var WebAuthnFactorConfigurationType_SINGLE_FACTOR = &s8N8E
+var WebAuthnFactorConfigurationType_MULTI_FACTOR_WITH_USER_VERIFICATION = &sYq2C
+
+var WebAuthnMfaSettingsType = &s5xfb
+var WebAuthnMfaSettingsType_Enabled = &sA8wJ
+
+var WebAuthnNotEnabledException = &sePbJ
+var WebAuthnNotEnabledException_message = &sRD3e
+
+var WebAuthnOriginNotAllowedException = &s6H85
+var WebAuthnOriginNotAllowedException_message = &s3P9G
+
+var WebAuthnRelyingPartyMismatchException = &srUJU
+var WebAuthnRelyingPartyMismatchException_message = &s4sB5
+
+var _WrappedBooleanType = &sBgwv
+
+var _WrappedIntegerType = &sg2lF
+
+var AddCustomAttributesRequest = &sMVTb
+var AddCustomAttributesRequest_UserPoolId = &sW6yW
+var AddCustomAttributesRequest_CustomAttributes = &sZUfB
+
+var AddCustomAttributesResponse = &siUa0
+
+var AddUserPoolClientSecretRequest = &s6gk4
+var AddUserPoolClientSecretRequest_UserPoolId = &sIMwo
+var AddUserPoolClientSecretRequest_ClientId = &s2Xor
+var AddUserPoolClientSecretRequest_ClientSecret = &sn8H0
+
+var AddUserPoolClientSecretResponse = &sKsAm
+var AddUserPoolClientSecretResponse_ClientSecretDescriptor = &sBja9
+
+var AdminAddUserToGroupRequest = &sr7lK
+var AdminAddUserToGroupRequest_UserPoolId = &sYhbD
+var AdminAddUserToGroupRequest_Username = &s0ql0
+var AdminAddUserToGroupRequest_GroupName = &sWAMg
+
+var AdminConfirmSignUpRequest = &s8sTb
+var AdminConfirmSignUpRequest_UserPoolId = &sJ4b8
+var AdminConfirmSignUpRequest_Username = &svN2V
+var AdminConfirmSignUpRequest_ClientMetadata = &sFxUg
+
+var AdminConfirmSignUpResponse = &sNSb6
+
+var AdminCreateUserRequest = &siXF5
+var AdminCreateUserRequest_UserPoolId = &sJaXg
+var AdminCreateUserRequest_Username = &suKHx
+var AdminCreateUserRequest_UserAttributes = &sv0To
+var AdminCreateUserRequest_ValidationData = &spADq
+var AdminCreateUserRequest_TemporaryPassword = &sRjE3
+var AdminCreateUserRequest_ForceAliasCreation = &sGkov
+var AdminCreateUserRequest_MessageAction = &sLaTk
+var AdminCreateUserRequest_DesiredDeliveryMediums = &sIq9A
+var AdminCreateUserRequest_ClientMetadata = &s9P6U
+
+var AdminCreateUserResponse = &sMBbw
+var AdminCreateUserResponse_User = &snrOf
+
+var AdminDeleteSoftwareTokenRequest = &sjBU8
+var AdminDeleteSoftwareTokenRequest_UserPoolId = &s0nry
+var AdminDeleteSoftwareTokenRequest_Username = &sLfYR
+
+var AdminDeleteSoftwareTokenResponse = &sTl44
+
+var AdminDeleteUserAttributesRequest = &st1xj
+var AdminDeleteUserAttributesRequest_UserPoolId = &sSJWC
+var AdminDeleteUserAttributesRequest_Username = &sRCcP
+var AdminDeleteUserAttributesRequest_UserAttributeNames = &skFhR
+
+var AdminDeleteUserAttributesResponse = &sfPsl
+
+var AdminDeleteUserRequest = &sw1Wd
+var AdminDeleteUserRequest_UserPoolId = &sBoZc
+var AdminDeleteUserRequest_Username = &sLKUz
+
+var AdminDisableProviderForUserRequest = &sqMD3
+var AdminDisableProviderForUserRequest_UserPoolId = &sYigD
+var AdminDisableProviderForUserRequest_User = &s4nYi
+
+var AdminDisableProviderForUserResponse = &sQdyr
+
+var AdminDisableUserRequest = &sb8GB
+var AdminDisableUserRequest_UserPoolId = &sNbE1
+var AdminDisableUserRequest_Username = &s5pL4
+
+var AdminDisableUserResponse = &s5bXR
+
+var AdminEnableUserRequest = &sUgcM
+var AdminEnableUserRequest_UserPoolId = &slAQ9
+var AdminEnableUserRequest_Username = &smSeq
+
+var AdminEnableUserResponse = &sFIPR
+
+var AdminForgetDeviceRequest = &siyUH
+var AdminForgetDeviceRequest_UserPoolId = &sqzwl
+var AdminForgetDeviceRequest_Username = &sAOWp
+var AdminForgetDeviceRequest_DeviceKey = &srGKE
+
+var AdminGetDeviceRequest = &sMgXK
+var AdminGetDeviceRequest_DeviceKey = &sphxF
+var AdminGetDeviceRequest_UserPoolId = &svKFq
+var AdminGetDeviceRequest_Username = &suoWm
+
+var AdminGetDeviceResponse = &sx95S
+var AdminGetDeviceResponse_Device = &sSesM
+
+var AdminGetUserAuthFactorsRequest = &sVYJQ
+var AdminGetUserAuthFactorsRequest_UserPoolId = &szPNP
+var AdminGetUserAuthFactorsRequest_Username = &s8KCR
+
+var AdminGetUserAuthFactorsResponse = &sJbXe
+var AdminGetUserAuthFactorsResponse_Username = &s2jgw
+var AdminGetUserAuthFactorsResponse_PreferredMfaSetting = &s098f
+var AdminGetUserAuthFactorsResponse_UserMFASettingList = &sXcwr
+var AdminGetUserAuthFactorsResponse_ConfiguredUserAuthFactors = &sZdmp
+
+var AdminGetUserRequest = &suDdB
+var AdminGetUserRequest_UserPoolId = &scxyP
+var AdminGetUserRequest_Username = &sxjKp
+
+var AdminGetUserResponse = &sBjjY
+var AdminGetUserResponse_Username = &selyo
+var AdminGetUserResponse_UserAttributes = &shFwg
+var AdminGetUserResponse_UserCreateDate = &sikRj
+var AdminGetUserResponse_UserLastModifiedDate = &sh7pe
+var AdminGetUserResponse_Enabled = &sacI8
+var AdminGetUserResponse_UserStatus = &sgcUd
+var AdminGetUserResponse_MFAOptions = &sDR9F
+var AdminGetUserResponse_PreferredMfaSetting = &snlOH
+var AdminGetUserResponse_UserMFASettingList = &s7nYD
+
+var AdminInitiateAuthRequest = &sVtWB
+var AdminInitiateAuthRequest_UserPoolId = &siUYt
+var AdminInitiateAuthRequest_ClientId = &ssvgu
+var AdminInitiateAuthRequest_AuthFlow = &s65nE
+var AdminInitiateAuthRequest_AuthParameters = &sLrIO
+var AdminInitiateAuthRequest_ClientMetadata = &shjQ7
+var AdminInitiateAuthRequest_AnalyticsMetadata = &sjEeZ
+var AdminInitiateAuthRequest_ContextData = &sO4vM
+var AdminInitiateAuthRequest_Session = &sYGeV
+
+var AdminInitiateAuthResponse = &sIn4h
+var AdminInitiateAuthResponse_ChallengeName = &sz3n0
+var AdminInitiateAuthResponse_Session = &s8ptc
+var AdminInitiateAuthResponse_ChallengeParameters = &sm76L
+var AdminInitiateAuthResponse_AuthenticationResult = &svut2
+var AdminInitiateAuthResponse_AvailableChallenges = &snYz3
+
+var AdminLinkProviderForUserRequest = &ssYff
+var AdminLinkProviderForUserRequest_UserPoolId = &sjDUE
+var AdminLinkProviderForUserRequest_DestinationUser = &siUVt
+var AdminLinkProviderForUserRequest_SourceUser = &sVwLB
+
+var AdminLinkProviderForUserResponse = &spUAi
+
+var AdminListDevicesRequest = &sYcyG
+var AdminListDevicesRequest_UserPoolId = &saDdN
+var AdminListDevicesRequest_Username = &sJgJz
+var AdminListDevicesRequest_Limit = &sWYqa
+var AdminListDevicesRequest_PaginationToken = &sTaNO
+
+var AdminListDevicesResponse = &sEm3B
+var AdminListDevicesResponse_Devices = &sZXjJ
+var AdminListDevicesResponse_PaginationToken = &st8D0
+
+var AdminListGroupsForUserRequest = &sgPBs
+var AdminListGroupsForUserRequest_Username = &sMgHM
+var AdminListGroupsForUserRequest_UserPoolId = &sGBDU
+var AdminListGroupsForUserRequest_Limit = &suB6H
+var AdminListGroupsForUserRequest_NextToken = &skQU3
+
+var AdminListGroupsForUserResponse = &s8ZuH
+var AdminListGroupsForUserResponse_Groups = &s6jG2
+var AdminListGroupsForUserResponse_NextToken = &svPMN
+
+var AdminListUserAuthEventsRequest = &sdjBM
+var AdminListUserAuthEventsRequest_UserPoolId = &splzQ
+var AdminListUserAuthEventsRequest_Username = &sCH8z
+var AdminListUserAuthEventsRequest_MaxResults = &sctPm
+var AdminListUserAuthEventsRequest_NextToken = &s3VN2
+
+var AdminListUserAuthEventsResponse = &s5Nbh
+var AdminListUserAuthEventsResponse_AuthEvents = &sdwFX
+var AdminListUserAuthEventsResponse_NextToken = &sr6s4
+
+var AdminListUserSessionsRequest = &szuXG
+var AdminListUserSessionsRequest_UserPoolId = &sXAjT
+var AdminListUserSessionsRequest_Username = &sG0lx
+var AdminListUserSessionsRequest_NextToken = &sd2Ha
+
+var AdminListUserSessionsResponse = &sHAJG
+var AdminListUserSessionsResponse_Sessions = &sFik9
+var AdminListUserSessionsResponse_NextToken = &skveG
+
+var AdminRemoveUserFromGroupRequest = &s8VZi
+var AdminRemoveUserFromGroupRequest_UserPoolId = &sXPls
+var AdminRemoveUserFromGroupRequest_Username = &s12zz
+var AdminRemoveUserFromGroupRequest_GroupName = &sTFKk
+
+var AdminResetUserPasswordRequest = &sy3hz
+var AdminResetUserPasswordRequest_UserPoolId = &ssyFa
+var AdminResetUserPasswordRequest_Username = &sP77d
+var AdminResetUserPasswordRequest_ClientMetadata = &sZhML
+
+var AdminResetUserPasswordResponse = &s8oyZ
+
+var AdminRespondToAuthChallengeRequest = &s0r9P
+var AdminRespondToAuthChallengeRequest_UserPoolId = &s0vuQ
+var AdminRespondToAuthChallengeRequest_ClientId = &sJwrH
+var AdminRespondToAuthChallengeRequest_ChallengeName = &sIDwX
+var AdminRespondToAuthChallengeRequest_ChallengeResponses = &sbe4z
+var AdminRespondToAuthChallengeRequest_Session = &sAEca
+var AdminRespondToAuthChallengeRequest_AnalyticsMetadata = &sPmjd
+var AdminRespondToAuthChallengeRequest_ContextData = &swU0i
+var AdminRespondToAuthChallengeRequest_ClientMetadata = &sWVD6
+
+var AdminRespondToAuthChallengeResponse = &sot9A
+var AdminRespondToAuthChallengeResponse_ChallengeName = &s0OCN
+var AdminRespondToAuthChallengeResponse_Session = &snbzf
+var AdminRespondToAuthChallengeResponse_ChallengeParameters = &s3Wk6
+var AdminRespondToAuthChallengeResponse_AuthenticationResult = &sBODv
+var AdminRespondToAuthChallengeResponse_AvailableChallenges = &skKfW
+
+var AdminRevokeUserSessionRequest = &sYgle
+var AdminRevokeUserSessionRequest_UserPoolId = &sGfEo
+var AdminRevokeUserSessionRequest_Username = &sU3od
+var AdminRevokeUserSessionRequest_SessionId = &sJcRH
+var AdminRevokeUserSessionRequest_RevokeAssociatedSessions = &sVhoN
+
+var AdminRevokeUserSessionResponse = &sSOjS
+
+var AdminSetUserMFAPreferenceRequest = &sl2vn
+var AdminSetUserMFAPreferenceRequest_SMSMfaSettings = &swTNB
+var AdminSetUserMFAPreferenceRequest_SoftwareTokenMfaSettings = &s9gz6
+var AdminSetUserMFAPreferenceRequest_EmailMfaSettings = &s9Qvp
+var AdminSetUserMFAPreferenceRequest_WebAuthnMfaSettings = &sacim
+var AdminSetUserMFAPreferenceRequest_Username = &saOgd
+var AdminSetUserMFAPreferenceRequest_UserPoolId = &sxyhZ
+
+var AdminSetUserMFAPreferenceResponse = &sjBDv
+
+var AdminSetUserPasswordRequest = &sfsCm
+var AdminSetUserPasswordRequest_UserPoolId = &sYXbP
+var AdminSetUserPasswordRequest_Username = &s3BJi
+var AdminSetUserPasswordRequest_Password = &sSPGI
+var AdminSetUserPasswordRequest_Permanent = &svSC8
+
+var AdminSetUserPasswordResponse = &swcl5
+
+var AdminSetUserSettingsRequest = &svPUM
+var AdminSetUserSettingsRequest_UserPoolId = &sYGpI
+var AdminSetUserSettingsRequest_Username = &sf6mp
+var AdminSetUserSettingsRequest_MFAOptions = &s5cQa
+
+var AdminSetUserSettingsResponse = &s7lUE
+
+var AdminUpdateAuthEventFeedbackRequest = &s4itq
+var AdminUpdateAuthEventFeedbackRequest_UserPoolId = &sYI33
+var AdminUpdateAuthEventFeedbackRequest_Username = &sEvNb
+var AdminUpdateAuthEventFeedbackRequest_EventId = &sNAvr
+var AdminUpdateAuthEventFeedbackRequest_FeedbackValue = &swkKy
+
+var AdminUpdateAuthEventFeedbackResponse = &siyzs
+
+var AdminUpdateDeviceStatusRequest = &sXIls
+var AdminUpdateDeviceStatusRequest_UserPoolId = &sXW8L
+var AdminUpdateDeviceStatusRequest_Username = &sfOKz
+var AdminUpdateDeviceStatusRequest_DeviceKey = &sqoQp
+var AdminUpdateDeviceStatusRequest_DeviceRememberedStatus = &sW64V
+
+var AdminUpdateDeviceStatusResponse = &sE4pr
+
+var AdminUpdateUserAttributesRequest = &sBuAH
+var AdminUpdateUserAttributesRequest_UserPoolId = &s7x7v
+var AdminUpdateUserAttributesRequest_Username = &srIZA
+var AdminUpdateUserAttributesRequest_UserAttributes = &soLXZ
+var AdminUpdateUserAttributesRequest_ClientMetadata = &sfQhF
+
+var AdminUpdateUserAttributesResponse = &szPi1
+
+var AdminUserGlobalSignOutRequest = &steu8
+var AdminUserGlobalSignOutRequest_UserPoolId = &sDUjc
+var AdminUserGlobalSignOutRequest_Username = &sfKPQ
+
+var AdminUserGlobalSignOutResponse = &sltpr
+
+var AssociateSoftwareTokenRequest = &sQQR8
+var AssociateSoftwareTokenRequest_AccessToken = &sKBTj
+var AssociateSoftwareTokenRequest_Session = &sZycT
+
+var AssociateSoftwareTokenResponse = &swokG
+var AssociateSoftwareTokenResponse_SecretCode = &sKc0M
+var AssociateSoftwareTokenResponse_Session = &suM51
+
+var CancelPointInTimeRecoveryRequest = &sOEbw
+var CancelPointInTimeRecoveryRequest_UserPoolId = &suxXH
+var CancelPointInTimeRecoveryRequest_RestoreId = &sP81q
+
+var CancelPointInTimeRecoveryResponse = &s89ZC
+var CancelPointInTimeRecoveryResponse_Restoration = &sJTDL
+
+var ChangePasswordRequest = &s6ixs
+var ChangePasswordRequest_PreviousPassword = &sym2b
+var ChangePasswordRequest_ProposedPassword = &sNdP0
+var ChangePasswordRequest_AccessToken = &sgaQZ
+
+var ChangePasswordResponse = &slpLr
+
+var CompleteWebAuthnRegistrationRequest = &sVWCC
+var CompleteWebAuthnRegistrationRequest_AccessToken = &sATER
+var CompleteWebAuthnRegistrationRequest_Credential = &syvwn
+
+var CompleteWebAuthnRegistrationResponse = &s5c9y
+
+var ConfirmDeviceRequest = &sJPTv
+var ConfirmDeviceRequest_AccessToken = &s5pzX
+var ConfirmDeviceRequest_DeviceKey = &sKogC
+var ConfirmDeviceRequest_DeviceSecretVerifierConfig = &s3kJN
+var ConfirmDeviceRequest_DeviceName = &se5Lb
+
+var ConfirmDeviceResponse = &sxc8N
+var ConfirmDeviceResponse_UserConfirmationNecessary = &sHxCZ
+
+var ConfirmForgotPasswordRequest = &sxihz
+var ConfirmForgotPasswordRequest_ClientId = &s6eK1
+var ConfirmForgotPasswordRequest_SecretHash = &sQDTR
+var ConfirmForgotPasswordRequest_Username = &sMiFU
+var ConfirmForgotPasswordRequest_ConfirmationCode = &sOkOM
+var ConfirmForgotPasswordRequest_Password = &sXZ6s
+var ConfirmForgotPasswordRequest_AnalyticsMetadata = &slYwy
+var ConfirmForgotPasswordRequest_UserContextData = &sAWeN
+var ConfirmForgotPasswordRequest_ClientMetadata = &spMDj
+
+var ConfirmForgotPasswordResponse = &s3Snf
+
+var ConfirmSignUpRequest = &syFv0
+var ConfirmSignUpRequest_ClientId = &sxh3C
+var ConfirmSignUpRequest_SecretHash = &skcFo
+var ConfirmSignUpRequest_Username = &scdaN
+var ConfirmSignUpRequest_ConfirmationCode = &sylWM
+var ConfirmSignUpRequest_ForceAliasCreation = &sWqYa
+var ConfirmSignUpRequest_AnalyticsMetadata = &sS2jg
+var ConfirmSignUpRequest_UserContextData = &sH3vS
+var ConfirmSignUpRequest_ClientMetadata = &sav8K
+var ConfirmSignUpRequest_Session = &sEVQJ
+
+var ConfirmSignUpResponse = &s01nY
+var ConfirmSignUpResponse_Session = &si4bt
+
+var CreateCIMDPolicyRequest = &sVavK
+var CreateCIMDPolicyRequest_UserPoolId = &sm4v9
+var CreateCIMDPolicyRequest_ClientId = &ssgiZ
+var CreateCIMDPolicyRequest_PolicyName = &su6uW
+var CreateCIMDPolicyRequest_CacheDuration = &sCyMu
+var CreateCIMDPolicyRequest_URLPatterns = &sDyLm
+
+var CreateCIMDPolicyResponse = &s9QLg
+var CreateCIMDPolicyResponse_CIMDPolicy = &sMsGz
+
+var CreateGroupRequest = &srbql
+var CreateGroupRequest_GroupName = &s0lbr
+var CreateGroupRequest_UserPoolId = &sFUGY
+var CreateGroupRequest_Description = &swfsO
+var CreateGroupRequest_RoleArn = &sVras
+var CreateGroupRequest_Precedence = &sbaKZ
+
+var CreateGroupResponse = &sAymr
+var CreateGroupResponse_Group = &snvIk
+
+var CreateIdentityProviderRequest = &siNPg
+var CreateIdentityProviderRequest_UserPoolId = &sWBj8
+var CreateIdentityProviderRequest_ProviderName = &s3750
+var CreateIdentityProviderRequest_ProviderType = &sJQJG
+var CreateIdentityProviderRequest_ProviderDetails = &s6z1V
+var CreateIdentityProviderRequest_AttributeMapping = &sjDNj
+var CreateIdentityProviderRequest_IdpIdentifiers = &s6Yf9
+var CreateIdentityProviderRequest_AcrMapping = &sMfBa
+
+var CreateIdentityProviderResponse = &sDvWD
+var CreateIdentityProviderResponse_IdentityProvider = &syYkN
+
+var CreateManagedLoginBrandingRequest = &sZiyX
+var CreateManagedLoginBrandingRequest_UserPoolId = &sNZz5
+var CreateManagedLoginBrandingRequest_ClientId = &sVhAW
+var CreateManagedLoginBrandingRequest_UseCognitoProvidedValues = &szxg0
+var CreateManagedLoginBrandingRequest_Settings = &sVkZT
+var CreateManagedLoginBrandingRequest_Assets = &sfArF
+
+var CreateManagedLoginBrandingResponse = &skDwM
+var CreateManagedLoginBrandingResponse_ManagedLoginBranding = &swjHh
+
+var CreateResourceServerRequest = &sbP9A
+var CreateResourceServerRequest_UserPoolId = &s7W6d
+var CreateResourceServerRequest_Identifier = &syDZg
+var CreateResourceServerRequest_Name = &slxci
+var CreateResourceServerRequest_Scopes = &slV0p
+
+var CreateResourceServerResponse = &sDAZT
+var CreateResourceServerResponse_ResourceServer = &s4ND9
+
+var CreateTermsRequest = &sIdwW
+var CreateTermsRequest_UserPoolId = &svK0q
+var CreateTermsRequest_ClientId = &sp22T
+var CreateTermsRequest_TermsName = &skLab
+var CreateTermsRequest_TermsSource = &s3PS1
+var CreateTermsRequest_Enforcement = &sc7Y4
+var CreateTermsRequest_Links = &sCtdI
+
+var CreateTermsResponse = &s5nz1
+var CreateTermsResponse_Terms = &sxeEq
+
+var CreateUserImportJobRequest = &s2xNH
+var CreateUserImportJobRequest_JobName = &s0KO5
+var CreateUserImportJobRequest_UserPoolId = &soaRx
+var CreateUserImportJobRequest_CloudWatchLogsRoleArn = &sYBfA
+var CreateUserImportJobRequest_PasswordHashingAlgorithm = &sjvdY
+
+var CreateUserImportJobResponse = &sAKZ6
+var CreateUserImportJobResponse_UserImportJob = &sh9Am
+
+var CreateUserPoolClientRequest = &s67MG
+var CreateUserPoolClientRequest_UserPoolId = &sXonW
+var CreateUserPoolClientRequest_ClientName = &sSvew
+var CreateUserPoolClientRequest_GenerateSecret = &s0kaF
+var CreateUserPoolClientRequest_ClientSecret = &s1Gll
+var CreateUserPoolClientRequest_RefreshTokenValidity = &sJGfA
+var CreateUserPoolClientRequest_AccessTokenValidity = &smEFj
+var CreateUserPoolClientRequest_IdTokenValidity = &s2iJH
+var CreateUserPoolClientRequest_TokenValidityUnits = &srSxC
+var CreateUserPoolClientRequest_ReadAttributes = &sCPCq
+var CreateUserPoolClientRequest_WriteAttributes = &sKBIl
+var CreateUserPoolClientRequest_ExplicitAuthFlows = &s9Jmi
+var CreateUserPoolClientRequest_SupportedIdentityProviders = &sJfhF
+var CreateUserPoolClientRequest_CallbackURLs = &ssv2n
+var CreateUserPoolClientRequest_LogoutURLs = &stQbU
+var CreateUserPoolClientRequest_DefaultRedirectURI = &sxs8r
+var CreateUserPoolClientRequest_AllowedOAuthFlows = &sTGIX
+var CreateUserPoolClientRequest_AllowedOAuthScopes = &syAfK
+var CreateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient = &s0SHU
+var CreateUserPoolClientRequest_AnalyticsConfiguration = &sAroX
+var CreateUserPoolClientRequest_PreventUserExistenceErrors = &sb44V
+var CreateUserPoolClientRequest_EnableTokenRevocation = &seMSy
+var CreateUserPoolClientRequest_EnablePropagateAdditionalUserContextData = &s4VfD
+var CreateUserPoolClientRequest_AuthSessionValidity = &s6eis
+var CreateUserPoolClientRequest_RefreshTokenRotation = &sufPf
+var CreateUserPoolClientRequest_PublishSecretsInAWSSecretsManager = &sXEiX
+
+var CreateUserPoolClientResponse = &scbt2
+var CreateUserPoolClientResponse_UserPoolClient = &s9ou7
+
+var CreateUserPoolDomainRequest = &sXlbv
+var CreateUserPoolDomainRequest_Domain = &sARWh
+var CreateUserPoolDomainRequest_UserPoolId = &sDWCw
+var CreateUserPoolDomainRequest_ManagedLoginVersion = &srqBz
+var CreateUserPoolDomainRequest_CustomDomainConfig = &szGC9
+var CreateUserPoolDomainRequest_Routing = &soBWD
+
+var CreateUserPoolDomainResponse = &s8PXU
+var CreateUserPoolDomainResponse_ManagedLoginVersion = &sLIyt
+var CreateUserPoolDomainResponse_CloudFrontDomain = &streN
+var CreateUserPoolDomainResponse_Routing = &spwyt
+
+var CreateUserPoolRequest = &sTxWq
+var CreateUserPoolRequest_PoolName = &se3aI
+var CreateUserPoolRequest_Policies = &sfVFm
+var CreateUserPoolRequest_DeletionProtection = &slf6W
+var CreateUserPoolRequest_LambdaConfig = &sAer9
+var CreateUserPoolRequest_AutoVerifiedAttributes = &sSL95
+var CreateUserPoolRequest_AliasAttributes = &sptv7
+var CreateUserPoolRequest_UsernameAttributes = &s6OpA
+var CreateUserPoolRequest_SmsVerificationMessage = &shDty
+var CreateUserPoolRequest_EmailVerificationMessage = &sJUzd
+var CreateUserPoolRequest_EmailVerificationSubject = &sUHlE
+var CreateUserPoolRequest_VerificationMessageTemplate = &sdTIc
+var CreateUserPoolRequest_SmsAuthenticationMessage = &saENw
+var CreateUserPoolRequest_MfaConfiguration = &sd7i6
+var CreateUserPoolRequest_UserAttributeUpdateSettings = &ssPXR
+var CreateUserPoolRequest_DeviceConfiguration = &stKyY
+var CreateUserPoolRequest_EmailConfiguration = &sxCQ7
+var CreateUserPoolRequest_SmsConfiguration = &s4Io2
+var CreateUserPoolRequest_UserPoolTags = &sCMW4
+var CreateUserPoolRequest_AdminCreateUserConfig = &sPERb
+var CreateUserPoolRequest_Schema = &s2dEE
+var CreateUserPoolRequest_UserPoolAddOns = &s8K6s
+var CreateUserPoolRequest_DcrConfiguration = &s523s
+var CreateUserPoolRequest_UsernameConfiguration = &s6PNO
+var CreateUserPoolRequest_AccountRecoverySetting = &sueh2
+var CreateUserPoolRequest_UserPoolTier = &sJ9tz
+var CreateUserPoolRequest_KeyConfiguration = &svtoo
+var CreateUserPoolRequest_IssuerConfiguration = &sFeJL
+var CreateUserPoolRequest_AcrConfiguration = &sTW6N
+
+var CreateUserPoolResponse = &stMmK
+var CreateUserPoolResponse_UserPool = &sf9j2
+
+var CreateUserPoolReplicaRequest = &sp1Ey
+var CreateUserPoolReplicaRequest_UserPoolId = &s4n4c
+var CreateUserPoolReplicaRequest_RegionName = &sYQTH
+var CreateUserPoolReplicaRequest_UserPoolTags = &shmk6
+
+var CreateUserPoolReplicaResponse = &spzDd
+var CreateUserPoolReplicaResponse_UserPoolReplica = &ss9Li
+
+var DeleteCIMDPolicyRequest = &sLzPn
+var DeleteCIMDPolicyRequest_UserPoolId = &sbIFR
+var DeleteCIMDPolicyRequest_CIMDPolicyId = &sJLUX
+
+var DeleteCIMDPolicyResponse = &s6q09
+
+var DeleteGroupRequest = &s2WgV
+var DeleteGroupRequest_GroupName = &s3jHY
+var DeleteGroupRequest_UserPoolId = &smyOy
+
+var DeleteIdentityProviderRequest = &sOx37
+var DeleteIdentityProviderRequest_UserPoolId = &sgtuC
+var DeleteIdentityProviderRequest_ProviderName = &sv20Y
+
+var DeleteManagedLoginBrandingRequest = &scCkB
+var DeleteManagedLoginBrandingRequest_ManagedLoginBrandingId = &sfl98
+var DeleteManagedLoginBrandingRequest_UserPoolId = &sJH7u
+
+var DeleteResourceServerRequest = &spz7c
+var DeleteResourceServerRequest_UserPoolId = &snt5Z
+var DeleteResourceServerRequest_Identifier = &sG2ZY
+
+var DeleteTermsRequest = &sLzGl
+var DeleteTermsRequest_TermsId = &srlW6
+var DeleteTermsRequest_UserPoolId = &sotDN
+
+var DeleteUserAttributesRequest = &sl3Ts
+var DeleteUserAttributesRequest_UserAttributeNames = &sSTRp
+var DeleteUserAttributesRequest_AccessToken = &s99v9
+
+var DeleteUserAttributesResponse = &sAOxg
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_AccessToken = &s73Qu
+
+var DeleteUserPoolClientRequest = &sY2W9
+var DeleteUserPoolClientRequest_UserPoolId = &sCXdv
+var DeleteUserPoolClientRequest_ClientId = &sfivC
+
+var DeleteUserPoolClientSecretRequest = &skpjn
+var DeleteUserPoolClientSecretRequest_UserPoolId = &sBuUY
+var DeleteUserPoolClientSecretRequest_ClientId = &sn8hf
+var DeleteUserPoolClientSecretRequest_ClientSecretId = &sjsoU
+
+var DeleteUserPoolClientSecretResponse = &s1EN0
+
+var DeleteUserPoolDomainRequest = &syVvZ
+var DeleteUserPoolDomainRequest_Domain = &sPC6V
+var DeleteUserPoolDomainRequest_UserPoolId = &sOCAX
+
+var DeleteUserPoolDomainResponse = &s4JvW
+
+var DeleteUserPoolRequest = &sShPh
+var DeleteUserPoolRequest_UserPoolId = &s5Xnc
+
+var DeleteUserPoolReplicaRequest = &sgzKS
+var DeleteUserPoolReplicaRequest_UserPoolId = &sBuoX
+var DeleteUserPoolReplicaRequest_RegionName = &sIq0K
+
+var DeleteUserPoolReplicaResponse = &sVis2
+var DeleteUserPoolReplicaResponse_UserPoolReplica = &shrZO
+
+var DeleteWebAuthnCredentialRequest = &sw4vd
+var DeleteWebAuthnCredentialRequest_AccessToken = &saQvK
+var DeleteWebAuthnCredentialRequest_CredentialId = &sH5aY
+
+var DeleteWebAuthnCredentialResponse = &svk1c
+
+var DescribeCIMDPolicyRequest = &sF5nB
+var DescribeCIMDPolicyRequest_UserPoolId = &sq7qI
+var DescribeCIMDPolicyRequest_CIMDPolicyId = &sh3Ug
+
+var DescribeCIMDPolicyResponse = &szwvZ
+var DescribeCIMDPolicyResponse_CIMDPolicy = &sU39K
+
+var DescribeIdentityProviderRequest = &sWBDC
+var DescribeIdentityProviderRequest_UserPoolId = &sT61p
+var DescribeIdentityProviderRequest_ProviderName = &sOgep
+
+var DescribeIdentityProviderResponse = &sAmHx
+var DescribeIdentityProviderResponse_IdentityProvider = &suhLz
+
+var DescribeManagedLoginBrandingByClientRequest = &s6sBM
+var DescribeManagedLoginBrandingByClientRequest_UserPoolId = &sSEqP
+var DescribeManagedLoginBrandingByClientRequest_ClientId = &sNVha
+var DescribeManagedLoginBrandingByClientRequest_ReturnMergedResources = &s5jSY
+
+var DescribeManagedLoginBrandingByClientResponse = &s9XBN
+var DescribeManagedLoginBrandingByClientResponse_ManagedLoginBranding = &slfDW
+
+var DescribeManagedLoginBrandingRequest = &srZBe
+var DescribeManagedLoginBrandingRequest_UserPoolId = &sJMbP
+var DescribeManagedLoginBrandingRequest_ManagedLoginBrandingId = &s9QFv
+var DescribeManagedLoginBrandingRequest_ReturnMergedResources = &soeKc
+
+var DescribeManagedLoginBrandingResponse = &s8Ky1
+var DescribeManagedLoginBrandingResponse_ManagedLoginBranding = &sEHQK
+
+var DescribePointInTimeRecoveryRequest = &sOapn
+var DescribePointInTimeRecoveryRequest_UserPoolId = &suImx
+var DescribePointInTimeRecoveryRequest_RestoreId = &swJJu
+
+var DescribePointInTimeRecoveryResponse = &sR1dZ
+var DescribePointInTimeRecoveryResponse_Restoration = &sqUpk
+
+var DescribeResourceServerRequest = &srQoT
+var DescribeResourceServerRequest_UserPoolId = &sw7wR
+var DescribeResourceServerRequest_Identifier = &silYw
+
+var DescribeResourceServerResponse = &saL2C
+var DescribeResourceServerResponse_ResourceServer = &sOin1
+
+var DescribeRiskConfigurationRequest = &sfHoV
+var DescribeRiskConfigurationRequest_UserPoolId = &s0Ro7
+var DescribeRiskConfigurationRequest_ClientId = &souxX
+
+var DescribeRiskConfigurationResponse = &sP8XQ
+var DescribeRiskConfigurationResponse_RiskConfiguration = &slWy1
+
+var DescribeTermsByClientRequest = &sCwvz
+var DescribeTermsByClientRequest_ClientId = &sTd0B
+var DescribeTermsByClientRequest_UserPoolId = &sFwb0
+var DescribeTermsByClientRequest_TermsName = &sqlvk
+
+var DescribeTermsByClientResponse = &sAd5V
+var DescribeTermsByClientResponse_Terms = &soPg1
+
+var DescribeTermsRequest = &sw5kR
+var DescribeTermsRequest_TermsId = &sBxpq
+var DescribeTermsRequest_UserPoolId = &scBrW
+
+var DescribeTermsResponse = &s4wpQ
+var DescribeTermsResponse_Terms = &sEecg
+
+var DescribeUserImportJobRequest = &syTNn
+var DescribeUserImportJobRequest_UserPoolId = &sjZMZ
+var DescribeUserImportJobRequest_JobId = &sd8A8
+
+var DescribeUserImportJobResponse = &sRH37
+var DescribeUserImportJobResponse_UserImportJob = &sDIGk
+
+var DescribeUserPoolClientRequest = &s3eNa
+var DescribeUserPoolClientRequest_UserPoolId = &swbJy
+var DescribeUserPoolClientRequest_ClientId = &s63FG
+
+var DescribeUserPoolClientResponse = &sQPl7
+var DescribeUserPoolClientResponse_UserPoolClient = &sNAYA
+
+var DescribeUserPoolDomainRequest = &sOMEr
+var DescribeUserPoolDomainRequest_Domain = &smRV3
+
+var DescribeUserPoolDomainResponse = &sP7bP
+var DescribeUserPoolDomainResponse_DomainDescription = &s8YC3
+
+var DescribeUserPoolRequest = &s2ZuF
+var DescribeUserPoolRequest_UserPoolId = &sSSXI
+
+var DescribeUserPoolResponse = &sJefv
+var DescribeUserPoolResponse_UserPool = &sbr53
+
+var ForgetDeviceRequest = &sRJ9H
+var ForgetDeviceRequest_AccessToken = &suyU0
+var ForgetDeviceRequest_DeviceKey = &ssWKU
+
+var ForgotPasswordRequest = &s9DbN
+var ForgotPasswordRequest_ClientId = &s70Kc
+var ForgotPasswordRequest_SecretHash = &s90l8
+var ForgotPasswordRequest_UserContextData = &stBTK
+var ForgotPasswordRequest_Username = &snG8p
+var ForgotPasswordRequest_AnalyticsMetadata = &sSqMZ
+var ForgotPasswordRequest_ClientMetadata = &sUFHz
+
+var ForgotPasswordResponse = &su1Qa
+var ForgotPasswordResponse_CodeDeliveryDetails = &smyFW
+
+var GetClientTokenRequest = &sT1pQ
+var GetClientTokenRequest_ClientId = &sQuZv
+var GetClientTokenRequest_Secret = &sMrLk
+var GetClientTokenRequest_Scopes = &swUzR
+var GetClientTokenRequest_ClientMetadata = &sWfAu
+
+var GetClientTokenResponse = &sGnAx
+var GetClientTokenResponse_ClientAuthenticationResult = &ssfrk
+
+var GetCSVHeaderRequest = &sz0PJ
+var GetCSVHeaderRequest_UserPoolId = &shtGN
+
+var GetCSVHeaderResponse = &sBqB1
+var GetCSVHeaderResponse_UserPoolId = &svYdV
+var GetCSVHeaderResponse_CSVHeader = &sixxQ
+
+var GetDerivedTokenRequest = &sIFMI
+var GetDerivedTokenRequest_ClientId = &saoEH
+var GetDerivedTokenRequest_ClientSecret = &sbFPM
+var GetDerivedTokenRequest_SubjectToken = &spWpi
+var GetDerivedTokenRequest_SubjectTokenType = &sA65T
+var GetDerivedTokenRequest_SubjectTokenProviderName = &sZpdn
+var GetDerivedTokenRequest_ActorToken = &s2bTF
+var GetDerivedTokenRequest_ActorTokenType = &s2cth
+var GetDerivedTokenRequest_ActorTokenProviderName = &saVZ8
+var GetDerivedTokenRequest_Scopes = &sjkx4
+var GetDerivedTokenRequest_Audiences = &sEg33
+var GetDerivedTokenRequest_Resources = &sJhev
+var GetDerivedTokenRequest_RequestedTokenType = &sRcD7
+
+var GetDerivedTokenResponse = &s70Jj
+var GetDerivedTokenResponse_IssuedToken = &sGbZ2
+var GetDerivedTokenResponse_IssuedTokenType = &sh1vh
+var GetDerivedTokenResponse_TokenType = &sP8bW
+var GetDerivedTokenResponse_ExpiresIn = &sXJS0
+var GetDerivedTokenResponse_Scopes = &sZM0Q
+
+var GetDeviceRequest = &sCkcv
+var GetDeviceRequest_DeviceKey = &sCl5p
+var GetDeviceRequest_AccessToken = &s73lf
+
+var GetDeviceResponse = &sBbyo
+var GetDeviceResponse_Device = &sxYxW
+
+var GetGroupRequest = &ssCBM
+var GetGroupRequest_GroupName = &sNGgp
+var GetGroupRequest_UserPoolId = &sx3Uk
+
+var GetGroupResponse = &sHoun
+var GetGroupResponse_Group = &sTdF5
+
+var GetIdentityProviderByIdentifierRequest = &sHGxs
+var GetIdentityProviderByIdentifierRequest_UserPoolId = &skGku
+var GetIdentityProviderByIdentifierRequest_IdpIdentifier = &sqazp
+
+var GetIdentityProviderByIdentifierResponse = &sOT4N
+var GetIdentityProviderByIdentifierResponse_IdentityProvider = &sqifM
+
+var GetLogDeliveryConfigurationRequest = &sLo0h
+var GetLogDeliveryConfigurationRequest_UserPoolId = &ssUam
+
+var GetLogDeliveryConfigurationResponse = &sFP5L
+var GetLogDeliveryConfigurationResponse_LogDeliveryConfiguration = &sHntR
+
+var GetProvisionedLimitRequest = &sURgM
+var GetProvisionedLimitRequest_LimitDefinition = &sS36N
+
+var GetProvisionedLimitResponse = &sbNtO
+var GetProvisionedLimitResponse_Limit = &sdyoY
+
+var GetSigningCertificateRequest = &sk7hX
+var GetSigningCertificateRequest_UserPoolId = &s53HB
+
+var GetSigningCertificateResponse = &sSgKZ
+var GetSigningCertificateResponse_Certificate = &sXdch
+
+var GetTokensFromRefreshTokenRequest = &saiJ6
+var GetTokensFromRefreshTokenRequest_RefreshToken = &sN35x
+var GetTokensFromRefreshTokenRequest_ClientId = &sdBZ9
+var GetTokensFromRefreshTokenRequest_ClientSecret = &s72Yi
+var GetTokensFromRefreshTokenRequest_DeviceKey = &sPDlS
+var GetTokensFromRefreshTokenRequest_ClientMetadata = &sFzcw
+
+var GetTokensFromRefreshTokenResponse = &s7DzL
+var GetTokensFromRefreshTokenResponse_AuthenticationResult = &sQeZf
+
+var GetUICustomizationRequest = &sHBTX
+var GetUICustomizationRequest_UserPoolId = &sFma6
+var GetUICustomizationRequest_ClientId = &sceAU
+
+var GetUICustomizationResponse = &s8lkv
+var GetUICustomizationResponse_UICustomization = &sWHJX
+
+var GetUserAttributeVerificationCodeRequest = &stTqk
+var GetUserAttributeVerificationCodeRequest_AccessToken = &skeGk
+var GetUserAttributeVerificationCodeRequest_AttributeName = &sQQSJ
+var GetUserAttributeVerificationCodeRequest_ClientMetadata = &ss663
+
+var GetUserAttributeVerificationCodeResponse = &syoZg
+var GetUserAttributeVerificationCodeResponse_CodeDeliveryDetails = &sN3nx
+
+var GetUserAuthFactorsRequest = &sU6Lq
+var GetUserAuthFactorsRequest_AccessToken = &spfIX
+
+var GetUserAuthFactorsResponse = &sfvtI
+var GetUserAuthFactorsResponse_Username = &suVMl
+var GetUserAuthFactorsResponse_PreferredMfaSetting = &slh1X
+var GetUserAuthFactorsResponse_UserMFASettingList = &sJSA0
+var GetUserAuthFactorsResponse_ConfiguredUserAuthFactors = &sDnDb
+
+var GetUserRequest = &sLYdM
+var GetUserRequest_AccessToken = &spR73
+
+var GetUserResponse = &swjOh
+var GetUserResponse_Username = &sPVBP
+var GetUserResponse_UserAttributes = &s3TKP
+var GetUserResponse_MFAOptions = &szMZE
+var GetUserResponse_PreferredMfaSetting = &siDkn
+var GetUserResponse_UserMFASettingList = &sHaZV
+
+var GetUserPoolClientSessionConfigurationRequest = &svrfM
+var GetUserPoolClientSessionConfigurationRequest_UserPoolId = &sGWBw
+var GetUserPoolClientSessionConfigurationRequest_ClientId = &sZLQW
+
+var GetUserPoolClientSessionConfigurationResponse = &sXDuC
+var GetUserPoolClientSessionConfigurationResponse_UserPoolId = &sBNP0
+var GetUserPoolClientSessionConfigurationResponse_ClientId = &slxZ8
+var GetUserPoolClientSessionConfigurationResponse_SSOSession = &sbDjH
+
+var GetUserPoolMfaConfigRequest = &sHaGg
+var GetUserPoolMfaConfigRequest_UserPoolId = &shc1W
+
+var GetUserPoolMfaConfigResponse = &sdFUU
+var GetUserPoolMfaConfigResponse_SmsMfaConfiguration = &syluM
+var GetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration = &sbxAG
+var GetUserPoolMfaConfigResponse_EmailMfaConfiguration = &sh8DG
+var GetUserPoolMfaConfigResponse_MfaConfiguration = &siUGl
+var GetUserPoolMfaConfigResponse_WebAuthnConfiguration = &sjiG1
+
+var GetUserPoolSessionConfigurationRequest = &soEnF
+var GetUserPoolSessionConfigurationRequest_UserPoolId = &s29jf
+
+var GetUserPoolSessionConfigurationResponse = &sC7Cs
+var GetUserPoolSessionConfigurationResponse_UserPoolId = &srgCe
+var GetUserPoolSessionConfigurationResponse_UserSessionTracking = &sYzjP
+var GetUserPoolSessionConfigurationResponse_TokenSession = &sPdKE
+
+var GlobalSignOutRequest = &sGNIA
+var GlobalSignOutRequest_AccessToken = &somJZ
+
+var GlobalSignOutResponse = &sbuzM
+
+var InitiateAuthRequest = &sBcQM
+var InitiateAuthRequest_AuthFlow = &sJqwj
+var InitiateAuthRequest_AuthParameters = &scwAi
+var InitiateAuthRequest_ClientMetadata = &sia03
+var InitiateAuthRequest_ClientId = &sd08D
+var InitiateAuthRequest_AnalyticsMetadata = &sCdKI
+var InitiateAuthRequest_UserContextData = &sNY8M
+var InitiateAuthRequest_Session = &sN7Os
+
+var InitiateAuthResponse = &sPfql
+var InitiateAuthResponse_ChallengeName = &s8Gcl
+var InitiateAuthResponse_Session = &sbyxU
+var InitiateAuthResponse_ChallengeParameters = &sWbxZ
+var InitiateAuthResponse_AuthenticationResult = &sSLck
+var InitiateAuthResponse_AvailableChallenges = &sXhFu
+
+var InitiatePointInTimeRecoveryRequest = &s7B5e
+var InitiatePointInTimeRecoveryRequest_UserPoolId = &sbXjG
+var InitiatePointInTimeRecoveryRequest_RestoreTimestamp = &s9m72
+
+var InitiatePointInTimeRecoveryResponse = &s4UGw
+var InitiatePointInTimeRecoveryResponse_Restoration = &spG2E
+
+var ListCIMDPoliciesRequest = &sAoMg
+var ListCIMDPoliciesRequest_UserPoolId = &sLL70
+var ListCIMDPoliciesRequest_NextToken = &sglMl
+var ListCIMDPoliciesRequest_MaxResults = &s6WjJ
+
+var ListCIMDPoliciesResponse = &s7yBV
+var ListCIMDPoliciesResponse_NextToken = &spMuo
+var ListCIMDPoliciesResponse_CIMDPolicies = &sKAXm
+
+var ListClientMetadataURLsRequest = &sw2bP
+var ListClientMetadataURLsRequest_UserPoolId = &sQAOB
+var ListClientMetadataURLsRequest_CIMDPolicyId = &sItdK
+var ListClientMetadataURLsRequest_NextToken = &sTDY0
+var ListClientMetadataURLsRequest_MaxResults = &sJA7r
+
+var ListClientMetadataURLsResponse = &sJo1B
+var ListClientMetadataURLsResponse_NextToken = &sk5P9
+var ListClientMetadataURLsResponse_ClientMetadataURLs = &snhKE
+
+var ListDevicesRequest = &sOU9C
+var ListDevicesRequest_AccessToken = &sij7X
+var ListDevicesRequest_Limit = &sQpzs
+var ListDevicesRequest_PaginationToken = &s1Wgn
+
+var ListDevicesResponse = &sUT2c
+var ListDevicesResponse_Devices = &styKf
+var ListDevicesResponse_PaginationToken = &syJ1s
+
+var ListGroupsRequest = &slRfA
+var ListGroupsRequest_UserPoolId = &sx3KJ
+var ListGroupsRequest_Limit = &sYC1u
+var ListGroupsRequest_NextToken = &s7lZ6
+
+var ListGroupsResponse = &sER2J
+var ListGroupsResponse_Groups = &stXVM
+var ListGroupsResponse_NextToken = &snPxO
+
+var ListIdentityProvidersRequest = &sa7cz
+var ListIdentityProvidersRequest_UserPoolId = &sfz3v
+var ListIdentityProvidersRequest_MaxResults = &scUCJ
+var ListIdentityProvidersRequest_NextToken = &sDBzs
+
+var ListIdentityProvidersResponse = &sJU3D
+var ListIdentityProvidersResponse_Providers = &smEDJ
+var ListIdentityProvidersResponse_NextToken = &sR4aJ
+
+var ListPointInTimeRecoveriesRequest = &sMund
+var ListPointInTimeRecoveriesRequest_UserPoolId = &sqQbS
+var ListPointInTimeRecoveriesRequest_NextToken = &sVyoS
+var ListPointInTimeRecoveriesRequest_MaxResults = &shemT
+
+var ListPointInTimeRecoveriesResponse = &sQ4eu
+var ListPointInTimeRecoveriesResponse_Restorations = &smxNW
+var ListPointInTimeRecoveriesResponse_NextToken = &sac82
+
+var ListResourceServersRequest = &sDCeQ
+var ListResourceServersRequest_UserPoolId = &sH1Tf
+var ListResourceServersRequest_MaxResults = &sbqiM
+var ListResourceServersRequest_NextToken = &samLd
+
+var ListResourceServersResponse = &sasxr
+var ListResourceServersResponse_ResourceServers = &sewdo
+var ListResourceServersResponse_NextToken = &sTRQ3
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTermsRequest = &sJSUY
+var ListTermsRequest_UserPoolId = &sOdLc
+var ListTermsRequest_MaxResults = &sq8rz
+var ListTermsRequest_NextToken = &sxpcl
+
+var ListTermsResponse = &sYuvo
+var ListTermsResponse_Terms = &sSHoa
+var ListTermsResponse_NextToken = &sLeCi
+
+var ListUserImportJobsRequest = &sdGND
+var ListUserImportJobsRequest_UserPoolId = &sVISs
+var ListUserImportJobsRequest_MaxResults = &sVNBQ
+var ListUserImportJobsRequest_PaginationToken = &sNc89
+
+var ListUserImportJobsResponse = &sGmmp
+var ListUserImportJobsResponse_UserImportJobs = &smJrp
+var ListUserImportJobsResponse_PaginationToken = &sQfAO
+
+var ListUserPoolClientSecretsRequest = &szsqw
+var ListUserPoolClientSecretsRequest_UserPoolId = &sAxba
+var ListUserPoolClientSecretsRequest_ClientId = &sVuBM
+var ListUserPoolClientSecretsRequest_NextToken = &s3KHy
+
+var ListUserPoolClientSecretsResponse = &snSfQ
+var ListUserPoolClientSecretsResponse_ClientSecrets = &scXmX
+var ListUserPoolClientSecretsResponse_NextToken = &sV9ZG
+
+var ListUserPoolClientsRequest = &s2bq2
+var ListUserPoolClientsRequest_UserPoolId = &sWR7p
+var ListUserPoolClientsRequest_MaxResults = &sC471
+var ListUserPoolClientsRequest_NextToken = &s7lVf
+var ListUserPoolClientsRequest_ClientType = &snwmN
+
+var ListUserPoolClientsResponse = &sodm9
+var ListUserPoolClientsResponse_UserPoolClients = &sHicl
+var ListUserPoolClientsResponse_NextToken = &snHdA
+
+var ListUserPoolReplicasRequest = &sXBUC
+var ListUserPoolReplicasRequest_UserPoolId = &sovJn
+var ListUserPoolReplicasRequest_NextToken = &sOvNx
+
+var ListUserPoolReplicasResponse = &sWEn8
+var ListUserPoolReplicasResponse_UserPoolReplicas = &s4gtu
+var ListUserPoolReplicasResponse_NextToken = &sPbOf
+
+var ListUserPoolsRequest = &sbjQj
+var ListUserPoolsRequest_NextToken = &shE12
+var ListUserPoolsRequest_MaxResults = &svhgA
+
+var ListUserPoolsResponse = &s837V
+var ListUserPoolsResponse_UserPools = &sjEeV
+var ListUserPoolsResponse_NextToken = &snJSR
+
+var ListUserSessionsRequest = &shQ2M
+var ListUserSessionsRequest_AccessToken = &svWs0
+var ListUserSessionsRequest_NextToken = &s8hpF
+
+var ListUserSessionsResponse = &s5RRG
+var ListUserSessionsResponse_Sessions = &sj8rV
+var ListUserSessionsResponse_NextToken = &scWRh
+
+var ListUsersInGroupRequest = &sRFa4
+var ListUsersInGroupRequest_UserPoolId = &sigkH
+var ListUsersInGroupRequest_GroupName = &s3aLp
+var ListUsersInGroupRequest_Limit = &sPeac
+var ListUsersInGroupRequest_NextToken = &sC9SQ
+
+var ListUsersInGroupResponse = &svcse
+var ListUsersInGroupResponse_Users = &s1EIp
+var ListUsersInGroupResponse_NextToken = &s0umj
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_UserPoolId = &sMGGK
+var ListUsersRequest_AttributesToGet = &st9Tu
+var ListUsersRequest_Limit = &sSGXy
+var ListUsersRequest_PaginationToken = &stgIk
+var ListUsersRequest_Filter = &svk6O
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_Users = &sXsaM
+var ListUsersResponse_PaginationToken = &sF8Ya
+
+var ListWebAuthnCredentialsRequest = &s4AEh
+var ListWebAuthnCredentialsRequest_AccessToken = &sZjao
+var ListWebAuthnCredentialsRequest_NextToken = &sQUKm
+var ListWebAuthnCredentialsRequest_MaxResults = &sZosR
+
+var ListWebAuthnCredentialsResponse = &sW4ek
+var ListWebAuthnCredentialsResponse_Credentials = &s2MKe
+var ListWebAuthnCredentialsResponse_NextToken = &sZWwe
+
+var ResendConfirmationCodeRequest = &sqQ5D
+var ResendConfirmationCodeRequest_ClientId = &s0RXn
+var ResendConfirmationCodeRequest_SecretHash = &sKqML
+var ResendConfirmationCodeRequest_UserContextData = &sWdQy
+var ResendConfirmationCodeRequest_Username = &sWTgq
+var ResendConfirmationCodeRequest_AnalyticsMetadata = &sgiWB
+var ResendConfirmationCodeRequest_ClientMetadata = &sGyJq
+
+var ResendConfirmationCodeResponse = &syi0P
+var ResendConfirmationCodeResponse_CodeDeliveryDetails = &srXFp
+
+var RespondToAuthChallengeRequest = &sJyAc
+var RespondToAuthChallengeRequest_ClientId = &sDh6K
+var RespondToAuthChallengeRequest_ChallengeName = &scsQJ
+var RespondToAuthChallengeRequest_Session = &sEcs0
+var RespondToAuthChallengeRequest_ChallengeResponses = &sNf7C
+var RespondToAuthChallengeRequest_AnalyticsMetadata = &sRJRw
+var RespondToAuthChallengeRequest_UserContextData = &sLFIa
+var RespondToAuthChallengeRequest_ClientMetadata = &sl0b2
+
+var RespondToAuthChallengeResponse = &sHyPw
+var RespondToAuthChallengeResponse_ChallengeName = &sYHuo
+var RespondToAuthChallengeResponse_Session = &sehVQ
+var RespondToAuthChallengeResponse_ChallengeParameters = &suKpg
+var RespondToAuthChallengeResponse_AuthenticationResult = &s93ve
+var RespondToAuthChallengeResponse_AvailableChallenges = &sgDba
+
+var RevokeTokenRequest = &sK6hh
+var RevokeTokenRequest_Token = &s2CAC
+var RevokeTokenRequest_ClientId = &szn5I
+var RevokeTokenRequest_ClientSecret = &sajIM
+var RevokeTokenRequest_RevokeAssociatedSessions = &sKuNe
+
+var RevokeTokenResponse = &sno1q
+
+var RevokeUserSessionRequest = &sARcQ
+var RevokeUserSessionRequest_AccessToken = &sh7qU
+var RevokeUserSessionRequest_SessionId = &srXzQ
+var RevokeUserSessionRequest_RevokeAssociatedSessions = &spRgB
+
+var RevokeUserSessionResponse = &sskO1
+
+var SetLogDeliveryConfigurationRequest = &s0mA4
+var SetLogDeliveryConfigurationRequest_UserPoolId = &smPjm
+var SetLogDeliveryConfigurationRequest_LogConfigurations = &sqUlx
+
+var SetLogDeliveryConfigurationResponse = &s5jYK
+var SetLogDeliveryConfigurationResponse_LogDeliveryConfiguration = &sHBgL
+
+var SetRiskConfigurationRequest = &sgvu6
+var SetRiskConfigurationRequest_UserPoolId = &sKw9H
+var SetRiskConfigurationRequest_ClientId = &sqFWf
+var SetRiskConfigurationRequest_CompromisedCredentialsRiskConfiguration = &sZ38S
+var SetRiskConfigurationRequest_AccountTakeoverRiskConfiguration = &su2bB
+var SetRiskConfigurationRequest_RiskExceptionConfiguration = &sVZPV
+
+var SetRiskConfigurationResponse = &sVCcX
+var SetRiskConfigurationResponse_RiskConfiguration = &sx95T
+
+var SetUICustomizationRequest = &sJyuN
+var SetUICustomizationRequest_UserPoolId = &sy2CA
+var SetUICustomizationRequest_ClientId = &sS7rV
+var SetUICustomizationRequest_CSS = &stG2H
+var SetUICustomizationRequest_ImageFile = &snEYg
+
+var SetUICustomizationResponse = &sHJAv
+var SetUICustomizationResponse_UICustomization = &s5pYT
+
+var SetUserMFAPreferenceRequest = &s1vq6
+var SetUserMFAPreferenceRequest_SMSMfaSettings = &sIsaz
+var SetUserMFAPreferenceRequest_SoftwareTokenMfaSettings = &sSCQD
+var SetUserMFAPreferenceRequest_EmailMfaSettings = &sVRcN
+var SetUserMFAPreferenceRequest_WebAuthnMfaSettings = &sWoAF
+var SetUserMFAPreferenceRequest_AccessToken = &s4chE
+
+var SetUserMFAPreferenceResponse = &sOM6P
+
+var SetUserPoolClientSessionConfigurationRequest = &sEbhV
+var SetUserPoolClientSessionConfigurationRequest_UserPoolId = &sB0pN
+var SetUserPoolClientSessionConfigurationRequest_ClientId = &scPQ0
+var SetUserPoolClientSessionConfigurationRequest_SSOSession = &sDjpU
+
+var SetUserPoolClientSessionConfigurationResponse = &syBQo
+var SetUserPoolClientSessionConfigurationResponse_UserPoolId = &shP6I
+var SetUserPoolClientSessionConfigurationResponse_ClientId = &sPR42
+var SetUserPoolClientSessionConfigurationResponse_SSOSession = &sAtto
+
+var SetUserPoolMfaConfigRequest = &sglRM
+var SetUserPoolMfaConfigRequest_UserPoolId = &sC3PH
+var SetUserPoolMfaConfigRequest_SmsMfaConfiguration = &sPmHi
+var SetUserPoolMfaConfigRequest_SoftwareTokenMfaConfiguration = &sE5MU
+var SetUserPoolMfaConfigRequest_EmailMfaConfiguration = &svNAG
+var SetUserPoolMfaConfigRequest_MfaConfiguration = &stq62
+var SetUserPoolMfaConfigRequest_WebAuthnConfiguration = &sKLrb
+
+var SetUserPoolMfaConfigResponse = &sneTV
+var SetUserPoolMfaConfigResponse_SmsMfaConfiguration = &skS6z
+var SetUserPoolMfaConfigResponse_SoftwareTokenMfaConfiguration = &scqfE
+var SetUserPoolMfaConfigResponse_EmailMfaConfiguration = &sEQFh
+var SetUserPoolMfaConfigResponse_MfaConfiguration = &s3pkH
+var SetUserPoolMfaConfigResponse_WebAuthnConfiguration = &sNuZW
+
+var SetUserPoolSessionConfigurationRequest = &sNe1b
+var SetUserPoolSessionConfigurationRequest_UserPoolId = &sYf4m
+var SetUserPoolSessionConfigurationRequest_UserSessionTracking = &sH9hd
+var SetUserPoolSessionConfigurationRequest_TokenSession = &sgJds
+
+var SetUserPoolSessionConfigurationResponse = &sxUST
+var SetUserPoolSessionConfigurationResponse_UserPoolId = &sdygX
+var SetUserPoolSessionConfigurationResponse_UserSessionTracking = &sbMZM
+var SetUserPoolSessionConfigurationResponse_TokenSession = &s5RbM
+
+var SetUserSettingsRequest = &s9GNQ
+var SetUserSettingsRequest_AccessToken = &sP2ci
+var SetUserSettingsRequest_MFAOptions = &sCoCT
+
+var SetUserSettingsResponse = &s6hzB
+
+var SignUpRequest = &sx6Li
+var SignUpRequest_ClientId = &sqq2A
+var SignUpRequest_SecretHash = &sEzr7
+var SignUpRequest_Username = &sLhHu
+var SignUpRequest_Password = &s7mtg
+var SignUpRequest_UserAttributes = &sPTLy
+var SignUpRequest_ValidationData = &sR95B
+var SignUpRequest_AnalyticsMetadata = &sh0M7
+var SignUpRequest_UserContextData = &swequ
+var SignUpRequest_ClientMetadata = &sQzat
+
+var SignUpResponse = &s6ATx
+var SignUpResponse_UserConfirmed = &sAItH
+var SignUpResponse_CodeDeliveryDetails = &sBikF
+var SignUpResponse_UserSub = &sLN5Q
+var SignUpResponse_Session = &sIALj
+
+var StartPointInTimeRecoveryRequest = &stFYJ
+var StartPointInTimeRecoveryRequest_UserPoolId = &s7uEa
+var StartPointInTimeRecoveryRequest_RestoreId = &sKkTG
+
+var StartPointInTimeRecoveryResponse = &s5lRh
+var StartPointInTimeRecoveryResponse_Restoration = &ssJf9
+
+var StartUserImportJobRequest = &sAKwp
+var StartUserImportJobRequest_UserPoolId = &sje2v
+var StartUserImportJobRequest_JobId = &sSFP9
+
+var StartUserImportJobResponse = &sPlEl
+var StartUserImportJobResponse_UserImportJob = &sfYng
+
+var StartWebAuthnRegistrationRequest = &syq1b
+var StartWebAuthnRegistrationRequest_AccessToken = &s53SD
+
+var StartWebAuthnRegistrationResponse = &sOHK5
+var StartWebAuthnRegistrationResponse_CredentialCreationOptions = &su5zg
+
+var StopUserImportJobRequest = &sQ3HU
+var StopUserImportJobRequest_UserPoolId = &sVZY1
+var StopUserImportJobRequest_JobId = &sszSO
+
+var StopUserImportJobResponse = &slBsI
+var StopUserImportJobResponse_UserImportJob = &smP6e
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAuthEventFeedbackRequest = &sBgHV
+var UpdateAuthEventFeedbackRequest_UserPoolId = &s0DIW
+var UpdateAuthEventFeedbackRequest_Username = &srbdG
+var UpdateAuthEventFeedbackRequest_EventId = &sq578
+var UpdateAuthEventFeedbackRequest_FeedbackToken = &sfEAC
+var UpdateAuthEventFeedbackRequest_FeedbackValue = &sTqXB
+
+var UpdateAuthEventFeedbackResponse = &sLDPp
+
+var UpdateCIMDPolicyRequest = &sVCC2
+var UpdateCIMDPolicyRequest_UserPoolId = &sGgN6
+var UpdateCIMDPolicyRequest_CIMDPolicyId = &sS5gx
+var UpdateCIMDPolicyRequest_ClientId = &syAyK
+var UpdateCIMDPolicyRequest_PolicyName = &svTGl
+var UpdateCIMDPolicyRequest_CacheDuration = &sKGaJ
+var UpdateCIMDPolicyRequest_URLPatterns = &sWwhe
+
+var UpdateCIMDPolicyResponse = &sGVQ3
+var UpdateCIMDPolicyResponse_CIMDPolicy = &sYBsJ
+
+var UpdateClientMetadataURLStateRequest = &sJ9D2
+var UpdateClientMetadataURLStateRequest_UserPoolId = &sN0zK
+var UpdateClientMetadataURLStateRequest_CIMDPolicyId = &sOVXB
+var UpdateClientMetadataURLStateRequest_URL = &sgMqe
+var UpdateClientMetadataURLStateRequest_Action = &sxPPs
+
+var UpdateClientMetadataURLStateResponse = &s8F2X
+
+var UpdateDeviceStatusRequest = &sV5CH
+var UpdateDeviceStatusRequest_AccessToken = &sgf5Z
+var UpdateDeviceStatusRequest_DeviceKey = &sPAoH
+var UpdateDeviceStatusRequest_DeviceRememberedStatus = &s6n16
+
+var UpdateDeviceStatusResponse = &sishV
+
+var UpdateGroupRequest = &spjV1
+var UpdateGroupRequest_GroupName = &srdWB
+var UpdateGroupRequest_UserPoolId = &seanX
+var UpdateGroupRequest_Description = &svWQg
+var UpdateGroupRequest_RoleArn = &syPZN
+var UpdateGroupRequest_Precedence = &suo68
+
+var UpdateGroupResponse = &sgBYo
+var UpdateGroupResponse_Group = &s6k5S
+
+var UpdateIdentityProviderRequest = &sonVA
+var UpdateIdentityProviderRequest_UserPoolId = &saFA4
+var UpdateIdentityProviderRequest_ProviderName = &s29sk
+var UpdateIdentityProviderRequest_ProviderDetails = &sxkzP
+var UpdateIdentityProviderRequest_AttributeMapping = &smIZS
+var UpdateIdentityProviderRequest_IdpIdentifiers = &sYVME
+var UpdateIdentityProviderRequest_AcrMapping = &szimS
+
+var UpdateIdentityProviderResponse = &sDu4p
+var UpdateIdentityProviderResponse_IdentityProvider = &sLpQQ
+
+var UpdateManagedLoginBrandingRequest = &seRUt
+var UpdateManagedLoginBrandingRequest_UserPoolId = &sQniU
+var UpdateManagedLoginBrandingRequest_ManagedLoginBrandingId = &srsI1
+var UpdateManagedLoginBrandingRequest_UseCognitoProvidedValues = &st9pU
+var UpdateManagedLoginBrandingRequest_Settings = &sWdK3
+var UpdateManagedLoginBrandingRequest_Assets = &s1V7O
+
+var UpdateManagedLoginBrandingResponse = &sK94r
+var UpdateManagedLoginBrandingResponse_ManagedLoginBranding = &sk4iG
+
+var UpdateProvisionedLimitRequest = &sz5lq
+var UpdateProvisionedLimitRequest_LimitDefinition = &sM78l
+var UpdateProvisionedLimitRequest_RequestedLimitValue = &sqays
+
+var UpdateProvisionedLimitResponse = &sD8i4
+var UpdateProvisionedLimitResponse_Limit = &s1bbZ
+
+var UpdateResourceServerRequest = &sAuZV
+var UpdateResourceServerRequest_UserPoolId = &seRh2
+var UpdateResourceServerRequest_Identifier = &s8hAw
+var UpdateResourceServerRequest_Name = &sXtyz
+var UpdateResourceServerRequest_Scopes = &spEop
+
+var UpdateResourceServerResponse = &se0R3
+var UpdateResourceServerResponse_ResourceServer = &s5RUp
+
+var UpdateTermsRequest = &swquZ
+var UpdateTermsRequest_TermsId = &sP50v
+var UpdateTermsRequest_UserPoolId = &sBNJL
+var UpdateTermsRequest_TermsName = &s3aCi
+var UpdateTermsRequest_TermsSource = &sWHix
+var UpdateTermsRequest_Enforcement = &saDba
+var UpdateTermsRequest_Links = &su9mn
+
+var UpdateTermsResponse = &suchC
+var UpdateTermsResponse_Terms = &seKlj
+
+var UpdateUserAttributesRequest = &s3hSR
+var UpdateUserAttributesRequest_UserAttributes = &sHnzr
+var UpdateUserAttributesRequest_AccessToken = &smXef
+var UpdateUserAttributesRequest_ClientMetadata = &sFzQc
+
+var UpdateUserAttributesResponse = &sWvbp
+var UpdateUserAttributesResponse_CodeDeliveryDetailsList = &sswl5
+
+var UpdateUserPoolClientRequest = &sKsr3
+var UpdateUserPoolClientRequest_UserPoolId = &sBNct
+var UpdateUserPoolClientRequest_ClientId = &sZfe8
+var UpdateUserPoolClientRequest_ClientName = &s66pu
+var UpdateUserPoolClientRequest_RefreshTokenValidity = &sh1Du
+var UpdateUserPoolClientRequest_AccessTokenValidity = &sMiA5
+var UpdateUserPoolClientRequest_IdTokenValidity = &sUtVS
+var UpdateUserPoolClientRequest_TokenValidityUnits = &sP6eA
+var UpdateUserPoolClientRequest_ReadAttributes = &sFhtK
+var UpdateUserPoolClientRequest_WriteAttributes = &svEFS
+var UpdateUserPoolClientRequest_ExplicitAuthFlows = &szLnK
+var UpdateUserPoolClientRequest_SupportedIdentityProviders = &sbxDQ
+var UpdateUserPoolClientRequest_CallbackURLs = &s1YWk
+var UpdateUserPoolClientRequest_LogoutURLs = &s46q3
+var UpdateUserPoolClientRequest_DefaultRedirectURI = &sAQjb
+var UpdateUserPoolClientRequest_AllowedOAuthFlows = &sSZxP
+var UpdateUserPoolClientRequest_AllowedOAuthScopes = &s6Jkz
+var UpdateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient = &s3x4U
+var UpdateUserPoolClientRequest_AnalyticsConfiguration = &sO8ST
+var UpdateUserPoolClientRequest_PreventUserExistenceErrors = &sVgT5
+var UpdateUserPoolClientRequest_EnableTokenRevocation = &sRv6q
+var UpdateUserPoolClientRequest_EnablePropagateAdditionalUserContextData = &s0pbD
+var UpdateUserPoolClientRequest_AuthSessionValidity = &skIob
+var UpdateUserPoolClientRequest_RefreshTokenRotation = &sRUG3
+var UpdateUserPoolClientRequest_PublishSecretsInAWSSecretsManager = &stPpP
+
+var UpdateUserPoolClientResponse = &sp7s6
+var UpdateUserPoolClientResponse_UserPoolClient = &syGGv
+
+var UpdateUserPoolDomainRequest = &sUFKO
+var UpdateUserPoolDomainRequest_Domain = &sgE4x
+var UpdateUserPoolDomainRequest_UserPoolId = &sj4Ta
+var UpdateUserPoolDomainRequest_ManagedLoginVersion = &svZGU
+var UpdateUserPoolDomainRequest_CustomDomainConfig = &sr3mq
+var UpdateUserPoolDomainRequest_Routing = &s4SI2
+
+var UpdateUserPoolDomainResponse = &sJYK9
+var UpdateUserPoolDomainResponse_ManagedLoginVersion = &saMdt
+var UpdateUserPoolDomainResponse_CloudFrontDomain = &slSL1
+var UpdateUserPoolDomainResponse_Routing = &s0LP3
+
+var UpdateUserPoolRequest = &sAZgP
+var UpdateUserPoolRequest_UserPoolId = &s62dY
+var UpdateUserPoolRequest_Policies = &s0gSD
+var UpdateUserPoolRequest_DeletionProtection = &sJOz7
+var UpdateUserPoolRequest_LambdaConfig = &s6QC7
+var UpdateUserPoolRequest_AutoVerifiedAttributes = &sqnDn
+var UpdateUserPoolRequest_SmsVerificationMessage = &s7kdg
+var UpdateUserPoolRequest_EmailVerificationMessage = &sO2UW
+var UpdateUserPoolRequest_EmailVerificationSubject = &sQbeq
+var UpdateUserPoolRequest_VerificationMessageTemplate = &sltx8
+var UpdateUserPoolRequest_SmsAuthenticationMessage = &sON6v
+var UpdateUserPoolRequest_UserAttributeUpdateSettings = &sSGL2
+var UpdateUserPoolRequest_MfaConfiguration = &sNGiz
+var UpdateUserPoolRequest_DeviceConfiguration = &sgqMb
+var UpdateUserPoolRequest_EmailConfiguration = &swGSR
+var UpdateUserPoolRequest_SmsConfiguration = &s8iJW
+var UpdateUserPoolRequest_UserPoolTags = &scAEo
+var UpdateUserPoolRequest_AdminCreateUserConfig = &s7aWO
+var UpdateUserPoolRequest_UserPoolAddOns = &surOM
+var UpdateUserPoolRequest_DcrConfiguration = &sZZ2v
+var UpdateUserPoolRequest_AccountRecoverySetting = &sxWat
+var UpdateUserPoolRequest_PoolName = &sgygK
+var UpdateUserPoolRequest_UserPoolTier = &s5SER
+var UpdateUserPoolRequest_KeyConfiguration = &si0Pv
+var UpdateUserPoolRequest_IssuerConfiguration = &s8DhP
+var UpdateUserPoolRequest_AcrConfiguration = &sCCcd
+
+var UpdateUserPoolResponse = &sFldn
+
+var UpdateUserPoolReplicaRequest = &sfm8p
+var UpdateUserPoolReplicaRequest_UserPoolId = &sKEDT
+var UpdateUserPoolReplicaRequest_RegionName = &sUkiC
+var UpdateUserPoolReplicaRequest_Status = &sXKZA
+
+var UpdateUserPoolReplicaResponse = &s29Sv
+var UpdateUserPoolReplicaResponse_UserPoolReplica = &sFXkS
+
+var VerifySoftwareTokenRequest = &s6tOQ
+var VerifySoftwareTokenRequest_AccessToken = &sjI6p
+var VerifySoftwareTokenRequest_Session = &smQQg
+var VerifySoftwareTokenRequest_UserCode = &sMVih
+var VerifySoftwareTokenRequest_FriendlyDeviceName = &sxpTy
+
+var VerifySoftwareTokenResponse = &s1jn7
+var VerifySoftwareTokenResponse_Status = &swqCB
+var VerifySoftwareTokenResponse_Session = &sgySS
+
+var VerifyUserAttributeRequest = &s4Hu4
+var VerifyUserAttributeRequest_AccessToken = &sITyS
+var VerifyUserAttributeRequest_AttributeName = &sYvmW
+var VerifyUserAttributeRequest_Code = &sD8sW
+
+var VerifyUserAttributeResponse = &svun8
+
+var AWSCognitoIdentityProviderService = &smithy.ServiceSchema{Schema: &s8MDD, Version: "2016-04-18"}

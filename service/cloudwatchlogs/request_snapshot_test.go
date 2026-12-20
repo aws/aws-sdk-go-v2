@@ -623,6 +623,7 @@ func TestCheckRequestSnapshot_DeleteAccountPolicy(t *testing.T) {
 	input := &DeleteAccountPolicyInput{
 		PolicyName: ptr.String("__PolicyName__"),
 		PolicyType: types.PolicyType("DATA_PROTECTION_POLICY"),
+		DryRun:     true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1272,6 +1273,10 @@ func TestCheckRequestSnapshot_DescribeDeliveries(t *testing.T) {
 	input := &DescribeDeliveriesInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		DeliverySourceNames: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1300,6 +1305,10 @@ func TestCheckRequestSnapshot_DescribeDeliveryDestinations(t *testing.T) {
 	input := &DescribeDeliveryDestinationsInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		Names: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1328,6 +1337,10 @@ func TestCheckRequestSnapshot_DescribeDeliverySources(t *testing.T) {
 	input := &DescribeDeliverySourcesInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		ResourceArns: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2749,6 +2762,7 @@ func TestCheckRequestSnapshot_PutAccountPolicy(t *testing.T) {
 		PolicyType:        types.PolicyType("DATA_PROTECTION_POLICY"),
 		Scope:             types.Scope("ALL"),
 		SelectionCriteria: ptr.String("__SelectionCriteria__"),
+		DryRun:            true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2837,6 +2851,7 @@ func TestCheckRequestSnapshot_PutDeliveryDestination(t *testing.T) {
 			DestinationResourceArn: ptr.String("__DestinationResourceArn__"),
 		},
 		DeliveryDestinationType: types.DeliveryDestinationType("S3"),
+		RoleArn:                 ptr.String("__RoleArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -3333,6 +3348,21 @@ func TestCheckRequestSnapshot_PutSubscriptionFilter(t *testing.T) {
 		EmitSystemFields: []string{
 			"__Member__",
 			"__Member__",
+		},
+		OtlpDestination: &types.OtlpDestinationConfiguration{
+			Endpoint:              ptr.String("__Endpoint__"),
+			LogsEndpoint:          ptr.String("__LogsEndpoint__"),
+			TracesEndpoint:        ptr.String("__TracesEndpoint__"),
+			MaxPayloadSizeInBytes: ptr.Int32(1),
+			Headers: map[string]string{
+				"key0": "__Value__",
+			},
+			Authentication: &types.HttpAuthenticationMemberApiKey{
+				Value: types.ApiKeyAuthentication{
+					HeaderName: ptr.String("__HeaderName__"),
+					SecretArn:  ptr.String("__SecretArn__"),
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -5028,6 +5058,7 @@ func TestUpdateRequestSnapshot_DeleteAccountPolicy(t *testing.T) {
 	input := &DeleteAccountPolicyInput{
 		PolicyName: ptr.String("__PolicyName__"),
 		PolicyType: types.PolicyType("DATA_PROTECTION_POLICY"),
+		DryRun:     true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5677,6 +5708,10 @@ func TestUpdateRequestSnapshot_DescribeDeliveries(t *testing.T) {
 	input := &DescribeDeliveriesInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		DeliverySourceNames: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5705,6 +5740,10 @@ func TestUpdateRequestSnapshot_DescribeDeliveryDestinations(t *testing.T) {
 	input := &DescribeDeliveryDestinationsInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		Names: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5733,6 +5772,10 @@ func TestUpdateRequestSnapshot_DescribeDeliverySources(t *testing.T) {
 	input := &DescribeDeliverySourcesInput{
 		NextToken: ptr.String("__NextToken__"),
 		Limit:     ptr.Int32(1),
+		ResourceArns: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7154,6 +7197,7 @@ func TestUpdateRequestSnapshot_PutAccountPolicy(t *testing.T) {
 		PolicyType:        types.PolicyType("DATA_PROTECTION_POLICY"),
 		Scope:             types.Scope("ALL"),
 		SelectionCriteria: ptr.String("__SelectionCriteria__"),
+		DryRun:            true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7242,6 +7286,7 @@ func TestUpdateRequestSnapshot_PutDeliveryDestination(t *testing.T) {
 			DestinationResourceArn: ptr.String("__DestinationResourceArn__"),
 		},
 		DeliveryDestinationType: types.DeliveryDestinationType("S3"),
+		RoleArn:                 ptr.String("__RoleArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -7738,6 +7783,21 @@ func TestUpdateRequestSnapshot_PutSubscriptionFilter(t *testing.T) {
 		EmitSystemFields: []string{
 			"__Member__",
 			"__Member__",
+		},
+		OtlpDestination: &types.OtlpDestinationConfiguration{
+			Endpoint:              ptr.String("__Endpoint__"),
+			LogsEndpoint:          ptr.String("__LogsEndpoint__"),
+			TracesEndpoint:        ptr.String("__TracesEndpoint__"),
+			MaxPayloadSizeInBytes: ptr.Int32(1),
+			Headers: map[string]string{
+				"key0": "__Value__",
+			},
+			Authentication: &types.HttpAuthenticationMemberApiKey{
+				Value: types.ApiKeyAuthentication{
+					HeaderName: ptr.String("__HeaderName__"),
+					SecretArn:  ptr.String("__SecretArn__"),
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}

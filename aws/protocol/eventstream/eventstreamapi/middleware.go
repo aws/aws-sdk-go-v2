@@ -11,6 +11,8 @@ import (
 type eventStreamWriterKey struct{}
 
 // GetInputStreamWriter returns EventTypeHeader io.PipeWriter used for the operation's input event stream.
+//
+// Deprecated: Use GetInputStreamWriter in github.com/aws/smithy-go/transport/http.
 func GetInputStreamWriter(ctx context.Context) io.WriteCloser {
 	writeCloser, _ := middleware.GetStackValue(ctx, eventStreamWriterKey{}).(io.WriteCloser)
 	return writeCloser
@@ -22,9 +24,13 @@ func setInputStreamWriter(ctx context.Context, writeCloser io.WriteCloser) conte
 
 // InitializeStreamWriter is a Finalize middleware initializes an in-memory pipe for sending event stream messages
 // via the HTTP request body.
+//
+// Deprecated: Use InitializeStreamWriter in github.com/aws/smithy-go/transport/http.
 type InitializeStreamWriter struct{}
 
 // AddInitializeStreamWriter adds the InitializeStreamWriter middleware to the provided stack.
+//
+// Deprecated: Use AddInitializeStreamWriter in github.com/aws/smithy-go/transport/http.
 func AddInitializeStreamWriter(stack *middleware.Stack) error {
 	return stack.Finalize.Add(&InitializeStreamWriter{}, middleware.After)
 }

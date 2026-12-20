@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CreatedAt":946684800,"NetworkConnectorArn":"__NetworkConnectorArn__","NetworkConnectorName":"__NetworkConnectorName__","NetworkConnectorRoleArn":"__NetworkConnectorRoleArn__","SecurityGroupIds":["__Member__","__Member__"],"Status":"CREATING","StatusReason":"__StatusReason__","SubnetIds":["__Member__","__Member__"],"UpdatedAt":946684800}

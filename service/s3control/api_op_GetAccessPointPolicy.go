@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -65,6 +66,20 @@ type GetAccessPointPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessPointPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetAccessPointPolicyRequest_AccountId, *v.AccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetAccessPointPolicyRequest_Name, *v.Name)
+	}
+}
 func (in *GetAccessPointPolicyInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -83,13 +98,32 @@ type GetAccessPointPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessPointPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessPointPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessPointPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Policy != nil {
+		s.WriteString(schemas.GetAccessPointPolicyResult_Policy, *v.Policy)
+	}
+}
+func (v *GetAccessPointPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessPointPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessPointPolicyResult_Policy:
+			v.Policy = new(string)
+			return d.ReadString(schemas.GetAccessPointPolicyResult_Policy, v.Policy)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessPointPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccessPointPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPointPolicy, schemas.GetAccessPointPolicyRequest, schemas.GetAccessPointPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetAccessPointPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessPointPolicy, schemas.GetAccessPointPolicyRequest, schemas.GetAccessPointPolicyResult), output: &GetAccessPointPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

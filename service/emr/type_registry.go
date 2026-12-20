@@ -11,6 +11,14 @@ import (
 // TypeRegistry is the type registry for this service.
 var TypeRegistry = &smithy.TypeRegistry{
 	Entries: map[string]*smithy.TypeRegistryEntry{
+		"com.amazonaws.emr#AccessDeniedException": {
+			Schema: schemas.AccessDeniedException,
+			New:    func() any { return &types.AccessDeniedException{} },
+		},
+		"com.amazonaws.emr#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
 		"com.amazonaws.emr#InternalServerError": {
 			Schema: schemas.InternalServerError,
 			New:    func() any { return &types.InternalServerError{} },
@@ -22,6 +30,14 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.emr#InvalidRequestException": {
 			Schema: schemas.InvalidRequestException,
 			New:    func() any { return &types.InvalidRequestException{} },
+		},
+		"com.amazonaws.emr#ThrottlingException": {
+			Schema: schemas.ThrottlingException,
+			New:    func() any { return &types.ThrottlingException{} },
+		},
+		"com.amazonaws.emr#ValidationException": {
+			Schema: schemas.ValidationException,
+			New:    func() any { return &types.ValidationException{} },
 		},
 	},
 }

@@ -1881,6 +1881,8 @@ func (v *EmvEncryptionAttributes) Deserialize(d smithy.ShapeDeserializer) error 
 //	EncryptionDecryptionAttributesMemberDukpt
 //	EncryptionDecryptionAttributesMemberEmv
 //	EncryptionDecryptionAttributesMemberSymmetric
+//	EncryptionDecryptionAttributesMemberZkaDecrypt
+//	EncryptionDecryptionAttributesMemberZkaEncrypt
 type EncryptionDecryptionAttributes interface {
 	isEncryptionDecryptionAttributes()
 }
@@ -1951,6 +1953,42 @@ func (v *EncryptionDecryptionAttributesMemberSymmetric) Serialize(s smithy.Shape
 	s.CloseStruct()
 }
 func (v *EncryptionDecryptionAttributesMemberSymmetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters for ciphertext decryption using DK (ZKA) keys. You can use these
+// parameters only with DecryptData .
+type EncryptionDecryptionAttributesMemberZkaDecrypt struct {
+	Value ZkaDecryptAttributes
+
+	noSmithyDocumentSerde
+}
+
+func (*EncryptionDecryptionAttributesMemberZkaDecrypt) isEncryptionDecryptionAttributes() {}
+func (v *EncryptionDecryptionAttributesMemberZkaDecrypt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaDecrypt)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EncryptionDecryptionAttributesMemberZkaDecrypt) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters for plaintext encryption using DK (ZKA) keys. You can use these
+// parameters only with EncryptData .
+type EncryptionDecryptionAttributesMemberZkaEncrypt struct {
+	Value ZkaEncryptAttributes
+
+	noSmithyDocumentSerde
+}
+
+func (*EncryptionDecryptionAttributesMemberZkaEncrypt) isEncryptionDecryptionAttributes() {}
+func (v *EncryptionDecryptionAttributesMemberZkaEncrypt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaEncrypt)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EncryptionDecryptionAttributesMemberZkaEncrypt) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -2332,7 +2370,9 @@ func (v *IncomingDiffieHellmanTr31KeyBlock) SerializeMembers(s smithy.ShapeSeria
 	if v.CertificateAuthorityPublicKeyIdentifier != nil {
 		s.WriteString(schemas.IncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier, *v.CertificateAuthorityPublicKeyIdentifier)
 	}
-	serializeDiffieHellmanDerivationData(s, schemas.IncomingDiffieHellmanTr31KeyBlock_DerivationData, v.DerivationData)
+	if v.DerivationData != nil {
+		serializeDiffieHellmanDerivationData(s, schemas.IncomingDiffieHellmanTr31KeyBlock_DerivationData, v.DerivationData)
+	}
 	if v.DeriveKeyAlgorithm != "" {
 		s.WriteString(schemas.IncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm, string(v.DeriveKeyAlgorithm))
 	}
@@ -2421,6 +2461,40 @@ func (v *IncomingKeyMaterialMemberDiffieHellmanTr31KeyBlock) Serialize(s smithy.
 }
 func (v *IncomingKeyMaterialMemberDiffieHellmanTr31KeyBlock) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// Parameter information to use an incoming PEK derived from a DK (ZKA) key.
+type IncomingZkaPekDerivationAttributes struct {
+
+	// The random value that you receive from the sending party to derive the incoming
+	// PIN block session key.
+	//
+	// This member is required.
+	RandomValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IncomingZkaPekDerivationAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IncomingZkaPekDerivationAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IncomingZkaPekDerivationAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RandomValue != nil {
+		s.WriteString(schemas.IncomingZkaPekDerivationAttributes_RandomValue, *v.RandomValue)
+	}
+}
+func (v *IncomingZkaPekDerivationAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IncomingZkaPekDerivationAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IncomingZkaPekDerivationAttributes_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.IncomingZkaPekDerivationAttributes_RandomValue, v.RandomValue)
+		}
+		return nil
+	})
 }
 
 // Parameter information for generating a KEK validation request during
@@ -2630,7 +2704,9 @@ func (v *MacAlgorithmEmv) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SessionKeyDerivationMode != "" {
 		s.WriteString(schemas.MacAlgorithmEmv_SessionKeyDerivationMode, string(v.SessionKeyDerivationMode))
 	}
-	serializeSessionKeyDerivationValue(s, schemas.MacAlgorithmEmv_SessionKeyDerivationValue, v.SessionKeyDerivationValue)
+	if v.SessionKeyDerivationValue != nil {
+		serializeSessionKeyDerivationValue(s, schemas.MacAlgorithmEmv_SessionKeyDerivationValue, v.SessionKeyDerivationValue)
+	}
 }
 func (v *MacAlgorithmEmv) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MacAlgorithmEmv, func(s *smithy.Schema) error {
@@ -2662,6 +2738,102 @@ func (v *MacAlgorithmEmv) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Parameters required for DK (ZKA) MAC generation.
+type MacAlgorithmZkaGenerate struct {
+
+	// The encryption algorithm for MAC generation.
+	//
+	// This member is required.
+	Algorithm ZkaMacAlgorithm
+
+	// The random value to derive the MAC session key. If no value is provided, Amazon
+	// Web Services Payment Cryptography generates one and returns it in the response.
+	RandomValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MacAlgorithmZkaGenerate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MacAlgorithmZkaGenerate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MacAlgorithmZkaGenerate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Algorithm != "" {
+		s.WriteString(schemas.MacAlgorithmZkaGenerate_Algorithm, string(v.Algorithm))
+	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.MacAlgorithmZkaGenerate_RandomValue, *v.RandomValue)
+	}
+}
+func (v *MacAlgorithmZkaGenerate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MacAlgorithmZkaGenerate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MacAlgorithmZkaGenerate_Algorithm:
+			var ev string
+			if err := d.ReadString(schemas.MacAlgorithmZkaGenerate_Algorithm, &ev); err != nil {
+				return err
+			}
+			v.Algorithm = ZkaMacAlgorithm(ev)
+			return nil
+		case schemas.MacAlgorithmZkaGenerate_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.MacAlgorithmZkaGenerate_RandomValue, v.RandomValue)
+		}
+		return nil
+	})
+}
+
+// Parameters required for DK (ZKA) MAC verification.
+type MacAlgorithmZkaVerify struct {
+
+	// The encryption algorithm for MAC verification.
+	//
+	// This member is required.
+	Algorithm ZkaMacAlgorithm
+
+	// The random value that you receive from the generating party to derive the MAC
+	// session key.
+	//
+	// This member is required.
+	RandomValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MacAlgorithmZkaVerify) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MacAlgorithmZkaVerify)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MacAlgorithmZkaVerify) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Algorithm != "" {
+		s.WriteString(schemas.MacAlgorithmZkaVerify_Algorithm, string(v.Algorithm))
+	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.MacAlgorithmZkaVerify_RandomValue, *v.RandomValue)
+	}
+}
+func (v *MacAlgorithmZkaVerify) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MacAlgorithmZkaVerify, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MacAlgorithmZkaVerify_Algorithm:
+			var ev string
+			if err := d.ReadString(schemas.MacAlgorithmZkaVerify_Algorithm, &ev); err != nil {
+				return err
+			}
+			v.Algorithm = ZkaMacAlgorithm(ev)
+			return nil
+		case schemas.MacAlgorithmZkaVerify_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.MacAlgorithmZkaVerify_RandomValue, v.RandomValue)
+		}
+		return nil
+	})
+}
+
 // Parameters that are required for DUKPT, HMAC, or EMV MAC generation or
 // verification.
 //
@@ -2672,11 +2844,23 @@ func (v *MacAlgorithmEmv) Deserialize(d smithy.ShapeDeserializer) error {
 //	MacAttributesMemberDukptIso9797Algorithm1
 //	MacAttributesMemberDukptIso9797Algorithm3
 //	MacAttributesMemberEmvMac
+//	MacAttributesMemberZkaGenerate
+//	MacAttributesMemberZkaVerify
 type MacAttributes interface {
 	isMacAttributes()
 }
 
 // The encryption algorithm for MAC generation or verification.
+//
+// For HMAC, the algorithm you choose depends on the key algorithm of the
+// TR31_M7_HMAC_KEY key:
+//
+//   - HMAC : the key algorithm must be HMAC_SHA224 , HMAC_SHA256 , HMAC_SHA384 ,
+//     or HMAC_SHA512 . The hash algorithm is the one set by the key.
+//
+//   - HMAC_SHA224 , HMAC_SHA256 , HMAC_SHA384 , and HMAC_SHA512 : the key
+//     algorithm must be TDES_2KEY , TDES_3KEY , AES_128 , AES_192 , or AES_256 . You
+//     cannot use these values with an HMAC_SHA* key; use HMAC instead.
 type MacAttributesMemberAlgorithm struct {
 	Value MacAlgorithm
 
@@ -2765,6 +2949,42 @@ func (v *MacAttributesMemberEmvMac) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *MacAttributesMemberEmvMac) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters that are required for MAC generation using a DK (ZKA) key. You can
+// use these parameters only with GenerateMac .
+type MacAttributesMemberZkaGenerate struct {
+	Value MacAlgorithmZkaGenerate
+
+	noSmithyDocumentSerde
+}
+
+func (*MacAttributesMemberZkaGenerate) isMacAttributes() {}
+func (v *MacAttributesMemberZkaGenerate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MacAttributes_ZkaGenerate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MacAttributesMemberZkaGenerate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters that are required for MAC verification using a DK (ZKA) key. You can
+// use these parameters only with VerifyMac .
+type MacAttributesMemberZkaVerify struct {
+	Value MacAlgorithmZkaVerify
+
+	noSmithyDocumentSerde
+}
+
+func (*MacAttributesMemberZkaVerify) isMacAttributes() {}
+func (v *MacAttributesMemberZkaVerify) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MacAttributes_ZkaVerify)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MacAttributesMemberZkaVerify) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -2899,6 +3119,40 @@ func (v *OutgoingTr31KeyBlock) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.OutgoingTr31KeyBlock_WrappingKeyIdentifier:
 			v.WrappingKeyIdentifier = new(string)
 			return d.ReadString(schemas.OutgoingTr31KeyBlock_WrappingKeyIdentifier, v.WrappingKeyIdentifier)
+		}
+		return nil
+	})
+}
+
+// Parameter information to use an outgoing PEK derived from a DK (ZKA) key.
+// Amazon Web Services Payment Cryptography generates the random value for the
+// derivation and returns it in the response.
+type OutgoingZkaPekDerivationAttributes struct {
+
+	// Amazon Web Services Payment Cryptography generates this value. You can't
+	// specify it.
+	RandomValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OutgoingZkaPekDerivationAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OutgoingZkaPekDerivationAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OutgoingZkaPekDerivationAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RandomValue != nil {
+		s.WriteString(schemas.OutgoingZkaPekDerivationAttributes_RandomValue, *v.RandomValue)
+	}
+}
+func (v *OutgoingZkaPekDerivationAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OutgoingZkaPekDerivationAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OutgoingZkaPekDerivationAttributes_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.OutgoingZkaPekDerivationAttributes_RandomValue, v.RandomValue)
 		}
 		return nil
 	})
@@ -3068,6 +3322,7 @@ func (v *PinGenerationAttributesMemberVisaPinVerificationValue) Deserialize(d sm
 // The following types satisfy this interface:
 //
 //	PinVerificationAttributesMemberIbm3624Pin
+//	PinVerificationAttributesMemberStoredPinBlock
 //	PinVerificationAttributesMemberVisaPin
 type PinVerificationAttributes interface {
 	isPinVerificationAttributes()
@@ -3087,6 +3342,25 @@ func (v *PinVerificationAttributesMemberIbm3624Pin) Serialize(s smithy.ShapeSeri
 	s.CloseStruct()
 }
 func (v *PinVerificationAttributesMemberIbm3624Pin) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Parameters that are required to verify a PIN by comparing two encrypted PIN
+// blocks. To use this method, you must also specify a PrimaryAccountNumber of 12
+// to 19 digits.
+type PinVerificationAttributesMemberStoredPinBlock struct {
+	Value StoredPinBlockVerification
+
+	noSmithyDocumentSerde
+}
+
+func (*PinVerificationAttributesMemberStoredPinBlock) isPinVerificationAttributes() {}
+func (v *PinVerificationAttributesMemberStoredPinBlock) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PinVerificationAttributes_StoredPinBlock)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PinVerificationAttributesMemberStoredPinBlock) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -3673,6 +3947,79 @@ func (v *SessionKeyVisa) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SessionKeyVisa_PrimaryAccountNumber:
 			v.PrimaryAccountNumber = new(string)
 			return d.ReadString(schemas.SessionKeyVisa_PrimaryAccountNumber, v.PrimaryAccountNumber)
+		}
+		return nil
+	})
+}
+
+// Parameters that are required for verifying a PIN by comparing two encrypted PIN
+// blocks. Both the VerificationKeyIdentifier and EncryptionKeyIdentifier must be
+// PIN Encryption Keys (PEKs). Each PEK must match the format of the PIN block it
+// encrypts: a TDES PEK for an ISO_FORMAT_0 or ISO_FORMAT_3 PIN block, and an AES
+// PEK for an ISO_FORMAT_4 PIN block. The incoming PIN block is in the request's
+// PinBlockFormat , encrypted under the EncryptionKeyIdentifier key or, if you
+// specify EncryptionWrappedKey , under the key that it provides. The stored PIN
+// block is in the PinBlockFormat of this structure, encrypted under the
+// VerificationKeyIdentifier key. You must also specify a PrimaryAccountNumber of
+// 12 to 19 digits. You can't use DUKPT with this method.
+type StoredPinBlockVerification struct {
+
+	// The encrypted PIN block to compare against, encrypted under the key identified
+	// by VerificationKeyIdentifier .
+	//
+	// This member is required.
+	EncryptedPinBlock *string
+
+	// The PIN block format of the stored encrypted PIN block. Must be ISO_FORMAT_0 ,
+	// ISO_FORMAT_3 , or ISO_FORMAT_4 . It can differ from the PinBlockFormat value
+	// specified in the VerifyPinData request.
+	//
+	// If the PAN is 12 digits and you compare an ISO_FORMAT_4 PIN block with an
+	// ISO_FORMAT_0 or ISO_FORMAT_3 PIN block, Amazon Web Services Payment
+	// Cryptography derives the ISO_FORMAT_0 or ISO_FORMAT_3 PAN digits from the full
+	// PAN as specified in ISO 9564-1. For this comparison, specify the 12-digit PAN,
+	// and build the ISO_FORMAT_0 or ISO_FORMAT_3 PIN block with a 0 followed by the
+	// first 11 digits of the PAN as its PAN field. To build it with GeneratePinData ,
+	// specify that 12-digit value as the PrimaryAccountNumber . If the ISO_FORMAT_0
+	// or ISO_FORMAT_3 PIN block was built from the 12-digit PAN as provided, the
+	// result is not reliable: the comparison usually fails with a PIN verification
+	// failure ( VerificationFailedException ), and for some PANs a PIN other than the
+	// one in the PIN block can verify. Do not compare such PIN blocks. This issue
+	// doesn't affect PANs of 13 to 19 digits.
+	//
+	// This member is required.
+	PinBlockFormat PinBlockFormatForPinData
+
+	noSmithyDocumentSerde
+}
+
+func (v *StoredPinBlockVerification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StoredPinBlockVerification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StoredPinBlockVerification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptedPinBlock != nil {
+		s.WriteString(schemas.StoredPinBlockVerification_EncryptedPinBlock, *v.EncryptedPinBlock)
+	}
+	if v.PinBlockFormat != "" {
+		s.WriteString(schemas.StoredPinBlockVerification_PinBlockFormat, string(v.PinBlockFormat))
+	}
+}
+func (v *StoredPinBlockVerification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StoredPinBlockVerification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StoredPinBlockVerification_EncryptedPinBlock:
+			v.EncryptedPinBlock = new(string)
+			return d.ReadString(schemas.StoredPinBlockVerification_EncryptedPinBlock, v.EncryptedPinBlock)
+		case schemas.StoredPinBlockVerification_PinBlockFormat:
+			var ev string
+			if err := d.ReadString(schemas.StoredPinBlockVerification_PinBlockFormat, &ev); err != nil {
+				return err
+			}
+			v.PinBlockFormat = PinBlockFormatForPinData(ev)
+			return nil
 		}
 		return nil
 	})
@@ -4292,7 +4639,9 @@ func (v *WrappedKey) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KeyCheckValueAlgorithm != "" {
 		s.WriteString(schemas.WrappedKey_KeyCheckValueAlgorithm, string(v.KeyCheckValueAlgorithm))
 	}
-	serializeWrappedKeyMaterial(s, schemas.WrappedKey_WrappedKeyMaterial, v.WrappedKeyMaterial)
+	if v.WrappedKeyMaterial != nil {
+		serializeWrappedKeyMaterial(s, schemas.WrappedKey_WrappedKeyMaterial, v.WrappedKeyMaterial)
+	}
 }
 func (v *WrappedKey) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WrappedKey, func(s *smithy.Schema) error {
@@ -4414,6 +4763,125 @@ func (v *WrappedWorkingKey) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.WrappedKeyMaterialFormat = WrappedKeyMaterialFormat(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Parameters that are required to decrypt ciphertext using a DK (ZKA) key.
+type ZkaDecryptAttributes struct {
+
+	// The block cipher method to use for decryption.
+	//
+	// This member is required.
+	Mode ZkaEncryptionMode
+
+	// The random value that you receive from the encrypting party to derive the data
+	// session key.
+	//
+	// This member is required.
+	RandomValue *string
+
+	// An input used to provide the initial state. This value must be 16 hexadecimal
+	// characters. If no value is provided, Amazon Web Services Payment Cryptography
+	// defaults it to zero.
+	InitializationVector *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ZkaDecryptAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ZkaDecryptAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ZkaDecryptAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InitializationVector != nil {
+		s.WriteString(schemas.ZkaDecryptAttributes_InitializationVector, *v.InitializationVector)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.ZkaDecryptAttributes_Mode, string(v.Mode))
+	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.ZkaDecryptAttributes_RandomValue, *v.RandomValue)
+	}
+}
+func (v *ZkaDecryptAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ZkaDecryptAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ZkaDecryptAttributes_InitializationVector:
+			v.InitializationVector = new(string)
+			return d.ReadString(schemas.ZkaDecryptAttributes_InitializationVector, v.InitializationVector)
+		case schemas.ZkaDecryptAttributes_Mode:
+			var ev string
+			if err := d.ReadString(schemas.ZkaDecryptAttributes_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = ZkaEncryptionMode(ev)
+			return nil
+		case schemas.ZkaDecryptAttributes_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.ZkaDecryptAttributes_RandomValue, v.RandomValue)
+		}
+		return nil
+	})
+}
+
+// Parameters that are required to encrypt plaintext data using a DK (ZKA) key.
+type ZkaEncryptAttributes struct {
+
+	// The block cipher method to use for encryption.
+	//
+	// This member is required.
+	Mode ZkaEncryptionMode
+
+	// An input used to provide the initial state. This value must be 16 hexadecimal
+	// characters. If no value is provided, Amazon Web Services Payment Cryptography
+	// defaults it to zero.
+	InitializationVector *string
+
+	// The random value to derive the data session key. If no value is provided,
+	// Amazon Web Services Payment Cryptography generates one and returns it in the
+	// response.
+	RandomValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ZkaEncryptAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ZkaEncryptAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ZkaEncryptAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InitializationVector != nil {
+		s.WriteString(schemas.ZkaEncryptAttributes_InitializationVector, *v.InitializationVector)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.ZkaEncryptAttributes_Mode, string(v.Mode))
+	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.ZkaEncryptAttributes_RandomValue, *v.RandomValue)
+	}
+}
+func (v *ZkaEncryptAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ZkaEncryptAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ZkaEncryptAttributes_InitializationVector:
+			v.InitializationVector = new(string)
+			return d.ReadString(schemas.ZkaEncryptAttributes_InitializationVector, v.InitializationVector)
+		case schemas.ZkaEncryptAttributes_Mode:
+			var ev string
+			if err := d.ReadString(schemas.ZkaEncryptAttributes_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = ZkaEncryptionMode(ev)
+			return nil
+		case schemas.ZkaEncryptAttributes_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.ZkaEncryptAttributes_RandomValue, v.RandomValue)
 		}
 		return nil
 	})

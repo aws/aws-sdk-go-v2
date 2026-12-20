@@ -4,1525 +4,1283 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchCreateAttendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchCreateAttendee",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings/{MeetingId}/attendees?operation=batch-create",
-	Code: 200})
-
-var BatchUpdateAttendeeCapabilitiesExcept = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchUpdateAttendeeCapabilitiesExcept",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/meetings/{MeetingId}/attendees/capabilities?operation=batch-update-except",
-	Code: 200})
-
-var CreateAttendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendee",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings/{MeetingId}/attendees",
-	Code: 200})
-
-var CreateMeeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeeting",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings",
-	Code: 200})
-
-var CreateMeetingWithAttendees = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingWithAttendees",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings?operation=create-attendees",
-	Code: 200})
-
-var DeleteAttendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "DeleteAttendee",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}",
-	Code: 204})
-
-var DeleteMeeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "DeleteMeeting",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/meetings/{MeetingId}",
-	Code: 204})
-
-var GetAttendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetAttendee",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}",
-	Code: 200})
-
-var GetMeeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetMeeting",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/meetings/{MeetingId}",
-	Code: 200})
-
-var ListAttendees = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListAttendees",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/meetings/{MeetingId}/attendees",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var StartMeetingTranscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "StartMeetingTranscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings/{MeetingId}/transcription?operation=start",
-	Code: 200})
-
-var StopMeetingTranscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "StopMeetingTranscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/meetings/{MeetingId}/transcription?operation=stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=tag-resource",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=untag-resource",
-	Code: 204})
-
-var UpdateAttendeeCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UpdateAttendeeCapabilities",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}/capabilities",
-	Code: 200})
-
-var _ChimeMeetingsSDKService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ChimeMeetingsSDKService",
-}, smithy.ShapeTypeService, 0)
-
-var ChimeMeetingsSDKService = smithy.NewServiceSchema(_ChimeMeetingsSDKService, "2021-07-15")
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Attendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "Attendee",
-}, smithy.ShapeTypeStructure, 4)
-var Attendee_ExternalUserId *smithy.Schema
-
-var Attendee_AttendeeId *smithy.Schema
-
-var Attendee_JoinToken *smithy.Schema
-
-var Attendee_Capabilities *smithy.Schema
-
-var AttendeeCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeCapabilities",
-}, smithy.ShapeTypeStructure, 3)
-var AttendeeCapabilities_Audio *smithy.Schema
-
-var AttendeeCapabilities_Video *smithy.Schema
-
-var AttendeeCapabilities_Content *smithy.Schema
-
-var AttendeeFeatures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeFeatures",
-}, smithy.ShapeTypeStructure, 1)
-var AttendeeFeatures_MaxCount *smithy.Schema
-
-var AttendeeIdItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeIdItem",
-}, smithy.ShapeTypeStructure, 1)
-var AttendeeIdItem_AttendeeId *smithy.Schema
-
-var _AttendeeIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeIdsList",
-}, smithy.ShapeTypeList, 1)
-var _AttendeeIdsList_member *smithy.Schema
-
-var _AttendeeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeList",
-}, smithy.ShapeTypeList, 1)
-var _AttendeeList_member *smithy.Schema
-
-var _AttendeeMax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AttendeeMax",
-}, smithy.ShapeTypeInteger, 0)
-
-var AudioFeatures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "AudioFeatures",
-}, smithy.ShapeTypeStructure, 1)
-var AudioFeatures_EchoReduction *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Code *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BadRequestException_RequestId *smithy.Schema
-
-var _BatchCreateAttendeeErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchCreateAttendeeErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateAttendeeErrorList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Code *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_RequestId *smithy.Schema
-
-var ContentFeatures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ContentFeatures",
-}, smithy.ShapeTypeStructure, 1)
-var ContentFeatures_MaxResolution *smithy.Schema
-
-var ContentResolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ContentResolution",
-}, smithy.ShapeTypeEnum, 3)
-var ContentResolution_NONE *smithy.Schema
-
-var ContentResolution_FHD *smithy.Schema
-
-var ContentResolution_UHD *smithy.Schema
-
-var CreateAttendeeError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendeeError",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAttendeeError_ExternalUserId *smithy.Schema
-
-var CreateAttendeeError_ErrorCode *smithy.Schema
-
-var CreateAttendeeError_ErrorMessage *smithy.Schema
-
-var CreateAttendeeRequestItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendeeRequestItem",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAttendeeRequestItem_ExternalUserId *smithy.Schema
-
-var CreateAttendeeRequestItem_Capabilities *smithy.Schema
-
-var _CreateAttendeeRequestItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendeeRequestItemList",
-}, smithy.ShapeTypeList, 1)
-var _CreateAttendeeRequestItemList_member *smithy.Schema
-
-var _CreateMeetingWithAttendeesRequestItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingWithAttendeesRequestItemList",
-}, smithy.ShapeTypeList, 1)
-var _CreateMeetingWithAttendeesRequestItemList_member *smithy.Schema
-
-var EngineTranscribeMedicalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "EngineTranscribeMedicalSettings",
-}, smithy.ShapeTypeStructure, 6)
-var EngineTranscribeMedicalSettings_LanguageCode *smithy.Schema
-
-var EngineTranscribeMedicalSettings_Specialty *smithy.Schema
-
-var EngineTranscribeMedicalSettings_Type *smithy.Schema
-
-var EngineTranscribeMedicalSettings_VocabularyName *smithy.Schema
-
-var EngineTranscribeMedicalSettings_Region *smithy.Schema
-
-var EngineTranscribeMedicalSettings_ContentIdentificationType *smithy.Schema
-
-var EngineTranscribeSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "EngineTranscribeSettings",
-}, smithy.ShapeTypeStructure, 16)
-var EngineTranscribeSettings_LanguageCode *smithy.Schema
-
-var EngineTranscribeSettings_VocabularyFilterMethod *smithy.Schema
-
-var EngineTranscribeSettings_VocabularyFilterName *smithy.Schema
-
-var EngineTranscribeSettings_VocabularyName *smithy.Schema
-
-var EngineTranscribeSettings_Region *smithy.Schema
-
-var EngineTranscribeSettings_EnablePartialResultsStabilization *smithy.Schema
-
-var EngineTranscribeSettings_PartialResultsStability *smithy.Schema
-
-var EngineTranscribeSettings_ContentIdentificationType *smithy.Schema
-
-var EngineTranscribeSettings_ContentRedactionType *smithy.Schema
-
-var EngineTranscribeSettings_PiiEntityTypes *smithy.Schema
-
-var EngineTranscribeSettings_LanguageModelName *smithy.Schema
-
-var EngineTranscribeSettings_IdentifyLanguage *smithy.Schema
-
-var EngineTranscribeSettings_LanguageOptions *smithy.Schema
-
-var EngineTranscribeSettings_PreferredLanguage *smithy.Schema
-
-var EngineTranscribeSettings_VocabularyNames *smithy.Schema
-
-var EngineTranscribeSettings_VocabularyFilterNames *smithy.Schema
-
-var _ExternalMeetingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ExternalMeetingId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ExternalUserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ExternalUserId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Code *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var ForbiddenException_RequestId *smithy.Schema
-
-var _GuidString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GuidString",
-}, smithy.ShapeTypeString, 0)
-
-var _JoinTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "JoinTokenString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_Code *smithy.Schema
-
-var LimitExceededException_Message *smithy.Schema
-
-var LimitExceededException_RequestId *smithy.Schema
-
-var MediaCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MediaCapabilities",
-}, smithy.ShapeTypeEnum, 4)
-var MediaCapabilities_SEND_RECEIVE *smithy.Schema
-
-var MediaCapabilities_SEND *smithy.Schema
-
-var MediaCapabilities_RECEIVE *smithy.Schema
-
-var MediaCapabilities_NONE *smithy.Schema
-
-var MediaPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MediaPlacement",
-}, smithy.ShapeTypeStructure, 8)
-var MediaPlacement_AudioHostUrl *smithy.Schema
-
-var MediaPlacement_AudioFallbackUrl *smithy.Schema
-
-var MediaPlacement_SignalingUrl *smithy.Schema
-
-var MediaPlacement_TurnControlUrl *smithy.Schema
-
-var MediaPlacement_ScreenDataUrl *smithy.Schema
-
-var MediaPlacement_ScreenViewingUrl *smithy.Schema
-
-var MediaPlacement_ScreenSharingUrl *smithy.Schema
-
-var MediaPlacement_EventIngestionUrl *smithy.Schema
-
-var MediaPlacementNetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MediaPlacementNetworkType",
-}, smithy.ShapeTypeEnum, 2)
-var MediaPlacementNetworkType_IPV4_ONLY *smithy.Schema
-
-var MediaPlacementNetworkType_DUAL_STACK *smithy.Schema
-
-var _MediaRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MediaRegion",
-}, smithy.ShapeTypeString, 0)
-
-var Meeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "Meeting",
-}, smithy.ShapeTypeStructure, 9)
-var Meeting_MeetingId *smithy.Schema
-
-var Meeting_MeetingHostId *smithy.Schema
-
-var Meeting_ExternalMeetingId *smithy.Schema
-
-var Meeting_MediaRegion *smithy.Schema
-
-var Meeting_MediaPlacement *smithy.Schema
-
-var Meeting_MeetingFeatures *smithy.Schema
-
-var Meeting_PrimaryMeetingId *smithy.Schema
-
-var Meeting_TenantIds *smithy.Schema
-
-var Meeting_MeetingArn *smithy.Schema
-
-var MeetingFeaturesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MeetingFeaturesConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var MeetingFeaturesConfiguration_Audio *smithy.Schema
-
-var MeetingFeaturesConfiguration_Video *smithy.Schema
-
-var MeetingFeaturesConfiguration_Content *smithy.Schema
-
-var MeetingFeaturesConfiguration_Attendee *smithy.Schema
-
-var MeetingFeatureStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "MeetingFeatureStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MeetingFeatureStatus_AVAILABLE *smithy.Schema
-
-var MeetingFeatureStatus_UNAVAILABLE *smithy.Schema
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Code *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var NotFoundException_RequestId *smithy.Schema
-
-var NotificationsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "NotificationsConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var NotificationsConfiguration_LambdaFunctionArn *smithy.Schema
-
-var NotificationsConfiguration_SnsTopicArn *smithy.Schema
-
-var NotificationsConfiguration_SqsQueueArn *smithy.Schema
-
-var _PrimaryMeetingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "PrimaryMeetingId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Code *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_RequestId *smithy.Schema
-
-var ResourceNotFoundException_ResourceName *smithy.Schema
-
-var _ResultMax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ResultMax",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ServiceFailureException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 500})
-var ServiceFailureException_Code *smithy.Schema
-
-var ServiceFailureException_Message *smithy.Schema
-
-var ServiceFailureException_RequestId *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Code *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var ServiceUnavailableException_RequestId *smithy.Schema
-
-var ServiceUnavailableException_RetryAfterSeconds *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TenantId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TenantId",
-}, smithy.ShapeTypeString, 0)
-
-var _TenantIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TenantIdList",
-}, smithy.ShapeTypeList, 1)
-var _TenantIdList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Code *smithy.Schema
-
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RequestId *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_Code *smithy.Schema
-
-var TooManyTagsException_Message *smithy.Schema
-
-var TooManyTagsException_RequestId *smithy.Schema
-
-var TooManyTagsException_ResourceName *smithy.Schema
-
-var TranscribeContentIdentificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeContentIdentificationType",
-}, smithy.ShapeTypeEnum, 1)
-var TranscribeContentIdentificationType_PII *smithy.Schema
-
-var TranscribeContentRedactionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeContentRedactionType",
-}, smithy.ShapeTypeEnum, 1)
-var TranscribeContentRedactionType_PII *smithy.Schema
-
-var TranscribeLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeLanguageCode",
-}, smithy.ShapeTypeEnum, 14)
-var TranscribeLanguageCode_EN_US *smithy.Schema
-
-var TranscribeLanguageCode_EN_GB *smithy.Schema
-
-var TranscribeLanguageCode_ES_US *smithy.Schema
-
-var TranscribeLanguageCode_FR_CA *smithy.Schema
-
-var TranscribeLanguageCode_FR_FR *smithy.Schema
-
-var TranscribeLanguageCode_EN_AU *smithy.Schema
-
-var TranscribeLanguageCode_IT_IT *smithy.Schema
-
-var TranscribeLanguageCode_DE_DE *smithy.Schema
-
-var TranscribeLanguageCode_PT_BR *smithy.Schema
-
-var TranscribeLanguageCode_JA_JP *smithy.Schema
-
-var TranscribeLanguageCode_KO_KR *smithy.Schema
-
-var TranscribeLanguageCode_ZH_CN *smithy.Schema
-
-var TranscribeLanguageCode_TH_TH *smithy.Schema
-
-var TranscribeLanguageCode_HI_IN *smithy.Schema
-
-var _TranscribeLanguageModelName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeLanguageModelName",
-}, smithy.ShapeTypeString, 0)
-
-var _TranscribeLanguageOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeLanguageOptions",
-}, smithy.ShapeTypeString, 0)
-
-var TranscribeMedicalContentIdentificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeMedicalContentIdentificationType",
-}, smithy.ShapeTypeEnum, 1)
-var TranscribeMedicalContentIdentificationType_PHI *smithy.Schema
-
-var TranscribeMedicalLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeMedicalLanguageCode",
-}, smithy.ShapeTypeEnum, 1)
-var TranscribeMedicalLanguageCode_EN_US *smithy.Schema
-
-var TranscribeMedicalRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeMedicalRegion",
-}, smithy.ShapeTypeEnum, 7)
-var TranscribeMedicalRegion_US_EAST_1 *smithy.Schema
-
-var TranscribeMedicalRegion_US_EAST_2 *smithy.Schema
-
-var TranscribeMedicalRegion_US_WEST_2 *smithy.Schema
-
-var TranscribeMedicalRegion_AP_SOUTHEAST_2 *smithy.Schema
-
-var TranscribeMedicalRegion_CA_CENTRAL_1 *smithy.Schema
-
-var TranscribeMedicalRegion_EU_WEST_1 *smithy.Schema
-
-var TranscribeMedicalRegion_AUTO *smithy.Schema
-
-var TranscribeMedicalSpecialty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeMedicalSpecialty",
-}, smithy.ShapeTypeEnum, 6)
-var TranscribeMedicalSpecialty_PRIMARYCARE *smithy.Schema
-
-var TranscribeMedicalSpecialty_CARDIOLOGY *smithy.Schema
-
-var TranscribeMedicalSpecialty_NEUROLOGY *smithy.Schema
-
-var TranscribeMedicalSpecialty_ONCOLOGY *smithy.Schema
-
-var TranscribeMedicalSpecialty_RADIOLOGY *smithy.Schema
-
-var TranscribeMedicalSpecialty_UROLOGY *smithy.Schema
-
-var TranscribeMedicalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeMedicalType",
-}, smithy.ShapeTypeEnum, 2)
-var TranscribeMedicalType_CONVERSATION *smithy.Schema
-
-var TranscribeMedicalType_DICTATION *smithy.Schema
-
-var TranscribePartialResultsStability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribePartialResultsStability",
-}, smithy.ShapeTypeEnum, 3)
-var TranscribePartialResultsStability_LOW *smithy.Schema
-
-var TranscribePartialResultsStability_MEDIUM *smithy.Schema
-
-var TranscribePartialResultsStability_HIGH *smithy.Schema
-
-var _TranscribePiiEntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribePiiEntityTypes",
-}, smithy.ShapeTypeString, 0)
-
-var TranscribeRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeRegion",
-}, smithy.ShapeTypeEnum, 13)
-var TranscribeRegion_US_EAST_2 *smithy.Schema
-
-var TranscribeRegion_US_EAST_1 *smithy.Schema
-
-var TranscribeRegion_US_WEST_2 *smithy.Schema
-
-var TranscribeRegion_AP_NORTHEAST_2 *smithy.Schema
-
-var TranscribeRegion_AP_SOUTHEAST_2 *smithy.Schema
-
-var TranscribeRegion_AP_NORTHEAST_1 *smithy.Schema
-
-var TranscribeRegion_CA_CENTRAL_1 *smithy.Schema
-
-var TranscribeRegion_EU_CENTRAL_1 *smithy.Schema
-
-var TranscribeRegion_EU_WEST_1 *smithy.Schema
-
-var TranscribeRegion_EU_WEST_2 *smithy.Schema
-
-var TranscribeRegion_SA_EAST_1 *smithy.Schema
-
-var TranscribeRegion_AUTO *smithy.Schema
-
-var TranscribeRegion_US_GOV_WEST_1 *smithy.Schema
-
-var TranscribeVocabularyFilterMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeVocabularyFilterMethod",
-}, smithy.ShapeTypeEnum, 3)
-var TranscribeVocabularyFilterMethod_REMOVE *smithy.Schema
-
-var TranscribeVocabularyFilterMethod_MASK *smithy.Schema
-
-var TranscribeVocabularyFilterMethod_TAG *smithy.Schema
-
-var _TranscribeVocabularyNamesOrFilterNamesString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscribeVocabularyNamesOrFilterNamesString",
-}, smithy.ShapeTypeString, 0)
-
-var TranscriptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TranscriptionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TranscriptionConfiguration_EngineTranscribeSettings *smithy.Schema
-
-var TranscriptionConfiguration_EngineTranscribeMedicalSettings *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_Code *smithy.Schema
-
-var UnauthorizedException_Message *smithy.Schema
-
-var UnauthorizedException_RequestId *smithy.Schema
-
-var UnprocessableEntityException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UnprocessableEntityException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 422})
-var UnprocessableEntityException_Code *smithy.Schema
-
-var UnprocessableEntityException_Message *smithy.Schema
-
-var UnprocessableEntityException_RequestId *smithy.Schema
-
-var VideoFeatures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "VideoFeatures",
-}, smithy.ShapeTypeStructure, 1)
-var VideoFeatures_MaxResolution *smithy.Schema
-
-var VideoResolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "VideoResolution",
-}, smithy.ShapeTypeEnum, 3)
-var VideoResolution_NONE *smithy.Schema
-
-var VideoResolution_HD *smithy.Schema
-
-var VideoResolution_FHD *smithy.Schema
-
-var BatchCreateAttendeeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchCreateAttendeeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateAttendeeRequest_MeetingId *smithy.Schema
-
-var BatchCreateAttendeeRequest_Attendees *smithy.Schema
-
-var BatchCreateAttendeeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchCreateAttendeeResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateAttendeeResponse_Attendees *smithy.Schema
-
-var BatchCreateAttendeeResponse_Errors *smithy.Schema
-
-var BatchUpdateAttendeeCapabilitiesExceptRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "BatchUpdateAttendeeCapabilitiesExceptRequest",
-}, smithy.ShapeTypeStructure, 3)
-var BatchUpdateAttendeeCapabilitiesExceptRequest_MeetingId *smithy.Schema
-
-var BatchUpdateAttendeeCapabilitiesExceptRequest_ExcludedAttendeeIds *smithy.Schema
-
-var BatchUpdateAttendeeCapabilitiesExceptRequest_Capabilities *smithy.Schema
-
-var CreateAttendeeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendeeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAttendeeRequest_MeetingId *smithy.Schema
-
-var CreateAttendeeRequest_ExternalUserId *smithy.Schema
-
-var CreateAttendeeRequest_Capabilities *smithy.Schema
-
-var CreateAttendeeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateAttendeeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAttendeeResponse_Attendee *smithy.Schema
-
-var CreateMeetingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateMeetingRequest_ClientRequestToken *smithy.Schema
-
-var CreateMeetingRequest_MediaRegion *smithy.Schema
-
-var CreateMeetingRequest_MeetingHostId *smithy.Schema
-
-var CreateMeetingRequest_ExternalMeetingId *smithy.Schema
-
-var CreateMeetingRequest_NotificationsConfiguration *smithy.Schema
-
-var CreateMeetingRequest_MeetingFeatures *smithy.Schema
-
-var CreateMeetingRequest_PrimaryMeetingId *smithy.Schema
-
-var CreateMeetingRequest_TenantIds *smithy.Schema
-
-var CreateMeetingRequest_Tags *smithy.Schema
-
-var CreateMeetingRequest_MediaPlacementNetworkType *smithy.Schema
-
-var CreateMeetingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMeetingResponse_Meeting *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingWithAttendeesRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateMeetingWithAttendeesRequest_ClientRequestToken *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_MediaRegion *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_MeetingHostId *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_ExternalMeetingId *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_MeetingFeatures *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_NotificationsConfiguration *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_Attendees *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_PrimaryMeetingId *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_TenantIds *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_Tags *smithy.Schema
-
-var CreateMeetingWithAttendeesRequest_MediaPlacementNetworkType *smithy.Schema
-
-var CreateMeetingWithAttendeesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "CreateMeetingWithAttendeesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateMeetingWithAttendeesResponse_Meeting *smithy.Schema
-
-var CreateMeetingWithAttendeesResponse_Attendees *smithy.Schema
-
-var CreateMeetingWithAttendeesResponse_Errors *smithy.Schema
-
-var DeleteAttendeeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "DeleteAttendeeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAttendeeRequest_MeetingId *smithy.Schema
-
-var DeleteAttendeeRequest_AttendeeId *smithy.Schema
-
-var DeleteMeetingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "DeleteMeetingRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMeetingRequest_MeetingId *smithy.Schema
-
-var GetAttendeeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetAttendeeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAttendeeRequest_MeetingId *smithy.Schema
-
-var GetAttendeeRequest_AttendeeId *smithy.Schema
-
-var GetAttendeeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetAttendeeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAttendeeResponse_Attendee *smithy.Schema
-
-var GetMeetingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetMeetingRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMeetingRequest_MeetingId *smithy.Schema
-
-var GetMeetingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "GetMeetingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMeetingResponse_Meeting *smithy.Schema
-
-var ListAttendeesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListAttendeesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAttendeesRequest_MeetingId *smithy.Schema
-
-var ListAttendeesRequest_NextToken *smithy.Schema
-
-var ListAttendeesRequest_MaxResults *smithy.Schema
-
-var ListAttendeesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListAttendeesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAttendeesResponse_Attendees *smithy.Schema
-
-var ListAttendeesResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartMeetingTranscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "StartMeetingTranscriptionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartMeetingTranscriptionRequest_MeetingId *smithy.Schema
-
-var StartMeetingTranscriptionRequest_TranscriptionConfiguration *smithy.Schema
-
-var StopMeetingTranscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "StopMeetingTranscriptionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopMeetingTranscriptionRequest_MeetingId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAttendeeCapabilitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UpdateAttendeeCapabilitiesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAttendeeCapabilitiesRequest_MeetingId *smithy.Schema
-
-var UpdateAttendeeCapabilitiesRequest_AttendeeId *smithy.Schema
-
-var UpdateAttendeeCapabilitiesRequest_Capabilities *smithy.Schema
-
-var UpdateAttendeeCapabilitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmeetings",
-	Name:      "UpdateAttendeeCapabilitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAttendeeCapabilitiesResponse_Attendee *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	MediaCapabilities_SEND_RECEIVE = MediaCapabilities.AddMember("SEND_RECEIVE", smithyprelude.Unit)
-
-	MediaCapabilities_SEND = MediaCapabilities.AddMember("SEND", smithyprelude.Unit)
-
-	MediaCapabilities_RECEIVE = MediaCapabilities.AddMember("RECEIVE", smithyprelude.Unit)
-
-	MediaCapabilities_NONE = MediaCapabilities.AddMember("NONE", smithyprelude.Unit)
-
-	AttendeeCapabilities_Audio = AttendeeCapabilities.AddMember("Audio", MediaCapabilities)
-
-	AttendeeCapabilities_Video = AttendeeCapabilities.AddMember("Video", MediaCapabilities)
-
-	AttendeeCapabilities_Content = AttendeeCapabilities.AddMember("Content", MediaCapabilities)
-
-	Attendee_ExternalUserId = Attendee.AddMember("ExternalUserId", _ExternalUserId)
-
-	Attendee_AttendeeId = Attendee.AddMember("AttendeeId", _GuidString)
-
-	Attendee_JoinToken = Attendee.AddMember("JoinToken", _JoinTokenString)
-
-	Attendee_Capabilities = Attendee.AddMember("Capabilities", AttendeeCapabilities)
-
-	AttendeeFeatures_MaxCount = AttendeeFeatures.AddMember("MaxCount", _AttendeeMax)
-
-	AttendeeIdItem_AttendeeId = AttendeeIdItem.AddMember("AttendeeId", _GuidString)
-
-	_AttendeeIdsList_member = _AttendeeIdsList.AddMember("member", AttendeeIdItem)
-
-	_AttendeeList_member = _AttendeeList.AddMember("member", Attendee)
-
-	MeetingFeatureStatus_AVAILABLE = MeetingFeatureStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	MeetingFeatureStatus_UNAVAILABLE = MeetingFeatureStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	AudioFeatures_EchoReduction = AudioFeatures.AddMember("EchoReduction", MeetingFeatureStatus)
-
-	BadRequestException_Code = BadRequestException.AddMember("Code", _String)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	BadRequestException_RequestId = BadRequestException.AddMember("RequestId", _String)
-
-	CreateAttendeeError_ExternalUserId = CreateAttendeeError.AddMember("ExternalUserId", _ExternalUserId)
-
-	CreateAttendeeError_ErrorCode = CreateAttendeeError.AddMember("ErrorCode", _String)
-
-	CreateAttendeeError_ErrorMessage = CreateAttendeeError.AddMember("ErrorMessage", _String)
-
-	_BatchCreateAttendeeErrorList_member = _BatchCreateAttendeeErrorList.AddMember("member", CreateAttendeeError)
-
-	ConflictException_Code = ConflictException.AddMember("Code", _String)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ConflictException_RequestId = ConflictException.AddMember("RequestId", _String)
-
-	ContentResolution_NONE = ContentResolution.AddMember("NONE", smithyprelude.Unit)
-
-	ContentResolution_FHD = ContentResolution.AddMember("FHD", smithyprelude.Unit)
-
-	ContentResolution_UHD = ContentResolution.AddMember("UHD", smithyprelude.Unit)
-
-	ContentFeatures_MaxResolution = ContentFeatures.AddMember("MaxResolution", ContentResolution)
-
-	CreateAttendeeRequestItem_ExternalUserId = CreateAttendeeRequestItem.AddMember("ExternalUserId", _ExternalUserId)
-
-	CreateAttendeeRequestItem_Capabilities = CreateAttendeeRequestItem.AddMember("Capabilities", AttendeeCapabilities)
-
-	_CreateAttendeeRequestItemList_member = _CreateAttendeeRequestItemList.AddMember("member", CreateAttendeeRequestItem)
-
-	_CreateMeetingWithAttendeesRequestItemList_member = _CreateMeetingWithAttendeesRequestItemList.AddMember("member", CreateAttendeeRequestItem)
-
-	TranscribeMedicalLanguageCode_EN_US = TranscribeMedicalLanguageCode.AddMember("EN_US", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_PRIMARYCARE = TranscribeMedicalSpecialty.AddMember("PRIMARYCARE", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_CARDIOLOGY = TranscribeMedicalSpecialty.AddMember("CARDIOLOGY", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_NEUROLOGY = TranscribeMedicalSpecialty.AddMember("NEUROLOGY", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_ONCOLOGY = TranscribeMedicalSpecialty.AddMember("ONCOLOGY", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_RADIOLOGY = TranscribeMedicalSpecialty.AddMember("RADIOLOGY", smithyprelude.Unit)
-
-	TranscribeMedicalSpecialty_UROLOGY = TranscribeMedicalSpecialty.AddMember("UROLOGY", smithyprelude.Unit)
-
-	TranscribeMedicalType_CONVERSATION = TranscribeMedicalType.AddMember("CONVERSATION", smithyprelude.Unit)
-
-	TranscribeMedicalType_DICTATION = TranscribeMedicalType.AddMember("DICTATION", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_US_EAST_1 = TranscribeMedicalRegion.AddMember("US_EAST_1", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_US_EAST_2 = TranscribeMedicalRegion.AddMember("US_EAST_2", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_US_WEST_2 = TranscribeMedicalRegion.AddMember("US_WEST_2", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_AP_SOUTHEAST_2 = TranscribeMedicalRegion.AddMember("AP_SOUTHEAST_2", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_CA_CENTRAL_1 = TranscribeMedicalRegion.AddMember("CA_CENTRAL_1", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_EU_WEST_1 = TranscribeMedicalRegion.AddMember("EU_WEST_1", smithyprelude.Unit)
-
-	TranscribeMedicalRegion_AUTO = TranscribeMedicalRegion.AddMember("AUTO", smithyprelude.Unit)
-
-	TranscribeMedicalContentIdentificationType_PHI = TranscribeMedicalContentIdentificationType.AddMember("PHI", smithyprelude.Unit)
-
-	EngineTranscribeMedicalSettings_LanguageCode = EngineTranscribeMedicalSettings.AddMember("LanguageCode", TranscribeMedicalLanguageCode)
-
-	EngineTranscribeMedicalSettings_Specialty = EngineTranscribeMedicalSettings.AddMember("Specialty", TranscribeMedicalSpecialty)
-
-	EngineTranscribeMedicalSettings_Type = EngineTranscribeMedicalSettings.AddMember("Type", TranscribeMedicalType)
-
-	EngineTranscribeMedicalSettings_VocabularyName = EngineTranscribeMedicalSettings.AddMember("VocabularyName", _String)
-
-	EngineTranscribeMedicalSettings_Region = EngineTranscribeMedicalSettings.AddMember("Region", TranscribeMedicalRegion)
-
-	EngineTranscribeMedicalSettings_ContentIdentificationType = EngineTranscribeMedicalSettings.AddMember("ContentIdentificationType", TranscribeMedicalContentIdentificationType)
-
-	TranscribeLanguageCode_EN_US = TranscribeLanguageCode.AddMember("EN_US", smithyprelude.Unit)
-
-	TranscribeLanguageCode_EN_GB = TranscribeLanguageCode.AddMember("EN_GB", smithyprelude.Unit)
-
-	TranscribeLanguageCode_ES_US = TranscribeLanguageCode.AddMember("ES_US", smithyprelude.Unit)
-
-	TranscribeLanguageCode_FR_CA = TranscribeLanguageCode.AddMember("FR_CA", smithyprelude.Unit)
-
-	TranscribeLanguageCode_FR_FR = TranscribeLanguageCode.AddMember("FR_FR", smithyprelude.Unit)
-
-	TranscribeLanguageCode_EN_AU = TranscribeLanguageCode.AddMember("EN_AU", smithyprelude.Unit)
-
-	TranscribeLanguageCode_IT_IT = TranscribeLanguageCode.AddMember("IT_IT", smithyprelude.Unit)
-
-	TranscribeLanguageCode_DE_DE = TranscribeLanguageCode.AddMember("DE_DE", smithyprelude.Unit)
-
-	TranscribeLanguageCode_PT_BR = TranscribeLanguageCode.AddMember("PT_BR", smithyprelude.Unit)
-
-	TranscribeLanguageCode_JA_JP = TranscribeLanguageCode.AddMember("JA_JP", smithyprelude.Unit)
-
-	TranscribeLanguageCode_KO_KR = TranscribeLanguageCode.AddMember("KO_KR", smithyprelude.Unit)
-
-	TranscribeLanguageCode_ZH_CN = TranscribeLanguageCode.AddMember("ZH_CN", smithyprelude.Unit)
-
-	TranscribeLanguageCode_TH_TH = TranscribeLanguageCode.AddMember("TH_TH", smithyprelude.Unit)
-
-	TranscribeLanguageCode_HI_IN = TranscribeLanguageCode.AddMember("HI_IN", smithyprelude.Unit)
-
-	TranscribeVocabularyFilterMethod_REMOVE = TranscribeVocabularyFilterMethod.AddMember("REMOVE", smithyprelude.Unit)
-
-	TranscribeVocabularyFilterMethod_MASK = TranscribeVocabularyFilterMethod.AddMember("MASK", smithyprelude.Unit)
-
-	TranscribeVocabularyFilterMethod_TAG = TranscribeVocabularyFilterMethod.AddMember("TAG", smithyprelude.Unit)
-
-	TranscribeRegion_US_EAST_2 = TranscribeRegion.AddMember("US_EAST_2", smithyprelude.Unit)
-
-	TranscribeRegion_US_EAST_1 = TranscribeRegion.AddMember("US_EAST_1", smithyprelude.Unit)
-
-	TranscribeRegion_US_WEST_2 = TranscribeRegion.AddMember("US_WEST_2", smithyprelude.Unit)
-
-	TranscribeRegion_AP_NORTHEAST_2 = TranscribeRegion.AddMember("AP_NORTHEAST_2", smithyprelude.Unit)
-
-	TranscribeRegion_AP_SOUTHEAST_2 = TranscribeRegion.AddMember("AP_SOUTHEAST_2", smithyprelude.Unit)
-
-	TranscribeRegion_AP_NORTHEAST_1 = TranscribeRegion.AddMember("AP_NORTHEAST_1", smithyprelude.Unit)
-
-	TranscribeRegion_CA_CENTRAL_1 = TranscribeRegion.AddMember("CA_CENTRAL_1", smithyprelude.Unit)
-
-	TranscribeRegion_EU_CENTRAL_1 = TranscribeRegion.AddMember("EU_CENTRAL_1", smithyprelude.Unit)
-
-	TranscribeRegion_EU_WEST_1 = TranscribeRegion.AddMember("EU_WEST_1", smithyprelude.Unit)
-
-	TranscribeRegion_EU_WEST_2 = TranscribeRegion.AddMember("EU_WEST_2", smithyprelude.Unit)
-
-	TranscribeRegion_SA_EAST_1 = TranscribeRegion.AddMember("SA_EAST_1", smithyprelude.Unit)
-
-	TranscribeRegion_AUTO = TranscribeRegion.AddMember("AUTO", smithyprelude.Unit)
-
-	TranscribeRegion_US_GOV_WEST_1 = TranscribeRegion.AddMember("US_GOV_WEST_1", smithyprelude.Unit)
-
-	TranscribePartialResultsStability_LOW = TranscribePartialResultsStability.AddMember("LOW", smithyprelude.Unit)
-
-	TranscribePartialResultsStability_MEDIUM = TranscribePartialResultsStability.AddMember("MEDIUM", smithyprelude.Unit)
-
-	TranscribePartialResultsStability_HIGH = TranscribePartialResultsStability.AddMember("HIGH", smithyprelude.Unit)
-
-	TranscribeContentIdentificationType_PII = TranscribeContentIdentificationType.AddMember("PII", smithyprelude.Unit)
-
-	TranscribeContentRedactionType_PII = TranscribeContentRedactionType.AddMember("PII", smithyprelude.Unit)
-
-	EngineTranscribeSettings_LanguageCode = EngineTranscribeSettings.AddMember("LanguageCode", TranscribeLanguageCode)
-
-	EngineTranscribeSettings_VocabularyFilterMethod = EngineTranscribeSettings.AddMember("VocabularyFilterMethod", TranscribeVocabularyFilterMethod)
-
-	EngineTranscribeSettings_VocabularyFilterName = EngineTranscribeSettings.AddMember("VocabularyFilterName", _String)
-
-	EngineTranscribeSettings_VocabularyName = EngineTranscribeSettings.AddMember("VocabularyName", _String)
-
-	EngineTranscribeSettings_Region = EngineTranscribeSettings.AddMember("Region", TranscribeRegion)
-
-	EngineTranscribeSettings_EnablePartialResultsStabilization = EngineTranscribeSettings.AddMember("EnablePartialResultsStabilization", _Boolean)
-
-	EngineTranscribeSettings_PartialResultsStability = EngineTranscribeSettings.AddMember("PartialResultsStability", TranscribePartialResultsStability)
-
-	EngineTranscribeSettings_ContentIdentificationType = EngineTranscribeSettings.AddMember("ContentIdentificationType", TranscribeContentIdentificationType)
-
-	EngineTranscribeSettings_ContentRedactionType = EngineTranscribeSettings.AddMember("ContentRedactionType", TranscribeContentRedactionType)
-
-	EngineTranscribeSettings_PiiEntityTypes = EngineTranscribeSettings.AddMember("PiiEntityTypes", _TranscribePiiEntityTypes)
-
-	EngineTranscribeSettings_LanguageModelName = EngineTranscribeSettings.AddMember("LanguageModelName", _TranscribeLanguageModelName)
-
-	EngineTranscribeSettings_IdentifyLanguage = EngineTranscribeSettings.AddMember("IdentifyLanguage", _Boolean)
-
-	EngineTranscribeSettings_LanguageOptions = EngineTranscribeSettings.AddMember("LanguageOptions", _TranscribeLanguageOptions)
-
-	EngineTranscribeSettings_PreferredLanguage = EngineTranscribeSettings.AddMember("PreferredLanguage", TranscribeLanguageCode)
-
-	EngineTranscribeSettings_VocabularyNames = EngineTranscribeSettings.AddMember("VocabularyNames", _TranscribeVocabularyNamesOrFilterNamesString)
-
-	EngineTranscribeSettings_VocabularyFilterNames = EngineTranscribeSettings.AddMember("VocabularyFilterNames", _TranscribeVocabularyNamesOrFilterNamesString)
-
-	ForbiddenException_Code = ForbiddenException.AddMember("Code", _String)
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", _String)
-
-	ForbiddenException_RequestId = ForbiddenException.AddMember("RequestId", _String)
-
-	LimitExceededException_Code = LimitExceededException.AddMember("Code", _String)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _String)
-
-	LimitExceededException_RequestId = LimitExceededException.AddMember("RequestId", _String)
-
-	MediaPlacement_AudioHostUrl = MediaPlacement.AddMember("AudioHostUrl", _String)
-
-	MediaPlacement_AudioFallbackUrl = MediaPlacement.AddMember("AudioFallbackUrl", _String)
-
-	MediaPlacement_SignalingUrl = MediaPlacement.AddMember("SignalingUrl", _String)
-
-	MediaPlacement_TurnControlUrl = MediaPlacement.AddMember("TurnControlUrl", _String)
-
-	MediaPlacement_ScreenDataUrl = MediaPlacement.AddMember("ScreenDataUrl", _String)
-
-	MediaPlacement_ScreenViewingUrl = MediaPlacement.AddMember("ScreenViewingUrl", _String)
-
-	MediaPlacement_ScreenSharingUrl = MediaPlacement.AddMember("ScreenSharingUrl", _String)
-
-	MediaPlacement_EventIngestionUrl = MediaPlacement.AddMember("EventIngestionUrl", _String)
-
-	MediaPlacementNetworkType_IPV4_ONLY = MediaPlacementNetworkType.AddMember("IPV4_ONLY", smithyprelude.Unit)
-
-	MediaPlacementNetworkType_DUAL_STACK = MediaPlacementNetworkType.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	VideoResolution_NONE = VideoResolution.AddMember("NONE", smithyprelude.Unit)
-
-	VideoResolution_HD = VideoResolution.AddMember("HD", smithyprelude.Unit)
-
-	VideoResolution_FHD = VideoResolution.AddMember("FHD", smithyprelude.Unit)
-
-	VideoFeatures_MaxResolution = VideoFeatures.AddMember("MaxResolution", VideoResolution)
-
-	MeetingFeaturesConfiguration_Audio = MeetingFeaturesConfiguration.AddMember("Audio", AudioFeatures)
-
-	MeetingFeaturesConfiguration_Video = MeetingFeaturesConfiguration.AddMember("Video", VideoFeatures)
-
-	MeetingFeaturesConfiguration_Content = MeetingFeaturesConfiguration.AddMember("Content", ContentFeatures)
-
-	MeetingFeaturesConfiguration_Attendee = MeetingFeaturesConfiguration.AddMember("Attendee", AttendeeFeatures)
-
-	_TenantIdList_member = _TenantIdList.AddMember("member", _TenantId)
-
-	Meeting_MeetingId = Meeting.AddMember("MeetingId", _GuidString)
-
-	Meeting_MeetingHostId = Meeting.AddMember("MeetingHostId", _ExternalUserId)
-
-	Meeting_ExternalMeetingId = Meeting.AddMember("ExternalMeetingId", _ExternalMeetingId)
-
-	Meeting_MediaRegion = Meeting.AddMember("MediaRegion", _MediaRegion)
-
-	Meeting_MediaPlacement = Meeting.AddMember("MediaPlacement", MediaPlacement)
-
-	Meeting_MeetingFeatures = Meeting.AddMember("MeetingFeatures", MeetingFeaturesConfiguration)
-
-	Meeting_PrimaryMeetingId = Meeting.AddMember("PrimaryMeetingId", _PrimaryMeetingId)
-
-	Meeting_TenantIds = Meeting.AddMember("TenantIds", _TenantIdList)
-
-	Meeting_MeetingArn = Meeting.AddMember("MeetingArn", _AmazonResourceName)
-
-	NotFoundException_Code = NotFoundException.AddMember("Code", _String)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _String)
-
-	NotFoundException_RequestId = NotFoundException.AddMember("RequestId", _String)
-
-	NotificationsConfiguration_LambdaFunctionArn = NotificationsConfiguration.AddMember("LambdaFunctionArn", _Arn)
-
-	NotificationsConfiguration_SnsTopicArn = NotificationsConfiguration.AddMember("SnsTopicArn", _Arn)
-
-	NotificationsConfiguration_SqsQueueArn = NotificationsConfiguration.AddMember("SqsQueueArn", _Arn)
-
-	ResourceNotFoundException_Code = ResourceNotFoundException.AddMember("Code", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_RequestId = ResourceNotFoundException.AddMember("RequestId", _String)
-
-	ResourceNotFoundException_ResourceName = ResourceNotFoundException.AddMember("ResourceName", _AmazonResourceName)
-
-	ServiceFailureException_Code = ServiceFailureException.AddMember("Code", _String)
-
-	ServiceFailureException_Message = ServiceFailureException.AddMember("Message", _String)
-
-	ServiceFailureException_RequestId = ServiceFailureException.AddMember("RequestId", _String)
-
-	ServiceUnavailableException_Code = ServiceUnavailableException.AddMember("Code", _String)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _String)
-
-	ServiceUnavailableException_RequestId = ServiceUnavailableException.AddMember("RequestId", _String)
-
-	ServiceUnavailableException_RetryAfterSeconds = ServiceUnavailableException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Code = ThrottlingException.AddMember("Code", _String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _String)
-
-	ThrottlingException_RequestId = ThrottlingException.AddMember("RequestId", _String)
-
-	TooManyTagsException_Code = TooManyTagsException.AddMember("Code", _String)
-
-	TooManyTagsException_Message = TooManyTagsException.AddMember("Message", _String)
-
-	TooManyTagsException_RequestId = TooManyTagsException.AddMember("RequestId", _String)
-
-	TooManyTagsException_ResourceName = TooManyTagsException.AddMember("ResourceName", _AmazonResourceName)
-
-	TranscriptionConfiguration_EngineTranscribeSettings = TranscriptionConfiguration.AddMember("EngineTranscribeSettings", EngineTranscribeSettings)
-
-	TranscriptionConfiguration_EngineTranscribeMedicalSettings = TranscriptionConfiguration.AddMember("EngineTranscribeMedicalSettings", EngineTranscribeMedicalSettings)
-
-	UnauthorizedException_Code = UnauthorizedException.AddMember("Code", _String)
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", _String)
-
-	UnauthorizedException_RequestId = UnauthorizedException.AddMember("RequestId", _String)
-
-	UnprocessableEntityException_Code = UnprocessableEntityException.AddMember("Code", _String)
-
-	UnprocessableEntityException_Message = UnprocessableEntityException.AddMember("Message", _String)
-
-	UnprocessableEntityException_RequestId = UnprocessableEntityException.AddMember("RequestId", _String)
-
-	BatchCreateAttendeeRequest_MeetingId = BatchCreateAttendeeRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	BatchCreateAttendeeRequest_Attendees = BatchCreateAttendeeRequest.AddMember("Attendees", _CreateAttendeeRequestItemList)
-
-	BatchCreateAttendeeResponse_Attendees = BatchCreateAttendeeResponse.AddMember("Attendees", _AttendeeList)
-
-	BatchCreateAttendeeResponse_Errors = BatchCreateAttendeeResponse.AddMember("Errors", _BatchCreateAttendeeErrorList)
-
-	BatchUpdateAttendeeCapabilitiesExceptRequest_MeetingId = BatchUpdateAttendeeCapabilitiesExceptRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	BatchUpdateAttendeeCapabilitiesExceptRequest_ExcludedAttendeeIds = BatchUpdateAttendeeCapabilitiesExceptRequest.AddMember("ExcludedAttendeeIds", _AttendeeIdsList)
-
-	BatchUpdateAttendeeCapabilitiesExceptRequest_Capabilities = BatchUpdateAttendeeCapabilitiesExceptRequest.AddMember("Capabilities", AttendeeCapabilities)
-
-	CreateAttendeeRequest_MeetingId = CreateAttendeeRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	CreateAttendeeRequest_ExternalUserId = CreateAttendeeRequest.AddMember("ExternalUserId", _ExternalUserId)
-
-	CreateAttendeeRequest_Capabilities = CreateAttendeeRequest.AddMember("Capabilities", AttendeeCapabilities)
-
-	CreateAttendeeResponse_Attendee = CreateAttendeeResponse.AddMember("Attendee", Attendee)
-
-	CreateMeetingRequest_ClientRequestToken = CreateMeetingRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMeetingRequest_MediaRegion = CreateMeetingRequest.AddMember("MediaRegion", _MediaRegion)
-
-	CreateMeetingRequest_MeetingHostId = CreateMeetingRequest.AddMember("MeetingHostId", _ExternalUserId)
-
-	CreateMeetingRequest_ExternalMeetingId = CreateMeetingRequest.AddMember("ExternalMeetingId", _ExternalMeetingId)
-
-	CreateMeetingRequest_NotificationsConfiguration = CreateMeetingRequest.AddMember("NotificationsConfiguration", NotificationsConfiguration)
-
-	CreateMeetingRequest_MeetingFeatures = CreateMeetingRequest.AddMember("MeetingFeatures", MeetingFeaturesConfiguration)
-
-	CreateMeetingRequest_PrimaryMeetingId = CreateMeetingRequest.AddMember("PrimaryMeetingId", _PrimaryMeetingId)
-
-	CreateMeetingRequest_TenantIds = CreateMeetingRequest.AddMember("TenantIds", _TenantIdList)
-
-	CreateMeetingRequest_Tags = CreateMeetingRequest.AddMember("Tags", _TagList)
-
-	CreateMeetingRequest_MediaPlacementNetworkType = CreateMeetingRequest.AddMember("MediaPlacementNetworkType", MediaPlacementNetworkType)
-
-	CreateMeetingResponse_Meeting = CreateMeetingResponse.AddMember("Meeting", Meeting)
-
-	CreateMeetingWithAttendeesRequest_ClientRequestToken = CreateMeetingWithAttendeesRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMeetingWithAttendeesRequest_MediaRegion = CreateMeetingWithAttendeesRequest.AddMember("MediaRegion", _MediaRegion)
-
-	CreateMeetingWithAttendeesRequest_MeetingHostId = CreateMeetingWithAttendeesRequest.AddMember("MeetingHostId", _ExternalUserId)
-
-	CreateMeetingWithAttendeesRequest_ExternalMeetingId = CreateMeetingWithAttendeesRequest.AddMember("ExternalMeetingId", _ExternalMeetingId)
-
-	CreateMeetingWithAttendeesRequest_MeetingFeatures = CreateMeetingWithAttendeesRequest.AddMember("MeetingFeatures", MeetingFeaturesConfiguration)
-
-	CreateMeetingWithAttendeesRequest_NotificationsConfiguration = CreateMeetingWithAttendeesRequest.AddMember("NotificationsConfiguration", NotificationsConfiguration)
-
-	CreateMeetingWithAttendeesRequest_Attendees = CreateMeetingWithAttendeesRequest.AddMember("Attendees", _CreateMeetingWithAttendeesRequestItemList)
-
-	CreateMeetingWithAttendeesRequest_PrimaryMeetingId = CreateMeetingWithAttendeesRequest.AddMember("PrimaryMeetingId", _PrimaryMeetingId)
-
-	CreateMeetingWithAttendeesRequest_TenantIds = CreateMeetingWithAttendeesRequest.AddMember("TenantIds", _TenantIdList)
-
-	CreateMeetingWithAttendeesRequest_Tags = CreateMeetingWithAttendeesRequest.AddMember("Tags", _TagList)
-
-	CreateMeetingWithAttendeesRequest_MediaPlacementNetworkType = CreateMeetingWithAttendeesRequest.AddMember("MediaPlacementNetworkType", MediaPlacementNetworkType)
-
-	CreateMeetingWithAttendeesResponse_Meeting = CreateMeetingWithAttendeesResponse.AddMember("Meeting", Meeting)
-
-	CreateMeetingWithAttendeesResponse_Attendees = CreateMeetingWithAttendeesResponse.AddMember("Attendees", _AttendeeList)
-
-	CreateMeetingWithAttendeesResponse_Errors = CreateMeetingWithAttendeesResponse.AddMember("Errors", _BatchCreateAttendeeErrorList)
-
-	DeleteAttendeeRequest_MeetingId = DeleteAttendeeRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	DeleteAttendeeRequest_AttendeeId = DeleteAttendeeRequest.AddMember("AttendeeId", _GuidString, &smithytraits.HTTPLabel{})
-
-	DeleteMeetingRequest_MeetingId = DeleteMeetingRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetAttendeeRequest_MeetingId = GetAttendeeRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetAttendeeRequest_AttendeeId = GetAttendeeRequest.AddMember("AttendeeId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetAttendeeResponse_Attendee = GetAttendeeResponse.AddMember("Attendee", Attendee)
-
-	GetMeetingRequest_MeetingId = GetMeetingRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetMeetingResponse_Meeting = GetMeetingResponse.AddMember("Meeting", Meeting)
-
-	ListAttendeesRequest_MeetingId = ListAttendeesRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	ListAttendeesRequest_NextToken = ListAttendeesRequest.AddMember("NextToken", _String, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAttendeesRequest_MaxResults = ListAttendeesRequest.AddMember("MaxResults", _ResultMax, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAttendeesResponse_Attendees = ListAttendeesResponse.AddMember("Attendees", _AttendeeList)
-
-	ListAttendeesResponse_NextToken = ListAttendeesResponse.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "arn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	StartMeetingTranscriptionRequest_MeetingId = StartMeetingTranscriptionRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	StartMeetingTranscriptionRequest_TranscriptionConfiguration = StartMeetingTranscriptionRequest.AddMember("TranscriptionConfiguration", TranscriptionConfiguration)
-
-	StopMeetingTranscriptionRequest_MeetingId = StopMeetingTranscriptionRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAttendeeCapabilitiesRequest_MeetingId = UpdateAttendeeCapabilitiesRequest.AddMember("MeetingId", _GuidString, &smithytraits.HTTPLabel{})
-
-	UpdateAttendeeCapabilitiesRequest_AttendeeId = UpdateAttendeeCapabilitiesRequest.AddMember("AttendeeId", _GuidString, &smithytraits.HTTPLabel{})
-
-	UpdateAttendeeCapabilitiesRequest_Capabilities = UpdateAttendeeCapabilitiesRequest.AddMember("Capabilities", AttendeeCapabilities)
-
-	UpdateAttendeeCapabilitiesResponse_Attendee = UpdateAttendeeCapabilitiesResponse.AddMember("Attendee", Attendee)
-
+const ns = "com.amazonaws.chimesdkmeetings"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ebcnw,
+	e7fqw,
+	eYHqS,
+	edvEY,
+	eCCsp,
+	ecMzS,
+	ePHRr,
+	eaXWg,
+	ePedi,
+	eZeUb,
+	eM9Sf,
+	ey5qN,
+	e10QM,
+	eTF9d,
+	edZFM,
+	exfFd,
+	eo3oi,
+	e5dau,
+	ec9eP,
+	e5oOx, eaS78, ehS4K, e4HWU, e2qJ8,
+	epLph, eUJbf, eS3Zp, eW8pl,
+	eoft0, eFVVt,
+	e36US, edR1u,
+	exuiP, eqWc0,
+	eSM2X, eTOMY,
+	eITLk,
+	eTef0, eLwlK,
+	efMKj, ej1zz, eAEtf, e3r0X,
+	elg6V, elZGt,
+	eQ92R,
+	edzfO,
+	erXRE, ec5iI, eNc7w, eKcq4,
+	eTxED, eoh2i,
+	e06Vr, eQ10j, eoa9Q, eQYM1,
+	emnw2, eyiEp, egIdM, eHkdz,
+	eqdio, ef9D5, es5YA,
+	e43Up, eLUi0,
+	e04vR, e8lKP,
+	eo2du, emGOK, eg54y, eUo3S, eLNau, eOihg, eUlwB,
+	e8QLo, eAZqJ, esjTO, eIUgM, eCdDE, eH1dR, er4HT, ebG7j, eiS7k, edJ8g, eEf9Z, e7DBR, eljDw, eT5fx, eSsgz, eOy1e, eNT3H,
+	ev2Xg,
+	ey9D7,
+	ejwP3, eGhqy, eoMT2, eikre,
+	eyMuy,
+	e3gkA,
+	eeC8n, erXKc, eSrIW, eAcqX,
+	eVp9d, e3NYK, e5alO, e1ism, eHeu0,
+	eeWaq, emPeg, ev1UL, elKIS, eKb5N, edage, eCdQy, e0wr7, eFmVx,
+	esvcR, ekFST, eygnZ,
+	eG96O,
+	e8SeU, ewFd6, eatAm, e4HA2, euS7v, eXgoE, erVWQ, ex292, eTbAH, ejtof,
+	eVPEn, eUUpL, epxMd, eMrwH, ecuna,
+	eBJA6, eIPEV, eUrd4,
+	eoXX2, eOIS2, eXmQ2, eJNp9,
+	eJnRP, eT7cD, eATZL, e2qz1,
+	evzkc,
+	evunP, e40ow, eYgrR, eNKlu, eke6S,
+	eV0Re,
+	eidPf,
+	eIBXE, eipMz, eakln, eeOp2,
+	eywKk, eiIOT, edz7I, e2UcL, enbHZ,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eJ6lH,
+	eBMVO, eXvv8,
+	eOkKV, eMbOH, emGb8, e5khJ,
+	eMPOC, egttr, e6tpU, eQR4t, e2GQJ,
+	ejUPz, eW8l7,
+	elyML, eKceF,
+	eBAhR, eCyej, eV8un, eAFJ1, eT0ds, ehnxY, e0JD2, ewucY, e3A4d, eH6fG, eYYML, eQX4p, eFOES, eY99i, eRolR,
+	eCLgn,
+	epxXs,
+	eYGvj, e80kf,
+	esK3d, eqqtn,
+	eMb3W, eUP16, egaH6, e4OF8, ealSW, eW2B5, evinQ, e2qZX,
+	ermQ7, eC613, etxGx, eRCkI, efdUi, emsCu, eK3SO,
+	e6er2, eV1fe, eyOfZ,
+	eN9fY, eSbgu, eyben, eyUom,
+	e5AU4,
+	eAPl9, ew19U, etAQg, eoPIX, ej2wl, ee0Z5, ep1wx, eViNy, eW0vb, eSYfH, euVbG, e6oyZ, eDp7A, e3qom,
+	eLHrp, e8e5d, euERt, ewIlq,
+	eamND,
+	eujOH, eKVPP, eMCPA,
+	eZNCy, eo9Ti, ePGSX, eHzAg,
+	eiLZG, ePPhs, e5WXG, ebK9X,
+	e3fWx, e2vzE,
+	egLZw, ebKqN, ezzGA, eVNb2,
+	ewvXv, eJTKX, eQzqK,
+	eACPs, eZAeQ, e7Azh,
+	ecZun, ecLjK, eIYdJ, ejhKX,
+	ezoqb, e7kLj, enMhf, edFff,
+	efpU3, egLvL,
+	e7dEf, e7FKp, eO84e, ehX9H, eQ2aJ, eUZD2, e7yj5, e6Hay, ePL7K, eeJZq, eSzIV,
+	ewFhR, ewys5,
+	eMnIj, eNyfx, eaCnZ, eKl6m, eh0GK, eYpqe, eD5wr, eZndK, eu7f4, em1qY, eZSyz, e3pzU,
+	eZDj6, ekjop, er6eC, edfe1,
+	emfCL, eihje, eo1MT,
+	en33u, e8vRE,
+	ekZuc, e8Knc, esTvu,
+	et3Lb, eJlvm,
+	e6WS0, eWcOD,
+	e7E9l, eHXbt,
+	eWatl, eBcT8, eys2n, eY3Cc,
+	eqWxi, eybhr, eoCbt,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eJMgQ, ebz9P, eczJE,
+	ez8l8, eRZm1,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	e2Fnm, ehGTW, ewBpN, eUE0U,
+	eHDSf, eGWnv smithy.SchemaExtensions
+
+var ibcnw = n("BatchCreateAttendee")
+var i7fqw = n("BatchUpdateAttendeeCapabilitiesExcept")
+var iYHqS = n("CreateAttendee")
+var idvEY = n("CreateMeeting")
+var iCCsp = n("CreateMeetingWithAttendees")
+var icMzS = n("DeleteAttendee")
+var iPHRr = n("DeleteMeeting")
+var iaXWg = n("GetAttendee")
+var iPedi = n("GetMeeting")
+var iZeUb = n("ListAttendees")
+var iM9Sf = n("ListTagsForResource")
+var iy5qN = n("StartMeetingTranscription")
+var i10QM = n("StopMeetingTranscription")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ixfFd = n("UpdateAttendeeCapabilities")
+var io3oi = n("ChimeMeetingsSDKService")
+var i5dau = n("AmazonResourceName")
+var ic9eP = n("Arn")
+var i5oOx = n("Attendee")
+var ipLph = n("AttendeeCapabilities")
+var ioft0 = n("AttendeeFeatures")
+var i36US = n("AttendeeIdItem")
+var ixuiP = n("AttendeeIdsList")
+var iSM2X = n("AttendeeList")
+var iITLk = n("AttendeeMax")
+var iTef0 = n("AudioFeatures")
+var ifMKj = n("BadRequestException")
+var ilg6V = n("BatchCreateAttendeeErrorList")
+var iQ92R = n("Boolean")
+var idzfO = n("ClientRequestToken")
+var irXRE = n("ConflictException")
+var iTxED = n("ContentFeatures")
+var i06Vr = n("ContentResolution")
+var imnw2 = n("CreateAttendeeError")
+var iqdio = n("CreateAttendeeRequestItem")
+var i43Up = n("CreateAttendeeRequestItemList")
+var i04vR = n("CreateMeetingWithAttendeesRequestItemList")
+var io2du = n("EngineTranscribeMedicalSettings")
+var i8QLo = n("EngineTranscribeSettings")
+var iv2Xg = n("ExternalMeetingId")
+var iy9D7 = n("ExternalUserId")
+var ijwP3 = n("ForbiddenException")
+var iyMuy = n("GuidString")
+var i3gkA = n("JoinTokenString")
+var ieC8n = n("LimitExceededException")
+var iVp9d = n("MediaCapabilities")
+var ieWaq = n("MediaPlacement")
+var isvcR = n("MediaPlacementNetworkType")
+var iG96O = n("MediaRegion")
+var i8SeU = n("Meeting")
+var iVPEn = n("MeetingFeaturesConfiguration")
+var iBJA6 = n("MeetingFeatureStatus")
+var ioXX2 = n("NotFoundException")
+var iJnRP = n("NotificationsConfiguration")
+var ivzkc = n("PrimaryMeetingId")
+var ivunP = n("ResourceNotFoundException")
+var iV0Re = n("ResultMax")
+var iidPf = n("RetryAfterSeconds")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iJ6lH = n("TenantId")
+var iBMVO = n("TenantIdList")
+var iOkKV = n("ThrottlingException")
+var iMPOC = n("TooManyTagsException")
+var ijUPz = n("TranscribeContentIdentificationType")
+var ilyML = n("TranscribeContentRedactionType")
+var iBAhR = n("TranscribeLanguageCode")
+var iCLgn = n("TranscribeLanguageModelName")
+var ipxXs = n("TranscribeLanguageOptions")
+var iYGvj = n("TranscribeMedicalContentIdentificationType")
+var isK3d = n("TranscribeMedicalLanguageCode")
+var iMb3W = n("TranscribeMedicalRegion")
+var irmQ7 = n("TranscribeMedicalSpecialty")
+var i6er2 = n("TranscribeMedicalType")
+var iN9fY = n("TranscribePartialResultsStability")
+var i5AU4 = n("TranscribePiiEntityTypes")
+var iAPl9 = n("TranscribeRegion")
+var iLHrp = n("TranscribeVocabularyFilterMethod")
+var iamND = n("TranscribeVocabularyNamesOrFilterNamesString")
+var iujOH = n("TranscriptionConfiguration")
+var iZNCy = n("UnauthorizedException")
+var iiLZG = n("UnprocessableEntityException")
+var i3fWx = n("VideoFeatures")
+var igLZw = n("VideoResolution")
+var iwvXv = n("BatchCreateAttendeeRequest")
+var iACPs = n("BatchCreateAttendeeResponse")
+var icZun = n("BatchUpdateAttendeeCapabilitiesExceptRequest")
+var izoqb = n("CreateAttendeeRequest")
+var ifpU3 = n("CreateAttendeeResponse")
+var i7dEf = n("CreateMeetingRequest")
+var iwFhR = n("CreateMeetingResponse")
+var iMnIj = n("CreateMeetingWithAttendeesRequest")
+var iZDj6 = n("CreateMeetingWithAttendeesResponse")
+var imfCL = n("DeleteAttendeeRequest")
+var in33u = n("DeleteMeetingRequest")
+var ikZuc = n("GetAttendeeRequest")
+var it3Lb = n("GetAttendeeResponse")
+var i6WS0 = n("GetMeetingRequest")
+var i7E9l = n("GetMeetingResponse")
+var iWatl = n("ListAttendeesRequest")
+var iqWxi = n("ListAttendeesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iJMgQ = n("StartMeetingTranscriptionRequest")
+var iz8l8 = n("StopMeetingTranscriptionRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i2Fnm = n("UpdateAttendeeCapabilitiesRequest")
+var iHDSf = n("UpdateAttendeeCapabilitiesResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings/{MeetingId}/attendees?operation=batch-create",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/meetings/{MeetingId}/attendees/capabilities?operation=batch-update-except",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings/{MeetingId}/attendees",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings?operation=create-attendees",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}",
+	Code: 204}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/meetings/{MeetingId}",
+	Code: 204}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/meetings/{MeetingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/meetings/{MeetingId}/attendees",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings/{MeetingId}/transcription?operation=start",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/meetings/{MeetingId}/transcription?operation=stop",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=tag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=untag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/meetings/{MeetingId}/attendees/{AttendeeId}/capabilities",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+
+var m5oOx = l(&saS78, &shS4K, &s4HWU, &s2qJ8)
+var mpLph = l(&sUJbf, &sS3Zp, &sW8pl)
+var moft0 = l(&sFVVt)
+var m36US = l(&sdR1u)
+var mxuiP = l(&sqWc0)
+var mSM2X = l(&sTOMY)
+var mTef0 = l(&sLwlK)
+var mfMKj = l(&sj1zz, &sAEtf, &s3r0X)
+var mlg6V = l(&slZGt)
+var mrXRE = l(&sc5iI, &sNc7w, &sKcq4)
+var mTxED = l(&soh2i)
+var m06Vr = l(&sQ10j, &soa9Q, &sQYM1)
+var mmnw2 = l(&syiEp, &sgIdM, &sHkdz)
+var mqdio = l(&sf9D5, &ss5YA)
+var m43Up = l(&sLUi0)
+var m04vR = l(&s8lKP)
+var mo2du = l(&smGOK, &sg54y, &sUo3S, &sLNau, &sOihg, &sUlwB)
+var m8QLo = lh(&h8QLo, &sAZqJ, &ssjTO, &sIUgM, &sCdDE, &sH1dR, &sr4HT, &sbG7j, &siS7k, &sdJ8g, &sEf9Z, &s7DBR, &sljDw, &sT5fx, &sSsgz, &sOy1e, &sNT3H)
+var mjwP3 = l(&sGhqy, &soMT2, &sikre)
+var meC8n = l(&srXKc, &sSrIW, &sAcqX)
+var mVp9d = l(&s3NYK, &s5alO, &s1ism, &sHeu0)
+var meWaq = l(&smPeg, &sv1UL, &slKIS, &sKb5N, &sdage, &sCdQy, &s0wr7, &sFmVx)
+var msvcR = l(&skFST, &sygnZ)
+var m8SeU = lh(&h8SeU, &swFd6, &satAm, &s4HA2, &suS7v, &sXgoE, &srVWQ, &sx292, &sTbAH, &sjtof)
+var mVPEn = l(&sUUpL, &spxMd, &sMrwH, &scuna)
+var mBJA6 = l(&sIPEV, &sUrd4)
+var moXX2 = l(&sOIS2, &sXmQ2, &sJNp9)
+var mJnRP = l(&sT7cD, &sATZL, &s2qz1)
+var mvunP = l(&s40ow, &sYgrR, &sNKlu, &ske6S)
+var mIBXE = l(&sipMz, &sakln, &seOp2)
+var mywKk = l(&siIOT, &sdz7I, &s2UcL, &snbHZ)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mBMVO = l(&sXvv8)
+var mOkKV = l(&sMbOH, &smGb8, &s5khJ)
+var mMPOC = l(&sgttr, &s6tpU, &sQR4t, &s2GQJ)
+var mjUPz = l(&sW8l7)
+var mlyML = l(&sKceF)
+var mBAhR = lh(&hBAhR, &sCyej, &sV8un, &sAFJ1, &sT0ds, &shnxY, &s0JD2, &swucY, &s3A4d, &sH6fG, &sYYML, &sQX4p, &sFOES, &sY99i, &sRolR)
+var mYGvj = l(&s80kf)
+var msK3d = l(&sqqtn)
+var mMb3W = l(&sUP16, &sgaH6, &s4OF8, &salSW, &sW2B5, &svinQ, &s2qZX)
+var mrmQ7 = l(&sC613, &stxGx, &sRCkI, &sfdUi, &smsCu, &sK3SO)
+var m6er2 = l(&sV1fe, &syOfZ)
+var mN9fY = l(&sSbgu, &syben, &syUom)
+var mAPl9 = lh(&hAPl9, &sw19U, &stAQg, &soPIX, &sj2wl, &se0Z5, &sp1wx, &sViNy, &sW0vb, &sSYfH, &suVbG, &s6oyZ, &sDp7A, &s3qom)
+var mLHrp = l(&s8e5d, &suERt, &swIlq)
+var mujOH = l(&sKVPP, &sMCPA)
+var mZNCy = l(&so9Ti, &sPGSX, &sHzAg)
+var miLZG = l(&sPPhs, &s5WXG, &sbK9X)
+var m3fWx = l(&s2vzE)
+var mgLZw = l(&sbKqN, &szzGA, &sVNb2)
+var mwvXv = l(&sJTKX, &sQzqK)
+var mACPs = l(&sZAeQ, &s7Azh)
+var mcZun = l(&scLjK, &sIYdJ, &sjhKX)
+var mzoqb = l(&s7kLj, &snMhf, &sdFff)
+var mfpU3 = l(&sgLvL)
+var m7dEf = lh(&h7dEf, &s7FKp, &sO84e, &shX9H, &sQ2aJ, &sUZD2, &s7yj5, &s6Hay, &sPL7K, &seJZq, &sSzIV)
+var mwFhR = l(&swys5)
+var mMnIj = lh(&hMnIj, &sNyfx, &saCnZ, &sKl6m, &sh0GK, &sYpqe, &sD5wr, &sZndK, &su7f4, &sm1qY, &sZSyz, &s3pzU)
+var mZDj6 = l(&skjop, &sr6eC, &sdfe1)
+var mmfCL = l(&sihje, &so1MT)
+var mn33u = l(&s8vRE)
+var mkZuc = l(&s8Knc, &ssTvu)
+var mt3Lb = l(&sJlvm)
+var m6WS0 = l(&sWcOD)
+var m7E9l = l(&sHXbt)
+var mWatl = l(&sBcT8, &sys2n, &sY3Cc)
+var mqWxi = l(&sybhr, &soCbt)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mJMgQ = l(&sbz9P, &sczJE)
+var mz8l8 = l(&sRZm1)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m2Fnm = l(&shGTW, &swBpN, &sUE0U)
+var mHDSf = l(&sGWnv)
+
+var h8QLo = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	0, 2, 0, 0, 15, 0, 9, 3, 12, 1, 14, 7, 0, 0, 0, 11, 0, 0, 0, 16, 0, 0, 0, 0,
+	10, 0, 8, 6, 13, 4, 0, 5,
+}}
+var h8SeU = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 1, 0, 0, 0, 9, 0, 8, 0, 2,
+	0, 3, 0, 0, 6, 0, 0, 0,
+}}
+var hBAhR = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 9, 0, 0, 0, 2, 0, 1, 0, 11, 4, 12, 10, 8, 0, 5, 0, 7, 0, 0, 13, 0, 0,
+	3, 6, 0, 0, 14, 0, 0, 0,
+}}
+var hAPl9 = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	3, 9, 11, 0, 0, 8, 7, 1, 0, 6, 0, 0, 0, 12, 0, 0, 10, 0, 13, 0, 0, 0, 0, 0,
+	5, 0, 0, 0, 0, 4, 0, 2,
+}}
+var h7dEf = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 8, 0, 0, 5, 0, 0, 4, 0, 0, 2, 0, 6, 0, 0, 0, 10, 0, 7, 0, 0, 0, 0, 1,
+	0, 0, 9, 0, 0, 0, 3, 0,
+}}
+var hMnIj = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 9, 0, 0, 6, 0, 0, 4, 0, 0, 2, 0, 5, 0, 0, 0, 11, 0, 8, 0, 0, 0, 0, 1,
+	0, 0, 10, 0, 7, 0, 3, 0,
+}}
+
+var sbcnw = s(&ibcnw, nil, &t1, kO, &ebcnw)
+var s7fqw = s(&i7fqw, nil, &t2, kO, &e7fqw)
+var sYHqS = s(&iYHqS, nil, &t3, kO, &eYHqS)
+var sdvEY = s(&idvEY, nil, &t4, kO, &edvEY)
+var sCCsp = s(&iCCsp, nil, &t5, kO, &eCCsp)
+var scMzS = s(&icMzS, nil, &t6, kO, &ecMzS)
+var sPHRr = s(&iPHRr, nil, &t7, kO, &ePHRr)
+var saXWg = s(&iaXWg, nil, &t8, kO, &eaXWg)
+var sPedi = s(&iPedi, nil, &t9, kO, &ePedi)
+var sZeUb = s(&iZeUb, nil, &t10, kO, &eZeUb)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var sy5qN = s(&iy5qN, nil, &t12, kO, &ey5qN)
+var s10QM = s(&i10QM, nil, &t13, kO, &e10QM)
+var sTF9d = s(&iTF9d, nil, &t14, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t15, kO, &edZFM)
+var sxfFd = s(&ixfFd, nil, &t16, kO, &exfFd)
+var so3oi = s(&io3oi, nil, nil, kV, &eo3oi)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sc9eP = s(&ic9eP, nil, &t17, ks, &ec9eP)
+var s5oOx = s(&i5oOx, &m5oOx, nil, kT, &e5oOx)
+var saS78 = f("ExternalUserId", &iy9D7, nil, &t18, ks, &eaS78)
+var shS4K = f("AttendeeId", &iyMuy, nil, nil, ks, &ehS4K)
+var s4HWU = f("JoinToken", &i3gkA, nil, &t18, ks, &e4HWU)
+var s2qJ8 = f("Capabilities", &ipLph, &mpLph, nil, kT, &e2qJ8)
+var spLph = s(&ipLph, &mpLph, nil, kT, &epLph)
+var sUJbf = f("Audio", &iVp9d, &mVp9d, nil, ke, &eUJbf)
+var sS3Zp = f("Video", &iVp9d, &mVp9d, nil, ke, &eS3Zp)
+var sW8pl = f("Content", &iVp9d, &mVp9d, nil, ke, &eW8pl)
+var soft0 = s(&ioft0, &moft0, nil, kT, &eoft0)
+var sFVVt = f("MaxCount", &iITLk, nil, nil, ki, &eFVVt)
+var s36US = s(&i36US, &m36US, nil, kT, &e36US)
+var sdR1u = f("AttendeeId", &iyMuy, nil, nil, ks, &edR1u)
+var sxuiP = s(&ixuiP, &mxuiP, nil, kL, &exuiP)
+var sqWc0 = f("member", &i36US, &m36US, nil, kT, &eqWc0)
+var sSM2X = s(&iSM2X, &mSM2X, nil, kL, &eSM2X)
+var sTOMY = f("member", &i5oOx, &m5oOx, nil, kT, &eTOMY)
+var sITLk = s(&iITLk, nil, nil, ki, &eITLk)
+var sTef0 = s(&iTef0, &mTef0, nil, kT, &eTef0)
+var sLwlK = f("EchoReduction", &iBJA6, &mBJA6, nil, ke, &eLwlK)
+var sfMKj = s(&ifMKj, &mfMKj, &t19, kT, &efMKj)
+var sj1zz = f("Code", &iLdlk, nil, nil, ks, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var s3r0X = f("RequestId", &iLdlk, nil, nil, ks, &e3r0X)
+var slg6V = s(&ilg6V, &mlg6V, nil, kL, &elg6V)
+var slZGt = f("member", &imnw2, &mmnw2, nil, kT, &elZGt)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sdzfO = s(&idzfO, nil, &t17, ks, &edzfO)
+var srXRE = s(&irXRE, &mrXRE, &t20, kT, &erXRE)
+var sc5iI = f("Code", &iLdlk, nil, nil, ks, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sKcq4 = f("RequestId", &iLdlk, nil, nil, ks, &eKcq4)
+var sTxED = s(&iTxED, &mTxED, nil, kT, &eTxED)
+var soh2i = f("MaxResolution", &i06Vr, &m06Vr, nil, ke, &eoh2i)
+var s06Vr = s(&i06Vr, &m06Vr, nil, ke, &e06Vr)
+var sQ10j = f("NONE", &pUnit, nil, nil, kT, &eQ10j)
+var soa9Q = f("FHD", &pUnit, nil, nil, kT, &eoa9Q)
+var sQYM1 = f("UHD", &pUnit, nil, nil, kT, &eQYM1)
+var smnw2 = s(&imnw2, &mmnw2, nil, kT, &emnw2)
+var syiEp = f("ExternalUserId", &iy9D7, nil, &t18, ks, &eyiEp)
+var sgIdM = f("ErrorCode", &iLdlk, nil, nil, ks, &egIdM)
+var sHkdz = f("ErrorMessage", &iLdlk, nil, nil, ks, &eHkdz)
+var sqdio = s(&iqdio, &mqdio, nil, kT, &eqdio)
+var sf9D5 = f("ExternalUserId", &iy9D7, nil, &t18, ks, &ef9D5)
+var ss5YA = f("Capabilities", &ipLph, &mpLph, nil, kT, &es5YA)
+var s43Up = s(&i43Up, &m43Up, nil, kL, &e43Up)
+var sLUi0 = f("member", &iqdio, &mqdio, nil, kT, &eLUi0)
+var s04vR = s(&i04vR, &m04vR, nil, kL, &e04vR)
+var s8lKP = f("member", &iqdio, &mqdio, nil, kT, &e8lKP)
+var so2du = s(&io2du, &mo2du, nil, kT, &eo2du)
+var smGOK = f("LanguageCode", &isK3d, &msK3d, nil, ke, &emGOK)
+var sg54y = f("Specialty", &irmQ7, &mrmQ7, nil, ke, &eg54y)
+var sUo3S = f("Type", &i6er2, &m6er2, nil, ke, &eUo3S)
+var sLNau = f("VocabularyName", &iLdlk, nil, nil, ks, &eLNau)
+var sOihg = f("Region", &iMb3W, &mMb3W, nil, ke, &eOihg)
+var sUlwB = f("ContentIdentificationType", &iYGvj, &mYGvj, nil, ke, &eUlwB)
+var s8QLo = s(&i8QLo, &m8QLo, nil, kT, &e8QLo)
+var sAZqJ = f("LanguageCode", &iBAhR, &mBAhR, nil, ke, &eAZqJ)
+var ssjTO = f("VocabularyFilterMethod", &iLHrp, &mLHrp, nil, ke, &esjTO)
+var sIUgM = f("VocabularyFilterName", &iLdlk, nil, nil, ks, &eIUgM)
+var sCdDE = f("VocabularyName", &iLdlk, nil, nil, ks, &eCdDE)
+var sH1dR = f("Region", &iAPl9, &mAPl9, nil, ke, &eH1dR)
+var sr4HT = f("EnablePartialResultsStabilization", &iQ92R, nil, nil, kz, &er4HT)
+var sbG7j = f("PartialResultsStability", &iN9fY, &mN9fY, nil, ke, &ebG7j)
+var siS7k = f("ContentIdentificationType", &ijUPz, &mjUPz, nil, ke, &eiS7k)
+var sdJ8g = f("ContentRedactionType", &ilyML, &mlyML, nil, ke, &edJ8g)
+var sEf9Z = f("PiiEntityTypes", &i5AU4, nil, nil, ks, &eEf9Z)
+var s7DBR = f("LanguageModelName", &iCLgn, nil, nil, ks, &e7DBR)
+var sljDw = f("IdentifyLanguage", &iQ92R, nil, nil, kz, &eljDw)
+var sT5fx = f("LanguageOptions", &ipxXs, nil, nil, ks, &eT5fx)
+var sSsgz = f("PreferredLanguage", &iBAhR, &mBAhR, nil, ke, &eSsgz)
+var sOy1e = f("VocabularyNames", &iamND, nil, nil, ks, &eOy1e)
+var sNT3H = f("VocabularyFilterNames", &iamND, nil, nil, ks, &eNT3H)
+var sv2Xg = s(&iv2Xg, nil, &t17, ks, &ev2Xg)
+var sy9D7 = s(&iy9D7, nil, &t17, ks, &ey9D7)
+var sjwP3 = s(&ijwP3, &mjwP3, &t21, kT, &ejwP3)
+var sGhqy = f("Code", &iLdlk, nil, nil, ks, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var sikre = f("RequestId", &iLdlk, nil, nil, ks, &eikre)
+var syMuy = s(&iyMuy, nil, nil, ks, &eyMuy)
+var s3gkA = s(&i3gkA, nil, &t17, ks, &e3gkA)
+var seC8n = s(&ieC8n, &meC8n, &t19, kT, &eeC8n)
+var srXKc = f("Code", &iLdlk, nil, nil, ks, &erXKc)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sAcqX = f("RequestId", &iLdlk, nil, nil, ks, &eAcqX)
+var sVp9d = s(&iVp9d, &mVp9d, nil, ke, &eVp9d)
+var s3NYK = f("SEND_RECEIVE", &pUnit, nil, nil, kT, &e3NYK)
+var s5alO = f("SEND", &pUnit, nil, nil, kT, &e5alO)
+var s1ism = f("RECEIVE", &pUnit, nil, nil, kT, &e1ism)
+var sHeu0 = f("NONE", &pUnit, nil, nil, kT, &eHeu0)
+var seWaq = s(&ieWaq, &meWaq, nil, kT, &eeWaq)
+var smPeg = f("AudioHostUrl", &iLdlk, nil, nil, ks, &emPeg)
+var sv1UL = f("AudioFallbackUrl", &iLdlk, nil, nil, ks, &ev1UL)
+var slKIS = f("SignalingUrl", &iLdlk, nil, nil, ks, &elKIS)
+var sKb5N = f("TurnControlUrl", &iLdlk, nil, nil, ks, &eKb5N)
+var sdage = f("ScreenDataUrl", &iLdlk, nil, nil, ks, &edage)
+var sCdQy = f("ScreenViewingUrl", &iLdlk, nil, nil, ks, &eCdQy)
+var s0wr7 = f("ScreenSharingUrl", &iLdlk, nil, nil, ks, &e0wr7)
+var sFmVx = f("EventIngestionUrl", &iLdlk, nil, nil, ks, &eFmVx)
+var ssvcR = s(&isvcR, &msvcR, nil, ke, &esvcR)
+var skFST = f("IPV4_ONLY", &pUnit, nil, nil, kT, &ekFST)
+var sygnZ = f("DUAL_STACK", &pUnit, nil, nil, kT, &eygnZ)
+var sG96O = s(&iG96O, nil, nil, ks, &eG96O)
+var s8SeU = s(&i8SeU, &m8SeU, nil, kT, &e8SeU)
+var swFd6 = f("MeetingId", &iyMuy, nil, nil, ks, &ewFd6)
+var satAm = f("MeetingHostId", &iy9D7, nil, &t18, ks, &eatAm)
+var s4HA2 = f("ExternalMeetingId", &iv2Xg, nil, &t18, ks, &e4HA2)
+var suS7v = f("MediaRegion", &iG96O, nil, nil, ks, &euS7v)
+var sXgoE = f("MediaPlacement", &ieWaq, &meWaq, nil, kT, &eXgoE)
+var srVWQ = f("MeetingFeatures", &iVPEn, &mVPEn, nil, kT, &erVWQ)
+var sx292 = f("PrimaryMeetingId", &ivzkc, nil, nil, ks, &ex292)
+var sTbAH = f("TenantIds", &iBMVO, &mBMVO, nil, kL, &eTbAH)
+var sjtof = f("MeetingArn", &i5dau, nil, nil, ks, &ejtof)
+var sVPEn = s(&iVPEn, &mVPEn, nil, kT, &eVPEn)
+var sUUpL = f("Audio", &iTef0, &mTef0, nil, kT, &eUUpL)
+var spxMd = f("Video", &i3fWx, &m3fWx, nil, kT, &epxMd)
+var sMrwH = f("Content", &iTxED, &mTxED, nil, kT, &eMrwH)
+var scuna = f("Attendee", &ioft0, &moft0, nil, kT, &ecuna)
+var sBJA6 = s(&iBJA6, &mBJA6, nil, ke, &eBJA6)
+var sIPEV = f("AVAILABLE", &pUnit, nil, nil, kT, &eIPEV)
+var sUrd4 = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eUrd4)
+var soXX2 = s(&ioXX2, &moXX2, &t22, kT, &eoXX2)
+var sOIS2 = f("Code", &iLdlk, nil, nil, ks, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var sJNp9 = f("RequestId", &iLdlk, nil, nil, ks, &eJNp9)
+var sJnRP = s(&iJnRP, &mJnRP, nil, kT, &eJnRP)
+var sT7cD = f("LambdaFunctionArn", &ic9eP, nil, &t18, ks, &eT7cD)
+var sATZL = f("SnsTopicArn", &ic9eP, nil, &t18, ks, &eATZL)
+var s2qz1 = f("SqsQueueArn", &ic9eP, nil, &t18, ks, &e2qz1)
+var svzkc = s(&ivzkc, nil, nil, ks, &evzkc)
+var svunP = s(&ivunP, &mvunP, &t22, kT, &evunP)
+var s40ow = f("Code", &iLdlk, nil, nil, ks, &e40ow)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sNKlu = f("RequestId", &iLdlk, nil, nil, ks, &eNKlu)
+var ske6S = f("ResourceName", &i5dau, nil, nil, ks, &eke6S)
+var sV0Re = s(&iV0Re, nil, nil, ki, &eV0Re)
+var sidPf = s(&iidPf, nil, nil, ks, &eidPf)
+var sIBXE = s(&iIBXE, &mIBXE, &t23, kT, &eIBXE)
+var sipMz = f("Code", &iLdlk, nil, nil, ks, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var seOp2 = f("RequestId", &iLdlk, nil, nil, ks, &eeOp2)
+var sywKk = s(&iywKk, &mywKk, &t24, kT, &eywKk)
+var siIOT = f("Code", &iLdlk, nil, nil, ks, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var s2UcL = f("RequestId", &iLdlk, nil, nil, ks, &e2UcL)
+var snbHZ = f("RetryAfterSeconds", &iidPf, nil, &t25, ks, &enbHZ)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sJ6lH = s(&iJ6lH, nil, nil, ks, &eJ6lH)
+var sBMVO = s(&iBMVO, &mBMVO, nil, kL, &eBMVO)
+var sXvv8 = f("member", &iJ6lH, nil, nil, ks, &eXvv8)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var sMbOH = f("Code", &iLdlk, nil, nil, ks, &eMbOH)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var s5khJ = f("RequestId", &iLdlk, nil, nil, ks, &e5khJ)
+var sMPOC = s(&iMPOC, &mMPOC, &t19, kT, &eMPOC)
+var sgttr = f("Code", &iLdlk, nil, nil, ks, &egttr)
+var s6tpU = f("Message", &iLdlk, nil, nil, ks, &e6tpU)
+var sQR4t = f("RequestId", &iLdlk, nil, nil, ks, &eQR4t)
+var s2GQJ = f("ResourceName", &i5dau, nil, nil, ks, &e2GQJ)
+var sjUPz = s(&ijUPz, &mjUPz, nil, ke, &ejUPz)
+var sW8l7 = f("PII", &pUnit, nil, nil, kT, &eW8l7)
+var slyML = s(&ilyML, &mlyML, nil, ke, &elyML)
+var sKceF = f("PII", &pUnit, nil, nil, kT, &eKceF)
+var sBAhR = s(&iBAhR, &mBAhR, nil, ke, &eBAhR)
+var sCyej = f("EN_US", &pUnit, nil, nil, kT, &eCyej)
+var sV8un = f("EN_GB", &pUnit, nil, nil, kT, &eV8un)
+var sAFJ1 = f("ES_US", &pUnit, nil, nil, kT, &eAFJ1)
+var sT0ds = f("FR_CA", &pUnit, nil, nil, kT, &eT0ds)
+var shnxY = f("FR_FR", &pUnit, nil, nil, kT, &ehnxY)
+var s0JD2 = f("EN_AU", &pUnit, nil, nil, kT, &e0JD2)
+var swucY = f("IT_IT", &pUnit, nil, nil, kT, &ewucY)
+var s3A4d = f("DE_DE", &pUnit, nil, nil, kT, &e3A4d)
+var sH6fG = f("PT_BR", &pUnit, nil, nil, kT, &eH6fG)
+var sYYML = f("JA_JP", &pUnit, nil, nil, kT, &eYYML)
+var sQX4p = f("KO_KR", &pUnit, nil, nil, kT, &eQX4p)
+var sFOES = f("ZH_CN", &pUnit, nil, nil, kT, &eFOES)
+var sY99i = f("TH_TH", &pUnit, nil, nil, kT, &eY99i)
+var sRolR = f("HI_IN", &pUnit, nil, nil, kT, &eRolR)
+var sCLgn = s(&iCLgn, nil, nil, ks, &eCLgn)
+var spxXs = s(&ipxXs, nil, nil, ks, &epxXs)
+var sYGvj = s(&iYGvj, &mYGvj, nil, ke, &eYGvj)
+var s80kf = f("PHI", &pUnit, nil, nil, kT, &e80kf)
+var ssK3d = s(&isK3d, &msK3d, nil, ke, &esK3d)
+var sqqtn = f("EN_US", &pUnit, nil, nil, kT, &eqqtn)
+var sMb3W = s(&iMb3W, &mMb3W, nil, ke, &eMb3W)
+var sUP16 = f("US_EAST_1", &pUnit, nil, nil, kT, &eUP16)
+var sgaH6 = f("US_EAST_2", &pUnit, nil, nil, kT, &egaH6)
+var s4OF8 = f("US_WEST_2", &pUnit, nil, nil, kT, &e4OF8)
+var salSW = f("AP_SOUTHEAST_2", &pUnit, nil, nil, kT, &ealSW)
+var sW2B5 = f("CA_CENTRAL_1", &pUnit, nil, nil, kT, &eW2B5)
+var svinQ = f("EU_WEST_1", &pUnit, nil, nil, kT, &evinQ)
+var s2qZX = f("AUTO", &pUnit, nil, nil, kT, &e2qZX)
+var srmQ7 = s(&irmQ7, &mrmQ7, nil, ke, &ermQ7)
+var sC613 = f("PRIMARYCARE", &pUnit, nil, nil, kT, &eC613)
+var stxGx = f("CARDIOLOGY", &pUnit, nil, nil, kT, &etxGx)
+var sRCkI = f("NEUROLOGY", &pUnit, nil, nil, kT, &eRCkI)
+var sfdUi = f("ONCOLOGY", &pUnit, nil, nil, kT, &efdUi)
+var smsCu = f("RADIOLOGY", &pUnit, nil, nil, kT, &emsCu)
+var sK3SO = f("UROLOGY", &pUnit, nil, nil, kT, &eK3SO)
+var s6er2 = s(&i6er2, &m6er2, nil, ke, &e6er2)
+var sV1fe = f("CONVERSATION", &pUnit, nil, nil, kT, &eV1fe)
+var syOfZ = f("DICTATION", &pUnit, nil, nil, kT, &eyOfZ)
+var sN9fY = s(&iN9fY, &mN9fY, nil, ke, &eN9fY)
+var sSbgu = f("LOW", &pUnit, nil, nil, kT, &eSbgu)
+var syben = f("MEDIUM", &pUnit, nil, nil, kT, &eyben)
+var syUom = f("HIGH", &pUnit, nil, nil, kT, &eyUom)
+var s5AU4 = s(&i5AU4, nil, nil, ks, &e5AU4)
+var sAPl9 = s(&iAPl9, &mAPl9, nil, ke, &eAPl9)
+var sw19U = f("US_EAST_2", &pUnit, nil, nil, kT, &ew19U)
+var stAQg = f("US_EAST_1", &pUnit, nil, nil, kT, &etAQg)
+var soPIX = f("US_WEST_2", &pUnit, nil, nil, kT, &eoPIX)
+var sj2wl = f("AP_NORTHEAST_2", &pUnit, nil, nil, kT, &ej2wl)
+var se0Z5 = f("AP_SOUTHEAST_2", &pUnit, nil, nil, kT, &ee0Z5)
+var sp1wx = f("AP_NORTHEAST_1", &pUnit, nil, nil, kT, &ep1wx)
+var sViNy = f("CA_CENTRAL_1", &pUnit, nil, nil, kT, &eViNy)
+var sW0vb = f("EU_CENTRAL_1", &pUnit, nil, nil, kT, &eW0vb)
+var sSYfH = f("EU_WEST_1", &pUnit, nil, nil, kT, &eSYfH)
+var suVbG = f("EU_WEST_2", &pUnit, nil, nil, kT, &euVbG)
+var s6oyZ = f("SA_EAST_1", &pUnit, nil, nil, kT, &e6oyZ)
+var sDp7A = f("AUTO", &pUnit, nil, nil, kT, &eDp7A)
+var s3qom = f("US_GOV_WEST_1", &pUnit, nil, nil, kT, &e3qom)
+var sLHrp = s(&iLHrp, &mLHrp, nil, ke, &eLHrp)
+var s8e5d = f("REMOVE", &pUnit, nil, nil, kT, &e8e5d)
+var suERt = f("MASK", &pUnit, nil, nil, kT, &euERt)
+var swIlq = f("TAG", &pUnit, nil, nil, kT, &ewIlq)
+var samND = s(&iamND, nil, nil, ks, &eamND)
+var sujOH = s(&iujOH, &mujOH, nil, kT, &eujOH)
+var sKVPP = f("EngineTranscribeSettings", &i8QLo, &m8QLo, nil, kT, &eKVPP)
+var sMCPA = f("EngineTranscribeMedicalSettings", &io2du, &mo2du, nil, kT, &eMCPA)
+var sZNCy = s(&iZNCy, &mZNCy, &t27, kT, &eZNCy)
+var so9Ti = f("Code", &iLdlk, nil, nil, ks, &eo9Ti)
+var sPGSX = f("Message", &iLdlk, nil, nil, ks, &ePGSX)
+var sHzAg = f("RequestId", &iLdlk, nil, nil, ks, &eHzAg)
+var siLZG = s(&iiLZG, &miLZG, &t28, kT, &eiLZG)
+var sPPhs = f("Code", &iLdlk, nil, nil, ks, &ePPhs)
+var s5WXG = f("Message", &iLdlk, nil, nil, ks, &e5WXG)
+var sbK9X = f("RequestId", &iLdlk, nil, nil, ks, &ebK9X)
+var s3fWx = s(&i3fWx, &m3fWx, nil, kT, &e3fWx)
+var s2vzE = f("MaxResolution", &igLZw, &mgLZw, nil, ke, &e2vzE)
+var sgLZw = s(&igLZw, &mgLZw, nil, ke, &egLZw)
+var sbKqN = f("NONE", &pUnit, nil, nil, kT, &ebKqN)
+var szzGA = f("HD", &pUnit, nil, nil, kT, &ezzGA)
+var sVNb2 = f("FHD", &pUnit, nil, nil, kT, &eVNb2)
+var swvXv = s(&iwvXv, &mwvXv, nil, kT, &ewvXv)
+var sJTKX = f("MeetingId", &iyMuy, nil, &t29, ks, &eJTKX)
+var sQzqK = f("Attendees", &i43Up, &m43Up, nil, kL, &eQzqK)
+var sACPs = s(&iACPs, &mACPs, nil, kT, &eACPs)
+var sZAeQ = f("Attendees", &iSM2X, &mSM2X, nil, kL, &eZAeQ)
+var s7Azh = f("Errors", &ilg6V, &mlg6V, nil, kL, &e7Azh)
+var scZun = s(&icZun, &mcZun, nil, kT, &ecZun)
+var scLjK = f("MeetingId", &iyMuy, nil, &t29, ks, &ecLjK)
+var sIYdJ = f("ExcludedAttendeeIds", &ixuiP, &mxuiP, nil, kL, &eIYdJ)
+var sjhKX = f("Capabilities", &ipLph, &mpLph, nil, kT, &ejhKX)
+var szoqb = s(&izoqb, &mzoqb, nil, kT, &ezoqb)
+var s7kLj = f("MeetingId", &iyMuy, nil, &t29, ks, &e7kLj)
+var snMhf = f("ExternalUserId", &iy9D7, nil, &t18, ks, &enMhf)
+var sdFff = f("Capabilities", &ipLph, &mpLph, nil, kT, &edFff)
+var sfpU3 = s(&ifpU3, &mfpU3, nil, kT, &efpU3)
+var sgLvL = f("Attendee", &i5oOx, &m5oOx, nil, kT, &egLvL)
+var s7dEf = s(&i7dEf, &m7dEf, nil, kT, &e7dEf)
+var s7FKp = f("ClientRequestToken", &idzfO, nil, &t18, ks, &e7FKp)
+var sO84e = f("MediaRegion", &iG96O, nil, nil, ks, &eO84e)
+var shX9H = f("MeetingHostId", &iy9D7, nil, &t18, ks, &ehX9H)
+var sQ2aJ = f("ExternalMeetingId", &iv2Xg, nil, &t18, ks, &eQ2aJ)
+var sUZD2 = f("NotificationsConfiguration", &iJnRP, &mJnRP, nil, kT, &eUZD2)
+var s7yj5 = f("MeetingFeatures", &iVPEn, &mVPEn, nil, kT, &e7yj5)
+var s6Hay = f("PrimaryMeetingId", &ivzkc, nil, nil, ks, &e6Hay)
+var sPL7K = f("TenantIds", &iBMVO, &mBMVO, nil, kL, &ePL7K)
+var seJZq = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeJZq)
+var sSzIV = f("MediaPlacementNetworkType", &isvcR, &msvcR, nil, ke, &eSzIV)
+var swFhR = s(&iwFhR, &mwFhR, nil, kT, &ewFhR)
+var swys5 = f("Meeting", &i8SeU, &m8SeU, nil, kT, &ewys5)
+var sMnIj = s(&iMnIj, &mMnIj, nil, kT, &eMnIj)
+var sNyfx = f("ClientRequestToken", &idzfO, nil, &t18, ks, &eNyfx)
+var saCnZ = f("MediaRegion", &iG96O, nil, nil, ks, &eaCnZ)
+var sKl6m = f("MeetingHostId", &iy9D7, nil, &t18, ks, &eKl6m)
+var sh0GK = f("ExternalMeetingId", &iv2Xg, nil, &t18, ks, &eh0GK)
+var sYpqe = f("MeetingFeatures", &iVPEn, &mVPEn, nil, kT, &eYpqe)
+var sD5wr = f("NotificationsConfiguration", &iJnRP, &mJnRP, nil, kT, &eD5wr)
+var sZndK = f("Attendees", &i04vR, &m04vR, nil, kL, &eZndK)
+var su7f4 = f("PrimaryMeetingId", &ivzkc, nil, nil, ks, &eu7f4)
+var sm1qY = f("TenantIds", &iBMVO, &mBMVO, nil, kL, &em1qY)
+var sZSyz = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZSyz)
+var s3pzU = f("MediaPlacementNetworkType", &isvcR, &msvcR, nil, ke, &e3pzU)
+var sZDj6 = s(&iZDj6, &mZDj6, nil, kT, &eZDj6)
+var skjop = f("Meeting", &i8SeU, &m8SeU, nil, kT, &ekjop)
+var sr6eC = f("Attendees", &iSM2X, &mSM2X, nil, kL, &er6eC)
+var sdfe1 = f("Errors", &ilg6V, &mlg6V, nil, kL, &edfe1)
+var smfCL = s(&imfCL, &mmfCL, nil, kT, &emfCL)
+var sihje = f("MeetingId", &iyMuy, nil, &t29, ks, &eihje)
+var so1MT = f("AttendeeId", &iyMuy, nil, &t29, ks, &eo1MT)
+var sn33u = s(&in33u, &mn33u, nil, kT, &en33u)
+var s8vRE = f("MeetingId", &iyMuy, nil, &t29, ks, &e8vRE)
+var skZuc = s(&ikZuc, &mkZuc, nil, kT, &ekZuc)
+var s8Knc = f("MeetingId", &iyMuy, nil, &t29, ks, &e8Knc)
+var ssTvu = f("AttendeeId", &iyMuy, nil, &t29, ks, &esTvu)
+var st3Lb = s(&it3Lb, &mt3Lb, nil, kT, &et3Lb)
+var sJlvm = f("Attendee", &i5oOx, &m5oOx, nil, kT, &eJlvm)
+var s6WS0 = s(&i6WS0, &m6WS0, nil, kT, &e6WS0)
+var sWcOD = f("MeetingId", &iyMuy, nil, &t29, ks, &eWcOD)
+var s7E9l = s(&i7E9l, &m7E9l, nil, kT, &e7E9l)
+var sHXbt = f("Meeting", &i8SeU, &m8SeU, nil, kT, &eHXbt)
+var sWatl = s(&iWatl, &mWatl, nil, kT, &eWatl)
+var sBcT8 = f("MeetingId", &iyMuy, nil, &t29, ks, &eBcT8)
+var sys2n = f("NextToken", &iLdlk, nil, &t30, ks, &eys2n)
+var sY3Cc = f("MaxResults", &iV0Re, nil, &t31, ki, &eY3Cc)
+var sqWxi = s(&iqWxi, &mqWxi, nil, kT, &eqWxi)
+var sybhr = f("Attendees", &iSM2X, &mSM2X, nil, kL, &eybhr)
+var soCbt = f("NextToken", &iLdlk, nil, nil, ks, &eoCbt)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, &t32, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sJMgQ = s(&iJMgQ, &mJMgQ, nil, kT, &eJMgQ)
+var sbz9P = f("MeetingId", &iyMuy, nil, &t29, ks, &ebz9P)
+var sczJE = f("TranscriptionConfiguration", &iujOH, &mujOH, nil, kT, &eczJE)
+var sz8l8 = s(&iz8l8, &mz8l8, nil, kT, &ez8l8)
+var sRZm1 = f("MeetingId", &iyMuy, nil, &t29, ks, &eRZm1)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s2Fnm = s(&i2Fnm, &m2Fnm, nil, kT, &e2Fnm)
+var shGTW = f("MeetingId", &iyMuy, nil, &t29, ks, &ehGTW)
+var swBpN = f("AttendeeId", &iyMuy, nil, &t29, ks, &ewBpN)
+var sUE0U = f("Capabilities", &ipLph, &mpLph, nil, kT, &eUE0U)
+var sHDSf = s(&iHDSf, &mHDSf, nil, kT, &eHDSf)
+var sGWnv = f("Attendee", &i5oOx, &m5oOx, nil, kT, &eGWnv)
+
+var BatchCreateAttendee = &sbcnw
+
+var BatchUpdateAttendeeCapabilitiesExcept = &s7fqw
+
+var CreateAttendee = &sYHqS
+
+var CreateMeeting = &sdvEY
+
+var CreateMeetingWithAttendees = &sCCsp
+
+var DeleteAttendee = &scMzS
+
+var DeleteMeeting = &sPHRr
+
+var GetAttendee = &saXWg
+
+var GetMeeting = &sPedi
+
+var ListAttendees = &sZeUb
+
+var ListTagsForResource = &sM9Sf
+
+var StartMeetingTranscription = &sy5qN
+
+var StopMeetingTranscription = &s10QM
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAttendeeCapabilities = &sxfFd
+
+var _ChimeMeetingsSDKService = &so3oi
+
+var _AmazonResourceName = &s5dau
+
+var _Arn = &sc9eP
+
+var Attendee = &s5oOx
+var Attendee_ExternalUserId = &saS78
+var Attendee_AttendeeId = &shS4K
+var Attendee_JoinToken = &s4HWU
+var Attendee_Capabilities = &s2qJ8
+
+var AttendeeCapabilities = &spLph
+var AttendeeCapabilities_Audio = &sUJbf
+var AttendeeCapabilities_Video = &sS3Zp
+var AttendeeCapabilities_Content = &sW8pl
+
+var AttendeeFeatures = &soft0
+var AttendeeFeatures_MaxCount = &sFVVt
+
+var AttendeeIdItem = &s36US
+var AttendeeIdItem_AttendeeId = &sdR1u
+
+var _AttendeeIdsList = &sxuiP
+var _AttendeeIdsList_member = &sqWc0
+
+var _AttendeeList = &sSM2X
+var _AttendeeList_member = &sTOMY
+
+var _AttendeeMax = &sITLk
+
+var AudioFeatures = &sTef0
+var AudioFeatures_EchoReduction = &sLwlK
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+var BadRequestException_RequestId = &s3r0X
+
+var _BatchCreateAttendeeErrorList = &slg6V
+var _BatchCreateAttendeeErrorList_member = &slZGt
+
+var _Boolean = &sQ92R
+
+var _ClientRequestToken = &sdzfO
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+var ConflictException_RequestId = &sKcq4
+
+var ContentFeatures = &sTxED
+var ContentFeatures_MaxResolution = &soh2i
+
+var ContentResolution = &s06Vr
+var ContentResolution_NONE = &sQ10j
+var ContentResolution_FHD = &soa9Q
+var ContentResolution_UHD = &sQYM1
+
+var CreateAttendeeError = &smnw2
+var CreateAttendeeError_ExternalUserId = &syiEp
+var CreateAttendeeError_ErrorCode = &sgIdM
+var CreateAttendeeError_ErrorMessage = &sHkdz
+
+var CreateAttendeeRequestItem = &sqdio
+var CreateAttendeeRequestItem_ExternalUserId = &sf9D5
+var CreateAttendeeRequestItem_Capabilities = &ss5YA
+
+var _CreateAttendeeRequestItemList = &s43Up
+var _CreateAttendeeRequestItemList_member = &sLUi0
+
+var _CreateMeetingWithAttendeesRequestItemList = &s04vR
+var _CreateMeetingWithAttendeesRequestItemList_member = &s8lKP
+
+var EngineTranscribeMedicalSettings = &so2du
+var EngineTranscribeMedicalSettings_LanguageCode = &smGOK
+var EngineTranscribeMedicalSettings_Specialty = &sg54y
+var EngineTranscribeMedicalSettings_Type = &sUo3S
+var EngineTranscribeMedicalSettings_VocabularyName = &sLNau
+var EngineTranscribeMedicalSettings_Region = &sOihg
+var EngineTranscribeMedicalSettings_ContentIdentificationType = &sUlwB
+
+var EngineTranscribeSettings = &s8QLo
+var EngineTranscribeSettings_LanguageCode = &sAZqJ
+var EngineTranscribeSettings_VocabularyFilterMethod = &ssjTO
+var EngineTranscribeSettings_VocabularyFilterName = &sIUgM
+var EngineTranscribeSettings_VocabularyName = &sCdDE
+var EngineTranscribeSettings_Region = &sH1dR
+var EngineTranscribeSettings_EnablePartialResultsStabilization = &sr4HT
+var EngineTranscribeSettings_PartialResultsStability = &sbG7j
+var EngineTranscribeSettings_ContentIdentificationType = &siS7k
+var EngineTranscribeSettings_ContentRedactionType = &sdJ8g
+var EngineTranscribeSettings_PiiEntityTypes = &sEf9Z
+var EngineTranscribeSettings_LanguageModelName = &s7DBR
+var EngineTranscribeSettings_IdentifyLanguage = &sljDw
+var EngineTranscribeSettings_LanguageOptions = &sT5fx
+var EngineTranscribeSettings_PreferredLanguage = &sSsgz
+var EngineTranscribeSettings_VocabularyNames = &sOy1e
+var EngineTranscribeSettings_VocabularyFilterNames = &sNT3H
+
+var _ExternalMeetingId = &sv2Xg
+
+var _ExternalUserId = &sy9D7
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+var ForbiddenException_RequestId = &sikre
+
+var _GuidString = &syMuy
+
+var _JoinTokenString = &s3gkA
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Code = &srXKc
+var LimitExceededException_Message = &sSrIW
+var LimitExceededException_RequestId = &sAcqX
+
+var MediaCapabilities = &sVp9d
+var MediaCapabilities_SEND_RECEIVE = &s3NYK
+var MediaCapabilities_SEND = &s5alO
+var MediaCapabilities_RECEIVE = &s1ism
+var MediaCapabilities_NONE = &sHeu0
+
+var MediaPlacement = &seWaq
+var MediaPlacement_AudioHostUrl = &smPeg
+var MediaPlacement_AudioFallbackUrl = &sv1UL
+var MediaPlacement_SignalingUrl = &slKIS
+var MediaPlacement_TurnControlUrl = &sKb5N
+var MediaPlacement_ScreenDataUrl = &sdage
+var MediaPlacement_ScreenViewingUrl = &sCdQy
+var MediaPlacement_ScreenSharingUrl = &s0wr7
+var MediaPlacement_EventIngestionUrl = &sFmVx
+
+var MediaPlacementNetworkType = &ssvcR
+var MediaPlacementNetworkType_IPV4_ONLY = &skFST
+var MediaPlacementNetworkType_DUAL_STACK = &sygnZ
+
+var _MediaRegion = &sG96O
+
+var Meeting = &s8SeU
+var Meeting_MeetingId = &swFd6
+var Meeting_MeetingHostId = &satAm
+var Meeting_ExternalMeetingId = &s4HA2
+var Meeting_MediaRegion = &suS7v
+var Meeting_MediaPlacement = &sXgoE
+var Meeting_MeetingFeatures = &srVWQ
+var Meeting_PrimaryMeetingId = &sx292
+var Meeting_TenantIds = &sTbAH
+var Meeting_MeetingArn = &sjtof
+
+var MeetingFeaturesConfiguration = &sVPEn
+var MeetingFeaturesConfiguration_Audio = &sUUpL
+var MeetingFeaturesConfiguration_Video = &spxMd
+var MeetingFeaturesConfiguration_Content = &sMrwH
+var MeetingFeaturesConfiguration_Attendee = &scuna
+
+var MeetingFeatureStatus = &sBJA6
+var MeetingFeatureStatus_AVAILABLE = &sIPEV
+var MeetingFeatureStatus_UNAVAILABLE = &sUrd4
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+var NotFoundException_RequestId = &sJNp9
+
+var NotificationsConfiguration = &sJnRP
+var NotificationsConfiguration_LambdaFunctionArn = &sT7cD
+var NotificationsConfiguration_SnsTopicArn = &sATZL
+var NotificationsConfiguration_SqsQueueArn = &s2qz1
+
+var _PrimaryMeetingId = &svzkc
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Code = &s40ow
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_RequestId = &sNKlu
+var ResourceNotFoundException_ResourceName = &ske6S
+
+var _ResultMax = &sV0Re
+
+var _RetryAfterSeconds = &sidPf
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+var ServiceFailureException_RequestId = &seOp2
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+var ServiceUnavailableException_RequestId = &s2UcL
+var ServiceUnavailableException_RetryAfterSeconds = &snbHZ
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TenantId = &sJ6lH
+
+var _TenantIdList = &sBMVO
+var _TenantIdList_member = &sXvv8
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Code = &sMbOH
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RequestId = &s5khJ
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Code = &sgttr
+var TooManyTagsException_Message = &s6tpU
+var TooManyTagsException_RequestId = &sQR4t
+var TooManyTagsException_ResourceName = &s2GQJ
+
+var TranscribeContentIdentificationType = &sjUPz
+var TranscribeContentIdentificationType_PII = &sW8l7
+
+var TranscribeContentRedactionType = &slyML
+var TranscribeContentRedactionType_PII = &sKceF
+
+var TranscribeLanguageCode = &sBAhR
+var TranscribeLanguageCode_EN_US = &sCyej
+var TranscribeLanguageCode_EN_GB = &sV8un
+var TranscribeLanguageCode_ES_US = &sAFJ1
+var TranscribeLanguageCode_FR_CA = &sT0ds
+var TranscribeLanguageCode_FR_FR = &shnxY
+var TranscribeLanguageCode_EN_AU = &s0JD2
+var TranscribeLanguageCode_IT_IT = &swucY
+var TranscribeLanguageCode_DE_DE = &s3A4d
+var TranscribeLanguageCode_PT_BR = &sH6fG
+var TranscribeLanguageCode_JA_JP = &sYYML
+var TranscribeLanguageCode_KO_KR = &sQX4p
+var TranscribeLanguageCode_ZH_CN = &sFOES
+var TranscribeLanguageCode_TH_TH = &sY99i
+var TranscribeLanguageCode_HI_IN = &sRolR
+
+var _TranscribeLanguageModelName = &sCLgn
+
+var _TranscribeLanguageOptions = &spxXs
+
+var TranscribeMedicalContentIdentificationType = &sYGvj
+var TranscribeMedicalContentIdentificationType_PHI = &s80kf
+
+var TranscribeMedicalLanguageCode = &ssK3d
+var TranscribeMedicalLanguageCode_EN_US = &sqqtn
+
+var TranscribeMedicalRegion = &sMb3W
+var TranscribeMedicalRegion_US_EAST_1 = &sUP16
+var TranscribeMedicalRegion_US_EAST_2 = &sgaH6
+var TranscribeMedicalRegion_US_WEST_2 = &s4OF8
+var TranscribeMedicalRegion_AP_SOUTHEAST_2 = &salSW
+var TranscribeMedicalRegion_CA_CENTRAL_1 = &sW2B5
+var TranscribeMedicalRegion_EU_WEST_1 = &svinQ
+var TranscribeMedicalRegion_AUTO = &s2qZX
+
+var TranscribeMedicalSpecialty = &srmQ7
+var TranscribeMedicalSpecialty_PRIMARYCARE = &sC613
+var TranscribeMedicalSpecialty_CARDIOLOGY = &stxGx
+var TranscribeMedicalSpecialty_NEUROLOGY = &sRCkI
+var TranscribeMedicalSpecialty_ONCOLOGY = &sfdUi
+var TranscribeMedicalSpecialty_RADIOLOGY = &smsCu
+var TranscribeMedicalSpecialty_UROLOGY = &sK3SO
+
+var TranscribeMedicalType = &s6er2
+var TranscribeMedicalType_CONVERSATION = &sV1fe
+var TranscribeMedicalType_DICTATION = &syOfZ
+
+var TranscribePartialResultsStability = &sN9fY
+var TranscribePartialResultsStability_LOW = &sSbgu
+var TranscribePartialResultsStability_MEDIUM = &syben
+var TranscribePartialResultsStability_HIGH = &syUom
+
+var _TranscribePiiEntityTypes = &s5AU4
+
+var TranscribeRegion = &sAPl9
+var TranscribeRegion_US_EAST_2 = &sw19U
+var TranscribeRegion_US_EAST_1 = &stAQg
+var TranscribeRegion_US_WEST_2 = &soPIX
+var TranscribeRegion_AP_NORTHEAST_2 = &sj2wl
+var TranscribeRegion_AP_SOUTHEAST_2 = &se0Z5
+var TranscribeRegion_AP_NORTHEAST_1 = &sp1wx
+var TranscribeRegion_CA_CENTRAL_1 = &sViNy
+var TranscribeRegion_EU_CENTRAL_1 = &sW0vb
+var TranscribeRegion_EU_WEST_1 = &sSYfH
+var TranscribeRegion_EU_WEST_2 = &suVbG
+var TranscribeRegion_SA_EAST_1 = &s6oyZ
+var TranscribeRegion_AUTO = &sDp7A
+var TranscribeRegion_US_GOV_WEST_1 = &s3qom
+
+var TranscribeVocabularyFilterMethod = &sLHrp
+var TranscribeVocabularyFilterMethod_REMOVE = &s8e5d
+var TranscribeVocabularyFilterMethod_MASK = &suERt
+var TranscribeVocabularyFilterMethod_TAG = &swIlq
+
+var _TranscribeVocabularyNamesOrFilterNamesString = &samND
+
+var TranscriptionConfiguration = &sujOH
+var TranscriptionConfiguration_EngineTranscribeSettings = &sKVPP
+var TranscriptionConfiguration_EngineTranscribeMedicalSettings = &sMCPA
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_Code = &so9Ti
+var UnauthorizedException_Message = &sPGSX
+var UnauthorizedException_RequestId = &sHzAg
+
+var UnprocessableEntityException = &siLZG
+var UnprocessableEntityException_Code = &sPPhs
+var UnprocessableEntityException_Message = &s5WXG
+var UnprocessableEntityException_RequestId = &sbK9X
+
+var VideoFeatures = &s3fWx
+var VideoFeatures_MaxResolution = &s2vzE
+
+var VideoResolution = &sgLZw
+var VideoResolution_NONE = &sbKqN
+var VideoResolution_HD = &szzGA
+var VideoResolution_FHD = &sVNb2
+
+var BatchCreateAttendeeRequest = &swvXv
+var BatchCreateAttendeeRequest_MeetingId = &sJTKX
+var BatchCreateAttendeeRequest_Attendees = &sQzqK
+
+var BatchCreateAttendeeResponse = &sACPs
+var BatchCreateAttendeeResponse_Attendees = &sZAeQ
+var BatchCreateAttendeeResponse_Errors = &s7Azh
+
+var BatchUpdateAttendeeCapabilitiesExceptRequest = &scZun
+var BatchUpdateAttendeeCapabilitiesExceptRequest_MeetingId = &scLjK
+var BatchUpdateAttendeeCapabilitiesExceptRequest_ExcludedAttendeeIds = &sIYdJ
+var BatchUpdateAttendeeCapabilitiesExceptRequest_Capabilities = &sjhKX
+
+var CreateAttendeeRequest = &szoqb
+var CreateAttendeeRequest_MeetingId = &s7kLj
+var CreateAttendeeRequest_ExternalUserId = &snMhf
+var CreateAttendeeRequest_Capabilities = &sdFff
+
+var CreateAttendeeResponse = &sfpU3
+var CreateAttendeeResponse_Attendee = &sgLvL
+
+var CreateMeetingRequest = &s7dEf
+var CreateMeetingRequest_ClientRequestToken = &s7FKp
+var CreateMeetingRequest_MediaRegion = &sO84e
+var CreateMeetingRequest_MeetingHostId = &shX9H
+var CreateMeetingRequest_ExternalMeetingId = &sQ2aJ
+var CreateMeetingRequest_NotificationsConfiguration = &sUZD2
+var CreateMeetingRequest_MeetingFeatures = &s7yj5
+var CreateMeetingRequest_PrimaryMeetingId = &s6Hay
+var CreateMeetingRequest_TenantIds = &sPL7K
+var CreateMeetingRequest_Tags = &seJZq
+var CreateMeetingRequest_MediaPlacementNetworkType = &sSzIV
+
+var CreateMeetingResponse = &swFhR
+var CreateMeetingResponse_Meeting = &swys5
+
+var CreateMeetingWithAttendeesRequest = &sMnIj
+var CreateMeetingWithAttendeesRequest_ClientRequestToken = &sNyfx
+var CreateMeetingWithAttendeesRequest_MediaRegion = &saCnZ
+var CreateMeetingWithAttendeesRequest_MeetingHostId = &sKl6m
+var CreateMeetingWithAttendeesRequest_ExternalMeetingId = &sh0GK
+var CreateMeetingWithAttendeesRequest_MeetingFeatures = &sYpqe
+var CreateMeetingWithAttendeesRequest_NotificationsConfiguration = &sD5wr
+var CreateMeetingWithAttendeesRequest_Attendees = &sZndK
+var CreateMeetingWithAttendeesRequest_PrimaryMeetingId = &su7f4
+var CreateMeetingWithAttendeesRequest_TenantIds = &sm1qY
+var CreateMeetingWithAttendeesRequest_Tags = &sZSyz
+var CreateMeetingWithAttendeesRequest_MediaPlacementNetworkType = &s3pzU
+
+var CreateMeetingWithAttendeesResponse = &sZDj6
+var CreateMeetingWithAttendeesResponse_Meeting = &skjop
+var CreateMeetingWithAttendeesResponse_Attendees = &sr6eC
+var CreateMeetingWithAttendeesResponse_Errors = &sdfe1
+
+var DeleteAttendeeRequest = &smfCL
+var DeleteAttendeeRequest_MeetingId = &sihje
+var DeleteAttendeeRequest_AttendeeId = &so1MT
+
+var DeleteMeetingRequest = &sn33u
+var DeleteMeetingRequest_MeetingId = &s8vRE
+
+var GetAttendeeRequest = &skZuc
+var GetAttendeeRequest_MeetingId = &s8Knc
+var GetAttendeeRequest_AttendeeId = &ssTvu
+
+var GetAttendeeResponse = &st3Lb
+var GetAttendeeResponse_Attendee = &sJlvm
+
+var GetMeetingRequest = &s6WS0
+var GetMeetingRequest_MeetingId = &sWcOD
+
+var GetMeetingResponse = &s7E9l
+var GetMeetingResponse_Meeting = &sHXbt
+
+var ListAttendeesRequest = &sWatl
+var ListAttendeesRequest_MeetingId = &sBcT8
+var ListAttendeesRequest_NextToken = &sys2n
+var ListAttendeesRequest_MaxResults = &sY3Cc
+
+var ListAttendeesResponse = &sqWxi
+var ListAttendeesResponse_Attendees = &sybhr
+var ListAttendeesResponse_NextToken = &soCbt
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartMeetingTranscriptionRequest = &sJMgQ
+var StartMeetingTranscriptionRequest_MeetingId = &sbz9P
+var StartMeetingTranscriptionRequest_TranscriptionConfiguration = &sczJE
+
+var StopMeetingTranscriptionRequest = &sz8l8
+var StopMeetingTranscriptionRequest_MeetingId = &sRZm1
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAttendeeCapabilitiesRequest = &s2Fnm
+var UpdateAttendeeCapabilitiesRequest_MeetingId = &shGTW
+var UpdateAttendeeCapabilitiesRequest_AttendeeId = &swBpN
+var UpdateAttendeeCapabilitiesRequest_Capabilities = &sUE0U
+
+var UpdateAttendeeCapabilitiesResponse = &sHDSf
+var UpdateAttendeeCapabilitiesResponse_Attendee = &sGWnv
+
+var ChimeMeetingsSDKService = &smithy.ServiceSchema{Schema: &so3oi, Version: "2021-07-15"}

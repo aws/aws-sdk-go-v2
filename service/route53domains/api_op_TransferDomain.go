@@ -114,6 +114,13 @@ type TransferDomainInput struct {
 	// Provides detailed contact information.
 	BillingContact *types.ContactDetail
 
+	// Specifies the maximum price that you agree to pay to transfer the domain name
+	// to Route 53. This element is required if the domain has registry premium
+	// pricing, and optional if the domain is priced at the standard rate for its TLD.
+	// If you include it and the transfer price is more than MaxPrice , the request
+	// fails.
+	Consent *types.Consent
+
 	// Reserved for future use.
 	//
 	// Currently, the effect of a domain transfer on the registration period varies by
@@ -199,6 +206,11 @@ func (v *TransferDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.BillingContact.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Consent != nil {
+		s.WriteStruct(schemas.TransferDomainRequest_Consent)
+		v.Consent.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.DomainName != nil {
 		s.WriteString(schemas.TransferDomainRequest_DomainName, *v.DomainName)
 	}
@@ -208,7 +220,9 @@ func (v *TransferDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IdnLangCode != nil {
 		s.WriteString(schemas.TransferDomainRequest_IdnLangCode, *v.IdnLangCode)
 	}
-	serializeNameserverList(s, schemas.TransferDomainRequest_Nameservers, v.Nameservers)
+	if v.Nameservers != nil {
+		serializeNameserverList(s, schemas.TransferDomainRequest_Nameservers, v.Nameservers)
+	}
 	if v.PrivacyProtectAdminContact != nil {
 		s.WriteBool(schemas.TransferDomainRequest_PrivacyProtectAdminContact, *v.PrivacyProtectAdminContact)
 	}
@@ -284,6 +298,9 @@ func (c *Client) addOperationTransferDomainMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

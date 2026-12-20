@@ -4,6906 +4,7923 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AcceptAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/attachments/{AttachmentId}/accept",
-	Code: 200})
-
-var AssociateConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations",
-	Code: 200})
-
-var AssociateCustomerGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateCustomerGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations",
-	Code: 200})
-
-var AssociateLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
-	Code: 200})
-
-var AssociateTransitGatewayConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateTransitGatewayConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations",
-	Code: 200})
-
-var CreateConnectAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connect-attachments",
-	Code: 200})
-
-var CreateConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/connections",
-	Code: 200})
-
-var CreateConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connect-peers",
-	Code: 200})
-
-var CreateCoreNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/core-networks",
-	Code: 200})
-
-var CreateCoreNetworkPrefixListAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetworkPrefixListAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/prefix-list",
-	Code: 200})
-
-var CreateDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/devices",
-	Code: 200})
-
-var CreateDirectConnectGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDirectConnectGatewayAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/direct-connect-gateway-attachments",
-	Code: 200})
-
-var CreateGlobalNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateGlobalNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks",
-	Code: 200})
-
-var CreateLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/links",
-	Code: 200})
-
-var CreateSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/sites",
-	Code: 200})
-
-var CreateSiteToSiteVpnAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSiteToSiteVpnAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/site-to-site-vpn-attachments",
-	Code: 200})
-
-var CreateTransitGatewayPeering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayPeering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/transit-gateway-peerings",
-	Code: 200})
-
-var CreateTransitGatewayRouteTableAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayRouteTableAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/transit-gateway-route-table-attachments",
-	Code: 200})
-
-var CreateVpcAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateVpcAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/vpc-attachments",
-	Code: 200})
-
-var DeleteAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/attachments/{AttachmentId}",
-	Code: 200})
-
-var DeleteConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}",
-	Code: 200})
-
-var DeleteConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/connect-peers/{ConnectPeerId}",
-	Code: 200})
-
-var DeleteCoreNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/core-networks/{CoreNetworkId}",
-	Code: 200})
-
-var DeleteCoreNetworkPolicyVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPolicyVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}",
-	Code: 200})
-
-var DeleteCoreNetworkPrefixListAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPrefixListAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/prefix-list/{PrefixListArn}/core-network/{CoreNetworkId}",
-	Code: 200})
-
-var DeleteDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/devices/{DeviceId}",
-	Code: 200})
-
-var DeleteGlobalNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteGlobalNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}",
-	Code: 200})
-
-var DeleteLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/links/{LinkId}",
-	Code: 200})
-
-var DeletePeering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeletePeering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/peerings/{PeeringId}",
-	Code: 200})
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/resource-policy/{ResourceArn}",
-	Code: 200})
-
-var DeleteSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
-	Code: 200})
-
-var DeregisterTransitGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeregisterTransitGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations/{TransitGatewayArn}",
-	Code: 200})
-
-var DescribeGlobalNetworks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DescribeGlobalNetworks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks",
-	Code: 200})
-
-var DisassociateConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations/{ConnectPeerId}",
-	Code: 200})
-
-var DisassociateCustomerGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateCustomerGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations/{CustomerGatewayArn}",
-	Code: 200})
-
-var DisassociateLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
-	Code: 200})
-
-var DisassociateTransitGatewayConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateTransitGatewayConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations/{TransitGatewayConnectPeerArn}",
-	Code: 200})
-
-var ExecuteCoreNetworkChangeSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExecuteCoreNetworkChangeSet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}/execute",
-	Code: 200})
-
-var GetConnectAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connect-attachments/{AttachmentId}",
-	Code: 200})
-
-var GetConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/connections",
-	Code: 200})
-
-var GetConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connect-peers/{ConnectPeerId}",
-	Code: 200})
-
-var GetConnectPeerAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeerAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations",
-	Code: 200})
-
-var GetCoreNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks/{CoreNetworkId}",
-	Code: 200})
-
-var GetCoreNetworkChangeEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-change-events/{PolicyVersionId}",
-	Code: 200})
-
-var GetCoreNetworkChangeSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeSet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}",
-	Code: 200})
-
-var GetCoreNetworkPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-policy",
-	Code: 200})
-
-var GetCustomerGatewayAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCustomerGatewayAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations",
-	Code: 200})
-
-var GetDevices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDevices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/devices",
-	Code: 200})
-
-var GetDirectConnectGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDirectConnectGatewayAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/direct-connect-gateway-attachments/{AttachmentId}",
-	Code: 200})
-
-var GetLinkAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinkAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
-	Code: 200})
-
-var GetLinks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/links",
-	Code: 200})
-
-var GetNetworkResourceCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceCounts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/network-resource-count",
-	Code: 200})
-
-var GetNetworkResourceRelationships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceRelationships",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/network-resource-relationships",
-	Code: 200})
-
-var GetNetworkResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/network-resources",
-	Code: 200})
-
-var GetNetworkRoutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkRoutes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/network-routes",
-	Code: 200})
-
-var GetNetworkTelemetry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkTelemetry",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/network-telemetry",
-	Code: 200})
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-policy/{ResourceArn}",
-	Code: 200})
-
-var GetRouteAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetRouteAnalysis",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/route-analyses/{RouteAnalysisId}",
-	Code: 200})
-
-var GetSites = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSites",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/sites",
-	Code: 200})
-
-var GetSiteToSiteVpnAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSiteToSiteVpnAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/site-to-site-vpn-attachments/{AttachmentId}",
-	Code: 200})
-
-var GetTransitGatewayConnectPeerAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayConnectPeerAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations",
-	Code: 200})
-
-var GetTransitGatewayPeering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayPeering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transit-gateway-peerings/{PeeringId}",
-	Code: 200})
-
-var GetTransitGatewayRegistrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRegistrations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations",
-	Code: 200})
-
-var GetTransitGatewayRouteTableAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRouteTableAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transit-gateway-route-table-attachments/{AttachmentId}",
-	Code: 200})
-
-var GetVpcAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetVpcAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vpc-attachments/{AttachmentId}",
-	Code: 200})
-
-var ListAttachmentRoutingPolicyAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachmentRoutingPolicyAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/routing-policy-label/core-network/{CoreNetworkId}",
-	Code: 200})
-
-var ListAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/attachments",
-	Code: 200})
-
-var ListConnectPeers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListConnectPeers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connect-peers",
-	Code: 200})
-
-var ListCoreNetworkPolicyVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPolicyVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions",
-	Code: 200})
-
-var ListCoreNetworkPrefixListAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPrefixListAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/prefix-list/core-network/{CoreNetworkId}",
-	Code: 200})
-
-var ListCoreNetworkRoutingInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkRoutingInformation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-routing-information",
-	Code: 200})
-
-var ListCoreNetworks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/core-networks",
-	Code: 200})
-
-var ListOrganizationServiceAccessStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListOrganizationServiceAccessStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/organizations/service-access",
-	Code: 200})
-
-var ListPeerings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListPeerings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/peerings",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var PutAttachmentRoutingPolicyLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutAttachmentRoutingPolicyLabel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/routing-policy-label",
-	Code: 200})
-
-var PutCoreNetworkPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutCoreNetworkPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-policy",
-	Code: 200})
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resource-policy/{ResourceArn}",
-	Code: 200})
-
-var RegisterTransitGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RegisterTransitGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations",
-	Code: 200})
-
-var RejectAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RejectAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/attachments/{AttachmentId}/reject",
-	Code: 200})
-
-var RemoveAttachmentRoutingPolicyLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RemoveAttachmentRoutingPolicyLabel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/routing-policy-label/core-network/{CoreNetworkId}/attachment/{AttachmentId}",
-	Code: 200})
-
-var RestoreCoreNetworkPolicyVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RestoreCoreNetworkPolicyVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore",
-	Code: 200})
-
-var StartOrganizationServiceAccessUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartOrganizationServiceAccessUpdate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/organizations/service-access",
-	Code: 200})
-
-var StartRouteAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartRouteAnalysis",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/global-networks/{GlobalNetworkId}/route-analyses",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UpdateConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}",
-	Code: 200})
-
-var UpdateCoreNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateCoreNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/core-networks/{CoreNetworkId}",
-	Code: 200})
-
-var UpdateDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}/devices/{DeviceId}",
-	Code: 200})
-
-var UpdateDirectConnectGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDirectConnectGatewayAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/direct-connect-gateway-attachments/{AttachmentId}",
-	Code: 200})
-
-var UpdateGlobalNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateGlobalNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}",
-	Code: 200})
-
-var UpdateLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}/links/{LinkId}",
-	Code: 200})
-
-var UpdateNetworkResourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateNetworkResourceMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata",
-	Code: 200})
-
-var UpdateSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
-	Code: 200})
-
-var UpdateVpcAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateVpcAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/vpc-attachments/{AttachmentId}",
-	Code: 200})
-
-var _NetworkManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkManager",
-}, smithy.ShapeTypeService, 0)
-
-var NetworkManager = smithy.NewServiceSchema(_NetworkManager, "2019-07-05")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AccountStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AccountStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AccountStatus_AccountId *smithy.Schema
-
-var AccountStatus_SLRDeploymentStatus *smithy.Schema
-
-var _AccountStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AccountStatusList",
-}, smithy.ShapeTypeList, 1)
-var _AccountStatusList_member *smithy.Schema
-
-var _Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Action",
-}, smithy.ShapeTypeString, 0)
-
-var Attachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Attachment",
-}, smithy.ShapeTypeStructure, 18)
-var Attachment_CoreNetworkId *smithy.Schema
-
-var Attachment_CoreNetworkArn *smithy.Schema
-
-var Attachment_AttachmentId *smithy.Schema
-
-var Attachment_OwnerAccountId *smithy.Schema
-
-var Attachment_AttachmentType *smithy.Schema
-
-var Attachment_State *smithy.Schema
-
-var Attachment_EdgeLocation *smithy.Schema
-
-var Attachment_EdgeLocations *smithy.Schema
-
-var Attachment_ResourceArn *smithy.Schema
-
-var Attachment_AttachmentPolicyRuleNumber *smithy.Schema
-
-var Attachment_SegmentName *smithy.Schema
-
-var Attachment_NetworkFunctionGroupName *smithy.Schema
-
-var Attachment_Tags *smithy.Schema
-
-var Attachment_ProposedSegmentChange *smithy.Schema
-
-var Attachment_ProposedNetworkFunctionGroupChange *smithy.Schema
-
-var Attachment_CreatedAt *smithy.Schema
-
-var Attachment_UpdatedAt *smithy.Schema
-
-var Attachment_LastModificationErrors *smithy.Schema
-
-var AttachmentError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentError",
-}, smithy.ShapeTypeStructure, 4)
-var AttachmentError_Code *smithy.Schema
-
-var AttachmentError_Message *smithy.Schema
-
-var AttachmentError_ResourceArn *smithy.Schema
-
-var AttachmentError_RequestId *smithy.Schema
-
-var AttachmentErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentErrorCode",
-}, smithy.ShapeTypeEnum, 13)
-var AttachmentErrorCode_VPC_NOT_FOUND *smithy.Schema
-
-var AttachmentErrorCode_SUBNET_NOT_FOUND *smithy.Schema
-
-var AttachmentErrorCode_SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE *smithy.Schema
-
-var AttachmentErrorCode_SUBNET_NO_FREE_ADDRESSES *smithy.Schema
-
-var AttachmentErrorCode_SUBNET_UNSUPPORTED_AVAILABILITY_ZONE *smithy.Schema
-
-var AttachmentErrorCode_SUBNET_NO_IPV6_CIDRS *smithy.Schema
-
-var AttachmentErrorCode_VPN_CONNECTION_NOT_FOUND *smithy.Schema
-
-var AttachmentErrorCode_MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED *smithy.Schema
-
-var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NOT_FOUND *smithy.Schema
-
-var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS *smithy.Schema
-
-var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF *smithy.Schema
-
-var AttachmentErrorCode_VPN_EXISTING_ASSOCIATIONS *smithy.Schema
-
-var AttachmentErrorCode_VPC_UNSUPPORTED_FEATURES *smithy.Schema
-
-var _AttachmentErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentErrorList",
-}, smithy.ShapeTypeList, 1)
-var _AttachmentErrorList_member *smithy.Schema
-
-var _AttachmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentId",
-}, smithy.ShapeTypeString, 0)
-
-var _AttachmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentList",
-}, smithy.ShapeTypeList, 1)
-var _AttachmentList_member *smithy.Schema
-
-var _AttachmentRoutingPolicyAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentRoutingPolicyAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _AttachmentRoutingPolicyAssociationsList_member *smithy.Schema
-
-var AttachmentRoutingPolicyAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentRoutingPolicyAssociationSummary",
-}, smithy.ShapeTypeStructure, 4)
-var AttachmentRoutingPolicyAssociationSummary_AttachmentId *smithy.Schema
-
-var AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies *smithy.Schema
-
-var AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies *smithy.Schema
-
-var AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel *smithy.Schema
-
-var AttachmentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentState",
-}, smithy.ShapeTypeEnum, 9)
-var AttachmentState_REJECTED *smithy.Schema
-
-var AttachmentState_PENDING_ATTACHMENT_ACCEPTANCE *smithy.Schema
-
-var AttachmentState_CREATING *smithy.Schema
-
-var AttachmentState_FAILED *smithy.Schema
-
-var AttachmentState_AVAILABLE *smithy.Schema
-
-var AttachmentState_UPDATING *smithy.Schema
-
-var AttachmentState_PENDING_NETWORK_UPDATE *smithy.Schema
-
-var AttachmentState_PENDING_TAG_ACCEPTANCE *smithy.Schema
-
-var AttachmentState_DELETING *smithy.Schema
-
-var AttachmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AttachmentType",
-}, smithy.ShapeTypeEnum, 5)
-var AttachmentType_CONNECT *smithy.Schema
-
-var AttachmentType_SITE_TO_SITE_VPN *smithy.Schema
-
-var AttachmentType_VPC *smithy.Schema
-
-var AttachmentType_DIRECT_CONNECT_GATEWAY *smithy.Schema
-
-var AttachmentType_TRANSIT_GATEWAY_ROUTE_TABLE *smithy.Schema
-
-var _AWSAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AWSAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AWSLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AWSLocation",
-}, smithy.ShapeTypeStructure, 2)
-var AWSLocation_Zone *smithy.Schema
-
-var AWSLocation_SubnetArn *smithy.Schema
-
-var Bandwidth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Bandwidth",
-}, smithy.ShapeTypeStructure, 2)
-var Bandwidth_UploadSpeed *smithy.Schema
-
-var Bandwidth_DownloadSpeed *smithy.Schema
-
-var BgpOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "BgpOptions",
-}, smithy.ShapeTypeStructure, 1)
-var BgpOptions_PeerAsn *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ChangeAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ChangeAction",
-}, smithy.ShapeTypeEnum, 3)
-var ChangeAction_ADD *smithy.Schema
-
-var ChangeAction_MODIFY *smithy.Schema
-
-var ChangeAction_REMOVE *smithy.Schema
-
-var ChangeSetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ChangeSetState",
-}, smithy.ShapeTypeEnum, 6)
-var ChangeSetState_PENDING_GENERATION *smithy.Schema
-
-var ChangeSetState_FAILED_GENERATION *smithy.Schema
-
-var ChangeSetState_READY_TO_EXECUTE *smithy.Schema
-
-var ChangeSetState_EXECUTING *smithy.Schema
-
-var ChangeSetState_EXECUTION_SUCCEEDED *smithy.Schema
-
-var ChangeSetState_OUT_OF_DATE *smithy.Schema
-
-var ChangeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ChangeStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ChangeStatus_NOT_STARTED *smithy.Schema
-
-var ChangeStatus_IN_PROGRESS *smithy.Schema
-
-var ChangeStatus_COMPLETE *smithy.Schema
-
-var ChangeStatus_FAILED *smithy.Schema
-
-var ChangeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ChangeType",
-}, smithy.ShapeTypeEnum, 14)
-var ChangeType_CORE_NETWORK_SEGMENT *smithy.Schema
-
-var ChangeType_NETWORK_FUNCTION_GROUP *smithy.Schema
-
-var ChangeType_CORE_NETWORK_EDGE *smithy.Schema
-
-var ChangeType_ATTACHMENT_MAPPING *smithy.Schema
-
-var ChangeType_ATTACHMENT_ROUTE_PROPAGATION *smithy.Schema
-
-var ChangeType_ATTACHMENT_ROUTE_STATIC *smithy.Schema
-
-var ChangeType_ROUTING_POLICY *smithy.Schema
-
-var ChangeType_ROUTING_POLICY_SEGMENT_ASSOCIATION *smithy.Schema
-
-var ChangeType_ROUTING_POLICY_EDGE_ASSOCIATION *smithy.Schema
-
-var ChangeType_ROUTING_POLICY_ATTACHMENT_ASSOCIATION *smithy.Schema
-
-var ChangeType_CORE_NETWORK_CONFIGURATION *smithy.Schema
-
-var ChangeType_SEGMENTS_CONFIGURATION *smithy.Schema
-
-var ChangeType_SEGMENT_ACTIONS_CONFIGURATION *smithy.Schema
-
-var ChangeType_ATTACHMENT_POLICIES_CONFIGURATION *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConnectAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectAttachment",
-}, smithy.ShapeTypeStructure, 3)
-var ConnectAttachment_Attachment *smithy.Schema
-
-var ConnectAttachment_TransportAttachmentId *smithy.Schema
-
-var ConnectAttachment_Options *smithy.Schema
-
-var ConnectAttachmentOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectAttachmentOptions",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectAttachmentOptions_Protocol *smithy.Schema
-
-var Connection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Connection",
-}, smithy.ShapeTypeStructure, 11)
-var Connection_ConnectionId *smithy.Schema
-
-var Connection_ConnectionArn *smithy.Schema
-
-var Connection_GlobalNetworkId *smithy.Schema
-
-var Connection_DeviceId *smithy.Schema
-
-var Connection_ConnectedDeviceId *smithy.Schema
-
-var Connection_LinkId *smithy.Schema
-
-var Connection_ConnectedLinkId *smithy.Schema
-
-var Connection_Description *smithy.Schema
-
-var Connection_CreatedAt *smithy.Schema
-
-var Connection_State *smithy.Schema
-
-var Connection_Tags *smithy.Schema
-
-var _ConnectionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectionHealth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionHealth",
-}, smithy.ShapeTypeStructure, 3)
-var ConnectionHealth_Type *smithy.Schema
-
-var ConnectionHealth_Status *smithy.Schema
-
-var ConnectionHealth_Timestamp *smithy.Schema
-
-var _ConnectionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectionIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionIdList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectionIdList_member *smithy.Schema
-
-var _ConnectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectionList_member *smithy.Schema
-
-var ConnectionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionState",
-}, smithy.ShapeTypeEnum, 4)
-var ConnectionState_pending *smithy.Schema
-
-var ConnectionState_available *smithy.Schema
-
-var ConnectionState_deleting *smithy.Schema
-
-var ConnectionState_updating *smithy.Schema
-
-var ConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionStatus_UP *smithy.Schema
-
-var ConnectionStatus_DOWN *smithy.Schema
-
-var ConnectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectionType",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionType_BGP *smithy.Schema
-
-var ConnectionType_IPSEC *smithy.Schema
-
-var ConnectPeer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeer",
-}, smithy.ShapeTypeStructure, 10)
-var ConnectPeer_CoreNetworkId *smithy.Schema
-
-var ConnectPeer_ConnectAttachmentId *smithy.Schema
-
-var ConnectPeer_ConnectPeerId *smithy.Schema
-
-var ConnectPeer_EdgeLocation *smithy.Schema
-
-var ConnectPeer_State *smithy.Schema
-
-var ConnectPeer_CreatedAt *smithy.Schema
-
-var ConnectPeer_Configuration *smithy.Schema
-
-var ConnectPeer_Tags *smithy.Schema
-
-var ConnectPeer_SubnetArn *smithy.Schema
-
-var ConnectPeer_LastModificationErrors *smithy.Schema
-
-var ConnectPeerAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerAssociation",
-}, smithy.ShapeTypeStructure, 5)
-var ConnectPeerAssociation_ConnectPeerId *smithy.Schema
-
-var ConnectPeerAssociation_GlobalNetworkId *smithy.Schema
-
-var ConnectPeerAssociation_DeviceId *smithy.Schema
-
-var ConnectPeerAssociation_LinkId *smithy.Schema
-
-var ConnectPeerAssociation_State *smithy.Schema
-
-var _ConnectPeerAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectPeerAssociationList_member *smithy.Schema
-
-var ConnectPeerAssociationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerAssociationState",
-}, smithy.ShapeTypeEnum, 4)
-var ConnectPeerAssociationState_pending *smithy.Schema
-
-var ConnectPeerAssociationState_available *smithy.Schema
-
-var ConnectPeerAssociationState_deleting *smithy.Schema
-
-var ConnectPeerAssociationState_deleted *smithy.Schema
-
-var ConnectPeerBgpConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerBgpConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ConnectPeerBgpConfiguration_CoreNetworkAsn *smithy.Schema
-
-var ConnectPeerBgpConfiguration_PeerAsn *smithy.Schema
-
-var ConnectPeerBgpConfiguration_CoreNetworkAddress *smithy.Schema
-
-var ConnectPeerBgpConfiguration_PeerAddress *smithy.Schema
-
-var _ConnectPeerBgpConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerBgpConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectPeerBgpConfigurationList_member *smithy.Schema
-
-var ConnectPeerConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ConnectPeerConfiguration_CoreNetworkAddress *smithy.Schema
-
-var ConnectPeerConfiguration_PeerAddress *smithy.Schema
-
-var ConnectPeerConfiguration_InsideCidrBlocks *smithy.Schema
-
-var ConnectPeerConfiguration_Protocol *smithy.Schema
-
-var ConnectPeerConfiguration_BgpConfigurations *smithy.Schema
-
-var ConnectPeerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerError",
-}, smithy.ShapeTypeStructure, 4)
-var ConnectPeerError_Code *smithy.Schema
-
-var ConnectPeerError_Message *smithy.Schema
-
-var ConnectPeerError_ResourceArn *smithy.Schema
-
-var ConnectPeerError_RequestId *smithy.Schema
-
-var ConnectPeerErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var ConnectPeerErrorCode_EDGE_LOCATION_NO_FREE_IPS *smithy.Schema
-
-var ConnectPeerErrorCode_EDGE_LOCATION_PEER_DUPLICATE *smithy.Schema
-
-var ConnectPeerErrorCode_SUBNET_NOT_FOUND *smithy.Schema
-
-var ConnectPeerErrorCode_IP_OUTSIDE_SUBNET_CIDR_RANGE *smithy.Schema
-
-var ConnectPeerErrorCode_INVALID_INSIDE_CIDR_BLOCK *smithy.Schema
-
-var ConnectPeerErrorCode_NO_ASSOCIATED_CIDR_BLOCK *smithy.Schema
-
-var _ConnectPeerErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerErrorList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectPeerErrorList_member *smithy.Schema
-
-var _ConnectPeerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerId",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectPeerIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerIdList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectPeerIdList_member *smithy.Schema
-
-var ConnectPeerState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerState",
-}, smithy.ShapeTypeEnum, 4)
-var ConnectPeerState_CREATING *smithy.Schema
-
-var ConnectPeerState_FAILED *smithy.Schema
-
-var ConnectPeerState_AVAILABLE *smithy.Schema
-
-var ConnectPeerState_DELETING *smithy.Schema
-
-var ConnectPeerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ConnectPeerSummary_CoreNetworkId *smithy.Schema
-
-var ConnectPeerSummary_ConnectAttachmentId *smithy.Schema
-
-var ConnectPeerSummary_ConnectPeerId *smithy.Schema
-
-var ConnectPeerSummary_EdgeLocation *smithy.Schema
-
-var ConnectPeerSummary_ConnectPeerState *smithy.Schema
-
-var ConnectPeerSummary_CreatedAt *smithy.Schema
-
-var ConnectPeerSummary_Tags *smithy.Schema
-
-var ConnectPeerSummary_SubnetArn *smithy.Schema
-
-var _ConnectPeerSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConnectPeerSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectPeerSummaryList_member *smithy.Schema
-
-var _ConstrainedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConstrainedString",
-}, smithy.ShapeTypeString, 0)
-
-var _ConstrainedStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ConstrainedStringList",
-}, smithy.ShapeTypeList, 1)
-var _ConstrainedStringList_member *smithy.Schema
-
-var CoreNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetwork",
-}, smithy.ShapeTypeStructure, 10)
-var CoreNetwork_GlobalNetworkId *smithy.Schema
-
-var CoreNetwork_CoreNetworkId *smithy.Schema
-
-var CoreNetwork_CoreNetworkArn *smithy.Schema
-
-var CoreNetwork_Description *smithy.Schema
-
-var CoreNetwork_CreatedAt *smithy.Schema
-
-var CoreNetwork_State *smithy.Schema
-
-var CoreNetwork_Segments *smithy.Schema
-
-var CoreNetwork_NetworkFunctionGroups *smithy.Schema
-
-var CoreNetwork_Edges *smithy.Schema
-
-var CoreNetwork_Tags *smithy.Schema
-
-var _CoreNetworkArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkArn",
-}, smithy.ShapeTypeString, 0)
-
-var CoreNetworkChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChange",
-}, smithy.ShapeTypeStructure, 6)
-var CoreNetworkChange_Type *smithy.Schema
-
-var CoreNetworkChange_Action *smithy.Schema
-
-var CoreNetworkChange_Identifier *smithy.Schema
-
-var CoreNetworkChange_PreviousValues *smithy.Schema
-
-var CoreNetworkChange_NewValues *smithy.Schema
-
-var CoreNetworkChange_IdentifierPath *smithy.Schema
-
-var CoreNetworkChangeEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChangeEvent",
-}, smithy.ShapeTypeStructure, 6)
-var CoreNetworkChangeEvent_Type *smithy.Schema
-
-var CoreNetworkChangeEvent_Action *smithy.Schema
-
-var CoreNetworkChangeEvent_IdentifierPath *smithy.Schema
-
-var CoreNetworkChangeEvent_EventTime *smithy.Schema
-
-var CoreNetworkChangeEvent_Status *smithy.Schema
-
-var CoreNetworkChangeEvent_Values *smithy.Schema
-
-var _CoreNetworkChangeEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChangeEventList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkChangeEventList_member *smithy.Schema
-
-var CoreNetworkChangeEventValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChangeEventValues",
-}, smithy.ShapeTypeStructure, 8)
-var CoreNetworkChangeEventValues_EdgeLocation *smithy.Schema
-
-var CoreNetworkChangeEventValues_PeerEdgeLocation *smithy.Schema
-
-var CoreNetworkChangeEventValues_RoutingPolicyDirection *smithy.Schema
-
-var CoreNetworkChangeEventValues_SegmentName *smithy.Schema
-
-var CoreNetworkChangeEventValues_NetworkFunctionGroupName *smithy.Schema
-
-var CoreNetworkChangeEventValues_AttachmentId *smithy.Schema
-
-var CoreNetworkChangeEventValues_Cidr *smithy.Schema
-
-var CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails *smithy.Schema
-
-var _CoreNetworkChangeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChangeList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkChangeList_member *smithy.Schema
-
-var CoreNetworkChangeValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkChangeValues",
-}, smithy.ShapeTypeStructure, 17)
-var CoreNetworkChangeValues_SegmentName *smithy.Schema
-
-var CoreNetworkChangeValues_NetworkFunctionGroupName *smithy.Schema
-
-var CoreNetworkChangeValues_EdgeLocations *smithy.Schema
-
-var CoreNetworkChangeValues_Asn *smithy.Schema
-
-var CoreNetworkChangeValues_Cidr *smithy.Schema
-
-var CoreNetworkChangeValues_DestinationIdentifier *smithy.Schema
-
-var CoreNetworkChangeValues_InsideCidrBlocks *smithy.Schema
-
-var CoreNetworkChangeValues_SharedSegments *smithy.Schema
-
-var CoreNetworkChangeValues_ServiceInsertionActions *smithy.Schema
-
-var CoreNetworkChangeValues_VpnEcmpSupport *smithy.Schema
-
-var CoreNetworkChangeValues_DnsSupport *smithy.Schema
-
-var CoreNetworkChangeValues_SecurityGroupReferencingSupport *smithy.Schema
-
-var CoreNetworkChangeValues_RoutingPolicyDirection *smithy.Schema
-
-var CoreNetworkChangeValues_RoutingPolicy *smithy.Schema
-
-var CoreNetworkChangeValues_PeerEdgeLocations *smithy.Schema
-
-var CoreNetworkChangeValues_AttachmentId *smithy.Schema
-
-var CoreNetworkChangeValues_RoutingPolicyAssociationDetails *smithy.Schema
-
-var CoreNetworkEdge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkEdge",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkEdge_EdgeLocation *smithy.Schema
-
-var CoreNetworkEdge_Asn *smithy.Schema
-
-var CoreNetworkEdge_InsideCidrBlocks *smithy.Schema
-
-var _CoreNetworkEdgeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkEdgeList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkEdgeList_member *smithy.Schema
-
-var _CoreNetworkId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkId",
-}, smithy.ShapeTypeString, 0)
-
-var CoreNetworkNetworkFunctionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkNetworkFunctionGroup",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkNetworkFunctionGroup_Name *smithy.Schema
-
-var CoreNetworkNetworkFunctionGroup_EdgeLocations *smithy.Schema
-
-var CoreNetworkNetworkFunctionGroup_Segments *smithy.Schema
-
-var CoreNetworkNetworkFunctionGroupIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkNetworkFunctionGroupIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId *smithy.Schema
-
-var CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName *smithy.Schema
-
-var CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation *smithy.Schema
-
-var _CoreNetworkNetworkFunctionGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkNetworkFunctionGroupList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkNetworkFunctionGroupList_member *smithy.Schema
-
-var CoreNetworkPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicy",
-}, smithy.ShapeTypeStructure, 8)
-var CoreNetworkPolicy_CoreNetworkId *smithy.Schema
-
-var CoreNetworkPolicy_PolicyVersionId *smithy.Schema
-
-var CoreNetworkPolicy_Alias *smithy.Schema
-
-var CoreNetworkPolicy_Description *smithy.Schema
-
-var CoreNetworkPolicy_CreatedAt *smithy.Schema
-
-var CoreNetworkPolicy_ChangeSetState *smithy.Schema
-
-var CoreNetworkPolicy_PolicyErrors *smithy.Schema
-
-var CoreNetworkPolicy_PolicyDocument *smithy.Schema
-
-var CoreNetworkPolicyAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyAlias",
-}, smithy.ShapeTypeEnum, 2)
-var CoreNetworkPolicyAlias_LIVE *smithy.Schema
-
-var CoreNetworkPolicyAlias_LATEST *smithy.Schema
-
-var _CoreNetworkPolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var CoreNetworkPolicyError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyError",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkPolicyError_ErrorCode *smithy.Schema
-
-var CoreNetworkPolicyError_Message *smithy.Schema
-
-var CoreNetworkPolicyError_Path *smithy.Schema
-
-var _CoreNetworkPolicyErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyErrorList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkPolicyErrorList_member *smithy.Schema
-
-var CoreNetworkPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var CoreNetworkPolicyException_Message *smithy.Schema
-
-var CoreNetworkPolicyException_Errors *smithy.Schema
-
-var CoreNetworkPolicyVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyVersion",
-}, smithy.ShapeTypeStructure, 6)
-var CoreNetworkPolicyVersion_CoreNetworkId *smithy.Schema
-
-var CoreNetworkPolicyVersion_PolicyVersionId *smithy.Schema
-
-var CoreNetworkPolicyVersion_Alias *smithy.Schema
-
-var CoreNetworkPolicyVersion_Description *smithy.Schema
-
-var CoreNetworkPolicyVersion_CreatedAt *smithy.Schema
-
-var CoreNetworkPolicyVersion_ChangeSetState *smithy.Schema
-
-var _CoreNetworkPolicyVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkPolicyVersionList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkPolicyVersionList_member *smithy.Schema
-
-var CoreNetworkRoutingInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkRoutingInformation",
-}, smithy.ShapeTypeStructure, 6)
-var CoreNetworkRoutingInformation_Prefix *smithy.Schema
-
-var CoreNetworkRoutingInformation_NextHop *smithy.Schema
-
-var CoreNetworkRoutingInformation_LocalPreference *smithy.Schema
-
-var CoreNetworkRoutingInformation_Med *smithy.Schema
-
-var CoreNetworkRoutingInformation_AsPath *smithy.Schema
-
-var CoreNetworkRoutingInformation_Communities *smithy.Schema
-
-var _CoreNetworkRoutingInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkRoutingInformationList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkRoutingInformationList_member *smithy.Schema
-
-var CoreNetworkSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkSegment",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkSegment_Name *smithy.Schema
-
-var CoreNetworkSegment_EdgeLocations *smithy.Schema
-
-var CoreNetworkSegment_SharedSegments *smithy.Schema
-
-var CoreNetworkSegmentEdgeIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkSegmentEdgeIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var CoreNetworkSegmentEdgeIdentifier_CoreNetworkId *smithy.Schema
-
-var CoreNetworkSegmentEdgeIdentifier_SegmentName *smithy.Schema
-
-var CoreNetworkSegmentEdgeIdentifier_EdgeLocation *smithy.Schema
-
-var _CoreNetworkSegmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkSegmentList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkSegmentList_member *smithy.Schema
-
-var CoreNetworkState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkState",
-}, smithy.ShapeTypeEnum, 4)
-var CoreNetworkState_CREATING *smithy.Schema
-
-var CoreNetworkState_UPDATING *smithy.Schema
-
-var CoreNetworkState_AVAILABLE *smithy.Schema
-
-var CoreNetworkState_DELETING *smithy.Schema
-
-var CoreNetworkSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkSummary",
-}, smithy.ShapeTypeStructure, 7)
-var CoreNetworkSummary_CoreNetworkId *smithy.Schema
-
-var CoreNetworkSummary_CoreNetworkArn *smithy.Schema
-
-var CoreNetworkSummary_GlobalNetworkId *smithy.Schema
-
-var CoreNetworkSummary_OwnerAccountId *smithy.Schema
-
-var CoreNetworkSummary_State *smithy.Schema
-
-var CoreNetworkSummary_Description *smithy.Schema
-
-var CoreNetworkSummary_Tags *smithy.Schema
-
-var _CoreNetworkSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CoreNetworkSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CoreNetworkSummaryList_member *smithy.Schema
-
-var _CustomerGatewayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CustomerGatewayArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomerGatewayArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CustomerGatewayArnList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerGatewayArnList_member *smithy.Schema
-
-var CustomerGatewayAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CustomerGatewayAssociation",
-}, smithy.ShapeTypeStructure, 5)
-var CustomerGatewayAssociation_CustomerGatewayArn *smithy.Schema
-
-var CustomerGatewayAssociation_GlobalNetworkId *smithy.Schema
-
-var CustomerGatewayAssociation_DeviceId *smithy.Schema
-
-var CustomerGatewayAssociation_LinkId *smithy.Schema
-
-var CustomerGatewayAssociation_State *smithy.Schema
-
-var _CustomerGatewayAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CustomerGatewayAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerGatewayAssociationList_member *smithy.Schema
-
-var CustomerGatewayAssociationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CustomerGatewayAssociationState",
-}, smithy.ShapeTypeEnum, 4)
-var CustomerGatewayAssociationState_pending *smithy.Schema
-
-var CustomerGatewayAssociationState_available *smithy.Schema
-
-var CustomerGatewayAssociationState_deleting *smithy.Schema
-
-var CustomerGatewayAssociationState_deleted *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Device = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Device",
-}, smithy.ShapeTypeStructure, 14)
-var Device_DeviceId *smithy.Schema
-
-var Device_DeviceArn *smithy.Schema
-
-var Device_GlobalNetworkId *smithy.Schema
-
-var Device_AWSLocation *smithy.Schema
-
-var Device_Description *smithy.Schema
-
-var Device_Type *smithy.Schema
-
-var Device_Vendor *smithy.Schema
-
-var Device_Model *smithy.Schema
-
-var Device_SerialNumber *smithy.Schema
-
-var Device_Location *smithy.Schema
-
-var Device_SiteId *smithy.Schema
-
-var Device_CreatedAt *smithy.Schema
-
-var Device_State *smithy.Schema
-
-var Device_Tags *smithy.Schema
-
-var _DeviceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeviceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeviceId",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeviceIdList",
-}, smithy.ShapeTypeList, 1)
-var _DeviceIdList_member *smithy.Schema
-
-var _DeviceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeviceList",
-}, smithy.ShapeTypeList, 1)
-var _DeviceList_member *smithy.Schema
-
-var DeviceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeviceState",
-}, smithy.ShapeTypeEnum, 4)
-var DeviceState_pending *smithy.Schema
-
-var DeviceState_available *smithy.Schema
-
-var DeviceState_deleting *smithy.Schema
-
-var DeviceState_updating *smithy.Schema
-
-var _DirectConnectGatewayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DirectConnectGatewayArn",
-}, smithy.ShapeTypeString, 0)
-
-var DirectConnectGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DirectConnectGatewayAttachment",
-}, smithy.ShapeTypeStructure, 2)
-var DirectConnectGatewayAttachment_Attachment *smithy.Schema
-
-var DirectConnectGatewayAttachment_DirectConnectGatewayArn *smithy.Schema
-
-var EdgeOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "EdgeOverride",
-}, smithy.ShapeTypeStructure, 2)
-var EdgeOverride_EdgeSets *smithy.Schema
-
-var EdgeOverride_UseEdge *smithy.Schema
-
-var _EdgeSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "EdgeSet",
-}, smithy.ShapeTypeList, 1)
-var _EdgeSet_member *smithy.Schema
-
-var _EdgeSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "EdgeSetList",
-}, smithy.ShapeTypeList, 1)
-var _EdgeSetList_member *smithy.Schema
-
-var _ExceptionContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExceptionContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ExceptionContextMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExceptionContextMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExceptionContextMap_key *smithy.Schema
-
-var _ExceptionContextMap_value *smithy.Schema
-
-var _ExceptionContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExceptionContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalRegionCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExternalRegionCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalRegionCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExternalRegionCodeList",
-}, smithy.ShapeTypeList, 1)
-var _ExternalRegionCodeList_member *smithy.Schema
-
-var _FilterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "FilterMap",
-}, smithy.ShapeTypeMap, 2)
-var _FilterMap_key *smithy.Schema
-
-var _FilterMap_value *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var GlobalNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetwork",
-}, smithy.ShapeTypeStructure, 6)
-var GlobalNetwork_GlobalNetworkId *smithy.Schema
-
-var GlobalNetwork_GlobalNetworkArn *smithy.Schema
-
-var GlobalNetwork_Description *smithy.Schema
-
-var GlobalNetwork_CreatedAt *smithy.Schema
-
-var GlobalNetwork_State *smithy.Schema
-
-var GlobalNetwork_Tags *smithy.Schema
-
-var _GlobalNetworkArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetworkArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GlobalNetworkId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetworkId",
-}, smithy.ShapeTypeString, 0)
-
-var _GlobalNetworkIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetworkIdList",
-}, smithy.ShapeTypeList, 1)
-var _GlobalNetworkIdList_member *smithy.Schema
-
-var _GlobalNetworkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetworkList",
-}, smithy.ShapeTypeList, 1)
-var _GlobalNetworkList_member *smithy.Schema
-
-var GlobalNetworkState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GlobalNetworkState",
-}, smithy.ShapeTypeEnum, 4)
-var GlobalNetworkState_pending *smithy.Schema
-
-var GlobalNetworkState_available *smithy.Schema
-
-var GlobalNetworkState_deleting *smithy.Schema
-
-var GlobalNetworkState_updating *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RetryAfterSeconds *smithy.Schema
-
-var _IPAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "IPAddress",
-}, smithy.ShapeTypeString, 0)
-
-var Link = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Link",
-}, smithy.ShapeTypeStructure, 11)
-var Link_LinkId *smithy.Schema
-
-var Link_LinkArn *smithy.Schema
-
-var Link_GlobalNetworkId *smithy.Schema
-
-var Link_SiteId *smithy.Schema
-
-var Link_Description *smithy.Schema
-
-var Link_Type *smithy.Schema
-
-var Link_Bandwidth *smithy.Schema
-
-var Link_Provider *smithy.Schema
-
-var Link_CreatedAt *smithy.Schema
-
-var Link_State *smithy.Schema
-
-var Link_Tags *smithy.Schema
-
-var _LinkArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkArn",
-}, smithy.ShapeTypeString, 0)
-
-var LinkAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkAssociation",
-}, smithy.ShapeTypeStructure, 4)
-var LinkAssociation_GlobalNetworkId *smithy.Schema
-
-var LinkAssociation_DeviceId *smithy.Schema
-
-var LinkAssociation_LinkId *smithy.Schema
-
-var LinkAssociation_LinkAssociationState *smithy.Schema
-
-var _LinkAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _LinkAssociationList_member *smithy.Schema
-
-var LinkAssociationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkAssociationState",
-}, smithy.ShapeTypeEnum, 4)
-var LinkAssociationState_pending *smithy.Schema
-
-var LinkAssociationState_available *smithy.Schema
-
-var LinkAssociationState_deleting *smithy.Schema
-
-var LinkAssociationState_deleted *smithy.Schema
-
-var _LinkId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkId",
-}, smithy.ShapeTypeString, 0)
-
-var _LinkIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkIdList",
-}, smithy.ShapeTypeList, 1)
-var _LinkIdList_member *smithy.Schema
-
-var _LinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkList",
-}, smithy.ShapeTypeList, 1)
-var _LinkList_member *smithy.Schema
-
-var LinkState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "LinkState",
-}, smithy.ShapeTypeEnum, 4)
-var LinkState_pending *smithy.Schema
-
-var LinkState_available *smithy.Schema
-
-var LinkState_deleting *smithy.Schema
-
-var LinkState_updating *smithy.Schema
-
-var Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Location",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var Location_Address *smithy.Schema
-
-var Location_Latitude *smithy.Schema
-
-var Location_Longitude *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var NetworkFunctionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkFunctionGroup",
-}, smithy.ShapeTypeStructure, 1)
-var NetworkFunctionGroup_Name *smithy.Schema
-
-var _NetworkFunctionGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkFunctionGroupList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkFunctionGroupList_member *smithy.Schema
-
-var _NetworkFunctionGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkFunctionGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResource",
-}, smithy.ShapeTypeStructure, 11)
-var NetworkResource_RegisteredGatewayArn *smithy.Schema
-
-var NetworkResource_CoreNetworkId *smithy.Schema
-
-var NetworkResource_AwsRegion *smithy.Schema
-
-var NetworkResource_AccountId *smithy.Schema
-
-var NetworkResource_ResourceType *smithy.Schema
-
-var NetworkResource_ResourceId *smithy.Schema
-
-var NetworkResource_ResourceArn *smithy.Schema
-
-var NetworkResource_Definition *smithy.Schema
-
-var NetworkResource_DefinitionTimestamp *smithy.Schema
-
-var NetworkResource_Tags *smithy.Schema
-
-var NetworkResource_Metadata *smithy.Schema
-
-var NetworkResourceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResourceCount",
-}, smithy.ShapeTypeStructure, 2)
-var NetworkResourceCount_ResourceType *smithy.Schema
-
-var NetworkResourceCount_Count *smithy.Schema
-
-var _NetworkResourceCountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResourceCountList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkResourceCountList_member *smithy.Schema
-
-var _NetworkResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResourceList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkResourceList_member *smithy.Schema
-
-var _NetworkResourceMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResourceMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _NetworkResourceMetadataMap_key *smithy.Schema
-
-var _NetworkResourceMetadataMap_value *smithy.Schema
-
-var NetworkResourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkResourceSummary",
-}, smithy.ShapeTypeStructure, 6)
-var NetworkResourceSummary_RegisteredGatewayArn *smithy.Schema
-
-var NetworkResourceSummary_ResourceArn *smithy.Schema
-
-var NetworkResourceSummary_ResourceType *smithy.Schema
-
-var NetworkResourceSummary_Definition *smithy.Schema
-
-var NetworkResourceSummary_NameTag *smithy.Schema
-
-var NetworkResourceSummary_IsMiddlebox *smithy.Schema
-
-var NetworkRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkRoute",
-}, smithy.ShapeTypeStructure, 5)
-var NetworkRoute_DestinationCidrBlock *smithy.Schema
-
-var NetworkRoute_Destinations *smithy.Schema
-
-var NetworkRoute_PrefixListId *smithy.Schema
-
-var NetworkRoute_State *smithy.Schema
-
-var NetworkRoute_Type *smithy.Schema
-
-var NetworkRouteDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkRouteDestination",
-}, smithy.ShapeTypeStructure, 7)
-var NetworkRouteDestination_CoreNetworkAttachmentId *smithy.Schema
-
-var NetworkRouteDestination_TransitGatewayAttachmentId *smithy.Schema
-
-var NetworkRouteDestination_SegmentName *smithy.Schema
-
-var NetworkRouteDestination_NetworkFunctionGroupName *smithy.Schema
-
-var NetworkRouteDestination_EdgeLocation *smithy.Schema
-
-var NetworkRouteDestination_ResourceType *smithy.Schema
-
-var NetworkRouteDestination_ResourceId *smithy.Schema
-
-var _NetworkRouteDestinationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkRouteDestinationList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkRouteDestinationList_member *smithy.Schema
-
-var _NetworkRouteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkRouteList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkRouteList_member *smithy.Schema
-
-var NetworkTelemetry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkTelemetry",
-}, smithy.ShapeTypeStructure, 9)
-var NetworkTelemetry_RegisteredGatewayArn *smithy.Schema
-
-var NetworkTelemetry_CoreNetworkId *smithy.Schema
-
-var NetworkTelemetry_AwsRegion *smithy.Schema
-
-var NetworkTelemetry_AccountId *smithy.Schema
-
-var NetworkTelemetry_ResourceType *smithy.Schema
-
-var NetworkTelemetry_ResourceId *smithy.Schema
-
-var NetworkTelemetry_ResourceArn *smithy.Schema
-
-var NetworkTelemetry_Address *smithy.Schema
-
-var NetworkTelemetry_Health *smithy.Schema
-
-var _NetworkTelemetryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NetworkTelemetryList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkTelemetryList_member *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationAwsServiceAccessStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "OrganizationAwsServiceAccessStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "OrganizationId",
-}, smithy.ShapeTypeString, 0)
-
-var OrganizationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "OrganizationStatus",
-}, smithy.ShapeTypeStructure, 4)
-var OrganizationStatus_OrganizationId *smithy.Schema
-
-var OrganizationStatus_OrganizationAwsServiceAccessStatus *smithy.Schema
-
-var OrganizationStatus_SLRDeploymentStatus *smithy.Schema
-
-var OrganizationStatus_AccountStatusList *smithy.Schema
-
-var PathComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PathComponent",
-}, smithy.ShapeTypeStructure, 3)
-var PathComponent_Sequence *smithy.Schema
-
-var PathComponent_Resource *smithy.Schema
-
-var PathComponent_DestinationCidrBlock *smithy.Schema
-
-var _PathComponentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PathComponentList",
-}, smithy.ShapeTypeList, 1)
-var _PathComponentList_member *smithy.Schema
-
-var Peering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Peering",
-}, smithy.ShapeTypeStructure, 11)
-var Peering_CoreNetworkId *smithy.Schema
-
-var Peering_CoreNetworkArn *smithy.Schema
-
-var Peering_PeeringId *smithy.Schema
-
-var Peering_OwnerAccountId *smithy.Schema
-
-var Peering_PeeringType *smithy.Schema
-
-var Peering_State *smithy.Schema
-
-var Peering_EdgeLocation *smithy.Schema
-
-var Peering_ResourceArn *smithy.Schema
-
-var Peering_Tags *smithy.Schema
-
-var Peering_CreatedAt *smithy.Schema
-
-var Peering_LastModificationErrors *smithy.Schema
-
-var PeeringError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringError",
-}, smithy.ShapeTypeStructure, 5)
-var PeeringError_Code *smithy.Schema
-
-var PeeringError_Message *smithy.Schema
-
-var PeeringError_ResourceArn *smithy.Schema
-
-var PeeringError_RequestId *smithy.Schema
-
-var PeeringError_MissingPermissionsContext *smithy.Schema
-
-var PeeringErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var PeeringErrorCode_TRANSIT_GATEWAY_NOT_FOUND *smithy.Schema
-
-var PeeringErrorCode_TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED *smithy.Schema
-
-var PeeringErrorCode_MISSING_REQUIRED_PERMISSIONS *smithy.Schema
-
-var PeeringErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var PeeringErrorCode_EDGE_LOCATION_PEER_DUPLICATE *smithy.Schema
-
-var PeeringErrorCode_INVALID_TRANSIT_GATEWAY_STATE *smithy.Schema
-
-var _PeeringErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringErrorList",
-}, smithy.ShapeTypeList, 1)
-var _PeeringErrorList_member *smithy.Schema
-
-var _PeeringId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringId",
-}, smithy.ShapeTypeString, 0)
-
-var _PeeringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringList",
-}, smithy.ShapeTypeList, 1)
-var _PeeringList_member *smithy.Schema
-
-var PeeringState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringState",
-}, smithy.ShapeTypeEnum, 4)
-var PeeringState_CREATING *smithy.Schema
-
-var PeeringState_FAILED *smithy.Schema
-
-var PeeringState_AVAILABLE *smithy.Schema
-
-var PeeringState_DELETING *smithy.Schema
-
-var PeeringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PeeringType",
-}, smithy.ShapeTypeEnum, 1)
-var PeeringType_TRANSIT_GATEWAY *smithy.Schema
-
-var PermissionsErrorContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PermissionsErrorContext",
-}, smithy.ShapeTypeStructure, 1)
-var PermissionsErrorContext_MissingPermission *smithy.Schema
-
-var _PrefixListArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PrefixListArn",
-}, smithy.ShapeTypeString, 0)
-
-var PrefixListAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PrefixListAssociation",
-}, smithy.ShapeTypeStructure, 3)
-var PrefixListAssociation_CoreNetworkId *smithy.Schema
-
-var PrefixListAssociation_PrefixListArn *smithy.Schema
-
-var PrefixListAssociation_PrefixListAlias *smithy.Schema
-
-var _PrefixListAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PrefixListAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _PrefixListAssociationList_member *smithy.Schema
-
-var ProposedNetworkFunctionGroupChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ProposedNetworkFunctionGroupChange",
-}, smithy.ShapeTypeStructure, 3)
-var ProposedNetworkFunctionGroupChange_Tags *smithy.Schema
-
-var ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber *smithy.Schema
-
-var ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName *smithy.Schema
-
-var ProposedSegmentChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ProposedSegmentChange",
-}, smithy.ShapeTypeStructure, 3)
-var ProposedSegmentChange_Tags *smithy.Schema
-
-var ProposedSegmentChange_AttachmentPolicyRuleNumber *smithy.Schema
-
-var ProposedSegmentChange_SegmentName *smithy.Schema
-
-var _ReasonContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ReasonContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ReasonContextMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ReasonContextMap",
-}, smithy.ShapeTypeMap, 2)
-var _ReasonContextMap_key *smithy.Schema
-
-var _ReasonContextMap_value *smithy.Schema
-
-var _ReasonContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ReasonContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var Relationship = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Relationship",
-}, smithy.ShapeTypeStructure, 2)
-var Relationship_From *smithy.Schema
-
-var Relationship_To *smithy.Schema
-
-var _RelationshipList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RelationshipList",
-}, smithy.ShapeTypeList, 1)
-var _RelationshipList_member *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException_Context *smithy.Schema
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var RouteAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysis",
-}, smithy.ShapeTypeStructure, 11)
-var RouteAnalysis_GlobalNetworkId *smithy.Schema
-
-var RouteAnalysis_OwnerAccountId *smithy.Schema
-
-var RouteAnalysis_RouteAnalysisId *smithy.Schema
-
-var RouteAnalysis_StartTimestamp *smithy.Schema
-
-var RouteAnalysis_Status *smithy.Schema
-
-var RouteAnalysis_Source *smithy.Schema
-
-var RouteAnalysis_Destination *smithy.Schema
-
-var RouteAnalysis_IncludeReturnPath *smithy.Schema
-
-var RouteAnalysis_UseMiddleboxes *smithy.Schema
-
-var RouteAnalysis_ForwardPath *smithy.Schema
-
-var RouteAnalysis_ReturnPath *smithy.Schema
-
-var RouteAnalysisCompletion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisCompletion",
-}, smithy.ShapeTypeStructure, 3)
-var RouteAnalysisCompletion_ResultCode *smithy.Schema
-
-var RouteAnalysisCompletion_ReasonCode *smithy.Schema
-
-var RouteAnalysisCompletion_ReasonContext *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisCompletionReasonCode",
-}, smithy.ShapeTypeEnum, 11)
-var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_FOUND *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_IN_TRANSIT_GATEWAY *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_CYCLIC_PATH_DETECTED *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_STABLE_ROUTE_TABLE_NOT_FOUND *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_ROUTE_NOT_FOUND *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_INACTIVE_ROUTE_FOR_DESTINATION_FOUND *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_MAX_HOPS_EXCEEDED *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_POSSIBLE_MIDDLEBOX *smithy.Schema
-
-var RouteAnalysisCompletionReasonCode_NO_DESTINATION_ARN_PROVIDED *smithy.Schema
-
-var RouteAnalysisCompletionResultCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisCompletionResultCode",
-}, smithy.ShapeTypeEnum, 2)
-var RouteAnalysisCompletionResultCode_CONNECTED *smithy.Schema
-
-var RouteAnalysisCompletionResultCode_NOT_CONNECTED *smithy.Schema
-
-var RouteAnalysisEndpointOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisEndpointOptions",
-}, smithy.ShapeTypeStructure, 3)
-var RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn *smithy.Schema
-
-var RouteAnalysisEndpointOptions_TransitGatewayArn *smithy.Schema
-
-var RouteAnalysisEndpointOptions_IpAddress *smithy.Schema
-
-var RouteAnalysisEndpointOptionsSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisEndpointOptionsSpecification",
-}, smithy.ShapeTypeStructure, 2)
-var RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn *smithy.Schema
-
-var RouteAnalysisEndpointOptionsSpecification_IpAddress *smithy.Schema
-
-var RouteAnalysisPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisPath",
-}, smithy.ShapeTypeStructure, 2)
-var RouteAnalysisPath_CompletionStatus *smithy.Schema
-
-var RouteAnalysisPath_Path *smithy.Schema
-
-var RouteAnalysisStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteAnalysisStatus",
-}, smithy.ShapeTypeEnum, 3)
-var RouteAnalysisStatus_running *smithy.Schema
-
-var RouteAnalysisStatus_completed *smithy.Schema
-
-var RouteAnalysisStatus_failed *smithy.Schema
-
-var RouteState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteState",
-}, smithy.ShapeTypeEnum, 2)
-var RouteState_ACTIVE *smithy.Schema
-
-var RouteState_BLACKHOLE *smithy.Schema
-
-var _RouteStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteStateList",
-}, smithy.ShapeTypeList, 1)
-var _RouteStateList_member *smithy.Schema
-
-var RouteTableIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteTableIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var RouteTableIdentifier_TransitGatewayRouteTableArn *smithy.Schema
-
-var RouteTableIdentifier_CoreNetworkSegmentEdge *smithy.Schema
-
-var RouteTableIdentifier_CoreNetworkNetworkFunctionGroup *smithy.Schema
-
-var RouteTableType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteTableType",
-}, smithy.ShapeTypeEnum, 3)
-var RouteTableType_TRANSIT_GATEWAY_ROUTE_TABLE *smithy.Schema
-
-var RouteTableType_CORE_NETWORK_SEGMENT *smithy.Schema
-
-var RouteTableType_NETWORK_FUNCTION_GROUP *smithy.Schema
-
-var RouteType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteType",
-}, smithy.ShapeTypeEnum, 2)
-var RouteType_PROPAGATED *smithy.Schema
-
-var RouteType_STATIC *smithy.Schema
-
-var _RouteTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RouteTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RouteTypeList_member *smithy.Schema
-
-var RoutingInformationNextHop = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RoutingInformationNextHop",
-}, smithy.ShapeTypeStructure, 6)
-var RoutingInformationNextHop_IpAddress *smithy.Schema
-
-var RoutingInformationNextHop_CoreNetworkAttachmentId *smithy.Schema
-
-var RoutingInformationNextHop_ResourceId *smithy.Schema
-
-var RoutingInformationNextHop_ResourceType *smithy.Schema
-
-var RoutingInformationNextHop_SegmentName *smithy.Schema
-
-var RoutingInformationNextHop_EdgeLocation *smithy.Schema
-
-var RoutingPolicyAssociationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RoutingPolicyAssociationDetail",
-}, smithy.ShapeTypeStructure, 2)
-var RoutingPolicyAssociationDetail_RoutingPolicyNames *smithy.Schema
-
-var RoutingPolicyAssociationDetail_SharedSegments *smithy.Schema
-
-var _RoutingPolicyAssociationDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RoutingPolicyAssociationDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _RoutingPolicyAssociationDetailsList_member *smithy.Schema
-
-var RoutingPolicyDirection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RoutingPolicyDirection",
-}, smithy.ShapeTypeEnum, 2)
-var RoutingPolicyDirection_INBOUND *smithy.Schema
-
-var RoutingPolicyDirection_OUTBOUND *smithy.Schema
-
-var SegmentActionServiceInsertion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SegmentActionServiceInsertion",
-}, smithy.ShapeTypeEnum, 2)
-var SegmentActionServiceInsertion_SEND_VIA *smithy.Schema
-
-var SegmentActionServiceInsertion_SEND_TO *smithy.Schema
-
-var SendViaMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SendViaMode",
-}, smithy.ShapeTypeEnum, 2)
-var SendViaMode_DUAL_HOP *smithy.Schema
-
-var SendViaMode_SINGLE_HOP *smithy.Schema
-
-var _ServerSideString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ServerSideString",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceInsertionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ServiceInsertionAction",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceInsertionAction_Action *smithy.Schema
-
-var ServiceInsertionAction_Mode *smithy.Schema
-
-var ServiceInsertionAction_WhenSentTo *smithy.Schema
-
-var ServiceInsertionAction_Via *smithy.Schema
-
-var _ServiceInsertionActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ServiceInsertionActionList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceInsertionActionList_member *smithy.Schema
-
-var ServiceInsertionSegments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ServiceInsertionSegments",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceInsertionSegments_SendVia *smithy.Schema
-
-var ServiceInsertionSegments_SendTo *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceId *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceType *smithy.Schema
-
-var ServiceQuotaExceededException_LimitCode *smithy.Schema
-
-var ServiceQuotaExceededException_ServiceCode *smithy.Schema
-
-var Site = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Site",
-}, smithy.ShapeTypeStructure, 8)
-var Site_SiteId *smithy.Schema
-
-var Site_SiteArn *smithy.Schema
-
-var Site_GlobalNetworkId *smithy.Schema
-
-var Site_Description *smithy.Schema
-
-var Site_Location *smithy.Schema
-
-var Site_CreatedAt *smithy.Schema
-
-var Site_State *smithy.Schema
-
-var Site_Tags *smithy.Schema
-
-var _SiteArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteId",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteIdList",
-}, smithy.ShapeTypeList, 1)
-var _SiteIdList_member *smithy.Schema
-
-var _SiteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteList",
-}, smithy.ShapeTypeList, 1)
-var _SiteList_member *smithy.Schema
-
-var SiteState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteState",
-}, smithy.ShapeTypeEnum, 4)
-var SiteState_pending *smithy.Schema
-
-var SiteState_available *smithy.Schema
-
-var SiteState_deleting *smithy.Schema
-
-var SiteState_updating *smithy.Schema
-
-var SiteToSiteVpnAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SiteToSiteVpnAttachment",
-}, smithy.ShapeTypeStructure, 2)
-var SiteToSiteVpnAttachment_Attachment *smithy.Schema
-
-var SiteToSiteVpnAttachment_VpnConnectionArn *smithy.Schema
-
-var _SLRDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SLRDeploymentStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SubnetArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SubnetArnList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetArnList_member *smithy.Schema
-
-var _SynthesizedJsonCoreNetworkPolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SynthesizedJsonCoreNetworkPolicyDocument",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"})
-
-var _SynthesizedJsonResourcePolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "SynthesizedJsonResourcePolicyDocument",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"})
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var _TransitGatewayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TransitGatewayArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayArnList",
-}, smithy.ShapeTypeList, 1)
-var _TransitGatewayArnList_member *smithy.Schema
-
-var _TransitGatewayAttachmentArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayAttachmentArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TransitGatewayAttachmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayAttachmentId",
-}, smithy.ShapeTypeString, 0)
-
-var _TransitGatewayConnectPeerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayConnectPeerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TransitGatewayConnectPeerArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayConnectPeerArnList",
-}, smithy.ShapeTypeList, 1)
-var _TransitGatewayConnectPeerArnList_member *smithy.Schema
-
-var TransitGatewayConnectPeerAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayConnectPeerAssociation",
-}, smithy.ShapeTypeStructure, 5)
-var TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn *smithy.Schema
-
-var TransitGatewayConnectPeerAssociation_GlobalNetworkId *smithy.Schema
-
-var TransitGatewayConnectPeerAssociation_DeviceId *smithy.Schema
-
-var TransitGatewayConnectPeerAssociation_LinkId *smithy.Schema
-
-var TransitGatewayConnectPeerAssociation_State *smithy.Schema
-
-var _TransitGatewayConnectPeerAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayConnectPeerAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _TransitGatewayConnectPeerAssociationList_member *smithy.Schema
-
-var TransitGatewayConnectPeerAssociationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayConnectPeerAssociationState",
-}, smithy.ShapeTypeEnum, 4)
-var TransitGatewayConnectPeerAssociationState_pending *smithy.Schema
-
-var TransitGatewayConnectPeerAssociationState_available *smithy.Schema
-
-var TransitGatewayConnectPeerAssociationState_deleting *smithy.Schema
-
-var TransitGatewayConnectPeerAssociationState_deleted *smithy.Schema
-
-var TransitGatewayPeering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayPeering",
-}, smithy.ShapeTypeStructure, 3)
-var TransitGatewayPeering_Peering *smithy.Schema
-
-var TransitGatewayPeering_TransitGatewayArn *smithy.Schema
-
-var TransitGatewayPeering_TransitGatewayPeeringAttachmentId *smithy.Schema
-
-var _TransitGatewayPeeringAttachmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayPeeringAttachmentId",
-}, smithy.ShapeTypeString, 0)
-
-var TransitGatewayRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRegistration",
-}, smithy.ShapeTypeStructure, 3)
-var TransitGatewayRegistration_GlobalNetworkId *smithy.Schema
-
-var TransitGatewayRegistration_TransitGatewayArn *smithy.Schema
-
-var TransitGatewayRegistration_State *smithy.Schema
-
-var _TransitGatewayRegistrationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRegistrationList",
-}, smithy.ShapeTypeList, 1)
-var _TransitGatewayRegistrationList_member *smithy.Schema
-
-var TransitGatewayRegistrationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRegistrationState",
-}, smithy.ShapeTypeEnum, 5)
-var TransitGatewayRegistrationState_pending *smithy.Schema
-
-var TransitGatewayRegistrationState_available *smithy.Schema
-
-var TransitGatewayRegistrationState_deleting *smithy.Schema
-
-var TransitGatewayRegistrationState_deleted *smithy.Schema
-
-var TransitGatewayRegistrationState_failed *smithy.Schema
-
-var TransitGatewayRegistrationStateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRegistrationStateReason",
-}, smithy.ShapeTypeStructure, 2)
-var TransitGatewayRegistrationStateReason_Code *smithy.Schema
-
-var TransitGatewayRegistrationStateReason_Message *smithy.Schema
-
-var _TransitGatewayRouteTableArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRouteTableArn",
-}, smithy.ShapeTypeString, 0)
-
-var TransitGatewayRouteTableAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TransitGatewayRouteTableAttachment",
-}, smithy.ShapeTypeStructure, 3)
-var TransitGatewayRouteTableAttachment_Attachment *smithy.Schema
-
-var TransitGatewayRouteTableAttachment_PeeringId *smithy.Schema
-
-var TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn *smithy.Schema
-
-var TunnelProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TunnelProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var TunnelProtocol_GRE *smithy.Schema
-
-var TunnelProtocol_NO_ENCAP *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_Fields *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var Via = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "Via",
-}, smithy.ShapeTypeStructure, 2)
-var Via_NetworkFunctionGroups *smithy.Schema
-
-var Via_WithEdgeOverrides *smithy.Schema
-
-var _VpcArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "VpcArn",
-}, smithy.ShapeTypeString, 0)
-
-var VpcAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "VpcAttachment",
-}, smithy.ShapeTypeStructure, 3)
-var VpcAttachment_Attachment *smithy.Schema
-
-var VpcAttachment_SubnetArns *smithy.Schema
-
-var VpcAttachment_Options *smithy.Schema
-
-var VpcOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "VpcOptions",
-}, smithy.ShapeTypeStructure, 4)
-var VpcOptions_Ipv6Support *smithy.Schema
-
-var VpcOptions_ApplianceModeSupport *smithy.Schema
-
-var VpcOptions_DnsSupport *smithy.Schema
-
-var VpcOptions_SecurityGroupReferencingSupport *smithy.Schema
-
-var _VpnConnectionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "VpnConnectionArn",
-}, smithy.ShapeTypeString, 0)
-
-var WhenSentTo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "WhenSentTo",
-}, smithy.ShapeTypeStructure, 1)
-var WhenSentTo_WhenSentToSegmentsList *smithy.Schema
-
-var _WhenSentToSegmentsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "WhenSentToSegmentsList",
-}, smithy.ShapeTypeList, 1)
-var _WhenSentToSegmentsList_member *smithy.Schema
-
-var _WithEdgeOverridesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "WithEdgeOverridesList",
-}, smithy.ShapeTypeList, 1)
-var _WithEdgeOverridesList_member *smithy.Schema
-
-var AcceptAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AcceptAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptAttachmentRequest_AttachmentId *smithy.Schema
-
-var AcceptAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AcceptAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptAttachmentResponse_Attachment *smithy.Schema
-
-var AssociateConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateConnectPeerRequest_GlobalNetworkId *smithy.Schema
-
-var AssociateConnectPeerRequest_ConnectPeerId *smithy.Schema
-
-var AssociateConnectPeerRequest_DeviceId *smithy.Schema
-
-var AssociateConnectPeerRequest_LinkId *smithy.Schema
-
-var AssociateConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateConnectPeerResponse_ConnectPeerAssociation *smithy.Schema
-
-var AssociateCustomerGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateCustomerGatewayRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateCustomerGatewayRequest_CustomerGatewayArn *smithy.Schema
-
-var AssociateCustomerGatewayRequest_GlobalNetworkId *smithy.Schema
-
-var AssociateCustomerGatewayRequest_DeviceId *smithy.Schema
-
-var AssociateCustomerGatewayRequest_LinkId *smithy.Schema
-
-var AssociateCustomerGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateCustomerGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateCustomerGatewayResponse_CustomerGatewayAssociation *smithy.Schema
-
-var AssociateLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateLinkRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateLinkRequest_GlobalNetworkId *smithy.Schema
-
-var AssociateLinkRequest_DeviceId *smithy.Schema
-
-var AssociateLinkRequest_LinkId *smithy.Schema
-
-var AssociateLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateLinkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateLinkResponse_LinkAssociation *smithy.Schema
-
-var AssociateTransitGatewayConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateTransitGatewayConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateTransitGatewayConnectPeerRequest_GlobalNetworkId *smithy.Schema
-
-var AssociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn *smithy.Schema
-
-var AssociateTransitGatewayConnectPeerRequest_DeviceId *smithy.Schema
-
-var AssociateTransitGatewayConnectPeerRequest_LinkId *smithy.Schema
-
-var AssociateTransitGatewayConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "AssociateTransitGatewayConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation *smithy.Schema
-
-var CreateConnectAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectAttachmentRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateConnectAttachmentRequest_CoreNetworkId *smithy.Schema
-
-var CreateConnectAttachmentRequest_EdgeLocation *smithy.Schema
-
-var CreateConnectAttachmentRequest_TransportAttachmentId *smithy.Schema
-
-var CreateConnectAttachmentRequest_RoutingPolicyLabel *smithy.Schema
-
-var CreateConnectAttachmentRequest_Options *smithy.Schema
-
-var CreateConnectAttachmentRequest_Tags *smithy.Schema
-
-var CreateConnectAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateConnectAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConnectAttachmentResponse_ConnectAttachment *smithy.Schema
-
-var CreateConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateConnectionRequest_GlobalNetworkId *smithy.Schema
-
-var CreateConnectionRequest_DeviceId *smithy.Schema
-
-var CreateConnectionRequest_ConnectedDeviceId *smithy.Schema
-
-var CreateConnectionRequest_LinkId *smithy.Schema
-
-var CreateConnectionRequest_ConnectedLinkId *smithy.Schema
-
-var CreateConnectionRequest_Description *smithy.Schema
-
-var CreateConnectionRequest_Tags *smithy.Schema
-
-var CreateConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConnectionResponse_Connection *smithy.Schema
-
-var CreateConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateConnectPeerRequest_ConnectAttachmentId *smithy.Schema
-
-var CreateConnectPeerRequest_CoreNetworkAddress *smithy.Schema
-
-var CreateConnectPeerRequest_PeerAddress *smithy.Schema
-
-var CreateConnectPeerRequest_BgpOptions *smithy.Schema
-
-var CreateConnectPeerRequest_InsideCidrBlocks *smithy.Schema
-
-var CreateConnectPeerRequest_Tags *smithy.Schema
-
-var CreateConnectPeerRequest_ClientToken *smithy.Schema
-
-var CreateConnectPeerRequest_SubnetArn *smithy.Schema
-
-var CreateConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConnectPeerResponse_ConnectPeer *smithy.Schema
-
-var CreateCoreNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetworkRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateCoreNetworkRequest_GlobalNetworkId *smithy.Schema
-
-var CreateCoreNetworkRequest_Description *smithy.Schema
-
-var CreateCoreNetworkRequest_Tags *smithy.Schema
-
-var CreateCoreNetworkRequest_PolicyDocument *smithy.Schema
-
-var CreateCoreNetworkRequest_ClientToken *smithy.Schema
-
-var CreateCoreNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCoreNetworkResponse_CoreNetwork *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetworkPrefixListAssociationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCoreNetworkPrefixListAssociationRequest_CoreNetworkId *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationRequest_PrefixListArn *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationRequest_PrefixListAlias *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationRequest_ClientToken *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateCoreNetworkPrefixListAssociationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateCoreNetworkPrefixListAssociationResponse_CoreNetworkId *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationResponse_PrefixListArn *smithy.Schema
-
-var CreateCoreNetworkPrefixListAssociationResponse_PrefixListAlias *smithy.Schema
-
-var CreateDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDeviceRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateDeviceRequest_GlobalNetworkId *smithy.Schema
-
-var CreateDeviceRequest_AWSLocation *smithy.Schema
-
-var CreateDeviceRequest_Description *smithy.Schema
-
-var CreateDeviceRequest_Type *smithy.Schema
-
-var CreateDeviceRequest_Vendor *smithy.Schema
-
-var CreateDeviceRequest_Model *smithy.Schema
-
-var CreateDeviceRequest_SerialNumber *smithy.Schema
-
-var CreateDeviceRequest_Location *smithy.Schema
-
-var CreateDeviceRequest_SiteId *smithy.Schema
-
-var CreateDeviceRequest_Tags *smithy.Schema
-
-var CreateDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDeviceResponse_Device *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDirectConnectGatewayAttachmentRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateDirectConnectGatewayAttachmentRequest_CoreNetworkId *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest_DirectConnectGatewayArn *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest_RoutingPolicyLabel *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest_EdgeLocations *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest_Tags *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateDirectConnectGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateDirectConnectGatewayAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment *smithy.Schema
-
-var CreateGlobalNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateGlobalNetworkRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateGlobalNetworkRequest_Description *smithy.Schema
-
-var CreateGlobalNetworkRequest_Tags *smithy.Schema
-
-var CreateGlobalNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateGlobalNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGlobalNetworkResponse_GlobalNetwork *smithy.Schema
-
-var CreateLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateLinkRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateLinkRequest_GlobalNetworkId *smithy.Schema
-
-var CreateLinkRequest_Description *smithy.Schema
-
-var CreateLinkRequest_Type *smithy.Schema
-
-var CreateLinkRequest_Bandwidth *smithy.Schema
-
-var CreateLinkRequest_Provider *smithy.Schema
-
-var CreateLinkRequest_SiteId *smithy.Schema
-
-var CreateLinkRequest_Tags *smithy.Schema
-
-var CreateLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateLinkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLinkResponse_Link *smithy.Schema
-
-var CreateSiteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSiteRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSiteRequest_GlobalNetworkId *smithy.Schema
-
-var CreateSiteRequest_Description *smithy.Schema
-
-var CreateSiteRequest_Location *smithy.Schema
-
-var CreateSiteRequest_Tags *smithy.Schema
-
-var CreateSiteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSiteResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSiteResponse_Site *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSiteToSiteVpnAttachmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateSiteToSiteVpnAttachmentRequest_CoreNetworkId *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentRequest_VpnConnectionArn *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentRequest_RoutingPolicyLabel *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentRequest_Tags *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateSiteToSiteVpnAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateSiteToSiteVpnAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment *smithy.Schema
-
-var CreateTransitGatewayPeeringRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayPeeringRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateTransitGatewayPeeringRequest_CoreNetworkId *smithy.Schema
-
-var CreateTransitGatewayPeeringRequest_TransitGatewayArn *smithy.Schema
-
-var CreateTransitGatewayPeeringRequest_Tags *smithy.Schema
-
-var CreateTransitGatewayPeeringRequest_ClientToken *smithy.Schema
-
-var CreateTransitGatewayPeeringResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayPeeringResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTransitGatewayPeeringResponse_TransitGatewayPeering *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayRouteTableAttachmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateTransitGatewayRouteTableAttachmentRequest_PeeringId *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentRequest_TransitGatewayRouteTableArn *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentRequest_RoutingPolicyLabel *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentRequest_Tags *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateTransitGatewayRouteTableAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateTransitGatewayRouteTableAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment *smithy.Schema
-
-var CreateVpcAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateVpcAttachmentRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVpcAttachmentRequest_CoreNetworkId *smithy.Schema
-
-var CreateVpcAttachmentRequest_VpcArn *smithy.Schema
-
-var CreateVpcAttachmentRequest_SubnetArns *smithy.Schema
-
-var CreateVpcAttachmentRequest_Options *smithy.Schema
-
-var CreateVpcAttachmentRequest_RoutingPolicyLabel *smithy.Schema
-
-var CreateVpcAttachmentRequest_Tags *smithy.Schema
-
-var CreateVpcAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateVpcAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "CreateVpcAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVpcAttachmentResponse_VpcAttachment *smithy.Schema
-
-var DeleteAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAttachmentRequest_AttachmentId *smithy.Schema
-
-var DeleteAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAttachmentResponse_Attachment *smithy.Schema
-
-var DeleteConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnectionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConnectionRequest_GlobalNetworkId *smithy.Schema
-
-var DeleteConnectionRequest_ConnectionId *smithy.Schema
-
-var DeleteConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectionResponse_Connection *smithy.Schema
-
-var DeleteConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectPeerRequest_ConnectPeerId *smithy.Schema
-
-var DeleteConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectPeerResponse_ConnectPeer *smithy.Schema
-
-var DeleteCoreNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCoreNetworkRequest_CoreNetworkId *smithy.Schema
-
-var DeleteCoreNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCoreNetworkResponse_CoreNetwork *smithy.Schema
-
-var DeleteCoreNetworkPolicyVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPolicyVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCoreNetworkPolicyVersionRequest_CoreNetworkId *smithy.Schema
-
-var DeleteCoreNetworkPolicyVersionRequest_PolicyVersionId *smithy.Schema
-
-var DeleteCoreNetworkPolicyVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPolicyVersionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCoreNetworkPolicyVersionResponse_CoreNetworkPolicy *smithy.Schema
-
-var DeleteCoreNetworkPrefixListAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPrefixListAssociationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCoreNetworkPrefixListAssociationRequest_CoreNetworkId *smithy.Schema
-
-var DeleteCoreNetworkPrefixListAssociationRequest_PrefixListArn *smithy.Schema
-
-var DeleteCoreNetworkPrefixListAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteCoreNetworkPrefixListAssociationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCoreNetworkPrefixListAssociationResponse_CoreNetworkId *smithy.Schema
-
-var DeleteCoreNetworkPrefixListAssociationResponse_PrefixListArn *smithy.Schema
-
-var DeleteDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteDeviceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDeviceRequest_GlobalNetworkId *smithy.Schema
-
-var DeleteDeviceRequest_DeviceId *smithy.Schema
-
-var DeleteDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeviceResponse_Device *smithy.Schema
-
-var DeleteGlobalNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteGlobalNetworkRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGlobalNetworkRequest_GlobalNetworkId *smithy.Schema
-
-var DeleteGlobalNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteGlobalNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGlobalNetworkResponse_GlobalNetwork *smithy.Schema
-
-var DeleteLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteLinkRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteLinkRequest_GlobalNetworkId *smithy.Schema
-
-var DeleteLinkRequest_LinkId *smithy.Schema
-
-var DeleteLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteLinkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLinkResponse_Link *smithy.Schema
-
-var DeletePeeringRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeletePeeringRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePeeringRequest_PeeringId *smithy.Schema
-
-var DeletePeeringResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeletePeeringResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePeeringResponse_Peering *smithy.Schema
-
-var DeleteResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var DeleteResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSiteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteSiteRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSiteRequest_GlobalNetworkId *smithy.Schema
-
-var DeleteSiteRequest_SiteId *smithy.Schema
-
-var DeleteSiteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeleteSiteResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSiteResponse_Site *smithy.Schema
-
-var DeregisterTransitGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeregisterTransitGatewayRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterTransitGatewayRequest_GlobalNetworkId *smithy.Schema
-
-var DeregisterTransitGatewayRequest_TransitGatewayArn *smithy.Schema
-
-var DeregisterTransitGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DeregisterTransitGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeregisterTransitGatewayResponse_TransitGatewayRegistration *smithy.Schema
-
-var DescribeGlobalNetworksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DescribeGlobalNetworksRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeGlobalNetworksRequest_GlobalNetworkIds *smithy.Schema
-
-var DescribeGlobalNetworksRequest_MaxResults *smithy.Schema
-
-var DescribeGlobalNetworksRequest_NextToken *smithy.Schema
-
-var DescribeGlobalNetworksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DescribeGlobalNetworksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGlobalNetworksResponse_GlobalNetworks *smithy.Schema
-
-var DescribeGlobalNetworksResponse_NextToken *smithy.Schema
-
-var DisassociateConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateConnectPeerRequest_GlobalNetworkId *smithy.Schema
-
-var DisassociateConnectPeerRequest_ConnectPeerId *smithy.Schema
-
-var DisassociateConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateConnectPeerResponse_ConnectPeerAssociation *smithy.Schema
-
-var DisassociateCustomerGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateCustomerGatewayRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateCustomerGatewayRequest_GlobalNetworkId *smithy.Schema
-
-var DisassociateCustomerGatewayRequest_CustomerGatewayArn *smithy.Schema
-
-var DisassociateCustomerGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateCustomerGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateCustomerGatewayResponse_CustomerGatewayAssociation *smithy.Schema
-
-var DisassociateLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateLinkRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateLinkRequest_GlobalNetworkId *smithy.Schema
-
-var DisassociateLinkRequest_DeviceId *smithy.Schema
-
-var DisassociateLinkRequest_LinkId *smithy.Schema
-
-var DisassociateLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateLinkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateLinkResponse_LinkAssociation *smithy.Schema
-
-var DisassociateTransitGatewayConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateTransitGatewayConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateTransitGatewayConnectPeerRequest_GlobalNetworkId *smithy.Schema
-
-var DisassociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn *smithy.Schema
-
-var DisassociateTransitGatewayConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "DisassociateTransitGatewayConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation *smithy.Schema
-
-var ExecuteCoreNetworkChangeSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExecuteCoreNetworkChangeSetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ExecuteCoreNetworkChangeSetRequest_CoreNetworkId *smithy.Schema
-
-var ExecuteCoreNetworkChangeSetRequest_PolicyVersionId *smithy.Schema
-
-var ExecuteCoreNetworkChangeSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ExecuteCoreNetworkChangeSetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetConnectAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetConnectAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectAttachmentResponse_ConnectAttachment *smithy.Schema
-
-var GetConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetConnectionsRequest_GlobalNetworkId *smithy.Schema
-
-var GetConnectionsRequest_ConnectionIds *smithy.Schema
-
-var GetConnectionsRequest_DeviceId *smithy.Schema
-
-var GetConnectionsRequest_MaxResults *smithy.Schema
-
-var GetConnectionsRequest_NextToken *smithy.Schema
-
-var GetConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetConnectionsResponse_Connections *smithy.Schema
-
-var GetConnectionsResponse_NextToken *smithy.Schema
-
-var GetConnectPeerAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeerAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetConnectPeerAssociationsRequest_GlobalNetworkId *smithy.Schema
-
-var GetConnectPeerAssociationsRequest_ConnectPeerIds *smithy.Schema
-
-var GetConnectPeerAssociationsRequest_MaxResults *smithy.Schema
-
-var GetConnectPeerAssociationsRequest_NextToken *smithy.Schema
-
-var GetConnectPeerAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeerAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetConnectPeerAssociationsResponse_ConnectPeerAssociations *smithy.Schema
-
-var GetConnectPeerAssociationsResponse_NextToken *smithy.Schema
-
-var GetConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectPeerRequest_ConnectPeerId *smithy.Schema
-
-var GetConnectPeerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetConnectPeerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectPeerResponse_ConnectPeer *smithy.Schema
-
-var GetCoreNetworkChangeEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeEventsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetCoreNetworkChangeEventsRequest_CoreNetworkId *smithy.Schema
-
-var GetCoreNetworkChangeEventsRequest_PolicyVersionId *smithy.Schema
-
-var GetCoreNetworkChangeEventsRequest_MaxResults *smithy.Schema
-
-var GetCoreNetworkChangeEventsRequest_NextToken *smithy.Schema
-
-var GetCoreNetworkChangeEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCoreNetworkChangeEventsResponse_CoreNetworkChangeEvents *smithy.Schema
-
-var GetCoreNetworkChangeEventsResponse_NextToken *smithy.Schema
-
-var GetCoreNetworkChangeSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeSetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetCoreNetworkChangeSetRequest_CoreNetworkId *smithy.Schema
-
-var GetCoreNetworkChangeSetRequest_PolicyVersionId *smithy.Schema
-
-var GetCoreNetworkChangeSetRequest_MaxResults *smithy.Schema
-
-var GetCoreNetworkChangeSetRequest_NextToken *smithy.Schema
-
-var GetCoreNetworkChangeSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkChangeSetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCoreNetworkChangeSetResponse_CoreNetworkChanges *smithy.Schema
-
-var GetCoreNetworkChangeSetResponse_NextToken *smithy.Schema
-
-var GetCoreNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCoreNetworkRequest_CoreNetworkId *smithy.Schema
-
-var GetCoreNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCoreNetworkResponse_CoreNetwork *smithy.Schema
-
-var GetCoreNetworkPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkPolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetCoreNetworkPolicyRequest_CoreNetworkId *smithy.Schema
-
-var GetCoreNetworkPolicyRequest_PolicyVersionId *smithy.Schema
-
-var GetCoreNetworkPolicyRequest_Alias *smithy.Schema
-
-var GetCoreNetworkPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCoreNetworkPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCoreNetworkPolicyResponse_CoreNetworkPolicy *smithy.Schema
-
-var GetCustomerGatewayAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCustomerGatewayAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetCustomerGatewayAssociationsRequest_GlobalNetworkId *smithy.Schema
-
-var GetCustomerGatewayAssociationsRequest_CustomerGatewayArns *smithy.Schema
-
-var GetCustomerGatewayAssociationsRequest_MaxResults *smithy.Schema
-
-var GetCustomerGatewayAssociationsRequest_NextToken *smithy.Schema
-
-var GetCustomerGatewayAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetCustomerGatewayAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCustomerGatewayAssociationsResponse_CustomerGatewayAssociations *smithy.Schema
-
-var GetCustomerGatewayAssociationsResponse_NextToken *smithy.Schema
-
-var GetDevicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDevicesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetDevicesRequest_GlobalNetworkId *smithy.Schema
-
-var GetDevicesRequest_DeviceIds *smithy.Schema
-
-var GetDevicesRequest_SiteId *smithy.Schema
-
-var GetDevicesRequest_MaxResults *smithy.Schema
-
-var GetDevicesRequest_NextToken *smithy.Schema
-
-var GetDevicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDevicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetDevicesResponse_Devices *smithy.Schema
-
-var GetDevicesResponse_NextToken *smithy.Schema
-
-var GetDirectConnectGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDirectConnectGatewayAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDirectConnectGatewayAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetDirectConnectGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetDirectConnectGatewayAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment *smithy.Schema
-
-var GetLinkAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinkAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetLinkAssociationsRequest_GlobalNetworkId *smithy.Schema
-
-var GetLinkAssociationsRequest_DeviceId *smithy.Schema
-
-var GetLinkAssociationsRequest_LinkId *smithy.Schema
-
-var GetLinkAssociationsRequest_MaxResults *smithy.Schema
-
-var GetLinkAssociationsRequest_NextToken *smithy.Schema
-
-var GetLinkAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinkAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetLinkAssociationsResponse_LinkAssociations *smithy.Schema
-
-var GetLinkAssociationsResponse_NextToken *smithy.Schema
-
-var GetLinksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinksRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetLinksRequest_GlobalNetworkId *smithy.Schema
-
-var GetLinksRequest_LinkIds *smithy.Schema
-
-var GetLinksRequest_SiteId *smithy.Schema
-
-var GetLinksRequest_Type *smithy.Schema
-
-var GetLinksRequest_Provider *smithy.Schema
-
-var GetLinksRequest_MaxResults *smithy.Schema
-
-var GetLinksRequest_NextToken *smithy.Schema
-
-var GetLinksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetLinksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetLinksResponse_Links *smithy.Schema
-
-var GetLinksResponse_NextToken *smithy.Schema
-
-var GetNetworkResourceCountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceCountsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetNetworkResourceCountsRequest_GlobalNetworkId *smithy.Schema
-
-var GetNetworkResourceCountsRequest_ResourceType *smithy.Schema
-
-var GetNetworkResourceCountsRequest_MaxResults *smithy.Schema
-
-var GetNetworkResourceCountsRequest_NextToken *smithy.Schema
-
-var GetNetworkResourceCountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceCountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetNetworkResourceCountsResponse_NetworkResourceCounts *smithy.Schema
-
-var GetNetworkResourceCountsResponse_NextToken *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceRelationshipsRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetNetworkResourceRelationshipsRequest_GlobalNetworkId *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_CoreNetworkId *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_RegisteredGatewayArn *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_AwsRegion *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_AccountId *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_ResourceType *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_ResourceArn *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_MaxResults *smithy.Schema
-
-var GetNetworkResourceRelationshipsRequest_NextToken *smithy.Schema
-
-var GetNetworkResourceRelationshipsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourceRelationshipsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetNetworkResourceRelationshipsResponse_Relationships *smithy.Schema
-
-var GetNetworkResourceRelationshipsResponse_NextToken *smithy.Schema
-
-var GetNetworkResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourcesRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetNetworkResourcesRequest_GlobalNetworkId *smithy.Schema
-
-var GetNetworkResourcesRequest_CoreNetworkId *smithy.Schema
-
-var GetNetworkResourcesRequest_RegisteredGatewayArn *smithy.Schema
-
-var GetNetworkResourcesRequest_AwsRegion *smithy.Schema
-
-var GetNetworkResourcesRequest_AccountId *smithy.Schema
-
-var GetNetworkResourcesRequest_ResourceType *smithy.Schema
-
-var GetNetworkResourcesRequest_ResourceArn *smithy.Schema
-
-var GetNetworkResourcesRequest_MaxResults *smithy.Schema
-
-var GetNetworkResourcesRequest_NextToken *smithy.Schema
-
-var GetNetworkResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetNetworkResourcesResponse_NetworkResources *smithy.Schema
-
-var GetNetworkResourcesResponse_NextToken *smithy.Schema
-
-var GetNetworkRoutesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkRoutesRequest",
-}, smithy.ShapeTypeStructure, 10)
-var GetNetworkRoutesRequest_GlobalNetworkId *smithy.Schema
-
-var GetNetworkRoutesRequest_RouteTableIdentifier *smithy.Schema
-
-var GetNetworkRoutesRequest_ExactCidrMatches *smithy.Schema
-
-var GetNetworkRoutesRequest_LongestPrefixMatches *smithy.Schema
-
-var GetNetworkRoutesRequest_SubnetOfMatches *smithy.Schema
-
-var GetNetworkRoutesRequest_SupernetOfMatches *smithy.Schema
-
-var GetNetworkRoutesRequest_PrefixListIds *smithy.Schema
-
-var GetNetworkRoutesRequest_States *smithy.Schema
-
-var GetNetworkRoutesRequest_Types *smithy.Schema
-
-var GetNetworkRoutesRequest_DestinationFilters *smithy.Schema
-
-var GetNetworkRoutesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkRoutesResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetNetworkRoutesResponse_RouteTableArn *smithy.Schema
-
-var GetNetworkRoutesResponse_CoreNetworkSegmentEdge *smithy.Schema
-
-var GetNetworkRoutesResponse_RouteTableType *smithy.Schema
-
-var GetNetworkRoutesResponse_RouteTableTimestamp *smithy.Schema
-
-var GetNetworkRoutesResponse_NetworkRoutes *smithy.Schema
-
-var GetNetworkTelemetryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkTelemetryRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetNetworkTelemetryRequest_GlobalNetworkId *smithy.Schema
-
-var GetNetworkTelemetryRequest_CoreNetworkId *smithy.Schema
-
-var GetNetworkTelemetryRequest_RegisteredGatewayArn *smithy.Schema
-
-var GetNetworkTelemetryRequest_AwsRegion *smithy.Schema
-
-var GetNetworkTelemetryRequest_AccountId *smithy.Schema
-
-var GetNetworkTelemetryRequest_ResourceType *smithy.Schema
-
-var GetNetworkTelemetryRequest_ResourceArn *smithy.Schema
-
-var GetNetworkTelemetryRequest_MaxResults *smithy.Schema
-
-var GetNetworkTelemetryRequest_NextToken *smithy.Schema
-
-var GetNetworkTelemetryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetNetworkTelemetryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetNetworkTelemetryResponse_NetworkTelemetry *smithy.Schema
-
-var GetNetworkTelemetryResponse_NextToken *smithy.Schema
-
-var GetResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var GetResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyResponse_PolicyDocument *smithy.Schema
-
-var GetRouteAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetRouteAnalysisRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetRouteAnalysisRequest_GlobalNetworkId *smithy.Schema
-
-var GetRouteAnalysisRequest_RouteAnalysisId *smithy.Schema
-
-var GetRouteAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetRouteAnalysisResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRouteAnalysisResponse_RouteAnalysis *smithy.Schema
-
-var GetSitesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSitesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetSitesRequest_GlobalNetworkId *smithy.Schema
-
-var GetSitesRequest_SiteIds *smithy.Schema
-
-var GetSitesRequest_MaxResults *smithy.Schema
-
-var GetSitesRequest_NextToken *smithy.Schema
-
-var GetSitesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSitesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetSitesResponse_Sites *smithy.Schema
-
-var GetSitesResponse_NextToken *smithy.Schema
-
-var GetSiteToSiteVpnAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSiteToSiteVpnAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSiteToSiteVpnAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetSiteToSiteVpnAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetSiteToSiteVpnAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayConnectPeerAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetTransitGatewayConnectPeerAssociationsRequest_GlobalNetworkId *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsRequest_TransitGatewayConnectPeerArns *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsRequest_MaxResults *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsRequest_NextToken *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayConnectPeerAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetTransitGatewayConnectPeerAssociationsResponse_TransitGatewayConnectPeerAssociations *smithy.Schema
-
-var GetTransitGatewayConnectPeerAssociationsResponse_NextToken *smithy.Schema
-
-var GetTransitGatewayPeeringRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayPeeringRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTransitGatewayPeeringRequest_PeeringId *smithy.Schema
-
-var GetTransitGatewayPeeringResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayPeeringResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTransitGatewayPeeringResponse_TransitGatewayPeering *smithy.Schema
-
-var GetTransitGatewayRegistrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRegistrationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetTransitGatewayRegistrationsRequest_GlobalNetworkId *smithy.Schema
-
-var GetTransitGatewayRegistrationsRequest_TransitGatewayArns *smithy.Schema
-
-var GetTransitGatewayRegistrationsRequest_MaxResults *smithy.Schema
-
-var GetTransitGatewayRegistrationsRequest_NextToken *smithy.Schema
-
-var GetTransitGatewayRegistrationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRegistrationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetTransitGatewayRegistrationsResponse_TransitGatewayRegistrations *smithy.Schema
-
-var GetTransitGatewayRegistrationsResponse_NextToken *smithy.Schema
-
-var GetTransitGatewayRouteTableAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRouteTableAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTransitGatewayRouteTableAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetTransitGatewayRouteTableAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetTransitGatewayRouteTableAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment *smithy.Schema
-
-var GetVpcAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetVpcAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetVpcAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetVpcAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "GetVpcAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetVpcAttachmentResponse_VpcAttachment *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachmentRoutingPolicyAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAttachmentRoutingPolicyAssociationsRequest_CoreNetworkId *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsRequest_AttachmentId *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsRequest_MaxResults *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsRequest_NextToken *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachmentRoutingPolicyAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAttachmentRoutingPolicyAssociationsResponse_AttachmentRoutingPolicyAssociations *smithy.Schema
-
-var ListAttachmentRoutingPolicyAssociationsResponse_NextToken *smithy.Schema
-
-var ListAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachmentsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListAttachmentsRequest_CoreNetworkId *smithy.Schema
-
-var ListAttachmentsRequest_AttachmentType *smithy.Schema
-
-var ListAttachmentsRequest_EdgeLocation *smithy.Schema
-
-var ListAttachmentsRequest_State *smithy.Schema
-
-var ListAttachmentsRequest_MaxResults *smithy.Schema
-
-var ListAttachmentsRequest_NextToken *smithy.Schema
-
-var ListAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListAttachmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAttachmentsResponse_Attachments *smithy.Schema
-
-var ListAttachmentsResponse_NextToken *smithy.Schema
-
-var ListConnectPeersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListConnectPeersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListConnectPeersRequest_CoreNetworkId *smithy.Schema
-
-var ListConnectPeersRequest_ConnectAttachmentId *smithy.Schema
-
-var ListConnectPeersRequest_MaxResults *smithy.Schema
-
-var ListConnectPeersRequest_NextToken *smithy.Schema
-
-var ListConnectPeersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListConnectPeersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectPeersResponse_ConnectPeers *smithy.Schema
-
-var ListConnectPeersResponse_NextToken *smithy.Schema
-
-var ListCoreNetworkPolicyVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPolicyVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCoreNetworkPolicyVersionsRequest_CoreNetworkId *smithy.Schema
-
-var ListCoreNetworkPolicyVersionsRequest_MaxResults *smithy.Schema
-
-var ListCoreNetworkPolicyVersionsRequest_NextToken *smithy.Schema
-
-var ListCoreNetworkPolicyVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPolicyVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreNetworkPolicyVersionsResponse_CoreNetworkPolicyVersions *smithy.Schema
-
-var ListCoreNetworkPolicyVersionsResponse_NextToken *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPrefixListAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCoreNetworkPrefixListAssociationsRequest_CoreNetworkId *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsRequest_PrefixListArn *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsRequest_MaxResults *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsRequest_NextToken *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkPrefixListAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreNetworkPrefixListAssociationsResponse_PrefixListAssociations *smithy.Schema
-
-var ListCoreNetworkPrefixListAssociationsResponse_NextToken *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkRoutingInformationRequest",
-}, smithy.ShapeTypeStructure, 10)
-var ListCoreNetworkRoutingInformationRequest_CoreNetworkId *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_SegmentName *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_EdgeLocation *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_NextHopFilters *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_LocalPreferenceMatches *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_ExactAsPathMatches *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_MedMatches *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_CommunityMatches *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_MaxResults *smithy.Schema
-
-var ListCoreNetworkRoutingInformationRequest_NextToken *smithy.Schema
-
-var ListCoreNetworkRoutingInformationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworkRoutingInformationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation *smithy.Schema
-
-var ListCoreNetworkRoutingInformationResponse_NextToken *smithy.Schema
-
-var ListCoreNetworksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreNetworksRequest_MaxResults *smithy.Schema
-
-var ListCoreNetworksRequest_NextToken *smithy.Schema
-
-var ListCoreNetworksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListCoreNetworksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreNetworksResponse_CoreNetworks *smithy.Schema
-
-var ListCoreNetworksResponse_NextToken *smithy.Schema
-
-var ListOrganizationServiceAccessStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListOrganizationServiceAccessStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrganizationServiceAccessStatusRequest_MaxResults *smithy.Schema
-
-var ListOrganizationServiceAccessStatusRequest_NextToken *smithy.Schema
-
-var ListOrganizationServiceAccessStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListOrganizationServiceAccessStatusResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrganizationServiceAccessStatusResponse_OrganizationStatus *smithy.Schema
-
-var ListOrganizationServiceAccessStatusResponse_NextToken *smithy.Schema
-
-var ListPeeringsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListPeeringsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListPeeringsRequest_CoreNetworkId *smithy.Schema
-
-var ListPeeringsRequest_PeeringType *smithy.Schema
-
-var ListPeeringsRequest_EdgeLocation *smithy.Schema
-
-var ListPeeringsRequest_State *smithy.Schema
-
-var ListPeeringsRequest_MaxResults *smithy.Schema
-
-var ListPeeringsRequest_NextToken *smithy.Schema
-
-var ListPeeringsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListPeeringsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPeeringsResponse_Peerings *smithy.Schema
-
-var ListPeeringsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_TagList *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutAttachmentRoutingPolicyLabelRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutAttachmentRoutingPolicyLabelRequest_CoreNetworkId *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelRequest_AttachmentId *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelRequest_RoutingPolicyLabel *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelRequest_ClientToken *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutAttachmentRoutingPolicyLabelResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PutAttachmentRoutingPolicyLabelResponse_CoreNetworkId *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelResponse_AttachmentId *smithy.Schema
-
-var PutAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel *smithy.Schema
-
-var PutCoreNetworkPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutCoreNetworkPolicyRequest",
-}, smithy.ShapeTypeStructure, 5)
-var PutCoreNetworkPolicyRequest_CoreNetworkId *smithy.Schema
-
-var PutCoreNetworkPolicyRequest_PolicyDocument *smithy.Schema
-
-var PutCoreNetworkPolicyRequest_Description *smithy.Schema
-
-var PutCoreNetworkPolicyRequest_LatestVersionId *smithy.Schema
-
-var PutCoreNetworkPolicyRequest_ClientToken *smithy.Schema
-
-var PutCoreNetworkPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutCoreNetworkPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutCoreNetworkPolicyResponse_CoreNetworkPolicy *smithy.Schema
-
-var PutResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutResourcePolicyRequest_PolicyDocument *smithy.Schema
-
-var PutResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var PutResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "PutResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var RegisterTransitGatewayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RegisterTransitGatewayRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RegisterTransitGatewayRequest_GlobalNetworkId *smithy.Schema
-
-var RegisterTransitGatewayRequest_TransitGatewayArn *smithy.Schema
-
-var RegisterTransitGatewayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RegisterTransitGatewayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterTransitGatewayResponse_TransitGatewayRegistration *smithy.Schema
-
-var RejectAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RejectAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RejectAttachmentRequest_AttachmentId *smithy.Schema
-
-var RejectAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RejectAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RejectAttachmentResponse_Attachment *smithy.Schema
-
-var RemoveAttachmentRoutingPolicyLabelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RemoveAttachmentRoutingPolicyLabelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveAttachmentRoutingPolicyLabelRequest_CoreNetworkId *smithy.Schema
-
-var RemoveAttachmentRoutingPolicyLabelRequest_AttachmentId *smithy.Schema
-
-var RemoveAttachmentRoutingPolicyLabelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RemoveAttachmentRoutingPolicyLabelResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RemoveAttachmentRoutingPolicyLabelResponse_CoreNetworkId *smithy.Schema
-
-var RemoveAttachmentRoutingPolicyLabelResponse_AttachmentId *smithy.Schema
-
-var RemoveAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel *smithy.Schema
-
-var RestoreCoreNetworkPolicyVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RestoreCoreNetworkPolicyVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RestoreCoreNetworkPolicyVersionRequest_CoreNetworkId *smithy.Schema
-
-var RestoreCoreNetworkPolicyVersionRequest_PolicyVersionId *smithy.Schema
-
-var RestoreCoreNetworkPolicyVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "RestoreCoreNetworkPolicyVersionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RestoreCoreNetworkPolicyVersionResponse_CoreNetworkPolicy *smithy.Schema
-
-var StartOrganizationServiceAccessUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartOrganizationServiceAccessUpdateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartOrganizationServiceAccessUpdateRequest_Action *smithy.Schema
-
-var StartOrganizationServiceAccessUpdateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartOrganizationServiceAccessUpdateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartOrganizationServiceAccessUpdateResponse_OrganizationStatus *smithy.Schema
-
-var StartRouteAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartRouteAnalysisRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartRouteAnalysisRequest_GlobalNetworkId *smithy.Schema
-
-var StartRouteAnalysisRequest_Source *smithy.Schema
-
-var StartRouteAnalysisRequest_Destination *smithy.Schema
-
-var StartRouteAnalysisRequest_IncludeReturnPath *smithy.Schema
-
-var StartRouteAnalysisRequest_UseMiddleboxes *smithy.Schema
-
-var StartRouteAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "StartRouteAnalysisResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartRouteAnalysisResponse_RouteAnalysis *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateConnectionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateConnectionRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateConnectionRequest_ConnectionId *smithy.Schema
-
-var UpdateConnectionRequest_LinkId *smithy.Schema
-
-var UpdateConnectionRequest_ConnectedLinkId *smithy.Schema
-
-var UpdateConnectionRequest_Description *smithy.Schema
-
-var UpdateConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConnectionResponse_Connection *smithy.Schema
-
-var UpdateCoreNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateCoreNetworkRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateCoreNetworkRequest_CoreNetworkId *smithy.Schema
-
-var UpdateCoreNetworkRequest_Description *smithy.Schema
-
-var UpdateCoreNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateCoreNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCoreNetworkResponse_CoreNetwork *smithy.Schema
-
-var UpdateDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDeviceRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateDeviceRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateDeviceRequest_DeviceId *smithy.Schema
-
-var UpdateDeviceRequest_AWSLocation *smithy.Schema
-
-var UpdateDeviceRequest_Description *smithy.Schema
-
-var UpdateDeviceRequest_Type *smithy.Schema
-
-var UpdateDeviceRequest_Vendor *smithy.Schema
-
-var UpdateDeviceRequest_Model *smithy.Schema
-
-var UpdateDeviceRequest_SerialNumber *smithy.Schema
-
-var UpdateDeviceRequest_Location *smithy.Schema
-
-var UpdateDeviceRequest_SiteId *smithy.Schema
-
-var UpdateDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDeviceResponse_Device *smithy.Schema
-
-var UpdateDirectConnectGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDirectConnectGatewayAttachmentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateDirectConnectGatewayAttachmentRequest_AttachmentId *smithy.Schema
-
-var UpdateDirectConnectGatewayAttachmentRequest_EdgeLocations *smithy.Schema
-
-var UpdateDirectConnectGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateDirectConnectGatewayAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment *smithy.Schema
-
-var UpdateGlobalNetworkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateGlobalNetworkRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGlobalNetworkRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateGlobalNetworkRequest_Description *smithy.Schema
-
-var UpdateGlobalNetworkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateGlobalNetworkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGlobalNetworkResponse_GlobalNetwork *smithy.Schema
-
-var UpdateLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateLinkRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateLinkRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateLinkRequest_LinkId *smithy.Schema
-
-var UpdateLinkRequest_Description *smithy.Schema
-
-var UpdateLinkRequest_Type *smithy.Schema
-
-var UpdateLinkRequest_Bandwidth *smithy.Schema
-
-var UpdateLinkRequest_Provider *smithy.Schema
-
-var UpdateLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateLinkResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateLinkResponse_Link *smithy.Schema
-
-var UpdateNetworkResourceMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateNetworkResourceMetadataRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateNetworkResourceMetadataRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateNetworkResourceMetadataRequest_ResourceArn *smithy.Schema
-
-var UpdateNetworkResourceMetadataRequest_Metadata *smithy.Schema
-
-var UpdateNetworkResourceMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateNetworkResourceMetadataResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateNetworkResourceMetadataResponse_ResourceArn *smithy.Schema
-
-var UpdateNetworkResourceMetadataResponse_Metadata *smithy.Schema
-
-var UpdateSiteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateSiteRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateSiteRequest_GlobalNetworkId *smithy.Schema
-
-var UpdateSiteRequest_SiteId *smithy.Schema
-
-var UpdateSiteRequest_Description *smithy.Schema
-
-var UpdateSiteRequest_Location *smithy.Schema
-
-var UpdateSiteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateSiteResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSiteResponse_Site *smithy.Schema
-
-var UpdateVpcAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateVpcAttachmentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateVpcAttachmentRequest_AttachmentId *smithy.Schema
-
-var UpdateVpcAttachmentRequest_AddSubnetArns *smithy.Schema
-
-var UpdateVpcAttachmentRequest_RemoveSubnetArns *smithy.Schema
-
-var UpdateVpcAttachmentRequest_Options *smithy.Schema
-
-var UpdateVpcAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkmanager",
-	Name:      "UpdateVpcAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVpcAttachmentResponse_VpcAttachment *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ServerSideString)
-
-	AccountStatus_AccountId = AccountStatus.AddMember("AccountId", _AccountId)
-
-	AccountStatus_SLRDeploymentStatus = AccountStatus.AddMember("SLRDeploymentStatus", _SLRDeploymentStatus)
-
-	_AccountStatusList_member = _AccountStatusList.AddMember("member", AccountStatus)
-
-	AttachmentType_CONNECT = AttachmentType.AddMember("CONNECT", smithyprelude.Unit)
-
-	AttachmentType_SITE_TO_SITE_VPN = AttachmentType.AddMember("SITE_TO_SITE_VPN", smithyprelude.Unit)
-
-	AttachmentType_VPC = AttachmentType.AddMember("VPC", smithyprelude.Unit)
-
-	AttachmentType_DIRECT_CONNECT_GATEWAY = AttachmentType.AddMember("DIRECT_CONNECT_GATEWAY", smithyprelude.Unit)
-
-	AttachmentType_TRANSIT_GATEWAY_ROUTE_TABLE = AttachmentType.AddMember("TRANSIT_GATEWAY_ROUTE_TABLE", smithyprelude.Unit)
-
-	AttachmentState_REJECTED = AttachmentState.AddMember("REJECTED", smithyprelude.Unit)
-
-	AttachmentState_PENDING_ATTACHMENT_ACCEPTANCE = AttachmentState.AddMember("PENDING_ATTACHMENT_ACCEPTANCE", smithyprelude.Unit)
-
-	AttachmentState_CREATING = AttachmentState.AddMember("CREATING", smithyprelude.Unit)
-
-	AttachmentState_FAILED = AttachmentState.AddMember("FAILED", smithyprelude.Unit)
-
-	AttachmentState_AVAILABLE = AttachmentState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	AttachmentState_UPDATING = AttachmentState.AddMember("UPDATING", smithyprelude.Unit)
-
-	AttachmentState_PENDING_NETWORK_UPDATE = AttachmentState.AddMember("PENDING_NETWORK_UPDATE", smithyprelude.Unit)
-
-	AttachmentState_PENDING_TAG_ACCEPTANCE = AttachmentState.AddMember("PENDING_TAG_ACCEPTANCE", smithyprelude.Unit)
-
-	AttachmentState_DELETING = AttachmentState.AddMember("DELETING", smithyprelude.Unit)
-
-	_ExternalRegionCodeList_member = _ExternalRegionCodeList.AddMember("member", _ExternalRegionCode)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ProposedSegmentChange_Tags = ProposedSegmentChange.AddMember("Tags", _TagList)
-
-	ProposedSegmentChange_AttachmentPolicyRuleNumber = ProposedSegmentChange.AddMember("AttachmentPolicyRuleNumber", _Integer)
-
-	ProposedSegmentChange_SegmentName = ProposedSegmentChange.AddMember("SegmentName", _ConstrainedString)
-
-	ProposedNetworkFunctionGroupChange_Tags = ProposedNetworkFunctionGroupChange.AddMember("Tags", _TagList)
-
-	ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber = ProposedNetworkFunctionGroupChange.AddMember("AttachmentPolicyRuleNumber", _Integer)
-
-	ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName = ProposedNetworkFunctionGroupChange.AddMember("NetworkFunctionGroupName", _ConstrainedString)
-
-	AttachmentErrorCode_VPC_NOT_FOUND = AttachmentErrorCode.AddMember("VPC_NOT_FOUND", smithyprelude.Unit)
-
-	AttachmentErrorCode_SUBNET_NOT_FOUND = AttachmentErrorCode.AddMember("SUBNET_NOT_FOUND", smithyprelude.Unit)
-
-	AttachmentErrorCode_SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE = AttachmentErrorCode.AddMember("SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", smithyprelude.Unit)
-
-	AttachmentErrorCode_SUBNET_NO_FREE_ADDRESSES = AttachmentErrorCode.AddMember("SUBNET_NO_FREE_ADDRESSES", smithyprelude.Unit)
-
-	AttachmentErrorCode_SUBNET_UNSUPPORTED_AVAILABILITY_ZONE = AttachmentErrorCode.AddMember("SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", smithyprelude.Unit)
-
-	AttachmentErrorCode_SUBNET_NO_IPV6_CIDRS = AttachmentErrorCode.AddMember("SUBNET_NO_IPV6_CIDRS", smithyprelude.Unit)
-
-	AttachmentErrorCode_VPN_CONNECTION_NOT_FOUND = AttachmentErrorCode.AddMember("VPN_CONNECTION_NOT_FOUND", smithyprelude.Unit)
-
-	AttachmentErrorCode_MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED = AttachmentErrorCode.AddMember("MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NOT_FOUND = AttachmentErrorCode.AddMember("DIRECT_CONNECT_GATEWAY_NOT_FOUND", smithyprelude.Unit)
-
-	AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS = AttachmentErrorCode.AddMember("DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", smithyprelude.Unit)
-
-	AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF = AttachmentErrorCode.AddMember("DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", smithyprelude.Unit)
-
-	AttachmentErrorCode_VPN_EXISTING_ASSOCIATIONS = AttachmentErrorCode.AddMember("VPN_EXISTING_ASSOCIATIONS", smithyprelude.Unit)
-
-	AttachmentErrorCode_VPC_UNSUPPORTED_FEATURES = AttachmentErrorCode.AddMember("VPC_UNSUPPORTED_FEATURES", smithyprelude.Unit)
-
-	AttachmentError_Code = AttachmentError.AddMember("Code", AttachmentErrorCode)
-
-	AttachmentError_Message = AttachmentError.AddMember("Message", _ServerSideString)
-
-	AttachmentError_ResourceArn = AttachmentError.AddMember("ResourceArn", _ResourceArn)
-
-	AttachmentError_RequestId = AttachmentError.AddMember("RequestId", _ServerSideString)
-
-	_AttachmentErrorList_member = _AttachmentErrorList.AddMember("member", AttachmentError)
-
-	Attachment_CoreNetworkId = Attachment.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	Attachment_CoreNetworkArn = Attachment.AddMember("CoreNetworkArn", _CoreNetworkArn)
-
-	Attachment_AttachmentId = Attachment.AddMember("AttachmentId", _AttachmentId)
-
-	Attachment_OwnerAccountId = Attachment.AddMember("OwnerAccountId", _AWSAccountId)
-
-	Attachment_AttachmentType = Attachment.AddMember("AttachmentType", AttachmentType)
-
-	Attachment_State = Attachment.AddMember("State", AttachmentState)
-
-	Attachment_EdgeLocation = Attachment.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	Attachment_EdgeLocations = Attachment.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	Attachment_ResourceArn = Attachment.AddMember("ResourceArn", _ResourceArn)
-
-	Attachment_AttachmentPolicyRuleNumber = Attachment.AddMember("AttachmentPolicyRuleNumber", _Integer)
-
-	Attachment_SegmentName = Attachment.AddMember("SegmentName", _ConstrainedString)
-
-	Attachment_NetworkFunctionGroupName = Attachment.AddMember("NetworkFunctionGroupName", _NetworkFunctionGroupName)
-
-	Attachment_Tags = Attachment.AddMember("Tags", _TagList)
-
-	Attachment_ProposedSegmentChange = Attachment.AddMember("ProposedSegmentChange", ProposedSegmentChange)
-
-	Attachment_ProposedNetworkFunctionGroupChange = Attachment.AddMember("ProposedNetworkFunctionGroupChange", ProposedNetworkFunctionGroupChange)
-
-	Attachment_CreatedAt = Attachment.AddMember("CreatedAt", _DateTime)
-
-	Attachment_UpdatedAt = Attachment.AddMember("UpdatedAt", _DateTime)
-
-	Attachment_LastModificationErrors = Attachment.AddMember("LastModificationErrors", _AttachmentErrorList)
-
-	_AttachmentList_member = _AttachmentList.AddMember("member", Attachment)
-
-	_ConstrainedStringList_member = _ConstrainedStringList.AddMember("member", _ConstrainedString)
-
-	AttachmentRoutingPolicyAssociationSummary_AttachmentId = AttachmentRoutingPolicyAssociationSummary.AddMember("AttachmentId", _AttachmentId)
-
-	AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies = AttachmentRoutingPolicyAssociationSummary.AddMember("PendingRoutingPolicies", _ConstrainedStringList)
-
-	AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies = AttachmentRoutingPolicyAssociationSummary.AddMember("AssociatedRoutingPolicies", _ConstrainedStringList)
-
-	AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel = AttachmentRoutingPolicyAssociationSummary.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	_AttachmentRoutingPolicyAssociationsList_member = _AttachmentRoutingPolicyAssociationsList.AddMember("member", AttachmentRoutingPolicyAssociationSummary)
-
-	AWSLocation_Zone = AWSLocation.AddMember("Zone", _ConstrainedString)
-
-	AWSLocation_SubnetArn = AWSLocation.AddMember("SubnetArn", _SubnetArn)
-
-	Bandwidth_UploadSpeed = Bandwidth.AddMember("UploadSpeed", _Integer)
-
-	Bandwidth_DownloadSpeed = Bandwidth.AddMember("DownloadSpeed", _Integer)
-
-	BgpOptions_PeerAsn = BgpOptions.AddMember("PeerAsn", _Long)
-
-	ChangeAction_ADD = ChangeAction.AddMember("ADD", smithyprelude.Unit)
-
-	ChangeAction_MODIFY = ChangeAction.AddMember("MODIFY", smithyprelude.Unit)
-
-	ChangeAction_REMOVE = ChangeAction.AddMember("REMOVE", smithyprelude.Unit)
-
-	ChangeSetState_PENDING_GENERATION = ChangeSetState.AddMember("PENDING_GENERATION", smithyprelude.Unit)
-
-	ChangeSetState_FAILED_GENERATION = ChangeSetState.AddMember("FAILED_GENERATION", smithyprelude.Unit)
-
-	ChangeSetState_READY_TO_EXECUTE = ChangeSetState.AddMember("READY_TO_EXECUTE", smithyprelude.Unit)
-
-	ChangeSetState_EXECUTING = ChangeSetState.AddMember("EXECUTING", smithyprelude.Unit)
-
-	ChangeSetState_EXECUTION_SUCCEEDED = ChangeSetState.AddMember("EXECUTION_SUCCEEDED", smithyprelude.Unit)
-
-	ChangeSetState_OUT_OF_DATE = ChangeSetState.AddMember("OUT_OF_DATE", smithyprelude.Unit)
-
-	ChangeStatus_NOT_STARTED = ChangeStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	ChangeStatus_IN_PROGRESS = ChangeStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ChangeStatus_COMPLETE = ChangeStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ChangeStatus_FAILED = ChangeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ChangeType_CORE_NETWORK_SEGMENT = ChangeType.AddMember("CORE_NETWORK_SEGMENT", smithyprelude.Unit)
-
-	ChangeType_NETWORK_FUNCTION_GROUP = ChangeType.AddMember("NETWORK_FUNCTION_GROUP", smithyprelude.Unit)
-
-	ChangeType_CORE_NETWORK_EDGE = ChangeType.AddMember("CORE_NETWORK_EDGE", smithyprelude.Unit)
-
-	ChangeType_ATTACHMENT_MAPPING = ChangeType.AddMember("ATTACHMENT_MAPPING", smithyprelude.Unit)
-
-	ChangeType_ATTACHMENT_ROUTE_PROPAGATION = ChangeType.AddMember("ATTACHMENT_ROUTE_PROPAGATION", smithyprelude.Unit)
-
-	ChangeType_ATTACHMENT_ROUTE_STATIC = ChangeType.AddMember("ATTACHMENT_ROUTE_STATIC", smithyprelude.Unit)
-
-	ChangeType_ROUTING_POLICY = ChangeType.AddMember("ROUTING_POLICY", smithyprelude.Unit)
-
-	ChangeType_ROUTING_POLICY_SEGMENT_ASSOCIATION = ChangeType.AddMember("ROUTING_POLICY_SEGMENT_ASSOCIATION", smithyprelude.Unit)
-
-	ChangeType_ROUTING_POLICY_EDGE_ASSOCIATION = ChangeType.AddMember("ROUTING_POLICY_EDGE_ASSOCIATION", smithyprelude.Unit)
-
-	ChangeType_ROUTING_POLICY_ATTACHMENT_ASSOCIATION = ChangeType.AddMember("ROUTING_POLICY_ATTACHMENT_ASSOCIATION", smithyprelude.Unit)
-
-	ChangeType_CORE_NETWORK_CONFIGURATION = ChangeType.AddMember("CORE_NETWORK_CONFIGURATION", smithyprelude.Unit)
-
-	ChangeType_SEGMENTS_CONFIGURATION = ChangeType.AddMember("SEGMENTS_CONFIGURATION", smithyprelude.Unit)
-
-	ChangeType_SEGMENT_ACTIONS_CONFIGURATION = ChangeType.AddMember("SEGMENT_ACTIONS_CONFIGURATION", smithyprelude.Unit)
-
-	ChangeType_ATTACHMENT_POLICIES_CONFIGURATION = ChangeType.AddMember("ATTACHMENT_POLICIES_CONFIGURATION", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ServerSideString)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _ServerSideString)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", _ServerSideString)
-
-	TunnelProtocol_GRE = TunnelProtocol.AddMember("GRE", smithyprelude.Unit)
-
-	TunnelProtocol_NO_ENCAP = TunnelProtocol.AddMember("NO_ENCAP", smithyprelude.Unit)
-
-	ConnectAttachmentOptions_Protocol = ConnectAttachmentOptions.AddMember("Protocol", TunnelProtocol)
-
-	ConnectAttachment_Attachment = ConnectAttachment.AddMember("Attachment", Attachment)
-
-	ConnectAttachment_TransportAttachmentId = ConnectAttachment.AddMember("TransportAttachmentId", _AttachmentId)
-
-	ConnectAttachment_Options = ConnectAttachment.AddMember("Options", ConnectAttachmentOptions)
-
-	ConnectionState_pending = ConnectionState.AddMember("pending", smithyprelude.Unit)
-
-	ConnectionState_available = ConnectionState.AddMember("available", smithyprelude.Unit)
-
-	ConnectionState_deleting = ConnectionState.AddMember("deleting", smithyprelude.Unit)
-
-	ConnectionState_updating = ConnectionState.AddMember("updating", smithyprelude.Unit)
-
-	Connection_ConnectionId = Connection.AddMember("ConnectionId", _ConnectionId)
-
-	Connection_ConnectionArn = Connection.AddMember("ConnectionArn", _ConnectionArn)
-
-	Connection_GlobalNetworkId = Connection.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	Connection_DeviceId = Connection.AddMember("DeviceId", _DeviceId)
-
-	Connection_ConnectedDeviceId = Connection.AddMember("ConnectedDeviceId", _DeviceId)
-
-	Connection_LinkId = Connection.AddMember("LinkId", _LinkId)
-
-	Connection_ConnectedLinkId = Connection.AddMember("ConnectedLinkId", _LinkId)
-
-	Connection_Description = Connection.AddMember("Description", _ConstrainedString)
-
-	Connection_CreatedAt = Connection.AddMember("CreatedAt", _DateTime)
-
-	Connection_State = Connection.AddMember("State", ConnectionState)
-
-	Connection_Tags = Connection.AddMember("Tags", _TagList)
-
-	ConnectionType_BGP = ConnectionType.AddMember("BGP", smithyprelude.Unit)
-
-	ConnectionType_IPSEC = ConnectionType.AddMember("IPSEC", smithyprelude.Unit)
-
-	ConnectionStatus_UP = ConnectionStatus.AddMember("UP", smithyprelude.Unit)
-
-	ConnectionStatus_DOWN = ConnectionStatus.AddMember("DOWN", smithyprelude.Unit)
-
-	ConnectionHealth_Type = ConnectionHealth.AddMember("Type", ConnectionType)
-
-	ConnectionHealth_Status = ConnectionHealth.AddMember("Status", ConnectionStatus)
-
-	ConnectionHealth_Timestamp = ConnectionHealth.AddMember("Timestamp", _DateTime)
-
-	_ConnectionIdList_member = _ConnectionIdList.AddMember("member", _ConnectionId)
-
-	_ConnectionList_member = _ConnectionList.AddMember("member", Connection)
-
-	ConnectPeerState_CREATING = ConnectPeerState.AddMember("CREATING", smithyprelude.Unit)
-
-	ConnectPeerState_FAILED = ConnectPeerState.AddMember("FAILED", smithyprelude.Unit)
-
-	ConnectPeerState_AVAILABLE = ConnectPeerState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ConnectPeerState_DELETING = ConnectPeerState.AddMember("DELETING", smithyprelude.Unit)
-
-	ConnectPeerBgpConfiguration_CoreNetworkAsn = ConnectPeerBgpConfiguration.AddMember("CoreNetworkAsn", _Long)
-
-	ConnectPeerBgpConfiguration_PeerAsn = ConnectPeerBgpConfiguration.AddMember("PeerAsn", _Long)
-
-	ConnectPeerBgpConfiguration_CoreNetworkAddress = ConnectPeerBgpConfiguration.AddMember("CoreNetworkAddress", _IPAddress)
-
-	ConnectPeerBgpConfiguration_PeerAddress = ConnectPeerBgpConfiguration.AddMember("PeerAddress", _IPAddress)
-
-	_ConnectPeerBgpConfigurationList_member = _ConnectPeerBgpConfigurationList.AddMember("member", ConnectPeerBgpConfiguration)
-
-	ConnectPeerConfiguration_CoreNetworkAddress = ConnectPeerConfiguration.AddMember("CoreNetworkAddress", _IPAddress)
-
-	ConnectPeerConfiguration_PeerAddress = ConnectPeerConfiguration.AddMember("PeerAddress", _IPAddress)
-
-	ConnectPeerConfiguration_InsideCidrBlocks = ConnectPeerConfiguration.AddMember("InsideCidrBlocks", _ConstrainedStringList)
-
-	ConnectPeerConfiguration_Protocol = ConnectPeerConfiguration.AddMember("Protocol", TunnelProtocol)
-
-	ConnectPeerConfiguration_BgpConfigurations = ConnectPeerConfiguration.AddMember("BgpConfigurations", _ConnectPeerBgpConfigurationList)
-
-	ConnectPeerErrorCode_EDGE_LOCATION_NO_FREE_IPS = ConnectPeerErrorCode.AddMember("EDGE_LOCATION_NO_FREE_IPS", smithyprelude.Unit)
-
-	ConnectPeerErrorCode_EDGE_LOCATION_PEER_DUPLICATE = ConnectPeerErrorCode.AddMember("EDGE_LOCATION_PEER_DUPLICATE", smithyprelude.Unit)
-
-	ConnectPeerErrorCode_SUBNET_NOT_FOUND = ConnectPeerErrorCode.AddMember("SUBNET_NOT_FOUND", smithyprelude.Unit)
-
-	ConnectPeerErrorCode_IP_OUTSIDE_SUBNET_CIDR_RANGE = ConnectPeerErrorCode.AddMember("IP_OUTSIDE_SUBNET_CIDR_RANGE", smithyprelude.Unit)
-
-	ConnectPeerErrorCode_INVALID_INSIDE_CIDR_BLOCK = ConnectPeerErrorCode.AddMember("INVALID_INSIDE_CIDR_BLOCK", smithyprelude.Unit)
-
-	ConnectPeerErrorCode_NO_ASSOCIATED_CIDR_BLOCK = ConnectPeerErrorCode.AddMember("NO_ASSOCIATED_CIDR_BLOCK", smithyprelude.Unit)
-
-	ConnectPeerError_Code = ConnectPeerError.AddMember("Code", ConnectPeerErrorCode)
-
-	ConnectPeerError_Message = ConnectPeerError.AddMember("Message", _ServerSideString)
-
-	ConnectPeerError_ResourceArn = ConnectPeerError.AddMember("ResourceArn", _ResourceArn)
-
-	ConnectPeerError_RequestId = ConnectPeerError.AddMember("RequestId", _ServerSideString)
-
-	_ConnectPeerErrorList_member = _ConnectPeerErrorList.AddMember("member", ConnectPeerError)
-
-	ConnectPeer_CoreNetworkId = ConnectPeer.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	ConnectPeer_ConnectAttachmentId = ConnectPeer.AddMember("ConnectAttachmentId", _AttachmentId)
-
-	ConnectPeer_ConnectPeerId = ConnectPeer.AddMember("ConnectPeerId", _ConnectPeerId)
-
-	ConnectPeer_EdgeLocation = ConnectPeer.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	ConnectPeer_State = ConnectPeer.AddMember("State", ConnectPeerState)
-
-	ConnectPeer_CreatedAt = ConnectPeer.AddMember("CreatedAt", _DateTime)
-
-	ConnectPeer_Configuration = ConnectPeer.AddMember("Configuration", ConnectPeerConfiguration)
-
-	ConnectPeer_Tags = ConnectPeer.AddMember("Tags", _TagList)
-
-	ConnectPeer_SubnetArn = ConnectPeer.AddMember("SubnetArn", _SubnetArn)
-
-	ConnectPeer_LastModificationErrors = ConnectPeer.AddMember("LastModificationErrors", _ConnectPeerErrorList)
-
-	ConnectPeerAssociationState_pending = ConnectPeerAssociationState.AddMember("pending", smithyprelude.Unit)
-
-	ConnectPeerAssociationState_available = ConnectPeerAssociationState.AddMember("available", smithyprelude.Unit)
-
-	ConnectPeerAssociationState_deleting = ConnectPeerAssociationState.AddMember("deleting", smithyprelude.Unit)
-
-	ConnectPeerAssociationState_deleted = ConnectPeerAssociationState.AddMember("deleted", smithyprelude.Unit)
-
-	ConnectPeerAssociation_ConnectPeerId = ConnectPeerAssociation.AddMember("ConnectPeerId", _ConnectPeerId)
-
-	ConnectPeerAssociation_GlobalNetworkId = ConnectPeerAssociation.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	ConnectPeerAssociation_DeviceId = ConnectPeerAssociation.AddMember("DeviceId", _DeviceId)
-
-	ConnectPeerAssociation_LinkId = ConnectPeerAssociation.AddMember("LinkId", _LinkId)
-
-	ConnectPeerAssociation_State = ConnectPeerAssociation.AddMember("State", ConnectPeerAssociationState)
-
-	_ConnectPeerAssociationList_member = _ConnectPeerAssociationList.AddMember("member", ConnectPeerAssociation)
-
-	_ConnectPeerIdList_member = _ConnectPeerIdList.AddMember("member", _ConnectPeerId)
-
-	ConnectPeerSummary_CoreNetworkId = ConnectPeerSummary.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	ConnectPeerSummary_ConnectAttachmentId = ConnectPeerSummary.AddMember("ConnectAttachmentId", _AttachmentId)
-
-	ConnectPeerSummary_ConnectPeerId = ConnectPeerSummary.AddMember("ConnectPeerId", _ConnectPeerId)
-
-	ConnectPeerSummary_EdgeLocation = ConnectPeerSummary.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	ConnectPeerSummary_ConnectPeerState = ConnectPeerSummary.AddMember("ConnectPeerState", ConnectPeerState)
-
-	ConnectPeerSummary_CreatedAt = ConnectPeerSummary.AddMember("CreatedAt", _DateTime)
-
-	ConnectPeerSummary_Tags = ConnectPeerSummary.AddMember("Tags", _TagList)
-
-	ConnectPeerSummary_SubnetArn = ConnectPeerSummary.AddMember("SubnetArn", _SubnetArn)
-
-	_ConnectPeerSummaryList_member = _ConnectPeerSummaryList.AddMember("member", ConnectPeerSummary)
-
-	CoreNetworkState_CREATING = CoreNetworkState.AddMember("CREATING", smithyprelude.Unit)
-
-	CoreNetworkState_UPDATING = CoreNetworkState.AddMember("UPDATING", smithyprelude.Unit)
-
-	CoreNetworkState_AVAILABLE = CoreNetworkState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	CoreNetworkState_DELETING = CoreNetworkState.AddMember("DELETING", smithyprelude.Unit)
-
-	CoreNetworkSegment_Name = CoreNetworkSegment.AddMember("Name", _ConstrainedString)
-
-	CoreNetworkSegment_EdgeLocations = CoreNetworkSegment.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	CoreNetworkSegment_SharedSegments = CoreNetworkSegment.AddMember("SharedSegments", _ConstrainedStringList)
-
-	_CoreNetworkSegmentList_member = _CoreNetworkSegmentList.AddMember("member", CoreNetworkSegment)
-
-	ServiceInsertionSegments_SendVia = ServiceInsertionSegments.AddMember("SendVia", _ConstrainedStringList)
-
-	ServiceInsertionSegments_SendTo = ServiceInsertionSegments.AddMember("SendTo", _ConstrainedStringList)
-
-	CoreNetworkNetworkFunctionGroup_Name = CoreNetworkNetworkFunctionGroup.AddMember("Name", _ConstrainedString)
-
-	CoreNetworkNetworkFunctionGroup_EdgeLocations = CoreNetworkNetworkFunctionGroup.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	CoreNetworkNetworkFunctionGroup_Segments = CoreNetworkNetworkFunctionGroup.AddMember("Segments", ServiceInsertionSegments)
-
-	_CoreNetworkNetworkFunctionGroupList_member = _CoreNetworkNetworkFunctionGroupList.AddMember("member", CoreNetworkNetworkFunctionGroup)
-
-	CoreNetworkEdge_EdgeLocation = CoreNetworkEdge.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkEdge_Asn = CoreNetworkEdge.AddMember("Asn", _Long)
-
-	CoreNetworkEdge_InsideCidrBlocks = CoreNetworkEdge.AddMember("InsideCidrBlocks", _ConstrainedStringList)
-
-	_CoreNetworkEdgeList_member = _CoreNetworkEdgeList.AddMember("member", CoreNetworkEdge)
-
-	CoreNetwork_GlobalNetworkId = CoreNetwork.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	CoreNetwork_CoreNetworkId = CoreNetwork.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetwork_CoreNetworkArn = CoreNetwork.AddMember("CoreNetworkArn", _CoreNetworkArn)
-
-	CoreNetwork_Description = CoreNetwork.AddMember("Description", _ConstrainedString)
-
-	CoreNetwork_CreatedAt = CoreNetwork.AddMember("CreatedAt", _DateTime)
-
-	CoreNetwork_State = CoreNetwork.AddMember("State", CoreNetworkState)
-
-	CoreNetwork_Segments = CoreNetwork.AddMember("Segments", _CoreNetworkSegmentList)
-
-	CoreNetwork_NetworkFunctionGroups = CoreNetwork.AddMember("NetworkFunctionGroups", _CoreNetworkNetworkFunctionGroupList)
-
-	CoreNetwork_Edges = CoreNetwork.AddMember("Edges", _CoreNetworkEdgeList)
-
-	CoreNetwork_Tags = CoreNetwork.AddMember("Tags", _TagList)
-
-	SegmentActionServiceInsertion_SEND_VIA = SegmentActionServiceInsertion.AddMember("SEND_VIA", smithyprelude.Unit)
-
-	SegmentActionServiceInsertion_SEND_TO = SegmentActionServiceInsertion.AddMember("SEND_TO", smithyprelude.Unit)
-
-	SendViaMode_DUAL_HOP = SendViaMode.AddMember("DUAL_HOP", smithyprelude.Unit)
-
-	SendViaMode_SINGLE_HOP = SendViaMode.AddMember("SINGLE_HOP", smithyprelude.Unit)
-
-	_WhenSentToSegmentsList_member = _WhenSentToSegmentsList.AddMember("member", _ConstrainedString)
-
-	WhenSentTo_WhenSentToSegmentsList = WhenSentTo.AddMember("WhenSentToSegmentsList", _WhenSentToSegmentsList)
-
-	NetworkFunctionGroup_Name = NetworkFunctionGroup.AddMember("Name", _ConstrainedString)
-
-	_NetworkFunctionGroupList_member = _NetworkFunctionGroupList.AddMember("member", NetworkFunctionGroup)
-
-	_EdgeSet_member = _EdgeSet.AddMember("member", _ConstrainedString)
-
-	_EdgeSetList_member = _EdgeSetList.AddMember("member", _EdgeSet)
-
-	EdgeOverride_EdgeSets = EdgeOverride.AddMember("EdgeSets", _EdgeSetList)
-
-	EdgeOverride_UseEdge = EdgeOverride.AddMember("UseEdge", _ConstrainedString)
-
-	_WithEdgeOverridesList_member = _WithEdgeOverridesList.AddMember("member", EdgeOverride)
-
-	Via_NetworkFunctionGroups = Via.AddMember("NetworkFunctionGroups", _NetworkFunctionGroupList)
-
-	Via_WithEdgeOverrides = Via.AddMember("WithEdgeOverrides", _WithEdgeOverridesList)
-
-	ServiceInsertionAction_Action = ServiceInsertionAction.AddMember("Action", SegmentActionServiceInsertion)
-
-	ServiceInsertionAction_Mode = ServiceInsertionAction.AddMember("Mode", SendViaMode)
-
-	ServiceInsertionAction_WhenSentTo = ServiceInsertionAction.AddMember("WhenSentTo", WhenSentTo)
-
-	ServiceInsertionAction_Via = ServiceInsertionAction.AddMember("Via", Via)
-
-	_ServiceInsertionActionList_member = _ServiceInsertionActionList.AddMember("member", ServiceInsertionAction)
-
-	RoutingPolicyDirection_INBOUND = RoutingPolicyDirection.AddMember("INBOUND", smithyprelude.Unit)
-
-	RoutingPolicyDirection_OUTBOUND = RoutingPolicyDirection.AddMember("OUTBOUND", smithyprelude.Unit)
-
-	RoutingPolicyAssociationDetail_RoutingPolicyNames = RoutingPolicyAssociationDetail.AddMember("RoutingPolicyNames", _ConstrainedStringList)
-
-	RoutingPolicyAssociationDetail_SharedSegments = RoutingPolicyAssociationDetail.AddMember("SharedSegments", _ConstrainedStringList)
-
-	_RoutingPolicyAssociationDetailsList_member = _RoutingPolicyAssociationDetailsList.AddMember("member", RoutingPolicyAssociationDetail)
-
-	CoreNetworkChangeValues_SegmentName = CoreNetworkChangeValues.AddMember("SegmentName", _ConstrainedString)
-
-	CoreNetworkChangeValues_NetworkFunctionGroupName = CoreNetworkChangeValues.AddMember("NetworkFunctionGroupName", _ConstrainedString)
-
-	CoreNetworkChangeValues_EdgeLocations = CoreNetworkChangeValues.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	CoreNetworkChangeValues_Asn = CoreNetworkChangeValues.AddMember("Asn", _Long)
-
-	CoreNetworkChangeValues_Cidr = CoreNetworkChangeValues.AddMember("Cidr", _ConstrainedString)
-
-	CoreNetworkChangeValues_DestinationIdentifier = CoreNetworkChangeValues.AddMember("DestinationIdentifier", _ConstrainedString)
-
-	CoreNetworkChangeValues_InsideCidrBlocks = CoreNetworkChangeValues.AddMember("InsideCidrBlocks", _ConstrainedStringList)
-
-	CoreNetworkChangeValues_SharedSegments = CoreNetworkChangeValues.AddMember("SharedSegments", _ConstrainedStringList)
-
-	CoreNetworkChangeValues_ServiceInsertionActions = CoreNetworkChangeValues.AddMember("ServiceInsertionActions", _ServiceInsertionActionList)
-
-	CoreNetworkChangeValues_VpnEcmpSupport = CoreNetworkChangeValues.AddMember("VpnEcmpSupport", _Boolean)
-
-	CoreNetworkChangeValues_DnsSupport = CoreNetworkChangeValues.AddMember("DnsSupport", _Boolean)
-
-	CoreNetworkChangeValues_SecurityGroupReferencingSupport = CoreNetworkChangeValues.AddMember("SecurityGroupReferencingSupport", _Boolean)
-
-	CoreNetworkChangeValues_RoutingPolicyDirection = CoreNetworkChangeValues.AddMember("RoutingPolicyDirection", RoutingPolicyDirection)
-
-	CoreNetworkChangeValues_RoutingPolicy = CoreNetworkChangeValues.AddMember("RoutingPolicy", _CoreNetworkPolicyDocument)
-
-	CoreNetworkChangeValues_PeerEdgeLocations = CoreNetworkChangeValues.AddMember("PeerEdgeLocations", _ExternalRegionCodeList)
-
-	CoreNetworkChangeValues_AttachmentId = CoreNetworkChangeValues.AddMember("AttachmentId", _ConstrainedString)
-
-	CoreNetworkChangeValues_RoutingPolicyAssociationDetails = CoreNetworkChangeValues.AddMember("RoutingPolicyAssociationDetails", _RoutingPolicyAssociationDetailsList)
-
-	CoreNetworkChange_Type = CoreNetworkChange.AddMember("Type", ChangeType)
-
-	CoreNetworkChange_Action = CoreNetworkChange.AddMember("Action", ChangeAction)
-
-	CoreNetworkChange_Identifier = CoreNetworkChange.AddMember("Identifier", _ConstrainedString)
-
-	CoreNetworkChange_PreviousValues = CoreNetworkChange.AddMember("PreviousValues", CoreNetworkChangeValues)
-
-	CoreNetworkChange_NewValues = CoreNetworkChange.AddMember("NewValues", CoreNetworkChangeValues)
-
-	CoreNetworkChange_IdentifierPath = CoreNetworkChange.AddMember("IdentifierPath", _ConstrainedString)
-
-	CoreNetworkChangeEventValues_EdgeLocation = CoreNetworkChangeEventValues.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkChangeEventValues_PeerEdgeLocation = CoreNetworkChangeEventValues.AddMember("PeerEdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkChangeEventValues_RoutingPolicyDirection = CoreNetworkChangeEventValues.AddMember("RoutingPolicyDirection", RoutingPolicyDirection)
-
-	CoreNetworkChangeEventValues_SegmentName = CoreNetworkChangeEventValues.AddMember("SegmentName", _ConstrainedString)
-
-	CoreNetworkChangeEventValues_NetworkFunctionGroupName = CoreNetworkChangeEventValues.AddMember("NetworkFunctionGroupName", _ConstrainedString)
-
-	CoreNetworkChangeEventValues_AttachmentId = CoreNetworkChangeEventValues.AddMember("AttachmentId", _AttachmentId)
-
-	CoreNetworkChangeEventValues_Cidr = CoreNetworkChangeEventValues.AddMember("Cidr", _ConstrainedString)
-
-	CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails = CoreNetworkChangeEventValues.AddMember("RoutingPolicyAssociationDetails", _RoutingPolicyAssociationDetailsList)
-
-	CoreNetworkChangeEvent_Type = CoreNetworkChangeEvent.AddMember("Type", ChangeType)
-
-	CoreNetworkChangeEvent_Action = CoreNetworkChangeEvent.AddMember("Action", ChangeAction)
-
-	CoreNetworkChangeEvent_IdentifierPath = CoreNetworkChangeEvent.AddMember("IdentifierPath", _ConstrainedString)
-
-	CoreNetworkChangeEvent_EventTime = CoreNetworkChangeEvent.AddMember("EventTime", _DateTime)
-
-	CoreNetworkChangeEvent_Status = CoreNetworkChangeEvent.AddMember("Status", ChangeStatus)
-
-	CoreNetworkChangeEvent_Values = CoreNetworkChangeEvent.AddMember("Values", CoreNetworkChangeEventValues)
-
-	_CoreNetworkChangeEventList_member = _CoreNetworkChangeEventList.AddMember("member", CoreNetworkChangeEvent)
-
-	_CoreNetworkChangeList_member = _CoreNetworkChangeList.AddMember("member", CoreNetworkChange)
-
-	CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId = CoreNetworkNetworkFunctionGroupIdentifier.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName = CoreNetworkNetworkFunctionGroupIdentifier.AddMember("NetworkFunctionGroupName", _ConstrainedString)
-
-	CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation = CoreNetworkNetworkFunctionGroupIdentifier.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkPolicyAlias_LIVE = CoreNetworkPolicyAlias.AddMember("LIVE", smithyprelude.Unit)
-
-	CoreNetworkPolicyAlias_LATEST = CoreNetworkPolicyAlias.AddMember("LATEST", smithyprelude.Unit)
-
-	CoreNetworkPolicyError_ErrorCode = CoreNetworkPolicyError.AddMember("ErrorCode", _ServerSideString)
-
-	CoreNetworkPolicyError_Message = CoreNetworkPolicyError.AddMember("Message", _ServerSideString)
-
-	CoreNetworkPolicyError_Path = CoreNetworkPolicyError.AddMember("Path", _ServerSideString)
-
-	_CoreNetworkPolicyErrorList_member = _CoreNetworkPolicyErrorList.AddMember("member", CoreNetworkPolicyError)
-
-	CoreNetworkPolicy_CoreNetworkId = CoreNetworkPolicy.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetworkPolicy_PolicyVersionId = CoreNetworkPolicy.AddMember("PolicyVersionId", _Integer)
-
-	CoreNetworkPolicy_Alias = CoreNetworkPolicy.AddMember("Alias", CoreNetworkPolicyAlias)
-
-	CoreNetworkPolicy_Description = CoreNetworkPolicy.AddMember("Description", _ConstrainedString)
-
-	CoreNetworkPolicy_CreatedAt = CoreNetworkPolicy.AddMember("CreatedAt", _DateTime)
-
-	CoreNetworkPolicy_ChangeSetState = CoreNetworkPolicy.AddMember("ChangeSetState", ChangeSetState)
-
-	CoreNetworkPolicy_PolicyErrors = CoreNetworkPolicy.AddMember("PolicyErrors", _CoreNetworkPolicyErrorList)
-
-	CoreNetworkPolicy_PolicyDocument = CoreNetworkPolicy.AddMember("PolicyDocument", _SynthesizedJsonCoreNetworkPolicyDocument)
-
-	CoreNetworkPolicyException_Message = CoreNetworkPolicyException.AddMember("Message", _ServerSideString)
-
-	CoreNetworkPolicyException_Errors = CoreNetworkPolicyException.AddMember("Errors", _CoreNetworkPolicyErrorList)
-
-	CoreNetworkPolicyVersion_CoreNetworkId = CoreNetworkPolicyVersion.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetworkPolicyVersion_PolicyVersionId = CoreNetworkPolicyVersion.AddMember("PolicyVersionId", _Integer)
-
-	CoreNetworkPolicyVersion_Alias = CoreNetworkPolicyVersion.AddMember("Alias", CoreNetworkPolicyAlias)
-
-	CoreNetworkPolicyVersion_Description = CoreNetworkPolicyVersion.AddMember("Description", _ConstrainedString)
-
-	CoreNetworkPolicyVersion_CreatedAt = CoreNetworkPolicyVersion.AddMember("CreatedAt", _DateTime)
-
-	CoreNetworkPolicyVersion_ChangeSetState = CoreNetworkPolicyVersion.AddMember("ChangeSetState", ChangeSetState)
-
-	_CoreNetworkPolicyVersionList_member = _CoreNetworkPolicyVersionList.AddMember("member", CoreNetworkPolicyVersion)
-
-	RoutingInformationNextHop_IpAddress = RoutingInformationNextHop.AddMember("IpAddress", _IPAddress)
-
-	RoutingInformationNextHop_CoreNetworkAttachmentId = RoutingInformationNextHop.AddMember("CoreNetworkAttachmentId", _ConstrainedString)
-
-	RoutingInformationNextHop_ResourceId = RoutingInformationNextHop.AddMember("ResourceId", _ConstrainedString)
-
-	RoutingInformationNextHop_ResourceType = RoutingInformationNextHop.AddMember("ResourceType", _ConstrainedString)
-
-	RoutingInformationNextHop_SegmentName = RoutingInformationNextHop.AddMember("SegmentName", _ConstrainedString)
-
-	RoutingInformationNextHop_EdgeLocation = RoutingInformationNextHop.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkRoutingInformation_Prefix = CoreNetworkRoutingInformation.AddMember("Prefix", _ConstrainedString)
-
-	CoreNetworkRoutingInformation_NextHop = CoreNetworkRoutingInformation.AddMember("NextHop", RoutingInformationNextHop)
-
-	CoreNetworkRoutingInformation_LocalPreference = CoreNetworkRoutingInformation.AddMember("LocalPreference", _ConstrainedString)
-
-	CoreNetworkRoutingInformation_Med = CoreNetworkRoutingInformation.AddMember("Med", _ConstrainedString)
-
-	CoreNetworkRoutingInformation_AsPath = CoreNetworkRoutingInformation.AddMember("AsPath", _ConstrainedStringList)
-
-	CoreNetworkRoutingInformation_Communities = CoreNetworkRoutingInformation.AddMember("Communities", _ConstrainedStringList)
-
-	_CoreNetworkRoutingInformationList_member = _CoreNetworkRoutingInformationList.AddMember("member", CoreNetworkRoutingInformation)
-
-	CoreNetworkSegmentEdgeIdentifier_CoreNetworkId = CoreNetworkSegmentEdgeIdentifier.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetworkSegmentEdgeIdentifier_SegmentName = CoreNetworkSegmentEdgeIdentifier.AddMember("SegmentName", _ConstrainedString)
-
-	CoreNetworkSegmentEdgeIdentifier_EdgeLocation = CoreNetworkSegmentEdgeIdentifier.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CoreNetworkSummary_CoreNetworkId = CoreNetworkSummary.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CoreNetworkSummary_CoreNetworkArn = CoreNetworkSummary.AddMember("CoreNetworkArn", _CoreNetworkArn)
-
-	CoreNetworkSummary_GlobalNetworkId = CoreNetworkSummary.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	CoreNetworkSummary_OwnerAccountId = CoreNetworkSummary.AddMember("OwnerAccountId", _AWSAccountId)
-
-	CoreNetworkSummary_State = CoreNetworkSummary.AddMember("State", CoreNetworkState)
-
-	CoreNetworkSummary_Description = CoreNetworkSummary.AddMember("Description", _ConstrainedString)
-
-	CoreNetworkSummary_Tags = CoreNetworkSummary.AddMember("Tags", _TagList)
-
-	_CoreNetworkSummaryList_member = _CoreNetworkSummaryList.AddMember("member", CoreNetworkSummary)
-
-	_CustomerGatewayArnList_member = _CustomerGatewayArnList.AddMember("member", _CustomerGatewayArn)
-
-	CustomerGatewayAssociationState_pending = CustomerGatewayAssociationState.AddMember("pending", smithyprelude.Unit)
-
-	CustomerGatewayAssociationState_available = CustomerGatewayAssociationState.AddMember("available", smithyprelude.Unit)
-
-	CustomerGatewayAssociationState_deleting = CustomerGatewayAssociationState.AddMember("deleting", smithyprelude.Unit)
-
-	CustomerGatewayAssociationState_deleted = CustomerGatewayAssociationState.AddMember("deleted", smithyprelude.Unit)
-
-	CustomerGatewayAssociation_CustomerGatewayArn = CustomerGatewayAssociation.AddMember("CustomerGatewayArn", _CustomerGatewayArn)
-
-	CustomerGatewayAssociation_GlobalNetworkId = CustomerGatewayAssociation.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	CustomerGatewayAssociation_DeviceId = CustomerGatewayAssociation.AddMember("DeviceId", _DeviceId)
-
-	CustomerGatewayAssociation_LinkId = CustomerGatewayAssociation.AddMember("LinkId", _LinkId)
-
-	CustomerGatewayAssociation_State = CustomerGatewayAssociation.AddMember("State", CustomerGatewayAssociationState)
-
-	_CustomerGatewayAssociationList_member = _CustomerGatewayAssociationList.AddMember("member", CustomerGatewayAssociation)
-
-	Location_Address = Location.AddMember("Address", _ConstrainedString)
-
-	Location_Latitude = Location.AddMember("Latitude", _ConstrainedString)
-
-	Location_Longitude = Location.AddMember("Longitude", _ConstrainedString)
-
-	DeviceState_pending = DeviceState.AddMember("pending", smithyprelude.Unit)
-
-	DeviceState_available = DeviceState.AddMember("available", smithyprelude.Unit)
-
-	DeviceState_deleting = DeviceState.AddMember("deleting", smithyprelude.Unit)
-
-	DeviceState_updating = DeviceState.AddMember("updating", smithyprelude.Unit)
-
-	Device_DeviceId = Device.AddMember("DeviceId", _DeviceId)
-
-	Device_DeviceArn = Device.AddMember("DeviceArn", _DeviceArn)
-
-	Device_GlobalNetworkId = Device.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	Device_AWSLocation = Device.AddMember("AWSLocation", AWSLocation)
-
-	Device_Description = Device.AddMember("Description", _ConstrainedString)
-
-	Device_Type = Device.AddMember("Type", _ConstrainedString)
-
-	Device_Vendor = Device.AddMember("Vendor", _ConstrainedString)
-
-	Device_Model = Device.AddMember("Model", _ConstrainedString)
-
-	Device_SerialNumber = Device.AddMember("SerialNumber", _ConstrainedString)
-
-	Device_Location = Device.AddMember("Location", Location)
-
-	Device_SiteId = Device.AddMember("SiteId", _SiteId)
-
-	Device_CreatedAt = Device.AddMember("CreatedAt", _DateTime)
-
-	Device_State = Device.AddMember("State", DeviceState)
-
-	Device_Tags = Device.AddMember("Tags", _TagList)
-
-	_DeviceIdList_member = _DeviceIdList.AddMember("member", _DeviceId)
-
-	_DeviceList_member = _DeviceList.AddMember("member", Device)
-
-	DirectConnectGatewayAttachment_Attachment = DirectConnectGatewayAttachment.AddMember("Attachment", Attachment)
-
-	DirectConnectGatewayAttachment_DirectConnectGatewayArn = DirectConnectGatewayAttachment.AddMember("DirectConnectGatewayArn", _DirectConnectGatewayArn)
-
-	_ExceptionContextMap_key = _ExceptionContextMap.AddMember("key", _ExceptionContextKey)
-
-	_ExceptionContextMap_value = _ExceptionContextMap.AddMember("value", _ExceptionContextValue)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	_FilterMap_key = _FilterMap.AddMember("key", _FilterName)
-
-	_FilterMap_value = _FilterMap.AddMember("value", _FilterValues)
-
-	GlobalNetworkState_pending = GlobalNetworkState.AddMember("pending", smithyprelude.Unit)
-
-	GlobalNetworkState_available = GlobalNetworkState.AddMember("available", smithyprelude.Unit)
-
-	GlobalNetworkState_deleting = GlobalNetworkState.AddMember("deleting", smithyprelude.Unit)
-
-	GlobalNetworkState_updating = GlobalNetworkState.AddMember("updating", smithyprelude.Unit)
-
-	GlobalNetwork_GlobalNetworkId = GlobalNetwork.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	GlobalNetwork_GlobalNetworkArn = GlobalNetwork.AddMember("GlobalNetworkArn", _GlobalNetworkArn)
-
-	GlobalNetwork_Description = GlobalNetwork.AddMember("Description", _ConstrainedString)
-
-	GlobalNetwork_CreatedAt = GlobalNetwork.AddMember("CreatedAt", _DateTime)
-
-	GlobalNetwork_State = GlobalNetwork.AddMember("State", GlobalNetworkState)
-
-	GlobalNetwork_Tags = GlobalNetwork.AddMember("Tags", _TagList)
-
-	_GlobalNetworkIdList_member = _GlobalNetworkIdList.AddMember("member", _GlobalNetworkId)
-
-	_GlobalNetworkList_member = _GlobalNetworkList.AddMember("member", GlobalNetwork)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ServerSideString)
-
-	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	LinkState_pending = LinkState.AddMember("pending", smithyprelude.Unit)
-
-	LinkState_available = LinkState.AddMember("available", smithyprelude.Unit)
-
-	LinkState_deleting = LinkState.AddMember("deleting", smithyprelude.Unit)
-
-	LinkState_updating = LinkState.AddMember("updating", smithyprelude.Unit)
-
-	Link_LinkId = Link.AddMember("LinkId", _LinkId)
-
-	Link_LinkArn = Link.AddMember("LinkArn", _LinkArn)
-
-	Link_GlobalNetworkId = Link.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	Link_SiteId = Link.AddMember("SiteId", _SiteId)
-
-	Link_Description = Link.AddMember("Description", _ConstrainedString)
-
-	Link_Type = Link.AddMember("Type", _ConstrainedString)
-
-	Link_Bandwidth = Link.AddMember("Bandwidth", Bandwidth)
-
-	Link_Provider = Link.AddMember("Provider", _ConstrainedString)
-
-	Link_CreatedAt = Link.AddMember("CreatedAt", _DateTime)
-
-	Link_State = Link.AddMember("State", LinkState)
-
-	Link_Tags = Link.AddMember("Tags", _TagList)
-
-	LinkAssociationState_pending = LinkAssociationState.AddMember("pending", smithyprelude.Unit)
-
-	LinkAssociationState_available = LinkAssociationState.AddMember("available", smithyprelude.Unit)
-
-	LinkAssociationState_deleting = LinkAssociationState.AddMember("deleting", smithyprelude.Unit)
-
-	LinkAssociationState_deleted = LinkAssociationState.AddMember("deleted", smithyprelude.Unit)
-
-	LinkAssociation_GlobalNetworkId = LinkAssociation.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	LinkAssociation_DeviceId = LinkAssociation.AddMember("DeviceId", _DeviceId)
-
-	LinkAssociation_LinkId = LinkAssociation.AddMember("LinkId", _LinkId)
-
-	LinkAssociation_LinkAssociationState = LinkAssociation.AddMember("LinkAssociationState", LinkAssociationState)
-
-	_LinkAssociationList_member = _LinkAssociationList.AddMember("member", LinkAssociation)
-
-	_LinkIdList_member = _LinkIdList.AddMember("member", _LinkId)
-
-	_LinkList_member = _LinkList.AddMember("member", Link)
-
-	_NetworkResourceMetadataMap_key = _NetworkResourceMetadataMap.AddMember("key", _ConstrainedString)
-
-	_NetworkResourceMetadataMap_value = _NetworkResourceMetadataMap.AddMember("value", _ConstrainedString)
-
-	NetworkResource_RegisteredGatewayArn = NetworkResource.AddMember("RegisteredGatewayArn", _ResourceArn)
-
-	NetworkResource_CoreNetworkId = NetworkResource.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	NetworkResource_AwsRegion = NetworkResource.AddMember("AwsRegion", _ExternalRegionCode)
-
-	NetworkResource_AccountId = NetworkResource.AddMember("AccountId", _AWSAccountId)
-
-	NetworkResource_ResourceType = NetworkResource.AddMember("ResourceType", _ConstrainedString)
-
-	NetworkResource_ResourceId = NetworkResource.AddMember("ResourceId", _ConstrainedString)
-
-	NetworkResource_ResourceArn = NetworkResource.AddMember("ResourceArn", _ResourceArn)
-
-	NetworkResource_Definition = NetworkResource.AddMember("Definition", _ConstrainedString)
-
-	NetworkResource_DefinitionTimestamp = NetworkResource.AddMember("DefinitionTimestamp", _DateTime)
-
-	NetworkResource_Tags = NetworkResource.AddMember("Tags", _TagList)
-
-	NetworkResource_Metadata = NetworkResource.AddMember("Metadata", _NetworkResourceMetadataMap)
-
-	NetworkResourceCount_ResourceType = NetworkResourceCount.AddMember("ResourceType", _ConstrainedString)
-
-	NetworkResourceCount_Count = NetworkResourceCount.AddMember("Count", _Integer)
-
-	_NetworkResourceCountList_member = _NetworkResourceCountList.AddMember("member", NetworkResourceCount)
-
-	_NetworkResourceList_member = _NetworkResourceList.AddMember("member", NetworkResource)
-
-	NetworkResourceSummary_RegisteredGatewayArn = NetworkResourceSummary.AddMember("RegisteredGatewayArn", _ResourceArn)
-
-	NetworkResourceSummary_ResourceArn = NetworkResourceSummary.AddMember("ResourceArn", _ResourceArn)
-
-	NetworkResourceSummary_ResourceType = NetworkResourceSummary.AddMember("ResourceType", _ConstrainedString)
-
-	NetworkResourceSummary_Definition = NetworkResourceSummary.AddMember("Definition", _ConstrainedString)
-
-	NetworkResourceSummary_NameTag = NetworkResourceSummary.AddMember("NameTag", _ConstrainedString)
-
-	NetworkResourceSummary_IsMiddlebox = NetworkResourceSummary.AddMember("IsMiddlebox", _Boolean)
-
-	NetworkRouteDestination_CoreNetworkAttachmentId = NetworkRouteDestination.AddMember("CoreNetworkAttachmentId", _AttachmentId)
-
-	NetworkRouteDestination_TransitGatewayAttachmentId = NetworkRouteDestination.AddMember("TransitGatewayAttachmentId", _TransitGatewayAttachmentId)
-
-	NetworkRouteDestination_SegmentName = NetworkRouteDestination.AddMember("SegmentName", _ConstrainedString)
-
-	NetworkRouteDestination_NetworkFunctionGroupName = NetworkRouteDestination.AddMember("NetworkFunctionGroupName", _ConstrainedString)
-
-	NetworkRouteDestination_EdgeLocation = NetworkRouteDestination.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	NetworkRouteDestination_ResourceType = NetworkRouteDestination.AddMember("ResourceType", _ConstrainedString)
-
-	NetworkRouteDestination_ResourceId = NetworkRouteDestination.AddMember("ResourceId", _ConstrainedString)
-
-	_NetworkRouteDestinationList_member = _NetworkRouteDestinationList.AddMember("member", NetworkRouteDestination)
-
-	RouteState_ACTIVE = RouteState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RouteState_BLACKHOLE = RouteState.AddMember("BLACKHOLE", smithyprelude.Unit)
-
-	RouteType_PROPAGATED = RouteType.AddMember("PROPAGATED", smithyprelude.Unit)
-
-	RouteType_STATIC = RouteType.AddMember("STATIC", smithyprelude.Unit)
-
-	NetworkRoute_DestinationCidrBlock = NetworkRoute.AddMember("DestinationCidrBlock", _ConstrainedString)
-
-	NetworkRoute_Destinations = NetworkRoute.AddMember("Destinations", _NetworkRouteDestinationList)
-
-	NetworkRoute_PrefixListId = NetworkRoute.AddMember("PrefixListId", _ConstrainedString)
-
-	NetworkRoute_State = NetworkRoute.AddMember("State", RouteState)
-
-	NetworkRoute_Type = NetworkRoute.AddMember("Type", RouteType)
-
-	_NetworkRouteList_member = _NetworkRouteList.AddMember("member", NetworkRoute)
-
-	NetworkTelemetry_RegisteredGatewayArn = NetworkTelemetry.AddMember("RegisteredGatewayArn", _ResourceArn)
-
-	NetworkTelemetry_CoreNetworkId = NetworkTelemetry.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	NetworkTelemetry_AwsRegion = NetworkTelemetry.AddMember("AwsRegion", _ExternalRegionCode)
-
-	NetworkTelemetry_AccountId = NetworkTelemetry.AddMember("AccountId", _AWSAccountId)
-
-	NetworkTelemetry_ResourceType = NetworkTelemetry.AddMember("ResourceType", _ConstrainedString)
-
-	NetworkTelemetry_ResourceId = NetworkTelemetry.AddMember("ResourceId", _ConstrainedString)
-
-	NetworkTelemetry_ResourceArn = NetworkTelemetry.AddMember("ResourceArn", _ResourceArn)
-
-	NetworkTelemetry_Address = NetworkTelemetry.AddMember("Address", _ConstrainedString)
-
-	NetworkTelemetry_Health = NetworkTelemetry.AddMember("Health", ConnectionHealth)
-
-	_NetworkTelemetryList_member = _NetworkTelemetryList.AddMember("member", NetworkTelemetry)
-
-	OrganizationStatus_OrganizationId = OrganizationStatus.AddMember("OrganizationId", _OrganizationId)
-
-	OrganizationStatus_OrganizationAwsServiceAccessStatus = OrganizationStatus.AddMember("OrganizationAwsServiceAccessStatus", _OrganizationAwsServiceAccessStatus)
-
-	OrganizationStatus_SLRDeploymentStatus = OrganizationStatus.AddMember("SLRDeploymentStatus", _SLRDeploymentStatus)
-
-	OrganizationStatus_AccountStatusList = OrganizationStatus.AddMember("AccountStatusList", _AccountStatusList, &smithytraits.XMLName{Name: "OrganizationStatus"})
-
-	PathComponent_Sequence = PathComponent.AddMember("Sequence", _Integer)
-
-	PathComponent_Resource = PathComponent.AddMember("Resource", NetworkResourceSummary)
-
-	PathComponent_DestinationCidrBlock = PathComponent.AddMember("DestinationCidrBlock", _ConstrainedString)
-
-	_PathComponentList_member = _PathComponentList.AddMember("member", PathComponent)
-
-	PeeringType_TRANSIT_GATEWAY = PeeringType.AddMember("TRANSIT_GATEWAY", smithyprelude.Unit)
-
-	PeeringState_CREATING = PeeringState.AddMember("CREATING", smithyprelude.Unit)
-
-	PeeringState_FAILED = PeeringState.AddMember("FAILED", smithyprelude.Unit)
-
-	PeeringState_AVAILABLE = PeeringState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	PeeringState_DELETING = PeeringState.AddMember("DELETING", smithyprelude.Unit)
-
-	PeeringErrorCode_TRANSIT_GATEWAY_NOT_FOUND = PeeringErrorCode.AddMember("TRANSIT_GATEWAY_NOT_FOUND", smithyprelude.Unit)
-
-	PeeringErrorCode_TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED = PeeringErrorCode.AddMember("TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	PeeringErrorCode_MISSING_REQUIRED_PERMISSIONS = PeeringErrorCode.AddMember("MISSING_REQUIRED_PERMISSIONS", smithyprelude.Unit)
-
-	PeeringErrorCode_INTERNAL_ERROR = PeeringErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	PeeringErrorCode_EDGE_LOCATION_PEER_DUPLICATE = PeeringErrorCode.AddMember("EDGE_LOCATION_PEER_DUPLICATE", smithyprelude.Unit)
-
-	PeeringErrorCode_INVALID_TRANSIT_GATEWAY_STATE = PeeringErrorCode.AddMember("INVALID_TRANSIT_GATEWAY_STATE", smithyprelude.Unit)
-
-	PermissionsErrorContext_MissingPermission = PermissionsErrorContext.AddMember("MissingPermission", _ServerSideString)
-
-	PeeringError_Code = PeeringError.AddMember("Code", PeeringErrorCode)
-
-	PeeringError_Message = PeeringError.AddMember("Message", _ServerSideString)
-
-	PeeringError_ResourceArn = PeeringError.AddMember("ResourceArn", _ResourceArn)
-
-	PeeringError_RequestId = PeeringError.AddMember("RequestId", _ServerSideString)
-
-	PeeringError_MissingPermissionsContext = PeeringError.AddMember("MissingPermissionsContext", PermissionsErrorContext)
-
-	_PeeringErrorList_member = _PeeringErrorList.AddMember("member", PeeringError)
-
-	Peering_CoreNetworkId = Peering.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	Peering_CoreNetworkArn = Peering.AddMember("CoreNetworkArn", _CoreNetworkArn)
-
-	Peering_PeeringId = Peering.AddMember("PeeringId", _PeeringId)
-
-	Peering_OwnerAccountId = Peering.AddMember("OwnerAccountId", _AWSAccountId)
-
-	Peering_PeeringType = Peering.AddMember("PeeringType", PeeringType)
-
-	Peering_State = Peering.AddMember("State", PeeringState)
-
-	Peering_EdgeLocation = Peering.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	Peering_ResourceArn = Peering.AddMember("ResourceArn", _ResourceArn)
-
-	Peering_Tags = Peering.AddMember("Tags", _TagList)
-
-	Peering_CreatedAt = Peering.AddMember("CreatedAt", _DateTime)
-
-	Peering_LastModificationErrors = Peering.AddMember("LastModificationErrors", _PeeringErrorList)
-
-	_PeeringList_member = _PeeringList.AddMember("member", Peering)
-
-	PrefixListAssociation_CoreNetworkId = PrefixListAssociation.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	PrefixListAssociation_PrefixListArn = PrefixListAssociation.AddMember("PrefixListArn", _PrefixListArn)
-
-	PrefixListAssociation_PrefixListAlias = PrefixListAssociation.AddMember("PrefixListAlias", _ConstrainedString)
-
-	_PrefixListAssociationList_member = _PrefixListAssociationList.AddMember("member", PrefixListAssociation)
-
-	_ReasonContextMap_key = _ReasonContextMap.AddMember("key", _ReasonContextKey)
-
-	_ReasonContextMap_value = _ReasonContextMap.AddMember("value", _ReasonContextValue)
-
-	Relationship_From = Relationship.AddMember("From", _ConstrainedString)
-
-	Relationship_To = Relationship.AddMember("To", _ConstrainedString)
-
-	_RelationshipList_member = _RelationshipList.AddMember("member", Relationship)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ServerSideString)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _ServerSideString)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ServerSideString)
-
-	ResourceNotFoundException_Context = ResourceNotFoundException.AddMember("Context", _ExceptionContextMap)
-
-	RouteAnalysisStatus_running = RouteAnalysisStatus.AddMember("running", smithyprelude.Unit)
-
-	RouteAnalysisStatus_completed = RouteAnalysisStatus.AddMember("completed", smithyprelude.Unit)
-
-	RouteAnalysisStatus_failed = RouteAnalysisStatus.AddMember("failed", smithyprelude.Unit)
-
-	RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn = RouteAnalysisEndpointOptions.AddMember("TransitGatewayAttachmentArn", _TransitGatewayAttachmentArn)
-
-	RouteAnalysisEndpointOptions_TransitGatewayArn = RouteAnalysisEndpointOptions.AddMember("TransitGatewayArn", _TransitGatewayArn)
-
-	RouteAnalysisEndpointOptions_IpAddress = RouteAnalysisEndpointOptions.AddMember("IpAddress", _IPAddress)
-
-	RouteAnalysisCompletionResultCode_CONNECTED = RouteAnalysisCompletionResultCode.AddMember("CONNECTED", smithyprelude.Unit)
-
-	RouteAnalysisCompletionResultCode_NOT_CONNECTED = RouteAnalysisCompletionResultCode.AddMember("NOT_CONNECTED", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_FOUND = RouteAnalysisCompletionReasonCode.AddMember("TRANSIT_GATEWAY_ATTACHMENT_NOT_FOUND", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_IN_TRANSIT_GATEWAY = RouteAnalysisCompletionReasonCode.AddMember("TRANSIT_GATEWAY_ATTACHMENT_NOT_IN_TRANSIT_GATEWAY", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_CYCLIC_PATH_DETECTED = RouteAnalysisCompletionReasonCode.AddMember("CYCLIC_PATH_DETECTED", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_STABLE_ROUTE_TABLE_NOT_FOUND = RouteAnalysisCompletionReasonCode.AddMember("TRANSIT_GATEWAY_ATTACHMENT_STABLE_ROUTE_TABLE_NOT_FOUND", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_ROUTE_NOT_FOUND = RouteAnalysisCompletionReasonCode.AddMember("ROUTE_NOT_FOUND", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND = RouteAnalysisCompletionReasonCode.AddMember("BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_INACTIVE_ROUTE_FOR_DESTINATION_FOUND = RouteAnalysisCompletionReasonCode.AddMember("INACTIVE_ROUTE_FOR_DESTINATION_FOUND", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT = RouteAnalysisCompletionReasonCode.AddMember("TRANSIT_GATEWAY_ATTACHMENT", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_MAX_HOPS_EXCEEDED = RouteAnalysisCompletionReasonCode.AddMember("MAX_HOPS_EXCEEDED", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_POSSIBLE_MIDDLEBOX = RouteAnalysisCompletionReasonCode.AddMember("POSSIBLE_MIDDLEBOX", smithyprelude.Unit)
-
-	RouteAnalysisCompletionReasonCode_NO_DESTINATION_ARN_PROVIDED = RouteAnalysisCompletionReasonCode.AddMember("NO_DESTINATION_ARN_PROVIDED", smithyprelude.Unit)
-
-	RouteAnalysisCompletion_ResultCode = RouteAnalysisCompletion.AddMember("ResultCode", RouteAnalysisCompletionResultCode)
-
-	RouteAnalysisCompletion_ReasonCode = RouteAnalysisCompletion.AddMember("ReasonCode", RouteAnalysisCompletionReasonCode)
-
-	RouteAnalysisCompletion_ReasonContext = RouteAnalysisCompletion.AddMember("ReasonContext", _ReasonContextMap)
-
-	RouteAnalysisPath_CompletionStatus = RouteAnalysisPath.AddMember("CompletionStatus", RouteAnalysisCompletion)
-
-	RouteAnalysisPath_Path = RouteAnalysisPath.AddMember("Path", _PathComponentList)
-
-	RouteAnalysis_GlobalNetworkId = RouteAnalysis.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	RouteAnalysis_OwnerAccountId = RouteAnalysis.AddMember("OwnerAccountId", _AWSAccountId)
-
-	RouteAnalysis_RouteAnalysisId = RouteAnalysis.AddMember("RouteAnalysisId", _ConstrainedString)
-
-	RouteAnalysis_StartTimestamp = RouteAnalysis.AddMember("StartTimestamp", _DateTime)
-
-	RouteAnalysis_Status = RouteAnalysis.AddMember("Status", RouteAnalysisStatus)
-
-	RouteAnalysis_Source = RouteAnalysis.AddMember("Source", RouteAnalysisEndpointOptions)
-
-	RouteAnalysis_Destination = RouteAnalysis.AddMember("Destination", RouteAnalysisEndpointOptions)
-
-	RouteAnalysis_IncludeReturnPath = RouteAnalysis.AddMember("IncludeReturnPath", _Boolean)
-
-	RouteAnalysis_UseMiddleboxes = RouteAnalysis.AddMember("UseMiddleboxes", _Boolean)
-
-	RouteAnalysis_ForwardPath = RouteAnalysis.AddMember("ForwardPath", RouteAnalysisPath)
-
-	RouteAnalysis_ReturnPath = RouteAnalysis.AddMember("ReturnPath", RouteAnalysisPath)
-
-	RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn = RouteAnalysisEndpointOptionsSpecification.AddMember("TransitGatewayAttachmentArn", _TransitGatewayAttachmentArn)
-
-	RouteAnalysisEndpointOptionsSpecification_IpAddress = RouteAnalysisEndpointOptionsSpecification.AddMember("IpAddress", _IPAddress)
-
-	_RouteStateList_member = _RouteStateList.AddMember("member", RouteState)
-
-	RouteTableIdentifier_TransitGatewayRouteTableArn = RouteTableIdentifier.AddMember("TransitGatewayRouteTableArn", _TransitGatewayRouteTableArn)
-
-	RouteTableIdentifier_CoreNetworkSegmentEdge = RouteTableIdentifier.AddMember("CoreNetworkSegmentEdge", CoreNetworkSegmentEdgeIdentifier)
-
-	RouteTableIdentifier_CoreNetworkNetworkFunctionGroup = RouteTableIdentifier.AddMember("CoreNetworkNetworkFunctionGroup", CoreNetworkNetworkFunctionGroupIdentifier)
-
-	RouteTableType_TRANSIT_GATEWAY_ROUTE_TABLE = RouteTableType.AddMember("TRANSIT_GATEWAY_ROUTE_TABLE", smithyprelude.Unit)
-
-	RouteTableType_CORE_NETWORK_SEGMENT = RouteTableType.AddMember("CORE_NETWORK_SEGMENT", smithyprelude.Unit)
-
-	RouteTableType_NETWORK_FUNCTION_GROUP = RouteTableType.AddMember("NETWORK_FUNCTION_GROUP", smithyprelude.Unit)
-
-	_RouteTypeList_member = _RouteTypeList.AddMember("member", RouteType)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ServerSideString)
-
-	ServiceQuotaExceededException_ResourceId = ServiceQuotaExceededException.AddMember("ResourceId", _ServerSideString)
-
-	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", _ServerSideString)
-
-	ServiceQuotaExceededException_LimitCode = ServiceQuotaExceededException.AddMember("LimitCode", _ServerSideString)
-
-	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", _ServerSideString)
-
-	SiteState_pending = SiteState.AddMember("pending", smithyprelude.Unit)
-
-	SiteState_available = SiteState.AddMember("available", smithyprelude.Unit)
-
-	SiteState_deleting = SiteState.AddMember("deleting", smithyprelude.Unit)
-
-	SiteState_updating = SiteState.AddMember("updating", smithyprelude.Unit)
-
-	Site_SiteId = Site.AddMember("SiteId", _SiteId)
-
-	Site_SiteArn = Site.AddMember("SiteArn", _SiteArn)
-
-	Site_GlobalNetworkId = Site.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	Site_Description = Site.AddMember("Description", _ConstrainedString)
-
-	Site_Location = Site.AddMember("Location", Location)
-
-	Site_CreatedAt = Site.AddMember("CreatedAt", _DateTime)
-
-	Site_State = Site.AddMember("State", SiteState)
-
-	Site_Tags = Site.AddMember("Tags", _TagList)
-
-	_SiteIdList_member = _SiteIdList.AddMember("member", _SiteId)
-
-	_SiteList_member = _SiteList.AddMember("member", Site)
-
-	SiteToSiteVpnAttachment_Attachment = SiteToSiteVpnAttachment.AddMember("Attachment", Attachment)
-
-	SiteToSiteVpnAttachment_VpnConnectionArn = SiteToSiteVpnAttachment.AddMember("VpnConnectionArn", _VpnConnectionArn)
-
-	_SubnetArnList_member = _SubnetArnList.AddMember("member", _SubnetArn)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ServerSideString)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	_TransitGatewayArnList_member = _TransitGatewayArnList.AddMember("member", _TransitGatewayArn)
-
-	_TransitGatewayConnectPeerArnList_member = _TransitGatewayConnectPeerArnList.AddMember("member", _TransitGatewayConnectPeerArn)
-
-	TransitGatewayConnectPeerAssociationState_pending = TransitGatewayConnectPeerAssociationState.AddMember("pending", smithyprelude.Unit)
-
-	TransitGatewayConnectPeerAssociationState_available = TransitGatewayConnectPeerAssociationState.AddMember("available", smithyprelude.Unit)
-
-	TransitGatewayConnectPeerAssociationState_deleting = TransitGatewayConnectPeerAssociationState.AddMember("deleting", smithyprelude.Unit)
-
-	TransitGatewayConnectPeerAssociationState_deleted = TransitGatewayConnectPeerAssociationState.AddMember("deleted", smithyprelude.Unit)
-
-	TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn = TransitGatewayConnectPeerAssociation.AddMember("TransitGatewayConnectPeerArn", _TransitGatewayConnectPeerArn)
-
-	TransitGatewayConnectPeerAssociation_GlobalNetworkId = TransitGatewayConnectPeerAssociation.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	TransitGatewayConnectPeerAssociation_DeviceId = TransitGatewayConnectPeerAssociation.AddMember("DeviceId", _DeviceId)
-
-	TransitGatewayConnectPeerAssociation_LinkId = TransitGatewayConnectPeerAssociation.AddMember("LinkId", _LinkId)
-
-	TransitGatewayConnectPeerAssociation_State = TransitGatewayConnectPeerAssociation.AddMember("State", TransitGatewayConnectPeerAssociationState)
-
-	_TransitGatewayConnectPeerAssociationList_member = _TransitGatewayConnectPeerAssociationList.AddMember("member", TransitGatewayConnectPeerAssociation)
-
-	TransitGatewayPeering_Peering = TransitGatewayPeering.AddMember("Peering", Peering)
-
-	TransitGatewayPeering_TransitGatewayArn = TransitGatewayPeering.AddMember("TransitGatewayArn", _TransitGatewayArn)
-
-	TransitGatewayPeering_TransitGatewayPeeringAttachmentId = TransitGatewayPeering.AddMember("TransitGatewayPeeringAttachmentId", _TransitGatewayPeeringAttachmentId)
-
-	TransitGatewayRegistrationState_pending = TransitGatewayRegistrationState.AddMember("pending", smithyprelude.Unit)
-
-	TransitGatewayRegistrationState_available = TransitGatewayRegistrationState.AddMember("available", smithyprelude.Unit)
-
-	TransitGatewayRegistrationState_deleting = TransitGatewayRegistrationState.AddMember("deleting", smithyprelude.Unit)
-
-	TransitGatewayRegistrationState_deleted = TransitGatewayRegistrationState.AddMember("deleted", smithyprelude.Unit)
-
-	TransitGatewayRegistrationState_failed = TransitGatewayRegistrationState.AddMember("failed", smithyprelude.Unit)
-
-	TransitGatewayRegistrationStateReason_Code = TransitGatewayRegistrationStateReason.AddMember("Code", TransitGatewayRegistrationState)
-
-	TransitGatewayRegistrationStateReason_Message = TransitGatewayRegistrationStateReason.AddMember("Message", _ConstrainedString)
-
-	TransitGatewayRegistration_GlobalNetworkId = TransitGatewayRegistration.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	TransitGatewayRegistration_TransitGatewayArn = TransitGatewayRegistration.AddMember("TransitGatewayArn", _TransitGatewayArn)
-
-	TransitGatewayRegistration_State = TransitGatewayRegistration.AddMember("State", TransitGatewayRegistrationStateReason)
-
-	_TransitGatewayRegistrationList_member = _TransitGatewayRegistrationList.AddMember("member", TransitGatewayRegistration)
-
-	TransitGatewayRouteTableAttachment_Attachment = TransitGatewayRouteTableAttachment.AddMember("Attachment", Attachment)
-
-	TransitGatewayRouteTableAttachment_PeeringId = TransitGatewayRouteTableAttachment.AddMember("PeeringId", _PeeringId)
-
-	TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn = TransitGatewayRouteTableAttachment.AddMember("TransitGatewayRouteTableArn", _TransitGatewayRouteTableArn)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", _ServerSideString)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", _ServerSideString)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ServerSideString)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	ValidationException_Fields = ValidationException.AddMember("Fields", _ValidationExceptionFieldList)
-
-	VpcOptions_Ipv6Support = VpcOptions.AddMember("Ipv6Support", _Boolean)
-
-	VpcOptions_ApplianceModeSupport = VpcOptions.AddMember("ApplianceModeSupport", _Boolean)
-
-	VpcOptions_DnsSupport = VpcOptions.AddMember("DnsSupport", _Boolean)
-
-	VpcOptions_SecurityGroupReferencingSupport = VpcOptions.AddMember("SecurityGroupReferencingSupport", _Boolean)
-
-	VpcAttachment_Attachment = VpcAttachment.AddMember("Attachment", Attachment)
-
-	VpcAttachment_SubnetArns = VpcAttachment.AddMember("SubnetArns", _SubnetArnList)
-
-	VpcAttachment_Options = VpcAttachment.AddMember("Options", VpcOptions)
-
-	AcceptAttachmentRequest_AttachmentId = AcceptAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	AcceptAttachmentResponse_Attachment = AcceptAttachmentResponse.AddMember("Attachment", Attachment)
-
-	AssociateConnectPeerRequest_GlobalNetworkId = AssociateConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	AssociateConnectPeerRequest_ConnectPeerId = AssociateConnectPeerRequest.AddMember("ConnectPeerId", _ConnectPeerId)
-
-	AssociateConnectPeerRequest_DeviceId = AssociateConnectPeerRequest.AddMember("DeviceId", _DeviceId)
-
-	AssociateConnectPeerRequest_LinkId = AssociateConnectPeerRequest.AddMember("LinkId", _LinkId)
-
-	AssociateConnectPeerResponse_ConnectPeerAssociation = AssociateConnectPeerResponse.AddMember("ConnectPeerAssociation", ConnectPeerAssociation)
-
-	AssociateCustomerGatewayRequest_CustomerGatewayArn = AssociateCustomerGatewayRequest.AddMember("CustomerGatewayArn", _CustomerGatewayArn)
-
-	AssociateCustomerGatewayRequest_GlobalNetworkId = AssociateCustomerGatewayRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	AssociateCustomerGatewayRequest_DeviceId = AssociateCustomerGatewayRequest.AddMember("DeviceId", _DeviceId)
-
-	AssociateCustomerGatewayRequest_LinkId = AssociateCustomerGatewayRequest.AddMember("LinkId", _LinkId)
-
-	AssociateCustomerGatewayResponse_CustomerGatewayAssociation = AssociateCustomerGatewayResponse.AddMember("CustomerGatewayAssociation", CustomerGatewayAssociation)
-
-	AssociateLinkRequest_GlobalNetworkId = AssociateLinkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	AssociateLinkRequest_DeviceId = AssociateLinkRequest.AddMember("DeviceId", _DeviceId)
-
-	AssociateLinkRequest_LinkId = AssociateLinkRequest.AddMember("LinkId", _LinkId)
-
-	AssociateLinkResponse_LinkAssociation = AssociateLinkResponse.AddMember("LinkAssociation", LinkAssociation)
-
-	AssociateTransitGatewayConnectPeerRequest_GlobalNetworkId = AssociateTransitGatewayConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	AssociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn = AssociateTransitGatewayConnectPeerRequest.AddMember("TransitGatewayConnectPeerArn", _TransitGatewayConnectPeerArn)
-
-	AssociateTransitGatewayConnectPeerRequest_DeviceId = AssociateTransitGatewayConnectPeerRequest.AddMember("DeviceId", _DeviceId)
-
-	AssociateTransitGatewayConnectPeerRequest_LinkId = AssociateTransitGatewayConnectPeerRequest.AddMember("LinkId", _LinkId)
-
-	AssociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation = AssociateTransitGatewayConnectPeerResponse.AddMember("TransitGatewayConnectPeerAssociation", TransitGatewayConnectPeerAssociation)
-
-	CreateConnectAttachmentRequest_CoreNetworkId = CreateConnectAttachmentRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateConnectAttachmentRequest_EdgeLocation = CreateConnectAttachmentRequest.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	CreateConnectAttachmentRequest_TransportAttachmentId = CreateConnectAttachmentRequest.AddMember("TransportAttachmentId", _AttachmentId)
-
-	CreateConnectAttachmentRequest_RoutingPolicyLabel = CreateConnectAttachmentRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	CreateConnectAttachmentRequest_Options = CreateConnectAttachmentRequest.AddMember("Options", ConnectAttachmentOptions)
-
-	CreateConnectAttachmentRequest_Tags = CreateConnectAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateConnectAttachmentRequest_ClientToken = CreateConnectAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateConnectAttachmentResponse_ConnectAttachment = CreateConnectAttachmentResponse.AddMember("ConnectAttachment", ConnectAttachment)
-
-	CreateConnectionRequest_GlobalNetworkId = CreateConnectionRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	CreateConnectionRequest_DeviceId = CreateConnectionRequest.AddMember("DeviceId", _DeviceId)
-
-	CreateConnectionRequest_ConnectedDeviceId = CreateConnectionRequest.AddMember("ConnectedDeviceId", _DeviceId)
-
-	CreateConnectionRequest_LinkId = CreateConnectionRequest.AddMember("LinkId", _LinkId)
-
-	CreateConnectionRequest_ConnectedLinkId = CreateConnectionRequest.AddMember("ConnectedLinkId", _LinkId)
-
-	CreateConnectionRequest_Description = CreateConnectionRequest.AddMember("Description", _ConstrainedString)
-
-	CreateConnectionRequest_Tags = CreateConnectionRequest.AddMember("Tags", _TagList)
-
-	CreateConnectionResponse_Connection = CreateConnectionResponse.AddMember("Connection", Connection)
-
-	CreateConnectPeerRequest_ConnectAttachmentId = CreateConnectPeerRequest.AddMember("ConnectAttachmentId", _AttachmentId)
-
-	CreateConnectPeerRequest_CoreNetworkAddress = CreateConnectPeerRequest.AddMember("CoreNetworkAddress", _IPAddress)
-
-	CreateConnectPeerRequest_PeerAddress = CreateConnectPeerRequest.AddMember("PeerAddress", _IPAddress)
-
-	CreateConnectPeerRequest_BgpOptions = CreateConnectPeerRequest.AddMember("BgpOptions", BgpOptions)
-
-	CreateConnectPeerRequest_InsideCidrBlocks = CreateConnectPeerRequest.AddMember("InsideCidrBlocks", _ConstrainedStringList)
-
-	CreateConnectPeerRequest_Tags = CreateConnectPeerRequest.AddMember("Tags", _TagList)
-
-	CreateConnectPeerRequest_ClientToken = CreateConnectPeerRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateConnectPeerRequest_SubnetArn = CreateConnectPeerRequest.AddMember("SubnetArn", _SubnetArn)
-
-	CreateConnectPeerResponse_ConnectPeer = CreateConnectPeerResponse.AddMember("ConnectPeer", ConnectPeer)
-
-	CreateCoreNetworkRequest_GlobalNetworkId = CreateCoreNetworkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId)
-
-	CreateCoreNetworkRequest_Description = CreateCoreNetworkRequest.AddMember("Description", _ConstrainedString)
-
-	CreateCoreNetworkRequest_Tags = CreateCoreNetworkRequest.AddMember("Tags", _TagList)
-
-	CreateCoreNetworkRequest_PolicyDocument = CreateCoreNetworkRequest.AddMember("PolicyDocument", _CoreNetworkPolicyDocument)
-
-	CreateCoreNetworkRequest_ClientToken = CreateCoreNetworkRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateCoreNetworkResponse_CoreNetwork = CreateCoreNetworkResponse.AddMember("CoreNetwork", CoreNetwork)
-
-	CreateCoreNetworkPrefixListAssociationRequest_CoreNetworkId = CreateCoreNetworkPrefixListAssociationRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateCoreNetworkPrefixListAssociationRequest_PrefixListArn = CreateCoreNetworkPrefixListAssociationRequest.AddMember("PrefixListArn", _PrefixListArn)
-
-	CreateCoreNetworkPrefixListAssociationRequest_PrefixListAlias = CreateCoreNetworkPrefixListAssociationRequest.AddMember("PrefixListAlias", _ConstrainedString)
-
-	CreateCoreNetworkPrefixListAssociationRequest_ClientToken = CreateCoreNetworkPrefixListAssociationRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateCoreNetworkPrefixListAssociationResponse_CoreNetworkId = CreateCoreNetworkPrefixListAssociationResponse.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateCoreNetworkPrefixListAssociationResponse_PrefixListArn = CreateCoreNetworkPrefixListAssociationResponse.AddMember("PrefixListArn", _PrefixListArn)
-
-	CreateCoreNetworkPrefixListAssociationResponse_PrefixListAlias = CreateCoreNetworkPrefixListAssociationResponse.AddMember("PrefixListAlias", _ConstrainedString)
-
-	CreateDeviceRequest_GlobalNetworkId = CreateDeviceRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	CreateDeviceRequest_AWSLocation = CreateDeviceRequest.AddMember("AWSLocation", AWSLocation)
-
-	CreateDeviceRequest_Description = CreateDeviceRequest.AddMember("Description", _ConstrainedString)
-
-	CreateDeviceRequest_Type = CreateDeviceRequest.AddMember("Type", _ConstrainedString)
-
-	CreateDeviceRequest_Vendor = CreateDeviceRequest.AddMember("Vendor", _ConstrainedString)
-
-	CreateDeviceRequest_Model = CreateDeviceRequest.AddMember("Model", _ConstrainedString)
-
-	CreateDeviceRequest_SerialNumber = CreateDeviceRequest.AddMember("SerialNumber", _ConstrainedString)
-
-	CreateDeviceRequest_Location = CreateDeviceRequest.AddMember("Location", Location)
-
-	CreateDeviceRequest_SiteId = CreateDeviceRequest.AddMember("SiteId", _SiteId)
-
-	CreateDeviceRequest_Tags = CreateDeviceRequest.AddMember("Tags", _TagList)
-
-	CreateDeviceResponse_Device = CreateDeviceResponse.AddMember("Device", Device)
-
-	CreateDirectConnectGatewayAttachmentRequest_CoreNetworkId = CreateDirectConnectGatewayAttachmentRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateDirectConnectGatewayAttachmentRequest_DirectConnectGatewayArn = CreateDirectConnectGatewayAttachmentRequest.AddMember("DirectConnectGatewayArn", _DirectConnectGatewayArn)
-
-	CreateDirectConnectGatewayAttachmentRequest_RoutingPolicyLabel = CreateDirectConnectGatewayAttachmentRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	CreateDirectConnectGatewayAttachmentRequest_EdgeLocations = CreateDirectConnectGatewayAttachmentRequest.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	CreateDirectConnectGatewayAttachmentRequest_Tags = CreateDirectConnectGatewayAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateDirectConnectGatewayAttachmentRequest_ClientToken = CreateDirectConnectGatewayAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = CreateDirectConnectGatewayAttachmentResponse.AddMember("DirectConnectGatewayAttachment", DirectConnectGatewayAttachment)
-
-	CreateGlobalNetworkRequest_Description = CreateGlobalNetworkRequest.AddMember("Description", _ConstrainedString)
-
-	CreateGlobalNetworkRequest_Tags = CreateGlobalNetworkRequest.AddMember("Tags", _TagList)
-
-	CreateGlobalNetworkResponse_GlobalNetwork = CreateGlobalNetworkResponse.AddMember("GlobalNetwork", GlobalNetwork)
-
-	CreateLinkRequest_GlobalNetworkId = CreateLinkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	CreateLinkRequest_Description = CreateLinkRequest.AddMember("Description", _ConstrainedString)
-
-	CreateLinkRequest_Type = CreateLinkRequest.AddMember("Type", _ConstrainedString)
-
-	CreateLinkRequest_Bandwidth = CreateLinkRequest.AddMember("Bandwidth", Bandwidth)
-
-	CreateLinkRequest_Provider = CreateLinkRequest.AddMember("Provider", _ConstrainedString)
-
-	CreateLinkRequest_SiteId = CreateLinkRequest.AddMember("SiteId", _SiteId)
-
-	CreateLinkRequest_Tags = CreateLinkRequest.AddMember("Tags", _TagList)
-
-	CreateLinkResponse_Link = CreateLinkResponse.AddMember("Link", Link)
-
-	CreateSiteRequest_GlobalNetworkId = CreateSiteRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	CreateSiteRequest_Description = CreateSiteRequest.AddMember("Description", _ConstrainedString)
-
-	CreateSiteRequest_Location = CreateSiteRequest.AddMember("Location", Location)
-
-	CreateSiteRequest_Tags = CreateSiteRequest.AddMember("Tags", _TagList)
-
-	CreateSiteResponse_Site = CreateSiteResponse.AddMember("Site", Site)
-
-	CreateSiteToSiteVpnAttachmentRequest_CoreNetworkId = CreateSiteToSiteVpnAttachmentRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateSiteToSiteVpnAttachmentRequest_VpnConnectionArn = CreateSiteToSiteVpnAttachmentRequest.AddMember("VpnConnectionArn", _VpnConnectionArn)
-
-	CreateSiteToSiteVpnAttachmentRequest_RoutingPolicyLabel = CreateSiteToSiteVpnAttachmentRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	CreateSiteToSiteVpnAttachmentRequest_Tags = CreateSiteToSiteVpnAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateSiteToSiteVpnAttachmentRequest_ClientToken = CreateSiteToSiteVpnAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = CreateSiteToSiteVpnAttachmentResponse.AddMember("SiteToSiteVpnAttachment", SiteToSiteVpnAttachment)
-
-	CreateTransitGatewayPeeringRequest_CoreNetworkId = CreateTransitGatewayPeeringRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateTransitGatewayPeeringRequest_TransitGatewayArn = CreateTransitGatewayPeeringRequest.AddMember("TransitGatewayArn", _TransitGatewayArn)
-
-	CreateTransitGatewayPeeringRequest_Tags = CreateTransitGatewayPeeringRequest.AddMember("Tags", _TagList)
-
-	CreateTransitGatewayPeeringRequest_ClientToken = CreateTransitGatewayPeeringRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateTransitGatewayPeeringResponse_TransitGatewayPeering = CreateTransitGatewayPeeringResponse.AddMember("TransitGatewayPeering", TransitGatewayPeering)
-
-	CreateTransitGatewayRouteTableAttachmentRequest_PeeringId = CreateTransitGatewayRouteTableAttachmentRequest.AddMember("PeeringId", _PeeringId)
-
-	CreateTransitGatewayRouteTableAttachmentRequest_TransitGatewayRouteTableArn = CreateTransitGatewayRouteTableAttachmentRequest.AddMember("TransitGatewayRouteTableArn", _TransitGatewayRouteTableArn)
-
-	CreateTransitGatewayRouteTableAttachmentRequest_RoutingPolicyLabel = CreateTransitGatewayRouteTableAttachmentRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	CreateTransitGatewayRouteTableAttachmentRequest_Tags = CreateTransitGatewayRouteTableAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateTransitGatewayRouteTableAttachmentRequest_ClientToken = CreateTransitGatewayRouteTableAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment = CreateTransitGatewayRouteTableAttachmentResponse.AddMember("TransitGatewayRouteTableAttachment", TransitGatewayRouteTableAttachment)
-
-	CreateVpcAttachmentRequest_CoreNetworkId = CreateVpcAttachmentRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	CreateVpcAttachmentRequest_VpcArn = CreateVpcAttachmentRequest.AddMember("VpcArn", _VpcArn)
-
-	CreateVpcAttachmentRequest_SubnetArns = CreateVpcAttachmentRequest.AddMember("SubnetArns", _SubnetArnList)
-
-	CreateVpcAttachmentRequest_Options = CreateVpcAttachmentRequest.AddMember("Options", VpcOptions)
-
-	CreateVpcAttachmentRequest_RoutingPolicyLabel = CreateVpcAttachmentRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	CreateVpcAttachmentRequest_Tags = CreateVpcAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateVpcAttachmentRequest_ClientToken = CreateVpcAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateVpcAttachmentResponse_VpcAttachment = CreateVpcAttachmentResponse.AddMember("VpcAttachment", VpcAttachment)
-
-	DeleteAttachmentRequest_AttachmentId = DeleteAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	DeleteAttachmentResponse_Attachment = DeleteAttachmentResponse.AddMember("Attachment", Attachment)
-
-	DeleteConnectionRequest_GlobalNetworkId = DeleteConnectionRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteConnectionRequest_ConnectionId = DeleteConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	DeleteConnectionResponse_Connection = DeleteConnectionResponse.AddMember("Connection", Connection)
-
-	DeleteConnectPeerRequest_ConnectPeerId = DeleteConnectPeerRequest.AddMember("ConnectPeerId", _ConnectPeerId, &smithytraits.HTTPLabel{})
-
-	DeleteConnectPeerResponse_ConnectPeer = DeleteConnectPeerResponse.AddMember("ConnectPeer", ConnectPeer)
-
-	DeleteCoreNetworkRequest_CoreNetworkId = DeleteCoreNetworkRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteCoreNetworkResponse_CoreNetwork = DeleteCoreNetworkResponse.AddMember("CoreNetwork", CoreNetwork)
-
-	DeleteCoreNetworkPolicyVersionRequest_CoreNetworkId = DeleteCoreNetworkPolicyVersionRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteCoreNetworkPolicyVersionRequest_PolicyVersionId = DeleteCoreNetworkPolicyVersionRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
-
-	DeleteCoreNetworkPolicyVersionResponse_CoreNetworkPolicy = DeleteCoreNetworkPolicyVersionResponse.AddMember("CoreNetworkPolicy", CoreNetworkPolicy)
-
-	DeleteCoreNetworkPrefixListAssociationRequest_CoreNetworkId = DeleteCoreNetworkPrefixListAssociationRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteCoreNetworkPrefixListAssociationRequest_PrefixListArn = DeleteCoreNetworkPrefixListAssociationRequest.AddMember("PrefixListArn", _PrefixListArn, &smithytraits.HTTPLabel{})
-
-	DeleteCoreNetworkPrefixListAssociationResponse_CoreNetworkId = DeleteCoreNetworkPrefixListAssociationResponse.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	DeleteCoreNetworkPrefixListAssociationResponse_PrefixListArn = DeleteCoreNetworkPrefixListAssociationResponse.AddMember("PrefixListArn", _PrefixListArn)
-
-	DeleteDeviceRequest_GlobalNetworkId = DeleteDeviceRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteDeviceRequest_DeviceId = DeleteDeviceRequest.AddMember("DeviceId", _DeviceId, &smithytraits.HTTPLabel{})
-
-	DeleteDeviceResponse_Device = DeleteDeviceResponse.AddMember("Device", Device)
-
-	DeleteGlobalNetworkRequest_GlobalNetworkId = DeleteGlobalNetworkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteGlobalNetworkResponse_GlobalNetwork = DeleteGlobalNetworkResponse.AddMember("GlobalNetwork", GlobalNetwork)
-
-	DeleteLinkRequest_GlobalNetworkId = DeleteLinkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteLinkRequest_LinkId = DeleteLinkRequest.AddMember("LinkId", _LinkId, &smithytraits.HTTPLabel{})
-
-	DeleteLinkResponse_Link = DeleteLinkResponse.AddMember("Link", Link)
-
-	DeletePeeringRequest_PeeringId = DeletePeeringRequest.AddMember("PeeringId", _PeeringId, &smithytraits.HTTPLabel{})
-
-	DeletePeeringResponse_Peering = DeletePeeringResponse.AddMember("Peering", Peering)
-
-	DeleteResourcePolicyRequest_ResourceArn = DeleteResourcePolicyRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	DeleteSiteRequest_GlobalNetworkId = DeleteSiteRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeleteSiteRequest_SiteId = DeleteSiteRequest.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	DeleteSiteResponse_Site = DeleteSiteResponse.AddMember("Site", Site)
-
-	DeregisterTransitGatewayRequest_GlobalNetworkId = DeregisterTransitGatewayRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DeregisterTransitGatewayRequest_TransitGatewayArn = DeregisterTransitGatewayRequest.AddMember("TransitGatewayArn", _TransitGatewayArn, &smithytraits.HTTPLabel{})
-
-	DeregisterTransitGatewayResponse_TransitGatewayRegistration = DeregisterTransitGatewayResponse.AddMember("TransitGatewayRegistration", TransitGatewayRegistration)
-
-	DescribeGlobalNetworksRequest_GlobalNetworkIds = DescribeGlobalNetworksRequest.AddMember("GlobalNetworkIds", _GlobalNetworkIdList, &smithytraits.HTTPQuery{Name: "globalNetworkIds"})
-
-	DescribeGlobalNetworksRequest_MaxResults = DescribeGlobalNetworksRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeGlobalNetworksRequest_NextToken = DescribeGlobalNetworksRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeGlobalNetworksResponse_GlobalNetworks = DescribeGlobalNetworksResponse.AddMember("GlobalNetworks", _GlobalNetworkList)
-
-	DescribeGlobalNetworksResponse_NextToken = DescribeGlobalNetworksResponse.AddMember("NextToken", _NextToken)
-
-	DisassociateConnectPeerRequest_GlobalNetworkId = DisassociateConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DisassociateConnectPeerRequest_ConnectPeerId = DisassociateConnectPeerRequest.AddMember("ConnectPeerId", _ConnectPeerId, &smithytraits.HTTPLabel{})
-
-	DisassociateConnectPeerResponse_ConnectPeerAssociation = DisassociateConnectPeerResponse.AddMember("ConnectPeerAssociation", ConnectPeerAssociation)
-
-	DisassociateCustomerGatewayRequest_GlobalNetworkId = DisassociateCustomerGatewayRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DisassociateCustomerGatewayRequest_CustomerGatewayArn = DisassociateCustomerGatewayRequest.AddMember("CustomerGatewayArn", _CustomerGatewayArn, &smithytraits.HTTPLabel{})
-
-	DisassociateCustomerGatewayResponse_CustomerGatewayAssociation = DisassociateCustomerGatewayResponse.AddMember("CustomerGatewayAssociation", CustomerGatewayAssociation)
-
-	DisassociateLinkRequest_GlobalNetworkId = DisassociateLinkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DisassociateLinkRequest_DeviceId = DisassociateLinkRequest.AddMember("DeviceId", _DeviceId, &smithytraits.HTTPQuery{Name: "deviceId"})
-
-	DisassociateLinkRequest_LinkId = DisassociateLinkRequest.AddMember("LinkId", _LinkId, &smithytraits.HTTPQuery{Name: "linkId"})
-
-	DisassociateLinkResponse_LinkAssociation = DisassociateLinkResponse.AddMember("LinkAssociation", LinkAssociation)
-
-	DisassociateTransitGatewayConnectPeerRequest_GlobalNetworkId = DisassociateTransitGatewayConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	DisassociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn = DisassociateTransitGatewayConnectPeerRequest.AddMember("TransitGatewayConnectPeerArn", _TransitGatewayConnectPeerArn, &smithytraits.HTTPLabel{})
-
-	DisassociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation = DisassociateTransitGatewayConnectPeerResponse.AddMember("TransitGatewayConnectPeerAssociation", TransitGatewayConnectPeerAssociation)
-
-	ExecuteCoreNetworkChangeSetRequest_CoreNetworkId = ExecuteCoreNetworkChangeSetRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	ExecuteCoreNetworkChangeSetRequest_PolicyVersionId = ExecuteCoreNetworkChangeSetRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
-
-	GetConnectAttachmentRequest_AttachmentId = GetConnectAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	GetConnectAttachmentResponse_ConnectAttachment = GetConnectAttachmentResponse.AddMember("ConnectAttachment", ConnectAttachment)
-
-	GetConnectionsRequest_GlobalNetworkId = GetConnectionsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetConnectionsRequest_ConnectionIds = GetConnectionsRequest.AddMember("ConnectionIds", _ConnectionIdList, &smithytraits.HTTPQuery{Name: "connectionIds"})
-
-	GetConnectionsRequest_DeviceId = GetConnectionsRequest.AddMember("DeviceId", _DeviceId, &smithytraits.HTTPQuery{Name: "deviceId"})
-
-	GetConnectionsRequest_MaxResults = GetConnectionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetConnectionsRequest_NextToken = GetConnectionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetConnectionsResponse_Connections = GetConnectionsResponse.AddMember("Connections", _ConnectionList)
-
-	GetConnectionsResponse_NextToken = GetConnectionsResponse.AddMember("NextToken", _NextToken)
-
-	GetConnectPeerAssociationsRequest_GlobalNetworkId = GetConnectPeerAssociationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetConnectPeerAssociationsRequest_ConnectPeerIds = GetConnectPeerAssociationsRequest.AddMember("ConnectPeerIds", _ConnectPeerIdList, &smithytraits.HTTPQuery{Name: "connectPeerIds"})
-
-	GetConnectPeerAssociationsRequest_MaxResults = GetConnectPeerAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetConnectPeerAssociationsRequest_NextToken = GetConnectPeerAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetConnectPeerAssociationsResponse_ConnectPeerAssociations = GetConnectPeerAssociationsResponse.AddMember("ConnectPeerAssociations", _ConnectPeerAssociationList)
-
-	GetConnectPeerAssociationsResponse_NextToken = GetConnectPeerAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	GetConnectPeerRequest_ConnectPeerId = GetConnectPeerRequest.AddMember("ConnectPeerId", _ConnectPeerId, &smithytraits.HTTPLabel{})
-
-	GetConnectPeerResponse_ConnectPeer = GetConnectPeerResponse.AddMember("ConnectPeer", ConnectPeer)
-
-	GetCoreNetworkChangeEventsRequest_CoreNetworkId = GetCoreNetworkChangeEventsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkChangeEventsRequest_PolicyVersionId = GetCoreNetworkChangeEventsRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkChangeEventsRequest_MaxResults = GetCoreNetworkChangeEventsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetCoreNetworkChangeEventsRequest_NextToken = GetCoreNetworkChangeEventsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetCoreNetworkChangeEventsResponse_CoreNetworkChangeEvents = GetCoreNetworkChangeEventsResponse.AddMember("CoreNetworkChangeEvents", _CoreNetworkChangeEventList)
-
-	GetCoreNetworkChangeEventsResponse_NextToken = GetCoreNetworkChangeEventsResponse.AddMember("NextToken", _NextToken)
-
-	GetCoreNetworkChangeSetRequest_CoreNetworkId = GetCoreNetworkChangeSetRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkChangeSetRequest_PolicyVersionId = GetCoreNetworkChangeSetRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkChangeSetRequest_MaxResults = GetCoreNetworkChangeSetRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetCoreNetworkChangeSetRequest_NextToken = GetCoreNetworkChangeSetRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetCoreNetworkChangeSetResponse_CoreNetworkChanges = GetCoreNetworkChangeSetResponse.AddMember("CoreNetworkChanges", _CoreNetworkChangeList)
-
-	GetCoreNetworkChangeSetResponse_NextToken = GetCoreNetworkChangeSetResponse.AddMember("NextToken", _NextToken)
-
-	GetCoreNetworkRequest_CoreNetworkId = GetCoreNetworkRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkResponse_CoreNetwork = GetCoreNetworkResponse.AddMember("CoreNetwork", CoreNetwork)
-
-	GetCoreNetworkPolicyRequest_CoreNetworkId = GetCoreNetworkPolicyRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	GetCoreNetworkPolicyRequest_PolicyVersionId = GetCoreNetworkPolicyRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPQuery{Name: "policyVersionId"})
-
-	GetCoreNetworkPolicyRequest_Alias = GetCoreNetworkPolicyRequest.AddMember("Alias", CoreNetworkPolicyAlias, &smithytraits.HTTPQuery{Name: "alias"})
-
-	GetCoreNetworkPolicyResponse_CoreNetworkPolicy = GetCoreNetworkPolicyResponse.AddMember("CoreNetworkPolicy", CoreNetworkPolicy)
-
-	GetCustomerGatewayAssociationsRequest_GlobalNetworkId = GetCustomerGatewayAssociationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetCustomerGatewayAssociationsRequest_CustomerGatewayArns = GetCustomerGatewayAssociationsRequest.AddMember("CustomerGatewayArns", _CustomerGatewayArnList, &smithytraits.HTTPQuery{Name: "customerGatewayArns"})
-
-	GetCustomerGatewayAssociationsRequest_MaxResults = GetCustomerGatewayAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetCustomerGatewayAssociationsRequest_NextToken = GetCustomerGatewayAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetCustomerGatewayAssociationsResponse_CustomerGatewayAssociations = GetCustomerGatewayAssociationsResponse.AddMember("CustomerGatewayAssociations", _CustomerGatewayAssociationList)
-
-	GetCustomerGatewayAssociationsResponse_NextToken = GetCustomerGatewayAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	GetDevicesRequest_GlobalNetworkId = GetDevicesRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetDevicesRequest_DeviceIds = GetDevicesRequest.AddMember("DeviceIds", _DeviceIdList, &smithytraits.HTTPQuery{Name: "deviceIds"})
-
-	GetDevicesRequest_SiteId = GetDevicesRequest.AddMember("SiteId", _SiteId, &smithytraits.HTTPQuery{Name: "siteId"})
-
-	GetDevicesRequest_MaxResults = GetDevicesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetDevicesRequest_NextToken = GetDevicesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetDevicesResponse_Devices = GetDevicesResponse.AddMember("Devices", _DeviceList)
-
-	GetDevicesResponse_NextToken = GetDevicesResponse.AddMember("NextToken", _NextToken)
-
-	GetDirectConnectGatewayAttachmentRequest_AttachmentId = GetDirectConnectGatewayAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	GetDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = GetDirectConnectGatewayAttachmentResponse.AddMember("DirectConnectGatewayAttachment", DirectConnectGatewayAttachment)
-
-	GetLinkAssociationsRequest_GlobalNetworkId = GetLinkAssociationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetLinkAssociationsRequest_DeviceId = GetLinkAssociationsRequest.AddMember("DeviceId", _DeviceId, &smithytraits.HTTPQuery{Name: "deviceId"})
-
-	GetLinkAssociationsRequest_LinkId = GetLinkAssociationsRequest.AddMember("LinkId", _LinkId, &smithytraits.HTTPQuery{Name: "linkId"})
-
-	GetLinkAssociationsRequest_MaxResults = GetLinkAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetLinkAssociationsRequest_NextToken = GetLinkAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetLinkAssociationsResponse_LinkAssociations = GetLinkAssociationsResponse.AddMember("LinkAssociations", _LinkAssociationList)
-
-	GetLinkAssociationsResponse_NextToken = GetLinkAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	GetLinksRequest_GlobalNetworkId = GetLinksRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetLinksRequest_LinkIds = GetLinksRequest.AddMember("LinkIds", _LinkIdList, &smithytraits.HTTPQuery{Name: "linkIds"})
-
-	GetLinksRequest_SiteId = GetLinksRequest.AddMember("SiteId", _SiteId, &smithytraits.HTTPQuery{Name: "siteId"})
-
-	GetLinksRequest_Type = GetLinksRequest.AddMember("Type", _ConstrainedString, &smithytraits.HTTPQuery{Name: "type"})
-
-	GetLinksRequest_Provider = GetLinksRequest.AddMember("Provider", _ConstrainedString, &smithytraits.HTTPQuery{Name: "provider"})
-
-	GetLinksRequest_MaxResults = GetLinksRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetLinksRequest_NextToken = GetLinksRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetLinksResponse_Links = GetLinksResponse.AddMember("Links", _LinkList)
-
-	GetLinksResponse_NextToken = GetLinksResponse.AddMember("NextToken", _NextToken)
-
-	GetNetworkResourceCountsRequest_GlobalNetworkId = GetNetworkResourceCountsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetNetworkResourceCountsRequest_ResourceType = GetNetworkResourceCountsRequest.AddMember("ResourceType", _ConstrainedString, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	GetNetworkResourceCountsRequest_MaxResults = GetNetworkResourceCountsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetNetworkResourceCountsRequest_NextToken = GetNetworkResourceCountsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetNetworkResourceCountsResponse_NetworkResourceCounts = GetNetworkResourceCountsResponse.AddMember("NetworkResourceCounts", _NetworkResourceCountList)
-
-	GetNetworkResourceCountsResponse_NextToken = GetNetworkResourceCountsResponse.AddMember("NextToken", _NextToken)
-
-	GetNetworkResourceRelationshipsRequest_GlobalNetworkId = GetNetworkResourceRelationshipsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetNetworkResourceRelationshipsRequest_CoreNetworkId = GetNetworkResourceRelationshipsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	GetNetworkResourceRelationshipsRequest_RegisteredGatewayArn = GetNetworkResourceRelationshipsRequest.AddMember("RegisteredGatewayArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "registeredGatewayArn"})
-
-	GetNetworkResourceRelationshipsRequest_AwsRegion = GetNetworkResourceRelationshipsRequest.AddMember("AwsRegion", _ExternalRegionCode, &smithytraits.HTTPQuery{Name: "awsRegion"})
-
-	GetNetworkResourceRelationshipsRequest_AccountId = GetNetworkResourceRelationshipsRequest.AddMember("AccountId", _AWSAccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	GetNetworkResourceRelationshipsRequest_ResourceType = GetNetworkResourceRelationshipsRequest.AddMember("ResourceType", _ConstrainedString, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	GetNetworkResourceRelationshipsRequest_ResourceArn = GetNetworkResourceRelationshipsRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	GetNetworkResourceRelationshipsRequest_MaxResults = GetNetworkResourceRelationshipsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetNetworkResourceRelationshipsRequest_NextToken = GetNetworkResourceRelationshipsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetNetworkResourceRelationshipsResponse_Relationships = GetNetworkResourceRelationshipsResponse.AddMember("Relationships", _RelationshipList)
-
-	GetNetworkResourceRelationshipsResponse_NextToken = GetNetworkResourceRelationshipsResponse.AddMember("NextToken", _NextToken)
-
-	GetNetworkResourcesRequest_GlobalNetworkId = GetNetworkResourcesRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetNetworkResourcesRequest_CoreNetworkId = GetNetworkResourcesRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	GetNetworkResourcesRequest_RegisteredGatewayArn = GetNetworkResourcesRequest.AddMember("RegisteredGatewayArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "registeredGatewayArn"})
-
-	GetNetworkResourcesRequest_AwsRegion = GetNetworkResourcesRequest.AddMember("AwsRegion", _ExternalRegionCode, &smithytraits.HTTPQuery{Name: "awsRegion"})
-
-	GetNetworkResourcesRequest_AccountId = GetNetworkResourcesRequest.AddMember("AccountId", _AWSAccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	GetNetworkResourcesRequest_ResourceType = GetNetworkResourcesRequest.AddMember("ResourceType", _ConstrainedString, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	GetNetworkResourcesRequest_ResourceArn = GetNetworkResourcesRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	GetNetworkResourcesRequest_MaxResults = GetNetworkResourcesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetNetworkResourcesRequest_NextToken = GetNetworkResourcesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetNetworkResourcesResponse_NetworkResources = GetNetworkResourcesResponse.AddMember("NetworkResources", _NetworkResourceList)
-
-	GetNetworkResourcesResponse_NextToken = GetNetworkResourcesResponse.AddMember("NextToken", _NextToken)
-
-	GetNetworkRoutesRequest_GlobalNetworkId = GetNetworkRoutesRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetNetworkRoutesRequest_RouteTableIdentifier = GetNetworkRoutesRequest.AddMember("RouteTableIdentifier", RouteTableIdentifier)
-
-	GetNetworkRoutesRequest_ExactCidrMatches = GetNetworkRoutesRequest.AddMember("ExactCidrMatches", _ConstrainedStringList)
-
-	GetNetworkRoutesRequest_LongestPrefixMatches = GetNetworkRoutesRequest.AddMember("LongestPrefixMatches", _ConstrainedStringList)
-
-	GetNetworkRoutesRequest_SubnetOfMatches = GetNetworkRoutesRequest.AddMember("SubnetOfMatches", _ConstrainedStringList)
-
-	GetNetworkRoutesRequest_SupernetOfMatches = GetNetworkRoutesRequest.AddMember("SupernetOfMatches", _ConstrainedStringList)
-
-	GetNetworkRoutesRequest_PrefixListIds = GetNetworkRoutesRequest.AddMember("PrefixListIds", _ConstrainedStringList)
-
-	GetNetworkRoutesRequest_States = GetNetworkRoutesRequest.AddMember("States", _RouteStateList)
-
-	GetNetworkRoutesRequest_Types = GetNetworkRoutesRequest.AddMember("Types", _RouteTypeList)
-
-	GetNetworkRoutesRequest_DestinationFilters = GetNetworkRoutesRequest.AddMember("DestinationFilters", _FilterMap)
-
-	GetNetworkRoutesResponse_RouteTableArn = GetNetworkRoutesResponse.AddMember("RouteTableArn", _ResourceArn)
-
-	GetNetworkRoutesResponse_CoreNetworkSegmentEdge = GetNetworkRoutesResponse.AddMember("CoreNetworkSegmentEdge", CoreNetworkSegmentEdgeIdentifier)
-
-	GetNetworkRoutesResponse_RouteTableType = GetNetworkRoutesResponse.AddMember("RouteTableType", RouteTableType)
-
-	GetNetworkRoutesResponse_RouteTableTimestamp = GetNetworkRoutesResponse.AddMember("RouteTableTimestamp", _DateTime)
-
-	GetNetworkRoutesResponse_NetworkRoutes = GetNetworkRoutesResponse.AddMember("NetworkRoutes", _NetworkRouteList)
-
-	GetNetworkTelemetryRequest_GlobalNetworkId = GetNetworkTelemetryRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetNetworkTelemetryRequest_CoreNetworkId = GetNetworkTelemetryRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	GetNetworkTelemetryRequest_RegisteredGatewayArn = GetNetworkTelemetryRequest.AddMember("RegisteredGatewayArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "registeredGatewayArn"})
-
-	GetNetworkTelemetryRequest_AwsRegion = GetNetworkTelemetryRequest.AddMember("AwsRegion", _ExternalRegionCode, &smithytraits.HTTPQuery{Name: "awsRegion"})
-
-	GetNetworkTelemetryRequest_AccountId = GetNetworkTelemetryRequest.AddMember("AccountId", _AWSAccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	GetNetworkTelemetryRequest_ResourceType = GetNetworkTelemetryRequest.AddMember("ResourceType", _ConstrainedString, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	GetNetworkTelemetryRequest_ResourceArn = GetNetworkTelemetryRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	GetNetworkTelemetryRequest_MaxResults = GetNetworkTelemetryRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetNetworkTelemetryRequest_NextToken = GetNetworkTelemetryRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetNetworkTelemetryResponse_NetworkTelemetry = GetNetworkTelemetryResponse.AddMember("NetworkTelemetry", _NetworkTelemetryList)
-
-	GetNetworkTelemetryResponse_NextToken = GetNetworkTelemetryResponse.AddMember("NextToken", _NextToken)
-
-	GetResourcePolicyRequest_ResourceArn = GetResourcePolicyRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	GetResourcePolicyResponse_PolicyDocument = GetResourcePolicyResponse.AddMember("PolicyDocument", _SynthesizedJsonResourcePolicyDocument)
-
-	GetRouteAnalysisRequest_GlobalNetworkId = GetRouteAnalysisRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetRouteAnalysisRequest_RouteAnalysisId = GetRouteAnalysisRequest.AddMember("RouteAnalysisId", _ConstrainedString, &smithytraits.HTTPLabel{})
-
-	GetRouteAnalysisResponse_RouteAnalysis = GetRouteAnalysisResponse.AddMember("RouteAnalysis", RouteAnalysis)
-
-	GetSitesRequest_GlobalNetworkId = GetSitesRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetSitesRequest_SiteIds = GetSitesRequest.AddMember("SiteIds", _SiteIdList, &smithytraits.HTTPQuery{Name: "siteIds"})
-
-	GetSitesRequest_MaxResults = GetSitesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetSitesRequest_NextToken = GetSitesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetSitesResponse_Sites = GetSitesResponse.AddMember("Sites", _SiteList)
-
-	GetSitesResponse_NextToken = GetSitesResponse.AddMember("NextToken", _NextToken)
-
-	GetSiteToSiteVpnAttachmentRequest_AttachmentId = GetSiteToSiteVpnAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	GetSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = GetSiteToSiteVpnAttachmentResponse.AddMember("SiteToSiteVpnAttachment", SiteToSiteVpnAttachment)
-
-	GetTransitGatewayConnectPeerAssociationsRequest_GlobalNetworkId = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetTransitGatewayConnectPeerAssociationsRequest_TransitGatewayConnectPeerArns = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("TransitGatewayConnectPeerArns", _TransitGatewayConnectPeerArnList, &smithytraits.HTTPQuery{Name: "transitGatewayConnectPeerArns"})
-
-	GetTransitGatewayConnectPeerAssociationsRequest_MaxResults = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetTransitGatewayConnectPeerAssociationsRequest_NextToken = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetTransitGatewayConnectPeerAssociationsResponse_TransitGatewayConnectPeerAssociations = GetTransitGatewayConnectPeerAssociationsResponse.AddMember("TransitGatewayConnectPeerAssociations", _TransitGatewayConnectPeerAssociationList)
-
-	GetTransitGatewayConnectPeerAssociationsResponse_NextToken = GetTransitGatewayConnectPeerAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	GetTransitGatewayPeeringRequest_PeeringId = GetTransitGatewayPeeringRequest.AddMember("PeeringId", _PeeringId, &smithytraits.HTTPLabel{})
-
-	GetTransitGatewayPeeringResponse_TransitGatewayPeering = GetTransitGatewayPeeringResponse.AddMember("TransitGatewayPeering", TransitGatewayPeering)
-
-	GetTransitGatewayRegistrationsRequest_GlobalNetworkId = GetTransitGatewayRegistrationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	GetTransitGatewayRegistrationsRequest_TransitGatewayArns = GetTransitGatewayRegistrationsRequest.AddMember("TransitGatewayArns", _TransitGatewayArnList, &smithytraits.HTTPQuery{Name: "transitGatewayArns"})
-
-	GetTransitGatewayRegistrationsRequest_MaxResults = GetTransitGatewayRegistrationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetTransitGatewayRegistrationsRequest_NextToken = GetTransitGatewayRegistrationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetTransitGatewayRegistrationsResponse_TransitGatewayRegistrations = GetTransitGatewayRegistrationsResponse.AddMember("TransitGatewayRegistrations", _TransitGatewayRegistrationList)
-
-	GetTransitGatewayRegistrationsResponse_NextToken = GetTransitGatewayRegistrationsResponse.AddMember("NextToken", _NextToken)
-
-	GetTransitGatewayRouteTableAttachmentRequest_AttachmentId = GetTransitGatewayRouteTableAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	GetTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment = GetTransitGatewayRouteTableAttachmentResponse.AddMember("TransitGatewayRouteTableAttachment", TransitGatewayRouteTableAttachment)
-
-	GetVpcAttachmentRequest_AttachmentId = GetVpcAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	GetVpcAttachmentResponse_VpcAttachment = GetVpcAttachmentResponse.AddMember("VpcAttachment", VpcAttachment)
-
-	ListAttachmentRoutingPolicyAssociationsRequest_CoreNetworkId = ListAttachmentRoutingPolicyAssociationsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	ListAttachmentRoutingPolicyAssociationsRequest_AttachmentId = ListAttachmentRoutingPolicyAssociationsRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPQuery{Name: "attachmentId"})
-
-	ListAttachmentRoutingPolicyAssociationsRequest_MaxResults = ListAttachmentRoutingPolicyAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAttachmentRoutingPolicyAssociationsRequest_NextToken = ListAttachmentRoutingPolicyAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAttachmentRoutingPolicyAssociationsResponse_AttachmentRoutingPolicyAssociations = ListAttachmentRoutingPolicyAssociationsResponse.AddMember("AttachmentRoutingPolicyAssociations", _AttachmentRoutingPolicyAssociationsList)
-
-	ListAttachmentRoutingPolicyAssociationsResponse_NextToken = ListAttachmentRoutingPolicyAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListAttachmentsRequest_CoreNetworkId = ListAttachmentsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	ListAttachmentsRequest_AttachmentType = ListAttachmentsRequest.AddMember("AttachmentType", AttachmentType, &smithytraits.HTTPQuery{Name: "attachmentType"})
-
-	ListAttachmentsRequest_EdgeLocation = ListAttachmentsRequest.AddMember("EdgeLocation", _ExternalRegionCode, &smithytraits.HTTPQuery{Name: "edgeLocation"})
-
-	ListAttachmentsRequest_State = ListAttachmentsRequest.AddMember("State", AttachmentState, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListAttachmentsRequest_MaxResults = ListAttachmentsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAttachmentsRequest_NextToken = ListAttachmentsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAttachmentsResponse_Attachments = ListAttachmentsResponse.AddMember("Attachments", _AttachmentList)
-
-	ListAttachmentsResponse_NextToken = ListAttachmentsResponse.AddMember("NextToken", _NextToken)
-
-	ListConnectPeersRequest_CoreNetworkId = ListConnectPeersRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	ListConnectPeersRequest_ConnectAttachmentId = ListConnectPeersRequest.AddMember("ConnectAttachmentId", _AttachmentId, &smithytraits.HTTPQuery{Name: "connectAttachmentId"})
-
-	ListConnectPeersRequest_MaxResults = ListConnectPeersRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConnectPeersRequest_NextToken = ListConnectPeersRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConnectPeersResponse_ConnectPeers = ListConnectPeersResponse.AddMember("ConnectPeers", _ConnectPeerSummaryList)
-
-	ListConnectPeersResponse_NextToken = ListConnectPeersResponse.AddMember("NextToken", _NextToken)
-
-	ListCoreNetworkPolicyVersionsRequest_CoreNetworkId = ListCoreNetworkPolicyVersionsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	ListCoreNetworkPolicyVersionsRequest_MaxResults = ListCoreNetworkPolicyVersionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCoreNetworkPolicyVersionsRequest_NextToken = ListCoreNetworkPolicyVersionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCoreNetworkPolicyVersionsResponse_CoreNetworkPolicyVersions = ListCoreNetworkPolicyVersionsResponse.AddMember("CoreNetworkPolicyVersions", _CoreNetworkPolicyVersionList)
-
-	ListCoreNetworkPolicyVersionsResponse_NextToken = ListCoreNetworkPolicyVersionsResponse.AddMember("NextToken", _NextToken)
-
-	ListCoreNetworkPrefixListAssociationsRequest_CoreNetworkId = ListCoreNetworkPrefixListAssociationsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	ListCoreNetworkPrefixListAssociationsRequest_PrefixListArn = ListCoreNetworkPrefixListAssociationsRequest.AddMember("PrefixListArn", _PrefixListArn, &smithytraits.HTTPQuery{Name: "prefixListArn"})
-
-	ListCoreNetworkPrefixListAssociationsRequest_MaxResults = ListCoreNetworkPrefixListAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCoreNetworkPrefixListAssociationsRequest_NextToken = ListCoreNetworkPrefixListAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCoreNetworkPrefixListAssociationsResponse_PrefixListAssociations = ListCoreNetworkPrefixListAssociationsResponse.AddMember("PrefixListAssociations", _PrefixListAssociationList)
-
-	ListCoreNetworkPrefixListAssociationsResponse_NextToken = ListCoreNetworkPrefixListAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListCoreNetworkRoutingInformationRequest_CoreNetworkId = ListCoreNetworkRoutingInformationRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	ListCoreNetworkRoutingInformationRequest_SegmentName = ListCoreNetworkRoutingInformationRequest.AddMember("SegmentName", _ConstrainedString)
-
-	ListCoreNetworkRoutingInformationRequest_EdgeLocation = ListCoreNetworkRoutingInformationRequest.AddMember("EdgeLocation", _ExternalRegionCode)
-
-	ListCoreNetworkRoutingInformationRequest_NextHopFilters = ListCoreNetworkRoutingInformationRequest.AddMember("NextHopFilters", _FilterMap)
-
-	ListCoreNetworkRoutingInformationRequest_LocalPreferenceMatches = ListCoreNetworkRoutingInformationRequest.AddMember("LocalPreferenceMatches", _ConstrainedStringList)
-
-	ListCoreNetworkRoutingInformationRequest_ExactAsPathMatches = ListCoreNetworkRoutingInformationRequest.AddMember("ExactAsPathMatches", _ConstrainedStringList)
-
-	ListCoreNetworkRoutingInformationRequest_MedMatches = ListCoreNetworkRoutingInformationRequest.AddMember("MedMatches", _ConstrainedStringList)
-
-	ListCoreNetworkRoutingInformationRequest_CommunityMatches = ListCoreNetworkRoutingInformationRequest.AddMember("CommunityMatches", _ConstrainedStringList)
-
-	ListCoreNetworkRoutingInformationRequest_MaxResults = ListCoreNetworkRoutingInformationRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCoreNetworkRoutingInformationRequest_NextToken = ListCoreNetworkRoutingInformationRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation = ListCoreNetworkRoutingInformationResponse.AddMember("CoreNetworkRoutingInformation", _CoreNetworkRoutingInformationList)
-
-	ListCoreNetworkRoutingInformationResponse_NextToken = ListCoreNetworkRoutingInformationResponse.AddMember("NextToken", _NextToken)
-
-	ListCoreNetworksRequest_MaxResults = ListCoreNetworksRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCoreNetworksRequest_NextToken = ListCoreNetworksRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCoreNetworksResponse_CoreNetworks = ListCoreNetworksResponse.AddMember("CoreNetworks", _CoreNetworkSummaryList)
-
-	ListCoreNetworksResponse_NextToken = ListCoreNetworksResponse.AddMember("NextToken", _NextToken)
-
-	ListOrganizationServiceAccessStatusRequest_MaxResults = ListOrganizationServiceAccessStatusRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListOrganizationServiceAccessStatusRequest_NextToken = ListOrganizationServiceAccessStatusRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListOrganizationServiceAccessStatusResponse_OrganizationStatus = ListOrganizationServiceAccessStatusResponse.AddMember("OrganizationStatus", OrganizationStatus)
-
-	ListOrganizationServiceAccessStatusResponse_NextToken = ListOrganizationServiceAccessStatusResponse.AddMember("NextToken", _NextToken)
-
-	ListPeeringsRequest_CoreNetworkId = ListPeeringsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
-
-	ListPeeringsRequest_PeeringType = ListPeeringsRequest.AddMember("PeeringType", PeeringType, &smithytraits.HTTPQuery{Name: "peeringType"})
-
-	ListPeeringsRequest_EdgeLocation = ListPeeringsRequest.AddMember("EdgeLocation", _ExternalRegionCode, &smithytraits.HTTPQuery{Name: "edgeLocation"})
-
-	ListPeeringsRequest_State = ListPeeringsRequest.AddMember("State", PeeringState, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListPeeringsRequest_MaxResults = ListPeeringsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPeeringsRequest_NextToken = ListPeeringsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPeeringsResponse_Peerings = ListPeeringsResponse.AddMember("Peerings", _PeeringList)
-
-	ListPeeringsResponse_NextToken = ListPeeringsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_TagList = ListTagsForResourceResponse.AddMember("TagList", _TagList)
-
-	PutAttachmentRoutingPolicyLabelRequest_CoreNetworkId = PutAttachmentRoutingPolicyLabelRequest.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	PutAttachmentRoutingPolicyLabelRequest_AttachmentId = PutAttachmentRoutingPolicyLabelRequest.AddMember("AttachmentId", _AttachmentId)
-
-	PutAttachmentRoutingPolicyLabelRequest_RoutingPolicyLabel = PutAttachmentRoutingPolicyLabelRequest.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	PutAttachmentRoutingPolicyLabelRequest_ClientToken = PutAttachmentRoutingPolicyLabelRequest.AddMember("ClientToken", _ClientToken)
-
-	PutAttachmentRoutingPolicyLabelResponse_CoreNetworkId = PutAttachmentRoutingPolicyLabelResponse.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	PutAttachmentRoutingPolicyLabelResponse_AttachmentId = PutAttachmentRoutingPolicyLabelResponse.AddMember("AttachmentId", _AttachmentId)
-
-	PutAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel = PutAttachmentRoutingPolicyLabelResponse.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	PutCoreNetworkPolicyRequest_CoreNetworkId = PutCoreNetworkPolicyRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	PutCoreNetworkPolicyRequest_PolicyDocument = PutCoreNetworkPolicyRequest.AddMember("PolicyDocument", _SynthesizedJsonCoreNetworkPolicyDocument)
-
-	PutCoreNetworkPolicyRequest_Description = PutCoreNetworkPolicyRequest.AddMember("Description", _ConstrainedString)
-
-	PutCoreNetworkPolicyRequest_LatestVersionId = PutCoreNetworkPolicyRequest.AddMember("LatestVersionId", _Integer)
-
-	PutCoreNetworkPolicyRequest_ClientToken = PutCoreNetworkPolicyRequest.AddMember("ClientToken", _ClientToken)
-
-	PutCoreNetworkPolicyResponse_CoreNetworkPolicy = PutCoreNetworkPolicyResponse.AddMember("CoreNetworkPolicy", CoreNetworkPolicy)
-
-	PutResourcePolicyRequest_PolicyDocument = PutResourcePolicyRequest.AddMember("PolicyDocument", _SynthesizedJsonResourcePolicyDocument)
-
-	PutResourcePolicyRequest_ResourceArn = PutResourcePolicyRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	RegisterTransitGatewayRequest_GlobalNetworkId = RegisterTransitGatewayRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	RegisterTransitGatewayRequest_TransitGatewayArn = RegisterTransitGatewayRequest.AddMember("TransitGatewayArn", _TransitGatewayArn)
-
-	RegisterTransitGatewayResponse_TransitGatewayRegistration = RegisterTransitGatewayResponse.AddMember("TransitGatewayRegistration", TransitGatewayRegistration)
-
-	RejectAttachmentRequest_AttachmentId = RejectAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	RejectAttachmentResponse_Attachment = RejectAttachmentResponse.AddMember("Attachment", Attachment)
-
-	RemoveAttachmentRoutingPolicyLabelRequest_CoreNetworkId = RemoveAttachmentRoutingPolicyLabelRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	RemoveAttachmentRoutingPolicyLabelRequest_AttachmentId = RemoveAttachmentRoutingPolicyLabelRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	RemoveAttachmentRoutingPolicyLabelResponse_CoreNetworkId = RemoveAttachmentRoutingPolicyLabelResponse.AddMember("CoreNetworkId", _CoreNetworkId)
-
-	RemoveAttachmentRoutingPolicyLabelResponse_AttachmentId = RemoveAttachmentRoutingPolicyLabelResponse.AddMember("AttachmentId", _AttachmentId)
-
-	RemoveAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel = RemoveAttachmentRoutingPolicyLabelResponse.AddMember("RoutingPolicyLabel", _ConstrainedString)
-
-	RestoreCoreNetworkPolicyVersionRequest_CoreNetworkId = RestoreCoreNetworkPolicyVersionRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	RestoreCoreNetworkPolicyVersionRequest_PolicyVersionId = RestoreCoreNetworkPolicyVersionRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
-
-	RestoreCoreNetworkPolicyVersionResponse_CoreNetworkPolicy = RestoreCoreNetworkPolicyVersionResponse.AddMember("CoreNetworkPolicy", CoreNetworkPolicy)
-
-	StartOrganizationServiceAccessUpdateRequest_Action = StartOrganizationServiceAccessUpdateRequest.AddMember("Action", _Action)
-
-	StartOrganizationServiceAccessUpdateResponse_OrganizationStatus = StartOrganizationServiceAccessUpdateResponse.AddMember("OrganizationStatus", OrganizationStatus)
-
-	StartRouteAnalysisRequest_GlobalNetworkId = StartRouteAnalysisRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	StartRouteAnalysisRequest_Source = StartRouteAnalysisRequest.AddMember("Source", RouteAnalysisEndpointOptionsSpecification)
-
-	StartRouteAnalysisRequest_Destination = StartRouteAnalysisRequest.AddMember("Destination", RouteAnalysisEndpointOptionsSpecification)
-
-	StartRouteAnalysisRequest_IncludeReturnPath = StartRouteAnalysisRequest.AddMember("IncludeReturnPath", _Boolean)
-
-	StartRouteAnalysisRequest_UseMiddleboxes = StartRouteAnalysisRequest.AddMember("UseMiddleboxes", _Boolean)
-
-	StartRouteAnalysisResponse_RouteAnalysis = StartRouteAnalysisResponse.AddMember("RouteAnalysis", RouteAnalysis)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateConnectionRequest_GlobalNetworkId = UpdateConnectionRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateConnectionRequest_ConnectionId = UpdateConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	UpdateConnectionRequest_LinkId = UpdateConnectionRequest.AddMember("LinkId", _LinkId)
-
-	UpdateConnectionRequest_ConnectedLinkId = UpdateConnectionRequest.AddMember("ConnectedLinkId", _LinkId)
-
-	UpdateConnectionRequest_Description = UpdateConnectionRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateConnectionResponse_Connection = UpdateConnectionResponse.AddMember("Connection", Connection)
-
-	UpdateCoreNetworkRequest_CoreNetworkId = UpdateCoreNetworkRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateCoreNetworkRequest_Description = UpdateCoreNetworkRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateCoreNetworkResponse_CoreNetwork = UpdateCoreNetworkResponse.AddMember("CoreNetwork", CoreNetwork)
-
-	UpdateDeviceRequest_GlobalNetworkId = UpdateDeviceRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateDeviceRequest_DeviceId = UpdateDeviceRequest.AddMember("DeviceId", _DeviceId, &smithytraits.HTTPLabel{})
-
-	UpdateDeviceRequest_AWSLocation = UpdateDeviceRequest.AddMember("AWSLocation", AWSLocation)
-
-	UpdateDeviceRequest_Description = UpdateDeviceRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateDeviceRequest_Type = UpdateDeviceRequest.AddMember("Type", _ConstrainedString)
-
-	UpdateDeviceRequest_Vendor = UpdateDeviceRequest.AddMember("Vendor", _ConstrainedString)
-
-	UpdateDeviceRequest_Model = UpdateDeviceRequest.AddMember("Model", _ConstrainedString)
-
-	UpdateDeviceRequest_SerialNumber = UpdateDeviceRequest.AddMember("SerialNumber", _ConstrainedString)
-
-	UpdateDeviceRequest_Location = UpdateDeviceRequest.AddMember("Location", Location)
-
-	UpdateDeviceRequest_SiteId = UpdateDeviceRequest.AddMember("SiteId", _SiteId)
-
-	UpdateDeviceResponse_Device = UpdateDeviceResponse.AddMember("Device", Device)
-
-	UpdateDirectConnectGatewayAttachmentRequest_AttachmentId = UpdateDirectConnectGatewayAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	UpdateDirectConnectGatewayAttachmentRequest_EdgeLocations = UpdateDirectConnectGatewayAttachmentRequest.AddMember("EdgeLocations", _ExternalRegionCodeList)
-
-	UpdateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = UpdateDirectConnectGatewayAttachmentResponse.AddMember("DirectConnectGatewayAttachment", DirectConnectGatewayAttachment)
-
-	UpdateGlobalNetworkRequest_GlobalNetworkId = UpdateGlobalNetworkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateGlobalNetworkRequest_Description = UpdateGlobalNetworkRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateGlobalNetworkResponse_GlobalNetwork = UpdateGlobalNetworkResponse.AddMember("GlobalNetwork", GlobalNetwork)
-
-	UpdateLinkRequest_GlobalNetworkId = UpdateLinkRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateLinkRequest_LinkId = UpdateLinkRequest.AddMember("LinkId", _LinkId, &smithytraits.HTTPLabel{})
-
-	UpdateLinkRequest_Description = UpdateLinkRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateLinkRequest_Type = UpdateLinkRequest.AddMember("Type", _ConstrainedString)
-
-	UpdateLinkRequest_Bandwidth = UpdateLinkRequest.AddMember("Bandwidth", Bandwidth)
-
-	UpdateLinkRequest_Provider = UpdateLinkRequest.AddMember("Provider", _ConstrainedString)
-
-	UpdateLinkResponse_Link = UpdateLinkResponse.AddMember("Link", Link)
-
-	UpdateNetworkResourceMetadataRequest_GlobalNetworkId = UpdateNetworkResourceMetadataRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateNetworkResourceMetadataRequest_ResourceArn = UpdateNetworkResourceMetadataRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	UpdateNetworkResourceMetadataRequest_Metadata = UpdateNetworkResourceMetadataRequest.AddMember("Metadata", _NetworkResourceMetadataMap)
-
-	UpdateNetworkResourceMetadataResponse_ResourceArn = UpdateNetworkResourceMetadataResponse.AddMember("ResourceArn", _ResourceArn)
-
-	UpdateNetworkResourceMetadataResponse_Metadata = UpdateNetworkResourceMetadataResponse.AddMember("Metadata", _NetworkResourceMetadataMap)
-
-	UpdateSiteRequest_GlobalNetworkId = UpdateSiteRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
-
-	UpdateSiteRequest_SiteId = UpdateSiteRequest.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	UpdateSiteRequest_Description = UpdateSiteRequest.AddMember("Description", _ConstrainedString)
-
-	UpdateSiteRequest_Location = UpdateSiteRequest.AddMember("Location", Location)
-
-	UpdateSiteResponse_Site = UpdateSiteResponse.AddMember("Site", Site)
-
-	UpdateVpcAttachmentRequest_AttachmentId = UpdateVpcAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
-
-	UpdateVpcAttachmentRequest_AddSubnetArns = UpdateVpcAttachmentRequest.AddMember("AddSubnetArns", _SubnetArnList)
-
-	UpdateVpcAttachmentRequest_RemoveSubnetArns = UpdateVpcAttachmentRequest.AddMember("RemoveSubnetArns", _SubnetArnList)
-
-	UpdateVpcAttachmentRequest_Options = UpdateVpcAttachmentRequest.AddMember("Options", VpcOptions)
-
-	UpdateVpcAttachmentResponse_VpcAttachment = UpdateVpcAttachmentResponse.AddMember("VpcAttachment", VpcAttachment)
-
+const ns = "com.amazonaws.networkmanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e7Yy5,
+	eMrjw,
+	eaaDR,
+	eZcCh,
+	eDeFz,
+	ehhcb,
+	erQhA,
+	eN4fD,
+	e0Ivg,
+	eNvOU,
+	eDhTN,
+	e0QvT,
+	eIEmN,
+	epRtx,
+	emsvm,
+	eRb7m,
+	eB0Y0,
+	eXeDA,
+	e7TPM,
+	euzTw,
+	eHRi3,
+	eHLWW,
+	eqGOo,
+	evRlk,
+	e9EQ2,
+	ep6o6,
+	eGNsk,
+	egA3c,
+	ecroQ,
+	eQNz6,
+	ewj7B,
+	eq36S,
+	eCPCA,
+	erUoi,
+	ePraY,
+	eVsjG,
+	engrJ,
+	ePRGY,
+	e3kzo,
+	ev3VW,
+	ecrN8,
+	eJG5J,
+	eIYCZ,
+	eGHyx,
+	ep21S,
+	e1Yzn,
+	e86qs,
+	eyQBu,
+	eVsIL,
+	eb3FW,
+	ePZdP,
+	emfJM,
+	edNH6,
+	ehTtn,
+	edjIO,
+	eVSad,
+	etFl4,
+	eXAOW,
+	eso54,
+	ekts9,
+	eApvL,
+	edpOt,
+	ekRjM,
+	e9GkQ,
+	eGhiF,
+	ej9ZE,
+	et5KU,
+	eWk7s,
+	e45NJ,
+	evlM8,
+	eWR3Y,
+	elM2m,
+	eOSvF,
+	ebnaL,
+	efzPP,
+	e1ql7,
+	e30GQ,
+	ew2WV,
+	e7gFO,
+	euHWa,
+	e5CJw,
+	eR1Wo,
+	eKAc1,
+	eJXRu,
+	eSHAP,
+	eVxx5,
+	enfDL,
+	e4QMI,
+	eEfvl,
+	e9UFY,
+	eNTPf,
+	e8rCN,
+	evq1r,
+	ePxsw,
+	edoHW,
+	eWxHJ,
+	eTY1S,
+	e7icq,
+	eYMtV,
+	eGZMH,
+	e544x,
+	etT84,
+	ePcCb,
+	emEsA,
+	eqDUG,
+	em6Ph,
+	eM9Sf,
+	eKjTw,
+	eDnCp,
+	eoTjO,
+	efD5U,
+	eoePg,
+	e79R6,
+	eTB9l,
+	eS9oL,
+	eyxdi,
+	emcEZ,
+	eTF9d,
+	edZFM,
+	e6CWz,
+	e6a4q,
+	eguCk,
+	e8YJ1,
+	ef0p5,
+	ejXIV,
+	e9Hp0,
+	eEDoQ,
+	euILj,
+	ejr2K,
+	elsKr,
+	eYFK2,
+	ej57a,
+	eGNuJ,
+	erhKV, exSnA, ekfoH,
+	eB6R6,
+	eyHvt, eDaN1, elPNN,
+	ec4nE, ecolg,
+	emxr0,
+	eZZRW, et2Ev, epnzu, etYcb, eqlk6, epMNW, erPKm, e9wQh, es8yH, eWWcW, e58Gq, eBgmP, efOpB, exY7y, e4tMe, e2bU1, ekZns, e5C1w, eUbVU, eLvhe, e1r03,
+	eqX00, eaDE1, eHEbH, eRSgY, eMtAQ,
+	ey5gF, eDvHC, enYAp, ezLqn, eLJ7F, eAZPb, eVIsd, ekYEB, ePfyL, efXjc, ebPez, edCMM, e9UHf, evfru, eFxJy, eWOWB, eXF9P, eUYpM, eZcAi, e2A50,
+	ed55V, eXQsj,
+	eFeiY,
+	eyuzD, e5dmY,
+	eqaq8, eIgQR, eq9rp, eAWcE, erD49,
+	elHz0, eY6mu,
+	eJg3K, epcdl,
+	eO5OQ, eT3TW, ersFP, eqaKO, e7wke,
+	enjBG, ezG8K, epKSI, eEqeU, etauf, eiC8J, ePRkA, e9Sbp, ecJ02, e9f1C,
+	eGcRw, ejzv8, eQI1I, ep5YS, e4PMm, ezJAy,
+	eGvNC,
+	eXBKe, e7SFe, etruM,
+	eUphL, eHacQ, eMRlc,
+	eTa7W, eMmWK,
+	eQ92R,
+	ez1xU,
+	ertCI, eSry7, ehT6g, e5NNF,
+	eeFrm, eO7O5, eE3CS, eadDV, ecDOg, eGNj1, e8we7,
+	eo32w, efPNf, ejxyz, ektpf, e29fE,
+	eZe3p, eZm20, eXF8L, erLCu, eGuhD, eUedO, etAQS, elYAQ, eRJT9, e84IB, eCF0j, eX5ij, eT0Tb, eOCFQ, eOIf0,
+	eMQq9,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	evzjH, eUHuc, ePUUx, elCE0,
+	eOuGI, eaVS1,
+	ejTBm, e7xb7, eRpwP, eGkJw, enaaf, eDWsv, ec1nb, e6DQE, eEk6J, eKuSZ, e0bhj, ef8OH,
+	ef4SA,
+	eOXbq, etUGv, e0nUE, e3J9p,
+	eNIDC,
+	eLAN4, eAby1,
+	ei0DV, eLLSP,
+	eJCVz, eeCHm, eT7BG, eFzm7, ejaQ4,
+	eKKyN, e12NJ, eYzvJ,
+	eaPAp, e9abn, e06ts,
+	eGIGi, eSDmO, eAfzd, e7mLP, edcvs, enMEQ, e2nhN, eWki0, ePERo, eIz9c, eY1zA,
+	eIB0v, epIzn, eE4FH, e7x2K, eVzE0, eeEDh,
+	e0zfM, ejpOR,
+	e4poC, eEp1W, eTMeK, eOrv0, e3bOb,
+	eCmne, eaVei, eS2Sc, eSYeT, euFpO,
+	ezWul, efyH9,
+	eO6is, ekDKD, ekLAu, eY2XC, eULm1, eyrVT,
+	eTktM, ePnZB, eWCXH, eY51v, eQNcP,
+	eZ8nu, e78Wu, eiVIZ, eeYeV, eZ5Cw, eB7k1, eGWWO, eZ74t, eVduq,
+	eDVnv, eWpN4,
+	e6oup,
+	elB6x, eZoIm,
+	eIClv, eUZED, eMK3D, e4klR, eUtCQ,
+	eQIP6, eiiaM, eGZl8, eAQ3f, ePghE, edv9Q, eEuKN, errde, e0Nss,
+	eEQa2, ejUHP,
+	ei0MW,
+	eTUxk, eZI3K,
+	e8aSP, eH1UY, ezuUR,
+	eCjav, eT21t,
+	eribb, eJbct, eKVpC,
+	ey9mu, ezoAr, eKClW, e9bm2, eFgJn, eIMth, e7pRi, eN3ma,
+	eGb1m, ejZ3Y,
+	eqPP1, exd5X, eZNdE, eO0q7, esgbz, ebKfc, eFKxb, eDpjR,
+	ekXTU,
+	eEGSD, epOlv, ei02D, e0fml, eluFU,
+	e568Z, eE6Fz,
+	erpu1, ekqQg, e1joT, eRCsQ, e1mrp,
+	e5ckR,
+	ed82Y, evaOr,
+	eJcaP, eNDXM, e4ts4, ertwz, eGOsE, edt3g,
+	e3J3L, eV1VQ, eIuaj, e8OMm, eFQkh, eaiNo, eWDPL, ew5ag, enlSP, euAr2, efgr6,
+	eaaet,
+	ey9Pd, eEDYe, e80un, exRMh, eABpI, egGxU, exktW,
+	et5H2, eARXk, ecPIu, eBE2e, eHGU1, eB2Kf, eyKpM,
+	eGUn0, ebAIt,
+	eNn6c, eVK7d, elVa3, eGcAc, eCSMA, eMuD9, e7LJN, eGv7S, eISRi,
+	e7a1c, eOATl,
+	eNdMm, etV7U, eWOIg, e9unR, ewtXw, e5Oc1, e9Q7I, eHH5M, ebY4X, ekn0J, eocFE, eUh7m, e1my7, erozb, eYj6G, ev0Jr, eLBpC, eaqtK, eNvkr,
+	eBBwF, eGfQb, ebSzE, eiGlq,
+	ecxXQ, eOz8R,
+	eS6jc,
+	ehemn, e4e9o, eod8A, erHky,
+	eSnMU, ewrcf, e8kJc, e56Ud,
+	evq7o, eMgnC,
+	eipIn, ew7SH, e2348, eDRVV, eUqEm, eS4EX, eVi4i, e9jfp, eZ6Uo, ecOrQ, e7Q1l, eknCE,
+	eRT7N, et7Iq, e0unT,
+	evu0D,
+	eVGJI, eqFy3, euF38, e8Pyj,
+	ePSKH, e9KfR,
+	e0huV, e6jrm, e5fm5,
+	elMfj, e0G9K, eJqfT, eT5xF, eckBK, eKl3M, eSCy8,
+	esaRQ, eK8hQ,
+	e558F, eG6q2, e2jEb, eGKy5, eBadc, eq7wW, eaE7e,
+	eaQbW, eeUuq,
+	eiuOt, ePFyd, eXjeF, emH1V,
+	ed53G, eS9W1, ew2zi, eMIoS,
+	eavxu, eSlnV,
+	eUdP2, ebWcM, e00ZP, etVX3, eQD5S,
+	eKQtP, eFktY, eVrL6, eOoVJ, eIpa2, eT2AA, eCdFQ, e0HUx,
+	elWPA, eDBVP,
+	eUfS8,
+	ejmHM, e1EoJ,
+	ekxsV, e1Bor, e1Q29, emjtj, egIPa, eMCNv,
+	esR3d, exaze,
+	escBH, e4LDO, ewBRU, e6hbX, etJpn,
+	eQBxG,
+	eESkr, eXTYD, erjPa, euzrc, eQFfF, exQmA, ec56p, e41dj, em9cs, ezO1v, eWq08, eQLPx, euPFF, e8Lwi, eJt39,
+	eluBn,
+	ezueZ,
+	eMaBy, eyXhX,
+	eox5w, eIn2C,
+	eNuWn, eGwGS, eTYkD, et995, eNSLd,
+	eJLZw,
+	ePGSR, eQTkU, etn28,
+	eLCq9, eXmQl, eNEYd, ehvYN, eJGNz,
+	ehN0L, eYjue, evPfh,
+	eCfvS, e5JEF,
+	ePIhu, ehbla,
+	evFwP, eb7ka,
+	eaQcy, ehMXH,
+	eYBOr, ebKAx,
+	e2m6s, e2QGS,
+	egt5A, ehLzU, eitDt, efEnB, eGGs3,
+	ellZt, ezXJi, eh3vj,
+	eQBUl, eicHz,
+	eVZrD, eLJwq,
+	e20YG, eR4jk, enLtx, eR95L, eoIy4, eu5Am, efFtp, eJfgw, eE4nh,
+	eTkZ0,
+	ebZal, eak3c, e51Vq,
+	eH0ko,
+	eIvSI,
+	eExUz, eCFgO,
+	eaW3e, edPle, ey1NG,
+	eaAOg,
+	eRotc,
+	eCagl, egy5m,
+	eIKvK, eJQsq, e0eqM, e3cQX, eHhQB, eR45h, ebG3d,
+	ePrDn,
+	eJ9Lt,
+	efyuB, eVyBf,
+	epUMG, eCSGc,
+	eVvBM, erW5e, eAF1q, e9jeu, eHeWz,
+	eaffA,
+	ew1MU, evx6u, e0cRp,
+	esTH7,
+	eYChP, etDTJ, etZO0, eUddJ, e3qpJ, epRtp, e6SZv, eEzai, eyEnN, ew95H, eq1n7, eTl0M,
+	eBnGT,
+	ebwbK, evxMs, ePhLZ, elggu, e6gO8,
+	eOtCC, ekzJ1,
+	eMh4M, emXZ3, eWHsW, eSREt, e0AE0,
+	eVlGX,
+	e9w9M, ezmDo,
+	eKIMd, ee3YQ,
+	exYvv, ekNun, eFFJh, e5vBb, eejAn,
+	esUYP, eFjDF, eA7x7, eSWvh,
+	ehAv0,
+	eXYwW,
+	eLGAI, eKYBS, edB3r,
+	eQFax, ehCNS, e6vV0,
+	edmmw, edcbM, eqtqy, exlDG, eLDW6, e2X1l,
+	efSQo, evKid, ebDdo,
+	e9IzS, eNBzr, e583S, eGGQo, e9Jhq,
+	eFivo, eDJrY,
+	eA7N4,
+	eX8up, eTrcz, e9D8l, e1vJ2,
+	eECjg, erwKD,
+	e7Y2S, eNzVY, eRb1X, eUOKP, eRsez, ecrmH, eLqcJ, eeq7a, eZ9Mh, eNrOp,
+	ere9V, ePCJM,
+	eM3Ud, eRoLD,
+	eXTm0,
+	eKQCd, eaGsh, eIEXf, e7wPv, eEv8v, ejhOC, e0EV6, eiOdf, e6RfB, ehUTn, ePlwa, e6z4l,
+	e07wa, eSgBo, ewr9l,
+	eVee8, eROFt,
+	ewqNG, eEGT0,
+	e2rer, e6vwF, eBhIM,
+	e0MNd, eoajS, e1JDb, eXsyT, eIevb, eVXN8, ed1hP,
+	ejLeh, evWxC, enAHh, e5sJk, eQnad, eCiSm, eygon, eIflY,
+	ezn6w, eOKWH, edeLa, egm5m, eBRYf, eJmw4, eoqAU, enflg,
+	enPPD, eucea,
+	eruep, eFYRZ,
+	eVe3O, eL0PX, eRUq5, eFfS1, evJpo, ejouB, e14Vp, ecZVp, e8rGG,
+	eeffl, e50pC, ei4UT,
+	eNKFk,
+	e1gdt,
+	eFRDs, eMIiA, eNv7v, ehEEh, eV8IJ, eQhpu,
+	enrkg, ey3RP,
+	eAPxp, eEChd, eDWZg, e5Rsj, eY2AC, ejGMA, eCDaB,
+	ezNxL, eFx1D, eXYPL,
+	e519Z, exGny, erO1c, eI0To, eOnMY, eJr0k, e8QD6, eYs1M, eGczH, eMPA7, e7bTM,
+	eRk3m, egpZm,
+	edqzv, e48oT, e73Jh, eELIH, eAHJ5, e4cx4, erKoF,
+	eYBu9, evhcf, eAao2,
+	eH0yE, ept4Q, enJCa, e6kTP, eVfVP, eD8QV, e3IOl, eQ06i,
+	e74dw, eA88G, ebvLg, eRWGt, eiM6S, emWFp, eTBst, erxPi,
+	eEfj3, eioeR,
+	ehmzE, e7xEj, eeRtv, eDGku, eUZTR, eEyF1, eZXx6, eDAhC, erfHK, ewaIa,
+	e5MSc, eAJyq,
+	eEW8R,
+	eVgJt,
+	eLsDb,
+	e4Gqi, eU9DP, e9z1S, ewygJ, eWALo,
+	eJbVA, ewyhB, eVe3K, eoeDK,
+	eaU53, eOQgG,
+	eiuWf, eYg84, edsHG, eIlAM, e3YxN, ecDyR, eJEMa, e83HJ, eQ5WS, edjLz, eZMpm, e6iny,
+	eotNV, eNjJd, eKD4l, e7AlC, e5YQi, eAuwO,
+	eEON3, evSuM, ed7VQ, eFoGE, eKE3m, eSqJc, enLJM, eZBEI, egtes, eMclw,
+	et64z, eh7OA,
+	eO8BG,
+	eMAqS, eCaS7,
+	egwkr, ehiW8, ePpEn, efBuM, eUais,
+	el6MT, eX2tV,
+	eTJW5, e9pmP,
+	eephE,
+	eqKzl, eKjKK, edqsr, eSb4k,
+	eQG77, ecryR,
+	eC9ZA,
+	eMVkL, eHxHq,
+	e3zt6, eAYs7, eO6lC, eljuV,
+	ey29G, eT4zO, e3jAS, evkCn,
+	ecJav,
+	eF0qV, eoSFy, e5K86,
+	eRxJs,
+	ev3Mz, eqFRa, e99tj,
+	eO2jV, ez7Oa,
+	eL3Ec,
+	eSKtp,
+	evunP, eYgrR, ePVt0, ezgDS, eOazh,
+	eidPf,
+	eUhtL, eVZXV, eSWLu, e06LH, e4vzz, eyOcU, ebnHS, e8RJC, eIVdA, eeStL, eWJkM, elZuI,
+	enChc, eZIGy, eeHGp, eprMq,
+	eO4A9, epAy5, e9YOP, eEaF5, e0bzl, e02ho, e6HEE, e8WFd, e118d, eLkgs, ebP7U, eilLc,
+	eZT2Y, eeHhg, eYVUu,
+	eptVy, e51cU, ecmnA, e5IFN,
+	eU3ZH, emySp, ePXeT,
+	eOHtr, eNEJt, epFAJ,
+	ev6yI, el5oQ, eqctO, e8Vw5,
+	eVlRA, e9OJR, ekfuM, eLKKP,
+	eR7Xc, e7MEh,
+	eASyK, emakO, epZJX, eYj5h,
+	eFUCo, eeXf3, etEoT, eXRQM,
+	eeVun, ebcdv, eJAmy, e2kRm,
+	e6qm0, etGcZ,
+	eg8zr, eRyVO, eIZOj, eZZ4H, ePSqo, eIXsc, egacW,
+	e7UnC, eDmp0, ey7hr,
+	eshQQ, eF68L,
+	eQqPH, eSAtR, es9VT,
+	eO7JH, e5Kw7, erSCf,
+	egacJ, eKunE, eoSMw,
+	eHUQ5,
+	e5Jl7, exk2A, evw8D, eRkch, e1MBd,
+	eF81k, exCTO,
+	eOGWK, efTft, e8A5G,
+	e0a0b, eCqnO, eqrVz, eMaID, eNXqk, eXda2,
+	eDY1t, eStZp, eGw2J, eXPx0, ewFcz, eGWy1, exIS5, eU7wr, eYKQz,
+	eYznT,
+	exdGU,
+	erbxF, eDz3R,
+	eIHaY, e59jm,
+	e50CP, enQdT, ehMKj, efiNs, e3yaW,
+	e1vVV, e6DEn, e0Ren,
+	eH3Ac,
+	eF639, erPlR, etfjo, ezb7c, elqFK, eSJiA, eXitN, e3jTq, e8Igi, e3rSe, eryA0, epO1i,
+	eRGxw,
+	eCvTd, eM7G7, eQIGC,
+	ei7OI, eibUn,
+	erdoi, eO120,
+	evXjB,
+	eiG3Y, esFOX,
+	eyG1G, etw63, eziDN, eOb4c,
+	e4iGX, eNQRY, eOBYq,
+	epqMh, eDGV6, eH7qA, eD1A4,
+	epyYd, e5YIC,
+	e8KaZ, eB5Qf, eo49Z, eQp6V,
+	erBsw, enP63, ePa2S,
+	e9heh, eYl55,
+	eYhrn, epjZv,
+	eOyuC, eYX7R,
+	ep0DD, eRXAd, eldwH,
+	eP1Vz, eQm9Q, exlTL,
+	eFwAk, edLfi, eiKnD, e1SeS, ewCEx, epSau, ewmmE,
+	eHvVL, ev80O, e9jgA, eHlFL, eMB7G, e4A6D, e7vZi, eQ1vX, ed169, e0Ysw, eT8Qn, eAXiC,
+	eKOP2,
+	e3AmD,
+	ej6dc, eIXId,
+	eXNzK, eRfXs, eZk6W, eGrqQ, eth8V, eCwtk, eZECD, e4R2v, eKWxn,
+	exrnj, e4JgV, e20ZB,
+	ewJa9, eIQHl,
+	ePttI, e6IAD, eTVvS,
+	eiQOD, e9AJy,
+	ewjdQ, eO4w6,
+	eeqbe, eaq4Y,
+	efXJP, enr8r, eJ8v7, eRkKt,
+	eJVbw, eV6CU,
+	eZMBQ, e9yFX, eApAV,
+	eEjwj,
+	e29aQ,
+	eb1es, eekGM,
+	eJGP4,
+	eEZVz,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8, eYM1G,
+	ei8fq,
+	ew8W2, eh7fx,
+	eO7Sc,
+	eHeLS,
+	eOxlj,
+	eEmEQ, egW6k,
+	e50ot, eQDQK, e1Oiq, emNCH, eNbPN, eWHSe,
+	eDhBL, e7bco,
+	ecR8G, espaj, ezvg7, eBMia, eFYt6,
+	em5S2, e32gq, e8tbK, ekIdh,
+	eMHc6,
+	edHfd, eIhqg, eMw54, eDAZn,
+	e0EAI, edhr2,
+	eodmk, eFiQL, eREjl, eDHSS, ege4A, eKaoS,
+	eNAs7, exwsX, ekfHq,
+	eH4A1,
+	eW9kk, eaEwZ, e9gmB, eghvH,
+	ecU75, eGBvE, eEYFy,
+	eOfYK, ed9Ix, eD5fK, ePlHw, eXT7t,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eUJN0, esnN2, etvfp,
+	eVmN3,
+	e8vii, eeIKf, e8Ob4, eVHTl,
+	eOAgL, eVccb, e36mY, eErHe, eka1o,
+	egTAA,
+	ewpDb, eBflb,
+	e0oBV, eodil,
+	exFwt, e9dNq,
+	ek3c1, eyQ3d,
+	eZ68c, eVpOU,
+	eiarJ, euhkq, eNh1l, epty5, eWBY1,
+	ebQ7F, e0ems,
+	esnj5, eOa72, eSZ6Z,
+	efNOL, eY4Mg,
+	ejK1f, eqdPk, eVUEk, ejGax, e5iOp,
+	e4m2T, emqpu,
+	ej114, eM8lq, eCZAt, eAxNi,
+	ezigL, eiyyG,
+	ex2BY, eTFMV, ehkdq,
+	eJZpp, eYtHf, e7IGq, eiKP3, e2kx9, eiK7v,
+	eI1Fq, enhKg, e9Jrn, eHJF5, eEuI2,
+	eHIkZ, e4aci,
+	eyBtg, exhb8, eD1ev, em1CB, eOyLv, ePFAZ, e7Bg2, erXax, el3y1, epKdV,
+	e9YyE, eC6bc,
+	eSPe5, eylvu, eBtM8, e5UoP, eKsFN, eipfp, eA5oZ, eHdnD,
+	eMAsX, eGIlO,
+	eoRq5, e4d9f, ed03K, eL0aq, eMjAp, eXCIj, ebm3w, el6Ui, e1tVT,
+	eMJde, eWBkc,
+	exEfl, egGaL, eKnmN, endOB, epuxE,
+	eGyVQ, e5YY0,
+	e3fVl, esWD4, eJ9VP, eq6K6, eaS5r, ePJPd,
+	e5m0W, eoBBO,
+	eermw, enYdc, elmhj, ec5cE, eXLyt,
+	ezoz5, eAlwp, eI75a, e0p7V,
+	e90EQ, ejP53, e1tJh, eXAnE, eFUoz, edlKp, eGj1R, eRX3z, edpvz, eIluT, enXDF,
+	eiTXI, eNYJu,
+	epSv0, enGz5, ewJ2C, eQOuW, eoizh, eWmCO, esG4u, eZhnL, eSaeR, eQXcG,
+	ewhlb, eXcuO,
+	eV601, e3ZJC, eAVC3,
+	eKR8d, ejmuU,
+	eiIZo, e91cY, e7HRX, eXh5P, emext, ehaTJ, eITnO, e01aB,
+	eTTUb, em92E,
+	e3FtW, eLRSS, ewA66, ekUt0, es7sR, en3CI,
+	ey2Nz, ePmnL,
+	e6D0p, eru1W, eq2aK, enbGe, eWUQU,
+	ew4dj, eUTWJ,
+	eD7dy, eaR4m, eq7Ir, eoaZK, ebghi, eQYvP, emlWq, ehd4w, eCm11,
+	e4dsQ, eMXmh,
+	eLczn, eifCN, ecY9N, e6owi, ey4Xq,
+	elD5T, eS1OQ,
+	e2wiA, exlUD, ewcju, eG28a, e04dU, ei0GB, egkbX, eh6Cx,
+	eXHZr, ehQ1o,
+	erRNG, em64p, eEg21, eS3dC, enBE8, ekSwR,
+	eLhik, eROjS,
+	eIn3g, eiUi5, eJv3N, e26cU, ee0Iy,
+	eKjNG, exS9w,
+	eQMhr, eAI91, eTk4j, eugZK, e5oJI, e0CQ3,
+	eGENo, eHAK3,
+	ebMNZ, ezGBm, eDf8a, eOOKj, eFVPC, eyoEk, e3h8b, e0Xw1, eXies, exLTN,
+	eK6dg, e1Tkb,
+	eKTkT, ejNMu,
+	eV46u, eYkKX,
+	eVqCG, eJ7gD, edPzf,
+	eyGD7, ecRyr,
+	enrHv, eMlSE,
+	evunT, eM42W,
+	eHWP1, ed5Ra,
+	eBIUJ, eHsh9,
+	eGe5l, eXrSX,
+	euSCT, eToJo,
+	ez3pb, eM5Et, ebrgs,
+	eSZNd, eHnwd,
+	ea3Oq, eV0Ws, ez2zn,
+	eJR3p, elO2E, eSfU3,
+	eh08G, ehY4K, ej1px,
+	etn0y, eWpZ1,
+	etbaf, eGdNq,
+	ebVnF, e7UZ9,
+	eXLug, eJ4De, e7TK2,
+	eLvF5, eP98a,
+	eEwvL, ecZuD,
+	eda69, eHJhL,
+	e0Y6e, ehbaP,
+	eoyDq, ercMU,
+	egsIJ, ehmXI,
+	egnOp,
+	eeAcu, eAJKM, ej3Cf,
+	elgsV, en9O6,
+	ejZL3, e25N2, e0Zol,
+	eH7lN, elHzd,
+	eDk7W, efICH, ezvPi,
+	eYtJ6, ePt8K,
+	e7F3S, etXtz, e06Eo,
+	eKLP6, eLITG,
+	eXwtu, eTDw4, ec8ZA, ebvsr,
+	eSR5v, eOBdc, eN8Ra,
+	eqj7f, eOiF0, eMZhm,
+	ebuL8, eiN4T,
+	eQlnB, eL3Xk, e9tGi,
+	eKIwc, ejUoq,
+	eaQKR, eLK6S, eubwC,
+	eMGr3, eVz9Q,
+	eIQEL, eAEU6, engnw, eisFk,
+	edJl9, eVpAv,
+	eUdwU, eJcc6, ejYd4,
+	eQ8kL, enwMH, eQ5PS, eSvr3, eD7yS,
+	eKaSk, e0UO8, e5otG,
+	ejwRl, e5qaC,
+	ensJY, eg361, eltu7,
+	eDQfh,
+	eLVHF, ej6Q8,
+	eHtPI, e2HVb,
+	eexZz, eFHci, e1Z1I, ewfAF, eazJw, eKbKj,
+	eZI5M, etJLH, emXhj,
+	eVyEA, edHPl, eFsyz, e7YQ1, ePfzS,
+	eK4gD, ezUdZ, ev1WC,
+	eGhQO, efKeM,
+	etsgE, e6nTA,
+	e1BGb, eMDs4, eD48T,
+	eVKr2, ewcZB,
+	eDbNc, eu1Un,
+	eUFqM, eiGcd,
+	e2ODq, e9Sdl,
+	ekkuD, erTB6,
+	e9RPl, ezrKO, eKC7D, ea052, esS8V,
+	edkim, ewgYC, e5nWd,
+	ea8TI, epWhC, eyvLo, ezQ0F, eC9r4,
+	eW4Hk, eDIFV, etFXp,
+	eDRXt, eSf37,
+	eteaA, eM3I9,
+	evNsO, eCAbq, eLGMZ, eSxOa,
+	e5FEN, e1R4L,
+	ebmPZ, et1Ww, e8Nxm, ed5By, ertc5,
+	eEXoJ, e0GiV, en5Jr,
+	eYNyH, eif7V, eiShS, ezlXn, ecyC1, e96TD,
+	e6kiL, e2RMP, esYKF,
+	ehiK3, egy2i,
+	eNI2v, eg7go,
+	elYv6, ejKN4, ec8Ra, eye69, eClI3, evMYV,
+	eITrH, efo4D, e5G0B,
+	ex3Ng, exho1, ebcjU, eloB7, erxOU, eDXS9, eLJ2Z, eU4US,
+	ePQ9j, evpEQ, ejaC2,
+	eLJwi, eTuqM, e7s9s, eDOu4, e87Mw,
+	egRAx, eVzwr, egcJH,
+	eLs46, ezn4s, egK0h, e2rRi, evv0c, eXt1Y, emJT0, eb8yZ, eHgSb, eMrkN,
+	eOWL7, eptq0, eEqn8,
+	eQAw8, eMdwb, enbir, epOsz, eDi1C, eMctE, eQOc2, eqyOd, eQt8P, eH6uo,
+	eE5b6, ed1Xe, e4hMc,
+	e1H3d, eWZfJ, eiCcA, e9TqV, ehE7q, eiCKi, eFCfQ, e2v3V, e0FSw, ejjdt, eUkBY, ewaNN, eFfka,
+	ezAqZ, emVcy, exBJG, ePaqj, e8PIr, erGfV, eSRvr, e7eqN,
+	ehYqt, efyPL,
+	eI0No, eI431,
+	e3W3e, eRYvb, e2vF5, eD81H, eG1zx, eXR3n, eLMXY, em3MP, eF4FO, eAuEi,
+	euHri, eVVvg, eAp3g,
+	eibBv, escNp,
+	ePhhM, ec3ix,
+	e6CZJ, e1t0b, ea66J,
+	e1GHi, eqyjV,
+	emz8M, ePg2T, euUjj, eUrKN, edAUJ,
+	eSHUm, eepf0, eOulJ,
+	eybNj, eCVFr,
+	eJzuU, eJnZ2,
+	eSc6I, elvQV,
+	eQ8Tb, exVm3,
+	erJb2, el5sS,
+	ebkGX, e0nx4,
+	ecVWK, eMzxC, ejLuL, eFt4C, ekd4D, eAyUg, eRay0,
+	e6E4C, e5m56, eNofm,
+	eeXL9, evfSX,
+	eCC0H, eGmoA,
+	eEMQ0, e0yjS, ejoA4, eNypG, eyN9h,
+	eUBbr, ehwFV, egC2e,
+	eTZXF, eo7df,
+	e0UAU, eKZDc,
+	ezi71, ee4Hc, eh853, eYhkt, eyCKb,
+	e6OJ0, eSman, egdv9,
+	eogFm, enURY,
+	eb6gv, eXOWS,
+	eepyP, ezQhu,
+	er1so, e82Aw,
+	e52b0, ewp5L, esA63, eTIVr, emTHv, eyFmY,
+	ebVKO, eVZ2z, e5zxQ,
+	esPSR, e5RaU, eEwnG, e2q1A, e2BM1,
+	e3XyI, eddIF, eWWIA,
+	eJ5q0, els9f, eR7xg, eAITR, ehPV7, eeQl0, eymox,
+	erv6a, edp7k, ezJMS,
+	egp3J, ee1Ug, ekwKI, eFxuM, eQo7r,
+	ek6qn, eGpeN, e2iZ7,
+	epVeR, ew81y, enoBn, e24yU, esI6W,
+	e7Z4D, egTss, eYLj5, e4oEB, elplN,
+	egIfX, eNMsR, exNkJ, eiIpB,
+	eZxc7, eftqM, ezbUP, eBVwB,
+	eJKjb, eyzDO, ekewc, ecaPe,
+	eEPzz, eBqw4, e0wcA,
+	evD0I, eVEpf, emCY8, ei5oE,
+	evs1g, eaRTh, eg5XZ,
+	eyOH3, ejciH, eYmsP, eJNlQ, eWF4v, eptTV, eix7G, ekjCD, ePMnW, e4c0g, eJHFi, eh8hg, elpCu, eNcjR, elCSN, eXaLz, epKHS, egI0P,
+	eXtP0, efZoI, e8OpE,
+	eyGBy, eIZuR, eLhSu, eZlFc,
+	eqjkI, eGdXJ, e5uch,
+	eVbgg, ehGls, eBkFI, ekxlZ, emQvv,
+	e941i, eQyOk, ehhCI,
+	ey2MI, e2sGn, eC28P, eO7aF, ejsuZ, e1Zty, eYSMB, eDGZj, ecAtF, ebIE7, eeUp0, e60Q8, eKt8Y, eMUQd, eCPB7,
+	eK0tr, ezVTv, eg4ln,
+	etlgF, eFLTV, eSzi6,
+	e2Z8s, exenP, eVKMI,
+	e6o8U, eGKMR, ekDyP, eT2Su, eYo8H,
+	eKOIh, ezLKB, eKgZr,
+	eMZjo, eu54Z, eL473,
+	e9zdE, eVzRm, ery9z,
+	e2HMi, ehqZg, ejgIK,
+	e2QXv, edPTv, eRuc5,
+	eaXMz, e9Dsm, e5bbQ, eENng, ejWqT, eehUG, eUsMv,
+	eOEFF, eZOHo, ehoBK,
+	ergD5, ehyUz, eiQe4,
+	eg5qz, eWmhM, euzfh,
+	ei6Fu, eJhSc, eBbcL, ejwGI,
+	elwwa, etdyH, enIPu,
+	e3DMv, eDk4e, euntw, eTobt,
+	eCIe1, edksI, eajxR,
+	ehTxW, ecWhG,
+	eafXZ, eWdUJ,
+	eR1mP, eOGXW, etpHT, eyOU4, eKfyk,
+	eo2Rj, e53QU, eHTn2, ewQIj,
+	eu1is, eLmoJ, eZ57g, e8XHz, egkfw, e2t4K,
+	eoTEm, ej48V,
+	ehSGw, eGTMM, eInC0,
+	eV188,
+	eOzEk, ephri, eF5R0,
+	evAq0, e42mp,
+	eHAFc, ejjrF,
+	e2q6H, enJ2a,
+	ede0n, eDXpf, e2uvz,
+	e7Is9, eZUV1, e1ecO, ejs39,
+	eB543, eHgBz, emesN,
+	eoQa8, e99Sm,
+	ej7wu, epdH2, eVPd5, eYFjM,
+	eHC9S, eaREB, eRFwo, ewgOP,
+	e0hSW, eAE78,
+	e8VK0, esdCQ,
+	e6JmU, ehJO7, eszmn, eqEjk, eLrxR, eCSJN,
+	eeWND, e3KeG,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eIIom, ekIp3, e0SER, e8Eu9, eto30, eigvJ,
+	e31sm, ezsGJ, elht6, eS6kn, ewWlc,
+	e2upC, e4J5D, emrOE, eXBGR, eVV1j, er1f0,
+	epM0v, ebYow,
+	e3OAV, egcps, enYni,
+	etOXm, e7e92,
+	egtKz, eqCrS, enHZv,
+	eAzgY, eLM8R,
+	eDdAv, etTRD, eCFtr, eIF2t, eX2SR, eCVt0, eqCLR, egklM, eN9Ue, eiZcm, e8K64,
+	eR4W1, emfzE,
+	eQRkO, evZAD, eIbvU,
+	eftjG, eqHON,
+	eGIGf, eR6ur, eEAro,
+	evehk, eLJSw,
+	eEltk, etSXF, exNaB, eB3T0, eRLuc, eOB2f, eDQTK,
+	ecMUe, elFXq,
+	eZv8A, e2I1P, e4lCc, eUAir,
+	eDLdI, ega2r, ePnzg,
+	eP11v, euE4I, ehEAJ, e4xzP,
+	eUIQK, eE8sb,
+	entVA, eeMLd, e36EO, e7SDL, epLmL,
+	elI60, eSscB,
+	eVPFX, eZHWK, ed2Px, ePAav, eMnkF,
+	e7Bza, evCJh,
+	eCIqM, eodFh, ezrEK, eCLRJ, emRDG,
+	eCXTe, eOMP4 smithy.SchemaExtensions
+
+var i7Yy5 = n("AcceptAttachment")
+var iMrjw = n("AssociateConnectPeer")
+var iaaDR = n("AssociateContextStore")
+var iZcCh = n("AssociateCustomerGateway")
+var iDeFz = n("AssociateLink")
+var ihhcb = n("AssociateNetworkScopePrincipal")
+var irQhA = n("AssociateTransitGatewayConnectPeer")
+var iN4fD = n("CreateConnectAttachment")
+var i0Ivg = n("CreateConnection")
+var iNvOU = n("CreateConnectPeer")
+var iDhTN = n("CreateContextStore")
+var i0QvT = n("CreateCoreNetwork")
+var iIEmN = n("CreateCoreNetworkPrefixListAssociation")
+var ipRtx = n("CreateDevice")
+var imsvm = n("CreateDirectConnectGatewayAttachment")
+var iRb7m = n("CreateGlobalNetwork")
+var iB0Y0 = n("CreateLink")
+var iXeDA = n("CreateNetworkScope")
+var i7TPM = n("CreateSite")
+var iuzTw = n("CreateSiteToSiteVpnAttachment")
+var iHRi3 = n("CreateSseConnect")
+var iHLWW = n("CreateSseConnectAttachment")
+var iqGOo = n("CreateSseConnectTransitGatewayAttachment")
+var ivRlk = n("CreateTransitGatewayPeering")
+var i9EQ2 = n("CreateTransitGatewayRouteTableAttachment")
+var ip6o6 = n("CreateVpcAttachment")
+var iGNsk = n("DeleteAttachment")
+var igA3c = n("DeleteConnection")
+var icroQ = n("DeleteConnectPeer")
+var iQNz6 = n("DeleteContextStore")
+var iwj7B = n("DeleteCoreNetwork")
+var iq36S = n("DeleteCoreNetworkPolicyVersion")
+var iCPCA = n("DeleteCoreNetworkPrefixListAssociation")
+var irUoi = n("DeleteDevice")
+var iPraY = n("DeleteGlobalNetwork")
+var iVsjG = n("DeleteLink")
+var ingrJ = n("DeleteNetworkScope")
+var iPRGY = n("DeletePeering")
+var i3kzo = n("DeleteResourcePolicy")
+var iv3VW = n("DeleteSite")
+var icrN8 = n("DeleteSseConnect")
+var iJG5J = n("DeleteSseConnectTransitGatewayAttachment")
+var iIYCZ = n("DeregisterTransitGateway")
+var iGHyx = n("DescribeGlobalNetworks")
+var ip21S = n("DisassociateConnectPeer")
+var i1Yzn = n("DisassociateContextStore")
+var i86qs = n("DisassociateCustomerGateway")
+var iyQBu = n("DisassociateLink")
+var iVsIL = n("DisassociateNetworkScopePrincipal")
+var ib3FW = n("DisassociateTransitGatewayConnectPeer")
+var iPZdP = n("ExecuteCoreNetworkChangeSet")
+var imfJM = n("GetConnectAttachment")
+var idNH6 = n("GetConnections")
+var ihTtn = n("GetConnectPeer")
+var idjIO = n("GetConnectPeerAssociations")
+var iVSad = n("GetContextStore")
+var itFl4 = n("GetContextStoreAssociation")
+var iXAOW = n("GetContextVersion")
+var iso54 = n("GetCoreNetwork")
+var ikts9 = n("GetCoreNetworkChangeEvents")
+var iApvL = n("GetCoreNetworkChangeSet")
+var idpOt = n("GetCoreNetworkPolicy")
+var ikRjM = n("GetCustomerGatewayAssociations")
+var i9GkQ = n("GetDevices")
+var iGhiF = n("GetDirectConnectGatewayAttachment")
+var ij9ZE = n("GetLinkAssociations")
+var it5KU = n("GetLinks")
+var iWk7s = n("GetNetworkResourceCounts")
+var i45NJ = n("GetNetworkResourceRelationships")
+var ivlM8 = n("GetNetworkResources")
+var iWR3Y = n("GetNetworkRoutes")
+var ilM2m = n("GetNetworkScope")
+var iOSvF = n("GetNetworkTelemetry")
+var ibnaL = n("GetResourcePolicy")
+var ifzPP = n("GetRouteAnalysis")
+var i1ql7 = n("GetSites")
+var i30GQ = n("GetSiteToSiteVpnAttachment")
+var iw2WV = n("GetSseConnect")
+var i7gFO = n("GetSseConnectAttachment")
+var iuHWa = n("GetSseConnectRoutes")
+var i5CJw = n("GetSseConnectTransitGatewayAttachment")
+var iR1Wo = n("GetTransitGatewayConnectPeerAssociations")
+var iKAc1 = n("GetTransitGatewayPeering")
+var iJXRu = n("GetTransitGatewayRegistrations")
+var iSHAP = n("GetTransitGatewayRouteTableAttachment")
+var iVxx5 = n("GetVpcAttachment")
+var infDL = n("ListAttachmentNatConfigurations")
+var i4QMI = n("ListAttachmentRoutingPolicyAssociations")
+var iEfvl = n("ListAttachments")
+var i9UFY = n("ListConnectPeers")
+var iNTPf = n("ListContextChanges")
+var i8rCN = n("ListContexts")
+var ivq1r = n("ListContextStoreAssociations")
+var iPxsw = n("ListContextStores")
+var idoHW = n("ListCoreNetworkDryRunRoutes")
+var iWxHJ = n("ListCoreNetworkPolicyVersions")
+var iTY1S = n("ListCoreNetworkPrefixListAssociations")
+var i7icq = n("ListCoreNetworkRoutingInformation")
+var iYMtV = n("ListCoreNetworks")
+var iGZMH = n("ListNetworkScopePrincipals")
+var i544x = n("ListNetworkScopes")
+var itT84 = n("ListOrganizationServiceAccessStatus")
+var iPcCb = n("ListPeerings")
+var imEsA = n("ListSseConnects")
+var iqDUG = n("ListSseConnectTransitGatewayAttachments")
+var im6Ph = n("ListSSERegions")
+var iM9Sf = n("ListTagsForResource")
+var iKjTw = n("PutAttachmentRoutingPolicyLabel")
+var iDnCp = n("PutCoreNetworkPolicy")
+var ioTjO = n("PutResourcePolicy")
+var ifD5U = n("RegisterTransitGateway")
+var ioePg = n("RejectAttachment")
+var i79R6 = n("RemoveAttachmentRoutingPolicyLabel")
+var iTB9l = n("RestoreCoreNetworkPolicyVersion")
+var iS9oL = n("StartCoreNetworkPolicyDryRun")
+var iyxdi = n("StartOrganizationServiceAccessUpdate")
+var imcEZ = n("StartRouteAnalysis")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i6CWz = n("UpdateAttachmentNatConfiguration")
+var i6a4q = n("UpdateConnection")
+var iguCk = n("UpdateContextStore")
+var i8YJ1 = n("UpdateCoreNetwork")
+var if0p5 = n("UpdateDevice")
+var ijXIV = n("UpdateDirectConnectGatewayAttachment")
+var i9Hp0 = n("UpdateGlobalNetwork")
+var iEDoQ = n("UpdateLink")
+var iuILj = n("UpdateNetworkResourceMetadata")
+var ijr2K = n("UpdateNetworkScope")
+var ilsKr = n("UpdateSite")
+var iYFK2 = n("UpdateSseConnect")
+var ij57a = n("UpdateVpcAttachment")
+var iGNuJ = n("NetworkManager")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iyHvt = n("AccountStatus")
+var ic4nE = n("AccountStatusList")
+var imxr0 = n("Action")
+var iZZRW = n("Attachment")
+var iqX00 = n("AttachmentError")
+var iy5gF = n("AttachmentErrorCode")
+var id55V = n("AttachmentErrorList")
+var iFeiY = n("AttachmentId")
+var iyuzD = n("AttachmentList")
+var iqaq8 = n("AttachmentNatConfiguration")
+var ilHz0 = n("AttachmentNatConfigurationList")
+var iJg3K = n("AttachmentRoutingPolicyAssociationsList")
+var iO5OQ = n("AttachmentRoutingPolicyAssociationSummary")
+var injBG = n("AttachmentState")
+var iGcRw = n("AttachmentType")
+var iGvNC = n("AWSAccountId")
+var iXBKe = n("AWSLocation")
+var iUphL = n("Bandwidth")
+var iTa7W = n("BgpOptions")
+var iQ92R = n("Boolean")
+var iz1xU = n("BoxedBoolean")
+var irtCI = n("ChangeAction")
+var ieFrm = n("ChangeSetState")
+var io32w = n("ChangeStatus")
+var iZe3p = n("ChangeType")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var ivzjH = n("ConnectAttachment")
+var iOuGI = n("ConnectAttachmentOptions")
+var ijTBm = n("Connection")
+var if4SA = n("ConnectionArn")
+var iOXbq = n("ConnectionHealth")
+var iNIDC = n("ConnectionId")
+var iLAN4 = n("ConnectionIdList")
+var ii0DV = n("ConnectionList")
+var iJCVz = n("ConnectionState")
+var iKKyN = n("ConnectionStatus")
+var iaPAp = n("ConnectionType")
+var iGIGi = n("ConnectPeer")
+var iIB0v = n("ConnectPeerAssociation")
+var i0zfM = n("ConnectPeerAssociationList")
+var i4poC = n("ConnectPeerAssociationState")
+var iCmne = n("ConnectPeerBgpConfiguration")
+var izWul = n("ConnectPeerBgpConfigurationList")
+var iO6is = n("ConnectPeerConfiguration")
+var iTktM = n("ConnectPeerError")
+var iZ8nu = n("ConnectPeerErrorCode")
+var iDVnv = n("ConnectPeerErrorList")
+var i6oup = n("ConnectPeerId")
+var ilB6x = n("ConnectPeerIdList")
+var iIClv = n("ConnectPeerState")
+var iQIP6 = n("ConnectPeerSummary")
+var iEQa2 = n("ConnectPeerSummaryList")
+var ii0MW = n("ConstrainedString")
+var iTUxk = n("ConstrainedStringList")
+var i8aSP = n("ContextChange")
+var iCjav = n("ContextChangeList")
+var iribb = n("ContextChangeType")
+var iy9mu = n("ContextEntry")
+var iGb1m = n("ContextList")
+var iqPP1 = n("ContextStore")
+var ikXTU = n("ContextStoreArn")
+var iEGSD = n("ContextStoreAssociation")
+var i568Z = n("ContextStoreAssociationList")
+var irpu1 = n("ContextStoreAssociationState")
+var i5ckR = n("ContextStoreId")
+var id82Y = n("ContextStoreList")
+var iJcaP = n("ContextStoreState")
+var i3J3L = n("CoreNetwork")
+var iaaet = n("CoreNetworkArn")
+var iy9Pd = n("CoreNetworkChange")
+var it5H2 = n("CoreNetworkChangeEvent")
+var iGUn0 = n("CoreNetworkChangeEventList")
+var iNn6c = n("CoreNetworkChangeEventValues")
+var i7a1c = n("CoreNetworkChangeList")
+var iNdMm = n("CoreNetworkChangeValues")
+var iBBwF = n("CoreNetworkEdge")
+var icxXQ = n("CoreNetworkEdgeList")
+var iS6jc = n("CoreNetworkId")
+var ihemn = n("CoreNetworkNetworkFunctionGroup")
+var iSnMU = n("CoreNetworkNetworkFunctionGroupIdentifier")
+var ivq7o = n("CoreNetworkNetworkFunctionGroupList")
+var iipIn = n("CoreNetworkPolicy")
+var iRT7N = n("CoreNetworkPolicyAlias")
+var ivu0D = n("CoreNetworkPolicyDocument")
+var iVGJI = n("CoreNetworkPolicyError")
+var iPSKH = n("CoreNetworkPolicyErrorList")
+var i0huV = n("CoreNetworkPolicyException")
+var ilMfj = n("CoreNetworkPolicyVersion")
+var isaRQ = n("CoreNetworkPolicyVersionList")
+var i558F = n("CoreNetworkRoutingInformation")
+var iaQbW = n("CoreNetworkRoutingInformationList")
+var iiuOt = n("CoreNetworkSegment")
+var id53G = n("CoreNetworkSegmentEdgeIdentifier")
+var iavxu = n("CoreNetworkSegmentList")
+var iUdP2 = n("CoreNetworkState")
+var iKQtP = n("CoreNetworkSummary")
+var ilWPA = n("CoreNetworkSummaryList")
+var iUfS8 = n("CustomerGatewayArn")
+var ijmHM = n("CustomerGatewayArnList")
+var ikxsV = n("CustomerGatewayAssociation")
+var isR3d = n("CustomerGatewayAssociationList")
+var iscBH = n("CustomerGatewayAssociationState")
+var iQBxG = n("DateTime")
+var iESkr = n("Device")
+var iluBn = n("DeviceArn")
+var izueZ = n("DeviceId")
+var iMaBy = n("DeviceIdList")
+var iox5w = n("DeviceList")
+var iNuWn = n("DeviceState")
+var iJLZw = n("DirectConnectGatewayArn")
+var iPGSR = n("DirectConnectGatewayAttachment")
+var iLCq9 = n("DryRunChangeState")
+var ihN0L = n("DryRunFilterMap")
+var iCfvS = n("DryRunFilterValues")
+var iPIhu = n("DryRunOperation")
+var ivFwP = n("DryRunRouteChangeStateList")
+var iaQcy = n("DryRunRouteFilterList")
+var iYBOr = n("DryRunRouteStateList")
+var i2m6s = n("DryRunRouteTypeList")
+var igt5A = n("DryRunState")
+var illZt = n("EdgeOverride")
+var iQBUl = n("EdgeSet")
+var iVZrD = n("EdgeSetList")
+var i20YG = n("ErrorReasonCode")
+var iTkZ0 = n("ExceptionContextKey")
+var ibZal = n("ExceptionContextMap")
+var iH0ko = n("ExceptionContextValue")
+var iIvSI = n("ExternalRegionCode")
+var iExUz = n("ExternalRegionCodeList")
+var iaW3e = n("FilterMap")
+var iaAOg = n("FilterName")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iIKvK = n("GlobalNetwork")
+var iPrDn = n("GlobalNetworkArn")
+var iJ9Lt = n("GlobalNetworkId")
+var ifyuB = n("GlobalNetworkIdList")
+var ipUMG = n("GlobalNetworkList")
+var iVvBM = n("GlobalNetworkState")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var isTH7 = n("IPAddress")
+var iYChP = n("Link")
+var iBnGT = n("LinkArn")
+var ibwbK = n("LinkAssociation")
+var iOtCC = n("LinkAssociationList")
+var iMh4M = n("LinkAssociationState")
+var iVlGX = n("LinkId")
+var i9w9M = n("LinkIdList")
+var iKIMd = n("LinkList")
+var ixYvv = n("LinkState")
+var isUYP = n("Location")
+var ihAv0 = n("Long")
+var iXYwW = n("MaxResults")
+var iLGAI = n("MultipathResilienceChangeValues")
+var iQFax = n("MultipathResilienceMode")
+var idmmw = n("NatGatewaySupportState")
+var ifSQo = n("NatGatewaySupportValue")
+var i9IzS = n("NatRule")
+var iFivo = n("NatRuleList")
+var iA7N4 = n("NatRuleNumber")
+var iX8up = n("NatRuleRequest")
+var iECjg = n("NatRuleRequestList")
+var i7Y2S = n("NatRuleState")
+var ire9V = n("NetworkFunctionGroup")
+var iM3Ud = n("NetworkFunctionGroupList")
+var iXTm0 = n("NetworkFunctionGroupName")
+var iKQCd = n("NetworkResource")
+var i07wa = n("NetworkResourceCount")
+var iVee8 = n("NetworkResourceCountList")
+var iwqNG = n("NetworkResourceList")
+var i2rer = n("NetworkResourceMetadataMap")
+var i0MNd = n("NetworkResourceSummary")
+var ijLeh = n("NetworkRoute")
+var izn6w = n("NetworkRouteDestination")
+var inPPD = n("NetworkRouteDestinationList")
+var iruep = n("NetworkRouteList")
+var iVe3O = n("NetworkScope")
+var ieffl = n("NetworkScopeAccessMode")
+var iNKFk = n("NetworkScopeArn")
+var i1gdt = n("NetworkScopeId")
+var iFRDs = n("NetworkScopePrincipal")
+var inrkg = n("NetworkScopePrincipalList")
+var iAPxp = n("NetworkScopePrincipalState")
+var izNxL = n("NetworkScopePrincipalStateReason")
+var i519Z = n("NetworkScopePrincipalStateReasonCode")
+var iRk3m = n("NetworkScopeRegionList")
+var idqzv = n("NetworkScopeState")
+var iYBu9 = n("NetworkScopeStateReason")
+var iH0yE = n("NetworkScopeStateReasonCode")
+var i74dw = n("NetworkScopeSummary")
+var iEfj3 = n("NetworkScopeSummaryList")
+var ihmzE = n("NetworkTelemetry")
+var i5MSc = n("NetworkTelemetryList")
+var iEW8R = n("NextToken")
+var iVgJt = n("OrganizationAwsServiceAccessStatus")
+var iLsDb = n("OrganizationId")
+var i4Gqi = n("OrganizationStatus")
+var iJbVA = n("PathComponent")
+var iaU53 = n("PathComponentList")
+var iiuWf = n("Peering")
+var iotNV = n("PeeringError")
+var iEON3 = n("PeeringErrorCode")
+var it64z = n("PeeringErrorList")
+var iO8BG = n("PeeringId")
+var iMAqS = n("PeeringList")
+var igwkr = n("PeeringState")
+var il6MT = n("PeeringType")
+var iTJW5 = n("PermissionsErrorContext")
+var iephE = n("PrefixListArn")
+var iqKzl = n("PrefixListAssociation")
+var iQG77 = n("PrefixListAssociationList")
+var iC9ZA = n("Principal")
+var iMVkL = n("PrincipalList")
+var i3zt6 = n("ProposedNetworkFunctionGroupChange")
+var iy29G = n("ProposedSegmentChange")
+var icJav = n("ReasonContextKey")
+var iF0qV = n("ReasonContextMap")
+var iRxJs = n("ReasonContextValue")
+var iv3Mz = n("Relationship")
+var iO2jV = n("RelationshipList")
+var iL3Ec = n("ResourceArn")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iidPf = n("RetryAfterSeconds")
+var iUhtL = n("RouteAnalysis")
+var inChc = n("RouteAnalysisCompletion")
+var iO4A9 = n("RouteAnalysisCompletionReasonCode")
+var iZT2Y = n("RouteAnalysisCompletionResultCode")
+var iptVy = n("RouteAnalysisEndpointOptions")
+var iU3ZH = n("RouteAnalysisEndpointOptionsSpecification")
+var iOHtr = n("RouteAnalysisPath")
+var iv6yI = n("RouteAnalysisStatus")
+var iVlRA = n("RouteState")
+var iR7Xc = n("RouteStateList")
+var iASyK = n("RouteTableIdentifier")
+var iFUCo = n("RouteTableType")
+var ieVun = n("RouteType")
+var i6qm0 = n("RouteTypeList")
+var ig8zr = n("RoutingInformationNextHop")
+var i7UnC = n("RoutingPolicyAssociationDetail")
+var ishQQ = n("RoutingPolicyAssociationDetailsList")
+var iQqPH = n("RoutingPolicyDirection")
+var iO7JH = n("SegmentActionServiceInsertion")
+var igacJ = n("SendViaMode")
+var iHUQ5 = n("ServerSideString")
+var i5Jl7 = n("ServiceInsertionAction")
+var iF81k = n("ServiceInsertionActionList")
+var iOGWK = n("ServiceInsertionSegments")
+var i0a0b = n("ServiceQuotaExceededException")
+var iDY1t = n("Site")
+var iYznT = n("SiteArn")
+var ixdGU = n("SiteId")
+var irbxF = n("SiteIdList")
+var iIHaY = n("SiteList")
+var i50CP = n("SiteState")
+var i1vVV = n("SiteToSiteVpnAttachment")
+var iH3Ac = n("SLRDeploymentStatus")
+var iF639 = n("SseConnect")
+var iRGxw = n("SseConnectArn")
+var iCvTd = n("SseConnectAttachment")
+var ii7OI = n("SseConnectAttachmentRegion")
+var irdoi = n("SseConnectAttachmentRegionList")
+var ivXjB = n("SseConnectId")
+var iiG3Y = n("SseConnectList")
+var iyG1G = n("SseConnectPartnerLinkStatus")
+var i4iGX = n("SseConnectPeerHealthStatus")
+var ipqMh = n("SseConnectRoute")
+var ipyYd = n("SseConnectRouteCidrMatchList")
+var i8KaZ = n("SseConnectRouteDestination")
+var irBsw = n("SseConnectRouteDestinationFilterMap")
+var i9heh = n("SseConnectRouteDestinationList")
+var iYhrn = n("SseConnectRouteFilterValues")
+var iOyuC = n("SseConnectRouteList")
+var ip0DD = n("SseConnectRouteSource")
+var iP1Vz = n("SseConnectSseRegion")
+var iFwAk = n("SseConnectState")
+var iHvVL = n("SseConnectTransitGatewayAttachment")
+var iKOP2 = n("SseConnectTransitGatewayAttachmentArn")
+var i3AmD = n("SseConnectTransitGatewayAttachmentId")
+var ij6dc = n("SseConnectTransitGatewayAttachmentList")
+var iXNzK = n("SseConnectTransitGatewayAttachmentState")
+var ixrnj = n("SseConnectTransitGatewayAttachmentStateReason")
+var iwJa9 = n("SseConnectTransitGatewayAttachmentStateReasonCode")
+var iPttI = n("SseLicenseModel")
+var iiQOD = n("SseRegionList")
+var iwjdQ = n("SseRegionNameList")
+var ieqbe = n("SseRouteCoreNetworkDestination")
+var ifXJP = n("SseRouteSseDestination")
+var iJVbw = n("SseRouteTransitGatewayDestination")
+var iZMBQ = n("SseRouteType")
+var iEjwj = n("SseVendor")
+var i29aQ = n("SubnetArn")
+var ib1es = n("SubnetArnList")
+var iJGP4 = n("SynthesizedJsonCoreNetworkPolicyDocument")
+var iEZVz = n("SynthesizedJsonResourcePolicyDocument")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ii8fq = n("TransitGatewayArn")
+var iw8W2 = n("TransitGatewayArnList")
+var iO7Sc = n("TransitGatewayAttachmentArn")
+var iHeLS = n("TransitGatewayAttachmentId")
+var iOxlj = n("TransitGatewayConnectPeerArn")
+var iEmEQ = n("TransitGatewayConnectPeerArnList")
+var i50ot = n("TransitGatewayConnectPeerAssociation")
+var iDhBL = n("TransitGatewayConnectPeerAssociationList")
+var icR8G = n("TransitGatewayConnectPeerAssociationState")
+var im5S2 = n("TransitGatewayPeering")
+var iMHc6 = n("TransitGatewayPeeringAttachmentId")
+var idHfd = n("TransitGatewayRegistration")
+var i0EAI = n("TransitGatewayRegistrationList")
+var iodmk = n("TransitGatewayRegistrationState")
+var iNAs7 = n("TransitGatewayRegistrationStateReason")
+var iH4A1 = n("TransitGatewayRouteTableArn")
+var iW9kk = n("TransitGatewayRouteTableAttachment")
+var icU75 = n("TunnelProtocol")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iUJN0 = n("Via")
+var iVmN3 = n("VpcArn")
+var i8vii = n("VpcAttachment")
+var iOAgL = n("VpcOptions")
+var igTAA = n("VpnConnectionArn")
+var iwpDb = n("WhenSentTo")
+var i0oBV = n("WhenSentToSegmentsList")
+var ixFwt = n("WithEdgeOverridesList")
+var ik3c1 = n("AcceptAttachmentRequest")
+var iZ68c = n("AcceptAttachmentResponse")
+var iiarJ = n("AssociateConnectPeerRequest")
+var ibQ7F = n("AssociateConnectPeerResponse")
+var isnj5 = n("AssociateContextStoreRequest")
+var ifNOL = n("AssociateContextStoreResponse")
+var ijK1f = n("AssociateCustomerGatewayRequest")
+var i4m2T = n("AssociateCustomerGatewayResponse")
+var ij114 = n("AssociateLinkRequest")
+var izigL = n("AssociateLinkResponse")
+var ix2BY = n("AssociateNetworkScopePrincipalRequest")
+var iJZpp = n("AssociateNetworkScopePrincipalResponse")
+var iI1Fq = n("AssociateTransitGatewayConnectPeerRequest")
+var iHIkZ = n("AssociateTransitGatewayConnectPeerResponse")
+var iyBtg = n("CreateConnectAttachmentRequest")
+var i9YyE = n("CreateConnectAttachmentResponse")
+var iSPe5 = n("CreateConnectionRequest")
+var iMAsX = n("CreateConnectionResponse")
+var ioRq5 = n("CreateConnectPeerRequest")
+var iMJde = n("CreateConnectPeerResponse")
+var ixEfl = n("CreateContextStoreRequest")
+var iGyVQ = n("CreateContextStoreResponse")
+var i3fVl = n("CreateCoreNetworkRequest")
+var i5m0W = n("CreateCoreNetworkResponse")
+var iermw = n("CreateCoreNetworkPrefixListAssociationRequest")
+var izoz5 = n("CreateCoreNetworkPrefixListAssociationResponse")
+var i90EQ = n("CreateDeviceRequest")
+var iiTXI = n("CreateDeviceResponse")
+var ipSv0 = n("CreateDirectConnectGatewayAttachmentRequest")
+var iwhlb = n("CreateDirectConnectGatewayAttachmentResponse")
+var iV601 = n("CreateGlobalNetworkRequest")
+var iKR8d = n("CreateGlobalNetworkResponse")
+var iiIZo = n("CreateLinkRequest")
+var iTTUb = n("CreateLinkResponse")
+var i3FtW = n("CreateNetworkScopeRequest")
+var iy2Nz = n("CreateNetworkScopeResponse")
+var i6D0p = n("CreateSiteRequest")
+var iw4dj = n("CreateSiteResponse")
+var iD7dy = n("CreateSiteToSiteVpnAttachmentRequest")
+var i4dsQ = n("CreateSiteToSiteVpnAttachmentResponse")
+var iLczn = n("CreateSseConnectAttachmentRequest")
+var ilD5T = n("CreateSseConnectAttachmentResponse")
+var i2wiA = n("CreateSseConnectRequest")
+var iXHZr = n("CreateSseConnectResponse")
+var irRNG = n("CreateSseConnectTransitGatewayAttachmentRequest")
+var iLhik = n("CreateSseConnectTransitGatewayAttachmentResponse")
+var iIn3g = n("CreateTransitGatewayPeeringRequest")
+var iKjNG = n("CreateTransitGatewayPeeringResponse")
+var iQMhr = n("CreateTransitGatewayRouteTableAttachmentRequest")
+var iGENo = n("CreateTransitGatewayRouteTableAttachmentResponse")
+var ibMNZ = n("CreateVpcAttachmentRequest")
+var iK6dg = n("CreateVpcAttachmentResponse")
+var iKTkT = n("DeleteAttachmentRequest")
+var iV46u = n("DeleteAttachmentResponse")
+var iVqCG = n("DeleteConnectionRequest")
+var iyGD7 = n("DeleteConnectionResponse")
+var inrHv = n("DeleteConnectPeerRequest")
+var ivunT = n("DeleteConnectPeerResponse")
+var iHWP1 = n("DeleteContextStoreRequest")
+var iBIUJ = n("DeleteContextStoreResponse")
+var iGe5l = n("DeleteCoreNetworkRequest")
+var iuSCT = n("DeleteCoreNetworkResponse")
+var iz3pb = n("DeleteCoreNetworkPolicyVersionRequest")
+var iSZNd = n("DeleteCoreNetworkPolicyVersionResponse")
+var ia3Oq = n("DeleteCoreNetworkPrefixListAssociationRequest")
+var iJR3p = n("DeleteCoreNetworkPrefixListAssociationResponse")
+var ih08G = n("DeleteDeviceRequest")
+var itn0y = n("DeleteDeviceResponse")
+var itbaf = n("DeleteGlobalNetworkRequest")
+var ibVnF = n("DeleteGlobalNetworkResponse")
+var iXLug = n("DeleteLinkRequest")
+var iLvF5 = n("DeleteLinkResponse")
+var iEwvL = n("DeleteNetworkScopeRequest")
+var ida69 = n("DeleteNetworkScopeResponse")
+var i0Y6e = n("DeletePeeringRequest")
+var ioyDq = n("DeletePeeringResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var ieAcu = n("DeleteSiteRequest")
+var ilgsV = n("DeleteSiteResponse")
+var ijZL3 = n("DeleteSseConnectRequest")
+var iH7lN = n("DeleteSseConnectResponse")
+var iDk7W = n("DeleteSseConnectTransitGatewayAttachmentRequest")
+var iYtJ6 = n("DeleteSseConnectTransitGatewayAttachmentResponse")
+var i7F3S = n("DeregisterTransitGatewayRequest")
+var iKLP6 = n("DeregisterTransitGatewayResponse")
+var iXwtu = n("DescribeGlobalNetworksRequest")
+var iSR5v = n("DescribeGlobalNetworksResponse")
+var iqj7f = n("DisassociateConnectPeerRequest")
+var ibuL8 = n("DisassociateConnectPeerResponse")
+var iQlnB = n("DisassociateContextStoreRequest")
+var iKIwc = n("DisassociateContextStoreResponse")
+var iaQKR = n("DisassociateCustomerGatewayRequest")
+var iMGr3 = n("DisassociateCustomerGatewayResponse")
+var iIQEL = n("DisassociateLinkRequest")
+var idJl9 = n("DisassociateLinkResponse")
+var iUdwU = n("DisassociateNetworkScopePrincipalRequest")
+var iQ8kL = n("DisassociateNetworkScopePrincipalResponse")
+var iKaSk = n("DisassociateTransitGatewayConnectPeerRequest")
+var ijwRl = n("DisassociateTransitGatewayConnectPeerResponse")
+var insJY = n("ExecuteCoreNetworkChangeSetRequest")
+var iDQfh = n("ExecuteCoreNetworkChangeSetResponse")
+var iLVHF = n("GetConnectAttachmentRequest")
+var iHtPI = n("GetConnectAttachmentResponse")
+var iexZz = n("GetConnectionsRequest")
+var iZI5M = n("GetConnectionsResponse")
+var iVyEA = n("GetConnectPeerAssociationsRequest")
+var iK4gD = n("GetConnectPeerAssociationsResponse")
+var iGhQO = n("GetConnectPeerRequest")
+var itsgE = n("GetConnectPeerResponse")
+var i1BGb = n("GetContextStoreAssociationRequest")
+var iVKr2 = n("GetContextStoreAssociationResponse")
+var iDbNc = n("GetContextStoreRequest")
+var iUFqM = n("GetContextStoreResponse")
+var i2ODq = n("GetContextVersionRequest")
+var ikkuD = n("GetContextVersionResponse")
+var i9RPl = n("GetCoreNetworkChangeEventsRequest")
+var idkim = n("GetCoreNetworkChangeEventsResponse")
+var ia8TI = n("GetCoreNetworkChangeSetRequest")
+var iW4Hk = n("GetCoreNetworkChangeSetResponse")
+var iDRXt = n("GetCoreNetworkRequest")
+var iteaA = n("GetCoreNetworkResponse")
+var ivNsO = n("GetCoreNetworkPolicyRequest")
+var i5FEN = n("GetCoreNetworkPolicyResponse")
+var ibmPZ = n("GetCustomerGatewayAssociationsRequest")
+var iEXoJ = n("GetCustomerGatewayAssociationsResponse")
+var iYNyH = n("GetDevicesRequest")
+var i6kiL = n("GetDevicesResponse")
+var ihiK3 = n("GetDirectConnectGatewayAttachmentRequest")
+var iNI2v = n("GetDirectConnectGatewayAttachmentResponse")
+var ilYv6 = n("GetLinkAssociationsRequest")
+var iITrH = n("GetLinkAssociationsResponse")
+var ix3Ng = n("GetLinksRequest")
+var iPQ9j = n("GetLinksResponse")
+var iLJwi = n("GetNetworkResourceCountsRequest")
+var igRAx = n("GetNetworkResourceCountsResponse")
+var iLs46 = n("GetNetworkResourceRelationshipsRequest")
+var iOWL7 = n("GetNetworkResourceRelationshipsResponse")
+var iQAw8 = n("GetNetworkResourcesRequest")
+var iE5b6 = n("GetNetworkResourcesResponse")
+var i1H3d = n("GetNetworkRoutesRequest")
+var izAqZ = n("GetNetworkRoutesResponse")
+var ihYqt = n("GetNetworkScopeRequest")
+var iI0No = n("GetNetworkScopeResponse")
+var i3W3e = n("GetNetworkTelemetryRequest")
+var iuHri = n("GetNetworkTelemetryResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var i6CZJ = n("GetRouteAnalysisRequest")
+var i1GHi = n("GetRouteAnalysisResponse")
+var imz8M = n("GetSitesRequest")
+var iSHUm = n("GetSitesResponse")
+var iybNj = n("GetSiteToSiteVpnAttachmentRequest")
+var iJzuU = n("GetSiteToSiteVpnAttachmentResponse")
+var iSc6I = n("GetSseConnectAttachmentRequest")
+var iQ8Tb = n("GetSseConnectAttachmentResponse")
+var irJb2 = n("GetSseConnectRequest")
+var ibkGX = n("GetSseConnectResponse")
+var icVWK = n("GetSseConnectRoutesRequest")
+var i6E4C = n("GetSseConnectRoutesResponse")
+var ieXL9 = n("GetSseConnectTransitGatewayAttachmentRequest")
+var iCC0H = n("GetSseConnectTransitGatewayAttachmentResponse")
+var iEMQ0 = n("GetTransitGatewayConnectPeerAssociationsRequest")
+var iUBbr = n("GetTransitGatewayConnectPeerAssociationsResponse")
+var iTZXF = n("GetTransitGatewayPeeringRequest")
+var i0UAU = n("GetTransitGatewayPeeringResponse")
+var izi71 = n("GetTransitGatewayRegistrationsRequest")
+var i6OJ0 = n("GetTransitGatewayRegistrationsResponse")
+var iogFm = n("GetTransitGatewayRouteTableAttachmentRequest")
+var ib6gv = n("GetTransitGatewayRouteTableAttachmentResponse")
+var iepyP = n("GetVpcAttachmentRequest")
+var ir1so = n("GetVpcAttachmentResponse")
+var i52b0 = n("ListAttachmentNatConfigurationsRequest")
+var ibVKO = n("ListAttachmentNatConfigurationsResponse")
+var isPSR = n("ListAttachmentRoutingPolicyAssociationsRequest")
+var i3XyI = n("ListAttachmentRoutingPolicyAssociationsResponse")
+var iJ5q0 = n("ListAttachmentsRequest")
+var irv6a = n("ListAttachmentsResponse")
+var igp3J = n("ListConnectPeersRequest")
+var ik6qn = n("ListConnectPeersResponse")
+var ipVeR = n("ListContextChangesRequest")
+var i7Z4D = n("ListContextChangesResponse")
+var igIfX = n("ListContextsRequest")
+var iZxc7 = n("ListContextsResponse")
+var iJKjb = n("ListContextStoreAssociationsRequest")
+var iEPzz = n("ListContextStoreAssociationsResponse")
+var ivD0I = n("ListContextStoresRequest")
+var ivs1g = n("ListContextStoresResponse")
+var iyOH3 = n("ListCoreNetworkDryRunRoutesRequest")
+var iXtP0 = n("ListCoreNetworkDryRunRoutesResponse")
+var iyGBy = n("ListCoreNetworkPolicyVersionsRequest")
+var iqjkI = n("ListCoreNetworkPolicyVersionsResponse")
+var iVbgg = n("ListCoreNetworkPrefixListAssociationsRequest")
+var i941i = n("ListCoreNetworkPrefixListAssociationsResponse")
+var iy2MI = n("ListCoreNetworkRoutingInformationRequest")
+var iK0tr = n("ListCoreNetworkRoutingInformationResponse")
+var itlgF = n("ListCoreNetworksRequest")
+var i2Z8s = n("ListCoreNetworksResponse")
+var i6o8U = n("ListNetworkScopePrincipalsRequest")
+var iKOIh = n("ListNetworkScopePrincipalsResponse")
+var iMZjo = n("ListNetworkScopesRequest")
+var i9zdE = n("ListNetworkScopesResponse")
+var i2HMi = n("ListOrganizationServiceAccessStatusRequest")
+var i2QXv = n("ListOrganizationServiceAccessStatusResponse")
+var iaXMz = n("ListPeeringsRequest")
+var iOEFF = n("ListPeeringsResponse")
+var irgD5 = n("ListSseConnectsRequest")
+var ig5qz = n("ListSseConnectsResponse")
+var ii6Fu = n("ListSseConnectTransitGatewayAttachmentsRequest")
+var ilwwa = n("ListSseConnectTransitGatewayAttachmentsResponse")
+var i3DMv = n("ListSSERegionsRequest")
+var iCIe1 = n("ListSSERegionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iR1mP = n("PutAttachmentRoutingPolicyLabelRequest")
+var io2Rj = n("PutAttachmentRoutingPolicyLabelResponse")
+var iu1is = n("PutCoreNetworkPolicyRequest")
+var ioTEm = n("PutCoreNetworkPolicyResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iOzEk = n("RegisterTransitGatewayRequest")
+var ivAq0 = n("RegisterTransitGatewayResponse")
+var iHAFc = n("RejectAttachmentRequest")
+var i2q6H = n("RejectAttachmentResponse")
+var ide0n = n("RemoveAttachmentRoutingPolicyLabelRequest")
+var i7Is9 = n("RemoveAttachmentRoutingPolicyLabelResponse")
+var iB543 = n("RestoreCoreNetworkPolicyVersionRequest")
+var ioQa8 = n("RestoreCoreNetworkPolicyVersionResponse")
+var ij7wu = n("StartCoreNetworkPolicyDryRunRequest")
+var iHC9S = n("StartCoreNetworkPolicyDryRunResponse")
+var i0hSW = n("StartOrganizationServiceAccessUpdateRequest")
+var i8VK0 = n("StartOrganizationServiceAccessUpdateResponse")
+var i6JmU = n("StartRouteAnalysisRequest")
+var ieWND = n("StartRouteAnalysisResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iIIom = n("UpdateAttachmentNatConfigurationRequest")
+var i31sm = n("UpdateAttachmentNatConfigurationResponse")
+var i2upC = n("UpdateConnectionRequest")
+var ipM0v = n("UpdateConnectionResponse")
+var i3OAV = n("UpdateContextStoreRequest")
+var itOXm = n("UpdateContextStoreResponse")
+var igtKz = n("UpdateCoreNetworkRequest")
+var iAzgY = n("UpdateCoreNetworkResponse")
+var iDdAv = n("UpdateDeviceRequest")
+var iR4W1 = n("UpdateDeviceResponse")
+var iQRkO = n("UpdateDirectConnectGatewayAttachmentRequest")
+var iftjG = n("UpdateDirectConnectGatewayAttachmentResponse")
+var iGIGf = n("UpdateGlobalNetworkRequest")
+var ivehk = n("UpdateGlobalNetworkResponse")
+var iEltk = n("UpdateLinkRequest")
+var icMUe = n("UpdateLinkResponse")
+var iZv8A = n("UpdateNetworkResourceMetadataRequest")
+var iDLdI = n("UpdateNetworkResourceMetadataResponse")
+var iP11v = n("UpdateNetworkScopeRequest")
+var iUIQK = n("UpdateNetworkScopeResponse")
+var intVA = n("UpdateSiteRequest")
+var ilI60 = n("UpdateSiteResponse")
+var iVPFX = n("UpdateSseConnectRequest")
+var i7Bza = n("UpdateSseConnectResponse")
+var iCIqM = n("UpdateVpcAttachmentRequest")
+var iCXTe = n("UpdateVpcAttachmentResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/attachments/{AttachmentId}/accept",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/context-stores/{ContextStoreId}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/network-scopes/{NetworkScopeId}/principals",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/connect-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/connections",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/connect-peers",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/context-stores",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/prefix-list",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/direct-connect-gateway-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/links",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/network-scopes",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/sites",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/site-to-site-vpn-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connects",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connect-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connect-tgw-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/transit-gateway-peerings",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/transit-gateway-route-table-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/vpc-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/connect-peers/{ConnectPeerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/context-stores/{ContextStoreId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/core-networks/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/prefix-list/{PrefixListArn}/core-network/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/devices/{DeviceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/links/{LinkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/peerings/{PeeringId}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/resource-policy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sse-connects/{SseConnectId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations/{TransitGatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations/{ConnectPeerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations/{CustomerGatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/network-scopes/{NetworkScopeId}/principals/{Principal}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations/{TransitGatewayConnectPeerArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}/execute",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connect-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/connections",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connect-peers/{ConnectPeerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/connect-peer-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}/context-version",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-change-events/{PolicyVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/customer-gateway-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/direct-connect-gateway-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/links",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/network-resource-count",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/network-resource-relationships",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/network-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/network-routes",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/network-telemetry",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-policy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/route-analyses/{RouteAnalysisId}",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/sites",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/site-to-site-vpn-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connects/{SseConnectId}",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connects/{SseConnectId}/routes",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transit-gateway-peerings/{PeeringId}",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transit-gateway-route-table-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vpc-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/nat-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/routing-policy-label/core-network/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connect-peers",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}/context-changes",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}/contexts",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores/{ContextStoreId}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/context-stores",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-dry-run-routes",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/prefix-list/core-network/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-routing-information",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/core-networks",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes/{NetworkScopeId}/principals",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/organizations/service-access",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/peerings",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connects",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-tgw-attachments",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-regions",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/routing-policy-label",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/resource-policy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/transit-gateway-registrations",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/attachments/{AttachmentId}/reject",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/routing-policy-label/core-network/{CoreNetworkId}/attachment/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore",
+	Code: 200}}, DirectMask: 0x2}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run",
+	Code: 200}}, DirectMask: 0x2}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/organizations/service-access",
+	Code: 200}}, DirectMask: 0x2}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/global-networks/{GlobalNetworkId}/route-analyses",
+	Code: 200}}, DirectMask: 0x2}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/attachments/{AttachmentId}/nat-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}/connections/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/context-stores/{ContextStoreId}",
+	Code: 200}}, DirectMask: 0x2}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/core-networks/{CoreNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}/devices/{DeviceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/direct-connect-gateway-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}/links/{LinkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/sse-connects/{SseConnectId}",
+	Code: 200}}, DirectMask: 0x2}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/vpc-attachments/{AttachmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "OrganizationStatus"}}, DirectMask: 0x8}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "dryRun"}}, DirectMask: 0x10}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "globalNetworkIds"}}, DirectMask: 0x10}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deviceId"}}, DirectMask: 0x10}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "linkId"}}, DirectMask: 0x10}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "connectionIds"}}, DirectMask: 0x10}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "connectPeerIds"}}, DirectMask: 0x10}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyVersionId"}}, DirectMask: 0x10}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "alias"}}, DirectMask: 0x10}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "customerGatewayArns"}}, DirectMask: 0x10}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deviceIds"}}, DirectMask: 0x10}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "siteId"}}, DirectMask: 0x10}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "linkIds"}}, DirectMask: 0x10}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "provider"}}, DirectMask: 0x10}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "coreNetworkId"}}, DirectMask: 0x10}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "registeredGatewayArn"}}, DirectMask: 0x10}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsRegion"}}, DirectMask: 0x10}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "siteIds"}}, DirectMask: 0x10}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "transitGatewayConnectPeerArns"}}, DirectMask: 0x10}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "transitGatewayArns"}}, DirectMask: 0x10}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attachmentId"}}, DirectMask: 0x10}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attachmentType"}}, DirectMask: 0x10}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "edgeLocation"}}, DirectMask: 0x10}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "connectAttachmentId"}}, DirectMask: 0x10}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fromVersionId"}}, DirectMask: 0x10}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "globalNetworkId"}}, DirectMask: 0x10}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefixListArn"}}, DirectMask: 0x10}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principals"}}, DirectMask: 0x10}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "peeringType"}}, DirectMask: 0x10}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sseConnectId"}}, DirectMask: 0x10}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sseVendor"}}, DirectMask: 0x10}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1004}
+var t186 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA, &skfoH)
+var myHvt = l(&sDaN1, &slPNN)
+var mc4nE = l(&scolg)
+var mZZRW = lh(&hZZRW, &st2Ev, &spnzu, &stYcb, &sqlk6, &spMNW, &srPKm, &s9wQh, &ss8yH, &sWWcW, &s58Gq, &sBgmP, &sfOpB, &sxY7y, &s4tMe, &s2bU1, &skZns, &s5C1w, &sUbVU, &sLvhe, &s1r03)
+var mqX00 = l(&saDE1, &sHEbH, &sRSgY, &sMtAQ)
+var my5gF = lh(&hy5gF, &sDvHC, &snYAp, &szLqn, &sLJ7F, &sAZPb, &sVIsd, &skYEB, &sPfyL, &sfXjc, &sbPez, &sdCMM, &s9UHf, &svfru, &sFxJy, &sWOWB, &sXF9P, &sUYpM, &sZcAi, &s2A50)
+var md55V = l(&sXQsj)
+var myuzD = l(&s5dmY)
+var mqaq8 = l(&sIgQR, &sq9rp, &sAWcE, &srD49)
+var mlHz0 = l(&sY6mu)
+var mJg3K = l(&spcdl)
+var mO5OQ = l(&sT3TW, &srsFP, &sqaKO, &s7wke)
+var mnjBG = lh(&hnjBG, &szG8K, &spKSI, &sEqeU, &stauf, &siC8J, &sPRkA, &s9Sbp, &scJ02, &s9f1C)
+var mGcRw = l(&sjzv8, &sQI1I, &sp5YS, &s4PMm, &szJAy)
+var mXBKe = l(&s7SFe, &struM)
+var mUphL = l(&sHacQ, &sMRlc)
+var mTa7W = l(&sMmWK)
+var mrtCI = l(&sSry7, &shT6g, &s5NNF)
+var meFrm = l(&sO7O5, &sE3CS, &sadDV, &scDOg, &sGNj1, &s8we7)
+var mo32w = l(&sfPNf, &sjxyz, &sktpf, &s29fE)
+var mZe3p = lh(&hZe3p, &sZm20, &sXF8L, &srLCu, &sGuhD, &sUedO, &stAQS, &slYAQ, &sRJT9, &s84IB, &sCF0j, &sX5ij, &sT0Tb, &sOCFQ, &sOIf0)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var mvzjH = l(&sUHuc, &sPUUx, &slCE0)
+var mOuGI = l(&saVS1)
+var mjTBm = lh(&hjTBm, &s7xb7, &sRpwP, &sGkJw, &snaaf, &sDWsv, &sc1nb, &s6DQE, &sEk6J, &sKuSZ, &s0bhj, &sf8OH)
+var mOXbq = l(&stUGv, &s0nUE, &s3J9p)
+var mLAN4 = l(&sAby1)
+var mi0DV = l(&sLLSP)
+var mJCVz = l(&seCHm, &sT7BG, &sFzm7, &sjaQ4)
+var mKKyN = l(&s12NJ, &sYzvJ)
+var maPAp = l(&s9abn, &s06ts)
+var mGIGi = lh(&hGIGi, &sSDmO, &sAfzd, &s7mLP, &sdcvs, &snMEQ, &s2nhN, &sWki0, &sPERo, &sIz9c, &sY1zA)
+var mIB0v = l(&spIzn, &sE4FH, &s7x2K, &sVzE0, &seEDh)
+var m0zfM = l(&sjpOR)
+var m4poC = l(&sEp1W, &sTMeK, &sOrv0, &s3bOb)
+var mCmne = l(&saVei, &sS2Sc, &sSYeT, &suFpO)
+var mzWul = l(&sfyH9)
+var mO6is = l(&skDKD, &skLAu, &sY2XC, &sULm1, &syrVT)
+var mTktM = l(&sPnZB, &sWCXH, &sY51v, &sQNcP)
+var mZ8nu = l(&s78Wu, &siVIZ, &seYeV, &sZ5Cw, &sB7k1, &sGWWO, &sZ74t, &sVduq)
+var mDVnv = l(&sWpN4)
+var mlB6x = l(&sZoIm)
+var mIClv = l(&sUZED, &sMK3D, &s4klR, &sUtCQ)
+var mQIP6 = l(&siiaM, &sGZl8, &sAQ3f, &sPghE, &sdv9Q, &sEuKN, &srrde, &s0Nss)
+var mEQa2 = l(&sjUHP)
+var mTUxk = l(&sZI3K)
+var m8aSP = l(&sH1UY, &szuUR)
+var mCjav = l(&sT21t)
+var mribb = l(&sJbct, &sKVpC)
+var my9mu = l(&szoAr, &sKClW, &s9bm2, &sFgJn, &sIMth, &s7pRi, &sN3ma)
+var mGb1m = l(&sjZ3Y)
+var mqPP1 = l(&sxd5X, &sZNdE, &sO0q7, &ssgbz, &sbKfc, &sFKxb, &sDpjR)
+var mEGSD = l(&spOlv, &si02D, &s0fml, &sluFU)
+var m568Z = l(&sE6Fz)
+var mrpu1 = l(&skqQg, &s1joT, &sRCsQ, &s1mrp)
+var md82Y = l(&svaOr)
+var mJcaP = l(&sNDXM, &s4ts4, &srtwz, &sGOsE, &sdt3g)
+var m3J3L = lh(&h3J3L, &sV1VQ, &sIuaj, &s8OMm, &sFQkh, &saiNo, &sWDPL, &sw5ag, &snlSP, &suAr2, &sfgr6)
+var my9Pd = l(&sEDYe, &s80un, &sxRMh, &sABpI, &sgGxU, &sxktW)
+var mt5H2 = l(&sARXk, &scPIu, &sBE2e, &sHGU1, &sB2Kf, &syKpM)
+var mGUn0 = l(&sbAIt)
+var mNn6c = l(&sVK7d, &slVa3, &sGcAc, &sCSMA, &sMuD9, &s7LJN, &sGv7S, &sISRi)
+var m7a1c = l(&sOATl)
+var mNdMm = lh(&hNdMm, &stV7U, &sWOIg, &s9unR, &swtXw, &s5Oc1, &s9Q7I, &sHH5M, &sbY4X, &skn0J, &socFE, &sUh7m, &s1my7, &srozb, &sYj6G, &sv0Jr, &sLBpC, &saqtK, &sNvkr)
+var mBBwF = l(&sGfQb, &sbSzE, &siGlq)
+var mcxXQ = l(&sOz8R)
+var mhemn = l(&s4e9o, &sod8A, &srHky)
+var mSnMU = l(&swrcf, &s8kJc, &s56Ud)
+var mvq7o = l(&sMgnC)
+var mipIn = lh(&hipIn, &sw7SH, &s2348, &sDRVV, &sUqEm, &sS4EX, &sVi4i, &s9jfp, &sZ6Uo, &scOrQ, &s7Q1l, &sknCE)
+var mRT7N = l(&st7Iq, &s0unT)
+var mVGJI = l(&sqFy3, &suF38, &s8Pyj)
+var mPSKH = l(&s9KfR)
+var m0huV = l(&s6jrm, &s5fm5)
+var mlMfj = l(&s0G9K, &sJqfT, &sT5xF, &sckBK, &sKl3M, &sSCy8)
+var msaRQ = l(&sK8hQ)
+var m558F = l(&sG6q2, &s2jEb, &sGKy5, &sBadc, &sq7wW, &saE7e)
+var maQbW = l(&seUuq)
+var miuOt = l(&sPFyd, &sXjeF, &smH1V)
+var md53G = l(&sS9W1, &sw2zi, &sMIoS)
+var mavxu = l(&sSlnV)
+var mUdP2 = l(&sbWcM, &s00ZP, &stVX3, &sQD5S)
+var mKQtP = l(&sFktY, &sVrL6, &sOoVJ, &sIpa2, &sT2AA, &sCdFQ, &s0HUx)
+var mlWPA = l(&sDBVP)
+var mjmHM = l(&s1EoJ)
+var mkxsV = l(&s1Bor, &s1Q29, &smjtj, &sgIPa, &sMCNv)
+var msR3d = l(&sxaze)
+var mscBH = l(&s4LDO, &swBRU, &s6hbX, &stJpn)
+var mESkr = lh(&hESkr, &sXTYD, &srjPa, &suzrc, &sQFfF, &sxQmA, &sc56p, &s41dj, &sm9cs, &szO1v, &sWq08, &sQLPx, &suPFF, &s8Lwi, &sJt39)
+var mMaBy = l(&syXhX)
+var mox5w = l(&sIn2C)
+var mNuWn = l(&sGwGS, &sTYkD, &st995, &sNSLd)
+var mPGSR = l(&sQTkU, &stn28)
+var mLCq9 = l(&sXmQl, &sNEYd, &shvYN, &sJGNz)
+var mhN0L = l(&sYjue, &svPfh)
+var mCfvS = l(&s5JEF)
+var mPIhu = l(&shbla)
+var mvFwP = l(&sb7ka)
+var maQcy = l(&shMXH)
+var mYBOr = l(&sbKAx)
+var m2m6s = l(&s2QGS)
+var mgt5A = l(&shLzU, &sitDt, &sfEnB, &sGGs3)
+var mllZt = l(&szXJi, &sh3vj)
+var mQBUl = l(&sicHz)
+var mVZrD = l(&sLJwq)
+var m20YG = l(&sR4jk, &snLtx, &sR95L, &soIy4, &su5Am, &sfFtp, &sJfgw, &sE4nh)
+var mbZal = l(&sak3c, &s51Vq)
+var mExUz = l(&sCFgO)
+var maW3e = l(&sdPle, &sy1NG)
+var mCagl = l(&sgy5m)
+var mIKvK = l(&sJQsq, &s0eqM, &s3cQX, &sHhQB, &sR45h, &sbG3d)
+var mfyuB = l(&sVyBf)
+var mpUMG = l(&sCSGc)
+var mVvBM = l(&srW5e, &sAF1q, &s9jeu, &sHeWz)
+var mw1MU = l(&svx6u, &s0cRp)
+var mYChP = lh(&hYChP, &stDTJ, &stZO0, &sUddJ, &s3qpJ, &spRtp, &s6SZv, &sEzai, &syEnN, &sw95H, &sq1n7, &sTl0M)
+var mbwbK = l(&svxMs, &sPhLZ, &slggu, &s6gO8)
+var mOtCC = l(&skzJ1)
+var mMh4M = l(&smXZ3, &sWHsW, &sSREt, &s0AE0)
+var m9w9M = l(&szmDo)
+var mKIMd = l(&se3YQ)
+var mxYvv = l(&skNun, &sFFJh, &s5vBb, &sejAn)
+var msUYP = l(&sFjDF, &sA7x7, &sSWvh)
+var mLGAI = l(&sKYBS, &sdB3r)
+var mQFax = l(&shCNS, &s6vV0)
+var mdmmw = l(&sdcbM, &sqtqy, &sxlDG, &sLDW6, &s2X1l)
+var mfSQo = l(&svKid, &sbDdo)
+var m9IzS = l(&sNBzr, &s583S, &sGGQo, &s9Jhq)
+var mFivo = l(&sDJrY)
+var mX8up = l(&sTrcz, &s9D8l, &s1vJ2)
+var mECjg = l(&srwKD)
+var m7Y2S = lh(&h7Y2S, &sNzVY, &sRb1X, &sUOKP, &sRsez, &scrmH, &sLqcJ, &seq7a, &sZ9Mh, &sNrOp)
+var mre9V = l(&sPCJM)
+var mM3Ud = l(&sRoLD)
+var mKQCd = lh(&hKQCd, &saGsh, &sIEXf, &s7wPv, &sEv8v, &sjhOC, &s0EV6, &siOdf, &s6RfB, &shUTn, &sPlwa, &s6z4l)
+var m07wa = l(&sSgBo, &swr9l)
+var mVee8 = l(&sROFt)
+var mwqNG = l(&sEGT0)
+var m2rer = l(&s6vwF, &sBhIM)
+var m0MNd = l(&soajS, &s1JDb, &sXsyT, &sIevb, &sVXN8, &sd1hP)
+var mjLeh = l(&svWxC, &snAHh, &s5sJk, &sQnad, &sCiSm, &sygon, &sIflY)
+var mzn6w = l(&sOKWH, &sdeLa, &sgm5m, &sBRYf, &sJmw4, &soqAU, &snflg)
+var mnPPD = l(&sucea)
+var mruep = l(&sFYRZ)
+var mVe3O = l(&sL0PX, &sRUq5, &sFfS1, &svJpo, &sjouB, &s14Vp, &scZVp, &s8rGG)
+var meffl = l(&s50pC, &si4UT)
+var mFRDs = l(&sMIiA, &sNv7v, &shEEh, &sV8IJ, &sQhpu)
+var mnrkg = l(&sy3RP)
+var mAPxp = l(&sEChd, &sDWZg, &s5Rsj, &sY2AC, &sjGMA, &sCDaB)
+var mzNxL = l(&sFx1D, &sXYPL)
+var m519Z = lh(&h519Z, &sxGny, &srO1c, &sI0To, &sOnMY, &sJr0k, &s8QD6, &sYs1M, &sGczH, &sMPA7, &s7bTM)
+var mRk3m = l(&sgpZm)
+var mdqzv = l(&s48oT, &s73Jh, &sELIH, &sAHJ5, &s4cx4, &srKoF)
+var mYBu9 = l(&svhcf, &sAao2)
+var mH0yE = l(&spt4Q, &snJCa, &s6kTP, &sVfVP, &sD8QV, &s3IOl, &sQ06i)
+var m74dw = l(&sA88G, &sbvLg, &sRWGt, &siM6S, &smWFp, &sTBst, &srxPi)
+var mEfj3 = l(&sioeR)
+var mhmzE = lh(&hhmzE, &s7xEj, &seRtv, &sDGku, &sUZTR, &sEyF1, &sZXx6, &sDAhC, &srfHK, &swaIa)
+var m5MSc = l(&sAJyq)
+var m4Gqi = l(&sU9DP, &s9z1S, &swygJ, &sWALo)
+var mJbVA = l(&swyhB, &sVe3K, &soeDK)
+var maU53 = l(&sOQgG)
+var miuWf = lh(&hiuWf, &sYg84, &sdsHG, &sIlAM, &s3YxN, &scDyR, &sJEMa, &s83HJ, &sQ5WS, &sdjLz, &sZMpm, &s6iny)
+var motNV = l(&sNjJd, &sKD4l, &s7AlC, &s5YQi, &sAuwO)
+var mEON3 = lh(&hEON3, &svSuM, &sd7VQ, &sFoGE, &sKE3m, &sSqJc, &snLJM, &sZBEI, &sgtes, &sMclw)
+var mt64z = l(&sh7OA)
+var mMAqS = l(&sCaS7)
+var mgwkr = l(&shiW8, &sPpEn, &sfBuM, &sUais)
+var ml6MT = l(&sX2tV)
+var mTJW5 = l(&s9pmP)
+var mqKzl = l(&sKjKK, &sdqsr, &sSb4k)
+var mQG77 = l(&scryR)
+var mMVkL = l(&sHxHq)
+var m3zt6 = l(&sAYs7, &sO6lC, &sljuV)
+var my29G = l(&sT4zO, &s3jAS, &svkCn)
+var mF0qV = l(&soSFy, &s5K86)
+var mv3Mz = l(&sqFRa, &s99tj)
+var mO2jV = l(&sz7Oa)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS, &sOazh)
+var mUhtL = lh(&hUhtL, &sVZXV, &sSWLu, &s06LH, &s4vzz, &syOcU, &sbnHS, &s8RJC, &sIVdA, &seStL, &sWJkM, &slZuI)
+var mnChc = l(&sZIGy, &seHGp, &sprMq)
+var mO4A9 = lh(&hO4A9, &spAy5, &s9YOP, &sEaF5, &s0bzl, &s02ho, &s6HEE, &s8WFd, &s118d, &sLkgs, &sbP7U, &silLc)
+var mZT2Y = l(&seHhg, &sYVUu)
+var mptVy = l(&s51cU, &scmnA, &s5IFN)
+var mU3ZH = l(&smySp, &sPXeT)
+var mOHtr = l(&sNEJt, &spFAJ)
+var mv6yI = l(&sl5oQ, &sqctO, &s8Vw5)
+var mVlRA = l(&s9OJR, &skfuM, &sLKKP)
+var mR7Xc = l(&s7MEh)
+var mASyK = l(&smakO, &spZJX, &sYj5h)
+var mFUCo = l(&seXf3, &stEoT, &sXRQM)
+var meVun = l(&sbcdv, &sJAmy, &s2kRm)
+var m6qm0 = l(&stGcZ)
+var mg8zr = l(&sRyVO, &sIZOj, &sZZ4H, &sPSqo, &sIXsc, &sgacW)
+var m7UnC = l(&sDmp0, &sy7hr)
+var mshQQ = l(&sF68L)
+var mQqPH = l(&sSAtR, &ss9VT)
+var mO7JH = l(&s5Kw7, &srSCf)
+var mgacJ = l(&sKunE, &soSMw)
+var m5Jl7 = l(&sxk2A, &svw8D, &sRkch, &s1MBd)
+var mF81k = l(&sxCTO)
+var mOGWK = l(&sfTft, &s8A5G)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &sNXqk, &sXda2)
+var mDY1t = l(&sStZp, &sGw2J, &sXPx0, &swFcz, &sGWy1, &sxIS5, &sU7wr, &sYKQz)
+var mrbxF = l(&sDz3R)
+var mIHaY = l(&s59jm)
+var m50CP = l(&snQdT, &shMKj, &sfiNs, &s3yaW)
+var m1vVV = l(&s6DEn, &s0Ren)
+var mF639 = lh(&hF639, &srPlR, &stfjo, &szb7c, &slqFK, &sSJiA, &sXitN, &s3jTq, &s8Igi, &s3rSe, &sryA0, &spO1i)
+var mCvTd = l(&sM7G7, &sQIGC)
+var mi7OI = l(&sibUn)
+var mrdoi = l(&sO120)
+var miG3Y = l(&ssFOX)
+var myG1G = l(&stw63, &sziDN, &sOb4c)
+var m4iGX = l(&sNQRY, &sOBYq)
+var mpqMh = l(&sDGV6, &sH7qA, &sD1A4)
+var mpyYd = l(&s5YIC)
+var m8KaZ = l(&sB5Qf, &so49Z, &sQp6V)
+var mrBsw = l(&snP63, &sPa2S)
+var m9heh = l(&sYl55)
+var mYhrn = l(&spjZv)
+var mOyuC = l(&sYX7R)
+var mp0DD = l(&sRXAd, &sldwH)
+var mP1Vz = l(&sQm9Q, &sxlTL)
+var mFwAk = l(&sdLfi, &siKnD, &s1SeS, &swCEx, &spSau, &swmmE)
+var mHvVL = lh(&hHvVL, &sv80O, &s9jgA, &sHlFL, &sMB7G, &s4A6D, &s7vZi, &sQ1vX, &sd169, &s0Ysw, &sT8Qn, &sAXiC)
+var mj6dc = l(&sIXId)
+var mXNzK = l(&sRfXs, &sZk6W, &sGrqQ, &sth8V, &sCwtk, &sZECD, &s4R2v, &sKWxn)
+var mxrnj = l(&s4JgV, &s20ZB)
+var mwJa9 = l(&sIQHl)
+var mPttI = l(&s6IAD, &sTVvS)
+var miQOD = l(&s9AJy)
+var mwjdQ = l(&sO4w6)
+var meqbe = l(&saq4Y)
+var mfXJP = l(&snr8r, &sJ8v7, &sRkKt)
+var mJVbw = l(&sV6CU)
+var mZMBQ = l(&s9yFX, &sApAV)
+var mb1es = l(&sekGM)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8, &sYM1G)
+var mw8W2 = l(&sh7fx)
+var mEmEQ = l(&sgW6k)
+var m50ot = l(&sQDQK, &s1Oiq, &smNCH, &sNbPN, &sWHSe)
+var mDhBL = l(&s7bco)
+var mcR8G = l(&sspaj, &szvg7, &sBMia, &sFYt6)
+var mm5S2 = l(&s32gq, &s8tbK, &skIdh)
+var mdHfd = l(&sIhqg, &sMw54, &sDAZn)
+var m0EAI = l(&sdhr2)
+var modmk = l(&sFiQL, &sREjl, &sDHSS, &sge4A, &sKaoS)
+var mNAs7 = l(&sxwsX, &skfHq)
+var mW9kk = l(&saEwZ, &s9gmB, &sghvH)
+var mcU75 = l(&sGBvE, &sEYFy)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw, &sXT7t)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mUJN0 = l(&ssnN2, &stvfp)
+var m8vii = l(&seIKf, &s8Ob4, &sVHTl)
+var mOAgL = l(&sVccb, &s36mY, &sErHe, &ska1o)
+var mwpDb = l(&sBflb)
+var m0oBV = l(&sodil)
+var mxFwt = l(&s9dNq)
+var mk3c1 = l(&syQ3d)
+var mZ68c = l(&sVpOU)
+var miarJ = l(&suhkq, &sNh1l, &spty5, &sWBY1)
+var mbQ7F = l(&s0ems)
+var msnj5 = l(&sOa72, &sSZ6Z)
+var mfNOL = l(&sY4Mg)
+var mjK1f = l(&sqdPk, &sVUEk, &sjGax, &s5iOp)
+var m4m2T = l(&smqpu)
+var mj114 = l(&sM8lq, &sCZAt, &sAxNi)
+var mzigL = l(&siyyG)
+var mx2BY = l(&sTFMV, &shkdq)
+var mJZpp = l(&sYtHf, &s7IGq, &siKP3, &s2kx9, &siK7v)
+var mI1Fq = l(&snhKg, &s9Jrn, &sHJF5, &sEuI2)
+var mHIkZ = l(&s4aci)
+var myBtg = lh(&hyBtg, &sxhb8, &sD1ev, &sm1CB, &sOyLv, &sPFAZ, &s7Bg2, &srXax, &sl3y1, &spKdV)
+var m9YyE = l(&sC6bc)
+var mSPe5 = l(&sylvu, &sBtM8, &s5UoP, &sKsFN, &sipfp, &sA5oZ, &sHdnD)
+var mMAsX = l(&sGIlO)
+var moRq5 = l(&s4d9f, &sd03K, &sL0aq, &sMjAp, &sXCIj, &sbm3w, &sl6Ui, &s1tVT)
+var mMJde = l(&sWBkc)
+var mxEfl = l(&sgGaL, &sKnmN, &sndOB, &spuxE)
+var mGyVQ = l(&s5YY0)
+var m3fVl = l(&ssWD4, &sJ9VP, &sq6K6, &saS5r, &sPJPd)
+var m5m0W = l(&soBBO)
+var mermw = l(&snYdc, &slmhj, &sc5cE, &sXLyt)
+var mzoz5 = l(&sAlwp, &sI75a, &s0p7V)
+var m90EQ = lh(&h90EQ, &sjP53, &s1tJh, &sXAnE, &sFUoz, &sdlKp, &sGj1R, &sRX3z, &sdpvz, &sIluT, &snXDF)
+var miTXI = l(&sNYJu)
+var mpSv0 = lh(&hpSv0, &snGz5, &swJ2C, &sQOuW, &soizh, &sWmCO, &ssG4u, &sZhnL, &sSaeR, &sQXcG)
+var mwhlb = l(&sXcuO)
+var mV601 = l(&s3ZJC, &sAVC3)
+var mKR8d = l(&sjmuU)
+var miIZo = l(&s91cY, &s7HRX, &sXh5P, &smext, &shaTJ, &sITnO, &s01aB)
+var mTTUb = l(&sm92E)
+var m3FtW = l(&sLRSS, &swA66, &skUt0, &ss7sR, &sn3CI)
+var my2Nz = l(&sPmnL)
+var m6D0p = l(&sru1W, &sq2aK, &snbGe, &sWUQU)
+var mw4dj = l(&sUTWJ)
+var mD7dy = l(&saR4m, &sq7Ir, &soaZK, &sbghi, &sQYvP, &smlWq, &shd4w, &sCm11)
+var m4dsQ = l(&sMXmh)
+var mLczn = l(&sifCN, &scY9N, &s6owi, &sy4Xq)
+var mlD5T = l(&sS1OQ)
+var m2wiA = l(&sxlUD, &swcju, &sG28a, &s04dU, &si0GB, &sgkbX, &sh6Cx)
+var mXHZr = l(&shQ1o)
+var mrRNG = l(&sm64p, &sEg21, &sS3dC, &snBE8, &skSwR)
+var mLhik = l(&sROjS)
+var mIn3g = l(&siUi5, &sJv3N, &s26cU, &se0Iy)
+var mKjNG = l(&sxS9w)
+var mQMhr = l(&sAI91, &sTk4j, &sugZK, &s5oJI, &s0CQ3)
+var mGENo = l(&sHAK3)
+var mbMNZ = lh(&hbMNZ, &szGBm, &sDf8a, &sOOKj, &sFVPC, &syoEk, &s3h8b, &s0Xw1, &sXies, &sxLTN)
+var mK6dg = l(&s1Tkb)
+var mKTkT = l(&sjNMu)
+var mV46u = l(&sYkKX)
+var mVqCG = l(&sJ7gD, &sdPzf)
+var myGD7 = l(&scRyr)
+var mnrHv = l(&sMlSE)
+var mvunT = l(&sM42W)
+var mHWP1 = l(&sd5Ra)
+var mBIUJ = l(&sHsh9)
+var mGe5l = l(&sXrSX)
+var muSCT = l(&sToJo)
+var mz3pb = l(&sM5Et, &sbrgs)
+var mSZNd = l(&sHnwd)
+var ma3Oq = l(&sV0Ws, &sz2zn)
+var mJR3p = l(&slO2E, &sSfU3)
+var mh08G = l(&shY4K, &sj1px)
+var mtn0y = l(&sWpZ1)
+var mtbaf = l(&sGdNq)
+var mbVnF = l(&s7UZ9)
+var mXLug = l(&sJ4De, &s7TK2)
+var mLvF5 = l(&sP98a)
+var mEwvL = l(&scZuD)
+var mda69 = l(&sHJhL)
+var m0Y6e = l(&shbaP)
+var moyDq = l(&srcMU)
+var mgsIJ = l(&shmXI)
+var meAcu = l(&sAJKM, &sj3Cf)
+var mlgsV = l(&sn9O6)
+var mjZL3 = l(&s25N2, &s0Zol)
+var mH7lN = l(&slHzd)
+var mDk7W = l(&sfICH, &szvPi)
+var mYtJ6 = l(&sPt8K)
+var m7F3S = l(&stXtz, &s06Eo)
+var mKLP6 = l(&sLITG)
+var mXwtu = l(&sTDw4, &sc8ZA, &sbvsr)
+var mSR5v = l(&sOBdc, &sN8Ra)
+var mqj7f = l(&sOiF0, &sMZhm)
+var mbuL8 = l(&siN4T)
+var mQlnB = l(&sL3Xk, &s9tGi)
+var mKIwc = l(&sjUoq)
+var maQKR = l(&sLK6S, &subwC)
+var mMGr3 = l(&sVz9Q)
+var mIQEL = l(&sAEU6, &sngnw, &sisFk)
+var mdJl9 = l(&sVpAv)
+var mUdwU = l(&sJcc6, &sjYd4)
+var mQ8kL = l(&snwMH, &sQ5PS, &sSvr3, &sD7yS)
+var mKaSk = l(&s0UO8, &s5otG)
+var mjwRl = l(&s5qaC)
+var mnsJY = l(&sg361, &sltu7)
+var mLVHF = l(&sj6Q8)
+var mHtPI = l(&s2HVb)
+var mexZz = l(&sFHci, &s1Z1I, &swfAF, &sazJw, &sKbKj)
+var mZI5M = l(&stJLH, &smXhj)
+var mVyEA = l(&sdHPl, &sFsyz, &s7YQ1, &sPfzS)
+var mK4gD = l(&szUdZ, &sv1WC)
+var mGhQO = l(&sfKeM)
+var mtsgE = l(&s6nTA)
+var m1BGb = l(&sMDs4, &sD48T)
+var mVKr2 = l(&swcZB)
+var mDbNc = l(&su1Un)
+var mUFqM = l(&siGcd)
+var m2ODq = l(&s9Sdl)
+var mkkuD = l(&srTB6)
+var m9RPl = l(&szrKO, &sKC7D, &sa052, &ssS8V)
+var mdkim = l(&swgYC, &s5nWd)
+var ma8TI = l(&spWhC, &syvLo, &szQ0F, &sC9r4)
+var mW4Hk = l(&sDIFV, &stFXp)
+var mDRXt = l(&sSf37)
+var mteaA = l(&sM3I9)
+var mvNsO = l(&sCAbq, &sLGMZ, &sSxOa)
+var m5FEN = l(&s1R4L)
+var mbmPZ = l(&st1Ww, &s8Nxm, &sd5By, &srtc5)
+var mEXoJ = l(&s0GiV, &sn5Jr)
+var mYNyH = l(&sif7V, &siShS, &szlXn, &scyC1, &s96TD)
+var m6kiL = l(&s2RMP, &ssYKF)
+var mhiK3 = l(&sgy2i)
+var mNI2v = l(&sg7go)
+var mlYv6 = l(&sjKN4, &sc8Ra, &sye69, &sClI3, &svMYV)
+var mITrH = l(&sfo4D, &s5G0B)
+var mx3Ng = l(&sxho1, &sbcjU, &sloB7, &srxOU, &sDXS9, &sLJ2Z, &sU4US)
+var mPQ9j = l(&svpEQ, &sjaC2)
+var mLJwi = l(&sTuqM, &s7s9s, &sDOu4, &s87Mw)
+var mgRAx = l(&sVzwr, &sgcJH)
+var mLs46 = lh(&hLs46, &szn4s, &sgK0h, &s2rRi, &svv0c, &sXt1Y, &smJT0, &sb8yZ, &sHgSb, &sMrkN)
+var mOWL7 = l(&sptq0, &sEqn8)
+var mQAw8 = lh(&hQAw8, &sMdwb, &snbir, &spOsz, &sDi1C, &sMctE, &sQOc2, &sqyOd, &sQt8P, &sH6uo)
+var mE5b6 = l(&sd1Xe, &s4hMc)
+var m1H3d = lh(&h1H3d, &sWZfJ, &siCcA, &s9TqV, &shE7q, &siCKi, &sFCfQ, &s2v3V, &s0FSw, &sjjdt, &sUkBY, &swaNN, &sFfka)
+var mzAqZ = l(&smVcy, &sxBJG, &sPaqj, &s8PIr, &srGfV, &sSRvr, &s7eqN)
+var mhYqt = l(&sfyPL)
+var mI0No = l(&sI431)
+var m3W3e = lh(&h3W3e, &sRYvb, &s2vF5, &sD81H, &sG1zx, &sXR3n, &sLMXY, &sm3MP, &sF4FO, &sAuEi)
+var muHri = l(&sVVvg, &sAp3g)
+var mibBv = l(&sscNp)
+var mPhhM = l(&sc3ix)
+var m6CZJ = l(&s1t0b, &sa66J)
+var m1GHi = l(&sqyjV)
+var mmz8M = l(&sPg2T, &suUjj, &sUrKN, &sdAUJ)
+var mSHUm = l(&sepf0, &sOulJ)
+var mybNj = l(&sCVFr)
+var mJzuU = l(&sJnZ2)
+var mSc6I = l(&slvQV)
+var mQ8Tb = l(&sxVm3)
+var mrJb2 = l(&sl5sS)
+var mbkGX = l(&s0nx4)
+var mcVWK = l(&sMzxC, &sjLuL, &sFt4C, &skd4D, &sAyUg, &sRay0)
+var m6E4C = l(&s5m56, &sNofm)
+var meXL9 = l(&svfSX)
+var mCC0H = l(&sGmoA)
+var mEMQ0 = l(&s0yjS, &sjoA4, &sNypG, &syN9h)
+var mUBbr = l(&shwFV, &sgC2e)
+var mTZXF = l(&so7df)
+var m0UAU = l(&sKZDc)
+var mzi71 = l(&se4Hc, &sh853, &sYhkt, &syCKb)
+var m6OJ0 = l(&sSman, &sgdv9)
+var mogFm = l(&snURY)
+var mb6gv = l(&sXOWS)
+var mepyP = l(&szQhu)
+var mr1so = l(&s82Aw)
+var m52b0 = l(&swp5L, &ssA63, &sTIVr, &smTHv, &syFmY)
+var mbVKO = l(&sVZ2z, &s5zxQ)
+var msPSR = l(&s5RaU, &sEwnG, &s2q1A, &s2BM1)
+var m3XyI = l(&sddIF, &sWWIA)
+var mJ5q0 = l(&sls9f, &sR7xg, &sAITR, &shPV7, &seQl0, &symox)
+var mrv6a = l(&sdp7k, &szJMS)
+var mgp3J = l(&se1Ug, &skwKI, &sFxuM, &sQo7r)
+var mk6qn = l(&sGpeN, &s2iZ7)
+var mpVeR = l(&sw81y, &snoBn, &s24yU, &ssI6W)
+var m7Z4D = l(&sgTss, &sYLj5, &s4oEB, &slplN)
+var mgIfX = l(&sNMsR, &sxNkJ, &siIpB)
+var mZxc7 = l(&sftqM, &szbUP, &sBVwB)
+var mJKjb = l(&syzDO, &skewc, &scaPe)
+var mEPzz = l(&sBqw4, &s0wcA)
+var mvD0I = l(&sVEpf, &smCY8, &si5oE)
+var mvs1g = l(&saRTh, &sg5XZ)
+var myOH3 = lh(&hyOH3, &sjciH, &sYmsP, &sJNlQ, &sWF4v, &sptTV, &six7G, &skjCD, &sPMnW, &s4c0g, &sJHFi, &sh8hg, &slpCu, &sNcjR, &slCSN, &sXaLz, &spKHS, &sgI0P)
+var mXtP0 = l(&sfZoI, &s8OpE)
+var myGBy = l(&sIZuR, &sLhSu, &sZlFc)
+var mqjkI = l(&sGdXJ, &s5uch)
+var mVbgg = l(&shGls, &sBkFI, &skxlZ, &smQvv)
+var m941i = l(&sQyOk, &shhCI)
+var my2MI = lh(&hy2MI, &s2sGn, &sC28P, &sO7aF, &sjsuZ, &s1Zty, &sYSMB, &sDGZj, &scAtF, &sbIE7, &seUp0, &s60Q8, &sKt8Y, &sMUQd, &sCPB7)
+var mK0tr = l(&szVTv, &sg4ln)
+var mtlgF = l(&sFLTV, &sSzi6)
+var m2Z8s = l(&sxenP, &sVKMI)
+var m6o8U = l(&sGKMR, &skDyP, &sT2Su, &sYo8H)
+var mKOIh = l(&szLKB, &sKgZr)
+var mMZjo = l(&su54Z, &sL473)
+var m9zdE = l(&sVzRm, &sry9z)
+var m2HMi = l(&shqZg, &sjgIK)
+var m2QXv = l(&sdPTv, &sRuc5)
+var maXMz = l(&s9Dsm, &s5bbQ, &sENng, &sjWqT, &sehUG, &sUsMv)
+var mOEFF = l(&sZOHo, &shoBK)
+var mrgD5 = l(&shyUz, &siQe4)
+var mg5qz = l(&sWmhM, &suzfh)
+var mi6Fu = l(&sJhSc, &sBbcL, &sjwGI)
+var mlwwa = l(&stdyH, &snIPu)
+var m3DMv = l(&sDk4e, &suntw, &sTobt)
+var mCIe1 = l(&sdksI, &sajxR)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sWdUJ)
+var mR1mP = l(&sOGXW, &stpHT, &syOU4, &sKfyk)
+var mo2Rj = l(&s53QU, &sHTn2, &swQIj)
+var mu1is = l(&sLmoJ, &sZ57g, &s8XHz, &sgkfw, &s2t4K)
+var moTEm = l(&sj48V)
+var mhSGw = l(&sGTMM, &sInC0)
+var mOzEk = l(&sphri, &sF5R0)
+var mvAq0 = l(&s42mp)
+var mHAFc = l(&sjjrF)
+var m2q6H = l(&snJ2a)
+var mde0n = l(&sDXpf, &s2uvz)
+var m7Is9 = l(&sZUV1, &s1ecO, &sjs39)
+var mB543 = l(&sHgBz, &smesN)
+var moQa8 = l(&s99Sm)
+var mj7wu = l(&spdH2, &sVPd5, &sYFjM)
+var mHC9S = l(&saREB, &sRFwo, &swgOP)
+var m0hSW = l(&sAE78)
+var m8VK0 = l(&ssdCQ)
+var m6JmU = l(&shJO7, &sszmn, &sqEjk, &sLrxR, &sCSJN)
+var meWND = l(&s3KeG)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mIIom = l(&skIp3, &s0SER, &s8Eu9, &sto30, &sigvJ)
+var m31sm = l(&szsGJ, &slht6, &sS6kn, &swWlc)
+var m2upC = l(&s4J5D, &smrOE, &sXBGR, &sVV1j, &sr1f0)
+var mpM0v = l(&sbYow)
+var m3OAV = l(&sgcps, &snYni)
+var mtOXm = l(&s7e92)
+var mgtKz = l(&sqCrS, &snHZv)
+var mAzgY = l(&sLM8R)
+var mDdAv = lh(&hDdAv, &stTRD, &sCFtr, &sIF2t, &sX2SR, &sCVt0, &sqCLR, &sgklM, &sN9Ue, &siZcm, &s8K64)
+var mR4W1 = l(&smfzE)
+var mQRkO = l(&svZAD, &sIbvU)
+var mftjG = l(&sqHON)
+var mGIGf = l(&sR6ur, &sEAro)
+var mvehk = l(&sLJSw)
+var mEltk = l(&stSXF, &sxNaB, &sB3T0, &sRLuc, &sOB2f, &sDQTK)
+var mcMUe = l(&slFXq)
+var mZv8A = l(&s2I1P, &s4lCc, &sUAir)
+var mDLdI = l(&sga2r, &sPnzg)
+var mP11v = l(&suE4I, &shEAJ, &s4xzP)
+var mUIQK = l(&sE8sb)
+var mntVA = l(&seMLd, &s36EO, &s7SDL, &spLmL)
+var mlI60 = l(&sSscB)
+var mVPFX = l(&sZHWK, &sd2Px, &sPAav, &sMnkF)
+var m7Bza = l(&svCJh)
+var mCIqM = l(&sodFh, &szrEK, &sCLRJ, &smRDG)
+var mCXTe = l(&sOMP4)
+
+var hZZRW = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	13, 0, 0, 15, 16, 18, 0, 0, 0, 0, 0, 19, 6, 8, 0, 3, 0, 0, 0, 14, 0, 2, 5, 0,
+	0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 11, 9, 0, 4, 0, 17, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 1, 0, 20,
+}}
+var hy5gF = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 16, 0, 0, 9, 0, 0, 0, 0, 10, 18, 0, 0, 0, 14, 7, 0, 6, 0, 4, 12,
+	0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 3, 15, 5, 0, 0,
+	0, 0, 2, 0, 13, 0, 17, 0, 0, 0, 0, 0, 19, 0, 0, 0,
+}}
+var hnjBG = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 2, 0, 0, 0, 4, 0, 0, 0, 0, 9, 0, 5, 8, 0, 0, 1, 0,
+	0, 0, 0, 0, 3, 0, 0, 7,
+}}
+var hZe3p = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	2, 0, 0, 6, 8, 4, 0, 11, 0, 0, 14, 0, 0, 0, 0, 3, 0, 0, 7, 1, 0, 10, 5, 9,
+	0, 13, 0, 0, 0, 0, 12, 0,
+}}
+var hjTBm = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 10, 11, 0, 4, 0, 6, 0, 0, 0,
+	3, 0, 0, 5, 0, 2, 0, 8,
+}}
+var hGIGi = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 4, 9, 0, 8, 0, 0, 7, 3, 0, 5, 1, 0, 6, 2,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h3J3L = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	8, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 6, 10, 0, 7, 0, 0, 0, 0, 2,
+	1, 0, 0, 0, 0, 9, 0, 4,
+}}
+var hNdMm = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 11, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 16, 0, 0, 17, 0, 0, 5, 0, 0, 0, 0,
+	7, 10, 13, 2, 12, 0, 4, 0, 0, 9, 1, 0, 0, 0, 0, 0, 0, 0, 6, 0, 14, 0, 0, 0,
+	15, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 18, 0, 0, 0,
+}}
+var hipIn = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 0, 2, 0, 0, 7, 0, 0, 6, 10, 0, 0, 0, 11, 5, 0, 0, 0, 0, 4, 0, 0, 0, 0,
+	0, 0, 9, 0, 3, 1, 0, 8,
+}}
+var hESkr = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 0, 0, 1, 11, 0, 0, 14, 0, 0, 6, 3, 0, 5, 0, 0, 0, 12, 0, 9, 2, 0, 8,
+	10, 13, 4, 0, 0, 7, 0, 0,
+}}
+var hYChP = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 9, 0, 0, 10, 11, 0, 6, 0, 1, 0, 0, 0,
+	3, 2, 0, 8, 0, 0, 0, 5,
+}}
+var h7Y2S = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 8, 0, 0, 0, 0, 3, 0, 0, 5, 0, 2, 4, 0,
+	0, 0, 0, 0, 1, 7, 0, 0,
+}}
+var hKQCd = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 2, 0, 5, 0, 0, 0, 0, 0, 9, 0, 0, 0, 8, 0, 7, 0, 3, 0, 1, 4, 0, 0, 0,
+	0, 0, 0, 0, 11, 0, 6, 10,
+}}
+var h519Z = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 3, 0, 0, 0, 0, 0, 0, 0, 8, 0, 2, 10, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 7,
+	0, 6, 0, 4, 0, 1, 0, 5,
+}}
+var hhmzE = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 2, 0, 5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 3, 0, 1, 4, 0, 0, 9,
+	0, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hiuWf = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 9, 7, 10, 0, 0, 0, 8, 0, 4, 6, 0, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0,
+	0, 0, 3, 0, 0, 1, 0, 11,
+}}
+var hEON3 = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 5, 9, 6, 0, 2, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 4, 0, 7, 0, 0, 0, 0,
+	0, 1, 0, 3, 0, 0, 0, 0,
+}}
+var hUhtL = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 3, 0, 0, 11, 0, 5, 10, 0, 0, 2, 0, 4, 0, 0, 7, 8, 0, 0, 0, 0, 0, 0,
+	1, 0, 0, 6, 0, 0, 9, 0,
+}}
+var hO4A9 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 0, 9, 1, 0, 10, 0, 0, 0, 0, 0, 0, 5, 0, 4, 8, 11, 0, 0,
+	7, 0, 0, 0, 3, 2, 0, 0,
+}}
+var hF639 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 10, 6, 0, 0, 0, 8, 0, 0, 9, 0, 0, 7, 11, 0, 0, 4, 0, 0, 0, 0,
+	0, 5, 1, 0, 2, 0, 0, 3,
+}}
+var hHvVL = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 6, 0, 0, 0, 0, 4, 9, 0, 0, 7, 11, 0, 2, 0, 0, 8, 0, 0,
+	5, 0, 3, 1, 0, 0, 0, 0,
+}}
+var hyBtg = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 1, 0, 0, 0, 3, 4, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0,
+	0, 5, 0, 0, 7, 2, 0, 8,
+}}
+var h90EQ = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 6, 2, 0, 0, 0, 9, 0, 0, 8, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5,
+	4, 0, 10, 0, 0, 0, 7, 0,
+}}
+var hpSv0 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 8, 3, 0, 0, 2, 0, 1, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0,
+	6, 5, 0, 0, 9, 0, 0, 0,
+}}
+var hbMNZ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 3, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 7, 6, 1, 0, 9, 0,
+	0, 2, 4, 0, 0, 0, 0, 0,
+}}
+var hLs46 = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	3, 8, 0, 0, 5, 0, 7, 0, 0, 9, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 6, 0, 4, 0,
+}}
+var hQAw8 = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	3, 8, 0, 0, 5, 0, 7, 0, 0, 9, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 6, 0, 4, 0,
+}}
+var h1H3d = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 2, 0, 8, 3, 0, 10, 11, 1, 6, 7, 5, 0, 0, 0,
+	0, 0, 0, 4, 12, 0, 0, 0,
+}}
+var h3W3e = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	3, 8, 0, 0, 5, 0, 7, 0, 0, 9, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 6, 0, 4, 0,
+}}
+var hyOH3 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 6, 0, 8, 7, 0, 0, 0, 11, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 0, 0, 0, 15, 0,
+	0, 0, 0, 0, 0, 0, 4, 0, 13, 1, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	5, 0, 0, 3, 16, 0, 0, 0, 10, 0, 0, 0, 17, 2, 0, 0,
+}}
+var hy2MI = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	4, 7, 12, 13, 0, 0, 0, 0, 11, 14, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 8,
+	10, 3, 6, 0, 9, 0, 1, 0,
+}}
+var hDdAv = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 7, 3, 0, 0, 0, 10, 0, 2, 9, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6,
+	5, 0, 0, 0, 0, 0, 8, 0,
+}}
+
+var s7Yy5 = s(&i7Yy5, nil, &t1, kO, &e7Yy5)
+var sMrjw = s(&iMrjw, nil, &t2, kO, &eMrjw)
+var saaDR = s(&iaaDR, nil, &t3, kO, &eaaDR)
+var sZcCh = s(&iZcCh, nil, &t4, kO, &eZcCh)
+var sDeFz = s(&iDeFz, nil, &t5, kO, &eDeFz)
+var shhcb = s(&ihhcb, nil, &t6, kO, &ehhcb)
+var srQhA = s(&irQhA, nil, &t7, kO, &erQhA)
+var sN4fD = s(&iN4fD, nil, &t8, kO, &eN4fD)
+var s0Ivg = s(&i0Ivg, nil, &t9, kO, &e0Ivg)
+var sNvOU = s(&iNvOU, nil, &t10, kO, &eNvOU)
+var sDhTN = s(&iDhTN, nil, &t11, kO, &eDhTN)
+var s0QvT = s(&i0QvT, nil, &t12, kO, &e0QvT)
+var sIEmN = s(&iIEmN, nil, &t13, kO, &eIEmN)
+var spRtx = s(&ipRtx, nil, &t14, kO, &epRtx)
+var smsvm = s(&imsvm, nil, &t15, kO, &emsvm)
+var sRb7m = s(&iRb7m, nil, &t16, kO, &eRb7m)
+var sB0Y0 = s(&iB0Y0, nil, &t17, kO, &eB0Y0)
+var sXeDA = s(&iXeDA, nil, &t18, kO, &eXeDA)
+var s7TPM = s(&i7TPM, nil, &t19, kO, &e7TPM)
+var suzTw = s(&iuzTw, nil, &t20, kO, &euzTw)
+var sHRi3 = s(&iHRi3, nil, &t21, kO, &eHRi3)
+var sHLWW = s(&iHLWW, nil, &t22, kO, &eHLWW)
+var sqGOo = s(&iqGOo, nil, &t23, kO, &eqGOo)
+var svRlk = s(&ivRlk, nil, &t24, kO, &evRlk)
+var s9EQ2 = s(&i9EQ2, nil, &t25, kO, &e9EQ2)
+var sp6o6 = s(&ip6o6, nil, &t26, kO, &ep6o6)
+var sGNsk = s(&iGNsk, nil, &t27, kO, &eGNsk)
+var sgA3c = s(&igA3c, nil, &t28, kO, &egA3c)
+var scroQ = s(&icroQ, nil, &t29, kO, &ecroQ)
+var sQNz6 = s(&iQNz6, nil, &t30, kO, &eQNz6)
+var swj7B = s(&iwj7B, nil, &t31, kO, &ewj7B)
+var sq36S = s(&iq36S, nil, &t32, kO, &eq36S)
+var sCPCA = s(&iCPCA, nil, &t33, kO, &eCPCA)
+var srUoi = s(&irUoi, nil, &t34, kO, &erUoi)
+var sPraY = s(&iPraY, nil, &t35, kO, &ePraY)
+var sVsjG = s(&iVsjG, nil, &t36, kO, &eVsjG)
+var sngrJ = s(&ingrJ, nil, &t37, kO, &engrJ)
+var sPRGY = s(&iPRGY, nil, &t38, kO, &ePRGY)
+var s3kzo = s(&i3kzo, nil, &t39, kO, &e3kzo)
+var sv3VW = s(&iv3VW, nil, &t40, kO, &ev3VW)
+var scrN8 = s(&icrN8, nil, &t41, kO, &ecrN8)
+var sJG5J = s(&iJG5J, nil, &t42, kO, &eJG5J)
+var sIYCZ = s(&iIYCZ, nil, &t43, kO, &eIYCZ)
+var sGHyx = s(&iGHyx, nil, &t44, kO, &eGHyx)
+var sp21S = s(&ip21S, nil, &t45, kO, &ep21S)
+var s1Yzn = s(&i1Yzn, nil, &t46, kO, &e1Yzn)
+var s86qs = s(&i86qs, nil, &t47, kO, &e86qs)
+var syQBu = s(&iyQBu, nil, &t48, kO, &eyQBu)
+var sVsIL = s(&iVsIL, nil, &t49, kO, &eVsIL)
+var sb3FW = s(&ib3FW, nil, &t50, kO, &eb3FW)
+var sPZdP = s(&iPZdP, nil, &t51, kO, &ePZdP)
+var smfJM = s(&imfJM, nil, &t52, kO, &emfJM)
+var sdNH6 = s(&idNH6, nil, &t53, kO, &edNH6)
+var shTtn = s(&ihTtn, nil, &t54, kO, &ehTtn)
+var sdjIO = s(&idjIO, nil, &t55, kO, &edjIO)
+var sVSad = s(&iVSad, nil, &t56, kO, &eVSad)
+var stFl4 = s(&itFl4, nil, &t57, kO, &etFl4)
+var sXAOW = s(&iXAOW, nil, &t58, kO, &eXAOW)
+var sso54 = s(&iso54, nil, &t59, kO, &eso54)
+var skts9 = s(&ikts9, nil, &t60, kO, &ekts9)
+var sApvL = s(&iApvL, nil, &t61, kO, &eApvL)
+var sdpOt = s(&idpOt, nil, &t62, kO, &edpOt)
+var skRjM = s(&ikRjM, nil, &t63, kO, &ekRjM)
+var s9GkQ = s(&i9GkQ, nil, &t64, kO, &e9GkQ)
+var sGhiF = s(&iGhiF, nil, &t65, kO, &eGhiF)
+var sj9ZE = s(&ij9ZE, nil, &t66, kO, &ej9ZE)
+var st5KU = s(&it5KU, nil, &t67, kO, &et5KU)
+var sWk7s = s(&iWk7s, nil, &t68, kO, &eWk7s)
+var s45NJ = s(&i45NJ, nil, &t69, kO, &e45NJ)
+var svlM8 = s(&ivlM8, nil, &t70, kO, &evlM8)
+var sWR3Y = s(&iWR3Y, nil, &t71, kO, &eWR3Y)
+var slM2m = s(&ilM2m, nil, &t72, kO, &elM2m)
+var sOSvF = s(&iOSvF, nil, &t73, kO, &eOSvF)
+var sbnaL = s(&ibnaL, nil, &t74, kO, &ebnaL)
+var sfzPP = s(&ifzPP, nil, &t75, kO, &efzPP)
+var s1ql7 = s(&i1ql7, nil, &t76, kO, &e1ql7)
+var s30GQ = s(&i30GQ, nil, &t77, kO, &e30GQ)
+var sw2WV = s(&iw2WV, nil, &t78, kO, &ew2WV)
+var s7gFO = s(&i7gFO, nil, &t79, kO, &e7gFO)
+var suHWa = s(&iuHWa, nil, &t80, kO, &euHWa)
+var s5CJw = s(&i5CJw, nil, &t81, kO, &e5CJw)
+var sR1Wo = s(&iR1Wo, nil, &t82, kO, &eR1Wo)
+var sKAc1 = s(&iKAc1, nil, &t83, kO, &eKAc1)
+var sJXRu = s(&iJXRu, nil, &t84, kO, &eJXRu)
+var sSHAP = s(&iSHAP, nil, &t85, kO, &eSHAP)
+var sVxx5 = s(&iVxx5, nil, &t86, kO, &eVxx5)
+var snfDL = s(&infDL, nil, &t87, kO, &enfDL)
+var s4QMI = s(&i4QMI, nil, &t88, kO, &e4QMI)
+var sEfvl = s(&iEfvl, nil, &t89, kO, &eEfvl)
+var s9UFY = s(&i9UFY, nil, &t90, kO, &e9UFY)
+var sNTPf = s(&iNTPf, nil, &t91, kO, &eNTPf)
+var s8rCN = s(&i8rCN, nil, &t92, kO, &e8rCN)
+var svq1r = s(&ivq1r, nil, &t93, kO, &evq1r)
+var sPxsw = s(&iPxsw, nil, &t94, kO, &ePxsw)
+var sdoHW = s(&idoHW, nil, &t95, kO, &edoHW)
+var sWxHJ = s(&iWxHJ, nil, &t96, kO, &eWxHJ)
+var sTY1S = s(&iTY1S, nil, &t97, kO, &eTY1S)
+var s7icq = s(&i7icq, nil, &t98, kO, &e7icq)
+var sYMtV = s(&iYMtV, nil, &t99, kO, &eYMtV)
+var sGZMH = s(&iGZMH, nil, &t100, kO, &eGZMH)
+var s544x = s(&i544x, nil, &t101, kO, &e544x)
+var stT84 = s(&itT84, nil, &t102, kO, &etT84)
+var sPcCb = s(&iPcCb, nil, &t103, kO, &ePcCb)
+var smEsA = s(&imEsA, nil, &t104, kO, &emEsA)
+var sqDUG = s(&iqDUG, nil, &t105, kO, &eqDUG)
+var sm6Ph = s(&im6Ph, nil, &t106, kO, &em6Ph)
+var sM9Sf = s(&iM9Sf, nil, &t107, kO, &eM9Sf)
+var sKjTw = s(&iKjTw, nil, &t108, kO, &eKjTw)
+var sDnCp = s(&iDnCp, nil, &t109, kO, &eDnCp)
+var soTjO = s(&ioTjO, nil, &t110, kO, &eoTjO)
+var sfD5U = s(&ifD5U, nil, &t111, kO, &efD5U)
+var soePg = s(&ioePg, nil, &t112, kO, &eoePg)
+var s79R6 = s(&i79R6, nil, &t113, kO, &e79R6)
+var sTB9l = s(&iTB9l, nil, &t114, kO, &eTB9l)
+var sS9oL = s(&iS9oL, nil, &t115, kO, &eS9oL)
+var syxdi = s(&iyxdi, nil, &t116, kO, &eyxdi)
+var smcEZ = s(&imcEZ, nil, &t117, kO, &emcEZ)
+var sTF9d = s(&iTF9d, nil, &t118, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t119, kO, &edZFM)
+var s6CWz = s(&i6CWz, nil, &t120, kO, &e6CWz)
+var s6a4q = s(&i6a4q, nil, &t121, kO, &e6a4q)
+var sguCk = s(&iguCk, nil, &t122, kO, &eguCk)
+var s8YJ1 = s(&i8YJ1, nil, &t123, kO, &e8YJ1)
+var sf0p5 = s(&if0p5, nil, &t124, kO, &ef0p5)
+var sjXIV = s(&ijXIV, nil, &t125, kO, &ejXIV)
+var s9Hp0 = s(&i9Hp0, nil, &t126, kO, &e9Hp0)
+var sEDoQ = s(&iEDoQ, nil, &t127, kO, &eEDoQ)
+var suILj = s(&iuILj, nil, &t128, kO, &euILj)
+var sjr2K = s(&ijr2K, nil, &t129, kO, &ejr2K)
+var slsKr = s(&ilsKr, nil, &t130, kO, &elsKr)
+var sYFK2 = s(&iYFK2, nil, &t131, kO, &eYFK2)
+var sj57a = s(&ij57a, nil, &t132, kO, &ej57a)
+var sGNuJ = s(&iGNuJ, nil, nil, kV, &eGNuJ)
+var srhKV = s(&irhKV, &mrhKV, &t133, kT, &erhKV)
+var sxSnA = f("Message", &iHUQ5, nil, nil, ks, &exSnA)
+var skfoH = f("ReasonCode", &i20YG, &m20YG, nil, ke, &ekfoH)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var syHvt = s(&iyHvt, &myHvt, nil, kT, &eyHvt)
+var sDaN1 = f("AccountId", &iB6R6, nil, nil, ks, &eDaN1)
+var slPNN = f("SLRDeploymentStatus", &iH3Ac, nil, nil, ks, &elPNN)
+var sc4nE = s(&ic4nE, &mc4nE, nil, kL, &ec4nE)
+var scolg = f("member", &iyHvt, &myHvt, nil, kT, &ecolg)
+var smxr0 = s(&imxr0, nil, nil, ks, &emxr0)
+var sZZRW = s(&iZZRW, &mZZRW, nil, kT, &eZZRW)
+var st2Ev = f("CoreNetworkId", &iS6jc, nil, nil, ks, &et2Ev)
+var spnzu = f("CoreNetworkArn", &iaaet, nil, nil, ks, &epnzu)
+var stYcb = f("AttachmentId", &iFeiY, nil, nil, ks, &etYcb)
+var sqlk6 = f("OwnerAccountId", &iGvNC, nil, nil, ks, &eqlk6)
+var spMNW = f("AttachmentType", &iGcRw, &mGcRw, nil, ke, &epMNW)
+var srPKm = f("State", &injBG, &mnjBG, nil, ke, &erPKm)
+var s9wQh = f("EdgeLocation", &iIvSI, nil, nil, ks, &e9wQh)
+var ss8yH = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &es8yH)
+var sWWcW = f("ResourceArn", &iL3Ec, nil, nil, ks, &eWWcW)
+var s58Gq = f("AttachmentPolicyRuleNumber", &iaffA, nil, nil, ki, &e58Gq)
+var sBgmP = f("SegmentName", &ii0MW, nil, nil, ks, &eBgmP)
+var sfOpB = f("NetworkFunctionGroupName", &iXTm0, nil, nil, ks, &efOpB)
+var sxY7y = f("NatGatewaySupport", &idmmw, &mdmmw, nil, ke, &exY7y)
+var s4tMe = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &e4tMe)
+var s2bU1 = f("Tags", &ivT8A, &mvT8A, nil, kL, &e2bU1)
+var skZns = f("ProposedSegmentChange", &iy29G, &my29G, nil, kT, &ekZns)
+var s5C1w = f("ProposedNetworkFunctionGroupChange", &i3zt6, &m3zt6, nil, kT, &e5C1w)
+var sUbVU = f("CreatedAt", &iQBxG, nil, nil, kt, &eUbVU)
+var sLvhe = f("UpdatedAt", &iQBxG, nil, nil, kt, &eLvhe)
+var s1r03 = f("LastModificationErrors", &id55V, &md55V, nil, kL, &e1r03)
+var sqX00 = s(&iqX00, &mqX00, nil, kT, &eqX00)
+var saDE1 = f("Code", &iy5gF, &my5gF, nil, ke, &eaDE1)
+var sHEbH = f("Message", &iHUQ5, nil, nil, ks, &eHEbH)
+var sRSgY = f("ResourceArn", &iL3Ec, nil, nil, ks, &eRSgY)
+var sMtAQ = f("RequestId", &iHUQ5, nil, nil, ks, &eMtAQ)
+var sy5gF = s(&iy5gF, &my5gF, nil, ke, &ey5gF)
+var sDvHC = f("VPC_NOT_FOUND", &pUnit, nil, nil, kT, &eDvHC)
+var snYAp = f("SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &enYAp)
+var szLqn = f("SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", &pUnit, nil, nil, kT, &ezLqn)
+var sLJ7F = f("SUBNET_NO_FREE_ADDRESSES", &pUnit, nil, nil, kT, &eLJ7F)
+var sAZPb = f("SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", &pUnit, nil, nil, kT, &eAZPb)
+var sVIsd = f("SUBNET_NO_IPV6_CIDRS", &pUnit, nil, nil, kT, &eVIsd)
+var skYEB = f("SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE", &pUnit, nil, nil, kT, &ekYEB)
+var sPfyL = f("VPN_CONNECTION_NOT_FOUND", &pUnit, nil, nil, kT, &ePfyL)
+var sfXjc = f("MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &efXjc)
+var sbPez = f("DIRECT_CONNECT_GATEWAY_NOT_FOUND", &pUnit, nil, nil, kT, &ebPez)
+var sdCMM = f("DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", &pUnit, nil, nil, kT, &edCMM)
+var s9UHf = f("DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", &pUnit, nil, nil, kT, &e9UHf)
+var svfru = f("VPN_EXISTING_ASSOCIATIONS", &pUnit, nil, nil, kT, &evfru)
+var sFxJy = f("VPN_STATIC_ROUTES_NAT_UNSUPPORTED", &pUnit, nil, nil, kT, &eFxJy)
+var sWOWB = f("VPC_UNSUPPORTED_FEATURES", &pUnit, nil, nil, kT, &eWOWB)
+var sXF9P = f("DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS", &pUnit, nil, nil, kT, &eXF9P)
+var sUYpM = f("CREATION_FAILED", &pUnit, nil, nil, kT, &eUYpM)
+var sZcAi = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eZcAi)
+var s2A50 = f("DELETION_FAILED", &pUnit, nil, nil, kT, &e2A50)
+var sd55V = s(&id55V, &md55V, nil, kL, &ed55V)
+var sXQsj = f("member", &iqX00, &mqX00, nil, kT, &eXQsj)
+var sFeiY = s(&iFeiY, nil, nil, ks, &eFeiY)
+var syuzD = s(&iyuzD, &myuzD, nil, kL, &eyuzD)
+var s5dmY = f("member", &iZZRW, &mZZRW, nil, kT, &e5dmY)
+var sqaq8 = s(&iqaq8, &mqaq8, nil, kT, &eqaq8)
+var sIgQR = f("AttachmentId", &iFeiY, nil, nil, ks, &eIgQR)
+var sq9rp = f("NatGatewaySupport", &idmmw, &mdmmw, nil, ke, &eq9rp)
+var sAWcE = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &eAWcE)
+var srD49 = f("NatGatewayRules", &iFivo, &mFivo, nil, kL, &erD49)
+var slHz0 = s(&ilHz0, &mlHz0, nil, kL, &elHz0)
+var sY6mu = f("member", &iqaq8, &mqaq8, nil, kT, &eY6mu)
+var sJg3K = s(&iJg3K, &mJg3K, nil, kL, &eJg3K)
+var spcdl = f("member", &iO5OQ, &mO5OQ, nil, kT, &epcdl)
+var sO5OQ = s(&iO5OQ, &mO5OQ, nil, kT, &eO5OQ)
+var sT3TW = f("AttachmentId", &iFeiY, nil, nil, ks, &eT3TW)
+var srsFP = f("PendingRoutingPolicies", &iTUxk, &mTUxk, nil, kL, &ersFP)
+var sqaKO = f("AssociatedRoutingPolicies", &iTUxk, &mTUxk, nil, kL, &eqaKO)
+var s7wke = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &e7wke)
+var snjBG = s(&injBG, &mnjBG, nil, ke, &enjBG)
+var szG8K = f("REJECTED", &pUnit, nil, nil, kT, &ezG8K)
+var spKSI = f("PENDING_ATTACHMENT_ACCEPTANCE", &pUnit, nil, nil, kT, &epKSI)
+var sEqeU = f("CREATING", &pUnit, nil, nil, kT, &eEqeU)
+var stauf = f("FAILED", &pUnit, nil, nil, kT, &etauf)
+var siC8J = f("AVAILABLE", &pUnit, nil, nil, kT, &eiC8J)
+var sPRkA = f("UPDATING", &pUnit, nil, nil, kT, &ePRkA)
+var s9Sbp = f("PENDING_NETWORK_UPDATE", &pUnit, nil, nil, kT, &e9Sbp)
+var scJ02 = f("PENDING_TAG_ACCEPTANCE", &pUnit, nil, nil, kT, &ecJ02)
+var s9f1C = f("DELETING", &pUnit, nil, nil, kT, &e9f1C)
+var sGcRw = s(&iGcRw, &mGcRw, nil, ke, &eGcRw)
+var sjzv8 = f("CONNECT", &pUnit, nil, nil, kT, &ejzv8)
+var sQI1I = f("SITE_TO_SITE_VPN", &pUnit, nil, nil, kT, &eQI1I)
+var sp5YS = f("VPC", &pUnit, nil, nil, kT, &ep5YS)
+var s4PMm = f("DIRECT_CONNECT_GATEWAY", &pUnit, nil, nil, kT, &e4PMm)
+var szJAy = f("TRANSIT_GATEWAY_ROUTE_TABLE", &pUnit, nil, nil, kT, &ezJAy)
+var sGvNC = s(&iGvNC, nil, nil, ks, &eGvNC)
+var sXBKe = s(&iXBKe, &mXBKe, nil, kT, &eXBKe)
+var s7SFe = f("Zone", &ii0MW, nil, nil, ks, &e7SFe)
+var struM = f("SubnetArn", &i29aQ, nil, nil, ks, &etruM)
+var sUphL = s(&iUphL, &mUphL, nil, kT, &eUphL)
+var sHacQ = f("UploadSpeed", &iaffA, nil, nil, ki, &eHacQ)
+var sMRlc = f("DownloadSpeed", &iaffA, nil, nil, ki, &eMRlc)
+var sTa7W = s(&iTa7W, &mTa7W, nil, kT, &eTa7W)
+var sMmWK = f("PeerAsn", &ihAv0, nil, nil, kl, &eMmWK)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sz1xU = s(&iz1xU, nil, nil, kz, &ez1xU)
+var srtCI = s(&irtCI, &mrtCI, nil, ke, &ertCI)
+var sSry7 = f("ADD", &pUnit, nil, nil, kT, &eSry7)
+var shT6g = f("MODIFY", &pUnit, nil, nil, kT, &ehT6g)
+var s5NNF = f("REMOVE", &pUnit, nil, nil, kT, &e5NNF)
+var seFrm = s(&ieFrm, &meFrm, nil, ke, &eeFrm)
+var sO7O5 = f("PENDING_GENERATION", &pUnit, nil, nil, kT, &eO7O5)
+var sE3CS = f("FAILED_GENERATION", &pUnit, nil, nil, kT, &eE3CS)
+var sadDV = f("READY_TO_EXECUTE", &pUnit, nil, nil, kT, &eadDV)
+var scDOg = f("EXECUTING", &pUnit, nil, nil, kT, &ecDOg)
+var sGNj1 = f("EXECUTION_SUCCEEDED", &pUnit, nil, nil, kT, &eGNj1)
+var s8we7 = f("OUT_OF_DATE", &pUnit, nil, nil, kT, &e8we7)
+var so32w = s(&io32w, &mo32w, nil, ke, &eo32w)
+var sfPNf = f("NOT_STARTED", &pUnit, nil, nil, kT, &efPNf)
+var sjxyz = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ejxyz)
+var sktpf = f("COMPLETE", &pUnit, nil, nil, kT, &ektpf)
+var s29fE = f("FAILED", &pUnit, nil, nil, kT, &e29fE)
+var sZe3p = s(&iZe3p, &mZe3p, nil, ke, &eZe3p)
+var sZm20 = f("CORE_NETWORK_SEGMENT", &pUnit, nil, nil, kT, &eZm20)
+var sXF8L = f("NETWORK_FUNCTION_GROUP", &pUnit, nil, nil, kT, &eXF8L)
+var srLCu = f("CORE_NETWORK_EDGE", &pUnit, nil, nil, kT, &erLCu)
+var sGuhD = f("ATTACHMENT_MAPPING", &pUnit, nil, nil, kT, &eGuhD)
+var sUedO = f("ATTACHMENT_ROUTE_PROPAGATION", &pUnit, nil, nil, kT, &eUedO)
+var stAQS = f("ATTACHMENT_ROUTE_STATIC", &pUnit, nil, nil, kT, &etAQS)
+var slYAQ = f("ROUTING_POLICY", &pUnit, nil, nil, kT, &elYAQ)
+var sRJT9 = f("ROUTING_POLICY_SEGMENT_ASSOCIATION", &pUnit, nil, nil, kT, &eRJT9)
+var s84IB = f("ROUTING_POLICY_EDGE_ASSOCIATION", &pUnit, nil, nil, kT, &e84IB)
+var sCF0j = f("ROUTING_POLICY_ATTACHMENT_ASSOCIATION", &pUnit, nil, nil, kT, &eCF0j)
+var sX5ij = f("CORE_NETWORK_CONFIGURATION", &pUnit, nil, nil, kT, &eX5ij)
+var sT0Tb = f("SEGMENTS_CONFIGURATION", &pUnit, nil, nil, kT, &eT0Tb)
+var sOCFQ = f("SEGMENT_ACTIONS_CONFIGURATION", &pUnit, nil, nil, kT, &eOCFQ)
+var sOIf0 = f("ATTACHMENT_POLICIES_CONFIGURATION", &pUnit, nil, nil, kT, &eOIf0)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t134, kT, &erXRE)
+var sNc7w = f("Message", &iHUQ5, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iHUQ5, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &iHUQ5, nil, nil, ks, &eYDjQ)
+var svzjH = s(&ivzjH, &mvzjH, nil, kT, &evzjH)
+var sUHuc = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eUHuc)
+var sPUUx = f("TransportAttachmentId", &iFeiY, nil, nil, ks, &ePUUx)
+var slCE0 = f("Options", &iOuGI, &mOuGI, nil, kT, &elCE0)
+var sOuGI = s(&iOuGI, &mOuGI, nil, kT, &eOuGI)
+var saVS1 = f("Protocol", &icU75, &mcU75, nil, ke, &eaVS1)
+var sjTBm = s(&ijTBm, &mjTBm, nil, kT, &ejTBm)
+var s7xb7 = f("ConnectionId", &iNIDC, nil, nil, ks, &e7xb7)
+var sRpwP = f("ConnectionArn", &if4SA, nil, nil, ks, &eRpwP)
+var sGkJw = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eGkJw)
+var snaaf = f("DeviceId", &izueZ, nil, nil, ks, &enaaf)
+var sDWsv = f("ConnectedDeviceId", &izueZ, nil, nil, ks, &eDWsv)
+var sc1nb = f("LinkId", &iVlGX, nil, nil, ks, &ec1nb)
+var s6DQE = f("ConnectedLinkId", &iVlGX, nil, nil, ks, &e6DQE)
+var sEk6J = f("Description", &ii0MW, nil, nil, ks, &eEk6J)
+var sKuSZ = f("CreatedAt", &iQBxG, nil, nil, kt, &eKuSZ)
+var s0bhj = f("State", &iJCVz, &mJCVz, nil, ke, &e0bhj)
+var sf8OH = f("Tags", &ivT8A, &mvT8A, nil, kL, &ef8OH)
+var sf4SA = s(&if4SA, nil, nil, ks, &ef4SA)
+var sOXbq = s(&iOXbq, &mOXbq, nil, kT, &eOXbq)
+var stUGv = f("Type", &iaPAp, &maPAp, nil, ke, &etUGv)
+var s0nUE = f("Status", &iKKyN, &mKKyN, nil, ke, &e0nUE)
+var s3J9p = f("Timestamp", &iQBxG, nil, nil, kt, &e3J9p)
+var sNIDC = s(&iNIDC, nil, nil, ks, &eNIDC)
+var sLAN4 = s(&iLAN4, &mLAN4, nil, kL, &eLAN4)
+var sAby1 = f("member", &iNIDC, nil, nil, ks, &eAby1)
+var si0DV = s(&ii0DV, &mi0DV, nil, kL, &ei0DV)
+var sLLSP = f("member", &ijTBm, &mjTBm, nil, kT, &eLLSP)
+var sJCVz = s(&iJCVz, &mJCVz, nil, ke, &eJCVz)
+var seCHm = f("pending", &pUnit, nil, nil, kT, &eeCHm)
+var sT7BG = f("available", &pUnit, nil, nil, kT, &eT7BG)
+var sFzm7 = f("deleting", &pUnit, nil, nil, kT, &eFzm7)
+var sjaQ4 = f("updating", &pUnit, nil, nil, kT, &ejaQ4)
+var sKKyN = s(&iKKyN, &mKKyN, nil, ke, &eKKyN)
+var s12NJ = f("UP", &pUnit, nil, nil, kT, &e12NJ)
+var sYzvJ = f("DOWN", &pUnit, nil, nil, kT, &eYzvJ)
+var saPAp = s(&iaPAp, &maPAp, nil, ke, &eaPAp)
+var s9abn = f("BGP", &pUnit, nil, nil, kT, &e9abn)
+var s06ts = f("IPSEC", &pUnit, nil, nil, kT, &e06ts)
+var sGIGi = s(&iGIGi, &mGIGi, nil, kT, &eGIGi)
+var sSDmO = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eSDmO)
+var sAfzd = f("ConnectAttachmentId", &iFeiY, nil, nil, ks, &eAfzd)
+var s7mLP = f("ConnectPeerId", &i6oup, nil, nil, ks, &e7mLP)
+var sdcvs = f("EdgeLocation", &iIvSI, nil, nil, ks, &edcvs)
+var snMEQ = f("State", &iIClv, &mIClv, nil, ke, &enMEQ)
+var s2nhN = f("CreatedAt", &iQBxG, nil, nil, kt, &e2nhN)
+var sWki0 = f("Configuration", &iO6is, &mO6is, nil, kT, &eWki0)
+var sPERo = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePERo)
+var sIz9c = f("SubnetArn", &i29aQ, nil, nil, ks, &eIz9c)
+var sY1zA = f("LastModificationErrors", &iDVnv, &mDVnv, nil, kL, &eY1zA)
+var sIB0v = s(&iIB0v, &mIB0v, nil, kT, &eIB0v)
+var spIzn = f("ConnectPeerId", &i6oup, nil, nil, ks, &epIzn)
+var sE4FH = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eE4FH)
+var s7x2K = f("DeviceId", &izueZ, nil, nil, ks, &e7x2K)
+var sVzE0 = f("LinkId", &iVlGX, nil, nil, ks, &eVzE0)
+var seEDh = f("State", &i4poC, &m4poC, nil, ke, &eeEDh)
+var s0zfM = s(&i0zfM, &m0zfM, nil, kL, &e0zfM)
+var sjpOR = f("member", &iIB0v, &mIB0v, nil, kT, &ejpOR)
+var s4poC = s(&i4poC, &m4poC, nil, ke, &e4poC)
+var sEp1W = f("pending", &pUnit, nil, nil, kT, &eEp1W)
+var sTMeK = f("available", &pUnit, nil, nil, kT, &eTMeK)
+var sOrv0 = f("deleting", &pUnit, nil, nil, kT, &eOrv0)
+var s3bOb = f("deleted", &pUnit, nil, nil, kT, &e3bOb)
+var sCmne = s(&iCmne, &mCmne, nil, kT, &eCmne)
+var saVei = f("CoreNetworkAsn", &ihAv0, nil, nil, kl, &eaVei)
+var sS2Sc = f("PeerAsn", &ihAv0, nil, nil, kl, &eS2Sc)
+var sSYeT = f("CoreNetworkAddress", &isTH7, nil, nil, ks, &eSYeT)
+var suFpO = f("PeerAddress", &isTH7, nil, nil, ks, &euFpO)
+var szWul = s(&izWul, &mzWul, nil, kL, &ezWul)
+var sfyH9 = f("member", &iCmne, &mCmne, nil, kT, &efyH9)
+var sO6is = s(&iO6is, &mO6is, nil, kT, &eO6is)
+var skDKD = f("CoreNetworkAddress", &isTH7, nil, nil, ks, &ekDKD)
+var skLAu = f("PeerAddress", &isTH7, nil, nil, ks, &ekLAu)
+var sY2XC = f("InsideCidrBlocks", &iTUxk, &mTUxk, nil, kL, &eY2XC)
+var sULm1 = f("Protocol", &icU75, &mcU75, nil, ke, &eULm1)
+var syrVT = f("BgpConfigurations", &izWul, &mzWul, nil, kL, &eyrVT)
+var sTktM = s(&iTktM, &mTktM, nil, kT, &eTktM)
+var sPnZB = f("Code", &iZ8nu, &mZ8nu, nil, ke, &ePnZB)
+var sWCXH = f("Message", &iHUQ5, nil, nil, ks, &eWCXH)
+var sY51v = f("ResourceArn", &iL3Ec, nil, nil, ks, &eY51v)
+var sQNcP = f("RequestId", &iHUQ5, nil, nil, ks, &eQNcP)
+var sZ8nu = s(&iZ8nu, &mZ8nu, nil, ke, &eZ8nu)
+var s78Wu = f("EDGE_LOCATION_NO_FREE_IPS", &pUnit, nil, nil, kT, &e78Wu)
+var siVIZ = f("EDGE_LOCATION_PEER_DUPLICATE", &pUnit, nil, nil, kT, &eiVIZ)
+var seYeV = f("SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &eeYeV)
+var sZ5Cw = f("IP_OUTSIDE_SUBNET_CIDR_RANGE", &pUnit, nil, nil, kT, &eZ5Cw)
+var sB7k1 = f("INVALID_INSIDE_CIDR_BLOCK", &pUnit, nil, nil, kT, &eB7k1)
+var sGWWO = f("NO_ASSOCIATED_CIDR_BLOCK", &pUnit, nil, nil, kT, &eGWWO)
+var sZ74t = f("CREATION_FAILED", &pUnit, nil, nil, kT, &eZ74t)
+var sVduq = f("DELETION_FAILED", &pUnit, nil, nil, kT, &eVduq)
+var sDVnv = s(&iDVnv, &mDVnv, nil, kL, &eDVnv)
+var sWpN4 = f("member", &iTktM, &mTktM, nil, kT, &eWpN4)
+var s6oup = s(&i6oup, nil, nil, ks, &e6oup)
+var slB6x = s(&ilB6x, &mlB6x, nil, kL, &elB6x)
+var sZoIm = f("member", &i6oup, nil, nil, ks, &eZoIm)
+var sIClv = s(&iIClv, &mIClv, nil, ke, &eIClv)
+var sUZED = f("CREATING", &pUnit, nil, nil, kT, &eUZED)
+var sMK3D = f("FAILED", &pUnit, nil, nil, kT, &eMK3D)
+var s4klR = f("AVAILABLE", &pUnit, nil, nil, kT, &e4klR)
+var sUtCQ = f("DELETING", &pUnit, nil, nil, kT, &eUtCQ)
+var sQIP6 = s(&iQIP6, &mQIP6, nil, kT, &eQIP6)
+var siiaM = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eiiaM)
+var sGZl8 = f("ConnectAttachmentId", &iFeiY, nil, nil, ks, &eGZl8)
+var sAQ3f = f("ConnectPeerId", &i6oup, nil, nil, ks, &eAQ3f)
+var sPghE = f("EdgeLocation", &iIvSI, nil, nil, ks, &ePghE)
+var sdv9Q = f("ConnectPeerState", &iIClv, &mIClv, nil, ke, &edv9Q)
+var sEuKN = f("CreatedAt", &iQBxG, nil, nil, kt, &eEuKN)
+var srrde = f("Tags", &ivT8A, &mvT8A, nil, kL, &errde)
+var s0Nss = f("SubnetArn", &i29aQ, nil, nil, ks, &e0Nss)
+var sEQa2 = s(&iEQa2, &mEQa2, nil, kL, &eEQa2)
+var sjUHP = f("member", &iQIP6, &mQIP6, nil, kT, &ejUHP)
+var si0MW = s(&ii0MW, nil, nil, ks, &ei0MW)
+var sTUxk = s(&iTUxk, &mTUxk, nil, kL, &eTUxk)
+var sZI3K = f("member", &ii0MW, nil, nil, ks, &eZI3K)
+var s8aSP = s(&i8aSP, &m8aSP, nil, kT, &e8aSP)
+var sH1UY = f("ChangeType", &iribb, &mribb, nil, ke, &eH1UY)
+var szuUR = f("Context", &iy9mu, &my9mu, nil, kT, &ezuUR)
+var sCjav = s(&iCjav, &mCjav, nil, kL, &eCjav)
+var sT21t = f("member", &i8aSP, &m8aSP, nil, kT, &eT21t)
+var sribb = s(&iribb, &mribb, nil, ke, &eribb)
+var sJbct = f("ADDED", &pUnit, nil, nil, kT, &eJbct)
+var sKVpC = f("REMOVED", &pUnit, nil, nil, kT, &eKVpC)
+var sy9mu = s(&iy9mu, &my9mu, nil, kT, &ey9mu)
+var szoAr = f("ContextId", &ii0MW, nil, nil, ks, &ezoAr)
+var sKClW = f("ContextType", &ii0MW, nil, nil, ks, &eKClW)
+var s9bm2 = f("SegmentType", &ii0MW, nil, nil, ks, &e9bm2)
+var sFgJn = f("PublicId", &ii0MW, nil, nil, ks, &eFgJn)
+var sIMth = f("Region", &iIvSI, nil, nil, ks, &eIMth)
+var s7pRi = f("AvailabilityZone", &ii0MW, nil, nil, ks, &e7pRi)
+var sN3ma = f("AttachmentType", &ii0MW, nil, nil, ks, &eN3ma)
+var sGb1m = s(&iGb1m, &mGb1m, nil, kL, &eGb1m)
+var sjZ3Y = f("member", &iy9mu, &my9mu, nil, kT, &ejZ3Y)
+var sqPP1 = s(&iqPP1, &mqPP1, nil, kT, &eqPP1)
+var sxd5X = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &exd5X)
+var sZNdE = f("ContextStoreId", &i5ckR, nil, nil, ks, &eZNdE)
+var sO0q7 = f("ContextStoreArn", &ikXTU, nil, nil, ks, &eO0q7)
+var ssgbz = f("Description", &ii0MW, nil, nil, ks, &esgbz)
+var sbKfc = f("CreatedAt", &iQBxG, nil, nil, kt, &ebKfc)
+var sFKxb = f("State", &iJcaP, &mJcaP, nil, ke, &eFKxb)
+var sDpjR = f("Tags", &ivT8A, &mvT8A, nil, kL, &eDpjR)
+var skXTU = s(&ikXTU, nil, nil, ks, &ekXTU)
+var sEGSD = s(&iEGSD, &mEGSD, nil, kT, &eEGSD)
+var spOlv = f("ContextStoreId", &i5ckR, nil, nil, ks, &epOlv)
+var si02D = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &ei02D)
+var s0fml = f("CreatedAt", &iQBxG, nil, nil, kt, &e0fml)
+var sluFU = f("State", &irpu1, &mrpu1, nil, ke, &eluFU)
+var s568Z = s(&i568Z, &m568Z, nil, kL, &e568Z)
+var sE6Fz = f("member", &iEGSD, &mEGSD, nil, kT, &eE6Fz)
+var srpu1 = s(&irpu1, &mrpu1, nil, ke, &erpu1)
+var skqQg = f("ASSOCIATING", &pUnit, nil, nil, kT, &ekqQg)
+var s1joT = f("ASSOCIATED", &pUnit, nil, nil, kT, &e1joT)
+var sRCsQ = f("DISASSOCIATING", &pUnit, nil, nil, kT, &eRCsQ)
+var s1mrp = f("FAILED", &pUnit, nil, nil, kT, &e1mrp)
+var s5ckR = s(&i5ckR, nil, nil, ks, &e5ckR)
+var sd82Y = s(&id82Y, &md82Y, nil, kL, &ed82Y)
+var svaOr = f("member", &iqPP1, &mqPP1, nil, kT, &evaOr)
+var sJcaP = s(&iJcaP, &mJcaP, nil, ke, &eJcaP)
+var sNDXM = f("pending", &pUnit, nil, nil, kT, &eNDXM)
+var s4ts4 = f("available", &pUnit, nil, nil, kT, &e4ts4)
+var srtwz = f("updating", &pUnit, nil, nil, kT, &ertwz)
+var sGOsE = f("deleting", &pUnit, nil, nil, kT, &eGOsE)
+var sdt3g = f("deleted", &pUnit, nil, nil, kT, &edt3g)
+var s3J3L = s(&i3J3L, &m3J3L, nil, kT, &e3J3L)
+var sV1VQ = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eV1VQ)
+var sIuaj = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eIuaj)
+var s8OMm = f("CoreNetworkArn", &iaaet, nil, nil, ks, &e8OMm)
+var sFQkh = f("Description", &ii0MW, nil, nil, ks, &eFQkh)
+var saiNo = f("CreatedAt", &iQBxG, nil, nil, kt, &eaiNo)
+var sWDPL = f("State", &iUdP2, &mUdP2, nil, ke, &eWDPL)
+var sw5ag = f("Segments", &iavxu, &mavxu, nil, kL, &ew5ag)
+var snlSP = f("NetworkFunctionGroups", &ivq7o, &mvq7o, nil, kL, &enlSP)
+var suAr2 = f("Edges", &icxXQ, &mcxXQ, nil, kL, &euAr2)
+var sfgr6 = f("Tags", &ivT8A, &mvT8A, nil, kL, &efgr6)
+var saaet = s(&iaaet, nil, nil, ks, &eaaet)
+var sy9Pd = s(&iy9Pd, &my9Pd, nil, kT, &ey9Pd)
+var sEDYe = f("Type", &iZe3p, &mZe3p, nil, ke, &eEDYe)
+var s80un = f("Action", &irtCI, &mrtCI, nil, ke, &e80un)
+var sxRMh = f("Identifier", &ii0MW, nil, nil, ks, &exRMh)
+var sABpI = f("PreviousValues", &iNdMm, &mNdMm, nil, kT, &eABpI)
+var sgGxU = f("NewValues", &iNdMm, &mNdMm, nil, kT, &egGxU)
+var sxktW = f("IdentifierPath", &ii0MW, nil, nil, ks, &exktW)
+var st5H2 = s(&it5H2, &mt5H2, nil, kT, &et5H2)
+var sARXk = f("Type", &iZe3p, &mZe3p, nil, ke, &eARXk)
+var scPIu = f("Action", &irtCI, &mrtCI, nil, ke, &ecPIu)
+var sBE2e = f("IdentifierPath", &ii0MW, nil, nil, ks, &eBE2e)
+var sHGU1 = f("EventTime", &iQBxG, nil, nil, kt, &eHGU1)
+var sB2Kf = f("Status", &io32w, &mo32w, nil, ke, &eB2Kf)
+var syKpM = f("Values", &iNn6c, &mNn6c, nil, kT, &eyKpM)
+var sGUn0 = s(&iGUn0, &mGUn0, nil, kL, &eGUn0)
+var sbAIt = f("member", &it5H2, &mt5H2, nil, kT, &ebAIt)
+var sNn6c = s(&iNn6c, &mNn6c, nil, kT, &eNn6c)
+var sVK7d = f("EdgeLocation", &iIvSI, nil, nil, ks, &eVK7d)
+var slVa3 = f("PeerEdgeLocation", &iIvSI, nil, nil, ks, &elVa3)
+var sGcAc = f("RoutingPolicyDirection", &iQqPH, &mQqPH, nil, ke, &eGcAc)
+var sCSMA = f("SegmentName", &ii0MW, nil, nil, ks, &eCSMA)
+var sMuD9 = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &eMuD9)
+var s7LJN = f("AttachmentId", &iFeiY, nil, nil, ks, &e7LJN)
+var sGv7S = f("Cidr", &ii0MW, nil, nil, ks, &eGv7S)
+var sISRi = f("RoutingPolicyAssociationDetails", &ishQQ, &mshQQ, nil, kL, &eISRi)
+var s7a1c = s(&i7a1c, &m7a1c, nil, kL, &e7a1c)
+var sOATl = f("member", &iy9Pd, &my9Pd, nil, kT, &eOATl)
+var sNdMm = s(&iNdMm, &mNdMm, nil, kT, &eNdMm)
+var stV7U = f("SegmentName", &ii0MW, nil, nil, ks, &etV7U)
+var sWOIg = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &eWOIg)
+var s9unR = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &e9unR)
+var swtXw = f("Asn", &ihAv0, nil, nil, kl, &ewtXw)
+var s5Oc1 = f("Cidr", &ii0MW, nil, nil, ks, &e5Oc1)
+var s9Q7I = f("DestinationIdentifier", &ii0MW, nil, nil, ks, &e9Q7I)
+var sHH5M = f("InsideCidrBlocks", &iTUxk, &mTUxk, nil, kL, &eHH5M)
+var sbY4X = f("SharedSegments", &iTUxk, &mTUxk, nil, kL, &ebY4X)
+var skn0J = f("ServiceInsertionActions", &iF81k, &mF81k, nil, kL, &ekn0J)
+var socFE = f("VpnEcmpSupport", &iQ92R, nil, nil, kz, &eocFE)
+var sUh7m = f("DnsSupport", &iQ92R, nil, nil, kz, &eUh7m)
+var s1my7 = f("SecurityGroupReferencingSupport", &iQ92R, nil, nil, kz, &e1my7)
+var srozb = f("RoutingPolicyDirection", &iQqPH, &mQqPH, nil, ke, &erozb)
+var sYj6G = f("RoutingPolicy", &ivu0D, nil, nil, ks, &eYj6G)
+var sv0Jr = f("PeerEdgeLocations", &iExUz, &mExUz, nil, kL, &ev0Jr)
+var sLBpC = f("AttachmentId", &ii0MW, nil, nil, ks, &eLBpC)
+var saqtK = f("RoutingPolicyAssociationDetails", &ishQQ, &mshQQ, nil, kL, &eaqtK)
+var sNvkr = f("MultipathResilience", &iLGAI, &mLGAI, nil, kT, &eNvkr)
+var sBBwF = s(&iBBwF, &mBBwF, nil, kT, &eBBwF)
+var sGfQb = f("EdgeLocation", &iIvSI, nil, nil, ks, &eGfQb)
+var sbSzE = f("Asn", &ihAv0, nil, nil, kl, &ebSzE)
+var siGlq = f("InsideCidrBlocks", &iTUxk, &mTUxk, nil, kL, &eiGlq)
+var scxXQ = s(&icxXQ, &mcxXQ, nil, kL, &ecxXQ)
+var sOz8R = f("member", &iBBwF, &mBBwF, nil, kT, &eOz8R)
+var sS6jc = s(&iS6jc, nil, nil, ks, &eS6jc)
+var shemn = s(&ihemn, &mhemn, nil, kT, &ehemn)
+var s4e9o = f("Name", &ii0MW, nil, nil, ks, &e4e9o)
+var sod8A = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &eod8A)
+var srHky = f("Segments", &iOGWK, &mOGWK, nil, kT, &erHky)
+var sSnMU = s(&iSnMU, &mSnMU, nil, kT, &eSnMU)
+var swrcf = f("CoreNetworkId", &iS6jc, nil, nil, ks, &ewrcf)
+var s8kJc = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &e8kJc)
+var s56Ud = f("EdgeLocation", &iIvSI, nil, nil, ks, &e56Ud)
+var svq7o = s(&ivq7o, &mvq7o, nil, kL, &evq7o)
+var sMgnC = f("member", &ihemn, &mhemn, nil, kT, &eMgnC)
+var sipIn = s(&iipIn, &mipIn, nil, kT, &eipIn)
+var sw7SH = f("CoreNetworkId", &iS6jc, nil, nil, ks, &ew7SH)
+var s2348 = f("PolicyVersionId", &iaffA, nil, nil, ki, &e2348)
+var sDRVV = f("Alias", &iRT7N, &mRT7N, nil, ke, &eDRVV)
+var sUqEm = f("Description", &ii0MW, nil, nil, ks, &eUqEm)
+var sS4EX = f("CreatedAt", &iQBxG, nil, nil, kt, &eS4EX)
+var sVi4i = f("ChangeSetState", &ieFrm, &meFrm, nil, ke, &eVi4i)
+var s9jfp = f("PolicyErrors", &iPSKH, &mPSKH, nil, kL, &e9jfp)
+var sZ6Uo = f("PolicyDocument", &iJGP4, nil, &t135, ks, &eZ6Uo)
+var scOrQ = f("DryRunState", &igt5A, &mgt5A, nil, ke, &ecOrQ)
+var s7Q1l = f("DryRunUpdatedAt", &iQBxG, nil, nil, kt, &e7Q1l)
+var sknCE = f("DryRunFailureReason", &iHUQ5, nil, nil, ks, &eknCE)
+var sRT7N = s(&iRT7N, &mRT7N, nil, ke, &eRT7N)
+var st7Iq = f("LIVE", &pUnit, nil, nil, kT, &et7Iq)
+var s0unT = f("LATEST", &pUnit, nil, nil, kT, &e0unT)
+var svu0D = s(&ivu0D, nil, nil, ks, &evu0D)
+var sVGJI = s(&iVGJI, &mVGJI, nil, kT, &eVGJI)
+var sqFy3 = f("ErrorCode", &iHUQ5, nil, nil, ks, &eqFy3)
+var suF38 = f("Message", &iHUQ5, nil, nil, ks, &euF38)
+var s8Pyj = f("Path", &iHUQ5, nil, nil, ks, &e8Pyj)
+var sPSKH = s(&iPSKH, &mPSKH, nil, kL, &ePSKH)
+var s9KfR = f("member", &iVGJI, &mVGJI, nil, kT, &e9KfR)
+var s0huV = s(&i0huV, &m0huV, &t136, kT, &e0huV)
+var s6jrm = f("Message", &iHUQ5, nil, nil, ks, &e6jrm)
+var s5fm5 = f("Errors", &iPSKH, &mPSKH, nil, kL, &e5fm5)
+var slMfj = s(&ilMfj, &mlMfj, nil, kT, &elMfj)
+var s0G9K = f("CoreNetworkId", &iS6jc, nil, nil, ks, &e0G9K)
+var sJqfT = f("PolicyVersionId", &iaffA, nil, nil, ki, &eJqfT)
+var sT5xF = f("Alias", &iRT7N, &mRT7N, nil, ke, &eT5xF)
+var sckBK = f("Description", &ii0MW, nil, nil, ks, &eckBK)
+var sKl3M = f("CreatedAt", &iQBxG, nil, nil, kt, &eKl3M)
+var sSCy8 = f("ChangeSetState", &ieFrm, &meFrm, nil, ke, &eSCy8)
+var ssaRQ = s(&isaRQ, &msaRQ, nil, kL, &esaRQ)
+var sK8hQ = f("member", &ilMfj, &mlMfj, nil, kT, &eK8hQ)
+var s558F = s(&i558F, &m558F, nil, kT, &e558F)
+var sG6q2 = f("Prefix", &ii0MW, nil, nil, ks, &eG6q2)
+var s2jEb = f("NextHop", &ig8zr, &mg8zr, nil, kT, &e2jEb)
+var sGKy5 = f("LocalPreference", &ii0MW, nil, nil, ks, &eGKy5)
+var sBadc = f("Med", &ii0MW, nil, nil, ks, &eBadc)
+var sq7wW = f("AsPath", &iTUxk, &mTUxk, nil, kL, &eq7wW)
+var saE7e = f("Communities", &iTUxk, &mTUxk, nil, kL, &eaE7e)
+var saQbW = s(&iaQbW, &maQbW, nil, kL, &eaQbW)
+var seUuq = f("member", &i558F, &m558F, nil, kT, &eeUuq)
+var siuOt = s(&iiuOt, &miuOt, nil, kT, &eiuOt)
+var sPFyd = f("Name", &ii0MW, nil, nil, ks, &ePFyd)
+var sXjeF = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &eXjeF)
+var smH1V = f("SharedSegments", &iTUxk, &mTUxk, nil, kL, &emH1V)
+var sd53G = s(&id53G, &md53G, nil, kT, &ed53G)
+var sS9W1 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eS9W1)
+var sw2zi = f("SegmentName", &ii0MW, nil, nil, ks, &ew2zi)
+var sMIoS = f("EdgeLocation", &iIvSI, nil, nil, ks, &eMIoS)
+var savxu = s(&iavxu, &mavxu, nil, kL, &eavxu)
+var sSlnV = f("member", &iiuOt, &miuOt, nil, kT, &eSlnV)
+var sUdP2 = s(&iUdP2, &mUdP2, nil, ke, &eUdP2)
+var sbWcM = f("CREATING", &pUnit, nil, nil, kT, &ebWcM)
+var s00ZP = f("UPDATING", &pUnit, nil, nil, kT, &e00ZP)
+var stVX3 = f("AVAILABLE", &pUnit, nil, nil, kT, &etVX3)
+var sQD5S = f("DELETING", &pUnit, nil, nil, kT, &eQD5S)
+var sKQtP = s(&iKQtP, &mKQtP, nil, kT, &eKQtP)
+var sFktY = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eFktY)
+var sVrL6 = f("CoreNetworkArn", &iaaet, nil, nil, ks, &eVrL6)
+var sOoVJ = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eOoVJ)
+var sIpa2 = f("OwnerAccountId", &iGvNC, nil, nil, ks, &eIpa2)
+var sT2AA = f("State", &iUdP2, &mUdP2, nil, ke, &eT2AA)
+var sCdFQ = f("Description", &ii0MW, nil, nil, ks, &eCdFQ)
+var s0HUx = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0HUx)
+var slWPA = s(&ilWPA, &mlWPA, nil, kL, &elWPA)
+var sDBVP = f("member", &iKQtP, &mKQtP, nil, kT, &eDBVP)
+var sUfS8 = s(&iUfS8, nil, nil, ks, &eUfS8)
+var sjmHM = s(&ijmHM, &mjmHM, nil, kL, &ejmHM)
+var s1EoJ = f("member", &iUfS8, nil, nil, ks, &e1EoJ)
+var skxsV = s(&ikxsV, &mkxsV, nil, kT, &ekxsV)
+var s1Bor = f("CustomerGatewayArn", &iUfS8, nil, nil, ks, &e1Bor)
+var s1Q29 = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &e1Q29)
+var smjtj = f("DeviceId", &izueZ, nil, nil, ks, &emjtj)
+var sgIPa = f("LinkId", &iVlGX, nil, nil, ks, &egIPa)
+var sMCNv = f("State", &iscBH, &mscBH, nil, ke, &eMCNv)
+var ssR3d = s(&isR3d, &msR3d, nil, kL, &esR3d)
+var sxaze = f("member", &ikxsV, &mkxsV, nil, kT, &exaze)
+var sscBH = s(&iscBH, &mscBH, nil, ke, &escBH)
+var s4LDO = f("pending", &pUnit, nil, nil, kT, &e4LDO)
+var swBRU = f("available", &pUnit, nil, nil, kT, &ewBRU)
+var s6hbX = f("deleting", &pUnit, nil, nil, kT, &e6hbX)
+var stJpn = f("deleted", &pUnit, nil, nil, kT, &etJpn)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
+var sXTYD = f("DeviceId", &izueZ, nil, nil, ks, &eXTYD)
+var srjPa = f("DeviceArn", &iluBn, nil, nil, ks, &erjPa)
+var suzrc = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &euzrc)
+var sQFfF = f("AWSLocation", &iXBKe, &mXBKe, nil, kT, &eQFfF)
+var sxQmA = f("Description", &ii0MW, nil, nil, ks, &exQmA)
+var sc56p = f("Type", &ii0MW, nil, nil, ks, &ec56p)
+var s41dj = f("Vendor", &ii0MW, nil, nil, ks, &e41dj)
+var sm9cs = f("Model", &ii0MW, nil, nil, ks, &em9cs)
+var szO1v = f("SerialNumber", &ii0MW, nil, nil, ks, &ezO1v)
+var sWq08 = f("Location", &isUYP, &msUYP, &t137, kT, &eWq08)
+var sQLPx = f("SiteId", &ixdGU, nil, nil, ks, &eQLPx)
+var suPFF = f("CreatedAt", &iQBxG, nil, nil, kt, &euPFF)
+var s8Lwi = f("State", &iNuWn, &mNuWn, nil, ke, &e8Lwi)
+var sJt39 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eJt39)
+var sluBn = s(&iluBn, nil, nil, ks, &eluBn)
+var szueZ = s(&izueZ, nil, nil, ks, &ezueZ)
+var sMaBy = s(&iMaBy, &mMaBy, nil, kL, &eMaBy)
+var syXhX = f("member", &izueZ, nil, nil, ks, &eyXhX)
+var sox5w = s(&iox5w, &mox5w, nil, kL, &eox5w)
+var sIn2C = f("member", &iESkr, &mESkr, nil, kT, &eIn2C)
+var sNuWn = s(&iNuWn, &mNuWn, nil, ke, &eNuWn)
+var sGwGS = f("pending", &pUnit, nil, nil, kT, &eGwGS)
+var sTYkD = f("available", &pUnit, nil, nil, kT, &eTYkD)
+var st995 = f("deleting", &pUnit, nil, nil, kT, &et995)
+var sNSLd = f("updating", &pUnit, nil, nil, kT, &eNSLd)
+var sJLZw = s(&iJLZw, nil, nil, ks, &eJLZw)
+var sPGSR = s(&iPGSR, &mPGSR, nil, kT, &ePGSR)
+var sQTkU = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eQTkU)
+var stn28 = f("DirectConnectGatewayArn", &iJLZw, nil, nil, ks, &etn28)
+var sLCq9 = s(&iLCq9, &mLCq9, nil, ke, &eLCq9)
+var sXmQl = f("ADDED", &pUnit, nil, nil, kT, &eXmQl)
+var sNEYd = f("REMOVED", &pUnit, nil, nil, kT, &eNEYd)
+var shvYN = f("UPDATED", &pUnit, nil, nil, kT, &ehvYN)
+var sJGNz = f("NO_CHANGES", &pUnit, nil, nil, kT, &eJGNz)
+var shN0L = s(&ihN0L, &mhN0L, nil, kM, &ehN0L)
+var sYjue = f("key", &iaAOg, nil, nil, ks, &eYjue)
+var svPfh = f("value", &iCfvS, &mCfvS, nil, kL, &evPfh)
+var sCfvS = s(&iCfvS, &mCfvS, nil, kL, &eCfvS)
+var s5JEF = f("member", &iRotc, nil, nil, ks, &e5JEF)
+var sPIhu = s(&iPIhu, &mPIhu, &t138, kT, &ePIhu)
+var shbla = f("Message", &iHUQ5, nil, nil, ks, &ehbla)
+var svFwP = s(&ivFwP, &mvFwP, nil, kL, &evFwP)
+var sb7ka = f("member", &iLCq9, &mLCq9, nil, ke, &eb7ka)
+var saQcy = s(&iaQcy, &maQcy, nil, kL, &eaQcy)
+var shMXH = f("member", &ii0MW, nil, nil, ks, &ehMXH)
+var sYBOr = s(&iYBOr, &mYBOr, nil, kL, &eYBOr)
+var sbKAx = f("member", &iVlRA, &mVlRA, nil, ke, &ebKAx)
+var s2m6s = s(&i2m6s, &m2m6s, nil, kL, &e2m6s)
+var s2QGS = f("member", &ieVun, &meVun, nil, ke, &e2QGS)
+var sgt5A = s(&igt5A, &mgt5A, nil, ke, &egt5A)
+var shLzU = f("PENDING", &pUnit, nil, nil, kT, &ehLzU)
+var sitDt = f("AVAILABLE", &pUnit, nil, nil, kT, &eitDt)
+var sfEnB = f("STALE", &pUnit, nil, nil, kT, &efEnB)
+var sGGs3 = f("FAILED", &pUnit, nil, nil, kT, &eGGs3)
+var sllZt = s(&illZt, &mllZt, nil, kT, &ellZt)
+var szXJi = f("EdgeSets", &iVZrD, &mVZrD, nil, kL, &ezXJi)
+var sh3vj = f("UseEdge", &ii0MW, nil, nil, ks, &eh3vj)
+var sQBUl = s(&iQBUl, &mQBUl, nil, kL, &eQBUl)
+var sicHz = f("member", &ii0MW, nil, nil, ks, &eicHz)
+var sVZrD = s(&iVZrD, &mVZrD, nil, kL, &eVZrD)
+var sLJwq = f("member", &iQBUl, &mQBUl, nil, kL, &eLJwq)
+var s20YG = s(&i20YG, &m20YG, nil, ke, &e20YG)
+var sR4jk = f("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", &pUnit, nil, nil, kT, &eR4jk)
+var snLtx = f("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", &pUnit, nil, nil, kT, &enLtx)
+var sR95L = f("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &eR95L)
+var soIy4 = f("NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &eoIy4)
+var su5Am = f("NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", &pUnit, nil, nil, kT, &eu5Am)
+var sfFtp = f("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", &pUnit, nil, nil, kT, &efFtp)
+var sJfgw = f("NOT_IN_OWNER_ORGANIZATION", &pUnit, nil, nil, kT, &eJfgw)
+var sE4nh = f("NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", &pUnit, nil, nil, kT, &eE4nh)
+var sTkZ0 = s(&iTkZ0, nil, nil, ks, &eTkZ0)
+var sbZal = s(&ibZal, &mbZal, nil, kM, &ebZal)
+var sak3c = f("key", &iTkZ0, nil, nil, ks, &eak3c)
+var s51Vq = f("value", &iH0ko, nil, nil, ks, &e51Vq)
+var sH0ko = s(&iH0ko, nil, nil, ks, &eH0ko)
+var sIvSI = s(&iIvSI, nil, nil, ks, &eIvSI)
+var sExUz = s(&iExUz, &mExUz, nil, kL, &eExUz)
+var sCFgO = f("member", &iIvSI, nil, nil, ks, &eCFgO)
+var saW3e = s(&iaW3e, &maW3e, nil, kM, &eaW3e)
+var sdPle = f("key", &iaAOg, nil, nil, ks, &edPle)
+var sy1NG = f("value", &iCagl, &mCagl, nil, kL, &ey1NG)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sIKvK = s(&iIKvK, &mIKvK, nil, kT, &eIKvK)
+var sJQsq = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eJQsq)
+var s0eqM = f("GlobalNetworkArn", &iPrDn, nil, nil, ks, &e0eqM)
+var s3cQX = f("Description", &ii0MW, nil, nil, ks, &e3cQX)
+var sHhQB = f("CreatedAt", &iQBxG, nil, nil, kt, &eHhQB)
+var sR45h = f("State", &iVvBM, &mVvBM, nil, ke, &eR45h)
+var sbG3d = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebG3d)
+var sPrDn = s(&iPrDn, nil, nil, ks, &ePrDn)
+var sJ9Lt = s(&iJ9Lt, nil, nil, ks, &eJ9Lt)
+var sfyuB = s(&ifyuB, &mfyuB, nil, kL, &efyuB)
+var sVyBf = f("member", &iJ9Lt, nil, nil, ks, &eVyBf)
+var spUMG = s(&ipUMG, &mpUMG, nil, kL, &epUMG)
+var sCSGc = f("member", &iIKvK, &mIKvK, nil, kT, &eCSGc)
+var sVvBM = s(&iVvBM, &mVvBM, nil, ke, &eVvBM)
+var srW5e = f("pending", &pUnit, nil, nil, kT, &erW5e)
+var sAF1q = f("available", &pUnit, nil, nil, kT, &eAF1q)
+var s9jeu = f("deleting", &pUnit, nil, nil, kT, &e9jeu)
+var sHeWz = f("updating", &pUnit, nil, nil, kT, &eHeWz)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t139, kT, &ew1MU)
+var svx6u = f("Message", &iHUQ5, nil, nil, ks, &evx6u)
+var s0cRp = f("RetryAfterSeconds", &iidPf, nil, &t140, ki, &e0cRp)
+var ssTH7 = s(&isTH7, nil, nil, ks, &esTH7)
+var sYChP = s(&iYChP, &mYChP, nil, kT, &eYChP)
+var stDTJ = f("LinkId", &iVlGX, nil, nil, ks, &etDTJ)
+var stZO0 = f("LinkArn", &iBnGT, nil, nil, ks, &etZO0)
+var sUddJ = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eUddJ)
+var s3qpJ = f("SiteId", &ixdGU, nil, nil, ks, &e3qpJ)
+var spRtp = f("Description", &ii0MW, nil, nil, ks, &epRtp)
+var s6SZv = f("Type", &ii0MW, nil, nil, ks, &e6SZv)
+var sEzai = f("Bandwidth", &iUphL, &mUphL, nil, kT, &eEzai)
+var syEnN = f("Provider", &ii0MW, nil, nil, ks, &eyEnN)
+var sw95H = f("CreatedAt", &iQBxG, nil, nil, kt, &ew95H)
+var sq1n7 = f("State", &ixYvv, &mxYvv, nil, ke, &eq1n7)
+var sTl0M = f("Tags", &ivT8A, &mvT8A, nil, kL, &eTl0M)
+var sBnGT = s(&iBnGT, nil, nil, ks, &eBnGT)
+var sbwbK = s(&ibwbK, &mbwbK, nil, kT, &ebwbK)
+var svxMs = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &evxMs)
+var sPhLZ = f("DeviceId", &izueZ, nil, nil, ks, &ePhLZ)
+var slggu = f("LinkId", &iVlGX, nil, nil, ks, &elggu)
+var s6gO8 = f("LinkAssociationState", &iMh4M, &mMh4M, nil, ke, &e6gO8)
+var sOtCC = s(&iOtCC, &mOtCC, nil, kL, &eOtCC)
+var skzJ1 = f("member", &ibwbK, &mbwbK, nil, kT, &ekzJ1)
+var sMh4M = s(&iMh4M, &mMh4M, nil, ke, &eMh4M)
+var smXZ3 = f("pending", &pUnit, nil, nil, kT, &emXZ3)
+var sWHsW = f("available", &pUnit, nil, nil, kT, &eWHsW)
+var sSREt = f("deleting", &pUnit, nil, nil, kT, &eSREt)
+var s0AE0 = f("deleted", &pUnit, nil, nil, kT, &e0AE0)
+var sVlGX = s(&iVlGX, nil, nil, ks, &eVlGX)
+var s9w9M = s(&i9w9M, &m9w9M, nil, kL, &e9w9M)
+var szmDo = f("member", &iVlGX, nil, nil, ks, &ezmDo)
+var sKIMd = s(&iKIMd, &mKIMd, nil, kL, &eKIMd)
+var se3YQ = f("member", &iYChP, &mYChP, nil, kT, &ee3YQ)
+var sxYvv = s(&ixYvv, &mxYvv, nil, ke, &exYvv)
+var skNun = f("pending", &pUnit, nil, nil, kT, &ekNun)
+var sFFJh = f("available", &pUnit, nil, nil, kT, &eFFJh)
+var s5vBb = f("deleting", &pUnit, nil, nil, kT, &e5vBb)
+var sejAn = f("updating", &pUnit, nil, nil, kT, &eejAn)
+var ssUYP = s(&isUYP, &msUYP, &t141, kT, &esUYP)
+var sFjDF = f("Address", &ii0MW, nil, nil, ks, &eFjDF)
+var sA7x7 = f("Latitude", &ii0MW, nil, nil, ks, &eA7x7)
+var sSWvh = f("Longitude", &ii0MW, nil, nil, ks, &eSWvh)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLGAI = s(&iLGAI, &mLGAI, nil, kT, &eLGAI)
+var sKYBS = f("Mode", &iQFax, &mQFax, nil, ke, &eKYBS)
+var sdB3r = f("EdgeSets", &iVZrD, &mVZrD, nil, kL, &edB3r)
+var sQFax = s(&iQFax, &mQFax, nil, ke, &eQFax)
+var shCNS = f("BEST_EFFORT", &pUnit, nil, nil, kT, &ehCNS)
+var s6vV0 = f("DISABLED", &pUnit, nil, nil, kT, &e6vV0)
+var sdmmw = s(&idmmw, &mdmmw, nil, ke, &edmmw)
+var sdcbM = f("ENABLED", &pUnit, nil, nil, kT, &edcbM)
+var sqtqy = f("ENABLING", &pUnit, nil, nil, kT, &eqtqy)
+var sxlDG = f("DISABLED", &pUnit, nil, nil, kT, &exlDG)
+var sLDW6 = f("DISABLING", &pUnit, nil, nil, kT, &eLDW6)
+var s2X1l = f("PENDING_ATTACHMENT_ACCEPTANCE", &pUnit, nil, nil, kT, &e2X1l)
+var sfSQo = s(&ifSQo, &mfSQo, nil, ke, &efSQo)
+var svKid = f("ENABLE", &pUnit, nil, nil, kT, &evKid)
+var sbDdo = f("DISABLE", &pUnit, nil, nil, kT, &ebDdo)
+var s9IzS = s(&i9IzS, &m9IzS, nil, kT, &e9IzS)
+var sNBzr = f("RuleNumber", &iA7N4, nil, nil, ki, &eNBzr)
+var s583S = f("MatchSourceCidr", &isTH7, nil, nil, ks, &e583S)
+var sGGQo = f("NatCidr", &isTH7, nil, nil, ks, &eGGQo)
+var s9Jhq = f("State", &i7Y2S, &m7Y2S, nil, ke, &e9Jhq)
+var sFivo = s(&iFivo, &mFivo, nil, kL, &eFivo)
+var sDJrY = f("member", &i9IzS, &m9IzS, nil, kT, &eDJrY)
+var sA7N4 = s(&iA7N4, nil, nil, ki, &eA7N4)
+var sX8up = s(&iX8up, &mX8up, nil, kT, &eX8up)
+var sTrcz = f("RuleNumber", &iA7N4, nil, nil, ki, &eTrcz)
+var s9D8l = f("MatchSourceCidr", &isTH7, nil, nil, ks, &e9D8l)
+var s1vJ2 = f("NatCidr", &isTH7, nil, nil, ks, &e1vJ2)
+var sECjg = s(&iECjg, &mECjg, nil, kL, &eECjg)
+var srwKD = f("member", &iX8up, &mX8up, nil, kT, &erwKD)
+var s7Y2S = s(&i7Y2S, &m7Y2S, nil, ke, &e7Y2S)
+var sNzVY = f("CREATING", &pUnit, nil, nil, kT, &eNzVY)
+var sRb1X = f("MODIFYING", &pUnit, nil, nil, kT, &eRb1X)
+var sUOKP = f("DELETING", &pUnit, nil, nil, kT, &eUOKP)
+var sRsez = f("ACTIVATED", &pUnit, nil, nil, kT, &eRsez)
+var scrmH = f("ACTIVATING", &pUnit, nil, nil, kT, &ecrmH)
+var sLqcJ = f("DEACTIVATED", &pUnit, nil, nil, kT, &eLqcJ)
+var seq7a = f("DEACTIVATING", &pUnit, nil, nil, kT, &eeq7a)
+var sZ9Mh = f("FAILED", &pUnit, nil, nil, kT, &eZ9Mh)
+var sNrOp = f("PENDING_ATTACHMENT_ACCEPTANCE", &pUnit, nil, nil, kT, &eNrOp)
+var sre9V = s(&ire9V, &mre9V, nil, kT, &ere9V)
+var sPCJM = f("Name", &ii0MW, nil, nil, ks, &ePCJM)
+var sM3Ud = s(&iM3Ud, &mM3Ud, nil, kL, &eM3Ud)
+var sRoLD = f("member", &ire9V, &mre9V, nil, kT, &eRoLD)
+var sXTm0 = s(&iXTm0, nil, nil, ks, &eXTm0)
+var sKQCd = s(&iKQCd, &mKQCd, nil, kT, &eKQCd)
+var saGsh = f("RegisteredGatewayArn", &iL3Ec, nil, nil, ks, &eaGsh)
+var sIEXf = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eIEXf)
+var s7wPv = f("AwsRegion", &iIvSI, nil, nil, ks, &e7wPv)
+var sEv8v = f("AccountId", &iGvNC, nil, nil, ks, &eEv8v)
+var sjhOC = f("ResourceType", &ii0MW, nil, nil, ks, &ejhOC)
+var s0EV6 = f("ResourceId", &ii0MW, nil, nil, ks, &e0EV6)
+var siOdf = f("ResourceArn", &iL3Ec, nil, nil, ks, &eiOdf)
+var s6RfB = f("Definition", &ii0MW, nil, nil, ks, &e6RfB)
+var shUTn = f("DefinitionTimestamp", &iQBxG, nil, nil, kt, &ehUTn)
+var sPlwa = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePlwa)
+var s6z4l = f("Metadata", &i2rer, &m2rer, nil, kM, &e6z4l)
+var s07wa = s(&i07wa, &m07wa, nil, kT, &e07wa)
+var sSgBo = f("ResourceType", &ii0MW, nil, nil, ks, &eSgBo)
+var swr9l = f("Count", &iaffA, nil, nil, ki, &ewr9l)
+var sVee8 = s(&iVee8, &mVee8, nil, kL, &eVee8)
+var sROFt = f("member", &i07wa, &m07wa, nil, kT, &eROFt)
+var swqNG = s(&iwqNG, &mwqNG, nil, kL, &ewqNG)
+var sEGT0 = f("member", &iKQCd, &mKQCd, nil, kT, &eEGT0)
+var s2rer = s(&i2rer, &m2rer, nil, kM, &e2rer)
+var s6vwF = f("key", &ii0MW, nil, nil, ks, &e6vwF)
+var sBhIM = f("value", &ii0MW, nil, nil, ks, &eBhIM)
+var s0MNd = s(&i0MNd, &m0MNd, nil, kT, &e0MNd)
+var soajS = f("RegisteredGatewayArn", &iL3Ec, nil, nil, ks, &eoajS)
+var s1JDb = f("ResourceArn", &iL3Ec, nil, nil, ks, &e1JDb)
+var sXsyT = f("ResourceType", &ii0MW, nil, nil, ks, &eXsyT)
+var sIevb = f("Definition", &ii0MW, nil, nil, ks, &eIevb)
+var sVXN8 = f("NameTag", &ii0MW, nil, nil, ks, &eVXN8)
+var sd1hP = f("IsMiddlebox", &iQ92R, nil, nil, kz, &ed1hP)
+var sjLeh = s(&ijLeh, &mjLeh, nil, kT, &ejLeh)
+var svWxC = f("DestinationCidrBlock", &ii0MW, nil, nil, ks, &evWxC)
+var snAHh = f("Destinations", &inPPD, &mnPPD, nil, kL, &enAHh)
+var s5sJk = f("PrefixListId", &ii0MW, nil, nil, ks, &e5sJk)
+var sQnad = f("State", &iVlRA, &mVlRA, nil, ke, &eQnad)
+var sCiSm = f("Type", &ieVun, &meVun, nil, ke, &eCiSm)
+var sygon = f("IsOverlappingRoute", &iQ92R, nil, nil, kz, &eygon)
+var sIflY = f("DryRunChangeState", &iLCq9, &mLCq9, nil, ke, &eIflY)
+var szn6w = s(&izn6w, &mzn6w, nil, kT, &ezn6w)
+var sOKWH = f("CoreNetworkAttachmentId", &iFeiY, nil, nil, ks, &eOKWH)
+var sdeLa = f("TransitGatewayAttachmentId", &iHeLS, nil, nil, ks, &edeLa)
+var sgm5m = f("SegmentName", &ii0MW, nil, nil, ks, &egm5m)
+var sBRYf = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &eBRYf)
+var sJmw4 = f("EdgeLocation", &iIvSI, nil, nil, ks, &eJmw4)
+var soqAU = f("ResourceType", &ii0MW, nil, nil, ks, &eoqAU)
+var snflg = f("ResourceId", &ii0MW, nil, nil, ks, &enflg)
+var snPPD = s(&inPPD, &mnPPD, nil, kL, &enPPD)
+var sucea = f("member", &izn6w, &mzn6w, nil, kT, &eucea)
+var sruep = s(&iruep, &mruep, nil, kL, &eruep)
+var sFYRZ = f("member", &ijLeh, &mjLeh, nil, kT, &eFYRZ)
+var sVe3O = s(&iVe3O, &mVe3O, nil, kT, &eVe3O)
+var sL0PX = f("NetworkScopeId", &i1gdt, nil, nil, ks, &eL0PX)
+var sRUq5 = f("NetworkScopeArn", &iNKFk, nil, nil, ks, &eRUq5)
+var sFfS1 = f("Name", &iSKtp, nil, nil, ks, &eFfS1)
+var svJpo = f("AccessMode", &ieffl, &meffl, nil, ke, &evJpo)
+var sjouB = f("NetworkScopeRegions", &iRk3m, &mRk3m, nil, kL, &ejouB)
+var s14Vp = f("State", &idqzv, &mdqzv, nil, ke, &e14Vp)
+var scZVp = f("StateReason", &iYBu9, &mYBu9, nil, kT, &ecZVp)
+var s8rGG = f("CreatedAt", &iQBxG, nil, nil, kt, &e8rGG)
+var seffl = s(&ieffl, &meffl, nil, ke, &eeffl)
+var s50pC = f("ACCOUNTS", &pUnit, nil, nil, kT, &e50pC)
+var si4UT = f("ORGANIZATIONS", &pUnit, nil, nil, kT, &ei4UT)
+var sNKFk = s(&iNKFk, nil, nil, ks, &eNKFk)
+var s1gdt = s(&i1gdt, nil, nil, ks, &e1gdt)
+var sFRDs = s(&iFRDs, &mFRDs, nil, kT, &eFRDs)
+var sMIiA = f("NetworkScopeId", &i1gdt, nil, nil, ks, &eMIiA)
+var sNv7v = f("Principal", &iC9ZA, nil, nil, ks, &eNv7v)
+var shEEh = f("PrincipalRegions", &iRk3m, &mRk3m, nil, kL, &ehEEh)
+var sV8IJ = f("State", &iAPxp, &mAPxp, nil, ke, &eV8IJ)
+var sQhpu = f("StateReason", &izNxL, &mzNxL, nil, kT, &eQhpu)
+var snrkg = s(&inrkg, &mnrkg, nil, kL, &enrkg)
+var sy3RP = f("member", &iFRDs, &mFRDs, nil, kT, &ey3RP)
+var sAPxp = s(&iAPxp, &mAPxp, nil, ke, &eAPxp)
+var sEChd = f("ASSOCIATING", &pUnit, nil, nil, kT, &eEChd)
+var sDWZg = f("ASSOCIATED", &pUnit, nil, nil, kT, &eDWZg)
+var s5Rsj = f("FAILED", &pUnit, nil, nil, kT, &e5Rsj)
+var sY2AC = f("DISASSOCIATING", &pUnit, nil, nil, kT, &eY2AC)
+var sjGMA = f("DISASSOCIATED", &pUnit, nil, nil, kT, &ejGMA)
+var sCDaB = f("INACTIVE", &pUnit, nil, nil, kT, &eCDaB)
+var szNxL = s(&izNxL, &mzNxL, nil, kT, &ezNxL)
+var sFx1D = f("Code", &i519Z, &m519Z, nil, ke, &eFx1D)
+var sXYPL = f("Message", &iHUQ5, nil, nil, ks, &eXYPL)
+var s519Z = s(&i519Z, &m519Z, nil, ke, &e519Z)
+var sxGny = f("ORGANIZATION_ACCESS_LOST", &pUnit, nil, nil, kT, &exGny)
+var srO1c = f("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", &pUnit, nil, nil, kT, &erO1c)
+var sI0To = f("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &eI0To)
+var sOnMY = f("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", &pUnit, nil, nil, kT, &eOnMY)
+var sJr0k = f("NOT_IN_OWNER_ORGANIZATION", &pUnit, nil, nil, kT, &eJr0k)
+var s8QD6 = f("ORGANIZATIONAL_UNIT_DELETED", &pUnit, nil, nil, kT, &e8QD6)
+var sYs1M = f("NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", &pUnit, nil, nil, kT, &eYs1M)
+var sGczH = f("REGION_NOT_ENABLED", &pUnit, nil, nil, kT, &eGczH)
+var sMPA7 = f("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", &pUnit, nil, nil, kT, &eMPA7)
+var s7bTM = f("NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e7bTM)
+var sRk3m = s(&iRk3m, &mRk3m, nil, kL, &eRk3m)
+var sgpZm = f("member", &iIvSI, nil, nil, ks, &egpZm)
+var sdqzv = s(&idqzv, &mdqzv, nil, ke, &edqzv)
+var s48oT = f("PENDING", &pUnit, nil, nil, kT, &e48oT)
+var s73Jh = f("AVAILABLE", &pUnit, nil, nil, kT, &e73Jh)
+var sELIH = f("UPDATING", &pUnit, nil, nil, kT, &eELIH)
+var sAHJ5 = f("DELETING", &pUnit, nil, nil, kT, &eAHJ5)
+var s4cx4 = f("DELETED", &pUnit, nil, nil, kT, &e4cx4)
+var srKoF = f("FAILED", &pUnit, nil, nil, kT, &erKoF)
+var sYBu9 = s(&iYBu9, &mYBu9, nil, kT, &eYBu9)
+var svhcf = f("Code", &iH0yE, &mH0yE, nil, ke, &evhcf)
+var sAao2 = f("Message", &iHUQ5, nil, nil, ks, &eAao2)
+var sH0yE = s(&iH0yE, &mH0yE, nil, ke, &eH0yE)
+var spt4Q = f("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", &pUnit, nil, nil, kT, &ept4Q)
+var snJCa = f("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &enJCa)
+var s6kTP = f("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", &pUnit, nil, nil, kT, &e6kTP)
+var sVfVP = f("NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &eVfVP)
+var sD8QV = f("NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", &pUnit, nil, nil, kT, &eD8QV)
+var s3IOl = f("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", &pUnit, nil, nil, kT, &e3IOl)
+var sQ06i = f("PRINCIPALS_NOT_FULLY_COVERED", &pUnit, nil, nil, kT, &eQ06i)
+var s74dw = s(&i74dw, &m74dw, nil, kT, &e74dw)
+var sA88G = f("NetworkScopeId", &i1gdt, nil, nil, ks, &eA88G)
+var sbvLg = f("NetworkScopeArn", &iNKFk, nil, nil, ks, &ebvLg)
+var sRWGt = f("Name", &iSKtp, nil, nil, ks, &eRWGt)
+var siM6S = f("AccessMode", &ieffl, &meffl, nil, ke, &eiM6S)
+var smWFp = f("State", &idqzv, &mdqzv, nil, ke, &emWFp)
+var sTBst = f("StateReason", &iYBu9, &mYBu9, nil, kT, &eTBst)
+var srxPi = f("CreatedAt", &iQBxG, nil, nil, kt, &erxPi)
+var sEfj3 = s(&iEfj3, &mEfj3, nil, kL, &eEfj3)
+var sioeR = f("member", &i74dw, &m74dw, nil, kT, &eioeR)
+var shmzE = s(&ihmzE, &mhmzE, nil, kT, &ehmzE)
+var s7xEj = f("RegisteredGatewayArn", &iL3Ec, nil, nil, ks, &e7xEj)
+var seRtv = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eeRtv)
+var sDGku = f("AwsRegion", &iIvSI, nil, nil, ks, &eDGku)
+var sUZTR = f("AccountId", &iGvNC, nil, nil, ks, &eUZTR)
+var sEyF1 = f("ResourceType", &ii0MW, nil, nil, ks, &eEyF1)
+var sZXx6 = f("ResourceId", &ii0MW, nil, nil, ks, &eZXx6)
+var sDAhC = f("ResourceArn", &iL3Ec, nil, nil, ks, &eDAhC)
+var srfHK = f("Address", &ii0MW, nil, nil, ks, &erfHK)
+var swaIa = f("Health", &iOXbq, &mOXbq, nil, kT, &ewaIa)
+var s5MSc = s(&i5MSc, &m5MSc, nil, kL, &e5MSc)
+var sAJyq = f("member", &ihmzE, &mhmzE, nil, kT, &eAJyq)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sVgJt = s(&iVgJt, nil, nil, ks, &eVgJt)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
+var s4Gqi = s(&i4Gqi, &m4Gqi, nil, kT, &e4Gqi)
+var sU9DP = f("OrganizationId", &iLsDb, nil, nil, ks, &eU9DP)
+var s9z1S = f("OrganizationAwsServiceAccessStatus", &iVgJt, nil, nil, ks, &e9z1S)
+var swygJ = f("SLRDeploymentStatus", &iH3Ac, nil, nil, ks, &ewygJ)
+var sWALo = f("AccountStatusList", &ic4nE, &mc4nE, &t142, kL, &eWALo)
+var sJbVA = s(&iJbVA, &mJbVA, nil, kT, &eJbVA)
+var swyhB = f("Sequence", &iaffA, nil, nil, ki, &ewyhB)
+var sVe3K = f("Resource", &i0MNd, &m0MNd, nil, kT, &eVe3K)
+var soeDK = f("DestinationCidrBlock", &ii0MW, nil, nil, ks, &eoeDK)
+var saU53 = s(&iaU53, &maU53, nil, kL, &eaU53)
+var sOQgG = f("member", &iJbVA, &mJbVA, nil, kT, &eOQgG)
+var siuWf = s(&iiuWf, &miuWf, nil, kT, &eiuWf)
+var sYg84 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eYg84)
+var sdsHG = f("CoreNetworkArn", &iaaet, nil, nil, ks, &edsHG)
+var sIlAM = f("PeeringId", &iO8BG, nil, nil, ks, &eIlAM)
+var s3YxN = f("OwnerAccountId", &iGvNC, nil, nil, ks, &e3YxN)
+var scDyR = f("PeeringType", &il6MT, &ml6MT, nil, ke, &ecDyR)
+var sJEMa = f("State", &igwkr, &mgwkr, nil, ke, &eJEMa)
+var s83HJ = f("EdgeLocation", &iIvSI, nil, nil, ks, &e83HJ)
+var sQ5WS = f("ResourceArn", &iL3Ec, nil, nil, ks, &eQ5WS)
+var sdjLz = f("Tags", &ivT8A, &mvT8A, nil, kL, &edjLz)
+var sZMpm = f("CreatedAt", &iQBxG, nil, nil, kt, &eZMpm)
+var s6iny = f("LastModificationErrors", &it64z, &mt64z, nil, kL, &e6iny)
+var sotNV = s(&iotNV, &motNV, nil, kT, &eotNV)
+var sNjJd = f("Code", &iEON3, &mEON3, nil, ke, &eNjJd)
+var sKD4l = f("Message", &iHUQ5, nil, nil, ks, &eKD4l)
+var s7AlC = f("ResourceArn", &iL3Ec, nil, nil, ks, &e7AlC)
+var s5YQi = f("RequestId", &iHUQ5, nil, nil, ks, &e5YQi)
+var sAuwO = f("MissingPermissionsContext", &iTJW5, &mTJW5, nil, kT, &eAuwO)
+var sEON3 = s(&iEON3, &mEON3, nil, ke, &eEON3)
+var svSuM = f("TRANSIT_GATEWAY_NOT_FOUND", &pUnit, nil, nil, kT, &evSuM)
+var sd7VQ = f("TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ed7VQ)
+var sFoGE = f("MISSING_REQUIRED_PERMISSIONS", &pUnit, nil, nil, kT, &eFoGE)
+var sKE3m = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eKE3m)
+var sSqJc = f("EDGE_LOCATION_PEER_DUPLICATE", &pUnit, nil, nil, kT, &eSqJc)
+var snLJM = f("INVALID_TRANSIT_GATEWAY_STATE", &pUnit, nil, nil, kT, &enLJM)
+var sZBEI = f("TRANSIT_GATEWAY_ENCRYPTION_NOT_SUPPORTED", &pUnit, nil, nil, kT, &eZBEI)
+var sgtes = f("CREATION_FAILED", &pUnit, nil, nil, kT, &egtes)
+var sMclw = f("DELETION_FAILED", &pUnit, nil, nil, kT, &eMclw)
+var st64z = s(&it64z, &mt64z, nil, kL, &et64z)
+var sh7OA = f("member", &iotNV, &motNV, nil, kT, &eh7OA)
+var sO8BG = s(&iO8BG, nil, nil, ks, &eO8BG)
+var sMAqS = s(&iMAqS, &mMAqS, nil, kL, &eMAqS)
+var sCaS7 = f("member", &iiuWf, &miuWf, nil, kT, &eCaS7)
+var sgwkr = s(&igwkr, &mgwkr, nil, ke, &egwkr)
+var shiW8 = f("CREATING", &pUnit, nil, nil, kT, &ehiW8)
+var sPpEn = f("FAILED", &pUnit, nil, nil, kT, &ePpEn)
+var sfBuM = f("AVAILABLE", &pUnit, nil, nil, kT, &efBuM)
+var sUais = f("DELETING", &pUnit, nil, nil, kT, &eUais)
+var sl6MT = s(&il6MT, &ml6MT, nil, ke, &el6MT)
+var sX2tV = f("TRANSIT_GATEWAY", &pUnit, nil, nil, kT, &eX2tV)
+var sTJW5 = s(&iTJW5, &mTJW5, nil, kT, &eTJW5)
+var s9pmP = f("MissingPermission", &iHUQ5, nil, nil, ks, &e9pmP)
+var sephE = s(&iephE, nil, nil, ks, &eephE)
+var sqKzl = s(&iqKzl, &mqKzl, nil, kT, &eqKzl)
+var sKjKK = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eKjKK)
+var sdqsr = f("PrefixListArn", &iephE, nil, nil, ks, &edqsr)
+var sSb4k = f("PrefixListAlias", &ii0MW, nil, nil, ks, &eSb4k)
+var sQG77 = s(&iQG77, &mQG77, nil, kL, &eQG77)
+var scryR = f("member", &iqKzl, &mqKzl, nil, kT, &ecryR)
+var sC9ZA = s(&iC9ZA, nil, nil, ks, &eC9ZA)
+var sMVkL = s(&iMVkL, &mMVkL, nil, kL, &eMVkL)
+var sHxHq = f("member", &iC9ZA, nil, nil, ks, &eHxHq)
+var s3zt6 = s(&i3zt6, &m3zt6, nil, kT, &e3zt6)
+var sAYs7 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAYs7)
+var sO6lC = f("AttachmentPolicyRuleNumber", &iaffA, nil, nil, ki, &eO6lC)
+var sljuV = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &eljuV)
+var sy29G = s(&iy29G, &my29G, nil, kT, &ey29G)
+var sT4zO = f("Tags", &ivT8A, &mvT8A, nil, kL, &eT4zO)
+var s3jAS = f("AttachmentPolicyRuleNumber", &iaffA, nil, nil, ki, &e3jAS)
+var svkCn = f("SegmentName", &ii0MW, nil, nil, ks, &evkCn)
+var scJav = s(&icJav, nil, nil, ks, &ecJav)
+var sF0qV = s(&iF0qV, &mF0qV, nil, kM, &eF0qV)
+var soSFy = f("key", &icJav, nil, nil, ks, &eoSFy)
+var s5K86 = f("value", &iRxJs, nil, nil, ks, &e5K86)
+var sRxJs = s(&iRxJs, nil, nil, ks, &eRxJs)
+var sv3Mz = s(&iv3Mz, &mv3Mz, nil, kT, &ev3Mz)
+var sqFRa = f("From", &ii0MW, nil, nil, ks, &eqFRa)
+var s99tj = f("To", &ii0MW, nil, nil, ks, &e99tj)
+var sO2jV = s(&iO2jV, &mO2jV, nil, kL, &eO2jV)
+var sz7Oa = f("member", &iv3Mz, &mv3Mz, nil, kT, &ez7Oa)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t143, kT, &evunP)
+var sYgrR = f("Message", &iHUQ5, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iHUQ5, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iHUQ5, nil, nil, ks, &ezgDS)
+var sOazh = f("Context", &ibZal, &mbZal, nil, kM, &eOazh)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sUhtL = s(&iUhtL, &mUhtL, nil, kT, &eUhtL)
+var sVZXV = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eVZXV)
+var sSWLu = f("OwnerAccountId", &iGvNC, nil, nil, ks, &eSWLu)
+var s06LH = f("RouteAnalysisId", &ii0MW, nil, nil, ks, &e06LH)
+var s4vzz = f("StartTimestamp", &iQBxG, nil, nil, kt, &e4vzz)
+var syOcU = f("Status", &iv6yI, &mv6yI, nil, ke, &eyOcU)
+var sbnHS = f("Source", &iptVy, &mptVy, nil, kT, &ebnHS)
+var s8RJC = f("Destination", &iptVy, &mptVy, nil, kT, &e8RJC)
+var sIVdA = f("IncludeReturnPath", &iQ92R, nil, nil, kz, &eIVdA)
+var seStL = f("UseMiddleboxes", &iQ92R, nil, nil, kz, &eeStL)
+var sWJkM = f("ForwardPath", &iOHtr, &mOHtr, nil, kT, &eWJkM)
+var slZuI = f("ReturnPath", &iOHtr, &mOHtr, nil, kT, &elZuI)
+var snChc = s(&inChc, &mnChc, nil, kT, &enChc)
+var sZIGy = f("ResultCode", &iZT2Y, &mZT2Y, nil, ke, &eZIGy)
+var seHGp = f("ReasonCode", &iO4A9, &mO4A9, nil, ke, &eeHGp)
+var sprMq = f("ReasonContext", &iF0qV, &mF0qV, nil, kM, &eprMq)
+var sO4A9 = s(&iO4A9, &mO4A9, nil, ke, &eO4A9)
+var spAy5 = f("TRANSIT_GATEWAY_ATTACHMENT_NOT_FOUND", &pUnit, nil, nil, kT, &epAy5)
+var s9YOP = f("TRANSIT_GATEWAY_ATTACHMENT_NOT_IN_TRANSIT_GATEWAY", &pUnit, nil, nil, kT, &e9YOP)
+var sEaF5 = f("CYCLIC_PATH_DETECTED", &pUnit, nil, nil, kT, &eEaF5)
+var s0bzl = f("TRANSIT_GATEWAY_ATTACHMENT_STABLE_ROUTE_TABLE_NOT_FOUND", &pUnit, nil, nil, kT, &e0bzl)
+var s02ho = f("ROUTE_NOT_FOUND", &pUnit, nil, nil, kT, &e02ho)
+var s6HEE = f("BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND", &pUnit, nil, nil, kT, &e6HEE)
+var s8WFd = f("INACTIVE_ROUTE_FOR_DESTINATION_FOUND", &pUnit, nil, nil, kT, &e8WFd)
+var s118d = f("TRANSIT_GATEWAY_ATTACHMENT", &pUnit, nil, nil, kT, &e118d)
+var sLkgs = f("MAX_HOPS_EXCEEDED", &pUnit, nil, nil, kT, &eLkgs)
+var sbP7U = f("POSSIBLE_MIDDLEBOX", &pUnit, nil, nil, kT, &ebP7U)
+var silLc = f("NO_DESTINATION_ARN_PROVIDED", &pUnit, nil, nil, kT, &eilLc)
+var sZT2Y = s(&iZT2Y, &mZT2Y, nil, ke, &eZT2Y)
+var seHhg = f("CONNECTED", &pUnit, nil, nil, kT, &eeHhg)
+var sYVUu = f("NOT_CONNECTED", &pUnit, nil, nil, kT, &eYVUu)
+var sptVy = s(&iptVy, &mptVy, nil, kT, &eptVy)
+var s51cU = f("TransitGatewayAttachmentArn", &iO7Sc, nil, nil, ks, &e51cU)
+var scmnA = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &ecmnA)
+var s5IFN = f("IpAddress", &isTH7, nil, nil, ks, &e5IFN)
+var sU3ZH = s(&iU3ZH, &mU3ZH, nil, kT, &eU3ZH)
+var smySp = f("TransitGatewayAttachmentArn", &iO7Sc, nil, nil, ks, &emySp)
+var sPXeT = f("IpAddress", &isTH7, nil, nil, ks, &ePXeT)
+var sOHtr = s(&iOHtr, &mOHtr, nil, kT, &eOHtr)
+var sNEJt = f("CompletionStatus", &inChc, &mnChc, nil, kT, &eNEJt)
+var spFAJ = f("Path", &iaU53, &maU53, nil, kL, &epFAJ)
+var sv6yI = s(&iv6yI, &mv6yI, nil, ke, &ev6yI)
+var sl5oQ = f("running", &pUnit, nil, nil, kT, &el5oQ)
+var sqctO = f("completed", &pUnit, nil, nil, kT, &eqctO)
+var s8Vw5 = f("failed", &pUnit, nil, nil, kT, &e8Vw5)
+var sVlRA = s(&iVlRA, &mVlRA, nil, ke, &eVlRA)
+var s9OJR = f("ACTIVE", &pUnit, nil, nil, kT, &e9OJR)
+var skfuM = f("BLACKHOLE", &pUnit, nil, nil, kT, &ekfuM)
+var sLKKP = f("PENDING_DEPLOYMENT", &pUnit, nil, nil, kT, &eLKKP)
+var sR7Xc = s(&iR7Xc, &mR7Xc, nil, kL, &eR7Xc)
+var s7MEh = f("member", &iVlRA, &mVlRA, nil, ke, &e7MEh)
+var sASyK = s(&iASyK, &mASyK, nil, kT, &eASyK)
+var smakO = f("TransitGatewayRouteTableArn", &iH4A1, nil, nil, ks, &emakO)
+var spZJX = f("CoreNetworkSegmentEdge", &id53G, &md53G, nil, kT, &epZJX)
+var sYj5h = f("CoreNetworkNetworkFunctionGroup", &iSnMU, &mSnMU, nil, kT, &eYj5h)
+var sFUCo = s(&iFUCo, &mFUCo, nil, ke, &eFUCo)
+var seXf3 = f("TRANSIT_GATEWAY_ROUTE_TABLE", &pUnit, nil, nil, kT, &eeXf3)
+var stEoT = f("CORE_NETWORK_SEGMENT", &pUnit, nil, nil, kT, &etEoT)
+var sXRQM = f("NETWORK_FUNCTION_GROUP", &pUnit, nil, nil, kT, &eXRQM)
+var seVun = s(&ieVun, &meVun, nil, ke, &eeVun)
+var sbcdv = f("PROPAGATED", &pUnit, nil, nil, kT, &ebcdv)
+var sJAmy = f("STATIC", &pUnit, nil, nil, kT, &eJAmy)
+var s2kRm = f("SYSTEM", &pUnit, nil, nil, kT, &e2kRm)
+var s6qm0 = s(&i6qm0, &m6qm0, nil, kL, &e6qm0)
+var stGcZ = f("member", &ieVun, &meVun, nil, ke, &etGcZ)
+var sg8zr = s(&ig8zr, &mg8zr, nil, kT, &eg8zr)
+var sRyVO = f("IpAddress", &isTH7, nil, nil, ks, &eRyVO)
+var sIZOj = f("CoreNetworkAttachmentId", &ii0MW, nil, nil, ks, &eIZOj)
+var sZZ4H = f("ResourceId", &ii0MW, nil, nil, ks, &eZZ4H)
+var sPSqo = f("ResourceType", &ii0MW, nil, nil, ks, &ePSqo)
+var sIXsc = f("SegmentName", &ii0MW, nil, nil, ks, &eIXsc)
+var sgacW = f("EdgeLocation", &iIvSI, nil, nil, ks, &egacW)
+var s7UnC = s(&i7UnC, &m7UnC, nil, kT, &e7UnC)
+var sDmp0 = f("RoutingPolicyNames", &iTUxk, &mTUxk, nil, kL, &eDmp0)
+var sy7hr = f("SharedSegments", &iTUxk, &mTUxk, nil, kL, &ey7hr)
+var sshQQ = s(&ishQQ, &mshQQ, nil, kL, &eshQQ)
+var sF68L = f("member", &i7UnC, &m7UnC, nil, kT, &eF68L)
+var sQqPH = s(&iQqPH, &mQqPH, nil, ke, &eQqPH)
+var sSAtR = f("INBOUND", &pUnit, nil, nil, kT, &eSAtR)
+var ss9VT = f("OUTBOUND", &pUnit, nil, nil, kT, &es9VT)
+var sO7JH = s(&iO7JH, &mO7JH, nil, ke, &eO7JH)
+var s5Kw7 = f("SEND_VIA", &pUnit, nil, nil, kT, &e5Kw7)
+var srSCf = f("SEND_TO", &pUnit, nil, nil, kT, &erSCf)
+var sgacJ = s(&igacJ, &mgacJ, nil, ke, &egacJ)
+var sKunE = f("DUAL_HOP", &pUnit, nil, nil, kT, &eKunE)
+var soSMw = f("SINGLE_HOP", &pUnit, nil, nil, kT, &eoSMw)
+var sHUQ5 = s(&iHUQ5, nil, nil, ks, &eHUQ5)
+var s5Jl7 = s(&i5Jl7, &m5Jl7, nil, kT, &e5Jl7)
+var sxk2A = f("Action", &iO7JH, &mO7JH, nil, ke, &exk2A)
+var svw8D = f("Mode", &igacJ, &mgacJ, nil, ke, &evw8D)
+var sRkch = f("WhenSentTo", &iwpDb, &mwpDb, nil, kT, &eRkch)
+var s1MBd = f("Via", &iUJN0, &mUJN0, nil, kT, &e1MBd)
+var sF81k = s(&iF81k, &mF81k, nil, kL, &eF81k)
+var sxCTO = f("member", &i5Jl7, &m5Jl7, nil, kT, &exCTO)
+var sOGWK = s(&iOGWK, &mOGWK, nil, kT, &eOGWK)
+var sfTft = f("SendVia", &iTUxk, &mTUxk, nil, kL, &efTft)
+var s8A5G = f("SendTo", &iTUxk, &mTUxk, nil, kL, &e8A5G)
+var s0a0b = s(&i0a0b, &m0a0b, &t144, kT, &e0a0b)
+var sCqnO = f("Message", &iHUQ5, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &iHUQ5, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &iHUQ5, nil, nil, ks, &eMaID)
+var sNXqk = f("LimitCode", &iHUQ5, nil, nil, ks, &eNXqk)
+var sXda2 = f("ServiceCode", &iHUQ5, nil, nil, ks, &eXda2)
+var sDY1t = s(&iDY1t, &mDY1t, nil, kT, &eDY1t)
+var sStZp = f("SiteId", &ixdGU, nil, nil, ks, &eStZp)
+var sGw2J = f("SiteArn", &iYznT, nil, nil, ks, &eGw2J)
+var sXPx0 = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eXPx0)
+var swFcz = f("Description", &ii0MW, nil, nil, ks, &ewFcz)
+var sGWy1 = f("Location", &isUYP, &msUYP, &t137, kT, &eGWy1)
+var sxIS5 = f("CreatedAt", &iQBxG, nil, nil, kt, &exIS5)
+var sU7wr = f("State", &i50CP, &m50CP, nil, ke, &eU7wr)
+var sYKQz = f("Tags", &ivT8A, &mvT8A, nil, kL, &eYKQz)
+var sYznT = s(&iYznT, nil, nil, ks, &eYznT)
+var sxdGU = s(&ixdGU, nil, nil, ks, &exdGU)
+var srbxF = s(&irbxF, &mrbxF, nil, kL, &erbxF)
+var sDz3R = f("member", &ixdGU, nil, nil, ks, &eDz3R)
+var sIHaY = s(&iIHaY, &mIHaY, nil, kL, &eIHaY)
+var s59jm = f("member", &iDY1t, &mDY1t, nil, kT, &e59jm)
+var s50CP = s(&i50CP, &m50CP, nil, ke, &e50CP)
+var snQdT = f("pending", &pUnit, nil, nil, kT, &enQdT)
+var shMKj = f("available", &pUnit, nil, nil, kT, &ehMKj)
+var sfiNs = f("deleting", &pUnit, nil, nil, kT, &efiNs)
+var s3yaW = f("updating", &pUnit, nil, nil, kT, &e3yaW)
+var s1vVV = s(&i1vVV, &m1vVV, nil, kT, &e1vVV)
+var s6DEn = f("Attachment", &iZZRW, &mZZRW, nil, kT, &e6DEn)
+var s0Ren = f("VpnConnectionArn", &igTAA, nil, nil, ks, &e0Ren)
+var sH3Ac = s(&iH3Ac, nil, nil, ks, &eH3Ac)
+var sF639 = s(&iF639, &mF639, nil, kT, &eF639)
+var srPlR = f("SseConnectId", &ivXjB, nil, nil, ks, &erPlR)
+var stfjo = f("SseConnectArn", &iRGxw, nil, nil, ks, &etfjo)
+var szb7c = f("Description", &ii0MW, nil, nil, ks, &ezb7c)
+var slqFK = f("SseRegions", &iiQOD, &miQOD, nil, kL, &elqFK)
+var sSJiA = f("AttachmentRegions", &irdoi, &mrdoi, nil, kL, &eSJiA)
+var sXitN = f("SseVendor", &iEjwj, nil, nil, ks, &eXitN)
+var s3jTq = f("State", &iFwAk, &mFwAk, nil, ke, &e3jTq)
+var s8Igi = f("PartnerLinkStatus", &iyG1G, &myG1G, nil, ke, &e8Igi)
+var s3rSe = f("CreatedAt", &iQBxG, nil, nil, kt, &e3rSe)
+var sryA0 = f("UpdatedAt", &iQBxG, nil, nil, kt, &eryA0)
+var spO1i = f("Tags", &ivT8A, &mvT8A, nil, kL, &epO1i)
+var sRGxw = s(&iRGxw, nil, nil, ks, &eRGxw)
+var sCvTd = s(&iCvTd, &mCvTd, nil, kT, &eCvTd)
+var sM7G7 = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eM7G7)
+var sQIGC = f("SseConnectArn", &iRGxw, nil, nil, ks, &eQIGC)
+var si7OI = s(&ii7OI, &mi7OI, nil, kT, &ei7OI)
+var sibUn = f("RegionName", &iIvSI, nil, nil, ks, &eibUn)
+var srdoi = s(&irdoi, &mrdoi, nil, kL, &erdoi)
+var sO120 = f("member", &ii7OI, &mi7OI, nil, kT, &eO120)
+var svXjB = s(&ivXjB, nil, nil, ks, &evXjB)
+var siG3Y = s(&iiG3Y, &miG3Y, nil, kL, &eiG3Y)
+var ssFOX = f("member", &iF639, &mF639, nil, kT, &esFOX)
+var syG1G = s(&iyG1G, &myG1G, nil, ke, &eyG1G)
+var stw63 = f("PENDING", &pUnit, nil, nil, kT, &etw63)
+var sziDN = f("LINKED", &pUnit, nil, nil, kT, &eziDN)
+var sOb4c = f("NOT_LINKED", &pUnit, nil, nil, kT, &eOb4c)
+var s4iGX = s(&i4iGX, &m4iGX, nil, ke, &e4iGX)
+var sNQRY = f("HEALTHY", &pUnit, nil, nil, kT, &eNQRY)
+var sOBYq = f("UNHEALTHY", &pUnit, nil, nil, kT, &eOBYq)
+var spqMh = s(&ipqMh, &mpqMh, nil, kT, &epqMh)
+var sDGV6 = f("DestinationCidrBlock", &ii0MW, nil, nil, ks, &eDGV6)
+var sH7qA = f("Destinations", &i9heh, &m9heh, nil, kL, &eH7qA)
+var sD1A4 = f("Source", &ip0DD, &mp0DD, nil, ke, &eD1A4)
+var spyYd = s(&ipyYd, &mpyYd, nil, kL, &epyYd)
+var s5YIC = f("member", &ii0MW, nil, nil, ks, &e5YIC)
+var s8KaZ = s(&i8KaZ, &m8KaZ, nil, kT, &e8KaZ)
+var sB5Qf = f("SseDestination", &ifXJP, &mfXJP, nil, kT, &eB5Qf)
+var so49Z = f("TransitGatewayDestination", &iJVbw, &mJVbw, nil, kT, &eo49Z)
+var sQp6V = f("CoreNetworkDestination", &ieqbe, &meqbe, nil, kT, &eQp6V)
+var srBsw = s(&irBsw, &mrBsw, nil, kM, &erBsw)
+var snP63 = f("key", &iaAOg, nil, nil, ks, &enP63)
+var sPa2S = f("value", &iYhrn, &mYhrn, nil, kL, &ePa2S)
+var s9heh = s(&i9heh, &m9heh, nil, kL, &e9heh)
+var sYl55 = f("member", &i8KaZ, &m8KaZ, nil, kT, &eYl55)
+var sYhrn = s(&iYhrn, &mYhrn, nil, kL, &eYhrn)
+var spjZv = f("member", &iRotc, nil, nil, ks, &epjZv)
+var sOyuC = s(&iOyuC, &mOyuC, nil, kL, &eOyuC)
+var sYX7R = f("member", &ipqMh, &mpqMh, nil, kT, &eYX7R)
+var sp0DD = s(&ip0DD, &mp0DD, nil, ke, &ep0DD)
+var sRXAd = f("SSE", &pUnit, nil, nil, kT, &eRXAd)
+var sldwH = f("ATTACHED_NETWORK", &pUnit, nil, nil, kT, &eldwH)
+var sP1Vz = s(&iP1Vz, &mP1Vz, nil, kT, &eP1Vz)
+var sQm9Q = f("RegionName", &iIvSI, nil, nil, ks, &eQm9Q)
+var sxlTL = f("PeerHealthStatus", &i4iGX, &m4iGX, nil, ke, &exlTL)
+var sFwAk = s(&iFwAk, &mFwAk, nil, ke, &eFwAk)
+var sdLfi = f("CREATING", &pUnit, nil, nil, kT, &edLfi)
+var siKnD = f("AVAILABLE", &pUnit, nil, nil, kT, &eiKnD)
+var s1SeS = f("UPDATING", &pUnit, nil, nil, kT, &e1SeS)
+var swCEx = f("FAILED", &pUnit, nil, nil, kT, &ewCEx)
+var spSau = f("DELETING", &pUnit, nil, nil, kT, &epSau)
+var swmmE = f("DELETED", &pUnit, nil, nil, kT, &ewmmE)
+var sHvVL = s(&iHvVL, &mHvVL, nil, kT, &eHvVL)
+var sv80O = f("SseConnectTransitGatewayAttachmentId", &i3AmD, nil, nil, ks, &ev80O)
+var s9jgA = f("SseConnectTransitGatewayAttachmentArn", &iKOP2, nil, nil, ks, &e9jgA)
+var sHlFL = f("SseConnectId", &ivXjB, nil, nil, ks, &eHlFL)
+var sMB7G = f("OwnerAccountId", &iGvNC, nil, nil, ks, &eMB7G)
+var s4A6D = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &e4A6D)
+var s7vZi = f("TransitGatewayAttachmentId", &iHeLS, nil, nil, ks, &e7vZi)
+var sQ1vX = f("State", &iXNzK, &mXNzK, nil, ke, &eQ1vX)
+var sd169 = f("StateReason", &ixrnj, &mxrnj, nil, kT, &ed169)
+var s0Ysw = f("CreatedAt", &iQBxG, nil, nil, kt, &e0Ysw)
+var sT8Qn = f("UpdatedAt", &iQBxG, nil, nil, kt, &eT8Qn)
+var sAXiC = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAXiC)
+var sKOP2 = s(&iKOP2, nil, nil, ks, &eKOP2)
+var s3AmD = s(&i3AmD, nil, nil, ks, &e3AmD)
+var sj6dc = s(&ij6dc, &mj6dc, nil, kL, &ej6dc)
+var sIXId = f("member", &iHvVL, &mHvVL, nil, kT, &eIXId)
+var sXNzK = s(&iXNzK, &mXNzK, nil, ke, &eXNzK)
+var sRfXs = f("CREATING", &pUnit, nil, nil, kT, &eRfXs)
+var sZk6W = f("PENDING_ATTACHMENT_ACCEPTANCE", &pUnit, nil, nil, kT, &eZk6W)
+var sGrqQ = f("AVAILABLE", &pUnit, nil, nil, kT, &eGrqQ)
+var sth8V = f("UPDATING", &pUnit, nil, nil, kT, &eth8V)
+var sCwtk = f("FAILED", &pUnit, nil, nil, kT, &eCwtk)
+var sZECD = f("REJECTED", &pUnit, nil, nil, kT, &eZECD)
+var s4R2v = f("DELETING", &pUnit, nil, nil, kT, &e4R2v)
+var sKWxn = f("DELETED", &pUnit, nil, nil, kT, &eKWxn)
+var sxrnj = s(&ixrnj, &mxrnj, nil, kT, &exrnj)
+var s4JgV = f("Code", &iwJa9, &mwJa9, nil, ke, &e4JgV)
+var s20ZB = f("Message", &iHUQ5, nil, nil, ks, &e20ZB)
+var swJa9 = s(&iwJa9, &mwJa9, nil, ke, &ewJa9)
+var sIQHl = f("TRANSIT_GATEWAY_OWNER_REJECTED", &pUnit, nil, nil, kT, &eIQHl)
+var sPttI = s(&iPttI, &mPttI, nil, ke, &ePttI)
+var s6IAD = f("BRING_YOUR_OWN_LICENSE", &pUnit, nil, nil, kT, &e6IAD)
+var sTVvS = f("AWS_MARKETPLACE", &pUnit, nil, nil, kT, &eTVvS)
+var siQOD = s(&iiQOD, &miQOD, nil, kL, &eiQOD)
+var s9AJy = f("member", &iP1Vz, &mP1Vz, nil, kT, &e9AJy)
+var swjdQ = s(&iwjdQ, &mwjdQ, nil, kL, &ewjdQ)
+var sO4w6 = f("member", &iIvSI, nil, nil, ks, &eO4w6)
+var seqbe = s(&ieqbe, &meqbe, nil, kT, &eeqbe)
+var saq4Y = f("SseConnectCoreNetworkAttachmentId", &iFeiY, nil, nil, ks, &eaq4Y)
+var sfXJP = s(&ifXJP, &mfXJP, nil, kT, &efXJP)
+var snr8r = f("SseRegion", &iIvSI, nil, nil, ks, &enr8r)
+var sJ8v7 = f("SseVendor", &iEjwj, nil, nil, ks, &eJ8v7)
+var sRkKt = f("SseRouteType", &iZMBQ, &mZMBQ, nil, ke, &eRkKt)
+var sJVbw = s(&iJVbw, &mJVbw, nil, kT, &eJVbw)
+var sV6CU = f("SseConnectTransitGatewayAttachmentId", &i3AmD, nil, nil, ks, &eV6CU)
+var sZMBQ = s(&iZMBQ, &mZMBQ, nil, ke, &eZMBQ)
+var s9yFX = f("SNAT", &pUnit, nil, nil, kT, &e9yFX)
+var sApAV = f("DEFAULT", &pUnit, nil, nil, kT, &eApAV)
+var sEjwj = s(&iEjwj, nil, nil, ks, &eEjwj)
+var s29aQ = s(&i29aQ, nil, nil, ks, &e29aQ)
+var sb1es = s(&ib1es, &mb1es, nil, kL, &eb1es)
+var sekGM = f("member", &i29aQ, nil, nil, ks, &eekGM)
+var sJGP4 = s(&iJGP4, nil, &t145, ks, &eJGP4)
+var sEZVz = s(&iEZVz, nil, &t145, ks, &eEZVz)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t146, kT, &eOkKV)
+var smGb8 = f("Message", &iHUQ5, nil, nil, ks, &emGb8)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t140, ki, &eYM1G)
+var si8fq = s(&ii8fq, nil, nil, ks, &ei8fq)
+var sw8W2 = s(&iw8W2, &mw8W2, nil, kL, &ew8W2)
+var sh7fx = f("member", &ii8fq, nil, nil, ks, &eh7fx)
+var sO7Sc = s(&iO7Sc, nil, nil, ks, &eO7Sc)
+var sHeLS = s(&iHeLS, nil, nil, ks, &eHeLS)
+var sOxlj = s(&iOxlj, nil, nil, ks, &eOxlj)
+var sEmEQ = s(&iEmEQ, &mEmEQ, nil, kL, &eEmEQ)
+var sgW6k = f("member", &iOxlj, nil, nil, ks, &egW6k)
+var s50ot = s(&i50ot, &m50ot, nil, kT, &e50ot)
+var sQDQK = f("TransitGatewayConnectPeerArn", &iOxlj, nil, nil, ks, &eQDQK)
+var s1Oiq = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &e1Oiq)
+var smNCH = f("DeviceId", &izueZ, nil, nil, ks, &emNCH)
+var sNbPN = f("LinkId", &iVlGX, nil, nil, ks, &eNbPN)
+var sWHSe = f("State", &icR8G, &mcR8G, nil, ke, &eWHSe)
+var sDhBL = s(&iDhBL, &mDhBL, nil, kL, &eDhBL)
+var s7bco = f("member", &i50ot, &m50ot, nil, kT, &e7bco)
+var scR8G = s(&icR8G, &mcR8G, nil, ke, &ecR8G)
+var sspaj = f("pending", &pUnit, nil, nil, kT, &espaj)
+var szvg7 = f("available", &pUnit, nil, nil, kT, &ezvg7)
+var sBMia = f("deleting", &pUnit, nil, nil, kT, &eBMia)
+var sFYt6 = f("deleted", &pUnit, nil, nil, kT, &eFYt6)
+var sm5S2 = s(&im5S2, &mm5S2, nil, kT, &em5S2)
+var s32gq = f("Peering", &iiuWf, &miuWf, nil, kT, &e32gq)
+var s8tbK = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &e8tbK)
+var skIdh = f("TransitGatewayPeeringAttachmentId", &iMHc6, nil, nil, ks, &ekIdh)
+var sMHc6 = s(&iMHc6, nil, nil, ks, &eMHc6)
+var sdHfd = s(&idHfd, &mdHfd, nil, kT, &edHfd)
+var sIhqg = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &eIhqg)
+var sMw54 = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &eMw54)
+var sDAZn = f("State", &iNAs7, &mNAs7, nil, kT, &eDAZn)
+var s0EAI = s(&i0EAI, &m0EAI, nil, kL, &e0EAI)
+var sdhr2 = f("member", &idHfd, &mdHfd, nil, kT, &edhr2)
+var sodmk = s(&iodmk, &modmk, nil, ke, &eodmk)
+var sFiQL = f("pending", &pUnit, nil, nil, kT, &eFiQL)
+var sREjl = f("available", &pUnit, nil, nil, kT, &eREjl)
+var sDHSS = f("deleting", &pUnit, nil, nil, kT, &eDHSS)
+var sge4A = f("deleted", &pUnit, nil, nil, kT, &ege4A)
+var sKaoS = f("failed", &pUnit, nil, nil, kT, &eKaoS)
+var sNAs7 = s(&iNAs7, &mNAs7, nil, kT, &eNAs7)
+var sxwsX = f("Code", &iodmk, &modmk, nil, ke, &exwsX)
+var skfHq = f("Message", &ii0MW, nil, nil, ks, &ekfHq)
+var sH4A1 = s(&iH4A1, nil, nil, ks, &eH4A1)
+var sW9kk = s(&iW9kk, &mW9kk, nil, kT, &eW9kk)
+var saEwZ = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eaEwZ)
+var s9gmB = f("PeeringId", &iO8BG, nil, nil, ks, &e9gmB)
+var sghvH = f("TransitGatewayRouteTableArn", &iH4A1, nil, nil, ks, &eghvH)
+var scU75 = s(&icU75, &mcU75, nil, ke, &ecU75)
+var sGBvE = f("GRE", &pUnit, nil, nil, kT, &eGBvE)
+var sEYFy = f("NO_ENCAP", &pUnit, nil, nil, kT, &eEYFy)
+var sOfYK = s(&iOfYK, &mOfYK, &t136, kT, &eOfYK)
+var sd9Ix = f("Message", &iHUQ5, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sPlHw = f("Fields", &iin10, &min10, nil, kL, &ePlHw)
+var sXT7t = f("ReasonCode", &i20YG, &m20YG, nil, ke, &eXT7t)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &iHUQ5, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &iHUQ5, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sUJN0 = s(&iUJN0, &mUJN0, nil, kT, &eUJN0)
+var ssnN2 = f("NetworkFunctionGroups", &iM3Ud, &mM3Ud, nil, kL, &esnN2)
+var stvfp = f("WithEdgeOverrides", &ixFwt, &mxFwt, nil, kL, &etvfp)
+var sVmN3 = s(&iVmN3, nil, nil, ks, &eVmN3)
+var s8vii = s(&i8vii, &m8vii, nil, kT, &e8vii)
+var seIKf = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eeIKf)
+var s8Ob4 = f("SubnetArns", &ib1es, &mb1es, nil, kL, &e8Ob4)
+var sVHTl = f("Options", &iOAgL, &mOAgL, nil, kT, &eVHTl)
+var sOAgL = s(&iOAgL, &mOAgL, nil, kT, &eOAgL)
+var sVccb = f("Ipv6Support", &iQ92R, nil, nil, kz, &eVccb)
+var s36mY = f("ApplianceModeSupport", &iQ92R, nil, nil, kz, &e36mY)
+var sErHe = f("DnsSupport", &iQ92R, nil, nil, kz, &eErHe)
+var ska1o = f("SecurityGroupReferencingSupport", &iQ92R, nil, nil, kz, &eka1o)
+var sgTAA = s(&igTAA, nil, nil, ks, &egTAA)
+var swpDb = s(&iwpDb, &mwpDb, nil, kT, &ewpDb)
+var sBflb = f("WhenSentToSegmentsList", &i0oBV, &m0oBV, nil, kL, &eBflb)
+var s0oBV = s(&i0oBV, &m0oBV, nil, kL, &e0oBV)
+var sodil = f("member", &ii0MW, nil, nil, ks, &eodil)
+var sxFwt = s(&ixFwt, &mxFwt, nil, kL, &exFwt)
+var s9dNq = f("member", &illZt, &mllZt, nil, kT, &e9dNq)
+var sk3c1 = s(&ik3c1, &mk3c1, nil, kT, &ek3c1)
+var syQ3d = f("AttachmentId", &iFeiY, nil, &t147, ks, &eyQ3d)
+var sZ68c = s(&iZ68c, &mZ68c, nil, kT, &eZ68c)
+var sVpOU = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eVpOU)
+var siarJ = s(&iiarJ, &miarJ, nil, kT, &eiarJ)
+var suhkq = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &euhkq)
+var sNh1l = f("ConnectPeerId", &i6oup, nil, nil, ks, &eNh1l)
+var spty5 = f("DeviceId", &izueZ, nil, nil, ks, &epty5)
+var sWBY1 = f("LinkId", &iVlGX, nil, nil, ks, &eWBY1)
+var sbQ7F = s(&ibQ7F, &mbQ7F, nil, kT, &ebQ7F)
+var s0ems = f("ConnectPeerAssociation", &iIB0v, &mIB0v, nil, kT, &e0ems)
+var ssnj5 = s(&isnj5, &msnj5, nil, kT, &esnj5)
+var sOa72 = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eOa72)
+var sSZ6Z = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &eSZ6Z)
+var sfNOL = s(&ifNOL, &mfNOL, nil, kT, &efNOL)
+var sY4Mg = f("ContextStoreAssociation", &iEGSD, &mEGSD, nil, kT, &eY4Mg)
+var sjK1f = s(&ijK1f, &mjK1f, nil, kT, &ejK1f)
+var sqdPk = f("CustomerGatewayArn", &iUfS8, nil, nil, ks, &eqdPk)
+var sVUEk = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eVUEk)
+var sjGax = f("DeviceId", &izueZ, nil, nil, ks, &ejGax)
+var s5iOp = f("LinkId", &iVlGX, nil, nil, ks, &e5iOp)
+var s4m2T = s(&i4m2T, &m4m2T, nil, kT, &e4m2T)
+var smqpu = f("CustomerGatewayAssociation", &ikxsV, &mkxsV, nil, kT, &emqpu)
+var sj114 = s(&ij114, &mj114, nil, kT, &ej114)
+var sM8lq = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eM8lq)
+var sCZAt = f("DeviceId", &izueZ, nil, nil, ks, &eCZAt)
+var sAxNi = f("LinkId", &iVlGX, nil, nil, ks, &eAxNi)
+var szigL = s(&izigL, &mzigL, nil, kT, &ezigL)
+var siyyG = f("LinkAssociation", &ibwbK, &mbwbK, nil, kT, &eiyyG)
+var sx2BY = s(&ix2BY, &mx2BY, nil, kT, &ex2BY)
+var sTFMV = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &eTFMV)
+var shkdq = f("Principal", &iC9ZA, nil, nil, ks, &ehkdq)
+var sJZpp = s(&iJZpp, &mJZpp, nil, kT, &eJZpp)
+var sYtHf = f("NetworkScopeId", &i1gdt, nil, nil, ks, &eYtHf)
+var s7IGq = f("Principal", &iC9ZA, nil, nil, ks, &e7IGq)
+var siKP3 = f("PrincipalRegions", &iRk3m, &mRk3m, nil, kL, &eiKP3)
+var s2kx9 = f("State", &iAPxp, &mAPxp, nil, ke, &e2kx9)
+var siK7v = f("StateReason", &izNxL, &mzNxL, nil, kT, &eiK7v)
+var sI1Fq = s(&iI1Fq, &mI1Fq, nil, kT, &eI1Fq)
+var snhKg = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &enhKg)
+var s9Jrn = f("TransitGatewayConnectPeerArn", &iOxlj, nil, nil, ks, &e9Jrn)
+var sHJF5 = f("DeviceId", &izueZ, nil, nil, ks, &eHJF5)
+var sEuI2 = f("LinkId", &iVlGX, nil, nil, ks, &eEuI2)
+var sHIkZ = s(&iHIkZ, &mHIkZ, nil, kT, &eHIkZ)
+var s4aci = f("TransitGatewayConnectPeerAssociation", &i50ot, &m50ot, nil, kT, &e4aci)
+var syBtg = s(&iyBtg, &myBtg, nil, kT, &eyBtg)
+var sxhb8 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &exhb8)
+var sD1ev = f("EdgeLocation", &iIvSI, nil, nil, ks, &eD1ev)
+var sm1CB = f("TransportAttachmentId", &iFeiY, nil, nil, ks, &em1CB)
+var sOyLv = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eOyLv)
+var sPFAZ = f("NatGatewaySupport", &ifSQo, &mfSQo, nil, ke, &ePFAZ)
+var s7Bg2 = f("NatGatewayRules", &iECjg, &mECjg, nil, kL, &e7Bg2)
+var srXax = f("Options", &iOuGI, &mOuGI, nil, kT, &erXax)
+var sl3y1 = f("Tags", &ivT8A, &mvT8A, nil, kL, &el3y1)
+var spKdV = f("ClientToken", &iMQq9, nil, nil, ks, &epKdV)
+var s9YyE = s(&i9YyE, &m9YyE, nil, kT, &e9YyE)
+var sC6bc = f("ConnectAttachment", &ivzjH, &mvzjH, nil, kT, &eC6bc)
+var sSPe5 = s(&iSPe5, &mSPe5, nil, kT, &eSPe5)
+var sylvu = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eylvu)
+var sBtM8 = f("DeviceId", &izueZ, nil, nil, ks, &eBtM8)
+var s5UoP = f("ConnectedDeviceId", &izueZ, nil, nil, ks, &e5UoP)
+var sKsFN = f("LinkId", &iVlGX, nil, nil, ks, &eKsFN)
+var sipfp = f("ConnectedLinkId", &iVlGX, nil, nil, ks, &eipfp)
+var sA5oZ = f("Description", &ii0MW, nil, nil, ks, &eA5oZ)
+var sHdnD = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHdnD)
+var sMAsX = s(&iMAsX, &mMAsX, nil, kT, &eMAsX)
+var sGIlO = f("Connection", &ijTBm, &mjTBm, nil, kT, &eGIlO)
+var soRq5 = s(&ioRq5, &moRq5, nil, kT, &eoRq5)
+var s4d9f = f("ConnectAttachmentId", &iFeiY, nil, nil, ks, &e4d9f)
+var sd03K = f("CoreNetworkAddress", &isTH7, nil, nil, ks, &ed03K)
+var sL0aq = f("PeerAddress", &isTH7, nil, nil, ks, &eL0aq)
+var sMjAp = f("BgpOptions", &iTa7W, &mTa7W, nil, kT, &eMjAp)
+var sXCIj = f("InsideCidrBlocks", &iTUxk, &mTUxk, nil, kL, &eXCIj)
+var sbm3w = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebm3w)
+var sl6Ui = f("ClientToken", &iMQq9, nil, nil, ks, &el6Ui)
+var s1tVT = f("SubnetArn", &i29aQ, nil, nil, ks, &e1tVT)
+var sMJde = s(&iMJde, &mMJde, nil, kT, &eMJde)
+var sWBkc = f("ConnectPeer", &iGIGi, &mGIGi, nil, kT, &eWBkc)
+var sxEfl = s(&ixEfl, &mxEfl, nil, kT, &exEfl)
+var sgGaL = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &egGaL)
+var sKnmN = f("Description", &ii0MW, nil, nil, ks, &eKnmN)
+var sndOB = f("Tags", &ivT8A, &mvT8A, nil, kL, &endOB)
+var spuxE = f("ClientToken", &iMQq9, nil, nil, ks, &epuxE)
+var sGyVQ = s(&iGyVQ, &mGyVQ, nil, kT, &eGyVQ)
+var s5YY0 = f("ContextStore", &iqPP1, &mqPP1, nil, kT, &e5YY0)
+var s3fVl = s(&i3fVl, &m3fVl, nil, kT, &e3fVl)
+var ssWD4 = f("GlobalNetworkId", &iJ9Lt, nil, nil, ks, &esWD4)
+var sJ9VP = f("Description", &ii0MW, nil, nil, ks, &eJ9VP)
+var sq6K6 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eq6K6)
+var saS5r = f("PolicyDocument", &ivu0D, nil, nil, ks, &eaS5r)
+var sPJPd = f("ClientToken", &iMQq9, nil, nil, ks, &ePJPd)
+var s5m0W = s(&i5m0W, &m5m0W, nil, kT, &e5m0W)
+var soBBO = f("CoreNetwork", &i3J3L, &m3J3L, nil, kT, &eoBBO)
+var sermw = s(&iermw, &mermw, nil, kT, &eermw)
+var snYdc = f("CoreNetworkId", &iS6jc, nil, nil, ks, &enYdc)
+var slmhj = f("PrefixListArn", &iephE, nil, nil, ks, &elmhj)
+var sc5cE = f("PrefixListAlias", &ii0MW, nil, nil, ks, &ec5cE)
+var sXLyt = f("ClientToken", &iMQq9, nil, nil, ks, &eXLyt)
+var szoz5 = s(&izoz5, &mzoz5, nil, kT, &ezoz5)
+var sAlwp = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eAlwp)
+var sI75a = f("PrefixListArn", &iephE, nil, nil, ks, &eI75a)
+var s0p7V = f("PrefixListAlias", &ii0MW, nil, nil, ks, &e0p7V)
+var s90EQ = s(&i90EQ, &m90EQ, nil, kT, &e90EQ)
+var sjP53 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ejP53)
+var s1tJh = f("AWSLocation", &iXBKe, &mXBKe, nil, kT, &e1tJh)
+var sXAnE = f("Description", &ii0MW, nil, nil, ks, &eXAnE)
+var sFUoz = f("Type", &ii0MW, nil, nil, ks, &eFUoz)
+var sdlKp = f("Vendor", &ii0MW, nil, nil, ks, &edlKp)
+var sGj1R = f("Model", &ii0MW, nil, nil, ks, &eGj1R)
+var sRX3z = f("SerialNumber", &ii0MW, nil, nil, ks, &eRX3z)
+var sdpvz = f("Location", &isUYP, &msUYP, &t137, kT, &edpvz)
+var sIluT = f("SiteId", &ixdGU, nil, nil, ks, &eIluT)
+var snXDF = f("Tags", &ivT8A, &mvT8A, nil, kL, &enXDF)
+var siTXI = s(&iiTXI, &miTXI, nil, kT, &eiTXI)
+var sNYJu = f("Device", &iESkr, &mESkr, nil, kT, &eNYJu)
+var spSv0 = s(&ipSv0, &mpSv0, nil, kT, &epSv0)
+var snGz5 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &enGz5)
+var swJ2C = f("DirectConnectGatewayArn", &iJLZw, nil, nil, ks, &ewJ2C)
+var sQOuW = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eQOuW)
+var soizh = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &eoizh)
+var sWmCO = f("NatGatewaySupport", &ifSQo, &mfSQo, nil, ke, &eWmCO)
+var ssG4u = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &esG4u)
+var sZhnL = f("NatGatewayRules", &iECjg, &mECjg, nil, kL, &eZhnL)
+var sSaeR = f("Tags", &ivT8A, &mvT8A, nil, kL, &eSaeR)
+var sQXcG = f("ClientToken", &iMQq9, nil, nil, ks, &eQXcG)
+var swhlb = s(&iwhlb, &mwhlb, nil, kT, &ewhlb)
+var sXcuO = f("DirectConnectGatewayAttachment", &iPGSR, &mPGSR, nil, kT, &eXcuO)
+var sV601 = s(&iV601, &mV601, nil, kT, &eV601)
+var s3ZJC = f("Description", &ii0MW, nil, nil, ks, &e3ZJC)
+var sAVC3 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAVC3)
+var sKR8d = s(&iKR8d, &mKR8d, nil, kT, &eKR8d)
+var sjmuU = f("GlobalNetwork", &iIKvK, &mIKvK, nil, kT, &ejmuU)
+var siIZo = s(&iiIZo, &miIZo, nil, kT, &eiIZo)
+var s91cY = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e91cY)
+var s7HRX = f("Description", &ii0MW, nil, nil, ks, &e7HRX)
+var sXh5P = f("Type", &ii0MW, nil, nil, ks, &eXh5P)
+var smext = f("Bandwidth", &iUphL, &mUphL, nil, kT, &emext)
+var shaTJ = f("Provider", &ii0MW, nil, nil, ks, &ehaTJ)
+var sITnO = f("SiteId", &ixdGU, nil, nil, ks, &eITnO)
+var s01aB = f("Tags", &ivT8A, &mvT8A, nil, kL, &e01aB)
+var sTTUb = s(&iTTUb, &mTTUb, nil, kT, &eTTUb)
+var sm92E = f("Link", &iYChP, &mYChP, nil, kT, &em92E)
+var s3FtW = s(&i3FtW, &m3FtW, nil, kT, &e3FtW)
+var sLRSS = f("Name", &iSKtp, nil, nil, ks, &eLRSS)
+var swA66 = f("AccessMode", &ieffl, &meffl, nil, ke, &ewA66)
+var skUt0 = f("NetworkScopeRegions", &iRk3m, &mRk3m, nil, kL, &ekUt0)
+var ss7sR = f("Tags", &ivT8A, &mvT8A, nil, kL, &es7sR)
+var sn3CI = f("ClientToken", &iMQq9, nil, nil, ks, &en3CI)
+var sy2Nz = s(&iy2Nz, &my2Nz, nil, kT, &ey2Nz)
+var sPmnL = f("NetworkScope", &iVe3O, &mVe3O, nil, kT, &ePmnL)
+var s6D0p = s(&i6D0p, &m6D0p, nil, kT, &e6D0p)
+var sru1W = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eru1W)
+var sq2aK = f("Description", &ii0MW, nil, nil, ks, &eq2aK)
+var snbGe = f("Location", &isUYP, &msUYP, &t137, kT, &enbGe)
+var sWUQU = f("Tags", &ivT8A, &mvT8A, nil, kL, &eWUQU)
+var sw4dj = s(&iw4dj, &mw4dj, nil, kT, &ew4dj)
+var sUTWJ = f("Site", &iDY1t, &mDY1t, nil, kT, &eUTWJ)
+var sD7dy = s(&iD7dy, &mD7dy, nil, kT, &eD7dy)
+var saR4m = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eaR4m)
+var sq7Ir = f("VpnConnectionArn", &igTAA, nil, nil, ks, &eq7Ir)
+var soaZK = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eoaZK)
+var sbghi = f("NatGatewaySupport", &ifSQo, &mfSQo, nil, ke, &ebghi)
+var sQYvP = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &eQYvP)
+var smlWq = f("NatGatewayRules", &iECjg, &mECjg, nil, kL, &emlWq)
+var shd4w = f("Tags", &ivT8A, &mvT8A, nil, kL, &ehd4w)
+var sCm11 = f("ClientToken", &iMQq9, nil, nil, ks, &eCm11)
+var s4dsQ = s(&i4dsQ, &m4dsQ, nil, kT, &e4dsQ)
+var sMXmh = f("SiteToSiteVpnAttachment", &i1vVV, &m1vVV, nil, kT, &eMXmh)
+var sLczn = s(&iLczn, &mLczn, nil, kT, &eLczn)
+var sifCN = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eifCN)
+var scY9N = f("SseConnectArn", &iRGxw, nil, nil, ks, &ecY9N)
+var s6owi = f("Tags", &ivT8A, &mvT8A, nil, kL, &e6owi)
+var sy4Xq = f("ClientToken", &iMQq9, nil, nil, ks, &ey4Xq)
+var slD5T = s(&ilD5T, &mlD5T, nil, kT, &elD5T)
+var sS1OQ = f("SseConnectAttachment", &iCvTd, &mCvTd, nil, kT, &eS1OQ)
+var s2wiA = s(&i2wiA, &m2wiA, nil, kT, &e2wiA)
+var sxlUD = f("Description", &ii0MW, nil, nil, ks, &exlUD)
+var swcju = f("SseRegions", &iwjdQ, &mwjdQ, nil, kL, &ewcju)
+var sG28a = f("SseVendor", &iEjwj, nil, nil, ks, &eG28a)
+var s04dU = f("SseLicenseModel", &iPttI, &mPttI, nil, ke, &e04dU)
+var si0GB = f("DryRun", &iQ92R, nil, nil, kz, &ei0GB)
+var sgkbX = f("Tags", &ivT8A, &mvT8A, nil, kL, &egkbX)
+var sh6Cx = f("ClientToken", &iMQq9, nil, nil, ks, &eh6Cx)
+var sXHZr = s(&iXHZr, &mXHZr, nil, kT, &eXHZr)
+var shQ1o = f("SseConnect", &iF639, &mF639, nil, kT, &ehQ1o)
+var srRNG = s(&irRNG, &mrRNG, nil, kT, &erRNG)
+var sm64p = f("SseConnectId", &ivXjB, nil, nil, ks, &em64p)
+var sEg21 = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &eEg21)
+var sS3dC = f("DryRun", &iQ92R, nil, nil, kz, &eS3dC)
+var snBE8 = f("Tags", &ivT8A, &mvT8A, nil, kL, &enBE8)
+var skSwR = f("ClientToken", &iMQq9, nil, nil, ks, &ekSwR)
+var sLhik = s(&iLhik, &mLhik, nil, kT, &eLhik)
+var sROjS = f("SseConnectTransitGatewayAttachment", &iHvVL, &mHvVL, nil, kT, &eROjS)
+var sIn3g = s(&iIn3g, &mIn3g, nil, kT, &eIn3g)
+var siUi5 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eiUi5)
+var sJv3N = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &eJv3N)
+var s26cU = f("Tags", &ivT8A, &mvT8A, nil, kL, &e26cU)
+var se0Iy = f("ClientToken", &iMQq9, nil, nil, ks, &ee0Iy)
+var sKjNG = s(&iKjNG, &mKjNG, nil, kT, &eKjNG)
+var sxS9w = f("TransitGatewayPeering", &im5S2, &mm5S2, nil, kT, &exS9w)
+var sQMhr = s(&iQMhr, &mQMhr, nil, kT, &eQMhr)
+var sAI91 = f("PeeringId", &iO8BG, nil, nil, ks, &eAI91)
+var sTk4j = f("TransitGatewayRouteTableArn", &iH4A1, nil, nil, ks, &eTk4j)
+var sugZK = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eugZK)
+var s5oJI = f("Tags", &ivT8A, &mvT8A, nil, kL, &e5oJI)
+var s0CQ3 = f("ClientToken", &iMQq9, nil, nil, ks, &e0CQ3)
+var sGENo = s(&iGENo, &mGENo, nil, kT, &eGENo)
+var sHAK3 = f("TransitGatewayRouteTableAttachment", &iW9kk, &mW9kk, nil, kT, &eHAK3)
+var sbMNZ = s(&ibMNZ, &mbMNZ, nil, kT, &ebMNZ)
+var szGBm = f("CoreNetworkId", &iS6jc, nil, nil, ks, &ezGBm)
+var sDf8a = f("VpcArn", &iVmN3, nil, nil, ks, &eDf8a)
+var sOOKj = f("SubnetArns", &ib1es, &mb1es, nil, kL, &eOOKj)
+var sFVPC = f("Options", &iOAgL, &mOAgL, nil, kT, &eFVPC)
+var syoEk = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eyoEk)
+var s3h8b = f("NatGatewaySupport", &ifSQo, &mfSQo, nil, ke, &e3h8b)
+var s0Xw1 = f("NatGatewayRules", &iECjg, &mECjg, nil, kL, &e0Xw1)
+var sXies = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXies)
+var sxLTN = f("ClientToken", &iMQq9, nil, nil, ks, &exLTN)
+var sK6dg = s(&iK6dg, &mK6dg, nil, kT, &eK6dg)
+var s1Tkb = f("VpcAttachment", &i8vii, &m8vii, nil, kT, &e1Tkb)
+var sKTkT = s(&iKTkT, &mKTkT, nil, kT, &eKTkT)
+var sjNMu = f("AttachmentId", &iFeiY, nil, &t147, ks, &ejNMu)
+var sV46u = s(&iV46u, &mV46u, nil, kT, &eV46u)
+var sYkKX = f("Attachment", &iZZRW, &mZZRW, nil, kT, &eYkKX)
+var sVqCG = s(&iVqCG, &mVqCG, nil, kT, &eVqCG)
+var sJ7gD = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eJ7gD)
+var sdPzf = f("ConnectionId", &iNIDC, nil, &t147, ks, &edPzf)
+var syGD7 = s(&iyGD7, &myGD7, nil, kT, &eyGD7)
+var scRyr = f("Connection", &ijTBm, &mjTBm, nil, kT, &ecRyr)
+var snrHv = s(&inrHv, &mnrHv, nil, kT, &enrHv)
+var sMlSE = f("ConnectPeerId", &i6oup, nil, &t147, ks, &eMlSE)
+var svunT = s(&ivunT, &mvunT, nil, kT, &evunT)
+var sM42W = f("ConnectPeer", &iGIGi, &mGIGi, nil, kT, &eM42W)
+var sHWP1 = s(&iHWP1, &mHWP1, nil, kT, &eHWP1)
+var sd5Ra = f("ContextStoreId", &i5ckR, nil, &t147, ks, &ed5Ra)
+var sBIUJ = s(&iBIUJ, &mBIUJ, nil, kT, &eBIUJ)
+var sHsh9 = f("ContextStore", &iqPP1, &mqPP1, nil, kT, &eHsh9)
+var sGe5l = s(&iGe5l, &mGe5l, nil, kT, &eGe5l)
+var sXrSX = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eXrSX)
+var suSCT = s(&iuSCT, &muSCT, nil, kT, &euSCT)
+var sToJo = f("CoreNetwork", &i3J3L, &m3J3L, nil, kT, &eToJo)
+var sz3pb = s(&iz3pb, &mz3pb, nil, kT, &ez3pb)
+var sM5Et = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eM5Et)
+var sbrgs = f("PolicyVersionId", &iaffA, nil, &t147, ki, &ebrgs)
+var sSZNd = s(&iSZNd, &mSZNd, nil, kT, &eSZNd)
+var sHnwd = f("CoreNetworkPolicy", &iipIn, &mipIn, nil, kT, &eHnwd)
+var sa3Oq = s(&ia3Oq, &ma3Oq, nil, kT, &ea3Oq)
+var sV0Ws = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eV0Ws)
+var sz2zn = f("PrefixListArn", &iephE, nil, &t147, ks, &ez2zn)
+var sJR3p = s(&iJR3p, &mJR3p, nil, kT, &eJR3p)
+var slO2E = f("CoreNetworkId", &iS6jc, nil, nil, ks, &elO2E)
+var sSfU3 = f("PrefixListArn", &iephE, nil, nil, ks, &eSfU3)
+var sh08G = s(&ih08G, &mh08G, nil, kT, &eh08G)
+var shY4K = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ehY4K)
+var sj1px = f("DeviceId", &izueZ, nil, &t147, ks, &ej1px)
+var stn0y = s(&itn0y, &mtn0y, nil, kT, &etn0y)
+var sWpZ1 = f("Device", &iESkr, &mESkr, nil, kT, &eWpZ1)
+var stbaf = s(&itbaf, &mtbaf, nil, kT, &etbaf)
+var sGdNq = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eGdNq)
+var sbVnF = s(&ibVnF, &mbVnF, nil, kT, &ebVnF)
+var s7UZ9 = f("GlobalNetwork", &iIKvK, &mIKvK, nil, kT, &e7UZ9)
+var sXLug = s(&iXLug, &mXLug, nil, kT, &eXLug)
+var sJ4De = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eJ4De)
+var s7TK2 = f("LinkId", &iVlGX, nil, &t147, ks, &e7TK2)
+var sLvF5 = s(&iLvF5, &mLvF5, nil, kT, &eLvF5)
+var sP98a = f("Link", &iYChP, &mYChP, nil, kT, &eP98a)
+var sEwvL = s(&iEwvL, &mEwvL, nil, kT, &eEwvL)
+var scZuD = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &ecZuD)
+var sda69 = s(&ida69, &mda69, nil, kT, &eda69)
+var sHJhL = f("NetworkScope", &iVe3O, &mVe3O, nil, kT, &eHJhL)
+var s0Y6e = s(&i0Y6e, &m0Y6e, nil, kT, &e0Y6e)
+var shbaP = f("PeeringId", &iO8BG, nil, &t147, ks, &ehbaP)
+var soyDq = s(&ioyDq, &moyDq, nil, kT, &eoyDq)
+var srcMU = f("Peering", &iiuWf, &miuWf, nil, kT, &ercMU)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &iL3Ec, nil, &t147, ks, &ehmXI)
+var sgnOp = s(&ignOp, nil, nil, kT, &egnOp)
+var seAcu = s(&ieAcu, &meAcu, nil, kT, &eeAcu)
+var sAJKM = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eAJKM)
+var sj3Cf = f("SiteId", &ixdGU, nil, &t147, ks, &ej3Cf)
+var slgsV = s(&ilgsV, &mlgsV, nil, kT, &elgsV)
+var sn9O6 = f("Site", &iDY1t, &mDY1t, nil, kT, &en9O6)
+var sjZL3 = s(&ijZL3, &mjZL3, nil, kT, &ejZL3)
+var s25N2 = f("SseConnectId", &ivXjB, nil, &t147, ks, &e25N2)
+var s0Zol = f("DryRun", &iQ92R, nil, &t148, kz, &e0Zol)
+var sH7lN = s(&iH7lN, &mH7lN, nil, kT, &eH7lN)
+var slHzd = f("SseConnect", &iF639, &mF639, nil, kT, &elHzd)
+var sDk7W = s(&iDk7W, &mDk7W, nil, kT, &eDk7W)
+var sfICH = f("SseConnectTransitGatewayAttachmentId", &i3AmD, nil, &t147, ks, &efICH)
+var szvPi = f("DryRun", &iQ92R, nil, &t148, kz, &ezvPi)
+var sYtJ6 = s(&iYtJ6, &mYtJ6, nil, kT, &eYtJ6)
+var sPt8K = f("SseConnectTransitGatewayAttachment", &iHvVL, &mHvVL, nil, kT, &ePt8K)
+var s7F3S = s(&i7F3S, &m7F3S, nil, kT, &e7F3S)
+var stXtz = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &etXtz)
+var s06Eo = f("TransitGatewayArn", &ii8fq, nil, &t147, ks, &e06Eo)
+var sKLP6 = s(&iKLP6, &mKLP6, nil, kT, &eKLP6)
+var sLITG = f("TransitGatewayRegistration", &idHfd, &mdHfd, nil, kT, &eLITG)
+var sXwtu = s(&iXwtu, &mXwtu, nil, kT, &eXwtu)
+var sTDw4 = f("GlobalNetworkIds", &ifyuB, &mfyuB, &t149, kL, &eTDw4)
+var sc8ZA = f("MaxResults", &iXYwW, nil, &t150, ki, &ec8ZA)
+var sbvsr = f("NextToken", &iEW8R, nil, &t151, ks, &ebvsr)
+var sSR5v = s(&iSR5v, &mSR5v, nil, kT, &eSR5v)
+var sOBdc = f("GlobalNetworks", &ipUMG, &mpUMG, nil, kL, &eOBdc)
+var sN8Ra = f("NextToken", &iEW8R, nil, nil, ks, &eN8Ra)
+var sqj7f = s(&iqj7f, &mqj7f, nil, kT, &eqj7f)
+var sOiF0 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eOiF0)
+var sMZhm = f("ConnectPeerId", &i6oup, nil, &t147, ks, &eMZhm)
+var sbuL8 = s(&ibuL8, &mbuL8, nil, kT, &ebuL8)
+var siN4T = f("ConnectPeerAssociation", &iIB0v, &mIB0v, nil, kT, &eiN4T)
+var sQlnB = s(&iQlnB, &mQlnB, nil, kT, &eQlnB)
+var sL3Xk = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eL3Xk)
+var s9tGi = f("TransitGatewayArn", &ii8fq, nil, &t147, ks, &e9tGi)
+var sKIwc = s(&iKIwc, &mKIwc, nil, kT, &eKIwc)
+var sjUoq = f("ContextStoreAssociation", &iEGSD, &mEGSD, nil, kT, &ejUoq)
+var saQKR = s(&iaQKR, &maQKR, nil, kT, &eaQKR)
+var sLK6S = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eLK6S)
+var subwC = f("CustomerGatewayArn", &iUfS8, nil, &t147, ks, &eubwC)
+var sMGr3 = s(&iMGr3, &mMGr3, nil, kT, &eMGr3)
+var sVz9Q = f("CustomerGatewayAssociation", &ikxsV, &mkxsV, nil, kT, &eVz9Q)
+var sIQEL = s(&iIQEL, &mIQEL, nil, kT, &eIQEL)
+var sAEU6 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eAEU6)
+var sngnw = f("DeviceId", &izueZ, nil, &t152, ks, &engnw)
+var sisFk = f("LinkId", &iVlGX, nil, &t153, ks, &eisFk)
+var sdJl9 = s(&idJl9, &mdJl9, nil, kT, &edJl9)
+var sVpAv = f("LinkAssociation", &ibwbK, &mbwbK, nil, kT, &eVpAv)
+var sUdwU = s(&iUdwU, &mUdwU, nil, kT, &eUdwU)
+var sJcc6 = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &eJcc6)
+var sjYd4 = f("Principal", &iC9ZA, nil, &t147, ks, &ejYd4)
+var sQ8kL = s(&iQ8kL, &mQ8kL, nil, kT, &eQ8kL)
+var snwMH = f("NetworkScopeId", &i1gdt, nil, nil, ks, &enwMH)
+var sQ5PS = f("Principal", &iC9ZA, nil, nil, ks, &eQ5PS)
+var sSvr3 = f("State", &iAPxp, &mAPxp, nil, ke, &eSvr3)
+var sD7yS = f("StateReason", &izNxL, &mzNxL, nil, kT, &eD7yS)
+var sKaSk = s(&iKaSk, &mKaSk, nil, kT, &eKaSk)
+var s0UO8 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e0UO8)
+var s5otG = f("TransitGatewayConnectPeerArn", &iOxlj, nil, &t147, ks, &e5otG)
+var sjwRl = s(&ijwRl, &mjwRl, nil, kT, &ejwRl)
+var s5qaC = f("TransitGatewayConnectPeerAssociation", &i50ot, &m50ot, nil, kT, &e5qaC)
+var snsJY = s(&insJY, &mnsJY, nil, kT, &ensJY)
+var sg361 = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eg361)
+var sltu7 = f("PolicyVersionId", &iaffA, nil, &t147, ki, &eltu7)
+var sDQfh = s(&iDQfh, nil, nil, kT, &eDQfh)
+var sLVHF = s(&iLVHF, &mLVHF, nil, kT, &eLVHF)
+var sj6Q8 = f("AttachmentId", &iFeiY, nil, &t147, ks, &ej6Q8)
+var sHtPI = s(&iHtPI, &mHtPI, nil, kT, &eHtPI)
+var s2HVb = f("ConnectAttachment", &ivzjH, &mvzjH, nil, kT, &e2HVb)
+var sexZz = s(&iexZz, &mexZz, nil, kT, &eexZz)
+var sFHci = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eFHci)
+var s1Z1I = f("ConnectionIds", &iLAN4, &mLAN4, &t154, kL, &e1Z1I)
+var swfAF = f("DeviceId", &izueZ, nil, &t152, ks, &ewfAF)
+var sazJw = f("MaxResults", &iXYwW, nil, &t150, ki, &eazJw)
+var sKbKj = f("NextToken", &iEW8R, nil, &t151, ks, &eKbKj)
+var sZI5M = s(&iZI5M, &mZI5M, nil, kT, &eZI5M)
+var stJLH = f("Connections", &ii0DV, &mi0DV, nil, kL, &etJLH)
+var smXhj = f("NextToken", &iEW8R, nil, nil, ks, &emXhj)
+var sVyEA = s(&iVyEA, &mVyEA, nil, kT, &eVyEA)
+var sdHPl = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &edHPl)
+var sFsyz = f("ConnectPeerIds", &ilB6x, &mlB6x, &t155, kL, &eFsyz)
+var s7YQ1 = f("MaxResults", &iXYwW, nil, &t150, ki, &e7YQ1)
+var sPfzS = f("NextToken", &iEW8R, nil, &t151, ks, &ePfzS)
+var sK4gD = s(&iK4gD, &mK4gD, nil, kT, &eK4gD)
+var szUdZ = f("ConnectPeerAssociations", &i0zfM, &m0zfM, nil, kL, &ezUdZ)
+var sv1WC = f("NextToken", &iEW8R, nil, nil, ks, &ev1WC)
+var sGhQO = s(&iGhQO, &mGhQO, nil, kT, &eGhQO)
+var sfKeM = f("ConnectPeerId", &i6oup, nil, &t147, ks, &efKeM)
+var stsgE = s(&itsgE, &mtsgE, nil, kT, &etsgE)
+var s6nTA = f("ConnectPeer", &iGIGi, &mGIGi, nil, kT, &e6nTA)
+var s1BGb = s(&i1BGb, &m1BGb, nil, kT, &e1BGb)
+var sMDs4 = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eMDs4)
+var sD48T = f("TransitGatewayArn", &ii8fq, nil, &t147, ks, &eD48T)
+var sVKr2 = s(&iVKr2, &mVKr2, nil, kT, &eVKr2)
+var swcZB = f("ContextStoreAssociation", &iEGSD, &mEGSD, nil, kT, &ewcZB)
+var sDbNc = s(&iDbNc, &mDbNc, nil, kT, &eDbNc)
+var su1Un = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eu1Un)
+var sUFqM = s(&iUFqM, &mUFqM, nil, kT, &eUFqM)
+var siGcd = f("ContextStore", &iqPP1, &mqPP1, nil, kT, &eiGcd)
+var s2ODq = s(&i2ODq, &m2ODq, nil, kT, &e2ODq)
+var s9Sdl = f("ContextStoreId", &i5ckR, nil, &t147, ks, &e9Sdl)
+var skkuD = s(&ikkuD, &mkkuD, nil, kT, &ekkuD)
+var srTB6 = f("VersionId", &ii0MW, nil, nil, ks, &erTB6)
+var s9RPl = s(&i9RPl, &m9RPl, nil, kT, &e9RPl)
+var szrKO = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &ezrKO)
+var sKC7D = f("PolicyVersionId", &iaffA, nil, &t147, ki, &eKC7D)
+var sa052 = f("MaxResults", &iXYwW, nil, &t150, ki, &ea052)
+var ssS8V = f("NextToken", &iEW8R, nil, &t151, ks, &esS8V)
+var sdkim = s(&idkim, &mdkim, nil, kT, &edkim)
+var swgYC = f("CoreNetworkChangeEvents", &iGUn0, &mGUn0, nil, kL, &ewgYC)
+var s5nWd = f("NextToken", &iEW8R, nil, nil, ks, &e5nWd)
+var sa8TI = s(&ia8TI, &ma8TI, nil, kT, &ea8TI)
+var spWhC = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &epWhC)
+var syvLo = f("PolicyVersionId", &iaffA, nil, &t147, ki, &eyvLo)
+var szQ0F = f("MaxResults", &iXYwW, nil, &t150, ki, &ezQ0F)
+var sC9r4 = f("NextToken", &iEW8R, nil, &t151, ks, &eC9r4)
+var sW4Hk = s(&iW4Hk, &mW4Hk, nil, kT, &eW4Hk)
+var sDIFV = f("CoreNetworkChanges", &i7a1c, &m7a1c, nil, kL, &eDIFV)
+var stFXp = f("NextToken", &iEW8R, nil, nil, ks, &etFXp)
+var sDRXt = s(&iDRXt, &mDRXt, nil, kT, &eDRXt)
+var sSf37 = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eSf37)
+var steaA = s(&iteaA, &mteaA, nil, kT, &eteaA)
+var sM3I9 = f("CoreNetwork", &i3J3L, &m3J3L, nil, kT, &eM3I9)
+var svNsO = s(&ivNsO, &mvNsO, nil, kT, &evNsO)
+var sCAbq = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eCAbq)
+var sLGMZ = f("PolicyVersionId", &iaffA, nil, &t156, ki, &eLGMZ)
+var sSxOa = f("Alias", &iRT7N, &mRT7N, &t157, ke, &eSxOa)
+var s5FEN = s(&i5FEN, &m5FEN, nil, kT, &e5FEN)
+var s1R4L = f("CoreNetworkPolicy", &iipIn, &mipIn, nil, kT, &e1R4L)
+var sbmPZ = s(&ibmPZ, &mbmPZ, nil, kT, &ebmPZ)
+var st1Ww = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &et1Ww)
+var s8Nxm = f("CustomerGatewayArns", &ijmHM, &mjmHM, &t158, kL, &e8Nxm)
+var sd5By = f("MaxResults", &iXYwW, nil, &t150, ki, &ed5By)
+var srtc5 = f("NextToken", &iEW8R, nil, &t151, ks, &ertc5)
+var sEXoJ = s(&iEXoJ, &mEXoJ, nil, kT, &eEXoJ)
+var s0GiV = f("CustomerGatewayAssociations", &isR3d, &msR3d, nil, kL, &e0GiV)
+var sn5Jr = f("NextToken", &iEW8R, nil, nil, ks, &en5Jr)
+var sYNyH = s(&iYNyH, &mYNyH, nil, kT, &eYNyH)
+var sif7V = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eif7V)
+var siShS = f("DeviceIds", &iMaBy, &mMaBy, &t159, kL, &eiShS)
+var szlXn = f("SiteId", &ixdGU, nil, &t160, ks, &ezlXn)
+var scyC1 = f("MaxResults", &iXYwW, nil, &t150, ki, &ecyC1)
+var s96TD = f("NextToken", &iEW8R, nil, &t151, ks, &e96TD)
+var s6kiL = s(&i6kiL, &m6kiL, nil, kT, &e6kiL)
+var s2RMP = f("Devices", &iox5w, &mox5w, nil, kL, &e2RMP)
+var ssYKF = f("NextToken", &iEW8R, nil, nil, ks, &esYKF)
+var shiK3 = s(&ihiK3, &mhiK3, nil, kT, &ehiK3)
+var sgy2i = f("AttachmentId", &iFeiY, nil, &t147, ks, &egy2i)
+var sNI2v = s(&iNI2v, &mNI2v, nil, kT, &eNI2v)
+var sg7go = f("DirectConnectGatewayAttachment", &iPGSR, &mPGSR, nil, kT, &eg7go)
+var slYv6 = s(&ilYv6, &mlYv6, nil, kT, &elYv6)
+var sjKN4 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ejKN4)
+var sc8Ra = f("DeviceId", &izueZ, nil, &t152, ks, &ec8Ra)
+var sye69 = f("LinkId", &iVlGX, nil, &t153, ks, &eye69)
+var sClI3 = f("MaxResults", &iXYwW, nil, &t150, ki, &eClI3)
+var svMYV = f("NextToken", &iEW8R, nil, &t151, ks, &evMYV)
+var sITrH = s(&iITrH, &mITrH, nil, kT, &eITrH)
+var sfo4D = f("LinkAssociations", &iOtCC, &mOtCC, nil, kL, &efo4D)
+var s5G0B = f("NextToken", &iEW8R, nil, nil, ks, &e5G0B)
+var sx3Ng = s(&ix3Ng, &mx3Ng, nil, kT, &ex3Ng)
+var sxho1 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &exho1)
+var sbcjU = f("LinkIds", &i9w9M, &m9w9M, &t161, kL, &ebcjU)
+var sloB7 = f("SiteId", &ixdGU, nil, &t160, ks, &eloB7)
+var srxOU = f("Type", &ii0MW, nil, &t162, ks, &erxOU)
+var sDXS9 = f("Provider", &ii0MW, nil, &t163, ks, &eDXS9)
+var sLJ2Z = f("MaxResults", &iXYwW, nil, &t150, ki, &eLJ2Z)
+var sU4US = f("NextToken", &iEW8R, nil, &t151, ks, &eU4US)
+var sPQ9j = s(&iPQ9j, &mPQ9j, nil, kT, &ePQ9j)
+var svpEQ = f("Links", &iKIMd, &mKIMd, nil, kL, &evpEQ)
+var sjaC2 = f("NextToken", &iEW8R, nil, nil, ks, &ejaC2)
+var sLJwi = s(&iLJwi, &mLJwi, nil, kT, &eLJwi)
+var sTuqM = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eTuqM)
+var s7s9s = f("ResourceType", &ii0MW, nil, &t164, ks, &e7s9s)
+var sDOu4 = f("MaxResults", &iXYwW, nil, &t150, ki, &eDOu4)
+var s87Mw = f("NextToken", &iEW8R, nil, &t151, ks, &e87Mw)
+var sgRAx = s(&igRAx, &mgRAx, nil, kT, &egRAx)
+var sVzwr = f("NetworkResourceCounts", &iVee8, &mVee8, nil, kL, &eVzwr)
+var sgcJH = f("NextToken", &iEW8R, nil, nil, ks, &egcJH)
+var sLs46 = s(&iLs46, &mLs46, nil, kT, &eLs46)
+var szn4s = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ezn4s)
+var sgK0h = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &egK0h)
+var s2rRi = f("RegisteredGatewayArn", &iL3Ec, nil, &t166, ks, &e2rRi)
+var svv0c = f("AwsRegion", &iIvSI, nil, &t167, ks, &evv0c)
+var sXt1Y = f("AccountId", &iGvNC, nil, &t168, ks, &eXt1Y)
+var smJT0 = f("ResourceType", &ii0MW, nil, &t164, ks, &emJT0)
+var sb8yZ = f("ResourceArn", &iL3Ec, nil, &t169, ks, &eb8yZ)
+var sHgSb = f("MaxResults", &iXYwW, nil, &t150, ki, &eHgSb)
+var sMrkN = f("NextToken", &iEW8R, nil, &t151, ks, &eMrkN)
+var sOWL7 = s(&iOWL7, &mOWL7, nil, kT, &eOWL7)
+var sptq0 = f("Relationships", &iO2jV, &mO2jV, nil, kL, &eptq0)
+var sEqn8 = f("NextToken", &iEW8R, nil, nil, ks, &eEqn8)
+var sQAw8 = s(&iQAw8, &mQAw8, nil, kT, &eQAw8)
+var sMdwb = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eMdwb)
+var snbir = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &enbir)
+var spOsz = f("RegisteredGatewayArn", &iL3Ec, nil, &t166, ks, &epOsz)
+var sDi1C = f("AwsRegion", &iIvSI, nil, &t167, ks, &eDi1C)
+var sMctE = f("AccountId", &iGvNC, nil, &t168, ks, &eMctE)
+var sQOc2 = f("ResourceType", &ii0MW, nil, &t164, ks, &eQOc2)
+var sqyOd = f("ResourceArn", &iL3Ec, nil, &t169, ks, &eqyOd)
+var sQt8P = f("MaxResults", &iXYwW, nil, &t150, ki, &eQt8P)
+var sH6uo = f("NextToken", &iEW8R, nil, &t151, ks, &eH6uo)
+var sE5b6 = s(&iE5b6, &mE5b6, nil, kT, &eE5b6)
+var sd1Xe = f("NetworkResources", &iwqNG, &mwqNG, nil, kL, &ed1Xe)
+var s4hMc = f("NextToken", &iEW8R, nil, nil, ks, &e4hMc)
+var s1H3d = s(&i1H3d, &m1H3d, nil, kT, &e1H3d)
+var sWZfJ = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eWZfJ)
+var siCcA = f("RouteTableIdentifier", &iASyK, &mASyK, nil, kT, &eiCcA)
+var s9TqV = f("ExactCidrMatches", &iTUxk, &mTUxk, nil, kL, &e9TqV)
+var shE7q = f("LongestPrefixMatches", &iTUxk, &mTUxk, nil, kL, &ehE7q)
+var siCKi = f("SubnetOfMatches", &iTUxk, &mTUxk, nil, kL, &eiCKi)
+var sFCfQ = f("SupernetOfMatches", &iTUxk, &mTUxk, nil, kL, &eFCfQ)
+var s2v3V = f("PrefixListIds", &iTUxk, &mTUxk, nil, kL, &e2v3V)
+var s0FSw = f("States", &iR7Xc, &mR7Xc, nil, kL, &e0FSw)
+var sjjdt = f("Types", &i6qm0, &m6qm0, nil, kL, &ejjdt)
+var sUkBY = f("DestinationFilters", &iaW3e, &maW3e, nil, kM, &eUkBY)
+var swaNN = f("MaxResults", &iXYwW, nil, nil, ki, &ewaNN)
+var sFfka = f("NextToken", &iEW8R, nil, nil, ks, &eFfka)
+var szAqZ = s(&izAqZ, &mzAqZ, nil, kT, &ezAqZ)
+var smVcy = f("RouteTableArn", &iL3Ec, nil, nil, ks, &emVcy)
+var sxBJG = f("CoreNetworkSegmentEdge", &id53G, &md53G, nil, kT, &exBJG)
+var sPaqj = f("CoreNetworkNetworkFunctionGroup", &iSnMU, &mSnMU, nil, kT, &ePaqj)
+var s8PIr = f("RouteTableType", &iFUCo, &mFUCo, nil, ke, &e8PIr)
+var srGfV = f("RouteTableTimestamp", &iQBxG, nil, nil, kt, &erGfV)
+var sSRvr = f("NetworkRoutes", &iruep, &mruep, nil, kL, &eSRvr)
+var s7eqN = f("NextToken", &iEW8R, nil, nil, ks, &e7eqN)
+var shYqt = s(&ihYqt, &mhYqt, nil, kT, &ehYqt)
+var sfyPL = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &efyPL)
+var sI0No = s(&iI0No, &mI0No, nil, kT, &eI0No)
+var sI431 = f("NetworkScope", &iVe3O, &mVe3O, nil, kT, &eI431)
+var s3W3e = s(&i3W3e, &m3W3e, nil, kT, &e3W3e)
+var sRYvb = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eRYvb)
+var s2vF5 = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &e2vF5)
+var sD81H = f("RegisteredGatewayArn", &iL3Ec, nil, &t166, ks, &eD81H)
+var sG1zx = f("AwsRegion", &iIvSI, nil, &t167, ks, &eG1zx)
+var sXR3n = f("AccountId", &iGvNC, nil, &t168, ks, &eXR3n)
+var sLMXY = f("ResourceType", &ii0MW, nil, &t164, ks, &eLMXY)
+var sm3MP = f("ResourceArn", &iL3Ec, nil, &t169, ks, &em3MP)
+var sF4FO = f("MaxResults", &iXYwW, nil, &t150, ki, &eF4FO)
+var sAuEi = f("NextToken", &iEW8R, nil, &t151, ks, &eAuEi)
+var suHri = s(&iuHri, &muHri, nil, kT, &euHri)
+var sVVvg = f("NetworkTelemetry", &i5MSc, &m5MSc, nil, kL, &eVVvg)
+var sAp3g = f("NextToken", &iEW8R, nil, nil, ks, &eAp3g)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &iL3Ec, nil, &t147, ks, &escNp)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var sc3ix = f("PolicyDocument", &iEZVz, nil, &t135, ks, &ec3ix)
+var s6CZJ = s(&i6CZJ, &m6CZJ, nil, kT, &e6CZJ)
+var s1t0b = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e1t0b)
+var sa66J = f("RouteAnalysisId", &ii0MW, nil, &t147, ks, &ea66J)
+var s1GHi = s(&i1GHi, &m1GHi, nil, kT, &e1GHi)
+var sqyjV = f("RouteAnalysis", &iUhtL, &mUhtL, nil, kT, &eqyjV)
+var smz8M = s(&imz8M, &mmz8M, nil, kT, &emz8M)
+var sPg2T = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ePg2T)
+var suUjj = f("SiteIds", &irbxF, &mrbxF, &t170, kL, &euUjj)
+var sUrKN = f("MaxResults", &iXYwW, nil, &t150, ki, &eUrKN)
+var sdAUJ = f("NextToken", &iEW8R, nil, &t151, ks, &edAUJ)
+var sSHUm = s(&iSHUm, &mSHUm, nil, kT, &eSHUm)
+var sepf0 = f("Sites", &iIHaY, &mIHaY, nil, kL, &eepf0)
+var sOulJ = f("NextToken", &iEW8R, nil, nil, ks, &eOulJ)
+var sybNj = s(&iybNj, &mybNj, nil, kT, &eybNj)
+var sCVFr = f("AttachmentId", &iFeiY, nil, &t147, ks, &eCVFr)
+var sJzuU = s(&iJzuU, &mJzuU, nil, kT, &eJzuU)
+var sJnZ2 = f("SiteToSiteVpnAttachment", &i1vVV, &m1vVV, nil, kT, &eJnZ2)
+var sSc6I = s(&iSc6I, &mSc6I, nil, kT, &eSc6I)
+var slvQV = f("AttachmentId", &iFeiY, nil, &t147, ks, &elvQV)
+var sQ8Tb = s(&iQ8Tb, &mQ8Tb, nil, kT, &eQ8Tb)
+var sxVm3 = f("SseConnectAttachment", &iCvTd, &mCvTd, nil, kT, &exVm3)
+var srJb2 = s(&irJb2, &mrJb2, nil, kT, &erJb2)
+var sl5sS = f("SseConnectId", &ivXjB, nil, &t147, ks, &el5sS)
+var sbkGX = s(&ibkGX, &mbkGX, nil, kT, &ebkGX)
+var s0nx4 = f("SseConnect", &iF639, &mF639, nil, kT, &e0nx4)
+var scVWK = s(&icVWK, &mcVWK, nil, kT, &ecVWK)
+var sMzxC = f("SseConnectId", &ivXjB, nil, &t147, ks, &eMzxC)
+var sjLuL = f("RegionName", &iIvSI, nil, nil, ks, &ejLuL)
+var sFt4C = f("MaxResults", &iXYwW, nil, nil, ki, &eFt4C)
+var skd4D = f("NextToken", &iEW8R, nil, nil, ks, &ekd4D)
+var sAyUg = f("DestinationFilters", &irBsw, &mrBsw, nil, kM, &eAyUg)
+var sRay0 = f("ExactCidrMatches", &ipyYd, &mpyYd, nil, kL, &eRay0)
+var s6E4C = s(&i6E4C, &m6E4C, nil, kT, &e6E4C)
+var s5m56 = f("Routes", &iOyuC, &mOyuC, nil, kL, &e5m56)
+var sNofm = f("NextToken", &iEW8R, nil, nil, ks, &eNofm)
+var seXL9 = s(&ieXL9, &meXL9, nil, kT, &eeXL9)
+var svfSX = f("SseConnectTransitGatewayAttachmentId", &i3AmD, nil, &t147, ks, &evfSX)
+var sCC0H = s(&iCC0H, &mCC0H, nil, kT, &eCC0H)
+var sGmoA = f("SseConnectTransitGatewayAttachment", &iHvVL, &mHvVL, nil, kT, &eGmoA)
+var sEMQ0 = s(&iEMQ0, &mEMQ0, nil, kT, &eEMQ0)
+var s0yjS = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e0yjS)
+var sjoA4 = f("TransitGatewayConnectPeerArns", &iEmEQ, &mEmEQ, &t171, kL, &ejoA4)
+var sNypG = f("MaxResults", &iXYwW, nil, &t150, ki, &eNypG)
+var syN9h = f("NextToken", &iEW8R, nil, &t151, ks, &eyN9h)
+var sUBbr = s(&iUBbr, &mUBbr, nil, kT, &eUBbr)
+var shwFV = f("TransitGatewayConnectPeerAssociations", &iDhBL, &mDhBL, nil, kL, &ehwFV)
+var sgC2e = f("NextToken", &iEW8R, nil, nil, ks, &egC2e)
+var sTZXF = s(&iTZXF, &mTZXF, nil, kT, &eTZXF)
+var so7df = f("PeeringId", &iO8BG, nil, &t147, ks, &eo7df)
+var s0UAU = s(&i0UAU, &m0UAU, nil, kT, &e0UAU)
+var sKZDc = f("TransitGatewayPeering", &im5S2, &mm5S2, nil, kT, &eKZDc)
+var szi71 = s(&izi71, &mzi71, nil, kT, &ezi71)
+var se4Hc = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ee4Hc)
+var sh853 = f("TransitGatewayArns", &iw8W2, &mw8W2, &t172, kL, &eh853)
+var sYhkt = f("MaxResults", &iXYwW, nil, &t150, ki, &eYhkt)
+var syCKb = f("NextToken", &iEW8R, nil, &t151, ks, &eyCKb)
+var s6OJ0 = s(&i6OJ0, &m6OJ0, nil, kT, &e6OJ0)
+var sSman = f("TransitGatewayRegistrations", &i0EAI, &m0EAI, nil, kL, &eSman)
+var sgdv9 = f("NextToken", &iEW8R, nil, nil, ks, &egdv9)
+var sogFm = s(&iogFm, &mogFm, nil, kT, &eogFm)
+var snURY = f("AttachmentId", &iFeiY, nil, &t147, ks, &enURY)
+var sb6gv = s(&ib6gv, &mb6gv, nil, kT, &eb6gv)
+var sXOWS = f("TransitGatewayRouteTableAttachment", &iW9kk, &mW9kk, nil, kT, &eXOWS)
+var sepyP = s(&iepyP, &mepyP, nil, kT, &eepyP)
+var szQhu = f("AttachmentId", &iFeiY, nil, &t147, ks, &ezQhu)
+var sr1so = s(&ir1so, &mr1so, nil, kT, &er1so)
+var s82Aw = f("VpcAttachment", &i8vii, &m8vii, nil, kT, &e82Aw)
+var s52b0 = s(&i52b0, &m52b0, nil, kT, &e52b0)
+var swp5L = f("CoreNetworkId", &iS6jc, nil, nil, ks, &ewp5L)
+var ssA63 = f("AttachmentId", &iFeiY, nil, nil, ks, &esA63)
+var sTIVr = f("Filters", &iaW3e, &maW3e, nil, kM, &eTIVr)
+var smTHv = f("MaxResults", &iXYwW, nil, nil, ki, &emTHv)
+var syFmY = f("NextToken", &iEW8R, nil, nil, ks, &eyFmY)
+var sbVKO = s(&ibVKO, &mbVKO, nil, kT, &ebVKO)
+var sVZ2z = f("AttachmentNatConfigurations", &ilHz0, &mlHz0, nil, kL, &eVZ2z)
+var s5zxQ = f("NextToken", &iEW8R, nil, nil, ks, &e5zxQ)
+var ssPSR = s(&isPSR, &msPSR, nil, kT, &esPSR)
+var s5RaU = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &e5RaU)
+var sEwnG = f("AttachmentId", &iFeiY, nil, &t173, ks, &eEwnG)
+var s2q1A = f("MaxResults", &iXYwW, nil, &t150, ki, &e2q1A)
+var s2BM1 = f("NextToken", &iEW8R, nil, &t151, ks, &e2BM1)
+var s3XyI = s(&i3XyI, &m3XyI, nil, kT, &e3XyI)
+var sddIF = f("AttachmentRoutingPolicyAssociations", &iJg3K, &mJg3K, nil, kL, &eddIF)
+var sWWIA = f("NextToken", &iEW8R, nil, nil, ks, &eWWIA)
+var sJ5q0 = s(&iJ5q0, &mJ5q0, nil, kT, &eJ5q0)
+var sls9f = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &els9f)
+var sR7xg = f("AttachmentType", &iGcRw, &mGcRw, &t174, ke, &eR7xg)
+var sAITR = f("EdgeLocation", &iIvSI, nil, &t175, ks, &eAITR)
+var shPV7 = f("State", &injBG, &mnjBG, &t176, ke, &ehPV7)
+var seQl0 = f("MaxResults", &iXYwW, nil, &t150, ki, &eeQl0)
+var symox = f("NextToken", &iEW8R, nil, &t151, ks, &eymox)
+var srv6a = s(&irv6a, &mrv6a, nil, kT, &erv6a)
+var sdp7k = f("Attachments", &iyuzD, &myuzD, nil, kL, &edp7k)
+var szJMS = f("NextToken", &iEW8R, nil, nil, ks, &ezJMS)
+var sgp3J = s(&igp3J, &mgp3J, nil, kT, &egp3J)
+var se1Ug = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &ee1Ug)
+var skwKI = f("ConnectAttachmentId", &iFeiY, nil, &t177, ks, &ekwKI)
+var sFxuM = f("MaxResults", &iXYwW, nil, &t150, ki, &eFxuM)
+var sQo7r = f("NextToken", &iEW8R, nil, &t151, ks, &eQo7r)
+var sk6qn = s(&ik6qn, &mk6qn, nil, kT, &ek6qn)
+var sGpeN = f("ConnectPeers", &iEQa2, &mEQa2, nil, kL, &eGpeN)
+var s2iZ7 = f("NextToken", &iEW8R, nil, nil, ks, &e2iZ7)
+var spVeR = s(&ipVeR, &mpVeR, nil, kT, &epVeR)
+var sw81y = f("ContextStoreId", &i5ckR, nil, &t147, ks, &ew81y)
+var snoBn = f("FromVersionId", &ii0MW, nil, &t178, ks, &enoBn)
+var s24yU = f("MaxResults", &iXYwW, nil, &t150, ki, &e24yU)
+var ssI6W = f("NextToken", &iEW8R, nil, &t151, ks, &esI6W)
+var s7Z4D = s(&i7Z4D, &m7Z4D, nil, kT, &e7Z4D)
+var sgTss = f("ContextChanges", &iCjav, &mCjav, nil, kL, &egTss)
+var sYLj5 = f("FromVersionId", &ii0MW, nil, nil, ks, &eYLj5)
+var s4oEB = f("ToVersionId", &ii0MW, nil, nil, ks, &e4oEB)
+var slplN = f("NextToken", &iEW8R, nil, nil, ks, &elplN)
+var sgIfX = s(&igIfX, &mgIfX, nil, kT, &egIfX)
+var sNMsR = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eNMsR)
+var sxNkJ = f("MaxResults", &iXYwW, nil, &t150, ki, &exNkJ)
+var siIpB = f("NextToken", &iEW8R, nil, &t151, ks, &eiIpB)
+var sZxc7 = s(&iZxc7, &mZxc7, nil, kT, &eZxc7)
+var sftqM = f("Contexts", &iGb1m, &mGb1m, nil, kL, &eftqM)
+var szbUP = f("NextToken", &iEW8R, nil, nil, ks, &ezbUP)
+var sBVwB = f("VersionId", &ii0MW, nil, nil, ks, &eBVwB)
+var sJKjb = s(&iJKjb, &mJKjb, nil, kT, &eJKjb)
+var syzDO = f("ContextStoreId", &i5ckR, nil, &t147, ks, &eyzDO)
+var skewc = f("MaxResults", &iXYwW, nil, &t150, ki, &ekewc)
+var scaPe = f("NextToken", &iEW8R, nil, &t151, ks, &ecaPe)
+var sEPzz = s(&iEPzz, &mEPzz, nil, kT, &eEPzz)
+var sBqw4 = f("ContextStoreAssociations", &i568Z, &m568Z, nil, kL, &eBqw4)
+var s0wcA = f("NextToken", &iEW8R, nil, nil, ks, &e0wcA)
+var svD0I = s(&ivD0I, &mvD0I, nil, kT, &evD0I)
+var sVEpf = f("GlobalNetworkId", &iJ9Lt, nil, &t179, ks, &eVEpf)
+var smCY8 = f("MaxResults", &iXYwW, nil, &t150, ki, &emCY8)
+var si5oE = f("NextToken", &iEW8R, nil, &t151, ks, &ei5oE)
+var svs1g = s(&ivs1g, &mvs1g, nil, kT, &evs1g)
+var saRTh = f("ContextStores", &id82Y, &md82Y, nil, kL, &eaRTh)
+var sg5XZ = f("NextToken", &iEW8R, nil, nil, ks, &eg5XZ)
+var syOH3 = s(&iyOH3, &myOH3, nil, kT, &eyOH3)
+var sjciH = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &ejciH)
+var sYmsP = f("EdgeLocation", &iIvSI, nil, nil, ks, &eYmsP)
+var sJNlQ = f("SegmentName", &ii0MW, nil, nil, ks, &eJNlQ)
+var sWF4v = f("NetworkFunctionGroupName", &ii0MW, nil, nil, ks, &eWF4v)
+var sptTV = f("PolicyVersionId", &iaffA, nil, nil, ki, &eptTV)
+var six7G = f("ExactCidrMatches", &iaQcy, &maQcy, nil, kL, &eix7G)
+var skjCD = f("LongestPrefixMatches", &iaQcy, &maQcy, nil, kL, &ekjCD)
+var sPMnW = f("SubnetOfMatches", &iaQcy, &maQcy, nil, kL, &ePMnW)
+var s4c0g = f("SupernetOfMatches", &iaQcy, &maQcy, nil, kL, &e4c0g)
+var sJHFi = f("PrefixListIds", &iaQcy, &maQcy, nil, kL, &eJHFi)
+var sh8hg = f("States", &iYBOr, &mYBOr, nil, kL, &eh8hg)
+var slpCu = f("Types", &i2m6s, &m2m6s, nil, kL, &elpCu)
+var sNcjR = f("DestinationFilters", &ihN0L, &mhN0L, nil, kM, &eNcjR)
+var slCSN = f("DryRunChangeStates", &ivFwP, &mvFwP, nil, kL, &elCSN)
+var sXaLz = f("IsOverlappingRoute", &iQ92R, nil, nil, kz, &eXaLz)
+var spKHS = f("MaxResults", &iXYwW, nil, &t150, ki, &epKHS)
+var sgI0P = f("NextToken", &iEW8R, nil, &t151, ks, &egI0P)
+var sXtP0 = s(&iXtP0, &mXtP0, nil, kT, &eXtP0)
+var sfZoI = f("NetworkRoutes", &iruep, &mruep, nil, kL, &efZoI)
+var s8OpE = f("NextToken", &iEW8R, nil, nil, ks, &e8OpE)
+var syGBy = s(&iyGBy, &myGBy, nil, kT, &eyGBy)
+var sIZuR = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eIZuR)
+var sLhSu = f("MaxResults", &iXYwW, nil, &t150, ki, &eLhSu)
+var sZlFc = f("NextToken", &iEW8R, nil, &t151, ks, &eZlFc)
+var sqjkI = s(&iqjkI, &mqjkI, nil, kT, &eqjkI)
+var sGdXJ = f("CoreNetworkPolicyVersions", &isaRQ, &msaRQ, nil, kL, &eGdXJ)
+var s5uch = f("NextToken", &iEW8R, nil, nil, ks, &e5uch)
+var sVbgg = s(&iVbgg, &mVbgg, nil, kT, &eVbgg)
+var shGls = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &ehGls)
+var sBkFI = f("PrefixListArn", &iephE, nil, &t180, ks, &eBkFI)
+var skxlZ = f("MaxResults", &iXYwW, nil, &t150, ki, &ekxlZ)
+var smQvv = f("NextToken", &iEW8R, nil, &t151, ks, &emQvv)
+var s941i = s(&i941i, &m941i, nil, kT, &e941i)
+var sQyOk = f("PrefixListAssociations", &iQG77, &mQG77, nil, kL, &eQyOk)
+var shhCI = f("NextToken", &iEW8R, nil, nil, ks, &ehhCI)
+var sy2MI = s(&iy2MI, &my2MI, nil, kT, &ey2MI)
+var s2sGn = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &e2sGn)
+var sC28P = f("SegmentName", &ii0MW, nil, nil, ks, &eC28P)
+var sO7aF = f("EdgeLocation", &iIvSI, nil, nil, ks, &eO7aF)
+var sjsuZ = f("NextHopFilters", &iaW3e, &maW3e, nil, kM, &ejsuZ)
+var s1Zty = f("ExactPrefixMatches", &iTUxk, &mTUxk, nil, kL, &e1Zty)
+var sYSMB = f("LongestPrefixMatches", &iTUxk, &mTUxk, nil, kL, &eYSMB)
+var sDGZj = f("SubnetOfMatches", &iTUxk, &mTUxk, nil, kL, &eDGZj)
+var scAtF = f("SupernetOfMatches", &iTUxk, &mTUxk, nil, kL, &ecAtF)
+var sbIE7 = f("LocalPreferenceMatches", &iTUxk, &mTUxk, nil, kL, &ebIE7)
+var seUp0 = f("ExactAsPathMatches", &iTUxk, &mTUxk, nil, kL, &eeUp0)
+var s60Q8 = f("MedMatches", &iTUxk, &mTUxk, nil, kL, &e60Q8)
+var sKt8Y = f("CommunityMatches", &iTUxk, &mTUxk, nil, kL, &eKt8Y)
+var sMUQd = f("MaxResults", &iXYwW, nil, &t150, ki, &eMUQd)
+var sCPB7 = f("NextToken", &iEW8R, nil, &t151, ks, &eCPB7)
+var sK0tr = s(&iK0tr, &mK0tr, nil, kT, &eK0tr)
+var szVTv = f("CoreNetworkRoutingInformation", &iaQbW, &maQbW, nil, kL, &ezVTv)
+var sg4ln = f("NextToken", &iEW8R, nil, nil, ks, &eg4ln)
+var stlgF = s(&itlgF, &mtlgF, nil, kT, &etlgF)
+var sFLTV = f("MaxResults", &iXYwW, nil, &t150, ki, &eFLTV)
+var sSzi6 = f("NextToken", &iEW8R, nil, &t151, ks, &eSzi6)
+var s2Z8s = s(&i2Z8s, &m2Z8s, nil, kT, &e2Z8s)
+var sxenP = f("CoreNetworks", &ilWPA, &mlWPA, nil, kL, &exenP)
+var sVKMI = f("NextToken", &iEW8R, nil, nil, ks, &eVKMI)
+var s6o8U = s(&i6o8U, &m6o8U, nil, kT, &e6o8U)
+var sGKMR = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &eGKMR)
+var skDyP = f("Principals", &iMVkL, &mMVkL, &t181, kL, &ekDyP)
+var sT2Su = f("MaxResults", &iXYwW, nil, &t150, ki, &eT2Su)
+var sYo8H = f("NextToken", &iEW8R, nil, &t151, ks, &eYo8H)
+var sKOIh = s(&iKOIh, &mKOIh, nil, kT, &eKOIh)
+var szLKB = f("NetworkScopePrincipals", &inrkg, &mnrkg, nil, kL, &ezLKB)
+var sKgZr = f("NextToken", &iEW8R, nil, nil, ks, &eKgZr)
+var sMZjo = s(&iMZjo, &mMZjo, nil, kT, &eMZjo)
+var su54Z = f("MaxResults", &iXYwW, nil, &t150, ki, &eu54Z)
+var sL473 = f("NextToken", &iEW8R, nil, &t151, ks, &eL473)
+var s9zdE = s(&i9zdE, &m9zdE, nil, kT, &e9zdE)
+var sVzRm = f("NetworkScopes", &iEfj3, &mEfj3, nil, kL, &eVzRm)
+var sry9z = f("NextToken", &iEW8R, nil, nil, ks, &ery9z)
+var s2HMi = s(&i2HMi, &m2HMi, nil, kT, &e2HMi)
+var shqZg = f("MaxResults", &iXYwW, nil, &t150, ki, &ehqZg)
+var sjgIK = f("NextToken", &iEW8R, nil, &t151, ks, &ejgIK)
+var s2QXv = s(&i2QXv, &m2QXv, nil, kT, &e2QXv)
+var sdPTv = f("OrganizationStatus", &i4Gqi, &m4Gqi, nil, kT, &edPTv)
+var sRuc5 = f("NextToken", &iEW8R, nil, nil, ks, &eRuc5)
+var saXMz = s(&iaXMz, &maXMz, nil, kT, &eaXMz)
+var s9Dsm = f("CoreNetworkId", &iS6jc, nil, &t165, ks, &e9Dsm)
+var s5bbQ = f("PeeringType", &il6MT, &ml6MT, &t182, ke, &e5bbQ)
+var sENng = f("EdgeLocation", &iIvSI, nil, &t175, ks, &eENng)
+var sjWqT = f("State", &igwkr, &mgwkr, &t176, ke, &ejWqT)
+var sehUG = f("MaxResults", &iXYwW, nil, &t150, ki, &eehUG)
+var sUsMv = f("NextToken", &iEW8R, nil, &t151, ks, &eUsMv)
+var sOEFF = s(&iOEFF, &mOEFF, nil, kT, &eOEFF)
+var sZOHo = f("Peerings", &iMAqS, &mMAqS, nil, kL, &eZOHo)
+var shoBK = f("NextToken", &iEW8R, nil, nil, ks, &ehoBK)
+var srgD5 = s(&irgD5, &mrgD5, nil, kT, &ergD5)
+var shyUz = f("MaxResults", &iXYwW, nil, &t150, ki, &ehyUz)
+var siQe4 = f("NextToken", &iEW8R, nil, &t151, ks, &eiQe4)
+var sg5qz = s(&ig5qz, &mg5qz, nil, kT, &eg5qz)
+var sWmhM = f("SseConnects", &iiG3Y, &miG3Y, nil, kL, &eWmhM)
+var suzfh = f("NextToken", &iEW8R, nil, nil, ks, &euzfh)
+var si6Fu = s(&ii6Fu, &mi6Fu, nil, kT, &ei6Fu)
+var sJhSc = f("SseConnectId", &ivXjB, nil, &t183, ks, &eJhSc)
+var sBbcL = f("MaxResults", &iXYwW, nil, &t150, ki, &eBbcL)
+var sjwGI = f("NextToken", &iEW8R, nil, &t151, ks, &ejwGI)
+var slwwa = s(&ilwwa, &mlwwa, nil, kT, &elwwa)
+var stdyH = f("SseConnectTransitGatewayAttachments", &ij6dc, &mj6dc, nil, kL, &etdyH)
+var snIPu = f("NextToken", &iEW8R, nil, nil, ks, &enIPu)
+var s3DMv = s(&i3DMv, &m3DMv, nil, kT, &e3DMv)
+var sDk4e = f("SseVendor", &iEjwj, nil, &t184, ks, &eDk4e)
+var suntw = f("MaxResults", &iXYwW, nil, &t150, ki, &euntw)
+var sTobt = f("NextToken", &iEW8R, nil, &t151, ks, &eTobt)
+var sCIe1 = s(&iCIe1, &mCIe1, nil, kT, &eCIe1)
+var sdksI = f("Regions", &iExUz, &mExUz, nil, kL, &edksI)
+var sajxR = f("NextToken", &iEW8R, nil, nil, ks, &eajxR)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iL3Ec, nil, &t185, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sWdUJ = f("TagList", &ivT8A, &mvT8A, nil, kL, &eWdUJ)
+var sR1mP = s(&iR1mP, &mR1mP, nil, kT, &eR1mP)
+var sOGXW = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eOGXW)
+var stpHT = f("AttachmentId", &iFeiY, nil, nil, ks, &etpHT)
+var syOU4 = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &eyOU4)
+var sKfyk = f("ClientToken", &iMQq9, nil, nil, ks, &eKfyk)
+var so2Rj = s(&io2Rj, &mo2Rj, nil, kT, &eo2Rj)
+var s53QU = f("CoreNetworkId", &iS6jc, nil, nil, ks, &e53QU)
+var sHTn2 = f("AttachmentId", &iFeiY, nil, nil, ks, &eHTn2)
+var swQIj = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &ewQIj)
+var su1is = s(&iu1is, &mu1is, nil, kT, &eu1is)
+var sLmoJ = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eLmoJ)
+var sZ57g = f("PolicyDocument", &iJGP4, nil, &t135, ks, &eZ57g)
+var s8XHz = f("Description", &ii0MW, nil, nil, ks, &e8XHz)
+var sgkfw = f("LatestVersionId", &iaffA, nil, nil, ki, &egkfw)
+var s2t4K = f("ClientToken", &iMQq9, nil, nil, ks, &e2t4K)
+var soTEm = s(&ioTEm, &moTEm, nil, kT, &eoTEm)
+var sj48V = f("CoreNetworkPolicy", &iipIn, &mipIn, nil, kT, &ej48V)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sGTMM = f("PolicyDocument", &iEZVz, nil, &t135, ks, &eGTMM)
+var sInC0 = f("ResourceArn", &iL3Ec, nil, &t147, ks, &eInC0)
+var sV188 = s(&iV188, nil, nil, kT, &eV188)
+var sOzEk = s(&iOzEk, &mOzEk, nil, kT, &eOzEk)
+var sphri = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ephri)
+var sF5R0 = f("TransitGatewayArn", &ii8fq, nil, nil, ks, &eF5R0)
+var svAq0 = s(&ivAq0, &mvAq0, nil, kT, &evAq0)
+var s42mp = f("TransitGatewayRegistration", &idHfd, &mdHfd, nil, kT, &e42mp)
+var sHAFc = s(&iHAFc, &mHAFc, nil, kT, &eHAFc)
+var sjjrF = f("AttachmentId", &iFeiY, nil, &t147, ks, &ejjrF)
+var s2q6H = s(&i2q6H, &m2q6H, nil, kT, &e2q6H)
+var snJ2a = f("Attachment", &iZZRW, &mZZRW, nil, kT, &enJ2a)
+var sde0n = s(&ide0n, &mde0n, nil, kT, &ede0n)
+var sDXpf = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eDXpf)
+var s2uvz = f("AttachmentId", &iFeiY, nil, &t147, ks, &e2uvz)
+var s7Is9 = s(&i7Is9, &m7Is9, nil, kT, &e7Is9)
+var sZUV1 = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eZUV1)
+var s1ecO = f("AttachmentId", &iFeiY, nil, nil, ks, &e1ecO)
+var sjs39 = f("RoutingPolicyLabel", &ii0MW, nil, nil, ks, &ejs39)
+var sB543 = s(&iB543, &mB543, nil, kT, &eB543)
+var sHgBz = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eHgBz)
+var smesN = f("PolicyVersionId", &iaffA, nil, &t147, ki, &emesN)
+var soQa8 = s(&ioQa8, &moQa8, nil, kT, &eoQa8)
+var s99Sm = f("CoreNetworkPolicy", &iipIn, &mipIn, nil, kT, &e99Sm)
+var sj7wu = s(&ij7wu, &mj7wu, nil, kT, &ej7wu)
+var spdH2 = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &epdH2)
+var sVPd5 = f("PolicyVersionId", &iaffA, nil, &t147, ki, &eVPd5)
+var sYFjM = f("ClientToken", &iMQq9, nil, nil, ks, &eYFjM)
+var sHC9S = s(&iHC9S, &mHC9S, nil, kT, &eHC9S)
+var saREB = f("CoreNetworkId", &iS6jc, nil, nil, ks, &eaREB)
+var sRFwo = f("PolicyVersionId", &iaffA, nil, nil, ki, &eRFwo)
+var swgOP = f("DryRunState", &igt5A, &mgt5A, nil, ke, &ewgOP)
+var s0hSW = s(&i0hSW, &m0hSW, nil, kT, &e0hSW)
+var sAE78 = f("Action", &imxr0, nil, nil, ks, &eAE78)
+var s8VK0 = s(&i8VK0, &m8VK0, nil, kT, &e8VK0)
+var ssdCQ = f("OrganizationStatus", &i4Gqi, &m4Gqi, nil, kT, &esdCQ)
+var s6JmU = s(&i6JmU, &m6JmU, nil, kT, &e6JmU)
+var shJO7 = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &ehJO7)
+var sszmn = f("Source", &iU3ZH, &mU3ZH, nil, kT, &eszmn)
+var sqEjk = f("Destination", &iU3ZH, &mU3ZH, nil, kT, &eqEjk)
+var sLrxR = f("IncludeReturnPath", &iQ92R, nil, nil, kz, &eLrxR)
+var sCSJN = f("UseMiddleboxes", &iQ92R, nil, nil, kz, &eCSJN)
+var seWND = s(&ieWND, &meWND, nil, kT, &eeWND)
+var s3KeG = f("RouteAnalysis", &iUhtL, &mUhtL, nil, kT, &e3KeG)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iL3Ec, nil, &t185, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iL3Ec, nil, &t185, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t186, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sIIom = s(&iIIom, &mIIom, nil, kT, &eIIom)
+var skIp3 = f("AttachmentId", &iFeiY, nil, &t147, ks, &ekIp3)
+var s0SER = f("NatGatewaySupport", &ifSQo, &mfSQo, nil, ke, &e0SER)
+var s8Eu9 = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &e8Eu9)
+var sto30 = f("NatGatewayRules", &iECjg, &mECjg, nil, kL, &eto30)
+var sigvJ = f("ClientToken", &iMQq9, nil, nil, ks, &eigvJ)
+var s31sm = s(&i31sm, &m31sm, nil, kT, &e31sm)
+var szsGJ = f("AttachmentId", &iFeiY, nil, nil, ks, &ezsGJ)
+var slht6 = f("NatGatewaySupport", &idmmw, &mdmmw, nil, ke, &elht6)
+var sS6kn = f("NatSystemRouteSupport", &iz1xU, nil, nil, kz, &eS6kn)
+var swWlc = f("NatGatewayRules", &iFivo, &mFivo, nil, kL, &ewWlc)
+var s2upC = s(&i2upC, &m2upC, nil, kT, &e2upC)
+var s4J5D = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e4J5D)
+var smrOE = f("ConnectionId", &iNIDC, nil, &t147, ks, &emrOE)
+var sXBGR = f("LinkId", &iVlGX, nil, nil, ks, &eXBGR)
+var sVV1j = f("ConnectedLinkId", &iVlGX, nil, nil, ks, &eVV1j)
+var sr1f0 = f("Description", &ii0MW, nil, nil, ks, &er1f0)
+var spM0v = s(&ipM0v, &mpM0v, nil, kT, &epM0v)
+var sbYow = f("Connection", &ijTBm, &mjTBm, nil, kT, &ebYow)
+var s3OAV = s(&i3OAV, &m3OAV, nil, kT, &e3OAV)
+var sgcps = f("ContextStoreId", &i5ckR, nil, &t147, ks, &egcps)
+var snYni = f("Description", &ii0MW, nil, nil, ks, &enYni)
+var stOXm = s(&itOXm, &mtOXm, nil, kT, &etOXm)
+var s7e92 = f("ContextStore", &iqPP1, &mqPP1, nil, kT, &e7e92)
+var sgtKz = s(&igtKz, &mgtKz, nil, kT, &egtKz)
+var sqCrS = f("CoreNetworkId", &iS6jc, nil, &t147, ks, &eqCrS)
+var snHZv = f("Description", &ii0MW, nil, nil, ks, &enHZv)
+var sAzgY = s(&iAzgY, &mAzgY, nil, kT, &eAzgY)
+var sLM8R = f("CoreNetwork", &i3J3L, &m3J3L, nil, kT, &eLM8R)
+var sDdAv = s(&iDdAv, &mDdAv, nil, kT, &eDdAv)
+var stTRD = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &etTRD)
+var sCFtr = f("DeviceId", &izueZ, nil, &t147, ks, &eCFtr)
+var sIF2t = f("AWSLocation", &iXBKe, &mXBKe, nil, kT, &eIF2t)
+var sX2SR = f("Description", &ii0MW, nil, nil, ks, &eX2SR)
+var sCVt0 = f("Type", &ii0MW, nil, nil, ks, &eCVt0)
+var sqCLR = f("Vendor", &ii0MW, nil, nil, ks, &eqCLR)
+var sgklM = f("Model", &ii0MW, nil, nil, ks, &egklM)
+var sN9Ue = f("SerialNumber", &ii0MW, nil, nil, ks, &eN9Ue)
+var siZcm = f("Location", &isUYP, &msUYP, &t137, kT, &eiZcm)
+var s8K64 = f("SiteId", &ixdGU, nil, nil, ks, &e8K64)
+var sR4W1 = s(&iR4W1, &mR4W1, nil, kT, &eR4W1)
+var smfzE = f("Device", &iESkr, &mESkr, nil, kT, &emfzE)
+var sQRkO = s(&iQRkO, &mQRkO, nil, kT, &eQRkO)
+var svZAD = f("AttachmentId", &iFeiY, nil, &t147, ks, &evZAD)
+var sIbvU = f("EdgeLocations", &iExUz, &mExUz, nil, kL, &eIbvU)
+var sftjG = s(&iftjG, &mftjG, nil, kT, &eftjG)
+var sqHON = f("DirectConnectGatewayAttachment", &iPGSR, &mPGSR, nil, kT, &eqHON)
+var sGIGf = s(&iGIGf, &mGIGf, nil, kT, &eGIGf)
+var sR6ur = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eR6ur)
+var sEAro = f("Description", &ii0MW, nil, nil, ks, &eEAro)
+var svehk = s(&ivehk, &mvehk, nil, kT, &evehk)
+var sLJSw = f("GlobalNetwork", &iIKvK, &mIKvK, nil, kT, &eLJSw)
+var sEltk = s(&iEltk, &mEltk, nil, kT, &eEltk)
+var stSXF = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &etSXF)
+var sxNaB = f("LinkId", &iVlGX, nil, &t147, ks, &exNaB)
+var sB3T0 = f("Description", &ii0MW, nil, nil, ks, &eB3T0)
+var sRLuc = f("Type", &ii0MW, nil, nil, ks, &eRLuc)
+var sOB2f = f("Bandwidth", &iUphL, &mUphL, nil, kT, &eOB2f)
+var sDQTK = f("Provider", &ii0MW, nil, nil, ks, &eDQTK)
+var scMUe = s(&icMUe, &mcMUe, nil, kT, &ecMUe)
+var slFXq = f("Link", &iYChP, &mYChP, nil, kT, &elFXq)
+var sZv8A = s(&iZv8A, &mZv8A, nil, kT, &eZv8A)
+var s2I1P = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &e2I1P)
+var s4lCc = f("ResourceArn", &iL3Ec, nil, &t147, ks, &e4lCc)
+var sUAir = f("Metadata", &i2rer, &m2rer, nil, kM, &eUAir)
+var sDLdI = s(&iDLdI, &mDLdI, nil, kT, &eDLdI)
+var sga2r = f("ResourceArn", &iL3Ec, nil, nil, ks, &ega2r)
+var sPnzg = f("Metadata", &i2rer, &m2rer, nil, kM, &ePnzg)
+var sP11v = s(&iP11v, &mP11v, nil, kT, &eP11v)
+var suE4I = f("NetworkScopeId", &i1gdt, nil, &t147, ks, &euE4I)
+var shEAJ = f("Name", &iSKtp, nil, nil, ks, &ehEAJ)
+var s4xzP = f("NetworkScopeRegions", &iRk3m, &mRk3m, nil, kL, &e4xzP)
+var sUIQK = s(&iUIQK, &mUIQK, nil, kT, &eUIQK)
+var sE8sb = f("NetworkScope", &iVe3O, &mVe3O, nil, kT, &eE8sb)
+var sntVA = s(&intVA, &mntVA, nil, kT, &entVA)
+var seMLd = f("GlobalNetworkId", &iJ9Lt, nil, &t147, ks, &eeMLd)
+var s36EO = f("SiteId", &ixdGU, nil, &t147, ks, &e36EO)
+var s7SDL = f("Description", &ii0MW, nil, nil, ks, &e7SDL)
+var spLmL = f("Location", &isUYP, &msUYP, &t137, kT, &epLmL)
+var slI60 = s(&ilI60, &mlI60, nil, kT, &elI60)
+var sSscB = f("Site", &iDY1t, &mDY1t, nil, kT, &eSscB)
+var sVPFX = s(&iVPFX, &mVPFX, nil, kT, &eVPFX)
+var sZHWK = f("SseConnectId", &ivXjB, nil, &t147, ks, &eZHWK)
+var sd2Px = f("SseRegions", &iwjdQ, &mwjdQ, nil, kL, &ed2Px)
+var sPAav = f("Description", &ii0MW, nil, nil, ks, &ePAav)
+var sMnkF = f("DryRun", &iQ92R, nil, nil, kz, &eMnkF)
+var s7Bza = s(&i7Bza, &m7Bza, nil, kT, &e7Bza)
+var svCJh = f("SseConnect", &iF639, &mF639, nil, kT, &evCJh)
+var sCIqM = s(&iCIqM, &mCIqM, nil, kT, &eCIqM)
+var sodFh = f("AttachmentId", &iFeiY, nil, &t147, ks, &eodFh)
+var szrEK = f("AddSubnetArns", &ib1es, &mb1es, nil, kL, &ezrEK)
+var sCLRJ = f("RemoveSubnetArns", &ib1es, &mb1es, nil, kL, &eCLRJ)
+var smRDG = f("Options", &iOAgL, &mOAgL, nil, kT, &emRDG)
+var sCXTe = s(&iCXTe, &mCXTe, nil, kT, &eCXTe)
+var sOMP4 = f("VpcAttachment", &i8vii, &m8vii, nil, kT, &eOMP4)
+
+var AcceptAttachment = &s7Yy5
+
+var AssociateConnectPeer = &sMrjw
+
+var AssociateContextStore = &saaDR
+
+var AssociateCustomerGateway = &sZcCh
+
+var AssociateLink = &sDeFz
+
+var AssociateNetworkScopePrincipal = &shhcb
+
+var AssociateTransitGatewayConnectPeer = &srQhA
+
+var CreateConnectAttachment = &sN4fD
+
+var CreateConnection = &s0Ivg
+
+var CreateConnectPeer = &sNvOU
+
+var CreateContextStore = &sDhTN
+
+var CreateCoreNetwork = &s0QvT
+
+var CreateCoreNetworkPrefixListAssociation = &sIEmN
+
+var CreateDevice = &spRtx
+
+var CreateDirectConnectGatewayAttachment = &smsvm
+
+var CreateGlobalNetwork = &sRb7m
+
+var CreateLink = &sB0Y0
+
+var CreateNetworkScope = &sXeDA
+
+var CreateSite = &s7TPM
+
+var CreateSiteToSiteVpnAttachment = &suzTw
+
+var CreateSseConnect = &sHRi3
+
+var CreateSseConnectAttachment = &sHLWW
+
+var CreateSseConnectTransitGatewayAttachment = &sqGOo
+
+var CreateTransitGatewayPeering = &svRlk
+
+var CreateTransitGatewayRouteTableAttachment = &s9EQ2
+
+var CreateVpcAttachment = &sp6o6
+
+var DeleteAttachment = &sGNsk
+
+var DeleteConnection = &sgA3c
+
+var DeleteConnectPeer = &scroQ
+
+var DeleteContextStore = &sQNz6
+
+var DeleteCoreNetwork = &swj7B
+
+var DeleteCoreNetworkPolicyVersion = &sq36S
+
+var DeleteCoreNetworkPrefixListAssociation = &sCPCA
+
+var DeleteDevice = &srUoi
+
+var DeleteGlobalNetwork = &sPraY
+
+var DeleteLink = &sVsjG
+
+var DeleteNetworkScope = &sngrJ
+
+var DeletePeering = &sPRGY
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteSite = &sv3VW
+
+var DeleteSseConnect = &scrN8
+
+var DeleteSseConnectTransitGatewayAttachment = &sJG5J
+
+var DeregisterTransitGateway = &sIYCZ
+
+var DescribeGlobalNetworks = &sGHyx
+
+var DisassociateConnectPeer = &sp21S
+
+var DisassociateContextStore = &s1Yzn
+
+var DisassociateCustomerGateway = &s86qs
+
+var DisassociateLink = &syQBu
+
+var DisassociateNetworkScopePrincipal = &sVsIL
+
+var DisassociateTransitGatewayConnectPeer = &sb3FW
+
+var ExecuteCoreNetworkChangeSet = &sPZdP
+
+var GetConnectAttachment = &smfJM
+
+var GetConnections = &sdNH6
+
+var GetConnectPeer = &shTtn
+
+var GetConnectPeerAssociations = &sdjIO
+
+var GetContextStore = &sVSad
+
+var GetContextStoreAssociation = &stFl4
+
+var GetContextVersion = &sXAOW
+
+var GetCoreNetwork = &sso54
+
+var GetCoreNetworkChangeEvents = &skts9
+
+var GetCoreNetworkChangeSet = &sApvL
+
+var GetCoreNetworkPolicy = &sdpOt
+
+var GetCustomerGatewayAssociations = &skRjM
+
+var GetDevices = &s9GkQ
+
+var GetDirectConnectGatewayAttachment = &sGhiF
+
+var GetLinkAssociations = &sj9ZE
+
+var GetLinks = &st5KU
+
+var GetNetworkResourceCounts = &sWk7s
+
+var GetNetworkResourceRelationships = &s45NJ
+
+var GetNetworkResources = &svlM8
+
+var GetNetworkRoutes = &sWR3Y
+
+var GetNetworkScope = &slM2m
+
+var GetNetworkTelemetry = &sOSvF
+
+var GetResourcePolicy = &sbnaL
+
+var GetRouteAnalysis = &sfzPP
+
+var GetSites = &s1ql7
+
+var GetSiteToSiteVpnAttachment = &s30GQ
+
+var GetSseConnect = &sw2WV
+
+var GetSseConnectAttachment = &s7gFO
+
+var GetSseConnectRoutes = &suHWa
+
+var GetSseConnectTransitGatewayAttachment = &s5CJw
+
+var GetTransitGatewayConnectPeerAssociations = &sR1Wo
+
+var GetTransitGatewayPeering = &sKAc1
+
+var GetTransitGatewayRegistrations = &sJXRu
+
+var GetTransitGatewayRouteTableAttachment = &sSHAP
+
+var GetVpcAttachment = &sVxx5
+
+var ListAttachmentNatConfigurations = &snfDL
+
+var ListAttachmentRoutingPolicyAssociations = &s4QMI
+
+var ListAttachments = &sEfvl
+
+var ListConnectPeers = &s9UFY
+
+var ListContextChanges = &sNTPf
+
+var ListContexts = &s8rCN
+
+var ListContextStoreAssociations = &svq1r
+
+var ListContextStores = &sPxsw
+
+var ListCoreNetworkDryRunRoutes = &sdoHW
+
+var ListCoreNetworkPolicyVersions = &sWxHJ
+
+var ListCoreNetworkPrefixListAssociations = &sTY1S
+
+var ListCoreNetworkRoutingInformation = &s7icq
+
+var ListCoreNetworks = &sYMtV
+
+var ListNetworkScopePrincipals = &sGZMH
+
+var ListNetworkScopes = &s544x
+
+var ListOrganizationServiceAccessStatus = &stT84
+
+var ListPeerings = &sPcCb
+
+var ListSseConnects = &smEsA
+
+var ListSseConnectTransitGatewayAttachments = &sqDUG
+
+var ListSSERegions = &sm6Ph
+
+var ListTagsForResource = &sM9Sf
+
+var PutAttachmentRoutingPolicyLabel = &sKjTw
+
+var PutCoreNetworkPolicy = &sDnCp
+
+var PutResourcePolicy = &soTjO
+
+var RegisterTransitGateway = &sfD5U
+
+var RejectAttachment = &soePg
+
+var RemoveAttachmentRoutingPolicyLabel = &s79R6
+
+var RestoreCoreNetworkPolicyVersion = &sTB9l
+
+var StartCoreNetworkPolicyDryRun = &sS9oL
+
+var StartOrganizationServiceAccessUpdate = &syxdi
+
+var StartRouteAnalysis = &smcEZ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAttachmentNatConfiguration = &s6CWz
+
+var UpdateConnection = &s6a4q
+
+var UpdateContextStore = &sguCk
+
+var UpdateCoreNetwork = &s8YJ1
+
+var UpdateDevice = &sf0p5
+
+var UpdateDirectConnectGatewayAttachment = &sjXIV
+
+var UpdateGlobalNetwork = &s9Hp0
+
+var UpdateLink = &sEDoQ
+
+var UpdateNetworkResourceMetadata = &suILj
+
+var UpdateNetworkScope = &sjr2K
+
+var UpdateSite = &slsKr
+
+var UpdateSseConnect = &sYFK2
+
+var UpdateVpcAttachment = &sj57a
+
+var _NetworkManager = &sGNuJ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_ReasonCode = &skfoH
+
+var _AccountId = &sB6R6
+
+var AccountStatus = &syHvt
+var AccountStatus_AccountId = &sDaN1
+var AccountStatus_SLRDeploymentStatus = &slPNN
+
+var _AccountStatusList = &sc4nE
+var _AccountStatusList_member = &scolg
+
+var _Action = &smxr0
+
+var Attachment = &sZZRW
+var Attachment_CoreNetworkId = &st2Ev
+var Attachment_CoreNetworkArn = &spnzu
+var Attachment_AttachmentId = &stYcb
+var Attachment_OwnerAccountId = &sqlk6
+var Attachment_AttachmentType = &spMNW
+var Attachment_State = &srPKm
+var Attachment_EdgeLocation = &s9wQh
+var Attachment_EdgeLocations = &ss8yH
+var Attachment_ResourceArn = &sWWcW
+var Attachment_AttachmentPolicyRuleNumber = &s58Gq
+var Attachment_SegmentName = &sBgmP
+var Attachment_NetworkFunctionGroupName = &sfOpB
+var Attachment_NatGatewaySupport = &sxY7y
+var Attachment_NatSystemRouteSupport = &s4tMe
+var Attachment_Tags = &s2bU1
+var Attachment_ProposedSegmentChange = &skZns
+var Attachment_ProposedNetworkFunctionGroupChange = &s5C1w
+var Attachment_CreatedAt = &sUbVU
+var Attachment_UpdatedAt = &sLvhe
+var Attachment_LastModificationErrors = &s1r03
+
+var AttachmentError = &sqX00
+var AttachmentError_Code = &saDE1
+var AttachmentError_Message = &sHEbH
+var AttachmentError_ResourceArn = &sRSgY
+var AttachmentError_RequestId = &sMtAQ
+
+var AttachmentErrorCode = &sy5gF
+var AttachmentErrorCode_VPC_NOT_FOUND = &sDvHC
+var AttachmentErrorCode_SUBNET_NOT_FOUND = &snYAp
+var AttachmentErrorCode_SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE = &szLqn
+var AttachmentErrorCode_SUBNET_NO_FREE_ADDRESSES = &sLJ7F
+var AttachmentErrorCode_SUBNET_UNSUPPORTED_AVAILABILITY_ZONE = &sAZPb
+var AttachmentErrorCode_SUBNET_NO_IPV6_CIDRS = &sVIsd
+var AttachmentErrorCode_SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE = &skYEB
+var AttachmentErrorCode_VPN_CONNECTION_NOT_FOUND = &sPfyL
+var AttachmentErrorCode_MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED = &sfXjc
+var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NOT_FOUND = &sbPez
+var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS = &sdCMM
+var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF = &s9UHf
+var AttachmentErrorCode_VPN_EXISTING_ASSOCIATIONS = &svfru
+var AttachmentErrorCode_VPN_STATIC_ROUTES_NAT_UNSUPPORTED = &sFxJy
+var AttachmentErrorCode_VPC_UNSUPPORTED_FEATURES = &sWOWB
+var AttachmentErrorCode_DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS = &sXF9P
+var AttachmentErrorCode_CREATION_FAILED = &sUYpM
+var AttachmentErrorCode_UPDATE_FAILED = &sZcAi
+var AttachmentErrorCode_DELETION_FAILED = &s2A50
+
+var _AttachmentErrorList = &sd55V
+var _AttachmentErrorList_member = &sXQsj
+
+var _AttachmentId = &sFeiY
+
+var _AttachmentList = &syuzD
+var _AttachmentList_member = &s5dmY
+
+var AttachmentNatConfiguration = &sqaq8
+var AttachmentNatConfiguration_AttachmentId = &sIgQR
+var AttachmentNatConfiguration_NatGatewaySupport = &sq9rp
+var AttachmentNatConfiguration_NatSystemRouteSupport = &sAWcE
+var AttachmentNatConfiguration_NatGatewayRules = &srD49
+
+var _AttachmentNatConfigurationList = &slHz0
+var _AttachmentNatConfigurationList_member = &sY6mu
+
+var _AttachmentRoutingPolicyAssociationsList = &sJg3K
+var _AttachmentRoutingPolicyAssociationsList_member = &spcdl
+
+var AttachmentRoutingPolicyAssociationSummary = &sO5OQ
+var AttachmentRoutingPolicyAssociationSummary_AttachmentId = &sT3TW
+var AttachmentRoutingPolicyAssociationSummary_PendingRoutingPolicies = &srsFP
+var AttachmentRoutingPolicyAssociationSummary_AssociatedRoutingPolicies = &sqaKO
+var AttachmentRoutingPolicyAssociationSummary_RoutingPolicyLabel = &s7wke
+
+var AttachmentState = &snjBG
+var AttachmentState_REJECTED = &szG8K
+var AttachmentState_PENDING_ATTACHMENT_ACCEPTANCE = &spKSI
+var AttachmentState_CREATING = &sEqeU
+var AttachmentState_FAILED = &stauf
+var AttachmentState_AVAILABLE = &siC8J
+var AttachmentState_UPDATING = &sPRkA
+var AttachmentState_PENDING_NETWORK_UPDATE = &s9Sbp
+var AttachmentState_PENDING_TAG_ACCEPTANCE = &scJ02
+var AttachmentState_DELETING = &s9f1C
+
+var AttachmentType = &sGcRw
+var AttachmentType_CONNECT = &sjzv8
+var AttachmentType_SITE_TO_SITE_VPN = &sQI1I
+var AttachmentType_VPC = &sp5YS
+var AttachmentType_DIRECT_CONNECT_GATEWAY = &s4PMm
+var AttachmentType_TRANSIT_GATEWAY_ROUTE_TABLE = &szJAy
+
+var _AWSAccountId = &sGvNC
+
+var AWSLocation = &sXBKe
+var AWSLocation_Zone = &s7SFe
+var AWSLocation_SubnetArn = &struM
+
+var Bandwidth = &sUphL
+var Bandwidth_UploadSpeed = &sHacQ
+var Bandwidth_DownloadSpeed = &sMRlc
+
+var BgpOptions = &sTa7W
+var BgpOptions_PeerAsn = &sMmWK
+
+var _Boolean = &sQ92R
+
+var _BoxedBoolean = &sz1xU
+
+var ChangeAction = &srtCI
+var ChangeAction_ADD = &sSry7
+var ChangeAction_MODIFY = &shT6g
+var ChangeAction_REMOVE = &s5NNF
+
+var ChangeSetState = &seFrm
+var ChangeSetState_PENDING_GENERATION = &sO7O5
+var ChangeSetState_FAILED_GENERATION = &sE3CS
+var ChangeSetState_READY_TO_EXECUTE = &sadDV
+var ChangeSetState_EXECUTING = &scDOg
+var ChangeSetState_EXECUTION_SUCCEEDED = &sGNj1
+var ChangeSetState_OUT_OF_DATE = &s8we7
+
+var ChangeStatus = &so32w
+var ChangeStatus_NOT_STARTED = &sfPNf
+var ChangeStatus_IN_PROGRESS = &sjxyz
+var ChangeStatus_COMPLETE = &sktpf
+var ChangeStatus_FAILED = &s29fE
+
+var ChangeType = &sZe3p
+var ChangeType_CORE_NETWORK_SEGMENT = &sZm20
+var ChangeType_NETWORK_FUNCTION_GROUP = &sXF8L
+var ChangeType_CORE_NETWORK_EDGE = &srLCu
+var ChangeType_ATTACHMENT_MAPPING = &sGuhD
+var ChangeType_ATTACHMENT_ROUTE_PROPAGATION = &sUedO
+var ChangeType_ATTACHMENT_ROUTE_STATIC = &stAQS
+var ChangeType_ROUTING_POLICY = &slYAQ
+var ChangeType_ROUTING_POLICY_SEGMENT_ASSOCIATION = &sRJT9
+var ChangeType_ROUTING_POLICY_EDGE_ASSOCIATION = &s84IB
+var ChangeType_ROUTING_POLICY_ATTACHMENT_ASSOCIATION = &sCF0j
+var ChangeType_CORE_NETWORK_CONFIGURATION = &sX5ij
+var ChangeType_SEGMENTS_CONFIGURATION = &sT0Tb
+var ChangeType_SEGMENT_ACTIONS_CONFIGURATION = &sOCFQ
+var ChangeType_ATTACHMENT_POLICIES_CONFIGURATION = &sOIf0
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var ConnectAttachment = &svzjH
+var ConnectAttachment_Attachment = &sUHuc
+var ConnectAttachment_TransportAttachmentId = &sPUUx
+var ConnectAttachment_Options = &slCE0
+
+var ConnectAttachmentOptions = &sOuGI
+var ConnectAttachmentOptions_Protocol = &saVS1
+
+var Connection = &sjTBm
+var Connection_ConnectionId = &s7xb7
+var Connection_ConnectionArn = &sRpwP
+var Connection_GlobalNetworkId = &sGkJw
+var Connection_DeviceId = &snaaf
+var Connection_ConnectedDeviceId = &sDWsv
+var Connection_LinkId = &sc1nb
+var Connection_ConnectedLinkId = &s6DQE
+var Connection_Description = &sEk6J
+var Connection_CreatedAt = &sKuSZ
+var Connection_State = &s0bhj
+var Connection_Tags = &sf8OH
+
+var _ConnectionArn = &sf4SA
+
+var ConnectionHealth = &sOXbq
+var ConnectionHealth_Type = &stUGv
+var ConnectionHealth_Status = &s0nUE
+var ConnectionHealth_Timestamp = &s3J9p
+
+var _ConnectionId = &sNIDC
+
+var _ConnectionIdList = &sLAN4
+var _ConnectionIdList_member = &sAby1
+
+var _ConnectionList = &si0DV
+var _ConnectionList_member = &sLLSP
+
+var ConnectionState = &sJCVz
+var ConnectionState_pending = &seCHm
+var ConnectionState_available = &sT7BG
+var ConnectionState_deleting = &sFzm7
+var ConnectionState_updating = &sjaQ4
+
+var ConnectionStatus = &sKKyN
+var ConnectionStatus_UP = &s12NJ
+var ConnectionStatus_DOWN = &sYzvJ
+
+var ConnectionType = &saPAp
+var ConnectionType_BGP = &s9abn
+var ConnectionType_IPSEC = &s06ts
+
+var ConnectPeer = &sGIGi
+var ConnectPeer_CoreNetworkId = &sSDmO
+var ConnectPeer_ConnectAttachmentId = &sAfzd
+var ConnectPeer_ConnectPeerId = &s7mLP
+var ConnectPeer_EdgeLocation = &sdcvs
+var ConnectPeer_State = &snMEQ
+var ConnectPeer_CreatedAt = &s2nhN
+var ConnectPeer_Configuration = &sWki0
+var ConnectPeer_Tags = &sPERo
+var ConnectPeer_SubnetArn = &sIz9c
+var ConnectPeer_LastModificationErrors = &sY1zA
+
+var ConnectPeerAssociation = &sIB0v
+var ConnectPeerAssociation_ConnectPeerId = &spIzn
+var ConnectPeerAssociation_GlobalNetworkId = &sE4FH
+var ConnectPeerAssociation_DeviceId = &s7x2K
+var ConnectPeerAssociation_LinkId = &sVzE0
+var ConnectPeerAssociation_State = &seEDh
+
+var _ConnectPeerAssociationList = &s0zfM
+var _ConnectPeerAssociationList_member = &sjpOR
+
+var ConnectPeerAssociationState = &s4poC
+var ConnectPeerAssociationState_pending = &sEp1W
+var ConnectPeerAssociationState_available = &sTMeK
+var ConnectPeerAssociationState_deleting = &sOrv0
+var ConnectPeerAssociationState_deleted = &s3bOb
+
+var ConnectPeerBgpConfiguration = &sCmne
+var ConnectPeerBgpConfiguration_CoreNetworkAsn = &saVei
+var ConnectPeerBgpConfiguration_PeerAsn = &sS2Sc
+var ConnectPeerBgpConfiguration_CoreNetworkAddress = &sSYeT
+var ConnectPeerBgpConfiguration_PeerAddress = &suFpO
+
+var _ConnectPeerBgpConfigurationList = &szWul
+var _ConnectPeerBgpConfigurationList_member = &sfyH9
+
+var ConnectPeerConfiguration = &sO6is
+var ConnectPeerConfiguration_CoreNetworkAddress = &skDKD
+var ConnectPeerConfiguration_PeerAddress = &skLAu
+var ConnectPeerConfiguration_InsideCidrBlocks = &sY2XC
+var ConnectPeerConfiguration_Protocol = &sULm1
+var ConnectPeerConfiguration_BgpConfigurations = &syrVT
+
+var ConnectPeerError = &sTktM
+var ConnectPeerError_Code = &sPnZB
+var ConnectPeerError_Message = &sWCXH
+var ConnectPeerError_ResourceArn = &sY51v
+var ConnectPeerError_RequestId = &sQNcP
+
+var ConnectPeerErrorCode = &sZ8nu
+var ConnectPeerErrorCode_EDGE_LOCATION_NO_FREE_IPS = &s78Wu
+var ConnectPeerErrorCode_EDGE_LOCATION_PEER_DUPLICATE = &siVIZ
+var ConnectPeerErrorCode_SUBNET_NOT_FOUND = &seYeV
+var ConnectPeerErrorCode_IP_OUTSIDE_SUBNET_CIDR_RANGE = &sZ5Cw
+var ConnectPeerErrorCode_INVALID_INSIDE_CIDR_BLOCK = &sB7k1
+var ConnectPeerErrorCode_NO_ASSOCIATED_CIDR_BLOCK = &sGWWO
+var ConnectPeerErrorCode_CREATION_FAILED = &sZ74t
+var ConnectPeerErrorCode_DELETION_FAILED = &sVduq
+
+var _ConnectPeerErrorList = &sDVnv
+var _ConnectPeerErrorList_member = &sWpN4
+
+var _ConnectPeerId = &s6oup
+
+var _ConnectPeerIdList = &slB6x
+var _ConnectPeerIdList_member = &sZoIm
+
+var ConnectPeerState = &sIClv
+var ConnectPeerState_CREATING = &sUZED
+var ConnectPeerState_FAILED = &sMK3D
+var ConnectPeerState_AVAILABLE = &s4klR
+var ConnectPeerState_DELETING = &sUtCQ
+
+var ConnectPeerSummary = &sQIP6
+var ConnectPeerSummary_CoreNetworkId = &siiaM
+var ConnectPeerSummary_ConnectAttachmentId = &sGZl8
+var ConnectPeerSummary_ConnectPeerId = &sAQ3f
+var ConnectPeerSummary_EdgeLocation = &sPghE
+var ConnectPeerSummary_ConnectPeerState = &sdv9Q
+var ConnectPeerSummary_CreatedAt = &sEuKN
+var ConnectPeerSummary_Tags = &srrde
+var ConnectPeerSummary_SubnetArn = &s0Nss
+
+var _ConnectPeerSummaryList = &sEQa2
+var _ConnectPeerSummaryList_member = &sjUHP
+
+var _ConstrainedString = &si0MW
+
+var _ConstrainedStringList = &sTUxk
+var _ConstrainedStringList_member = &sZI3K
+
+var ContextChange = &s8aSP
+var ContextChange_ChangeType = &sH1UY
+var ContextChange_Context = &szuUR
+
+var _ContextChangeList = &sCjav
+var _ContextChangeList_member = &sT21t
+
+var ContextChangeType = &sribb
+var ContextChangeType_ADDED = &sJbct
+var ContextChangeType_REMOVED = &sKVpC
+
+var ContextEntry = &sy9mu
+var ContextEntry_ContextId = &szoAr
+var ContextEntry_ContextType = &sKClW
+var ContextEntry_SegmentType = &s9bm2
+var ContextEntry_PublicId = &sFgJn
+var ContextEntry_Region = &sIMth
+var ContextEntry_AvailabilityZone = &s7pRi
+var ContextEntry_AttachmentType = &sN3ma
+
+var _ContextList = &sGb1m
+var _ContextList_member = &sjZ3Y
+
+var ContextStore = &sqPP1
+var ContextStore_GlobalNetworkId = &sxd5X
+var ContextStore_ContextStoreId = &sZNdE
+var ContextStore_ContextStoreArn = &sO0q7
+var ContextStore_Description = &ssgbz
+var ContextStore_CreatedAt = &sbKfc
+var ContextStore_State = &sFKxb
+var ContextStore_Tags = &sDpjR
+
+var _ContextStoreArn = &skXTU
+
+var ContextStoreAssociation = &sEGSD
+var ContextStoreAssociation_ContextStoreId = &spOlv
+var ContextStoreAssociation_TransitGatewayArn = &si02D
+var ContextStoreAssociation_CreatedAt = &s0fml
+var ContextStoreAssociation_State = &sluFU
+
+var _ContextStoreAssociationList = &s568Z
+var _ContextStoreAssociationList_member = &sE6Fz
+
+var ContextStoreAssociationState = &srpu1
+var ContextStoreAssociationState_ASSOCIATING = &skqQg
+var ContextStoreAssociationState_ASSOCIATED = &s1joT
+var ContextStoreAssociationState_DISASSOCIATING = &sRCsQ
+var ContextStoreAssociationState_FAILED = &s1mrp
+
+var _ContextStoreId = &s5ckR
+
+var _ContextStoreList = &sd82Y
+var _ContextStoreList_member = &svaOr
+
+var ContextStoreState = &sJcaP
+var ContextStoreState_pending = &sNDXM
+var ContextStoreState_available = &s4ts4
+var ContextStoreState_updating = &srtwz
+var ContextStoreState_deleting = &sGOsE
+var ContextStoreState_deleted = &sdt3g
+
+var CoreNetwork = &s3J3L
+var CoreNetwork_GlobalNetworkId = &sV1VQ
+var CoreNetwork_CoreNetworkId = &sIuaj
+var CoreNetwork_CoreNetworkArn = &s8OMm
+var CoreNetwork_Description = &sFQkh
+var CoreNetwork_CreatedAt = &saiNo
+var CoreNetwork_State = &sWDPL
+var CoreNetwork_Segments = &sw5ag
+var CoreNetwork_NetworkFunctionGroups = &snlSP
+var CoreNetwork_Edges = &suAr2
+var CoreNetwork_Tags = &sfgr6
+
+var _CoreNetworkArn = &saaet
+
+var CoreNetworkChange = &sy9Pd
+var CoreNetworkChange_Type = &sEDYe
+var CoreNetworkChange_Action = &s80un
+var CoreNetworkChange_Identifier = &sxRMh
+var CoreNetworkChange_PreviousValues = &sABpI
+var CoreNetworkChange_NewValues = &sgGxU
+var CoreNetworkChange_IdentifierPath = &sxktW
+
+var CoreNetworkChangeEvent = &st5H2
+var CoreNetworkChangeEvent_Type = &sARXk
+var CoreNetworkChangeEvent_Action = &scPIu
+var CoreNetworkChangeEvent_IdentifierPath = &sBE2e
+var CoreNetworkChangeEvent_EventTime = &sHGU1
+var CoreNetworkChangeEvent_Status = &sB2Kf
+var CoreNetworkChangeEvent_Values = &syKpM
+
+var _CoreNetworkChangeEventList = &sGUn0
+var _CoreNetworkChangeEventList_member = &sbAIt
+
+var CoreNetworkChangeEventValues = &sNn6c
+var CoreNetworkChangeEventValues_EdgeLocation = &sVK7d
+var CoreNetworkChangeEventValues_PeerEdgeLocation = &slVa3
+var CoreNetworkChangeEventValues_RoutingPolicyDirection = &sGcAc
+var CoreNetworkChangeEventValues_SegmentName = &sCSMA
+var CoreNetworkChangeEventValues_NetworkFunctionGroupName = &sMuD9
+var CoreNetworkChangeEventValues_AttachmentId = &s7LJN
+var CoreNetworkChangeEventValues_Cidr = &sGv7S
+var CoreNetworkChangeEventValues_RoutingPolicyAssociationDetails = &sISRi
+
+var _CoreNetworkChangeList = &s7a1c
+var _CoreNetworkChangeList_member = &sOATl
+
+var CoreNetworkChangeValues = &sNdMm
+var CoreNetworkChangeValues_SegmentName = &stV7U
+var CoreNetworkChangeValues_NetworkFunctionGroupName = &sWOIg
+var CoreNetworkChangeValues_EdgeLocations = &s9unR
+var CoreNetworkChangeValues_Asn = &swtXw
+var CoreNetworkChangeValues_Cidr = &s5Oc1
+var CoreNetworkChangeValues_DestinationIdentifier = &s9Q7I
+var CoreNetworkChangeValues_InsideCidrBlocks = &sHH5M
+var CoreNetworkChangeValues_SharedSegments = &sbY4X
+var CoreNetworkChangeValues_ServiceInsertionActions = &skn0J
+var CoreNetworkChangeValues_VpnEcmpSupport = &socFE
+var CoreNetworkChangeValues_DnsSupport = &sUh7m
+var CoreNetworkChangeValues_SecurityGroupReferencingSupport = &s1my7
+var CoreNetworkChangeValues_RoutingPolicyDirection = &srozb
+var CoreNetworkChangeValues_RoutingPolicy = &sYj6G
+var CoreNetworkChangeValues_PeerEdgeLocations = &sv0Jr
+var CoreNetworkChangeValues_AttachmentId = &sLBpC
+var CoreNetworkChangeValues_RoutingPolicyAssociationDetails = &saqtK
+var CoreNetworkChangeValues_MultipathResilience = &sNvkr
+
+var CoreNetworkEdge = &sBBwF
+var CoreNetworkEdge_EdgeLocation = &sGfQb
+var CoreNetworkEdge_Asn = &sbSzE
+var CoreNetworkEdge_InsideCidrBlocks = &siGlq
+
+var _CoreNetworkEdgeList = &scxXQ
+var _CoreNetworkEdgeList_member = &sOz8R
+
+var _CoreNetworkId = &sS6jc
+
+var CoreNetworkNetworkFunctionGroup = &shemn
+var CoreNetworkNetworkFunctionGroup_Name = &s4e9o
+var CoreNetworkNetworkFunctionGroup_EdgeLocations = &sod8A
+var CoreNetworkNetworkFunctionGroup_Segments = &srHky
+
+var CoreNetworkNetworkFunctionGroupIdentifier = &sSnMU
+var CoreNetworkNetworkFunctionGroupIdentifier_CoreNetworkId = &swrcf
+var CoreNetworkNetworkFunctionGroupIdentifier_NetworkFunctionGroupName = &s8kJc
+var CoreNetworkNetworkFunctionGroupIdentifier_EdgeLocation = &s56Ud
+
+var _CoreNetworkNetworkFunctionGroupList = &svq7o
+var _CoreNetworkNetworkFunctionGroupList_member = &sMgnC
+
+var CoreNetworkPolicy = &sipIn
+var CoreNetworkPolicy_CoreNetworkId = &sw7SH
+var CoreNetworkPolicy_PolicyVersionId = &s2348
+var CoreNetworkPolicy_Alias = &sDRVV
+var CoreNetworkPolicy_Description = &sUqEm
+var CoreNetworkPolicy_CreatedAt = &sS4EX
+var CoreNetworkPolicy_ChangeSetState = &sVi4i
+var CoreNetworkPolicy_PolicyErrors = &s9jfp
+var CoreNetworkPolicy_PolicyDocument = &sZ6Uo
+var CoreNetworkPolicy_DryRunState = &scOrQ
+var CoreNetworkPolicy_DryRunUpdatedAt = &s7Q1l
+var CoreNetworkPolicy_DryRunFailureReason = &sknCE
+
+var CoreNetworkPolicyAlias = &sRT7N
+var CoreNetworkPolicyAlias_LIVE = &st7Iq
+var CoreNetworkPolicyAlias_LATEST = &s0unT
+
+var _CoreNetworkPolicyDocument = &svu0D
+
+var CoreNetworkPolicyError = &sVGJI
+var CoreNetworkPolicyError_ErrorCode = &sqFy3
+var CoreNetworkPolicyError_Message = &suF38
+var CoreNetworkPolicyError_Path = &s8Pyj
+
+var _CoreNetworkPolicyErrorList = &sPSKH
+var _CoreNetworkPolicyErrorList_member = &s9KfR
+
+var CoreNetworkPolicyException = &s0huV
+var CoreNetworkPolicyException_Message = &s6jrm
+var CoreNetworkPolicyException_Errors = &s5fm5
+
+var CoreNetworkPolicyVersion = &slMfj
+var CoreNetworkPolicyVersion_CoreNetworkId = &s0G9K
+var CoreNetworkPolicyVersion_PolicyVersionId = &sJqfT
+var CoreNetworkPolicyVersion_Alias = &sT5xF
+var CoreNetworkPolicyVersion_Description = &sckBK
+var CoreNetworkPolicyVersion_CreatedAt = &sKl3M
+var CoreNetworkPolicyVersion_ChangeSetState = &sSCy8
+
+var _CoreNetworkPolicyVersionList = &ssaRQ
+var _CoreNetworkPolicyVersionList_member = &sK8hQ
+
+var CoreNetworkRoutingInformation = &s558F
+var CoreNetworkRoutingInformation_Prefix = &sG6q2
+var CoreNetworkRoutingInformation_NextHop = &s2jEb
+var CoreNetworkRoutingInformation_LocalPreference = &sGKy5
+var CoreNetworkRoutingInformation_Med = &sBadc
+var CoreNetworkRoutingInformation_AsPath = &sq7wW
+var CoreNetworkRoutingInformation_Communities = &saE7e
+
+var _CoreNetworkRoutingInformationList = &saQbW
+var _CoreNetworkRoutingInformationList_member = &seUuq
+
+var CoreNetworkSegment = &siuOt
+var CoreNetworkSegment_Name = &sPFyd
+var CoreNetworkSegment_EdgeLocations = &sXjeF
+var CoreNetworkSegment_SharedSegments = &smH1V
+
+var CoreNetworkSegmentEdgeIdentifier = &sd53G
+var CoreNetworkSegmentEdgeIdentifier_CoreNetworkId = &sS9W1
+var CoreNetworkSegmentEdgeIdentifier_SegmentName = &sw2zi
+var CoreNetworkSegmentEdgeIdentifier_EdgeLocation = &sMIoS
+
+var _CoreNetworkSegmentList = &savxu
+var _CoreNetworkSegmentList_member = &sSlnV
+
+var CoreNetworkState = &sUdP2
+var CoreNetworkState_CREATING = &sbWcM
+var CoreNetworkState_UPDATING = &s00ZP
+var CoreNetworkState_AVAILABLE = &stVX3
+var CoreNetworkState_DELETING = &sQD5S
+
+var CoreNetworkSummary = &sKQtP
+var CoreNetworkSummary_CoreNetworkId = &sFktY
+var CoreNetworkSummary_CoreNetworkArn = &sVrL6
+var CoreNetworkSummary_GlobalNetworkId = &sOoVJ
+var CoreNetworkSummary_OwnerAccountId = &sIpa2
+var CoreNetworkSummary_State = &sT2AA
+var CoreNetworkSummary_Description = &sCdFQ
+var CoreNetworkSummary_Tags = &s0HUx
+
+var _CoreNetworkSummaryList = &slWPA
+var _CoreNetworkSummaryList_member = &sDBVP
+
+var _CustomerGatewayArn = &sUfS8
+
+var _CustomerGatewayArnList = &sjmHM
+var _CustomerGatewayArnList_member = &s1EoJ
+
+var CustomerGatewayAssociation = &skxsV
+var CustomerGatewayAssociation_CustomerGatewayArn = &s1Bor
+var CustomerGatewayAssociation_GlobalNetworkId = &s1Q29
+var CustomerGatewayAssociation_DeviceId = &smjtj
+var CustomerGatewayAssociation_LinkId = &sgIPa
+var CustomerGatewayAssociation_State = &sMCNv
+
+var _CustomerGatewayAssociationList = &ssR3d
+var _CustomerGatewayAssociationList_member = &sxaze
+
+var CustomerGatewayAssociationState = &sscBH
+var CustomerGatewayAssociationState_pending = &s4LDO
+var CustomerGatewayAssociationState_available = &swBRU
+var CustomerGatewayAssociationState_deleting = &s6hbX
+var CustomerGatewayAssociationState_deleted = &stJpn
+
+var _DateTime = &sQBxG
+
+var Device = &sESkr
+var Device_DeviceId = &sXTYD
+var Device_DeviceArn = &srjPa
+var Device_GlobalNetworkId = &suzrc
+var Device_AWSLocation = &sQFfF
+var Device_Description = &sxQmA
+var Device_Type = &sc56p
+var Device_Vendor = &s41dj
+var Device_Model = &sm9cs
+var Device_SerialNumber = &szO1v
+var Device_Location = &sWq08
+var Device_SiteId = &sQLPx
+var Device_CreatedAt = &suPFF
+var Device_State = &s8Lwi
+var Device_Tags = &sJt39
+
+var _DeviceArn = &sluBn
+
+var _DeviceId = &szueZ
+
+var _DeviceIdList = &sMaBy
+var _DeviceIdList_member = &syXhX
+
+var _DeviceList = &sox5w
+var _DeviceList_member = &sIn2C
+
+var DeviceState = &sNuWn
+var DeviceState_pending = &sGwGS
+var DeviceState_available = &sTYkD
+var DeviceState_deleting = &st995
+var DeviceState_updating = &sNSLd
+
+var _DirectConnectGatewayArn = &sJLZw
+
+var DirectConnectGatewayAttachment = &sPGSR
+var DirectConnectGatewayAttachment_Attachment = &sQTkU
+var DirectConnectGatewayAttachment_DirectConnectGatewayArn = &stn28
+
+var DryRunChangeState = &sLCq9
+var DryRunChangeState_ADDED = &sXmQl
+var DryRunChangeState_REMOVED = &sNEYd
+var DryRunChangeState_UPDATED = &shvYN
+var DryRunChangeState_NO_CHANGES = &sJGNz
+
+var _DryRunFilterMap = &shN0L
+var _DryRunFilterMap_key = &sYjue
+var _DryRunFilterMap_value = &svPfh
+
+var _DryRunFilterValues = &sCfvS
+var _DryRunFilterValues_member = &s5JEF
+
+var DryRunOperation = &sPIhu
+var DryRunOperation_Message = &shbla
+
+var _DryRunRouteChangeStateList = &svFwP
+var _DryRunRouteChangeStateList_member = &sb7ka
+
+var _DryRunRouteFilterList = &saQcy
+var _DryRunRouteFilterList_member = &shMXH
+
+var _DryRunRouteStateList = &sYBOr
+var _DryRunRouteStateList_member = &sbKAx
+
+var _DryRunRouteTypeList = &s2m6s
+var _DryRunRouteTypeList_member = &s2QGS
+
+var DryRunState = &sgt5A
+var DryRunState_PENDING = &shLzU
+var DryRunState_AVAILABLE = &sitDt
+var DryRunState_STALE = &sfEnB
+var DryRunState_FAILED = &sGGs3
+
+var EdgeOverride = &sllZt
+var EdgeOverride_EdgeSets = &szXJi
+var EdgeOverride_UseEdge = &sh3vj
+
+var _EdgeSet = &sQBUl
+var _EdgeSet_member = &sicHz
+
+var _EdgeSetList = &sVZrD
+var _EdgeSetList_member = &sLJwq
+
+var ErrorReasonCode = &s20YG
+var ErrorReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = &sR4jk
+var ErrorReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = &snLtx
+var ErrorReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = &sR95L
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED = &soIy4
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED = &su5Am
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = &sfFtp
+var ErrorReasonCode_NOT_IN_OWNER_ORGANIZATION = &sJfgw
+var ErrorReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE = &sE4nh
+
+var _ExceptionContextKey = &sTkZ0
+
+var _ExceptionContextMap = &sbZal
+var _ExceptionContextMap_key = &sak3c
+var _ExceptionContextMap_value = &s51Vq
+
+var _ExceptionContextValue = &sH0ko
+
+var _ExternalRegionCode = &sIvSI
+
+var _ExternalRegionCodeList = &sExUz
+var _ExternalRegionCodeList_member = &sCFgO
+
+var _FilterMap = &saW3e
+var _FilterMap_key = &sdPle
+var _FilterMap_value = &sy1NG
+
+var _FilterName = &saAOg
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var GlobalNetwork = &sIKvK
+var GlobalNetwork_GlobalNetworkId = &sJQsq
+var GlobalNetwork_GlobalNetworkArn = &s0eqM
+var GlobalNetwork_Description = &s3cQX
+var GlobalNetwork_CreatedAt = &sHhQB
+var GlobalNetwork_State = &sR45h
+var GlobalNetwork_Tags = &sbG3d
+
+var _GlobalNetworkArn = &sPrDn
+
+var _GlobalNetworkId = &sJ9Lt
+
+var _GlobalNetworkIdList = &sfyuB
+var _GlobalNetworkIdList_member = &sVyBf
+
+var _GlobalNetworkList = &spUMG
+var _GlobalNetworkList_member = &sCSGc
+
+var GlobalNetworkState = &sVvBM
+var GlobalNetworkState_pending = &srW5e
+var GlobalNetworkState_available = &sAF1q
+var GlobalNetworkState_deleting = &s9jeu
+var GlobalNetworkState_updating = &sHeWz
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var _IPAddress = &ssTH7
+
+var Link = &sYChP
+var Link_LinkId = &stDTJ
+var Link_LinkArn = &stZO0
+var Link_GlobalNetworkId = &sUddJ
+var Link_SiteId = &s3qpJ
+var Link_Description = &spRtp
+var Link_Type = &s6SZv
+var Link_Bandwidth = &sEzai
+var Link_Provider = &syEnN
+var Link_CreatedAt = &sw95H
+var Link_State = &sq1n7
+var Link_Tags = &sTl0M
+
+var _LinkArn = &sBnGT
+
+var LinkAssociation = &sbwbK
+var LinkAssociation_GlobalNetworkId = &svxMs
+var LinkAssociation_DeviceId = &sPhLZ
+var LinkAssociation_LinkId = &slggu
+var LinkAssociation_LinkAssociationState = &s6gO8
+
+var _LinkAssociationList = &sOtCC
+var _LinkAssociationList_member = &skzJ1
+
+var LinkAssociationState = &sMh4M
+var LinkAssociationState_pending = &smXZ3
+var LinkAssociationState_available = &sWHsW
+var LinkAssociationState_deleting = &sSREt
+var LinkAssociationState_deleted = &s0AE0
+
+var _LinkId = &sVlGX
+
+var _LinkIdList = &s9w9M
+var _LinkIdList_member = &szmDo
+
+var _LinkList = &sKIMd
+var _LinkList_member = &se3YQ
+
+var LinkState = &sxYvv
+var LinkState_pending = &skNun
+var LinkState_available = &sFFJh
+var LinkState_deleting = &s5vBb
+var LinkState_updating = &sejAn
+
+var Location = &ssUYP
+var Location_Address = &sFjDF
+var Location_Latitude = &sA7x7
+var Location_Longitude = &sSWvh
+
+var _Long = &shAv0
+
+var _MaxResults = &sXYwW
+
+var MultipathResilienceChangeValues = &sLGAI
+var MultipathResilienceChangeValues_Mode = &sKYBS
+var MultipathResilienceChangeValues_EdgeSets = &sdB3r
+
+var MultipathResilienceMode = &sQFax
+var MultipathResilienceMode_BEST_EFFORT = &shCNS
+var MultipathResilienceMode_DISABLED = &s6vV0
+
+var NatGatewaySupportState = &sdmmw
+var NatGatewaySupportState_ENABLED = &sdcbM
+var NatGatewaySupportState_ENABLING = &sqtqy
+var NatGatewaySupportState_DISABLED = &sxlDG
+var NatGatewaySupportState_DISABLING = &sLDW6
+var NatGatewaySupportState_PENDING_ATTACHMENT_ACCEPTANCE = &s2X1l
+
+var NatGatewaySupportValue = &sfSQo
+var NatGatewaySupportValue_ENABLE = &svKid
+var NatGatewaySupportValue_DISABLE = &sbDdo
+
+var NatRule = &s9IzS
+var NatRule_RuleNumber = &sNBzr
+var NatRule_MatchSourceCidr = &s583S
+var NatRule_NatCidr = &sGGQo
+var NatRule_State = &s9Jhq
+
+var _NatRuleList = &sFivo
+var _NatRuleList_member = &sDJrY
+
+var _NatRuleNumber = &sA7N4
+
+var NatRuleRequest = &sX8up
+var NatRuleRequest_RuleNumber = &sTrcz
+var NatRuleRequest_MatchSourceCidr = &s9D8l
+var NatRuleRequest_NatCidr = &s1vJ2
+
+var _NatRuleRequestList = &sECjg
+var _NatRuleRequestList_member = &srwKD
+
+var NatRuleState = &s7Y2S
+var NatRuleState_CREATING = &sNzVY
+var NatRuleState_MODIFYING = &sRb1X
+var NatRuleState_DELETING = &sUOKP
+var NatRuleState_ACTIVATED = &sRsez
+var NatRuleState_ACTIVATING = &scrmH
+var NatRuleState_DEACTIVATED = &sLqcJ
+var NatRuleState_DEACTIVATING = &seq7a
+var NatRuleState_FAILED = &sZ9Mh
+var NatRuleState_PENDING_ATTACHMENT_ACCEPTANCE = &sNrOp
+
+var NetworkFunctionGroup = &sre9V
+var NetworkFunctionGroup_Name = &sPCJM
+
+var _NetworkFunctionGroupList = &sM3Ud
+var _NetworkFunctionGroupList_member = &sRoLD
+
+var _NetworkFunctionGroupName = &sXTm0
+
+var NetworkResource = &sKQCd
+var NetworkResource_RegisteredGatewayArn = &saGsh
+var NetworkResource_CoreNetworkId = &sIEXf
+var NetworkResource_AwsRegion = &s7wPv
+var NetworkResource_AccountId = &sEv8v
+var NetworkResource_ResourceType = &sjhOC
+var NetworkResource_ResourceId = &s0EV6
+var NetworkResource_ResourceArn = &siOdf
+var NetworkResource_Definition = &s6RfB
+var NetworkResource_DefinitionTimestamp = &shUTn
+var NetworkResource_Tags = &sPlwa
+var NetworkResource_Metadata = &s6z4l
+
+var NetworkResourceCount = &s07wa
+var NetworkResourceCount_ResourceType = &sSgBo
+var NetworkResourceCount_Count = &swr9l
+
+var _NetworkResourceCountList = &sVee8
+var _NetworkResourceCountList_member = &sROFt
+
+var _NetworkResourceList = &swqNG
+var _NetworkResourceList_member = &sEGT0
+
+var _NetworkResourceMetadataMap = &s2rer
+var _NetworkResourceMetadataMap_key = &s6vwF
+var _NetworkResourceMetadataMap_value = &sBhIM
+
+var NetworkResourceSummary = &s0MNd
+var NetworkResourceSummary_RegisteredGatewayArn = &soajS
+var NetworkResourceSummary_ResourceArn = &s1JDb
+var NetworkResourceSummary_ResourceType = &sXsyT
+var NetworkResourceSummary_Definition = &sIevb
+var NetworkResourceSummary_NameTag = &sVXN8
+var NetworkResourceSummary_IsMiddlebox = &sd1hP
+
+var NetworkRoute = &sjLeh
+var NetworkRoute_DestinationCidrBlock = &svWxC
+var NetworkRoute_Destinations = &snAHh
+var NetworkRoute_PrefixListId = &s5sJk
+var NetworkRoute_State = &sQnad
+var NetworkRoute_Type = &sCiSm
+var NetworkRoute_IsOverlappingRoute = &sygon
+var NetworkRoute_DryRunChangeState = &sIflY
+
+var NetworkRouteDestination = &szn6w
+var NetworkRouteDestination_CoreNetworkAttachmentId = &sOKWH
+var NetworkRouteDestination_TransitGatewayAttachmentId = &sdeLa
+var NetworkRouteDestination_SegmentName = &sgm5m
+var NetworkRouteDestination_NetworkFunctionGroupName = &sBRYf
+var NetworkRouteDestination_EdgeLocation = &sJmw4
+var NetworkRouteDestination_ResourceType = &soqAU
+var NetworkRouteDestination_ResourceId = &snflg
+
+var _NetworkRouteDestinationList = &snPPD
+var _NetworkRouteDestinationList_member = &sucea
+
+var _NetworkRouteList = &sruep
+var _NetworkRouteList_member = &sFYRZ
+
+var NetworkScope = &sVe3O
+var NetworkScope_NetworkScopeId = &sL0PX
+var NetworkScope_NetworkScopeArn = &sRUq5
+var NetworkScope_Name = &sFfS1
+var NetworkScope_AccessMode = &svJpo
+var NetworkScope_NetworkScopeRegions = &sjouB
+var NetworkScope_State = &s14Vp
+var NetworkScope_StateReason = &scZVp
+var NetworkScope_CreatedAt = &s8rGG
+
+var NetworkScopeAccessMode = &seffl
+var NetworkScopeAccessMode_ACCOUNTS = &s50pC
+var NetworkScopeAccessMode_ORGANIZATIONS = &si4UT
+
+var _NetworkScopeArn = &sNKFk
+
+var _NetworkScopeId = &s1gdt
+
+var NetworkScopePrincipal = &sFRDs
+var NetworkScopePrincipal_NetworkScopeId = &sMIiA
+var NetworkScopePrincipal_Principal = &sNv7v
+var NetworkScopePrincipal_PrincipalRegions = &shEEh
+var NetworkScopePrincipal_State = &sV8IJ
+var NetworkScopePrincipal_StateReason = &sQhpu
+
+var _NetworkScopePrincipalList = &snrkg
+var _NetworkScopePrincipalList_member = &sy3RP
+
+var NetworkScopePrincipalState = &sAPxp
+var NetworkScopePrincipalState_ASSOCIATING = &sEChd
+var NetworkScopePrincipalState_ASSOCIATED = &sDWZg
+var NetworkScopePrincipalState_FAILED = &s5Rsj
+var NetworkScopePrincipalState_DISASSOCIATING = &sY2AC
+var NetworkScopePrincipalState_DISASSOCIATED = &sjGMA
+var NetworkScopePrincipalState_INACTIVE = &sCDaB
+
+var NetworkScopePrincipalStateReason = &szNxL
+var NetworkScopePrincipalStateReason_Code = &sFx1D
+var NetworkScopePrincipalStateReason_Message = &sXYPL
+
+var NetworkScopePrincipalStateReasonCode = &s519Z
+var NetworkScopePrincipalStateReasonCode_ORGANIZATION_ACCESS_LOST = &sxGny
+var NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = &srO1c
+var NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = &sI0To
+var NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = &sOnMY
+var NetworkScopePrincipalStateReasonCode_NOT_IN_OWNER_ORGANIZATION = &sJr0k
+var NetworkScopePrincipalStateReasonCode_ORGANIZATIONAL_UNIT_DELETED = &s8QD6
+var NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE = &sYs1M
+var NetworkScopePrincipalStateReasonCode_REGION_NOT_ENABLED = &sGczH
+var NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = &sMPA7
+var NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED = &s7bTM
+
+var _NetworkScopeRegionList = &sRk3m
+var _NetworkScopeRegionList_member = &sgpZm
+
+var NetworkScopeState = &sdqzv
+var NetworkScopeState_PENDING = &s48oT
+var NetworkScopeState_AVAILABLE = &s73Jh
+var NetworkScopeState_UPDATING = &sELIH
+var NetworkScopeState_DELETING = &sAHJ5
+var NetworkScopeState_DELETED = &s4cx4
+var NetworkScopeState_FAILED = &srKoF
+
+var NetworkScopeStateReason = &sYBu9
+var NetworkScopeStateReason_Code = &svhcf
+var NetworkScopeStateReason_Message = &sAao2
+
+var NetworkScopeStateReasonCode = &sH0yE
+var NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = &spt4Q
+var NetworkScopeStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = &snJCa
+var NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = &s6kTP
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED = &sVfVP
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED = &sD8QV
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = &s3IOl
+var NetworkScopeStateReasonCode_PRINCIPALS_NOT_FULLY_COVERED = &sQ06i
+
+var NetworkScopeSummary = &s74dw
+var NetworkScopeSummary_NetworkScopeId = &sA88G
+var NetworkScopeSummary_NetworkScopeArn = &sbvLg
+var NetworkScopeSummary_Name = &sRWGt
+var NetworkScopeSummary_AccessMode = &siM6S
+var NetworkScopeSummary_State = &smWFp
+var NetworkScopeSummary_StateReason = &sTBst
+var NetworkScopeSummary_CreatedAt = &srxPi
+
+var _NetworkScopeSummaryList = &sEfj3
+var _NetworkScopeSummaryList_member = &sioeR
+
+var NetworkTelemetry = &shmzE
+var NetworkTelemetry_RegisteredGatewayArn = &s7xEj
+var NetworkTelemetry_CoreNetworkId = &seRtv
+var NetworkTelemetry_AwsRegion = &sDGku
+var NetworkTelemetry_AccountId = &sUZTR
+var NetworkTelemetry_ResourceType = &sEyF1
+var NetworkTelemetry_ResourceId = &sZXx6
+var NetworkTelemetry_ResourceArn = &sDAhC
+var NetworkTelemetry_Address = &srfHK
+var NetworkTelemetry_Health = &swaIa
+
+var _NetworkTelemetryList = &s5MSc
+var _NetworkTelemetryList_member = &sAJyq
+
+var _NextToken = &sEW8R
+
+var _OrganizationAwsServiceAccessStatus = &sVgJt
+
+var _OrganizationId = &sLsDb
+
+var OrganizationStatus = &s4Gqi
+var OrganizationStatus_OrganizationId = &sU9DP
+var OrganizationStatus_OrganizationAwsServiceAccessStatus = &s9z1S
+var OrganizationStatus_SLRDeploymentStatus = &swygJ
+var OrganizationStatus_AccountStatusList = &sWALo
+
+var PathComponent = &sJbVA
+var PathComponent_Sequence = &swyhB
+var PathComponent_Resource = &sVe3K
+var PathComponent_DestinationCidrBlock = &soeDK
+
+var _PathComponentList = &saU53
+var _PathComponentList_member = &sOQgG
+
+var Peering = &siuWf
+var Peering_CoreNetworkId = &sYg84
+var Peering_CoreNetworkArn = &sdsHG
+var Peering_PeeringId = &sIlAM
+var Peering_OwnerAccountId = &s3YxN
+var Peering_PeeringType = &scDyR
+var Peering_State = &sJEMa
+var Peering_EdgeLocation = &s83HJ
+var Peering_ResourceArn = &sQ5WS
+var Peering_Tags = &sdjLz
+var Peering_CreatedAt = &sZMpm
+var Peering_LastModificationErrors = &s6iny
+
+var PeeringError = &sotNV
+var PeeringError_Code = &sNjJd
+var PeeringError_Message = &sKD4l
+var PeeringError_ResourceArn = &s7AlC
+var PeeringError_RequestId = &s5YQi
+var PeeringError_MissingPermissionsContext = &sAuwO
+
+var PeeringErrorCode = &sEON3
+var PeeringErrorCode_TRANSIT_GATEWAY_NOT_FOUND = &svSuM
+var PeeringErrorCode_TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED = &sd7VQ
+var PeeringErrorCode_MISSING_REQUIRED_PERMISSIONS = &sFoGE
+var PeeringErrorCode_INTERNAL_ERROR = &sKE3m
+var PeeringErrorCode_EDGE_LOCATION_PEER_DUPLICATE = &sSqJc
+var PeeringErrorCode_INVALID_TRANSIT_GATEWAY_STATE = &snLJM
+var PeeringErrorCode_TRANSIT_GATEWAY_ENCRYPTION_NOT_SUPPORTED = &sZBEI
+var PeeringErrorCode_CREATION_FAILED = &sgtes
+var PeeringErrorCode_DELETION_FAILED = &sMclw
+
+var _PeeringErrorList = &st64z
+var _PeeringErrorList_member = &sh7OA
+
+var _PeeringId = &sO8BG
+
+var _PeeringList = &sMAqS
+var _PeeringList_member = &sCaS7
+
+var PeeringState = &sgwkr
+var PeeringState_CREATING = &shiW8
+var PeeringState_FAILED = &sPpEn
+var PeeringState_AVAILABLE = &sfBuM
+var PeeringState_DELETING = &sUais
+
+var PeeringType = &sl6MT
+var PeeringType_TRANSIT_GATEWAY = &sX2tV
+
+var PermissionsErrorContext = &sTJW5
+var PermissionsErrorContext_MissingPermission = &s9pmP
+
+var _PrefixListArn = &sephE
+
+var PrefixListAssociation = &sqKzl
+var PrefixListAssociation_CoreNetworkId = &sKjKK
+var PrefixListAssociation_PrefixListArn = &sdqsr
+var PrefixListAssociation_PrefixListAlias = &sSb4k
+
+var _PrefixListAssociationList = &sQG77
+var _PrefixListAssociationList_member = &scryR
+
+var _Principal = &sC9ZA
+
+var _PrincipalList = &sMVkL
+var _PrincipalList_member = &sHxHq
+
+var ProposedNetworkFunctionGroupChange = &s3zt6
+var ProposedNetworkFunctionGroupChange_Tags = &sAYs7
+var ProposedNetworkFunctionGroupChange_AttachmentPolicyRuleNumber = &sO6lC
+var ProposedNetworkFunctionGroupChange_NetworkFunctionGroupName = &sljuV
+
+var ProposedSegmentChange = &sy29G
+var ProposedSegmentChange_Tags = &sT4zO
+var ProposedSegmentChange_AttachmentPolicyRuleNumber = &s3jAS
+var ProposedSegmentChange_SegmentName = &svkCn
+
+var _ReasonContextKey = &scJav
+
+var _ReasonContextMap = &sF0qV
+var _ReasonContextMap_key = &soSFy
+var _ReasonContextMap_value = &s5K86
+
+var _ReasonContextValue = &sRxJs
+
+var Relationship = &sv3Mz
+var Relationship_From = &sqFRa
+var Relationship_To = &s99tj
+
+var _RelationshipList = &sO2jV
+var _RelationshipList_member = &sz7Oa
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_Context = &sOazh
+
+var _RetryAfterSeconds = &sidPf
+
+var RouteAnalysis = &sUhtL
+var RouteAnalysis_GlobalNetworkId = &sVZXV
+var RouteAnalysis_OwnerAccountId = &sSWLu
+var RouteAnalysis_RouteAnalysisId = &s06LH
+var RouteAnalysis_StartTimestamp = &s4vzz
+var RouteAnalysis_Status = &syOcU
+var RouteAnalysis_Source = &sbnHS
+var RouteAnalysis_Destination = &s8RJC
+var RouteAnalysis_IncludeReturnPath = &sIVdA
+var RouteAnalysis_UseMiddleboxes = &seStL
+var RouteAnalysis_ForwardPath = &sWJkM
+var RouteAnalysis_ReturnPath = &slZuI
+
+var RouteAnalysisCompletion = &snChc
+var RouteAnalysisCompletion_ResultCode = &sZIGy
+var RouteAnalysisCompletion_ReasonCode = &seHGp
+var RouteAnalysisCompletion_ReasonContext = &sprMq
+
+var RouteAnalysisCompletionReasonCode = &sO4A9
+var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_FOUND = &spAy5
+var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_NOT_IN_TRANSIT_GATEWAY = &s9YOP
+var RouteAnalysisCompletionReasonCode_CYCLIC_PATH_DETECTED = &sEaF5
+var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT_STABLE_ROUTE_TABLE_NOT_FOUND = &s0bzl
+var RouteAnalysisCompletionReasonCode_ROUTE_NOT_FOUND = &s02ho
+var RouteAnalysisCompletionReasonCode_BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND = &s6HEE
+var RouteAnalysisCompletionReasonCode_INACTIVE_ROUTE_FOR_DESTINATION_FOUND = &s8WFd
+var RouteAnalysisCompletionReasonCode_TRANSIT_GATEWAY_ATTACHMENT = &s118d
+var RouteAnalysisCompletionReasonCode_MAX_HOPS_EXCEEDED = &sLkgs
+var RouteAnalysisCompletionReasonCode_POSSIBLE_MIDDLEBOX = &sbP7U
+var RouteAnalysisCompletionReasonCode_NO_DESTINATION_ARN_PROVIDED = &silLc
+
+var RouteAnalysisCompletionResultCode = &sZT2Y
+var RouteAnalysisCompletionResultCode_CONNECTED = &seHhg
+var RouteAnalysisCompletionResultCode_NOT_CONNECTED = &sYVUu
+
+var RouteAnalysisEndpointOptions = &sptVy
+var RouteAnalysisEndpointOptions_TransitGatewayAttachmentArn = &s51cU
+var RouteAnalysisEndpointOptions_TransitGatewayArn = &scmnA
+var RouteAnalysisEndpointOptions_IpAddress = &s5IFN
+
+var RouteAnalysisEndpointOptionsSpecification = &sU3ZH
+var RouteAnalysisEndpointOptionsSpecification_TransitGatewayAttachmentArn = &smySp
+var RouteAnalysisEndpointOptionsSpecification_IpAddress = &sPXeT
+
+var RouteAnalysisPath = &sOHtr
+var RouteAnalysisPath_CompletionStatus = &sNEJt
+var RouteAnalysisPath_Path = &spFAJ
+
+var RouteAnalysisStatus = &sv6yI
+var RouteAnalysisStatus_running = &sl5oQ
+var RouteAnalysisStatus_completed = &sqctO
+var RouteAnalysisStatus_failed = &s8Vw5
+
+var RouteState = &sVlRA
+var RouteState_ACTIVE = &s9OJR
+var RouteState_BLACKHOLE = &skfuM
+var RouteState_PENDING_DEPLOYMENT = &sLKKP
+
+var _RouteStateList = &sR7Xc
+var _RouteStateList_member = &s7MEh
+
+var RouteTableIdentifier = &sASyK
+var RouteTableIdentifier_TransitGatewayRouteTableArn = &smakO
+var RouteTableIdentifier_CoreNetworkSegmentEdge = &spZJX
+var RouteTableIdentifier_CoreNetworkNetworkFunctionGroup = &sYj5h
+
+var RouteTableType = &sFUCo
+var RouteTableType_TRANSIT_GATEWAY_ROUTE_TABLE = &seXf3
+var RouteTableType_CORE_NETWORK_SEGMENT = &stEoT
+var RouteTableType_NETWORK_FUNCTION_GROUP = &sXRQM
+
+var RouteType = &seVun
+var RouteType_PROPAGATED = &sbcdv
+var RouteType_STATIC = &sJAmy
+var RouteType_SYSTEM = &s2kRm
+
+var _RouteTypeList = &s6qm0
+var _RouteTypeList_member = &stGcZ
+
+var RoutingInformationNextHop = &sg8zr
+var RoutingInformationNextHop_IpAddress = &sRyVO
+var RoutingInformationNextHop_CoreNetworkAttachmentId = &sIZOj
+var RoutingInformationNextHop_ResourceId = &sZZ4H
+var RoutingInformationNextHop_ResourceType = &sPSqo
+var RoutingInformationNextHop_SegmentName = &sIXsc
+var RoutingInformationNextHop_EdgeLocation = &sgacW
+
+var RoutingPolicyAssociationDetail = &s7UnC
+var RoutingPolicyAssociationDetail_RoutingPolicyNames = &sDmp0
+var RoutingPolicyAssociationDetail_SharedSegments = &sy7hr
+
+var _RoutingPolicyAssociationDetailsList = &sshQQ
+var _RoutingPolicyAssociationDetailsList_member = &sF68L
+
+var RoutingPolicyDirection = &sQqPH
+var RoutingPolicyDirection_INBOUND = &sSAtR
+var RoutingPolicyDirection_OUTBOUND = &ss9VT
+
+var SegmentActionServiceInsertion = &sO7JH
+var SegmentActionServiceInsertion_SEND_VIA = &s5Kw7
+var SegmentActionServiceInsertion_SEND_TO = &srSCf
+
+var SendViaMode = &sgacJ
+var SendViaMode_DUAL_HOP = &sKunE
+var SendViaMode_SINGLE_HOP = &soSMw
+
+var _ServerSideString = &sHUQ5
+
+var ServiceInsertionAction = &s5Jl7
+var ServiceInsertionAction_Action = &sxk2A
+var ServiceInsertionAction_Mode = &svw8D
+var ServiceInsertionAction_WhenSentTo = &sRkch
+var ServiceInsertionAction_Via = &s1MBd
+
+var _ServiceInsertionActionList = &sF81k
+var _ServiceInsertionActionList_member = &sxCTO
+
+var ServiceInsertionSegments = &sOGWK
+var ServiceInsertionSegments_SendVia = &sfTft
+var ServiceInsertionSegments_SendTo = &s8A5G
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_LimitCode = &sNXqk
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+
+var Site = &sDY1t
+var Site_SiteId = &sStZp
+var Site_SiteArn = &sGw2J
+var Site_GlobalNetworkId = &sXPx0
+var Site_Description = &swFcz
+var Site_Location = &sGWy1
+var Site_CreatedAt = &sxIS5
+var Site_State = &sU7wr
+var Site_Tags = &sYKQz
+
+var _SiteArn = &sYznT
+
+var _SiteId = &sxdGU
+
+var _SiteIdList = &srbxF
+var _SiteIdList_member = &sDz3R
+
+var _SiteList = &sIHaY
+var _SiteList_member = &s59jm
+
+var SiteState = &s50CP
+var SiteState_pending = &snQdT
+var SiteState_available = &shMKj
+var SiteState_deleting = &sfiNs
+var SiteState_updating = &s3yaW
+
+var SiteToSiteVpnAttachment = &s1vVV
+var SiteToSiteVpnAttachment_Attachment = &s6DEn
+var SiteToSiteVpnAttachment_VpnConnectionArn = &s0Ren
+
+var _SLRDeploymentStatus = &sH3Ac
+
+var SseConnect = &sF639
+var SseConnect_SseConnectId = &srPlR
+var SseConnect_SseConnectArn = &stfjo
+var SseConnect_Description = &szb7c
+var SseConnect_SseRegions = &slqFK
+var SseConnect_AttachmentRegions = &sSJiA
+var SseConnect_SseVendor = &sXitN
+var SseConnect_State = &s3jTq
+var SseConnect_PartnerLinkStatus = &s8Igi
+var SseConnect_CreatedAt = &s3rSe
+var SseConnect_UpdatedAt = &sryA0
+var SseConnect_Tags = &spO1i
+
+var _SseConnectArn = &sRGxw
+
+var SseConnectAttachment = &sCvTd
+var SseConnectAttachment_Attachment = &sM7G7
+var SseConnectAttachment_SseConnectArn = &sQIGC
+
+var SseConnectAttachmentRegion = &si7OI
+var SseConnectAttachmentRegion_RegionName = &sibUn
+
+var _SseConnectAttachmentRegionList = &srdoi
+var _SseConnectAttachmentRegionList_member = &sO120
+
+var _SseConnectId = &svXjB
+
+var _SseConnectList = &siG3Y
+var _SseConnectList_member = &ssFOX
+
+var SseConnectPartnerLinkStatus = &syG1G
+var SseConnectPartnerLinkStatus_PENDING = &stw63
+var SseConnectPartnerLinkStatus_LINKED = &sziDN
+var SseConnectPartnerLinkStatus_NOT_LINKED = &sOb4c
+
+var SseConnectPeerHealthStatus = &s4iGX
+var SseConnectPeerHealthStatus_HEALTHY = &sNQRY
+var SseConnectPeerHealthStatus_UNHEALTHY = &sOBYq
+
+var SseConnectRoute = &spqMh
+var SseConnectRoute_DestinationCidrBlock = &sDGV6
+var SseConnectRoute_Destinations = &sH7qA
+var SseConnectRoute_Source = &sD1A4
+
+var _SseConnectRouteCidrMatchList = &spyYd
+var _SseConnectRouteCidrMatchList_member = &s5YIC
+
+var SseConnectRouteDestination = &s8KaZ
+var SseConnectRouteDestination_SseDestination = &sB5Qf
+var SseConnectRouteDestination_TransitGatewayDestination = &so49Z
+var SseConnectRouteDestination_CoreNetworkDestination = &sQp6V
+
+var _SseConnectRouteDestinationFilterMap = &srBsw
+var _SseConnectRouteDestinationFilterMap_key = &snP63
+var _SseConnectRouteDestinationFilterMap_value = &sPa2S
+
+var _SseConnectRouteDestinationList = &s9heh
+var _SseConnectRouteDestinationList_member = &sYl55
+
+var _SseConnectRouteFilterValues = &sYhrn
+var _SseConnectRouteFilterValues_member = &spjZv
+
+var _SseConnectRouteList = &sOyuC
+var _SseConnectRouteList_member = &sYX7R
+
+var SseConnectRouteSource = &sp0DD
+var SseConnectRouteSource_SSE = &sRXAd
+var SseConnectRouteSource_ATTACHED_NETWORK = &sldwH
+
+var SseConnectSseRegion = &sP1Vz
+var SseConnectSseRegion_RegionName = &sQm9Q
+var SseConnectSseRegion_PeerHealthStatus = &sxlTL
+
+var SseConnectState = &sFwAk
+var SseConnectState_CREATING = &sdLfi
+var SseConnectState_AVAILABLE = &siKnD
+var SseConnectState_UPDATING = &s1SeS
+var SseConnectState_FAILED = &swCEx
+var SseConnectState_DELETING = &spSau
+var SseConnectState_DELETED = &swmmE
+
+var SseConnectTransitGatewayAttachment = &sHvVL
+var SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId = &sv80O
+var SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn = &s9jgA
+var SseConnectTransitGatewayAttachment_SseConnectId = &sHlFL
+var SseConnectTransitGatewayAttachment_OwnerAccountId = &sMB7G
+var SseConnectTransitGatewayAttachment_TransitGatewayArn = &s4A6D
+var SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId = &s7vZi
+var SseConnectTransitGatewayAttachment_State = &sQ1vX
+var SseConnectTransitGatewayAttachment_StateReason = &sd169
+var SseConnectTransitGatewayAttachment_CreatedAt = &s0Ysw
+var SseConnectTransitGatewayAttachment_UpdatedAt = &sT8Qn
+var SseConnectTransitGatewayAttachment_Tags = &sAXiC
+
+var _SseConnectTransitGatewayAttachmentArn = &sKOP2
+
+var _SseConnectTransitGatewayAttachmentId = &s3AmD
+
+var _SseConnectTransitGatewayAttachmentList = &sj6dc
+var _SseConnectTransitGatewayAttachmentList_member = &sIXId
+
+var SseConnectTransitGatewayAttachmentState = &sXNzK
+var SseConnectTransitGatewayAttachmentState_CREATING = &sRfXs
+var SseConnectTransitGatewayAttachmentState_PENDING_ATTACHMENT_ACCEPTANCE = &sZk6W
+var SseConnectTransitGatewayAttachmentState_AVAILABLE = &sGrqQ
+var SseConnectTransitGatewayAttachmentState_UPDATING = &sth8V
+var SseConnectTransitGatewayAttachmentState_FAILED = &sCwtk
+var SseConnectTransitGatewayAttachmentState_REJECTED = &sZECD
+var SseConnectTransitGatewayAttachmentState_DELETING = &s4R2v
+var SseConnectTransitGatewayAttachmentState_DELETED = &sKWxn
+
+var SseConnectTransitGatewayAttachmentStateReason = &sxrnj
+var SseConnectTransitGatewayAttachmentStateReason_Code = &s4JgV
+var SseConnectTransitGatewayAttachmentStateReason_Message = &s20ZB
+
+var SseConnectTransitGatewayAttachmentStateReasonCode = &swJa9
+var SseConnectTransitGatewayAttachmentStateReasonCode_TRANSIT_GATEWAY_OWNER_REJECTED = &sIQHl
+
+var SseLicenseModel = &sPttI
+var SseLicenseModel_BRING_YOUR_OWN_LICENSE = &s6IAD
+var SseLicenseModel_AWS_MARKETPLACE = &sTVvS
+
+var _SseRegionList = &siQOD
+var _SseRegionList_member = &s9AJy
+
+var _SseRegionNameList = &swjdQ
+var _SseRegionNameList_member = &sO4w6
+
+var SseRouteCoreNetworkDestination = &seqbe
+var SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId = &saq4Y
+
+var SseRouteSseDestination = &sfXJP
+var SseRouteSseDestination_SseRegion = &snr8r
+var SseRouteSseDestination_SseVendor = &sJ8v7
+var SseRouteSseDestination_SseRouteType = &sRkKt
+
+var SseRouteTransitGatewayDestination = &sJVbw
+var SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId = &sV6CU
+
+var SseRouteType = &sZMBQ
+var SseRouteType_SNAT = &s9yFX
+var SseRouteType_DEFAULT = &sApAV
+
+var _SseVendor = &sEjwj
+
+var _SubnetArn = &s29aQ
+
+var _SubnetArnList = &sb1es
+var _SubnetArnList_member = &sekGM
+
+var _SynthesizedJsonCoreNetworkPolicyDocument = &sJGP4
+
+var _SynthesizedJsonResourcePolicyDocument = &sEZVz
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var _TransitGatewayArn = &si8fq
+
+var _TransitGatewayArnList = &sw8W2
+var _TransitGatewayArnList_member = &sh7fx
+
+var _TransitGatewayAttachmentArn = &sO7Sc
+
+var _TransitGatewayAttachmentId = &sHeLS
+
+var _TransitGatewayConnectPeerArn = &sOxlj
+
+var _TransitGatewayConnectPeerArnList = &sEmEQ
+var _TransitGatewayConnectPeerArnList_member = &sgW6k
+
+var TransitGatewayConnectPeerAssociation = &s50ot
+var TransitGatewayConnectPeerAssociation_TransitGatewayConnectPeerArn = &sQDQK
+var TransitGatewayConnectPeerAssociation_GlobalNetworkId = &s1Oiq
+var TransitGatewayConnectPeerAssociation_DeviceId = &smNCH
+var TransitGatewayConnectPeerAssociation_LinkId = &sNbPN
+var TransitGatewayConnectPeerAssociation_State = &sWHSe
+
+var _TransitGatewayConnectPeerAssociationList = &sDhBL
+var _TransitGatewayConnectPeerAssociationList_member = &s7bco
+
+var TransitGatewayConnectPeerAssociationState = &scR8G
+var TransitGatewayConnectPeerAssociationState_pending = &sspaj
+var TransitGatewayConnectPeerAssociationState_available = &szvg7
+var TransitGatewayConnectPeerAssociationState_deleting = &sBMia
+var TransitGatewayConnectPeerAssociationState_deleted = &sFYt6
+
+var TransitGatewayPeering = &sm5S2
+var TransitGatewayPeering_Peering = &s32gq
+var TransitGatewayPeering_TransitGatewayArn = &s8tbK
+var TransitGatewayPeering_TransitGatewayPeeringAttachmentId = &skIdh
+
+var _TransitGatewayPeeringAttachmentId = &sMHc6
+
+var TransitGatewayRegistration = &sdHfd
+var TransitGatewayRegistration_GlobalNetworkId = &sIhqg
+var TransitGatewayRegistration_TransitGatewayArn = &sMw54
+var TransitGatewayRegistration_State = &sDAZn
+
+var _TransitGatewayRegistrationList = &s0EAI
+var _TransitGatewayRegistrationList_member = &sdhr2
+
+var TransitGatewayRegistrationState = &sodmk
+var TransitGatewayRegistrationState_pending = &sFiQL
+var TransitGatewayRegistrationState_available = &sREjl
+var TransitGatewayRegistrationState_deleting = &sDHSS
+var TransitGatewayRegistrationState_deleted = &sge4A
+var TransitGatewayRegistrationState_failed = &sKaoS
+
+var TransitGatewayRegistrationStateReason = &sNAs7
+var TransitGatewayRegistrationStateReason_Code = &sxwsX
+var TransitGatewayRegistrationStateReason_Message = &skfHq
+
+var _TransitGatewayRouteTableArn = &sH4A1
+
+var TransitGatewayRouteTableAttachment = &sW9kk
+var TransitGatewayRouteTableAttachment_Attachment = &saEwZ
+var TransitGatewayRouteTableAttachment_PeeringId = &s9gmB
+var TransitGatewayRouteTableAttachment_TransitGatewayRouteTableArn = &sghvH
+
+var TunnelProtocol = &scU75
+var TunnelProtocol_GRE = &sGBvE
+var TunnelProtocol_NO_ENCAP = &sEYFy
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+var ValidationException_ReasonCode = &sXT7t
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var Via = &sUJN0
+var Via_NetworkFunctionGroups = &ssnN2
+var Via_WithEdgeOverrides = &stvfp
+
+var _VpcArn = &sVmN3
+
+var VpcAttachment = &s8vii
+var VpcAttachment_Attachment = &seIKf
+var VpcAttachment_SubnetArns = &s8Ob4
+var VpcAttachment_Options = &sVHTl
+
+var VpcOptions = &sOAgL
+var VpcOptions_Ipv6Support = &sVccb
+var VpcOptions_ApplianceModeSupport = &s36mY
+var VpcOptions_DnsSupport = &sErHe
+var VpcOptions_SecurityGroupReferencingSupport = &ska1o
+
+var _VpnConnectionArn = &sgTAA
+
+var WhenSentTo = &swpDb
+var WhenSentTo_WhenSentToSegmentsList = &sBflb
+
+var _WhenSentToSegmentsList = &s0oBV
+var _WhenSentToSegmentsList_member = &sodil
+
+var _WithEdgeOverridesList = &sxFwt
+var _WithEdgeOverridesList_member = &s9dNq
+
+var AcceptAttachmentRequest = &sk3c1
+var AcceptAttachmentRequest_AttachmentId = &syQ3d
+
+var AcceptAttachmentResponse = &sZ68c
+var AcceptAttachmentResponse_Attachment = &sVpOU
+
+var AssociateConnectPeerRequest = &siarJ
+var AssociateConnectPeerRequest_GlobalNetworkId = &suhkq
+var AssociateConnectPeerRequest_ConnectPeerId = &sNh1l
+var AssociateConnectPeerRequest_DeviceId = &spty5
+var AssociateConnectPeerRequest_LinkId = &sWBY1
+
+var AssociateConnectPeerResponse = &sbQ7F
+var AssociateConnectPeerResponse_ConnectPeerAssociation = &s0ems
+
+var AssociateContextStoreRequest = &ssnj5
+var AssociateContextStoreRequest_ContextStoreId = &sOa72
+var AssociateContextStoreRequest_TransitGatewayArn = &sSZ6Z
+
+var AssociateContextStoreResponse = &sfNOL
+var AssociateContextStoreResponse_ContextStoreAssociation = &sY4Mg
+
+var AssociateCustomerGatewayRequest = &sjK1f
+var AssociateCustomerGatewayRequest_CustomerGatewayArn = &sqdPk
+var AssociateCustomerGatewayRequest_GlobalNetworkId = &sVUEk
+var AssociateCustomerGatewayRequest_DeviceId = &sjGax
+var AssociateCustomerGatewayRequest_LinkId = &s5iOp
+
+var AssociateCustomerGatewayResponse = &s4m2T
+var AssociateCustomerGatewayResponse_CustomerGatewayAssociation = &smqpu
+
+var AssociateLinkRequest = &sj114
+var AssociateLinkRequest_GlobalNetworkId = &sM8lq
+var AssociateLinkRequest_DeviceId = &sCZAt
+var AssociateLinkRequest_LinkId = &sAxNi
+
+var AssociateLinkResponse = &szigL
+var AssociateLinkResponse_LinkAssociation = &siyyG
+
+var AssociateNetworkScopePrincipalRequest = &sx2BY
+var AssociateNetworkScopePrincipalRequest_NetworkScopeId = &sTFMV
+var AssociateNetworkScopePrincipalRequest_Principal = &shkdq
+
+var AssociateNetworkScopePrincipalResponse = &sJZpp
+var AssociateNetworkScopePrincipalResponse_NetworkScopeId = &sYtHf
+var AssociateNetworkScopePrincipalResponse_Principal = &s7IGq
+var AssociateNetworkScopePrincipalResponse_PrincipalRegions = &siKP3
+var AssociateNetworkScopePrincipalResponse_State = &s2kx9
+var AssociateNetworkScopePrincipalResponse_StateReason = &siK7v
+
+var AssociateTransitGatewayConnectPeerRequest = &sI1Fq
+var AssociateTransitGatewayConnectPeerRequest_GlobalNetworkId = &snhKg
+var AssociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn = &s9Jrn
+var AssociateTransitGatewayConnectPeerRequest_DeviceId = &sHJF5
+var AssociateTransitGatewayConnectPeerRequest_LinkId = &sEuI2
+
+var AssociateTransitGatewayConnectPeerResponse = &sHIkZ
+var AssociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation = &s4aci
+
+var CreateConnectAttachmentRequest = &syBtg
+var CreateConnectAttachmentRequest_CoreNetworkId = &sxhb8
+var CreateConnectAttachmentRequest_EdgeLocation = &sD1ev
+var CreateConnectAttachmentRequest_TransportAttachmentId = &sm1CB
+var CreateConnectAttachmentRequest_RoutingPolicyLabel = &sOyLv
+var CreateConnectAttachmentRequest_NatGatewaySupport = &sPFAZ
+var CreateConnectAttachmentRequest_NatGatewayRules = &s7Bg2
+var CreateConnectAttachmentRequest_Options = &srXax
+var CreateConnectAttachmentRequest_Tags = &sl3y1
+var CreateConnectAttachmentRequest_ClientToken = &spKdV
+
+var CreateConnectAttachmentResponse = &s9YyE
+var CreateConnectAttachmentResponse_ConnectAttachment = &sC6bc
+
+var CreateConnectionRequest = &sSPe5
+var CreateConnectionRequest_GlobalNetworkId = &sylvu
+var CreateConnectionRequest_DeviceId = &sBtM8
+var CreateConnectionRequest_ConnectedDeviceId = &s5UoP
+var CreateConnectionRequest_LinkId = &sKsFN
+var CreateConnectionRequest_ConnectedLinkId = &sipfp
+var CreateConnectionRequest_Description = &sA5oZ
+var CreateConnectionRequest_Tags = &sHdnD
+
+var CreateConnectionResponse = &sMAsX
+var CreateConnectionResponse_Connection = &sGIlO
+
+var CreateConnectPeerRequest = &soRq5
+var CreateConnectPeerRequest_ConnectAttachmentId = &s4d9f
+var CreateConnectPeerRequest_CoreNetworkAddress = &sd03K
+var CreateConnectPeerRequest_PeerAddress = &sL0aq
+var CreateConnectPeerRequest_BgpOptions = &sMjAp
+var CreateConnectPeerRequest_InsideCidrBlocks = &sXCIj
+var CreateConnectPeerRequest_Tags = &sbm3w
+var CreateConnectPeerRequest_ClientToken = &sl6Ui
+var CreateConnectPeerRequest_SubnetArn = &s1tVT
+
+var CreateConnectPeerResponse = &sMJde
+var CreateConnectPeerResponse_ConnectPeer = &sWBkc
+
+var CreateContextStoreRequest = &sxEfl
+var CreateContextStoreRequest_GlobalNetworkId = &sgGaL
+var CreateContextStoreRequest_Description = &sKnmN
+var CreateContextStoreRequest_Tags = &sndOB
+var CreateContextStoreRequest_ClientToken = &spuxE
+
+var CreateContextStoreResponse = &sGyVQ
+var CreateContextStoreResponse_ContextStore = &s5YY0
+
+var CreateCoreNetworkRequest = &s3fVl
+var CreateCoreNetworkRequest_GlobalNetworkId = &ssWD4
+var CreateCoreNetworkRequest_Description = &sJ9VP
+var CreateCoreNetworkRequest_Tags = &sq6K6
+var CreateCoreNetworkRequest_PolicyDocument = &saS5r
+var CreateCoreNetworkRequest_ClientToken = &sPJPd
+
+var CreateCoreNetworkResponse = &s5m0W
+var CreateCoreNetworkResponse_CoreNetwork = &soBBO
+
+var CreateCoreNetworkPrefixListAssociationRequest = &sermw
+var CreateCoreNetworkPrefixListAssociationRequest_CoreNetworkId = &snYdc
+var CreateCoreNetworkPrefixListAssociationRequest_PrefixListArn = &slmhj
+var CreateCoreNetworkPrefixListAssociationRequest_PrefixListAlias = &sc5cE
+var CreateCoreNetworkPrefixListAssociationRequest_ClientToken = &sXLyt
+
+var CreateCoreNetworkPrefixListAssociationResponse = &szoz5
+var CreateCoreNetworkPrefixListAssociationResponse_CoreNetworkId = &sAlwp
+var CreateCoreNetworkPrefixListAssociationResponse_PrefixListArn = &sI75a
+var CreateCoreNetworkPrefixListAssociationResponse_PrefixListAlias = &s0p7V
+
+var CreateDeviceRequest = &s90EQ
+var CreateDeviceRequest_GlobalNetworkId = &sjP53
+var CreateDeviceRequest_AWSLocation = &s1tJh
+var CreateDeviceRequest_Description = &sXAnE
+var CreateDeviceRequest_Type = &sFUoz
+var CreateDeviceRequest_Vendor = &sdlKp
+var CreateDeviceRequest_Model = &sGj1R
+var CreateDeviceRequest_SerialNumber = &sRX3z
+var CreateDeviceRequest_Location = &sdpvz
+var CreateDeviceRequest_SiteId = &sIluT
+var CreateDeviceRequest_Tags = &snXDF
+
+var CreateDeviceResponse = &siTXI
+var CreateDeviceResponse_Device = &sNYJu
+
+var CreateDirectConnectGatewayAttachmentRequest = &spSv0
+var CreateDirectConnectGatewayAttachmentRequest_CoreNetworkId = &snGz5
+var CreateDirectConnectGatewayAttachmentRequest_DirectConnectGatewayArn = &swJ2C
+var CreateDirectConnectGatewayAttachmentRequest_RoutingPolicyLabel = &sQOuW
+var CreateDirectConnectGatewayAttachmentRequest_EdgeLocations = &soizh
+var CreateDirectConnectGatewayAttachmentRequest_NatGatewaySupport = &sWmCO
+var CreateDirectConnectGatewayAttachmentRequest_NatSystemRouteSupport = &ssG4u
+var CreateDirectConnectGatewayAttachmentRequest_NatGatewayRules = &sZhnL
+var CreateDirectConnectGatewayAttachmentRequest_Tags = &sSaeR
+var CreateDirectConnectGatewayAttachmentRequest_ClientToken = &sQXcG
+
+var CreateDirectConnectGatewayAttachmentResponse = &swhlb
+var CreateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = &sXcuO
+
+var CreateGlobalNetworkRequest = &sV601
+var CreateGlobalNetworkRequest_Description = &s3ZJC
+var CreateGlobalNetworkRequest_Tags = &sAVC3
+
+var CreateGlobalNetworkResponse = &sKR8d
+var CreateGlobalNetworkResponse_GlobalNetwork = &sjmuU
+
+var CreateLinkRequest = &siIZo
+var CreateLinkRequest_GlobalNetworkId = &s91cY
+var CreateLinkRequest_Description = &s7HRX
+var CreateLinkRequest_Type = &sXh5P
+var CreateLinkRequest_Bandwidth = &smext
+var CreateLinkRequest_Provider = &shaTJ
+var CreateLinkRequest_SiteId = &sITnO
+var CreateLinkRequest_Tags = &s01aB
+
+var CreateLinkResponse = &sTTUb
+var CreateLinkResponse_Link = &sm92E
+
+var CreateNetworkScopeRequest = &s3FtW
+var CreateNetworkScopeRequest_Name = &sLRSS
+var CreateNetworkScopeRequest_AccessMode = &swA66
+var CreateNetworkScopeRequest_NetworkScopeRegions = &skUt0
+var CreateNetworkScopeRequest_Tags = &ss7sR
+var CreateNetworkScopeRequest_ClientToken = &sn3CI
+
+var CreateNetworkScopeResponse = &sy2Nz
+var CreateNetworkScopeResponse_NetworkScope = &sPmnL
+
+var CreateSiteRequest = &s6D0p
+var CreateSiteRequest_GlobalNetworkId = &sru1W
+var CreateSiteRequest_Description = &sq2aK
+var CreateSiteRequest_Location = &snbGe
+var CreateSiteRequest_Tags = &sWUQU
+
+var CreateSiteResponse = &sw4dj
+var CreateSiteResponse_Site = &sUTWJ
+
+var CreateSiteToSiteVpnAttachmentRequest = &sD7dy
+var CreateSiteToSiteVpnAttachmentRequest_CoreNetworkId = &saR4m
+var CreateSiteToSiteVpnAttachmentRequest_VpnConnectionArn = &sq7Ir
+var CreateSiteToSiteVpnAttachmentRequest_RoutingPolicyLabel = &soaZK
+var CreateSiteToSiteVpnAttachmentRequest_NatGatewaySupport = &sbghi
+var CreateSiteToSiteVpnAttachmentRequest_NatSystemRouteSupport = &sQYvP
+var CreateSiteToSiteVpnAttachmentRequest_NatGatewayRules = &smlWq
+var CreateSiteToSiteVpnAttachmentRequest_Tags = &shd4w
+var CreateSiteToSiteVpnAttachmentRequest_ClientToken = &sCm11
+
+var CreateSiteToSiteVpnAttachmentResponse = &s4dsQ
+var CreateSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = &sMXmh
+
+var CreateSseConnectAttachmentRequest = &sLczn
+var CreateSseConnectAttachmentRequest_CoreNetworkId = &sifCN
+var CreateSseConnectAttachmentRequest_SseConnectArn = &scY9N
+var CreateSseConnectAttachmentRequest_Tags = &s6owi
+var CreateSseConnectAttachmentRequest_ClientToken = &sy4Xq
+
+var CreateSseConnectAttachmentResponse = &slD5T
+var CreateSseConnectAttachmentResponse_SseConnectAttachment = &sS1OQ
+
+var CreateSseConnectRequest = &s2wiA
+var CreateSseConnectRequest_Description = &sxlUD
+var CreateSseConnectRequest_SseRegions = &swcju
+var CreateSseConnectRequest_SseVendor = &sG28a
+var CreateSseConnectRequest_SseLicenseModel = &s04dU
+var CreateSseConnectRequest_DryRun = &si0GB
+var CreateSseConnectRequest_Tags = &sgkbX
+var CreateSseConnectRequest_ClientToken = &sh6Cx
+
+var CreateSseConnectResponse = &sXHZr
+var CreateSseConnectResponse_SseConnect = &shQ1o
+
+var CreateSseConnectTransitGatewayAttachmentRequest = &srRNG
+var CreateSseConnectTransitGatewayAttachmentRequest_SseConnectId = &sm64p
+var CreateSseConnectTransitGatewayAttachmentRequest_TransitGatewayArn = &sEg21
+var CreateSseConnectTransitGatewayAttachmentRequest_DryRun = &sS3dC
+var CreateSseConnectTransitGatewayAttachmentRequest_Tags = &snBE8
+var CreateSseConnectTransitGatewayAttachmentRequest_ClientToken = &skSwR
+
+var CreateSseConnectTransitGatewayAttachmentResponse = &sLhik
+var CreateSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = &sROjS
+
+var CreateTransitGatewayPeeringRequest = &sIn3g
+var CreateTransitGatewayPeeringRequest_CoreNetworkId = &siUi5
+var CreateTransitGatewayPeeringRequest_TransitGatewayArn = &sJv3N
+var CreateTransitGatewayPeeringRequest_Tags = &s26cU
+var CreateTransitGatewayPeeringRequest_ClientToken = &se0Iy
+
+var CreateTransitGatewayPeeringResponse = &sKjNG
+var CreateTransitGatewayPeeringResponse_TransitGatewayPeering = &sxS9w
+
+var CreateTransitGatewayRouteTableAttachmentRequest = &sQMhr
+var CreateTransitGatewayRouteTableAttachmentRequest_PeeringId = &sAI91
+var CreateTransitGatewayRouteTableAttachmentRequest_TransitGatewayRouteTableArn = &sTk4j
+var CreateTransitGatewayRouteTableAttachmentRequest_RoutingPolicyLabel = &sugZK
+var CreateTransitGatewayRouteTableAttachmentRequest_Tags = &s5oJI
+var CreateTransitGatewayRouteTableAttachmentRequest_ClientToken = &s0CQ3
+
+var CreateTransitGatewayRouteTableAttachmentResponse = &sGENo
+var CreateTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment = &sHAK3
+
+var CreateVpcAttachmentRequest = &sbMNZ
+var CreateVpcAttachmentRequest_CoreNetworkId = &szGBm
+var CreateVpcAttachmentRequest_VpcArn = &sDf8a
+var CreateVpcAttachmentRequest_SubnetArns = &sOOKj
+var CreateVpcAttachmentRequest_Options = &sFVPC
+var CreateVpcAttachmentRequest_RoutingPolicyLabel = &syoEk
+var CreateVpcAttachmentRequest_NatGatewaySupport = &s3h8b
+var CreateVpcAttachmentRequest_NatGatewayRules = &s0Xw1
+var CreateVpcAttachmentRequest_Tags = &sXies
+var CreateVpcAttachmentRequest_ClientToken = &sxLTN
+
+var CreateVpcAttachmentResponse = &sK6dg
+var CreateVpcAttachmentResponse_VpcAttachment = &s1Tkb
+
+var DeleteAttachmentRequest = &sKTkT
+var DeleteAttachmentRequest_AttachmentId = &sjNMu
+
+var DeleteAttachmentResponse = &sV46u
+var DeleteAttachmentResponse_Attachment = &sYkKX
+
+var DeleteConnectionRequest = &sVqCG
+var DeleteConnectionRequest_GlobalNetworkId = &sJ7gD
+var DeleteConnectionRequest_ConnectionId = &sdPzf
+
+var DeleteConnectionResponse = &syGD7
+var DeleteConnectionResponse_Connection = &scRyr
+
+var DeleteConnectPeerRequest = &snrHv
+var DeleteConnectPeerRequest_ConnectPeerId = &sMlSE
+
+var DeleteConnectPeerResponse = &svunT
+var DeleteConnectPeerResponse_ConnectPeer = &sM42W
+
+var DeleteContextStoreRequest = &sHWP1
+var DeleteContextStoreRequest_ContextStoreId = &sd5Ra
+
+var DeleteContextStoreResponse = &sBIUJ
+var DeleteContextStoreResponse_ContextStore = &sHsh9
+
+var DeleteCoreNetworkRequest = &sGe5l
+var DeleteCoreNetworkRequest_CoreNetworkId = &sXrSX
+
+var DeleteCoreNetworkResponse = &suSCT
+var DeleteCoreNetworkResponse_CoreNetwork = &sToJo
+
+var DeleteCoreNetworkPolicyVersionRequest = &sz3pb
+var DeleteCoreNetworkPolicyVersionRequest_CoreNetworkId = &sM5Et
+var DeleteCoreNetworkPolicyVersionRequest_PolicyVersionId = &sbrgs
+
+var DeleteCoreNetworkPolicyVersionResponse = &sSZNd
+var DeleteCoreNetworkPolicyVersionResponse_CoreNetworkPolicy = &sHnwd
+
+var DeleteCoreNetworkPrefixListAssociationRequest = &sa3Oq
+var DeleteCoreNetworkPrefixListAssociationRequest_CoreNetworkId = &sV0Ws
+var DeleteCoreNetworkPrefixListAssociationRequest_PrefixListArn = &sz2zn
+
+var DeleteCoreNetworkPrefixListAssociationResponse = &sJR3p
+var DeleteCoreNetworkPrefixListAssociationResponse_CoreNetworkId = &slO2E
+var DeleteCoreNetworkPrefixListAssociationResponse_PrefixListArn = &sSfU3
+
+var DeleteDeviceRequest = &sh08G
+var DeleteDeviceRequest_GlobalNetworkId = &shY4K
+var DeleteDeviceRequest_DeviceId = &sj1px
+
+var DeleteDeviceResponse = &stn0y
+var DeleteDeviceResponse_Device = &sWpZ1
+
+var DeleteGlobalNetworkRequest = &stbaf
+var DeleteGlobalNetworkRequest_GlobalNetworkId = &sGdNq
+
+var DeleteGlobalNetworkResponse = &sbVnF
+var DeleteGlobalNetworkResponse_GlobalNetwork = &s7UZ9
+
+var DeleteLinkRequest = &sXLug
+var DeleteLinkRequest_GlobalNetworkId = &sJ4De
+var DeleteLinkRequest_LinkId = &s7TK2
+
+var DeleteLinkResponse = &sLvF5
+var DeleteLinkResponse_Link = &sP98a
+
+var DeleteNetworkScopeRequest = &sEwvL
+var DeleteNetworkScopeRequest_NetworkScopeId = &scZuD
+
+var DeleteNetworkScopeResponse = &sda69
+var DeleteNetworkScopeResponse_NetworkScope = &sHJhL
+
+var DeletePeeringRequest = &s0Y6e
+var DeletePeeringRequest_PeeringId = &shbaP
+
+var DeletePeeringResponse = &soyDq
+var DeletePeeringResponse_Peering = &srcMU
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+
+var DeleteResourcePolicyResponse = &sgnOp
+
+var DeleteSiteRequest = &seAcu
+var DeleteSiteRequest_GlobalNetworkId = &sAJKM
+var DeleteSiteRequest_SiteId = &sj3Cf
+
+var DeleteSiteResponse = &slgsV
+var DeleteSiteResponse_Site = &sn9O6
+
+var DeleteSseConnectRequest = &sjZL3
+var DeleteSseConnectRequest_SseConnectId = &s25N2
+var DeleteSseConnectRequest_DryRun = &s0Zol
+
+var DeleteSseConnectResponse = &sH7lN
+var DeleteSseConnectResponse_SseConnect = &slHzd
+
+var DeleteSseConnectTransitGatewayAttachmentRequest = &sDk7W
+var DeleteSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId = &sfICH
+var DeleteSseConnectTransitGatewayAttachmentRequest_DryRun = &szvPi
+
+var DeleteSseConnectTransitGatewayAttachmentResponse = &sYtJ6
+var DeleteSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = &sPt8K
+
+var DeregisterTransitGatewayRequest = &s7F3S
+var DeregisterTransitGatewayRequest_GlobalNetworkId = &stXtz
+var DeregisterTransitGatewayRequest_TransitGatewayArn = &s06Eo
+
+var DeregisterTransitGatewayResponse = &sKLP6
+var DeregisterTransitGatewayResponse_TransitGatewayRegistration = &sLITG
+
+var DescribeGlobalNetworksRequest = &sXwtu
+var DescribeGlobalNetworksRequest_GlobalNetworkIds = &sTDw4
+var DescribeGlobalNetworksRequest_MaxResults = &sc8ZA
+var DescribeGlobalNetworksRequest_NextToken = &sbvsr
+
+var DescribeGlobalNetworksResponse = &sSR5v
+var DescribeGlobalNetworksResponse_GlobalNetworks = &sOBdc
+var DescribeGlobalNetworksResponse_NextToken = &sN8Ra
+
+var DisassociateConnectPeerRequest = &sqj7f
+var DisassociateConnectPeerRequest_GlobalNetworkId = &sOiF0
+var DisassociateConnectPeerRequest_ConnectPeerId = &sMZhm
+
+var DisassociateConnectPeerResponse = &sbuL8
+var DisassociateConnectPeerResponse_ConnectPeerAssociation = &siN4T
+
+var DisassociateContextStoreRequest = &sQlnB
+var DisassociateContextStoreRequest_ContextStoreId = &sL3Xk
+var DisassociateContextStoreRequest_TransitGatewayArn = &s9tGi
+
+var DisassociateContextStoreResponse = &sKIwc
+var DisassociateContextStoreResponse_ContextStoreAssociation = &sjUoq
+
+var DisassociateCustomerGatewayRequest = &saQKR
+var DisassociateCustomerGatewayRequest_GlobalNetworkId = &sLK6S
+var DisassociateCustomerGatewayRequest_CustomerGatewayArn = &subwC
+
+var DisassociateCustomerGatewayResponse = &sMGr3
+var DisassociateCustomerGatewayResponse_CustomerGatewayAssociation = &sVz9Q
+
+var DisassociateLinkRequest = &sIQEL
+var DisassociateLinkRequest_GlobalNetworkId = &sAEU6
+var DisassociateLinkRequest_DeviceId = &sngnw
+var DisassociateLinkRequest_LinkId = &sisFk
+
+var DisassociateLinkResponse = &sdJl9
+var DisassociateLinkResponse_LinkAssociation = &sVpAv
+
+var DisassociateNetworkScopePrincipalRequest = &sUdwU
+var DisassociateNetworkScopePrincipalRequest_NetworkScopeId = &sJcc6
+var DisassociateNetworkScopePrincipalRequest_Principal = &sjYd4
+
+var DisassociateNetworkScopePrincipalResponse = &sQ8kL
+var DisassociateNetworkScopePrincipalResponse_NetworkScopeId = &snwMH
+var DisassociateNetworkScopePrincipalResponse_Principal = &sQ5PS
+var DisassociateNetworkScopePrincipalResponse_State = &sSvr3
+var DisassociateNetworkScopePrincipalResponse_StateReason = &sD7yS
+
+var DisassociateTransitGatewayConnectPeerRequest = &sKaSk
+var DisassociateTransitGatewayConnectPeerRequest_GlobalNetworkId = &s0UO8
+var DisassociateTransitGatewayConnectPeerRequest_TransitGatewayConnectPeerArn = &s5otG
+
+var DisassociateTransitGatewayConnectPeerResponse = &sjwRl
+var DisassociateTransitGatewayConnectPeerResponse_TransitGatewayConnectPeerAssociation = &s5qaC
+
+var ExecuteCoreNetworkChangeSetRequest = &snsJY
+var ExecuteCoreNetworkChangeSetRequest_CoreNetworkId = &sg361
+var ExecuteCoreNetworkChangeSetRequest_PolicyVersionId = &sltu7
+
+var ExecuteCoreNetworkChangeSetResponse = &sDQfh
+
+var GetConnectAttachmentRequest = &sLVHF
+var GetConnectAttachmentRequest_AttachmentId = &sj6Q8
+
+var GetConnectAttachmentResponse = &sHtPI
+var GetConnectAttachmentResponse_ConnectAttachment = &s2HVb
+
+var GetConnectionsRequest = &sexZz
+var GetConnectionsRequest_GlobalNetworkId = &sFHci
+var GetConnectionsRequest_ConnectionIds = &s1Z1I
+var GetConnectionsRequest_DeviceId = &swfAF
+var GetConnectionsRequest_MaxResults = &sazJw
+var GetConnectionsRequest_NextToken = &sKbKj
+
+var GetConnectionsResponse = &sZI5M
+var GetConnectionsResponse_Connections = &stJLH
+var GetConnectionsResponse_NextToken = &smXhj
+
+var GetConnectPeerAssociationsRequest = &sVyEA
+var GetConnectPeerAssociationsRequest_GlobalNetworkId = &sdHPl
+var GetConnectPeerAssociationsRequest_ConnectPeerIds = &sFsyz
+var GetConnectPeerAssociationsRequest_MaxResults = &s7YQ1
+var GetConnectPeerAssociationsRequest_NextToken = &sPfzS
+
+var GetConnectPeerAssociationsResponse = &sK4gD
+var GetConnectPeerAssociationsResponse_ConnectPeerAssociations = &szUdZ
+var GetConnectPeerAssociationsResponse_NextToken = &sv1WC
+
+var GetConnectPeerRequest = &sGhQO
+var GetConnectPeerRequest_ConnectPeerId = &sfKeM
+
+var GetConnectPeerResponse = &stsgE
+var GetConnectPeerResponse_ConnectPeer = &s6nTA
+
+var GetContextStoreAssociationRequest = &s1BGb
+var GetContextStoreAssociationRequest_ContextStoreId = &sMDs4
+var GetContextStoreAssociationRequest_TransitGatewayArn = &sD48T
+
+var GetContextStoreAssociationResponse = &sVKr2
+var GetContextStoreAssociationResponse_ContextStoreAssociation = &swcZB
+
+var GetContextStoreRequest = &sDbNc
+var GetContextStoreRequest_ContextStoreId = &su1Un
+
+var GetContextStoreResponse = &sUFqM
+var GetContextStoreResponse_ContextStore = &siGcd
+
+var GetContextVersionRequest = &s2ODq
+var GetContextVersionRequest_ContextStoreId = &s9Sdl
+
+var GetContextVersionResponse = &skkuD
+var GetContextVersionResponse_VersionId = &srTB6
+
+var GetCoreNetworkChangeEventsRequest = &s9RPl
+var GetCoreNetworkChangeEventsRequest_CoreNetworkId = &szrKO
+var GetCoreNetworkChangeEventsRequest_PolicyVersionId = &sKC7D
+var GetCoreNetworkChangeEventsRequest_MaxResults = &sa052
+var GetCoreNetworkChangeEventsRequest_NextToken = &ssS8V
+
+var GetCoreNetworkChangeEventsResponse = &sdkim
+var GetCoreNetworkChangeEventsResponse_CoreNetworkChangeEvents = &swgYC
+var GetCoreNetworkChangeEventsResponse_NextToken = &s5nWd
+
+var GetCoreNetworkChangeSetRequest = &sa8TI
+var GetCoreNetworkChangeSetRequest_CoreNetworkId = &spWhC
+var GetCoreNetworkChangeSetRequest_PolicyVersionId = &syvLo
+var GetCoreNetworkChangeSetRequest_MaxResults = &szQ0F
+var GetCoreNetworkChangeSetRequest_NextToken = &sC9r4
+
+var GetCoreNetworkChangeSetResponse = &sW4Hk
+var GetCoreNetworkChangeSetResponse_CoreNetworkChanges = &sDIFV
+var GetCoreNetworkChangeSetResponse_NextToken = &stFXp
+
+var GetCoreNetworkRequest = &sDRXt
+var GetCoreNetworkRequest_CoreNetworkId = &sSf37
+
+var GetCoreNetworkResponse = &steaA
+var GetCoreNetworkResponse_CoreNetwork = &sM3I9
+
+var GetCoreNetworkPolicyRequest = &svNsO
+var GetCoreNetworkPolicyRequest_CoreNetworkId = &sCAbq
+var GetCoreNetworkPolicyRequest_PolicyVersionId = &sLGMZ
+var GetCoreNetworkPolicyRequest_Alias = &sSxOa
+
+var GetCoreNetworkPolicyResponse = &s5FEN
+var GetCoreNetworkPolicyResponse_CoreNetworkPolicy = &s1R4L
+
+var GetCustomerGatewayAssociationsRequest = &sbmPZ
+var GetCustomerGatewayAssociationsRequest_GlobalNetworkId = &st1Ww
+var GetCustomerGatewayAssociationsRequest_CustomerGatewayArns = &s8Nxm
+var GetCustomerGatewayAssociationsRequest_MaxResults = &sd5By
+var GetCustomerGatewayAssociationsRequest_NextToken = &srtc5
+
+var GetCustomerGatewayAssociationsResponse = &sEXoJ
+var GetCustomerGatewayAssociationsResponse_CustomerGatewayAssociations = &s0GiV
+var GetCustomerGatewayAssociationsResponse_NextToken = &sn5Jr
+
+var GetDevicesRequest = &sYNyH
+var GetDevicesRequest_GlobalNetworkId = &sif7V
+var GetDevicesRequest_DeviceIds = &siShS
+var GetDevicesRequest_SiteId = &szlXn
+var GetDevicesRequest_MaxResults = &scyC1
+var GetDevicesRequest_NextToken = &s96TD
+
+var GetDevicesResponse = &s6kiL
+var GetDevicesResponse_Devices = &s2RMP
+var GetDevicesResponse_NextToken = &ssYKF
+
+var GetDirectConnectGatewayAttachmentRequest = &shiK3
+var GetDirectConnectGatewayAttachmentRequest_AttachmentId = &sgy2i
+
+var GetDirectConnectGatewayAttachmentResponse = &sNI2v
+var GetDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = &sg7go
+
+var GetLinkAssociationsRequest = &slYv6
+var GetLinkAssociationsRequest_GlobalNetworkId = &sjKN4
+var GetLinkAssociationsRequest_DeviceId = &sc8Ra
+var GetLinkAssociationsRequest_LinkId = &sye69
+var GetLinkAssociationsRequest_MaxResults = &sClI3
+var GetLinkAssociationsRequest_NextToken = &svMYV
+
+var GetLinkAssociationsResponse = &sITrH
+var GetLinkAssociationsResponse_LinkAssociations = &sfo4D
+var GetLinkAssociationsResponse_NextToken = &s5G0B
+
+var GetLinksRequest = &sx3Ng
+var GetLinksRequest_GlobalNetworkId = &sxho1
+var GetLinksRequest_LinkIds = &sbcjU
+var GetLinksRequest_SiteId = &sloB7
+var GetLinksRequest_Type = &srxOU
+var GetLinksRequest_Provider = &sDXS9
+var GetLinksRequest_MaxResults = &sLJ2Z
+var GetLinksRequest_NextToken = &sU4US
+
+var GetLinksResponse = &sPQ9j
+var GetLinksResponse_Links = &svpEQ
+var GetLinksResponse_NextToken = &sjaC2
+
+var GetNetworkResourceCountsRequest = &sLJwi
+var GetNetworkResourceCountsRequest_GlobalNetworkId = &sTuqM
+var GetNetworkResourceCountsRequest_ResourceType = &s7s9s
+var GetNetworkResourceCountsRequest_MaxResults = &sDOu4
+var GetNetworkResourceCountsRequest_NextToken = &s87Mw
+
+var GetNetworkResourceCountsResponse = &sgRAx
+var GetNetworkResourceCountsResponse_NetworkResourceCounts = &sVzwr
+var GetNetworkResourceCountsResponse_NextToken = &sgcJH
+
+var GetNetworkResourceRelationshipsRequest = &sLs46
+var GetNetworkResourceRelationshipsRequest_GlobalNetworkId = &szn4s
+var GetNetworkResourceRelationshipsRequest_CoreNetworkId = &sgK0h
+var GetNetworkResourceRelationshipsRequest_RegisteredGatewayArn = &s2rRi
+var GetNetworkResourceRelationshipsRequest_AwsRegion = &svv0c
+var GetNetworkResourceRelationshipsRequest_AccountId = &sXt1Y
+var GetNetworkResourceRelationshipsRequest_ResourceType = &smJT0
+var GetNetworkResourceRelationshipsRequest_ResourceArn = &sb8yZ
+var GetNetworkResourceRelationshipsRequest_MaxResults = &sHgSb
+var GetNetworkResourceRelationshipsRequest_NextToken = &sMrkN
+
+var GetNetworkResourceRelationshipsResponse = &sOWL7
+var GetNetworkResourceRelationshipsResponse_Relationships = &sptq0
+var GetNetworkResourceRelationshipsResponse_NextToken = &sEqn8
+
+var GetNetworkResourcesRequest = &sQAw8
+var GetNetworkResourcesRequest_GlobalNetworkId = &sMdwb
+var GetNetworkResourcesRequest_CoreNetworkId = &snbir
+var GetNetworkResourcesRequest_RegisteredGatewayArn = &spOsz
+var GetNetworkResourcesRequest_AwsRegion = &sDi1C
+var GetNetworkResourcesRequest_AccountId = &sMctE
+var GetNetworkResourcesRequest_ResourceType = &sQOc2
+var GetNetworkResourcesRequest_ResourceArn = &sqyOd
+var GetNetworkResourcesRequest_MaxResults = &sQt8P
+var GetNetworkResourcesRequest_NextToken = &sH6uo
+
+var GetNetworkResourcesResponse = &sE5b6
+var GetNetworkResourcesResponse_NetworkResources = &sd1Xe
+var GetNetworkResourcesResponse_NextToken = &s4hMc
+
+var GetNetworkRoutesRequest = &s1H3d
+var GetNetworkRoutesRequest_GlobalNetworkId = &sWZfJ
+var GetNetworkRoutesRequest_RouteTableIdentifier = &siCcA
+var GetNetworkRoutesRequest_ExactCidrMatches = &s9TqV
+var GetNetworkRoutesRequest_LongestPrefixMatches = &shE7q
+var GetNetworkRoutesRequest_SubnetOfMatches = &siCKi
+var GetNetworkRoutesRequest_SupernetOfMatches = &sFCfQ
+var GetNetworkRoutesRequest_PrefixListIds = &s2v3V
+var GetNetworkRoutesRequest_States = &s0FSw
+var GetNetworkRoutesRequest_Types = &sjjdt
+var GetNetworkRoutesRequest_DestinationFilters = &sUkBY
+var GetNetworkRoutesRequest_MaxResults = &swaNN
+var GetNetworkRoutesRequest_NextToken = &sFfka
+
+var GetNetworkRoutesResponse = &szAqZ
+var GetNetworkRoutesResponse_RouteTableArn = &smVcy
+var GetNetworkRoutesResponse_CoreNetworkSegmentEdge = &sxBJG
+var GetNetworkRoutesResponse_CoreNetworkNetworkFunctionGroup = &sPaqj
+var GetNetworkRoutesResponse_RouteTableType = &s8PIr
+var GetNetworkRoutesResponse_RouteTableTimestamp = &srGfV
+var GetNetworkRoutesResponse_NetworkRoutes = &sSRvr
+var GetNetworkRoutesResponse_NextToken = &s7eqN
+
+var GetNetworkScopeRequest = &shYqt
+var GetNetworkScopeRequest_NetworkScopeId = &sfyPL
+
+var GetNetworkScopeResponse = &sI0No
+var GetNetworkScopeResponse_NetworkScope = &sI431
+
+var GetNetworkTelemetryRequest = &s3W3e
+var GetNetworkTelemetryRequest_GlobalNetworkId = &sRYvb
+var GetNetworkTelemetryRequest_CoreNetworkId = &s2vF5
+var GetNetworkTelemetryRequest_RegisteredGatewayArn = &sD81H
+var GetNetworkTelemetryRequest_AwsRegion = &sG1zx
+var GetNetworkTelemetryRequest_AccountId = &sXR3n
+var GetNetworkTelemetryRequest_ResourceType = &sLMXY
+var GetNetworkTelemetryRequest_ResourceArn = &sm3MP
+var GetNetworkTelemetryRequest_MaxResults = &sF4FO
+var GetNetworkTelemetryRequest_NextToken = &sAuEi
+
+var GetNetworkTelemetryResponse = &suHri
+var GetNetworkTelemetryResponse_NetworkTelemetry = &sVVvg
+var GetNetworkTelemetryResponse_NextToken = &sAp3g
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_PolicyDocument = &sc3ix
+
+var GetRouteAnalysisRequest = &s6CZJ
+var GetRouteAnalysisRequest_GlobalNetworkId = &s1t0b
+var GetRouteAnalysisRequest_RouteAnalysisId = &sa66J
+
+var GetRouteAnalysisResponse = &s1GHi
+var GetRouteAnalysisResponse_RouteAnalysis = &sqyjV
+
+var GetSitesRequest = &smz8M
+var GetSitesRequest_GlobalNetworkId = &sPg2T
+var GetSitesRequest_SiteIds = &suUjj
+var GetSitesRequest_MaxResults = &sUrKN
+var GetSitesRequest_NextToken = &sdAUJ
+
+var GetSitesResponse = &sSHUm
+var GetSitesResponse_Sites = &sepf0
+var GetSitesResponse_NextToken = &sOulJ
+
+var GetSiteToSiteVpnAttachmentRequest = &sybNj
+var GetSiteToSiteVpnAttachmentRequest_AttachmentId = &sCVFr
+
+var GetSiteToSiteVpnAttachmentResponse = &sJzuU
+var GetSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = &sJnZ2
+
+var GetSseConnectAttachmentRequest = &sSc6I
+var GetSseConnectAttachmentRequest_AttachmentId = &slvQV
+
+var GetSseConnectAttachmentResponse = &sQ8Tb
+var GetSseConnectAttachmentResponse_SseConnectAttachment = &sxVm3
+
+var GetSseConnectRequest = &srJb2
+var GetSseConnectRequest_SseConnectId = &sl5sS
+
+var GetSseConnectResponse = &sbkGX
+var GetSseConnectResponse_SseConnect = &s0nx4
+
+var GetSseConnectRoutesRequest = &scVWK
+var GetSseConnectRoutesRequest_SseConnectId = &sMzxC
+var GetSseConnectRoutesRequest_RegionName = &sjLuL
+var GetSseConnectRoutesRequest_MaxResults = &sFt4C
+var GetSseConnectRoutesRequest_NextToken = &skd4D
+var GetSseConnectRoutesRequest_DestinationFilters = &sAyUg
+var GetSseConnectRoutesRequest_ExactCidrMatches = &sRay0
+
+var GetSseConnectRoutesResponse = &s6E4C
+var GetSseConnectRoutesResponse_Routes = &s5m56
+var GetSseConnectRoutesResponse_NextToken = &sNofm
+
+var GetSseConnectTransitGatewayAttachmentRequest = &seXL9
+var GetSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId = &svfSX
+
+var GetSseConnectTransitGatewayAttachmentResponse = &sCC0H
+var GetSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = &sGmoA
+
+var GetTransitGatewayConnectPeerAssociationsRequest = &sEMQ0
+var GetTransitGatewayConnectPeerAssociationsRequest_GlobalNetworkId = &s0yjS
+var GetTransitGatewayConnectPeerAssociationsRequest_TransitGatewayConnectPeerArns = &sjoA4
+var GetTransitGatewayConnectPeerAssociationsRequest_MaxResults = &sNypG
+var GetTransitGatewayConnectPeerAssociationsRequest_NextToken = &syN9h
+
+var GetTransitGatewayConnectPeerAssociationsResponse = &sUBbr
+var GetTransitGatewayConnectPeerAssociationsResponse_TransitGatewayConnectPeerAssociations = &shwFV
+var GetTransitGatewayConnectPeerAssociationsResponse_NextToken = &sgC2e
+
+var GetTransitGatewayPeeringRequest = &sTZXF
+var GetTransitGatewayPeeringRequest_PeeringId = &so7df
+
+var GetTransitGatewayPeeringResponse = &s0UAU
+var GetTransitGatewayPeeringResponse_TransitGatewayPeering = &sKZDc
+
+var GetTransitGatewayRegistrationsRequest = &szi71
+var GetTransitGatewayRegistrationsRequest_GlobalNetworkId = &se4Hc
+var GetTransitGatewayRegistrationsRequest_TransitGatewayArns = &sh853
+var GetTransitGatewayRegistrationsRequest_MaxResults = &sYhkt
+var GetTransitGatewayRegistrationsRequest_NextToken = &syCKb
+
+var GetTransitGatewayRegistrationsResponse = &s6OJ0
+var GetTransitGatewayRegistrationsResponse_TransitGatewayRegistrations = &sSman
+var GetTransitGatewayRegistrationsResponse_NextToken = &sgdv9
+
+var GetTransitGatewayRouteTableAttachmentRequest = &sogFm
+var GetTransitGatewayRouteTableAttachmentRequest_AttachmentId = &snURY
+
+var GetTransitGatewayRouteTableAttachmentResponse = &sb6gv
+var GetTransitGatewayRouteTableAttachmentResponse_TransitGatewayRouteTableAttachment = &sXOWS
+
+var GetVpcAttachmentRequest = &sepyP
+var GetVpcAttachmentRequest_AttachmentId = &szQhu
+
+var GetVpcAttachmentResponse = &sr1so
+var GetVpcAttachmentResponse_VpcAttachment = &s82Aw
+
+var ListAttachmentNatConfigurationsRequest = &s52b0
+var ListAttachmentNatConfigurationsRequest_CoreNetworkId = &swp5L
+var ListAttachmentNatConfigurationsRequest_AttachmentId = &ssA63
+var ListAttachmentNatConfigurationsRequest_Filters = &sTIVr
+var ListAttachmentNatConfigurationsRequest_MaxResults = &smTHv
+var ListAttachmentNatConfigurationsRequest_NextToken = &syFmY
+
+var ListAttachmentNatConfigurationsResponse = &sbVKO
+var ListAttachmentNatConfigurationsResponse_AttachmentNatConfigurations = &sVZ2z
+var ListAttachmentNatConfigurationsResponse_NextToken = &s5zxQ
+
+var ListAttachmentRoutingPolicyAssociationsRequest = &ssPSR
+var ListAttachmentRoutingPolicyAssociationsRequest_CoreNetworkId = &s5RaU
+var ListAttachmentRoutingPolicyAssociationsRequest_AttachmentId = &sEwnG
+var ListAttachmentRoutingPolicyAssociationsRequest_MaxResults = &s2q1A
+var ListAttachmentRoutingPolicyAssociationsRequest_NextToken = &s2BM1
+
+var ListAttachmentRoutingPolicyAssociationsResponse = &s3XyI
+var ListAttachmentRoutingPolicyAssociationsResponse_AttachmentRoutingPolicyAssociations = &sddIF
+var ListAttachmentRoutingPolicyAssociationsResponse_NextToken = &sWWIA
+
+var ListAttachmentsRequest = &sJ5q0
+var ListAttachmentsRequest_CoreNetworkId = &sls9f
+var ListAttachmentsRequest_AttachmentType = &sR7xg
+var ListAttachmentsRequest_EdgeLocation = &sAITR
+var ListAttachmentsRequest_State = &shPV7
+var ListAttachmentsRequest_MaxResults = &seQl0
+var ListAttachmentsRequest_NextToken = &symox
+
+var ListAttachmentsResponse = &srv6a
+var ListAttachmentsResponse_Attachments = &sdp7k
+var ListAttachmentsResponse_NextToken = &szJMS
+
+var ListConnectPeersRequest = &sgp3J
+var ListConnectPeersRequest_CoreNetworkId = &se1Ug
+var ListConnectPeersRequest_ConnectAttachmentId = &skwKI
+var ListConnectPeersRequest_MaxResults = &sFxuM
+var ListConnectPeersRequest_NextToken = &sQo7r
+
+var ListConnectPeersResponse = &sk6qn
+var ListConnectPeersResponse_ConnectPeers = &sGpeN
+var ListConnectPeersResponse_NextToken = &s2iZ7
+
+var ListContextChangesRequest = &spVeR
+var ListContextChangesRequest_ContextStoreId = &sw81y
+var ListContextChangesRequest_FromVersionId = &snoBn
+var ListContextChangesRequest_MaxResults = &s24yU
+var ListContextChangesRequest_NextToken = &ssI6W
+
+var ListContextChangesResponse = &s7Z4D
+var ListContextChangesResponse_ContextChanges = &sgTss
+var ListContextChangesResponse_FromVersionId = &sYLj5
+var ListContextChangesResponse_ToVersionId = &s4oEB
+var ListContextChangesResponse_NextToken = &slplN
+
+var ListContextsRequest = &sgIfX
+var ListContextsRequest_ContextStoreId = &sNMsR
+var ListContextsRequest_MaxResults = &sxNkJ
+var ListContextsRequest_NextToken = &siIpB
+
+var ListContextsResponse = &sZxc7
+var ListContextsResponse_Contexts = &sftqM
+var ListContextsResponse_NextToken = &szbUP
+var ListContextsResponse_VersionId = &sBVwB
+
+var ListContextStoreAssociationsRequest = &sJKjb
+var ListContextStoreAssociationsRequest_ContextStoreId = &syzDO
+var ListContextStoreAssociationsRequest_MaxResults = &skewc
+var ListContextStoreAssociationsRequest_NextToken = &scaPe
+
+var ListContextStoreAssociationsResponse = &sEPzz
+var ListContextStoreAssociationsResponse_ContextStoreAssociations = &sBqw4
+var ListContextStoreAssociationsResponse_NextToken = &s0wcA
+
+var ListContextStoresRequest = &svD0I
+var ListContextStoresRequest_GlobalNetworkId = &sVEpf
+var ListContextStoresRequest_MaxResults = &smCY8
+var ListContextStoresRequest_NextToken = &si5oE
+
+var ListContextStoresResponse = &svs1g
+var ListContextStoresResponse_ContextStores = &saRTh
+var ListContextStoresResponse_NextToken = &sg5XZ
+
+var ListCoreNetworkDryRunRoutesRequest = &syOH3
+var ListCoreNetworkDryRunRoutesRequest_CoreNetworkId = &sjciH
+var ListCoreNetworkDryRunRoutesRequest_EdgeLocation = &sYmsP
+var ListCoreNetworkDryRunRoutesRequest_SegmentName = &sJNlQ
+var ListCoreNetworkDryRunRoutesRequest_NetworkFunctionGroupName = &sWF4v
+var ListCoreNetworkDryRunRoutesRequest_PolicyVersionId = &sptTV
+var ListCoreNetworkDryRunRoutesRequest_ExactCidrMatches = &six7G
+var ListCoreNetworkDryRunRoutesRequest_LongestPrefixMatches = &skjCD
+var ListCoreNetworkDryRunRoutesRequest_SubnetOfMatches = &sPMnW
+var ListCoreNetworkDryRunRoutesRequest_SupernetOfMatches = &s4c0g
+var ListCoreNetworkDryRunRoutesRequest_PrefixListIds = &sJHFi
+var ListCoreNetworkDryRunRoutesRequest_States = &sh8hg
+var ListCoreNetworkDryRunRoutesRequest_Types = &slpCu
+var ListCoreNetworkDryRunRoutesRequest_DestinationFilters = &sNcjR
+var ListCoreNetworkDryRunRoutesRequest_DryRunChangeStates = &slCSN
+var ListCoreNetworkDryRunRoutesRequest_IsOverlappingRoute = &sXaLz
+var ListCoreNetworkDryRunRoutesRequest_MaxResults = &spKHS
+var ListCoreNetworkDryRunRoutesRequest_NextToken = &sgI0P
+
+var ListCoreNetworkDryRunRoutesResponse = &sXtP0
+var ListCoreNetworkDryRunRoutesResponse_NetworkRoutes = &sfZoI
+var ListCoreNetworkDryRunRoutesResponse_NextToken = &s8OpE
+
+var ListCoreNetworkPolicyVersionsRequest = &syGBy
+var ListCoreNetworkPolicyVersionsRequest_CoreNetworkId = &sIZuR
+var ListCoreNetworkPolicyVersionsRequest_MaxResults = &sLhSu
+var ListCoreNetworkPolicyVersionsRequest_NextToken = &sZlFc
+
+var ListCoreNetworkPolicyVersionsResponse = &sqjkI
+var ListCoreNetworkPolicyVersionsResponse_CoreNetworkPolicyVersions = &sGdXJ
+var ListCoreNetworkPolicyVersionsResponse_NextToken = &s5uch
+
+var ListCoreNetworkPrefixListAssociationsRequest = &sVbgg
+var ListCoreNetworkPrefixListAssociationsRequest_CoreNetworkId = &shGls
+var ListCoreNetworkPrefixListAssociationsRequest_PrefixListArn = &sBkFI
+var ListCoreNetworkPrefixListAssociationsRequest_MaxResults = &skxlZ
+var ListCoreNetworkPrefixListAssociationsRequest_NextToken = &smQvv
+
+var ListCoreNetworkPrefixListAssociationsResponse = &s941i
+var ListCoreNetworkPrefixListAssociationsResponse_PrefixListAssociations = &sQyOk
+var ListCoreNetworkPrefixListAssociationsResponse_NextToken = &shhCI
+
+var ListCoreNetworkRoutingInformationRequest = &sy2MI
+var ListCoreNetworkRoutingInformationRequest_CoreNetworkId = &s2sGn
+var ListCoreNetworkRoutingInformationRequest_SegmentName = &sC28P
+var ListCoreNetworkRoutingInformationRequest_EdgeLocation = &sO7aF
+var ListCoreNetworkRoutingInformationRequest_NextHopFilters = &sjsuZ
+var ListCoreNetworkRoutingInformationRequest_ExactPrefixMatches = &s1Zty
+var ListCoreNetworkRoutingInformationRequest_LongestPrefixMatches = &sYSMB
+var ListCoreNetworkRoutingInformationRequest_SubnetOfMatches = &sDGZj
+var ListCoreNetworkRoutingInformationRequest_SupernetOfMatches = &scAtF
+var ListCoreNetworkRoutingInformationRequest_LocalPreferenceMatches = &sbIE7
+var ListCoreNetworkRoutingInformationRequest_ExactAsPathMatches = &seUp0
+var ListCoreNetworkRoutingInformationRequest_MedMatches = &s60Q8
+var ListCoreNetworkRoutingInformationRequest_CommunityMatches = &sKt8Y
+var ListCoreNetworkRoutingInformationRequest_MaxResults = &sMUQd
+var ListCoreNetworkRoutingInformationRequest_NextToken = &sCPB7
+
+var ListCoreNetworkRoutingInformationResponse = &sK0tr
+var ListCoreNetworkRoutingInformationResponse_CoreNetworkRoutingInformation = &szVTv
+var ListCoreNetworkRoutingInformationResponse_NextToken = &sg4ln
+
+var ListCoreNetworksRequest = &stlgF
+var ListCoreNetworksRequest_MaxResults = &sFLTV
+var ListCoreNetworksRequest_NextToken = &sSzi6
+
+var ListCoreNetworksResponse = &s2Z8s
+var ListCoreNetworksResponse_CoreNetworks = &sxenP
+var ListCoreNetworksResponse_NextToken = &sVKMI
+
+var ListNetworkScopePrincipalsRequest = &s6o8U
+var ListNetworkScopePrincipalsRequest_NetworkScopeId = &sGKMR
+var ListNetworkScopePrincipalsRequest_Principals = &skDyP
+var ListNetworkScopePrincipalsRequest_MaxResults = &sT2Su
+var ListNetworkScopePrincipalsRequest_NextToken = &sYo8H
+
+var ListNetworkScopePrincipalsResponse = &sKOIh
+var ListNetworkScopePrincipalsResponse_NetworkScopePrincipals = &szLKB
+var ListNetworkScopePrincipalsResponse_NextToken = &sKgZr
+
+var ListNetworkScopesRequest = &sMZjo
+var ListNetworkScopesRequest_MaxResults = &su54Z
+var ListNetworkScopesRequest_NextToken = &sL473
+
+var ListNetworkScopesResponse = &s9zdE
+var ListNetworkScopesResponse_NetworkScopes = &sVzRm
+var ListNetworkScopesResponse_NextToken = &sry9z
+
+var ListOrganizationServiceAccessStatusRequest = &s2HMi
+var ListOrganizationServiceAccessStatusRequest_MaxResults = &shqZg
+var ListOrganizationServiceAccessStatusRequest_NextToken = &sjgIK
+
+var ListOrganizationServiceAccessStatusResponse = &s2QXv
+var ListOrganizationServiceAccessStatusResponse_OrganizationStatus = &sdPTv
+var ListOrganizationServiceAccessStatusResponse_NextToken = &sRuc5
+
+var ListPeeringsRequest = &saXMz
+var ListPeeringsRequest_CoreNetworkId = &s9Dsm
+var ListPeeringsRequest_PeeringType = &s5bbQ
+var ListPeeringsRequest_EdgeLocation = &sENng
+var ListPeeringsRequest_State = &sjWqT
+var ListPeeringsRequest_MaxResults = &sehUG
+var ListPeeringsRequest_NextToken = &sUsMv
+
+var ListPeeringsResponse = &sOEFF
+var ListPeeringsResponse_Peerings = &sZOHo
+var ListPeeringsResponse_NextToken = &shoBK
+
+var ListSseConnectsRequest = &srgD5
+var ListSseConnectsRequest_MaxResults = &shyUz
+var ListSseConnectsRequest_NextToken = &siQe4
+
+var ListSseConnectsResponse = &sg5qz
+var ListSseConnectsResponse_SseConnects = &sWmhM
+var ListSseConnectsResponse_NextToken = &suzfh
+
+var ListSseConnectTransitGatewayAttachmentsRequest = &si6Fu
+var ListSseConnectTransitGatewayAttachmentsRequest_SseConnectId = &sJhSc
+var ListSseConnectTransitGatewayAttachmentsRequest_MaxResults = &sBbcL
+var ListSseConnectTransitGatewayAttachmentsRequest_NextToken = &sjwGI
+
+var ListSseConnectTransitGatewayAttachmentsResponse = &slwwa
+var ListSseConnectTransitGatewayAttachmentsResponse_SseConnectTransitGatewayAttachments = &stdyH
+var ListSseConnectTransitGatewayAttachmentsResponse_NextToken = &snIPu
+
+var ListSSERegionsRequest = &s3DMv
+var ListSSERegionsRequest_SseVendor = &sDk4e
+var ListSSERegionsRequest_MaxResults = &suntw
+var ListSSERegionsRequest_NextToken = &sTobt
+
+var ListSSERegionsResponse = &sCIe1
+var ListSSERegionsResponse_Regions = &sdksI
+var ListSSERegionsResponse_NextToken = &sajxR
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_TagList = &sWdUJ
+
+var PutAttachmentRoutingPolicyLabelRequest = &sR1mP
+var PutAttachmentRoutingPolicyLabelRequest_CoreNetworkId = &sOGXW
+var PutAttachmentRoutingPolicyLabelRequest_AttachmentId = &stpHT
+var PutAttachmentRoutingPolicyLabelRequest_RoutingPolicyLabel = &syOU4
+var PutAttachmentRoutingPolicyLabelRequest_ClientToken = &sKfyk
+
+var PutAttachmentRoutingPolicyLabelResponse = &so2Rj
+var PutAttachmentRoutingPolicyLabelResponse_CoreNetworkId = &s53QU
+var PutAttachmentRoutingPolicyLabelResponse_AttachmentId = &sHTn2
+var PutAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel = &swQIj
+
+var PutCoreNetworkPolicyRequest = &su1is
+var PutCoreNetworkPolicyRequest_CoreNetworkId = &sLmoJ
+var PutCoreNetworkPolicyRequest_PolicyDocument = &sZ57g
+var PutCoreNetworkPolicyRequest_Description = &s8XHz
+var PutCoreNetworkPolicyRequest_LatestVersionId = &sgkfw
+var PutCoreNetworkPolicyRequest_ClientToken = &s2t4K
+
+var PutCoreNetworkPolicyResponse = &soTEm
+var PutCoreNetworkPolicyResponse_CoreNetworkPolicy = &sj48V
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_PolicyDocument = &sGTMM
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+
+var PutResourcePolicyResponse = &sV188
+
+var RegisterTransitGatewayRequest = &sOzEk
+var RegisterTransitGatewayRequest_GlobalNetworkId = &sphri
+var RegisterTransitGatewayRequest_TransitGatewayArn = &sF5R0
+
+var RegisterTransitGatewayResponse = &svAq0
+var RegisterTransitGatewayResponse_TransitGatewayRegistration = &s42mp
+
+var RejectAttachmentRequest = &sHAFc
+var RejectAttachmentRequest_AttachmentId = &sjjrF
+
+var RejectAttachmentResponse = &s2q6H
+var RejectAttachmentResponse_Attachment = &snJ2a
+
+var RemoveAttachmentRoutingPolicyLabelRequest = &sde0n
+var RemoveAttachmentRoutingPolicyLabelRequest_CoreNetworkId = &sDXpf
+var RemoveAttachmentRoutingPolicyLabelRequest_AttachmentId = &s2uvz
+
+var RemoveAttachmentRoutingPolicyLabelResponse = &s7Is9
+var RemoveAttachmentRoutingPolicyLabelResponse_CoreNetworkId = &sZUV1
+var RemoveAttachmentRoutingPolicyLabelResponse_AttachmentId = &s1ecO
+var RemoveAttachmentRoutingPolicyLabelResponse_RoutingPolicyLabel = &sjs39
+
+var RestoreCoreNetworkPolicyVersionRequest = &sB543
+var RestoreCoreNetworkPolicyVersionRequest_CoreNetworkId = &sHgBz
+var RestoreCoreNetworkPolicyVersionRequest_PolicyVersionId = &smesN
+
+var RestoreCoreNetworkPolicyVersionResponse = &soQa8
+var RestoreCoreNetworkPolicyVersionResponse_CoreNetworkPolicy = &s99Sm
+
+var StartCoreNetworkPolicyDryRunRequest = &sj7wu
+var StartCoreNetworkPolicyDryRunRequest_CoreNetworkId = &spdH2
+var StartCoreNetworkPolicyDryRunRequest_PolicyVersionId = &sVPd5
+var StartCoreNetworkPolicyDryRunRequest_ClientToken = &sYFjM
+
+var StartCoreNetworkPolicyDryRunResponse = &sHC9S
+var StartCoreNetworkPolicyDryRunResponse_CoreNetworkId = &saREB
+var StartCoreNetworkPolicyDryRunResponse_PolicyVersionId = &sRFwo
+var StartCoreNetworkPolicyDryRunResponse_DryRunState = &swgOP
+
+var StartOrganizationServiceAccessUpdateRequest = &s0hSW
+var StartOrganizationServiceAccessUpdateRequest_Action = &sAE78
+
+var StartOrganizationServiceAccessUpdateResponse = &s8VK0
+var StartOrganizationServiceAccessUpdateResponse_OrganizationStatus = &ssdCQ
+
+var StartRouteAnalysisRequest = &s6JmU
+var StartRouteAnalysisRequest_GlobalNetworkId = &shJO7
+var StartRouteAnalysisRequest_Source = &sszmn
+var StartRouteAnalysisRequest_Destination = &sqEjk
+var StartRouteAnalysisRequest_IncludeReturnPath = &sLrxR
+var StartRouteAnalysisRequest_UseMiddleboxes = &sCSJN
+
+var StartRouteAnalysisResponse = &seWND
+var StartRouteAnalysisResponse_RouteAnalysis = &s3KeG
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAttachmentNatConfigurationRequest = &sIIom
+var UpdateAttachmentNatConfigurationRequest_AttachmentId = &skIp3
+var UpdateAttachmentNatConfigurationRequest_NatGatewaySupport = &s0SER
+var UpdateAttachmentNatConfigurationRequest_NatSystemRouteSupport = &s8Eu9
+var UpdateAttachmentNatConfigurationRequest_NatGatewayRules = &sto30
+var UpdateAttachmentNatConfigurationRequest_ClientToken = &sigvJ
+
+var UpdateAttachmentNatConfigurationResponse = &s31sm
+var UpdateAttachmentNatConfigurationResponse_AttachmentId = &szsGJ
+var UpdateAttachmentNatConfigurationResponse_NatGatewaySupport = &slht6
+var UpdateAttachmentNatConfigurationResponse_NatSystemRouteSupport = &sS6kn
+var UpdateAttachmentNatConfigurationResponse_NatGatewayRules = &swWlc
+
+var UpdateConnectionRequest = &s2upC
+var UpdateConnectionRequest_GlobalNetworkId = &s4J5D
+var UpdateConnectionRequest_ConnectionId = &smrOE
+var UpdateConnectionRequest_LinkId = &sXBGR
+var UpdateConnectionRequest_ConnectedLinkId = &sVV1j
+var UpdateConnectionRequest_Description = &sr1f0
+
+var UpdateConnectionResponse = &spM0v
+var UpdateConnectionResponse_Connection = &sbYow
+
+var UpdateContextStoreRequest = &s3OAV
+var UpdateContextStoreRequest_ContextStoreId = &sgcps
+var UpdateContextStoreRequest_Description = &snYni
+
+var UpdateContextStoreResponse = &stOXm
+var UpdateContextStoreResponse_ContextStore = &s7e92
+
+var UpdateCoreNetworkRequest = &sgtKz
+var UpdateCoreNetworkRequest_CoreNetworkId = &sqCrS
+var UpdateCoreNetworkRequest_Description = &snHZv
+
+var UpdateCoreNetworkResponse = &sAzgY
+var UpdateCoreNetworkResponse_CoreNetwork = &sLM8R
+
+var UpdateDeviceRequest = &sDdAv
+var UpdateDeviceRequest_GlobalNetworkId = &stTRD
+var UpdateDeviceRequest_DeviceId = &sCFtr
+var UpdateDeviceRequest_AWSLocation = &sIF2t
+var UpdateDeviceRequest_Description = &sX2SR
+var UpdateDeviceRequest_Type = &sCVt0
+var UpdateDeviceRequest_Vendor = &sqCLR
+var UpdateDeviceRequest_Model = &sgklM
+var UpdateDeviceRequest_SerialNumber = &sN9Ue
+var UpdateDeviceRequest_Location = &siZcm
+var UpdateDeviceRequest_SiteId = &s8K64
+
+var UpdateDeviceResponse = &sR4W1
+var UpdateDeviceResponse_Device = &smfzE
+
+var UpdateDirectConnectGatewayAttachmentRequest = &sQRkO
+var UpdateDirectConnectGatewayAttachmentRequest_AttachmentId = &svZAD
+var UpdateDirectConnectGatewayAttachmentRequest_EdgeLocations = &sIbvU
+
+var UpdateDirectConnectGatewayAttachmentResponse = &sftjG
+var UpdateDirectConnectGatewayAttachmentResponse_DirectConnectGatewayAttachment = &sqHON
+
+var UpdateGlobalNetworkRequest = &sGIGf
+var UpdateGlobalNetworkRequest_GlobalNetworkId = &sR6ur
+var UpdateGlobalNetworkRequest_Description = &sEAro
+
+var UpdateGlobalNetworkResponse = &svehk
+var UpdateGlobalNetworkResponse_GlobalNetwork = &sLJSw
+
+var UpdateLinkRequest = &sEltk
+var UpdateLinkRequest_GlobalNetworkId = &stSXF
+var UpdateLinkRequest_LinkId = &sxNaB
+var UpdateLinkRequest_Description = &sB3T0
+var UpdateLinkRequest_Type = &sRLuc
+var UpdateLinkRequest_Bandwidth = &sOB2f
+var UpdateLinkRequest_Provider = &sDQTK
+
+var UpdateLinkResponse = &scMUe
+var UpdateLinkResponse_Link = &slFXq
+
+var UpdateNetworkResourceMetadataRequest = &sZv8A
+var UpdateNetworkResourceMetadataRequest_GlobalNetworkId = &s2I1P
+var UpdateNetworkResourceMetadataRequest_ResourceArn = &s4lCc
+var UpdateNetworkResourceMetadataRequest_Metadata = &sUAir
+
+var UpdateNetworkResourceMetadataResponse = &sDLdI
+var UpdateNetworkResourceMetadataResponse_ResourceArn = &sga2r
+var UpdateNetworkResourceMetadataResponse_Metadata = &sPnzg
+
+var UpdateNetworkScopeRequest = &sP11v
+var UpdateNetworkScopeRequest_NetworkScopeId = &suE4I
+var UpdateNetworkScopeRequest_Name = &shEAJ
+var UpdateNetworkScopeRequest_NetworkScopeRegions = &s4xzP
+
+var UpdateNetworkScopeResponse = &sUIQK
+var UpdateNetworkScopeResponse_NetworkScope = &sE8sb
+
+var UpdateSiteRequest = &sntVA
+var UpdateSiteRequest_GlobalNetworkId = &seMLd
+var UpdateSiteRequest_SiteId = &s36EO
+var UpdateSiteRequest_Description = &s7SDL
+var UpdateSiteRequest_Location = &spLmL
+
+var UpdateSiteResponse = &slI60
+var UpdateSiteResponse_Site = &sSscB
+
+var UpdateSseConnectRequest = &sVPFX
+var UpdateSseConnectRequest_SseConnectId = &sZHWK
+var UpdateSseConnectRequest_SseRegions = &sd2Px
+var UpdateSseConnectRequest_Description = &sPAav
+var UpdateSseConnectRequest_DryRun = &sMnkF
+
+var UpdateSseConnectResponse = &s7Bza
+var UpdateSseConnectResponse_SseConnect = &svCJh
+
+var UpdateVpcAttachmentRequest = &sCIqM
+var UpdateVpcAttachmentRequest_AttachmentId = &sodFh
+var UpdateVpcAttachmentRequest_AddSubnetArns = &szrEK
+var UpdateVpcAttachmentRequest_RemoveSubnetArns = &sCLRJ
+var UpdateVpcAttachmentRequest_Options = &smRDG
+
+var UpdateVpcAttachmentResponse = &sCXTe
+var UpdateVpcAttachmentResponse_VpcAttachment = &sOMP4
+
+var NetworkManager = &smithy.ServiceSchema{Schema: &sGNuJ, Version: "2019-07-05"}

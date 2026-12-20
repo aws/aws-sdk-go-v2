@@ -1,0 +1,5 @@
+PATCH /apps/__AppId__/payment?scope=sandbox
+
+Content-Type: application/json
+
+{"developerAddress":{"city":"__City__","country":"__Country__","postalCode":"__PostalCode__","state":"__State__","street1":"__Street1__","street2":"__Street2__"},"displayName":"__DisplayName__","email":"__Email__","invoiceLogo":"YmxvYg==","legalName":"__LegalName__","paymentRegistrationId":"__PaymentRegistrationId__","supportEmail":"__SupportEmail__","supportPhone":"__SupportPhone__","taxRegistrationNumber":"__TaxRegistrationNumber__","taxRegistrations":[{"collectionType":"__CollectionType__","countryCode":"__CountryCode__","locality":"__Locality__","registrationId":"__RegistrationId__","registrationType":"SALES_USE","state":"__State__"},{"collectionType":"__CollectionType__","countryCode":"__CountryCode__","locality":"__Locality__","registrationId":"__RegistrationId__","registrationType":"SALES_USE","state":"__State__"}]}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetClientVpnEndpointAuthorizationPolicyResponse><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><description>__Description__</description><policyDocument>__PolicyDocument__</policyDocument><shadowMode>enabled</shadowMode><status>creating</status></GetClientVpnEndpointAuthorizationPolicyResponse>

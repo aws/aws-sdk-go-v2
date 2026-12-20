@@ -3,4 +3,4 @@ POST /
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SageMaker.ListProjects
 
-{"CreationTimeAfter":946684800,"CreationTimeBefore":946684800,"MaxResults":1,"NameContains":"__NameContains__","NextToken":"__NextToken__","SortBy":"Name","SortOrder":"Ascending"}
+{"CreationTimeAfter":946684800,"CreationTimeBefore":946684800,"MaxResults":1,"NameContains":"__NameContains__","NextToken":"__NextToken__","ProjectType":"CLASSIC","SortBy":"Name","SortOrder":"Ascending"}

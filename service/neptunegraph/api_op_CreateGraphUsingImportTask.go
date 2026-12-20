@@ -17,8 +17,15 @@ import (
 //
 // The data can be loaded from files in S3 that in either the [Gremlin CSV format] or the [openCypher load format].
 //
+// Graph session cannot be created using this API. Create an empty Graph Session
+// using [CreateGraph]or restore a snapshot as Graph Session using [RestoreGraphFromSnapshot] and use [neptune.load CALL procedure] to load data into
+// the Graph Session instead.
+//
 // [Gremlin CSV format]: https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html
+// [RestoreGraphFromSnapshot]: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_RestoreGraphFromSnapshot.html
+// [neptune.load CALL procedure]: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/batch-load.html
 // [openCypher load format]: https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html
+// [CreateGraph]: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_CreateGraph.html
 func (c *Client) CreateGraphUsingImportTask(ctx context.Context, params *CreateGraphUsingImportTaskInput, optFns ...func(*Options)) (*CreateGraphUsingImportTaskOutput, error) {
 	if params == nil {
 		params = &CreateGraphUsingImportTaskInput{}
@@ -149,7 +156,9 @@ func (v *CreateGraphUsingImportTaskInput) SerializeMembers(s smithy.ShapeSeriali
 	if v.GraphName != nil {
 		s.WriteString(schemas.CreateGraphUsingImportTaskInput_graphName, *v.GraphName)
 	}
-	serializeImportOptions(s, schemas.CreateGraphUsingImportTaskInput_importOptions, v.ImportOptions)
+	if v.ImportOptions != nil {
+		serializeImportOptions(s, schemas.CreateGraphUsingImportTaskInput_importOptions, v.ImportOptions)
+	}
 	if v.KmsKeyIdentifier != nil {
 		s.WriteString(schemas.CreateGraphUsingImportTaskInput_kmsKeyIdentifier, *v.KmsKeyIdentifier)
 	}
@@ -174,7 +183,9 @@ func (v *CreateGraphUsingImportTaskInput) SerializeMembers(s smithy.ShapeSeriali
 	if v.Source != nil {
 		s.WriteString(schemas.CreateGraphUsingImportTaskInput_source, *v.Source)
 	}
-	serializeTagMap(s, schemas.CreateGraphUsingImportTaskInput_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateGraphUsingImportTaskInput_tags, v.Tags)
+	}
 	if v.VectorSearchConfiguration != nil {
 		s.WriteStruct(schemas.CreateGraphUsingImportTaskInput_vectorSearchConfiguration)
 		v.VectorSearchConfiguration.SerializeMembers(s)
@@ -250,7 +261,9 @@ func (v *CreateGraphUsingImportTaskOutput) SerializeMembers(s smithy.ShapeSerial
 	if v.GraphId != nil {
 		s.WriteString(schemas.CreateGraphUsingImportTaskOutput_graphId, *v.GraphId)
 	}
-	serializeImportOptions(s, schemas.CreateGraphUsingImportTaskOutput_importOptions, v.ImportOptions)
+	if v.ImportOptions != nil {
+		serializeImportOptions(s, schemas.CreateGraphUsingImportTaskOutput_importOptions, v.ImportOptions)
+	}
 	if v.ParquetType != "" {
 		s.WriteString(schemas.CreateGraphUsingImportTaskOutput_parquetType, string(v.ParquetType))
 	}

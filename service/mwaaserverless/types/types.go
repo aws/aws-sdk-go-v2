@@ -57,8 +57,8 @@ type DefinitionS3Location struct {
 	// This member is required.
 	ObjectKey *string
 
-	// Optional. The version ID of the workflow definition file in Amazon S3. If not
-	// specified, the latest version is used.
+	// Optional. The version ID of the workflow definition file in Amazon S3. If you
+	// don't specify a version, we use the latest version.
 	VersionId *string
 
 	noSmithyDocumentSerde
@@ -153,6 +153,126 @@ func (v *EncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Contains the environment variables that tasks in a workflow use during
+// execution.
+type Environment struct {
+
+	// A map of environment variable names to values. Your workflow tasks use these
+	// variables while they run. You can specify up to 50 environment variables. Each
+	// name must be between 1 and 128 characters, start with a letter, and contain only
+	// letters, numbers, and underscores. Each value can be up to 255 characters.
+	//
+	// Names that start with AWS_ or AIRFLOW__ are reserved. You can use the following
+	// Apache Airflow secrets backend settings, which are exceptions:
+	//
+	//   - AIRFLOW__WORKERS__SECRETS_BACKEND – The secrets backend class that workers
+	//   use.
+	//
+	//   - AIRFLOW__WORKERS__SECRETS_BACKEND_KWARGS – The keyword arguments for the
+	//   secrets backend, as a JSON string.
+	//
+	//   - AIRFLOW__WORKERS__SECRETS_BACKEND_KWARG__* – Names with this prefix, for
+	//   additional secrets backend configuration.
+	//
+	// If you set EncryptionConfiguration to use a customer managed AWS KMS key, we
+	// encrypt the environment variables with that key. Otherwise, we store them with
+	// default encryption at rest.
+	Variables map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Environment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Environment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Environment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Variables != nil {
+		serializeEnvironmentVariablesMap(s, schemas.Environment_Variables, v.Variables)
+	}
+}
+func (v *Environment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Environment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Environment_Variables:
+			return deserializeEnvironmentVariablesMap(d, schemas.Environment_Variables, &v.Variables)
+		}
+		return nil
+	})
+}
+
+// Describes whether scheduled runs of a workflow version can still carry the
+// identity context from the request that created that version. Amazon Managed
+// Workflows for Apache Airflow Serverless returns this information only for
+// workflows that have OnBehalfOf set to ORIGIN_IDENTITY .
+type IdentityContextStatus struct {
+
+	// This value is the latest time that scheduled runs can carry the identity
+	// context, in ISO 8601 date-time format. Amazon Managed Workflows for Apache
+	// Airflow Serverless can't renew the identity context past this time. For IAM
+	// Identity Center users, the background session duration that you configure sets
+	// this limit. To extend it, update the workflow with OnBehalfOf set to
+	// ORIGIN_IDENTITY again.
+	ExpiresAt *time.Time
+
+	// This message explains why Status is EXPIRED , for example because the identity
+	// context reached its maximum lifetime or was revoked. Amazon Managed Workflows
+	// for Apache Airflow Serverless returns this field only when Status is EXPIRED .
+	Reason *string
+
+	// The identity context has one of the following statuses:
+	//
+	//   - ACTIVE – Scheduled runs can carry the identity context.
+	//
+	//   - EXPIRED – Scheduled runs can't carry the identity context, and they fail
+	//   until you update the workflow with OnBehalfOf set to ORIGIN_IDENTITY again.
+	//   Sign the update request with credentials that include the identity context that
+	//   you want scheduled runs to carry.
+	Status IdentityContextStatusValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityContextStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityContextStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityContextStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.IdentityContextStatus_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.IdentityContextStatus_Reason, *v.Reason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IdentityContextStatus_Status, string(v.Status))
+	}
+}
+func (v *IdentityContextStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityContextStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityContextStatus_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.IdentityContextStatus_ExpiresAt, v.ExpiresAt)
+		case schemas.IdentityContextStatus_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.IdentityContextStatus_Reason, v.Reason)
+		case schemas.IdentityContextStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.IdentityContextStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IdentityContextStatusValue(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration for workflow logging that specifies where you should store your
 // workflow execution logs. Amazon Managed Workflows for Apache Airflow Serverless
 // provides comprehensive logging capabilities that capture workflow execution
@@ -220,8 +340,12 @@ func (v *NetworkConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NetworkConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSecurityGroupIds(s, schemas.NetworkConfiguration_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnetIds(s, schemas.NetworkConfiguration_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIds(s, schemas.NetworkConfiguration_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.NetworkConfiguration_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *NetworkConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NetworkConfiguration, func(s *smithy.Schema) error {
@@ -230,6 +354,44 @@ func (v *NetworkConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeSecurityGroupIds(d, schemas.NetworkConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
 		case schemas.NetworkConfiguration_SubnetIds:
 			return deserializeSubnetIds(d, schemas.NetworkConfiguration_SubnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
+// Describes the identity context that a workflow or workflow run carries in
+// addition to the execution role. For a workflow, Amazon Managed Workflows for
+// Apache Airflow Serverless returns this information only when the workflow has
+// OnBehalfOf set to ORIGIN_IDENTITY . For a workflow run, Amazon Managed Workflows
+// for Apache Airflow Serverless returns this information only when the run
+// executes with identity context, whatever the OnBehalfOf value of the workflow
+// is.
+type OnBehalfOfDetails struct {
+
+	// The display identifier from the identity context that the workflow or workflow
+	// run carries, such as an email address or user ID.
+	Subject *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OnBehalfOfDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnBehalfOfDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnBehalfOfDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Subject != nil {
+		s.WriteString(schemas.OnBehalfOfDetails_Subject, *v.Subject)
+	}
+}
+func (v *OnBehalfOfDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnBehalfOfDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnBehalfOfDetails_Subject:
+			v.Subject = new(string)
+			return d.ReadString(schemas.OnBehalfOfDetails_Subject, v.Subject)
 		}
 		return nil
 	})
@@ -314,8 +476,8 @@ type S3Location struct {
 	// This member is required.
 	ObjectKey *string
 
-	// The version ID of the object in Amazon S3. If not specified, the latest version
-	// is used.
+	// Specifies the version ID of the object in Amazon S3. If you don't specify a
+	// version, we use the latest version.
 	VersionId *string
 
 	noSmithyDocumentSerde
@@ -355,18 +517,26 @@ func (v *S3Location) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The configuration to use to schedule automated workflow execution using cron
-// expressions. Amazon Managed Workflows for Apache Airflow Serverless integrates
-// with EventBridge Scheduler to provide cost-effective, timezone-aware scheduling
-// capabilities. The service supports both time-based and event-based scheduling
-// (event-based scheduling available post-GA). When a workflow definition includes
-// scheduling information, Amazon Managed Workflows for Apache Airflow Serverless
-// automatically configures the appropriate triggers and ensures only one version
-// of a workflow has an active schedule at any time.
+// Contains the configuration used to schedule automated workflow execution. Only
+// one version of a workflow can have an active schedule at any time.
 type ScheduleConfiguration struct {
 
-	// A cron expression that defines when the workflow is automatically executed.
-	// Uses standard cron syntax.
+	// The schedule expression that determines when the workflow runs, as specified in
+	// the schedule parameter of the workflow's YAML definition. You can specify one
+	// of the following types of schedule expressions:
+	//
+	//   - Apache Airflow cron expression – Five fields, such as 0 12 1 * * .
+	//
+	//   - Apache Airflow schedule preset – @hourly , @daily , @weekly , @monthly ,
+	//   @yearly , or @annually .
+	//
+	//   - EventBridge Scheduler rate expression – For example, rate(5 minutes) .
+	//   Supported units are minutes, hours, and days.
+	//
+	//   - EventBridge Scheduler cron expression – Six fields, such as cron(0 12 * * ?
+	//   *) .
+	//
+	// In a cron expression, specify either a day-of-month or a day-of-week, not both.
 	CronExpression *string
 
 	noSmithyDocumentSerde
@@ -618,7 +788,9 @@ func (v *WorkflowRunDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StartedOn != nil {
 		s.WriteTime(schemas.WorkflowRunDetail_StartedOn, *v.StartedOn)
 	}
-	serializeTaskInstanceIds(s, schemas.WorkflowRunDetail_TaskInstances, v.TaskInstances)
+	if v.TaskInstances != nil {
+		serializeTaskInstanceIds(s, schemas.WorkflowRunDetail_TaskInstances, v.TaskInstances)
+	}
 	if v.WorkflowArn != nil {
 		s.WriteString(schemas.WorkflowRunDetail_WorkflowArn, *v.WorkflowArn)
 	}

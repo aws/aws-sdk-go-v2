@@ -4,7 +4,9 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -68,9 +70,49 @@ type GetIpamPolicyAllocationRulesInput struct {
 	// through IPAM policies. Supported services and resource types include:
 	//
 	//   - Elastic IP addresses
+	//
+	//   - Application Load Balancers
+	//
+	//   - Amazon RDS
+	//
+	//   - NAT gateways in regional availability mode
+	//
+	//   - Lambda Network Connector
+	//
+	//   - Automated Internet Firewall
 	ResourceType types.IpamPolicyResourceType
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetIpamPolicyAllocationRulesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetIpamPolicyAllocationRulesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetIpamPolicyAllocationRulesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.GetIpamPolicyAllocationRulesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.GetIpamPolicyAllocationRulesRequest_Filters, v.Filters)
+	}
+	if v.IpamPolicyId != nil {
+		s.WriteString(schemas.GetIpamPolicyAllocationRulesRequest_IpamPolicyId, *v.IpamPolicyId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetIpamPolicyAllocationRulesRequest_Locale, *v.Locale)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetIpamPolicyAllocationRulesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetIpamPolicyAllocationRulesRequest_NextToken, *v.NextToken)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.GetIpamPolicyAllocationRulesRequest_ResourceType, string(v.ResourceType))
+	}
 }
 
 type GetIpamPolicyAllocationRulesOutput struct {
@@ -91,13 +133,37 @@ type GetIpamPolicyAllocationRulesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetIpamPolicyAllocationRulesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetIpamPolicyAllocationRulesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetIpamPolicyAllocationRulesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamPolicyDocuments != nil {
+		serializeIpamPolicyDocumentSet(s, schemas.GetIpamPolicyAllocationRulesResult_IpamPolicyDocuments, v.IpamPolicyDocuments)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetIpamPolicyAllocationRulesResult_NextToken, *v.NextToken)
+	}
+}
+func (v *GetIpamPolicyAllocationRulesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetIpamPolicyAllocationRulesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetIpamPolicyAllocationRulesResult_IpamPolicyDocuments:
+			return deserializeIpamPolicyDocumentSet(d, schemas.GetIpamPolicyAllocationRulesResult_IpamPolicyDocuments, &v.IpamPolicyDocuments)
+		case schemas.GetIpamPolicyAllocationRulesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetIpamPolicyAllocationRulesResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetIpamPolicyAllocationRulesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpGetIpamPolicyAllocationRules{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetIpamPolicyAllocationRules, schemas.GetIpamPolicyAllocationRulesRequest, schemas.GetIpamPolicyAllocationRulesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpGetIpamPolicyAllocationRules{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetIpamPolicyAllocationRules, schemas.GetIpamPolicyAllocationRulesRequest, schemas.GetIpamPolicyAllocationRulesResult), output: &GetIpamPolicyAllocationRulesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

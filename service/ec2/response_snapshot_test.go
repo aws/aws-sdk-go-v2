@@ -321,7 +321,12 @@ func TestCheckResponseSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.
 				Region:           ptr.String("__Region__"),
 			},
 			Options: &types.TransitGatewayPeeringAttachmentOptions{
-				DynamicRouting: types.DynamicRoutingValue("enable"),
+				DynamicRouting:                    types.DynamicRoutingValue("enable"),
+				RequesterAllowMultipathResilience: ptr.Bool(true),
+				RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				AccepterAllowMultipathResilience:  ptr.Bool(true),
+				AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 			},
 			Status: &types.PeeringAttachmentStatus{
 				Code:    ptr.String("__Code__"),
@@ -358,6 +363,55 @@ func TestCheckResponseSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AcceptTransitGatewayPeeringAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	want := &AcceptTransitGatewaySseConnectAttachmentOutput{
+		TransitGatewayAttachment: &types.TransitGatewayAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceType:               types.TransitGatewayAttachmentResourceType("vpc"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			State:                      types.TransitGatewayAttachmentState("initiating"),
+			Association: &types.TransitGatewayAttachmentAssociation{
+				TransitGatewayRouteTableId:  ptr.String("__TransitGatewayRouteTableId__"),
+				TransitGatewayPolicyTableId: ptr.String("__TransitGatewayPolicyTableId__"),
+				State:                       types.TransitGatewayAssociationState("associating"),
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AcceptTransitGatewaySseConnectAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AcceptTransitGatewaySseConnectAttachment.response", err)
 	}
 }
 
@@ -446,6 +500,10 @@ func TestCheckResponseSnapshot_AcceptVpcEndpointConnections(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		TransitGatewayAttachmentIds: []string{
+			"__Member__",
+			"__Member__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -481,6 +539,8 @@ func TestCheckResponseSnapshot_AcceptVpcPeeringConnection(t *testing.T) {
 					AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 					AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 					AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+					AllowMultipathResilience:                   ptr.Bool(true),
+					MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 				},
 				VpcId:  ptr.String("__VpcId__"),
 				Region: ptr.String("__Region__"),
@@ -509,6 +569,8 @@ func TestCheckResponseSnapshot_AcceptVpcPeeringConnection(t *testing.T) {
 					AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 					AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 					AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+					AllowMultipathResilience:                   ptr.Bool(true),
+					MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 				},
 				VpcId:  ptr.String("__VpcId__"),
 				Region: ptr.String("__Region__"),
@@ -527,7 +589,8 @@ func TestCheckResponseSnapshot_AcceptVpcPeeringConnection(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
+			VpcPeeringConnectionId:    ptr.String("__VpcPeeringConnectionId__"),
+			MultipathResilienceStatus: types.MultipathResilienceStatus("pending"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("AcceptVpcPeeringConnection.response")
@@ -1428,6 +1491,31 @@ func TestCheckResponseSnapshot_AssociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateKmsKeyId(t *testing.T) {
+	want := &AssociateKmsKeyIdOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateKmsKeyId.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateKmsKeyId(context.Background(), &AssociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateKmsKeyId.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 	want := &AssociateNatGatewayAddressOutput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -1485,6 +1573,75 @@ func TestCheckResponseSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AssociateNatGatewayAddress.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AssociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	want := &AssociateNetworkingFlexCostAllocationPolicyOutput{
+		FcaPolicyAssociations: []types.FlexCostAllocationPolicyAssociationDescription{
+			{
+				FcaPolicyAssociationId: ptr.String("__FcaPolicyAssociationId__"),
+				FcaPolicyId:            ptr.String("__FcaPolicyId__"),
+				NetworkResourceId:      ptr.String("__NetworkResourceId__"),
+				OwnerAccount:           ptr.String("__OwnerAccount__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpectedEffectiveAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociationMode:        types.FlexCostAllocationAssociationMode("direct"),
+				ManagedBy:              types.ManagedBy("account"),
+			},
+			{
+				FcaPolicyAssociationId: ptr.String("__FcaPolicyAssociationId__"),
+				FcaPolicyId:            ptr.String("__FcaPolicyId__"),
+				NetworkResourceId:      ptr.String("__NetworkResourceId__"),
+				OwnerAccount:           ptr.String("__OwnerAccount__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpectedEffectiveAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociationMode:        types.FlexCostAllocationAssociationMode("direct"),
+				ManagedBy:              types.ManagedBy("account"),
+			},
+		},
+		FcaPolicyAssociationFailures: []types.FlexCostAllocationOperationFailure{
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateNetworkingFlexCostAllocationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateNetworkingFlexCostAllocationPolicy(context.Background(), &AssociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NetworkResourceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NetworkResourceScope: &types.FlexCostAllocationNetworkResourceScope{
+			ResourceType: types.FlexCostAllocationNetworkResourceScopeType("account"),
+			ResourceIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateNetworkingFlexCostAllocationPolicy.response", err)
 	}
 }
 
@@ -2043,6 +2200,9 @@ func TestCheckResponseSnapshot_AttachVolume(t *testing.T) {
 		AssociatedResource:    ptr.String("__AssociatedResource__"),
 		InstanceOwningService: ptr.String("__InstanceOwningService__"),
 		EbsCardIndex:          ptr.Int32(1),
+		AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+		TrimState:             types.TrimState("enabled"),
 		VolumeId:              ptr.String("__VolumeId__"),
 		InstanceId:            ptr.String("__InstanceId__"),
 		Device:                ptr.String("__Device__"),
@@ -3347,20 +3507,41 @@ func TestCheckResponseSnapshot_CopyVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
-				VolumeId:                 ptr.String("__VolumeId__"),
-				Size:                     ptr.Int32(1),
-				SnapshotId:               ptr.String("__SnapshotId__"),
-				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
-				State:                    types.VolumeState("creating"),
-				CreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TrimOnAttach:     types.TrimOnAttach("enabled"),
+				VolumeId:         ptr.String("__VolumeId__"),
+				Size:             ptr.Int32(1),
+				SnapshotId:       ptr.String("__SnapshotId__"),
+				AvailabilityZone: ptr.String("__AvailabilityZone__"),
+				State:            types.VolumeState("creating"),
+				CreateTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Attachments: []types.VolumeAttachment{
 					{
 						DeleteOnTermination:   ptr.Bool(true),
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -3372,6 +3553,9 @@ func TestCheckResponseSnapshot_CopyVolumes(t *testing.T) {
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -3408,20 +3592,41 @@ func TestCheckResponseSnapshot_CopyVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
-				VolumeId:                 ptr.String("__VolumeId__"),
-				Size:                     ptr.Int32(1),
-				SnapshotId:               ptr.String("__SnapshotId__"),
-				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
-				State:                    types.VolumeState("creating"),
-				CreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TrimOnAttach:     types.TrimOnAttach("enabled"),
+				VolumeId:         ptr.String("__VolumeId__"),
+				Size:             ptr.Int32(1),
+				SnapshotId:       ptr.String("__SnapshotId__"),
+				AvailabilityZone: ptr.String("__AvailabilityZone__"),
+				State:            types.VolumeState("creating"),
+				CreateTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Attachments: []types.VolumeAttachment{
 					{
 						DeleteOnTermination:   ptr.Bool(true),
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -3433,6 +3638,9 @@ func TestCheckResponseSnapshot_CopyVolumes(t *testing.T) {
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -3825,6 +4033,7 @@ func TestCheckResponseSnapshot_CreateCapacityReservation(t *testing.T) {
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateCapacityReservation.response")
@@ -3987,6 +4196,7 @@ func TestCheckResponseSnapshot_CreateCapacityReservationBySplitting(t *testing.T
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 		DestinationCapacityReservation: &types.CapacityReservation{
 			CapacityReservationId:  ptr.String("__CapacityReservationId__"),
@@ -4082,6 +4292,7 @@ func TestCheckResponseSnapshot_CreateCapacityReservationBySplitting(t *testing.T
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 		InstanceCount: ptr.Int32(1),
 	}
@@ -4388,6 +4599,98 @@ func TestCheckResponseSnapshot_CreateCapacityReservationFleet(t *testing.T) {
 				Priority:           ptr.Int32(1),
 			},
 		},
+		InstanceRequirements: &types.InstanceRequirementsRequest{
+			VCpuCount: &types.VCpuCountRangeRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			MemoryMiB: &types.MemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			CpuManufacturers: []types.CpuManufacturer{
+				types.CpuManufacturer("intel"),
+				types.CpuManufacturer("intel"),
+			},
+			MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			ExcludedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			InstanceGenerations: []types.InstanceGeneration{
+				types.InstanceGeneration("current"),
+				types.InstanceGeneration("current"),
+			},
+			SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+			OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+			BareMetal:               types.BareMetal("included"),
+			BurstablePerformance:    types.BurstablePerformance("included"),
+			RequireHibernateSupport: ptr.Bool(true),
+			NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			LocalStorage: types.LocalStorage("included"),
+			LocalStorageTypes: []types.LocalStorageType{
+				types.LocalStorageType("hdd"),
+				types.LocalStorageType("hdd"),
+			},
+			TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorTypes: []types.AcceleratorType{
+				types.AcceleratorType("gpu"),
+				types.AcceleratorType("gpu"),
+			},
+			AcceleratorCount: &types.AcceleratorCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorManufacturers: []types.AcceleratorManufacturer{
+				types.AcceleratorManufacturer("amazon-web-services"),
+				types.AcceleratorManufacturer("amazon-web-services"),
+			},
+			AcceleratorNames: []types.AcceleratorName{
+				types.AcceleratorName("a100"),
+				types.AcceleratorName("a100"),
+			},
+			AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			AllowedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+			BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+				Cpu: &types.CpuPerformanceFactorRequest{
+					References: []types.PerformanceFactorReferenceRequest{
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+					},
+				},
+			},
+			RequireEncryptionInTransit: ptr.Bool(true),
+		},
+		AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
 		Tenancy:               types.FleetCapacityReservationTenancy("default"),
 		TotalTargetCapacity:   ptr.Int32(1),
 		EndDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -4906,15 +5209,16 @@ func TestCheckResponseSnapshot_CreateDefaultSubnet(t *testing.T) {
 			BlockPublicAccessStates: &types.BlockPublicAccessStates{
 				InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
 			},
-			Type:                    ptr.String("__Type__"),
-			SubnetId:                ptr.String("__SubnetId__"),
-			State:                   types.SubnetState("pending"),
-			VpcId:                   ptr.String("__VpcId__"),
-			CidrBlock:               ptr.String("__CidrBlock__"),
-			AvailableIpAddressCount: ptr.Int32(1),
-			AvailabilityZone:        ptr.String("__AvailabilityZone__"),
-			DefaultForAz:            ptr.Bool(true),
-			MapPublicIpOnLaunch:     ptr.Bool(true),
+			Type:                            ptr.String("__Type__"),
+			NetworkFirewallConnectivityType: types.NetworkFirewallConnectivityType("flexible"),
+			SubnetId:                        ptr.String("__SubnetId__"),
+			State:                           types.SubnetState("pending"),
+			VpcId:                           ptr.String("__VpcId__"),
+			CidrBlock:                       ptr.String("__CidrBlock__"),
+			AvailableIpAddressCount:         ptr.Int32(1),
+			AvailabilityZone:                ptr.String("__AvailabilityZone__"),
+			DefaultForAz:                    ptr.Bool(true),
+			MapPublicIpOnLaunch:             ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateDefaultSubnet.response")
@@ -5028,6 +5332,14 @@ func TestCheckResponseSnapshot_CreateDefaultVpc(t *testing.T) {
 						State:        types.VpcEncryptionControlExclusionState("enabling"),
 						StateMessage: ptr.String("__StateMessage__"),
 					},
+					GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
+					ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
 				},
 				Tags: []types.Tag{
 					{
@@ -5052,6 +5364,18 @@ func TestCheckResponseSnapshot_CreateDefaultVpc(t *testing.T) {
 			},
 			BlockPublicAccessStates: &types.BlockPublicAccessStates{
 				InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
+			},
+			NetworkFirewallAssociations: []types.NetworkFirewallAssociation{
+				{
+					FirewallArn:              ptr.String("__FirewallArn__"),
+					FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+					FirewallMode:             types.FirewallMode("monitor"),
+				},
+				{
+					FirewallArn:              ptr.String("__FirewallArn__"),
+					FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+					FirewallMode:             types.FirewallMode("monitor"),
+				},
 			},
 			VpcId:         ptr.String("__VpcId__"),
 			State:         types.VpcState("pending"),
@@ -5463,6 +5787,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5478,6 +5815,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5610,6 +5960,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5625,6 +5988,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5759,6 +6135,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5774,6 +6163,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5913,6 +6315,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5928,6 +6343,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6050,6 +6478,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6065,6 +6506,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6204,6 +6658,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6219,6 +6686,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6368,6 +6848,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6383,6 +6876,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6522,6 +7028,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6537,6 +7056,19 @@ func TestCheckResponseSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -6916,19 +7448,36 @@ func TestCheckResponseSnapshot_CreateImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -6936,19 +7485,36 @@ func TestCheckResponseSnapshot_CreateImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -8524,6 +9090,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -8541,6 +9120,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -8686,6 +9278,10 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -8925,6 +9521,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -8941,6 +9548,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -9016,6 +9634,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 							Throughput:               ptr.Int32(1),
 							VolumeInitializationRate: ptr.Int32(1),
 							EbsCardIndex:             ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 						},
 						NoDevice: ptr.String("__NoDevice__"),
 					},
@@ -9033,6 +9664,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 							Throughput:               ptr.Int32(1),
 							VolumeInitializationRate: ptr.Int32(1),
 							EbsCardIndex:             ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 						},
 						NoDevice: ptr.String("__NoDevice__"),
 					},
@@ -9182,6 +9826,10 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 				KeyName:      ptr.String("__KeyName__"),
 				Monitoring: &types.LaunchTemplatesMonitoring{
 					Enabled: ptr.Bool(true),
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				Placement: &types.LaunchTemplatePlacement{
 					AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -9424,6 +10072,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 						InterfaceType:         types.SecondaryInterfaceType("secondary"),
 						NetworkCardIndex:      ptr.Int32(1),
+						Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						Ipv6AddressCount: ptr.Int32(1),
+						EnaQueueCount:    ptr.Int32(1),
+						VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						DeleteOnTermination: ptr.Bool(true),
@@ -9440,6 +10099,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 						InterfaceType:         types.SecondaryInterfaceType("secondary"),
 						NetworkCardIndex:      ptr.Int32(1),
+						Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						Ipv6AddressCount: ptr.Int32(1),
+						EnaQueueCount:    ptr.Int32(1),
+						VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 			},
@@ -9499,6 +10169,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -9516,6 +10199,19 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -9661,6 +10357,10 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -9900,6 +10600,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -9916,6 +10627,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -10518,6 +11240,78 @@ func TestCheckResponseSnapshot_CreateManagedPrefixList(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateManagedPrefixList.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateMetricCategory(t *testing.T) {
+	want := &CreateMetricCategoryOutput{
+		MetricCategory: &types.MetricCategory{
+			MetricCategoryId: ptr.String("__MetricCategoryId__"),
+			Metrics: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateMetricCategory.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateMetricCategory(context.Background(), &CreateMetricCategoryInput{
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateMetricCategory.response", err)
 	}
 }
 
@@ -12229,6 +13023,133 @@ func TestCheckResponseSnapshot_CreateNetworkInterfacePermission(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	want := &CreateNetworkingFlexCostAllocationPolicyOutput{
+		FcaPolicyId:         ptr.String("__FcaPolicyId__"),
+		FcaPolicyArn:        ptr.String("__FcaPolicyArn__"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateNetworkingFlexCostAllocationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateNetworkingFlexCostAllocationPolicy(context.Background(), &CreateNetworkingFlexCostAllocationPolicyInput{
+		NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateNetworkingFlexCostAllocationPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreatePlacementGroup(t *testing.T) {
 	want := &CreatePlacementGroupOutput{
 		PlacementGroup: &types.PlacementGroup{
@@ -12953,6 +13874,10 @@ func TestCheckResponseSnapshot_CreateRouteTable(t *testing.T) {
 					CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 					OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 					IpAddress:                   ptr.String("__IpAddress__"),
+					IgwFirewall: &types.IgwFirewall{
+						FirewallArn: ptr.String("__FirewallArn__"),
+						Status:      types.FirewallOnboardingStatus("pending"),
+					},
 				},
 				{
 					DestinationCidrBlock:        ptr.String("__DestinationCidrBlock__"),
@@ -12973,6 +13898,10 @@ func TestCheckResponseSnapshot_CreateRouteTable(t *testing.T) {
 					CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 					OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 					IpAddress:                   ptr.String("__IpAddress__"),
+					IgwFirewall: &types.IgwFirewall{
+						FirewallArn: ptr.String("__FirewallArn__"),
+						Status:      types.FirewallOnboardingStatus("pending"),
+					},
 				},
 			},
 			Tags: []types.Tag{
@@ -13046,6 +13975,7 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 			SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 			OwnerId:             ptr.String("__OwnerId__"),
 			Type:                types.SecondaryNetworkType("rdma"),
+			VlanMode:            types.SecondaryNetworkVlanMode("access"),
 			State:               types.SecondaryNetworkState("create-in-progress"),
 			StateReason:         ptr.String("__StateReason__"),
 			Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -13072,6 +14002,9 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+			DefaultNativeVlan:  ptr.Int32(1),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}
@@ -13088,6 +14021,85 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetwork.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	want := &CreateSecondaryNetworkAclOutput{
+		SecondaryNetworkAcl: &types.SecondaryNetworkAcl{
+			SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+			SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+			SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+			OwnerId:                ptr.String("__OwnerId__"),
+			AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+			AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+			State:                  types.SecondaryNetworkAclState("create-in-progress"),
+			StateReason:            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAcl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAcl(context.Background(), &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -13121,7 +14133,177 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetwork.response", err)
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAcl.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	want := &CreateSecondaryNetworkAclAssociationOutput{
+		SecondaryNetworkAclAssociation: &types.SecondaryNetworkAclAssociation{
+			SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+			SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+			SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+			SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+			State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+			StateReason:                       ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAclAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAclAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	want := &CreateSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAclEntries.response", err)
 	}
 }
 
@@ -13159,6 +14341,20 @@ func TestCheckResponseSnapshot_CreateSecondarySubnet(t *testing.T) {
 				{
 					Key:   ptr.String("__Key__"),
 					Value: ptr.String("__Value__"),
+				},
+			},
+			Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
+				},
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
 				},
 			},
 		},
@@ -13207,6 +14403,7 @@ func TestCheckResponseSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -13230,6 +14427,7 @@ func TestCheckResponseSnapshot_CreateSecurityGroup(t *testing.T) {
 			},
 		},
 		SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
+		MaxRules:         ptr.Int32(1),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSecurityGroup.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -13271,7 +14469,8 @@ func TestCheckResponseSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -13303,18 +14502,26 @@ func TestCheckResponseSnapshot_CreateSnapshot(t *testing.T) {
 		CompletionDurationMinutes: ptr.Int32(1),
 		CompletionTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		FullSnapshotSizeInBytes:   ptr.Int64(1),
-		SnapshotId:                ptr.String("__SnapshotId__"),
-		VolumeId:                  ptr.String("__VolumeId__"),
-		State:                     types.SnapshotState("pending"),
-		StateMessage:              ptr.String("__StateMessage__"),
-		StartTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Progress:                  ptr.String("__Progress__"),
-		OwnerId:                   ptr.String("__OwnerId__"),
-		Description:               ptr.String("__Description__"),
-		VolumeSize:                ptr.Int32(1),
-		Encrypted:                 ptr.Bool(true),
-		KmsKeyId:                  ptr.String("__KmsKeyId__"),
-		DataEncryptionKeyId:       ptr.String("__DataEncryptionKeyId__"),
+		AssociatedKmsKeys: []types.AssociatedKmsKey{
+			{
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
+		SnapshotId:          ptr.String("__SnapshotId__"),
+		VolumeId:            ptr.String("__VolumeId__"),
+		State:               types.SnapshotState("pending"),
+		StateMessage:        ptr.String("__StateMessage__"),
+		StartTime:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Progress:            ptr.String("__Progress__"),
+		OwnerId:             ptr.String("__OwnerId__"),
+		Description:         ptr.String("__Description__"),
+		VolumeSize:          ptr.Int32(1),
+		Encrypted:           ptr.Bool(true),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		DataEncryptionKeyId: ptr.String("__DataEncryptionKeyId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSnapshot.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -13601,15 +14808,16 @@ func TestCheckResponseSnapshot_CreateSubnet(t *testing.T) {
 			BlockPublicAccessStates: &types.BlockPublicAccessStates{
 				InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
 			},
-			Type:                    ptr.String("__Type__"),
-			SubnetId:                ptr.String("__SubnetId__"),
-			State:                   types.SubnetState("pending"),
-			VpcId:                   ptr.String("__VpcId__"),
-			CidrBlock:               ptr.String("__CidrBlock__"),
-			AvailableIpAddressCount: ptr.Int32(1),
-			AvailabilityZone:        ptr.String("__AvailabilityZone__"),
-			DefaultForAz:            ptr.Bool(true),
-			MapPublicIpOnLaunch:     ptr.Bool(true),
+			Type:                            ptr.String("__Type__"),
+			NetworkFirewallConnectivityType: types.NetworkFirewallConnectivityType("flexible"),
+			SubnetId:                        ptr.String("__SubnetId__"),
+			State:                           types.SubnetState("pending"),
+			VpcId:                           ptr.String("__VpcId__"),
+			CidrBlock:                       ptr.String("__CidrBlock__"),
+			AvailableIpAddressCount:         ptr.Int32(1),
+			AvailabilityZone:                ptr.String("__AvailabilityZone__"),
+			DefaultForAz:                    ptr.Bool(true),
+			MapPublicIpOnLaunch:             ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSubnet.response")
@@ -14704,6 +15912,93 @@ func TestCheckResponseSnapshot_CreateTransitGatewayMulticastDomain(t *testing.T)
 	}
 }
 
+func TestCheckResponseSnapshot_CreateTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	want := &CreateTransitGatewayNetworkFunctionAttachmentOutput{
+		TransitGatewayNetworkFunctionAttachment: &types.TransitGatewayNetworkFunctionAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			AvailabilityZones: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AvailabilityZoneIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State:        types.TransitGatewayAttachmentState("initiating"),
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateTransitGatewayNetworkFunctionAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateTransitGatewayNetworkFunctionAttachment(context.Background(), &CreateTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayId: ptr.String("__TransitGatewayId__"),
+		ServiceName:      ptr.String("__ServiceName__"),
+		AvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateTransitGatewayNetworkFunctionAttachment.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.T) {
 	want := &CreateTransitGatewayPeeringAttachmentOutput{
 		TransitGatewayPeeringAttachment: &types.TransitGatewayPeeringAttachment{
@@ -14722,7 +16017,12 @@ func TestCheckResponseSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.
 				Region:           ptr.String("__Region__"),
 			},
 			Options: &types.TransitGatewayPeeringAttachmentOptions{
-				DynamicRouting: types.DynamicRoutingValue("enable"),
+				DynamicRouting:                    types.DynamicRoutingValue("enable"),
+				RequesterAllowMultipathResilience: ptr.Bool(true),
+				RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				AccepterAllowMultipathResilience:  ptr.Bool(true),
+				AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 			},
 			Status: &types.PeeringAttachmentStatus{
 				Code:    ptr.String("__Code__"),
@@ -14756,7 +16056,9 @@ func TestCheckResponseSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.
 		PeerAccountId:        ptr.String("__PeerAccountId__"),
 		PeerRegion:           ptr.String("__PeerRegion__"),
 		Options: &types.CreateTransitGatewayPeeringAttachmentRequestOptions{
-			DynamicRouting: types.DynamicRoutingValue("enable"),
+			DynamicRouting:           types.DynamicRoutingValue("enable"),
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -15768,6 +17070,520 @@ func TestCheckResponseSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayOutput{
+		VirtualEdgeNetworkGateway: &types.VirtualEdgeNetworkGateway{
+			VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+			OwnerId:                      ptr.String("__OwnerId__"),
+			SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+			AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+			State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+			StateReason:                  ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGateway.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisement: &types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			IpamPoolId:                  ptr.String("__IpamPoolId__"),
+			Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+			Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+			OwnerId:                     ptr.String("__OwnerId__"),
+			State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+			StateReason:                 ptr.String("__StateReason__"),
+			Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayAllowedAdvertisement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRouteTableOutput{
+		VirtualEdgeNetworkGatewayRouteTable: &types.VirtualEdgeNetworkGatewayRouteTable{
+			VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+			VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			OwnerId:                                ptr.String("__OwnerId__"),
+			AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+			AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+			State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+			StateReason:                            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRouteTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRouteTable.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociation: &types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+			VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+			VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+			BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+				RoutePropagationEnabled: ptr.Bool(true),
+				RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+					MaxPrefixLength: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRouteTableAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRouteTableAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkRouteServerPeerOutput{
+		VirtualEdgeNetworkRouteServerPeer: &types.VirtualEdgeNetworkRouteServerPeer{
+			VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+			VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+			SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+			OwnerId:                              ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+			AmazonSideAsn:                        ptr.Int64(1),
+			Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+			Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+			BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+				PeerAsn:               ptr.Int64(1),
+				PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+				BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+					Duration:   ptr.Int32(1),
+					Multiplier: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkRouteServerPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkRouteServerPeer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateVolume(t *testing.T) {
 	want := &CreateVolumeOutput{
 		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
@@ -15795,20 +17611,41 @@ func TestCheckResponseSnapshot_CreateVolume(t *testing.T) {
 			HiddenByDefault: ptr.Bool(true),
 		},
 		VolumeInitializationRate: ptr.Int32(1),
-		VolumeArn:                ptr.String("__VolumeArn__"),
-		OwnerId:                  ptr.String("__OwnerId__"),
-		VolumeId:                 ptr.String("__VolumeId__"),
-		Size:                     ptr.Int32(1),
-		SnapshotId:               ptr.String("__SnapshotId__"),
-		AvailabilityZone:         ptr.String("__AvailabilityZone__"),
-		State:                    types.VolumeState("creating"),
-		CreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		VolumePlacement: &types.VolumePlacementResponse{
+			GroupId:         ptr.String("__GroupId__"),
+			PartitionNumber: ptr.Int32(1),
+		},
+		VolumeArn: ptr.String("__VolumeArn__"),
+		OwnerId:   ptr.String("__OwnerId__"),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach:     types.TrimOnAttach("enabled"),
+		VolumeId:         ptr.String("__VolumeId__"),
+		Size:             ptr.Int32(1),
+		SnapshotId:       ptr.String("__SnapshotId__"),
+		AvailabilityZone: ptr.String("__AvailabilityZone__"),
+		State:            types.VolumeState("creating"),
+		CreateTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Attachments: []types.VolumeAttachment{
 			{
 				DeleteOnTermination:   ptr.Bool(true),
 				AssociatedResource:    ptr.String("__AssociatedResource__"),
 				InstanceOwningService: ptr.String("__InstanceOwningService__"),
 				EbsCardIndex:          ptr.Int32(1),
+				AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+				TrimState:             types.TrimState("enabled"),
 				VolumeId:              ptr.String("__VolumeId__"),
 				InstanceId:            ptr.String("__InstanceId__"),
 				Device:                ptr.String("__Device__"),
@@ -15820,6 +17657,9 @@ func TestCheckResponseSnapshot_CreateVolume(t *testing.T) {
 				AssociatedResource:    ptr.String("__AssociatedResource__"),
 				InstanceOwningService: ptr.String("__InstanceOwningService__"),
 				EbsCardIndex:          ptr.Int32(1),
+				AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+				TrimState:             types.TrimState("enabled"),
 				VolumeId:              ptr.String("__VolumeId__"),
 				InstanceId:            ptr.String("__InstanceId__"),
 				Device:                ptr.String("__Device__"),
@@ -15876,14 +17716,32 @@ func TestCheckResponseSnapshot_CreateVolume(t *testing.T) {
 				},
 			},
 		},
-		MultiAttachEnabled:       ptr.Bool(true),
-		Throughput:               ptr.Int32(1),
-		ClientToken:              ptr.String("__ClientToken__"),
+		MultiAttachEnabled: ptr.Bool(true),
+		Throughput:         ptr.Int32(1),
+		ClientToken:        ptr.String("__ClientToken__"),
+		VolumePlacement: &types.VolumePlacement{
+			GroupId:         ptr.String("__GroupId__"),
+			PartitionNumber: ptr.Int32(1),
+		},
 		VolumeInitializationRate: ptr.Int32(1),
 		Operator: &types.OperatorRequest{
 			Principal: ptr.String("__Principal__"),
 		},
-		DryRun: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
+		DryRun:       ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -15982,6 +17840,14 @@ func TestCheckResponseSnapshot_CreateVpc(t *testing.T) {
 						State:        types.VpcEncryptionControlExclusionState("enabling"),
 						StateMessage: ptr.String("__StateMessage__"),
 					},
+					GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
+					ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
 				},
 				Tags: []types.Tag{
 					{
@@ -16006,6 +17872,18 @@ func TestCheckResponseSnapshot_CreateVpc(t *testing.T) {
 			},
 			BlockPublicAccessStates: &types.BlockPublicAccessStates{
 				InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
+			},
+			NetworkFirewallAssociations: []types.NetworkFirewallAssociation{
+				{
+					FirewallArn:              ptr.String("__FirewallArn__"),
+					FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+					FirewallMode:             types.FirewallMode("monitor"),
+				},
+				{
+					FirewallArn:              ptr.String("__FirewallArn__"),
+					FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+					FirewallMode:             types.FirewallMode("monitor"),
+				},
 			},
 			VpcId:         ptr.String("__VpcId__"),
 			State:         types.VpcState("pending"),
@@ -16040,6 +17918,8 @@ func TestCheckResponseSnapshot_CreateVpc(t *testing.T) {
 			LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 			VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 			ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -16192,6 +18072,14 @@ func TestCheckResponseSnapshot_CreateVpcEncryptionControl(t *testing.T) {
 					StateMessage: ptr.String("__StateMessage__"),
 				},
 				ElasticFileSystem: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
+				GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
+				ApiGatewayV2: &types.VpcEncryptionControlExclusion{
 					State:        types.VpcEncryptionControlExclusionState("enabling"),
 					StateMessage: ptr.String("__StateMessage__"),
 				},
@@ -16672,6 +18560,8 @@ func TestCheckResponseSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 					AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 					AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 					AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+					AllowMultipathResilience:                   ptr.Bool(true),
+					MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 				},
 				VpcId:  ptr.String("__VpcId__"),
 				Region: ptr.String("__Region__"),
@@ -16700,6 +18590,8 @@ func TestCheckResponseSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 					AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 					AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 					AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+					AllowMultipathResilience:                   ptr.Bool(true),
+					MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 				},
 				VpcId:  ptr.String("__VpcId__"),
 				Region: ptr.String("__Region__"),
@@ -16718,7 +18610,8 @@ func TestCheckResponseSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
+			VpcPeeringConnectionId:    ptr.String("__VpcPeeringConnectionId__"),
+			MultipathResilienceStatus: types.MultipathResilienceStatus("pending"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateVpcPeeringConnection.response")
@@ -16758,6 +18651,10 @@ func TestCheckResponseSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 					},
 				},
 			},
+		},
+		RequesterPeeringConnectionOptions: &types.CreatePeeringConnectionOptionsRequest{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.MultipathResilienceMode("always-on"),
 		},
 		DryRun:      ptr.Bool(true),
 		VpcId:       ptr.String("__VpcId__"),
@@ -16941,6 +18838,58 @@ func TestCheckResponseSnapshot_CreateVpnConnection(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 					{
 						OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -17022,6 +18971,58 @@ func TestCheckResponseSnapshot_CreateVpnConnection(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 				},
 				TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -17202,6 +19203,58 @@ func TestCheckResponseSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 				{
 					TunnelInsideCidr:       ptr.String("__TunnelInsideCidr__"),
@@ -17282,6 +19335,58 @@ func TestCheckResponseSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 			},
 			LocalIpv4NetworkCidr:                ptr.String("__LocalIpv4NetworkCidr__"),
@@ -18983,6 +21088,30 @@ func TestCheckResponseSnapshot_DeleteManagedPrefixList(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteMetricCategory(t *testing.T) {
+	want := &DeleteMetricCategoryOutput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteMetricCategory.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteMetricCategory(context.Background(), &DeleteMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		DryRun:           ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteMetricCategory.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteNatGateway(t *testing.T) {
 	want := &DeleteNatGatewayOutput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -19193,6 +21322,48 @@ func TestCheckResponseSnapshot_DeleteNetworkInterfacePermission(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteNetworkInterfacePermission.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	want := &DeleteNetworkingFlexCostAllocationPoliciesOutput{
+		Successful: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Failed: []types.FlexCostAllocationOperationFailure{
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteNetworkingFlexCostAllocationPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteNetworkingFlexCostAllocationPolicies(context.Background(), &DeleteNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteNetworkingFlexCostAllocationPolicies.response", err)
 	}
 }
 
@@ -19487,6 +21658,7 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 			SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 			OwnerId:             ptr.String("__OwnerId__"),
 			Type:                types.SecondaryNetworkType("rdma"),
+			VlanMode:            types.SecondaryNetworkVlanMode("access"),
 			State:               types.SecondaryNetworkState("create-in-progress"),
 			StateReason:         ptr.String("__StateReason__"),
 			Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -19513,6 +21685,9 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+			DefaultNativeVlan:  ptr.Int32(1),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}
@@ -19534,6 +21709,169 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetwork.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclOutput{
+		SecondaryNetworkAcl: &types.SecondaryNetworkAcl{
+			SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+			SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+			SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+			OwnerId:                ptr.String("__OwnerId__"),
+			AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+			AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+			State:                  types.SecondaryNetworkAclState("create-in-progress"),
+			StateReason:            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAcl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAcl(context.Background(), &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAcl.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclAssociationOutput{
+		SecondaryNetworkAclAssociation: &types.SecondaryNetworkAclAssociation{
+			SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+			SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+			SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+			SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+			State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+			StateReason:                       ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAclAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAclAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAclEntries.response", err)
 	}
 }
 
@@ -19571,6 +21909,20 @@ func TestCheckResponseSnapshot_DeleteSecondarySubnet(t *testing.T) {
 				{
 					Key:   ptr.String("__Key__"),
 					Value: ptr.String("__Value__"),
+				},
+			},
+			Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
+				},
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
 				},
 			},
 		},
@@ -20190,6 +22542,56 @@ func TestCheckResponseSnapshot_DeleteTransitGatewayMulticastDomain(t *testing.T)
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	want := &DeleteTransitGatewayNetworkFunctionAttachmentOutput{
+		TransitGatewayNetworkFunctionAttachment: &types.TransitGatewayNetworkFunctionAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			AvailabilityZones: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AvailabilityZoneIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State:        types.TransitGatewayAttachmentState("initiating"),
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteTransitGatewayNetworkFunctionAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteTransitGatewayNetworkFunctionAttachment(context.Background(), &DeleteTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTransitGatewayNetworkFunctionAttachment.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteTransitGatewayPeeringAttachment(t *testing.T) {
 	want := &DeleteTransitGatewayPeeringAttachmentOutput{
 		TransitGatewayPeeringAttachment: &types.TransitGatewayPeeringAttachment{
@@ -20208,7 +22610,12 @@ func TestCheckResponseSnapshot_DeleteTransitGatewayPeeringAttachment(t *testing.
 				Region:           ptr.String("__Region__"),
 			},
 			Options: &types.TransitGatewayPeeringAttachmentOptions{
-				DynamicRouting: types.DynamicRoutingValue("enable"),
+				DynamicRouting:                    types.DynamicRoutingValue("enable"),
+				RequesterAllowMultipathResilience: ptr.Bool(true),
+				RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				AccepterAllowMultipathResilience:  ptr.Bool(true),
+				AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 			},
 			Status: &types.PeeringAttachmentStatus{
 				Code:    ptr.String("__Code__"),
@@ -20850,6 +23257,335 @@ func TestCheckResponseSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayOutput{
+		VirtualEdgeNetworkGateway: &types.VirtualEdgeNetworkGateway{
+			VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+			OwnerId:                      ptr.String("__OwnerId__"),
+			SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+			AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+			State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+			StateReason:                  ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGateway.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisement: &types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			IpamPoolId:                  ptr.String("__IpamPoolId__"),
+			Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+			Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+			OwnerId:                     ptr.String("__OwnerId__"),
+			State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+			StateReason:                 ptr.String("__StateReason__"),
+			Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRouteTableOutput{
+		VirtualEdgeNetworkGatewayRouteTable: &types.VirtualEdgeNetworkGatewayRouteTable{
+			VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+			VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			OwnerId:                                ptr.String("__OwnerId__"),
+			AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+			AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+			State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+			StateReason:                            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRouteTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRouteTable.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociation: &types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+			VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+			VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+			BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+				RoutePropagationEnabled: ptr.Bool(true),
+				RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+					MaxPrefixLength: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRouteTableAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkRouteServerPeerOutput{
+		VirtualEdgeNetworkRouteServerPeer: &types.VirtualEdgeNetworkRouteServerPeer{
+			VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+			VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+			SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+			OwnerId:                              ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+			AmazonSideAsn:                        ptr.Int64(1),
+			Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+			Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+			BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+				PeerAsn:               ptr.Int64(1),
+				PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+				BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+					Duration:   ptr.Int32(1),
+					Multiplier: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkRouteServerPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkRouteServerPeer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteVolume(t *testing.T) {
 	want := &DeleteVolumeOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteVolume.response")
@@ -20975,6 +23711,14 @@ func TestCheckResponseSnapshot_DeleteVpcEncryptionControl(t *testing.T) {
 					StateMessage: ptr.String("__StateMessage__"),
 				},
 				ElasticFileSystem: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
+				GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
+				ApiGatewayV2: &types.VpcEncryptionControlExclusion{
 					State:        types.VpcEncryptionControlExclusionState("enabling"),
 					StateMessage: ptr.String("__StateMessage__"),
 				},
@@ -21598,6 +24342,8 @@ func TestCheckResponseSnapshot_DescribeAccountVpcEncryptionControl(t *testing.T)
 				Lambda:                    types.VpcEncryptionControlExclusionState("enabling"),
 				VpcLattice:                types.VpcEncryptionControlExclusionState("enabling"),
 				ElasticFileSystem:         types.VpcEncryptionControlExclusionState("enabling"),
+				GlobalAccelerator:         types.VpcEncryptionControlExclusionState("enabling"),
+				ApiGatewayV2:              types.VpcEncryptionControlExclusionState("enabling"),
 			},
 			ManagedBy:           types.ManagedBy("account"),
 			LastUpdateTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -22767,6 +25513,34 @@ func TestCheckResponseSnapshot_DescribeCapacityBlockOfferings(t *testing.T) {
 				UltraserverCount:             ptr.Int32(1),
 				CapacityBlockDurationMinutes: ptr.Int32(1),
 				ZoneType:                     ptr.String("__ZoneType__"),
+				CapacityBlockOfferingSegments: []types.CapacityBlockOfferingSegment{
+					{
+						InstanceType:                 ptr.String("__InstanceType__"),
+						AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+						InstanceCount:                ptr.Int32(1),
+						StartDate:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndDate:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						CapacityBlockDurationHours:   ptr.Int32(1),
+						CapacityBlockDurationMinutes: ptr.Int32(1),
+						UpfrontFee:                   ptr.String("__UpfrontFee__"),
+						CurrencyCode:                 ptr.String("__CurrencyCode__"),
+						ZoneType:                     ptr.String("__ZoneType__"),
+					},
+					{
+						InstanceType:                 ptr.String("__InstanceType__"),
+						AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+						InstanceCount:                ptr.Int32(1),
+						StartDate:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndDate:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						CapacityBlockDurationHours:   ptr.Int32(1),
+						CapacityBlockDurationMinutes: ptr.Int32(1),
+						UpfrontFee:                   ptr.String("__UpfrontFee__"),
+						CurrencyCode:                 ptr.String("__CurrencyCode__"),
+						ZoneType:                     ptr.String("__ZoneType__"),
+					},
+				},
 			},
 			{
 				CapacityBlockOfferingId:      ptr.String("__CapacityBlockOfferingId__"),
@@ -22783,6 +25557,34 @@ func TestCheckResponseSnapshot_DescribeCapacityBlockOfferings(t *testing.T) {
 				UltraserverCount:             ptr.Int32(1),
 				CapacityBlockDurationMinutes: ptr.Int32(1),
 				ZoneType:                     ptr.String("__ZoneType__"),
+				CapacityBlockOfferingSegments: []types.CapacityBlockOfferingSegment{
+					{
+						InstanceType:                 ptr.String("__InstanceType__"),
+						AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+						InstanceCount:                ptr.Int32(1),
+						StartDate:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndDate:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						CapacityBlockDurationHours:   ptr.Int32(1),
+						CapacityBlockDurationMinutes: ptr.Int32(1),
+						UpfrontFee:                   ptr.String("__UpfrontFee__"),
+						CurrencyCode:                 ptr.String("__CurrencyCode__"),
+						ZoneType:                     ptr.String("__ZoneType__"),
+					},
+					{
+						InstanceType:                 ptr.String("__InstanceType__"),
+						AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+						InstanceCount:                ptr.Int32(1),
+						StartDate:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndDate:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						CapacityBlockDurationHours:   ptr.Int32(1),
+						CapacityBlockDurationMinutes: ptr.Int32(1),
+						UpfrontFee:                   ptr.String("__UpfrontFee__"),
+						CurrencyCode:                 ptr.String("__CurrencyCode__"),
+						ZoneType:                     ptr.String("__ZoneType__"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -22807,6 +25609,14 @@ func TestCheckResponseSnapshot_DescribeCapacityBlockOfferings(t *testing.T) {
 		UltraserverType:       ptr.String("__UltraserverType__"),
 		UltraserverCount:      ptr.Int32(1),
 		AllAvailabilityZones:  ptr.Bool(true),
+		InstanceTypePreferences: []types.CapacityBlockInstanceTypePreference{
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -23437,6 +26247,98 @@ func TestCheckResponseSnapshot_DescribeCapacityReservationFleets(t *testing.T) {
 						Priority:              ptr.Int32(1),
 					},
 				},
+				InstanceRequirements: &types.InstanceRequirementsRequest{
+					VCpuCount: &types.VCpuCountRangeRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					MemoryMiB: &types.MemoryMiBRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					CpuManufacturers: []types.CpuManufacturer{
+						types.CpuManufacturer("intel"),
+						types.CpuManufacturer("intel"),
+					},
+					MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					ExcludedInstanceTypes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					InstanceGenerations: []types.InstanceGeneration{
+						types.InstanceGeneration("current"),
+						types.InstanceGeneration("current"),
+					},
+					SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+					OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+					BareMetal:               types.BareMetal("included"),
+					BurstablePerformance:    types.BurstablePerformance("included"),
+					RequireHibernateSupport: ptr.Bool(true),
+					NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					LocalStorage: types.LocalStorage("included"),
+					LocalStorageTypes: []types.LocalStorageType{
+						types.LocalStorageType("hdd"),
+						types.LocalStorageType("hdd"),
+					},
+					TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					AcceleratorTypes: []types.AcceleratorType{
+						types.AcceleratorType("gpu"),
+						types.AcceleratorType("gpu"),
+					},
+					AcceleratorCount: &types.AcceleratorCountRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					AcceleratorManufacturers: []types.AcceleratorManufacturer{
+						types.AcceleratorManufacturer("amazon-web-services"),
+						types.AcceleratorManufacturer("amazon-web-services"),
+					},
+					AcceleratorNames: []types.AcceleratorName{
+						types.AcceleratorName("a100"),
+						types.AcceleratorName("a100"),
+					},
+					AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					AllowedInstanceTypes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+					BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+						Cpu: &types.CpuPerformanceFactorRequest{
+							References: []types.PerformanceFactorReferenceRequest{
+								{
+									InstanceFamily: ptr.String("__InstanceFamily__"),
+								},
+								{
+									InstanceFamily: ptr.String("__InstanceFamily__"),
+								},
+							},
+						},
+					},
+					RequireEncryptionInTransit: ptr.Bool(true),
+				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -23487,6 +26389,98 @@ func TestCheckResponseSnapshot_DescribeCapacityReservationFleets(t *testing.T) {
 						Priority:              ptr.Int32(1),
 					},
 				},
+				InstanceRequirements: &types.InstanceRequirementsRequest{
+					VCpuCount: &types.VCpuCountRangeRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					MemoryMiB: &types.MemoryMiBRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					CpuManufacturers: []types.CpuManufacturer{
+						types.CpuManufacturer("intel"),
+						types.CpuManufacturer("intel"),
+					},
+					MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					ExcludedInstanceTypes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					InstanceGenerations: []types.InstanceGeneration{
+						types.InstanceGeneration("current"),
+						types.InstanceGeneration("current"),
+					},
+					SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+					OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+					BareMetal:               types.BareMetal("included"),
+					BurstablePerformance:    types.BurstablePerformance("included"),
+					RequireHibernateSupport: ptr.Bool(true),
+					NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					LocalStorage: types.LocalStorage("included"),
+					LocalStorageTypes: []types.LocalStorageType{
+						types.LocalStorageType("hdd"),
+						types.LocalStorageType("hdd"),
+					},
+					TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					AcceleratorTypes: []types.AcceleratorType{
+						types.AcceleratorType("gpu"),
+						types.AcceleratorType("gpu"),
+					},
+					AcceleratorCount: &types.AcceleratorCountRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					AcceleratorManufacturers: []types.AcceleratorManufacturer{
+						types.AcceleratorManufacturer("amazon-web-services"),
+						types.AcceleratorManufacturer("amazon-web-services"),
+					},
+					AcceleratorNames: []types.AcceleratorName{
+						types.AcceleratorName("a100"),
+						types.AcceleratorName("a100"),
+					},
+					AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+						Min: ptr.Int32(1),
+						Max: ptr.Int32(1),
+					},
+					NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+						Min: ptr.Float64(1.0),
+						Max: ptr.Float64(1.0),
+					},
+					AllowedInstanceTypes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+					BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+						Cpu: &types.CpuPerformanceFactorRequest{
+							References: []types.PerformanceFactorReferenceRequest{
+								{
+									InstanceFamily: ptr.String("__InstanceFamily__"),
+								},
+								{
+									InstanceFamily: ptr.String("__InstanceFamily__"),
+								},
+							},
+						},
+					},
+					RequireEncryptionInTransit: ptr.Bool(true),
+				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -23713,6 +26707,7 @@ func TestCheckResponseSnapshot_DescribeCapacityReservations(t *testing.T) {
 				},
 				OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ZeroSizePreference: types.ZeroSizePreference("retain"),
+				LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 			},
 			{
 				CapacityReservationId:  ptr.String("__CapacityReservationId__"),
@@ -23808,6 +26803,7 @@ func TestCheckResponseSnapshot_DescribeCapacityReservations(t *testing.T) {
 				},
 				OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ZeroSizePreference: types.ZeroSizePreference("retain"),
+				LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 			},
 		},
 	}
@@ -25946,6 +28942,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -25961,6 +28970,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26081,6 +29103,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26096,6 +29131,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26225,6 +29273,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26240,6 +29301,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26360,6 +29434,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26375,6 +29462,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26566,6 +29666,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26581,6 +29694,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26713,6 +29839,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26728,6 +29867,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26862,6 +30014,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -26877,6 +30042,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27013,6 +30191,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27028,6 +30219,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27177,6 +30381,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27192,6 +30409,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27312,6 +30542,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27327,6 +30570,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27456,6 +30712,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27471,6 +30740,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27591,6 +30873,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27606,6 +30901,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27797,6 +31105,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27812,6 +31133,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27944,6 +31278,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -27959,6 +31306,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -28093,6 +31453,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -28108,6 +31481,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -28244,6 +31630,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -28259,6 +31658,19 @@ func TestCheckResponseSnapshot_DescribeFleets(t *testing.T) {
 											SnapshotId:          ptr.String("__SnapshotId__"),
 											VolumeSize:          ptr.Int32(1),
 											VolumeType:          types.VolumeType("standard"),
+											MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+												ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+												StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+													{
+														AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+														AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+													},
+												},
+											},
 										},
 										NoDevice: ptr.String("__NoDevice__"),
 									},
@@ -29191,19 +32603,36 @@ func TestCheckResponseSnapshot_DescribeImageAttribute(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -29211,19 +32640,36 @@ func TestCheckResponseSnapshot_DescribeImageAttribute(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -29586,19 +33032,36 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 				BlockDeviceMappings: []types.BlockDeviceMapping{
 					{
 						Ebs: &types.EbsBlockDevice{
-							DeleteOnTermination:      ptr.Bool(true),
-							Iops:                     ptr.Int32(1),
-							SnapshotId:               ptr.String("__SnapshotId__"),
-							VolumeSize:               ptr.Int32(1),
-							VolumeType:               types.VolumeType("standard"),
-							KmsKeyId:                 ptr.String("__KmsKeyId__"),
-							Throughput:               ptr.Int32(1),
-							OutpostArn:               ptr.String("__OutpostArn__"),
-							AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+							DeleteOnTermination: ptr.Bool(true),
+							Iops:                ptr.Int32(1),
+							SnapshotId:          ptr.String("__SnapshotId__"),
+							VolumeSize:          ptr.Int32(1),
+							VolumeType:          types.VolumeType("standard"),
+							KmsKeyId:            ptr.String("__KmsKeyId__"),
+							Throughput:          ptr.Int32(1),
+							OutpostArn:          ptr.String("__OutpostArn__"),
+							AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 							Encrypted:                ptr.Bool(true),
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -29606,19 +33069,36 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 					},
 					{
 						Ebs: &types.EbsBlockDevice{
-							DeleteOnTermination:      ptr.Bool(true),
-							Iops:                     ptr.Int32(1),
-							SnapshotId:               ptr.String("__SnapshotId__"),
-							VolumeSize:               ptr.Int32(1),
-							VolumeType:               types.VolumeType("standard"),
-							KmsKeyId:                 ptr.String("__KmsKeyId__"),
-							Throughput:               ptr.Int32(1),
-							OutpostArn:               ptr.String("__OutpostArn__"),
-							AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+							DeleteOnTermination: ptr.Bool(true),
+							Iops:                ptr.Int32(1),
+							SnapshotId:          ptr.String("__SnapshotId__"),
+							VolumeSize:          ptr.Int32(1),
+							VolumeType:          types.VolumeType("standard"),
+							KmsKeyId:            ptr.String("__KmsKeyId__"),
+							Throughput:          ptr.Int32(1),
+							OutpostArn:          ptr.String("__OutpostArn__"),
+							AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 							Encrypted:                ptr.Bool(true),
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -29676,6 +33156,15 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						WatermarkCreationTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				ScanResults: &types.ScanResults{
+					HighestFindingSeverityLabel:    types.SeverityLabel("informational"),
+					FindingScanDate:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					InformationalFixAvailableSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LowFixAvailableSince:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					MediumFixAvailableSince:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					HighFixAvailableSince:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CriticalFixAvailableSince:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
 				InstanceTypeSpecification: &types.InstanceTypeSpecification{
 					SupportedInstanceTypes: []types.InstanceTypeItem{
 						{
@@ -29692,6 +33181,14 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						{
 							InstanceType: ptr.String("__InstanceType__"),
 						},
+					},
+				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
 					},
 				},
 				ImageId:       ptr.String("__ImageId__"),
@@ -29722,19 +33219,36 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 				BlockDeviceMappings: []types.BlockDeviceMapping{
 					{
 						Ebs: &types.EbsBlockDevice{
-							DeleteOnTermination:      ptr.Bool(true),
-							Iops:                     ptr.Int32(1),
-							SnapshotId:               ptr.String("__SnapshotId__"),
-							VolumeSize:               ptr.Int32(1),
-							VolumeType:               types.VolumeType("standard"),
-							KmsKeyId:                 ptr.String("__KmsKeyId__"),
-							Throughput:               ptr.Int32(1),
-							OutpostArn:               ptr.String("__OutpostArn__"),
-							AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+							DeleteOnTermination: ptr.Bool(true),
+							Iops:                ptr.Int32(1),
+							SnapshotId:          ptr.String("__SnapshotId__"),
+							VolumeSize:          ptr.Int32(1),
+							VolumeType:          types.VolumeType("standard"),
+							KmsKeyId:            ptr.String("__KmsKeyId__"),
+							Throughput:          ptr.Int32(1),
+							OutpostArn:          ptr.String("__OutpostArn__"),
+							AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 							Encrypted:                ptr.Bool(true),
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -29742,19 +33256,36 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 					},
 					{
 						Ebs: &types.EbsBlockDevice{
-							DeleteOnTermination:      ptr.Bool(true),
-							Iops:                     ptr.Int32(1),
-							SnapshotId:               ptr.String("__SnapshotId__"),
-							VolumeSize:               ptr.Int32(1),
-							VolumeType:               types.VolumeType("standard"),
-							KmsKeyId:                 ptr.String("__KmsKeyId__"),
-							Throughput:               ptr.Int32(1),
-							OutpostArn:               ptr.String("__OutpostArn__"),
-							AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+							DeleteOnTermination: ptr.Bool(true),
+							Iops:                ptr.Int32(1),
+							SnapshotId:          ptr.String("__SnapshotId__"),
+							VolumeSize:          ptr.Int32(1),
+							VolumeType:          types.VolumeType("standard"),
+							KmsKeyId:            ptr.String("__KmsKeyId__"),
+							Throughput:          ptr.Int32(1),
+							OutpostArn:          ptr.String("__OutpostArn__"),
+							AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
 							Encrypted:                ptr.Bool(true),
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -29812,6 +33343,15 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						WatermarkCreationTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				ScanResults: &types.ScanResults{
+					HighestFindingSeverityLabel:    types.SeverityLabel("informational"),
+					FindingScanDate:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					InformationalFixAvailableSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LowFixAvailableSince:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					MediumFixAvailableSince:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					HighFixAvailableSince:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CriticalFixAvailableSince:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
 				InstanceTypeSpecification: &types.InstanceTypeSpecification{
 					SupportedInstanceTypes: []types.InstanceTypeItem{
 						{
@@ -29828,6 +33368,14 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 						{
 							InstanceType: ptr.String("__InstanceType__"),
 						},
+					},
+				},
+				OwnerOrganizationPaths: []types.OwnerOrganizationPath{
+					{
+						Path: ptr.String("__Path__"),
+					},
+					{
+						Path: ptr.String("__Path__"),
 					},
 				},
 				ImageId:       ptr.String("__ImageId__"),
@@ -30209,6 +33757,20 @@ func TestCheckResponseSnapshot_DescribeInstanceAttribute(t *testing.T) {
 						HiddenByDefault: ptr.Bool(true),
 					},
 					EbsCardIndex: ptr.Int32(1),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
+					TrimState: types.TrimState("enabled"),
 				},
 			},
 			{
@@ -30226,6 +33788,20 @@ func TestCheckResponseSnapshot_DescribeInstanceAttribute(t *testing.T) {
 						HiddenByDefault: ptr.Bool(true),
 					},
 					EbsCardIndex: ptr.Int32(1),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
+					TrimState: types.TrimState("enabled"),
 				},
 			},
 		},
@@ -31084,6 +34660,11 @@ func TestCheckResponseSnapshot_DescribeInstanceStatus(t *testing.T) {
 					Status:        types.SummaryStatus("ok"),
 					ImpairedSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
+				PerformanceStatus: &types.PerformanceStatusSummary{
+					Status:        types.SummaryStatus("ok"),
+					ImpairedSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Remediation:   ptr.String("__Remediation__"),
+				},
 			},
 			{
 				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
@@ -31165,6 +34746,11 @@ func TestCheckResponseSnapshot_DescribeInstanceStatus(t *testing.T) {
 				ApplicationStatus: &types.ApplicationStatusSummary{
 					Status:        types.SummaryStatus("ok"),
 					ImpairedSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				PerformanceStatus: &types.PerformanceStatusSummary{
+					Status:        types.SummaryStatus("ok"),
+					ImpairedSince: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Remediation:   ptr.String("__Remediation__"),
 				},
 			},
 		},
@@ -32047,6 +35633,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 							{
@@ -32064,6 +35664,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 						},
@@ -32421,6 +36035,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -32438,6 +36053,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -32447,6 +36071,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -32464,6 +36089,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -32505,6 +36139,10 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 						RamdiskId: ptr.String("__RamdiskId__"),
 						Platform:  types.PlatformValues("Windows"),
 						Monitoring: &types.Monitoring{
+							MetricCategoryIds: []string{
+								"__Member__",
+								"__Member__",
+							},
 							State: types.MonitoringState("disabled"),
 						},
 						SubnetId:         ptr.String("__SubnetId__"),
@@ -32530,6 +36168,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 							{
@@ -32547,6 +36199,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 						},
@@ -32904,6 +36570,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -32921,6 +36588,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -32930,6 +36606,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -32947,6 +36624,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -32988,6 +36674,10 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 						RamdiskId: ptr.String("__RamdiskId__"),
 						Platform:  types.PlatformValues("Windows"),
 						Monitoring: &types.Monitoring{
+							MetricCategoryIds: []string{
+								"__Member__",
+								"__Member__",
+							},
 							State: types.MonitoringState("disabled"),
 						},
 						SubnetId:         ptr.String("__SubnetId__"),
@@ -33030,6 +36720,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 							{
@@ -33047,6 +36751,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 						},
@@ -33404,6 +37122,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33421,6 +37140,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -33430,6 +37158,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33447,6 +37176,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -33488,6 +37226,10 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 						RamdiskId: ptr.String("__RamdiskId__"),
 						Platform:  types.PlatformValues("Windows"),
 						Monitoring: &types.Monitoring{
+							MetricCategoryIds: []string{
+								"__Member__",
+								"__Member__",
+							},
 							State: types.MonitoringState("disabled"),
 						},
 						SubnetId:         ptr.String("__SubnetId__"),
@@ -33513,6 +37255,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 							{
@@ -33530,6 +37286,20 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 										HiddenByDefault: ptr.Bool(true),
 									},
 									EbsCardIndex: ptr.Int32(1),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
+									TrimState: types.TrimState("enabled"),
 								},
 							},
 						},
@@ -33887,6 +37657,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33904,6 +37675,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -33913,6 +37693,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33930,6 +37711,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -33971,6 +37761,10 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 						RamdiskId: ptr.String("__RamdiskId__"),
 						Platform:  types.PlatformValues("Windows"),
 						Monitoring: &types.Monitoring{
+							MetricCategoryIds: []string{
+								"__Member__",
+								"__Member__",
+							},
 							State: types.MonitoringState("disabled"),
 						},
 						SubnetId:         ptr.String("__SubnetId__"),
@@ -35477,6 +39271,19 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 								Throughput:               ptr.Int32(1),
 								VolumeInitializationRate: ptr.Int32(1),
 								EbsCardIndex:             ptr.Int32(1),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 							},
 							NoDevice: ptr.String("__NoDevice__"),
 						},
@@ -35494,6 +39301,19 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 								Throughput:               ptr.Int32(1),
 								VolumeInitializationRate: ptr.Int32(1),
 								EbsCardIndex:             ptr.Int32(1),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 							},
 							NoDevice: ptr.String("__NoDevice__"),
 						},
@@ -35643,6 +39463,10 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 					KeyName:      ptr.String("__KeyName__"),
 					Monitoring: &types.LaunchTemplatesMonitoring{
 						Enabled: ptr.Bool(true),
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 					},
 					Placement: &types.LaunchTemplatePlacement{
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -35885,6 +39709,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 						{
 							DeleteOnTermination: ptr.Bool(true),
@@ -35901,6 +39736,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 					},
 				},
@@ -35940,6 +39786,19 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 								Throughput:               ptr.Int32(1),
 								VolumeInitializationRate: ptr.Int32(1),
 								EbsCardIndex:             ptr.Int32(1),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 							},
 							NoDevice: ptr.String("__NoDevice__"),
 						},
@@ -35957,6 +39816,19 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 								Throughput:               ptr.Int32(1),
 								VolumeInitializationRate: ptr.Int32(1),
 								EbsCardIndex:             ptr.Int32(1),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 							},
 							NoDevice: ptr.String("__NoDevice__"),
 						},
@@ -36106,6 +39978,10 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 					KeyName:      ptr.String("__KeyName__"),
 					Monitoring: &types.LaunchTemplatesMonitoring{
 						Enabled: ptr.Bool(true),
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 					},
 					Placement: &types.LaunchTemplatePlacement{
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -36348,6 +40224,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 						{
 							DeleteOnTermination: ptr.Bool(true),
@@ -36364,6 +40251,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 					},
 				},
@@ -37376,6 +41274,87 @@ func TestCheckResponseSnapshot_DescribeManagedPrefixLists(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeMetricCategories(t *testing.T) {
+	want := &DescribeMetricCategoriesOutput{
+		MetricCategories: []types.MetricCategory{
+			{
+				MetricCategoryId: ptr.String("__MetricCategoryId__"),
+				Metrics: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				MetricCategoryId: ptr.String("__MetricCategoryId__"),
+				Metrics: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeMetricCategories.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeMetricCategories(context.Background(), &DescribeMetricCategoriesInput{
+		MetricCategoryIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeMetricCategories.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeMovingAddresses(t *testing.T) {
 	want := &DescribeMovingAddressesOutput{
 		MovingAddressStatuses: []types.MovingAddressStatus{
@@ -38335,6 +42314,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -38587,6 +42581,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -38918,6 +42932,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -39409,6 +43443,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -39661,6 +43710,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -39992,6 +44061,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -40485,6 +44574,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -40737,6 +44841,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -41068,6 +45192,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -41559,6 +45703,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -41811,6 +45970,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -42142,6 +46321,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -42555,6 +46754,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTable: &types.AnalysisComponent{
+							Id:   ptr.String("__Id__"),
+							Arn:  ptr.String("__Arn__"),
+							Name: ptr.String("__Name__"),
+						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						TransitGatewayAttachment: &types.AnalysisComponent{
 							Id:   ptr.String("__Id__"),
 							Arn:  ptr.String("__Arn__"),
@@ -42885,6 +47104,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							AttachmentId:    ptr.String("__AttachmentId__"),
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
+						},
+						TransitGatewayPolicyTable: &types.AnalysisComponent{
+							Id:   ptr.String("__Id__"),
+							Arn:  ptr.String("__Arn__"),
+							Name: ptr.String("__Name__"),
+						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 						},
 						TransitGatewayAttachment: &types.AnalysisComponent{
 							Id:   ptr.String("__Id__"),
@@ -43345,6 +47584,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -43597,6 +47851,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -43928,6 +48202,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -44419,6 +48713,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -44671,6 +48980,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -45002,6 +49331,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -45495,6 +49844,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -45747,6 +50111,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -46078,6 +50462,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -46569,6 +50973,21 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -46821,6 +51240,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -47152,6 +51591,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -47565,6 +52024,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTable: &types.AnalysisComponent{
+							Id:   ptr.String("__Id__"),
+							Arn:  ptr.String("__Arn__"),
+							Name: ptr.String("__Name__"),
+						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						TransitGatewayAttachment: &types.AnalysisComponent{
 							Id:   ptr.String("__Id__"),
 							Arn:  ptr.String("__Arn__"),
@@ -47895,6 +52374,26 @@ func TestCheckResponseSnapshot_DescribeNetworkInsightsAnalyses(t *testing.T) {
 							AttachmentId:    ptr.String("__AttachmentId__"),
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
+						},
+						TransitGatewayPolicyTable: &types.AnalysisComponent{
+							Id:   ptr.String("__Id__"),
+							Arn:  ptr.String("__Arn__"),
+							Name: ptr.String("__Name__"),
+						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 						},
 						TransitGatewayAttachment: &types.AnalysisComponent{
 							Id:   ptr.String("__Id__"),
@@ -48653,6 +53152,304 @@ func TestCheckResponseSnapshot_DescribeNetworkInterfaces(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeNetworkInterfaces.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	want := &DescribeNetworkingFlexCostAllocationPoliciesOutput{
+		FlexCostAllocationPolicies: []types.FlexCostAllocationPolicyDescription{
+			{
+				FcaPolicyId:         ptr.String("__FcaPolicyId__"),
+				FcaPolicyArn:        ptr.String("__FcaPolicyArn__"),
+				NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+				NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				ShowBackEnabled:            ptr.Bool(true),
+				OwnerAccount:               ptr.String("__OwnerAccount__"),
+				Description:                ptr.String("__Description__"),
+				LatestVersion:              ptr.Int32(1),
+				VersionExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PolicyCreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ManagedBy:                  types.ManagedBy("account"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				FcaPolicyId:         ptr.String("__FcaPolicyId__"),
+				FcaPolicyArn:        ptr.String("__FcaPolicyArn__"),
+				NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+				NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				ShowBackEnabled:            ptr.Bool(true),
+				OwnerAccount:               ptr.String("__OwnerAccount__"),
+				Description:                ptr.String("__Description__"),
+				LatestVersion:              ptr.Int32(1),
+				VersionExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PolicyCreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ManagedBy:                  types.ManagedBy("account"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeNetworkingFlexCostAllocationPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeNetworkingFlexCostAllocationPolicies(context.Background(), &DescribeNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeNetworkingFlexCostAllocationPolicies.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeNetworkingFlexCostAllocationPolicyAssociations(t *testing.T) {
+	want := &DescribeNetworkingFlexCostAllocationPolicyAssociationsOutput{
+		FcaPolicyAssociations: []types.FlexCostAllocationPolicyAssociationDescription{
+			{
+				FcaPolicyAssociationId: ptr.String("__FcaPolicyAssociationId__"),
+				FcaPolicyId:            ptr.String("__FcaPolicyId__"),
+				NetworkResourceId:      ptr.String("__NetworkResourceId__"),
+				OwnerAccount:           ptr.String("__OwnerAccount__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpectedEffectiveAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociationMode:        types.FlexCostAllocationAssociationMode("direct"),
+				ManagedBy:              types.ManagedBy("account"),
+			},
+			{
+				FcaPolicyAssociationId: ptr.String("__FcaPolicyAssociationId__"),
+				FcaPolicyId:            ptr.String("__FcaPolicyId__"),
+				NetworkResourceId:      ptr.String("__NetworkResourceId__"),
+				OwnerAccount:           ptr.String("__OwnerAccount__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpectedEffectiveAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociationMode:        types.FlexCostAllocationAssociationMode("direct"),
+				ManagedBy:              types.ManagedBy("account"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeNetworkingFlexCostAllocationPolicyAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeNetworkingFlexCostAllocationPolicyAssociations(context.Background(), &DescribeNetworkingFlexCostAllocationPolicyAssociationsInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeNetworkingFlexCostAllocationPolicyAssociations.response", err)
 	}
 }
 
@@ -50091,6 +54888,10 @@ func TestCheckResponseSnapshot_DescribeRouteTables(t *testing.T) {
 						CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 						OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 						IpAddress:                   ptr.String("__IpAddress__"),
+						IgwFirewall: &types.IgwFirewall{
+							FirewallArn: ptr.String("__FirewallArn__"),
+							Status:      types.FirewallOnboardingStatus("pending"),
+						},
 					},
 					{
 						DestinationCidrBlock:        ptr.String("__DestinationCidrBlock__"),
@@ -50111,6 +54912,10 @@ func TestCheckResponseSnapshot_DescribeRouteTables(t *testing.T) {
 						CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 						OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 						IpAddress:                   ptr.String("__IpAddress__"),
+						IgwFirewall: &types.IgwFirewall{
+							FirewallArn: ptr.String("__FirewallArn__"),
+							Status:      types.FirewallOnboardingStatus("pending"),
+						},
 					},
 				},
 				Tags: []types.Tag{
@@ -50182,6 +54987,10 @@ func TestCheckResponseSnapshot_DescribeRouteTables(t *testing.T) {
 						CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 						OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 						IpAddress:                   ptr.String("__IpAddress__"),
+						IgwFirewall: &types.IgwFirewall{
+							FirewallArn: ptr.String("__FirewallArn__"),
+							Status:      types.FirewallOnboardingStatus("pending"),
+						},
 					},
 					{
 						DestinationCidrBlock:        ptr.String("__DestinationCidrBlock__"),
@@ -50202,6 +55011,10 @@ func TestCheckResponseSnapshot_DescribeRouteTables(t *testing.T) {
 						CoreNetworkArn:              ptr.String("__CoreNetworkArn__"),
 						OdbNetworkArn:               ptr.String("__OdbNetworkArn__"),
 						IpAddress:                   ptr.String("__IpAddress__"),
+						IgwFirewall: &types.IgwFirewall{
+							FirewallArn: ptr.String("__FirewallArn__"),
+							Status:      types.FirewallOnboardingStatus("pending"),
+						},
 					},
 				},
 				Tags: []types.Tag{
@@ -50482,6 +55295,7 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 					AttachTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					DeleteOnTermination: ptr.Bool(true),
 					DeviceIndex:         ptr.Int32(1),
+					EnaQueueCount:       ptr.Int32(1),
 					InstanceId:          ptr.String("__InstanceId__"),
 					InstanceOwnerId:     ptr.String("__InstanceOwnerId__"),
 					NetworkCardIndex:    ptr.Int32(1),
@@ -50515,6 +55329,15 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6Addresses: []types.SecondaryInterfaceIpv6Address{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				VlanMode: types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
@@ -50524,6 +55347,7 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 					AttachTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					DeleteOnTermination: ptr.Bool(true),
 					DeviceIndex:         ptr.Int32(1),
+					EnaQueueCount:       ptr.Int32(1),
 					InstanceId:          ptr.String("__InstanceId__"),
 					InstanceOwnerId:     ptr.String("__InstanceOwnerId__"),
 					NetworkCardIndex:    ptr.Int32(1),
@@ -50557,6 +55381,15 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6Addresses: []types.SecondaryInterfaceIpv6Address{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				VlanMode: types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -50602,30 +55435,19 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
-	want := &DescribeSecondaryNetworksOutput{
-		SecondaryNetworks: []types.SecondaryNetwork{
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclAssociationsOutput{
+		SecondaryNetworkAclAssociations: []types.SecondaryNetworkAclAssociation{
 			{
-				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
-				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
-				OwnerId:             ptr.String("__OwnerId__"),
-				Type:                types.SecondaryNetworkType("rdma"),
-				State:               types.SecondaryNetworkState("create-in-progress"),
-				StateReason:         ptr.String("__StateReason__"),
-				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
-					{
-						AssociationId: ptr.String("__AssociationId__"),
-						CidrBlock:     ptr.String("__CidrBlock__"),
-						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
-						StateReason:   ptr.String("__StateReason__"),
-					},
-					{
-						AssociationId: ptr.String("__AssociationId__"),
-						CidrBlock:     ptr.String("__CidrBlock__"),
-						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
-						StateReason:   ptr.String("__StateReason__"),
-					},
-				},
+				SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+				SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+				SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+				SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+				State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+				StateReason:                       ptr.String("__StateReason__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -50638,10 +55460,247 @@ func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 				},
 			},
 			{
+				SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+				SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+				SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+				SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+				State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+				StateReason:                       ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAclAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAclAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAclEntries.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclsOutput{
+		SecondaryNetworkAcls: []types.SecondaryNetworkAcl{
+			{
+				SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+				SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+				SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+				State:                  types.SecondaryNetworkAclState("create-in-progress"),
+				StateReason:            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+				SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+				SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+				State:                  types.SecondaryNetworkAclState("create-in-progress"),
+				StateReason:            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAcls.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAcls(context.Background(), &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAcls.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
+	want := &DescribeSecondaryNetworksOutput{
+		SecondaryNetworks: []types.SecondaryNetwork{
+			{
 				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
 				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 				OwnerId:             ptr.String("__OwnerId__"),
 				Type:                types.SecondaryNetworkType("rdma"),
+				VlanMode:            types.SecondaryNetworkVlanMode("access"),
 				State:               types.SecondaryNetworkState("create-in-progress"),
 				StateReason:         ptr.String("__StateReason__"),
 				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -50668,6 +55727,45 @@ func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				DefaultNativeVlan:  ptr.Int32(1),
+			},
+			{
+				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
+				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
+				OwnerId:             ptr.String("__OwnerId__"),
+				Type:                types.SecondaryNetworkType("rdma"),
+				VlanMode:            types.SecondaryNetworkVlanMode("access"),
+				State:               types.SecondaryNetworkState("create-in-progress"),
+				StateReason:         ptr.String("__StateReason__"),
+				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						CidrBlock:     ptr.String("__CidrBlock__"),
+						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						CidrBlock:     ptr.String("__CidrBlock__"),
+						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+				},
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				DefaultNativeVlan:  ptr.Int32(1),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -50750,6 +55848,20 @@ func TestCheckResponseSnapshot_DescribeSecondarySubnets(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+				},
 			},
 			{
 				SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
@@ -50783,6 +55895,20 @@ func TestCheckResponseSnapshot_DescribeSecondarySubnets(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
 					},
 				},
 			},
@@ -51168,9 +56294,15 @@ func TestCheckResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -51410,9 +56542,15 @@ func TestCheckResponseSnapshot_DescribeSecurityGroups(t *testing.T) {
 				},
 				VpcId:            ptr.String("__VpcId__"),
 				SecurityGroupArn: ptr.String("__SecurityGroupArn__"),
-				OwnerId:          ptr.String("__OwnerId__"),
-				GroupName:        ptr.String("__GroupName__"),
-				Description:      ptr.String("__Description__"),
+				MaxRules:         ptr.Int32(1),
+				MaxRulesUpdate: &types.MaxRulesUpdate{
+					Value:   ptr.Int32(1),
+					Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+					Message: ptr.String("__Message__"),
+				},
+				OwnerId:     ptr.String("__OwnerId__"),
+				GroupName:   ptr.String("__GroupName__"),
+				Description: ptr.String("__Description__"),
 				IpPermissions: []types.IpPermission{
 					{
 						IpProtocol: ptr.String("__IpProtocol__"),
@@ -51825,18 +56963,26 @@ func TestCheckResponseSnapshot_DescribeSnapshots(t *testing.T) {
 				CompletionDurationMinutes: ptr.Int32(1),
 				CompletionTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				FullSnapshotSizeInBytes:   ptr.Int64(1),
-				SnapshotId:                ptr.String("__SnapshotId__"),
-				VolumeId:                  ptr.String("__VolumeId__"),
-				State:                     types.SnapshotState("pending"),
-				StateMessage:              ptr.String("__StateMessage__"),
-				StartTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Progress:                  ptr.String("__Progress__"),
-				OwnerId:                   ptr.String("__OwnerId__"),
-				Description:               ptr.String("__Description__"),
-				VolumeSize:                ptr.Int32(1),
-				Encrypted:                 ptr.Bool(true),
-				KmsKeyId:                  ptr.String("__KmsKeyId__"),
-				DataEncryptionKeyId:       ptr.String("__DataEncryptionKeyId__"),
+				AssociatedKmsKeys: []types.AssociatedKmsKey{
+					{
+						KmsKeyId: ptr.String("__KmsKeyId__"),
+					},
+					{
+						KmsKeyId: ptr.String("__KmsKeyId__"),
+					},
+				},
+				SnapshotId:          ptr.String("__SnapshotId__"),
+				VolumeId:            ptr.String("__VolumeId__"),
+				State:               types.SnapshotState("pending"),
+				StateMessage:        ptr.String("__StateMessage__"),
+				StartTime:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Progress:            ptr.String("__Progress__"),
+				OwnerId:             ptr.String("__OwnerId__"),
+				Description:         ptr.String("__Description__"),
+				VolumeSize:          ptr.Int32(1),
+				Encrypted:           ptr.Bool(true),
+				KmsKeyId:            ptr.String("__KmsKeyId__"),
+				DataEncryptionKeyId: ptr.String("__DataEncryptionKeyId__"),
 			},
 			{
 				OwnerAlias: ptr.String("__OwnerAlias__"),
@@ -51859,18 +57005,26 @@ func TestCheckResponseSnapshot_DescribeSnapshots(t *testing.T) {
 				CompletionDurationMinutes: ptr.Int32(1),
 				CompletionTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				FullSnapshotSizeInBytes:   ptr.Int64(1),
-				SnapshotId:                ptr.String("__SnapshotId__"),
-				VolumeId:                  ptr.String("__VolumeId__"),
-				State:                     types.SnapshotState("pending"),
-				StateMessage:              ptr.String("__StateMessage__"),
-				StartTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Progress:                  ptr.String("__Progress__"),
-				OwnerId:                   ptr.String("__OwnerId__"),
-				Description:               ptr.String("__Description__"),
-				VolumeSize:                ptr.Int32(1),
-				Encrypted:                 ptr.Bool(true),
-				KmsKeyId:                  ptr.String("__KmsKeyId__"),
-				DataEncryptionKeyId:       ptr.String("__DataEncryptionKeyId__"),
+				AssociatedKmsKeys: []types.AssociatedKmsKey{
+					{
+						KmsKeyId: ptr.String("__KmsKeyId__"),
+					},
+					{
+						KmsKeyId: ptr.String("__KmsKeyId__"),
+					},
+				},
+				SnapshotId:          ptr.String("__SnapshotId__"),
+				VolumeId:            ptr.String("__VolumeId__"),
+				State:               types.SnapshotState("pending"),
+				StateMessage:        ptr.String("__StateMessage__"),
+				StartTime:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Progress:            ptr.String("__Progress__"),
+				OwnerId:             ptr.String("__OwnerId__"),
+				Description:         ptr.String("__Description__"),
+				VolumeSize:          ptr.Int32(1),
+				Encrypted:           ptr.Bool(true),
+				KmsKeyId:            ptr.String("__KmsKeyId__"),
+				DataEncryptionKeyId: ptr.String("__DataEncryptionKeyId__"),
 			},
 		},
 	}
@@ -52074,19 +57228,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 							BlockDeviceMappings: []types.BlockDeviceMapping{
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -52094,19 +57265,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 								},
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -52410,19 +57598,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 							BlockDeviceMappings: []types.BlockDeviceMapping{
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -52430,19 +57635,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 								},
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -53259,19 +58481,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 							BlockDeviceMappings: []types.BlockDeviceMapping{
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -53279,19 +58518,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 								},
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -53595,19 +58851,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 							BlockDeviceMappings: []types.BlockDeviceMapping{
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -53615,19 +58888,36 @@ func TestCheckResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 								},
 								{
 									Ebs: &types.EbsBlockDevice{
-										DeleteOnTermination:      ptr.Bool(true),
-										Iops:                     ptr.Int32(1),
-										SnapshotId:               ptr.String("__SnapshotId__"),
-										VolumeSize:               ptr.Int32(1),
-										VolumeType:               types.VolumeType("standard"),
-										KmsKeyId:                 ptr.String("__KmsKeyId__"),
-										Throughput:               ptr.Int32(1),
-										OutpostArn:               ptr.String("__OutpostArn__"),
-										AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+										DeleteOnTermination: ptr.Bool(true),
+										Iops:                ptr.Int32(1),
+										SnapshotId:          ptr.String("__SnapshotId__"),
+										VolumeSize:          ptr.Int32(1),
+										VolumeType:          types.VolumeType("standard"),
+										KmsKeyId:            ptr.String("__KmsKeyId__"),
+										Throughput:          ptr.Int32(1),
+										OutpostArn:          ptr.String("__OutpostArn__"),
+										AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+										MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+											ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+											StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+												{
+													AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+													AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+												},
+											},
+										},
 										Encrypted:                ptr.Bool(true),
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -54468,19 +59758,36 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -54488,19 +59795,36 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -54675,6 +59999,10 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 						},
 					},
 					Monitoring: &types.RunInstancesMonitoringEnabled{
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 						Enabled: ptr.Bool(true),
 					},
 				},
@@ -54721,19 +60049,36 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -54741,19 +60086,36 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -54928,6 +60290,10 @@ func TestCheckResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 						},
 					},
 					Monitoring: &types.RunInstancesMonitoringEnabled{
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 						Enabled: ptr.Bool(true),
 					},
 				},
@@ -55504,15 +60870,16 @@ func TestCheckResponseSnapshot_DescribeSubnets(t *testing.T) {
 				BlockPublicAccessStates: &types.BlockPublicAccessStates{
 					InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
 				},
-				Type:                    ptr.String("__Type__"),
-				SubnetId:                ptr.String("__SubnetId__"),
-				State:                   types.SubnetState("pending"),
-				VpcId:                   ptr.String("__VpcId__"),
-				CidrBlock:               ptr.String("__CidrBlock__"),
-				AvailableIpAddressCount: ptr.Int32(1),
-				AvailabilityZone:        ptr.String("__AvailabilityZone__"),
-				DefaultForAz:            ptr.Bool(true),
-				MapPublicIpOnLaunch:     ptr.Bool(true),
+				Type:                            ptr.String("__Type__"),
+				NetworkFirewallConnectivityType: types.NetworkFirewallConnectivityType("flexible"),
+				SubnetId:                        ptr.String("__SubnetId__"),
+				State:                           types.SubnetState("pending"),
+				VpcId:                           ptr.String("__VpcId__"),
+				CidrBlock:                       ptr.String("__CidrBlock__"),
+				AvailableIpAddressCount:         ptr.Int32(1),
+				AvailabilityZone:                ptr.String("__AvailabilityZone__"),
+				DefaultForAz:                    ptr.Bool(true),
+				MapPublicIpOnLaunch:             ptr.Bool(true),
 			},
 			{
 				AvailabilityZoneId:          ptr.String("__AvailabilityZoneId__"),
@@ -55565,15 +60932,16 @@ func TestCheckResponseSnapshot_DescribeSubnets(t *testing.T) {
 				BlockPublicAccessStates: &types.BlockPublicAccessStates{
 					InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
 				},
-				Type:                    ptr.String("__Type__"),
-				SubnetId:                ptr.String("__SubnetId__"),
-				State:                   types.SubnetState("pending"),
-				VpcId:                   ptr.String("__VpcId__"),
-				CidrBlock:               ptr.String("__CidrBlock__"),
-				AvailableIpAddressCount: ptr.Int32(1),
-				AvailabilityZone:        ptr.String("__AvailabilityZone__"),
-				DefaultForAz:            ptr.Bool(true),
-				MapPublicIpOnLaunch:     ptr.Bool(true),
+				Type:                            ptr.String("__Type__"),
+				NetworkFirewallConnectivityType: types.NetworkFirewallConnectivityType("flexible"),
+				SubnetId:                        ptr.String("__SubnetId__"),
+				State:                           types.SubnetState("pending"),
+				VpcId:                           ptr.String("__VpcId__"),
+				CidrBlock:                       ptr.String("__CidrBlock__"),
+				AvailableIpAddressCount:         ptr.Int32(1),
+				AvailabilityZone:                ptr.String("__AvailabilityZone__"),
+				DefaultForAz:                    ptr.Bool(true),
+				MapPublicIpOnLaunch:             ptr.Bool(true),
 			},
 		},
 	}
@@ -56303,6 +61671,7 @@ func TestCheckResponseSnapshot_DescribeTransitGatewayAttachments(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
 			},
 			{
 				TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -56328,6 +61697,7 @@ func TestCheckResponseSnapshot_DescribeTransitGatewayAttachments(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -56769,6 +62139,107 @@ func TestCheckResponseSnapshot_DescribeTransitGatewayMulticastDomains(t *testing
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeTransitGatewayNetworkFunctionAttachments(t *testing.T) {
+	want := &DescribeTransitGatewayNetworkFunctionAttachmentsOutput{
+		TransitGatewayNetworkFunctionAttachments: []types.TransitGatewayNetworkFunctionAttachment{
+			{
+				TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+				TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+				TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+				ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+				ResourceId:                 ptr.String("__ResourceId__"),
+				AvailabilityZones: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AvailabilityZoneIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				State:        types.TransitGatewayAttachmentState("initiating"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+				TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+				TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+				ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+				ResourceId:                 ptr.String("__ResourceId__"),
+				AvailabilityZones: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AvailabilityZoneIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				State:        types.TransitGatewayAttachmentState("initiating"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeTransitGatewayNetworkFunctionAttachments.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeTransitGatewayNetworkFunctionAttachments(context.Background(), &DescribeTransitGatewayNetworkFunctionAttachmentsInput{
+		TransitGatewayAttachmentIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeTransitGatewayNetworkFunctionAttachments.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeTransitGatewayPeeringAttachments(t *testing.T) {
 	want := &DescribeTransitGatewayPeeringAttachmentsOutput{
 		TransitGatewayPeeringAttachments: []types.TransitGatewayPeeringAttachment{
@@ -56788,7 +62259,12 @@ func TestCheckResponseSnapshot_DescribeTransitGatewayPeeringAttachments(t *testi
 					Region:           ptr.String("__Region__"),
 				},
 				Options: &types.TransitGatewayPeeringAttachmentOptions{
-					DynamicRouting: types.DynamicRoutingValue("enable"),
+					DynamicRouting:                    types.DynamicRoutingValue("enable"),
+					RequesterAllowMultipathResilience: ptr.Bool(true),
+					RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+					AccepterAllowMultipathResilience:  ptr.Bool(true),
+					AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+					MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 				},
 				Status: &types.PeeringAttachmentStatus{
 					Code:    ptr.String("__Code__"),
@@ -56823,7 +62299,12 @@ func TestCheckResponseSnapshot_DescribeTransitGatewayPeeringAttachments(t *testi
 					Region:           ptr.String("__Region__"),
 				},
 				Options: &types.TransitGatewayPeeringAttachmentOptions{
-					DynamicRouting: types.DynamicRoutingValue("enable"),
+					DynamicRouting:                    types.DynamicRoutingValue("enable"),
+					RequesterAllowMultipathResilience: ptr.Bool(true),
+					RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+					AccepterAllowMultipathResilience:  ptr.Bool(true),
+					AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+					MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 				},
 				Status: &types.PeeringAttachmentStatus{
 					Code:    ptr.String("__Code__"),
@@ -58174,6 +63655,764 @@ func TestCheckResponseSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisements: []types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			{
+				VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				IpamPoolId:                  ptr.String("__IpamPoolId__"),
+				Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+				OwnerId:                     ptr.String("__OwnerId__"),
+				State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+				StateReason:                 ptr.String("__StateReason__"),
+				Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				IpamPoolId:                  ptr.String("__IpamPoolId__"),
+				Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+				OwnerId:                     ptr.String("__OwnerId__"),
+				State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+				StateReason:                 ptr.String("__StateReason__"),
+				Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociations: []types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			{
+				VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+				VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+				VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+				BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+					RoutePropagationEnabled: ptr.Bool(true),
+					RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+						MaxPrefixLength: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+				VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+				VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+				BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+					RoutePropagationEnabled: ptr.Bool(true),
+					RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+						MaxPrefixLength: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRouteFibEntry{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				Mtu: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				Mtu: ptr.Int32(1),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableFib.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableFib.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRouteRibEntry{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				AnnouncementTarget: types.VirtualEdgeNetworkGatewayRouteAnnouncementTarget("local"),
+				BorderScope:        types.VirtualEdgeNetworkGatewayRouteBorderScope("region"),
+				InternetScope:      types.VirtualEdgeNetworkGatewayRouteInternetScope("city"),
+				PrependCount:       ptr.Int32(1),
+				RoutePreference:    ptr.Int32(1),
+				Origin:             types.VirtualEdgeNetworkGatewayRouteOrigin("create-virtual-edge-network-gateway-route"),
+				Status:             types.VirtualEdgeNetworkGatewayRouteStatus("active"),
+				AsPathLength:       ptr.Int32(1),
+				Med:                ptr.Int32(1),
+				LocalPref:          ptr.Int32(1),
+				Mtu:                ptr.Int32(1),
+				Filtered:           ptr.Bool(true),
+				FilteredReason:     types.VirtualEdgeNetworkGatewayRouteFilteredReason("route-propagation-disabled"),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				AnnouncementTarget: types.VirtualEdgeNetworkGatewayRouteAnnouncementTarget("local"),
+				BorderScope:        types.VirtualEdgeNetworkGatewayRouteBorderScope("region"),
+				InternetScope:      types.VirtualEdgeNetworkGatewayRouteInternetScope("city"),
+				PrependCount:       ptr.Int32(1),
+				RoutePreference:    ptr.Int32(1),
+				Origin:             types.VirtualEdgeNetworkGatewayRouteOrigin("create-virtual-edge-network-gateway-route"),
+				Status:             types.VirtualEdgeNetworkGatewayRouteStatus("active"),
+				AsPathLength:       ptr.Int32(1),
+				Med:                ptr.Int32(1),
+				LocalPref:          ptr.Int32(1),
+				Mtu:                ptr.Int32(1),
+				Filtered:           ptr.Bool(true),
+				FilteredReason:     types.VirtualEdgeNetworkGatewayRouteFilteredReason("route-propagation-disabled"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableRib.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableRib.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTablesOutput{
+		VirtualEdgeNetworkGatewayRouteTables: []types.VirtualEdgeNetworkGatewayRouteTable{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+				VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				OwnerId:                                ptr.String("__OwnerId__"),
+				AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+				AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+				State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+				StateReason:                            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+				VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				OwnerId:                                ptr.String("__OwnerId__"),
+				AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+				AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+				State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+				StateReason:                            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTables.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTables.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewaysOutput{
+		VirtualEdgeNetworkGateways: []types.VirtualEdgeNetworkGateway{
+			{
+				VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+				OwnerId:                      ptr.String("__OwnerId__"),
+				SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+				AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+				State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+				StateReason:                  ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+				OwnerId:                      ptr.String("__OwnerId__"),
+				SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+				AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+				State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+				StateReason:                  ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGateways.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGateways.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkRouteServerPeersOutput{
+		VirtualEdgeNetworkRouteServerPeers: []types.VirtualEdgeNetworkRouteServerPeer{
+			{
+				VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+				VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+				SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+				OwnerId:                              ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+				AmazonSideAsn:                        ptr.Int64(1),
+				Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+				Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+				BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+					PeerAsn:               ptr.Int64(1),
+					PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+					BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+						Duration:   ptr.Int32(1),
+						Multiplier: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+			},
+			{
+				VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+				VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+				SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+				OwnerId:                              ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+				AmazonSideAsn:                        ptr.Int64(1),
+				Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+				Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+				BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+					PeerAsn:               ptr.Int64(1),
+					PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+					BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+						Duration:   ptr.Int32(1),
+						Multiplier: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkRouteServerPeers.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkRouteServerPeers.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeVolumeAttribute(t *testing.T) {
 	want := &DescribeVolumeAttributeOutput{
 		AutoEnableIO: &types.AttributeBooleanValue{
@@ -58286,6 +64525,12 @@ func TestCheckResponseSnapshot_DescribeVolumeStatus(t *testing.T) {
 					Principal:       ptr.String("__Principal__"),
 					HiddenByDefault: ptr.Bool(true),
 				},
+				MultiAvailabilityZoneStatusDetails: &types.MultiAvailabilityZoneStatusDetails{
+					ReplicationDataState: types.ReplicationDataState("in-sync"),
+					FailoverReadiness:    types.FailoverReadiness("ready"),
+					CatchupProgress:      ptr.Int32(1),
+					CatchupTotalBytes:    ptr.Int64(1),
+				},
 			},
 			{
 				Actions: []types.VolumeStatusAction{
@@ -58356,6 +64601,12 @@ func TestCheckResponseSnapshot_DescribeVolumeStatus(t *testing.T) {
 					Managed:         ptr.Bool(true),
 					Principal:       ptr.String("__Principal__"),
 					HiddenByDefault: ptr.Bool(true),
+				},
+				MultiAvailabilityZoneStatusDetails: &types.MultiAvailabilityZoneStatusDetails{
+					ReplicationDataState: types.ReplicationDataState("in-sync"),
+					FailoverReadiness:    types.FailoverReadiness("ready"),
+					CatchupProgress:      ptr.Int32(1),
+					CatchupTotalBytes:    ptr.Int64(1),
 				},
 			},
 		},
@@ -58432,20 +64683,41 @@ func TestCheckResponseSnapshot_DescribeVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
-				VolumeId:                 ptr.String("__VolumeId__"),
-				Size:                     ptr.Int32(1),
-				SnapshotId:               ptr.String("__SnapshotId__"),
-				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
-				State:                    types.VolumeState("creating"),
-				CreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TrimOnAttach:     types.TrimOnAttach("enabled"),
+				VolumeId:         ptr.String("__VolumeId__"),
+				Size:             ptr.Int32(1),
+				SnapshotId:       ptr.String("__SnapshotId__"),
+				AvailabilityZone: ptr.String("__AvailabilityZone__"),
+				State:            types.VolumeState("creating"),
+				CreateTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Attachments: []types.VolumeAttachment{
 					{
 						DeleteOnTermination:   ptr.Bool(true),
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -58457,6 +64729,9 @@ func TestCheckResponseSnapshot_DescribeVolumes(t *testing.T) {
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -58493,20 +64768,41 @@ func TestCheckResponseSnapshot_DescribeVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
-				VolumeId:                 ptr.String("__VolumeId__"),
-				Size:                     ptr.Int32(1),
-				SnapshotId:               ptr.String("__SnapshotId__"),
-				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
-				State:                    types.VolumeState("creating"),
-				CreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TrimOnAttach:     types.TrimOnAttach("enabled"),
+				VolumeId:         ptr.String("__VolumeId__"),
+				Size:             ptr.Int32(1),
+				SnapshotId:       ptr.String("__SnapshotId__"),
+				AvailabilityZone: ptr.String("__AvailabilityZone__"),
+				State:            types.VolumeState("creating"),
+				CreateTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Attachments: []types.VolumeAttachment{
 					{
 						DeleteOnTermination:   ptr.Bool(true),
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -58518,6 +64814,9 @@ func TestCheckResponseSnapshot_DescribeVolumes(t *testing.T) {
 						AssociatedResource:    ptr.String("__AssociatedResource__"),
 						InstanceOwningService: ptr.String("__InstanceOwningService__"),
 						EbsCardIndex:          ptr.Int32(1),
+						AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+						TrimState:             types.TrimState("enabled"),
 						VolumeId:              ptr.String("__VolumeId__"),
 						InstanceId:            ptr.String("__InstanceId__"),
 						Device:                ptr.String("__Device__"),
@@ -58598,6 +64897,34 @@ func TestCheckResponseSnapshot_DescribeVolumesModifications(t *testing.T) {
 					Principal:       ptr.String("__Principal__"),
 					HiddenByDefault: ptr.Bool(true),
 				},
+				OriginalMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TargetMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TargetTrimOnAttach:   types.TrimOnAttach("enabled"),
+				OriginalTrimOnAttach: types.TrimOnAttach("enabled"),
 			},
 			{
 				VolumeId:                   ptr.String("__VolumeId__"),
@@ -58621,6 +64948,34 @@ func TestCheckResponseSnapshot_DescribeVolumesModifications(t *testing.T) {
 					Principal:       ptr.String("__Principal__"),
 					HiddenByDefault: ptr.Bool(true),
 				},
+				OriginalMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TargetMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
+				TargetTrimOnAttach:   types.TrimOnAttach("enabled"),
+				OriginalTrimOnAttach: types.TrimOnAttach("enabled"),
 			},
 		},
 	}
@@ -58971,6 +65326,14 @@ func TestCheckResponseSnapshot_DescribeVpcEncryptionControls(t *testing.T) {
 						State:        types.VpcEncryptionControlExclusionState("enabling"),
 						StateMessage: ptr.String("__StateMessage__"),
 					},
+					GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
+					ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
 				},
 				Tags: []types.Tag{
 					{
@@ -59019,6 +65382,14 @@ func TestCheckResponseSnapshot_DescribeVpcEncryptionControls(t *testing.T) {
 						StateMessage: ptr.String("__StateMessage__"),
 					},
 					ElasticFileSystem: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
+					GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+						State:        types.VpcEncryptionControlExclusionState("enabling"),
+						StateMessage: ptr.String("__StateMessage__"),
+					},
+					ApiGatewayV2: &types.VpcEncryptionControlExclusion{
 						State:        types.VpcEncryptionControlExclusionState("enabling"),
 						StateMessage: ptr.String("__StateMessage__"),
 					},
@@ -59307,6 +65678,8 @@ func TestCheckResponseSnapshot_DescribeVpcEndpointConnections(t *testing.T) {
 						PayerResponsibilityType: types.PayerResponsibilityType("vpc-endpoint-account"),
 					},
 				},
+				TransitGatewayAttachmentId:    ptr.String("__TransitGatewayAttachmentId__"),
+				TransitGatewayAttachmentOwner: ptr.String("__TransitGatewayAttachmentOwner__"),
 			},
 			{
 				ServiceId:         ptr.String("__ServiceId__"),
@@ -59355,6 +65728,8 @@ func TestCheckResponseSnapshot_DescribeVpcEndpointConnections(t *testing.T) {
 						PayerResponsibilityType: types.PayerResponsibilityType("vpc-endpoint-account"),
 					},
 				},
+				TransitGatewayAttachmentId:    ptr.String("__TransitGatewayAttachmentId__"),
+				TransitGatewayAttachmentOwner: ptr.String("__TransitGatewayAttachmentOwner__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -59596,7 +65971,8 @@ func TestCheckResponseSnapshot_DescribeVpcEndpointServicePermissions(t *testing.
 						Value: ptr.String("__Value__"),
 					},
 				},
-				ServiceId: ptr.String("__ServiceId__"),
+				ServiceId:      ptr.String("__ServiceId__"),
+				PermissionType: types.PermissionType("vpc-endpoint"),
 			},
 			{
 				PrincipalType:       types.PrincipalType("All"),
@@ -59612,7 +65988,8 @@ func TestCheckResponseSnapshot_DescribeVpcEndpointServicePermissions(t *testing.
 						Value: ptr.String("__Value__"),
 					},
 				},
-				ServiceId: ptr.String("__ServiceId__"),
+				ServiceId:      ptr.String("__ServiceId__"),
+				PermissionType: types.PermissionType("vpc-endpoint"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -60120,6 +66497,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 						AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 						AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+						AllowMultipathResilience:                   ptr.Bool(true),
+						MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 					},
 					VpcId:  ptr.String("__VpcId__"),
 					Region: ptr.String("__Region__"),
@@ -60148,6 +66527,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 						AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 						AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+						AllowMultipathResilience:                   ptr.Bool(true),
+						MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 					},
 					VpcId:  ptr.String("__VpcId__"),
 					Region: ptr.String("__Region__"),
@@ -60166,7 +66547,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
+				VpcPeeringConnectionId:    ptr.String("__VpcPeeringConnectionId__"),
+				MultipathResilienceStatus: types.MultipathResilienceStatus("pending"),
 			},
 			{
 				AccepterVpcInfo: &types.VpcPeeringConnectionVpcInfo{
@@ -60192,6 +66574,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 						AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 						AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+						AllowMultipathResilience:                   ptr.Bool(true),
+						MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 					},
 					VpcId:  ptr.String("__VpcId__"),
 					Region: ptr.String("__Region__"),
@@ -60220,6 +66604,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 						AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 						AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+						AllowMultipathResilience:                   ptr.Bool(true),
+						MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 					},
 					VpcId:  ptr.String("__VpcId__"),
 					Region: ptr.String("__Region__"),
@@ -60238,7 +66624,8 @@ func TestCheckResponseSnapshot_DescribeVpcPeeringConnections(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
+				VpcPeeringConnectionId:    ptr.String("__VpcPeeringConnectionId__"),
+				MultipathResilienceStatus: types.MultipathResilienceStatus("pending"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -60375,6 +66762,14 @@ func TestCheckResponseSnapshot_DescribeVpcs(t *testing.T) {
 							State:        types.VpcEncryptionControlExclusionState("enabling"),
 							StateMessage: ptr.String("__StateMessage__"),
 						},
+						GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+							State:        types.VpcEncryptionControlExclusionState("enabling"),
+							StateMessage: ptr.String("__StateMessage__"),
+						},
+						ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+							State:        types.VpcEncryptionControlExclusionState("enabling"),
+							StateMessage: ptr.String("__StateMessage__"),
+						},
 					},
 					Tags: []types.Tag{
 						{
@@ -60399,6 +66794,18 @@ func TestCheckResponseSnapshot_DescribeVpcs(t *testing.T) {
 				},
 				BlockPublicAccessStates: &types.BlockPublicAccessStates{
 					InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
+				},
+				NetworkFirewallAssociations: []types.NetworkFirewallAssociation{
+					{
+						FirewallArn:              ptr.String("__FirewallArn__"),
+						FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+						FirewallMode:             types.FirewallMode("monitor"),
+					},
+					{
+						FirewallArn:              ptr.String("__FirewallArn__"),
+						FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+						FirewallMode:             types.FirewallMode("monitor"),
+					},
 				},
 				VpcId:         ptr.String("__VpcId__"),
 				State:         types.VpcState("pending"),
@@ -60492,6 +66899,14 @@ func TestCheckResponseSnapshot_DescribeVpcs(t *testing.T) {
 							State:        types.VpcEncryptionControlExclusionState("enabling"),
 							StateMessage: ptr.String("__StateMessage__"),
 						},
+						GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+							State:        types.VpcEncryptionControlExclusionState("enabling"),
+							StateMessage: ptr.String("__StateMessage__"),
+						},
+						ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+							State:        types.VpcEncryptionControlExclusionState("enabling"),
+							StateMessage: ptr.String("__StateMessage__"),
+						},
 					},
 					Tags: []types.Tag{
 						{
@@ -60516,6 +66931,18 @@ func TestCheckResponseSnapshot_DescribeVpcs(t *testing.T) {
 				},
 				BlockPublicAccessStates: &types.BlockPublicAccessStates{
 					InternetGatewayBlockMode: types.BlockPublicAccessMode("off"),
+				},
+				NetworkFirewallAssociations: []types.NetworkFirewallAssociation{
+					{
+						FirewallArn:              ptr.String("__FirewallArn__"),
+						FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+						FirewallMode:             types.FirewallMode("monitor"),
+					},
+					{
+						FirewallArn:              ptr.String("__FirewallArn__"),
+						FirewallOnboardingStatus: types.FirewallOnboardingStatus("pending"),
+						FirewallMode:             types.FirewallMode("monitor"),
+					},
 				},
 				VpcId:         ptr.String("__VpcId__"),
 				State:         types.VpcState("pending"),
@@ -60747,6 +67174,58 @@ func TestCheckResponseSnapshot_DescribeVpnConnections(t *testing.T) {
 								},
 							},
 							EnableTunnelLifecycleControl: ptr.Bool(true),
+							Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
+							Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
 						},
 						{
 							OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -60828,6 +67307,58 @@ func TestCheckResponseSnapshot_DescribeVpnConnections(t *testing.T) {
 								},
 							},
 							EnableTunnelLifecycleControl: ptr.Bool(true),
+							Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
+							Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
 						},
 					},
 					TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -60978,6 +67509,58 @@ func TestCheckResponseSnapshot_DescribeVpnConnections(t *testing.T) {
 								},
 							},
 							EnableTunnelLifecycleControl: ptr.Bool(true),
+							Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
+							Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
 						},
 						{
 							OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -61059,6 +67642,58 @@ func TestCheckResponseSnapshot_DescribeVpnConnections(t *testing.T) {
 								},
 							},
 							EnableTunnelLifecycleControl: ptr.Bool(true),
+							Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
+							Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+								{
+									AdditionalKeyExchangeRound: ptr.Int32(1),
+									KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+										{
+											Value: ptr.Int32(1),
+										},
+										{
+											Value: ptr.Int32(1),
+										},
+									},
+									Requirement: types.AdditionalKeyExchangeRequirement("required"),
+								},
+							},
 						},
 					},
 					TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -61463,6 +68098,9 @@ func TestCheckResponseSnapshot_DetachVolume(t *testing.T) {
 		AssociatedResource:    ptr.String("__AssociatedResource__"),
 		InstanceOwningService: ptr.String("__InstanceOwningService__"),
 		EbsCardIndex:          ptr.Int32(1),
+		AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
+		TrimState:             types.TrimState("enabled"),
 		VolumeId:              ptr.String("__VolumeId__"),
 		InstanceId:            ptr.String("__InstanceId__"),
 		Device:                ptr.String("__Device__"),
@@ -61646,6 +68284,53 @@ func TestCheckResponseSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t 
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DisableAwsNetworkPerformanceMetricSubscription.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	want := &DisableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisableAwsOrganizationsFeature.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableAwsOrganizationsFeature(context.Background(), &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableAwsOrganizationsFeature.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	want := &DisableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisableAwsOrganizationsManagement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableAwsOrganizationsManagement(context.Background(), &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableAwsOrganizationsManagement.response", err)
 	}
 }
 
@@ -62596,6 +69281,31 @@ func TestCheckResponseSnapshot_DisassociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisassociateKmsKeyId(t *testing.T) {
+	want := &DisassociateKmsKeyIdOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateKmsKeyId.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateKmsKeyId(context.Background(), &DisassociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateKmsKeyId.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 	want := &DisassociateNatGatewayAddressOutput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -62648,6 +69358,48 @@ func TestCheckResponseSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateNatGatewayAddress.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	want := &DisassociateNetworkingFlexCostAllocationPolicyOutput{
+		FcaPolicyDisassociations: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FcaPolicyDisassociationFailures: []types.FlexCostAllocationOperationFailure{
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+			{
+				ResourceId:    ptr.String("__ResourceId__"),
+				FailureCode:   ptr.String("__FailureCode__"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateNetworkingFlexCostAllocationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateNetworkingFlexCostAllocationPolicy(context.Background(), &DisassociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateNetworkingFlexCostAllocationPolicy.response", err)
 	}
 }
 
@@ -63070,6 +69822,57 @@ func TestCheckResponseSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "EnableAwsNetworkPerformanceMetricSubscription.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	want := &EnableAwsOrganizationsFeatureOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("EnableAwsOrganizationsFeature.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableAwsOrganizationsFeature(context.Background(), &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableAwsOrganizationsFeature.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	want := &EnableAwsOrganizationsManagementOutput{
+		Return: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("EnableAwsOrganizationsManagement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableAwsOrganizationsManagement(context.Background(), &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableAwsOrganizationsManagement.response", err)
 	}
 }
 
@@ -64006,6 +70809,88 @@ func TestCheckResponseSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t
 	}
 }
 
+func TestCheckResponseSnapshot_FailoverVolumes(t *testing.T) {
+	want := &FailoverVolumesOutput{
+		VolumeFailovers: []types.VolumeFailoverInfo{
+			{
+				VolumeId:                       ptr.String("__VolumeId__"),
+				SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+				SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+				SourceStandbyAvailabilityZones: []types.FailoverAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+				TargetActiveAvailabilityZone:   ptr.String("__TargetActiveAvailabilityZone__"),
+				TargetActiveAvailabilityZoneId: ptr.String("__TargetActiveAvailabilityZoneId__"),
+				TargetStandbyAvailabilityZones: []types.FailoverAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+			},
+			{
+				VolumeId:                       ptr.String("__VolumeId__"),
+				SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+				SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+				SourceStandbyAvailabilityZones: []types.FailoverAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+				TargetActiveAvailabilityZone:   ptr.String("__TargetActiveAvailabilityZone__"),
+				TargetActiveAvailabilityZoneId: ptr.String("__TargetActiveAvailabilityZoneId__"),
+				TargetStandbyAvailabilityZones: []types.FailoverAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("FailoverVolumes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.FailoverVolumes(context.Background(), &FailoverVolumesInput{
+		VolumeId:                       ptr.String("__VolumeId__"),
+		InstanceId:                     ptr.String("__InstanceId__"),
+		SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+		SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+		DryRun:                         ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "FailoverVolumes.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	want := &GetActiveVpnTunnelStatusOutput{
 		ActiveVpnTunnelStatus: &types.ActiveVpnTunnelStatus{
@@ -64018,6 +70903,26 @@ func TestCheckResponseSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 			IkeVersion:                ptr.String("__IkeVersion__"),
 			ProvisioningStatus:        types.VpnTunnelProvisioningStatus("available"),
 			ProvisioningStatusReason:  ptr.String("__ProvisioningStatusReason__"),
+			Phase1AdditionalKeyExchanges: []types.ActiveVpnTunnelAdditionalKeyExchange{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethod:          ptr.Int32(1),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethod:          ptr.Int32(1),
+				},
+			},
+			Phase2AdditionalKeyExchanges: []types.ActiveVpnTunnelAdditionalKeyExchange{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethod:          ptr.Int32(1),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethod:          ptr.Int32(1),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetActiveVpnTunnelStatus.response")
@@ -64078,6 +70983,15 @@ func TestCheckResponseSnapshot_GetAllowedImagesSettings(t *testing.T) {
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
 				},
+				ScanResultCondition: &types.ScanResultCondition{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
+				},
 			},
 			{
 				ImageProviders: []string{
@@ -64111,6 +71025,15 @@ func TestCheckResponseSnapshot_GetAllowedImagesSettings(t *testing.T) {
 						MaximumDaysSinceSourceImageCreated: ptr.Int32(1),
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
+				},
+				ScanResultCondition: &types.ScanResultCondition{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
 				},
 			},
 		},
@@ -64296,6 +71219,31 @@ func TestCheckResponseSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetAwsNetworkPerformanceData.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	want := &GetAwsOrganizationsFeatureStateOutput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		State:   types.AwsOrganizationsFeatureStateValue("enabled"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAwsOrganizationsFeatureState.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAwsOrganizationsFeatureState(context.Background(), &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAwsOrganizationsFeatureState.response", err)
 	}
 }
 
@@ -64631,6 +71579,152 @@ func TestCheckResponseSnapshot_GetCapacityManagerMonitoredTagKeys(t *testing.T) 
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetCapacityManagerMonitoredTagKeys.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetCapacityManagerSupportabilityScores(t *testing.T) {
+	want := &GetCapacityManagerSupportabilityScoresOutput{
+		AggregateScore: types.SupportabilityScore("high"),
+		CapacityManagerSupportabilityScores: []types.CapacityManagerSupportabilityScore{
+			{
+				InstanceType:       ptr.String("__InstanceType__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Score:              types.SupportabilityScore("high"),
+			},
+			{
+				InstanceType:       ptr.String("__InstanceType__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Score:              types.SupportabilityScore("high"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCapacityManagerSupportabilityScores.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCapacityManagerSupportabilityScores(context.Background(), &GetCapacityManagerSupportabilityScoresInput{
+		MarketType:     types.SupportabilityMarketType("on-demand"),
+		CapacityAmount: ptr.Int32(1),
+		CapacityUnit:   types.CapacityUnit("vcpus"),
+		CapacityAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceTypes: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceRequirementsWithMetadata: &types.InstanceRequirementsWithMetadataRequest{
+			ArchitectureTypes: []types.ArchitectureType{
+				types.ArchitectureType("i386"),
+				types.ArchitectureType("i386"),
+			},
+			VirtualizationTypes: []types.VirtualizationType{
+				types.VirtualizationType("hvm"),
+				types.VirtualizationType("hvm"),
+			},
+			InstanceRequirements: &types.InstanceRequirementsRequest{
+				VCpuCount: &types.VCpuCountRangeRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				MemoryMiB: &types.MemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				CpuManufacturers: []types.CpuManufacturer{
+					types.CpuManufacturer("intel"),
+					types.CpuManufacturer("intel"),
+				},
+				MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				ExcludedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				InstanceGenerations: []types.InstanceGeneration{
+					types.InstanceGeneration("current"),
+					types.InstanceGeneration("current"),
+				},
+				SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+				OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+				BareMetal:               types.BareMetal("included"),
+				BurstablePerformance:    types.BurstablePerformance("included"),
+				RequireHibernateSupport: ptr.Bool(true),
+				NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				LocalStorage: types.LocalStorage("included"),
+				LocalStorageTypes: []types.LocalStorageType{
+					types.LocalStorageType("hdd"),
+					types.LocalStorageType("hdd"),
+				},
+				TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorTypes: []types.AcceleratorType{
+					types.AcceleratorType("gpu"),
+					types.AcceleratorType("gpu"),
+				},
+				AcceleratorCount: &types.AcceleratorCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorManufacturers: []types.AcceleratorManufacturer{
+					types.AcceleratorManufacturer("amazon-web-services"),
+					types.AcceleratorManufacturer("amazon-web-services"),
+				},
+				AcceleratorNames: []types.AcceleratorName{
+					types.AcceleratorName("a100"),
+					types.AcceleratorName("a100"),
+				},
+				AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				AllowedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+				BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+					Cpu: &types.CpuPerformanceFactorRequest{
+						References: []types.PerformanceFactorReferenceRequest{
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+						},
+					},
+				},
+				RequireEncryptionInTransit: ptr.Bool(true),
+			},
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCapacityManagerSupportabilityScores.response", err)
 	}
 }
 
@@ -65189,6 +72283,60 @@ func TestCheckResponseSnapshot_GetImageBlockPublicAccessState(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetImageBlockPublicAccessState.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetImageFindings(t *testing.T) {
+	want := &GetImageFindingsOutput{
+		ImageFindings: []types.ImageFinding{
+			{
+				FixAvailable:    ptr.Bool(true),
+				Score:           ptr.Float64(1.0),
+				FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Title:           ptr.String("__Title__"),
+				Paths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				SeverityLabel: types.SeverityLabel("informational"),
+				SnapshotId:    ptr.String("__SnapshotId__"),
+			},
+			{
+				FixAvailable:    ptr.Bool(true),
+				Score:           ptr.Float64(1.0),
+				FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Title:           ptr.String("__Title__"),
+				Paths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				SeverityLabel: types.SeverityLabel("informational"),
+				SnapshotId:    ptr.String("__SnapshotId__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetImageFindings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetImageFindings(context.Background(), &GetImageFindingsInput{
+		ImageId:    ptr.String("__ImageId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetImageFindings.response", err)
 	}
 }
 
@@ -66795,6 +73943,19 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -66812,6 +73973,19 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -66961,6 +74135,10 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoring{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacement{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -67203,6 +74381,17 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -67219,6 +74408,17 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -67683,6 +74883,21 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -67935,6 +75150,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -68266,6 +75501,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -68757,6 +76012,21 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -69009,6 +76279,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -69340,6 +76630,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -69838,6 +77148,21 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -70090,6 +77415,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -70421,6 +77766,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -70912,6 +78277,21 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 							ResourceId:      ptr.String("__ResourceId__"),
 							ResourceType:    ptr.String("__ResourceType__"),
 						},
+						TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+							RuleNumber:      ptr.Int32(1),
+							Protocol:        ptr.String("__Protocol__"),
+							SourceCidr:      ptr.String("__SourceCidr__"),
+							DestinationCidr: ptr.String("__DestinationCidr__"),
+							SourcePortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							DestinationPortRange: &types.PortRange{
+								From: ptr.Int32(1),
+								To:   ptr.Int32(1),
+							},
+							TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+						},
 						Explanations: []types.Explanation{
 							{
 								Acl: &types.AnalysisComponent{
@@ -71164,6 +78544,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -71495,6 +78895,26 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *
 									AttachmentId:    ptr.String("__AttachmentId__"),
 									ResourceId:      ptr.String("__ResourceId__"),
 									ResourceType:    ptr.String("__ResourceType__"),
+								},
+								TransitGatewayPolicyTable: &types.AnalysisComponent{
+									Id:   ptr.String("__Id__"),
+									Arn:  ptr.String("__Arn__"),
+									Name: ptr.String("__Name__"),
+								},
+								TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+									RuleNumber:      ptr.Int32(1),
+									Protocol:        ptr.String("__Protocol__"),
+									SourceCidr:      ptr.String("__SourceCidr__"),
+									DestinationCidr: ptr.String("__DestinationCidr__"),
+									SourcePortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									DestinationPortRange: &types.PortRange{
+										From: ptr.Int32(1),
+										To:   ptr.Int32(1),
+									},
+									TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 								},
 								TransitGatewayAttachment: &types.AnalysisComponent{
 									Id:   ptr.String("__Id__"),
@@ -72159,6 +79579,191 @@ func TestCheckResponseSnapshot_GetNetworkInsightsAccessScopeContent(t *testing.T
 	}
 }
 
+func TestCheckResponseSnapshot_GetNetworkingFlexCostAllocationPolicyVersions(t *testing.T) {
+	want := &GetNetworkingFlexCostAllocationPolicyVersionsOutput{
+		FcaPolicyVersions: []types.FlexCostAllocationPolicyVersion{
+			{
+				FcaPolicyId:         ptr.String("__FcaPolicyId__"),
+				Version:             ptr.Int32(1),
+				NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+				NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				ShowBackEnabled:     ptr.Bool(true),
+				Description:         ptr.String("__Description__"),
+				ExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				FcaPolicyId:         ptr.String("__FcaPolicyId__"),
+				Version:             ptr.Int32(1),
+				NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+				NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+					ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+						types.FlexCostAllocationReportingGranularity("eni"),
+						types.FlexCostAllocationReportingGranularity("eni"),
+					},
+					Dimensions: []types.FlexCostAllocationCostDimension{
+						types.FlexCostAllocationCostDimension("data-transfer"),
+						types.FlexCostAllocationCostDimension("data-transfer"),
+					},
+					CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+						PrefixesType: ptr.String("__PrefixesType__"),
+						Prefixes: []types.FlexCostAllocationCidrMapping{
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+							{
+								CidrRange: ptr.String("__CidrRange__"),
+								CidrLabel: ptr.String("__CidrLabel__"),
+							},
+						},
+					},
+				},
+				ShowBackEnabled:     ptr.Bool(true),
+				Description:         ptr.String("__Description__"),
+				ExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetNetworkingFlexCostAllocationPolicyVersions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetNetworkingFlexCostAllocationPolicyVersions(context.Background(), &GetNetworkingFlexCostAllocationPolicyVersionsInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		VersionsToInclude: []int32{
+			1,
+			1,
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetNetworkingFlexCostAllocationPolicyVersions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetPasswordData(t *testing.T) {
 	want := &GetPasswordDataOutput{
 		InstanceId:   ptr.String("__InstanceId__"),
@@ -72462,6 +80067,7 @@ func TestCheckResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 			{
 				Description: ptr.String("__Description__"),
@@ -72479,6 +80085,7 @@ func TestCheckResponseSnapshot_GetSecurityGroupsForVpc(t *testing.T) {
 					},
 				},
 				PrimaryVpcId: ptr.String("__PrimaryVpcId__"),
+				MaxRules:     ptr.Int32(1),
 			},
 		},
 	}
@@ -72832,6 +80439,46 @@ func TestCheckResponseSnapshot_GetSubnetCidrReservations(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetSubnetCidrReservations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	want := &GetTransitGatewayAttachmentNatConfigurationOutput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		NatGatewaySupport:          types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		NatSystemRouteSupport:      types.TransitGatewayAttachmentNatSystemRouteSupportValue("enable"),
+		NatGatewayRules: []types.TransitGatewayNatRule{
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+				State:           types.TransitGatewayNatRuleState("pending"),
+			},
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+				State:           types.TransitGatewayNatRuleState("pending"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetTransitGatewayAttachmentNatConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetTransitGatewayAttachmentNatConfiguration(context.Background(), &GetTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetTransitGatewayAttachmentNatConfiguration.response", err)
 	}
 }
 
@@ -74301,6 +81948,19 @@ func TestCheckResponseSnapshot_ListVolumesInRecycleBin(t *testing.T) {
 				CreateTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RecycleBinEnterTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RecycleBinExitTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
 			},
 			{
 				VolumeId:           ptr.String("__VolumeId__"),
@@ -74322,6 +81982,19 @@ func TestCheckResponseSnapshot_ListVolumesInRecycleBin(t *testing.T) {
 				CreateTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RecycleBinEnterTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RecycleBinExitTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+						{
+							AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+							AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+						},
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -74400,6 +82073,8 @@ func TestCheckResponseSnapshot_ModifyAccountVpcEncryptionControl(t *testing.T) {
 				Lambda:                    types.VpcEncryptionControlExclusionState("enabling"),
 				VpcLattice:                types.VpcEncryptionControlExclusionState("enabling"),
 				ElasticFileSystem:         types.VpcEncryptionControlExclusionState("enabling"),
+				GlobalAccelerator:         types.VpcEncryptionControlExclusionState("enabling"),
+				ApiGatewayV2:              types.VpcEncryptionControlExclusionState("enabling"),
 			},
 			ManagedBy:           types.ManagedBy("account"),
 			LastUpdateTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -74424,6 +82099,8 @@ func TestCheckResponseSnapshot_ModifyAccountVpcEncryptionControl(t *testing.T) {
 		Lambda:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLattice:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystem:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAccelerator:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -74928,6 +82605,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -74943,6 +82633,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75082,6 +82785,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75097,6 +82813,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75246,6 +82975,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75261,6 +83003,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75400,6 +83155,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75415,6 +83183,19 @@ func TestCheckResponseSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -77157,6 +84938,50 @@ func TestCheckResponseSnapshot_ModifyManagedResourceVisibility(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ModifyMetricCategory(t *testing.T) {
+	want := &ModifyMetricCategoryOutput{
+		MetricCategory: &types.MetricCategory{
+			MetricCategoryId: ptr.String("__MetricCategoryId__"),
+			Metrics: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyMetricCategory.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyMetricCategory(context.Background(), &ModifyMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyMetricCategory.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ModifyNetworkInterfaceAttribute(t *testing.T) {
 	want := &ModifyNetworkInterfaceAttributeOutput{}
 	status, header, body, err := serdeRespReadSnapshot("ModifyNetworkInterfaceAttribute.response")
@@ -77209,6 +85034,105 @@ func TestCheckResponseSnapshot_ModifyNetworkInterfaceAttribute(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyNetworkInterfaceAttribute.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifyNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	want := &ModifyNetworkingFlexCostAllocationPolicyOutput{
+		FcaPolicyId:                ptr.String("__FcaPolicyId__"),
+		UpdatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Version:                    ptr.Int32(1),
+		VersionExpectedEffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyNetworkingFlexCostAllocationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyNetworkingFlexCostAllocationPolicy(context.Background(), &ModifyNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		ClientToken:     ptr.String("__ClientToken__"),
+		DryRun:          ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyNetworkingFlexCostAllocationPolicy.response", err)
 	}
 }
 
@@ -77351,6 +85275,36 @@ func TestCheckResponseSnapshot_ModifyRouteServer(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyRouteServer.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	want := &ModifySecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifySecurityGroupAttribute.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifySecurityGroupAttribute(context.Background(), &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifySecurityGroupAttribute.response", err)
 	}
 }
 
@@ -78350,6 +86304,61 @@ func TestCheckResponseSnapshot_ModifyTransitGateway(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ModifyTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	want := &ModifyTransitGatewayAttachmentNatConfigurationOutput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		NatGatewaySupport:          types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		NatSystemRouteSupport:      types.TransitGatewayAttachmentNatSystemRouteSupportValue("enable"),
+		NatGatewayRules: []types.TransitGatewayNatRule{
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+				State:           types.TransitGatewayNatRuleState("pending"),
+			},
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+				State:           types.TransitGatewayNatRuleState("pending"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyTransitGatewayAttachmentNatConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyTransitGatewayAttachmentNatConfiguration(context.Background(), &ModifyTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		NatGatewaySupport:          types.TransitGatewayAttachmentNatGatewaySupportValue("enable"),
+		NatSystemRouteSupport:      types.TransitGatewayAttachmentNatSystemRouteSupportValue("enable"),
+		NatGatewayRules: []types.TransitGatewayNatRuleRequest{
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+		},
+		ResetNatGatewayRules: ptr.Bool(true),
+		DryRun:               ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyTransitGatewayAttachmentNatConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) {
 	want := &ModifyTransitGatewayMeteringPolicyOutput{
 		TransitGatewayMeteringPolicy: &types.TransitGatewayMeteringPolicy{
@@ -78398,6 +86407,139 @@ func TestCheckResponseSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) 
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyTransitGatewayMeteringPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifyTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	want := &ModifyTransitGatewayNetworkFunctionAttachmentOutput{
+		TransitGatewayNetworkFunctionAttachment: &types.TransitGatewayNetworkFunctionAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			AvailabilityZones: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AvailabilityZoneIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State:        types.TransitGatewayAttachmentState("initiating"),
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyTransitGatewayNetworkFunctionAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyTransitGatewayNetworkFunctionAttachment(context.Background(), &ModifyTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		AddAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AddAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyTransitGatewayNetworkFunctionAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifyTransitGatewayPeeringAttachment(t *testing.T) {
+	want := &ModifyTransitGatewayPeeringAttachmentOutput{
+		TransitGatewayPeeringAttachment: &types.TransitGatewayPeeringAttachment{
+			TransitGatewayAttachmentId:         ptr.String("__TransitGatewayAttachmentId__"),
+			AccepterTransitGatewayAttachmentId: ptr.String("__AccepterTransitGatewayAttachmentId__"),
+			RequesterTgwInfo: &types.PeeringTgwInfo{
+				TransitGatewayId: ptr.String("__TransitGatewayId__"),
+				CoreNetworkId:    ptr.String("__CoreNetworkId__"),
+				OwnerId:          ptr.String("__OwnerId__"),
+				Region:           ptr.String("__Region__"),
+			},
+			AccepterTgwInfo: &types.PeeringTgwInfo{
+				TransitGatewayId: ptr.String("__TransitGatewayId__"),
+				CoreNetworkId:    ptr.String("__CoreNetworkId__"),
+				OwnerId:          ptr.String("__OwnerId__"),
+				Region:           ptr.String("__Region__"),
+			},
+			Options: &types.TransitGatewayPeeringAttachmentOptions{
+				DynamicRouting:                    types.DynamicRoutingValue("enable"),
+				RequesterAllowMultipathResilience: ptr.Bool(true),
+				RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				AccepterAllowMultipathResilience:  ptr.Bool(true),
+				AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
+			},
+			Status: &types.PeeringAttachmentStatus{
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
+			},
+			State:        types.TransitGatewayAttachmentState("initiating"),
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyTransitGatewayPeeringAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyTransitGatewayPeeringAttachment(context.Background(), &ModifyTransitGatewayPeeringAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		Options: &types.ModifyTransitGatewayPeeringAttachmentRequestOptions{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+		},
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyTransitGatewayPeeringAttachment.response", err)
 	}
 }
 
@@ -79119,6 +87261,34 @@ func TestCheckResponseSnapshot_ModifyVolume(t *testing.T) {
 				Principal:       ptr.String("__Principal__"),
 				HiddenByDefault: ptr.Bool(true),
 			},
+			OriginalMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+				ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+				StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+			},
+			TargetMultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+				ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+				StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+					{
+						AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+					},
+				},
+			},
+			TargetTrimOnAttach:   types.TrimOnAttach("enabled"),
+			OriginalTrimOnAttach: types.TrimOnAttach("enabled"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyVolume.response")
@@ -79137,6 +87307,21 @@ func TestCheckResponseSnapshot_ModifyVolume(t *testing.T) {
 		Iops:               ptr.Int32(1),
 		Throughput:         ptr.Int32(1),
 		MultiAttachEnabled: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationModifyRequest{
+			ConfigurationType:  types.MultiAzConfigurationType("multi-az-1"),
+			ForceDetachStandby: ptr.Bool(true),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -79319,6 +87504,14 @@ func TestCheckResponseSnapshot_ModifyVpcEncryptionControl(t *testing.T) {
 					State:        types.VpcEncryptionControlExclusionState("enabling"),
 					StateMessage: ptr.String("__StateMessage__"),
 				},
+				GlobalAccelerator: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
+				ApiGatewayV2: &types.VpcEncryptionControlExclusion{
+					State:        types.VpcEncryptionControlExclusionState("enabling"),
+					StateMessage: ptr.String("__StateMessage__"),
+				},
 			},
 			Tags: []types.Tag{
 				{
@@ -79352,6 +87545,8 @@ func TestCheckResponseSnapshot_ModifyVpcEncryptionControl(t *testing.T) {
 		LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -79592,12 +87787,14 @@ func TestCheckResponseSnapshot_ModifyVpcEndpointServicePermissions(t *testing.T)
 				Principal:           ptr.String("__Principal__"),
 				ServicePermissionId: ptr.String("__ServicePermissionId__"),
 				ServiceId:           ptr.String("__ServiceId__"),
+				PermissionType:      types.PermissionType("vpc-endpoint"),
 			},
 			{
 				PrincipalType:       types.PrincipalType("All"),
 				Principal:           ptr.String("__Principal__"),
 				ServicePermissionId: ptr.String("__ServicePermissionId__"),
 				ServiceId:           ptr.String("__ServiceId__"),
+				PermissionType:      types.PermissionType("vpc-endpoint"),
 			},
 		},
 		ReturnValue: ptr.Bool(true),
@@ -79621,6 +87818,7 @@ func TestCheckResponseSnapshot_ModifyVpcEndpointServicePermissions(t *testing.T)
 			"__Member__",
 			"__Member__",
 		},
+		PermissionType: types.PermissionType("vpc-endpoint"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -79636,11 +87834,15 @@ func TestCheckResponseSnapshot_ModifyVpcPeeringConnectionOptions(t *testing.T) {
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		RequesterPeeringConnectionOptions: &types.PeeringConnectionOptions{
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyVpcPeeringConnectionOptions.response")
@@ -79656,12 +87858,16 @@ func TestCheckResponseSnapshot_ModifyVpcPeeringConnectionOptions(t *testing.T) {
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		DryRun: ptr.Bool(true),
 		RequesterPeeringConnectionOptions: &types.PeeringConnectionOptionsRequest{
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
 	})
@@ -79798,6 +88004,58 @@ func TestCheckResponseSnapshot_ModifyVpnConnection(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 					{
 						OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -79879,6 +88137,58 @@ func TestCheckResponseSnapshot_ModifyVpnConnection(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 				},
 				TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -80055,6 +88365,58 @@ func TestCheckResponseSnapshot_ModifyVpnConnectionOptions(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 					{
 						OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -80136,6 +88498,58 @@ func TestCheckResponseSnapshot_ModifyVpnConnectionOptions(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 				},
 				TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -80314,6 +88728,58 @@ func TestCheckResponseSnapshot_ModifyVpnTunnelCertificate(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 					{
 						OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -80395,6 +88861,58 @@ func TestCheckResponseSnapshot_ModifyVpnTunnelCertificate(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 				},
 				TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -80569,6 +89087,58 @@ func TestCheckResponseSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 					{
 						OutsideIpAddress:       ptr.String("__OutsideIpAddress__"),
@@ -80650,6 +89220,58 @@ func TestCheckResponseSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 							},
 						},
 						EnableTunnelLifecycleControl: ptr.Bool(true),
+						Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
+						Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchange{
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+							{
+								AdditionalKeyExchangeRound: ptr.Int32(1),
+								KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsListValue{
+									{
+										Value: ptr.Int32(1),
+									},
+									{
+										Value: ptr.Int32(1),
+									},
+								},
+								Requirement: types.AdditionalKeyExchangeRequirement("required"),
+							},
+						},
 					},
 				},
 				TunnelBandwidth: types.VpnTunnelBandwidth("standard"),
@@ -80793,6 +89415,58 @@ func TestCheckResponseSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 				},
 			},
 			EnableTunnelLifecycleControl: ptr.Bool(true),
+			Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
+			Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
 		},
 		DryRun:                ptr.Bool(true),
 		SkipTunnelReplacement: ptr.Bool(true),
@@ -80812,12 +89486,20 @@ func TestCheckResponseSnapshot_MonitorInstances(t *testing.T) {
 			{
 				InstanceId: ptr.String("__InstanceId__"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 			},
 			{
 				InstanceId: ptr.String("__InstanceId__"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 			},
@@ -80833,6 +89515,10 @@ func TestCheckResponseSnapshot_MonitorInstances(t *testing.T) {
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.MonitorInstances(context.Background(), &MonitorInstancesInput{
 		InstanceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MetricCategoryIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -81016,6 +89702,7 @@ func TestCheckResponseSnapshot_MoveCapacityReservationInstances(t *testing.T) {
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 		DestinationCapacityReservation: &types.CapacityReservation{
 			CapacityReservationId:  ptr.String("__CapacityReservationId__"),
@@ -81111,6 +89798,7 @@ func TestCheckResponseSnapshot_MoveCapacityReservationInstances(t *testing.T) {
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 		InstanceCount: ptr.Int32(1),
 	}
@@ -81425,6 +90113,7 @@ func TestCheckResponseSnapshot_PurchaseCapacityBlock(t *testing.T) {
 			},
 			OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ZeroSizePreference: types.ZeroSizePreference("retain"),
+			LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 		},
 		CapacityBlocks: []types.CapacityBlock{
 			{
@@ -81474,6 +90163,200 @@ func TestCheckResponseSnapshot_PurchaseCapacityBlock(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+			},
+		},
+		CapacityReservations: []types.CapacityReservation{
+			{
+				CapacityReservationId:  ptr.String("__CapacityReservationId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				CapacityReservationArn: ptr.String("__CapacityReservationArn__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				InstanceType:           ptr.String("__InstanceType__"),
+				InstancePlatform:       types.CapacityReservationInstancePlatform("Linux/UNIX"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				Tenancy:                types.CapacityReservationTenancy("default"),
+				TotalInstanceCount:     ptr.Int32(1),
+				AvailableInstanceCount: ptr.Int32(1),
+				EbsOptimized:           ptr.Bool(true),
+				EphemeralStorage:       ptr.Bool(true),
+				State:                  types.CapacityReservationState("active"),
+				StartDate:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndDate:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndDateType:            types.EndDateType("unlimited"),
+				InstanceMatchCriteria:  types.InstanceMatchCriteria("open"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				OutpostArn:                 ptr.String("__OutpostArn__"),
+				CapacityReservationFleetId: ptr.String("__CapacityReservationFleetId__"),
+				PlacementGroupArn:          ptr.String("__PlacementGroupArn__"),
+				CapacityAllocations: []types.CapacityAllocation{
+					{
+						AllocationType: types.AllocationType("used"),
+						Count:          ptr.Int32(1),
+						AllocationMetadata: []types.CapacityAllocationMetadataEntry{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+					{
+						AllocationType: types.AllocationType("used"),
+						Count:          ptr.Int32(1),
+						AllocationMetadata: []types.CapacityAllocationMetadataEntry{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				ReservationType:                 types.CapacityReservationType("default"),
+				UnusedReservationBillingOwnerId: ptr.String("__UnusedReservationBillingOwnerId__"),
+				CommitmentInfo: &types.CapacityReservationCommitmentInfo{
+					CommittedInstanceCount: ptr.Int32(1),
+					CommitmentEndDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CommitmentDuration:     ptr.Int64(1),
+				},
+				DeliveryPreference: types.CapacityReservationDeliveryPreference("fixed"),
+				CapacityBlockId:    ptr.String("__CapacityBlockId__"),
+				Interruptible:      ptr.Bool(true),
+				InterruptibleCapacityAllocation: &types.InterruptibleCapacityAllocation{
+					InstanceCount:                      ptr.Int32(1),
+					TargetInstanceCount:                ptr.Int32(1),
+					Status:                             types.InterruptibleCapacityReservationAllocationStatus("pending"),
+					InterruptibleCapacityReservationId: ptr.String("__InterruptibleCapacityReservationId__"),
+					InterruptionType:                   types.InterruptionType("adhoc"),
+					ZeroSizePreference:                 types.ZeroSizePreference("retain"),
+				},
+				InterruptionInfo: &types.InterruptionInfo{
+					SourceCapacityReservationId: ptr.String("__SourceCapacityReservationId__"),
+					InterruptionType:            types.InterruptionType("adhoc"),
+				},
+				AdjustmentStatus: types.CapacityReservationAdjustmentStatus("requested"),
+				AdjustmentDetails: &types.CapacityReservationAdjustmentDetails{
+					StartDate:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CommitmentEndDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndDateType:        ptr.String("__EndDateType__"),
+					CommitmentDuration: ptr.Int64(1),
+				},
+				OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ZeroSizePreference: types.ZeroSizePreference("retain"),
+				LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
+			},
+			{
+				CapacityReservationId:  ptr.String("__CapacityReservationId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				CapacityReservationArn: ptr.String("__CapacityReservationArn__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				InstanceType:           ptr.String("__InstanceType__"),
+				InstancePlatform:       types.CapacityReservationInstancePlatform("Linux/UNIX"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				Tenancy:                types.CapacityReservationTenancy("default"),
+				TotalInstanceCount:     ptr.Int32(1),
+				AvailableInstanceCount: ptr.Int32(1),
+				EbsOptimized:           ptr.Bool(true),
+				EphemeralStorage:       ptr.Bool(true),
+				State:                  types.CapacityReservationState("active"),
+				StartDate:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndDate:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndDateType:            types.EndDateType("unlimited"),
+				InstanceMatchCriteria:  types.InstanceMatchCriteria("open"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				OutpostArn:                 ptr.String("__OutpostArn__"),
+				CapacityReservationFleetId: ptr.String("__CapacityReservationFleetId__"),
+				PlacementGroupArn:          ptr.String("__PlacementGroupArn__"),
+				CapacityAllocations: []types.CapacityAllocation{
+					{
+						AllocationType: types.AllocationType("used"),
+						Count:          ptr.Int32(1),
+						AllocationMetadata: []types.CapacityAllocationMetadataEntry{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+					{
+						AllocationType: types.AllocationType("used"),
+						Count:          ptr.Int32(1),
+						AllocationMetadata: []types.CapacityAllocationMetadataEntry{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				ReservationType:                 types.CapacityReservationType("default"),
+				UnusedReservationBillingOwnerId: ptr.String("__UnusedReservationBillingOwnerId__"),
+				CommitmentInfo: &types.CapacityReservationCommitmentInfo{
+					CommittedInstanceCount: ptr.Int32(1),
+					CommitmentEndDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CommitmentDuration:     ptr.Int64(1),
+				},
+				DeliveryPreference: types.CapacityReservationDeliveryPreference("fixed"),
+				CapacityBlockId:    ptr.String("__CapacityBlockId__"),
+				Interruptible:      ptr.Bool(true),
+				InterruptibleCapacityAllocation: &types.InterruptibleCapacityAllocation{
+					InstanceCount:                      ptr.Int32(1),
+					TargetInstanceCount:                ptr.Int32(1),
+					Status:                             types.InterruptibleCapacityReservationAllocationStatus("pending"),
+					InterruptibleCapacityReservationId: ptr.String("__InterruptibleCapacityReservationId__"),
+					InterruptionType:                   types.InterruptionType("adhoc"),
+					ZeroSizePreference:                 types.ZeroSizePreference("retain"),
+				},
+				InterruptionInfo: &types.InterruptionInfo{
+					SourceCapacityReservationId: ptr.String("__SourceCapacityReservationId__"),
+					InterruptionType:            types.InterruptionType("adhoc"),
+				},
+				AdjustmentStatus: types.CapacityReservationAdjustmentStatus("requested"),
+				AdjustmentDetails: &types.CapacityReservationAdjustmentDetails{
+					StartDate:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CommitmentEndDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndDateType:        ptr.String("__EndDateType__"),
+					CommitmentDuration: ptr.Int64(1),
+				},
+				OriginalStartDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ZeroSizePreference: types.ZeroSizePreference("retain"),
+				LaunchStatus:       types.CapacityReservationLaunchStatus("launchable"),
 			},
 		},
 	}
@@ -81875,19 +90758,36 @@ func TestCheckResponseSnapshot_RegisterImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -81895,19 +90795,36 @@ func TestCheckResponseSnapshot_RegisterImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -82152,7 +91069,12 @@ func TestCheckResponseSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.
 				Region:           ptr.String("__Region__"),
 			},
 			Options: &types.TransitGatewayPeeringAttachmentOptions{
-				DynamicRouting: types.DynamicRoutingValue("enable"),
+				DynamicRouting:                    types.DynamicRoutingValue("enable"),
+				RequesterAllowMultipathResilience: ptr.Bool(true),
+				RequesterMultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				AccepterAllowMultipathResilience:  ptr.Bool(true),
+				AccepterMultipathResilienceMode:   types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+				MultipathResilienceStatus:         types.TransitGatewayPeeringAttachmentMultipathResilienceStatus("pending"),
 			},
 			Status: &types.PeeringAttachmentStatus{
 				Code:    ptr.String("__Code__"),
@@ -82189,6 +91111,55 @@ func TestCheckResponseSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RejectTransitGatewayPeeringAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	want := &RejectTransitGatewaySseConnectAttachmentOutput{
+		TransitGatewayAttachment: &types.TransitGatewayAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceType:               types.TransitGatewayAttachmentResourceType("vpc"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			State:                      types.TransitGatewayAttachmentState("initiating"),
+			Association: &types.TransitGatewayAttachmentAssociation{
+				TransitGatewayRouteTableId:  ptr.String("__TransitGatewayRouteTableId__"),
+				TransitGatewayPolicyTableId: ptr.String("__TransitGatewayPolicyTableId__"),
+				State:                       types.TransitGatewayAssociationState("associating"),
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RejectTransitGatewaySseConnectAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RejectTransitGatewaySseConnectAttachment.response", err)
 	}
 }
 
@@ -82274,6 +91245,10 @@ func TestCheckResponseSnapshot_RejectVpcEndpointConnections(t *testing.T) {
 		DryRun:    ptr.Bool(true),
 		ServiceId: ptr.String("__ServiceId__"),
 		VpcEndpointIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TransitGatewayAttachmentIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -82488,6 +91463,15 @@ func TestCheckResponseSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *te
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
 				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
+				},
 			},
 			{
 				ImageProviders: []string{
@@ -82521,6 +91505,15 @@ func TestCheckResponseSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *te
 						MaximumDaysSinceSourceImageCreated: ptr.Int32(1),
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
+				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
 				},
 			},
 		},
@@ -82834,19 +91827,36 @@ func TestCheckResponseSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -82854,19 +91864,36 @@ func TestCheckResponseSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -83170,19 +92197,36 @@ func TestCheckResponseSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -83190,19 +92234,36 @@ func TestCheckResponseSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -84012,19 +93073,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -84032,19 +93110,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -84219,6 +93314,10 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 						},
 					},
 					Monitoring: &types.RunInstancesMonitoringEnabled{
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 						Enabled: ptr.Bool(true),
 					},
 				},
@@ -84265,19 +93364,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -84285,19 +93401,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -84472,6 +93605,10 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 						},
 					},
 					Monitoring: &types.RunInstancesMonitoringEnabled{
+						MetricCategoryIds: []string{
+							"__Member__",
+							"__Member__",
+						},
 						Enabled: ptr.Bool(true),
 					},
 				},
@@ -84525,19 +93662,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 			BlockDeviceMappings: []types.BlockDeviceMapping{
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -84545,19 +93699,36 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 				},
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -84574,6 +93745,10 @@ func TestCheckResponseSnapshot_RequestSpotInstances(t *testing.T) {
 			KernelId:     ptr.String("__KernelId__"),
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.RunInstancesMonitoringEnabled{
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 				Enabled: ptr.Bool(true),
 			},
 			NetworkInterfaces: []types.InstanceNetworkInterfaceSpecification{
@@ -84922,6 +94097,36 @@ func TestCheckResponseSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ResetNetworkInterfaceAttribute.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	want := &ResetSecurityGroupAttributeOutput{
+		GroupId: ptr.String("__GroupId__"),
+		MaxRulesUpdate: &types.MaxRulesUpdate{
+			Value:   ptr.Int32(1),
+			Status:  types.MaxRulesUpdateStatusCode("modify-in-progress"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResetSecurityGroupAttribute.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResetSecurityGroupAttribute(context.Background(), &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResetSecurityGroupAttribute.response", err)
 	}
 }
 
@@ -85769,6 +94974,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 								HiddenByDefault: ptr.Bool(true),
 							},
 							EbsCardIndex: ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
+							TrimState: types.TrimState("enabled"),
 						},
 					},
 					{
@@ -85786,6 +95005,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 								HiddenByDefault: ptr.Bool(true),
 							},
 							EbsCardIndex: ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
+							TrimState: types.TrimState("enabled"),
 						},
 					},
 				},
@@ -86143,6 +95376,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -86160,6 +95394,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -86169,6 +95412,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -86186,6 +95430,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 				InstanceId: ptr.String("__InstanceId__"),
@@ -86227,6 +95480,10 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 				RamdiskId: ptr.String("__RamdiskId__"),
 				Platform:  types.PlatformValues("Windows"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 				SubnetId:         ptr.String("__SubnetId__"),
@@ -86252,6 +95509,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 								HiddenByDefault: ptr.Bool(true),
 							},
 							EbsCardIndex: ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
+							TrimState: types.TrimState("enabled"),
 						},
 					},
 					{
@@ -86269,6 +95540,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 								HiddenByDefault: ptr.Bool(true),
 							},
 							EbsCardIndex: ptr.Int32(1),
+							MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+								ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+								StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+									{
+										AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+										AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+									},
+								},
+							},
+							TrimState: types.TrimState("enabled"),
 						},
 					},
 				},
@@ -86626,6 +95911,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -86643,6 +95929,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -86652,6 +95947,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -86669,6 +95965,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 				InstanceId: ptr.String("__InstanceId__"),
@@ -86710,6 +96015,10 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 				RamdiskId: ptr.String("__RamdiskId__"),
 				Platform:  types.PlatformValues("Windows"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 				SubnetId:         ptr.String("__SubnetId__"),
@@ -86731,19 +96040,36 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -86751,19 +96077,36 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -86788,6 +96131,10 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 		MaxCount: ptr.Int32(1),
 		MinCount: ptr.Int32(1),
 		Monitoring: &types.RunInstancesMonitoringEnabled{
+			MetricCategoryIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 			Enabled: ptr.Bool(true),
 		},
 		Placement: &types.Placement{
@@ -86940,9 +96287,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -86956,9 +96314,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),
@@ -88051,6 +97420,21 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
 					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+					},
 					Explanations: []types.Explanation{
 						{
 							Acl: &types.AnalysisComponent{
@@ -88303,6 +97687,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -88634,6 +98038,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -89125,6 +98549,21 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
 					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+					},
 					Explanations: []types.Explanation{
 						{
 							Acl: &types.AnalysisComponent{
@@ -89377,6 +98816,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -89708,6 +99167,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -90201,6 +99680,21 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
 					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+					},
 					Explanations: []types.Explanation{
 						{
 							Acl: &types.AnalysisComponent{
@@ -90453,6 +99947,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -90784,6 +100298,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -91275,6 +100809,21 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
 					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+					},
 					Explanations: []types.Explanation{
 						{
 							Acl: &types.AnalysisComponent{
@@ -91527,6 +101076,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -91858,6 +101427,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 								AttachmentId:    ptr.String("__AttachmentId__"),
 								ResourceId:      ptr.String("__ResourceId__"),
 								ResourceType:    ptr.String("__ResourceType__"),
+							},
+							TransitGatewayPolicyTable: &types.AnalysisComponent{
+								Id:   ptr.String("__Id__"),
+								Arn:  ptr.String("__Arn__"),
+								Name: ptr.String("__Name__"),
+							},
+							TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+								RuleNumber:      ptr.Int32(1),
+								Protocol:        ptr.String("__Protocol__"),
+								SourceCidr:      ptr.String("__SourceCidr__"),
+								DestinationCidr: ptr.String("__DestinationCidr__"),
+								SourcePortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								DestinationPortRange: &types.PortRange{
+									From: ptr.Int32(1),
+									To:   ptr.Int32(1),
+								},
+								TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 							},
 							TransitGatewayAttachment: &types.AnalysisComponent{
 								Id:   ptr.String("__Id__"),
@@ -92271,6 +101860,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
 					},
+					TransitGatewayPolicyTable: &types.AnalysisComponent{
+						Id:   ptr.String("__Id__"),
+						Arn:  ptr.String("__Arn__"),
+						Name: ptr.String("__Name__"),
+					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
+					},
 					TransitGatewayAttachment: &types.AnalysisComponent{
 						Id:   ptr.String("__Id__"),
 						Arn:  ptr.String("__Arn__"),
@@ -92601,6 +102210,26 @@ func TestCheckResponseSnapshot_StartNetworkInsightsAnalysis(t *testing.T) {
 						AttachmentId:    ptr.String("__AttachmentId__"),
 						ResourceId:      ptr.String("__ResourceId__"),
 						ResourceType:    ptr.String("__ResourceType__"),
+					},
+					TransitGatewayPolicyTable: &types.AnalysisComponent{
+						Id:   ptr.String("__Id__"),
+						Arn:  ptr.String("__Arn__"),
+						Name: ptr.String("__Name__"),
+					},
+					TransitGatewayPolicyTableEntry: &types.AnalysisTransitGatewayPolicyTableEntry{
+						RuleNumber:      ptr.Int32(1),
+						Protocol:        ptr.String("__Protocol__"),
+						SourceCidr:      ptr.String("__SourceCidr__"),
+						DestinationCidr: ptr.String("__DestinationCidr__"),
+						SourcePortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						DestinationPortRange: &types.PortRange{
+							From: ptr.Int32(1),
+							To:   ptr.Int32(1),
+						},
+						TargetRouteTableId: ptr.String("__TargetRouteTableId__"),
 					},
 					TransitGatewayAttachment: &types.AnalysisComponent{
 						Id:   ptr.String("__Id__"),
@@ -93102,12 +102731,20 @@ func TestCheckResponseSnapshot_UnmonitorInstances(t *testing.T) {
 			{
 				InstanceId: ptr.String("__InstanceId__"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 			},
 			{
 				InstanceId: ptr.String("__InstanceId__"),
 				Monitoring: &types.Monitoring{
+					MetricCategoryIds: []string{
+						"__Member__",
+						"__Member__",
+					},
 					State: types.MonitoringState("disabled"),
 				},
 			},
@@ -93123,6 +102760,10 @@ func TestCheckResponseSnapshot_UnmonitorInstances(t *testing.T) {
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UnmonitorInstances(context.Background(), &UnmonitorInstancesInput{
 		InstanceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MetricCategoryIds: []string{
 			"__Member__",
 			"__Member__",
 		},

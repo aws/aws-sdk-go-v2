@@ -640,6 +640,13 @@ func TestCheckResponseSnapshot_CreateCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -717,6 +724,13 @@ func TestCheckResponseSnapshot_CreateCapability(t *testing.T) {
 					},
 				},
 				EndpointPrefix: ptr.String("__EndpointPrefix__"),
+			},
+			Ack: &types.AckConfigRequest{
+				EnableCrossNamespace: ptr.Bool(true),
+				DisabledServices: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -836,6 +850,11 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -1062,6 +1081,11 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 			IpFamily:        types.IpFamily("ipv4"),
 			ElasticLoadBalancing: &types.ElasticLoadBalancing{
 				Enabled: ptr.Bool(true),
+				GatewayApi: &types.GatewayApiConfiguration{
+					Crds: &types.CrdManagementConfiguration{
+						Managed: ptr.Bool(true),
+					},
+				},
 			},
 		},
 		Logging: &types.Logging{
@@ -1626,6 +1650,11 @@ func TestCheckResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreatePodIdentityAssociation.response")
@@ -1648,6 +1677,11 @@ func TestCheckResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1805,6 +1839,13 @@ func TestCheckResponseSnapshot_DeleteCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -1951,6 +1992,11 @@ func TestCheckResponseSnapshot_DeleteCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -2451,6 +2497,11 @@ func TestCheckResponseSnapshot_DeletePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeletePodIdentityAssociation.response")
@@ -2507,6 +2558,11 @@ func TestCheckResponseSnapshot_DeregisterCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -3114,6 +3170,13 @@ func TestCheckResponseSnapshot_DescribeCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -3231,6 +3294,11 @@ func TestCheckResponseSnapshot_DescribeCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -4520,6 +4588,11 @@ func TestCheckResponseSnapshot_DescribePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribePodIdentityAssociation.response")
@@ -5353,6 +5426,11 @@ func TestCheckResponseSnapshot_RegisterCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -5886,6 +5964,13 @@ func TestCheckResponseSnapshot_UpdateCapability(t *testing.T) {
 					},
 				},
 			},
+			Ack: &types.UpdateAckConfig{
+				EnableCrossNamespace: ptr.Bool(true),
+				DisabledServices: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 		ClientRequestToken:      ptr.String("__ClientRequestToken__"),
 		DeletePropagationPolicy: types.CapabilityDeletePropagationPolicy("RETAIN"),
@@ -6007,6 +6092,11 @@ func TestCheckResponseSnapshot_UpdateClusterConfig(t *testing.T) {
 			IpFamily:        types.IpFamily("ipv4"),
 			ElasticLoadBalancing: &types.ElasticLoadBalancing{
 				Enabled: ptr.Bool(true),
+				GatewayApi: &types.GatewayApiConfiguration{
+					Crds: &types.CrdManagementConfiguration{
+						Managed: ptr.Bool(true),
+					},
+				},
 			},
 		},
 		StorageConfig: &types.StorageConfigRequest{
@@ -6435,6 +6525,11 @@ func TestCheckResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdatePodIdentityAssociation.response")
@@ -6453,6 +6548,11 @@ func TestCheckResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -6522,6 +6622,13 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 					},
 				},
 				EndpointPrefix: ptr.String("__EndpointPrefix__"),
+			},
+			Ack: &types.AckConfigRequest{
+				EnableCrossNamespace: ptr.Bool(true),
+				DisabledServices: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -7067,6 +7174,11 @@ func TestCheckResponseSnapshot_Error_UnsupportedAvailabilityZoneException(t *tes
 			IpFamily:        types.IpFamily("ipv4"),
 			ElasticLoadBalancing: &types.ElasticLoadBalancing{
 				Enabled: ptr.Bool(true),
+				GatewayApi: &types.GatewayApiConfiguration{
+					Crds: &types.CrdManagementConfiguration{
+						Managed: ptr.Bool(true),
+					},
+				},
 			},
 		},
 		Logging: &types.Logging{

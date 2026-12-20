@@ -24,6 +24,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 const serdeRespSSPrefix = "response_snapshot"
@@ -106,6 +107,57 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_CreateDataSubscription(t *testing.T) {
+	want := &CreateDataSubscriptionOutput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDataSubscription.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDataSubscription.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDataSubscription(t *testing.T) {
+	want := &DeleteDataSubscriptionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDataSubscription.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDataSubscription(context.Background(), &DeleteDataSubscriptionInput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDataSubscription.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetBuyerDashboard(t *testing.T) {
 	want := &GetBuyerDashboardOutput{
 		EmbedUrl:            ptr.String("__EmbedUrl__"),
@@ -138,6 +190,146 @@ func TestCheckResponseSnapshot_GetBuyerDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDataSubscription(t *testing.T) {
+	want := &GetDataSubscriptionOutput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+		DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:             types.DeliveryMethod("S3"),
+		S3Arn:                      ptr.String("__S3Arn__"),
+		KmsKeyArn:                  ptr.String("__KmsKeyArn__"),
+		CreateTimestamp:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DeliveryCompleteness:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DeliveryStatus:             types.DeliveryStatus("Initiated"),
+		DeliveryStatusMessage:      ptr.String("__DeliveryStatusMessage__"),
+		DeleteTimestamp:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDataSubscription.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDataSubscription(context.Background(), &GetDataSubscriptionInput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDataSubscription.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDataSubscriptions(t *testing.T) {
+	want := &ListDataSubscriptionsOutput{
+		DataSubscriptions: []types.DataSubscriptionSummary{
+			{
+				DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+				DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+			},
+			{
+				DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+				DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDataSubscriptions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDataSubscriptions(context.Background(), &ListDataSubscriptionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDataSubscriptions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTagsForResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTagsForResource(context.Background(), &ListTagsForResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagResource(context.Background(), &TagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagResource(context.Background(), &UntagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagResource.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
@@ -150,11 +342,14 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetBuyerDashboard(context.Background(), &GetBuyerDashboardInput{
-		DashboardIdentifier: ptr.String("__DashboardIdentifier__"),
-		EmbeddingDomains: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if opErr == nil {
@@ -181,11 +376,14 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetBuyerDashboard(context.Background(), &GetBuyerDashboardInput{
-		DashboardIdentifier: ptr.String("__DashboardIdentifier__"),
-		EmbeddingDomains: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if opErr == nil {
@@ -197,6 +395,74 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "BadRequestException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_IdempotentParameterMismatchException(t *testing.T) {
+	want := &types.IdempotentParameterMismatchException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("IdempotentParameterMismatchException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.IdempotentParameterMismatchException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.IdempotentParameterMismatchException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "IdempotentParameterMismatchException.error", err)
 	}
 }
 
@@ -212,11 +478,14 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetBuyerDashboard(context.Background(), &GetBuyerDashboardInput{
-		DashboardIdentifier: ptr.String("__DashboardIdentifier__"),
-		EmbeddingDomains: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if opErr == nil {
@@ -228,6 +497,169 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "InternalServerException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_KmsKeyAccessException(t *testing.T) {
+	want := &types.KmsKeyAccessException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("KmsKeyAccessException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.KmsKeyAccessException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.KmsKeyAccessException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "KmsKeyAccessException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
+	want := &types.ResourceNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResourceNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteDataSubscription(context.Background(), &DeleteDataSubscriptionInput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ResourceNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ResourceNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_S3AccessException(t *testing.T) {
+	want := &types.S3AccessException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("S3AccessException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.S3AccessException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.S3AccessException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "S3AccessException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T) {
+	want := &types.ServiceQuotaExceededException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ServiceQuotaExceededException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ServiceQuotaExceededException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ServiceQuotaExceededException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceQuotaExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ThrottlingException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ThrottlingException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ThrottlingException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ThrottlingException.error", err)
 	}
 }
 
@@ -243,11 +675,14 @@ func TestCheckResponseSnapshot_Error_UnauthorizedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetBuyerDashboard(context.Background(), &GetBuyerDashboardInput{
-		DashboardIdentifier: ptr.String("__DashboardIdentifier__"),
-		EmbeddingDomains: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateDataSubscription(context.Background(), &CreateDataSubscriptionInput{
+		DatasetIdentifier: ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:    types.DeliveryMethod("S3"),
+		S3Arn:             ptr.String("__S3Arn__"),
+		KmsKeyArn:         ptr.String("__KmsKeyArn__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if opErr == nil {

@@ -303,6 +303,35 @@ func TestCheckRequestSnapshot_CreateFileSystem(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateMountSession(t *testing.T) {
+	input := &CreateMountSessionInput{
+		FileSystemId:                ptr.String("__FileSystemId__"),
+		PreferredAvailabilityZoneId: ptr.String("__PreferredAvailabilityZoneId__"),
+		NetworkOrigin:               types.NetworkOrigin("AWS_NETWORK"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateMountSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateMountSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateMountTarget(t *testing.T) {
 	input := &CreateMountTargetInput{
 		FileSystemId:  ptr.String("__FileSystemId__"),
@@ -1273,6 +1302,35 @@ func TestUpdateRequestSnapshot_CreateFileSystem(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFileSystem"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateMountSession(t *testing.T) {
+	input := &CreateMountSessionInput{
+		FileSystemId:                ptr.String("__FileSystemId__"),
+		PreferredAvailabilityZoneId: ptr.String("__PreferredAvailabilityZoneId__"),
+		NetworkOrigin:               types.NetworkOrigin("AWS_NETWORK"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateMountSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateMountSession"); err != nil {
 		t.Fatal(err)
 	}
 }

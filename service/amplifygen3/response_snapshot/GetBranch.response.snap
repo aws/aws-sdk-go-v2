@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AppName":"__AppName__","Backend":{"Auth":"__Auth__","DatabaseConfig":{"BackupRetentionDays":1,"MaxBackendCapacityUnits":1},"DatabaseConnection":{"DatabaseName":"__DatabaseName__","Host":"__Host__","Port":1,"Username":"__Username__"},"DatabaseUsage":{"Connections":1,"LastUsedAt":946684800,"MonthlyBackendCapacityUnitHours":1,"SampledAt":946684800,"StorageBytes":1},"Status":"READY","Url":"__Url__"},"BranchArn":"__BranchArn__","BranchName":"__BranchName__","CreatedAt":946684800,"EnvironmentName":"__EnvironmentName__","GitBranchName":"__GitBranchName__","SourceBranch":{"BranchArn":"__BranchArn__","BranchName":"__BranchName__","RestoreToTime":946684800}}

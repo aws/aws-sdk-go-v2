@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -83,6 +85,33 @@ type TestDNSAnswerInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestDNSAnswerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestDNSAnswerRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestDNSAnswerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EDNS0ClientSubnetIP != nil {
+		s.WriteString(schemas.TestDNSAnswerRequest_EDNS0ClientSubnetIP, *v.EDNS0ClientSubnetIP)
+	}
+	if v.EDNS0ClientSubnetMask != nil {
+		s.WriteString(schemas.TestDNSAnswerRequest_EDNS0ClientSubnetMask, *v.EDNS0ClientSubnetMask)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.TestDNSAnswerRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.TestDNSAnswerRequest_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.TestDNSAnswerRequest_RecordType, string(v.RecordType))
+	}
+	if v.ResolverIP != nil {
+		s.WriteString(schemas.TestDNSAnswerRequest_ResolverIP, *v.ResolverIP)
+	}
+}
+
 // A complex type that contains the response to a TestDNSAnswer request.
 type TestDNSAnswerOutput struct {
 
@@ -129,13 +158,65 @@ type TestDNSAnswerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestDNSAnswerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestDNSAnswerResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestDNSAnswerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Nameserver != nil {
+		s.WriteString(schemas.TestDNSAnswerResponse_Nameserver, *v.Nameserver)
+	}
+	if v.Protocol != nil {
+		s.WriteString(schemas.TestDNSAnswerResponse_Protocol, *v.Protocol)
+	}
+	if v.RecordData != nil {
+		serializeRecordData(s, schemas.TestDNSAnswerResponse_RecordData, v.RecordData)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.TestDNSAnswerResponse_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.TestDNSAnswerResponse_RecordType, string(v.RecordType))
+	}
+	if v.ResponseCode != nil {
+		s.WriteString(schemas.TestDNSAnswerResponse_ResponseCode, *v.ResponseCode)
+	}
+}
+func (v *TestDNSAnswerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestDNSAnswerResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestDNSAnswerResponse_Nameserver:
+			v.Nameserver = new(string)
+			return d.ReadString(schemas.TestDNSAnswerResponse_Nameserver, v.Nameserver)
+		case schemas.TestDNSAnswerResponse_Protocol:
+			v.Protocol = new(string)
+			return d.ReadString(schemas.TestDNSAnswerResponse_Protocol, v.Protocol)
+		case schemas.TestDNSAnswerResponse_RecordData:
+			return deserializeRecordData(d, schemas.TestDNSAnswerResponse_RecordData, &v.RecordData)
+		case schemas.TestDNSAnswerResponse_RecordName:
+			v.RecordName = new(string)
+			return d.ReadString(schemas.TestDNSAnswerResponse_RecordName, v.RecordName)
+		case schemas.TestDNSAnswerResponse_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.TestDNSAnswerResponse_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = types.RRType(ev)
+			return nil
+		case schemas.TestDNSAnswerResponse_ResponseCode:
+			v.ResponseCode = new(string)
+			return d.ReadString(schemas.TestDNSAnswerResponse_ResponseCode, v.ResponseCode)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationTestDNSAnswerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpTestDNSAnswer{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestDNSAnswer, schemas.TestDNSAnswerRequest, schemas.TestDNSAnswerResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpTestDNSAnswer{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestDNSAnswer, schemas.TestDNSAnswerRequest, schemas.TestDNSAnswerResponse), output: &TestDNSAnswerOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

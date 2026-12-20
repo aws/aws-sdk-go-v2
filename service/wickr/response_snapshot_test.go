@@ -559,7 +559,11 @@ func TestCheckResponseSnapshot_CreateNetwork(t *testing.T) {
 		NetworkName:            ptr.String("__NetworkName__"),
 		AccessLevel:            types.AccessLevel("STANDARD"),
 		EnablePremiumFreeTrial: ptr.Bool(true),
+		ClientToken:            ptr.String("__ClientToken__"),
 		EncryptionKeyArn:       ptr.String("__EncryptionKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -937,6 +941,9 @@ func TestCheckResponseSnapshot_GetNetwork(t *testing.T) {
 		FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 		MigrationState:      ptr.Int32(1),
 		EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetNetwork.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1179,6 +1186,31 @@ func TestCheckResponseSnapshot_GetSecurityGroup(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetSecurityGroup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetServerlessDataRetentionResources(t *testing.T) {
+	want := &GetServerlessDataRetentionResourcesOutput{
+		S3BucketName:              ptr.String("__S3BucketName__"),
+		KmsKeyArn:                 ptr.String("__KmsKeyArn__"),
+		PasswordRecoveryKmsKeyArn: ptr.String("__PasswordRecoveryKmsKeyArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetServerlessDataRetentionResources.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetServerlessDataRetentionResources(context.Background(), &GetServerlessDataRetentionResourcesInput{
+		NetworkId: ptr.String("__NetworkId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetServerlessDataRetentionResources.response", err)
 	}
 }
 
@@ -1447,6 +1479,9 @@ func TestCheckResponseSnapshot_ListNetworks(t *testing.T) {
 				FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 				MigrationState:      ptr.Int32(1),
 				EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
 			},
 			{
 				NetworkId:           ptr.String("__NetworkId__"),
@@ -1458,6 +1493,9 @@ func TestCheckResponseSnapshot_ListNetworks(t *testing.T) {
 				FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 				MigrationState:      ptr.Int32(1),
 				EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1765,6 +1803,31 @@ func TestCheckResponseSnapshot_ListSecurityGroups(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTagsForResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTagsForResource(context.Background(), &ListTagsForResourceInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListUsers(t *testing.T) {
 	want := &ListUsersOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -1844,6 +1907,32 @@ func TestCheckResponseSnapshot_ListUsers(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListUsers.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutServerlessDataRetentionResources(t *testing.T) {
+	want := &PutServerlessDataRetentionResourcesOutput{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutServerlessDataRetentionResources.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutServerlessDataRetentionResources(context.Background(), &PutServerlessDataRetentionResourcesInput{
+		NetworkId:                 ptr.String("__NetworkId__"),
+		S3BucketName:              ptr.String("__S3BucketName__"),
+		KmsKeyArn:                 ptr.String("__KmsKeyArn__"),
+		PasswordRecoveryKmsKeyArn: ptr.String("__PasswordRecoveryKmsKeyArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutServerlessDataRetentionResources.response", err)
 	}
 }
 
@@ -1969,6 +2058,125 @@ func TestCheckResponseSnapshot_RegisterOpentdfConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RegisterOpentdfConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RegisterServerlessDataRetentionPortfolio(t *testing.T) {
+	want := &RegisterServerlessDataRetentionPortfolioOutput{
+		PortfolioId: ptr.String("__PortfolioId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RegisterServerlessDataRetentionPortfolio.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RegisterServerlessDataRetentionPortfolio(context.Background(), &RegisterServerlessDataRetentionPortfolioInput{
+		NetworkId: ptr.String("__NetworkId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RegisterServerlessDataRetentionPortfolio.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartServerlessDataRetentionBotDevice(t *testing.T) {
+	want := &StartServerlessDataRetentionBotDeviceOutput{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartServerlessDataRetentionBotDevice.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartServerlessDataRetentionBotDevice(context.Background(), &StartServerlessDataRetentionBotDeviceInput{
+		NetworkId: ptr.String("__NetworkId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartServerlessDataRetentionBotDevice.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StopDataRetentionBotDevice(t *testing.T) {
+	want := &StopDataRetentionBotDeviceOutput{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StopDataRetentionBotDevice.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopDataRetentionBotDevice(context.Background(), &StopDataRetentionBotDeviceInput{
+		NetworkId:         ptr.String("__NetworkId__"),
+		DataRetentionType: ptr.String("__DataRetentionType__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopDataRetentionBotDevice.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagResource(context.Background(), &TagResourceInput{
+		Arn: ptr.String("__Arn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagResource(context.Background(), &UntagResourceInput{
+		Arn: ptr.String("__Arn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagResource.response", err)
 	}
 }
 

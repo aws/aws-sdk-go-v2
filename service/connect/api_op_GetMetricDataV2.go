@@ -81,13 +81,13 @@ type GetMetricDataV2Input struct {
 	//
 	// The following are valid filter keys for a GetMetricDataV2 request:
 	//
-	// AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_TYPE | AI_PROMPT |
-	// AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_TYPE | AI_TOOL_ID | AI_TOOL_NAME |
-	// AI_TOOL_TYPE | AI_USE_CASE | AGENT_HIERARCHY_LEVEL_ONE |
-	// AGENT_HIERARCHY_LEVEL_TWO | AGENT_HIERARCHY_LEVEL_THREE |
-	// AGENT_HIERARCHY_LEVEL_FOUR | AGENT_HIERARCHY_LEVEL_FIVE |
-	// ANSWERING_MACHINE_DETECTION_STATUS | BOT_ALIAS | BOT_ID | BOT_INTENT_NAME |
-	// BOT_LOCALE | BOT_VERSION | BROWSER_NAME | CAMPAIGN |
+	// AGENT | AI_AGENT | AI_AGENT_ID | AI_AGENT_NAME | AI_AGENT_NAME_VERSION |
+	// AI_AGENT_TYPE | AI_PROMPT | AI_PROMPT_ID | AI_PROMPT_NAME | AI_PROMPT_TYPE |
+	// AI_TOOL_ID | AI_TOOL_NAME | AI_TOOL_TYPE | AI_USE_CASE |
+	// AGENT_HIERARCHY_LEVEL_ONE | AGENT_HIERARCHY_LEVEL_TWO |
+	// AGENT_HIERARCHY_LEVEL_THREE | AGENT_HIERARCHY_LEVEL_FOUR |
+	// AGENT_HIERARCHY_LEVEL_FIVE | ANSWERING_MACHINE_DETECTION_STATUS | BOT_ALIAS |
+	// BOT_ID | BOT_INTENT_NAME | BOT_LOCALE | BOT_VERSION | BROWSER_NAME | CAMPAIGN |
 	// CAMPAIGN_DELIVERY_EVENT_TYPE | CAMPAIGN_EXCLUDED_EVENT_TYPE | CASE_STATUS |
 	// CASE_TEMPLATE_ARN | CHANNEL | contact/segmentAttributes/connect:Subtype |
 	// contact/segmentAttributes/connect:ValidationTestType | DEVICE_MODEL |
@@ -97,10 +97,11 @@ type GetMetricDataV2Input struct {
 	// FLOWS_NEXT_RESOURCE_QUEUE_ID | FLOWS_OUTCOME_TYPE | FLOWS_RESOURCE_ID |
 	// FORM_VERSION | INITIATING_FLOW | INITIATION_METHOD |
 	// INVOKING_RESOURCE_PUBLISHED_TIMESTAMP | INVOKING_RESOURCE_TYPE |
-	// KNOWLEDGE_BASE_NAME | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE |
-	// RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION |
-	// SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON |
-	// TEST_CASE_EXECUTION_RESULT | TEST_CASE_EXECUTION_STATE | WEB_NOTIFICATION_TYPE
+	// KNOWLEDGE_BASE_NAME | LIFETIME_VALUE | PARENT_FLOWS_RESOURCE_ID |
+	// Q_CONNECT_ENABLED | QUEUE | REPEAT_CALLER | RESOURCE_PUBLISHED_TIMESTAMP |
+	// ROUTING_PROFILE | ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE |
+	// TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_EXECUTION_RESULT |
+	// TEST_CASE_EXECUTION_STATE | WEB_NOTIFICATION_TYPE
 	//
 	// The following filter keys correspond to Connect Customer resources and are used
 	// for authorizing requests. A GetMetricDataV2 request requires at least one of
@@ -151,8 +152,26 @@ type GetMetricDataV2Input struct {
 	//
 	//   - To filter by phone number, see [Create a historical metrics report]in the Connect Customer Administrator Guide.
 	//
+	//   - LIFETIME_VALUE filters and groups by customer lifetime value segment (High
+	//   lifetime value, Medium lifetime value, Low lifetime value). For more information
+	//   about the calculated attributes that drive these segments, see [Default calculated attributes]in the Connect
+	//   Customer Administrator Guide.
+	//
+	//   - REPEAT_CALLER filters and groups by repeat caller status.
+	//
+	//   - The LIFETIME_VALUE and REPEAT_CALLER filters and groupings use customer
+	//   segment data from Customer Profiles. For more information, see [Default segments]in the Connect
+	//   Customer Administrator Guide.
+	//
+	// To use the LIFETIME_VALUE and REPEAT_CALLER filters and groupings, users must
+	// have the Customer segments - View permission enabled in their security profile.
+	// For more information, see [List of security profile permissions]in the Connect Customer Administrator Guide.
+	//
 	// [Create a historical metrics report]: https://docs.aws.amazon.com/connect/latest/adminguide/create-historical-metrics-report.html
 	// [Campaign]: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-outbound-campaigns_Campaign.html
+	// [Default calculated attributes]: https://docs.aws.amazon.com/connect/latest/adminguide/customerprofiles-default-calculated-attributes.html
+	// [Default segments]: https://docs.aws.amazon.com/connect/latest/adminguide/customerprofiles-default-segments.html
+	// [List of security profile permissions]: https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html#customerprofiles-permissions-list
 	//
 	// This member is required.
 	Filters []types.FilterV2
@@ -375,6 +394,13 @@ type GetMetricDataV2Input struct {
 	//
 	// UI name: [Average evaluation score]
 	//
+	// AVG_EVALUATION_SCORE_BY_SUBMIT_TIME Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form
+	// ID, Evaluation Source, Form Version, Queue, Routing Profile
+	//
+	// UI name: [Average evaluation score (Submit time)]
+	//
 	// AVG_FIRST_RESPONSE_TIME_AGENT Unit: Seconds
 	//
 	// Valid groupings and filters: Agent, Agent Hierarchy, Channel,
@@ -414,199 +440,174 @@ type GetMetricDataV2Input struct {
 	//
 	// ACTIVE_AI_AGENTS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [Active AI Agents]
 	//
 	// AI_HANDOFF_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Handoff Rate]
 	//
 	// AI_HANDOFFS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Handoff Count]
 	//
 	// AI_AGENT_INVOCATION_SUCCESS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Use Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [AI Agent Invocation Success]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_AGENT_INVOCATION_SUCCESS_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Use Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [AI Agent Invocation Success Rate]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_AGENT_INVOCATIONS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Agent
-	// Name Version, AI Use Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [AI Agent Invocation Count]
-	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
 	//
 	// AI_AGENT_RESPONSE_HELPFUL Unit: Count
 	//
 	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
-	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [AI Agent Response Helpful]
-	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
 	//
 	// AI_AGENT_RESPONSE_NOT_HELPFUL Unit: Count
 	//
 	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
-	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [AI Agent Response Not Helpful]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_RESPONSE_COMPLETION_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Response Completion Rate]
 	//
 	// AI_INVOLVED_CONTACTS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Involved Contacts]
 	//
 	// AI_PROMPT_INVOCATION_SUCCESS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt
+	// Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Prompt Invocation Success]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_PROMPT_INVOCATION_SUCCESS_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt
+	// Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Prompt Invocation Success Rate]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_PROMPT_INVOCATIONS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt
+	// Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Prompt Invocations]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_TOOL_INVOCATION_SUCCESS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue,
-	// Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Tool Invocation Success]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_TOOL_INVOCATION_SUCCESS_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue,
-	// Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Tool Invocation Success Rate]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AI_TOOL_INVOCATIONS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue,
-	// Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Tool Invocations]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AVG_AI_AGENT_CONVERSATION_TURNS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Use Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
 	//
 	// UI name: [Average AI Agent Conversation Turns]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AVG_AI_CONVERSATION_TURNS Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Average AI Conversation Turns]
 	//
 	// AVG_AI_PROMPT_INVOCATION_LATENCY Unit: Milliseconds
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Prompt, AI Prompt ID, AI Prompt Name, AI Prompt
+	// Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Average AI Prompt Invocation Latency]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// AVG_AI_TOOL_INVOCATION_LATENCY Unit: Milliseconds
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Name Version, AI
-	// Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use Case, Channel, Queue,
-	// Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Average AI Tool Invocation Latency]
-	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
 	//
 	// AI_TOOL_PARAMETER_ACCURACY Unit: Double
 	//
 	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
 	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Tool Parameter Accuracy]
-	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
 	//
 	// AI_TOOL_SELECTION_ACCURACY Unit: Double
 	//
 	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
 	// Name Version, AI Agent Type, AI Tool ID, AI Tool Name, AI Tool Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [AI Tool Selection Accuracy]
-	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
 	//
 	// AI_TOOL_UTILIZATION_ACCURACY Unit: Double
 	//
@@ -616,68 +617,67 @@ type GetMetricDataV2Input struct {
 	//
 	// UI name: [AI Tool Utilization Accuracy]
 	//
-	// AI Agent Name Version is not a valid filter but a valid grouping.
-	//
 	// COMPLETENESS_SCORE Unit: Double
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile, Session ID
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Completeness Score]
 	//
 	// FAITHFULNESS_SCORE Unit: Double
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile, Session ID
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Faithfulness Score]
 	//
 	// GOAL_SUCCESS_RATE Unit: Double
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile, Session ID
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Goal Success Rate]
 	//
 	// KNOWLEDGE_CONTENT_REFERENCES Unit: Count
 	//
-	// Valid groupings and filters: AI Agent, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Knowledge Base Name, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Knowledge Base Name, Queue,
+	// Routing Profile, Session ID
 	//
 	// UI name: [Knowledge Content References]
 	//
 	// PROACTIVE_INTENT_ENGAGEMENT_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Proactive Intent Engagement Rate]
 	//
 	// PROACTIVE_INTENT_RESPONSE_RATE Unit: Percent
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Proactive Intent Response Rate]
 	//
 	// PROACTIVE_INTENTS_ANSWERED Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Proactive Intents Answered]
 	//
 	// PROACTIVE_INTENTS_DETECTED Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Proactive Intents Detected]
 	//
 	// PROACTIVE_INTENTS_ENGAGED Unit: Count
 	//
-	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Type, AI Use
-	// Case, Channel, Queue, Routing Profile
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
 	//
 	// UI name: [Proactive Intents Engaged]
 	//
@@ -1182,12 +1182,179 @@ type GetMetricDataV2Input struct {
 	// Routing Profile, Answering Machine Detection Status and Disconnect Reason are
 	// only available for agent assisted voice and automated voice delivery modes.
 	//
+	// EVALUATED_CHURN_PROPENSITY_RATE This metric requires an evaluation form with
+	// business outcome questions. For more information, see [Create an evaluation form]in the Connect Customer
+	// Administrator Guide.
+	//
+	// Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy
+	// Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent
+	// Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI
+	// Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign
+	// Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email
+	// Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation
+	// Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next
+	// Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows
+	// Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type,
+	// Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q
+	// Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue
+	// Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step
+	// Expression, Session ID, Subtype, Telephone Number
+	//
+	// UI name: [Evaluated churn propensity rate]
+	//
+	// Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next
+	// Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource
+	// Published Timestamp, and Session ID are valid filters but not valid groupings.
+	// AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name
+	// are valid groupings but not valid filters.
+	//
+	// When requesting business outcome metrics, the filters and groupings used in a
+	// single request must belong to the same metric scope. Filters and groupings from
+	// different metric scopes cannot be combined in one request.
+	//
+	// EVALUATED_CSAT_PERCENT This metric requires an evaluation form with business
+	// outcome questions. For more information, see [Create an evaluation form]in the Connect Customer
+	// Administrator Guide.
+	//
+	// Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy
+	// Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent
+	// Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI
+	// Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign
+	// Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email
+	// Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation
+	// Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next
+	// Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows
+	// Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type,
+	// Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q
+	// Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue
+	// Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step
+	// Expression, Session ID, Subtype, Telephone Number
+	//
+	// UI name: [Evaluated CSAT percent]
+	//
+	// Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next
+	// Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource
+	// Published Timestamp, and Session ID are valid filters but not valid groupings.
+	// AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name
+	// are valid groupings but not valid filters.
+	//
+	// When requesting business outcome metrics, the filters and groupings used in a
+	// single request must belong to the same metric scope. Filters and groupings from
+	// different metric scopes cannot be combined in one request.
+	//
+	// EVALUATED_PARTIAL_SELF_SERVICE_SUCCESS_RATE This metric requires an evaluation
+	// form with business outcome questions. For more information, see [Create an evaluation form]in the Connect
+	// Customer Administrator Guide.
+	//
+	// Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy
+	// Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent
+	// Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI
+	// Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign
+	// Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email
+	// Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation
+	// Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next
+	// Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows
+	// Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type,
+	// Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q
+	// Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue
+	// Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step
+	// Expression, Session ID, Subtype, Telephone Number
+	//
+	// UI name: [Evaluated partial self-service resolution rate]
+	//
+	// Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next
+	// Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource
+	// Published Timestamp, and Session ID are valid filters but not valid groupings.
+	// AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name
+	// are valid groupings but not valid filters.
+	//
+	// When requesting business outcome metrics, the filters and groupings used in a
+	// single request must belong to the same metric scope. Filters and groupings from
+	// different metric scopes cannot be combined in one request.
+	//
+	// EVALUATED_SELF_SERVICE_SUCCESS_RATE This metric requires an evaluation form
+	// with business outcome questions. For more information, see [Create an evaluation form]in the Connect
+	// Customer Administrator Guide.
+	//
+	// Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy
+	// Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent
+	// Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI
+	// Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign
+	// Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email
+	// Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation
+	// Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next
+	// Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows
+	// Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type,
+	// Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q
+	// Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue
+	// Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step
+	// Expression, Session ID, Subtype, Telephone Number
+	//
+	// UI name: [Evaluated self-service resolution rate]
+	//
+	// Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next
+	// Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource
+	// Published Timestamp, and Session ID are valid filters but not valid groupings.
+	// AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name
+	// are valid groupings but not valid filters.
+	//
+	// When requesting business outcome metrics, the filters and groupings used in a
+	// single request must belong to the same metric scope. Filters and groupings from
+	// different metric scopes cannot be combined in one request.
+	//
+	// EVALUATED_SUCCESSFUL_SALE_RATE This metric requires an evaluation form with
+	// business outcome questions. For more information, see [Create an evaluation form]in the Connect Customer
+	// Administrator Guide.
+	//
+	// Unit: Percent
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy Level One, Agent Hierarchy
+	// Level Two, Agent Hierarchy Level Three, Agent Hierarchy Level Four, Agent
+	// Hierarchy Level Five, AI Agent ID, AI Agent Name, AI Agent Name Version, AI
+	// Agent Type, AI Use Case, Bot ID, Bot Intent Name, Bot Locale, Campaign, Campaign
+	// Delivery Event Type, Channel, Contact Category, Disconnect Reason, Email
+	// Address, Evaluation Form, Evaluation Question, Evaluation Section, Evaluation
+	// Source, Evaluator, Feature, Flow Type, Flows Module Resource ID, Flows Next
+	// Resource ID, Flows Next Resource Queue ID, Flows Next Resource Type, Flows
+	// Outcome Type, Flows Resource Alias, Flows Resource ID, Flows Resource Type,
+	// Flows Resource Version, Initiation Method, Lifetime Value, Proficiency, Q
+	// Connect Enabled, Queue, Queue Agent Group Name, Queue Agent Group Type, Queue
+	// Type, Repeat Caller, Resource Published Timestamp, Routing Profile, Routing Step
+	// Expression, Session ID, Subtype, Telephone Number
+	//
+	// UI name: [Evaluated successful sale rate]
+	//
+	// Feature, Flows Next Resource ID, Flows Next Resource Queue ID, Flows Next
+	// Resource Type, Flows Outcome Type, Flows Resource Type, Proficiency, Resource
+	// Published Timestamp, and Session ID are valid filters but not valid groupings.
+	// AI Agent Name Version, Campaign Delivery Event Type, and Queue Agent Group Name
+	// are valid groupings but not valid filters.
+	//
+	// When requesting business outcome metrics, the filters and groupings used in a
+	// single request must belong to the same metric scope. Filters and groupings from
+	// different metric scopes cannot be combined in one request.
+	//
 	// EVALUATIONS_PERFORMED Unit: Count
 	//
 	// Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form
 	// ID, Evaluation Source, Form Version, Queue, Routing Profile
 	//
 	// UI name: [Evaluations performed]
+	//
+	// EVALUATIONS_PERFORMED_BY_SUBMIT_TIME Unit: Count
+	//
+	// Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form
+	// ID, Evaluation Source, Form Version, Queue, Routing Profile
+	//
+	// UI name: [Evaluations performed (Submit time)]
 	//
 	// FLOWS_OUTCOME Unit: Count
 	//
@@ -1365,6 +1532,48 @@ type GetMetricDataV2Input struct {
 	// contact/segmentAttributes/connect:Subtype, Campaign Execution Timestamp
 	//
 	// UI name: [Recipients interacted]
+	//
+	// AI_AGENT_COLLABORATORS Unit: Count
+	//
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
+	//
+	// UI name: [AI Agent Collaborators]
+	//
+	// AI_AGENT_COLLABORATION_INVOCATIONS Unit: Count
+	//
+	// Valid groupings and filters: AI Agent ID, AI Agent Name, AI Agent Name Version,
+	// AI Agent Type, AI Use Case, Channel, Queue, Routing Profile, Session ID
+	//
+	// UI name: [AI Agent Collaboration Invocations]
+	//
+	// AI_AGENT_SELECTION_ACCURACY Unit: Double
+	//
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
+	//
+	// UI name: [AI Agent Selection Accuracy]
+	//
+	// This metric is available as part of Connect Customer AI.
+	//
+	// AVG_AI_AGENT_INVOCATION_LATENCY Unit: Milliseconds
+	//
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
+	//
+	// UI name: [Average AI Agent Invocation Latency]
+	//
+	// CONTEXT_FIDELITY_SCORE Unit: Double
+	//
+	// Valid groupings and filters: AI Agent, AI Agent ID, AI Agent Name, AI Agent
+	// Name Version, AI Agent Type, AI Use Case, Channel, Queue, Routing Profile,
+	// Session ID
+	//
+	// UI name: [Context Fidelity Score]
+	//
+	// This metric is available as part of Connect Customer AI.
 	//
 	// RECIPIENTS_TARGETED This metric is only available for outbound campaigns
 	// initiated using a customer segment. It is not available for event triggered
@@ -1569,6 +1778,7 @@ type GetMetricDataV2Input struct {
 	// [Average case resolution time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time
 	// [Average agent message length]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-message-length
 	// [Agent API connecting time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-api-connecting-time
+	// [Evaluated CSAT percent]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-csat-percent
 	// [Talk time percent]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#talk-time-percent
 	// [Campaign progress rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-progress-rate
 	// [Active AI Agents]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#active-ai-agents
@@ -1589,6 +1799,7 @@ type GetMetricDataV2Input struct {
 	// [AI Tool Invocation Success Rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocation-success-rate
 	// [Average holds]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-holds
 	// [Bot conversations completed]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-conversations-completed
+	// [Evaluated successful sale rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-successful-sale-rate
 	// [Agent non-response without customer abandons]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-non-response-without-customer-abandons
 	// [Service level X]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#service-level
 	// [Recipients interacted]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-interacted
@@ -1596,11 +1807,13 @@ type GetMetricDataV2Input struct {
 	// [Average messages]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-messages
 	// [Agent idle time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-idle-time
 	// [Average customer message length]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-message-length
+	// [Evaluated churn propensity rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-churn-propensity-rate
 	// [Adherent time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#adherent-time
 	// [Average talk time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-talk-time
 	// [Average after contact work time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#after-contact-work-time
 	// [Average customer response time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-time-agent
 	// [Cases created]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#cases-created
+	// [Evaluations performed (Submit time)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed-by-submit-time
 	// [Average handle time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-handle-time
 	// [Average customer hold time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-customer-hold-time
 	// [Average weighted evaluation score]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-weighted-evaluation-score
@@ -1608,6 +1821,7 @@ type GetMetricDataV2Input struct {
 	// [Contacts hold customer disconnect]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-customer-disconnect
 	// [Human answered]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#human-answered
 	// [Contacts removed from queue in X seconds]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-removed-from-queue
+	// [AI Agent Collaborators]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaborators
 	// [AI Tool Selection Accuracy]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-selection-accuracy
 	// [Contacts hold agent disconnect]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-agent-disconnect
 	// [Contacts transferred out internal]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-internal
@@ -1619,6 +1833,7 @@ type GetMetricDataV2Input struct {
 	// [Average agent pause time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-pause-time
 	// [Campaign contacts abandoned after X rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-contacts-abandoned-after-x-rate
 	// [Average queue abandon time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-abandon-time
+	// [Average evaluation score (Submit time)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score-by-submit-time
 	// [AI Tool Invocations]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-invocations
 	// [Contacts transferred out by agent]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-transferred-out-by-agent
 	// [Average agent API connecting time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-api-connecting-time
@@ -1649,6 +1864,7 @@ type GetMetricDataV2Input struct {
 	// [Proactive Intent Response Rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#proactive-intents-response-rate
 	// [Average non-talk time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time
 	// [Conversations abandoned]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#conversations-abandoned
+	// [Create an evaluation form]: https://docs.aws.amazon.com/connect/latest/adminguide/create-evaluation-forms.html
 	// [Average agent messages]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-messages
 	// [Flows started]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-started
 	// [Average contacts per case]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-contacts-per-case
@@ -1665,14 +1881,17 @@ type GetMetricDataV2Input struct {
 	// [Agent average contact first response wait time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-average-contact-first-response-wait-time
 	// [Online time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#online-time
 	// [Knowledge Content References]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#knowledge-content-references
+	// [Evaluated self-service resolution rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-self-service-resolution-rate
 	// [Agent interaction time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-time
 	// [Recipients targeted]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#recipients-targeted
 	// [Average agent interruptions]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-agent-interruptions
 	// [Average AI Tool Invocation Latency]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-tool-invocation-latency
+	// [Evaluated partial self-service resolution rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluated-partial-self-service-resolution-rate
 	// [Average dials per minute]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-dials-per-minute
 	// [Delivery attempt disposition rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempt-disposition-rate
 	// [Contact disconnected]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contact-disconnected
 	// [Contacts handled (connected to agent timestamp)]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp
+	// [AI Agent Collaboration Invocations]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-collaboration-invocations
 	// [Average evaluation score]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score
 	// [AI Agent Invocation Success Rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-invocation-success-rate
 	// [Contacts resolved in X]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-resolved
@@ -1681,6 +1900,7 @@ type GetMetricDataV2Input struct {
 	// [Contact abandoned]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned
 	// [Campaign interactions]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#campaign-interactions
 	// [Bot intents completed]: https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-intents-completed
+	// [Context Fidelity Score]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#context-fidelity-score
 	// [Abandonment rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#abandonment-rate
 	// [Scheduled time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#scheduled-time
 	// [Contacts abandoned in X seconds]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-abandoned-in-x-seconds
@@ -1689,9 +1909,11 @@ type GetMetricDataV2Input struct {
 	// [Completeness Score]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#completeness-score
 	// [Current cases]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#current-cases
 	// [Average queue answer time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-queue-answer-time
+	// [AI Agent Selection Accuracy]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-agent-selection-accuracy
 	// [AI Response Completion Rate]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-response-completion-rate
 	// [Customer hold time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#customer-hold-time
 	// [AI Tool Utilization Accuracy]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#ai-tool-utilization-accuracy
+	// [Average AI Agent Invocation Latency]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-ai-agent-invocation-latency
 	// [Agent interaction and hold time]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#agent-interaction-and-hold-time
 	// [Delivery attempts]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#delivery-attempts
 	// [Contacts put on hold]: https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-put-on-hold
@@ -1745,13 +1967,14 @@ type GetMetricDataV2Input struct {
 	// FLOWS_MODULE_RESOURCE_ID | FLOW_ACTION_ID | FLOW_TYPE | FLOWS_OUTCOME_TYPE |
 	// FORM_VERSION | INITIATION_METHOD | INVOKING_RESOURCE_PUBLISHED_TIMESTAMP |
 	// INVOKING_RESOURCE_TYPE | KNOWLEDGE_ARTICLE_NAME | KNOWLEDGE_BASE_NAME |
-	// PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE |
-	// RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE | ROUTING_STEP_EXPRESSION |
-	// SESSION_ID | TEST_CASE | TEST_CASE_EXECUTION_FAILURE_REASON |
-	// TEST_CASE_INVOCATION_METHOD | WEB_NOTIFICATION_TYPE
+	// LIFETIME_VALUE | PARENT_FLOWS_RESOURCE_ID | Q_CONNECT_ENABLED | QUEUE |
+	// REPEAT_CALLER | RESOURCE_PUBLISHED_TIMESTAMP | ROUTING_PROFILE |
+	// ROUTING_STEP_EXPRESSION | SESSION_ID | TEST_CASE |
+	// TEST_CASE_EXECUTION_FAILURE_REASON | TEST_CASE_INVOCATION_METHOD |
+	// WEB_NOTIFICATION_TYPE
 	//
-	// AI_AGENT_NAME_VERSION , AI_PROMPT_NAME_VERSION , and KNOWLEDGE_ARTICLE_NAME are
-	// valid groupings but not valid filters.
+	// AI_PROMPT_NAME_VERSION and KNOWLEDGE_ARTICLE_NAME are valid groupings but not
+	// valid filters.
 	//
 	// API, SCHEDULE, and EVENT are the only valid filterValues for
 	// TEST_CASE_INVOCATION_METHOD.
@@ -1819,8 +2042,12 @@ func (v *GetMetricDataV2Input) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndTime != nil {
 		s.WriteTime(schemas.GetMetricDataV2Request_EndTime, *v.EndTime)
 	}
-	serializeFiltersV2List(s, schemas.GetMetricDataV2Request_Filters, v.Filters)
-	serializeGroupingsV2(s, schemas.GetMetricDataV2Request_Groupings, v.Groupings)
+	if v.Filters != nil {
+		serializeFiltersV2List(s, schemas.GetMetricDataV2Request_Filters, v.Filters)
+	}
+	if v.Groupings != nil {
+		serializeGroupingsV2(s, schemas.GetMetricDataV2Request_Groupings, v.Groupings)
+	}
 	if v.Interval != nil {
 		s.WriteStruct(schemas.GetMetricDataV2Request_Interval)
 		v.Interval.SerializeMembers(s)
@@ -1829,7 +2056,9 @@ func (v *GetMetricDataV2Input) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.GetMetricDataV2Request_MaxResults, *v.MaxResults)
 	}
-	serializeMetricsV2(s, schemas.GetMetricDataV2Request_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeMetricsV2(s, schemas.GetMetricDataV2Request_Metrics, v.Metrics)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetMetricDataV2Request_NextToken, *v.NextToken)
 	}
@@ -1863,7 +2092,9 @@ func (v *GetMetricDataV2Output) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetMetricDataV2Output) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMetricResultsV2(s, schemas.GetMetricDataV2Response_MetricResults, v.MetricResults)
+	if v.MetricResults != nil {
+		serializeMetricResultsV2(s, schemas.GetMetricDataV2Response_MetricResults, v.MetricResults)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetMetricDataV2Response_NextToken, *v.NextToken)
 	}

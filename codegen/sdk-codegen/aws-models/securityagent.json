@@ -768,6 +768,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The trust anchors used to validate target endpoint TLS certificates. Provide these for endpoints served by a private or internal certificate authority (CA), an intermediate CA, or a self-signed certificate.</p>"
                     }
+                },
+                "clientCertificates": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client certificates for mutual TLS (mTLS) authentication to target hosts. Each certificate is stored in Secrets Manager and scoped to specific target origins.</p>"
+                    }
                 }
             },
             "traits": {
@@ -834,6 +840,136 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Type of authentication provider.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#AzureDevOpsIntegrationInput": {
+            "type": "structure",
+            "members": {
+                "code": {
+                    "target": "com.amazonaws.securityagent#AuthCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The OAuth 2.0 authorization code returned to your redirect URL after the connection is authorized.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "state": {
+                    "target": "com.amazonaws.securityagent#CsrfState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The CSRF state value returned by <code>InitiateProviderRegistration</code> and echoed back on the authorization redirect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "organizationName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Azure DevOps organization to connect, for example <code>my-org</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Connection details for an Azure DevOps integration.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#AzureDevOpsOrganization": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An Azure DevOps organization name.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#AzureDevOpsRepositoryMetadata": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceName",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "providerResourceId": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceId",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "organization": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsOrganization",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Azure DevOps organization that owns the repository.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "project": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Azure DevOps project that contains the repository.</p>"
+                    }
+                },
+                "projectId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The GUID of the Azure DevOps project that contains the repository.</p>"
+                    }
+                },
+                "accessType": {
+                    "target": "com.amazonaws.securityagent#AccessType"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Metadata for an integrated Azure DevOps repository.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#AzureDevOpsRepositoryResource": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceName",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "organization": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsOrganization",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Azure DevOps organization that owns the repository.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "project": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Azure DevOps project that contains the repository.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An Azure DevOps repository integrated as a resource.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#AzureDevOpsResourceCapabilities": {
+            "type": "structure",
+            "members": {
+                "triggerFilterGroups": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter groups that control which pull request events start an automatic code review when <code>leaveComments</code> is enabled. A review starts when any group matches. If you omit this, a review starts on <code>PULL_REQUEST_READY_FOR_REVIEW</code> events.</p>"
+                    }
+                },
+                "leaveComments": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to post code review comments on pull requests.</p>"
+                    }
+                },
+                "remediateCode": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to create pull requests with automated fixes.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Capabilities for an integrated Azure DevOps repository.</p>"
             }
         },
         "com.amazonaws.securityagent#BatchCreateSecurityRequirementResult": {
@@ -1251,6 +1387,313 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Output for the BatchDeleteThreatModels operation.</p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityagent#BatchDisassociateFindingIssue": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityagent#BatchDisassociateFindingIssueInput"
+            },
+            "output": {
+                "target": "com.amazonaws.securityagent#BatchDisassociateFindingIssueOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityagent#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Disassociates a batch of findings from their linked issues.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/BatchDisassociateFindingIssue"
+                }
+            }
+        },
+        "com.amazonaws.securityagent#BatchDisassociateFindingIssueError": {
+            "type": "structure",
+            "members": {
+                "findingId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the finding that failed to disassociate.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "code": {
+                    "target": "com.amazonaws.securityagent#ErrorCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The machine-readable failure category.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A customer-facing explanation of the failure.</p>",
+                        "smithy.api#length": {
+                            "max": 300
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A finding that failed to disassociate, with the cause of the failure.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchDisassociateFindingIssueErrors": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#BatchDisassociateFindingIssueError"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The per-finding errors from a BatchDisassociateFindingIssue request.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchDisassociateFindingIssueInput": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the agent space where the job exists.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>"
+                    }
+                },
+                "codeReviewJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>"
+                    }
+                },
+                "findingIds": {
+                    "target": "com.amazonaws.securityagent#FindingIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifiers of the findings to disassociate from their issues. Each must belong to the specified job.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The input for the BatchDisassociateFindingIssue operation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityagent#BatchDisassociateFindingIssueOutput": {
+            "type": "structure",
+            "members": {
+                "errors": {
+                    "target": "com.amazonaws.securityagent#BatchDisassociateFindingIssueErrors",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The findings whose issue could not be disassociated.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The output for the BatchDisassociateFindingIssue operation.</p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingError": {
+            "type": "structure",
+            "members": {
+                "findingId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the finding this error corresponds to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "code": {
+                    "target": "com.amazonaws.securityagent#ErrorCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The machine-readable failure category.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A customer-facing explanation of why the issue could not be created.</p>",
+                        "smithy.api#length": {
+                            "max": 300
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A finding whose issue could not be created, with the cause of the failure.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingErrorList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#BatchExportFindingError"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The per-finding errors of a BatchExportFindings request.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingResult": {
+            "type": "structure",
+            "members": {
+                "findingId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the finding this result corresponds to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "linkedIssue": {
+                    "target": "com.amazonaws.securityagent#LinkedIssue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issue that was created for the finding.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A finding whose issue was created.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingResultList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#BatchExportFindingResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The per-finding successful results of a BatchExportFindings request.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindings": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityagent#BatchExportFindingsInput"
+            },
+            "output": {
+                "target": "com.amazonaws.securityagent#BatchExportFindingsOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityagent#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Exports a batch of findings to the connected issue tracker as issues.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/BatchExportFindings"
+                }
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingsInput": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the agent space where the job exists.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the penetration test job. This parameter is mutually exclusive with <code>codeReviewJobId</code>.</p>"
+                    }
+                },
+                "codeReviewJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the code review job. This parameter is mutually exclusive with <code>pentestJobId</code>.</p>"
+                    }
+                },
+                "issueDestination": {
+                    "target": "com.amazonaws.securityagent#IssueDestination",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination issue-tracker project the findings are exported to. Must be a connected capability of the agent space.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "findingIds": {
+                    "target": "com.amazonaws.securityagent#FindingIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifiers of the findings to export. Each must belong to the specified job.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The input for the BatchExportFindings operation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityagent#BatchExportFindingsOutput": {
+            "type": "structure",
+            "members": {
+                "results": {
+                    "target": "com.amazonaws.securityagent#BatchExportFindingResultList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The findings whose issue was created, each with its linked issue.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "errors": {
+                    "target": "com.amazonaws.securityagent#BatchExportFindingErrorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The findings whose issue could not be created, each with a customer-facing reason.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The output for the BatchExportFindings operation.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -2370,6 +2813,35 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityagent#BitbucketDataCenterIntegrationInput": {
+            "type": "structure",
+            "members": {
+                "targetUrl": {
+                    "target": "com.amazonaws.securityagent#TargetUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS URL of your Bitbucket Data Center instance, for example <code>https://bitbucket.example.com</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "code": {
+                    "target": "com.amazonaws.securityagent#AuthCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The OAuth 2.0 authorization code returned to your redirect URL after the connection is authorized.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "state": {
+                    "target": "com.amazonaws.securityagent#CsrfState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The CSRF state value returned by <code>InitiateProviderRegistration</code> and echoed back on the authorization redirect.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Connection details for a self-managed Bitbucket Data Center integration.</p>"
+            }
+        },
         "com.amazonaws.securityagent#BitbucketInstallationId": {
             "type": "string",
             "traits": {
@@ -2466,6 +2938,12 @@
         "com.amazonaws.securityagent#BitbucketResourceCapabilities": {
             "type": "structure",
             "members": {
+                "triggerFilterGroups": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter groups that control which pull request events start an automatic code review when <code>leaveComments</code> is enabled. A review starts when any group matches. If you omit this, a review starts on <code>PULL_REQUEST_READY_FOR_REVIEW</code> events.</p>"
+                    }
+                },
                 "leaveComments": {
                     "target": "smithy.api#Boolean",
                     "traits": {
@@ -2595,6 +3073,84 @@
                 "smithy.api#documentation": "<p>Strategy for handling resources created during a pentest.</p>"
             }
         },
+        "com.amazonaws.securityagent#ClientCertificate": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A customer-chosen name for this client certificate, used in error messages and console display.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "secretArn": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the Secrets Manager secret containing the certificate and private key.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "origins": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateOriginList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The origins (scheme://host[:port]) this certificate applies to. Paths are not supported. Each hostname can have at most one client certificate.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A client certificate for mutual TLS (mTLS) authentication to target hosts.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#ClientCertificate"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of client certificates for mTLS authentication.</p>",
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A customer-chosen name for a client certificate, used in error messages and console display.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]*$"
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateOriginList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The list of origins that a client certificate applies to.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.securityagent#ClientId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A client ID for an OAuth application registered on a self-managed provider instance.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#ClientSecret": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A client secret for an OAuth application registered on a self-managed provider instance.</p>",
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.securityagent#CloudWatchLog": {
             "type": "structure",
             "members": {
@@ -2657,6 +3213,44 @@
                 "smithy.api#documentation": "<p>List of code locations.</p>"
             }
         },
+        "com.amazonaws.securityagent#CodeRemediationJobStatus": {
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "NO_CHANGE_REQUIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NO_CHANGE_REQUIRED"
+                    }
+                },
+                "UNKNOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNKNOWN"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Code remediation status for a particular repository.</p>"
+            }
+        },
         "com.amazonaws.securityagent#CodeRemediationStrategy": {
             "type": "enum",
             "members": {
@@ -2685,20 +3279,20 @@
                 "status": {
                     "target": "com.amazonaws.securityagent#CodeRemediationTaskStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The current status of the code remediation task.</p>",
+                        "smithy.api#documentation": "<p>The current status of the overall code remediation task.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The reason for the current status of the code remediation task.</p>"
+                        "smithy.api#documentation": "<p>The reason for the current status of the overall code remediation task.</p>"
                     }
                 },
                 "taskDetails": {
                     "target": "com.amazonaws.securityagent#CodeRemediationTaskDetailsList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The list of details for the code remediation task, including repository name, code diff link, and pull request link.</p>"
+                        "smithy.api#documentation": "<p>The list of details for a code remediation task, including repository names, status of code remediation for each associated repository, and generated code diff or pull request links.</p>"
                     }
                 }
             },
@@ -2712,7 +3306,7 @@
                 "repoName": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the repository where the remediation was applied.</p>"
+                        "smithy.api#documentation": "<p>The name of an associated repository where the remediation was applied.</p>"
                     }
                 },
                 "codeDiffLink": {
@@ -2725,6 +3319,24 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The link to the pull request created for the remediation.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.securityagent#CodeRemediationJobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the code remediation task for the particular repository.</p>"
+                    }
+                },
+                "statusCode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A category classifier if a repository's code remediation fails.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A descriptive reason when a repository's code remediation fails.</p>"
                     }
                 }
             },
@@ -3993,7 +4605,7 @@
                 "provider": {
                     "target": "com.amazonaws.securityagent#Provider",
                     "traits": {
-                        "smithy.api#documentation": "<p>The integration provider. Currently, only GITHUB is supported.</p>",
+                        "smithy.api#documentation": "<p>The integration provider.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -4063,7 +4675,7 @@
                 "target": "com.amazonaws.securityagent#CreateMembershipResponse"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new membership, granting a user access to an agent space within an application.</p>",
+                "smithy.api#documentation": "<p>Creates a new membership, granting a user or group access to an agent space within an application.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/CreateMembership"
@@ -4097,7 +4709,7 @@
                 "memberType": {
                     "target": "com.amazonaws.securityagent#MembershipType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of member. Currently, only USER is supported.</p>",
+                        "smithy.api#documentation": "<p>The type of member. Use USER for an individual user or GROUP for an IAM Identity Center group. All members of a group have access to the agent space.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -4196,6 +4808,12 @@
                         "smithy.api#documentation": "<p>The code remediation strategy for the pentest. Valid values are AUTOMATIC and DISABLED.</p>"
                     }
                 },
+                "cleanUpStrategy": {
+                    "target": "com.amazonaws.securityagent#CleanUpStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The strategy for cleaning up resources after pentest job completion. Valid values are BEST_EFFORT_DELETE and RETAIN_ALL.</p>"
+                    }
+                },
                 "disableManagedSkills": {
                     "target": "com.amazonaws.securityagent#SkillTypeList",
                     "traits": {
@@ -4225,6 +4843,9 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The CI/CD pentesting configuration to apply to the pentest.</p>"
                     }
+                },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
                 }
             },
             "traits": {
@@ -4308,6 +4929,9 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The CI/CD pentesting configuration applied to the pentest.</p>"
                     }
+                },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
                 }
             },
             "traits": {
@@ -5436,7 +6060,7 @@
                 "target": "com.amazonaws.securityagent#DeleteMembershipResponse"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a membership, revoking a user's access to an agent space.</p>",
+                "smithy.api#documentation": "<p>Deletes a membership, revoking a user's or group's access to an agent space.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/DeleteMembership"
@@ -6112,6 +6736,13 @@
                         "smithy.api#documentation": "<p>Pentest job was stopped by the user.</p>",
                         "smithy.api#enumValue": "STOPPED_BY_USER"
                     }
+                },
+                "PAUSED_BY_USER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job was paused by the user.</p>",
+                        "smithy.api#enumValue": "PAUSED_BY_USER"
+                    }
                 }
             },
             "traits": {
@@ -6278,6 +6909,12 @@
                         "smithy.api#documentation": "<p>The attack script used to reproduce the finding.</p>"
                     }
                 },
+                "remediationCode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The suggested fix for the finding, describing the changes recommended to remediate the vulnerability, with example code or configuration.</p>"
+                    }
+                },
                 "codeRemediationTask": {
                     "target": "com.amazonaws.securityagent#CodeRemediationTask",
                     "traits": {
@@ -6324,6 +6961,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The identifier of the original finding that this revalidation finding was produced from.</p>"
+                    }
+                },
+                "linkedIssue": {
+                    "target": "com.amazonaws.securityagent#LinkedIssue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issue in a third-party issue tracker that this finding has been exported to.</p>"
                     }
                 },
                 "createdAt": {
@@ -6786,6 +7429,18 @@
                         "smithy.api#documentation": "<p>The HTTPS URL of the customer self-hosted instance, such as a GitHub Enterprise Server or self-managed GitLab instance. This value is absent for SaaS integrations.</p>"
                     }
                 },
+                "siteUrl": {
+                    "target": "com.amazonaws.securityagent#TargetUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Atlassian Cloud site URL for Atlassian integrations.</p>"
+                    }
+                },
+                "webhookUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The payload URL of the integration's webhook, once it has been created. The signing secret is never returned on a read.</p>"
+                    }
+                },
                 "privateConnectionName": {
                     "target": "com.amazonaws.securityagent#PrivateConnectionName",
                     "traits": {
@@ -7029,6 +7684,12 @@
         "com.amazonaws.securityagent#GitHubResourceCapabilities": {
             "type": "structure",
             "members": {
+                "triggerFilterGroups": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter groups that control which pull request events start an automatic code review when <code>leaveComments</code> is enabled. A review starts when any group matches. If you omit this, a review starts on <code>PULL_REQUEST_READY_FOR_REVIEW</code> events.</p>"
+                    }
+                },
                 "leaveComments": {
                     "target": "smithy.api#Boolean",
                     "traits": {
@@ -7140,6 +7801,12 @@
         "com.amazonaws.securityagent#GitLabResourceCapabilities": {
             "type": "structure",
             "members": {
+                "triggerFilterGroups": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter groups that control which merge request events start an automatic code review when <code>leaveComments</code> is enabled. A review starts when any group matches. If you omit this, a review starts on <code>PULL_REQUEST_READY_FOR_REVIEW</code> events.</p>"
+                    }
+                },
                 "leaveComments": {
                     "target": "smithy.api#Boolean",
                     "traits": {
@@ -7175,6 +7842,26 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The type of GitLab access token.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#GroupMetadata": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the group.</p>"
+                    }
+                },
+                "description": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the group.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains metadata about an IAM Identity Center group member, including the group display name and description.</p>"
             }
         },
         "com.amazonaws.securityagent#HostAddress": {
@@ -7382,8 +8069,32 @@
                 "provider": {
                     "target": "com.amazonaws.securityagent#Provider",
                     "traits": {
-                        "smithy.api#documentation": "<p>The provider to initiate registration with. Currently, only GITHUB is supported.</p>",
+                        "smithy.api#documentation": "<p>The provider to initiate registration with.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "targetUrl": {
+                    "target": "com.amazonaws.securityagent#TargetUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS URL of a self-managed provider instance. Omit for SaaS providers.</p>"
+                    }
+                },
+                "organizationName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the organization to connect.</p>"
+                    }
+                },
+                "clientId": {
+                    "target": "com.amazonaws.securityagent#ClientId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client ID of the OAuth application registered on your self-managed provider instance.</p>"
+                    }
+                },
+                "clientSecret": {
+                    "target": "com.amazonaws.securityagent#ClientSecret",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client secret of the OAuth application registered on your self-managed provider instance.</p>"
                     }
                 }
             },
@@ -7486,6 +8197,18 @@
                 },
                 "confluenceDocument": {
                     "target": "com.amazonaws.securityagent#ConfluenceDocumentResource"
+                },
+                "azureDevOpsRepository": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsRepositoryResource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Azure DevOps repository resource information.</p>"
+                    }
+                },
+                "jiraProject": {
+                    "target": "com.amazonaws.securityagent#JiraProjectResource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project resource information.</p>"
+                    }
                 }
             },
             "traits": {
@@ -7539,6 +8262,18 @@
                 },
                 "confluenceDocument": {
                     "target": "com.amazonaws.securityagent#ConfluenceDocumentMetadata"
+                },
+                "azureDevOpsRepository": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsRepositoryMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Azure DevOps repository metadata.</p>"
+                    }
+                },
+                "jiraProject": {
+                    "target": "com.amazonaws.securityagent#JiraProjectMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project metadata.</p>"
+                    }
                 }
             },
             "traits": {
@@ -7634,6 +8369,12 @@
                 "targetUrl": {
                     "target": "com.amazonaws.securityagent#TargetUrl"
                 },
+                "siteUrl": {
+                    "target": "com.amazonaws.securityagent#TargetUrl"
+                },
+                "webhookUrl": {
+                    "target": "smithy.api#String"
+                },
                 "privateConnectionName": {
                     "target": "com.amazonaws.securityagent#PrivateConnectionName"
                 }
@@ -7643,6 +8384,9 @@
             },
             "read": {
                 "target": "com.amazonaws.securityagent#GetIntegration"
+            },
+            "update": {
+                "target": "com.amazonaws.securityagent#UpdateIntegration"
             },
             "delete": {
                 "target": "com.amazonaws.securityagent#DeleteIntegration"
@@ -7696,6 +8440,12 @@
                     "target": "com.amazonaws.securityagent#TargetUrl",
                     "traits": {
                         "smithy.api#documentation": "<p>The HTTPS URL of the customer self-hosted instance, such as a GitHub Enterprise Server or self-managed GitLab instance. This value is absent for SaaS integrations.</p>"
+                    }
+                },
+                "webhookUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The payload URL of the integration's webhook, once it has been created. The signing secret is never returned on a read.</p>"
                     }
                 },
                 "privateConnectionName": {
@@ -7761,6 +8511,183 @@
                 "smithy.api#documentation": "<p>The IP address type of a resource gateway.</p>"
             }
         },
+        "com.amazonaws.securityagent#IssueDestination": {
+            "type": "structure",
+            "members": {
+                "integrationId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The integration identifier for the issue-tracker provider.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the project the issues are filed under.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The destination for filing findings as issues in an integrated issue tracker.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraInstallationId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An Atlassian installation identifier for a Jira integration.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraIntegrationInput": {
+            "type": "structure",
+            "members": {
+                "installationId": {
+                    "target": "com.amazonaws.securityagent#JiraInstallationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Atlassian installation identifier, available from the Atlassian administration console.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "code": {
+                    "target": "com.amazonaws.securityagent#AuthCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The OAuth 2.0 authorization code returned from the consent redirect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "state": {
+                    "target": "com.amazonaws.securityagent#CsrfState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The CSRF state token echoed back from the OAuth redirect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "siteUrl": {
+                    "target": "com.amazonaws.securityagent#JiraSiteUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira Cloud site URL, for example https://mysite.atlassian.net.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for creating a Jira integration.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraProjectMetadata": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceName",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "providerResourceId": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceId",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project key, for example PROJ.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project identifier.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the Jira project.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 255
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains metadata about a Jira project that is integrated with the service.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraProjectResource": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ProviderResourceName",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project key, for example PROJ.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira project identifier.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "projectName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the Jira project.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 255
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Represents a Jira project resource used in an integration.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraResourceCapabilities": {
+            "type": "structure",
+            "members": {
+                "createIssue": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to create issues in the integrated jira project.</p>"
+                    }
+                },
+                "commentIssue": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to post comments on issues in the integrated jira project.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Capabilities for an integrated Jira project.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#JiraSiteUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The URL of a Jira Cloud site.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                },
+                "smithy.api#pattern": "^https://[a-zA-Z0-9\\-]+\\.atlassian\\.net$"
+            }
+        },
         "com.amazonaws.securityagent#JobStatus": {
             "type": "enum",
             "members": {
@@ -7783,6 +8710,20 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Pentest job was stopped by the user.</p>",
                         "smithy.api#enumValue": "STOPPED"
+                    }
+                },
+                "PAUSING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job is being paused.</p>",
+                        "smithy.api#enumValue": "PAUSING"
+                    }
+                },
+                "PAUSED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job is paused. A paused job can be resumed from its last saved checkpoint within 7 days of the job's creation.</p>",
+                        "smithy.api#enumValue": "PAUSED"
                     }
                 },
                 "FAILED": {
@@ -7849,6 +8790,56 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityagent#LambdaFunctionArn"
+            }
+        },
+        "com.amazonaws.securityagent#LinkedIssue": {
+            "type": "structure",
+            "members": {
+                "provider": {
+                    "target": "com.amazonaws.securityagent#Provider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issue-tracker provider.</p>"
+                    }
+                },
+                "integrationId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The integration identifier for the issue-tracker provider.</p>"
+                    }
+                },
+                "projectKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The key of the project the issue belongs to.</p>"
+                    }
+                },
+                "issueKey": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issue key.</p>"
+                    }
+                },
+                "issueId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The stable numeric issue identifier.</p>"
+                    }
+                },
+                "issueUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issue URL.</p>"
+                    }
+                },
+                "siteUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Atlassian Cloud site URL.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A reference to an issue created for a finding in a third-party issue tracker.</p>"
             }
         },
         "com.amazonaws.securityagent#ListActorMessages": {
@@ -9901,6 +10892,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The user metadata for the member.</p>"
                     }
+                },
+                "group": {
+                    "target": "com.amazonaws.securityagent#GroupMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The group metadata for the member.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10023,6 +11020,13 @@
                         "smithy.api#documentation": "<p>Human user member.</p>",
                         "smithy.api#enumValue": "USER"
                     }
+                },
+                "GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>IAM Identity Center group member. All members of the group have access to the agent space.</p>",
+                        "smithy.api#enumValue": "GROUP"
+                    }
                 }
             },
             "traits": {
@@ -10037,6 +11041,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Show only user members.</p>",
                         "smithy.api#enumValue": "USER"
+                    }
+                },
+                "GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Show only group members.</p>",
+                        "smithy.api#enumValue": "GROUP"
                     }
                 },
                 "ALL": {
@@ -10252,6 +11263,9 @@
                         "smithy.api#documentation": "<p>The CI/CD pentesting configuration for this pentest. Present when the pentest is set up to run from a CI/CD pipeline.</p>"
                     }
                 },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
+                },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
@@ -10406,6 +11420,12 @@
                         "smithy.api#documentation": "<p>The trust anchors used to validate target endpoint TLS certificates during the pentest job.</p>"
                     }
                 },
+                "clientCertificates": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client certificates for mutual TLS (mTLS) authentication to target hosts during the pentest job.</p>"
+                    }
+                },
                 "codeRemediationStrategy": {
                     "target": "com.amazonaws.securityagent#CodeRemediationStrategy",
                     "traits": {
@@ -10468,6 +11488,15 @@
                 },
                 "cicdConfiguration": {
                     "target": "com.amazonaws.securityagent#CiCdConfiguration"
+                },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job. The version increases each time the job is resumed. This value is absent for jobs created before versions were recorded.</p>"
+                    }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
@@ -10553,6 +11582,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The URL to view this pentest job's findings report in the console.</p>"
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job. The version increases each time the job is resumed. This value is absent for jobs created before versions were recorded.</p>"
                     }
                 }
             },
@@ -10897,6 +11932,18 @@
                     "traits": {
                         "smithy.api#enumValue": "CONFLUENCE"
                     }
+                },
+                "AZURE_DEVOPS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AZURE_DEVOPS"
+                    }
+                },
+                "JIRA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JIRA"
+                    }
                 }
             },
             "traits": {
@@ -10929,6 +11976,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for a Confluence integration.</p>"
                     }
+                },
+                "azureDevOps": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsIntegrationInput",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Azure DevOps-specific input for creating an integration.</p>"
+                    }
+                },
+                "bitbucketDataCenter": {
+                    "target": "com.amazonaws.securityagent#BitbucketDataCenterIntegrationInput",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Bitbucket Data Center-specific input for creating an integration.</p>"
+                    }
+                },
+                "jira": {
+                    "target": "com.amazonaws.securityagent#JiraIntegrationInput",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for a Jira integration.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10952,6 +12017,18 @@
                 },
                 "confluence": {
                     "target": "com.amazonaws.securityagent#ConfluenceResourceCapabilities"
+                },
+                "azureDevOps": {
+                    "target": "com.amazonaws.securityagent#AzureDevOpsResourceCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Azure DevOps-specific resource capabilities.</p>"
+                    }
+                },
+                "jira": {
+                    "target": "com.amazonaws.securityagent#JiraResourceCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Jira-specific resource capabilities.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10983,6 +12060,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "DOCUMENTATION"
+                    }
+                },
+                "ISSUE_TRACKING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ISSUE_TRACKING"
                     }
                 }
             },
@@ -11171,10 +12254,136 @@
                     "traits": {
                         "smithy.api#enumValue": "DOCUMENT"
                     }
+                },
+                "PROJECT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROJECT"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Type of resource.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#ResumePentestJob": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityagent#ResumePentestJobInput"
+            },
+            "output": {
+                "target": "com.amazonaws.securityagent#ResumePentestJobOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Resumes a stopped or paused pentest job from its last saved checkpoint. The job keeps its pentest job identifier and continues as a new version, keeping the findings and progress from earlier runs. You can resume a job within 7 days of when it was created.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/ResumePentestJob"
+                }
+            }
+        },
+        "com.amazonaws.securityagent#ResumePentestJobInput": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the agent space.</p>"
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the pentest job to resume.</p>"
+                    }
+                },
+                "actors": {
+                    "target": "com.amazonaws.securityagent#ActorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The actors to use for the resumed job. When specified, replaces the actors the job used before it stopped.</p>"
+                    }
+                },
+                "networkTrafficConfig": {
+                    "target": "com.amazonaws.securityagent#NetworkTrafficConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network traffic configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>"
+                    }
+                },
+                "vpcConfig": {
+                    "target": "com.amazonaws.securityagent#VpcConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The VPC configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>"
+                    }
+                },
+                "maxTaskHours": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of task hours for the resumed job. To resume a job that stopped because it reached its task hours limit, specify a higher value.</p>"
+                    }
+                },
+                "copyConfigFromPentest": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to copy the current actors, network traffic configuration, VPC configuration, and maximum task hours from the pentest to the resumed job. The job's scope, such as its target endpoints, is never changed. Values you specify in this request take precedence over copied values.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Input for resuming a stopped or paused pentest job.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityagent#ResumePentestJobOutput": {
+            "type": "structure",
+            "members": {
+                "title": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The title of the pentest job.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.securityagent#JobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the pentest job.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the pentest job was created, in UTC format.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the pentest job was last updated, in UTC format.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "pentestId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the pentest.</p>"
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the resumed pentest job.</p>"
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job that the resume started. The version increases each time the job is resumed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Output for the ResumePentestJob operation.</p>",
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.securityagent#RiskLevel": {
@@ -11606,6 +12815,12 @@
                     "target": "com.amazonaws.securityagent#BatchDeleteThreatModels"
                 },
                 {
+                    "target": "com.amazonaws.securityagent#BatchDisassociateFindingIssue"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#BatchExportFindings"
+                },
+                {
                     "target": "com.amazonaws.securityagent#BatchGetArtifactMetadata"
                 },
                 {
@@ -11730,6 +12945,9 @@
                 },
                 {
                     "target": "com.amazonaws.securityagent#ListThreats"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ResumePentestJob"
                 },
                 {
                     "target": "com.amazonaws.securityagent#StartCodeRemediation"
@@ -13277,6 +14495,12 @@
                         "smithy.api#documentation": "<p>The unique identifier of the pentest job to stop.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "pause": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to pause the job instead of stopping it. A paused job moves to <code>PAUSING</code> and then to <code>PAUSED</code>, and you can resume it later with <code>ResumePentestJob</code>. You can pause only a job that is <code>IN_PROGRESS</code>. The default is false.</p>"
+                    }
                 }
             },
             "traits": {
@@ -13934,6 +15158,43 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityagent#TaskSummary"
+            }
+        },
+        "com.amazonaws.securityagent#TestScope": {
+            "type": "structure",
+            "members": {
+                "type": {
+                    "target": "com.amazonaws.securityagent#TestScopeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of application under test.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The category of application a pentest targets.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TestScopeType": {
+            "type": "enum",
+            "members": {
+                "WEB_APP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A traditional web application.</p>",
+                        "smithy.api#enumValue": "WEB_APP"
+                    }
+                },
+                "GENERATIVE_AI_APP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A generative AI application.</p>",
+                        "smithy.api#enumValue": "GENERATIVE_AI_APP"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The category of application a pentest targets.</p>"
             }
         },
         "com.amazonaws.securityagent#Threat": {
@@ -14832,6 +16093,191 @@
                 "smithy.api#httpError": 429
             }
         },
+        "com.amazonaws.securityagent#TriggerEvent": {
+            "type": "enum",
+            "members": {
+                "PULL_REQUEST_READY_FOR_REVIEW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A pull request that isn't a draft is opened, updated, or marked ready for review.</p>",
+                        "smithy.api#enumValue": "PULL_REQUEST_READY_FOR_REVIEW"
+                    }
+                },
+                "PULL_REQUEST_DRAFT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A draft pull request is opened or updated.</p>",
+                        "smithy.api#enumValue": "PULL_REQUEST_DRAFT"
+                    }
+                },
+                "PULL_REQUEST_LABEL_ADDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A label is added to a pull request. A filter group that selects this event must include a <code>LABEL</code> filter with the <code>INCLUDE</code> match mode, and a review starts only when the added label matches it.</p>",
+                        "smithy.api#enumValue": "PULL_REQUEST_LABEL_ADDED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A pull request event that can start an automatic code review. For GitLab repositories, pull request refers to a merge request.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerEventList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#TriggerEvent"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of pull request events that start an automatic code review.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilter": {
+            "type": "structure",
+            "members": {
+                "type": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pull request value to match.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "patterns": {
+                    "target": "com.amazonaws.securityagent#TriggerRegexPatternList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The regular expressions to match against the value.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "matchMode": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterMatchMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the value must match the patterns. The default is <code>INCLUDE</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A condition on a pull request value.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilterGroup": {
+            "type": "structure",
+            "members": {
+                "events": {
+                    "target": "com.amazonaws.securityagent#TriggerEventList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Passes when the pull request event is one of the listed events. If you omit this, the group matches <code>PULL_REQUEST_READY_FOR_REVIEW</code> and <code>PULL_REQUEST_DRAFT</code> events only.</p>"
+                    }
+                },
+                "filters": {
+                    "target": "com.amazonaws.securityagent#TriggerFilterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Passes when every filter passes. If you omit this, the group matches its events on any target branch and with any labels.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A set of conditions that start an automatic code review when they all pass. A filter group must include <code>events</code>, <code>filters</code>, or both.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilterGroups": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#TriggerFilterGroup"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of filter groups. An automatic code review starts when any group matches. The filters across all groups can contain at most 100 patterns in total.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilterList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#TriggerFilter"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of filters that must all pass.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilterMatchMode": {
+            "type": "enum",
+            "members": {
+                "INCLUDE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter passes when a value fully matches at least one pattern.</p>",
+                        "smithy.api#enumValue": "INCLUDE"
+                    }
+                },
+                "EXCLUDE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter passes when no value fully matches any pattern.</p>",
+                        "smithy.api#enumValue": "EXCLUDE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Whether a filter's value must match its patterns.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerFilterType": {
+            "type": "enum",
+            "members": {
+                "TARGET_BRANCH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the pull request's target branch, for example <code>main</code>.</p>",
+                        "smithy.api#enumValue": "TARGET_BRANCH"
+                    }
+                },
+                "LABEL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The labels on the pull request.</p>",
+                        "smithy.api#enumValue": "LABEL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A pull request value that a filter matches.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerRegexPattern": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A regular expression in RE2 syntax that must match the entire value, for example <code>main</code> or <code>release/.*</code>.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[^\\x00-\\x1F\\x7F-\\x9F]+$"
+            }
+        },
+        "com.amazonaws.securityagent#TriggerRegexPatternList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#TriggerRegexPattern"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of regular expressions.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
         "com.amazonaws.securityagent#TrustedCaCertificate": {
             "type": "structure",
             "members": {
@@ -15450,6 +16896,96 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.securityagent#UpdateIntegration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityagent#UpdateIntegrationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.securityagent#UpdateIntegrationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.securityagent#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an integration's webhook, or rotates the HMAC signing secret of an existing one. The secret is returned only once, in this response, and cannot be retrieved again.</p>",
+                "smithy.api#http": {
+                    "code": 200,
+                    "method": "POST",
+                    "uri": "/UpdateIntegration"
+                }
+            }
+        },
+        "com.amazonaws.securityagent#UpdateIntegrationInput": {
+            "type": "structure",
+            "members": {
+                "integrationId": {
+                    "target": "com.amazonaws.securityagent#IntegrationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the integration whose webhook you want to create or rotate.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "webhookAction": {
+                    "target": "com.amazonaws.securityagent#WebhookAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The action to perform on the integration's webhook.</p>",
+                        "smithy.api#notProperty": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Input for creating or rotating an integration's webhook.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityagent#UpdateIntegrationOutput": {
+            "type": "structure",
+            "members": {
+                "integrationId": {
+                    "target": "com.amazonaws.securityagent#IntegrationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the integration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "webhookUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The payload URL to configure on your provider instance. Returned when a webhook is created; unchanged by a rotate.</p>"
+                    }
+                },
+                "secret": {
+                    "target": "com.amazonaws.securityagent#WebhookSecret",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HMAC signing secret for the webhook. Returned only once, in this response; it is never returned again.</p>",
+                        "smithy.api#notProperty": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Output for the UpdateIntegration operation.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityagent#UpdatePentest": {
             "type": "operation",
             "input": {
@@ -15531,6 +17067,12 @@
                         "smithy.api#documentation": "<p>The updated code remediation strategy for the pentest.</p>"
                     }
                 },
+                "cleanUpStrategy": {
+                    "target": "com.amazonaws.securityagent#CleanUpStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated strategy for cleaning up resources after pentest job completion.</p>"
+                    }
+                },
                 "disableManagedSkills": {
                     "target": "com.amazonaws.securityagent#SkillTypeList",
                     "traits": {
@@ -15560,6 +17102,9 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The updated CI/CD pentesting configuration to apply to the pentest.</p>"
                     }
+                },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
                 }
             },
             "traits": {
@@ -15643,6 +17188,9 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The CI/CD pentesting configuration applied to the pentest.</p>"
                     }
+                },
+                "testScope": {
+                    "target": "com.amazonaws.securityagent#TestScope"
                 }
             },
             "traits": {
@@ -16830,6 +18378,35 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.securityagent#VpcConfig"
+            }
+        },
+        "com.amazonaws.securityagent#WebhookAction": {
+            "type": "enum",
+            "members": {
+                "CREATE_IF_ABSENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Create the webhook if one does not already exist. Returns the payload URL and the signing secret.</p>",
+                        "smithy.api#enumValue": "CREATE_IF_ABSENT"
+                    }
+                },
+                "ROTATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Generate a new signing secret for the existing webhook, keeping the same payload URL. Returns the new secret.</p>",
+                        "smithy.api#enumValue": "ROTATE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The action to perform on an integration's webhook.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#WebhookSecret": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An HMAC signing secret for a provider webhook.</p>",
+                "smithy.api#sensitive": {}
             }
         }
     }

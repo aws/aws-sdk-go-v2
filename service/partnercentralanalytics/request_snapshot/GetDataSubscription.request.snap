@@ -1,0 +1,5 @@
+POST /GetDataSubscription
+
+Content-Type: application/json
+
+{"catalog":"__Catalog__","dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__"}

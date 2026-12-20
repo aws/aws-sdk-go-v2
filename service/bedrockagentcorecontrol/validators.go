@@ -1230,6 +1230,26 @@ func (m *validateOpDeleteWorkloadIdentity) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetAgentInsightStore struct {
+}
+
+func (*validateOpGetAgentInsightStore) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgentInsightStore) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgentInsightStoreInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgentInsightStoreInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetAgentRuntimeEndpoint struct {
 }
 
@@ -2310,6 +2330,26 @@ func (m *validateOpPutResourcePolicy) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpResetTokenVaultKeyMaterial struct {
+}
+
+func (*validateOpResetTokenVaultKeyMaterial) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpResetTokenVaultKeyMaterial) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ResetTokenVaultKeyMaterialInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpResetTokenVaultKeyMaterialInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRotatePaymentConnectorCredentials struct {
 }
 
@@ -2445,6 +2485,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUntagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateAgentInsightStore struct {
+}
+
+func (*validateOpUpdateAgentInsightStore) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAgentInsightStore) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAgentInsightStoreInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAgentInsightStoreInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3234,6 +3294,10 @@ func addOpDeleteWorkloadIdentityValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpDeleteWorkloadIdentity{}, middleware.After)
 }
 
+func addOpGetAgentInsightStoreValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgentInsightStore{}, middleware.After)
+}
+
 func addOpGetAgentRuntimeEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetAgentRuntimeEndpoint{}, middleware.After)
 }
@@ -3450,6 +3514,10 @@ func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutResourcePolicy{}, middleware.After)
 }
 
+func addOpResetTokenVaultKeyMaterialValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpResetTokenVaultKeyMaterial{}, middleware.After)
+}
+
 func addOpRotatePaymentConnectorCredentialsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRotatePaymentConnectorCredentials{}, middleware.After)
 }
@@ -3476,6 +3544,10 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateAgentInsightStoreValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAgentInsightStore{}, middleware.After)
 }
 
 func addOpUpdateAgentRuntimeEndpointValidationMiddleware(stack *middleware.Stack) error {
@@ -3627,6 +3699,21 @@ func validateActions(v []types.Action) error {
 	}
 }
 
+func validateAgentInsightStoreEncryptionConfiguration(v *types.AgentInsightStoreEncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentInsightStoreEncryptionConfiguration"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAgentRuntimeArtifact(v types.AgentRuntimeArtifact) error {
 	if v == nil {
 		return nil
@@ -3651,6 +3738,42 @@ func validateAgentRuntimeArtifact(v types.AgentRuntimeArtifact) error {
 	}
 }
 
+func validateAllowedPort(v types.AllowedPort) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AllowedPort"}
+	switch uv := v.(type) {
+	case *types.AllowedPortMemberPortRange:
+		if err := validatePortRange(&uv.Value); err != nil {
+			invalidParams.AddNested("[portRange]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAllowedPorts(v []types.AllowedPort) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AllowedPorts"}
+	for i := range v {
+		if err := validateAllowedPort(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAllowedWorkloadConfiguration(v *types.AllowedWorkloadConfiguration) error {
 	if v == nil {
 		return nil
@@ -3660,6 +3783,35 @@ func validateAllowedWorkloadConfiguration(v *types.AllowedWorkloadConfiguration)
 		if err := validateHostingEnvironmentListType(v.HostingEnvironments); err != nil {
 			invalidParams.AddNested("HostingEnvironments", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAmazonPayConfigurationInput(v *types.AmazonPayConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AmazonPayConfigurationInput"}
+	if v.MerchantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MerchantId"))
+	}
+	if v.StoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StoreId"))
+	}
+	if v.AuthorizationTokenConfig != nil {
+		if err := validateSecretReference(v.AuthorizationTokenConfig); err != nil {
+			invalidParams.AddNested("AuthorizationTokenConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Environment) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Environment"))
+	}
+	if len(v.AmazonPayRegion) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("AmazonPayRegion"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3847,6 +3999,21 @@ func validateAuthorizingClaimMatchValueType(v *types.AuthorizingClaimMatchValueT
 	}
 }
 
+func validateAwsBillingConnectorConfiguration(v *types.AwsBillingConnectorConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AwsBillingConnectorConfiguration"}
+	if v.IamRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IamRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateBatchPutLimitEntries(v []types.BatchPutLimitEntry) error {
 	if v == nil {
 		return nil
@@ -3969,6 +4136,23 @@ func validateBrowserSigningConfigInput(v *types.BrowserSigningConfigInput) error
 	}
 }
 
+func validateBuildLifecycleHooks(v *types.BuildLifecycleHooks) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BuildLifecycleHooks"}
+	if v.Warmup != nil {
+		if err := validateLifecycleHook(v.Warmup); err != nil {
+			invalidParams.AddNested("Warmup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCapacityProviderConfiguration(v *types.CapacityProviderConfiguration) error {
 	if v == nil {
 		return nil
@@ -4062,6 +4246,47 @@ func validateCertificate(v *types.Certificate) error {
 	} else if v.Location != nil {
 		if err := validateCertificateLocation(v.Location); err != nil {
 			invalidParams.AddNested("Location", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCertificateConfiguration(v types.CertificateConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CertificateConfiguration"}
+	switch uv := v.(type) {
+	case *types.CertificateConfigurationMemberS3:
+		if err := validateS3CertificateConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[s3]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CertificateConfigurationMemberSecretsManager:
+		if err := validateSecretsManagerCertificateConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[secretsManager]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCertificateConfigurationList(v []types.CertificateConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CertificateConfigurationList"}
+	for i := range v {
+		if err := validateCertificateConfiguration(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -4318,6 +4543,11 @@ func validateCondition(v types.Condition) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "Condition"}
 	switch uv := v.(type) {
+	case *types.ConditionMemberMatchModels:
+		if err := validateMatchModels(&uv.Value); err != nil {
+			invalidParams.AddNested("[matchModels]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ConditionMemberMatchPaths:
 		if err := validateMatchPaths(&uv.Value); err != nil {
 			invalidParams.AddNested("[matchPaths]", err.(smithy.InvalidParamsError))
@@ -4603,6 +4833,75 @@ func validateContentConfigurationList(v []types.ContentConfiguration) error {
 	}
 }
 
+func validateCpuConfiguration(v *types.CpuConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CpuConfiguration"}
+	if len(v.Architecture) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Architecture"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCpuConfigurations(v []types.CpuConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CpuConfigurations"}
+	for i := range v {
+		if err := validateCpuConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCreatePolicyInformationProviderConfiguration(v *types.CreatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyInformationProviderConfiguration"}
+	if v.CredentialProvider == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CredentialProvider"))
+	} else if v.CredentialProvider != nil {
+		if err := validatePolicyInformationProviderCredentialProvider(v.CredentialProvider); err != nil {
+			invalidParams.AddNested("CredentialProvider", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCreatePolicyInformationProviderConfigurations(v map[string]types.CreatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyInformationProviderConfigurations"}
+	for key := range v {
+		value := v[key]
+		if err := validateCreatePolicyInformationProviderConfiguration(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCredentialProvider(v types.CredentialProvider) error {
 	if v == nil {
 		return nil
@@ -4694,9 +4993,29 @@ func validateCredentialsProviderConfiguration(v types.CredentialsProviderConfigu
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CredentialsProviderConfiguration"}
 	switch uv := v.(type) {
+	case *types.CredentialsProviderConfigurationMemberAmazonPay:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[amazonPay]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CredentialsProviderConfigurationMemberAwsBilling:
+		if err := validateAwsBillingConnectorConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[awsBilling]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.CredentialsProviderConfigurationMemberCoinbaseCDP:
 		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[coinbaseCDP]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CredentialsProviderConfigurationMemberPayPal:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[payPal]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CredentialsProviderConfigurationMemberStripe:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[stripe]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.CredentialsProviderConfigurationMemberStripePrivy:
@@ -4896,6 +5215,11 @@ func validateCustomJWTAuthorizerConfiguration(v *types.CustomJWTAuthorizerConfig
 			invalidParams.AddNested("PrivateEndpointOverrides", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.CertificateConfigurations != nil {
+		if err := validateCertificateConfigurationList(v.CertificateConfigurations); err != nil {
+			invalidParams.AddNested("CertificateConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.AllowedWorkloadConfiguration != nil {
 		if err := validateAllowedWorkloadConfiguration(v.AllowedWorkloadConfiguration); err != nil {
 			invalidParams.AddNested("AllowedWorkloadConfiguration", err.(smithy.InvalidParamsError))
@@ -4955,6 +5279,11 @@ func validateCustomOauth2ProviderConfigInput(v *types.CustomOauth2ProviderConfig
 			invalidParams.AddNested("OnBehalfOfTokenExchangeConfig", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.TokenRefreshConfig != nil {
+		if err := validateTokenRefreshConfigType(v.TokenRefreshConfig); err != nil {
+			invalidParams.AddNested("TokenRefreshConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.PrivateKeyJwtConfig != nil {
 		if err := validatePrivateKeyJwtConfig(v.PrivateKeyJwtConfig); err != nil {
 			invalidParams.AddNested("PrivateKeyJwtConfig", err.(smithy.InvalidParamsError))
@@ -4968,6 +5297,11 @@ func validateCustomOauth2ProviderConfigInput(v *types.CustomOauth2ProviderConfig
 	if v.PrivateEndpointOverrides != nil {
 		if err := validatePrivateEndpointOverrides(v.PrivateEndpointOverrides); err != nil {
 			invalidParams.AddNested("PrivateEndpointOverrides", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CertificateConfigurations != nil {
+		if err := validateCertificateConfigurationList(v.CertificateConfigurations); err != nil {
+			invalidParams.AddNested("CertificateConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -5085,6 +5419,45 @@ func validateDerivedEvaluatorConfig(v *types.DerivedEvaluatorConfig) error {
 		if err := validateEvaluatorModelConfig(v.ModelConfig); err != nil {
 			invalidParams.AddNested("ModelConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDimensionRatingScale(v types.DimensionRatingScale) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DimensionRatingScale"}
+	switch uv := v.(type) {
+	case *types.DimensionRatingScaleMemberCategorical:
+		if err := validateCategoricalScaleDefinitions(uv.Value); err != nil {
+			invalidParams.AddNested("[categorical]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.DimensionRatingScaleMemberNumerical:
+		if err := validateNumericalScaleDefinitions(uv.Value); err != nil {
+			invalidParams.AddNested("[numerical]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDomainOverride(v *types.DomainOverride) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DomainOverride"}
+	if v.DefaultDomain == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DefaultDomain"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5309,6 +5682,48 @@ func validateEpisodicReflectionConfigurationInput(v *types.EpisodicReflectionCon
 	}
 }
 
+func validateEvaluationDimension(v *types.EvaluationDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluationDimension"}
+	if v.DimensionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DimensionName"))
+	}
+	if v.DimensionInstruction == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DimensionInstruction"))
+	}
+	if v.DimensionRatingScale == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DimensionRatingScale"))
+	} else if v.DimensionRatingScale != nil {
+		if err := validateDimensionRatingScale(v.DimensionRatingScale); err != nil {
+			invalidParams.AddNested("DimensionRatingScale", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvaluationDimensions(v []types.EvaluationDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluationDimensions"}
+	for i := range v {
+		if err := validateEvaluationDimension(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEvaluatorConfig(v types.EvaluatorConfig) error {
 	if v == nil {
 		return nil
@@ -5381,6 +5796,40 @@ func validateExtractionConfig(v types.ExtractionConfig) error {
 	}
 }
 
+func validateFallback(v *types.Fallback) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Fallback"}
+	if v.TargetFallback == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetFallback"))
+	} else if v.TargetFallback != nil {
+		if err := validateTargetFallbacks(v.TargetFallback); err != nil {
+			invalidParams.AddNested("TargetFallback", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFallbackTarget(v *types.FallbackTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FallbackTarget"}
+	if v.TargetName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateFilesystemConfiguration(v types.FilesystemConfiguration) error {
 	if v == nil {
 		return nil
@@ -5395,6 +5844,11 @@ func validateFilesystemConfiguration(v types.FilesystemConfiguration) error {
 	case *types.FilesystemConfigurationMemberEfsAccessPoint:
 		if err := validateEfsAccessPointConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[efsAccessPoint]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.FilesystemConfigurationMemberS3BucketMount:
+		if err := validateS3BucketMountConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[s3BucketMount]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.FilesystemConfigurationMemberS3FilesAccessPoint:
@@ -6079,6 +6533,30 @@ func validateHarnessRemoteMcpConfig(v *types.HarnessRemoteMcpConfig) error {
 	if v.Url == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Url"))
 	}
+	if v.OutboundAuth != nil {
+		if err := validateHarnessRemoteMcpOutboundAuth(v.OutboundAuth); err != nil {
+			invalidParams.AddNested("OutboundAuth", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHarnessRemoteMcpOutboundAuth(v types.HarnessRemoteMcpOutboundAuth) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HarnessRemoteMcpOutboundAuth"}
+	switch uv := v.(type) {
+	case *types.HarnessRemoteMcpOutboundAuthMemberAwsIam:
+		if err := validateIamCredentialProvider(&uv.Value); err != nil {
+			invalidParams.AddNested("[awsIam]", err.(smithy.InvalidParamsError))
+		}
+
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -6331,6 +6809,21 @@ func validateHttpConnectorTargetConfiguration(v *types.HttpConnectorTargetConfig
 		if err := validateHttpConnectorSource(v.Source); err != nil {
 			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHttpPostLifecycleHookAction(v *types.HttpPostLifecycleHookAction) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HttpPostLifecycleHookAction"}
+	if v.Path == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Path"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6862,6 +7355,44 @@ func validateLicenseSpecificationList(v []types.LicenseSpecification) error {
 	}
 }
 
+func validateLifecycleHook(v *types.LifecycleHook) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LifecycleHook"}
+	if v.Action == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	} else if v.Action != nil {
+		if err := validateLifecycleHookAction(v.Action); err != nil {
+			invalidParams.AddNested("Action", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLifecycleHookAction(v types.LifecycleHookAction) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LifecycleHookAction"}
+	switch uv := v.(type) {
+	case *types.LifecycleHookActionMemberHttpPost:
+		if err := validateHttpPostLifecycleHookAction(&uv.Value); err != nil {
+			invalidParams.AddNested("[httpPost]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateLimitEntries(v []types.LimitEntry) error {
 	if v == nil {
 		return nil
@@ -6991,6 +7522,57 @@ func validateManagedVpcResource(v *types.ManagedVpcResource) error {
 	}
 	if len(v.EndpointIpAddressType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("EndpointIpAddressType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMatchModelEntries(v []types.MatchModelEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MatchModelEntries"}
+	for i := range v {
+		if err := validateMatchModelEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMatchModelEntry(v *types.MatchModelEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MatchModelEntry"}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMatchModels(v *types.MatchModels) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MatchModels"}
+	if v.AnyOf == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AnyOf"))
+	} else if v.AnyOf != nil {
+		if err := validateMatchModelEntries(v.AnyOf); err != nil {
+			invalidParams.AddNested("AnyOf", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -7667,6 +8249,21 @@ func validateOAuthCredentialProvider(v *types.OAuthCredentialProvider) error {
 	}
 }
 
+func validateOnBehalfOfAuthenticationConfig(v *types.OnBehalfOfAuthenticationConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OnBehalfOfAuthenticationConfig"}
+	if len(v.ClientAuthenticationMethod) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientAuthenticationMethod"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOnBehalfOfTokenExchangeConfigType(v *types.OnBehalfOfTokenExchangeConfigType) error {
 	if v == nil {
 		return nil
@@ -7678,6 +8275,11 @@ func validateOnBehalfOfTokenExchangeConfigType(v *types.OnBehalfOfTokenExchangeC
 	if v.TokenExchangeGrantTypeConfig != nil {
 		if err := validateTokenExchangeGrantTypeConfigType(v.TokenExchangeGrantTypeConfig); err != nil {
 			invalidParams.AddNested("TokenExchangeGrantTypeConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.OnBehalfOfAuthenticationConfig != nil {
+		if err := validateOnBehalfOfAuthenticationConfig(v.OnBehalfOfAuthenticationConfig); err != nil {
+			invalidParams.AddNested("OnBehalfOfAuthenticationConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -7766,9 +8368,24 @@ func validatePaymentProviderConfigurationInput(v types.PaymentProviderConfigurat
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "PaymentProviderConfigurationInput"}
 	switch uv := v.(type) {
+	case *types.PaymentProviderConfigurationInputMemberAmazonPayConfiguration:
+		if err := validateAmazonPayConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[amazonPayConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration:
 		if err := validateCoinbaseCdpConfigurationInput(&uv.Value); err != nil {
 			invalidParams.AddNested("[coinbaseCdpConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.PaymentProviderConfigurationInputMemberPayPalConfiguration:
+		if err := validatePayPalConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[payPalConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.PaymentProviderConfigurationInputMemberStripeConfiguration:
+		if err := validateStripeConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[stripeConfiguration]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.PaymentProviderConfigurationInputMemberStripePrivyConfiguration:
@@ -7776,6 +8393,29 @@ func validatePaymentProviderConfigurationInput(v types.PaymentProviderConfigurat
 			invalidParams.AddNested("[stripePrivyConfiguration]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePayPalConfigurationInput(v *types.PayPalConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PayPalConfigurationInput"}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.ClientSecretConfig != nil {
+		if err := validateSecretReference(v.ClientSecretConfig); err != nil {
+			invalidParams.AddNested("ClientSecretConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Environment) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Environment"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -7846,6 +8486,40 @@ func validatePolicyGenerationDetails(v *types.PolicyGenerationDetails) error {
 	}
 }
 
+func validatePolicyInformationProviderApiKeyCredentialProvider(v *types.PolicyInformationProviderApiKeyCredentialProvider) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyInformationProviderApiKeyCredentialProvider"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePolicyInformationProviderCredentialProvider(v types.PolicyInformationProviderCredentialProvider) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyInformationProviderCredentialProvider"}
+	switch uv := v.(type) {
+	case *types.PolicyInformationProviderCredentialProviderMemberApiKey:
+		if err := validatePolicyInformationProviderApiKeyCredentialProvider(&uv.Value); err != nil {
+			invalidParams.AddNested("[apiKey]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePolicyStatement(v *types.PolicyStatement) error {
 	if v == nil {
 		return nil
@@ -7853,6 +8527,24 @@ func validatePolicyStatement(v *types.PolicyStatement) error {
 	invalidParams := smithy.InvalidParamsError{Context: "PolicyStatement"}
 	if v.Statement == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Statement"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePortRange(v *types.PortRange) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PortRange"}
+	if v.From == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("From"))
+	}
+	if v.To == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("To"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8016,6 +8708,11 @@ func validateRatingScale(v types.RatingScale) error {
 			invalidParams.AddNested("[categorical]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.RatingScaleMemberMultiDimensional:
+		if err := validateEvaluationDimensions(uv.Value); err != nil {
+			invalidParams.AddNested("[multiDimensional]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.RatingScaleMemberNumerical:
 		if err := validateNumericalScaleDefinitions(uv.Value); err != nil {
 			invalidParams.AddNested("[numerical]", err.(smithy.InvalidParamsError))
@@ -8119,6 +8816,38 @@ func validateRegistryRecordOAuthCredentialProvider(v *types.RegistryRecordOAuthC
 	}
 }
 
+func validateResourceConfiguration(v *types.ResourceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResourceConfiguration"}
+	if v.MinimumMemoryInMiB == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MinimumMemoryInMiB"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateResourceConfigurations(v []types.ResourceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResourceConfigurations"}
+	for i := range v {
+		if err := validateResourceConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateResourceLocation(v types.ResourceLocation) error {
 	if v == nil {
 		return nil
@@ -8191,6 +8920,23 @@ func validateRule(v *types.Rule) error {
 	}
 }
 
+func validateRuntimeHooksConfiguration(v *types.RuntimeHooksConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RuntimeHooksConfiguration"}
+	if v.Build != nil {
+		if err := validateBuildLifecycleHooks(v.Build); err != nil {
+			invalidParams.AddNested("Build", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRuntimeMetadataConfiguration(v *types.RuntimeMetadataConfiguration) error {
 	if v == nil {
 		return nil
@@ -8218,6 +8964,39 @@ func validateRuntimeTargetConfiguration(v *types.RuntimeTargetConfiguration) err
 		if err := validateHttpApiSchemaConfiguration(v.Schema); err != nil {
 			invalidParams.AddNested("Schema", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3BucketMountConfiguration(v *types.S3BucketMountConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3BucketMountConfiguration"}
+	if v.Bucket == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Bucket"))
+	}
+	if v.MountPath == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MountPath"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateS3CertificateConfiguration(v *types.S3CertificateConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3CertificateConfiguration"}
+	if v.Uri == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Uri"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8386,6 +9165,21 @@ func validateSecretReference(v *types.SecretReference) error {
 	}
 	if v.JsonKey == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("JsonKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSecretsManagerCertificateConfiguration(v *types.SecretsManagerCertificateConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SecretsManagerCertificateConfiguration"}
+	if v.SecretArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecretArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8582,6 +9376,11 @@ func validateStaticRoute(v *types.StaticRoute) error {
 	if v.TargetName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TargetName"))
 	}
+	if v.Fallback != nil {
+		if err := validateFallback(v.Fallback); err != nil {
+			invalidParams.AddNested("Fallback", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -8666,6 +9465,23 @@ func validateStringValidation(v *types.StringValidation) error {
 	invalidParams := smithy.InvalidParamsError{Context: "StringValidation"}
 	if v.AllowedValues == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AllowedValues"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStripeConfigurationInput(v *types.StripeConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StripeConfigurationInput"}
+	if v.RestrictedKeyConfig != nil {
+		if err := validateSecretReference(v.RestrictedKeyConfig); err != nil {
+			invalidParams.AddNested("RestrictedKeyConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8803,6 +9619,23 @@ func validateTargetConfiguration(v types.TargetConfiguration) error {
 	}
 }
 
+func validateTargetFallbacks(v []types.FallbackTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TargetFallbacks"}
+	for i := range v {
+		if err := validateFallbackTarget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTargetTrafficSplitEntries(v []types.TargetTrafficSplitEntry) error {
 	if v == nil {
 		return nil
@@ -8825,14 +9658,19 @@ func validateTargetTrafficSplitEntry(v *types.TargetTrafficSplitEntry) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "TargetTrafficSplitEntry"}
+	if v.TargetName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetName"))
+	}
+	if v.Fallback != nil {
+		if err := validateFallback(v.Fallback); err != nil {
+			invalidParams.AddNested("Fallback", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if v.Weight == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Weight"))
-	}
-	if v.TargetName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("TargetName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8848,6 +9686,21 @@ func validateTokenExchangeGrantTypeConfigType(v *types.TokenExchangeGrantTypeCon
 	invalidParams := smithy.InvalidParamsError{Context: "TokenExchangeGrantTypeConfigType"}
 	if len(v.ActorTokenContent) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("ActorTokenContent"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTokenRefreshConfigType(v *types.TokenRefreshConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TokenRefreshConfigType"}
+	if v.RefreshBeforeExpirySeconds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RefreshBeforeExpirySeconds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -9056,6 +9909,23 @@ func validateUpdatedHarnessMemoryConfiguration(v *types.UpdatedHarnessMemoryConf
 	}
 }
 
+func validateUpdatedPolicyInformationProviderConfiguration(v *types.UpdatedPolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedPolicyInformationProviderConfiguration"}
+	if v.ProviderConfiguration != nil {
+		if err := validateUpdatePolicyInformationProviderConfiguration(v.ProviderConfiguration); err != nil {
+			invalidParams.AddNested("ProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateUpdatedSynchronizationConfiguration(v *types.UpdatedSynchronizationConfiguration) error {
 	if v == nil {
 		return nil
@@ -9064,6 +9934,41 @@ func validateUpdatedSynchronizationConfiguration(v *types.UpdatedSynchronization
 	if v.OptionalValue != nil {
 		if err := validateSynchronizationConfiguration(v.OptionalValue); err != nil {
 			invalidParams.AddNested("OptionalValue", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatePolicyInformationProviderConfiguration(v *types.UpdatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyInformationProviderConfiguration"}
+	if v.CredentialProvider != nil {
+		if err := validatePolicyInformationProviderCredentialProvider(v.CredentialProvider); err != nil {
+			invalidParams.AddNested("CredentialProvider", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatePolicyInformationProviderConfigurations(v map[string]types.UpdatedPolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyInformationProviderConfigurations"}
+	for key := range v {
+		value := v[key]
+		if err := validateUpdatedPolicyInformationProviderConfiguration(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9390,6 +10295,11 @@ func validateOpCreateAgentRuntimeInput(v *CreateAgentRuntimeInput) error {
 			invalidParams.AddNested("ProtocolConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.HooksConfiguration != nil {
+		if err := validateRuntimeHooksConfiguration(v.HooksConfiguration); err != nil {
+			invalidParams.AddNested("HooksConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.FilesystemConfigurations != nil {
 		if err := validateFilesystemConfigurations(v.FilesystemConfigurations); err != nil {
 			invalidParams.AddNested("FilesystemConfigurations", err.(smithy.InvalidParamsError))
@@ -9398,6 +10308,21 @@ func validateOpCreateAgentRuntimeInput(v *CreateAgentRuntimeInput) error {
 	if v.CapacityProviderConfiguration != nil {
 		if err := validateCapacityProviderConfiguration(v.CapacityProviderConfiguration); err != nil {
 			invalidParams.AddNested("CapacityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CpuConfigurations != nil {
+		if err := validateCpuConfigurations(v.CpuConfigurations); err != nil {
+			invalidParams.AddNested("CpuConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AllowedPorts != nil {
+		if err := validateAllowedPorts(v.AllowedPorts); err != nil {
+			invalidParams.AddNested("AllowedPorts", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ResourceConfigurations != nil {
+		if err := validateResourceConfigurations(v.ResourceConfigurations); err != nil {
+			invalidParams.AddNested("ResourceConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9617,15 +10542,10 @@ func validateOpCreateDatasetInput(v *CreateDatasetInput) error {
 	if v.DatasetName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DatasetName"))
 	}
-	if v.Source == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Source"))
-	} else if v.Source != nil {
+	if v.Source != nil {
 		if err := validateDataSourceType(v.Source); err != nil {
 			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
 		}
-	}
-	if len(v.SchemaType) == 0 {
-		invalidParams.Add(smithy.NewErrParamRequired("SchemaType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -9701,6 +10621,11 @@ func validateOpCreateGatewayInput(v *CreateGatewayInput) error {
 	if v.PolicyEngineConfiguration != nil {
 		if err := validateGatewayPolicyEngineConfiguration(v.PolicyEngineConfiguration); err != nil {
 			invalidParams.AddNested("PolicyEngineConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DomainOverride != nil {
+		if err := validateDomainOverride(v.DomainOverride); err != nil {
+			invalidParams.AddNested("DomainOverride", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9788,6 +10713,11 @@ func validateOpCreateGatewayTargetInput(v *CreateGatewayTargetInput) error {
 	if v.PrivateEndpoint != nil {
 		if err := validatePrivateEndpoint(v.PrivateEndpoint); err != nil {
 			invalidParams.AddNested("PrivateEndpoint", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CertificateConfigurations != nil {
+		if err := validateCertificateConfigurationList(v.CertificateConfigurations); err != nil {
+			invalidParams.AddNested("CertificateConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -10005,9 +10935,7 @@ func validateOpCreatePaymentConnectorInput(v *CreatePaymentConnectorInput) error
 	if len(v.Type) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Type"))
 	}
-	if v.CredentialProviderConfigurations == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("CredentialProviderConfigurations"))
-	} else if v.CredentialProviderConfigurations != nil {
+	if v.CredentialProviderConfigurations != nil {
 		if err := validateCredentialsProviderConfigurations(v.CredentialProviderConfigurations); err != nil {
 			invalidParams.AddNested("CredentialProviderConfigurations", err.(smithy.InvalidParamsError))
 		}
@@ -10077,6 +11005,11 @@ func validateOpCreatePolicyEngineInput(v *CreatePolicyEngineInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyEngineInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		if err := validateCreatePolicyInformationProviderConfigurations(v.PolicyInformationProviderConfiguration); err != nil {
+			invalidParams.AddNested("PolicyInformationProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -10640,6 +11573,21 @@ func validateOpDeleteWorkloadIdentityInput(v *DeleteWorkloadIdentityInput) error
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteWorkloadIdentityInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAgentInsightStoreInput(v *GetAgentInsightStoreInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgentInsightStoreInput"}
+	if v.AgentInsightStoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentInsightStoreId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -11500,6 +12448,21 @@ func validateOpPutResourcePolicyInput(v *PutResourcePolicyInput) error {
 	}
 }
 
+func validateOpResetTokenVaultKeyMaterialInput(v *ResetTokenVaultKeyMaterialInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResetTokenVaultKeyMaterialInput"}
+	if v.TokenVaultId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TokenVaultId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpRotatePaymentConnectorCredentialsInput(v *RotatePaymentConnectorCredentialsInput) error {
 	if v == nil {
 		return nil
@@ -11640,6 +12603,26 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 }
 
+func validateOpUpdateAgentInsightStoreInput(v *UpdateAgentInsightStoreInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAgentInsightStoreInput"}
+	if v.AgentInsightStoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentInsightStoreId"))
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateAgentInsightStoreEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateAgentRuntimeEndpointInput(v *UpdateAgentRuntimeEndpointInput) error {
 	if v == nil {
 		return nil
@@ -11691,6 +12674,11 @@ func validateOpUpdateAgentRuntimeInput(v *UpdateAgentRuntimeInput) error {
 			invalidParams.AddNested("ProtocolConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.HooksConfiguration != nil {
+		if err := validateRuntimeHooksConfiguration(v.HooksConfiguration); err != nil {
+			invalidParams.AddNested("HooksConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.MetadataConfiguration != nil {
 		if err := validateRuntimeMetadataConfiguration(v.MetadataConfiguration); err != nil {
 			invalidParams.AddNested("MetadataConfiguration", err.(smithy.InvalidParamsError))
@@ -11704,6 +12692,21 @@ func validateOpUpdateAgentRuntimeInput(v *UpdateAgentRuntimeInput) error {
 	if v.CapacityProviderConfiguration != nil {
 		if err := validateCapacityProviderConfiguration(v.CapacityProviderConfiguration); err != nil {
 			invalidParams.AddNested("CapacityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AllowedPorts != nil {
+		if err := validateAllowedPorts(v.AllowedPorts); err != nil {
+			invalidParams.AddNested("AllowedPorts", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ResourceConfigurations != nil {
+		if err := validateResourceConfigurations(v.ResourceConfigurations); err != nil {
+			invalidParams.AddNested("ResourceConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CpuConfigurations != nil {
+		if err := validateCpuConfigurations(v.CpuConfigurations); err != nil {
+			invalidParams.AddNested("CpuConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -11763,6 +12766,9 @@ func validateOpUpdateConfigurationBundleInput(v *UpdateConfigurationBundleInput)
 	}
 	if v.ParentVersionIds == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ParentVersionIds"))
+	}
+	if v.CommitMessage == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CommitMessage"))
 	}
 	if v.CreatedBy != nil {
 		if err := validateVersionCreatedBySource(v.CreatedBy); err != nil {
@@ -11881,6 +12887,11 @@ func validateOpUpdateGatewayInput(v *UpdateGatewayInput) error {
 			invalidParams.AddNested("PolicyEngineConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.DomainOverride != nil {
+		if err := validateDomainOverride(v.DomainOverride); err != nil {
+			invalidParams.AddNested("DomainOverride", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -11967,6 +12978,11 @@ func validateOpUpdateGatewayTargetInput(v *UpdateGatewayTargetInput) error {
 	if v.PrivateEndpoint != nil {
 		if err := validatePrivateEndpoint(v.PrivateEndpoint); err != nil {
 			invalidParams.AddNested("PrivateEndpoint", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CertificateConfigurations != nil {
+		if err := validateCertificateConfigurationList(v.CertificateConfigurations); err != nil {
+			invalidParams.AddNested("CertificateConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -12229,6 +13245,11 @@ func validateOpUpdatePolicyEngineInput(v *UpdatePolicyEngineInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyEngineInput"}
 	if v.PolicyEngineId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PolicyEngineId"))
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		if err := validateUpdatePolicyInformationProviderConfigurations(v.PolicyInformationProviderConfiguration); err != nil {
+			invalidParams.AddNested("PolicyInformationProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSGlue.GetSystemTable
+
+{"AdditionalConfiguration":{"key0":"__Value__"},"EncryptionConfiguration":{"EncryptionType":"__EncryptionType__","KmsKeyArn":"__KmsKeyArn__"},"Status":"__Status__","StatusDetails":"__StatusDetails__","SystemTableType":"__SystemTableType__","TableArn":"__TableArn__"}

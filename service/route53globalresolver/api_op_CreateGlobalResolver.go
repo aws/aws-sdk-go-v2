@@ -5,7 +5,9 @@ package route53globalresolver
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -66,11 +68,58 @@ type CreateGlobalResolverInput struct {
 	// aggregated and delivered. If not specified, logging is not enabled.
 	ObservabilityRegion *string
 
+	// Specifies the public IP connectivity to configure for the Route 53 Global
+	// Resolver. Public IP addresses let DNS clients send queries to the resolver over
+	// the internet. Valid values are the following:
+	//
+	//   - ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast
+	//   public IP addresses are reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RESERVED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses remain reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RELEASED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses are released.
+	PublicIpStatus types.PublicIpStatus
+
 	// Tags to associate with the Route 53 Global Resolver. Tags are key-value pairs
 	// that help you organize and identify your resources.
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateGlobalResolverInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGlobalResolverInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGlobalResolverInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateGlobalResolverInput_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateGlobalResolverInput_description, *v.Description)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateGlobalResolverInput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateGlobalResolverInput_name, *v.Name)
+	}
+	if v.ObservabilityRegion != nil {
+		s.WriteString(schemas.CreateGlobalResolverInput_observabilityRegion, *v.ObservabilityRegion)
+	}
+	if v.PublicIpStatus != "" {
+		s.WriteString(schemas.CreateGlobalResolverInput_publicIpStatus, string(v.PublicIpStatus))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.CreateGlobalResolverInput_regions, v.Regions)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateGlobalResolverInput_tags, v.Tags)
+	}
 }
 
 type CreateGlobalResolverOutput struct {
@@ -147,19 +196,145 @@ type CreateGlobalResolverOutput struct {
 	// Resolver is stored.
 	ObservabilityRegion *string
 
+	// The public IP connectivity configured for the Route 53 Global Resolver. Public
+	// IP addresses let DNS clients send queries to the resolver over the internet.
+	// Valid values are the following:
+	//
+	//   - ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast
+	//   public IP addresses are reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RESERVED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses remain reserved for the Route 53 Global Resolver.
+	//
+	//   - DISABLED_RELEASED - Public IP connectivity is disabled, and the global
+	//   anycast public IP addresses are released.
+	PublicIpStatus types.PublicIpStatus
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *CreateGlobalResolverOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateGlobalResolverOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateGlobalResolverOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_arn, *v.Arn)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_clientToken, *v.ClientToken)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateGlobalResolverOutput_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_description, *v.Description)
+	}
+	if v.DnsName != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_dnsName, *v.DnsName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateGlobalResolverOutput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Ipv4Addresses != nil {
+		serializeIPv4Addresses(s, schemas.CreateGlobalResolverOutput_ipv4Addresses, v.Ipv4Addresses)
+	}
+	if v.Ipv6Addresses != nil {
+		serializeIPv6Addresses(s, schemas.CreateGlobalResolverOutput_ipv6Addresses, v.Ipv6Addresses)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_name, *v.Name)
+	}
+	if v.ObservabilityRegion != nil {
+		s.WriteString(schemas.CreateGlobalResolverOutput_observabilityRegion, *v.ObservabilityRegion)
+	}
+	if v.PublicIpStatus != "" {
+		s.WriteString(schemas.CreateGlobalResolverOutput_publicIpStatus, string(v.PublicIpStatus))
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.CreateGlobalResolverOutput_regions, v.Regions)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateGlobalResolverOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CreateGlobalResolverOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *CreateGlobalResolverOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateGlobalResolverOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateGlobalResolverOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_arn, v.Arn)
+		case schemas.CreateGlobalResolverOutput_clientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_clientToken, v.ClientToken)
+		case schemas.CreateGlobalResolverOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateGlobalResolverOutput_createdAt, v.CreatedAt)
+		case schemas.CreateGlobalResolverOutput_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_description, v.Description)
+		case schemas.CreateGlobalResolverOutput_dnsName:
+			v.DnsName = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_dnsName, v.DnsName)
+		case schemas.CreateGlobalResolverOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_id, v.Id)
+		case schemas.CreateGlobalResolverOutput_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.CreateGlobalResolverOutput_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = types.GlobalResolverIpAddressType(ev)
+			return nil
+		case schemas.CreateGlobalResolverOutput_ipv4Addresses:
+			return deserializeIPv4Addresses(d, schemas.CreateGlobalResolverOutput_ipv4Addresses, &v.Ipv4Addresses)
+		case schemas.CreateGlobalResolverOutput_ipv6Addresses:
+			return deserializeIPv6Addresses(d, schemas.CreateGlobalResolverOutput_ipv6Addresses, &v.Ipv6Addresses)
+		case schemas.CreateGlobalResolverOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_name, v.Name)
+		case schemas.CreateGlobalResolverOutput_observabilityRegion:
+			v.ObservabilityRegion = new(string)
+			return d.ReadString(schemas.CreateGlobalResolverOutput_observabilityRegion, v.ObservabilityRegion)
+		case schemas.CreateGlobalResolverOutput_publicIpStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateGlobalResolverOutput_publicIpStatus, &ev); err != nil {
+				return err
+			}
+			v.PublicIpStatus = types.PublicIpStatus(ev)
+			return nil
+		case schemas.CreateGlobalResolverOutput_regions:
+			return deserializeRegions(d, schemas.CreateGlobalResolverOutput_regions, &v.Regions)
+		case schemas.CreateGlobalResolverOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateGlobalResolverOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.CRResourceStatus(ev)
+			return nil
+		case schemas.CreateGlobalResolverOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateGlobalResolverOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateGlobalResolverMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateGlobalResolver{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGlobalResolver, schemas.CreateGlobalResolverInput, schemas.CreateGlobalResolverOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateGlobalResolver{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateGlobalResolver, schemas.CreateGlobalResolverInput, schemas.CreateGlobalResolverOutput), output: &CreateGlobalResolverOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

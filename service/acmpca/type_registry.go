@@ -19,6 +19,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.ConcurrentModificationException,
 			New:    func() any { return &types.ConcurrentModificationException{} },
 		},
+		"com.amazonaws.acmpca#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
 		"com.amazonaws.acmpca#InvalidArgsException": {
 			Schema: schemas.InvalidArgsException,
 			New:    func() any { return &types.InvalidArgsException{} },
@@ -78,6 +82,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.acmpca#RequestInProgressException": {
 			Schema: schemas.RequestInProgressException,
 			New:    func() any { return &types.RequestInProgressException{} },
+		},
+		"com.amazonaws.acmpca#ResourceInUseException": {
+			Schema: schemas.ResourceInUseException,
+			New:    func() any { return &types.ResourceInUseException{} },
 		},
 		"com.amazonaws.acmpca#ResourceNotFoundException": {
 			Schema: schemas.ResourceNotFoundException,

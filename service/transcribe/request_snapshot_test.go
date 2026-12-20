@@ -7,10 +7,10 @@ package transcribe
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/transcribe/types"
+	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -185,25 +185,12 @@ func serdeBodyEqual(got, expected []byte) bool {
 	if len(got) == 0 || len(expected) == 0 {
 		return bytes.Equal(got, expected)
 	}
-	gv, gok := serdeDecodeJSON(got)
-	ev, eok := serdeDecodeJSON(expected)
-	if !gok || !eok {
+	gv, gerr := smithycbor.Decode(got)
+	ev, eerr := smithycbor.Decode(expected)
+	if gerr != nil || eerr != nil {
 		return bytes.Equal(got, expected)
 	}
 	return reflect.DeepEqual(gv, ev)
-}
-
-// serdeDecodeJSON decodes a body for structural comparison. Numbers are kept as
-// json.Number rather than float64 so a large int64 doesn't lose precision (which would
-// mask a real difference) and so numeric formatting differences still show up.
-func serdeDecodeJSON(b []byte) (any, bool) {
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.UseNumber()
-	var v any
-	if err := d.Decode(&v); err != nil {
-		return nil, false
-	}
-	return v, true
 }
 func TestCheckRequestSnapshot_CreateCallAnalyticsCategory(t *testing.T) {
 	input := &CreateCallAnalyticsCategoryInput{
@@ -1608,6 +1595,106 @@ func TestCheckRequestSnapshot_TagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_TranscribeAudio(t *testing.T) {
+	input := &TranscribeAudioInput{
+		Media: &types.SyncMediaMemberMediaBytes{
+			Value: []byte("blob"),
+		},
+		Language:              types.SyncLanguage("en"),
+		LanguageDetectionMode: types.LanguageDetectionMode("IDENTIFY_LANGUAGE"),
+		LanguageOptions: []types.SyncLanguage{
+			types.SyncLanguage("en"),
+			types.SyncLanguage("en"),
+		},
+		ChannelIdentification: ptr.Bool(true),
+		ShowSpeakerLabels:     ptr.Bool(true),
+		MaxSpeakerLabels:      ptr.Int32(1),
+		VocabularySettings: []types.VocabularySettingsEntry{
+			{
+				Language:       types.SyncLanguage("en"),
+				VocabularyName: ptr.String("__VocabularyName__"),
+				Phrases: []types.VocabularyPhrase{
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+				},
+			},
+			{
+				Language:       types.SyncLanguage("en"),
+				VocabularyName: ptr.String("__VocabularyName__"),
+				Phrases: []types.VocabularyPhrase{
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+				},
+			},
+		},
+		VocabularyFilterSettings: &types.VocabularyFilterSettings{
+			VocabularyFilterMethod: types.VocabularyFilterMethod("remove"),
+			Filters: []types.VocabularyFilterEntry{
+				{
+					Language:             types.SyncLanguage("en"),
+					VocabularyFilterName: ptr.String("__VocabularyFilterName__"),
+					Words: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Language:             types.SyncLanguage("en"),
+					VocabularyFilterName: ptr.String("__VocabularyFilterName__"),
+					Words: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ContentRedaction: &types.ContentRedaction{
+			RedactionType:   types.RedactionType("PII"),
+			RedactionOutput: types.RedactionOutput("redacted"),
+			PiiEntityTypes: []types.PiiEntityType{
+				types.PiiEntityType("BANK_ACCOUNT_NUMBER"),
+				types.PiiEntityType("BANK_ACCOUNT_NUMBER"),
+			},
+		},
+		OutputConfiguration: &types.SyncOutputConfiguration{
+			OutputMediaFileUri: ptr.String("__OutputMediaFileUri__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TranscribeAudio(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TranscribeAudio"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3253,6 +3340,106 @@ func TestUpdateRequestSnapshot_TagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_TranscribeAudio(t *testing.T) {
+	input := &TranscribeAudioInput{
+		Media: &types.SyncMediaMemberMediaBytes{
+			Value: []byte("blob"),
+		},
+		Language:              types.SyncLanguage("en"),
+		LanguageDetectionMode: types.LanguageDetectionMode("IDENTIFY_LANGUAGE"),
+		LanguageOptions: []types.SyncLanguage{
+			types.SyncLanguage("en"),
+			types.SyncLanguage("en"),
+		},
+		ChannelIdentification: ptr.Bool(true),
+		ShowSpeakerLabels:     ptr.Bool(true),
+		MaxSpeakerLabels:      ptr.Int32(1),
+		VocabularySettings: []types.VocabularySettingsEntry{
+			{
+				Language:       types.SyncLanguage("en"),
+				VocabularyName: ptr.String("__VocabularyName__"),
+				Phrases: []types.VocabularyPhrase{
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+				},
+			},
+			{
+				Language:       types.SyncLanguage("en"),
+				VocabularyName: ptr.String("__VocabularyName__"),
+				Phrases: []types.VocabularyPhrase{
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+					{
+						Text:      ptr.String("__Text__"),
+						DisplayAs: ptr.String("__DisplayAs__"),
+					},
+				},
+			},
+		},
+		VocabularyFilterSettings: &types.VocabularyFilterSettings{
+			VocabularyFilterMethod: types.VocabularyFilterMethod("remove"),
+			Filters: []types.VocabularyFilterEntry{
+				{
+					Language:             types.SyncLanguage("en"),
+					VocabularyFilterName: ptr.String("__VocabularyFilterName__"),
+					Words: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Language:             types.SyncLanguage("en"),
+					VocabularyFilterName: ptr.String("__VocabularyFilterName__"),
+					Words: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ContentRedaction: &types.ContentRedaction{
+			RedactionType:   types.RedactionType("PII"),
+			RedactionOutput: types.RedactionOutput("redacted"),
+			PiiEntityTypes: []types.PiiEntityType{
+				types.PiiEntityType("BANK_ACCOUNT_NUMBER"),
+				types.PiiEntityType("BANK_ACCOUNT_NUMBER"),
+			},
+		},
+		OutputConfiguration: &types.SyncOutputConfiguration{
+			OutputMediaFileUri: ptr.String("__OutputMediaFileUri__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TranscribeAudio(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TranscribeAudio"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -1,3 +1,118 @@
+# v1.10.20 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.19 (2026-12-15)
+
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.18 (2026-12-14)
+
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.17 (2026-12-10)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.16 (2026-12-09)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.15 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.14 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.13 (2026-11-27)
+
+* **Dependency Update**: Update smithy-go to v1.28.11
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.12 (2026-11-25)
+
+* **Dependency Update**: Update to smithy-go v1.28.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.11 (2026-11-17)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.10 (2026-11-16)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.9 (2026-11-10)
+
+* **Dependency Update**: Update to smithy-go v1.28.9.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.8 (2026-11-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.7 (2026-11-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.6 (2026-11-04)
+
+* **Dependency Update**: Update to smithy-go v1.28.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.5 (2026-10-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.4 (2026-10-27)
+
+* **Dependency Update**: Update to smithy-go v1.28.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.3 (2026-10-22)
+
+* **Bug Fix**: Update smithy-go to v1.28.6
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.2 (2026-10-20)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.1 (2026-10-19)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.10.0 (2026-10-14)
+
+* **Feature**: Support multi-attribute key conditions in `expression`. `KeyAnd` now accepts two or more conditions.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.9.11 (2026-10-09.2)
+
+* **Dependency Update**: Update to smithy-go v1.28.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.9.10 (2026-10-08)
+
+* **Dependency Update**: Update to smithy-go v1.28.4.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.9.9 (2026-10-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.9.8 (2026-09-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.9.7 (2026-09-24)
 
 * **Dependency Update**: Updated to the latest SDK module versions

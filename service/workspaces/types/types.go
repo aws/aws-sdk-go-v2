@@ -75,8 +75,12 @@ func (v *AccessEndpointConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AccessEndpointConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.AccessEndpointConfig_AccessEndpoints, v.AccessEndpoints)
-	serializeInternetFallbackProtocolList(s, schemas.AccessEndpointConfig_InternetFallbackProtocols, v.InternetFallbackProtocols)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.AccessEndpointConfig_AccessEndpoints, v.AccessEndpoints)
+	}
+	if v.InternetFallbackProtocols != nil {
+		serializeInternetFallbackProtocolList(s, schemas.AccessEndpointConfig_InternetFallbackProtocols, v.InternetFallbackProtocols)
+	}
 }
 func (v *AccessEndpointConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccessEndpointConfig, func(s *smithy.Schema) error {
@@ -147,6 +151,64 @@ func (v *AccountLink) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AccountLink_TargetAccountId:
 			v.TargetAccountId = new(string)
 			return d.ReadString(schemas.AccountLink_TargetAccountId, v.TargetAccountId)
+		}
+		return nil
+	})
+}
+
+// Describes a model on your account's model list.
+type AccountModel struct {
+
+	// The identifier of the model.
+	//
+	// This member is required.
+	ModelId *string
+
+	// The status of the model on your account's model list.
+	//
+	// This member is required.
+	Status AccountModelStatus
+
+	// The name of the model. This field is absent when the model is no longer in the
+	// supported model catalog.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountModel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountModel)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountModel) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModelId != nil {
+		s.WriteString(schemas.AccountModel_ModelId, *v.ModelId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AccountModel_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccountModel_Status, string(v.Status))
+	}
+}
+func (v *AccountModel) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountModel, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountModel_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.AccountModel_ModelId, v.ModelId)
+		case schemas.AccountModel_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AccountModel_Name, v.Name)
+		case schemas.AccountModel_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccountModel_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AccountModelStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -278,6 +340,1808 @@ func (v *ActiveDirectoryConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ActiveDirectoryConfig_ServiceAccountSecretArn:
 			v.ServiceAccountSecretArn = new(string)
 			return d.ReadString(schemas.ActiveDirectoryConfig_ServiceAccountSecretArn, v.ServiceAccountSecretArn)
+		}
+		return nil
+	})
+}
+
+// Describes an agent-enforced policy.
+type AgentEnforcedPolicy struct {
+
+	// The time when the agent-enforced policy was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the agent-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the agent-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the agent-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	// Specifies the policy document, in JSON format, that defines the enforced
+	// policy. It can be up to 65,536 characters long.
+	//
+	// This member is required.
+	PolicyBody *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentEnforcedPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentEnforcedPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentEnforcedPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgentEnforcedPolicy_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgentEnforcedPolicy_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgentEnforcedPolicy_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.AgentEnforcedPolicy_Owner, string(v.Owner))
+	}
+	if v.PolicyBody != nil {
+		s.WriteString(schemas.AgentEnforcedPolicy_PolicyBody, *v.PolicyBody)
+	}
+}
+func (v *AgentEnforcedPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentEnforcedPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentEnforcedPolicy_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgentEnforcedPolicy_CreatedAt, v.CreatedAt)
+		case schemas.AgentEnforcedPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicy_Id, v.Id)
+		case schemas.AgentEnforcedPolicy_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicy_Name, v.Name)
+		case schemas.AgentEnforcedPolicy_Owner:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicy_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
+		case schemas.AgentEnforcedPolicy_PolicyBody:
+			v.PolicyBody = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicy_PolicyBody, v.PolicyBody)
+		}
+		return nil
+	})
+}
+
+// Describes the agent-enforced policy associated with a WorkSpace, and whether
+// the agent has applied it.
+type AgentEnforcedPolicyAssociation struct {
+
+	// The identifier of the policy.
+	//
+	// This member is required.
+	PolicyId *string
+
+	// The reason that the policy wasn't applied. This field is returned only when
+	// SyncStatus is FAILED because of this policy. If SyncStatus is FAILED and this
+	// field isn't returned, the failure has another cause.
+	ErrorCode EnforcedPolicyErrorCode
+
+	// A description of why the policy wasn't applied to the agent. This field is
+	// usually returned when ErrorCode is returned.
+	ErrorMessage *string
+
+	// Whether the policy is applied:
+	//
+	//   - PENDING_UPDATE – The WorkSpace hasn't confirmed the policy yet.
+	//
+	//   - IN_SYNC – The policy is applied.
+	//
+	//   - FAILED – The policy isn't applied.
+	//
+	// This field isn't returned if the service can't determine the status. Don't
+	// treat a missing value as IN_SYNC .
+	SyncStatus EnforcedPolicySyncStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentEnforcedPolicyAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentEnforcedPolicyAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentEnforcedPolicyAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgentEnforcedPolicyAssociation_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyAssociation_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyAssociation_PolicyId, *v.PolicyId)
+	}
+	if v.SyncStatus != "" {
+		s.WriteString(schemas.AgentEnforcedPolicyAssociation_SyncStatus, string(v.SyncStatus))
+	}
+}
+func (v *AgentEnforcedPolicyAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentEnforcedPolicyAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentEnforcedPolicyAssociation_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicyAssociation_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = EnforcedPolicyErrorCode(ev)
+			return nil
+		case schemas.AgentEnforcedPolicyAssociation_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyAssociation_ErrorMessage, v.ErrorMessage)
+		case schemas.AgentEnforcedPolicyAssociation_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyAssociation_PolicyId, v.PolicyId)
+		case schemas.AgentEnforcedPolicyAssociation_SyncStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicyAssociation_SyncStatus, &ev); err != nil {
+				return err
+			}
+			v.SyncStatus = EnforcedPolicySyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes an agent-enforced policy that the service couldn't return.
+type AgentEnforcedPolicyError struct {
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode AgentEnforcedPolicyErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	// The identifier of the policy.
+	//
+	// This member is required.
+	PolicyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentEnforcedPolicyError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentEnforcedPolicyError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentEnforcedPolicyError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgentEnforcedPolicyError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyError_Message, *v.Message)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyError_PolicyId, *v.PolicyId)
+	}
+}
+func (v *AgentEnforcedPolicyError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentEnforcedPolicyError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentEnforcedPolicyError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicyError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgentEnforcedPolicyErrorCode(ev)
+			return nil
+		case schemas.AgentEnforcedPolicyError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyError_Message, v.Message)
+		case schemas.AgentEnforcedPolicyError_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyError_PolicyId, v.PolicyId)
+		}
+		return nil
+	})
+}
+
+// Summary information about an agent-enforced policy in a list.
+type AgentEnforcedPolicyListSummary struct {
+
+	// The identifier of the agent-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the agent-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the agent-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentEnforcedPolicyListSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentEnforcedPolicyListSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentEnforcedPolicyListSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyListSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgentEnforcedPolicyListSummary_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.AgentEnforcedPolicyListSummary_Owner, string(v.Owner))
+	}
+}
+func (v *AgentEnforcedPolicyListSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentEnforcedPolicyListSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentEnforcedPolicyListSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyListSummary_Id, v.Id)
+		case schemas.AgentEnforcedPolicyListSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicyListSummary_Name, v.Name)
+		case schemas.AgentEnforcedPolicyListSummary_Owner:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicyListSummary_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary information about an agent-enforced policy.
+type AgentEnforcedPolicySummary struct {
+
+	// The time when the agent-enforced policy was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the agent-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the agent-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the agent-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentEnforcedPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentEnforcedPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentEnforcedPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgentEnforcedPolicySummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgentEnforcedPolicySummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgentEnforcedPolicySummary_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.AgentEnforcedPolicySummary_Owner, string(v.Owner))
+	}
+}
+func (v *AgentEnforcedPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentEnforcedPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentEnforcedPolicySummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgentEnforcedPolicySummary_CreatedAt, v.CreatedAt)
+		case schemas.AgentEnforcedPolicySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicySummary_Id, v.Id)
+		case schemas.AgentEnforcedPolicySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgentEnforcedPolicySummary_Name, v.Name)
+		case schemas.AgentEnforcedPolicySummary_Owner:
+			var ev string
+			if err := d.ReadString(schemas.AgentEnforcedPolicySummary_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes the agentic setup of your account in a Region.
+type AgenticAccountSetup struct {
+
+	// The status of the account setup. The service doesn't currently return FAILED ,
+	// UPDATING , or UPDATE_FAILED .
+	//
+	// This member is required.
+	Status AgenticAccountSetupStatus
+
+	// The reason that the setup failed. This field is returned only when the status
+	// is SETUP_FAILED . The service can add values, so make sure that your code
+	// handles values that aren't in the list of valid values.
+	ErrorCode AgenticAccountSetupErrorCode
+
+	// A description of why the setup failed. This field is returned whenever ErrorCode
+	// is returned.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticAccountSetup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticAccountSetup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticAccountSetup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgenticAccountSetup_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AgenticAccountSetup_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AgenticAccountSetup_Status, string(v.Status))
+	}
+}
+func (v *AgenticAccountSetup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticAccountSetup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticAccountSetup_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticAccountSetup_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgenticAccountSetupErrorCode(ev)
+			return nil
+		case schemas.AgenticAccountSetup_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AgenticAccountSetup_ErrorMessage, v.ErrorMessage)
+		case schemas.AgenticAccountSetup_Status:
+			var ev string
+			if err := d.ReadString(schemas.AgenticAccountSetup_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AgenticAccountSetupStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes an agentic connector: a Model Context Protocol (MCP) server whose
+// tools the agent on a WorkSpace can use.
+type AgenticConnector struct {
+
+	// The activation status of the connector for your account:
+	//
+	//   - ACTIVATED – You activated the connector.
+	//
+	//   - DEACTIVATED – You deactivated the connector.
+	//
+	//   - PENDING – The service is activating the connector.
+	//
+	//   - PENDING_DELETE – The service is deactivating the connector.
+	//
+	//   - ACTIVATION_ERROR – The service couldn't activate the connector.
+	//
+	//   - DEACTIVATION_ERROR – The service couldn't deactivate the connector.
+	//
+	// This member is required.
+	ActivationStatus AgenticConnectorActivationStatus
+
+	// How the connector authenticates:
+	//
+	//   - OAUTH – The connector uses OAuth.
+	//
+	//   - API_KEY – The connector uses an API key.
+	//
+	//   - NONE – The connector doesn't require authentication.
+	//
+	// This member is required.
+	AuthType AgenticConnectorAuthType
+
+	// The identifier of the connector.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the connector.
+	//
+	// This member is required.
+	Name *string
+
+	// Where the connector's server runs:
+	//
+	//   - HOSTED – The server is accessed through a URL.
+	//
+	//   - LOCAL – The server runs on the WorkSpace.
+	//
+	// This member is required.
+	ServerType AgenticConnectorServerType
+
+	// The connector tools the agent can use. If absent, all tools not in BlockedTools
+	// are allowed.
+	AllowedTools []string
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
+	// secret that holds the API key, when AuthType is API_KEY . This field is absent
+	// when AuthType isn't API_KEY .
+	ApiKeySecretArn *string
+
+	// The arguments passed to a local connector's command.
+	Args []string
+
+	// The connector tools the agent can't use.
+	BlockedTools []string
+
+	// The command that starts a local connector's server.
+	Command *string
+
+	// The creation time of the connector. You might not see this field for every
+	// connector.
+	CreatedAt *time.Time
+
+	// The description of the connector.
+	Description *string
+
+	// The OAuth settings, when AuthType is OAUTH .
+	OAuthConfig *AgenticConnectorOAuthConfig
+
+	// The time when the connector's activation status last changed for your account.
+	// Your account doesn't see this field for a connector it has never activated.
+	UpdatedAt *time.Time
+
+	// The URL of a hosted connector's server.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticConnector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticConnector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticConnector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActivationStatus != "" {
+		s.WriteString(schemas.AgenticConnector_ActivationStatus, string(v.ActivationStatus))
+	}
+	if v.AllowedTools != nil {
+		serializeAgenticConnectorToolNames(s, schemas.AgenticConnector_AllowedTools, v.AllowedTools)
+	}
+	if v.ApiKeySecretArn != nil {
+		s.WriteString(schemas.AgenticConnector_ApiKeySecretArn, *v.ApiKeySecretArn)
+	}
+	if v.Args != nil {
+		serializeAgenticConnectorArguments(s, schemas.AgenticConnector_Args, v.Args)
+	}
+	if v.AuthType != "" {
+		s.WriteString(schemas.AgenticConnector_AuthType, string(v.AuthType))
+	}
+	if v.BlockedTools != nil {
+		serializeAgenticConnectorToolNames(s, schemas.AgenticConnector_BlockedTools, v.BlockedTools)
+	}
+	if v.Command != nil {
+		s.WriteString(schemas.AgenticConnector_Command, *v.Command)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgenticConnector_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticConnector_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticConnector_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticConnector_Name, *v.Name)
+	}
+	if v.OAuthConfig != nil {
+		s.WriteStruct(schemas.AgenticConnector_OAuthConfig)
+		v.OAuthConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServerType != "" {
+		s.WriteString(schemas.AgenticConnector_ServerType, string(v.ServerType))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AgenticConnector_UpdatedAt, *v.UpdatedAt)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.AgenticConnector_Url, *v.Url)
+	}
+}
+func (v *AgenticConnector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticConnector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticConnector_ActivationStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnector_ActivationStatus, &ev); err != nil {
+				return err
+			}
+			v.ActivationStatus = AgenticConnectorActivationStatus(ev)
+			return nil
+		case schemas.AgenticConnector_AllowedTools:
+			return deserializeAgenticConnectorToolNames(d, schemas.AgenticConnector_AllowedTools, &v.AllowedTools)
+		case schemas.AgenticConnector_ApiKeySecretArn:
+			v.ApiKeySecretArn = new(string)
+			return d.ReadString(schemas.AgenticConnector_ApiKeySecretArn, v.ApiKeySecretArn)
+		case schemas.AgenticConnector_Args:
+			return deserializeAgenticConnectorArguments(d, schemas.AgenticConnector_Args, &v.Args)
+		case schemas.AgenticConnector_AuthType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnector_AuthType, &ev); err != nil {
+				return err
+			}
+			v.AuthType = AgenticConnectorAuthType(ev)
+			return nil
+		case schemas.AgenticConnector_BlockedTools:
+			return deserializeAgenticConnectorToolNames(d, schemas.AgenticConnector_BlockedTools, &v.BlockedTools)
+		case schemas.AgenticConnector_Command:
+			v.Command = new(string)
+			return d.ReadString(schemas.AgenticConnector_Command, v.Command)
+		case schemas.AgenticConnector_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticConnector_CreatedAt, v.CreatedAt)
+		case schemas.AgenticConnector_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticConnector_Description, v.Description)
+		case schemas.AgenticConnector_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticConnector_Id, v.Id)
+		case schemas.AgenticConnector_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticConnector_Name, v.Name)
+		case schemas.AgenticConnector_OAuthConfig:
+			v.OAuthConfig = &AgenticConnectorOAuthConfig{}
+			return v.OAuthConfig.Deserialize(d)
+		case schemas.AgenticConnector_ServerType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnector_ServerType, &ev); err != nil {
+				return err
+			}
+			v.ServerType = AgenticConnectorServerType(ev)
+			return nil
+		case schemas.AgenticConnector_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticConnector_UpdatedAt, v.UpdatedAt)
+		case schemas.AgenticConnector_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.AgenticConnector_Url, v.Url)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic connector that the service couldn't return.
+type AgenticConnectorError struct {
+
+	// The identifier of the connector.
+	//
+	// This member is required.
+	AgenticConnectorId *string
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode AgenticConnectorErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticConnectorError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticConnectorError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticConnectorError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticConnectorId != nil {
+		s.WriteString(schemas.AgenticConnectorError_AgenticConnectorId, *v.AgenticConnectorId)
+	}
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgenticConnectorError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AgenticConnectorError_Message, *v.Message)
+	}
+}
+func (v *AgenticConnectorError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticConnectorError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticConnectorError_AgenticConnectorId:
+			v.AgenticConnectorId = new(string)
+			return d.ReadString(schemas.AgenticConnectorError_AgenticConnectorId, v.AgenticConnectorId)
+		case schemas.AgenticConnectorError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnectorError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgenticConnectorErrorCode(ev)
+			return nil
+		case schemas.AgenticConnectorError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AgenticConnectorError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes the OAuth settings of an agentic connector.
+type AgenticConnectorOAuthConfig struct {
+
+	// The OAuth authorization URL.
+	AuthorizationUrl *string
+
+	// The OAuth client ID.
+	ClientId *string
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
+	// secret that holds the OAuth client secret.
+	ClientSecretArn *string
+
+	// The OAuth scopes to request.
+	Scopes []string
+
+	// The OAuth token URL.
+	TokenUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticConnectorOAuthConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticConnectorOAuthConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticConnectorOAuthConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizationUrl != nil {
+		s.WriteString(schemas.AgenticConnectorOAuthConfig_AuthorizationUrl, *v.AuthorizationUrl)
+	}
+	if v.ClientId != nil {
+		s.WriteString(schemas.AgenticConnectorOAuthConfig_ClientId, *v.ClientId)
+	}
+	if v.ClientSecretArn != nil {
+		s.WriteString(schemas.AgenticConnectorOAuthConfig_ClientSecretArn, *v.ClientSecretArn)
+	}
+	if v.Scopes != nil {
+		serializeOAuthScopes(s, schemas.AgenticConnectorOAuthConfig_Scopes, v.Scopes)
+	}
+	if v.TokenUrl != nil {
+		s.WriteString(schemas.AgenticConnectorOAuthConfig_TokenUrl, *v.TokenUrl)
+	}
+}
+func (v *AgenticConnectorOAuthConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticConnectorOAuthConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticConnectorOAuthConfig_AuthorizationUrl:
+			v.AuthorizationUrl = new(string)
+			return d.ReadString(schemas.AgenticConnectorOAuthConfig_AuthorizationUrl, v.AuthorizationUrl)
+		case schemas.AgenticConnectorOAuthConfig_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.AgenticConnectorOAuthConfig_ClientId, v.ClientId)
+		case schemas.AgenticConnectorOAuthConfig_ClientSecretArn:
+			v.ClientSecretArn = new(string)
+			return d.ReadString(schemas.AgenticConnectorOAuthConfig_ClientSecretArn, v.ClientSecretArn)
+		case schemas.AgenticConnectorOAuthConfig_Scopes:
+			return deserializeOAuthScopes(d, schemas.AgenticConnectorOAuthConfig_Scopes, &v.Scopes)
+		case schemas.AgenticConnectorOAuthConfig_TokenUrl:
+			v.TokenUrl = new(string)
+			return d.ReadString(schemas.AgenticConnectorOAuthConfig_TokenUrl, v.TokenUrl)
+		}
+		return nil
+	})
+}
+
+// Summary information about an agentic connector.
+type AgenticConnectorSummary struct {
+
+	// The activation status of the connector for your account:
+	//
+	//   - ACTIVATED – You activated the connector.
+	//
+	//   - DEACTIVATED – You deactivated the connector.
+	//
+	//   - PENDING – The service is activating the connector.
+	//
+	//   - PENDING_DELETE – The service is deactivating the connector.
+	//
+	//   - ACTIVATION_ERROR – The service couldn't activate the connector.
+	//
+	//   - DEACTIVATION_ERROR – The service couldn't deactivate the connector.
+	//
+	// This member is required.
+	ActivationStatus AgenticConnectorActivationStatus
+
+	// How the connector authenticates:
+	//
+	//   - OAUTH – The connector uses OAuth.
+	//
+	//   - API_KEY – The connector uses an API key.
+	//
+	//   - NONE – The connector doesn't require authentication.
+	//
+	// This member is required.
+	AuthType AgenticConnectorAuthType
+
+	// The identifier of the connector.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the connector.
+	//
+	// This member is required.
+	Name *string
+
+	// Where the connector's server runs:
+	//
+	//   - HOSTED – The server is accessed through a URL.
+	//
+	//   - LOCAL – The server runs on the WorkSpace.
+	//
+	// This member is required.
+	ServerType AgenticConnectorServerType
+
+	// The description of the connector.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticConnectorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticConnectorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticConnectorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActivationStatus != "" {
+		s.WriteString(schemas.AgenticConnectorSummary_ActivationStatus, string(v.ActivationStatus))
+	}
+	if v.AuthType != "" {
+		s.WriteString(schemas.AgenticConnectorSummary_AuthType, string(v.AuthType))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticConnectorSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticConnectorSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticConnectorSummary_Name, *v.Name)
+	}
+	if v.ServerType != "" {
+		s.WriteString(schemas.AgenticConnectorSummary_ServerType, string(v.ServerType))
+	}
+}
+func (v *AgenticConnectorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticConnectorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticConnectorSummary_ActivationStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnectorSummary_ActivationStatus, &ev); err != nil {
+				return err
+			}
+			v.ActivationStatus = AgenticConnectorActivationStatus(ev)
+			return nil
+		case schemas.AgenticConnectorSummary_AuthType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnectorSummary_AuthType, &ev); err != nil {
+				return err
+			}
+			v.AuthType = AgenticConnectorAuthType(ev)
+			return nil
+		case schemas.AgenticConnectorSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticConnectorSummary_Description, v.Description)
+		case schemas.AgenticConnectorSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticConnectorSummary_Id, v.Id)
+		case schemas.AgenticConnectorSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticConnectorSummary_Name, v.Name)
+		case schemas.AgenticConnectorSummary_ServerType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticConnectorSummary_ServerType, &ev); err != nil {
+				return err
+			}
+			v.ServerType = AgenticConnectorServerType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes an agentic context, including its body.
+type AgenticContext struct {
+
+	// The type of the context. Valid values:
+	//
+	//   - STEERING – Guidance that shapes how the agent behaves.
+	//
+	//   - SKILL – A reusable capability that the agent can use.
+	//
+	//   - WORKFLOW – A multi-step procedure that the agent follows.
+	//
+	// This member is required.
+	ContextType AgenticContextType
+
+	// The time when the context was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the context.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the context.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Markdown file that the context is written to on the WorkSpace,
+	// for example code-review.md .
+	//
+	// This member is required.
+	TargetFilePath *string
+
+	// The time when the context was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The Markdown content of the context.
+	ContextBody *string
+
+	// The size of the context body, in UTF-8 bytes.
+	ContextBodySizeBytes *int32
+
+	// The description of the context.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextBody != nil {
+		s.WriteString(schemas.AgenticContext_ContextBody, *v.ContextBody)
+	}
+	if v.ContextBodySizeBytes != nil {
+		s.WriteInt32(schemas.AgenticContext_ContextBodySizeBytes, *v.ContextBodySizeBytes)
+	}
+	if v.ContextType != "" {
+		s.WriteString(schemas.AgenticContext_ContextType, string(v.ContextType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgenticContext_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticContext_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticContext_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticContext_Name, *v.Name)
+	}
+	if v.TargetFilePath != nil {
+		s.WriteString(schemas.AgenticContext_TargetFilePath, *v.TargetFilePath)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AgenticContext_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AgenticContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticContext_ContextBody:
+			v.ContextBody = new(string)
+			return d.ReadString(schemas.AgenticContext_ContextBody, v.ContextBody)
+		case schemas.AgenticContext_ContextBodySizeBytes:
+			v.ContextBodySizeBytes = new(int32)
+			return d.ReadInt32(schemas.AgenticContext_ContextBodySizeBytes, v.ContextBodySizeBytes)
+		case schemas.AgenticContext_ContextType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticContext_ContextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = AgenticContextType(ev)
+			return nil
+		case schemas.AgenticContext_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticContext_CreatedAt, v.CreatedAt)
+		case schemas.AgenticContext_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticContext_Description, v.Description)
+		case schemas.AgenticContext_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticContext_Id, v.Id)
+		case schemas.AgenticContext_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticContext_Name, v.Name)
+		case schemas.AgenticContext_TargetFilePath:
+			v.TargetFilePath = new(string)
+			return d.ReadString(schemas.AgenticContext_TargetFilePath, v.TargetFilePath)
+		case schemas.AgenticContext_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticContext_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic context that the service couldn't return.
+type AgenticContextError struct {
+
+	// The identifier of the context.
+	//
+	// This member is required.
+	AgenticContextId *string
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode AgenticContextErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticContextError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticContextError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticContextError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticContextId != nil {
+		s.WriteString(schemas.AgenticContextError_AgenticContextId, *v.AgenticContextId)
+	}
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgenticContextError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AgenticContextError_Message, *v.Message)
+	}
+}
+func (v *AgenticContextError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticContextError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticContextError_AgenticContextId:
+			v.AgenticContextId = new(string)
+			return d.ReadString(schemas.AgenticContextError_AgenticContextId, v.AgenticContextId)
+		case schemas.AgenticContextError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticContextError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgenticContextErrorCode(ev)
+			return nil
+		case schemas.AgenticContextError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AgenticContextError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic context, without its body.
+type AgenticContextMetadata struct {
+
+	// The type of the context. Valid values:
+	//
+	//   - STEERING – Guidance that shapes how the agent behaves.
+	//
+	//   - SKILL – A reusable capability that the agent can use.
+	//
+	//   - WORKFLOW – A multi-step procedure that the agent follows.
+	//
+	// This member is required.
+	ContextType AgenticContextType
+
+	// The time when the context was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the context.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the context.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the Markdown file that the context is written to on the WorkSpace,
+	// for example code-review.md .
+	//
+	// This member is required.
+	TargetFilePath *string
+
+	// The time when the context was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The size of the context body, in UTF-8 bytes.
+	ContextBodySizeBytes *int32
+
+	// The description of the context.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticContextMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticContextMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticContextMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextBodySizeBytes != nil {
+		s.WriteInt32(schemas.AgenticContextMetadata_ContextBodySizeBytes, *v.ContextBodySizeBytes)
+	}
+	if v.ContextType != "" {
+		s.WriteString(schemas.AgenticContextMetadata_ContextType, string(v.ContextType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgenticContextMetadata_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticContextMetadata_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticContextMetadata_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticContextMetadata_Name, *v.Name)
+	}
+	if v.TargetFilePath != nil {
+		s.WriteString(schemas.AgenticContextMetadata_TargetFilePath, *v.TargetFilePath)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AgenticContextMetadata_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AgenticContextMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticContextMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticContextMetadata_ContextBodySizeBytes:
+			v.ContextBodySizeBytes = new(int32)
+			return d.ReadInt32(schemas.AgenticContextMetadata_ContextBodySizeBytes, v.ContextBodySizeBytes)
+		case schemas.AgenticContextMetadata_ContextType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticContextMetadata_ContextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = AgenticContextType(ev)
+			return nil
+		case schemas.AgenticContextMetadata_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticContextMetadata_CreatedAt, v.CreatedAt)
+		case schemas.AgenticContextMetadata_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticContextMetadata_Description, v.Description)
+		case schemas.AgenticContextMetadata_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticContextMetadata_Id, v.Id)
+		case schemas.AgenticContextMetadata_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticContextMetadata_Name, v.Name)
+		case schemas.AgenticContextMetadata_TargetFilePath:
+			v.TargetFilePath = new(string)
+			return d.ReadString(schemas.AgenticContextMetadata_TargetFilePath, v.TargetFilePath)
+		case schemas.AgenticContextMetadata_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticContextMetadata_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Summary information about an agentic context.
+type AgenticContextSummary struct {
+
+	// The type of the context. Valid values:
+	//
+	//   - STEERING – Guidance that shapes how the agent behaves.
+	//
+	//   - SKILL – A reusable capability that the agent can use.
+	//
+	//   - WORKFLOW – A multi-step procedure that the agent follows.
+	//
+	// This member is required.
+	ContextType AgenticContextType
+
+	// The identifier of the context.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the context.
+	//
+	// This member is required.
+	Name *string
+
+	// The description of the context.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticContextSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticContextSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticContextSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextType != "" {
+		s.WriteString(schemas.AgenticContextSummary_ContextType, string(v.ContextType))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticContextSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticContextSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticContextSummary_Name, *v.Name)
+	}
+}
+func (v *AgenticContextSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticContextSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticContextSummary_ContextType:
+			var ev string
+			if err := d.ReadString(schemas.AgenticContextSummary_ContextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = AgenticContextType(ev)
+			return nil
+		case schemas.AgenticContextSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticContextSummary_Description, v.Description)
+		case schemas.AgenticContextSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticContextSummary_Id, v.Id)
+		case schemas.AgenticContextSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticContextSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic persona configuration, which is a template of models,
+// connectors, contexts, and enforced policies. When you create a WorkSpace with a
+// persona configuration, the WorkSpace receives a copy of its settings.
+type AgenticPersonaConfiguration struct {
+
+	// The identifier of the agent runtime.
+	//
+	// This member is required.
+	AgentRuntimeId *string
+
+	// The time when the persona configuration was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the persona configuration.
+	//
+	// This member is required.
+	Id *string
+
+	// The identifiers of the models.
+	//
+	// This member is required.
+	ModelIds []string
+
+	// The name of the persona configuration.
+	//
+	// This member is required.
+	Name *string
+
+	// The identifier of the agent-enforced policy.
+	AgentEnforcedPolicyId *string
+
+	// The identifiers of the connectors.
+	AgenticConnectorIds []string
+
+	// The identifiers of the contexts.
+	AgenticContextIds []string
+
+	// The management mode of the persona configuration: AMAZON_MANAGED or SELF_MANAGED
+	// . For what each value means, see CreateAgenticPersonaConfiguration .
+	AgenticManagementMode AgenticManagementMode
+
+	// The description of the persona configuration.
+	Description *string
+
+	// The identifier of the WorkSpace-enforced policy.
+	WorkspaceEnforcedPolicyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticPersonaConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticPersonaConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticPersonaConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentEnforcedPolicyId != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_AgentEnforcedPolicyId, *v.AgentEnforcedPolicyId)
+	}
+	if v.AgentRuntimeId != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_AgentRuntimeId, *v.AgentRuntimeId)
+	}
+	if v.AgenticConnectorIds != nil {
+		serializeAgenticConnectorIdList(s, schemas.AgenticPersonaConfiguration_AgenticConnectorIds, v.AgenticConnectorIds)
+	}
+	if v.AgenticContextIds != nil {
+		serializeAgenticContextIdList(s, schemas.AgenticPersonaConfiguration_AgenticContextIds, v.AgenticContextIds)
+	}
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticPersonaConfiguration_AgenticManagementMode, string(v.AgenticManagementMode))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgenticPersonaConfiguration_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_Id, *v.Id)
+	}
+	if v.ModelIds != nil {
+		serializeAgenticModelIdList(s, schemas.AgenticPersonaConfiguration_ModelIds, v.ModelIds)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_Name, *v.Name)
+	}
+	if v.WorkspaceEnforcedPolicyId != nil {
+		s.WriteString(schemas.AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId, *v.WorkspaceEnforcedPolicyId)
+	}
+}
+func (v *AgenticPersonaConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticPersonaConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticPersonaConfiguration_AgentEnforcedPolicyId:
+			v.AgentEnforcedPolicyId = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_AgentEnforcedPolicyId, v.AgentEnforcedPolicyId)
+		case schemas.AgenticPersonaConfiguration_AgentRuntimeId:
+			v.AgentRuntimeId = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_AgentRuntimeId, v.AgentRuntimeId)
+		case schemas.AgenticPersonaConfiguration_AgenticConnectorIds:
+			return deserializeAgenticConnectorIdList(d, schemas.AgenticPersonaConfiguration_AgenticConnectorIds, &v.AgenticConnectorIds)
+		case schemas.AgenticPersonaConfiguration_AgenticContextIds:
+			return deserializeAgenticContextIdList(d, schemas.AgenticPersonaConfiguration_AgenticContextIds, &v.AgenticContextIds)
+		case schemas.AgenticPersonaConfiguration_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticPersonaConfiguration_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
+		case schemas.AgenticPersonaConfiguration_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgenticPersonaConfiguration_CreatedAt, v.CreatedAt)
+		case schemas.AgenticPersonaConfiguration_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_Description, v.Description)
+		case schemas.AgenticPersonaConfiguration_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_Id, v.Id)
+		case schemas.AgenticPersonaConfiguration_ModelIds:
+			return deserializeAgenticModelIdList(d, schemas.AgenticPersonaConfiguration_ModelIds, &v.ModelIds)
+		case schemas.AgenticPersonaConfiguration_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_Name, v.Name)
+		case schemas.AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId:
+			v.WorkspaceEnforcedPolicyId = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId, v.WorkspaceEnforcedPolicyId)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic persona configuration that the service couldn't return.
+type AgenticPersonaConfigurationError struct {
+
+	// The identifier of the persona configuration.
+	//
+	// This member is required.
+	AgenticPersonaConfigurationId *string
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode AgenticPersonaConfigurationErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticPersonaConfigurationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticPersonaConfigurationError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticPersonaConfigurationError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticPersonaConfigurationId != nil {
+		s.WriteString(schemas.AgenticPersonaConfigurationError_AgenticPersonaConfigurationId, *v.AgenticPersonaConfigurationId)
+	}
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgenticPersonaConfigurationError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AgenticPersonaConfigurationError_Message, *v.Message)
+	}
+}
+func (v *AgenticPersonaConfigurationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticPersonaConfigurationError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticPersonaConfigurationError_AgenticPersonaConfigurationId:
+			v.AgenticPersonaConfigurationId = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfigurationError_AgenticPersonaConfigurationId, v.AgenticPersonaConfigurationId)
+		case schemas.AgenticPersonaConfigurationError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticPersonaConfigurationError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgenticPersonaConfigurationErrorCode(ev)
+			return nil
+		case schemas.AgenticPersonaConfigurationError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfigurationError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Summary information about an agentic persona configuration.
+type AgenticPersonaConfigurationSummary struct {
+
+	// The identifier of the persona configuration.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the persona configuration.
+	//
+	// This member is required.
+	Name *string
+
+	// The management mode of the persona configuration.
+	AgenticManagementMode AgenticManagementMode
+
+	// The description of the persona configuration.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticPersonaConfigurationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticPersonaConfigurationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticPersonaConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode, string(v.AgenticManagementMode))
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.AgenticPersonaConfigurationSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AgenticPersonaConfigurationSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgenticPersonaConfigurationSummary_Name, *v.Name)
+	}
+}
+func (v *AgenticPersonaConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticPersonaConfigurationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
+		case schemas.AgenticPersonaConfigurationSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfigurationSummary_Description, v.Description)
+		case schemas.AgenticPersonaConfigurationSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfigurationSummary_Id, v.Id)
+		case schemas.AgenticPersonaConfigurationSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgenticPersonaConfigurationSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes the current health of the agent on a WorkSpace, as the agent reports
+// it.
+type AgenticRuntimeState struct {
+
+	// The health of the agent. UNKNOWN indicates that the service couldn't determine
+	// the agent's health, for example, because the WorkSpace isn't running.
+	//
+	// This member is required.
+	Status AgenticRuntimeStatus
+
+	// The check or operation that set the agent's health status. This field isn't
+	// returned when the health status is AVAILABLE , and might not be returned for
+	// other statuses. The service can add values, so make sure that your code handles
+	// values that aren't in the list of valid values.
+	ErrorCode AgenticRuntimeErrorCode
+
+	// A description of the agent's health status. This field isn't returned when the
+	// health status is AVAILABLE . It's returned for every other status, even when
+	// ErrorCode isn't returned.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticRuntimeState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticRuntimeState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticRuntimeState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgenticRuntimeState_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.AgenticRuntimeState_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AgenticRuntimeState_Status, string(v.Status))
+	}
+}
+func (v *AgenticRuntimeState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticRuntimeState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticRuntimeState_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticRuntimeState_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgenticRuntimeErrorCode(ev)
+			return nil
+		case schemas.AgenticRuntimeState_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.AgenticRuntimeState_ErrorMessage, v.ErrorMessage)
+		case schemas.AgenticRuntimeState_Status:
+			var ev string
+			if err := d.ReadString(schemas.AgenticRuntimeState_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AgenticRuntimeStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes the agentic configuration of a WorkSpace.
+type AgenticWorkspaceConfiguration struct {
+
+	// The agent runtime of the WorkSpace.
+	//
+	// This member is required.
+	AgentRuntime *WorkspaceAgentRuntime
+
+	// The models associated with the WorkSpace.
+	//
+	// This member is required.
+	Models []WorkspaceModel
+
+	// The agent-enforced policy associated with the WorkSpace. This field is absent
+	// if none is associated.
+	AgentEnforcedPolicy *AgentEnforcedPolicyAssociation
+
+	// The management mode of the persona configuration that the WorkSpace was created
+	// from.
+	AgenticManagementMode AgenticManagementMode
+
+	// The health of the agent on the WorkSpace. This field isn't returned if the
+	// service can't get the agent's health.
+	AgenticRuntimeState *AgenticRuntimeState
+
+	// The connectors associated with the WorkSpace.
+	Connectors []WorkspaceAgenticConnector
+
+	// The contexts associated with the WorkSpace.
+	Contexts []WorkspaceAgenticContext
+
+	// The WorkSpace-enforced policy associated with the WorkSpace. This field is
+	// absent if none is associated.
+	WorkspaceEnforcedPolicy *WorkspaceEnforcedPolicyAssociation
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgenticWorkspaceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgenticWorkspaceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgenticWorkspaceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentEnforcedPolicy != nil {
+		s.WriteStruct(schemas.AgenticWorkspaceConfiguration_AgentEnforcedPolicy)
+		v.AgentEnforcedPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgentRuntime != nil {
+		s.WriteStruct(schemas.AgenticWorkspaceConfiguration_AgentRuntime)
+		v.AgentRuntime.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticWorkspaceConfiguration_AgenticManagementMode, string(v.AgenticManagementMode))
+	}
+	if v.AgenticRuntimeState != nil {
+		s.WriteStruct(schemas.AgenticWorkspaceConfiguration_AgenticRuntimeState)
+		v.AgenticRuntimeState.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Connectors != nil {
+		serializeWorkspaceAgenticConnectorList(s, schemas.AgenticWorkspaceConfiguration_Connectors, v.Connectors)
+	}
+	if v.Contexts != nil {
+		serializeWorkspaceAgenticContextList(s, schemas.AgenticWorkspaceConfiguration_Contexts, v.Contexts)
+	}
+	if v.Models != nil {
+		serializeWorkspaceModelList(s, schemas.AgenticWorkspaceConfiguration_Models, v.Models)
+	}
+	if v.WorkspaceEnforcedPolicy != nil {
+		s.WriteStruct(schemas.AgenticWorkspaceConfiguration_WorkspaceEnforcedPolicy)
+		v.WorkspaceEnforcedPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AgenticWorkspaceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgenticWorkspaceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgenticWorkspaceConfiguration_AgentEnforcedPolicy:
+			v.AgentEnforcedPolicy = &AgentEnforcedPolicyAssociation{}
+			return v.AgentEnforcedPolicy.Deserialize(d)
+		case schemas.AgenticWorkspaceConfiguration_AgentRuntime:
+			v.AgentRuntime = &WorkspaceAgentRuntime{}
+			return v.AgentRuntime.Deserialize(d)
+		case schemas.AgenticWorkspaceConfiguration_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticWorkspaceConfiguration_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
+		case schemas.AgenticWorkspaceConfiguration_AgenticRuntimeState:
+			v.AgenticRuntimeState = &AgenticRuntimeState{}
+			return v.AgenticRuntimeState.Deserialize(d)
+		case schemas.AgenticWorkspaceConfiguration_Connectors:
+			return deserializeWorkspaceAgenticConnectorList(d, schemas.AgenticWorkspaceConfiguration_Connectors, &v.Connectors)
+		case schemas.AgenticWorkspaceConfiguration_Contexts:
+			return deserializeWorkspaceAgenticContextList(d, schemas.AgenticWorkspaceConfiguration_Contexts, &v.Contexts)
+		case schemas.AgenticWorkspaceConfiguration_Models:
+			return deserializeWorkspaceModelList(d, schemas.AgenticWorkspaceConfiguration_Models, &v.Models)
+		case schemas.AgenticWorkspaceConfiguration_WorkspaceEnforcedPolicy:
+			v.WorkspaceEnforcedPolicy = &WorkspaceEnforcedPolicyAssociation{}
+			return v.WorkspaceEnforcedPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes an agent runtime.
+type AgentRuntime struct {
+
+	// The identifier of the agent runtime.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the agent runtime.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentRuntime)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentRuntime) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.AgentRuntime_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AgentRuntime_Name, *v.Name)
+	}
+}
+func (v *AgentRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentRuntime, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentRuntime_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AgentRuntime_Id, v.Id)
+		case schemas.AgentRuntime_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AgentRuntime_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes an agent runtime that the service couldn't return.
+type AgentRuntimeError struct {
+
+	// The identifier of the agent runtime.
+	//
+	// This member is required.
+	AgentRuntimeId *string
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode AgentRuntimeErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentRuntimeError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentRuntimeError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentRuntimeError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentRuntimeId != nil {
+		s.WriteString(schemas.AgentRuntimeError_AgentRuntimeId, *v.AgentRuntimeId)
+	}
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.AgentRuntimeError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.AgentRuntimeError_Message, *v.Message)
+	}
+}
+func (v *AgentRuntimeError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentRuntimeError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentRuntimeError_AgentRuntimeId:
+			v.AgentRuntimeId = new(string)
+			return d.ReadString(schemas.AgentRuntimeError_AgentRuntimeId, v.AgentRuntimeId)
+		case schemas.AgentRuntimeError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.AgentRuntimeError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = AgentRuntimeErrorCode(ev)
+			return nil
+		case schemas.AgentRuntimeError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AgentRuntimeError_Message, v.Message)
 		}
 		return nil
 	})
@@ -1016,7 +2880,9 @@ func (v *ConnectionAlias) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AliasId != nil {
 		s.WriteString(schemas.ConnectionAlias_AliasId, *v.AliasId)
 	}
-	serializeConnectionAliasAssociationList(s, schemas.ConnectionAlias_Associations, v.Associations)
+	if v.Associations != nil {
+		serializeConnectionAliasAssociationList(s, schemas.ConnectionAlias_Associations, v.Associations)
+	}
 	if v.ConnectionString != nil {
 		s.WriteString(schemas.ConnectionAlias_ConnectionString, *v.ConnectionString)
 	}
@@ -1311,7 +3177,9 @@ func (v *DefaultClientBrandingAttributes) SerializeMembers(s smithy.ShapeSeriali
 	if v.ForgotPasswordLink != nil {
 		s.WriteString(schemas.DefaultClientBrandingAttributes_ForgotPasswordLink, *v.ForgotPasswordLink)
 	}
-	serializeLoginMessage(s, schemas.DefaultClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	if v.LoginMessage != nil {
+		serializeLoginMessage(s, schemas.DefaultClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	}
 	if v.LogoUrl != nil {
 		s.WriteString(schemas.DefaultClientBrandingAttributes_LogoUrl, *v.LogoUrl)
 	}
@@ -1398,7 +3266,9 @@ func (v *DefaultImportClientBrandingAttributes) SerializeMembers(s smithy.ShapeS
 	if v.ForgotPasswordLink != nil {
 		s.WriteString(schemas.DefaultImportClientBrandingAttributes_ForgotPasswordLink, *v.ForgotPasswordLink)
 	}
-	serializeLoginMessage(s, schemas.DefaultImportClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	if v.LoginMessage != nil {
+		serializeLoginMessage(s, schemas.DefaultImportClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	}
 	if v.Logo != nil {
 		s.WriteBlob(schemas.DefaultImportClientBrandingAttributes_Logo, v.Logo)
 	}
@@ -1552,7 +3422,9 @@ func (v *DescribeWorkspaceDirectoriesFilter) SerializeMembers(s smithy.ShapeSeri
 	if v.Name != "" {
 		s.WriteString(schemas.DescribeWorkspaceDirectoriesFilter_Name, string(v.Name))
 	}
-	serializeDescribeWorkspaceDirectoriesFilterValues(s, schemas.DescribeWorkspaceDirectoriesFilter_Values, v.Values)
+	if v.Values != nil {
+		serializeDescribeWorkspaceDirectoriesFilterValues(s, schemas.DescribeWorkspaceDirectoriesFilter_Values, v.Values)
+	}
 }
 func (v *DescribeWorkspaceDirectoriesFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeWorkspaceDirectoriesFilter, func(s *smithy.Schema) error {
@@ -1605,7 +3477,9 @@ func (v *DescribeWorkspacesPoolsFilter) SerializeMembers(s smithy.ShapeSerialize
 	if v.Operator != "" {
 		s.WriteString(schemas.DescribeWorkspacesPoolsFilter_Operator, string(v.Operator))
 	}
-	serializeDescribeWorkspacesPoolsFilterValues(s, schemas.DescribeWorkspacesPoolsFilter_Values, v.Values)
+	if v.Values != nil {
+		serializeDescribeWorkspacesPoolsFilterValues(s, schemas.DescribeWorkspacesPoolsFilter_Values, v.Values)
+	}
 }
 func (v *DescribeWorkspacesPoolsFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeWorkspacesPoolsFilter, func(s *smithy.Schema) error {
@@ -2234,7 +4108,9 @@ func (v *IosClientBrandingAttributes) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ForgotPasswordLink != nil {
 		s.WriteString(schemas.IosClientBrandingAttributes_ForgotPasswordLink, *v.ForgotPasswordLink)
 	}
-	serializeLoginMessage(s, schemas.IosClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	if v.LoginMessage != nil {
+		serializeLoginMessage(s, schemas.IosClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	}
 	if v.Logo2xUrl != nil {
 		s.WriteString(schemas.IosClientBrandingAttributes_Logo2xUrl, *v.Logo2xUrl)
 	}
@@ -2354,7 +4230,9 @@ func (v *IosImportClientBrandingAttributes) SerializeMembers(s smithy.ShapeSeria
 	if v.ForgotPasswordLink != nil {
 		s.WriteString(schemas.IosImportClientBrandingAttributes_ForgotPasswordLink, *v.ForgotPasswordLink)
 	}
-	serializeLoginMessage(s, schemas.IosImportClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	if v.LoginMessage != nil {
+		serializeLoginMessage(s, schemas.IosImportClientBrandingAttributes_LoginMessage, v.LoginMessage)
+	}
 	if v.Logo != nil {
 		s.WriteBlob(schemas.IosImportClientBrandingAttributes_Logo, v.Logo)
 	}
@@ -2471,6 +4349,154 @@ func (v *MicrosoftEntraConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MicrosoftEntraConfig_TenantId:
 			v.TenantId = new(string)
 			return d.ReadString(schemas.MicrosoftEntraConfig_TenantId, v.TenantId)
+		}
+		return nil
+	})
+}
+
+// Describes a model from the supported model catalog.
+type Model struct {
+
+	// The identifier of the model.
+	//
+	// This member is required.
+	ModelId *string
+
+	// The name of the model.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Model) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Model)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Model) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModelId != nil {
+		s.WriteString(schemas.Model_ModelId, *v.ModelId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Model_Name, *v.Name)
+	}
+}
+func (v *Model) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Model, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Model_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.Model_ModelId, v.ModelId)
+		case schemas.Model_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Model_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes a model that the service couldn't return.
+type ModelError struct {
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode ModelErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	// The identifier of the model.
+	//
+	// This member is required.
+	ModelId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.ModelError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ModelError_Message, *v.Message)
+	}
+	if v.ModelId != nil {
+		s.WriteString(schemas.ModelError_ModelId, *v.ModelId)
+	}
+}
+func (v *ModelError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.ModelError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = ModelErrorCode(ev)
+			return nil
+		case schemas.ModelError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ModelError_Message, v.Message)
+		case schemas.ModelError_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.ModelError_ModelId, v.ModelId)
+		}
+		return nil
+	})
+}
+
+// Summary information about a model in the supported model catalog.
+type ModelSummary struct {
+
+	// The identifier of the model.
+	//
+	// This member is required.
+	ModelId *string
+
+	// The name of the model.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModelId != nil {
+		s.WriteString(schemas.ModelSummary_ModelId, *v.ModelId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ModelSummary_Name, *v.Name)
+	}
+}
+func (v *ModelSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelSummary_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.ModelSummary_ModelId, v.ModelId)
+		case schemas.ModelSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ModelSummary_Name, v.Name)
 		}
 		return nil
 	})
@@ -2924,9 +4950,21 @@ type SelfservicePermissions struct {
 	// WorkSpace.
 	ChangeComputeType ReconnectEnum
 
+	// Specifies whether users can use End User Advisor in the WorkSpaces client for
+	// Windows to see their session health and get recommended actions for common
+	// issues. The default value is ENABLED . For more information, see Proactive
+	// troubleshooting for your WorkSpaces users.
+	EnableEndUserAdvisor ReconnectEnum
+
 	// Specifies whether users can increase the volume size of the drives on their
 	// WorkSpace.
 	IncreaseVolumeSize ReconnectEnum
+
+	// Specifies whether users can enable or disable nested virtualization on their
+	// WorkSpace. The default value is DISABLED . For more information, see [Nested virtualization for Amazon WorkSpaces].
+	//
+	// [Nested virtualization for Amazon WorkSpaces]: https://docs.aws.amazon.com/workspaces/latest/adminguide/nested-virtualization.html
+	NestedVirtualization ReconnectEnum
 
 	// Specifies whether users can rebuild the operating system of a WorkSpace to its
 	// original state.
@@ -2951,8 +4989,14 @@ func (v *SelfservicePermissions) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ChangeComputeType != "" {
 		s.WriteString(schemas.SelfservicePermissions_ChangeComputeType, string(v.ChangeComputeType))
 	}
+	if v.EnableEndUserAdvisor != "" {
+		s.WriteString(schemas.SelfservicePermissions_EnableEndUserAdvisor, string(v.EnableEndUserAdvisor))
+	}
 	if v.IncreaseVolumeSize != "" {
 		s.WriteString(schemas.SelfservicePermissions_IncreaseVolumeSize, string(v.IncreaseVolumeSize))
+	}
+	if v.NestedVirtualization != "" {
+		s.WriteString(schemas.SelfservicePermissions_NestedVirtualization, string(v.NestedVirtualization))
 	}
 	if v.RebuildWorkspace != "" {
 		s.WriteString(schemas.SelfservicePermissions_RebuildWorkspace, string(v.RebuildWorkspace))
@@ -2974,12 +5018,26 @@ func (v *SelfservicePermissions) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ChangeComputeType = ReconnectEnum(ev)
 			return nil
+		case schemas.SelfservicePermissions_EnableEndUserAdvisor:
+			var ev string
+			if err := d.ReadString(schemas.SelfservicePermissions_EnableEndUserAdvisor, &ev); err != nil {
+				return err
+			}
+			v.EnableEndUserAdvisor = ReconnectEnum(ev)
+			return nil
 		case schemas.SelfservicePermissions_IncreaseVolumeSize:
 			var ev string
 			if err := d.ReadString(schemas.SelfservicePermissions_IncreaseVolumeSize, &ev); err != nil {
 				return err
 			}
 			v.IncreaseVolumeSize = ReconnectEnum(ev)
+			return nil
+		case schemas.SelfservicePermissions_NestedVirtualization:
+			var ev string
+			if err := d.ReadString(schemas.SelfservicePermissions_NestedVirtualization, &ev); err != nil {
+				return err
+			}
+			v.NestedVirtualization = ReconnectEnum(ev)
 			return nil
 		case schemas.SelfservicePermissions_RebuildWorkspace:
 			var ev string
@@ -3080,7 +5138,9 @@ func (v *StandbyWorkspace) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PrimaryWorkspaceId != nil {
 		s.WriteString(schemas.StandbyWorkspace_PrimaryWorkspaceId, *v.PrimaryWorkspaceId)
 	}
-	serializeTagList(s, schemas.StandbyWorkspace_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.StandbyWorkspace_Tags, v.Tags)
+	}
 	if v.VolumeEncryptionKey != nil {
 		s.WriteString(schemas.StandbyWorkspace_VolumeEncryptionKey, *v.VolumeEncryptionKey)
 	}
@@ -3310,11 +5370,15 @@ func (v *StreamingProperties) SerializeMembers(s smithy.ShapeSerializer) {
 		v.GlobalAccelerator.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStorageConnectors(s, schemas.StreamingProperties_StorageConnectors, v.StorageConnectors)
+	if v.StorageConnectors != nil {
+		serializeStorageConnectors(s, schemas.StreamingProperties_StorageConnectors, v.StorageConnectors)
+	}
 	if v.StreamingExperiencePreferredProtocol != "" {
 		s.WriteString(schemas.StreamingProperties_StreamingExperiencePreferredProtocol, string(v.StreamingExperiencePreferredProtocol))
 	}
-	serializeUserSettings(s, schemas.StreamingProperties_UserSettings, v.UserSettings)
+	if v.UserSettings != nil {
+		serializeUserSettings(s, schemas.StreamingProperties_UserSettings, v.UserSettings)
+	}
 }
 func (v *StreamingProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StreamingProperties, func(s *smithy.Schema) error {
@@ -3714,6 +5778,9 @@ type Workspace struct {
 	// Amazon WorkSpaces does not support asymmetric KMS keys.
 	VolumeEncryptionKey *string
 
+	// The category of the WorkSpace: PERSONAL or AGENTIC .
+	WorkspaceCategory WorkspaceCategory
+
 	// The identifier of the WorkSpace.
 	WorkspaceId *string
 
@@ -3759,12 +5826,18 @@ func (v *Workspace) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Ipv6Address != nil {
 		s.WriteString(schemas.Workspace_Ipv6Address, *v.Ipv6Address)
 	}
-	serializeModificationStateList(s, schemas.Workspace_ModificationStates, v.ModificationStates)
-	serializeRelatedWorkspaces(s, schemas.Workspace_RelatedWorkspaces, v.RelatedWorkspaces)
+	if v.ModificationStates != nil {
+		serializeModificationStateList(s, schemas.Workspace_ModificationStates, v.ModificationStates)
+	}
+	if v.RelatedWorkspaces != nil {
+		serializeRelatedWorkspaces(s, schemas.Workspace_RelatedWorkspaces, v.RelatedWorkspaces)
+	}
 	if v.RootVolumeEncryptionEnabled != nil {
 		s.WriteBool(schemas.Workspace_RootVolumeEncryptionEnabled, *v.RootVolumeEncryptionEnabled)
 	}
-	serializeStandbyWorkspacesPropertiesList(s, schemas.Workspace_StandbyWorkspacesProperties, v.StandbyWorkspacesProperties)
+	if v.StandbyWorkspacesProperties != nil {
+		serializeStandbyWorkspacesPropertiesList(s, schemas.Workspace_StandbyWorkspacesProperties, v.StandbyWorkspacesProperties)
+	}
 	if v.State != "" {
 		s.WriteString(schemas.Workspace_State, string(v.State))
 	}
@@ -3779,6 +5852,9 @@ func (v *Workspace) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.VolumeEncryptionKey != nil {
 		s.WriteString(schemas.Workspace_VolumeEncryptionKey, *v.VolumeEncryptionKey)
+	}
+	if v.WorkspaceCategory != "" {
+		s.WriteString(schemas.Workspace_WorkspaceCategory, string(v.WorkspaceCategory))
 	}
 	if v.WorkspaceId != nil {
 		s.WriteString(schemas.Workspace_WorkspaceId, *v.WorkspaceId)
@@ -3847,6 +5923,13 @@ func (v *Workspace) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Workspace_VolumeEncryptionKey:
 			v.VolumeEncryptionKey = new(string)
 			return d.ReadString(schemas.Workspace_VolumeEncryptionKey, v.VolumeEncryptionKey)
+		case schemas.Workspace_WorkspaceCategory:
+			var ev string
+			if err := d.ReadString(schemas.Workspace_WorkspaceCategory, &ev); err != nil {
+				return err
+			}
+			v.WorkspaceCategory = WorkspaceCategory(ev)
+			return nil
 		case schemas.Workspace_WorkspaceId:
 			v.WorkspaceId = new(string)
 			return d.ReadString(schemas.Workspace_WorkspaceId, v.WorkspaceId)
@@ -4016,6 +6099,170 @@ func (v *WorkspaceAccessProperties) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// Describes an agentic connector associated with a WorkSpace.
+type WorkspaceAgenticConnector struct {
+
+	// The identifier of the connector.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the connector.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceAgenticConnector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceAgenticConnector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceAgenticConnector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceAgenticConnector_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceAgenticConnector_Name, *v.Name)
+	}
+}
+func (v *WorkspaceAgenticConnector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceAgenticConnector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceAgenticConnector_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceAgenticConnector_Id, v.Id)
+		case schemas.WorkspaceAgenticConnector_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceAgenticConnector_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes an agentic context associated with a WorkSpace.
+type WorkspaceAgenticContext struct {
+
+	// The type of the context. Valid values:
+	//
+	//   - STEERING – Guidance that shapes how the agent behaves.
+	//
+	//   - SKILL – A reusable capability that the agent can use.
+	//
+	//   - WORKFLOW – A multi-step procedure that the agent follows.
+	//
+	// This member is required.
+	ContextType AgenticContextType
+
+	// The name of the Markdown file that the context is written to on the WorkSpace.
+	//
+	// This member is required.
+	FileName *string
+
+	// The identifier of the context.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the context.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceAgenticContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceAgenticContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceAgenticContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextType != "" {
+		s.WriteString(schemas.WorkspaceAgenticContext_ContextType, string(v.ContextType))
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.WorkspaceAgenticContext_FileName, *v.FileName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceAgenticContext_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceAgenticContext_Name, *v.Name)
+	}
+}
+func (v *WorkspaceAgenticContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceAgenticContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceAgenticContext_ContextType:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceAgenticContext_ContextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = AgenticContextType(ev)
+			return nil
+		case schemas.WorkspaceAgenticContext_FileName:
+			v.FileName = new(string)
+			return d.ReadString(schemas.WorkspaceAgenticContext_FileName, v.FileName)
+		case schemas.WorkspaceAgenticContext_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceAgenticContext_Id, v.Id)
+		case schemas.WorkspaceAgenticContext_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceAgenticContext_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Describes the agent runtime of a WorkSpace.
+type WorkspaceAgentRuntime struct {
+
+	// The identifier of the agent runtime.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the agent runtime.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceAgentRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceAgentRuntime)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceAgentRuntime) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceAgentRuntime_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceAgentRuntime_Name, *v.Name)
+	}
+}
+func (v *WorkspaceAgentRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceAgentRuntime, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceAgentRuntime_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceAgentRuntime_Id, v.Id)
+		case schemas.WorkspaceAgentRuntime_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceAgentRuntime_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Describes the WorkSpace application.
 type WorkSpaceApplication struct {
 
@@ -4077,8 +6324,12 @@ func (v *WorkSpaceApplication) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.State != "" {
 		s.WriteString(schemas.WorkSpaceApplication_State, string(v.State))
 	}
-	serializeComputeList(s, schemas.WorkSpaceApplication_SupportedComputeTypeNames, v.SupportedComputeTypeNames)
-	serializeOperatingSystemNameList(s, schemas.WorkSpaceApplication_SupportedOperatingSystemNames, v.SupportedOperatingSystemNames)
+	if v.SupportedComputeTypeNames != nil {
+		serializeComputeList(s, schemas.WorkSpaceApplication_SupportedComputeTypeNames, v.SupportedComputeTypeNames)
+	}
+	if v.SupportedOperatingSystemNames != nil {
+		serializeOperatingSystemNameList(s, schemas.WorkSpaceApplication_SupportedOperatingSystemNames, v.SupportedOperatingSystemNames)
+	}
 }
 func (v *WorkSpaceApplication) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkSpaceApplication, func(s *smithy.Schema) error {
@@ -4137,7 +6388,9 @@ func (v *WorkSpaceApplicationDeployment) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkSpaceApplicationDeployment) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWorkspaceResourceAssociationList(s, schemas.WorkSpaceApplicationDeployment_Associations, v.Associations)
+	if v.Associations != nil {
+		serializeWorkspaceResourceAssociationList(s, schemas.WorkSpaceApplicationDeployment_Associations, v.Associations)
+	}
 }
 func (v *WorkSpaceApplicationDeployment) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkSpaceApplicationDeployment, func(s *smithy.Schema) error {
@@ -4555,6 +6808,9 @@ type WorkspaceDirectory struct {
 	// The name fo the WorkSpace directory.
 	WorkspaceDirectoryName *string
 
+	// Indicates how users are set up on the WorkSpace operating system.
+	WorkspaceOsUserMode WorkspaceOSUserMode
+
 	// The identifier of the security group that is assigned to new WorkSpaces.
 	WorkspaceSecurityGroupId *string
 
@@ -4596,8 +6852,12 @@ func (v *WorkspaceDirectory) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DirectoryType != "" {
 		s.WriteString(schemas.WorkspaceDirectory_DirectoryType, string(v.DirectoryType))
 	}
-	serializeDnsIpAddresses(s, schemas.WorkspaceDirectory_DnsIpAddresses, v.DnsIpAddresses)
-	serializeDnsIpv6Addresses(s, schemas.WorkspaceDirectory_DnsIpv6Addresses, v.DnsIpv6Addresses)
+	if v.DnsIpAddresses != nil {
+		serializeDnsIpAddresses(s, schemas.WorkspaceDirectory_DnsIpAddresses, v.DnsIpAddresses)
+	}
+	if v.DnsIpv6Addresses != nil {
+		serializeDnsIpv6Addresses(s, schemas.WorkspaceDirectory_DnsIpv6Addresses, v.DnsIpv6Addresses)
+	}
 	if v.EndpointEncryptionMode != "" {
 		s.WriteString(schemas.WorkspaceDirectory_EndpointEncryptionMode, string(v.EndpointEncryptionMode))
 	}
@@ -4638,7 +6898,9 @@ func (v *WorkspaceDirectory) SerializeMembers(s smithy.ShapeSerializer) {
 		v.StreamingProperties.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSubnetIds(s, schemas.WorkspaceDirectory_SubnetIds, v.SubnetIds)
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.WorkspaceDirectory_SubnetIds, v.SubnetIds)
+	}
 	if v.Tenancy != "" {
 		s.WriteString(schemas.WorkspaceDirectory_Tenancy, string(v.Tenancy))
 	}
@@ -4661,13 +6923,18 @@ func (v *WorkspaceDirectory) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.WorkspaceDirectoryName != nil {
 		s.WriteString(schemas.WorkspaceDirectory_WorkspaceDirectoryName, *v.WorkspaceDirectoryName)
 	}
+	if v.WorkspaceOsUserMode != "" {
+		s.WriteString(schemas.WorkspaceDirectory_WorkspaceOsUserMode, string(v.WorkspaceOsUserMode))
+	}
 	if v.WorkspaceSecurityGroupId != nil {
 		s.WriteString(schemas.WorkspaceDirectory_WorkspaceSecurityGroupId, *v.WorkspaceSecurityGroupId)
 	}
 	if v.WorkspaceType != "" {
 		s.WriteString(schemas.WorkspaceDirectory_WorkspaceType, string(v.WorkspaceType))
 	}
-	serializeIpGroupIdList(s, schemas.WorkspaceDirectory_ipGroupIds, v.IpGroupIds)
+	if v.IpGroupIds != nil {
+		serializeIpGroupIdList(s, schemas.WorkspaceDirectory_ipGroupIds, v.IpGroupIds)
+	}
 }
 func (v *WorkspaceDirectory) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkspaceDirectory, func(s *smithy.Schema) error {
@@ -4767,6 +7034,13 @@ func (v *WorkspaceDirectory) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.WorkspaceDirectory_WorkspaceDirectoryName:
 			v.WorkspaceDirectoryName = new(string)
 			return d.ReadString(schemas.WorkspaceDirectory_WorkspaceDirectoryName, v.WorkspaceDirectoryName)
+		case schemas.WorkspaceDirectory_WorkspaceOsUserMode:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceDirectory_WorkspaceOsUserMode, &ev); err != nil {
+				return err
+			}
+			v.WorkspaceOsUserMode = WorkspaceOSUserMode(ev)
+			return nil
 		case schemas.WorkspaceDirectory_WorkspaceSecurityGroupId:
 			v.WorkspaceSecurityGroupId = new(string)
 			return d.ReadString(schemas.WorkspaceDirectory_WorkspaceSecurityGroupId, v.WorkspaceSecurityGroupId)
@@ -4779,6 +7053,373 @@ func (v *WorkspaceDirectory) Deserialize(d smithy.ShapeDeserializer) error {
 			return nil
 		case schemas.WorkspaceDirectory_ipGroupIds:
 			return deserializeIpGroupIdList(d, schemas.WorkspaceDirectory_ipGroupIds, &v.IpGroupIds)
+		}
+		return nil
+	})
+}
+
+// Describes a WorkSpace-enforced policy.
+type WorkspaceEnforcedPolicy struct {
+
+	// The time when the WorkSpace-enforced policy was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the WorkSpace-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	// Specifies the policy document, in JSON format, that defines the enforced
+	// policy. It can be up to 65,536 characters long.
+	//
+	// This member is required.
+	PolicyBody *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceEnforcedPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceEnforcedPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceEnforcedPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.WorkspaceEnforcedPolicy_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicy_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicy_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicy_Owner, string(v.Owner))
+	}
+	if v.PolicyBody != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicy_PolicyBody, *v.PolicyBody)
+	}
+}
+func (v *WorkspaceEnforcedPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceEnforcedPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceEnforcedPolicy_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.WorkspaceEnforcedPolicy_CreatedAt, v.CreatedAt)
+		case schemas.WorkspaceEnforcedPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicy_Id, v.Id)
+		case schemas.WorkspaceEnforcedPolicy_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicy_Name, v.Name)
+		case schemas.WorkspaceEnforcedPolicy_Owner:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicy_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
+		case schemas.WorkspaceEnforcedPolicy_PolicyBody:
+			v.PolicyBody = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicy_PolicyBody, v.PolicyBody)
+		}
+		return nil
+	})
+}
+
+// Describes the WorkSpace-enforced policy associated with a WorkSpace, and
+// whether the WorkSpace has applied it.
+type WorkspaceEnforcedPolicyAssociation struct {
+
+	// The identifier of the policy.
+	//
+	// This member is required.
+	PolicyId *string
+
+	// The reason that the policy wasn't applied. This field is returned only when
+	// SyncStatus is FAILED because of this policy. If SyncStatus is FAILED and this
+	// field isn't returned, the failure has another cause.
+	ErrorCode EnforcedPolicyErrorCode
+
+	// A description of why the policy wasn't applied to the WorkSpace. This field is
+	// usually returned when ErrorCode is returned.
+	ErrorMessage *string
+
+	// Whether the policy is applied:
+	//
+	//   - PENDING_UPDATE – The WorkSpace hasn't confirmed the policy yet.
+	//
+	//   - IN_SYNC – The policy is applied.
+	//
+	//   - FAILED – The policy isn't applied.
+	//
+	// This field isn't returned if the service can't determine the status. Don't
+	// treat a missing value as IN_SYNC .
+	SyncStatus EnforcedPolicySyncStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceEnforcedPolicyAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceEnforcedPolicyAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceEnforcedPolicyAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyAssociation_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyAssociation_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyAssociation_PolicyId, *v.PolicyId)
+	}
+	if v.SyncStatus != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyAssociation_SyncStatus, string(v.SyncStatus))
+	}
+}
+func (v *WorkspaceEnforcedPolicyAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceEnforcedPolicyAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceEnforcedPolicyAssociation_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicyAssociation_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = EnforcedPolicyErrorCode(ev)
+			return nil
+		case schemas.WorkspaceEnforcedPolicyAssociation_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyAssociation_ErrorMessage, v.ErrorMessage)
+		case schemas.WorkspaceEnforcedPolicyAssociation_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyAssociation_PolicyId, v.PolicyId)
+		case schemas.WorkspaceEnforcedPolicyAssociation_SyncStatus:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicyAssociation_SyncStatus, &ev); err != nil {
+				return err
+			}
+			v.SyncStatus = EnforcedPolicySyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes a WorkSpace-enforced policy that the service couldn't return.
+type WorkspaceEnforcedPolicyError struct {
+
+	// The reason that the service couldn't return the item. NOT_FOUND indicates that
+	// the item doesn't exist or isn't available to your account.
+	//
+	// This member is required.
+	ErrorCode WorkspaceEnforcedPolicyErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	// The identifier of the policy.
+	//
+	// This member is required.
+	PolicyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceEnforcedPolicyError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceEnforcedPolicyError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceEnforcedPolicyError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyError_ErrorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyError_Message, *v.Message)
+	}
+	if v.PolicyId != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyError_PolicyId, *v.PolicyId)
+	}
+}
+func (v *WorkspaceEnforcedPolicyError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceEnforcedPolicyError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceEnforcedPolicyError_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicyError_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = WorkspaceEnforcedPolicyErrorCode(ev)
+			return nil
+		case schemas.WorkspaceEnforcedPolicyError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyError_Message, v.Message)
+		case schemas.WorkspaceEnforcedPolicyError_PolicyId:
+			v.PolicyId = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyError_PolicyId, v.PolicyId)
+		}
+		return nil
+	})
+}
+
+// Summary information about a WorkSpace-enforced policy in a list.
+type WorkspaceEnforcedPolicyListSummary struct {
+
+	// The identifier of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the WorkSpace-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceEnforcedPolicyListSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceEnforcedPolicyListSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceEnforcedPolicyListSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyListSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyListSummary_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicyListSummary_Owner, string(v.Owner))
+	}
+}
+func (v *WorkspaceEnforcedPolicyListSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceEnforcedPolicyListSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceEnforcedPolicyListSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyListSummary_Id, v.Id)
+		case schemas.WorkspaceEnforcedPolicyListSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicyListSummary_Name, v.Name)
+		case schemas.WorkspaceEnforcedPolicyListSummary_Owner:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicyListSummary_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary information about a WorkSpace-enforced policy.
+type WorkspaceEnforcedPolicySummary struct {
+
+	// The time when the WorkSpace-enforced policy was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the WorkSpace-enforced policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The owner of the WorkSpace-enforced policy:
+	//
+	//   - SELF – Your account owns the policy.
+	//
+	//   - AMAZON – Amazon owns the policy. You can use it, but you can't change or
+	//   delete it.
+	//
+	// This member is required.
+	Owner ResourceOwnerType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceEnforcedPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceEnforcedPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceEnforcedPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.WorkspaceEnforcedPolicySummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicySummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceEnforcedPolicySummary_Name, *v.Name)
+	}
+	if v.Owner != "" {
+		s.WriteString(schemas.WorkspaceEnforcedPolicySummary_Owner, string(v.Owner))
+	}
+}
+func (v *WorkspaceEnforcedPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceEnforcedPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceEnforcedPolicySummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.WorkspaceEnforcedPolicySummary_CreatedAt, v.CreatedAt)
+		case schemas.WorkspaceEnforcedPolicySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicySummary_Id, v.Id)
+		case schemas.WorkspaceEnforcedPolicySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceEnforcedPolicySummary_Name, v.Name)
+		case schemas.WorkspaceEnforcedPolicySummary_Owner:
+			var ev string
+			if err := d.ReadString(schemas.WorkspaceEnforcedPolicySummary_Owner, &ev); err != nil {
+				return err
+			}
+			v.Owner = ResourceOwnerType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -4849,7 +7490,9 @@ func (v *WorkspaceImage) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ErrorCode != nil {
 		s.WriteString(schemas.WorkspaceImage_ErrorCode, *v.ErrorCode)
 	}
-	serializeErrorDetailsList(s, schemas.WorkspaceImage_ErrorDetails, v.ErrorDetails)
+	if v.ErrorDetails != nil {
+		serializeErrorDetailsList(s, schemas.WorkspaceImage_ErrorDetails, v.ErrorDetails)
+	}
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.WorkspaceImage_ErrorMessage, *v.ErrorMessage)
 	}
@@ -4930,6 +7573,50 @@ func (v *WorkspaceImage) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes a model associated with a WorkSpace.
+type WorkspaceModel struct {
+
+	// The identifier of the model.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the model.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkspaceModel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkspaceModel)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkspaceModel) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.WorkspaceModel_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkspaceModel_Name, *v.Name)
+	}
+}
+func (v *WorkspaceModel) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkspaceModel, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkspaceModel_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.WorkspaceModel_Id, v.Id)
+		case schemas.WorkspaceModel_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkspaceModel_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Describes a WorkSpace.
 type WorkspaceProperties struct {
 
@@ -4955,8 +7642,8 @@ type WorkspaceProperties struct {
 	//
 	//   - Only available for WorkSpaces created with PCoIP bundles.
 	//
-	//   - The Protocols property is case sensitive. Ensure you use PCOIP or DCV
-	//   (formerly WSP).
+	//   - The Protocols property is case sensitive. Make sure you specify PCOIP or WSP
+	//   . To use DCV, specify WSP .
 	//
 	//   - Unavailable for Windows 7 WorkSpaces and WorkSpaces using GPU-based bundles
 	//   (Graphics, GraphicsPro, Graphics.g4dn, GraphicsPro.g4dn, Graphics.g6, and
@@ -5018,7 +7705,9 @@ func (v *WorkspaceProperties) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OperatingSystemName != "" {
 		s.WriteString(schemas.WorkspaceProperties_OperatingSystemName, string(v.OperatingSystemName))
 	}
-	serializeProtocolList(s, schemas.WorkspaceProperties_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeProtocolList(s, schemas.WorkspaceProperties_Protocols, v.Protocols)
+	}
 	if v.RootVolumeSizeGib != nil {
 		s.WriteInt32(schemas.WorkspaceProperties_RootVolumeSizeGib, *v.RootVolumeSizeGib)
 	}
@@ -5105,6 +7794,35 @@ type WorkspaceRequest struct {
 	// This member is required.
 	UserName *string
 
+	// The identifier of the agentic persona configuration to apply when you create
+	// the WorkSpace. If you omit this field, the service creates the WorkSpace without
+	// a persona configuration.
+	//
+	// The persona configuration must be in your account, and your account must have
+	// its agentic models set up. The models in the persona configuration must be
+	// allowed for your account, and its connectors must be activated.
+	//
+	// The bundle must meet all of these requirements:
+	//
+	//   - It runs Windows Server 2025.
+	//
+	//   - It uses the DCV (formerly WSP) protocol.
+	//
+	//   - It isn't a Bring Your Own License or Bring Your Own Protocol bundle.
+	//
+	//   - It doesn't use the Value, Standard, or Performance compute type.
+	//
+	// If the persona configuration isn't found or your account can't use it, the
+	// request is listed in FailedRequests with the error code
+	// AgenticWorkspaceInvalidPersona , and the WorkSpace isn't created. An unsupported
+	// bundle is also listed in FailedRequests , and the WorkSpace isn't created.
+	//
+	// A WorkSpace that you create with a persona configuration has the AGENTIC
+	// category. If you delete the persona configuration before the WorkSpace is
+	// provisioned, the WorkSpace goes to the ERROR state with the error code
+	// AgenticConfiguration.PersonaNotFound .
+	AgenticPersonaConfigurationId *string
+
 	// The IPv6 address for the WorkSpace.
 	Ipv6Address *string
 
@@ -5141,6 +7859,9 @@ func (v *WorkspaceRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkspaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticPersonaConfigurationId != nil {
+		s.WriteString(schemas.WorkspaceRequest_AgenticPersonaConfigurationId, *v.AgenticPersonaConfigurationId)
+	}
 	if v.BundleId != nil {
 		s.WriteString(schemas.WorkspaceRequest_BundleId, *v.BundleId)
 	}
@@ -5153,7 +7874,9 @@ func (v *WorkspaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RootVolumeEncryptionEnabled != nil {
 		s.WriteBool(schemas.WorkspaceRequest_RootVolumeEncryptionEnabled, *v.RootVolumeEncryptionEnabled)
 	}
-	serializeTagList(s, schemas.WorkspaceRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.WorkspaceRequest_Tags, v.Tags)
+	}
 	if v.UserName != nil {
 		s.WriteString(schemas.WorkspaceRequest_UserName, *v.UserName)
 	}
@@ -5175,6 +7898,9 @@ func (v *WorkspaceRequest) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *WorkspaceRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkspaceRequest, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.WorkspaceRequest_AgenticPersonaConfigurationId:
+			v.AgenticPersonaConfigurationId = new(string)
+			return d.ReadString(schemas.WorkspaceRequest_AgenticPersonaConfigurationId, v.AgenticPersonaConfigurationId)
 		case schemas.WorkspaceRequest_BundleId:
 			v.BundleId = new(string)
 			return d.ReadString(schemas.WorkspaceRequest_BundleId, v.BundleId)
@@ -5338,7 +8064,9 @@ func (v *WorkspacesIpGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupName != nil {
 		s.WriteString(schemas.WorkspacesIpGroup_groupName, *v.GroupName)
 	}
-	serializeIpRuleList(s, schemas.WorkspacesIpGroup_userRules, v.UserRules)
+	if v.UserRules != nil {
+		serializeIpRuleList(s, schemas.WorkspacesIpGroup_userRules, v.UserRules)
+	}
 }
 func (v *WorkspacesIpGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkspacesIpGroup, func(s *smithy.Schema) error {
@@ -5455,7 +8183,9 @@ func (v *WorkspacesPool) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DirectoryId != nil {
 		s.WriteString(schemas.WorkspacesPool_DirectoryId, *v.DirectoryId)
 	}
-	serializeWorkspacesPoolErrors(s, schemas.WorkspacesPool_Errors, v.Errors)
+	if v.Errors != nil {
+		serializeWorkspacesPoolErrors(s, schemas.WorkspacesPool_Errors, v.Errors)
+	}
 	if v.PoolArn != nil {
 		s.WriteString(schemas.WorkspacesPool_PoolArn, *v.PoolArn)
 	}

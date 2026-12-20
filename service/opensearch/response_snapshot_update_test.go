@@ -235,6 +235,31 @@ func TestUpdateResponseSnapshot_AddDirectQueryDataSource(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AddReplicationPeer(t *testing.T) {
+	want := &AddReplicationPeerOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.AddReplicationPeer, schemas.AddReplicationPeerResponse, schemas.AddReplicationPeerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AddReplicationPeer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AddTags(t *testing.T) {
 	want := &AddTagsOutput{}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
@@ -478,6 +503,33 @@ func TestUpdateResponseSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelIngestionJob(t *testing.T) {
+	want := &CancelIngestionJobOutput{
+		IngestionJobId:   ptr.String("__IngestionJobId__"),
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		Status:           types.IngestionJobStatus("CREATING"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelIngestionJob, schemas.CancelIngestionJobResponse, schemas.CancelIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	want := &CancelServiceSoftwareUpdateOutput{
 		ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -507,6 +559,87 @@ func TestUpdateResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CancelServiceSoftwareUpdate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CompareDomainConfiguration(t *testing.T) {
+	want := &CompareDomainConfigurationOutput{
+		SourceDomainArn: ptr.String("__SourceDomainArn__"),
+		TargetDomainArn: ptr.String("__TargetDomainArn__"),
+		Categories: map[string]types.CategoryDiffResult{
+			"key0": {
+				Status:     types.DiffStatus("compared"),
+				InSync:     1,
+				SourceOnly: 1,
+				TargetOnly: 1,
+				Diverged:   1,
+				Items: &types.DiffItems{
+					SourceOnly: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetOnly: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Diverged: []types.DivergentItem{
+						{
+							Name: ptr.String("__Name__"),
+							Fields: []types.DivergentField{
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Fields: []types.DivergentField{
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+							},
+						},
+					},
+				},
+				Truncated: ptr.Bool(true),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CompareDomainConfiguration, schemas.CompareDomainConfigurationResponse, schemas.CompareDomainConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CompareDomainConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -665,8 +798,9 @@ func TestUpdateResponseSnapshot_CreateDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -678,6 +812,17 @@ func TestUpdateResponseSnapshot_CreateDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -840,6 +985,157 @@ func TestUpdateResponseSnapshot_CreateIndex(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateIndex.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateIngestionJob(t *testing.T) {
+	want := &CreateIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionJob, schemas.CreateIngestionJobResponse, schemas.CreateIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateIngestionStream(t *testing.T) {
+	want := &CreateIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionStream, schemas.CreateIngestionStreamResponse, schemas.CreateIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateIngestionStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1159,8 +1455,9 @@ func TestUpdateResponseSnapshot_DeleteDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -1172,6 +1469,17 @@ func TestUpdateResponseSnapshot_DeleteDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1379,6 +1687,33 @@ func TestUpdateResponseSnapshot_DeleteIndex(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteIndex.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteIngestionStream(t *testing.T) {
+	want := &DeleteIngestionStreamOutput{
+		IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		Status:              types.IngestionStreamStatus("CREATING"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteIngestionStream, schemas.DeleteIngestionStreamResponse, schemas.DeleteIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteIngestionStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1667,8 +2002,9 @@ func TestUpdateResponseSnapshot_DescribeDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -1680,6 +2016,17 @@ func TestUpdateResponseSnapshot_DescribeDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1902,6 +2249,33 @@ func TestUpdateResponseSnapshot_DescribeDomainChangeProgress(t *testing.T) {
 			LastUpdatedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ConfigChangeStatus: types.ConfigChangeStatus("Pending"),
 			InitiatedBy:        types.InitiatedBy("CUSTOMER"),
+			ClonedBlueGreenUpgradeDetails: &types.ClonedBlueGreenUpgradeDetails{
+				TrafficSplit: &types.TrafficPercents{
+					PrimaryReadTrafficPercent: 1,
+					CloneReadTrafficPercent:   1,
+				},
+				ScheduledAction: &types.ClonedBlueGreenScheduledAction{
+					Action:        types.ClonedBlueGreenScheduledActionType("AutomaticCutoverToPrimaryCluster"),
+					ScheduledTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				RetentionInHours: ptr.Int32(1),
+			},
+			ValidationFailures: []types.ValidationFailure{
+				{
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
+				},
+				{
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
+				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
@@ -2072,8 +2446,9 @@ func TestUpdateResponseSnapshot_DescribeDomainConfig(t *testing.T) {
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptionsStatus{
 				Options: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				Status: &types.OptionStatus{
 					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2112,6 +2487,26 @@ func TestUpdateResponseSnapshot_DescribeDomainConfig(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				Status: &types.OptionStatus{
@@ -2491,6 +2886,45 @@ func TestUpdateResponseSnapshot_DescribeDomainNodes(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeDomainReplication(t *testing.T) {
+	want := &DescribeDomainReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Role:      types.ReplicationRole("PRIMARY"),
+		Peers: []types.ReplicationPeer{
+			{
+				PeerDomainArn: ptr.String("__PeerDomainArn__"),
+				PeerRole:      types.ReplicationRole("PRIMARY"),
+				Status:        types.ReplicationStatus("PENDING_SETUP"),
+				StatusMessage: ptr.String("__StatusMessage__"),
+			},
+			{
+				PeerDomainArn: ptr.String("__PeerDomainArn__"),
+				PeerRole:      types.ReplicationRole("PRIMARY"),
+				Status:        types.ReplicationStatus("PENDING_SETUP"),
+				StatusMessage: ptr.String("__StatusMessage__"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeDomainReplication, schemas.DescribeDomainReplicationResponse, schemas.DescribeDomainReplicationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeDomainReplication.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeDomains(t *testing.T) {
 	want := &DescribeDomainsOutput{
 		DomainStatusList: []types.DomainStatus{
@@ -2580,8 +3014,9 @@ func TestUpdateResponseSnapshot_DescribeDomains(t *testing.T) {
 					RoleArn:        ptr.String("__RoleArn__"),
 				},
 				EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 					Enabled: ptr.Bool(true),
@@ -2593,6 +3028,17 @@ func TestUpdateResponseSnapshot_DescribeDomains(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -2800,8 +3246,9 @@ func TestUpdateResponseSnapshot_DescribeDomains(t *testing.T) {
 					RoleArn:        ptr.String("__RoleArn__"),
 				},
 				EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 					Enabled: ptr.Bool(true),
@@ -2813,6 +3260,17 @@ func TestUpdateResponseSnapshot_DescribeDomains(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -2965,13 +3423,19 @@ func TestUpdateResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 			UpdateDate:   ptr.String("__UpdateDate__"),
 			ValidationFailures: []types.ValidationFailure{
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 		DryRunConfig: &types.DomainStatus{
@@ -3060,8 +3524,9 @@ func TestUpdateResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -3073,6 +3538,17 @@ func TestUpdateResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -3974,6 +4450,31 @@ func TestUpdateResponseSnapshot_DissociatePackages(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_FailoverReplication(t *testing.T) {
+	want := &FailoverReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.FailoverReplication, schemas.FailoverReplicationResponse, schemas.FailoverReplicationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("FailoverReplication.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetApplication(t *testing.T) {
 	want := &GetApplicationOutput{
 		Id:       ptr.String("__Id__"),
@@ -4251,6 +4752,157 @@ func TestUpdateResponseSnapshot_GetIndex(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetIndex.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetIngestionJob(t *testing.T) {
+	want := &GetIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.GetIngestionJob, schemas.GetIngestionJobResponse, schemas.GetIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetIngestionStream(t *testing.T) {
+	want := &GetIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.GetIngestionStream, schemas.GetIngestionStreamResponse, schemas.GetIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetIngestionStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4829,6 +5481,94 @@ func TestUpdateResponseSnapshot_ListDomainsForPackage(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListDomainsForPackage.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListIngestionJobs(t *testing.T) {
+	want := &ListIngestionJobsOutput{
+		IngestionJobSummaries: []types.IngestionJobSummary{
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.ListIngestionJobs, schemas.ListIngestionJobsResponse, schemas.ListIngestionJobsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListIngestionJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListIngestionStreams(t *testing.T) {
+	want := &ListIngestionStreamsOutput{
+		IngestionStreamSummaries: []types.IngestionStreamSummary{
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.ListIngestionStreams, schemas.ListIngestionStreamsResponse, schemas.ListIngestionStreamsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListIngestionStreams.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5423,6 +6163,31 @@ func TestUpdateResponseSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_RemoveReplicationPeer(t *testing.T) {
+	want := &RemoveReplicationPeerOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.RemoveReplicationPeer, schemas.RemoveReplicationPeerResponse, schemas.RemoveReplicationPeerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RemoveReplicationPeer.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RemoveTags(t *testing.T) {
 	want := &RemoveTagsOutput{}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
@@ -5578,6 +6343,31 @@ func TestUpdateResponseSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_SwitchoverReplication(t *testing.T) {
+	want := &SwitchoverReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.SwitchoverReplication, schemas.SwitchoverReplicationResponse, schemas.SwitchoverReplicationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SwitchoverReplication.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateApplication(t *testing.T) {
 	want := &UpdateApplicationOutput{
 		Id:   ptr.String("__Id__"),
@@ -5630,6 +6420,49 @@ func TestUpdateResponseSnapshot_UpdateApplication(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateApplication.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateClone(t *testing.T) {
+	want := &UpdateCloneOutput{
+		DomainName: ptr.String("__DomainName__"),
+		ChangeId:   ptr.String("__ChangeId__"),
+		CutoverOptions: &types.CutoverOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+			Status: types.CutoverStatus("InProgress"),
+		},
+		TrafficSplitOptions: &types.TrafficSplitOptions{
+			Current: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Target: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Status: types.TrafficSplitStatus("InProgress"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateClone, schemas.UpdateCloneResponse, schemas.UpdateCloneResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateClone.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5830,8 +6663,9 @@ func TestUpdateResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptionsStatus{
 				Options: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				Status: &types.OptionStatus{
 					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -5870,6 +6704,26 @@ func TestUpdateResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				Status: &types.OptionStatus{
@@ -6117,13 +6971,19 @@ func TestUpdateResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 			UpdateDate:   ptr.String("__UpdateDate__"),
 			ValidationFailures: []types.ValidationFailure{
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -6351,6 +7211,14 @@ func TestUpdateResponseSnapshot_UpgradeDomain(t *testing.T) {
 		PerformCheckOnly: ptr.Bool(true),
 		AdvancedOptions: map[string]string{
 			"key0": "__Value__",
+		},
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
 		},
 		ChangeProgressDetails: &types.ChangeProgressDetails{
 			ChangeId:           ptr.String("__ChangeId__"),
@@ -6611,7 +7479,7 @@ func TestUpdateResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateDomain, schemas.ResourceAlreadyExistsException, schemas.ResourceAlreadyExistsException)
+	opSchema := smithy.NewOperationSchema(schemas.AddReplicationPeer, schemas.ResourceAlreadyExistsException, schemas.ResourceAlreadyExistsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -6661,7 +7529,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
-	opSchema := smithy.NewOperationSchema(schemas.RegisterCapability, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionJob, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -6715,7 +7583,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateIndex, schemas.ThrottlingException, schemas.ThrottlingException)
+	opSchema := smithy.NewOperationSchema(schemas.CancelIngestionJob, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

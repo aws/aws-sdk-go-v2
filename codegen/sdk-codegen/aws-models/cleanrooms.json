@@ -1418,6 +1418,12 @@
                     "traits": {
                         "smithy.api#enumValue": "PYSPARK_1_0"
                     }
+                },
+                "PYSPARK_2_0": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PYSPARK_2_0"
+                    }
                 }
             }
         },
@@ -5676,6 +5682,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "tableType": {
+                    "target": "com.amazonaws.cleanrooms#TableReferenceType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Type of the Configured Table DataSource, example: Glue, Snowflake, Athena, Databricks</p>"
+                    }
+                },
                 "createTime": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
@@ -6376,6 +6388,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the configured table.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "tableType": {
+                    "target": "com.amazonaws.cleanrooms#TableReferenceType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Type of the Configured Table DataSource, example: Glue, Snowflake, Athena, Databricks</p>"
                     }
                 },
                 "createTime": {
@@ -8236,6 +8254,108 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The settings for client-side encryption for cryptographic computing.</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksConnectionType": {
+            "type": "union",
+            "members": {
+                "deltaSharing": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksDeltaSharingConnection",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about Connector for Databricks</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Type of the connector to be used for connecting to Databricks. Supported connector: Delta Sharing</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksDeltaSharingConnection": {
+            "type": "structure",
+            "members": {
+                "deltaShareEndpoint": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksEndpointUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The base URL of a Delta Sharing server that hosts shared datasets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "shareName": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksObject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Name of the Share used for OpenSharing (Delta Sharing) the Databricks Table.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details about Delta Sharing Connector for Databricks</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksEndpointUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 10,
+                    "max": 1024
+                },
+                "smithy.api#pattern": "^https://(?:[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/api/2\\.0/delta-sharing|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.opensharing\\.[a-z0-9-]+\\.cloud\\.databricks\\.com/api/2\\.0/opensharing)/metastores/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/recipients/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksObject": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksTableReference": {
+            "type": "structure",
+            "members": {
+                "schemaName": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksObject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Name of the Schema within Databricks.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "tableName": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksObject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Name of the Table within Databricks.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "workspaceUrl": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksWorkspaceUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>URL for the Databricks Workspace.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "connectionType": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksConnectionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Type of the connector to be used for connecting to Databricks. Supported connector: Delta Sharing</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p> A reference to a table within Databricks.</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#DatabricksWorkspaceUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 10,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^https://[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/?$"
             }
         },
         "com.amazonaws.cleanrooms#DeleteAnalysisTemplate": {
@@ -12802,6 +12922,12 @@
             "members": {
                 "queryComputeConfiguration": {
                     "target": "com.amazonaws.cleanrooms#WorkerComputeConfiguration"
+                },
+                "jobComputeConfiguration": {
+                    "target": "com.amazonaws.cleanrooms#ProtectedJobComputeConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the compute configuration for the PySpark job that populates the intermediate table.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16936,6 +17062,12 @@
                     "traits": {
                         "smithy.api#enumValue": "QUERY"
                     }
+                },
+                "JOB": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JOB"
+                    }
                 }
             }
         },
@@ -17020,10 +17152,31 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The SQL parameters for the population analysis, including the query string or analysis template ARN.</p>"
                     }
+                },
+                "jobParameters": {
+                    "target": "com.amazonaws.cleanrooms#PopulationAnalysisJobParameters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the PySpark job parameters for the population analysis. Use <code>jobParameters</code> instead of <code>sqlParameters</code> when you populate the intermediate table with results from a PySpark job.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains the configuration that defines the analysis used to populate an intermediate table.</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#PopulationAnalysisJobParameters": {
+            "type": "structure",
+            "members": {
+                "analysisTemplateArn": {
+                    "target": "com.amazonaws.cleanrooms#AnalysisTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the ARN of the PySpark analysis template that populates the intermediate table. Provide this ARN in <code>jobParameters</code> when you populate the intermediate table with results from a PySpark job.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the PySpark job parameters used to populate an intermediate table, including the ARN of the analysis template that defines the job. Use these parameters instead of SQL parameters when the analysis you use to populate the intermediate table is a PySpark analysis template.</p>"
             }
         },
         "com.amazonaws.cleanrooms#PopulationAnalysisSqlParameters": {
@@ -17719,20 +17872,26 @@
                 "message": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p> The message for the protected job error.</p>",
+                        "smithy.api#documentation": "<p>A description of why the protected job failed.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "code": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p> The error code for the protected job.</p>",
+                        "smithy.api#documentation": "<p>A code that identifies the category of the failure. Valid values are:</p> <ul> <li> <p> <code>MALFORMED_SCRIPT</code> – The job script or its execution environment is not valid (code, imports, entry point, virtual environment, or dependencies).</p> </li> <li> <p> <code>RESOURCE_NOT_FOUND</code> – A referenced resource doesn't exist.</p> </li> <li> <p> <code>INVALID_RESOURCE</code> – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.</p> </li> <li> <p> <code>RESOURCE_ACCESS_DENIED</code> – A required permission is missing for a data source or resource.</p> </li> <li> <p> <code>INSUFFICIENT_COMPUTE</code> – The job exceeded the available compute (memory, disk, or time).</p> </li> <li> <p> <code>TRANSIENT_ERROR</code> – A temporary condition caused the failure, such as throttling or a network interruption.</p> </li> <li> <p> <code>INTERNAL_ERROR</code> – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.</p> </li> <li> <p> <code>UNKNOWN_ERROR</code> – The failure couldn't be classified.</p> </li> </ul> <p>For more information about error codes, see <a href=\"https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html\">https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html</a> in the Clean Rooms User Guide.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "retry": {
+                    "target": "com.amazonaws.cleanrooms#RetryInfo",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains information about whether running the same protected job again might succeed.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The protected job error.</p>"
+                "smithy.api#documentation": "<p>Details of the error that caused the protected job to fail.</p>"
             }
         },
         "com.amazonaws.cleanrooms#ProtectedJobIdentifier": {
@@ -17828,6 +17987,12 @@
                     "target": "com.amazonaws.cleanrooms#ProtectedJobMemberOutputConfigurationOutput",
                     "traits": {
                         "smithy.api#documentation": "<p> The member output configuration for a protected job.</p>"
+                    }
+                },
+                "intermediateTable": {
+                    "target": "com.amazonaws.cleanrooms#IntermediateTableOutputConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the intermediate table that the protected job populated, identified by its ID, Amazon Resource Name (ARN), and name. This field is present when the protected job was triggered by a <code>PopulateIntermediateTable</code> operation.</p>"
                     }
                 }
             },
@@ -17952,6 +18117,12 @@
         "com.amazonaws.cleanrooms#ProtectedJobS3OutputConfigurationInput": {
             "type": "structure",
             "members": {
+                "resultFormat": {
+                    "target": "com.amazonaws.cleanrooms#ResultFormat",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The file format of the protected job results. If you don't specify a format, results are written as CSV.</p>"
+                    }
+                },
                 "bucket": {
                     "target": "smithy.api#String",
                     "traits": {
@@ -18129,6 +18300,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The account ID of the member that pays for the job compute costs.</p>"
                     }
+                },
+                "intermediateTableConfiguration": {
+                    "target": "com.amazonaws.cleanrooms#IntermediateTableOutputConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intermediate table that the protected job populated. This field is present when the protected job was triggered by a <code>PopulateIntermediateTable</code> operation.</p>"
+                    }
                 }
             },
             "traits": {
@@ -18197,6 +18374,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "CR.4X"
+                    }
+                },
+                "CR8X": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CR.8X"
                     }
                 }
             }
@@ -18354,20 +18537,26 @@
                 "message": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>A description of why the query failed.</p>",
+                        "smithy.api#documentation": "<p>A description of why the protected query failed.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "code": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>An error code for the error.</p>",
+                        "smithy.api#documentation": "<p>A code that identifies the category of the failure. Valid values are:</p> <ul> <li> <p> <code>MALFORMED_QUERY</code> – The query is not valid (syntax, semantics, columns, or an unsupported operation).</p> </li> <li> <p> <code>RESOURCE_NOT_FOUND</code> – A referenced resource doesn't exist.</p> </li> <li> <p> <code>INVALID_RESOURCE</code> – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.</p> </li> <li> <p> <code>RESOURCE_ACCESS_DENIED</code> – A required permission is missing for a data source or resource.</p> </li> <li> <p> <code>INSUFFICIENT_COMPUTE</code> – The query exceeded the available compute (memory, disk, or time).</p> </li> <li> <p> <code>TRANSIENT_ERROR</code> – A temporary condition caused the failure, such as throttling or a network interruption.</p> </li> <li> <p> <code>INTERNAL_ERROR</code> – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.</p> </li> <li> <p> <code>UNKNOWN_ERROR</code> – The failure couldn't be classified.</p> </li> </ul> <p>For more information about error codes, see <a href=\"https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html\">https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html</a> in the Clean Rooms User Guide.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "retry": {
+                    "target": "com.amazonaws.cleanrooms#RetryInfo",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains information about whether running the same protected query again might succeed.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Details of errors thrown by the protected query.</p>"
+                "smithy.api#documentation": "<p>Details of the error that caused the protected query to fail.</p>"
             }
         },
         "com.amazonaws.cleanrooms#ProtectedQueryIdentifier": {
@@ -18961,6 +19150,20 @@
             },
             "traits": {
                 "smithy.api#documentation": "File format of the returned data.\n"
+            }
+        },
+        "com.amazonaws.cleanrooms#RetryInfo": {
+            "type": "structure",
+            "members": {
+                "retryable": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether running the same request again might succeed. <code>true</code> means that the failure was transient. <code>false</code> means that running the same request again is not expected to succeed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about whether running a failed protected query or protected job again might succeed.</p>"
             }
         },
         "com.amazonaws.cleanrooms#RoleArn": {
@@ -20511,10 +20714,45 @@
                     "traits": {
                         "smithy.api#documentation": "<p> If present, a reference to the Athena table referred to by this table reference.</p>"
                     }
+                },
+                "databricks": {
+                    "target": "com.amazonaws.cleanrooms#DatabricksTableReference",
+                    "traits": {
+                        "smithy.api#documentation": "<p> If present, a reference to the Databricks table referred to by this table reference.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A pointer to the dataset that underlies this table.</p>"
+            }
+        },
+        "com.amazonaws.cleanrooms#TableReferenceType": {
+            "type": "enum",
+            "members": {
+                "GLUE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GLUE"
+                    }
+                },
+                "SNOWFLAKE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SNOWFLAKE"
+                    }
+                },
+                "ATHENA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ATHENA"
+                    }
+                },
+                "DATABRICKS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DATABRICKS"
+                    }
+                }
             }
         },
         "com.amazonaws.cleanrooms#TagKey": {
@@ -22213,26 +22451,32 @@
             }
         },
         "com.amazonaws.cleanrooms#ValidationExceptionReason": {
-            "type": "string",
-            "traits": {
-                "smithy.api#enum": [
-                    {
-                        "value": "FIELD_VALIDATION_FAILED",
-                        "name": "FIELD_VALIDATION_FAILED"
-                    },
-                    {
-                        "value": "INVALID_CONFIGURATION",
-                        "name": "INVALID_CONFIGURATION"
-                    },
-                    {
-                        "value": "INVALID_QUERY",
-                        "name": "INVALID_QUERY"
-                    },
-                    {
-                        "value": "IAM_SYNCHRONIZATION_DELAY",
-                        "name": "IAM_SYNCHRONIZATION_DELAY"
+            "type": "enum",
+            "members": {
+                "FIELD_VALIDATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FIELD_VALIDATION_FAILED"
                     }
-                ]
+                },
+                "INVALID_CONFIGURATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_CONFIGURATION"
+                    }
+                },
+                "INVALID_QUERY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_QUERY"
+                    }
+                },
+                "IAM_SYNCHRONIZATION_DELAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IAM_SYNCHRONIZATION_DELAY"
+                    }
+                }
             }
         },
         "com.amazonaws.cleanrooms#WorkerComputeConfiguration": {

@@ -1664,6 +1664,23 @@ func TestUpdateResponseSnapshot_DescribeSMBSettings(t *testing.T) {
 				"__Member__",
 			},
 		},
+		SMBLdapsSettings: &types.SMBLdapsSettings{
+			Transport: types.LdapTransport("LDAP"),
+			Certificates: []types.SMBLdapsCertificateInfo{
+				{
+					CommonName: ptr.String("__CommonName__"),
+					Issuer:     ptr.String("__Issuer__"),
+					ExpiresAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImportedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CommonName: ptr.String("__CommonName__"),
+					Issuer:     ptr.String("__Issuer__"),
+					ExpiresAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImportedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
 	}
 	proto := awsjson.New11(schemas.StorageGateway_20130630)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeSMBSettings, schemas.DescribeSMBSettingsOutput, schemas.DescribeSMBSettingsOutput)
@@ -3227,7 +3244,8 @@ func TestUpdateResponseSnapshot_UpdateGatewayInformation(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateGatewaySoftwareNow(t *testing.T) {
 	want := &UpdateGatewaySoftwareNowOutput{
-		GatewayARN: ptr.String("__GatewayARN__"),
+		GatewayARN:            ptr.String("__GatewayARN__"),
+		TargetSoftwareVersion: ptr.String("__TargetSoftwareVersion__"),
 	}
 	proto := awsjson.New11(schemas.StorageGateway_20130630)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateGatewaySoftwareNow, schemas.UpdateGatewaySoftwareNowOutput, schemas.UpdateGatewaySoftwareNowOutput)
@@ -3341,6 +3359,30 @@ func TestUpdateResponseSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateSMBFileShareVisibility.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	want := &UpdateSMBLdapsSettingsOutput{
+		GatewayARN: ptr.String("__GatewayARN__"),
+	}
+	proto := awsjson.New11(schemas.StorageGateway_20130630)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSMBLdapsSettings, schemas.UpdateSMBLdapsSettingsOutput, schemas.UpdateSMBLdapsSettingsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSMBLdapsSettings.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

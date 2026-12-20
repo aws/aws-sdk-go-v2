@@ -280,6 +280,11 @@ func TestCheckResponseSnapshot_CreateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -342,6 +347,11 @@ func TestCheckResponseSnapshot_CreateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -657,6 +667,37 @@ func TestCheckResponseSnapshot_CreateLegalHold(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateLocalBackupVault(t *testing.T) {
+	want := &CreateLocalBackupVaultOutput{
+		BackupVaultName: ptr.String("__BackupVaultName__"),
+		BackupVaultArn:  ptr.String("__BackupVaultArn__"),
+		CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLocalBackupVault.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLocalBackupVault(context.Background(), &CreateLocalBackupVaultInput{
+		ApplianceArn:    ptr.String("__ApplianceArn__"),
+		BackupVaultName: ptr.String("__BackupVaultName__"),
+		BackupVaultTags: map[string]string{
+			"key0": "__Value__",
+		},
+		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+		CreatorRequestId: ptr.String("__CreatorRequestId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLocalBackupVault.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateLogicallyAirGappedBackupVault(t *testing.T) {
 	want := &CreateLogicallyAirGappedBackupVaultOutput{
 		BackupVaultName: ptr.String("__BackupVaultName__"),
@@ -881,7 +922,7 @@ func TestCheckResponseSnapshot_CreateRestoreTestingSelection(t *testing.T) {
 				"key0": "__Value__",
 			},
 			RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
-			ValidationWindowHours:       1,
+			ValidationWindowHours:       ptr.Int32(1),
 		},
 	})
 	if err != nil {
@@ -1310,6 +1351,7 @@ func TestCheckResponseSnapshot_DescribeBackupJob(t *testing.T) {
 		ResourceName:    ptr.String("__ResourceName__"),
 		InitiationDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		MessageCategory: ptr.String("__MessageCategory__"),
+		JobStatusCode:   ptr.String("__JobStatusCode__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeBackupJob.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1355,6 +1397,7 @@ func TestCheckResponseSnapshot_DescribeBackupVault(t *testing.T) {
 			ExpiryDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		EncryptionKeyType: types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+		ApplianceArn:      ptr.String("__ApplianceArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeBackupVault.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1676,6 +1719,9 @@ func TestCheckResponseSnapshot_DescribeRegionSettings(t *testing.T) {
 			"key0": true,
 		},
 		ResourceTypeManagementPreference: map[string]bool{
+			"key0": true,
+		},
+		ResourceTypeOptInIncremental: map[string]bool{
 			"key0": true,
 		},
 	}
@@ -2048,6 +2094,11 @@ func TestCheckResponseSnapshot_GetBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -2111,6 +2162,11 @@ func TestCheckResponseSnapshot_GetBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -2270,6 +2326,11 @@ func TestCheckResponseSnapshot_GetBackupPlanFromJSON(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -2333,6 +2394,11 @@ func TestCheckResponseSnapshot_GetBackupPlanFromJSON(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -2457,6 +2523,11 @@ func TestCheckResponseSnapshot_GetBackupPlanFromTemplate(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -2520,6 +2591,11 @@ func TestCheckResponseSnapshot_GetBackupPlanFromTemplate(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -2702,6 +2778,15 @@ func TestCheckResponseSnapshot_GetBackupVaultNotifications(t *testing.T) {
 		BackupVaultEvents: []types.BackupVaultEvent{
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
+		},
+		ReportsInS3: &types.ReportsInS3Configuration{
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+			ResourceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetBackupVaultNotifications.response")
@@ -3696,6 +3781,7 @@ func TestCheckResponseSnapshot_ListBackupVaults(t *testing.T) {
 				MaxRetentionDays:       ptr.Int64(1),
 				LockDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				EncryptionKeyType:      types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+				ApplianceArn:           ptr.String("__ApplianceArn__"),
 			},
 			{
 				BackupVaultName:        ptr.String("__BackupVaultName__"),
@@ -3711,6 +3797,7 @@ func TestCheckResponseSnapshot_ListBackupVaults(t *testing.T) {
 				MaxRetentionDays:       ptr.Int64(1),
 				LockDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				EncryptionKeyType:      types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+				ApplianceArn:           ptr.String("__ApplianceArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -5209,6 +5296,15 @@ func TestCheckResponseSnapshot_PutBackupVaultNotifications(t *testing.T) {
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 		},
+		ReportsInS3: &types.ReportsInS3Configuration{
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+			ResourceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5614,6 +5710,11 @@ func TestCheckResponseSnapshot_UpdateBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -5676,6 +5777,11 @@ func TestCheckResponseSnapshot_UpdateBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -5912,6 +6018,9 @@ func TestCheckResponseSnapshot_UpdateRegionSettings(t *testing.T) {
 		ResourceTypeManagementPreference: map[string]bool{
 			"key0": true,
 		},
+		ResourceTypeOptInIncremental: map[string]bool{
+			"key0": true,
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -6072,7 +6181,7 @@ func TestCheckResponseSnapshot_UpdateRestoreTestingSelection(t *testing.T) {
 			RestoreMetadataOverrides: map[string]string{
 				"key0": "__Value__",
 			},
-			ValidationWindowHours: 1,
+			ValidationWindowHours: ptr.Int32(1),
 		},
 		RestoreTestingSelectionName: ptr.String("__RestoreTestingSelectionName__"),
 	})

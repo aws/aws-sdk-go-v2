@@ -4,6151 +4,4836 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAnomalyMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalyMonitor",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAnomalySubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalySubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCostCategoryDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateCostCategoryDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAnomalyMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalyMonitor",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAnomalySubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalySubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCostCategoryDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteCostCategoryDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCostCategoryDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DescribeCostCategoryDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAnomalies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalies",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAnomalyMonitors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalyMonitors",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAnomalySubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalySubscriptions",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetApproximateUsageRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetApproximateUsageRecords",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCommitmentPurchaseAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCommitmentPurchaseAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostAndUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostAndUsageComparisons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageComparisons",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostAndUsageWithResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageWithResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostCategories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostCategories",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostComparisonDrivers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostComparisonDrivers",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCostForecast = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostForecast",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetDimensionValues",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetReservationCoverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationCoverage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetReservationPurchaseRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationPurchaseRecommendation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetReservationUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationUtilization",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRightsizingRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetRightsizingRecommendation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSavingsPlanPurchaseRecommendationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlanPurchaseRecommendationDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSavingsPlansCoverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansCoverage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSavingsPlansPurchaseRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansPurchaseRecommendation",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSavingsPlansUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilization",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSavingsPlansUtilizationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilizationDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUsageForecast = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetUsageForecast",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCommitmentPurchaseAnalyses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCommitmentPurchaseAnalyses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCostAllocationTagBackfillHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTagBackfillHistory",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCostAllocationTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCostCategoryDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCostCategoryResourceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryResourceAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSavingsPlansPurchaseRecommendationGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListSavingsPlansPurchaseRecommendationGeneration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ProvideAnomalyFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ProvideAnomalyFeedback",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartCommitmentPurchaseAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCommitmentPurchaseAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartCostAllocationTagBackfill = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCostAllocationTagBackfill",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSavingsPlansPurchaseRecommendationGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartSavingsPlansPurchaseRecommendationGeneration",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAnomalyMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalyMonitor",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAnomalySubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalySubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCostAllocationTagsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostAllocationTagsStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCostCategoryDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostCategoryDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSInsightsIndexService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AWSInsightsIndexService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSInsightsIndexService = smithy.NewServiceSchema(_AWSInsightsIndexService, "2017-10-25")
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AccountScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AccountScope",
-}, smithy.ShapeTypeEnum, 2)
-var AccountScope_PAYER *smithy.Schema
-
-var AccountScope_LINKED *smithy.Schema
-
-var _AmortizedRecurringFee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AmortizedRecurringFee",
-}, smithy.ShapeTypeString, 0)
-
-var _AmortizedUpfrontFee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AmortizedUpfrontFee",
-}, smithy.ShapeTypeString, 0)
-
-var _AnalysesPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysesPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var AnalysisDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisDetails",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisDetails_SavingsPlansPurchaseAnalysisDetails *smithy.Schema
-
-var _AnalysisId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisId",
-}, smithy.ShapeTypeString, 0)
-
-var _AnalysisIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisIds",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisIds_member *smithy.Schema
-
-var AnalysisNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var AnalysisNotFoundException_Message *smithy.Schema
-
-var AnalysisStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisStatus_SUCCEEDED *smithy.Schema
-
-var AnalysisStatus_PROCESSING *smithy.Schema
-
-var AnalysisStatus_FAILED *smithy.Schema
-
-var AnalysisSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisSummary",
-}, smithy.ShapeTypeStructure, 7)
-var AnalysisSummary_EstimatedCompletionTime *smithy.Schema
-
-var AnalysisSummary_AnalysisCompletionTime *smithy.Schema
-
-var AnalysisSummary_AnalysisStartedTime *smithy.Schema
-
-var AnalysisSummary_AnalysisStatus *smithy.Schema
-
-var AnalysisSummary_ErrorCode *smithy.Schema
-
-var AnalysisSummary_AnalysisId *smithy.Schema
-
-var AnalysisSummary_CommitmentPurchaseAnalysisConfiguration *smithy.Schema
-
-var _AnalysisSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisSummaryList_member *smithy.Schema
-
-var AnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnalysisType",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisType_MAX_SAVINGS *smithy.Schema
-
-var AnalysisType_CUSTOM_COMMITMENT *smithy.Schema
-
-var AnalysisType_TARGET_AVERAGE_COVERAGE *smithy.Schema
-
-var _Anomalies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Anomalies",
-}, smithy.ShapeTypeList, 1)
-var _Anomalies_member *smithy.Schema
-
-var Anomaly = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Anomaly",
-}, smithy.ShapeTypeStructure, 9)
-var Anomaly_AnomalyId *smithy.Schema
-
-var Anomaly_AnomalyStartDate *smithy.Schema
-
-var Anomaly_AnomalyEndDate *smithy.Schema
-
-var Anomaly_DimensionValue *smithy.Schema
-
-var Anomaly_RootCauses *smithy.Schema
-
-var Anomaly_AnomalyScore *smithy.Schema
-
-var Anomaly_Impact *smithy.Schema
-
-var Anomaly_MonitorArn *smithy.Schema
-
-var Anomaly_Feedback *smithy.Schema
-
-var AnomalyDateInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalyDateInterval",
-}, smithy.ShapeTypeStructure, 2)
-var AnomalyDateInterval_StartDate *smithy.Schema
-
-var AnomalyDateInterval_EndDate *smithy.Schema
-
-var AnomalyFeedbackType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalyFeedbackType",
-}, smithy.ShapeTypeEnum, 3)
-var AnomalyFeedbackType_YES *smithy.Schema
-
-var AnomalyFeedbackType_NO *smithy.Schema
-
-var AnomalyFeedbackType_PLANNED_ACTIVITY *smithy.Schema
-
-var AnomalyMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalyMonitor",
-}, smithy.ShapeTypeStructure, 9)
-var AnomalyMonitor_MonitorArn *smithy.Schema
-
-var AnomalyMonitor_MonitorName *smithy.Schema
-
-var AnomalyMonitor_CreationDate *smithy.Schema
-
-var AnomalyMonitor_LastUpdatedDate *smithy.Schema
-
-var AnomalyMonitor_LastEvaluatedDate *smithy.Schema
-
-var AnomalyMonitor_MonitorType *smithy.Schema
-
-var AnomalyMonitor_MonitorDimension *smithy.Schema
-
-var AnomalyMonitor_MonitorSpecification *smithy.Schema
-
-var AnomalyMonitor_DimensionalValueCount *smithy.Schema
-
-var _AnomalyMonitors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalyMonitors",
-}, smithy.ShapeTypeList, 1)
-var _AnomalyMonitors_member *smithy.Schema
-
-var AnomalyScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalyScore",
-}, smithy.ShapeTypeStructure, 2)
-var AnomalyScore_MaxScore *smithy.Schema
-
-var AnomalyScore_CurrentScore *smithy.Schema
-
-var AnomalySubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalySubscription",
-}, smithy.ShapeTypeStructure, 8)
-var AnomalySubscription_SubscriptionArn *smithy.Schema
-
-var AnomalySubscription_AccountId *smithy.Schema
-
-var AnomalySubscription_MonitorArnList *smithy.Schema
-
-var AnomalySubscription_Subscribers *smithy.Schema
-
-var AnomalySubscription_Threshold *smithy.Schema
-
-var AnomalySubscription_Frequency *smithy.Schema
-
-var AnomalySubscription_SubscriptionName *smithy.Schema
-
-var AnomalySubscription_ThresholdExpression *smithy.Schema
-
-var AnomalySubscriptionFrequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalySubscriptionFrequency",
-}, smithy.ShapeTypeEnum, 3)
-var AnomalySubscriptionFrequency_DAILY *smithy.Schema
-
-var AnomalySubscriptionFrequency_IMMEDIATE *smithy.Schema
-
-var AnomalySubscriptionFrequency_WEEKLY *smithy.Schema
-
-var _AnomalySubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AnomalySubscriptions",
-}, smithy.ShapeTypeList, 1)
-var _AnomalySubscriptions_member *smithy.Schema
-
-var _ApproximateUsageRecordsPerService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ApproximateUsageRecordsPerService",
-}, smithy.ShapeTypeMap, 2)
-var _ApproximateUsageRecordsPerService_key *smithy.Schema
-
-var _ApproximateUsageRecordsPerService_value *smithy.Schema
-
-var ApproximationDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ApproximationDimension",
-}, smithy.ShapeTypeEnum, 2)
-var ApproximationDimension_SERVICE *smithy.Schema
-
-var ApproximationDimension_RESOURCE *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _Attributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Attributes",
-}, smithy.ShapeTypeMap, 2)
-var _Attributes_key *smithy.Schema
-
-var _Attributes_value *smithy.Schema
-
-var _AttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AttributeType",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var BackfillLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "BackfillLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BackfillLimitExceededException_Message *smithy.Schema
-
-var BillExpirationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "BillExpirationException",
-}, smithy.ShapeTypeStructure, 1)
-var BillExpirationException_Message *smithy.Schema
-
-var _BillingViewArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "BillingViewArn",
-}, smithy.ShapeTypeString, 0)
-
-var BillingViewHealthStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "BillingViewHealthStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var BillingViewHealthStatusException_Message *smithy.Schema
-
-var CommitmentPurchaseAnalysisConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CommitmentPurchaseAnalysisConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CommitmentPurchaseAnalysisConfiguration_SavingsPlansPurchaseAnalysisConfiguration *smithy.Schema
-
-var _ComparisonMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ComparisonMetrics",
-}, smithy.ShapeTypeMap, 2)
-var _ComparisonMetrics_key *smithy.Schema
-
-var _ComparisonMetrics_value *smithy.Schema
-
-var ComparisonMetricValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ComparisonMetricValue",
-}, smithy.ShapeTypeStructure, 4)
-var ComparisonMetricValue_BaselineTimePeriodAmount *smithy.Schema
-
-var ComparisonMetricValue_ComparisonTimePeriodAmount *smithy.Schema
-
-var ComparisonMetricValue_Difference *smithy.Schema
-
-var ComparisonMetricValue_Unit *smithy.Schema
-
-var Context = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Context",
-}, smithy.ShapeTypeEnum, 3)
-var Context_COST_AND_USAGE *smithy.Schema
-
-var Context_RESERVATIONS *smithy.Schema
-
-var Context_SAVINGS_PLANS *smithy.Schema
-
-var CostAllocationTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTag",
-}, smithy.ShapeTypeStructure, 5)
-var CostAllocationTag_TagKey *smithy.Schema
-
-var CostAllocationTag_Type *smithy.Schema
-
-var CostAllocationTag_Status *smithy.Schema
-
-var CostAllocationTag_LastUpdatedDate *smithy.Schema
-
-var CostAllocationTag_LastUsedDate *smithy.Schema
-
-var CostAllocationTagBackfillRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagBackfillRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CostAllocationTagBackfillRequest_BackfillFrom *smithy.Schema
-
-var CostAllocationTagBackfillRequest_RequestedAt *smithy.Schema
-
-var CostAllocationTagBackfillRequest_CompletedAt *smithy.Schema
-
-var CostAllocationTagBackfillRequest_BackfillStatus *smithy.Schema
-
-var CostAllocationTagBackfillRequest_LastUpdatedAt *smithy.Schema
-
-var _CostAllocationTagBackfillRequestList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagBackfillRequestList",
-}, smithy.ShapeTypeList, 1)
-var _CostAllocationTagBackfillRequestList_member *smithy.Schema
-
-var CostAllocationTagBackfillStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagBackfillStatus",
-}, smithy.ShapeTypeEnum, 3)
-var CostAllocationTagBackfillStatus_SUCCEEDED *smithy.Schema
-
-var CostAllocationTagBackfillStatus_PROCESSING *smithy.Schema
-
-var CostAllocationTagBackfillStatus_FAILED *smithy.Schema
-
-var _CostAllocationTagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _CostAllocationTagKeyList_member *smithy.Schema
-
-var _CostAllocationTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagList",
-}, smithy.ShapeTypeList, 1)
-var _CostAllocationTagList_member *smithy.Schema
-
-var _CostAllocationTagsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var CostAllocationTagStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CostAllocationTagStatus_ACTIVE *smithy.Schema
-
-var CostAllocationTagStatus_INACTIVE *smithy.Schema
-
-var CostAllocationTagStatusEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagStatusEntry",
-}, smithy.ShapeTypeStructure, 2)
-var CostAllocationTagStatusEntry_TagKey *smithy.Schema
-
-var CostAllocationTagStatusEntry_Status *smithy.Schema
-
-var _CostAllocationTagStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagStatusList",
-}, smithy.ShapeTypeList, 1)
-var _CostAllocationTagStatusList_member *smithy.Schema
-
-var CostAllocationTagType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAllocationTagType",
-}, smithy.ShapeTypeEnum, 2)
-var CostAllocationTagType_AWS_GENERATED *smithy.Schema
-
-var CostAllocationTagType_USER_DEFINED *smithy.Schema
-
-var CostAndUsageComparison = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAndUsageComparison",
-}, smithy.ShapeTypeStructure, 2)
-var CostAndUsageComparison_CostAndUsageSelector *smithy.Schema
-
-var CostAndUsageComparison_Metrics *smithy.Schema
-
-var _CostAndUsageComparisons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAndUsageComparisons",
-}, smithy.ShapeTypeList, 1)
-var _CostAndUsageComparisons_member *smithy.Schema
-
-var _CostAndUsageComparisonsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostAndUsageComparisonsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var CostCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategory",
-}, smithy.ShapeTypeStructure, 9)
-var CostCategory_CostCategoryArn *smithy.Schema
-
-var CostCategory_EffectiveStart *smithy.Schema
-
-var CostCategory_EffectiveEnd *smithy.Schema
-
-var CostCategory_Name *smithy.Schema
-
-var CostCategory_RuleVersion *smithy.Schema
-
-var CostCategory_Rules *smithy.Schema
-
-var CostCategory_SplitChargeRules *smithy.Schema
-
-var CostCategory_ProcessingStatus *smithy.Schema
-
-var CostCategory_DefaultValue *smithy.Schema
-
-var CostCategoryInheritedValueDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryInheritedValueDimension",
-}, smithy.ShapeTypeStructure, 2)
-var CostCategoryInheritedValueDimension_DimensionName *smithy.Schema
-
-var CostCategoryInheritedValueDimension_DimensionKey *smithy.Schema
-
-var CostCategoryInheritedValueDimensionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryInheritedValueDimensionName",
-}, smithy.ShapeTypeEnum, 2)
-var CostCategoryInheritedValueDimensionName_LINKED_ACCOUNT_NAME *smithy.Schema
-
-var CostCategoryInheritedValueDimensionName_TAG *smithy.Schema
-
-var _CostCategoryMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CostCategoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryName",
-}, smithy.ShapeTypeString, 0)
-
-var _CostCategoryNamesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryNamesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryNamesList_member *smithy.Schema
-
-var CostCategoryProcessingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryProcessingStatus",
-}, smithy.ShapeTypeStructure, 2)
-var CostCategoryProcessingStatus_Component *smithy.Schema
-
-var CostCategoryProcessingStatus_Status *smithy.Schema
-
-var _CostCategoryProcessingStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryProcessingStatusList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryProcessingStatusList_member *smithy.Schema
-
-var CostCategoryReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryReference",
-}, smithy.ShapeTypeStructure, 9)
-var CostCategoryReference_CostCategoryArn *smithy.Schema
-
-var CostCategoryReference_Name *smithy.Schema
-
-var CostCategoryReference_EffectiveStart *smithy.Schema
-
-var CostCategoryReference_EffectiveEnd *smithy.Schema
-
-var CostCategoryReference_NumberOfRules *smithy.Schema
-
-var CostCategoryReference_ProcessingStatus *smithy.Schema
-
-var CostCategoryReference_Values *smithy.Schema
-
-var CostCategoryReference_DefaultValue *smithy.Schema
-
-var CostCategoryReference_SupportedResourceTypes *smithy.Schema
-
-var _CostCategoryReferencesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryReferencesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryReferencesList_member *smithy.Schema
-
-var CostCategoryResourceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryResourceAssociation",
-}, smithy.ShapeTypeStructure, 3)
-var CostCategoryResourceAssociation_ResourceArn *smithy.Schema
-
-var CostCategoryResourceAssociation_CostCategoryName *smithy.Schema
-
-var CostCategoryResourceAssociation_CostCategoryArn *smithy.Schema
-
-var _CostCategoryResourceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryResourceAssociations",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryResourceAssociations_member *smithy.Schema
-
-var CostCategoryRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryRule",
-}, smithy.ShapeTypeStructure, 4)
-var CostCategoryRule_Value *smithy.Schema
-
-var CostCategoryRule_Rule *smithy.Schema
-
-var CostCategoryRule_InheritedValue *smithy.Schema
-
-var CostCategoryRule_Type *smithy.Schema
-
-var _CostCategoryRulesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryRulesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryRulesList_member *smithy.Schema
-
-var CostCategoryRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryRuleType",
-}, smithy.ShapeTypeEnum, 2)
-var CostCategoryRuleType_REGULAR *smithy.Schema
-
-var CostCategoryRuleType_INHERITED_VALUE *smithy.Schema
-
-var CostCategoryRuleVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryRuleVersion",
-}, smithy.ShapeTypeEnum, 1)
-var CostCategoryRuleVersion_CostCategoryExpressionV1 *smithy.Schema
-
-var CostCategorySplitChargeMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeMethod",
-}, smithy.ShapeTypeEnum, 3)
-var CostCategorySplitChargeMethod_FIXED *smithy.Schema
-
-var CostCategorySplitChargeMethod_PROPORTIONAL *smithy.Schema
-
-var CostCategorySplitChargeMethod_EVEN *smithy.Schema
-
-var CostCategorySplitChargeRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRule",
-}, smithy.ShapeTypeStructure, 4)
-var CostCategorySplitChargeRule_Source *smithy.Schema
-
-var CostCategorySplitChargeRule_Targets *smithy.Schema
-
-var CostCategorySplitChargeRule_Method *smithy.Schema
-
-var CostCategorySplitChargeRule_Parameters *smithy.Schema
-
-var CostCategorySplitChargeRuleParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRuleParameter",
-}, smithy.ShapeTypeStructure, 2)
-var CostCategorySplitChargeRuleParameter_Type *smithy.Schema
-
-var CostCategorySplitChargeRuleParameter_Values *smithy.Schema
-
-var _CostCategorySplitChargeRuleParametersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRuleParametersList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategorySplitChargeRuleParametersList_member *smithy.Schema
-
-var CostCategorySplitChargeRuleParameterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRuleParameterType",
-}, smithy.ShapeTypeEnum, 1)
-var CostCategorySplitChargeRuleParameterType_ALLOCATION_PERCENTAGES *smithy.Schema
-
-var _CostCategorySplitChargeRuleParameterValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRuleParameterValuesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategorySplitChargeRuleParameterValuesList_member *smithy.Schema
-
-var _CostCategorySplitChargeRulesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRulesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategorySplitChargeRulesList_member *smithy.Schema
-
-var _CostCategorySplitChargeRuleTargetsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategorySplitChargeRuleTargetsList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategorySplitChargeRuleTargetsList_member *smithy.Schema
-
-var CostCategoryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CostCategoryStatus_PROCESSING *smithy.Schema
-
-var CostCategoryStatus_APPLIED *smithy.Schema
-
-var CostCategoryStatusComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryStatusComponent",
-}, smithy.ShapeTypeEnum, 1)
-var CostCategoryStatusComponent_COST_EXPLORER *smithy.Schema
-
-var _CostCategoryValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryValue",
-}, smithy.ShapeTypeString, 0)
-
-var CostCategoryValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryValues",
-}, smithy.ShapeTypeStructure, 3)
-var CostCategoryValues_Key *smithy.Schema
-
-var CostCategoryValues_Values *smithy.Schema
-
-var CostCategoryValues_MatchOptions *smithy.Schema
-
-var _CostCategoryValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostCategoryValuesList",
-}, smithy.ShapeTypeList, 1)
-var _CostCategoryValuesList_member *smithy.Schema
-
-var CostComparisonDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostComparisonDriver",
-}, smithy.ShapeTypeStructure, 3)
-var CostComparisonDriver_CostSelector *smithy.Schema
-
-var CostComparisonDriver_Metrics *smithy.Schema
-
-var CostComparisonDriver_CostDrivers *smithy.Schema
-
-var _CostComparisonDrivers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostComparisonDrivers",
-}, smithy.ShapeTypeList, 1)
-var _CostComparisonDrivers_member *smithy.Schema
-
-var _CostComparisonDriversMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostComparisonDriversMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var CostDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostDriver",
-}, smithy.ShapeTypeStructure, 3)
-var CostDriver_Type *smithy.Schema
-
-var CostDriver_Name *smithy.Schema
-
-var CostDriver_Metrics *smithy.Schema
-
-var _CostDrivers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CostDrivers",
-}, smithy.ShapeTypeList, 1)
-var _CostDrivers_member *smithy.Schema
-
-var Coverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Coverage",
-}, smithy.ShapeTypeStructure, 3)
-var Coverage_CoverageHours *smithy.Schema
-
-var Coverage_CoverageNormalizedUnits *smithy.Schema
-
-var Coverage_CoverageCost *smithy.Schema
-
-var CoverageByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageByTime",
-}, smithy.ShapeTypeStructure, 3)
-var CoverageByTime_TimePeriod *smithy.Schema
-
-var CoverageByTime_Groups *smithy.Schema
-
-var CoverageByTime_Total *smithy.Schema
-
-var CoverageCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageCost",
-}, smithy.ShapeTypeStructure, 1)
-var CoverageCost_OnDemandCost *smithy.Schema
-
-var CoverageHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageHours",
-}, smithy.ShapeTypeStructure, 4)
-var CoverageHours_OnDemandHours *smithy.Schema
-
-var CoverageHours_ReservedHours *smithy.Schema
-
-var CoverageHours_TotalRunningHours *smithy.Schema
-
-var CoverageHours_CoverageHoursPercentage *smithy.Schema
-
-var _CoverageHoursPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageHoursPercentage",
-}, smithy.ShapeTypeString, 0)
-
-var CoverageNormalizedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageNormalizedUnits",
-}, smithy.ShapeTypeStructure, 4)
-var CoverageNormalizedUnits_OnDemandNormalizedUnits *smithy.Schema
-
-var CoverageNormalizedUnits_ReservedNormalizedUnits *smithy.Schema
-
-var CoverageNormalizedUnits_TotalRunningNormalizedUnits *smithy.Schema
-
-var CoverageNormalizedUnits_CoverageNormalizedUnitsPercentage *smithy.Schema
-
-var _CoverageNormalizedUnitsPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoverageNormalizedUnitsPercentage",
-}, smithy.ShapeTypeString, 0)
-
-var _CoveragesByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CoveragesByTime",
-}, smithy.ShapeTypeList, 1)
-var _CoveragesByTime_member *smithy.Schema
-
-var CurrentInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CurrentInstance",
-}, smithy.ShapeTypeStructure, 11)
-var CurrentInstance_ResourceId *smithy.Schema
-
-var CurrentInstance_InstanceName *smithy.Schema
-
-var CurrentInstance_Tags *smithy.Schema
-
-var CurrentInstance_ResourceDetails *smithy.Schema
-
-var CurrentInstance_ResourceUtilization *smithy.Schema
-
-var CurrentInstance_ReservationCoveredHoursInLookbackPeriod *smithy.Schema
-
-var CurrentInstance_SavingsPlansCoveredHoursInLookbackPeriod *smithy.Schema
-
-var CurrentInstance_OnDemandHoursInLookbackPeriod *smithy.Schema
-
-var CurrentInstance_TotalRunningHoursInLookbackPeriod *smithy.Schema
-
-var CurrentInstance_MonthlyCost *smithy.Schema
-
-var CurrentInstance_CurrencyCode *smithy.Schema
-
-var DataUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DataUnavailableException",
-}, smithy.ShapeTypeStructure, 1)
-var DataUnavailableException_Message *smithy.Schema
-
-var DateInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DateInterval",
-}, smithy.ShapeTypeStructure, 2)
-var DateInterval_Start *smithy.Schema
-
-var DateInterval_End *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 35)
-var Dimension_AZ *smithy.Schema
-
-var Dimension_INSTANCE_TYPE *smithy.Schema
-
-var Dimension_LINKED_ACCOUNT *smithy.Schema
-
-var Dimension_PAYER_ACCOUNT *smithy.Schema
-
-var Dimension_LINKED_ACCOUNT_NAME *smithy.Schema
-
-var Dimension_OPERATION *smithy.Schema
-
-var Dimension_PURCHASE_TYPE *smithy.Schema
-
-var Dimension_REGION *smithy.Schema
-
-var Dimension_SERVICE *smithy.Schema
-
-var Dimension_SERVICE_CODE *smithy.Schema
-
-var Dimension_USAGE_TYPE *smithy.Schema
-
-var Dimension_USAGE_TYPE_GROUP *smithy.Schema
-
-var Dimension_RECORD_TYPE *smithy.Schema
-
-var Dimension_OPERATING_SYSTEM *smithy.Schema
-
-var Dimension_TENANCY *smithy.Schema
-
-var Dimension_SCOPE *smithy.Schema
-
-var Dimension_PLATFORM *smithy.Schema
-
-var Dimension_SUBSCRIPTION_ID *smithy.Schema
-
-var Dimension_LEGAL_ENTITY_NAME *smithy.Schema
-
-var Dimension_DEPLOYMENT_OPTION *smithy.Schema
-
-var Dimension_DATABASE_ENGINE *smithy.Schema
-
-var Dimension_CACHE_ENGINE *smithy.Schema
-
-var Dimension_INSTANCE_TYPE_FAMILY *smithy.Schema
-
-var Dimension_BILLING_ENTITY *smithy.Schema
-
-var Dimension_RESERVATION_ID *smithy.Schema
-
-var Dimension_RESOURCE_ID *smithy.Schema
-
-var Dimension_RIGHTSIZING_TYPE *smithy.Schema
-
-var Dimension_SAVINGS_PLANS_TYPE *smithy.Schema
-
-var Dimension_SAVINGS_PLAN_ARN *smithy.Schema
-
-var Dimension_PAYMENT_OPTION *smithy.Schema
-
-var Dimension_AGREEMENT_END_DATE_TIME_AFTER *smithy.Schema
-
-var Dimension_AGREEMENT_END_DATE_TIME_BEFORE *smithy.Schema
-
-var Dimension_INVOICING_ENTITY *smithy.Schema
-
-var Dimension_ANOMALY_TOTAL_IMPACT_ABSOLUTE *smithy.Schema
-
-var Dimension_ANOMALY_TOTAL_IMPACT_PERCENTAGE *smithy.Schema
-
-var DimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DimensionValues",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionValues_Key *smithy.Schema
-
-var DimensionValues_Values *smithy.Schema
-
-var DimensionValues_MatchOptions *smithy.Schema
-
-var DimensionValuesWithAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DimensionValuesWithAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var DimensionValuesWithAttributes_Value *smithy.Schema
-
-var DimensionValuesWithAttributes_Attributes *smithy.Schema
-
-var _DimensionValuesWithAttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DimensionValuesWithAttributesList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionValuesWithAttributesList_member *smithy.Schema
-
-var DiskResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DiskResourceUtilization",
-}, smithy.ShapeTypeStructure, 4)
-var DiskResourceUtilization_DiskReadOpsPerSecond *smithy.Schema
-
-var DiskResourceUtilization_DiskWriteOpsPerSecond *smithy.Schema
-
-var DiskResourceUtilization_DiskReadBytesPerSecond *smithy.Schema
-
-var DiskResourceUtilization_DiskWriteBytesPerSecond *smithy.Schema
-
-var DynamoDBCapacityDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DynamoDBCapacityDetails",
-}, smithy.ShapeTypeStructure, 2)
-var DynamoDBCapacityDetails_CapacityUnits *smithy.Schema
-
-var DynamoDBCapacityDetails_Region *smithy.Schema
-
-var EBSResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "EBSResourceUtilization",
-}, smithy.ShapeTypeStructure, 4)
-var EBSResourceUtilization_EbsReadOpsPerSecond *smithy.Schema
-
-var EBSResourceUtilization_EbsWriteOpsPerSecond *smithy.Schema
-
-var EBSResourceUtilization_EbsReadBytesPerSecond *smithy.Schema
-
-var EBSResourceUtilization_EbsWriteBytesPerSecond *smithy.Schema
-
-var EC2InstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "EC2InstanceDetails",
-}, smithy.ShapeTypeStructure, 8)
-var EC2InstanceDetails_Family *smithy.Schema
-
-var EC2InstanceDetails_InstanceType *smithy.Schema
-
-var EC2InstanceDetails_Region *smithy.Schema
-
-var EC2InstanceDetails_AvailabilityZone *smithy.Schema
-
-var EC2InstanceDetails_Platform *smithy.Schema
-
-var EC2InstanceDetails_Tenancy *smithy.Schema
-
-var EC2InstanceDetails_CurrentGeneration *smithy.Schema
-
-var EC2InstanceDetails_SizeFlexEligible *smithy.Schema
-
-var EC2ResourceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "EC2ResourceDetails",
-}, smithy.ShapeTypeStructure, 9)
-var EC2ResourceDetails_HourlyOnDemandRate *smithy.Schema
-
-var EC2ResourceDetails_InstanceType *smithy.Schema
-
-var EC2ResourceDetails_Platform *smithy.Schema
-
-var EC2ResourceDetails_Region *smithy.Schema
-
-var EC2ResourceDetails_Sku *smithy.Schema
-
-var EC2ResourceDetails_Memory *smithy.Schema
-
-var EC2ResourceDetails_NetworkPerformance *smithy.Schema
-
-var EC2ResourceDetails_Storage *smithy.Schema
-
-var EC2ResourceDetails_Vcpu *smithy.Schema
-
-var EC2ResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "EC2ResourceUtilization",
-}, smithy.ShapeTypeStructure, 6)
-var EC2ResourceUtilization_MaxCpuUtilizationPercentage *smithy.Schema
-
-var EC2ResourceUtilization_MaxMemoryUtilizationPercentage *smithy.Schema
-
-var EC2ResourceUtilization_MaxStorageUtilizationPercentage *smithy.Schema
-
-var EC2ResourceUtilization_EBSResourceUtilization *smithy.Schema
-
-var EC2ResourceUtilization_DiskResourceUtilization *smithy.Schema
-
-var EC2ResourceUtilization_NetworkResourceUtilization *smithy.Schema
-
-var EC2Specification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "EC2Specification",
-}, smithy.ShapeTypeStructure, 1)
-var EC2Specification_OfferingClass *smithy.Schema
-
-var ElastiCacheInstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ElastiCacheInstanceDetails",
-}, smithy.ShapeTypeStructure, 6)
-var ElastiCacheInstanceDetails_Family *smithy.Schema
-
-var ElastiCacheInstanceDetails_NodeType *smithy.Schema
-
-var ElastiCacheInstanceDetails_Region *smithy.Schema
-
-var ElastiCacheInstanceDetails_ProductDescription *smithy.Schema
-
-var ElastiCacheInstanceDetails_CurrentGeneration *smithy.Schema
-
-var ElastiCacheInstanceDetails_SizeFlexEligible *smithy.Schema
-
-var _Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Entity",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var ErrorCode_NO_USAGE_FOUND *smithy.Schema
-
-var ErrorCode_INTERNAL_FAILURE *smithy.Schema
-
-var ErrorCode_INVALID_SAVINGS_PLANS_TO_ADD *smithy.Schema
-
-var ErrorCode_INVALID_SAVINGS_PLANS_TO_EXCLUDE *smithy.Schema
-
-var ErrorCode_INVALID_ACCOUNT_ID *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ESInstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ESInstanceDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ESInstanceDetails_InstanceClass *smithy.Schema
-
-var ESInstanceDetails_InstanceSize *smithy.Schema
-
-var ESInstanceDetails_Region *smithy.Schema
-
-var ESInstanceDetails_CurrentGeneration *smithy.Schema
-
-var ESInstanceDetails_SizeFlexEligible *smithy.Schema
-
-var _Estimated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Estimated",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Expression",
-}, smithy.ShapeTypeStructure, 6)
-var Expression_Or *smithy.Schema
-
-var Expression_And *smithy.Schema
-
-var Expression_Not *smithy.Schema
-
-var Expression_Dimensions *smithy.Schema
-
-var Expression_Tags *smithy.Schema
-
-var Expression_CostCategories *smithy.Schema
-
-var _Expressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Expressions",
-}, smithy.ShapeTypeList, 1)
-var _Expressions_member *smithy.Schema
-
-var FindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "FindingReasonCode",
-}, smithy.ShapeTypeEnum, 16)
-var FindingReasonCode_CPU_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_CPU_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_EBS_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_EBS_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_NETWORK_PPS_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_DISK_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_DISK_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var _FindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "FindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _FindingReasonCodes_member *smithy.Schema
-
-var ForecastResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ForecastResult",
-}, smithy.ShapeTypeStructure, 4)
-var ForecastResult_TimePeriod *smithy.Schema
-
-var ForecastResult_MeanValue *smithy.Schema
-
-var ForecastResult_PredictionIntervalLowerBound *smithy.Schema
-
-var ForecastResult_PredictionIntervalUpperBound *smithy.Schema
-
-var _ForecastResultsByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ForecastResultsByTime",
-}, smithy.ShapeTypeList, 1)
-var _ForecastResultsByTime_member *smithy.Schema
-
-var GenerationExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenerationExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var GenerationExistsException_Message *smithy.Schema
-
-var GenerationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenerationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var GenerationStatus_SUCCEEDED *smithy.Schema
-
-var GenerationStatus_PROCESSING *smithy.Schema
-
-var GenerationStatus_FAILED *smithy.Schema
-
-var GenerationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenerationSummary",
-}, smithy.ShapeTypeStructure, 5)
-var GenerationSummary_RecommendationId *smithy.Schema
-
-var GenerationSummary_GenerationStatus *smithy.Schema
-
-var GenerationSummary_GenerationStartedTime *smithy.Schema
-
-var GenerationSummary_GenerationCompletionTime *smithy.Schema
-
-var GenerationSummary_EstimatedCompletionTime *smithy.Schema
-
-var _GenerationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenerationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _GenerationSummaryList_member *smithy.Schema
-
-var _GenericArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenericArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenericBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _GenericDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenericDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var Granularity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Granularity",
-}, smithy.ShapeTypeEnum, 3)
-var Granularity_DAILY *smithy.Schema
-
-var Granularity_MONTHLY *smithy.Schema
-
-var Granularity_HOURLY *smithy.Schema
-
-var Group = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Group",
-}, smithy.ShapeTypeStructure, 2)
-var Group_Keys *smithy.Schema
-
-var Group_Metrics *smithy.Schema
-
-var GroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GroupDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var GroupDefinition_Type *smithy.Schema
-
-var GroupDefinition_Key *smithy.Schema
-
-var _GroupDefinitionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GroupDefinitionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GroupDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _GroupDefinitions_member *smithy.Schema
-
-var GroupDefinitionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GroupDefinitionType",
-}, smithy.ShapeTypeEnum, 3)
-var GroupDefinitionType_DIMENSION *smithy.Schema
-
-var GroupDefinitionType_TAG *smithy.Schema
-
-var GroupDefinitionType_COST_CATEGORY *smithy.Schema
-
-var _Groups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Groups",
-}, smithy.ShapeTypeList, 1)
-var _Groups_member *smithy.Schema
-
-var Impact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Impact",
-}, smithy.ShapeTypeStructure, 5)
-var Impact_MaxImpact *smithy.Schema
-
-var Impact_TotalImpact *smithy.Schema
-
-var Impact_TotalActualSpend *smithy.Schema
-
-var Impact_TotalExpectedSpend *smithy.Schema
-
-var Impact_TotalImpactPercentage *smithy.Schema
-
-var InstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "InstanceDetails",
-}, smithy.ShapeTypeStructure, 6)
-var InstanceDetails_EC2InstanceDetails *smithy.Schema
-
-var InstanceDetails_RDSInstanceDetails *smithy.Schema
-
-var InstanceDetails_RedshiftInstanceDetails *smithy.Schema
-
-var InstanceDetails_ElastiCacheInstanceDetails *smithy.Schema
-
-var InstanceDetails_ESInstanceDetails *smithy.Schema
-
-var InstanceDetails_MemoryDBInstanceDetails *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_Message *smithy.Schema
-
-var _Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Key",
-}, smithy.ShapeTypeString, 0)
-
-var _Keys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Keys",
-}, smithy.ShapeTypeList, 1)
-var _Keys_member *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_Message *smithy.Schema
-
-var LookbackPeriodInDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "LookbackPeriodInDays",
-}, smithy.ShapeTypeEnum, 3)
-var LookbackPeriodInDays_SEVEN_DAYS *smithy.Schema
-
-var LookbackPeriodInDays_THIRTY_DAYS *smithy.Schema
-
-var LookbackPeriodInDays_SIXTY_DAYS *smithy.Schema
-
-var MatchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MatchOption",
-}, smithy.ShapeTypeEnum, 8)
-var MatchOption_EQUALS *smithy.Schema
-
-var MatchOption_ABSENT *smithy.Schema
-
-var MatchOption_STARTS_WITH *smithy.Schema
-
-var MatchOption_ENDS_WITH *smithy.Schema
-
-var MatchOption_CONTAINS *smithy.Schema
-
-var MatchOption_CASE_SENSITIVE *smithy.Schema
-
-var MatchOption_CASE_INSENSITIVE *smithy.Schema
-
-var MatchOption_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var _MatchOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MatchOptions",
-}, smithy.ShapeTypeList, 1)
-var _MatchOptions_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemoryDBInstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MemoryDBInstanceDetails",
-}, smithy.ShapeTypeStructure, 5)
-var MemoryDBInstanceDetails_Family *smithy.Schema
-
-var MemoryDBInstanceDetails_NodeType *smithy.Schema
-
-var MemoryDBInstanceDetails_Region *smithy.Schema
-
-var MemoryDBInstanceDetails_CurrentGeneration *smithy.Schema
-
-var MemoryDBInstanceDetails_SizeFlexEligible *smithy.Schema
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Metric",
-}, smithy.ShapeTypeEnum, 7)
-var Metric_BLENDED_COST *smithy.Schema
-
-var Metric_UNBLENDED_COST *smithy.Schema
-
-var Metric_AMORTIZED_COST *smithy.Schema
-
-var Metric_NET_UNBLENDED_COST *smithy.Schema
-
-var Metric_NET_AMORTIZED_COST *smithy.Schema
-
-var Metric_USAGE_QUANTITY *smithy.Schema
-
-var Metric_NORMALIZED_USAGE_AMOUNT *smithy.Schema
-
-var _MetricAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricAmount",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricName",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricNames",
-}, smithy.ShapeTypeList, 1)
-var _MetricNames_member *smithy.Schema
-
-var _Metrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Metrics",
-}, smithy.ShapeTypeMap, 2)
-var _Metrics_key *smithy.Schema
-
-var _Metrics_value *smithy.Schema
-
-var _MetricsOverLookbackPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricsOverLookbackPeriod",
-}, smithy.ShapeTypeList, 1)
-var _MetricsOverLookbackPeriod_member *smithy.Schema
-
-var _MetricUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricUnit",
-}, smithy.ShapeTypeString, 0)
-
-var MetricValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MetricValue",
-}, smithy.ShapeTypeStructure, 2)
-var MetricValue_Amount *smithy.Schema
-
-var MetricValue_Unit *smithy.Schema
-
-var ModifyRecommendationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ModifyRecommendationDetail",
-}, smithy.ShapeTypeStructure, 1)
-var ModifyRecommendationDetail_TargetInstances *smithy.Schema
-
-var _MonitorArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MonitorArnList",
-}, smithy.ShapeTypeList, 1)
-var _MonitorArnList_member *smithy.Schema
-
-var MonitorDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MonitorDimension",
-}, smithy.ShapeTypeEnum, 4)
-var MonitorDimension_SERVICE *smithy.Schema
-
-var MonitorDimension_LINKED_ACCOUNT *smithy.Schema
-
-var MonitorDimension_TAG *smithy.Schema
-
-var MonitorDimension_COST_CATEGORY *smithy.Schema
-
-var MonitorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "MonitorType",
-}, smithy.ShapeTypeEnum, 2)
-var MonitorType_DIMENSIONAL *smithy.Schema
-
-var MonitorType_CUSTOM *smithy.Schema
-
-var _NetRISavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NetRISavings",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NetworkResourceUtilization",
-}, smithy.ShapeTypeStructure, 4)
-var NetworkResourceUtilization_NetworkInBytesPerSecond *smithy.Schema
-
-var NetworkResourceUtilization_NetworkOutBytesPerSecond *smithy.Schema
-
-var NetworkResourceUtilization_NetworkPacketsInPerSecond *smithy.Schema
-
-var NetworkResourceUtilization_NetworkPacketsOutPerSecond *smithy.Schema
-
-var _NextPageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NextPageToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NonNegativeInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NonNegativeInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NonNegativeLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NonNegativeLong",
-}, smithy.ShapeTypeLong, 0)
-
-var _NullableNonNegativeDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NullableNonNegativeDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var NumericOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "NumericOperator",
-}, smithy.ShapeTypeEnum, 6)
-var NumericOperator_EQUAL *smithy.Schema
-
-var NumericOperator_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var NumericOperator_LESS_THAN_OR_EQUAL *smithy.Schema
-
-var NumericOperator_GREATER_THAN *smithy.Schema
-
-var NumericOperator_LESS_THAN *smithy.Schema
-
-var NumericOperator_BETWEEN *smithy.Schema
-
-var OfferingClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "OfferingClass",
-}, smithy.ShapeTypeEnum, 2)
-var OfferingClass_STANDARD *smithy.Schema
-
-var OfferingClass_CONVERTIBLE *smithy.Schema
-
-var _OnDemandCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "OnDemandCost",
-}, smithy.ShapeTypeString, 0)
-
-var _OnDemandCostOfRIHoursUsed = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "OnDemandCostOfRIHoursUsed",
-}, smithy.ShapeTypeString, 0)
-
-var _OnDemandHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "OnDemandHours",
-}, smithy.ShapeTypeString, 0)
-
-var _OnDemandNormalizedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "OnDemandNormalizedUnits",
-}, smithy.ShapeTypeString, 0)
-
-var _PageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var PaymentOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PaymentOption",
-}, smithy.ShapeTypeEnum, 6)
-var PaymentOption_NO_UPFRONT *smithy.Schema
-
-var PaymentOption_PARTIAL_UPFRONT *smithy.Schema
-
-var PaymentOption_ALL_UPFRONT *smithy.Schema
-
-var PaymentOption_LIGHT_UTILIZATION *smithy.Schema
-
-var PaymentOption_MEDIUM_UTILIZATION *smithy.Schema
-
-var PaymentOption_HEAVY_UTILIZATION *smithy.Schema
-
-var PlatformDifference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PlatformDifference",
-}, smithy.ShapeTypeEnum, 5)
-var PlatformDifference_HYPERVISOR *smithy.Schema
-
-var PlatformDifference_NETWORK_INTERFACE *smithy.Schema
-
-var PlatformDifference_STORAGE_INTERFACE *smithy.Schema
-
-var PlatformDifference_INSTANCE_STORE_AVAILABILITY *smithy.Schema
-
-var PlatformDifference_VIRTUALIZATION_TYPE *smithy.Schema
-
-var _PlatformDifferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PlatformDifferences",
-}, smithy.ShapeTypeList, 1)
-var _PlatformDifferences_member *smithy.Schema
-
-var _PredictionIntervalLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PredictionIntervalLevel",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PurchasedHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PurchasedHours",
-}, smithy.ShapeTypeString, 0)
-
-var _PurchasedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "PurchasedUnits",
-}, smithy.ShapeTypeString, 0)
-
-var RDSInstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RDSInstanceDetails",
-}, smithy.ShapeTypeStructure, 10)
-var RDSInstanceDetails_Family *smithy.Schema
-
-var RDSInstanceDetails_InstanceType *smithy.Schema
-
-var RDSInstanceDetails_Region *smithy.Schema
-
-var RDSInstanceDetails_DatabaseEngine *smithy.Schema
-
-var RDSInstanceDetails_DatabaseEdition *smithy.Schema
-
-var RDSInstanceDetails_DeploymentOption *smithy.Schema
-
-var RDSInstanceDetails_LicenseModel *smithy.Schema
-
-var RDSInstanceDetails_CurrentGeneration *smithy.Schema
-
-var RDSInstanceDetails_SizeFlexEligible *smithy.Schema
-
-var RDSInstanceDetails_DeploymentModel *smithy.Schema
-
-var _RealizedSavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RealizedSavings",
-}, smithy.ShapeTypeString, 0)
-
-var RecommendationDetailData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationDetailData",
-}, smithy.ShapeTypeStructure, 29)
-var RecommendationDetailData_AccountScope *smithy.Schema
-
-var RecommendationDetailData_LookbackPeriodInDays *smithy.Schema
-
-var RecommendationDetailData_SavingsPlansType *smithy.Schema
-
-var RecommendationDetailData_TermInYears *smithy.Schema
-
-var RecommendationDetailData_PaymentOption *smithy.Schema
-
-var RecommendationDetailData_AccountId *smithy.Schema
-
-var RecommendationDetailData_CurrencyCode *smithy.Schema
-
-var RecommendationDetailData_InstanceFamily *smithy.Schema
-
-var RecommendationDetailData_Region *smithy.Schema
-
-var RecommendationDetailData_OfferingId *smithy.Schema
-
-var RecommendationDetailData_GenerationTimestamp *smithy.Schema
-
-var RecommendationDetailData_LatestUsageTimestamp *smithy.Schema
-
-var RecommendationDetailData_CurrentAverageHourlyOnDemandSpend *smithy.Schema
-
-var RecommendationDetailData_CurrentMaximumHourlyOnDemandSpend *smithy.Schema
-
-var RecommendationDetailData_CurrentMinimumHourlyOnDemandSpend *smithy.Schema
-
-var RecommendationDetailData_EstimatedAverageUtilization *smithy.Schema
-
-var RecommendationDetailData_EstimatedMonthlySavingsAmount *smithy.Schema
-
-var RecommendationDetailData_EstimatedOnDemandCost *smithy.Schema
-
-var RecommendationDetailData_EstimatedOnDemandCostWithCurrentCommitment *smithy.Schema
-
-var RecommendationDetailData_EstimatedROI *smithy.Schema
-
-var RecommendationDetailData_EstimatedSPCost *smithy.Schema
-
-var RecommendationDetailData_EstimatedSavingsAmount *smithy.Schema
-
-var RecommendationDetailData_EstimatedSavingsPercentage *smithy.Schema
-
-var RecommendationDetailData_ExistingHourlyCommitment *smithy.Schema
-
-var RecommendationDetailData_HourlyCommitmentToPurchase *smithy.Schema
-
-var RecommendationDetailData_UpfrontCost *smithy.Schema
-
-var RecommendationDetailData_CurrentAverageCoverage *smithy.Schema
-
-var RecommendationDetailData_EstimatedAverageCoverage *smithy.Schema
-
-var RecommendationDetailData_MetricsOverLookbackPeriod *smithy.Schema
-
-var RecommendationDetailHourlyMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationDetailHourlyMetrics",
-}, smithy.ShapeTypeStructure, 5)
-var RecommendationDetailHourlyMetrics_StartTime *smithy.Schema
-
-var RecommendationDetailHourlyMetrics_EstimatedOnDemandCost *smithy.Schema
-
-var RecommendationDetailHourlyMetrics_CurrentCoverage *smithy.Schema
-
-var RecommendationDetailHourlyMetrics_EstimatedCoverage *smithy.Schema
-
-var RecommendationDetailHourlyMetrics_EstimatedNewCommitmentUtilization *smithy.Schema
-
-var _RecommendationDetailId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationDetailId",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationId",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationIdList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationIdList_member *smithy.Schema
-
-var _RecommendationsPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationsPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var RecommendationTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RecommendationTarget",
-}, smithy.ShapeTypeEnum, 2)
-var RecommendationTarget_SAME_INSTANCE_FAMILY *smithy.Schema
-
-var RecommendationTarget_CROSS_INSTANCE_FAMILY *smithy.Schema
-
-var RedshiftInstanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RedshiftInstanceDetails",
-}, smithy.ShapeTypeStructure, 5)
-var RedshiftInstanceDetails_Family *smithy.Schema
-
-var RedshiftInstanceDetails_NodeType *smithy.Schema
-
-var RedshiftInstanceDetails_Region *smithy.Schema
-
-var RedshiftInstanceDetails_CurrentGeneration *smithy.Schema
-
-var RedshiftInstanceDetails_SizeFlexEligible *smithy.Schema
-
-var RequestChangedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RequestChangedException",
-}, smithy.ShapeTypeStructure, 1)
-var RequestChangedException_Message *smithy.Schema
-
-var ReservationAggregates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationAggregates",
-}, smithy.ShapeTypeStructure, 17)
-var ReservationAggregates_UtilizationPercentage *smithy.Schema
-
-var ReservationAggregates_UtilizationPercentageInUnits *smithy.Schema
-
-var ReservationAggregates_PurchasedHours *smithy.Schema
-
-var ReservationAggregates_PurchasedUnits *smithy.Schema
-
-var ReservationAggregates_TotalActualHours *smithy.Schema
-
-var ReservationAggregates_TotalActualUnits *smithy.Schema
-
-var ReservationAggregates_UnusedHours *smithy.Schema
-
-var ReservationAggregates_UnusedUnits *smithy.Schema
-
-var ReservationAggregates_OnDemandCostOfRIHoursUsed *smithy.Schema
-
-var ReservationAggregates_NetRISavings *smithy.Schema
-
-var ReservationAggregates_TotalPotentialRISavings *smithy.Schema
-
-var ReservationAggregates_AmortizedUpfrontFee *smithy.Schema
-
-var ReservationAggregates_AmortizedRecurringFee *smithy.Schema
-
-var ReservationAggregates_TotalAmortizedFee *smithy.Schema
-
-var ReservationAggregates_RICostForUnusedHours *smithy.Schema
-
-var ReservationAggregates_RealizedSavings *smithy.Schema
-
-var ReservationAggregates_UnrealizedSavings *smithy.Schema
-
-var ReservationCoverageGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationCoverageGroup",
-}, smithy.ShapeTypeStructure, 2)
-var ReservationCoverageGroup_Attributes *smithy.Schema
-
-var ReservationCoverageGroup_Coverage *smithy.Schema
-
-var _ReservationCoverageGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationCoverageGroups",
-}, smithy.ShapeTypeList, 1)
-var _ReservationCoverageGroups_member *smithy.Schema
-
-var _ReservationGroupKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationGroupKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ReservationGroupValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationGroupValue",
-}, smithy.ShapeTypeString, 0)
-
-var ReservationPurchaseRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendation",
-}, smithy.ShapeTypeStructure, 7)
-var ReservationPurchaseRecommendation_AccountScope *smithy.Schema
-
-var ReservationPurchaseRecommendation_LookbackPeriodInDays *smithy.Schema
-
-var ReservationPurchaseRecommendation_TermInYears *smithy.Schema
-
-var ReservationPurchaseRecommendation_PaymentOption *smithy.Schema
-
-var ReservationPurchaseRecommendation_ServiceSpecification *smithy.Schema
-
-var ReservationPurchaseRecommendation_RecommendationDetails *smithy.Schema
-
-var ReservationPurchaseRecommendation_RecommendationSummary *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendationDetail",
-}, smithy.ShapeTypeStructure, 24)
-var ReservationPurchaseRecommendationDetail_AccountId *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_InstanceDetails *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_RecommendedNumberOfInstancesToPurchase *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_RecommendedNormalizedUnitsToPurchase *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MinimumNumberOfInstancesUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MinimumNormalizedUnitsUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MaximumNumberOfInstancesUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MaximumNormalizedUnitsUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_AverageNumberOfInstancesUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_AverageNormalizedUnitsUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_AverageUtilization *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_EstimatedBreakEvenInMonths *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_CurrencyCode *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsPercentage *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_EstimatedMonthlyOnDemandCost *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_EstimatedReservationCostForLookbackPeriod *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_UpfrontCost *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_RecurringStandardMonthlyCost *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_ReservedCapacityDetails *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_RecommendedNumberOfCapacityUnitsToPurchase *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MinimumNumberOfCapacityUnitsUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_MaximumNumberOfCapacityUnitsUsedPerHour *smithy.Schema
-
-var ReservationPurchaseRecommendationDetail_AverageNumberOfCapacityUnitsUsedPerHour *smithy.Schema
-
-var _ReservationPurchaseRecommendationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendationDetails",
-}, smithy.ShapeTypeList, 1)
-var _ReservationPurchaseRecommendationDetails_member *smithy.Schema
-
-var ReservationPurchaseRecommendationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendationMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var ReservationPurchaseRecommendationMetadata_RecommendationId *smithy.Schema
-
-var ReservationPurchaseRecommendationMetadata_GenerationTimestamp *smithy.Schema
-
-var ReservationPurchaseRecommendationMetadata_AdditionalMetadata *smithy.Schema
-
-var _ReservationPurchaseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _ReservationPurchaseRecommendations_member *smithy.Schema
-
-var ReservationPurchaseRecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationPurchaseRecommendationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsAmount *smithy.Schema
-
-var ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsPercentage *smithy.Schema
-
-var ReservationPurchaseRecommendationSummary_CurrencyCode *smithy.Schema
-
-var ReservationUtilizationGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationUtilizationGroup",
-}, smithy.ShapeTypeStructure, 4)
-var ReservationUtilizationGroup_Key *smithy.Schema
-
-var ReservationUtilizationGroup_Value *smithy.Schema
-
-var ReservationUtilizationGroup_Attributes *smithy.Schema
-
-var ReservationUtilizationGroup_Utilization *smithy.Schema
-
-var _ReservationUtilizationGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservationUtilizationGroups",
-}, smithy.ShapeTypeList, 1)
-var _ReservationUtilizationGroups_member *smithy.Schema
-
-var ReservedCapacityDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservedCapacityDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ReservedCapacityDetails_DynamoDBCapacityDetails *smithy.Schema
-
-var _ReservedHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservedHours",
-}, smithy.ShapeTypeString, 0)
-
-var _ReservedNormalizedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ReservedNormalizedUnits",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceDetails_EC2ResourceDetails *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceName *smithy.Schema
-
-var ResourceTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTag",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceTag_Key *smithy.Schema
-
-var ResourceTag_Value *smithy.Schema
-
-var _ResourceTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagKeyList_member *smithy.Schema
-
-var _ResourceTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTagList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagList_member *smithy.Schema
-
-var _ResourceTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTypes",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTypes_member *smithy.Schema
-
-var _ResourceTypesFilterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceTypesFilterInput",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTypesFilterInput_member *smithy.Schema
-
-var ResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResourceUtilization",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceUtilization_EC2ResourceUtilization *smithy.Schema
-
-var ResultByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResultByTime",
-}, smithy.ShapeTypeStructure, 4)
-var ResultByTime_TimePeriod *smithy.Schema
-
-var ResultByTime_Total *smithy.Schema
-
-var ResultByTime_Groups *smithy.Schema
-
-var ResultByTime_Estimated *smithy.Schema
-
-var _ResultsByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ResultsByTime",
-}, smithy.ShapeTypeList, 1)
-var _ResultsByTime_member *smithy.Schema
-
-var _RICostForUnusedHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RICostForUnusedHours",
-}, smithy.ShapeTypeString, 0)
-
-var RightsizingRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingRecommendation",
-}, smithy.ShapeTypeStructure, 6)
-var RightsizingRecommendation_AccountId *smithy.Schema
-
-var RightsizingRecommendation_CurrentInstance *smithy.Schema
-
-var RightsizingRecommendation_RightsizingType *smithy.Schema
-
-var RightsizingRecommendation_ModifyRecommendationDetail *smithy.Schema
-
-var RightsizingRecommendation_TerminateRecommendationDetail *smithy.Schema
-
-var RightsizingRecommendation_FindingReasonCodes *smithy.Schema
-
-var RightsizingRecommendationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingRecommendationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RightsizingRecommendationConfiguration_RecommendationTarget *smithy.Schema
-
-var RightsizingRecommendationConfiguration_BenefitsConsidered *smithy.Schema
-
-var _RightsizingRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _RightsizingRecommendationList_member *smithy.Schema
-
-var RightsizingRecommendationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingRecommendationMetadata",
-}, smithy.ShapeTypeStructure, 4)
-var RightsizingRecommendationMetadata_RecommendationId *smithy.Schema
-
-var RightsizingRecommendationMetadata_GenerationTimestamp *smithy.Schema
-
-var RightsizingRecommendationMetadata_LookbackPeriodInDays *smithy.Schema
-
-var RightsizingRecommendationMetadata_AdditionalMetadata *smithy.Schema
-
-var RightsizingRecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingRecommendationSummary",
-}, smithy.ShapeTypeStructure, 4)
-var RightsizingRecommendationSummary_TotalRecommendationCount *smithy.Schema
-
-var RightsizingRecommendationSummary_EstimatedTotalMonthlySavingsAmount *smithy.Schema
-
-var RightsizingRecommendationSummary_SavingsCurrencyCode *smithy.Schema
-
-var RightsizingRecommendationSummary_SavingsPercentage *smithy.Schema
-
-var RightsizingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RightsizingType",
-}, smithy.ShapeTypeEnum, 2)
-var RightsizingType_TERMINATE *smithy.Schema
-
-var RightsizingType_MODIFY *smithy.Schema
-
-var RootCause = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RootCause",
-}, smithy.ShapeTypeStructure, 6)
-var RootCause_Service *smithy.Schema
-
-var RootCause_Region *smithy.Schema
-
-var RootCause_LinkedAccount *smithy.Schema
-
-var RootCause_LinkedAccountName *smithy.Schema
-
-var RootCause_UsageType *smithy.Schema
-
-var RootCause_Impact *smithy.Schema
-
-var RootCauseImpact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RootCauseImpact",
-}, smithy.ShapeTypeStructure, 1)
-var RootCauseImpact_Contribution *smithy.Schema
-
-var _RootCauses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "RootCauses",
-}, smithy.ShapeTypeList, 1)
-var _RootCauses_member *smithy.Schema
-
-var _SavingsPlanArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlanArn",
-}, smithy.ShapeTypeString, 0)
-
-var SavingsPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlans",
-}, smithy.ShapeTypeStructure, 7)
-var SavingsPlans_PaymentOption *smithy.Schema
-
-var SavingsPlans_SavingsPlansType *smithy.Schema
-
-var SavingsPlans_Region *smithy.Schema
-
-var SavingsPlans_InstanceFamily *smithy.Schema
-
-var SavingsPlans_TermInYears *smithy.Schema
-
-var SavingsPlans_SavingsPlansCommitment *smithy.Schema
-
-var SavingsPlans_OfferingId *smithy.Schema
-
-var SavingsPlansAmortizedCommitment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansAmortizedCommitment",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansAmortizedCommitment_AmortizedRecurringCommitment *smithy.Schema
-
-var SavingsPlansAmortizedCommitment_AmortizedUpfrontCommitment *smithy.Schema
-
-var SavingsPlansAmortizedCommitment_TotalAmortizedCommitment *smithy.Schema
-
-var _SavingsPlansCommitment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansCommitment",
-}, smithy.ShapeTypeDouble, 0)
-
-var SavingsPlansCoverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansCoverage",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansCoverage_Attributes *smithy.Schema
-
-var SavingsPlansCoverage_Coverage *smithy.Schema
-
-var SavingsPlansCoverage_TimePeriod *smithy.Schema
-
-var SavingsPlansCoverageData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansCoverageData",
-}, smithy.ShapeTypeStructure, 4)
-var SavingsPlansCoverageData_SpendCoveredBySavingsPlans *smithy.Schema
-
-var SavingsPlansCoverageData_OnDemandCost *smithy.Schema
-
-var SavingsPlansCoverageData_TotalCost *smithy.Schema
-
-var SavingsPlansCoverageData_CoveragePercentage *smithy.Schema
-
-var _SavingsPlansCoverages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansCoverages",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansCoverages_member *smithy.Schema
-
-var SavingsPlansDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansDataType",
-}, smithy.ShapeTypeEnum, 4)
-var SavingsPlansDataType_ATTRIBUTES *smithy.Schema
-
-var SavingsPlansDataType_UTILIZATION *smithy.Schema
-
-var SavingsPlansDataType_AMORTIZED_COMMITMENT *smithy.Schema
-
-var SavingsPlansDataType_SAVINGS *smithy.Schema
-
-var _SavingsPlansDataTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansDataTypes",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansDataTypes_member *smithy.Schema
-
-var SavingsPlansDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansDetails",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansDetails_Region *smithy.Schema
-
-var SavingsPlansDetails_InstanceFamily *smithy.Schema
-
-var SavingsPlansDetails_OfferingId *smithy.Schema
-
-var _SavingsPlansId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansId",
-}, smithy.ShapeTypeString, 0)
-
-var SavingsPlansPurchaseAnalysisConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseAnalysisConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var SavingsPlansPurchaseAnalysisConfiguration_AccountScope *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_AccountId *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_AnalysisType *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToAdd *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToExclude *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_LookBackTimePeriod *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansTargetCoverage *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseAnalysisDetails",
-}, smithy.ShapeTypeStructure, 22)
-var SavingsPlansPurchaseAnalysisDetails_CurrencyCode *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_LookbackPeriodInHours *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_CurrentAverageCoverage *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_CurrentAverageHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_CurrentMaximumHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_CurrentMinimumHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_CurrentOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_ExistingHourlyCommitment *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_HourlyCommitmentToPurchase *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedAverageCoverage *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedAverageUtilization *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedMonthlySavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCost *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCostWithCurrentCommitment *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedROI *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsPercentage *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_EstimatedCommitmentCost *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_LatestUsageTimestamp *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_UpfrontCost *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_AdditionalMetadata *smithy.Schema
-
-var SavingsPlansPurchaseAnalysisDetails_MetricsOverLookbackPeriod *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseRecommendation",
-}, smithy.ShapeTypeStructure, 7)
-var SavingsPlansPurchaseRecommendation_AccountScope *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_SavingsPlansType *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_TermInYears *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_PaymentOption *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_LookbackPeriodInDays *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationDetails *smithy.Schema
-
-var SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationSummary *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseRecommendationDetail",
-}, smithy.ShapeTypeStructure, 17)
-var SavingsPlansPurchaseRecommendationDetail_SavingsPlansDetails *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_AccountId *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_UpfrontCost *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedROI *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_CurrencyCode *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedSPCost *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCost *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCostWithCurrentCommitment *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsPercentage *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_HourlyCommitmentToPurchase *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedAverageUtilization *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_CurrentMinimumHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_CurrentMaximumHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_CurrentAverageHourlyOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationDetail_RecommendationDetailId *smithy.Schema
-
-var _SavingsPlansPurchaseRecommendationDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseRecommendationDetailList",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansPurchaseRecommendationDetailList_member *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseRecommendationMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansPurchaseRecommendationMetadata_RecommendationId *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationMetadata_GenerationTimestamp *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationMetadata_AdditionalMetadata *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansPurchaseRecommendationSummary",
-}, smithy.ShapeTypeStructure, 11)
-var SavingsPlansPurchaseRecommendationSummary_EstimatedROI *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_CurrencyCode *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_EstimatedTotalCost *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_CurrentOnDemandSpend *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_TotalRecommendationCount *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_DailyCommitmentToPurchase *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_HourlyCommitmentToPurchase *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsPercentage *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_EstimatedMonthlySavingsAmount *smithy.Schema
-
-var SavingsPlansPurchaseRecommendationSummary_EstimatedOnDemandCostWithCurrentCommitment *smithy.Schema
-
-var SavingsPlansSavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansSavings",
-}, smithy.ShapeTypeStructure, 2)
-var SavingsPlansSavings_NetSavings *smithy.Schema
-
-var SavingsPlansSavings_OnDemandCostEquivalent *smithy.Schema
-
-var _SavingsPlansTargetCoverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansTargetCoverage",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SavingsPlansToAdd = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansToAdd",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansToAdd_member *smithy.Schema
-
-var _SavingsPlansToExclude = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansToExclude",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansToExclude_member *smithy.Schema
-
-var SavingsPlansUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilization",
-}, smithy.ShapeTypeStructure, 4)
-var SavingsPlansUtilization_TotalCommitment *smithy.Schema
-
-var SavingsPlansUtilization_UsedCommitment *smithy.Schema
-
-var SavingsPlansUtilization_UnusedCommitment *smithy.Schema
-
-var SavingsPlansUtilization_UtilizationPercentage *smithy.Schema
-
-var SavingsPlansUtilizationAggregates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilizationAggregates",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansUtilizationAggregates_Utilization *smithy.Schema
-
-var SavingsPlansUtilizationAggregates_Savings *smithy.Schema
-
-var SavingsPlansUtilizationAggregates_AmortizedCommitment *smithy.Schema
-
-var SavingsPlansUtilizationByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilizationByTime",
-}, smithy.ShapeTypeStructure, 4)
-var SavingsPlansUtilizationByTime_TimePeriod *smithy.Schema
-
-var SavingsPlansUtilizationByTime_Utilization *smithy.Schema
-
-var SavingsPlansUtilizationByTime_Savings *smithy.Schema
-
-var SavingsPlansUtilizationByTime_AmortizedCommitment *smithy.Schema
-
-var SavingsPlansUtilizationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilizationDetail",
-}, smithy.ShapeTypeStructure, 5)
-var SavingsPlansUtilizationDetail_SavingsPlanArn *smithy.Schema
-
-var SavingsPlansUtilizationDetail_Attributes *smithy.Schema
-
-var SavingsPlansUtilizationDetail_Utilization *smithy.Schema
-
-var SavingsPlansUtilizationDetail_Savings *smithy.Schema
-
-var SavingsPlansUtilizationDetail_AmortizedCommitment *smithy.Schema
-
-var _SavingsPlansUtilizationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilizationDetails",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansUtilizationDetails_member *smithy.Schema
-
-var _SavingsPlansUtilizationsByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SavingsPlansUtilizationsByTime",
-}, smithy.ShapeTypeList, 1)
-var _SavingsPlansUtilizationsByTime_member *smithy.Schema
-
-var _SearchString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SearchString",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ServiceSpecification",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceSpecification_EC2Specification *smithy.Schema
-
-var SortDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SortDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var SortDefinition_Key *smithy.Schema
-
-var SortDefinition_SortOrder *smithy.Schema
-
-var _SortDefinitionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SortDefinitionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SortDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SortDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _SortDefinitions_member *smithy.Schema
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var Subscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Subscriber",
-}, smithy.ShapeTypeStructure, 3)
-var Subscriber_Address *smithy.Schema
-
-var Subscriber_Type *smithy.Schema
-
-var Subscriber_Status *smithy.Schema
-
-var _SubscriberAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SubscriberAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _Subscribers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Subscribers",
-}, smithy.ShapeTypeList, 1)
-var _Subscribers_member *smithy.Schema
-
-var SubscriberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SubscriberStatus",
-}, smithy.ShapeTypeEnum, 2)
-var SubscriberStatus_CONFIRMED *smithy.Schema
-
-var SubscriberStatus_DECLINED *smithy.Schema
-
-var SubscriberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SubscriberType",
-}, smithy.ShapeTypeEnum, 2)
-var SubscriberType_EMAIL *smithy.Schema
-
-var SubscriberType_SNS *smithy.Schema
-
-var SupportedSavingsPlansType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "SupportedSavingsPlansType",
-}, smithy.ShapeTypeEnum, 4)
-var SupportedSavingsPlansType_COMPUTE_SP *smithy.Schema
-
-var SupportedSavingsPlansType_EC2_INSTANCE_SP *smithy.Schema
-
-var SupportedSavingsPlansType_SAGEMAKER_SP *smithy.Schema
-
-var SupportedSavingsPlansType_DATABASE_SP *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagValues",
-}, smithy.ShapeTypeStructure, 3)
-var TagValues_Key *smithy.Schema
-
-var TagValues_Values *smithy.Schema
-
-var TagValues_MatchOptions *smithy.Schema
-
-var _TagValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagValuesList",
-}, smithy.ShapeTypeList, 1)
-var _TagValuesList_member *smithy.Schema
-
-var TargetInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TargetInstance",
-}, smithy.ShapeTypeStructure, 7)
-var TargetInstance_EstimatedMonthlyCost *smithy.Schema
-
-var TargetInstance_EstimatedMonthlySavings *smithy.Schema
-
-var TargetInstance_CurrencyCode *smithy.Schema
-
-var TargetInstance_DefaultTargetInstance *smithy.Schema
-
-var TargetInstance_ResourceDetails *smithy.Schema
-
-var TargetInstance_ExpectedResourceUtilization *smithy.Schema
-
-var TargetInstance_PlatformDifferences *smithy.Schema
-
-var _TargetInstancesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TargetInstancesList",
-}, smithy.ShapeTypeList, 1)
-var _TargetInstancesList_member *smithy.Schema
-
-var TerminateRecommendationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TerminateRecommendationDetail",
-}, smithy.ShapeTypeStructure, 2)
-var TerminateRecommendationDetail_EstimatedMonthlySavings *smithy.Schema
-
-var TerminateRecommendationDetail_CurrencyCode *smithy.Schema
-
-var TermInYears = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TermInYears",
-}, smithy.ShapeTypeEnum, 2)
-var TermInYears_ONE_YEAR *smithy.Schema
-
-var TermInYears_THREE_YEARS *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_Message *smithy.Schema
-
-var TooManyTagsException_ResourceName *smithy.Schema
-
-var _TotalActualHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalActualHours",
-}, smithy.ShapeTypeString, 0)
-
-var _TotalActualUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalActualUnits",
-}, smithy.ShapeTypeString, 0)
-
-var _TotalAmortizedFee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalAmortizedFee",
-}, smithy.ShapeTypeString, 0)
-
-var TotalImpactFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalImpactFilter",
-}, smithy.ShapeTypeStructure, 3)
-var TotalImpactFilter_NumericOperator *smithy.Schema
-
-var TotalImpactFilter_StartValue *smithy.Schema
-
-var TotalImpactFilter_EndValue *smithy.Schema
-
-var _TotalPotentialRISavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalPotentialRISavings",
-}, smithy.ShapeTypeString, 0)
-
-var _TotalRunningHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalRunningHours",
-}, smithy.ShapeTypeString, 0)
-
-var _TotalRunningNormalizedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TotalRunningNormalizedUnits",
-}, smithy.ShapeTypeString, 0)
-
-var UnknownMonitorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnknownMonitorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var UnknownMonitorException_Message *smithy.Schema
-
-var UnknownSubscriptionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnknownSubscriptionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var UnknownSubscriptionException_Message *smithy.Schema
-
-var _UnrealizedSavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnrealizedSavings",
-}, smithy.ShapeTypeString, 0)
-
-var UnresolvableUsageUnitException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnresolvableUsageUnitException",
-}, smithy.ShapeTypeStructure, 1)
-var UnresolvableUsageUnitException_Message *smithy.Schema
-
-var _UnusedHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnusedHours",
-}, smithy.ShapeTypeString, 0)
-
-var _UnusedUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UnusedUnits",
-}, smithy.ShapeTypeString, 0)
-
-var UpdateCostAllocationTagsStatusError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostAllocationTagsStatusError",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateCostAllocationTagsStatusError_TagKey *smithy.Schema
-
-var UpdateCostAllocationTagsStatusError_Code *smithy.Schema
-
-var UpdateCostAllocationTagsStatusError_Message *smithy.Schema
-
-var _UpdateCostAllocationTagsStatusErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostAllocationTagsStatusErrors",
-}, smithy.ShapeTypeList, 1)
-var _UpdateCostAllocationTagsStatusErrors_member *smithy.Schema
-
-var _UsageServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UsageServices",
-}, smithy.ShapeTypeList, 1)
-var _UsageServices_member *smithy.Schema
-
-var UtilizationByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UtilizationByTime",
-}, smithy.ShapeTypeStructure, 3)
-var UtilizationByTime_TimePeriod *smithy.Schema
-
-var UtilizationByTime_Groups *smithy.Schema
-
-var UtilizationByTime_Total *smithy.Schema
-
-var _UtilizationPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UtilizationPercentage",
-}, smithy.ShapeTypeString, 0)
-
-var _UtilizationPercentageInUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UtilizationPercentageInUnits",
-}, smithy.ShapeTypeString, 0)
-
-var _UtilizationsByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UtilizationsByTime",
-}, smithy.ShapeTypeList, 1)
-var _UtilizationsByTime_member *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var _YearMonthDay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "YearMonthDay",
-}, smithy.ShapeTypeString, 0)
-
-var _ZonedDateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ZonedDateTime",
-}, smithy.ShapeTypeString, 0)
-
-var CreateAnomalyMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalyMonitorRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAnomalyMonitorRequest_AnomalyMonitor *smithy.Schema
-
-var CreateAnomalyMonitorRequest_ResourceTags *smithy.Schema
-
-var CreateAnomalyMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalyMonitorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAnomalyMonitorResponse_MonitorArn *smithy.Schema
-
-var CreateAnomalySubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalySubscriptionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAnomalySubscriptionRequest_AnomalySubscription *smithy.Schema
-
-var CreateAnomalySubscriptionRequest_ResourceTags *smithy.Schema
-
-var CreateAnomalySubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateAnomalySubscriptionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAnomalySubscriptionResponse_SubscriptionArn *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateCostCategoryDefinitionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateCostCategoryDefinitionRequest_Name *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_EffectiveStart *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_RuleVersion *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_Rules *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_DefaultValue *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_SplitChargeRules *smithy.Schema
-
-var CreateCostCategoryDefinitionRequest_ResourceTags *smithy.Schema
-
-var CreateCostCategoryDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "CreateCostCategoryDefinitionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCostCategoryDefinitionResponse_CostCategoryArn *smithy.Schema
-
-var CreateCostCategoryDefinitionResponse_EffectiveStart *smithy.Schema
-
-var DeleteAnomalyMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalyMonitorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAnomalyMonitorRequest_MonitorArn *smithy.Schema
-
-var DeleteAnomalyMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalyMonitorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAnomalySubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalySubscriptionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAnomalySubscriptionRequest_SubscriptionArn *smithy.Schema
-
-var DeleteAnomalySubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteAnomalySubscriptionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCostCategoryDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteCostCategoryDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCostCategoryDefinitionRequest_CostCategoryArn *smithy.Schema
-
-var DeleteCostCategoryDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DeleteCostCategoryDefinitionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCostCategoryDefinitionResponse_CostCategoryArn *smithy.Schema
-
-var DeleteCostCategoryDefinitionResponse_EffectiveEnd *smithy.Schema
-
-var DescribeCostCategoryDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DescribeCostCategoryDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeCostCategoryDefinitionRequest_CostCategoryArn *smithy.Schema
-
-var DescribeCostCategoryDefinitionRequest_EffectiveOn *smithy.Schema
-
-var DescribeCostCategoryDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "DescribeCostCategoryDefinitionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCostCategoryDefinitionResponse_CostCategory *smithy.Schema
-
-var GetAnomaliesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomaliesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetAnomaliesRequest_MonitorArn *smithy.Schema
-
-var GetAnomaliesRequest_DateInterval *smithy.Schema
-
-var GetAnomaliesRequest_Feedback *smithy.Schema
-
-var GetAnomaliesRequest_TotalImpact *smithy.Schema
-
-var GetAnomaliesRequest_NextPageToken *smithy.Schema
-
-var GetAnomaliesRequest_MaxResults *smithy.Schema
-
-var GetAnomaliesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomaliesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAnomaliesResponse_Anomalies *smithy.Schema
-
-var GetAnomaliesResponse_NextPageToken *smithy.Schema
-
-var GetAnomalyMonitorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalyMonitorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetAnomalyMonitorsRequest_MonitorArnList *smithy.Schema
-
-var GetAnomalyMonitorsRequest_NextPageToken *smithy.Schema
-
-var GetAnomalyMonitorsRequest_MaxResults *smithy.Schema
-
-var GetAnomalyMonitorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalyMonitorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAnomalyMonitorsResponse_AnomalyMonitors *smithy.Schema
-
-var GetAnomalyMonitorsResponse_NextPageToken *smithy.Schema
-
-var GetAnomalySubscriptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalySubscriptionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetAnomalySubscriptionsRequest_SubscriptionArnList *smithy.Schema
-
-var GetAnomalySubscriptionsRequest_MonitorArn *smithy.Schema
-
-var GetAnomalySubscriptionsRequest_NextPageToken *smithy.Schema
-
-var GetAnomalySubscriptionsRequest_MaxResults *smithy.Schema
-
-var GetAnomalySubscriptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetAnomalySubscriptionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAnomalySubscriptionsResponse_AnomalySubscriptions *smithy.Schema
-
-var GetAnomalySubscriptionsResponse_NextPageToken *smithy.Schema
-
-var GetApproximateUsageRecordsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetApproximateUsageRecordsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetApproximateUsageRecordsRequest_Granularity *smithy.Schema
-
-var GetApproximateUsageRecordsRequest_Services *smithy.Schema
-
-var GetApproximateUsageRecordsRequest_ApproximationDimension *smithy.Schema
-
-var GetApproximateUsageRecordsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetApproximateUsageRecordsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetApproximateUsageRecordsResponse_Services *smithy.Schema
-
-var GetApproximateUsageRecordsResponse_TotalRecords *smithy.Schema
-
-var GetApproximateUsageRecordsResponse_LookbackPeriod *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCommitmentPurchaseAnalysisRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCommitmentPurchaseAnalysisRequest_AnalysisId *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCommitmentPurchaseAnalysisResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_AnalysisCompletionTime *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_AnalysisStartedTime *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_AnalysisId *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_AnalysisStatus *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_ErrorCode *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_AnalysisDetails *smithy.Schema
-
-var GetCommitmentPurchaseAnalysisResponse_CommitmentPurchaseAnalysisConfiguration *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageComparisonsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetCostAndUsageComparisonsRequest_BillingViewArn *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_BaselineTimePeriod *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_ComparisonTimePeriod *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_MetricForComparison *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_Filter *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_GroupBy *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_MaxResults *smithy.Schema
-
-var GetCostAndUsageComparisonsRequest_NextPageToken *smithy.Schema
-
-var GetCostAndUsageComparisonsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageComparisonsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetCostAndUsageComparisonsResponse_CostAndUsageComparisons *smithy.Schema
-
-var GetCostAndUsageComparisonsResponse_TotalCostAndUsage *smithy.Schema
-
-var GetCostAndUsageComparisonsResponse_NextPageToken *smithy.Schema
-
-var GetCostAndUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetCostAndUsageRequest_TimePeriod *smithy.Schema
-
-var GetCostAndUsageRequest_Granularity *smithy.Schema
-
-var GetCostAndUsageRequest_Filter *smithy.Schema
-
-var GetCostAndUsageRequest_Metrics *smithy.Schema
-
-var GetCostAndUsageRequest_GroupBy *smithy.Schema
-
-var GetCostAndUsageRequest_BillingViewArn *smithy.Schema
-
-var GetCostAndUsageRequest_NextPageToken *smithy.Schema
-
-var GetCostAndUsageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetCostAndUsageResponse_NextPageToken *smithy.Schema
-
-var GetCostAndUsageResponse_GroupDefinitions *smithy.Schema
-
-var GetCostAndUsageResponse_ResultsByTime *smithy.Schema
-
-var GetCostAndUsageResponse_DimensionValueAttributes *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageWithResourcesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetCostAndUsageWithResourcesRequest_TimePeriod *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_Granularity *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_Filter *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_Metrics *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_GroupBy *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_BillingViewArn *smithy.Schema
-
-var GetCostAndUsageWithResourcesRequest_NextPageToken *smithy.Schema
-
-var GetCostAndUsageWithResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostAndUsageWithResourcesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetCostAndUsageWithResourcesResponse_NextPageToken *smithy.Schema
-
-var GetCostAndUsageWithResourcesResponse_GroupDefinitions *smithy.Schema
-
-var GetCostAndUsageWithResourcesResponse_ResultsByTime *smithy.Schema
-
-var GetCostAndUsageWithResourcesResponse_DimensionValueAttributes *smithy.Schema
-
-var GetCostCategoriesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostCategoriesRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetCostCategoriesRequest_SearchString *smithy.Schema
-
-var GetCostCategoriesRequest_TimePeriod *smithy.Schema
-
-var GetCostCategoriesRequest_CostCategoryName *smithy.Schema
-
-var GetCostCategoriesRequest_Filter *smithy.Schema
-
-var GetCostCategoriesRequest_SortBy *smithy.Schema
-
-var GetCostCategoriesRequest_BillingViewArn *smithy.Schema
-
-var GetCostCategoriesRequest_MaxResults *smithy.Schema
-
-var GetCostCategoriesRequest_NextPageToken *smithy.Schema
-
-var GetCostCategoriesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostCategoriesResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetCostCategoriesResponse_NextPageToken *smithy.Schema
-
-var GetCostCategoriesResponse_CostCategoryNames *smithy.Schema
-
-var GetCostCategoriesResponse_CostCategoryValues *smithy.Schema
-
-var GetCostCategoriesResponse_ReturnSize *smithy.Schema
-
-var GetCostCategoriesResponse_TotalSize *smithy.Schema
-
-var GetCostComparisonDriversRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostComparisonDriversRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetCostComparisonDriversRequest_BillingViewArn *smithy.Schema
-
-var GetCostComparisonDriversRequest_BaselineTimePeriod *smithy.Schema
-
-var GetCostComparisonDriversRequest_ComparisonTimePeriod *smithy.Schema
-
-var GetCostComparisonDriversRequest_MetricForComparison *smithy.Schema
-
-var GetCostComparisonDriversRequest_Filter *smithy.Schema
-
-var GetCostComparisonDriversRequest_GroupBy *smithy.Schema
-
-var GetCostComparisonDriversRequest_MaxResults *smithy.Schema
-
-var GetCostComparisonDriversRequest_NextPageToken *smithy.Schema
-
-var GetCostComparisonDriversResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostComparisonDriversResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCostComparisonDriversResponse_CostComparisonDrivers *smithy.Schema
-
-var GetCostComparisonDriversResponse_NextPageToken *smithy.Schema
-
-var GetCostForecastRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostForecastRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetCostForecastRequest_TimePeriod *smithy.Schema
-
-var GetCostForecastRequest_Metric *smithy.Schema
-
-var GetCostForecastRequest_Granularity *smithy.Schema
-
-var GetCostForecastRequest_Filter *smithy.Schema
-
-var GetCostForecastRequest_BillingViewArn *smithy.Schema
-
-var GetCostForecastRequest_PredictionIntervalLevel *smithy.Schema
-
-var GetCostForecastResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetCostForecastResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCostForecastResponse_Total *smithy.Schema
-
-var GetCostForecastResponse_ForecastResultsByTime *smithy.Schema
-
-var GetDimensionValuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetDimensionValuesRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetDimensionValuesRequest_SearchString *smithy.Schema
-
-var GetDimensionValuesRequest_TimePeriod *smithy.Schema
-
-var GetDimensionValuesRequest_Dimension *smithy.Schema
-
-var GetDimensionValuesRequest_Context *smithy.Schema
-
-var GetDimensionValuesRequest_Filter *smithy.Schema
-
-var GetDimensionValuesRequest_SortBy *smithy.Schema
-
-var GetDimensionValuesRequest_BillingViewArn *smithy.Schema
-
-var GetDimensionValuesRequest_MaxResults *smithy.Schema
-
-var GetDimensionValuesRequest_NextPageToken *smithy.Schema
-
-var GetDimensionValuesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetDimensionValuesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetDimensionValuesResponse_DimensionValues *smithy.Schema
-
-var GetDimensionValuesResponse_ReturnSize *smithy.Schema
-
-var GetDimensionValuesResponse_TotalSize *smithy.Schema
-
-var GetDimensionValuesResponse_NextPageToken *smithy.Schema
-
-var GetReservationCoverageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationCoverageRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetReservationCoverageRequest_TimePeriod *smithy.Schema
-
-var GetReservationCoverageRequest_GroupBy *smithy.Schema
-
-var GetReservationCoverageRequest_Granularity *smithy.Schema
-
-var GetReservationCoverageRequest_Filter *smithy.Schema
-
-var GetReservationCoverageRequest_Metrics *smithy.Schema
-
-var GetReservationCoverageRequest_NextPageToken *smithy.Schema
-
-var GetReservationCoverageRequest_SortBy *smithy.Schema
-
-var GetReservationCoverageRequest_MaxResults *smithy.Schema
-
-var GetReservationCoverageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationCoverageResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetReservationCoverageResponse_CoveragesByTime *smithy.Schema
-
-var GetReservationCoverageResponse_Total *smithy.Schema
-
-var GetReservationCoverageResponse_NextPageToken *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationPurchaseRecommendationRequest",
-}, smithy.ShapeTypeStructure, 10)
-var GetReservationPurchaseRecommendationRequest_AccountId *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_Service *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_Filter *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_AccountScope *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_LookbackPeriodInDays *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_TermInYears *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_PaymentOption *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_ServiceSpecification *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_PageSize *smithy.Schema
-
-var GetReservationPurchaseRecommendationRequest_NextPageToken *smithy.Schema
-
-var GetReservationPurchaseRecommendationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationPurchaseRecommendationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetReservationPurchaseRecommendationResponse_Metadata *smithy.Schema
-
-var GetReservationPurchaseRecommendationResponse_Recommendations *smithy.Schema
-
-var GetReservationPurchaseRecommendationResponse_NextPageToken *smithy.Schema
-
-var GetReservationUtilizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationUtilizationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetReservationUtilizationRequest_TimePeriod *smithy.Schema
-
-var GetReservationUtilizationRequest_GroupBy *smithy.Schema
-
-var GetReservationUtilizationRequest_Granularity *smithy.Schema
-
-var GetReservationUtilizationRequest_Filter *smithy.Schema
-
-var GetReservationUtilizationRequest_SortBy *smithy.Schema
-
-var GetReservationUtilizationRequest_NextPageToken *smithy.Schema
-
-var GetReservationUtilizationRequest_MaxResults *smithy.Schema
-
-var GetReservationUtilizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetReservationUtilizationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetReservationUtilizationResponse_UtilizationsByTime *smithy.Schema
-
-var GetReservationUtilizationResponse_Total *smithy.Schema
-
-var GetReservationUtilizationResponse_NextPageToken *smithy.Schema
-
-var GetRightsizingRecommendationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetRightsizingRecommendationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetRightsizingRecommendationRequest_Filter *smithy.Schema
-
-var GetRightsizingRecommendationRequest_Configuration *smithy.Schema
-
-var GetRightsizingRecommendationRequest_Service *smithy.Schema
-
-var GetRightsizingRecommendationRequest_PageSize *smithy.Schema
-
-var GetRightsizingRecommendationRequest_NextPageToken *smithy.Schema
-
-var GetRightsizingRecommendationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetRightsizingRecommendationResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetRightsizingRecommendationResponse_Metadata *smithy.Schema
-
-var GetRightsizingRecommendationResponse_Summary *smithy.Schema
-
-var GetRightsizingRecommendationResponse_RightsizingRecommendations *smithy.Schema
-
-var GetRightsizingRecommendationResponse_NextPageToken *smithy.Schema
-
-var GetRightsizingRecommendationResponse_Configuration *smithy.Schema
-
-var GetSavingsPlanPurchaseRecommendationDetailsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlanPurchaseRecommendationDetailsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSavingsPlanPurchaseRecommendationDetailsRequest_RecommendationDetailId *smithy.Schema
-
-var GetSavingsPlanPurchaseRecommendationDetailsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlanPurchaseRecommendationDetailsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailId *smithy.Schema
-
-var GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailData *smithy.Schema
-
-var GetSavingsPlansCoverageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansCoverageRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetSavingsPlansCoverageRequest_TimePeriod *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_GroupBy *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_Granularity *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_Filter *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_Metrics *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_NextToken *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_MaxResults *smithy.Schema
-
-var GetSavingsPlansCoverageRequest_SortBy *smithy.Schema
-
-var GetSavingsPlansCoverageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansCoverageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetSavingsPlansCoverageResponse_SavingsPlansCoverages *smithy.Schema
-
-var GetSavingsPlansCoverageResponse_NextToken *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansPurchaseRecommendationRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetSavingsPlansPurchaseRecommendationRequest_SavingsPlansType *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_TermInYears *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_PaymentOption *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_AccountScope *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_NextPageToken *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_PageSize *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_LookbackPeriodInDays *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationRequest_Filter *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansPurchaseRecommendationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetSavingsPlansPurchaseRecommendationResponse_Metadata *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationResponse_SavingsPlansPurchaseRecommendation *smithy.Schema
-
-var GetSavingsPlansPurchaseRecommendationResponse_NextPageToken *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilizationDetailsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetSavingsPlansUtilizationDetailsRequest_TimePeriod *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest_Filter *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest_DataType *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest_NextToken *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest_MaxResults *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsRequest_SortBy *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilizationDetailsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetSavingsPlansUtilizationDetailsResponse_SavingsPlansUtilizationDetails *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsResponse_Total *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsResponse_TimePeriod *smithy.Schema
-
-var GetSavingsPlansUtilizationDetailsResponse_NextToken *smithy.Schema
-
-var GetSavingsPlansUtilizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilizationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetSavingsPlansUtilizationRequest_TimePeriod *smithy.Schema
-
-var GetSavingsPlansUtilizationRequest_Granularity *smithy.Schema
-
-var GetSavingsPlansUtilizationRequest_Filter *smithy.Schema
-
-var GetSavingsPlansUtilizationRequest_SortBy *smithy.Schema
-
-var GetSavingsPlansUtilizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetSavingsPlansUtilizationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime *smithy.Schema
-
-var GetSavingsPlansUtilizationResponse_Total *smithy.Schema
-
-var GetTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetTagsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetTagsRequest_SearchString *smithy.Schema
-
-var GetTagsRequest_TimePeriod *smithy.Schema
-
-var GetTagsRequest_TagKey *smithy.Schema
-
-var GetTagsRequest_Filter *smithy.Schema
-
-var GetTagsRequest_SortBy *smithy.Schema
-
-var GetTagsRequest_BillingViewArn *smithy.Schema
-
-var GetTagsRequest_MaxResults *smithy.Schema
-
-var GetTagsRequest_NextPageToken *smithy.Schema
-
-var GetTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetTagsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetTagsResponse_NextPageToken *smithy.Schema
-
-var GetTagsResponse_Tags *smithy.Schema
-
-var GetTagsResponse_ReturnSize *smithy.Schema
-
-var GetTagsResponse_TotalSize *smithy.Schema
-
-var GetUsageForecastRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetUsageForecastRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetUsageForecastRequest_TimePeriod *smithy.Schema
-
-var GetUsageForecastRequest_Metric *smithy.Schema
-
-var GetUsageForecastRequest_Granularity *smithy.Schema
-
-var GetUsageForecastRequest_Filter *smithy.Schema
-
-var GetUsageForecastRequest_BillingViewArn *smithy.Schema
-
-var GetUsageForecastRequest_PredictionIntervalLevel *smithy.Schema
-
-var GetUsageForecastResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "GetUsageForecastResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetUsageForecastResponse_Total *smithy.Schema
-
-var GetUsageForecastResponse_ForecastResultsByTime *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCommitmentPurchaseAnalysesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCommitmentPurchaseAnalysesRequest_AnalysisStatus *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesRequest_NextPageToken *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesRequest_PageSize *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesRequest_AnalysisIds *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCommitmentPurchaseAnalysesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCommitmentPurchaseAnalysesResponse_AnalysisSummaryList *smithy.Schema
-
-var ListCommitmentPurchaseAnalysesResponse_NextPageToken *smithy.Schema
-
-var ListCostAllocationTagBackfillHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTagBackfillHistoryRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCostAllocationTagBackfillHistoryRequest_NextToken *smithy.Schema
-
-var ListCostAllocationTagBackfillHistoryRequest_MaxResults *smithy.Schema
-
-var ListCostAllocationTagBackfillHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTagBackfillHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCostAllocationTagBackfillHistoryResponse_BackfillRequests *smithy.Schema
-
-var ListCostAllocationTagBackfillHistoryResponse_NextToken *smithy.Schema
-
-var ListCostAllocationTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTagsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListCostAllocationTagsRequest_Status *smithy.Schema
-
-var ListCostAllocationTagsRequest_TagKeys *smithy.Schema
-
-var ListCostAllocationTagsRequest_Type *smithy.Schema
-
-var ListCostAllocationTagsRequest_NextToken *smithy.Schema
-
-var ListCostAllocationTagsRequest_MaxResults *smithy.Schema
-
-var ListCostAllocationTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostAllocationTagsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCostAllocationTagsResponse_CostAllocationTags *smithy.Schema
-
-var ListCostAllocationTagsResponse_NextToken *smithy.Schema
-
-var ListCostCategoryDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCostCategoryDefinitionsRequest_EffectiveOn *smithy.Schema
-
-var ListCostCategoryDefinitionsRequest_NextToken *smithy.Schema
-
-var ListCostCategoryDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListCostCategoryDefinitionsRequest_SupportedResourceTypes *smithy.Schema
-
-var ListCostCategoryDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCostCategoryDefinitionsResponse_CostCategoryReferences *smithy.Schema
-
-var ListCostCategoryDefinitionsResponse_NextToken *smithy.Schema
-
-var ListCostCategoryResourceAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryResourceAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCostCategoryResourceAssociationsRequest_CostCategoryArn *smithy.Schema
-
-var ListCostCategoryResourceAssociationsRequest_NextToken *smithy.Schema
-
-var ListCostCategoryResourceAssociationsRequest_MaxResults *smithy.Schema
-
-var ListCostCategoryResourceAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListCostCategoryResourceAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCostCategoryResourceAssociationsResponse_CostCategoryResourceAssociations *smithy.Schema
-
-var ListCostCategoryResourceAssociationsResponse_NextToken *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListSavingsPlansPurchaseRecommendationGenerationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSavingsPlansPurchaseRecommendationGenerationRequest_GenerationStatus *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationRequest_RecommendationIds *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationRequest_PageSize *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationRequest_NextPageToken *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListSavingsPlansPurchaseRecommendationGenerationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSavingsPlansPurchaseRecommendationGenerationResponse_GenerationSummaryList *smithy.Schema
-
-var ListSavingsPlansPurchaseRecommendationGenerationResponse_NextPageToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_ResourceTags *smithy.Schema
-
-var ProvideAnomalyFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ProvideAnomalyFeedbackRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ProvideAnomalyFeedbackRequest_AnomalyId *smithy.Schema
-
-var ProvideAnomalyFeedbackRequest_Feedback *smithy.Schema
-
-var ProvideAnomalyFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "ProvideAnomalyFeedbackResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ProvideAnomalyFeedbackResponse_AnomalyId *smithy.Schema
-
-var StartCommitmentPurchaseAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCommitmentPurchaseAnalysisRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartCommitmentPurchaseAnalysisRequest_CommitmentPurchaseAnalysisConfiguration *smithy.Schema
-
-var StartCommitmentPurchaseAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCommitmentPurchaseAnalysisResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartCommitmentPurchaseAnalysisResponse_AnalysisId *smithy.Schema
-
-var StartCommitmentPurchaseAnalysisResponse_AnalysisStartedTime *smithy.Schema
-
-var StartCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime *smithy.Schema
-
-var StartCostAllocationTagBackfillRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCostAllocationTagBackfillRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartCostAllocationTagBackfillRequest_BackfillFrom *smithy.Schema
-
-var StartCostAllocationTagBackfillResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartCostAllocationTagBackfillResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartCostAllocationTagBackfillResponse_BackfillRequest *smithy.Schema
-
-var StartSavingsPlansPurchaseRecommendationGenerationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartSavingsPlansPurchaseRecommendationGenerationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartSavingsPlansPurchaseRecommendationGenerationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "StartSavingsPlansPurchaseRecommendationGenerationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartSavingsPlansPurchaseRecommendationGenerationResponse_RecommendationId *smithy.Schema
-
-var StartSavingsPlansPurchaseRecommendationGenerationResponse_GenerationStartedTime *smithy.Schema
-
-var StartSavingsPlansPurchaseRecommendationGenerationResponse_EstimatedCompletionTime *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_ResourceTags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_ResourceTagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAnomalyMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalyMonitorRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAnomalyMonitorRequest_MonitorArn *smithy.Schema
-
-var UpdateAnomalyMonitorRequest_MonitorName *smithy.Schema
-
-var UpdateAnomalyMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalyMonitorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAnomalyMonitorResponse_MonitorArn *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalySubscriptionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateAnomalySubscriptionRequest_SubscriptionArn *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_Threshold *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_Frequency *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_MonitorArnList *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_Subscribers *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_SubscriptionName *smithy.Schema
-
-var UpdateAnomalySubscriptionRequest_ThresholdExpression *smithy.Schema
-
-var UpdateAnomalySubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateAnomalySubscriptionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAnomalySubscriptionResponse_SubscriptionArn *smithy.Schema
-
-var UpdateCostAllocationTagsStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostAllocationTagsStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCostAllocationTagsStatusRequest_CostAllocationTagsStatus *smithy.Schema
-
-var UpdateCostAllocationTagsStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostAllocationTagsStatusResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCostAllocationTagsStatusResponse_Errors *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostCategoryDefinitionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateCostCategoryDefinitionRequest_CostCategoryArn *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest_EffectiveStart *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest_RuleVersion *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest_Rules *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest_DefaultValue *smithy.Schema
-
-var UpdateCostCategoryDefinitionRequest_SplitChargeRules *smithy.Schema
-
-var UpdateCostCategoryDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costexplorer",
-	Name:      "UpdateCostCategoryDefinitionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateCostCategoryDefinitionResponse_CostCategoryArn *smithy.Schema
-
-var UpdateCostCategoryDefinitionResponse_EffectiveStart *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccountScope_PAYER = AccountScope.AddMember("PAYER", smithyprelude.Unit)
-
-	AccountScope_LINKED = AccountScope.AddMember("LINKED", smithyprelude.Unit)
-
-	RecommendationDetailHourlyMetrics_StartTime = RecommendationDetailHourlyMetrics.AddMember("StartTime", _ZonedDateTime)
-
-	RecommendationDetailHourlyMetrics_EstimatedOnDemandCost = RecommendationDetailHourlyMetrics.AddMember("EstimatedOnDemandCost", _GenericString)
-
-	RecommendationDetailHourlyMetrics_CurrentCoverage = RecommendationDetailHourlyMetrics.AddMember("CurrentCoverage", _GenericString)
-
-	RecommendationDetailHourlyMetrics_EstimatedCoverage = RecommendationDetailHourlyMetrics.AddMember("EstimatedCoverage", _GenericString)
-
-	RecommendationDetailHourlyMetrics_EstimatedNewCommitmentUtilization = RecommendationDetailHourlyMetrics.AddMember("EstimatedNewCommitmentUtilization", _GenericString)
-
-	_MetricsOverLookbackPeriod_member = _MetricsOverLookbackPeriod.AddMember("member", RecommendationDetailHourlyMetrics)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrencyCode = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrencyCode", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_LookbackPeriodInHours = SavingsPlansPurchaseAnalysisDetails.AddMember("LookbackPeriodInHours", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrentAverageCoverage = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrentAverageCoverage", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrentAverageHourlyOnDemandSpend = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrentAverageHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrentMaximumHourlyOnDemandSpend = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrentMaximumHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrentMinimumHourlyOnDemandSpend = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrentMinimumHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_CurrentOnDemandSpend = SavingsPlansPurchaseAnalysisDetails.AddMember("CurrentOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_ExistingHourlyCommitment = SavingsPlansPurchaseAnalysisDetails.AddMember("ExistingHourlyCommitment", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_HourlyCommitmentToPurchase = SavingsPlansPurchaseAnalysisDetails.AddMember("HourlyCommitmentToPurchase", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedAverageCoverage = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedAverageCoverage", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedAverageUtilization = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedAverageUtilization", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedMonthlySavingsAmount = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedMonthlySavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCost = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedOnDemandCost", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCostWithCurrentCommitment = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedOnDemandCostWithCurrentCommitment", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedROI = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedROI", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsAmount = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedSavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsPercentage = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedSavingsPercentage", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_EstimatedCommitmentCost = SavingsPlansPurchaseAnalysisDetails.AddMember("EstimatedCommitmentCost", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_LatestUsageTimestamp = SavingsPlansPurchaseAnalysisDetails.AddMember("LatestUsageTimestamp", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_UpfrontCost = SavingsPlansPurchaseAnalysisDetails.AddMember("UpfrontCost", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_AdditionalMetadata = SavingsPlansPurchaseAnalysisDetails.AddMember("AdditionalMetadata", _GenericString)
-
-	SavingsPlansPurchaseAnalysisDetails_MetricsOverLookbackPeriod = SavingsPlansPurchaseAnalysisDetails.AddMember("MetricsOverLookbackPeriod", _MetricsOverLookbackPeriod)
-
-	AnalysisDetails_SavingsPlansPurchaseAnalysisDetails = AnalysisDetails.AddMember("SavingsPlansPurchaseAnalysisDetails", SavingsPlansPurchaseAnalysisDetails)
-
-	_AnalysisIds_member = _AnalysisIds.AddMember("member", _AnalysisId)
-
-	AnalysisNotFoundException_Message = AnalysisNotFoundException.AddMember("Message", _ErrorMessage)
-
-	AnalysisStatus_SUCCEEDED = AnalysisStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	AnalysisStatus_PROCESSING = AnalysisStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	AnalysisStatus_FAILED = AnalysisStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ErrorCode_NO_USAGE_FOUND = ErrorCode.AddMember("NO_USAGE_FOUND", smithyprelude.Unit)
-
-	ErrorCode_INTERNAL_FAILURE = ErrorCode.AddMember("INTERNAL_FAILURE", smithyprelude.Unit)
-
-	ErrorCode_INVALID_SAVINGS_PLANS_TO_ADD = ErrorCode.AddMember("INVALID_SAVINGS_PLANS_TO_ADD", smithyprelude.Unit)
-
-	ErrorCode_INVALID_SAVINGS_PLANS_TO_EXCLUDE = ErrorCode.AddMember("INVALID_SAVINGS_PLANS_TO_EXCLUDE", smithyprelude.Unit)
-
-	ErrorCode_INVALID_ACCOUNT_ID = ErrorCode.AddMember("INVALID_ACCOUNT_ID", smithyprelude.Unit)
-
-	AnalysisType_MAX_SAVINGS = AnalysisType.AddMember("MAX_SAVINGS", smithyprelude.Unit)
-
-	AnalysisType_CUSTOM_COMMITMENT = AnalysisType.AddMember("CUSTOM_COMMITMENT", smithyprelude.Unit)
-
-	AnalysisType_TARGET_AVERAGE_COVERAGE = AnalysisType.AddMember("TARGET_AVERAGE_COVERAGE", smithyprelude.Unit)
-
-	PaymentOption_NO_UPFRONT = PaymentOption.AddMember("NO_UPFRONT", smithyprelude.Unit)
-
-	PaymentOption_PARTIAL_UPFRONT = PaymentOption.AddMember("PARTIAL_UPFRONT", smithyprelude.Unit)
-
-	PaymentOption_ALL_UPFRONT = PaymentOption.AddMember("ALL_UPFRONT", smithyprelude.Unit)
-
-	PaymentOption_LIGHT_UTILIZATION = PaymentOption.AddMember("LIGHT_UTILIZATION", smithyprelude.Unit)
-
-	PaymentOption_MEDIUM_UTILIZATION = PaymentOption.AddMember("MEDIUM_UTILIZATION", smithyprelude.Unit)
-
-	PaymentOption_HEAVY_UTILIZATION = PaymentOption.AddMember("HEAVY_UTILIZATION", smithyprelude.Unit)
-
-	SupportedSavingsPlansType_COMPUTE_SP = SupportedSavingsPlansType.AddMember("COMPUTE_SP", smithyprelude.Unit)
-
-	SupportedSavingsPlansType_EC2_INSTANCE_SP = SupportedSavingsPlansType.AddMember("EC2_INSTANCE_SP", smithyprelude.Unit)
-
-	SupportedSavingsPlansType_SAGEMAKER_SP = SupportedSavingsPlansType.AddMember("SAGEMAKER_SP", smithyprelude.Unit)
-
-	SupportedSavingsPlansType_DATABASE_SP = SupportedSavingsPlansType.AddMember("DATABASE_SP", smithyprelude.Unit)
-
-	TermInYears_ONE_YEAR = TermInYears.AddMember("ONE_YEAR", smithyprelude.Unit)
-
-	TermInYears_THREE_YEARS = TermInYears.AddMember("THREE_YEARS", smithyprelude.Unit)
-
-	SavingsPlans_PaymentOption = SavingsPlans.AddMember("PaymentOption", PaymentOption)
-
-	SavingsPlans_SavingsPlansType = SavingsPlans.AddMember("SavingsPlansType", SupportedSavingsPlansType)
-
-	SavingsPlans_Region = SavingsPlans.AddMember("Region", _GenericString)
-
-	SavingsPlans_InstanceFamily = SavingsPlans.AddMember("InstanceFamily", _GenericString)
-
-	SavingsPlans_TermInYears = SavingsPlans.AddMember("TermInYears", TermInYears)
-
-	SavingsPlans_SavingsPlansCommitment = SavingsPlans.AddMember("SavingsPlansCommitment", _SavingsPlansCommitment)
-
-	SavingsPlans_OfferingId = SavingsPlans.AddMember("OfferingId", _GenericString)
-
-	_SavingsPlansToAdd_member = _SavingsPlansToAdd.AddMember("member", SavingsPlans)
-
-	_SavingsPlansToExclude_member = _SavingsPlansToExclude.AddMember("member", _SavingsPlansId)
-
-	DateInterval_Start = DateInterval.AddMember("Start", _YearMonthDay)
-
-	DateInterval_End = DateInterval.AddMember("End", _YearMonthDay)
-
-	SavingsPlansPurchaseAnalysisConfiguration_AccountScope = SavingsPlansPurchaseAnalysisConfiguration.AddMember("AccountScope", AccountScope)
-
-	SavingsPlansPurchaseAnalysisConfiguration_AccountId = SavingsPlansPurchaseAnalysisConfiguration.AddMember("AccountId", _AccountId)
-
-	SavingsPlansPurchaseAnalysisConfiguration_AnalysisType = SavingsPlansPurchaseAnalysisConfiguration.AddMember("AnalysisType", AnalysisType)
-
-	SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToAdd = SavingsPlansPurchaseAnalysisConfiguration.AddMember("SavingsPlansToAdd", _SavingsPlansToAdd)
-
-	SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToExclude = SavingsPlansPurchaseAnalysisConfiguration.AddMember("SavingsPlansToExclude", _SavingsPlansToExclude)
-
-	SavingsPlansPurchaseAnalysisConfiguration_LookBackTimePeriod = SavingsPlansPurchaseAnalysisConfiguration.AddMember("LookBackTimePeriod", DateInterval)
-
-	SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansTargetCoverage = SavingsPlansPurchaseAnalysisConfiguration.AddMember("SavingsPlansTargetCoverage", _SavingsPlansTargetCoverage)
-
-	CommitmentPurchaseAnalysisConfiguration_SavingsPlansPurchaseAnalysisConfiguration = CommitmentPurchaseAnalysisConfiguration.AddMember("SavingsPlansPurchaseAnalysisConfiguration", SavingsPlansPurchaseAnalysisConfiguration)
-
-	AnalysisSummary_EstimatedCompletionTime = AnalysisSummary.AddMember("EstimatedCompletionTime", _ZonedDateTime)
-
-	AnalysisSummary_AnalysisCompletionTime = AnalysisSummary.AddMember("AnalysisCompletionTime", _ZonedDateTime)
-
-	AnalysisSummary_AnalysisStartedTime = AnalysisSummary.AddMember("AnalysisStartedTime", _ZonedDateTime)
-
-	AnalysisSummary_AnalysisStatus = AnalysisSummary.AddMember("AnalysisStatus", AnalysisStatus)
-
-	AnalysisSummary_ErrorCode = AnalysisSummary.AddMember("ErrorCode", ErrorCode)
-
-	AnalysisSummary_AnalysisId = AnalysisSummary.AddMember("AnalysisId", _AnalysisId)
-
-	AnalysisSummary_CommitmentPurchaseAnalysisConfiguration = AnalysisSummary.AddMember("CommitmentPurchaseAnalysisConfiguration", CommitmentPurchaseAnalysisConfiguration)
-
-	_AnalysisSummaryList_member = _AnalysisSummaryList.AddMember("member", AnalysisSummary)
-
-	RootCauseImpact_Contribution = RootCauseImpact.AddMember("Contribution", _GenericDouble)
-
-	RootCause_Service = RootCause.AddMember("Service", _GenericString)
-
-	RootCause_Region = RootCause.AddMember("Region", _GenericString)
-
-	RootCause_LinkedAccount = RootCause.AddMember("LinkedAccount", _GenericString)
-
-	RootCause_LinkedAccountName = RootCause.AddMember("LinkedAccountName", _GenericString)
-
-	RootCause_UsageType = RootCause.AddMember("UsageType", _GenericString)
-
-	RootCause_Impact = RootCause.AddMember("Impact", RootCauseImpact)
-
-	_RootCauses_member = _RootCauses.AddMember("member", RootCause)
-
-	AnomalyScore_MaxScore = AnomalyScore.AddMember("MaxScore", _GenericDouble)
-
-	AnomalyScore_CurrentScore = AnomalyScore.AddMember("CurrentScore", _GenericDouble)
-
-	Impact_MaxImpact = Impact.AddMember("MaxImpact", _GenericDouble)
-
-	Impact_TotalImpact = Impact.AddMember("TotalImpact", _GenericDouble)
-
-	Impact_TotalActualSpend = Impact.AddMember("TotalActualSpend", _NullableNonNegativeDouble)
-
-	Impact_TotalExpectedSpend = Impact.AddMember("TotalExpectedSpend", _NullableNonNegativeDouble)
-
-	Impact_TotalImpactPercentage = Impact.AddMember("TotalImpactPercentage", _NullableNonNegativeDouble)
-
-	AnomalyFeedbackType_YES = AnomalyFeedbackType.AddMember("YES", smithyprelude.Unit)
-
-	AnomalyFeedbackType_NO = AnomalyFeedbackType.AddMember("NO", smithyprelude.Unit)
-
-	AnomalyFeedbackType_PLANNED_ACTIVITY = AnomalyFeedbackType.AddMember("PLANNED_ACTIVITY", smithyprelude.Unit)
-
-	Anomaly_AnomalyId = Anomaly.AddMember("AnomalyId", _GenericString)
-
-	Anomaly_AnomalyStartDate = Anomaly.AddMember("AnomalyStartDate", _YearMonthDay)
-
-	Anomaly_AnomalyEndDate = Anomaly.AddMember("AnomalyEndDate", _YearMonthDay)
-
-	Anomaly_DimensionValue = Anomaly.AddMember("DimensionValue", _GenericString)
-
-	Anomaly_RootCauses = Anomaly.AddMember("RootCauses", _RootCauses)
-
-	Anomaly_AnomalyScore = Anomaly.AddMember("AnomalyScore", AnomalyScore)
-
-	Anomaly_Impact = Anomaly.AddMember("Impact", Impact)
-
-	Anomaly_MonitorArn = Anomaly.AddMember("MonitorArn", _GenericString)
-
-	Anomaly_Feedback = Anomaly.AddMember("Feedback", AnomalyFeedbackType)
-
-	_Anomalies_member = _Anomalies.AddMember("member", Anomaly)
-
-	AnomalyDateInterval_StartDate = AnomalyDateInterval.AddMember("StartDate", _YearMonthDay)
-
-	AnomalyDateInterval_EndDate = AnomalyDateInterval.AddMember("EndDate", _YearMonthDay)
-
-	MonitorType_DIMENSIONAL = MonitorType.AddMember("DIMENSIONAL", smithyprelude.Unit)
-
-	MonitorType_CUSTOM = MonitorType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	MonitorDimension_SERVICE = MonitorDimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	MonitorDimension_LINKED_ACCOUNT = MonitorDimension.AddMember("LINKED_ACCOUNT", smithyprelude.Unit)
-
-	MonitorDimension_TAG = MonitorDimension.AddMember("TAG", smithyprelude.Unit)
-
-	MonitorDimension_COST_CATEGORY = MonitorDimension.AddMember("COST_CATEGORY", smithyprelude.Unit)
-
-	_Expressions_member = _Expressions.AddMember("member", Expression)
-
-	Dimension_AZ = Dimension.AddMember("AZ", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE = Dimension.AddMember("INSTANCE_TYPE", smithyprelude.Unit)
-
-	Dimension_LINKED_ACCOUNT = Dimension.AddMember("LINKED_ACCOUNT", smithyprelude.Unit)
-
-	Dimension_PAYER_ACCOUNT = Dimension.AddMember("PAYER_ACCOUNT", smithyprelude.Unit)
-
-	Dimension_LINKED_ACCOUNT_NAME = Dimension.AddMember("LINKED_ACCOUNT_NAME", smithyprelude.Unit)
-
-	Dimension_OPERATION = Dimension.AddMember("OPERATION", smithyprelude.Unit)
-
-	Dimension_PURCHASE_TYPE = Dimension.AddMember("PURCHASE_TYPE", smithyprelude.Unit)
-
-	Dimension_REGION = Dimension.AddMember("REGION", smithyprelude.Unit)
-
-	Dimension_SERVICE = Dimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	Dimension_SERVICE_CODE = Dimension.AddMember("SERVICE_CODE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE = Dimension.AddMember("USAGE_TYPE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE_GROUP = Dimension.AddMember("USAGE_TYPE_GROUP", smithyprelude.Unit)
-
-	Dimension_RECORD_TYPE = Dimension.AddMember("RECORD_TYPE", smithyprelude.Unit)
-
-	Dimension_OPERATING_SYSTEM = Dimension.AddMember("OPERATING_SYSTEM", smithyprelude.Unit)
-
-	Dimension_TENANCY = Dimension.AddMember("TENANCY", smithyprelude.Unit)
-
-	Dimension_SCOPE = Dimension.AddMember("SCOPE", smithyprelude.Unit)
-
-	Dimension_PLATFORM = Dimension.AddMember("PLATFORM", smithyprelude.Unit)
-
-	Dimension_SUBSCRIPTION_ID = Dimension.AddMember("SUBSCRIPTION_ID", smithyprelude.Unit)
-
-	Dimension_LEGAL_ENTITY_NAME = Dimension.AddMember("LEGAL_ENTITY_NAME", smithyprelude.Unit)
-
-	Dimension_DEPLOYMENT_OPTION = Dimension.AddMember("DEPLOYMENT_OPTION", smithyprelude.Unit)
-
-	Dimension_DATABASE_ENGINE = Dimension.AddMember("DATABASE_ENGINE", smithyprelude.Unit)
-
-	Dimension_CACHE_ENGINE = Dimension.AddMember("CACHE_ENGINE", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE_FAMILY = Dimension.AddMember("INSTANCE_TYPE_FAMILY", smithyprelude.Unit)
-
-	Dimension_BILLING_ENTITY = Dimension.AddMember("BILLING_ENTITY", smithyprelude.Unit)
-
-	Dimension_RESERVATION_ID = Dimension.AddMember("RESERVATION_ID", smithyprelude.Unit)
-
-	Dimension_RESOURCE_ID = Dimension.AddMember("RESOURCE_ID", smithyprelude.Unit)
-
-	Dimension_RIGHTSIZING_TYPE = Dimension.AddMember("RIGHTSIZING_TYPE", smithyprelude.Unit)
-
-	Dimension_SAVINGS_PLANS_TYPE = Dimension.AddMember("SAVINGS_PLANS_TYPE", smithyprelude.Unit)
-
-	Dimension_SAVINGS_PLAN_ARN = Dimension.AddMember("SAVINGS_PLAN_ARN", smithyprelude.Unit)
-
-	Dimension_PAYMENT_OPTION = Dimension.AddMember("PAYMENT_OPTION", smithyprelude.Unit)
-
-	Dimension_AGREEMENT_END_DATE_TIME_AFTER = Dimension.AddMember("AGREEMENT_END_DATE_TIME_AFTER", smithyprelude.Unit)
-
-	Dimension_AGREEMENT_END_DATE_TIME_BEFORE = Dimension.AddMember("AGREEMENT_END_DATE_TIME_BEFORE", smithyprelude.Unit)
-
-	Dimension_INVOICING_ENTITY = Dimension.AddMember("INVOICING_ENTITY", smithyprelude.Unit)
-
-	Dimension_ANOMALY_TOTAL_IMPACT_ABSOLUTE = Dimension.AddMember("ANOMALY_TOTAL_IMPACT_ABSOLUTE", smithyprelude.Unit)
-
-	Dimension_ANOMALY_TOTAL_IMPACT_PERCENTAGE = Dimension.AddMember("ANOMALY_TOTAL_IMPACT_PERCENTAGE", smithyprelude.Unit)
-
-	_Values_member = _Values.AddMember("member", _Value)
-
-	MatchOption_EQUALS = MatchOption.AddMember("EQUALS", smithyprelude.Unit)
-
-	MatchOption_ABSENT = MatchOption.AddMember("ABSENT", smithyprelude.Unit)
-
-	MatchOption_STARTS_WITH = MatchOption.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	MatchOption_ENDS_WITH = MatchOption.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	MatchOption_CONTAINS = MatchOption.AddMember("CONTAINS", smithyprelude.Unit)
-
-	MatchOption_CASE_SENSITIVE = MatchOption.AddMember("CASE_SENSITIVE", smithyprelude.Unit)
-
-	MatchOption_CASE_INSENSITIVE = MatchOption.AddMember("CASE_INSENSITIVE", smithyprelude.Unit)
-
-	MatchOption_GREATER_THAN_OR_EQUAL = MatchOption.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	_MatchOptions_member = _MatchOptions.AddMember("member", MatchOption)
-
-	DimensionValues_Key = DimensionValues.AddMember("Key", Dimension)
-
-	DimensionValues_Values = DimensionValues.AddMember("Values", _Values)
-
-	DimensionValues_MatchOptions = DimensionValues.AddMember("MatchOptions", _MatchOptions)
-
-	TagValues_Key = TagValues.AddMember("Key", _TagKey)
-
-	TagValues_Values = TagValues.AddMember("Values", _Values)
-
-	TagValues_MatchOptions = TagValues.AddMember("MatchOptions", _MatchOptions)
-
-	CostCategoryValues_Key = CostCategoryValues.AddMember("Key", _CostCategoryName)
-
-	CostCategoryValues_Values = CostCategoryValues.AddMember("Values", _Values)
-
-	CostCategoryValues_MatchOptions = CostCategoryValues.AddMember("MatchOptions", _MatchOptions)
-
-	Expression_Or = Expression.AddMember("Or", _Expressions)
-
-	Expression_And = Expression.AddMember("And", _Expressions)
-
-	Expression_Not = Expression.AddMember("Not", Expression)
-
-	Expression_Dimensions = Expression.AddMember("Dimensions", DimensionValues)
-
-	Expression_Tags = Expression.AddMember("Tags", TagValues)
-
-	Expression_CostCategories = Expression.AddMember("CostCategories", CostCategoryValues)
-
-	AnomalyMonitor_MonitorArn = AnomalyMonitor.AddMember("MonitorArn", _GenericString)
-
-	AnomalyMonitor_MonitorName = AnomalyMonitor.AddMember("MonitorName", _GenericString)
-
-	AnomalyMonitor_CreationDate = AnomalyMonitor.AddMember("CreationDate", _YearMonthDay)
-
-	AnomalyMonitor_LastUpdatedDate = AnomalyMonitor.AddMember("LastUpdatedDate", _YearMonthDay)
-
-	AnomalyMonitor_LastEvaluatedDate = AnomalyMonitor.AddMember("LastEvaluatedDate", _YearMonthDay)
-
-	AnomalyMonitor_MonitorType = AnomalyMonitor.AddMember("MonitorType", MonitorType)
-
-	AnomalyMonitor_MonitorDimension = AnomalyMonitor.AddMember("MonitorDimension", MonitorDimension)
-
-	AnomalyMonitor_MonitorSpecification = AnomalyMonitor.AddMember("MonitorSpecification", Expression)
-
-	AnomalyMonitor_DimensionalValueCount = AnomalyMonitor.AddMember("DimensionalValueCount", _NonNegativeInteger)
-
-	_AnomalyMonitors_member = _AnomalyMonitors.AddMember("member", AnomalyMonitor)
-
-	_MonitorArnList_member = _MonitorArnList.AddMember("member", _Arn)
-
-	SubscriberType_EMAIL = SubscriberType.AddMember("EMAIL", smithyprelude.Unit)
-
-	SubscriberType_SNS = SubscriberType.AddMember("SNS", smithyprelude.Unit)
-
-	SubscriberStatus_CONFIRMED = SubscriberStatus.AddMember("CONFIRMED", smithyprelude.Unit)
-
-	SubscriberStatus_DECLINED = SubscriberStatus.AddMember("DECLINED", smithyprelude.Unit)
-
-	Subscriber_Address = Subscriber.AddMember("Address", _SubscriberAddress)
-
-	Subscriber_Type = Subscriber.AddMember("Type", SubscriberType)
-
-	Subscriber_Status = Subscriber.AddMember("Status", SubscriberStatus)
-
-	_Subscribers_member = _Subscribers.AddMember("member", Subscriber)
-
-	AnomalySubscriptionFrequency_DAILY = AnomalySubscriptionFrequency.AddMember("DAILY", smithyprelude.Unit)
-
-	AnomalySubscriptionFrequency_IMMEDIATE = AnomalySubscriptionFrequency.AddMember("IMMEDIATE", smithyprelude.Unit)
-
-	AnomalySubscriptionFrequency_WEEKLY = AnomalySubscriptionFrequency.AddMember("WEEKLY", smithyprelude.Unit)
-
-	AnomalySubscription_SubscriptionArn = AnomalySubscription.AddMember("SubscriptionArn", _GenericString)
-
-	AnomalySubscription_AccountId = AnomalySubscription.AddMember("AccountId", _GenericString)
-
-	AnomalySubscription_MonitorArnList = AnomalySubscription.AddMember("MonitorArnList", _MonitorArnList)
-
-	AnomalySubscription_Subscribers = AnomalySubscription.AddMember("Subscribers", _Subscribers)
-
-	AnomalySubscription_Threshold = AnomalySubscription.AddMember("Threshold", _NullableNonNegativeDouble)
-
-	AnomalySubscription_Frequency = AnomalySubscription.AddMember("Frequency", AnomalySubscriptionFrequency)
-
-	AnomalySubscription_SubscriptionName = AnomalySubscription.AddMember("SubscriptionName", _GenericString)
-
-	AnomalySubscription_ThresholdExpression = AnomalySubscription.AddMember("ThresholdExpression", Expression)
-
-	_AnomalySubscriptions_member = _AnomalySubscriptions.AddMember("member", AnomalySubscription)
-
-	_ApproximateUsageRecordsPerService_key = _ApproximateUsageRecordsPerService.AddMember("key", _GenericString)
-
-	_ApproximateUsageRecordsPerService_value = _ApproximateUsageRecordsPerService.AddMember("value", _NonNegativeLong)
-
-	ApproximationDimension_SERVICE = ApproximationDimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	ApproximationDimension_RESOURCE = ApproximationDimension.AddMember("RESOURCE", smithyprelude.Unit)
-
-	_Attributes_key = _Attributes.AddMember("key", _AttributeType)
-
-	_Attributes_value = _Attributes.AddMember("value", _AttributeValue)
-
-	BackfillLimitExceededException_Message = BackfillLimitExceededException.AddMember("Message", _ErrorMessage)
-
-	BillExpirationException_Message = BillExpirationException.AddMember("Message", _ErrorMessage)
-
-	BillingViewHealthStatusException_Message = BillingViewHealthStatusException.AddMember("Message", _ErrorMessage)
-
-	ComparisonMetricValue_BaselineTimePeriodAmount = ComparisonMetricValue.AddMember("BaselineTimePeriodAmount", _GenericString)
-
-	ComparisonMetricValue_ComparisonTimePeriodAmount = ComparisonMetricValue.AddMember("ComparisonTimePeriodAmount", _GenericString)
-
-	ComparisonMetricValue_Difference = ComparisonMetricValue.AddMember("Difference", _GenericString)
-
-	ComparisonMetricValue_Unit = ComparisonMetricValue.AddMember("Unit", _GenericString)
-
-	_ComparisonMetrics_key = _ComparisonMetrics.AddMember("key", _MetricName)
-
-	_ComparisonMetrics_value = _ComparisonMetrics.AddMember("value", ComparisonMetricValue)
-
-	Context_COST_AND_USAGE = Context.AddMember("COST_AND_USAGE", smithyprelude.Unit)
-
-	Context_RESERVATIONS = Context.AddMember("RESERVATIONS", smithyprelude.Unit)
-
-	Context_SAVINGS_PLANS = Context.AddMember("SAVINGS_PLANS", smithyprelude.Unit)
-
-	CostAllocationTagType_AWS_GENERATED = CostAllocationTagType.AddMember("AWS_GENERATED", smithyprelude.Unit)
-
-	CostAllocationTagType_USER_DEFINED = CostAllocationTagType.AddMember("USER_DEFINED", smithyprelude.Unit)
-
-	CostAllocationTagStatus_ACTIVE = CostAllocationTagStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	CostAllocationTagStatus_INACTIVE = CostAllocationTagStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	CostAllocationTag_TagKey = CostAllocationTag.AddMember("TagKey", _TagKey)
-
-	CostAllocationTag_Type = CostAllocationTag.AddMember("Type", CostAllocationTagType)
-
-	CostAllocationTag_Status = CostAllocationTag.AddMember("Status", CostAllocationTagStatus)
-
-	CostAllocationTag_LastUpdatedDate = CostAllocationTag.AddMember("LastUpdatedDate", _ZonedDateTime)
-
-	CostAllocationTag_LastUsedDate = CostAllocationTag.AddMember("LastUsedDate", _ZonedDateTime)
-
-	CostAllocationTagBackfillStatus_SUCCEEDED = CostAllocationTagBackfillStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	CostAllocationTagBackfillStatus_PROCESSING = CostAllocationTagBackfillStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	CostAllocationTagBackfillStatus_FAILED = CostAllocationTagBackfillStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CostAllocationTagBackfillRequest_BackfillFrom = CostAllocationTagBackfillRequest.AddMember("BackfillFrom", _ZonedDateTime)
-
-	CostAllocationTagBackfillRequest_RequestedAt = CostAllocationTagBackfillRequest.AddMember("RequestedAt", _ZonedDateTime)
-
-	CostAllocationTagBackfillRequest_CompletedAt = CostAllocationTagBackfillRequest.AddMember("CompletedAt", _ZonedDateTime)
-
-	CostAllocationTagBackfillRequest_BackfillStatus = CostAllocationTagBackfillRequest.AddMember("BackfillStatus", CostAllocationTagBackfillStatus)
-
-	CostAllocationTagBackfillRequest_LastUpdatedAt = CostAllocationTagBackfillRequest.AddMember("LastUpdatedAt", _ZonedDateTime)
-
-	_CostAllocationTagBackfillRequestList_member = _CostAllocationTagBackfillRequestList.AddMember("member", CostAllocationTagBackfillRequest)
-
-	_CostAllocationTagKeyList_member = _CostAllocationTagKeyList.AddMember("member", _TagKey)
-
-	_CostAllocationTagList_member = _CostAllocationTagList.AddMember("member", CostAllocationTag)
-
-	CostAllocationTagStatusEntry_TagKey = CostAllocationTagStatusEntry.AddMember("TagKey", _TagKey)
-
-	CostAllocationTagStatusEntry_Status = CostAllocationTagStatusEntry.AddMember("Status", CostAllocationTagStatus)
-
-	_CostAllocationTagStatusList_member = _CostAllocationTagStatusList.AddMember("member", CostAllocationTagStatusEntry)
-
-	CostAndUsageComparison_CostAndUsageSelector = CostAndUsageComparison.AddMember("CostAndUsageSelector", Expression)
-
-	CostAndUsageComparison_Metrics = CostAndUsageComparison.AddMember("Metrics", _ComparisonMetrics)
-
-	_CostAndUsageComparisons_member = _CostAndUsageComparisons.AddMember("member", CostAndUsageComparison)
-
-	CostCategoryRuleVersion_CostCategoryExpressionV1 = CostCategoryRuleVersion.AddMember("CostCategoryExpressionV1", smithyprelude.Unit)
-
-	CostCategoryInheritedValueDimensionName_LINKED_ACCOUNT_NAME = CostCategoryInheritedValueDimensionName.AddMember("LINKED_ACCOUNT_NAME", smithyprelude.Unit)
-
-	CostCategoryInheritedValueDimensionName_TAG = CostCategoryInheritedValueDimensionName.AddMember("TAG", smithyprelude.Unit)
-
-	CostCategoryInheritedValueDimension_DimensionName = CostCategoryInheritedValueDimension.AddMember("DimensionName", CostCategoryInheritedValueDimensionName)
-
-	CostCategoryInheritedValueDimension_DimensionKey = CostCategoryInheritedValueDimension.AddMember("DimensionKey", _GenericString)
-
-	CostCategoryRuleType_REGULAR = CostCategoryRuleType.AddMember("REGULAR", smithyprelude.Unit)
-
-	CostCategoryRuleType_INHERITED_VALUE = CostCategoryRuleType.AddMember("INHERITED_VALUE", smithyprelude.Unit)
-
-	CostCategoryRule_Value = CostCategoryRule.AddMember("Value", _CostCategoryValue)
-
-	CostCategoryRule_Rule = CostCategoryRule.AddMember("Rule", Expression)
-
-	CostCategoryRule_InheritedValue = CostCategoryRule.AddMember("InheritedValue", CostCategoryInheritedValueDimension)
-
-	CostCategoryRule_Type = CostCategoryRule.AddMember("Type", CostCategoryRuleType)
-
-	_CostCategoryRulesList_member = _CostCategoryRulesList.AddMember("member", CostCategoryRule)
-
-	_CostCategorySplitChargeRuleTargetsList_member = _CostCategorySplitChargeRuleTargetsList.AddMember("member", _GenericString)
-
-	CostCategorySplitChargeMethod_FIXED = CostCategorySplitChargeMethod.AddMember("FIXED", smithyprelude.Unit)
-
-	CostCategorySplitChargeMethod_PROPORTIONAL = CostCategorySplitChargeMethod.AddMember("PROPORTIONAL", smithyprelude.Unit)
-
-	CostCategorySplitChargeMethod_EVEN = CostCategorySplitChargeMethod.AddMember("EVEN", smithyprelude.Unit)
-
-	CostCategorySplitChargeRuleParameterType_ALLOCATION_PERCENTAGES = CostCategorySplitChargeRuleParameterType.AddMember("ALLOCATION_PERCENTAGES", smithyprelude.Unit)
-
-	_CostCategorySplitChargeRuleParameterValuesList_member = _CostCategorySplitChargeRuleParameterValuesList.AddMember("member", _GenericString)
-
-	CostCategorySplitChargeRuleParameter_Type = CostCategorySplitChargeRuleParameter.AddMember("Type", CostCategorySplitChargeRuleParameterType)
-
-	CostCategorySplitChargeRuleParameter_Values = CostCategorySplitChargeRuleParameter.AddMember("Values", _CostCategorySplitChargeRuleParameterValuesList)
-
-	_CostCategorySplitChargeRuleParametersList_member = _CostCategorySplitChargeRuleParametersList.AddMember("member", CostCategorySplitChargeRuleParameter)
-
-	CostCategorySplitChargeRule_Source = CostCategorySplitChargeRule.AddMember("Source", _GenericString)
-
-	CostCategorySplitChargeRule_Targets = CostCategorySplitChargeRule.AddMember("Targets", _CostCategorySplitChargeRuleTargetsList)
-
-	CostCategorySplitChargeRule_Method = CostCategorySplitChargeRule.AddMember("Method", CostCategorySplitChargeMethod)
-
-	CostCategorySplitChargeRule_Parameters = CostCategorySplitChargeRule.AddMember("Parameters", _CostCategorySplitChargeRuleParametersList)
-
-	_CostCategorySplitChargeRulesList_member = _CostCategorySplitChargeRulesList.AddMember("member", CostCategorySplitChargeRule)
-
-	CostCategoryStatusComponent_COST_EXPLORER = CostCategoryStatusComponent.AddMember("COST_EXPLORER", smithyprelude.Unit)
-
-	CostCategoryStatus_PROCESSING = CostCategoryStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	CostCategoryStatus_APPLIED = CostCategoryStatus.AddMember("APPLIED", smithyprelude.Unit)
-
-	CostCategoryProcessingStatus_Component = CostCategoryProcessingStatus.AddMember("Component", CostCategoryStatusComponent)
-
-	CostCategoryProcessingStatus_Status = CostCategoryProcessingStatus.AddMember("Status", CostCategoryStatus)
-
-	_CostCategoryProcessingStatusList_member = _CostCategoryProcessingStatusList.AddMember("member", CostCategoryProcessingStatus)
-
-	CostCategory_CostCategoryArn = CostCategory.AddMember("CostCategoryArn", _Arn)
-
-	CostCategory_EffectiveStart = CostCategory.AddMember("EffectiveStart", _ZonedDateTime)
-
-	CostCategory_EffectiveEnd = CostCategory.AddMember("EffectiveEnd", _ZonedDateTime)
-
-	CostCategory_Name = CostCategory.AddMember("Name", _CostCategoryName)
-
-	CostCategory_RuleVersion = CostCategory.AddMember("RuleVersion", CostCategoryRuleVersion)
-
-	CostCategory_Rules = CostCategory.AddMember("Rules", _CostCategoryRulesList)
-
-	CostCategory_SplitChargeRules = CostCategory.AddMember("SplitChargeRules", _CostCategorySplitChargeRulesList)
-
-	CostCategory_ProcessingStatus = CostCategory.AddMember("ProcessingStatus", _CostCategoryProcessingStatusList)
-
-	CostCategory_DefaultValue = CostCategory.AddMember("DefaultValue", _CostCategoryValue)
-
-	_CostCategoryNamesList_member = _CostCategoryNamesList.AddMember("member", _CostCategoryName)
-
-	_CostCategoryValuesList_member = _CostCategoryValuesList.AddMember("member", _CostCategoryValue)
-
-	_ResourceTypes_member = _ResourceTypes.AddMember("member", _ResourceType)
-
-	CostCategoryReference_CostCategoryArn = CostCategoryReference.AddMember("CostCategoryArn", _Arn)
-
-	CostCategoryReference_Name = CostCategoryReference.AddMember("Name", _CostCategoryName)
-
-	CostCategoryReference_EffectiveStart = CostCategoryReference.AddMember("EffectiveStart", _ZonedDateTime)
-
-	CostCategoryReference_EffectiveEnd = CostCategoryReference.AddMember("EffectiveEnd", _ZonedDateTime)
-
-	CostCategoryReference_NumberOfRules = CostCategoryReference.AddMember("NumberOfRules", _NonNegativeInteger)
-
-	CostCategoryReference_ProcessingStatus = CostCategoryReference.AddMember("ProcessingStatus", _CostCategoryProcessingStatusList)
-
-	CostCategoryReference_Values = CostCategoryReference.AddMember("Values", _CostCategoryValuesList)
-
-	CostCategoryReference_DefaultValue = CostCategoryReference.AddMember("DefaultValue", _CostCategoryValue)
-
-	CostCategoryReference_SupportedResourceTypes = CostCategoryReference.AddMember("SupportedResourceTypes", _ResourceTypes)
-
-	_CostCategoryReferencesList_member = _CostCategoryReferencesList.AddMember("member", CostCategoryReference)
-
-	CostCategoryResourceAssociation_ResourceArn = CostCategoryResourceAssociation.AddMember("ResourceArn", _GenericArn)
-
-	CostCategoryResourceAssociation_CostCategoryName = CostCategoryResourceAssociation.AddMember("CostCategoryName", _CostCategoryName)
-
-	CostCategoryResourceAssociation_CostCategoryArn = CostCategoryResourceAssociation.AddMember("CostCategoryArn", _Arn)
-
-	_CostCategoryResourceAssociations_member = _CostCategoryResourceAssociations.AddMember("member", CostCategoryResourceAssociation)
-
-	CostDriver_Type = CostDriver.AddMember("Type", _GenericString)
-
-	CostDriver_Name = CostDriver.AddMember("Name", _GenericString)
-
-	CostDriver_Metrics = CostDriver.AddMember("Metrics", _ComparisonMetrics)
-
-	_CostDrivers_member = _CostDrivers.AddMember("member", CostDriver)
-
-	CostComparisonDriver_CostSelector = CostComparisonDriver.AddMember("CostSelector", Expression)
-
-	CostComparisonDriver_Metrics = CostComparisonDriver.AddMember("Metrics", _ComparisonMetrics)
-
-	CostComparisonDriver_CostDrivers = CostComparisonDriver.AddMember("CostDrivers", _CostDrivers)
-
-	_CostComparisonDrivers_member = _CostComparisonDrivers.AddMember("member", CostComparisonDriver)
-
-	CoverageHours_OnDemandHours = CoverageHours.AddMember("OnDemandHours", _OnDemandHours)
-
-	CoverageHours_ReservedHours = CoverageHours.AddMember("ReservedHours", _ReservedHours)
-
-	CoverageHours_TotalRunningHours = CoverageHours.AddMember("TotalRunningHours", _TotalRunningHours)
-
-	CoverageHours_CoverageHoursPercentage = CoverageHours.AddMember("CoverageHoursPercentage", _CoverageHoursPercentage)
-
-	CoverageNormalizedUnits_OnDemandNormalizedUnits = CoverageNormalizedUnits.AddMember("OnDemandNormalizedUnits", _OnDemandNormalizedUnits)
-
-	CoverageNormalizedUnits_ReservedNormalizedUnits = CoverageNormalizedUnits.AddMember("ReservedNormalizedUnits", _ReservedNormalizedUnits)
-
-	CoverageNormalizedUnits_TotalRunningNormalizedUnits = CoverageNormalizedUnits.AddMember("TotalRunningNormalizedUnits", _TotalRunningNormalizedUnits)
-
-	CoverageNormalizedUnits_CoverageNormalizedUnitsPercentage = CoverageNormalizedUnits.AddMember("CoverageNormalizedUnitsPercentage", _CoverageNormalizedUnitsPercentage)
-
-	CoverageCost_OnDemandCost = CoverageCost.AddMember("OnDemandCost", _OnDemandCost)
-
-	Coverage_CoverageHours = Coverage.AddMember("CoverageHours", CoverageHours)
-
-	Coverage_CoverageNormalizedUnits = Coverage.AddMember("CoverageNormalizedUnits", CoverageNormalizedUnits)
-
-	Coverage_CoverageCost = Coverage.AddMember("CoverageCost", CoverageCost)
-
-	ReservationCoverageGroup_Attributes = ReservationCoverageGroup.AddMember("Attributes", _Attributes)
-
-	ReservationCoverageGroup_Coverage = ReservationCoverageGroup.AddMember("Coverage", Coverage)
-
-	_ReservationCoverageGroups_member = _ReservationCoverageGroups.AddMember("member", ReservationCoverageGroup)
-
-	CoverageByTime_TimePeriod = CoverageByTime.AddMember("TimePeriod", DateInterval)
-
-	CoverageByTime_Groups = CoverageByTime.AddMember("Groups", _ReservationCoverageGroups)
-
-	CoverageByTime_Total = CoverageByTime.AddMember("Total", Coverage)
-
-	_CoveragesByTime_member = _CoveragesByTime.AddMember("member", CoverageByTime)
-
-	_TagValuesList_member = _TagValuesList.AddMember("member", TagValues)
-
-	EC2ResourceDetails_HourlyOnDemandRate = EC2ResourceDetails.AddMember("HourlyOnDemandRate", _GenericString)
-
-	EC2ResourceDetails_InstanceType = EC2ResourceDetails.AddMember("InstanceType", _GenericString)
-
-	EC2ResourceDetails_Platform = EC2ResourceDetails.AddMember("Platform", _GenericString)
-
-	EC2ResourceDetails_Region = EC2ResourceDetails.AddMember("Region", _GenericString)
-
-	EC2ResourceDetails_Sku = EC2ResourceDetails.AddMember("Sku", _GenericString)
-
-	EC2ResourceDetails_Memory = EC2ResourceDetails.AddMember("Memory", _GenericString)
-
-	EC2ResourceDetails_NetworkPerformance = EC2ResourceDetails.AddMember("NetworkPerformance", _GenericString)
-
-	EC2ResourceDetails_Storage = EC2ResourceDetails.AddMember("Storage", _GenericString)
-
-	EC2ResourceDetails_Vcpu = EC2ResourceDetails.AddMember("Vcpu", _GenericString)
-
-	ResourceDetails_EC2ResourceDetails = ResourceDetails.AddMember("EC2ResourceDetails", EC2ResourceDetails)
-
-	EBSResourceUtilization_EbsReadOpsPerSecond = EBSResourceUtilization.AddMember("EbsReadOpsPerSecond", _GenericString)
-
-	EBSResourceUtilization_EbsWriteOpsPerSecond = EBSResourceUtilization.AddMember("EbsWriteOpsPerSecond", _GenericString)
-
-	EBSResourceUtilization_EbsReadBytesPerSecond = EBSResourceUtilization.AddMember("EbsReadBytesPerSecond", _GenericString)
-
-	EBSResourceUtilization_EbsWriteBytesPerSecond = EBSResourceUtilization.AddMember("EbsWriteBytesPerSecond", _GenericString)
-
-	DiskResourceUtilization_DiskReadOpsPerSecond = DiskResourceUtilization.AddMember("DiskReadOpsPerSecond", _GenericString)
-
-	DiskResourceUtilization_DiskWriteOpsPerSecond = DiskResourceUtilization.AddMember("DiskWriteOpsPerSecond", _GenericString)
-
-	DiskResourceUtilization_DiskReadBytesPerSecond = DiskResourceUtilization.AddMember("DiskReadBytesPerSecond", _GenericString)
-
-	DiskResourceUtilization_DiskWriteBytesPerSecond = DiskResourceUtilization.AddMember("DiskWriteBytesPerSecond", _GenericString)
-
-	NetworkResourceUtilization_NetworkInBytesPerSecond = NetworkResourceUtilization.AddMember("NetworkInBytesPerSecond", _GenericString)
-
-	NetworkResourceUtilization_NetworkOutBytesPerSecond = NetworkResourceUtilization.AddMember("NetworkOutBytesPerSecond", _GenericString)
-
-	NetworkResourceUtilization_NetworkPacketsInPerSecond = NetworkResourceUtilization.AddMember("NetworkPacketsInPerSecond", _GenericString)
-
-	NetworkResourceUtilization_NetworkPacketsOutPerSecond = NetworkResourceUtilization.AddMember("NetworkPacketsOutPerSecond", _GenericString)
-
-	EC2ResourceUtilization_MaxCpuUtilizationPercentage = EC2ResourceUtilization.AddMember("MaxCpuUtilizationPercentage", _GenericString)
-
-	EC2ResourceUtilization_MaxMemoryUtilizationPercentage = EC2ResourceUtilization.AddMember("MaxMemoryUtilizationPercentage", _GenericString)
-
-	EC2ResourceUtilization_MaxStorageUtilizationPercentage = EC2ResourceUtilization.AddMember("MaxStorageUtilizationPercentage", _GenericString)
-
-	EC2ResourceUtilization_EBSResourceUtilization = EC2ResourceUtilization.AddMember("EBSResourceUtilization", EBSResourceUtilization)
-
-	EC2ResourceUtilization_DiskResourceUtilization = EC2ResourceUtilization.AddMember("DiskResourceUtilization", DiskResourceUtilization)
-
-	EC2ResourceUtilization_NetworkResourceUtilization = EC2ResourceUtilization.AddMember("NetworkResourceUtilization", NetworkResourceUtilization)
-
-	ResourceUtilization_EC2ResourceUtilization = ResourceUtilization.AddMember("EC2ResourceUtilization", EC2ResourceUtilization)
-
-	CurrentInstance_ResourceId = CurrentInstance.AddMember("ResourceId", _GenericString)
-
-	CurrentInstance_InstanceName = CurrentInstance.AddMember("InstanceName", _GenericString)
-
-	CurrentInstance_Tags = CurrentInstance.AddMember("Tags", _TagValuesList)
-
-	CurrentInstance_ResourceDetails = CurrentInstance.AddMember("ResourceDetails", ResourceDetails)
-
-	CurrentInstance_ResourceUtilization = CurrentInstance.AddMember("ResourceUtilization", ResourceUtilization)
-
-	CurrentInstance_ReservationCoveredHoursInLookbackPeriod = CurrentInstance.AddMember("ReservationCoveredHoursInLookbackPeriod", _GenericString)
-
-	CurrentInstance_SavingsPlansCoveredHoursInLookbackPeriod = CurrentInstance.AddMember("SavingsPlansCoveredHoursInLookbackPeriod", _GenericString)
-
-	CurrentInstance_OnDemandHoursInLookbackPeriod = CurrentInstance.AddMember("OnDemandHoursInLookbackPeriod", _GenericString)
-
-	CurrentInstance_TotalRunningHoursInLookbackPeriod = CurrentInstance.AddMember("TotalRunningHoursInLookbackPeriod", _GenericString)
-
-	CurrentInstance_MonthlyCost = CurrentInstance.AddMember("MonthlyCost", _GenericString)
-
-	CurrentInstance_CurrencyCode = CurrentInstance.AddMember("CurrencyCode", _GenericString)
-
-	DataUnavailableException_Message = DataUnavailableException.AddMember("Message", _ErrorMessage)
-
-	DimensionValuesWithAttributes_Value = DimensionValuesWithAttributes.AddMember("Value", _Value)
-
-	DimensionValuesWithAttributes_Attributes = DimensionValuesWithAttributes.AddMember("Attributes", _Attributes)
-
-	_DimensionValuesWithAttributesList_member = _DimensionValuesWithAttributesList.AddMember("member", DimensionValuesWithAttributes)
-
-	DynamoDBCapacityDetails_CapacityUnits = DynamoDBCapacityDetails.AddMember("CapacityUnits", _GenericString)
-
-	DynamoDBCapacityDetails_Region = DynamoDBCapacityDetails.AddMember("Region", _GenericString)
-
-	EC2InstanceDetails_Family = EC2InstanceDetails.AddMember("Family", _GenericString)
-
-	EC2InstanceDetails_InstanceType = EC2InstanceDetails.AddMember("InstanceType", _GenericString)
-
-	EC2InstanceDetails_Region = EC2InstanceDetails.AddMember("Region", _GenericString)
-
-	EC2InstanceDetails_AvailabilityZone = EC2InstanceDetails.AddMember("AvailabilityZone", _GenericString)
-
-	EC2InstanceDetails_Platform = EC2InstanceDetails.AddMember("Platform", _GenericString)
-
-	EC2InstanceDetails_Tenancy = EC2InstanceDetails.AddMember("Tenancy", _GenericString)
-
-	EC2InstanceDetails_CurrentGeneration = EC2InstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	EC2InstanceDetails_SizeFlexEligible = EC2InstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	OfferingClass_STANDARD = OfferingClass.AddMember("STANDARD", smithyprelude.Unit)
-
-	OfferingClass_CONVERTIBLE = OfferingClass.AddMember("CONVERTIBLE", smithyprelude.Unit)
-
-	EC2Specification_OfferingClass = EC2Specification.AddMember("OfferingClass", OfferingClass)
-
-	ElastiCacheInstanceDetails_Family = ElastiCacheInstanceDetails.AddMember("Family", _GenericString)
-
-	ElastiCacheInstanceDetails_NodeType = ElastiCacheInstanceDetails.AddMember("NodeType", _GenericString)
-
-	ElastiCacheInstanceDetails_Region = ElastiCacheInstanceDetails.AddMember("Region", _GenericString)
-
-	ElastiCacheInstanceDetails_ProductDescription = ElastiCacheInstanceDetails.AddMember("ProductDescription", _GenericString)
-
-	ElastiCacheInstanceDetails_CurrentGeneration = ElastiCacheInstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	ElastiCacheInstanceDetails_SizeFlexEligible = ElastiCacheInstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	ESInstanceDetails_InstanceClass = ESInstanceDetails.AddMember("InstanceClass", _GenericString)
-
-	ESInstanceDetails_InstanceSize = ESInstanceDetails.AddMember("InstanceSize", _GenericString)
-
-	ESInstanceDetails_Region = ESInstanceDetails.AddMember("Region", _GenericString)
-
-	ESInstanceDetails_CurrentGeneration = ESInstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	ESInstanceDetails_SizeFlexEligible = ESInstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	FindingReasonCode_CPU_OVER_PROVISIONED = FindingReasonCode.AddMember("CPU_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_CPU_UNDER_PROVISIONED = FindingReasonCode.AddMember("CPU_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_MEMORY_OVER_PROVISIONED = FindingReasonCode.AddMember("MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_MEMORY_UNDER_PROVISIONED = FindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = FindingReasonCode.AddMember("EBS_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = FindingReasonCode.AddMember("EBS_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_EBS_IOPS_OVER_PROVISIONED = FindingReasonCode.AddMember("EBS_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = FindingReasonCode.AddMember("EBS_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = FindingReasonCode.AddMember("NETWORK_BANDWIDTH_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = FindingReasonCode.AddMember("NETWORK_BANDWIDTH_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_NETWORK_PPS_OVER_PROVISIONED = FindingReasonCode.AddMember("NETWORK_PPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED = FindingReasonCode.AddMember("NETWORK_PPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_DISK_IOPS_OVER_PROVISIONED = FindingReasonCode.AddMember("DISK_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_DISK_IOPS_UNDER_PROVISIONED = FindingReasonCode.AddMember("DISK_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED = FindingReasonCode.AddMember("DISK_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED = FindingReasonCode.AddMember("DISK_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	_FindingReasonCodes_member = _FindingReasonCodes.AddMember("member", FindingReasonCode)
-
-	ForecastResult_TimePeriod = ForecastResult.AddMember("TimePeriod", DateInterval)
-
-	ForecastResult_MeanValue = ForecastResult.AddMember("MeanValue", _GenericString)
-
-	ForecastResult_PredictionIntervalLowerBound = ForecastResult.AddMember("PredictionIntervalLowerBound", _GenericString)
-
-	ForecastResult_PredictionIntervalUpperBound = ForecastResult.AddMember("PredictionIntervalUpperBound", _GenericString)
-
-	_ForecastResultsByTime_member = _ForecastResultsByTime.AddMember("member", ForecastResult)
-
-	GenerationExistsException_Message = GenerationExistsException.AddMember("Message", _ErrorMessage)
-
-	GenerationStatus_SUCCEEDED = GenerationStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	GenerationStatus_PROCESSING = GenerationStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	GenerationStatus_FAILED = GenerationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	GenerationSummary_RecommendationId = GenerationSummary.AddMember("RecommendationId", _RecommendationId)
-
-	GenerationSummary_GenerationStatus = GenerationSummary.AddMember("GenerationStatus", GenerationStatus)
-
-	GenerationSummary_GenerationStartedTime = GenerationSummary.AddMember("GenerationStartedTime", _ZonedDateTime)
-
-	GenerationSummary_GenerationCompletionTime = GenerationSummary.AddMember("GenerationCompletionTime", _ZonedDateTime)
-
-	GenerationSummary_EstimatedCompletionTime = GenerationSummary.AddMember("EstimatedCompletionTime", _ZonedDateTime)
-
-	_GenerationSummaryList_member = _GenerationSummaryList.AddMember("member", GenerationSummary)
-
-	Granularity_DAILY = Granularity.AddMember("DAILY", smithyprelude.Unit)
-
-	Granularity_MONTHLY = Granularity.AddMember("MONTHLY", smithyprelude.Unit)
-
-	Granularity_HOURLY = Granularity.AddMember("HOURLY", smithyprelude.Unit)
-
-	_Keys_member = _Keys.AddMember("member", _Key)
-
-	MetricValue_Amount = MetricValue.AddMember("Amount", _MetricAmount)
-
-	MetricValue_Unit = MetricValue.AddMember("Unit", _MetricUnit)
-
-	_Metrics_key = _Metrics.AddMember("key", _MetricName)
-
-	_Metrics_value = _Metrics.AddMember("value", MetricValue)
-
-	Group_Keys = Group.AddMember("Keys", _Keys)
-
-	Group_Metrics = Group.AddMember("Metrics", _Metrics)
-
-	GroupDefinitionType_DIMENSION = GroupDefinitionType.AddMember("DIMENSION", smithyprelude.Unit)
-
-	GroupDefinitionType_TAG = GroupDefinitionType.AddMember("TAG", smithyprelude.Unit)
-
-	GroupDefinitionType_COST_CATEGORY = GroupDefinitionType.AddMember("COST_CATEGORY", smithyprelude.Unit)
-
-	GroupDefinition_Type = GroupDefinition.AddMember("Type", GroupDefinitionType)
-
-	GroupDefinition_Key = GroupDefinition.AddMember("Key", _GroupDefinitionKey)
-
-	_GroupDefinitions_member = _GroupDefinitions.AddMember("member", GroupDefinition)
-
-	_Groups_member = _Groups.AddMember("member", Group)
-
-	RDSInstanceDetails_Family = RDSInstanceDetails.AddMember("Family", _GenericString)
-
-	RDSInstanceDetails_InstanceType = RDSInstanceDetails.AddMember("InstanceType", _GenericString)
-
-	RDSInstanceDetails_Region = RDSInstanceDetails.AddMember("Region", _GenericString)
-
-	RDSInstanceDetails_DatabaseEngine = RDSInstanceDetails.AddMember("DatabaseEngine", _GenericString)
-
-	RDSInstanceDetails_DatabaseEdition = RDSInstanceDetails.AddMember("DatabaseEdition", _GenericString)
-
-	RDSInstanceDetails_DeploymentOption = RDSInstanceDetails.AddMember("DeploymentOption", _GenericString)
-
-	RDSInstanceDetails_LicenseModel = RDSInstanceDetails.AddMember("LicenseModel", _GenericString)
-
-	RDSInstanceDetails_CurrentGeneration = RDSInstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	RDSInstanceDetails_SizeFlexEligible = RDSInstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	RDSInstanceDetails_DeploymentModel = RDSInstanceDetails.AddMember("DeploymentModel", _GenericString)
-
-	RedshiftInstanceDetails_Family = RedshiftInstanceDetails.AddMember("Family", _GenericString)
-
-	RedshiftInstanceDetails_NodeType = RedshiftInstanceDetails.AddMember("NodeType", _GenericString)
-
-	RedshiftInstanceDetails_Region = RedshiftInstanceDetails.AddMember("Region", _GenericString)
-
-	RedshiftInstanceDetails_CurrentGeneration = RedshiftInstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	RedshiftInstanceDetails_SizeFlexEligible = RedshiftInstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	MemoryDBInstanceDetails_Family = MemoryDBInstanceDetails.AddMember("Family", _GenericString)
-
-	MemoryDBInstanceDetails_NodeType = MemoryDBInstanceDetails.AddMember("NodeType", _GenericString)
-
-	MemoryDBInstanceDetails_Region = MemoryDBInstanceDetails.AddMember("Region", _GenericString)
-
-	MemoryDBInstanceDetails_CurrentGeneration = MemoryDBInstanceDetails.AddMember("CurrentGeneration", _GenericBoolean)
-
-	MemoryDBInstanceDetails_SizeFlexEligible = MemoryDBInstanceDetails.AddMember("SizeFlexEligible", _GenericBoolean)
-
-	InstanceDetails_EC2InstanceDetails = InstanceDetails.AddMember("EC2InstanceDetails", EC2InstanceDetails)
-
-	InstanceDetails_RDSInstanceDetails = InstanceDetails.AddMember("RDSInstanceDetails", RDSInstanceDetails)
-
-	InstanceDetails_RedshiftInstanceDetails = InstanceDetails.AddMember("RedshiftInstanceDetails", RedshiftInstanceDetails)
-
-	InstanceDetails_ElastiCacheInstanceDetails = InstanceDetails.AddMember("ElastiCacheInstanceDetails", ElastiCacheInstanceDetails)
-
-	InstanceDetails_ESInstanceDetails = InstanceDetails.AddMember("ESInstanceDetails", ESInstanceDetails)
-
-	InstanceDetails_MemoryDBInstanceDetails = InstanceDetails.AddMember("MemoryDBInstanceDetails", MemoryDBInstanceDetails)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _ErrorMessage)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _ErrorMessage)
-
-	LookbackPeriodInDays_SEVEN_DAYS = LookbackPeriodInDays.AddMember("SEVEN_DAYS", smithyprelude.Unit)
-
-	LookbackPeriodInDays_THIRTY_DAYS = LookbackPeriodInDays.AddMember("THIRTY_DAYS", smithyprelude.Unit)
-
-	LookbackPeriodInDays_SIXTY_DAYS = LookbackPeriodInDays.AddMember("SIXTY_DAYS", smithyprelude.Unit)
-
-	Metric_BLENDED_COST = Metric.AddMember("BLENDED_COST", smithyprelude.Unit)
-
-	Metric_UNBLENDED_COST = Metric.AddMember("UNBLENDED_COST", smithyprelude.Unit)
-
-	Metric_AMORTIZED_COST = Metric.AddMember("AMORTIZED_COST", smithyprelude.Unit)
-
-	Metric_NET_UNBLENDED_COST = Metric.AddMember("NET_UNBLENDED_COST", smithyprelude.Unit)
-
-	Metric_NET_AMORTIZED_COST = Metric.AddMember("NET_AMORTIZED_COST", smithyprelude.Unit)
-
-	Metric_USAGE_QUANTITY = Metric.AddMember("USAGE_QUANTITY", smithyprelude.Unit)
-
-	Metric_NORMALIZED_USAGE_AMOUNT = Metric.AddMember("NORMALIZED_USAGE_AMOUNT", smithyprelude.Unit)
-
-	_MetricNames_member = _MetricNames.AddMember("member", _MetricName)
-
-	PlatformDifference_HYPERVISOR = PlatformDifference.AddMember("HYPERVISOR", smithyprelude.Unit)
-
-	PlatformDifference_NETWORK_INTERFACE = PlatformDifference.AddMember("NETWORK_INTERFACE", smithyprelude.Unit)
-
-	PlatformDifference_STORAGE_INTERFACE = PlatformDifference.AddMember("STORAGE_INTERFACE", smithyprelude.Unit)
-
-	PlatformDifference_INSTANCE_STORE_AVAILABILITY = PlatformDifference.AddMember("INSTANCE_STORE_AVAILABILITY", smithyprelude.Unit)
-
-	PlatformDifference_VIRTUALIZATION_TYPE = PlatformDifference.AddMember("VIRTUALIZATION_TYPE", smithyprelude.Unit)
-
-	_PlatformDifferences_member = _PlatformDifferences.AddMember("member", PlatformDifference)
-
-	TargetInstance_EstimatedMonthlyCost = TargetInstance.AddMember("EstimatedMonthlyCost", _GenericString)
-
-	TargetInstance_EstimatedMonthlySavings = TargetInstance.AddMember("EstimatedMonthlySavings", _GenericString)
-
-	TargetInstance_CurrencyCode = TargetInstance.AddMember("CurrencyCode", _GenericString)
-
-	TargetInstance_DefaultTargetInstance = TargetInstance.AddMember("DefaultTargetInstance", _GenericBoolean)
-
-	TargetInstance_ResourceDetails = TargetInstance.AddMember("ResourceDetails", ResourceDetails)
-
-	TargetInstance_ExpectedResourceUtilization = TargetInstance.AddMember("ExpectedResourceUtilization", ResourceUtilization)
-
-	TargetInstance_PlatformDifferences = TargetInstance.AddMember("PlatformDifferences", _PlatformDifferences)
-
-	_TargetInstancesList_member = _TargetInstancesList.AddMember("member", TargetInstance)
-
-	ModifyRecommendationDetail_TargetInstances = ModifyRecommendationDetail.AddMember("TargetInstances", _TargetInstancesList)
-
-	NumericOperator_EQUAL = NumericOperator.AddMember("EQUAL", smithyprelude.Unit)
-
-	NumericOperator_GREATER_THAN_OR_EQUAL = NumericOperator.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	NumericOperator_LESS_THAN_OR_EQUAL = NumericOperator.AddMember("LESS_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	NumericOperator_GREATER_THAN = NumericOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	NumericOperator_LESS_THAN = NumericOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	NumericOperator_BETWEEN = NumericOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	RecommendationDetailData_AccountScope = RecommendationDetailData.AddMember("AccountScope", AccountScope)
-
-	RecommendationDetailData_LookbackPeriodInDays = RecommendationDetailData.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	RecommendationDetailData_SavingsPlansType = RecommendationDetailData.AddMember("SavingsPlansType", SupportedSavingsPlansType)
-
-	RecommendationDetailData_TermInYears = RecommendationDetailData.AddMember("TermInYears", TermInYears)
-
-	RecommendationDetailData_PaymentOption = RecommendationDetailData.AddMember("PaymentOption", PaymentOption)
-
-	RecommendationDetailData_AccountId = RecommendationDetailData.AddMember("AccountId", _GenericString)
-
-	RecommendationDetailData_CurrencyCode = RecommendationDetailData.AddMember("CurrencyCode", _GenericString)
-
-	RecommendationDetailData_InstanceFamily = RecommendationDetailData.AddMember("InstanceFamily", _GenericString)
-
-	RecommendationDetailData_Region = RecommendationDetailData.AddMember("Region", _GenericString)
-
-	RecommendationDetailData_OfferingId = RecommendationDetailData.AddMember("OfferingId", _GenericString)
-
-	RecommendationDetailData_GenerationTimestamp = RecommendationDetailData.AddMember("GenerationTimestamp", _ZonedDateTime)
-
-	RecommendationDetailData_LatestUsageTimestamp = RecommendationDetailData.AddMember("LatestUsageTimestamp", _ZonedDateTime)
-
-	RecommendationDetailData_CurrentAverageHourlyOnDemandSpend = RecommendationDetailData.AddMember("CurrentAverageHourlyOnDemandSpend", _GenericString)
-
-	RecommendationDetailData_CurrentMaximumHourlyOnDemandSpend = RecommendationDetailData.AddMember("CurrentMaximumHourlyOnDemandSpend", _GenericString)
-
-	RecommendationDetailData_CurrentMinimumHourlyOnDemandSpend = RecommendationDetailData.AddMember("CurrentMinimumHourlyOnDemandSpend", _GenericString)
-
-	RecommendationDetailData_EstimatedAverageUtilization = RecommendationDetailData.AddMember("EstimatedAverageUtilization", _GenericString)
-
-	RecommendationDetailData_EstimatedMonthlySavingsAmount = RecommendationDetailData.AddMember("EstimatedMonthlySavingsAmount", _GenericString)
-
-	RecommendationDetailData_EstimatedOnDemandCost = RecommendationDetailData.AddMember("EstimatedOnDemandCost", _GenericString)
-
-	RecommendationDetailData_EstimatedOnDemandCostWithCurrentCommitment = RecommendationDetailData.AddMember("EstimatedOnDemandCostWithCurrentCommitment", _GenericString)
-
-	RecommendationDetailData_EstimatedROI = RecommendationDetailData.AddMember("EstimatedROI", _GenericString)
-
-	RecommendationDetailData_EstimatedSPCost = RecommendationDetailData.AddMember("EstimatedSPCost", _GenericString)
-
-	RecommendationDetailData_EstimatedSavingsAmount = RecommendationDetailData.AddMember("EstimatedSavingsAmount", _GenericString)
-
-	RecommendationDetailData_EstimatedSavingsPercentage = RecommendationDetailData.AddMember("EstimatedSavingsPercentage", _GenericString)
-
-	RecommendationDetailData_ExistingHourlyCommitment = RecommendationDetailData.AddMember("ExistingHourlyCommitment", _GenericString)
-
-	RecommendationDetailData_HourlyCommitmentToPurchase = RecommendationDetailData.AddMember("HourlyCommitmentToPurchase", _GenericString)
-
-	RecommendationDetailData_UpfrontCost = RecommendationDetailData.AddMember("UpfrontCost", _GenericString)
-
-	RecommendationDetailData_CurrentAverageCoverage = RecommendationDetailData.AddMember("CurrentAverageCoverage", _GenericString)
-
-	RecommendationDetailData_EstimatedAverageCoverage = RecommendationDetailData.AddMember("EstimatedAverageCoverage", _GenericString)
-
-	RecommendationDetailData_MetricsOverLookbackPeriod = RecommendationDetailData.AddMember("MetricsOverLookbackPeriod", _MetricsOverLookbackPeriod)
-
-	_RecommendationIdList_member = _RecommendationIdList.AddMember("member", _RecommendationId)
-
-	RecommendationTarget_SAME_INSTANCE_FAMILY = RecommendationTarget.AddMember("SAME_INSTANCE_FAMILY", smithyprelude.Unit)
-
-	RecommendationTarget_CROSS_INSTANCE_FAMILY = RecommendationTarget.AddMember("CROSS_INSTANCE_FAMILY", smithyprelude.Unit)
-
-	RequestChangedException_Message = RequestChangedException.AddMember("Message", _ErrorMessage)
-
-	ReservationAggregates_UtilizationPercentage = ReservationAggregates.AddMember("UtilizationPercentage", _UtilizationPercentage)
-
-	ReservationAggregates_UtilizationPercentageInUnits = ReservationAggregates.AddMember("UtilizationPercentageInUnits", _UtilizationPercentageInUnits)
-
-	ReservationAggregates_PurchasedHours = ReservationAggregates.AddMember("PurchasedHours", _PurchasedHours)
-
-	ReservationAggregates_PurchasedUnits = ReservationAggregates.AddMember("PurchasedUnits", _PurchasedUnits)
-
-	ReservationAggregates_TotalActualHours = ReservationAggregates.AddMember("TotalActualHours", _TotalActualHours)
-
-	ReservationAggregates_TotalActualUnits = ReservationAggregates.AddMember("TotalActualUnits", _TotalActualUnits)
-
-	ReservationAggregates_UnusedHours = ReservationAggregates.AddMember("UnusedHours", _UnusedHours)
-
-	ReservationAggregates_UnusedUnits = ReservationAggregates.AddMember("UnusedUnits", _UnusedUnits)
-
-	ReservationAggregates_OnDemandCostOfRIHoursUsed = ReservationAggregates.AddMember("OnDemandCostOfRIHoursUsed", _OnDemandCostOfRIHoursUsed)
-
-	ReservationAggregates_NetRISavings = ReservationAggregates.AddMember("NetRISavings", _NetRISavings)
-
-	ReservationAggregates_TotalPotentialRISavings = ReservationAggregates.AddMember("TotalPotentialRISavings", _TotalPotentialRISavings)
-
-	ReservationAggregates_AmortizedUpfrontFee = ReservationAggregates.AddMember("AmortizedUpfrontFee", _AmortizedUpfrontFee)
-
-	ReservationAggregates_AmortizedRecurringFee = ReservationAggregates.AddMember("AmortizedRecurringFee", _AmortizedRecurringFee)
-
-	ReservationAggregates_TotalAmortizedFee = ReservationAggregates.AddMember("TotalAmortizedFee", _TotalAmortizedFee)
-
-	ReservationAggregates_RICostForUnusedHours = ReservationAggregates.AddMember("RICostForUnusedHours", _RICostForUnusedHours)
-
-	ReservationAggregates_RealizedSavings = ReservationAggregates.AddMember("RealizedSavings", _RealizedSavings)
-
-	ReservationAggregates_UnrealizedSavings = ReservationAggregates.AddMember("UnrealizedSavings", _UnrealizedSavings)
-
-	ServiceSpecification_EC2Specification = ServiceSpecification.AddMember("EC2Specification", EC2Specification)
-
-	ReservedCapacityDetails_DynamoDBCapacityDetails = ReservedCapacityDetails.AddMember("DynamoDBCapacityDetails", DynamoDBCapacityDetails)
-
-	ReservationPurchaseRecommendationDetail_AccountId = ReservationPurchaseRecommendationDetail.AddMember("AccountId", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_InstanceDetails = ReservationPurchaseRecommendationDetail.AddMember("InstanceDetails", InstanceDetails)
-
-	ReservationPurchaseRecommendationDetail_RecommendedNumberOfInstancesToPurchase = ReservationPurchaseRecommendationDetail.AddMember("RecommendedNumberOfInstancesToPurchase", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_RecommendedNormalizedUnitsToPurchase = ReservationPurchaseRecommendationDetail.AddMember("RecommendedNormalizedUnitsToPurchase", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MinimumNumberOfInstancesUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MinimumNumberOfInstancesUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MinimumNormalizedUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MinimumNormalizedUnitsUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MaximumNumberOfInstancesUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MaximumNumberOfInstancesUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MaximumNormalizedUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MaximumNormalizedUnitsUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_AverageNumberOfInstancesUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("AverageNumberOfInstancesUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_AverageNormalizedUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("AverageNormalizedUnitsUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_AverageUtilization = ReservationPurchaseRecommendationDetail.AddMember("AverageUtilization", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_EstimatedBreakEvenInMonths = ReservationPurchaseRecommendationDetail.AddMember("EstimatedBreakEvenInMonths", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_CurrencyCode = ReservationPurchaseRecommendationDetail.AddMember("CurrencyCode", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount = ReservationPurchaseRecommendationDetail.AddMember("EstimatedMonthlySavingsAmount", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsPercentage = ReservationPurchaseRecommendationDetail.AddMember("EstimatedMonthlySavingsPercentage", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_EstimatedMonthlyOnDemandCost = ReservationPurchaseRecommendationDetail.AddMember("EstimatedMonthlyOnDemandCost", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_EstimatedReservationCostForLookbackPeriod = ReservationPurchaseRecommendationDetail.AddMember("EstimatedReservationCostForLookbackPeriod", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_UpfrontCost = ReservationPurchaseRecommendationDetail.AddMember("UpfrontCost", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_RecurringStandardMonthlyCost = ReservationPurchaseRecommendationDetail.AddMember("RecurringStandardMonthlyCost", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_ReservedCapacityDetails = ReservationPurchaseRecommendationDetail.AddMember("ReservedCapacityDetails", ReservedCapacityDetails)
-
-	ReservationPurchaseRecommendationDetail_RecommendedNumberOfCapacityUnitsToPurchase = ReservationPurchaseRecommendationDetail.AddMember("RecommendedNumberOfCapacityUnitsToPurchase", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MinimumNumberOfCapacityUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MinimumNumberOfCapacityUnitsUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_MaximumNumberOfCapacityUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("MaximumNumberOfCapacityUnitsUsedPerHour", _GenericString)
-
-	ReservationPurchaseRecommendationDetail_AverageNumberOfCapacityUnitsUsedPerHour = ReservationPurchaseRecommendationDetail.AddMember("AverageNumberOfCapacityUnitsUsedPerHour", _GenericString)
-
-	_ReservationPurchaseRecommendationDetails_member = _ReservationPurchaseRecommendationDetails.AddMember("member", ReservationPurchaseRecommendationDetail)
-
-	ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsAmount = ReservationPurchaseRecommendationSummary.AddMember("TotalEstimatedMonthlySavingsAmount", _GenericString)
-
-	ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsPercentage = ReservationPurchaseRecommendationSummary.AddMember("TotalEstimatedMonthlySavingsPercentage", _GenericString)
-
-	ReservationPurchaseRecommendationSummary_CurrencyCode = ReservationPurchaseRecommendationSummary.AddMember("CurrencyCode", _GenericString)
-
-	ReservationPurchaseRecommendation_AccountScope = ReservationPurchaseRecommendation.AddMember("AccountScope", AccountScope)
-
-	ReservationPurchaseRecommendation_LookbackPeriodInDays = ReservationPurchaseRecommendation.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	ReservationPurchaseRecommendation_TermInYears = ReservationPurchaseRecommendation.AddMember("TermInYears", TermInYears)
-
-	ReservationPurchaseRecommendation_PaymentOption = ReservationPurchaseRecommendation.AddMember("PaymentOption", PaymentOption)
-
-	ReservationPurchaseRecommendation_ServiceSpecification = ReservationPurchaseRecommendation.AddMember("ServiceSpecification", ServiceSpecification)
-
-	ReservationPurchaseRecommendation_RecommendationDetails = ReservationPurchaseRecommendation.AddMember("RecommendationDetails", _ReservationPurchaseRecommendationDetails)
-
-	ReservationPurchaseRecommendation_RecommendationSummary = ReservationPurchaseRecommendation.AddMember("RecommendationSummary", ReservationPurchaseRecommendationSummary)
-
-	ReservationPurchaseRecommendationMetadata_RecommendationId = ReservationPurchaseRecommendationMetadata.AddMember("RecommendationId", _GenericString)
-
-	ReservationPurchaseRecommendationMetadata_GenerationTimestamp = ReservationPurchaseRecommendationMetadata.AddMember("GenerationTimestamp", _GenericString)
-
-	ReservationPurchaseRecommendationMetadata_AdditionalMetadata = ReservationPurchaseRecommendationMetadata.AddMember("AdditionalMetadata", _GenericString)
-
-	_ReservationPurchaseRecommendations_member = _ReservationPurchaseRecommendations.AddMember("member", ReservationPurchaseRecommendation)
-
-	ReservationUtilizationGroup_Key = ReservationUtilizationGroup.AddMember("Key", _ReservationGroupKey)
-
-	ReservationUtilizationGroup_Value = ReservationUtilizationGroup.AddMember("Value", _ReservationGroupValue)
-
-	ReservationUtilizationGroup_Attributes = ReservationUtilizationGroup.AddMember("Attributes", _Attributes)
-
-	ReservationUtilizationGroup_Utilization = ReservationUtilizationGroup.AddMember("Utilization", ReservationAggregates)
-
-	_ReservationUtilizationGroups_member = _ReservationUtilizationGroups.AddMember("member", ReservationUtilizationGroup)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_ResourceName = ResourceNotFoundException.AddMember("ResourceName", _Arn)
-
-	ResourceTag_Key = ResourceTag.AddMember("Key", _ResourceTagKey)
-
-	ResourceTag_Value = ResourceTag.AddMember("Value", _ResourceTagValue)
-
-	_ResourceTagKeyList_member = _ResourceTagKeyList.AddMember("member", _ResourceTagKey)
-
-	_ResourceTagList_member = _ResourceTagList.AddMember("member", ResourceTag)
-
-	_ResourceTypesFilterInput_member = _ResourceTypesFilterInput.AddMember("member", _ResourceType)
-
-	ResultByTime_TimePeriod = ResultByTime.AddMember("TimePeriod", DateInterval)
-
-	ResultByTime_Total = ResultByTime.AddMember("Total", _Metrics)
-
-	ResultByTime_Groups = ResultByTime.AddMember("Groups", _Groups)
-
-	ResultByTime_Estimated = ResultByTime.AddMember("Estimated", _Estimated)
-
-	_ResultsByTime_member = _ResultsByTime.AddMember("member", ResultByTime)
-
-	RightsizingType_TERMINATE = RightsizingType.AddMember("TERMINATE", smithyprelude.Unit)
-
-	RightsizingType_MODIFY = RightsizingType.AddMember("MODIFY", smithyprelude.Unit)
-
-	TerminateRecommendationDetail_EstimatedMonthlySavings = TerminateRecommendationDetail.AddMember("EstimatedMonthlySavings", _GenericString)
-
-	TerminateRecommendationDetail_CurrencyCode = TerminateRecommendationDetail.AddMember("CurrencyCode", _GenericString)
-
-	RightsizingRecommendation_AccountId = RightsizingRecommendation.AddMember("AccountId", _GenericString)
-
-	RightsizingRecommendation_CurrentInstance = RightsizingRecommendation.AddMember("CurrentInstance", CurrentInstance)
-
-	RightsizingRecommendation_RightsizingType = RightsizingRecommendation.AddMember("RightsizingType", RightsizingType)
-
-	RightsizingRecommendation_ModifyRecommendationDetail = RightsizingRecommendation.AddMember("ModifyRecommendationDetail", ModifyRecommendationDetail)
-
-	RightsizingRecommendation_TerminateRecommendationDetail = RightsizingRecommendation.AddMember("TerminateRecommendationDetail", TerminateRecommendationDetail)
-
-	RightsizingRecommendation_FindingReasonCodes = RightsizingRecommendation.AddMember("FindingReasonCodes", _FindingReasonCodes)
-
-	RightsizingRecommendationConfiguration_RecommendationTarget = RightsizingRecommendationConfiguration.AddMember("RecommendationTarget", RecommendationTarget)
-
-	RightsizingRecommendationConfiguration_BenefitsConsidered = RightsizingRecommendationConfiguration.AddMember("BenefitsConsidered", _GenericBoolean)
-
-	_RightsizingRecommendationList_member = _RightsizingRecommendationList.AddMember("member", RightsizingRecommendation)
-
-	RightsizingRecommendationMetadata_RecommendationId = RightsizingRecommendationMetadata.AddMember("RecommendationId", _GenericString)
-
-	RightsizingRecommendationMetadata_GenerationTimestamp = RightsizingRecommendationMetadata.AddMember("GenerationTimestamp", _GenericString)
-
-	RightsizingRecommendationMetadata_LookbackPeriodInDays = RightsizingRecommendationMetadata.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	RightsizingRecommendationMetadata_AdditionalMetadata = RightsizingRecommendationMetadata.AddMember("AdditionalMetadata", _GenericString)
-
-	RightsizingRecommendationSummary_TotalRecommendationCount = RightsizingRecommendationSummary.AddMember("TotalRecommendationCount", _GenericString)
-
-	RightsizingRecommendationSummary_EstimatedTotalMonthlySavingsAmount = RightsizingRecommendationSummary.AddMember("EstimatedTotalMonthlySavingsAmount", _GenericString)
-
-	RightsizingRecommendationSummary_SavingsCurrencyCode = RightsizingRecommendationSummary.AddMember("SavingsCurrencyCode", _GenericString)
-
-	RightsizingRecommendationSummary_SavingsPercentage = RightsizingRecommendationSummary.AddMember("SavingsPercentage", _GenericString)
-
-	SavingsPlansAmortizedCommitment_AmortizedRecurringCommitment = SavingsPlansAmortizedCommitment.AddMember("AmortizedRecurringCommitment", _GenericString)
-
-	SavingsPlansAmortizedCommitment_AmortizedUpfrontCommitment = SavingsPlansAmortizedCommitment.AddMember("AmortizedUpfrontCommitment", _GenericString)
-
-	SavingsPlansAmortizedCommitment_TotalAmortizedCommitment = SavingsPlansAmortizedCommitment.AddMember("TotalAmortizedCommitment", _GenericString)
-
-	SavingsPlansCoverageData_SpendCoveredBySavingsPlans = SavingsPlansCoverageData.AddMember("SpendCoveredBySavingsPlans", _GenericString)
-
-	SavingsPlansCoverageData_OnDemandCost = SavingsPlansCoverageData.AddMember("OnDemandCost", _GenericString)
-
-	SavingsPlansCoverageData_TotalCost = SavingsPlansCoverageData.AddMember("TotalCost", _GenericString)
-
-	SavingsPlansCoverageData_CoveragePercentage = SavingsPlansCoverageData.AddMember("CoveragePercentage", _GenericString)
-
-	SavingsPlansCoverage_Attributes = SavingsPlansCoverage.AddMember("Attributes", _Attributes)
-
-	SavingsPlansCoverage_Coverage = SavingsPlansCoverage.AddMember("Coverage", SavingsPlansCoverageData)
-
-	SavingsPlansCoverage_TimePeriod = SavingsPlansCoverage.AddMember("TimePeriod", DateInterval)
-
-	_SavingsPlansCoverages_member = _SavingsPlansCoverages.AddMember("member", SavingsPlansCoverage)
-
-	SavingsPlansDataType_ATTRIBUTES = SavingsPlansDataType.AddMember("ATTRIBUTES", smithyprelude.Unit)
-
-	SavingsPlansDataType_UTILIZATION = SavingsPlansDataType.AddMember("UTILIZATION", smithyprelude.Unit)
-
-	SavingsPlansDataType_AMORTIZED_COMMITMENT = SavingsPlansDataType.AddMember("AMORTIZED_COMMITMENT", smithyprelude.Unit)
-
-	SavingsPlansDataType_SAVINGS = SavingsPlansDataType.AddMember("SAVINGS", smithyprelude.Unit)
-
-	_SavingsPlansDataTypes_member = _SavingsPlansDataTypes.AddMember("member", SavingsPlansDataType)
-
-	SavingsPlansDetails_Region = SavingsPlansDetails.AddMember("Region", _GenericString)
-
-	SavingsPlansDetails_InstanceFamily = SavingsPlansDetails.AddMember("InstanceFamily", _GenericString)
-
-	SavingsPlansDetails_OfferingId = SavingsPlansDetails.AddMember("OfferingId", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_SavingsPlansDetails = SavingsPlansPurchaseRecommendationDetail.AddMember("SavingsPlansDetails", SavingsPlansDetails)
-
-	SavingsPlansPurchaseRecommendationDetail_AccountId = SavingsPlansPurchaseRecommendationDetail.AddMember("AccountId", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_UpfrontCost = SavingsPlansPurchaseRecommendationDetail.AddMember("UpfrontCost", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedROI = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedROI", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_CurrencyCode = SavingsPlansPurchaseRecommendationDetail.AddMember("CurrencyCode", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedSPCost = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedSPCost", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCost = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedOnDemandCost", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCostWithCurrentCommitment = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedOnDemandCostWithCurrentCommitment", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsAmount = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedSavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsPercentage = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedSavingsPercentage", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_HourlyCommitmentToPurchase = SavingsPlansPurchaseRecommendationDetail.AddMember("HourlyCommitmentToPurchase", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedAverageUtilization = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedAverageUtilization", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount = SavingsPlansPurchaseRecommendationDetail.AddMember("EstimatedMonthlySavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_CurrentMinimumHourlyOnDemandSpend = SavingsPlansPurchaseRecommendationDetail.AddMember("CurrentMinimumHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_CurrentMaximumHourlyOnDemandSpend = SavingsPlansPurchaseRecommendationDetail.AddMember("CurrentMaximumHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_CurrentAverageHourlyOnDemandSpend = SavingsPlansPurchaseRecommendationDetail.AddMember("CurrentAverageHourlyOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseRecommendationDetail_RecommendationDetailId = SavingsPlansPurchaseRecommendationDetail.AddMember("RecommendationDetailId", _RecommendationDetailId)
-
-	_SavingsPlansPurchaseRecommendationDetailList_member = _SavingsPlansPurchaseRecommendationDetailList.AddMember("member", SavingsPlansPurchaseRecommendationDetail)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedROI = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedROI", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_CurrencyCode = SavingsPlansPurchaseRecommendationSummary.AddMember("CurrencyCode", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedTotalCost = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedTotalCost", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_CurrentOnDemandSpend = SavingsPlansPurchaseRecommendationSummary.AddMember("CurrentOnDemandSpend", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsAmount = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedSavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_TotalRecommendationCount = SavingsPlansPurchaseRecommendationSummary.AddMember("TotalRecommendationCount", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_DailyCommitmentToPurchase = SavingsPlansPurchaseRecommendationSummary.AddMember("DailyCommitmentToPurchase", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_HourlyCommitmentToPurchase = SavingsPlansPurchaseRecommendationSummary.AddMember("HourlyCommitmentToPurchase", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsPercentage = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedSavingsPercentage", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedMonthlySavingsAmount = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedMonthlySavingsAmount", _GenericString)
-
-	SavingsPlansPurchaseRecommendationSummary_EstimatedOnDemandCostWithCurrentCommitment = SavingsPlansPurchaseRecommendationSummary.AddMember("EstimatedOnDemandCostWithCurrentCommitment", _GenericString)
-
-	SavingsPlansPurchaseRecommendation_AccountScope = SavingsPlansPurchaseRecommendation.AddMember("AccountScope", AccountScope)
-
-	SavingsPlansPurchaseRecommendation_SavingsPlansType = SavingsPlansPurchaseRecommendation.AddMember("SavingsPlansType", SupportedSavingsPlansType)
-
-	SavingsPlansPurchaseRecommendation_TermInYears = SavingsPlansPurchaseRecommendation.AddMember("TermInYears", TermInYears)
-
-	SavingsPlansPurchaseRecommendation_PaymentOption = SavingsPlansPurchaseRecommendation.AddMember("PaymentOption", PaymentOption)
-
-	SavingsPlansPurchaseRecommendation_LookbackPeriodInDays = SavingsPlansPurchaseRecommendation.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationDetails = SavingsPlansPurchaseRecommendation.AddMember("SavingsPlansPurchaseRecommendationDetails", _SavingsPlansPurchaseRecommendationDetailList)
-
-	SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationSummary = SavingsPlansPurchaseRecommendation.AddMember("SavingsPlansPurchaseRecommendationSummary", SavingsPlansPurchaseRecommendationSummary)
-
-	SavingsPlansPurchaseRecommendationMetadata_RecommendationId = SavingsPlansPurchaseRecommendationMetadata.AddMember("RecommendationId", _GenericString)
-
-	SavingsPlansPurchaseRecommendationMetadata_GenerationTimestamp = SavingsPlansPurchaseRecommendationMetadata.AddMember("GenerationTimestamp", _GenericString)
-
-	SavingsPlansPurchaseRecommendationMetadata_AdditionalMetadata = SavingsPlansPurchaseRecommendationMetadata.AddMember("AdditionalMetadata", _GenericString)
-
-	SavingsPlansSavings_NetSavings = SavingsPlansSavings.AddMember("NetSavings", _GenericString)
-
-	SavingsPlansSavings_OnDemandCostEquivalent = SavingsPlansSavings.AddMember("OnDemandCostEquivalent", _GenericString)
-
-	SavingsPlansUtilization_TotalCommitment = SavingsPlansUtilization.AddMember("TotalCommitment", _GenericString)
-
-	SavingsPlansUtilization_UsedCommitment = SavingsPlansUtilization.AddMember("UsedCommitment", _GenericString)
-
-	SavingsPlansUtilization_UnusedCommitment = SavingsPlansUtilization.AddMember("UnusedCommitment", _GenericString)
-
-	SavingsPlansUtilization_UtilizationPercentage = SavingsPlansUtilization.AddMember("UtilizationPercentage", _GenericString)
-
-	SavingsPlansUtilizationAggregates_Utilization = SavingsPlansUtilizationAggregates.AddMember("Utilization", SavingsPlansUtilization)
-
-	SavingsPlansUtilizationAggregates_Savings = SavingsPlansUtilizationAggregates.AddMember("Savings", SavingsPlansSavings)
-
-	SavingsPlansUtilizationAggregates_AmortizedCommitment = SavingsPlansUtilizationAggregates.AddMember("AmortizedCommitment", SavingsPlansAmortizedCommitment)
-
-	SavingsPlansUtilizationByTime_TimePeriod = SavingsPlansUtilizationByTime.AddMember("TimePeriod", DateInterval)
-
-	SavingsPlansUtilizationByTime_Utilization = SavingsPlansUtilizationByTime.AddMember("Utilization", SavingsPlansUtilization)
-
-	SavingsPlansUtilizationByTime_Savings = SavingsPlansUtilizationByTime.AddMember("Savings", SavingsPlansSavings)
-
-	SavingsPlansUtilizationByTime_AmortizedCommitment = SavingsPlansUtilizationByTime.AddMember("AmortizedCommitment", SavingsPlansAmortizedCommitment)
-
-	SavingsPlansUtilizationDetail_SavingsPlanArn = SavingsPlansUtilizationDetail.AddMember("SavingsPlanArn", _SavingsPlanArn)
-
-	SavingsPlansUtilizationDetail_Attributes = SavingsPlansUtilizationDetail.AddMember("Attributes", _Attributes)
-
-	SavingsPlansUtilizationDetail_Utilization = SavingsPlansUtilizationDetail.AddMember("Utilization", SavingsPlansUtilization)
-
-	SavingsPlansUtilizationDetail_Savings = SavingsPlansUtilizationDetail.AddMember("Savings", SavingsPlansSavings)
-
-	SavingsPlansUtilizationDetail_AmortizedCommitment = SavingsPlansUtilizationDetail.AddMember("AmortizedCommitment", SavingsPlansAmortizedCommitment)
-
-	_SavingsPlansUtilizationDetails_member = _SavingsPlansUtilizationDetails.AddMember("member", SavingsPlansUtilizationDetail)
-
-	_SavingsPlansUtilizationsByTime_member = _SavingsPlansUtilizationsByTime.AddMember("member", SavingsPlansUtilizationByTime)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	SortDefinition_Key = SortDefinition.AddMember("Key", _SortDefinitionKey)
-
-	SortDefinition_SortOrder = SortDefinition.AddMember("SortOrder", SortOrder)
-
-	_SortDefinitions_member = _SortDefinitions.AddMember("member", SortDefinition)
-
-	_TagList_member = _TagList.AddMember("member", _Entity)
-
-	TooManyTagsException_Message = TooManyTagsException.AddMember("Message", _ErrorMessage)
-
-	TooManyTagsException_ResourceName = TooManyTagsException.AddMember("ResourceName", _Arn)
-
-	TotalImpactFilter_NumericOperator = TotalImpactFilter.AddMember("NumericOperator", NumericOperator)
-
-	TotalImpactFilter_StartValue = TotalImpactFilter.AddMember("StartValue", _GenericDouble)
-
-	TotalImpactFilter_EndValue = TotalImpactFilter.AddMember("EndValue", _GenericDouble)
-
-	UnknownMonitorException_Message = UnknownMonitorException.AddMember("Message", _ErrorMessage)
-
-	UnknownSubscriptionException_Message = UnknownSubscriptionException.AddMember("Message", _ErrorMessage)
-
-	UnresolvableUsageUnitException_Message = UnresolvableUsageUnitException.AddMember("Message", _ErrorMessage)
-
-	UpdateCostAllocationTagsStatusError_TagKey = UpdateCostAllocationTagsStatusError.AddMember("TagKey", _TagKey)
-
-	UpdateCostAllocationTagsStatusError_Code = UpdateCostAllocationTagsStatusError.AddMember("Code", _GenericString)
-
-	UpdateCostAllocationTagsStatusError_Message = UpdateCostAllocationTagsStatusError.AddMember("Message", _ErrorMessage)
-
-	_UpdateCostAllocationTagsStatusErrors_member = _UpdateCostAllocationTagsStatusErrors.AddMember("member", UpdateCostAllocationTagsStatusError)
-
-	_UsageServices_member = _UsageServices.AddMember("member", _GenericString)
-
-	UtilizationByTime_TimePeriod = UtilizationByTime.AddMember("TimePeriod", DateInterval)
-
-	UtilizationByTime_Groups = UtilizationByTime.AddMember("Groups", _ReservationUtilizationGroups)
-
-	UtilizationByTime_Total = UtilizationByTime.AddMember("Total", ReservationAggregates)
-
-	_UtilizationsByTime_member = _UtilizationsByTime.AddMember("member", UtilizationByTime)
-
-	CreateAnomalyMonitorRequest_AnomalyMonitor = CreateAnomalyMonitorRequest.AddMember("AnomalyMonitor", AnomalyMonitor)
-
-	CreateAnomalyMonitorRequest_ResourceTags = CreateAnomalyMonitorRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	CreateAnomalyMonitorResponse_MonitorArn = CreateAnomalyMonitorResponse.AddMember("MonitorArn", _GenericString)
-
-	CreateAnomalySubscriptionRequest_AnomalySubscription = CreateAnomalySubscriptionRequest.AddMember("AnomalySubscription", AnomalySubscription)
-
-	CreateAnomalySubscriptionRequest_ResourceTags = CreateAnomalySubscriptionRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	CreateAnomalySubscriptionResponse_SubscriptionArn = CreateAnomalySubscriptionResponse.AddMember("SubscriptionArn", _GenericString)
-
-	CreateCostCategoryDefinitionRequest_Name = CreateCostCategoryDefinitionRequest.AddMember("Name", _CostCategoryName)
-
-	CreateCostCategoryDefinitionRequest_EffectiveStart = CreateCostCategoryDefinitionRequest.AddMember("EffectiveStart", _ZonedDateTime)
-
-	CreateCostCategoryDefinitionRequest_RuleVersion = CreateCostCategoryDefinitionRequest.AddMember("RuleVersion", CostCategoryRuleVersion)
-
-	CreateCostCategoryDefinitionRequest_Rules = CreateCostCategoryDefinitionRequest.AddMember("Rules", _CostCategoryRulesList)
-
-	CreateCostCategoryDefinitionRequest_DefaultValue = CreateCostCategoryDefinitionRequest.AddMember("DefaultValue", _CostCategoryValue)
-
-	CreateCostCategoryDefinitionRequest_SplitChargeRules = CreateCostCategoryDefinitionRequest.AddMember("SplitChargeRules", _CostCategorySplitChargeRulesList)
-
-	CreateCostCategoryDefinitionRequest_ResourceTags = CreateCostCategoryDefinitionRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	CreateCostCategoryDefinitionResponse_CostCategoryArn = CreateCostCategoryDefinitionResponse.AddMember("CostCategoryArn", _Arn)
-
-	CreateCostCategoryDefinitionResponse_EffectiveStart = CreateCostCategoryDefinitionResponse.AddMember("EffectiveStart", _ZonedDateTime)
-
-	DeleteAnomalyMonitorRequest_MonitorArn = DeleteAnomalyMonitorRequest.AddMember("MonitorArn", _GenericString)
-
-	DeleteAnomalySubscriptionRequest_SubscriptionArn = DeleteAnomalySubscriptionRequest.AddMember("SubscriptionArn", _GenericString)
-
-	DeleteCostCategoryDefinitionRequest_CostCategoryArn = DeleteCostCategoryDefinitionRequest.AddMember("CostCategoryArn", _Arn)
-
-	DeleteCostCategoryDefinitionResponse_CostCategoryArn = DeleteCostCategoryDefinitionResponse.AddMember("CostCategoryArn", _Arn)
-
-	DeleteCostCategoryDefinitionResponse_EffectiveEnd = DeleteCostCategoryDefinitionResponse.AddMember("EffectiveEnd", _ZonedDateTime)
-
-	DescribeCostCategoryDefinitionRequest_CostCategoryArn = DescribeCostCategoryDefinitionRequest.AddMember("CostCategoryArn", _Arn)
-
-	DescribeCostCategoryDefinitionRequest_EffectiveOn = DescribeCostCategoryDefinitionRequest.AddMember("EffectiveOn", _ZonedDateTime)
-
-	DescribeCostCategoryDefinitionResponse_CostCategory = DescribeCostCategoryDefinitionResponse.AddMember("CostCategory", CostCategory)
-
-	GetAnomaliesRequest_MonitorArn = GetAnomaliesRequest.AddMember("MonitorArn", _GenericString)
-
-	GetAnomaliesRequest_DateInterval = GetAnomaliesRequest.AddMember("DateInterval", AnomalyDateInterval)
-
-	GetAnomaliesRequest_Feedback = GetAnomaliesRequest.AddMember("Feedback", AnomalyFeedbackType)
-
-	GetAnomaliesRequest_TotalImpact = GetAnomaliesRequest.AddMember("TotalImpact", TotalImpactFilter)
-
-	GetAnomaliesRequest_NextPageToken = GetAnomaliesRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetAnomaliesRequest_MaxResults = GetAnomaliesRequest.AddMember("MaxResults", _PageSize)
-
-	GetAnomaliesResponse_Anomalies = GetAnomaliesResponse.AddMember("Anomalies", _Anomalies)
-
-	GetAnomaliesResponse_NextPageToken = GetAnomaliesResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetAnomalyMonitorsRequest_MonitorArnList = GetAnomalyMonitorsRequest.AddMember("MonitorArnList", _Values)
-
-	GetAnomalyMonitorsRequest_NextPageToken = GetAnomalyMonitorsRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetAnomalyMonitorsRequest_MaxResults = GetAnomalyMonitorsRequest.AddMember("MaxResults", _PageSize)
-
-	GetAnomalyMonitorsResponse_AnomalyMonitors = GetAnomalyMonitorsResponse.AddMember("AnomalyMonitors", _AnomalyMonitors)
-
-	GetAnomalyMonitorsResponse_NextPageToken = GetAnomalyMonitorsResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetAnomalySubscriptionsRequest_SubscriptionArnList = GetAnomalySubscriptionsRequest.AddMember("SubscriptionArnList", _Values)
-
-	GetAnomalySubscriptionsRequest_MonitorArn = GetAnomalySubscriptionsRequest.AddMember("MonitorArn", _GenericString)
-
-	GetAnomalySubscriptionsRequest_NextPageToken = GetAnomalySubscriptionsRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetAnomalySubscriptionsRequest_MaxResults = GetAnomalySubscriptionsRequest.AddMember("MaxResults", _PageSize)
-
-	GetAnomalySubscriptionsResponse_AnomalySubscriptions = GetAnomalySubscriptionsResponse.AddMember("AnomalySubscriptions", _AnomalySubscriptions)
-
-	GetAnomalySubscriptionsResponse_NextPageToken = GetAnomalySubscriptionsResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetApproximateUsageRecordsRequest_Granularity = GetApproximateUsageRecordsRequest.AddMember("Granularity", Granularity)
-
-	GetApproximateUsageRecordsRequest_Services = GetApproximateUsageRecordsRequest.AddMember("Services", _UsageServices)
-
-	GetApproximateUsageRecordsRequest_ApproximationDimension = GetApproximateUsageRecordsRequest.AddMember("ApproximationDimension", ApproximationDimension)
-
-	GetApproximateUsageRecordsResponse_Services = GetApproximateUsageRecordsResponse.AddMember("Services", _ApproximateUsageRecordsPerService)
-
-	GetApproximateUsageRecordsResponse_TotalRecords = GetApproximateUsageRecordsResponse.AddMember("TotalRecords", _NonNegativeLong)
-
-	GetApproximateUsageRecordsResponse_LookbackPeriod = GetApproximateUsageRecordsResponse.AddMember("LookbackPeriod", DateInterval)
-
-	GetCommitmentPurchaseAnalysisRequest_AnalysisId = GetCommitmentPurchaseAnalysisRequest.AddMember("AnalysisId", _AnalysisId)
-
-	GetCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime = GetCommitmentPurchaseAnalysisResponse.AddMember("EstimatedCompletionTime", _ZonedDateTime)
-
-	GetCommitmentPurchaseAnalysisResponse_AnalysisCompletionTime = GetCommitmentPurchaseAnalysisResponse.AddMember("AnalysisCompletionTime", _ZonedDateTime)
-
-	GetCommitmentPurchaseAnalysisResponse_AnalysisStartedTime = GetCommitmentPurchaseAnalysisResponse.AddMember("AnalysisStartedTime", _ZonedDateTime)
-
-	GetCommitmentPurchaseAnalysisResponse_AnalysisId = GetCommitmentPurchaseAnalysisResponse.AddMember("AnalysisId", _AnalysisId)
-
-	GetCommitmentPurchaseAnalysisResponse_AnalysisStatus = GetCommitmentPurchaseAnalysisResponse.AddMember("AnalysisStatus", AnalysisStatus)
-
-	GetCommitmentPurchaseAnalysisResponse_ErrorCode = GetCommitmentPurchaseAnalysisResponse.AddMember("ErrorCode", ErrorCode)
-
-	GetCommitmentPurchaseAnalysisResponse_AnalysisDetails = GetCommitmentPurchaseAnalysisResponse.AddMember("AnalysisDetails", AnalysisDetails)
-
-	GetCommitmentPurchaseAnalysisResponse_CommitmentPurchaseAnalysisConfiguration = GetCommitmentPurchaseAnalysisResponse.AddMember("CommitmentPurchaseAnalysisConfiguration", CommitmentPurchaseAnalysisConfiguration)
-
-	GetCostAndUsageComparisonsRequest_BillingViewArn = GetCostAndUsageComparisonsRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostAndUsageComparisonsRequest_BaselineTimePeriod = GetCostAndUsageComparisonsRequest.AddMember("BaselineTimePeriod", DateInterval)
-
-	GetCostAndUsageComparisonsRequest_ComparisonTimePeriod = GetCostAndUsageComparisonsRequest.AddMember("ComparisonTimePeriod", DateInterval)
-
-	GetCostAndUsageComparisonsRequest_MetricForComparison = GetCostAndUsageComparisonsRequest.AddMember("MetricForComparison", _MetricName)
-
-	GetCostAndUsageComparisonsRequest_Filter = GetCostAndUsageComparisonsRequest.AddMember("Filter", Expression)
-
-	GetCostAndUsageComparisonsRequest_GroupBy = GetCostAndUsageComparisonsRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetCostAndUsageComparisonsRequest_MaxResults = GetCostAndUsageComparisonsRequest.AddMember("MaxResults", _CostAndUsageComparisonsMaxResults)
-
-	GetCostAndUsageComparisonsRequest_NextPageToken = GetCostAndUsageComparisonsRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageComparisonsResponse_CostAndUsageComparisons = GetCostAndUsageComparisonsResponse.AddMember("CostAndUsageComparisons", _CostAndUsageComparisons)
-
-	GetCostAndUsageComparisonsResponse_TotalCostAndUsage = GetCostAndUsageComparisonsResponse.AddMember("TotalCostAndUsage", _ComparisonMetrics)
-
-	GetCostAndUsageComparisonsResponse_NextPageToken = GetCostAndUsageComparisonsResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageRequest_TimePeriod = GetCostAndUsageRequest.AddMember("TimePeriod", DateInterval)
-
-	GetCostAndUsageRequest_Granularity = GetCostAndUsageRequest.AddMember("Granularity", Granularity)
-
-	GetCostAndUsageRequest_Filter = GetCostAndUsageRequest.AddMember("Filter", Expression)
-
-	GetCostAndUsageRequest_Metrics = GetCostAndUsageRequest.AddMember("Metrics", _MetricNames)
-
-	GetCostAndUsageRequest_GroupBy = GetCostAndUsageRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetCostAndUsageRequest_BillingViewArn = GetCostAndUsageRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostAndUsageRequest_NextPageToken = GetCostAndUsageRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageResponse_NextPageToken = GetCostAndUsageResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageResponse_GroupDefinitions = GetCostAndUsageResponse.AddMember("GroupDefinitions", _GroupDefinitions)
-
-	GetCostAndUsageResponse_ResultsByTime = GetCostAndUsageResponse.AddMember("ResultsByTime", _ResultsByTime)
-
-	GetCostAndUsageResponse_DimensionValueAttributes = GetCostAndUsageResponse.AddMember("DimensionValueAttributes", _DimensionValuesWithAttributesList)
-
-	GetCostAndUsageWithResourcesRequest_TimePeriod = GetCostAndUsageWithResourcesRequest.AddMember("TimePeriod", DateInterval)
-
-	GetCostAndUsageWithResourcesRequest_Granularity = GetCostAndUsageWithResourcesRequest.AddMember("Granularity", Granularity)
-
-	GetCostAndUsageWithResourcesRequest_Filter = GetCostAndUsageWithResourcesRequest.AddMember("Filter", Expression)
-
-	GetCostAndUsageWithResourcesRequest_Metrics = GetCostAndUsageWithResourcesRequest.AddMember("Metrics", _MetricNames)
-
-	GetCostAndUsageWithResourcesRequest_GroupBy = GetCostAndUsageWithResourcesRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetCostAndUsageWithResourcesRequest_BillingViewArn = GetCostAndUsageWithResourcesRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostAndUsageWithResourcesRequest_NextPageToken = GetCostAndUsageWithResourcesRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageWithResourcesResponse_NextPageToken = GetCostAndUsageWithResourcesResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostAndUsageWithResourcesResponse_GroupDefinitions = GetCostAndUsageWithResourcesResponse.AddMember("GroupDefinitions", _GroupDefinitions)
-
-	GetCostAndUsageWithResourcesResponse_ResultsByTime = GetCostAndUsageWithResourcesResponse.AddMember("ResultsByTime", _ResultsByTime)
-
-	GetCostAndUsageWithResourcesResponse_DimensionValueAttributes = GetCostAndUsageWithResourcesResponse.AddMember("DimensionValueAttributes", _DimensionValuesWithAttributesList)
-
-	GetCostCategoriesRequest_SearchString = GetCostCategoriesRequest.AddMember("SearchString", _SearchString)
-
-	GetCostCategoriesRequest_TimePeriod = GetCostCategoriesRequest.AddMember("TimePeriod", DateInterval)
-
-	GetCostCategoriesRequest_CostCategoryName = GetCostCategoriesRequest.AddMember("CostCategoryName", _CostCategoryName)
-
-	GetCostCategoriesRequest_Filter = GetCostCategoriesRequest.AddMember("Filter", Expression)
-
-	GetCostCategoriesRequest_SortBy = GetCostCategoriesRequest.AddMember("SortBy", _SortDefinitions)
-
-	GetCostCategoriesRequest_BillingViewArn = GetCostCategoriesRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostCategoriesRequest_MaxResults = GetCostCategoriesRequest.AddMember("MaxResults", _MaxResults)
-
-	GetCostCategoriesRequest_NextPageToken = GetCostCategoriesRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostCategoriesResponse_NextPageToken = GetCostCategoriesResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostCategoriesResponse_CostCategoryNames = GetCostCategoriesResponse.AddMember("CostCategoryNames", _CostCategoryNamesList)
-
-	GetCostCategoriesResponse_CostCategoryValues = GetCostCategoriesResponse.AddMember("CostCategoryValues", _CostCategoryValuesList)
-
-	GetCostCategoriesResponse_ReturnSize = GetCostCategoriesResponse.AddMember("ReturnSize", _PageSize)
-
-	GetCostCategoriesResponse_TotalSize = GetCostCategoriesResponse.AddMember("TotalSize", _PageSize)
-
-	GetCostComparisonDriversRequest_BillingViewArn = GetCostComparisonDriversRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostComparisonDriversRequest_BaselineTimePeriod = GetCostComparisonDriversRequest.AddMember("BaselineTimePeriod", DateInterval)
-
-	GetCostComparisonDriversRequest_ComparisonTimePeriod = GetCostComparisonDriversRequest.AddMember("ComparisonTimePeriod", DateInterval)
-
-	GetCostComparisonDriversRequest_MetricForComparison = GetCostComparisonDriversRequest.AddMember("MetricForComparison", _MetricName)
-
-	GetCostComparisonDriversRequest_Filter = GetCostComparisonDriversRequest.AddMember("Filter", Expression)
-
-	GetCostComparisonDriversRequest_GroupBy = GetCostComparisonDriversRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetCostComparisonDriversRequest_MaxResults = GetCostComparisonDriversRequest.AddMember("MaxResults", _CostComparisonDriversMaxResults)
-
-	GetCostComparisonDriversRequest_NextPageToken = GetCostComparisonDriversRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostComparisonDriversResponse_CostComparisonDrivers = GetCostComparisonDriversResponse.AddMember("CostComparisonDrivers", _CostComparisonDrivers)
-
-	GetCostComparisonDriversResponse_NextPageToken = GetCostComparisonDriversResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetCostForecastRequest_TimePeriod = GetCostForecastRequest.AddMember("TimePeriod", DateInterval)
-
-	GetCostForecastRequest_Metric = GetCostForecastRequest.AddMember("Metric", Metric)
-
-	GetCostForecastRequest_Granularity = GetCostForecastRequest.AddMember("Granularity", Granularity)
-
-	GetCostForecastRequest_Filter = GetCostForecastRequest.AddMember("Filter", Expression)
-
-	GetCostForecastRequest_BillingViewArn = GetCostForecastRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetCostForecastRequest_PredictionIntervalLevel = GetCostForecastRequest.AddMember("PredictionIntervalLevel", _PredictionIntervalLevel)
-
-	GetCostForecastResponse_Total = GetCostForecastResponse.AddMember("Total", MetricValue)
-
-	GetCostForecastResponse_ForecastResultsByTime = GetCostForecastResponse.AddMember("ForecastResultsByTime", _ForecastResultsByTime)
-
-	GetDimensionValuesRequest_SearchString = GetDimensionValuesRequest.AddMember("SearchString", _SearchString)
-
-	GetDimensionValuesRequest_TimePeriod = GetDimensionValuesRequest.AddMember("TimePeriod", DateInterval)
-
-	GetDimensionValuesRequest_Dimension = GetDimensionValuesRequest.AddMember("Dimension", Dimension)
-
-	GetDimensionValuesRequest_Context = GetDimensionValuesRequest.AddMember("Context", Context)
-
-	GetDimensionValuesRequest_Filter = GetDimensionValuesRequest.AddMember("Filter", Expression)
-
-	GetDimensionValuesRequest_SortBy = GetDimensionValuesRequest.AddMember("SortBy", _SortDefinitions)
-
-	GetDimensionValuesRequest_BillingViewArn = GetDimensionValuesRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetDimensionValuesRequest_MaxResults = GetDimensionValuesRequest.AddMember("MaxResults", _MaxResults)
-
-	GetDimensionValuesRequest_NextPageToken = GetDimensionValuesRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetDimensionValuesResponse_DimensionValues = GetDimensionValuesResponse.AddMember("DimensionValues", _DimensionValuesWithAttributesList)
-
-	GetDimensionValuesResponse_ReturnSize = GetDimensionValuesResponse.AddMember("ReturnSize", _PageSize)
-
-	GetDimensionValuesResponse_TotalSize = GetDimensionValuesResponse.AddMember("TotalSize", _PageSize)
-
-	GetDimensionValuesResponse_NextPageToken = GetDimensionValuesResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationCoverageRequest_TimePeriod = GetReservationCoverageRequest.AddMember("TimePeriod", DateInterval)
-
-	GetReservationCoverageRequest_GroupBy = GetReservationCoverageRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetReservationCoverageRequest_Granularity = GetReservationCoverageRequest.AddMember("Granularity", Granularity)
-
-	GetReservationCoverageRequest_Filter = GetReservationCoverageRequest.AddMember("Filter", Expression)
-
-	GetReservationCoverageRequest_Metrics = GetReservationCoverageRequest.AddMember("Metrics", _MetricNames)
-
-	GetReservationCoverageRequest_NextPageToken = GetReservationCoverageRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationCoverageRequest_SortBy = GetReservationCoverageRequest.AddMember("SortBy", SortDefinition)
-
-	GetReservationCoverageRequest_MaxResults = GetReservationCoverageRequest.AddMember("MaxResults", _MaxResults)
-
-	GetReservationCoverageResponse_CoveragesByTime = GetReservationCoverageResponse.AddMember("CoveragesByTime", _CoveragesByTime)
-
-	GetReservationCoverageResponse_Total = GetReservationCoverageResponse.AddMember("Total", Coverage)
-
-	GetReservationCoverageResponse_NextPageToken = GetReservationCoverageResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationPurchaseRecommendationRequest_AccountId = GetReservationPurchaseRecommendationRequest.AddMember("AccountId", _GenericString)
-
-	GetReservationPurchaseRecommendationRequest_Service = GetReservationPurchaseRecommendationRequest.AddMember("Service", _GenericString)
-
-	GetReservationPurchaseRecommendationRequest_Filter = GetReservationPurchaseRecommendationRequest.AddMember("Filter", Expression)
-
-	GetReservationPurchaseRecommendationRequest_AccountScope = GetReservationPurchaseRecommendationRequest.AddMember("AccountScope", AccountScope)
-
-	GetReservationPurchaseRecommendationRequest_LookbackPeriodInDays = GetReservationPurchaseRecommendationRequest.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	GetReservationPurchaseRecommendationRequest_TermInYears = GetReservationPurchaseRecommendationRequest.AddMember("TermInYears", TermInYears)
-
-	GetReservationPurchaseRecommendationRequest_PaymentOption = GetReservationPurchaseRecommendationRequest.AddMember("PaymentOption", PaymentOption)
-
-	GetReservationPurchaseRecommendationRequest_ServiceSpecification = GetReservationPurchaseRecommendationRequest.AddMember("ServiceSpecification", ServiceSpecification)
-
-	GetReservationPurchaseRecommendationRequest_PageSize = GetReservationPurchaseRecommendationRequest.AddMember("PageSize", _RecommendationsPageSize)
-
-	GetReservationPurchaseRecommendationRequest_NextPageToken = GetReservationPurchaseRecommendationRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationPurchaseRecommendationResponse_Metadata = GetReservationPurchaseRecommendationResponse.AddMember("Metadata", ReservationPurchaseRecommendationMetadata)
-
-	GetReservationPurchaseRecommendationResponse_Recommendations = GetReservationPurchaseRecommendationResponse.AddMember("Recommendations", _ReservationPurchaseRecommendations)
-
-	GetReservationPurchaseRecommendationResponse_NextPageToken = GetReservationPurchaseRecommendationResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationUtilizationRequest_TimePeriod = GetReservationUtilizationRequest.AddMember("TimePeriod", DateInterval)
-
-	GetReservationUtilizationRequest_GroupBy = GetReservationUtilizationRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetReservationUtilizationRequest_Granularity = GetReservationUtilizationRequest.AddMember("Granularity", Granularity)
-
-	GetReservationUtilizationRequest_Filter = GetReservationUtilizationRequest.AddMember("Filter", Expression)
-
-	GetReservationUtilizationRequest_SortBy = GetReservationUtilizationRequest.AddMember("SortBy", SortDefinition)
-
-	GetReservationUtilizationRequest_NextPageToken = GetReservationUtilizationRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetReservationUtilizationRequest_MaxResults = GetReservationUtilizationRequest.AddMember("MaxResults", _MaxResults)
-
-	GetReservationUtilizationResponse_UtilizationsByTime = GetReservationUtilizationResponse.AddMember("UtilizationsByTime", _UtilizationsByTime)
-
-	GetReservationUtilizationResponse_Total = GetReservationUtilizationResponse.AddMember("Total", ReservationAggregates)
-
-	GetReservationUtilizationResponse_NextPageToken = GetReservationUtilizationResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetRightsizingRecommendationRequest_Filter = GetRightsizingRecommendationRequest.AddMember("Filter", Expression)
-
-	GetRightsizingRecommendationRequest_Configuration = GetRightsizingRecommendationRequest.AddMember("Configuration", RightsizingRecommendationConfiguration)
-
-	GetRightsizingRecommendationRequest_Service = GetRightsizingRecommendationRequest.AddMember("Service", _GenericString)
-
-	GetRightsizingRecommendationRequest_PageSize = GetRightsizingRecommendationRequest.AddMember("PageSize", _RecommendationsPageSize)
-
-	GetRightsizingRecommendationRequest_NextPageToken = GetRightsizingRecommendationRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetRightsizingRecommendationResponse_Metadata = GetRightsizingRecommendationResponse.AddMember("Metadata", RightsizingRecommendationMetadata)
-
-	GetRightsizingRecommendationResponse_Summary = GetRightsizingRecommendationResponse.AddMember("Summary", RightsizingRecommendationSummary)
-
-	GetRightsizingRecommendationResponse_RightsizingRecommendations = GetRightsizingRecommendationResponse.AddMember("RightsizingRecommendations", _RightsizingRecommendationList)
-
-	GetRightsizingRecommendationResponse_NextPageToken = GetRightsizingRecommendationResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetRightsizingRecommendationResponse_Configuration = GetRightsizingRecommendationResponse.AddMember("Configuration", RightsizingRecommendationConfiguration)
-
-	GetSavingsPlanPurchaseRecommendationDetailsRequest_RecommendationDetailId = GetSavingsPlanPurchaseRecommendationDetailsRequest.AddMember("RecommendationDetailId", _RecommendationDetailId)
-
-	GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailId = GetSavingsPlanPurchaseRecommendationDetailsResponse.AddMember("RecommendationDetailId", _RecommendationDetailId)
-
-	GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailData = GetSavingsPlanPurchaseRecommendationDetailsResponse.AddMember("RecommendationDetailData", RecommendationDetailData)
-
-	GetSavingsPlansCoverageRequest_TimePeriod = GetSavingsPlansCoverageRequest.AddMember("TimePeriod", DateInterval)
-
-	GetSavingsPlansCoverageRequest_GroupBy = GetSavingsPlansCoverageRequest.AddMember("GroupBy", _GroupDefinitions)
-
-	GetSavingsPlansCoverageRequest_Granularity = GetSavingsPlansCoverageRequest.AddMember("Granularity", Granularity)
-
-	GetSavingsPlansCoverageRequest_Filter = GetSavingsPlansCoverageRequest.AddMember("Filter", Expression)
-
-	GetSavingsPlansCoverageRequest_Metrics = GetSavingsPlansCoverageRequest.AddMember("Metrics", _MetricNames)
-
-	GetSavingsPlansCoverageRequest_NextToken = GetSavingsPlansCoverageRequest.AddMember("NextToken", _NextPageToken)
-
-	GetSavingsPlansCoverageRequest_MaxResults = GetSavingsPlansCoverageRequest.AddMember("MaxResults", _MaxResults)
-
-	GetSavingsPlansCoverageRequest_SortBy = GetSavingsPlansCoverageRequest.AddMember("SortBy", SortDefinition)
-
-	GetSavingsPlansCoverageResponse_SavingsPlansCoverages = GetSavingsPlansCoverageResponse.AddMember("SavingsPlansCoverages", _SavingsPlansCoverages)
-
-	GetSavingsPlansCoverageResponse_NextToken = GetSavingsPlansCoverageResponse.AddMember("NextToken", _NextPageToken)
-
-	GetSavingsPlansPurchaseRecommendationRequest_SavingsPlansType = GetSavingsPlansPurchaseRecommendationRequest.AddMember("SavingsPlansType", SupportedSavingsPlansType)
-
-	GetSavingsPlansPurchaseRecommendationRequest_TermInYears = GetSavingsPlansPurchaseRecommendationRequest.AddMember("TermInYears", TermInYears)
-
-	GetSavingsPlansPurchaseRecommendationRequest_PaymentOption = GetSavingsPlansPurchaseRecommendationRequest.AddMember("PaymentOption", PaymentOption)
-
-	GetSavingsPlansPurchaseRecommendationRequest_AccountScope = GetSavingsPlansPurchaseRecommendationRequest.AddMember("AccountScope", AccountScope)
-
-	GetSavingsPlansPurchaseRecommendationRequest_NextPageToken = GetSavingsPlansPurchaseRecommendationRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetSavingsPlansPurchaseRecommendationRequest_PageSize = GetSavingsPlansPurchaseRecommendationRequest.AddMember("PageSize", _RecommendationsPageSize)
-
-	GetSavingsPlansPurchaseRecommendationRequest_LookbackPeriodInDays = GetSavingsPlansPurchaseRecommendationRequest.AddMember("LookbackPeriodInDays", LookbackPeriodInDays)
-
-	GetSavingsPlansPurchaseRecommendationRequest_Filter = GetSavingsPlansPurchaseRecommendationRequest.AddMember("Filter", Expression)
-
-	GetSavingsPlansPurchaseRecommendationResponse_Metadata = GetSavingsPlansPurchaseRecommendationResponse.AddMember("Metadata", SavingsPlansPurchaseRecommendationMetadata)
-
-	GetSavingsPlansPurchaseRecommendationResponse_SavingsPlansPurchaseRecommendation = GetSavingsPlansPurchaseRecommendationResponse.AddMember("SavingsPlansPurchaseRecommendation", SavingsPlansPurchaseRecommendation)
-
-	GetSavingsPlansPurchaseRecommendationResponse_NextPageToken = GetSavingsPlansPurchaseRecommendationResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetSavingsPlansUtilizationDetailsRequest_TimePeriod = GetSavingsPlansUtilizationDetailsRequest.AddMember("TimePeriod", DateInterval)
-
-	GetSavingsPlansUtilizationDetailsRequest_Filter = GetSavingsPlansUtilizationDetailsRequest.AddMember("Filter", Expression)
-
-	GetSavingsPlansUtilizationDetailsRequest_DataType = GetSavingsPlansUtilizationDetailsRequest.AddMember("DataType", _SavingsPlansDataTypes)
-
-	GetSavingsPlansUtilizationDetailsRequest_NextToken = GetSavingsPlansUtilizationDetailsRequest.AddMember("NextToken", _NextPageToken)
-
-	GetSavingsPlansUtilizationDetailsRequest_MaxResults = GetSavingsPlansUtilizationDetailsRequest.AddMember("MaxResults", _MaxResults)
-
-	GetSavingsPlansUtilizationDetailsRequest_SortBy = GetSavingsPlansUtilizationDetailsRequest.AddMember("SortBy", SortDefinition)
-
-	GetSavingsPlansUtilizationDetailsResponse_SavingsPlansUtilizationDetails = GetSavingsPlansUtilizationDetailsResponse.AddMember("SavingsPlansUtilizationDetails", _SavingsPlansUtilizationDetails)
-
-	GetSavingsPlansUtilizationDetailsResponse_Total = GetSavingsPlansUtilizationDetailsResponse.AddMember("Total", SavingsPlansUtilizationAggregates)
-
-	GetSavingsPlansUtilizationDetailsResponse_TimePeriod = GetSavingsPlansUtilizationDetailsResponse.AddMember("TimePeriod", DateInterval)
-
-	GetSavingsPlansUtilizationDetailsResponse_NextToken = GetSavingsPlansUtilizationDetailsResponse.AddMember("NextToken", _NextPageToken)
-
-	GetSavingsPlansUtilizationRequest_TimePeriod = GetSavingsPlansUtilizationRequest.AddMember("TimePeriod", DateInterval)
-
-	GetSavingsPlansUtilizationRequest_Granularity = GetSavingsPlansUtilizationRequest.AddMember("Granularity", Granularity)
-
-	GetSavingsPlansUtilizationRequest_Filter = GetSavingsPlansUtilizationRequest.AddMember("Filter", Expression)
-
-	GetSavingsPlansUtilizationRequest_SortBy = GetSavingsPlansUtilizationRequest.AddMember("SortBy", SortDefinition)
-
-	GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime = GetSavingsPlansUtilizationResponse.AddMember("SavingsPlansUtilizationsByTime", _SavingsPlansUtilizationsByTime)
-
-	GetSavingsPlansUtilizationResponse_Total = GetSavingsPlansUtilizationResponse.AddMember("Total", SavingsPlansUtilizationAggregates)
-
-	GetTagsRequest_SearchString = GetTagsRequest.AddMember("SearchString", _SearchString)
-
-	GetTagsRequest_TimePeriod = GetTagsRequest.AddMember("TimePeriod", DateInterval)
-
-	GetTagsRequest_TagKey = GetTagsRequest.AddMember("TagKey", _TagKey)
-
-	GetTagsRequest_Filter = GetTagsRequest.AddMember("Filter", Expression)
-
-	GetTagsRequest_SortBy = GetTagsRequest.AddMember("SortBy", _SortDefinitions)
-
-	GetTagsRequest_BillingViewArn = GetTagsRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetTagsRequest_MaxResults = GetTagsRequest.AddMember("MaxResults", _MaxResults)
-
-	GetTagsRequest_NextPageToken = GetTagsRequest.AddMember("NextPageToken", _NextPageToken)
-
-	GetTagsResponse_NextPageToken = GetTagsResponse.AddMember("NextPageToken", _NextPageToken)
-
-	GetTagsResponse_Tags = GetTagsResponse.AddMember("Tags", _TagList)
-
-	GetTagsResponse_ReturnSize = GetTagsResponse.AddMember("ReturnSize", _PageSize)
-
-	GetTagsResponse_TotalSize = GetTagsResponse.AddMember("TotalSize", _PageSize)
-
-	GetUsageForecastRequest_TimePeriod = GetUsageForecastRequest.AddMember("TimePeriod", DateInterval)
-
-	GetUsageForecastRequest_Metric = GetUsageForecastRequest.AddMember("Metric", Metric)
-
-	GetUsageForecastRequest_Granularity = GetUsageForecastRequest.AddMember("Granularity", Granularity)
-
-	GetUsageForecastRequest_Filter = GetUsageForecastRequest.AddMember("Filter", Expression)
-
-	GetUsageForecastRequest_BillingViewArn = GetUsageForecastRequest.AddMember("BillingViewArn", _BillingViewArn)
-
-	GetUsageForecastRequest_PredictionIntervalLevel = GetUsageForecastRequest.AddMember("PredictionIntervalLevel", _PredictionIntervalLevel)
-
-	GetUsageForecastResponse_Total = GetUsageForecastResponse.AddMember("Total", MetricValue)
-
-	GetUsageForecastResponse_ForecastResultsByTime = GetUsageForecastResponse.AddMember("ForecastResultsByTime", _ForecastResultsByTime)
-
-	ListCommitmentPurchaseAnalysesRequest_AnalysisStatus = ListCommitmentPurchaseAnalysesRequest.AddMember("AnalysisStatus", AnalysisStatus)
-
-	ListCommitmentPurchaseAnalysesRequest_NextPageToken = ListCommitmentPurchaseAnalysesRequest.AddMember("NextPageToken", _NextPageToken)
-
-	ListCommitmentPurchaseAnalysesRequest_PageSize = ListCommitmentPurchaseAnalysesRequest.AddMember("PageSize", _AnalysesPageSize)
-
-	ListCommitmentPurchaseAnalysesRequest_AnalysisIds = ListCommitmentPurchaseAnalysesRequest.AddMember("AnalysisIds", _AnalysisIds)
-
-	ListCommitmentPurchaseAnalysesResponse_AnalysisSummaryList = ListCommitmentPurchaseAnalysesResponse.AddMember("AnalysisSummaryList", _AnalysisSummaryList)
-
-	ListCommitmentPurchaseAnalysesResponse_NextPageToken = ListCommitmentPurchaseAnalysesResponse.AddMember("NextPageToken", _NextPageToken)
-
-	ListCostAllocationTagBackfillHistoryRequest_NextToken = ListCostAllocationTagBackfillHistoryRequest.AddMember("NextToken", _NextPageToken)
-
-	ListCostAllocationTagBackfillHistoryRequest_MaxResults = ListCostAllocationTagBackfillHistoryRequest.AddMember("MaxResults", _CostAllocationTagsMaxResults)
-
-	ListCostAllocationTagBackfillHistoryResponse_BackfillRequests = ListCostAllocationTagBackfillHistoryResponse.AddMember("BackfillRequests", _CostAllocationTagBackfillRequestList)
-
-	ListCostAllocationTagBackfillHistoryResponse_NextToken = ListCostAllocationTagBackfillHistoryResponse.AddMember("NextToken", _NextPageToken)
-
-	ListCostAllocationTagsRequest_Status = ListCostAllocationTagsRequest.AddMember("Status", CostAllocationTagStatus)
-
-	ListCostAllocationTagsRequest_TagKeys = ListCostAllocationTagsRequest.AddMember("TagKeys", _CostAllocationTagKeyList)
-
-	ListCostAllocationTagsRequest_Type = ListCostAllocationTagsRequest.AddMember("Type", CostAllocationTagType)
-
-	ListCostAllocationTagsRequest_NextToken = ListCostAllocationTagsRequest.AddMember("NextToken", _NextPageToken)
-
-	ListCostAllocationTagsRequest_MaxResults = ListCostAllocationTagsRequest.AddMember("MaxResults", _CostAllocationTagsMaxResults)
-
-	ListCostAllocationTagsResponse_CostAllocationTags = ListCostAllocationTagsResponse.AddMember("CostAllocationTags", _CostAllocationTagList)
-
-	ListCostAllocationTagsResponse_NextToken = ListCostAllocationTagsResponse.AddMember("NextToken", _NextPageToken)
-
-	ListCostCategoryDefinitionsRequest_EffectiveOn = ListCostCategoryDefinitionsRequest.AddMember("EffectiveOn", _ZonedDateTime)
-
-	ListCostCategoryDefinitionsRequest_NextToken = ListCostCategoryDefinitionsRequest.AddMember("NextToken", _NextPageToken)
-
-	ListCostCategoryDefinitionsRequest_MaxResults = ListCostCategoryDefinitionsRequest.AddMember("MaxResults", _CostCategoryMaxResults)
-
-	ListCostCategoryDefinitionsRequest_SupportedResourceTypes = ListCostCategoryDefinitionsRequest.AddMember("SupportedResourceTypes", _ResourceTypesFilterInput)
-
-	ListCostCategoryDefinitionsResponse_CostCategoryReferences = ListCostCategoryDefinitionsResponse.AddMember("CostCategoryReferences", _CostCategoryReferencesList)
-
-	ListCostCategoryDefinitionsResponse_NextToken = ListCostCategoryDefinitionsResponse.AddMember("NextToken", _NextPageToken)
-
-	ListCostCategoryResourceAssociationsRequest_CostCategoryArn = ListCostCategoryResourceAssociationsRequest.AddMember("CostCategoryArn", _Arn)
-
-	ListCostCategoryResourceAssociationsRequest_NextToken = ListCostCategoryResourceAssociationsRequest.AddMember("NextToken", _NextPageToken)
-
-	ListCostCategoryResourceAssociationsRequest_MaxResults = ListCostCategoryResourceAssociationsRequest.AddMember("MaxResults", _CostCategoryMaxResults)
-
-	ListCostCategoryResourceAssociationsResponse_CostCategoryResourceAssociations = ListCostCategoryResourceAssociationsResponse.AddMember("CostCategoryResourceAssociations", _CostCategoryResourceAssociations)
-
-	ListCostCategoryResourceAssociationsResponse_NextToken = ListCostCategoryResourceAssociationsResponse.AddMember("NextToken", _NextPageToken)
-
-	ListSavingsPlansPurchaseRecommendationGenerationRequest_GenerationStatus = ListSavingsPlansPurchaseRecommendationGenerationRequest.AddMember("GenerationStatus", GenerationStatus)
-
-	ListSavingsPlansPurchaseRecommendationGenerationRequest_RecommendationIds = ListSavingsPlansPurchaseRecommendationGenerationRequest.AddMember("RecommendationIds", _RecommendationIdList)
-
-	ListSavingsPlansPurchaseRecommendationGenerationRequest_PageSize = ListSavingsPlansPurchaseRecommendationGenerationRequest.AddMember("PageSize", _RecommendationsPageSize)
-
-	ListSavingsPlansPurchaseRecommendationGenerationRequest_NextPageToken = ListSavingsPlansPurchaseRecommendationGenerationRequest.AddMember("NextPageToken", _NextPageToken)
-
-	ListSavingsPlansPurchaseRecommendationGenerationResponse_GenerationSummaryList = ListSavingsPlansPurchaseRecommendationGenerationResponse.AddMember("GenerationSummaryList", _GenerationSummaryList)
-
-	ListSavingsPlansPurchaseRecommendationGenerationResponse_NextPageToken = ListSavingsPlansPurchaseRecommendationGenerationResponse.AddMember("NextPageToken", _NextPageToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn)
-
-	ListTagsForResourceResponse_ResourceTags = ListTagsForResourceResponse.AddMember("ResourceTags", _ResourceTagList)
-
-	ProvideAnomalyFeedbackRequest_AnomalyId = ProvideAnomalyFeedbackRequest.AddMember("AnomalyId", _GenericString)
-
-	ProvideAnomalyFeedbackRequest_Feedback = ProvideAnomalyFeedbackRequest.AddMember("Feedback", AnomalyFeedbackType)
-
-	ProvideAnomalyFeedbackResponse_AnomalyId = ProvideAnomalyFeedbackResponse.AddMember("AnomalyId", _GenericString)
-
-	StartCommitmentPurchaseAnalysisRequest_CommitmentPurchaseAnalysisConfiguration = StartCommitmentPurchaseAnalysisRequest.AddMember("CommitmentPurchaseAnalysisConfiguration", CommitmentPurchaseAnalysisConfiguration)
-
-	StartCommitmentPurchaseAnalysisResponse_AnalysisId = StartCommitmentPurchaseAnalysisResponse.AddMember("AnalysisId", _AnalysisId)
-
-	StartCommitmentPurchaseAnalysisResponse_AnalysisStartedTime = StartCommitmentPurchaseAnalysisResponse.AddMember("AnalysisStartedTime", _ZonedDateTime)
-
-	StartCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime = StartCommitmentPurchaseAnalysisResponse.AddMember("EstimatedCompletionTime", _ZonedDateTime)
-
-	StartCostAllocationTagBackfillRequest_BackfillFrom = StartCostAllocationTagBackfillRequest.AddMember("BackfillFrom", _ZonedDateTime)
-
-	StartCostAllocationTagBackfillResponse_BackfillRequest = StartCostAllocationTagBackfillResponse.AddMember("BackfillRequest", CostAllocationTagBackfillRequest)
-
-	StartSavingsPlansPurchaseRecommendationGenerationResponse_RecommendationId = StartSavingsPlansPurchaseRecommendationGenerationResponse.AddMember("RecommendationId", _RecommendationId)
-
-	StartSavingsPlansPurchaseRecommendationGenerationResponse_GenerationStartedTime = StartSavingsPlansPurchaseRecommendationGenerationResponse.AddMember("GenerationStartedTime", _ZonedDateTime)
-
-	StartSavingsPlansPurchaseRecommendationGenerationResponse_EstimatedCompletionTime = StartSavingsPlansPurchaseRecommendationGenerationResponse.AddMember("EstimatedCompletionTime", _ZonedDateTime)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	TagResourceRequest_ResourceTags = TagResourceRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn)
-
-	UntagResourceRequest_ResourceTagKeys = UntagResourceRequest.AddMember("ResourceTagKeys", _ResourceTagKeyList)
-
-	UpdateAnomalyMonitorRequest_MonitorArn = UpdateAnomalyMonitorRequest.AddMember("MonitorArn", _GenericString)
-
-	UpdateAnomalyMonitorRequest_MonitorName = UpdateAnomalyMonitorRequest.AddMember("MonitorName", _GenericString)
-
-	UpdateAnomalyMonitorResponse_MonitorArn = UpdateAnomalyMonitorResponse.AddMember("MonitorArn", _GenericString)
-
-	UpdateAnomalySubscriptionRequest_SubscriptionArn = UpdateAnomalySubscriptionRequest.AddMember("SubscriptionArn", _GenericString)
-
-	UpdateAnomalySubscriptionRequest_Threshold = UpdateAnomalySubscriptionRequest.AddMember("Threshold", _NullableNonNegativeDouble)
-
-	UpdateAnomalySubscriptionRequest_Frequency = UpdateAnomalySubscriptionRequest.AddMember("Frequency", AnomalySubscriptionFrequency)
-
-	UpdateAnomalySubscriptionRequest_MonitorArnList = UpdateAnomalySubscriptionRequest.AddMember("MonitorArnList", _MonitorArnList)
-
-	UpdateAnomalySubscriptionRequest_Subscribers = UpdateAnomalySubscriptionRequest.AddMember("Subscribers", _Subscribers)
-
-	UpdateAnomalySubscriptionRequest_SubscriptionName = UpdateAnomalySubscriptionRequest.AddMember("SubscriptionName", _GenericString)
-
-	UpdateAnomalySubscriptionRequest_ThresholdExpression = UpdateAnomalySubscriptionRequest.AddMember("ThresholdExpression", Expression)
-
-	UpdateAnomalySubscriptionResponse_SubscriptionArn = UpdateAnomalySubscriptionResponse.AddMember("SubscriptionArn", _GenericString)
-
-	UpdateCostAllocationTagsStatusRequest_CostAllocationTagsStatus = UpdateCostAllocationTagsStatusRequest.AddMember("CostAllocationTagsStatus", _CostAllocationTagStatusList)
-
-	UpdateCostAllocationTagsStatusResponse_Errors = UpdateCostAllocationTagsStatusResponse.AddMember("Errors", _UpdateCostAllocationTagsStatusErrors)
-
-	UpdateCostCategoryDefinitionRequest_CostCategoryArn = UpdateCostCategoryDefinitionRequest.AddMember("CostCategoryArn", _Arn)
-
-	UpdateCostCategoryDefinitionRequest_EffectiveStart = UpdateCostCategoryDefinitionRequest.AddMember("EffectiveStart", _ZonedDateTime)
-
-	UpdateCostCategoryDefinitionRequest_RuleVersion = UpdateCostCategoryDefinitionRequest.AddMember("RuleVersion", CostCategoryRuleVersion)
-
-	UpdateCostCategoryDefinitionRequest_Rules = UpdateCostCategoryDefinitionRequest.AddMember("Rules", _CostCategoryRulesList)
-
-	UpdateCostCategoryDefinitionRequest_DefaultValue = UpdateCostCategoryDefinitionRequest.AddMember("DefaultValue", _CostCategoryValue)
-
-	UpdateCostCategoryDefinitionRequest_SplitChargeRules = UpdateCostCategoryDefinitionRequest.AddMember("SplitChargeRules", _CostCategorySplitChargeRulesList)
-
-	UpdateCostCategoryDefinitionResponse_CostCategoryArn = UpdateCostCategoryDefinitionResponse.AddMember("CostCategoryArn", _Arn)
-
-	UpdateCostCategoryDefinitionResponse_EffectiveStart = UpdateCostCategoryDefinitionResponse.AddMember("EffectiveStart", _ZonedDateTime)
-
+const ns = "com.amazonaws.costexplorer"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eSVCq,
+	eiiVs,
+	e6N4l,
+	eEXTf,
+	eDJZB,
+	eTEkM,
+	ef5MW,
+	eIY06,
+	evhtr,
+	eRG4t,
+	eIfvB,
+	ej3LA,
+	e1KCk,
+	enQQJ,
+	exJJz,
+	e2Acb,
+	eGXGT,
+	esyHV,
+	eP1o3,
+	eKRzY,
+	eI2XZ,
+	eKvMt,
+	eDbQA,
+	evLrN,
+	eUbTu,
+	ejGdt,
+	eTITO,
+	enXju,
+	eXuvX,
+	e93Ub,
+	esl3G,
+	eSYcM,
+	evFtb,
+	elK8c,
+	ex8gZ,
+	ezBqM,
+	eM9Sf,
+	ezYmQ,
+	ecxMf,
+	eY6Wx,
+	ejwxQ,
+	eTF9d,
+	edZFM,
+	eb9bm,
+	eO50q,
+	eDDi1,
+	e6ooc,
+	e8Vus,
+	eB6R6,
+	eMev1, ebSUO, eJAOb,
+	eJkAP,
+	eTClj,
+	eRP67,
+	ec2Di, eVdbS,
+	eQyTu,
+	eow9N, eh1ZW,
+	eWP3H, eiIEB,
+	eFaaK, eYrDp, ehMpx, eNfiR,
+	eigxQ, ekqvw, ezEj1, eitQt, eWbZG, eEZgD, ezrFx, eIaBk,
+	eDPV0, eeebT,
+	eFhLE, en9fk, eJoQD, eAZ9J,
+	efMhu, eY5Zx,
+	e62k8, e6Egi, ezipn, eWbHH, eGIWG, e8llj, ezqxn, eK4eX, eqe9L, eFPqy,
+	e8Vv2, elDGk, efqi0,
+	e9mEl, efFnl, eFFsC, e8LMH,
+	eUv5w, eq78a, es6KU, eaHF5, eOgDD, emSOg, eV9gx, eII4Q, ehwNM, eAm2O,
+	ewEyw, etBHz,
+	eHRKS, eESbR, e4odY,
+	ewYkm, ecDX1, eyEcV, e3ARP, e8MaG, ez4YW, e5B1G, eWdjM, emg1L,
+	eyuWY, envCy, ejR4R, eB6ek,
+	ej6KJ, epZLd,
+	enEpS, er0Be, eCjtW,
+	eum0f, eMNGG, eN8p9,
+	ec9eP,
+	eOwgy, e33l8, eIOXc,
+	eeGAF,
+	ee00n,
+	eeWik, eDrl1,
+	ej1x7, e4VyG,
+	eyscH,
+	eQhus, eVONW,
+	e2vRt, erwQV,
+	eD5Zx, ecjve, ejDx4,
+	ee3q2, eddDm, ebPga, e68vm, eD3lI,
+	eMFtB, ebd3S, eqiRY, ersVz,
+	esqHS, ejkgq, exxgK, eO7DM, ejLjk, ezNlH,
+	eQ19d, ecOgH, edfrJ, e2uzB, eFXCP, ekqPS,
+	ebsTC, eqYkh,
+	eL7nK, eWjZR, eRdmh, elY9B,
+	eq9GQ, eRnkB,
+	evK4O, eFSJ5,
+	eYEYh,
+	es2E2, ejBuI, en7IE,
+	eGbst, eGSWD, eZnyT,
+	e7j8U, eZNeU,
+	eOzr6, egeEu, e0YOQ,
+	ezTr9, etEFh, edFht,
+	euSHr, ezTGv,
+	eNeLQ,
+	ed4pB, eHHbG, eXNm6, e68gb, e6fm2, eZHC3, eF9IQ, esptF, eui8J, e7Dau,
+	eL9tm, e3q1k, eTQKL,
+	eBycI, eQi9z, etVzv,
+	eaJoT,
+	e0dOL,
+	eeun8, eEYVm,
+	etK4U, ejRk3, e83qk,
+	eJyAq, e5ya0,
+	eMrrM, ezEvy, e9K34, eMVMK, enesb, etQU3, eEHx8, e3Nqv, eSjBj, ejT7u,
+	e6Pqd, egKcg,
+	elKml, ef9Ke, engUL, eLRNg,
+	epkzl, e1Y6G,
+	eMlXJ, ehsjb, eUEz3, eCaFN, ejv2s,
+	eBGiT, eNU34,
+	e5Fbh, e8HEG, eA3w5,
+	eOfJB, eeswy,
+	efwdl, ePS0v, eeltQ, eaXzt,
+	e6qHC, etkt1, ekmcT, eukKr, eDOy4,
+	e3dIu, eDS5V, ebIS7,
+	eguCd, eYOnQ,
+	e1EX8, ecZL2,
+	em741, e55sH,
+	erp6N, ehR5W,
+	eqJYs, eCT9y,
+	eOnja, e8fXK, e93ra,
+	ehHTK, e5RPD,
+	eWN2d,
+	ewCWJ, emp5M, exra8, eOLqi,
+	eXrP6, eYPZN,
+	eWP2a, e8nXI, eOeoh, eirKs,
+	ee4Yt, eBhqb,
+	eKmBM,
+	eyJpp, eLUIn, e8VDb, ep7RR,
+	e1Lh8, e4F0V,
+	emeGh, epMbB, eyl2r, eUaWE,
+	eowRh, eVteL, e7AeA, eh8Ew,
+	ecKba, eVnnj,
+	eY6oM, eYLn6, e6Ofq, ePd4t, e2ml3,
+	eTPC8,
+	epLrN, eXVBh, eA2BD, eG3NI, eojeZ,
+	ehUA9,
+	eAldc, ezXKt,
+	eJpYm, edd8c, e1fXi, ec5hG, eRnOf, e6bm3, ev37v, e19wl, eYsYA, edl45, e0qWc, eP316,
+	eahcX, ecoP7,
+	ewrGb, ebvi9, ekvQZ,
+	eDAGq, etby6, eQKbs, e37TU, eDd2J, e0Pl3, eauOX, e4Vpx, ex5mv, eWfQv, e6CPZ, eY6Gu, en9Rl, eSVeV, ep6PD, eQcKF, eCKDm, eVzzA, eaMIz, exAjl, esJ3d, eL2mc, ehPKd, eZ5nu, ezKMJ, eHPel, eF5z6, e89OF, ef2bh, e4J37, eEnAu, ez8oM, elOgW, eBPeE, eHL13, eaiba, ecqJw, eRzqU, edNqw, eh2Ii,
+	ew34p,
+	ewZfm, eYwlI, emWbD, eBm4u,
+	e46yN, ecbVj, eyC6C,
+	ePsWu, emvOB,
+	e8tRx, e5Qe5, e4fkq, eZgQr, ePHbj,
+	eh7OS, ewCs6, e0mvb,
+	elAOi, eS6eo, eGPYC, erqhf, eUswA,
+	eT5xo, eblEm, eBbeO, eBoZy, eH0Hi, e6b9r, e47ZJ, eXFFl, e4row,
+	eLa9e, elP8z, ehZyE, ef716, evLEA, eXaGu, eJaTn, e2iN0, eIYPN, eX0EQ,
+	e5t0Q, eYLco, eqGQV, ec8pv, e5koq, ezUF8, etbzk,
+	eiqnm, edsgQ,
+	emK57, e5f2Y, eJBdR, eVPKu, eNj4q, edLaJ, eVbgm,
+	erxvQ,
+	eqfQd, eRetv, eP5rG, eOm1l, eC0S6, ePFtW,
+	euPT3,
+	ec81V, e6Yrb, e2Yyw, eSyu5, ebiXB, eFzrs,
+	et5Cm,
+	eG1QZ, er9Ye, eLHzI, eblJy, eTOpf, eaix9, e64nL, eKXxo,
+	ejoxt, ePClt,
+	eV4UB, eVHx6, egyGp, ezgLB, eqSpp, eqzaw, eNF3y, e9vtI, esxWt, ekYmF, ewQKU, eJErP, eDnGp, ehdpL, erywE, e0yXL, eQDrT,
+	eMz0d, ehV49,
+	eKyQt, eAyUy, e6y4L, etwzl, eLYX8,
+	ew3TV, e3F8k,
+	emxp5, edIk1,
+	e5aQU, eGvwE, eay7Y, eULBw,
+	eCcye, ebA3p, elt6C, eWVzx, ejRAY, eKSrL,
+	ehGDx, eJnEM,
+	eTcBp,
+	e5M8p,
+	eygrQ,
+	eLQh6,
+	eqpO1, eMgmw, eyghQ, ewcKr,
+	eNoon, elvku, eCy0d,
+	eb71F, ewAJ9, eADfG,
+	eb5R1,
+	eLw2t, eH9Wq,
+	eouwe, eqM9l, eltlt, eHVyy, ec32I,
+	eAnFy, eyUGr,
+	eGQPZ, eNzAk, e76Se, e8eYF, e7ySh, e2SnS,
+	eyt2W, eQkYZ, eakaJ, eG9Ab, ew2K3, ejTkf, e4lQb,
+	e5b4x, eWWNk,
+	easQ8,
+	eOIaN, eIokG,
+	eeC8n, eSrIW,
+	edy3Y, eTaJg, e46Cz, eHvWT,
+	eiPEs, enk9B, egzs8, e302z, eFwVH, etvCT, edW6p, emiEY, eO1t0,
+	evdOE, e5J43,
+	eXYwW,
+	eP54v, ejpdZ, eE6Qc, eTYmz, eDTAT, eEZVC,
+	e2AH4, eYOpy, eI5uq, eSvjK, ej7ga, esbSu, ejiaS, e9ozT, eLsKh, eQwdZ, esfFO, eVvo1, eWnay, eX3aT,
+	ezpMN,
+	etfSC,
+	e7bd4, ePSNL,
+	ePvNS, ex9Y7, eUUJH,
+	ebG5e, eGrRS,
+	ew6OA,
+	ecLMs, ePu1W, evjMv,
+	eFZbK, efwOB,
+	eeHYz, efXpV,
+	eEiob, e4CRy, etKWG, e09ug, eEGpk,
+	e33fq, eEh9e, eTPiq,
+	ePmmQ,
+	eUp67, ebaL6, edfeg, eXEV9, egOPX,
+	eMsow,
+	e1bn6,
+	eYB3y,
+	e7tDx,
+	eob3S, euf7T, eM6Ai, eOr9p, eYTWo, erZCB, eJgSz,
+	eHJL3, e2uux, evmdy,
+	exLop,
+	e9iZj,
+	eNXJZ,
+	eY4xR,
+	e8Rgu,
+	e6rgh, e4All, embNW, eWIbP, ex48m, eNlv9, eWfnU,
+	eMo6Z, eGQRm, eLO3Y, enDgu, ep96a, eiBPG,
+	e2NAy, eSX5E,
+	eysvK,
+	ecgPu,
+	eRqn2, enytB,
+	eKo7u, ewghB, e59yH, eMThX,
+	enfan,
+	ecobs,
+	em9Ln, eyRok, eCrX9, eJ36o, epm4t, eotCi, en1u8, eG8tx, etkt7, ePTfr, eIBYr,
+	e4YVh,
+	elMOm, e1s65, eDDM8, eYxxO, emg8a, e43N6, eedhP, eBuLw, exaY9, eAz2R, edFRy, eHu0G, e8W2K, eVh7f, eVctD, eMf2t, e7G6N, eJ0eU, e5JaY, eEDuY, epVYG, e9CUK, eEb4T, eA246, eMZSf, eCzQp, eoyC7, eDDIO, ehLln, eXlYg,
+	e1iwx, egHbI, ez6LP, eGu2U, eypsv, exQ7D,
+	eJb5d,
+	eXqav,
+	eH5wX, etP47,
+	eQOp9,
+	erBVy, exDCI, eeVvY,
+	e3TCm, eF8cq, eW03U, eG9HB, eWAuD, eEuH8,
+	elfBJ, e4aCR,
+	eegY6, e0njD, ehReY, elvsM, esJjx, eLBqH, ectBY, ekxQ9, eJby3, e7HJx, eRMC0, eKrCU, edCXQ, eZq3z, elSlk, e1LLF, eLamK, eO1mv,
+	ecETB, eltwm, e7Kg2,
+	eSGKh, eqtxW,
+	ek8fL,
+	egaep,
+	e9U0Z, elOgo, ePrhZ, eCVhQ, e7qZu, e2Woq, es7zS, enIT7,
+	eZkSZ, eAj3X, eauM8, e3dAx, eQ8pq, eVGxm, e2cWE, eTfEA, etCfh, ejVK1, eGDQ1, eE6EY, efQFC, eeA6d, eJfga, eo2nf, eeRYP, eLWkb, eB9g1, eCRmu, e0qIW, etmD9, eQLbT, edQWv, e3VB2,
+	esg0i, eO59F,
+	eEJNP, eATDJ, exLRB, eAJC9,
+	eLkCE, eYZgr,
+	eNAaN, e0jfS, el1Vd, e4l7E,
+	eIJ9F, egOIe, egvbW, em015, eCuKr,
+	eXFiQ, eA2qX,
+	ePh2J, e0OnE,
+	e1xUS,
+	eCtdQ,
+	ePu96, edpia,
+	evunP, eYgrR, eke6S,
+	eNQTa, ezEVj, eGXvi,
+	exzWH,
+	e48pr, eMfZI,
+	e4ga3, eJsNj,
+	erQWS,
+	egfo9,
+	eI62q, eOoS1,
+	eik7o, eQf8q,
+	ehNmh, eYsEV,
+	ej2jU, eNEpI, eB93o, eqcuh, e4fng,
+	e3pci, ehrze,
+	eT8JX,
+	emsxD, eK9zl, evGwU, eulWM, eVScu, eZhaI, ePSTl,
+	e1i5X, eUj5t, eIsng,
+	eBa1O, elu33,
+	epwRi, eJosV, eSfJZ, e6sVF, etzkT,
+	eFBeq, eYwUs, eGvME, e5rFd, erdMj,
+	eHx8g, ehV71, eE72m,
+	eEMpy, eUlEH, eeFun, e8u2P, e9pQl, ejpHH, eD9yv,
+	ejj5i, eem3O,
+	e1w90, ez1S7,
+	eSjOE,
+	eBRIW, eXNWO, e4Dy9, eiSwW, eKbOn, eKOq8, eprMw, en15e,
+	eUQKM, ez7pa, eD2gz, eznoa,
+	eeOwp,
+	eG6bd, exivT, eUvq3, eZr7Y,
+	e07sN, e3pFH, ecUUg, eJ0Td, ez6VZ,
+	eH4dw, eHNrO,
+	eM3p3, exWSX, eyYfo, eTWg5, eJgAt,
+	eBOnM, e98o5,
+	eaMEb, eX2Fh, evLGb, eTW4d,
+	eN8n6,
+	ewoCX, egMRF, emRHu, ehMqN, elX7O, en3GU, e9hwm, ehjNm,
+	eVQqo, eaWla, eHkkY, eOzF6, eRVxi, e8yhZ, eopXV, eKzwK, eoUOC, eIzOS, eWSBF, e4qjN, e5NFZ, eBgFa, e9b4A, evMuA, e96sV, e5rx6, eOUGa, elw1z, eBUDJ, elE6W, egMA8,
+	e2hco, enRVj, eWE7U, eN5Bc, eKN0I, ehZjX, e2ewL, e92xd,
+	euBNo, eFSGA, eFhOz, ekGQz, ebgL9, eNE3K, enjlC, e80Xu, ecivI, epb3y, emaVo, erpnF, esRh7, er4xO, e8Prh, e33c2, ewKIu, emeol,
+	e9P3i, eXp5L,
+	e5hon, eGSsH, eab6M, e7dyQ,
+	euhFA, elVga, e4ACO, eRzGu, eSYks, eeMl0, e1Gzj, eScsD, ek2B7, eOX67, e3pOU, eMI0O,
+	efQ6I, ePpJ9, e5RHQ,
+	eRelK,
+	epOnk, eMS2h,
+	eX7oz, esd2n,
+	ehGU5, epyaX, e9wPc, eGcyp, eW4UR,
+	e70Zz, ecMuP, et4tA, eOZlz,
+	ea2oT, eelBz, eGScr, eoR7X, evJGZ,
+	e0EfL, elw1Q, erAsQ, erMC9, e5lhg, eNTBo,
+	egdgV, eZMFy,
+	eZhPP, ecdHX,
+	eN4nk,
+	e0a0b, eCqnO,
+	e1Olg, eAj6G,
+	e9pNA, eEyqq, exrLs,
+	eg5XD,
+	eN4Df, eoYp1,
+	eUAS0, e3j2g, eDAXC,
+	e68UM, elBBp, ehpQk, eQg1K,
+	e6WRH,
+	eCY49, epBMR,
+	eBFVN, eefrG, eMJcB,
+	eJVJB, egQx1, emED6,
+	ek1xa, e4P5f, ehZnO, eG07L, e252G,
+	enU9A,
+	evT8A, euvtv,
+	eoot1, e4fzb, ehGYo, eSunS,
+	ehAzR, el2Wj,
+	eUb8X, eomHo, ehqVG, eAggd, eQcA1, eXMJ8, eVXnI, etboI,
+	eCNqK, eMjpu,
+	eoygh, eOoPy, exo0X,
+	eVyNT, eN3IP, ePVal,
+	eMPOC, e6tpU, e2GQJ,
+	eZGNB,
+	enUkh,
+	egUdd,
+	ef3z0, e8HIz, eQIoy, e3Jfy,
+	eGtwS,
+	em2nt,
+	eN8KV,
+	eeFmj, erYjK,
+	eUmwN, eId0L,
+	eOvkj,
+	eeRJl, enHXY,
+	elUlJ,
+	eqFIE,
+	eysLu, eMFlS, e0JXl, evwXt,
+	e53Ne, eFz92,
+	eAmFb, eFDEp,
+	ecHXG, eTLiM, e5DUT, ePm7C,
+	eLjlo,
+	e6Oed,
+	eAFQS, erwK1,
+	e6R8s,
+	eWvtT, e6rpK,
+	eRw85,
+	e2cYH,
+	eCCOX, enBOP, eF5pu,
+	evLHB, eCmn6,
+	e1w28, eRZtd, eZKcz,
+	e9DeC, eA09q,
+	ek4tC, ez8oE, ekMYY, eDk3y, e7ToT, eZcUk, eRKll, evKEH,
+	eGT26, eTiKB, e7VDt,
+	eFaux, eCKG6,
+	e0KIV,
+	edw9M, ezvet,
+	e13KK,
+	edSk5, elVBg,
+	eJSWu, efs4f, eZbky,
+	eoPHP, ePuCK, ejoiR,
+	eKt9G, ekZg4,
+	eBcjC, eLN7R, e9C6B, e0yrN, ezruK, e0Zyr, e12Bo,
+	eMbPf, euMxD, e4tfs,
+	eXNw6, evBaS, ehcci, eFL77,
+	ecNjo, eSw24, eywYj,
+	ehB8E, e0Jvu, eJo0N, emTA9, efJBF,
+	eOE4C, eRclJ, ehAAL,
+	elF8I, eost2, eAN7O, eEYEJ,
+	eSjSe, euZGM, eexsm, e1zj6,
+	edIDC, ekRQD,
+	emFy9, euONv, e0O9U, eNTiD, ef5MY, eFU3J, esd9A, evVmT, eZ8ri,
+	eyCGF, exBMo, eM9rc, ezrNM, eoHqs, eR4oZ, e8OLb, eJjGo, eL5UV,
+	eLCnt, esD7t, eSwfj, eKhoU,
+	eHXUG, etY0p, eChm5, eosyM, ekwHh, eInRp, eEEuz, eglmU,
+	eYWgT, ek9TJ, ehEXZ, esZJQ, eZfTH,
+	e0FiX, emnBS, eF7eY, eQPnc, eqSXX, ez5FB, eBhQQ, ePm8I,
+	eWW4u, e6L9g, e4r3R, e7L9a, edoVt,
+	eDLKR, ez6im, eQbfD, eMoHu, ehBCO, eNy8u, ebRcZ, e8WJj, eKduY,
+	eU1Mq, eGzld, eqZE8, eLft9, e2dL6, el37v,
+	eym3s, ebj6m, eha0g, epsXE, eFaVN, epa5Z, ekDtZ, eaftg, eg2wC,
+	eHgKw, eAl40, ehSYH,
+	eS83L, eMrEG, e8YBs, ewPrj, ePO1s, e4mbV, efgpC,
+	etD0w, eShzj, eNx2X,
+	e02Lq, eqrHw, etCXZ, e9UnD, ek8od, eKMm4, eyN4a, epJa7, eSdJ6, eIwLE, eSNwn,
+	e6Qw4, eqFC3, em6vL, e0n8x, ee7Ia,
+	exQNo, e1WgY, eyzrL, eZEMM, eONRc, ea3i3, eyt8h, eRIaj, eV3kK,
+	ed4Iz, ejZet, e8Pw8, eVwZo,
+	en0mh, eub1v, e7xoX, edzFo, eeEg9, esMRl, ev2Ik, eXMBq, esGmt, ejohq, ekJuF,
+	eba21, eOrEL, erODJ, eNvdP,
+	egIAM, e2Ak7, eO7TB, eifH8, eUwJd, ezxwU, eqE9W, eIQhb,
+	esZI4, eTEJd, e7G6l, eHYMS,
+	eUjsA, ehfLF, e0hfC, eL6jv, eDL1U, eQ9ou,
+	eR5oK, etd3n, eqKdw, ek21z, e8yLp, eCRVA,
+	estjt, eQV4M,
+	enzbH, e71H5, eKXA2,
+	eIooq, ewGSY, e23lB, ezml1, eHnx4, ebF2l, e6TN2, e3OIt, ekjo4,
+	ep8yg, eZfSO, eTaLd,
+	eEuQf, eZyPn, ecaUj, e09L6, e4mqD, e5bFd, e8Hqo, en6Li, eTuAa,
+	eSa2s, e8bsO, ebm6P, e28Dg,
+	eqR4U, e6TYU, eNe5m, eFfXa, e80to, eoqoc, eRuvP,
+	eLcj4, e8xpK, e9UVJ, ev4Dn, etztd,
+	eNa84, eiL8o, efKvq, eeOzS, ed8A9,
+	ehPqN, eZwPO, e41TZ,
+	eKJfY, e5rOE, eRnqJ, enFHu, eKMjQ, eGEZn, egbrT, erjeq, eG9jZ,
+	eR4P5, ebdrS, eOsq5, e90jy, e92X7,
+	en0Ro, eIo3K, eVZ2L, eSsDG, errdZ, eZYlM, e2tAW,
+	eLeu9, eIWlz, eCATQ,
+	eEcR2, ef1SM, eT10E, eMwrW, eIfTp,
+	e4UZy, evz7w, edDjt,
+	eRmXi, ecS4D, etP5Z,
+	eOl5U, e2VtL, egzs2,
+	eaZk7, enaF4, eXvOo, ec62a, eaQAr, eNl0j,
+	emuYr, eC109, eD7UO,
+	enAo7, epp19, eXPVx, eRxL1, eEQTg,
+	edtg5, eALtL, eZJHR,
+	eYcm5, etBKO, eQ6iu, eYOvk,
+	eRuGK, eG53Q, eXvNC,
+	eYW5C, eXPyB, ezNaA, e2mIS, ePwKV,
+	enFBO, efQ9d, eu0Ef,
+	ehTxW, ecWhG,
+	eafXZ, eL5MV,
+	esqZN, eiU3X, exTwB,
+	eBSeM, eXf8e,
+	eVT9T, eUJQx,
+	encMF, eWOsi, e7tBa, eNqch,
+	eytE8, e0XyN,
+	ewwxk, e4c8E,
+	eAdg5,
+	eYF2u, eJmJF, eOUOu, exZnH,
+	eHpCO, eRXzc, ecMf8,
+	euaLD,
+	eHL0K, etqNI, eqzq9,
+	eR4oi,
+	ehBaC, eg9Ip, eaKlP,
+	egkk2, eU0re,
+	e6aBP, ehzFG, eVBi0, eeCMZ, eXIrn, e5Av4, evHF8, eSG7K,
+	eTzlv, eLDXM,
+	eUDbV, e6Q0F,
+	ewNbw, eGbyY,
+	exCfa, eo74I, eNRwl, eJ6Ek, eOTlr, eQHzz, eH4QG,
+	egKXt, eHtwS, eJonf smithy.SchemaExtensions
+
+var iSVCq = n("CreateAnomalyMonitor")
+var iiiVs = n("CreateAnomalySubscription")
+var i6N4l = n("CreateCostCategoryDefinition")
+var iEXTf = n("DeleteAnomalyMonitor")
+var iDJZB = n("DeleteAnomalySubscription")
+var iTEkM = n("DeleteCostCategoryDefinition")
+var if5MW = n("DescribeCostCategoryDefinition")
+var iIY06 = n("GetAnomalies")
+var ivhtr = n("GetAnomalyMonitors")
+var iRG4t = n("GetAnomalySubscriptions")
+var iIfvB = n("GetApproximateUsageRecords")
+var ij3LA = n("GetCommitmentPurchaseAnalysis")
+var i1KCk = n("GetCostAndUsage")
+var inQQJ = n("GetCostAndUsageComparisons")
+var ixJJz = n("GetCostAndUsageWithResources")
+var i2Acb = n("GetCostCategories")
+var iGXGT = n("GetCostComparisonDrivers")
+var isyHV = n("GetCostForecast")
+var iP1o3 = n("GetDimensionValues")
+var iKRzY = n("GetReservationCoverage")
+var iI2XZ = n("GetReservationPurchaseRecommendation")
+var iKvMt = n("GetReservationUtilization")
+var iDbQA = n("GetRightsizingRecommendation")
+var ivLrN = n("GetSavingsPlanPurchaseRecommendationDetails")
+var iUbTu = n("GetSavingsPlansCoverage")
+var ijGdt = n("GetSavingsPlansPurchaseRecommendation")
+var iTITO = n("GetSavingsPlansUtilization")
+var inXju = n("GetSavingsPlansUtilizationDetails")
+var iXuvX = n("GetTags")
+var i93Ub = n("GetUsageForecast")
+var isl3G = n("ListCommitmentPurchaseAnalyses")
+var iSYcM = n("ListCostAllocationTagBackfillHistory")
+var ivFtb = n("ListCostAllocationTags")
+var ilK8c = n("ListCostCategoryDefinitions")
+var ix8gZ = n("ListCostCategoryResourceAssociations")
+var izBqM = n("ListSavingsPlansPurchaseRecommendationGeneration")
+var iM9Sf = n("ListTagsForResource")
+var izYmQ = n("ProvideAnomalyFeedback")
+var icxMf = n("StartCommitmentPurchaseAnalysis")
+var iY6Wx = n("StartCostAllocationTagBackfill")
+var ijwxQ = n("StartSavingsPlansPurchaseRecommendationGeneration")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ib9bm = n("UpdateAnomalyMonitor")
+var iO50q = n("UpdateAnomalySubscription")
+var iDDi1 = n("UpdateCostAllocationTagsStatus")
+var i6ooc = n("UpdateCostCategoryDefinition")
+var i8Vus = n("AWSInsightsIndexService")
+var iB6R6 = n("AccountId")
+var iMev1 = n("AccountScope")
+var iJkAP = n("AmortizedRecurringFee")
+var iTClj = n("AmortizedUpfrontFee")
+var iRP67 = n("AnalysesPageSize")
+var ic2Di = n("AnalysisDetails")
+var iQyTu = n("AnalysisId")
+var iow9N = n("AnalysisIds")
+var iWP3H = n("AnalysisNotFoundException")
+var iFaaK = n("AnalysisStatus")
+var iigxQ = n("AnalysisSummary")
+var iDPV0 = n("AnalysisSummaryList")
+var iFhLE = n("AnalysisType")
+var ifMhu = n("Anomalies")
+var i62k8 = n("Anomaly")
+var i8Vv2 = n("AnomalyDateInterval")
+var i9mEl = n("AnomalyFeedbackType")
+var iUv5w = n("AnomalyMonitor")
+var iwEyw = n("AnomalyMonitors")
+var iHRKS = n("AnomalyScore")
+var iwYkm = n("AnomalySubscription")
+var iyuWY = n("AnomalySubscriptionFrequency")
+var ij6KJ = n("AnomalySubscriptions")
+var inEpS = n("ApproximateUsageRecordsPerService")
+var ium0f = n("ApproximationDimension")
+var ic9eP = n("Arn")
+var iOwgy = n("Attributes")
+var ieGAF = n("AttributeType")
+var ie00n = n("AttributeValue")
+var ieWik = n("BackfillLimitExceededException")
+var ij1x7 = n("BillExpirationException")
+var iyscH = n("BillingViewArn")
+var iQhus = n("BillingViewHealthStatusException")
+var i2vRt = n("CommitmentPurchaseAnalysisConfiguration")
+var iD5Zx = n("ComparisonMetrics")
+var ie3q2 = n("ComparisonMetricValue")
+var iMFtB = n("Context")
+var isqHS = n("CostAllocationTag")
+var iQ19d = n("CostAllocationTagBackfillRequest")
+var ibsTC = n("CostAllocationTagBackfillRequestList")
+var iL7nK = n("CostAllocationTagBackfillStatus")
+var iq9GQ = n("CostAllocationTagKeyList")
+var ivK4O = n("CostAllocationTagList")
+var iYEYh = n("CostAllocationTagsMaxResults")
+var is2E2 = n("CostAllocationTagStatus")
+var iGbst = n("CostAllocationTagStatusEntry")
+var i7j8U = n("CostAllocationTagStatusList")
+var iOzr6 = n("CostAllocationTagType")
+var izTr9 = n("CostAndUsageComparison")
+var iuSHr = n("CostAndUsageComparisons")
+var iNeLQ = n("CostAndUsageComparisonsMaxResults")
+var id4pB = n("CostCategory")
+var iL9tm = n("CostCategoryInheritedValueDimension")
+var iBycI = n("CostCategoryInheritedValueDimensionName")
+var iaJoT = n("CostCategoryMaxResults")
+var i0dOL = n("CostCategoryName")
+var ieun8 = n("CostCategoryNamesList")
+var itK4U = n("CostCategoryProcessingStatus")
+var iJyAq = n("CostCategoryProcessingStatusList")
+var iMrrM = n("CostCategoryReference")
+var i6Pqd = n("CostCategoryReferencesList")
+var ilKml = n("CostCategoryResourceAssociation")
+var ipkzl = n("CostCategoryResourceAssociations")
+var iMlXJ = n("CostCategoryRule")
+var iBGiT = n("CostCategoryRulesList")
+var i5Fbh = n("CostCategoryRuleType")
+var iOfJB = n("CostCategoryRuleVersion")
+var ifwdl = n("CostCategorySplitChargeMethod")
+var i6qHC = n("CostCategorySplitChargeRule")
+var i3dIu = n("CostCategorySplitChargeRuleParameter")
+var iguCd = n("CostCategorySplitChargeRuleParametersList")
+var i1EX8 = n("CostCategorySplitChargeRuleParameterType")
+var im741 = n("CostCategorySplitChargeRuleParameterValuesList")
+var irp6N = n("CostCategorySplitChargeRulesList")
+var iqJYs = n("CostCategorySplitChargeRuleTargetsList")
+var iOnja = n("CostCategoryStatus")
+var ihHTK = n("CostCategoryStatusComponent")
+var iWN2d = n("CostCategoryValue")
+var iwCWJ = n("CostCategoryValues")
+var iXrP6 = n("CostCategoryValuesList")
+var iWP2a = n("CostComparisonDriver")
+var ie4Yt = n("CostComparisonDrivers")
+var iKmBM = n("CostComparisonDriversMaxResults")
+var iyJpp = n("CostDriver")
+var i1Lh8 = n("CostDrivers")
+var imeGh = n("Coverage")
+var iowRh = n("CoverageByTime")
+var icKba = n("CoverageCost")
+var iY6oM = n("CoverageHours")
+var iTPC8 = n("CoverageHoursPercentage")
+var ipLrN = n("CoverageNormalizedUnits")
+var ihUA9 = n("CoverageNormalizedUnitsPercentage")
+var iAldc = n("CoveragesByTime")
+var iJpYm = n("CurrentInstance")
+var iahcX = n("DataUnavailableException")
+var iwrGb = n("DateInterval")
+var iDAGq = n("Dimension")
+var iw34p = n("DimensionKey")
+var iwZfm = n("DimensionValues")
+var i46yN = n("DimensionValuesWithAttributes")
+var iPsWu = n("DimensionValuesWithAttributesList")
+var i8tRx = n("DiskResourceUtilization")
+var ih7OS = n("DynamoDBCapacityDetails")
+var ilAOi = n("EBSResourceUtilization")
+var iT5xo = n("EC2InstanceDetails")
+var iLa9e = n("EC2ResourceDetails")
+var i5t0Q = n("EC2ResourceUtilization")
+var iiqnm = n("EC2Specification")
+var imK57 = n("ElastiCacheInstanceDetails")
+var irxvQ = n("Entity")
+var iqfQd = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var ic81V = n("ESInstanceDetails")
+var it5Cm = n("Estimated")
+var iG1QZ = n("Expression")
+var ijoxt = n("Expressions")
+var iV4UB = n("FindingReasonCode")
+var iMz0d = n("FindingReasonCodes")
+var iKyQt = n("ForecastResult")
+var iw3TV = n("ForecastResultsByTime")
+var imxp5 = n("GenerationExistsException")
+var i5aQU = n("GenerationStatus")
+var iCcye = n("GenerationSummary")
+var ihGDx = n("GenerationSummaryList")
+var iTcBp = n("GenericArn")
+var i5M8p = n("GenericBoolean")
+var iygrQ = n("GenericDouble")
+var iLQh6 = n("GenericString")
+var iqpO1 = n("Granularity")
+var iNoon = n("Group")
+var ib71F = n("GroupDefinition")
+var ib5R1 = n("GroupDefinitionKey")
+var iLw2t = n("GroupDefinitions")
+var iouwe = n("GroupDefinitionType")
+var iAnFy = n("Groups")
+var iGQPZ = n("Impact")
+var iyt2W = n("InstanceDetails")
+var i5b4x = n("InvalidNextTokenException")
+var iasQ8 = n("Key")
+var iOIaN = n("Keys")
+var ieC8n = n("LimitExceededException")
+var idy3Y = n("LookbackPeriodInDays")
+var iiPEs = n("MatchOption")
+var ivdOE = n("MatchOptions")
+var iXYwW = n("MaxResults")
+var iP54v = n("MemoryDBInstanceDetails")
+var i2AH4 = n("Metric")
+var izpMN = n("MetricAmount")
+var itfSC = n("MetricName")
+var i7bd4 = n("MetricNames")
+var iPvNS = n("Metrics")
+var ibG5e = n("MetricsOverLookbackPeriod")
+var iw6OA = n("MetricUnit")
+var icLMs = n("MetricValue")
+var iFZbK = n("ModifyRecommendationDetail")
+var ieHYz = n("MonitorArnList")
+var iEiob = n("MonitorDimension")
+var i33fq = n("MonitorType")
+var iPmmQ = n("NetRISavings")
+var iUp67 = n("NetworkResourceUtilization")
+var iMsow = n("NextPageToken")
+var i1bn6 = n("NonNegativeInteger")
+var iYB3y = n("NonNegativeLong")
+var i7tDx = n("NullableNonNegativeDouble")
+var iob3S = n("NumericOperator")
+var iHJL3 = n("OfferingClass")
+var ixLop = n("OnDemandCost")
+var i9iZj = n("OnDemandCostOfRIHoursUsed")
+var iNXJZ = n("OnDemandHours")
+var iY4xR = n("OnDemandNormalizedUnits")
+var i8Rgu = n("PageSize")
+var i6rgh = n("PaymentOption")
+var iMo6Z = n("PlatformDifference")
+var i2NAy = n("PlatformDifferences")
+var iysvK = n("PredictionIntervalLevel")
+var icgPu = n("ProductAttributeName")
+var iRqn2 = n("ProductAttributeValueList")
+var iKo7u = n("ProductAttributeValues")
+var infan = n("PurchasedHours")
+var icobs = n("PurchasedUnits")
+var im9Ln = n("RDSInstanceDetails")
+var i4YVh = n("RealizedSavings")
+var ilMOm = n("RecommendationDetailData")
+var i1iwx = n("RecommendationDetailHourlyMetrics")
+var iJb5d = n("RecommendationDetailId")
+var iXqav = n("RecommendationId")
+var iH5wX = n("RecommendationIdList")
+var iQOp9 = n("RecommendationsPageSize")
+var irBVy = n("RecommendationTarget")
+var i3TCm = n("RedshiftInstanceDetails")
+var ilfBJ = n("RequestChangedException")
+var iegY6 = n("ReservationAggregates")
+var icETB = n("ReservationCoverageGroup")
+var iSGKh = n("ReservationCoverageGroups")
+var ik8fL = n("ReservationGroupKey")
+var igaep = n("ReservationGroupValue")
+var i9U0Z = n("ReservationPurchaseRecommendation")
+var iZkSZ = n("ReservationPurchaseRecommendationDetail")
+var isg0i = n("ReservationPurchaseRecommendationDetails")
+var iEJNP = n("ReservationPurchaseRecommendationMetadata")
+var iLkCE = n("ReservationPurchaseRecommendations")
+var iNAaN = n("ReservationPurchaseRecommendationSummary")
+var iIJ9F = n("ReservationUtilizationGroup")
+var iXFiQ = n("ReservationUtilizationGroups")
+var iPh2J = n("ReservedCapacityDetails")
+var i1xUS = n("ReservedHours")
+var iCtdQ = n("ReservedNormalizedUnits")
+var iPu96 = n("ResourceDetails")
+var ivunP = n("ResourceNotFoundException")
+var iNQTa = n("ResourceTag")
+var ixzWH = n("ResourceTagKey")
+var i48pr = n("ResourceTagKeyList")
+var i4ga3 = n("ResourceTagList")
+var irQWS = n("ResourceTagValue")
+var igfo9 = n("ResourceType")
+var iI62q = n("ResourceTypes")
+var iik7o = n("ResourceTypesFilterInput")
+var ihNmh = n("ResourceUtilization")
+var ij2jU = n("ResultByTime")
+var i3pci = n("ResultsByTime")
+var iT8JX = n("RICostForUnusedHours")
+var imsxD = n("RightsizingRecommendation")
+var i1i5X = n("RightsizingRecommendationConfiguration")
+var iBa1O = n("RightsizingRecommendationList")
+var ipwRi = n("RightsizingRecommendationMetadata")
+var iFBeq = n("RightsizingRecommendationSummary")
+var iHx8g = n("RightsizingType")
+var iEMpy = n("RootCause")
+var ijj5i = n("RootCauseImpact")
+var i1w90 = n("RootCauses")
+var iSjOE = n("SavingsPlanArn")
+var iBRIW = n("SavingsPlans")
+var iUQKM = n("SavingsPlansAmortizedCommitment")
+var ieOwp = n("SavingsPlansCommitment")
+var iG6bd = n("SavingsPlansCoverage")
+var i07sN = n("SavingsPlansCoverageData")
+var iH4dw = n("SavingsPlansCoverages")
+var iM3p3 = n("SavingsPlansDataType")
+var iBOnM = n("SavingsPlansDataTypes")
+var iaMEb = n("SavingsPlansDetails")
+var iN8n6 = n("SavingsPlansId")
+var iwoCX = n("SavingsPlansPurchaseAnalysisConfiguration")
+var iVQqo = n("SavingsPlansPurchaseAnalysisDetails")
+var i2hco = n("SavingsPlansPurchaseRecommendation")
+var iuBNo = n("SavingsPlansPurchaseRecommendationDetail")
+var i9P3i = n("SavingsPlansPurchaseRecommendationDetailList")
+var i5hon = n("SavingsPlansPurchaseRecommendationMetadata")
+var iuhFA = n("SavingsPlansPurchaseRecommendationSummary")
+var ifQ6I = n("SavingsPlansSavings")
+var iRelK = n("SavingsPlansTargetCoverage")
+var ipOnk = n("SavingsPlansToAdd")
+var iX7oz = n("SavingsPlansToExclude")
+var ihGU5 = n("SavingsPlansUtilization")
+var i70Zz = n("SavingsPlansUtilizationAggregates")
+var ia2oT = n("SavingsPlansUtilizationByTime")
+var i0EfL = n("SavingsPlansUtilizationDetail")
+var igdgV = n("SavingsPlansUtilizationDetails")
+var iZhPP = n("SavingsPlansUtilizationsByTime")
+var iN4nk = n("SearchString")
+var i0a0b = n("ServiceQuotaExceededException")
+var i1Olg = n("ServiceSpecification")
+var i9pNA = n("SortDefinition")
+var ig5XD = n("SortDefinitionKey")
+var iN4Df = n("SortDefinitions")
+var iUAS0 = n("SortOrder")
+var i68UM = n("Subscriber")
+var i6WRH = n("SubscriberAddress")
+var iCY49 = n("Subscribers")
+var iBFVN = n("SubscriberStatus")
+var iJVJB = n("SubscriberType")
+var ik1xa = n("SupportedSavingsPlansType")
+var inU9A = n("TagKey")
+var ivT8A = n("TagList")
+var ioot1 = n("TagValues")
+var ihAzR = n("TagValuesList")
+var iUb8X = n("TargetInstance")
+var iCNqK = n("TargetInstancesList")
+var ioygh = n("TerminateRecommendationDetail")
+var iVyNT = n("TermInYears")
+var iMPOC = n("TooManyTagsException")
+var iZGNB = n("TotalActualHours")
+var inUkh = n("TotalActualUnits")
+var igUdd = n("TotalAmortizedFee")
+var if3z0 = n("TotalImpactFilter")
+var iGtwS = n("TotalPotentialRISavings")
+var im2nt = n("TotalRunningHours")
+var iN8KV = n("TotalRunningNormalizedUnits")
+var ieFmj = n("UnknownMonitorException")
+var iUmwN = n("UnknownSubscriptionException")
+var iOvkj = n("UnrealizedSavings")
+var ieRJl = n("UnresolvableUsageUnitException")
+var ilUlJ = n("UnusedHours")
+var iqFIE = n("UnusedUnits")
+var iysLu = n("UpdateCostAllocationTagsStatusError")
+var i53Ne = n("UpdateCostAllocationTagsStatusErrors")
+var iAmFb = n("UsageServices")
+var icHXG = n("UtilizationByTime")
+var iLjlo = n("UtilizationPercentage")
+var i6Oed = n("UtilizationPercentageInUnits")
+var iAFQS = n("UtilizationsByTime")
+var i6R8s = n("Value")
+var iWvtT = n("Values")
+var iRw85 = n("YearMonthDay")
+var i2cYH = n("ZonedDateTime")
+var iCCOX = n("CreateAnomalyMonitorRequest")
+var ivLHB = n("CreateAnomalyMonitorResponse")
+var i1w28 = n("CreateAnomalySubscriptionRequest")
+var i9DeC = n("CreateAnomalySubscriptionResponse")
+var ik4tC = n("CreateCostCategoryDefinitionRequest")
+var iGT26 = n("CreateCostCategoryDefinitionResponse")
+var iFaux = n("DeleteAnomalyMonitorRequest")
+var i0KIV = n("DeleteAnomalyMonitorResponse")
+var idw9M = n("DeleteAnomalySubscriptionRequest")
+var i13KK = n("DeleteAnomalySubscriptionResponse")
+var idSk5 = n("DeleteCostCategoryDefinitionRequest")
+var iJSWu = n("DeleteCostCategoryDefinitionResponse")
+var ioPHP = n("DescribeCostCategoryDefinitionRequest")
+var iKt9G = n("DescribeCostCategoryDefinitionResponse")
+var iBcjC = n("GetAnomaliesRequest")
+var iMbPf = n("GetAnomaliesResponse")
+var iXNw6 = n("GetAnomalyMonitorsRequest")
+var icNjo = n("GetAnomalyMonitorsResponse")
+var ihB8E = n("GetAnomalySubscriptionsRequest")
+var iOE4C = n("GetAnomalySubscriptionsResponse")
+var ilF8I = n("GetApproximateUsageRecordsRequest")
+var iSjSe = n("GetApproximateUsageRecordsResponse")
+var idIDC = n("GetCommitmentPurchaseAnalysisRequest")
+var imFy9 = n("GetCommitmentPurchaseAnalysisResponse")
+var iyCGF = n("GetCostAndUsageComparisonsRequest")
+var iLCnt = n("GetCostAndUsageComparisonsResponse")
+var iHXUG = n("GetCostAndUsageRequest")
+var iYWgT = n("GetCostAndUsageResponse")
+var i0FiX = n("GetCostAndUsageWithResourcesRequest")
+var iWW4u = n("GetCostAndUsageWithResourcesResponse")
+var iDLKR = n("GetCostCategoriesRequest")
+var iU1Mq = n("GetCostCategoriesResponse")
+var iym3s = n("GetCostComparisonDriversRequest")
+var iHgKw = n("GetCostComparisonDriversResponse")
+var iS83L = n("GetCostForecastRequest")
+var itD0w = n("GetCostForecastResponse")
+var i02Lq = n("GetDimensionValuesRequest")
+var i6Qw4 = n("GetDimensionValuesResponse")
+var ixQNo = n("GetReservationCoverageRequest")
+var id4Iz = n("GetReservationCoverageResponse")
+var in0mh = n("GetReservationPurchaseRecommendationRequest")
+var iba21 = n("GetReservationPurchaseRecommendationResponse")
+var igIAM = n("GetReservationUtilizationRequest")
+var isZI4 = n("GetReservationUtilizationResponse")
+var iUjsA = n("GetRightsizingRecommendationRequest")
+var iR5oK = n("GetRightsizingRecommendationResponse")
+var istjt = n("GetSavingsPlanPurchaseRecommendationDetailsRequest")
+var inzbH = n("GetSavingsPlanPurchaseRecommendationDetailsResponse")
+var iIooq = n("GetSavingsPlansCoverageRequest")
+var ip8yg = n("GetSavingsPlansCoverageResponse")
+var iEuQf = n("GetSavingsPlansPurchaseRecommendationRequest")
+var iSa2s = n("GetSavingsPlansPurchaseRecommendationResponse")
+var iqR4U = n("GetSavingsPlansUtilizationDetailsRequest")
+var iLcj4 = n("GetSavingsPlansUtilizationDetailsResponse")
+var iNa84 = n("GetSavingsPlansUtilizationRequest")
+var ihPqN = n("GetSavingsPlansUtilizationResponse")
+var iKJfY = n("GetTagsRequest")
+var iR4P5 = n("GetTagsResponse")
+var in0Ro = n("GetUsageForecastRequest")
+var iLeu9 = n("GetUsageForecastResponse")
+var iEcR2 = n("ListCommitmentPurchaseAnalysesRequest")
+var i4UZy = n("ListCommitmentPurchaseAnalysesResponse")
+var iRmXi = n("ListCostAllocationTagBackfillHistoryRequest")
+var iOl5U = n("ListCostAllocationTagBackfillHistoryResponse")
+var iaZk7 = n("ListCostAllocationTagsRequest")
+var imuYr = n("ListCostAllocationTagsResponse")
+var inAo7 = n("ListCostCategoryDefinitionsRequest")
+var idtg5 = n("ListCostCategoryDefinitionsResponse")
+var iYcm5 = n("ListCostCategoryResourceAssociationsRequest")
+var iRuGK = n("ListCostCategoryResourceAssociationsResponse")
+var iYW5C = n("ListSavingsPlansPurchaseRecommendationGenerationRequest")
+var inFBO = n("ListSavingsPlansPurchaseRecommendationGenerationResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var isqZN = n("ProvideAnomalyFeedbackRequest")
+var iBSeM = n("ProvideAnomalyFeedbackResponse")
+var iVT9T = n("StartCommitmentPurchaseAnalysisRequest")
+var incMF = n("StartCommitmentPurchaseAnalysisResponse")
+var iytE8 = n("StartCostAllocationTagBackfillRequest")
+var iwwxk = n("StartCostAllocationTagBackfillResponse")
+var iAdg5 = n("StartSavingsPlansPurchaseRecommendationGenerationRequest")
+var iYF2u = n("StartSavingsPlansPurchaseRecommendationGenerationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ihBaC = n("UpdateAnomalyMonitorRequest")
+var igkk2 = n("UpdateAnomalyMonitorResponse")
+var i6aBP = n("UpdateAnomalySubscriptionRequest")
+var iTzlv = n("UpdateAnomalySubscriptionResponse")
+var iUDbV = n("UpdateCostAllocationTagsStatusRequest")
+var iwNbw = n("UpdateCostAllocationTagsStatusResponse")
+var ixCfa = n("UpdateCostCategoryDefinitionRequest")
+var igKXt = n("UpdateCostCategoryDefinitionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mMev1 = l(&sbSUO, &sJAOb)
+var mc2Di = l(&sVdbS)
+var mow9N = l(&sh1ZW)
+var mWP3H = l(&siIEB)
+var mFaaK = l(&sYrDp, &shMpx, &sNfiR)
+var migxQ = l(&skqvw, &szEj1, &sitQt, &sWbZG, &sEZgD, &szrFx, &sIaBk)
+var mDPV0 = l(&seebT)
+var mFhLE = l(&sn9fk, &sJoQD, &sAZ9J)
+var mfMhu = l(&sY5Zx)
+var m62k8 = lh(&h62k8, &s6Egi, &szipn, &sWbHH, &sGIWG, &s8llj, &szqxn, &sK4eX, &sqe9L, &sFPqy)
+var m8Vv2 = l(&slDGk, &sfqi0)
+var m9mEl = l(&sfFnl, &sFFsC, &s8LMH)
+var mUv5w = lh(&hUv5w, &sq78a, &ss6KU, &saHF5, &sOgDD, &smSOg, &sV9gx, &sII4Q, &shwNM, &sAm2O)
+var mwEyw = l(&stBHz)
+var mHRKS = l(&sESbR, &s4odY)
+var mwYkm = l(&scDX1, &syEcV, &s3ARP, &s8MaG, &sz4YW, &s5B1G, &sWdjM, &smg1L)
+var myuWY = l(&snvCy, &sjR4R, &sB6ek)
+var mj6KJ = l(&spZLd)
+var mnEpS = l(&sr0Be, &sCjtW)
+var mum0f = l(&sMNGG, &sN8p9)
+var mOwgy = l(&s33l8, &sIOXc)
+var meWik = l(&sDrl1)
+var mj1x7 = l(&s4VyG)
+var mQhus = l(&sVONW)
+var m2vRt = l(&srwQV)
+var mD5Zx = l(&scjve, &sjDx4)
+var me3q2 = l(&sddDm, &sbPga, &s68vm, &sD3lI)
+var mMFtB = l(&sbd3S, &sqiRY, &srsVz)
+var msqHS = l(&sjkgq, &sxxgK, &sO7DM, &sjLjk, &szNlH)
+var mQ19d = l(&scOgH, &sdfrJ, &s2uzB, &sFXCP, &skqPS)
+var mbsTC = l(&sqYkh)
+var mL7nK = l(&sWjZR, &sRdmh, &slY9B)
+var mq9GQ = l(&sRnkB)
+var mvK4O = l(&sFSJ5)
+var ms2E2 = l(&sjBuI, &sn7IE)
+var mGbst = l(&sGSWD, &sZnyT)
+var m7j8U = l(&sZNeU)
+var mOzr6 = l(&sgeEu, &s0YOQ)
+var mzTr9 = l(&stEFh, &sdFht)
+var muSHr = l(&szTGv)
+var md4pB = lh(&hd4pB, &sHHbG, &sXNm6, &s68gb, &s6fm2, &sZHC3, &sF9IQ, &ssptF, &sui8J, &s7Dau)
+var mL9tm = l(&s3q1k, &sTQKL)
+var mBycI = l(&sQi9z, &stVzv)
+var meun8 = l(&sEYVm)
+var mtK4U = l(&sjRk3, &s83qk)
+var mJyAq = l(&s5ya0)
+var mMrrM = lh(&hMrrM, &szEvy, &s9K34, &sMVMK, &snesb, &stQU3, &sEHx8, &s3Nqv, &sSjBj, &sjT7u)
+var m6Pqd = l(&sgKcg)
+var mlKml = l(&sf9Ke, &sngUL, &sLRNg)
+var mpkzl = l(&s1Y6G)
+var mMlXJ = l(&shsjb, &sUEz3, &sCaFN, &sjv2s)
+var mBGiT = l(&sNU34)
+var m5Fbh = l(&s8HEG, &sA3w5)
+var mOfJB = l(&seswy)
+var mfwdl = l(&sPS0v, &seltQ, &saXzt)
+var m6qHC = l(&stkt1, &skmcT, &sukKr, &sDOy4)
+var m3dIu = l(&sDS5V, &sbIS7)
+var mguCd = l(&sYOnQ)
+var m1EX8 = l(&scZL2)
+var mm741 = l(&s55sH)
+var mrp6N = l(&shR5W)
+var mqJYs = l(&sCT9y)
+var mOnja = l(&s8fXK, &s93ra)
+var mhHTK = l(&s5RPD)
+var mwCWJ = l(&smp5M, &sxra8, &sOLqi)
+var mXrP6 = l(&sYPZN)
+var mWP2a = l(&s8nXI, &sOeoh, &sirKs)
+var me4Yt = l(&sBhqb)
+var myJpp = l(&sLUIn, &s8VDb, &sp7RR)
+var m1Lh8 = l(&s4F0V)
+var mmeGh = l(&spMbB, &syl2r, &sUaWE)
+var mowRh = l(&sVteL, &s7AeA, &sh8Ew)
+var mcKba = l(&sVnnj)
+var mY6oM = l(&sYLn6, &s6Ofq, &sPd4t, &s2ml3)
+var mpLrN = l(&sXVBh, &sA2BD, &sG3NI, &sojeZ)
+var mAldc = l(&szXKt)
+var mJpYm = lh(&hJpYm, &sdd8c, &s1fXi, &sc5hG, &sRnOf, &s6bm3, &sv37v, &s19wl, &sYsYA, &sdl45, &s0qWc, &sP316)
+var mahcX = l(&scoP7)
+var mwrGb = l(&sbvi9, &skvQZ)
+var mDAGq = lh(&hDAGq, &stby6, &sQKbs, &s37TU, &sDd2J, &s0Pl3, &sauOX, &s4Vpx, &sx5mv, &sWfQv, &s6CPZ, &sY6Gu, &sn9Rl, &sSVeV, &sp6PD, &sQcKF, &sCKDm, &sVzzA, &saMIz, &sxAjl, &ssJ3d, &sL2mc, &shPKd, &sZ5nu, &szKMJ, &sHPel, &sF5z6, &s89OF, &sf2bh, &s4J37, &sEnAu, &sz8oM, &slOgW, &sBPeE, &sHL13, &saiba, &scqJw, &sRzqU, &sdNqw, &sh2Ii)
+var mwZfm = l(&sYwlI, &smWbD, &sBm4u)
+var m46yN = l(&scbVj, &syC6C)
+var mPsWu = l(&smvOB)
+var m8tRx = l(&s5Qe5, &s4fkq, &sZgQr, &sPHbj)
+var mh7OS = l(&swCs6, &s0mvb)
+var mlAOi = l(&sS6eo, &sGPYC, &srqhf, &sUswA)
+var mT5xo = l(&sblEm, &sBbeO, &sBoZy, &sH0Hi, &s6b9r, &s47ZJ, &sXFFl, &s4row)
+var mLa9e = lh(&hLa9e, &slP8z, &shZyE, &sf716, &svLEA, &sXaGu, &sJaTn, &s2iN0, &sIYPN, &sX0EQ)
+var m5t0Q = l(&sYLco, &sqGQV, &sc8pv, &s5koq, &szUF8, &stbzk)
+var miqnm = l(&sdsgQ)
+var mmK57 = l(&s5f2Y, &sJBdR, &sVPKu, &sNj4q, &sdLaJ, &sVbgm)
+var mqfQd = l(&sRetv, &sP5rG, &sOm1l, &sC0S6, &sPFtW)
+var mc81V = l(&s6Yrb, &s2Yyw, &sSyu5, &sbiXB, &sFzrs)
+var mG1QZ = l(&sr9Ye, &sLHzI, &sblJy, &sTOpf, &saix9, &s64nL, &sKXxo)
+var mjoxt = l(&sPClt)
+var mV4UB = lh(&hV4UB, &sVHx6, &sgyGp, &szgLB, &sqSpp, &sqzaw, &sNF3y, &s9vtI, &ssxWt, &skYmF, &swQKU, &sJErP, &sDnGp, &shdpL, &srywE, &s0yXL, &sQDrT)
+var mMz0d = l(&shV49)
+var mKyQt = l(&sAyUy, &s6y4L, &stwzl, &sLYX8)
+var mw3TV = l(&s3F8k)
+var mmxp5 = l(&sdIk1)
+var m5aQU = l(&sGvwE, &say7Y, &sULBw)
+var mCcye = l(&sbA3p, &slt6C, &sWVzx, &sjRAY, &sKSrL)
+var mhGDx = l(&sJnEM)
+var mqpO1 = l(&sMgmw, &syghQ, &swcKr)
+var mNoon = l(&slvku, &sCy0d)
+var mb71F = l(&swAJ9, &sADfG)
+var mLw2t = l(&sH9Wq)
+var mouwe = l(&sqM9l, &sltlt, &sHVyy, &sc32I)
+var mAnFy = l(&syUGr)
+var mGQPZ = l(&sNzAk, &s76Se, &s8eYF, &s7ySh, &s2SnS)
+var myt2W = l(&sQkYZ, &sakaJ, &sG9Ab, &sw2K3, &sjTkf, &s4lQb)
+var m5b4x = l(&sWWNk)
+var mOIaN = l(&sIokG)
+var meC8n = l(&sSrIW)
+var mdy3Y = l(&sTaJg, &s46Cz, &sHvWT)
+var miPEs = l(&snk9B, &sgzs8, &s302z, &sFwVH, &stvCT, &sdW6p, &smiEY, &sO1t0)
+var mvdOE = l(&s5J43)
+var mP54v = l(&sjpdZ, &sE6Qc, &sTYmz, &sDTAT, &sEZVC)
+var m2AH4 = lh(&h2AH4, &sYOpy, &sI5uq, &sSvjK, &sj7ga, &ssbSu, &sjiaS, &s9ozT, &sLsKh, &sQwdZ, &ssfFO, &sVvo1, &sWnay, &sX3aT)
+var m7bd4 = l(&sPSNL)
+var mPvNS = l(&sx9Y7, &sUUJH)
+var mbG5e = l(&sGrRS)
+var mcLMs = l(&sPu1W, &svjMv)
+var mFZbK = l(&sfwOB)
+var meHYz = l(&sfXpV)
+var mEiob = l(&s4CRy, &stKWG, &s09ug, &sEGpk)
+var m33fq = l(&sEh9e, &sTPiq)
+var mUp67 = l(&sbaL6, &sdfeg, &sXEV9, &sgOPX)
+var mob3S = l(&suf7T, &sM6Ai, &sOr9p, &sYTWo, &srZCB, &sJgSz)
+var mHJL3 = l(&s2uux, &svmdy)
+var m6rgh = l(&s4All, &smbNW, &sWIbP, &sx48m, &sNlv9, &sWfnU)
+var mMo6Z = l(&sGQRm, &sLO3Y, &snDgu, &sp96a, &siBPG)
+var m2NAy = l(&sSX5E)
+var mRqn2 = l(&snytB)
+var mKo7u = l(&swghB, &s59yH, &sMThX)
+var mm9Ln = lh(&hm9Ln, &syRok, &sCrX9, &sJ36o, &spm4t, &sotCi, &sn1u8, &sG8tx, &stkt7, &sPTfr, &sIBYr)
+var mlMOm = lh(&hlMOm, &s1s65, &sDDM8, &sYxxO, &smg8a, &s43N6, &sedhP, &sBuLw, &sxaY9, &sAz2R, &sdFRy, &sHu0G, &s8W2K, &sVh7f, &sVctD, &sMf2t, &s7G6N, &sJ0eU, &s5JaY, &sEDuY, &spVYG, &s9CUK, &sEb4T, &sA246, &sMZSf, &sCzQp, &soyC7, &sDDIO, &shLln, &sXlYg)
+var m1iwx = l(&sgHbI, &sz6LP, &sGu2U, &sypsv, &sxQ7D)
+var mH5wX = l(&stP47)
+var mrBVy = l(&sxDCI, &seVvY)
+var m3TCm = l(&sF8cq, &sW03U, &sG9HB, &sWAuD, &sEuH8)
+var mlfBJ = l(&s4aCR)
+var megY6 = lh(&hegY6, &s0njD, &shReY, &slvsM, &ssJjx, &sLBqH, &sctBY, &skxQ9, &sJby3, &s7HJx, &sRMC0, &sKrCU, &sdCXQ, &sZq3z, &slSlk, &s1LLF, &sLamK, &sO1mv)
+var mcETB = l(&sltwm, &s7Kg2)
+var mSGKh = l(&sqtxW)
+var m9U0Z = l(&slOgo, &sPrhZ, &sCVhQ, &s7qZu, &s2Woq, &ss7zS, &snIT7)
+var mZkSZ = lh(&hZkSZ, &sAj3X, &sauM8, &s3dAx, &sQ8pq, &sVGxm, &s2cWE, &sTfEA, &stCfh, &sjVK1, &sGDQ1, &sE6EY, &sfQFC, &seA6d, &sJfga, &so2nf, &seRYP, &sLWkb, &sB9g1, &sCRmu, &s0qIW, &stmD9, &sQLbT, &sdQWv, &s3VB2)
+var msg0i = l(&sO59F)
+var mEJNP = l(&sATDJ, &sxLRB, &sAJC9)
+var mLkCE = l(&sYZgr)
+var mNAaN = l(&s0jfS, &sl1Vd, &s4l7E)
+var mIJ9F = l(&sgOIe, &sgvbW, &sm015, &sCuKr)
+var mXFiQ = l(&sA2qX)
+var mPh2J = l(&s0OnE)
+var mPu96 = l(&sdpia)
+var mvunP = l(&sYgrR, &ske6S)
+var mNQTa = l(&szEVj, &sGXvi)
+var m48pr = l(&sMfZI)
+var m4ga3 = l(&sJsNj)
+var mI62q = l(&sOoS1)
+var mik7o = l(&sQf8q)
+var mhNmh = l(&sYsEV)
+var mj2jU = l(&sNEpI, &sB93o, &sqcuh, &s4fng)
+var m3pci = l(&shrze)
+var mmsxD = l(&sK9zl, &svGwU, &sulWM, &sVScu, &sZhaI, &sPSTl)
+var m1i5X = l(&sUj5t, &sIsng)
+var mBa1O = l(&slu33)
+var mpwRi = l(&sJosV, &sSfJZ, &s6sVF, &stzkT)
+var mFBeq = l(&sYwUs, &sGvME, &s5rFd, &srdMj)
+var mHx8g = l(&shV71, &sE72m)
+var mEMpy = l(&sUlEH, &seFun, &s8u2P, &s9pQl, &sjpHH, &sD9yv)
+var mjj5i = l(&sem3O)
+var m1w90 = l(&sz1S7)
+var mBRIW = l(&sXNWO, &s4Dy9, &siSwW, &sKbOn, &sKOq8, &sprMw, &sn15e)
+var mUQKM = l(&sz7pa, &sD2gz, &sznoa)
+var mG6bd = l(&sxivT, &sUvq3, &sZr7Y)
+var m07sN = l(&s3pFH, &scUUg, &sJ0Td, &sz6VZ)
+var mH4dw = l(&sHNrO)
+var mM3p3 = l(&sxWSX, &syYfo, &sTWg5, &sJgAt)
+var mBOnM = l(&s98o5)
+var maMEb = l(&sX2Fh, &svLGb, &sTW4d)
+var mwoCX = l(&sgMRF, &smRHu, &shMqN, &slX7O, &sn3GU, &s9hwm, &shjNm)
+var mVQqo = lh(&hVQqo, &saWla, &sHkkY, &sOzF6, &sRVxi, &s8yhZ, &sopXV, &sKzwK, &soUOC, &sIzOS, &sWSBF, &s4qjN, &s5NFZ, &sBgFa, &s9b4A, &svMuA, &s96sV, &s5rx6, &sOUGa, &slw1z, &sBUDJ, &slE6W, &sgMA8)
+var m2hco = l(&snRVj, &sWE7U, &sN5Bc, &sKN0I, &shZjX, &s2ewL, &s92xd)
+var muBNo = lh(&huBNo, &sFSGA, &sFhOz, &skGQz, &sbgL9, &sNE3K, &snjlC, &s80Xu, &scivI, &spb3y, &smaVo, &srpnF, &ssRh7, &sr4xO, &s8Prh, &s33c2, &swKIu, &smeol)
+var m9P3i = l(&sXp5L)
+var m5hon = l(&sGSsH, &sab6M, &s7dyQ)
+var muhFA = lh(&huhFA, &slVga, &s4ACO, &sRzGu, &sSYks, &seMl0, &s1Gzj, &sScsD, &sk2B7, &sOX67, &s3pOU, &sMI0O)
+var mfQ6I = l(&sPpJ9, &s5RHQ)
+var mpOnk = l(&sMS2h)
+var mX7oz = l(&ssd2n)
+var mhGU5 = l(&spyaX, &s9wPc, &sGcyp, &sW4UR)
+var m70Zz = l(&scMuP, &st4tA, &sOZlz)
+var ma2oT = l(&selBz, &sGScr, &soR7X, &svJGZ)
+var m0EfL = l(&slw1Q, &srAsQ, &srMC9, &s5lhg, &sNTBo)
+var mgdgV = l(&sZMFy)
+var mZhPP = l(&scdHX)
+var m0a0b = l(&sCqnO)
+var m1Olg = l(&sAj6G)
+var m9pNA = l(&sEyqq, &sxrLs)
+var mN4Df = l(&soYp1)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m68UM = l(&slBBp, &shpQk, &sQg1K)
+var mCY49 = l(&spBMR)
+var mBFVN = l(&sefrG, &sMJcB)
+var mJVJB = l(&sgQx1, &smED6)
+var mk1xa = l(&s4P5f, &shZnO, &sG07L, &s252G)
+var mvT8A = l(&suvtv)
+var moot1 = l(&s4fzb, &shGYo, &sSunS)
+var mhAzR = l(&sl2Wj)
+var mUb8X = l(&somHo, &shqVG, &sAggd, &sQcA1, &sXMJ8, &sVXnI, &stboI)
+var mCNqK = l(&sMjpu)
+var moygh = l(&sOoPy, &sxo0X)
+var mVyNT = l(&sN3IP, &sPVal)
+var mMPOC = l(&s6tpU, &s2GQJ)
+var mf3z0 = l(&s8HIz, &sQIoy, &s3Jfy)
+var meFmj = l(&srYjK)
+var mUmwN = l(&sId0L)
+var meRJl = l(&snHXY)
+var mysLu = l(&sMFlS, &s0JXl, &svwXt)
+var m53Ne = l(&sFz92)
+var mAmFb = l(&sFDEp)
+var mcHXG = l(&sTLiM, &s5DUT, &sPm7C)
+var mAFQS = l(&srwK1)
+var mWvtT = l(&s6rpK)
+var mCCOX = l(&snBOP, &sF5pu)
+var mvLHB = l(&sCmn6)
+var m1w28 = l(&sRZtd, &sZKcz)
+var m9DeC = l(&sA09q)
+var mk4tC = l(&sz8oE, &skMYY, &sDk3y, &s7ToT, &sZcUk, &sRKll, &svKEH)
+var mGT26 = l(&sTiKB, &s7VDt)
+var mFaux = l(&sCKG6)
+var mdw9M = l(&szvet)
+var mdSk5 = l(&slVBg)
+var mJSWu = l(&sfs4f, &sZbky)
+var moPHP = l(&sPuCK, &sjoiR)
+var mKt9G = l(&skZg4)
+var mBcjC = l(&sLN7R, &s9C6B, &s0yrN, &szruK, &s0Zyr, &s12Bo)
+var mMbPf = l(&suMxD, &s4tfs)
+var mXNw6 = l(&svBaS, &shcci, &sFL77)
+var mcNjo = l(&sSw24, &sywYj)
+var mhB8E = l(&s0Jvu, &sJo0N, &smTA9, &sfJBF)
+var mOE4C = l(&sRclJ, &shAAL)
+var mlF8I = l(&sost2, &sAN7O, &sEYEJ)
+var mSjSe = l(&suZGM, &sexsm, &s1zj6)
+var mdIDC = l(&skRQD)
+var mmFy9 = l(&suONv, &s0O9U, &sNTiD, &sf5MY, &sFU3J, &ssd9A, &svVmT, &sZ8ri)
+var myCGF = l(&sxBMo, &sM9rc, &szrNM, &soHqs, &sR4oZ, &s8OLb, &sJjGo, &sL5UV)
+var mLCnt = l(&ssD7t, &sSwfj, &sKhoU)
+var mHXUG = l(&stY0p, &sChm5, &sosyM, &skwHh, &sInRp, &sEEuz, &sglmU)
+var mYWgT = l(&sk9TJ, &shEXZ, &ssZJQ, &sZfTH)
+var m0FiX = l(&smnBS, &sF7eY, &sQPnc, &sqSXX, &sz5FB, &sBhQQ, &sPm8I)
+var mWW4u = l(&s6L9g, &s4r3R, &s7L9a, &sdoVt)
+var mDLKR = l(&sz6im, &sQbfD, &sMoHu, &shBCO, &sNy8u, &sbRcZ, &s8WJj, &sKduY)
+var mU1Mq = l(&sGzld, &sqZE8, &sLft9, &s2dL6, &sl37v)
+var mym3s = l(&sbj6m, &sha0g, &spsXE, &sFaVN, &spa5Z, &skDtZ, &saftg, &sg2wC)
+var mHgKw = l(&sAl40, &shSYH)
+var mS83L = l(&sMrEG, &s8YBs, &swPrj, &sPO1s, &s4mbV, &sfgpC)
+var mtD0w = l(&sShzj, &sNx2X)
+var m02Lq = lh(&h02Lq, &sqrHw, &stCXZ, &s9UnD, &sk8od, &sKMm4, &syN4a, &spJa7, &sSdJ6, &sIwLE, &sSNwn)
+var m6Qw4 = l(&sqFC3, &sm6vL, &s0n8x, &se7Ia)
+var mxQNo = l(&s1WgY, &syzrL, &sZEMM, &sONRc, &sa3i3, &syt8h, &sRIaj, &sV3kK)
+var md4Iz = l(&sjZet, &s8Pw8, &sVwZo)
+var mn0mh = lh(&hn0mh, &sub1v, &s7xoX, &sdzFo, &seEg9, &ssMRl, &sv2Ik, &sXMBq, &ssGmt, &sjohq, &skJuF)
+var mba21 = l(&sOrEL, &srODJ, &sNvdP)
+var mgIAM = l(&s2Ak7, &sO7TB, &sifH8, &sUwJd, &szxwU, &sqE9W, &sIQhb)
+var msZI4 = l(&sTEJd, &s7G6l, &sHYMS)
+var mUjsA = l(&shfLF, &s0hfC, &sL6jv, &sDL1U, &sQ9ou)
+var mR5oK = l(&std3n, &sqKdw, &sk21z, &s8yLp, &sCRVA)
+var mstjt = l(&sQV4M)
+var mnzbH = l(&s71H5, &sKXA2)
+var mIooq = l(&swGSY, &s23lB, &szml1, &sHnx4, &sbF2l, &s6TN2, &s3OIt, &skjo4)
+var mp8yg = l(&sZfSO, &sTaLd)
+var mEuQf = l(&sZyPn, &scaUj, &s09L6, &s4mqD, &s5bFd, &s8Hqo, &sn6Li, &sTuAa)
+var mSa2s = l(&s8bsO, &sbm6P, &s28Dg)
+var mqR4U = l(&s6TYU, &sNe5m, &sFfXa, &s80to, &soqoc, &sRuvP)
+var mLcj4 = l(&s8xpK, &s9UVJ, &sv4Dn, &stztd)
+var mNa84 = l(&siL8o, &sfKvq, &seOzS, &sd8A9)
+var mhPqN = l(&sZwPO, &s41TZ)
+var mKJfY = l(&s5rOE, &sRnqJ, &snFHu, &sKMjQ, &sGEZn, &sgbrT, &srjeq, &sG9jZ)
+var mR4P5 = l(&sbdrS, &sOsq5, &s90jy, &s92X7)
+var mn0Ro = l(&sIo3K, &sVZ2L, &sSsDG, &srrdZ, &sZYlM, &s2tAW)
+var mLeu9 = l(&sIWlz, &sCATQ)
+var mEcR2 = l(&sf1SM, &sT10E, &sMwrW, &sIfTp)
+var m4UZy = l(&svz7w, &sdDjt)
+var mRmXi = l(&scS4D, &stP5Z)
+var mOl5U = l(&s2VtL, &sgzs2)
+var maZk7 = l(&snaF4, &sXvOo, &sc62a, &saQAr, &sNl0j)
+var mmuYr = l(&sC109, &sD7UO)
+var mnAo7 = l(&spp19, &sXPVx, &sRxL1, &sEQTg)
+var mdtg5 = l(&sALtL, &sZJHR)
+var mYcm5 = l(&stBKO, &sQ6iu, &sYOvk)
+var mRuGK = l(&sG53Q, &sXvNC)
+var mYW5C = l(&sXPyB, &szNaA, &s2mIS, &sPwKV)
+var mnFBO = l(&sfQ9d, &su0Ef)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sL5MV)
+var msqZN = l(&siU3X, &sxTwB)
+var mBSeM = l(&sXf8e)
+var mVT9T = l(&sUJQx)
+var mncMF = l(&sWOsi, &s7tBa, &sNqch)
+var mytE8 = l(&s0XyN)
+var mwwxk = l(&s4c8E)
+var mYF2u = l(&sJmJF, &sOUOu, &sxZnH)
+var mHpCO = l(&sRXzc, &scMf8)
+var mHL0K = l(&stqNI, &sqzq9)
+var mhBaC = l(&sg9Ip, &saKlP)
+var mgkk2 = l(&sU0re)
+var m6aBP = l(&shzFG, &sVBi0, &seCMZ, &sXIrn, &s5Av4, &svHF8, &sSG7K)
+var mTzlv = l(&sLDXM)
+var mUDbV = l(&s6Q0F)
+var mwNbw = l(&sGbyY)
+var mxCfa = l(&so74I, &sNRwl, &sJ6Ek, &sOTlr, &sQHzz, &sH4QG)
+var mgKXt = l(&sHtwS, &sJonf)
+
+var h62k8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 2, 0, 3, 0, 0, 7, 0, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 4, 0, 0, 8,
+	0, 9, 0, 0, 0, 0, 0, 0,
+}}
+var hUv5w = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 0, 0, 9, 0, 0, 0, 7, 2, 4, 0, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 0, 0,
+	0, 6, 0, 0, 0, 0, 8, 0,
+}}
+var hd4pB = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 3, 0, 0, 0, 0, 9, 0, 0, 0, 0, 7, 4, 8, 0, 5, 1, 0, 0, 0, 2, 0,
+	0, 0, 0, 0, 0, 0, 0, 6,
+}}
+var hMrrM = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 5, 0, 2, 6, 9, 0, 1, 0, 0, 0, 3, 0,
+	0, 0, 0, 0, 0, 0, 0, 7,
+}}
+var hJpYm = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 9, 1, 0, 10, 0, 0, 0, 0, 0, 3, 0, 0, 11, 0, 0, 2, 8, 5, 0, 7,
+	0, 0, 4, 0, 0, 6, 0, 0,
+}}
+var hDAGq = smithy.MemberHash{Seed: 2015, Slots: []uint16{
+	0, 0, 0, 22, 1, 0, 0, 24, 0, 30, 0, 0, 17, 0, 0, 3, 7, 0, 0, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 19, 11, 0, 0, 0, 25, 0, 5, 14, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 15,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 23, 0, 0, 34, 0, 0, 29, 0, 0, 13, 0, 0, 32, 0,
+	0, 37, 0, 8, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 38, 0, 9, 12, 0, 6, 28, 0, 39, 0,
+	0, 0, 0, 0, 0, 0, 35, 16, 20, 0, 0, 4, 0, 0, 27, 0, 0, 33, 0, 0, 0, 26, 0, 31,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hLa9e = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	1, 9, 0, 0, 0, 0, 4, 7, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 5, 0, 0, 0, 0,
+	8, 0, 0, 0, 0, 3, 6, 0,
+}}
+var hV4UB = smithy.MemberHash{Seed: 115, Slots: []uint16{
+	0, 0, 11, 0, 16, 12, 4, 6, 0, 14, 10, 9, 0, 0, 1, 15, 0, 0, 0, 0, 7, 0, 0, 0,
+	2, 0, 0, 3, 5, 13, 0, 8,
+}}
+var h2AH4 = smithy.MemberHash{Seed: 77, Slots: []uint16{
+	0, 0, 12, 0, 4, 0, 8, 0, 0, 0, 10, 1, 3, 0, 0, 0, 0, 6, 0, 5, 13, 0, 0, 9,
+	2, 0, 0, 0, 0, 0, 11, 7,
+}}
+var hm9Ln = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 0, 0, 8, 3, 0, 0, 0, 9, 10, 0,
+	0, 0, 4, 0, 0, 2, 6, 5,
+}}
+var hlMOm = smithy.MemberHash{Seed: 3230, Slots: []uint16{
+	0, 17, 15, 0, 0, 0, 24, 29, 0, 16, 0, 21, 0, 0, 0, 28, 0, 2, 8, 20, 0, 0, 14, 11,
+	0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 10, 0, 22, 3, 13, 27, 25, 19, 1, 6, 0,
+	0, 0, 0, 4, 23, 9, 0, 0, 0, 26, 0, 0, 18, 12, 5, 0,
+}}
+var hegY6 = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 16, 0, 4, 6, 0, 0, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 0, 0, 0, 0, 17, 0, 12, 2, 0, 0, 10, 0, 0, 11, 0, 0, 0, 8, 0,
+	0, 9, 0, 5, 0, 0, 0, 0, 0, 1, 0, 15, 0, 0, 7, 0,
+}}
+var hZkSZ = smithy.MemberHash{Seed: 41, Slots: []uint16{
+	11, 10, 22, 3, 0, 0, 0, 0, 23, 0, 0, 0, 19, 20, 9, 0, 0, 0, 0, 0, 2, 0, 24, 14,
+	0, 0, 0, 5, 8, 0, 0, 0, 0, 0, 15, 1, 0, 0, 13, 21, 18, 4, 0, 0, 0, 0, 0, 6,
+	0, 16, 0, 0, 0, 0, 0, 0, 17, 0, 0, 12, 7, 0, 0, 0,
+}}
+var hVQqo = smithy.MemberHash{Seed: 138, Slots: []uint16{
+	0, 0, 0, 0, 19, 16, 0, 10, 21, 0, 0, 0, 0, 0, 22, 2, 0, 0, 0, 18, 0, 0, 7, 0,
+	0, 11, 0, 0, 15, 0, 6, 8, 0, 0, 0, 20, 1, 0, 14, 0, 0, 0, 4, 0, 0, 17, 0, 12,
+	13, 9, 3, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var huBNo = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 12, 11, 0, 0, 10, 0, 0, 8, 0,
+	0, 6, 0, 0, 14, 9, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+	15, 13, 0, 0, 0, 0, 16, 0, 0, 0, 0, 7, 0, 2, 0, 0,
+}}
+var huhFA = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	8, 0, 0, 0, 0, 2, 0, 1, 0, 0, 3, 0, 9, 0, 0, 0, 0, 0, 0, 4, 10, 0, 0, 0,
+	0, 0, 5, 7, 0, 0, 6, 11,
+}}
+var h02Lq = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 6, 2, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0,
+	0, 9, 0, 0, 1, 10, 4, 3,
+}}
+var hn0mh = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 6, 9, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0,
+	3, 1, 8, 2, 0, 0, 0, 10,
+}}
+
+var sSVCq = s(&iSVCq, nil, nil, kO, &eSVCq)
+var siiVs = s(&iiiVs, nil, nil, kO, &eiiVs)
+var s6N4l = s(&i6N4l, nil, nil, kO, &e6N4l)
+var sEXTf = s(&iEXTf, nil, nil, kO, &eEXTf)
+var sDJZB = s(&iDJZB, nil, nil, kO, &eDJZB)
+var sTEkM = s(&iTEkM, nil, nil, kO, &eTEkM)
+var sf5MW = s(&if5MW, nil, nil, kO, &ef5MW)
+var sIY06 = s(&iIY06, nil, nil, kO, &eIY06)
+var svhtr = s(&ivhtr, nil, nil, kO, &evhtr)
+var sRG4t = s(&iRG4t, nil, nil, kO, &eRG4t)
+var sIfvB = s(&iIfvB, nil, nil, kO, &eIfvB)
+var sj3LA = s(&ij3LA, nil, nil, kO, &ej3LA)
+var s1KCk = s(&i1KCk, nil, nil, kO, &e1KCk)
+var snQQJ = s(&inQQJ, nil, nil, kO, &enQQJ)
+var sxJJz = s(&ixJJz, nil, nil, kO, &exJJz)
+var s2Acb = s(&i2Acb, nil, nil, kO, &e2Acb)
+var sGXGT = s(&iGXGT, nil, nil, kO, &eGXGT)
+var ssyHV = s(&isyHV, nil, nil, kO, &esyHV)
+var sP1o3 = s(&iP1o3, nil, nil, kO, &eP1o3)
+var sKRzY = s(&iKRzY, nil, nil, kO, &eKRzY)
+var sI2XZ = s(&iI2XZ, nil, nil, kO, &eI2XZ)
+var sKvMt = s(&iKvMt, nil, nil, kO, &eKvMt)
+var sDbQA = s(&iDbQA, nil, nil, kO, &eDbQA)
+var svLrN = s(&ivLrN, nil, nil, kO, &evLrN)
+var sUbTu = s(&iUbTu, nil, nil, kO, &eUbTu)
+var sjGdt = s(&ijGdt, nil, nil, kO, &ejGdt)
+var sTITO = s(&iTITO, nil, nil, kO, &eTITO)
+var snXju = s(&inXju, nil, nil, kO, &enXju)
+var sXuvX = s(&iXuvX, nil, nil, kO, &eXuvX)
+var s93Ub = s(&i93Ub, nil, nil, kO, &e93Ub)
+var ssl3G = s(&isl3G, nil, nil, kO, &esl3G)
+var sSYcM = s(&iSYcM, nil, nil, kO, &eSYcM)
+var svFtb = s(&ivFtb, nil, nil, kO, &evFtb)
+var slK8c = s(&ilK8c, nil, nil, kO, &elK8c)
+var sx8gZ = s(&ix8gZ, nil, nil, kO, &ex8gZ)
+var szBqM = s(&izBqM, nil, nil, kO, &ezBqM)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var szYmQ = s(&izYmQ, nil, nil, kO, &ezYmQ)
+var scxMf = s(&icxMf, nil, nil, kO, &ecxMf)
+var sY6Wx = s(&iY6Wx, nil, nil, kO, &eY6Wx)
+var sjwxQ = s(&ijwxQ, nil, nil, kO, &ejwxQ)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sb9bm = s(&ib9bm, nil, nil, kO, &eb9bm)
+var sO50q = s(&iO50q, nil, nil, kO, &eO50q)
+var sDDi1 = s(&iDDi1, nil, nil, kO, &eDDi1)
+var s6ooc = s(&i6ooc, nil, nil, kO, &e6ooc)
+var s8Vus = s(&i8Vus, nil, nil, kV, &e8Vus)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sMev1 = s(&iMev1, &mMev1, nil, ke, &eMev1)
+var sbSUO = f("PAYER", &pUnit, nil, nil, kT, &ebSUO)
+var sJAOb = f("LINKED", &pUnit, nil, nil, kT, &eJAOb)
+var sJkAP = s(&iJkAP, nil, nil, ks, &eJkAP)
+var sTClj = s(&iTClj, nil, nil, ks, &eTClj)
+var sRP67 = s(&iRP67, nil, nil, ki, &eRP67)
+var sc2Di = s(&ic2Di, &mc2Di, nil, kT, &ec2Di)
+var sVdbS = f("SavingsPlansPurchaseAnalysisDetails", &iVQqo, &mVQqo, nil, kT, &eVdbS)
+var sQyTu = s(&iQyTu, nil, nil, ks, &eQyTu)
+var sow9N = s(&iow9N, &mow9N, nil, kL, &eow9N)
+var sh1ZW = f("member", &iQyTu, nil, nil, ks, &eh1ZW)
+var sWP3H = s(&iWP3H, &mWP3H, &t1, kT, &eWP3H)
+var siIEB = f("Message", &iuPT3, nil, nil, ks, &eiIEB)
+var sFaaK = s(&iFaaK, &mFaaK, nil, ke, &eFaaK)
+var sYrDp = f("SUCCEEDED", &pUnit, nil, nil, kT, &eYrDp)
+var shMpx = f("PROCESSING", &pUnit, nil, nil, kT, &ehMpx)
+var sNfiR = f("FAILED", &pUnit, nil, nil, kT, &eNfiR)
+var sigxQ = s(&iigxQ, &migxQ, nil, kT, &eigxQ)
+var skqvw = f("EstimatedCompletionTime", &i2cYH, nil, nil, ks, &ekqvw)
+var szEj1 = f("AnalysisCompletionTime", &i2cYH, nil, nil, ks, &ezEj1)
+var sitQt = f("AnalysisStartedTime", &i2cYH, nil, nil, ks, &eitQt)
+var sWbZG = f("AnalysisStatus", &iFaaK, &mFaaK, nil, ke, &eWbZG)
+var sEZgD = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eEZgD)
+var szrFx = f("AnalysisId", &iQyTu, nil, nil, ks, &ezrFx)
+var sIaBk = f("CommitmentPurchaseAnalysisConfiguration", &i2vRt, &m2vRt, nil, kT, &eIaBk)
+var sDPV0 = s(&iDPV0, &mDPV0, nil, kL, &eDPV0)
+var seebT = f("member", &iigxQ, &migxQ, nil, kT, &eeebT)
+var sFhLE = s(&iFhLE, &mFhLE, nil, ke, &eFhLE)
+var sn9fk = f("MAX_SAVINGS", &pUnit, nil, nil, kT, &en9fk)
+var sJoQD = f("CUSTOM_COMMITMENT", &pUnit, nil, nil, kT, &eJoQD)
+var sAZ9J = f("TARGET_AVERAGE_COVERAGE", &pUnit, nil, nil, kT, &eAZ9J)
+var sfMhu = s(&ifMhu, &mfMhu, nil, kL, &efMhu)
+var sY5Zx = f("member", &i62k8, &m62k8, nil, kT, &eY5Zx)
+var s62k8 = s(&i62k8, &m62k8, nil, kT, &e62k8)
+var s6Egi = f("AnomalyId", &iLQh6, nil, nil, ks, &e6Egi)
+var szipn = f("AnomalyStartDate", &iRw85, nil, nil, ks, &ezipn)
+var sWbHH = f("AnomalyEndDate", &iRw85, nil, nil, ks, &eWbHH)
+var sGIWG = f("DimensionValue", &iLQh6, nil, nil, ks, &eGIWG)
+var s8llj = f("RootCauses", &i1w90, &m1w90, nil, kL, &e8llj)
+var szqxn = f("AnomalyScore", &iHRKS, &mHRKS, nil, kT, &ezqxn)
+var sK4eX = f("Impact", &iGQPZ, &mGQPZ, nil, kT, &eK4eX)
+var sqe9L = f("MonitorArn", &iLQh6, nil, nil, ks, &eqe9L)
+var sFPqy = f("Feedback", &i9mEl, &m9mEl, nil, ke, &eFPqy)
+var s8Vv2 = s(&i8Vv2, &m8Vv2, nil, kT, &e8Vv2)
+var slDGk = f("StartDate", &iRw85, nil, nil, ks, &elDGk)
+var sfqi0 = f("EndDate", &iRw85, nil, nil, ks, &efqi0)
+var s9mEl = s(&i9mEl, &m9mEl, nil, ke, &e9mEl)
+var sfFnl = f("YES", &pUnit, nil, nil, kT, &efFnl)
+var sFFsC = f("NO", &pUnit, nil, nil, kT, &eFFsC)
+var s8LMH = f("PLANNED_ACTIVITY", &pUnit, nil, nil, kT, &e8LMH)
+var sUv5w = s(&iUv5w, &mUv5w, nil, kT, &eUv5w)
+var sq78a = f("MonitorArn", &iLQh6, nil, nil, ks, &eq78a)
+var ss6KU = f("MonitorName", &iLQh6, nil, nil, ks, &es6KU)
+var saHF5 = f("CreationDate", &iRw85, nil, nil, ks, &eaHF5)
+var sOgDD = f("LastUpdatedDate", &iRw85, nil, nil, ks, &eOgDD)
+var smSOg = f("LastEvaluatedDate", &iRw85, nil, nil, ks, &emSOg)
+var sV9gx = f("MonitorType", &i33fq, &m33fq, nil, ke, &eV9gx)
+var sII4Q = f("MonitorDimension", &iEiob, &mEiob, nil, ke, &eII4Q)
+var shwNM = f("MonitorSpecification", &iG1QZ, &mG1QZ, nil, kT, &ehwNM)
+var sAm2O = f("DimensionalValueCount", &i1bn6, nil, nil, ki, &eAm2O)
+var swEyw = s(&iwEyw, &mwEyw, nil, kL, &ewEyw)
+var stBHz = f("member", &iUv5w, &mUv5w, nil, kT, &etBHz)
+var sHRKS = s(&iHRKS, &mHRKS, nil, kT, &eHRKS)
+var sESbR = f("MaxScore", &iygrQ, nil, nil, kx, &eESbR)
+var s4odY = f("CurrentScore", &iygrQ, nil, nil, kx, &e4odY)
+var swYkm = s(&iwYkm, &mwYkm, nil, kT, &ewYkm)
+var scDX1 = f("SubscriptionArn", &iLQh6, nil, nil, ks, &ecDX1)
+var syEcV = f("AccountId", &iLQh6, nil, nil, ks, &eyEcV)
+var s3ARP = f("MonitorArnList", &ieHYz, &meHYz, nil, kL, &e3ARP)
+var s8MaG = f("Subscribers", &iCY49, &mCY49, nil, kL, &e8MaG)
+var sz4YW = f("Threshold", &i7tDx, nil, nil, kx, &ez4YW)
+var s5B1G = f("Frequency", &iyuWY, &myuWY, nil, ke, &e5B1G)
+var sWdjM = f("SubscriptionName", &iLQh6, nil, nil, ks, &eWdjM)
+var smg1L = f("ThresholdExpression", &iG1QZ, &mG1QZ, nil, kT, &emg1L)
+var syuWY = s(&iyuWY, &myuWY, nil, ke, &eyuWY)
+var snvCy = f("DAILY", &pUnit, nil, nil, kT, &envCy)
+var sjR4R = f("IMMEDIATE", &pUnit, nil, nil, kT, &ejR4R)
+var sB6ek = f("WEEKLY", &pUnit, nil, nil, kT, &eB6ek)
+var sj6KJ = s(&ij6KJ, &mj6KJ, nil, kL, &ej6KJ)
+var spZLd = f("member", &iwYkm, &mwYkm, nil, kT, &epZLd)
+var snEpS = s(&inEpS, &mnEpS, nil, kM, &enEpS)
+var sr0Be = f("key", &iLQh6, nil, nil, ks, &er0Be)
+var sCjtW = f("value", &iYB3y, nil, nil, kl, &eCjtW)
+var sum0f = s(&ium0f, &mum0f, nil, ke, &eum0f)
+var sMNGG = f("SERVICE", &pUnit, nil, nil, kT, &eMNGG)
+var sN8p9 = f("RESOURCE", &pUnit, nil, nil, kT, &eN8p9)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kM, &eOwgy)
+var s33l8 = f("key", &ieGAF, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &ie00n, nil, nil, ks, &eIOXc)
+var seGAF = s(&ieGAF, nil, nil, ks, &eeGAF)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var seWik = s(&ieWik, &meWik, &t1, kT, &eeWik)
+var sDrl1 = f("Message", &iuPT3, nil, nil, ks, &eDrl1)
+var sj1x7 = s(&ij1x7, &mj1x7, &t2, kT, &ej1x7)
+var s4VyG = f("Message", &iuPT3, nil, nil, ks, &e4VyG)
+var syscH = s(&iyscH, nil, nil, ks, &eyscH)
+var sQhus = s(&iQhus, &mQhus, &t2, kT, &eQhus)
+var sVONW = f("Message", &iuPT3, nil, nil, ks, &eVONW)
+var s2vRt = s(&i2vRt, &m2vRt, nil, kT, &e2vRt)
+var srwQV = f("SavingsPlansPurchaseAnalysisConfiguration", &iwoCX, &mwoCX, nil, kT, &erwQV)
+var sD5Zx = s(&iD5Zx, &mD5Zx, nil, kM, &eD5Zx)
+var scjve = f("key", &itfSC, nil, nil, ks, &ecjve)
+var sjDx4 = f("value", &ie3q2, &me3q2, nil, kT, &ejDx4)
+var se3q2 = s(&ie3q2, &me3q2, nil, kT, &ee3q2)
+var sddDm = f("BaselineTimePeriodAmount", &iLQh6, nil, nil, ks, &eddDm)
+var sbPga = f("ComparisonTimePeriodAmount", &iLQh6, nil, nil, ks, &ebPga)
+var s68vm = f("Difference", &iLQh6, nil, nil, ks, &e68vm)
+var sD3lI = f("Unit", &iLQh6, nil, nil, ks, &eD3lI)
+var sMFtB = s(&iMFtB, &mMFtB, nil, ke, &eMFtB)
+var sbd3S = f("COST_AND_USAGE", &pUnit, nil, nil, kT, &ebd3S)
+var sqiRY = f("RESERVATIONS", &pUnit, nil, nil, kT, &eqiRY)
+var srsVz = f("SAVINGS_PLANS", &pUnit, nil, nil, kT, &ersVz)
+var ssqHS = s(&isqHS, &msqHS, nil, kT, &esqHS)
+var sjkgq = f("TagKey", &inU9A, nil, nil, ks, &ejkgq)
+var sxxgK = f("Type", &iOzr6, &mOzr6, nil, ke, &exxgK)
+var sO7DM = f("Status", &is2E2, &ms2E2, nil, ke, &eO7DM)
+var sjLjk = f("LastUpdatedDate", &i2cYH, nil, nil, ks, &ejLjk)
+var szNlH = f("LastUsedDate", &i2cYH, nil, nil, ks, &ezNlH)
+var sQ19d = s(&iQ19d, &mQ19d, nil, kT, &eQ19d)
+var scOgH = f("BackfillFrom", &i2cYH, nil, nil, ks, &ecOgH)
+var sdfrJ = f("RequestedAt", &i2cYH, nil, nil, ks, &edfrJ)
+var s2uzB = f("CompletedAt", &i2cYH, nil, nil, ks, &e2uzB)
+var sFXCP = f("BackfillStatus", &iL7nK, &mL7nK, nil, ke, &eFXCP)
+var skqPS = f("LastUpdatedAt", &i2cYH, nil, nil, ks, &ekqPS)
+var sbsTC = s(&ibsTC, &mbsTC, nil, kL, &ebsTC)
+var sqYkh = f("member", &iQ19d, &mQ19d, nil, kT, &eqYkh)
+var sL7nK = s(&iL7nK, &mL7nK, nil, ke, &eL7nK)
+var sWjZR = f("SUCCEEDED", &pUnit, nil, nil, kT, &eWjZR)
+var sRdmh = f("PROCESSING", &pUnit, nil, nil, kT, &eRdmh)
+var slY9B = f("FAILED", &pUnit, nil, nil, kT, &elY9B)
+var sq9GQ = s(&iq9GQ, &mq9GQ, nil, kL, &eq9GQ)
+var sRnkB = f("member", &inU9A, nil, nil, ks, &eRnkB)
+var svK4O = s(&ivK4O, &mvK4O, nil, kL, &evK4O)
+var sFSJ5 = f("member", &isqHS, &msqHS, nil, kT, &eFSJ5)
+var sYEYh = s(&iYEYh, nil, nil, ki, &eYEYh)
+var ss2E2 = s(&is2E2, &ms2E2, nil, ke, &es2E2)
+var sjBuI = f("ACTIVE", &pUnit, nil, nil, kT, &ejBuI)
+var sn7IE = f("INACTIVE", &pUnit, nil, nil, kT, &en7IE)
+var sGbst = s(&iGbst, &mGbst, nil, kT, &eGbst)
+var sGSWD = f("TagKey", &inU9A, nil, nil, ks, &eGSWD)
+var sZnyT = f("Status", &is2E2, &ms2E2, nil, ke, &eZnyT)
+var s7j8U = s(&i7j8U, &m7j8U, nil, kL, &e7j8U)
+var sZNeU = f("member", &iGbst, &mGbst, nil, kT, &eZNeU)
+var sOzr6 = s(&iOzr6, &mOzr6, nil, ke, &eOzr6)
+var sgeEu = f("AWS_GENERATED", &pUnit, nil, nil, kT, &egeEu)
+var s0YOQ = f("USER_DEFINED", &pUnit, nil, nil, kT, &e0YOQ)
+var szTr9 = s(&izTr9, &mzTr9, nil, kT, &ezTr9)
+var stEFh = f("CostAndUsageSelector", &iG1QZ, &mG1QZ, nil, kT, &etEFh)
+var sdFht = f("Metrics", &iD5Zx, &mD5Zx, nil, kM, &edFht)
+var suSHr = s(&iuSHr, &muSHr, nil, kL, &euSHr)
+var szTGv = f("member", &izTr9, &mzTr9, nil, kT, &ezTGv)
+var sNeLQ = s(&iNeLQ, nil, nil, ki, &eNeLQ)
+var sd4pB = s(&id4pB, &md4pB, nil, kT, &ed4pB)
+var sHHbG = f("CostCategoryArn", &ic9eP, nil, nil, ks, &eHHbG)
+var sXNm6 = f("EffectiveStart", &i2cYH, nil, nil, ks, &eXNm6)
+var s68gb = f("EffectiveEnd", &i2cYH, nil, nil, ks, &e68gb)
+var s6fm2 = f("Name", &i0dOL, nil, nil, ks, &e6fm2)
+var sZHC3 = f("RuleVersion", &iOfJB, &mOfJB, nil, ke, &eZHC3)
+var sF9IQ = f("Rules", &iBGiT, &mBGiT, nil, kL, &eF9IQ)
+var ssptF = f("SplitChargeRules", &irp6N, &mrp6N, nil, kL, &esptF)
+var sui8J = f("ProcessingStatus", &iJyAq, &mJyAq, nil, kL, &eui8J)
+var s7Dau = f("DefaultValue", &iWN2d, nil, nil, ks, &e7Dau)
+var sL9tm = s(&iL9tm, &mL9tm, nil, kT, &eL9tm)
+var s3q1k = f("DimensionName", &iBycI, &mBycI, nil, ke, &e3q1k)
+var sTQKL = f("DimensionKey", &iLQh6, nil, nil, ks, &eTQKL)
+var sBycI = s(&iBycI, &mBycI, nil, ke, &eBycI)
+var sQi9z = f("LINKED_ACCOUNT_NAME", &pUnit, nil, nil, kT, &eQi9z)
+var stVzv = f("TAG", &pUnit, nil, nil, kT, &etVzv)
+var saJoT = s(&iaJoT, nil, nil, ki, &eaJoT)
+var s0dOL = s(&i0dOL, nil, nil, ks, &e0dOL)
+var seun8 = s(&ieun8, &meun8, nil, kL, &eeun8)
+var sEYVm = f("member", &i0dOL, nil, nil, ks, &eEYVm)
+var stK4U = s(&itK4U, &mtK4U, nil, kT, &etK4U)
+var sjRk3 = f("Component", &ihHTK, &mhHTK, nil, ke, &ejRk3)
+var s83qk = f("Status", &iOnja, &mOnja, nil, ke, &e83qk)
+var sJyAq = s(&iJyAq, &mJyAq, nil, kL, &eJyAq)
+var s5ya0 = f("member", &itK4U, &mtK4U, nil, kT, &e5ya0)
+var sMrrM = s(&iMrrM, &mMrrM, nil, kT, &eMrrM)
+var szEvy = f("CostCategoryArn", &ic9eP, nil, nil, ks, &ezEvy)
+var s9K34 = f("Name", &i0dOL, nil, nil, ks, &e9K34)
+var sMVMK = f("EffectiveStart", &i2cYH, nil, nil, ks, &eMVMK)
+var snesb = f("EffectiveEnd", &i2cYH, nil, nil, ks, &enesb)
+var stQU3 = f("NumberOfRules", &i1bn6, nil, nil, ki, &etQU3)
+var sEHx8 = f("ProcessingStatus", &iJyAq, &mJyAq, nil, kL, &eEHx8)
+var s3Nqv = f("Values", &iXrP6, &mXrP6, nil, kL, &e3Nqv)
+var sSjBj = f("DefaultValue", &iWN2d, nil, nil, ks, &eSjBj)
+var sjT7u = f("SupportedResourceTypes", &iI62q, &mI62q, nil, kL, &ejT7u)
+var s6Pqd = s(&i6Pqd, &m6Pqd, nil, kL, &e6Pqd)
+var sgKcg = f("member", &iMrrM, &mMrrM, nil, kT, &egKcg)
+var slKml = s(&ilKml, &mlKml, nil, kT, &elKml)
+var sf9Ke = f("ResourceArn", &iTcBp, nil, nil, ks, &ef9Ke)
+var sngUL = f("CostCategoryName", &i0dOL, nil, nil, ks, &engUL)
+var sLRNg = f("CostCategoryArn", &ic9eP, nil, nil, ks, &eLRNg)
+var spkzl = s(&ipkzl, &mpkzl, nil, kL, &epkzl)
+var s1Y6G = f("member", &ilKml, &mlKml, nil, kT, &e1Y6G)
+var sMlXJ = s(&iMlXJ, &mMlXJ, nil, kT, &eMlXJ)
+var shsjb = f("Value", &iWN2d, nil, nil, ks, &ehsjb)
+var sUEz3 = f("Rule", &iG1QZ, &mG1QZ, nil, kT, &eUEz3)
+var sCaFN = f("InheritedValue", &iL9tm, &mL9tm, nil, kT, &eCaFN)
+var sjv2s = f("Type", &i5Fbh, &m5Fbh, nil, ke, &ejv2s)
+var sBGiT = s(&iBGiT, &mBGiT, nil, kL, &eBGiT)
+var sNU34 = f("member", &iMlXJ, &mMlXJ, nil, kT, &eNU34)
+var s5Fbh = s(&i5Fbh, &m5Fbh, nil, ke, &e5Fbh)
+var s8HEG = f("REGULAR", &pUnit, nil, nil, kT, &e8HEG)
+var sA3w5 = f("INHERITED_VALUE", &pUnit, nil, nil, kT, &eA3w5)
+var sOfJB = s(&iOfJB, &mOfJB, nil, ke, &eOfJB)
+var seswy = f("CostCategoryExpressionV1", &pUnit, nil, nil, kT, &eeswy)
+var sfwdl = s(&ifwdl, &mfwdl, nil, ke, &efwdl)
+var sPS0v = f("FIXED", &pUnit, nil, nil, kT, &ePS0v)
+var seltQ = f("PROPORTIONAL", &pUnit, nil, nil, kT, &eeltQ)
+var saXzt = f("EVEN", &pUnit, nil, nil, kT, &eaXzt)
+var s6qHC = s(&i6qHC, &m6qHC, nil, kT, &e6qHC)
+var stkt1 = f("Source", &iLQh6, nil, nil, ks, &etkt1)
+var skmcT = f("Targets", &iqJYs, &mqJYs, nil, kL, &ekmcT)
+var sukKr = f("Method", &ifwdl, &mfwdl, nil, ke, &eukKr)
+var sDOy4 = f("Parameters", &iguCd, &mguCd, nil, kL, &eDOy4)
+var s3dIu = s(&i3dIu, &m3dIu, nil, kT, &e3dIu)
+var sDS5V = f("Type", &i1EX8, &m1EX8, nil, ke, &eDS5V)
+var sbIS7 = f("Values", &im741, &mm741, nil, kL, &ebIS7)
+var sguCd = s(&iguCd, &mguCd, nil, kL, &eguCd)
+var sYOnQ = f("member", &i3dIu, &m3dIu, nil, kT, &eYOnQ)
+var s1EX8 = s(&i1EX8, &m1EX8, nil, ke, &e1EX8)
+var scZL2 = f("ALLOCATION_PERCENTAGES", &pUnit, nil, nil, kT, &ecZL2)
+var sm741 = s(&im741, &mm741, nil, kL, &em741)
+var s55sH = f("member", &iLQh6, nil, nil, ks, &e55sH)
+var srp6N = s(&irp6N, &mrp6N, nil, kL, &erp6N)
+var shR5W = f("member", &i6qHC, &m6qHC, nil, kT, &ehR5W)
+var sqJYs = s(&iqJYs, &mqJYs, nil, kL, &eqJYs)
+var sCT9y = f("member", &iLQh6, nil, nil, ks, &eCT9y)
+var sOnja = s(&iOnja, &mOnja, nil, ke, &eOnja)
+var s8fXK = f("PROCESSING", &pUnit, nil, nil, kT, &e8fXK)
+var s93ra = f("APPLIED", &pUnit, nil, nil, kT, &e93ra)
+var shHTK = s(&ihHTK, &mhHTK, nil, ke, &ehHTK)
+var s5RPD = f("COST_EXPLORER", &pUnit, nil, nil, kT, &e5RPD)
+var sWN2d = s(&iWN2d, nil, nil, ks, &eWN2d)
+var swCWJ = s(&iwCWJ, &mwCWJ, nil, kT, &ewCWJ)
+var smp5M = f("Key", &i0dOL, nil, nil, ks, &emp5M)
+var sxra8 = f("Values", &iWvtT, &mWvtT, nil, kL, &exra8)
+var sOLqi = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eOLqi)
+var sXrP6 = s(&iXrP6, &mXrP6, nil, kL, &eXrP6)
+var sYPZN = f("member", &iWN2d, nil, nil, ks, &eYPZN)
+var sWP2a = s(&iWP2a, &mWP2a, nil, kT, &eWP2a)
+var s8nXI = f("CostSelector", &iG1QZ, &mG1QZ, nil, kT, &e8nXI)
+var sOeoh = f("Metrics", &iD5Zx, &mD5Zx, nil, kM, &eOeoh)
+var sirKs = f("CostDrivers", &i1Lh8, &m1Lh8, nil, kL, &eirKs)
+var se4Yt = s(&ie4Yt, &me4Yt, nil, kL, &ee4Yt)
+var sBhqb = f("member", &iWP2a, &mWP2a, nil, kT, &eBhqb)
+var sKmBM = s(&iKmBM, nil, nil, ki, &eKmBM)
+var syJpp = s(&iyJpp, &myJpp, nil, kT, &eyJpp)
+var sLUIn = f("Type", &iLQh6, nil, nil, ks, &eLUIn)
+var s8VDb = f("Name", &iLQh6, nil, nil, ks, &e8VDb)
+var sp7RR = f("Metrics", &iD5Zx, &mD5Zx, nil, kM, &ep7RR)
+var s1Lh8 = s(&i1Lh8, &m1Lh8, nil, kL, &e1Lh8)
+var s4F0V = f("member", &iyJpp, &myJpp, nil, kT, &e4F0V)
+var smeGh = s(&imeGh, &mmeGh, nil, kT, &emeGh)
+var spMbB = f("CoverageHours", &iY6oM, &mY6oM, nil, kT, &epMbB)
+var syl2r = f("CoverageNormalizedUnits", &ipLrN, &mpLrN, nil, kT, &eyl2r)
+var sUaWE = f("CoverageCost", &icKba, &mcKba, nil, kT, &eUaWE)
+var sowRh = s(&iowRh, &mowRh, nil, kT, &eowRh)
+var sVteL = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eVteL)
+var s7AeA = f("Groups", &iSGKh, &mSGKh, nil, kL, &e7AeA)
+var sh8Ew = f("Total", &imeGh, &mmeGh, nil, kT, &eh8Ew)
+var scKba = s(&icKba, &mcKba, nil, kT, &ecKba)
+var sVnnj = f("OnDemandCost", &ixLop, nil, nil, ks, &eVnnj)
+var sY6oM = s(&iY6oM, &mY6oM, nil, kT, &eY6oM)
+var sYLn6 = f("OnDemandHours", &iNXJZ, nil, nil, ks, &eYLn6)
+var s6Ofq = f("ReservedHours", &i1xUS, nil, nil, ks, &e6Ofq)
+var sPd4t = f("TotalRunningHours", &im2nt, nil, nil, ks, &ePd4t)
+var s2ml3 = f("CoverageHoursPercentage", &iTPC8, nil, nil, ks, &e2ml3)
+var sTPC8 = s(&iTPC8, nil, nil, ks, &eTPC8)
+var spLrN = s(&ipLrN, &mpLrN, nil, kT, &epLrN)
+var sXVBh = f("OnDemandNormalizedUnits", &iY4xR, nil, nil, ks, &eXVBh)
+var sA2BD = f("ReservedNormalizedUnits", &iCtdQ, nil, nil, ks, &eA2BD)
+var sG3NI = f("TotalRunningNormalizedUnits", &iN8KV, nil, nil, ks, &eG3NI)
+var sojeZ = f("CoverageNormalizedUnitsPercentage", &ihUA9, nil, nil, ks, &eojeZ)
+var shUA9 = s(&ihUA9, nil, nil, ks, &ehUA9)
+var sAldc = s(&iAldc, &mAldc, nil, kL, &eAldc)
+var szXKt = f("member", &iowRh, &mowRh, nil, kT, &ezXKt)
+var sJpYm = s(&iJpYm, &mJpYm, nil, kT, &eJpYm)
+var sdd8c = f("ResourceId", &iLQh6, nil, nil, ks, &edd8c)
+var s1fXi = f("InstanceName", &iLQh6, nil, nil, ks, &e1fXi)
+var sc5hG = f("Tags", &ihAzR, &mhAzR, nil, kL, &ec5hG)
+var sRnOf = f("ResourceDetails", &iPu96, &mPu96, nil, kT, &eRnOf)
+var s6bm3 = f("ResourceUtilization", &ihNmh, &mhNmh, nil, kT, &e6bm3)
+var sv37v = f("ReservationCoveredHoursInLookbackPeriod", &iLQh6, nil, nil, ks, &ev37v)
+var s19wl = f("SavingsPlansCoveredHoursInLookbackPeriod", &iLQh6, nil, nil, ks, &e19wl)
+var sYsYA = f("OnDemandHoursInLookbackPeriod", &iLQh6, nil, nil, ks, &eYsYA)
+var sdl45 = f("TotalRunningHoursInLookbackPeriod", &iLQh6, nil, nil, ks, &edl45)
+var s0qWc = f("MonthlyCost", &iLQh6, nil, nil, ks, &e0qWc)
+var sP316 = f("CurrencyCode", &iLQh6, nil, nil, ks, &eP316)
+var sahcX = s(&iahcX, &mahcX, &t2, kT, &eahcX)
+var scoP7 = f("Message", &iuPT3, nil, nil, ks, &ecoP7)
+var swrGb = s(&iwrGb, &mwrGb, nil, kT, &ewrGb)
+var sbvi9 = f("Start", &iRw85, nil, nil, ks, &ebvi9)
+var skvQZ = f("End", &iRw85, nil, nil, ks, &ekvQZ)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var stby6 = f("AZ", &pUnit, nil, nil, kT, &etby6)
+var sQKbs = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &eQKbs)
+var s37TU = f("LINKED_ACCOUNT", &pUnit, nil, nil, kT, &e37TU)
+var sDd2J = f("PAYER_ACCOUNT", &pUnit, nil, nil, kT, &eDd2J)
+var s0Pl3 = f("LINKED_ACCOUNT_NAME", &pUnit, nil, nil, kT, &e0Pl3)
+var sauOX = f("OPERATION", &pUnit, nil, nil, kT, &eauOX)
+var s4Vpx = f("PURCHASE_TYPE", &pUnit, nil, nil, kT, &e4Vpx)
+var sx5mv = f("REGION", &pUnit, nil, nil, kT, &ex5mv)
+var sWfQv = f("SERVICE", &pUnit, nil, nil, kT, &eWfQv)
+var s6CPZ = f("SERVICE_CODE", &pUnit, nil, nil, kT, &e6CPZ)
+var sY6Gu = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eY6Gu)
+var sn9Rl = f("USAGE_TYPE_GROUP", &pUnit, nil, nil, kT, &en9Rl)
+var sSVeV = f("RECORD_TYPE", &pUnit, nil, nil, kT, &eSVeV)
+var sp6PD = f("OPERATING_SYSTEM", &pUnit, nil, nil, kT, &ep6PD)
+var sQcKF = f("TENANCY", &pUnit, nil, nil, kT, &eQcKF)
+var sCKDm = f("SCOPE", &pUnit, nil, nil, kT, &eCKDm)
+var sVzzA = f("PLATFORM", &pUnit, nil, nil, kT, &eVzzA)
+var saMIz = f("SUBSCRIPTION_ID", &pUnit, nil, nil, kT, &eaMIz)
+var sxAjl = f("LEGAL_ENTITY_NAME", &pUnit, nil, nil, kT, &exAjl)
+var ssJ3d = f("DEPLOYMENT_OPTION", &pUnit, nil, nil, kT, &esJ3d)
+var sL2mc = f("DATABASE_ENGINE", &pUnit, nil, nil, kT, &eL2mc)
+var shPKd = f("CACHE_ENGINE", &pUnit, nil, nil, kT, &ehPKd)
+var sZ5nu = f("INSTANCE_TYPE_FAMILY", &pUnit, nil, nil, kT, &eZ5nu)
+var szKMJ = f("BILLING_ENTITY", &pUnit, nil, nil, kT, &ezKMJ)
+var sHPel = f("RESERVATION_ID", &pUnit, nil, nil, kT, &eHPel)
+var sF5z6 = f("RESOURCE_ID", &pUnit, nil, nil, kT, &eF5z6)
+var s89OF = f("RIGHTSIZING_TYPE", &pUnit, nil, nil, kT, &e89OF)
+var sf2bh = f("SAVINGS_PLANS_TYPE", &pUnit, nil, nil, kT, &ef2bh)
+var s4J37 = f("SAVINGS_PLAN_ARN", &pUnit, nil, nil, kT, &e4J37)
+var sEnAu = f("PAYMENT_OPTION", &pUnit, nil, nil, kT, &eEnAu)
+var sz8oM = f("AGREEMENT_END_DATE_TIME_AFTER", &pUnit, nil, nil, kT, &ez8oM)
+var slOgW = f("AGREEMENT_END_DATE_TIME_BEFORE", &pUnit, nil, nil, kT, &elOgW)
+var sBPeE = f("INVOICING_ENTITY", &pUnit, nil, nil, kT, &eBPeE)
+var sHL13 = f("ANOMALY_TOTAL_IMPACT_ABSOLUTE", &pUnit, nil, nil, kT, &eHL13)
+var saiba = f("ANOMALY_TOTAL_IMPACT_PERCENTAGE", &pUnit, nil, nil, kT, &eaiba)
+var scqJw = f("PRODUCT_ATTRIBUTE", &pUnit, nil, nil, kT, &ecqJw)
+var sRzqU = f("IDENTITY_CENTER_USER", &pUnit, nil, nil, kT, &eRzqU)
+var sdNqw = f("IAM_PRINCIPAL", &pUnit, nil, nil, kT, &edNqw)
+var sh2Ii = f("IDENTITY_CENTER_GROUP", &pUnit, nil, nil, kT, &eh2Ii)
+var sw34p = s(&iw34p, nil, nil, ks, &ew34p)
+var swZfm = s(&iwZfm, &mwZfm, nil, kT, &ewZfm)
+var sYwlI = f("Key", &iDAGq, &mDAGq, nil, ke, &eYwlI)
+var smWbD = f("Values", &iWvtT, &mWvtT, nil, kL, &emWbD)
+var sBm4u = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eBm4u)
+var s46yN = s(&i46yN, &m46yN, nil, kT, &e46yN)
+var scbVj = f("Value", &i6R8s, nil, nil, ks, &ecbVj)
+var syC6C = f("Attributes", &iOwgy, &mOwgy, nil, kM, &eyC6C)
+var sPsWu = s(&iPsWu, &mPsWu, nil, kL, &ePsWu)
+var smvOB = f("member", &i46yN, &m46yN, nil, kT, &emvOB)
+var s8tRx = s(&i8tRx, &m8tRx, nil, kT, &e8tRx)
+var s5Qe5 = f("DiskReadOpsPerSecond", &iLQh6, nil, nil, ks, &e5Qe5)
+var s4fkq = f("DiskWriteOpsPerSecond", &iLQh6, nil, nil, ks, &e4fkq)
+var sZgQr = f("DiskReadBytesPerSecond", &iLQh6, nil, nil, ks, &eZgQr)
+var sPHbj = f("DiskWriteBytesPerSecond", &iLQh6, nil, nil, ks, &ePHbj)
+var sh7OS = s(&ih7OS, &mh7OS, nil, kT, &eh7OS)
+var swCs6 = f("CapacityUnits", &iLQh6, nil, nil, ks, &ewCs6)
+var s0mvb = f("Region", &iLQh6, nil, nil, ks, &e0mvb)
+var slAOi = s(&ilAOi, &mlAOi, nil, kT, &elAOi)
+var sS6eo = f("EbsReadOpsPerSecond", &iLQh6, nil, nil, ks, &eS6eo)
+var sGPYC = f("EbsWriteOpsPerSecond", &iLQh6, nil, nil, ks, &eGPYC)
+var srqhf = f("EbsReadBytesPerSecond", &iLQh6, nil, nil, ks, &erqhf)
+var sUswA = f("EbsWriteBytesPerSecond", &iLQh6, nil, nil, ks, &eUswA)
+var sT5xo = s(&iT5xo, &mT5xo, nil, kT, &eT5xo)
+var sblEm = f("Family", &iLQh6, nil, nil, ks, &eblEm)
+var sBbeO = f("InstanceType", &iLQh6, nil, nil, ks, &eBbeO)
+var sBoZy = f("Region", &iLQh6, nil, nil, ks, &eBoZy)
+var sH0Hi = f("AvailabilityZone", &iLQh6, nil, nil, ks, &eH0Hi)
+var s6b9r = f("Platform", &iLQh6, nil, nil, ks, &e6b9r)
+var s47ZJ = f("Tenancy", &iLQh6, nil, nil, ks, &e47ZJ)
+var sXFFl = f("CurrentGeneration", &i5M8p, nil, nil, kz, &eXFFl)
+var s4row = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &e4row)
+var sLa9e = s(&iLa9e, &mLa9e, nil, kT, &eLa9e)
+var slP8z = f("HourlyOnDemandRate", &iLQh6, nil, nil, ks, &elP8z)
+var shZyE = f("InstanceType", &iLQh6, nil, nil, ks, &ehZyE)
+var sf716 = f("Platform", &iLQh6, nil, nil, ks, &ef716)
+var svLEA = f("Region", &iLQh6, nil, nil, ks, &evLEA)
+var sXaGu = f("Sku", &iLQh6, nil, nil, ks, &eXaGu)
+var sJaTn = f("Memory", &iLQh6, nil, nil, ks, &eJaTn)
+var s2iN0 = f("NetworkPerformance", &iLQh6, nil, nil, ks, &e2iN0)
+var sIYPN = f("Storage", &iLQh6, nil, nil, ks, &eIYPN)
+var sX0EQ = f("Vcpu", &iLQh6, nil, nil, ks, &eX0EQ)
+var s5t0Q = s(&i5t0Q, &m5t0Q, nil, kT, &e5t0Q)
+var sYLco = f("MaxCpuUtilizationPercentage", &iLQh6, nil, nil, ks, &eYLco)
+var sqGQV = f("MaxMemoryUtilizationPercentage", &iLQh6, nil, nil, ks, &eqGQV)
+var sc8pv = f("MaxStorageUtilizationPercentage", &iLQh6, nil, nil, ks, &ec8pv)
+var s5koq = f("EBSResourceUtilization", &ilAOi, &mlAOi, nil, kT, &e5koq)
+var szUF8 = f("DiskResourceUtilization", &i8tRx, &m8tRx, nil, kT, &ezUF8)
+var stbzk = f("NetworkResourceUtilization", &iUp67, &mUp67, nil, kT, &etbzk)
+var siqnm = s(&iiqnm, &miqnm, nil, kT, &eiqnm)
+var sdsgQ = f("OfferingClass", &iHJL3, &mHJL3, nil, ke, &edsgQ)
+var smK57 = s(&imK57, &mmK57, nil, kT, &emK57)
+var s5f2Y = f("Family", &iLQh6, nil, nil, ks, &e5f2Y)
+var sJBdR = f("NodeType", &iLQh6, nil, nil, ks, &eJBdR)
+var sVPKu = f("Region", &iLQh6, nil, nil, ks, &eVPKu)
+var sNj4q = f("ProductDescription", &iLQh6, nil, nil, ks, &eNj4q)
+var sdLaJ = f("CurrentGeneration", &i5M8p, nil, nil, kz, &edLaJ)
+var sVbgm = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &eVbgm)
+var srxvQ = s(&irxvQ, nil, nil, ks, &erxvQ)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var sRetv = f("NO_USAGE_FOUND", &pUnit, nil, nil, kT, &eRetv)
+var sP5rG = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eP5rG)
+var sOm1l = f("INVALID_SAVINGS_PLANS_TO_ADD", &pUnit, nil, nil, kT, &eOm1l)
+var sC0S6 = f("INVALID_SAVINGS_PLANS_TO_EXCLUDE", &pUnit, nil, nil, kT, &eC0S6)
+var sPFtW = f("INVALID_ACCOUNT_ID", &pUnit, nil, nil, kT, &ePFtW)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sc81V = s(&ic81V, &mc81V, nil, kT, &ec81V)
+var s6Yrb = f("InstanceClass", &iLQh6, nil, nil, ks, &e6Yrb)
+var s2Yyw = f("InstanceSize", &iLQh6, nil, nil, ks, &e2Yyw)
+var sSyu5 = f("Region", &iLQh6, nil, nil, ks, &eSyu5)
+var sbiXB = f("CurrentGeneration", &i5M8p, nil, nil, kz, &ebiXB)
+var sFzrs = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &eFzrs)
+var st5Cm = s(&it5Cm, nil, nil, kz, &et5Cm)
+var sG1QZ = s(&iG1QZ, &mG1QZ, nil, kT, &eG1QZ)
+var sr9Ye = f("Or", &ijoxt, &mjoxt, nil, kL, &er9Ye)
+var sLHzI = f("And", &ijoxt, &mjoxt, nil, kL, &eLHzI)
+var sblJy = f("Not", &iG1QZ, nil, nil, kT, &eblJy)
+var sTOpf = f("Dimensions", &iwZfm, &mwZfm, nil, kT, &eTOpf)
+var saix9 = f("Tags", &ioot1, &moot1, nil, kT, &eaix9)
+var s64nL = f("CostCategories", &iwCWJ, &mwCWJ, nil, kT, &e64nL)
+var sKXxo = f("ProductAttributes", &iKo7u, &mKo7u, nil, kT, &eKXxo)
+var sjoxt = s(&ijoxt, &mjoxt, nil, kL, &ejoxt)
+var sPClt = f("member", &iG1QZ, nil, nil, kT, &ePClt)
+var sV4UB = s(&iV4UB, &mV4UB, nil, ke, &eV4UB)
+var sVHx6 = f("CPU_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eVHx6)
+var sgyGp = f("CPU_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &egyGp)
+var szgLB = f("MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ezgLB)
+var sqSpp = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eqSpp)
+var sqzaw = f("EBS_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eqzaw)
+var sNF3y = f("EBS_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eNF3y)
+var s9vtI = f("EBS_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &e9vtI)
+var ssxWt = f("EBS_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &esxWt)
+var skYmF = f("NETWORK_BANDWIDTH_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ekYmF)
+var swQKU = f("NETWORK_BANDWIDTH_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ewQKU)
+var sJErP = f("NETWORK_PPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eJErP)
+var sDnGp = f("NETWORK_PPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eDnGp)
+var shdpL = f("DISK_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ehdpL)
+var srywE = f("DISK_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &erywE)
+var s0yXL = f("DISK_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &e0yXL)
+var sQDrT = f("DISK_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eQDrT)
+var sMz0d = s(&iMz0d, &mMz0d, nil, kL, &eMz0d)
+var shV49 = f("member", &iV4UB, &mV4UB, nil, ke, &ehV49)
+var sKyQt = s(&iKyQt, &mKyQt, nil, kT, &eKyQt)
+var sAyUy = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eAyUy)
+var s6y4L = f("MeanValue", &iLQh6, nil, nil, ks, &e6y4L)
+var stwzl = f("PredictionIntervalLowerBound", &iLQh6, nil, nil, ks, &etwzl)
+var sLYX8 = f("PredictionIntervalUpperBound", &iLQh6, nil, nil, ks, &eLYX8)
+var sw3TV = s(&iw3TV, &mw3TV, nil, kL, &ew3TV)
+var s3F8k = f("member", &iKyQt, &mKyQt, nil, kT, &e3F8k)
+var smxp5 = s(&imxp5, &mmxp5, &t1, kT, &emxp5)
+var sdIk1 = f("Message", &iuPT3, nil, nil, ks, &edIk1)
+var s5aQU = s(&i5aQU, &m5aQU, nil, ke, &e5aQU)
+var sGvwE = f("SUCCEEDED", &pUnit, nil, nil, kT, &eGvwE)
+var say7Y = f("PROCESSING", &pUnit, nil, nil, kT, &eay7Y)
+var sULBw = f("FAILED", &pUnit, nil, nil, kT, &eULBw)
+var sCcye = s(&iCcye, &mCcye, nil, kT, &eCcye)
+var sbA3p = f("RecommendationId", &iXqav, nil, nil, ks, &ebA3p)
+var slt6C = f("GenerationStatus", &i5aQU, &m5aQU, nil, ke, &elt6C)
+var sWVzx = f("GenerationStartedTime", &i2cYH, nil, nil, ks, &eWVzx)
+var sjRAY = f("GenerationCompletionTime", &i2cYH, nil, nil, ks, &ejRAY)
+var sKSrL = f("EstimatedCompletionTime", &i2cYH, nil, nil, ks, &eKSrL)
+var shGDx = s(&ihGDx, &mhGDx, nil, kL, &ehGDx)
+var sJnEM = f("member", &iCcye, &mCcye, nil, kT, &eJnEM)
+var sTcBp = s(&iTcBp, nil, nil, ks, &eTcBp)
+var s5M8p = s(&i5M8p, nil, nil, kz, &e5M8p)
+var sygrQ = s(&iygrQ, nil, nil, kx, &eygrQ)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sqpO1 = s(&iqpO1, &mqpO1, nil, ke, &eqpO1)
+var sMgmw = f("DAILY", &pUnit, nil, nil, kT, &eMgmw)
+var syghQ = f("MONTHLY", &pUnit, nil, nil, kT, &eyghQ)
+var swcKr = f("HOURLY", &pUnit, nil, nil, kT, &ewcKr)
+var sNoon = s(&iNoon, &mNoon, nil, kT, &eNoon)
+var slvku = f("Keys", &iOIaN, &mOIaN, nil, kL, &elvku)
+var sCy0d = f("Metrics", &iPvNS, &mPvNS, nil, kM, &eCy0d)
+var sb71F = s(&ib71F, &mb71F, nil, kT, &eb71F)
+var swAJ9 = f("Type", &iouwe, &mouwe, nil, ke, &ewAJ9)
+var sADfG = f("Key", &ib5R1, nil, nil, ks, &eADfG)
+var sb5R1 = s(&ib5R1, nil, nil, ks, &eb5R1)
+var sLw2t = s(&iLw2t, &mLw2t, nil, kL, &eLw2t)
+var sH9Wq = f("member", &ib71F, &mb71F, nil, kT, &eH9Wq)
+var souwe = s(&iouwe, &mouwe, nil, ke, &eouwe)
+var sqM9l = f("DIMENSION", &pUnit, nil, nil, kT, &eqM9l)
+var sltlt = f("TAG", &pUnit, nil, nil, kT, &eltlt)
+var sHVyy = f("COST_CATEGORY", &pUnit, nil, nil, kT, &eHVyy)
+var sc32I = f("PRODUCT_ATTRIBUTE", &pUnit, nil, nil, kT, &ec32I)
+var sAnFy = s(&iAnFy, &mAnFy, nil, kL, &eAnFy)
+var syUGr = f("member", &iNoon, &mNoon, nil, kT, &eyUGr)
+var sGQPZ = s(&iGQPZ, &mGQPZ, nil, kT, &eGQPZ)
+var sNzAk = f("MaxImpact", &iygrQ, nil, nil, kx, &eNzAk)
+var s76Se = f("TotalImpact", &iygrQ, nil, nil, kx, &e76Se)
+var s8eYF = f("TotalActualSpend", &i7tDx, nil, nil, kx, &e8eYF)
+var s7ySh = f("TotalExpectedSpend", &i7tDx, nil, nil, kx, &e7ySh)
+var s2SnS = f("TotalImpactPercentage", &i7tDx, nil, nil, kx, &e2SnS)
+var syt2W = s(&iyt2W, &myt2W, nil, kT, &eyt2W)
+var sQkYZ = f("EC2InstanceDetails", &iT5xo, &mT5xo, nil, kT, &eQkYZ)
+var sakaJ = f("RDSInstanceDetails", &im9Ln, &mm9Ln, nil, kT, &eakaJ)
+var sG9Ab = f("RedshiftInstanceDetails", &i3TCm, &m3TCm, nil, kT, &eG9Ab)
+var sw2K3 = f("ElastiCacheInstanceDetails", &imK57, &mmK57, nil, kT, &ew2K3)
+var sjTkf = f("ESInstanceDetails", &ic81V, &mc81V, nil, kT, &ejTkf)
+var s4lQb = f("MemoryDBInstanceDetails", &iP54v, &mP54v, nil, kT, &e4lQb)
+var s5b4x = s(&i5b4x, &m5b4x, &t2, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var sasQ8 = s(&iasQ8, nil, nil, ks, &easQ8)
+var sOIaN = s(&iOIaN, &mOIaN, nil, kL, &eOIaN)
+var sIokG = f("member", &iasQ8, nil, nil, ks, &eIokG)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sdy3Y = s(&idy3Y, &mdy3Y, nil, ke, &edy3Y)
+var sTaJg = f("SEVEN_DAYS", &pUnit, nil, nil, kT, &eTaJg)
+var s46Cz = f("THIRTY_DAYS", &pUnit, nil, nil, kT, &e46Cz)
+var sHvWT = f("SIXTY_DAYS", &pUnit, nil, nil, kT, &eHvWT)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var snk9B = f("EQUALS", &pUnit, nil, nil, kT, &enk9B)
+var sgzs8 = f("ABSENT", &pUnit, nil, nil, kT, &egzs8)
+var s302z = f("STARTS_WITH", &pUnit, nil, nil, kT, &e302z)
+var sFwVH = f("ENDS_WITH", &pUnit, nil, nil, kT, &eFwVH)
+var stvCT = f("CONTAINS", &pUnit, nil, nil, kT, &etvCT)
+var sdW6p = f("CASE_SENSITIVE", &pUnit, nil, nil, kT, &edW6p)
+var smiEY = f("CASE_INSENSITIVE", &pUnit, nil, nil, kT, &emiEY)
+var sO1t0 = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eO1t0)
+var svdOE = s(&ivdOE, &mvdOE, nil, kL, &evdOE)
+var s5J43 = f("member", &iiPEs, &miPEs, nil, ke, &e5J43)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sP54v = s(&iP54v, &mP54v, nil, kT, &eP54v)
+var sjpdZ = f("Family", &iLQh6, nil, nil, ks, &ejpdZ)
+var sE6Qc = f("NodeType", &iLQh6, nil, nil, ks, &eE6Qc)
+var sTYmz = f("Region", &iLQh6, nil, nil, ks, &eTYmz)
+var sDTAT = f("CurrentGeneration", &i5M8p, nil, nil, kz, &eDTAT)
+var sEZVC = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &eEZVC)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, ke, &e2AH4)
+var sYOpy = f("BLENDED_COST", &pUnit, nil, nil, kT, &eYOpy)
+var sI5uq = f("UNBLENDED_COST", &pUnit, nil, nil, kT, &eI5uq)
+var sSvjK = f("AMORTIZED_COST", &pUnit, nil, nil, kT, &eSvjK)
+var sj7ga = f("NET_UNBLENDED_COST", &pUnit, nil, nil, kT, &ej7ga)
+var ssbSu = f("NET_AMORTIZED_COST", &pUnit, nil, nil, kT, &esbSu)
+var sjiaS = f("USAGE_QUANTITY", &pUnit, nil, nil, kT, &ejiaS)
+var s9ozT = f("NORMALIZED_USAGE_AMOUNT", &pUnit, nil, nil, kT, &e9ozT)
+var sLsKh = f("LIST_COST", &pUnit, nil, nil, kT, &eLsKh)
+var sQwdZ = f("CONTRACTED_COST", &pUnit, nil, nil, kT, &eQwdZ)
+var ssfFO = f("BILLED_COST", &pUnit, nil, nil, kT, &esfFO)
+var sVvo1 = f("PUBLIC_EQUIVALENT_BILLED_COST", &pUnit, nil, nil, kT, &eVvo1)
+var sWnay = f("PUBLIC_ON_DEMAND_COST", &pUnit, nil, nil, kT, &eWnay)
+var sX3aT = f("ESTIMATED_CONTRACTED_COST", &pUnit, nil, nil, kT, &eX3aT)
+var szpMN = s(&izpMN, nil, nil, ks, &ezpMN)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var s7bd4 = s(&i7bd4, &m7bd4, nil, kL, &e7bd4)
+var sPSNL = f("member", &itfSC, nil, nil, ks, &ePSNL)
+var sPvNS = s(&iPvNS, &mPvNS, nil, kM, &ePvNS)
+var sx9Y7 = f("key", &itfSC, nil, nil, ks, &ex9Y7)
+var sUUJH = f("value", &icLMs, &mcLMs, nil, kT, &eUUJH)
+var sbG5e = s(&ibG5e, &mbG5e, nil, kL, &ebG5e)
+var sGrRS = f("member", &i1iwx, &m1iwx, nil, kT, &eGrRS)
+var sw6OA = s(&iw6OA, nil, nil, ks, &ew6OA)
+var scLMs = s(&icLMs, &mcLMs, nil, kT, &ecLMs)
+var sPu1W = f("Amount", &izpMN, nil, nil, ks, &ePu1W)
+var svjMv = f("Unit", &iw6OA, nil, nil, ks, &evjMv)
+var sFZbK = s(&iFZbK, &mFZbK, nil, kT, &eFZbK)
+var sfwOB = f("TargetInstances", &iCNqK, &mCNqK, nil, kL, &efwOB)
+var seHYz = s(&ieHYz, &meHYz, nil, kL, &eeHYz)
+var sfXpV = f("member", &ic9eP, nil, nil, ks, &efXpV)
+var sEiob = s(&iEiob, &mEiob, nil, ke, &eEiob)
+var s4CRy = f("SERVICE", &pUnit, nil, nil, kT, &e4CRy)
+var stKWG = f("LINKED_ACCOUNT", &pUnit, nil, nil, kT, &etKWG)
+var s09ug = f("TAG", &pUnit, nil, nil, kT, &e09ug)
+var sEGpk = f("COST_CATEGORY", &pUnit, nil, nil, kT, &eEGpk)
+var s33fq = s(&i33fq, &m33fq, nil, ke, &e33fq)
+var sEh9e = f("DIMENSIONAL", &pUnit, nil, nil, kT, &eEh9e)
+var sTPiq = f("CUSTOM", &pUnit, nil, nil, kT, &eTPiq)
+var sPmmQ = s(&iPmmQ, nil, nil, ks, &ePmmQ)
+var sUp67 = s(&iUp67, &mUp67, nil, kT, &eUp67)
+var sbaL6 = f("NetworkInBytesPerSecond", &iLQh6, nil, nil, ks, &ebaL6)
+var sdfeg = f("NetworkOutBytesPerSecond", &iLQh6, nil, nil, ks, &edfeg)
+var sXEV9 = f("NetworkPacketsInPerSecond", &iLQh6, nil, nil, ks, &eXEV9)
+var sgOPX = f("NetworkPacketsOutPerSecond", &iLQh6, nil, nil, ks, &egOPX)
+var sMsow = s(&iMsow, nil, nil, ks, &eMsow)
+var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
+var sYB3y = s(&iYB3y, nil, nil, kl, &eYB3y)
+var s7tDx = s(&i7tDx, nil, nil, kx, &e7tDx)
+var sob3S = s(&iob3S, &mob3S, nil, ke, &eob3S)
+var suf7T = f("EQUAL", &pUnit, nil, nil, kT, &euf7T)
+var sM6Ai = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eM6Ai)
+var sOr9p = f("LESS_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eOr9p)
+var sYTWo = f("GREATER_THAN", &pUnit, nil, nil, kT, &eYTWo)
+var srZCB = f("LESS_THAN", &pUnit, nil, nil, kT, &erZCB)
+var sJgSz = f("BETWEEN", &pUnit, nil, nil, kT, &eJgSz)
+var sHJL3 = s(&iHJL3, &mHJL3, nil, ke, &eHJL3)
+var s2uux = f("STANDARD", &pUnit, nil, nil, kT, &e2uux)
+var svmdy = f("CONVERTIBLE", &pUnit, nil, nil, kT, &evmdy)
+var sxLop = s(&ixLop, nil, nil, ks, &exLop)
+var s9iZj = s(&i9iZj, nil, nil, ks, &e9iZj)
+var sNXJZ = s(&iNXJZ, nil, nil, ks, &eNXJZ)
+var sY4xR = s(&iY4xR, nil, nil, ks, &eY4xR)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var s6rgh = s(&i6rgh, &m6rgh, nil, ke, &e6rgh)
+var s4All = f("NO_UPFRONT", &pUnit, nil, nil, kT, &e4All)
+var smbNW = f("PARTIAL_UPFRONT", &pUnit, nil, nil, kT, &embNW)
+var sWIbP = f("ALL_UPFRONT", &pUnit, nil, nil, kT, &eWIbP)
+var sx48m = f("LIGHT_UTILIZATION", &pUnit, nil, nil, kT, &ex48m)
+var sNlv9 = f("MEDIUM_UTILIZATION", &pUnit, nil, nil, kT, &eNlv9)
+var sWfnU = f("HEAVY_UTILIZATION", &pUnit, nil, nil, kT, &eWfnU)
+var sMo6Z = s(&iMo6Z, &mMo6Z, nil, ke, &eMo6Z)
+var sGQRm = f("HYPERVISOR", &pUnit, nil, nil, kT, &eGQRm)
+var sLO3Y = f("NETWORK_INTERFACE", &pUnit, nil, nil, kT, &eLO3Y)
+var snDgu = f("STORAGE_INTERFACE", &pUnit, nil, nil, kT, &enDgu)
+var sp96a = f("INSTANCE_STORE_AVAILABILITY", &pUnit, nil, nil, kT, &ep96a)
+var siBPG = f("VIRTUALIZATION_TYPE", &pUnit, nil, nil, kT, &eiBPG)
+var s2NAy = s(&i2NAy, &m2NAy, nil, kL, &e2NAy)
+var sSX5E = f("member", &iMo6Z, &mMo6Z, nil, ke, &eSX5E)
+var sysvK = s(&iysvK, nil, nil, ki, &eysvK)
+var scgPu = s(&icgPu, nil, nil, ks, &ecgPu)
+var sRqn2 = s(&iRqn2, &mRqn2, nil, kL, &eRqn2)
+var snytB = f("member", &i6R8s, nil, nil, ks, &enytB)
+var sKo7u = s(&iKo7u, &mKo7u, nil, kT, &eKo7u)
+var swghB = f("Key", &icgPu, nil, nil, ks, &ewghB)
+var s59yH = f("Values", &iRqn2, &mRqn2, nil, kL, &e59yH)
+var sMThX = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eMThX)
+var snfan = s(&infan, nil, nil, ks, &enfan)
+var scobs = s(&icobs, nil, nil, ks, &ecobs)
+var sm9Ln = s(&im9Ln, &mm9Ln, nil, kT, &em9Ln)
+var syRok = f("Family", &iLQh6, nil, nil, ks, &eyRok)
+var sCrX9 = f("InstanceType", &iLQh6, nil, nil, ks, &eCrX9)
+var sJ36o = f("Region", &iLQh6, nil, nil, ks, &eJ36o)
+var spm4t = f("DatabaseEngine", &iLQh6, nil, nil, ks, &epm4t)
+var sotCi = f("DatabaseEdition", &iLQh6, nil, nil, ks, &eotCi)
+var sn1u8 = f("DeploymentOption", &iLQh6, nil, nil, ks, &en1u8)
+var sG8tx = f("LicenseModel", &iLQh6, nil, nil, ks, &eG8tx)
+var stkt7 = f("CurrentGeneration", &i5M8p, nil, nil, kz, &etkt7)
+var sPTfr = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &ePTfr)
+var sIBYr = f("DeploymentModel", &iLQh6, nil, nil, ks, &eIBYr)
+var s4YVh = s(&i4YVh, nil, nil, ks, &e4YVh)
+var slMOm = s(&ilMOm, &mlMOm, nil, kT, &elMOm)
+var s1s65 = f("AccountScope", &iMev1, &mMev1, nil, ke, &e1s65)
+var sDDM8 = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &eDDM8)
+var sYxxO = f("SavingsPlansType", &ik1xa, &mk1xa, nil, ke, &eYxxO)
+var smg8a = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &emg8a)
+var s43N6 = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &e43N6)
+var sedhP = f("AccountId", &iLQh6, nil, nil, ks, &eedhP)
+var sBuLw = f("CurrencyCode", &iLQh6, nil, nil, ks, &eBuLw)
+var sxaY9 = f("InstanceFamily", &iLQh6, nil, nil, ks, &exaY9)
+var sAz2R = f("Region", &iLQh6, nil, nil, ks, &eAz2R)
+var sdFRy = f("OfferingId", &iLQh6, nil, nil, ks, &edFRy)
+var sHu0G = f("GenerationTimestamp", &i2cYH, nil, nil, ks, &eHu0G)
+var s8W2K = f("LatestUsageTimestamp", &i2cYH, nil, nil, ks, &e8W2K)
+var sVh7f = f("CurrentAverageHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &eVh7f)
+var sVctD = f("CurrentMaximumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &eVctD)
+var sMf2t = f("CurrentMinimumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &eMf2t)
+var s7G6N = f("EstimatedAverageUtilization", &iLQh6, nil, nil, ks, &e7G6N)
+var sJ0eU = f("EstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &eJ0eU)
+var s5JaY = f("EstimatedOnDemandCost", &iLQh6, nil, nil, ks, &e5JaY)
+var sEDuY = f("EstimatedOnDemandCostWithCurrentCommitment", &iLQh6, nil, nil, ks, &eEDuY)
+var spVYG = f("EstimatedROI", &iLQh6, nil, nil, ks, &epVYG)
+var s9CUK = f("EstimatedSPCost", &iLQh6, nil, nil, ks, &e9CUK)
+var sEb4T = f("EstimatedSavingsAmount", &iLQh6, nil, nil, ks, &eEb4T)
+var sA246 = f("EstimatedSavingsPercentage", &iLQh6, nil, nil, ks, &eA246)
+var sMZSf = f("ExistingHourlyCommitment", &iLQh6, nil, nil, ks, &eMZSf)
+var sCzQp = f("HourlyCommitmentToPurchase", &iLQh6, nil, nil, ks, &eCzQp)
+var soyC7 = f("UpfrontCost", &iLQh6, nil, nil, ks, &eoyC7)
+var sDDIO = f("CurrentAverageCoverage", &iLQh6, nil, nil, ks, &eDDIO)
+var shLln = f("EstimatedAverageCoverage", &iLQh6, nil, nil, ks, &ehLln)
+var sXlYg = f("MetricsOverLookbackPeriod", &ibG5e, &mbG5e, nil, kL, &eXlYg)
+var s1iwx = s(&i1iwx, &m1iwx, nil, kT, &e1iwx)
+var sgHbI = f("StartTime", &i2cYH, nil, nil, ks, &egHbI)
+var sz6LP = f("EstimatedOnDemandCost", &iLQh6, nil, nil, ks, &ez6LP)
+var sGu2U = f("CurrentCoverage", &iLQh6, nil, nil, ks, &eGu2U)
+var sypsv = f("EstimatedCoverage", &iLQh6, nil, nil, ks, &eypsv)
+var sxQ7D = f("EstimatedNewCommitmentUtilization", &iLQh6, nil, nil, ks, &exQ7D)
+var sJb5d = s(&iJb5d, nil, nil, ks, &eJb5d)
+var sXqav = s(&iXqav, nil, nil, ks, &eXqav)
+var sH5wX = s(&iH5wX, &mH5wX, nil, kL, &eH5wX)
+var stP47 = f("member", &iXqav, nil, nil, ks, &etP47)
+var sQOp9 = s(&iQOp9, nil, nil, ki, &eQOp9)
+var srBVy = s(&irBVy, &mrBVy, nil, ke, &erBVy)
+var sxDCI = f("SAME_INSTANCE_FAMILY", &pUnit, nil, nil, kT, &exDCI)
+var seVvY = f("CROSS_INSTANCE_FAMILY", &pUnit, nil, nil, kT, &eeVvY)
+var s3TCm = s(&i3TCm, &m3TCm, nil, kT, &e3TCm)
+var sF8cq = f("Family", &iLQh6, nil, nil, ks, &eF8cq)
+var sW03U = f("NodeType", &iLQh6, nil, nil, ks, &eW03U)
+var sG9HB = f("Region", &iLQh6, nil, nil, ks, &eG9HB)
+var sWAuD = f("CurrentGeneration", &i5M8p, nil, nil, kz, &eWAuD)
+var sEuH8 = f("SizeFlexEligible", &i5M8p, nil, nil, kz, &eEuH8)
+var slfBJ = s(&ilfBJ, &mlfBJ, &t2, kT, &elfBJ)
+var s4aCR = f("Message", &iuPT3, nil, nil, ks, &e4aCR)
+var segY6 = s(&iegY6, &megY6, nil, kT, &eegY6)
+var s0njD = f("UtilizationPercentage", &iLjlo, nil, nil, ks, &e0njD)
+var shReY = f("UtilizationPercentageInUnits", &i6Oed, nil, nil, ks, &ehReY)
+var slvsM = f("PurchasedHours", &infan, nil, nil, ks, &elvsM)
+var ssJjx = f("PurchasedUnits", &icobs, nil, nil, ks, &esJjx)
+var sLBqH = f("TotalActualHours", &iZGNB, nil, nil, ks, &eLBqH)
+var sctBY = f("TotalActualUnits", &inUkh, nil, nil, ks, &ectBY)
+var skxQ9 = f("UnusedHours", &ilUlJ, nil, nil, ks, &ekxQ9)
+var sJby3 = f("UnusedUnits", &iqFIE, nil, nil, ks, &eJby3)
+var s7HJx = f("OnDemandCostOfRIHoursUsed", &i9iZj, nil, nil, ks, &e7HJx)
+var sRMC0 = f("NetRISavings", &iPmmQ, nil, nil, ks, &eRMC0)
+var sKrCU = f("TotalPotentialRISavings", &iGtwS, nil, nil, ks, &eKrCU)
+var sdCXQ = f("AmortizedUpfrontFee", &iTClj, nil, nil, ks, &edCXQ)
+var sZq3z = f("AmortizedRecurringFee", &iJkAP, nil, nil, ks, &eZq3z)
+var slSlk = f("TotalAmortizedFee", &igUdd, nil, nil, ks, &elSlk)
+var s1LLF = f("RICostForUnusedHours", &iT8JX, nil, nil, ks, &e1LLF)
+var sLamK = f("RealizedSavings", &i4YVh, nil, nil, ks, &eLamK)
+var sO1mv = f("UnrealizedSavings", &iOvkj, nil, nil, ks, &eO1mv)
+var scETB = s(&icETB, &mcETB, nil, kT, &ecETB)
+var sltwm = f("Attributes", &iOwgy, &mOwgy, nil, kM, &eltwm)
+var s7Kg2 = f("Coverage", &imeGh, &mmeGh, nil, kT, &e7Kg2)
+var sSGKh = s(&iSGKh, &mSGKh, nil, kL, &eSGKh)
+var sqtxW = f("member", &icETB, &mcETB, nil, kT, &eqtxW)
+var sk8fL = s(&ik8fL, nil, nil, ks, &ek8fL)
+var sgaep = s(&igaep, nil, nil, ks, &egaep)
+var s9U0Z = s(&i9U0Z, &m9U0Z, nil, kT, &e9U0Z)
+var slOgo = f("AccountScope", &iMev1, &mMev1, nil, ke, &elOgo)
+var sPrhZ = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &ePrhZ)
+var sCVhQ = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &eCVhQ)
+var s7qZu = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &e7qZu)
+var s2Woq = f("ServiceSpecification", &i1Olg, &m1Olg, nil, kT, &e2Woq)
+var ss7zS = f("RecommendationDetails", &isg0i, &msg0i, nil, kL, &es7zS)
+var snIT7 = f("RecommendationSummary", &iNAaN, &mNAaN, nil, kT, &enIT7)
+var sZkSZ = s(&iZkSZ, &mZkSZ, nil, kT, &eZkSZ)
+var sAj3X = f("AccountId", &iLQh6, nil, nil, ks, &eAj3X)
+var sauM8 = f("InstanceDetails", &iyt2W, &myt2W, nil, kT, &eauM8)
+var s3dAx = f("RecommendedNumberOfInstancesToPurchase", &iLQh6, nil, nil, ks, &e3dAx)
+var sQ8pq = f("RecommendedNormalizedUnitsToPurchase", &iLQh6, nil, nil, ks, &eQ8pq)
+var sVGxm = f("MinimumNumberOfInstancesUsedPerHour", &iLQh6, nil, nil, ks, &eVGxm)
+var s2cWE = f("MinimumNormalizedUnitsUsedPerHour", &iLQh6, nil, nil, ks, &e2cWE)
+var sTfEA = f("MaximumNumberOfInstancesUsedPerHour", &iLQh6, nil, nil, ks, &eTfEA)
+var stCfh = f("MaximumNormalizedUnitsUsedPerHour", &iLQh6, nil, nil, ks, &etCfh)
+var sjVK1 = f("AverageNumberOfInstancesUsedPerHour", &iLQh6, nil, nil, ks, &ejVK1)
+var sGDQ1 = f("AverageNormalizedUnitsUsedPerHour", &iLQh6, nil, nil, ks, &eGDQ1)
+var sE6EY = f("AverageUtilization", &iLQh6, nil, nil, ks, &eE6EY)
+var sfQFC = f("EstimatedBreakEvenInMonths", &iLQh6, nil, nil, ks, &efQFC)
+var seA6d = f("CurrencyCode", &iLQh6, nil, nil, ks, &eeA6d)
+var sJfga = f("EstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &eJfga)
+var so2nf = f("EstimatedMonthlySavingsPercentage", &iLQh6, nil, nil, ks, &eo2nf)
+var seRYP = f("EstimatedMonthlyOnDemandCost", &iLQh6, nil, nil, ks, &eeRYP)
+var sLWkb = f("EstimatedReservationCostForLookbackPeriod", &iLQh6, nil, nil, ks, &eLWkb)
+var sB9g1 = f("UpfrontCost", &iLQh6, nil, nil, ks, &eB9g1)
+var sCRmu = f("RecurringStandardMonthlyCost", &iLQh6, nil, nil, ks, &eCRmu)
+var s0qIW = f("ReservedCapacityDetails", &iPh2J, &mPh2J, nil, kT, &e0qIW)
+var stmD9 = f("RecommendedNumberOfCapacityUnitsToPurchase", &iLQh6, nil, nil, ks, &etmD9)
+var sQLbT = f("MinimumNumberOfCapacityUnitsUsedPerHour", &iLQh6, nil, nil, ks, &eQLbT)
+var sdQWv = f("MaximumNumberOfCapacityUnitsUsedPerHour", &iLQh6, nil, nil, ks, &edQWv)
+var s3VB2 = f("AverageNumberOfCapacityUnitsUsedPerHour", &iLQh6, nil, nil, ks, &e3VB2)
+var ssg0i = s(&isg0i, &msg0i, nil, kL, &esg0i)
+var sO59F = f("member", &iZkSZ, &mZkSZ, nil, kT, &eO59F)
+var sEJNP = s(&iEJNP, &mEJNP, nil, kT, &eEJNP)
+var sATDJ = f("RecommendationId", &iLQh6, nil, nil, ks, &eATDJ)
+var sxLRB = f("GenerationTimestamp", &iLQh6, nil, nil, ks, &exLRB)
+var sAJC9 = f("AdditionalMetadata", &iLQh6, nil, nil, ks, &eAJC9)
+var sLkCE = s(&iLkCE, &mLkCE, nil, kL, &eLkCE)
+var sYZgr = f("member", &i9U0Z, &m9U0Z, nil, kT, &eYZgr)
+var sNAaN = s(&iNAaN, &mNAaN, nil, kT, &eNAaN)
+var s0jfS = f("TotalEstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &e0jfS)
+var sl1Vd = f("TotalEstimatedMonthlySavingsPercentage", &iLQh6, nil, nil, ks, &el1Vd)
+var s4l7E = f("CurrencyCode", &iLQh6, nil, nil, ks, &e4l7E)
+var sIJ9F = s(&iIJ9F, &mIJ9F, nil, kT, &eIJ9F)
+var sgOIe = f("Key", &ik8fL, nil, nil, ks, &egOIe)
+var sgvbW = f("Value", &igaep, nil, nil, ks, &egvbW)
+var sm015 = f("Attributes", &iOwgy, &mOwgy, nil, kM, &em015)
+var sCuKr = f("Utilization", &iegY6, &megY6, nil, kT, &eCuKr)
+var sXFiQ = s(&iXFiQ, &mXFiQ, nil, kL, &eXFiQ)
+var sA2qX = f("member", &iIJ9F, &mIJ9F, nil, kT, &eA2qX)
+var sPh2J = s(&iPh2J, &mPh2J, nil, kT, &ePh2J)
+var s0OnE = f("DynamoDBCapacityDetails", &ih7OS, &mh7OS, nil, kT, &e0OnE)
+var s1xUS = s(&i1xUS, nil, nil, ks, &e1xUS)
+var sCtdQ = s(&iCtdQ, nil, nil, ks, &eCtdQ)
+var sPu96 = s(&iPu96, &mPu96, nil, kT, &ePu96)
+var sdpia = f("EC2ResourceDetails", &iLa9e, &mLa9e, nil, kT, &edpia)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var ske6S = f("ResourceName", &ic9eP, nil, nil, ks, &eke6S)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var szEVj = f("Key", &ixzWH, nil, nil, ks, &ezEVj)
+var sGXvi = f("Value", &irQWS, nil, nil, ks, &eGXvi)
+var sxzWH = s(&ixzWH, nil, nil, ks, &exzWH)
+var s48pr = s(&i48pr, &m48pr, nil, kL, &e48pr)
+var sMfZI = f("member", &ixzWH, nil, nil, ks, &eMfZI)
+var s4ga3 = s(&i4ga3, &m4ga3, nil, kL, &e4ga3)
+var sJsNj = f("member", &iNQTa, &mNQTa, nil, kT, &eJsNj)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sI62q = s(&iI62q, &mI62q, nil, kL, &eI62q)
+var sOoS1 = f("member", &igfo9, nil, nil, ks, &eOoS1)
+var sik7o = s(&iik7o, &mik7o, nil, kL, &eik7o)
+var sQf8q = f("member", &igfo9, nil, nil, ks, &eQf8q)
+var shNmh = s(&ihNmh, &mhNmh, nil, kT, &ehNmh)
+var sYsEV = f("EC2ResourceUtilization", &i5t0Q, &m5t0Q, nil, kT, &eYsEV)
+var sj2jU = s(&ij2jU, &mj2jU, nil, kT, &ej2jU)
+var sNEpI = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eNEpI)
+var sB93o = f("Total", &iPvNS, &mPvNS, nil, kM, &eB93o)
+var sqcuh = f("Groups", &iAnFy, &mAnFy, nil, kL, &eqcuh)
+var s4fng = f("Estimated", &it5Cm, nil, nil, kz, &e4fng)
+var s3pci = s(&i3pci, &m3pci, nil, kL, &e3pci)
+var shrze = f("member", &ij2jU, &mj2jU, nil, kT, &ehrze)
+var sT8JX = s(&iT8JX, nil, nil, ks, &eT8JX)
+var smsxD = s(&imsxD, &mmsxD, nil, kT, &emsxD)
+var sK9zl = f("AccountId", &iLQh6, nil, nil, ks, &eK9zl)
+var svGwU = f("CurrentInstance", &iJpYm, &mJpYm, nil, kT, &evGwU)
+var sulWM = f("RightsizingType", &iHx8g, &mHx8g, nil, ke, &eulWM)
+var sVScu = f("ModifyRecommendationDetail", &iFZbK, &mFZbK, nil, kT, &eVScu)
+var sZhaI = f("TerminateRecommendationDetail", &ioygh, &moygh, nil, kT, &eZhaI)
+var sPSTl = f("FindingReasonCodes", &iMz0d, &mMz0d, nil, kL, &ePSTl)
+var s1i5X = s(&i1i5X, &m1i5X, nil, kT, &e1i5X)
+var sUj5t = f("RecommendationTarget", &irBVy, &mrBVy, nil, ke, &eUj5t)
+var sIsng = f("BenefitsConsidered", &i5M8p, nil, nil, kz, &eIsng)
+var sBa1O = s(&iBa1O, &mBa1O, nil, kL, &eBa1O)
+var slu33 = f("member", &imsxD, &mmsxD, nil, kT, &elu33)
+var spwRi = s(&ipwRi, &mpwRi, nil, kT, &epwRi)
+var sJosV = f("RecommendationId", &iLQh6, nil, nil, ks, &eJosV)
+var sSfJZ = f("GenerationTimestamp", &iLQh6, nil, nil, ks, &eSfJZ)
+var s6sVF = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &e6sVF)
+var stzkT = f("AdditionalMetadata", &iLQh6, nil, nil, ks, &etzkT)
+var sFBeq = s(&iFBeq, &mFBeq, nil, kT, &eFBeq)
+var sYwUs = f("TotalRecommendationCount", &iLQh6, nil, nil, ks, &eYwUs)
+var sGvME = f("EstimatedTotalMonthlySavingsAmount", &iLQh6, nil, nil, ks, &eGvME)
+var s5rFd = f("SavingsCurrencyCode", &iLQh6, nil, nil, ks, &e5rFd)
+var srdMj = f("SavingsPercentage", &iLQh6, nil, nil, ks, &erdMj)
+var sHx8g = s(&iHx8g, &mHx8g, nil, ke, &eHx8g)
+var shV71 = f("TERMINATE", &pUnit, nil, nil, kT, &ehV71)
+var sE72m = f("MODIFY", &pUnit, nil, nil, kT, &eE72m)
+var sEMpy = s(&iEMpy, &mEMpy, nil, kT, &eEMpy)
+var sUlEH = f("Service", &iLQh6, nil, nil, ks, &eUlEH)
+var seFun = f("Region", &iLQh6, nil, nil, ks, &eeFun)
+var s8u2P = f("LinkedAccount", &iLQh6, nil, nil, ks, &e8u2P)
+var s9pQl = f("LinkedAccountName", &iLQh6, nil, nil, ks, &e9pQl)
+var sjpHH = f("UsageType", &iLQh6, nil, nil, ks, &ejpHH)
+var sD9yv = f("Impact", &ijj5i, &mjj5i, nil, kT, &eD9yv)
+var sjj5i = s(&ijj5i, &mjj5i, nil, kT, &ejj5i)
+var sem3O = f("Contribution", &iygrQ, nil, nil, kx, &eem3O)
+var s1w90 = s(&i1w90, &m1w90, nil, kL, &e1w90)
+var sz1S7 = f("member", &iEMpy, &mEMpy, nil, kT, &ez1S7)
+var sSjOE = s(&iSjOE, nil, nil, ks, &eSjOE)
+var sBRIW = s(&iBRIW, &mBRIW, nil, kT, &eBRIW)
+var sXNWO = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eXNWO)
+var s4Dy9 = f("SavingsPlansType", &ik1xa, &mk1xa, nil, ke, &e4Dy9)
+var siSwW = f("Region", &iLQh6, nil, nil, ks, &eiSwW)
+var sKbOn = f("InstanceFamily", &iLQh6, nil, nil, ks, &eKbOn)
+var sKOq8 = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &eKOq8)
+var sprMw = f("SavingsPlansCommitment", &ieOwp, nil, nil, kx, &eprMw)
+var sn15e = f("OfferingId", &iLQh6, nil, nil, ks, &en15e)
+var sUQKM = s(&iUQKM, &mUQKM, nil, kT, &eUQKM)
+var sz7pa = f("AmortizedRecurringCommitment", &iLQh6, nil, nil, ks, &ez7pa)
+var sD2gz = f("AmortizedUpfrontCommitment", &iLQh6, nil, nil, ks, &eD2gz)
+var sznoa = f("TotalAmortizedCommitment", &iLQh6, nil, nil, ks, &eznoa)
+var seOwp = s(&ieOwp, nil, nil, kx, &eeOwp)
+var sG6bd = s(&iG6bd, &mG6bd, nil, kT, &eG6bd)
+var sxivT = f("Attributes", &iOwgy, &mOwgy, nil, kM, &exivT)
+var sUvq3 = f("Coverage", &i07sN, &m07sN, nil, kT, &eUvq3)
+var sZr7Y = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eZr7Y)
+var s07sN = s(&i07sN, &m07sN, nil, kT, &e07sN)
+var s3pFH = f("SpendCoveredBySavingsPlans", &iLQh6, nil, nil, ks, &e3pFH)
+var scUUg = f("OnDemandCost", &iLQh6, nil, nil, ks, &ecUUg)
+var sJ0Td = f("TotalCost", &iLQh6, nil, nil, ks, &eJ0Td)
+var sz6VZ = f("CoveragePercentage", &iLQh6, nil, nil, ks, &ez6VZ)
+var sH4dw = s(&iH4dw, &mH4dw, nil, kL, &eH4dw)
+var sHNrO = f("member", &iG6bd, &mG6bd, nil, kT, &eHNrO)
+var sM3p3 = s(&iM3p3, &mM3p3, nil, ke, &eM3p3)
+var sxWSX = f("ATTRIBUTES", &pUnit, nil, nil, kT, &exWSX)
+var syYfo = f("UTILIZATION", &pUnit, nil, nil, kT, &eyYfo)
+var sTWg5 = f("AMORTIZED_COMMITMENT", &pUnit, nil, nil, kT, &eTWg5)
+var sJgAt = f("SAVINGS", &pUnit, nil, nil, kT, &eJgAt)
+var sBOnM = s(&iBOnM, &mBOnM, nil, kL, &eBOnM)
+var s98o5 = f("member", &iM3p3, &mM3p3, nil, ke, &e98o5)
+var saMEb = s(&iaMEb, &maMEb, nil, kT, &eaMEb)
+var sX2Fh = f("Region", &iLQh6, nil, nil, ks, &eX2Fh)
+var svLGb = f("InstanceFamily", &iLQh6, nil, nil, ks, &evLGb)
+var sTW4d = f("OfferingId", &iLQh6, nil, nil, ks, &eTW4d)
+var sN8n6 = s(&iN8n6, nil, nil, ks, &eN8n6)
+var swoCX = s(&iwoCX, &mwoCX, nil, kT, &ewoCX)
+var sgMRF = f("AccountScope", &iMev1, &mMev1, nil, ke, &egMRF)
+var smRHu = f("AccountId", &iB6R6, nil, nil, ks, &emRHu)
+var shMqN = f("AnalysisType", &iFhLE, &mFhLE, nil, ke, &ehMqN)
+var slX7O = f("SavingsPlansToAdd", &ipOnk, &mpOnk, nil, kL, &elX7O)
+var sn3GU = f("SavingsPlansToExclude", &iX7oz, &mX7oz, nil, kL, &en3GU)
+var s9hwm = f("LookBackTimePeriod", &iwrGb, &mwrGb, nil, kT, &e9hwm)
+var shjNm = f("SavingsPlansTargetCoverage", &iRelK, nil, nil, ki, &ehjNm)
+var sVQqo = s(&iVQqo, &mVQqo, nil, kT, &eVQqo)
+var saWla = f("CurrencyCode", &iLQh6, nil, nil, ks, &eaWla)
+var sHkkY = f("LookbackPeriodInHours", &iLQh6, nil, nil, ks, &eHkkY)
+var sOzF6 = f("CurrentAverageCoverage", &iLQh6, nil, nil, ks, &eOzF6)
+var sRVxi = f("CurrentAverageHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &eRVxi)
+var s8yhZ = f("CurrentMaximumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &e8yhZ)
+var sopXV = f("CurrentMinimumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &eopXV)
+var sKzwK = f("CurrentOnDemandSpend", &iLQh6, nil, nil, ks, &eKzwK)
+var soUOC = f("ExistingHourlyCommitment", &iLQh6, nil, nil, ks, &eoUOC)
+var sIzOS = f("HourlyCommitmentToPurchase", &iLQh6, nil, nil, ks, &eIzOS)
+var sWSBF = f("EstimatedAverageCoverage", &iLQh6, nil, nil, ks, &eWSBF)
+var s4qjN = f("EstimatedAverageUtilization", &iLQh6, nil, nil, ks, &e4qjN)
+var s5NFZ = f("EstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &e5NFZ)
+var sBgFa = f("EstimatedOnDemandCost", &iLQh6, nil, nil, ks, &eBgFa)
+var s9b4A = f("EstimatedOnDemandCostWithCurrentCommitment", &iLQh6, nil, nil, ks, &e9b4A)
+var svMuA = f("EstimatedROI", &iLQh6, nil, nil, ks, &evMuA)
+var s96sV = f("EstimatedSavingsAmount", &iLQh6, nil, nil, ks, &e96sV)
+var s5rx6 = f("EstimatedSavingsPercentage", &iLQh6, nil, nil, ks, &e5rx6)
+var sOUGa = f("EstimatedCommitmentCost", &iLQh6, nil, nil, ks, &eOUGa)
+var slw1z = f("LatestUsageTimestamp", &iLQh6, nil, nil, ks, &elw1z)
+var sBUDJ = f("UpfrontCost", &iLQh6, nil, nil, ks, &eBUDJ)
+var slE6W = f("AdditionalMetadata", &iLQh6, nil, nil, ks, &elE6W)
+var sgMA8 = f("MetricsOverLookbackPeriod", &ibG5e, &mbG5e, nil, kL, &egMA8)
+var s2hco = s(&i2hco, &m2hco, nil, kT, &e2hco)
+var snRVj = f("AccountScope", &iMev1, &mMev1, nil, ke, &enRVj)
+var sWE7U = f("SavingsPlansType", &ik1xa, &mk1xa, nil, ke, &eWE7U)
+var sN5Bc = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &eN5Bc)
+var sKN0I = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eKN0I)
+var shZjX = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &ehZjX)
+var s2ewL = f("SavingsPlansPurchaseRecommendationDetails", &i9P3i, &m9P3i, nil, kL, &e2ewL)
+var s92xd = f("SavingsPlansPurchaseRecommendationSummary", &iuhFA, &muhFA, nil, kT, &e92xd)
+var suBNo = s(&iuBNo, &muBNo, nil, kT, &euBNo)
+var sFSGA = f("SavingsPlansDetails", &iaMEb, &maMEb, nil, kT, &eFSGA)
+var sFhOz = f("AccountId", &iLQh6, nil, nil, ks, &eFhOz)
+var skGQz = f("UpfrontCost", &iLQh6, nil, nil, ks, &ekGQz)
+var sbgL9 = f("EstimatedROI", &iLQh6, nil, nil, ks, &ebgL9)
+var sNE3K = f("CurrencyCode", &iLQh6, nil, nil, ks, &eNE3K)
+var snjlC = f("EstimatedSPCost", &iLQh6, nil, nil, ks, &enjlC)
+var s80Xu = f("EstimatedOnDemandCost", &iLQh6, nil, nil, ks, &e80Xu)
+var scivI = f("EstimatedOnDemandCostWithCurrentCommitment", &iLQh6, nil, nil, ks, &ecivI)
+var spb3y = f("EstimatedSavingsAmount", &iLQh6, nil, nil, ks, &epb3y)
+var smaVo = f("EstimatedSavingsPercentage", &iLQh6, nil, nil, ks, &emaVo)
+var srpnF = f("HourlyCommitmentToPurchase", &iLQh6, nil, nil, ks, &erpnF)
+var ssRh7 = f("EstimatedAverageUtilization", &iLQh6, nil, nil, ks, &esRh7)
+var sr4xO = f("EstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &er4xO)
+var s8Prh = f("CurrentMinimumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &e8Prh)
+var s33c2 = f("CurrentMaximumHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &e33c2)
+var swKIu = f("CurrentAverageHourlyOnDemandSpend", &iLQh6, nil, nil, ks, &ewKIu)
+var smeol = f("RecommendationDetailId", &iJb5d, nil, nil, ks, &emeol)
+var s9P3i = s(&i9P3i, &m9P3i, nil, kL, &e9P3i)
+var sXp5L = f("member", &iuBNo, &muBNo, nil, kT, &eXp5L)
+var s5hon = s(&i5hon, &m5hon, nil, kT, &e5hon)
+var sGSsH = f("RecommendationId", &iLQh6, nil, nil, ks, &eGSsH)
+var sab6M = f("GenerationTimestamp", &iLQh6, nil, nil, ks, &eab6M)
+var s7dyQ = f("AdditionalMetadata", &iLQh6, nil, nil, ks, &e7dyQ)
+var suhFA = s(&iuhFA, &muhFA, nil, kT, &euhFA)
+var slVga = f("EstimatedROI", &iLQh6, nil, nil, ks, &elVga)
+var s4ACO = f("CurrencyCode", &iLQh6, nil, nil, ks, &e4ACO)
+var sRzGu = f("EstimatedTotalCost", &iLQh6, nil, nil, ks, &eRzGu)
+var sSYks = f("CurrentOnDemandSpend", &iLQh6, nil, nil, ks, &eSYks)
+var seMl0 = f("EstimatedSavingsAmount", &iLQh6, nil, nil, ks, &eeMl0)
+var s1Gzj = f("TotalRecommendationCount", &iLQh6, nil, nil, ks, &e1Gzj)
+var sScsD = f("DailyCommitmentToPurchase", &iLQh6, nil, nil, ks, &eScsD)
+var sk2B7 = f("HourlyCommitmentToPurchase", &iLQh6, nil, nil, ks, &ek2B7)
+var sOX67 = f("EstimatedSavingsPercentage", &iLQh6, nil, nil, ks, &eOX67)
+var s3pOU = f("EstimatedMonthlySavingsAmount", &iLQh6, nil, nil, ks, &e3pOU)
+var sMI0O = f("EstimatedOnDemandCostWithCurrentCommitment", &iLQh6, nil, nil, ks, &eMI0O)
+var sfQ6I = s(&ifQ6I, &mfQ6I, nil, kT, &efQ6I)
+var sPpJ9 = f("NetSavings", &iLQh6, nil, nil, ks, &ePpJ9)
+var s5RHQ = f("OnDemandCostEquivalent", &iLQh6, nil, nil, ks, &e5RHQ)
+var sRelK = s(&iRelK, nil, nil, ki, &eRelK)
+var spOnk = s(&ipOnk, &mpOnk, nil, kL, &epOnk)
+var sMS2h = f("member", &iBRIW, &mBRIW, nil, kT, &eMS2h)
+var sX7oz = s(&iX7oz, &mX7oz, nil, kL, &eX7oz)
+var ssd2n = f("member", &iN8n6, nil, nil, ks, &esd2n)
+var shGU5 = s(&ihGU5, &mhGU5, nil, kT, &ehGU5)
+var spyaX = f("TotalCommitment", &iLQh6, nil, nil, ks, &epyaX)
+var s9wPc = f("UsedCommitment", &iLQh6, nil, nil, ks, &e9wPc)
+var sGcyp = f("UnusedCommitment", &iLQh6, nil, nil, ks, &eGcyp)
+var sW4UR = f("UtilizationPercentage", &iLQh6, nil, nil, ks, &eW4UR)
+var s70Zz = s(&i70Zz, &m70Zz, nil, kT, &e70Zz)
+var scMuP = f("Utilization", &ihGU5, &mhGU5, nil, kT, &ecMuP)
+var st4tA = f("Savings", &ifQ6I, &mfQ6I, nil, kT, &et4tA)
+var sOZlz = f("AmortizedCommitment", &iUQKM, &mUQKM, nil, kT, &eOZlz)
+var sa2oT = s(&ia2oT, &ma2oT, nil, kT, &ea2oT)
+var selBz = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eelBz)
+var sGScr = f("Utilization", &ihGU5, &mhGU5, nil, kT, &eGScr)
+var soR7X = f("Savings", &ifQ6I, &mfQ6I, nil, kT, &eoR7X)
+var svJGZ = f("AmortizedCommitment", &iUQKM, &mUQKM, nil, kT, &evJGZ)
+var s0EfL = s(&i0EfL, &m0EfL, nil, kT, &e0EfL)
+var slw1Q = f("SavingsPlanArn", &iSjOE, nil, nil, ks, &elw1Q)
+var srAsQ = f("Attributes", &iOwgy, &mOwgy, nil, kM, &erAsQ)
+var srMC9 = f("Utilization", &ihGU5, &mhGU5, nil, kT, &erMC9)
+var s5lhg = f("Savings", &ifQ6I, &mfQ6I, nil, kT, &e5lhg)
+var sNTBo = f("AmortizedCommitment", &iUQKM, &mUQKM, nil, kT, &eNTBo)
+var sgdgV = s(&igdgV, &mgdgV, nil, kL, &egdgV)
+var sZMFy = f("member", &i0EfL, &m0EfL, nil, kT, &eZMFy)
+var sZhPP = s(&iZhPP, &mZhPP, nil, kL, &eZhPP)
+var scdHX = f("member", &ia2oT, &ma2oT, nil, kT, &ecdHX)
+var sN4nk = s(&iN4nk, nil, nil, ks, &eN4nk)
+var s0a0b = s(&i0a0b, &m0a0b, &t4, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var s1Olg = s(&i1Olg, &m1Olg, nil, kT, &e1Olg)
+var sAj6G = f("EC2Specification", &iiqnm, &miqnm, nil, kT, &eAj6G)
+var s9pNA = s(&i9pNA, &m9pNA, nil, kT, &e9pNA)
+var sEyqq = f("Key", &ig5XD, nil, nil, ks, &eEyqq)
+var sxrLs = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &exrLs)
+var sg5XD = s(&ig5XD, nil, nil, ks, &eg5XD)
+var sN4Df = s(&iN4Df, &mN4Df, nil, kL, &eN4Df)
+var soYp1 = f("member", &i9pNA, &m9pNA, nil, kT, &eoYp1)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var s68UM = s(&i68UM, &m68UM, nil, kT, &e68UM)
+var slBBp = f("Address", &i6WRH, nil, nil, ks, &elBBp)
+var shpQk = f("Type", &iJVJB, &mJVJB, nil, ke, &ehpQk)
+var sQg1K = f("Status", &iBFVN, &mBFVN, nil, ke, &eQg1K)
+var s6WRH = s(&i6WRH, nil, nil, ks, &e6WRH)
+var sCY49 = s(&iCY49, &mCY49, nil, kL, &eCY49)
+var spBMR = f("member", &i68UM, &m68UM, nil, kT, &epBMR)
+var sBFVN = s(&iBFVN, &mBFVN, nil, ke, &eBFVN)
+var sefrG = f("CONFIRMED", &pUnit, nil, nil, kT, &eefrG)
+var sMJcB = f("DECLINED", &pUnit, nil, nil, kT, &eMJcB)
+var sJVJB = s(&iJVJB, &mJVJB, nil, ke, &eJVJB)
+var sgQx1 = f("EMAIL", &pUnit, nil, nil, kT, &egQx1)
+var smED6 = f("SNS", &pUnit, nil, nil, kT, &emED6)
+var sk1xa = s(&ik1xa, &mk1xa, nil, ke, &ek1xa)
+var s4P5f = f("COMPUTE_SP", &pUnit, nil, nil, kT, &e4P5f)
+var shZnO = f("EC2_INSTANCE_SP", &pUnit, nil, nil, kT, &ehZnO)
+var sG07L = f("SAGEMAKER_SP", &pUnit, nil, nil, kT, &eG07L)
+var s252G = f("DATABASE_SP", &pUnit, nil, nil, kT, &e252G)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &irxvQ, nil, nil, ks, &euvtv)
+var soot1 = s(&ioot1, &moot1, nil, kT, &eoot1)
+var s4fzb = f("Key", &inU9A, nil, nil, ks, &e4fzb)
+var shGYo = f("Values", &iWvtT, &mWvtT, nil, kL, &ehGYo)
+var sSunS = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eSunS)
+var shAzR = s(&ihAzR, &mhAzR, nil, kL, &ehAzR)
+var sl2Wj = f("member", &ioot1, &moot1, nil, kT, &el2Wj)
+var sUb8X = s(&iUb8X, &mUb8X, nil, kT, &eUb8X)
+var somHo = f("EstimatedMonthlyCost", &iLQh6, nil, nil, ks, &eomHo)
+var shqVG = f("EstimatedMonthlySavings", &iLQh6, nil, nil, ks, &ehqVG)
+var sAggd = f("CurrencyCode", &iLQh6, nil, nil, ks, &eAggd)
+var sQcA1 = f("DefaultTargetInstance", &i5M8p, nil, nil, kz, &eQcA1)
+var sXMJ8 = f("ResourceDetails", &iPu96, &mPu96, nil, kT, &eXMJ8)
+var sVXnI = f("ExpectedResourceUtilization", &ihNmh, &mhNmh, nil, kT, &eVXnI)
+var stboI = f("PlatformDifferences", &i2NAy, &m2NAy, nil, kL, &etboI)
+var sCNqK = s(&iCNqK, &mCNqK, nil, kL, &eCNqK)
+var sMjpu = f("member", &iUb8X, &mUb8X, nil, kT, &eMjpu)
+var soygh = s(&ioygh, &moygh, nil, kT, &eoygh)
+var sOoPy = f("EstimatedMonthlySavings", &iLQh6, nil, nil, ks, &eOoPy)
+var sxo0X = f("CurrencyCode", &iLQh6, nil, nil, ks, &exo0X)
+var sVyNT = s(&iVyNT, &mVyNT, nil, ke, &eVyNT)
+var sN3IP = f("ONE_YEAR", &pUnit, nil, nil, kT, &eN3IP)
+var sPVal = f("THREE_YEARS", &pUnit, nil, nil, kT, &ePVal)
+var sMPOC = s(&iMPOC, &mMPOC, &t1, kT, &eMPOC)
+var s6tpU = f("Message", &iuPT3, nil, nil, ks, &e6tpU)
+var s2GQJ = f("ResourceName", &ic9eP, nil, nil, ks, &e2GQJ)
+var sZGNB = s(&iZGNB, nil, nil, ks, &eZGNB)
+var snUkh = s(&inUkh, nil, nil, ks, &enUkh)
+var sgUdd = s(&igUdd, nil, nil, ks, &egUdd)
+var sf3z0 = s(&if3z0, &mf3z0, nil, kT, &ef3z0)
+var s8HIz = f("NumericOperator", &iob3S, &mob3S, nil, ke, &e8HIz)
+var sQIoy = f("StartValue", &iygrQ, nil, nil, kx, &eQIoy)
+var s3Jfy = f("EndValue", &iygrQ, nil, nil, kx, &e3Jfy)
+var sGtwS = s(&iGtwS, nil, nil, ks, &eGtwS)
+var sm2nt = s(&im2nt, nil, nil, ks, &em2nt)
+var sN8KV = s(&iN8KV, nil, nil, ks, &eN8KV)
+var seFmj = s(&ieFmj, &meFmj, &t3, kT, &eeFmj)
+var srYjK = f("Message", &iuPT3, nil, nil, ks, &erYjK)
+var sUmwN = s(&iUmwN, &mUmwN, &t3, kT, &eUmwN)
+var sId0L = f("Message", &iuPT3, nil, nil, ks, &eId0L)
+var sOvkj = s(&iOvkj, nil, nil, ks, &eOvkj)
+var seRJl = s(&ieRJl, &meRJl, &t2, kT, &eeRJl)
+var snHXY = f("Message", &iuPT3, nil, nil, ks, &enHXY)
+var slUlJ = s(&ilUlJ, nil, nil, ks, &elUlJ)
+var sqFIE = s(&iqFIE, nil, nil, ks, &eqFIE)
+var sysLu = s(&iysLu, &mysLu, nil, kT, &eysLu)
+var sMFlS = f("TagKey", &inU9A, nil, nil, ks, &eMFlS)
+var s0JXl = f("Code", &iLQh6, nil, nil, ks, &e0JXl)
+var svwXt = f("Message", &iuPT3, nil, nil, ks, &evwXt)
+var s53Ne = s(&i53Ne, &m53Ne, nil, kL, &e53Ne)
+var sFz92 = f("member", &iysLu, &mysLu, nil, kT, &eFz92)
+var sAmFb = s(&iAmFb, &mAmFb, nil, kL, &eAmFb)
+var sFDEp = f("member", &iLQh6, nil, nil, ks, &eFDEp)
+var scHXG = s(&icHXG, &mcHXG, nil, kT, &ecHXG)
+var sTLiM = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eTLiM)
+var s5DUT = f("Groups", &iXFiQ, &mXFiQ, nil, kL, &e5DUT)
+var sPm7C = f("Total", &iegY6, &megY6, nil, kT, &ePm7C)
+var sLjlo = s(&iLjlo, nil, nil, ks, &eLjlo)
+var s6Oed = s(&i6Oed, nil, nil, ks, &e6Oed)
+var sAFQS = s(&iAFQS, &mAFQS, nil, kL, &eAFQS)
+var srwK1 = f("member", &icHXG, &mcHXG, nil, kT, &erwK1)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &i6R8s, nil, nil, ks, &e6rpK)
+var sRw85 = s(&iRw85, nil, nil, ks, &eRw85)
+var s2cYH = s(&i2cYH, nil, nil, ks, &e2cYH)
+var sCCOX = s(&iCCOX, &mCCOX, nil, kT, &eCCOX)
+var snBOP = f("AnomalyMonitor", &iUv5w, &mUv5w, nil, kT, &enBOP)
+var sF5pu = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &eF5pu)
+var svLHB = s(&ivLHB, &mvLHB, nil, kT, &evLHB)
+var sCmn6 = f("MonitorArn", &iLQh6, nil, nil, ks, &eCmn6)
+var s1w28 = s(&i1w28, &m1w28, nil, kT, &e1w28)
+var sRZtd = f("AnomalySubscription", &iwYkm, &mwYkm, nil, kT, &eRZtd)
+var sZKcz = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &eZKcz)
+var s9DeC = s(&i9DeC, &m9DeC, nil, kT, &e9DeC)
+var sA09q = f("SubscriptionArn", &iLQh6, nil, nil, ks, &eA09q)
+var sk4tC = s(&ik4tC, &mk4tC, nil, kT, &ek4tC)
+var sz8oE = f("Name", &i0dOL, nil, nil, ks, &ez8oE)
+var skMYY = f("EffectiveStart", &i2cYH, nil, nil, ks, &ekMYY)
+var sDk3y = f("RuleVersion", &iOfJB, &mOfJB, nil, ke, &eDk3y)
+var s7ToT = f("Rules", &iBGiT, &mBGiT, nil, kL, &e7ToT)
+var sZcUk = f("DefaultValue", &iWN2d, nil, nil, ks, &eZcUk)
+var sRKll = f("SplitChargeRules", &irp6N, &mrp6N, nil, kL, &eRKll)
+var svKEH = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &evKEH)
+var sGT26 = s(&iGT26, &mGT26, nil, kT, &eGT26)
+var sTiKB = f("CostCategoryArn", &ic9eP, nil, nil, ks, &eTiKB)
+var s7VDt = f("EffectiveStart", &i2cYH, nil, nil, ks, &e7VDt)
+var sFaux = s(&iFaux, &mFaux, nil, kT, &eFaux)
+var sCKG6 = f("MonitorArn", &iLQh6, nil, nil, ks, &eCKG6)
+var s0KIV = s(&i0KIV, nil, nil, kT, &e0KIV)
+var sdw9M = s(&idw9M, &mdw9M, nil, kT, &edw9M)
+var szvet = f("SubscriptionArn", &iLQh6, nil, nil, ks, &ezvet)
+var s13KK = s(&i13KK, nil, nil, kT, &e13KK)
+var sdSk5 = s(&idSk5, &mdSk5, nil, kT, &edSk5)
+var slVBg = f("CostCategoryArn", &ic9eP, nil, nil, ks, &elVBg)
+var sJSWu = s(&iJSWu, &mJSWu, nil, kT, &eJSWu)
+var sfs4f = f("CostCategoryArn", &ic9eP, nil, nil, ks, &efs4f)
+var sZbky = f("EffectiveEnd", &i2cYH, nil, nil, ks, &eZbky)
+var soPHP = s(&ioPHP, &moPHP, nil, kT, &eoPHP)
+var sPuCK = f("CostCategoryArn", &ic9eP, nil, nil, ks, &ePuCK)
+var sjoiR = f("EffectiveOn", &i2cYH, nil, nil, ks, &ejoiR)
+var sKt9G = s(&iKt9G, &mKt9G, nil, kT, &eKt9G)
+var skZg4 = f("CostCategory", &id4pB, &md4pB, nil, kT, &ekZg4)
+var sBcjC = s(&iBcjC, &mBcjC, nil, kT, &eBcjC)
+var sLN7R = f("MonitorArn", &iLQh6, nil, nil, ks, &eLN7R)
+var s9C6B = f("DateInterval", &i8Vv2, &m8Vv2, nil, kT, &e9C6B)
+var s0yrN = f("Feedback", &i9mEl, &m9mEl, nil, ke, &e0yrN)
+var szruK = f("TotalImpact", &if3z0, &mf3z0, nil, kT, &ezruK)
+var s0Zyr = f("NextPageToken", &iMsow, nil, nil, ks, &e0Zyr)
+var s12Bo = f("MaxResults", &i8Rgu, nil, nil, ki, &e12Bo)
+var sMbPf = s(&iMbPf, &mMbPf, nil, kT, &eMbPf)
+var suMxD = f("Anomalies", &ifMhu, &mfMhu, nil, kL, &euMxD)
+var s4tfs = f("NextPageToken", &iMsow, nil, nil, ks, &e4tfs)
+var sXNw6 = s(&iXNw6, &mXNw6, nil, kT, &eXNw6)
+var svBaS = f("MonitorArnList", &iWvtT, &mWvtT, nil, kL, &evBaS)
+var shcci = f("NextPageToken", &iMsow, nil, nil, ks, &ehcci)
+var sFL77 = f("MaxResults", &i8Rgu, nil, nil, ki, &eFL77)
+var scNjo = s(&icNjo, &mcNjo, nil, kT, &ecNjo)
+var sSw24 = f("AnomalyMonitors", &iwEyw, &mwEyw, nil, kL, &eSw24)
+var sywYj = f("NextPageToken", &iMsow, nil, nil, ks, &eywYj)
+var shB8E = s(&ihB8E, &mhB8E, nil, kT, &ehB8E)
+var s0Jvu = f("SubscriptionArnList", &iWvtT, &mWvtT, nil, kL, &e0Jvu)
+var sJo0N = f("MonitorArn", &iLQh6, nil, nil, ks, &eJo0N)
+var smTA9 = f("NextPageToken", &iMsow, nil, nil, ks, &emTA9)
+var sfJBF = f("MaxResults", &i8Rgu, nil, nil, ki, &efJBF)
+var sOE4C = s(&iOE4C, &mOE4C, nil, kT, &eOE4C)
+var sRclJ = f("AnomalySubscriptions", &ij6KJ, &mj6KJ, nil, kL, &eRclJ)
+var shAAL = f("NextPageToken", &iMsow, nil, nil, ks, &ehAAL)
+var slF8I = s(&ilF8I, &mlF8I, nil, kT, &elF8I)
+var sost2 = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eost2)
+var sAN7O = f("Services", &iAmFb, &mAmFb, nil, kL, &eAN7O)
+var sEYEJ = f("ApproximationDimension", &ium0f, &mum0f, nil, ke, &eEYEJ)
+var sSjSe = s(&iSjSe, &mSjSe, nil, kT, &eSjSe)
+var suZGM = f("Services", &inEpS, &mnEpS, nil, kM, &euZGM)
+var sexsm = f("TotalRecords", &iYB3y, nil, nil, kl, &eexsm)
+var s1zj6 = f("LookbackPeriod", &iwrGb, &mwrGb, nil, kT, &e1zj6)
+var sdIDC = s(&idIDC, &mdIDC, nil, kT, &edIDC)
+var skRQD = f("AnalysisId", &iQyTu, nil, nil, ks, &ekRQD)
+var smFy9 = s(&imFy9, &mmFy9, nil, kT, &emFy9)
+var suONv = f("EstimatedCompletionTime", &i2cYH, nil, nil, ks, &euONv)
+var s0O9U = f("AnalysisCompletionTime", &i2cYH, nil, nil, ks, &e0O9U)
+var sNTiD = f("AnalysisStartedTime", &i2cYH, nil, nil, ks, &eNTiD)
+var sf5MY = f("AnalysisId", &iQyTu, nil, nil, ks, &ef5MY)
+var sFU3J = f("AnalysisStatus", &iFaaK, &mFaaK, nil, ke, &eFU3J)
+var ssd9A = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &esd9A)
+var svVmT = f("AnalysisDetails", &ic2Di, &mc2Di, nil, kT, &evVmT)
+var sZ8ri = f("CommitmentPurchaseAnalysisConfiguration", &i2vRt, &m2vRt, nil, kT, &eZ8ri)
+var syCGF = s(&iyCGF, &myCGF, nil, kT, &eyCGF)
+var sxBMo = f("BillingViewArn", &iyscH, nil, nil, ks, &exBMo)
+var sM9rc = f("BaselineTimePeriod", &iwrGb, &mwrGb, nil, kT, &eM9rc)
+var szrNM = f("ComparisonTimePeriod", &iwrGb, &mwrGb, nil, kT, &ezrNM)
+var soHqs = f("MetricForComparison", &itfSC, nil, nil, ks, &eoHqs)
+var sR4oZ = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eR4oZ)
+var s8OLb = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &e8OLb)
+var sJjGo = f("MaxResults", &iNeLQ, nil, nil, ki, &eJjGo)
+var sL5UV = f("NextPageToken", &iMsow, nil, nil, ks, &eL5UV)
+var sLCnt = s(&iLCnt, &mLCnt, nil, kT, &eLCnt)
+var ssD7t = f("CostAndUsageComparisons", &iuSHr, &muSHr, nil, kL, &esD7t)
+var sSwfj = f("TotalCostAndUsage", &iD5Zx, &mD5Zx, nil, kM, &eSwfj)
+var sKhoU = f("NextPageToken", &iMsow, nil, nil, ks, &eKhoU)
+var sHXUG = s(&iHXUG, &mHXUG, nil, kT, &eHXUG)
+var stY0p = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &etY0p)
+var sChm5 = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eChm5)
+var sosyM = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eosyM)
+var skwHh = f("Metrics", &i7bd4, &m7bd4, nil, kL, &ekwHh)
+var sInRp = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &eInRp)
+var sEEuz = f("BillingViewArn", &iyscH, nil, nil, ks, &eEEuz)
+var sglmU = f("NextPageToken", &iMsow, nil, nil, ks, &eglmU)
+var sYWgT = s(&iYWgT, &mYWgT, nil, kT, &eYWgT)
+var sk9TJ = f("NextPageToken", &iMsow, nil, nil, ks, &ek9TJ)
+var shEXZ = f("GroupDefinitions", &iLw2t, &mLw2t, nil, kL, &ehEXZ)
+var ssZJQ = f("ResultsByTime", &i3pci, &m3pci, nil, kL, &esZJQ)
+var sZfTH = f("DimensionValueAttributes", &iPsWu, &mPsWu, nil, kL, &eZfTH)
+var s0FiX = s(&i0FiX, &m0FiX, nil, kT, &e0FiX)
+var smnBS = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &emnBS)
+var sF7eY = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eF7eY)
+var sQPnc = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eQPnc)
+var sqSXX = f("Metrics", &i7bd4, &m7bd4, nil, kL, &eqSXX)
+var sz5FB = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &ez5FB)
+var sBhQQ = f("BillingViewArn", &iyscH, nil, nil, ks, &eBhQQ)
+var sPm8I = f("NextPageToken", &iMsow, nil, nil, ks, &ePm8I)
+var sWW4u = s(&iWW4u, &mWW4u, nil, kT, &eWW4u)
+var s6L9g = f("NextPageToken", &iMsow, nil, nil, ks, &e6L9g)
+var s4r3R = f("GroupDefinitions", &iLw2t, &mLw2t, nil, kL, &e4r3R)
+var s7L9a = f("ResultsByTime", &i3pci, &m3pci, nil, kL, &e7L9a)
+var sdoVt = f("DimensionValueAttributes", &iPsWu, &mPsWu, nil, kL, &edoVt)
+var sDLKR = s(&iDLKR, &mDLKR, nil, kT, &eDLKR)
+var sz6im = f("SearchString", &iN4nk, nil, nil, ks, &ez6im)
+var sQbfD = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eQbfD)
+var sMoHu = f("CostCategoryName", &i0dOL, nil, nil, ks, &eMoHu)
+var shBCO = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &ehBCO)
+var sNy8u = f("SortBy", &iN4Df, &mN4Df, nil, kL, &eNy8u)
+var sbRcZ = f("BillingViewArn", &iyscH, nil, nil, ks, &ebRcZ)
+var s8WJj = f("MaxResults", &iXYwW, nil, nil, ki, &e8WJj)
+var sKduY = f("NextPageToken", &iMsow, nil, nil, ks, &eKduY)
+var sU1Mq = s(&iU1Mq, &mU1Mq, nil, kT, &eU1Mq)
+var sGzld = f("NextPageToken", &iMsow, nil, nil, ks, &eGzld)
+var sqZE8 = f("CostCategoryNames", &ieun8, &meun8, nil, kL, &eqZE8)
+var sLft9 = f("CostCategoryValues", &iXrP6, &mXrP6, nil, kL, &eLft9)
+var s2dL6 = f("ReturnSize", &i8Rgu, nil, nil, ki, &e2dL6)
+var sl37v = f("TotalSize", &i8Rgu, nil, nil, ki, &el37v)
+var sym3s = s(&iym3s, &mym3s, nil, kT, &eym3s)
+var sbj6m = f("BillingViewArn", &iyscH, nil, nil, ks, &ebj6m)
+var sha0g = f("BaselineTimePeriod", &iwrGb, &mwrGb, nil, kT, &eha0g)
+var spsXE = f("ComparisonTimePeriod", &iwrGb, &mwrGb, nil, kT, &epsXE)
+var sFaVN = f("MetricForComparison", &itfSC, nil, nil, ks, &eFaVN)
+var spa5Z = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &epa5Z)
+var skDtZ = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &ekDtZ)
+var saftg = f("MaxResults", &iKmBM, nil, nil, ki, &eaftg)
+var sg2wC = f("NextPageToken", &iMsow, nil, nil, ks, &eg2wC)
+var sHgKw = s(&iHgKw, &mHgKw, nil, kT, &eHgKw)
+var sAl40 = f("CostComparisonDrivers", &ie4Yt, &me4Yt, nil, kL, &eAl40)
+var shSYH = f("NextPageToken", &iMsow, nil, nil, ks, &ehSYH)
+var sS83L = s(&iS83L, &mS83L, nil, kT, &eS83L)
+var sMrEG = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eMrEG)
+var s8YBs = f("Metric", &i2AH4, &m2AH4, nil, ke, &e8YBs)
+var swPrj = f("Granularity", &iqpO1, &mqpO1, nil, ke, &ewPrj)
+var sPO1s = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &ePO1s)
+var s4mbV = f("BillingViewArn", &iyscH, nil, nil, ks, &e4mbV)
+var sfgpC = f("PredictionIntervalLevel", &iysvK, nil, nil, ki, &efgpC)
+var stD0w = s(&itD0w, &mtD0w, nil, kT, &etD0w)
+var sShzj = f("Total", &icLMs, &mcLMs, nil, kT, &eShzj)
+var sNx2X = f("ForecastResultsByTime", &iw3TV, &mw3TV, nil, kL, &eNx2X)
+var s02Lq = s(&i02Lq, &m02Lq, nil, kT, &e02Lq)
+var sqrHw = f("SearchString", &iN4nk, nil, nil, ks, &eqrHw)
+var stCXZ = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &etCXZ)
+var s9UnD = f("Dimension", &iDAGq, &mDAGq, nil, ke, &e9UnD)
+var sk8od = f("DimensionKey", &iw34p, nil, nil, ks, &ek8od)
+var sKMm4 = f("Context", &iMFtB, &mMFtB, nil, ke, &eKMm4)
+var syN4a = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eyN4a)
+var spJa7 = f("SortBy", &iN4Df, &mN4Df, nil, kL, &epJa7)
+var sSdJ6 = f("BillingViewArn", &iyscH, nil, nil, ks, &eSdJ6)
+var sIwLE = f("MaxResults", &iXYwW, nil, nil, ki, &eIwLE)
+var sSNwn = f("NextPageToken", &iMsow, nil, nil, ks, &eSNwn)
+var s6Qw4 = s(&i6Qw4, &m6Qw4, nil, kT, &e6Qw4)
+var sqFC3 = f("DimensionValues", &iPsWu, &mPsWu, nil, kL, &eqFC3)
+var sm6vL = f("ReturnSize", &i8Rgu, nil, nil, ki, &em6vL)
+var s0n8x = f("TotalSize", &i8Rgu, nil, nil, ki, &e0n8x)
+var se7Ia = f("NextPageToken", &iMsow, nil, nil, ks, &ee7Ia)
+var sxQNo = s(&ixQNo, &mxQNo, nil, kT, &exQNo)
+var s1WgY = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &e1WgY)
+var syzrL = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &eyzrL)
+var sZEMM = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eZEMM)
+var sONRc = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eONRc)
+var sa3i3 = f("Metrics", &i7bd4, &m7bd4, nil, kL, &ea3i3)
+var syt8h = f("NextPageToken", &iMsow, nil, nil, ks, &eyt8h)
+var sRIaj = f("SortBy", &i9pNA, &m9pNA, nil, kT, &eRIaj)
+var sV3kK = f("MaxResults", &iXYwW, nil, nil, ki, &eV3kK)
+var sd4Iz = s(&id4Iz, &md4Iz, nil, kT, &ed4Iz)
+var sjZet = f("CoveragesByTime", &iAldc, &mAldc, nil, kL, &ejZet)
+var s8Pw8 = f("Total", &imeGh, &mmeGh, nil, kT, &e8Pw8)
+var sVwZo = f("NextPageToken", &iMsow, nil, nil, ks, &eVwZo)
+var sn0mh = s(&in0mh, &mn0mh, nil, kT, &en0mh)
+var sub1v = f("AccountId", &iLQh6, nil, nil, ks, &eub1v)
+var s7xoX = f("Service", &iLQh6, nil, nil, ks, &e7xoX)
+var sdzFo = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &edzFo)
+var seEg9 = f("AccountScope", &iMev1, &mMev1, nil, ke, &eeEg9)
+var ssMRl = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &esMRl)
+var sv2Ik = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &ev2Ik)
+var sXMBq = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eXMBq)
+var ssGmt = f("ServiceSpecification", &i1Olg, &m1Olg, nil, kT, &esGmt)
+var sjohq = f("PageSize", &iQOp9, nil, nil, ki, &ejohq)
+var skJuF = f("NextPageToken", &iMsow, nil, nil, ks, &ekJuF)
+var sba21 = s(&iba21, &mba21, nil, kT, &eba21)
+var sOrEL = f("Metadata", &iEJNP, &mEJNP, nil, kT, &eOrEL)
+var srODJ = f("Recommendations", &iLkCE, &mLkCE, nil, kL, &erODJ)
+var sNvdP = f("NextPageToken", &iMsow, nil, nil, ks, &eNvdP)
+var sgIAM = s(&igIAM, &mgIAM, nil, kT, &egIAM)
+var s2Ak7 = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &e2Ak7)
+var sO7TB = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &eO7TB)
+var sifH8 = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eifH8)
+var sUwJd = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eUwJd)
+var szxwU = f("SortBy", &i9pNA, &m9pNA, nil, kT, &ezxwU)
+var sqE9W = f("NextPageToken", &iMsow, nil, nil, ks, &eqE9W)
+var sIQhb = f("MaxResults", &iXYwW, nil, nil, ki, &eIQhb)
+var ssZI4 = s(&isZI4, &msZI4, nil, kT, &esZI4)
+var sTEJd = f("UtilizationsByTime", &iAFQS, &mAFQS, nil, kL, &eTEJd)
+var s7G6l = f("Total", &iegY6, &megY6, nil, kT, &e7G6l)
+var sHYMS = f("NextPageToken", &iMsow, nil, nil, ks, &eHYMS)
+var sUjsA = s(&iUjsA, &mUjsA, nil, kT, &eUjsA)
+var shfLF = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &ehfLF)
+var s0hfC = f("Configuration", &i1i5X, &m1i5X, nil, kT, &e0hfC)
+var sL6jv = f("Service", &iLQh6, nil, nil, ks, &eL6jv)
+var sDL1U = f("PageSize", &iQOp9, nil, nil, ki, &eDL1U)
+var sQ9ou = f("NextPageToken", &iMsow, nil, nil, ks, &eQ9ou)
+var sR5oK = s(&iR5oK, &mR5oK, nil, kT, &eR5oK)
+var std3n = f("Metadata", &ipwRi, &mpwRi, nil, kT, &etd3n)
+var sqKdw = f("Summary", &iFBeq, &mFBeq, nil, kT, &eqKdw)
+var sk21z = f("RightsizingRecommendations", &iBa1O, &mBa1O, nil, kL, &ek21z)
+var s8yLp = f("NextPageToken", &iMsow, nil, nil, ks, &e8yLp)
+var sCRVA = f("Configuration", &i1i5X, &m1i5X, nil, kT, &eCRVA)
+var sstjt = s(&istjt, &mstjt, nil, kT, &estjt)
+var sQV4M = f("RecommendationDetailId", &iJb5d, nil, nil, ks, &eQV4M)
+var snzbH = s(&inzbH, &mnzbH, nil, kT, &enzbH)
+var s71H5 = f("RecommendationDetailId", &iJb5d, nil, nil, ks, &e71H5)
+var sKXA2 = f("RecommendationDetailData", &ilMOm, &mlMOm, nil, kT, &eKXA2)
+var sIooq = s(&iIooq, &mIooq, nil, kT, &eIooq)
+var swGSY = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &ewGSY)
+var s23lB = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &e23lB)
+var szml1 = f("Granularity", &iqpO1, &mqpO1, nil, ke, &ezml1)
+var sHnx4 = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eHnx4)
+var sbF2l = f("Metrics", &i7bd4, &m7bd4, nil, kL, &ebF2l)
+var s6TN2 = f("NextToken", &iMsow, nil, nil, ks, &e6TN2)
+var s3OIt = f("MaxResults", &iXYwW, nil, nil, ki, &e3OIt)
+var skjo4 = f("SortBy", &i9pNA, &m9pNA, nil, kT, &ekjo4)
+var sp8yg = s(&ip8yg, &mp8yg, nil, kT, &ep8yg)
+var sZfSO = f("SavingsPlansCoverages", &iH4dw, &mH4dw, nil, kL, &eZfSO)
+var sTaLd = f("NextToken", &iMsow, nil, nil, ks, &eTaLd)
+var sEuQf = s(&iEuQf, &mEuQf, nil, kT, &eEuQf)
+var sZyPn = f("SavingsPlansType", &ik1xa, &mk1xa, nil, ke, &eZyPn)
+var scaUj = f("TermInYears", &iVyNT, &mVyNT, nil, ke, &ecaUj)
+var s09L6 = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &e09L6)
+var s4mqD = f("AccountScope", &iMev1, &mMev1, nil, ke, &e4mqD)
+var s5bFd = f("NextPageToken", &iMsow, nil, nil, ks, &e5bFd)
+var s8Hqo = f("PageSize", &iQOp9, nil, nil, ki, &e8Hqo)
+var sn6Li = f("LookbackPeriodInDays", &idy3Y, &mdy3Y, nil, ke, &en6Li)
+var sTuAa = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eTuAa)
+var sSa2s = s(&iSa2s, &mSa2s, nil, kT, &eSa2s)
+var s8bsO = f("Metadata", &i5hon, &m5hon, nil, kT, &e8bsO)
+var sbm6P = f("SavingsPlansPurchaseRecommendation", &i2hco, &m2hco, nil, kT, &ebm6P)
+var s28Dg = f("NextPageToken", &iMsow, nil, nil, ks, &e28Dg)
+var sqR4U = s(&iqR4U, &mqR4U, nil, kT, &eqR4U)
+var s6TYU = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &e6TYU)
+var sNe5m = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eNe5m)
+var sFfXa = f("DataType", &iBOnM, &mBOnM, nil, kL, &eFfXa)
+var s80to = f("NextToken", &iMsow, nil, nil, ks, &e80to)
+var soqoc = f("MaxResults", &iXYwW, nil, nil, ki, &eoqoc)
+var sRuvP = f("SortBy", &i9pNA, &m9pNA, nil, kT, &eRuvP)
+var sLcj4 = s(&iLcj4, &mLcj4, nil, kT, &eLcj4)
+var s8xpK = f("SavingsPlansUtilizationDetails", &igdgV, &mgdgV, nil, kL, &e8xpK)
+var s9UVJ = f("Total", &i70Zz, &m70Zz, nil, kT, &e9UVJ)
+var sv4Dn = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &ev4Dn)
+var stztd = f("NextToken", &iMsow, nil, nil, ks, &etztd)
+var sNa84 = s(&iNa84, &mNa84, nil, kT, &eNa84)
+var siL8o = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eiL8o)
+var sfKvq = f("Granularity", &iqpO1, &mqpO1, nil, ke, &efKvq)
+var seOzS = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eeOzS)
+var sd8A9 = f("SortBy", &i9pNA, &m9pNA, nil, kT, &ed8A9)
+var shPqN = s(&ihPqN, &mhPqN, nil, kT, &ehPqN)
+var sZwPO = f("SavingsPlansUtilizationsByTime", &iZhPP, &mZhPP, nil, kL, &eZwPO)
+var s41TZ = f("Total", &i70Zz, &m70Zz, nil, kT, &e41TZ)
+var sKJfY = s(&iKJfY, &mKJfY, nil, kT, &eKJfY)
+var s5rOE = f("SearchString", &iN4nk, nil, nil, ks, &e5rOE)
+var sRnqJ = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eRnqJ)
+var snFHu = f("TagKey", &inU9A, nil, nil, ks, &enFHu)
+var sKMjQ = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &eKMjQ)
+var sGEZn = f("SortBy", &iN4Df, &mN4Df, nil, kL, &eGEZn)
+var sgbrT = f("BillingViewArn", &iyscH, nil, nil, ks, &egbrT)
+var srjeq = f("MaxResults", &iXYwW, nil, nil, ki, &erjeq)
+var sG9jZ = f("NextPageToken", &iMsow, nil, nil, ks, &eG9jZ)
+var sR4P5 = s(&iR4P5, &mR4P5, nil, kT, &eR4P5)
+var sbdrS = f("NextPageToken", &iMsow, nil, nil, ks, &ebdrS)
+var sOsq5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eOsq5)
+var s90jy = f("ReturnSize", &i8Rgu, nil, nil, ki, &e90jy)
+var s92X7 = f("TotalSize", &i8Rgu, nil, nil, ki, &e92X7)
+var sn0Ro = s(&in0Ro, &mn0Ro, nil, kT, &en0Ro)
+var sIo3K = f("TimePeriod", &iwrGb, &mwrGb, nil, kT, &eIo3K)
+var sVZ2L = f("Metric", &i2AH4, &m2AH4, nil, ke, &eVZ2L)
+var sSsDG = f("Granularity", &iqpO1, &mqpO1, nil, ke, &eSsDG)
+var srrdZ = f("Filter", &iG1QZ, &mG1QZ, nil, kT, &errdZ)
+var sZYlM = f("BillingViewArn", &iyscH, nil, nil, ks, &eZYlM)
+var s2tAW = f("PredictionIntervalLevel", &iysvK, nil, nil, ki, &e2tAW)
+var sLeu9 = s(&iLeu9, &mLeu9, nil, kT, &eLeu9)
+var sIWlz = f("Total", &icLMs, &mcLMs, nil, kT, &eIWlz)
+var sCATQ = f("ForecastResultsByTime", &iw3TV, &mw3TV, nil, kL, &eCATQ)
+var sEcR2 = s(&iEcR2, &mEcR2, nil, kT, &eEcR2)
+var sf1SM = f("AnalysisStatus", &iFaaK, &mFaaK, nil, ke, &ef1SM)
+var sT10E = f("NextPageToken", &iMsow, nil, nil, ks, &eT10E)
+var sMwrW = f("PageSize", &iRP67, nil, nil, ki, &eMwrW)
+var sIfTp = f("AnalysisIds", &iow9N, &mow9N, nil, kL, &eIfTp)
+var s4UZy = s(&i4UZy, &m4UZy, nil, kT, &e4UZy)
+var svz7w = f("AnalysisSummaryList", &iDPV0, &mDPV0, nil, kL, &evz7w)
+var sdDjt = f("NextPageToken", &iMsow, nil, nil, ks, &edDjt)
+var sRmXi = s(&iRmXi, &mRmXi, nil, kT, &eRmXi)
+var scS4D = f("NextToken", &iMsow, nil, nil, ks, &ecS4D)
+var stP5Z = f("MaxResults", &iYEYh, nil, nil, ki, &etP5Z)
+var sOl5U = s(&iOl5U, &mOl5U, nil, kT, &eOl5U)
+var s2VtL = f("BackfillRequests", &ibsTC, &mbsTC, nil, kL, &e2VtL)
+var sgzs2 = f("NextToken", &iMsow, nil, nil, ks, &egzs2)
+var saZk7 = s(&iaZk7, &maZk7, nil, kT, &eaZk7)
+var snaF4 = f("Status", &is2E2, &ms2E2, nil, ke, &enaF4)
+var sXvOo = f("TagKeys", &iq9GQ, &mq9GQ, nil, kL, &eXvOo)
+var sc62a = f("Type", &iOzr6, &mOzr6, nil, ke, &ec62a)
+var saQAr = f("NextToken", &iMsow, nil, nil, ks, &eaQAr)
+var sNl0j = f("MaxResults", &iYEYh, nil, nil, ki, &eNl0j)
+var smuYr = s(&imuYr, &mmuYr, nil, kT, &emuYr)
+var sC109 = f("CostAllocationTags", &ivK4O, &mvK4O, nil, kL, &eC109)
+var sD7UO = f("NextToken", &iMsow, nil, nil, ks, &eD7UO)
+var snAo7 = s(&inAo7, &mnAo7, nil, kT, &enAo7)
+var spp19 = f("EffectiveOn", &i2cYH, nil, nil, ks, &epp19)
+var sXPVx = f("NextToken", &iMsow, nil, nil, ks, &eXPVx)
+var sRxL1 = f("MaxResults", &iaJoT, nil, nil, ki, &eRxL1)
+var sEQTg = f("SupportedResourceTypes", &iik7o, &mik7o, nil, kL, &eEQTg)
+var sdtg5 = s(&idtg5, &mdtg5, nil, kT, &edtg5)
+var sALtL = f("CostCategoryReferences", &i6Pqd, &m6Pqd, nil, kL, &eALtL)
+var sZJHR = f("NextToken", &iMsow, nil, nil, ks, &eZJHR)
+var sYcm5 = s(&iYcm5, &mYcm5, nil, kT, &eYcm5)
+var stBKO = f("CostCategoryArn", &ic9eP, nil, nil, ks, &etBKO)
+var sQ6iu = f("NextToken", &iMsow, nil, nil, ks, &eQ6iu)
+var sYOvk = f("MaxResults", &iaJoT, nil, nil, ki, &eYOvk)
+var sRuGK = s(&iRuGK, &mRuGK, nil, kT, &eRuGK)
+var sG53Q = f("CostCategoryResourceAssociations", &ipkzl, &mpkzl, nil, kL, &eG53Q)
+var sXvNC = f("NextToken", &iMsow, nil, nil, ks, &eXvNC)
+var sYW5C = s(&iYW5C, &mYW5C, nil, kT, &eYW5C)
+var sXPyB = f("GenerationStatus", &i5aQU, &m5aQU, nil, ke, &eXPyB)
+var szNaA = f("RecommendationIds", &iH5wX, &mH5wX, nil, kL, &ezNaA)
+var s2mIS = f("PageSize", &iQOp9, nil, nil, ki, &e2mIS)
+var sPwKV = f("NextPageToken", &iMsow, nil, nil, ks, &ePwKV)
+var snFBO = s(&inFBO, &mnFBO, nil, kT, &enFBO)
+var sfQ9d = f("GenerationSummaryList", &ihGDx, &mhGDx, nil, kL, &efQ9d)
+var su0Ef = f("NextPageToken", &iMsow, nil, nil, ks, &eu0Ef)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sL5MV = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &eL5MV)
+var ssqZN = s(&isqZN, &msqZN, nil, kT, &esqZN)
+var siU3X = f("AnomalyId", &iLQh6, nil, nil, ks, &eiU3X)
+var sxTwB = f("Feedback", &i9mEl, &m9mEl, nil, ke, &exTwB)
+var sBSeM = s(&iBSeM, &mBSeM, nil, kT, &eBSeM)
+var sXf8e = f("AnomalyId", &iLQh6, nil, nil, ks, &eXf8e)
+var sVT9T = s(&iVT9T, &mVT9T, nil, kT, &eVT9T)
+var sUJQx = f("CommitmentPurchaseAnalysisConfiguration", &i2vRt, &m2vRt, nil, kT, &eUJQx)
+var sncMF = s(&incMF, &mncMF, nil, kT, &encMF)
+var sWOsi = f("AnalysisId", &iQyTu, nil, nil, ks, &eWOsi)
+var s7tBa = f("AnalysisStartedTime", &i2cYH, nil, nil, ks, &e7tBa)
+var sNqch = f("EstimatedCompletionTime", &i2cYH, nil, nil, ks, &eNqch)
+var sytE8 = s(&iytE8, &mytE8, nil, kT, &eytE8)
+var s0XyN = f("BackfillFrom", &i2cYH, nil, nil, ks, &e0XyN)
+var swwxk = s(&iwwxk, &mwwxk, nil, kT, &ewwxk)
+var s4c8E = f("BackfillRequest", &iQ19d, &mQ19d, nil, kT, &e4c8E)
+var sAdg5 = s(&iAdg5, nil, nil, kT, &eAdg5)
+var sYF2u = s(&iYF2u, &mYF2u, nil, kT, &eYF2u)
+var sJmJF = f("RecommendationId", &iXqav, nil, nil, ks, &eJmJF)
+var sOUOu = f("GenerationStartedTime", &i2cYH, nil, nil, ks, &eOUOu)
+var sxZnH = f("EstimatedCompletionTime", &i2cYH, nil, nil, ks, &exZnH)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, nil, ks, &eRXzc)
+var scMf8 = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &ecMf8)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, nil, ks, &etqNI)
+var sqzq9 = f("ResourceTagKeys", &i48pr, &m48pr, nil, kL, &eqzq9)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var shBaC = s(&ihBaC, &mhBaC, nil, kT, &ehBaC)
+var sg9Ip = f("MonitorArn", &iLQh6, nil, nil, ks, &eg9Ip)
+var saKlP = f("MonitorName", &iLQh6, nil, nil, ks, &eaKlP)
+var sgkk2 = s(&igkk2, &mgkk2, nil, kT, &egkk2)
+var sU0re = f("MonitorArn", &iLQh6, nil, nil, ks, &eU0re)
+var s6aBP = s(&i6aBP, &m6aBP, nil, kT, &e6aBP)
+var shzFG = f("SubscriptionArn", &iLQh6, nil, nil, ks, &ehzFG)
+var sVBi0 = f("Threshold", &i7tDx, nil, nil, kx, &eVBi0)
+var seCMZ = f("Frequency", &iyuWY, &myuWY, nil, ke, &eeCMZ)
+var sXIrn = f("MonitorArnList", &ieHYz, &meHYz, nil, kL, &eXIrn)
+var s5Av4 = f("Subscribers", &iCY49, &mCY49, nil, kL, &e5Av4)
+var svHF8 = f("SubscriptionName", &iLQh6, nil, nil, ks, &evHF8)
+var sSG7K = f("ThresholdExpression", &iG1QZ, &mG1QZ, nil, kT, &eSG7K)
+var sTzlv = s(&iTzlv, &mTzlv, nil, kT, &eTzlv)
+var sLDXM = f("SubscriptionArn", &iLQh6, nil, nil, ks, &eLDXM)
+var sUDbV = s(&iUDbV, &mUDbV, nil, kT, &eUDbV)
+var s6Q0F = f("CostAllocationTagsStatus", &i7j8U, &m7j8U, nil, kL, &e6Q0F)
+var swNbw = s(&iwNbw, &mwNbw, nil, kT, &ewNbw)
+var sGbyY = f("Errors", &i53Ne, &m53Ne, nil, kL, &eGbyY)
+var sxCfa = s(&ixCfa, &mxCfa, nil, kT, &exCfa)
+var so74I = f("CostCategoryArn", &ic9eP, nil, nil, ks, &eo74I)
+var sNRwl = f("EffectiveStart", &i2cYH, nil, nil, ks, &eNRwl)
+var sJ6Ek = f("RuleVersion", &iOfJB, &mOfJB, nil, ke, &eJ6Ek)
+var sOTlr = f("Rules", &iBGiT, &mBGiT, nil, kL, &eOTlr)
+var sQHzz = f("DefaultValue", &iWN2d, nil, nil, ks, &eQHzz)
+var sH4QG = f("SplitChargeRules", &irp6N, &mrp6N, nil, kL, &eH4QG)
+var sgKXt = s(&igKXt, &mgKXt, nil, kT, &egKXt)
+var sHtwS = f("CostCategoryArn", &ic9eP, nil, nil, ks, &eHtwS)
+var sJonf = f("EffectiveStart", &i2cYH, nil, nil, ks, &eJonf)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sblJy = f("Not", &iG1QZ, &mG1QZ, nil, kT, &eblJy)
+	sPClt = f("member", &iG1QZ, &mG1QZ, nil, kT, &ePClt)
+}
+
+var CreateAnomalyMonitor = &sSVCq
+
+var CreateAnomalySubscription = &siiVs
+
+var CreateCostCategoryDefinition = &s6N4l
+
+var DeleteAnomalyMonitor = &sEXTf
+
+var DeleteAnomalySubscription = &sDJZB
+
+var DeleteCostCategoryDefinition = &sTEkM
+
+var DescribeCostCategoryDefinition = &sf5MW
+
+var GetAnomalies = &sIY06
+
+var GetAnomalyMonitors = &svhtr
+
+var GetAnomalySubscriptions = &sRG4t
+
+var GetApproximateUsageRecords = &sIfvB
+
+var GetCommitmentPurchaseAnalysis = &sj3LA
+
+var GetCostAndUsage = &s1KCk
+
+var GetCostAndUsageComparisons = &snQQJ
+
+var GetCostAndUsageWithResources = &sxJJz
+
+var GetCostCategories = &s2Acb
+
+var GetCostComparisonDrivers = &sGXGT
+
+var GetCostForecast = &ssyHV
+
+var GetDimensionValues = &sP1o3
+
+var GetReservationCoverage = &sKRzY
+
+var GetReservationPurchaseRecommendation = &sI2XZ
+
+var GetReservationUtilization = &sKvMt
+
+var GetRightsizingRecommendation = &sDbQA
+
+var GetSavingsPlanPurchaseRecommendationDetails = &svLrN
+
+var GetSavingsPlansCoverage = &sUbTu
+
+var GetSavingsPlansPurchaseRecommendation = &sjGdt
+
+var GetSavingsPlansUtilization = &sTITO
+
+var GetSavingsPlansUtilizationDetails = &snXju
+
+var GetTags = &sXuvX
+
+var GetUsageForecast = &s93Ub
+
+var ListCommitmentPurchaseAnalyses = &ssl3G
+
+var ListCostAllocationTagBackfillHistory = &sSYcM
+
+var ListCostAllocationTags = &svFtb
+
+var ListCostCategoryDefinitions = &slK8c
+
+var ListCostCategoryResourceAssociations = &sx8gZ
+
+var ListSavingsPlansPurchaseRecommendationGeneration = &szBqM
+
+var ListTagsForResource = &sM9Sf
+
+var ProvideAnomalyFeedback = &szYmQ
+
+var StartCommitmentPurchaseAnalysis = &scxMf
+
+var StartCostAllocationTagBackfill = &sY6Wx
+
+var StartSavingsPlansPurchaseRecommendationGeneration = &sjwxQ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAnomalyMonitor = &sb9bm
+
+var UpdateAnomalySubscription = &sO50q
+
+var UpdateCostAllocationTagsStatus = &sDDi1
+
+var UpdateCostCategoryDefinition = &s6ooc
+
+var _AWSInsightsIndexService = &s8Vus
+
+var _AccountId = &sB6R6
+
+var AccountScope = &sMev1
+var AccountScope_PAYER = &sbSUO
+var AccountScope_LINKED = &sJAOb
+
+var _AmortizedRecurringFee = &sJkAP
+
+var _AmortizedUpfrontFee = &sTClj
+
+var _AnalysesPageSize = &sRP67
+
+var AnalysisDetails = &sc2Di
+var AnalysisDetails_SavingsPlansPurchaseAnalysisDetails = &sVdbS
+
+var _AnalysisId = &sQyTu
+
+var _AnalysisIds = &sow9N
+var _AnalysisIds_member = &sh1ZW
+
+var AnalysisNotFoundException = &sWP3H
+var AnalysisNotFoundException_Message = &siIEB
+
+var AnalysisStatus = &sFaaK
+var AnalysisStatus_SUCCEEDED = &sYrDp
+var AnalysisStatus_PROCESSING = &shMpx
+var AnalysisStatus_FAILED = &sNfiR
+
+var AnalysisSummary = &sigxQ
+var AnalysisSummary_EstimatedCompletionTime = &skqvw
+var AnalysisSummary_AnalysisCompletionTime = &szEj1
+var AnalysisSummary_AnalysisStartedTime = &sitQt
+var AnalysisSummary_AnalysisStatus = &sWbZG
+var AnalysisSummary_ErrorCode = &sEZgD
+var AnalysisSummary_AnalysisId = &szrFx
+var AnalysisSummary_CommitmentPurchaseAnalysisConfiguration = &sIaBk
+
+var _AnalysisSummaryList = &sDPV0
+var _AnalysisSummaryList_member = &seebT
+
+var AnalysisType = &sFhLE
+var AnalysisType_MAX_SAVINGS = &sn9fk
+var AnalysisType_CUSTOM_COMMITMENT = &sJoQD
+var AnalysisType_TARGET_AVERAGE_COVERAGE = &sAZ9J
+
+var _Anomalies = &sfMhu
+var _Anomalies_member = &sY5Zx
+
+var Anomaly = &s62k8
+var Anomaly_AnomalyId = &s6Egi
+var Anomaly_AnomalyStartDate = &szipn
+var Anomaly_AnomalyEndDate = &sWbHH
+var Anomaly_DimensionValue = &sGIWG
+var Anomaly_RootCauses = &s8llj
+var Anomaly_AnomalyScore = &szqxn
+var Anomaly_Impact = &sK4eX
+var Anomaly_MonitorArn = &sqe9L
+var Anomaly_Feedback = &sFPqy
+
+var AnomalyDateInterval = &s8Vv2
+var AnomalyDateInterval_StartDate = &slDGk
+var AnomalyDateInterval_EndDate = &sfqi0
+
+var AnomalyFeedbackType = &s9mEl
+var AnomalyFeedbackType_YES = &sfFnl
+var AnomalyFeedbackType_NO = &sFFsC
+var AnomalyFeedbackType_PLANNED_ACTIVITY = &s8LMH
+
+var AnomalyMonitor = &sUv5w
+var AnomalyMonitor_MonitorArn = &sq78a
+var AnomalyMonitor_MonitorName = &ss6KU
+var AnomalyMonitor_CreationDate = &saHF5
+var AnomalyMonitor_LastUpdatedDate = &sOgDD
+var AnomalyMonitor_LastEvaluatedDate = &smSOg
+var AnomalyMonitor_MonitorType = &sV9gx
+var AnomalyMonitor_MonitorDimension = &sII4Q
+var AnomalyMonitor_MonitorSpecification = &shwNM
+var AnomalyMonitor_DimensionalValueCount = &sAm2O
+
+var _AnomalyMonitors = &swEyw
+var _AnomalyMonitors_member = &stBHz
+
+var AnomalyScore = &sHRKS
+var AnomalyScore_MaxScore = &sESbR
+var AnomalyScore_CurrentScore = &s4odY
+
+var AnomalySubscription = &swYkm
+var AnomalySubscription_SubscriptionArn = &scDX1
+var AnomalySubscription_AccountId = &syEcV
+var AnomalySubscription_MonitorArnList = &s3ARP
+var AnomalySubscription_Subscribers = &s8MaG
+var AnomalySubscription_Threshold = &sz4YW
+var AnomalySubscription_Frequency = &s5B1G
+var AnomalySubscription_SubscriptionName = &sWdjM
+var AnomalySubscription_ThresholdExpression = &smg1L
+
+var AnomalySubscriptionFrequency = &syuWY
+var AnomalySubscriptionFrequency_DAILY = &snvCy
+var AnomalySubscriptionFrequency_IMMEDIATE = &sjR4R
+var AnomalySubscriptionFrequency_WEEKLY = &sB6ek
+
+var _AnomalySubscriptions = &sj6KJ
+var _AnomalySubscriptions_member = &spZLd
+
+var _ApproximateUsageRecordsPerService = &snEpS
+var _ApproximateUsageRecordsPerService_key = &sr0Be
+var _ApproximateUsageRecordsPerService_value = &sCjtW
+
+var ApproximationDimension = &sum0f
+var ApproximationDimension_SERVICE = &sMNGG
+var ApproximationDimension_RESOURCE = &sN8p9
+
+var _Arn = &sc9eP
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var _AttributeType = &seGAF
+
+var _AttributeValue = &se00n
+
+var BackfillLimitExceededException = &seWik
+var BackfillLimitExceededException_Message = &sDrl1
+
+var BillExpirationException = &sj1x7
+var BillExpirationException_Message = &s4VyG
+
+var _BillingViewArn = &syscH
+
+var BillingViewHealthStatusException = &sQhus
+var BillingViewHealthStatusException_Message = &sVONW
+
+var CommitmentPurchaseAnalysisConfiguration = &s2vRt
+var CommitmentPurchaseAnalysisConfiguration_SavingsPlansPurchaseAnalysisConfiguration = &srwQV
+
+var _ComparisonMetrics = &sD5Zx
+var _ComparisonMetrics_key = &scjve
+var _ComparisonMetrics_value = &sjDx4
+
+var ComparisonMetricValue = &se3q2
+var ComparisonMetricValue_BaselineTimePeriodAmount = &sddDm
+var ComparisonMetricValue_ComparisonTimePeriodAmount = &sbPga
+var ComparisonMetricValue_Difference = &s68vm
+var ComparisonMetricValue_Unit = &sD3lI
+
+var Context = &sMFtB
+var Context_COST_AND_USAGE = &sbd3S
+var Context_RESERVATIONS = &sqiRY
+var Context_SAVINGS_PLANS = &srsVz
+
+var CostAllocationTag = &ssqHS
+var CostAllocationTag_TagKey = &sjkgq
+var CostAllocationTag_Type = &sxxgK
+var CostAllocationTag_Status = &sO7DM
+var CostAllocationTag_LastUpdatedDate = &sjLjk
+var CostAllocationTag_LastUsedDate = &szNlH
+
+var CostAllocationTagBackfillRequest = &sQ19d
+var CostAllocationTagBackfillRequest_BackfillFrom = &scOgH
+var CostAllocationTagBackfillRequest_RequestedAt = &sdfrJ
+var CostAllocationTagBackfillRequest_CompletedAt = &s2uzB
+var CostAllocationTagBackfillRequest_BackfillStatus = &sFXCP
+var CostAllocationTagBackfillRequest_LastUpdatedAt = &skqPS
+
+var _CostAllocationTagBackfillRequestList = &sbsTC
+var _CostAllocationTagBackfillRequestList_member = &sqYkh
+
+var CostAllocationTagBackfillStatus = &sL7nK
+var CostAllocationTagBackfillStatus_SUCCEEDED = &sWjZR
+var CostAllocationTagBackfillStatus_PROCESSING = &sRdmh
+var CostAllocationTagBackfillStatus_FAILED = &slY9B
+
+var _CostAllocationTagKeyList = &sq9GQ
+var _CostAllocationTagKeyList_member = &sRnkB
+
+var _CostAllocationTagList = &svK4O
+var _CostAllocationTagList_member = &sFSJ5
+
+var _CostAllocationTagsMaxResults = &sYEYh
+
+var CostAllocationTagStatus = &ss2E2
+var CostAllocationTagStatus_ACTIVE = &sjBuI
+var CostAllocationTagStatus_INACTIVE = &sn7IE
+
+var CostAllocationTagStatusEntry = &sGbst
+var CostAllocationTagStatusEntry_TagKey = &sGSWD
+var CostAllocationTagStatusEntry_Status = &sZnyT
+
+var _CostAllocationTagStatusList = &s7j8U
+var _CostAllocationTagStatusList_member = &sZNeU
+
+var CostAllocationTagType = &sOzr6
+var CostAllocationTagType_AWS_GENERATED = &sgeEu
+var CostAllocationTagType_USER_DEFINED = &s0YOQ
+
+var CostAndUsageComparison = &szTr9
+var CostAndUsageComparison_CostAndUsageSelector = &stEFh
+var CostAndUsageComparison_Metrics = &sdFht
+
+var _CostAndUsageComparisons = &suSHr
+var _CostAndUsageComparisons_member = &szTGv
+
+var _CostAndUsageComparisonsMaxResults = &sNeLQ
+
+var CostCategory = &sd4pB
+var CostCategory_CostCategoryArn = &sHHbG
+var CostCategory_EffectiveStart = &sXNm6
+var CostCategory_EffectiveEnd = &s68gb
+var CostCategory_Name = &s6fm2
+var CostCategory_RuleVersion = &sZHC3
+var CostCategory_Rules = &sF9IQ
+var CostCategory_SplitChargeRules = &ssptF
+var CostCategory_ProcessingStatus = &sui8J
+var CostCategory_DefaultValue = &s7Dau
+
+var CostCategoryInheritedValueDimension = &sL9tm
+var CostCategoryInheritedValueDimension_DimensionName = &s3q1k
+var CostCategoryInheritedValueDimension_DimensionKey = &sTQKL
+
+var CostCategoryInheritedValueDimensionName = &sBycI
+var CostCategoryInheritedValueDimensionName_LINKED_ACCOUNT_NAME = &sQi9z
+var CostCategoryInheritedValueDimensionName_TAG = &stVzv
+
+var _CostCategoryMaxResults = &saJoT
+
+var _CostCategoryName = &s0dOL
+
+var _CostCategoryNamesList = &seun8
+var _CostCategoryNamesList_member = &sEYVm
+
+var CostCategoryProcessingStatus = &stK4U
+var CostCategoryProcessingStatus_Component = &sjRk3
+var CostCategoryProcessingStatus_Status = &s83qk
+
+var _CostCategoryProcessingStatusList = &sJyAq
+var _CostCategoryProcessingStatusList_member = &s5ya0
+
+var CostCategoryReference = &sMrrM
+var CostCategoryReference_CostCategoryArn = &szEvy
+var CostCategoryReference_Name = &s9K34
+var CostCategoryReference_EffectiveStart = &sMVMK
+var CostCategoryReference_EffectiveEnd = &snesb
+var CostCategoryReference_NumberOfRules = &stQU3
+var CostCategoryReference_ProcessingStatus = &sEHx8
+var CostCategoryReference_Values = &s3Nqv
+var CostCategoryReference_DefaultValue = &sSjBj
+var CostCategoryReference_SupportedResourceTypes = &sjT7u
+
+var _CostCategoryReferencesList = &s6Pqd
+var _CostCategoryReferencesList_member = &sgKcg
+
+var CostCategoryResourceAssociation = &slKml
+var CostCategoryResourceAssociation_ResourceArn = &sf9Ke
+var CostCategoryResourceAssociation_CostCategoryName = &sngUL
+var CostCategoryResourceAssociation_CostCategoryArn = &sLRNg
+
+var _CostCategoryResourceAssociations = &spkzl
+var _CostCategoryResourceAssociations_member = &s1Y6G
+
+var CostCategoryRule = &sMlXJ
+var CostCategoryRule_Value = &shsjb
+var CostCategoryRule_Rule = &sUEz3
+var CostCategoryRule_InheritedValue = &sCaFN
+var CostCategoryRule_Type = &sjv2s
+
+var _CostCategoryRulesList = &sBGiT
+var _CostCategoryRulesList_member = &sNU34
+
+var CostCategoryRuleType = &s5Fbh
+var CostCategoryRuleType_REGULAR = &s8HEG
+var CostCategoryRuleType_INHERITED_VALUE = &sA3w5
+
+var CostCategoryRuleVersion = &sOfJB
+var CostCategoryRuleVersion_CostCategoryExpressionV1 = &seswy
+
+var CostCategorySplitChargeMethod = &sfwdl
+var CostCategorySplitChargeMethod_FIXED = &sPS0v
+var CostCategorySplitChargeMethod_PROPORTIONAL = &seltQ
+var CostCategorySplitChargeMethod_EVEN = &saXzt
+
+var CostCategorySplitChargeRule = &s6qHC
+var CostCategorySplitChargeRule_Source = &stkt1
+var CostCategorySplitChargeRule_Targets = &skmcT
+var CostCategorySplitChargeRule_Method = &sukKr
+var CostCategorySplitChargeRule_Parameters = &sDOy4
+
+var CostCategorySplitChargeRuleParameter = &s3dIu
+var CostCategorySplitChargeRuleParameter_Type = &sDS5V
+var CostCategorySplitChargeRuleParameter_Values = &sbIS7
+
+var _CostCategorySplitChargeRuleParametersList = &sguCd
+var _CostCategorySplitChargeRuleParametersList_member = &sYOnQ
+
+var CostCategorySplitChargeRuleParameterType = &s1EX8
+var CostCategorySplitChargeRuleParameterType_ALLOCATION_PERCENTAGES = &scZL2
+
+var _CostCategorySplitChargeRuleParameterValuesList = &sm741
+var _CostCategorySplitChargeRuleParameterValuesList_member = &s55sH
+
+var _CostCategorySplitChargeRulesList = &srp6N
+var _CostCategorySplitChargeRulesList_member = &shR5W
+
+var _CostCategorySplitChargeRuleTargetsList = &sqJYs
+var _CostCategorySplitChargeRuleTargetsList_member = &sCT9y
+
+var CostCategoryStatus = &sOnja
+var CostCategoryStatus_PROCESSING = &s8fXK
+var CostCategoryStatus_APPLIED = &s93ra
+
+var CostCategoryStatusComponent = &shHTK
+var CostCategoryStatusComponent_COST_EXPLORER = &s5RPD
+
+var _CostCategoryValue = &sWN2d
+
+var CostCategoryValues = &swCWJ
+var CostCategoryValues_Key = &smp5M
+var CostCategoryValues_Values = &sxra8
+var CostCategoryValues_MatchOptions = &sOLqi
+
+var _CostCategoryValuesList = &sXrP6
+var _CostCategoryValuesList_member = &sYPZN
+
+var CostComparisonDriver = &sWP2a
+var CostComparisonDriver_CostSelector = &s8nXI
+var CostComparisonDriver_Metrics = &sOeoh
+var CostComparisonDriver_CostDrivers = &sirKs
+
+var _CostComparisonDrivers = &se4Yt
+var _CostComparisonDrivers_member = &sBhqb
+
+var _CostComparisonDriversMaxResults = &sKmBM
+
+var CostDriver = &syJpp
+var CostDriver_Type = &sLUIn
+var CostDriver_Name = &s8VDb
+var CostDriver_Metrics = &sp7RR
+
+var _CostDrivers = &s1Lh8
+var _CostDrivers_member = &s4F0V
+
+var Coverage = &smeGh
+var Coverage_CoverageHours = &spMbB
+var Coverage_CoverageNormalizedUnits = &syl2r
+var Coverage_CoverageCost = &sUaWE
+
+var CoverageByTime = &sowRh
+var CoverageByTime_TimePeriod = &sVteL
+var CoverageByTime_Groups = &s7AeA
+var CoverageByTime_Total = &sh8Ew
+
+var CoverageCost = &scKba
+var CoverageCost_OnDemandCost = &sVnnj
+
+var CoverageHours = &sY6oM
+var CoverageHours_OnDemandHours = &sYLn6
+var CoverageHours_ReservedHours = &s6Ofq
+var CoverageHours_TotalRunningHours = &sPd4t
+var CoverageHours_CoverageHoursPercentage = &s2ml3
+
+var _CoverageHoursPercentage = &sTPC8
+
+var CoverageNormalizedUnits = &spLrN
+var CoverageNormalizedUnits_OnDemandNormalizedUnits = &sXVBh
+var CoverageNormalizedUnits_ReservedNormalizedUnits = &sA2BD
+var CoverageNormalizedUnits_TotalRunningNormalizedUnits = &sG3NI
+var CoverageNormalizedUnits_CoverageNormalizedUnitsPercentage = &sojeZ
+
+var _CoverageNormalizedUnitsPercentage = &shUA9
+
+var _CoveragesByTime = &sAldc
+var _CoveragesByTime_member = &szXKt
+
+var CurrentInstance = &sJpYm
+var CurrentInstance_ResourceId = &sdd8c
+var CurrentInstance_InstanceName = &s1fXi
+var CurrentInstance_Tags = &sc5hG
+var CurrentInstance_ResourceDetails = &sRnOf
+var CurrentInstance_ResourceUtilization = &s6bm3
+var CurrentInstance_ReservationCoveredHoursInLookbackPeriod = &sv37v
+var CurrentInstance_SavingsPlansCoveredHoursInLookbackPeriod = &s19wl
+var CurrentInstance_OnDemandHoursInLookbackPeriod = &sYsYA
+var CurrentInstance_TotalRunningHoursInLookbackPeriod = &sdl45
+var CurrentInstance_MonthlyCost = &s0qWc
+var CurrentInstance_CurrencyCode = &sP316
+
+var DataUnavailableException = &sahcX
+var DataUnavailableException_Message = &scoP7
+
+var DateInterval = &swrGb
+var DateInterval_Start = &sbvi9
+var DateInterval_End = &skvQZ
+
+var Dimension = &sDAGq
+var Dimension_AZ = &stby6
+var Dimension_INSTANCE_TYPE = &sQKbs
+var Dimension_LINKED_ACCOUNT = &s37TU
+var Dimension_PAYER_ACCOUNT = &sDd2J
+var Dimension_LINKED_ACCOUNT_NAME = &s0Pl3
+var Dimension_OPERATION = &sauOX
+var Dimension_PURCHASE_TYPE = &s4Vpx
+var Dimension_REGION = &sx5mv
+var Dimension_SERVICE = &sWfQv
+var Dimension_SERVICE_CODE = &s6CPZ
+var Dimension_USAGE_TYPE = &sY6Gu
+var Dimension_USAGE_TYPE_GROUP = &sn9Rl
+var Dimension_RECORD_TYPE = &sSVeV
+var Dimension_OPERATING_SYSTEM = &sp6PD
+var Dimension_TENANCY = &sQcKF
+var Dimension_SCOPE = &sCKDm
+var Dimension_PLATFORM = &sVzzA
+var Dimension_SUBSCRIPTION_ID = &saMIz
+var Dimension_LEGAL_ENTITY_NAME = &sxAjl
+var Dimension_DEPLOYMENT_OPTION = &ssJ3d
+var Dimension_DATABASE_ENGINE = &sL2mc
+var Dimension_CACHE_ENGINE = &shPKd
+var Dimension_INSTANCE_TYPE_FAMILY = &sZ5nu
+var Dimension_BILLING_ENTITY = &szKMJ
+var Dimension_RESERVATION_ID = &sHPel
+var Dimension_RESOURCE_ID = &sF5z6
+var Dimension_RIGHTSIZING_TYPE = &s89OF
+var Dimension_SAVINGS_PLANS_TYPE = &sf2bh
+var Dimension_SAVINGS_PLAN_ARN = &s4J37
+var Dimension_PAYMENT_OPTION = &sEnAu
+var Dimension_AGREEMENT_END_DATE_TIME_AFTER = &sz8oM
+var Dimension_AGREEMENT_END_DATE_TIME_BEFORE = &slOgW
+var Dimension_INVOICING_ENTITY = &sBPeE
+var Dimension_ANOMALY_TOTAL_IMPACT_ABSOLUTE = &sHL13
+var Dimension_ANOMALY_TOTAL_IMPACT_PERCENTAGE = &saiba
+var Dimension_PRODUCT_ATTRIBUTE = &scqJw
+var Dimension_IDENTITY_CENTER_USER = &sRzqU
+var Dimension_IAM_PRINCIPAL = &sdNqw
+var Dimension_IDENTITY_CENTER_GROUP = &sh2Ii
+
+var _DimensionKey = &sw34p
+
+var DimensionValues = &swZfm
+var DimensionValues_Key = &sYwlI
+var DimensionValues_Values = &smWbD
+var DimensionValues_MatchOptions = &sBm4u
+
+var DimensionValuesWithAttributes = &s46yN
+var DimensionValuesWithAttributes_Value = &scbVj
+var DimensionValuesWithAttributes_Attributes = &syC6C
+
+var _DimensionValuesWithAttributesList = &sPsWu
+var _DimensionValuesWithAttributesList_member = &smvOB
+
+var DiskResourceUtilization = &s8tRx
+var DiskResourceUtilization_DiskReadOpsPerSecond = &s5Qe5
+var DiskResourceUtilization_DiskWriteOpsPerSecond = &s4fkq
+var DiskResourceUtilization_DiskReadBytesPerSecond = &sZgQr
+var DiskResourceUtilization_DiskWriteBytesPerSecond = &sPHbj
+
+var DynamoDBCapacityDetails = &sh7OS
+var DynamoDBCapacityDetails_CapacityUnits = &swCs6
+var DynamoDBCapacityDetails_Region = &s0mvb
+
+var EBSResourceUtilization = &slAOi
+var EBSResourceUtilization_EbsReadOpsPerSecond = &sS6eo
+var EBSResourceUtilization_EbsWriteOpsPerSecond = &sGPYC
+var EBSResourceUtilization_EbsReadBytesPerSecond = &srqhf
+var EBSResourceUtilization_EbsWriteBytesPerSecond = &sUswA
+
+var EC2InstanceDetails = &sT5xo
+var EC2InstanceDetails_Family = &sblEm
+var EC2InstanceDetails_InstanceType = &sBbeO
+var EC2InstanceDetails_Region = &sBoZy
+var EC2InstanceDetails_AvailabilityZone = &sH0Hi
+var EC2InstanceDetails_Platform = &s6b9r
+var EC2InstanceDetails_Tenancy = &s47ZJ
+var EC2InstanceDetails_CurrentGeneration = &sXFFl
+var EC2InstanceDetails_SizeFlexEligible = &s4row
+
+var EC2ResourceDetails = &sLa9e
+var EC2ResourceDetails_HourlyOnDemandRate = &slP8z
+var EC2ResourceDetails_InstanceType = &shZyE
+var EC2ResourceDetails_Platform = &sf716
+var EC2ResourceDetails_Region = &svLEA
+var EC2ResourceDetails_Sku = &sXaGu
+var EC2ResourceDetails_Memory = &sJaTn
+var EC2ResourceDetails_NetworkPerformance = &s2iN0
+var EC2ResourceDetails_Storage = &sIYPN
+var EC2ResourceDetails_Vcpu = &sX0EQ
+
+var EC2ResourceUtilization = &s5t0Q
+var EC2ResourceUtilization_MaxCpuUtilizationPercentage = &sYLco
+var EC2ResourceUtilization_MaxMemoryUtilizationPercentage = &sqGQV
+var EC2ResourceUtilization_MaxStorageUtilizationPercentage = &sc8pv
+var EC2ResourceUtilization_EBSResourceUtilization = &s5koq
+var EC2ResourceUtilization_DiskResourceUtilization = &szUF8
+var EC2ResourceUtilization_NetworkResourceUtilization = &stbzk
+
+var EC2Specification = &siqnm
+var EC2Specification_OfferingClass = &sdsgQ
+
+var ElastiCacheInstanceDetails = &smK57
+var ElastiCacheInstanceDetails_Family = &s5f2Y
+var ElastiCacheInstanceDetails_NodeType = &sJBdR
+var ElastiCacheInstanceDetails_Region = &sVPKu
+var ElastiCacheInstanceDetails_ProductDescription = &sNj4q
+var ElastiCacheInstanceDetails_CurrentGeneration = &sdLaJ
+var ElastiCacheInstanceDetails_SizeFlexEligible = &sVbgm
+
+var _Entity = &srxvQ
+
+var ErrorCode = &sqfQd
+var ErrorCode_NO_USAGE_FOUND = &sRetv
+var ErrorCode_INTERNAL_FAILURE = &sP5rG
+var ErrorCode_INVALID_SAVINGS_PLANS_TO_ADD = &sOm1l
+var ErrorCode_INVALID_SAVINGS_PLANS_TO_EXCLUDE = &sC0S6
+var ErrorCode_INVALID_ACCOUNT_ID = &sPFtW
+
+var _ErrorMessage = &suPT3
+
+var ESInstanceDetails = &sc81V
+var ESInstanceDetails_InstanceClass = &s6Yrb
+var ESInstanceDetails_InstanceSize = &s2Yyw
+var ESInstanceDetails_Region = &sSyu5
+var ESInstanceDetails_CurrentGeneration = &sbiXB
+var ESInstanceDetails_SizeFlexEligible = &sFzrs
+
+var _Estimated = &st5Cm
+
+var Expression = &sG1QZ
+var Expression_Or = &sr9Ye
+var Expression_And = &sLHzI
+var Expression_Not = &sblJy
+var Expression_Dimensions = &sTOpf
+var Expression_Tags = &saix9
+var Expression_CostCategories = &s64nL
+var Expression_ProductAttributes = &sKXxo
+
+var _Expressions = &sjoxt
+var _Expressions_member = &sPClt
+
+var FindingReasonCode = &sV4UB
+var FindingReasonCode_CPU_OVER_PROVISIONED = &sVHx6
+var FindingReasonCode_CPU_UNDER_PROVISIONED = &sgyGp
+var FindingReasonCode_MEMORY_OVER_PROVISIONED = &szgLB
+var FindingReasonCode_MEMORY_UNDER_PROVISIONED = &sqSpp
+var FindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = &sqzaw
+var FindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = &sNF3y
+var FindingReasonCode_EBS_IOPS_OVER_PROVISIONED = &s9vtI
+var FindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = &ssxWt
+var FindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = &skYmF
+var FindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = &swQKU
+var FindingReasonCode_NETWORK_PPS_OVER_PROVISIONED = &sJErP
+var FindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED = &sDnGp
+var FindingReasonCode_DISK_IOPS_OVER_PROVISIONED = &shdpL
+var FindingReasonCode_DISK_IOPS_UNDER_PROVISIONED = &srywE
+var FindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED = &s0yXL
+var FindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED = &sQDrT
+
+var _FindingReasonCodes = &sMz0d
+var _FindingReasonCodes_member = &shV49
+
+var ForecastResult = &sKyQt
+var ForecastResult_TimePeriod = &sAyUy
+var ForecastResult_MeanValue = &s6y4L
+var ForecastResult_PredictionIntervalLowerBound = &stwzl
+var ForecastResult_PredictionIntervalUpperBound = &sLYX8
+
+var _ForecastResultsByTime = &sw3TV
+var _ForecastResultsByTime_member = &s3F8k
+
+var GenerationExistsException = &smxp5
+var GenerationExistsException_Message = &sdIk1
+
+var GenerationStatus = &s5aQU
+var GenerationStatus_SUCCEEDED = &sGvwE
+var GenerationStatus_PROCESSING = &say7Y
+var GenerationStatus_FAILED = &sULBw
+
+var GenerationSummary = &sCcye
+var GenerationSummary_RecommendationId = &sbA3p
+var GenerationSummary_GenerationStatus = &slt6C
+var GenerationSummary_GenerationStartedTime = &sWVzx
+var GenerationSummary_GenerationCompletionTime = &sjRAY
+var GenerationSummary_EstimatedCompletionTime = &sKSrL
+
+var _GenerationSummaryList = &shGDx
+var _GenerationSummaryList_member = &sJnEM
+
+var _GenericArn = &sTcBp
+
+var _GenericBoolean = &s5M8p
+
+var _GenericDouble = &sygrQ
+
+var _GenericString = &sLQh6
+
+var Granularity = &sqpO1
+var Granularity_DAILY = &sMgmw
+var Granularity_MONTHLY = &syghQ
+var Granularity_HOURLY = &swcKr
+
+var Group = &sNoon
+var Group_Keys = &slvku
+var Group_Metrics = &sCy0d
+
+var GroupDefinition = &sb71F
+var GroupDefinition_Type = &swAJ9
+var GroupDefinition_Key = &sADfG
+
+var _GroupDefinitionKey = &sb5R1
+
+var _GroupDefinitions = &sLw2t
+var _GroupDefinitions_member = &sH9Wq
+
+var GroupDefinitionType = &souwe
+var GroupDefinitionType_DIMENSION = &sqM9l
+var GroupDefinitionType_TAG = &sltlt
+var GroupDefinitionType_COST_CATEGORY = &sHVyy
+var GroupDefinitionType_PRODUCT_ATTRIBUTE = &sc32I
+
+var _Groups = &sAnFy
+var _Groups_member = &syUGr
+
+var Impact = &sGQPZ
+var Impact_MaxImpact = &sNzAk
+var Impact_TotalImpact = &s76Se
+var Impact_TotalActualSpend = &s8eYF
+var Impact_TotalExpectedSpend = &s7ySh
+var Impact_TotalImpactPercentage = &s2SnS
+
+var InstanceDetails = &syt2W
+var InstanceDetails_EC2InstanceDetails = &sQkYZ
+var InstanceDetails_RDSInstanceDetails = &sakaJ
+var InstanceDetails_RedshiftInstanceDetails = &sG9Ab
+var InstanceDetails_ElastiCacheInstanceDetails = &sw2K3
+var InstanceDetails_ESInstanceDetails = &sjTkf
+var InstanceDetails_MemoryDBInstanceDetails = &s4lQb
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var _Key = &sasQ8
+
+var _Keys = &sOIaN
+var _Keys_member = &sIokG
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LookbackPeriodInDays = &sdy3Y
+var LookbackPeriodInDays_SEVEN_DAYS = &sTaJg
+var LookbackPeriodInDays_THIRTY_DAYS = &s46Cz
+var LookbackPeriodInDays_SIXTY_DAYS = &sHvWT
+
+var MatchOption = &siPEs
+var MatchOption_EQUALS = &snk9B
+var MatchOption_ABSENT = &sgzs8
+var MatchOption_STARTS_WITH = &s302z
+var MatchOption_ENDS_WITH = &sFwVH
+var MatchOption_CONTAINS = &stvCT
+var MatchOption_CASE_SENSITIVE = &sdW6p
+var MatchOption_CASE_INSENSITIVE = &smiEY
+var MatchOption_GREATER_THAN_OR_EQUAL = &sO1t0
+
+var _MatchOptions = &svdOE
+var _MatchOptions_member = &s5J43
+
+var _MaxResults = &sXYwW
+
+var MemoryDBInstanceDetails = &sP54v
+var MemoryDBInstanceDetails_Family = &sjpdZ
+var MemoryDBInstanceDetails_NodeType = &sE6Qc
+var MemoryDBInstanceDetails_Region = &sTYmz
+var MemoryDBInstanceDetails_CurrentGeneration = &sDTAT
+var MemoryDBInstanceDetails_SizeFlexEligible = &sEZVC
+
+var Metric = &s2AH4
+var Metric_BLENDED_COST = &sYOpy
+var Metric_UNBLENDED_COST = &sI5uq
+var Metric_AMORTIZED_COST = &sSvjK
+var Metric_NET_UNBLENDED_COST = &sj7ga
+var Metric_NET_AMORTIZED_COST = &ssbSu
+var Metric_USAGE_QUANTITY = &sjiaS
+var Metric_NORMALIZED_USAGE_AMOUNT = &s9ozT
+var Metric_LIST_COST = &sLsKh
+var Metric_CONTRACTED_COST = &sQwdZ
+var Metric_BILLED_COST = &ssfFO
+var Metric_PUBLIC_EQUIVALENT_BILLED_COST = &sVvo1
+var Metric_PUBLIC_ON_DEMAND_COST = &sWnay
+var Metric_ESTIMATED_CONTRACTED_COST = &sX3aT
+
+var _MetricAmount = &szpMN
+
+var _MetricName = &stfSC
+
+var _MetricNames = &s7bd4
+var _MetricNames_member = &sPSNL
+
+var _Metrics = &sPvNS
+var _Metrics_key = &sx9Y7
+var _Metrics_value = &sUUJH
+
+var _MetricsOverLookbackPeriod = &sbG5e
+var _MetricsOverLookbackPeriod_member = &sGrRS
+
+var _MetricUnit = &sw6OA
+
+var MetricValue = &scLMs
+var MetricValue_Amount = &sPu1W
+var MetricValue_Unit = &svjMv
+
+var ModifyRecommendationDetail = &sFZbK
+var ModifyRecommendationDetail_TargetInstances = &sfwOB
+
+var _MonitorArnList = &seHYz
+var _MonitorArnList_member = &sfXpV
+
+var MonitorDimension = &sEiob
+var MonitorDimension_SERVICE = &s4CRy
+var MonitorDimension_LINKED_ACCOUNT = &stKWG
+var MonitorDimension_TAG = &s09ug
+var MonitorDimension_COST_CATEGORY = &sEGpk
+
+var MonitorType = &s33fq
+var MonitorType_DIMENSIONAL = &sEh9e
+var MonitorType_CUSTOM = &sTPiq
+
+var _NetRISavings = &sPmmQ
+
+var NetworkResourceUtilization = &sUp67
+var NetworkResourceUtilization_NetworkInBytesPerSecond = &sbaL6
+var NetworkResourceUtilization_NetworkOutBytesPerSecond = &sdfeg
+var NetworkResourceUtilization_NetworkPacketsInPerSecond = &sXEV9
+var NetworkResourceUtilization_NetworkPacketsOutPerSecond = &sgOPX
+
+var _NextPageToken = &sMsow
+
+var _NonNegativeInteger = &s1bn6
+
+var _NonNegativeLong = &sYB3y
+
+var _NullableNonNegativeDouble = &s7tDx
+
+var NumericOperator = &sob3S
+var NumericOperator_EQUAL = &suf7T
+var NumericOperator_GREATER_THAN_OR_EQUAL = &sM6Ai
+var NumericOperator_LESS_THAN_OR_EQUAL = &sOr9p
+var NumericOperator_GREATER_THAN = &sYTWo
+var NumericOperator_LESS_THAN = &srZCB
+var NumericOperator_BETWEEN = &sJgSz
+
+var OfferingClass = &sHJL3
+var OfferingClass_STANDARD = &s2uux
+var OfferingClass_CONVERTIBLE = &svmdy
+
+var _OnDemandCost = &sxLop
+
+var _OnDemandCostOfRIHoursUsed = &s9iZj
+
+var _OnDemandHours = &sNXJZ
+
+var _OnDemandNormalizedUnits = &sY4xR
+
+var _PageSize = &s8Rgu
+
+var PaymentOption = &s6rgh
+var PaymentOption_NO_UPFRONT = &s4All
+var PaymentOption_PARTIAL_UPFRONT = &smbNW
+var PaymentOption_ALL_UPFRONT = &sWIbP
+var PaymentOption_LIGHT_UTILIZATION = &sx48m
+var PaymentOption_MEDIUM_UTILIZATION = &sNlv9
+var PaymentOption_HEAVY_UTILIZATION = &sWfnU
+
+var PlatformDifference = &sMo6Z
+var PlatformDifference_HYPERVISOR = &sGQRm
+var PlatformDifference_NETWORK_INTERFACE = &sLO3Y
+var PlatformDifference_STORAGE_INTERFACE = &snDgu
+var PlatformDifference_INSTANCE_STORE_AVAILABILITY = &sp96a
+var PlatformDifference_VIRTUALIZATION_TYPE = &siBPG
+
+var _PlatformDifferences = &s2NAy
+var _PlatformDifferences_member = &sSX5E
+
+var _PredictionIntervalLevel = &sysvK
+
+var _ProductAttributeName = &scgPu
+
+var _ProductAttributeValueList = &sRqn2
+var _ProductAttributeValueList_member = &snytB
+
+var ProductAttributeValues = &sKo7u
+var ProductAttributeValues_Key = &swghB
+var ProductAttributeValues_Values = &s59yH
+var ProductAttributeValues_MatchOptions = &sMThX
+
+var _PurchasedHours = &snfan
+
+var _PurchasedUnits = &scobs
+
+var RDSInstanceDetails = &sm9Ln
+var RDSInstanceDetails_Family = &syRok
+var RDSInstanceDetails_InstanceType = &sCrX9
+var RDSInstanceDetails_Region = &sJ36o
+var RDSInstanceDetails_DatabaseEngine = &spm4t
+var RDSInstanceDetails_DatabaseEdition = &sotCi
+var RDSInstanceDetails_DeploymentOption = &sn1u8
+var RDSInstanceDetails_LicenseModel = &sG8tx
+var RDSInstanceDetails_CurrentGeneration = &stkt7
+var RDSInstanceDetails_SizeFlexEligible = &sPTfr
+var RDSInstanceDetails_DeploymentModel = &sIBYr
+
+var _RealizedSavings = &s4YVh
+
+var RecommendationDetailData = &slMOm
+var RecommendationDetailData_AccountScope = &s1s65
+var RecommendationDetailData_LookbackPeriodInDays = &sDDM8
+var RecommendationDetailData_SavingsPlansType = &sYxxO
+var RecommendationDetailData_TermInYears = &smg8a
+var RecommendationDetailData_PaymentOption = &s43N6
+var RecommendationDetailData_AccountId = &sedhP
+var RecommendationDetailData_CurrencyCode = &sBuLw
+var RecommendationDetailData_InstanceFamily = &sxaY9
+var RecommendationDetailData_Region = &sAz2R
+var RecommendationDetailData_OfferingId = &sdFRy
+var RecommendationDetailData_GenerationTimestamp = &sHu0G
+var RecommendationDetailData_LatestUsageTimestamp = &s8W2K
+var RecommendationDetailData_CurrentAverageHourlyOnDemandSpend = &sVh7f
+var RecommendationDetailData_CurrentMaximumHourlyOnDemandSpend = &sVctD
+var RecommendationDetailData_CurrentMinimumHourlyOnDemandSpend = &sMf2t
+var RecommendationDetailData_EstimatedAverageUtilization = &s7G6N
+var RecommendationDetailData_EstimatedMonthlySavingsAmount = &sJ0eU
+var RecommendationDetailData_EstimatedOnDemandCost = &s5JaY
+var RecommendationDetailData_EstimatedOnDemandCostWithCurrentCommitment = &sEDuY
+var RecommendationDetailData_EstimatedROI = &spVYG
+var RecommendationDetailData_EstimatedSPCost = &s9CUK
+var RecommendationDetailData_EstimatedSavingsAmount = &sEb4T
+var RecommendationDetailData_EstimatedSavingsPercentage = &sA246
+var RecommendationDetailData_ExistingHourlyCommitment = &sMZSf
+var RecommendationDetailData_HourlyCommitmentToPurchase = &sCzQp
+var RecommendationDetailData_UpfrontCost = &soyC7
+var RecommendationDetailData_CurrentAverageCoverage = &sDDIO
+var RecommendationDetailData_EstimatedAverageCoverage = &shLln
+var RecommendationDetailData_MetricsOverLookbackPeriod = &sXlYg
+
+var RecommendationDetailHourlyMetrics = &s1iwx
+var RecommendationDetailHourlyMetrics_StartTime = &sgHbI
+var RecommendationDetailHourlyMetrics_EstimatedOnDemandCost = &sz6LP
+var RecommendationDetailHourlyMetrics_CurrentCoverage = &sGu2U
+var RecommendationDetailHourlyMetrics_EstimatedCoverage = &sypsv
+var RecommendationDetailHourlyMetrics_EstimatedNewCommitmentUtilization = &sxQ7D
+
+var _RecommendationDetailId = &sJb5d
+
+var _RecommendationId = &sXqav
+
+var _RecommendationIdList = &sH5wX
+var _RecommendationIdList_member = &stP47
+
+var _RecommendationsPageSize = &sQOp9
+
+var RecommendationTarget = &srBVy
+var RecommendationTarget_SAME_INSTANCE_FAMILY = &sxDCI
+var RecommendationTarget_CROSS_INSTANCE_FAMILY = &seVvY
+
+var RedshiftInstanceDetails = &s3TCm
+var RedshiftInstanceDetails_Family = &sF8cq
+var RedshiftInstanceDetails_NodeType = &sW03U
+var RedshiftInstanceDetails_Region = &sG9HB
+var RedshiftInstanceDetails_CurrentGeneration = &sWAuD
+var RedshiftInstanceDetails_SizeFlexEligible = &sEuH8
+
+var RequestChangedException = &slfBJ
+var RequestChangedException_Message = &s4aCR
+
+var ReservationAggregates = &segY6
+var ReservationAggregates_UtilizationPercentage = &s0njD
+var ReservationAggregates_UtilizationPercentageInUnits = &shReY
+var ReservationAggregates_PurchasedHours = &slvsM
+var ReservationAggregates_PurchasedUnits = &ssJjx
+var ReservationAggregates_TotalActualHours = &sLBqH
+var ReservationAggregates_TotalActualUnits = &sctBY
+var ReservationAggregates_UnusedHours = &skxQ9
+var ReservationAggregates_UnusedUnits = &sJby3
+var ReservationAggregates_OnDemandCostOfRIHoursUsed = &s7HJx
+var ReservationAggregates_NetRISavings = &sRMC0
+var ReservationAggregates_TotalPotentialRISavings = &sKrCU
+var ReservationAggregates_AmortizedUpfrontFee = &sdCXQ
+var ReservationAggregates_AmortizedRecurringFee = &sZq3z
+var ReservationAggregates_TotalAmortizedFee = &slSlk
+var ReservationAggregates_RICostForUnusedHours = &s1LLF
+var ReservationAggregates_RealizedSavings = &sLamK
+var ReservationAggregates_UnrealizedSavings = &sO1mv
+
+var ReservationCoverageGroup = &scETB
+var ReservationCoverageGroup_Attributes = &sltwm
+var ReservationCoverageGroup_Coverage = &s7Kg2
+
+var _ReservationCoverageGroups = &sSGKh
+var _ReservationCoverageGroups_member = &sqtxW
+
+var _ReservationGroupKey = &sk8fL
+
+var _ReservationGroupValue = &sgaep
+
+var ReservationPurchaseRecommendation = &s9U0Z
+var ReservationPurchaseRecommendation_AccountScope = &slOgo
+var ReservationPurchaseRecommendation_LookbackPeriodInDays = &sPrhZ
+var ReservationPurchaseRecommendation_TermInYears = &sCVhQ
+var ReservationPurchaseRecommendation_PaymentOption = &s7qZu
+var ReservationPurchaseRecommendation_ServiceSpecification = &s2Woq
+var ReservationPurchaseRecommendation_RecommendationDetails = &ss7zS
+var ReservationPurchaseRecommendation_RecommendationSummary = &snIT7
+
+var ReservationPurchaseRecommendationDetail = &sZkSZ
+var ReservationPurchaseRecommendationDetail_AccountId = &sAj3X
+var ReservationPurchaseRecommendationDetail_InstanceDetails = &sauM8
+var ReservationPurchaseRecommendationDetail_RecommendedNumberOfInstancesToPurchase = &s3dAx
+var ReservationPurchaseRecommendationDetail_RecommendedNormalizedUnitsToPurchase = &sQ8pq
+var ReservationPurchaseRecommendationDetail_MinimumNumberOfInstancesUsedPerHour = &sVGxm
+var ReservationPurchaseRecommendationDetail_MinimumNormalizedUnitsUsedPerHour = &s2cWE
+var ReservationPurchaseRecommendationDetail_MaximumNumberOfInstancesUsedPerHour = &sTfEA
+var ReservationPurchaseRecommendationDetail_MaximumNormalizedUnitsUsedPerHour = &stCfh
+var ReservationPurchaseRecommendationDetail_AverageNumberOfInstancesUsedPerHour = &sjVK1
+var ReservationPurchaseRecommendationDetail_AverageNormalizedUnitsUsedPerHour = &sGDQ1
+var ReservationPurchaseRecommendationDetail_AverageUtilization = &sE6EY
+var ReservationPurchaseRecommendationDetail_EstimatedBreakEvenInMonths = &sfQFC
+var ReservationPurchaseRecommendationDetail_CurrencyCode = &seA6d
+var ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount = &sJfga
+var ReservationPurchaseRecommendationDetail_EstimatedMonthlySavingsPercentage = &so2nf
+var ReservationPurchaseRecommendationDetail_EstimatedMonthlyOnDemandCost = &seRYP
+var ReservationPurchaseRecommendationDetail_EstimatedReservationCostForLookbackPeriod = &sLWkb
+var ReservationPurchaseRecommendationDetail_UpfrontCost = &sB9g1
+var ReservationPurchaseRecommendationDetail_RecurringStandardMonthlyCost = &sCRmu
+var ReservationPurchaseRecommendationDetail_ReservedCapacityDetails = &s0qIW
+var ReservationPurchaseRecommendationDetail_RecommendedNumberOfCapacityUnitsToPurchase = &stmD9
+var ReservationPurchaseRecommendationDetail_MinimumNumberOfCapacityUnitsUsedPerHour = &sQLbT
+var ReservationPurchaseRecommendationDetail_MaximumNumberOfCapacityUnitsUsedPerHour = &sdQWv
+var ReservationPurchaseRecommendationDetail_AverageNumberOfCapacityUnitsUsedPerHour = &s3VB2
+
+var _ReservationPurchaseRecommendationDetails = &ssg0i
+var _ReservationPurchaseRecommendationDetails_member = &sO59F
+
+var ReservationPurchaseRecommendationMetadata = &sEJNP
+var ReservationPurchaseRecommendationMetadata_RecommendationId = &sATDJ
+var ReservationPurchaseRecommendationMetadata_GenerationTimestamp = &sxLRB
+var ReservationPurchaseRecommendationMetadata_AdditionalMetadata = &sAJC9
+
+var _ReservationPurchaseRecommendations = &sLkCE
+var _ReservationPurchaseRecommendations_member = &sYZgr
+
+var ReservationPurchaseRecommendationSummary = &sNAaN
+var ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsAmount = &s0jfS
+var ReservationPurchaseRecommendationSummary_TotalEstimatedMonthlySavingsPercentage = &sl1Vd
+var ReservationPurchaseRecommendationSummary_CurrencyCode = &s4l7E
+
+var ReservationUtilizationGroup = &sIJ9F
+var ReservationUtilizationGroup_Key = &sgOIe
+var ReservationUtilizationGroup_Value = &sgvbW
+var ReservationUtilizationGroup_Attributes = &sm015
+var ReservationUtilizationGroup_Utilization = &sCuKr
+
+var _ReservationUtilizationGroups = &sXFiQ
+var _ReservationUtilizationGroups_member = &sA2qX
+
+var ReservedCapacityDetails = &sPh2J
+var ReservedCapacityDetails_DynamoDBCapacityDetails = &s0OnE
+
+var _ReservedHours = &s1xUS
+
+var _ReservedNormalizedUnits = &sCtdQ
+
+var ResourceDetails = &sPu96
+var ResourceDetails_EC2ResourceDetails = &sdpia
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceName = &ske6S
+
+var ResourceTag = &sNQTa
+var ResourceTag_Key = &szEVj
+var ResourceTag_Value = &sGXvi
+
+var _ResourceTagKey = &sxzWH
+
+var _ResourceTagKeyList = &s48pr
+var _ResourceTagKeyList_member = &sMfZI
+
+var _ResourceTagList = &s4ga3
+var _ResourceTagList_member = &sJsNj
+
+var _ResourceTagValue = &srQWS
+
+var _ResourceType = &sgfo9
+
+var _ResourceTypes = &sI62q
+var _ResourceTypes_member = &sOoS1
+
+var _ResourceTypesFilterInput = &sik7o
+var _ResourceTypesFilterInput_member = &sQf8q
+
+var ResourceUtilization = &shNmh
+var ResourceUtilization_EC2ResourceUtilization = &sYsEV
+
+var ResultByTime = &sj2jU
+var ResultByTime_TimePeriod = &sNEpI
+var ResultByTime_Total = &sB93o
+var ResultByTime_Groups = &sqcuh
+var ResultByTime_Estimated = &s4fng
+
+var _ResultsByTime = &s3pci
+var _ResultsByTime_member = &shrze
+
+var _RICostForUnusedHours = &sT8JX
+
+var RightsizingRecommendation = &smsxD
+var RightsizingRecommendation_AccountId = &sK9zl
+var RightsizingRecommendation_CurrentInstance = &svGwU
+var RightsizingRecommendation_RightsizingType = &sulWM
+var RightsizingRecommendation_ModifyRecommendationDetail = &sVScu
+var RightsizingRecommendation_TerminateRecommendationDetail = &sZhaI
+var RightsizingRecommendation_FindingReasonCodes = &sPSTl
+
+var RightsizingRecommendationConfiguration = &s1i5X
+var RightsizingRecommendationConfiguration_RecommendationTarget = &sUj5t
+var RightsizingRecommendationConfiguration_BenefitsConsidered = &sIsng
+
+var _RightsizingRecommendationList = &sBa1O
+var _RightsizingRecommendationList_member = &slu33
+
+var RightsizingRecommendationMetadata = &spwRi
+var RightsizingRecommendationMetadata_RecommendationId = &sJosV
+var RightsizingRecommendationMetadata_GenerationTimestamp = &sSfJZ
+var RightsizingRecommendationMetadata_LookbackPeriodInDays = &s6sVF
+var RightsizingRecommendationMetadata_AdditionalMetadata = &stzkT
+
+var RightsizingRecommendationSummary = &sFBeq
+var RightsizingRecommendationSummary_TotalRecommendationCount = &sYwUs
+var RightsizingRecommendationSummary_EstimatedTotalMonthlySavingsAmount = &sGvME
+var RightsizingRecommendationSummary_SavingsCurrencyCode = &s5rFd
+var RightsizingRecommendationSummary_SavingsPercentage = &srdMj
+
+var RightsizingType = &sHx8g
+var RightsizingType_TERMINATE = &shV71
+var RightsizingType_MODIFY = &sE72m
+
+var RootCause = &sEMpy
+var RootCause_Service = &sUlEH
+var RootCause_Region = &seFun
+var RootCause_LinkedAccount = &s8u2P
+var RootCause_LinkedAccountName = &s9pQl
+var RootCause_UsageType = &sjpHH
+var RootCause_Impact = &sD9yv
+
+var RootCauseImpact = &sjj5i
+var RootCauseImpact_Contribution = &sem3O
+
+var _RootCauses = &s1w90
+var _RootCauses_member = &sz1S7
+
+var _SavingsPlanArn = &sSjOE
+
+var SavingsPlans = &sBRIW
+var SavingsPlans_PaymentOption = &sXNWO
+var SavingsPlans_SavingsPlansType = &s4Dy9
+var SavingsPlans_Region = &siSwW
+var SavingsPlans_InstanceFamily = &sKbOn
+var SavingsPlans_TermInYears = &sKOq8
+var SavingsPlans_SavingsPlansCommitment = &sprMw
+var SavingsPlans_OfferingId = &sn15e
+
+var SavingsPlansAmortizedCommitment = &sUQKM
+var SavingsPlansAmortizedCommitment_AmortizedRecurringCommitment = &sz7pa
+var SavingsPlansAmortizedCommitment_AmortizedUpfrontCommitment = &sD2gz
+var SavingsPlansAmortizedCommitment_TotalAmortizedCommitment = &sznoa
+
+var _SavingsPlansCommitment = &seOwp
+
+var SavingsPlansCoverage = &sG6bd
+var SavingsPlansCoverage_Attributes = &sxivT
+var SavingsPlansCoverage_Coverage = &sUvq3
+var SavingsPlansCoverage_TimePeriod = &sZr7Y
+
+var SavingsPlansCoverageData = &s07sN
+var SavingsPlansCoverageData_SpendCoveredBySavingsPlans = &s3pFH
+var SavingsPlansCoverageData_OnDemandCost = &scUUg
+var SavingsPlansCoverageData_TotalCost = &sJ0Td
+var SavingsPlansCoverageData_CoveragePercentage = &sz6VZ
+
+var _SavingsPlansCoverages = &sH4dw
+var _SavingsPlansCoverages_member = &sHNrO
+
+var SavingsPlansDataType = &sM3p3
+var SavingsPlansDataType_ATTRIBUTES = &sxWSX
+var SavingsPlansDataType_UTILIZATION = &syYfo
+var SavingsPlansDataType_AMORTIZED_COMMITMENT = &sTWg5
+var SavingsPlansDataType_SAVINGS = &sJgAt
+
+var _SavingsPlansDataTypes = &sBOnM
+var _SavingsPlansDataTypes_member = &s98o5
+
+var SavingsPlansDetails = &saMEb
+var SavingsPlansDetails_Region = &sX2Fh
+var SavingsPlansDetails_InstanceFamily = &svLGb
+var SavingsPlansDetails_OfferingId = &sTW4d
+
+var _SavingsPlansId = &sN8n6
+
+var SavingsPlansPurchaseAnalysisConfiguration = &swoCX
+var SavingsPlansPurchaseAnalysisConfiguration_AccountScope = &sgMRF
+var SavingsPlansPurchaseAnalysisConfiguration_AccountId = &smRHu
+var SavingsPlansPurchaseAnalysisConfiguration_AnalysisType = &shMqN
+var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToAdd = &slX7O
+var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansToExclude = &sn3GU
+var SavingsPlansPurchaseAnalysisConfiguration_LookBackTimePeriod = &s9hwm
+var SavingsPlansPurchaseAnalysisConfiguration_SavingsPlansTargetCoverage = &shjNm
+
+var SavingsPlansPurchaseAnalysisDetails = &sVQqo
+var SavingsPlansPurchaseAnalysisDetails_CurrencyCode = &saWla
+var SavingsPlansPurchaseAnalysisDetails_LookbackPeriodInHours = &sHkkY
+var SavingsPlansPurchaseAnalysisDetails_CurrentAverageCoverage = &sOzF6
+var SavingsPlansPurchaseAnalysisDetails_CurrentAverageHourlyOnDemandSpend = &sRVxi
+var SavingsPlansPurchaseAnalysisDetails_CurrentMaximumHourlyOnDemandSpend = &s8yhZ
+var SavingsPlansPurchaseAnalysisDetails_CurrentMinimumHourlyOnDemandSpend = &sopXV
+var SavingsPlansPurchaseAnalysisDetails_CurrentOnDemandSpend = &sKzwK
+var SavingsPlansPurchaseAnalysisDetails_ExistingHourlyCommitment = &soUOC
+var SavingsPlansPurchaseAnalysisDetails_HourlyCommitmentToPurchase = &sIzOS
+var SavingsPlansPurchaseAnalysisDetails_EstimatedAverageCoverage = &sWSBF
+var SavingsPlansPurchaseAnalysisDetails_EstimatedAverageUtilization = &s4qjN
+var SavingsPlansPurchaseAnalysisDetails_EstimatedMonthlySavingsAmount = &s5NFZ
+var SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCost = &sBgFa
+var SavingsPlansPurchaseAnalysisDetails_EstimatedOnDemandCostWithCurrentCommitment = &s9b4A
+var SavingsPlansPurchaseAnalysisDetails_EstimatedROI = &svMuA
+var SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsAmount = &s96sV
+var SavingsPlansPurchaseAnalysisDetails_EstimatedSavingsPercentage = &s5rx6
+var SavingsPlansPurchaseAnalysisDetails_EstimatedCommitmentCost = &sOUGa
+var SavingsPlansPurchaseAnalysisDetails_LatestUsageTimestamp = &slw1z
+var SavingsPlansPurchaseAnalysisDetails_UpfrontCost = &sBUDJ
+var SavingsPlansPurchaseAnalysisDetails_AdditionalMetadata = &slE6W
+var SavingsPlansPurchaseAnalysisDetails_MetricsOverLookbackPeriod = &sgMA8
+
+var SavingsPlansPurchaseRecommendation = &s2hco
+var SavingsPlansPurchaseRecommendation_AccountScope = &snRVj
+var SavingsPlansPurchaseRecommendation_SavingsPlansType = &sWE7U
+var SavingsPlansPurchaseRecommendation_TermInYears = &sN5Bc
+var SavingsPlansPurchaseRecommendation_PaymentOption = &sKN0I
+var SavingsPlansPurchaseRecommendation_LookbackPeriodInDays = &shZjX
+var SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationDetails = &s2ewL
+var SavingsPlansPurchaseRecommendation_SavingsPlansPurchaseRecommendationSummary = &s92xd
+
+var SavingsPlansPurchaseRecommendationDetail = &suBNo
+var SavingsPlansPurchaseRecommendationDetail_SavingsPlansDetails = &sFSGA
+var SavingsPlansPurchaseRecommendationDetail_AccountId = &sFhOz
+var SavingsPlansPurchaseRecommendationDetail_UpfrontCost = &skGQz
+var SavingsPlansPurchaseRecommendationDetail_EstimatedROI = &sbgL9
+var SavingsPlansPurchaseRecommendationDetail_CurrencyCode = &sNE3K
+var SavingsPlansPurchaseRecommendationDetail_EstimatedSPCost = &snjlC
+var SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCost = &s80Xu
+var SavingsPlansPurchaseRecommendationDetail_EstimatedOnDemandCostWithCurrentCommitment = &scivI
+var SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsAmount = &spb3y
+var SavingsPlansPurchaseRecommendationDetail_EstimatedSavingsPercentage = &smaVo
+var SavingsPlansPurchaseRecommendationDetail_HourlyCommitmentToPurchase = &srpnF
+var SavingsPlansPurchaseRecommendationDetail_EstimatedAverageUtilization = &ssRh7
+var SavingsPlansPurchaseRecommendationDetail_EstimatedMonthlySavingsAmount = &sr4xO
+var SavingsPlansPurchaseRecommendationDetail_CurrentMinimumHourlyOnDemandSpend = &s8Prh
+var SavingsPlansPurchaseRecommendationDetail_CurrentMaximumHourlyOnDemandSpend = &s33c2
+var SavingsPlansPurchaseRecommendationDetail_CurrentAverageHourlyOnDemandSpend = &swKIu
+var SavingsPlansPurchaseRecommendationDetail_RecommendationDetailId = &smeol
+
+var _SavingsPlansPurchaseRecommendationDetailList = &s9P3i
+var _SavingsPlansPurchaseRecommendationDetailList_member = &sXp5L
+
+var SavingsPlansPurchaseRecommendationMetadata = &s5hon
+var SavingsPlansPurchaseRecommendationMetadata_RecommendationId = &sGSsH
+var SavingsPlansPurchaseRecommendationMetadata_GenerationTimestamp = &sab6M
+var SavingsPlansPurchaseRecommendationMetadata_AdditionalMetadata = &s7dyQ
+
+var SavingsPlansPurchaseRecommendationSummary = &suhFA
+var SavingsPlansPurchaseRecommendationSummary_EstimatedROI = &slVga
+var SavingsPlansPurchaseRecommendationSummary_CurrencyCode = &s4ACO
+var SavingsPlansPurchaseRecommendationSummary_EstimatedTotalCost = &sRzGu
+var SavingsPlansPurchaseRecommendationSummary_CurrentOnDemandSpend = &sSYks
+var SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsAmount = &seMl0
+var SavingsPlansPurchaseRecommendationSummary_TotalRecommendationCount = &s1Gzj
+var SavingsPlansPurchaseRecommendationSummary_DailyCommitmentToPurchase = &sScsD
+var SavingsPlansPurchaseRecommendationSummary_HourlyCommitmentToPurchase = &sk2B7
+var SavingsPlansPurchaseRecommendationSummary_EstimatedSavingsPercentage = &sOX67
+var SavingsPlansPurchaseRecommendationSummary_EstimatedMonthlySavingsAmount = &s3pOU
+var SavingsPlansPurchaseRecommendationSummary_EstimatedOnDemandCostWithCurrentCommitment = &sMI0O
+
+var SavingsPlansSavings = &sfQ6I
+var SavingsPlansSavings_NetSavings = &sPpJ9
+var SavingsPlansSavings_OnDemandCostEquivalent = &s5RHQ
+
+var _SavingsPlansTargetCoverage = &sRelK
+
+var _SavingsPlansToAdd = &spOnk
+var _SavingsPlansToAdd_member = &sMS2h
+
+var _SavingsPlansToExclude = &sX7oz
+var _SavingsPlansToExclude_member = &ssd2n
+
+var SavingsPlansUtilization = &shGU5
+var SavingsPlansUtilization_TotalCommitment = &spyaX
+var SavingsPlansUtilization_UsedCommitment = &s9wPc
+var SavingsPlansUtilization_UnusedCommitment = &sGcyp
+var SavingsPlansUtilization_UtilizationPercentage = &sW4UR
+
+var SavingsPlansUtilizationAggregates = &s70Zz
+var SavingsPlansUtilizationAggregates_Utilization = &scMuP
+var SavingsPlansUtilizationAggregates_Savings = &st4tA
+var SavingsPlansUtilizationAggregates_AmortizedCommitment = &sOZlz
+
+var SavingsPlansUtilizationByTime = &sa2oT
+var SavingsPlansUtilizationByTime_TimePeriod = &selBz
+var SavingsPlansUtilizationByTime_Utilization = &sGScr
+var SavingsPlansUtilizationByTime_Savings = &soR7X
+var SavingsPlansUtilizationByTime_AmortizedCommitment = &svJGZ
+
+var SavingsPlansUtilizationDetail = &s0EfL
+var SavingsPlansUtilizationDetail_SavingsPlanArn = &slw1Q
+var SavingsPlansUtilizationDetail_Attributes = &srAsQ
+var SavingsPlansUtilizationDetail_Utilization = &srMC9
+var SavingsPlansUtilizationDetail_Savings = &s5lhg
+var SavingsPlansUtilizationDetail_AmortizedCommitment = &sNTBo
+
+var _SavingsPlansUtilizationDetails = &sgdgV
+var _SavingsPlansUtilizationDetails_member = &sZMFy
+
+var _SavingsPlansUtilizationsByTime = &sZhPP
+var _SavingsPlansUtilizationsByTime_member = &scdHX
+
+var _SearchString = &sN4nk
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ServiceSpecification = &s1Olg
+var ServiceSpecification_EC2Specification = &sAj6G
+
+var SortDefinition = &s9pNA
+var SortDefinition_Key = &sEyqq
+var SortDefinition_SortOrder = &sxrLs
+
+var _SortDefinitionKey = &sg5XD
+
+var _SortDefinitions = &sN4Df
+var _SortDefinitions_member = &soYp1
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var Subscriber = &s68UM
+var Subscriber_Address = &slBBp
+var Subscriber_Type = &shpQk
+var Subscriber_Status = &sQg1K
+
+var _SubscriberAddress = &s6WRH
+
+var _Subscribers = &sCY49
+var _Subscribers_member = &spBMR
+
+var SubscriberStatus = &sBFVN
+var SubscriberStatus_CONFIRMED = &sefrG
+var SubscriberStatus_DECLINED = &sMJcB
+
+var SubscriberType = &sJVJB
+var SubscriberType_EMAIL = &sgQx1
+var SubscriberType_SNS = &smED6
+
+var SupportedSavingsPlansType = &sk1xa
+var SupportedSavingsPlansType_COMPUTE_SP = &s4P5f
+var SupportedSavingsPlansType_EC2_INSTANCE_SP = &shZnO
+var SupportedSavingsPlansType_SAGEMAKER_SP = &sG07L
+var SupportedSavingsPlansType_DATABASE_SP = &s252G
+
+var _TagKey = &snU9A
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagValues = &soot1
+var TagValues_Key = &s4fzb
+var TagValues_Values = &shGYo
+var TagValues_MatchOptions = &sSunS
+
+var _TagValuesList = &shAzR
+var _TagValuesList_member = &sl2Wj
+
+var TargetInstance = &sUb8X
+var TargetInstance_EstimatedMonthlyCost = &somHo
+var TargetInstance_EstimatedMonthlySavings = &shqVG
+var TargetInstance_CurrencyCode = &sAggd
+var TargetInstance_DefaultTargetInstance = &sQcA1
+var TargetInstance_ResourceDetails = &sXMJ8
+var TargetInstance_ExpectedResourceUtilization = &sVXnI
+var TargetInstance_PlatformDifferences = &stboI
+
+var _TargetInstancesList = &sCNqK
+var _TargetInstancesList_member = &sMjpu
+
+var TerminateRecommendationDetail = &soygh
+var TerminateRecommendationDetail_EstimatedMonthlySavings = &sOoPy
+var TerminateRecommendationDetail_CurrencyCode = &sxo0X
+
+var TermInYears = &sVyNT
+var TermInYears_ONE_YEAR = &sN3IP
+var TermInYears_THREE_YEARS = &sPVal
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+var TooManyTagsException_ResourceName = &s2GQJ
+
+var _TotalActualHours = &sZGNB
+
+var _TotalActualUnits = &snUkh
+
+var _TotalAmortizedFee = &sgUdd
+
+var TotalImpactFilter = &sf3z0
+var TotalImpactFilter_NumericOperator = &s8HIz
+var TotalImpactFilter_StartValue = &sQIoy
+var TotalImpactFilter_EndValue = &s3Jfy
+
+var _TotalPotentialRISavings = &sGtwS
+
+var _TotalRunningHours = &sm2nt
+
+var _TotalRunningNormalizedUnits = &sN8KV
+
+var UnknownMonitorException = &seFmj
+var UnknownMonitorException_Message = &srYjK
+
+var UnknownSubscriptionException = &sUmwN
+var UnknownSubscriptionException_Message = &sId0L
+
+var _UnrealizedSavings = &sOvkj
+
+var UnresolvableUsageUnitException = &seRJl
+var UnresolvableUsageUnitException_Message = &snHXY
+
+var _UnusedHours = &slUlJ
+
+var _UnusedUnits = &sqFIE
+
+var UpdateCostAllocationTagsStatusError = &sysLu
+var UpdateCostAllocationTagsStatusError_TagKey = &sMFlS
+var UpdateCostAllocationTagsStatusError_Code = &s0JXl
+var UpdateCostAllocationTagsStatusError_Message = &svwXt
+
+var _UpdateCostAllocationTagsStatusErrors = &s53Ne
+var _UpdateCostAllocationTagsStatusErrors_member = &sFz92
+
+var _UsageServices = &sAmFb
+var _UsageServices_member = &sFDEp
+
+var UtilizationByTime = &scHXG
+var UtilizationByTime_TimePeriod = &sTLiM
+var UtilizationByTime_Groups = &s5DUT
+var UtilizationByTime_Total = &sPm7C
+
+var _UtilizationPercentage = &sLjlo
+
+var _UtilizationPercentageInUnits = &s6Oed
+
+var _UtilizationsByTime = &sAFQS
+var _UtilizationsByTime_member = &srwK1
+
+var _Value = &s6R8s
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var _YearMonthDay = &sRw85
+
+var _ZonedDateTime = &s2cYH
+
+var CreateAnomalyMonitorRequest = &sCCOX
+var CreateAnomalyMonitorRequest_AnomalyMonitor = &snBOP
+var CreateAnomalyMonitorRequest_ResourceTags = &sF5pu
+
+var CreateAnomalyMonitorResponse = &svLHB
+var CreateAnomalyMonitorResponse_MonitorArn = &sCmn6
+
+var CreateAnomalySubscriptionRequest = &s1w28
+var CreateAnomalySubscriptionRequest_AnomalySubscription = &sRZtd
+var CreateAnomalySubscriptionRequest_ResourceTags = &sZKcz
+
+var CreateAnomalySubscriptionResponse = &s9DeC
+var CreateAnomalySubscriptionResponse_SubscriptionArn = &sA09q
+
+var CreateCostCategoryDefinitionRequest = &sk4tC
+var CreateCostCategoryDefinitionRequest_Name = &sz8oE
+var CreateCostCategoryDefinitionRequest_EffectiveStart = &skMYY
+var CreateCostCategoryDefinitionRequest_RuleVersion = &sDk3y
+var CreateCostCategoryDefinitionRequest_Rules = &s7ToT
+var CreateCostCategoryDefinitionRequest_DefaultValue = &sZcUk
+var CreateCostCategoryDefinitionRequest_SplitChargeRules = &sRKll
+var CreateCostCategoryDefinitionRequest_ResourceTags = &svKEH
+
+var CreateCostCategoryDefinitionResponse = &sGT26
+var CreateCostCategoryDefinitionResponse_CostCategoryArn = &sTiKB
+var CreateCostCategoryDefinitionResponse_EffectiveStart = &s7VDt
+
+var DeleteAnomalyMonitorRequest = &sFaux
+var DeleteAnomalyMonitorRequest_MonitorArn = &sCKG6
+
+var DeleteAnomalyMonitorResponse = &s0KIV
+
+var DeleteAnomalySubscriptionRequest = &sdw9M
+var DeleteAnomalySubscriptionRequest_SubscriptionArn = &szvet
+
+var DeleteAnomalySubscriptionResponse = &s13KK
+
+var DeleteCostCategoryDefinitionRequest = &sdSk5
+var DeleteCostCategoryDefinitionRequest_CostCategoryArn = &slVBg
+
+var DeleteCostCategoryDefinitionResponse = &sJSWu
+var DeleteCostCategoryDefinitionResponse_CostCategoryArn = &sfs4f
+var DeleteCostCategoryDefinitionResponse_EffectiveEnd = &sZbky
+
+var DescribeCostCategoryDefinitionRequest = &soPHP
+var DescribeCostCategoryDefinitionRequest_CostCategoryArn = &sPuCK
+var DescribeCostCategoryDefinitionRequest_EffectiveOn = &sjoiR
+
+var DescribeCostCategoryDefinitionResponse = &sKt9G
+var DescribeCostCategoryDefinitionResponse_CostCategory = &skZg4
+
+var GetAnomaliesRequest = &sBcjC
+var GetAnomaliesRequest_MonitorArn = &sLN7R
+var GetAnomaliesRequest_DateInterval = &s9C6B
+var GetAnomaliesRequest_Feedback = &s0yrN
+var GetAnomaliesRequest_TotalImpact = &szruK
+var GetAnomaliesRequest_NextPageToken = &s0Zyr
+var GetAnomaliesRequest_MaxResults = &s12Bo
+
+var GetAnomaliesResponse = &sMbPf
+var GetAnomaliesResponse_Anomalies = &suMxD
+var GetAnomaliesResponse_NextPageToken = &s4tfs
+
+var GetAnomalyMonitorsRequest = &sXNw6
+var GetAnomalyMonitorsRequest_MonitorArnList = &svBaS
+var GetAnomalyMonitorsRequest_NextPageToken = &shcci
+var GetAnomalyMonitorsRequest_MaxResults = &sFL77
+
+var GetAnomalyMonitorsResponse = &scNjo
+var GetAnomalyMonitorsResponse_AnomalyMonitors = &sSw24
+var GetAnomalyMonitorsResponse_NextPageToken = &sywYj
+
+var GetAnomalySubscriptionsRequest = &shB8E
+var GetAnomalySubscriptionsRequest_SubscriptionArnList = &s0Jvu
+var GetAnomalySubscriptionsRequest_MonitorArn = &sJo0N
+var GetAnomalySubscriptionsRequest_NextPageToken = &smTA9
+var GetAnomalySubscriptionsRequest_MaxResults = &sfJBF
+
+var GetAnomalySubscriptionsResponse = &sOE4C
+var GetAnomalySubscriptionsResponse_AnomalySubscriptions = &sRclJ
+var GetAnomalySubscriptionsResponse_NextPageToken = &shAAL
+
+var GetApproximateUsageRecordsRequest = &slF8I
+var GetApproximateUsageRecordsRequest_Granularity = &sost2
+var GetApproximateUsageRecordsRequest_Services = &sAN7O
+var GetApproximateUsageRecordsRequest_ApproximationDimension = &sEYEJ
+
+var GetApproximateUsageRecordsResponse = &sSjSe
+var GetApproximateUsageRecordsResponse_Services = &suZGM
+var GetApproximateUsageRecordsResponse_TotalRecords = &sexsm
+var GetApproximateUsageRecordsResponse_LookbackPeriod = &s1zj6
+
+var GetCommitmentPurchaseAnalysisRequest = &sdIDC
+var GetCommitmentPurchaseAnalysisRequest_AnalysisId = &skRQD
+
+var GetCommitmentPurchaseAnalysisResponse = &smFy9
+var GetCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime = &suONv
+var GetCommitmentPurchaseAnalysisResponse_AnalysisCompletionTime = &s0O9U
+var GetCommitmentPurchaseAnalysisResponse_AnalysisStartedTime = &sNTiD
+var GetCommitmentPurchaseAnalysisResponse_AnalysisId = &sf5MY
+var GetCommitmentPurchaseAnalysisResponse_AnalysisStatus = &sFU3J
+var GetCommitmentPurchaseAnalysisResponse_ErrorCode = &ssd9A
+var GetCommitmentPurchaseAnalysisResponse_AnalysisDetails = &svVmT
+var GetCommitmentPurchaseAnalysisResponse_CommitmentPurchaseAnalysisConfiguration = &sZ8ri
+
+var GetCostAndUsageComparisonsRequest = &syCGF
+var GetCostAndUsageComparisonsRequest_BillingViewArn = &sxBMo
+var GetCostAndUsageComparisonsRequest_BaselineTimePeriod = &sM9rc
+var GetCostAndUsageComparisonsRequest_ComparisonTimePeriod = &szrNM
+var GetCostAndUsageComparisonsRequest_MetricForComparison = &soHqs
+var GetCostAndUsageComparisonsRequest_Filter = &sR4oZ
+var GetCostAndUsageComparisonsRequest_GroupBy = &s8OLb
+var GetCostAndUsageComparisonsRequest_MaxResults = &sJjGo
+var GetCostAndUsageComparisonsRequest_NextPageToken = &sL5UV
+
+var GetCostAndUsageComparisonsResponse = &sLCnt
+var GetCostAndUsageComparisonsResponse_CostAndUsageComparisons = &ssD7t
+var GetCostAndUsageComparisonsResponse_TotalCostAndUsage = &sSwfj
+var GetCostAndUsageComparisonsResponse_NextPageToken = &sKhoU
+
+var GetCostAndUsageRequest = &sHXUG
+var GetCostAndUsageRequest_TimePeriod = &stY0p
+var GetCostAndUsageRequest_Granularity = &sChm5
+var GetCostAndUsageRequest_Filter = &sosyM
+var GetCostAndUsageRequest_Metrics = &skwHh
+var GetCostAndUsageRequest_GroupBy = &sInRp
+var GetCostAndUsageRequest_BillingViewArn = &sEEuz
+var GetCostAndUsageRequest_NextPageToken = &sglmU
+
+var GetCostAndUsageResponse = &sYWgT
+var GetCostAndUsageResponse_NextPageToken = &sk9TJ
+var GetCostAndUsageResponse_GroupDefinitions = &shEXZ
+var GetCostAndUsageResponse_ResultsByTime = &ssZJQ
+var GetCostAndUsageResponse_DimensionValueAttributes = &sZfTH
+
+var GetCostAndUsageWithResourcesRequest = &s0FiX
+var GetCostAndUsageWithResourcesRequest_TimePeriod = &smnBS
+var GetCostAndUsageWithResourcesRequest_Granularity = &sF7eY
+var GetCostAndUsageWithResourcesRequest_Filter = &sQPnc
+var GetCostAndUsageWithResourcesRequest_Metrics = &sqSXX
+var GetCostAndUsageWithResourcesRequest_GroupBy = &sz5FB
+var GetCostAndUsageWithResourcesRequest_BillingViewArn = &sBhQQ
+var GetCostAndUsageWithResourcesRequest_NextPageToken = &sPm8I
+
+var GetCostAndUsageWithResourcesResponse = &sWW4u
+var GetCostAndUsageWithResourcesResponse_NextPageToken = &s6L9g
+var GetCostAndUsageWithResourcesResponse_GroupDefinitions = &s4r3R
+var GetCostAndUsageWithResourcesResponse_ResultsByTime = &s7L9a
+var GetCostAndUsageWithResourcesResponse_DimensionValueAttributes = &sdoVt
+
+var GetCostCategoriesRequest = &sDLKR
+var GetCostCategoriesRequest_SearchString = &sz6im
+var GetCostCategoriesRequest_TimePeriod = &sQbfD
+var GetCostCategoriesRequest_CostCategoryName = &sMoHu
+var GetCostCategoriesRequest_Filter = &shBCO
+var GetCostCategoriesRequest_SortBy = &sNy8u
+var GetCostCategoriesRequest_BillingViewArn = &sbRcZ
+var GetCostCategoriesRequest_MaxResults = &s8WJj
+var GetCostCategoriesRequest_NextPageToken = &sKduY
+
+var GetCostCategoriesResponse = &sU1Mq
+var GetCostCategoriesResponse_NextPageToken = &sGzld
+var GetCostCategoriesResponse_CostCategoryNames = &sqZE8
+var GetCostCategoriesResponse_CostCategoryValues = &sLft9
+var GetCostCategoriesResponse_ReturnSize = &s2dL6
+var GetCostCategoriesResponse_TotalSize = &sl37v
+
+var GetCostComparisonDriversRequest = &sym3s
+var GetCostComparisonDriversRequest_BillingViewArn = &sbj6m
+var GetCostComparisonDriversRequest_BaselineTimePeriod = &sha0g
+var GetCostComparisonDriversRequest_ComparisonTimePeriod = &spsXE
+var GetCostComparisonDriversRequest_MetricForComparison = &sFaVN
+var GetCostComparisonDriversRequest_Filter = &spa5Z
+var GetCostComparisonDriversRequest_GroupBy = &skDtZ
+var GetCostComparisonDriversRequest_MaxResults = &saftg
+var GetCostComparisonDriversRequest_NextPageToken = &sg2wC
+
+var GetCostComparisonDriversResponse = &sHgKw
+var GetCostComparisonDriversResponse_CostComparisonDrivers = &sAl40
+var GetCostComparisonDriversResponse_NextPageToken = &shSYH
+
+var GetCostForecastRequest = &sS83L
+var GetCostForecastRequest_TimePeriod = &sMrEG
+var GetCostForecastRequest_Metric = &s8YBs
+var GetCostForecastRequest_Granularity = &swPrj
+var GetCostForecastRequest_Filter = &sPO1s
+var GetCostForecastRequest_BillingViewArn = &s4mbV
+var GetCostForecastRequest_PredictionIntervalLevel = &sfgpC
+
+var GetCostForecastResponse = &stD0w
+var GetCostForecastResponse_Total = &sShzj
+var GetCostForecastResponse_ForecastResultsByTime = &sNx2X
+
+var GetDimensionValuesRequest = &s02Lq
+var GetDimensionValuesRequest_SearchString = &sqrHw
+var GetDimensionValuesRequest_TimePeriod = &stCXZ
+var GetDimensionValuesRequest_Dimension = &s9UnD
+var GetDimensionValuesRequest_DimensionKey = &sk8od
+var GetDimensionValuesRequest_Context = &sKMm4
+var GetDimensionValuesRequest_Filter = &syN4a
+var GetDimensionValuesRequest_SortBy = &spJa7
+var GetDimensionValuesRequest_BillingViewArn = &sSdJ6
+var GetDimensionValuesRequest_MaxResults = &sIwLE
+var GetDimensionValuesRequest_NextPageToken = &sSNwn
+
+var GetDimensionValuesResponse = &s6Qw4
+var GetDimensionValuesResponse_DimensionValues = &sqFC3
+var GetDimensionValuesResponse_ReturnSize = &sm6vL
+var GetDimensionValuesResponse_TotalSize = &s0n8x
+var GetDimensionValuesResponse_NextPageToken = &se7Ia
+
+var GetReservationCoverageRequest = &sxQNo
+var GetReservationCoverageRequest_TimePeriod = &s1WgY
+var GetReservationCoverageRequest_GroupBy = &syzrL
+var GetReservationCoverageRequest_Granularity = &sZEMM
+var GetReservationCoverageRequest_Filter = &sONRc
+var GetReservationCoverageRequest_Metrics = &sa3i3
+var GetReservationCoverageRequest_NextPageToken = &syt8h
+var GetReservationCoverageRequest_SortBy = &sRIaj
+var GetReservationCoverageRequest_MaxResults = &sV3kK
+
+var GetReservationCoverageResponse = &sd4Iz
+var GetReservationCoverageResponse_CoveragesByTime = &sjZet
+var GetReservationCoverageResponse_Total = &s8Pw8
+var GetReservationCoverageResponse_NextPageToken = &sVwZo
+
+var GetReservationPurchaseRecommendationRequest = &sn0mh
+var GetReservationPurchaseRecommendationRequest_AccountId = &sub1v
+var GetReservationPurchaseRecommendationRequest_Service = &s7xoX
+var GetReservationPurchaseRecommendationRequest_Filter = &sdzFo
+var GetReservationPurchaseRecommendationRequest_AccountScope = &seEg9
+var GetReservationPurchaseRecommendationRequest_LookbackPeriodInDays = &ssMRl
+var GetReservationPurchaseRecommendationRequest_TermInYears = &sv2Ik
+var GetReservationPurchaseRecommendationRequest_PaymentOption = &sXMBq
+var GetReservationPurchaseRecommendationRequest_ServiceSpecification = &ssGmt
+var GetReservationPurchaseRecommendationRequest_PageSize = &sjohq
+var GetReservationPurchaseRecommendationRequest_NextPageToken = &skJuF
+
+var GetReservationPurchaseRecommendationResponse = &sba21
+var GetReservationPurchaseRecommendationResponse_Metadata = &sOrEL
+var GetReservationPurchaseRecommendationResponse_Recommendations = &srODJ
+var GetReservationPurchaseRecommendationResponse_NextPageToken = &sNvdP
+
+var GetReservationUtilizationRequest = &sgIAM
+var GetReservationUtilizationRequest_TimePeriod = &s2Ak7
+var GetReservationUtilizationRequest_GroupBy = &sO7TB
+var GetReservationUtilizationRequest_Granularity = &sifH8
+var GetReservationUtilizationRequest_Filter = &sUwJd
+var GetReservationUtilizationRequest_SortBy = &szxwU
+var GetReservationUtilizationRequest_NextPageToken = &sqE9W
+var GetReservationUtilizationRequest_MaxResults = &sIQhb
+
+var GetReservationUtilizationResponse = &ssZI4
+var GetReservationUtilizationResponse_UtilizationsByTime = &sTEJd
+var GetReservationUtilizationResponse_Total = &s7G6l
+var GetReservationUtilizationResponse_NextPageToken = &sHYMS
+
+var GetRightsizingRecommendationRequest = &sUjsA
+var GetRightsizingRecommendationRequest_Filter = &shfLF
+var GetRightsizingRecommendationRequest_Configuration = &s0hfC
+var GetRightsizingRecommendationRequest_Service = &sL6jv
+var GetRightsizingRecommendationRequest_PageSize = &sDL1U
+var GetRightsizingRecommendationRequest_NextPageToken = &sQ9ou
+
+var GetRightsizingRecommendationResponse = &sR5oK
+var GetRightsizingRecommendationResponse_Metadata = &std3n
+var GetRightsizingRecommendationResponse_Summary = &sqKdw
+var GetRightsizingRecommendationResponse_RightsizingRecommendations = &sk21z
+var GetRightsizingRecommendationResponse_NextPageToken = &s8yLp
+var GetRightsizingRecommendationResponse_Configuration = &sCRVA
+
+var GetSavingsPlanPurchaseRecommendationDetailsRequest = &sstjt
+var GetSavingsPlanPurchaseRecommendationDetailsRequest_RecommendationDetailId = &sQV4M
+
+var GetSavingsPlanPurchaseRecommendationDetailsResponse = &snzbH
+var GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailId = &s71H5
+var GetSavingsPlanPurchaseRecommendationDetailsResponse_RecommendationDetailData = &sKXA2
+
+var GetSavingsPlansCoverageRequest = &sIooq
+var GetSavingsPlansCoverageRequest_TimePeriod = &swGSY
+var GetSavingsPlansCoverageRequest_GroupBy = &s23lB
+var GetSavingsPlansCoverageRequest_Granularity = &szml1
+var GetSavingsPlansCoverageRequest_Filter = &sHnx4
+var GetSavingsPlansCoverageRequest_Metrics = &sbF2l
+var GetSavingsPlansCoverageRequest_NextToken = &s6TN2
+var GetSavingsPlansCoverageRequest_MaxResults = &s3OIt
+var GetSavingsPlansCoverageRequest_SortBy = &skjo4
+
+var GetSavingsPlansCoverageResponse = &sp8yg
+var GetSavingsPlansCoverageResponse_SavingsPlansCoverages = &sZfSO
+var GetSavingsPlansCoverageResponse_NextToken = &sTaLd
+
+var GetSavingsPlansPurchaseRecommendationRequest = &sEuQf
+var GetSavingsPlansPurchaseRecommendationRequest_SavingsPlansType = &sZyPn
+var GetSavingsPlansPurchaseRecommendationRequest_TermInYears = &scaUj
+var GetSavingsPlansPurchaseRecommendationRequest_PaymentOption = &s09L6
+var GetSavingsPlansPurchaseRecommendationRequest_AccountScope = &s4mqD
+var GetSavingsPlansPurchaseRecommendationRequest_NextPageToken = &s5bFd
+var GetSavingsPlansPurchaseRecommendationRequest_PageSize = &s8Hqo
+var GetSavingsPlansPurchaseRecommendationRequest_LookbackPeriodInDays = &sn6Li
+var GetSavingsPlansPurchaseRecommendationRequest_Filter = &sTuAa
+
+var GetSavingsPlansPurchaseRecommendationResponse = &sSa2s
+var GetSavingsPlansPurchaseRecommendationResponse_Metadata = &s8bsO
+var GetSavingsPlansPurchaseRecommendationResponse_SavingsPlansPurchaseRecommendation = &sbm6P
+var GetSavingsPlansPurchaseRecommendationResponse_NextPageToken = &s28Dg
+
+var GetSavingsPlansUtilizationDetailsRequest = &sqR4U
+var GetSavingsPlansUtilizationDetailsRequest_TimePeriod = &s6TYU
+var GetSavingsPlansUtilizationDetailsRequest_Filter = &sNe5m
+var GetSavingsPlansUtilizationDetailsRequest_DataType = &sFfXa
+var GetSavingsPlansUtilizationDetailsRequest_NextToken = &s80to
+var GetSavingsPlansUtilizationDetailsRequest_MaxResults = &soqoc
+var GetSavingsPlansUtilizationDetailsRequest_SortBy = &sRuvP
+
+var GetSavingsPlansUtilizationDetailsResponse = &sLcj4
+var GetSavingsPlansUtilizationDetailsResponse_SavingsPlansUtilizationDetails = &s8xpK
+var GetSavingsPlansUtilizationDetailsResponse_Total = &s9UVJ
+var GetSavingsPlansUtilizationDetailsResponse_TimePeriod = &sv4Dn
+var GetSavingsPlansUtilizationDetailsResponse_NextToken = &stztd
+
+var GetSavingsPlansUtilizationRequest = &sNa84
+var GetSavingsPlansUtilizationRequest_TimePeriod = &siL8o
+var GetSavingsPlansUtilizationRequest_Granularity = &sfKvq
+var GetSavingsPlansUtilizationRequest_Filter = &seOzS
+var GetSavingsPlansUtilizationRequest_SortBy = &sd8A9
+
+var GetSavingsPlansUtilizationResponse = &shPqN
+var GetSavingsPlansUtilizationResponse_SavingsPlansUtilizationsByTime = &sZwPO
+var GetSavingsPlansUtilizationResponse_Total = &s41TZ
+
+var GetTagsRequest = &sKJfY
+var GetTagsRequest_SearchString = &s5rOE
+var GetTagsRequest_TimePeriod = &sRnqJ
+var GetTagsRequest_TagKey = &snFHu
+var GetTagsRequest_Filter = &sKMjQ
+var GetTagsRequest_SortBy = &sGEZn
+var GetTagsRequest_BillingViewArn = &sgbrT
+var GetTagsRequest_MaxResults = &srjeq
+var GetTagsRequest_NextPageToken = &sG9jZ
+
+var GetTagsResponse = &sR4P5
+var GetTagsResponse_NextPageToken = &sbdrS
+var GetTagsResponse_Tags = &sOsq5
+var GetTagsResponse_ReturnSize = &s90jy
+var GetTagsResponse_TotalSize = &s92X7
+
+var GetUsageForecastRequest = &sn0Ro
+var GetUsageForecastRequest_TimePeriod = &sIo3K
+var GetUsageForecastRequest_Metric = &sVZ2L
+var GetUsageForecastRequest_Granularity = &sSsDG
+var GetUsageForecastRequest_Filter = &srrdZ
+var GetUsageForecastRequest_BillingViewArn = &sZYlM
+var GetUsageForecastRequest_PredictionIntervalLevel = &s2tAW
+
+var GetUsageForecastResponse = &sLeu9
+var GetUsageForecastResponse_Total = &sIWlz
+var GetUsageForecastResponse_ForecastResultsByTime = &sCATQ
+
+var ListCommitmentPurchaseAnalysesRequest = &sEcR2
+var ListCommitmentPurchaseAnalysesRequest_AnalysisStatus = &sf1SM
+var ListCommitmentPurchaseAnalysesRequest_NextPageToken = &sT10E
+var ListCommitmentPurchaseAnalysesRequest_PageSize = &sMwrW
+var ListCommitmentPurchaseAnalysesRequest_AnalysisIds = &sIfTp
+
+var ListCommitmentPurchaseAnalysesResponse = &s4UZy
+var ListCommitmentPurchaseAnalysesResponse_AnalysisSummaryList = &svz7w
+var ListCommitmentPurchaseAnalysesResponse_NextPageToken = &sdDjt
+
+var ListCostAllocationTagBackfillHistoryRequest = &sRmXi
+var ListCostAllocationTagBackfillHistoryRequest_NextToken = &scS4D
+var ListCostAllocationTagBackfillHistoryRequest_MaxResults = &stP5Z
+
+var ListCostAllocationTagBackfillHistoryResponse = &sOl5U
+var ListCostAllocationTagBackfillHistoryResponse_BackfillRequests = &s2VtL
+var ListCostAllocationTagBackfillHistoryResponse_NextToken = &sgzs2
+
+var ListCostAllocationTagsRequest = &saZk7
+var ListCostAllocationTagsRequest_Status = &snaF4
+var ListCostAllocationTagsRequest_TagKeys = &sXvOo
+var ListCostAllocationTagsRequest_Type = &sc62a
+var ListCostAllocationTagsRequest_NextToken = &saQAr
+var ListCostAllocationTagsRequest_MaxResults = &sNl0j
+
+var ListCostAllocationTagsResponse = &smuYr
+var ListCostAllocationTagsResponse_CostAllocationTags = &sC109
+var ListCostAllocationTagsResponse_NextToken = &sD7UO
+
+var ListCostCategoryDefinitionsRequest = &snAo7
+var ListCostCategoryDefinitionsRequest_EffectiveOn = &spp19
+var ListCostCategoryDefinitionsRequest_NextToken = &sXPVx
+var ListCostCategoryDefinitionsRequest_MaxResults = &sRxL1
+var ListCostCategoryDefinitionsRequest_SupportedResourceTypes = &sEQTg
+
+var ListCostCategoryDefinitionsResponse = &sdtg5
+var ListCostCategoryDefinitionsResponse_CostCategoryReferences = &sALtL
+var ListCostCategoryDefinitionsResponse_NextToken = &sZJHR
+
+var ListCostCategoryResourceAssociationsRequest = &sYcm5
+var ListCostCategoryResourceAssociationsRequest_CostCategoryArn = &stBKO
+var ListCostCategoryResourceAssociationsRequest_NextToken = &sQ6iu
+var ListCostCategoryResourceAssociationsRequest_MaxResults = &sYOvk
+
+var ListCostCategoryResourceAssociationsResponse = &sRuGK
+var ListCostCategoryResourceAssociationsResponse_CostCategoryResourceAssociations = &sG53Q
+var ListCostCategoryResourceAssociationsResponse_NextToken = &sXvNC
+
+var ListSavingsPlansPurchaseRecommendationGenerationRequest = &sYW5C
+var ListSavingsPlansPurchaseRecommendationGenerationRequest_GenerationStatus = &sXPyB
+var ListSavingsPlansPurchaseRecommendationGenerationRequest_RecommendationIds = &szNaA
+var ListSavingsPlansPurchaseRecommendationGenerationRequest_PageSize = &s2mIS
+var ListSavingsPlansPurchaseRecommendationGenerationRequest_NextPageToken = &sPwKV
+
+var ListSavingsPlansPurchaseRecommendationGenerationResponse = &snFBO
+var ListSavingsPlansPurchaseRecommendationGenerationResponse_GenerationSummaryList = &sfQ9d
+var ListSavingsPlansPurchaseRecommendationGenerationResponse_NextPageToken = &su0Ef
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_ResourceTags = &sL5MV
+
+var ProvideAnomalyFeedbackRequest = &ssqZN
+var ProvideAnomalyFeedbackRequest_AnomalyId = &siU3X
+var ProvideAnomalyFeedbackRequest_Feedback = &sxTwB
+
+var ProvideAnomalyFeedbackResponse = &sBSeM
+var ProvideAnomalyFeedbackResponse_AnomalyId = &sXf8e
+
+var StartCommitmentPurchaseAnalysisRequest = &sVT9T
+var StartCommitmentPurchaseAnalysisRequest_CommitmentPurchaseAnalysisConfiguration = &sUJQx
+
+var StartCommitmentPurchaseAnalysisResponse = &sncMF
+var StartCommitmentPurchaseAnalysisResponse_AnalysisId = &sWOsi
+var StartCommitmentPurchaseAnalysisResponse_AnalysisStartedTime = &s7tBa
+var StartCommitmentPurchaseAnalysisResponse_EstimatedCompletionTime = &sNqch
+
+var StartCostAllocationTagBackfillRequest = &sytE8
+var StartCostAllocationTagBackfillRequest_BackfillFrom = &s0XyN
+
+var StartCostAllocationTagBackfillResponse = &swwxk
+var StartCostAllocationTagBackfillResponse_BackfillRequest = &s4c8E
+
+var StartSavingsPlansPurchaseRecommendationGenerationRequest = &sAdg5
+
+var StartSavingsPlansPurchaseRecommendationGenerationResponse = &sYF2u
+var StartSavingsPlansPurchaseRecommendationGenerationResponse_RecommendationId = &sJmJF
+var StartSavingsPlansPurchaseRecommendationGenerationResponse_GenerationStartedTime = &sOUOu
+var StartSavingsPlansPurchaseRecommendationGenerationResponse_EstimatedCompletionTime = &sxZnH
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_ResourceTags = &scMf8
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_ResourceTagKeys = &sqzq9
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAnomalyMonitorRequest = &shBaC
+var UpdateAnomalyMonitorRequest_MonitorArn = &sg9Ip
+var UpdateAnomalyMonitorRequest_MonitorName = &saKlP
+
+var UpdateAnomalyMonitorResponse = &sgkk2
+var UpdateAnomalyMonitorResponse_MonitorArn = &sU0re
+
+var UpdateAnomalySubscriptionRequest = &s6aBP
+var UpdateAnomalySubscriptionRequest_SubscriptionArn = &shzFG
+var UpdateAnomalySubscriptionRequest_Threshold = &sVBi0
+var UpdateAnomalySubscriptionRequest_Frequency = &seCMZ
+var UpdateAnomalySubscriptionRequest_MonitorArnList = &sXIrn
+var UpdateAnomalySubscriptionRequest_Subscribers = &s5Av4
+var UpdateAnomalySubscriptionRequest_SubscriptionName = &svHF8
+var UpdateAnomalySubscriptionRequest_ThresholdExpression = &sSG7K
+
+var UpdateAnomalySubscriptionResponse = &sTzlv
+var UpdateAnomalySubscriptionResponse_SubscriptionArn = &sLDXM
+
+var UpdateCostAllocationTagsStatusRequest = &sUDbV
+var UpdateCostAllocationTagsStatusRequest_CostAllocationTagsStatus = &s6Q0F
+
+var UpdateCostAllocationTagsStatusResponse = &swNbw
+var UpdateCostAllocationTagsStatusResponse_Errors = &sGbyY
+
+var UpdateCostCategoryDefinitionRequest = &sxCfa
+var UpdateCostCategoryDefinitionRequest_CostCategoryArn = &so74I
+var UpdateCostCategoryDefinitionRequest_EffectiveStart = &sNRwl
+var UpdateCostCategoryDefinitionRequest_RuleVersion = &sJ6Ek
+var UpdateCostCategoryDefinitionRequest_Rules = &sOTlr
+var UpdateCostCategoryDefinitionRequest_DefaultValue = &sQHzz
+var UpdateCostCategoryDefinitionRequest_SplitChargeRules = &sH4QG
+
+var UpdateCostCategoryDefinitionResponse = &sgKXt
+var UpdateCostCategoryDefinitionResponse_CostCategoryArn = &sHtwS
+var UpdateCostCategoryDefinitionResponse_EffectiveStart = &sJonf
+
+var AWSInsightsIndexService = &smithy.ServiceSchema{Schema: &s8Vus, Version: "2017-10-25"}

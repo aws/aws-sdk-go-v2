@@ -88,7 +88,6 @@ func (c *Client) GetIdentityContext(ctx context.Context, params *GetIdentityCont
 	return out, nil
 }
 
-// ///////////////////////// /////////////////////////
 type GetIdentityContextInput struct {
 
 	// The ID for the Amazon Web Services account that the user whose identity context
@@ -151,7 +150,9 @@ func (v *GetIdentityContextInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SessionExpiresAt != nil {
 		s.WriteTime(schemas.GetIdentityContextRequest_SessionExpiresAt, *v.SessionExpiresAt)
 	}
-	serializeUserIdentifier(s, schemas.GetIdentityContextRequest_UserIdentifier, v.UserIdentifier)
+	if v.UserIdentifier != nil {
+		serializeUserIdentifier(s, schemas.GetIdentityContextRequest_UserIdentifier, v.UserIdentifier)
+	}
 }
 
 type GetIdentityContextOutput struct {

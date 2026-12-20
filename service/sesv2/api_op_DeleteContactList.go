@@ -10,6 +10,9 @@ import (
 )
 
 // Deletes a contact list and all of the contacts on that list.
+//
+// While a configuration set uses the contact list in its ContactListOptions , the
+// request fails.
 func (c *Client) DeleteContactList(ctx context.Context, params *DeleteContactListInput, optFns ...func(*Options)) (*DeleteContactListOutput, error) {
 	if params == nil {
 		params = &DeleteContactListInput{}

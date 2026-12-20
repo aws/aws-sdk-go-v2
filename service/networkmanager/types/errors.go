@@ -14,6 +14,8 @@ type AccessDeniedException struct {
 
 	ErrorCodeOverride *string
 
+	ReasonCode ErrorReasonCode
+
 	noSmithyDocumentSerde
 }
 
@@ -43,6 +45,9 @@ func (v *AccessDeniedException) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.AccessDeniedException_Message, *v.Message)
 	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.AccessDeniedException_ReasonCode, string(v.ReasonCode))
+	}
 }
 func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccessDeniedException, func(s *smithy.Schema) error {
@@ -50,6 +55,13 @@ func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AccessDeniedException_Message:
 			v.Message = new(string)
 			return d.ReadString(schemas.AccessDeniedException_Message, v.Message)
+		case schemas.AccessDeniedException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.AccessDeniedException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
+			return nil
 		}
 		return nil
 	})
@@ -152,7 +164,9 @@ func (v *CoreNetworkPolicyException) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CoreNetworkPolicyException) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCoreNetworkPolicyErrorList(s, schemas.CoreNetworkPolicyException_Errors, v.Errors)
+	if v.Errors != nil {
+		serializeCoreNetworkPolicyErrorList(s, schemas.CoreNetworkPolicyException_Errors, v.Errors)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.CoreNetworkPolicyException_Message, *v.Message)
 	}
@@ -165,6 +179,54 @@ func (v *CoreNetworkPolicyException) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.CoreNetworkPolicyException_Message:
 			v.Message = new(string)
 			return d.ReadString(schemas.CoreNetworkPolicyException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// You have the required permissions. You specified the DryRun parameter, so the
+// request didn't run.
+type DryRunOperation struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DryRunOperation) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DryRunOperation) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DryRunOperation) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DryRunOperation"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DryRunOperation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DryRunOperation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DryRunOperation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DryRunOperation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DryRunOperation_Message, *v.Message)
+	}
+}
+func (v *DryRunOperation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DryRunOperation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DryRunOperation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DryRunOperation_Message, v.Message)
 		}
 		return nil
 	})
@@ -261,7 +323,9 @@ func (v *ResourceNotFoundException) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourceNotFoundException) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExceptionContextMap(s, schemas.ResourceNotFoundException_Context, v.Context)
+	if v.Context != nil {
+		serializeExceptionContextMap(s, schemas.ResourceNotFoundException_Context, v.Context)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.ResourceNotFoundException_Message, *v.Message)
 	}
@@ -428,8 +492,9 @@ type ValidationException struct {
 
 	ErrorCodeOverride *string
 
-	Reason ValidationExceptionReason
-	Fields []ValidationExceptionField
+	Reason     ValidationExceptionReason
+	Fields     []ValidationExceptionField
+	ReasonCode ErrorReasonCode
 
 	noSmithyDocumentSerde
 }
@@ -457,12 +522,17 @@ func (v *ValidationException) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ValidationException) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeValidationExceptionFieldList(s, schemas.ValidationException_Fields, v.Fields)
+	if v.Fields != nil {
+		serializeValidationExceptionFieldList(s, schemas.ValidationException_Fields, v.Fields)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.ValidationException_Message, *v.Message)
 	}
 	if v.Reason != "" {
 		s.WriteString(schemas.ValidationException_Reason, string(v.Reason))
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.ValidationException_ReasonCode, string(v.ReasonCode))
 	}
 }
 func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
@@ -479,6 +549,13 @@ func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.Reason = ValidationExceptionReason(ev)
+			return nil
+		case schemas.ValidationException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ValidationException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
 			return nil
 		}
 		return nil

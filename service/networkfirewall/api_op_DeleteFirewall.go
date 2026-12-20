@@ -22,6 +22,10 @@ import (
 //
 // To delete a firewall, remove the delete protection if you need to using UpdateFirewallDeleteProtection, then
 // delete the firewall by calling DeleteFirewall.
+//
+// Deleting a proxy mode firewall detaches its NAT gateways. To also delete the
+// NAT gateways that Network Firewall created for the firewall, specify
+// DeleteAssociatedNatGateways .
 func (c *Client) DeleteFirewall(ctx context.Context, params *DeleteFirewallInput, optFns ...func(*Options)) (*DeleteFirewallOutput, error) {
 	if params == nil {
 		params = &DeleteFirewallInput{}
@@ -39,6 +43,20 @@ func (c *Client) DeleteFirewall(ctx context.Context, params *DeleteFirewallInput
 
 type DeleteFirewallInput struct {
 
+	// Specifies whether to delete the NAT gateways that Network Firewall created for
+	// a proxy mode firewall when you delete the firewall. You can choose from the
+	// following values:
+	//
+	//   - FALSE - Network Firewall detaches the NAT gateways from the firewall and
+	//   keeps them. This is the default.
+	//
+	//   - TRUE - Network Firewall also deletes the NAT gateways. The firewall status
+	//   stays DELETING until they're deleted. You need permission to call the Amazon
+	//   EC2 DeleteNatGateway action.
+	//
+	// You can't specify TRUE for a firewall that isn't a proxy mode firewall.
+	DeleteAssociatedNatGateways bool
+
 	// The Amazon Resource Name (ARN) of the firewall.
 	//
 	// You must specify the ARN or the name, and you can specify both.
@@ -50,6 +68,19 @@ type DeleteFirewallInput struct {
 	// You must specify the ARN or the name, and you can specify both.
 	FirewallName *string
 
+	// The type of firewall that the request targets. Network Firewall supports the
+	// following firewall types:
+	//
+	//   - IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services
+	//   Network Security Manager creates and manages for a VPC.
+	//
+	//   - FIREWALL - A standard Network Firewall firewall.
+	//
+	// If you specify the firewall ARN, the type must match the resource type in the
+	// ARN. If you specify only the firewall name, Network Firewall uses this value to
+	// identify the firewall. If you don't specify a type, the default is FIREWALL .
+	FirewallType types.FirewallType
+
 	noSmithyDocumentSerde
 }
 
@@ -60,11 +91,17 @@ func (v *DeleteFirewallInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeleteFirewallInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeleteAssociatedNatGateways != false {
+		s.WriteBool(schemas.DeleteFirewallRequest_DeleteAssociatedNatGateways, v.DeleteAssociatedNatGateways)
+	}
 	if v.FirewallArn != nil {
 		s.WriteString(schemas.DeleteFirewallRequest_FirewallArn, *v.FirewallArn)
 	}
 	if v.FirewallName != nil {
 		s.WriteString(schemas.DeleteFirewallRequest_FirewallName, *v.FirewallName)
+	}
+	if v.FirewallType != "" {
+		s.WriteString(schemas.DeleteFirewallRequest_FirewallType, string(v.FirewallType))
 	}
 }
 
@@ -146,6 +183,9 @@ func (c *Client) addOperationDeleteFirewallMiddlewares(stack *middleware.Stack, 
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

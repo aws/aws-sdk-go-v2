@@ -5,7 +5,9 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -15,10 +17,13 @@ import (
 // existing secondary subnet in the secondary network. After you create a secondary
 // subnet, you can't change its CIDR block.
 //
-// The allowed size for a secondary subnet CIDR block is between /28 netmask (16
-// IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the
-// first four IP addresses and the last IP address in each secondary subnet for
-// internal use.
+// For an IPv4 CIDR block, the allowed size is between /28 netmask and /12
+// netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64
+// netmask. Amazon Web Services reserves IP addresses in each secondary subnet for
+// internal use. In an rdma secondary subnet, Amazon Web Services reserves the
+// first four IP addresses and the last IP address. In a virtual-edge secondary
+// subnet, Amazon Web Services reserves the first five IP addresses and the last IP
+// address.
 func (c *Client) CreateSecondarySubnet(ctx context.Context, params *CreateSecondarySubnetInput, optFns ...func(*Options)) (*CreateSecondarySubnetOutput, error) {
 	if params == nil {
 		params = &CreateSecondarySubnetInput{}
@@ -36,25 +41,23 @@ func (c *Client) CreateSecondarySubnet(ctx context.Context, params *CreateSecond
 
 type CreateSecondarySubnetInput struct {
 
-	// The IPv4 CIDR block for the secondary subnet. The CIDR block size must be
-	// between /12 and /28.
-	//
-	// This member is required.
-	Ipv4CidrBlock *string
-
 	// The ID of the secondary network in which to create the secondary subnet.
 	//
 	// This member is required.
 	SecondaryNetworkId *string
 
-	// The Availability Zone for the secondary subnet. You cannot specify both
-	// AvailabilityZone and AvailabilityZoneId in the same request.
+	// The Availability Zone for the secondary subnet. You must specify either
+	// AvailabilityZone or AvailabilityZoneId , but not both. For a secondary subnet in
+	// a virtual-edge secondary network, specify the Availability Zone that you
+	// specified when you created the secondary network.
 	AvailabilityZone *string
 
-	// The ID of the Availability Zone for the secondary subnet. This option is
-	// preferred over AvailabilityZone as it provides a consistent identifier across
-	// Amazon Web Services accounts. You cannot specify both AvailabilityZone and
-	// AvailabilityZoneId in the same request.
+	// The ID of the Availability Zone for the secondary subnet. You must specify
+	// either AvailabilityZone or AvailabilityZoneId , but not both. For a secondary
+	// subnet in a virtual-edge secondary network, specify the Availability Zone that
+	// you specified when you created the secondary network. This option is preferred
+	// over AvailabilityZone because it provides a consistent identifier across Amazon
+	// Web Services accounts.
 	AvailabilityZoneId *string
 
 	// Unique, case-sensitive identifier that you provide to ensure the idempotency of
@@ -69,10 +72,51 @@ type CreateSecondarySubnetInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
+	// The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR
+	// block is between /28 netmask and /12 netmask.
+	Ipv4CidrBlock *string
+
+	// The IPv6 CIDR block for the secondary subnet. The CIDR block size must be
+	// between /44 and /64. Supported only for virtual-edge secondary networks.
+	Ipv6CidrBlock *string
+
 	// The tags to assign to the secondary subnet.
 	TagSpecifications []types.TagSpecification
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateSecondarySubnetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSecondarySubnetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSecondarySubnetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateSecondarySubnetRequest_DryRun, *v.DryRun)
+	}
+	if v.Ipv4CidrBlock != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_Ipv4CidrBlock, *v.Ipv4CidrBlock)
+	}
+	if v.Ipv6CidrBlock != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_Ipv6CidrBlock, *v.Ipv6CidrBlock)
+	}
+	if v.SecondaryNetworkId != nil {
+		s.WriteString(schemas.CreateSecondarySubnetRequest_SecondaryNetworkId, *v.SecondaryNetworkId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateSecondarySubnetRequest_TagSpecifications, v.TagSpecifications)
+	}
 }
 
 type CreateSecondarySubnetOutput struct {
@@ -90,13 +134,40 @@ type CreateSecondarySubnetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateSecondarySubnetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateSecondarySubnetResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateSecondarySubnetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateSecondarySubnetResult_ClientToken, *v.ClientToken)
+	}
+	if v.SecondarySubnet != nil {
+		s.WriteStruct(schemas.CreateSecondarySubnetResult_SecondarySubnet)
+		v.SecondarySubnet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateSecondarySubnetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateSecondarySubnetResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateSecondarySubnetResult_ClientToken:
+			v.ClientToken = new(string)
+			return d.ReadString(schemas.CreateSecondarySubnetResult_ClientToken, v.ClientToken)
+		case schemas.CreateSecondarySubnetResult_SecondarySubnet:
+			v.SecondarySubnet = &types.SecondarySubnet{}
+			return v.SecondarySubnet.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateSecondarySubnetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateSecondarySubnet{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSecondarySubnet, schemas.CreateSecondarySubnetRequest, schemas.CreateSecondarySubnetResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateSecondarySubnet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateSecondarySubnet, schemas.CreateSecondarySubnetRequest, schemas.CreateSecondarySubnetResult), output: &CreateSecondarySubnetOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

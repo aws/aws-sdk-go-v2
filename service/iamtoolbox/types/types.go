@@ -4,6 +4,7 @@ package types
 
 import (
 	"github.com/aws/aws-sdk-go-v2/service/iamtoolbox/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/iamtoolbox/internal/document"
 	"github.com/aws/aws-sdk-go-v2/service/iamtoolbox/schemas"
 	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
@@ -49,6 +50,126 @@ func (v *AttachedTo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Represents one authorization requirement considered during an evaluation and
+// its result.
+type Check struct {
+
+	// The type of requirement that the check evaluates. Valid values:
+	//
+	//   - SERVICE_CONTROL_POLICY - The service control policies (SCPs) attached to one
+	//   organization target, such as a root, organizational unit, or account, that apply
+	//   to the principal.
+	//
+	//   - RESOURCE_CONTROL_POLICY - The resource control policies (RCPs) attached to
+	//   one organization target that apply to the resource.
+	//
+	//   - VPC_ENDPOINT - The VPC endpoint policy for the endpoint through which the
+	//   request passes.
+	//
+	//   - RESOURCE - The resource owner's resource-based policies, when the owner must
+	//   allow the request separately, such as a cross-account request or a request to an
+	//   AWS KMS key.
+	//
+	//   - PRINCIPAL - The principal's identity-based policies attached to the IAM user
+	//   or role.
+	//
+	//   - PERMISSIONS_BOUNDARY - The permissions boundary on the IAM user or role.
+	//
+	//   - SESSION - The role session that made the request, decided by its session
+	//   policies.
+	//
+	// This member is required.
+	CheckType CheckType
+
+	// The result of evaluating this requirement. Valid values:
+	//
+	//   - ALLOW - A statement that applies to this check allows the request.
+	//
+	//   - EXPLICIT_DENY - A deny statement that applies to this check matches.
+	//
+	//   - IMPLICIT_DENY - The check required an allow and nothing that applies to it
+	//   allows the request.
+	//
+	//   - NO_IMPACT - No statement in this check matched, and no allow was needed
+	//   because another path allowed the request.
+	//
+	// This member is required.
+	EvaluatedEffect CheckEffect
+
+	// The policies with statements that matched for this check. For
+	// GetRequestAuthorizationDetails , each URI corresponds to an entry in the
+	// top-level policies list. For TestRequestAuthorizationPolicies , each URI
+	// identifies a replacement or captured policy used for the test. The check's
+	// result accounts for every evaluated policy, but this list includes only policies
+	// with matching statements. It can be empty even when the result is ALLOW .
+	MatchedPolicies []MatchedPolicy
+
+	// The policy types used to satisfy this check, plus the type of every policy with
+	// a statement that matched in it. matchedPolicies lists matching policies in the
+	// top-level policies list.
+	RelevantPolicyTypes []PolicyType
+
+	// The ARN that distinguishes this check from other checks of the same type. This
+	// value is absent when the check type alone identifies the check. For SCP and RCP
+	// checks, this is the AWS Organizations ARN of the root, organizational unit, or
+	// account that the evaluated policies are attached to.
+	TargetArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Check) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Check)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Check) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CheckType != "" {
+		s.WriteString(schemas.Check_checkType, string(v.CheckType))
+	}
+	if v.EvaluatedEffect != "" {
+		s.WriteString(schemas.Check_evaluatedEffect, string(v.EvaluatedEffect))
+	}
+	if v.MatchedPolicies != nil {
+		serializeMatchedPolicyList(s, schemas.Check_matchedPolicies, v.MatchedPolicies)
+	}
+	if v.RelevantPolicyTypes != nil {
+		serializePolicyTypeList(s, schemas.Check_relevantPolicyTypes, v.RelevantPolicyTypes)
+	}
+	if v.TargetArn != nil {
+		s.WriteString(schemas.Check_targetArn, *v.TargetArn)
+	}
+}
+func (v *Check) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Check, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Check_checkType:
+			var ev string
+			if err := d.ReadString(schemas.Check_checkType, &ev); err != nil {
+				return err
+			}
+			v.CheckType = CheckType(ev)
+			return nil
+		case schemas.Check_evaluatedEffect:
+			var ev string
+			if err := d.ReadString(schemas.Check_evaluatedEffect, &ev); err != nil {
+				return err
+			}
+			v.EvaluatedEffect = CheckEffect(ev)
+			return nil
+		case schemas.Check_matchedPolicies:
+			return deserializeMatchedPolicyList(d, schemas.Check_matchedPolicies, &v.MatchedPolicies)
+		case schemas.Check_relevantPolicyTypes:
+			return deserializePolicyTypeList(d, schemas.Check_relevantPolicyTypes, &v.RelevantPolicyTypes)
+		case schemas.Check_targetArn:
+			v.TargetArn = new(string)
+			return d.ReadString(schemas.Check_targetArn, v.TargetArn)
+		}
+		return nil
+	})
+}
+
 // Represents an individual evaluation for a single action and resource pair. This
 // includes the context, the resulting effect, and any policies that matched.
 type Evaluation struct {
@@ -65,6 +186,28 @@ type Evaluation struct {
 	// This member is required.
 	Resource *string
 
+	// checks contains the authorization checks that explain an evaluation result.
+	// Each check is one authorization requirement and reports its result and policies
+	// from the top-level policies list with matching statements. The output lists RCP
+	// checks from the organization root to the account, then SCP checks from the
+	// organization root to the account. It then lists VPC endpoint, resource,
+	// principal, permissions boundary, and session checks. When checks is present, an
+	// EXPLICIT_DENY evaluation includes an EXPLICIT_DENY check. When checks is
+	// present for an IMPLICIT_DENY evaluation, it includes an IMPLICIT_DENY check and
+	// no EXPLICIT_DENY check. For more information about how IAM evaluates policies,
+	// see [Policy evaluation logic].
+	//
+	// PRINCIPAL , PERMISSIONS_BOUNDARY , and SESSION checks appear when they apply to
+	// the principal that made the request, even if none of their policies matched. A
+	// missing allow produces IMPLICIT_DENY , or NO_IMPACT when another path already
+	// allowed the request.
+	//
+	// Returned when the caller is in the request principal's account or organization.
+	// The absence of checks does not mean no authorization checks applied.
+	//
+	// [Policy evaluation logic]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html
+	Checks []Check
+
 	// The context keys and values specific to this evaluation. These are applied on
 	// top of the request context.
 	Context map[string]document.Interface
@@ -75,11 +218,15 @@ type Evaluation struct {
 	//
 	//   - EXPLICIT_DENY - The action was explicitly denied by a policy.
 	//
-	//   - IMPLICIT_DENY - The action was denied because no policy allowed it.
+	//   - IMPLICIT_DENY - The action was denied because at least one required
+	//   authorization check had no matching allow statement.
 	EvaluatedEffect EvaluatedEffect
 
-	// The policies that matched during evaluation of this action and resource. An
-	// implicit denial produces no matched policies.
+	// matchedPolicies is deprecated. Use checks instead. This value contains the
+	// policies that matched during evaluation of this action and resource.
+	//
+	// Deprecated: Use checks, which group matched policies by the requirement they
+	// apply to.
 	MatchedPolicies []MatchedPolicy
 
 	noSmithyDocumentSerde
@@ -95,11 +242,18 @@ func (v *Evaluation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Action != nil {
 		s.WriteString(schemas.Evaluation_action, *v.Action)
 	}
-	serializeAuthorizationContext(s, schemas.Evaluation_context, v.Context)
+	if v.Checks != nil {
+		serializeCheckList(s, schemas.Evaluation_checks, v.Checks)
+	}
+	if v.Context != nil {
+		serializeAuthorizationContext(s, schemas.Evaluation_context, v.Context)
+	}
 	if v.EvaluatedEffect != "" {
 		s.WriteString(schemas.Evaluation_evaluatedEffect, string(v.EvaluatedEffect))
 	}
-	serializeMatchedPolicyList(s, schemas.Evaluation_matchedPolicies, v.MatchedPolicies)
+	if v.MatchedPolicies != nil {
+		serializeMatchedPolicyList(s, schemas.Evaluation_matchedPolicies, v.MatchedPolicies)
+	}
 	if v.Resource != nil {
 		s.WriteString(schemas.Evaluation_resource, *v.Resource)
 	}
@@ -110,6 +264,8 @@ func (v *Evaluation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Evaluation_action:
 			v.Action = new(string)
 			return d.ReadString(schemas.Evaluation_action, v.Action)
+		case schemas.Evaluation_checks:
+			return deserializeCheckList(d, schemas.Evaluation_checks, &v.Checks)
 		case schemas.Evaluation_context:
 			return deserializeAuthorizationContext(d, schemas.Evaluation_context, &v.Context)
 		case schemas.Evaluation_evaluatedEffect:
@@ -129,16 +285,20 @@ func (v *Evaluation) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// A policy that matched during evaluation, referenced by URI. The URI corresponds
-// to a policy in the top-level policies list.
+// A policy that matched during evaluation, referenced by URI. In a
+// GetRequestAuthorizationDetails response, the URI corresponds to a policy in the
+// top-level policies list. In a TestRequestAuthorizationPolicies response, the
+// URI identifies a replacement or captured policy used for the test.
 type MatchedPolicy struct {
 
-	// The URI of the policy. This cross-references an entry in the top-level policies
-	// list. The value depends on the policy type:
+	// The URI of the policy. In a GetRequestAuthorizationDetails response, this
+	// cross-references an entry in the top-level policies list. In a
+	// TestRequestAuthorizationPolicies response, it identifies a replacement or
+	// captured policy used for the test. The value depends on the policy type:
 	//
 	//   - For managed policies, this is the policy ARN.
 	//
-	//   - For inline policies, this is an opaque identifier.
+	//   - For inline policies, this is an identifier generated by AWS.
 	//
 	// This member is required.
 	Uri *string
@@ -156,7 +316,9 @@ func (v *MatchedPolicy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MatchedPolicy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMatchedStatementList(s, schemas.MatchedPolicy_matchedStatements, v.MatchedStatements)
+	if v.MatchedStatements != nil {
+		serializeMatchedStatementList(s, schemas.MatchedPolicy_matchedStatements, v.MatchedStatements)
+	}
 	if v.Uri != nil {
 		s.WriteString(schemas.MatchedPolicy_uri, *v.Uri)
 	}
@@ -224,8 +386,8 @@ func (v *MatchedStatement) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // Contains details about a policy evaluated during authorization. Details include
-// the policy type, whether it is inline or managed, a URI that identifies it, and
-// the entities it is attached to.
+// the policy type, whether it is inline or managed, a URI that identifies it, the
+// entities it is attached to, and its source, if present.
 type PolicyInfo struct {
 
 	// The entities that the policy is attached to. For identity, session, and
@@ -238,6 +400,21 @@ type PolicyInfo struct {
 	// ).
 	Inline *bool
 
+	// What the policy was built from, such as a KMS key policy or grant. Absent for
+	// other policies.
+	//
+	// The type and typeName keys are always present. type identifies the
+	// policy-source kind. typeName is its readable name. Compare type , not typeName .
+	//
+	// A policy source can include additional keys that depend on its type. For
+	// example, a KMS grant includes a grantId key that identifies the grant. A grant
+	// has no ARN. Use the grant ID with the KMS key ARN in attachedTo to find the
+	// grant with the AWS KMS ListGrants operation.
+	//
+	// New types and keys can be added, so clients should ignore types and keys they
+	// don't recognize.
+	PolicySource map[string]string
+
 	// The type of policy. Valid values:
 	//
 	//   - IDENTITY_BASED_POLICY - An identity-based policy attached to an IAM user,
@@ -245,7 +422,9 @@ type PolicyInfo struct {
 	//
 	//   - PERMISSIONS_BOUNDARY - A permissions boundary for an IAM entity.
 	//
-	//   - RESOURCE_BASED_POLICY - A resource-based policy attached to a resource.
+	//   - RESOURCE_BASED_POLICY - A resource-based policy attached to a resource. An
+	//   AWS service can evaluate and report a policy kind it defines, such as a KMS
+	//   grant, as RESOURCE_BASED_POLICY . policySource identifies the kind.
 	//
 	//   - RESOURCE_CONTROL_POLICY - A resource control policy (RCP) in AWS
 	//   Organizations.
@@ -259,12 +438,16 @@ type PolicyInfo struct {
 	Type PolicyType
 
 	// A URI that identifies the policy. Use this URI to cross-reference the policy
-	// with the matching policies in each evaluation. The value depends on the policy
-	// type:
+	// with the matching policies in each evaluation. To retrieve the policy document,
+	// pass this URI as the policyUri parameter of GetRequestAuthorizationPolicy ,
+	// together with the same authorization ID. To test a replacement policy, use this
+	// URI in a policyOverrides entry for TestRequestAuthorizationPolicies . The value
+	// depends on the policy type:
 	//
 	//   - For managed policies, this is the policy ARN.
 	//
-	//   - For inline policies, which have no ARN, this is an opaque identifier.
+	//   - For inline policies, which have no ARN, this is an identifier generated by
+	//   AWS.
 	Uri *string
 
 	noSmithyDocumentSerde
@@ -277,9 +460,14 @@ func (v *PolicyInfo) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PolicyInfo) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttachedToList(s, schemas.PolicyInfo_attachedTo, v.AttachedTo)
+	if v.AttachedTo != nil {
+		serializeAttachedToList(s, schemas.PolicyInfo_attachedTo, v.AttachedTo)
+	}
 	if v.Inline != nil {
 		s.WriteBool(schemas.PolicyInfo_inline, *v.Inline)
+	}
+	if v.PolicySource != nil {
+		serializePolicySource(s, schemas.PolicyInfo_policySource, v.PolicySource)
 	}
 	if v.Type != "" {
 		s.WriteString(schemas.PolicyInfo_type, string(v.Type))
@@ -296,6 +484,8 @@ func (v *PolicyInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PolicyInfo_inline:
 			v.Inline = new(bool)
 			return d.ReadBool(schemas.PolicyInfo_inline, v.Inline)
+		case schemas.PolicyInfo_policySource:
+			return deserializePolicySource(d, schemas.PolicyInfo_policySource, &v.PolicySource)
 		case schemas.PolicyInfo_type:
 			var ev string
 			if err := d.ReadString(schemas.PolicyInfo_type, &ev); err != nil {
@@ -306,6 +496,62 @@ func (v *PolicyInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PolicyInfo_uri:
 			v.Uri = new(string)
 			return d.ReadString(schemas.PolicyInfo_uri, v.Uri)
+		}
+		return nil
+	})
+}
+
+// Specifies a policy to replace during the test, including its URI and
+// replacement document.
+type PolicyOverride struct {
+
+	// The complete replacement policy document as a JSON object. Use the same format
+	// returned by GetRequestAuthorizationPolicy . The only supported top-level
+	// elements are Version and Statement .
+	//
+	// This member is required.
+	PolicyDocument document.Interface
+
+	// The URI that identifies the policy to replace. Use the uri value from the
+	// policies list returned by GetRequestAuthorizationDetails for the same
+	// authorization ID. For a managed policy, the URI is the policy ARN. For an inline
+	// policy, the URI is an identifier generated by AWS.
+	//
+	// This member is required.
+	PolicyUri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PolicyDocument != nil {
+		s.WriteDocument(schemas.PolicyOverride_policyDocument, &smithydocument.Opaque{Value: v.PolicyDocument})
+	}
+	if v.PolicyUri != nil {
+		s.WriteString(schemas.PolicyOverride_policyUri, *v.PolicyUri)
+	}
+}
+func (v *PolicyOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyOverride_policyDocument:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.PolicyOverride_policyDocument, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.PolicyDocument = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		case schemas.PolicyOverride_policyUri:
+			v.PolicyUri = new(string)
+			return d.ReadString(schemas.PolicyOverride_policyUri, v.PolicyUri)
 		}
 		return nil
 	})

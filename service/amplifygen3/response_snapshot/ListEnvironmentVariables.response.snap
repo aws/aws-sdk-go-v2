@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"EnvironmentVariables":[{"Comment":"__Comment__","Key":"__Key__","Scope":"BUILD","SourceIntegrationArn":"__SourceIntegrationArn__","Type":"PLAINTEXT","Value":"__Value__"},{"Comment":"__Comment__","Key":"__Key__","Scope":"BUILD","SourceIntegrationArn":"__SourceIntegrationArn__","Type":"PLAINTEXT","Value":"__Value__"}],"NextToken":"__NextToken__"}

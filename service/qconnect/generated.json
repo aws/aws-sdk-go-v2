@@ -78,6 +78,8 @@
         "api_op_NotifyRecommendationsReceived.go",
         "api_op_PutFeedback.go",
         "api_op_QueryAssistant.go",
+        "api_op_RegisterAssistantReplicaKey.go",
+        "api_op_RegisterKnowledgeBaseReplicaKey.go",
         "api_op_RemoveAssistantAIAgent.go",
         "api_op_RemoveKnowledgeBaseTemplateUri.go",
         "api_op_RenderMessageTemplate.go",
@@ -130,7 +132,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/qconnect",
     "unstable": false
 }

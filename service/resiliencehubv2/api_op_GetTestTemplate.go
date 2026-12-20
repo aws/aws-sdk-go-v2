@@ -34,6 +34,10 @@ type GetTestTemplateInput struct {
 	// This member is required.
 	TestTemplateArn *string
 
+	// The version of the test template to retrieve. If you don't specify a version,
+	// the operation returns the latest version.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -46,6 +50,9 @@ func (v *GetTestTemplateInput) Serialize(s smithy.ShapeSerializer) {
 func (v *GetTestTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.GetTestTemplateRequest_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.GetTestTemplateRequest_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 

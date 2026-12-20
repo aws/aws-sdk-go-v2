@@ -29,6 +29,15 @@
         ]
     },
     "shapes": {
+        "com.amazonaws.athena#AcceptRangesString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
         "com.amazonaws.athena#AclConfiguration": {
             "type": "structure",
             "members": {
@@ -96,6 +105,9 @@
                     "target": "com.amazonaws.athena#CreatePresignedNotebookUrl"
                 },
                 {
+                    "target": "com.amazonaws.athena#CreateSystemTableConfiguration"
+                },
+                {
                     "target": "com.amazonaws.athena#CreateWorkGroup"
                 },
                 {
@@ -112,6 +124,9 @@
                 },
                 {
                     "target": "com.amazonaws.athena#DeletePreparedStatement"
+                },
+                {
+                    "target": "com.amazonaws.athena#DeleteSystemTableConfiguration"
                 },
                 {
                     "target": "com.amazonaws.athena#DeleteWorkGroup"
@@ -156,6 +171,9 @@
                     "target": "com.amazonaws.athena#GetQueryResults"
                 },
                 {
+                    "target": "com.amazonaws.athena#GetQueryResultStream"
+                },
+                {
                     "target": "com.amazonaws.athena#GetQueryRuntimeStatistics"
                 },
                 {
@@ -169,6 +187,9 @@
                 },
                 {
                     "target": "com.amazonaws.athena#GetSessionStatus"
+                },
+                {
+                    "target": "com.amazonaws.athena#GetSystemTableConfiguration"
                 },
                 {
                     "target": "com.amazonaws.athena#GetTableMetadata"
@@ -217,6 +238,9 @@
                 },
                 {
                     "target": "com.amazonaws.athena#ListSessions"
+                },
+                {
+                    "target": "com.amazonaws.athena#ListSystemTableStatuses"
                 },
                 {
                     "target": "com.amazonaws.athena#ListTableMetadata"
@@ -273,6 +297,9 @@
                     "target": "com.amazonaws.athena#UpdatePreparedStatement"
                 },
                 {
+                    "target": "com.amazonaws.athena#UpdateSystemTableConfiguration"
+                },
+                {
                     "target": "com.amazonaws.athena#UpdateWorkGroup"
                 }
             ],
@@ -287,7 +314,7 @@
                 "aws.auth#sigv4": {
                     "name": "athena"
                 },
-                "aws.protocols#awsJson1_1": {},
+                "aws.protocols#restJson1": {},
                 "smithy.api#documentation": "<p>Amazon Athena is an interactive query service that lets you use standard SQL\n            to analyze data directly in Amazon S3. You can point Athena at your\n            data in Amazon S3 and run ad-hoc queries and get results in seconds. Athena is serverless, so there is no infrastructure to set up or manage. You pay\n            only for the queries you run. Athena scales automatically—executing queries\n            in parallel—so results are fast, even with large datasets and complex queries. For more\n            information, see <a href=\"http://docs.aws.amazon.com/athena/latest/ug/what-is.html\">What is Amazon Athena</a> in the <i>Amazon Athena User\n                Guide</i>.</p>\n         <p>If you connect to Athena using the JDBC driver, use version 1.1.0 of the\n            driver or later with the Amazon Athena API. Earlier version drivers do not\n            support the API. For more information and to download the driver, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/connect-with-jdbc.html\">Accessing\n                    Amazon Athena with JDBC</a>.</p>",
                 "smithy.api#title": "Amazon Athena",
                 "smithy.rules#endpointBdd": {
@@ -1476,7 +1503,8 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 2048
-                }
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.athena#AuthenticationType": {
@@ -1517,7 +1545,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the details of a single named query or a list of up to 50 queries, which you\n            provide as an array of query ID strings. Requires you to have access to the workgroup in\n            which the queries were saved. Use <a>ListNamedQueriesInput</a> to get the\n            list of named query IDs in the specified workgroup. If information could not be\n            retrieved for a submitted query ID, information about the query ID submitted is listed\n            under <a>UnprocessedNamedQueryId</a>. Named queries differ from executed\n            queries. Use <a>BatchGetQueryExecutionInput</a> to get details about each\n            unique query execution, and <a>ListQueryExecutionsInput</a> to get a list of\n            query execution IDs.</p>"
+                "smithy.api#documentation": "<p>Returns the details of a single named query or a list of up to 50 queries, which you\n            provide as an array of query ID strings. Requires you to have access to the workgroup in\n            which the queries were saved. Use <a>ListNamedQueriesInput</a> to get the\n            list of named query IDs in the specified workgroup. If information could not be\n            retrieved for a submitted query ID, information about the query ID submitted is listed\n            under <a>UnprocessedNamedQueryId</a>. Named queries differ from executed\n            queries. Use <a>BatchGetQueryExecutionInput</a> to get details about each\n            unique query execution, and <a>ListQueryExecutionsInput</a> to get a list of\n            query execution IDs.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/batch-get-named-queries",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#BatchGetNamedQueryInput": {
@@ -1573,7 +1606,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the details of a single prepared statement or a list of up to 256 prepared\n            statements for the array of prepared statement names that you provide. Requires you to\n            have access to the workgroup to which the prepared statements belong. If a prepared\n            statement cannot be retrieved for the name specified, the statement is listed in\n                <code>UnprocessedPreparedStatementNames</code>.</p>"
+                "smithy.api#documentation": "<p>Returns the details of a single prepared statement or a list of up to 256 prepared\n            statements for the array of prepared statement names that you provide. Requires you to\n            have access to the workgroup to which the prepared statements belong. If a prepared\n            statement cannot be retrieved for the name specified, the statement is listed in\n                <code>UnprocessedPreparedStatementNames</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/batch-get-prepared-statements",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#BatchGetPreparedStatementInput": {
@@ -1590,6 +1628,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the workgroup to which the prepared statements belong.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -1635,7 +1674,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the details of a single query execution or a list of up to 50 query\n            executions, which you provide as an array of query execution ID strings. Requires you to\n            have access to the workgroup in which the queries ran. To get a list of query execution\n            IDs, use <a>ListQueryExecutionsInput$WorkGroup</a>. Query executions differ\n            from named (saved) queries. Use <a>BatchGetNamedQueryInput</a> to get details\n            about named queries.</p>"
+                "smithy.api#documentation": "<p>Returns the details of a single query execution or a list of up to 50 query\n            executions, which you provide as an array of query execution ID strings. Requires you to\n            have access to the workgroup in which the queries ran. To get a list of query execution\n            IDs, use <a>ListQueryExecutionsInput$WorkGroup</a>. Query executions differ\n            from named (saved) queries. Use <a>BatchGetNamedQueryInput</a> to get details\n            about named queries.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/batch-get-query-executions",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#BatchGetQueryExecutionInput": {
@@ -1917,6 +1961,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Cancels the capacity reservation with the specified name. Cancelled reservations\n            remain in your account and will be deleted 45 days after cancellation. During the 45\n            days, you cannot re-purpose or reuse a reservation that has been cancelled, but you can\n            refer to its tags and view it for historical reference. </p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/capacity-reservations/{Name}/cancel",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -1927,6 +1976,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation to cancel.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -2207,7 +2257,7 @@
                 "LogGroup": {
                     "target": "com.amazonaws.athena#LogGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the log group in Amazon CloudWatch Logs where you want to publish \n            your logs.</p>"
+                        "smithy.api#documentation": "<p>The name of the log group in Amazon CloudWatch Logs where you want to publish\n            your logs.</p>"
                     }
                 },
                 "LogStreamNamePrefix": {
@@ -2381,6 +2431,147 @@
                 "smithy.api#pattern": "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$"
             }
         },
+        "com.amazonaws.athena#CompatibilityConfidence": {
+            "type": "enum",
+            "members": {
+                "NO_TRANSLATION_NEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NO_TRANSLATION_NEEDED"
+                    }
+                },
+                "TRANSLATED_TO_TARGET_DIALECT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TRANSLATED_TO_TARGET_DIALECT"
+                    }
+                },
+                "TRANSLATION_NEEDS_HUMAN_REVIEW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TRANSLATION_NEEDS_HUMAN_REVIEW"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.athena#CompatibilityContext": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "com.amazonaws.athena#CompatibilityId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the translation.</p>"
+                    }
+                },
+                "SourceQueryExecutionId": {
+                    "target": "com.amazonaws.athena#QueryExecutionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the original query execution that was translated.</p>"
+                    }
+                },
+                "SourceWorkGroup": {
+                    "target": "com.amazonaws.athena#WorkGroupName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the workgroup that ran the original query.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Identifies the original query that a DuckDB query was\n                translated from as part of a compatibility validation.</p>"
+            }
+        },
+        "com.amazonaws.athena#CompatibilityId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 38,
+                    "max": 38
+                },
+                "smithy.api#pattern": "^\\S+$"
+            }
+        },
+        "com.amazonaws.athena#CompatibilityResult": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "com.amazonaws.athena#CompatibilityId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the translation.</p>"
+                    }
+                },
+                "TargetQuery": {
+                    "target": "com.amazonaws.athena#QueryString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The translated query string for DuckDB.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.athena#CompatibilityStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the translation, and of the validation if one was run. Valid values are\n                <code>SUCCEEDED</code> and <code>FAILED</code>.</p>"
+                    }
+                },
+                "Confidence": {
+                    "target": "com.amazonaws.athena#CompatibilityConfidence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The confidence that the translated query is equivalent to the original query. Valid\n                values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>,\n                and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>"
+                    }
+                },
+                "SourceQueryExecutionId": {
+                    "target": "com.amazonaws.athena#QueryExecutionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of a previous query execution whose translation result was reused for this\n                query, if any.</p>"
+                    }
+                },
+                "TargetQueryExecutionId": {
+                    "target": "com.amazonaws.athena#QueryExecutionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the query execution that ran the translated query on DuckDB for\n                validation.</p>"
+                    }
+                },
+                "TargetQueryExecutionAttempts": {
+                    "target": "com.amazonaws.athena#TargetQueryAttemptsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IDs of all query executions that were attempted to validate the translated query on\n                    DuckDB. Present only when the translated query was\n                validated.</p>"
+                    }
+                },
+                "ResultSummary": {
+                    "target": "com.amazonaws.athena#CompatibilitySummaryString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A JSON-formatted summary of the validation, including execution and data validation\n                checks, the checks that passed and failed, and the execution times of the original and\n                translated queries.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of translating a query to DuckDB, and of\n                validating the translated query, if performed.</p>"
+            }
+        },
+        "com.amazonaws.athena#CompatibilityStatus": {
+            "type": "enum",
+            "members": {
+                "SUCCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUCCEEDED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.athena#CompatibilitySummaryString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 8192
+                }
+            }
+        },
         "com.amazonaws.athena#ConnectionType": {
             "type": "enum",
             "members": {
@@ -2506,6 +2697,24 @@
                 }
             }
         },
+        "com.amazonaws.athena#ContentRangeString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.athena#ContentTypeString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
         "com.amazonaws.athena#CoordinatorDpuSize": {
             "type": "integer",
             "traits": {
@@ -2533,6 +2742,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Creates a capacity reservation with the specified name and number of requested data\n            processing units.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/capacity-reservations",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -2588,7 +2802,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates (registers) a data catalog with the specified name and properties. Catalogs\n            created are visible to all users of the same Amazon Web Services account.</p>\n         <p>For a <code>FEDERATED</code> catalog, this API operation creates the following\n            resources.</p>\n         <ul>\n            <li>\n               <p>CFN Stack Name with a maximum length of 128 characters and prefix\n                        <code>athenafederatedcatalog-CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.</p>\n            </li>\n            <li>\n               <p>Lambda Function Name with a maximum length of 64 characters and prefix\n                        <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.</p>\n            </li>\n            <li>\n               <p>Glue Connection Name with a maximum length of 255 characters and a prefix\n                        <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.  </p>\n            </li>\n         </ul>"
+                "smithy.api#documentation": "<p>Creates (registers) a data catalog with the specified name and properties. Catalogs\n            created are visible to all users of the same Amazon Web Services account.</p>\n         <p>For a <code>FEDERATED</code> catalog, this API operation creates the following\n            resources.</p>\n         <ul>\n            <li>\n               <p>CFN Stack Name with a maximum length of 128 characters and prefix\n                        <code>athenafederatedcatalog-CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.</p>\n            </li>\n            <li>\n               <p>Lambda Function Name with a maximum length of 64 characters and prefix\n                        <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.</p>\n            </li>\n            <li>\n               <p>Glue Connection Name with a maximum length of 255 characters and a prefix\n                        <code>athenafederatedcatalog_CATALOG_NAME_SANITIZED</code> with length 23\n                    characters.  </p>\n            </li>\n         </ul>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/data-catalogs",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#CreateDataCatalogInput": {
@@ -2660,6 +2879,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Creates a named query in the specified workgroup. Requires that you have access to the\n            workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/named-queries",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -2745,7 +2969,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates an empty <code>ipynb</code> file in the specified Apache Spark enabled\n            workgroup. Throws an error if a file in the workgroup with the same name already\n            exists.</p>"
+                "smithy.api#documentation": "<p>Creates an empty <code>ipynb</code> file in the specified Apache Spark enabled\n            workgroup. Throws an error if a file in the workgroup with the same name already\n            exists.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/notebooks",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#CreateNotebookInput": {
@@ -2755,6 +2984,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the Spark enabled workgroup in which the notebook will be created.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -2807,7 +3037,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a prepared statement for use with SQL queries in Athena.</p>"
+                "smithy.api#documentation": "<p>Creates a prepared statement for use with SQL queries in Athena.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/prepared-statements",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#CreatePreparedStatementInput": {
@@ -2824,6 +3059,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the workgroup to which the prepared statement belongs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -2872,7 +3108,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets an authentication token and the URL at which the notebook can be accessed. During\n            programmatic access, <code>CreatePresignedNotebookUrl</code> must be called every 10\n            minutes to refresh the authentication token. For information about granting programmatic\n            access, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/setting-up.html#setting-up-grant-programmatic-access\">Grant\n                programmatic access</a>.</p>"
+                "smithy.api#documentation": "<p>Gets an authentication token and the URL at which the notebook can be accessed. During\n            programmatic access, <code>CreatePresignedNotebookUrl</code> must be called every 10\n            minutes to refresh the authentication token. For information about granting programmatic\n            access, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/setting-up.html#setting-up-grant-programmatic-access\">Grant\n                programmatic access</a>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sessions/{SessionId}/presigned-notebook-url",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#CreatePresignedNotebookUrlRequest": {
@@ -2882,6 +3123,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -2919,6 +3161,100 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.athena#CreateSystemTableConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#CreateSystemTableConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#CreateSystemTableConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Enables system tables for the current account. System tables are enabled or disabled for\n            the entire account: creating this configuration enables them. If a configuration\n            already exists, use <a>UpdateSystemTableConfiguration</a> to update it.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/system-tables/configurations",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.athena#CreateSystemTableConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "ClientRequestToken": {
+                    "target": "com.amazonaws.athena#IdempotencyToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique case-sensitive string used to ensure the request to create the system table\n            configuration is idempotent (executes only once). If another\n            <code>CreateSystemTableConfiguration</code> request is received with the same client\n            token but different parameters, the request fails with an\n            <code>InvalidRequestException</code>.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration to create. The only accepted value is <code>ALL</code>,\n            the reserved keyword that enables all system tables for the account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.athena#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use\n            for encrypting the system table data.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.athena#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to add to the system table configuration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#CreateSystemTableConfigurationOutput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration that was created. Always <code>ALL</code>.</p>"
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.athena#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used\n            for encrypting the system table data.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was created.</p>"
+                    }
+                },
+                "LastModifiedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was last modified.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.athena#CreateWorkGroup": {
             "type": "operation",
             "input": {
@@ -2936,7 +3272,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a workgroup with the specified name. A workgroup can be an Apache Spark\n            enabled workgroup or an Athena SQL workgroup.</p>"
+                "smithy.api#documentation": "<p>Creates a workgroup with the specified name. A workgroup can be an Apache Spark\n            enabled workgroup or an Athena SQL workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#CreateWorkGroupInput": {
@@ -3205,6 +3546,33 @@
                 "smithy.api#documentation": "<p>Contains metadata information for a database in a data catalog.</p>"
             }
         },
+        "com.amazonaws.athena#DatabaseAttributes": {
+            "type": "enum",
+            "members": {
+                "NAME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NAME"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A database property that can be requested in the\n            <code>AttributesToGet</code> parameter of <code>ListDatabases</code>.</p>"
+            }
+        },
+        "com.amazonaws.athena#DatabaseAttributesList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.athena#DatabaseAttributes"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of database properties to return. The list can contain at most one value.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1
+                }
+            }
+        },
         "com.amazonaws.athena#DatabaseList": {
             "type": "list",
             "member": {
@@ -3264,6 +3632,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Deletes a cancelled capacity reservation. A reservation must be cancelled before it\n            can be deleted. A deleted reservation is immediately removed from your account and can\n            no longer be referenced, including by its ARN. A deleted reservation cannot be called by\n                <code>GetCapacityReservation</code>, and deleted reservations do not appear in the\n            output of <code>ListCapacityReservations</code>.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/capacity-reservations/{Name}",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -3274,6 +3647,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -3306,7 +3680,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a data catalog.</p>"
+                "smithy.api#documentation": "<p>Deletes a data catalog.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/data-catalogs/{Name}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
             }
         },
         "com.amazonaws.athena#DeleteDataCatalogInput": {
@@ -3316,6 +3696,7 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -3323,7 +3704,8 @@
                     "target": "com.amazonaws.athena#Boolean",
                     "traits": {
                         "smithy.api#default": false,
-                        "smithy.api#documentation": "<p>Deletes the Athena Data Catalog. You can only use this with the <code>FEDERATED</code>\n            catalogs. You usually perform this before registering the connector with Glue Data\n            Catalog. After deletion, you will have to manage the Glue Connection and Lambda\n            function. </p>"
+                        "smithy.api#documentation": "<p>Deletes the Athena Data Catalog. You can only use this with the <code>FEDERATED</code>\n            catalogs. You usually perform this before registering the connector with Glue Data\n            Catalog. After deletion, you will have to manage the Glue Connection and Lambda\n            function. </p>",
+                        "smithy.api#httpQuery": "DeleteCatalogOnly"
                     }
                 }
             },
@@ -3360,6 +3742,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Deletes the named query if you have access to the workgroup in which the query was\n            saved.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/named-queries/{NamedQueryId}",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -3370,6 +3757,7 @@
                     "target": "com.amazonaws.athena#NamedQueryId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#idempotencyToken": {},
                         "smithy.api#required": {}
                     }
@@ -3406,7 +3794,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes the specified notebook.</p>"
+                "smithy.api#documentation": "<p>Deletes the specified notebook.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/notebooks/{NotebookId}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
             }
         },
         "com.amazonaws.athena#DeleteNotebookInput": {
@@ -3416,6 +3810,7 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -3451,7 +3846,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes the prepared statement with the specified name from the specified\n            workgroup.</p>"
+                "smithy.api#documentation": "<p>Deletes the prepared statement with the specified name from the specified\n            workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
             }
         },
         "com.amazonaws.athena#DeletePreparedStatementInput": {
@@ -3461,6 +3862,7 @@
                     "target": "com.amazonaws.athena#StatementName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the prepared statement to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -3468,6 +3870,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup to which the statement to be deleted belongs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -3477,6 +3880,58 @@
             }
         },
         "com.amazonaws.athena#DeletePreparedStatementOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.athena#DeleteSystemTableConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#DeleteSystemTableConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#DeleteSystemTableConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Disables system tables for the current account by deleting the account-level\n            configuration. If the configuration doesn't exist, the operation succeeds without making\n            any changes. The system table and previously published data are left intact.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/system-tables/configurations/{TableName}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.athena#DeleteSystemTableConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration to delete. The only accepted value is\n            <code>ALL</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#DeleteSystemTableConfigurationOutput": {
             "type": "structure",
             "members": {},
             "traits": {
@@ -3501,6 +3956,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Deletes the workgroup with the specified name. The primary workgroup cannot be\n            deleted.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/workgroups/{WorkGroup}",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -3511,13 +3971,15 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique name of the workgroup to delete.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "RecursiveDeleteOption": {
                     "target": "com.amazonaws.athena#BoxedBoolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>The option to delete the workgroup and its contents even if the workgroup contains any\n            named queries, query executions, or notebooks.</p>"
+                        "smithy.api#documentation": "<p>The option to delete the workgroup and its contents even if the workgroup contains any\n            named queries, query executions, or notebooks.</p>",
+                        "smithy.api#httpQuery": "RecursiveDeleteOption"
                     }
                 }
             },
@@ -3862,7 +4324,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Exports the specified notebook and its metadata.</p>"
+                "smithy.api#documentation": "<p>Exports the specified notebook and its metadata.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/notebooks/{NotebookId}/export",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ExportNotebookInput": {
@@ -3872,6 +4340,7 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook to export.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -3943,7 +4412,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Describes a previously submitted calculation execution.</p>"
+                "smithy.api#documentation": "<p>Describes a previously submitted calculation execution.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/calculations/{CalculationExecutionId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetCalculationExecutionCode": {
@@ -3966,7 +4441,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the unencrypted code that was executed for the calculation.</p>"
+                "smithy.api#documentation": "<p>Retrieves the unencrypted code that was executed for the calculation.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/calculations/{CalculationExecutionId}/code",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetCalculationExecutionCodeRequest": {
@@ -3976,6 +4457,7 @@
                     "target": "com.amazonaws.athena#CalculationExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The calculation execution UUID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4005,6 +4487,7 @@
                     "target": "com.amazonaws.athena#CalculationExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The calculation execution UUID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4083,7 +4566,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets the status of a current calculation.</p>"
+                "smithy.api#documentation": "<p>Gets the status of a current calculation.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/calculations/{CalculationExecutionId}/status",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetCalculationExecutionStatusRequest": {
@@ -4093,6 +4582,7 @@
                     "target": "com.amazonaws.athena#CalculationExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The calculation execution UUID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4138,7 +4628,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets the capacity assignment configuration for a capacity reservation, if one\n            exists.</p>"
+                "smithy.api#documentation": "<p>Gets the capacity assignment configuration for a capacity reservation, if one\n            exists.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetCapacityAssignmentConfigurationInput": {
@@ -4148,6 +4644,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation to retrieve the capacity assignment configuration\n            for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4188,7 +4685,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns information about the capacity reservation with the specified name.</p>"
+                "smithy.api#documentation": "<p>Returns information about the capacity reservation with the specified name.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/capacity-reservations/{Name}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetCapacityReservationInput": {
@@ -4198,6 +4701,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4238,7 +4742,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the specified data catalog.</p>"
+                "smithy.api#documentation": "<p>Returns the specified data catalog.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs/{Name}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetDataCatalogInput": {
@@ -4248,13 +4758,15 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog to return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup. Required if making an IAM Identity Center request.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup. Required if making an IAM Identity Center request.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -4296,7 +4808,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns a database object for the specified database and data catalog.</p>"
+                "smithy.api#documentation": "<p>Returns a database object for the specified database and data catalog.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs/{CatalogName}/databases/{DatabaseName}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetDatabaseInput": {
@@ -4306,6 +4824,7 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog that contains the database to return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -4313,13 +4832,15 @@
                     "target": "com.amazonaws.athena#NameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the database to return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -4358,7 +4879,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns information about a single query. Requires that you have access to the\n            workgroup in which the query was saved.</p>"
+                "smithy.api#documentation": "<p>Returns information about a single query. Requires that you have access to the\n            workgroup in which the query was saved.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/named-queries/{NamedQueryId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetNamedQueryInput": {
@@ -4368,6 +4895,7 @@
                     "target": "com.amazonaws.athena#NamedQueryId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query. Use <a>ListNamedQueries</a> to get query\n            IDs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4410,7 +4938,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves notebook metadata for the specified notebook ID.</p>"
+                "smithy.api#documentation": "<p>Retrieves notebook metadata for the specified notebook ID.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/notebooks/{NotebookId}/metadata",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetNotebookMetadataInput": {
@@ -4420,6 +4954,7 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook whose metadata is to be retrieved.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4462,7 +4997,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the prepared statement with the specified name from the specified\n            workgroup.</p>"
+                "smithy.api#documentation": "<p>Retrieves the prepared statement with the specified name from the specified\n            workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetPreparedStatementInput": {
@@ -4472,6 +5013,7 @@
                     "target": "com.amazonaws.athena#StatementName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the prepared statement to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -4479,6 +5021,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup to which the statement to be retrieved belongs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4518,7 +5061,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns information about a single execution of a query if you have access to the\n            workgroup in which the query ran. Each time a query executes, information about the\n            query execution is saved with a unique ID.</p>"
+                "smithy.api#documentation": "<p>Returns information about a single execution of a query if you have access to the\n            workgroup in which the query ran. Each time a query executes, information about the\n            query execution is saved with a unique ID.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/query-executions/{QueryExecutionId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetQueryExecutionInput": {
@@ -4528,6 +5077,7 @@
                     "target": "com.amazonaws.athena#QueryExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query execution.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4543,6 +5093,98 @@
                     "target": "com.amazonaws.athena#QueryExecution",
                     "traits": {
                         "smithy.api#documentation": "<p>Information about the query execution.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.athena#GetQueryResultStream": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#GetQueryResultStreamInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#GetQueryResultStreamOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#RangeNotSatisfiableException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns query results as a raw binary stream for a single query execution specified by\n                <code>QueryExecutionId</code>. Streams the raw result data in Apache Arrow\n                Inter-Process Communication (IPC) Stream format without transformation.\n                Use <a>StartQueryExecution</a> to run a query.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/query-executions/{QueryExecutionId}/result-stream",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.athena#GetQueryResultStreamInput": {
+            "type": "structure",
+            "members": {
+                "QueryExecutionId": {
+                    "target": "com.amazonaws.athena#QueryExecutionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the query execution.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Range": {
+                    "target": "com.amazonaws.athena#RangeHeaderString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified,\n                returns HTTP 206 with the requested byte slice.</p>",
+                        "smithy.api#httpHeader": "Range"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#GetQueryResultStreamOutput": {
+            "type": "structure",
+            "members": {
+                "Body": {
+                    "target": "com.amazonaws.athena#ResultsBlob",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The raw binary stream of query result data.</p>",
+                        "smithy.api#httpPayload": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "ContentType": {
+                    "target": "com.amazonaws.athena#ContentTypeString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The MIME type of the result data.</p>",
+                        "smithy.api#httpHeader": "Content-Type"
+                    }
+                },
+                "ContentRange": {
+                    "target": "com.amazonaws.athena#ContentRangeString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The content range for partial responses (HTTP 206).</p>",
+                        "smithy.api#httpHeader": "Content-Range"
+                    }
+                },
+                "AcceptRanges": {
+                    "target": "com.amazonaws.athena#AcceptRangesString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates the server accepts byte-range requests. Value: <code>bytes</code>.</p>",
+                        "smithy.api#httpHeader": "Accept-Ranges"
                     }
                 }
             },
@@ -4571,11 +5213,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Streams the results of a single query execution specified by\n                <code>QueryExecutionId</code> from the Athena query results location in\n                Amazon S3. For more information, see <a href=\"https://docs.aws.amazon.com/athena/latest/ug/querying.html\">Working with query results, recent queries, and\n                output files</a> in the <i>Amazon Athena User Guide</i>.\n            This request does not execute the query but returns results. Use <a>StartQueryExecution</a> to run a query.</p>\n         <p>To stream query results successfully, the IAM principal with permission to call\n                <code>GetQueryResults</code> also must have permissions to the Amazon S3\n            <code>GetObject</code> action for the Athena query results location.</p>\n         <important>\n            <p>IAM principals with permission to the Amazon S3\n                <code>GetObject</code> action for the query results location are able to retrieve\n                query results from Amazon S3 even if permission to the\n                    <code>GetQueryResults</code> action is denied. To restrict user or role access,\n                ensure that Amazon S3 permissions to the Athena query location\n                are denied.</p>\n         </important>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/query-executions/{QueryExecutionId}/results",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetQueryResultsInput": {
@@ -4585,25 +5233,29 @@
                     "target": "com.amazonaws.athena#QueryExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query execution.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxQueryResults",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of results (rows) to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of results (rows) to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "QueryResultType": {
                     "target": "com.amazonaws.athena#QueryResultType",
                     "traits": {
-                        "smithy.api#documentation": "<p> When you set this to <code>DATA_ROWS</code> or empty, <code>GetQueryResults</code>\n            returns the query results in rows. If set to <code>DATA_MANIFEST</code>, it returns the\n            manifest file in rows. Only the query types <code>CREATE TABLE AS SELECT</code>,\n                <code>UNLOAD</code>, and <code>INSERT</code> can generate a manifest file. If you\n            use <code>DATA_MANIFEST</code> for other query types, the query will fail. </p>"
+                        "smithy.api#documentation": "<p> When you set this to <code>DATA_ROWS</code> or empty, <code>GetQueryResults</code>\n            returns the query results in rows. If set to <code>DATA_MANIFEST</code>, it returns the\n            manifest file in rows. Only the query types <code>CREATE TABLE AS SELECT</code>,\n                <code>UNLOAD</code>, and <code>INSERT</code> can generate a manifest file. If you\n            use <code>DATA_MANIFEST</code> for other query types, the query will fail. </p>",
+                        "smithy.api#httpQuery": "QueryResultType"
                     }
                 }
             },
@@ -4654,7 +5306,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns query execution runtime statistics related to a single execution of a query if\n            you have access to the workgroup in which the query ran. Statistics from the\n                <code>Timeline</code> section of the response object are available as soon as <a>QueryExecutionStatus$State</a> is in a SUCCEEDED or FAILED state. The\n            remaining non-timeline statistics in the response (like stage-level input and output row\n            count and data size) are updated asynchronously and may not be available immediately\n            after a query completes or, in some cases, may not be returned. The non-timeline\n            statistics are also not included when a query has row-level filters defined in Lake Formation.</p>"
+                "smithy.api#documentation": "<p>Returns query execution runtime statistics related to a single execution of a query if\n            you have access to the workgroup in which the query ran. Statistics from the\n                <code>Timeline</code> section of the response object are available as soon as <a>QueryExecutionStatus$State</a> is in a SUCCEEDED or FAILED state. The\n            remaining non-timeline statistics in the response (like stage-level input and output row\n            count and data size) are updated asynchronously and may not be available immediately\n            after a query completes or, in some cases, may not be returned. The non-timeline\n            statistics are also not included when a query has row-level filters defined in Lake Formation.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/query-executions/{QueryExecutionId}/runtime-statistics",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetQueryRuntimeStatisticsInput": {
@@ -4664,6 +5322,7 @@
                     "target": "com.amazonaws.athena#QueryExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query execution.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4706,7 +5365,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets the Live UI/Persistence UI for a session.</p>"
+                "smithy.api#documentation": "<p>Gets the Live UI/Persistence UI for a session.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/resource-dashboard/{ResourceARN}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#GetResourceDashboardRequest": {
@@ -4716,6 +5380,7 @@
                     "target": "com.amazonaws.athena#AmazonResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>The The Amazon Resource Name (ARN) for a session.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4759,7 +5424,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets the full details of a previously created session, including the session status\n            and configuration.</p>"
+                "smithy.api#documentation": "<p>Gets the full details of a previously created session, including the session status\n            and configuration.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sessions/{SessionId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetSessionEndpoint": {
@@ -4782,7 +5453,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets a connection endpoint and authentication token for a given session Id.</p>"
+                "smithy.api#documentation": "<p>Gets a connection endpoint and authentication token for a given session Id.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sessions/{SessionId}/endpoint",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetSessionEndpointRequest": {
@@ -4792,6 +5469,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4811,7 +5489,7 @@
                     }
                 },
                 "AuthToken": {
-                    "target": "com.amazonaws.athena#String",
+                    "target": "com.amazonaws.athena#SessionEndpointAuthToken",
                     "traits": {
                         "smithy.api#documentation": "<p>Authentication token for the connection</p>",
                         "smithy.api#required": {}
@@ -4836,6 +5514,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4929,7 +5608,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Gets the current status of a session.</p>"
+                "smithy.api#documentation": "<p>Gets the current status of a session.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sessions/{SessionId}/status",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetSessionStatusRequest": {
@@ -4939,6 +5624,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -4967,6 +5653,86 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.athena#GetSystemTableConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#GetSystemTableConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#GetSystemTableConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the account-level system tables configuration. Fails with a\n            <code>ResourceNotFoundException</code> if system tables are not enabled for the\n            account.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/system-tables/configurations/{TableName}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.athena#GetSystemTableConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration to retrieve. The only accepted value is\n            <code>ALL</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#GetSystemTableConfigurationOutput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration. Always <code>ALL</code>.</p>"
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.athena#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used\n            for encrypting the system table data.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was created.</p>"
+                    }
+                },
+                "LastModifiedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was last modified.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.athena#GetTableMetadata": {
             "type": "operation",
             "input": {
@@ -4987,7 +5753,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns table metadata for the specified catalog, database, and table.</p>"
+                "smithy.api#documentation": "<p>Returns table metadata for the specified catalog, database, and table.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetTableMetadataInput": {
@@ -4997,6 +5769,7 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog that contains the database and table metadata to\n            return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -5004,6 +5777,7 @@
                     "target": "com.amazonaws.athena#NameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the database that contains the table metadata to return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -5011,13 +5785,15 @@
                     "target": "com.amazonaws.athena#NameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the table for which metadata is returned.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -5056,7 +5832,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns information about the workgroup with the specified name.</p>"
+                "smithy.api#documentation": "<p>Returns information about the workgroup with the specified name.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/workgroups/{WorkGroup}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#GetWorkGroupInput": {
@@ -5066,6 +5848,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the workgroup.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -5157,7 +5940,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Imports a single <code>ipynb</code> file to a Spark enabled workgroup. To import the\n            notebook, the request must specify a value for either <code>Payload</code> or\n                <code>NoteBookS3LocationUri</code>. If neither is specified or both are specified,\n            an <code>InvalidRequestException</code> occurs. The maximum file size that can be\n            imported is 10 megabytes. If an <code>ipynb</code> file with the same name already\n            exists in the workgroup, throws an error.</p>"
+                "smithy.api#documentation": "<p>Imports a single <code>ipynb</code> file to a Spark enabled workgroup. To import the\n            notebook, the request must specify a value for either <code>Payload</code> or\n                <code>NoteBookS3LocationUri</code>. If neither is specified or both are specified,\n            an <code>InvalidRequestException</code> occurs. The maximum file size that can be\n            imported is 10 megabytes. If an <code>ipynb</code> file with the same name already\n            exists in the workgroup, throws an error.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/notebooks/import",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#ImportNotebookInput": {
@@ -5167,6 +5955,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the Spark enabled workgroup to import the notebook to.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -5271,7 +6060,17 @@
                     "min": 1,
                     "max": 2048
                 },
-                "smithy.api#pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                "smithy.api#pattern": "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+|alias/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$"
+            }
+        },
+        "com.amazonaws.athena#KmsKeyArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z\\-]*:kms:[a-z0-9\\-]+:\\d{12}:(key/(mrk-)?[0-9a-f\\-]+|alias/[a-zA-Z0-9/_\\-]+)$"
             }
         },
         "com.amazonaws.athena#ListApplicationDPUSizes": {
@@ -5295,11 +6094,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns the supported DPU sizes for the supported application runtimes (for example,\n                <code>Athena notebook version 1</code>). </p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/application-dpu-sizes",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListApplicationDPUSizesInput": {
@@ -5308,13 +6113,15 @@
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxApplicationDPUSizesCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>"
+                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 }
             },
@@ -5363,11 +6170,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the calculations that have been submitted to a session in descending order.\n            Newer calculations are listed first; older calculations are listed later.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sessions/{SessionId}/calculations",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListCalculationExecutionsRequest": {
@@ -5377,25 +6190,29 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "StateFilter": {
                     "target": "com.amazonaws.athena#CalculationExecutionState",
                     "traits": {
-                        "smithy.api#documentation": "<p>A filter for a specific calculation execution state. A description of each state\n            follows.</p>\n         <p>\n            <code>CREATING</code> - The calculation is in the process of being created.</p>\n         <p>\n            <code>CREATED</code> - The calculation has been created and is ready to run.</p>\n         <p>\n            <code>QUEUED</code> - The calculation has been queued for processing.</p>\n         <p>\n            <code>RUNNING</code> - The calculation is running.</p>\n         <p>\n            <code>CANCELING</code> - A request to cancel the calculation has been received and the\n            system is working to stop it.</p>\n         <p>\n            <code>CANCELED</code> - The calculation is no longer running as the result of a cancel\n            request.</p>\n         <p>\n            <code>COMPLETED</code> - The calculation has completed without error.</p>\n         <p>\n            <code>FAILED</code> - The calculation failed and is no longer running.</p>"
+                        "smithy.api#documentation": "<p>A filter for a specific calculation execution state. A description of each state\n            follows.</p>\n         <p>\n            <code>CREATING</code> - The calculation is in the process of being created.</p>\n         <p>\n            <code>CREATED</code> - The calculation has been created and is ready to run.</p>\n         <p>\n            <code>QUEUED</code> - The calculation has been queued for processing.</p>\n         <p>\n            <code>RUNNING</code> - The calculation is running.</p>\n         <p>\n            <code>CANCELING</code> - A request to cancel the calculation has been received and the\n            system is working to stop it.</p>\n         <p>\n            <code>CANCELED</code> - The calculation is no longer running as the result of a cancel\n            request.</p>\n         <p>\n            <code>COMPLETED</code> - The calculation has completed without error.</p>\n         <p>\n            <code>FAILED</code> - The calculation failed and is no longer running.</p>",
+                        "smithy.api#httpQuery": "StateFilter"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxCalculationsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of calculation executions to return.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of calculation executions to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#SessionManagerToken",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 }
             },
@@ -5441,11 +6258,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the capacity reservations for the current account.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/capacity-reservations",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListCapacityReservationsInput": {
@@ -5454,13 +6277,15 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxCapacityReservationsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>"
+                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -5507,12 +6332,18 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the data catalogs in the current Amazon Web Services account.</p>\n         <note>\n            <p>In the Athena console, data catalogs are listed as \"data sources\" on\n                the <b>Data sources</b> page under the <b>Data source name</b> column.</p>\n         </note>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "items": "DataCatalogsSummary",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListDataCatalogsInput": {
@@ -5521,19 +6352,22 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the NextToken from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the NextToken from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxDataCatalogsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies the maximum number of data catalogs to return.</p>"
+                        "smithy.api#documentation": "<p>Specifies the maximum number of data catalogs to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup. Required if making an IAM Identity Center request.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup. Required if making an IAM Identity Center request.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -5582,12 +6416,18 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the databases in the specified data catalog.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs/{CatalogName}/databases",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "items": "DatabaseList",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListDatabasesInput": {
@@ -5597,25 +6437,36 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog that contains the databases to return.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxDatabasesCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>"
+                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
+                    }
+                },
+                "AttributesToGet": {
+                    "target": "com.amazonaws.athena#DatabaseAttributesList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the database properties returned by the <code>ListDatabases</code>\n            call. The only valid value is <code>NAME</code>, which returns only the name of\n            each database and omits the remaining properties. If you omit this parameter or\n            specify an empty list, all database properties are returned.</p>\n         <p>Requesting only names can reduce response time for catalogs that contain many\n            databases, especially resource links to databases shared from other\n            accounts.</p>\n         <p>This parameter applies only to the Glue Data Catalog. For other data\n            catalog types, it is ignored.</p>",
+                        "smithy.api#httpQuery": "AttributesToGet"
                     }
                 }
             },
@@ -5661,11 +6512,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Returns a list of engine versions that are available to choose from, including the\n            Auto option.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/engine-versions",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListEngineVersionsInput": {
@@ -5674,13 +6531,15 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxEngineVersionsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of engine versions to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of engine versions to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -5729,11 +6588,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists, in descending order, the executors that joined a session. Newer executors are\n            listed first; older executors are listed later. The result can be optionally filtered by\n            state.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sessions/{SessionId}/executors",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListExecutorsRequest": {
@@ -5743,25 +6608,29 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "ExecutorStateFilter": {
                     "target": "com.amazonaws.athena#ExecutorState",
                     "traits": {
-                        "smithy.api#documentation": "<p>A filter for a specific executor state. A description of each state follows.</p>\n         <p>\n            <code>CREATING</code> - The executor is being started, including acquiring\n            resources.</p>\n         <p>\n            <code>CREATED</code> - The executor has been started.</p>\n         <p>\n            <code>REGISTERED</code> - The executor has been registered.</p>\n         <p>\n            <code>TERMINATING</code> - The executor is in the process of shutting down.</p>\n         <p>\n            <code>TERMINATED</code> - The executor is no longer running.</p>\n         <p>\n            <code>FAILED</code> - Due to a failure, the executor is no longer running.</p>"
+                        "smithy.api#documentation": "<p>A filter for a specific executor state. A description of each state follows.</p>\n         <p>\n            <code>CREATING</code> - The executor is being started, including acquiring\n            resources.</p>\n         <p>\n            <code>CREATED</code> - The executor has been started.</p>\n         <p>\n            <code>REGISTERED</code> - The executor has been registered.</p>\n         <p>\n            <code>TERMINATING</code> - The executor is in the process of shutting down.</p>\n         <p>\n            <code>TERMINATED</code> - The executor is no longer running.</p>\n         <p>\n            <code>FAILED</code> - Due to a failure, the executor is no longer running.</p>",
+                        "smithy.api#httpQuery": "ExecutorStateFilter"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxListExecutorsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of executors to return.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of executors to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#SessionManagerToken",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 }
             },
@@ -5814,11 +6683,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Provides a list of available query IDs only for queries saved in the specified\n            workgroup. Requires that you have access to the specified workgroup. If a workgroup is\n            not specified, lists the saved queries for the primary workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/named-queries",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
                 },
+                "smithy.api#readonly": {},
                 "smithy.test#smokeTests": [
                     {
                         "id": "ListNamedQueriesSuccess",
@@ -5840,19 +6715,22 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxNamedQueriesCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of queries to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of queries to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup from which the named queries are being returned. If a\n            workgroup is not specified, the saved queries for the primary workgroup are\n            returned.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup from which the named queries are being returned. If a\n            workgroup is not specified, the saved queries for the primary workgroup are\n            returned.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -5900,7 +6778,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Displays the notebook files for the specified workgroup in paginated format.</p>"
+                "smithy.api#documentation": "<p>Displays the notebook files for the specified workgroup in paginated format.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/notebooks/list",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#ListNotebookMetadataInput": {
@@ -5928,6 +6811,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the Spark enabled workgroup to retrieve notebook metadata for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -5976,7 +6860,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Lists, in descending order, the sessions that have been created in a notebook that are\n            in an active state like <code>CREATING</code>, <code>CREATED</code>, <code>IDLE</code>\n            or <code>BUSY</code>. Newer sessions are listed first; older sessions are listed\n            later.</p>"
+                "smithy.api#documentation": "<p>Lists, in descending order, the sessions that have been created in a notebook that are\n            in an active state like <code>CREATING</code>, <code>CREATED</code>, <code>IDLE</code>\n            or <code>BUSY</code>. Newer sessions are listed first; older sessions are listed\n            later.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/notebooks/{NotebookId}/sessions",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListNotebookSessionsRequest": {
@@ -5986,19 +6876,22 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook to list sessions for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxSessionsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of notebook sessions to return.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of notebook sessions to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 }
             },
@@ -6045,11 +6938,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the prepared statements in the specified workgroup.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/workgroups/{WorkGroup}/prepared-statements",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListPreparedStatementsInput": {
@@ -6059,19 +6958,22 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup to list the prepared statements for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxPreparedStatementsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of results to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of results to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -6117,11 +7019,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Provides a list of available query execution IDs for the queries in the specified\n            workgroup. Athena keeps a query history for 45 days. If a workgroup is not\n            specified, returns a list of query execution IDs for the primary workgroup. Requires you\n            to have access to the workgroup in which the queries ran.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/query-executions",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListQueryExecutionsInput": {
@@ -6130,19 +7038,22 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxQueryExecutionsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of query executions to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of query executions to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup from which queries are being returned. If a workgroup is not\n            specified, a list of available query execution IDs for the queries in the primary\n            workgroup is returned.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup from which queries are being returned. If a workgroup is not\n            specified, a list of available query execution IDs for the queries in the primary\n            workgroup is returned.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
                     }
                 }
             },
@@ -6191,11 +7102,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the sessions in a workgroup that are in an active state like\n                <code>CREATING</code>, <code>CREATED</code>, <code>IDLE</code>, or\n            <code>BUSY</code>. Newer sessions are listed first; older sessions are listed\n            later.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/workgroups/{WorkGroup}/sessions",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListSessionsRequest": {
@@ -6205,25 +7122,29 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup to which the session belongs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "StateFilter": {
                     "target": "com.amazonaws.athena#SessionState",
                     "traits": {
-                        "smithy.api#documentation": "<p>A filter for a specific session state. A description of each state follows.</p>\n         <p>\n            <code>CREATING</code> - The session is being started, including acquiring\n            resources.</p>\n         <p>\n            <code>CREATED</code> - The session has been started.</p>\n         <p>\n            <code>IDLE</code> - The session is able to accept a calculation.</p>\n         <p>\n            <code>BUSY</code> - The session is processing another task and is unable to accept a\n            calculation.</p>\n         <p>\n            <code>TERMINATING</code> - The session is in the process of shutting down.</p>\n         <p>\n            <code>TERMINATED</code> - The session and its resources are no longer running.</p>\n         <p>\n            <code>DEGRADED</code> - The session has no healthy coordinators.</p>\n         <p>\n            <code>FAILED</code> - Due to a failure, the session and its resources are no longer\n            running.</p>"
+                        "smithy.api#documentation": "<p>A filter for a specific session state. A description of each state follows.</p>\n         <p>\n            <code>CREATING</code> - The session is being started, including acquiring\n            resources.</p>\n         <p>\n            <code>CREATED</code> - The session has been started.</p>\n         <p>\n            <code>IDLE</code> - The session is able to accept a calculation.</p>\n         <p>\n            <code>BUSY</code> - The session is processing another task and is unable to accept a\n            calculation.</p>\n         <p>\n            <code>TERMINATING</code> - The session is in the process of shutting down.</p>\n         <p>\n            <code>TERMINATED</code> - The session and its resources are no longer running.</p>\n         <p>\n            <code>DEGRADED</code> - The session has no healthy coordinators.</p>\n         <p>\n            <code>FAILED</code> - Due to a failure, the session and its resources are no longer\n            running.</p>",
+                        "smithy.api#httpQuery": "StateFilter"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxSessionsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of sessions to return.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of sessions to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#SessionManagerToken",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 }
             },
@@ -6244,6 +7165,84 @@
                     "target": "com.amazonaws.athena#SessionsList",
                     "traits": {
                         "smithy.api#documentation": "<p>A list of sessions.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.athena#ListSystemTableStatuses": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#ListSystemTableStatusesInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#ListSystemTableStatusesOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the system tables that the account-level configuration activates, along with\n            whether each is currently enabled. Because system tables are enabled at the account\n            level, every entry reflects the same account-wide state.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/system-tables/statuses",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Items",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.athena#ListSystemTableStatusesInput": {
+            "type": "structure",
+            "members": {
+                "NextToken": {
+                    "target": "com.amazonaws.athena#Token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated.</p>",
+                        "smithy.api#httpQuery": "NextToken"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.athena#MaxSystemTableStatusesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#ListSystemTableStatusesOutput": {
+            "type": "structure",
+            "members": {
+                "Items": {
+                    "target": "com.amazonaws.athena#SystemTableStatusList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of system tables and their enablement status for the current account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.athena#Token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the NextToken from the response object of the previous page call.</p>"
                     }
                 }
             },
@@ -6272,12 +7271,18 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the metadata for the tables in the specified data catalog database.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "items": "TableMetadataList",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListTableMetadataInput": {
@@ -6287,6 +7292,7 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog for which table metadata should be returned.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -6294,31 +7300,43 @@
                     "target": "com.amazonaws.athena#NameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the database for which table metadata should be returned.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "Expression": {
                     "target": "com.amazonaws.athena#ExpressionString",
                     "traits": {
-                        "smithy.api#documentation": "<p>A regex filter that pattern-matches table names. If no expression is supplied,\n            metadata for all tables are listed.</p>"
+                        "smithy.api#documentation": "<p>A regex filter that pattern-matches table names. If no expression is supplied,\n            metadata for all tables are listed.</p>",
+                        "smithy.api#httpQuery": "Expression"
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the NextToken from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the NextToken from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxTableMetadataCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>"
+                        "smithy.api#documentation": "<p>Specifies the maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 },
                 "WorkGroup": {
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>"
+                        "smithy.api#documentation": "<p>The name of the workgroup for which the metadata is being fetched. Required if\n            requesting an IAM Identity Center enabled Glue Data Catalog.</p>",
+                        "smithy.api#httpQuery": "WorkGroup"
+                    }
+                },
+                "AttributesToGet": {
+                    "target": "com.amazonaws.athena#TableAttributesList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the table properties returned by the <code>ListTableMetadata</code>\n            call. This parameter doesn't accept an empty list, and the request must include\n            <code>NAME</code>. The valid combinations of values are <code>NAME</code>, which\n            returns the name of each table, and <code>NAME</code> and <code>TABLE_TYPE</code>,\n            which return the name and table type of each table. The remaining properties are\n            omitted. If you omit this parameter, all table properties are returned.</p>\n         <p>Requesting only the properties you need can reduce response time for databases\n            that contain many tables.</p>\n         <p>This parameter applies only to the Glue Data Catalog. For other data\n            catalog types, it is ignored.</p>",
+                        "smithy.api#httpQuery": "AttributesToGet"
                     }
                 }
             },
@@ -6367,12 +7385,18 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists the tags associated with an Athena resource.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/tags/{ResourceARN}",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "items": "Tags",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListTagsForResourceInput": {
@@ -6382,19 +7406,22 @@
                     "target": "com.amazonaws.athena#AmazonResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>Lists the tags for the resource with the specified ARN.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>The token for the next set of results, or null if there are no additional results for\n            this request, where the request lists the tags for the resource with the specified\n            ARN.</p>"
+                        "smithy.api#documentation": "<p>The token for the next set of results, or null if there are no additional results for\n            this request, where the request lists the tags for the resource with the specified\n            ARN.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxTagsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of results to be returned per request that lists the tags for the\n            resource.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of results to be returned per request that lists the tags for the\n            resource.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -6440,11 +7467,17 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Lists available workgroups for the account.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/workgroups",
+                    "code": 200
+                },
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
                     "pageSize": "MaxResults"
-                }
+                },
+                "smithy.api#readonly": {}
             }
         },
         "com.amazonaws.athena#ListWorkGroupsInput": {
@@ -6453,13 +7486,15 @@
                 "NextToken": {
                     "target": "com.amazonaws.athena#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>"
+                        "smithy.api#documentation": "<p>A token generated by the Athena service that specifies where to continue\n            pagination if a previous request was truncated. To obtain the next set of pages, pass in\n            the <code>NextToken</code> from the response object of the previous page call.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.athena#MaxWorkGroupsCount",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of workgroups to return in this request.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of workgroups to return in this request.</p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -6571,7 +7606,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>\n            The configuration for storing results in Athena owned storage, which includes whether this feature is enabled; whether encryption configuration, if any, is used for encrypting query results. \n        </p>"
+                "smithy.api#documentation": "<p>\n            The configuration for storing results in Athena owned storage, which includes whether this feature is enabled; whether encryption configuration, if any, is used for encrypting query results.\n        </p>"
             }
         },
         "com.amazonaws.athena#ManagedQueryResultsConfigurationUpdates": {
@@ -6741,6 +7776,15 @@
                 }
             }
         },
+        "com.amazonaws.athena#MaxSystemTableStatusesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
         "com.amazonaws.athena#MaxTableMetadataCount": {
             "type": "integer",
             "traits": {
@@ -6802,7 +7846,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, \n            Amazon CloudWatch log groups etc.</p>"
+                "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,\n            Amazon CloudWatch log groups etc.</p>"
             }
         },
         "com.amazonaws.athena#NameString": {
@@ -6855,10 +7899,54 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the workgroup that contains the named query.</p>"
                     }
+                },
+                "CompatibilityResult": {
+                    "target": "com.amazonaws.athena#NamedQueryCompatibilityResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result of translating the named query to DuckDB, if a\n                translation has been performed.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A query, where <code>QueryString</code> contains the SQL statements that make up the\n            query.</p>"
+            }
+        },
+        "com.amazonaws.athena#NamedQueryCompatibilityResult": {
+            "type": "structure",
+            "members": {
+                "Id": {
+                    "target": "com.amazonaws.athena#CompatibilityId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique ID of the translation.</p>"
+                    }
+                },
+                "TargetQuery": {
+                    "target": "com.amazonaws.athena#QueryString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The translated query string for DuckDB.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.athena#CompatibilityStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the translation. Valid values are <code>SUCCEEDED</code> and\n                <code>FAILED</code>.</p>"
+                    }
+                },
+                "Confidence": {
+                    "target": "com.amazonaws.athena#CompatibilityConfidence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The confidence that the translated query is equivalent to the original query. Valid\n                values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>,\n                and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>"
+                    }
+                },
+                "ResultSummary": {
+                    "target": "com.amazonaws.athena#CompatibilitySummaryString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A JSON-formatted summary of the translation, including any validation checks that were\n                run and their results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of translating a named query to DuckDB.</p>"
             }
         },
         "com.amazonaws.athena#NamedQueryDescriptionString": {
@@ -7139,6 +8227,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Puts a new capacity assignment configuration for a specified capacity reservation. If\n            a capacity assignment configuration already exists for the capacity reservation,\n            replaces the existing capacity assignment configuration.</p>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -7149,6 +8242,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation to put a capacity assignment configuration\n            for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -7256,6 +8350,24 @@
                     "target": "com.amazonaws.athena#QueryResultsS3AccessGrantsConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether Amazon S3 access grants are enabled for query\n            results.</p>"
+                    }
+                },
+                "EngineConfiguration": {
+                    "target": "com.amazonaws.athena#EngineConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The effective engine configuration that was applied to the query, such as the minimum\n                and maximum number of DPUs used when the query runs in a capacity reservation.</p>"
+                    }
+                },
+                "CompatibilityResult": {
+                    "target": "com.amazonaws.athena#CompatibilityResult",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result of translating this query to DuckDB, and of\n                validating the translated query, if performed. Returned only for queries in the\n                <code>SUCCEEDED</code> state.</p>"
+                    }
+                },
+                "CompatibilityContext": {
+                    "target": "com.amazonaws.athena#CompatibilityContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>For a query that ran on DuckDB as part of a compatibility\n                validation, identifies the original query that it was translated from.</p>"
                     }
                 }
             },
@@ -7407,6 +8519,12 @@
                     "target": "com.amazonaws.athena#DpuCount",
                     "traits": {
                         "smithy.api#documentation": "<p>The number of Data Processing Units (DPUs) that Athena used to run the query.</p>"
+                    }
+                },
+                "DpuConsumedInMillis": {
+                    "target": "com.amazonaws.athena#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs\n                multiplied by the time, in milliseconds, that they were used).</p>"
                     }
                 }
             },
@@ -7708,6 +8826,32 @@
                 }
             }
         },
+        "com.amazonaws.athena#RangeHeaderString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^bytes=[0-9]+-[0-9]*$"
+            }
+        },
+        "com.amazonaws.athena#RangeNotSatisfiableException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.athena#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message describing why the requested range cannot be satisfied.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The byte range specified in the <code>Range</code> header cannot be satisfied for the\n                query result. Returned with HTTP status code 416.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 416
+            }
+        },
         "com.amazonaws.athena#ResourceNotFoundException": {
             "type": "structure",
             "members": {
@@ -7903,6 +9047,12 @@
                 "smithy.api#documentation": "<p>The metadata that describes the column structure and data types of a table of query\n            results. To return a <code>ResultSetMetadata</code> object, use <a>GetQueryResults</a>.</p>"
             }
         },
+        "com.amazonaws.athena#ResultsBlob": {
+            "type": "blob",
+            "traits": {
+                "smithy.api#streaming": {}
+            }
+        },
         "com.amazonaws.athena#RoleArn": {
             "type": "string",
             "traits": {
@@ -8036,6 +9186,12 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains session configuration information.</p>"
+            }
+        },
+        "com.amazonaws.athena#SessionEndpointAuthToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.athena#SessionId": {
@@ -8246,7 +9402,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Submits calculations for execution within a session. You can supply the code to run as\n            an inline code block within the request.</p>\n         <note>\n            <p>The request syntax requires the <a>StartCalculationExecutionRequest$CodeBlock</a> parameter or the <a>CalculationConfiguration$CodeBlock</a> parameter, but not both. Because\n                    <a>CalculationConfiguration$CodeBlock</a> is deprecated, use the\n                    <a>StartCalculationExecutionRequest$CodeBlock</a> parameter\n                instead.</p>\n         </note>"
+                "smithy.api#documentation": "<p>Submits calculations for execution within a session. You can supply the code to run as\n            an inline code block within the request.</p>\n         <note>\n            <p>The request syntax requires the <a>StartCalculationExecutionRequest$CodeBlock</a> parameter or the <a>CalculationConfiguration$CodeBlock</a> parameter, but not both. Because\n                    <a>CalculationConfiguration$CodeBlock</a> is deprecated, use the\n                    <a>StartCalculationExecutionRequest$CodeBlock</a> parameter\n                instead.</p>\n         </note>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sessions/{SessionId}/calculations",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#StartCalculationExecutionRequest": {
@@ -8256,6 +9417,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -8332,6 +9494,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Runs the SQL query statements contained in the <code>Query</code>. Requires you to\n            have access to the workgroup in which the query ran. Running queries against an external\n            catalog requires <a>GetDataCatalog</a> permission to the catalog. For code\n            samples using the Amazon Web Services SDK for Java, see <a href=\"http://docs.aws.amazon.com/athena/latest/ug/code-samples.html\">Examples and\n                Code Samples</a> in the <i>Amazon Athena User\n            Guide</i>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/query-executions",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -8385,7 +9552,13 @@
                 "EngineConfiguration": {
                     "target": "com.amazonaws.athena#EngineConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when\n            running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p>\n         <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of\n            the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>"
+                        "smithy.api#documentation": "<p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when\n            running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p>\n         <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of\n            the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>\n         <p>\n            <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>"
+                    }
+                },
+                "EngineVersion": {
+                    "target": "com.amazonaws.athena#NameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The engine version to run this query on, overriding the engine version of the workgroup for this\n            query only. Possible values are determined by the output of <code>ListEngineVersions</code>.\n            <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the\n            workgroup.</p>"
                     }
                 }
             },
@@ -8433,7 +9606,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a session for running calculations within a workgroup. The session is ready\n            when it reaches an <code>IDLE</code> state.</p>"
+                "smithy.api#documentation": "<p>Creates a session for running calculations within a workgroup. The session is ready\n            when it reaches an <code>IDLE</code> state.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/workgroups/{WorkGroup}/sessions",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#StartSessionRequest": {
@@ -8449,6 +9627,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup to which the session belongs.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -8468,7 +9647,7 @@
                 "MonitoringConfiguration": {
                     "target": "com.amazonaws.athena#MonitoringConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, \n            Amazon CloudWatch log groups etc.</p>"
+                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,\n            Amazon CloudWatch log groups etc.</p>"
                     }
                 },
                 "NotebookVersion": {
@@ -8579,7 +9758,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Requests the cancellation of a calculation. A <code>StopCalculationExecution</code>\n            call on a calculation that is already in a terminal state (for example,\n                <code>STOPPED</code>, <code>FAILED</code>, or <code>COMPLETED</code>) succeeds but\n            has no effect.</p>\n         <note>\n            <p>Cancelling a calculation is done on a best effort basis. If a calculation cannot\n                be cancelled, you can be charged for its completion. If you are concerned about\n                being charged for a calculation that cannot be cancelled, consider terminating the\n                session in which the calculation is running.</p>\n         </note>"
+                "smithy.api#documentation": "<p>Requests the cancellation of a calculation. A <code>StopCalculationExecution</code>\n            call on a calculation that is already in a terminal state (for example,\n                <code>STOPPED</code>, <code>FAILED</code>, or <code>COMPLETED</code>) succeeds but\n            has no effect.</p>\n         <note>\n            <p>Cancelling a calculation is done on a best effort basis. If a calculation cannot\n                be cancelled, you can be charged for its completion. If you are concerned about\n                being charged for a calculation that cannot be cancelled, consider terminating the\n                session in which the calculation is running.</p>\n         </note>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/calculations/{CalculationExecutionId}/stop",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#StopCalculationExecutionRequest": {
@@ -8589,6 +9773,7 @@
                     "target": "com.amazonaws.athena#CalculationExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The calculation execution UUID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -8629,6 +9814,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Stops a query execution. Requires you to have access to the workgroup in which the\n            query ran.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/query-executions/{QueryExecutionId}/stop",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -8639,6 +9829,7 @@
                     "target": "com.amazonaws.athena#QueryExecutionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique ID of the query execution to stop.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#idempotencyToken": {},
                         "smithy.api#required": {}
                     }
@@ -8668,6 +9859,95 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.athena#Integer"
+            }
+        },
+        "com.amazonaws.athena#SystemTableName": {
+            "type": "enum",
+            "members": {
+                "ALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.athena#SystemTableStatus": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the system table, such as <code>QUERY_EXECUTIONS</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Enabled": {
+                    "target": "com.amazonaws.athena#BoxedBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the system table is enabled for the account.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The enablement status of a single system table. Because system tables are enabled at\n            the account level, every status reflects the same account-wide state.</p>"
+            }
+        },
+        "com.amazonaws.athena#SystemTableStatusList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.athena#SystemTableStatus"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.athena#SystemTableType": {
+            "type": "enum",
+            "members": {
+                "QUERY_EXECUTIONS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUERY_EXECUTIONS"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.athena#TableAttributes": {
+            "type": "enum",
+            "members": {
+                "NAME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NAME"
+                    }
+                },
+                "TABLE_TYPE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TABLE_TYPE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A table property that can be requested in the\n            <code>AttributesToGet</code> parameter of <code>ListTableMetadata</code>.</p>"
+            }
+        },
+        "com.amazonaws.athena#TableAttributesList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.athena#TableAttributes"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of table properties to return. The list must contain <code>NAME</code> and can contain at most two values.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                }
             }
         },
         "com.amazonaws.athena#TableMetadata": {
@@ -8797,7 +10077,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Adds one or more tags to an Athena resource. A tag is a label that you\n            assign to a resource. Each tag consists of a key and an optional value, both of which\n            you define. For example, you can use tags to categorize Athena workgroups,\n            data catalogs, or capacity reservations by purpose, owner, or environment. Use a\n            consistent set of tag keys to make it easier to search and filter the resources in your\n            account. For best practices, see <a href=\"https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html\">Tagging\n                Best Practices</a>. Tag keys can be from 1 to 128 UTF-8 Unicode characters, and\n            tag values can be from 0 to 256 UTF-8 Unicode characters. Tags can use letters and\n            numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag keys\n            and values are case-sensitive. Tag keys must be unique per resource. If you specify more\n            than one tag, separate them by commas.</p>"
+                "smithy.api#documentation": "<p>Adds one or more tags to an Athena resource. A tag is a label that you\n            assign to a resource. Each tag consists of a key and an optional value, both of which\n            you define. For example, you can use tags to categorize Athena workgroups,\n            data catalogs, or capacity reservations by purpose, owner, or environment. Use a\n            consistent set of tag keys to make it easier to search and filter the resources in your\n            account. For best practices, see <a href=\"https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html\">Tagging\n                Best Practices</a>. Tag keys can be from 1 to 128 UTF-8 Unicode characters, and\n            tag values can be from 0 to 256 UTF-8 Unicode characters. Tags can use letters and\n            numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag keys\n            and values are case-sensitive. Tag keys must be unique per resource. If you specify more\n            than one tag, separate them by commas.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/tags/{ResourceARN}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#TagResourceInput": {
@@ -8807,6 +10092,7 @@
                     "target": "com.amazonaws.athena#AmazonResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the ARN of the Athena resource to which tags are to be\n            added.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -8846,6 +10132,18 @@
                 }
             }
         },
+        "com.amazonaws.athena#TargetQueryAttemptsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.athena#QueryExecutionId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
         "com.amazonaws.athena#TerminateSession": {
             "type": "operation",
             "input": {
@@ -8866,7 +10164,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Terminates an active session. A <code>TerminateSession</code> call on a session that\n            is already inactive (for example, in a <code>FAILED</code>, <code>TERMINATED</code> or\n                <code>TERMINATING</code> state) succeeds but has no effect. Calculations running in\n            the session when <code>TerminateSession</code> is called are forcefully stopped, but may\n            display as <code>FAILED</code> instead of <code>STOPPED</code>.</p>"
+                "smithy.api#documentation": "<p>Terminates an active session. A <code>TerminateSession</code> call on a session that\n            is already inactive (for example, in a <code>FAILED</code>, <code>TERMINATED</code> or\n                <code>TERMINATING</code> state) succeeds but has no effect. Calculations running in\n            the session when <code>TerminateSession</code> is called are forcefully stopped, but may\n            display as <code>FAILED</code> instead of <code>STOPPED</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sessions/{SessionId}/terminate",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#TerminateSessionRequest": {
@@ -8876,6 +10179,7 @@
                     "target": "com.amazonaws.athena#SessionId",
                     "traits": {
                         "smithy.api#documentation": "<p>The session ID.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -9065,7 +10369,13 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Removes one or more tags from an Athena resource.</p>"
+                "smithy.api#documentation": "<p>Removes one or more tags from an Athena resource.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/tags/{ResourceARN}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
             }
         },
         "com.amazonaws.athena#UntagResourceInput": {
@@ -9075,6 +10385,7 @@
                     "target": "com.amazonaws.athena#AmazonResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies the ARN of the resource from which tags are to be removed.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9082,6 +10393,7 @@
                     "target": "com.amazonaws.athena#TagKeyList",
                     "traits": {
                         "smithy.api#documentation": "<p>A comma-separated list of one or more tag keys whose tags are to be removed from the\n            specified resource.</p>",
+                        "smithy.api#httpQuery": "TagKeys",
                         "smithy.api#required": {}
                     }
                 }
@@ -9114,7 +10426,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the number of requested data processing units for the capacity reservation\n            with the specified name.</p>"
+                "smithy.api#documentation": "<p>Updates the number of requested data processing units for the capacity reservation\n            with the specified name.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/capacity-reservations/{Name}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdateCapacityReservationInput": {
@@ -9131,6 +10448,7 @@
                     "target": "com.amazonaws.athena#CapacityReservationName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the capacity reservation.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 }
@@ -9163,7 +10481,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the data catalog that has the specified name.</p>"
+                "smithy.api#documentation": "<p>Updates the data catalog that has the specified name.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/data-catalogs/{Name}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdateDataCatalogInput": {
@@ -9173,6 +10496,7 @@
                     "target": "com.amazonaws.athena#CatalogNameString",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the data catalog to update. The catalog name must be unique for the\n                Amazon Web Services account and can use a maximum of 127 alphanumeric, underscore, at\n            sign, or hyphen characters. The remainder of the length constraint of 256 is reserved\n            for use by Athena.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9225,6 +10549,11 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Updates a <a>NamedQuery</a> object. The database or workgroup cannot be\n            updated.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/named-queries/{NamedQueryId}",
+                    "code": 200
+                },
                 "smithy.api#idempotent": {}
             }
         },
@@ -9235,6 +10564,7 @@
                     "target": "com.amazonaws.athena#NamedQueryId",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique identifier (UUID) of the query.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9290,7 +10620,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the contents of a Spark notebook.</p>"
+                "smithy.api#documentation": "<p>Updates the contents of a Spark notebook.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/notebooks/{NotebookId}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdateNotebookInput": {
@@ -9300,6 +10635,7 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook to update.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9354,7 +10690,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the metadata for a notebook.</p>"
+                "smithy.api#documentation": "<p>Updates the metadata for a notebook.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/notebooks/{NotebookId}/metadata",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdateNotebookMetadataInput": {
@@ -9364,6 +10705,7 @@
                     "target": "com.amazonaws.athena#NotebookId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the notebook to update the metadata for.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9419,7 +10761,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates a prepared statement.</p>"
+                "smithy.api#documentation": "<p>Updates a prepared statement.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdatePreparedStatementInput": {
@@ -9429,6 +10776,7 @@
                     "target": "com.amazonaws.athena#StatementName",
                     "traits": {
                         "smithy.api#documentation": "<p>The name of the prepared statement.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9436,6 +10784,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The workgroup for the prepared statement.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9464,6 +10813,92 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.athena#UpdateSystemTableConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.athena#UpdateSystemTableConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.athena#UpdateSystemTableConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.athena#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.athena#InvalidRequestException"
+                },
+                {
+                    "target": "com.amazonaws.athena#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.athena#TooManyRequestsException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates the account-level system tables configuration. If no configuration exists, use\n            <a>CreateSystemTableConfiguration</a> to create one. Fields that you omit\n            retain their current values.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/system-tables/configurations/{TableName}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.athena#UpdateSystemTableConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration to update. The only accepted value is\n            <code>ALL</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.athena#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use\n            for encrypting the system table data. The encryption key is immutable while the system\n            table exists, so a change takes effect only after the table has been deleted.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.athena#UpdateSystemTableConfigurationOutput": {
+            "type": "structure",
+            "members": {
+                "TableName": {
+                    "target": "com.amazonaws.athena#SystemTableName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The system table configuration. Always <code>ALL</code>.</p>"
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.athena#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used\n            for encrypting the system table data.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was created.</p>"
+                    }
+                },
+                "LastModifiedAt": {
+                    "target": "com.amazonaws.athena#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the system table configuration was last modified.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.athena#UpdateWorkGroup": {
             "type": "operation",
             "input": {
@@ -9481,7 +10916,12 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the workgroup with the specified name. The workgroup's name cannot be changed.\n            Only <code>ConfigurationUpdates</code> can be specified.</p>"
+                "smithy.api#documentation": "<p>Updates the workgroup with the specified name. The workgroup's name cannot be changed.\n            Only <code>ConfigurationUpdates</code> can be specified.</p>",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/workgroups/{WorkGroup}",
+                    "code": 200
+                }
             }
         },
         "com.amazonaws.athena#UpdateWorkGroupInput": {
@@ -9491,6 +10931,7 @@
                     "target": "com.amazonaws.athena#WorkGroupName",
                     "traits": {
                         "smithy.api#documentation": "<p>The specified workgroup that will be updated.</p>",
+                        "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
                 },
@@ -9611,7 +11052,7 @@
                 "EngineVersion": {
                     "target": "com.amazonaws.athena#EngineVersion",
                     "traits": {
-                        "smithy.api#documentation": "<p>The engine version that all queries running on the workgroup use. Queries on the\n                <code>AmazonAthenaPreviewFunctionality</code> workgroup run on the preview engine\n            regardless of this setting.</p>"
+                        "smithy.api#documentation": "<p>The engine version that all queries running on the workgroup use.</p>"
                     }
                 },
                 "AdditionalConfiguration": {
@@ -9629,7 +11070,7 @@
                 "MonitoringConfiguration": {
                     "target": "com.amazonaws.athena#MonitoringConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, \n            Amazon CloudWatch log groups etc.</p>"
+                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,\n            Amazon CloudWatch log groups etc.</p>"
                     }
                 },
                 "EngineConfiguration": {
@@ -9657,6 +11098,12 @@
                     "target": "com.amazonaws.athena#QueryResultsS3AccessGrantsConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether Amazon S3 access grants are enabled for query\n            results.</p>"
+                    }
+                },
+                "SystemTableStatuses": {
+                    "target": "com.amazonaws.athena#SystemTableStatusList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The read-only enablement status of each system table for the account. This field is\n            returned by <a>GetWorkGroup</a> and is ignored on write.</p>"
                     }
                 }
             },
@@ -9712,7 +11159,7 @@
                 "EngineVersion": {
                     "target": "com.amazonaws.athena#EngineVersion",
                     "traits": {
-                        "smithy.api#documentation": "<p>The engine version requested when a workgroup is updated. After the update, all\n            queries on the workgroup run on the requested engine version. If no value was previously\n            set, the default is Auto. Queries on the <code>AmazonAthenaPreviewFunctionality</code>\n            workgroup run on the preview engine regardless of this setting.</p>"
+                        "smithy.api#documentation": "<p>The engine version requested when a workgroup is updated. After the update, all\n            queries on the workgroup run on the requested engine version. If no value was previously\n            set, the default is Auto.</p>"
                     }
                 },
                 "RemoveCustomerContentEncryptionConfiguration": {
@@ -9751,7 +11198,7 @@
                 "MonitoringConfiguration": {
                     "target": "com.amazonaws.athena#MonitoringConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets, \n            Amazon CloudWatch log groups etc.</p>"
+                        "smithy.api#documentation": "<p>Contains the configuration settings for managed log persistence, delivering logs to Amazon S3 buckets,\n            Amazon CloudWatch log groups etc.</p>"
                     }
                 },
                 "EngineConfiguration": {
@@ -9830,7 +11277,7 @@
                 "EngineVersion": {
                     "target": "com.amazonaws.athena#EngineVersion",
                     "traits": {
-                        "smithy.api#documentation": "<p>The engine version setting for all queries on the workgroup. Queries on the\n                <code>AmazonAthenaPreviewFunctionality</code> workgroup run on the preview engine\n            regardless of this setting.</p>"
+                        "smithy.api#documentation": "<p>The engine version setting for all queries on the workgroup.</p>"
                     }
                 },
                 "IdentityCenterApplicationArn": {

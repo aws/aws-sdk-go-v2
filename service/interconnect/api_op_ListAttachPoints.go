@@ -11,8 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists all Attach Points the caller has access to that are valid for the
-// specified Environment.
+// Lists all AttachPoint options the caller has access to that are valid for the specified Environment.
 func (c *Client) ListAttachPoints(ctx context.Context, params *ListAttachPointsInput, optFns ...func(*Options)) (*ListAttachPointsOutput, error) {
 	if params == nil {
 		params = &ListAttachPointsInput{}
@@ -86,7 +85,9 @@ func (v *ListAttachPointsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListAttachPointsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttachPointDescriptorList(s, schemas.ListAttachPointsResponse_attachPoints, v.AttachPoints)
+	if v.AttachPoints != nil {
+		serializeAttachPointDescriptorList(s, schemas.ListAttachPointsResponse_attachPoints, v.AttachPoints)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAttachPointsResponse_nextToken, *v.NextToken)
 	}

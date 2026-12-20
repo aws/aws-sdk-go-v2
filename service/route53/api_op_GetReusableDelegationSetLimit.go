@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,6 +51,21 @@ type GetReusableDelegationSetLimitInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReusableDelegationSetLimitInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReusableDelegationSetLimitRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReusableDelegationSetLimitInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSetId != nil {
+		s.WriteString(schemas.GetReusableDelegationSetLimitRequest_DelegationSetId, *v.DelegationSetId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.GetReusableDelegationSetLimitRequest_Type, string(v.Type))
+	}
+}
+
 // A complex type that contains the requested limit.
 type GetReusableDelegationSetLimitOutput struct {
 
@@ -70,13 +87,37 @@ type GetReusableDelegationSetLimitOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReusableDelegationSetLimitOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReusableDelegationSetLimitResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReusableDelegationSetLimitOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt64(schemas.GetReusableDelegationSetLimitResponse_Count, v.Count)
+	if v.Limit != nil {
+		s.WriteStruct(schemas.GetReusableDelegationSetLimitResponse_Limit)
+		v.Limit.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetReusableDelegationSetLimitOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReusableDelegationSetLimitResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReusableDelegationSetLimitResponse_Count:
+			return d.ReadInt64(schemas.GetReusableDelegationSetLimitResponse_Count, &v.Count)
+		case schemas.GetReusableDelegationSetLimitResponse_Limit:
+			v.Limit = &types.ReusableDelegationSetLimit{}
+			return v.Limit.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReusableDelegationSetLimitMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetReusableDelegationSetLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReusableDelegationSetLimit, schemas.GetReusableDelegationSetLimitRequest, schemas.GetReusableDelegationSetLimitResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetReusableDelegationSetLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReusableDelegationSetLimit, schemas.GetReusableDelegationSetLimitRequest, schemas.GetReusableDelegationSetLimitResponse), output: &GetReusableDelegationSetLimitOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

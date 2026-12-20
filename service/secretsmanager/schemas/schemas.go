@@ -4,1773 +4,1657 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetSecretValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "BatchGetSecretValue",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelRotateSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CancelRotateSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CreateSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DescribeSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRandomPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetRandomPassword",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSecretValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetSecretValue",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecrets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecrets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecretVersionIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecretVersionIds",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutSecretValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutSecretValue",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveRegionsFromReplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RemoveRegionsFromReplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var ReplicateSecretToRegions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicateSecretToRegions",
-}, smithy.ShapeTypeOperation, 0)
-
-var RestoreSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RestoreSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var RotateSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotateSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopReplicationToReplica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "StopReplicationToReplica",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecret",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSecretVersionStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecretVersionStage",
-}, smithy.ShapeTypeOperation, 0)
-
-var ValidateResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ValidateResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var _secretsmanager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "secretsmanager",
-}, smithy.ShapeTypeService, 0)
-
-var Secretsmanager = smithy.NewServiceSchema(_secretsmanager, "2017-10-17")
-
-var _AddReplicaRegionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "AddReplicaRegionListType",
-}, smithy.ShapeTypeList, 1)
-var _AddReplicaRegionListType_member *smithy.Schema
-
-var _APIErrorListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "APIErrorListType",
-}, smithy.ShapeTypeList, 1)
-var _APIErrorListType_member *smithy.Schema
-
-var APIErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "APIErrorType",
-}, smithy.ShapeTypeStructure, 3)
-var APIErrorType_SecretId *smithy.Schema
-
-var APIErrorType_ErrorCode *smithy.Schema
-
-var APIErrorType_Message *smithy.Schema
-
-var _AutomaticallyRotateAfterDaysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "AutomaticallyRotateAfterDaysType",
-}, smithy.ShapeTypeLong, 0)
-
-var _BooleanType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "BooleanType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientRequestTokenType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ClientRequestTokenType",
-}, smithy.ShapeTypeString, 0)
-
-var _CreatedDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CreatedDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DecryptionFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DecryptionFailure",
-}, smithy.ShapeTypeStructure, 1)
-var DecryptionFailure_Message *smithy.Schema
-
-var _DeletedDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeletedDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DeletionDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeletionDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DescriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DescriptionType",
-}, smithy.ShapeTypeString, 0)
-
-var _DurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DurationType",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "EncryptionFailure",
-}, smithy.ShapeTypeStructure, 1)
-var EncryptionFailure_Message *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExcludeCharactersType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExcludeCharactersType",
-}, smithy.ShapeTypeString, 0)
-
-var _ExcludeLowercaseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExcludeLowercaseType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ExcludeNumbersType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExcludeNumbersType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ExcludePunctuationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExcludePunctuationType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ExcludeUppercaseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExcludeUppercaseType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ExternalSecretRotationMetadataItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExternalSecretRotationMetadataItem",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalSecretRotationMetadataItem_Key *smithy.Schema
-
-var ExternalSecretRotationMetadataItem_Value *smithy.Schema
-
-var _ExternalSecretRotationMetadataItemKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExternalSecretRotationMetadataItemKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalSecretRotationMetadataItemValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExternalSecretRotationMetadataItemValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalSecretRotationMetadataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ExternalSecretRotationMetadataType",
-}, smithy.ShapeTypeList, 1)
-var _ExternalSecretRotationMetadataType_member *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Key *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var FilterNameStringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "FilterNameStringType",
-}, smithy.ShapeTypeEnum, 7)
-var FilterNameStringType_description *smithy.Schema
-
-var FilterNameStringType_name *smithy.Schema
-
-var FilterNameStringType_tag_key *smithy.Schema
-
-var FilterNameStringType_tag_value *smithy.Schema
-
-var FilterNameStringType_primary_region *smithy.Schema
-
-var FilterNameStringType_owning_service *smithy.Schema
-
-var FilterNameStringType_all *smithy.Schema
-
-var _FiltersListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "FiltersListType",
-}, smithy.ShapeTypeList, 1)
-var _FiltersListType_member *smithy.Schema
-
-var _FilterValuesStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "FilterValuesStringList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValuesStringList_member *smithy.Schema
-
-var _FilterValueStringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "FilterValueStringType",
-}, smithy.ShapeTypeString, 0)
-
-var _IncludeSpaceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "IncludeSpaceType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var InternalServiceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "InternalServiceError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServiceError_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidParameterException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRequestException_Message *smithy.Schema
-
-var _KmsKeyIdListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "KmsKeyIdListType",
-}, smithy.ShapeTypeList, 1)
-var _KmsKeyIdListType_member *smithy.Schema
-
-var _KmsKeyIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "KmsKeyIdType",
-}, smithy.ShapeTypeString, 0)
-
-var _LastAccessedDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "LastAccessedDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LastChangedDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "LastChangedDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LastRotatedDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "LastRotatedDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_Message *smithy.Schema
-
-var MalformedPolicyDocumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "MalformedPolicyDocumentException",
-}, smithy.ShapeTypeStructure, 1)
-var MalformedPolicyDocumentException_Message *smithy.Schema
-
-var _MaxResultsBatchType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "MaxResultsBatchType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "MaxResultsType",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MedeaTypeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "MedeaTypeType",
-}, smithy.ShapeTypeString, 0)
-
-var _NameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "NameType",
-}, smithy.ShapeTypeString, 0)
-
-var _NextRotationDateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "NextRotationDateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _NextTokenType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "NextTokenType",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyResourcePolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "NonEmptyResourcePolicyType",
-}, smithy.ShapeTypeString, 0)
-
-var _OwningServiceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "OwningServiceType",
-}, smithy.ShapeTypeString, 0)
-
-var _PasswordLengthType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PasswordLengthType",
-}, smithy.ShapeTypeLong, 0)
-
-var PreconditionNotMetException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PreconditionNotMetException",
-}, smithy.ShapeTypeStructure, 1)
-var PreconditionNotMetException_Message *smithy.Schema
-
-var PublicPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PublicPolicyException",
-}, smithy.ShapeTypeStructure, 1)
-var PublicPolicyException_Message *smithy.Schema
-
-var _RandomPasswordType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RandomPasswordType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _RecoveryWindowInDaysType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RecoveryWindowInDaysType",
-}, smithy.ShapeTypeLong, 0)
-
-var _RegionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RegionType",
-}, smithy.ShapeTypeString, 0)
-
-var _RemoveReplicaRegionListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RemoveReplicaRegionListType",
-}, smithy.ShapeTypeList, 1)
-var _RemoveReplicaRegionListType_member *smithy.Schema
-
-var ReplicaRegionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicaRegionType",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicaRegionType_Region *smithy.Schema
-
-var ReplicaRegionType_KmsKeyId *smithy.Schema
-
-var _ReplicationStatusListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicationStatusListType",
-}, smithy.ShapeTypeList, 1)
-var _ReplicationStatusListType_member *smithy.Schema
-
-var ReplicationStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicationStatusType",
-}, smithy.ShapeTypeStructure, 5)
-var ReplicationStatusType_Region *smithy.Schema
-
-var ReplicationStatusType_KmsKeyId *smithy.Schema
-
-var ReplicationStatusType_Status *smithy.Schema
-
-var ReplicationStatusType_StatusMessage *smithy.Schema
-
-var ReplicationStatusType_LastAccessedDate *smithy.Schema
-
-var _RequireEachIncludedTypeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RequireEachIncludedTypeType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ResourceExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ResourceExistsException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceExistsException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _RoleARNType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RoleARNType",
-}, smithy.ShapeTypeString, 0)
-
-var _RotationEnabledType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotationEnabledType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _RotationLambdaARNType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotationLambdaARNType",
-}, smithy.ShapeTypeString, 0)
-
-var RotationRulesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotationRulesType",
-}, smithy.ShapeTypeStructure, 3)
-var RotationRulesType_AutomaticallyAfterDays *smithy.Schema
-
-var RotationRulesType_Duration *smithy.Schema
-
-var RotationRulesType_ScheduleExpression *smithy.Schema
-
-var _RotationTokenType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotationTokenType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ScheduleExpressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ScheduleExpressionType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretARNType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretARNType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretBinaryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretBinaryType",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _SecretIdListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretIdListType",
-}, smithy.ShapeTypeList, 1)
-var _SecretIdListType_member *smithy.Schema
-
-var _SecretIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretIdType",
-}, smithy.ShapeTypeString, 0)
-
-var SecretListEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretListEntry",
-}, smithy.ShapeTypeStructure, 20)
-var SecretListEntry_ARN *smithy.Schema
-
-var SecretListEntry_Name *smithy.Schema
-
-var SecretListEntry_Type *smithy.Schema
-
-var SecretListEntry_Description *smithy.Schema
-
-var SecretListEntry_KmsKeyId *smithy.Schema
-
-var SecretListEntry_RotationEnabled *smithy.Schema
-
-var SecretListEntry_RotationLambdaARN *smithy.Schema
-
-var SecretListEntry_RotationRules *smithy.Schema
-
-var SecretListEntry_ExternalSecretRotationMetadata *smithy.Schema
-
-var SecretListEntry_ExternalSecretRotationRoleArn *smithy.Schema
-
-var SecretListEntry_LastRotatedDate *smithy.Schema
-
-var SecretListEntry_LastChangedDate *smithy.Schema
-
-var SecretListEntry_LastAccessedDate *smithy.Schema
-
-var SecretListEntry_DeletedDate *smithy.Schema
-
-var SecretListEntry_NextRotationDate *smithy.Schema
-
-var SecretListEntry_Tags *smithy.Schema
-
-var SecretListEntry_SecretVersionsToStages *smithy.Schema
-
-var SecretListEntry_OwningService *smithy.Schema
-
-var SecretListEntry_CreatedDate *smithy.Schema
-
-var SecretListEntry_PrimaryRegion *smithy.Schema
-
-var _SecretListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretListType",
-}, smithy.ShapeTypeList, 1)
-var _SecretListType_member *smithy.Schema
-
-var _SecretNameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretNameType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretStringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretStringType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SecretValueEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretValueEntry",
-}, smithy.ShapeTypeStructure, 7)
-var SecretValueEntry_ARN *smithy.Schema
-
-var SecretValueEntry_Name *smithy.Schema
-
-var SecretValueEntry_VersionId *smithy.Schema
-
-var SecretValueEntry_SecretBinary *smithy.Schema
-
-var SecretValueEntry_SecretString *smithy.Schema
-
-var SecretValueEntry_VersionStages *smithy.Schema
-
-var SecretValueEntry_CreatedDate *smithy.Schema
-
-var _SecretValuesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretValuesType",
-}, smithy.ShapeTypeList, 1)
-var _SecretValuesType_member *smithy.Schema
-
-var _SecretVersionIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionIdType",
-}, smithy.ShapeTypeString, 0)
-
-var SecretVersionsListEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionsListEntry",
-}, smithy.ShapeTypeStructure, 5)
-var SecretVersionsListEntry_VersionId *smithy.Schema
-
-var SecretVersionsListEntry_VersionStages *smithy.Schema
-
-var SecretVersionsListEntry_LastAccessedDate *smithy.Schema
-
-var SecretVersionsListEntry_CreatedDate *smithy.Schema
-
-var SecretVersionsListEntry_KmsKeyIds *smithy.Schema
-
-var _SecretVersionsListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionsListType",
-}, smithy.ShapeTypeList, 1)
-var _SecretVersionsListType_member *smithy.Schema
-
-var _SecretVersionStagesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionStagesType",
-}, smithy.ShapeTypeList, 1)
-var _SecretVersionStagesType_member *smithy.Schema
-
-var _SecretVersionStageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionStageType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretVersionsToStagesMapType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SecretVersionsToStagesMapType",
-}, smithy.ShapeTypeMap, 2)
-var _SecretVersionsToStagesMapType_key *smithy.Schema
-
-var _SecretVersionsToStagesMapType_value *smithy.Schema
-
-var SortByType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SortByType",
-}, smithy.ShapeTypeEnum, 4)
-var SortByType_created_date *smithy.Schema
-
-var SortByType_last_accessed_date *smithy.Schema
-
-var SortByType_last_changed_date *smithy.Schema
-
-var SortByType_name *smithy.Schema
-
-var SortOrderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "SortOrderType",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrderType_asc *smithy.Schema
-
-var SortOrderType_desc *smithy.Schema
-
-var _StatusMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "StatusMessageType",
-}, smithy.ShapeTypeString, 0)
-
-var StatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "StatusType",
-}, smithy.ShapeTypeEnum, 3)
-var StatusType_InSync *smithy.Schema
-
-var StatusType_Failed *smithy.Schema
-
-var StatusType_InProgress *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKeyListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagKeyListType",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyListType_member *smithy.Schema
-
-var _TagKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var _TagListType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagListType",
-}, smithy.ShapeTypeList, 1)
-var _TagListType_member *smithy.Schema
-
-var _TagValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _TimestampType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TimestampType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var ValidationErrorsEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ValidationErrorsEntry",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationErrorsEntry_CheckName *smithy.Schema
-
-var ValidationErrorsEntry_ErrorMessage *smithy.Schema
-
-var _ValidationErrorsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ValidationErrorsType",
-}, smithy.ShapeTypeList, 1)
-var _ValidationErrorsType_member *smithy.Schema
-
-var BatchGetSecretValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "BatchGetSecretValueRequest",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetSecretValueRequest_SecretIdList *smithy.Schema
-
-var BatchGetSecretValueRequest_Filters *smithy.Schema
-
-var BatchGetSecretValueRequest_MaxResults *smithy.Schema
-
-var BatchGetSecretValueRequest_NextToken *smithy.Schema
-
-var BatchGetSecretValueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "BatchGetSecretValueResponse",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetSecretValueResponse_SecretValues *smithy.Schema
-
-var BatchGetSecretValueResponse_NextToken *smithy.Schema
-
-var BatchGetSecretValueResponse_Errors *smithy.Schema
-
-var CancelRotateSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CancelRotateSecretRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelRotateSecretRequest_SecretId *smithy.Schema
-
-var CancelRotateSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CancelRotateSecretResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CancelRotateSecretResponse_ARN *smithy.Schema
-
-var CancelRotateSecretResponse_Name *smithy.Schema
-
-var CancelRotateSecretResponse_VersionId *smithy.Schema
-
-var CreateSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CreateSecretRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateSecretRequest_Name *smithy.Schema
-
-var CreateSecretRequest_ClientRequestToken *smithy.Schema
-
-var CreateSecretRequest_Description *smithy.Schema
-
-var CreateSecretRequest_KmsKeyId *smithy.Schema
-
-var CreateSecretRequest_SecretBinary *smithy.Schema
-
-var CreateSecretRequest_SecretString *smithy.Schema
-
-var CreateSecretRequest_Tags *smithy.Schema
-
-var CreateSecretRequest_AddReplicaRegions *smithy.Schema
-
-var CreateSecretRequest_ForceOverwriteReplicaSecret *smithy.Schema
-
-var CreateSecretRequest_Type *smithy.Schema
-
-var CreateSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "CreateSecretResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSecretResponse_ARN *smithy.Schema
-
-var CreateSecretResponse_Name *smithy.Schema
-
-var CreateSecretResponse_VersionId *smithy.Schema
-
-var CreateSecretResponse_ReplicationStatus *smithy.Schema
-
-var DeleteResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourcePolicyRequest_SecretId *smithy.Schema
-
-var DeleteResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourcePolicyResponse_ARN *smithy.Schema
-
-var DeleteResourcePolicyResponse_Name *smithy.Schema
-
-var DeleteSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteSecretRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteSecretRequest_SecretId *smithy.Schema
-
-var DeleteSecretRequest_RecoveryWindowInDays *smithy.Schema
-
-var DeleteSecretRequest_ForceDeleteWithoutRecovery *smithy.Schema
-
-var DeleteSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DeleteSecretResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteSecretResponse_ARN *smithy.Schema
-
-var DeleteSecretResponse_Name *smithy.Schema
-
-var DeleteSecretResponse_DeletionDate *smithy.Schema
-
-var DescribeSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DescribeSecretRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecretRequest_SecretId *smithy.Schema
-
-var DescribeSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "DescribeSecretResponse",
-}, smithy.ShapeTypeStructure, 21)
-var DescribeSecretResponse_ARN *smithy.Schema
-
-var DescribeSecretResponse_Name *smithy.Schema
-
-var DescribeSecretResponse_Type *smithy.Schema
-
-var DescribeSecretResponse_Description *smithy.Schema
-
-var DescribeSecretResponse_KmsKeyId *smithy.Schema
-
-var DescribeSecretResponse_RotationEnabled *smithy.Schema
-
-var DescribeSecretResponse_RotationLambdaARN *smithy.Schema
-
-var DescribeSecretResponse_RotationRules *smithy.Schema
-
-var DescribeSecretResponse_ExternalSecretRotationMetadata *smithy.Schema
-
-var DescribeSecretResponse_ExternalSecretRotationRoleArn *smithy.Schema
-
-var DescribeSecretResponse_LastRotatedDate *smithy.Schema
-
-var DescribeSecretResponse_LastChangedDate *smithy.Schema
-
-var DescribeSecretResponse_LastAccessedDate *smithy.Schema
-
-var DescribeSecretResponse_DeletedDate *smithy.Schema
-
-var DescribeSecretResponse_NextRotationDate *smithy.Schema
-
-var DescribeSecretResponse_Tags *smithy.Schema
-
-var DescribeSecretResponse_VersionIdsToStages *smithy.Schema
-
-var DescribeSecretResponse_OwningService *smithy.Schema
-
-var DescribeSecretResponse_CreatedDate *smithy.Schema
-
-var DescribeSecretResponse_PrimaryRegion *smithy.Schema
-
-var DescribeSecretResponse_ReplicationStatus *smithy.Schema
-
-var GetRandomPasswordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetRandomPasswordRequest",
-}, smithy.ShapeTypeStructure, 8)
-var GetRandomPasswordRequest_PasswordLength *smithy.Schema
-
-var GetRandomPasswordRequest_ExcludeCharacters *smithy.Schema
-
-var GetRandomPasswordRequest_ExcludeNumbers *smithy.Schema
-
-var GetRandomPasswordRequest_ExcludePunctuation *smithy.Schema
-
-var GetRandomPasswordRequest_ExcludeUppercase *smithy.Schema
-
-var GetRandomPasswordRequest_ExcludeLowercase *smithy.Schema
-
-var GetRandomPasswordRequest_IncludeSpace *smithy.Schema
-
-var GetRandomPasswordRequest_RequireEachIncludedType *smithy.Schema
-
-var GetRandomPasswordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetRandomPasswordResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRandomPasswordResponse_RandomPassword *smithy.Schema
-
-var GetResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyRequest_SecretId *smithy.Schema
-
-var GetResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetResourcePolicyResponse_ARN *smithy.Schema
-
-var GetResourcePolicyResponse_Name *smithy.Schema
-
-var GetResourcePolicyResponse_ResourcePolicy *smithy.Schema
-
-var GetSecretValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetSecretValueRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetSecretValueRequest_SecretId *smithy.Schema
-
-var GetSecretValueRequest_VersionId *smithy.Schema
-
-var GetSecretValueRequest_VersionStage *smithy.Schema
-
-var GetSecretValueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "GetSecretValueResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetSecretValueResponse_ARN *smithy.Schema
-
-var GetSecretValueResponse_Name *smithy.Schema
-
-var GetSecretValueResponse_VersionId *smithy.Schema
-
-var GetSecretValueResponse_SecretBinary *smithy.Schema
-
-var GetSecretValueResponse_SecretString *smithy.Schema
-
-var GetSecretValueResponse_VersionStages *smithy.Schema
-
-var GetSecretValueResponse_CreatedDate *smithy.Schema
-
-var ListSecretsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecretsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListSecretsRequest_IncludePlannedDeletion *smithy.Schema
-
-var ListSecretsRequest_MaxResults *smithy.Schema
-
-var ListSecretsRequest_NextToken *smithy.Schema
-
-var ListSecretsRequest_Filters *smithy.Schema
-
-var ListSecretsRequest_SortOrder *smithy.Schema
-
-var ListSecretsRequest_SortBy *smithy.Schema
-
-var ListSecretsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecretsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecretsResponse_SecretList *smithy.Schema
-
-var ListSecretsResponse_NextToken *smithy.Schema
-
-var ListSecretVersionIdsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecretVersionIdsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSecretVersionIdsRequest_SecretId *smithy.Schema
-
-var ListSecretVersionIdsRequest_MaxResults *smithy.Schema
-
-var ListSecretVersionIdsRequest_NextToken *smithy.Schema
-
-var ListSecretVersionIdsRequest_IncludeDeprecated *smithy.Schema
-
-var ListSecretVersionIdsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ListSecretVersionIdsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListSecretVersionIdsResponse_Versions *smithy.Schema
-
-var ListSecretVersionIdsResponse_NextToken *smithy.Schema
-
-var ListSecretVersionIdsResponse_ARN *smithy.Schema
-
-var ListSecretVersionIdsResponse_Name *smithy.Schema
-
-var PutResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutResourcePolicyRequest_SecretId *smithy.Schema
-
-var PutResourcePolicyRequest_ResourcePolicy *smithy.Schema
-
-var PutResourcePolicyRequest_BlockPublicPolicy *smithy.Schema
-
-var PutResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutResourcePolicyResponse_ARN *smithy.Schema
-
-var PutResourcePolicyResponse_Name *smithy.Schema
-
-var PutSecretValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutSecretValueRequest",
-}, smithy.ShapeTypeStructure, 6)
-var PutSecretValueRequest_SecretId *smithy.Schema
-
-var PutSecretValueRequest_ClientRequestToken *smithy.Schema
-
-var PutSecretValueRequest_SecretBinary *smithy.Schema
-
-var PutSecretValueRequest_SecretString *smithy.Schema
-
-var PutSecretValueRequest_VersionStages *smithy.Schema
-
-var PutSecretValueRequest_RotationToken *smithy.Schema
-
-var PutSecretValueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "PutSecretValueResponse",
-}, smithy.ShapeTypeStructure, 4)
-var PutSecretValueResponse_ARN *smithy.Schema
-
-var PutSecretValueResponse_Name *smithy.Schema
-
-var PutSecretValueResponse_VersionId *smithy.Schema
-
-var PutSecretValueResponse_VersionStages *smithy.Schema
-
-var RemoveRegionsFromReplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RemoveRegionsFromReplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveRegionsFromReplicationRequest_SecretId *smithy.Schema
-
-var RemoveRegionsFromReplicationRequest_RemoveReplicaRegions *smithy.Schema
-
-var RemoveRegionsFromReplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RemoveRegionsFromReplicationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveRegionsFromReplicationResponse_ARN *smithy.Schema
-
-var RemoveRegionsFromReplicationResponse_ReplicationStatus *smithy.Schema
-
-var ReplicateSecretToRegionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicateSecretToRegionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ReplicateSecretToRegionsRequest_SecretId *smithy.Schema
-
-var ReplicateSecretToRegionsRequest_AddReplicaRegions *smithy.Schema
-
-var ReplicateSecretToRegionsRequest_ForceOverwriteReplicaSecret *smithy.Schema
-
-var ReplicateSecretToRegionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ReplicateSecretToRegionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicateSecretToRegionsResponse_ARN *smithy.Schema
-
-var ReplicateSecretToRegionsResponse_ReplicationStatus *smithy.Schema
-
-var RestoreSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RestoreSecretRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RestoreSecretRequest_SecretId *smithy.Schema
-
-var RestoreSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RestoreSecretResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RestoreSecretResponse_ARN *smithy.Schema
-
-var RestoreSecretResponse_Name *smithy.Schema
-
-var RotateSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotateSecretRequest",
-}, smithy.ShapeTypeStructure, 7)
-var RotateSecretRequest_SecretId *smithy.Schema
-
-var RotateSecretRequest_ClientRequestToken *smithy.Schema
-
-var RotateSecretRequest_RotationLambdaARN *smithy.Schema
-
-var RotateSecretRequest_RotationRules *smithy.Schema
-
-var RotateSecretRequest_ExternalSecretRotationMetadata *smithy.Schema
-
-var RotateSecretRequest_ExternalSecretRotationRoleArn *smithy.Schema
-
-var RotateSecretRequest_RotateImmediately *smithy.Schema
-
-var RotateSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "RotateSecretResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RotateSecretResponse_ARN *smithy.Schema
-
-var RotateSecretResponse_Name *smithy.Schema
-
-var RotateSecretResponse_VersionId *smithy.Schema
-
-var StopReplicationToReplicaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "StopReplicationToReplicaRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopReplicationToReplicaRequest_SecretId *smithy.Schema
-
-var StopReplicationToReplicaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "StopReplicationToReplicaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopReplicationToReplicaResponse_ARN *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_SecretId *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_SecretId *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecretRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateSecretRequest_SecretId *smithy.Schema
-
-var UpdateSecretRequest_ClientRequestToken *smithy.Schema
-
-var UpdateSecretRequest_Description *smithy.Schema
-
-var UpdateSecretRequest_KmsKeyId *smithy.Schema
-
-var UpdateSecretRequest_SecretBinary *smithy.Schema
-
-var UpdateSecretRequest_SecretString *smithy.Schema
-
-var UpdateSecretRequest_Type *smithy.Schema
-
-var UpdateSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecretResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSecretResponse_ARN *smithy.Schema
-
-var UpdateSecretResponse_Name *smithy.Schema
-
-var UpdateSecretResponse_VersionId *smithy.Schema
-
-var UpdateSecretVersionStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecretVersionStageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateSecretVersionStageRequest_SecretId *smithy.Schema
-
-var UpdateSecretVersionStageRequest_VersionStage *smithy.Schema
-
-var UpdateSecretVersionStageRequest_RemoveFromVersionId *smithy.Schema
-
-var UpdateSecretVersionStageRequest_MoveToVersionId *smithy.Schema
-
-var UpdateSecretVersionStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "UpdateSecretVersionStageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSecretVersionStageResponse_ARN *smithy.Schema
-
-var UpdateSecretVersionStageResponse_Name *smithy.Schema
-
-var ValidateResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ValidateResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ValidateResourcePolicyRequest_SecretId *smithy.Schema
-
-var ValidateResourcePolicyRequest_ResourcePolicy *smithy.Schema
-
-var ValidateResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.secretsmanager",
-	Name:      "ValidateResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ValidateResourcePolicyResponse_PolicyValidationPassed *smithy.Schema
-
-var ValidateResourcePolicyResponse_ValidationErrors *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ReplicaRegionType_Region = ReplicaRegionType.AddMember("Region", _RegionType)
-
-	ReplicaRegionType_KmsKeyId = ReplicaRegionType.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	_AddReplicaRegionListType_member = _AddReplicaRegionListType.AddMember("member", ReplicaRegionType)
-
-	APIErrorType_SecretId = APIErrorType.AddMember("SecretId", _SecretIdType)
-
-	APIErrorType_ErrorCode = APIErrorType.AddMember("ErrorCode", _ErrorCode)
-
-	APIErrorType_Message = APIErrorType.AddMember("Message", _ErrorMessage)
-
-	_APIErrorListType_member = _APIErrorListType.AddMember("member", APIErrorType)
-
-	DecryptionFailure_Message = DecryptionFailure.AddMember("Message", _ErrorMessage)
-
-	EncryptionFailure_Message = EncryptionFailure.AddMember("Message", _ErrorMessage)
-
-	ExternalSecretRotationMetadataItem_Key = ExternalSecretRotationMetadataItem.AddMember("Key", _ExternalSecretRotationMetadataItemKeyType)
-
-	ExternalSecretRotationMetadataItem_Value = ExternalSecretRotationMetadataItem.AddMember("Value", _ExternalSecretRotationMetadataItemValueType)
-
-	_ExternalSecretRotationMetadataType_member = _ExternalSecretRotationMetadataType.AddMember("member", ExternalSecretRotationMetadataItem)
-
-	FilterNameStringType_description = FilterNameStringType.AddMember("description", smithyprelude.Unit)
-
-	FilterNameStringType_name = FilterNameStringType.AddMember("name", smithyprelude.Unit)
-
-	FilterNameStringType_tag_key = FilterNameStringType.AddMember("tag_key", smithyprelude.Unit)
-
-	FilterNameStringType_tag_value = FilterNameStringType.AddMember("tag_value", smithyprelude.Unit)
-
-	FilterNameStringType_primary_region = FilterNameStringType.AddMember("primary_region", smithyprelude.Unit)
-
-	FilterNameStringType_owning_service = FilterNameStringType.AddMember("owning_service", smithyprelude.Unit)
-
-	FilterNameStringType_all = FilterNameStringType.AddMember("all", smithyprelude.Unit)
-
-	_FilterValuesStringList_member = _FilterValuesStringList.AddMember("member", _FilterValueStringType)
-
-	Filter_Key = Filter.AddMember("Key", FilterNameStringType)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValuesStringList)
-
-	_FiltersListType_member = _FiltersListType.AddMember("member", Filter)
-
-	InternalServiceError_Message = InternalServiceError.AddMember("Message", _ErrorMessage)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _ErrorMessage)
-
-	InvalidParameterException_Message = InvalidParameterException.AddMember("Message", _ErrorMessage)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _ErrorMessage)
-
-	_KmsKeyIdListType_member = _KmsKeyIdListType.AddMember("member", _KmsKeyIdType)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _ErrorMessage)
-
-	MalformedPolicyDocumentException_Message = MalformedPolicyDocumentException.AddMember("Message", _ErrorMessage)
-
-	PreconditionNotMetException_Message = PreconditionNotMetException.AddMember("Message", _ErrorMessage)
-
-	PublicPolicyException_Message = PublicPolicyException.AddMember("Message", _ErrorMessage)
-
-	_RemoveReplicaRegionListType_member = _RemoveReplicaRegionListType.AddMember("member", _RegionType)
-
-	StatusType_InSync = StatusType.AddMember("InSync", smithyprelude.Unit)
-
-	StatusType_Failed = StatusType.AddMember("Failed", smithyprelude.Unit)
-
-	StatusType_InProgress = StatusType.AddMember("InProgress", smithyprelude.Unit)
-
-	ReplicationStatusType_Region = ReplicationStatusType.AddMember("Region", _RegionType)
-
-	ReplicationStatusType_KmsKeyId = ReplicationStatusType.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	ReplicationStatusType_Status = ReplicationStatusType.AddMember("Status", StatusType)
-
-	ReplicationStatusType_StatusMessage = ReplicationStatusType.AddMember("StatusMessage", _StatusMessageType)
-
-	ReplicationStatusType_LastAccessedDate = ReplicationStatusType.AddMember("LastAccessedDate", _LastAccessedDateType)
-
-	_ReplicationStatusListType_member = _ReplicationStatusListType.AddMember("member", ReplicationStatusType)
-
-	ResourceExistsException_Message = ResourceExistsException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	RotationRulesType_AutomaticallyAfterDays = RotationRulesType.AddMember("AutomaticallyAfterDays", _AutomaticallyRotateAfterDaysType)
-
-	RotationRulesType_Duration = RotationRulesType.AddMember("Duration", _DurationType)
-
-	RotationRulesType_ScheduleExpression = RotationRulesType.AddMember("ScheduleExpression", _ScheduleExpressionType)
-
-	_SecretIdListType_member = _SecretIdListType.AddMember("member", _SecretIdType)
-
-	Tag_Key = Tag.AddMember("Key", _TagKeyType)
-
-	Tag_Value = Tag.AddMember("Value", _TagValueType)
-
-	_TagListType_member = _TagListType.AddMember("member", Tag)
-
-	_SecretVersionStagesType_member = _SecretVersionStagesType.AddMember("member", _SecretVersionStageType)
-
-	_SecretVersionsToStagesMapType_key = _SecretVersionsToStagesMapType.AddMember("key", _SecretVersionIdType)
-
-	_SecretVersionsToStagesMapType_value = _SecretVersionsToStagesMapType.AddMember("value", _SecretVersionStagesType)
-
-	SecretListEntry_ARN = SecretListEntry.AddMember("ARN", _SecretARNType)
-
-	SecretListEntry_Name = SecretListEntry.AddMember("Name", _SecretNameType)
-
-	SecretListEntry_Type = SecretListEntry.AddMember("Type", _MedeaTypeType)
-
-	SecretListEntry_Description = SecretListEntry.AddMember("Description", _DescriptionType)
-
-	SecretListEntry_KmsKeyId = SecretListEntry.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	SecretListEntry_RotationEnabled = SecretListEntry.AddMember("RotationEnabled", _RotationEnabledType)
-
-	SecretListEntry_RotationLambdaARN = SecretListEntry.AddMember("RotationLambdaARN", _RotationLambdaARNType)
-
-	SecretListEntry_RotationRules = SecretListEntry.AddMember("RotationRules", RotationRulesType)
-
-	SecretListEntry_ExternalSecretRotationMetadata = SecretListEntry.AddMember("ExternalSecretRotationMetadata", _ExternalSecretRotationMetadataType)
-
-	SecretListEntry_ExternalSecretRotationRoleArn = SecretListEntry.AddMember("ExternalSecretRotationRoleArn", _RoleARNType)
-
-	SecretListEntry_LastRotatedDate = SecretListEntry.AddMember("LastRotatedDate", _LastRotatedDateType)
-
-	SecretListEntry_LastChangedDate = SecretListEntry.AddMember("LastChangedDate", _LastChangedDateType)
-
-	SecretListEntry_LastAccessedDate = SecretListEntry.AddMember("LastAccessedDate", _LastAccessedDateType)
-
-	SecretListEntry_DeletedDate = SecretListEntry.AddMember("DeletedDate", _DeletedDateType)
-
-	SecretListEntry_NextRotationDate = SecretListEntry.AddMember("NextRotationDate", _NextRotationDateType)
-
-	SecretListEntry_Tags = SecretListEntry.AddMember("Tags", _TagListType)
-
-	SecretListEntry_SecretVersionsToStages = SecretListEntry.AddMember("SecretVersionsToStages", _SecretVersionsToStagesMapType)
-
-	SecretListEntry_OwningService = SecretListEntry.AddMember("OwningService", _OwningServiceType)
-
-	SecretListEntry_CreatedDate = SecretListEntry.AddMember("CreatedDate", _TimestampType)
-
-	SecretListEntry_PrimaryRegion = SecretListEntry.AddMember("PrimaryRegion", _RegionType)
-
-	_SecretListType_member = _SecretListType.AddMember("member", SecretListEntry)
-
-	SecretValueEntry_ARN = SecretValueEntry.AddMember("ARN", _SecretARNType)
-
-	SecretValueEntry_Name = SecretValueEntry.AddMember("Name", _SecretNameType)
-
-	SecretValueEntry_VersionId = SecretValueEntry.AddMember("VersionId", _SecretVersionIdType)
-
-	SecretValueEntry_SecretBinary = SecretValueEntry.AddMember("SecretBinary", _SecretBinaryType)
-
-	SecretValueEntry_SecretString = SecretValueEntry.AddMember("SecretString", _SecretStringType)
-
-	SecretValueEntry_VersionStages = SecretValueEntry.AddMember("VersionStages", _SecretVersionStagesType)
-
-	SecretValueEntry_CreatedDate = SecretValueEntry.AddMember("CreatedDate", _CreatedDateType)
-
-	_SecretValuesType_member = _SecretValuesType.AddMember("member", SecretValueEntry)
-
-	SecretVersionsListEntry_VersionId = SecretVersionsListEntry.AddMember("VersionId", _SecretVersionIdType)
-
-	SecretVersionsListEntry_VersionStages = SecretVersionsListEntry.AddMember("VersionStages", _SecretVersionStagesType)
-
-	SecretVersionsListEntry_LastAccessedDate = SecretVersionsListEntry.AddMember("LastAccessedDate", _LastAccessedDateType)
-
-	SecretVersionsListEntry_CreatedDate = SecretVersionsListEntry.AddMember("CreatedDate", _CreatedDateType)
-
-	SecretVersionsListEntry_KmsKeyIds = SecretVersionsListEntry.AddMember("KmsKeyIds", _KmsKeyIdListType)
-
-	_SecretVersionsListType_member = _SecretVersionsListType.AddMember("member", SecretVersionsListEntry)
-
-	SortByType_created_date = SortByType.AddMember("created_date", smithyprelude.Unit)
-
-	SortByType_last_accessed_date = SortByType.AddMember("last_accessed_date", smithyprelude.Unit)
-
-	SortByType_last_changed_date = SortByType.AddMember("last_changed_date", smithyprelude.Unit)
-
-	SortByType_name = SortByType.AddMember("name", smithyprelude.Unit)
-
-	SortOrderType_asc = SortOrderType.AddMember("asc", smithyprelude.Unit)
-
-	SortOrderType_desc = SortOrderType.AddMember("desc", smithyprelude.Unit)
-
-	_TagKeyListType_member = _TagKeyListType.AddMember("member", _TagKeyType)
-
-	ValidationErrorsEntry_CheckName = ValidationErrorsEntry.AddMember("CheckName", _NameType)
-
-	ValidationErrorsEntry_ErrorMessage = ValidationErrorsEntry.AddMember("ErrorMessage", _ErrorMessage)
-
-	_ValidationErrorsType_member = _ValidationErrorsType.AddMember("member", ValidationErrorsEntry)
-
-	BatchGetSecretValueRequest_SecretIdList = BatchGetSecretValueRequest.AddMember("SecretIdList", _SecretIdListType)
-
-	BatchGetSecretValueRequest_Filters = BatchGetSecretValueRequest.AddMember("Filters", _FiltersListType)
-
-	BatchGetSecretValueRequest_MaxResults = BatchGetSecretValueRequest.AddMember("MaxResults", _MaxResultsBatchType)
-
-	BatchGetSecretValueRequest_NextToken = BatchGetSecretValueRequest.AddMember("NextToken", _NextTokenType)
-
-	BatchGetSecretValueResponse_SecretValues = BatchGetSecretValueResponse.AddMember("SecretValues", _SecretValuesType)
-
-	BatchGetSecretValueResponse_NextToken = BatchGetSecretValueResponse.AddMember("NextToken", _NextTokenType)
-
-	BatchGetSecretValueResponse_Errors = BatchGetSecretValueResponse.AddMember("Errors", _APIErrorListType)
-
-	CancelRotateSecretRequest_SecretId = CancelRotateSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	CancelRotateSecretResponse_ARN = CancelRotateSecretResponse.AddMember("ARN", _SecretARNType)
-
-	CancelRotateSecretResponse_Name = CancelRotateSecretResponse.AddMember("Name", _SecretNameType)
-
-	CancelRotateSecretResponse_VersionId = CancelRotateSecretResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	CreateSecretRequest_Name = CreateSecretRequest.AddMember("Name", _NameType)
-
-	CreateSecretRequest_ClientRequestToken = CreateSecretRequest.AddMember("ClientRequestToken", _ClientRequestTokenType)
-
-	CreateSecretRequest_Description = CreateSecretRequest.AddMember("Description", _DescriptionType)
-
-	CreateSecretRequest_KmsKeyId = CreateSecretRequest.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	CreateSecretRequest_SecretBinary = CreateSecretRequest.AddMember("SecretBinary", _SecretBinaryType)
-
-	CreateSecretRequest_SecretString = CreateSecretRequest.AddMember("SecretString", _SecretStringType)
-
-	CreateSecretRequest_Tags = CreateSecretRequest.AddMember("Tags", _TagListType)
-
-	CreateSecretRequest_AddReplicaRegions = CreateSecretRequest.AddMember("AddReplicaRegions", _AddReplicaRegionListType)
-
-	CreateSecretRequest_ForceOverwriteReplicaSecret = CreateSecretRequest.AddMember("ForceOverwriteReplicaSecret", _BooleanType)
-
-	CreateSecretRequest_Type = CreateSecretRequest.AddMember("Type", _MedeaTypeType)
-
-	CreateSecretResponse_ARN = CreateSecretResponse.AddMember("ARN", _SecretARNType)
-
-	CreateSecretResponse_Name = CreateSecretResponse.AddMember("Name", _SecretNameType)
-
-	CreateSecretResponse_VersionId = CreateSecretResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	CreateSecretResponse_ReplicationStatus = CreateSecretResponse.AddMember("ReplicationStatus", _ReplicationStatusListType)
-
-	DeleteResourcePolicyRequest_SecretId = DeleteResourcePolicyRequest.AddMember("SecretId", _SecretIdType)
-
-	DeleteResourcePolicyResponse_ARN = DeleteResourcePolicyResponse.AddMember("ARN", _SecretARNType)
-
-	DeleteResourcePolicyResponse_Name = DeleteResourcePolicyResponse.AddMember("Name", _NameType)
-
-	DeleteSecretRequest_SecretId = DeleteSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	DeleteSecretRequest_RecoveryWindowInDays = DeleteSecretRequest.AddMember("RecoveryWindowInDays", _RecoveryWindowInDaysType)
-
-	DeleteSecretRequest_ForceDeleteWithoutRecovery = DeleteSecretRequest.AddMember("ForceDeleteWithoutRecovery", _BooleanType)
-
-	DeleteSecretResponse_ARN = DeleteSecretResponse.AddMember("ARN", _SecretARNType)
-
-	DeleteSecretResponse_Name = DeleteSecretResponse.AddMember("Name", _SecretNameType)
-
-	DeleteSecretResponse_DeletionDate = DeleteSecretResponse.AddMember("DeletionDate", _DeletionDateType)
-
-	DescribeSecretRequest_SecretId = DescribeSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	DescribeSecretResponse_ARN = DescribeSecretResponse.AddMember("ARN", _SecretARNType)
-
-	DescribeSecretResponse_Name = DescribeSecretResponse.AddMember("Name", _SecretNameType)
-
-	DescribeSecretResponse_Type = DescribeSecretResponse.AddMember("Type", _MedeaTypeType)
-
-	DescribeSecretResponse_Description = DescribeSecretResponse.AddMember("Description", _DescriptionType)
-
-	DescribeSecretResponse_KmsKeyId = DescribeSecretResponse.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	DescribeSecretResponse_RotationEnabled = DescribeSecretResponse.AddMember("RotationEnabled", _RotationEnabledType)
-
-	DescribeSecretResponse_RotationLambdaARN = DescribeSecretResponse.AddMember("RotationLambdaARN", _RotationLambdaARNType)
-
-	DescribeSecretResponse_RotationRules = DescribeSecretResponse.AddMember("RotationRules", RotationRulesType)
-
-	DescribeSecretResponse_ExternalSecretRotationMetadata = DescribeSecretResponse.AddMember("ExternalSecretRotationMetadata", _ExternalSecretRotationMetadataType)
-
-	DescribeSecretResponse_ExternalSecretRotationRoleArn = DescribeSecretResponse.AddMember("ExternalSecretRotationRoleArn", _RoleARNType)
-
-	DescribeSecretResponse_LastRotatedDate = DescribeSecretResponse.AddMember("LastRotatedDate", _LastRotatedDateType)
-
-	DescribeSecretResponse_LastChangedDate = DescribeSecretResponse.AddMember("LastChangedDate", _LastChangedDateType)
-
-	DescribeSecretResponse_LastAccessedDate = DescribeSecretResponse.AddMember("LastAccessedDate", _LastAccessedDateType)
-
-	DescribeSecretResponse_DeletedDate = DescribeSecretResponse.AddMember("DeletedDate", _DeletedDateType)
-
-	DescribeSecretResponse_NextRotationDate = DescribeSecretResponse.AddMember("NextRotationDate", _NextRotationDateType)
-
-	DescribeSecretResponse_Tags = DescribeSecretResponse.AddMember("Tags", _TagListType)
-
-	DescribeSecretResponse_VersionIdsToStages = DescribeSecretResponse.AddMember("VersionIdsToStages", _SecretVersionsToStagesMapType)
-
-	DescribeSecretResponse_OwningService = DescribeSecretResponse.AddMember("OwningService", _OwningServiceType)
-
-	DescribeSecretResponse_CreatedDate = DescribeSecretResponse.AddMember("CreatedDate", _TimestampType)
-
-	DescribeSecretResponse_PrimaryRegion = DescribeSecretResponse.AddMember("PrimaryRegion", _RegionType)
-
-	DescribeSecretResponse_ReplicationStatus = DescribeSecretResponse.AddMember("ReplicationStatus", _ReplicationStatusListType)
-
-	GetRandomPasswordRequest_PasswordLength = GetRandomPasswordRequest.AddMember("PasswordLength", _PasswordLengthType)
-
-	GetRandomPasswordRequest_ExcludeCharacters = GetRandomPasswordRequest.AddMember("ExcludeCharacters", _ExcludeCharactersType)
-
-	GetRandomPasswordRequest_ExcludeNumbers = GetRandomPasswordRequest.AddMember("ExcludeNumbers", _ExcludeNumbersType)
-
-	GetRandomPasswordRequest_ExcludePunctuation = GetRandomPasswordRequest.AddMember("ExcludePunctuation", _ExcludePunctuationType)
-
-	GetRandomPasswordRequest_ExcludeUppercase = GetRandomPasswordRequest.AddMember("ExcludeUppercase", _ExcludeUppercaseType)
-
-	GetRandomPasswordRequest_ExcludeLowercase = GetRandomPasswordRequest.AddMember("ExcludeLowercase", _ExcludeLowercaseType)
-
-	GetRandomPasswordRequest_IncludeSpace = GetRandomPasswordRequest.AddMember("IncludeSpace", _IncludeSpaceType)
-
-	GetRandomPasswordRequest_RequireEachIncludedType = GetRandomPasswordRequest.AddMember("RequireEachIncludedType", _RequireEachIncludedTypeType)
-
-	GetRandomPasswordResponse_RandomPassword = GetRandomPasswordResponse.AddMember("RandomPassword", _RandomPasswordType)
-
-	GetResourcePolicyRequest_SecretId = GetResourcePolicyRequest.AddMember("SecretId", _SecretIdType)
-
-	GetResourcePolicyResponse_ARN = GetResourcePolicyResponse.AddMember("ARN", _SecretARNType)
-
-	GetResourcePolicyResponse_Name = GetResourcePolicyResponse.AddMember("Name", _NameType)
-
-	GetResourcePolicyResponse_ResourcePolicy = GetResourcePolicyResponse.AddMember("ResourcePolicy", _NonEmptyResourcePolicyType)
-
-	GetSecretValueRequest_SecretId = GetSecretValueRequest.AddMember("SecretId", _SecretIdType)
-
-	GetSecretValueRequest_VersionId = GetSecretValueRequest.AddMember("VersionId", _SecretVersionIdType)
-
-	GetSecretValueRequest_VersionStage = GetSecretValueRequest.AddMember("VersionStage", _SecretVersionStageType)
-
-	GetSecretValueResponse_ARN = GetSecretValueResponse.AddMember("ARN", _SecretARNType)
-
-	GetSecretValueResponse_Name = GetSecretValueResponse.AddMember("Name", _SecretNameType)
-
-	GetSecretValueResponse_VersionId = GetSecretValueResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	GetSecretValueResponse_SecretBinary = GetSecretValueResponse.AddMember("SecretBinary", _SecretBinaryType)
-
-	GetSecretValueResponse_SecretString = GetSecretValueResponse.AddMember("SecretString", _SecretStringType)
-
-	GetSecretValueResponse_VersionStages = GetSecretValueResponse.AddMember("VersionStages", _SecretVersionStagesType)
-
-	GetSecretValueResponse_CreatedDate = GetSecretValueResponse.AddMember("CreatedDate", _CreatedDateType)
-
-	ListSecretsRequest_IncludePlannedDeletion = ListSecretsRequest.AddMember("IncludePlannedDeletion", _BooleanType)
-
-	ListSecretsRequest_MaxResults = ListSecretsRequest.AddMember("MaxResults", _MaxResultsType)
-
-	ListSecretsRequest_NextToken = ListSecretsRequest.AddMember("NextToken", _NextTokenType)
-
-	ListSecretsRequest_Filters = ListSecretsRequest.AddMember("Filters", _FiltersListType)
-
-	ListSecretsRequest_SortOrder = ListSecretsRequest.AddMember("SortOrder", SortOrderType)
-
-	ListSecretsRequest_SortBy = ListSecretsRequest.AddMember("SortBy", SortByType)
-
-	ListSecretsResponse_SecretList = ListSecretsResponse.AddMember("SecretList", _SecretListType)
-
-	ListSecretsResponse_NextToken = ListSecretsResponse.AddMember("NextToken", _NextTokenType)
-
-	ListSecretVersionIdsRequest_SecretId = ListSecretVersionIdsRequest.AddMember("SecretId", _SecretIdType)
-
-	ListSecretVersionIdsRequest_MaxResults = ListSecretVersionIdsRequest.AddMember("MaxResults", _MaxResultsType)
-
-	ListSecretVersionIdsRequest_NextToken = ListSecretVersionIdsRequest.AddMember("NextToken", _NextTokenType)
-
-	ListSecretVersionIdsRequest_IncludeDeprecated = ListSecretVersionIdsRequest.AddMember("IncludeDeprecated", _BooleanType)
-
-	ListSecretVersionIdsResponse_Versions = ListSecretVersionIdsResponse.AddMember("Versions", _SecretVersionsListType)
-
-	ListSecretVersionIdsResponse_NextToken = ListSecretVersionIdsResponse.AddMember("NextToken", _NextTokenType)
-
-	ListSecretVersionIdsResponse_ARN = ListSecretVersionIdsResponse.AddMember("ARN", _SecretARNType)
-
-	ListSecretVersionIdsResponse_Name = ListSecretVersionIdsResponse.AddMember("Name", _SecretNameType)
-
-	PutResourcePolicyRequest_SecretId = PutResourcePolicyRequest.AddMember("SecretId", _SecretIdType)
-
-	PutResourcePolicyRequest_ResourcePolicy = PutResourcePolicyRequest.AddMember("ResourcePolicy", _NonEmptyResourcePolicyType)
-
-	PutResourcePolicyRequest_BlockPublicPolicy = PutResourcePolicyRequest.AddMember("BlockPublicPolicy", _BooleanType)
-
-	PutResourcePolicyResponse_ARN = PutResourcePolicyResponse.AddMember("ARN", _SecretARNType)
-
-	PutResourcePolicyResponse_Name = PutResourcePolicyResponse.AddMember("Name", _NameType)
-
-	PutSecretValueRequest_SecretId = PutSecretValueRequest.AddMember("SecretId", _SecretIdType)
-
-	PutSecretValueRequest_ClientRequestToken = PutSecretValueRequest.AddMember("ClientRequestToken", _ClientRequestTokenType)
-
-	PutSecretValueRequest_SecretBinary = PutSecretValueRequest.AddMember("SecretBinary", _SecretBinaryType)
-
-	PutSecretValueRequest_SecretString = PutSecretValueRequest.AddMember("SecretString", _SecretStringType)
-
-	PutSecretValueRequest_VersionStages = PutSecretValueRequest.AddMember("VersionStages", _SecretVersionStagesType)
-
-	PutSecretValueRequest_RotationToken = PutSecretValueRequest.AddMember("RotationToken", _RotationTokenType)
-
-	PutSecretValueResponse_ARN = PutSecretValueResponse.AddMember("ARN", _SecretARNType)
-
-	PutSecretValueResponse_Name = PutSecretValueResponse.AddMember("Name", _SecretNameType)
-
-	PutSecretValueResponse_VersionId = PutSecretValueResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	PutSecretValueResponse_VersionStages = PutSecretValueResponse.AddMember("VersionStages", _SecretVersionStagesType)
-
-	RemoveRegionsFromReplicationRequest_SecretId = RemoveRegionsFromReplicationRequest.AddMember("SecretId", _SecretIdType)
-
-	RemoveRegionsFromReplicationRequest_RemoveReplicaRegions = RemoveRegionsFromReplicationRequest.AddMember("RemoveReplicaRegions", _RemoveReplicaRegionListType)
-
-	RemoveRegionsFromReplicationResponse_ARN = RemoveRegionsFromReplicationResponse.AddMember("ARN", _SecretARNType)
-
-	RemoveRegionsFromReplicationResponse_ReplicationStatus = RemoveRegionsFromReplicationResponse.AddMember("ReplicationStatus", _ReplicationStatusListType)
-
-	ReplicateSecretToRegionsRequest_SecretId = ReplicateSecretToRegionsRequest.AddMember("SecretId", _SecretIdType)
-
-	ReplicateSecretToRegionsRequest_AddReplicaRegions = ReplicateSecretToRegionsRequest.AddMember("AddReplicaRegions", _AddReplicaRegionListType)
-
-	ReplicateSecretToRegionsRequest_ForceOverwriteReplicaSecret = ReplicateSecretToRegionsRequest.AddMember("ForceOverwriteReplicaSecret", _BooleanType)
-
-	ReplicateSecretToRegionsResponse_ARN = ReplicateSecretToRegionsResponse.AddMember("ARN", _SecretARNType)
-
-	ReplicateSecretToRegionsResponse_ReplicationStatus = ReplicateSecretToRegionsResponse.AddMember("ReplicationStatus", _ReplicationStatusListType)
-
-	RestoreSecretRequest_SecretId = RestoreSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	RestoreSecretResponse_ARN = RestoreSecretResponse.AddMember("ARN", _SecretARNType)
-
-	RestoreSecretResponse_Name = RestoreSecretResponse.AddMember("Name", _SecretNameType)
-
-	RotateSecretRequest_SecretId = RotateSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	RotateSecretRequest_ClientRequestToken = RotateSecretRequest.AddMember("ClientRequestToken", _ClientRequestTokenType)
-
-	RotateSecretRequest_RotationLambdaARN = RotateSecretRequest.AddMember("RotationLambdaARN", _RotationLambdaARNType)
-
-	RotateSecretRequest_RotationRules = RotateSecretRequest.AddMember("RotationRules", RotationRulesType)
-
-	RotateSecretRequest_ExternalSecretRotationMetadata = RotateSecretRequest.AddMember("ExternalSecretRotationMetadata", _ExternalSecretRotationMetadataType)
-
-	RotateSecretRequest_ExternalSecretRotationRoleArn = RotateSecretRequest.AddMember("ExternalSecretRotationRoleArn", _RoleARNType)
-
-	RotateSecretRequest_RotateImmediately = RotateSecretRequest.AddMember("RotateImmediately", _BooleanType)
-
-	RotateSecretResponse_ARN = RotateSecretResponse.AddMember("ARN", _SecretARNType)
-
-	RotateSecretResponse_Name = RotateSecretResponse.AddMember("Name", _SecretNameType)
-
-	RotateSecretResponse_VersionId = RotateSecretResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	StopReplicationToReplicaRequest_SecretId = StopReplicationToReplicaRequest.AddMember("SecretId", _SecretIdType)
-
-	StopReplicationToReplicaResponse_ARN = StopReplicationToReplicaResponse.AddMember("ARN", _SecretARNType)
-
-	TagResourceRequest_SecretId = TagResourceRequest.AddMember("SecretId", _SecretIdType)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagListType)
-
-	UntagResourceRequest_SecretId = UntagResourceRequest.AddMember("SecretId", _SecretIdType)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyListType)
-
-	UpdateSecretRequest_SecretId = UpdateSecretRequest.AddMember("SecretId", _SecretIdType)
-
-	UpdateSecretRequest_ClientRequestToken = UpdateSecretRequest.AddMember("ClientRequestToken", _ClientRequestTokenType)
-
-	UpdateSecretRequest_Description = UpdateSecretRequest.AddMember("Description", _DescriptionType)
-
-	UpdateSecretRequest_KmsKeyId = UpdateSecretRequest.AddMember("KmsKeyId", _KmsKeyIdType)
-
-	UpdateSecretRequest_SecretBinary = UpdateSecretRequest.AddMember("SecretBinary", _SecretBinaryType)
-
-	UpdateSecretRequest_SecretString = UpdateSecretRequest.AddMember("SecretString", _SecretStringType)
-
-	UpdateSecretRequest_Type = UpdateSecretRequest.AddMember("Type", _MedeaTypeType)
-
-	UpdateSecretResponse_ARN = UpdateSecretResponse.AddMember("ARN", _SecretARNType)
-
-	UpdateSecretResponse_Name = UpdateSecretResponse.AddMember("Name", _SecretNameType)
-
-	UpdateSecretResponse_VersionId = UpdateSecretResponse.AddMember("VersionId", _SecretVersionIdType)
-
-	UpdateSecretVersionStageRequest_SecretId = UpdateSecretVersionStageRequest.AddMember("SecretId", _SecretIdType)
-
-	UpdateSecretVersionStageRequest_VersionStage = UpdateSecretVersionStageRequest.AddMember("VersionStage", _SecretVersionStageType)
-
-	UpdateSecretVersionStageRequest_RemoveFromVersionId = UpdateSecretVersionStageRequest.AddMember("RemoveFromVersionId", _SecretVersionIdType)
-
-	UpdateSecretVersionStageRequest_MoveToVersionId = UpdateSecretVersionStageRequest.AddMember("MoveToVersionId", _SecretVersionIdType)
-
-	UpdateSecretVersionStageResponse_ARN = UpdateSecretVersionStageResponse.AddMember("ARN", _SecretARNType)
-
-	UpdateSecretVersionStageResponse_Name = UpdateSecretVersionStageResponse.AddMember("Name", _SecretNameType)
-
-	ValidateResourcePolicyRequest_SecretId = ValidateResourcePolicyRequest.AddMember("SecretId", _SecretIdType)
-
-	ValidateResourcePolicyRequest_ResourcePolicy = ValidateResourcePolicyRequest.AddMember("ResourcePolicy", _NonEmptyResourcePolicyType)
-
-	ValidateResourcePolicyResponse_PolicyValidationPassed = ValidateResourcePolicyResponse.AddMember("PolicyValidationPassed", _BooleanType)
-
-	ValidateResourcePolicyResponse_ValidationErrors = ValidateResourcePolicyResponse.AddMember("ValidationErrors", _ValidationErrorsType)
-
+const ns = "com.amazonaws.secretsmanager"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eGE6F,
+	esEwN,
+	eippj,
+	eM0gk,
+	e3kzo,
+	e7j6t,
+	ezUMw,
+	eOdmD,
+	ea77m,
+	ebnaL,
+	evahC,
+	eOPoH,
+	eCDoe,
+	ehFRb,
+	eoTjO,
+	eQn6b,
+	eyy3Y,
+	ecAhf,
+	eZYwd,
+	eHybY,
+	e3gEo,
+	eTF9d,
+	edZFM,
+	ehTny,
+	efJmM,
+	eIiFo,
+	eHigk,
+	eKIA6, ekir2,
+	eEwA3, eiQWl,
+	eHBg4, emeyp, eeYG5, eiGJo,
+	elRnJ,
+	e0Rrf,
+	evtmn,
+	ewHN9,
+	eUWkA, eOW6O, euAIL, ezJAl,
+	e5cjQ, ejmqo, eU35N, eW3wP, e7GdY,
+	euES9, eyn58,
+	eCjba, eHsyG,
+	eHZXr,
+	erJ73,
+	eRQsW,
+	eT0If,
+	eniDk, ejITO,
+	ew8IN,
+	euPT3,
+	efsuJ,
+	eDrjb,
+	eLE25,
+	eUP0F,
+	eszoM,
+	ewMXq, eq5P0, e7AJn,
+	e3yPB,
+	eCVLn,
+	em5Ug, ej2Eg,
+	eq2Rq, ew70I, eezw1,
+	eJUbe, eewpr, eskg8, enc9x, erhhz, eODgB, eRylD, enyDh,
+	eRiWB, ebRJP,
+	eiYHi, eWlj4,
+	e7qnC,
+	ecYFj,
+	eZjCX, eQ7j7,
+	e5b4x, eWWNk,
+	eYGNY, elPnG,
+	eZR0K, eiqIo,
+	eWRdO, e0XJD,
+	eVibp,
+	e3VSF,
+	eBug6,
+	erOb9,
+	eeC8n, eSrIW,
+	eKoCC, edpxR,
+	ee4N1,
+	eBjuh,
+	eG01I,
+	eFcM1,
+	eiVKf,
+	ern9D,
+	ed4mQ,
+	eig6i,
+	eipR2,
+	eYZGb, eLsRs,
+	ecVei, eLUlp,
+	eHLnb,
+	e9lUb,
+	e2EfP,
+	e7F5b, enEIS,
+	ekxGX, ewGAF, eoiYA,
+	e23c3, edQbU, ePkAv,
+	eNyEQ, ebnq3,
+	e5GFV, eO8Nn, eI1Hy, eNkhj, e5q8j, e59rO,
+	e36MO,
+	enCBK, euSfW,
+	evunP, eYgrR,
+	eJdSJ,
+	eVtUw, eAABj,
+	eyGsK, eQWf6,
+	emniN,
+	eF4CZ,
+	eZ44n,
+	eWPYh, eSdy1, eZmpd, eO9o6,
+	e1QBR,
+	eIVKX,
+	eJYuF,
+	ezyBw,
+	e4atj, eNfGj,
+	enMGJ,
+	eAZIU, esBFN, eJoy4, eukD3, eJVvP, ePtIT, eAdMn, eY1o3, eMgFR, emdVj, e06iU, eCiTo, eBvB0, eqlJI, ehH9l, et6Nf, ed8bk, enExn, eI7Nk, eCk63, e57Sd,
+	eRdOZ, evFIV,
+	e0ICS,
+	e9Tgo,
+	eYhki, eH9Uq, ecNbK, e7isy, eFbtV, eta7l, eBvhZ, ea8Gd,
+	evYob, edfLM,
+	eCYuH,
+	e6B1V, ek4sa, enrQy, e9fHt, eL5gB, eNhjf,
+	eg2x9, eSrnX,
+	edbOb, eNKhT,
+	e0pf3,
+	eWdBH, eQKKf, ewSIh,
+	eifEM, e3dOU, evJLS, eF7a0, efilO,
+	eYX7O, ewEmz, etPXf,
+	emBmX,
+	eDStX, eRhPD, el0Fy, eznqS, eB0WV, eHuZg,
+	e40B7, etmIz, eevSQ,
+	es5Sm, eLzsR,
+	e4mvy,
+	e0mb8, e1SKZ,
+	edqK5,
+	evDoG,
+	eVTKw, egQYh, egaUb,
+	eB2U2, evf20,
+	efe68, eAKiw, eRY2T, eOlQn, eBc7W,
+	ekyO4, ef2SH, euUFk, eN6Ky,
+	evYKQ, e4oUW, eIDvn, evNZ2, eMBlZ,
+	e0aZf, e923y, eocQw, e6OjK,
+	e2fRC, eQjpd,
+	e5o5A, eES0r, ehAOt, eWoA9,
+	ePoYK, ej98D, eOEWo, eHKjV, eAHrZ, ezamy, evRjj, eZ2jp, eHAz0, e5PKQ, e3Ymq, ej93U,
+	euSBe, eC4n9, eaLCc, eAHdD, eklkQ,
+	egsIJ, efYv7, eOtbu,
+	egnOp, eynzf, edfmU, ePSRV,
+	efNcL, er678, ewWDN, e13cP,
+	eGDYY, eoAVA, eRWT0, exMt7,
+	e3hwG, e5fH2,
+	eSxGk, erG99, eXrQQ, ekR2z, epOcL, e8gMg, eLQIJ, ewnrt, etnmL, edTRr, eQPcS, eiWxF, eJDq5, edsqy, ey2uV, eiaKI, egz3s, e1XLM, esrev, e8LEF, eXiZ6, eehaI, eAh70, edEyQ,
+	ev8TF, e0ELq, eob9L,
+	eeve8, e0pSN, eGFnQ,
+	eL2gP, e3klU, eAbF4, ewTZJ, e5OcI, ezwgl, ePZBE, ebyy9, eCMKO,
+	egMcn, eYxDf,
+	eibBv, emZx8, emAOy,
+	ePhhM, e3dRW, ef7WN, eN3WN, ep73U,
+	e9Zys, eDYgx, egtC0, ezabr,
+	eBMHj, efQyZ, eaz4Z, eVFps, eY87D, edSio, eeIfp, ecj5z,
+	el2Eh, e5HZ3, ej4Om, eh4lh,
+	eU67G, eI0Ao, evtd6,
+	eneiI, ekr2Y, ewyXu, eAUB4, eluuZ, e5k93, e6WD2,
+	eGa6D, ext2u, e8GMv,
+	eSaOI, eZWlk, ekKRE, eMFiZ, edtvr,
+	e875u, er3gM, esXj9, eIWQe, e3470,
+	ehSGw, eqpSx, e8w9t, eXCvS, eGSY6,
+	eV188, eNE3c, e3Vbc, eTLhh,
+	emdBr, e3izu, epsHD, e5ayT, et6EQ, eKoN1, eaQBc,
+	eXnvP, edrPh, eq0LJ, eyxmJ, eSUHn,
+	eDCHX, eeGC7, et0kx,
+	eMJ3J, eTwvL, eYdE4,
+	eTt1w, edANQ, e9nfJ, emdxJ,
+	e5lOm, e9hR7, eTr8X,
+	et8ry, exztd,
+	e2fFI, eu5H2, eNoNN,
+	elSE6, eivoO, eGCez, el5DO, eL64e, e3iPS, elcrZ, eMDt2,
+	eCqXb, eaqdB, eloQN, ecIEY,
+	eKqk2, e9OpY,
+	e8HV3, ezMvg,
+	eHpCO, eFP7E, eeLaW,
+	eHL0K, e2rLV, eK3Vp,
+	e7L8e, eVGng, eJn3v, e1UqL, eN0jk, esRd2, ehsvm, eXsFO,
+	et9sJ, eahSk, eKizL, eB1b9,
+	eYeZX, eQZ5f, ec60l, erh4K, erYRg,
+	ewQXa, eVtS1, eBZaw,
+	erAvQ, eUHnu, eoGDy,
+	e6lFy, eEj0C, eJZWJ smithy.SchemaExtensions
+
+var iGE6F = n("AssociateCrossAccountReplica")
+var isEwN = n("BatchGetSecretValue")
+var iippj = n("CancelRotateSecret")
+var iM0gk = n("CreateSecret")
+var i3kzo = n("DeleteResourcePolicy")
+var i7j6t = n("DeleteSecret")
+var izUMw = n("DescribeSecret")
+var iOdmD = n("DisassociateCrossAccountReplica")
+var ia77m = n("GetRandomPassword")
+var ibnaL = n("GetResourcePolicy")
+var ivahC = n("GetSecretValue")
+var iOPoH = n("ListResourcePolicies")
+var iCDoe = n("ListSecrets")
+var ihFRb = n("ListSecretVersionIds")
+var ioTjO = n("PutResourcePolicy")
+var iQn6b = n("PutSecretValue")
+var iyy3Y = n("RemoveRegionsFromReplication")
+var icAhf = n("ReplicateSecretToRegions")
+var iZYwd = n("RestoreSecret")
+var iHybY = n("RotateSecret")
+var i3gEo = n("StopReplicationToReplica")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ihTny = n("UpdateSecret")
+var ifJmM = n("UpdateSecretVersionStage")
+var iIiFo = n("ValidateResourcePolicy")
+var iHigk = n("secretsmanager")
+var iKIA6 = n("AddReplicaRegionListType")
+var iEwA3 = n("APIErrorListType")
+var iHBg4 = n("APIErrorType")
+var ilRnJ = n("AutomaticallyRotateAfterDaysType")
+var i0Rrf = n("BooleanType")
+var ivtmn = n("ClientRequestTokenType")
+var iwHN9 = n("CreatedDateType")
+var iUWkA = n("CrossAccountPrimaryType")
+var i5cjQ = n("CrossAccountReplicaEntry")
+var iuES9 = n("CrossAccountReplicaListType")
+var iCjba = n("DecryptionFailure")
+var iHZXr = n("DeletedDateType")
+var irJ73 = n("DeletionDateType")
+var iRQsW = n("DescriptionType")
+var iT0If = n("DurationType")
+var iniDk = n("EncryptionFailure")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var ifsuJ = n("ExcludeCharactersType")
+var iDrjb = n("ExcludeLowercaseType")
+var iLE25 = n("ExcludeNumbersType")
+var iUP0F = n("ExcludePunctuationType")
+var iszoM = n("ExcludeUppercaseType")
+var iwMXq = n("ExternalSecretRotationMetadataItem")
+var i3yPB = n("ExternalSecretRotationMetadataItemKeyType")
+var iCVLn = n("ExternalSecretRotationMetadataItemValueType")
+var im5Ug = n("ExternalSecretRotationMetadataType")
+var iq2Rq = n("Filter")
+var iJUbe = n("FilterNameStringType")
+var iRiWB = n("FiltersListType")
+var iiYHi = n("FilterValuesStringList")
+var i7qnC = n("FilterValueStringType")
+var icYFj = n("IncludeSpaceType")
+var iZjCX = n("InternalServiceError")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var iZR0K = n("InvalidRequestException")
+var iWRdO = n("KmsKeyIdListType")
+var iVibp = n("KmsKeyIdType")
+var i3VSF = n("LastAccessedDateType")
+var iBug6 = n("LastChangedDateType")
+var irOb9 = n("LastRotatedDateType")
+var ieC8n = n("LimitExceededException")
+var iKoCC = n("MalformedPolicyDocumentException")
+var ie4N1 = n("MaxResultsBatchType")
+var iBjuh = n("MaxResultsType")
+var iG01I = n("MedeaTypeType")
+var iFcM1 = n("NameType")
+var iiVKf = n("NextRotationDateType")
+var irn9D = n("NextTokenType")
+var id4mQ = n("NonEmptyResourcePolicyType")
+var iig6i = n("OwningServiceType")
+var iipR2 = n("PasswordLengthType")
+var iYZGb = n("PreconditionNotMetException")
+var icVei = n("PublicPolicyException")
+var iHLnb = n("RandomPasswordType")
+var i9lUb = n("RecoveryWindowInDaysType")
+var i2EfP = n("RegionType")
+var i7F5b = n("RemoveReplicaRegionListType")
+var ikxGX = n("ReplicaRegionType")
+var i23c3 = n("ReplicaRestrictionType")
+var iNyEQ = n("ReplicationStatusListType")
+var i5GFV = n("ReplicationStatusType")
+var i36MO = n("RequireEachIncludedTypeType")
+var inCBK = n("ResourceExistsException")
+var ivunP = n("ResourceNotFoundException")
+var iJdSJ = n("ResourcePolicyNameType")
+var iVtUw = n("ResourcePolicySummary")
+var iyGsK = n("ResourcePolicySummaryListType")
+var imniN = n("RoleARNType")
+var iF4CZ = n("RotationEnabledType")
+var iZ44n = n("RotationLambdaARNType")
+var iWPYh = n("RotationRulesType")
+var i1QBR = n("RotationTokenType")
+var iIVKX = n("ScheduleExpressionType")
+var iJYuF = n("SecretARNType")
+var izyBw = n("SecretBinaryType")
+var i4atj = n("SecretIdListType")
+var inMGJ = n("SecretIdType")
+var iAZIU = n("SecretListEntry")
+var iRdOZ = n("SecretListType")
+var i0ICS = n("SecretNameType")
+var i9Tgo = n("SecretStringType")
+var iYhki = n("SecretValueEntry")
+var ivYob = n("SecretValuesType")
+var iCYuH = n("SecretVersionIdType")
+var i6B1V = n("SecretVersionsListEntry")
+var ig2x9 = n("SecretVersionsListType")
+var idbOb = n("SecretVersionStagesType")
+var i0pf3 = n("SecretVersionStageType")
+var iWdBH = n("SecretVersionsToStagesMapType")
+var iifEM = n("SortByType")
+var iYX7O = n("SortOrderType")
+var imBmX = n("StatusMessageType")
+var iDStX = n("StatusType")
+var i40B7 = n("Tag")
+var is5Sm = n("TagKeyListType")
+var i4mvy = n("TagKeyType")
+var i0mb8 = n("TagListType")
+var idqK5 = n("TagValueType")
+var ivDoG = n("TimestampType")
+var iVTKw = n("ValidationErrorsEntry")
+var iB2U2 = n("ValidationErrorsType")
+var ife68 = n("AssociateCrossAccountReplicaRequest")
+var ikyO4 = n("AssociateCrossAccountReplicaResponse")
+var ivYKQ = n("BatchGetSecretValueRequest")
+var i0aZf = n("BatchGetSecretValueResponse")
+var i2fRC = n("CancelRotateSecretRequest")
+var i5o5A = n("CancelRotateSecretResponse")
+var iPoYK = n("CreateSecretRequest")
+var iuSBe = n("CreateSecretResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var ifNcL = n("DeleteSecretRequest")
+var iGDYY = n("DeleteSecretResponse")
+var i3hwG = n("DescribeSecretRequest")
+var iSxGk = n("DescribeSecretResponse")
+var iv8TF = n("DisassociateCrossAccountReplicaRequest")
+var ieve8 = n("DisassociateCrossAccountReplicaResponse")
+var iL2gP = n("GetRandomPasswordRequest")
+var igMcn = n("GetRandomPasswordResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var i9Zys = n("GetSecretValueRequest")
+var iBMHj = n("GetSecretValueResponse")
+var il2Eh = n("ListResourcePoliciesRequest")
+var iU67G = n("ListResourcePoliciesResponse")
+var ineiI = n("ListSecretsRequest")
+var iGa6D = n("ListSecretsResponse")
+var iSaOI = n("ListSecretVersionIdsRequest")
+var i875u = n("ListSecretVersionIdsResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var imdBr = n("PutSecretValueRequest")
+var iXnvP = n("PutSecretValueResponse")
+var iDCHX = n("RemoveRegionsFromReplicationRequest")
+var iMJ3J = n("RemoveRegionsFromReplicationResponse")
+var iTt1w = n("ReplicateSecretToRegionsRequest")
+var i5lOm = n("ReplicateSecretToRegionsResponse")
+var it8ry = n("RestoreSecretRequest")
+var i2fFI = n("RestoreSecretResponse")
+var ilSE6 = n("RotateSecretRequest")
+var iCqXb = n("RotateSecretResponse")
+var iKqk2 = n("StopReplicationToReplicaRequest")
+var i8HV3 = n("StopReplicationToReplicaResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var i7L8e = n("UpdateSecretRequest")
+var it9sJ = n("UpdateSecretResponse")
+var iYeZX = n("UpdateSecretVersionStageRequest")
+var iwQXa = n("UpdateSecretVersionStageResponse")
+var irAvQ = n("ValidateResourcePolicyRequest")
+var i6lFy = n("ValidateResourcePolicyResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+
+var mKIA6 = l(&skir2)
+var mEwA3 = l(&siQWl)
+var mHBg4 = l(&smeyp, &seYG5, &siGJo)
+var mUWkA = l(&sOW6O, &suAIL, &szJAl)
+var m5cjQ = l(&sjmqo, &sU35N, &sW3wP, &s7GdY)
+var muES9 = l(&syn58)
+var mCjba = l(&sHsyG)
+var mniDk = l(&sjITO)
+var mwMXq = l(&sq5P0, &s7AJn)
+var mm5Ug = l(&sj2Eg)
+var mq2Rq = l(&sw70I, &sezw1)
+var mJUbe = l(&sewpr, &sskg8, &snc9x, &srhhz, &sODgB, &sRylD, &snyDh)
+var mRiWB = l(&sbRJP)
+var miYHi = l(&sWlj4)
+var mZjCX = l(&sQ7j7)
+var m5b4x = l(&sWWNk)
+var mYGNY = l(&slPnG)
+var mZR0K = l(&siqIo)
+var mWRdO = l(&s0XJD)
+var meC8n = l(&sSrIW)
+var mKoCC = l(&sdpxR)
+var mYZGb = l(&sLsRs)
+var mcVei = l(&sLUlp)
+var m7F5b = l(&snEIS)
+var mkxGX = l(&swGAF, &soiYA)
+var m23c3 = l(&sdQbU, &sPkAv)
+var mNyEQ = l(&sbnq3)
+var m5GFV = l(&sO8Nn, &sI1Hy, &sNkhj, &s5q8j, &s59rO)
+var mnCBK = l(&suSfW)
+var mvunP = l(&sYgrR)
+var mVtUw = l(&sAABj)
+var myGsK = l(&sQWf6)
+var mWPYh = l(&sSdy1, &sZmpd, &sO9o6)
+var m4atj = l(&sNfGj)
+var mAZIU = lh(&hAZIU, &ssBFN, &sJoy4, &sukD3, &sJVvP, &sPtIT, &sAdMn, &sY1o3, &sMgFR, &smdVj, &s06iU, &sCiTo, &sBvB0, &sqlJI, &shH9l, &st6Nf, &sd8bk, &snExn, &sI7Nk, &sCk63, &s57Sd)
+var mRdOZ = l(&svFIV)
+var mYhki = l(&sH9Uq, &scNbK, &s7isy, &sFbtV, &sta7l, &sBvhZ, &sa8Gd)
+var mvYob = l(&sdfLM)
+var m6B1V = l(&sk4sa, &snrQy, &s9fHt, &sL5gB, &sNhjf)
+var mg2x9 = l(&sSrnX)
+var mdbOb = l(&sNKhT)
+var mWdBH = l(&sQKKf, &swSIh)
+var mifEM = l(&s3dOU, &svJLS, &sF7a0, &sfilO)
+var mYX7O = l(&swEmz, &stPXf)
+var mDStX = l(&sRhPD, &sl0Fy, &sznqS, &sB0WV, &sHuZg)
+var m40B7 = l(&stmIz, &sevSQ)
+var ms5Sm = l(&sLzsR)
+var m0mb8 = l(&s1SKZ)
+var mVTKw = l(&sgQYh, &sgaUb)
+var mB2U2 = l(&svf20)
+var mfe68 = l(&sAKiw, &sRY2T, &sOlQn, &sBc7W)
+var mkyO4 = l(&sf2SH, &suUFk, &sN6Ky)
+var mvYKQ = l(&s4oUW, &sIDvn, &svNZ2, &sMBlZ)
+var m0aZf = l(&s923y, &socQw, &s6OjK)
+var m2fRC = l(&sQjpd)
+var m5o5A = l(&sES0r, &shAOt, &sWoA9)
+var mPoYK = lh(&hPoYK, &sj98D, &sOEWo, &sHKjV, &sAHrZ, &szamy, &svRjj, &sZ2jp, &sHAz0, &s5PKQ, &s3Ymq, &sj93U)
+var muSBe = l(&sC4n9, &saLCc, &sAHdD, &sklkQ)
+var mgsIJ = l(&sfYv7, &sOtbu)
+var mgnOp = l(&synzf, &sdfmU, &sPSRV)
+var mfNcL = l(&sr678, &swWDN, &s13cP)
+var mGDYY = l(&soAVA, &sRWT0, &sxMt7)
+var m3hwG = l(&s5fH2)
+var mSxGk = lh(&hSxGk, &srG99, &sXrQQ, &skR2z, &spOcL, &s8gMg, &sLQIJ, &swnrt, &stnmL, &sdTRr, &sQPcS, &siWxF, &sJDq5, &sdsqy, &sy2uV, &siaKI, &sgz3s, &s1XLM, &ssrev, &s8LEF, &sXiZ6, &sehaI, &sAh70, &sdEyQ)
+var mv8TF = l(&s0ELq, &sob9L)
+var meve8 = l(&s0pSN, &sGFnQ)
+var mL2gP = l(&s3klU, &sAbF4, &swTZJ, &s5OcI, &szwgl, &sPZBE, &sbyy9, &sCMKO)
+var mgMcn = l(&sYxDf)
+var mibBv = l(&smZx8, &smAOy)
+var mPhhM = l(&s3dRW, &sf7WN, &sN3WN, &sp73U)
+var m9Zys = l(&sDYgx, &sgtC0, &szabr)
+var mBMHj = l(&sfQyZ, &saz4Z, &sVFps, &sY87D, &sdSio, &seIfp, &scj5z)
+var ml2Eh = l(&s5HZ3, &sj4Om, &sh4lh)
+var mU67G = l(&sI0Ao, &svtd6)
+var mneiI = l(&skr2Y, &swyXu, &sAUB4, &sluuZ, &s5k93, &s6WD2)
+var mGa6D = l(&sxt2u, &s8GMv)
+var mSaOI = l(&sZWlk, &skKRE, &sMFiZ, &sdtvr)
+var m875u = l(&sr3gM, &ssXj9, &sIWQe, &s3470)
+var mhSGw = l(&sqpSx, &s8w9t, &sXCvS, &sGSY6)
+var mV188 = l(&sNE3c, &s3Vbc, &sTLhh)
+var mmdBr = l(&s3izu, &spsHD, &s5ayT, &st6EQ, &sKoN1, &saQBc)
+var mXnvP = l(&sdrPh, &sq0LJ, &syxmJ, &sSUHn)
+var mDCHX = l(&seGC7, &st0kx)
+var mMJ3J = l(&sTwvL, &sYdE4)
+var mTt1w = l(&sdANQ, &s9nfJ, &smdxJ)
+var m5lOm = l(&s9hR7, &sTr8X)
+var mt8ry = l(&sxztd)
+var m2fFI = l(&su5H2, &sNoNN)
+var mlSE6 = l(&sivoO, &sGCez, &sl5DO, &sL64e, &s3iPS, &slcrZ, &sMDt2)
+var mCqXb = l(&saqdB, &sloQN, &scIEY)
+var mKqk2 = l(&s9OpY)
+var m8HV3 = l(&szMvg)
+var mHpCO = l(&sFP7E, &seLaW)
+var mHL0K = l(&s2rLV, &sK3Vp)
+var m7L8e = l(&sVGng, &sJn3v, &s1UqL, &sN0jk, &ssRd2, &shsvm, &sXsFO)
+var mt9sJ = l(&sahSk, &sKizL, &sB1b9)
+var mYeZX = l(&sQZ5f, &sc60l, &srh4K, &srYRg)
+var mwQXa = l(&sVtS1, &sBZaw)
+var mrAvQ = l(&sUHnu, &soGDy)
+var m6lFy = l(&sEj0C, &sJZWJ)
+
+var hAZIU = smithy.MemberHash{Seed: 56, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 19, 0, 0, 7, 0, 8, 0, 0, 13, 20, 16, 0, 3,
+	0, 0, 0, 0, 0, 0, 17, 2, 6, 0, 0, 0, 4, 0, 9, 0, 0, 0, 18, 0, 0, 14, 10, 0,
+	11, 12, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+}}
+var hPoYK = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	8, 0, 0, 0, 6, 9, 3, 0, 0, 0, 4, 10, 0, 7, 1, 0, 11, 0, 0, 0, 0, 0, 0, 2,
+	0, 0, 5, 0, 0, 0, 0, 0,
+}}
+var hSxGk = smithy.MemberHash{Seed: 81, Slots: []uint16{
+	0, 0, 4, 0, 20, 0, 0, 21, 0, 0, 0, 0, 0, 19, 12, 17, 7, 0, 0, 10, 11, 0, 0, 0,
+	14, 23, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 3, 9, 16, 0, 0, 0, 0, 18, 22, 0, 0,
+	6, 0, 0, 13, 1, 0, 0, 0, 8, 15, 0, 0, 0, 2, 0, 0,
+}}
+
+var sGE6F = s(&iGE6F, nil, nil, kO, &eGE6F)
+var ssEwN = s(&isEwN, nil, nil, kO, &esEwN)
+var sippj = s(&iippj, nil, nil, kO, &eippj)
+var sM0gk = s(&iM0gk, nil, nil, kO, &eM0gk)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var s7j6t = s(&i7j6t, nil, nil, kO, &e7j6t)
+var szUMw = s(&izUMw, nil, nil, kO, &ezUMw)
+var sOdmD = s(&iOdmD, nil, nil, kO, &eOdmD)
+var sa77m = s(&ia77m, nil, nil, kO, &ea77m)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var svahC = s(&ivahC, nil, nil, kO, &evahC)
+var sOPoH = s(&iOPoH, nil, nil, kO, &eOPoH)
+var sCDoe = s(&iCDoe, nil, nil, kO, &eCDoe)
+var shFRb = s(&ihFRb, nil, nil, kO, &ehFRb)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sQn6b = s(&iQn6b, nil, nil, kO, &eQn6b)
+var syy3Y = s(&iyy3Y, nil, nil, kO, &eyy3Y)
+var scAhf = s(&icAhf, nil, nil, kO, &ecAhf)
+var sZYwd = s(&iZYwd, nil, nil, kO, &eZYwd)
+var sHybY = s(&iHybY, nil, nil, kO, &eHybY)
+var s3gEo = s(&i3gEo, nil, nil, kO, &e3gEo)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var shTny = s(&ihTny, nil, nil, kO, &ehTny)
+var sfJmM = s(&ifJmM, nil, nil, kO, &efJmM)
+var sIiFo = s(&iIiFo, nil, nil, kO, &eIiFo)
+var sHigk = s(&iHigk, nil, nil, kV, &eHigk)
+var sKIA6 = s(&iKIA6, &mKIA6, nil, kL, &eKIA6)
+var skir2 = f("member", &ikxGX, &mkxGX, nil, kT, &ekir2)
+var sEwA3 = s(&iEwA3, &mEwA3, nil, kL, &eEwA3)
+var siQWl = f("member", &iHBg4, &mHBg4, nil, kT, &eiQWl)
+var sHBg4 = s(&iHBg4, &mHBg4, nil, kT, &eHBg4)
+var smeyp = f("SecretId", &inMGJ, nil, nil, ks, &emeyp)
+var seYG5 = f("ErrorCode", &iw8IN, nil, nil, ks, &eeYG5)
+var siGJo = f("Message", &iuPT3, nil, nil, ks, &eiGJo)
+var slRnJ = s(&ilRnJ, nil, nil, kl, &elRnJ)
+var s0Rrf = s(&i0Rrf, nil, nil, kz, &e0Rrf)
+var svtmn = s(&ivtmn, nil, nil, ks, &evtmn)
+var swHN9 = s(&iwHN9, nil, nil, kt, &ewHN9)
+var sUWkA = s(&iUWkA, &mUWkA, nil, kT, &eUWkA)
+var sOW6O = f("PrimarySecretARN", &iJYuF, nil, nil, ks, &eOW6O)
+var suAIL = f("ReplicationStatus", &iDStX, &mDStX, nil, ke, &euAIL)
+var szJAl = f("StatusMessage", &imBmX, nil, nil, ks, &ezJAl)
+var s5cjQ = s(&i5cjQ, &m5cjQ, nil, kT, &e5cjQ)
+var sjmqo = f("ReplicaSecretARN", &iJYuF, nil, nil, ks, &ejmqo)
+var sU35N = f("ReplicationRoleARN", &imniN, nil, nil, ks, &eU35N)
+var sW3wP = f("ReplicationStatus", &iDStX, &mDStX, nil, ke, &eW3wP)
+var s7GdY = f("StatusMessage", &imBmX, nil, nil, ks, &e7GdY)
+var suES9 = s(&iuES9, &muES9, nil, kL, &euES9)
+var syn58 = f("member", &i5cjQ, &m5cjQ, nil, kT, &eyn58)
+var sCjba = s(&iCjba, &mCjba, &t1, kT, &eCjba)
+var sHsyG = f("Message", &iuPT3, nil, nil, ks, &eHsyG)
+var sHZXr = s(&iHZXr, nil, nil, kt, &eHZXr)
+var srJ73 = s(&irJ73, nil, nil, kt, &erJ73)
+var sRQsW = s(&iRQsW, nil, nil, ks, &eRQsW)
+var sT0If = s(&iT0If, nil, nil, ks, &eT0If)
+var sniDk = s(&iniDk, &mniDk, &t1, kT, &eniDk)
+var sjITO = f("Message", &iuPT3, nil, nil, ks, &ejITO)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sfsuJ = s(&ifsuJ, nil, nil, ks, &efsuJ)
+var sDrjb = s(&iDrjb, nil, nil, kz, &eDrjb)
+var sLE25 = s(&iLE25, nil, nil, kz, &eLE25)
+var sUP0F = s(&iUP0F, nil, nil, kz, &eUP0F)
+var sszoM = s(&iszoM, nil, nil, kz, &eszoM)
+var swMXq = s(&iwMXq, &mwMXq, nil, kT, &ewMXq)
+var sq5P0 = f("Key", &i3yPB, nil, nil, ks, &eq5P0)
+var s7AJn = f("Value", &iCVLn, nil, nil, ks, &e7AJn)
+var s3yPB = s(&i3yPB, nil, nil, ks, &e3yPB)
+var sCVLn = s(&iCVLn, nil, nil, ks, &eCVLn)
+var sm5Ug = s(&im5Ug, &mm5Ug, nil, kL, &em5Ug)
+var sj2Eg = f("member", &iwMXq, &mwMXq, nil, kT, &ej2Eg)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sw70I = f("Key", &iJUbe, &mJUbe, nil, ke, &ew70I)
+var sezw1 = f("Values", &iiYHi, &miYHi, nil, kL, &eezw1)
+var sJUbe = s(&iJUbe, &mJUbe, nil, ke, &eJUbe)
+var sewpr = f("description", &pUnit, nil, nil, kT, &eewpr)
+var sskg8 = f("name", &pUnit, nil, nil, kT, &eskg8)
+var snc9x = f("tag_key", &pUnit, nil, nil, kT, &enc9x)
+var srhhz = f("tag_value", &pUnit, nil, nil, kT, &erhhz)
+var sODgB = f("primary_region", &pUnit, nil, nil, kT, &eODgB)
+var sRylD = f("owning_service", &pUnit, nil, nil, kT, &eRylD)
+var snyDh = f("all", &pUnit, nil, nil, kT, &enyDh)
+var sRiWB = s(&iRiWB, &mRiWB, nil, kL, &eRiWB)
+var sbRJP = f("member", &iq2Rq, &mq2Rq, nil, kT, &ebRJP)
+var siYHi = s(&iiYHi, &miYHi, nil, kL, &eiYHi)
+var sWlj4 = f("member", &i7qnC, nil, nil, ks, &eWlj4)
+var s7qnC = s(&i7qnC, nil, nil, ks, &e7qnC)
+var scYFj = s(&icYFj, nil, nil, kz, &ecYFj)
+var sZjCX = s(&iZjCX, &mZjCX, &t2, kT, &eZjCX)
+var sQ7j7 = f("Message", &iuPT3, nil, nil, ks, &eQ7j7)
+var s5b4x = s(&i5b4x, &m5b4x, &t1, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var sYGNY = s(&iYGNY, &mYGNY, &t1, kT, &eYGNY)
+var slPnG = f("Message", &iuPT3, nil, nil, ks, &elPnG)
+var sZR0K = s(&iZR0K, &mZR0K, &t1, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var sWRdO = s(&iWRdO, &mWRdO, nil, kL, &eWRdO)
+var s0XJD = f("member", &iVibp, nil, nil, ks, &e0XJD)
+var sVibp = s(&iVibp, nil, nil, ks, &eVibp)
+var s3VSF = s(&i3VSF, nil, nil, kt, &e3VSF)
+var sBug6 = s(&iBug6, nil, nil, kt, &eBug6)
+var srOb9 = s(&irOb9, nil, nil, kt, &erOb9)
+var seC8n = s(&ieC8n, &meC8n, &t1, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sKoCC = s(&iKoCC, &mKoCC, &t1, kT, &eKoCC)
+var sdpxR = f("Message", &iuPT3, nil, nil, ks, &edpxR)
+var se4N1 = s(&ie4N1, nil, nil, ki, &ee4N1)
+var sBjuh = s(&iBjuh, nil, nil, ki, &eBjuh)
+var sG01I = s(&iG01I, nil, nil, ks, &eG01I)
+var sFcM1 = s(&iFcM1, nil, nil, ks, &eFcM1)
+var siVKf = s(&iiVKf, nil, nil, kt, &eiVKf)
+var srn9D = s(&irn9D, nil, nil, ks, &ern9D)
+var sd4mQ = s(&id4mQ, nil, nil, ks, &ed4mQ)
+var sig6i = s(&iig6i, nil, nil, ks, &eig6i)
+var sipR2 = s(&iipR2, nil, nil, kl, &eipR2)
+var sYZGb = s(&iYZGb, &mYZGb, &t1, kT, &eYZGb)
+var sLsRs = f("Message", &iuPT3, nil, nil, ks, &eLsRs)
+var scVei = s(&icVei, &mcVei, &t1, kT, &ecVei)
+var sLUlp = f("Message", &iuPT3, nil, nil, ks, &eLUlp)
+var sHLnb = s(&iHLnb, nil, &t3, ks, &eHLnb)
+var s9lUb = s(&i9lUb, nil, nil, kl, &e9lUb)
+var s2EfP = s(&i2EfP, nil, nil, ks, &e2EfP)
+var s7F5b = s(&i7F5b, &m7F5b, nil, kL, &e7F5b)
+var snEIS = f("member", &i2EfP, nil, nil, ks, &enEIS)
+var skxGX = s(&ikxGX, &mkxGX, nil, kT, &ekxGX)
+var swGAF = f("Region", &i2EfP, nil, nil, ks, &ewGAF)
+var soiYA = f("KmsKeyId", &iVibp, nil, nil, ks, &eoiYA)
+var s23c3 = s(&i23c3, &m23c3, nil, ke, &e23c3)
+var sdQbU = f("SameOrg", &pUnit, nil, nil, kT, &edQbU)
+var sPkAv = f("NoRestriction", &pUnit, nil, nil, kT, &ePkAv)
+var sNyEQ = s(&iNyEQ, &mNyEQ, nil, kL, &eNyEQ)
+var sbnq3 = f("member", &i5GFV, &m5GFV, nil, kT, &ebnq3)
+var s5GFV = s(&i5GFV, &m5GFV, nil, kT, &e5GFV)
+var sO8Nn = f("Region", &i2EfP, nil, nil, ks, &eO8Nn)
+var sI1Hy = f("KmsKeyId", &iVibp, nil, nil, ks, &eI1Hy)
+var sNkhj = f("Status", &iDStX, &mDStX, nil, ke, &eNkhj)
+var s5q8j = f("StatusMessage", &imBmX, nil, nil, ks, &e5q8j)
+var s59rO = f("LastAccessedDate", &i3VSF, nil, nil, kt, &e59rO)
+var s36MO = s(&i36MO, nil, nil, kz, &e36MO)
+var snCBK = s(&inCBK, &mnCBK, &t1, kT, &enCBK)
+var suSfW = f("Message", &iuPT3, nil, nil, ks, &euSfW)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sJdSJ = s(&iJdSJ, nil, nil, ks, &eJdSJ)
+var sVtUw = s(&iVtUw, &mVtUw, nil, kT, &eVtUw)
+var sAABj = f("PolicyName", &iJdSJ, nil, nil, ks, &eAABj)
+var syGsK = s(&iyGsK, &myGsK, nil, kL, &eyGsK)
+var sQWf6 = f("member", &iVtUw, &mVtUw, nil, kT, &eQWf6)
+var smniN = s(&imniN, nil, nil, ks, &emniN)
+var sF4CZ = s(&iF4CZ, nil, nil, kz, &eF4CZ)
+var sZ44n = s(&iZ44n, nil, nil, ks, &eZ44n)
+var sWPYh = s(&iWPYh, &mWPYh, nil, kT, &eWPYh)
+var sSdy1 = f("AutomaticallyAfterDays", &ilRnJ, nil, nil, kl, &eSdy1)
+var sZmpd = f("Duration", &iT0If, nil, nil, ks, &eZmpd)
+var sO9o6 = f("ScheduleExpression", &iIVKX, nil, nil, ks, &eO9o6)
+var s1QBR = s(&i1QBR, nil, &t3, ks, &e1QBR)
+var sIVKX = s(&iIVKX, nil, nil, ks, &eIVKX)
+var sJYuF = s(&iJYuF, nil, nil, ks, &eJYuF)
+var szyBw = s(&izyBw, nil, &t3, kb, &ezyBw)
+var s4atj = s(&i4atj, &m4atj, nil, kL, &e4atj)
+var sNfGj = f("member", &inMGJ, nil, nil, ks, &eNfGj)
+var snMGJ = s(&inMGJ, nil, nil, ks, &enMGJ)
+var sAZIU = s(&iAZIU, &mAZIU, nil, kT, &eAZIU)
+var ssBFN = f("ARN", &iJYuF, nil, nil, ks, &esBFN)
+var sJoy4 = f("Name", &i0ICS, nil, nil, ks, &eJoy4)
+var sukD3 = f("Type", &iG01I, nil, nil, ks, &eukD3)
+var sJVvP = f("Description", &iRQsW, nil, nil, ks, &eJVvP)
+var sPtIT = f("KmsKeyId", &iVibp, nil, nil, ks, &ePtIT)
+var sAdMn = f("RotationEnabled", &iF4CZ, nil, nil, kz, &eAdMn)
+var sY1o3 = f("RotationLambdaARN", &iZ44n, nil, nil, ks, &eY1o3)
+var sMgFR = f("RotationRules", &iWPYh, &mWPYh, nil, kT, &eMgFR)
+var smdVj = f("ExternalSecretRotationMetadata", &im5Ug, &mm5Ug, nil, kL, &emdVj)
+var s06iU = f("ExternalSecretRotationRoleArn", &imniN, nil, nil, ks, &e06iU)
+var sCiTo = f("LastRotatedDate", &irOb9, nil, nil, kt, &eCiTo)
+var sBvB0 = f("LastChangedDate", &iBug6, nil, nil, kt, &eBvB0)
+var sqlJI = f("LastAccessedDate", &i3VSF, nil, nil, kt, &eqlJI)
+var shH9l = f("DeletedDate", &iHZXr, nil, nil, kt, &ehH9l)
+var st6Nf = f("NextRotationDate", &iiVKf, nil, nil, kt, &et6Nf)
+var sd8bk = f("Tags", &i0mb8, &m0mb8, nil, kL, &ed8bk)
+var snExn = f("SecretVersionsToStages", &iWdBH, &mWdBH, nil, kM, &enExn)
+var sI7Nk = f("OwningService", &iig6i, nil, nil, ks, &eI7Nk)
+var sCk63 = f("CreatedDate", &ivDoG, nil, nil, kt, &eCk63)
+var s57Sd = f("PrimaryRegion", &i2EfP, nil, nil, ks, &e57Sd)
+var sRdOZ = s(&iRdOZ, &mRdOZ, nil, kL, &eRdOZ)
+var svFIV = f("member", &iAZIU, &mAZIU, nil, kT, &evFIV)
+var s0ICS = s(&i0ICS, nil, nil, ks, &e0ICS)
+var s9Tgo = s(&i9Tgo, nil, &t3, ks, &e9Tgo)
+var sYhki = s(&iYhki, &mYhki, nil, kT, &eYhki)
+var sH9Uq = f("ARN", &iJYuF, nil, nil, ks, &eH9Uq)
+var scNbK = f("Name", &i0ICS, nil, nil, ks, &ecNbK)
+var s7isy = f("VersionId", &iCYuH, nil, nil, ks, &e7isy)
+var sFbtV = f("SecretBinary", &izyBw, nil, &t4, kb, &eFbtV)
+var sta7l = f("SecretString", &i9Tgo, nil, &t4, ks, &eta7l)
+var sBvhZ = f("VersionStages", &idbOb, &mdbOb, nil, kL, &eBvhZ)
+var sa8Gd = f("CreatedDate", &iwHN9, nil, nil, kt, &ea8Gd)
+var svYob = s(&ivYob, &mvYob, nil, kL, &evYob)
+var sdfLM = f("member", &iYhki, &mYhki, nil, kT, &edfLM)
+var sCYuH = s(&iCYuH, nil, nil, ks, &eCYuH)
+var s6B1V = s(&i6B1V, &m6B1V, nil, kT, &e6B1V)
+var sk4sa = f("VersionId", &iCYuH, nil, nil, ks, &ek4sa)
+var snrQy = f("VersionStages", &idbOb, &mdbOb, nil, kL, &enrQy)
+var s9fHt = f("LastAccessedDate", &i3VSF, nil, nil, kt, &e9fHt)
+var sL5gB = f("CreatedDate", &iwHN9, nil, nil, kt, &eL5gB)
+var sNhjf = f("KmsKeyIds", &iWRdO, &mWRdO, nil, kL, &eNhjf)
+var sg2x9 = s(&ig2x9, &mg2x9, nil, kL, &eg2x9)
+var sSrnX = f("member", &i6B1V, &m6B1V, nil, kT, &eSrnX)
+var sdbOb = s(&idbOb, &mdbOb, nil, kL, &edbOb)
+var sNKhT = f("member", &i0pf3, nil, nil, ks, &eNKhT)
+var s0pf3 = s(&i0pf3, nil, nil, ks, &e0pf3)
+var sWdBH = s(&iWdBH, &mWdBH, nil, kM, &eWdBH)
+var sQKKf = f("key", &iCYuH, nil, nil, ks, &eQKKf)
+var swSIh = f("value", &idbOb, &mdbOb, nil, kL, &ewSIh)
+var sifEM = s(&iifEM, &mifEM, nil, ke, &eifEM)
+var s3dOU = f("created_date", &pUnit, nil, nil, kT, &e3dOU)
+var svJLS = f("last_accessed_date", &pUnit, nil, nil, kT, &evJLS)
+var sF7a0 = f("last_changed_date", &pUnit, nil, nil, kT, &eF7a0)
+var sfilO = f("name", &pUnit, nil, nil, kT, &efilO)
+var sYX7O = s(&iYX7O, &mYX7O, nil, ke, &eYX7O)
+var swEmz = f("asc", &pUnit, nil, nil, kT, &ewEmz)
+var stPXf = f("desc", &pUnit, nil, nil, kT, &etPXf)
+var smBmX = s(&imBmX, nil, nil, ks, &emBmX)
+var sDStX = s(&iDStX, &mDStX, nil, ke, &eDStX)
+var sRhPD = f("InSync", &pUnit, nil, nil, kT, &eRhPD)
+var sl0Fy = f("Failed", &pUnit, nil, nil, kT, &el0Fy)
+var sznqS = f("InProgress", &pUnit, nil, nil, kT, &eznqS)
+var sB0WV = f("Pending", &pUnit, nil, nil, kT, &eB0WV)
+var sHuZg = f("Detached", &pUnit, nil, nil, kT, &eHuZg)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &i4mvy, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &idqK5, nil, nil, ks, &eevSQ)
+var ss5Sm = s(&is5Sm, &ms5Sm, nil, kL, &es5Sm)
+var sLzsR = f("member", &i4mvy, nil, nil, ks, &eLzsR)
+var s4mvy = s(&i4mvy, nil, nil, ks, &e4mvy)
+var s0mb8 = s(&i0mb8, &m0mb8, nil, kL, &e0mb8)
+var s1SKZ = f("member", &i40B7, &m40B7, nil, kT, &e1SKZ)
+var sdqK5 = s(&idqK5, nil, nil, ks, &edqK5)
+var svDoG = s(&ivDoG, nil, nil, kt, &evDoG)
+var sVTKw = s(&iVTKw, &mVTKw, nil, kT, &eVTKw)
+var sgQYh = f("CheckName", &iFcM1, nil, nil, ks, &egQYh)
+var sgaUb = f("ErrorMessage", &iuPT3, nil, nil, ks, &egaUb)
+var sB2U2 = s(&iB2U2, &mB2U2, nil, kL, &eB2U2)
+var svf20 = f("member", &iVTKw, &mVTKw, nil, kT, &evf20)
+var sfe68 = s(&ife68, &mfe68, nil, kT, &efe68)
+var sAKiw = f("SecretId", &inMGJ, nil, nil, ks, &eAKiw)
+var sRY2T = f("CrossAccountReplicaARN", &iJYuF, nil, nil, ks, &eRY2T)
+var sOlQn = f("ReplicaRestriction", &i23c3, &m23c3, nil, ke, &eOlQn)
+var sBc7W = f("ReplicationRoleARN", &imniN, nil, nil, ks, &eBc7W)
+var skyO4 = s(&ikyO4, &mkyO4, nil, kT, &ekyO4)
+var sf2SH = f("ARN", &iJYuF, nil, nil, ks, &ef2SH)
+var suUFk = f("CrossAccountReplicaARN", &iJYuF, nil, nil, ks, &euUFk)
+var sN6Ky = f("ReplicationStatus", &iDStX, &mDStX, nil, ke, &eN6Ky)
+var svYKQ = s(&ivYKQ, &mvYKQ, nil, kT, &evYKQ)
+var s4oUW = f("SecretIdList", &i4atj, &m4atj, nil, kL, &e4oUW)
+var sIDvn = f("Filters", &iRiWB, &mRiWB, nil, kL, &eIDvn)
+var svNZ2 = f("MaxResults", &ie4N1, nil, nil, ki, &evNZ2)
+var sMBlZ = f("NextToken", &irn9D, nil, nil, ks, &eMBlZ)
+var s0aZf = s(&i0aZf, &m0aZf, nil, kT, &e0aZf)
+var s923y = f("SecretValues", &ivYob, &mvYob, nil, kL, &e923y)
+var socQw = f("NextToken", &irn9D, nil, nil, ks, &eocQw)
+var s6OjK = f("Errors", &iEwA3, &mEwA3, nil, kL, &e6OjK)
+var s2fRC = s(&i2fRC, &m2fRC, nil, kT, &e2fRC)
+var sQjpd = f("SecretId", &inMGJ, nil, nil, ks, &eQjpd)
+var s5o5A = s(&i5o5A, &m5o5A, nil, kT, &e5o5A)
+var sES0r = f("ARN", &iJYuF, nil, nil, ks, &eES0r)
+var shAOt = f("Name", &i0ICS, nil, nil, ks, &ehAOt)
+var sWoA9 = f("VersionId", &iCYuH, nil, nil, ks, &eWoA9)
+var sPoYK = s(&iPoYK, &mPoYK, nil, kT, &ePoYK)
+var sj98D = f("Name", &iFcM1, nil, nil, ks, &ej98D)
+var sOEWo = f("ClientRequestToken", &ivtmn, nil, nil, ks, &eOEWo)
+var sHKjV = f("Description", &iRQsW, nil, nil, ks, &eHKjV)
+var sAHrZ = f("KmsKeyId", &iVibp, nil, nil, ks, &eAHrZ)
+var szamy = f("SecretBinary", &izyBw, nil, &t4, kb, &ezamy)
+var svRjj = f("SecretString", &i9Tgo, nil, &t4, ks, &evRjj)
+var sZ2jp = f("Tags", &i0mb8, &m0mb8, nil, kL, &eZ2jp)
+var sHAz0 = f("AddReplicaRegions", &iKIA6, &mKIA6, nil, kL, &eHAz0)
+var s5PKQ = f("ForceOverwriteReplicaSecret", &i0Rrf, nil, nil, kz, &e5PKQ)
+var s3Ymq = f("Type", &iG01I, nil, nil, ks, &e3Ymq)
+var sj93U = f("CrossAccountPrimaryARN", &iJYuF, nil, nil, ks, &ej93U)
+var suSBe = s(&iuSBe, &muSBe, nil, kT, &euSBe)
+var sC4n9 = f("ARN", &iJYuF, nil, nil, ks, &eC4n9)
+var saLCc = f("Name", &i0ICS, nil, nil, ks, &eaLCc)
+var sAHdD = f("VersionId", &iCYuH, nil, nil, ks, &eAHdD)
+var sklkQ = f("ReplicationStatus", &iNyEQ, &mNyEQ, nil, kL, &eklkQ)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var sfYv7 = f("SecretId", &inMGJ, nil, nil, ks, &efYv7)
+var sOtbu = f("PolicyName", &iJdSJ, nil, nil, ks, &eOtbu)
+var sgnOp = s(&ignOp, &mgnOp, nil, kT, &egnOp)
+var synzf = f("ARN", &iJYuF, nil, nil, ks, &eynzf)
+var sdfmU = f("Name", &iFcM1, nil, nil, ks, &edfmU)
+var sPSRV = f("PolicyName", &iJdSJ, nil, nil, ks, &ePSRV)
+var sfNcL = s(&ifNcL, &mfNcL, nil, kT, &efNcL)
+var sr678 = f("SecretId", &inMGJ, nil, nil, ks, &er678)
+var swWDN = f("RecoveryWindowInDays", &i9lUb, nil, nil, kl, &ewWDN)
+var s13cP = f("ForceDeleteWithoutRecovery", &i0Rrf, nil, nil, kz, &e13cP)
+var sGDYY = s(&iGDYY, &mGDYY, nil, kT, &eGDYY)
+var soAVA = f("ARN", &iJYuF, nil, nil, ks, &eoAVA)
+var sRWT0 = f("Name", &i0ICS, nil, nil, ks, &eRWT0)
+var sxMt7 = f("DeletionDate", &irJ73, nil, nil, kt, &exMt7)
+var s3hwG = s(&i3hwG, &m3hwG, nil, kT, &e3hwG)
+var s5fH2 = f("SecretId", &inMGJ, nil, nil, ks, &e5fH2)
+var sSxGk = s(&iSxGk, &mSxGk, nil, kT, &eSxGk)
+var srG99 = f("ARN", &iJYuF, nil, nil, ks, &erG99)
+var sXrQQ = f("Name", &i0ICS, nil, nil, ks, &eXrQQ)
+var skR2z = f("Type", &iG01I, nil, nil, ks, &ekR2z)
+var spOcL = f("Description", &iRQsW, nil, nil, ks, &epOcL)
+var s8gMg = f("KmsKeyId", &iVibp, nil, nil, ks, &e8gMg)
+var sLQIJ = f("RotationEnabled", &iF4CZ, nil, nil, kz, &eLQIJ)
+var swnrt = f("RotationLambdaARN", &iZ44n, nil, nil, ks, &ewnrt)
+var stnmL = f("RotationRules", &iWPYh, &mWPYh, nil, kT, &etnmL)
+var sdTRr = f("ExternalSecretRotationMetadata", &im5Ug, &mm5Ug, nil, kL, &edTRr)
+var sQPcS = f("ExternalSecretRotationRoleArn", &imniN, nil, nil, ks, &eQPcS)
+var siWxF = f("LastRotatedDate", &irOb9, nil, nil, kt, &eiWxF)
+var sJDq5 = f("LastChangedDate", &iBug6, nil, nil, kt, &eJDq5)
+var sdsqy = f("LastAccessedDate", &i3VSF, nil, nil, kt, &edsqy)
+var sy2uV = f("DeletedDate", &iHZXr, nil, nil, kt, &ey2uV)
+var siaKI = f("NextRotationDate", &iiVKf, nil, nil, kt, &eiaKI)
+var sgz3s = f("Tags", &i0mb8, &m0mb8, nil, kL, &egz3s)
+var s1XLM = f("VersionIdsToStages", &iWdBH, &mWdBH, nil, kM, &e1XLM)
+var ssrev = f("OwningService", &iig6i, nil, nil, ks, &esrev)
+var s8LEF = f("CreatedDate", &ivDoG, nil, nil, kt, &e8LEF)
+var sXiZ6 = f("PrimaryRegion", &i2EfP, nil, nil, ks, &eXiZ6)
+var sehaI = f("ReplicationStatus", &iNyEQ, &mNyEQ, nil, kL, &eehaI)
+var sAh70 = f("CrossAccountPrimary", &iUWkA, &mUWkA, nil, kT, &eAh70)
+var sdEyQ = f("CrossAccountReplicas", &iuES9, &muES9, nil, kL, &edEyQ)
+var sv8TF = s(&iv8TF, &mv8TF, nil, kT, &ev8TF)
+var s0ELq = f("SecretId", &inMGJ, nil, nil, ks, &e0ELq)
+var sob9L = f("CrossAccountReplicaARN", &iJYuF, nil, nil, ks, &eob9L)
+var seve8 = s(&ieve8, &meve8, nil, kT, &eeve8)
+var s0pSN = f("ARN", &iJYuF, nil, nil, ks, &e0pSN)
+var sGFnQ = f("CrossAccountReplicaARN", &iJYuF, nil, nil, ks, &eGFnQ)
+var sL2gP = s(&iL2gP, &mL2gP, nil, kT, &eL2gP)
+var s3klU = f("PasswordLength", &iipR2, nil, nil, kl, &e3klU)
+var sAbF4 = f("ExcludeCharacters", &ifsuJ, nil, nil, ks, &eAbF4)
+var swTZJ = f("ExcludeNumbers", &iLE25, nil, nil, kz, &ewTZJ)
+var s5OcI = f("ExcludePunctuation", &iUP0F, nil, nil, kz, &e5OcI)
+var szwgl = f("ExcludeUppercase", &iszoM, nil, nil, kz, &ezwgl)
+var sPZBE = f("ExcludeLowercase", &iDrjb, nil, nil, kz, &ePZBE)
+var sbyy9 = f("IncludeSpace", &icYFj, nil, nil, kz, &ebyy9)
+var sCMKO = f("RequireEachIncludedType", &i36MO, nil, nil, kz, &eCMKO)
+var sgMcn = s(&igMcn, &mgMcn, nil, kT, &egMcn)
+var sYxDf = f("RandomPassword", &iHLnb, nil, &t4, ks, &eYxDf)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var smZx8 = f("SecretId", &inMGJ, nil, nil, ks, &emZx8)
+var smAOy = f("PolicyName", &iJdSJ, nil, nil, ks, &emAOy)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var s3dRW = f("ARN", &iJYuF, nil, nil, ks, &e3dRW)
+var sf7WN = f("Name", &iFcM1, nil, nil, ks, &ef7WN)
+var sN3WN = f("ResourcePolicy", &id4mQ, nil, nil, ks, &eN3WN)
+var sp73U = f("PolicyName", &iJdSJ, nil, nil, ks, &ep73U)
+var s9Zys = s(&i9Zys, &m9Zys, nil, kT, &e9Zys)
+var sDYgx = f("SecretId", &inMGJ, nil, nil, ks, &eDYgx)
+var sgtC0 = f("VersionId", &iCYuH, nil, nil, ks, &egtC0)
+var szabr = f("VersionStage", &i0pf3, nil, nil, ks, &ezabr)
+var sBMHj = s(&iBMHj, &mBMHj, nil, kT, &eBMHj)
+var sfQyZ = f("ARN", &iJYuF, nil, nil, ks, &efQyZ)
+var saz4Z = f("Name", &i0ICS, nil, nil, ks, &eaz4Z)
+var sVFps = f("VersionId", &iCYuH, nil, nil, ks, &eVFps)
+var sY87D = f("SecretBinary", &izyBw, nil, &t4, kb, &eY87D)
+var sdSio = f("SecretString", &i9Tgo, nil, &t4, ks, &edSio)
+var seIfp = f("VersionStages", &idbOb, &mdbOb, nil, kL, &eeIfp)
+var scj5z = f("CreatedDate", &iwHN9, nil, nil, kt, &ecj5z)
+var sl2Eh = s(&il2Eh, &ml2Eh, nil, kT, &el2Eh)
+var s5HZ3 = f("SecretId", &inMGJ, nil, nil, ks, &e5HZ3)
+var sj4Om = f("MaxResults", &iBjuh, nil, nil, ki, &ej4Om)
+var sh4lh = f("NextToken", &irn9D, nil, nil, ks, &eh4lh)
+var sU67G = s(&iU67G, &mU67G, nil, kT, &eU67G)
+var sI0Ao = f("ResourcePolicies", &iyGsK, &myGsK, nil, kL, &eI0Ao)
+var svtd6 = f("NextToken", &irn9D, nil, nil, ks, &evtd6)
+var sneiI = s(&ineiI, &mneiI, nil, kT, &eneiI)
+var skr2Y = f("IncludePlannedDeletion", &i0Rrf, nil, nil, kz, &ekr2Y)
+var swyXu = f("MaxResults", &iBjuh, nil, nil, ki, &ewyXu)
+var sAUB4 = f("NextToken", &irn9D, nil, nil, ks, &eAUB4)
+var sluuZ = f("Filters", &iRiWB, &mRiWB, nil, kL, &eluuZ)
+var s5k93 = f("SortOrder", &iYX7O, &mYX7O, nil, ke, &e5k93)
+var s6WD2 = f("SortBy", &iifEM, &mifEM, nil, ke, &e6WD2)
+var sGa6D = s(&iGa6D, &mGa6D, nil, kT, &eGa6D)
+var sxt2u = f("SecretList", &iRdOZ, &mRdOZ, nil, kL, &ext2u)
+var s8GMv = f("NextToken", &irn9D, nil, nil, ks, &e8GMv)
+var sSaOI = s(&iSaOI, &mSaOI, nil, kT, &eSaOI)
+var sZWlk = f("SecretId", &inMGJ, nil, nil, ks, &eZWlk)
+var skKRE = f("MaxResults", &iBjuh, nil, nil, ki, &ekKRE)
+var sMFiZ = f("NextToken", &irn9D, nil, nil, ks, &eMFiZ)
+var sdtvr = f("IncludeDeprecated", &i0Rrf, nil, nil, kz, &edtvr)
+var s875u = s(&i875u, &m875u, nil, kT, &e875u)
+var sr3gM = f("Versions", &ig2x9, &mg2x9, nil, kL, &er3gM)
+var ssXj9 = f("NextToken", &irn9D, nil, nil, ks, &esXj9)
+var sIWQe = f("ARN", &iJYuF, nil, nil, ks, &eIWQe)
+var s3470 = f("Name", &i0ICS, nil, nil, ks, &e3470)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sqpSx = f("SecretId", &inMGJ, nil, nil, ks, &eqpSx)
+var s8w9t = f("ResourcePolicy", &id4mQ, nil, nil, ks, &e8w9t)
+var sXCvS = f("PolicyName", &iJdSJ, nil, nil, ks, &eXCvS)
+var sGSY6 = f("BlockPublicPolicy", &i0Rrf, nil, nil, kz, &eGSY6)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sNE3c = f("ARN", &iJYuF, nil, nil, ks, &eNE3c)
+var s3Vbc = f("Name", &iFcM1, nil, nil, ks, &e3Vbc)
+var sTLhh = f("PolicyName", &iJdSJ, nil, nil, ks, &eTLhh)
+var smdBr = s(&imdBr, &mmdBr, nil, kT, &emdBr)
+var s3izu = f("SecretId", &inMGJ, nil, nil, ks, &e3izu)
+var spsHD = f("ClientRequestToken", &ivtmn, nil, nil, ks, &epsHD)
+var s5ayT = f("SecretBinary", &izyBw, nil, &t4, kb, &e5ayT)
+var st6EQ = f("SecretString", &i9Tgo, nil, &t4, ks, &et6EQ)
+var sKoN1 = f("VersionStages", &idbOb, &mdbOb, nil, kL, &eKoN1)
+var saQBc = f("RotationToken", &i1QBR, nil, &t4, ks, &eaQBc)
+var sXnvP = s(&iXnvP, &mXnvP, nil, kT, &eXnvP)
+var sdrPh = f("ARN", &iJYuF, nil, nil, ks, &edrPh)
+var sq0LJ = f("Name", &i0ICS, nil, nil, ks, &eq0LJ)
+var syxmJ = f("VersionId", &iCYuH, nil, nil, ks, &eyxmJ)
+var sSUHn = f("VersionStages", &idbOb, &mdbOb, nil, kL, &eSUHn)
+var sDCHX = s(&iDCHX, &mDCHX, nil, kT, &eDCHX)
+var seGC7 = f("SecretId", &inMGJ, nil, nil, ks, &eeGC7)
+var st0kx = f("RemoveReplicaRegions", &i7F5b, &m7F5b, nil, kL, &et0kx)
+var sMJ3J = s(&iMJ3J, &mMJ3J, nil, kT, &eMJ3J)
+var sTwvL = f("ARN", &iJYuF, nil, nil, ks, &eTwvL)
+var sYdE4 = f("ReplicationStatus", &iNyEQ, &mNyEQ, nil, kL, &eYdE4)
+var sTt1w = s(&iTt1w, &mTt1w, nil, kT, &eTt1w)
+var sdANQ = f("SecretId", &inMGJ, nil, nil, ks, &edANQ)
+var s9nfJ = f("AddReplicaRegions", &iKIA6, &mKIA6, nil, kL, &e9nfJ)
+var smdxJ = f("ForceOverwriteReplicaSecret", &i0Rrf, nil, nil, kz, &emdxJ)
+var s5lOm = s(&i5lOm, &m5lOm, nil, kT, &e5lOm)
+var s9hR7 = f("ARN", &iJYuF, nil, nil, ks, &e9hR7)
+var sTr8X = f("ReplicationStatus", &iNyEQ, &mNyEQ, nil, kL, &eTr8X)
+var st8ry = s(&it8ry, &mt8ry, nil, kT, &et8ry)
+var sxztd = f("SecretId", &inMGJ, nil, nil, ks, &exztd)
+var s2fFI = s(&i2fFI, &m2fFI, nil, kT, &e2fFI)
+var su5H2 = f("ARN", &iJYuF, nil, nil, ks, &eu5H2)
+var sNoNN = f("Name", &i0ICS, nil, nil, ks, &eNoNN)
+var slSE6 = s(&ilSE6, &mlSE6, nil, kT, &elSE6)
+var sivoO = f("SecretId", &inMGJ, nil, nil, ks, &eivoO)
+var sGCez = f("ClientRequestToken", &ivtmn, nil, nil, ks, &eGCez)
+var sl5DO = f("RotationLambdaARN", &iZ44n, nil, nil, ks, &el5DO)
+var sL64e = f("RotationRules", &iWPYh, &mWPYh, nil, kT, &eL64e)
+var s3iPS = f("ExternalSecretRotationMetadata", &im5Ug, &mm5Ug, nil, kL, &e3iPS)
+var slcrZ = f("ExternalSecretRotationRoleArn", &imniN, nil, nil, ks, &elcrZ)
+var sMDt2 = f("RotateImmediately", &i0Rrf, nil, nil, kz, &eMDt2)
+var sCqXb = s(&iCqXb, &mCqXb, nil, kT, &eCqXb)
+var saqdB = f("ARN", &iJYuF, nil, nil, ks, &eaqdB)
+var sloQN = f("Name", &i0ICS, nil, nil, ks, &eloQN)
+var scIEY = f("VersionId", &iCYuH, nil, nil, ks, &ecIEY)
+var sKqk2 = s(&iKqk2, &mKqk2, nil, kT, &eKqk2)
+var s9OpY = f("SecretId", &inMGJ, nil, nil, ks, &e9OpY)
+var s8HV3 = s(&i8HV3, &m8HV3, nil, kT, &e8HV3)
+var szMvg = f("ARN", &iJYuF, nil, nil, ks, &ezMvg)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sFP7E = f("SecretId", &inMGJ, nil, nil, ks, &eFP7E)
+var seLaW = f("Tags", &i0mb8, &m0mb8, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s2rLV = f("SecretId", &inMGJ, nil, nil, ks, &e2rLV)
+var sK3Vp = f("TagKeys", &is5Sm, &ms5Sm, nil, kL, &eK3Vp)
+var s7L8e = s(&i7L8e, &m7L8e, nil, kT, &e7L8e)
+var sVGng = f("SecretId", &inMGJ, nil, nil, ks, &eVGng)
+var sJn3v = f("ClientRequestToken", &ivtmn, nil, nil, ks, &eJn3v)
+var s1UqL = f("Description", &iRQsW, nil, nil, ks, &e1UqL)
+var sN0jk = f("KmsKeyId", &iVibp, nil, nil, ks, &eN0jk)
+var ssRd2 = f("SecretBinary", &izyBw, nil, &t4, kb, &esRd2)
+var shsvm = f("SecretString", &i9Tgo, nil, &t4, ks, &ehsvm)
+var sXsFO = f("Type", &iG01I, nil, nil, ks, &eXsFO)
+var st9sJ = s(&it9sJ, &mt9sJ, nil, kT, &et9sJ)
+var sahSk = f("ARN", &iJYuF, nil, nil, ks, &eahSk)
+var sKizL = f("Name", &i0ICS, nil, nil, ks, &eKizL)
+var sB1b9 = f("VersionId", &iCYuH, nil, nil, ks, &eB1b9)
+var sYeZX = s(&iYeZX, &mYeZX, nil, kT, &eYeZX)
+var sQZ5f = f("SecretId", &inMGJ, nil, nil, ks, &eQZ5f)
+var sc60l = f("VersionStage", &i0pf3, nil, nil, ks, &ec60l)
+var srh4K = f("RemoveFromVersionId", &iCYuH, nil, nil, ks, &erh4K)
+var srYRg = f("MoveToVersionId", &iCYuH, nil, nil, ks, &erYRg)
+var swQXa = s(&iwQXa, &mwQXa, nil, kT, &ewQXa)
+var sVtS1 = f("ARN", &iJYuF, nil, nil, ks, &eVtS1)
+var sBZaw = f("Name", &i0ICS, nil, nil, ks, &eBZaw)
+var srAvQ = s(&irAvQ, &mrAvQ, nil, kT, &erAvQ)
+var sUHnu = f("SecretId", &inMGJ, nil, nil, ks, &eUHnu)
+var soGDy = f("ResourcePolicy", &id4mQ, nil, nil, ks, &eoGDy)
+var s6lFy = s(&i6lFy, &m6lFy, nil, kT, &e6lFy)
+var sEj0C = f("PolicyValidationPassed", &i0Rrf, nil, nil, kz, &eEj0C)
+var sJZWJ = f("ValidationErrors", &iB2U2, &mB2U2, nil, kL, &eJZWJ)
+
+var AssociateCrossAccountReplica = &sGE6F
+
+var BatchGetSecretValue = &ssEwN
+
+var CancelRotateSecret = &sippj
+
+var CreateSecret = &sM0gk
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteSecret = &s7j6t
+
+var DescribeSecret = &szUMw
+
+var DisassociateCrossAccountReplica = &sOdmD
+
+var GetRandomPassword = &sa77m
+
+var GetResourcePolicy = &sbnaL
+
+var GetSecretValue = &svahC
+
+var ListResourcePolicies = &sOPoH
+
+var ListSecrets = &sCDoe
+
+var ListSecretVersionIds = &shFRb
+
+var PutResourcePolicy = &soTjO
+
+var PutSecretValue = &sQn6b
+
+var RemoveRegionsFromReplication = &syy3Y
+
+var ReplicateSecretToRegions = &scAhf
+
+var RestoreSecret = &sZYwd
+
+var RotateSecret = &sHybY
+
+var StopReplicationToReplica = &s3gEo
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateSecret = &shTny
+
+var UpdateSecretVersionStage = &sfJmM
+
+var ValidateResourcePolicy = &sIiFo
+
+var _secretsmanager = &sHigk
+
+var _AddReplicaRegionListType = &sKIA6
+var _AddReplicaRegionListType_member = &skir2
+
+var _APIErrorListType = &sEwA3
+var _APIErrorListType_member = &siQWl
+
+var APIErrorType = &sHBg4
+var APIErrorType_SecretId = &smeyp
+var APIErrorType_ErrorCode = &seYG5
+var APIErrorType_Message = &siGJo
+
+var _AutomaticallyRotateAfterDaysType = &slRnJ
+
+var _BooleanType = &s0Rrf
+
+var _ClientRequestTokenType = &svtmn
+
+var _CreatedDateType = &swHN9
+
+var CrossAccountPrimaryType = &sUWkA
+var CrossAccountPrimaryType_PrimarySecretARN = &sOW6O
+var CrossAccountPrimaryType_ReplicationStatus = &suAIL
+var CrossAccountPrimaryType_StatusMessage = &szJAl
+
+var CrossAccountReplicaEntry = &s5cjQ
+var CrossAccountReplicaEntry_ReplicaSecretARN = &sjmqo
+var CrossAccountReplicaEntry_ReplicationRoleARN = &sU35N
+var CrossAccountReplicaEntry_ReplicationStatus = &sW3wP
+var CrossAccountReplicaEntry_StatusMessage = &s7GdY
+
+var _CrossAccountReplicaListType = &suES9
+var _CrossAccountReplicaListType_member = &syn58
+
+var DecryptionFailure = &sCjba
+var DecryptionFailure_Message = &sHsyG
+
+var _DeletedDateType = &sHZXr
+
+var _DeletionDateType = &srJ73
+
+var _DescriptionType = &sRQsW
+
+var _DurationType = &sT0If
+
+var EncryptionFailure = &sniDk
+var EncryptionFailure_Message = &sjITO
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _ExcludeCharactersType = &sfsuJ
+
+var _ExcludeLowercaseType = &sDrjb
+
+var _ExcludeNumbersType = &sLE25
+
+var _ExcludePunctuationType = &sUP0F
+
+var _ExcludeUppercaseType = &sszoM
+
+var ExternalSecretRotationMetadataItem = &swMXq
+var ExternalSecretRotationMetadataItem_Key = &sq5P0
+var ExternalSecretRotationMetadataItem_Value = &s7AJn
+
+var _ExternalSecretRotationMetadataItemKeyType = &s3yPB
+
+var _ExternalSecretRotationMetadataItemValueType = &sCVLn
+
+var _ExternalSecretRotationMetadataType = &sm5Ug
+var _ExternalSecretRotationMetadataType_member = &sj2Eg
+
+var Filter = &sq2Rq
+var Filter_Key = &sw70I
+var Filter_Values = &sezw1
+
+var FilterNameStringType = &sJUbe
+var FilterNameStringType_description = &sewpr
+var FilterNameStringType_name = &sskg8
+var FilterNameStringType_tag_key = &snc9x
+var FilterNameStringType_tag_value = &srhhz
+var FilterNameStringType_primary_region = &sODgB
+var FilterNameStringType_owning_service = &sRylD
+var FilterNameStringType_all = &snyDh
+
+var _FiltersListType = &sRiWB
+var _FiltersListType_member = &sbRJP
+
+var _FilterValuesStringList = &siYHi
+var _FilterValuesStringList_member = &sWlj4
+
+var _FilterValueStringType = &s7qnC
+
+var _IncludeSpaceType = &scYFj
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _KmsKeyIdListType = &sWRdO
+var _KmsKeyIdListType_member = &s0XJD
+
+var _KmsKeyIdType = &sVibp
+
+var _LastAccessedDateType = &s3VSF
+
+var _LastChangedDateType = &sBug6
+
+var _LastRotatedDateType = &srOb9
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var MalformedPolicyDocumentException = &sKoCC
+var MalformedPolicyDocumentException_Message = &sdpxR
+
+var _MaxResultsBatchType = &se4N1
+
+var _MaxResultsType = &sBjuh
+
+var _MedeaTypeType = &sG01I
+
+var _NameType = &sFcM1
+
+var _NextRotationDateType = &siVKf
+
+var _NextTokenType = &srn9D
+
+var _NonEmptyResourcePolicyType = &sd4mQ
+
+var _OwningServiceType = &sig6i
+
+var _PasswordLengthType = &sipR2
+
+var PreconditionNotMetException = &sYZGb
+var PreconditionNotMetException_Message = &sLsRs
+
+var PublicPolicyException = &scVei
+var PublicPolicyException_Message = &sLUlp
+
+var _RandomPasswordType = &sHLnb
+
+var _RecoveryWindowInDaysType = &s9lUb
+
+var _RegionType = &s2EfP
+
+var _RemoveReplicaRegionListType = &s7F5b
+var _RemoveReplicaRegionListType_member = &snEIS
+
+var ReplicaRegionType = &skxGX
+var ReplicaRegionType_Region = &swGAF
+var ReplicaRegionType_KmsKeyId = &soiYA
+
+var ReplicaRestrictionType = &s23c3
+var ReplicaRestrictionType_SameOrg = &sdQbU
+var ReplicaRestrictionType_NoRestriction = &sPkAv
+
+var _ReplicationStatusListType = &sNyEQ
+var _ReplicationStatusListType_member = &sbnq3
+
+var ReplicationStatusType = &s5GFV
+var ReplicationStatusType_Region = &sO8Nn
+var ReplicationStatusType_KmsKeyId = &sI1Hy
+var ReplicationStatusType_Status = &sNkhj
+var ReplicationStatusType_StatusMessage = &s5q8j
+var ReplicationStatusType_LastAccessedDate = &s59rO
+
+var _RequireEachIncludedTypeType = &s36MO
+
+var ResourceExistsException = &snCBK
+var ResourceExistsException_Message = &suSfW
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourcePolicyNameType = &sJdSJ
+
+var ResourcePolicySummary = &sVtUw
+var ResourcePolicySummary_PolicyName = &sAABj
+
+var _ResourcePolicySummaryListType = &syGsK
+var _ResourcePolicySummaryListType_member = &sQWf6
+
+var _RoleARNType = &smniN
+
+var _RotationEnabledType = &sF4CZ
+
+var _RotationLambdaARNType = &sZ44n
+
+var RotationRulesType = &sWPYh
+var RotationRulesType_AutomaticallyAfterDays = &sSdy1
+var RotationRulesType_Duration = &sZmpd
+var RotationRulesType_ScheduleExpression = &sO9o6
+
+var _RotationTokenType = &s1QBR
+
+var _ScheduleExpressionType = &sIVKX
+
+var _SecretARNType = &sJYuF
+
+var _SecretBinaryType = &szyBw
+
+var _SecretIdListType = &s4atj
+var _SecretIdListType_member = &sNfGj
+
+var _SecretIdType = &snMGJ
+
+var SecretListEntry = &sAZIU
+var SecretListEntry_ARN = &ssBFN
+var SecretListEntry_Name = &sJoy4
+var SecretListEntry_Type = &sukD3
+var SecretListEntry_Description = &sJVvP
+var SecretListEntry_KmsKeyId = &sPtIT
+var SecretListEntry_RotationEnabled = &sAdMn
+var SecretListEntry_RotationLambdaARN = &sY1o3
+var SecretListEntry_RotationRules = &sMgFR
+var SecretListEntry_ExternalSecretRotationMetadata = &smdVj
+var SecretListEntry_ExternalSecretRotationRoleArn = &s06iU
+var SecretListEntry_LastRotatedDate = &sCiTo
+var SecretListEntry_LastChangedDate = &sBvB0
+var SecretListEntry_LastAccessedDate = &sqlJI
+var SecretListEntry_DeletedDate = &shH9l
+var SecretListEntry_NextRotationDate = &st6Nf
+var SecretListEntry_Tags = &sd8bk
+var SecretListEntry_SecretVersionsToStages = &snExn
+var SecretListEntry_OwningService = &sI7Nk
+var SecretListEntry_CreatedDate = &sCk63
+var SecretListEntry_PrimaryRegion = &s57Sd
+
+var _SecretListType = &sRdOZ
+var _SecretListType_member = &svFIV
+
+var _SecretNameType = &s0ICS
+
+var _SecretStringType = &s9Tgo
+
+var SecretValueEntry = &sYhki
+var SecretValueEntry_ARN = &sH9Uq
+var SecretValueEntry_Name = &scNbK
+var SecretValueEntry_VersionId = &s7isy
+var SecretValueEntry_SecretBinary = &sFbtV
+var SecretValueEntry_SecretString = &sta7l
+var SecretValueEntry_VersionStages = &sBvhZ
+var SecretValueEntry_CreatedDate = &sa8Gd
+
+var _SecretValuesType = &svYob
+var _SecretValuesType_member = &sdfLM
+
+var _SecretVersionIdType = &sCYuH
+
+var SecretVersionsListEntry = &s6B1V
+var SecretVersionsListEntry_VersionId = &sk4sa
+var SecretVersionsListEntry_VersionStages = &snrQy
+var SecretVersionsListEntry_LastAccessedDate = &s9fHt
+var SecretVersionsListEntry_CreatedDate = &sL5gB
+var SecretVersionsListEntry_KmsKeyIds = &sNhjf
+
+var _SecretVersionsListType = &sg2x9
+var _SecretVersionsListType_member = &sSrnX
+
+var _SecretVersionStagesType = &sdbOb
+var _SecretVersionStagesType_member = &sNKhT
+
+var _SecretVersionStageType = &s0pf3
+
+var _SecretVersionsToStagesMapType = &sWdBH
+var _SecretVersionsToStagesMapType_key = &sQKKf
+var _SecretVersionsToStagesMapType_value = &swSIh
+
+var SortByType = &sifEM
+var SortByType_created_date = &s3dOU
+var SortByType_last_accessed_date = &svJLS
+var SortByType_last_changed_date = &sF7a0
+var SortByType_name = &sfilO
+
+var SortOrderType = &sYX7O
+var SortOrderType_asc = &swEmz
+var SortOrderType_desc = &stPXf
+
+var _StatusMessageType = &smBmX
+
+var StatusType = &sDStX
+var StatusType_InSync = &sRhPD
+var StatusType_Failed = &sl0Fy
+var StatusType_InProgress = &sznqS
+var StatusType_Pending = &sB0WV
+var StatusType_Detached = &sHuZg
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKeyListType = &ss5Sm
+var _TagKeyListType_member = &sLzsR
+
+var _TagKeyType = &s4mvy
+
+var _TagListType = &s0mb8
+var _TagListType_member = &s1SKZ
+
+var _TagValueType = &sdqK5
+
+var _TimestampType = &svDoG
+
+var ValidationErrorsEntry = &sVTKw
+var ValidationErrorsEntry_CheckName = &sgQYh
+var ValidationErrorsEntry_ErrorMessage = &sgaUb
+
+var _ValidationErrorsType = &sB2U2
+var _ValidationErrorsType_member = &svf20
+
+var AssociateCrossAccountReplicaRequest = &sfe68
+var AssociateCrossAccountReplicaRequest_SecretId = &sAKiw
+var AssociateCrossAccountReplicaRequest_CrossAccountReplicaARN = &sRY2T
+var AssociateCrossAccountReplicaRequest_ReplicaRestriction = &sOlQn
+var AssociateCrossAccountReplicaRequest_ReplicationRoleARN = &sBc7W
+
+var AssociateCrossAccountReplicaResponse = &skyO4
+var AssociateCrossAccountReplicaResponse_ARN = &sf2SH
+var AssociateCrossAccountReplicaResponse_CrossAccountReplicaARN = &suUFk
+var AssociateCrossAccountReplicaResponse_ReplicationStatus = &sN6Ky
+
+var BatchGetSecretValueRequest = &svYKQ
+var BatchGetSecretValueRequest_SecretIdList = &s4oUW
+var BatchGetSecretValueRequest_Filters = &sIDvn
+var BatchGetSecretValueRequest_MaxResults = &svNZ2
+var BatchGetSecretValueRequest_NextToken = &sMBlZ
+
+var BatchGetSecretValueResponse = &s0aZf
+var BatchGetSecretValueResponse_SecretValues = &s923y
+var BatchGetSecretValueResponse_NextToken = &socQw
+var BatchGetSecretValueResponse_Errors = &s6OjK
+
+var CancelRotateSecretRequest = &s2fRC
+var CancelRotateSecretRequest_SecretId = &sQjpd
+
+var CancelRotateSecretResponse = &s5o5A
+var CancelRotateSecretResponse_ARN = &sES0r
+var CancelRotateSecretResponse_Name = &shAOt
+var CancelRotateSecretResponse_VersionId = &sWoA9
+
+var CreateSecretRequest = &sPoYK
+var CreateSecretRequest_Name = &sj98D
+var CreateSecretRequest_ClientRequestToken = &sOEWo
+var CreateSecretRequest_Description = &sHKjV
+var CreateSecretRequest_KmsKeyId = &sAHrZ
+var CreateSecretRequest_SecretBinary = &szamy
+var CreateSecretRequest_SecretString = &svRjj
+var CreateSecretRequest_Tags = &sZ2jp
+var CreateSecretRequest_AddReplicaRegions = &sHAz0
+var CreateSecretRequest_ForceOverwriteReplicaSecret = &s5PKQ
+var CreateSecretRequest_Type = &s3Ymq
+var CreateSecretRequest_CrossAccountPrimaryARN = &sj93U
+
+var CreateSecretResponse = &suSBe
+var CreateSecretResponse_ARN = &sC4n9
+var CreateSecretResponse_Name = &saLCc
+var CreateSecretResponse_VersionId = &sAHdD
+var CreateSecretResponse_ReplicationStatus = &sklkQ
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_SecretId = &sfYv7
+var DeleteResourcePolicyRequest_PolicyName = &sOtbu
+
+var DeleteResourcePolicyResponse = &sgnOp
+var DeleteResourcePolicyResponse_ARN = &synzf
+var DeleteResourcePolicyResponse_Name = &sdfmU
+var DeleteResourcePolicyResponse_PolicyName = &sPSRV
+
+var DeleteSecretRequest = &sfNcL
+var DeleteSecretRequest_SecretId = &sr678
+var DeleteSecretRequest_RecoveryWindowInDays = &swWDN
+var DeleteSecretRequest_ForceDeleteWithoutRecovery = &s13cP
+
+var DeleteSecretResponse = &sGDYY
+var DeleteSecretResponse_ARN = &soAVA
+var DeleteSecretResponse_Name = &sRWT0
+var DeleteSecretResponse_DeletionDate = &sxMt7
+
+var DescribeSecretRequest = &s3hwG
+var DescribeSecretRequest_SecretId = &s5fH2
+
+var DescribeSecretResponse = &sSxGk
+var DescribeSecretResponse_ARN = &srG99
+var DescribeSecretResponse_Name = &sXrQQ
+var DescribeSecretResponse_Type = &skR2z
+var DescribeSecretResponse_Description = &spOcL
+var DescribeSecretResponse_KmsKeyId = &s8gMg
+var DescribeSecretResponse_RotationEnabled = &sLQIJ
+var DescribeSecretResponse_RotationLambdaARN = &swnrt
+var DescribeSecretResponse_RotationRules = &stnmL
+var DescribeSecretResponse_ExternalSecretRotationMetadata = &sdTRr
+var DescribeSecretResponse_ExternalSecretRotationRoleArn = &sQPcS
+var DescribeSecretResponse_LastRotatedDate = &siWxF
+var DescribeSecretResponse_LastChangedDate = &sJDq5
+var DescribeSecretResponse_LastAccessedDate = &sdsqy
+var DescribeSecretResponse_DeletedDate = &sy2uV
+var DescribeSecretResponse_NextRotationDate = &siaKI
+var DescribeSecretResponse_Tags = &sgz3s
+var DescribeSecretResponse_VersionIdsToStages = &s1XLM
+var DescribeSecretResponse_OwningService = &ssrev
+var DescribeSecretResponse_CreatedDate = &s8LEF
+var DescribeSecretResponse_PrimaryRegion = &sXiZ6
+var DescribeSecretResponse_ReplicationStatus = &sehaI
+var DescribeSecretResponse_CrossAccountPrimary = &sAh70
+var DescribeSecretResponse_CrossAccountReplicas = &sdEyQ
+
+var DisassociateCrossAccountReplicaRequest = &sv8TF
+var DisassociateCrossAccountReplicaRequest_SecretId = &s0ELq
+var DisassociateCrossAccountReplicaRequest_CrossAccountReplicaARN = &sob9L
+
+var DisassociateCrossAccountReplicaResponse = &seve8
+var DisassociateCrossAccountReplicaResponse_ARN = &s0pSN
+var DisassociateCrossAccountReplicaResponse_CrossAccountReplicaARN = &sGFnQ
+
+var GetRandomPasswordRequest = &sL2gP
+var GetRandomPasswordRequest_PasswordLength = &s3klU
+var GetRandomPasswordRequest_ExcludeCharacters = &sAbF4
+var GetRandomPasswordRequest_ExcludeNumbers = &swTZJ
+var GetRandomPasswordRequest_ExcludePunctuation = &s5OcI
+var GetRandomPasswordRequest_ExcludeUppercase = &szwgl
+var GetRandomPasswordRequest_ExcludeLowercase = &sPZBE
+var GetRandomPasswordRequest_IncludeSpace = &sbyy9
+var GetRandomPasswordRequest_RequireEachIncludedType = &sCMKO
+
+var GetRandomPasswordResponse = &sgMcn
+var GetRandomPasswordResponse_RandomPassword = &sYxDf
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_SecretId = &smZx8
+var GetResourcePolicyRequest_PolicyName = &smAOy
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_ARN = &s3dRW
+var GetResourcePolicyResponse_Name = &sf7WN
+var GetResourcePolicyResponse_ResourcePolicy = &sN3WN
+var GetResourcePolicyResponse_PolicyName = &sp73U
+
+var GetSecretValueRequest = &s9Zys
+var GetSecretValueRequest_SecretId = &sDYgx
+var GetSecretValueRequest_VersionId = &sgtC0
+var GetSecretValueRequest_VersionStage = &szabr
+
+var GetSecretValueResponse = &sBMHj
+var GetSecretValueResponse_ARN = &sfQyZ
+var GetSecretValueResponse_Name = &saz4Z
+var GetSecretValueResponse_VersionId = &sVFps
+var GetSecretValueResponse_SecretBinary = &sY87D
+var GetSecretValueResponse_SecretString = &sdSio
+var GetSecretValueResponse_VersionStages = &seIfp
+var GetSecretValueResponse_CreatedDate = &scj5z
+
+var ListResourcePoliciesRequest = &sl2Eh
+var ListResourcePoliciesRequest_SecretId = &s5HZ3
+var ListResourcePoliciesRequest_MaxResults = &sj4Om
+var ListResourcePoliciesRequest_NextToken = &sh4lh
+
+var ListResourcePoliciesResponse = &sU67G
+var ListResourcePoliciesResponse_ResourcePolicies = &sI0Ao
+var ListResourcePoliciesResponse_NextToken = &svtd6
+
+var ListSecretsRequest = &sneiI
+var ListSecretsRequest_IncludePlannedDeletion = &skr2Y
+var ListSecretsRequest_MaxResults = &swyXu
+var ListSecretsRequest_NextToken = &sAUB4
+var ListSecretsRequest_Filters = &sluuZ
+var ListSecretsRequest_SortOrder = &s5k93
+var ListSecretsRequest_SortBy = &s6WD2
+
+var ListSecretsResponse = &sGa6D
+var ListSecretsResponse_SecretList = &sxt2u
+var ListSecretsResponse_NextToken = &s8GMv
+
+var ListSecretVersionIdsRequest = &sSaOI
+var ListSecretVersionIdsRequest_SecretId = &sZWlk
+var ListSecretVersionIdsRequest_MaxResults = &skKRE
+var ListSecretVersionIdsRequest_NextToken = &sMFiZ
+var ListSecretVersionIdsRequest_IncludeDeprecated = &sdtvr
+
+var ListSecretVersionIdsResponse = &s875u
+var ListSecretVersionIdsResponse_Versions = &sr3gM
+var ListSecretVersionIdsResponse_NextToken = &ssXj9
+var ListSecretVersionIdsResponse_ARN = &sIWQe
+var ListSecretVersionIdsResponse_Name = &s3470
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_SecretId = &sqpSx
+var PutResourcePolicyRequest_ResourcePolicy = &s8w9t
+var PutResourcePolicyRequest_PolicyName = &sXCvS
+var PutResourcePolicyRequest_BlockPublicPolicy = &sGSY6
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ARN = &sNE3c
+var PutResourcePolicyResponse_Name = &s3Vbc
+var PutResourcePolicyResponse_PolicyName = &sTLhh
+
+var PutSecretValueRequest = &smdBr
+var PutSecretValueRequest_SecretId = &s3izu
+var PutSecretValueRequest_ClientRequestToken = &spsHD
+var PutSecretValueRequest_SecretBinary = &s5ayT
+var PutSecretValueRequest_SecretString = &st6EQ
+var PutSecretValueRequest_VersionStages = &sKoN1
+var PutSecretValueRequest_RotationToken = &saQBc
+
+var PutSecretValueResponse = &sXnvP
+var PutSecretValueResponse_ARN = &sdrPh
+var PutSecretValueResponse_Name = &sq0LJ
+var PutSecretValueResponse_VersionId = &syxmJ
+var PutSecretValueResponse_VersionStages = &sSUHn
+
+var RemoveRegionsFromReplicationRequest = &sDCHX
+var RemoveRegionsFromReplicationRequest_SecretId = &seGC7
+var RemoveRegionsFromReplicationRequest_RemoveReplicaRegions = &st0kx
+
+var RemoveRegionsFromReplicationResponse = &sMJ3J
+var RemoveRegionsFromReplicationResponse_ARN = &sTwvL
+var RemoveRegionsFromReplicationResponse_ReplicationStatus = &sYdE4
+
+var ReplicateSecretToRegionsRequest = &sTt1w
+var ReplicateSecretToRegionsRequest_SecretId = &sdANQ
+var ReplicateSecretToRegionsRequest_AddReplicaRegions = &s9nfJ
+var ReplicateSecretToRegionsRequest_ForceOverwriteReplicaSecret = &smdxJ
+
+var ReplicateSecretToRegionsResponse = &s5lOm
+var ReplicateSecretToRegionsResponse_ARN = &s9hR7
+var ReplicateSecretToRegionsResponse_ReplicationStatus = &sTr8X
+
+var RestoreSecretRequest = &st8ry
+var RestoreSecretRequest_SecretId = &sxztd
+
+var RestoreSecretResponse = &s2fFI
+var RestoreSecretResponse_ARN = &su5H2
+var RestoreSecretResponse_Name = &sNoNN
+
+var RotateSecretRequest = &slSE6
+var RotateSecretRequest_SecretId = &sivoO
+var RotateSecretRequest_ClientRequestToken = &sGCez
+var RotateSecretRequest_RotationLambdaARN = &sl5DO
+var RotateSecretRequest_RotationRules = &sL64e
+var RotateSecretRequest_ExternalSecretRotationMetadata = &s3iPS
+var RotateSecretRequest_ExternalSecretRotationRoleArn = &slcrZ
+var RotateSecretRequest_RotateImmediately = &sMDt2
+
+var RotateSecretResponse = &sCqXb
+var RotateSecretResponse_ARN = &saqdB
+var RotateSecretResponse_Name = &sloQN
+var RotateSecretResponse_VersionId = &scIEY
+
+var StopReplicationToReplicaRequest = &sKqk2
+var StopReplicationToReplicaRequest_SecretId = &s9OpY
+
+var StopReplicationToReplicaResponse = &s8HV3
+var StopReplicationToReplicaResponse_ARN = &szMvg
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_SecretId = &sFP7E
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_SecretId = &s2rLV
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateSecretRequest = &s7L8e
+var UpdateSecretRequest_SecretId = &sVGng
+var UpdateSecretRequest_ClientRequestToken = &sJn3v
+var UpdateSecretRequest_Description = &s1UqL
+var UpdateSecretRequest_KmsKeyId = &sN0jk
+var UpdateSecretRequest_SecretBinary = &ssRd2
+var UpdateSecretRequest_SecretString = &shsvm
+var UpdateSecretRequest_Type = &sXsFO
+
+var UpdateSecretResponse = &st9sJ
+var UpdateSecretResponse_ARN = &sahSk
+var UpdateSecretResponse_Name = &sKizL
+var UpdateSecretResponse_VersionId = &sB1b9
+
+var UpdateSecretVersionStageRequest = &sYeZX
+var UpdateSecretVersionStageRequest_SecretId = &sQZ5f
+var UpdateSecretVersionStageRequest_VersionStage = &sc60l
+var UpdateSecretVersionStageRequest_RemoveFromVersionId = &srh4K
+var UpdateSecretVersionStageRequest_MoveToVersionId = &srYRg
+
+var UpdateSecretVersionStageResponse = &swQXa
+var UpdateSecretVersionStageResponse_ARN = &sVtS1
+var UpdateSecretVersionStageResponse_Name = &sBZaw
+
+var ValidateResourcePolicyRequest = &srAvQ
+var ValidateResourcePolicyRequest_SecretId = &sUHnu
+var ValidateResourcePolicyRequest_ResourcePolicy = &soGDy
+
+var ValidateResourcePolicyResponse = &s6lFy
+var ValidateResourcePolicyResponse_PolicyValidationPassed = &sEj0C
+var ValidateResourcePolicyResponse_ValidationErrors = &sJZWJ
+
+var Secretsmanager = &smithy.ServiceSchema{Schema: &sHigk, Version: "2017-10-17"}

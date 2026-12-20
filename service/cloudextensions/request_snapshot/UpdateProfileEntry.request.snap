@@ -1,0 +1,5 @@
+PATCH /profiles/__ProfileIdentifier__/entries/__Identifier__
+
+Content-Type: application/json
+
+{"approve":["__Member__","__Member__"],"description":"__Description__","executionRole":"__ExecutionRole__","interfaces":{"key0":{"http":{"authentication":{"none":true},"basePath":"__BasePath__"}}},"name":"__Name__","settings":"__Document__","versionPolicy":{"updateStrategy":"AUTOMATIC","versionSelector":"__VersionSelector__"}}

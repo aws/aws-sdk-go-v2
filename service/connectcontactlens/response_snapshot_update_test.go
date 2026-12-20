@@ -166,6 +166,9 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 							},
 						},
 					},
+					LanguageCode:     ptr.String("__LanguageCode__"),
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
+					InputType:        types.InputType("DTMF"),
 				},
 				Categories: &types.Categories{
 					MatchedCategories: []string{
@@ -184,8 +187,10 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 									EndOffsetMillis:   ptr.Int32(1),
 								},
 							},
+							RuleId: ptr.String("__RuleId__"),
 						},
 					},
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
 				},
 				PostContactSummary: &types.PostContactSummary{
 					Content:     ptr.String("__Content__"),
@@ -224,7 +229,13 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 							},
 						},
 					},
-					FailureCode: types.ExtractedInformationFailureCode("QUOTA_EXCEEDED"),
+					FailureCode:      types.ExtractedInformationFailureCode("QUOTA_EXCEEDED"),
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
+				},
+				AutomatedInteractionSummary: &types.AutomatedInteractionSummary{
+					Content:     ptr.String("__Content__"),
+					Status:      types.AutomatedInteractionSummaryStatus("FAILED"),
+					FailureCode: types.AutomatedInteractionSummaryFailureCode("QUOTA_EXCEEDED"),
 				},
 			},
 			{
@@ -250,6 +261,9 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 							},
 						},
 					},
+					LanguageCode:     ptr.String("__LanguageCode__"),
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
+					InputType:        types.InputType("DTMF"),
 				},
 				Categories: &types.Categories{
 					MatchedCategories: []string{
@@ -268,8 +282,10 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 									EndOffsetMillis:   ptr.Int32(1),
 								},
 							},
+							RuleId: ptr.String("__RuleId__"),
 						},
 					},
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
 				},
 				PostContactSummary: &types.PostContactSummary{
 					Content:     ptr.String("__Content__"),
@@ -308,7 +324,13 @@ func TestUpdateResponseSnapshot_ListRealtimeContactAnalysisSegments(t *testing.T
 							},
 						},
 					},
-					FailureCode: types.ExtractedInformationFailureCode("QUOTA_EXCEEDED"),
+					FailureCode:      types.ExtractedInformationFailureCode("QUOTA_EXCEEDED"),
+					InteractionStage: types.InteractionStage("AUTOMATED_INTERACTION"),
+				},
+				AutomatedInteractionSummary: &types.AutomatedInteractionSummary{
+					Content:     ptr.String("__Content__"),
+					Status:      types.AutomatedInteractionSummaryStatus("FAILED"),
+					FailureCode: types.AutomatedInteractionSummaryFailureCode("QUOTA_EXCEEDED"),
 				},
 			},
 		},

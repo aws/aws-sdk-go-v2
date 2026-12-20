@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RestoreVolumeFromRecycleBinResponse><return>true</return></RestoreVolumeFromRecycleBinResponse>

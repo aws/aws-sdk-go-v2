@@ -9,6 +9,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/credentials"
+	"github.com/aws/aws-sdk-go-v2/internal/awstesting"
 )
 
 func TestConfigs_SharedConfigOptions(t *testing.T) {
@@ -145,6 +146,33 @@ func TestLoadDefaultConfig(t *testing.T) {
 	_, err := LoadDefaultConfig(context.TODO(), optWithErr)
 	if err == nil {
 		t.Fatal("expect error when optFn returns error, got nil")
+	}
+}
+
+func TestLoadDefaultConfigSharedFilesAreDirectories(t *testing.T) {
+	restoreEnv := awstesting.StashEnv()
+	defer awstesting.PopEnv(restoreEnv)
+
+	// A shared config or credentials path that is a directory, for example a
+	// container volume mounted from a host file that does not exist, is treated
+	// like a missing file, so credentials from the environment still resolve.
+	dir := t.TempDir()
+	os.Setenv("AWS_CONFIG_FILE", dir)
+	os.Setenv("AWS_SHARED_CREDENTIALS_FILE", dir)
+	os.Setenv("AWS_ACCESS_KEY_ID", "env_akid")
+	os.Setenv("AWS_SECRET_ACCESS_KEY", "env_secret")
+	os.Setenv("AWS_REGION", "us-west-2")
+
+	cfg, err := LoadDefaultConfig(context.Background())
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	creds, err := cfg.Credentials.Retrieve(context.Background())
+	if err != nil {
+		t.Fatalf("expect no error retrieving credentials, got %v", err)
+	}
+	if e, a := "env_akid", creds.AccessKeyID; e != a {
+		t.Errorf("expect %v access key ID, got %v", e, a)
 	}
 }
 

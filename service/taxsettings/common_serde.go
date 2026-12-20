@@ -8,9 +8,6 @@ import (
 )
 
 func serializeAccountDetailsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AccountDetails) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -21,9 +18,6 @@ func serializeAccountDetailsList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeAccountIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -32,9 +26,6 @@ func serializeAccountIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeAuthorities(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Authority) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -45,9 +36,6 @@ func serializeAuthorities(s smithy.ShapeSerializer, schema *smithy.Schema, v []t
 }
 
 func serializeBatchDeleteTaxRegistrationErrors(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchDeleteTaxRegistrationError) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -58,9 +46,6 @@ func serializeBatchDeleteTaxRegistrationErrors(s smithy.ShapeSerializer, schema 
 }
 
 func serializeBatchPutTaxRegistrationErrors(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchPutTaxRegistrationError) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -70,10 +55,15 @@ func serializeBatchPutTaxRegistrationErrors(s smithy.ShapeSerializer, schema *sm
 	s.CloseList()
 }
 
-func serializeMalaysiaServiceTaxCodesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MalaysiaServiceTaxCode) {
-	if v == nil {
-		return
+func serializeColombiaResponsabilidadesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
+	s.CloseList()
+}
+
+func serializeMalaysiaServiceTaxCodesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MalaysiaServiceTaxCode) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -82,9 +72,6 @@ func serializeMalaysiaServiceTaxCodesList(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeSupplementalTaxRegistrationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SupplementalTaxRegistration) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -95,9 +82,6 @@ func serializeSupplementalTaxRegistrationList(s smithy.ShapeSerializer, schema *
 }
 
 func serializeTaxDocumentMetadatas(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TaxDocumentMetadata) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -108,9 +92,6 @@ func serializeTaxDocumentMetadatas(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeTaxExemptions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TaxExemption) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -121,9 +102,6 @@ func serializeTaxExemptions(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeTaxExemptionTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TaxExemptionType) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -134,9 +112,6 @@ func serializeTaxExemptionTypes(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeTaxRegistrationDocuments(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TaxRegistrationDocument) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -147,9 +122,6 @@ func serializeTaxRegistrationDocuments(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -163,6 +135,14 @@ func deserializeAccountDetailsList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]types.AccountDetails, 0)
 	var vv types.AccountDetails
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AccountDetails
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AccountDetails{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -177,6 +157,13 @@ func deserializeAccountIds(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -191,6 +178,14 @@ func deserializeAuthorities(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]t
 	*v = make([]types.Authority, 0)
 	var vv types.Authority
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Authority
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Authority{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -205,6 +200,14 @@ func deserializeBatchDeleteTaxRegistrationErrors(d smithy.ShapeDeserializer, s *
 	*v = make([]types.BatchDeleteTaxRegistrationError, 0)
 	var vv types.BatchDeleteTaxRegistrationError
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchDeleteTaxRegistrationError
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.BatchDeleteTaxRegistrationError{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -219,8 +222,37 @@ func deserializeBatchPutTaxRegistrationErrors(d smithy.ShapeDeserializer, s *smi
 	*v = make([]types.BatchPutTaxRegistrationError, 0)
 	var vv types.BatchPutTaxRegistrationError
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchPutTaxRegistrationError
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.BatchPutTaxRegistrationError{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeColombiaResponsabilidadesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -233,6 +265,13 @@ func deserializeMalaysiaServiceTaxCodesList(d smithy.ShapeDeserializer, s *smith
 	*v = make([]types.MalaysiaServiceTaxCode, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.MalaysiaServiceTaxCode
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -247,6 +286,14 @@ func deserializeSupplementalTaxRegistrationList(d smithy.ShapeDeserializer, s *s
 	*v = make([]types.SupplementalTaxRegistration, 0)
 	var vv types.SupplementalTaxRegistration
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SupplementalTaxRegistration
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.SupplementalTaxRegistration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -261,6 +308,14 @@ func deserializeTaxDocumentMetadatas(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]types.TaxDocumentMetadata, 0)
 	var vv types.TaxDocumentMetadata
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TaxDocumentMetadata
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TaxDocumentMetadata{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -275,6 +330,14 @@ func deserializeTaxExemptions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]types.TaxExemption, 0)
 	var vv types.TaxExemption
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TaxExemption
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TaxExemption{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -289,6 +352,14 @@ func deserializeTaxExemptionTypes(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]types.TaxExemptionType, 0)
 	var vv types.TaxExemptionType
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TaxExemptionType
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TaxExemptionType{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -303,6 +374,14 @@ func deserializeTaxRegistrationDocuments(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]types.TaxRegistrationDocument, 0)
 	var vv types.TaxRegistrationDocument
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TaxRegistrationDocument
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TaxRegistrationDocument{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -317,6 +396,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]types.ValidationExceptionField, 0)
 	var vv types.ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -328,9 +415,6 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 }
 
 func serializeAddressRoleMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.Jurisdiction) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -342,9 +426,6 @@ func serializeAddressRoleMap(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeTaxExemptionDetailsMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.TaxExemptionDetails) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -359,6 +440,14 @@ func deserializeAddressRoleMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make(map[string]types.Jurisdiction)
 	var vv types.Jurisdiction
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Jurisdiction
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.Jurisdiction{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -373,6 +462,14 @@ func deserializeTaxExemptionDetailsMap(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make(map[string]types.TaxExemptionDetails)
 	var vv types.TaxExemptionDetails
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TaxExemptionDetails
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.TaxExemptionDetails{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

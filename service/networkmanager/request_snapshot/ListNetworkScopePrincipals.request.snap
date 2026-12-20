@@ -1,0 +1,3 @@
+GET /network-scopes/__NetworkScopeId__/principals?maxResults=1&nextToken=__NextToken__&principals=__Member__&principals=__Member__
+
+

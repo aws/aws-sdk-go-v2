@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceCreditSpecificationResponse><successfulInstanceCreditSpecificationSet><item><instanceId>__InstanceId__</instanceId></item><item><instanceId>__InstanceId__</instanceId></item></successfulInstanceCreditSpecificationSet><unsuccessfulInstanceCreditSpecificationSet><item><error><code>InvalidInstanceID.Malformed</code><message>__Message__</message></error><instanceId>__InstanceId__</instanceId></item><item><error><code>InvalidInstanceID.Malformed</code><message>__Message__</message></error><instanceId>__InstanceId__</instanceId></item></unsuccessfulInstanceCreditSpecificationSet></ModifyInstanceCreditSpecificationResponse>

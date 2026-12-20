@@ -51,6 +51,10 @@ func (v *DescribeMlflowAppInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type DescribeMlflowAppOutput struct {
 
+	// Contains the fine-grained access control (FGAC) configuration for the MLflow
+	// App, including whether FGAC is enabled and the ARN of the Platform Admin.
+	AccessControlConfiguration *types.AccessControlConfiguration
+
 	// Indicates whether this MLflow app is the default for the entire account.
 	AccountDefaultStatus types.AccountDefaultStatus
 
@@ -116,6 +120,11 @@ func (v *DescribeMlflowAppOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeMlflowAppOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlConfiguration != nil {
+		s.WriteStruct(schemas.DescribeMlflowAppResponse_AccessControlConfiguration)
+		v.AccessControlConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AccountDefaultStatus != "" {
 		s.WriteString(schemas.DescribeMlflowAppResponse_AccountDefaultStatus, string(v.AccountDefaultStatus))
 	}
@@ -133,7 +142,9 @@ func (v *DescribeMlflowAppOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.DescribeMlflowAppResponse_CreationTime, *v.CreationTime)
 	}
-	serializeDefaultDomainIdList(s, schemas.DescribeMlflowAppResponse_DefaultDomainIdList, v.DefaultDomainIdList)
+	if v.DefaultDomainIdList != nil {
+		serializeDefaultDomainIdList(s, schemas.DescribeMlflowAppResponse_DefaultDomainIdList, v.DefaultDomainIdList)
+	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.DescribeMlflowAppResponse_KmsKeyId, *v.KmsKeyId)
 	}
@@ -170,6 +181,9 @@ func (v *DescribeMlflowAppOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DescribeMlflowAppOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeMlflowAppResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DescribeMlflowAppResponse_AccessControlConfiguration:
+			v.AccessControlConfiguration = &types.AccessControlConfiguration{}
+			return v.AccessControlConfiguration.Deserialize(d)
 		case schemas.DescribeMlflowAppResponse_AccountDefaultStatus:
 			var ev string
 			if err := d.ReadString(schemas.DescribeMlflowAppResponse_AccountDefaultStatus, &ev); err != nil {

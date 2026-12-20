@@ -44,7 +44,9 @@ func (v *UpdatePurchaseOrdersInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdatePurchaseOrdersInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePurchaseOrders(s, schemas.UpdatePurchaseOrdersInput_purchaseOrders, v.PurchaseOrders)
+	if v.PurchaseOrders != nil {
+		serializePurchaseOrders(s, schemas.UpdatePurchaseOrdersInput_purchaseOrders, v.PurchaseOrders)
+	}
 }
 
 type UpdatePurchaseOrdersOutput struct {
@@ -84,6 +86,9 @@ func (c *Client) addOperationUpdatePurchaseOrdersMiddlewares(stack *middleware.S
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

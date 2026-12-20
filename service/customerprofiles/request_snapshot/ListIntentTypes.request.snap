@@ -1,0 +1,3 @@
+GET /intent-types?intent-domain=DEFAULT&max-results=1&next-token=__NextToken__
+
+

@@ -2276,6 +2276,7 @@ func TestCheckRequestSnapshot_CreateDatasetExportJob(t *testing.T) {
 				},
 			},
 		},
+		JobName: ptr.String("__JobName__"),
 		ErrorReportLocation: &types.ExportErrorReportLocation{
 			S3Uri: ptr.String("__S3Uri__"),
 		},
@@ -2398,6 +2399,9 @@ func TestCheckRequestSnapshot_CreatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{
@@ -2962,6 +2966,35 @@ func TestCheckRequestSnapshot_DeletePipeline(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePipeline"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	input := &DeletePipelineExecutionArtifactsInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePipelineExecutionArtifacts(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePipelineExecutionArtifacts"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5585,6 +5618,40 @@ func TestCheckRequestSnapshot_PutStorageConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RedrivePipelineExecution(t *testing.T) {
+	input := &RedrivePipelineExecutionInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+		ComputeNodeNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RedrivePipelineExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RedrivePipelineExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StartPipelineExecution(t *testing.T) {
 	input := &StartPipelineExecutionInput{
 		WorkspaceName: ptr.String("__WorkspaceName__"),
@@ -5628,7 +5695,10 @@ func TestCheckRequestSnapshot_StartPipelineExecution(t *testing.T) {
 			},
 		},
 		ExecutionPriority: ptr.Int32(1),
-		ClientToken:       ptr.String("__ClientToken__"),
+		ExecutionArtifactsPersistenceConfigurationOverrides: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7214,6 +7284,9 @@ func TestCheckRequestSnapshot_UpdatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{
@@ -9521,6 +9594,7 @@ func TestUpdateRequestSnapshot_CreateDatasetExportJob(t *testing.T) {
 				},
 			},
 		},
+		JobName: ptr.String("__JobName__"),
 		ErrorReportLocation: &types.ExportErrorReportLocation{
 			S3Uri: ptr.String("__S3Uri__"),
 		},
@@ -9643,6 +9717,9 @@ func TestUpdateRequestSnapshot_CreatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{
@@ -10207,6 +10284,35 @@ func TestUpdateRequestSnapshot_DeletePipeline(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePipeline"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	input := &DeletePipelineExecutionArtifactsInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePipelineExecutionArtifacts(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePipelineExecutionArtifacts"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12830,6 +12936,40 @@ func TestUpdateRequestSnapshot_PutStorageConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RedrivePipelineExecution(t *testing.T) {
+	input := &RedrivePipelineExecutionInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+		ComputeNodeNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RedrivePipelineExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RedrivePipelineExecution"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StartPipelineExecution(t *testing.T) {
 	input := &StartPipelineExecutionInput{
 		WorkspaceName: ptr.String("__WorkspaceName__"),
@@ -12873,7 +13013,10 @@ func TestUpdateRequestSnapshot_StartPipelineExecution(t *testing.T) {
 			},
 		},
 		ExecutionPriority: ptr.Int32(1),
-		ClientToken:       ptr.String("__ClientToken__"),
+		ExecutionArtifactsPersistenceConfigurationOverrides: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -14459,6 +14602,9 @@ func TestUpdateRequestSnapshot_UpdatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{

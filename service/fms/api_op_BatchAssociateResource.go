@@ -50,7 +50,9 @@ func (v *BatchAssociateResourceInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchAssociateResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIdentifierList(s, schemas.BatchAssociateResourceRequest_Items, v.Items)
+	if v.Items != nil {
+		serializeIdentifierList(s, schemas.BatchAssociateResourceRequest_Items, v.Items)
+	}
 	if v.ResourceSetIdentifier != nil {
 		s.WriteString(schemas.BatchAssociateResourceRequest_ResourceSetIdentifier, *v.ResourceSetIdentifier)
 	}
@@ -82,7 +84,9 @@ func (v *BatchAssociateResourceOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchAssociateResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFailedItemList(s, schemas.BatchAssociateResourceResponse_FailedItems, v.FailedItems)
+	if v.FailedItems != nil {
+		serializeFailedItemList(s, schemas.BatchAssociateResourceResponse_FailedItems, v.FailedItems)
+	}
 	if v.ResourceSetIdentifier != nil {
 		s.WriteString(schemas.BatchAssociateResourceResponse_ResourceSetIdentifier, *v.ResourceSetIdentifier)
 	}
@@ -114,6 +118,9 @@ func (c *Client) addOperationBatchAssociateResourceMiddlewares(stack *middleware
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

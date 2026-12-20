@@ -1,0 +1,4 @@
+GET /query-executions/__QueryExecutionId__/result-stream
+
+Range: __Range__
+

@@ -4,865 +4,772 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateConfigurationManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "CreateConfigurationManager",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configurationManager",
-	Code: 200})
-
-var DeleteConfigurationManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "DeleteConfigurationManager",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/configurationManager/{ManagerArn}",
-	Code: 200})
-
-var GetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/getConfiguration/{ConfigurationId}",
-	Code: 200})
-
-var GetConfigurationManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfigurationManager",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configurationManager/{ManagerArn}",
-	Code: 200})
-
-var GetServiceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetServiceSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/serviceSettings",
-	Code: 200})
-
-var ListConfigurationManagers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurationManagers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listConfigurationManagers",
-	Code: 200})
-
-var ListConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listConfigurations",
-	Code: 200})
-
-var ListQuickSetupTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListQuickSetupTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/listQuickSetupTypes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UpdateConfigurationDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateConfigurationDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/configurationDefinition/{ManagerArn}/{Id}",
-	Code: 200})
-
-var UpdateConfigurationManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateConfigurationManager",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/configurationManager/{ManagerArn}",
-	Code: 200})
-
-var UpdateServiceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateServiceSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/serviceSettings",
-	Code: 200})
-
-var _QuickSetup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "QuickSetup",
-}, smithy.ShapeTypeService, 0)
-
-var QuickSetup = smithy.NewServiceSchema(_QuickSetup, "2018-05-10")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var ConfigurationDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinition",
-}, smithy.ShapeTypeStructure, 6)
-var ConfigurationDefinition_Type *smithy.Schema
-
-var ConfigurationDefinition_Parameters *smithy.Schema
-
-var ConfigurationDefinition_TypeVersion *smithy.Schema
-
-var ConfigurationDefinition_LocalDeploymentExecutionRoleName *smithy.Schema
-
-var ConfigurationDefinition_LocalDeploymentAdministrationRoleArn *smithy.Schema
-
-var ConfigurationDefinition_Id *smithy.Schema
-
-var ConfigurationDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinitionInput",
-}, smithy.ShapeTypeStructure, 5)
-var ConfigurationDefinitionInput_Type *smithy.Schema
-
-var ConfigurationDefinitionInput_Parameters *smithy.Schema
-
-var ConfigurationDefinitionInput_TypeVersion *smithy.Schema
-
-var ConfigurationDefinitionInput_LocalDeploymentExecutionRoleName *smithy.Schema
-
-var ConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn *smithy.Schema
-
-var _ConfigurationDefinitionsInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinitionsInputList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationDefinitionsInputList_member *smithy.Schema
-
-var _ConfigurationDefinitionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinitionsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationDefinitionsList_member *smithy.Schema
-
-var _ConfigurationDefinitionSummariesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinitionSummariesList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationDefinitionSummariesList_member *smithy.Schema
-
-var ConfigurationDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationDefinitionSummary",
-}, smithy.ShapeTypeStructure, 4)
-var ConfigurationDefinitionSummary_Id *smithy.Schema
-
-var ConfigurationDefinitionSummary_Type *smithy.Schema
-
-var ConfigurationDefinitionSummary_TypeVersion *smithy.Schema
-
-var ConfigurationDefinitionSummary_FirstClassParameters *smithy.Schema
-
-var _ConfigurationManagerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationManagerList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationManagerList_member *smithy.Schema
-
-var ConfigurationManagerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationManagerSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ConfigurationManagerSummary_ManagerArn *smithy.Schema
-
-var ConfigurationManagerSummary_Description *smithy.Schema
-
-var ConfigurationManagerSummary_Name *smithy.Schema
-
-var ConfigurationManagerSummary_StatusSummaries *smithy.Schema
-
-var ConfigurationManagerSummary_ConfigurationDefinitionSummaries *smithy.Schema
-
-var _ConfigurationParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _ConfigurationParametersMap_key *smithy.Schema
-
-var _ConfigurationParametersMap_value *smithy.Schema
-
-var _ConfigurationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationsList_member *smithy.Schema
-
-var ConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConfigurationSummary",
-}, smithy.ShapeTypeStructure, 10)
-var ConfigurationSummary_Id *smithy.Schema
-
-var ConfigurationSummary_ManagerArn *smithy.Schema
-
-var ConfigurationSummary_ConfigurationDefinitionId *smithy.Schema
-
-var ConfigurationSummary_Type *smithy.Schema
-
-var ConfigurationSummary_TypeVersion *smithy.Schema
-
-var ConfigurationSummary_Region *smithy.Schema
-
-var ConfigurationSummary_Account *smithy.Schema
-
-var ConfigurationSummary_CreatedAt *smithy.Schema
-
-var ConfigurationSummary_FirstClassParameters *smithy.Schema
-
-var ConfigurationSummary_StatusSummaries *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Key *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var _FiltersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "FiltersList",
-}, smithy.ShapeTypeList, 1)
-var _FiltersList_member *smithy.Schema
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var _IAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "IAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _QuickSetupTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "QuickSetupTypeList",
-}, smithy.ShapeTypeList, 1)
-var _QuickSetupTypeList_member *smithy.Schema
-
-var QuickSetupTypeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "QuickSetupTypeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var QuickSetupTypeOutput_Type *smithy.Schema
-
-var QuickSetupTypeOutput_LatestVersion *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ServiceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ServiceSettings",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceSettings_ExplorerEnablingRoleArn *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 10)
-var Status_INITIALIZING *smithy.Schema
-
-var Status_DEPLOYING *smithy.Schema
-
-var Status_SUCCEEDED *smithy.Schema
-
-var Status_DELETING *smithy.Schema
-
-var Status_STOPPING *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var Status_STOPPED *smithy.Schema
-
-var Status_DELETE_FAILED *smithy.Schema
-
-var Status_STOP_FAILED *smithy.Schema
-
-var Status_NONE *smithy.Schema
-
-var _StatusDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "StatusDetails",
-}, smithy.ShapeTypeMap, 2)
-var _StatusDetails_key *smithy.Schema
-
-var _StatusDetails_value *smithy.Schema
-
-var _StatusSummariesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "StatusSummariesList",
-}, smithy.ShapeTypeList, 1)
-var _StatusSummariesList_member *smithy.Schema
-
-var StatusSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "StatusSummary",
-}, smithy.ShapeTypeStructure, 5)
-var StatusSummary_StatusType *smithy.Schema
-
-var StatusSummary_Status *smithy.Schema
-
-var StatusSummary_StatusMessage *smithy.Schema
-
-var StatusSummary_LastUpdatedAt *smithy.Schema
-
-var StatusSummary_StatusDetails *smithy.Schema
-
-var StatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "StatusType",
-}, smithy.ShapeTypeEnum, 2)
-var StatusType_DEPLOYMENT *smithy.Schema
-
-var StatusType_ASYNC_EXECUTIONS *smithy.Schema
-
-var TagEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "TagEntry",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var TagEntry_Key *smithy.Schema
-
-var TagEntry_Value *smithy.Schema
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _Tags_member *smithy.Schema
-
-var _TagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "TagsMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TagsMap_key *smithy.Schema
-
-var _TagsMap_value *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var CreateConfigurationManagerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "CreateConfigurationManagerInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConfigurationManagerInput_Name *smithy.Schema
-
-var CreateConfigurationManagerInput_Description *smithy.Schema
-
-var CreateConfigurationManagerInput_ConfigurationDefinitions *smithy.Schema
-
-var CreateConfigurationManagerInput_Tags *smithy.Schema
-
-var CreateConfigurationManagerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "CreateConfigurationManagerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfigurationManagerOutput_ManagerArn *smithy.Schema
-
-var DeleteConfigurationManagerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "DeleteConfigurationManagerInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfigurationManagerInput_ManagerArn *smithy.Schema
-
-var GetConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfigurationInput_ConfigurationId *smithy.Schema
-
-var GetConfigurationManagerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfigurationManagerInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfigurationManagerInput_ManagerArn *smithy.Schema
-
-var GetConfigurationManagerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfigurationManagerOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetConfigurationManagerOutput_ManagerArn *smithy.Schema
-
-var GetConfigurationManagerOutput_Description *smithy.Schema
-
-var GetConfigurationManagerOutput_Name *smithy.Schema
-
-var GetConfigurationManagerOutput_CreatedAt *smithy.Schema
-
-var GetConfigurationManagerOutput_LastModifiedAt *smithy.Schema
-
-var GetConfigurationManagerOutput_StatusSummaries *smithy.Schema
-
-var GetConfigurationManagerOutput_ConfigurationDefinitions *smithy.Schema
-
-var GetConfigurationManagerOutput_Tags *smithy.Schema
-
-var GetConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetConfigurationOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetConfigurationOutput_Id *smithy.Schema
-
-var GetConfigurationOutput_ManagerArn *smithy.Schema
-
-var GetConfigurationOutput_ConfigurationDefinitionId *smithy.Schema
-
-var GetConfigurationOutput_Type *smithy.Schema
-
-var GetConfigurationOutput_TypeVersion *smithy.Schema
-
-var GetConfigurationOutput_Account *smithy.Schema
-
-var GetConfigurationOutput_Region *smithy.Schema
-
-var GetConfigurationOutput_CreatedAt *smithy.Schema
-
-var GetConfigurationOutput_LastModifiedAt *smithy.Schema
-
-var GetConfigurationOutput_StatusSummaries *smithy.Schema
-
-var GetConfigurationOutput_Parameters *smithy.Schema
-
-var GetServiceSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "GetServiceSettingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceSettingsOutput_ServiceSettings *smithy.Schema
-
-var ListConfigurationManagersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurationManagersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfigurationManagersInput_StartingToken *smithy.Schema
-
-var ListConfigurationManagersInput_MaxItems *smithy.Schema
-
-var ListConfigurationManagersInput_Filters *smithy.Schema
-
-var ListConfigurationManagersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurationManagersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationManagersOutput_ConfigurationManagersList *smithy.Schema
-
-var ListConfigurationManagersOutput_NextToken *smithy.Schema
-
-var ListConfigurationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurationsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListConfigurationsInput_StartingToken *smithy.Schema
-
-var ListConfigurationsInput_MaxItems *smithy.Schema
-
-var ListConfigurationsInput_Filters *smithy.Schema
-
-var ListConfigurationsInput_ManagerArn *smithy.Schema
-
-var ListConfigurationsInput_ConfigurationDefinitionId *smithy.Schema
-
-var ListConfigurationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListConfigurationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationsOutput_ConfigurationsList *smithy.Schema
-
-var ListConfigurationsOutput_NextToken *smithy.Schema
-
-var ListQuickSetupTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListQuickSetupTypesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListQuickSetupTypesOutput_QuickSetupTypeList *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UpdateConfigurationDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateConfigurationDefinitionInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateConfigurationDefinitionInput_ManagerArn *smithy.Schema
-
-var UpdateConfigurationDefinitionInput_Id *smithy.Schema
-
-var UpdateConfigurationDefinitionInput_TypeVersion *smithy.Schema
-
-var UpdateConfigurationDefinitionInput_Parameters *smithy.Schema
-
-var UpdateConfigurationDefinitionInput_LocalDeploymentExecutionRoleName *smithy.Schema
-
-var UpdateConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn *smithy.Schema
-
-var UpdateConfigurationManagerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateConfigurationManagerInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateConfigurationManagerInput_ManagerArn *smithy.Schema
-
-var UpdateConfigurationManagerInput_Name *smithy.Schema
-
-var UpdateConfigurationManagerInput_Description *smithy.Schema
-
-var UpdateServiceSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ssmquicksetup",
-	Name:      "UpdateServiceSettingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateServiceSettingsInput_ExplorerEnablingRoleArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	_ConfigurationParametersMap_key = _ConfigurationParametersMap.AddMember("key", smithyprelude.String)
-
-	_ConfigurationParametersMap_value = _ConfigurationParametersMap.AddMember("value", smithyprelude.String)
-
-	ConfigurationDefinition_Type = ConfigurationDefinition.AddMember("Type", smithyprelude.String)
-
-	ConfigurationDefinition_Parameters = ConfigurationDefinition.AddMember("Parameters", _ConfigurationParametersMap)
-
-	ConfigurationDefinition_TypeVersion = ConfigurationDefinition.AddMember("TypeVersion", smithyprelude.String)
-
-	ConfigurationDefinition_LocalDeploymentExecutionRoleName = ConfigurationDefinition.AddMember("LocalDeploymentExecutionRoleName", smithyprelude.String)
-
-	ConfigurationDefinition_LocalDeploymentAdministrationRoleArn = ConfigurationDefinition.AddMember("LocalDeploymentAdministrationRoleArn", _IAMRoleArn)
-
-	ConfigurationDefinition_Id = ConfigurationDefinition.AddMember("Id", smithyprelude.String)
-
-	ConfigurationDefinitionInput_Type = ConfigurationDefinitionInput.AddMember("Type", smithyprelude.String)
-
-	ConfigurationDefinitionInput_Parameters = ConfigurationDefinitionInput.AddMember("Parameters", _ConfigurationParametersMap)
-
-	ConfigurationDefinitionInput_TypeVersion = ConfigurationDefinitionInput.AddMember("TypeVersion", smithyprelude.String)
-
-	ConfigurationDefinitionInput_LocalDeploymentExecutionRoleName = ConfigurationDefinitionInput.AddMember("LocalDeploymentExecutionRoleName", smithyprelude.String)
-
-	ConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn = ConfigurationDefinitionInput.AddMember("LocalDeploymentAdministrationRoleArn", _IAMRoleArn)
-
-	_ConfigurationDefinitionsInputList_member = _ConfigurationDefinitionsInputList.AddMember("member", ConfigurationDefinitionInput)
-
-	_ConfigurationDefinitionsList_member = _ConfigurationDefinitionsList.AddMember("member", ConfigurationDefinition)
-
-	ConfigurationDefinitionSummary_Id = ConfigurationDefinitionSummary.AddMember("Id", smithyprelude.String)
-
-	ConfigurationDefinitionSummary_Type = ConfigurationDefinitionSummary.AddMember("Type", smithyprelude.String)
-
-	ConfigurationDefinitionSummary_TypeVersion = ConfigurationDefinitionSummary.AddMember("TypeVersion", smithyprelude.String)
-
-	ConfigurationDefinitionSummary_FirstClassParameters = ConfigurationDefinitionSummary.AddMember("FirstClassParameters", _ConfigurationParametersMap)
-
-	_ConfigurationDefinitionSummariesList_member = _ConfigurationDefinitionSummariesList.AddMember("member", ConfigurationDefinitionSummary)
-
-	StatusType_DEPLOYMENT = StatusType.AddMember("DEPLOYMENT", smithyprelude.Unit)
-
-	StatusType_ASYNC_EXECUTIONS = StatusType.AddMember("ASYNC_EXECUTIONS", smithyprelude.Unit)
-
-	Status_INITIALIZING = Status.AddMember("INITIALIZING", smithyprelude.Unit)
-
-	Status_DEPLOYING = Status.AddMember("DEPLOYING", smithyprelude.Unit)
-
-	Status_SUCCEEDED = Status.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	Status_DELETING = Status.AddMember("DELETING", smithyprelude.Unit)
-
-	Status_STOPPING = Status.AddMember("STOPPING", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	Status_STOPPED = Status.AddMember("STOPPED", smithyprelude.Unit)
-
-	Status_DELETE_FAILED = Status.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	Status_STOP_FAILED = Status.AddMember("STOP_FAILED", smithyprelude.Unit)
-
-	Status_NONE = Status.AddMember("NONE", smithyprelude.Unit)
-
-	_StatusDetails_key = _StatusDetails.AddMember("key", smithyprelude.String)
-
-	_StatusDetails_value = _StatusDetails.AddMember("value", smithyprelude.String)
-
-	StatusSummary_StatusType = StatusSummary.AddMember("StatusType", StatusType)
-
-	StatusSummary_Status = StatusSummary.AddMember("Status", Status)
-
-	StatusSummary_StatusMessage = StatusSummary.AddMember("StatusMessage", smithyprelude.String)
-
-	StatusSummary_LastUpdatedAt = StatusSummary.AddMember("LastUpdatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StatusSummary_StatusDetails = StatusSummary.AddMember("StatusDetails", _StatusDetails)
-
-	_StatusSummariesList_member = _StatusSummariesList.AddMember("member", StatusSummary)
-
-	ConfigurationManagerSummary_ManagerArn = ConfigurationManagerSummary.AddMember("ManagerArn", smithyprelude.String)
-
-	ConfigurationManagerSummary_Description = ConfigurationManagerSummary.AddMember("Description", smithyprelude.String)
-
-	ConfigurationManagerSummary_Name = ConfigurationManagerSummary.AddMember("Name", smithyprelude.String)
-
-	ConfigurationManagerSummary_StatusSummaries = ConfigurationManagerSummary.AddMember("StatusSummaries", _StatusSummariesList)
-
-	ConfigurationManagerSummary_ConfigurationDefinitionSummaries = ConfigurationManagerSummary.AddMember("ConfigurationDefinitionSummaries", _ConfigurationDefinitionSummariesList)
-
-	_ConfigurationManagerList_member = _ConfigurationManagerList.AddMember("member", ConfigurationManagerSummary)
-
-	ConfigurationSummary_Id = ConfigurationSummary.AddMember("Id", smithyprelude.String)
-
-	ConfigurationSummary_ManagerArn = ConfigurationSummary.AddMember("ManagerArn", smithyprelude.String)
-
-	ConfigurationSummary_ConfigurationDefinitionId = ConfigurationSummary.AddMember("ConfigurationDefinitionId", smithyprelude.String)
-
-	ConfigurationSummary_Type = ConfigurationSummary.AddMember("Type", smithyprelude.String)
-
-	ConfigurationSummary_TypeVersion = ConfigurationSummary.AddMember("TypeVersion", smithyprelude.String)
-
-	ConfigurationSummary_Region = ConfigurationSummary.AddMember("Region", smithyprelude.String)
-
-	ConfigurationSummary_Account = ConfigurationSummary.AddMember("Account", smithyprelude.String)
-
-	ConfigurationSummary_CreatedAt = ConfigurationSummary.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ConfigurationSummary_FirstClassParameters = ConfigurationSummary.AddMember("FirstClassParameters", _ConfigurationParametersMap)
-
-	ConfigurationSummary_StatusSummaries = ConfigurationSummary.AddMember("StatusSummaries", _StatusSummariesList)
-
-	_ConfigurationsList_member = _ConfigurationsList.AddMember("member", ConfigurationSummary)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	_FilterValues_member = _FilterValues.AddMember("member", smithyprelude.String)
-
-	Filter_Key = Filter.AddMember("Key", smithyprelude.String)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValues)
-
-	_FiltersList_member = _FiltersList.AddMember("member", Filter)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", smithyprelude.String)
-
-	QuickSetupTypeOutput_Type = QuickSetupTypeOutput.AddMember("Type", smithyprelude.String)
-
-	QuickSetupTypeOutput_LatestVersion = QuickSetupTypeOutput.AddMember("LatestVersion", smithyprelude.String)
-
-	_QuickSetupTypeList_member = _QuickSetupTypeList.AddMember("member", QuickSetupTypeOutput)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	ServiceSettings_ExplorerEnablingRoleArn = ServiceSettings.AddMember("ExplorerEnablingRoleArn", _IAMRoleArn)
-
-	TagEntry_Key = TagEntry.AddMember("Key", smithyprelude.String)
-
-	TagEntry_Value = TagEntry.AddMember("Value", smithyprelude.String)
-
-	_TagKeys_member = _TagKeys.AddMember("member", smithyprelude.String)
-
-	_Tags_member = _Tags.AddMember("member", TagEntry)
-
-	_TagsMap_key = _TagsMap.AddMember("key", smithyprelude.String)
-
-	_TagsMap_value = _TagsMap.AddMember("value", smithyprelude.String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	ValidationException_Message = ValidationException.AddMember("Message", smithyprelude.String)
-
-	CreateConfigurationManagerInput_Name = CreateConfigurationManagerInput.AddMember("Name", smithyprelude.String)
-
-	CreateConfigurationManagerInput_Description = CreateConfigurationManagerInput.AddMember("Description", smithyprelude.String)
-
-	CreateConfigurationManagerInput_ConfigurationDefinitions = CreateConfigurationManagerInput.AddMember("ConfigurationDefinitions", _ConfigurationDefinitionsInputList)
-
-	CreateConfigurationManagerInput_Tags = CreateConfigurationManagerInput.AddMember("Tags", _TagsMap)
-
-	CreateConfigurationManagerOutput_ManagerArn = CreateConfigurationManagerOutput.AddMember("ManagerArn", smithyprelude.String)
-
-	DeleteConfigurationManagerInput_ManagerArn = DeleteConfigurationManagerInput.AddMember("ManagerArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetConfigurationInput_ConfigurationId = GetConfigurationInput.AddMember("ConfigurationId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetConfigurationManagerInput_ManagerArn = GetConfigurationManagerInput.AddMember("ManagerArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetConfigurationManagerOutput_ManagerArn = GetConfigurationManagerOutput.AddMember("ManagerArn", smithyprelude.String)
-
-	GetConfigurationManagerOutput_Description = GetConfigurationManagerOutput.AddMember("Description", smithyprelude.String)
-
-	GetConfigurationManagerOutput_Name = GetConfigurationManagerOutput.AddMember("Name", smithyprelude.String)
-
-	GetConfigurationManagerOutput_CreatedAt = GetConfigurationManagerOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetConfigurationManagerOutput_LastModifiedAt = GetConfigurationManagerOutput.AddMember("LastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetConfigurationManagerOutput_StatusSummaries = GetConfigurationManagerOutput.AddMember("StatusSummaries", _StatusSummariesList)
-
-	GetConfigurationManagerOutput_ConfigurationDefinitions = GetConfigurationManagerOutput.AddMember("ConfigurationDefinitions", _ConfigurationDefinitionsList)
-
-	GetConfigurationManagerOutput_Tags = GetConfigurationManagerOutput.AddMember("Tags", _TagsMap)
-
-	GetConfigurationOutput_Id = GetConfigurationOutput.AddMember("Id", smithyprelude.String)
-
-	GetConfigurationOutput_ManagerArn = GetConfigurationOutput.AddMember("ManagerArn", smithyprelude.String)
-
-	GetConfigurationOutput_ConfigurationDefinitionId = GetConfigurationOutput.AddMember("ConfigurationDefinitionId", smithyprelude.String)
-
-	GetConfigurationOutput_Type = GetConfigurationOutput.AddMember("Type", smithyprelude.String)
-
-	GetConfigurationOutput_TypeVersion = GetConfigurationOutput.AddMember("TypeVersion", smithyprelude.String)
-
-	GetConfigurationOutput_Account = GetConfigurationOutput.AddMember("Account", smithyprelude.String)
-
-	GetConfigurationOutput_Region = GetConfigurationOutput.AddMember("Region", smithyprelude.String)
-
-	GetConfigurationOutput_CreatedAt = GetConfigurationOutput.AddMember("CreatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetConfigurationOutput_LastModifiedAt = GetConfigurationOutput.AddMember("LastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetConfigurationOutput_StatusSummaries = GetConfigurationOutput.AddMember("StatusSummaries", _StatusSummariesList)
-
-	GetConfigurationOutput_Parameters = GetConfigurationOutput.AddMember("Parameters", _ConfigurationParametersMap)
-
-	GetServiceSettingsOutput_ServiceSettings = GetServiceSettingsOutput.AddMember("ServiceSettings", ServiceSettings)
-
-	ListConfigurationManagersInput_StartingToken = ListConfigurationManagersInput.AddMember("StartingToken", smithyprelude.String)
-
-	ListConfigurationManagersInput_MaxItems = ListConfigurationManagersInput.AddMember("MaxItems", smithyprelude.Integer)
-
-	ListConfigurationManagersInput_Filters = ListConfigurationManagersInput.AddMember("Filters", _FiltersList)
-
-	ListConfigurationManagersOutput_ConfigurationManagersList = ListConfigurationManagersOutput.AddMember("ConfigurationManagersList", _ConfigurationManagerList)
-
-	ListConfigurationManagersOutput_NextToken = ListConfigurationManagersOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListConfigurationsInput_StartingToken = ListConfigurationsInput.AddMember("StartingToken", smithyprelude.String)
-
-	ListConfigurationsInput_MaxItems = ListConfigurationsInput.AddMember("MaxItems", smithyprelude.Integer)
-
-	ListConfigurationsInput_Filters = ListConfigurationsInput.AddMember("Filters", _FiltersList)
-
-	ListConfigurationsInput_ManagerArn = ListConfigurationsInput.AddMember("ManagerArn", smithyprelude.String)
-
-	ListConfigurationsInput_ConfigurationDefinitionId = ListConfigurationsInput.AddMember("ConfigurationDefinitionId", smithyprelude.String)
-
-	ListConfigurationsOutput_ConfigurationsList = ListConfigurationsOutput.AddMember("ConfigurationsList", _ConfigurationsList)
-
-	ListConfigurationsOutput_NextToken = ListConfigurationsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListQuickSetupTypesOutput_QuickSetupTypeList = ListQuickSetupTypesOutput.AddMember("QuickSetupTypeList", _QuickSetupTypeList)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagsMap)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateConfigurationDefinitionInput_ManagerArn = UpdateConfigurationDefinitionInput.AddMember("ManagerArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationDefinitionInput_Id = UpdateConfigurationDefinitionInput.AddMember("Id", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationDefinitionInput_TypeVersion = UpdateConfigurationDefinitionInput.AddMember("TypeVersion", smithyprelude.String)
-
-	UpdateConfigurationDefinitionInput_Parameters = UpdateConfigurationDefinitionInput.AddMember("Parameters", _ConfigurationParametersMap)
-
-	UpdateConfigurationDefinitionInput_LocalDeploymentExecutionRoleName = UpdateConfigurationDefinitionInput.AddMember("LocalDeploymentExecutionRoleName", smithyprelude.String)
-
-	UpdateConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn = UpdateConfigurationDefinitionInput.AddMember("LocalDeploymentAdministrationRoleArn", _IAMRoleArn)
-
-	UpdateConfigurationManagerInput_ManagerArn = UpdateConfigurationManagerInput.AddMember("ManagerArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationManagerInput_Name = UpdateConfigurationManagerInput.AddMember("Name", smithyprelude.String)
-
-	UpdateConfigurationManagerInput_Description = UpdateConfigurationManagerInput.AddMember("Description", smithyprelude.String)
-
-	UpdateServiceSettingsInput_ExplorerEnablingRoleArn = UpdateServiceSettingsInput.AddMember("ExplorerEnablingRoleArn", _IAMRoleArn)
-
+const ns = "com.amazonaws.ssmquicksetup"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var easRe,
+	e7hgR,
+	e6NAN,
+	eYDi8,
+	eAQ9q,
+	eryOw,
+	euclN,
+	ew6BH,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eE4DQ,
+	eeNDf,
+	ehAan,
+	eMIdz,
+	erhKV, exSnA,
+	ebOqv, edoKK, e72tS, eWTr0, eqXr1, erPs4, eDX1E,
+	eQlw0, e1ACG, epQNR, eHnAK, eVJWi, eLOX2,
+	e8O1w, ehtrs,
+	eV8OF, eYQeX,
+	ei9DL, eDGfa,
+	eIoTT, eWR61, ezYdb, evryk, eAJcC,
+	erHeq, eTBh9,
+	eogKA, eR9xD, eXrXE, eLAiP, ek6g4, eiKhB,
+	euuRa, e41yM, eYedA,
+	eJhPS, eJmNj,
+	eQnHa, ennj0, ePqlR, efMGI, e8Iu4, e1v7Q, eYOio, e3SAA, eIQSi, eD5a6, e8Ri8,
+	erXRE, eNc7w,
+	eq2Rq, ew70I, eezw1,
+	efRNs, eGr0v,
+	eCagl, egy5m,
+	eMBZB,
+	ew1MU, evx6u,
+	etAqO, eEbfT,
+	eENwI, eAfAg, etFyH,
+	evunP, eYgrR,
+	extf2, efzg1,
+	ec8Ol, eSPGL, eWRni, equZj, eMV68, emaqv, efTdt, eOTxL, eYnOI, eAabz, eU6hN,
+	e6XKZ, eyffa, eI8cs,
+	ePpa0, eicyY,
+	eCoCx, ew8VW, eD5KY, e9OEj, eE6K7, e9UyT,
+	eDStX, ejydl, euvwp,
+	eICG7, elsYq, eGWZ8,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eKRKN, eH8Qe, er0GT,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eNiJT, eNxm4, eFxzl, esJ39, eRc1l,
+	eNNz3, e9YT5,
+	e12mD, e3xIO,
+	erU6X, ePMJQ,
+	e3Z7F, ekNWH,
+	eYHR7, e6yQd, evsH0, eLsFt, eq1P4, e22zp, en7JY, ec23M, evGC5,
+	eOBL6, eSoC1, e3hod, enPYt, eVg7v, eJNx0, exyy8, eftEE, edXpv, evKcs, ezlzZ, ei6Qz,
+	eIXgv, eC22l,
+	eKLr0, e4ymT, eX6lr, eW09o,
+	ePZb9, eHC9Z, eGqrU,
+	eFjRP, eTDhJ, etcCE, eaiYE, esKqv, eY2w8,
+	eCbxO, etGZN, e4kjZ,
+	espGP, etAqt,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eC116, e1qS3, eKSNS,
+	esgWv, esuQ9, e6zNB,
+	eCgvR, eIWbR, egyoP, e77pQ, etl1c, eWltk, esP4M,
+	eT8do, eaVV2, ekZoN, e82f4,
+	eqKX2, euelD smithy.SchemaExtensions
+
+var iasRe = n("CreateConfigurationManager")
+var i7hgR = n("DeleteConfigurationManager")
+var i6NAN = n("GetConfiguration")
+var iYDi8 = n("GetConfigurationManager")
+var iAQ9q = n("GetServiceSettings")
+var iryOw = n("ListConfigurationManagers")
+var iuclN = n("ListConfigurations")
+var iw6BH = n("ListQuickSetupTypes")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iE4DQ = n("UpdateConfigurationDefinition")
+var ieNDf = n("UpdateConfigurationManager")
+var ihAan = n("UpdateServiceSettings")
+var iMIdz = n("QuickSetup")
+var irhKV = n("AccessDeniedException")
+var ibOqv = n("ConfigurationDefinition")
+var iQlw0 = n("ConfigurationDefinitionInput")
+var i8O1w = n("ConfigurationDefinitionsInputList")
+var iV8OF = n("ConfigurationDefinitionsList")
+var ii9DL = n("ConfigurationDefinitionSummariesList")
+var iIoTT = n("ConfigurationDefinitionSummary")
+var irHeq = n("ConfigurationManagerList")
+var iogKA = n("ConfigurationManagerSummary")
+var iuuRa = n("ConfigurationParametersMap")
+var iJhPS = n("ConfigurationsList")
+var iQnHa = n("ConfigurationSummary")
+var irXRE = n("ConflictException")
+var iq2Rq = n("Filter")
+var ifRNs = n("FiltersList")
+var iCagl = n("FilterValues")
+var iMBZB = n("IAMRoleArn")
+var iw1MU = n("InternalServerException")
+var itAqO = n("QuickSetupTypeList")
+var iENwI = n("QuickSetupTypeOutput")
+var ivunP = n("ResourceNotFoundException")
+var ixtf2 = n("ServiceSettings")
+var ic8Ol = n("Status")
+var i6XKZ = n("StatusDetails")
+var iPpa0 = n("StatusSummariesList")
+var iCoCx = n("StatusSummary")
+var iDStX = n("StatusType")
+var iICG7 = n("TagEntry")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iKRKN = n("TagsMap")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iNiJT = n("CreateConfigurationManagerInput")
+var iNNz3 = n("CreateConfigurationManagerOutput")
+var i12mD = n("DeleteConfigurationManagerInput")
+var irU6X = n("GetConfigurationInput")
+var i3Z7F = n("GetConfigurationManagerInput")
+var iYHR7 = n("GetConfigurationManagerOutput")
+var iOBL6 = n("GetConfigurationOutput")
+var iIXgv = n("GetServiceSettingsOutput")
+var iKLr0 = n("ListConfigurationManagersInput")
+var iPZb9 = n("ListConfigurationManagersOutput")
+var iFjRP = n("ListConfigurationsInput")
+var iCbxO = n("ListConfigurationsOutput")
+var ispGP = n("ListQuickSetupTypesOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iC116 = n("TagResourceInput")
+var isgWv = n("UntagResourceInput")
+var iCgvR = n("UpdateConfigurationDefinitionInput")
+var iT8do = n("UpdateConfigurationManagerInput")
+var iqKX2 = n("UpdateServiceSettingsInput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configurationManager",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/configurationManager/{ManagerArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/getConfiguration/{ConfigurationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configurationManager/{ManagerArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/serviceSettings",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listConfigurationManagers",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/listQuickSetupTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/configurationDefinition/{ManagerArn}/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/configurationManager/{ManagerArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/serviceSettings",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mbOqv = l(&sdoKK, &s72tS, &sWTr0, &sqXr1, &srPs4, &sDX1E)
+var mQlw0 = l(&s1ACG, &spQNR, &sHnAK, &sVJWi, &sLOX2)
+var m8O1w = l(&shtrs)
+var mV8OF = l(&sYQeX)
+var mi9DL = l(&sDGfa)
+var mIoTT = l(&sWR61, &szYdb, &svryk, &sAJcC)
+var mrHeq = l(&sTBh9)
+var mogKA = l(&sR9xD, &sXrXE, &sLAiP, &sk6g4, &siKhB)
+var muuRa = l(&s41yM, &sYedA)
+var mJhPS = l(&sJmNj)
+var mQnHa = lh(&hQnHa, &snnj0, &sPqlR, &sfMGI, &s8Iu4, &s1v7Q, &sYOio, &s3SAA, &sIQSi, &sD5a6, &s8Ri8)
+var mrXRE = l(&sNc7w)
+var mq2Rq = l(&sw70I, &sezw1)
+var mfRNs = l(&sGr0v)
+var mCagl = l(&sgy5m)
+var mw1MU = l(&svx6u)
+var mtAqO = l(&sEbfT)
+var mENwI = l(&sAfAg, &stFyH)
+var mvunP = l(&sYgrR)
+var mxtf2 = l(&sfzg1)
+var mc8Ol = lh(&hc8Ol, &sSPGL, &sWRni, &squZj, &sMV68, &smaqv, &sfTdt, &sOTxL, &sYnOI, &sAabz, &sU6hN)
+var m6XKZ = l(&syffa, &sI8cs)
+var mPpa0 = l(&sicyY)
+var mCoCx = l(&sw8VW, &sD5KY, &s9OEj, &sE6K7, &s9UyT)
+var mDStX = l(&sjydl, &suvwp)
+var mICG7 = l(&slsYq, &sGWZ8)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mNiJT = l(&sNxm4, &sFxzl, &ssJ39, &sRc1l)
+var mNNz3 = l(&s9YT5)
+var m12mD = l(&s3xIO)
+var mrU6X = l(&sPMJQ)
+var m3Z7F = l(&skNWH)
+var mYHR7 = l(&s6yQd, &svsH0, &sLsFt, &sq1P4, &s22zp, &sn7JY, &sc23M, &svGC5)
+var mOBL6 = lh(&hOBL6, &sSoC1, &s3hod, &snPYt, &sVg7v, &sJNx0, &sxyy8, &sftEE, &sdXpv, &svKcs, &szlzZ, &si6Qz)
+var mIXgv = l(&sC22l)
+var mKLr0 = l(&s4ymT, &sX6lr, &sW09o)
+var mPZb9 = l(&sHC9Z, &sGqrU)
+var mFjRP = l(&sTDhJ, &stcCE, &saiYE, &ssKqv, &sY2w8)
+var mCbxO = l(&stGZN, &s4kjZ)
+var mspGP = l(&stAqt)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var mCgvR = l(&sIWbR, &sgyoP, &s77pQ, &stl1c, &sWltk, &ssP4M)
+var mT8do = l(&saVV2, &skZoN, &s82f4)
+var mqKX2 = l(&suelD)
+
+var hQnHa = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 0, 9, 0, 0, 0, 0,
+	4, 6, 0, 7, 1, 2, 0, 8,
+}}
+var hc8Ol = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	8, 5, 0, 7, 0, 0, 0, 0, 0, 4, 1, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+	0, 0, 9, 0, 3, 0, 0, 6,
+}}
+var hOBL6 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 1, 9, 0, 0, 0, 0, 0, 11, 0, 8, 0, 3, 0, 0, 0, 4, 0, 0, 6, 0, 0,
+	0, 0, 5, 0, 10, 0, 2, 7,
+}}
+
+var sasRe = s(&iasRe, nil, &t1, kO, &easRe)
+var s7hgR = s(&i7hgR, nil, &t2, kO, &e7hgR)
+var s6NAN = s(&i6NAN, nil, &t3, kO, &e6NAN)
+var sYDi8 = s(&iYDi8, nil, &t4, kO, &eYDi8)
+var sAQ9q = s(&iAQ9q, nil, &t5, kO, &eAQ9q)
+var sryOw = s(&iryOw, nil, &t6, kO, &eryOw)
+var suclN = s(&iuclN, nil, &t7, kO, &euclN)
+var sw6BH = s(&iw6BH, nil, &t8, kO, &ew6BH)
+var sM9Sf = s(&iM9Sf, nil, &t9, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t10, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t11, kO, &edZFM)
+var sE4DQ = s(&iE4DQ, nil, &t12, kO, &eE4DQ)
+var seNDf = s(&ieNDf, nil, &t13, kO, &eeNDf)
+var shAan = s(&ihAan, nil, &t14, kO, &ehAan)
+var sMIdz = s(&iMIdz, nil, nil, kV, &eMIdz)
+var srhKV = s(&irhKV, &mrhKV, &t15, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sbOqv = s(&ibOqv, &mbOqv, nil, kT, &ebOqv)
+var sdoKK = f("Type", &pString, nil, nil, ks, &edoKK)
+var s72tS = f("Parameters", &iuuRa, &muuRa, nil, kM, &e72tS)
+var sWTr0 = f("TypeVersion", &pString, nil, nil, ks, &eWTr0)
+var sqXr1 = f("LocalDeploymentExecutionRoleName", &pString, nil, nil, ks, &eqXr1)
+var srPs4 = f("LocalDeploymentAdministrationRoleArn", &iMBZB, nil, nil, ks, &erPs4)
+var sDX1E = f("Id", &pString, nil, nil, ks, &eDX1E)
+var sQlw0 = s(&iQlw0, &mQlw0, nil, kT, &eQlw0)
+var s1ACG = f("Type", &pString, nil, nil, ks, &e1ACG)
+var spQNR = f("Parameters", &iuuRa, &muuRa, nil, kM, &epQNR)
+var sHnAK = f("TypeVersion", &pString, nil, nil, ks, &eHnAK)
+var sVJWi = f("LocalDeploymentExecutionRoleName", &pString, nil, nil, ks, &eVJWi)
+var sLOX2 = f("LocalDeploymentAdministrationRoleArn", &iMBZB, nil, nil, ks, &eLOX2)
+var s8O1w = s(&i8O1w, &m8O1w, nil, kL, &e8O1w)
+var shtrs = f("member", &iQlw0, &mQlw0, nil, kT, &ehtrs)
+var sV8OF = s(&iV8OF, &mV8OF, nil, kL, &eV8OF)
+var sYQeX = f("member", &ibOqv, &mbOqv, nil, kT, &eYQeX)
+var si9DL = s(&ii9DL, &mi9DL, nil, kL, &ei9DL)
+var sDGfa = f("member", &iIoTT, &mIoTT, nil, kT, &eDGfa)
+var sIoTT = s(&iIoTT, &mIoTT, nil, kT, &eIoTT)
+var sWR61 = f("Id", &pString, nil, nil, ks, &eWR61)
+var szYdb = f("Type", &pString, nil, nil, ks, &ezYdb)
+var svryk = f("TypeVersion", &pString, nil, nil, ks, &evryk)
+var sAJcC = f("FirstClassParameters", &iuuRa, &muuRa, nil, kM, &eAJcC)
+var srHeq = s(&irHeq, &mrHeq, nil, kL, &erHeq)
+var sTBh9 = f("member", &iogKA, &mogKA, nil, kT, &eTBh9)
+var sogKA = s(&iogKA, &mogKA, nil, kT, &eogKA)
+var sR9xD = f("ManagerArn", &pString, nil, nil, ks, &eR9xD)
+var sXrXE = f("Description", &pString, nil, nil, ks, &eXrXE)
+var sLAiP = f("Name", &pString, nil, nil, ks, &eLAiP)
+var sk6g4 = f("StatusSummaries", &iPpa0, &mPpa0, nil, kL, &ek6g4)
+var siKhB = f("ConfigurationDefinitionSummaries", &ii9DL, &mi9DL, nil, kL, &eiKhB)
+var suuRa = s(&iuuRa, &muuRa, nil, kM, &euuRa)
+var s41yM = f("key", &pString, nil, nil, ks, &e41yM)
+var sYedA = f("value", &pString, nil, nil, ks, &eYedA)
+var sJhPS = s(&iJhPS, &mJhPS, nil, kL, &eJhPS)
+var sJmNj = f("member", &iQnHa, &mQnHa, nil, kT, &eJmNj)
+var sQnHa = s(&iQnHa, &mQnHa, nil, kT, &eQnHa)
+var snnj0 = f("Id", &pString, nil, nil, ks, &ennj0)
+var sPqlR = f("ManagerArn", &pString, nil, nil, ks, &ePqlR)
+var sfMGI = f("ConfigurationDefinitionId", &pString, nil, nil, ks, &efMGI)
+var s8Iu4 = f("Type", &pString, nil, nil, ks, &e8Iu4)
+var s1v7Q = f("TypeVersion", &pString, nil, nil, ks, &e1v7Q)
+var sYOio = f("Region", &pString, nil, nil, ks, &eYOio)
+var s3SAA = f("Account", &pString, nil, nil, ks, &e3SAA)
+var sIQSi = f("CreatedAt", &pTimestamp, nil, &t16, kt, &eIQSi)
+var sD5a6 = f("FirstClassParameters", &iuuRa, &muuRa, nil, kM, &eD5a6)
+var s8Ri8 = f("StatusSummaries", &iPpa0, &mPpa0, nil, kL, &e8Ri8)
+var srXRE = s(&irXRE, &mrXRE, &t17, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sw70I = f("Key", &pString, nil, nil, ks, &ew70I)
+var sezw1 = f("Values", &iCagl, &mCagl, nil, kL, &eezw1)
+var sfRNs = s(&ifRNs, &mfRNs, nil, kL, &efRNs)
+var sGr0v = f("member", &iq2Rq, &mq2Rq, nil, kT, &eGr0v)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &pString, nil, nil, ks, &egy5m)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var sw1MU = s(&iw1MU, &mw1MU, &t18, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var stAqO = s(&itAqO, &mtAqO, nil, kL, &etAqO)
+var sEbfT = f("member", &iENwI, &mENwI, nil, kT, &eEbfT)
+var sENwI = s(&iENwI, &mENwI, nil, kT, &eENwI)
+var sAfAg = f("Type", &pString, nil, nil, ks, &eAfAg)
+var stFyH = f("LatestVersion", &pString, nil, nil, ks, &etFyH)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sxtf2 = s(&ixtf2, &mxtf2, nil, kT, &extf2)
+var sfzg1 = f("ExplorerEnablingRoleArn", &iMBZB, nil, nil, ks, &efzg1)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sSPGL = f("INITIALIZING", &pUnit, nil, nil, kT, &eSPGL)
+var sWRni = f("DEPLOYING", &pUnit, nil, nil, kT, &eWRni)
+var squZj = f("SUCCEEDED", &pUnit, nil, nil, kT, &equZj)
+var sMV68 = f("DELETING", &pUnit, nil, nil, kT, &eMV68)
+var smaqv = f("STOPPING", &pUnit, nil, nil, kT, &emaqv)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sOTxL = f("STOPPED", &pUnit, nil, nil, kT, &eOTxL)
+var sYnOI = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eYnOI)
+var sAabz = f("STOP_FAILED", &pUnit, nil, nil, kT, &eAabz)
+var sU6hN = f("NONE", &pUnit, nil, nil, kT, &eU6hN)
+var s6XKZ = s(&i6XKZ, &m6XKZ, nil, kM, &e6XKZ)
+var syffa = f("key", &pString, nil, nil, ks, &eyffa)
+var sI8cs = f("value", &pString, nil, nil, ks, &eI8cs)
+var sPpa0 = s(&iPpa0, &mPpa0, nil, kL, &ePpa0)
+var sicyY = f("member", &iCoCx, &mCoCx, nil, kT, &eicyY)
+var sCoCx = s(&iCoCx, &mCoCx, nil, kT, &eCoCx)
+var sw8VW = f("StatusType", &iDStX, &mDStX, nil, ke, &ew8VW)
+var sD5KY = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eD5KY)
+var s9OEj = f("StatusMessage", &pString, nil, nil, ks, &e9OEj)
+var sE6K7 = f("LastUpdatedAt", &pTimestamp, nil, &t16, kt, &eE6K7)
+var s9UyT = f("StatusDetails", &i6XKZ, &m6XKZ, nil, kM, &e9UyT)
+var sDStX = s(&iDStX, &mDStX, nil, ke, &eDStX)
+var sjydl = f("DEPLOYMENT", &pUnit, nil, nil, kT, &ejydl)
+var suvwp = f("ASYNC_EXECUTIONS", &pUnit, nil, nil, kT, &euvwp)
+var sICG7 = s(&iICG7, &mICG7, &t20, kT, &eICG7)
+var slsYq = f("Key", &pString, nil, nil, ks, &elsYq)
+var sGWZ8 = f("Value", &pString, nil, nil, ks, &eGWZ8)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, &t20, kL, &eoKcR)
+var sgBAt = f("member", &iICG7, &mICG7, &t21, kT, &egBAt)
+var sKRKN = s(&iKRKN, &mKRKN, &t20, kM, &eKRKN)
+var sH8Qe = f("key", &pString, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &pString, nil, nil, ks, &er0GT)
+var sOkKV = s(&iOkKV, &mOkKV, &t22, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t23, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sNiJT = s(&iNiJT, &mNiJT, nil, kT, &eNiJT)
+var sNxm4 = f("Name", &pString, nil, nil, ks, &eNxm4)
+var sFxzl = f("Description", &pString, nil, nil, ks, &eFxzl)
+var ssJ39 = f("ConfigurationDefinitions", &i8O1w, &m8O1w, nil, kL, &esJ39)
+var sRc1l = f("Tags", &iKRKN, &mKRKN, &t21, kM, &eRc1l)
+var sNNz3 = s(&iNNz3, &mNNz3, nil, kT, &eNNz3)
+var s9YT5 = f("ManagerArn", &pString, nil, nil, ks, &e9YT5)
+var s12mD = s(&i12mD, &m12mD, nil, kT, &e12mD)
+var s3xIO = f("ManagerArn", &pString, nil, &t24, ks, &e3xIO)
+var srU6X = s(&irU6X, &mrU6X, nil, kT, &erU6X)
+var sPMJQ = f("ConfigurationId", &pString, nil, &t24, ks, &ePMJQ)
+var s3Z7F = s(&i3Z7F, &m3Z7F, nil, kT, &e3Z7F)
+var skNWH = f("ManagerArn", &pString, nil, &t24, ks, &ekNWH)
+var sYHR7 = s(&iYHR7, &mYHR7, nil, kT, &eYHR7)
+var s6yQd = f("ManagerArn", &pString, nil, nil, ks, &e6yQd)
+var svsH0 = f("Description", &pString, nil, nil, ks, &evsH0)
+var sLsFt = f("Name", &pString, nil, nil, ks, &eLsFt)
+var sq1P4 = f("CreatedAt", &pTimestamp, nil, &t16, kt, &eq1P4)
+var s22zp = f("LastModifiedAt", &pTimestamp, nil, &t16, kt, &e22zp)
+var sn7JY = f("StatusSummaries", &iPpa0, &mPpa0, nil, kL, &en7JY)
+var sc23M = f("ConfigurationDefinitions", &iV8OF, &mV8OF, nil, kL, &ec23M)
+var svGC5 = f("Tags", &iKRKN, &mKRKN, &t21, kM, &evGC5)
+var sOBL6 = s(&iOBL6, &mOBL6, nil, kT, &eOBL6)
+var sSoC1 = f("Id", &pString, nil, nil, ks, &eSoC1)
+var s3hod = f("ManagerArn", &pString, nil, nil, ks, &e3hod)
+var snPYt = f("ConfigurationDefinitionId", &pString, nil, nil, ks, &enPYt)
+var sVg7v = f("Type", &pString, nil, nil, ks, &eVg7v)
+var sJNx0 = f("TypeVersion", &pString, nil, nil, ks, &eJNx0)
+var sxyy8 = f("Account", &pString, nil, nil, ks, &exyy8)
+var sftEE = f("Region", &pString, nil, nil, ks, &eftEE)
+var sdXpv = f("CreatedAt", &pTimestamp, nil, &t16, kt, &edXpv)
+var svKcs = f("LastModifiedAt", &pTimestamp, nil, &t16, kt, &evKcs)
+var szlzZ = f("StatusSummaries", &iPpa0, &mPpa0, nil, kL, &ezlzZ)
+var si6Qz = f("Parameters", &iuuRa, &muuRa, nil, kM, &ei6Qz)
+var sIXgv = s(&iIXgv, &mIXgv, nil, kT, &eIXgv)
+var sC22l = f("ServiceSettings", &ixtf2, &mxtf2, nil, kT, &eC22l)
+var sKLr0 = s(&iKLr0, &mKLr0, nil, kT, &eKLr0)
+var s4ymT = f("StartingToken", &pString, nil, nil, ks, &e4ymT)
+var sX6lr = f("MaxItems", &pInteger, nil, nil, ki, &eX6lr)
+var sW09o = f("Filters", &ifRNs, &mfRNs, nil, kL, &eW09o)
+var sPZb9 = s(&iPZb9, &mPZb9, nil, kT, &ePZb9)
+var sHC9Z = f("ConfigurationManagersList", &irHeq, &mrHeq, nil, kL, &eHC9Z)
+var sGqrU = f("NextToken", &pString, nil, nil, ks, &eGqrU)
+var sFjRP = s(&iFjRP, &mFjRP, nil, kT, &eFjRP)
+var sTDhJ = f("StartingToken", &pString, nil, nil, ks, &eTDhJ)
+var stcCE = f("MaxItems", &pInteger, nil, nil, ki, &etcCE)
+var saiYE = f("Filters", &ifRNs, &mfRNs, nil, kL, &eaiYE)
+var ssKqv = f("ManagerArn", &pString, nil, nil, ks, &esKqv)
+var sY2w8 = f("ConfigurationDefinitionId", &pString, nil, nil, ks, &eY2w8)
+var sCbxO = s(&iCbxO, &mCbxO, nil, kT, &eCbxO)
+var stGZN = f("ConfigurationsList", &iJhPS, &mJhPS, nil, kL, &etGZN)
+var s4kjZ = f("NextToken", &pString, nil, nil, ks, &e4kjZ)
+var sspGP = s(&ispGP, &mspGP, nil, kT, &espGP)
+var stAqt = f("QuickSetupTypeList", &itAqO, &mtAqO, nil, kL, &etAqt)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &pString, nil, &t24, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, &t21, kL, &eXaSM)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &pString, nil, &t24, ks, &e1qS3)
+var sKSNS = f("Tags", &iKRKN, &mKRKN, &t21, kM, &eKSNS)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &pString, nil, &t24, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iZ7sN, &mZ7sN, &t25, kL, &e6zNB)
+var sCgvR = s(&iCgvR, &mCgvR, nil, kT, &eCgvR)
+var sIWbR = f("ManagerArn", &pString, nil, &t24, ks, &eIWbR)
+var sgyoP = f("Id", &pString, nil, &t24, ks, &egyoP)
+var s77pQ = f("TypeVersion", &pString, nil, nil, ks, &e77pQ)
+var stl1c = f("Parameters", &iuuRa, &muuRa, nil, kM, &etl1c)
+var sWltk = f("LocalDeploymentExecutionRoleName", &pString, nil, nil, ks, &eWltk)
+var ssP4M = f("LocalDeploymentAdministrationRoleArn", &iMBZB, nil, nil, ks, &esP4M)
+var sT8do = s(&iT8do, &mT8do, nil, kT, &eT8do)
+var saVV2 = f("ManagerArn", &pString, nil, &t24, ks, &eaVV2)
+var skZoN = f("Name", &pString, nil, nil, ks, &ekZoN)
+var s82f4 = f("Description", &pString, nil, nil, ks, &e82f4)
+var sqKX2 = s(&iqKX2, &mqKX2, nil, kT, &eqKX2)
+var suelD = f("ExplorerEnablingRoleArn", &iMBZB, nil, nil, ks, &euelD)
+
+var CreateConfigurationManager = &sasRe
+
+var DeleteConfigurationManager = &s7hgR
+
+var GetConfiguration = &s6NAN
+
+var GetConfigurationManager = &sYDi8
+
+var GetServiceSettings = &sAQ9q
+
+var ListConfigurationManagers = &sryOw
+
+var ListConfigurations = &suclN
+
+var ListQuickSetupTypes = &sw6BH
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateConfigurationDefinition = &sE4DQ
+
+var UpdateConfigurationManager = &seNDf
+
+var UpdateServiceSettings = &shAan
+
+var _QuickSetup = &sMIdz
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var ConfigurationDefinition = &sbOqv
+var ConfigurationDefinition_Type = &sdoKK
+var ConfigurationDefinition_Parameters = &s72tS
+var ConfigurationDefinition_TypeVersion = &sWTr0
+var ConfigurationDefinition_LocalDeploymentExecutionRoleName = &sqXr1
+var ConfigurationDefinition_LocalDeploymentAdministrationRoleArn = &srPs4
+var ConfigurationDefinition_Id = &sDX1E
+
+var ConfigurationDefinitionInput = &sQlw0
+var ConfigurationDefinitionInput_Type = &s1ACG
+var ConfigurationDefinitionInput_Parameters = &spQNR
+var ConfigurationDefinitionInput_TypeVersion = &sHnAK
+var ConfigurationDefinitionInput_LocalDeploymentExecutionRoleName = &sVJWi
+var ConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn = &sLOX2
+
+var _ConfigurationDefinitionsInputList = &s8O1w
+var _ConfigurationDefinitionsInputList_member = &shtrs
+
+var _ConfigurationDefinitionsList = &sV8OF
+var _ConfigurationDefinitionsList_member = &sYQeX
+
+var _ConfigurationDefinitionSummariesList = &si9DL
+var _ConfigurationDefinitionSummariesList_member = &sDGfa
+
+var ConfigurationDefinitionSummary = &sIoTT
+var ConfigurationDefinitionSummary_Id = &sWR61
+var ConfigurationDefinitionSummary_Type = &szYdb
+var ConfigurationDefinitionSummary_TypeVersion = &svryk
+var ConfigurationDefinitionSummary_FirstClassParameters = &sAJcC
+
+var _ConfigurationManagerList = &srHeq
+var _ConfigurationManagerList_member = &sTBh9
+
+var ConfigurationManagerSummary = &sogKA
+var ConfigurationManagerSummary_ManagerArn = &sR9xD
+var ConfigurationManagerSummary_Description = &sXrXE
+var ConfigurationManagerSummary_Name = &sLAiP
+var ConfigurationManagerSummary_StatusSummaries = &sk6g4
+var ConfigurationManagerSummary_ConfigurationDefinitionSummaries = &siKhB
+
+var _ConfigurationParametersMap = &suuRa
+var _ConfigurationParametersMap_key = &s41yM
+var _ConfigurationParametersMap_value = &sYedA
+
+var _ConfigurationsList = &sJhPS
+var _ConfigurationsList_member = &sJmNj
+
+var ConfigurationSummary = &sQnHa
+var ConfigurationSummary_Id = &snnj0
+var ConfigurationSummary_ManagerArn = &sPqlR
+var ConfigurationSummary_ConfigurationDefinitionId = &sfMGI
+var ConfigurationSummary_Type = &s8Iu4
+var ConfigurationSummary_TypeVersion = &s1v7Q
+var ConfigurationSummary_Region = &sYOio
+var ConfigurationSummary_Account = &s3SAA
+var ConfigurationSummary_CreatedAt = &sIQSi
+var ConfigurationSummary_FirstClassParameters = &sD5a6
+var ConfigurationSummary_StatusSummaries = &s8Ri8
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var Filter = &sq2Rq
+var Filter_Key = &sw70I
+var Filter_Values = &sezw1
+
+var _FiltersList = &sfRNs
+var _FiltersList_member = &sGr0v
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var _IAMRoleArn = &sMBZB
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _QuickSetupTypeList = &stAqO
+var _QuickSetupTypeList_member = &sEbfT
+
+var QuickSetupTypeOutput = &sENwI
+var QuickSetupTypeOutput_Type = &sAfAg
+var QuickSetupTypeOutput_LatestVersion = &stFyH
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ServiceSettings = &sxtf2
+var ServiceSettings_ExplorerEnablingRoleArn = &sfzg1
+
+var Status = &sc8Ol
+var Status_INITIALIZING = &sSPGL
+var Status_DEPLOYING = &sWRni
+var Status_SUCCEEDED = &squZj
+var Status_DELETING = &sMV68
+var Status_STOPPING = &smaqv
+var Status_FAILED = &sfTdt
+var Status_STOPPED = &sOTxL
+var Status_DELETE_FAILED = &sYnOI
+var Status_STOP_FAILED = &sAabz
+var Status_NONE = &sU6hN
+
+var _StatusDetails = &s6XKZ
+var _StatusDetails_key = &syffa
+var _StatusDetails_value = &sI8cs
+
+var _StatusSummariesList = &sPpa0
+var _StatusSummariesList_member = &sicyY
+
+var StatusSummary = &sCoCx
+var StatusSummary_StatusType = &sw8VW
+var StatusSummary_Status = &sD5KY
+var StatusSummary_StatusMessage = &s9OEj
+var StatusSummary_LastUpdatedAt = &sE6K7
+var StatusSummary_StatusDetails = &s9UyT
+
+var StatusType = &sDStX
+var StatusType_DEPLOYMENT = &sjydl
+var StatusType_ASYNC_EXECUTIONS = &suvwp
+
+var TagEntry = &sICG7
+var TagEntry_Key = &slsYq
+var TagEntry_Value = &sGWZ8
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateConfigurationManagerInput = &sNiJT
+var CreateConfigurationManagerInput_Name = &sNxm4
+var CreateConfigurationManagerInput_Description = &sFxzl
+var CreateConfigurationManagerInput_ConfigurationDefinitions = &ssJ39
+var CreateConfigurationManagerInput_Tags = &sRc1l
+
+var CreateConfigurationManagerOutput = &sNNz3
+var CreateConfigurationManagerOutput_ManagerArn = &s9YT5
+
+var DeleteConfigurationManagerInput = &s12mD
+var DeleteConfigurationManagerInput_ManagerArn = &s3xIO
+
+var GetConfigurationInput = &srU6X
+var GetConfigurationInput_ConfigurationId = &sPMJQ
+
+var GetConfigurationManagerInput = &s3Z7F
+var GetConfigurationManagerInput_ManagerArn = &skNWH
+
+var GetConfigurationManagerOutput = &sYHR7
+var GetConfigurationManagerOutput_ManagerArn = &s6yQd
+var GetConfigurationManagerOutput_Description = &svsH0
+var GetConfigurationManagerOutput_Name = &sLsFt
+var GetConfigurationManagerOutput_CreatedAt = &sq1P4
+var GetConfigurationManagerOutput_LastModifiedAt = &s22zp
+var GetConfigurationManagerOutput_StatusSummaries = &sn7JY
+var GetConfigurationManagerOutput_ConfigurationDefinitions = &sc23M
+var GetConfigurationManagerOutput_Tags = &svGC5
+
+var GetConfigurationOutput = &sOBL6
+var GetConfigurationOutput_Id = &sSoC1
+var GetConfigurationOutput_ManagerArn = &s3hod
+var GetConfigurationOutput_ConfigurationDefinitionId = &snPYt
+var GetConfigurationOutput_Type = &sVg7v
+var GetConfigurationOutput_TypeVersion = &sJNx0
+var GetConfigurationOutput_Account = &sxyy8
+var GetConfigurationOutput_Region = &sftEE
+var GetConfigurationOutput_CreatedAt = &sdXpv
+var GetConfigurationOutput_LastModifiedAt = &svKcs
+var GetConfigurationOutput_StatusSummaries = &szlzZ
+var GetConfigurationOutput_Parameters = &si6Qz
+
+var GetServiceSettingsOutput = &sIXgv
+var GetServiceSettingsOutput_ServiceSettings = &sC22l
+
+var ListConfigurationManagersInput = &sKLr0
+var ListConfigurationManagersInput_StartingToken = &s4ymT
+var ListConfigurationManagersInput_MaxItems = &sX6lr
+var ListConfigurationManagersInput_Filters = &sW09o
+
+var ListConfigurationManagersOutput = &sPZb9
+var ListConfigurationManagersOutput_ConfigurationManagersList = &sHC9Z
+var ListConfigurationManagersOutput_NextToken = &sGqrU
+
+var ListConfigurationsInput = &sFjRP
+var ListConfigurationsInput_StartingToken = &sTDhJ
+var ListConfigurationsInput_MaxItems = &stcCE
+var ListConfigurationsInput_Filters = &saiYE
+var ListConfigurationsInput_ManagerArn = &ssKqv
+var ListConfigurationsInput_ConfigurationDefinitionId = &sY2w8
+
+var ListConfigurationsOutput = &sCbxO
+var ListConfigurationsOutput_ConfigurationsList = &stGZN
+var ListConfigurationsOutput_NextToken = &s4kjZ
+
+var ListQuickSetupTypesOutput = &sspGP
+var ListQuickSetupTypesOutput_QuickSetupTypeList = &stAqt
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UpdateConfigurationDefinitionInput = &sCgvR
+var UpdateConfigurationDefinitionInput_ManagerArn = &sIWbR
+var UpdateConfigurationDefinitionInput_Id = &sgyoP
+var UpdateConfigurationDefinitionInput_TypeVersion = &s77pQ
+var UpdateConfigurationDefinitionInput_Parameters = &stl1c
+var UpdateConfigurationDefinitionInput_LocalDeploymentExecutionRoleName = &sWltk
+var UpdateConfigurationDefinitionInput_LocalDeploymentAdministrationRoleArn = &ssP4M
+
+var UpdateConfigurationManagerInput = &sT8do
+var UpdateConfigurationManagerInput_ManagerArn = &saVV2
+var UpdateConfigurationManagerInput_Name = &skZoN
+var UpdateConfigurationManagerInput_Description = &s82f4
+
+var UpdateServiceSettingsInput = &sqKX2
+var UpdateServiceSettingsInput_ExplorerEnablingRoleArn = &suelD
+
+var QuickSetup = &smithy.ServiceSchema{Schema: &sMIdz, Version: "2018-05-10"}

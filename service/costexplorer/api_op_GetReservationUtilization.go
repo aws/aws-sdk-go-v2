@@ -45,15 +45,11 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - AZ
 	//
-	//   - CACHE_ENGINE
-	//
-	//   - DEPLOYMENT_OPTION
-	//
 	//   - INSTANCE_TYPE
 	//
-	//   - LINKED_ACCOUNT
+	//   - INSTANCE_TYPE_FAMILY
 	//
-	//   - OPERATING_SYSTEM
+	//   - LINKED_ACCOUNT
 	//
 	//   - PLATFORM
 	//
@@ -64,17 +60,33 @@ type GetReservationUtilizationInput struct {
 	// If not specified, the SERVICE filter defaults to Amazon Elastic Compute Cloud -
 	//   Compute. Supported values for SERVICE are Amazon Elastic Compute Cloud -
 	//   Compute, Amazon Relational Database Service, Amazon ElastiCache, Amazon
-	//   Redshift, and Amazon Elasticsearch Service. The value for the SERVICE filter
-	//   should not exceed "1".
+	//   MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
+	//   Service.
 	//
 	//   - SCOPE
 	//
+	// The valid values for SCOPE are the following. Use them exactly as shown,
+	//   including capitalization.
+	//
+	//   - Region - Matches reservations that aren't tied to an Availability Zone.
+	//
+	//   - Availability Zone - Matches reservations for a specific Availability Zone.
+	//
+	//   - SUBSCRIPTION_ID
+	//
+	// Values for SUBSCRIPTION_ID must contain only digits.
+	//
 	//   - TENANCY
 	//
-	// GetReservationUtilization uses the same [Expression] object as the other operations, but
-	// only AND is supported among each dimension, and nesting is supported up to only
-	// one level deep. If there are multiple values for a dimension, they are OR'd
-	// together.
+	// GetReservationUtilization uses the same [Expression] object as the other operations, with
+	// the following limits. Filter accepts one Dimensions expression, a Not of one
+	// Dimensions expression, or one And of two or more of these. The operation
+	// doesn't support Or , an And inside an And , a Not around any other expression,
+	// Tags , or CostCategories .
+	//
+	// Each dimension can appear only once in a filter, including inside a Not . To
+	// filter on several values of a dimension, put them in one expression. The
+	// operation ORs multiple values for a dimension together.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
@@ -139,7 +151,11 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - UnrealizedSavings
 	//
-	// The supported values for SortOrder are ASCENDING and DESCENDING .
+	// SortBy applies only when you set GroupBy . If you don't set GroupBy , the
+	// operation ignores SortBy , including its Key .
+	//
+	// If you specify SortBy with GroupBy , you must also specify SortOrder . There is
+	// no default. The supported values for SortOrder are ASCENDING and DESCENDING .
 	SortBy *types.SortDefinition
 
 	noSmithyDocumentSerde
@@ -160,7 +176,9 @@ func (v *GetReservationUtilizationInput) SerializeMembers(s smithy.ShapeSerializ
 	if v.Granularity != "" {
 		s.WriteString(schemas.GetReservationUtilizationRequest_Granularity, string(v.Granularity))
 	}
-	serializeGroupDefinitions(s, schemas.GetReservationUtilizationRequest_GroupBy, v.GroupBy)
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetReservationUtilizationRequest_GroupBy, v.GroupBy)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.GetReservationUtilizationRequest_MaxResults, *v.MaxResults)
 	}
@@ -215,7 +233,9 @@ func (v *GetReservationUtilizationOutput) SerializeMembers(s smithy.ShapeSeriali
 		v.Total.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeUtilizationsByTime(s, schemas.GetReservationUtilizationResponse_UtilizationsByTime, v.UtilizationsByTime)
+	if v.UtilizationsByTime != nil {
+		serializeUtilizationsByTime(s, schemas.GetReservationUtilizationResponse_UtilizationsByTime, v.UtilizationsByTime)
+	}
 }
 func (v *GetReservationUtilizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetReservationUtilizationResponse, func(s *smithy.Schema) error {

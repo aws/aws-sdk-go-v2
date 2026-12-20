@@ -50,7 +50,8 @@ public class LongPollingRetryIntegration implements GoIntegration {
     private static final Map<String, Set<String>> LONG_POLLING_OPERATIONS = Map.of(
             "SQS", Set.of("ReceiveMessage"),
             "SFN", Set.of("GetActivityTask"),
-            "SWF", Set.of("PollForActivityTask", "PollForDecisionTask")
+            "SWF", Set.of("PollForActivityTask", "PollForDecisionTask"),
+            "Kinesis", Set.of("ReceiveQueueRecords", "ReceiveDeadLetterQueueRecords")
     );
 
     private static boolean isLongPollingOperation(Model model, ServiceShape service, OperationShape operation) {
@@ -90,11 +91,8 @@ public class LongPollingRetryIntegration implements GoIntegration {
 
     private void writeSetLongPollingContext(GoWriter writer) {
         writer.write(goTemplate("""
-                $os:D $internalcontext:D $middleware:D
+                $internalcontext:D $middleware:D
                 func addSetLongPollingContext(stack *middleware.Stack, options Options) error {
-                    if os.Getenv("AWS_NEW_RETRIES_2026") != "true" {
-                        return nil
-                    }
                     return stack.Initialize.Add(&setLongPollingContextMiddleware{}, middleware.Before)
                 }
 
@@ -110,8 +108,7 @@ public class LongPollingRetryIntegration implements GoIntegration {
                 }
                 """, Map.of(
                 "internalcontext", AwsGoDependency.INTERNAL_CONTEXT,
-                "middleware", SmithyGoDependency.SMITHY_MIDDLEWARE,
-                "os", SmithyGoDependency.OS
+                "middleware", SmithyGoDependency.SMITHY_MIDDLEWARE
         )));
     }
 

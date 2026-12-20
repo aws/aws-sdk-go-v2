@@ -504,14 +504,15 @@ func TestUpdateResponseSnapshot_CreateRule(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CreateService(t *testing.T) {
 	want := &CreateServiceOutput{
-		Id:                 ptr.String("__Id__"),
-		Arn:                ptr.String("__Arn__"),
-		Name:               ptr.String("__Name__"),
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		Status:             types.ServiceStatus("ACTIVE"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		Id:                        ptr.String("__Id__"),
+		Arn:                       ptr.String("__Arn__"),
+		Name:                      ptr.String("__Name__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		Status:                    types.ServiceStatus("ACTIVE"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 		DnsEntry: &types.DnsEntry{
 			DomainName:   ptr.String("__DomainName__"),
 			HostedZoneId: ptr.String("__HostedZoneId__"),
@@ -1465,13 +1466,14 @@ func TestUpdateResponseSnapshot_GetService(t *testing.T) {
 			DomainName:   ptr.String("__DomainName__"),
 			HostedZoneId: ptr.String("__HostedZoneId__"),
 		},
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		Status:             types.ServiceStatus("ACTIVE"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
-		FailureCode:        ptr.String("__FailureCode__"),
-		FailureMessage:     ptr.String("__FailureMessage__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		Status:                    types.ServiceStatus("ACTIVE"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
+		FailureCode:               ptr.String("__FailureCode__"),
+		FailureMessage:            ptr.String("__FailureMessage__"),
 	}
 	proto := restjson1.New(schemas.MercuryControlPlane)
 	opSchema := smithy.NewOperationSchema(schemas.GetService, schemas.GetServiceResponse, schemas.GetServiceResponse)
@@ -2869,7 +2871,8 @@ func TestUpdateResponseSnapshot_UpdateResourceGateway(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		IpAddressType: types.IpAddressType("IPV4"),
+		IpAddressType:               types.IpAddressType("IPV4"),
+		ResourceConfigDnsResolution: types.ResourceConfigDnsResolution("IN_VPC"),
 	}
 	proto := restjson1.New(schemas.MercuryControlPlane)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateResourceGateway, schemas.UpdateResourceGatewayResponse, schemas.UpdateResourceGatewayResponse)
@@ -2962,13 +2965,14 @@ func TestUpdateResponseSnapshot_UpdateRule(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateService(t *testing.T) {
 	want := &UpdateServiceOutput{
-		Id:                 ptr.String("__Id__"),
-		Arn:                ptr.String("__Arn__"),
-		Name:               ptr.String("__Name__"),
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		Id:                        ptr.String("__Id__"),
+		Arn:                       ptr.String("__Arn__"),
+		Name:                      ptr.String("__Name__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	proto := restjson1.New(schemas.MercuryControlPlane)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateService, schemas.UpdateServiceResponse, schemas.UpdateServiceResponse)

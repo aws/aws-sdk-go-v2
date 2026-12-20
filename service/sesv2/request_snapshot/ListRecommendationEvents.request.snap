@@ -1,0 +1,5 @@
+POST /v2/email/vdm/recommendations/__RecommendationId__/events/list
+
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","PageSize":1,"SortOrder":"ASCENDING","Type":"EVIDENCE"}

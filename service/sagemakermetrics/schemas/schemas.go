@@ -4,345 +4,317 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchGetMetrics",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/BatchGetMetrics",
-	Code: 200})
-
-var BatchPutMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchPutMetrics",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/BatchPutMetrics",
-	Code: 200})
-
-var _SageMakerMetricsService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "SageMakerMetricsService",
-}, smithy.ShapeTypeService, 0)
-
-var SageMakerMetricsService = smithy.NewServiceSchema(_SageMakerMetricsService, "2022-09-30")
-
-var BatchPutMetricsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchPutMetricsError",
-}, smithy.ShapeTypeStructure, 2)
-var BatchPutMetricsError_Code *smithy.Schema
-
-var BatchPutMetricsError_MetricIndex *smithy.Schema
-
-var _BatchPutMetricsErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchPutMetricsErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchPutMetricsErrorList_member *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _ExperimentEntityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "ExperimentEntityName",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricName",
-}, smithy.ShapeTypeString, 0)
-
-var MetricQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricQuery",
-}, smithy.ShapeTypeStructure, 7)
-var MetricQuery_MetricName *smithy.Schema
-
-var MetricQuery_ResourceArn *smithy.Schema
-
-var MetricQuery_MetricStat *smithy.Schema
-
-var MetricQuery_Period *smithy.Schema
-
-var MetricQuery_XAxisType *smithy.Schema
-
-var MetricQuery_Start *smithy.Schema
-
-var MetricQuery_End *smithy.Schema
-
-var _MetricQueryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricQueryList",
-}, smithy.ShapeTypeList, 1)
-var _MetricQueryList_member *smithy.Schema
-
-var MetricQueryResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricQueryResult",
-}, smithy.ShapeTypeStructure, 4)
-var MetricQueryResult_Status *smithy.Schema
-
-var MetricQueryResult_Message *smithy.Schema
-
-var MetricQueryResult_XAxisValues *smithy.Schema
-
-var MetricQueryResult_MetricValues *smithy.Schema
-
-var _MetricQueryResultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricQueryResultList",
-}, smithy.ShapeTypeList, 1)
-var _MetricQueryResultList_member *smithy.Schema
-
-var MetricQueryResultStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricQueryResultStatus",
-}, smithy.ShapeTypeEnum, 4)
-var MetricQueryResultStatus_COMPLETE *smithy.Schema
-
-var MetricQueryResultStatus_TRUNCATED *smithy.Schema
-
-var MetricQueryResultStatus_INTERNAL_ERROR *smithy.Schema
-
-var MetricQueryResultStatus_VALIDATION_ERROR *smithy.Schema
-
-var MetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricStatistic",
-}, smithy.ShapeTypeEnum, 6)
-var MetricStatistic_MIN *smithy.Schema
-
-var MetricStatistic_MAX *smithy.Schema
-
-var MetricStatistic_AVG *smithy.Schema
-
-var MetricStatistic_COUNT *smithy.Schema
-
-var MetricStatistic_STD_DEV *smithy.Schema
-
-var MetricStatistic_LAST *smithy.Schema
-
-var _MetricValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "MetricValues",
-}, smithy.ShapeTypeList, 1)
-var _MetricValues_member *smithy.Schema
-
-var Period = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Period",
-}, smithy.ShapeTypeEnum, 4)
-var Period_ONE_MINUTE *smithy.Schema
-
-var Period_FIVE_MINUTE *smithy.Schema
-
-var Period_ONE_HOUR *smithy.Schema
-
-var Period_ITERATION_NUMBER *smithy.Schema
-
-var PutMetricsErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "PutMetricsErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var PutMetricsErrorCode_METRIC_LIMIT_EXCEEDED *smithy.Schema
-
-var PutMetricsErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var PutMetricsErrorCode_VALIDATION_ERROR *smithy.Schema
-
-var PutMetricsErrorCode_CONFLICT_ERROR *smithy.Schema
-
-var RawMetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "RawMetricData",
-}, smithy.ShapeTypeStructure, 4)
-var RawMetricData_MetricName *smithy.Schema
-
-var RawMetricData_Timestamp *smithy.Schema
-
-var RawMetricData_Step *smithy.Schema
-
-var RawMetricData_Value *smithy.Schema
-
-var _RawMetricDataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "RawMetricDataList",
-}, smithy.ShapeTypeList, 1)
-var _RawMetricDataList_member *smithy.Schema
-
-var _SageMakerResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "SageMakerResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Step = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Step",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var XAxisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "XAxisType",
-}, smithy.ShapeTypeEnum, 2)
-var XAxisType_ITERATION_NUMBER *smithy.Schema
-
-var XAxisType_TIMESTAMP *smithy.Schema
-
-var _XAxisValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "XAxisValues",
-}, smithy.ShapeTypeList, 1)
-var _XAxisValues_member *smithy.Schema
-
-var BatchGetMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchGetMetricsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetMetricsRequest_MetricQueries *smithy.Schema
-
-var BatchGetMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchGetMetricsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetMetricsResponse_MetricQueryResults *smithy.Schema
-
-var BatchPutMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchPutMetricsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchPutMetricsRequest_TrialComponentName *smithy.Schema
-
-var BatchPutMetricsRequest_MetricData *smithy.Schema
-
-var BatchPutMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakermetrics",
-	Name:      "BatchPutMetricsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchPutMetricsResponse_Errors *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	PutMetricsErrorCode_METRIC_LIMIT_EXCEEDED = PutMetricsErrorCode.AddMember("METRIC_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	PutMetricsErrorCode_INTERNAL_ERROR = PutMetricsErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	PutMetricsErrorCode_VALIDATION_ERROR = PutMetricsErrorCode.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	PutMetricsErrorCode_CONFLICT_ERROR = PutMetricsErrorCode.AddMember("CONFLICT_ERROR", smithyprelude.Unit)
-
-	BatchPutMetricsError_Code = BatchPutMetricsError.AddMember("Code", PutMetricsErrorCode)
-
-	BatchPutMetricsError_MetricIndex = BatchPutMetricsError.AddMember("MetricIndex", _Integer)
-
-	_BatchPutMetricsErrorList_member = _BatchPutMetricsErrorList.AddMember("member", BatchPutMetricsError)
-
-	MetricStatistic_MIN = MetricStatistic.AddMember("MIN", smithyprelude.Unit)
-
-	MetricStatistic_MAX = MetricStatistic.AddMember("MAX", smithyprelude.Unit)
-
-	MetricStatistic_AVG = MetricStatistic.AddMember("AVG", smithyprelude.Unit)
-
-	MetricStatistic_COUNT = MetricStatistic.AddMember("COUNT", smithyprelude.Unit)
-
-	MetricStatistic_STD_DEV = MetricStatistic.AddMember("STD_DEV", smithyprelude.Unit)
-
-	MetricStatistic_LAST = MetricStatistic.AddMember("LAST", smithyprelude.Unit)
-
-	Period_ONE_MINUTE = Period.AddMember("ONE_MINUTE", smithyprelude.Unit)
-
-	Period_FIVE_MINUTE = Period.AddMember("FIVE_MINUTE", smithyprelude.Unit)
-
-	Period_ONE_HOUR = Period.AddMember("ONE_HOUR", smithyprelude.Unit)
-
-	Period_ITERATION_NUMBER = Period.AddMember("ITERATION_NUMBER", smithyprelude.Unit)
-
-	XAxisType_ITERATION_NUMBER = XAxisType.AddMember("ITERATION_NUMBER", smithyprelude.Unit)
-
-	XAxisType_TIMESTAMP = XAxisType.AddMember("TIMESTAMP", smithyprelude.Unit)
-
-	MetricQuery_MetricName = MetricQuery.AddMember("MetricName", _MetricName)
-
-	MetricQuery_ResourceArn = MetricQuery.AddMember("ResourceArn", _SageMakerResourceArn)
-
-	MetricQuery_MetricStat = MetricQuery.AddMember("MetricStat", MetricStatistic)
-
-	MetricQuery_Period = MetricQuery.AddMember("Period", Period)
-
-	MetricQuery_XAxisType = MetricQuery.AddMember("XAxisType", XAxisType)
-
-	MetricQuery_Start = MetricQuery.AddMember("Start", _Long)
-
-	MetricQuery_End = MetricQuery.AddMember("End", _Long)
-
-	_MetricQueryList_member = _MetricQueryList.AddMember("member", MetricQuery)
-
-	MetricQueryResultStatus_COMPLETE = MetricQueryResultStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	MetricQueryResultStatus_TRUNCATED = MetricQueryResultStatus.AddMember("TRUNCATED", smithyprelude.Unit)
-
-	MetricQueryResultStatus_INTERNAL_ERROR = MetricQueryResultStatus.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	MetricQueryResultStatus_VALIDATION_ERROR = MetricQueryResultStatus.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	_XAxisValues_member = _XAxisValues.AddMember("member", _Long)
-
-	_MetricValues_member = _MetricValues.AddMember("member", _Double)
-
-	MetricQueryResult_Status = MetricQueryResult.AddMember("Status", MetricQueryResultStatus)
-
-	MetricQueryResult_Message = MetricQueryResult.AddMember("Message", _Message)
-
-	MetricQueryResult_XAxisValues = MetricQueryResult.AddMember("XAxisValues", _XAxisValues)
-
-	MetricQueryResult_MetricValues = MetricQueryResult.AddMember("MetricValues", _MetricValues)
-
-	_MetricQueryResultList_member = _MetricQueryResultList.AddMember("member", MetricQueryResult)
-
-	RawMetricData_MetricName = RawMetricData.AddMember("MetricName", _MetricName)
-
-	RawMetricData_Timestamp = RawMetricData.AddMember("Timestamp", _Timestamp)
-
-	RawMetricData_Step = RawMetricData.AddMember("Step", _Step)
-
-	RawMetricData_Value = RawMetricData.AddMember("Value", _Double)
-
-	_RawMetricDataList_member = _RawMetricDataList.AddMember("member", RawMetricData)
-
-	BatchGetMetricsRequest_MetricQueries = BatchGetMetricsRequest.AddMember("MetricQueries", _MetricQueryList)
-
-	BatchGetMetricsResponse_MetricQueryResults = BatchGetMetricsResponse.AddMember("MetricQueryResults", _MetricQueryResultList)
-
-	BatchPutMetricsRequest_TrialComponentName = BatchPutMetricsRequest.AddMember("TrialComponentName", _ExperimentEntityName)
-
-	BatchPutMetricsRequest_MetricData = BatchPutMetricsRequest.AddMember("MetricData", _RawMetricDataList)
-
-	BatchPutMetricsResponse_Errors = BatchPutMetricsResponse.AddMember("Errors", _BatchPutMetricsErrorList)
-
+const ns = "com.amazonaws.sagemakermetrics"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eJ16u,
+	eoQRf,
+	eOT5E,
+	e7dtn, e5c3b, e6CYh,
+	eE7p0, e5C2k,
+	ey7ad,
+	eu1bv,
+	eaffA,
+	ehAv0,
+	eJJJN,
+	etfSC,
+	e1LKh, etEWB, e0TEw, eoy13, eGMs1, es7sR, edOoR, epOIq,
+	eY4NB, e1mXe,
+	eQs1Z, eD6jo, enhIU, e9QZB, eX1Nk,
+	ekrju, ea2Al,
+	eLg1C, e7fZl, ehYjf, ecsxE, eYnC9,
+	efyzI, eBz9h, ezwjn, eGSOd, eMjuI, eCdme, emOcn,
+	eMC5D, eOUcW,
+	evXqY, e8GMZ, esExU, exTlV, eVfyT,
+	e9NC1, eOIgk, erXob, evCgG, eCKkS,
+	eEv8u, epNN0, eBI0S, eY1kc, eb5Av,
+	e7QR1, euGGw,
+	edzK0,
+	eUqNn,
+	enIVj,
+	eVpaD, e6VJz, epZqO,
+	egXpG, esV9h,
+	e87Og, e3q5n,
+	e0gD6, ewlul,
+	ePKpm, eN9Xs, eWik1,
+	eovlw, ejv31 smithy.SchemaExtensions
+
+var iJ16u = n("BatchGetMetrics")
+var ioQRf = n("BatchPutMetrics")
+var iOT5E = n("SageMakerMetricsService")
+var i7dtn = n("BatchPutMetricsError")
+var iE7p0 = n("BatchPutMetricsErrorList")
+var iy7ad = n("Double")
+var iu1bv = n("ExperimentEntityName")
+var iaffA = n("Integer")
+var ihAv0 = n("Long")
+var iJJJN = n("Message")
+var itfSC = n("MetricName")
+var i1LKh = n("MetricQuery")
+var iY4NB = n("MetricQueryList")
+var iQs1Z = n("MetricQueryResult")
+var ikrju = n("MetricQueryResultList")
+var iLg1C = n("MetricQueryResultStatus")
+var ifyzI = n("MetricStatistic")
+var iMC5D = n("MetricValues")
+var ivXqY = n("Period")
+var i9NC1 = n("PutMetricsErrorCode")
+var iEv8u = n("RawMetricData")
+var i7QR1 = n("RawMetricDataList")
+var idzK0 = n("SageMakerResourceArn")
+var iUqNn = n("Step")
+var inIVj = n("Timestamp")
+var iVpaD = n("XAxisType")
+var igXpG = n("XAxisValues")
+var i87Og = n("BatchGetMetricsRequest")
+var i0gD6 = n("BatchGetMetricsResponse")
+var iPKpm = n("BatchPutMetricsRequest")
+var iovlw = n("BatchPutMetricsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/BatchGetMetrics",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/BatchPutMetrics",
+	Code: 200}}, DirectMask: 0x2}
+
+var m7dtn = l(&s5c3b, &s6CYh)
+var mE7p0 = l(&s5C2k)
+var m1LKh = l(&stEWB, &s0TEw, &soy13, &sGMs1, &ss7sR, &sdOoR, &spOIq)
+var mY4NB = l(&s1mXe)
+var mQs1Z = l(&sD6jo, &snhIU, &s9QZB, &sX1Nk)
+var mkrju = l(&sa2Al)
+var mLg1C = l(&s7fZl, &shYjf, &scsxE, &sYnC9)
+var mfyzI = l(&sBz9h, &szwjn, &sGSOd, &sMjuI, &sCdme, &smOcn)
+var mMC5D = l(&sOUcW)
+var mvXqY = l(&s8GMZ, &ssExU, &sxTlV, &sVfyT)
+var m9NC1 = l(&sOIgk, &srXob, &svCgG, &sCKkS)
+var mEv8u = l(&spNN0, &sBI0S, &sY1kc, &sb5Av)
+var m7QR1 = l(&suGGw)
+var mVpaD = l(&s6VJz, &spZqO)
+var mgXpG = l(&ssV9h)
+var m87Og = l(&s3q5n)
+var m0gD6 = l(&swlul)
+var mPKpm = l(&sN9Xs, &sWik1)
+var movlw = l(&sjv31)
+
+var sJ16u = s(&iJ16u, nil, &t1, kO, &eJ16u)
+var soQRf = s(&ioQRf, nil, &t2, kO, &eoQRf)
+var sOT5E = s(&iOT5E, nil, nil, kV, &eOT5E)
+var s7dtn = s(&i7dtn, &m7dtn, nil, kT, &e7dtn)
+var s5c3b = f("Code", &i9NC1, &m9NC1, nil, ke, &e5c3b)
+var s6CYh = f("MetricIndex", &iaffA, nil, nil, ki, &e6CYh)
+var sE7p0 = s(&iE7p0, &mE7p0, nil, kL, &eE7p0)
+var s5C2k = f("member", &i7dtn, &m7dtn, nil, kT, &e5C2k)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var su1bv = s(&iu1bv, nil, nil, ks, &eu1bv)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var s1LKh = s(&i1LKh, &m1LKh, nil, kT, &e1LKh)
+var stEWB = f("MetricName", &itfSC, nil, nil, ks, &etEWB)
+var s0TEw = f("ResourceArn", &idzK0, nil, nil, ks, &e0TEw)
+var soy13 = f("MetricStat", &ifyzI, &mfyzI, nil, ke, &eoy13)
+var sGMs1 = f("Period", &ivXqY, &mvXqY, nil, ke, &eGMs1)
+var ss7sR = f("XAxisType", &iVpaD, &mVpaD, nil, ke, &es7sR)
+var sdOoR = f("Start", &ihAv0, nil, nil, kl, &edOoR)
+var spOIq = f("End", &ihAv0, nil, nil, kl, &epOIq)
+var sY4NB = s(&iY4NB, &mY4NB, nil, kL, &eY4NB)
+var s1mXe = f("member", &i1LKh, &m1LKh, nil, kT, &e1mXe)
+var sQs1Z = s(&iQs1Z, &mQs1Z, nil, kT, &eQs1Z)
+var sD6jo = f("Status", &iLg1C, &mLg1C, nil, ke, &eD6jo)
+var snhIU = f("Message", &iJJJN, nil, nil, ks, &enhIU)
+var s9QZB = f("XAxisValues", &igXpG, &mgXpG, nil, kL, &e9QZB)
+var sX1Nk = f("MetricValues", &iMC5D, &mMC5D, nil, kL, &eX1Nk)
+var skrju = s(&ikrju, &mkrju, nil, kL, &ekrju)
+var sa2Al = f("member", &iQs1Z, &mQs1Z, nil, kT, &ea2Al)
+var sLg1C = s(&iLg1C, &mLg1C, nil, ke, &eLg1C)
+var s7fZl = f("COMPLETE", &pUnit, nil, nil, kT, &e7fZl)
+var shYjf = f("TRUNCATED", &pUnit, nil, nil, kT, &ehYjf)
+var scsxE = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ecsxE)
+var sYnC9 = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eYnC9)
+var sfyzI = s(&ifyzI, &mfyzI, nil, ke, &efyzI)
+var sBz9h = f("MIN", &pUnit, nil, nil, kT, &eBz9h)
+var szwjn = f("MAX", &pUnit, nil, nil, kT, &ezwjn)
+var sGSOd = f("AVG", &pUnit, nil, nil, kT, &eGSOd)
+var sMjuI = f("COUNT", &pUnit, nil, nil, kT, &eMjuI)
+var sCdme = f("STD_DEV", &pUnit, nil, nil, kT, &eCdme)
+var smOcn = f("LAST", &pUnit, nil, nil, kT, &emOcn)
+var sMC5D = s(&iMC5D, &mMC5D, nil, kL, &eMC5D)
+var sOUcW = f("member", &iy7ad, nil, nil, kx, &eOUcW)
+var svXqY = s(&ivXqY, &mvXqY, nil, ke, &evXqY)
+var s8GMZ = f("ONE_MINUTE", &pUnit, nil, nil, kT, &e8GMZ)
+var ssExU = f("FIVE_MINUTE", &pUnit, nil, nil, kT, &esExU)
+var sxTlV = f("ONE_HOUR", &pUnit, nil, nil, kT, &exTlV)
+var sVfyT = f("ITERATION_NUMBER", &pUnit, nil, nil, kT, &eVfyT)
+var s9NC1 = s(&i9NC1, &m9NC1, nil, ke, &e9NC1)
+var sOIgk = f("METRIC_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eOIgk)
+var srXob = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &erXob)
+var svCgG = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &evCgG)
+var sCKkS = f("CONFLICT_ERROR", &pUnit, nil, nil, kT, &eCKkS)
+var sEv8u = s(&iEv8u, &mEv8u, nil, kT, &eEv8u)
+var spNN0 = f("MetricName", &itfSC, nil, nil, ks, &epNN0)
+var sBI0S = f("Timestamp", &inIVj, nil, nil, kt, &eBI0S)
+var sY1kc = f("Step", &iUqNn, nil, nil, ki, &eY1kc)
+var sb5Av = f("Value", &iy7ad, nil, nil, kx, &eb5Av)
+var s7QR1 = s(&i7QR1, &m7QR1, nil, kL, &e7QR1)
+var suGGw = f("member", &iEv8u, &mEv8u, nil, kT, &euGGw)
+var sdzK0 = s(&idzK0, nil, nil, ks, &edzK0)
+var sUqNn = s(&iUqNn, nil, nil, ki, &eUqNn)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sVpaD = s(&iVpaD, &mVpaD, nil, ke, &eVpaD)
+var s6VJz = f("ITERATION_NUMBER", &pUnit, nil, nil, kT, &e6VJz)
+var spZqO = f("TIMESTAMP", &pUnit, nil, nil, kT, &epZqO)
+var sgXpG = s(&igXpG, &mgXpG, nil, kL, &egXpG)
+var ssV9h = f("member", &ihAv0, nil, nil, kl, &esV9h)
+var s87Og = s(&i87Og, &m87Og, nil, kT, &e87Og)
+var s3q5n = f("MetricQueries", &iY4NB, &mY4NB, nil, kL, &e3q5n)
+var s0gD6 = s(&i0gD6, &m0gD6, nil, kT, &e0gD6)
+var swlul = f("MetricQueryResults", &ikrju, &mkrju, nil, kL, &ewlul)
+var sPKpm = s(&iPKpm, &mPKpm, nil, kT, &ePKpm)
+var sN9Xs = f("TrialComponentName", &iu1bv, nil, nil, ks, &eN9Xs)
+var sWik1 = f("MetricData", &i7QR1, &m7QR1, nil, kL, &eWik1)
+var sovlw = s(&iovlw, &movlw, nil, kT, &eovlw)
+var sjv31 = f("Errors", &iE7p0, &mE7p0, nil, kL, &ejv31)
+
+var BatchGetMetrics = &sJ16u
+
+var BatchPutMetrics = &soQRf
+
+var _SageMakerMetricsService = &sOT5E
+
+var BatchPutMetricsError = &s7dtn
+var BatchPutMetricsError_Code = &s5c3b
+var BatchPutMetricsError_MetricIndex = &s6CYh
+
+var _BatchPutMetricsErrorList = &sE7p0
+var _BatchPutMetricsErrorList_member = &s5C2k
+
+var _Double = &sy7ad
+
+var _ExperimentEntityName = &su1bv
+
+var _Integer = &saffA
+
+var _Long = &shAv0
+
+var _Message = &sJJJN
+
+var _MetricName = &stfSC
+
+var MetricQuery = &s1LKh
+var MetricQuery_MetricName = &stEWB
+var MetricQuery_ResourceArn = &s0TEw
+var MetricQuery_MetricStat = &soy13
+var MetricQuery_Period = &sGMs1
+var MetricQuery_XAxisType = &ss7sR
+var MetricQuery_Start = &sdOoR
+var MetricQuery_End = &spOIq
+
+var _MetricQueryList = &sY4NB
+var _MetricQueryList_member = &s1mXe
+
+var MetricQueryResult = &sQs1Z
+var MetricQueryResult_Status = &sD6jo
+var MetricQueryResult_Message = &snhIU
+var MetricQueryResult_XAxisValues = &s9QZB
+var MetricQueryResult_MetricValues = &sX1Nk
+
+var _MetricQueryResultList = &skrju
+var _MetricQueryResultList_member = &sa2Al
+
+var MetricQueryResultStatus = &sLg1C
+var MetricQueryResultStatus_COMPLETE = &s7fZl
+var MetricQueryResultStatus_TRUNCATED = &shYjf
+var MetricQueryResultStatus_INTERNAL_ERROR = &scsxE
+var MetricQueryResultStatus_VALIDATION_ERROR = &sYnC9
+
+var MetricStatistic = &sfyzI
+var MetricStatistic_MIN = &sBz9h
+var MetricStatistic_MAX = &szwjn
+var MetricStatistic_AVG = &sGSOd
+var MetricStatistic_COUNT = &sMjuI
+var MetricStatistic_STD_DEV = &sCdme
+var MetricStatistic_LAST = &smOcn
+
+var _MetricValues = &sMC5D
+var _MetricValues_member = &sOUcW
+
+var Period = &svXqY
+var Period_ONE_MINUTE = &s8GMZ
+var Period_FIVE_MINUTE = &ssExU
+var Period_ONE_HOUR = &sxTlV
+var Period_ITERATION_NUMBER = &sVfyT
+
+var PutMetricsErrorCode = &s9NC1
+var PutMetricsErrorCode_METRIC_LIMIT_EXCEEDED = &sOIgk
+var PutMetricsErrorCode_INTERNAL_ERROR = &srXob
+var PutMetricsErrorCode_VALIDATION_ERROR = &svCgG
+var PutMetricsErrorCode_CONFLICT_ERROR = &sCKkS
+
+var RawMetricData = &sEv8u
+var RawMetricData_MetricName = &spNN0
+var RawMetricData_Timestamp = &sBI0S
+var RawMetricData_Step = &sY1kc
+var RawMetricData_Value = &sb5Av
+
+var _RawMetricDataList = &s7QR1
+var _RawMetricDataList_member = &suGGw
+
+var _SageMakerResourceArn = &sdzK0
+
+var _Step = &sUqNn
+
+var _Timestamp = &snIVj
+
+var XAxisType = &sVpaD
+var XAxisType_ITERATION_NUMBER = &s6VJz
+var XAxisType_TIMESTAMP = &spZqO
+
+var _XAxisValues = &sgXpG
+var _XAxisValues_member = &ssV9h
+
+var BatchGetMetricsRequest = &s87Og
+var BatchGetMetricsRequest_MetricQueries = &s3q5n
+
+var BatchGetMetricsResponse = &s0gD6
+var BatchGetMetricsResponse_MetricQueryResults = &swlul
+
+var BatchPutMetricsRequest = &sPKpm
+var BatchPutMetricsRequest_TrialComponentName = &sN9Xs
+var BatchPutMetricsRequest_MetricData = &sWik1
+
+var BatchPutMetricsResponse = &sovlw
+var BatchPutMetricsResponse_Errors = &sjv31
+
+var SageMakerMetricsService = &smithy.ServiceSchema{Schema: &sOT5E, Version: "2022-09-30"}

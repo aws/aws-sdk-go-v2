@@ -5,11 +5,12 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes a field from a cases template.
+// Deletes a field from a Cases template.
 //
 // After a field is deleted:
 //
@@ -73,6 +74,10 @@ type DeleteFieldInput struct {
 	// This member is required.
 	FieldId *string
 
+	// Specifies how to read fieldId . To identify the field by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -88,6 +93,9 @@ func (v *DeleteFieldInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.FieldId != nil {
 		s.WriteString(schemas.DeleteFieldRequest_fieldId, *v.FieldId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteFieldRequest_identifierType, string(v.IdentifierType))
 	}
 }
 

@@ -4,626 +4,599 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateRescoreExecutionPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "CreateRescoreExecutionPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rescore-execution-plans",
-	Code: 200})
-
-var DeleteRescoreExecutionPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DeleteRescoreExecutionPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/rescore-execution-plans/{Id}",
-	Code: 200})
-
-var DescribeRescoreExecutionPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DescribeRescoreExecutionPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rescore-execution-plans/{Id}",
-	Code: 200})
-
-var ListRescoreExecutionPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListRescoreExecutionPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rescore-execution-plans",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var Rescore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Rescore",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rescore-execution-plans/{RescoreExecutionPlanId}/rescore",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRescoreExecutionPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "UpdateRescoreExecutionPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/rescore-execution-plans/{Id}",
-	Code: 200})
-
-var _AWSKendraRerankingFrontendService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "AWSKendraRerankingFrontendService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSKendraRerankingFrontendService = smithy.NewServiceSchema(_AWSKendraRerankingFrontendService, "2022-10-19")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _BodyTokensList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "BodyTokensList",
-}, smithy.ShapeTypeList, 1)
-var _BodyTokensList_member *smithy.Schema
-
-var CapacityUnitsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "CapacityUnitsConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CapacityUnitsConfiguration_RescoreCapacityUnits *smithy.Schema
-
-var _ClientTokenName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ClientTokenName",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var Document = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Document",
-}, smithy.ShapeTypeStructure, 7)
-var Document_Id *smithy.Schema
-
-var Document_GroupId *smithy.Schema
-
-var Document_Title *smithy.Schema
-
-var Document_Body *smithy.Schema
-
-var Document_TokenizedTitle *smithy.Schema
-
-var Document_TokenizedBody *smithy.Schema
-
-var Document_OriginalScore *smithy.Schema
-
-var _DocumentBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DocumentBody",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DocumentId",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DocumentList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentList_member *smithy.Schema
-
-var _DocumentTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DocumentTitle",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _GroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "GroupId",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _MaxResultsIntegerForListRescoreExecutionPlansRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "MaxResultsIntegerForListRescoreExecutionPlansRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _RescoreCapacityUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreCapacityUnit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RescoreExecutionPlanArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RescoreExecutionPlanId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanId",
-}, smithy.ShapeTypeString, 0)
-
-var _RescoreExecutionPlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanName",
-}, smithy.ShapeTypeString, 0)
-
-var RescoreExecutionPlanStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanStatus",
-}, smithy.ShapeTypeEnum, 5)
-var RescoreExecutionPlanStatus_CREATING *smithy.Schema
-
-var RescoreExecutionPlanStatus_UPDATING *smithy.Schema
-
-var RescoreExecutionPlanStatus_ACTIVE *smithy.Schema
-
-var RescoreExecutionPlanStatus_DELETING *smithy.Schema
-
-var RescoreExecutionPlanStatus_FAILED *smithy.Schema
-
-var RescoreExecutionPlanSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanSummary",
-}, smithy.ShapeTypeStructure, 5)
-var RescoreExecutionPlanSummary_Name *smithy.Schema
-
-var RescoreExecutionPlanSummary_Id *smithy.Schema
-
-var RescoreExecutionPlanSummary_CreatedAt *smithy.Schema
-
-var RescoreExecutionPlanSummary_UpdatedAt *smithy.Schema
-
-var RescoreExecutionPlanSummary_Status *smithy.Schema
-
-var _RescoreExecutionPlanSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreExecutionPlanSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _RescoreExecutionPlanSummaryList_member *smithy.Schema
-
-var _RescoreId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreId",
-}, smithy.ShapeTypeString, 0)
-
-var RescoreResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreResultItem",
-}, smithy.ShapeTypeStructure, 2)
-var RescoreResultItem_DocumentId *smithy.Schema
-
-var RescoreResultItem_Score *smithy.Schema
-
-var _RescoreResultItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreResultItemList",
-}, smithy.ShapeTypeList, 1)
-var _RescoreResultItemList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceUnavailableException_Message *smithy.Schema
-
-var _SearchQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "SearchQuery",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TitleTokensList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TitleTokensList",
-}, smithy.ShapeTypeList, 1)
-var _TitleTokensList_member *smithy.Schema
-
-var _Tokens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "Tokens",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var CreateRescoreExecutionPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "CreateRescoreExecutionPlanRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRescoreExecutionPlanRequest_Name *smithy.Schema
-
-var CreateRescoreExecutionPlanRequest_Description *smithy.Schema
-
-var CreateRescoreExecutionPlanRequest_CapacityUnits *smithy.Schema
-
-var CreateRescoreExecutionPlanRequest_Tags *smithy.Schema
-
-var CreateRescoreExecutionPlanRequest_ClientToken *smithy.Schema
-
-var CreateRescoreExecutionPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "CreateRescoreExecutionPlanResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateRescoreExecutionPlanResponse_Id *smithy.Schema
-
-var CreateRescoreExecutionPlanResponse_Arn *smithy.Schema
-
-var DeleteRescoreExecutionPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DeleteRescoreExecutionPlanRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRescoreExecutionPlanRequest_Id *smithy.Schema
-
-var DescribeRescoreExecutionPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DescribeRescoreExecutionPlanRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRescoreExecutionPlanRequest_Id *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "DescribeRescoreExecutionPlanResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeRescoreExecutionPlanResponse_Id *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_Arn *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_Name *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_Description *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_CapacityUnits *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_CreatedAt *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_UpdatedAt *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_Status *smithy.Schema
-
-var DescribeRescoreExecutionPlanResponse_ErrorMessage *smithy.Schema
-
-var ListRescoreExecutionPlansRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListRescoreExecutionPlansRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRescoreExecutionPlansRequest_NextToken *smithy.Schema
-
-var ListRescoreExecutionPlansRequest_MaxResults *smithy.Schema
-
-var ListRescoreExecutionPlansResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListRescoreExecutionPlansResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRescoreExecutionPlansResponse_SummaryItems *smithy.Schema
-
-var ListRescoreExecutionPlansResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var RescoreRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreRequest",
-}, smithy.ShapeTypeStructure, 3)
-var RescoreRequest_RescoreExecutionPlanId *smithy.Schema
-
-var RescoreRequest_SearchQuery *smithy.Schema
-
-var RescoreRequest_Documents *smithy.Schema
-
-var RescoreResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "RescoreResult",
-}, smithy.ShapeTypeStructure, 2)
-var RescoreResult_RescoreId *smithy.Schema
-
-var RescoreResult_ResultItems *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRescoreExecutionPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendraranking",
-	Name:      "UpdateRescoreExecutionPlanRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRescoreExecutionPlanRequest_Id *smithy.Schema
-
-var UpdateRescoreExecutionPlanRequest_Name *smithy.Schema
-
-var UpdateRescoreExecutionPlanRequest_Description *smithy.Schema
-
-var UpdateRescoreExecutionPlanRequest_CapacityUnits *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	_BodyTokensList_member = _BodyTokensList.AddMember("member", _Tokens)
-
-	CapacityUnitsConfiguration_RescoreCapacityUnits = CapacityUnitsConfiguration.AddMember("RescoreCapacityUnits", _RescoreCapacityUnit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	_TitleTokensList_member = _TitleTokensList.AddMember("member", _Tokens)
-
-	Document_Id = Document.AddMember("Id", _DocumentId)
-
-	Document_GroupId = Document.AddMember("GroupId", _GroupId)
-
-	Document_Title = Document.AddMember("Title", _DocumentTitle)
-
-	Document_Body = Document.AddMember("Body", _DocumentBody)
-
-	Document_TokenizedTitle = Document.AddMember("TokenizedTitle", _TitleTokensList)
-
-	Document_TokenizedBody = Document.AddMember("TokenizedBody", _BodyTokensList)
-
-	Document_OriginalScore = Document.AddMember("OriginalScore", _Float)
-
-	_DocumentList_member = _DocumentList.AddMember("member", Document)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	RescoreExecutionPlanStatus_CREATING = RescoreExecutionPlanStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	RescoreExecutionPlanStatus_UPDATING = RescoreExecutionPlanStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	RescoreExecutionPlanStatus_ACTIVE = RescoreExecutionPlanStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RescoreExecutionPlanStatus_DELETING = RescoreExecutionPlanStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	RescoreExecutionPlanStatus_FAILED = RescoreExecutionPlanStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RescoreExecutionPlanSummary_Name = RescoreExecutionPlanSummary.AddMember("Name", _RescoreExecutionPlanName)
-
-	RescoreExecutionPlanSummary_Id = RescoreExecutionPlanSummary.AddMember("Id", _RescoreExecutionPlanId)
-
-	RescoreExecutionPlanSummary_CreatedAt = RescoreExecutionPlanSummary.AddMember("CreatedAt", _Timestamp)
-
-	RescoreExecutionPlanSummary_UpdatedAt = RescoreExecutionPlanSummary.AddMember("UpdatedAt", _Timestamp)
-
-	RescoreExecutionPlanSummary_Status = RescoreExecutionPlanSummary.AddMember("Status", RescoreExecutionPlanStatus)
-
-	_RescoreExecutionPlanSummaryList_member = _RescoreExecutionPlanSummaryList.AddMember("member", RescoreExecutionPlanSummary)
-
-	RescoreResultItem_DocumentId = RescoreResultItem.AddMember("DocumentId", _DocumentId)
-
-	RescoreResultItem_Score = RescoreResultItem.AddMember("Score", _Float)
-
-	_RescoreResultItemList_member = _RescoreResultItemList.AddMember("member", RescoreResultItem)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceUnavailableException_Message = ResourceUnavailableException.AddMember("Message", _ErrorMessage)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	CreateRescoreExecutionPlanRequest_Name = CreateRescoreExecutionPlanRequest.AddMember("Name", _RescoreExecutionPlanName)
-
-	CreateRescoreExecutionPlanRequest_Description = CreateRescoreExecutionPlanRequest.AddMember("Description", _Description)
-
-	CreateRescoreExecutionPlanRequest_CapacityUnits = CreateRescoreExecutionPlanRequest.AddMember("CapacityUnits", CapacityUnitsConfiguration)
-
-	CreateRescoreExecutionPlanRequest_Tags = CreateRescoreExecutionPlanRequest.AddMember("Tags", _TagList)
-
-	CreateRescoreExecutionPlanRequest_ClientToken = CreateRescoreExecutionPlanRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateRescoreExecutionPlanResponse_Id = CreateRescoreExecutionPlanResponse.AddMember("Id", _RescoreExecutionPlanId)
-
-	CreateRescoreExecutionPlanResponse_Arn = CreateRescoreExecutionPlanResponse.AddMember("Arn", _RescoreExecutionPlanArn)
-
-	DeleteRescoreExecutionPlanRequest_Id = DeleteRescoreExecutionPlanRequest.AddMember("Id", _RescoreExecutionPlanId, &smithytraits.HTTPLabel{})
-
-	DescribeRescoreExecutionPlanRequest_Id = DescribeRescoreExecutionPlanRequest.AddMember("Id", _RescoreExecutionPlanId, &smithytraits.HTTPLabel{})
-
-	DescribeRescoreExecutionPlanResponse_Id = DescribeRescoreExecutionPlanResponse.AddMember("Id", _RescoreExecutionPlanId)
-
-	DescribeRescoreExecutionPlanResponse_Arn = DescribeRescoreExecutionPlanResponse.AddMember("Arn", _RescoreExecutionPlanArn)
-
-	DescribeRescoreExecutionPlanResponse_Name = DescribeRescoreExecutionPlanResponse.AddMember("Name", _RescoreExecutionPlanName)
-
-	DescribeRescoreExecutionPlanResponse_Description = DescribeRescoreExecutionPlanResponse.AddMember("Description", _Description)
-
-	DescribeRescoreExecutionPlanResponse_CapacityUnits = DescribeRescoreExecutionPlanResponse.AddMember("CapacityUnits", CapacityUnitsConfiguration)
-
-	DescribeRescoreExecutionPlanResponse_CreatedAt = DescribeRescoreExecutionPlanResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeRescoreExecutionPlanResponse_UpdatedAt = DescribeRescoreExecutionPlanResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeRescoreExecutionPlanResponse_Status = DescribeRescoreExecutionPlanResponse.AddMember("Status", RescoreExecutionPlanStatus)
-
-	DescribeRescoreExecutionPlanResponse_ErrorMessage = DescribeRescoreExecutionPlanResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	ListRescoreExecutionPlansRequest_NextToken = ListRescoreExecutionPlansRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRescoreExecutionPlansRequest_MaxResults = ListRescoreExecutionPlansRequest.AddMember("MaxResults", _MaxResultsIntegerForListRescoreExecutionPlansRequest, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRescoreExecutionPlansResponse_SummaryItems = ListRescoreExecutionPlansResponse.AddMember("SummaryItems", _RescoreExecutionPlanSummaryList)
-
-	ListRescoreExecutionPlansResponse_NextToken = ListRescoreExecutionPlansResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	RescoreRequest_RescoreExecutionPlanId = RescoreRequest.AddMember("RescoreExecutionPlanId", _RescoreExecutionPlanId, &smithytraits.HTTPLabel{})
-
-	RescoreRequest_SearchQuery = RescoreRequest.AddMember("SearchQuery", _SearchQuery)
-
-	RescoreRequest_Documents = RescoreRequest.AddMember("Documents", _DocumentList)
-
-	RescoreResult_RescoreId = RescoreResult.AddMember("RescoreId", _RescoreId)
-
-	RescoreResult_ResultItems = RescoreResult.AddMember("ResultItems", _RescoreResultItemList)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateRescoreExecutionPlanRequest_Id = UpdateRescoreExecutionPlanRequest.AddMember("Id", _RescoreExecutionPlanId, &smithytraits.HTTPLabel{})
-
-	UpdateRescoreExecutionPlanRequest_Name = UpdateRescoreExecutionPlanRequest.AddMember("Name", _RescoreExecutionPlanName)
-
-	UpdateRescoreExecutionPlanRequest_Description = UpdateRescoreExecutionPlanRequest.AddMember("Description", _Description)
-
-	UpdateRescoreExecutionPlanRequest_CapacityUnits = UpdateRescoreExecutionPlanRequest.AddMember("CapacityUnits", CapacityUnitsConfiguration)
-
+const ns = "com.amazonaws.kendraranking"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVbNo,
+	eNghO,
+	epsO4,
+	eepqX,
+	eM9Sf,
+	ewgn7,
+	eTF9d,
+	edZFM,
+	eEU4b,
+	eEQhJ,
+	erhKV, exSnA,
+	e5dau,
+	ehKQP, elzVO,
+	eLGfu, eaYWs,
+	elBAc,
+	erXRE, eNc7w,
+	eaKgY,
+	eM8sR, el8BG, ePiaR, eEY4D, ejsZR, eJCEL, eWVIa, ecZXQ,
+	eH3Mv,
+	e1u4e,
+	eWrvw, e2gfn,
+	eAxdF,
+	euPT3,
+	eCA4B,
+	etYoz,
+	ew1MU, evx6u,
+	eZLkt,
+	eEW8R,
+	exDLa,
+	eExa0,
+	eH5hf,
+	ej9er,
+	ewWJD, eF15R, e6Fqv, e3VuK, eBYoi, eIqGv,
+	e8xzl, eRVdF, eZ8wP, eCzSv, eDMkg, ectgP,
+	eclqF, eR3zt,
+	eYTsP,
+	eDZ3j, ezxrP, eP8Qi,
+	eGsNd, eWDTC,
+	evunP, eYgrR,
+	eZr70, ei6KE,
+	ecEBB,
+	e0a0b, eCqnO,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8,
+	enIVj,
+	eUtEw, egjTx,
+	eD0V3,
+	eOfYK, ed9Ix,
+	ewI9H, el7dz, exJL1, eWtbz, eXkYn, ev3yq,
+	epgJE, eeaRr, ejTTM,
+	eSwlp, efHpj,
+	eJdnQ, eVbRM,
+	eHEdE, erMAq, eqTBS, eD1eS, emj2f, ed7eI, eqF2M, eyQov, epaa1, eqN4D,
+	eckjv, eLDXl, ektUx,
+	eVMaU, efNu2, eBL4o,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eP3RS, eLW3U, eqg1y, eSLek,
+	eStAE, e8AF7, et5du,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	e4Rlk, ehwe5, e6gTL, erpsK, eFOVg smithy.SchemaExtensions
+
+var iVbNo = n("CreateRescoreExecutionPlan")
+var iNghO = n("DeleteRescoreExecutionPlan")
+var ipsO4 = n("DescribeRescoreExecutionPlan")
+var iepqX = n("ListRescoreExecutionPlans")
+var iM9Sf = n("ListTagsForResource")
+var iwgn7 = n("Rescore")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iEU4b = n("UpdateRescoreExecutionPlan")
+var iEQhJ = n("AWSKendraRerankingFrontendService")
+var irhKV = n("AccessDeniedException")
+var i5dau = n("AmazonResourceName")
+var ihKQP = n("BodyTokensList")
+var iLGfu = n("CapacityUnitsConfiguration")
+var ilBAc = n("ClientTokenName")
+var irXRE = n("ConflictException")
+var iaKgY = n("Description")
+var iM8sR = n("Document")
+var iH3Mv = n("DocumentBody")
+var i1u4e = n("DocumentId")
+var iWrvw = n("DocumentList")
+var iAxdF = n("DocumentTitle")
+var iuPT3 = n("ErrorMessage")
+var iCA4B = n("Float")
+var itYoz = n("GroupId")
+var iw1MU = n("InternalServerException")
+var iZLkt = n("MaxResultsIntegerForListRescoreExecutionPlansRequest")
+var iEW8R = n("NextToken")
+var ixDLa = n("RescoreCapacityUnit")
+var iExa0 = n("RescoreExecutionPlanArn")
+var iH5hf = n("RescoreExecutionPlanId")
+var ij9er = n("RescoreExecutionPlanName")
+var iwWJD = n("RescoreExecutionPlanStatus")
+var i8xzl = n("RescoreExecutionPlanSummary")
+var iclqF = n("RescoreExecutionPlanSummaryList")
+var iYTsP = n("RescoreId")
+var iDZ3j = n("RescoreResultItem")
+var iGsNd = n("RescoreResultItemList")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var icEBB = n("SearchQuery")
+var i0a0b = n("ServiceQuotaExceededException")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iUtEw = n("TitleTokensList")
+var iD0V3 = n("Tokens")
+var iOfYK = n("ValidationException")
+var iwI9H = n("CreateRescoreExecutionPlanRequest")
+var ipgJE = n("CreateRescoreExecutionPlanResponse")
+var iSwlp = n("DeleteRescoreExecutionPlanRequest")
+var iJdnQ = n("DescribeRescoreExecutionPlanRequest")
+var iHEdE = n("DescribeRescoreExecutionPlanResponse")
+var ickjv = n("ListRescoreExecutionPlansRequest")
+var iVMaU = n("ListRescoreExecutionPlansResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iP3RS = n("RescoreRequest")
+var iStAE = n("RescoreResult")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i4Rlk = n("UpdateRescoreExecutionPlanRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rescore-execution-plans",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/rescore-execution-plans/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rescore-execution-plans/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rescore-execution-plans",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rescore-execution-plans/{RescoreExecutionPlanId}/rescore",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/rescore-execution-plans/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mhKQP = l(&slzVO)
+var mLGfu = l(&saYWs)
+var mrXRE = l(&sNc7w)
+var mM8sR = l(&sl8BG, &sPiaR, &sEY4D, &sjsZR, &sJCEL, &sWVIa, &scZXQ)
+var mWrvw = l(&s2gfn)
+var mw1MU = l(&svx6u)
+var mwWJD = l(&sF15R, &s6Fqv, &s3VuK, &sBYoi, &sIqGv)
+var m8xzl = l(&sRVdF, &sZ8wP, &sCzSv, &sDMkg, &sctgP)
+var mclqF = l(&sR3zt)
+var mDZ3j = l(&szxrP, &sP8Qi)
+var mGsNd = l(&sWDTC)
+var mvunP = l(&sYgrR)
+var mZr70 = l(&si6KE)
+var m0a0b = l(&sCqnO)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mUtEw = l(&sgjTx)
+var mOfYK = l(&sd9Ix)
+var mwI9H = l(&sl7dz, &sxJL1, &sWtbz, &sXkYn, &sv3yq)
+var mpgJE = l(&seaRr, &sjTTM)
+var mSwlp = l(&sfHpj)
+var mJdnQ = l(&sVbRM)
+var mHEdE = lh(&hHEdE, &srMAq, &sqTBS, &sD1eS, &smj2f, &sd7eI, &sqF2M, &syQov, &spaa1, &sqN4D)
+var mckjv = l(&sLDXl, &sktUx)
+var mVMaU = l(&sfNu2, &sBL4o)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mP3RS = l(&sLW3U, &sqg1y, &sSLek)
+var mStAE = l(&s8AF7, &st5du)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m4Rlk = l(&shwe5, &s6gTL, &srpsK, &sFOVg)
+
+var hHEdE = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	4, 0, 0, 5, 0, 6, 0, 3, 0, 0, 0, 7, 0, 0, 9, 0, 2, 8, 0, 0, 0, 0, 0, 1,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+
+var sVbNo = s(&iVbNo, nil, &t1, kO, &eVbNo)
+var sNghO = s(&iNghO, nil, &t2, kO, &eNghO)
+var spsO4 = s(&ipsO4, nil, &t3, kO, &epsO4)
+var sepqX = s(&iepqX, nil, &t4, kO, &eepqX)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var swgn7 = s(&iwgn7, nil, &t5, kO, &ewgn7)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sEU4b = s(&iEU4b, nil, &t6, kO, &eEU4b)
+var sEQhJ = s(&iEQhJ, nil, nil, kV, &eEQhJ)
+var srhKV = s(&irhKV, &mrhKV, &t7, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var shKQP = s(&ihKQP, &mhKQP, nil, kL, &ehKQP)
+var slzVO = f("member", &iD0V3, nil, nil, ks, &elzVO)
+var sLGfu = s(&iLGfu, &mLGfu, nil, kT, &eLGfu)
+var saYWs = f("RescoreCapacityUnits", &ixDLa, nil, nil, ki, &eaYWs)
+var slBAc = s(&ilBAc, nil, nil, ks, &elBAc)
+var srXRE = s(&irXRE, &mrXRE, &t8, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sM8sR = s(&iM8sR, &mM8sR, nil, kT, &eM8sR)
+var sl8BG = f("Id", &i1u4e, nil, nil, ks, &el8BG)
+var sPiaR = f("GroupId", &itYoz, nil, nil, ks, &ePiaR)
+var sEY4D = f("Title", &iAxdF, nil, nil, ks, &eEY4D)
+var sjsZR = f("Body", &iH3Mv, nil, nil, ks, &ejsZR)
+var sJCEL = f("TokenizedTitle", &iUtEw, &mUtEw, nil, kL, &eJCEL)
+var sWVIa = f("TokenizedBody", &ihKQP, &mhKQP, nil, kL, &eWVIa)
+var scZXQ = f("OriginalScore", &iCA4B, nil, nil, kf, &ecZXQ)
+var sH3Mv = s(&iH3Mv, nil, nil, ks, &eH3Mv)
+var s1u4e = s(&i1u4e, nil, nil, ks, &e1u4e)
+var sWrvw = s(&iWrvw, &mWrvw, nil, kL, &eWrvw)
+var s2gfn = f("member", &iM8sR, &mM8sR, nil, kT, &e2gfn)
+var sAxdF = s(&iAxdF, nil, nil, ks, &eAxdF)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var stYoz = s(&itYoz, nil, nil, ks, &etYoz)
+var sw1MU = s(&iw1MU, &mw1MU, &t9, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sZLkt = s(&iZLkt, nil, nil, ki, &eZLkt)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sxDLa = s(&ixDLa, nil, nil, ki, &exDLa)
+var sExa0 = s(&iExa0, nil, nil, ks, &eExa0)
+var sH5hf = s(&iH5hf, nil, nil, ks, &eH5hf)
+var sj9er = s(&ij9er, nil, nil, ks, &ej9er)
+var swWJD = s(&iwWJD, &mwWJD, nil, ke, &ewWJD)
+var sF15R = f("CREATING", &pUnit, nil, nil, kT, &eF15R)
+var s6Fqv = f("UPDATING", &pUnit, nil, nil, kT, &e6Fqv)
+var s3VuK = f("ACTIVE", &pUnit, nil, nil, kT, &e3VuK)
+var sBYoi = f("DELETING", &pUnit, nil, nil, kT, &eBYoi)
+var sIqGv = f("FAILED", &pUnit, nil, nil, kT, &eIqGv)
+var s8xzl = s(&i8xzl, &m8xzl, nil, kT, &e8xzl)
+var sRVdF = f("Name", &ij9er, nil, nil, ks, &eRVdF)
+var sZ8wP = f("Id", &iH5hf, nil, nil, ks, &eZ8wP)
+var sCzSv = f("CreatedAt", &inIVj, nil, nil, kt, &eCzSv)
+var sDMkg = f("UpdatedAt", &inIVj, nil, nil, kt, &eDMkg)
+var sctgP = f("Status", &iwWJD, &mwWJD, nil, ke, &ectgP)
+var sclqF = s(&iclqF, &mclqF, nil, kL, &eclqF)
+var sR3zt = f("member", &i8xzl, &m8xzl, nil, kT, &eR3zt)
+var sYTsP = s(&iYTsP, nil, nil, ks, &eYTsP)
+var sDZ3j = s(&iDZ3j, &mDZ3j, nil, kT, &eDZ3j)
+var szxrP = f("DocumentId", &i1u4e, nil, nil, ks, &ezxrP)
+var sP8Qi = f("Score", &iCA4B, nil, nil, kf, &eP8Qi)
+var sGsNd = s(&iGsNd, &mGsNd, nil, kL, &eGsNd)
+var sWDTC = f("member", &iDZ3j, &mDZ3j, nil, kT, &eWDTC)
+var svunP = s(&ivunP, &mvunP, &t10, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sZr70 = s(&iZr70, &mZr70, &t10, kT, &eZr70)
+var si6KE = f("Message", &iuPT3, nil, nil, ks, &ei6KE)
+var scEBB = s(&icEBB, nil, nil, ks, &ecEBB)
+var s0a0b = s(&i0a0b, &m0a0b, &t11, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t12, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sUtEw = s(&iUtEw, &mUtEw, nil, kL, &eUtEw)
+var sgjTx = f("member", &iD0V3, nil, nil, ks, &egjTx)
+var sD0V3 = s(&iD0V3, nil, nil, ks, &eD0V3)
+var sOfYK = s(&iOfYK, &mOfYK, &t13, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var swI9H = s(&iwI9H, &mwI9H, nil, kT, &ewI9H)
+var sl7dz = f("Name", &ij9er, nil, nil, ks, &el7dz)
+var sxJL1 = f("Description", &iaKgY, nil, nil, ks, &exJL1)
+var sWtbz = f("CapacityUnits", &iLGfu, &mLGfu, nil, kT, &eWtbz)
+var sXkYn = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXkYn)
+var sv3yq = f("ClientToken", &ilBAc, nil, nil, ks, &ev3yq)
+var spgJE = s(&ipgJE, &mpgJE, nil, kT, &epgJE)
+var seaRr = f("Id", &iH5hf, nil, nil, ks, &eeaRr)
+var sjTTM = f("Arn", &iExa0, nil, nil, ks, &ejTTM)
+var sSwlp = s(&iSwlp, &mSwlp, nil, kT, &eSwlp)
+var sfHpj = f("Id", &iH5hf, nil, &t14, ks, &efHpj)
+var sJdnQ = s(&iJdnQ, &mJdnQ, nil, kT, &eJdnQ)
+var sVbRM = f("Id", &iH5hf, nil, &t14, ks, &eVbRM)
+var sHEdE = s(&iHEdE, &mHEdE, nil, kT, &eHEdE)
+var srMAq = f("Id", &iH5hf, nil, nil, ks, &erMAq)
+var sqTBS = f("Arn", &iExa0, nil, nil, ks, &eqTBS)
+var sD1eS = f("Name", &ij9er, nil, nil, ks, &eD1eS)
+var smj2f = f("Description", &iaKgY, nil, nil, ks, &emj2f)
+var sd7eI = f("CapacityUnits", &iLGfu, &mLGfu, nil, kT, &ed7eI)
+var sqF2M = f("CreatedAt", &inIVj, nil, nil, kt, &eqF2M)
+var syQov = f("UpdatedAt", &inIVj, nil, nil, kt, &eyQov)
+var spaa1 = f("Status", &iwWJD, &mwWJD, nil, ke, &epaa1)
+var sqN4D = f("ErrorMessage", &iuPT3, nil, nil, ks, &eqN4D)
+var sckjv = s(&ickjv, &mckjv, nil, kT, &eckjv)
+var sLDXl = f("NextToken", &iEW8R, nil, &t15, ks, &eLDXl)
+var sktUx = f("MaxResults", &iZLkt, nil, &t16, ki, &ektUx)
+var sVMaU = s(&iVMaU, &mVMaU, nil, kT, &eVMaU)
+var sfNu2 = f("SummaryItems", &iclqF, &mclqF, nil, kL, &efNu2)
+var sBL4o = f("NextToken", &iEW8R, nil, nil, ks, &eBL4o)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sP3RS = s(&iP3RS, &mP3RS, nil, kT, &eP3RS)
+var sLW3U = f("RescoreExecutionPlanId", &iH5hf, nil, &t14, ks, &eLW3U)
+var sqg1y = f("SearchQuery", &icEBB, nil, nil, ks, &eqg1y)
+var sSLek = f("Documents", &iWrvw, &mWrvw, nil, kL, &eSLek)
+var sStAE = s(&iStAE, &mStAE, nil, kT, &eStAE)
+var s8AF7 = f("RescoreId", &iYTsP, nil, nil, ks, &e8AF7)
+var st5du = f("ResultItems", &iGsNd, &mGsNd, nil, kL, &et5du)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s4Rlk = s(&i4Rlk, &m4Rlk, nil, kT, &e4Rlk)
+var shwe5 = f("Id", &iH5hf, nil, &t14, ks, &ehwe5)
+var s6gTL = f("Name", &ij9er, nil, nil, ks, &e6gTL)
+var srpsK = f("Description", &iaKgY, nil, nil, ks, &erpsK)
+var sFOVg = f("CapacityUnits", &iLGfu, &mLGfu, nil, kT, &eFOVg)
+
+var CreateRescoreExecutionPlan = &sVbNo
+
+var DeleteRescoreExecutionPlan = &sNghO
+
+var DescribeRescoreExecutionPlan = &spsO4
+
+var ListRescoreExecutionPlans = &sepqX
+
+var ListTagsForResource = &sM9Sf
+
+var Rescore = &swgn7
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateRescoreExecutionPlan = &sEU4b
+
+var _AWSKendraRerankingFrontendService = &sEQhJ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AmazonResourceName = &s5dau
+
+var _BodyTokensList = &shKQP
+var _BodyTokensList_member = &slzVO
+
+var CapacityUnitsConfiguration = &sLGfu
+var CapacityUnitsConfiguration_RescoreCapacityUnits = &saYWs
+
+var _ClientTokenName = &slBAc
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _Description = &saKgY
+
+var Document = &sM8sR
+var Document_Id = &sl8BG
+var Document_GroupId = &sPiaR
+var Document_Title = &sEY4D
+var Document_Body = &sjsZR
+var Document_TokenizedTitle = &sJCEL
+var Document_TokenizedBody = &sWVIa
+var Document_OriginalScore = &scZXQ
+
+var _DocumentBody = &sH3Mv
+
+var _DocumentId = &s1u4e
+
+var _DocumentList = &sWrvw
+var _DocumentList_member = &s2gfn
+
+var _DocumentTitle = &sAxdF
+
+var _ErrorMessage = &suPT3
+
+var _Float = &sCA4B
+
+var _GroupId = &stYoz
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _MaxResultsIntegerForListRescoreExecutionPlansRequest = &sZLkt
+
+var _NextToken = &sEW8R
+
+var _RescoreCapacityUnit = &sxDLa
+
+var _RescoreExecutionPlanArn = &sExa0
+
+var _RescoreExecutionPlanId = &sH5hf
+
+var _RescoreExecutionPlanName = &sj9er
+
+var RescoreExecutionPlanStatus = &swWJD
+var RescoreExecutionPlanStatus_CREATING = &sF15R
+var RescoreExecutionPlanStatus_UPDATING = &s6Fqv
+var RescoreExecutionPlanStatus_ACTIVE = &s3VuK
+var RescoreExecutionPlanStatus_DELETING = &sBYoi
+var RescoreExecutionPlanStatus_FAILED = &sIqGv
+
+var RescoreExecutionPlanSummary = &s8xzl
+var RescoreExecutionPlanSummary_Name = &sRVdF
+var RescoreExecutionPlanSummary_Id = &sZ8wP
+var RescoreExecutionPlanSummary_CreatedAt = &sCzSv
+var RescoreExecutionPlanSummary_UpdatedAt = &sDMkg
+var RescoreExecutionPlanSummary_Status = &sctgP
+
+var _RescoreExecutionPlanSummaryList = &sclqF
+var _RescoreExecutionPlanSummaryList_member = &sR3zt
+
+var _RescoreId = &sYTsP
+
+var RescoreResultItem = &sDZ3j
+var RescoreResultItem_DocumentId = &szxrP
+var RescoreResultItem_Score = &sP8Qi
+
+var _RescoreResultItemList = &sGsNd
+var _RescoreResultItemList_member = &sWDTC
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_Message = &si6KE
+
+var _SearchQuery = &scEBB
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _TitleTokensList = &sUtEw
+var _TitleTokensList_member = &sgjTx
+
+var _Tokens = &sD0V3
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateRescoreExecutionPlanRequest = &swI9H
+var CreateRescoreExecutionPlanRequest_Name = &sl7dz
+var CreateRescoreExecutionPlanRequest_Description = &sxJL1
+var CreateRescoreExecutionPlanRequest_CapacityUnits = &sWtbz
+var CreateRescoreExecutionPlanRequest_Tags = &sXkYn
+var CreateRescoreExecutionPlanRequest_ClientToken = &sv3yq
+
+var CreateRescoreExecutionPlanResponse = &spgJE
+var CreateRescoreExecutionPlanResponse_Id = &seaRr
+var CreateRescoreExecutionPlanResponse_Arn = &sjTTM
+
+var DeleteRescoreExecutionPlanRequest = &sSwlp
+var DeleteRescoreExecutionPlanRequest_Id = &sfHpj
+
+var DescribeRescoreExecutionPlanRequest = &sJdnQ
+var DescribeRescoreExecutionPlanRequest_Id = &sVbRM
+
+var DescribeRescoreExecutionPlanResponse = &sHEdE
+var DescribeRescoreExecutionPlanResponse_Id = &srMAq
+var DescribeRescoreExecutionPlanResponse_Arn = &sqTBS
+var DescribeRescoreExecutionPlanResponse_Name = &sD1eS
+var DescribeRescoreExecutionPlanResponse_Description = &smj2f
+var DescribeRescoreExecutionPlanResponse_CapacityUnits = &sd7eI
+var DescribeRescoreExecutionPlanResponse_CreatedAt = &sqF2M
+var DescribeRescoreExecutionPlanResponse_UpdatedAt = &syQov
+var DescribeRescoreExecutionPlanResponse_Status = &spaa1
+var DescribeRescoreExecutionPlanResponse_ErrorMessage = &sqN4D
+
+var ListRescoreExecutionPlansRequest = &sckjv
+var ListRescoreExecutionPlansRequest_NextToken = &sLDXl
+var ListRescoreExecutionPlansRequest_MaxResults = &sktUx
+
+var ListRescoreExecutionPlansResponse = &sVMaU
+var ListRescoreExecutionPlansResponse_SummaryItems = &sfNu2
+var ListRescoreExecutionPlansResponse_NextToken = &sBL4o
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RescoreRequest = &sP3RS
+var RescoreRequest_RescoreExecutionPlanId = &sLW3U
+var RescoreRequest_SearchQuery = &sqg1y
+var RescoreRequest_Documents = &sSLek
+
+var RescoreResult = &sStAE
+var RescoreResult_RescoreId = &s8AF7
+var RescoreResult_ResultItems = &st5du
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateRescoreExecutionPlanRequest = &s4Rlk
+var UpdateRescoreExecutionPlanRequest_Id = &shwe5
+var UpdateRescoreExecutionPlanRequest_Name = &s6gTL
+var UpdateRescoreExecutionPlanRequest_Description = &srpsK
+var UpdateRescoreExecutionPlanRequest_CapacityUnits = &sFOVg
+
+var AWSKendraRerankingFrontendService = &smithy.ServiceSchema{Schema: &sEQhJ, Version: "2022-10-19"}

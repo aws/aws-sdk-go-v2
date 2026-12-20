@@ -36,10 +36,18 @@ type IsMemberInGroupsInput struct {
 
 	// A list of identifiers for groups in the identity store.
 	//
+	// You can specify each group by ID or by Amazon Resource Name (ARN). For example,
+	// group ID a1b2c3d4-5678-90ab-cdef-EXAMPLE22222 or group ARN
+	// arn:aws:identitystore:::group/a1b2c3d4-5678-90ab-cdef-EXAMPLE22222 .
+	//
 	// This member is required.
 	GroupIds []string
 
 	// The globally unique identifier for the identity store.
+	//
+	// You can specify the identity store by ID or by Amazon Resource Name (ARN). For
+	// example, identity store ID d-1234567890 or identity store ARN
+	// arn:aws:identitystore::111122223333:identitystore/d-1234567890 .
 	//
 	// This member is required.
 	IdentityStoreId *string
@@ -59,25 +67,15 @@ func (v *IsMemberInGroupsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IsMemberInGroupsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupIds(s, schemas.IsMemberInGroupsRequest_GroupIds, v.GroupIds)
+	if v.GroupIds != nil {
+		serializeGroupIds(s, schemas.IsMemberInGroupsRequest_GroupIds, v.GroupIds)
+	}
 	if v.IdentityStoreId != nil {
 		s.WriteString(schemas.IsMemberInGroupsRequest_IdentityStoreId, *v.IdentityStoreId)
 	}
-	serializeMemberId(s, schemas.IsMemberInGroupsRequest_MemberId, v.MemberId)
-}
-func (v *IsMemberInGroupsInput) Deserialize(d smithy.ShapeDeserializer) error {
-	return smithy.ReadStruct(d, schemas.IsMemberInGroupsRequest, func(s *smithy.Schema) error {
-		switch s {
-		case schemas.IsMemberInGroupsRequest_GroupIds:
-			return deserializeGroupIds(d, schemas.IsMemberInGroupsRequest_GroupIds, &v.GroupIds)
-		case schemas.IsMemberInGroupsRequest_IdentityStoreId:
-			v.IdentityStoreId = new(string)
-			return d.ReadString(schemas.IsMemberInGroupsRequest_IdentityStoreId, v.IdentityStoreId)
-		case schemas.IsMemberInGroupsRequest_MemberId:
-			return deserializeMemberId(d, schemas.IsMemberInGroupsRequest_MemberId, &v.MemberId)
-		}
-		return nil
-	})
+	if v.MemberId != nil {
+		serializeMemberId(s, schemas.IsMemberInGroupsRequest_MemberId, v.MemberId)
+	}
 }
 
 type IsMemberInGroupsOutput struct {
@@ -100,7 +98,9 @@ func (v *IsMemberInGroupsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IsMemberInGroupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupMembershipExistenceResults(s, schemas.IsMemberInGroupsResponse_Results, v.Results)
+	if v.Results != nil {
+		serializeGroupMembershipExistenceResults(s, schemas.IsMemberInGroupsResponse_Results, v.Results)
+	}
 }
 func (v *IsMemberInGroupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IsMemberInGroupsResponse, func(s *smithy.Schema) error {

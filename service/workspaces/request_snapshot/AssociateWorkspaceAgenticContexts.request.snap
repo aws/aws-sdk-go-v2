@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/AssociateWorkspaceAgenticContexts
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿qAgenticContextIdsŸj__Member__j__Member__ÿkWorkspaceIdo__WorkspaceId__ÿ

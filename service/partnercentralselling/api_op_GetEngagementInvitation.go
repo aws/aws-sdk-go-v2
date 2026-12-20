@@ -30,6 +30,7 @@ func (c *Client) GetEngagementInvitation(ctx context.Context, params *GetEngagem
 	return out, nil
 }
 
+// Contains the request parameters for the GetEngagementInvitation operation.
 type GetEngagementInvitationInput struct {
 
 	// Specifies the catalog associated with the request. The field accepts values
@@ -62,6 +63,7 @@ func (v *GetEngagementInvitationInput) SerializeMembers(s smithy.ShapeSerializer
 	}
 }
 
+// Contains the response that the GetEngagementInvitation action returns.
 type GetEngagementInvitationOutput struct {
 
 	// Indicates the catalog from which the engagement invitation details are
@@ -174,7 +176,9 @@ func (v *GetEngagementInvitationOutput) SerializeMembers(s smithy.ShapeSerialize
 		v.EnrichmentContext.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEngagementMemberSummaries(s, schemas.GetEngagementInvitationResponse_ExistingMembers, v.ExistingMembers)
+	if v.ExistingMembers != nil {
+		serializeEngagementMemberSummaries(s, schemas.GetEngagementInvitationResponse_ExistingMembers, v.ExistingMembers)
+	}
 	if v.ExpirationDate != nil {
 		s.WriteTime(schemas.GetEngagementInvitationResponse_ExpirationDate, *v.ExpirationDate)
 	}
@@ -187,11 +191,15 @@ func (v *GetEngagementInvitationOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.InvitationMessage != nil {
 		s.WriteString(schemas.GetEngagementInvitationResponse_InvitationMessage, *v.InvitationMessage)
 	}
-	serializePayload(s, schemas.GetEngagementInvitationResponse_Payload, v.Payload)
+	if v.Payload != nil {
+		serializePayload(s, schemas.GetEngagementInvitationResponse_Payload, v.Payload)
+	}
 	if v.PayloadType != "" {
 		s.WriteString(schemas.GetEngagementInvitationResponse_PayloadType, string(v.PayloadType))
 	}
-	serializeReceiver(s, schemas.GetEngagementInvitationResponse_Receiver, v.Receiver)
+	if v.Receiver != nil {
+		serializeReceiver(s, schemas.GetEngagementInvitationResponse_Receiver, v.Receiver)
+	}
 	if v.RejectionReason != nil {
 		s.WriteString(schemas.GetEngagementInvitationResponse_RejectionReason, *v.RejectionReason)
 	}

@@ -50,6 +50,14 @@ type BatchCheckLayerAvailabilityInput struct {
 	// registry, the default public registry is assumed.
 	RegistryId *string
 
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
+
 	noSmithyDocumentSerde
 }
 
@@ -60,12 +68,17 @@ func (v *BatchCheckLayerAvailabilityInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchCheckLayerAvailabilityInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBatchedOperationLayerDigestList(s, schemas.BatchCheckLayerAvailabilityRequest_layerDigests, v.LayerDigests)
+	if v.LayerDigests != nil {
+		serializeBatchedOperationLayerDigestList(s, schemas.BatchCheckLayerAvailabilityRequest_layerDigests, v.LayerDigests)
+	}
 	if v.RegistryId != nil {
 		s.WriteString(schemas.BatchCheckLayerAvailabilityRequest_registryId, *v.RegistryId)
 	}
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.BatchCheckLayerAvailabilityRequest_repositoryName, *v.RepositoryName)
+	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.BatchCheckLayerAvailabilityRequest_repositoryType, string(v.RepositoryType))
 	}
 }
 
@@ -91,8 +104,12 @@ func (v *BatchCheckLayerAvailabilityOutput) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *BatchCheckLayerAvailabilityOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLayerFailureList(s, schemas.BatchCheckLayerAvailabilityResponse_failures, v.Failures)
-	serializeLayerList(s, schemas.BatchCheckLayerAvailabilityResponse_layers, v.Layers)
+	if v.Failures != nil {
+		serializeLayerFailureList(s, schemas.BatchCheckLayerAvailabilityResponse_failures, v.Failures)
+	}
+	if v.Layers != nil {
+		serializeLayerList(s, schemas.BatchCheckLayerAvailabilityResponse_layers, v.Layers)
+	}
 }
 func (v *BatchCheckLayerAvailabilityOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BatchCheckLayerAvailabilityResponse, func(s *smithy.Schema) error {

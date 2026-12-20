@@ -11,22 +11,31 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// If you provide a value for PerformedBy.UserArn you must also have [connect:DescribeUser] permission
-// on the User ARN resource that you provide
+// If you provide a value for PerformedBy.UserArn , you must also have the [connect:DescribeUser]
+// permission on the user ARN that you provide.
 //
 // Creates a case in the specified Cases domain. Case system and custom fields are
 // taken as an array id/value pairs with a declared data types.
 //
+// You can also set the title, status, and customer profile of the case through
+// the top-level title , status , and customerId parameters. Don't set the same
+// value both at the top level and in fields .
+//
 // When creating a case from a template that has tag propagation configurations,
 // the specified tags are automatically applied to the case.
 //
-// The following fields are required when creating a case:
+// The following field is always required when creating a case:
 //
-//   - customer_id - You must provide the full customer profile ARN in this format:
-//     arn:aws:profile:your_AWS_Region:your_AWS_account
-//     ID:domains/your_profiles_domain_name/profiles/profile_ID
+//   - title - Provide it in fields or through the top-level title parameter.
 //
-//   - title
+// The following field may be required depending on the template configuration:
+//
+//   - customer_id - Required only if the template's requiredFields list includes
+//     customer_id . When required, provide the full customer profile ARN in this
+//     format:
+//     arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID
+//     . When not required, the field is optional and can be omitted, added, changed,
+//     or removed after case creation.
 //
 // [connect:DescribeUser]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html
 func (c *Client) CreateCase(ctx context.Context, params *CreateCaseInput, optFns ...func(*Options)) (*CreateCaseOutput, error) {
@@ -51,17 +60,6 @@ type CreateCaseInput struct {
 	// This member is required.
 	DomainId *string
 
-	// An array of objects with field ID (matching ListFields/DescribeField) and value
-	// union data.
-	//
-	// This member is required.
-	Fields []types.FieldValue
-
-	// A unique identifier of a template.
-	//
-	// This member is required.
-	TemplateId *string
-
 	// A unique, case-sensitive identifier that you provide to ensure the idempotency
 	// of the request. If not provided, the Amazon Web Services SDK populates this
 	// field. For more information about idempotency, see [Making retries safe with idempotent APIs].
@@ -69,12 +67,36 @@ type CreateCaseInput struct {
 	// [Making retries safe with idempotent APIs]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
 	ClientToken *string
 
+	// The ARN of the customer profile to associate with the case. You can set it here
+	// or as the customer_id field in fields , but not both.
+	CustomerId *string
+
+	// An array of objects with field ID (matching ListFields/DescribeField) and value
+	// union data. You can identify a field by its name instead of its ID. You can omit
+	// this list when the top-level title , status , and customerId parameters provide
+	// all the values that you set.
+	Fields []types.FieldValue
+
 	// Represents the entity that performed the action.
 	PerformedBy types.UserUnion
 
-	// A map of of key-value pairs that represent tags on a resource. Tags are used to
+	// The status of the case. You can set the status here or as the status field in
+	// fields , but not both.
+	Status *string
+
+	// A map of key-value pairs that represent tags on a resource. Tags are used to
 	// organize, track, or control access for this resource.
 	Tags map[string]string
+
+	// A unique identifier of a template. Provide templateId or templateName , not both.
+	TemplateId *string
+
+	// The name of the template. You can provide templateName instead of templateId .
+	TemplateName *string
+
+	// The title of the case. You can set the title here or as the title field in
+	// fields , but not both.
+	Title *string
 
 	noSmithyDocumentSerde
 }
@@ -89,14 +111,32 @@ func (v *CreateCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateCaseRequest_clientToken, *v.ClientToken)
 	}
+	if v.CustomerId != nil {
+		s.WriteString(schemas.CreateCaseRequest_customerId, *v.CustomerId)
+	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.CreateCaseRequest_domainId, *v.DomainId)
 	}
-	serializeFieldValueList(s, schemas.CreateCaseRequest_fields, v.Fields)
-	serializeUserUnion(s, schemas.CreateCaseRequest_performedBy, v.PerformedBy)
-	serializeMutableTags(s, schemas.CreateCaseRequest_tags, v.Tags)
+	if v.Fields != nil {
+		serializeFieldValueList(s, schemas.CreateCaseRequest_fields, v.Fields)
+	}
+	if v.PerformedBy != nil {
+		serializeUserUnion(s, schemas.CreateCaseRequest_performedBy, v.PerformedBy)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.CreateCaseRequest_status, *v.Status)
+	}
+	if v.Tags != nil {
+		serializeMutableTags(s, schemas.CreateCaseRequest_tags, v.Tags)
+	}
 	if v.TemplateId != nil {
 		s.WriteString(schemas.CreateCaseRequest_templateId, *v.TemplateId)
+	}
+	if v.TemplateName != nil {
+		s.WriteString(schemas.CreateCaseRequest_templateName, *v.TemplateName)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.CreateCaseRequest_title, *v.Title)
 	}
 }
 func (v *CreateCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
@@ -105,6 +145,9 @@ func (v *CreateCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateCaseRequest_clientToken:
 			v.ClientToken = new(string)
 			return d.ReadString(schemas.CreateCaseRequest_clientToken, v.ClientToken)
+		case schemas.CreateCaseRequest_customerId:
+			v.CustomerId = new(string)
+			return d.ReadString(schemas.CreateCaseRequest_customerId, v.CustomerId)
 		case schemas.CreateCaseRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.CreateCaseRequest_domainId, v.DomainId)
@@ -112,11 +155,20 @@ func (v *CreateCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeFieldValueList(d, schemas.CreateCaseRequest_fields, &v.Fields)
 		case schemas.CreateCaseRequest_performedBy:
 			return deserializeUserUnion(d, schemas.CreateCaseRequest_performedBy, &v.PerformedBy)
+		case schemas.CreateCaseRequest_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.CreateCaseRequest_status, v.Status)
 		case schemas.CreateCaseRequest_tags:
 			return deserializeMutableTags(d, schemas.CreateCaseRequest_tags, &v.Tags)
 		case schemas.CreateCaseRequest_templateId:
 			v.TemplateId = new(string)
 			return d.ReadString(schemas.CreateCaseRequest_templateId, v.TemplateId)
+		case schemas.CreateCaseRequest_templateName:
+			v.TemplateName = new(string)
+			return d.ReadString(schemas.CreateCaseRequest_templateName, v.TemplateName)
+		case schemas.CreateCaseRequest_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.CreateCaseRequest_title, v.Title)
 		}
 		return nil
 	})

@@ -4,3420 +4,2815 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateAccounts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/associate-accounts",
-	Code: 200})
-
-var AssociatePricingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociatePricingRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/associate-pricing-rules",
-	Code: 200})
-
-var BatchAssociateResourcesToCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchAssociateResourcesToCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/batch-associate-resources-to-custom-line-item",
-	Code: 200})
-
-var BatchDisassociateResourcesFromCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchDisassociateResourcesFromCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/batch-disassociate-resources-from-custom-line-item",
-	Code: 200})
-
-var CreateBillingGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateBillingGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-billing-group",
-	Code: 200})
-
-var CreateCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-custom-line-item",
-	Code: 200})
-
-var CreatePricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-pricing-plan",
-	Code: 200})
-
-var CreatePricingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-pricing-rule",
-	Code: 200})
-
-var DeleteBillingGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteBillingGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-billing-group",
-	Code: 200})
-
-var DeleteCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-custom-line-item",
-	Code: 200})
-
-var DeletePricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-pricing-plan",
-	Code: 200})
-
-var DeletePricingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-pricing-rule",
-	Code: 200})
-
-var DisassociateAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociateAccounts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/disassociate-accounts",
-	Code: 200})
-
-var DisassociatePricingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociatePricingRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/disassociate-pricing-rules",
-	Code: 200})
-
-var GetBillingGroupCostReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingGroupCostReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-billing-group-cost-report",
-	Code: 200})
-
-var GetBillingTransferPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingTransferPreference",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-billing-transfer-preference",
-	Code: 200})
-
-var ListAccountAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListAccountAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-account-associations",
-	Code: 200})
-
-var ListBillingGroupCostReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupCostReports",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-billing-group-cost-reports",
-	Code: 200})
-
-var ListBillingGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroups",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-billing-groups",
-	Code: 200})
-
-var ListCustomLineItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-custom-line-items",
-	Code: 200})
-
-var ListCustomLineItemVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-custom-line-item-versions",
-	Code: 200})
-
-var ListPricingPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-pricing-plans",
-	Code: 200})
-
-var ListPricingPlansAssociatedWithPricingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansAssociatedWithPricingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-pricing-plans-associated-with-pricing-rule",
-	Code: 200})
-
-var ListPricingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-pricing-rules",
-	Code: 200})
-
-var ListPricingRulesAssociatedToPricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesAssociatedToPricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-pricing-rules-associated-to-pricing-plan",
-	Code: 200})
-
-var ListResourcesAssociatedToCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-resources-associated-to-custom-line-item",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateBillingGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-billing-group",
-	Code: 200})
-
-var UpdateBillingTransferPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingTransferPreference",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/update-billing-transfer-preference",
-	Code: 200})
-
-var UpdateCustomLineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-custom-line-item",
-	Code: 200})
-
-var UpdatePricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/update-pricing-plan",
-	Code: 200})
-
-var UpdatePricingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/update-pricing-rule",
-	Code: 200})
-
-var _AWSBillingConductor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AWSBillingConductor",
-}, smithy.ShapeTypeService, 0)
-
-var AWSBillingConductor = smithy.NewServiceSchema(_AWSBillingConductor, "2021-07-30")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _AccountAssociationsList_member *smithy.Schema
-
-var AccountAssociationsListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountAssociationsListElement",
-}, smithy.ShapeTypeStructure, 4)
-var AccountAssociationsListElement_AccountId *smithy.Schema
-
-var AccountAssociationsListElement_BillingGroupArn *smithy.Schema
-
-var AccountAssociationsListElement_AccountName *smithy.Schema
-
-var AccountAssociationsListElement_AccountEmail *smithy.Schema
-
-var _AccountEmail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountEmail",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AccountGrouping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountGrouping",
-}, smithy.ShapeTypeStructure, 3)
-var AccountGrouping_LinkedAccountIds *smithy.Schema
-
-var AccountGrouping_AutoAssociate *smithy.Schema
-
-var AccountGrouping_ResponsibilityTransferArn *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountIdFilterList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdFilterList_member *smithy.Schema
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var _AccountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AccountName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateResourceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateResourceError",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResourceError_Message *smithy.Schema
-
-var AssociateResourceError_Reason *smithy.Schema
-
-var AssociateResourceErrorReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateResourceErrorReason",
-}, smithy.ShapeTypeEnum, 5)
-var AssociateResourceErrorReason_INVALID_ARN *smithy.Schema
-
-var AssociateResourceErrorReason_SERVICE_LIMIT_EXCEEDED *smithy.Schema
-
-var AssociateResourceErrorReason_ILLEGAL_CUSTOMLINEITEM *smithy.Schema
-
-var AssociateResourceErrorReason_INTERNAL_SERVER_EXCEPTION *smithy.Schema
-
-var AssociateResourceErrorReason_INVALID_BILLING_PERIOD_RANGE *smithy.Schema
-
-var AssociateResourceResponseElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateResourceResponseElement",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResourceResponseElement_Arn *smithy.Schema
-
-var AssociateResourceResponseElement_Error *smithy.Schema
-
-var _AssociateResourcesResponseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateResourcesResponseList",
-}, smithy.ShapeTypeList, 1)
-var _AssociateResourcesResponseList_member *smithy.Schema
-
-var _Association = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Association",
-}, smithy.ShapeTypeString, 0)
-
-var Attribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Attribute",
-}, smithy.ShapeTypeStructure, 2)
-var Attribute_Key *smithy.Schema
-
-var Attribute_Value *smithy.Schema
-
-var _AttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AttributesList",
-}, smithy.ShapeTypeList, 1)
-var _AttributesList_member *smithy.Schema
-
-var _AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AttributeValueList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeValueList_member *smithy.Schema
-
-var AutoTransferBillingGroupCreationPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AutoTransferBillingGroupCreationPreference",
-}, smithy.ShapeTypeStructure, 2)
-var AutoTransferBillingGroupCreationPreference_Enabled *smithy.Schema
-
-var AutoTransferBillingGroupCreationPreference_PricingPlanArn *smithy.Schema
-
-var _AWSCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AWSCost",
-}, smithy.ShapeTypeString, 0)
-
-var _BillingEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingEntity",
-}, smithy.ShapeTypeString, 0)
-
-var _BillingGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _BillingGroupArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupArnList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupArnList_member *smithy.Schema
-
-var BillingGroupCostReportElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupCostReportElement",
-}, smithy.ShapeTypeStructure, 6)
-var BillingGroupCostReportElement_Arn *smithy.Schema
-
-var BillingGroupCostReportElement_AWSCost *smithy.Schema
-
-var BillingGroupCostReportElement_ProformaCost *smithy.Schema
-
-var BillingGroupCostReportElement_Margin *smithy.Schema
-
-var BillingGroupCostReportElement_MarginPercentage *smithy.Schema
-
-var BillingGroupCostReportElement_Currency *smithy.Schema
-
-var _BillingGroupCostReportList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupCostReportList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupCostReportList_member *smithy.Schema
-
-var BillingGroupCostReportResultElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupCostReportResultElement",
-}, smithy.ShapeTypeStructure, 7)
-var BillingGroupCostReportResultElement_Arn *smithy.Schema
-
-var BillingGroupCostReportResultElement_AWSCost *smithy.Schema
-
-var BillingGroupCostReportResultElement_ProformaCost *smithy.Schema
-
-var BillingGroupCostReportResultElement_Margin *smithy.Schema
-
-var BillingGroupCostReportResultElement_MarginPercentage *smithy.Schema
-
-var BillingGroupCostReportResultElement_Currency *smithy.Schema
-
-var BillingGroupCostReportResultElement_Attributes *smithy.Schema
-
-var _BillingGroupCostReportResultsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupCostReportResultsList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupCostReportResultsList_member *smithy.Schema
-
-var _BillingGroupDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _BillingGroupFullArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupFullArn",
-}, smithy.ShapeTypeString, 0)
-
-var _BillingGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupList_member *smithy.Schema
-
-var BillingGroupListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupListElement",
-}, smithy.ShapeTypeStructure, 12)
-var BillingGroupListElement_Name *smithy.Schema
-
-var BillingGroupListElement_Arn *smithy.Schema
-
-var BillingGroupListElement_Description *smithy.Schema
-
-var BillingGroupListElement_PrimaryAccountId *smithy.Schema
-
-var BillingGroupListElement_ComputationPreference *smithy.Schema
-
-var BillingGroupListElement_Size *smithy.Schema
-
-var BillingGroupListElement_CreationTime *smithy.Schema
-
-var BillingGroupListElement_LastModifiedTime *smithy.Schema
-
-var BillingGroupListElement_Status *smithy.Schema
-
-var BillingGroupListElement_StatusReason *smithy.Schema
-
-var BillingGroupListElement_AccountGrouping *smithy.Schema
-
-var BillingGroupListElement_BillingGroupType *smithy.Schema
-
-var _BillingGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var BillingGroupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupStatus",
-}, smithy.ShapeTypeEnum, 3)
-var BillingGroupStatus_ACTIVE *smithy.Schema
-
-var BillingGroupStatus_PRIMARY_ACCOUNT_MISSING *smithy.Schema
-
-var BillingGroupStatus_PENDING *smithy.Schema
-
-var _BillingGroupStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupStatusList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupStatusList_member *smithy.Schema
-
-var _BillingGroupStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var BillingGroupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupType",
-}, smithy.ShapeTypeEnum, 2)
-var BillingGroupType_STANDARD *smithy.Schema
-
-var BillingGroupType_TRANSFER_BILLING *smithy.Schema
-
-var _BillingGroupTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingGroupTypeList",
-}, smithy.ShapeTypeList, 1)
-var _BillingGroupTypeList_member *smithy.Schema
-
-var _BillingPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingPeriod",
-}, smithy.ShapeTypeString, 0)
-
-var BillingPeriodRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BillingPeriodRange",
-}, smithy.ShapeTypeStructure, 2)
-var BillingPeriodRange_InclusiveStartBillingPeriod *smithy.Schema
-
-var BillingPeriodRange_ExclusiveEndBillingPeriod *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ComputationPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ComputationPreference",
-}, smithy.ShapeTypeStructure, 1)
-var ComputationPreference_PricingPlanArn *smithy.Schema
-
-var ComputationRuleEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ComputationRuleEnum",
-}, smithy.ShapeTypeEnum, 2)
-var ComputationRuleEnum_ITEMIZED *smithy.Schema
-
-var ComputationRuleEnum_CONSOLIDATED *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConflictException_Reason *smithy.Schema
-
-var ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeEnum, 6)
-var ConflictExceptionReason_RESOURCE_NAME_CONFLICT *smithy.Schema
-
-var ConflictExceptionReason_PRICING_RULE_IN_PRICING_PLAN_CONFLICT *smithy.Schema
-
-var ConflictExceptionReason_PRICING_PLAN_ATTACHED_TO_BILLING_GROUP_DELETE_CONFLICT *smithy.Schema
-
-var ConflictExceptionReason_PRICING_PLAN_REFERENCED_BY_PREFERENCE_DELETE_CONFLICT *smithy.Schema
-
-var ConflictExceptionReason_PRICING_RULE_ATTACHED_TO_PRICING_PLAN_DELETE_CONFLICT *smithy.Schema
-
-var ConflictExceptionReason_WRITE_CONFLICT_RETRY *smithy.Schema
-
-var CreateFreeTierConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateFreeTierConfig",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFreeTierConfig_Activated *smithy.Schema
-
-var CreateTieringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateTieringInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTieringInput_FreeTier *smithy.Schema
-
-var CreateTieringInput_CustomTiers *smithy.Schema
-
-var _Currency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Currency",
-}, smithy.ShapeTypeString, 0)
-
-var CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeEnum, 2)
-var CurrencyCode_USD *smithy.Schema
-
-var CurrencyCode_CNY *smithy.Schema
-
-var _CustomLineItemArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomLineItemArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemArns",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemArns_member *smithy.Schema
-
-var _CustomLineItemAssociationElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemAssociationElement",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomLineItemAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemAssociationsList_member *smithy.Schema
-
-var _CustomLineItemBatchAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemBatchAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemBatchAssociationsList_member *smithy.Schema
-
-var _CustomLineItemBatchDisassociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemBatchDisassociationsList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemBatchDisassociationsList_member *smithy.Schema
-
-var CustomLineItemBillingPeriodRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemBillingPeriodRange",
-}, smithy.ShapeTypeStructure, 2)
-var CustomLineItemBillingPeriodRange_InclusiveStartBillingPeriod *smithy.Schema
-
-var CustomLineItemBillingPeriodRange_ExclusiveEndBillingPeriod *smithy.Schema
-
-var CustomLineItemChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemChargeDetails",
-}, smithy.ShapeTypeStructure, 4)
-var CustomLineItemChargeDetails_Flat *smithy.Schema
-
-var CustomLineItemChargeDetails_Percentage *smithy.Schema
-
-var CustomLineItemChargeDetails_Type *smithy.Schema
-
-var CustomLineItemChargeDetails_LineItemFilters *smithy.Schema
-
-var _CustomLineItemChargeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemChargeValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomLineItemDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CustomLineItemFlatChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemFlatChargeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var CustomLineItemFlatChargeDetails_ChargeValue *smithy.Schema
-
-var _CustomLineItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemList_member *smithy.Schema
-
-var CustomLineItemListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemListElement",
-}, smithy.ShapeTypeStructure, 13)
-var CustomLineItemListElement_Arn *smithy.Schema
-
-var CustomLineItemListElement_Name *smithy.Schema
-
-var CustomLineItemListElement_ChargeDetails *smithy.Schema
-
-var CustomLineItemListElement_CurrencyCode *smithy.Schema
-
-var CustomLineItemListElement_Description *smithy.Schema
-
-var CustomLineItemListElement_ProductCode *smithy.Schema
-
-var CustomLineItemListElement_BillingGroupArn *smithy.Schema
-
-var CustomLineItemListElement_CreationTime *smithy.Schema
-
-var CustomLineItemListElement_LastModifiedTime *smithy.Schema
-
-var CustomLineItemListElement_AssociationSize *smithy.Schema
-
-var CustomLineItemListElement_AccountId *smithy.Schema
-
-var CustomLineItemListElement_ComputationRule *smithy.Schema
-
-var CustomLineItemListElement_PresentationDetails *smithy.Schema
-
-var _CustomLineItemName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CustomLineItemNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemNameList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemNameList_member *smithy.Schema
-
-var CustomLineItemPercentageChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemPercentageChargeDetails",
-}, smithy.ShapeTypeStructure, 2)
-var CustomLineItemPercentageChargeDetails_PercentageValue *smithy.Schema
-
-var CustomLineItemPercentageChargeDetails_AssociatedValues *smithy.Schema
-
-var _CustomLineItemPercentageChargeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemPercentageChargeValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomLineItemProductCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemProductCode",
-}, smithy.ShapeTypeString, 0)
-
-var CustomLineItemRelationship = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemRelationship",
-}, smithy.ShapeTypeEnum, 2)
-var CustomLineItemRelationship_PARENT *smithy.Schema
-
-var CustomLineItemRelationship_CHILD *smithy.Schema
-
-var CustomLineItemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemType",
-}, smithy.ShapeTypeEnum, 2)
-var CustomLineItemType_CREDIT *smithy.Schema
-
-var CustomLineItemType_FEE *smithy.Schema
-
-var _CustomLineItemVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemVersionList",
-}, smithy.ShapeTypeList, 1)
-var _CustomLineItemVersionList_member *smithy.Schema
-
-var CustomLineItemVersionListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomLineItemVersionListElement",
-}, smithy.ShapeTypeStructure, 16)
-var CustomLineItemVersionListElement_Name *smithy.Schema
-
-var CustomLineItemVersionListElement_ChargeDetails *smithy.Schema
-
-var CustomLineItemVersionListElement_CurrencyCode *smithy.Schema
-
-var CustomLineItemVersionListElement_Description *smithy.Schema
-
-var CustomLineItemVersionListElement_ProductCode *smithy.Schema
-
-var CustomLineItemVersionListElement_BillingGroupArn *smithy.Schema
-
-var CustomLineItemVersionListElement_CreationTime *smithy.Schema
-
-var CustomLineItemVersionListElement_LastModifiedTime *smithy.Schema
-
-var CustomLineItemVersionListElement_AssociationSize *smithy.Schema
-
-var CustomLineItemVersionListElement_StartBillingPeriod *smithy.Schema
-
-var CustomLineItemVersionListElement_EndBillingPeriod *smithy.Schema
-
-var CustomLineItemVersionListElement_Arn *smithy.Schema
-
-var CustomLineItemVersionListElement_StartTime *smithy.Schema
-
-var CustomLineItemVersionListElement_AccountId *smithy.Schema
-
-var CustomLineItemVersionListElement_ComputationRule *smithy.Schema
-
-var CustomLineItemVersionListElement_PresentationDetails *smithy.Schema
-
-var CustomTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomTier",
-}, smithy.ShapeTypeStructure, 3)
-var CustomTier_BeginRangeInclusive *smithy.Schema
-
-var CustomTier_EndRangeExclusive *smithy.Schema
-
-var CustomTier_RateValue *smithy.Schema
-
-var _CustomTierBeginRangeInclusive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomTierBeginRangeInclusive",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomTierEndRangeExclusive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomTierEndRangeExclusive",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomTierRateValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomTierRateValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomTiersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CustomTiersList",
-}, smithy.ShapeTypeList, 1)
-var _CustomTiersList_member *smithy.Schema
-
-var DisassociateResourceResponseElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociateResourceResponseElement",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResourceResponseElement_Arn *smithy.Schema
-
-var DisassociateResourceResponseElement_Error *smithy.Schema
-
-var _DisassociateResourcesResponseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociateResourcesResponseList",
-}, smithy.ShapeTypeList, 1)
-var _DisassociateResourcesResponseList_member *smithy.Schema
-
-var FreeTierConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "FreeTierConfig",
-}, smithy.ShapeTypeStructure, 1)
-var FreeTierConfig_Activated *smithy.Schema
-
-var GroupByAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GroupByAttributeName",
-}, smithy.ShapeTypeEnum, 2)
-var GroupByAttributeName_PRODUCT_NAME *smithy.Schema
-
-var GroupByAttributeName_BILLING_PERIOD *smithy.Schema
-
-var _GroupByAttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GroupByAttributesList",
-}, smithy.ShapeTypeList, 1)
-var _GroupByAttributesList_member *smithy.Schema
-
-var _Instant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Instant",
-}, smithy.ShapeTypeLong, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RetryAfterSeconds *smithy.Schema
-
-var LineItemFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "LineItemFilter",
-}, smithy.ShapeTypeStructure, 4)
-var LineItemFilter_Attribute *smithy.Schema
-
-var LineItemFilter_MatchOption *smithy.Schema
-
-var LineItemFilter_Values *smithy.Schema
-
-var LineItemFilter_AttributeValues *smithy.Schema
-
-var LineItemFilterAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "LineItemFilterAttributeName",
-}, smithy.ShapeTypeEnum, 2)
-var LineItemFilterAttributeName_LINE_ITEM_TYPE *smithy.Schema
-
-var LineItemFilterAttributeName_SERVICE *smithy.Schema
-
-var _LineItemFiltersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "LineItemFiltersList",
-}, smithy.ShapeTypeList, 1)
-var _LineItemFiltersList_member *smithy.Schema
-
-var LineItemFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "LineItemFilterValue",
-}, smithy.ShapeTypeEnum, 1)
-var LineItemFilterValue_SAVINGS_PLAN_NEGATION *smithy.Schema
-
-var _LineItemFilterValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "LineItemFilterValuesList",
-}, smithy.ShapeTypeList, 1)
-var _LineItemFilterValuesList_member *smithy.Schema
-
-var ListAccountAssociationsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListAccountAssociationsFilter",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccountAssociationsFilter_Association *smithy.Schema
-
-var ListAccountAssociationsFilter_AccountId *smithy.Schema
-
-var ListAccountAssociationsFilter_AccountIds *smithy.Schema
-
-var ListBillingGroupAccountGrouping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupAccountGrouping",
-}, smithy.ShapeTypeStructure, 2)
-var ListBillingGroupAccountGrouping_AutoAssociate *smithy.Schema
-
-var ListBillingGroupAccountGrouping_ResponsibilityTransferArn *smithy.Schema
-
-var ListBillingGroupCostReportsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupCostReportsFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ListBillingGroupCostReportsFilter_BillingGroupArns *smithy.Schema
-
-var ListBillingGroupsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupsFilter",
-}, smithy.ShapeTypeStructure, 8)
-var ListBillingGroupsFilter_Arns *smithy.Schema
-
-var ListBillingGroupsFilter_PricingPlan *smithy.Schema
-
-var ListBillingGroupsFilter_Statuses *smithy.Schema
-
-var ListBillingGroupsFilter_AutoAssociate *smithy.Schema
-
-var ListBillingGroupsFilter_PrimaryAccountIds *smithy.Schema
-
-var ListBillingGroupsFilter_BillingGroupTypes *smithy.Schema
-
-var ListBillingGroupsFilter_Names *smithy.Schema
-
-var ListBillingGroupsFilter_ResponsibilityTransferArns *smithy.Schema
-
-var ListCustomLineItemChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemChargeDetails",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomLineItemChargeDetails_Flat *smithy.Schema
-
-var ListCustomLineItemChargeDetails_Percentage *smithy.Schema
-
-var ListCustomLineItemChargeDetails_Type *smithy.Schema
-
-var ListCustomLineItemChargeDetails_LineItemFilters *smithy.Schema
-
-var ListCustomLineItemFlatChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemFlatChargeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ListCustomLineItemFlatChargeDetails_ChargeValue *smithy.Schema
-
-var ListCustomLineItemPercentageChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemPercentageChargeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ListCustomLineItemPercentageChargeDetails_PercentageValue *smithy.Schema
-
-var ListCustomLineItemsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemsFilter",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomLineItemsFilter_Names *smithy.Schema
-
-var ListCustomLineItemsFilter_BillingGroups *smithy.Schema
-
-var ListCustomLineItemsFilter_Arns *smithy.Schema
-
-var ListCustomLineItemsFilter_AccountIds *smithy.Schema
-
-var ListCustomLineItemVersionsBillingPeriodRangeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemVersionsBillingPeriodRangeFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomLineItemVersionsBillingPeriodRangeFilter_StartBillingPeriod *smithy.Schema
-
-var ListCustomLineItemVersionsBillingPeriodRangeFilter_EndBillingPeriod *smithy.Schema
-
-var ListCustomLineItemVersionsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemVersionsFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ListCustomLineItemVersionsFilter_BillingPeriodRange *smithy.Schema
-
-var ListPricingPlansFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ListPricingPlansFilter_Arns *smithy.Schema
-
-var ListPricingRulesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ListPricingRulesFilter_Arns *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItemFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ListResourcesAssociatedToCustomLineItemFilter_Relationship *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemResponseElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItemResponseElement",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourcesAssociatedToCustomLineItemResponseElement_Arn *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemResponseElement_Relationship *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemResponseElement_EndBillingPeriod *smithy.Schema
-
-var _ListResourcesAssociatedToCustomLineItemResponseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItemResponseList",
-}, smithy.ShapeTypeList, 1)
-var _ListResourcesAssociatedToCustomLineItemResponseList_member *smithy.Schema
-
-var _Margin = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Margin",
-}, smithy.ShapeTypeString, 0)
-
-var _MarginPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MarginPercentage",
-}, smithy.ShapeTypeString, 0)
-
-var MatchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MatchOption",
-}, smithy.ShapeTypeEnum, 2)
-var MatchOption_NOT_EQUAL *smithy.Schema
-
-var MatchOption_EQUAL *smithy.Schema
-
-var _MaxBillingGroupCostReportResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MaxBillingGroupCostReportResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxBillingGroupResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MaxBillingGroupResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxCustomLineItemResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MaxCustomLineItemResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxPricingPlanResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MaxPricingPlanResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxPricingRuleResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "MaxPricingRuleResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ModifierPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ModifierPercentage",
-}, smithy.ShapeTypeDouble, 0)
-
-var _NumberOfAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "NumberOfAccounts",
-}, smithy.ShapeTypeLong, 0)
-
-var _NumberOfAssociatedPricingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "NumberOfAssociatedPricingRules",
-}, smithy.ShapeTypeLong, 0)
-
-var _NumberOfAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "NumberOfAssociations",
-}, smithy.ShapeTypeLong, 0)
-
-var _NumberOfPricingPlansAssociatedWith = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "NumberOfPricingPlansAssociatedWith",
-}, smithy.ShapeTypeLong, 0)
-
-var _Operation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Operation",
-}, smithy.ShapeTypeString, 0)
-
-var PresentationObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PresentationObject",
-}, smithy.ShapeTypeStructure, 1)
-var PresentationObject_Service *smithy.Schema
-
-var _PricingPlanArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PricingPlanArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanArns",
-}, smithy.ShapeTypeList, 1)
-var _PricingPlanArns_member *smithy.Schema
-
-var _PricingPlanDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PricingPlanFullArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanFullArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PricingPlanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanList",
-}, smithy.ShapeTypeList, 1)
-var _PricingPlanList_member *smithy.Schema
-
-var PricingPlanListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanListElement",
-}, smithy.ShapeTypeStructure, 6)
-var PricingPlanListElement_Name *smithy.Schema
-
-var PricingPlanListElement_Arn *smithy.Schema
-
-var PricingPlanListElement_Description *smithy.Schema
-
-var PricingPlanListElement_Size *smithy.Schema
-
-var PricingPlanListElement_CreationTime *smithy.Schema
-
-var PricingPlanListElement_LastModifiedTime *smithy.Schema
-
-var _PricingPlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingPlanName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PricingRuleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PricingRuleArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleArns",
-}, smithy.ShapeTypeList, 1)
-var _PricingRuleArns_member *smithy.Schema
-
-var _PricingRuleArnsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleArnsInput",
-}, smithy.ShapeTypeList, 1)
-var _PricingRuleArnsInput_member *smithy.Schema
-
-var _PricingRuleArnsNonEmptyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleArnsNonEmptyInput",
-}, smithy.ShapeTypeList, 1)
-var _PricingRuleArnsNonEmptyInput_member *smithy.Schema
-
-var _PricingRuleDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PricingRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleList",
-}, smithy.ShapeTypeList, 1)
-var _PricingRuleList_member *smithy.Schema
-
-var PricingRuleListElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleListElement",
-}, smithy.ShapeTypeStructure, 14)
-var PricingRuleListElement_Name *smithy.Schema
-
-var PricingRuleListElement_Arn *smithy.Schema
-
-var PricingRuleListElement_Description *smithy.Schema
-
-var PricingRuleListElement_Scope *smithy.Schema
-
-var PricingRuleListElement_Type *smithy.Schema
-
-var PricingRuleListElement_ModifierPercentage *smithy.Schema
-
-var PricingRuleListElement_Service *smithy.Schema
-
-var PricingRuleListElement_AssociatedPricingPlanCount *smithy.Schema
-
-var PricingRuleListElement_CreationTime *smithy.Schema
-
-var PricingRuleListElement_LastModifiedTime *smithy.Schema
-
-var PricingRuleListElement_BillingEntity *smithy.Schema
-
-var PricingRuleListElement_Tiering *smithy.Schema
-
-var PricingRuleListElement_UsageType *smithy.Schema
-
-var PricingRuleListElement_Operation *smithy.Schema
-
-var _PricingRuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PricingRuleScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleScope",
-}, smithy.ShapeTypeEnum, 4)
-var PricingRuleScope_GLOBAL *smithy.Schema
-
-var PricingRuleScope_SERVICE *smithy.Schema
-
-var PricingRuleScope_BILLING_ENTITY *smithy.Schema
-
-var PricingRuleScope_SKU *smithy.Schema
-
-var PricingRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PricingRuleType",
-}, smithy.ShapeTypeEnum, 3)
-var PricingRuleType_MARKUP *smithy.Schema
-
-var PricingRuleType_DISCOUNT *smithy.Schema
-
-var PricingRuleType_TIERING *smithy.Schema
-
-var _PrimaryAccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "PrimaryAccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _PrimaryAccountIdList_member *smithy.Schema
-
-var _ProformaCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ProformaCost",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var _ResponsibilityTransferArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ResponsibilityTransferArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResponsibilityTransferArnsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ResponsibilityTransferArnsList",
-}, smithy.ShapeTypeList, 1)
-var _ResponsibilityTransferArnsList_member *smithy.Schema
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var SearchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "SearchOption",
-}, smithy.ShapeTypeEnum, 1)
-var SearchOption_STARTS_WITH *smithy.Schema
-
-var _SearchValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "SearchValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Service = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Service",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ServiceLimitExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceLimitExceededException_Message *smithy.Schema
-
-var ServiceLimitExceededException_ResourceId *smithy.Schema
-
-var ServiceLimitExceededException_ResourceType *smithy.Schema
-
-var ServiceLimitExceededException_LimitCode *smithy.Schema
-
-var ServiceLimitExceededException_ServiceCode *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var StringSearch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "StringSearch",
-}, smithy.ShapeTypeStructure, 2)
-var StringSearch_SearchOption *smithy.Schema
-
-var StringSearch_SearchValue *smithy.Schema
-
-var _StringSearches = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "StringSearches",
-}, smithy.ShapeTypeList, 1)
-var _StringSearches_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var Tiering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Tiering",
-}, smithy.ShapeTypeStructure, 2)
-var Tiering_FreeTier *smithy.Schema
-
-var Tiering_CustomTiers *smithy.Schema
-
-var _TieringActivated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TieringActivated",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var UpdateBillingGroupAccountGrouping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingGroupAccountGrouping",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBillingGroupAccountGrouping_AutoAssociate *smithy.Schema
-
-var UpdateBillingGroupAccountGrouping_ResponsibilityTransferArn *smithy.Schema
-
-var UpdateCustomLineItemChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItemChargeDetails",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateCustomLineItemChargeDetails_Flat *smithy.Schema
-
-var UpdateCustomLineItemChargeDetails_Percentage *smithy.Schema
-
-var UpdateCustomLineItemChargeDetails_LineItemFilters *smithy.Schema
-
-var UpdateCustomLineItemFlatChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItemFlatChargeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCustomLineItemFlatChargeDetails_ChargeValue *smithy.Schema
-
-var UpdateCustomLineItemPercentageChargeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItemPercentageChargeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCustomLineItemPercentageChargeDetails_PercentageValue *smithy.Schema
-
-var UpdateFreeTierConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateFreeTierConfig",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFreeTierConfig_Activated *smithy.Schema
-
-var UpdateTieringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateTieringInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateTieringInput_FreeTier *smithy.Schema
-
-var UpdateTieringInput_CustomTiers *smithy.Schema
-
-var _UsageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UsageType",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_Fields *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 66)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var ValidationExceptionReason_PRIMARY_NOT_ASSOCIATED *smithy.Schema
-
-var ValidationExceptionReason_PRIMARY_CANNOT_DISASSOCIATE *smithy.Schema
-
-var ValidationExceptionReason_ACCOUNTS_NOT_ASSOCIATED *smithy.Schema
-
-var ValidationExceptionReason_ACCOUNTS_ALREADY_ASSOCIATED *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_PRIMARY_ACCOUNT *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_ACCOUNTS *smithy.Schema
-
-var ValidationExceptionReason_MISMATCHED_BILLINGGROUP_ARN *smithy.Schema
-
-var ValidationExceptionReason_MISSING_BILLINGGROUP *smithy.Schema
-
-var ValidationExceptionReason_MISMATCHED_CUSTOMLINEITEM_ARN *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_BILLING_PERIOD *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_BILLING_PERIOD_RANGE *smithy.Schema
-
-var ValidationExceptionReason_TOO_MANY_ACCOUNTS_IN_REQUEST *smithy.Schema
-
-var ValidationExceptionReason_DUPLICATE_ACCOUNT *smithy.Schema
-
-var ValidationExceptionReason_INVALID_BILLING_GROUP_STATUS *smithy.Schema
-
-var ValidationExceptionReason_MISMATCHED_PRICINGPLAN_ARN *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PRICINGPLAN *smithy.Schema
-
-var ValidationExceptionReason_MISMATCHED_PRICINGRULE_ARN *smithy.Schema
-
-var ValidationExceptionReason_DUPLICATE_PRICINGRULE_ARNS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_COSTCATEGORY *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_EXPRESSION *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_SCOPE *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_SERVICE *smithy.Schema
-
-var ValidationExceptionReason_PRICINGRULES_NOT_EXIST *smithy.Schema
-
-var ValidationExceptionReason_PRICINGRULES_ALREADY_ASSOCIATED *smithy.Schema
-
-var ValidationExceptionReason_PRICINGRULES_NOT_ASSOCIATED *smithy.Schema
-
-var ValidationExceptionReason_INVALID_TIME_RANGE *smithy.Schema
-
-var ValidationExceptionReason_INVALID_BILLINGVIEW_ARN *smithy.Schema
-
-var ValidationExceptionReason_MISMATCHED_BILLINGVIEW_ARN *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM *smithy.Schema
-
-var ValidationExceptionReason_MISSING_CUSTOMLINEITEM *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_UPDATE *smithy.Schema
-
-var ValidationExceptionReason_TOO_MANY_CUSTOMLINEITEMS_IN_REQUEST *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_CHARGE_DETAILS *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_UPDATE_CHARGE_DETAILS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_ARN *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_RESOURCE_ARNS *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_MODIFICATION *smithy.Schema
-
-var ValidationExceptionReason_MISSING_LINKED_ACCOUNT_IDS *smithy.Schema
-
-var ValidationExceptionReason_MULTIPLE_LINKED_ACCOUNT_IDS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PRICING_PLAN_ARN *smithy.Schema
-
-var ValidationExceptionReason_MULTIPLE_PRICING_PLAN_ARN *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_CHILD_ASSOCIATE_RESOURCE *smithy.Schema
-
-var ValidationExceptionReason_CUSTOM_LINE_ITEM_ASSOCIATION_EXISTS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_BILLING_GROUP *smithy.Schema
-
-var ValidationExceptionReason_INVALID_BILLING_PERIOD_FOR_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_BILLING_ENTITY *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_MODIFIER_PERCENTAGE *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_TYPE *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_BILLING_GROUP_TYPE *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_BILLING_GROUP_PRICING_PLAN *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_ENDED_BILLINGGROUP *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_TIERING_INPUT *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_USAGE_TYPE *smithy.Schema
-
-var ValidationExceptionReason_INVALID_SKU_COMBO *smithy.Schema
-
-var ValidationExceptionReason_INVALID_FILTER *smithy.Schema
-
-var ValidationExceptionReason_TOO_MANY_AUTO_ASSOCIATE_BILLING_GROUPS *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_DELETE_AUTO_ASSOCIATE_BILLING_GROUP *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_ACCOUNT_ID *smithy.Schema
-
-var ValidationExceptionReason_BILLING_GROUP_ALREADY_EXIST_IN_CURRENT_BILLING_PERIOD *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_COMPUTATION_RULE *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_LINE_ITEM_FILTER *smithy.Schema
-
-var AssociateAccountsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateAccountsInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateAccountsInput_Arn *smithy.Schema
-
-var AssociateAccountsInput_AccountIds *smithy.Schema
-
-var AssociateAccountsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociateAccountsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateAccountsOutput_Arn *smithy.Schema
-
-var AssociatePricingRulesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociatePricingRulesInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociatePricingRulesInput_Arn *smithy.Schema
-
-var AssociatePricingRulesInput_PricingRuleArns *smithy.Schema
-
-var AssociatePricingRulesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "AssociatePricingRulesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatePricingRulesOutput_Arn *smithy.Schema
-
-var BatchAssociateResourcesToCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchAssociateResourcesToCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 3)
-var BatchAssociateResourcesToCustomLineItemInput_TargetArn *smithy.Schema
-
-var BatchAssociateResourcesToCustomLineItemInput_ResourceArns *smithy.Schema
-
-var BatchAssociateResourcesToCustomLineItemInput_BillingPeriodRange *smithy.Schema
-
-var BatchAssociateResourcesToCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchAssociateResourcesToCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchAssociateResourcesToCustomLineItemOutput_SuccessfullyAssociatedResources *smithy.Schema
-
-var BatchAssociateResourcesToCustomLineItemOutput_FailedAssociatedResources *smithy.Schema
-
-var BatchDisassociateResourcesFromCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchDisassociateResourcesFromCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDisassociateResourcesFromCustomLineItemInput_TargetArn *smithy.Schema
-
-var BatchDisassociateResourcesFromCustomLineItemInput_ResourceArns *smithy.Schema
-
-var BatchDisassociateResourcesFromCustomLineItemInput_BillingPeriodRange *smithy.Schema
-
-var BatchDisassociateResourcesFromCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "BatchDisassociateResourcesFromCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDisassociateResourcesFromCustomLineItemOutput_SuccessfullyDisassociatedResources *smithy.Schema
-
-var BatchDisassociateResourcesFromCustomLineItemOutput_FailedDisassociatedResources *smithy.Schema
-
-var CreateBillingGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateBillingGroupInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateBillingGroupInput_ClientToken *smithy.Schema
-
-var CreateBillingGroupInput_Name *smithy.Schema
-
-var CreateBillingGroupInput_AccountGrouping *smithy.Schema
-
-var CreateBillingGroupInput_ComputationPreference *smithy.Schema
-
-var CreateBillingGroupInput_PrimaryAccountId *smithy.Schema
-
-var CreateBillingGroupInput_Description *smithy.Schema
-
-var CreateBillingGroupInput_Tags *smithy.Schema
-
-var CreateBillingGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateBillingGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateBillingGroupOutput_Arn *smithy.Schema
-
-var CreateCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 10)
-var CreateCustomLineItemInput_ClientToken *smithy.Schema
-
-var CreateCustomLineItemInput_Name *smithy.Schema
-
-var CreateCustomLineItemInput_Description *smithy.Schema
-
-var CreateCustomLineItemInput_BillingGroupArn *smithy.Schema
-
-var CreateCustomLineItemInput_BillingPeriodRange *smithy.Schema
-
-var CreateCustomLineItemInput_Tags *smithy.Schema
-
-var CreateCustomLineItemInput_ChargeDetails *smithy.Schema
-
-var CreateCustomLineItemInput_AccountId *smithy.Schema
-
-var CreateCustomLineItemInput_ComputationRule *smithy.Schema
-
-var CreateCustomLineItemInput_PresentationDetails *smithy.Schema
-
-var CreateCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreateCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCustomLineItemOutput_Arn *smithy.Schema
-
-var CreatePricingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingPlanInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePricingPlanInput_ClientToken *smithy.Schema
-
-var CreatePricingPlanInput_Name *smithy.Schema
-
-var CreatePricingPlanInput_Description *smithy.Schema
-
-var CreatePricingPlanInput_PricingRuleArns *smithy.Schema
-
-var CreatePricingPlanInput_Tags *smithy.Schema
-
-var CreatePricingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingPlanOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePricingPlanOutput_Arn *smithy.Schema
-
-var CreatePricingRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingRuleInput",
-}, smithy.ShapeTypeStructure, 12)
-var CreatePricingRuleInput_ClientToken *smithy.Schema
-
-var CreatePricingRuleInput_Name *smithy.Schema
-
-var CreatePricingRuleInput_Description *smithy.Schema
-
-var CreatePricingRuleInput_Scope *smithy.Schema
-
-var CreatePricingRuleInput_Type *smithy.Schema
-
-var CreatePricingRuleInput_ModifierPercentage *smithy.Schema
-
-var CreatePricingRuleInput_Service *smithy.Schema
-
-var CreatePricingRuleInput_Tags *smithy.Schema
-
-var CreatePricingRuleInput_BillingEntity *smithy.Schema
-
-var CreatePricingRuleInput_Tiering *smithy.Schema
-
-var CreatePricingRuleInput_UsageType *smithy.Schema
-
-var CreatePricingRuleInput_Operation *smithy.Schema
-
-var CreatePricingRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "CreatePricingRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePricingRuleOutput_Arn *smithy.Schema
-
-var DeleteBillingGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteBillingGroupInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBillingGroupInput_Arn *smithy.Schema
-
-var DeleteBillingGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteBillingGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBillingGroupOutput_Arn *smithy.Schema
-
-var DeleteCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCustomLineItemInput_Arn *smithy.Schema
-
-var DeleteCustomLineItemInput_BillingPeriodRange *smithy.Schema
-
-var DeleteCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeleteCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCustomLineItemOutput_Arn *smithy.Schema
-
-var DeletePricingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePricingPlanInput_Arn *smithy.Schema
-
-var DeletePricingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingPlanOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePricingPlanOutput_Arn *smithy.Schema
-
-var DeletePricingRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingRuleInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePricingRuleInput_Arn *smithy.Schema
-
-var DeletePricingRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DeletePricingRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePricingRuleOutput_Arn *smithy.Schema
-
-var DisassociateAccountsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociateAccountsInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateAccountsInput_Arn *smithy.Schema
-
-var DisassociateAccountsInput_AccountIds *smithy.Schema
-
-var DisassociateAccountsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociateAccountsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateAccountsOutput_Arn *smithy.Schema
-
-var DisassociatePricingRulesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociatePricingRulesInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociatePricingRulesInput_Arn *smithy.Schema
-
-var DisassociatePricingRulesInput_PricingRuleArns *smithy.Schema
-
-var DisassociatePricingRulesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "DisassociatePricingRulesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociatePricingRulesOutput_Arn *smithy.Schema
-
-var GetBillingGroupCostReportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingGroupCostReportInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetBillingGroupCostReportInput_Arn *smithy.Schema
-
-var GetBillingGroupCostReportInput_BillingPeriodRange *smithy.Schema
-
-var GetBillingGroupCostReportInput_GroupBy *smithy.Schema
-
-var GetBillingGroupCostReportInput_MaxResults *smithy.Schema
-
-var GetBillingGroupCostReportInput_NextToken *smithy.Schema
-
-var GetBillingGroupCostReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingGroupCostReportOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetBillingGroupCostReportOutput_BillingGroupCostReportResults *smithy.Schema
-
-var GetBillingGroupCostReportOutput_NextToken *smithy.Schema
-
-var GetBillingTransferPreferenceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingTransferPreferenceInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBillingTransferPreferenceInput_ResponsibilityTransferArn *smithy.Schema
-
-var GetBillingTransferPreferenceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "GetBillingTransferPreferenceOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetBillingTransferPreferenceOutput_ResponsibilityTransferArn *smithy.Schema
-
-var GetBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation *smithy.Schema
-
-var GetBillingTransferPreferenceOutput_LastModifiedTime *smithy.Schema
-
-var ListAccountAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListAccountAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccountAssociationsInput_BillingPeriod *smithy.Schema
-
-var ListAccountAssociationsInput_Filters *smithy.Schema
-
-var ListAccountAssociationsInput_NextToken *smithy.Schema
-
-var ListAccountAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListAccountAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccountAssociationsOutput_LinkedAccounts *smithy.Schema
-
-var ListAccountAssociationsOutput_NextToken *smithy.Schema
-
-var ListBillingGroupCostReportsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupCostReportsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListBillingGroupCostReportsInput_BillingPeriod *smithy.Schema
-
-var ListBillingGroupCostReportsInput_MaxResults *smithy.Schema
-
-var ListBillingGroupCostReportsInput_NextToken *smithy.Schema
-
-var ListBillingGroupCostReportsInput_Filters *smithy.Schema
-
-var ListBillingGroupCostReportsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupCostReportsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBillingGroupCostReportsOutput_BillingGroupCostReports *smithy.Schema
-
-var ListBillingGroupCostReportsOutput_NextToken *smithy.Schema
-
-var ListBillingGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListBillingGroupsInput_BillingPeriod *smithy.Schema
-
-var ListBillingGroupsInput_MaxResults *smithy.Schema
-
-var ListBillingGroupsInput_NextToken *smithy.Schema
-
-var ListBillingGroupsInput_Filters *smithy.Schema
-
-var ListBillingGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListBillingGroupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBillingGroupsOutput_BillingGroups *smithy.Schema
-
-var ListBillingGroupsOutput_NextToken *smithy.Schema
-
-var ListCustomLineItemsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomLineItemsInput_BillingPeriod *smithy.Schema
-
-var ListCustomLineItemsInput_MaxResults *smithy.Schema
-
-var ListCustomLineItemsInput_NextToken *smithy.Schema
-
-var ListCustomLineItemsInput_Filters *smithy.Schema
-
-var ListCustomLineItemsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomLineItemsOutput_CustomLineItems *smithy.Schema
-
-var ListCustomLineItemsOutput_NextToken *smithy.Schema
-
-var ListCustomLineItemVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemVersionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomLineItemVersionsInput_Arn *smithy.Schema
-
-var ListCustomLineItemVersionsInput_MaxResults *smithy.Schema
-
-var ListCustomLineItemVersionsInput_NextToken *smithy.Schema
-
-var ListCustomLineItemVersionsInput_Filters *smithy.Schema
-
-var ListCustomLineItemVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListCustomLineItemVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomLineItemVersionsOutput_CustomLineItemVersions *smithy.Schema
-
-var ListCustomLineItemVersionsOutput_NextToken *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansAssociatedWithPricingRuleInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingPlansAssociatedWithPricingRuleInput_BillingPeriod *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleInput_PricingRuleArn *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleInput_MaxResults *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleInput_NextToken *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansAssociatedWithPricingRuleOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingPlansAssociatedWithPricingRuleOutput_BillingPeriod *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleOutput_PricingRuleArn *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleOutput_PricingPlanArns *smithy.Schema
-
-var ListPricingPlansAssociatedWithPricingRuleOutput_NextToken *smithy.Schema
-
-var ListPricingPlansInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingPlansInput_BillingPeriod *smithy.Schema
-
-var ListPricingPlansInput_Filters *smithy.Schema
-
-var ListPricingPlansInput_MaxResults *smithy.Schema
-
-var ListPricingPlansInput_NextToken *smithy.Schema
-
-var ListPricingPlansOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingPlansOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPricingPlansOutput_BillingPeriod *smithy.Schema
-
-var ListPricingPlansOutput_PricingPlans *smithy.Schema
-
-var ListPricingPlansOutput_NextToken *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesAssociatedToPricingPlanInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingRulesAssociatedToPricingPlanInput_BillingPeriod *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanInput_PricingPlanArn *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanInput_MaxResults *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanInput_NextToken *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesAssociatedToPricingPlanOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingRulesAssociatedToPricingPlanOutput_BillingPeriod *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanOutput_PricingPlanArn *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanOutput_PricingRuleArns *smithy.Schema
-
-var ListPricingRulesAssociatedToPricingPlanOutput_NextToken *smithy.Schema
-
-var ListPricingRulesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPricingRulesInput_BillingPeriod *smithy.Schema
-
-var ListPricingRulesInput_Filters *smithy.Schema
-
-var ListPricingRulesInput_MaxResults *smithy.Schema
-
-var ListPricingRulesInput_NextToken *smithy.Schema
-
-var ListPricingRulesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListPricingRulesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPricingRulesOutput_BillingPeriod *smithy.Schema
-
-var ListPricingRulesOutput_PricingRules *smithy.Schema
-
-var ListPricingRulesOutput_NextToken *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListResourcesAssociatedToCustomLineItemInput_BillingPeriod *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemInput_Arn *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemInput_MaxResults *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemInput_NextToken *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemInput_Filters *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListResourcesAssociatedToCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourcesAssociatedToCustomLineItemOutput_Arn *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemOutput_AssociatedResources *smithy.Schema
-
-var ListResourcesAssociatedToCustomLineItemOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateBillingGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingGroupInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateBillingGroupInput_Arn *smithy.Schema
-
-var UpdateBillingGroupInput_Name *smithy.Schema
-
-var UpdateBillingGroupInput_Status *smithy.Schema
-
-var UpdateBillingGroupInput_ComputationPreference *smithy.Schema
-
-var UpdateBillingGroupInput_Description *smithy.Schema
-
-var UpdateBillingGroupInput_AccountGrouping *smithy.Schema
-
-var UpdateBillingGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingGroupOutput",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateBillingGroupOutput_Arn *smithy.Schema
-
-var UpdateBillingGroupOutput_Name *smithy.Schema
-
-var UpdateBillingGroupOutput_Description *smithy.Schema
-
-var UpdateBillingGroupOutput_PrimaryAccountId *smithy.Schema
-
-var UpdateBillingGroupOutput_PricingPlanArn *smithy.Schema
-
-var UpdateBillingGroupOutput_Size *smithy.Schema
-
-var UpdateBillingGroupOutput_LastModifiedTime *smithy.Schema
-
-var UpdateBillingGroupOutput_Status *smithy.Schema
-
-var UpdateBillingGroupOutput_StatusReason *smithy.Schema
-
-var UpdateBillingGroupOutput_AccountGrouping *smithy.Schema
-
-var UpdateBillingTransferPreferenceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingTransferPreferenceInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBillingTransferPreferenceInput_ClientToken *smithy.Schema
-
-var UpdateBillingTransferPreferenceInput_ResponsibilityTransferArn *smithy.Schema
-
-var UpdateBillingTransferPreferenceInput_AutoBillingTransferBillingGroupCreation *smithy.Schema
-
-var UpdateBillingTransferPreferenceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateBillingTransferPreferenceOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBillingTransferPreferenceOutput_ResponsibilityTransferArn *smithy.Schema
-
-var UpdateBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation *smithy.Schema
-
-var UpdateBillingTransferPreferenceOutput_LastModifiedTime *smithy.Schema
-
-var UpdateCustomLineItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItemInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateCustomLineItemInput_Arn *smithy.Schema
-
-var UpdateCustomLineItemInput_Name *smithy.Schema
-
-var UpdateCustomLineItemInput_Description *smithy.Schema
-
-var UpdateCustomLineItemInput_ChargeDetails *smithy.Schema
-
-var UpdateCustomLineItemInput_BillingPeriodRange *smithy.Schema
-
-var UpdateCustomLineItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdateCustomLineItemOutput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateCustomLineItemOutput_Arn *smithy.Schema
-
-var UpdateCustomLineItemOutput_BillingGroupArn *smithy.Schema
-
-var UpdateCustomLineItemOutput_Name *smithy.Schema
-
-var UpdateCustomLineItemOutput_Description *smithy.Schema
-
-var UpdateCustomLineItemOutput_ChargeDetails *smithy.Schema
-
-var UpdateCustomLineItemOutput_LastModifiedTime *smithy.Schema
-
-var UpdateCustomLineItemOutput_AssociationSize *smithy.Schema
-
-var UpdatePricingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingPlanInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePricingPlanInput_Arn *smithy.Schema
-
-var UpdatePricingPlanInput_Name *smithy.Schema
-
-var UpdatePricingPlanInput_Description *smithy.Schema
-
-var UpdatePricingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingPlanOutput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdatePricingPlanOutput_Arn *smithy.Schema
-
-var UpdatePricingPlanOutput_Name *smithy.Schema
-
-var UpdatePricingPlanOutput_Description *smithy.Schema
-
-var UpdatePricingPlanOutput_Size *smithy.Schema
-
-var UpdatePricingPlanOutput_LastModifiedTime *smithy.Schema
-
-var UpdatePricingRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingRuleInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdatePricingRuleInput_Arn *smithy.Schema
-
-var UpdatePricingRuleInput_Name *smithy.Schema
-
-var UpdatePricingRuleInput_Description *smithy.Schema
-
-var UpdatePricingRuleInput_Type *smithy.Schema
-
-var UpdatePricingRuleInput_ModifierPercentage *smithy.Schema
-
-var UpdatePricingRuleInput_Tiering *smithy.Schema
-
-var UpdatePricingRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.billingconductor",
-	Name:      "UpdatePricingRuleOutput",
-}, smithy.ShapeTypeStructure, 13)
-var UpdatePricingRuleOutput_Arn *smithy.Schema
-
-var UpdatePricingRuleOutput_Name *smithy.Schema
-
-var UpdatePricingRuleOutput_Description *smithy.Schema
-
-var UpdatePricingRuleOutput_Scope *smithy.Schema
-
-var UpdatePricingRuleOutput_Type *smithy.Schema
-
-var UpdatePricingRuleOutput_ModifierPercentage *smithy.Schema
-
-var UpdatePricingRuleOutput_Service *smithy.Schema
-
-var UpdatePricingRuleOutput_AssociatedPricingPlanCount *smithy.Schema
-
-var UpdatePricingRuleOutput_LastModifiedTime *smithy.Schema
-
-var UpdatePricingRuleOutput_BillingEntity *smithy.Schema
-
-var UpdatePricingRuleOutput_Tiering *smithy.Schema
-
-var UpdatePricingRuleOutput_UsageType *smithy.Schema
-
-var UpdatePricingRuleOutput_Operation *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _String)
-
-	AccountAssociationsListElement_AccountId = AccountAssociationsListElement.AddMember("AccountId", _AccountId)
-
-	AccountAssociationsListElement_BillingGroupArn = AccountAssociationsListElement.AddMember("BillingGroupArn", _BillingGroupArn)
-
-	AccountAssociationsListElement_AccountName = AccountAssociationsListElement.AddMember("AccountName", _AccountName)
-
-	AccountAssociationsListElement_AccountEmail = AccountAssociationsListElement.AddMember("AccountEmail", _AccountEmail)
-
-	_AccountAssociationsList_member = _AccountAssociationsList.AddMember("member", AccountAssociationsListElement)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	AccountGrouping_LinkedAccountIds = AccountGrouping.AddMember("LinkedAccountIds", _AccountIdList)
-
-	AccountGrouping_AutoAssociate = AccountGrouping.AddMember("AutoAssociate", smithyprelude.Boolean)
-
-	AccountGrouping_ResponsibilityTransferArn = AccountGrouping.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	_AccountIdFilterList_member = _AccountIdFilterList.AddMember("member", _AccountId)
-
-	AssociateResourceErrorReason_INVALID_ARN = AssociateResourceErrorReason.AddMember("INVALID_ARN", smithyprelude.Unit)
-
-	AssociateResourceErrorReason_SERVICE_LIMIT_EXCEEDED = AssociateResourceErrorReason.AddMember("SERVICE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	AssociateResourceErrorReason_ILLEGAL_CUSTOMLINEITEM = AssociateResourceErrorReason.AddMember("ILLEGAL_CUSTOMLINEITEM", smithyprelude.Unit)
-
-	AssociateResourceErrorReason_INTERNAL_SERVER_EXCEPTION = AssociateResourceErrorReason.AddMember("INTERNAL_SERVER_EXCEPTION", smithyprelude.Unit)
-
-	AssociateResourceErrorReason_INVALID_BILLING_PERIOD_RANGE = AssociateResourceErrorReason.AddMember("INVALID_BILLING_PERIOD_RANGE", smithyprelude.Unit)
-
-	AssociateResourceError_Message = AssociateResourceError.AddMember("Message", _String)
-
-	AssociateResourceError_Reason = AssociateResourceError.AddMember("Reason", AssociateResourceErrorReason)
-
-	AssociateResourceResponseElement_Arn = AssociateResourceResponseElement.AddMember("Arn", _CustomLineItemAssociationElement)
-
-	AssociateResourceResponseElement_Error = AssociateResourceResponseElement.AddMember("Error", AssociateResourceError)
-
-	_AssociateResourcesResponseList_member = _AssociateResourcesResponseList.AddMember("member", AssociateResourceResponseElement)
-
-	Attribute_Key = Attribute.AddMember("Key", smithyprelude.String)
-
-	Attribute_Value = Attribute.AddMember("Value", smithyprelude.String)
-
-	_AttributesList_member = _AttributesList.AddMember("member", Attribute)
-
-	_AttributeValueList_member = _AttributeValueList.AddMember("member", _AttributeValue)
-
-	AutoTransferBillingGroupCreationPreference_Enabled = AutoTransferBillingGroupCreationPreference.AddMember("Enabled", smithyprelude.Boolean)
-
-	AutoTransferBillingGroupCreationPreference_PricingPlanArn = AutoTransferBillingGroupCreationPreference.AddMember("PricingPlanArn", _PricingPlanArn)
-
-	_BillingGroupArnList_member = _BillingGroupArnList.AddMember("member", _BillingGroupArn)
-
-	BillingGroupCostReportElement_Arn = BillingGroupCostReportElement.AddMember("Arn", _BillingGroupArn)
-
-	BillingGroupCostReportElement_AWSCost = BillingGroupCostReportElement.AddMember("AWSCost", _AWSCost)
-
-	BillingGroupCostReportElement_ProformaCost = BillingGroupCostReportElement.AddMember("ProformaCost", _ProformaCost)
-
-	BillingGroupCostReportElement_Margin = BillingGroupCostReportElement.AddMember("Margin", _Margin)
-
-	BillingGroupCostReportElement_MarginPercentage = BillingGroupCostReportElement.AddMember("MarginPercentage", _MarginPercentage)
-
-	BillingGroupCostReportElement_Currency = BillingGroupCostReportElement.AddMember("Currency", _Currency)
-
-	_BillingGroupCostReportList_member = _BillingGroupCostReportList.AddMember("member", BillingGroupCostReportElement)
-
-	BillingGroupCostReportResultElement_Arn = BillingGroupCostReportResultElement.AddMember("Arn", _BillingGroupArn)
-
-	BillingGroupCostReportResultElement_AWSCost = BillingGroupCostReportResultElement.AddMember("AWSCost", _AWSCost)
-
-	BillingGroupCostReportResultElement_ProformaCost = BillingGroupCostReportResultElement.AddMember("ProformaCost", _ProformaCost)
-
-	BillingGroupCostReportResultElement_Margin = BillingGroupCostReportResultElement.AddMember("Margin", _Margin)
-
-	BillingGroupCostReportResultElement_MarginPercentage = BillingGroupCostReportResultElement.AddMember("MarginPercentage", _MarginPercentage)
-
-	BillingGroupCostReportResultElement_Currency = BillingGroupCostReportResultElement.AddMember("Currency", _Currency)
-
-	BillingGroupCostReportResultElement_Attributes = BillingGroupCostReportResultElement.AddMember("Attributes", _AttributesList)
-
-	_BillingGroupCostReportResultsList_member = _BillingGroupCostReportResultsList.AddMember("member", BillingGroupCostReportResultElement)
-
-	ComputationPreference_PricingPlanArn = ComputationPreference.AddMember("PricingPlanArn", _PricingPlanFullArn)
-
-	BillingGroupStatus_ACTIVE = BillingGroupStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	BillingGroupStatus_PRIMARY_ACCOUNT_MISSING = BillingGroupStatus.AddMember("PRIMARY_ACCOUNT_MISSING", smithyprelude.Unit)
-
-	BillingGroupStatus_PENDING = BillingGroupStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ListBillingGroupAccountGrouping_AutoAssociate = ListBillingGroupAccountGrouping.AddMember("AutoAssociate", smithyprelude.Boolean)
-
-	ListBillingGroupAccountGrouping_ResponsibilityTransferArn = ListBillingGroupAccountGrouping.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	BillingGroupType_STANDARD = BillingGroupType.AddMember("STANDARD", smithyprelude.Unit)
-
-	BillingGroupType_TRANSFER_BILLING = BillingGroupType.AddMember("TRANSFER_BILLING", smithyprelude.Unit)
-
-	BillingGroupListElement_Name = BillingGroupListElement.AddMember("Name", _BillingGroupName)
-
-	BillingGroupListElement_Arn = BillingGroupListElement.AddMember("Arn", _BillingGroupArn)
-
-	BillingGroupListElement_Description = BillingGroupListElement.AddMember("Description", _BillingGroupDescription)
-
-	BillingGroupListElement_PrimaryAccountId = BillingGroupListElement.AddMember("PrimaryAccountId", _AccountId)
-
-	BillingGroupListElement_ComputationPreference = BillingGroupListElement.AddMember("ComputationPreference", ComputationPreference)
-
-	BillingGroupListElement_Size = BillingGroupListElement.AddMember("Size", _NumberOfAccounts)
-
-	BillingGroupListElement_CreationTime = BillingGroupListElement.AddMember("CreationTime", _Instant)
-
-	BillingGroupListElement_LastModifiedTime = BillingGroupListElement.AddMember("LastModifiedTime", _Instant)
-
-	BillingGroupListElement_Status = BillingGroupListElement.AddMember("Status", BillingGroupStatus)
-
-	BillingGroupListElement_StatusReason = BillingGroupListElement.AddMember("StatusReason", _BillingGroupStatusReason)
-
-	BillingGroupListElement_AccountGrouping = BillingGroupListElement.AddMember("AccountGrouping", ListBillingGroupAccountGrouping)
-
-	BillingGroupListElement_BillingGroupType = BillingGroupListElement.AddMember("BillingGroupType", BillingGroupType)
-
-	_BillingGroupList_member = _BillingGroupList.AddMember("member", BillingGroupListElement)
-
-	_BillingGroupStatusList_member = _BillingGroupStatusList.AddMember("member", BillingGroupStatus)
-
-	_BillingGroupTypeList_member = _BillingGroupTypeList.AddMember("member", BillingGroupType)
-
-	BillingPeriodRange_InclusiveStartBillingPeriod = BillingPeriodRange.AddMember("InclusiveStartBillingPeriod", _BillingPeriod)
-
-	BillingPeriodRange_ExclusiveEndBillingPeriod = BillingPeriodRange.AddMember("ExclusiveEndBillingPeriod", _BillingPeriod)
-
-	ComputationRuleEnum_ITEMIZED = ComputationRuleEnum.AddMember("ITEMIZED", smithyprelude.Unit)
-
-	ComputationRuleEnum_CONSOLIDATED = ComputationRuleEnum.AddMember("CONSOLIDATED", smithyprelude.Unit)
-
-	ConflictExceptionReason_RESOURCE_NAME_CONFLICT = ConflictExceptionReason.AddMember("RESOURCE_NAME_CONFLICT", smithyprelude.Unit)
-
-	ConflictExceptionReason_PRICING_RULE_IN_PRICING_PLAN_CONFLICT = ConflictExceptionReason.AddMember("PRICING_RULE_IN_PRICING_PLAN_CONFLICT", smithyprelude.Unit)
-
-	ConflictExceptionReason_PRICING_PLAN_ATTACHED_TO_BILLING_GROUP_DELETE_CONFLICT = ConflictExceptionReason.AddMember("PRICING_PLAN_ATTACHED_TO_BILLING_GROUP_DELETE_CONFLICT", smithyprelude.Unit)
-
-	ConflictExceptionReason_PRICING_PLAN_REFERENCED_BY_PREFERENCE_DELETE_CONFLICT = ConflictExceptionReason.AddMember("PRICING_PLAN_REFERENCED_BY_PREFERENCE_DELETE_CONFLICT", smithyprelude.Unit)
-
-	ConflictExceptionReason_PRICING_RULE_ATTACHED_TO_PRICING_PLAN_DELETE_CONFLICT = ConflictExceptionReason.AddMember("PRICING_RULE_ATTACHED_TO_PRICING_PLAN_DELETE_CONFLICT", smithyprelude.Unit)
-
-	ConflictExceptionReason_WRITE_CONFLICT_RETRY = ConflictExceptionReason.AddMember("WRITE_CONFLICT_RETRY", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _String)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", _String)
-
-	ConflictException_Reason = ConflictException.AddMember("Reason", ConflictExceptionReason)
-
-	CreateFreeTierConfig_Activated = CreateFreeTierConfig.AddMember("Activated", _TieringActivated)
-
-	CustomTier_BeginRangeInclusive = CustomTier.AddMember("BeginRangeInclusive", _CustomTierBeginRangeInclusive)
-
-	CustomTier_EndRangeExclusive = CustomTier.AddMember("EndRangeExclusive", _CustomTierEndRangeExclusive)
-
-	CustomTier_RateValue = CustomTier.AddMember("RateValue", _CustomTierRateValue)
-
-	_CustomTiersList_member = _CustomTiersList.AddMember("member", CustomTier)
-
-	CreateTieringInput_FreeTier = CreateTieringInput.AddMember("FreeTier", CreateFreeTierConfig)
-
-	CreateTieringInput_CustomTiers = CreateTieringInput.AddMember("CustomTiers", _CustomTiersList)
-
-	CurrencyCode_USD = CurrencyCode.AddMember("USD", smithyprelude.Unit)
-
-	CurrencyCode_CNY = CurrencyCode.AddMember("CNY", smithyprelude.Unit)
-
-	_CustomLineItemArns_member = _CustomLineItemArns.AddMember("member", _CustomLineItemArn)
-
-	_CustomLineItemAssociationsList_member = _CustomLineItemAssociationsList.AddMember("member", _CustomLineItemAssociationElement)
-
-	_CustomLineItemBatchAssociationsList_member = _CustomLineItemBatchAssociationsList.AddMember("member", _CustomLineItemAssociationElement)
-
-	_CustomLineItemBatchDisassociationsList_member = _CustomLineItemBatchDisassociationsList.AddMember("member", _CustomLineItemAssociationElement)
-
-	CustomLineItemBillingPeriodRange_InclusiveStartBillingPeriod = CustomLineItemBillingPeriodRange.AddMember("InclusiveStartBillingPeriod", _BillingPeriod)
-
-	CustomLineItemBillingPeriodRange_ExclusiveEndBillingPeriod = CustomLineItemBillingPeriodRange.AddMember("ExclusiveEndBillingPeriod", _BillingPeriod)
-
-	CustomLineItemFlatChargeDetails_ChargeValue = CustomLineItemFlatChargeDetails.AddMember("ChargeValue", _CustomLineItemChargeValue)
-
-	CustomLineItemPercentageChargeDetails_PercentageValue = CustomLineItemPercentageChargeDetails.AddMember("PercentageValue", _CustomLineItemPercentageChargeValue)
-
-	CustomLineItemPercentageChargeDetails_AssociatedValues = CustomLineItemPercentageChargeDetails.AddMember("AssociatedValues", _CustomLineItemAssociationsList)
-
-	CustomLineItemType_CREDIT = CustomLineItemType.AddMember("CREDIT", smithyprelude.Unit)
-
-	CustomLineItemType_FEE = CustomLineItemType.AddMember("FEE", smithyprelude.Unit)
-
-	LineItemFilterAttributeName_LINE_ITEM_TYPE = LineItemFilterAttributeName.AddMember("LINE_ITEM_TYPE", smithyprelude.Unit)
-
-	LineItemFilterAttributeName_SERVICE = LineItemFilterAttributeName.AddMember("SERVICE", smithyprelude.Unit)
-
-	MatchOption_NOT_EQUAL = MatchOption.AddMember("NOT_EQUAL", smithyprelude.Unit)
-
-	MatchOption_EQUAL = MatchOption.AddMember("EQUAL", smithyprelude.Unit)
-
-	LineItemFilterValue_SAVINGS_PLAN_NEGATION = LineItemFilterValue.AddMember("SAVINGS_PLAN_NEGATION", smithyprelude.Unit)
-
-	_LineItemFilterValuesList_member = _LineItemFilterValuesList.AddMember("member", LineItemFilterValue)
-
-	LineItemFilter_Attribute = LineItemFilter.AddMember("Attribute", LineItemFilterAttributeName)
-
-	LineItemFilter_MatchOption = LineItemFilter.AddMember("MatchOption", MatchOption)
-
-	LineItemFilter_Values = LineItemFilter.AddMember("Values", _LineItemFilterValuesList)
-
-	LineItemFilter_AttributeValues = LineItemFilter.AddMember("AttributeValues", _AttributeValueList)
-
-	_LineItemFiltersList_member = _LineItemFiltersList.AddMember("member", LineItemFilter)
-
-	CustomLineItemChargeDetails_Flat = CustomLineItemChargeDetails.AddMember("Flat", CustomLineItemFlatChargeDetails)
-
-	CustomLineItemChargeDetails_Percentage = CustomLineItemChargeDetails.AddMember("Percentage", CustomLineItemPercentageChargeDetails)
-
-	CustomLineItemChargeDetails_Type = CustomLineItemChargeDetails.AddMember("Type", CustomLineItemType)
-
-	CustomLineItemChargeDetails_LineItemFilters = CustomLineItemChargeDetails.AddMember("LineItemFilters", _LineItemFiltersList)
-
-	ListCustomLineItemFlatChargeDetails_ChargeValue = ListCustomLineItemFlatChargeDetails.AddMember("ChargeValue", _CustomLineItemChargeValue)
-
-	ListCustomLineItemPercentageChargeDetails_PercentageValue = ListCustomLineItemPercentageChargeDetails.AddMember("PercentageValue", _CustomLineItemPercentageChargeValue)
-
-	ListCustomLineItemChargeDetails_Flat = ListCustomLineItemChargeDetails.AddMember("Flat", ListCustomLineItemFlatChargeDetails)
-
-	ListCustomLineItemChargeDetails_Percentage = ListCustomLineItemChargeDetails.AddMember("Percentage", ListCustomLineItemPercentageChargeDetails)
-
-	ListCustomLineItemChargeDetails_Type = ListCustomLineItemChargeDetails.AddMember("Type", CustomLineItemType)
-
-	ListCustomLineItemChargeDetails_LineItemFilters = ListCustomLineItemChargeDetails.AddMember("LineItemFilters", _LineItemFiltersList)
-
-	PresentationObject_Service = PresentationObject.AddMember("Service", _Service)
-
-	CustomLineItemListElement_Arn = CustomLineItemListElement.AddMember("Arn", _CustomLineItemArn)
-
-	CustomLineItemListElement_Name = CustomLineItemListElement.AddMember("Name", _CustomLineItemName)
-
-	CustomLineItemListElement_ChargeDetails = CustomLineItemListElement.AddMember("ChargeDetails", ListCustomLineItemChargeDetails)
-
-	CustomLineItemListElement_CurrencyCode = CustomLineItemListElement.AddMember("CurrencyCode", CurrencyCode)
-
-	CustomLineItemListElement_Description = CustomLineItemListElement.AddMember("Description", _CustomLineItemDescription)
-
-	CustomLineItemListElement_ProductCode = CustomLineItemListElement.AddMember("ProductCode", _CustomLineItemProductCode)
-
-	CustomLineItemListElement_BillingGroupArn = CustomLineItemListElement.AddMember("BillingGroupArn", _BillingGroupArn)
-
-	CustomLineItemListElement_CreationTime = CustomLineItemListElement.AddMember("CreationTime", _Instant)
-
-	CustomLineItemListElement_LastModifiedTime = CustomLineItemListElement.AddMember("LastModifiedTime", _Instant)
-
-	CustomLineItemListElement_AssociationSize = CustomLineItemListElement.AddMember("AssociationSize", _NumberOfAssociations)
-
-	CustomLineItemListElement_AccountId = CustomLineItemListElement.AddMember("AccountId", _AccountId)
-
-	CustomLineItemListElement_ComputationRule = CustomLineItemListElement.AddMember("ComputationRule", ComputationRuleEnum)
-
-	CustomLineItemListElement_PresentationDetails = CustomLineItemListElement.AddMember("PresentationDetails", PresentationObject)
-
-	_CustomLineItemList_member = _CustomLineItemList.AddMember("member", CustomLineItemListElement)
-
-	_CustomLineItemNameList_member = _CustomLineItemNameList.AddMember("member", _CustomLineItemName)
-
-	CustomLineItemRelationship_PARENT = CustomLineItemRelationship.AddMember("PARENT", smithyprelude.Unit)
-
-	CustomLineItemRelationship_CHILD = CustomLineItemRelationship.AddMember("CHILD", smithyprelude.Unit)
-
-	CustomLineItemVersionListElement_Name = CustomLineItemVersionListElement.AddMember("Name", _CustomLineItemName)
-
-	CustomLineItemVersionListElement_ChargeDetails = CustomLineItemVersionListElement.AddMember("ChargeDetails", ListCustomLineItemChargeDetails)
-
-	CustomLineItemVersionListElement_CurrencyCode = CustomLineItemVersionListElement.AddMember("CurrencyCode", CurrencyCode)
-
-	CustomLineItemVersionListElement_Description = CustomLineItemVersionListElement.AddMember("Description", _CustomLineItemDescription)
-
-	CustomLineItemVersionListElement_ProductCode = CustomLineItemVersionListElement.AddMember("ProductCode", _CustomLineItemProductCode)
-
-	CustomLineItemVersionListElement_BillingGroupArn = CustomLineItemVersionListElement.AddMember("BillingGroupArn", _BillingGroupArn)
-
-	CustomLineItemVersionListElement_CreationTime = CustomLineItemVersionListElement.AddMember("CreationTime", _Instant)
-
-	CustomLineItemVersionListElement_LastModifiedTime = CustomLineItemVersionListElement.AddMember("LastModifiedTime", _Instant)
-
-	CustomLineItemVersionListElement_AssociationSize = CustomLineItemVersionListElement.AddMember("AssociationSize", _NumberOfAssociations)
-
-	CustomLineItemVersionListElement_StartBillingPeriod = CustomLineItemVersionListElement.AddMember("StartBillingPeriod", _BillingPeriod)
-
-	CustomLineItemVersionListElement_EndBillingPeriod = CustomLineItemVersionListElement.AddMember("EndBillingPeriod", _BillingPeriod)
-
-	CustomLineItemVersionListElement_Arn = CustomLineItemVersionListElement.AddMember("Arn", _CustomLineItemArn)
-
-	CustomLineItemVersionListElement_StartTime = CustomLineItemVersionListElement.AddMember("StartTime", _Instant)
-
-	CustomLineItemVersionListElement_AccountId = CustomLineItemVersionListElement.AddMember("AccountId", _AccountId)
-
-	CustomLineItemVersionListElement_ComputationRule = CustomLineItemVersionListElement.AddMember("ComputationRule", ComputationRuleEnum)
-
-	CustomLineItemVersionListElement_PresentationDetails = CustomLineItemVersionListElement.AddMember("PresentationDetails", PresentationObject)
-
-	_CustomLineItemVersionList_member = _CustomLineItemVersionList.AddMember("member", CustomLineItemVersionListElement)
-
-	DisassociateResourceResponseElement_Arn = DisassociateResourceResponseElement.AddMember("Arn", _CustomLineItemAssociationElement)
-
-	DisassociateResourceResponseElement_Error = DisassociateResourceResponseElement.AddMember("Error", AssociateResourceError)
-
-	_DisassociateResourcesResponseList_member = _DisassociateResourcesResponseList.AddMember("member", DisassociateResourceResponseElement)
-
-	FreeTierConfig_Activated = FreeTierConfig.AddMember("Activated", _TieringActivated)
-
-	GroupByAttributeName_PRODUCT_NAME = GroupByAttributeName.AddMember("PRODUCT_NAME", smithyprelude.Unit)
-
-	GroupByAttributeName_BILLING_PERIOD = GroupByAttributeName.AddMember("BILLING_PERIOD", smithyprelude.Unit)
-
-	_GroupByAttributesList_member = _GroupByAttributesList.AddMember("member", GroupByAttributeName)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ListAccountAssociationsFilter_Association = ListAccountAssociationsFilter.AddMember("Association", _Association)
-
-	ListAccountAssociationsFilter_AccountId = ListAccountAssociationsFilter.AddMember("AccountId", _AccountId)
-
-	ListAccountAssociationsFilter_AccountIds = ListAccountAssociationsFilter.AddMember("AccountIds", _AccountIdFilterList)
-
-	ListBillingGroupCostReportsFilter_BillingGroupArns = ListBillingGroupCostReportsFilter.AddMember("BillingGroupArns", _BillingGroupArnList)
-
-	_PrimaryAccountIdList_member = _PrimaryAccountIdList.AddMember("member", _AccountId)
-
-	SearchOption_STARTS_WITH = SearchOption.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	StringSearch_SearchOption = StringSearch.AddMember("SearchOption", SearchOption)
-
-	StringSearch_SearchValue = StringSearch.AddMember("SearchValue", _SearchValue)
-
-	_StringSearches_member = _StringSearches.AddMember("member", StringSearch)
-
-	_ResponsibilityTransferArnsList_member = _ResponsibilityTransferArnsList.AddMember("member", _ResponsibilityTransferArn)
-
-	ListBillingGroupsFilter_Arns = ListBillingGroupsFilter.AddMember("Arns", _BillingGroupArnList)
-
-	ListBillingGroupsFilter_PricingPlan = ListBillingGroupsFilter.AddMember("PricingPlan", _PricingPlanFullArn)
-
-	ListBillingGroupsFilter_Statuses = ListBillingGroupsFilter.AddMember("Statuses", _BillingGroupStatusList)
-
-	ListBillingGroupsFilter_AutoAssociate = ListBillingGroupsFilter.AddMember("AutoAssociate", smithyprelude.Boolean)
-
-	ListBillingGroupsFilter_PrimaryAccountIds = ListBillingGroupsFilter.AddMember("PrimaryAccountIds", _PrimaryAccountIdList)
-
-	ListBillingGroupsFilter_BillingGroupTypes = ListBillingGroupsFilter.AddMember("BillingGroupTypes", _BillingGroupTypeList)
-
-	ListBillingGroupsFilter_Names = ListBillingGroupsFilter.AddMember("Names", _StringSearches)
-
-	ListBillingGroupsFilter_ResponsibilityTransferArns = ListBillingGroupsFilter.AddMember("ResponsibilityTransferArns", _ResponsibilityTransferArnsList)
-
-	ListCustomLineItemsFilter_Names = ListCustomLineItemsFilter.AddMember("Names", _CustomLineItemNameList)
-
-	ListCustomLineItemsFilter_BillingGroups = ListCustomLineItemsFilter.AddMember("BillingGroups", _BillingGroupArnList)
-
-	ListCustomLineItemsFilter_Arns = ListCustomLineItemsFilter.AddMember("Arns", _CustomLineItemArns)
-
-	ListCustomLineItemsFilter_AccountIds = ListCustomLineItemsFilter.AddMember("AccountIds", _AccountIdList)
-
-	ListCustomLineItemVersionsBillingPeriodRangeFilter_StartBillingPeriod = ListCustomLineItemVersionsBillingPeriodRangeFilter.AddMember("StartBillingPeriod", _BillingPeriod)
-
-	ListCustomLineItemVersionsBillingPeriodRangeFilter_EndBillingPeriod = ListCustomLineItemVersionsBillingPeriodRangeFilter.AddMember("EndBillingPeriod", _BillingPeriod)
-
-	ListCustomLineItemVersionsFilter_BillingPeriodRange = ListCustomLineItemVersionsFilter.AddMember("BillingPeriodRange", ListCustomLineItemVersionsBillingPeriodRangeFilter)
-
-	_PricingPlanArns_member = _PricingPlanArns.AddMember("member", _PricingPlanArn)
-
-	ListPricingPlansFilter_Arns = ListPricingPlansFilter.AddMember("Arns", _PricingPlanArns)
-
-	_PricingRuleArns_member = _PricingRuleArns.AddMember("member", _PricingRuleArn)
-
-	ListPricingRulesFilter_Arns = ListPricingRulesFilter.AddMember("Arns", _PricingRuleArns)
-
-	ListResourcesAssociatedToCustomLineItemFilter_Relationship = ListResourcesAssociatedToCustomLineItemFilter.AddMember("Relationship", CustomLineItemRelationship)
-
-	ListResourcesAssociatedToCustomLineItemResponseElement_Arn = ListResourcesAssociatedToCustomLineItemResponseElement.AddMember("Arn", _CustomLineItemAssociationElement)
-
-	ListResourcesAssociatedToCustomLineItemResponseElement_Relationship = ListResourcesAssociatedToCustomLineItemResponseElement.AddMember("Relationship", CustomLineItemRelationship)
-
-	ListResourcesAssociatedToCustomLineItemResponseElement_EndBillingPeriod = ListResourcesAssociatedToCustomLineItemResponseElement.AddMember("EndBillingPeriod", _BillingPeriod)
-
-	_ListResourcesAssociatedToCustomLineItemResponseList_member = _ListResourcesAssociatedToCustomLineItemResponseList.AddMember("member", ListResourcesAssociatedToCustomLineItemResponseElement)
-
-	PricingPlanListElement_Name = PricingPlanListElement.AddMember("Name", _PricingPlanName)
-
-	PricingPlanListElement_Arn = PricingPlanListElement.AddMember("Arn", _PricingPlanArn)
-
-	PricingPlanListElement_Description = PricingPlanListElement.AddMember("Description", _PricingPlanDescription)
-
-	PricingPlanListElement_Size = PricingPlanListElement.AddMember("Size", _NumberOfAssociatedPricingRules)
-
-	PricingPlanListElement_CreationTime = PricingPlanListElement.AddMember("CreationTime", _Instant)
-
-	PricingPlanListElement_LastModifiedTime = PricingPlanListElement.AddMember("LastModifiedTime", _Instant)
-
-	_PricingPlanList_member = _PricingPlanList.AddMember("member", PricingPlanListElement)
-
-	_PricingRuleArnsInput_member = _PricingRuleArnsInput.AddMember("member", _PricingRuleArn)
-
-	_PricingRuleArnsNonEmptyInput_member = _PricingRuleArnsNonEmptyInput.AddMember("member", _PricingRuleArn)
-
-	PricingRuleScope_GLOBAL = PricingRuleScope.AddMember("GLOBAL", smithyprelude.Unit)
-
-	PricingRuleScope_SERVICE = PricingRuleScope.AddMember("SERVICE", smithyprelude.Unit)
-
-	PricingRuleScope_BILLING_ENTITY = PricingRuleScope.AddMember("BILLING_ENTITY", smithyprelude.Unit)
-
-	PricingRuleScope_SKU = PricingRuleScope.AddMember("SKU", smithyprelude.Unit)
-
-	PricingRuleType_MARKUP = PricingRuleType.AddMember("MARKUP", smithyprelude.Unit)
-
-	PricingRuleType_DISCOUNT = PricingRuleType.AddMember("DISCOUNT", smithyprelude.Unit)
-
-	PricingRuleType_TIERING = PricingRuleType.AddMember("TIERING", smithyprelude.Unit)
-
-	Tiering_FreeTier = Tiering.AddMember("FreeTier", FreeTierConfig)
-
-	Tiering_CustomTiers = Tiering.AddMember("CustomTiers", _CustomTiersList)
-
-	PricingRuleListElement_Name = PricingRuleListElement.AddMember("Name", _PricingRuleName)
-
-	PricingRuleListElement_Arn = PricingRuleListElement.AddMember("Arn", _PricingRuleArn)
-
-	PricingRuleListElement_Description = PricingRuleListElement.AddMember("Description", _PricingRuleDescription)
-
-	PricingRuleListElement_Scope = PricingRuleListElement.AddMember("Scope", PricingRuleScope)
-
-	PricingRuleListElement_Type = PricingRuleListElement.AddMember("Type", PricingRuleType)
-
-	PricingRuleListElement_ModifierPercentage = PricingRuleListElement.AddMember("ModifierPercentage", _ModifierPercentage)
-
-	PricingRuleListElement_Service = PricingRuleListElement.AddMember("Service", _Service)
-
-	PricingRuleListElement_AssociatedPricingPlanCount = PricingRuleListElement.AddMember("AssociatedPricingPlanCount", _NumberOfPricingPlansAssociatedWith)
-
-	PricingRuleListElement_CreationTime = PricingRuleListElement.AddMember("CreationTime", _Instant)
-
-	PricingRuleListElement_LastModifiedTime = PricingRuleListElement.AddMember("LastModifiedTime", _Instant)
-
-	PricingRuleListElement_BillingEntity = PricingRuleListElement.AddMember("BillingEntity", _BillingEntity)
-
-	PricingRuleListElement_Tiering = PricingRuleListElement.AddMember("Tiering", Tiering)
-
-	PricingRuleListElement_UsageType = PricingRuleListElement.AddMember("UsageType", _UsageType)
-
-	PricingRuleListElement_Operation = PricingRuleListElement.AddMember("Operation", _Operation)
-
-	_PricingRuleList_member = _PricingRuleList.AddMember("member", PricingRuleListElement)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _String)
-
-	ServiceLimitExceededException_Message = ServiceLimitExceededException.AddMember("Message", _String)
-
-	ServiceLimitExceededException_ResourceId = ServiceLimitExceededException.AddMember("ResourceId", _String)
-
-	ServiceLimitExceededException_ResourceType = ServiceLimitExceededException.AddMember("ResourceType", _String)
-
-	ServiceLimitExceededException_LimitCode = ServiceLimitExceededException.AddMember("LimitCode", _String)
-
-	ServiceLimitExceededException_ServiceCode = ServiceLimitExceededException.AddMember("ServiceCode", _String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _String)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	UpdateBillingGroupAccountGrouping_AutoAssociate = UpdateBillingGroupAccountGrouping.AddMember("AutoAssociate", smithyprelude.Boolean)
-
-	UpdateBillingGroupAccountGrouping_ResponsibilityTransferArn = UpdateBillingGroupAccountGrouping.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	UpdateCustomLineItemFlatChargeDetails_ChargeValue = UpdateCustomLineItemFlatChargeDetails.AddMember("ChargeValue", _CustomLineItemChargeValue)
-
-	UpdateCustomLineItemPercentageChargeDetails_PercentageValue = UpdateCustomLineItemPercentageChargeDetails.AddMember("PercentageValue", _CustomLineItemPercentageChargeValue)
-
-	UpdateCustomLineItemChargeDetails_Flat = UpdateCustomLineItemChargeDetails.AddMember("Flat", UpdateCustomLineItemFlatChargeDetails)
-
-	UpdateCustomLineItemChargeDetails_Percentage = UpdateCustomLineItemChargeDetails.AddMember("Percentage", UpdateCustomLineItemPercentageChargeDetails)
-
-	UpdateCustomLineItemChargeDetails_LineItemFilters = UpdateCustomLineItemChargeDetails.AddMember("LineItemFilters", _LineItemFiltersList)
-
-	UpdateFreeTierConfig_Activated = UpdateFreeTierConfig.AddMember("Activated", _TieringActivated)
-
-	UpdateTieringInput_FreeTier = UpdateTieringInput.AddMember("FreeTier", UpdateFreeTierConfig)
-
-	UpdateTieringInput_CustomTiers = UpdateTieringInput.AddMember("CustomTiers", _CustomTiersList)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionReason_PRIMARY_NOT_ASSOCIATED = ValidationExceptionReason.AddMember("PRIMARY_NOT_ASSOCIATED", smithyprelude.Unit)
-
-	ValidationExceptionReason_PRIMARY_CANNOT_DISASSOCIATE = ValidationExceptionReason.AddMember("PRIMARY_CANNOT_DISASSOCIATE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ACCOUNTS_NOT_ASSOCIATED = ValidationExceptionReason.AddMember("ACCOUNTS_NOT_ASSOCIATED", smithyprelude.Unit)
-
-	ValidationExceptionReason_ACCOUNTS_ALREADY_ASSOCIATED = ValidationExceptionReason.AddMember("ACCOUNTS_ALREADY_ASSOCIATED", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_PRIMARY_ACCOUNT = ValidationExceptionReason.AddMember("ILLEGAL_PRIMARY_ACCOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_ACCOUNTS = ValidationExceptionReason.AddMember("ILLEGAL_ACCOUNTS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISMATCHED_BILLINGGROUP_ARN = ValidationExceptionReason.AddMember("MISMATCHED_BILLINGGROUP_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_BILLINGGROUP = ValidationExceptionReason.AddMember("MISSING_BILLINGGROUP", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISMATCHED_CUSTOMLINEITEM_ARN = ValidationExceptionReason.AddMember("MISMATCHED_CUSTOMLINEITEM_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_BILLING_PERIOD = ValidationExceptionReason.AddMember("ILLEGAL_BILLING_PERIOD", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_BILLING_PERIOD_RANGE = ValidationExceptionReason.AddMember("ILLEGAL_BILLING_PERIOD_RANGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_TOO_MANY_ACCOUNTS_IN_REQUEST = ValidationExceptionReason.AddMember("TOO_MANY_ACCOUNTS_IN_REQUEST", smithyprelude.Unit)
-
-	ValidationExceptionReason_DUPLICATE_ACCOUNT = ValidationExceptionReason.AddMember("DUPLICATE_ACCOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_BILLING_GROUP_STATUS = ValidationExceptionReason.AddMember("INVALID_BILLING_GROUP_STATUS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISMATCHED_PRICINGPLAN_ARN = ValidationExceptionReason.AddMember("MISMATCHED_PRICINGPLAN_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PRICINGPLAN = ValidationExceptionReason.AddMember("MISSING_PRICINGPLAN", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISMATCHED_PRICINGRULE_ARN = ValidationExceptionReason.AddMember("MISMATCHED_PRICINGRULE_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_DUPLICATE_PRICINGRULE_ARNS = ValidationExceptionReason.AddMember("DUPLICATE_PRICINGRULE_ARNS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_COSTCATEGORY = ValidationExceptionReason.AddMember("MISSING_COSTCATEGORY", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_EXPRESSION = ValidationExceptionReason.AddMember("ILLEGAL_EXPRESSION", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_SCOPE = ValidationExceptionReason.AddMember("ILLEGAL_SCOPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_SERVICE = ValidationExceptionReason.AddMember("ILLEGAL_SERVICE", smithyprelude.Unit)
-
-	ValidationExceptionReason_PRICINGRULES_NOT_EXIST = ValidationExceptionReason.AddMember("PRICINGRULES_NOT_EXIST", smithyprelude.Unit)
-
-	ValidationExceptionReason_PRICINGRULES_ALREADY_ASSOCIATED = ValidationExceptionReason.AddMember("PRICINGRULES_ALREADY_ASSOCIATED", smithyprelude.Unit)
-
-	ValidationExceptionReason_PRICINGRULES_NOT_ASSOCIATED = ValidationExceptionReason.AddMember("PRICINGRULES_NOT_ASSOCIATED", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_TIME_RANGE = ValidationExceptionReason.AddMember("INVALID_TIME_RANGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_BILLINGVIEW_ARN = ValidationExceptionReason.AddMember("INVALID_BILLINGVIEW_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISMATCHED_BILLINGVIEW_ARN = ValidationExceptionReason.AddMember("MISMATCHED_BILLINGVIEW_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM = ValidationExceptionReason.AddMember("ILLEGAL_CUSTOMLINEITEM", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_CUSTOMLINEITEM = ValidationExceptionReason.AddMember("MISSING_CUSTOMLINEITEM", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_UPDATE = ValidationExceptionReason.AddMember("ILLEGAL_CUSTOMLINEITEM_UPDATE", smithyprelude.Unit)
-
-	ValidationExceptionReason_TOO_MANY_CUSTOMLINEITEMS_IN_REQUEST = ValidationExceptionReason.AddMember("TOO_MANY_CUSTOMLINEITEMS_IN_REQUEST", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_CHARGE_DETAILS = ValidationExceptionReason.AddMember("ILLEGAL_CHARGE_DETAILS", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_UPDATE_CHARGE_DETAILS = ValidationExceptionReason.AddMember("ILLEGAL_UPDATE_CHARGE_DETAILS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_ARN = ValidationExceptionReason.AddMember("INVALID_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_RESOURCE_ARNS = ValidationExceptionReason.AddMember("ILLEGAL_RESOURCE_ARNS", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_MODIFICATION = ValidationExceptionReason.AddMember("ILLEGAL_CUSTOMLINEITEM_MODIFICATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_LINKED_ACCOUNT_IDS = ValidationExceptionReason.AddMember("MISSING_LINKED_ACCOUNT_IDS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MULTIPLE_LINKED_ACCOUNT_IDS = ValidationExceptionReason.AddMember("MULTIPLE_LINKED_ACCOUNT_IDS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PRICING_PLAN_ARN = ValidationExceptionReason.AddMember("MISSING_PRICING_PLAN_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_MULTIPLE_PRICING_PLAN_ARN = ValidationExceptionReason.AddMember("MULTIPLE_PRICING_PLAN_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_CHILD_ASSOCIATE_RESOURCE = ValidationExceptionReason.AddMember("ILLEGAL_CHILD_ASSOCIATE_RESOURCE", smithyprelude.Unit)
-
-	ValidationExceptionReason_CUSTOM_LINE_ITEM_ASSOCIATION_EXISTS = ValidationExceptionReason.AddMember("CUSTOM_LINE_ITEM_ASSOCIATION_EXISTS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_BILLING_GROUP = ValidationExceptionReason.AddMember("INVALID_BILLING_GROUP", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_BILLING_PERIOD_FOR_OPERATION = ValidationExceptionReason.AddMember("INVALID_BILLING_PERIOD_FOR_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_BILLING_ENTITY = ValidationExceptionReason.AddMember("ILLEGAL_BILLING_ENTITY", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_MODIFIER_PERCENTAGE = ValidationExceptionReason.AddMember("ILLEGAL_MODIFIER_PERCENTAGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_TYPE = ValidationExceptionReason.AddMember("ILLEGAL_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_BILLING_GROUP_TYPE = ValidationExceptionReason.AddMember("ILLEGAL_BILLING_GROUP_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_BILLING_GROUP_PRICING_PLAN = ValidationExceptionReason.AddMember("ILLEGAL_BILLING_GROUP_PRICING_PLAN", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_ENDED_BILLINGGROUP = ValidationExceptionReason.AddMember("ILLEGAL_ENDED_BILLINGGROUP", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_TIERING_INPUT = ValidationExceptionReason.AddMember("ILLEGAL_TIERING_INPUT", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_OPERATION = ValidationExceptionReason.AddMember("ILLEGAL_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_USAGE_TYPE = ValidationExceptionReason.AddMember("ILLEGAL_USAGE_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_SKU_COMBO = ValidationExceptionReason.AddMember("INVALID_SKU_COMBO", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_FILTER = ValidationExceptionReason.AddMember("INVALID_FILTER", smithyprelude.Unit)
-
-	ValidationExceptionReason_TOO_MANY_AUTO_ASSOCIATE_BILLING_GROUPS = ValidationExceptionReason.AddMember("TOO_MANY_AUTO_ASSOCIATE_BILLING_GROUPS", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_DELETE_AUTO_ASSOCIATE_BILLING_GROUP = ValidationExceptionReason.AddMember("CANNOT_DELETE_AUTO_ASSOCIATE_BILLING_GROUP", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_ACCOUNT_ID = ValidationExceptionReason.AddMember("ILLEGAL_ACCOUNT_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_BILLING_GROUP_ALREADY_EXIST_IN_CURRENT_BILLING_PERIOD = ValidationExceptionReason.AddMember("BILLING_GROUP_ALREADY_EXIST_IN_CURRENT_BILLING_PERIOD", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_COMPUTATION_RULE = ValidationExceptionReason.AddMember("ILLEGAL_COMPUTATION_RULE", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_LINE_ITEM_FILTER = ValidationExceptionReason.AddMember("ILLEGAL_LINE_ITEM_FILTER", smithyprelude.Unit)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", _String)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", _String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _String)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	ValidationException_Fields = ValidationException.AddMember("Fields", _ValidationExceptionFieldList)
-
-	AssociateAccountsInput_Arn = AssociateAccountsInput.AddMember("Arn", _BillingGroupArn)
-
-	AssociateAccountsInput_AccountIds = AssociateAccountsInput.AddMember("AccountIds", _AccountIdList)
-
-	AssociateAccountsOutput_Arn = AssociateAccountsOutput.AddMember("Arn", _BillingGroupArn)
-
-	AssociatePricingRulesInput_Arn = AssociatePricingRulesInput.AddMember("Arn", _PricingPlanArn)
-
-	AssociatePricingRulesInput_PricingRuleArns = AssociatePricingRulesInput.AddMember("PricingRuleArns", _PricingRuleArnsNonEmptyInput)
-
-	AssociatePricingRulesOutput_Arn = AssociatePricingRulesOutput.AddMember("Arn", _PricingPlanArn)
-
-	BatchAssociateResourcesToCustomLineItemInput_TargetArn = BatchAssociateResourcesToCustomLineItemInput.AddMember("TargetArn", _CustomLineItemArn)
-
-	BatchAssociateResourcesToCustomLineItemInput_ResourceArns = BatchAssociateResourcesToCustomLineItemInput.AddMember("ResourceArns", _CustomLineItemBatchAssociationsList)
-
-	BatchAssociateResourcesToCustomLineItemInput_BillingPeriodRange = BatchAssociateResourcesToCustomLineItemInput.AddMember("BillingPeriodRange", CustomLineItemBillingPeriodRange)
-
-	BatchAssociateResourcesToCustomLineItemOutput_SuccessfullyAssociatedResources = BatchAssociateResourcesToCustomLineItemOutput.AddMember("SuccessfullyAssociatedResources", _AssociateResourcesResponseList)
-
-	BatchAssociateResourcesToCustomLineItemOutput_FailedAssociatedResources = BatchAssociateResourcesToCustomLineItemOutput.AddMember("FailedAssociatedResources", _AssociateResourcesResponseList)
-
-	BatchDisassociateResourcesFromCustomLineItemInput_TargetArn = BatchDisassociateResourcesFromCustomLineItemInput.AddMember("TargetArn", _CustomLineItemArn)
-
-	BatchDisassociateResourcesFromCustomLineItemInput_ResourceArns = BatchDisassociateResourcesFromCustomLineItemInput.AddMember("ResourceArns", _CustomLineItemBatchDisassociationsList)
-
-	BatchDisassociateResourcesFromCustomLineItemInput_BillingPeriodRange = BatchDisassociateResourcesFromCustomLineItemInput.AddMember("BillingPeriodRange", CustomLineItemBillingPeriodRange)
-
-	BatchDisassociateResourcesFromCustomLineItemOutput_SuccessfullyDisassociatedResources = BatchDisassociateResourcesFromCustomLineItemOutput.AddMember("SuccessfullyDisassociatedResources", _DisassociateResourcesResponseList)
-
-	BatchDisassociateResourcesFromCustomLineItemOutput_FailedDisassociatedResources = BatchDisassociateResourcesFromCustomLineItemOutput.AddMember("FailedDisassociatedResources", _DisassociateResourcesResponseList)
-
-	CreateBillingGroupInput_ClientToken = CreateBillingGroupInput.AddMember("ClientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateBillingGroupInput_Name = CreateBillingGroupInput.AddMember("Name", _BillingGroupName)
-
-	CreateBillingGroupInput_AccountGrouping = CreateBillingGroupInput.AddMember("AccountGrouping", AccountGrouping)
-
-	CreateBillingGroupInput_ComputationPreference = CreateBillingGroupInput.AddMember("ComputationPreference", ComputationPreference)
-
-	CreateBillingGroupInput_PrimaryAccountId = CreateBillingGroupInput.AddMember("PrimaryAccountId", _AccountId)
-
-	CreateBillingGroupInput_Description = CreateBillingGroupInput.AddMember("Description", _BillingGroupDescription)
-
-	CreateBillingGroupInput_Tags = CreateBillingGroupInput.AddMember("Tags", _TagMap)
-
-	CreateBillingGroupOutput_Arn = CreateBillingGroupOutput.AddMember("Arn", _BillingGroupArn)
-
-	CreateCustomLineItemInput_ClientToken = CreateCustomLineItemInput.AddMember("ClientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateCustomLineItemInput_Name = CreateCustomLineItemInput.AddMember("Name", _CustomLineItemName)
-
-	CreateCustomLineItemInput_Description = CreateCustomLineItemInput.AddMember("Description", _CustomLineItemDescription)
-
-	CreateCustomLineItemInput_BillingGroupArn = CreateCustomLineItemInput.AddMember("BillingGroupArn", _BillingGroupArn)
-
-	CreateCustomLineItemInput_BillingPeriodRange = CreateCustomLineItemInput.AddMember("BillingPeriodRange", CustomLineItemBillingPeriodRange)
-
-	CreateCustomLineItemInput_Tags = CreateCustomLineItemInput.AddMember("Tags", _TagMap)
-
-	CreateCustomLineItemInput_ChargeDetails = CreateCustomLineItemInput.AddMember("ChargeDetails", CustomLineItemChargeDetails)
-
-	CreateCustomLineItemInput_AccountId = CreateCustomLineItemInput.AddMember("AccountId", _AccountId)
-
-	CreateCustomLineItemInput_ComputationRule = CreateCustomLineItemInput.AddMember("ComputationRule", ComputationRuleEnum)
-
-	CreateCustomLineItemInput_PresentationDetails = CreateCustomLineItemInput.AddMember("PresentationDetails", PresentationObject)
-
-	CreateCustomLineItemOutput_Arn = CreateCustomLineItemOutput.AddMember("Arn", _CustomLineItemArn)
-
-	CreatePricingPlanInput_ClientToken = CreatePricingPlanInput.AddMember("ClientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreatePricingPlanInput_Name = CreatePricingPlanInput.AddMember("Name", _PricingPlanName)
-
-	CreatePricingPlanInput_Description = CreatePricingPlanInput.AddMember("Description", _PricingPlanDescription)
-
-	CreatePricingPlanInput_PricingRuleArns = CreatePricingPlanInput.AddMember("PricingRuleArns", _PricingRuleArnsInput)
-
-	CreatePricingPlanInput_Tags = CreatePricingPlanInput.AddMember("Tags", _TagMap)
-
-	CreatePricingPlanOutput_Arn = CreatePricingPlanOutput.AddMember("Arn", _PricingPlanArn)
-
-	CreatePricingRuleInput_ClientToken = CreatePricingRuleInput.AddMember("ClientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreatePricingRuleInput_Name = CreatePricingRuleInput.AddMember("Name", _PricingRuleName)
-
-	CreatePricingRuleInput_Description = CreatePricingRuleInput.AddMember("Description", _PricingRuleDescription)
-
-	CreatePricingRuleInput_Scope = CreatePricingRuleInput.AddMember("Scope", PricingRuleScope)
-
-	CreatePricingRuleInput_Type = CreatePricingRuleInput.AddMember("Type", PricingRuleType)
-
-	CreatePricingRuleInput_ModifierPercentage = CreatePricingRuleInput.AddMember("ModifierPercentage", _ModifierPercentage)
-
-	CreatePricingRuleInput_Service = CreatePricingRuleInput.AddMember("Service", _Service)
-
-	CreatePricingRuleInput_Tags = CreatePricingRuleInput.AddMember("Tags", _TagMap)
-
-	CreatePricingRuleInput_BillingEntity = CreatePricingRuleInput.AddMember("BillingEntity", _BillingEntity)
-
-	CreatePricingRuleInput_Tiering = CreatePricingRuleInput.AddMember("Tiering", CreateTieringInput)
-
-	CreatePricingRuleInput_UsageType = CreatePricingRuleInput.AddMember("UsageType", _UsageType)
-
-	CreatePricingRuleInput_Operation = CreatePricingRuleInput.AddMember("Operation", _Operation)
-
-	CreatePricingRuleOutput_Arn = CreatePricingRuleOutput.AddMember("Arn", _PricingRuleArn)
-
-	DeleteBillingGroupInput_Arn = DeleteBillingGroupInput.AddMember("Arn", _BillingGroupArn)
-
-	DeleteBillingGroupOutput_Arn = DeleteBillingGroupOutput.AddMember("Arn", _BillingGroupArn)
-
-	DeleteCustomLineItemInput_Arn = DeleteCustomLineItemInput.AddMember("Arn", _CustomLineItemArn)
-
-	DeleteCustomLineItemInput_BillingPeriodRange = DeleteCustomLineItemInput.AddMember("BillingPeriodRange", CustomLineItemBillingPeriodRange)
-
-	DeleteCustomLineItemOutput_Arn = DeleteCustomLineItemOutput.AddMember("Arn", _CustomLineItemArn)
-
-	DeletePricingPlanInput_Arn = DeletePricingPlanInput.AddMember("Arn", _PricingPlanArn)
-
-	DeletePricingPlanOutput_Arn = DeletePricingPlanOutput.AddMember("Arn", _PricingPlanArn)
-
-	DeletePricingRuleInput_Arn = DeletePricingRuleInput.AddMember("Arn", _PricingRuleArn)
-
-	DeletePricingRuleOutput_Arn = DeletePricingRuleOutput.AddMember("Arn", _PricingRuleArn)
-
-	DisassociateAccountsInput_Arn = DisassociateAccountsInput.AddMember("Arn", _BillingGroupArn)
-
-	DisassociateAccountsInput_AccountIds = DisassociateAccountsInput.AddMember("AccountIds", _AccountIdList)
-
-	DisassociateAccountsOutput_Arn = DisassociateAccountsOutput.AddMember("Arn", _BillingGroupArn)
-
-	DisassociatePricingRulesInput_Arn = DisassociatePricingRulesInput.AddMember("Arn", _PricingPlanArn)
-
-	DisassociatePricingRulesInput_PricingRuleArns = DisassociatePricingRulesInput.AddMember("PricingRuleArns", _PricingRuleArnsNonEmptyInput)
-
-	DisassociatePricingRulesOutput_Arn = DisassociatePricingRulesOutput.AddMember("Arn", _PricingPlanArn)
-
-	GetBillingGroupCostReportInput_Arn = GetBillingGroupCostReportInput.AddMember("Arn", _BillingGroupArn)
-
-	GetBillingGroupCostReportInput_BillingPeriodRange = GetBillingGroupCostReportInput.AddMember("BillingPeriodRange", BillingPeriodRange)
-
-	GetBillingGroupCostReportInput_GroupBy = GetBillingGroupCostReportInput.AddMember("GroupBy", _GroupByAttributesList)
-
-	GetBillingGroupCostReportInput_MaxResults = GetBillingGroupCostReportInput.AddMember("MaxResults", _MaxBillingGroupCostReportResults)
-
-	GetBillingGroupCostReportInput_NextToken = GetBillingGroupCostReportInput.AddMember("NextToken", _Token)
-
-	GetBillingGroupCostReportOutput_BillingGroupCostReportResults = GetBillingGroupCostReportOutput.AddMember("BillingGroupCostReportResults", _BillingGroupCostReportResultsList)
-
-	GetBillingGroupCostReportOutput_NextToken = GetBillingGroupCostReportOutput.AddMember("NextToken", _Token)
-
-	GetBillingTransferPreferenceInput_ResponsibilityTransferArn = GetBillingTransferPreferenceInput.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	GetBillingTransferPreferenceOutput_ResponsibilityTransferArn = GetBillingTransferPreferenceOutput.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	GetBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation = GetBillingTransferPreferenceOutput.AddMember("AutoBillingTransferBillingGroupCreation", AutoTransferBillingGroupCreationPreference)
-
-	GetBillingTransferPreferenceOutput_LastModifiedTime = GetBillingTransferPreferenceOutput.AddMember("LastModifiedTime", _Instant)
-
-	ListAccountAssociationsInput_BillingPeriod = ListAccountAssociationsInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListAccountAssociationsInput_Filters = ListAccountAssociationsInput.AddMember("Filters", ListAccountAssociationsFilter)
-
-	ListAccountAssociationsInput_NextToken = ListAccountAssociationsInput.AddMember("NextToken", _Token)
-
-	ListAccountAssociationsOutput_LinkedAccounts = ListAccountAssociationsOutput.AddMember("LinkedAccounts", _AccountAssociationsList)
-
-	ListAccountAssociationsOutput_NextToken = ListAccountAssociationsOutput.AddMember("NextToken", _Token)
-
-	ListBillingGroupCostReportsInput_BillingPeriod = ListBillingGroupCostReportsInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListBillingGroupCostReportsInput_MaxResults = ListBillingGroupCostReportsInput.AddMember("MaxResults", _MaxBillingGroupResults)
-
-	ListBillingGroupCostReportsInput_NextToken = ListBillingGroupCostReportsInput.AddMember("NextToken", _Token)
-
-	ListBillingGroupCostReportsInput_Filters = ListBillingGroupCostReportsInput.AddMember("Filters", ListBillingGroupCostReportsFilter)
-
-	ListBillingGroupCostReportsOutput_BillingGroupCostReports = ListBillingGroupCostReportsOutput.AddMember("BillingGroupCostReports", _BillingGroupCostReportList)
-
-	ListBillingGroupCostReportsOutput_NextToken = ListBillingGroupCostReportsOutput.AddMember("NextToken", _Token)
-
-	ListBillingGroupsInput_BillingPeriod = ListBillingGroupsInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListBillingGroupsInput_MaxResults = ListBillingGroupsInput.AddMember("MaxResults", _MaxBillingGroupResults)
-
-	ListBillingGroupsInput_NextToken = ListBillingGroupsInput.AddMember("NextToken", _Token)
-
-	ListBillingGroupsInput_Filters = ListBillingGroupsInput.AddMember("Filters", ListBillingGroupsFilter)
-
-	ListBillingGroupsOutput_BillingGroups = ListBillingGroupsOutput.AddMember("BillingGroups", _BillingGroupList)
-
-	ListBillingGroupsOutput_NextToken = ListBillingGroupsOutput.AddMember("NextToken", _Token)
-
-	ListCustomLineItemsInput_BillingPeriod = ListCustomLineItemsInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListCustomLineItemsInput_MaxResults = ListCustomLineItemsInput.AddMember("MaxResults", _MaxCustomLineItemResults)
-
-	ListCustomLineItemsInput_NextToken = ListCustomLineItemsInput.AddMember("NextToken", _Token)
-
-	ListCustomLineItemsInput_Filters = ListCustomLineItemsInput.AddMember("Filters", ListCustomLineItemsFilter)
-
-	ListCustomLineItemsOutput_CustomLineItems = ListCustomLineItemsOutput.AddMember("CustomLineItems", _CustomLineItemList)
-
-	ListCustomLineItemsOutput_NextToken = ListCustomLineItemsOutput.AddMember("NextToken", _Token)
-
-	ListCustomLineItemVersionsInput_Arn = ListCustomLineItemVersionsInput.AddMember("Arn", _CustomLineItemArn)
-
-	ListCustomLineItemVersionsInput_MaxResults = ListCustomLineItemVersionsInput.AddMember("MaxResults", _MaxCustomLineItemResults)
-
-	ListCustomLineItemVersionsInput_NextToken = ListCustomLineItemVersionsInput.AddMember("NextToken", _Token)
-
-	ListCustomLineItemVersionsInput_Filters = ListCustomLineItemVersionsInput.AddMember("Filters", ListCustomLineItemVersionsFilter)
-
-	ListCustomLineItemVersionsOutput_CustomLineItemVersions = ListCustomLineItemVersionsOutput.AddMember("CustomLineItemVersions", _CustomLineItemVersionList)
-
-	ListCustomLineItemVersionsOutput_NextToken = ListCustomLineItemVersionsOutput.AddMember("NextToken", _Token)
-
-	ListPricingPlansAssociatedWithPricingRuleInput_BillingPeriod = ListPricingPlansAssociatedWithPricingRuleInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingPlansAssociatedWithPricingRuleInput_PricingRuleArn = ListPricingPlansAssociatedWithPricingRuleInput.AddMember("PricingRuleArn", _PricingRuleArn)
-
-	ListPricingPlansAssociatedWithPricingRuleInput_MaxResults = ListPricingPlansAssociatedWithPricingRuleInput.AddMember("MaxResults", _MaxPricingRuleResults)
-
-	ListPricingPlansAssociatedWithPricingRuleInput_NextToken = ListPricingPlansAssociatedWithPricingRuleInput.AddMember("NextToken", _Token)
-
-	ListPricingPlansAssociatedWithPricingRuleOutput_BillingPeriod = ListPricingPlansAssociatedWithPricingRuleOutput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingPlansAssociatedWithPricingRuleOutput_PricingRuleArn = ListPricingPlansAssociatedWithPricingRuleOutput.AddMember("PricingRuleArn", _PricingRuleArn)
-
-	ListPricingPlansAssociatedWithPricingRuleOutput_PricingPlanArns = ListPricingPlansAssociatedWithPricingRuleOutput.AddMember("PricingPlanArns", _PricingPlanArns)
-
-	ListPricingPlansAssociatedWithPricingRuleOutput_NextToken = ListPricingPlansAssociatedWithPricingRuleOutput.AddMember("NextToken", _Token)
-
-	ListPricingPlansInput_BillingPeriod = ListPricingPlansInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingPlansInput_Filters = ListPricingPlansInput.AddMember("Filters", ListPricingPlansFilter)
-
-	ListPricingPlansInput_MaxResults = ListPricingPlansInput.AddMember("MaxResults", _MaxPricingPlanResults)
-
-	ListPricingPlansInput_NextToken = ListPricingPlansInput.AddMember("NextToken", _Token)
-
-	ListPricingPlansOutput_BillingPeriod = ListPricingPlansOutput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingPlansOutput_PricingPlans = ListPricingPlansOutput.AddMember("PricingPlans", _PricingPlanList)
-
-	ListPricingPlansOutput_NextToken = ListPricingPlansOutput.AddMember("NextToken", _Token)
-
-	ListPricingRulesAssociatedToPricingPlanInput_BillingPeriod = ListPricingRulesAssociatedToPricingPlanInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingRulesAssociatedToPricingPlanInput_PricingPlanArn = ListPricingRulesAssociatedToPricingPlanInput.AddMember("PricingPlanArn", _PricingPlanArn)
-
-	ListPricingRulesAssociatedToPricingPlanInput_MaxResults = ListPricingRulesAssociatedToPricingPlanInput.AddMember("MaxResults", _MaxPricingPlanResults)
-
-	ListPricingRulesAssociatedToPricingPlanInput_NextToken = ListPricingRulesAssociatedToPricingPlanInput.AddMember("NextToken", _Token)
-
-	ListPricingRulesAssociatedToPricingPlanOutput_BillingPeriod = ListPricingRulesAssociatedToPricingPlanOutput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingRulesAssociatedToPricingPlanOutput_PricingPlanArn = ListPricingRulesAssociatedToPricingPlanOutput.AddMember("PricingPlanArn", _PricingPlanArn)
-
-	ListPricingRulesAssociatedToPricingPlanOutput_PricingRuleArns = ListPricingRulesAssociatedToPricingPlanOutput.AddMember("PricingRuleArns", _PricingRuleArns)
-
-	ListPricingRulesAssociatedToPricingPlanOutput_NextToken = ListPricingRulesAssociatedToPricingPlanOutput.AddMember("NextToken", _Token)
-
-	ListPricingRulesInput_BillingPeriod = ListPricingRulesInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingRulesInput_Filters = ListPricingRulesInput.AddMember("Filters", ListPricingRulesFilter)
-
-	ListPricingRulesInput_MaxResults = ListPricingRulesInput.AddMember("MaxResults", _MaxPricingRuleResults)
-
-	ListPricingRulesInput_NextToken = ListPricingRulesInput.AddMember("NextToken", _Token)
-
-	ListPricingRulesOutput_BillingPeriod = ListPricingRulesOutput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListPricingRulesOutput_PricingRules = ListPricingRulesOutput.AddMember("PricingRules", _PricingRuleList)
-
-	ListPricingRulesOutput_NextToken = ListPricingRulesOutput.AddMember("NextToken", _Token)
-
-	ListResourcesAssociatedToCustomLineItemInput_BillingPeriod = ListResourcesAssociatedToCustomLineItemInput.AddMember("BillingPeriod", _BillingPeriod)
-
-	ListResourcesAssociatedToCustomLineItemInput_Arn = ListResourcesAssociatedToCustomLineItemInput.AddMember("Arn", _CustomLineItemArn)
-
-	ListResourcesAssociatedToCustomLineItemInput_MaxResults = ListResourcesAssociatedToCustomLineItemInput.AddMember("MaxResults", _MaxCustomLineItemResults)
-
-	ListResourcesAssociatedToCustomLineItemInput_NextToken = ListResourcesAssociatedToCustomLineItemInput.AddMember("NextToken", _Token)
-
-	ListResourcesAssociatedToCustomLineItemInput_Filters = ListResourcesAssociatedToCustomLineItemInput.AddMember("Filters", ListResourcesAssociatedToCustomLineItemFilter)
-
-	ListResourcesAssociatedToCustomLineItemOutput_Arn = ListResourcesAssociatedToCustomLineItemOutput.AddMember("Arn", _CustomLineItemArn)
-
-	ListResourcesAssociatedToCustomLineItemOutput_AssociatedResources = ListResourcesAssociatedToCustomLineItemOutput.AddMember("AssociatedResources", _ListResourcesAssociatedToCustomLineItemResponseList)
-
-	ListResourcesAssociatedToCustomLineItemOutput_NextToken = ListResourcesAssociatedToCustomLineItemOutput.AddMember("NextToken", _Token)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateBillingGroupInput_Arn = UpdateBillingGroupInput.AddMember("Arn", _BillingGroupArn)
-
-	UpdateBillingGroupInput_Name = UpdateBillingGroupInput.AddMember("Name", _BillingGroupName)
-
-	UpdateBillingGroupInput_Status = UpdateBillingGroupInput.AddMember("Status", BillingGroupStatus)
-
-	UpdateBillingGroupInput_ComputationPreference = UpdateBillingGroupInput.AddMember("ComputationPreference", ComputationPreference)
-
-	UpdateBillingGroupInput_Description = UpdateBillingGroupInput.AddMember("Description", _BillingGroupDescription)
-
-	UpdateBillingGroupInput_AccountGrouping = UpdateBillingGroupInput.AddMember("AccountGrouping", UpdateBillingGroupAccountGrouping)
-
-	UpdateBillingGroupOutput_Arn = UpdateBillingGroupOutput.AddMember("Arn", _BillingGroupArn)
-
-	UpdateBillingGroupOutput_Name = UpdateBillingGroupOutput.AddMember("Name", _BillingGroupName)
-
-	UpdateBillingGroupOutput_Description = UpdateBillingGroupOutput.AddMember("Description", _BillingGroupDescription)
-
-	UpdateBillingGroupOutput_PrimaryAccountId = UpdateBillingGroupOutput.AddMember("PrimaryAccountId", _AccountId)
-
-	UpdateBillingGroupOutput_PricingPlanArn = UpdateBillingGroupOutput.AddMember("PricingPlanArn", _PricingPlanArn)
-
-	UpdateBillingGroupOutput_Size = UpdateBillingGroupOutput.AddMember("Size", _NumberOfAccounts)
-
-	UpdateBillingGroupOutput_LastModifiedTime = UpdateBillingGroupOutput.AddMember("LastModifiedTime", _Instant)
-
-	UpdateBillingGroupOutput_Status = UpdateBillingGroupOutput.AddMember("Status", BillingGroupStatus)
-
-	UpdateBillingGroupOutput_StatusReason = UpdateBillingGroupOutput.AddMember("StatusReason", _BillingGroupStatusReason)
-
-	UpdateBillingGroupOutput_AccountGrouping = UpdateBillingGroupOutput.AddMember("AccountGrouping", UpdateBillingGroupAccountGrouping)
-
-	UpdateBillingTransferPreferenceInput_ClientToken = UpdateBillingTransferPreferenceInput.AddMember("ClientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	UpdateBillingTransferPreferenceInput_ResponsibilityTransferArn = UpdateBillingTransferPreferenceInput.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	UpdateBillingTransferPreferenceInput_AutoBillingTransferBillingGroupCreation = UpdateBillingTransferPreferenceInput.AddMember("AutoBillingTransferBillingGroupCreation", AutoTransferBillingGroupCreationPreference)
-
-	UpdateBillingTransferPreferenceOutput_ResponsibilityTransferArn = UpdateBillingTransferPreferenceOutput.AddMember("ResponsibilityTransferArn", _ResponsibilityTransferArn)
-
-	UpdateBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation = UpdateBillingTransferPreferenceOutput.AddMember("AutoBillingTransferBillingGroupCreation", AutoTransferBillingGroupCreationPreference)
-
-	UpdateBillingTransferPreferenceOutput_LastModifiedTime = UpdateBillingTransferPreferenceOutput.AddMember("LastModifiedTime", _Instant)
-
-	UpdateCustomLineItemInput_Arn = UpdateCustomLineItemInput.AddMember("Arn", _CustomLineItemArn)
-
-	UpdateCustomLineItemInput_Name = UpdateCustomLineItemInput.AddMember("Name", _CustomLineItemName)
-
-	UpdateCustomLineItemInput_Description = UpdateCustomLineItemInput.AddMember("Description", _CustomLineItemDescription)
-
-	UpdateCustomLineItemInput_ChargeDetails = UpdateCustomLineItemInput.AddMember("ChargeDetails", UpdateCustomLineItemChargeDetails)
-
-	UpdateCustomLineItemInput_BillingPeriodRange = UpdateCustomLineItemInput.AddMember("BillingPeriodRange", CustomLineItemBillingPeriodRange)
-
-	UpdateCustomLineItemOutput_Arn = UpdateCustomLineItemOutput.AddMember("Arn", _CustomLineItemArn)
-
-	UpdateCustomLineItemOutput_BillingGroupArn = UpdateCustomLineItemOutput.AddMember("BillingGroupArn", _BillingGroupFullArn)
-
-	UpdateCustomLineItemOutput_Name = UpdateCustomLineItemOutput.AddMember("Name", _CustomLineItemName)
-
-	UpdateCustomLineItemOutput_Description = UpdateCustomLineItemOutput.AddMember("Description", _CustomLineItemDescription)
-
-	UpdateCustomLineItemOutput_ChargeDetails = UpdateCustomLineItemOutput.AddMember("ChargeDetails", ListCustomLineItemChargeDetails)
-
-	UpdateCustomLineItemOutput_LastModifiedTime = UpdateCustomLineItemOutput.AddMember("LastModifiedTime", _Instant)
-
-	UpdateCustomLineItemOutput_AssociationSize = UpdateCustomLineItemOutput.AddMember("AssociationSize", _NumberOfAssociations)
-
-	UpdatePricingPlanInput_Arn = UpdatePricingPlanInput.AddMember("Arn", _PricingPlanArn)
-
-	UpdatePricingPlanInput_Name = UpdatePricingPlanInput.AddMember("Name", _PricingPlanName)
-
-	UpdatePricingPlanInput_Description = UpdatePricingPlanInput.AddMember("Description", _PricingPlanDescription)
-
-	UpdatePricingPlanOutput_Arn = UpdatePricingPlanOutput.AddMember("Arn", _PricingPlanArn)
-
-	UpdatePricingPlanOutput_Name = UpdatePricingPlanOutput.AddMember("Name", _PricingPlanName)
-
-	UpdatePricingPlanOutput_Description = UpdatePricingPlanOutput.AddMember("Description", _PricingPlanDescription)
-
-	UpdatePricingPlanOutput_Size = UpdatePricingPlanOutput.AddMember("Size", _NumberOfAssociatedPricingRules)
-
-	UpdatePricingPlanOutput_LastModifiedTime = UpdatePricingPlanOutput.AddMember("LastModifiedTime", _Instant)
-
-	UpdatePricingRuleInput_Arn = UpdatePricingRuleInput.AddMember("Arn", _PricingRuleArn)
-
-	UpdatePricingRuleInput_Name = UpdatePricingRuleInput.AddMember("Name", _PricingRuleName)
-
-	UpdatePricingRuleInput_Description = UpdatePricingRuleInput.AddMember("Description", _PricingRuleDescription)
-
-	UpdatePricingRuleInput_Type = UpdatePricingRuleInput.AddMember("Type", PricingRuleType)
-
-	UpdatePricingRuleInput_ModifierPercentage = UpdatePricingRuleInput.AddMember("ModifierPercentage", _ModifierPercentage)
-
-	UpdatePricingRuleInput_Tiering = UpdatePricingRuleInput.AddMember("Tiering", UpdateTieringInput)
-
-	UpdatePricingRuleOutput_Arn = UpdatePricingRuleOutput.AddMember("Arn", _PricingRuleArn)
-
-	UpdatePricingRuleOutput_Name = UpdatePricingRuleOutput.AddMember("Name", _PricingRuleName)
-
-	UpdatePricingRuleOutput_Description = UpdatePricingRuleOutput.AddMember("Description", _PricingRuleDescription)
-
-	UpdatePricingRuleOutput_Scope = UpdatePricingRuleOutput.AddMember("Scope", PricingRuleScope)
-
-	UpdatePricingRuleOutput_Type = UpdatePricingRuleOutput.AddMember("Type", PricingRuleType)
-
-	UpdatePricingRuleOutput_ModifierPercentage = UpdatePricingRuleOutput.AddMember("ModifierPercentage", _ModifierPercentage)
-
-	UpdatePricingRuleOutput_Service = UpdatePricingRuleOutput.AddMember("Service", _Service)
-
-	UpdatePricingRuleOutput_AssociatedPricingPlanCount = UpdatePricingRuleOutput.AddMember("AssociatedPricingPlanCount", _NumberOfPricingPlansAssociatedWith)
-
-	UpdatePricingRuleOutput_LastModifiedTime = UpdatePricingRuleOutput.AddMember("LastModifiedTime", _Instant)
-
-	UpdatePricingRuleOutput_BillingEntity = UpdatePricingRuleOutput.AddMember("BillingEntity", _BillingEntity)
-
-	UpdatePricingRuleOutput_Tiering = UpdatePricingRuleOutput.AddMember("Tiering", UpdateTieringInput)
-
-	UpdatePricingRuleOutput_UsageType = UpdatePricingRuleOutput.AddMember("UsageType", _UsageType)
-
-	UpdatePricingRuleOutput_Operation = UpdatePricingRuleOutput.AddMember("Operation", _Operation)
-
+const ns = "com.amazonaws.billingconductor"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egnaZ,
+	e197O,
+	eCG8u,
+	ekCzp,
+	eeMuf,
+	ehXHB,
+	envGK,
+	enxLf,
+	eLSR6,
+	ejF2P,
+	eFJ1P,
+	eABQA,
+	e5lo4,
+	eJCSU,
+	eC2AX,
+	eJf0X,
+	e2XFE,
+	efk52,
+	eTI6n,
+	eP1kH,
+	ekNX4,
+	eEjNl,
+	eLiXU,
+	eO9Km,
+	e9RVa,
+	e3vAy,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	e3chK,
+	eHpRd,
+	eSfFO,
+	e2eFP,
+	eSIAi,
+	eF2j1,
+	erhKV, exSnA,
+	ehR5d, eJIXM,
+	eBP2h, eb8h3, e2qHs, edD9A, es40e,
+	eUMab,
+	eg9iB, eNdAx, eku1M, eGyxx,
+	eB6R6,
+	exg98, eXIaL,
+	ee5n1, e9Uku,
+	ejeT1,
+	ec9eP,
+	eHcL5, eERJP, efT2z,
+	eJDJy, eAOe6, ebTf2, e06wi, eiWLI, eO50W,
+	eRrHT, eSgiN, eWx8l,
+	eZW5D, eqeJL,
+	eFqjp,
+	e1mJU, ekXLc, edyJT,
+	ekdbk, equUt,
+	ee00n,
+	eGfZW, eqrOT,
+	eeSiB, eh8nr, e8sAZ,
+	e7ee7,
+	eXayA,
+	eBAge,
+	ep2xw, e5FJG,
+	eOiHu, eAUM4, eAulJ, eNdO4, eOf42, en4Jb, evsv1,
+	e2Lvn, e6tY1,
+	eTKm2, eudKs, ewJfm, e80l0, emvq3, eue4H, eZfyh, ev9qF,
+	eUX7P, eWDv1,
+	eICCz,
+	ek7J3,
+	e5PhI, e8Owd,
+	eXbyS, e4Uuz, eG97h, e6Jfc, eYWSA, ezodz, etXAV, e3gDz, ebO3W, elHkT, e0M9X, eAwVZ, eRCxx,
+	e54cF,
+	eUcwF, eEvv0, ejYsS, eTQPp,
+	ejlCQ, eCMfn,
+	eo2Oa,
+	e3XJ9, ept9A, eeVHS,
+	eyytI, eKERG,
+	eHCWh,
+	eUa4J, eE3nH, ehQmt,
+	eMQq9,
+	eVcKa, epILv,
+	eEOib, eKAtB, eI9sp,
+	erXRE, eNc7w, eq6sr, eYDjQ, eQodh,
+	ee7bz, ebIC6, eNz44, ehpoc, eMSTN, eyamb, eHIex,
+	eQoue, eKMdk,
+	ekUoU, erOqQ, eUbgz,
+	ekXTP,
+	eFV2L, eSgwr, ey79F,
+	e4hIp,
+	eG1c4, erSFY,
+	e7Aa6,
+	eANJW, eG2b8,
+	erS9b, eWdyy,
+	eBhhX, erE7q,
+	eRS9F, eHhJN, e1MAN,
+	eh7TO, eZt8D, eTa7F, e1DwY, eQI0B,
+	e56D5,
+	eeIei,
+	eZJV3, eUFlB,
+	ehVpb, efXKd,
+	eHhUp, eZCfW, ep11f, ecZpQ, emSPX, ePPhz, egARU, edECA, e8Cud, eNmAl, eNv7k, eMDQP, eia5Y, e6vjo,
+	eX0y1,
+	eHfKz, eZU1S,
+	edXm9, eaVge, e3sgK,
+	e8iQB,
+	e3pmW,
+	eJ9K3, ebce9, eEwi0,
+	eUcVm, eCRXZ, eC3ea,
+	eYRqY, eU0mk,
+	ergFh, eDiYv, enWYL, eG4PB, eLW1A, ebUWi, eb1cY, ekuTm, e1D2z, eS3aH, efYnn, et4nX, eMHeq, ejtA1, e5gXf, e4Veo, eRLJA,
+	eQWL7, eKKdg, eMCKe, eoK7b,
+	e1psi,
+	euIDP,
+	en5md,
+	eVih8, eLd0G,
+	eZ7E5, eJLad, ehZIQ,
+	eQtrR, e5onH,
+	eClee, eLoYf,
+	eR3mX, eCjGX, eb5Pu,
+	eAu8Z, eQjJH,
+	eVkY4,
+	ew1MU, evx6u, e0cRp,
+	eopTU, e4Ceu, eK1m8, ekF44, ezIns,
+	e2TTe, eLmPn, eUgmp,
+	edM9I, eC2Xo,
+	eahCP, eJNz6,
+	ewIUq, emaWW,
+	eMNJB, eGGLq, ezRhx, e4Ba2,
+	eh0o3, eOMa7, esijZ,
+	ew8hJ, eg7vK,
+	eKTzS, ePuEd, eS69G, ewyfj, e6tsP, eyvNB, eaFZv, eLOuE, e6Q9c,
+	eXepV, eNfOp, exx5P, eJETr, eNkLv,
+	eCu6v, eVp1J,
+	eL3G0, em9v1,
+	eaFzf, efkzB, eVvIT, eKk0m, eq4KA,
+	esApO, ewiIS, elA6H,
+	eTWcT, egh2o,
+	empru, erQ8p,
+	eCTP9, erqwy,
+	eg0c9, ep1gW,
+	ekAyM, edBLt, exphL, e7bMW,
+	eeLFl, eDN0G,
+	e7vwW,
+	eh0dG,
+	eiPEs, eIGTA, e6uB7,
+	eDm3o,
+	exLOL,
+	eXsxD,
+	e14tF,
+	eEs84,
+	ecYVs,
+	eG4H4,
+	e5Hp9,
+	eS0ye,
+	efH3Y,
+	e81HJ,
+	ejdKg, ewLP0,
+	ebVKy,
+	eFtoz, ewYHZ,
+	efn58,
+	eZ9Na,
+	eRIBn, eqbYT,
+	eMoXR, etv7J, eihQ1, edK6x, eBvfz, epL96, esSbh,
+	emjIB,
+	eLy2r,
+	eE1b6, e1adW,
+	eDHcV, exiRo,
+	erUaF, e3n5b,
+	e4cgT,
+	eGM41, edICO,
+	eluoL, eVqRA, eX3ZB, eQi15, er8Qy, eOGng, e4n6t, ePcEO, epXfv, e2OeS, etYen, enXOH, egKG8, eBQbH, eRaw5,
+	etFXw,
+	e3FNq, eJb6G, e9Lha, eQoTP, eqqZu,
+	eZCBs, e1VkX, e16kE, eiYo1,
+	e0D9b, eMo89,
+	eOitW,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eJWxy,
+	edGbU, echbE,
+	eidPf,
+	eEqYt, esoil,
+	eAFCa,
+	eOT2R,
+	ezn4q, ey246, ekxp1, eb1FV, e4nOd, eZRWf,
+	eLdlk,
+	eKVQM, eFZO1, e3Fn5,
+	eYqKr, el34p,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, emGb8, eYM1G,
+	exTYH, eMcR9, eS5MO,
+	ez7R7,
+	eu3R1,
+	eeYyB, ekjXa, eVLgR,
+	evoYc, eARrE, et5Mj, eaeWw,
+	eavKp, eEeHc,
+	eTTKb, eehBB,
+	epl0b, eO0Wm,
+	eVCR8, e4PzS, eK5AX,
+	eJNbR,
+	eOfYK, ed9Ix, eD5fK, ePlHw,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct, eGva4, eK1pG, epcDr, eI6G7, eGPP7, eMG1j, eNK7I, e1o7i, e1Idv, ebv8h, ew0Zp, eman2, eMzUq, eCUa7, ekOIC, ePEz4, e8dyq, ehztc, ezfhG, en5nX, eiRFm, eRpcE, eXzvV, eGPEE, eZpCy, eq2cC, evL26, et2ET, eFOkh, ecgv9, eXR1V, eFJox, e0XDk, eJlpk, e0CGm, eNJrn, e8ipJ, e9JpR, eCzaC, edMzz, exEm8, eu1y5, eqm4C, eBqJh, e3bTY, e2cJb, e5v0c, eVpQL, eJrhb, eue8b, e7x9C, eVJ4A, e4MJt, eR5LP, elx7b, eTJDP, ej36d, eY5mJ, esImG, eAFXc, eneDW, e9GKI,
+	eVnpb, elHu6, eS7BZ,
+	eYEt5, eET8P,
+	exR63, ewAJY, eXkLj,
+	eJocu, eef1k,
+	eGYnV, ebNUK, e8Lib, eBdOY,
+	eTsnU, elZfg, eWOo3,
+	e5wax, eJfii, exvzN, em2XZ,
+	e9BVw, erVXt, eT5DW,
+	eXIJg, eeGu5, ey2Wf, eCBrV, eS2cE, eh6dG, eIBdC, ePuKn,
+	eSPm2, eXXrQ,
+	ee5wF, ezdas, eeKc4, ezDwQ, ev1L4, e4kkG, eLK6M, e5o5K, eeAfB, ePbOr, eRAth,
+	e8ug8, ee2bM,
+	e9yHL, ezaaG, evviJ, eBbVR, escB5, eK1PT,
+	e2N56, eWjJK,
+	eFSts, eAMFh, e2VHp, eKxBq, eJCsC, eoMYx, eNTaM, e9ZVC, em56B, eB82h, e1Bx6, e5o4Q, e5v8q,
+	eGGOv, e1ekg,
+	eAegy, eRGkd,
+	eB0Ny, elRIW,
+	ee3Wv, eTcow, e78rA,
+	enkHR, eI0or,
+	e7uMe, enDVe,
+	eWQ38, epx1Q,
+	edRn3, ei4a4,
+	eRvaJ, epYXu,
+	eIiya, e6Lly, e06Vy,
+	e0Nkh, eCeVH,
+	e4VWa, el60H, eG21R,
+	eZwrh, eVxnd,
+	eZSsR, eKxVm, ecB0w, eOO8m, eFlk2, eOXPH,
+	e94t5, et0E6, eUPeo,
+	eHFpH, ebWFU,
+	eVtmQ, ehzIi, eKcRW, ets70,
+	eYHfK, eXc6V, elKFL, eDgzp,
+	eGvpP, eYtlA, ea5my,
+	elw6d, esSHY, ezShw, e5NBl, esdNO,
+	eo4tS, eK9Jb, ekxJW,
+	eb5gg, eM4Q8, eVRQI, eCTm1, e4UqZ,
+	eo0Rk, eD08r, e4ap1,
+	eiiMA, eTwsv, eqj0s, ehQMm, e8yfx,
+	eg55b, eSYiG, eedGp,
+	eDTLe, ezchh, enOdz, e8eOq, eCD54,
+	erZZp, e0Lw9, edeee,
+	eUa2W, eZyXQ, e2QYq, eoStu, eEkoD,
+	eA9Q1, eCWjB, eklRO, e3Uma, e4KmC,
+	e71V5, epE31, eS57Y, eqNtb, eHe0B,
+	enRD0, eLIjP, e4q6h, exLEk,
+	eddb4, esKMk, e0SDh, eJCwu, evdbJ,
+	eZfyN, eqhaQ, eDUNB, ebKju, edd38,
+	exvgJ, eOVOR, eIljm, e4YeL, evGz4,
+	eEcFt, eA1Fa, erc1X, ePRRN,
+	elRHg, eDFGn, elohL, e0XIJ, e1vMU, eO9pA,
+	eRuEI, edCQQ, esZlq, eGiZ1,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eqAH4, eBGse, e3OYm, eKvLQ, et8zm, e3jCE, eq7qi,
+	eycBE, e0pVY, en3FJ, ehBYw, ehKY7, eodv0, ebBZv, eymBv, eKcDS, ePKmP, epSaG,
+	eetkU, ejMO9, eFcaZ, euY2d,
+	eT8ti, ejDm8, eFwEf, e0QT0,
+	eD4j7, eneDB, esdfa, eQjak, esTdF, eVrA3,
+	eRpMt, eOr1d, ep8qy, eKI77, eVwFy, eTgbF, e9dKZ, eTBdh,
+	eGtF8, ePiLa, eby0j, eBEa3,
+	e4mZy, esGyC, ehZ2U, e6mnR, etCEg, efWfS,
+	eUWyj, ee9pi, ennnl, eHcCs, e8r5J, eTd1z, ez9Yj,
+	eCmZn, eroDm, eZh5L, eBQZd, e79yx, etixg, eFqzM, eRZRP, eZYr8, eBV1j, eFBBQ, ezcxe, efY9i, eHeOB smithy.SchemaExtensions
+
+var ignaZ = n("AssociateAccounts")
+var i197O = n("AssociatePricingRules")
+var iCG8u = n("BatchAssociateResourcesToCustomLineItem")
+var ikCzp = n("BatchDisassociateResourcesFromCustomLineItem")
+var ieMuf = n("CreateBillingGroup")
+var ihXHB = n("CreateCustomLineItem")
+var invGK = n("CreatePricingPlan")
+var inxLf = n("CreatePricingRule")
+var iLSR6 = n("DeleteBillingGroup")
+var ijF2P = n("DeleteCustomLineItem")
+var iFJ1P = n("DeletePricingPlan")
+var iABQA = n("DeletePricingRule")
+var i5lo4 = n("DisassociateAccounts")
+var iJCSU = n("DisassociatePricingRules")
+var iC2AX = n("GetBillingGroupCostReport")
+var iJf0X = n("GetBillingTransferPreference")
+var i2XFE = n("ListAccountAssociations")
+var ifk52 = n("ListBillingGroupCostReports")
+var iTI6n = n("ListBillingGroups")
+var iP1kH = n("ListCustomLineItems")
+var ikNX4 = n("ListCustomLineItemVersions")
+var iEjNl = n("ListPricingPlans")
+var iLiXU = n("ListPricingPlansAssociatedWithPricingRule")
+var iO9Km = n("ListPricingRules")
+var i9RVa = n("ListPricingRulesAssociatedToPricingPlan")
+var i3vAy = n("ListResourcesAssociatedToCustomLineItem")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i3chK = n("UpdateBillingGroup")
+var iHpRd = n("UpdateBillingTransferPreference")
+var iSfFO = n("UpdateCustomLineItem")
+var i2eFP = n("UpdatePricingPlan")
+var iSIAi = n("UpdatePricingRule")
+var iF2j1 = n("AWSBillingConductor")
+var irhKV = n("AccessDeniedException")
+var ihR5d = n("AccountAssociationsList")
+var iBP2h = n("AccountAssociationsListElement")
+var iUMab = n("AccountEmail")
+var ig9iB = n("AccountGrouping")
+var iB6R6 = n("AccountId")
+var ixg98 = n("AccountIdFilterList")
+var ie5n1 = n("AccountIdList")
+var ijeT1 = n("AccountName")
+var ic9eP = n("Arn")
+var iHcL5 = n("AssociateResourceError")
+var iJDJy = n("AssociateResourceErrorReason")
+var iRrHT = n("AssociateResourceResponseElement")
+var iZW5D = n("AssociateResourcesResponseList")
+var iFqjp = n("Association")
+var i1mJU = n("Attribute")
+var ikdbk = n("AttributesList")
+var ie00n = n("AttributeValue")
+var iGfZW = n("AttributeValueList")
+var ieSiB = n("AutoTransferBillingGroupCreationPreference")
+var i7ee7 = n("AWSCost")
+var iXayA = n("BillingEntity")
+var iBAge = n("BillingGroupArn")
+var ip2xw = n("BillingGroupArnList")
+var iOiHu = n("BillingGroupCostReportElement")
+var i2Lvn = n("BillingGroupCostReportList")
+var iTKm2 = n("BillingGroupCostReportResultElement")
+var iUX7P = n("BillingGroupCostReportResultsList")
+var iICCz = n("BillingGroupDescription")
+var ik7J3 = n("BillingGroupFullArn")
+var i5PhI = n("BillingGroupList")
+var iXbyS = n("BillingGroupListElement")
+var i54cF = n("BillingGroupName")
+var iUcwF = n("BillingGroupStatus")
+var ijlCQ = n("BillingGroupStatusList")
+var io2Oa = n("BillingGroupStatusReason")
+var i3XJ9 = n("BillingGroupType")
+var iyytI = n("BillingGroupTypeList")
+var iHCWh = n("BillingPeriod")
+var iUa4J = n("BillingPeriodRange")
+var iMQq9 = n("ClientToken")
+var iVcKa = n("ComputationPreference")
+var iEOib = n("ComputationRuleEnum")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var iQoue = n("CreateFreeTierConfig")
+var ikUoU = n("CreateTieringInput")
+var ikXTP = n("Currency")
+var iFV2L = n("CurrencyCode")
+var i4hIp = n("CustomLineItemArn")
+var iG1c4 = n("CustomLineItemArns")
+var i7Aa6 = n("CustomLineItemAssociationElement")
+var iANJW = n("CustomLineItemAssociationsList")
+var irS9b = n("CustomLineItemBatchAssociationsList")
+var iBhhX = n("CustomLineItemBatchDisassociationsList")
+var iRS9F = n("CustomLineItemBillingPeriodRange")
+var ih7TO = n("CustomLineItemChargeDetails")
+var i56D5 = n("CustomLineItemChargeValue")
+var ieIei = n("CustomLineItemDescription")
+var iZJV3 = n("CustomLineItemFlatChargeDetails")
+var ihVpb = n("CustomLineItemList")
+var iHhUp = n("CustomLineItemListElement")
+var iX0y1 = n("CustomLineItemName")
+var iHfKz = n("CustomLineItemNameList")
+var idXm9 = n("CustomLineItemPercentageChargeDetails")
+var i8iQB = n("CustomLineItemPercentageChargeValue")
+var i3pmW = n("CustomLineItemProductCode")
+var iJ9K3 = n("CustomLineItemRelationship")
+var iUcVm = n("CustomLineItemType")
+var iYRqY = n("CustomLineItemVersionList")
+var irgFh = n("CustomLineItemVersionListElement")
+var iQWL7 = n("CustomTier")
+var i1psi = n("CustomTierBeginRangeInclusive")
+var iuIDP = n("CustomTierEndRangeExclusive")
+var in5md = n("CustomTierRateValue")
+var iVih8 = n("CustomTiersList")
+var iZ7E5 = n("DisassociateResourceResponseElement")
+var iQtrR = n("DisassociateResourcesResponseList")
+var iClee = n("FreeTierConfig")
+var iR3mX = n("GroupByAttributeName")
+var iAu8Z = n("GroupByAttributesList")
+var iVkY4 = n("Instant")
+var iw1MU = n("InternalServerException")
+var iopTU = n("LineItemFilter")
+var i2TTe = n("LineItemFilterAttributeName")
+var idM9I = n("LineItemFiltersList")
+var iahCP = n("LineItemFilterValue")
+var iwIUq = n("LineItemFilterValuesList")
+var iMNJB = n("ListAccountAssociationsFilter")
+var ih0o3 = n("ListBillingGroupAccountGrouping")
+var iw8hJ = n("ListBillingGroupCostReportsFilter")
+var iKTzS = n("ListBillingGroupsFilter")
+var iXepV = n("ListCustomLineItemChargeDetails")
+var iCu6v = n("ListCustomLineItemFlatChargeDetails")
+var iL3G0 = n("ListCustomLineItemPercentageChargeDetails")
+var iaFzf = n("ListCustomLineItemsFilter")
+var isApO = n("ListCustomLineItemVersionsBillingPeriodRangeFilter")
+var iTWcT = n("ListCustomLineItemVersionsFilter")
+var impru = n("ListPricingPlansFilter")
+var iCTP9 = n("ListPricingRulesFilter")
+var ig0c9 = n("ListResourcesAssociatedToCustomLineItemFilter")
+var ikAyM = n("ListResourcesAssociatedToCustomLineItemResponseElement")
+var ieLFl = n("ListResourcesAssociatedToCustomLineItemResponseList")
+var i7vwW = n("Margin")
+var ih0dG = n("MarginPercentage")
+var iiPEs = n("MatchOption")
+var iDm3o = n("MaxBillingGroupCostReportResults")
+var ixLOL = n("MaxBillingGroupResults")
+var iXsxD = n("MaxCustomLineItemResults")
+var i14tF = n("MaxPricingPlanResults")
+var iEs84 = n("MaxPricingRuleResults")
+var icYVs = n("ModifierPercentage")
+var iG4H4 = n("NumberOfAccounts")
+var i5Hp9 = n("NumberOfAssociatedPricingRules")
+var iS0ye = n("NumberOfAssociations")
+var ifH3Y = n("NumberOfPricingPlansAssociatedWith")
+var i81HJ = n("Operation")
+var ijdKg = n("PresentationObject")
+var ibVKy = n("PricingPlanArn")
+var iFtoz = n("PricingPlanArns")
+var ifn58 = n("PricingPlanDescription")
+var iZ9Na = n("PricingPlanFullArn")
+var iRIBn = n("PricingPlanList")
+var iMoXR = n("PricingPlanListElement")
+var imjIB = n("PricingPlanName")
+var iLy2r = n("PricingRuleArn")
+var iE1b6 = n("PricingRuleArns")
+var iDHcV = n("PricingRuleArnsInput")
+var irUaF = n("PricingRuleArnsNonEmptyInput")
+var i4cgT = n("PricingRuleDescription")
+var iGM41 = n("PricingRuleList")
+var iluoL = n("PricingRuleListElement")
+var itFXw = n("PricingRuleName")
+var i3FNq = n("PricingRuleScope")
+var iZCBs = n("PricingRuleType")
+var i0D9b = n("PrimaryAccountIdList")
+var iOitW = n("ProformaCost")
+var ivunP = n("ResourceNotFoundException")
+var iJWxy = n("ResponsibilityTransferArn")
+var idGbU = n("ResponsibilityTransferArnsList")
+var iidPf = n("RetryAfterSeconds")
+var iEqYt = n("SearchOption")
+var iAFCa = n("SearchValue")
+var iOT2R = n("Service")
+var izn4q = n("ServiceLimitExceededException")
+var iLdlk = n("String")
+var iKVQM = n("StringSearch")
+var iYqKr = n("StringSearches")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ixTYH = n("Tiering")
+var iz7R7 = n("TieringActivated")
+var iu3R1 = n("Token")
+var ieYyB = n("UpdateBillingGroupAccountGrouping")
+var ivoYc = n("UpdateCustomLineItemChargeDetails")
+var iavKp = n("UpdateCustomLineItemFlatChargeDetails")
+var iTTKb = n("UpdateCustomLineItemPercentageChargeDetails")
+var ipl0b = n("UpdateFreeTierConfig")
+var iVCR8 = n("UpdateTieringInput")
+var iJNbR = n("UsageType")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iVnpb = n("AssociateAccountsInput")
+var iYEt5 = n("AssociateAccountsOutput")
+var ixR63 = n("AssociatePricingRulesInput")
+var iJocu = n("AssociatePricingRulesOutput")
+var iGYnV = n("BatchAssociateResourcesToCustomLineItemInput")
+var iTsnU = n("BatchAssociateResourcesToCustomLineItemOutput")
+var i5wax = n("BatchDisassociateResourcesFromCustomLineItemInput")
+var i9BVw = n("BatchDisassociateResourcesFromCustomLineItemOutput")
+var iXIJg = n("CreateBillingGroupInput")
+var iSPm2 = n("CreateBillingGroupOutput")
+var ie5wF = n("CreateCustomLineItemInput")
+var i8ug8 = n("CreateCustomLineItemOutput")
+var i9yHL = n("CreatePricingPlanInput")
+var i2N56 = n("CreatePricingPlanOutput")
+var iFSts = n("CreatePricingRuleInput")
+var iGGOv = n("CreatePricingRuleOutput")
+var iAegy = n("DeleteBillingGroupInput")
+var iB0Ny = n("DeleteBillingGroupOutput")
+var ie3Wv = n("DeleteCustomLineItemInput")
+var inkHR = n("DeleteCustomLineItemOutput")
+var i7uMe = n("DeletePricingPlanInput")
+var iWQ38 = n("DeletePricingPlanOutput")
+var idRn3 = n("DeletePricingRuleInput")
+var iRvaJ = n("DeletePricingRuleOutput")
+var iIiya = n("DisassociateAccountsInput")
+var i0Nkh = n("DisassociateAccountsOutput")
+var i4VWa = n("DisassociatePricingRulesInput")
+var iZwrh = n("DisassociatePricingRulesOutput")
+var iZSsR = n("GetBillingGroupCostReportInput")
+var i94t5 = n("GetBillingGroupCostReportOutput")
+var iHFpH = n("GetBillingTransferPreferenceInput")
+var iVtmQ = n("GetBillingTransferPreferenceOutput")
+var iYHfK = n("ListAccountAssociationsInput")
+var iGvpP = n("ListAccountAssociationsOutput")
+var ilw6d = n("ListBillingGroupCostReportsInput")
+var io4tS = n("ListBillingGroupCostReportsOutput")
+var ib5gg = n("ListBillingGroupsInput")
+var io0Rk = n("ListBillingGroupsOutput")
+var iiiMA = n("ListCustomLineItemsInput")
+var ig55b = n("ListCustomLineItemsOutput")
+var iDTLe = n("ListCustomLineItemVersionsInput")
+var irZZp = n("ListCustomLineItemVersionsOutput")
+var iUa2W = n("ListPricingPlansAssociatedWithPricingRuleInput")
+var iA9Q1 = n("ListPricingPlansAssociatedWithPricingRuleOutput")
+var i71V5 = n("ListPricingPlansInput")
+var inRD0 = n("ListPricingPlansOutput")
+var iddb4 = n("ListPricingRulesAssociatedToPricingPlanInput")
+var iZfyN = n("ListPricingRulesAssociatedToPricingPlanOutput")
+var ixvgJ = n("ListPricingRulesInput")
+var iEcFt = n("ListPricingRulesOutput")
+var ilRHg = n("ListResourcesAssociatedToCustomLineItemInput")
+var iRuEI = n("ListResourcesAssociatedToCustomLineItemOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iqAH4 = n("UpdateBillingGroupInput")
+var iycBE = n("UpdateBillingGroupOutput")
+var ietkU = n("UpdateBillingTransferPreferenceInput")
+var iT8ti = n("UpdateBillingTransferPreferenceOutput")
+var iD4j7 = n("UpdateCustomLineItemInput")
+var iRpMt = n("UpdateCustomLineItemOutput")
+var iGtF8 = n("UpdatePricingPlanInput")
+var i4mZy = n("UpdatePricingPlanOutput")
+var iUWyj = n("UpdatePricingRuleInput")
+var iCmZn = n("UpdatePricingRuleOutput")
+var pBoolean = p("Boolean")
+var pUnit = p("Unit")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/associate-accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/associate-pricing-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/batch-associate-resources-to-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/batch-disassociate-resources-from-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-billing-group",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-pricing-plan",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-pricing-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-billing-group",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-pricing-plan",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-pricing-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/disassociate-accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/disassociate-pricing-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-billing-group-cost-report",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-billing-transfer-preference",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-account-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-billing-group-cost-reports",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-billing-groups",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-custom-line-items",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-custom-line-item-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-pricing-plans",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-pricing-plans-associated-with-pricing-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-pricing-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-pricing-rules-associated-to-pricing-plan",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-resources-associated-to-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-billing-group",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/update-billing-transfer-preference",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-custom-line-item",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/update-pricing-plan",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/update-pricing-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mhR5d = l(&sJIXM)
+var mBP2h = l(&sb8h3, &s2qHs, &sdD9A, &ss40e)
+var mg9iB = l(&sNdAx, &sku1M, &sGyxx)
+var mxg98 = l(&sXIaL)
+var me5n1 = l(&s9Uku)
+var mHcL5 = l(&sERJP, &sfT2z)
+var mJDJy = l(&sAOe6, &sbTf2, &s06wi, &siWLI, &sO50W)
+var mRrHT = l(&sSgiN, &sWx8l)
+var mZW5D = l(&sqeJL)
+var m1mJU = l(&skXLc, &sdyJT)
+var mkdbk = l(&squUt)
+var mGfZW = l(&sqrOT)
+var meSiB = l(&sh8nr, &s8sAZ)
+var mp2xw = l(&s5FJG)
+var mOiHu = l(&sAUM4, &sAulJ, &sNdO4, &sOf42, &sn4Jb, &svsv1)
+var m2Lvn = l(&s6tY1)
+var mTKm2 = l(&sudKs, &swJfm, &s80l0, &smvq3, &sue4H, &sZfyh, &sv9qF)
+var mUX7P = l(&sWDv1)
+var m5PhI = l(&s8Owd)
+var mXbyS = lh(&hXbyS, &s4Uuz, &sG97h, &s6Jfc, &sYWSA, &szodz, &stXAV, &s3gDz, &sbO3W, &slHkT, &s0M9X, &sAwVZ, &sRCxx)
+var mUcwF = l(&sEvv0, &sjYsS, &sTQPp)
+var mjlCQ = l(&sCMfn)
+var m3XJ9 = l(&spt9A, &seVHS)
+var myytI = l(&sKERG)
+var mUa4J = l(&sE3nH, &shQmt)
+var mVcKa = l(&spILv)
+var mEOib = l(&sKAtB, &sI9sp)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ, &sQodh)
+var me7bz = l(&sbIC6, &sNz44, &shpoc, &sMSTN, &syamb, &sHIex)
+var mQoue = l(&sKMdk)
+var mkUoU = l(&srOqQ, &sUbgz)
+var mFV2L = l(&sSgwr, &sy79F)
+var mG1c4 = l(&srSFY)
+var mANJW = l(&sG2b8)
+var mrS9b = l(&sWdyy)
+var mBhhX = l(&srE7q)
+var mRS9F = l(&sHhJN, &s1MAN)
+var mh7TO = l(&sZt8D, &sTa7F, &s1DwY, &sQI0B)
+var mZJV3 = l(&sUFlB)
+var mhVpb = l(&sfXKd)
+var mHhUp = lh(&hHhUp, &sZCfW, &sp11f, &scZpQ, &smSPX, &sPPhz, &sgARU, &sdECA, &s8Cud, &sNmAl, &sNv7k, &sMDQP, &sia5Y, &s6vjo)
+var mHfKz = l(&sZU1S)
+var mdXm9 = l(&saVge, &s3sgK)
+var mJ9K3 = l(&sbce9, &sEwi0)
+var mUcVm = l(&sCRXZ, &sC3ea)
+var mYRqY = l(&sU0mk)
+var mrgFh = lh(&hrgFh, &sDiYv, &snWYL, &sG4PB, &sLW1A, &sbUWi, &sb1cY, &skuTm, &s1D2z, &sS3aH, &sfYnn, &st4nX, &sMHeq, &sjtA1, &s5gXf, &s4Veo, &sRLJA)
+var mQWL7 = l(&sKKdg, &sMCKe, &soK7b)
+var mVih8 = l(&sLd0G)
+var mZ7E5 = l(&sJLad, &shZIQ)
+var mQtrR = l(&s5onH)
+var mClee = l(&sLoYf)
+var mR3mX = l(&sCjGX, &sb5Pu)
+var mAu8Z = l(&sQjJH)
+var mw1MU = l(&svx6u, &s0cRp)
+var mopTU = l(&s4Ceu, &sK1m8, &skF44, &szIns)
+var m2TTe = l(&sLmPn, &sUgmp)
+var mdM9I = l(&sC2Xo)
+var mahCP = l(&sJNz6)
+var mwIUq = l(&smaWW)
+var mMNJB = l(&sGGLq, &szRhx, &s4Ba2)
+var mh0o3 = l(&sOMa7, &ssijZ)
+var mw8hJ = l(&sg7vK)
+var mKTzS = l(&sPuEd, &sS69G, &swyfj, &s6tsP, &syvNB, &saFZv, &sLOuE, &s6Q9c)
+var mXepV = l(&sNfOp, &sxx5P, &sJETr, &sNkLv)
+var mCu6v = l(&sVp1J)
+var mL3G0 = l(&sm9v1)
+var maFzf = l(&sfkzB, &sVvIT, &sKk0m, &sq4KA)
+var msApO = l(&swiIS, &slA6H)
+var mTWcT = l(&sgh2o)
+var mmpru = l(&srQ8p)
+var mCTP9 = l(&srqwy)
+var mg0c9 = l(&sp1gW)
+var mkAyM = l(&sdBLt, &sxphL, &s7bMW)
+var meLFl = l(&sDN0G)
+var miPEs = l(&sIGTA, &s6uB7)
+var mjdKg = l(&swLP0)
+var mFtoz = l(&swYHZ)
+var mRIBn = l(&sqbYT)
+var mMoXR = l(&stv7J, &sihQ1, &sdK6x, &sBvfz, &spL96, &ssSbh)
+var mE1b6 = l(&s1adW)
+var mDHcV = l(&sxiRo)
+var mrUaF = l(&s3n5b)
+var mGM41 = l(&sdICO)
+var mluoL = lh(&hluoL, &sVqRA, &sX3ZB, &sQi15, &sr8Qy, &sOGng, &s4n6t, &sPcEO, &spXfv, &s2OeS, &stYen, &snXOH, &sgKG8, &sBQbH, &sRaw5)
+var m3FNq = l(&sJb6G, &s9Lha, &sQoTP, &sqqZu)
+var mZCBs = l(&s1VkX, &s16kE, &siYo1)
+var m0D9b = l(&sMo89)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mdGbU = l(&schbE)
+var mEqYt = l(&ssoil)
+var mzn4q = l(&sy246, &skxp1, &sb1FV, &s4nOd, &sZRWf)
+var mKVQM = l(&sFZO1, &s3Fn5)
+var mYqKr = l(&sl34p)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8, &sYM1G)
+var mxTYH = l(&sMcR9, &sS5MO)
+var meYyB = l(&skjXa, &sVLgR)
+var mvoYc = l(&sARrE, &st5Mj, &saeWw)
+var mavKp = l(&sEeHc)
+var mTTKb = l(&sehBB)
+var mpl0b = l(&sO0Wm)
+var mVCR8 = l(&s4PzS, &sK5AX)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = lh(&hKUWJ, &sSppT, &s8IQy, &sY0BF, &saUct, &sGva4, &sK1pG, &spcDr, &sI6G7, &sGPP7, &sMG1j, &sNK7I, &s1o7i, &s1Idv, &sbv8h, &sw0Zp, &sman2, &sMzUq, &sCUa7, &skOIC, &sPEz4, &s8dyq, &shztc, &szfhG, &sn5nX, &siRFm, &sRpcE, &sXzvV, &sGPEE, &sZpCy, &sq2cC, &svL26, &st2ET, &sFOkh, &scgv9, &sXR1V, &sFJox, &s0XDk, &sJlpk, &s0CGm, &sNJrn, &s8ipJ, &s9JpR, &sCzaC, &sdMzz, &sxEm8, &su1y5, &sqm4C, &sBqJh, &s3bTY, &s2cJb, &s5v0c, &sVpQL, &sJrhb, &sue8b, &s7x9C, &sVJ4A, &s4MJt, &sR5LP, &slx7b, &sTJDP, &sj36d, &sY5mJ, &ssImG, &sAFXc, &sneDW, &s9GKI)
+var mVnpb = l(&slHu6, &sS7BZ)
+var mYEt5 = l(&sET8P)
+var mxR63 = l(&swAJY, &sXkLj)
+var mJocu = l(&sef1k)
+var mGYnV = l(&sbNUK, &s8Lib, &sBdOY)
+var mTsnU = l(&slZfg, &sWOo3)
+var m5wax = l(&sJfii, &sxvzN, &sm2XZ)
+var m9BVw = l(&srVXt, &sT5DW)
+var mXIJg = l(&seGu5, &sy2Wf, &sCBrV, &sS2cE, &sh6dG, &sIBdC, &sPuKn)
+var mSPm2 = l(&sXXrQ)
+var me5wF = lh(&he5wF, &szdas, &seKc4, &szDwQ, &sv1L4, &s4kkG, &sLK6M, &s5o5K, &seAfB, &sPbOr, &sRAth)
+var m8ug8 = l(&se2bM)
+var m9yHL = l(&szaaG, &svviJ, &sBbVR, &sscB5, &sK1PT)
+var m2N56 = l(&sWjJK)
+var mFSts = lh(&hFSts, &sAMFh, &s2VHp, &sKxBq, &sJCsC, &soMYx, &sNTaM, &s9ZVC, &sm56B, &sB82h, &s1Bx6, &s5o4Q, &s5v8q)
+var mGGOv = l(&s1ekg)
+var mAegy = l(&sRGkd)
+var mB0Ny = l(&slRIW)
+var me3Wv = l(&sTcow, &s78rA)
+var mnkHR = l(&sI0or)
+var m7uMe = l(&snDVe)
+var mWQ38 = l(&spx1Q)
+var mdRn3 = l(&si4a4)
+var mRvaJ = l(&spYXu)
+var mIiya = l(&s6Lly, &s06Vy)
+var m0Nkh = l(&sCeVH)
+var m4VWa = l(&sl60H, &sG21R)
+var mZwrh = l(&sVxnd)
+var mZSsR = l(&sKxVm, &scB0w, &sOO8m, &sFlk2, &sOXPH)
+var m94t5 = l(&st0E6, &sUPeo)
+var mHFpH = l(&sbWFU)
+var mVtmQ = l(&shzIi, &sKcRW, &sts70)
+var mYHfK = l(&sXc6V, &slKFL, &sDgzp)
+var mGvpP = l(&sYtlA, &sa5my)
+var mlw6d = l(&ssSHY, &szShw, &s5NBl, &ssdNO)
+var mo4tS = l(&sK9Jb, &skxJW)
+var mb5gg = l(&sM4Q8, &sVRQI, &sCTm1, &s4UqZ)
+var mo0Rk = l(&sD08r, &s4ap1)
+var miiMA = l(&sTwsv, &sqj0s, &shQMm, &s8yfx)
+var mg55b = l(&sSYiG, &sedGp)
+var mDTLe = l(&szchh, &snOdz, &s8eOq, &sCD54)
+var mrZZp = l(&s0Lw9, &sdeee)
+var mUa2W = l(&sZyXQ, &s2QYq, &soStu, &sEkoD)
+var mA9Q1 = l(&sCWjB, &sklRO, &s3Uma, &s4KmC)
+var m71V5 = l(&spE31, &sS57Y, &sqNtb, &sHe0B)
+var mnRD0 = l(&sLIjP, &s4q6h, &sxLEk)
+var mddb4 = l(&ssKMk, &s0SDh, &sJCwu, &svdbJ)
+var mZfyN = l(&sqhaQ, &sDUNB, &sbKju, &sdd38)
+var mxvgJ = l(&sOVOR, &sIljm, &s4YeL, &svGz4)
+var mEcFt = l(&sA1Fa, &src1X, &sPRRN)
+var mlRHg = l(&sDFGn, &slohL, &s0XIJ, &s1vMU, &sO9pA)
+var mRuEI = l(&sdCQQ, &ssZlq, &sGiZ1)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mqAH4 = l(&sBGse, &s3OYm, &sKvLQ, &st8zm, &s3jCE, &sq7qi)
+var mycBE = lh(&hycBE, &s0pVY, &sn3FJ, &shBYw, &shKY7, &sodv0, &sbBZv, &symBv, &sKcDS, &sPKmP, &spSaG)
+var metkU = l(&sjMO9, &sFcaZ, &suY2d)
+var mT8ti = l(&sjDm8, &sFwEf, &s0QT0)
+var mD4j7 = l(&sneDB, &ssdfa, &sQjak, &ssTdF, &sVrA3)
+var mRpMt = l(&sOr1d, &sp8qy, &sKI77, &sVwFy, &sTgbF, &s9dKZ, &sTBdh)
+var mGtF8 = l(&sPiLa, &sby0j, &sBEa3)
+var m4mZy = l(&ssGyC, &shZ2U, &s6mnR, &stCEg, &sfWfS)
+var mUWyj = l(&se9pi, &snnnl, &sHcCs, &s8r5J, &sTd1z, &sz9Yj)
+var mCmZn = lh(&hCmZn, &sroDm, &sZh5L, &sBQZd, &s79yx, &stixg, &sFqzM, &sRZRP, &sZYr8, &sBV1j, &sFBBQ, &szcxe, &sfY9i, &sHeOB)
+
+var hXbyS = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	7, 10, 0, 5, 9, 0, 0, 0, 3, 12, 0, 0, 0, 0, 1, 0, 6, 0, 8, 4, 0, 0, 2, 11,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hHhUp = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	2, 0, 0, 0, 4, 0, 0, 9, 8, 5, 0, 13, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0,
+	0, 12, 10, 6, 0, 11, 3, 0,
+}}
+var hrgFh = smithy.MemberHash{Seed: 49, Slots: []uint16{
+	15, 2, 9, 12, 13, 7, 0, 5, 0, 1, 0, 14, 4, 0, 0, 0, 0, 0, 6, 16, 0, 0, 0, 0,
+	10, 0, 11, 0, 8, 0, 0, 3,
+}}
+var hluoL = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	9, 0, 0, 11, 7, 0, 0, 0, 3, 4, 8, 0, 5, 0, 1, 0, 0, 0, 10, 0, 0, 0, 2, 6,
+	14, 0, 0, 12, 0, 0, 13, 0,
+}}
+var hKUWJ = smithy.MemberHash{Seed: 5330, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 15, 14, 0, 0, 0, 0, 54, 0, 0, 0, 0, 13, 6, 0, 0, 0,
+	25, 0, 0, 0, 23, 0, 0, 60, 0, 10, 0, 4, 38, 0, 0, 0, 50, 0, 0, 29, 0, 0, 0, 63,
+	0, 0, 0, 0, 0, 0, 0, 45, 0, 28, 12, 0, 0, 0, 22, 0, 0, 0, 0, 27, 55, 0, 17, 59,
+	0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+	58, 0, 44, 0, 0, 61, 0, 56, 26, 0, 0, 0, 0, 3, 0, 0, 0, 20, 0, 0, 0, 0, 0, 37,
+	0, 65, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	52, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 16, 0, 0, 0, 0, 0, 62, 0, 19, 0, 0, 0, 0,
+	42, 2, 0, 66, 0, 53, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0, 40, 0,
+	0, 0, 0, 33, 0, 34, 0, 0, 0, 0, 0, 30, 41, 0, 48, 0, 18, 64, 0, 0, 0, 0, 0, 32,
+	0, 9, 0, 0, 0, 11, 0, 0, 0, 57, 0, 0, 0, 0, 0, 0, 51, 39, 0, 0, 0, 5, 0, 0,
+	0, 24, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 0, 35, 36, 0,
+}}
+var he5wF = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 10, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 9, 4, 0, 0, 8, 0, 3, 0,
+	7, 0, 0, 0, 0, 5, 0, 6,
+}}
+var hFSts = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 10, 2, 0, 0, 0, 1, 7, 0, 3, 0, 0, 0, 0, 0, 0, 0, 12, 11, 0, 0, 6,
+	5, 0, 8, 0, 0, 4, 0, 9,
+}}
+var hycBE = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 9, 0, 0, 8, 0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 6, 0, 7, 4, 0, 0, 1, 10,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hCmZn = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 10, 7, 0, 0, 0, 3, 4, 8, 0, 5, 0, 2, 0, 0, 0, 9, 0, 0, 0, 1, 6,
+	13, 0, 0, 11, 0, 0, 12, 0,
+}}
+
+var sgnaZ = s(&ignaZ, nil, &t1, kO, &egnaZ)
+var s197O = s(&i197O, nil, &t2, kO, &e197O)
+var sCG8u = s(&iCG8u, nil, &t3, kO, &eCG8u)
+var skCzp = s(&ikCzp, nil, &t4, kO, &ekCzp)
+var seMuf = s(&ieMuf, nil, &t5, kO, &eeMuf)
+var shXHB = s(&ihXHB, nil, &t6, kO, &ehXHB)
+var snvGK = s(&invGK, nil, &t7, kO, &envGK)
+var snxLf = s(&inxLf, nil, &t8, kO, &enxLf)
+var sLSR6 = s(&iLSR6, nil, &t9, kO, &eLSR6)
+var sjF2P = s(&ijF2P, nil, &t10, kO, &ejF2P)
+var sFJ1P = s(&iFJ1P, nil, &t11, kO, &eFJ1P)
+var sABQA = s(&iABQA, nil, &t12, kO, &eABQA)
+var s5lo4 = s(&i5lo4, nil, &t13, kO, &e5lo4)
+var sJCSU = s(&iJCSU, nil, &t14, kO, &eJCSU)
+var sC2AX = s(&iC2AX, nil, &t15, kO, &eC2AX)
+var sJf0X = s(&iJf0X, nil, &t16, kO, &eJf0X)
+var s2XFE = s(&i2XFE, nil, &t17, kO, &e2XFE)
+var sfk52 = s(&ifk52, nil, &t18, kO, &efk52)
+var sTI6n = s(&iTI6n, nil, &t19, kO, &eTI6n)
+var sP1kH = s(&iP1kH, nil, &t20, kO, &eP1kH)
+var skNX4 = s(&ikNX4, nil, &t21, kO, &ekNX4)
+var sEjNl = s(&iEjNl, nil, &t22, kO, &eEjNl)
+var sLiXU = s(&iLiXU, nil, &t23, kO, &eLiXU)
+var sO9Km = s(&iO9Km, nil, &t24, kO, &eO9Km)
+var s9RVa = s(&i9RVa, nil, &t25, kO, &e9RVa)
+var s3vAy = s(&i3vAy, nil, &t26, kO, &e3vAy)
+var sM9Sf = s(&iM9Sf, nil, &t27, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t28, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t29, kO, &edZFM)
+var s3chK = s(&i3chK, nil, &t30, kO, &e3chK)
+var sHpRd = s(&iHpRd, nil, &t31, kO, &eHpRd)
+var sSfFO = s(&iSfFO, nil, &t32, kO, &eSfFO)
+var s2eFP = s(&i2eFP, nil, &t33, kO, &e2eFP)
+var sSIAi = s(&iSIAi, nil, &t34, kO, &eSIAi)
+var sF2j1 = s(&iF2j1, nil, nil, kV, &eF2j1)
+var srhKV = s(&irhKV, &mrhKV, &t35, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var shR5d = s(&ihR5d, &mhR5d, nil, kL, &ehR5d)
+var sJIXM = f("member", &iBP2h, &mBP2h, nil, kT, &eJIXM)
+var sBP2h = s(&iBP2h, &mBP2h, nil, kT, &eBP2h)
+var sb8h3 = f("AccountId", &iB6R6, nil, nil, ks, &eb8h3)
+var s2qHs = f("BillingGroupArn", &iBAge, nil, nil, ks, &e2qHs)
+var sdD9A = f("AccountName", &ijeT1, nil, &t36, ks, &edD9A)
+var ss40e = f("AccountEmail", &iUMab, nil, &t36, ks, &es40e)
+var sUMab = s(&iUMab, nil, &t37, ks, &eUMab)
+var sg9iB = s(&ig9iB, &mg9iB, nil, kT, &eg9iB)
+var sNdAx = f("LinkedAccountIds", &ie5n1, &me5n1, nil, kL, &eNdAx)
+var sku1M = f("AutoAssociate", &pBoolean, nil, nil, kz, &eku1M)
+var sGyxx = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &eGyxx)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sxg98 = s(&ixg98, &mxg98, nil, kL, &exg98)
+var sXIaL = f("member", &iB6R6, nil, nil, ks, &eXIaL)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sjeT1 = s(&ijeT1, nil, &t37, ks, &ejeT1)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sHcL5 = s(&iHcL5, &mHcL5, nil, kT, &eHcL5)
+var sERJP = f("Message", &iLdlk, nil, nil, ks, &eERJP)
+var sfT2z = f("Reason", &iJDJy, &mJDJy, nil, ke, &efT2z)
+var sJDJy = s(&iJDJy, &mJDJy, nil, ke, &eJDJy)
+var sAOe6 = f("INVALID_ARN", &pUnit, nil, nil, kT, &eAOe6)
+var sbTf2 = f("SERVICE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ebTf2)
+var s06wi = f("ILLEGAL_CUSTOMLINEITEM", &pUnit, nil, nil, kT, &e06wi)
+var siWLI = f("INTERNAL_SERVER_EXCEPTION", &pUnit, nil, nil, kT, &eiWLI)
+var sO50W = f("INVALID_BILLING_PERIOD_RANGE", &pUnit, nil, nil, kT, &eO50W)
+var sRrHT = s(&iRrHT, &mRrHT, nil, kT, &eRrHT)
+var sSgiN = f("Arn", &i7Aa6, nil, nil, ks, &eSgiN)
+var sWx8l = f("Error", &iHcL5, &mHcL5, nil, kT, &eWx8l)
+var sZW5D = s(&iZW5D, &mZW5D, nil, kL, &eZW5D)
+var sqeJL = f("member", &iRrHT, &mRrHT, nil, kT, &eqeJL)
+var sFqjp = s(&iFqjp, nil, nil, ks, &eFqjp)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var skXLc = f("Key", &pString, nil, nil, ks, &ekXLc)
+var sdyJT = f("Value", &pString, nil, nil, ks, &edyJT)
+var skdbk = s(&ikdbk, &mkdbk, nil, kL, &ekdbk)
+var squUt = f("member", &i1mJU, &m1mJU, nil, kT, &equUt)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var sGfZW = s(&iGfZW, &mGfZW, nil, kL, &eGfZW)
+var sqrOT = f("member", &ie00n, nil, nil, ks, &eqrOT)
+var seSiB = s(&ieSiB, &meSiB, nil, kT, &eeSiB)
+var sh8nr = f("Enabled", &pBoolean, nil, nil, kz, &eh8nr)
+var s8sAZ = f("PricingPlanArn", &ibVKy, nil, nil, ks, &e8sAZ)
+var s7ee7 = s(&i7ee7, nil, nil, ks, &e7ee7)
+var sXayA = s(&iXayA, nil, nil, ks, &eXayA)
+var sBAge = s(&iBAge, nil, nil, ks, &eBAge)
+var sp2xw = s(&ip2xw, &mp2xw, nil, kL, &ep2xw)
+var s5FJG = f("member", &iBAge, nil, nil, ks, &e5FJG)
+var sOiHu = s(&iOiHu, &mOiHu, nil, kT, &eOiHu)
+var sAUM4 = f("Arn", &iBAge, nil, nil, ks, &eAUM4)
+var sAulJ = f("AWSCost", &i7ee7, nil, nil, ks, &eAulJ)
+var sNdO4 = f("ProformaCost", &iOitW, nil, nil, ks, &eNdO4)
+var sOf42 = f("Margin", &i7vwW, nil, nil, ks, &eOf42)
+var sn4Jb = f("MarginPercentage", &ih0dG, nil, nil, ks, &en4Jb)
+var svsv1 = f("Currency", &ikXTP, nil, nil, ks, &evsv1)
+var s2Lvn = s(&i2Lvn, &m2Lvn, nil, kL, &e2Lvn)
+var s6tY1 = f("member", &iOiHu, &mOiHu, nil, kT, &e6tY1)
+var sTKm2 = s(&iTKm2, &mTKm2, nil, kT, &eTKm2)
+var sudKs = f("Arn", &iBAge, nil, nil, ks, &eudKs)
+var swJfm = f("AWSCost", &i7ee7, nil, nil, ks, &ewJfm)
+var s80l0 = f("ProformaCost", &iOitW, nil, nil, ks, &e80l0)
+var smvq3 = f("Margin", &i7vwW, nil, nil, ks, &emvq3)
+var sue4H = f("MarginPercentage", &ih0dG, nil, nil, ks, &eue4H)
+var sZfyh = f("Currency", &ikXTP, nil, nil, ks, &eZfyh)
+var sv9qF = f("Attributes", &ikdbk, &mkdbk, nil, kL, &ev9qF)
+var sUX7P = s(&iUX7P, &mUX7P, nil, kL, &eUX7P)
+var sWDv1 = f("member", &iTKm2, &mTKm2, nil, kT, &eWDv1)
+var sICCz = s(&iICCz, nil, &t37, ks, &eICCz)
+var sk7J3 = s(&ik7J3, nil, nil, ks, &ek7J3)
+var s5PhI = s(&i5PhI, &m5PhI, nil, kL, &e5PhI)
+var s8Owd = f("member", &iXbyS, &mXbyS, nil, kT, &e8Owd)
+var sXbyS = s(&iXbyS, &mXbyS, nil, kT, &eXbyS)
+var s4Uuz = f("Name", &i54cF, nil, &t36, ks, &e4Uuz)
+var sG97h = f("Arn", &iBAge, nil, nil, ks, &eG97h)
+var s6Jfc = f("Description", &iICCz, nil, &t36, ks, &e6Jfc)
+var sYWSA = f("PrimaryAccountId", &iB6R6, nil, nil, ks, &eYWSA)
+var szodz = f("ComputationPreference", &iVcKa, &mVcKa, nil, kT, &ezodz)
+var stXAV = f("Size", &iG4H4, nil, nil, kl, &etXAV)
+var s3gDz = f("CreationTime", &iVkY4, nil, nil, kl, &e3gDz)
+var sbO3W = f("LastModifiedTime", &iVkY4, nil, nil, kl, &ebO3W)
+var slHkT = f("Status", &iUcwF, &mUcwF, nil, ke, &elHkT)
+var s0M9X = f("StatusReason", &io2Oa, nil, nil, ks, &e0M9X)
+var sAwVZ = f("AccountGrouping", &ih0o3, &mh0o3, nil, kT, &eAwVZ)
+var sRCxx = f("BillingGroupType", &i3XJ9, &m3XJ9, nil, ke, &eRCxx)
+var s54cF = s(&i54cF, nil, &t37, ks, &e54cF)
+var sUcwF = s(&iUcwF, &mUcwF, nil, ke, &eUcwF)
+var sEvv0 = f("ACTIVE", &pUnit, nil, nil, kT, &eEvv0)
+var sjYsS = f("PRIMARY_ACCOUNT_MISSING", &pUnit, nil, nil, kT, &ejYsS)
+var sTQPp = f("PENDING", &pUnit, nil, nil, kT, &eTQPp)
+var sjlCQ = s(&ijlCQ, &mjlCQ, nil, kL, &ejlCQ)
+var sCMfn = f("member", &iUcwF, &mUcwF, nil, ke, &eCMfn)
+var so2Oa = s(&io2Oa, nil, nil, ks, &eo2Oa)
+var s3XJ9 = s(&i3XJ9, &m3XJ9, nil, ke, &e3XJ9)
+var spt9A = f("STANDARD", &pUnit, nil, nil, kT, &ept9A)
+var seVHS = f("TRANSFER_BILLING", &pUnit, nil, nil, kT, &eeVHS)
+var syytI = s(&iyytI, &myytI, nil, kL, &eyytI)
+var sKERG = f("member", &i3XJ9, &m3XJ9, nil, ke, &eKERG)
+var sHCWh = s(&iHCWh, nil, nil, ks, &eHCWh)
+var sUa4J = s(&iUa4J, &mUa4J, nil, kT, &eUa4J)
+var sE3nH = f("InclusiveStartBillingPeriod", &iHCWh, nil, nil, ks, &eE3nH)
+var shQmt = f("ExclusiveEndBillingPeriod", &iHCWh, nil, nil, ks, &ehQmt)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sVcKa = s(&iVcKa, &mVcKa, nil, kT, &eVcKa)
+var spILv = f("PricingPlanArn", &iZ9Na, nil, nil, ks, &epILv)
+var sEOib = s(&iEOib, &mEOib, nil, ke, &eEOib)
+var sKAtB = f("ITEMIZED", &pUnit, nil, nil, kT, &eKAtB)
+var sI9sp = f("CONSOLIDATED", &pUnit, nil, nil, kT, &eI9sp)
+var srXRE = s(&irXRE, &mrXRE, &t38, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iLdlk, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &iLdlk, nil, nil, ks, &eYDjQ)
+var sQodh = f("Reason", &ie7bz, &me7bz, nil, ke, &eQodh)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sbIC6 = f("RESOURCE_NAME_CONFLICT", &pUnit, nil, nil, kT, &ebIC6)
+var sNz44 = f("PRICING_RULE_IN_PRICING_PLAN_CONFLICT", &pUnit, nil, nil, kT, &eNz44)
+var shpoc = f("PRICING_PLAN_ATTACHED_TO_BILLING_GROUP_DELETE_CONFLICT", &pUnit, nil, nil, kT, &ehpoc)
+var sMSTN = f("PRICING_PLAN_REFERENCED_BY_PREFERENCE_DELETE_CONFLICT", &pUnit, nil, nil, kT, &eMSTN)
+var syamb = f("PRICING_RULE_ATTACHED_TO_PRICING_PLAN_DELETE_CONFLICT", &pUnit, nil, nil, kT, &eyamb)
+var sHIex = f("WRITE_CONFLICT_RETRY", &pUnit, nil, nil, kT, &eHIex)
+var sQoue = s(&iQoue, &mQoue, nil, kT, &eQoue)
+var sKMdk = f("Activated", &iz7R7, nil, nil, kz, &eKMdk)
+var skUoU = s(&ikUoU, &mkUoU, nil, kT, &ekUoU)
+var srOqQ = f("FreeTier", &iQoue, &mQoue, nil, kT, &erOqQ)
+var sUbgz = f("CustomTiers", &iVih8, &mVih8, nil, kL, &eUbgz)
+var skXTP = s(&ikXTP, nil, nil, ks, &ekXTP)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var sy79F = f("CNY", &pUnit, nil, nil, kT, &ey79F)
+var s4hIp = s(&i4hIp, nil, nil, ks, &e4hIp)
+var sG1c4 = s(&iG1c4, &mG1c4, nil, kL, &eG1c4)
+var srSFY = f("member", &i4hIp, nil, nil, ks, &erSFY)
+var s7Aa6 = s(&i7Aa6, nil, nil, ks, &e7Aa6)
+var sANJW = s(&iANJW, &mANJW, nil, kL, &eANJW)
+var sG2b8 = f("member", &i7Aa6, nil, nil, ks, &eG2b8)
+var srS9b = s(&irS9b, &mrS9b, nil, kL, &erS9b)
+var sWdyy = f("member", &i7Aa6, nil, nil, ks, &eWdyy)
+var sBhhX = s(&iBhhX, &mBhhX, nil, kL, &eBhhX)
+var srE7q = f("member", &i7Aa6, nil, nil, ks, &erE7q)
+var sRS9F = s(&iRS9F, &mRS9F, nil, kT, &eRS9F)
+var sHhJN = f("InclusiveStartBillingPeriod", &iHCWh, nil, nil, ks, &eHhJN)
+var s1MAN = f("ExclusiveEndBillingPeriod", &iHCWh, nil, nil, ks, &e1MAN)
+var sh7TO = s(&ih7TO, &mh7TO, nil, kT, &eh7TO)
+var sZt8D = f("Flat", &iZJV3, &mZJV3, nil, kT, &eZt8D)
+var sTa7F = f("Percentage", &idXm9, &mdXm9, nil, kT, &eTa7F)
+var s1DwY = f("Type", &iUcVm, &mUcVm, nil, ke, &e1DwY)
+var sQI0B = f("LineItemFilters", &idM9I, &mdM9I, nil, kL, &eQI0B)
+var s56D5 = s(&i56D5, nil, nil, kx, &e56D5)
+var seIei = s(&ieIei, nil, &t37, ks, &eeIei)
+var sZJV3 = s(&iZJV3, &mZJV3, nil, kT, &eZJV3)
+var sUFlB = f("ChargeValue", &i56D5, nil, nil, kx, &eUFlB)
+var shVpb = s(&ihVpb, &mhVpb, nil, kL, &ehVpb)
+var sfXKd = f("member", &iHhUp, &mHhUp, nil, kT, &efXKd)
+var sHhUp = s(&iHhUp, &mHhUp, nil, kT, &eHhUp)
+var sZCfW = f("Arn", &i4hIp, nil, nil, ks, &eZCfW)
+var sp11f = f("Name", &iX0y1, nil, &t36, ks, &ep11f)
+var scZpQ = f("ChargeDetails", &iXepV, &mXepV, nil, kT, &ecZpQ)
+var smSPX = f("CurrencyCode", &iFV2L, &mFV2L, nil, ke, &emSPX)
+var sPPhz = f("Description", &ieIei, nil, &t36, ks, &ePPhz)
+var sgARU = f("ProductCode", &i3pmW, nil, nil, ks, &egARU)
+var sdECA = f("BillingGroupArn", &iBAge, nil, nil, ks, &edECA)
+var s8Cud = f("CreationTime", &iVkY4, nil, nil, kl, &e8Cud)
+var sNmAl = f("LastModifiedTime", &iVkY4, nil, nil, kl, &eNmAl)
+var sNv7k = f("AssociationSize", &iS0ye, nil, nil, kl, &eNv7k)
+var sMDQP = f("AccountId", &iB6R6, nil, nil, ks, &eMDQP)
+var sia5Y = f("ComputationRule", &iEOib, &mEOib, nil, ke, &eia5Y)
+var s6vjo = f("PresentationDetails", &ijdKg, &mjdKg, nil, kT, &e6vjo)
+var sX0y1 = s(&iX0y1, nil, &t37, ks, &eX0y1)
+var sHfKz = s(&iHfKz, &mHfKz, nil, kL, &eHfKz)
+var sZU1S = f("member", &iX0y1, nil, &t36, ks, &eZU1S)
+var sdXm9 = s(&idXm9, &mdXm9, nil, kT, &edXm9)
+var saVge = f("PercentageValue", &i8iQB, nil, nil, kx, &eaVge)
+var s3sgK = f("AssociatedValues", &iANJW, &mANJW, nil, kL, &e3sgK)
+var s8iQB = s(&i8iQB, nil, nil, kx, &e8iQB)
+var s3pmW = s(&i3pmW, nil, nil, ks, &e3pmW)
+var sJ9K3 = s(&iJ9K3, &mJ9K3, nil, ke, &eJ9K3)
+var sbce9 = f("PARENT", &pUnit, nil, nil, kT, &ebce9)
+var sEwi0 = f("CHILD", &pUnit, nil, nil, kT, &eEwi0)
+var sUcVm = s(&iUcVm, &mUcVm, nil, ke, &eUcVm)
+var sCRXZ = f("CREDIT", &pUnit, nil, nil, kT, &eCRXZ)
+var sC3ea = f("FEE", &pUnit, nil, nil, kT, &eC3ea)
+var sYRqY = s(&iYRqY, &mYRqY, nil, kL, &eYRqY)
+var sU0mk = f("member", &irgFh, &mrgFh, nil, kT, &eU0mk)
+var srgFh = s(&irgFh, &mrgFh, nil, kT, &ergFh)
+var sDiYv = f("Name", &iX0y1, nil, &t36, ks, &eDiYv)
+var snWYL = f("ChargeDetails", &iXepV, &mXepV, nil, kT, &enWYL)
+var sG4PB = f("CurrencyCode", &iFV2L, &mFV2L, nil, ke, &eG4PB)
+var sLW1A = f("Description", &ieIei, nil, &t36, ks, &eLW1A)
+var sbUWi = f("ProductCode", &i3pmW, nil, nil, ks, &ebUWi)
+var sb1cY = f("BillingGroupArn", &iBAge, nil, nil, ks, &eb1cY)
+var skuTm = f("CreationTime", &iVkY4, nil, nil, kl, &ekuTm)
+var s1D2z = f("LastModifiedTime", &iVkY4, nil, nil, kl, &e1D2z)
+var sS3aH = f("AssociationSize", &iS0ye, nil, nil, kl, &eS3aH)
+var sfYnn = f("StartBillingPeriod", &iHCWh, nil, nil, ks, &efYnn)
+var st4nX = f("EndBillingPeriod", &iHCWh, nil, nil, ks, &et4nX)
+var sMHeq = f("Arn", &i4hIp, nil, nil, ks, &eMHeq)
+var sjtA1 = f("StartTime", &iVkY4, nil, nil, kl, &ejtA1)
+var s5gXf = f("AccountId", &iB6R6, nil, nil, ks, &e5gXf)
+var s4Veo = f("ComputationRule", &iEOib, &mEOib, nil, ke, &e4Veo)
+var sRLJA = f("PresentationDetails", &ijdKg, &mjdKg, nil, kT, &eRLJA)
+var sQWL7 = s(&iQWL7, &mQWL7, nil, kT, &eQWL7)
+var sKKdg = f("BeginRangeInclusive", &i1psi, nil, nil, kx, &eKKdg)
+var sMCKe = f("EndRangeExclusive", &iuIDP, nil, nil, kx, &eMCKe)
+var soK7b = f("RateValue", &in5md, nil, nil, kx, &eoK7b)
+var s1psi = s(&i1psi, nil, nil, kx, &e1psi)
+var suIDP = s(&iuIDP, nil, nil, kx, &euIDP)
+var sn5md = s(&in5md, nil, nil, kx, &en5md)
+var sVih8 = s(&iVih8, &mVih8, nil, kL, &eVih8)
+var sLd0G = f("member", &iQWL7, &mQWL7, nil, kT, &eLd0G)
+var sZ7E5 = s(&iZ7E5, &mZ7E5, nil, kT, &eZ7E5)
+var sJLad = f("Arn", &i7Aa6, nil, nil, ks, &eJLad)
+var shZIQ = f("Error", &iHcL5, &mHcL5, nil, kT, &ehZIQ)
+var sQtrR = s(&iQtrR, &mQtrR, nil, kL, &eQtrR)
+var s5onH = f("member", &iZ7E5, &mZ7E5, nil, kT, &e5onH)
+var sClee = s(&iClee, &mClee, nil, kT, &eClee)
+var sLoYf = f("Activated", &iz7R7, nil, nil, kz, &eLoYf)
+var sR3mX = s(&iR3mX, &mR3mX, nil, ke, &eR3mX)
+var sCjGX = f("PRODUCT_NAME", &pUnit, nil, nil, kT, &eCjGX)
+var sb5Pu = f("BILLING_PERIOD", &pUnit, nil, nil, kT, &eb5Pu)
+var sAu8Z = s(&iAu8Z, &mAu8Z, nil, kL, &eAu8Z)
+var sQjJH = f("member", &iR3mX, &mR3mX, nil, ke, &eQjJH)
+var sVkY4 = s(&iVkY4, nil, nil, kl, &eVkY4)
+var sw1MU = s(&iw1MU, &mw1MU, &t39, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var s0cRp = f("RetryAfterSeconds", &iidPf, nil, &t40, ki, &e0cRp)
+var sopTU = s(&iopTU, &mopTU, nil, kT, &eopTU)
+var s4Ceu = f("Attribute", &i2TTe, &m2TTe, nil, ke, &e4Ceu)
+var sK1m8 = f("MatchOption", &iiPEs, &miPEs, nil, ke, &eK1m8)
+var skF44 = f("Values", &iwIUq, &mwIUq, nil, kL, &ekF44)
+var szIns = f("AttributeValues", &iGfZW, &mGfZW, nil, kL, &ezIns)
+var s2TTe = s(&i2TTe, &m2TTe, nil, ke, &e2TTe)
+var sLmPn = f("LINE_ITEM_TYPE", &pUnit, nil, nil, kT, &eLmPn)
+var sUgmp = f("SERVICE", &pUnit, nil, nil, kT, &eUgmp)
+var sdM9I = s(&idM9I, &mdM9I, nil, kL, &edM9I)
+var sC2Xo = f("member", &iopTU, &mopTU, nil, kT, &eC2Xo)
+var sahCP = s(&iahCP, &mahCP, nil, ke, &eahCP)
+var sJNz6 = f("SAVINGS_PLAN_NEGATION", &pUnit, nil, nil, kT, &eJNz6)
+var swIUq = s(&iwIUq, &mwIUq, nil, kL, &ewIUq)
+var smaWW = f("member", &iahCP, &mahCP, nil, ke, &emaWW)
+var sMNJB = s(&iMNJB, &mMNJB, nil, kT, &eMNJB)
+var sGGLq = f("Association", &iFqjp, nil, nil, ks, &eGGLq)
+var szRhx = f("AccountId", &iB6R6, nil, nil, ks, &ezRhx)
+var s4Ba2 = f("AccountIds", &ixg98, &mxg98, nil, kL, &e4Ba2)
+var sh0o3 = s(&ih0o3, &mh0o3, nil, kT, &eh0o3)
+var sOMa7 = f("AutoAssociate", &pBoolean, nil, nil, kz, &eOMa7)
+var ssijZ = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &esijZ)
+var sw8hJ = s(&iw8hJ, &mw8hJ, nil, kT, &ew8hJ)
+var sg7vK = f("BillingGroupArns", &ip2xw, &mp2xw, nil, kL, &eg7vK)
+var sKTzS = s(&iKTzS, &mKTzS, nil, kT, &eKTzS)
+var sPuEd = f("Arns", &ip2xw, &mp2xw, nil, kL, &ePuEd)
+var sS69G = f("PricingPlan", &iZ9Na, nil, nil, ks, &eS69G)
+var swyfj = f("Statuses", &ijlCQ, &mjlCQ, nil, kL, &ewyfj)
+var s6tsP = f("AutoAssociate", &pBoolean, nil, nil, kz, &e6tsP)
+var syvNB = f("PrimaryAccountIds", &i0D9b, &m0D9b, nil, kL, &eyvNB)
+var saFZv = f("BillingGroupTypes", &iyytI, &myytI, nil, kL, &eaFZv)
+var sLOuE = f("Names", &iYqKr, &mYqKr, nil, kL, &eLOuE)
+var s6Q9c = f("ResponsibilityTransferArns", &idGbU, &mdGbU, nil, kL, &e6Q9c)
+var sXepV = s(&iXepV, &mXepV, nil, kT, &eXepV)
+var sNfOp = f("Flat", &iCu6v, &mCu6v, nil, kT, &eNfOp)
+var sxx5P = f("Percentage", &iL3G0, &mL3G0, nil, kT, &exx5P)
+var sJETr = f("Type", &iUcVm, &mUcVm, nil, ke, &eJETr)
+var sNkLv = f("LineItemFilters", &idM9I, &mdM9I, nil, kL, &eNkLv)
+var sCu6v = s(&iCu6v, &mCu6v, nil, kT, &eCu6v)
+var sVp1J = f("ChargeValue", &i56D5, nil, nil, kx, &eVp1J)
+var sL3G0 = s(&iL3G0, &mL3G0, nil, kT, &eL3G0)
+var sm9v1 = f("PercentageValue", &i8iQB, nil, nil, kx, &em9v1)
+var saFzf = s(&iaFzf, &maFzf, nil, kT, &eaFzf)
+var sfkzB = f("Names", &iHfKz, &mHfKz, nil, kL, &efkzB)
+var sVvIT = f("BillingGroups", &ip2xw, &mp2xw, nil, kL, &eVvIT)
+var sKk0m = f("Arns", &iG1c4, &mG1c4, nil, kL, &eKk0m)
+var sq4KA = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eq4KA)
+var ssApO = s(&isApO, &msApO, nil, kT, &esApO)
+var swiIS = f("StartBillingPeriod", &iHCWh, nil, nil, ks, &ewiIS)
+var slA6H = f("EndBillingPeriod", &iHCWh, nil, nil, ks, &elA6H)
+var sTWcT = s(&iTWcT, &mTWcT, nil, kT, &eTWcT)
+var sgh2o = f("BillingPeriodRange", &isApO, &msApO, nil, kT, &egh2o)
+var smpru = s(&impru, &mmpru, nil, kT, &empru)
+var srQ8p = f("Arns", &iFtoz, &mFtoz, nil, kL, &erQ8p)
+var sCTP9 = s(&iCTP9, &mCTP9, nil, kT, &eCTP9)
+var srqwy = f("Arns", &iE1b6, &mE1b6, nil, kL, &erqwy)
+var sg0c9 = s(&ig0c9, &mg0c9, nil, kT, &eg0c9)
+var sp1gW = f("Relationship", &iJ9K3, &mJ9K3, nil, ke, &ep1gW)
+var skAyM = s(&ikAyM, &mkAyM, nil, kT, &ekAyM)
+var sdBLt = f("Arn", &i7Aa6, nil, nil, ks, &edBLt)
+var sxphL = f("Relationship", &iJ9K3, &mJ9K3, nil, ke, &exphL)
+var s7bMW = f("EndBillingPeriod", &iHCWh, nil, nil, ks, &e7bMW)
+var seLFl = s(&ieLFl, &meLFl, nil, kL, &eeLFl)
+var sDN0G = f("member", &ikAyM, &mkAyM, nil, kT, &eDN0G)
+var s7vwW = s(&i7vwW, nil, nil, ks, &e7vwW)
+var sh0dG = s(&ih0dG, nil, nil, ks, &eh0dG)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var sIGTA = f("NOT_EQUAL", &pUnit, nil, nil, kT, &eIGTA)
+var s6uB7 = f("EQUAL", &pUnit, nil, nil, kT, &e6uB7)
+var sDm3o = s(&iDm3o, nil, nil, ki, &eDm3o)
+var sxLOL = s(&ixLOL, nil, nil, ki, &exLOL)
+var sXsxD = s(&iXsxD, nil, nil, ki, &eXsxD)
+var s14tF = s(&i14tF, nil, nil, ki, &e14tF)
+var sEs84 = s(&iEs84, nil, nil, ki, &eEs84)
+var scYVs = s(&icYVs, nil, nil, kx, &ecYVs)
+var sG4H4 = s(&iG4H4, nil, nil, kl, &eG4H4)
+var s5Hp9 = s(&i5Hp9, nil, nil, kl, &e5Hp9)
+var sS0ye = s(&iS0ye, nil, nil, kl, &eS0ye)
+var sfH3Y = s(&ifH3Y, nil, nil, kl, &efH3Y)
+var s81HJ = s(&i81HJ, nil, nil, ks, &e81HJ)
+var sjdKg = s(&ijdKg, &mjdKg, nil, kT, &ejdKg)
+var swLP0 = f("Service", &iOT2R, nil, nil, ks, &ewLP0)
+var sbVKy = s(&ibVKy, nil, nil, ks, &ebVKy)
+var sFtoz = s(&iFtoz, &mFtoz, nil, kL, &eFtoz)
+var swYHZ = f("member", &ibVKy, nil, nil, ks, &ewYHZ)
+var sfn58 = s(&ifn58, nil, &t37, ks, &efn58)
+var sZ9Na = s(&iZ9Na, nil, nil, ks, &eZ9Na)
+var sRIBn = s(&iRIBn, &mRIBn, nil, kL, &eRIBn)
+var sqbYT = f("member", &iMoXR, &mMoXR, nil, kT, &eqbYT)
+var sMoXR = s(&iMoXR, &mMoXR, nil, kT, &eMoXR)
+var stv7J = f("Name", &imjIB, nil, &t36, ks, &etv7J)
+var sihQ1 = f("Arn", &ibVKy, nil, nil, ks, &eihQ1)
+var sdK6x = f("Description", &ifn58, nil, &t36, ks, &edK6x)
+var sBvfz = f("Size", &i5Hp9, nil, nil, kl, &eBvfz)
+var spL96 = f("CreationTime", &iVkY4, nil, nil, kl, &epL96)
+var ssSbh = f("LastModifiedTime", &iVkY4, nil, nil, kl, &esSbh)
+var smjIB = s(&imjIB, nil, &t37, ks, &emjIB)
+var sLy2r = s(&iLy2r, nil, nil, ks, &eLy2r)
+var sE1b6 = s(&iE1b6, &mE1b6, nil, kL, &eE1b6)
+var s1adW = f("member", &iLy2r, nil, nil, ks, &e1adW)
+var sDHcV = s(&iDHcV, &mDHcV, nil, kL, &eDHcV)
+var sxiRo = f("member", &iLy2r, nil, nil, ks, &exiRo)
+var srUaF = s(&irUaF, &mrUaF, nil, kL, &erUaF)
+var s3n5b = f("member", &iLy2r, nil, nil, ks, &e3n5b)
+var s4cgT = s(&i4cgT, nil, &t37, ks, &e4cgT)
+var sGM41 = s(&iGM41, &mGM41, nil, kL, &eGM41)
+var sdICO = f("member", &iluoL, &mluoL, nil, kT, &edICO)
+var sluoL = s(&iluoL, &mluoL, nil, kT, &eluoL)
+var sVqRA = f("Name", &itFXw, nil, &t36, ks, &eVqRA)
+var sX3ZB = f("Arn", &iLy2r, nil, nil, ks, &eX3ZB)
+var sQi15 = f("Description", &i4cgT, nil, &t36, ks, &eQi15)
+var sr8Qy = f("Scope", &i3FNq, &m3FNq, nil, ke, &er8Qy)
+var sOGng = f("Type", &iZCBs, &mZCBs, nil, ke, &eOGng)
+var s4n6t = f("ModifierPercentage", &icYVs, nil, nil, kx, &e4n6t)
+var sPcEO = f("Service", &iOT2R, nil, nil, ks, &ePcEO)
+var spXfv = f("AssociatedPricingPlanCount", &ifH3Y, nil, nil, kl, &epXfv)
+var s2OeS = f("CreationTime", &iVkY4, nil, nil, kl, &e2OeS)
+var stYen = f("LastModifiedTime", &iVkY4, nil, nil, kl, &etYen)
+var snXOH = f("BillingEntity", &iXayA, nil, nil, ks, &enXOH)
+var sgKG8 = f("Tiering", &ixTYH, &mxTYH, nil, kT, &egKG8)
+var sBQbH = f("UsageType", &iJNbR, nil, nil, ks, &eBQbH)
+var sRaw5 = f("Operation", &i81HJ, nil, nil, ks, &eRaw5)
+var stFXw = s(&itFXw, nil, &t37, ks, &etFXw)
+var s3FNq = s(&i3FNq, &m3FNq, nil, ke, &e3FNq)
+var sJb6G = f("GLOBAL", &pUnit, nil, nil, kT, &eJb6G)
+var s9Lha = f("SERVICE", &pUnit, nil, nil, kT, &e9Lha)
+var sQoTP = f("BILLING_ENTITY", &pUnit, nil, nil, kT, &eQoTP)
+var sqqZu = f("SKU", &pUnit, nil, nil, kT, &eqqZu)
+var sZCBs = s(&iZCBs, &mZCBs, nil, ke, &eZCBs)
+var s1VkX = f("MARKUP", &pUnit, nil, nil, kT, &e1VkX)
+var s16kE = f("DISCOUNT", &pUnit, nil, nil, kT, &e16kE)
+var siYo1 = f("TIERING", &pUnit, nil, nil, kT, &eiYo1)
+var s0D9b = s(&i0D9b, &m0D9b, nil, kL, &e0D9b)
+var sMo89 = f("member", &iB6R6, nil, nil, ks, &eMo89)
+var sOitW = s(&iOitW, nil, nil, ks, &eOitW)
+var svunP = s(&ivunP, &mvunP, &t41, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iLdlk, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var sJWxy = s(&iJWxy, nil, nil, ks, &eJWxy)
+var sdGbU = s(&idGbU, &mdGbU, nil, kL, &edGbU)
+var schbE = f("member", &iJWxy, nil, nil, ks, &echbE)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sEqYt = s(&iEqYt, &mEqYt, nil, ke, &eEqYt)
+var ssoil = f("STARTS_WITH", &pUnit, nil, nil, kT, &esoil)
+var sAFCa = s(&iAFCa, nil, nil, ks, &eAFCa)
+var sOT2R = s(&iOT2R, nil, nil, ks, &eOT2R)
+var szn4q = s(&izn4q, &mzn4q, &t42, kT, &ezn4q)
+var sy246 = f("Message", &iLdlk, nil, nil, ks, &ey246)
+var skxp1 = f("ResourceId", &iLdlk, nil, nil, ks, &ekxp1)
+var sb1FV = f("ResourceType", &iLdlk, nil, nil, ks, &eb1FV)
+var s4nOd = f("LimitCode", &iLdlk, nil, nil, ks, &e4nOd)
+var sZRWf = f("ServiceCode", &iLdlk, nil, nil, ks, &eZRWf)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sKVQM = s(&iKVQM, &mKVQM, nil, kT, &eKVQM)
+var sFZO1 = f("SearchOption", &iEqYt, &mEqYt, nil, ke, &eFZO1)
+var s3Fn5 = f("SearchValue", &iAFCa, nil, nil, ks, &e3Fn5)
+var sYqKr = s(&iYqKr, &mYqKr, nil, kL, &eYqKr)
+var sl34p = f("member", &iKVQM, &mKVQM, nil, kT, &el34p)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t43, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t40, ki, &eYM1G)
+var sxTYH = s(&ixTYH, &mxTYH, nil, kT, &exTYH)
+var sMcR9 = f("FreeTier", &iClee, &mClee, nil, kT, &eMcR9)
+var sS5MO = f("CustomTiers", &iVih8, &mVih8, nil, kL, &eS5MO)
+var sz7R7 = s(&iz7R7, nil, nil, kz, &ez7R7)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var seYyB = s(&ieYyB, &meYyB, nil, kT, &eeYyB)
+var skjXa = f("AutoAssociate", &pBoolean, nil, nil, kz, &ekjXa)
+var sVLgR = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &eVLgR)
+var svoYc = s(&ivoYc, &mvoYc, nil, kT, &evoYc)
+var sARrE = f("Flat", &iavKp, &mavKp, nil, kT, &eARrE)
+var st5Mj = f("Percentage", &iTTKb, &mTTKb, nil, kT, &et5Mj)
+var saeWw = f("LineItemFilters", &idM9I, &mdM9I, nil, kL, &eaeWw)
+var savKp = s(&iavKp, &mavKp, nil, kT, &eavKp)
+var sEeHc = f("ChargeValue", &i56D5, nil, nil, kx, &eEeHc)
+var sTTKb = s(&iTTKb, &mTTKb, nil, kT, &eTTKb)
+var sehBB = f("PercentageValue", &i8iQB, nil, nil, kx, &eehBB)
+var spl0b = s(&ipl0b, &mpl0b, nil, kT, &epl0b)
+var sO0Wm = f("Activated", &iz7R7, nil, nil, kz, &eO0Wm)
+var sVCR8 = s(&iVCR8, &mVCR8, nil, kT, &eVCR8)
+var s4PzS = f("FreeTier", &ipl0b, &mpl0b, nil, kT, &e4PzS)
+var sK5AX = f("CustomTiers", &iVih8, &mVih8, nil, kL, &eK5AX)
+var sJNbR = s(&iJNbR, nil, nil, ks, &eJNbR)
+var sOfYK = s(&iOfYK, &mOfYK, &t44, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sPlHw = f("Fields", &iin10, &min10, nil, kL, &ePlHw)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &iLdlk, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &iLdlk, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sGva4 = f("PRIMARY_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &eGva4)
+var sK1pG = f("PRIMARY_CANNOT_DISASSOCIATE", &pUnit, nil, nil, kT, &eK1pG)
+var spcDr = f("ACCOUNTS_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &epcDr)
+var sI6G7 = f("ACCOUNTS_ALREADY_ASSOCIATED", &pUnit, nil, nil, kT, &eI6G7)
+var sGPP7 = f("ILLEGAL_PRIMARY_ACCOUNT", &pUnit, nil, nil, kT, &eGPP7)
+var sMG1j = f("ILLEGAL_ACCOUNTS", &pUnit, nil, nil, kT, &eMG1j)
+var sNK7I = f("MISMATCHED_BILLINGGROUP_ARN", &pUnit, nil, nil, kT, &eNK7I)
+var s1o7i = f("MISSING_BILLINGGROUP", &pUnit, nil, nil, kT, &e1o7i)
+var s1Idv = f("MISMATCHED_CUSTOMLINEITEM_ARN", &pUnit, nil, nil, kT, &e1Idv)
+var sbv8h = f("ILLEGAL_BILLING_PERIOD", &pUnit, nil, nil, kT, &ebv8h)
+var sw0Zp = f("ILLEGAL_BILLING_PERIOD_RANGE", &pUnit, nil, nil, kT, &ew0Zp)
+var sman2 = f("TOO_MANY_ACCOUNTS_IN_REQUEST", &pUnit, nil, nil, kT, &eman2)
+var sMzUq = f("DUPLICATE_ACCOUNT", &pUnit, nil, nil, kT, &eMzUq)
+var sCUa7 = f("INVALID_BILLING_GROUP_STATUS", &pUnit, nil, nil, kT, &eCUa7)
+var skOIC = f("MISMATCHED_PRICINGPLAN_ARN", &pUnit, nil, nil, kT, &ekOIC)
+var sPEz4 = f("MISSING_PRICINGPLAN", &pUnit, nil, nil, kT, &ePEz4)
+var s8dyq = f("MISMATCHED_PRICINGRULE_ARN", &pUnit, nil, nil, kT, &e8dyq)
+var shztc = f("DUPLICATE_PRICINGRULE_ARNS", &pUnit, nil, nil, kT, &ehztc)
+var szfhG = f("MISSING_COSTCATEGORY", &pUnit, nil, nil, kT, &ezfhG)
+var sn5nX = f("ILLEGAL_EXPRESSION", &pUnit, nil, nil, kT, &en5nX)
+var siRFm = f("ILLEGAL_SCOPE", &pUnit, nil, nil, kT, &eiRFm)
+var sRpcE = f("ILLEGAL_SERVICE", &pUnit, nil, nil, kT, &eRpcE)
+var sXzvV = f("PRICINGRULES_NOT_EXIST", &pUnit, nil, nil, kT, &eXzvV)
+var sGPEE = f("PRICINGRULES_ALREADY_ASSOCIATED", &pUnit, nil, nil, kT, &eGPEE)
+var sZpCy = f("PRICINGRULES_NOT_ASSOCIATED", &pUnit, nil, nil, kT, &eZpCy)
+var sq2cC = f("INVALID_TIME_RANGE", &pUnit, nil, nil, kT, &eq2cC)
+var svL26 = f("INVALID_BILLINGVIEW_ARN", &pUnit, nil, nil, kT, &evL26)
+var st2ET = f("MISMATCHED_BILLINGVIEW_ARN", &pUnit, nil, nil, kT, &et2ET)
+var sFOkh = f("ILLEGAL_CUSTOMLINEITEM", &pUnit, nil, nil, kT, &eFOkh)
+var scgv9 = f("MISSING_CUSTOMLINEITEM", &pUnit, nil, nil, kT, &ecgv9)
+var sXR1V = f("ILLEGAL_CUSTOMLINEITEM_UPDATE", &pUnit, nil, nil, kT, &eXR1V)
+var sFJox = f("TOO_MANY_CUSTOMLINEITEMS_IN_REQUEST", &pUnit, nil, nil, kT, &eFJox)
+var s0XDk = f("ILLEGAL_CHARGE_DETAILS", &pUnit, nil, nil, kT, &e0XDk)
+var sJlpk = f("ILLEGAL_UPDATE_CHARGE_DETAILS", &pUnit, nil, nil, kT, &eJlpk)
+var s0CGm = f("INVALID_ARN", &pUnit, nil, nil, kT, &e0CGm)
+var sNJrn = f("ILLEGAL_RESOURCE_ARNS", &pUnit, nil, nil, kT, &eNJrn)
+var s8ipJ = f("ILLEGAL_CUSTOMLINEITEM_MODIFICATION", &pUnit, nil, nil, kT, &e8ipJ)
+var s9JpR = f("MISSING_LINKED_ACCOUNT_IDS", &pUnit, nil, nil, kT, &e9JpR)
+var sCzaC = f("MULTIPLE_LINKED_ACCOUNT_IDS", &pUnit, nil, nil, kT, &eCzaC)
+var sdMzz = f("MISSING_PRICING_PLAN_ARN", &pUnit, nil, nil, kT, &edMzz)
+var sxEm8 = f("MULTIPLE_PRICING_PLAN_ARN", &pUnit, nil, nil, kT, &exEm8)
+var su1y5 = f("ILLEGAL_CHILD_ASSOCIATE_RESOURCE", &pUnit, nil, nil, kT, &eu1y5)
+var sqm4C = f("CUSTOM_LINE_ITEM_ASSOCIATION_EXISTS", &pUnit, nil, nil, kT, &eqm4C)
+var sBqJh = f("INVALID_BILLING_GROUP", &pUnit, nil, nil, kT, &eBqJh)
+var s3bTY = f("INVALID_BILLING_PERIOD_FOR_OPERATION", &pUnit, nil, nil, kT, &e3bTY)
+var s2cJb = f("ILLEGAL_BILLING_ENTITY", &pUnit, nil, nil, kT, &e2cJb)
+var s5v0c = f("ILLEGAL_MODIFIER_PERCENTAGE", &pUnit, nil, nil, kT, &e5v0c)
+var sVpQL = f("ILLEGAL_TYPE", &pUnit, nil, nil, kT, &eVpQL)
+var sJrhb = f("ILLEGAL_BILLING_GROUP_TYPE", &pUnit, nil, nil, kT, &eJrhb)
+var sue8b = f("ILLEGAL_BILLING_GROUP_PRICING_PLAN", &pUnit, nil, nil, kT, &eue8b)
+var s7x9C = f("ILLEGAL_ENDED_BILLINGGROUP", &pUnit, nil, nil, kT, &e7x9C)
+var sVJ4A = f("ILLEGAL_TIERING_INPUT", &pUnit, nil, nil, kT, &eVJ4A)
+var s4MJt = f("ILLEGAL_OPERATION", &pUnit, nil, nil, kT, &e4MJt)
+var sR5LP = f("ILLEGAL_USAGE_TYPE", &pUnit, nil, nil, kT, &eR5LP)
+var slx7b = f("INVALID_SKU_COMBO", &pUnit, nil, nil, kT, &elx7b)
+var sTJDP = f("INVALID_FILTER", &pUnit, nil, nil, kT, &eTJDP)
+var sj36d = f("TOO_MANY_AUTO_ASSOCIATE_BILLING_GROUPS", &pUnit, nil, nil, kT, &ej36d)
+var sY5mJ = f("CANNOT_DELETE_AUTO_ASSOCIATE_BILLING_GROUP", &pUnit, nil, nil, kT, &eY5mJ)
+var ssImG = f("ILLEGAL_ACCOUNT_ID", &pUnit, nil, nil, kT, &esImG)
+var sAFXc = f("BILLING_GROUP_ALREADY_EXIST_IN_CURRENT_BILLING_PERIOD", &pUnit, nil, nil, kT, &eAFXc)
+var sneDW = f("ILLEGAL_COMPUTATION_RULE", &pUnit, nil, nil, kT, &eneDW)
+var s9GKI = f("ILLEGAL_LINE_ITEM_FILTER", &pUnit, nil, nil, kT, &e9GKI)
+var sVnpb = s(&iVnpb, &mVnpb, nil, kT, &eVnpb)
+var slHu6 = f("Arn", &iBAge, nil, nil, ks, &elHu6)
+var sS7BZ = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eS7BZ)
+var sYEt5 = s(&iYEt5, &mYEt5, nil, kT, &eYEt5)
+var sET8P = f("Arn", &iBAge, nil, nil, ks, &eET8P)
+var sxR63 = s(&ixR63, &mxR63, nil, kT, &exR63)
+var swAJY = f("Arn", &ibVKy, nil, nil, ks, &ewAJY)
+var sXkLj = f("PricingRuleArns", &irUaF, &mrUaF, nil, kL, &eXkLj)
+var sJocu = s(&iJocu, &mJocu, nil, kT, &eJocu)
+var sef1k = f("Arn", &ibVKy, nil, nil, ks, &eef1k)
+var sGYnV = s(&iGYnV, &mGYnV, nil, kT, &eGYnV)
+var sbNUK = f("TargetArn", &i4hIp, nil, nil, ks, &ebNUK)
+var s8Lib = f("ResourceArns", &irS9b, &mrS9b, nil, kL, &e8Lib)
+var sBdOY = f("BillingPeriodRange", &iRS9F, &mRS9F, nil, kT, &eBdOY)
+var sTsnU = s(&iTsnU, &mTsnU, nil, kT, &eTsnU)
+var slZfg = f("SuccessfullyAssociatedResources", &iZW5D, &mZW5D, nil, kL, &elZfg)
+var sWOo3 = f("FailedAssociatedResources", &iZW5D, &mZW5D, nil, kL, &eWOo3)
+var s5wax = s(&i5wax, &m5wax, nil, kT, &e5wax)
+var sJfii = f("TargetArn", &i4hIp, nil, nil, ks, &eJfii)
+var sxvzN = f("ResourceArns", &iBhhX, &mBhhX, nil, kL, &exvzN)
+var sm2XZ = f("BillingPeriodRange", &iRS9F, &mRS9F, nil, kT, &em2XZ)
+var s9BVw = s(&i9BVw, &m9BVw, nil, kT, &e9BVw)
+var srVXt = f("SuccessfullyDisassociatedResources", &iQtrR, &mQtrR, nil, kL, &erVXt)
+var sT5DW = f("FailedDisassociatedResources", &iQtrR, &mQtrR, nil, kL, &eT5DW)
+var sXIJg = s(&iXIJg, &mXIJg, nil, kT, &eXIJg)
+var seGu5 = f("ClientToken", &iMQq9, nil, &t45, ks, &eeGu5)
+var sy2Wf = f("Name", &i54cF, nil, &t36, ks, &ey2Wf)
+var sCBrV = f("AccountGrouping", &ig9iB, &mg9iB, nil, kT, &eCBrV)
+var sS2cE = f("ComputationPreference", &iVcKa, &mVcKa, nil, kT, &eS2cE)
+var sh6dG = f("PrimaryAccountId", &iB6R6, nil, nil, ks, &eh6dG)
+var sIBdC = f("Description", &iICCz, nil, &t36, ks, &eIBdC)
+var sPuKn = f("Tags", &i3suJ, &m3suJ, nil, kM, &ePuKn)
+var sSPm2 = s(&iSPm2, &mSPm2, nil, kT, &eSPm2)
+var sXXrQ = f("Arn", &iBAge, nil, nil, ks, &eXXrQ)
+var se5wF = s(&ie5wF, &me5wF, nil, kT, &ee5wF)
+var szdas = f("ClientToken", &iMQq9, nil, &t45, ks, &ezdas)
+var seKc4 = f("Name", &iX0y1, nil, &t36, ks, &eeKc4)
+var szDwQ = f("Description", &ieIei, nil, &t36, ks, &ezDwQ)
+var sv1L4 = f("BillingGroupArn", &iBAge, nil, nil, ks, &ev1L4)
+var s4kkG = f("BillingPeriodRange", &iRS9F, &mRS9F, nil, kT, &e4kkG)
+var sLK6M = f("Tags", &i3suJ, &m3suJ, nil, kM, &eLK6M)
+var s5o5K = f("ChargeDetails", &ih7TO, &mh7TO, nil, kT, &e5o5K)
+var seAfB = f("AccountId", &iB6R6, nil, nil, ks, &eeAfB)
+var sPbOr = f("ComputationRule", &iEOib, &mEOib, nil, ke, &ePbOr)
+var sRAth = f("PresentationDetails", &ijdKg, &mjdKg, nil, kT, &eRAth)
+var s8ug8 = s(&i8ug8, &m8ug8, nil, kT, &e8ug8)
+var se2bM = f("Arn", &i4hIp, nil, nil, ks, &ee2bM)
+var s9yHL = s(&i9yHL, &m9yHL, nil, kT, &e9yHL)
+var szaaG = f("ClientToken", &iMQq9, nil, &t45, ks, &ezaaG)
+var svviJ = f("Name", &imjIB, nil, &t36, ks, &evviJ)
+var sBbVR = f("Description", &ifn58, nil, &t36, ks, &eBbVR)
+var sscB5 = f("PricingRuleArns", &iDHcV, &mDHcV, nil, kL, &escB5)
+var sK1PT = f("Tags", &i3suJ, &m3suJ, nil, kM, &eK1PT)
+var s2N56 = s(&i2N56, &m2N56, nil, kT, &e2N56)
+var sWjJK = f("Arn", &ibVKy, nil, nil, ks, &eWjJK)
+var sFSts = s(&iFSts, &mFSts, nil, kT, &eFSts)
+var sAMFh = f("ClientToken", &iMQq9, nil, &t45, ks, &eAMFh)
+var s2VHp = f("Name", &itFXw, nil, &t36, ks, &e2VHp)
+var sKxBq = f("Description", &i4cgT, nil, &t36, ks, &eKxBq)
+var sJCsC = f("Scope", &i3FNq, &m3FNq, nil, ke, &eJCsC)
+var soMYx = f("Type", &iZCBs, &mZCBs, nil, ke, &eoMYx)
+var sNTaM = f("ModifierPercentage", &icYVs, nil, nil, kx, &eNTaM)
+var s9ZVC = f("Service", &iOT2R, nil, nil, ks, &e9ZVC)
+var sm56B = f("Tags", &i3suJ, &m3suJ, nil, kM, &em56B)
+var sB82h = f("BillingEntity", &iXayA, nil, nil, ks, &eB82h)
+var s1Bx6 = f("Tiering", &ikUoU, &mkUoU, nil, kT, &e1Bx6)
+var s5o4Q = f("UsageType", &iJNbR, nil, nil, ks, &e5o4Q)
+var s5v8q = f("Operation", &i81HJ, nil, nil, ks, &e5v8q)
+var sGGOv = s(&iGGOv, &mGGOv, nil, kT, &eGGOv)
+var s1ekg = f("Arn", &iLy2r, nil, nil, ks, &e1ekg)
+var sAegy = s(&iAegy, &mAegy, nil, kT, &eAegy)
+var sRGkd = f("Arn", &iBAge, nil, nil, ks, &eRGkd)
+var sB0Ny = s(&iB0Ny, &mB0Ny, nil, kT, &eB0Ny)
+var slRIW = f("Arn", &iBAge, nil, nil, ks, &elRIW)
+var se3Wv = s(&ie3Wv, &me3Wv, nil, kT, &ee3Wv)
+var sTcow = f("Arn", &i4hIp, nil, nil, ks, &eTcow)
+var s78rA = f("BillingPeriodRange", &iRS9F, &mRS9F, nil, kT, &e78rA)
+var snkHR = s(&inkHR, &mnkHR, nil, kT, &enkHR)
+var sI0or = f("Arn", &i4hIp, nil, nil, ks, &eI0or)
+var s7uMe = s(&i7uMe, &m7uMe, nil, kT, &e7uMe)
+var snDVe = f("Arn", &ibVKy, nil, nil, ks, &enDVe)
+var sWQ38 = s(&iWQ38, &mWQ38, nil, kT, &eWQ38)
+var spx1Q = f("Arn", &ibVKy, nil, nil, ks, &epx1Q)
+var sdRn3 = s(&idRn3, &mdRn3, nil, kT, &edRn3)
+var si4a4 = f("Arn", &iLy2r, nil, nil, ks, &ei4a4)
+var sRvaJ = s(&iRvaJ, &mRvaJ, nil, kT, &eRvaJ)
+var spYXu = f("Arn", &iLy2r, nil, nil, ks, &epYXu)
+var sIiya = s(&iIiya, &mIiya, nil, kT, &eIiya)
+var s6Lly = f("Arn", &iBAge, nil, nil, ks, &e6Lly)
+var s06Vy = f("AccountIds", &ie5n1, &me5n1, nil, kL, &e06Vy)
+var s0Nkh = s(&i0Nkh, &m0Nkh, nil, kT, &e0Nkh)
+var sCeVH = f("Arn", &iBAge, nil, nil, ks, &eCeVH)
+var s4VWa = s(&i4VWa, &m4VWa, nil, kT, &e4VWa)
+var sl60H = f("Arn", &ibVKy, nil, nil, ks, &el60H)
+var sG21R = f("PricingRuleArns", &irUaF, &mrUaF, nil, kL, &eG21R)
+var sZwrh = s(&iZwrh, &mZwrh, nil, kT, &eZwrh)
+var sVxnd = f("Arn", &ibVKy, nil, nil, ks, &eVxnd)
+var sZSsR = s(&iZSsR, &mZSsR, nil, kT, &eZSsR)
+var sKxVm = f("Arn", &iBAge, nil, nil, ks, &eKxVm)
+var scB0w = f("BillingPeriodRange", &iUa4J, &mUa4J, nil, kT, &ecB0w)
+var sOO8m = f("GroupBy", &iAu8Z, &mAu8Z, nil, kL, &eOO8m)
+var sFlk2 = f("MaxResults", &iDm3o, nil, nil, ki, &eFlk2)
+var sOXPH = f("NextToken", &iu3R1, nil, nil, ks, &eOXPH)
+var s94t5 = s(&i94t5, &m94t5, nil, kT, &e94t5)
+var st0E6 = f("BillingGroupCostReportResults", &iUX7P, &mUX7P, nil, kL, &et0E6)
+var sUPeo = f("NextToken", &iu3R1, nil, nil, ks, &eUPeo)
+var sHFpH = s(&iHFpH, &mHFpH, nil, kT, &eHFpH)
+var sbWFU = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &ebWFU)
+var sVtmQ = s(&iVtmQ, &mVtmQ, nil, kT, &eVtmQ)
+var shzIi = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &ehzIi)
+var sKcRW = f("AutoBillingTransferBillingGroupCreation", &ieSiB, &meSiB, nil, kT, &eKcRW)
+var sts70 = f("LastModifiedTime", &iVkY4, nil, nil, kl, &ets70)
+var sYHfK = s(&iYHfK, &mYHfK, nil, kT, &eYHfK)
+var sXc6V = f("BillingPeriod", &iHCWh, nil, nil, ks, &eXc6V)
+var slKFL = f("Filters", &iMNJB, &mMNJB, nil, kT, &elKFL)
+var sDgzp = f("NextToken", &iu3R1, nil, nil, ks, &eDgzp)
+var sGvpP = s(&iGvpP, &mGvpP, nil, kT, &eGvpP)
+var sYtlA = f("LinkedAccounts", &ihR5d, &mhR5d, nil, kL, &eYtlA)
+var sa5my = f("NextToken", &iu3R1, nil, nil, ks, &ea5my)
+var slw6d = s(&ilw6d, &mlw6d, nil, kT, &elw6d)
+var ssSHY = f("BillingPeriod", &iHCWh, nil, nil, ks, &esSHY)
+var szShw = f("MaxResults", &ixLOL, nil, nil, ki, &ezShw)
+var s5NBl = f("NextToken", &iu3R1, nil, nil, ks, &e5NBl)
+var ssdNO = f("Filters", &iw8hJ, &mw8hJ, nil, kT, &esdNO)
+var so4tS = s(&io4tS, &mo4tS, nil, kT, &eo4tS)
+var sK9Jb = f("BillingGroupCostReports", &i2Lvn, &m2Lvn, nil, kL, &eK9Jb)
+var skxJW = f("NextToken", &iu3R1, nil, nil, ks, &ekxJW)
+var sb5gg = s(&ib5gg, &mb5gg, nil, kT, &eb5gg)
+var sM4Q8 = f("BillingPeriod", &iHCWh, nil, nil, ks, &eM4Q8)
+var sVRQI = f("MaxResults", &ixLOL, nil, nil, ki, &eVRQI)
+var sCTm1 = f("NextToken", &iu3R1, nil, nil, ks, &eCTm1)
+var s4UqZ = f("Filters", &iKTzS, &mKTzS, nil, kT, &e4UqZ)
+var so0Rk = s(&io0Rk, &mo0Rk, nil, kT, &eo0Rk)
+var sD08r = f("BillingGroups", &i5PhI, &m5PhI, nil, kL, &eD08r)
+var s4ap1 = f("NextToken", &iu3R1, nil, nil, ks, &e4ap1)
+var siiMA = s(&iiiMA, &miiMA, nil, kT, &eiiMA)
+var sTwsv = f("BillingPeriod", &iHCWh, nil, nil, ks, &eTwsv)
+var sqj0s = f("MaxResults", &iXsxD, nil, nil, ki, &eqj0s)
+var shQMm = f("NextToken", &iu3R1, nil, nil, ks, &ehQMm)
+var s8yfx = f("Filters", &iaFzf, &maFzf, nil, kT, &e8yfx)
+var sg55b = s(&ig55b, &mg55b, nil, kT, &eg55b)
+var sSYiG = f("CustomLineItems", &ihVpb, &mhVpb, nil, kL, &eSYiG)
+var sedGp = f("NextToken", &iu3R1, nil, nil, ks, &eedGp)
+var sDTLe = s(&iDTLe, &mDTLe, nil, kT, &eDTLe)
+var szchh = f("Arn", &i4hIp, nil, nil, ks, &ezchh)
+var snOdz = f("MaxResults", &iXsxD, nil, nil, ki, &enOdz)
+var s8eOq = f("NextToken", &iu3R1, nil, nil, ks, &e8eOq)
+var sCD54 = f("Filters", &iTWcT, &mTWcT, nil, kT, &eCD54)
+var srZZp = s(&irZZp, &mrZZp, nil, kT, &erZZp)
+var s0Lw9 = f("CustomLineItemVersions", &iYRqY, &mYRqY, nil, kL, &e0Lw9)
+var sdeee = f("NextToken", &iu3R1, nil, nil, ks, &edeee)
+var sUa2W = s(&iUa2W, &mUa2W, nil, kT, &eUa2W)
+var sZyXQ = f("BillingPeriod", &iHCWh, nil, nil, ks, &eZyXQ)
+var s2QYq = f("PricingRuleArn", &iLy2r, nil, nil, ks, &e2QYq)
+var soStu = f("MaxResults", &iEs84, nil, nil, ki, &eoStu)
+var sEkoD = f("NextToken", &iu3R1, nil, nil, ks, &eEkoD)
+var sA9Q1 = s(&iA9Q1, &mA9Q1, nil, kT, &eA9Q1)
+var sCWjB = f("BillingPeriod", &iHCWh, nil, nil, ks, &eCWjB)
+var sklRO = f("PricingRuleArn", &iLy2r, nil, nil, ks, &eklRO)
+var s3Uma = f("PricingPlanArns", &iFtoz, &mFtoz, nil, kL, &e3Uma)
+var s4KmC = f("NextToken", &iu3R1, nil, nil, ks, &e4KmC)
+var s71V5 = s(&i71V5, &m71V5, nil, kT, &e71V5)
+var spE31 = f("BillingPeriod", &iHCWh, nil, nil, ks, &epE31)
+var sS57Y = f("Filters", &impru, &mmpru, nil, kT, &eS57Y)
+var sqNtb = f("MaxResults", &i14tF, nil, nil, ki, &eqNtb)
+var sHe0B = f("NextToken", &iu3R1, nil, nil, ks, &eHe0B)
+var snRD0 = s(&inRD0, &mnRD0, nil, kT, &enRD0)
+var sLIjP = f("BillingPeriod", &iHCWh, nil, nil, ks, &eLIjP)
+var s4q6h = f("PricingPlans", &iRIBn, &mRIBn, nil, kL, &e4q6h)
+var sxLEk = f("NextToken", &iu3R1, nil, nil, ks, &exLEk)
+var sddb4 = s(&iddb4, &mddb4, nil, kT, &eddb4)
+var ssKMk = f("BillingPeriod", &iHCWh, nil, nil, ks, &esKMk)
+var s0SDh = f("PricingPlanArn", &ibVKy, nil, nil, ks, &e0SDh)
+var sJCwu = f("MaxResults", &i14tF, nil, nil, ki, &eJCwu)
+var svdbJ = f("NextToken", &iu3R1, nil, nil, ks, &evdbJ)
+var sZfyN = s(&iZfyN, &mZfyN, nil, kT, &eZfyN)
+var sqhaQ = f("BillingPeriod", &iHCWh, nil, nil, ks, &eqhaQ)
+var sDUNB = f("PricingPlanArn", &ibVKy, nil, nil, ks, &eDUNB)
+var sbKju = f("PricingRuleArns", &iE1b6, &mE1b6, nil, kL, &ebKju)
+var sdd38 = f("NextToken", &iu3R1, nil, nil, ks, &edd38)
+var sxvgJ = s(&ixvgJ, &mxvgJ, nil, kT, &exvgJ)
+var sOVOR = f("BillingPeriod", &iHCWh, nil, nil, ks, &eOVOR)
+var sIljm = f("Filters", &iCTP9, &mCTP9, nil, kT, &eIljm)
+var s4YeL = f("MaxResults", &iEs84, nil, nil, ki, &e4YeL)
+var svGz4 = f("NextToken", &iu3R1, nil, nil, ks, &evGz4)
+var sEcFt = s(&iEcFt, &mEcFt, nil, kT, &eEcFt)
+var sA1Fa = f("BillingPeriod", &iHCWh, nil, nil, ks, &eA1Fa)
+var src1X = f("PricingRules", &iGM41, &mGM41, nil, kL, &erc1X)
+var sPRRN = f("NextToken", &iu3R1, nil, nil, ks, &ePRRN)
+var slRHg = s(&ilRHg, &mlRHg, nil, kT, &elRHg)
+var sDFGn = f("BillingPeriod", &iHCWh, nil, nil, ks, &eDFGn)
+var slohL = f("Arn", &i4hIp, nil, nil, ks, &elohL)
+var s0XIJ = f("MaxResults", &iXsxD, nil, nil, ki, &e0XIJ)
+var s1vMU = f("NextToken", &iu3R1, nil, nil, ks, &e1vMU)
+var sO9pA = f("Filters", &ig0c9, &mg0c9, nil, kT, &eO9pA)
+var sRuEI = s(&iRuEI, &mRuEI, nil, kT, &eRuEI)
+var sdCQQ = f("Arn", &i4hIp, nil, nil, ks, &edCQQ)
+var ssZlq = f("AssociatedResources", &ieLFl, &meLFl, nil, kL, &esZlq)
+var sGiZ1 = f("NextToken", &iu3R1, nil, nil, ks, &eGiZ1)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t46, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t46, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t46, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t47, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sqAH4 = s(&iqAH4, &mqAH4, nil, kT, &eqAH4)
+var sBGse = f("Arn", &iBAge, nil, nil, ks, &eBGse)
+var s3OYm = f("Name", &i54cF, nil, &t36, ks, &e3OYm)
+var sKvLQ = f("Status", &iUcwF, &mUcwF, nil, ke, &eKvLQ)
+var st8zm = f("ComputationPreference", &iVcKa, &mVcKa, nil, kT, &et8zm)
+var s3jCE = f("Description", &iICCz, nil, &t36, ks, &e3jCE)
+var sq7qi = f("AccountGrouping", &ieYyB, &meYyB, nil, kT, &eq7qi)
+var sycBE = s(&iycBE, &mycBE, nil, kT, &eycBE)
+var s0pVY = f("Arn", &iBAge, nil, nil, ks, &e0pVY)
+var sn3FJ = f("Name", &i54cF, nil, &t36, ks, &en3FJ)
+var shBYw = f("Description", &iICCz, nil, &t36, ks, &ehBYw)
+var shKY7 = f("PrimaryAccountId", &iB6R6, nil, nil, ks, &ehKY7)
+var sodv0 = f("PricingPlanArn", &ibVKy, nil, nil, ks, &eodv0)
+var sbBZv = f("Size", &iG4H4, nil, nil, kl, &ebBZv)
+var symBv = f("LastModifiedTime", &iVkY4, nil, nil, kl, &eymBv)
+var sKcDS = f("Status", &iUcwF, &mUcwF, nil, ke, &eKcDS)
+var sPKmP = f("StatusReason", &io2Oa, nil, nil, ks, &ePKmP)
+var spSaG = f("AccountGrouping", &ieYyB, &meYyB, nil, kT, &epSaG)
+var setkU = s(&ietkU, &metkU, nil, kT, &eetkU)
+var sjMO9 = f("ClientToken", &iMQq9, nil, &t45, ks, &ejMO9)
+var sFcaZ = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &eFcaZ)
+var suY2d = f("AutoBillingTransferBillingGroupCreation", &ieSiB, &meSiB, nil, kT, &euY2d)
+var sT8ti = s(&iT8ti, &mT8ti, nil, kT, &eT8ti)
+var sjDm8 = f("ResponsibilityTransferArn", &iJWxy, nil, nil, ks, &ejDm8)
+var sFwEf = f("AutoBillingTransferBillingGroupCreation", &ieSiB, &meSiB, nil, kT, &eFwEf)
+var s0QT0 = f("LastModifiedTime", &iVkY4, nil, nil, kl, &e0QT0)
+var sD4j7 = s(&iD4j7, &mD4j7, nil, kT, &eD4j7)
+var sneDB = f("Arn", &i4hIp, nil, nil, ks, &eneDB)
+var ssdfa = f("Name", &iX0y1, nil, &t36, ks, &esdfa)
+var sQjak = f("Description", &ieIei, nil, &t36, ks, &eQjak)
+var ssTdF = f("ChargeDetails", &ivoYc, &mvoYc, nil, kT, &esTdF)
+var sVrA3 = f("BillingPeriodRange", &iRS9F, &mRS9F, nil, kT, &eVrA3)
+var sRpMt = s(&iRpMt, &mRpMt, nil, kT, &eRpMt)
+var sOr1d = f("Arn", &i4hIp, nil, nil, ks, &eOr1d)
+var sp8qy = f("BillingGroupArn", &ik7J3, nil, nil, ks, &ep8qy)
+var sKI77 = f("Name", &iX0y1, nil, &t36, ks, &eKI77)
+var sVwFy = f("Description", &ieIei, nil, &t36, ks, &eVwFy)
+var sTgbF = f("ChargeDetails", &iXepV, &mXepV, nil, kT, &eTgbF)
+var s9dKZ = f("LastModifiedTime", &iVkY4, nil, nil, kl, &e9dKZ)
+var sTBdh = f("AssociationSize", &iS0ye, nil, nil, kl, &eTBdh)
+var sGtF8 = s(&iGtF8, &mGtF8, nil, kT, &eGtF8)
+var sPiLa = f("Arn", &ibVKy, nil, nil, ks, &ePiLa)
+var sby0j = f("Name", &imjIB, nil, &t36, ks, &eby0j)
+var sBEa3 = f("Description", &ifn58, nil, &t36, ks, &eBEa3)
+var s4mZy = s(&i4mZy, &m4mZy, nil, kT, &e4mZy)
+var ssGyC = f("Arn", &ibVKy, nil, nil, ks, &esGyC)
+var shZ2U = f("Name", &imjIB, nil, &t36, ks, &ehZ2U)
+var s6mnR = f("Description", &ifn58, nil, &t36, ks, &e6mnR)
+var stCEg = f("Size", &i5Hp9, nil, nil, kl, &etCEg)
+var sfWfS = f("LastModifiedTime", &iVkY4, nil, nil, kl, &efWfS)
+var sUWyj = s(&iUWyj, &mUWyj, nil, kT, &eUWyj)
+var se9pi = f("Arn", &iLy2r, nil, nil, ks, &ee9pi)
+var snnnl = f("Name", &itFXw, nil, &t36, ks, &ennnl)
+var sHcCs = f("Description", &i4cgT, nil, &t36, ks, &eHcCs)
+var s8r5J = f("Type", &iZCBs, &mZCBs, nil, ke, &e8r5J)
+var sTd1z = f("ModifierPercentage", &icYVs, nil, nil, kx, &eTd1z)
+var sz9Yj = f("Tiering", &iVCR8, &mVCR8, nil, kT, &ez9Yj)
+var sCmZn = s(&iCmZn, &mCmZn, nil, kT, &eCmZn)
+var sroDm = f("Arn", &iLy2r, nil, nil, ks, &eroDm)
+var sZh5L = f("Name", &itFXw, nil, &t36, ks, &eZh5L)
+var sBQZd = f("Description", &i4cgT, nil, &t36, ks, &eBQZd)
+var s79yx = f("Scope", &i3FNq, &m3FNq, nil, ke, &e79yx)
+var stixg = f("Type", &iZCBs, &mZCBs, nil, ke, &etixg)
+var sFqzM = f("ModifierPercentage", &icYVs, nil, nil, kx, &eFqzM)
+var sRZRP = f("Service", &iOT2R, nil, nil, ks, &eRZRP)
+var sZYr8 = f("AssociatedPricingPlanCount", &ifH3Y, nil, nil, kl, &eZYr8)
+var sBV1j = f("LastModifiedTime", &iVkY4, nil, nil, kl, &eBV1j)
+var sFBBQ = f("BillingEntity", &iXayA, nil, nil, ks, &eFBBQ)
+var szcxe = f("Tiering", &iVCR8, &mVCR8, nil, kT, &ezcxe)
+var sfY9i = f("UsageType", &iJNbR, nil, nil, ks, &efY9i)
+var sHeOB = f("Operation", &i81HJ, nil, nil, ks, &eHeOB)
+
+var AssociateAccounts = &sgnaZ
+
+var AssociatePricingRules = &s197O
+
+var BatchAssociateResourcesToCustomLineItem = &sCG8u
+
+var BatchDisassociateResourcesFromCustomLineItem = &skCzp
+
+var CreateBillingGroup = &seMuf
+
+var CreateCustomLineItem = &shXHB
+
+var CreatePricingPlan = &snvGK
+
+var CreatePricingRule = &snxLf
+
+var DeleteBillingGroup = &sLSR6
+
+var DeleteCustomLineItem = &sjF2P
+
+var DeletePricingPlan = &sFJ1P
+
+var DeletePricingRule = &sABQA
+
+var DisassociateAccounts = &s5lo4
+
+var DisassociatePricingRules = &sJCSU
+
+var GetBillingGroupCostReport = &sC2AX
+
+var GetBillingTransferPreference = &sJf0X
+
+var ListAccountAssociations = &s2XFE
+
+var ListBillingGroupCostReports = &sfk52
+
+var ListBillingGroups = &sTI6n
+
+var ListCustomLineItems = &sP1kH
+
+var ListCustomLineItemVersions = &skNX4
+
+var ListPricingPlans = &sEjNl
+
+var ListPricingPlansAssociatedWithPricingRule = &sLiXU
+
+var ListPricingRules = &sO9Km
+
+var ListPricingRulesAssociatedToPricingPlan = &s9RVa
+
+var ListResourcesAssociatedToCustomLineItem = &s3vAy
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBillingGroup = &s3chK
+
+var UpdateBillingTransferPreference = &sHpRd
+
+var UpdateCustomLineItem = &sSfFO
+
+var UpdatePricingPlan = &s2eFP
+
+var UpdatePricingRule = &sSIAi
+
+var _AWSBillingConductor = &sF2j1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountAssociationsList = &shR5d
+var _AccountAssociationsList_member = &sJIXM
+
+var AccountAssociationsListElement = &sBP2h
+var AccountAssociationsListElement_AccountId = &sb8h3
+var AccountAssociationsListElement_BillingGroupArn = &s2qHs
+var AccountAssociationsListElement_AccountName = &sdD9A
+var AccountAssociationsListElement_AccountEmail = &ss40e
+
+var _AccountEmail = &sUMab
+
+var AccountGrouping = &sg9iB
+var AccountGrouping_LinkedAccountIds = &sNdAx
+var AccountGrouping_AutoAssociate = &sku1M
+var AccountGrouping_ResponsibilityTransferArn = &sGyxx
+
+var _AccountId = &sB6R6
+
+var _AccountIdFilterList = &sxg98
+var _AccountIdFilterList_member = &sXIaL
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var _AccountName = &sjeT1
+
+var _Arn = &sc9eP
+
+var AssociateResourceError = &sHcL5
+var AssociateResourceError_Message = &sERJP
+var AssociateResourceError_Reason = &sfT2z
+
+var AssociateResourceErrorReason = &sJDJy
+var AssociateResourceErrorReason_INVALID_ARN = &sAOe6
+var AssociateResourceErrorReason_SERVICE_LIMIT_EXCEEDED = &sbTf2
+var AssociateResourceErrorReason_ILLEGAL_CUSTOMLINEITEM = &s06wi
+var AssociateResourceErrorReason_INTERNAL_SERVER_EXCEPTION = &siWLI
+var AssociateResourceErrorReason_INVALID_BILLING_PERIOD_RANGE = &sO50W
+
+var AssociateResourceResponseElement = &sRrHT
+var AssociateResourceResponseElement_Arn = &sSgiN
+var AssociateResourceResponseElement_Error = &sWx8l
+
+var _AssociateResourcesResponseList = &sZW5D
+var _AssociateResourcesResponseList_member = &sqeJL
+
+var _Association = &sFqjp
+
+var Attribute = &s1mJU
+var Attribute_Key = &skXLc
+var Attribute_Value = &sdyJT
+
+var _AttributesList = &skdbk
+var _AttributesList_member = &squUt
+
+var _AttributeValue = &se00n
+
+var _AttributeValueList = &sGfZW
+var _AttributeValueList_member = &sqrOT
+
+var AutoTransferBillingGroupCreationPreference = &seSiB
+var AutoTransferBillingGroupCreationPreference_Enabled = &sh8nr
+var AutoTransferBillingGroupCreationPreference_PricingPlanArn = &s8sAZ
+
+var _AWSCost = &s7ee7
+
+var _BillingEntity = &sXayA
+
+var _BillingGroupArn = &sBAge
+
+var _BillingGroupArnList = &sp2xw
+var _BillingGroupArnList_member = &s5FJG
+
+var BillingGroupCostReportElement = &sOiHu
+var BillingGroupCostReportElement_Arn = &sAUM4
+var BillingGroupCostReportElement_AWSCost = &sAulJ
+var BillingGroupCostReportElement_ProformaCost = &sNdO4
+var BillingGroupCostReportElement_Margin = &sOf42
+var BillingGroupCostReportElement_MarginPercentage = &sn4Jb
+var BillingGroupCostReportElement_Currency = &svsv1
+
+var _BillingGroupCostReportList = &s2Lvn
+var _BillingGroupCostReportList_member = &s6tY1
+
+var BillingGroupCostReportResultElement = &sTKm2
+var BillingGroupCostReportResultElement_Arn = &sudKs
+var BillingGroupCostReportResultElement_AWSCost = &swJfm
+var BillingGroupCostReportResultElement_ProformaCost = &s80l0
+var BillingGroupCostReportResultElement_Margin = &smvq3
+var BillingGroupCostReportResultElement_MarginPercentage = &sue4H
+var BillingGroupCostReportResultElement_Currency = &sZfyh
+var BillingGroupCostReportResultElement_Attributes = &sv9qF
+
+var _BillingGroupCostReportResultsList = &sUX7P
+var _BillingGroupCostReportResultsList_member = &sWDv1
+
+var _BillingGroupDescription = &sICCz
+
+var _BillingGroupFullArn = &sk7J3
+
+var _BillingGroupList = &s5PhI
+var _BillingGroupList_member = &s8Owd
+
+var BillingGroupListElement = &sXbyS
+var BillingGroupListElement_Name = &s4Uuz
+var BillingGroupListElement_Arn = &sG97h
+var BillingGroupListElement_Description = &s6Jfc
+var BillingGroupListElement_PrimaryAccountId = &sYWSA
+var BillingGroupListElement_ComputationPreference = &szodz
+var BillingGroupListElement_Size = &stXAV
+var BillingGroupListElement_CreationTime = &s3gDz
+var BillingGroupListElement_LastModifiedTime = &sbO3W
+var BillingGroupListElement_Status = &slHkT
+var BillingGroupListElement_StatusReason = &s0M9X
+var BillingGroupListElement_AccountGrouping = &sAwVZ
+var BillingGroupListElement_BillingGroupType = &sRCxx
+
+var _BillingGroupName = &s54cF
+
+var BillingGroupStatus = &sUcwF
+var BillingGroupStatus_ACTIVE = &sEvv0
+var BillingGroupStatus_PRIMARY_ACCOUNT_MISSING = &sjYsS
+var BillingGroupStatus_PENDING = &sTQPp
+
+var _BillingGroupStatusList = &sjlCQ
+var _BillingGroupStatusList_member = &sCMfn
+
+var _BillingGroupStatusReason = &so2Oa
+
+var BillingGroupType = &s3XJ9
+var BillingGroupType_STANDARD = &spt9A
+var BillingGroupType_TRANSFER_BILLING = &seVHS
+
+var _BillingGroupTypeList = &syytI
+var _BillingGroupTypeList_member = &sKERG
+
+var _BillingPeriod = &sHCWh
+
+var BillingPeriodRange = &sUa4J
+var BillingPeriodRange_InclusiveStartBillingPeriod = &sE3nH
+var BillingPeriodRange_ExclusiveEndBillingPeriod = &shQmt
+
+var _ClientToken = &sMQq9
+
+var ComputationPreference = &sVcKa
+var ComputationPreference_PricingPlanArn = &spILv
+
+var ComputationRuleEnum = &sEOib
+var ComputationRuleEnum_ITEMIZED = &sKAtB
+var ComputationRuleEnum_CONSOLIDATED = &sI9sp
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+var ConflictException_Reason = &sQodh
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_RESOURCE_NAME_CONFLICT = &sbIC6
+var ConflictExceptionReason_PRICING_RULE_IN_PRICING_PLAN_CONFLICT = &sNz44
+var ConflictExceptionReason_PRICING_PLAN_ATTACHED_TO_BILLING_GROUP_DELETE_CONFLICT = &shpoc
+var ConflictExceptionReason_PRICING_PLAN_REFERENCED_BY_PREFERENCE_DELETE_CONFLICT = &sMSTN
+var ConflictExceptionReason_PRICING_RULE_ATTACHED_TO_PRICING_PLAN_DELETE_CONFLICT = &syamb
+var ConflictExceptionReason_WRITE_CONFLICT_RETRY = &sHIex
+
+var CreateFreeTierConfig = &sQoue
+var CreateFreeTierConfig_Activated = &sKMdk
+
+var CreateTieringInput = &skUoU
+var CreateTieringInput_FreeTier = &srOqQ
+var CreateTieringInput_CustomTiers = &sUbgz
+
+var _Currency = &skXTP
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_USD = &sSgwr
+var CurrencyCode_CNY = &sy79F
+
+var _CustomLineItemArn = &s4hIp
+
+var _CustomLineItemArns = &sG1c4
+var _CustomLineItemArns_member = &srSFY
+
+var _CustomLineItemAssociationElement = &s7Aa6
+
+var _CustomLineItemAssociationsList = &sANJW
+var _CustomLineItemAssociationsList_member = &sG2b8
+
+var _CustomLineItemBatchAssociationsList = &srS9b
+var _CustomLineItemBatchAssociationsList_member = &sWdyy
+
+var _CustomLineItemBatchDisassociationsList = &sBhhX
+var _CustomLineItemBatchDisassociationsList_member = &srE7q
+
+var CustomLineItemBillingPeriodRange = &sRS9F
+var CustomLineItemBillingPeriodRange_InclusiveStartBillingPeriod = &sHhJN
+var CustomLineItemBillingPeriodRange_ExclusiveEndBillingPeriod = &s1MAN
+
+var CustomLineItemChargeDetails = &sh7TO
+var CustomLineItemChargeDetails_Flat = &sZt8D
+var CustomLineItemChargeDetails_Percentage = &sTa7F
+var CustomLineItemChargeDetails_Type = &s1DwY
+var CustomLineItemChargeDetails_LineItemFilters = &sQI0B
+
+var _CustomLineItemChargeValue = &s56D5
+
+var _CustomLineItemDescription = &seIei
+
+var CustomLineItemFlatChargeDetails = &sZJV3
+var CustomLineItemFlatChargeDetails_ChargeValue = &sUFlB
+
+var _CustomLineItemList = &shVpb
+var _CustomLineItemList_member = &sfXKd
+
+var CustomLineItemListElement = &sHhUp
+var CustomLineItemListElement_Arn = &sZCfW
+var CustomLineItemListElement_Name = &sp11f
+var CustomLineItemListElement_ChargeDetails = &scZpQ
+var CustomLineItemListElement_CurrencyCode = &smSPX
+var CustomLineItemListElement_Description = &sPPhz
+var CustomLineItemListElement_ProductCode = &sgARU
+var CustomLineItemListElement_BillingGroupArn = &sdECA
+var CustomLineItemListElement_CreationTime = &s8Cud
+var CustomLineItemListElement_LastModifiedTime = &sNmAl
+var CustomLineItemListElement_AssociationSize = &sNv7k
+var CustomLineItemListElement_AccountId = &sMDQP
+var CustomLineItemListElement_ComputationRule = &sia5Y
+var CustomLineItemListElement_PresentationDetails = &s6vjo
+
+var _CustomLineItemName = &sX0y1
+
+var _CustomLineItemNameList = &sHfKz
+var _CustomLineItemNameList_member = &sZU1S
+
+var CustomLineItemPercentageChargeDetails = &sdXm9
+var CustomLineItemPercentageChargeDetails_PercentageValue = &saVge
+var CustomLineItemPercentageChargeDetails_AssociatedValues = &s3sgK
+
+var _CustomLineItemPercentageChargeValue = &s8iQB
+
+var _CustomLineItemProductCode = &s3pmW
+
+var CustomLineItemRelationship = &sJ9K3
+var CustomLineItemRelationship_PARENT = &sbce9
+var CustomLineItemRelationship_CHILD = &sEwi0
+
+var CustomLineItemType = &sUcVm
+var CustomLineItemType_CREDIT = &sCRXZ
+var CustomLineItemType_FEE = &sC3ea
+
+var _CustomLineItemVersionList = &sYRqY
+var _CustomLineItemVersionList_member = &sU0mk
+
+var CustomLineItemVersionListElement = &srgFh
+var CustomLineItemVersionListElement_Name = &sDiYv
+var CustomLineItemVersionListElement_ChargeDetails = &snWYL
+var CustomLineItemVersionListElement_CurrencyCode = &sG4PB
+var CustomLineItemVersionListElement_Description = &sLW1A
+var CustomLineItemVersionListElement_ProductCode = &sbUWi
+var CustomLineItemVersionListElement_BillingGroupArn = &sb1cY
+var CustomLineItemVersionListElement_CreationTime = &skuTm
+var CustomLineItemVersionListElement_LastModifiedTime = &s1D2z
+var CustomLineItemVersionListElement_AssociationSize = &sS3aH
+var CustomLineItemVersionListElement_StartBillingPeriod = &sfYnn
+var CustomLineItemVersionListElement_EndBillingPeriod = &st4nX
+var CustomLineItemVersionListElement_Arn = &sMHeq
+var CustomLineItemVersionListElement_StartTime = &sjtA1
+var CustomLineItemVersionListElement_AccountId = &s5gXf
+var CustomLineItemVersionListElement_ComputationRule = &s4Veo
+var CustomLineItemVersionListElement_PresentationDetails = &sRLJA
+
+var CustomTier = &sQWL7
+var CustomTier_BeginRangeInclusive = &sKKdg
+var CustomTier_EndRangeExclusive = &sMCKe
+var CustomTier_RateValue = &soK7b
+
+var _CustomTierBeginRangeInclusive = &s1psi
+
+var _CustomTierEndRangeExclusive = &suIDP
+
+var _CustomTierRateValue = &sn5md
+
+var _CustomTiersList = &sVih8
+var _CustomTiersList_member = &sLd0G
+
+var DisassociateResourceResponseElement = &sZ7E5
+var DisassociateResourceResponseElement_Arn = &sJLad
+var DisassociateResourceResponseElement_Error = &shZIQ
+
+var _DisassociateResourcesResponseList = &sQtrR
+var _DisassociateResourcesResponseList_member = &s5onH
+
+var FreeTierConfig = &sClee
+var FreeTierConfig_Activated = &sLoYf
+
+var GroupByAttributeName = &sR3mX
+var GroupByAttributeName_PRODUCT_NAME = &sCjGX
+var GroupByAttributeName_BILLING_PERIOD = &sb5Pu
+
+var _GroupByAttributesList = &sAu8Z
+var _GroupByAttributesList_member = &sQjJH
+
+var _Instant = &sVkY4
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var LineItemFilter = &sopTU
+var LineItemFilter_Attribute = &s4Ceu
+var LineItemFilter_MatchOption = &sK1m8
+var LineItemFilter_Values = &skF44
+var LineItemFilter_AttributeValues = &szIns
+
+var LineItemFilterAttributeName = &s2TTe
+var LineItemFilterAttributeName_LINE_ITEM_TYPE = &sLmPn
+var LineItemFilterAttributeName_SERVICE = &sUgmp
+
+var _LineItemFiltersList = &sdM9I
+var _LineItemFiltersList_member = &sC2Xo
+
+var LineItemFilterValue = &sahCP
+var LineItemFilterValue_SAVINGS_PLAN_NEGATION = &sJNz6
+
+var _LineItemFilterValuesList = &swIUq
+var _LineItemFilterValuesList_member = &smaWW
+
+var ListAccountAssociationsFilter = &sMNJB
+var ListAccountAssociationsFilter_Association = &sGGLq
+var ListAccountAssociationsFilter_AccountId = &szRhx
+var ListAccountAssociationsFilter_AccountIds = &s4Ba2
+
+var ListBillingGroupAccountGrouping = &sh0o3
+var ListBillingGroupAccountGrouping_AutoAssociate = &sOMa7
+var ListBillingGroupAccountGrouping_ResponsibilityTransferArn = &ssijZ
+
+var ListBillingGroupCostReportsFilter = &sw8hJ
+var ListBillingGroupCostReportsFilter_BillingGroupArns = &sg7vK
+
+var ListBillingGroupsFilter = &sKTzS
+var ListBillingGroupsFilter_Arns = &sPuEd
+var ListBillingGroupsFilter_PricingPlan = &sS69G
+var ListBillingGroupsFilter_Statuses = &swyfj
+var ListBillingGroupsFilter_AutoAssociate = &s6tsP
+var ListBillingGroupsFilter_PrimaryAccountIds = &syvNB
+var ListBillingGroupsFilter_BillingGroupTypes = &saFZv
+var ListBillingGroupsFilter_Names = &sLOuE
+var ListBillingGroupsFilter_ResponsibilityTransferArns = &s6Q9c
+
+var ListCustomLineItemChargeDetails = &sXepV
+var ListCustomLineItemChargeDetails_Flat = &sNfOp
+var ListCustomLineItemChargeDetails_Percentage = &sxx5P
+var ListCustomLineItemChargeDetails_Type = &sJETr
+var ListCustomLineItemChargeDetails_LineItemFilters = &sNkLv
+
+var ListCustomLineItemFlatChargeDetails = &sCu6v
+var ListCustomLineItemFlatChargeDetails_ChargeValue = &sVp1J
+
+var ListCustomLineItemPercentageChargeDetails = &sL3G0
+var ListCustomLineItemPercentageChargeDetails_PercentageValue = &sm9v1
+
+var ListCustomLineItemsFilter = &saFzf
+var ListCustomLineItemsFilter_Names = &sfkzB
+var ListCustomLineItemsFilter_BillingGroups = &sVvIT
+var ListCustomLineItemsFilter_Arns = &sKk0m
+var ListCustomLineItemsFilter_AccountIds = &sq4KA
+
+var ListCustomLineItemVersionsBillingPeriodRangeFilter = &ssApO
+var ListCustomLineItemVersionsBillingPeriodRangeFilter_StartBillingPeriod = &swiIS
+var ListCustomLineItemVersionsBillingPeriodRangeFilter_EndBillingPeriod = &slA6H
+
+var ListCustomLineItemVersionsFilter = &sTWcT
+var ListCustomLineItemVersionsFilter_BillingPeriodRange = &sgh2o
+
+var ListPricingPlansFilter = &smpru
+var ListPricingPlansFilter_Arns = &srQ8p
+
+var ListPricingRulesFilter = &sCTP9
+var ListPricingRulesFilter_Arns = &srqwy
+
+var ListResourcesAssociatedToCustomLineItemFilter = &sg0c9
+var ListResourcesAssociatedToCustomLineItemFilter_Relationship = &sp1gW
+
+var ListResourcesAssociatedToCustomLineItemResponseElement = &skAyM
+var ListResourcesAssociatedToCustomLineItemResponseElement_Arn = &sdBLt
+var ListResourcesAssociatedToCustomLineItemResponseElement_Relationship = &sxphL
+var ListResourcesAssociatedToCustomLineItemResponseElement_EndBillingPeriod = &s7bMW
+
+var _ListResourcesAssociatedToCustomLineItemResponseList = &seLFl
+var _ListResourcesAssociatedToCustomLineItemResponseList_member = &sDN0G
+
+var _Margin = &s7vwW
+
+var _MarginPercentage = &sh0dG
+
+var MatchOption = &siPEs
+var MatchOption_NOT_EQUAL = &sIGTA
+var MatchOption_EQUAL = &s6uB7
+
+var _MaxBillingGroupCostReportResults = &sDm3o
+
+var _MaxBillingGroupResults = &sxLOL
+
+var _MaxCustomLineItemResults = &sXsxD
+
+var _MaxPricingPlanResults = &s14tF
+
+var _MaxPricingRuleResults = &sEs84
+
+var _ModifierPercentage = &scYVs
+
+var _NumberOfAccounts = &sG4H4
+
+var _NumberOfAssociatedPricingRules = &s5Hp9
+
+var _NumberOfAssociations = &sS0ye
+
+var _NumberOfPricingPlansAssociatedWith = &sfH3Y
+
+var _Operation = &s81HJ
+
+var PresentationObject = &sjdKg
+var PresentationObject_Service = &swLP0
+
+var _PricingPlanArn = &sbVKy
+
+var _PricingPlanArns = &sFtoz
+var _PricingPlanArns_member = &swYHZ
+
+var _PricingPlanDescription = &sfn58
+
+var _PricingPlanFullArn = &sZ9Na
+
+var _PricingPlanList = &sRIBn
+var _PricingPlanList_member = &sqbYT
+
+var PricingPlanListElement = &sMoXR
+var PricingPlanListElement_Name = &stv7J
+var PricingPlanListElement_Arn = &sihQ1
+var PricingPlanListElement_Description = &sdK6x
+var PricingPlanListElement_Size = &sBvfz
+var PricingPlanListElement_CreationTime = &spL96
+var PricingPlanListElement_LastModifiedTime = &ssSbh
+
+var _PricingPlanName = &smjIB
+
+var _PricingRuleArn = &sLy2r
+
+var _PricingRuleArns = &sE1b6
+var _PricingRuleArns_member = &s1adW
+
+var _PricingRuleArnsInput = &sDHcV
+var _PricingRuleArnsInput_member = &sxiRo
+
+var _PricingRuleArnsNonEmptyInput = &srUaF
+var _PricingRuleArnsNonEmptyInput_member = &s3n5b
+
+var _PricingRuleDescription = &s4cgT
+
+var _PricingRuleList = &sGM41
+var _PricingRuleList_member = &sdICO
+
+var PricingRuleListElement = &sluoL
+var PricingRuleListElement_Name = &sVqRA
+var PricingRuleListElement_Arn = &sX3ZB
+var PricingRuleListElement_Description = &sQi15
+var PricingRuleListElement_Scope = &sr8Qy
+var PricingRuleListElement_Type = &sOGng
+var PricingRuleListElement_ModifierPercentage = &s4n6t
+var PricingRuleListElement_Service = &sPcEO
+var PricingRuleListElement_AssociatedPricingPlanCount = &spXfv
+var PricingRuleListElement_CreationTime = &s2OeS
+var PricingRuleListElement_LastModifiedTime = &stYen
+var PricingRuleListElement_BillingEntity = &snXOH
+var PricingRuleListElement_Tiering = &sgKG8
+var PricingRuleListElement_UsageType = &sBQbH
+var PricingRuleListElement_Operation = &sRaw5
+
+var _PricingRuleName = &stFXw
+
+var PricingRuleScope = &s3FNq
+var PricingRuleScope_GLOBAL = &sJb6G
+var PricingRuleScope_SERVICE = &s9Lha
+var PricingRuleScope_BILLING_ENTITY = &sQoTP
+var PricingRuleScope_SKU = &sqqZu
+
+var PricingRuleType = &sZCBs
+var PricingRuleType_MARKUP = &s1VkX
+var PricingRuleType_DISCOUNT = &s16kE
+var PricingRuleType_TIERING = &siYo1
+
+var _PrimaryAccountIdList = &s0D9b
+var _PrimaryAccountIdList_member = &sMo89
+
+var _ProformaCost = &sOitW
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResponsibilityTransferArn = &sJWxy
+
+var _ResponsibilityTransferArnsList = &sdGbU
+var _ResponsibilityTransferArnsList_member = &schbE
+
+var _RetryAfterSeconds = &sidPf
+
+var SearchOption = &sEqYt
+var SearchOption_STARTS_WITH = &ssoil
+
+var _SearchValue = &sAFCa
+
+var _Service = &sOT2R
+
+var ServiceLimitExceededException = &szn4q
+var ServiceLimitExceededException_Message = &sy246
+var ServiceLimitExceededException_ResourceId = &skxp1
+var ServiceLimitExceededException_ResourceType = &sb1FV
+var ServiceLimitExceededException_LimitCode = &s4nOd
+var ServiceLimitExceededException_ServiceCode = &sZRWf
+
+var _String = &sLdlk
+
+var StringSearch = &sKVQM
+var StringSearch_SearchOption = &sFZO1
+var StringSearch_SearchValue = &s3Fn5
+
+var _StringSearches = &sYqKr
+var _StringSearches_member = &sl34p
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var Tiering = &sxTYH
+var Tiering_FreeTier = &sMcR9
+var Tiering_CustomTiers = &sS5MO
+
+var _TieringActivated = &sz7R7
+
+var _Token = &su3R1
+
+var UpdateBillingGroupAccountGrouping = &seYyB
+var UpdateBillingGroupAccountGrouping_AutoAssociate = &skjXa
+var UpdateBillingGroupAccountGrouping_ResponsibilityTransferArn = &sVLgR
+
+var UpdateCustomLineItemChargeDetails = &svoYc
+var UpdateCustomLineItemChargeDetails_Flat = &sARrE
+var UpdateCustomLineItemChargeDetails_Percentage = &st5Mj
+var UpdateCustomLineItemChargeDetails_LineItemFilters = &saeWw
+
+var UpdateCustomLineItemFlatChargeDetails = &savKp
+var UpdateCustomLineItemFlatChargeDetails_ChargeValue = &sEeHc
+
+var UpdateCustomLineItemPercentageChargeDetails = &sTTKb
+var UpdateCustomLineItemPercentageChargeDetails_PercentageValue = &sehBB
+
+var UpdateFreeTierConfig = &spl0b
+var UpdateFreeTierConfig_Activated = &sO0Wm
+
+var UpdateTieringInput = &sVCR8
+var UpdateTieringInput_FreeTier = &s4PzS
+var UpdateTieringInput_CustomTiers = &sK5AX
+
+var _UsageType = &sJNbR
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_PRIMARY_NOT_ASSOCIATED = &sGva4
+var ValidationExceptionReason_PRIMARY_CANNOT_DISASSOCIATE = &sK1pG
+var ValidationExceptionReason_ACCOUNTS_NOT_ASSOCIATED = &spcDr
+var ValidationExceptionReason_ACCOUNTS_ALREADY_ASSOCIATED = &sI6G7
+var ValidationExceptionReason_ILLEGAL_PRIMARY_ACCOUNT = &sGPP7
+var ValidationExceptionReason_ILLEGAL_ACCOUNTS = &sMG1j
+var ValidationExceptionReason_MISMATCHED_BILLINGGROUP_ARN = &sNK7I
+var ValidationExceptionReason_MISSING_BILLINGGROUP = &s1o7i
+var ValidationExceptionReason_MISMATCHED_CUSTOMLINEITEM_ARN = &s1Idv
+var ValidationExceptionReason_ILLEGAL_BILLING_PERIOD = &sbv8h
+var ValidationExceptionReason_ILLEGAL_BILLING_PERIOD_RANGE = &sw0Zp
+var ValidationExceptionReason_TOO_MANY_ACCOUNTS_IN_REQUEST = &sman2
+var ValidationExceptionReason_DUPLICATE_ACCOUNT = &sMzUq
+var ValidationExceptionReason_INVALID_BILLING_GROUP_STATUS = &sCUa7
+var ValidationExceptionReason_MISMATCHED_PRICINGPLAN_ARN = &skOIC
+var ValidationExceptionReason_MISSING_PRICINGPLAN = &sPEz4
+var ValidationExceptionReason_MISMATCHED_PRICINGRULE_ARN = &s8dyq
+var ValidationExceptionReason_DUPLICATE_PRICINGRULE_ARNS = &shztc
+var ValidationExceptionReason_MISSING_COSTCATEGORY = &szfhG
+var ValidationExceptionReason_ILLEGAL_EXPRESSION = &sn5nX
+var ValidationExceptionReason_ILLEGAL_SCOPE = &siRFm
+var ValidationExceptionReason_ILLEGAL_SERVICE = &sRpcE
+var ValidationExceptionReason_PRICINGRULES_NOT_EXIST = &sXzvV
+var ValidationExceptionReason_PRICINGRULES_ALREADY_ASSOCIATED = &sGPEE
+var ValidationExceptionReason_PRICINGRULES_NOT_ASSOCIATED = &sZpCy
+var ValidationExceptionReason_INVALID_TIME_RANGE = &sq2cC
+var ValidationExceptionReason_INVALID_BILLINGVIEW_ARN = &svL26
+var ValidationExceptionReason_MISMATCHED_BILLINGVIEW_ARN = &st2ET
+var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM = &sFOkh
+var ValidationExceptionReason_MISSING_CUSTOMLINEITEM = &scgv9
+var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_UPDATE = &sXR1V
+var ValidationExceptionReason_TOO_MANY_CUSTOMLINEITEMS_IN_REQUEST = &sFJox
+var ValidationExceptionReason_ILLEGAL_CHARGE_DETAILS = &s0XDk
+var ValidationExceptionReason_ILLEGAL_UPDATE_CHARGE_DETAILS = &sJlpk
+var ValidationExceptionReason_INVALID_ARN = &s0CGm
+var ValidationExceptionReason_ILLEGAL_RESOURCE_ARNS = &sNJrn
+var ValidationExceptionReason_ILLEGAL_CUSTOMLINEITEM_MODIFICATION = &s8ipJ
+var ValidationExceptionReason_MISSING_LINKED_ACCOUNT_IDS = &s9JpR
+var ValidationExceptionReason_MULTIPLE_LINKED_ACCOUNT_IDS = &sCzaC
+var ValidationExceptionReason_MISSING_PRICING_PLAN_ARN = &sdMzz
+var ValidationExceptionReason_MULTIPLE_PRICING_PLAN_ARN = &sxEm8
+var ValidationExceptionReason_ILLEGAL_CHILD_ASSOCIATE_RESOURCE = &su1y5
+var ValidationExceptionReason_CUSTOM_LINE_ITEM_ASSOCIATION_EXISTS = &sqm4C
+var ValidationExceptionReason_INVALID_BILLING_GROUP = &sBqJh
+var ValidationExceptionReason_INVALID_BILLING_PERIOD_FOR_OPERATION = &s3bTY
+var ValidationExceptionReason_ILLEGAL_BILLING_ENTITY = &s2cJb
+var ValidationExceptionReason_ILLEGAL_MODIFIER_PERCENTAGE = &s5v0c
+var ValidationExceptionReason_ILLEGAL_TYPE = &sVpQL
+var ValidationExceptionReason_ILLEGAL_BILLING_GROUP_TYPE = &sJrhb
+var ValidationExceptionReason_ILLEGAL_BILLING_GROUP_PRICING_PLAN = &sue8b
+var ValidationExceptionReason_ILLEGAL_ENDED_BILLINGGROUP = &s7x9C
+var ValidationExceptionReason_ILLEGAL_TIERING_INPUT = &sVJ4A
+var ValidationExceptionReason_ILLEGAL_OPERATION = &s4MJt
+var ValidationExceptionReason_ILLEGAL_USAGE_TYPE = &sR5LP
+var ValidationExceptionReason_INVALID_SKU_COMBO = &slx7b
+var ValidationExceptionReason_INVALID_FILTER = &sTJDP
+var ValidationExceptionReason_TOO_MANY_AUTO_ASSOCIATE_BILLING_GROUPS = &sj36d
+var ValidationExceptionReason_CANNOT_DELETE_AUTO_ASSOCIATE_BILLING_GROUP = &sY5mJ
+var ValidationExceptionReason_ILLEGAL_ACCOUNT_ID = &ssImG
+var ValidationExceptionReason_BILLING_GROUP_ALREADY_EXIST_IN_CURRENT_BILLING_PERIOD = &sAFXc
+var ValidationExceptionReason_ILLEGAL_COMPUTATION_RULE = &sneDW
+var ValidationExceptionReason_ILLEGAL_LINE_ITEM_FILTER = &s9GKI
+
+var AssociateAccountsInput = &sVnpb
+var AssociateAccountsInput_Arn = &slHu6
+var AssociateAccountsInput_AccountIds = &sS7BZ
+
+var AssociateAccountsOutput = &sYEt5
+var AssociateAccountsOutput_Arn = &sET8P
+
+var AssociatePricingRulesInput = &sxR63
+var AssociatePricingRulesInput_Arn = &swAJY
+var AssociatePricingRulesInput_PricingRuleArns = &sXkLj
+
+var AssociatePricingRulesOutput = &sJocu
+var AssociatePricingRulesOutput_Arn = &sef1k
+
+var BatchAssociateResourcesToCustomLineItemInput = &sGYnV
+var BatchAssociateResourcesToCustomLineItemInput_TargetArn = &sbNUK
+var BatchAssociateResourcesToCustomLineItemInput_ResourceArns = &s8Lib
+var BatchAssociateResourcesToCustomLineItemInput_BillingPeriodRange = &sBdOY
+
+var BatchAssociateResourcesToCustomLineItemOutput = &sTsnU
+var BatchAssociateResourcesToCustomLineItemOutput_SuccessfullyAssociatedResources = &slZfg
+var BatchAssociateResourcesToCustomLineItemOutput_FailedAssociatedResources = &sWOo3
+
+var BatchDisassociateResourcesFromCustomLineItemInput = &s5wax
+var BatchDisassociateResourcesFromCustomLineItemInput_TargetArn = &sJfii
+var BatchDisassociateResourcesFromCustomLineItemInput_ResourceArns = &sxvzN
+var BatchDisassociateResourcesFromCustomLineItemInput_BillingPeriodRange = &sm2XZ
+
+var BatchDisassociateResourcesFromCustomLineItemOutput = &s9BVw
+var BatchDisassociateResourcesFromCustomLineItemOutput_SuccessfullyDisassociatedResources = &srVXt
+var BatchDisassociateResourcesFromCustomLineItemOutput_FailedDisassociatedResources = &sT5DW
+
+var CreateBillingGroupInput = &sXIJg
+var CreateBillingGroupInput_ClientToken = &seGu5
+var CreateBillingGroupInput_Name = &sy2Wf
+var CreateBillingGroupInput_AccountGrouping = &sCBrV
+var CreateBillingGroupInput_ComputationPreference = &sS2cE
+var CreateBillingGroupInput_PrimaryAccountId = &sh6dG
+var CreateBillingGroupInput_Description = &sIBdC
+var CreateBillingGroupInput_Tags = &sPuKn
+
+var CreateBillingGroupOutput = &sSPm2
+var CreateBillingGroupOutput_Arn = &sXXrQ
+
+var CreateCustomLineItemInput = &se5wF
+var CreateCustomLineItemInput_ClientToken = &szdas
+var CreateCustomLineItemInput_Name = &seKc4
+var CreateCustomLineItemInput_Description = &szDwQ
+var CreateCustomLineItemInput_BillingGroupArn = &sv1L4
+var CreateCustomLineItemInput_BillingPeriodRange = &s4kkG
+var CreateCustomLineItemInput_Tags = &sLK6M
+var CreateCustomLineItemInput_ChargeDetails = &s5o5K
+var CreateCustomLineItemInput_AccountId = &seAfB
+var CreateCustomLineItemInput_ComputationRule = &sPbOr
+var CreateCustomLineItemInput_PresentationDetails = &sRAth
+
+var CreateCustomLineItemOutput = &s8ug8
+var CreateCustomLineItemOutput_Arn = &se2bM
+
+var CreatePricingPlanInput = &s9yHL
+var CreatePricingPlanInput_ClientToken = &szaaG
+var CreatePricingPlanInput_Name = &svviJ
+var CreatePricingPlanInput_Description = &sBbVR
+var CreatePricingPlanInput_PricingRuleArns = &sscB5
+var CreatePricingPlanInput_Tags = &sK1PT
+
+var CreatePricingPlanOutput = &s2N56
+var CreatePricingPlanOutput_Arn = &sWjJK
+
+var CreatePricingRuleInput = &sFSts
+var CreatePricingRuleInput_ClientToken = &sAMFh
+var CreatePricingRuleInput_Name = &s2VHp
+var CreatePricingRuleInput_Description = &sKxBq
+var CreatePricingRuleInput_Scope = &sJCsC
+var CreatePricingRuleInput_Type = &soMYx
+var CreatePricingRuleInput_ModifierPercentage = &sNTaM
+var CreatePricingRuleInput_Service = &s9ZVC
+var CreatePricingRuleInput_Tags = &sm56B
+var CreatePricingRuleInput_BillingEntity = &sB82h
+var CreatePricingRuleInput_Tiering = &s1Bx6
+var CreatePricingRuleInput_UsageType = &s5o4Q
+var CreatePricingRuleInput_Operation = &s5v8q
+
+var CreatePricingRuleOutput = &sGGOv
+var CreatePricingRuleOutput_Arn = &s1ekg
+
+var DeleteBillingGroupInput = &sAegy
+var DeleteBillingGroupInput_Arn = &sRGkd
+
+var DeleteBillingGroupOutput = &sB0Ny
+var DeleteBillingGroupOutput_Arn = &slRIW
+
+var DeleteCustomLineItemInput = &se3Wv
+var DeleteCustomLineItemInput_Arn = &sTcow
+var DeleteCustomLineItemInput_BillingPeriodRange = &s78rA
+
+var DeleteCustomLineItemOutput = &snkHR
+var DeleteCustomLineItemOutput_Arn = &sI0or
+
+var DeletePricingPlanInput = &s7uMe
+var DeletePricingPlanInput_Arn = &snDVe
+
+var DeletePricingPlanOutput = &sWQ38
+var DeletePricingPlanOutput_Arn = &spx1Q
+
+var DeletePricingRuleInput = &sdRn3
+var DeletePricingRuleInput_Arn = &si4a4
+
+var DeletePricingRuleOutput = &sRvaJ
+var DeletePricingRuleOutput_Arn = &spYXu
+
+var DisassociateAccountsInput = &sIiya
+var DisassociateAccountsInput_Arn = &s6Lly
+var DisassociateAccountsInput_AccountIds = &s06Vy
+
+var DisassociateAccountsOutput = &s0Nkh
+var DisassociateAccountsOutput_Arn = &sCeVH
+
+var DisassociatePricingRulesInput = &s4VWa
+var DisassociatePricingRulesInput_Arn = &sl60H
+var DisassociatePricingRulesInput_PricingRuleArns = &sG21R
+
+var DisassociatePricingRulesOutput = &sZwrh
+var DisassociatePricingRulesOutput_Arn = &sVxnd
+
+var GetBillingGroupCostReportInput = &sZSsR
+var GetBillingGroupCostReportInput_Arn = &sKxVm
+var GetBillingGroupCostReportInput_BillingPeriodRange = &scB0w
+var GetBillingGroupCostReportInput_GroupBy = &sOO8m
+var GetBillingGroupCostReportInput_MaxResults = &sFlk2
+var GetBillingGroupCostReportInput_NextToken = &sOXPH
+
+var GetBillingGroupCostReportOutput = &s94t5
+var GetBillingGroupCostReportOutput_BillingGroupCostReportResults = &st0E6
+var GetBillingGroupCostReportOutput_NextToken = &sUPeo
+
+var GetBillingTransferPreferenceInput = &sHFpH
+var GetBillingTransferPreferenceInput_ResponsibilityTransferArn = &sbWFU
+
+var GetBillingTransferPreferenceOutput = &sVtmQ
+var GetBillingTransferPreferenceOutput_ResponsibilityTransferArn = &shzIi
+var GetBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation = &sKcRW
+var GetBillingTransferPreferenceOutput_LastModifiedTime = &sts70
+
+var ListAccountAssociationsInput = &sYHfK
+var ListAccountAssociationsInput_BillingPeriod = &sXc6V
+var ListAccountAssociationsInput_Filters = &slKFL
+var ListAccountAssociationsInput_NextToken = &sDgzp
+
+var ListAccountAssociationsOutput = &sGvpP
+var ListAccountAssociationsOutput_LinkedAccounts = &sYtlA
+var ListAccountAssociationsOutput_NextToken = &sa5my
+
+var ListBillingGroupCostReportsInput = &slw6d
+var ListBillingGroupCostReportsInput_BillingPeriod = &ssSHY
+var ListBillingGroupCostReportsInput_MaxResults = &szShw
+var ListBillingGroupCostReportsInput_NextToken = &s5NBl
+var ListBillingGroupCostReportsInput_Filters = &ssdNO
+
+var ListBillingGroupCostReportsOutput = &so4tS
+var ListBillingGroupCostReportsOutput_BillingGroupCostReports = &sK9Jb
+var ListBillingGroupCostReportsOutput_NextToken = &skxJW
+
+var ListBillingGroupsInput = &sb5gg
+var ListBillingGroupsInput_BillingPeriod = &sM4Q8
+var ListBillingGroupsInput_MaxResults = &sVRQI
+var ListBillingGroupsInput_NextToken = &sCTm1
+var ListBillingGroupsInput_Filters = &s4UqZ
+
+var ListBillingGroupsOutput = &so0Rk
+var ListBillingGroupsOutput_BillingGroups = &sD08r
+var ListBillingGroupsOutput_NextToken = &s4ap1
+
+var ListCustomLineItemsInput = &siiMA
+var ListCustomLineItemsInput_BillingPeriod = &sTwsv
+var ListCustomLineItemsInput_MaxResults = &sqj0s
+var ListCustomLineItemsInput_NextToken = &shQMm
+var ListCustomLineItemsInput_Filters = &s8yfx
+
+var ListCustomLineItemsOutput = &sg55b
+var ListCustomLineItemsOutput_CustomLineItems = &sSYiG
+var ListCustomLineItemsOutput_NextToken = &sedGp
+
+var ListCustomLineItemVersionsInput = &sDTLe
+var ListCustomLineItemVersionsInput_Arn = &szchh
+var ListCustomLineItemVersionsInput_MaxResults = &snOdz
+var ListCustomLineItemVersionsInput_NextToken = &s8eOq
+var ListCustomLineItemVersionsInput_Filters = &sCD54
+
+var ListCustomLineItemVersionsOutput = &srZZp
+var ListCustomLineItemVersionsOutput_CustomLineItemVersions = &s0Lw9
+var ListCustomLineItemVersionsOutput_NextToken = &sdeee
+
+var ListPricingPlansAssociatedWithPricingRuleInput = &sUa2W
+var ListPricingPlansAssociatedWithPricingRuleInput_BillingPeriod = &sZyXQ
+var ListPricingPlansAssociatedWithPricingRuleInput_PricingRuleArn = &s2QYq
+var ListPricingPlansAssociatedWithPricingRuleInput_MaxResults = &soStu
+var ListPricingPlansAssociatedWithPricingRuleInput_NextToken = &sEkoD
+
+var ListPricingPlansAssociatedWithPricingRuleOutput = &sA9Q1
+var ListPricingPlansAssociatedWithPricingRuleOutput_BillingPeriod = &sCWjB
+var ListPricingPlansAssociatedWithPricingRuleOutput_PricingRuleArn = &sklRO
+var ListPricingPlansAssociatedWithPricingRuleOutput_PricingPlanArns = &s3Uma
+var ListPricingPlansAssociatedWithPricingRuleOutput_NextToken = &s4KmC
+
+var ListPricingPlansInput = &s71V5
+var ListPricingPlansInput_BillingPeriod = &spE31
+var ListPricingPlansInput_Filters = &sS57Y
+var ListPricingPlansInput_MaxResults = &sqNtb
+var ListPricingPlansInput_NextToken = &sHe0B
+
+var ListPricingPlansOutput = &snRD0
+var ListPricingPlansOutput_BillingPeriod = &sLIjP
+var ListPricingPlansOutput_PricingPlans = &s4q6h
+var ListPricingPlansOutput_NextToken = &sxLEk
+
+var ListPricingRulesAssociatedToPricingPlanInput = &sddb4
+var ListPricingRulesAssociatedToPricingPlanInput_BillingPeriod = &ssKMk
+var ListPricingRulesAssociatedToPricingPlanInput_PricingPlanArn = &s0SDh
+var ListPricingRulesAssociatedToPricingPlanInput_MaxResults = &sJCwu
+var ListPricingRulesAssociatedToPricingPlanInput_NextToken = &svdbJ
+
+var ListPricingRulesAssociatedToPricingPlanOutput = &sZfyN
+var ListPricingRulesAssociatedToPricingPlanOutput_BillingPeriod = &sqhaQ
+var ListPricingRulesAssociatedToPricingPlanOutput_PricingPlanArn = &sDUNB
+var ListPricingRulesAssociatedToPricingPlanOutput_PricingRuleArns = &sbKju
+var ListPricingRulesAssociatedToPricingPlanOutput_NextToken = &sdd38
+
+var ListPricingRulesInput = &sxvgJ
+var ListPricingRulesInput_BillingPeriod = &sOVOR
+var ListPricingRulesInput_Filters = &sIljm
+var ListPricingRulesInput_MaxResults = &s4YeL
+var ListPricingRulesInput_NextToken = &svGz4
+
+var ListPricingRulesOutput = &sEcFt
+var ListPricingRulesOutput_BillingPeriod = &sA1Fa
+var ListPricingRulesOutput_PricingRules = &src1X
+var ListPricingRulesOutput_NextToken = &sPRRN
+
+var ListResourcesAssociatedToCustomLineItemInput = &slRHg
+var ListResourcesAssociatedToCustomLineItemInput_BillingPeriod = &sDFGn
+var ListResourcesAssociatedToCustomLineItemInput_Arn = &slohL
+var ListResourcesAssociatedToCustomLineItemInput_MaxResults = &s0XIJ
+var ListResourcesAssociatedToCustomLineItemInput_NextToken = &s1vMU
+var ListResourcesAssociatedToCustomLineItemInput_Filters = &sO9pA
+
+var ListResourcesAssociatedToCustomLineItemOutput = &sRuEI
+var ListResourcesAssociatedToCustomLineItemOutput_Arn = &sdCQQ
+var ListResourcesAssociatedToCustomLineItemOutput_AssociatedResources = &ssZlq
+var ListResourcesAssociatedToCustomLineItemOutput_NextToken = &sGiZ1
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateBillingGroupInput = &sqAH4
+var UpdateBillingGroupInput_Arn = &sBGse
+var UpdateBillingGroupInput_Name = &s3OYm
+var UpdateBillingGroupInput_Status = &sKvLQ
+var UpdateBillingGroupInput_ComputationPreference = &st8zm
+var UpdateBillingGroupInput_Description = &s3jCE
+var UpdateBillingGroupInput_AccountGrouping = &sq7qi
+
+var UpdateBillingGroupOutput = &sycBE
+var UpdateBillingGroupOutput_Arn = &s0pVY
+var UpdateBillingGroupOutput_Name = &sn3FJ
+var UpdateBillingGroupOutput_Description = &shBYw
+var UpdateBillingGroupOutput_PrimaryAccountId = &shKY7
+var UpdateBillingGroupOutput_PricingPlanArn = &sodv0
+var UpdateBillingGroupOutput_Size = &sbBZv
+var UpdateBillingGroupOutput_LastModifiedTime = &symBv
+var UpdateBillingGroupOutput_Status = &sKcDS
+var UpdateBillingGroupOutput_StatusReason = &sPKmP
+var UpdateBillingGroupOutput_AccountGrouping = &spSaG
+
+var UpdateBillingTransferPreferenceInput = &setkU
+var UpdateBillingTransferPreferenceInput_ClientToken = &sjMO9
+var UpdateBillingTransferPreferenceInput_ResponsibilityTransferArn = &sFcaZ
+var UpdateBillingTransferPreferenceInput_AutoBillingTransferBillingGroupCreation = &suY2d
+
+var UpdateBillingTransferPreferenceOutput = &sT8ti
+var UpdateBillingTransferPreferenceOutput_ResponsibilityTransferArn = &sjDm8
+var UpdateBillingTransferPreferenceOutput_AutoBillingTransferBillingGroupCreation = &sFwEf
+var UpdateBillingTransferPreferenceOutput_LastModifiedTime = &s0QT0
+
+var UpdateCustomLineItemInput = &sD4j7
+var UpdateCustomLineItemInput_Arn = &sneDB
+var UpdateCustomLineItemInput_Name = &ssdfa
+var UpdateCustomLineItemInput_Description = &sQjak
+var UpdateCustomLineItemInput_ChargeDetails = &ssTdF
+var UpdateCustomLineItemInput_BillingPeriodRange = &sVrA3
+
+var UpdateCustomLineItemOutput = &sRpMt
+var UpdateCustomLineItemOutput_Arn = &sOr1d
+var UpdateCustomLineItemOutput_BillingGroupArn = &sp8qy
+var UpdateCustomLineItemOutput_Name = &sKI77
+var UpdateCustomLineItemOutput_Description = &sVwFy
+var UpdateCustomLineItemOutput_ChargeDetails = &sTgbF
+var UpdateCustomLineItemOutput_LastModifiedTime = &s9dKZ
+var UpdateCustomLineItemOutput_AssociationSize = &sTBdh
+
+var UpdatePricingPlanInput = &sGtF8
+var UpdatePricingPlanInput_Arn = &sPiLa
+var UpdatePricingPlanInput_Name = &sby0j
+var UpdatePricingPlanInput_Description = &sBEa3
+
+var UpdatePricingPlanOutput = &s4mZy
+var UpdatePricingPlanOutput_Arn = &ssGyC
+var UpdatePricingPlanOutput_Name = &shZ2U
+var UpdatePricingPlanOutput_Description = &s6mnR
+var UpdatePricingPlanOutput_Size = &stCEg
+var UpdatePricingPlanOutput_LastModifiedTime = &sfWfS
+
+var UpdatePricingRuleInput = &sUWyj
+var UpdatePricingRuleInput_Arn = &se9pi
+var UpdatePricingRuleInput_Name = &snnnl
+var UpdatePricingRuleInput_Description = &sHcCs
+var UpdatePricingRuleInput_Type = &s8r5J
+var UpdatePricingRuleInput_ModifierPercentage = &sTd1z
+var UpdatePricingRuleInput_Tiering = &sz9Yj
+
+var UpdatePricingRuleOutput = &sCmZn
+var UpdatePricingRuleOutput_Arn = &sroDm
+var UpdatePricingRuleOutput_Name = &sZh5L
+var UpdatePricingRuleOutput_Description = &sBQZd
+var UpdatePricingRuleOutput_Scope = &s79yx
+var UpdatePricingRuleOutput_Type = &stixg
+var UpdatePricingRuleOutput_ModifierPercentage = &sFqzM
+var UpdatePricingRuleOutput_Service = &sRZRP
+var UpdatePricingRuleOutput_AssociatedPricingPlanCount = &sZYr8
+var UpdatePricingRuleOutput_LastModifiedTime = &sBV1j
+var UpdatePricingRuleOutput_BillingEntity = &sFBBQ
+var UpdatePricingRuleOutput_Tiering = &szcxe
+var UpdatePricingRuleOutput_UsageType = &sfY9i
+var UpdatePricingRuleOutput_Operation = &sHeOB
+
+var AWSBillingConductor = &smithy.ServiceSchema{Schema: &sF2j1, Version: "2021-07-30"}

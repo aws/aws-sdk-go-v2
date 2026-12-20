@@ -11,8 +11,8 @@ import (
 )
 
 // Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric
-// (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information,
-// see [Decrypt data]in the Amazon Web Services Payment Cryptography User Guide.
+// (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more
+// information, see [Decrypt data]in the Amazon Web Services Payment Cryptography User Guide.
 //
 // You can use an decryption key generated within Amazon Web Services Payment
 // Cryptography, or you can import your own decryption key by calling [ImportKey]. For this
@@ -35,6 +35,10 @@ import (
 // supports TDES and AES algorithms. For EMV decryption, Amazon Web Services
 // Payment Cryptography supports TDES algorithms. For asymmetric decryption,
 // Amazon Web Services Payment Cryptography supports RSA .
+//
+// To decrypt using DK (ZKA) session key derivation, you must already have a DK
+// (ZKA) key in your account with KeyUsage set to TR31_11_ZKA_MASTER_KEY ,
+// KeyAlgorithm set to TDES_2KEY , and KeyModesOfUse set to DeriveKey .
 //
 // When you use TDES or TDES DUKPT, the ciphertext data length must be a multiple
 // of 8 bytes. For AES or AES DUKPT, the ciphertext data length must be a multiple
@@ -115,7 +119,9 @@ func (v *DecryptDataInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CipherText != nil {
 		s.WriteString(schemas.DecryptDataInput_CipherText, *v.CipherText)
 	}
-	serializeEncryptionDecryptionAttributes(s, schemas.DecryptDataInput_DecryptionAttributes, v.DecryptionAttributes)
+	if v.DecryptionAttributes != nil {
+		serializeEncryptionDecryptionAttributes(s, schemas.DecryptDataInput_DecryptionAttributes, v.DecryptionAttributes)
+	}
 	if v.KeyIdentifier != nil {
 		s.WriteString(schemas.DecryptDataInput_KeyIdentifier, *v.KeyIdentifier)
 	}

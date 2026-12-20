@@ -9,7 +9,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns a function, event source mapping, or code signing configuration's [tags]. You
+// Returns the [tags] of a function, event source mapping, code signing configuration,
+// capacity provider, network connector, customer-managed runtime, or layer. You
 // can also view function tags with GetFunction.
 //
 // [tags]: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
@@ -30,8 +31,8 @@ func (c *Client) ListTags(ctx context.Context, params *ListTagsInput, optFns ...
 
 type ListTagsInput struct {
 
-	// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding
-	// tags to function aliases or versions.
+	// The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags
+	// on versions or aliases, for example function versions or function aliases.
 	//
 	// This member is required.
 	Resource *string
@@ -53,7 +54,7 @@ func (v *ListTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type ListTagsOutput struct {
 
-	// The function's tags.
+	// The resource's tags.
 	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
@@ -69,7 +70,9 @@ func (v *ListTagsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListTagsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTags(s, schemas.ListTagsResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.ListTagsResponse_Tags, v.Tags)
+	}
 }
 func (v *ListTagsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListTagsResponse, func(s *smithy.Schema) error {

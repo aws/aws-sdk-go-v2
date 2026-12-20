@@ -4,13 +4,17 @@ package securityir
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/securityir/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Updates the resolver type for a case.
 //
-// This is a one-way action and cannot be reversed.
+// This operation only supports changing a case from Self-managed to AWS-supported
+// resolution. Once a case is changed to AWS-supported, it cannot be changed back
+// to Self-managed.
 func (c *Client) UpdateResolverType(ctx context.Context, params *UpdateResolverTypeInput, optFns ...func(*Options)) (*UpdateResolverTypeOutput, error) {
 	if params == nil {
 		params = &UpdateResolverTypeInput{}
@@ -35,10 +39,29 @@ type UpdateResolverTypeInput struct {
 
 	// Required element for UpdateResolverType to identify the new resolver.
 	//
+	// Valid values are AWS (for AWS-supported) or Self (for Self-managed). Note that
+	// you can only transition from Self-managed to AWS-supported. Attempting to change
+	// an AWS-supported case to Self-managed will result in an error.
+	//
 	// This member is required.
 	ResolverType types.ResolverType
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateResolverTypeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateResolverTypeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateResolverTypeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.UpdateResolverTypeRequest_caseId, *v.CaseId)
+	}
+	if v.ResolverType != "" {
+		s.WriteString(schemas.UpdateResolverTypeRequest_resolverType, string(v.ResolverType))
+	}
 }
 
 type UpdateResolverTypeOutput struct {
@@ -53,6 +76,9 @@ type UpdateResolverTypeOutput struct {
 
 	// Response element for UpdateResolver identifying the current resolver of the
 	// case.
+	//
+	// This value will be AWS after a successful transition from Self-managed to
+	// AWS-supported.
 	ResolverType types.ResolverType
 
 	// Metadata pertaining to the operation's result.
@@ -61,13 +87,52 @@ type UpdateResolverTypeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateResolverTypeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateResolverTypeResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateResolverTypeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.UpdateResolverTypeResponse_caseId, *v.CaseId)
+	}
+	if v.CaseStatus != "" {
+		s.WriteString(schemas.UpdateResolverTypeResponse_caseStatus, string(v.CaseStatus))
+	}
+	if v.ResolverType != "" {
+		s.WriteString(schemas.UpdateResolverTypeResponse_resolverType, string(v.ResolverType))
+	}
+}
+func (v *UpdateResolverTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateResolverTypeResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateResolverTypeResponse_caseId:
+			v.CaseId = new(string)
+			return d.ReadString(schemas.UpdateResolverTypeResponse_caseId, v.CaseId)
+		case schemas.UpdateResolverTypeResponse_caseStatus:
+			var ev string
+			if err := d.ReadString(schemas.UpdateResolverTypeResponse_caseStatus, &ev); err != nil {
+				return err
+			}
+			v.CaseStatus = types.CaseStatus(ev)
+			return nil
+		case schemas.UpdateResolverTypeResponse_resolverType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateResolverTypeResponse_resolverType, &ev); err != nil {
+				return err
+			}
+			v.ResolverType = types.ResolverType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateResolverTypeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateResolverType{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateResolverType, schemas.UpdateResolverTypeRequest, schemas.UpdateResolverTypeResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateResolverType{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateResolverType, schemas.UpdateResolverTypeRequest, schemas.UpdateResolverTypeResponse), output: &UpdateResolverTypeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,1749 +4,1534 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications",
-	Code: 200})
-
-var CreateDataIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/dataIntegrations",
-	Code: 200})
-
-var CreateDataIntegrationAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegrationAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations",
-	Code: 200})
-
-var CreateEventIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateEventIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/eventIntegrations",
-	Code: 200})
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{Arn}",
-	Code: 200})
-
-var DeleteDataIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteDataIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/dataIntegrations/{DataIntegrationIdentifier}",
-	Code: 200})
-
-var DeleteEventIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteEventIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/eventIntegrations/{Name}",
-	Code: 200})
-
-var GetApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{Arn}",
-	Code: 200})
-
-var GetDataIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetDataIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dataIntegrations/{Identifier}",
-	Code: 200})
-
-var GetEventIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetEventIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/eventIntegrations/{Name}",
-	Code: 200})
-
-var ListApplicationAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplicationAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/associations",
-	Code: 200})
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200})
-
-var ListDataIntegrationAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrationAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations",
-	Code: 200})
-
-var ListDataIntegrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dataIntegrations",
-	Code: 200})
-
-var ListEventIntegrationAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrationAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/eventIntegrations/{EventIntegrationName}/associations",
-	Code: 200})
-
-var ListEventIntegrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/eventIntegrations",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{Arn}",
-	Code: 200})
-
-var UpdateDataIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/dataIntegrations/{Identifier}",
-	Code: 200})
-
-var UpdateDataIntegrationAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegrationAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations/{DataIntegrationAssociationIdentifier}",
-	Code: 200})
-
-var UpdateEventIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateEventIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/eventIntegrations/{Name}",
-	Code: 200})
-
-var _AmazonAppIntegrationService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "AmazonAppIntegrationService",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonAppIntegrationService = smithy.NewServiceSchema(_AmazonAppIntegrationService, "2020-07-29")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _ApplicationApprovedOrigins = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationApprovedOrigins",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationApprovedOrigins_member *smithy.Schema
-
-var _ApplicationAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationAssociationsList_member *smithy.Schema
-
-var ApplicationAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationAssociationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ApplicationAssociationSummary_ApplicationAssociationArn *smithy.Schema
-
-var ApplicationAssociationSummary_ApplicationArn *smithy.Schema
-
-var ApplicationAssociationSummary_ClientId *smithy.Schema
-
-var ApplicationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationConfig_ContactHandling *smithy.Schema
-
-var _ApplicationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationName",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationsList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationsList_member *smithy.Schema
-
-var ApplicationSourceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationSourceConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationSourceConfig_ExternalUrlConfig *smithy.Schema
-
-var ApplicationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ApplicationSummary_Arn *smithy.Schema
-
-var ApplicationSummary_Id *smithy.Schema
-
-var ApplicationSummary_Name *smithy.Schema
-
-var ApplicationSummary_Namespace *smithy.Schema
-
-var ApplicationSummary_CreatedTime *smithy.Schema
-
-var ApplicationSummary_LastModifiedTime *smithy.Schema
-
-var ApplicationSummary_IsService *smithy.Schema
-
-var ApplicationSummary_ApplicationType *smithy.Schema
-
-var _ApplicationTrustedSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationTrustedSource",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ApplicationType",
-}, smithy.ShapeTypeEnum, 4)
-var ApplicationType_STANDARD *smithy.Schema
-
-var ApplicationType_SERVICE *smithy.Schema
-
-var ApplicationType_MCP_SERVER *smithy.Schema
-
-var ApplicationType_A2A_SERVER *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnOrUUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ArnOrUUID",
-}, smithy.ShapeTypeString, 0)
-
-var AuthConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "AuthConfig",
-}, smithy.ShapeTypeStructure, 2)
-var AuthConfig_AuthType *smithy.Schema
-
-var AuthConfig_CredentialProviderIdentifier *smithy.Schema
-
-var AuthType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "AuthType",
-}, smithy.ShapeTypeEnum, 1)
-var AuthType_API_KEY *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientAssociationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ClientAssociationMetadata",
-}, smithy.ShapeTypeMap, 2)
-var _ClientAssociationMetadata_key *smithy.Schema
-
-var _ClientAssociationMetadata_value *smithy.Schema
-
-var _ClientId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ClientId",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ContactHandling = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ContactHandling",
-}, smithy.ShapeTypeStructure, 1)
-var ContactHandling_Scope *smithy.Schema
-
-var ContactHandlingScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ContactHandlingScope",
-}, smithy.ShapeTypeEnum, 2)
-var ContactHandlingScope_CROSS_CONTACTS *smithy.Schema
-
-var ContactHandlingScope_PER_CONTACT *smithy.Schema
-
-var _DataIntegrationAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DataIntegrationAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _DataIntegrationAssociationsList_member *smithy.Schema
-
-var DataIntegrationAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DataIntegrationAssociationSummary",
-}, smithy.ShapeTypeStructure, 6)
-var DataIntegrationAssociationSummary_DataIntegrationAssociationArn *smithy.Schema
-
-var DataIntegrationAssociationSummary_DataIntegrationArn *smithy.Schema
-
-var DataIntegrationAssociationSummary_ClientId *smithy.Schema
-
-var DataIntegrationAssociationSummary_DestinationURI *smithy.Schema
-
-var DataIntegrationAssociationSummary_LastExecutionStatus *smithy.Schema
-
-var DataIntegrationAssociationSummary_ExecutionConfiguration *smithy.Schema
-
-var _DataIntegrationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DataIntegrationsList",
-}, smithy.ShapeTypeList, 1)
-var _DataIntegrationsList_member *smithy.Schema
-
-var DataIntegrationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DataIntegrationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var DataIntegrationSummary_Arn *smithy.Schema
-
-var DataIntegrationSummary_Name *smithy.Schema
-
-var DataIntegrationSummary_SourceURI *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationURI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DestinationURI",
-}, smithy.ShapeTypeString, 0)
-
-var DuplicateResourceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DuplicateResourceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var DuplicateResourceException_Message *smithy.Schema
-
-var _EventBridgeBus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventBridgeBus",
-}, smithy.ShapeTypeString, 0)
-
-var _EventBridgeRuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventBridgeRuleName",
-}, smithy.ShapeTypeString, 0)
-
-var _EventDefinitionSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventDefinitionSchema",
-}, smithy.ShapeTypeString, 0)
-
-var EventFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventFilter",
-}, smithy.ShapeTypeStructure, 1)
-var EventFilter_Source *smithy.Schema
-
-var EventIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventIntegration",
-}, smithy.ShapeTypeStructure, 6)
-var EventIntegration_EventIntegrationArn *smithy.Schema
-
-var EventIntegration_Name *smithy.Schema
-
-var EventIntegration_Description *smithy.Schema
-
-var EventIntegration_EventFilter *smithy.Schema
-
-var EventIntegration_EventBridgeBus *smithy.Schema
-
-var EventIntegration_Tags *smithy.Schema
-
-var EventIntegrationAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventIntegrationAssociation",
-}, smithy.ShapeTypeStructure, 6)
-var EventIntegrationAssociation_EventIntegrationAssociationArn *smithy.Schema
-
-var EventIntegrationAssociation_EventIntegrationAssociationId *smithy.Schema
-
-var EventIntegrationAssociation_EventIntegrationName *smithy.Schema
-
-var EventIntegrationAssociation_ClientId *smithy.Schema
-
-var EventIntegrationAssociation_EventBridgeRuleName *smithy.Schema
-
-var EventIntegrationAssociation_ClientAssociationMetadata *smithy.Schema
-
-var _EventIntegrationAssociationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventIntegrationAssociationsList",
-}, smithy.ShapeTypeList, 1)
-var _EventIntegrationAssociationsList_member *smithy.Schema
-
-var _EventIntegrationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventIntegrationsList",
-}, smithy.ShapeTypeList, 1)
-var _EventIntegrationsList_member *smithy.Schema
-
-var _EventName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "EventName",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ExecutionConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExecutionConfiguration_ExecutionMode *smithy.Schema
-
-var ExecutionConfiguration_OnDemandConfiguration *smithy.Schema
-
-var ExecutionConfiguration_ScheduleConfiguration *smithy.Schema
-
-var ExecutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ExecutionMode",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionMode_ON_DEMAND *smithy.Schema
-
-var ExecutionMode_SCHEDULED *smithy.Schema
-
-var ExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ExecutionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ExecutionStatus_COMPLETED *smithy.Schema
-
-var ExecutionStatus_IN_PROGRESS *smithy.Schema
-
-var ExecutionStatus_FAILED *smithy.Schema
-
-var ExternalUrlConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ExternalUrlConfig",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalUrlConfig_AccessUrl *smithy.Schema
-
-var ExternalUrlConfig_ApprovedOrigins *smithy.Schema
-
-var _Fields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Fields",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "FieldsList",
-}, smithy.ShapeTypeList, 1)
-var _FieldsList_member *smithy.Schema
-
-var _FieldsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "FieldsMap",
-}, smithy.ShapeTypeMap, 2)
-var _FieldsMap_key *smithy.Schema
-
-var _FieldsMap_value *smithy.Schema
-
-var FileConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "FileConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var FileConfiguration_Folders *smithy.Schema
-
-var FileConfiguration_Filters *smithy.Schema
-
-var _FolderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "FolderList",
-}, smithy.ShapeTypeList, 1)
-var _FolderList_member *smithy.Schema
-
-var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "IdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var IframeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "IframeConfig",
-}, smithy.ShapeTypeStructure, 2)
-var IframeConfig_Allow *smithy.Schema
-
-var IframeConfig_Sandbox *smithy.Schema
-
-var _IframePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "IframePermission",
-}, smithy.ShapeTypeString, 0)
-
-var _IframePermissionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "IframePermissionList",
-}, smithy.ShapeTypeList, 1)
-var _IframePermissionList_member *smithy.Schema
-
-var _InitializationTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "InitializationTimeout",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServiceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "InternalServiceError",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServiceError_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var LastExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "LastExecutionStatus",
-}, smithy.ShapeTypeStructure, 2)
-var LastExecutionStatus_ExecutionStatus *smithy.Schema
-
-var LastExecutionStatus_StatusMessage *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NonBlankLongString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "NonBlankLongString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonBlankString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "NonBlankString",
-}, smithy.ShapeTypeString, 0)
-
-var _Object = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Object",
-}, smithy.ShapeTypeString, 0)
-
-var _ObjectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ObjectConfiguration",
-}, smithy.ShapeTypeMap, 2)
-var _ObjectConfiguration_key *smithy.Schema
-
-var _ObjectConfiguration_value *smithy.Schema
-
-var OnDemandConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "OnDemandConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OnDemandConfiguration_StartTime *smithy.Schema
-
-var OnDemandConfiguration_EndTime *smithy.Schema
-
-var _Permission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Permission",
-}, smithy.ShapeTypeString, 0)
-
-var _PermissionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "PermissionList",
-}, smithy.ShapeTypeList, 1)
-var _PermissionList_member *smithy.Schema
-
-var Publication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Publication",
-}, smithy.ShapeTypeStructure, 3)
-var Publication_Event *smithy.Schema
-
-var Publication_Schema *smithy.Schema
-
-var Publication_Description *smithy.Schema
-
-var _PublicationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "PublicationList",
-}, smithy.ShapeTypeList, 1)
-var _PublicationList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ResourceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ResourceQuotaExceededException_Message *smithy.Schema
-
-var ScheduleConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ScheduleConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ScheduleConfiguration_FirstExecutionFrom *smithy.Schema
-
-var ScheduleConfiguration_Object *smithy.Schema
-
-var ScheduleConfiguration_ScheduleExpression *smithy.Schema
-
-var _Source = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Source",
-}, smithy.ShapeTypeString, 0)
-
-var _SourceURI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "SourceURI",
-}, smithy.ShapeTypeString, 0)
-
-var Subscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Subscription",
-}, smithy.ShapeTypeStructure, 2)
-var Subscription_Event *smithy.Schema
-
-var Subscription_Description *smithy.Schema
-
-var _SubscriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "SubscriptionList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionList_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UnsupportedOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UnsupportedOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedOperationException_Message *smithy.Schema
-
-var _URL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "URL",
-}, smithy.ShapeTypeString, 0)
-
-var _UUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UUID",
-}, smithy.ShapeTypeString, 0)
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 15)
-var CreateApplicationRequest_Name *smithy.Schema
-
-var CreateApplicationRequest_Namespace *smithy.Schema
-
-var CreateApplicationRequest_Description *smithy.Schema
-
-var CreateApplicationRequest_ApplicationSourceConfig *smithy.Schema
-
-var CreateApplicationRequest_Subscriptions *smithy.Schema
-
-var CreateApplicationRequest_Publications *smithy.Schema
-
-var CreateApplicationRequest_ClientToken *smithy.Schema
-
-var CreateApplicationRequest_Tags *smithy.Schema
-
-var CreateApplicationRequest_Permissions *smithy.Schema
-
-var CreateApplicationRequest_IsService *smithy.Schema
-
-var CreateApplicationRequest_InitializationTimeout *smithy.Schema
-
-var CreateApplicationRequest_ApplicationConfig *smithy.Schema
-
-var CreateApplicationRequest_IframeConfig *smithy.Schema
-
-var CreateApplicationRequest_ApplicationType *smithy.Schema
-
-var CreateApplicationRequest_AuthConfig *smithy.Schema
-
-var CreateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateApplicationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateApplicationResponse_Arn *smithy.Schema
-
-var CreateApplicationResponse_Id *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegrationAssociationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDataIntegrationAssociationRequest_DataIntegrationIdentifier *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_ClientId *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_ObjectConfiguration *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_DestinationURI *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_ClientAssociationMetadata *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_ClientToken *smithy.Schema
-
-var CreateDataIntegrationAssociationRequest_ExecutionConfiguration *smithy.Schema
-
-var CreateDataIntegrationAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegrationAssociationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateDataIntegrationAssociationResponse_DataIntegrationAssociationId *smithy.Schema
-
-var CreateDataIntegrationAssociationResponse_DataIntegrationArn *smithy.Schema
-
-var CreateDataIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegrationRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateDataIntegrationRequest_Name *smithy.Schema
-
-var CreateDataIntegrationRequest_Description *smithy.Schema
-
-var CreateDataIntegrationRequest_KmsKey *smithy.Schema
-
-var CreateDataIntegrationRequest_SourceURI *smithy.Schema
-
-var CreateDataIntegrationRequest_ScheduleConfig *smithy.Schema
-
-var CreateDataIntegrationRequest_Tags *smithy.Schema
-
-var CreateDataIntegrationRequest_ClientToken *smithy.Schema
-
-var CreateDataIntegrationRequest_FileConfiguration *smithy.Schema
-
-var CreateDataIntegrationRequest_ObjectConfiguration *smithy.Schema
-
-var CreateDataIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateDataIntegrationResponse",
-}, smithy.ShapeTypeStructure, 11)
-var CreateDataIntegrationResponse_Arn *smithy.Schema
-
-var CreateDataIntegrationResponse_Id *smithy.Schema
-
-var CreateDataIntegrationResponse_Name *smithy.Schema
-
-var CreateDataIntegrationResponse_Description *smithy.Schema
-
-var CreateDataIntegrationResponse_KmsKey *smithy.Schema
-
-var CreateDataIntegrationResponse_SourceURI *smithy.Schema
-
-var CreateDataIntegrationResponse_ScheduleConfiguration *smithy.Schema
-
-var CreateDataIntegrationResponse_Tags *smithy.Schema
-
-var CreateDataIntegrationResponse_ClientToken *smithy.Schema
-
-var CreateDataIntegrationResponse_FileConfiguration *smithy.Schema
-
-var CreateDataIntegrationResponse_ObjectConfiguration *smithy.Schema
-
-var CreateEventIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateEventIntegrationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateEventIntegrationRequest_Name *smithy.Schema
-
-var CreateEventIntegrationRequest_Description *smithy.Schema
-
-var CreateEventIntegrationRequest_EventFilter *smithy.Schema
-
-var CreateEventIntegrationRequest_EventBridgeBus *smithy.Schema
-
-var CreateEventIntegrationRequest_ClientToken *smithy.Schema
-
-var CreateEventIntegrationRequest_Tags *smithy.Schema
-
-var CreateEventIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "CreateEventIntegrationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEventIntegrationResponse_EventIntegrationArn *smithy.Schema
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteApplicationRequest_Arn *smithy.Schema
-
-var DeleteApplicationRequest_Force *smithy.Schema
-
-var DeleteApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDataIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteDataIntegrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDataIntegrationRequest_DataIntegrationIdentifier *smithy.Schema
-
-var DeleteDataIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteDataIntegrationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEventIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteEventIntegrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEventIntegrationRequest_Name *smithy.Schema
-
-var DeleteEventIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "DeleteEventIntegrationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationRequest_Arn *smithy.Schema
-
-var GetApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetApplicationResponse",
-}, smithy.ShapeTypeStructure, 18)
-var GetApplicationResponse_Arn *smithy.Schema
-
-var GetApplicationResponse_Id *smithy.Schema
-
-var GetApplicationResponse_Name *smithy.Schema
-
-var GetApplicationResponse_Namespace *smithy.Schema
-
-var GetApplicationResponse_Description *smithy.Schema
-
-var GetApplicationResponse_ApplicationSourceConfig *smithy.Schema
-
-var GetApplicationResponse_Subscriptions *smithy.Schema
-
-var GetApplicationResponse_Publications *smithy.Schema
-
-var GetApplicationResponse_CreatedTime *smithy.Schema
-
-var GetApplicationResponse_LastModifiedTime *smithy.Schema
-
-var GetApplicationResponse_Tags *smithy.Schema
-
-var GetApplicationResponse_Permissions *smithy.Schema
-
-var GetApplicationResponse_IsService *smithy.Schema
-
-var GetApplicationResponse_InitializationTimeout *smithy.Schema
-
-var GetApplicationResponse_ApplicationConfig *smithy.Schema
-
-var GetApplicationResponse_IframeConfig *smithy.Schema
-
-var GetApplicationResponse_ApplicationType *smithy.Schema
-
-var GetApplicationResponse_AuthConfig *smithy.Schema
-
-var GetDataIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetDataIntegrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDataIntegrationRequest_Identifier *smithy.Schema
-
-var GetDataIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetDataIntegrationResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetDataIntegrationResponse_Arn *smithy.Schema
-
-var GetDataIntegrationResponse_Id *smithy.Schema
-
-var GetDataIntegrationResponse_Name *smithy.Schema
-
-var GetDataIntegrationResponse_Description *smithy.Schema
-
-var GetDataIntegrationResponse_KmsKey *smithy.Schema
-
-var GetDataIntegrationResponse_SourceURI *smithy.Schema
-
-var GetDataIntegrationResponse_ScheduleConfiguration *smithy.Schema
-
-var GetDataIntegrationResponse_Tags *smithy.Schema
-
-var GetDataIntegrationResponse_FileConfiguration *smithy.Schema
-
-var GetDataIntegrationResponse_ObjectConfiguration *smithy.Schema
-
-var GetEventIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetEventIntegrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetEventIntegrationRequest_Name *smithy.Schema
-
-var GetEventIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "GetEventIntegrationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetEventIntegrationResponse_Name *smithy.Schema
-
-var GetEventIntegrationResponse_Description *smithy.Schema
-
-var GetEventIntegrationResponse_EventIntegrationArn *smithy.Schema
-
-var GetEventIntegrationResponse_EventBridgeBus *smithy.Schema
-
-var GetEventIntegrationResponse_EventFilter *smithy.Schema
-
-var GetEventIntegrationResponse_Tags *smithy.Schema
-
-var ListApplicationAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplicationAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListApplicationAssociationsRequest_ApplicationId *smithy.Schema
-
-var ListApplicationAssociationsRequest_NextToken *smithy.Schema
-
-var ListApplicationAssociationsRequest_MaxResults *smithy.Schema
-
-var ListApplicationAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplicationAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationAssociationsResponse_ApplicationAssociations *smithy.Schema
-
-var ListApplicationAssociationsResponse_NextToken *smithy.Schema
-
-var ListApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplicationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListApplicationsRequest_NextToken *smithy.Schema
-
-var ListApplicationsRequest_MaxResults *smithy.Schema
-
-var ListApplicationsRequest_ApplicationType *smithy.Schema
-
-var ListApplicationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListApplicationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsResponse_Applications *smithy.Schema
-
-var ListApplicationsResponse_NextToken *smithy.Schema
-
-var ListDataIntegrationAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrationAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDataIntegrationAssociationsRequest_DataIntegrationIdentifier *smithy.Schema
-
-var ListDataIntegrationAssociationsRequest_NextToken *smithy.Schema
-
-var ListDataIntegrationAssociationsRequest_MaxResults *smithy.Schema
-
-var ListDataIntegrationAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrationAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataIntegrationAssociationsResponse_DataIntegrationAssociations *smithy.Schema
-
-var ListDataIntegrationAssociationsResponse_NextToken *smithy.Schema
-
-var ListDataIntegrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataIntegrationsRequest_NextToken *smithy.Schema
-
-var ListDataIntegrationsRequest_MaxResults *smithy.Schema
-
-var ListDataIntegrationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListDataIntegrationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataIntegrationsResponse_DataIntegrations *smithy.Schema
-
-var ListDataIntegrationsResponse_NextToken *smithy.Schema
-
-var ListEventIntegrationAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrationAssociationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEventIntegrationAssociationsRequest_EventIntegrationName *smithy.Schema
-
-var ListEventIntegrationAssociationsRequest_NextToken *smithy.Schema
-
-var ListEventIntegrationAssociationsRequest_MaxResults *smithy.Schema
-
-var ListEventIntegrationAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrationAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventIntegrationAssociationsResponse_EventIntegrationAssociations *smithy.Schema
-
-var ListEventIntegrationAssociationsResponse_NextToken *smithy.Schema
-
-var ListEventIntegrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventIntegrationsRequest_NextToken *smithy.Schema
-
-var ListEventIntegrationsRequest_MaxResults *smithy.Schema
-
-var ListEventIntegrationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListEventIntegrationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventIntegrationsResponse_EventIntegrations *smithy.Schema
-
-var ListEventIntegrationsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateApplicationRequest_Arn *smithy.Schema
-
-var UpdateApplicationRequest_Name *smithy.Schema
-
-var UpdateApplicationRequest_Description *smithy.Schema
-
-var UpdateApplicationRequest_ApplicationSourceConfig *smithy.Schema
-
-var UpdateApplicationRequest_Subscriptions *smithy.Schema
-
-var UpdateApplicationRequest_Publications *smithy.Schema
-
-var UpdateApplicationRequest_Permissions *smithy.Schema
-
-var UpdateApplicationRequest_IsService *smithy.Schema
-
-var UpdateApplicationRequest_InitializationTimeout *smithy.Schema
-
-var UpdateApplicationRequest_ApplicationConfig *smithy.Schema
-
-var UpdateApplicationRequest_IframeConfig *smithy.Schema
-
-var UpdateApplicationRequest_ApplicationType *smithy.Schema
-
-var UpdateApplicationRequest_AuthConfig *smithy.Schema
-
-var UpdateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDataIntegrationAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegrationAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDataIntegrationAssociationRequest_DataIntegrationIdentifier *smithy.Schema
-
-var UpdateDataIntegrationAssociationRequest_DataIntegrationAssociationIdentifier *smithy.Schema
-
-var UpdateDataIntegrationAssociationRequest_ExecutionConfiguration *smithy.Schema
-
-var UpdateDataIntegrationAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegrationAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDataIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegrationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDataIntegrationRequest_Identifier *smithy.Schema
-
-var UpdateDataIntegrationRequest_Name *smithy.Schema
-
-var UpdateDataIntegrationRequest_Description *smithy.Schema
-
-var UpdateDataIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateDataIntegrationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEventIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateEventIntegrationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateEventIntegrationRequest_Name *smithy.Schema
-
-var UpdateEventIntegrationRequest_Description *smithy.Schema
-
-var UpdateEventIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appintegrations",
-	Name:      "UpdateEventIntegrationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _Message)
-
-	_ApplicationApprovedOrigins_member = _ApplicationApprovedOrigins.AddMember("member", _ApplicationTrustedSource)
-
-	ApplicationAssociationSummary_ApplicationAssociationArn = ApplicationAssociationSummary.AddMember("ApplicationAssociationArn", _Arn)
-
-	ApplicationAssociationSummary_ApplicationArn = ApplicationAssociationSummary.AddMember("ApplicationArn", _Arn)
-
-	ApplicationAssociationSummary_ClientId = ApplicationAssociationSummary.AddMember("ClientId", _ClientId)
-
-	_ApplicationAssociationsList_member = _ApplicationAssociationsList.AddMember("member", ApplicationAssociationSummary)
-
-	ContactHandlingScope_CROSS_CONTACTS = ContactHandlingScope.AddMember("CROSS_CONTACTS", smithyprelude.Unit)
-
-	ContactHandlingScope_PER_CONTACT = ContactHandlingScope.AddMember("PER_CONTACT", smithyprelude.Unit)
-
-	ContactHandling_Scope = ContactHandling.AddMember("Scope", ContactHandlingScope)
-
-	ApplicationConfig_ContactHandling = ApplicationConfig.AddMember("ContactHandling", ContactHandling)
-
-	ApplicationType_STANDARD = ApplicationType.AddMember("STANDARD", smithyprelude.Unit)
-
-	ApplicationType_SERVICE = ApplicationType.AddMember("SERVICE", smithyprelude.Unit)
-
-	ApplicationType_MCP_SERVER = ApplicationType.AddMember("MCP_SERVER", smithyprelude.Unit)
-
-	ApplicationType_A2A_SERVER = ApplicationType.AddMember("A2A_SERVER", smithyprelude.Unit)
-
-	ApplicationSummary_Arn = ApplicationSummary.AddMember("Arn", _Arn)
-
-	ApplicationSummary_Id = ApplicationSummary.AddMember("Id", _UUID)
-
-	ApplicationSummary_Name = ApplicationSummary.AddMember("Name", _ApplicationName)
-
-	ApplicationSummary_Namespace = ApplicationSummary.AddMember("Namespace", _ApplicationNamespace)
-
-	ApplicationSummary_CreatedTime = ApplicationSummary.AddMember("CreatedTime", _Timestamp)
-
-	ApplicationSummary_LastModifiedTime = ApplicationSummary.AddMember("LastModifiedTime", _Timestamp)
-
-	ApplicationSummary_IsService = ApplicationSummary.AddMember("IsService", _Boolean)
-
-	ApplicationSummary_ApplicationType = ApplicationSummary.AddMember("ApplicationType", ApplicationType)
-
-	_ApplicationsList_member = _ApplicationsList.AddMember("member", ApplicationSummary)
-
-	ExternalUrlConfig_AccessUrl = ExternalUrlConfig.AddMember("AccessUrl", _URL)
-
-	ExternalUrlConfig_ApprovedOrigins = ExternalUrlConfig.AddMember("ApprovedOrigins", _ApplicationApprovedOrigins)
-
-	ApplicationSourceConfig_ExternalUrlConfig = ApplicationSourceConfig.AddMember("ExternalUrlConfig", ExternalUrlConfig)
-
-	AuthType_API_KEY = AuthType.AddMember("API_KEY", smithyprelude.Unit)
-
-	AuthConfig_AuthType = AuthConfig.AddMember("AuthType", AuthType)
-
-	AuthConfig_CredentialProviderIdentifier = AuthConfig.AddMember("CredentialProviderIdentifier", _Arn)
-
-	_ClientAssociationMetadata_key = _ClientAssociationMetadata.AddMember("key", _NonBlankString)
-
-	_ClientAssociationMetadata_value = _ClientAssociationMetadata.AddMember("value", _NonBlankString)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Message)
-
-	ExecutionStatus_COMPLETED = ExecutionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExecutionStatus_IN_PROGRESS = ExecutionStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ExecutionStatus_FAILED = ExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LastExecutionStatus_ExecutionStatus = LastExecutionStatus.AddMember("ExecutionStatus", ExecutionStatus)
-
-	LastExecutionStatus_StatusMessage = LastExecutionStatus.AddMember("StatusMessage", _NonBlankString)
-
-	ExecutionMode_ON_DEMAND = ExecutionMode.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	ExecutionMode_SCHEDULED = ExecutionMode.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	OnDemandConfiguration_StartTime = OnDemandConfiguration.AddMember("StartTime", _NonBlankString)
-
-	OnDemandConfiguration_EndTime = OnDemandConfiguration.AddMember("EndTime", _NonBlankString)
-
-	ScheduleConfiguration_FirstExecutionFrom = ScheduleConfiguration.AddMember("FirstExecutionFrom", _NonBlankString)
-
-	ScheduleConfiguration_Object = ScheduleConfiguration.AddMember("Object", _Object)
-
-	ScheduleConfiguration_ScheduleExpression = ScheduleConfiguration.AddMember("ScheduleExpression", _NonBlankString)
-
-	ExecutionConfiguration_ExecutionMode = ExecutionConfiguration.AddMember("ExecutionMode", ExecutionMode)
-
-	ExecutionConfiguration_OnDemandConfiguration = ExecutionConfiguration.AddMember("OnDemandConfiguration", OnDemandConfiguration)
-
-	ExecutionConfiguration_ScheduleConfiguration = ExecutionConfiguration.AddMember("ScheduleConfiguration", ScheduleConfiguration)
-
-	DataIntegrationAssociationSummary_DataIntegrationAssociationArn = DataIntegrationAssociationSummary.AddMember("DataIntegrationAssociationArn", _Arn)
-
-	DataIntegrationAssociationSummary_DataIntegrationArn = DataIntegrationAssociationSummary.AddMember("DataIntegrationArn", _Arn)
-
-	DataIntegrationAssociationSummary_ClientId = DataIntegrationAssociationSummary.AddMember("ClientId", _ClientId)
-
-	DataIntegrationAssociationSummary_DestinationURI = DataIntegrationAssociationSummary.AddMember("DestinationURI", _DestinationURI)
-
-	DataIntegrationAssociationSummary_LastExecutionStatus = DataIntegrationAssociationSummary.AddMember("LastExecutionStatus", LastExecutionStatus)
-
-	DataIntegrationAssociationSummary_ExecutionConfiguration = DataIntegrationAssociationSummary.AddMember("ExecutionConfiguration", ExecutionConfiguration)
-
-	_DataIntegrationAssociationsList_member = _DataIntegrationAssociationsList.AddMember("member", DataIntegrationAssociationSummary)
-
-	DataIntegrationSummary_Arn = DataIntegrationSummary.AddMember("Arn", _Arn)
-
-	DataIntegrationSummary_Name = DataIntegrationSummary.AddMember("Name", _Name)
-
-	DataIntegrationSummary_SourceURI = DataIntegrationSummary.AddMember("SourceURI", _SourceURI)
-
-	_DataIntegrationsList_member = _DataIntegrationsList.AddMember("member", DataIntegrationSummary)
-
-	DuplicateResourceException_Message = DuplicateResourceException.AddMember("Message", _Message)
-
-	EventFilter_Source = EventFilter.AddMember("Source", _Source)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	EventIntegration_EventIntegrationArn = EventIntegration.AddMember("EventIntegrationArn", _Arn)
-
-	EventIntegration_Name = EventIntegration.AddMember("Name", _Name)
-
-	EventIntegration_Description = EventIntegration.AddMember("Description", _Description)
-
-	EventIntegration_EventFilter = EventIntegration.AddMember("EventFilter", EventFilter)
-
-	EventIntegration_EventBridgeBus = EventIntegration.AddMember("EventBridgeBus", _EventBridgeBus)
-
-	EventIntegration_Tags = EventIntegration.AddMember("Tags", _TagMap)
-
-	EventIntegrationAssociation_EventIntegrationAssociationArn = EventIntegrationAssociation.AddMember("EventIntegrationAssociationArn", _Arn)
-
-	EventIntegrationAssociation_EventIntegrationAssociationId = EventIntegrationAssociation.AddMember("EventIntegrationAssociationId", _UUID)
-
-	EventIntegrationAssociation_EventIntegrationName = EventIntegrationAssociation.AddMember("EventIntegrationName", _Name)
-
-	EventIntegrationAssociation_ClientId = EventIntegrationAssociation.AddMember("ClientId", _ClientId)
-
-	EventIntegrationAssociation_EventBridgeRuleName = EventIntegrationAssociation.AddMember("EventBridgeRuleName", _EventBridgeRuleName)
-
-	EventIntegrationAssociation_ClientAssociationMetadata = EventIntegrationAssociation.AddMember("ClientAssociationMetadata", _ClientAssociationMetadata)
-
-	_EventIntegrationAssociationsList_member = _EventIntegrationAssociationsList.AddMember("member", EventIntegrationAssociation)
-
-	_EventIntegrationsList_member = _EventIntegrationsList.AddMember("member", EventIntegration)
-
-	_FieldsList_member = _FieldsList.AddMember("member", _Fields)
-
-	_FieldsMap_key = _FieldsMap.AddMember("key", _NonBlankString)
-
-	_FieldsMap_value = _FieldsMap.AddMember("value", _FieldsList)
-
-	_FolderList_member = _FolderList.AddMember("member", _NonBlankLongString)
-
-	FileConfiguration_Folders = FileConfiguration.AddMember("Folders", _FolderList)
-
-	FileConfiguration_Filters = FileConfiguration.AddMember("Filters", _FieldsMap)
-
-	_IframePermissionList_member = _IframePermissionList.AddMember("member", _IframePermission)
-
-	IframeConfig_Allow = IframeConfig.AddMember("Allow", _IframePermissionList)
-
-	IframeConfig_Sandbox = IframeConfig.AddMember("Sandbox", _IframePermissionList)
-
-	InternalServiceError_Message = InternalServiceError.AddMember("Message", _Message)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _Message)
-
-	_ObjectConfiguration_key = _ObjectConfiguration.AddMember("key", _NonBlankString)
-
-	_ObjectConfiguration_value = _ObjectConfiguration.AddMember("value", _FieldsMap)
-
-	_PermissionList_member = _PermissionList.AddMember("member", _Permission)
-
-	Publication_Event = Publication.AddMember("Event", _EventName)
-
-	Publication_Schema = Publication.AddMember("Schema", _EventDefinitionSchema)
-
-	Publication_Description = Publication.AddMember("Description", _Description)
-
-	_PublicationList_member = _PublicationList.AddMember("member", Publication)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ResourceQuotaExceededException_Message = ResourceQuotaExceededException.AddMember("Message", _Message)
-
-	Subscription_Event = Subscription.AddMember("Event", _EventName)
-
-	Subscription_Description = Subscription.AddMember("Description", _Description)
-
-	_SubscriptionList_member = _SubscriptionList.AddMember("member", Subscription)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _Message)
-
-	UnsupportedOperationException_Message = UnsupportedOperationException.AddMember("Message", _Message)
-
-	CreateApplicationRequest_Name = CreateApplicationRequest.AddMember("Name", _ApplicationName)
-
-	CreateApplicationRequest_Namespace = CreateApplicationRequest.AddMember("Namespace", _ApplicationNamespace)
-
-	CreateApplicationRequest_Description = CreateApplicationRequest.AddMember("Description", _Description)
-
-	CreateApplicationRequest_ApplicationSourceConfig = CreateApplicationRequest.AddMember("ApplicationSourceConfig", ApplicationSourceConfig)
-
-	CreateApplicationRequest_Subscriptions = CreateApplicationRequest.AddMember("Subscriptions", _SubscriptionList)
-
-	CreateApplicationRequest_Publications = CreateApplicationRequest.AddMember("Publications", _PublicationList)
-
-	CreateApplicationRequest_ClientToken = CreateApplicationRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateApplicationRequest_Tags = CreateApplicationRequest.AddMember("Tags", _TagMap)
-
-	CreateApplicationRequest_Permissions = CreateApplicationRequest.AddMember("Permissions", _PermissionList)
-
-	CreateApplicationRequest_IsService = CreateApplicationRequest.AddMember("IsService", _Boolean)
-
-	CreateApplicationRequest_InitializationTimeout = CreateApplicationRequest.AddMember("InitializationTimeout", _InitializationTimeout)
-
-	CreateApplicationRequest_ApplicationConfig = CreateApplicationRequest.AddMember("ApplicationConfig", ApplicationConfig)
-
-	CreateApplicationRequest_IframeConfig = CreateApplicationRequest.AddMember("IframeConfig", IframeConfig)
-
-	CreateApplicationRequest_ApplicationType = CreateApplicationRequest.AddMember("ApplicationType", ApplicationType)
-
-	CreateApplicationRequest_AuthConfig = CreateApplicationRequest.AddMember("AuthConfig", AuthConfig)
-
-	CreateApplicationResponse_Arn = CreateApplicationResponse.AddMember("Arn", _Arn)
-
-	CreateApplicationResponse_Id = CreateApplicationResponse.AddMember("Id", _UUID)
-
-	CreateDataIntegrationAssociationRequest_DataIntegrationIdentifier = CreateDataIntegrationAssociationRequest.AddMember("DataIntegrationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	CreateDataIntegrationAssociationRequest_ClientId = CreateDataIntegrationAssociationRequest.AddMember("ClientId", _ClientId)
-
-	CreateDataIntegrationAssociationRequest_ObjectConfiguration = CreateDataIntegrationAssociationRequest.AddMember("ObjectConfiguration", _ObjectConfiguration)
-
-	CreateDataIntegrationAssociationRequest_DestinationURI = CreateDataIntegrationAssociationRequest.AddMember("DestinationURI", _DestinationURI)
-
-	CreateDataIntegrationAssociationRequest_ClientAssociationMetadata = CreateDataIntegrationAssociationRequest.AddMember("ClientAssociationMetadata", _ClientAssociationMetadata)
-
-	CreateDataIntegrationAssociationRequest_ClientToken = CreateDataIntegrationAssociationRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateDataIntegrationAssociationRequest_ExecutionConfiguration = CreateDataIntegrationAssociationRequest.AddMember("ExecutionConfiguration", ExecutionConfiguration)
-
-	CreateDataIntegrationAssociationResponse_DataIntegrationAssociationId = CreateDataIntegrationAssociationResponse.AddMember("DataIntegrationAssociationId", _UUID)
-
-	CreateDataIntegrationAssociationResponse_DataIntegrationArn = CreateDataIntegrationAssociationResponse.AddMember("DataIntegrationArn", _Arn)
-
-	CreateDataIntegrationRequest_Name = CreateDataIntegrationRequest.AddMember("Name", _Name)
-
-	CreateDataIntegrationRequest_Description = CreateDataIntegrationRequest.AddMember("Description", _Description)
-
-	CreateDataIntegrationRequest_KmsKey = CreateDataIntegrationRequest.AddMember("KmsKey", _NonBlankString)
-
-	CreateDataIntegrationRequest_SourceURI = CreateDataIntegrationRequest.AddMember("SourceURI", _SourceURI)
-
-	CreateDataIntegrationRequest_ScheduleConfig = CreateDataIntegrationRequest.AddMember("ScheduleConfig", ScheduleConfiguration)
-
-	CreateDataIntegrationRequest_Tags = CreateDataIntegrationRequest.AddMember("Tags", _TagMap)
-
-	CreateDataIntegrationRequest_ClientToken = CreateDataIntegrationRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateDataIntegrationRequest_FileConfiguration = CreateDataIntegrationRequest.AddMember("FileConfiguration", FileConfiguration)
-
-	CreateDataIntegrationRequest_ObjectConfiguration = CreateDataIntegrationRequest.AddMember("ObjectConfiguration", _ObjectConfiguration)
-
-	CreateDataIntegrationResponse_Arn = CreateDataIntegrationResponse.AddMember("Arn", _Arn)
-
-	CreateDataIntegrationResponse_Id = CreateDataIntegrationResponse.AddMember("Id", _UUID)
-
-	CreateDataIntegrationResponse_Name = CreateDataIntegrationResponse.AddMember("Name", _Name)
-
-	CreateDataIntegrationResponse_Description = CreateDataIntegrationResponse.AddMember("Description", _Description)
-
-	CreateDataIntegrationResponse_KmsKey = CreateDataIntegrationResponse.AddMember("KmsKey", _NonBlankString)
-
-	CreateDataIntegrationResponse_SourceURI = CreateDataIntegrationResponse.AddMember("SourceURI", _SourceURI)
-
-	CreateDataIntegrationResponse_ScheduleConfiguration = CreateDataIntegrationResponse.AddMember("ScheduleConfiguration", ScheduleConfiguration)
-
-	CreateDataIntegrationResponse_Tags = CreateDataIntegrationResponse.AddMember("Tags", _TagMap)
-
-	CreateDataIntegrationResponse_ClientToken = CreateDataIntegrationResponse.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateDataIntegrationResponse_FileConfiguration = CreateDataIntegrationResponse.AddMember("FileConfiguration", FileConfiguration)
-
-	CreateDataIntegrationResponse_ObjectConfiguration = CreateDataIntegrationResponse.AddMember("ObjectConfiguration", _ObjectConfiguration)
-
-	CreateEventIntegrationRequest_Name = CreateEventIntegrationRequest.AddMember("Name", _Name)
-
-	CreateEventIntegrationRequest_Description = CreateEventIntegrationRequest.AddMember("Description", _Description)
-
-	CreateEventIntegrationRequest_EventFilter = CreateEventIntegrationRequest.AddMember("EventFilter", EventFilter)
-
-	CreateEventIntegrationRequest_EventBridgeBus = CreateEventIntegrationRequest.AddMember("EventBridgeBus", _EventBridgeBus)
-
-	CreateEventIntegrationRequest_ClientToken = CreateEventIntegrationRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateEventIntegrationRequest_Tags = CreateEventIntegrationRequest.AddMember("Tags", _TagMap)
-
-	CreateEventIntegrationResponse_EventIntegrationArn = CreateEventIntegrationResponse.AddMember("EventIntegrationArn", _Arn)
-
-	DeleteApplicationRequest_Arn = DeleteApplicationRequest.AddMember("Arn", _ArnOrUUID, &smithytraits.HTTPLabel{})
-
-	DeleteApplicationRequest_Force = DeleteApplicationRequest.AddMember("Force", _Boolean, &smithytraits.HTTPQuery{Name: "force"})
-
-	DeleteDataIntegrationRequest_DataIntegrationIdentifier = DeleteDataIntegrationRequest.AddMember("DataIntegrationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	DeleteEventIntegrationRequest_Name = DeleteEventIntegrationRequest.AddMember("Name", _Name, &smithytraits.HTTPLabel{})
-
-	GetApplicationRequest_Arn = GetApplicationRequest.AddMember("Arn", _ArnOrUUID, &smithytraits.HTTPLabel{})
-
-	GetApplicationResponse_Arn = GetApplicationResponse.AddMember("Arn", _Arn)
-
-	GetApplicationResponse_Id = GetApplicationResponse.AddMember("Id", _UUID)
-
-	GetApplicationResponse_Name = GetApplicationResponse.AddMember("Name", _ApplicationName)
-
-	GetApplicationResponse_Namespace = GetApplicationResponse.AddMember("Namespace", _ApplicationNamespace)
-
-	GetApplicationResponse_Description = GetApplicationResponse.AddMember("Description", _Description)
-
-	GetApplicationResponse_ApplicationSourceConfig = GetApplicationResponse.AddMember("ApplicationSourceConfig", ApplicationSourceConfig)
-
-	GetApplicationResponse_Subscriptions = GetApplicationResponse.AddMember("Subscriptions", _SubscriptionList)
-
-	GetApplicationResponse_Publications = GetApplicationResponse.AddMember("Publications", _PublicationList)
-
-	GetApplicationResponse_CreatedTime = GetApplicationResponse.AddMember("CreatedTime", _Timestamp)
-
-	GetApplicationResponse_LastModifiedTime = GetApplicationResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	GetApplicationResponse_Tags = GetApplicationResponse.AddMember("Tags", _TagMap)
-
-	GetApplicationResponse_Permissions = GetApplicationResponse.AddMember("Permissions", _PermissionList)
-
-	GetApplicationResponse_IsService = GetApplicationResponse.AddMember("IsService", _Boolean)
-
-	GetApplicationResponse_InitializationTimeout = GetApplicationResponse.AddMember("InitializationTimeout", _InitializationTimeout)
-
-	GetApplicationResponse_ApplicationConfig = GetApplicationResponse.AddMember("ApplicationConfig", ApplicationConfig)
-
-	GetApplicationResponse_IframeConfig = GetApplicationResponse.AddMember("IframeConfig", IframeConfig)
-
-	GetApplicationResponse_ApplicationType = GetApplicationResponse.AddMember("ApplicationType", ApplicationType)
-
-	GetApplicationResponse_AuthConfig = GetApplicationResponse.AddMember("AuthConfig", AuthConfig)
-
-	GetDataIntegrationRequest_Identifier = GetDataIntegrationRequest.AddMember("Identifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetDataIntegrationResponse_Arn = GetDataIntegrationResponse.AddMember("Arn", _Arn)
-
-	GetDataIntegrationResponse_Id = GetDataIntegrationResponse.AddMember("Id", _UUID)
-
-	GetDataIntegrationResponse_Name = GetDataIntegrationResponse.AddMember("Name", _Name)
-
-	GetDataIntegrationResponse_Description = GetDataIntegrationResponse.AddMember("Description", _Description)
-
-	GetDataIntegrationResponse_KmsKey = GetDataIntegrationResponse.AddMember("KmsKey", _NonBlankString)
-
-	GetDataIntegrationResponse_SourceURI = GetDataIntegrationResponse.AddMember("SourceURI", _SourceURI)
-
-	GetDataIntegrationResponse_ScheduleConfiguration = GetDataIntegrationResponse.AddMember("ScheduleConfiguration", ScheduleConfiguration)
-
-	GetDataIntegrationResponse_Tags = GetDataIntegrationResponse.AddMember("Tags", _TagMap)
-
-	GetDataIntegrationResponse_FileConfiguration = GetDataIntegrationResponse.AddMember("FileConfiguration", FileConfiguration)
-
-	GetDataIntegrationResponse_ObjectConfiguration = GetDataIntegrationResponse.AddMember("ObjectConfiguration", _ObjectConfiguration)
-
-	GetEventIntegrationRequest_Name = GetEventIntegrationRequest.AddMember("Name", _Name, &smithytraits.HTTPLabel{})
-
-	GetEventIntegrationResponse_Name = GetEventIntegrationResponse.AddMember("Name", _Name)
-
-	GetEventIntegrationResponse_Description = GetEventIntegrationResponse.AddMember("Description", _Description)
-
-	GetEventIntegrationResponse_EventIntegrationArn = GetEventIntegrationResponse.AddMember("EventIntegrationArn", _Arn)
-
-	GetEventIntegrationResponse_EventBridgeBus = GetEventIntegrationResponse.AddMember("EventBridgeBus", _EventBridgeBus)
-
-	GetEventIntegrationResponse_EventFilter = GetEventIntegrationResponse.AddMember("EventFilter", EventFilter)
-
-	GetEventIntegrationResponse_Tags = GetEventIntegrationResponse.AddMember("Tags", _TagMap)
-
-	ListApplicationAssociationsRequest_ApplicationId = ListApplicationAssociationsRequest.AddMember("ApplicationId", _ArnOrUUID, &smithytraits.HTTPLabel{})
-
-	ListApplicationAssociationsRequest_NextToken = ListApplicationAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationAssociationsRequest_MaxResults = ListApplicationAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListApplicationAssociationsResponse_ApplicationAssociations = ListApplicationAssociationsResponse.AddMember("ApplicationAssociations", _ApplicationAssociationsList)
-
-	ListApplicationAssociationsResponse_NextToken = ListApplicationAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListApplicationsRequest_NextToken = ListApplicationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationsRequest_MaxResults = ListApplicationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListApplicationsRequest_ApplicationType = ListApplicationsRequest.AddMember("ApplicationType", ApplicationType, &smithytraits.HTTPQuery{Name: "applicationType"})
-
-	ListApplicationsResponse_Applications = ListApplicationsResponse.AddMember("Applications", _ApplicationsList)
-
-	ListApplicationsResponse_NextToken = ListApplicationsResponse.AddMember("NextToken", _NextToken)
-
-	ListDataIntegrationAssociationsRequest_DataIntegrationIdentifier = ListDataIntegrationAssociationsRequest.AddMember("DataIntegrationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	ListDataIntegrationAssociationsRequest_NextToken = ListDataIntegrationAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDataIntegrationAssociationsRequest_MaxResults = ListDataIntegrationAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDataIntegrationAssociationsResponse_DataIntegrationAssociations = ListDataIntegrationAssociationsResponse.AddMember("DataIntegrationAssociations", _DataIntegrationAssociationsList)
-
-	ListDataIntegrationAssociationsResponse_NextToken = ListDataIntegrationAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListDataIntegrationsRequest_NextToken = ListDataIntegrationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDataIntegrationsRequest_MaxResults = ListDataIntegrationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDataIntegrationsResponse_DataIntegrations = ListDataIntegrationsResponse.AddMember("DataIntegrations", _DataIntegrationsList)
-
-	ListDataIntegrationsResponse_NextToken = ListDataIntegrationsResponse.AddMember("NextToken", _NextToken)
-
-	ListEventIntegrationAssociationsRequest_EventIntegrationName = ListEventIntegrationAssociationsRequest.AddMember("EventIntegrationName", _Name, &smithytraits.HTTPLabel{})
-
-	ListEventIntegrationAssociationsRequest_NextToken = ListEventIntegrationAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListEventIntegrationAssociationsRequest_MaxResults = ListEventIntegrationAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListEventIntegrationAssociationsResponse_EventIntegrationAssociations = ListEventIntegrationAssociationsResponse.AddMember("EventIntegrationAssociations", _EventIntegrationAssociationsList)
-
-	ListEventIntegrationAssociationsResponse_NextToken = ListEventIntegrationAssociationsResponse.AddMember("NextToken", _NextToken)
-
-	ListEventIntegrationsRequest_NextToken = ListEventIntegrationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListEventIntegrationsRequest_MaxResults = ListEventIntegrationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListEventIntegrationsResponse_EventIntegrations = ListEventIntegrationsResponse.AddMember("EventIntegrations", _EventIntegrationsList)
-
-	ListEventIntegrationsResponse_NextToken = ListEventIntegrationsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateApplicationRequest_Arn = UpdateApplicationRequest.AddMember("Arn", _ArnOrUUID, &smithytraits.HTTPLabel{})
-
-	UpdateApplicationRequest_Name = UpdateApplicationRequest.AddMember("Name", _ApplicationName)
-
-	UpdateApplicationRequest_Description = UpdateApplicationRequest.AddMember("Description", _Description)
-
-	UpdateApplicationRequest_ApplicationSourceConfig = UpdateApplicationRequest.AddMember("ApplicationSourceConfig", ApplicationSourceConfig)
-
-	UpdateApplicationRequest_Subscriptions = UpdateApplicationRequest.AddMember("Subscriptions", _SubscriptionList)
-
-	UpdateApplicationRequest_Publications = UpdateApplicationRequest.AddMember("Publications", _PublicationList)
-
-	UpdateApplicationRequest_Permissions = UpdateApplicationRequest.AddMember("Permissions", _PermissionList)
-
-	UpdateApplicationRequest_IsService = UpdateApplicationRequest.AddMember("IsService", _Boolean)
-
-	UpdateApplicationRequest_InitializationTimeout = UpdateApplicationRequest.AddMember("InitializationTimeout", _InitializationTimeout)
-
-	UpdateApplicationRequest_ApplicationConfig = UpdateApplicationRequest.AddMember("ApplicationConfig", ApplicationConfig)
-
-	UpdateApplicationRequest_IframeConfig = UpdateApplicationRequest.AddMember("IframeConfig", IframeConfig)
-
-	UpdateApplicationRequest_ApplicationType = UpdateApplicationRequest.AddMember("ApplicationType", ApplicationType)
-
-	UpdateApplicationRequest_AuthConfig = UpdateApplicationRequest.AddMember("AuthConfig", AuthConfig)
-
-	UpdateDataIntegrationAssociationRequest_DataIntegrationIdentifier = UpdateDataIntegrationAssociationRequest.AddMember("DataIntegrationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateDataIntegrationAssociationRequest_DataIntegrationAssociationIdentifier = UpdateDataIntegrationAssociationRequest.AddMember("DataIntegrationAssociationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateDataIntegrationAssociationRequest_ExecutionConfiguration = UpdateDataIntegrationAssociationRequest.AddMember("ExecutionConfiguration", ExecutionConfiguration)
-
-	UpdateDataIntegrationRequest_Identifier = UpdateDataIntegrationRequest.AddMember("Identifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateDataIntegrationRequest_Name = UpdateDataIntegrationRequest.AddMember("Name", _Name)
-
-	UpdateDataIntegrationRequest_Description = UpdateDataIntegrationRequest.AddMember("Description", _Description)
-
-	UpdateEventIntegrationRequest_Name = UpdateEventIntegrationRequest.AddMember("Name", _Name, &smithytraits.HTTPLabel{})
-
-	UpdateEventIntegrationRequest_Description = UpdateEventIntegrationRequest.AddMember("Description", _Description)
-
+const ns = "com.amazonaws.appintegrations"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3gdN,
+	eNT9a,
+	e5arv,
+	ersdz,
+	eE6nC,
+	eX1J7,
+	erFGy,
+	e6YBE,
+	evUOe,
+	elB0B,
+	eHlfx,
+	evyQH,
+	el4Nn,
+	eYXtJ,
+	eBStE,
+	eITm9,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	emJVB,
+	eCsmW,
+	eKz4K,
+	e5yXF,
+	em0Q0,
+	erhKV, exSnA,
+	eOg0P, emNrE,
+	eeFCf, ebAmz,
+	ewaUr, er1Nz, eovwA, et97l,
+	eJ7Ty, e6PL3,
+	evCPf,
+	eQgHs,
+	eeVED, eBhwG,
+	ePi5t, ehiTr,
+	ennph, eAUst, egu6s, ei0AN, eqYLN, euQTj, ewMrD, e9sZL, ea9RM, et49t,
+	ebG3p,
+	edLJb, emrgC, ee9F7, eHyyG, eItIf,
+	ec9eP,
+	eWPmL,
+	eGyU0, eEcuA, ehYmp, edUoe,
+	eoJTG, e2wuY, eHIk5,
+	eQ92R,
+	eBTnj, elVls, ef1Zs,
+	eMLTc,
+	erXRE, eNc7w,
+	eeqEv, eD2gY,
+	e8aem, exKoi, ebsbG,
+	eNH9I, e2gye,
+	emKyv, eO4JZ, eN4xG, eJmbE, eatkw, eAx19, ecoGE,
+	eDL0p, eGMpn,
+	eBhh3, er110, eRyCM, e2cIR,
+	eaKgY,
+	eO93W,
+	eIz1S, e0XQD,
+	e0075,
+	eZAUT,
+	eZYNl,
+	evYJd, eTuWJ,
+	eYmf2, eMd7Y, ezP3p, e5dTC, epYzC, eQMjj, e8WV9,
+	ekPrq, eLXVU, egS10, ePr6z, ebyTw, eEz0E, e4Xlc,
+	e2jpe, eqzxq,
+	eEomn, ecI6W,
+	e4AmB,
+	eGEf7, ekiZB, eDInF, eukUB,
+	ewbR3, eLyDf, enL17,
+	e8877, eMcSI, eKJBG, eArZT,
+	eOpGH, eodJx, e8nYr,
+	eEP9p,
+	exMWt, eDZZe,
+	eCTGq, eLfS5, eT2fK,
+	erFwW, exWHi, eDMgM,
+	efZWc, eQMTr,
+	eeXvk,
+	egsCd,
+	eNwdF, eEqpe, e4PwW,
+	eXNcQ,
+	eoqXB, eHWeE,
+	eZgyT,
+	eZjCX, eQ7j7,
+	eZR0K, eiqIo,
+	eM3s3, eOOdO, eK09P,
+	eXYwW,
+	eJJJN,
+	eLDAO,
+	eEW8R,
+	es69L,
+	egn5x,
+	eMdj3,
+	etWA3, eXE52, e1dI7,
+	eraxs, eyOMM, en5rX,
+	eVynm,
+	el3OU, eBrEZ,
+	eYVdw, eKTCU, e0igD, eQp7V,
+	e5JEx, eRqgR,
+	eBeaJ,
+	evunP, eYgrR,
+	edjV2, e4Bxs,
+	eESE6, e1rBR, eQFoB, eL2XI,
+	eaOad,
+	e2BfH,
+	eBSvj, ePZCR, eilBs,
+	egwLe, eNGcs,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, emGb8,
+	enIVj,
+	e1xfn, eeG7V,
+	emidu,
+	eInXU,
+	extqj, ekDP8, e6i2q, eRyc0, eNKoF, e2MQN, eWiud, eeMtr, eE8FS, e1LIi, eljWs, eGFRn, eWsYb, em1eb, ezuHT, eVCgO,
+	eRjpK, enX9g, e01uB,
+	edk5M, ewrz1, e6bPo, epDz7, eA1KO, eutQ8, ez62l, eWBkc,
+	eUtZM, eCWRq, eB9Gz,
+	eP1ET, e8kZ9, elJlm, e8jc7, e1RXl, e5pBp, eEkaE, eUGE9, e3uPs, eZYwi,
+	ekmIz, eT2DY, eRFjb, ejwol, e29eE, eBT2v, eSTPv, eu0AX, eVp8p, egtmR, eWC5D, eW1Qf,
+	ekRcV, eSEq2, eUx13, eAxOT, epBgV, ev1cI, e7qiZ,
+	epDp3, eFfyZ,
+	eU60K, eDKL4, ebJW6,
+	ehn6N,
+	eZqfJ, edvbr,
+	ezWql,
+	eieZH, ewBnR,
+	emLrG,
+	eOhYn, e2KzY,
+	ezCWs, egx0T, eWuKJ, eWAtd, eed1T, eQemU, ekJZw, eN2qf, eUNMD, e6daQ, e5UbY, eZdQF, eOeck, eq7eK, eX1I0, evHbF, eteSW, ezDNU, enyJg, eltBo,
+	eIW51, enNGz,
+	e2920, eDI7o, eysUZ, ewxZK, eGR8C, euWMc, egmZK, el84v, eyxw6, elLH0, eDfAs,
+	eirm9, eWCR2,
+	eg9Ty, ew7Nl, eaxMT, eTb2o, efuTF, eVF0m, ed878,
+	eksO6, ekbfZ, e9ObN, eqdH8,
+	e3led, e77SK, eesWh,
+	elCNQ, eCqVT, eeCXC, ea04Z,
+	em9f6, ee49I, eW9TT,
+	esxkd, eSWZA, erpaZ, eGGl4,
+	e8Fvb, euwFh, eudIU,
+	egryw, efBVi, edORQ,
+	ehxt4, exy9A, eGP14,
+	eiOQa, eZvxa, eDjQH, ep6np,
+	ejvFm, eZivn, ewncL,
+	emsVv, ehrFe, euwkF,
+	eHhS8, egerr, eHR0r,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eS3Ed, ewQeP, ewCKc, eUtzg, eewfV, e6fjR, eJU0i, eZpfq, etcIW, eQpF8, eHgvW, exmhU, eFkwi, eP9cd,
+	e2lom,
+	eiN2Y, evzOX, ehEkv, eA9lC,
+	eziBg,
+	eyJlE, esNpW, eQ3Y0, eSe6F,
+	eA3y9,
+	eQZyn, eUabT, ezmgx,
+	eBGA8 smithy.SchemaExtensions
+
+var i3gdN = n("CreateApplication")
+var iNT9a = n("CreateDataIntegration")
+var i5arv = n("CreateDataIntegrationAssociation")
+var irsdz = n("CreateEventIntegration")
+var iE6nC = n("DeleteApplication")
+var iX1J7 = n("DeleteDataIntegration")
+var irFGy = n("DeleteEventIntegration")
+var i6YBE = n("GetApplication")
+var ivUOe = n("GetDataIntegration")
+var ilB0B = n("GetEventIntegration")
+var iHlfx = n("ListApplicationAssociations")
+var ivyQH = n("ListApplications")
+var il4Nn = n("ListDataIntegrationAssociations")
+var iYXtJ = n("ListDataIntegrations")
+var iBStE = n("ListEventIntegrationAssociations")
+var iITm9 = n("ListEventIntegrations")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iCsmW = n("UpdateDataIntegration")
+var iKz4K = n("UpdateDataIntegrationAssociation")
+var i5yXF = n("UpdateEventIntegration")
+var im0Q0 = n("AmazonAppIntegrationService")
+var irhKV = n("AccessDeniedException")
+var iOg0P = n("ApplicationApprovedOrigins")
+var ieFCf = n("ApplicationAssociationsList")
+var iwaUr = n("ApplicationAssociationSummary")
+var iJ7Ty = n("ApplicationConfig")
+var ivCPf = n("ApplicationName")
+var iQgHs = n("ApplicationNamespace")
+var ieVED = n("ApplicationsList")
+var iPi5t = n("ApplicationSourceConfig")
+var innph = n("ApplicationSummary")
+var ibG3p = n("ApplicationTrustedSource")
+var idLJb = n("ApplicationType")
+var ic9eP = n("Arn")
+var iWPmL = n("ArnOrUUID")
+var iGyU0 = n("AuthConfig")
+var ioJTG = n("AuthType")
+var iQ92R = n("Boolean")
+var iBTnj = n("ClientAssociationMetadata")
+var iMLTc = n("ClientId")
+var irXRE = n("ConflictException")
+var ieqEv = n("ContactHandling")
+var i8aem = n("ContactHandlingScope")
+var iNH9I = n("DataIntegrationAssociationsList")
+var imKyv = n("DataIntegrationAssociationSummary")
+var iDL0p = n("DataIntegrationsList")
+var iBhh3 = n("DataIntegrationSummary")
+var iaKgY = n("Description")
+var iO93W = n("DestinationURI")
+var iIz1S = n("DuplicateResourceException")
+var i0075 = n("EventBridgeBus")
+var iZAUT = n("EventBridgeRuleName")
+var iZYNl = n("EventDefinitionSchema")
+var ivYJd = n("EventFilter")
+var iYmf2 = n("EventIntegration")
+var ikPrq = n("EventIntegrationAssociation")
+var i2jpe = n("EventIntegrationAssociationsList")
+var iEomn = n("EventIntegrationsList")
+var i4AmB = n("EventName")
+var iGEf7 = n("ExecutionConfiguration")
+var iwbR3 = n("ExecutionMode")
+var i8877 = n("ExecutionStatus")
+var iOpGH = n("ExternalUrlConfig")
+var iEP9p = n("Fields")
+var ixMWt = n("FieldsList")
+var iCTGq = n("FieldsMap")
+var irFwW = n("FileConfiguration")
+var ifZWc = n("FolderList")
+var ieXvk = n("IdempotencyToken")
+var igsCd = n("Identifier")
+var iNwdF = n("IframeConfig")
+var iXNcQ = n("IframePermission")
+var ioqXB = n("IframePermissionList")
+var iZgyT = n("InitializationTimeout")
+var iZjCX = n("InternalServiceError")
+var iZR0K = n("InvalidRequestException")
+var iM3s3 = n("LastExecutionStatus")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var is69L = n("NonBlankLongString")
+var ign5x = n("NonBlankString")
+var iMdj3 = n("Object")
+var itWA3 = n("ObjectConfiguration")
+var iraxs = n("OnDemandConfiguration")
+var iVynm = n("Permission")
+var il3OU = n("PermissionList")
+var iYVdw = n("Publication")
+var i5JEx = n("PublicationList")
+var iBeaJ = n("RegionName")
+var ivunP = n("ResourceNotFoundException")
+var idjV2 = n("ResourceQuotaExceededException")
+var iESE6 = n("ScheduleConfiguration")
+var iaOad = n("Source")
+var i2BfH = n("SourceURI")
+var iBSvj = n("Subscription")
+var igwLe = n("SubscriptionList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var i1xfn = n("UnsupportedOperationException")
+var imidu = n("URL")
+var iInXU = n("UUID")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var idk5M = n("CreateDataIntegrationAssociationRequest")
+var iUtZM = n("CreateDataIntegrationAssociationResponse")
+var iP1ET = n("CreateDataIntegrationRequest")
+var ikmIz = n("CreateDataIntegrationResponse")
+var ikRcV = n("CreateEventIntegrationRequest")
+var ipDp3 = n("CreateEventIntegrationResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iZqfJ = n("DeleteDataIntegrationRequest")
+var izWql = n("DeleteDataIntegrationResponse")
+var iieZH = n("DeleteEventIntegrationRequest")
+var imLrG = n("DeleteEventIntegrationResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var iIW51 = n("GetDataIntegrationRequest")
+var i2920 = n("GetDataIntegrationResponse")
+var iirm9 = n("GetEventIntegrationRequest")
+var ig9Ty = n("GetEventIntegrationResponse")
+var iksO6 = n("ListApplicationAssociationsRequest")
+var i3led = n("ListApplicationAssociationsResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var isxkd = n("ListDataIntegrationAssociationsRequest")
+var i8Fvb = n("ListDataIntegrationAssociationsResponse")
+var igryw = n("ListDataIntegrationsRequest")
+var ihxt4 = n("ListDataIntegrationsResponse")
+var iiOQa = n("ListEventIntegrationAssociationsRequest")
+var ijvFm = n("ListEventIntegrationAssociationsResponse")
+var imsVv = n("ListEventIntegrationsRequest")
+var iHhS8 = n("ListEventIntegrationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var iiN2Y = n("UpdateDataIntegrationAssociationRequest")
+var iziBg = n("UpdateDataIntegrationAssociationResponse")
+var iyJlE = n("UpdateDataIntegrationRequest")
+var iA3y9 = n("UpdateDataIntegrationResponse")
+var iQZyn = n("UpdateEventIntegrationRequest")
+var iBGA8 = n("UpdateEventIntegrationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/dataIntegrations",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/eventIntegrations",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/dataIntegrations/{DataIntegrationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/eventIntegrations/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dataIntegrations/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/eventIntegrations/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dataIntegrations",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/eventIntegrations/{EventIntegrationName}/associations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/eventIntegrations",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/dataIntegrations/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/dataIntegrations/{DataIntegrationIdentifier}/associations/{DataIntegrationAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/eventIntegrations/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "force"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "applicationType"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mOg0P = l(&smNrE)
+var meFCf = l(&sbAmz)
+var mwaUr = l(&sr1Nz, &sovwA, &st97l)
+var mJ7Ty = l(&s6PL3)
+var meVED = l(&sBhwG)
+var mPi5t = l(&shiTr)
+var mnnph = lh(&hnnph, &sAUst, &sgu6s, &si0AN, &sqYLN, &suQTj, &swMrD, &s9sZL, &sa9RM, &st49t)
+var mdLJb = l(&smrgC, &se9F7, &sHyyG, &sItIf)
+var mGyU0 = l(&sEcuA, &shYmp, &sdUoe)
+var moJTG = l(&s2wuY, &sHIk5)
+var mBTnj = l(&slVls, &sf1Zs)
+var mrXRE = l(&sNc7w)
+var meqEv = l(&sD2gY)
+var m8aem = l(&sxKoi, &sbsbG)
+var mNH9I = l(&s2gye)
+var mmKyv = l(&sO4JZ, &sN4xG, &sJmbE, &satkw, &sAx19, &scoGE)
+var mDL0p = l(&sGMpn)
+var mBhh3 = l(&sr110, &sRyCM, &s2cIR)
+var mIz1S = l(&s0XQD)
+var mvYJd = l(&sTuWJ)
+var mYmf2 = l(&sMd7Y, &szP3p, &s5dTC, &spYzC, &sQMjj, &s8WV9)
+var mkPrq = l(&sLXVU, &sgS10, &sPr6z, &sbyTw, &sEz0E, &s4Xlc)
+var m2jpe = l(&sqzxq)
+var mEomn = l(&scI6W)
+var mGEf7 = l(&skiZB, &sDInF, &sukUB)
+var mwbR3 = l(&sLyDf, &snL17)
+var m8877 = l(&sMcSI, &sKJBG, &sArZT)
+var mOpGH = l(&sodJx, &s8nYr)
+var mxMWt = l(&sDZZe)
+var mCTGq = l(&sLfS5, &sT2fK)
+var mrFwW = l(&sxWHi, &sDMgM)
+var mfZWc = l(&sQMTr)
+var mNwdF = l(&sEqpe, &s4PwW)
+var moqXB = l(&sHWeE)
+var mZjCX = l(&sQ7j7)
+var mZR0K = l(&siqIo)
+var mM3s3 = l(&sOOdO, &sK09P)
+var mtWA3 = l(&sXE52, &s1dI7)
+var mraxs = l(&syOMM, &sn5rX)
+var ml3OU = l(&sBrEZ)
+var mYVdw = l(&sKTCU, &s0igD, &sQp7V)
+var m5JEx = l(&sRqgR)
+var mvunP = l(&sYgrR)
+var mdjV2 = l(&s4Bxs)
+var mESE6 = l(&s1rBR, &sQFoB, &sL2XI)
+var mBSvj = l(&sPZCR, &silBs)
+var mgwLe = l(&sNGcs)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8)
+var m1xfn = l(&seG7V)
+var mxtqj = lh(&hxtqj, &skDP8, &s6i2q, &sRyc0, &sNKoF, &s2MQN, &sWiud, &seMtr, &sE8FS, &s1LIi, &sljWs, &sGFRn, &sWsYb, &sm1eb, &szuHT, &sVCgO)
+var mRjpK = l(&snX9g, &s01uB)
+var mdk5M = l(&swrz1, &s6bPo, &spDz7, &sA1KO, &sutQ8, &sz62l, &sWBkc)
+var mUtZM = l(&sCWRq, &sB9Gz)
+var mP1ET = lh(&hP1ET, &s8kZ9, &slJlm, &s8jc7, &s1RXl, &s5pBp, &sEkaE, &sUGE9, &s3uPs, &sZYwi)
+var mkmIz = lh(&hkmIz, &sT2DY, &sRFjb, &sjwol, &s29eE, &sBT2v, &sSTPv, &su0AX, &sVp8p, &sgtmR, &sWC5D, &sW1Qf)
+var mkRcV = l(&sSEq2, &sUx13, &sAxOT, &spBgV, &sv1cI, &s7qiZ)
+var mpDp3 = l(&sFfyZ)
+var mU60K = l(&sDKL4, &sbJW6)
+var mZqfJ = l(&sdvbr)
+var mieZH = l(&swBnR)
+var mOhYn = l(&s2KzY)
+var mzCWs = lh(&hzCWs, &sgx0T, &sWuKJ, &sWAtd, &sed1T, &sQemU, &skJZw, &sN2qf, &sUNMD, &s6daQ, &s5UbY, &sZdQF, &sOeck, &sq7eK, &sX1I0, &svHbF, &steSW, &szDNU, &snyJg, &sltBo)
+var mIW51 = l(&snNGz)
+var m2920 = lh(&h2920, &sDI7o, &sysUZ, &swxZK, &sGR8C, &suWMc, &sgmZK, &sl84v, &syxw6, &slLH0, &sDfAs)
+var mirm9 = l(&sWCR2)
+var mg9Ty = l(&sw7Nl, &saxMT, &sTb2o, &sfuTF, &sVF0m, &sd878)
+var mksO6 = l(&skbfZ, &s9ObN, &sqdH8)
+var m3led = l(&s77SK, &sesWh)
+var mlCNQ = l(&sCqVT, &seCXC, &sa04Z)
+var mm9f6 = l(&se49I, &sW9TT)
+var msxkd = l(&sSWZA, &srpaZ, &sGGl4)
+var m8Fvb = l(&suwFh, &sudIU)
+var mgryw = l(&sfBVi, &sdORQ)
+var mhxt4 = l(&sxy9A, &sGP14)
+var miOQa = l(&sZvxa, &sDjQH, &sp6np)
+var mjvFm = l(&sZivn, &swncL)
+var mmsVv = l(&shrFe, &suwkF)
+var mHhS8 = l(&sgerr, &sHR0r)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mS3Ed = lh(&hS3Ed, &swQeP, &swCKc, &sUtzg, &sewfV, &s6fjR, &sJU0i, &sZpfq, &stcIW, &sQpF8, &sHgvW, &sxmhU, &sFkwi, &sP9cd)
+var miN2Y = l(&svzOX, &shEkv, &sA9lC)
+var myJlE = l(&ssNpW, &sQ3Y0, &sSe6F)
+var mQZyn = l(&sUabT, &szmgx)
+
+var hnnph = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 3, 0, 7, 0, 0, 0, 4, 0, 6, 0, 0, 2, 9, 0, 0, 0, 0, 0, 1, 5, 0,
+	0, 0, 0, 0, 0, 0, 8, 0,
+}}
+var hxtqj = smithy.MemberHash{Seed: 83, Slots: []uint16{
+	0, 0, 0, 0, 0, 12, 0, 5, 4, 0, 14, 11, 6, 13, 0, 8, 10, 0, 0, 0, 7, 0, 2, 0,
+	9, 0, 3, 0, 1, 0, 15, 0,
+}}
+var hP1ET = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	9, 0, 3, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0,
+	0, 0, 4, 0, 0, 0, 0, 2,
+}}
+var hkmIz = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	11, 0, 5, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 0, 9, 0, 0, 10, 0,
+	0, 0, 6, 7, 0, 0, 0, 4,
+}}
+var hzCWs = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 2, 0, 8, 0, 16, 0, 0, 6, 19, 0, 0, 0, 0, 7, 0, 0, 0, 11, 0, 13, 0,
+	0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 17, 0, 3, 9, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
+	12, 1, 0, 18, 0, 0, 0, 0, 0, 0, 0, 15, 10, 0, 0, 5,
+}}
+var h2920 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	10, 0, 5, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 1, 0, 0, 0, 0, 9, 0,
+	0, 0, 6, 7, 0, 0, 0, 4,
+}}
+var hS3Ed = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 11, 0, 2, 6, 0, 10, 0, 0, 4, 13, 0, 0, 0, 0, 5, 1, 0, 12, 0, 0, 7, 0,
+	0, 0, 0, 9, 8, 0, 0, 3,
+}}
+
+var s3gdN = s(&i3gdN, nil, &t1, kO, &e3gdN)
+var sNT9a = s(&iNT9a, nil, &t2, kO, &eNT9a)
+var s5arv = s(&i5arv, nil, &t3, kO, &e5arv)
+var srsdz = s(&irsdz, nil, &t4, kO, &ersdz)
+var sE6nC = s(&iE6nC, nil, &t5, kO, &eE6nC)
+var sX1J7 = s(&iX1J7, nil, &t6, kO, &eX1J7)
+var srFGy = s(&irFGy, nil, &t7, kO, &erFGy)
+var s6YBE = s(&i6YBE, nil, &t8, kO, &e6YBE)
+var svUOe = s(&ivUOe, nil, &t9, kO, &evUOe)
+var slB0B = s(&ilB0B, nil, &t10, kO, &elB0B)
+var sHlfx = s(&iHlfx, nil, &t11, kO, &eHlfx)
+var svyQH = s(&ivyQH, nil, &t12, kO, &evyQH)
+var sl4Nn = s(&il4Nn, nil, &t13, kO, &el4Nn)
+var sYXtJ = s(&iYXtJ, nil, &t14, kO, &eYXtJ)
+var sBStE = s(&iBStE, nil, &t15, kO, &eBStE)
+var sITm9 = s(&iITm9, nil, &t16, kO, &eITm9)
+var sM9Sf = s(&iM9Sf, nil, &t17, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var smJVB = s(&imJVB, nil, &t20, kO, &emJVB)
+var sCsmW = s(&iCsmW, nil, &t21, kO, &eCsmW)
+var sKz4K = s(&iKz4K, nil, &t22, kO, &eKz4K)
+var s5yXF = s(&i5yXF, nil, &t23, kO, &e5yXF)
+var sm0Q0 = s(&im0Q0, nil, nil, kV, &em0Q0)
+var srhKV = s(&irhKV, &mrhKV, &t24, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sOg0P = s(&iOg0P, &mOg0P, nil, kL, &eOg0P)
+var smNrE = f("member", &ibG3p, nil, nil, ks, &emNrE)
+var seFCf = s(&ieFCf, &meFCf, nil, kL, &eeFCf)
+var sbAmz = f("member", &iwaUr, &mwaUr, nil, kT, &ebAmz)
+var swaUr = s(&iwaUr, &mwaUr, nil, kT, &ewaUr)
+var sr1Nz = f("ApplicationAssociationArn", &ic9eP, nil, nil, ks, &er1Nz)
+var sovwA = f("ApplicationArn", &ic9eP, nil, nil, ks, &eovwA)
+var st97l = f("ClientId", &iMLTc, nil, nil, ks, &et97l)
+var sJ7Ty = s(&iJ7Ty, &mJ7Ty, nil, kT, &eJ7Ty)
+var s6PL3 = f("ContactHandling", &ieqEv, &meqEv, nil, kT, &e6PL3)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var sQgHs = s(&iQgHs, nil, nil, ks, &eQgHs)
+var seVED = s(&ieVED, &meVED, nil, kL, &eeVED)
+var sBhwG = f("member", &innph, &mnnph, nil, kT, &eBhwG)
+var sPi5t = s(&iPi5t, &mPi5t, nil, kT, &ePi5t)
+var shiTr = f("ExternalUrlConfig", &iOpGH, &mOpGH, nil, kT, &ehiTr)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var sAUst = f("Arn", &ic9eP, nil, nil, ks, &eAUst)
+var sgu6s = f("Id", &iInXU, nil, nil, ks, &egu6s)
+var si0AN = f("Name", &ivCPf, nil, nil, ks, &ei0AN)
+var sqYLN = f("Namespace", &iQgHs, nil, nil, ks, &eqYLN)
+var suQTj = f("CreatedTime", &inIVj, nil, nil, kt, &euQTj)
+var swMrD = f("LastModifiedTime", &inIVj, nil, nil, kt, &ewMrD)
+var s9sZL = f("LastModifiedRegion", &iBeaJ, nil, nil, ks, &e9sZL)
+var sa9RM = f("IsService", &iQ92R, nil, nil, kz, &ea9RM)
+var st49t = f("ApplicationType", &idLJb, &mdLJb, nil, ke, &et49t)
+var sbG3p = s(&ibG3p, nil, nil, ks, &ebG3p)
+var sdLJb = s(&idLJb, &mdLJb, nil, ke, &edLJb)
+var smrgC = f("STANDARD", &pUnit, nil, nil, kT, &emrgC)
+var se9F7 = f("SERVICE", &pUnit, nil, nil, kT, &ee9F7)
+var sHyyG = f("MCP_SERVER", &pUnit, nil, nil, kT, &eHyyG)
+var sItIf = f("A2A_SERVER", &pUnit, nil, nil, kT, &eItIf)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sWPmL = s(&iWPmL, nil, nil, ks, &eWPmL)
+var sGyU0 = s(&iGyU0, &mGyU0, nil, kT, &eGyU0)
+var sEcuA = f("AuthType", &ioJTG, &moJTG, nil, ke, &eEcuA)
+var shYmp = f("CredentialProviderIdentifier", &ic9eP, nil, nil, ks, &ehYmp)
+var sdUoe = f("AudienceOverride", &igsCd, nil, nil, ks, &edUoe)
+var soJTG = s(&ioJTG, &moJTG, nil, ke, &eoJTG)
+var s2wuY = f("API_KEY", &pUnit, nil, nil, kT, &e2wuY)
+var sHIk5 = f("CONNECT_JWT", &pUnit, nil, nil, kT, &eHIk5)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sBTnj = s(&iBTnj, &mBTnj, nil, kM, &eBTnj)
+var slVls = f("key", &ign5x, nil, nil, ks, &elVls)
+var sf1Zs = f("value", &ign5x, nil, nil, ks, &ef1Zs)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var srXRE = s(&irXRE, &mrXRE, &t25, kT, &erXRE)
+var sNc7w = f("Message", &iJJJN, nil, nil, ks, &eNc7w)
+var seqEv = s(&ieqEv, &meqEv, nil, kT, &eeqEv)
+var sD2gY = f("Scope", &i8aem, &m8aem, nil, ke, &eD2gY)
+var s8aem = s(&i8aem, &m8aem, nil, ke, &e8aem)
+var sxKoi = f("CROSS_CONTACTS", &pUnit, nil, nil, kT, &exKoi)
+var sbsbG = f("PER_CONTACT", &pUnit, nil, nil, kT, &ebsbG)
+var sNH9I = s(&iNH9I, &mNH9I, nil, kL, &eNH9I)
+var s2gye = f("member", &imKyv, &mmKyv, nil, kT, &e2gye)
+var smKyv = s(&imKyv, &mmKyv, nil, kT, &emKyv)
+var sO4JZ = f("DataIntegrationAssociationArn", &ic9eP, nil, nil, ks, &eO4JZ)
+var sN4xG = f("DataIntegrationArn", &ic9eP, nil, nil, ks, &eN4xG)
+var sJmbE = f("ClientId", &iMLTc, nil, nil, ks, &eJmbE)
+var satkw = f("DestinationURI", &iO93W, nil, nil, ks, &eatkw)
+var sAx19 = f("LastExecutionStatus", &iM3s3, &mM3s3, nil, kT, &eAx19)
+var scoGE = f("ExecutionConfiguration", &iGEf7, &mGEf7, nil, kT, &ecoGE)
+var sDL0p = s(&iDL0p, &mDL0p, nil, kL, &eDL0p)
+var sGMpn = f("member", &iBhh3, &mBhh3, nil, kT, &eGMpn)
+var sBhh3 = s(&iBhh3, &mBhh3, nil, kT, &eBhh3)
+var sr110 = f("Arn", &ic9eP, nil, nil, ks, &er110)
+var sRyCM = f("Name", &iLDAO, nil, nil, ks, &eRyCM)
+var s2cIR = f("SourceURI", &i2BfH, nil, nil, ks, &e2cIR)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sO93W = s(&iO93W, nil, nil, ks, &eO93W)
+var sIz1S = s(&iIz1S, &mIz1S, &t25, kT, &eIz1S)
+var s0XQD = f("Message", &iJJJN, nil, nil, ks, &e0XQD)
+var s0075 = s(&i0075, nil, nil, ks, &e0075)
+var sZAUT = s(&iZAUT, nil, nil, ks, &eZAUT)
+var sZYNl = s(&iZYNl, nil, nil, ks, &eZYNl)
+var svYJd = s(&ivYJd, &mvYJd, nil, kT, &evYJd)
+var sTuWJ = f("Source", &iaOad, nil, nil, ks, &eTuWJ)
+var sYmf2 = s(&iYmf2, &mYmf2, nil, kT, &eYmf2)
+var sMd7Y = f("EventIntegrationArn", &ic9eP, nil, nil, ks, &eMd7Y)
+var szP3p = f("Name", &iLDAO, nil, nil, ks, &ezP3p)
+var s5dTC = f("Description", &iaKgY, nil, nil, ks, &e5dTC)
+var spYzC = f("EventFilter", &ivYJd, &mvYJd, nil, kT, &epYzC)
+var sQMjj = f("EventBridgeBus", &i0075, nil, nil, ks, &eQMjj)
+var s8WV9 = f("Tags", &i3suJ, &m3suJ, nil, kM, &e8WV9)
+var skPrq = s(&ikPrq, &mkPrq, nil, kT, &ekPrq)
+var sLXVU = f("EventIntegrationAssociationArn", &ic9eP, nil, nil, ks, &eLXVU)
+var sgS10 = f("EventIntegrationAssociationId", &iInXU, nil, nil, ks, &egS10)
+var sPr6z = f("EventIntegrationName", &iLDAO, nil, nil, ks, &ePr6z)
+var sbyTw = f("ClientId", &iMLTc, nil, nil, ks, &ebyTw)
+var sEz0E = f("EventBridgeRuleName", &iZAUT, nil, nil, ks, &eEz0E)
+var s4Xlc = f("ClientAssociationMetadata", &iBTnj, &mBTnj, nil, kM, &e4Xlc)
+var s2jpe = s(&i2jpe, &m2jpe, nil, kL, &e2jpe)
+var sqzxq = f("member", &ikPrq, &mkPrq, nil, kT, &eqzxq)
+var sEomn = s(&iEomn, &mEomn, nil, kL, &eEomn)
+var scI6W = f("member", &iYmf2, &mYmf2, nil, kT, &ecI6W)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var sGEf7 = s(&iGEf7, &mGEf7, nil, kT, &eGEf7)
+var skiZB = f("ExecutionMode", &iwbR3, &mwbR3, nil, ke, &ekiZB)
+var sDInF = f("OnDemandConfiguration", &iraxs, &mraxs, nil, kT, &eDInF)
+var sukUB = f("ScheduleConfiguration", &iESE6, &mESE6, nil, kT, &eukUB)
+var swbR3 = s(&iwbR3, &mwbR3, nil, ke, &ewbR3)
+var sLyDf = f("ON_DEMAND", &pUnit, nil, nil, kT, &eLyDf)
+var snL17 = f("SCHEDULED", &pUnit, nil, nil, kT, &enL17)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var sMcSI = f("COMPLETED", &pUnit, nil, nil, kT, &eMcSI)
+var sKJBG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKJBG)
+var sArZT = f("FAILED", &pUnit, nil, nil, kT, &eArZT)
+var sOpGH = s(&iOpGH, &mOpGH, nil, kT, &eOpGH)
+var sodJx = f("AccessUrl", &imidu, nil, nil, ks, &eodJx)
+var s8nYr = f("ApprovedOrigins", &iOg0P, &mOg0P, nil, kL, &e8nYr)
+var sEP9p = s(&iEP9p, nil, nil, ks, &eEP9p)
+var sxMWt = s(&ixMWt, &mxMWt, nil, kL, &exMWt)
+var sDZZe = f("member", &iEP9p, nil, nil, ks, &eDZZe)
+var sCTGq = s(&iCTGq, &mCTGq, nil, kM, &eCTGq)
+var sLfS5 = f("key", &ign5x, nil, nil, ks, &eLfS5)
+var sT2fK = f("value", &ixMWt, &mxMWt, nil, kL, &eT2fK)
+var srFwW = s(&irFwW, &mrFwW, nil, kT, &erFwW)
+var sxWHi = f("Folders", &ifZWc, &mfZWc, nil, kL, &exWHi)
+var sDMgM = f("Filters", &iCTGq, &mCTGq, nil, kM, &eDMgM)
+var sfZWc = s(&ifZWc, &mfZWc, nil, kL, &efZWc)
+var sQMTr = f("member", &is69L, nil, nil, ks, &eQMTr)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var sNwdF = s(&iNwdF, &mNwdF, nil, kT, &eNwdF)
+var sEqpe = f("Allow", &ioqXB, &moqXB, nil, kL, &eEqpe)
+var s4PwW = f("Sandbox", &ioqXB, &moqXB, nil, kL, &e4PwW)
+var sXNcQ = s(&iXNcQ, nil, nil, ks, &eXNcQ)
+var soqXB = s(&ioqXB, &moqXB, nil, kL, &eoqXB)
+var sHWeE = f("member", &iXNcQ, nil, nil, ks, &eHWeE)
+var sZgyT = s(&iZgyT, nil, nil, ki, &eZgyT)
+var sZjCX = s(&iZjCX, &mZjCX, &t26, kT, &eZjCX)
+var sQ7j7 = f("Message", &iJJJN, nil, nil, ks, &eQ7j7)
+var sZR0K = s(&iZR0K, &mZR0K, &t27, kT, &eZR0K)
+var siqIo = f("Message", &iJJJN, nil, nil, ks, &eiqIo)
+var sM3s3 = s(&iM3s3, &mM3s3, nil, kT, &eM3s3)
+var sOOdO = f("ExecutionStatus", &i8877, &m8877, nil, ke, &eOOdO)
+var sK09P = f("StatusMessage", &ign5x, nil, nil, ks, &eK09P)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var ss69L = s(&is69L, nil, nil, ks, &es69L)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var sMdj3 = s(&iMdj3, nil, nil, ks, &eMdj3)
+var stWA3 = s(&itWA3, &mtWA3, nil, kM, &etWA3)
+var sXE52 = f("key", &ign5x, nil, nil, ks, &eXE52)
+var s1dI7 = f("value", &iCTGq, &mCTGq, nil, kM, &e1dI7)
+var sraxs = s(&iraxs, &mraxs, nil, kT, &eraxs)
+var syOMM = f("StartTime", &ign5x, nil, nil, ks, &eyOMM)
+var sn5rX = f("EndTime", &ign5x, nil, nil, ks, &en5rX)
+var sVynm = s(&iVynm, nil, nil, ks, &eVynm)
+var sl3OU = s(&il3OU, &ml3OU, nil, kL, &el3OU)
+var sBrEZ = f("member", &iVynm, nil, nil, ks, &eBrEZ)
+var sYVdw = s(&iYVdw, &mYVdw, nil, kT, &eYVdw)
+var sKTCU = f("Event", &i4AmB, nil, nil, ks, &eKTCU)
+var s0igD = f("Schema", &iZYNl, nil, nil, ks, &e0igD)
+var sQp7V = f("Description", &iaKgY, nil, nil, ks, &eQp7V)
+var s5JEx = s(&i5JEx, &m5JEx, nil, kL, &e5JEx)
+var sRqgR = f("member", &iYVdw, &mYVdw, nil, kT, &eRqgR)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var svunP = s(&ivunP, &mvunP, &t28, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var sdjV2 = s(&idjV2, &mdjV2, &t29, kT, &edjV2)
+var s4Bxs = f("Message", &iJJJN, nil, nil, ks, &e4Bxs)
+var sESE6 = s(&iESE6, &mESE6, nil, kT, &eESE6)
+var s1rBR = f("FirstExecutionFrom", &ign5x, nil, nil, ks, &e1rBR)
+var sQFoB = f("Object", &iMdj3, nil, nil, ks, &eQFoB)
+var sL2XI = f("ScheduleExpression", &ign5x, nil, nil, ks, &eL2XI)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var s2BfH = s(&i2BfH, nil, nil, ks, &e2BfH)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var sPZCR = f("Event", &i4AmB, nil, nil, ks, &ePZCR)
+var silBs = f("Description", &iaKgY, nil, nil, ks, &eilBs)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &iBSvj, &mBSvj, nil, kT, &eNGcs)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t29, kT, &eOkKV)
+var smGb8 = f("Message", &iJJJN, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var s1xfn = s(&i1xfn, &m1xfn, &t27, kT, &e1xfn)
+var seG7V = f("Message", &iJJJN, nil, nil, ks, &eeG7V)
+var smidu = s(&imidu, nil, nil, ks, &emidu)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var skDP8 = f("Name", &ivCPf, nil, nil, ks, &ekDP8)
+var s6i2q = f("Namespace", &iQgHs, nil, nil, ks, &e6i2q)
+var sRyc0 = f("Description", &iaKgY, nil, nil, ks, &eRyc0)
+var sNKoF = f("ApplicationSourceConfig", &iPi5t, &mPi5t, nil, kT, &eNKoF)
+var s2MQN = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &e2MQN)
+var sWiud = f("Publications", &i5JEx, &m5JEx, nil, kL, &eWiud)
+var seMtr = f("ClientToken", &ieXvk, nil, nil, ks, &eeMtr)
+var sE8FS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eE8FS)
+var s1LIi = f("Permissions", &il3OU, &ml3OU, nil, kL, &e1LIi)
+var sljWs = f("IsService", &iQ92R, nil, nil, kz, &eljWs)
+var sGFRn = f("InitializationTimeout", &iZgyT, nil, nil, ki, &eGFRn)
+var sWsYb = f("ApplicationConfig", &iJ7Ty, &mJ7Ty, nil, kT, &eWsYb)
+var sm1eb = f("IframeConfig", &iNwdF, &mNwdF, nil, kT, &em1eb)
+var szuHT = f("ApplicationType", &idLJb, &mdLJb, nil, ke, &ezuHT)
+var sVCgO = f("AuthConfig", &iGyU0, &mGyU0, nil, kT, &eVCgO)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var snX9g = f("Arn", &ic9eP, nil, nil, ks, &enX9g)
+var s01uB = f("Id", &iInXU, nil, nil, ks, &e01uB)
+var sdk5M = s(&idk5M, &mdk5M, nil, kT, &edk5M)
+var swrz1 = f("DataIntegrationIdentifier", &igsCd, nil, &t30, ks, &ewrz1)
+var s6bPo = f("ClientId", &iMLTc, nil, nil, ks, &e6bPo)
+var spDz7 = f("ObjectConfiguration", &itWA3, &mtWA3, nil, kM, &epDz7)
+var sA1KO = f("DestinationURI", &iO93W, nil, nil, ks, &eA1KO)
+var sutQ8 = f("ClientAssociationMetadata", &iBTnj, &mBTnj, nil, kM, &eutQ8)
+var sz62l = f("ClientToken", &ieXvk, nil, nil, ks, &ez62l)
+var sWBkc = f("ExecutionConfiguration", &iGEf7, &mGEf7, nil, kT, &eWBkc)
+var sUtZM = s(&iUtZM, &mUtZM, nil, kT, &eUtZM)
+var sCWRq = f("DataIntegrationAssociationId", &iInXU, nil, nil, ks, &eCWRq)
+var sB9Gz = f("DataIntegrationArn", &ic9eP, nil, nil, ks, &eB9Gz)
+var sP1ET = s(&iP1ET, &mP1ET, nil, kT, &eP1ET)
+var s8kZ9 = f("Name", &iLDAO, nil, nil, ks, &e8kZ9)
+var slJlm = f("Description", &iaKgY, nil, nil, ks, &elJlm)
+var s8jc7 = f("KmsKey", &ign5x, nil, nil, ks, &e8jc7)
+var s1RXl = f("SourceURI", &i2BfH, nil, nil, ks, &e1RXl)
+var s5pBp = f("ScheduleConfig", &iESE6, &mESE6, nil, kT, &e5pBp)
+var sEkaE = f("Tags", &i3suJ, &m3suJ, nil, kM, &eEkaE)
+var sUGE9 = f("ClientToken", &ieXvk, nil, nil, ks, &eUGE9)
+var s3uPs = f("FileConfiguration", &irFwW, &mrFwW, nil, kT, &e3uPs)
+var sZYwi = f("ObjectConfiguration", &itWA3, &mtWA3, nil, kM, &eZYwi)
+var skmIz = s(&ikmIz, &mkmIz, nil, kT, &ekmIz)
+var sT2DY = f("Arn", &ic9eP, nil, nil, ks, &eT2DY)
+var sRFjb = f("Id", &iInXU, nil, nil, ks, &eRFjb)
+var sjwol = f("Name", &iLDAO, nil, nil, ks, &ejwol)
+var s29eE = f("Description", &iaKgY, nil, nil, ks, &e29eE)
+var sBT2v = f("KmsKey", &ign5x, nil, nil, ks, &eBT2v)
+var sSTPv = f("SourceURI", &i2BfH, nil, nil, ks, &eSTPv)
+var su0AX = f("ScheduleConfiguration", &iESE6, &mESE6, nil, kT, &eu0AX)
+var sVp8p = f("Tags", &i3suJ, &m3suJ, nil, kM, &eVp8p)
+var sgtmR = f("ClientToken", &ieXvk, nil, nil, ks, &egtmR)
+var sWC5D = f("FileConfiguration", &irFwW, &mrFwW, nil, kT, &eWC5D)
+var sW1Qf = f("ObjectConfiguration", &itWA3, &mtWA3, nil, kM, &eW1Qf)
+var skRcV = s(&ikRcV, &mkRcV, nil, kT, &ekRcV)
+var sSEq2 = f("Name", &iLDAO, nil, nil, ks, &eSEq2)
+var sUx13 = f("Description", &iaKgY, nil, nil, ks, &eUx13)
+var sAxOT = f("EventFilter", &ivYJd, &mvYJd, nil, kT, &eAxOT)
+var spBgV = f("EventBridgeBus", &i0075, nil, nil, ks, &epBgV)
+var sv1cI = f("ClientToken", &ieXvk, nil, nil, ks, &ev1cI)
+var s7qiZ = f("Tags", &i3suJ, &m3suJ, nil, kM, &e7qiZ)
+var spDp3 = s(&ipDp3, &mpDp3, nil, kT, &epDp3)
+var sFfyZ = f("EventIntegrationArn", &ic9eP, nil, nil, ks, &eFfyZ)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var sDKL4 = f("Arn", &iWPmL, nil, &t30, ks, &eDKL4)
+var sbJW6 = f("Force", &iQ92R, nil, &t31, kz, &ebJW6)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sZqfJ = s(&iZqfJ, &mZqfJ, nil, kT, &eZqfJ)
+var sdvbr = f("DataIntegrationIdentifier", &igsCd, nil, &t30, ks, &edvbr)
+var szWql = s(&izWql, nil, nil, kT, &ezWql)
+var sieZH = s(&iieZH, &mieZH, nil, kT, &eieZH)
+var swBnR = f("Name", &iLDAO, nil, &t30, ks, &ewBnR)
+var smLrG = s(&imLrG, nil, nil, kT, &emLrG)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var s2KzY = f("Arn", &iWPmL, nil, &t30, ks, &e2KzY)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sgx0T = f("Arn", &ic9eP, nil, nil, ks, &egx0T)
+var sWuKJ = f("Id", &iInXU, nil, nil, ks, &eWuKJ)
+var sWAtd = f("Name", &ivCPf, nil, nil, ks, &eWAtd)
+var sed1T = f("Namespace", &iQgHs, nil, nil, ks, &eed1T)
+var sQemU = f("Description", &iaKgY, nil, nil, ks, &eQemU)
+var skJZw = f("ApplicationSourceConfig", &iPi5t, &mPi5t, nil, kT, &ekJZw)
+var sN2qf = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &eN2qf)
+var sUNMD = f("Publications", &i5JEx, &m5JEx, nil, kL, &eUNMD)
+var s6daQ = f("CreatedTime", &inIVj, nil, nil, kt, &e6daQ)
+var s5UbY = f("LastModifiedTime", &inIVj, nil, nil, kt, &e5UbY)
+var sZdQF = f("LastModifiedRegion", &iBeaJ, nil, nil, ks, &eZdQF)
+var sOeck = f("Tags", &i3suJ, &m3suJ, nil, kM, &eOeck)
+var sq7eK = f("Permissions", &il3OU, &ml3OU, nil, kL, &eq7eK)
+var sX1I0 = f("IsService", &iQ92R, nil, nil, kz, &eX1I0)
+var svHbF = f("InitializationTimeout", &iZgyT, nil, nil, ki, &evHbF)
+var steSW = f("ApplicationConfig", &iJ7Ty, &mJ7Ty, nil, kT, &eteSW)
+var szDNU = f("IframeConfig", &iNwdF, &mNwdF, nil, kT, &ezDNU)
+var snyJg = f("ApplicationType", &idLJb, &mdLJb, nil, ke, &enyJg)
+var sltBo = f("AuthConfig", &iGyU0, &mGyU0, nil, kT, &eltBo)
+var sIW51 = s(&iIW51, &mIW51, nil, kT, &eIW51)
+var snNGz = f("Identifier", &igsCd, nil, &t30, ks, &enNGz)
+var s2920 = s(&i2920, &m2920, nil, kT, &e2920)
+var sDI7o = f("Arn", &ic9eP, nil, nil, ks, &eDI7o)
+var sysUZ = f("Id", &iInXU, nil, nil, ks, &eysUZ)
+var swxZK = f("Name", &iLDAO, nil, nil, ks, &ewxZK)
+var sGR8C = f("Description", &iaKgY, nil, nil, ks, &eGR8C)
+var suWMc = f("KmsKey", &ign5x, nil, nil, ks, &euWMc)
+var sgmZK = f("SourceURI", &i2BfH, nil, nil, ks, &egmZK)
+var sl84v = f("ScheduleConfiguration", &iESE6, &mESE6, nil, kT, &el84v)
+var syxw6 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eyxw6)
+var slLH0 = f("FileConfiguration", &irFwW, &mrFwW, nil, kT, &elLH0)
+var sDfAs = f("ObjectConfiguration", &itWA3, &mtWA3, nil, kM, &eDfAs)
+var sirm9 = s(&iirm9, &mirm9, nil, kT, &eirm9)
+var sWCR2 = f("Name", &iLDAO, nil, &t30, ks, &eWCR2)
+var sg9Ty = s(&ig9Ty, &mg9Ty, nil, kT, &eg9Ty)
+var sw7Nl = f("Name", &iLDAO, nil, nil, ks, &ew7Nl)
+var saxMT = f("Description", &iaKgY, nil, nil, ks, &eaxMT)
+var sTb2o = f("EventIntegrationArn", &ic9eP, nil, nil, ks, &eTb2o)
+var sfuTF = f("EventBridgeBus", &i0075, nil, nil, ks, &efuTF)
+var sVF0m = f("EventFilter", &ivYJd, &mvYJd, nil, kT, &eVF0m)
+var sd878 = f("Tags", &i3suJ, &m3suJ, nil, kM, &ed878)
+var sksO6 = s(&iksO6, &mksO6, nil, kT, &eksO6)
+var skbfZ = f("ApplicationId", &iWPmL, nil, &t30, ks, &ekbfZ)
+var s9ObN = f("NextToken", &iEW8R, nil, &t32, ks, &e9ObN)
+var sqdH8 = f("MaxResults", &iXYwW, nil, &t33, ki, &eqdH8)
+var s3led = s(&i3led, &m3led, nil, kT, &e3led)
+var s77SK = f("ApplicationAssociations", &ieFCf, &meFCf, nil, kL, &e77SK)
+var sesWh = f("NextToken", &iEW8R, nil, nil, ks, &eesWh)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var sCqVT = f("NextToken", &iEW8R, nil, &t32, ks, &eCqVT)
+var seCXC = f("MaxResults", &iXYwW, nil, &t33, ki, &eeCXC)
+var sa04Z = f("ApplicationType", &idLJb, &mdLJb, &t34, ke, &ea04Z)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var se49I = f("Applications", &ieVED, &meVED, nil, kL, &ee49I)
+var sW9TT = f("NextToken", &iEW8R, nil, nil, ks, &eW9TT)
+var ssxkd = s(&isxkd, &msxkd, nil, kT, &esxkd)
+var sSWZA = f("DataIntegrationIdentifier", &igsCd, nil, &t30, ks, &eSWZA)
+var srpaZ = f("NextToken", &iEW8R, nil, &t32, ks, &erpaZ)
+var sGGl4 = f("MaxResults", &iXYwW, nil, &t33, ki, &eGGl4)
+var s8Fvb = s(&i8Fvb, &m8Fvb, nil, kT, &e8Fvb)
+var suwFh = f("DataIntegrationAssociations", &iNH9I, &mNH9I, nil, kL, &euwFh)
+var sudIU = f("NextToken", &iEW8R, nil, nil, ks, &eudIU)
+var sgryw = s(&igryw, &mgryw, nil, kT, &egryw)
+var sfBVi = f("NextToken", &iEW8R, nil, &t32, ks, &efBVi)
+var sdORQ = f("MaxResults", &iXYwW, nil, &t33, ki, &edORQ)
+var shxt4 = s(&ihxt4, &mhxt4, nil, kT, &ehxt4)
+var sxy9A = f("DataIntegrations", &iDL0p, &mDL0p, nil, kL, &exy9A)
+var sGP14 = f("NextToken", &iEW8R, nil, nil, ks, &eGP14)
+var siOQa = s(&iiOQa, &miOQa, nil, kT, &eiOQa)
+var sZvxa = f("EventIntegrationName", &iLDAO, nil, &t30, ks, &eZvxa)
+var sDjQH = f("NextToken", &iEW8R, nil, &t32, ks, &eDjQH)
+var sp6np = f("MaxResults", &iXYwW, nil, &t33, ki, &ep6np)
+var sjvFm = s(&ijvFm, &mjvFm, nil, kT, &ejvFm)
+var sZivn = f("EventIntegrationAssociations", &i2jpe, &m2jpe, nil, kL, &eZivn)
+var swncL = f("NextToken", &iEW8R, nil, nil, ks, &ewncL)
+var smsVv = s(&imsVv, &mmsVv, nil, kT, &emsVv)
+var shrFe = f("NextToken", &iEW8R, nil, &t32, ks, &ehrFe)
+var suwkF = f("MaxResults", &iXYwW, nil, &t33, ki, &euwkF)
+var sHhS8 = s(&iHhS8, &mHhS8, nil, kT, &eHhS8)
+var sgerr = f("EventIntegrations", &iEomn, &mEomn, nil, kL, &egerr)
+var sHR0r = f("NextToken", &iEW8R, nil, nil, ks, &eHR0r)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t30, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t30, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t30, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t35, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var swQeP = f("Arn", &iWPmL, nil, &t30, ks, &ewQeP)
+var swCKc = f("Name", &ivCPf, nil, nil, ks, &ewCKc)
+var sUtzg = f("Description", &iaKgY, nil, nil, ks, &eUtzg)
+var sewfV = f("ApplicationSourceConfig", &iPi5t, &mPi5t, nil, kT, &eewfV)
+var s6fjR = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &e6fjR)
+var sJU0i = f("Publications", &i5JEx, &m5JEx, nil, kL, &eJU0i)
+var sZpfq = f("Permissions", &il3OU, &ml3OU, nil, kL, &eZpfq)
+var stcIW = f("IsService", &iQ92R, nil, nil, kz, &etcIW)
+var sQpF8 = f("InitializationTimeout", &iZgyT, nil, nil, ki, &eQpF8)
+var sHgvW = f("ApplicationConfig", &iJ7Ty, &mJ7Ty, nil, kT, &eHgvW)
+var sxmhU = f("IframeConfig", &iNwdF, &mNwdF, nil, kT, &exmhU)
+var sFkwi = f("ApplicationType", &idLJb, &mdLJb, nil, ke, &eFkwi)
+var sP9cd = f("AuthConfig", &iGyU0, &mGyU0, nil, kT, &eP9cd)
+var s2lom = s(&i2lom, nil, nil, kT, &e2lom)
+var siN2Y = s(&iiN2Y, &miN2Y, nil, kT, &eiN2Y)
+var svzOX = f("DataIntegrationIdentifier", &igsCd, nil, &t30, ks, &evzOX)
+var shEkv = f("DataIntegrationAssociationIdentifier", &igsCd, nil, &t30, ks, &ehEkv)
+var sA9lC = f("ExecutionConfiguration", &iGEf7, &mGEf7, nil, kT, &eA9lC)
+var sziBg = s(&iziBg, nil, nil, kT, &eziBg)
+var syJlE = s(&iyJlE, &myJlE, nil, kT, &eyJlE)
+var ssNpW = f("Identifier", &igsCd, nil, &t30, ks, &esNpW)
+var sQ3Y0 = f("Name", &iLDAO, nil, nil, ks, &eQ3Y0)
+var sSe6F = f("Description", &iaKgY, nil, nil, ks, &eSe6F)
+var sA3y9 = s(&iA3y9, nil, nil, kT, &eA3y9)
+var sQZyn = s(&iQZyn, &mQZyn, nil, kT, &eQZyn)
+var sUabT = f("Name", &iLDAO, nil, &t30, ks, &eUabT)
+var szmgx = f("Description", &iaKgY, nil, nil, ks, &ezmgx)
+var sBGA8 = s(&iBGA8, nil, nil, kT, &eBGA8)
+
+var CreateApplication = &s3gdN
+
+var CreateDataIntegration = &sNT9a
+
+var CreateDataIntegrationAssociation = &s5arv
+
+var CreateEventIntegration = &srsdz
+
+var DeleteApplication = &sE6nC
+
+var DeleteDataIntegration = &sX1J7
+
+var DeleteEventIntegration = &srFGy
+
+var GetApplication = &s6YBE
+
+var GetDataIntegration = &svUOe
+
+var GetEventIntegration = &slB0B
+
+var ListApplicationAssociations = &sHlfx
+
+var ListApplications = &svyQH
+
+var ListDataIntegrationAssociations = &sl4Nn
+
+var ListDataIntegrations = &sYXtJ
+
+var ListEventIntegrationAssociations = &sBStE
+
+var ListEventIntegrations = &sITm9
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var UpdateDataIntegration = &sCsmW
+
+var UpdateDataIntegrationAssociation = &sKz4K
+
+var UpdateEventIntegration = &s5yXF
+
+var _AmazonAppIntegrationService = &sm0Q0
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _ApplicationApprovedOrigins = &sOg0P
+var _ApplicationApprovedOrigins_member = &smNrE
+
+var _ApplicationAssociationsList = &seFCf
+var _ApplicationAssociationsList_member = &sbAmz
+
+var ApplicationAssociationSummary = &swaUr
+var ApplicationAssociationSummary_ApplicationAssociationArn = &sr1Nz
+var ApplicationAssociationSummary_ApplicationArn = &sovwA
+var ApplicationAssociationSummary_ClientId = &st97l
+
+var ApplicationConfig = &sJ7Ty
+var ApplicationConfig_ContactHandling = &s6PL3
+
+var _ApplicationName = &svCPf
+
+var _ApplicationNamespace = &sQgHs
+
+var _ApplicationsList = &seVED
+var _ApplicationsList_member = &sBhwG
+
+var ApplicationSourceConfig = &sPi5t
+var ApplicationSourceConfig_ExternalUrlConfig = &shiTr
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_Arn = &sAUst
+var ApplicationSummary_Id = &sgu6s
+var ApplicationSummary_Name = &si0AN
+var ApplicationSummary_Namespace = &sqYLN
+var ApplicationSummary_CreatedTime = &suQTj
+var ApplicationSummary_LastModifiedTime = &swMrD
+var ApplicationSummary_LastModifiedRegion = &s9sZL
+var ApplicationSummary_IsService = &sa9RM
+var ApplicationSummary_ApplicationType = &st49t
+
+var _ApplicationTrustedSource = &sbG3p
+
+var ApplicationType = &sdLJb
+var ApplicationType_STANDARD = &smrgC
+var ApplicationType_SERVICE = &se9F7
+var ApplicationType_MCP_SERVER = &sHyyG
+var ApplicationType_A2A_SERVER = &sItIf
+
+var _Arn = &sc9eP
+
+var _ArnOrUUID = &sWPmL
+
+var AuthConfig = &sGyU0
+var AuthConfig_AuthType = &sEcuA
+var AuthConfig_CredentialProviderIdentifier = &shYmp
+var AuthConfig_AudienceOverride = &sdUoe
+
+var AuthType = &soJTG
+var AuthType_API_KEY = &s2wuY
+var AuthType_CONNECT_JWT = &sHIk5
+
+var _Boolean = &sQ92R
+
+var _ClientAssociationMetadata = &sBTnj
+var _ClientAssociationMetadata_key = &slVls
+var _ClientAssociationMetadata_value = &sf1Zs
+
+var _ClientId = &sMLTc
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ContactHandling = &seqEv
+var ContactHandling_Scope = &sD2gY
+
+var ContactHandlingScope = &s8aem
+var ContactHandlingScope_CROSS_CONTACTS = &sxKoi
+var ContactHandlingScope_PER_CONTACT = &sbsbG
+
+var _DataIntegrationAssociationsList = &sNH9I
+var _DataIntegrationAssociationsList_member = &s2gye
+
+var DataIntegrationAssociationSummary = &smKyv
+var DataIntegrationAssociationSummary_DataIntegrationAssociationArn = &sO4JZ
+var DataIntegrationAssociationSummary_DataIntegrationArn = &sN4xG
+var DataIntegrationAssociationSummary_ClientId = &sJmbE
+var DataIntegrationAssociationSummary_DestinationURI = &satkw
+var DataIntegrationAssociationSummary_LastExecutionStatus = &sAx19
+var DataIntegrationAssociationSummary_ExecutionConfiguration = &scoGE
+
+var _DataIntegrationsList = &sDL0p
+var _DataIntegrationsList_member = &sGMpn
+
+var DataIntegrationSummary = &sBhh3
+var DataIntegrationSummary_Arn = &sr110
+var DataIntegrationSummary_Name = &sRyCM
+var DataIntegrationSummary_SourceURI = &s2cIR
+
+var _Description = &saKgY
+
+var _DestinationURI = &sO93W
+
+var DuplicateResourceException = &sIz1S
+var DuplicateResourceException_Message = &s0XQD
+
+var _EventBridgeBus = &s0075
+
+var _EventBridgeRuleName = &sZAUT
+
+var _EventDefinitionSchema = &sZYNl
+
+var EventFilter = &svYJd
+var EventFilter_Source = &sTuWJ
+
+var EventIntegration = &sYmf2
+var EventIntegration_EventIntegrationArn = &sMd7Y
+var EventIntegration_Name = &szP3p
+var EventIntegration_Description = &s5dTC
+var EventIntegration_EventFilter = &spYzC
+var EventIntegration_EventBridgeBus = &sQMjj
+var EventIntegration_Tags = &s8WV9
+
+var EventIntegrationAssociation = &skPrq
+var EventIntegrationAssociation_EventIntegrationAssociationArn = &sLXVU
+var EventIntegrationAssociation_EventIntegrationAssociationId = &sgS10
+var EventIntegrationAssociation_EventIntegrationName = &sPr6z
+var EventIntegrationAssociation_ClientId = &sbyTw
+var EventIntegrationAssociation_EventBridgeRuleName = &sEz0E
+var EventIntegrationAssociation_ClientAssociationMetadata = &s4Xlc
+
+var _EventIntegrationAssociationsList = &s2jpe
+var _EventIntegrationAssociationsList_member = &sqzxq
+
+var _EventIntegrationsList = &sEomn
+var _EventIntegrationsList_member = &scI6W
+
+var _EventName = &s4AmB
+
+var ExecutionConfiguration = &sGEf7
+var ExecutionConfiguration_ExecutionMode = &skiZB
+var ExecutionConfiguration_OnDemandConfiguration = &sDInF
+var ExecutionConfiguration_ScheduleConfiguration = &sukUB
+
+var ExecutionMode = &swbR3
+var ExecutionMode_ON_DEMAND = &sLyDf
+var ExecutionMode_SCHEDULED = &snL17
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_COMPLETED = &sMcSI
+var ExecutionStatus_IN_PROGRESS = &sKJBG
+var ExecutionStatus_FAILED = &sArZT
+
+var ExternalUrlConfig = &sOpGH
+var ExternalUrlConfig_AccessUrl = &sodJx
+var ExternalUrlConfig_ApprovedOrigins = &s8nYr
+
+var _Fields = &sEP9p
+
+var _FieldsList = &sxMWt
+var _FieldsList_member = &sDZZe
+
+var _FieldsMap = &sCTGq
+var _FieldsMap_key = &sLfS5
+var _FieldsMap_value = &sT2fK
+
+var FileConfiguration = &srFwW
+var FileConfiguration_Folders = &sxWHi
+var FileConfiguration_Filters = &sDMgM
+
+var _FolderList = &sfZWc
+var _FolderList_member = &sQMTr
+
+var _IdempotencyToken = &seXvk
+
+var _Identifier = &sgsCd
+
+var IframeConfig = &sNwdF
+var IframeConfig_Allow = &sEqpe
+var IframeConfig_Sandbox = &s4PwW
+
+var _IframePermission = &sXNcQ
+
+var _IframePermissionList = &soqXB
+var _IframePermissionList_member = &sHWeE
+
+var _InitializationTimeout = &sZgyT
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var LastExecutionStatus = &sM3s3
+var LastExecutionStatus_ExecutionStatus = &sOOdO
+var LastExecutionStatus_StatusMessage = &sK09P
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _NonBlankLongString = &ss69L
+
+var _NonBlankString = &sgn5x
+
+var _Object = &sMdj3
+
+var _ObjectConfiguration = &stWA3
+var _ObjectConfiguration_key = &sXE52
+var _ObjectConfiguration_value = &s1dI7
+
+var OnDemandConfiguration = &sraxs
+var OnDemandConfiguration_StartTime = &syOMM
+var OnDemandConfiguration_EndTime = &sn5rX
+
+var _Permission = &sVynm
+
+var _PermissionList = &sl3OU
+var _PermissionList_member = &sBrEZ
+
+var Publication = &sYVdw
+var Publication_Event = &sKTCU
+var Publication_Schema = &s0igD
+var Publication_Description = &sQp7V
+
+var _PublicationList = &s5JEx
+var _PublicationList_member = &sRqgR
+
+var _RegionName = &sBeaJ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceQuotaExceededException = &sdjV2
+var ResourceQuotaExceededException_Message = &s4Bxs
+
+var ScheduleConfiguration = &sESE6
+var ScheduleConfiguration_FirstExecutionFrom = &s1rBR
+var ScheduleConfiguration_Object = &sQFoB
+var ScheduleConfiguration_ScheduleExpression = &sL2XI
+
+var _Source = &saOad
+
+var _SourceURI = &s2BfH
+
+var Subscription = &sBSvj
+var Subscription_Event = &sPZCR
+var Subscription_Description = &silBs
+
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_Message = &seG7V
+
+var _URL = &smidu
+
+var _UUID = &sInXU
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_Namespace = &s6i2q
+var CreateApplicationRequest_Description = &sRyc0
+var CreateApplicationRequest_ApplicationSourceConfig = &sNKoF
+var CreateApplicationRequest_Subscriptions = &s2MQN
+var CreateApplicationRequest_Publications = &sWiud
+var CreateApplicationRequest_ClientToken = &seMtr
+var CreateApplicationRequest_Tags = &sE8FS
+var CreateApplicationRequest_Permissions = &s1LIi
+var CreateApplicationRequest_IsService = &sljWs
+var CreateApplicationRequest_InitializationTimeout = &sGFRn
+var CreateApplicationRequest_ApplicationConfig = &sWsYb
+var CreateApplicationRequest_IframeConfig = &sm1eb
+var CreateApplicationRequest_ApplicationType = &szuHT
+var CreateApplicationRequest_AuthConfig = &sVCgO
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_Arn = &snX9g
+var CreateApplicationResponse_Id = &s01uB
+
+var CreateDataIntegrationAssociationRequest = &sdk5M
+var CreateDataIntegrationAssociationRequest_DataIntegrationIdentifier = &swrz1
+var CreateDataIntegrationAssociationRequest_ClientId = &s6bPo
+var CreateDataIntegrationAssociationRequest_ObjectConfiguration = &spDz7
+var CreateDataIntegrationAssociationRequest_DestinationURI = &sA1KO
+var CreateDataIntegrationAssociationRequest_ClientAssociationMetadata = &sutQ8
+var CreateDataIntegrationAssociationRequest_ClientToken = &sz62l
+var CreateDataIntegrationAssociationRequest_ExecutionConfiguration = &sWBkc
+
+var CreateDataIntegrationAssociationResponse = &sUtZM
+var CreateDataIntegrationAssociationResponse_DataIntegrationAssociationId = &sCWRq
+var CreateDataIntegrationAssociationResponse_DataIntegrationArn = &sB9Gz
+
+var CreateDataIntegrationRequest = &sP1ET
+var CreateDataIntegrationRequest_Name = &s8kZ9
+var CreateDataIntegrationRequest_Description = &slJlm
+var CreateDataIntegrationRequest_KmsKey = &s8jc7
+var CreateDataIntegrationRequest_SourceURI = &s1RXl
+var CreateDataIntegrationRequest_ScheduleConfig = &s5pBp
+var CreateDataIntegrationRequest_Tags = &sEkaE
+var CreateDataIntegrationRequest_ClientToken = &sUGE9
+var CreateDataIntegrationRequest_FileConfiguration = &s3uPs
+var CreateDataIntegrationRequest_ObjectConfiguration = &sZYwi
+
+var CreateDataIntegrationResponse = &skmIz
+var CreateDataIntegrationResponse_Arn = &sT2DY
+var CreateDataIntegrationResponse_Id = &sRFjb
+var CreateDataIntegrationResponse_Name = &sjwol
+var CreateDataIntegrationResponse_Description = &s29eE
+var CreateDataIntegrationResponse_KmsKey = &sBT2v
+var CreateDataIntegrationResponse_SourceURI = &sSTPv
+var CreateDataIntegrationResponse_ScheduleConfiguration = &su0AX
+var CreateDataIntegrationResponse_Tags = &sVp8p
+var CreateDataIntegrationResponse_ClientToken = &sgtmR
+var CreateDataIntegrationResponse_FileConfiguration = &sWC5D
+var CreateDataIntegrationResponse_ObjectConfiguration = &sW1Qf
+
+var CreateEventIntegrationRequest = &skRcV
+var CreateEventIntegrationRequest_Name = &sSEq2
+var CreateEventIntegrationRequest_Description = &sUx13
+var CreateEventIntegrationRequest_EventFilter = &sAxOT
+var CreateEventIntegrationRequest_EventBridgeBus = &spBgV
+var CreateEventIntegrationRequest_ClientToken = &sv1cI
+var CreateEventIntegrationRequest_Tags = &s7qiZ
+
+var CreateEventIntegrationResponse = &spDp3
+var CreateEventIntegrationResponse_EventIntegrationArn = &sFfyZ
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_Arn = &sDKL4
+var DeleteApplicationRequest_Force = &sbJW6
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteDataIntegrationRequest = &sZqfJ
+var DeleteDataIntegrationRequest_DataIntegrationIdentifier = &sdvbr
+
+var DeleteDataIntegrationResponse = &szWql
+
+var DeleteEventIntegrationRequest = &sieZH
+var DeleteEventIntegrationRequest_Name = &swBnR
+
+var DeleteEventIntegrationResponse = &smLrG
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_Arn = &s2KzY
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_Arn = &sgx0T
+var GetApplicationResponse_Id = &sWuKJ
+var GetApplicationResponse_Name = &sWAtd
+var GetApplicationResponse_Namespace = &sed1T
+var GetApplicationResponse_Description = &sQemU
+var GetApplicationResponse_ApplicationSourceConfig = &skJZw
+var GetApplicationResponse_Subscriptions = &sN2qf
+var GetApplicationResponse_Publications = &sUNMD
+var GetApplicationResponse_CreatedTime = &s6daQ
+var GetApplicationResponse_LastModifiedTime = &s5UbY
+var GetApplicationResponse_LastModifiedRegion = &sZdQF
+var GetApplicationResponse_Tags = &sOeck
+var GetApplicationResponse_Permissions = &sq7eK
+var GetApplicationResponse_IsService = &sX1I0
+var GetApplicationResponse_InitializationTimeout = &svHbF
+var GetApplicationResponse_ApplicationConfig = &steSW
+var GetApplicationResponse_IframeConfig = &szDNU
+var GetApplicationResponse_ApplicationType = &snyJg
+var GetApplicationResponse_AuthConfig = &sltBo
+
+var GetDataIntegrationRequest = &sIW51
+var GetDataIntegrationRequest_Identifier = &snNGz
+
+var GetDataIntegrationResponse = &s2920
+var GetDataIntegrationResponse_Arn = &sDI7o
+var GetDataIntegrationResponse_Id = &sysUZ
+var GetDataIntegrationResponse_Name = &swxZK
+var GetDataIntegrationResponse_Description = &sGR8C
+var GetDataIntegrationResponse_KmsKey = &suWMc
+var GetDataIntegrationResponse_SourceURI = &sgmZK
+var GetDataIntegrationResponse_ScheduleConfiguration = &sl84v
+var GetDataIntegrationResponse_Tags = &syxw6
+var GetDataIntegrationResponse_FileConfiguration = &slLH0
+var GetDataIntegrationResponse_ObjectConfiguration = &sDfAs
+
+var GetEventIntegrationRequest = &sirm9
+var GetEventIntegrationRequest_Name = &sWCR2
+
+var GetEventIntegrationResponse = &sg9Ty
+var GetEventIntegrationResponse_Name = &sw7Nl
+var GetEventIntegrationResponse_Description = &saxMT
+var GetEventIntegrationResponse_EventIntegrationArn = &sTb2o
+var GetEventIntegrationResponse_EventBridgeBus = &sfuTF
+var GetEventIntegrationResponse_EventFilter = &sVF0m
+var GetEventIntegrationResponse_Tags = &sd878
+
+var ListApplicationAssociationsRequest = &sksO6
+var ListApplicationAssociationsRequest_ApplicationId = &skbfZ
+var ListApplicationAssociationsRequest_NextToken = &s9ObN
+var ListApplicationAssociationsRequest_MaxResults = &sqdH8
+
+var ListApplicationAssociationsResponse = &s3led
+var ListApplicationAssociationsResponse_ApplicationAssociations = &s77SK
+var ListApplicationAssociationsResponse_NextToken = &sesWh
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_NextToken = &sCqVT
+var ListApplicationsRequest_MaxResults = &seCXC
+var ListApplicationsRequest_ApplicationType = &sa04Z
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_Applications = &se49I
+var ListApplicationsResponse_NextToken = &sW9TT
+
+var ListDataIntegrationAssociationsRequest = &ssxkd
+var ListDataIntegrationAssociationsRequest_DataIntegrationIdentifier = &sSWZA
+var ListDataIntegrationAssociationsRequest_NextToken = &srpaZ
+var ListDataIntegrationAssociationsRequest_MaxResults = &sGGl4
+
+var ListDataIntegrationAssociationsResponse = &s8Fvb
+var ListDataIntegrationAssociationsResponse_DataIntegrationAssociations = &suwFh
+var ListDataIntegrationAssociationsResponse_NextToken = &sudIU
+
+var ListDataIntegrationsRequest = &sgryw
+var ListDataIntegrationsRequest_NextToken = &sfBVi
+var ListDataIntegrationsRequest_MaxResults = &sdORQ
+
+var ListDataIntegrationsResponse = &shxt4
+var ListDataIntegrationsResponse_DataIntegrations = &sxy9A
+var ListDataIntegrationsResponse_NextToken = &sGP14
+
+var ListEventIntegrationAssociationsRequest = &siOQa
+var ListEventIntegrationAssociationsRequest_EventIntegrationName = &sZvxa
+var ListEventIntegrationAssociationsRequest_NextToken = &sDjQH
+var ListEventIntegrationAssociationsRequest_MaxResults = &sp6np
+
+var ListEventIntegrationAssociationsResponse = &sjvFm
+var ListEventIntegrationAssociationsResponse_EventIntegrationAssociations = &sZivn
+var ListEventIntegrationAssociationsResponse_NextToken = &swncL
+
+var ListEventIntegrationsRequest = &smsVv
+var ListEventIntegrationsRequest_NextToken = &shrFe
+var ListEventIntegrationsRequest_MaxResults = &suwkF
+
+var ListEventIntegrationsResponse = &sHhS8
+var ListEventIntegrationsResponse_EventIntegrations = &sgerr
+var ListEventIntegrationsResponse_NextToken = &sHR0r
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_Arn = &swQeP
+var UpdateApplicationRequest_Name = &swCKc
+var UpdateApplicationRequest_Description = &sUtzg
+var UpdateApplicationRequest_ApplicationSourceConfig = &sewfV
+var UpdateApplicationRequest_Subscriptions = &s6fjR
+var UpdateApplicationRequest_Publications = &sJU0i
+var UpdateApplicationRequest_Permissions = &sZpfq
+var UpdateApplicationRequest_IsService = &stcIW
+var UpdateApplicationRequest_InitializationTimeout = &sQpF8
+var UpdateApplicationRequest_ApplicationConfig = &sHgvW
+var UpdateApplicationRequest_IframeConfig = &sxmhU
+var UpdateApplicationRequest_ApplicationType = &sFkwi
+var UpdateApplicationRequest_AuthConfig = &sP9cd
+
+var UpdateApplicationResponse = &s2lom
+
+var UpdateDataIntegrationAssociationRequest = &siN2Y
+var UpdateDataIntegrationAssociationRequest_DataIntegrationIdentifier = &svzOX
+var UpdateDataIntegrationAssociationRequest_DataIntegrationAssociationIdentifier = &shEkv
+var UpdateDataIntegrationAssociationRequest_ExecutionConfiguration = &sA9lC
+
+var UpdateDataIntegrationAssociationResponse = &sziBg
+
+var UpdateDataIntegrationRequest = &syJlE
+var UpdateDataIntegrationRequest_Identifier = &ssNpW
+var UpdateDataIntegrationRequest_Name = &sQ3Y0
+var UpdateDataIntegrationRequest_Description = &sSe6F
+
+var UpdateDataIntegrationResponse = &sA3y9
+
+var UpdateEventIntegrationRequest = &sQZyn
+var UpdateEventIntegrationRequest_Name = &sUabT
+var UpdateEventIntegrationRequest_Description = &szmgx
+
+var UpdateEventIntegrationResponse = &sBGA8
+
+var AmazonAppIntegrationService = &smithy.ServiceSchema{Schema: &sm0Q0, Version: "2020-07-29"}

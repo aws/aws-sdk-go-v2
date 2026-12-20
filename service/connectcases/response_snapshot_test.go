@@ -107,6 +107,89 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_BatchCreateRelatedItem(t *testing.T) {
+	want := &BatchCreateRelatedItemOutput{
+		SuccessfulItems: []types.BatchCreateRelatedItemSuccessEntry{
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				RelatedItemId:  ptr.String("__RelatedItemId__"),
+				RelatedItemArn: ptr.String("__RelatedItemArn__"),
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				RelatedItemId:  ptr.String("__RelatedItemId__"),
+				RelatedItemArn: ptr.String("__RelatedItemArn__"),
+			},
+		},
+		FailedItems: []types.BatchCreateRelatedItemErrorEntry{
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchCreateRelatedItem.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
+		DomainId: ptr.String("__DomainId__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
+			},
+		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchCreateRelatedItem.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchGetCaseRule(t *testing.T) {
 	want := &BatchGetCaseRuleOutput{
 		CaseRules: []types.GetCaseRuleResponse{
@@ -222,10 +305,12 @@ func TestCheckResponseSnapshot_BatchGetCaseRule(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		CaseRules: []types.CaseRuleIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	})
@@ -304,10 +389,12 @@ func TestCheckResponseSnapshot_BatchGetField(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	})
@@ -366,6 +453,101 @@ func TestCheckResponseSnapshot_BatchPutFieldOptions(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_BatchUpdateCase(t *testing.T) {
+	want := &BatchUpdateCaseOutput{
+		SuccessfulCases: []types.BatchUpdateCaseSuccessEntry{
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+			},
+		},
+		FailedCases: []types.BatchUpdateCaseErrorEntry{
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifier{
+					CaseId:          ptr.String("__CaseId__"),
+					ReferenceNumber: ptr.String("__ReferenceNumber__"),
+					ReferenceId:     ptr.String("__ReferenceId__"),
+				},
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchUpdateCase.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchUpdateCase(context.Background(), &BatchUpdateCaseInput{
+		DomainId: ptr.String("__DomainId__"),
+		Cases: []types.BatchUpdateCaseIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		Fields: []types.FieldValueInput{
+			{
+				FieldIdentifier: &types.FieldIdentifierUnionMemberId{
+					Value: "__FieldIdentifierUnionMemberId__",
+				},
+				Value: &types.FieldValueUnionMemberStringValue{
+					Value: "__FieldValueUnionMemberStringValue__",
+				},
+			},
+			{
+				FieldIdentifier: &types.FieldIdentifierUnionMemberId{
+					Value: "__FieldIdentifierUnionMemberId__",
+				},
+				Value: &types.FieldValueUnionMemberStringValue{
+					Value: "__FieldValueUnionMemberStringValue__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		Title:       ptr.String("__Title__"),
+		Status:      ptr.String("__Status__"),
+		CustomerId:  ptr.String("__CustomerId__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchUpdateCase.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateCase(t *testing.T) {
 	want := &CreateCaseOutput{
 		CaseId:  ptr.String("__CaseId__"),
@@ -388,12 +570,14 @@ func TestCheckResponseSnapshot_CreateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
@@ -403,6 +587,10 @@ func TestCheckResponseSnapshot_CreateCase(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		CustomerId:   ptr.String("__CustomerId__"),
+		Title:        ptr.String("__Title__"),
+		Status:       ptr.String("__Status__"),
+		TemplateName: ptr.String("__TemplateName__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -549,10 +737,12 @@ func TestCheckResponseSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -562,10 +752,12 @@ func TestCheckResponseSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -579,10 +771,12 @@ func TestCheckResponseSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -592,10 +786,12 @@ func TestCheckResponseSnapshot_CreateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -638,6 +834,7 @@ func TestCheckResponseSnapshot_CreateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -665,14 +862,17 @@ func TestCheckResponseSnapshot_CreateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -720,8 +920,9 @@ func TestCheckResponseSnapshot_DeleteCase(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteCase(context.Background(), &DeleteCaseInput{
-		DomainId: ptr.String("__DomainId__"),
-		CaseId:   ptr.String("__CaseId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -742,8 +943,9 @@ func TestCheckResponseSnapshot_DeleteCaseRule(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteCaseRule(context.Background(), &DeleteCaseRuleInput{
-		DomainId:   ptr.String("__DomainId__"),
-		CaseRuleId: ptr.String("__CaseRuleId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseRuleId:     ptr.String("__CaseRuleId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -785,8 +987,9 @@ func TestCheckResponseSnapshot_DeleteField(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteField(context.Background(), &DeleteFieldInput{
-		DomainId: ptr.String("__DomainId__"),
-		FieldId:  ptr.String("__FieldId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		FieldId:        ptr.String("__FieldId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -807,8 +1010,9 @@ func TestCheckResponseSnapshot_DeleteLayout(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteLayout(context.Background(), &DeleteLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -829,9 +1033,10 @@ func TestCheckResponseSnapshot_DeleteRelatedItem(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteRelatedItem(context.Background(), &DeleteRelatedItemInput{
-		DomainId:      ptr.String("__DomainId__"),
-		CaseId:        ptr.String("__CaseId__"),
-		RelatedItemId: ptr.String("__RelatedItemId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		CaseId:         ptr.String("__CaseId__"),
+		RelatedItemId:  ptr.String("__RelatedItemId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -852,8 +1057,9 @@ func TestCheckResponseSnapshot_DeleteTemplate(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.DeleteTemplate(context.Background(), &DeleteTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -871,12 +1077,14 @@ func TestCheckResponseSnapshot_GetCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		TemplateId: ptr.String("__TemplateId__"),
@@ -898,13 +1106,16 @@ func TestCheckResponseSnapshot_GetCase(t *testing.T) {
 		DomainId: ptr.String("__DomainId__"),
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
-		NextToken: ptr.String("__NextToken__"),
+		NextToken:      ptr.String("__NextToken__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -949,6 +1160,11 @@ func TestCheckResponseSnapshot_GetCaseAuditEvents(t *testing.T) {
 					},
 					IamPrincipalArn: ptr.String("__IamPrincipalArn__"),
 				},
+				MergeMetadata: &types.AuditMergeMetadata{
+					MergeEventId:    ptr.String("__MergeEventId__"),
+					PrimaryCaseId:   ptr.String("__PrimaryCaseId__"),
+					SecondaryCaseId: ptr.String("__SecondaryCaseId__"),
+				},
 			},
 			{
 				EventId:         ptr.String("__EventId__"),
@@ -980,6 +1196,11 @@ func TestCheckResponseSnapshot_GetCaseAuditEvents(t *testing.T) {
 						Value: "__UserUnionMemberUserArn__",
 					},
 					IamPrincipalArn: ptr.String("__IamPrincipalArn__"),
+				},
+				MergeMetadata: &types.AuditMergeMetadata{
+					MergeEventId:    ptr.String("__MergeEventId__"),
+					PrimaryCaseId:   ptr.String("__PrimaryCaseId__"),
+					SecondaryCaseId: ptr.String("__SecondaryCaseId__"),
 				},
 			},
 		},
@@ -1014,12 +1235,15 @@ func TestCheckResponseSnapshot_GetCaseEventConfiguration(t *testing.T) {
 				CaseData: &types.CaseEventIncludedData{
 					Fields: []types.FieldIdentifier{
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 					},
+					AutoIncludeFields: types.AutoIncludeFields("All"),
 				},
 				RelatedItemData: &types.RelatedItemEventIncludedData{
 					IncludeContent: ptr.Bool(true),
@@ -1090,10 +1314,12 @@ func TestCheckResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1103,10 +1329,12 @@ func TestCheckResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1120,10 +1348,12 @@ func TestCheckResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1133,10 +1363,12 @@ func TestCheckResponseSnapshot_GetLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -1161,14 +1393,44 @@ func TestCheckResponseSnapshot_GetLayout(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.GetLayout(context.Background(), &GetLayoutInput{
-		DomainId: ptr.String("__DomainId__"),
-		LayoutId: ptr.String("__LayoutId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		LayoutId:       ptr.String("__LayoutId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetLayout.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetMergeCasesStatus(t *testing.T) {
+	want := &GetMergeCasesStatusOutput{
+		Status:        types.MergeStatus("IN_PROGRESS"),
+		PrimaryCaseId: ptr.String("__PrimaryCaseId__"),
+		SecondaryCaseIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetMergeCasesStatus.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetMergeCasesStatus(context.Background(), &GetMergeCasesStatusInput{
+		DomainId: ptr.String("__DomainId__"),
+		CaseId:   ptr.String("__CaseId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetMergeCasesStatus.response", err)
 	}
 }
 
@@ -1179,14 +1441,17 @@ func TestCheckResponseSnapshot_GetTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Tags: map[string]*string{
@@ -1230,8 +1495,9 @@ func TestCheckResponseSnapshot_GetTemplate(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.GetTemplate(context.Background(), &GetTemplateInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
+		DomainId:       ptr.String("__DomainId__"),
+		TemplateId:     ptr.String("__TemplateId__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1598,12 +1864,15 @@ func TestCheckResponseSnapshot_PutCaseEventConfiguration(t *testing.T) {
 				CaseData: &types.CaseEventIncludedData{
 					Fields: []types.FieldIdentifier{
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 						{
-							Id: ptr.String("__Id__"),
+							Id:   ptr.String("__Id__"),
+							Name: ptr.String("__Name__"),
 						},
 					},
+					AutoIncludeFields: types.AutoIncludeFields("All"),
 				},
 				RelatedItemData: &types.RelatedItemEventIncludedData{
 					IncludeContent: ptr.Bool(true),
@@ -1727,12 +1996,14 @@ func TestCheckResponseSnapshot_SearchCases(t *testing.T) {
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 					{
 						Id: ptr.String("__Id__"),
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 				},
 				Tags: map[string]*string{
@@ -1748,12 +2019,14 @@ func TestCheckResponseSnapshot_SearchCases(t *testing.T) {
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 					{
 						Id: ptr.String("__Id__"),
 						Value: &types.FieldValueUnionMemberStringValue{
 							Value: "__FieldValueUnionMemberStringValue__",
 						},
+						Name: ptr.String("__Name__"),
 					},
 				},
 				Tags: map[string]*string{
@@ -1783,6 +2056,7 @@ func TestCheckResponseSnapshot_SearchCases(t *testing.T) {
 					Value: &types.FieldValueUnionMemberStringValue{
 						Value: "__FieldValueUnionMemberStringValue__",
 					},
+					Name: ptr.String("__Name__"),
 				},
 			},
 		},
@@ -1798,10 +2072,12 @@ func TestCheckResponseSnapshot_SearchCases(t *testing.T) {
 		},
 		Fields: []types.FieldIdentifier{
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 			{
-				Id: ptr.String("__Id__"),
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
 			},
 		},
 	})
@@ -1888,12 +2164,76 @@ func TestCheckResponseSnapshot_SearchRelatedItems(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "SearchRelatedItems.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartMergeCases(t *testing.T) {
+	want := &StartMergeCasesOutput{}
+	status, header, body, err := serdeRespReadSnapshot("StartMergeCases.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartMergeCases(context.Background(), &StartMergeCasesInput{
+		DomainId: ptr.String("__DomainId__"),
+		CaseId:   ptr.String("__CaseId__"),
+		SecondaryCaseIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FieldsConfiguration: []types.FieldsConfiguration{
+			{
+				FieldIds: []types.FieldIdentifier{
+					{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+					{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SourceCaseId: ptr.String("__SourceCaseId__"),
+			},
+			{
+				FieldIds: []types.FieldIdentifier{
+					{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+					{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SourceCaseId: ptr.String("__SourceCaseId__"),
+			},
+		},
+		RelatedItemsConfiguration: &types.RelatedItemsConfiguration{
+			Comment:     ptr.Bool(true),
+			ConnectCase: ptr.Bool(true),
+			Contact:     ptr.Bool(true),
+			Custom:      ptr.Bool(true),
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartMergeCases.response", err)
 	}
 }
 
@@ -1965,17 +2305,23 @@ func TestCheckResponseSnapshot_UpdateCase(t *testing.T) {
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 			{
 				Id: ptr.String("__Id__"),
 				Value: &types.FieldValueUnionMemberStringValue{
 					Value: "__FieldValueUnionMemberStringValue__",
 				},
+				Name: ptr.String("__Name__"),
 			},
 		},
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		CustomerId:     ptr.String("__CustomerId__"),
+		Title:          ptr.String("__Title__"),
+		Status:         ptr.String("__Status__"),
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2029,6 +2375,7 @@ func TestCheckResponseSnapshot_UpdateCaseRule(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2058,6 +2405,7 @@ func TestCheckResponseSnapshot_UpdateField(t *testing.T) {
 				IsMultiline: ptr.Bool(true),
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2090,10 +2438,12 @@ func TestCheckResponseSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2103,10 +2453,12 @@ func TestCheckResponseSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2120,10 +2472,12 @@ func TestCheckResponseSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2133,10 +2487,12 @@ func TestCheckResponseSnapshot_UpdateLayout(t *testing.T) {
 								Name: ptr.String("__Name__"),
 								Fields: []types.FieldItem{
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 									{
-										Id: ptr.String("__Id__"),
+										Id:   ptr.String("__Id__"),
+										Name: ptr.String("__Name__"),
 									},
 								},
 							},
@@ -2145,6 +2501,7 @@ func TestCheckResponseSnapshot_UpdateLayout(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2198,6 +2555,7 @@ func TestCheckResponseSnapshot_UpdateRelatedItem(t *testing.T) {
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2223,14 +2581,17 @@ func TestCheckResponseSnapshot_UpdateTemplate(t *testing.T) {
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
 		LayoutConfiguration: &types.LayoutConfiguration{
-			DefaultLayout: ptr.String("__DefaultLayout__"),
+			DefaultLayout:     ptr.String("__DefaultLayout__"),
+			DefaultLayoutName: ptr.String("__DefaultLayoutName__"),
 		},
 		RequiredFields: []types.RequiredField{
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 			{
 				FieldId: ptr.String("__FieldId__"),
+				Name:    ptr.String("__Name__"),
 			},
 		},
 		Status: types.TemplateStatus("Active"),
@@ -2258,6 +2619,7 @@ func TestCheckResponseSnapshot_UpdateTemplate(t *testing.T) {
 				},
 			},
 		},
+		IdentifierType: types.IdentifierType("ID"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2279,16 +2641,29 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchGetCaseRule(context.Background(), &BatchGetCaseRuleInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		CaseRules: []types.CaseRuleIdentifier{
-			{
-				Id: ptr.String("__Id__"),
-			},
-			{
-				Id: ptr.String("__Id__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2314,30 +2689,29 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateCase(context.Background(), &CreateCaseInput{
-		DomainId:   ptr.String("__DomainId__"),
-		TemplateId: ptr.String("__TemplateId__"),
-		Fields: []types.FieldValue{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
+		DomainId: ptr.String("__DomainId__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
+			},
+		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
 			{
-				Id: ptr.String("__Id__"),
-				Value: &types.FieldValueUnionMemberStringValue{
-					Value: "__FieldValueUnionMemberStringValue__",
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
 				},
 			},
 			{
-				Id: ptr.String("__Id__"),
-				Value: &types.FieldValueUnionMemberStringValue{
-					Value: "__FieldValueUnionMemberStringValue__",
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
 				},
 			},
 		},
-		ClientToken: ptr.String("__ClientToken__"),
 		PerformedBy: &types.UserUnionMemberUserArn{
 			Value: "__UserUnionMemberUserArn__",
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2364,16 +2738,29 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchGetCaseRule(context.Background(), &BatchGetCaseRuleInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		CaseRules: []types.CaseRuleIdentifier{
-			{
-				Id: ptr.String("__Id__"),
-			},
-			{
-				Id: ptr.String("__Id__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2401,16 +2788,29 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchGetCaseRule(context.Background(), &BatchGetCaseRuleInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		CaseRules: []types.CaseRuleIdentifier{
-			{
-				Id: ptr.String("__Id__"),
-			},
-			{
-				Id: ptr.String("__Id__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2436,21 +2836,29 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchPutFieldOptions(context.Background(), &BatchPutFieldOptionsInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		FieldId:  ptr.String("__FieldId__"),
-		Options: []types.FieldOption{
-			{
-				Name:   ptr.String("__Name__"),
-				Value:  ptr.String("__Value__"),
-				Active: ptr.Bool(true),
-			},
-			{
-				Name:   ptr.String("__Name__"),
-				Value:  ptr.String("__Value__"),
-				Active: ptr.Bool(true),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2476,16 +2884,29 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchGetCaseRule(context.Background(), &BatchGetCaseRuleInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		CaseRules: []types.CaseRuleIdentifier{
-			{
-				Id: ptr.String("__Id__"),
-			},
-			{
-				Id: ptr.String("__Id__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2511,16 +2932,29 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchGetCaseRule(context.Background(), &BatchGetCaseRuleInput{
+	_, opErr := svc.BatchCreateRelatedItem(context.Background(), &BatchCreateRelatedItemInput{
 		DomainId: ptr.String("__DomainId__"),
-		CaseRules: []types.CaseRuleIdentifier{
-			{
-				Id: ptr.String("__Id__"),
-			},
-			{
-				Id: ptr.String("__Id__"),
+		Content: &types.RelatedItemInputContentMemberContact{
+			Value: types.Contact{
+				ContactArn: ptr.String("__ContactArn__"),
 			},
 		},
+		Cases: []types.BatchCreateRelatedItemIdentifier{
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+			{
+				CaseIdentifier: &types.CaseIdentifierUnionMemberCaseId{
+					Value: "__CaseIdentifierUnionMemberCaseId__",
+				},
+			},
+		},
+		PerformedBy: &types.UserUnionMemberUserArn{
+			Value: "__UserUnionMemberUserArn__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

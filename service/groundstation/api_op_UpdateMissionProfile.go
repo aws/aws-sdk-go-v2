@@ -41,8 +41,8 @@ type UpdateMissionProfileInput struct {
 	// Contact State Change event indicating the pass has finished.
 	ContactPostPassDurationSeconds *int32
 
-	// Amount of time after a contact ends that you'd like to receive a Ground Station
-	// Contact State Change event indicating the pass has finished.
+	// Amount of time prior to contact start you'd like to receive a Ground Station
+	// Contact State Change event indicating an upcoming pass.
 	ContactPrePassDurationSeconds *int32
 
 	// A list of lists of ARNs. Each list of ARNs is an edge, with a from  Config and
@@ -85,7 +85,9 @@ func (v *UpdateMissionProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ContactPrePassDurationSeconds != nil {
 		s.WriteInt32(schemas.UpdateMissionProfileRequest_contactPrePassDurationSeconds, *v.ContactPrePassDurationSeconds)
 	}
-	serializeDataflowEdgeList(s, schemas.UpdateMissionProfileRequest_dataflowEdges, v.DataflowEdges)
+	if v.DataflowEdges != nil {
+		serializeDataflowEdgeList(s, schemas.UpdateMissionProfileRequest_dataflowEdges, v.DataflowEdges)
+	}
 	if v.MinimumViableContactDurationSeconds != nil {
 		s.WriteInt32(schemas.UpdateMissionProfileRequest_minimumViableContactDurationSeconds, *v.MinimumViableContactDurationSeconds)
 	}
@@ -95,7 +97,9 @@ func (v *UpdateMissionProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateMissionProfileRequest_name, *v.Name)
 	}
-	serializeKmsKey(s, schemas.UpdateMissionProfileRequest_streamsKmsKey, v.StreamsKmsKey)
+	if v.StreamsKmsKey != nil {
+		serializeKmsKey(s, schemas.UpdateMissionProfileRequest_streamsKmsKey, v.StreamsKmsKey)
+	}
 	if v.StreamsKmsRole != nil {
 		s.WriteString(schemas.UpdateMissionProfileRequest_streamsKmsRole, *v.StreamsKmsRole)
 	}

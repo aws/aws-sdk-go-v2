@@ -298,6 +298,7 @@ func TestCheckResponseSnapshot_ContinueUpdateRollback(t *testing.T) {
 			"__Member__",
 		},
 		ClientRequestToken: ptr.String("__ClientRequestToken__"),
+		ForceRollback:      ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -737,6 +738,9 @@ func TestCheckResponseSnapshot_CreateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -940,6 +944,28 @@ func TestCheckResponseSnapshot_DeleteStackSet(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteStackSet.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteTypePolicy(t *testing.T) {
+	want := &DeleteTypePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteTypePolicy(context.Background(), &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTypePolicy.response", err)
 	}
 }
 
@@ -2092,6 +2118,7 @@ func TestCheckResponseSnapshot_DescribeStackSet(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			StackSetOutputBucketPath: ptr.String("__StackSetOutputBucketPath__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeStackSet.response")
@@ -2162,7 +2189,46 @@ func TestCheckResponseSnapshot_DescribeStackSetOperation(t *testing.T) {
 			},
 			StatusReason: ptr.String("__StatusReason__"),
 			StatusDetails: &types.StackSetOperationStatusDetails{
+				Stages: &types.Stages{
+					RoleProvisioning: &types.RoleProvisioning{
+						Status:                 types.StageStatus("PENDING"),
+						SucceededAccountsCount: ptr.Int32(1),
+						FailedAccountsCount:    ptr.Int32(1),
+						CompletedAccountsCount: ptr.Int32(1),
+						PendingAccountsCount:   ptr.Int32(1),
+						PercentageCompleted:    ptr.Float64(1.0),
+					},
+					StackInstancesDeployment: &types.StackInstancesDeployment{
+						Status:                       types.StageStatus("PENDING"),
+						SucceededStackInstancesCount: ptr.Int32(1),
+						FailedStackInstancesCount:    ptr.Int32(1),
+						CompletedStackInstancesCount: ptr.Int32(1),
+						PendingStackInstancesCount:   ptr.Int32(1),
+						CancelledStackInstancesCount: ptr.Int32(1),
+						SkippedStackInstancesCount:   ptr.Int32(1),
+						PercentageCompleted:          ptr.Float64(1.0),
+					},
+				},
+				TotalAccountsCount:        ptr.Int32(1),
+				TotalStackInstancesCount:  ptr.Int32(1),
 				FailedStackInstancesCount: ptr.Int32(1),
+			},
+			RegionalStatusDetails: map[string]types.RegionalStatusDetail{
+				"key0": {
+					Stages: &types.RegionalStages{
+						RegionalStackInstancesDeployment: &types.RegionalStackInstancesDeployment{
+							Status:                       types.StageStatus("PENDING"),
+							SucceededStackInstancesCount: ptr.Int32(1),
+							FailedStackInstancesCount:    ptr.Int32(1),
+							CompletedStackInstancesCount: ptr.Int32(1),
+							PendingStackInstancesCount:   ptr.Int32(1),
+							CancelledStackInstancesCount: ptr.Int32(1),
+							SkippedStackInstancesCount:   ptr.Int32(1),
+							TotalStackInstancesCount:     ptr.Int32(1),
+							PercentageCompleted:          ptr.Float64(1.0),
+						},
+					},
+				},
 			},
 		},
 	}
@@ -2286,6 +2352,7 @@ func TestCheckResponseSnapshot_DescribeStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 			{
 				StackId:     ptr.String("__StackId__"),
@@ -2383,6 +2450,7 @@ func TestCheckResponseSnapshot_DescribeStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2956,6 +3024,33 @@ func TestCheckResponseSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetTypePolicy(t *testing.T) {
+	want := &GetTypePolicyOutput{
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+		OrganizationId: ptr.String("__OrganizationId__"),
+		OwnerAccountId: ptr.String("__OwnerAccountId__"),
+		UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetTypePolicy(context.Background(), &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetTypePolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ImportStacksToStackSet(t *testing.T) {
 	want := &ImportStacksToStackSetOutput{
 		OperationId: ptr.String("__OperationId__"),
@@ -3156,6 +3251,7 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 			{
 				HookResultId:               ptr.String("__HookResultId__"),
@@ -3171,6 +3267,7 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3184,11 +3281,12 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListHookResults(context.Background(), &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3851,6 +3949,28 @@ func TestCheckResponseSnapshot_ListStackSetOperations(t *testing.T) {
 				EndTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:      ptr.String("__StatusReason__"),
 				StatusDetails: &types.StackSetOperationStatusDetails{
+					Stages: &types.Stages{
+						RoleProvisioning: &types.RoleProvisioning{
+							Status:                 types.StageStatus("PENDING"),
+							SucceededAccountsCount: ptr.Int32(1),
+							FailedAccountsCount:    ptr.Int32(1),
+							CompletedAccountsCount: ptr.Int32(1),
+							PendingAccountsCount:   ptr.Int32(1),
+							PercentageCompleted:    ptr.Float64(1.0),
+						},
+						StackInstancesDeployment: &types.StackInstancesDeployment{
+							Status:                       types.StageStatus("PENDING"),
+							SucceededStackInstancesCount: ptr.Int32(1),
+							FailedStackInstancesCount:    ptr.Int32(1),
+							CompletedStackInstancesCount: ptr.Int32(1),
+							PendingStackInstancesCount:   ptr.Int32(1),
+							CancelledStackInstancesCount: ptr.Int32(1),
+							SkippedStackInstancesCount:   ptr.Int32(1),
+							PercentageCompleted:          ptr.Float64(1.0),
+						},
+					},
+					TotalAccountsCount:        ptr.Int32(1),
+					TotalStackInstancesCount:  ptr.Int32(1),
 					FailedStackInstancesCount: ptr.Int32(1),
 				},
 				OperationPreferences: &types.StackSetOperationPreferences{
@@ -3874,6 +3994,28 @@ func TestCheckResponseSnapshot_ListStackSetOperations(t *testing.T) {
 				EndTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:      ptr.String("__StatusReason__"),
 				StatusDetails: &types.StackSetOperationStatusDetails{
+					Stages: &types.Stages{
+						RoleProvisioning: &types.RoleProvisioning{
+							Status:                 types.StageStatus("PENDING"),
+							SucceededAccountsCount: ptr.Int32(1),
+							FailedAccountsCount:    ptr.Int32(1),
+							CompletedAccountsCount: ptr.Int32(1),
+							PendingAccountsCount:   ptr.Int32(1),
+							PercentageCompleted:    ptr.Float64(1.0),
+						},
+						StackInstancesDeployment: &types.StackInstancesDeployment{
+							Status:                       types.StageStatus("PENDING"),
+							SucceededStackInstancesCount: ptr.Int32(1),
+							FailedStackInstancesCount:    ptr.Int32(1),
+							CompletedStackInstancesCount: ptr.Int32(1),
+							PendingStackInstancesCount:   ptr.Int32(1),
+							CancelledStackInstancesCount: ptr.Int32(1),
+							SkippedStackInstancesCount:   ptr.Int32(1),
+							PercentageCompleted:          ptr.Float64(1.0),
+						},
+					},
+					TotalAccountsCount:        ptr.Int32(1),
+					TotalStackInstancesCount:  ptr.Int32(1),
 					FailedStackInstancesCount: ptr.Int32(1),
 				},
 				OperationPreferences: &types.StackSetOperationPreferences{
@@ -4010,6 +4152,7 @@ func TestCheckResponseSnapshot_ListStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 			{
 				StackId:             ptr.String("__StackId__"),
@@ -4036,6 +4179,7 @@ func TestCheckResponseSnapshot_ListStacks(t *testing.T) {
 						OperationId:   ptr.String("__OperationId__"),
 					},
 				},
+				AliasName: ptr.String("__AliasName__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4237,6 +4381,29 @@ func TestCheckResponseSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutTypePolicy(t *testing.T) {
+	want := &PutTypePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutTypePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutTypePolicy(context.Background(), &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutTypePolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RecordHandlerProgress(t *testing.T) {
 	want := &RecordHandlerProgressOutput{}
 	status, header, body, err := serdeRespReadSnapshot("RecordHandlerProgress.response")
@@ -4319,6 +4486,27 @@ func TestCheckResponseSnapshot_RegisterType(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_RemoveAlias(t *testing.T) {
+	want := &RemoveAliasOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RemoveAlias.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RemoveAlias(context.Background(), &RemoveAliasInput{
+		AliasName: ptr.String("__AliasName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RemoveAlias.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RollbackStack(t *testing.T) {
 	want := &RollbackStackOutput{
 		StackId:     ptr.String("__StackId__"),
@@ -4347,6 +4535,28 @@ func TestCheckResponseSnapshot_RollbackStack(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RollbackStack.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SetAlias(t *testing.T) {
+	want := &SetAliasOutput{}
+	status, header, body, err := serdeRespReadSnapshot("SetAlias.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetAlias(context.Background(), &SetAliasInput{
+		StackName: ptr.String("__StackName__"),
+		AliasName: ptr.String("__AliasName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetAlias.response", err)
 	}
 }
 
@@ -4838,6 +5048,10 @@ func TestCheckResponseSnapshot_UpdateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		UseAdminExecutionRole:     ptr.Bool(true),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5206,6 +5420,9 @@ func TestCheckResponseSnapshot_Error_CreatedButModifiedException(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5639,6 +5856,9 @@ func TestCheckResponseSnapshot_Error_NameAlreadyExistsException(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -6362,5 +6582,62 @@ func TestCheckResponseSnapshot_Error_TypeNotFoundException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "TypeNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_TypePolicyNotFoundException(t *testing.T) {
+	want := &types.TypePolicyNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("TypePolicyNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetTypePolicy(context.Background(), &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.TypePolicyNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.TypePolicyNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "TypePolicyNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.PutTypePolicy(context.Background(), &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ValidationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ValidationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ValidationException.error", err)
 	}
 }

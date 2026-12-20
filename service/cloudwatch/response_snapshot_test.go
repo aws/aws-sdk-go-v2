@@ -400,6 +400,27 @@ func TestCheckResponseSnapshot_DeleteInsightRules(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteMetricDataQueryDefinition(t *testing.T) {
+	want := &DeleteMetricDataQueryDefinitionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteMetricDataQueryDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteMetricDataQueryDefinition(context.Background(), &DeleteMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteMetricDataQueryDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteMetricStream(t *testing.T) {
 	want := &DeleteMetricStreamOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteMetricStream.response")
@@ -576,6 +597,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 				ActionsSuppressor:                ptr.String("__ActionsSuppressor__"),
 				ActionsSuppressorWaitPeriod:      ptr.Int32(1),
 				ActionsSuppressorExtensionPeriod: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				ActionsEnabled: ptr.Bool(true),
@@ -606,6 +640,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 				ActionsSuppressor:                ptr.String("__ActionsSuppressor__"),
 				ActionsSuppressorWaitPeriod:      ptr.Int32(1),
 				ActionsSuppressorExtensionPeriod: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		MetricAlarms: []types.MetricAlarm{
@@ -729,6 +776,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 					},
 				},
 				EvaluationInterval: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				AlarmName:                          ptr.String("__AlarmName__"),
@@ -850,6 +910,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 					},
 				},
 				EvaluationInterval: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		LogAlarms: []types.LogAlarm{
@@ -913,6 +986,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 					WarmUpPeriodDurationInMinutes:            ptr.Int32(1),
 					OnlyStartEvaluatingAfterWarmUpPeriodEnds: ptr.Bool(true),
 				},
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				AlarmName:                          ptr.String("__AlarmName__"),
@@ -973,6 +1059,19 @@ func TestCheckResponseSnapshot_DescribeAlarms(t *testing.T) {
 				WarmUpConfiguration: &types.WarmUpConfiguration{
 					WarmUpPeriodDurationInMinutes:            ptr.Int32(1),
 					OnlyStartEvaluatingAfterWarmUpPeriodEnds: ptr.Bool(true),
+				},
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -1134,6 +1233,19 @@ func TestCheckResponseSnapshot_DescribeAlarmsForMetric(t *testing.T) {
 					},
 				},
 				EvaluationInterval: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				AlarmName:                          ptr.String("__AlarmName__"),
@@ -1255,6 +1367,19 @@ func TestCheckResponseSnapshot_DescribeAlarmsForMetric(t *testing.T) {
 					},
 				},
 				EvaluationInterval: ptr.Int32(1),
+				ActionConfiguration: &types.ActionConfiguration{
+					AlarmTagsPropagation: &types.AlarmTagsPropagation{
+						Enabled: ptr.Bool(true),
+						IncludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTagKeys: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 	}
@@ -1321,7 +1446,9 @@ func TestCheckResponseSnapshot_DescribeAnomalyDetectors(t *testing.T) {
 							EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 						},
 					},
-					MetricTimezone: ptr.String("__MetricTimezone__"),
+					MetricTimezone:           ptr.String("__MetricTimezone__"),
+					AdaptationSpeed:          types.AnomalyDetectorAdaptationSpeed("FAST"),
+					OutlierFilteringStrength: types.AnomalyDetectorOutlierFilteringStrength("MINIMAL"),
 				},
 				StateValue: types.AnomalyDetectorStateValue("PENDING_TRAINING"),
 				MetricCharacteristics: &types.MetricCharacteristics{
@@ -1428,7 +1555,9 @@ func TestCheckResponseSnapshot_DescribeAnomalyDetectors(t *testing.T) {
 							EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 						},
 					},
-					MetricTimezone: ptr.String("__MetricTimezone__"),
+					MetricTimezone:           ptr.String("__MetricTimezone__"),
+					AdaptationSpeed:          types.AnomalyDetectorAdaptationSpeed("FAST"),
+					OutlierFilteringStrength: types.AnomalyDetectorOutlierFilteringStrength("MINIMAL"),
 				},
 				StateValue: types.AnomalyDetectorStateValue("PENDING_TRAINING"),
 				MetricCharacteristics: &types.MetricCharacteristics{
@@ -2074,6 +2203,35 @@ func TestCheckResponseSnapshot_GetMetricData(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetMetricDataQueryDefinition(t *testing.T) {
+	want := &GetMetricDataQueryDefinitionOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Path:       ptr.String("__Path__"),
+		Expression: ptr.String("__Expression__"),
+		Type:       types.QueryType("PROMQL"),
+		CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetMetricDataQueryDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetMetricDataQueryDefinition(context.Background(), &GetMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetMetricDataQueryDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetMetricStatistics(t *testing.T) {
 	want := &GetMetricStatisticsOutput{
 		Label: ptr.String("__Label__"),
@@ -2302,8 +2460,9 @@ func TestCheckResponseSnapshot_GetOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
-		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetOTelEnrichment.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2486,6 +2645,44 @@ func TestCheckResponseSnapshot_ListManagedInsightRules(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListManagedInsightRules.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListMetricDataQueryDefinitions(t *testing.T) {
+	want := &ListMetricDataQueryDefinitionsOutput{
+		Items: []types.MetricDataQueryDefinitionSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Path:      ptr.String("__Path__"),
+				Type:      types.QueryType("PROMQL"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Path:      ptr.String("__Path__"),
+				Type:      types.QueryType("PROMQL"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListMetricDataQueryDefinitions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListMetricDataQueryDefinitions(context.Background(), &ListMetricDataQueryDefinitionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListMetricDataQueryDefinitions.response", err)
 	}
 }
 
@@ -2721,7 +2918,9 @@ func TestCheckResponseSnapshot_PutAnomalyDetector(t *testing.T) {
 					EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
-			MetricTimezone: ptr.String("__MetricTimezone__"),
+			MetricTimezone:           ptr.String("__MetricTimezone__"),
+			AdaptationSpeed:          types.AnomalyDetectorAdaptationSpeed("FAST"),
+			OutlierFilteringStrength: types.AnomalyDetectorOutlierFilteringStrength("MINIMAL"),
 		},
 		MetricCharacteristics: &types.MetricCharacteristics{
 			PeriodicSpikes: ptr.Bool(true),
@@ -2849,6 +3048,19 @@ func TestCheckResponseSnapshot_PutCompositeAlarm(t *testing.T) {
 		ActionsSuppressor:                ptr.String("__ActionsSuppressor__"),
 		ActionsSuppressorWaitPeriod:      ptr.Int32(1),
 		ActionsSuppressorExtensionPeriod: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3006,6 +3218,19 @@ func TestCheckResponseSnapshot_PutLogAlarm(t *testing.T) {
 		WarmUpConfiguration: &types.WarmUpConfiguration{
 			WarmUpPeriodDurationInMinutes:            ptr.Int32(1),
 			OnlyStartEvaluatingAfterWarmUpPeriodEnds: ptr.Bool(true),
+		},
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 	})
 	if err != nil {
@@ -3213,6 +3438,19 @@ func TestCheckResponseSnapshot_PutMetricAlarm(t *testing.T) {
 			},
 		},
 		EvaluationInterval: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3458,6 +3696,48 @@ func TestCheckResponseSnapshot_PutMetricData(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutMetricDataQueryDefinition(t *testing.T) {
+	want := &PutMetricDataQueryDefinitionOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Path:       ptr.String("__Path__"),
+		Expression: ptr.String("__Expression__"),
+		Type:       types.QueryType("PROMQL"),
+		CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutMetricDataQueryDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutMetricDataQueryDefinition(context.Background(), &PutMetricDataQueryDefinitionInput{
+		Id:         ptr.String("__Id__"),
+		Path:       ptr.String("__Path__"),
+		Expression: ptr.String("__Expression__"),
+		Type:       types.QueryType("PROMQL"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutMetricDataQueryDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutMetricStream(t *testing.T) {
 	want := &PutMetricStreamOutput{
 		Arn: ptr.String("__Arn__"),
@@ -3643,8 +3923,9 @@ func TestCheckResponseSnapshot_StartOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
-		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("StartOTelEnrichment.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3687,6 +3968,7 @@ func TestCheckResponseSnapshot_StartOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3829,8 +4111,9 @@ func TestCheckResponseSnapshot_UpdateOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
-		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateOTelEnrichment.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3873,6 +4156,7 @@ func TestCheckResponseSnapshot_UpdateOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4963,6 +5247,7 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

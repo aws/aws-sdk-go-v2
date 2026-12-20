@@ -4,7891 +4,5890 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DeleteRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DeleteRecommendationPreferences",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRecommendationExportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DescribeRecommendationExportJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportAutoScalingGroupRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportAutoScalingGroupRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportEBSVolumeRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEBSVolumeRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportEC2InstanceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEC2InstanceRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportECSServiceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportECSServiceRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportIdleRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportIdleRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportLambdaFunctionRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLambdaFunctionRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportLicenseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLicenseRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExportRDSDatabaseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportRDSDatabaseRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutoScalingGroupRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetAutoScalingGroupRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEBSVolumeRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEBSVolumeRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEC2InstanceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2InstanceRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEC2RecommendationProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2RecommendationProjectedMetrics",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetECSServiceRecommendationProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendationProjectedMetrics",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetECSServiceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEffectiveRecommendationPreferences",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEnrollmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEnrollmentStatusesForOrganization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatusesForOrganization",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetIdleRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetIdleRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLambdaFunctionRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLambdaFunctionRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLicenseRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRDSDatabaseRecommendationProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendationProjectedMetrics",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRDSDatabaseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationPreferences",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRecommendationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PutRecommendationPreferences",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEnrollmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UpdateEnrollmentStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ComputeOptimizerService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ComputeOptimizerService",
-}, smithy.ShapeTypeService, 0)
-
-var ComputeOptimizerService = smithy.NewServiceSchema(_ComputeOptimizerService, "2019-11-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccountEnrollmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AccountEnrollmentStatus",
-}, smithy.ShapeTypeStructure, 4)
-var AccountEnrollmentStatus_accountId *smithy.Schema
-
-var AccountEnrollmentStatus_status *smithy.Schema
-
-var AccountEnrollmentStatus_statusReason *smithy.Schema
-
-var AccountEnrollmentStatus_lastUpdatedTimestamp *smithy.Schema
-
-var _AccountEnrollmentStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AccountEnrollmentStatuses",
-}, smithy.ShapeTypeList, 1)
-var _AccountEnrollmentStatuses_member *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AccountIds",
-}, smithy.ShapeTypeList, 1)
-var _AccountIds_member *smithy.Schema
-
-var _AllocatedStorage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AllocatedStorage",
-}, smithy.ShapeTypeInteger, 0)
-
-var AllocationStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AllocationStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var AllocationStrategy_PRIORITIZED *smithy.Schema
-
-var AllocationStrategy_LOWEST_PRICE *smithy.Schema
-
-var AsgType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AsgType",
-}, smithy.ShapeTypeEnum, 2)
-var AsgType_SINGLE_INSTANCE_TYPE *smithy.Schema
-
-var AsgType_MIXED_INSTANCE_TYPE *smithy.Schema
-
-var AutoScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingConfiguration",
-}, smithy.ShapeTypeEnum, 2)
-var AutoScalingConfiguration_TARGET_TRACKING_SCALING_CPU *smithy.Schema
-
-var AutoScalingConfiguration_TARGET_TRACKING_SCALING_MEMORY *smithy.Schema
-
-var _AutoScalingGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AutoScalingGroupArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupArns",
-}, smithy.ShapeTypeList, 1)
-var _AutoScalingGroupArns_member *smithy.Schema
-
-var AutoScalingGroupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var AutoScalingGroupConfiguration_desiredCapacity *smithy.Schema
-
-var AutoScalingGroupConfiguration_minSize *smithy.Schema
-
-var AutoScalingGroupConfiguration_maxSize *smithy.Schema
-
-var AutoScalingGroupConfiguration_instanceType *smithy.Schema
-
-var AutoScalingGroupConfiguration_allocationStrategy *smithy.Schema
-
-var AutoScalingGroupConfiguration_estimatedInstanceHourReductionPercentage *smithy.Schema
-
-var AutoScalingGroupConfiguration_type *smithy.Schema
-
-var AutoScalingGroupConfiguration_mixedInstanceTypes *smithy.Schema
-
-var AutoScalingGroupEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var AutoScalingGroupEstimatedMonthlySavings_currency *smithy.Schema
-
-var AutoScalingGroupEstimatedMonthlySavings_value *smithy.Schema
-
-var _AutoScalingGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var AutoScalingGroupRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupRecommendation",
-}, smithy.ShapeTypeStructure, 13)
-var AutoScalingGroupRecommendation_accountId *smithy.Schema
-
-var AutoScalingGroupRecommendation_autoScalingGroupArn *smithy.Schema
-
-var AutoScalingGroupRecommendation_autoScalingGroupName *smithy.Schema
-
-var AutoScalingGroupRecommendation_finding *smithy.Schema
-
-var AutoScalingGroupRecommendation_utilizationMetrics *smithy.Schema
-
-var AutoScalingGroupRecommendation_lookBackPeriodInDays *smithy.Schema
-
-var AutoScalingGroupRecommendation_currentConfiguration *smithy.Schema
-
-var AutoScalingGroupRecommendation_currentInstanceGpuInfo *smithy.Schema
-
-var AutoScalingGroupRecommendation_recommendationOptions *smithy.Schema
-
-var AutoScalingGroupRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var AutoScalingGroupRecommendation_currentPerformanceRisk *smithy.Schema
-
-var AutoScalingGroupRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var AutoScalingGroupRecommendation_inferredWorkloadTypes *smithy.Schema
-
-var AutoScalingGroupRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupRecommendationOption",
-}, smithy.ShapeTypeStructure, 8)
-var AutoScalingGroupRecommendationOption_configuration *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_instanceGpuInfo *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_projectedUtilizationMetrics *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_performanceRisk *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_rank *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_savingsOpportunity *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var AutoScalingGroupRecommendationOption_migrationEffort *smithy.Schema
-
-var _AutoScalingGroupRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _AutoScalingGroupRecommendationOptions_member *smithy.Schema
-
-var _AutoScalingGroupRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _AutoScalingGroupRecommendations_member *smithy.Schema
-
-var AutoScalingGroupSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "AutoScalingGroupSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var AutoScalingGroupSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var AutoScalingGroupSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var _Code = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Code",
-}, smithy.ShapeTypeString, 0)
-
-var ContainerConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ContainerConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerConfiguration_containerName *smithy.Schema
-
-var ContainerConfiguration_memorySizeConfiguration *smithy.Schema
-
-var ContainerConfiguration_cpu *smithy.Schema
-
-var _ContainerConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ContainerConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _ContainerConfigurations_member *smithy.Schema
-
-var _ContainerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ContainerName",
-}, smithy.ShapeTypeString, 0)
-
-var ContainerRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ContainerRecommendation",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerRecommendation_containerName *smithy.Schema
-
-var ContainerRecommendation_memorySizeConfiguration *smithy.Schema
-
-var ContainerRecommendation_cpu *smithy.Schema
-
-var _ContainerRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ContainerRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _ContainerRecommendations_member *smithy.Schema
-
-var _CpuSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CpuSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var CpuVendorArchitecture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CpuVendorArchitecture",
-}, smithy.ShapeTypeEnum, 2)
-var CpuVendorArchitecture_AWS_ARM64 *smithy.Schema
-
-var CpuVendorArchitecture_CURRENT *smithy.Schema
-
-var _CpuVendorArchitectures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CpuVendorArchitectures",
-}, smithy.ShapeTypeList, 1)
-var _CpuVendorArchitectures_member *smithy.Schema
-
-var _CreationTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CreationTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Currency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Currency",
-}, smithy.ShapeTypeEnum, 2)
-var Currency_USD *smithy.Schema
-
-var Currency_CNY *smithy.Schema
-
-var _CurrentDBInstanceClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CurrentDBInstanceClass",
-}, smithy.ShapeTypeString, 0)
-
-var _CurrentInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CurrentInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var CurrentPerformanceRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CurrentPerformanceRisk",
-}, smithy.ShapeTypeEnum, 4)
-var CurrentPerformanceRisk_VERY_LOW *smithy.Schema
-
-var CurrentPerformanceRisk_LOW *smithy.Schema
-
-var CurrentPerformanceRisk_MEDIUM *smithy.Schema
-
-var CurrentPerformanceRisk_HIGH *smithy.Schema
-
-var CurrentPerformanceRiskRatings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CurrentPerformanceRiskRatings",
-}, smithy.ShapeTypeStructure, 4)
-var CurrentPerformanceRiskRatings_high *smithy.Schema
-
-var CurrentPerformanceRiskRatings_medium *smithy.Schema
-
-var CurrentPerformanceRiskRatings_low *smithy.Schema
-
-var CurrentPerformanceRiskRatings_veryLow *smithy.Schema
-
-var CustomizableMetricHeadroom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CustomizableMetricHeadroom",
-}, smithy.ShapeTypeEnum, 4)
-var CustomizableMetricHeadroom_PERCENT_30 *smithy.Schema
-
-var CustomizableMetricHeadroom_PERCENT_20 *smithy.Schema
-
-var CustomizableMetricHeadroom_PERCENT_10 *smithy.Schema
-
-var CustomizableMetricHeadroom_PERCENT_0 *smithy.Schema
-
-var CustomizableMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CustomizableMetricName",
-}, smithy.ShapeTypeEnum, 2)
-var CustomizableMetricName_CPU_UTILIZATION *smithy.Schema
-
-var CustomizableMetricName_MEMORY_UTILIZATION *smithy.Schema
-
-var CustomizableMetricParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CustomizableMetricParameters",
-}, smithy.ShapeTypeStructure, 2)
-var CustomizableMetricParameters_threshold *smithy.Schema
-
-var CustomizableMetricParameters_headroom *smithy.Schema
-
-var CustomizableMetricThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "CustomizableMetricThreshold",
-}, smithy.ShapeTypeEnum, 3)
-var CustomizableMetricThreshold_P90 *smithy.Schema
-
-var CustomizableMetricThreshold_P95 *smithy.Schema
-
-var CustomizableMetricThreshold_P99_5 *smithy.Schema
-
-var _DBClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DBClusterIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _DBInstanceClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DBInstanceClass",
-}, smithy.ShapeTypeString, 0)
-
-var DBStorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DBStorageConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var DBStorageConfiguration_storageType *smithy.Schema
-
-var DBStorageConfiguration_allocatedStorage *smithy.Schema
-
-var DBStorageConfiguration_iops *smithy.Schema
-
-var DBStorageConfiguration_maxAllocatedStorage *smithy.Schema
-
-var DBStorageConfiguration_storageThroughput *smithy.Schema
-
-var _DesiredCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DesiredCapacity",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DestinationBucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DestinationBucket",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DestinationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationKeyPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DestinationKeyPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 2)
-var Dimension_SAVINGS_VALUE *smithy.Schema
-
-var Dimension_SAVINGS_VALUE_AFTER_DISCOUNT *smithy.Schema
-
-var EBSEffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSEffectiveRecommendationPreferences",
-}, smithy.ShapeTypeStructure, 2)
-var EBSEffectiveRecommendationPreferences_savingsEstimationMode *smithy.Schema
-
-var EBSEffectiveRecommendationPreferences_lookBackPeriod *smithy.Schema
-
-var EBSEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var EBSEstimatedMonthlySavings_currency *smithy.Schema
-
-var EBSEstimatedMonthlySavings_value *smithy.Schema
-
-var EBSFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSFilter",
-}, smithy.ShapeTypeStructure, 2)
-var EBSFilter_name *smithy.Schema
-
-var EBSFilter_values *smithy.Schema
-
-var EBSFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSFilterName",
-}, smithy.ShapeTypeEnum, 1)
-var EBSFilterName_FINDING *smithy.Schema
-
-var _EBSFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSFilters",
-}, smithy.ShapeTypeList, 1)
-var _EBSFilters_member *smithy.Schema
-
-var EBSFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSFinding",
-}, smithy.ShapeTypeEnum, 2)
-var EBSFinding_OPTIMIZED *smithy.Schema
-
-var EBSFinding_NOT_OPTIMIZED *smithy.Schema
-
-var EBSMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSMetricName",
-}, smithy.ShapeTypeEnum, 6)
-var EBSMetricName_VOLUME_READ_OPS_PER_SECOND *smithy.Schema
-
-var EBSMetricName_VOLUME_WRITE_OPS_PER_SECOND *smithy.Schema
-
-var EBSMetricName_VOLUME_READ_BYTES_PER_SECOND *smithy.Schema
-
-var EBSMetricName_VOLUME_WRITE_BYTES_PER_SECOND *smithy.Schema
-
-var EBSMetricName_VOLUME_IOPS_EXCEEDED *smithy.Schema
-
-var EBSMetricName_VOLUME_THROUGHPUT_EXCEEDED *smithy.Schema
-
-var EBSSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSSavingsEstimationMode",
-}, smithy.ShapeTypeStructure, 1)
-var EBSSavingsEstimationMode_source *smithy.Schema
-
-var EBSSavingsEstimationModeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSSavingsEstimationModeSource",
-}, smithy.ShapeTypeEnum, 3)
-var EBSSavingsEstimationModeSource_PUBLIC_PRICING *smithy.Schema
-
-var EBSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING *smithy.Schema
-
-var EBSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB *smithy.Schema
-
-var EBSSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var EBSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var EBSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var EBSUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSUtilizationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var EBSUtilizationMetric_name *smithy.Schema
-
-var EBSUtilizationMetric_statistic *smithy.Schema
-
-var EBSUtilizationMetric_value *smithy.Schema
-
-var _EBSUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EBSUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _EBSUtilizationMetrics_member *smithy.Schema
-
-var ECSEffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSEffectiveRecommendationPreferences",
-}, smithy.ShapeTypeStructure, 2)
-var ECSEffectiveRecommendationPreferences_savingsEstimationMode *smithy.Schema
-
-var ECSEffectiveRecommendationPreferences_lookBackPeriod *smithy.Schema
-
-var ECSEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var ECSEstimatedMonthlySavings_currency *smithy.Schema
-
-var ECSEstimatedMonthlySavings_value *smithy.Schema
-
-var ECSSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSSavingsEstimationMode",
-}, smithy.ShapeTypeStructure, 1)
-var ECSSavingsEstimationMode_source *smithy.Schema
-
-var ECSSavingsEstimationModeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSSavingsEstimationModeSource",
-}, smithy.ShapeTypeEnum, 3)
-var ECSSavingsEstimationModeSource_PUBLIC_PRICING *smithy.Schema
-
-var ECSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING *smithy.Schema
-
-var ECSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB *smithy.Schema
-
-var ECSSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var ECSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var ECSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var ECSServiceLaunchType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceLaunchType",
-}, smithy.ShapeTypeEnum, 2)
-var ECSServiceLaunchType_EC2 *smithy.Schema
-
-var ECSServiceLaunchType_FARGATE *smithy.Schema
-
-var ECSServiceMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceMetricName",
-}, smithy.ShapeTypeEnum, 2)
-var ECSServiceMetricName_CPU *smithy.Schema
-
-var ECSServiceMetricName_MEMORY *smithy.Schema
-
-var ECSServiceMetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceMetricStatistic",
-}, smithy.ShapeTypeEnum, 2)
-var ECSServiceMetricStatistic_MAXIMUM *smithy.Schema
-
-var ECSServiceMetricStatistic_AVERAGE *smithy.Schema
-
-var ECSServiceProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceProjectedMetric",
-}, smithy.ShapeTypeStructure, 4)
-var ECSServiceProjectedMetric_name *smithy.Schema
-
-var ECSServiceProjectedMetric_timestamps *smithy.Schema
-
-var ECSServiceProjectedMetric_upperBoundValues *smithy.Schema
-
-var ECSServiceProjectedMetric_lowerBoundValues *smithy.Schema
-
-var _ECSServiceProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceProjectedMetrics_member *smithy.Schema
-
-var ECSServiceProjectedUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceProjectedUtilizationMetric",
-}, smithy.ShapeTypeStructure, 4)
-var ECSServiceProjectedUtilizationMetric_name *smithy.Schema
-
-var ECSServiceProjectedUtilizationMetric_statistic *smithy.Schema
-
-var ECSServiceProjectedUtilizationMetric_lowerBoundValue *smithy.Schema
-
-var ECSServiceProjectedUtilizationMetric_upperBoundValue *smithy.Schema
-
-var _ECSServiceProjectedUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceProjectedUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceProjectedUtilizationMetrics_member *smithy.Schema
-
-var ECSServiceRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendation",
-}, smithy.ShapeTypeStructure, 13)
-var ECSServiceRecommendation_serviceArn *smithy.Schema
-
-var ECSServiceRecommendation_accountId *smithy.Schema
-
-var ECSServiceRecommendation_currentServiceConfiguration *smithy.Schema
-
-var ECSServiceRecommendation_utilizationMetrics *smithy.Schema
-
-var ECSServiceRecommendation_lookbackPeriodInDays *smithy.Schema
-
-var ECSServiceRecommendation_launchType *smithy.Schema
-
-var ECSServiceRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var ECSServiceRecommendation_finding *smithy.Schema
-
-var ECSServiceRecommendation_findingReasonCodes *smithy.Schema
-
-var ECSServiceRecommendation_serviceRecommendationOptions *smithy.Schema
-
-var ECSServiceRecommendation_currentPerformanceRisk *smithy.Schema
-
-var ECSServiceRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var ECSServiceRecommendation_tags *smithy.Schema
-
-var ECSServiceRecommendationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ECSServiceRecommendationFilter_name *smithy.Schema
-
-var ECSServiceRecommendationFilter_values *smithy.Schema
-
-var ECSServiceRecommendationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var ECSServiceRecommendationFilterName_FINDING *smithy.Schema
-
-var ECSServiceRecommendationFilterName_FINDING_REASON_CODE *smithy.Schema
-
-var _ECSServiceRecommendationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFilters",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceRecommendationFilters_member *smithy.Schema
-
-var ECSServiceRecommendationFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFinding",
-}, smithy.ShapeTypeEnum, 3)
-var ECSServiceRecommendationFinding_OPTIMIZED *smithy.Schema
-
-var ECSServiceRecommendationFinding_UNDER_PROVISIONED *smithy.Schema
-
-var ECSServiceRecommendationFinding_OVER_PROVISIONED *smithy.Schema
-
-var ECSServiceRecommendationFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFindingReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var ECSServiceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var ECSServiceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var ECSServiceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED *smithy.Schema
-
-var ECSServiceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED *smithy.Schema
-
-var _ECSServiceRecommendationFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceRecommendationFindingReasonCodes_member *smithy.Schema
-
-var ECSServiceRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationOption",
-}, smithy.ShapeTypeStructure, 6)
-var ECSServiceRecommendationOption_memory *smithy.Schema
-
-var ECSServiceRecommendationOption_cpu *smithy.Schema
-
-var ECSServiceRecommendationOption_savingsOpportunity *smithy.Schema
-
-var ECSServiceRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var ECSServiceRecommendationOption_projectedUtilizationMetrics *smithy.Schema
-
-var ECSServiceRecommendationOption_containerRecommendations *smithy.Schema
-
-var _ECSServiceRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceRecommendationOptions_member *smithy.Schema
-
-var _ECSServiceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceRecommendations_member *smithy.Schema
-
-var ECSServiceRecommendedOptionProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendedOptionProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var ECSServiceRecommendedOptionProjectedMetric_recommendedCpuUnits *smithy.Schema
-
-var ECSServiceRecommendedOptionProjectedMetric_recommendedMemorySize *smithy.Schema
-
-var ECSServiceRecommendedOptionProjectedMetric_projectedMetrics *smithy.Schema
-
-var _ECSServiceRecommendedOptionProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceRecommendedOptionProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceRecommendedOptionProjectedMetrics_member *smithy.Schema
-
-var ECSServiceUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceUtilizationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var ECSServiceUtilizationMetric_name *smithy.Schema
-
-var ECSServiceUtilizationMetric_statistic *smithy.Schema
-
-var ECSServiceUtilizationMetric_value *smithy.Schema
-
-var _ECSServiceUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ECSServiceUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceUtilizationMetrics_member *smithy.Schema
-
-var EffectivePreferredResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EffectivePreferredResource",
-}, smithy.ShapeTypeStructure, 4)
-var EffectivePreferredResource_name *smithy.Schema
-
-var EffectivePreferredResource_includeList *smithy.Schema
-
-var EffectivePreferredResource_effectiveIncludeList *smithy.Schema
-
-var EffectivePreferredResource_excludeList *smithy.Schema
-
-var _EffectivePreferredResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EffectivePreferredResources",
-}, smithy.ShapeTypeList, 1)
-var _EffectivePreferredResources_member *smithy.Schema
-
-var EffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EffectiveRecommendationPreferences",
-}, smithy.ShapeTypeStructure, 8)
-var EffectiveRecommendationPreferences_cpuVendorArchitectures *smithy.Schema
-
-var EffectiveRecommendationPreferences_enhancedInfrastructureMetrics *smithy.Schema
-
-var EffectiveRecommendationPreferences_inferredWorkloadTypes *smithy.Schema
-
-var EffectiveRecommendationPreferences_externalMetricsPreference *smithy.Schema
-
-var EffectiveRecommendationPreferences_lookBackPeriod *smithy.Schema
-
-var EffectiveRecommendationPreferences_utilizationPreferences *smithy.Schema
-
-var EffectiveRecommendationPreferences_preferredResources *smithy.Schema
-
-var EffectiveRecommendationPreferences_savingsEstimationMode *smithy.Schema
-
-var _Engine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Engine",
-}, smithy.ShapeTypeString, 0)
-
-var _EngineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EngineVersion",
-}, smithy.ShapeTypeString, 0)
-
-var EnhancedInfrastructureMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EnhancedInfrastructureMetrics",
-}, smithy.ShapeTypeEnum, 2)
-var EnhancedInfrastructureMetrics_ACTIVE *smithy.Schema
-
-var EnhancedInfrastructureMetrics_INACTIVE *smithy.Schema
-
-var EnrollmentFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EnrollmentFilter",
-}, smithy.ShapeTypeStructure, 2)
-var EnrollmentFilter_name *smithy.Schema
-
-var EnrollmentFilter_values *smithy.Schema
-
-var EnrollmentFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EnrollmentFilterName",
-}, smithy.ShapeTypeEnum, 1)
-var EnrollmentFilterName_STATUS *smithy.Schema
-
-var _EnrollmentFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EnrollmentFilters",
-}, smithy.ShapeTypeList, 1)
-var _EnrollmentFilters_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "EstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var EstimatedMonthlySavings_currency *smithy.Schema
-
-var EstimatedMonthlySavings_value *smithy.Schema
-
-var ExportableAutoScalingGroupField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableAutoScalingGroupField",
-}, smithy.ShapeTypeEnum, 73)
-var ExportableAutoScalingGroupField_ACCOUNT_ID *smithy.Schema
-
-var ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_ARN *smithy.Schema
-
-var ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_NAME *smithy.Schema
-
-var ExportableAutoScalingGroupField_FINDING *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_INSTANCE_TYPE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_DESIRED_CAPACITY *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIN_SIZE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MAX_SIZE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_ALLOCATION_STRATEGY *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_TYPE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_ON_DEMAND_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_VCPUS *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_MEMORY *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_STORAGE *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_NETWORK *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_VCPUS *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MEMORY *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STORAGE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_NETWORK *smithy.Schema
-
-var ExportableAutoScalingGroupField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
-
-var ExportableAutoScalingGroupField_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT *smithy.Schema
-
-var ExportableAutoScalingGroupField_CURRENT_INSTANCE_GPU_INFO *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var _ExportableAutoScalingGroupFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableAutoScalingGroupFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableAutoScalingGroupFields_member *smithy.Schema
-
-var ExportableECSServiceField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableECSServiceField",
-}, smithy.ShapeTypeEnum, 29)
-var ExportableECSServiceField_ACCOUNT_ID *smithy.Schema
-
-var ExportableECSServiceField_SERVICE_ARN *smithy.Schema
-
-var ExportableECSServiceField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableECSServiceField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableECSServiceField_LAUNCH_TYPE *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_MEMORY *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_CPU *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION *smithy.Schema
-
-var ExportableECSServiceField_CURRENT_SERVICE_CONTAINER_CONFIGURATIONS *smithy.Schema
-
-var ExportableECSServiceField_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableECSServiceField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableECSServiceField_FINDING *smithy.Schema
-
-var ExportableECSServiceField_FINDING_REASON_CODES *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_MEMORY *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_CPU *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableECSServiceField_TAGS *smithy.Schema
-
-var ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
-
-var _ExportableECSServiceFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableECSServiceFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableECSServiceFields_member *smithy.Schema
-
-var ExportableIdleField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableIdleField",
-}, smithy.ShapeTypeEnum, 39)
-var ExportableIdleField_ACCOUNT_ID *smithy.Schema
-
-var ExportableIdleField_RESOURCE_ARN *smithy.Schema
-
-var ExportableIdleField_RESOURCE_ID *smithy.Schema
-
-var ExportableIdleField_RESOURCE_TYPE *smithy.Schema
-
-var ExportableIdleField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableIdleField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableIdleField_SAVINGS_OPPORTUNITY *smithy.Schema
-
-var ExportableIdleField_SAVINGS_OPPORTUNITY_AFTER_DISCOUNT *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_NEW_CONNECTIONS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CACHE_HITS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CACHE_MISSES_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_HITS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_MISSES_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_IS_IDLE_MINIMUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_USER_CONNECTED_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_INVOCATIONS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_GET_TYPE_CMDS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_SET_TYPE_CMDS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_CURR_CONNECTIONS_SUM *smithy.Schema
-
-var ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM *smithy.Schema
-
-var ExportableIdleField_FINDING *smithy.Schema
-
-var ExportableIdleField_FINDING_DESCRIPTION *smithy.Schema
-
-var ExportableIdleField_TAGS *smithy.Schema
-
-var _ExportableIdleFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableIdleFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableIdleFields_member *smithy.Schema
-
-var ExportableInstanceField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableInstanceField",
-}, smithy.ShapeTypeEnum, 71)
-var ExportableInstanceField_ACCOUNT_ID *smithy.Schema
-
-var ExportableInstanceField_INSTANCE_ARN *smithy.Schema
-
-var ExportableInstanceField_INSTANCE_NAME *smithy.Schema
-
-var ExportableInstanceField_FINDING *smithy.Schema
-
-var ExportableInstanceField_Finding_Reason_Codes *smithy.Schema
-
-var ExportableInstanceField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableInstanceField_CURRENT_INSTANCE_TYPE *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_CURRENT_ON_DEMAND_PRICE *smithy.Schema
-
-var ExportableInstanceField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableInstanceField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableInstanceField_CURRENT_VCPUS *smithy.Schema
-
-var ExportableInstanceField_CURRENT_MEMORY *smithy.Schema
-
-var ExportableInstanceField_CURRENT_STORAGE *smithy.Schema
-
-var ExportableInstanceField_CURRENT_NETWORK *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_TYPE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_VCPUS *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_MEMORY *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_STORAGE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_NETWORK *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE *smithy.Schema
-
-var ExportableInstanceField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableInstanceField_CURRENT_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var ExportableInstanceField_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE *smithy.Schema
-
-var ExportableInstanceField_TAGS *smithy.Schema
-
-var ExportableInstanceField_INSTANCE_STATE *smithy.Schema
-
-var ExportableInstanceField_EXTERNAL_METRIC_STATUS_CODE *smithy.Schema
-
-var ExportableInstanceField_EXTERNAL_METRIC_STATUS_REASON *smithy.Schema
-
-var ExportableInstanceField_CURRENT_INSTANCE_GPU_INFO *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM *smithy.Schema
-
-var ExportableInstanceField_IDLE *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES *smithy.Schema
-
-var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var _ExportableInstanceFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableInstanceFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableInstanceFields_member *smithy.Schema
-
-var ExportableLambdaFunctionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableLambdaFunctionField",
-}, smithy.ShapeTypeEnum, 31)
-var ExportableLambdaFunctionField_ACCOUNT_ID *smithy.Schema
-
-var ExportableLambdaFunctionField_FUNCTION_ARN *smithy.Schema
-
-var ExportableLambdaFunctionField_FUNCTION_VERSION *smithy.Schema
-
-var ExportableLambdaFunctionField_FINDING *smithy.Schema
-
-var ExportableLambdaFunctionField_FINDING_REASON_CODES *smithy.Schema
-
-var ExportableLambdaFunctionField_NUMBER_OF_INVOCATIONS *smithy.Schema
-
-var ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_MAXIMUM *smithy.Schema
-
-var ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_AVERAGE *smithy.Schema
-
-var ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_AVERAGE *smithy.Schema
-
-var ExportableLambdaFunctionField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableLambdaFunctionField_CURRENT_CONFIGURATION_MEMORY_SIZE *smithy.Schema
-
-var ExportableLambdaFunctionField_CURRENT_CONFIGURATION_TIMEOUT *smithy.Schema
-
-var ExportableLambdaFunctionField_CURRENT_COST_TOTAL *smithy.Schema
-
-var ExportableLambdaFunctionField_CURRENT_COST_AVERAGE *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_LOW *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_HIGH *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED *smithy.Schema
-
-var ExportableLambdaFunctionField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableLambdaFunctionField_CURRENT_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableLambdaFunctionField_TAGS *smithy.Schema
-
-var ExportableLambdaFunctionField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var _ExportableLambdaFunctionFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableLambdaFunctionFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableLambdaFunctionFields_member *smithy.Schema
-
-var ExportableLicenseField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableLicenseField",
-}, smithy.ShapeTypeEnum, 21)
-var ExportableLicenseField_ACCOUNT_ID *smithy.Schema
-
-var ExportableLicenseField_RESOURCE_ARN *smithy.Schema
-
-var ExportableLicenseField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableLicenseField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableLicenseField_LICENSE_FINDING *smithy.Schema
-
-var ExportableLicenseField_LICENSE_FINDING_REASON_CODES *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION *smithy.Schema
-
-var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_OPERATING_SYSTEM *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_EDITION *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_MODEL *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableLicenseField_TAGS *smithy.Schema
-
-var _ExportableLicenseFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableLicenseFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableLicenseFields_member *smithy.Schema
-
-var ExportableRDSDBField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableRDSDBField",
-}, smithy.ShapeTypeEnum, 82)
-var ExportableRDSDBField_RESOURCE_ARN *smithy.Schema
-
-var ExportableRDSDBField_ACCOUNT_ID *smithy.Schema
-
-var ExportableRDSDBField_ENGINE *smithy.Schema
-
-var ExportableRDSDBField_ENGINE_VERSION *smithy.Schema
-
-var ExportableRDSDBField_IDLE *smithy.Schema
-
-var ExportableRDSDBField_MULTI_AZ_DB_INSTANCE *smithy.Schema
-
-var ExportableRDSDBField_CLUSTER_WRITER *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_DB_INSTANCE_CLASS *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_IOPS *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE *smithy.Schema
-
-var ExportableRDSDBField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_CURRENT_INSTANCE_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_MEMORY_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE *smithy.Schema
-
-var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_FINDING *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_FINDING_REASON_CODES *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_FINDING *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_FINDING_REASON_CODES *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_RANK *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_IOPS *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_RANK *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES *smithy.Schema
-
-var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS *smithy.Schema
-
-var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
-
-var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableRDSDBField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableRDSDBField_TAGS *smithy.Schema
-
-var ExportableRDSDBField_DB_CLUSTER_IDENTIFIER *smithy.Schema
-
-var ExportableRDSDBField_PROMOTION_TIER *smithy.Schema
-
-var _ExportableRDSDBFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableRDSDBFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableRDSDBFields_member *smithy.Schema
-
-var ExportableVolumeField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableVolumeField",
-}, smithy.ShapeTypeEnum, 38)
-var ExportableVolumeField_ACCOUNT_ID *smithy.Schema
-
-var ExportableVolumeField_VOLUME_ARN *smithy.Schema
-
-var ExportableVolumeField_FINDING *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM *smithy.Schema
-
-var ExportableVolumeField_LOOKBACK_PERIOD_IN_DAYS *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_TYPE *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_IOPS *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_SIZE *smithy.Schema
-
-var ExportableVolumeField_CURRENT_MONTHLY_PRICE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_MONTHLY_PRICE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableVolumeField_LAST_REFRESH_TIMESTAMP *smithy.Schema
-
-var ExportableVolumeField_CURRENT_PERFORMANCE_RISK *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE *smithy.Schema
-
-var ExportableVolumeField_TAGS *smithy.Schema
-
-var ExportableVolumeField_ROOT_VOLUME *smithy.Schema
-
-var ExportableVolumeField_CURRENT_CONFIGURATION_ROOT_VOLUME *smithy.Schema
-
-var ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
-
-var ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
-
-var _ExportableVolumeFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportableVolumeFields",
-}, smithy.ShapeTypeList, 1)
-var _ExportableVolumeFields_member *smithy.Schema
-
-var ExportDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportDestination",
-}, smithy.ShapeTypeStructure, 1)
-var ExportDestination_s3 *smithy.Schema
-
-var ExternalMetricsPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExternalMetricsPreference",
-}, smithy.ShapeTypeStructure, 1)
-var ExternalMetricsPreference_source *smithy.Schema
-
-var ExternalMetricsSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExternalMetricsSource",
-}, smithy.ShapeTypeEnum, 4)
-var ExternalMetricsSource_DATADOG *smithy.Schema
-
-var ExternalMetricsSource_DYNATRACE *smithy.Schema
-
-var ExternalMetricsSource_NEWRELIC *smithy.Schema
-
-var ExternalMetricsSource_INSTANA *smithy.Schema
-
-var ExternalMetricStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExternalMetricStatus",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalMetricStatus_statusCode *smithy.Schema
-
-var ExternalMetricStatus_statusReason *smithy.Schema
-
-var ExternalMetricStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExternalMetricStatusCode",
-}, smithy.ShapeTypeEnum, 10)
-var ExternalMetricStatusCode_NO_EXTERNAL_METRIC_SET *smithy.Schema
-
-var ExternalMetricStatusCode_INTEGRATION_SUCCESS *smithy.Schema
-
-var ExternalMetricStatusCode_DATADOG_INTEGRATION_ERROR *smithy.Schema
-
-var ExternalMetricStatusCode_DYNATRACE_INTEGRATION_ERROR *smithy.Schema
-
-var ExternalMetricStatusCode_NEWRELIC_INTEGRATION_ERROR *smithy.Schema
-
-var ExternalMetricStatusCode_INSTANA_INTEGRATION_ERROR *smithy.Schema
-
-var ExternalMetricStatusCode_INSUFFICIENT_DATADOG_METRICS *smithy.Schema
-
-var ExternalMetricStatusCode_INSUFFICIENT_DYNATRACE_METRICS *smithy.Schema
-
-var ExternalMetricStatusCode_INSUFFICIENT_NEWRELIC_METRICS *smithy.Schema
-
-var ExternalMetricStatusCode_INSUFFICIENT_INSTANA_METRICS *smithy.Schema
-
-var _ExternalMetricStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExternalMetricStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var _FailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FailureReason",
-}, smithy.ShapeTypeString, 0)
-
-var FileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FileFormat",
-}, smithy.ShapeTypeEnum, 1)
-var FileFormat_CSV *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_name *smithy.Schema
-
-var Filter_values *smithy.Schema
-
-var FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FilterName",
-}, smithy.ShapeTypeEnum, 4)
-var FilterName_FINDING *smithy.Schema
-
-var FilterName_FINDING_REASON_CODES *smithy.Schema
-
-var FilterName_RECOMMENDATION_SOURCE_TYPE *smithy.Schema
-
-var FilterName_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var Finding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Finding",
-}, smithy.ShapeTypeEnum, 4)
-var Finding_UNDER_PROVISIONED *smithy.Schema
-
-var Finding_OVER_PROVISIONED *smithy.Schema
-
-var Finding_OPTIMIZED *smithy.Schema
-
-var Finding_NOT_OPTIMIZED *smithy.Schema
-
-var FindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FindingReasonCode",
-}, smithy.ShapeTypeEnum, 2)
-var FindingReasonCode_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var FindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var _FunctionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FunctionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _FunctionArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FunctionArns",
-}, smithy.ShapeTypeList, 1)
-var _FunctionArns_member *smithy.Schema
-
-var _FunctionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "FunctionVersion",
-}, smithy.ShapeTypeString, 0)
-
-var GetRecommendationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationError",
-}, smithy.ShapeTypeStructure, 3)
-var GetRecommendationError_identifier *smithy.Schema
-
-var GetRecommendationError_code *smithy.Schema
-
-var GetRecommendationError_message *smithy.Schema
-
-var _GetRecommendationErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationErrors",
-}, smithy.ShapeTypeList, 1)
-var _GetRecommendationErrors_member *smithy.Schema
-
-var Gpu = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Gpu",
-}, smithy.ShapeTypeStructure, 2)
-var Gpu_gpuCount *smithy.Schema
-
-var Gpu_gpuMemorySizeInMiB *smithy.Schema
-
-var _GpuCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GpuCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var GpuInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GpuInfo",
-}, smithy.ShapeTypeStructure, 1)
-var GpuInfo_gpus *smithy.Schema
-
-var _GpuMemorySizeInMiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GpuMemorySizeInMiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Gpus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Gpus",
-}, smithy.ShapeTypeList, 1)
-var _Gpus_member *smithy.Schema
-
-var _High = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "High",
-}, smithy.ShapeTypeLong, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var Idle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Idle",
-}, smithy.ShapeTypeEnum, 2)
-var Idle_TRUE *smithy.Schema
-
-var Idle_FALSE *smithy.Schema
-
-var IdleDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleDimension",
-}, smithy.ShapeTypeStructure, 2)
-var IdleDimension_key *smithy.Schema
-
-var IdleDimension_values *smithy.Schema
-
-var _IdleDimensionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleDimensionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _IdleDimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleDimensions",
-}, smithy.ShapeTypeList, 1)
-var _IdleDimensions_member *smithy.Schema
-
-var _IdleDimensionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleDimensionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _IdleDimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleDimensionValues",
-}, smithy.ShapeTypeList, 1)
-var _IdleDimensionValues_member *smithy.Schema
-
-var IdleEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var IdleEstimatedMonthlySavings_currency *smithy.Schema
-
-var IdleEstimatedMonthlySavings_value *smithy.Schema
-
-var IdleFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleFinding",
-}, smithy.ShapeTypeEnum, 3)
-var IdleFinding_IDLE *smithy.Schema
-
-var IdleFinding_UNATTACHED *smithy.Schema
-
-var IdleFinding_UNUSED *smithy.Schema
-
-var _IdleFindingDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleFindingDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _IdleMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var IdleMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleMetricName",
-}, smithy.ShapeTypeEnum, 28)
-var IdleMetricName_CPU *smithy.Schema
-
-var IdleMetricName_MEMORY *smithy.Schema
-
-var IdleMetricName_NETWORK_OUT_BYTES_PER_SECOND *smithy.Schema
-
-var IdleMetricName_NETWORK_IN_BYTES_PER_SECOND *smithy.Schema
-
-var IdleMetricName_DATABASE_CONNECTIONS *smithy.Schema
-
-var IdleMetricName_EBS_VOLUME_READ_IOPS *smithy.Schema
-
-var IdleMetricName_EBS_VOLUME_WRITE_IOPS *smithy.Schema
-
-var IdleMetricName_VOLUME_READ_OPS_PER_SECOND *smithy.Schema
-
-var IdleMetricName_VOLUME_WRITE_OPS_PER_SECOND *smithy.Schema
-
-var IdleMetricName_ACTIVE_CONNECTION_COUNT *smithy.Schema
-
-var IdleMetricName_PACKETS_IN_FROM_SOURCE *smithy.Schema
-
-var IdleMetricName_PACKETS_IN_FROM_DESTINATION *smithy.Schema
-
-var IdleMetricName_CONSUMED_READ_CAPACITY_UNITS *smithy.Schema
-
-var IdleMetricName_CONSUMED_WRITE_CAPACITY_UNITS *smithy.Schema
-
-var IdleMetricName_CONSUMED_CHANGE_DATA_CAPTURE_UNITS *smithy.Schema
-
-var IdleMetricName_NEW_CONNECTIONS *smithy.Schema
-
-var IdleMetricName_ENGINE_CPU_UTILIZATION *smithy.Schema
-
-var IdleMetricName_CACHE_HITS *smithy.Schema
-
-var IdleMetricName_CACHE_MISSES *smithy.Schema
-
-var IdleMetricName_KEYSPACE_HITS *smithy.Schema
-
-var IdleMetricName_KEYSPACE_MISSES *smithy.Schema
-
-var IdleMetricName_IS_IDLE *smithy.Schema
-
-var IdleMetricName_USER_CONNECTED *smithy.Schema
-
-var IdleMetricName_INVOCATIONS *smithy.Schema
-
-var IdleMetricName_GET_TYPE_CMDS *smithy.Schema
-
-var IdleMetricName_SET_TYPE_CMDS *smithy.Schema
-
-var IdleMetricName_ELASTI_CACHE_PROCESSING_UNITS *smithy.Schema
-
-var IdleMetricName_CURR_CONNECTIONS *smithy.Schema
-
-var IdleRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendation",
-}, smithy.ShapeTypeStructure, 12)
-var IdleRecommendation_resourceArn *smithy.Schema
-
-var IdleRecommendation_resourceId *smithy.Schema
-
-var IdleRecommendation_resourceType *smithy.Schema
-
-var IdleRecommendation_accountId *smithy.Schema
-
-var IdleRecommendation_finding *smithy.Schema
-
-var IdleRecommendation_findingDescription *smithy.Schema
-
-var IdleRecommendation_savingsOpportunity *smithy.Schema
-
-var IdleRecommendation_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var IdleRecommendation_utilizationMetrics *smithy.Schema
-
-var IdleRecommendation_lookBackPeriodInDays *smithy.Schema
-
-var IdleRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var IdleRecommendation_tags *smithy.Schema
-
-var IdleRecommendationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationError",
-}, smithy.ShapeTypeStructure, 4)
-var IdleRecommendationError_identifier *smithy.Schema
-
-var IdleRecommendationError_code *smithy.Schema
-
-var IdleRecommendationError_message *smithy.Schema
-
-var IdleRecommendationError_resourceType *smithy.Schema
-
-var _IdleRecommendationErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationErrors",
-}, smithy.ShapeTypeList, 1)
-var _IdleRecommendationErrors_member *smithy.Schema
-
-var IdleRecommendationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var IdleRecommendationFilter_name *smithy.Schema
-
-var IdleRecommendationFilter_values *smithy.Schema
-
-var IdleRecommendationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var IdleRecommendationFilterName_FINDING *smithy.Schema
-
-var IdleRecommendationFilterName_RESOURCE_TYPE *smithy.Schema
-
-var _IdleRecommendationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationFilters",
-}, smithy.ShapeTypeList, 1)
-var _IdleRecommendationFilters_member *smithy.Schema
-
-var IdleRecommendationResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendationResourceType",
-}, smithy.ShapeTypeEnum, 12)
-var IdleRecommendationResourceType_EC2_INSTANCE *smithy.Schema
-
-var IdleRecommendationResourceType_AUTO_SCALING_GROUP *smithy.Schema
-
-var IdleRecommendationResourceType_EBS_VOLUME *smithy.Schema
-
-var IdleRecommendationResourceType_ECS_SERVICE *smithy.Schema
-
-var IdleRecommendationResourceType_RDS_DB_INSTANCE *smithy.Schema
-
-var IdleRecommendationResourceType_NAT_GATEWAY *smithy.Schema
-
-var IdleRecommendationResourceType_DYNAMO_DB_TABLE *smithy.Schema
-
-var IdleRecommendationResourceType_ELASTI_CACHE_CLUSTER *smithy.Schema
-
-var IdleRecommendationResourceType_MEMORY_DB_CLUSTER *smithy.Schema
-
-var IdleRecommendationResourceType_DOCUMENT_DB_CLUSTER *smithy.Schema
-
-var IdleRecommendationResourceType_WORKSPACES *smithy.Schema
-
-var IdleRecommendationResourceType_SAGE_MAKER_ENDPOINT *smithy.Schema
-
-var _IdleRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _IdleRecommendations_member *smithy.Schema
-
-var IdleSavingsOpportunity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleSavingsOpportunity",
-}, smithy.ShapeTypeStructure, 2)
-var IdleSavingsOpportunity_savingsOpportunityPercentage *smithy.Schema
-
-var IdleSavingsOpportunity_estimatedMonthlySavings *smithy.Schema
-
-var IdleSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var IdleSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var IdleSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var _IdleSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleSummaries",
-}, smithy.ShapeTypeList, 1)
-var _IdleSummaries_member *smithy.Schema
-
-var IdleSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleSummary",
-}, smithy.ShapeTypeStructure, 2)
-var IdleSummary_name *smithy.Schema
-
-var IdleSummary_value *smithy.Schema
-
-var IdleUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleUtilizationMetric",
-}, smithy.ShapeTypeStructure, 4)
-var IdleUtilizationMetric_name *smithy.Schema
-
-var IdleUtilizationMetric_statistic *smithy.Schema
-
-var IdleUtilizationMetric_value *smithy.Schema
-
-var IdleUtilizationMetric_dimensions *smithy.Schema
-
-var _IdleUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IdleUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _IdleUtilizationMetrics_member *smithy.Schema
-
-var _IncludeMemberAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "IncludeMemberAccounts",
-}, smithy.ShapeTypeBoolean, 0)
-
-var InferredWorkloadSaving = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InferredWorkloadSaving",
-}, smithy.ShapeTypeStructure, 2)
-var InferredWorkloadSaving_inferredWorkloadTypes *smithy.Schema
-
-var InferredWorkloadSaving_estimatedMonthlySavings *smithy.Schema
-
-var _InferredWorkloadSavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InferredWorkloadSavings",
-}, smithy.ShapeTypeList, 1)
-var _InferredWorkloadSavings_member *smithy.Schema
-
-var InferredWorkloadType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InferredWorkloadType",
-}, smithy.ShapeTypeEnum, 9)
-var InferredWorkloadType_AMAZON_EMR *smithy.Schema
-
-var InferredWorkloadType_APACHE_CASSANDRA *smithy.Schema
-
-var InferredWorkloadType_APACHE_HADOOP *smithy.Schema
-
-var InferredWorkloadType_MEMCACHED *smithy.Schema
-
-var InferredWorkloadType_NGINX *smithy.Schema
-
-var InferredWorkloadType_POSTGRE_SQL *smithy.Schema
-
-var InferredWorkloadType_REDIS *smithy.Schema
-
-var InferredWorkloadType_KAFKA *smithy.Schema
-
-var InferredWorkloadType_SQLSERVER *smithy.Schema
-
-var _InferredWorkloadTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InferredWorkloadTypes",
-}, smithy.ShapeTypeList, 1)
-var _InferredWorkloadTypes_member *smithy.Schema
-
-var InferredWorkloadTypesPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InferredWorkloadTypesPreference",
-}, smithy.ShapeTypeEnum, 2)
-var InferredWorkloadTypesPreference_ACTIVE *smithy.Schema
-
-var InferredWorkloadTypesPreference_INACTIVE *smithy.Schema
-
-var _InstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceArns",
-}, smithy.ShapeTypeList, 1)
-var _InstanceArns_member *smithy.Schema
-
-var InstanceEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceEstimatedMonthlySavings_currency *smithy.Schema
-
-var InstanceEstimatedMonthlySavings_value *smithy.Schema
-
-var InstanceIdle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceIdle",
-}, smithy.ShapeTypeEnum, 2)
-var InstanceIdle_TRUE *smithy.Schema
-
-var InstanceIdle_FALSE *smithy.Schema
-
-var _InstanceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceName",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceRecommendation",
-}, smithy.ShapeTypeStructure, 19)
-var InstanceRecommendation_instanceArn *smithy.Schema
-
-var InstanceRecommendation_accountId *smithy.Schema
-
-var InstanceRecommendation_instanceName *smithy.Schema
-
-var InstanceRecommendation_currentInstanceType *smithy.Schema
-
-var InstanceRecommendation_finding *smithy.Schema
-
-var InstanceRecommendation_findingReasonCodes *smithy.Schema
-
-var InstanceRecommendation_utilizationMetrics *smithy.Schema
-
-var InstanceRecommendation_lookBackPeriodInDays *smithy.Schema
-
-var InstanceRecommendation_recommendationOptions *smithy.Schema
-
-var InstanceRecommendation_recommendationSources *smithy.Schema
-
-var InstanceRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var InstanceRecommendation_currentPerformanceRisk *smithy.Schema
-
-var InstanceRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var InstanceRecommendation_inferredWorkloadTypes *smithy.Schema
-
-var InstanceRecommendation_instanceState *smithy.Schema
-
-var InstanceRecommendation_tags *smithy.Schema
-
-var InstanceRecommendation_externalMetricStatus *smithy.Schema
-
-var InstanceRecommendation_currentInstanceGpuInfo *smithy.Schema
-
-var InstanceRecommendation_idle *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceRecommendationFindingReasonCode",
-}, smithy.ShapeTypeEnum, 20)
-var InstanceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_EBS_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_NETWORK_PPS_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_DISK_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_DISK_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_GPU_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_GPU_OVER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_GPU_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var InstanceRecommendationFindingReasonCode_GPU_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var _InstanceRecommendationFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceRecommendationFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _InstanceRecommendationFindingReasonCodes_member *smithy.Schema
-
-var InstanceRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceRecommendationOption",
-}, smithy.ShapeTypeStructure, 9)
-var InstanceRecommendationOption_instanceType *smithy.Schema
-
-var InstanceRecommendationOption_instanceGpuInfo *smithy.Schema
-
-var InstanceRecommendationOption_projectedUtilizationMetrics *smithy.Schema
-
-var InstanceRecommendationOption_platformDifferences *smithy.Schema
-
-var InstanceRecommendationOption_performanceRisk *smithy.Schema
-
-var InstanceRecommendationOption_rank *smithy.Schema
-
-var InstanceRecommendationOption_savingsOpportunity *smithy.Schema
-
-var InstanceRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var InstanceRecommendationOption_migrationEffort *smithy.Schema
-
-var _InstanceRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _InstanceRecommendations_member *smithy.Schema
-
-var InstanceSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceSavingsEstimationMode",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceSavingsEstimationMode_source *smithy.Schema
-
-var InstanceSavingsEstimationModeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceSavingsEstimationModeSource",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceSavingsEstimationModeSource_PUBLIC_PRICING *smithy.Schema
-
-var InstanceSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING *smithy.Schema
-
-var InstanceSavingsEstimationModeSource_COST_OPTIMIZATION_HUB *smithy.Schema
-
-var InstanceSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var InstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var InstanceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceState",
-}, smithy.ShapeTypeEnum, 6)
-var InstanceState_PENDING *smithy.Schema
-
-var InstanceState_RUNNING *smithy.Schema
-
-var InstanceState_SHUTTING_DOWN *smithy.Schema
-
-var InstanceState_TERMINATED *smithy.Schema
-
-var InstanceState_STOPPING *smithy.Schema
-
-var InstanceState_STOPPED *smithy.Schema
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterValueException_message *smithy.Schema
-
-var JobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobFilter",
-}, smithy.ShapeTypeStructure, 2)
-var JobFilter_name *smithy.Schema
-
-var JobFilter_values *smithy.Schema
-
-var JobFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var JobFilterName_RESOURCE_TYPE *smithy.Schema
-
-var JobFilterName_JOB_STATUS *smithy.Schema
-
-var _JobFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobFilters",
-}, smithy.ShapeTypeList, 1)
-var _JobFilters_member *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobIds",
-}, smithy.ShapeTypeList, 1)
-var _JobIds_member *smithy.Schema
-
-var JobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "JobStatus",
-}, smithy.ShapeTypeEnum, 4)
-var JobStatus_QUEUED *smithy.Schema
-
-var JobStatus_IN_PROGRESS *smithy.Schema
-
-var JobStatus_COMPLETE *smithy.Schema
-
-var JobStatus_FAILED *smithy.Schema
-
-var LambdaEffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaEffectiveRecommendationPreferences",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaEffectiveRecommendationPreferences_savingsEstimationMode *smithy.Schema
-
-var LambdaEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaEstimatedMonthlySavings_currency *smithy.Schema
-
-var LambdaEstimatedMonthlySavings_value *smithy.Schema
-
-var LambdaFunctionMemoryMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryMetricName",
-}, smithy.ShapeTypeEnum, 1)
-var LambdaFunctionMemoryMetricName_DURATION *smithy.Schema
-
-var LambdaFunctionMemoryMetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryMetricStatistic",
-}, smithy.ShapeTypeEnum, 3)
-var LambdaFunctionMemoryMetricStatistic_LOWER_BOUND *smithy.Schema
-
-var LambdaFunctionMemoryMetricStatistic_UPPER_BOUND *smithy.Schema
-
-var LambdaFunctionMemoryMetricStatistic_EXPECTED *smithy.Schema
-
-var LambdaFunctionMemoryProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var LambdaFunctionMemoryProjectedMetric_name *smithy.Schema
-
-var LambdaFunctionMemoryProjectedMetric_statistic *smithy.Schema
-
-var LambdaFunctionMemoryProjectedMetric_value *smithy.Schema
-
-var _LambdaFunctionMemoryProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionMemoryProjectedMetrics_member *smithy.Schema
-
-var LambdaFunctionMemoryRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryRecommendationOption",
-}, smithy.ShapeTypeStructure, 5)
-var LambdaFunctionMemoryRecommendationOption_rank *smithy.Schema
-
-var LambdaFunctionMemoryRecommendationOption_memorySize *smithy.Schema
-
-var LambdaFunctionMemoryRecommendationOption_projectedUtilizationMetrics *smithy.Schema
-
-var LambdaFunctionMemoryRecommendationOption_savingsOpportunity *smithy.Schema
-
-var LambdaFunctionMemoryRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var _LambdaFunctionMemoryRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMemoryRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionMemoryRecommendationOptions_member *smithy.Schema
-
-var LambdaFunctionMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMetricName",
-}, smithy.ShapeTypeEnum, 2)
-var LambdaFunctionMetricName_DURATION *smithy.Schema
-
-var LambdaFunctionMetricName_MEMORY *smithy.Schema
-
-var LambdaFunctionMetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionMetricStatistic",
-}, smithy.ShapeTypeEnum, 2)
-var LambdaFunctionMetricStatistic_MAXIMUM *smithy.Schema
-
-var LambdaFunctionMetricStatistic_AVERAGE *smithy.Schema
-
-var LambdaFunctionRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendation",
-}, smithy.ShapeTypeStructure, 14)
-var LambdaFunctionRecommendation_functionArn *smithy.Schema
-
-var LambdaFunctionRecommendation_functionVersion *smithy.Schema
-
-var LambdaFunctionRecommendation_accountId *smithy.Schema
-
-var LambdaFunctionRecommendation_currentMemorySize *smithy.Schema
-
-var LambdaFunctionRecommendation_numberOfInvocations *smithy.Schema
-
-var LambdaFunctionRecommendation_utilizationMetrics *smithy.Schema
-
-var LambdaFunctionRecommendation_lookbackPeriodInDays *smithy.Schema
-
-var LambdaFunctionRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var LambdaFunctionRecommendation_finding *smithy.Schema
-
-var LambdaFunctionRecommendation_findingReasonCodes *smithy.Schema
-
-var LambdaFunctionRecommendation_memorySizeRecommendationOptions *smithy.Schema
-
-var LambdaFunctionRecommendation_currentPerformanceRisk *smithy.Schema
-
-var LambdaFunctionRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var LambdaFunctionRecommendation_tags *smithy.Schema
-
-var LambdaFunctionRecommendationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionRecommendationFilter_name *smithy.Schema
-
-var LambdaFunctionRecommendationFilter_values *smithy.Schema
-
-var LambdaFunctionRecommendationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var LambdaFunctionRecommendationFilterName_FINDING *smithy.Schema
-
-var LambdaFunctionRecommendationFilterName_FINDING_REASON_CODE *smithy.Schema
-
-var _LambdaFunctionRecommendationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFilters",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionRecommendationFilters_member *smithy.Schema
-
-var LambdaFunctionRecommendationFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFinding",
-}, smithy.ShapeTypeEnum, 3)
-var LambdaFunctionRecommendationFinding_OPTIMIZED *smithy.Schema
-
-var LambdaFunctionRecommendationFinding_NOT_OPTIMIZED *smithy.Schema
-
-var LambdaFunctionRecommendationFinding_UNAVAILABLE *smithy.Schema
-
-var LambdaFunctionRecommendationFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFindingReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var LambdaFunctionRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED *smithy.Schema
-
-var LambdaFunctionRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var LambdaFunctionRecommendationFindingReasonCode_INSUFFICIENT_DATA *smithy.Schema
-
-var LambdaFunctionRecommendationFindingReasonCode_INCONCLUSIVE *smithy.Schema
-
-var _LambdaFunctionRecommendationFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendationFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionRecommendationFindingReasonCodes_member *smithy.Schema
-
-var _LambdaFunctionRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionRecommendations_member *smithy.Schema
-
-var LambdaFunctionUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionUtilizationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var LambdaFunctionUtilizationMetric_name *smithy.Schema
-
-var LambdaFunctionUtilizationMetric_statistic *smithy.Schema
-
-var LambdaFunctionUtilizationMetric_value *smithy.Schema
-
-var _LambdaFunctionUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaFunctionUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _LambdaFunctionUtilizationMetrics_member *smithy.Schema
-
-var LambdaSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaSavingsEstimationMode",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaSavingsEstimationMode_source *smithy.Schema
-
-var LambdaSavingsEstimationModeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaSavingsEstimationModeSource",
-}, smithy.ShapeTypeEnum, 3)
-var LambdaSavingsEstimationModeSource_PUBLIC_PRICING *smithy.Schema
-
-var LambdaSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING *smithy.Schema
-
-var LambdaSavingsEstimationModeSource_COST_OPTIMIZATION_HUB *smithy.Schema
-
-var LambdaSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LambdaSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var LambdaSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var _LastRefreshTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LastRefreshTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LastUpdatedTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LastUpdatedTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var LicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var LicenseConfiguration_numberOfCores *smithy.Schema
-
-var LicenseConfiguration_instanceType *smithy.Schema
-
-var LicenseConfiguration_operatingSystem *smithy.Schema
-
-var LicenseConfiguration_licenseEdition *smithy.Schema
-
-var LicenseConfiguration_licenseName *smithy.Schema
-
-var LicenseConfiguration_licenseModel *smithy.Schema
-
-var LicenseConfiguration_licenseVersion *smithy.Schema
-
-var LicenseConfiguration_metricsSource *smithy.Schema
-
-var LicenseEdition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseEdition",
-}, smithy.ShapeTypeEnum, 4)
-var LicenseEdition_ENTERPRISE *smithy.Schema
-
-var LicenseEdition_STANDARD *smithy.Schema
-
-var LicenseEdition_FREE *smithy.Schema
-
-var LicenseEdition_NO_LICENSE_EDITION_FOUND *smithy.Schema
-
-var LicenseFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseFinding",
-}, smithy.ShapeTypeEnum, 3)
-var LicenseFinding_INSUFFICIENT_METRICS *smithy.Schema
-
-var LicenseFinding_OPTIMIZED *smithy.Schema
-
-var LicenseFinding_NOT_OPTIMIZED *smithy.Schema
-
-var LicenseFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseFindingReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var LicenseFindingReasonCode_CW_APP_INSIGHTS_DISABLED *smithy.Schema
-
-var LicenseFindingReasonCode_CW_APP_INSIGHTS_ERROR *smithy.Schema
-
-var LicenseFindingReasonCode_LICENSE_OVER_PROVISIONED *smithy.Schema
-
-var LicenseFindingReasonCode_OPTIMIZED *smithy.Schema
-
-var _LicenseFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _LicenseFindingReasonCodes_member *smithy.Schema
-
-var LicenseModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseModel",
-}, smithy.ShapeTypeEnum, 2)
-var LicenseModel_LICENSE_INCLUDED *smithy.Schema
-
-var LicenseModel_BRING_YOUR_OWN_LICENSE *smithy.Schema
-
-var LicenseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseName",
-}, smithy.ShapeTypeEnum, 1)
-var LicenseName_SQLSERVER *smithy.Schema
-
-var LicenseRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendation",
-}, smithy.ShapeTypeStructure, 9)
-var LicenseRecommendation_resourceArn *smithy.Schema
-
-var LicenseRecommendation_accountId *smithy.Schema
-
-var LicenseRecommendation_currentLicenseConfiguration *smithy.Schema
-
-var LicenseRecommendation_lookbackPeriodInDays *smithy.Schema
-
-var LicenseRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var LicenseRecommendation_finding *smithy.Schema
-
-var LicenseRecommendation_findingReasonCodes *smithy.Schema
-
-var LicenseRecommendation_licenseRecommendationOptions *smithy.Schema
-
-var LicenseRecommendation_tags *smithy.Schema
-
-var LicenseRecommendationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var LicenseRecommendationFilter_name *smithy.Schema
-
-var LicenseRecommendationFilter_values *smithy.Schema
-
-var LicenseRecommendationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendationFilterName",
-}, smithy.ShapeTypeEnum, 3)
-var LicenseRecommendationFilterName_LICENSE_FINDING *smithy.Schema
-
-var LicenseRecommendationFilterName_LICENSE_FINDING_REASON_CODE *smithy.Schema
-
-var LicenseRecommendationFilterName_LICENSE_NAME *smithy.Schema
-
-var _LicenseRecommendationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendationFilters",
-}, smithy.ShapeTypeList, 1)
-var _LicenseRecommendationFilters_member *smithy.Schema
-
-var LicenseRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendationOption",
-}, smithy.ShapeTypeStructure, 5)
-var LicenseRecommendationOption_rank *smithy.Schema
-
-var LicenseRecommendationOption_operatingSystem *smithy.Schema
-
-var LicenseRecommendationOption_licenseEdition *smithy.Schema
-
-var LicenseRecommendationOption_licenseModel *smithy.Schema
-
-var LicenseRecommendationOption_savingsOpportunity *smithy.Schema
-
-var _LicenseRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _LicenseRecommendationOptions_member *smithy.Schema
-
-var _LicenseRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _LicenseRecommendations_member *smithy.Schema
-
-var _LicenseVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LicenseVersion",
-}, smithy.ShapeTypeString, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_message *smithy.Schema
-
-var _LookBackPeriodInDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LookBackPeriodInDays",
-}, smithy.ShapeTypeDouble, 0)
-
-var LookBackPeriodPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LookBackPeriodPreference",
-}, smithy.ShapeTypeEnum, 3)
-var LookBackPeriodPreference_DAYS_14 *smithy.Schema
-
-var LookBackPeriodPreference_DAYS_32 *smithy.Schema
-
-var LookBackPeriodPreference_DAYS_93 *smithy.Schema
-
-var _Low = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Low",
-}, smithy.ShapeTypeLong, 0)
-
-var _LowerBoundValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "LowerBoundValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MaxSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Medium = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Medium",
-}, smithy.ShapeTypeLong, 0)
-
-var _MemberAccountsEnrolled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MemberAccountsEnrolled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _MemorySize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MemorySize",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemorySizeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MemorySizeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MemorySizeConfiguration_memory *smithy.Schema
-
-var MemorySizeConfiguration_memoryReservation *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _MetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricName",
-}, smithy.ShapeTypeEnum, 16)
-var MetricName_CPU *smithy.Schema
-
-var MetricName_MEMORY *smithy.Schema
-
-var MetricName_EBS_READ_OPS_PER_SECOND *smithy.Schema
-
-var MetricName_EBS_WRITE_OPS_PER_SECOND *smithy.Schema
-
-var MetricName_EBS_READ_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_EBS_WRITE_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_DISK_READ_OPS_PER_SECOND *smithy.Schema
-
-var MetricName_DISK_WRITE_OPS_PER_SECOND *smithy.Schema
-
-var MetricName_DISK_READ_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_DISK_WRITE_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_NETWORK_IN_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_NETWORK_OUT_BYTES_PER_SECOND *smithy.Schema
-
-var MetricName_NETWORK_PACKETS_IN_PER_SECOND *smithy.Schema
-
-var MetricName_NETWORK_PACKETS_OUT_PER_SECOND *smithy.Schema
-
-var MetricName_GPU_PERCENTAGE *smithy.Schema
-
-var MetricName_GPU_MEMORY_PERCENTAGE *smithy.Schema
-
-var _MetricProviderArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricProviderArn",
-}, smithy.ShapeTypeString, 0)
-
-var MetricSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricSource",
-}, smithy.ShapeTypeStructure, 2)
-var MetricSource_provider *smithy.Schema
-
-var MetricSource_providerArn *smithy.Schema
-
-var MetricSourceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricSourceProvider",
-}, smithy.ShapeTypeEnum, 1)
-var MetricSourceProvider_CloudWatchAppInsights *smithy.Schema
-
-var _MetricsSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricsSource",
-}, smithy.ShapeTypeList, 1)
-var _MetricsSource_member *smithy.Schema
-
-var MetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricStatistic",
-}, smithy.ShapeTypeEnum, 2)
-var MetricStatistic_MAXIMUM *smithy.Schema
-
-var MetricStatistic_AVERAGE *smithy.Schema
-
-var _MetricValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _MetricValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MetricValues",
-}, smithy.ShapeTypeList, 1)
-var _MetricValues_member *smithy.Schema
-
-var MigrationEffort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MigrationEffort",
-}, smithy.ShapeTypeEnum, 4)
-var MigrationEffort_VERY_LOW *smithy.Schema
-
-var MigrationEffort_LOW *smithy.Schema
-
-var MigrationEffort_MEDIUM *smithy.Schema
-
-var MigrationEffort_HIGH *smithy.Schema
-
-var _MinSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MinSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var MissingAuthenticationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MissingAuthenticationToken",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var MissingAuthenticationToken_message *smithy.Schema
-
-var _MixedInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MixedInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var _MixedInstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "MixedInstanceTypes",
-}, smithy.ShapeTypeList, 1)
-var _MixedInstanceTypes_member *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NullableCpu = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableCpu",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableEstimatedInstanceHourReductionPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableEstimatedInstanceHourReductionPercentage",
-}, smithy.ShapeTypeDouble, 0)
-
-var _NullableInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var _NullableIOPS = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableIOPS",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableMaxAllocatedStorage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableMaxAllocatedStorage",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableMemory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableMemory",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableMemoryReservation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableMemoryReservation",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NullableStorageThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NullableStorageThroughput",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NumberOfCores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NumberOfCores",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NumberOfInvocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NumberOfInvocations",
-}, smithy.ShapeTypeLong, 0)
-
-var _NumberOfMemberAccountsOptedIn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "NumberOfMemberAccountsOptedIn",
-}, smithy.ShapeTypeInteger, 0)
-
-var _OperatingSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "OperatingSystem",
-}, smithy.ShapeTypeString, 0)
-
-var OptInRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "OptInRequiredException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var OptInRequiredException_message *smithy.Schema
-
-var Order = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Order",
-}, smithy.ShapeTypeEnum, 2)
-var Order_ASC *smithy.Schema
-
-var Order_DESC *smithy.Schema
-
-var OrderBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "OrderBy",
-}, smithy.ShapeTypeStructure, 2)
-var OrderBy_dimension *smithy.Schema
-
-var OrderBy_order *smithy.Schema
-
-var _PerformanceRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PerformanceRisk",
-}, smithy.ShapeTypeDouble, 0)
-
-var _Period = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Period",
-}, smithy.ShapeTypeInteger, 0)
-
-var PlatformDifference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PlatformDifference",
-}, smithy.ShapeTypeEnum, 6)
-var PlatformDifference_HYPERVISOR *smithy.Schema
-
-var PlatformDifference_NETWORK_INTERFACE *smithy.Schema
-
-var PlatformDifference_STORAGE_INTERFACE *smithy.Schema
-
-var PlatformDifference_INSTANCE_STORE_AVAILABILITY *smithy.Schema
-
-var PlatformDifference_VIRTUALIZATION_TYPE *smithy.Schema
-
-var PlatformDifference_ARCHITECTURE *smithy.Schema
-
-var _PlatformDifferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PlatformDifferences",
-}, smithy.ShapeTypeList, 1)
-var _PlatformDifferences_member *smithy.Schema
-
-var PreferredResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PreferredResource",
-}, smithy.ShapeTypeStructure, 3)
-var PreferredResource_name *smithy.Schema
-
-var PreferredResource_includeList *smithy.Schema
-
-var PreferredResource_excludeList *smithy.Schema
-
-var PreferredResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PreferredResourceName",
-}, smithy.ShapeTypeEnum, 1)
-var PreferredResourceName_EC2_INSTANCE_TYPES *smithy.Schema
-
-var _PreferredResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PreferredResources",
-}, smithy.ShapeTypeList, 1)
-var _PreferredResources_member *smithy.Schema
-
-var _PreferredResourceValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PreferredResourceValue",
-}, smithy.ShapeTypeString, 0)
-
-var _PreferredResourceValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PreferredResourceValues",
-}, smithy.ShapeTypeList, 1)
-var _PreferredResourceValues_member *smithy.Schema
-
-var ProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var ProjectedMetric_name *smithy.Schema
-
-var ProjectedMetric_timestamps *smithy.Schema
-
-var ProjectedMetric_values *smithy.Schema
-
-var _ProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ProjectedMetrics_member *smithy.Schema
-
-var _ProjectedUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ProjectedUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ProjectedUtilizationMetrics_member *smithy.Schema
-
-var _PromotionTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PromotionTier",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Rank = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Rank",
-}, smithy.ShapeTypeInteger, 0)
-
-var RDSCurrentInstancePerformanceRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSCurrentInstancePerformanceRisk",
-}, smithy.ShapeTypeEnum, 4)
-var RDSCurrentInstancePerformanceRisk_VERY_LOW *smithy.Schema
-
-var RDSCurrentInstancePerformanceRisk_LOW *smithy.Schema
-
-var RDSCurrentInstancePerformanceRisk_MEDIUM *smithy.Schema
-
-var RDSCurrentInstancePerformanceRisk_HIGH *smithy.Schema
-
-var RDSDatabaseProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDatabaseProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var RDSDatabaseProjectedMetric_name *smithy.Schema
-
-var RDSDatabaseProjectedMetric_timestamps *smithy.Schema
-
-var RDSDatabaseProjectedMetric_values *smithy.Schema
-
-var _RDSDatabaseProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDatabaseProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _RDSDatabaseProjectedMetrics_member *smithy.Schema
-
-var RDSDatabaseRecommendedOptionProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDatabaseRecommendedOptionProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var RDSDatabaseRecommendedOptionProjectedMetric_recommendedDBInstanceClass *smithy.Schema
-
-var RDSDatabaseRecommendedOptionProjectedMetric_rank *smithy.Schema
-
-var RDSDatabaseRecommendedOptionProjectedMetric_projectedMetrics *smithy.Schema
-
-var _RDSDatabaseRecommendedOptionProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDatabaseRecommendedOptionProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _RDSDatabaseRecommendedOptionProjectedMetrics_member *smithy.Schema
-
-var RDSDBInstanceRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBInstanceRecommendationOption",
-}, smithy.ShapeTypeStructure, 6)
-var RDSDBInstanceRecommendationOption_dbInstanceClass *smithy.Schema
-
-var RDSDBInstanceRecommendationOption_projectedUtilizationMetrics *smithy.Schema
-
-var RDSDBInstanceRecommendationOption_performanceRisk *smithy.Schema
-
-var RDSDBInstanceRecommendationOption_rank *smithy.Schema
-
-var RDSDBInstanceRecommendationOption_savingsOpportunity *smithy.Schema
-
-var RDSDBInstanceRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var _RDSDBInstanceRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBInstanceRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBInstanceRecommendationOptions_member *smithy.Schema
-
-var RDSDBMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBMetricName",
-}, smithy.ShapeTypeEnum, 21)
-var RDSDBMetricName_CPU *smithy.Schema
-
-var RDSDBMetricName_MEMORY *smithy.Schema
-
-var RDSDBMetricName_EBS_VOLUME_STORAGE_SPACE_UTILIZATION *smithy.Schema
-
-var RDSDBMetricName_NETWORK_RECEIVE_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_NETWORK_TRANSMIT_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_EBS_VOLUME_READ_IOPS *smithy.Schema
-
-var RDSDBMetricName_EBS_VOLUME_WRITE_IOPS *smithy.Schema
-
-var RDSDBMetricName_EBS_VOLUME_READ_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_EBS_VOLUME_WRITE_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_DATABASE_CONNECTIONS *smithy.Schema
-
-var RDSDBMetricName_STORAGE_NETWORK_RECEIVE_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_STORAGE_NETWORK_TRANSMIT_THROUGHPUT *smithy.Schema
-
-var RDSDBMetricName_AURORA_MEMORY_HEALTH_STATE *smithy.Schema
-
-var RDSDBMetricName_AURORA_MEMORY_NUM_DECLINED_SQL *smithy.Schema
-
-var RDSDBMetricName_AURORA_MEMORY_NUM_KILL_CONN_TOTAL *smithy.Schema
-
-var RDSDBMetricName_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL *smithy.Schema
-
-var RDSDBMetricName_READ_IOPS_EPHEMERAL_STORAGE *smithy.Schema
-
-var RDSDBMetricName_WRITE_IOPS_EPHEMERAL_STORAGE *smithy.Schema
-
-var RDSDBMetricName_VOLUME_READ_IOPS *smithy.Schema
-
-var RDSDBMetricName_VOLUME_BYTES_USED *smithy.Schema
-
-var RDSDBMetricName_VOLUME_WRITE_IOPS *smithy.Schema
-
-var RDSDBMetricStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBMetricStatistic",
-}, smithy.ShapeTypeEnum, 3)
-var RDSDBMetricStatistic_MAXIMUM *smithy.Schema
-
-var RDSDBMetricStatistic_MINIMUM *smithy.Schema
-
-var RDSDBMetricStatistic_AVERAGE *smithy.Schema
-
-var _RDSDBProjectedUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBProjectedUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBProjectedUtilizationMetrics_member *smithy.Schema
-
-var RDSDBRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBRecommendation",
-}, smithy.ShapeTypeStructure, 22)
-var RDSDBRecommendation_resourceArn *smithy.Schema
-
-var RDSDBRecommendation_accountId *smithy.Schema
-
-var RDSDBRecommendation_engine *smithy.Schema
-
-var RDSDBRecommendation_engineVersion *smithy.Schema
-
-var RDSDBRecommendation_promotionTier *smithy.Schema
-
-var RDSDBRecommendation_currentDBInstanceClass *smithy.Schema
-
-var RDSDBRecommendation_currentStorageConfiguration *smithy.Schema
-
-var RDSDBRecommendation_dbClusterIdentifier *smithy.Schema
-
-var RDSDBRecommendation_idle *smithy.Schema
-
-var RDSDBRecommendation_instanceFinding *smithy.Schema
-
-var RDSDBRecommendation_storageFinding *smithy.Schema
-
-var RDSDBRecommendation_instanceFindingReasonCodes *smithy.Schema
-
-var RDSDBRecommendation_currentInstancePerformanceRisk *smithy.Schema
-
-var RDSDBRecommendation_currentStorageEstimatedMonthlyVolumeIOPsCostVariation *smithy.Schema
-
-var RDSDBRecommendation_storageFindingReasonCodes *smithy.Schema
-
-var RDSDBRecommendation_instanceRecommendationOptions *smithy.Schema
-
-var RDSDBRecommendation_storageRecommendationOptions *smithy.Schema
-
-var RDSDBRecommendation_utilizationMetrics *smithy.Schema
-
-var RDSDBRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var RDSDBRecommendation_lookbackPeriodInDays *smithy.Schema
-
-var RDSDBRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var RDSDBRecommendation_tags *smithy.Schema
-
-var RDSDBRecommendationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBRecommendationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RDSDBRecommendationFilter_name *smithy.Schema
-
-var RDSDBRecommendationFilter_values *smithy.Schema
-
-var RDSDBRecommendationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBRecommendationFilterName",
-}, smithy.ShapeTypeEnum, 5)
-var RDSDBRecommendationFilterName_INSTANCE_FINDING *smithy.Schema
-
-var RDSDBRecommendationFilterName_INSTANCE_FINDING_REASON_CODE *smithy.Schema
-
-var RDSDBRecommendationFilterName_STORAGE_FINDING *smithy.Schema
-
-var RDSDBRecommendationFilterName_STORAGE_FINDING_REASON_CODE *smithy.Schema
-
-var RDSDBRecommendationFilterName_IDLE *smithy.Schema
-
-var _RDSDBRecommendationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBRecommendationFilters",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBRecommendationFilters_member *smithy.Schema
-
-var _RDSDBRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBRecommendations_member *smithy.Schema
-
-var RDSDBStorageRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBStorageRecommendationOption",
-}, smithy.ShapeTypeStructure, 5)
-var RDSDBStorageRecommendationOption_storageConfiguration *smithy.Schema
-
-var RDSDBStorageRecommendationOption_rank *smithy.Schema
-
-var RDSDBStorageRecommendationOption_savingsOpportunity *smithy.Schema
-
-var RDSDBStorageRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var RDSDBStorageRecommendationOption_estimatedMonthlyVolumeIOPsCostVariation *smithy.Schema
-
-var _RDSDBStorageRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBStorageRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBStorageRecommendationOptions_member *smithy.Schema
-
-var RDSDBUtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBUtilizationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var RDSDBUtilizationMetric_name *smithy.Schema
-
-var RDSDBUtilizationMetric_statistic *smithy.Schema
-
-var RDSDBUtilizationMetric_value *smithy.Schema
-
-var _RDSDBUtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSDBUtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _RDSDBUtilizationMetrics_member *smithy.Schema
-
-var RDSEffectiveRecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSEffectiveRecommendationPreferences",
-}, smithy.ShapeTypeStructure, 4)
-var RDSEffectiveRecommendationPreferences_cpuVendorArchitectures *smithy.Schema
-
-var RDSEffectiveRecommendationPreferences_enhancedInfrastructureMetrics *smithy.Schema
-
-var RDSEffectiveRecommendationPreferences_lookBackPeriod *smithy.Schema
-
-var RDSEffectiveRecommendationPreferences_savingsEstimationMode *smithy.Schema
-
-var RDSEstimatedMonthlyVolumeIOPsCostVariation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSEstimatedMonthlyVolumeIOPsCostVariation",
-}, smithy.ShapeTypeEnum, 4)
-var RDSEstimatedMonthlyVolumeIOPsCostVariation_NONE *smithy.Schema
-
-var RDSEstimatedMonthlyVolumeIOPsCostVariation_LOW *smithy.Schema
-
-var RDSEstimatedMonthlyVolumeIOPsCostVariation_MEDIUM *smithy.Schema
-
-var RDSEstimatedMonthlyVolumeIOPsCostVariation_HIGH *smithy.Schema
-
-var RDSInstanceEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSInstanceEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var RDSInstanceEstimatedMonthlySavings_currency *smithy.Schema
-
-var RDSInstanceEstimatedMonthlySavings_value *smithy.Schema
-
-var RDSInstanceFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSInstanceFinding",
-}, smithy.ShapeTypeEnum, 3)
-var RDSInstanceFinding_OPTIMIZED *smithy.Schema
-
-var RDSInstanceFinding_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFinding_OVER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSInstanceFindingReasonCode",
-}, smithy.ShapeTypeEnum, 14)
-var RDSInstanceFindingReasonCode_CPU_OVER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_EBS_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_CPU_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_NEW_GENERATION_DB_INSTANCE_CLASS_AVAILABLE *smithy.Schema
-
-var RDSInstanceFindingReasonCode_NEW_ENGINE_VERSION_AVAILABLE *smithy.Schema
-
-var RDSInstanceFindingReasonCode_DB_CLUSTER_WRITER_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_MEMORY_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_INSTANCE_STORAGE_READ_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var RDSInstanceFindingReasonCode_INSTANCE_STORAGE_WRITE_IOPS_UNDER_PROVISIONED *smithy.Schema
-
-var _RDSInstanceFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSInstanceFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _RDSInstanceFindingReasonCodes_member *smithy.Schema
-
-var RDSInstanceSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSInstanceSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var RDSInstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var RDSInstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var RDSSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSSavingsEstimationMode",
-}, smithy.ShapeTypeStructure, 1)
-var RDSSavingsEstimationMode_source *smithy.Schema
-
-var RDSSavingsEstimationModeSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSSavingsEstimationModeSource",
-}, smithy.ShapeTypeEnum, 3)
-var RDSSavingsEstimationModeSource_PUBLIC_PRICING *smithy.Schema
-
-var RDSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING *smithy.Schema
-
-var RDSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB *smithy.Schema
-
-var RDSStorageEstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSStorageEstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 2)
-var RDSStorageEstimatedMonthlySavings_currency *smithy.Schema
-
-var RDSStorageEstimatedMonthlySavings_value *smithy.Schema
-
-var RDSStorageFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSStorageFinding",
-}, smithy.ShapeTypeEnum, 4)
-var RDSStorageFinding_OPTIMIZED *smithy.Schema
-
-var RDSStorageFinding_UNDER_PROVISIONED *smithy.Schema
-
-var RDSStorageFinding_OVER_PROVISIONED *smithy.Schema
-
-var RDSStorageFinding_NOT_OPTIMIZED *smithy.Schema
-
-var RDSStorageFindingReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSStorageFindingReasonCode",
-}, smithy.ShapeTypeEnum, 7)
-var RDSStorageFindingReasonCode_EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED *smithy.Schema
-
-var RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED *smithy.Schema
-
-var RDSStorageFindingReasonCode_EBS_VOLUME_IOPS_OVER_PROVISIONED *smithy.Schema
-
-var RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_OVER_PROVISIONED *smithy.Schema
-
-var RDSStorageFindingReasonCode_NEW_GENERATION_STORAGE_TYPE_AVAILABLE *smithy.Schema
-
-var RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_OPTION_AVAILABLE *smithy.Schema
-
-var RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_SAVINGS_AVAILABLE *smithy.Schema
-
-var _RDSStorageFindingReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSStorageFindingReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _RDSStorageFindingReasonCodes_member *smithy.Schema
-
-var RDSStorageSavingsOpportunityAfterDiscounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RDSStorageSavingsOpportunityAfterDiscounts",
-}, smithy.ShapeTypeStructure, 2)
-var RDSStorageSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage *smithy.Schema
-
-var RDSStorageSavingsOpportunityAfterDiscounts_estimatedMonthlySavings *smithy.Schema
-
-var _ReasonCodeSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ReasonCodeSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ReasonCodeSummaries_member *smithy.Schema
-
-var ReasonCodeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ReasonCodeSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ReasonCodeSummary_name *smithy.Schema
-
-var ReasonCodeSummary_value *smithy.Schema
-
-var RecommendationExportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationExportJob",
-}, smithy.ShapeTypeStructure, 7)
-var RecommendationExportJob_jobId *smithy.Schema
-
-var RecommendationExportJob_destination *smithy.Schema
-
-var RecommendationExportJob_resourceType *smithy.Schema
-
-var RecommendationExportJob_status *smithy.Schema
-
-var RecommendationExportJob_creationTimestamp *smithy.Schema
-
-var RecommendationExportJob_lastUpdatedTimestamp *smithy.Schema
-
-var RecommendationExportJob_failureReason *smithy.Schema
-
-var _RecommendationExportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationExportJobs",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationExportJobs_member *smithy.Schema
-
-var _RecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationOptions_member *smithy.Schema
-
-var RecommendationPreferenceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationPreferenceName",
-}, smithy.ShapeTypeEnum, 6)
-var RecommendationPreferenceName_ENHANCED_INFRASTRUCTURE_METRICS *smithy.Schema
-
-var RecommendationPreferenceName_INFERRED_WORKLOAD_TYPES *smithy.Schema
-
-var RecommendationPreferenceName_EXTERNAL_METRICS_PREFERENCE *smithy.Schema
-
-var RecommendationPreferenceName_LOOKBACK_PERIOD_PREFERENCE *smithy.Schema
-
-var RecommendationPreferenceName_PREFERRED_RESOURCES *smithy.Schema
-
-var RecommendationPreferenceName_UTILIZATION_PREFERENCES *smithy.Schema
-
-var _RecommendationPreferenceNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationPreferenceNames",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationPreferenceNames_member *smithy.Schema
-
-var RecommendationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationPreferences",
-}, smithy.ShapeTypeStructure, 1)
-var RecommendationPreferences_cpuVendorArchitectures *smithy.Schema
-
-var RecommendationPreferencesDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationPreferencesDetail",
-}, smithy.ShapeTypeStructure, 9)
-var RecommendationPreferencesDetail_scope *smithy.Schema
-
-var RecommendationPreferencesDetail_resourceType *smithy.Schema
-
-var RecommendationPreferencesDetail_enhancedInfrastructureMetrics *smithy.Schema
-
-var RecommendationPreferencesDetail_inferredWorkloadTypes *smithy.Schema
-
-var RecommendationPreferencesDetail_externalMetricsPreference *smithy.Schema
-
-var RecommendationPreferencesDetail_lookBackPeriod *smithy.Schema
-
-var RecommendationPreferencesDetail_utilizationPreferences *smithy.Schema
-
-var RecommendationPreferencesDetail_preferredResources *smithy.Schema
-
-var RecommendationPreferencesDetail_savingsEstimationMode *smithy.Schema
-
-var _RecommendationPreferencesDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationPreferencesDetails",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationPreferencesDetails_member *smithy.Schema
-
-var RecommendationSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSource",
-}, smithy.ShapeTypeStructure, 2)
-var RecommendationSource_recommendationSourceArn *smithy.Schema
-
-var RecommendationSource_recommendationSourceType *smithy.Schema
-
-var _RecommendationSourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendationSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSources",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationSources_member *smithy.Schema
-
-var RecommendationSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSourceType",
-}, smithy.ShapeTypeEnum, 16)
-var RecommendationSourceType_EC2_INSTANCE *smithy.Schema
-
-var RecommendationSourceType_AUTO_SCALING_GROUP *smithy.Schema
-
-var RecommendationSourceType_EBS_VOLUME *smithy.Schema
-
-var RecommendationSourceType_LAMBDA_FUNCTION *smithy.Schema
-
-var RecommendationSourceType_ECS_SERVICE *smithy.Schema
-
-var RecommendationSourceType_LICENSE *smithy.Schema
-
-var RecommendationSourceType_RDS_DB_INSTANCE *smithy.Schema
-
-var RecommendationSourceType_RDS_DB_INSTANCE_STORAGE *smithy.Schema
-
-var RecommendationSourceType_AURORA_DB_CLUSTER_STORAGE *smithy.Schema
-
-var RecommendationSourceType_NAT_GATEWAY *smithy.Schema
-
-var RecommendationSourceType_DYNAMO_DB_TABLE *smithy.Schema
-
-var RecommendationSourceType_ELASTI_CACHE_CLUSTER *smithy.Schema
-
-var RecommendationSourceType_MEMORY_DB_CLUSTER *smithy.Schema
-
-var RecommendationSourceType_DOCUMENT_DB_CLUSTER *smithy.Schema
-
-var RecommendationSourceType_WORKSPACES *smithy.Schema
-
-var RecommendationSourceType_SAGE_MAKER_ENDPOINT *smithy.Schema
-
-var _RecommendationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationSummaries_member *smithy.Schema
-
-var RecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendationSummary",
-}, smithy.ShapeTypeStructure, 9)
-var RecommendationSummary_summaries *smithy.Schema
-
-var RecommendationSummary_idleSummaries *smithy.Schema
-
-var RecommendationSummary_recommendationResourceType *smithy.Schema
-
-var RecommendationSummary_accountId *smithy.Schema
-
-var RecommendationSummary_savingsOpportunity *smithy.Schema
-
-var RecommendationSummary_idleSavingsOpportunity *smithy.Schema
-
-var RecommendationSummary_aggregatedSavingsOpportunity *smithy.Schema
-
-var RecommendationSummary_currentPerformanceRiskRatings *smithy.Schema
-
-var RecommendationSummary_inferredWorkloadSavings *smithy.Schema
-
-var _RecommendedDBInstanceClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendedDBInstanceClass",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendedInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendedInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var RecommendedOptionProjectedMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendedOptionProjectedMetric",
-}, smithy.ShapeTypeStructure, 3)
-var RecommendedOptionProjectedMetric_recommendedInstanceType *smithy.Schema
-
-var RecommendedOptionProjectedMetric_rank *smithy.Schema
-
-var RecommendedOptionProjectedMetric_projectedMetrics *smithy.Schema
-
-var _RecommendedOptionProjectedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RecommendedOptionProjectedMetrics",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedOptionProjectedMetrics_member *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ResourceArns",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArns_member *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 10)
-var ResourceType_EC2_INSTANCE *smithy.Schema
-
-var ResourceType_AUTO_SCALING_GROUP *smithy.Schema
-
-var ResourceType_EBS_VOLUME *smithy.Schema
-
-var ResourceType_LAMBDA_FUNCTION *smithy.Schema
-
-var ResourceType_NOT_APPLICABLE *smithy.Schema
-
-var ResourceType_ECS_SERVICE *smithy.Schema
-
-var ResourceType_LICENSE *smithy.Schema
-
-var ResourceType_RDS_DB_INSTANCE *smithy.Schema
-
-var ResourceType_AURORA_DB_CLUSTER_STORAGE *smithy.Schema
-
-var ResourceType_IDLE *smithy.Schema
-
-var _RootVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "RootVolume",
-}, smithy.ShapeTypeBoolean, 0)
-
-var S3Destination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "S3Destination",
-}, smithy.ShapeTypeStructure, 3)
-var S3Destination_bucket *smithy.Schema
-
-var S3Destination_key *smithy.Schema
-
-var S3Destination_metadataKey *smithy.Schema
-
-var S3DestinationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "S3DestinationConfig",
-}, smithy.ShapeTypeStructure, 2)
-var S3DestinationConfig_bucket *smithy.Schema
-
-var S3DestinationConfig_keyPrefix *smithy.Schema
-
-var SavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "SavingsEstimationMode",
-}, smithy.ShapeTypeEnum, 2)
-var SavingsEstimationMode_AFTER_DISCOUNTS *smithy.Schema
-
-var SavingsEstimationMode_BEFORE_DISCOUNTS *smithy.Schema
-
-var SavingsOpportunity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "SavingsOpportunity",
-}, smithy.ShapeTypeStructure, 2)
-var SavingsOpportunity_savingsOpportunityPercentage *smithy.Schema
-
-var SavingsOpportunity_estimatedMonthlySavings *smithy.Schema
-
-var _SavingsOpportunityPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "SavingsOpportunityPercentage",
-}, smithy.ShapeTypeDouble, 0)
-
-var Scope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Scope",
-}, smithy.ShapeTypeStructure, 2)
-var Scope_name *smithy.Schema
-
-var Scope_value *smithy.Schema
-
-var ScopeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ScopeName",
-}, smithy.ShapeTypeEnum, 3)
-var ScopeName_ORGANIZATION *smithy.Schema
-
-var ScopeName_ACCOUNT_ID *smithy.Schema
-
-var ScopeName_RESOURCE_ARN *smithy.Schema
-
-var _ScopeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ScopeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ServiceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ServiceArns",
-}, smithy.ShapeTypeList, 1)
-var _ServiceArns_member *smithy.Schema
-
-var ServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ServiceConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ServiceConfiguration_memory *smithy.Schema
-
-var ServiceConfiguration_cpu *smithy.Schema
-
-var ServiceConfiguration_containerConfigurations *smithy.Schema
-
-var ServiceConfiguration_autoScalingConfiguration *smithy.Schema
-
-var ServiceConfiguration_taskDefinitionArn *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 4)
-var Status_ACTIVE *smithy.Schema
-
-var Status_INACTIVE *smithy.Schema
-
-var Status_PENDING *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var _StatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "StatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var _StorageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "StorageType",
-}, smithy.ShapeTypeString, 0)
-
-var _Summaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Summaries",
-}, smithy.ShapeTypeList, 1)
-var _Summaries_member *smithy.Schema
-
-var Summary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Summary",
-}, smithy.ShapeTypeStructure, 3)
-var Summary_name *smithy.Schema
-
-var Summary_value *smithy.Schema
-
-var Summary_reasonCodeSummaries *smithy.Schema
-
-var _SummaryValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "SummaryValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TaskDefinitionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "TaskDefinitionArn",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Timestamps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Timestamps",
-}, smithy.ShapeTypeList, 1)
-var _Timestamps_member *smithy.Schema
-
-var _UpperBoundValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UpperBoundValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var UtilizationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UtilizationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var UtilizationMetric_name *smithy.Schema
-
-var UtilizationMetric_statistic *smithy.Schema
-
-var UtilizationMetric_value *smithy.Schema
-
-var _UtilizationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UtilizationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _UtilizationMetrics_member *smithy.Schema
-
-var UtilizationPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UtilizationPreference",
-}, smithy.ShapeTypeStructure, 2)
-var UtilizationPreference_metricName *smithy.Schema
-
-var UtilizationPreference_metricParameters *smithy.Schema
-
-var _UtilizationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UtilizationPreferences",
-}, smithy.ShapeTypeList, 1)
-var _UtilizationPreferences_member *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "Value",
-}, smithy.ShapeTypeDouble, 0)
-
-var _VeryLow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VeryLow",
-}, smithy.ShapeTypeLong, 0)
-
-var _VolumeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _VolumeArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeArns",
-}, smithy.ShapeTypeList, 1)
-var _VolumeArns_member *smithy.Schema
-
-var _VolumeBaselineIOPS = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeBaselineIOPS",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VolumeBaselineThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeBaselineThroughput",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VolumeBurstIOPS = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeBurstIOPS",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VolumeBurstThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeBurstThroughput",
-}, smithy.ShapeTypeInteger, 0)
-
-var VolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var VolumeConfiguration_volumeType *smithy.Schema
-
-var VolumeConfiguration_volumeSize *smithy.Schema
-
-var VolumeConfiguration_volumeBaselineIOPS *smithy.Schema
-
-var VolumeConfiguration_volumeBurstIOPS *smithy.Schema
-
-var VolumeConfiguration_volumeBaselineThroughput *smithy.Schema
-
-var VolumeConfiguration_volumeBurstThroughput *smithy.Schema
-
-var VolumeConfiguration_rootVolume *smithy.Schema
-
-var VolumeRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeRecommendation",
-}, smithy.ShapeTypeStructure, 11)
-var VolumeRecommendation_volumeArn *smithy.Schema
-
-var VolumeRecommendation_accountId *smithy.Schema
-
-var VolumeRecommendation_currentConfiguration *smithy.Schema
-
-var VolumeRecommendation_finding *smithy.Schema
-
-var VolumeRecommendation_utilizationMetrics *smithy.Schema
-
-var VolumeRecommendation_lookBackPeriodInDays *smithy.Schema
-
-var VolumeRecommendation_volumeRecommendationOptions *smithy.Schema
-
-var VolumeRecommendation_lastRefreshTimestamp *smithy.Schema
-
-var VolumeRecommendation_currentPerformanceRisk *smithy.Schema
-
-var VolumeRecommendation_effectiveRecommendationPreferences *smithy.Schema
-
-var VolumeRecommendation_tags *smithy.Schema
-
-var VolumeRecommendationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeRecommendationOption",
-}, smithy.ShapeTypeStructure, 5)
-var VolumeRecommendationOption_configuration *smithy.Schema
-
-var VolumeRecommendationOption_performanceRisk *smithy.Schema
-
-var VolumeRecommendationOption_rank *smithy.Schema
-
-var VolumeRecommendationOption_savingsOpportunity *smithy.Schema
-
-var VolumeRecommendationOption_savingsOpportunityAfterDiscounts *smithy.Schema
-
-var _VolumeRecommendationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeRecommendationOptions",
-}, smithy.ShapeTypeList, 1)
-var _VolumeRecommendationOptions_member *smithy.Schema
-
-var _VolumeRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeRecommendations",
-}, smithy.ShapeTypeList, 1)
-var _VolumeRecommendations_member *smithy.Schema
-
-var _VolumeSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "VolumeType",
-}, smithy.ShapeTypeString, 0)
-
-var DeleteRecommendationPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DeleteRecommendationPreferencesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRecommendationPreferencesRequest_resourceType *smithy.Schema
-
-var DeleteRecommendationPreferencesRequest_scope *smithy.Schema
-
-var DeleteRecommendationPreferencesRequest_recommendationPreferenceNames *smithy.Schema
-
-var DeleteRecommendationPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DeleteRecommendationPreferencesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeRecommendationExportJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DescribeRecommendationExportJobsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRecommendationExportJobsRequest_jobIds *smithy.Schema
-
-var DescribeRecommendationExportJobsRequest_filters *smithy.Schema
-
-var DescribeRecommendationExportJobsRequest_nextToken *smithy.Schema
-
-var DescribeRecommendationExportJobsRequest_maxResults *smithy.Schema
-
-var DescribeRecommendationExportJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "DescribeRecommendationExportJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRecommendationExportJobsResponse_recommendationExportJobs *smithy.Schema
-
-var DescribeRecommendationExportJobsResponse_nextToken *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportAutoScalingGroupRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ExportAutoScalingGroupRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_filters *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportAutoScalingGroupRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportAutoScalingGroupRecommendationsResponse_jobId *smithy.Schema
-
-var ExportAutoScalingGroupRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEBSVolumeRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportEBSVolumeRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest_filters *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportEBSVolumeRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportEBSVolumeRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEBSVolumeRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportEBSVolumeRecommendationsResponse_jobId *smithy.Schema
-
-var ExportEBSVolumeRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEC2InstanceRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ExportEC2InstanceRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_filters *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportEC2InstanceRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var ExportEC2InstanceRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportEC2InstanceRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportEC2InstanceRecommendationsResponse_jobId *smithy.Schema
-
-var ExportEC2InstanceRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportECSServiceRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportECSServiceRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest_filters *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportECSServiceRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportECSServiceRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportECSServiceRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportECSServiceRecommendationsResponse_jobId *smithy.Schema
-
-var ExportECSServiceRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportIdleRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportIdleRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportIdleRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportIdleRecommendationsRequest_filters *smithy.Schema
-
-var ExportIdleRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportIdleRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportIdleRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportIdleRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportIdleRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportIdleRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportIdleRecommendationsResponse_jobId *smithy.Schema
-
-var ExportIdleRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLambdaFunctionRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportLambdaFunctionRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest_filters *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLambdaFunctionRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportLambdaFunctionRecommendationsResponse_jobId *smithy.Schema
-
-var ExportLambdaFunctionRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportLicenseRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLicenseRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportLicenseRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportLicenseRecommendationsRequest_filters *smithy.Schema
-
-var ExportLicenseRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportLicenseRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportLicenseRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportLicenseRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportLicenseRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportLicenseRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportLicenseRecommendationsResponse_jobId *smithy.Schema
-
-var ExportLicenseRecommendationsResponse_s3Destination *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportRDSDatabaseRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ExportRDSDatabaseRecommendationsRequest_accountIds *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_filters *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_fieldsToExport *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_s3DestinationConfig *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_fileFormat *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_includeMemberAccounts *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "ExportRDSDatabaseRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportRDSDatabaseRecommendationsResponse_jobId *smithy.Schema
-
-var ExportRDSDatabaseRecommendationsResponse_s3Destination *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetAutoScalingGroupRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetAutoScalingGroupRecommendationsRequest_accountIds *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest_autoScalingGroupArns *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest_nextToken *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest_maxResults *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest_filters *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetAutoScalingGroupRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetAutoScalingGroupRecommendationsResponse_nextToken *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsResponse_autoScalingGroupRecommendations *smithy.Schema
-
-var GetAutoScalingGroupRecommendationsResponse_errors *smithy.Schema
-
-var GetEBSVolumeRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEBSVolumeRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetEBSVolumeRecommendationsRequest_volumeArns *smithy.Schema
-
-var GetEBSVolumeRecommendationsRequest_nextToken *smithy.Schema
-
-var GetEBSVolumeRecommendationsRequest_maxResults *smithy.Schema
-
-var GetEBSVolumeRecommendationsRequest_filters *smithy.Schema
-
-var GetEBSVolumeRecommendationsRequest_accountIds *smithy.Schema
-
-var GetEBSVolumeRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEBSVolumeRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetEBSVolumeRecommendationsResponse_nextToken *smithy.Schema
-
-var GetEBSVolumeRecommendationsResponse_volumeRecommendations *smithy.Schema
-
-var GetEBSVolumeRecommendationsResponse_errors *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2InstanceRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetEC2InstanceRecommendationsRequest_instanceArns *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest_nextToken *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest_maxResults *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest_filters *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest_accountIds *smithy.Schema
-
-var GetEC2InstanceRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var GetEC2InstanceRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2InstanceRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetEC2InstanceRecommendationsResponse_nextToken *smithy.Schema
-
-var GetEC2InstanceRecommendationsResponse_instanceRecommendations *smithy.Schema
-
-var GetEC2InstanceRecommendationsResponse_errors *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2RecommendationProjectedMetricsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetEC2RecommendationProjectedMetricsRequest_instanceArn *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest_stat *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest_period *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest_startTime *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest_endTime *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsRequest_recommendationPreferences *smithy.Schema
-
-var GetEC2RecommendationProjectedMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEC2RecommendationProjectedMetricsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetEC2RecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendationProjectedMetricsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetECSServiceRecommendationProjectedMetricsRequest_serviceArn *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsRequest_stat *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsRequest_period *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsRequest_startTime *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsRequest_endTime *smithy.Schema
-
-var GetECSServiceRecommendationProjectedMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendationProjectedMetricsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetECSServiceRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics *smithy.Schema
-
-var GetECSServiceRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetECSServiceRecommendationsRequest_serviceArns *smithy.Schema
-
-var GetECSServiceRecommendationsRequest_nextToken *smithy.Schema
-
-var GetECSServiceRecommendationsRequest_maxResults *smithy.Schema
-
-var GetECSServiceRecommendationsRequest_filters *smithy.Schema
-
-var GetECSServiceRecommendationsRequest_accountIds *smithy.Schema
-
-var GetECSServiceRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetECSServiceRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetECSServiceRecommendationsResponse_nextToken *smithy.Schema
-
-var GetECSServiceRecommendationsResponse_ecsServiceRecommendations *smithy.Schema
-
-var GetECSServiceRecommendationsResponse_errors *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEffectiveRecommendationPreferencesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetEffectiveRecommendationPreferencesRequest_resourceArn *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEffectiveRecommendationPreferencesResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetEffectiveRecommendationPreferencesResponse_enhancedInfrastructureMetrics *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesResponse_externalMetricsPreference *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesResponse_lookBackPeriod *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesResponse_utilizationPreferences *smithy.Schema
-
-var GetEffectiveRecommendationPreferencesResponse_preferredResources *smithy.Schema
-
-var GetEnrollmentStatusesForOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatusesForOrganizationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetEnrollmentStatusesForOrganizationRequest_filters *smithy.Schema
-
-var GetEnrollmentStatusesForOrganizationRequest_nextToken *smithy.Schema
-
-var GetEnrollmentStatusesForOrganizationRequest_maxResults *smithy.Schema
-
-var GetEnrollmentStatusesForOrganizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatusesForOrganizationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetEnrollmentStatusesForOrganizationResponse_accountEnrollmentStatuses *smithy.Schema
-
-var GetEnrollmentStatusesForOrganizationResponse_nextToken *smithy.Schema
-
-var GetEnrollmentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatusRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetEnrollmentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetEnrollmentStatusResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetEnrollmentStatusResponse_status *smithy.Schema
-
-var GetEnrollmentStatusResponse_statusReason *smithy.Schema
-
-var GetEnrollmentStatusResponse_memberAccountsEnrolled *smithy.Schema
-
-var GetEnrollmentStatusResponse_lastUpdatedTimestamp *smithy.Schema
-
-var GetEnrollmentStatusResponse_numberOfMemberAccountsOptedIn *smithy.Schema
-
-var GetIdleRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetIdleRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetIdleRecommendationsRequest_resourceArns *smithy.Schema
-
-var GetIdleRecommendationsRequest_nextToken *smithy.Schema
-
-var GetIdleRecommendationsRequest_maxResults *smithy.Schema
-
-var GetIdleRecommendationsRequest_filters *smithy.Schema
-
-var GetIdleRecommendationsRequest_accountIds *smithy.Schema
-
-var GetIdleRecommendationsRequest_orderBy *smithy.Schema
-
-var GetIdleRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetIdleRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetIdleRecommendationsResponse_nextToken *smithy.Schema
-
-var GetIdleRecommendationsResponse_idleRecommendations *smithy.Schema
-
-var GetIdleRecommendationsResponse_errors *smithy.Schema
-
-var GetLambdaFunctionRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLambdaFunctionRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetLambdaFunctionRecommendationsRequest_functionArns *smithy.Schema
-
-var GetLambdaFunctionRecommendationsRequest_accountIds *smithy.Schema
-
-var GetLambdaFunctionRecommendationsRequest_filters *smithy.Schema
-
-var GetLambdaFunctionRecommendationsRequest_nextToken *smithy.Schema
-
-var GetLambdaFunctionRecommendationsRequest_maxResults *smithy.Schema
-
-var GetLambdaFunctionRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLambdaFunctionRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetLambdaFunctionRecommendationsResponse_nextToken *smithy.Schema
-
-var GetLambdaFunctionRecommendationsResponse_lambdaFunctionRecommendations *smithy.Schema
-
-var GetLicenseRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLicenseRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetLicenseRecommendationsRequest_resourceArns *smithy.Schema
-
-var GetLicenseRecommendationsRequest_nextToken *smithy.Schema
-
-var GetLicenseRecommendationsRequest_maxResults *smithy.Schema
-
-var GetLicenseRecommendationsRequest_filters *smithy.Schema
-
-var GetLicenseRecommendationsRequest_accountIds *smithy.Schema
-
-var GetLicenseRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetLicenseRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetLicenseRecommendationsResponse_nextToken *smithy.Schema
-
-var GetLicenseRecommendationsResponse_licenseRecommendations *smithy.Schema
-
-var GetLicenseRecommendationsResponse_errors *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendationProjectedMetricsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_resourceArn *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_stat *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_period *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_startTime *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_endTime *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsRequest_recommendationPreferences *smithy.Schema
-
-var GetRDSDatabaseRecommendationProjectedMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendationProjectedMetricsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRDSDatabaseRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetRDSDatabaseRecommendationsRequest_resourceArns *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest_nextToken *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest_maxResults *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest_filters *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest_accountIds *smithy.Schema
-
-var GetRDSDatabaseRecommendationsRequest_recommendationPreferences *smithy.Schema
-
-var GetRDSDatabaseRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRDSDatabaseRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetRDSDatabaseRecommendationsResponse_nextToken *smithy.Schema
-
-var GetRDSDatabaseRecommendationsResponse_rdsDBRecommendations *smithy.Schema
-
-var GetRDSDatabaseRecommendationsResponse_errors *smithy.Schema
-
-var GetRecommendationPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationPreferencesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetRecommendationPreferencesRequest_resourceType *smithy.Schema
-
-var GetRecommendationPreferencesRequest_scope *smithy.Schema
-
-var GetRecommendationPreferencesRequest_nextToken *smithy.Schema
-
-var GetRecommendationPreferencesRequest_maxResults *smithy.Schema
-
-var GetRecommendationPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationPreferencesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecommendationPreferencesResponse_nextToken *smithy.Schema
-
-var GetRecommendationPreferencesResponse_recommendationPreferencesDetails *smithy.Schema
-
-var GetRecommendationSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationSummariesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetRecommendationSummariesRequest_accountIds *smithy.Schema
-
-var GetRecommendationSummariesRequest_nextToken *smithy.Schema
-
-var GetRecommendationSummariesRequest_maxResults *smithy.Schema
-
-var GetRecommendationSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "GetRecommendationSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecommendationSummariesResponse_nextToken *smithy.Schema
-
-var GetRecommendationSummariesResponse_recommendationSummaries *smithy.Schema
-
-var PutRecommendationPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PutRecommendationPreferencesRequest",
-}, smithy.ShapeTypeStructure, 9)
-var PutRecommendationPreferencesRequest_resourceType *smithy.Schema
-
-var PutRecommendationPreferencesRequest_scope *smithy.Schema
-
-var PutRecommendationPreferencesRequest_enhancedInfrastructureMetrics *smithy.Schema
-
-var PutRecommendationPreferencesRequest_inferredWorkloadTypes *smithy.Schema
-
-var PutRecommendationPreferencesRequest_externalMetricsPreference *smithy.Schema
-
-var PutRecommendationPreferencesRequest_lookBackPeriod *smithy.Schema
-
-var PutRecommendationPreferencesRequest_utilizationPreferences *smithy.Schema
-
-var PutRecommendationPreferencesRequest_preferredResources *smithy.Schema
-
-var PutRecommendationPreferencesRequest_savingsEstimationMode *smithy.Schema
-
-var PutRecommendationPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "PutRecommendationPreferencesResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEnrollmentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UpdateEnrollmentStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateEnrollmentStatusRequest_status *smithy.Schema
-
-var UpdateEnrollmentStatusRequest_includeMemberAccounts *smithy.Schema
-
-var UpdateEnrollmentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizer",
-	Name:      "UpdateEnrollmentStatusResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateEnrollmentStatusResponse_status *smithy.Schema
-
-var UpdateEnrollmentStatusResponse_statusReason *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	Status_ACTIVE = Status.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Status_INACTIVE = Status.AddMember("INACTIVE", smithyprelude.Unit)
-
-	Status_PENDING = Status.AddMember("PENDING", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	AccountEnrollmentStatus_accountId = AccountEnrollmentStatus.AddMember("accountId", _AccountId)
-
-	AccountEnrollmentStatus_status = AccountEnrollmentStatus.AddMember("status", Status)
-
-	AccountEnrollmentStatus_statusReason = AccountEnrollmentStatus.AddMember("statusReason", _StatusReason)
-
-	AccountEnrollmentStatus_lastUpdatedTimestamp = AccountEnrollmentStatus.AddMember("lastUpdatedTimestamp", _LastUpdatedTimestamp)
-
-	_AccountEnrollmentStatuses_member = _AccountEnrollmentStatuses.AddMember("member", AccountEnrollmentStatus)
-
-	_AccountIds_member = _AccountIds.AddMember("member", _AccountId)
-
-	AllocationStrategy_PRIORITIZED = AllocationStrategy.AddMember("PRIORITIZED", smithyprelude.Unit)
-
-	AllocationStrategy_LOWEST_PRICE = AllocationStrategy.AddMember("LOWEST_PRICE", smithyprelude.Unit)
-
-	AsgType_SINGLE_INSTANCE_TYPE = AsgType.AddMember("SINGLE_INSTANCE_TYPE", smithyprelude.Unit)
-
-	AsgType_MIXED_INSTANCE_TYPE = AsgType.AddMember("MIXED_INSTANCE_TYPE", smithyprelude.Unit)
-
-	AutoScalingConfiguration_TARGET_TRACKING_SCALING_CPU = AutoScalingConfiguration.AddMember("TARGET_TRACKING_SCALING_CPU", smithyprelude.Unit)
-
-	AutoScalingConfiguration_TARGET_TRACKING_SCALING_MEMORY = AutoScalingConfiguration.AddMember("TARGET_TRACKING_SCALING_MEMORY", smithyprelude.Unit)
-
-	_AutoScalingGroupArns_member = _AutoScalingGroupArns.AddMember("member", _AutoScalingGroupArn)
-
-	_MixedInstanceTypes_member = _MixedInstanceTypes.AddMember("member", _MixedInstanceType)
-
-	AutoScalingGroupConfiguration_desiredCapacity = AutoScalingGroupConfiguration.AddMember("desiredCapacity", _DesiredCapacity)
-
-	AutoScalingGroupConfiguration_minSize = AutoScalingGroupConfiguration.AddMember("minSize", _MinSize)
-
-	AutoScalingGroupConfiguration_maxSize = AutoScalingGroupConfiguration.AddMember("maxSize", _MaxSize)
-
-	AutoScalingGroupConfiguration_instanceType = AutoScalingGroupConfiguration.AddMember("instanceType", _NullableInstanceType)
-
-	AutoScalingGroupConfiguration_allocationStrategy = AutoScalingGroupConfiguration.AddMember("allocationStrategy", AllocationStrategy)
-
-	AutoScalingGroupConfiguration_estimatedInstanceHourReductionPercentage = AutoScalingGroupConfiguration.AddMember("estimatedInstanceHourReductionPercentage", _NullableEstimatedInstanceHourReductionPercentage)
-
-	AutoScalingGroupConfiguration_type = AutoScalingGroupConfiguration.AddMember("type", AsgType)
-
-	AutoScalingGroupConfiguration_mixedInstanceTypes = AutoScalingGroupConfiguration.AddMember("mixedInstanceTypes", _MixedInstanceTypes)
-
-	Currency_USD = Currency.AddMember("USD", smithyprelude.Unit)
-
-	Currency_CNY = Currency.AddMember("CNY", smithyprelude.Unit)
-
-	AutoScalingGroupEstimatedMonthlySavings_currency = AutoScalingGroupEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	AutoScalingGroupEstimatedMonthlySavings_value = AutoScalingGroupEstimatedMonthlySavings.AddMember("value", _Value)
-
-	Finding_UNDER_PROVISIONED = Finding.AddMember("UNDER_PROVISIONED", smithyprelude.Unit)
-
-	Finding_OVER_PROVISIONED = Finding.AddMember("OVER_PROVISIONED", smithyprelude.Unit)
-
-	Finding_OPTIMIZED = Finding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	Finding_NOT_OPTIMIZED = Finding.AddMember("NOT_OPTIMIZED", smithyprelude.Unit)
-
-	MetricName_CPU = MetricName.AddMember("CPU", smithyprelude.Unit)
-
-	MetricName_MEMORY = MetricName.AddMember("MEMORY", smithyprelude.Unit)
-
-	MetricName_EBS_READ_OPS_PER_SECOND = MetricName.AddMember("EBS_READ_OPS_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_EBS_WRITE_OPS_PER_SECOND = MetricName.AddMember("EBS_WRITE_OPS_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_EBS_READ_BYTES_PER_SECOND = MetricName.AddMember("EBS_READ_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_EBS_WRITE_BYTES_PER_SECOND = MetricName.AddMember("EBS_WRITE_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_DISK_READ_OPS_PER_SECOND = MetricName.AddMember("DISK_READ_OPS_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_DISK_WRITE_OPS_PER_SECOND = MetricName.AddMember("DISK_WRITE_OPS_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_DISK_READ_BYTES_PER_SECOND = MetricName.AddMember("DISK_READ_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_DISK_WRITE_BYTES_PER_SECOND = MetricName.AddMember("DISK_WRITE_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_NETWORK_IN_BYTES_PER_SECOND = MetricName.AddMember("NETWORK_IN_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_NETWORK_OUT_BYTES_PER_SECOND = MetricName.AddMember("NETWORK_OUT_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_NETWORK_PACKETS_IN_PER_SECOND = MetricName.AddMember("NETWORK_PACKETS_IN_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_NETWORK_PACKETS_OUT_PER_SECOND = MetricName.AddMember("NETWORK_PACKETS_OUT_PER_SECOND", smithyprelude.Unit)
-
-	MetricName_GPU_PERCENTAGE = MetricName.AddMember("GPU_PERCENTAGE", smithyprelude.Unit)
-
-	MetricName_GPU_MEMORY_PERCENTAGE = MetricName.AddMember("GPU_MEMORY_PERCENTAGE", smithyprelude.Unit)
-
-	MetricStatistic_MAXIMUM = MetricStatistic.AddMember("MAXIMUM", smithyprelude.Unit)
-
-	MetricStatistic_AVERAGE = MetricStatistic.AddMember("AVERAGE", smithyprelude.Unit)
-
-	UtilizationMetric_name = UtilizationMetric.AddMember("name", MetricName)
-
-	UtilizationMetric_statistic = UtilizationMetric.AddMember("statistic", MetricStatistic)
-
-	UtilizationMetric_value = UtilizationMetric.AddMember("value", _MetricValue)
-
-	_UtilizationMetrics_member = _UtilizationMetrics.AddMember("member", UtilizationMetric)
-
-	Gpu_gpuCount = Gpu.AddMember("gpuCount", _GpuCount)
-
-	Gpu_gpuMemorySizeInMiB = Gpu.AddMember("gpuMemorySizeInMiB", _GpuMemorySizeInMiB)
-
-	_Gpus_member = _Gpus.AddMember("member", Gpu)
-
-	GpuInfo_gpus = GpuInfo.AddMember("gpus", _Gpus)
-
-	_ProjectedUtilizationMetrics_member = _ProjectedUtilizationMetrics.AddMember("member", UtilizationMetric)
-
-	EstimatedMonthlySavings_currency = EstimatedMonthlySavings.AddMember("currency", Currency)
-
-	EstimatedMonthlySavings_value = EstimatedMonthlySavings.AddMember("value", _Value)
-
-	SavingsOpportunity_savingsOpportunityPercentage = SavingsOpportunity.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	SavingsOpportunity_estimatedMonthlySavings = SavingsOpportunity.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	AutoScalingGroupSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = AutoScalingGroupSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	AutoScalingGroupSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = AutoScalingGroupSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", AutoScalingGroupEstimatedMonthlySavings)
-
-	MigrationEffort_VERY_LOW = MigrationEffort.AddMember("VERY_LOW", smithyprelude.Unit)
-
-	MigrationEffort_LOW = MigrationEffort.AddMember("LOW", smithyprelude.Unit)
-
-	MigrationEffort_MEDIUM = MigrationEffort.AddMember("MEDIUM", smithyprelude.Unit)
-
-	MigrationEffort_HIGH = MigrationEffort.AddMember("HIGH", smithyprelude.Unit)
-
-	AutoScalingGroupRecommendationOption_configuration = AutoScalingGroupRecommendationOption.AddMember("configuration", AutoScalingGroupConfiguration)
-
-	AutoScalingGroupRecommendationOption_instanceGpuInfo = AutoScalingGroupRecommendationOption.AddMember("instanceGpuInfo", GpuInfo)
-
-	AutoScalingGroupRecommendationOption_projectedUtilizationMetrics = AutoScalingGroupRecommendationOption.AddMember("projectedUtilizationMetrics", _ProjectedUtilizationMetrics)
-
-	AutoScalingGroupRecommendationOption_performanceRisk = AutoScalingGroupRecommendationOption.AddMember("performanceRisk", _PerformanceRisk)
-
-	AutoScalingGroupRecommendationOption_rank = AutoScalingGroupRecommendationOption.AddMember("rank", _Rank)
-
-	AutoScalingGroupRecommendationOption_savingsOpportunity = AutoScalingGroupRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	AutoScalingGroupRecommendationOption_savingsOpportunityAfterDiscounts = AutoScalingGroupRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", AutoScalingGroupSavingsOpportunityAfterDiscounts)
-
-	AutoScalingGroupRecommendationOption_migrationEffort = AutoScalingGroupRecommendationOption.AddMember("migrationEffort", MigrationEffort)
-
-	_AutoScalingGroupRecommendationOptions_member = _AutoScalingGroupRecommendationOptions.AddMember("member", AutoScalingGroupRecommendationOption)
-
-	CurrentPerformanceRisk_VERY_LOW = CurrentPerformanceRisk.AddMember("VERY_LOW", smithyprelude.Unit)
-
-	CurrentPerformanceRisk_LOW = CurrentPerformanceRisk.AddMember("LOW", smithyprelude.Unit)
-
-	CurrentPerformanceRisk_MEDIUM = CurrentPerformanceRisk.AddMember("MEDIUM", smithyprelude.Unit)
-
-	CurrentPerformanceRisk_HIGH = CurrentPerformanceRisk.AddMember("HIGH", smithyprelude.Unit)
-
-	CpuVendorArchitecture_AWS_ARM64 = CpuVendorArchitecture.AddMember("AWS_ARM64", smithyprelude.Unit)
-
-	CpuVendorArchitecture_CURRENT = CpuVendorArchitecture.AddMember("CURRENT", smithyprelude.Unit)
-
-	_CpuVendorArchitectures_member = _CpuVendorArchitectures.AddMember("member", CpuVendorArchitecture)
-
-	EnhancedInfrastructureMetrics_ACTIVE = EnhancedInfrastructureMetrics.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EnhancedInfrastructureMetrics_INACTIVE = EnhancedInfrastructureMetrics.AddMember("INACTIVE", smithyprelude.Unit)
-
-	InferredWorkloadTypesPreference_ACTIVE = InferredWorkloadTypesPreference.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InferredWorkloadTypesPreference_INACTIVE = InferredWorkloadTypesPreference.AddMember("INACTIVE", smithyprelude.Unit)
-
-	ExternalMetricsSource_DATADOG = ExternalMetricsSource.AddMember("DATADOG", smithyprelude.Unit)
-
-	ExternalMetricsSource_DYNATRACE = ExternalMetricsSource.AddMember("DYNATRACE", smithyprelude.Unit)
-
-	ExternalMetricsSource_NEWRELIC = ExternalMetricsSource.AddMember("NEWRELIC", smithyprelude.Unit)
-
-	ExternalMetricsSource_INSTANA = ExternalMetricsSource.AddMember("INSTANA", smithyprelude.Unit)
-
-	ExternalMetricsPreference_source = ExternalMetricsPreference.AddMember("source", ExternalMetricsSource)
-
-	LookBackPeriodPreference_DAYS_14 = LookBackPeriodPreference.AddMember("DAYS_14", smithyprelude.Unit)
-
-	LookBackPeriodPreference_DAYS_32 = LookBackPeriodPreference.AddMember("DAYS_32", smithyprelude.Unit)
-
-	LookBackPeriodPreference_DAYS_93 = LookBackPeriodPreference.AddMember("DAYS_93", smithyprelude.Unit)
-
-	CustomizableMetricName_CPU_UTILIZATION = CustomizableMetricName.AddMember("CPU_UTILIZATION", smithyprelude.Unit)
-
-	CustomizableMetricName_MEMORY_UTILIZATION = CustomizableMetricName.AddMember("MEMORY_UTILIZATION", smithyprelude.Unit)
-
-	CustomizableMetricThreshold_P90 = CustomizableMetricThreshold.AddMember("P90", smithyprelude.Unit)
-
-	CustomizableMetricThreshold_P95 = CustomizableMetricThreshold.AddMember("P95", smithyprelude.Unit)
-
-	CustomizableMetricThreshold_P99_5 = CustomizableMetricThreshold.AddMember("P99_5", smithyprelude.Unit)
-
-	CustomizableMetricHeadroom_PERCENT_30 = CustomizableMetricHeadroom.AddMember("PERCENT_30", smithyprelude.Unit)
-
-	CustomizableMetricHeadroom_PERCENT_20 = CustomizableMetricHeadroom.AddMember("PERCENT_20", smithyprelude.Unit)
-
-	CustomizableMetricHeadroom_PERCENT_10 = CustomizableMetricHeadroom.AddMember("PERCENT_10", smithyprelude.Unit)
-
-	CustomizableMetricHeadroom_PERCENT_0 = CustomizableMetricHeadroom.AddMember("PERCENT_0", smithyprelude.Unit)
-
-	CustomizableMetricParameters_threshold = CustomizableMetricParameters.AddMember("threshold", CustomizableMetricThreshold)
-
-	CustomizableMetricParameters_headroom = CustomizableMetricParameters.AddMember("headroom", CustomizableMetricHeadroom)
-
-	UtilizationPreference_metricName = UtilizationPreference.AddMember("metricName", CustomizableMetricName)
-
-	UtilizationPreference_metricParameters = UtilizationPreference.AddMember("metricParameters", CustomizableMetricParameters)
-
-	_UtilizationPreferences_member = _UtilizationPreferences.AddMember("member", UtilizationPreference)
-
-	PreferredResourceName_EC2_INSTANCE_TYPES = PreferredResourceName.AddMember("EC2_INSTANCE_TYPES", smithyprelude.Unit)
-
-	_PreferredResourceValues_member = _PreferredResourceValues.AddMember("member", _PreferredResourceValue)
-
-	EffectivePreferredResource_name = EffectivePreferredResource.AddMember("name", PreferredResourceName)
-
-	EffectivePreferredResource_includeList = EffectivePreferredResource.AddMember("includeList", _PreferredResourceValues)
-
-	EffectivePreferredResource_effectiveIncludeList = EffectivePreferredResource.AddMember("effectiveIncludeList", _PreferredResourceValues)
-
-	EffectivePreferredResource_excludeList = EffectivePreferredResource.AddMember("excludeList", _PreferredResourceValues)
-
-	_EffectivePreferredResources_member = _EffectivePreferredResources.AddMember("member", EffectivePreferredResource)
-
-	InstanceSavingsEstimationModeSource_PUBLIC_PRICING = InstanceSavingsEstimationModeSource.AddMember("PUBLIC_PRICING", smithyprelude.Unit)
-
-	InstanceSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = InstanceSavingsEstimationModeSource.AddMember("COST_EXPLORER_RIGHTSIZING", smithyprelude.Unit)
-
-	InstanceSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = InstanceSavingsEstimationModeSource.AddMember("COST_OPTIMIZATION_HUB", smithyprelude.Unit)
-
-	InstanceSavingsEstimationMode_source = InstanceSavingsEstimationMode.AddMember("source", InstanceSavingsEstimationModeSource)
-
-	EffectiveRecommendationPreferences_cpuVendorArchitectures = EffectiveRecommendationPreferences.AddMember("cpuVendorArchitectures", _CpuVendorArchitectures)
-
-	EffectiveRecommendationPreferences_enhancedInfrastructureMetrics = EffectiveRecommendationPreferences.AddMember("enhancedInfrastructureMetrics", EnhancedInfrastructureMetrics)
-
-	EffectiveRecommendationPreferences_inferredWorkloadTypes = EffectiveRecommendationPreferences.AddMember("inferredWorkloadTypes", InferredWorkloadTypesPreference)
-
-	EffectiveRecommendationPreferences_externalMetricsPreference = EffectiveRecommendationPreferences.AddMember("externalMetricsPreference", ExternalMetricsPreference)
-
-	EffectiveRecommendationPreferences_lookBackPeriod = EffectiveRecommendationPreferences.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	EffectiveRecommendationPreferences_utilizationPreferences = EffectiveRecommendationPreferences.AddMember("utilizationPreferences", _UtilizationPreferences)
-
-	EffectiveRecommendationPreferences_preferredResources = EffectiveRecommendationPreferences.AddMember("preferredResources", _EffectivePreferredResources)
-
-	EffectiveRecommendationPreferences_savingsEstimationMode = EffectiveRecommendationPreferences.AddMember("savingsEstimationMode", InstanceSavingsEstimationMode)
-
-	InferredWorkloadType_AMAZON_EMR = InferredWorkloadType.AddMember("AMAZON_EMR", smithyprelude.Unit)
-
-	InferredWorkloadType_APACHE_CASSANDRA = InferredWorkloadType.AddMember("APACHE_CASSANDRA", smithyprelude.Unit)
-
-	InferredWorkloadType_APACHE_HADOOP = InferredWorkloadType.AddMember("APACHE_HADOOP", smithyprelude.Unit)
-
-	InferredWorkloadType_MEMCACHED = InferredWorkloadType.AddMember("MEMCACHED", smithyprelude.Unit)
-
-	InferredWorkloadType_NGINX = InferredWorkloadType.AddMember("NGINX", smithyprelude.Unit)
-
-	InferredWorkloadType_POSTGRE_SQL = InferredWorkloadType.AddMember("POSTGRE_SQL", smithyprelude.Unit)
-
-	InferredWorkloadType_REDIS = InferredWorkloadType.AddMember("REDIS", smithyprelude.Unit)
-
-	InferredWorkloadType_KAFKA = InferredWorkloadType.AddMember("KAFKA", smithyprelude.Unit)
-
-	InferredWorkloadType_SQLSERVER = InferredWorkloadType.AddMember("SQLSERVER", smithyprelude.Unit)
-
-	_InferredWorkloadTypes_member = _InferredWorkloadTypes.AddMember("member", InferredWorkloadType)
-
-	AutoScalingGroupRecommendation_accountId = AutoScalingGroupRecommendation.AddMember("accountId", _AccountId)
-
-	AutoScalingGroupRecommendation_autoScalingGroupArn = AutoScalingGroupRecommendation.AddMember("autoScalingGroupArn", _AutoScalingGroupArn)
-
-	AutoScalingGroupRecommendation_autoScalingGroupName = AutoScalingGroupRecommendation.AddMember("autoScalingGroupName", _AutoScalingGroupName)
-
-	AutoScalingGroupRecommendation_finding = AutoScalingGroupRecommendation.AddMember("finding", Finding)
-
-	AutoScalingGroupRecommendation_utilizationMetrics = AutoScalingGroupRecommendation.AddMember("utilizationMetrics", _UtilizationMetrics)
-
-	AutoScalingGroupRecommendation_lookBackPeriodInDays = AutoScalingGroupRecommendation.AddMember("lookBackPeriodInDays", _LookBackPeriodInDays)
-
-	AutoScalingGroupRecommendation_currentConfiguration = AutoScalingGroupRecommendation.AddMember("currentConfiguration", AutoScalingGroupConfiguration)
-
-	AutoScalingGroupRecommendation_currentInstanceGpuInfo = AutoScalingGroupRecommendation.AddMember("currentInstanceGpuInfo", GpuInfo)
-
-	AutoScalingGroupRecommendation_recommendationOptions = AutoScalingGroupRecommendation.AddMember("recommendationOptions", _AutoScalingGroupRecommendationOptions)
-
-	AutoScalingGroupRecommendation_lastRefreshTimestamp = AutoScalingGroupRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	AutoScalingGroupRecommendation_currentPerformanceRisk = AutoScalingGroupRecommendation.AddMember("currentPerformanceRisk", CurrentPerformanceRisk)
-
-	AutoScalingGroupRecommendation_effectiveRecommendationPreferences = AutoScalingGroupRecommendation.AddMember("effectiveRecommendationPreferences", EffectiveRecommendationPreferences)
-
-	AutoScalingGroupRecommendation_inferredWorkloadTypes = AutoScalingGroupRecommendation.AddMember("inferredWorkloadTypes", _InferredWorkloadTypes)
-
-	_AutoScalingGroupRecommendations_member = _AutoScalingGroupRecommendations.AddMember("member", AutoScalingGroupRecommendation)
-
-	MemorySizeConfiguration_memory = MemorySizeConfiguration.AddMember("memory", _NullableMemory)
-
-	MemorySizeConfiguration_memoryReservation = MemorySizeConfiguration.AddMember("memoryReservation", _NullableMemoryReservation)
-
-	ContainerConfiguration_containerName = ContainerConfiguration.AddMember("containerName", _ContainerName)
-
-	ContainerConfiguration_memorySizeConfiguration = ContainerConfiguration.AddMember("memorySizeConfiguration", MemorySizeConfiguration)
-
-	ContainerConfiguration_cpu = ContainerConfiguration.AddMember("cpu", _NullableCpu)
-
-	_ContainerConfigurations_member = _ContainerConfigurations.AddMember("member", ContainerConfiguration)
-
-	ContainerRecommendation_containerName = ContainerRecommendation.AddMember("containerName", _ContainerName)
-
-	ContainerRecommendation_memorySizeConfiguration = ContainerRecommendation.AddMember("memorySizeConfiguration", MemorySizeConfiguration)
-
-	ContainerRecommendation_cpu = ContainerRecommendation.AddMember("cpu", _NullableCpu)
-
-	_ContainerRecommendations_member = _ContainerRecommendations.AddMember("member", ContainerRecommendation)
-
-	CurrentPerformanceRiskRatings_high = CurrentPerformanceRiskRatings.AddMember("high", _High)
-
-	CurrentPerformanceRiskRatings_medium = CurrentPerformanceRiskRatings.AddMember("medium", _Medium)
-
-	CurrentPerformanceRiskRatings_low = CurrentPerformanceRiskRatings.AddMember("low", _Low)
-
-	CurrentPerformanceRiskRatings_veryLow = CurrentPerformanceRiskRatings.AddMember("veryLow", _VeryLow)
-
-	DBStorageConfiguration_storageType = DBStorageConfiguration.AddMember("storageType", _StorageType)
-
-	DBStorageConfiguration_allocatedStorage = DBStorageConfiguration.AddMember("allocatedStorage", _AllocatedStorage)
-
-	DBStorageConfiguration_iops = DBStorageConfiguration.AddMember("iops", _NullableIOPS)
-
-	DBStorageConfiguration_maxAllocatedStorage = DBStorageConfiguration.AddMember("maxAllocatedStorage", _NullableMaxAllocatedStorage)
-
-	DBStorageConfiguration_storageThroughput = DBStorageConfiguration.AddMember("storageThroughput", _NullableStorageThroughput)
-
-	Dimension_SAVINGS_VALUE = Dimension.AddMember("SAVINGS_VALUE", smithyprelude.Unit)
-
-	Dimension_SAVINGS_VALUE_AFTER_DISCOUNT = Dimension.AddMember("SAVINGS_VALUE_AFTER_DISCOUNT", smithyprelude.Unit)
-
-	EBSSavingsEstimationModeSource_PUBLIC_PRICING = EBSSavingsEstimationModeSource.AddMember("PUBLIC_PRICING", smithyprelude.Unit)
-
-	EBSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = EBSSavingsEstimationModeSource.AddMember("COST_EXPLORER_RIGHTSIZING", smithyprelude.Unit)
-
-	EBSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = EBSSavingsEstimationModeSource.AddMember("COST_OPTIMIZATION_HUB", smithyprelude.Unit)
-
-	EBSSavingsEstimationMode_source = EBSSavingsEstimationMode.AddMember("source", EBSSavingsEstimationModeSource)
-
-	EBSEffectiveRecommendationPreferences_savingsEstimationMode = EBSEffectiveRecommendationPreferences.AddMember("savingsEstimationMode", EBSSavingsEstimationMode)
-
-	EBSEffectiveRecommendationPreferences_lookBackPeriod = EBSEffectiveRecommendationPreferences.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	EBSEstimatedMonthlySavings_currency = EBSEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	EBSEstimatedMonthlySavings_value = EBSEstimatedMonthlySavings.AddMember("value", _Value)
-
-	EBSFilterName_FINDING = EBSFilterName.AddMember("FINDING", smithyprelude.Unit)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	EBSFilter_name = EBSFilter.AddMember("name", EBSFilterName)
-
-	EBSFilter_values = EBSFilter.AddMember("values", _FilterValues)
-
-	_EBSFilters_member = _EBSFilters.AddMember("member", EBSFilter)
-
-	EBSFinding_OPTIMIZED = EBSFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	EBSFinding_NOT_OPTIMIZED = EBSFinding.AddMember("NOT_OPTIMIZED", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_READ_OPS_PER_SECOND = EBSMetricName.AddMember("VOLUME_READ_OPS_PER_SECOND", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_WRITE_OPS_PER_SECOND = EBSMetricName.AddMember("VOLUME_WRITE_OPS_PER_SECOND", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_READ_BYTES_PER_SECOND = EBSMetricName.AddMember("VOLUME_READ_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_WRITE_BYTES_PER_SECOND = EBSMetricName.AddMember("VOLUME_WRITE_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_IOPS_EXCEEDED = EBSMetricName.AddMember("VOLUME_IOPS_EXCEEDED", smithyprelude.Unit)
-
-	EBSMetricName_VOLUME_THROUGHPUT_EXCEEDED = EBSMetricName.AddMember("VOLUME_THROUGHPUT_EXCEEDED", smithyprelude.Unit)
-
-	EBSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = EBSSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	EBSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = EBSSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", EBSEstimatedMonthlySavings)
-
-	EBSUtilizationMetric_name = EBSUtilizationMetric.AddMember("name", EBSMetricName)
-
-	EBSUtilizationMetric_statistic = EBSUtilizationMetric.AddMember("statistic", MetricStatistic)
-
-	EBSUtilizationMetric_value = EBSUtilizationMetric.AddMember("value", _MetricValue)
-
-	_EBSUtilizationMetrics_member = _EBSUtilizationMetrics.AddMember("member", EBSUtilizationMetric)
-
-	ECSSavingsEstimationModeSource_PUBLIC_PRICING = ECSSavingsEstimationModeSource.AddMember("PUBLIC_PRICING", smithyprelude.Unit)
-
-	ECSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = ECSSavingsEstimationModeSource.AddMember("COST_EXPLORER_RIGHTSIZING", smithyprelude.Unit)
-
-	ECSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = ECSSavingsEstimationModeSource.AddMember("COST_OPTIMIZATION_HUB", smithyprelude.Unit)
-
-	ECSSavingsEstimationMode_source = ECSSavingsEstimationMode.AddMember("source", ECSSavingsEstimationModeSource)
-
-	ECSEffectiveRecommendationPreferences_savingsEstimationMode = ECSEffectiveRecommendationPreferences.AddMember("savingsEstimationMode", ECSSavingsEstimationMode)
-
-	ECSEffectiveRecommendationPreferences_lookBackPeriod = ECSEffectiveRecommendationPreferences.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	ECSEstimatedMonthlySavings_currency = ECSEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	ECSEstimatedMonthlySavings_value = ECSEstimatedMonthlySavings.AddMember("value", _Value)
-
-	ECSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = ECSSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	ECSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = ECSSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", ECSEstimatedMonthlySavings)
-
-	ECSServiceLaunchType_EC2 = ECSServiceLaunchType.AddMember("EC2", smithyprelude.Unit)
-
-	ECSServiceLaunchType_FARGATE = ECSServiceLaunchType.AddMember("FARGATE", smithyprelude.Unit)
-
-	ECSServiceMetricName_CPU = ECSServiceMetricName.AddMember("CPU", smithyprelude.Unit)
-
-	ECSServiceMetricName_MEMORY = ECSServiceMetricName.AddMember("MEMORY", smithyprelude.Unit)
-
-	ECSServiceMetricStatistic_MAXIMUM = ECSServiceMetricStatistic.AddMember("MAXIMUM", smithyprelude.Unit)
-
-	ECSServiceMetricStatistic_AVERAGE = ECSServiceMetricStatistic.AddMember("AVERAGE", smithyprelude.Unit)
-
-	_Timestamps_member = _Timestamps.AddMember("member", _Timestamp)
-
-	_MetricValues_member = _MetricValues.AddMember("member", _MetricValue)
-
-	ECSServiceProjectedMetric_name = ECSServiceProjectedMetric.AddMember("name", ECSServiceMetricName)
-
-	ECSServiceProjectedMetric_timestamps = ECSServiceProjectedMetric.AddMember("timestamps", _Timestamps)
-
-	ECSServiceProjectedMetric_upperBoundValues = ECSServiceProjectedMetric.AddMember("upperBoundValues", _MetricValues)
-
-	ECSServiceProjectedMetric_lowerBoundValues = ECSServiceProjectedMetric.AddMember("lowerBoundValues", _MetricValues)
-
-	_ECSServiceProjectedMetrics_member = _ECSServiceProjectedMetrics.AddMember("member", ECSServiceProjectedMetric)
-
-	ECSServiceProjectedUtilizationMetric_name = ECSServiceProjectedUtilizationMetric.AddMember("name", ECSServiceMetricName)
-
-	ECSServiceProjectedUtilizationMetric_statistic = ECSServiceProjectedUtilizationMetric.AddMember("statistic", ECSServiceMetricStatistic)
-
-	ECSServiceProjectedUtilizationMetric_lowerBoundValue = ECSServiceProjectedUtilizationMetric.AddMember("lowerBoundValue", _LowerBoundValue)
-
-	ECSServiceProjectedUtilizationMetric_upperBoundValue = ECSServiceProjectedUtilizationMetric.AddMember("upperBoundValue", _UpperBoundValue)
-
-	_ECSServiceProjectedUtilizationMetrics_member = _ECSServiceProjectedUtilizationMetrics.AddMember("member", ECSServiceProjectedUtilizationMetric)
-
-	ServiceConfiguration_memory = ServiceConfiguration.AddMember("memory", _NullableMemory)
-
-	ServiceConfiguration_cpu = ServiceConfiguration.AddMember("cpu", _NullableCpu)
-
-	ServiceConfiguration_containerConfigurations = ServiceConfiguration.AddMember("containerConfigurations", _ContainerConfigurations)
-
-	ServiceConfiguration_autoScalingConfiguration = ServiceConfiguration.AddMember("autoScalingConfiguration", AutoScalingConfiguration)
-
-	ServiceConfiguration_taskDefinitionArn = ServiceConfiguration.AddMember("taskDefinitionArn", _TaskDefinitionArn)
-
-	ECSServiceUtilizationMetric_name = ECSServiceUtilizationMetric.AddMember("name", ECSServiceMetricName)
-
-	ECSServiceUtilizationMetric_statistic = ECSServiceUtilizationMetric.AddMember("statistic", ECSServiceMetricStatistic)
-
-	ECSServiceUtilizationMetric_value = ECSServiceUtilizationMetric.AddMember("value", _MetricValue)
-
-	_ECSServiceUtilizationMetrics_member = _ECSServiceUtilizationMetrics.AddMember("member", ECSServiceUtilizationMetric)
-
-	ECSServiceRecommendationFinding_OPTIMIZED = ECSServiceRecommendationFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFinding_UNDER_PROVISIONED = ECSServiceRecommendationFinding.AddMember("UNDER_PROVISIONED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFinding_OVER_PROVISIONED = ECSServiceRecommendationFinding.AddMember("OVER_PROVISIONED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = ECSServiceRecommendationFindingReasonCode.AddMember("MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = ECSServiceRecommendationFindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED = ECSServiceRecommendationFindingReasonCode.AddMember("CPU_OVER_PROVISIONED", smithyprelude.Unit)
-
-	ECSServiceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED = ECSServiceRecommendationFindingReasonCode.AddMember("CPU_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	_ECSServiceRecommendationFindingReasonCodes_member = _ECSServiceRecommendationFindingReasonCodes.AddMember("member", ECSServiceRecommendationFindingReasonCode)
-
-	ECSServiceRecommendationOption_memory = ECSServiceRecommendationOption.AddMember("memory", _NullableMemory)
-
-	ECSServiceRecommendationOption_cpu = ECSServiceRecommendationOption.AddMember("cpu", _NullableCpu)
-
-	ECSServiceRecommendationOption_savingsOpportunity = ECSServiceRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	ECSServiceRecommendationOption_savingsOpportunityAfterDiscounts = ECSServiceRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", ECSSavingsOpportunityAfterDiscounts)
-
-	ECSServiceRecommendationOption_projectedUtilizationMetrics = ECSServiceRecommendationOption.AddMember("projectedUtilizationMetrics", _ECSServiceProjectedUtilizationMetrics)
-
-	ECSServiceRecommendationOption_containerRecommendations = ECSServiceRecommendationOption.AddMember("containerRecommendations", _ContainerRecommendations)
-
-	_ECSServiceRecommendationOptions_member = _ECSServiceRecommendationOptions.AddMember("member", ECSServiceRecommendationOption)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	ECSServiceRecommendation_serviceArn = ECSServiceRecommendation.AddMember("serviceArn", _ServiceArn)
-
-	ECSServiceRecommendation_accountId = ECSServiceRecommendation.AddMember("accountId", _AccountId)
-
-	ECSServiceRecommendation_currentServiceConfiguration = ECSServiceRecommendation.AddMember("currentServiceConfiguration", ServiceConfiguration)
-
-	ECSServiceRecommendation_utilizationMetrics = ECSServiceRecommendation.AddMember("utilizationMetrics", _ECSServiceUtilizationMetrics)
-
-	ECSServiceRecommendation_lookbackPeriodInDays = ECSServiceRecommendation.AddMember("lookbackPeriodInDays", _LookBackPeriodInDays)
-
-	ECSServiceRecommendation_launchType = ECSServiceRecommendation.AddMember("launchType", ECSServiceLaunchType)
-
-	ECSServiceRecommendation_lastRefreshTimestamp = ECSServiceRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	ECSServiceRecommendation_finding = ECSServiceRecommendation.AddMember("finding", ECSServiceRecommendationFinding)
-
-	ECSServiceRecommendation_findingReasonCodes = ECSServiceRecommendation.AddMember("findingReasonCodes", _ECSServiceRecommendationFindingReasonCodes)
-
-	ECSServiceRecommendation_serviceRecommendationOptions = ECSServiceRecommendation.AddMember("serviceRecommendationOptions", _ECSServiceRecommendationOptions)
-
-	ECSServiceRecommendation_currentPerformanceRisk = ECSServiceRecommendation.AddMember("currentPerformanceRisk", CurrentPerformanceRisk)
-
-	ECSServiceRecommendation_effectiveRecommendationPreferences = ECSServiceRecommendation.AddMember("effectiveRecommendationPreferences", ECSEffectiveRecommendationPreferences)
-
-	ECSServiceRecommendation_tags = ECSServiceRecommendation.AddMember("tags", _Tags)
-
-	ECSServiceRecommendationFilterName_FINDING = ECSServiceRecommendationFilterName.AddMember("FINDING", smithyprelude.Unit)
-
-	ECSServiceRecommendationFilterName_FINDING_REASON_CODE = ECSServiceRecommendationFilterName.AddMember("FINDING_REASON_CODE", smithyprelude.Unit)
-
-	ECSServiceRecommendationFilter_name = ECSServiceRecommendationFilter.AddMember("name", ECSServiceRecommendationFilterName)
-
-	ECSServiceRecommendationFilter_values = ECSServiceRecommendationFilter.AddMember("values", _FilterValues)
-
-	_ECSServiceRecommendationFilters_member = _ECSServiceRecommendationFilters.AddMember("member", ECSServiceRecommendationFilter)
-
-	_ECSServiceRecommendations_member = _ECSServiceRecommendations.AddMember("member", ECSServiceRecommendation)
-
-	ECSServiceRecommendedOptionProjectedMetric_recommendedCpuUnits = ECSServiceRecommendedOptionProjectedMetric.AddMember("recommendedCpuUnits", _CpuSize)
-
-	ECSServiceRecommendedOptionProjectedMetric_recommendedMemorySize = ECSServiceRecommendedOptionProjectedMetric.AddMember("recommendedMemorySize", _MemorySize)
-
-	ECSServiceRecommendedOptionProjectedMetric_projectedMetrics = ECSServiceRecommendedOptionProjectedMetric.AddMember("projectedMetrics", _ECSServiceProjectedMetrics)
-
-	_ECSServiceRecommendedOptionProjectedMetrics_member = _ECSServiceRecommendedOptionProjectedMetrics.AddMember("member", ECSServiceRecommendedOptionProjectedMetric)
-
-	EnrollmentFilterName_STATUS = EnrollmentFilterName.AddMember("STATUS", smithyprelude.Unit)
-
-	EnrollmentFilter_name = EnrollmentFilter.AddMember("name", EnrollmentFilterName)
-
-	EnrollmentFilter_values = EnrollmentFilter.AddMember("values", _FilterValues)
-
-	_EnrollmentFilters_member = _EnrollmentFilters.AddMember("member", EnrollmentFilter)
-
-	ExportableAutoScalingGroupField_ACCOUNT_ID = ExportableAutoScalingGroupField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_ARN = ExportableAutoScalingGroupField.AddMember("AUTO_SCALING_GROUP_ARN", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_NAME = ExportableAutoScalingGroupField.AddMember("AUTO_SCALING_GROUP_NAME", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_FINDING = ExportableAutoScalingGroupField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_LOOKBACK_PERIOD_IN_DAYS = ExportableAutoScalingGroupField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_INSTANCE_TYPE = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_INSTANCE_TYPE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_DESIRED_CAPACITY = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_DESIRED_CAPACITY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIN_SIZE = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_MIN_SIZE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MAX_SIZE = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_MAX_SIZE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_ALLOCATION_STRATEGY = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_ALLOCATION_STRATEGY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_TYPE = ExportableAutoScalingGroupField.AddMember("CURRENT_CONFIGURATION_TYPE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_ON_DEMAND_PRICE = ExportableAutoScalingGroupField.AddMember("CURRENT_ON_DEMAND_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableAutoScalingGroupField.AddMember("CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableAutoScalingGroupField.AddMember("CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_VCPUS = ExportableAutoScalingGroupField.AddMember("CURRENT_VCPUS", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_MEMORY = ExportableAutoScalingGroupField.AddMember("CURRENT_MEMORY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_STORAGE = ExportableAutoScalingGroupField.AddMember("CURRENT_STORAGE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_NETWORK = ExportableAutoScalingGroupField.AddMember("CURRENT_NETWORK", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_VCPUS = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_VCPUS", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MEMORY = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_MEMORY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STORAGE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_STORAGE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_NETWORK = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_NETWORK", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_LAST_REFRESH_TIMESTAMP = ExportableAutoScalingGroupField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_PERFORMANCE_RISK = ExportableAutoScalingGroupField.AddMember("CURRENT_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_INFERRED_WORKLOAD_TYPES = ExportableAutoScalingGroupField.AddMember("INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_MIGRATION_EFFORT", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_CURRENT_INSTANCE_GPU_INFO = ExportableAutoScalingGroupField.AddMember("CURRENT_INSTANCE_GPU_INFO", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = ExportableAutoScalingGroupField.AddMember("UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableAutoScalingGroupField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableAutoScalingGroupField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	_ExportableAutoScalingGroupFields_member = _ExportableAutoScalingGroupFields.AddMember("member", ExportableAutoScalingGroupField)
-
-	ExportableECSServiceField_ACCOUNT_ID = ExportableECSServiceField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableECSServiceField_SERVICE_ARN = ExportableECSServiceField.AddMember("SERVICE_ARN", smithyprelude.Unit)
-
-	ExportableECSServiceField_LOOKBACK_PERIOD_IN_DAYS = ExportableECSServiceField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableECSServiceField_LAST_REFRESH_TIMESTAMP = ExportableECSServiceField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableECSServiceField_LAUNCH_TYPE = ExportableECSServiceField.AddMember("LAUNCH_TYPE", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_PERFORMANCE_RISK = ExportableECSServiceField.AddMember("CURRENT_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_MEMORY = ExportableECSServiceField.AddMember("CURRENT_SERVICE_CONFIGURATION_MEMORY", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_CPU = ExportableECSServiceField.AddMember("CURRENT_SERVICE_CONFIGURATION_CPU", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN = ExportableECSServiceField.AddMember("CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION = ExportableECSServiceField.AddMember("CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION", smithyprelude.Unit)
-
-	ExportableECSServiceField_CURRENT_SERVICE_CONTAINER_CONFIGURATIONS = ExportableECSServiceField.AddMember("CURRENT_SERVICE_CONTAINER_CONFIGURATIONS", smithyprelude.Unit)
-
-	ExportableECSServiceField_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableECSServiceField.AddMember("UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableECSServiceField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableECSServiceField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableECSServiceField_FINDING = ExportableECSServiceField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableECSServiceField_FINDING_REASON_CODES = ExportableECSServiceField.AddMember("FINDING_REASON_CODES", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_MEMORY = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_MEMORY", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_CPU = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_CPU", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableECSServiceField_TAGS = ExportableECSServiceField.AddMember("TAGS", smithyprelude.Unit)
-
-	ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableECSServiceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableECSServiceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableECSServiceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
-
-	_ExportableECSServiceFields_member = _ExportableECSServiceFields.AddMember("member", ExportableECSServiceField)
-
-	ExportableIdleField_ACCOUNT_ID = ExportableIdleField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableIdleField_RESOURCE_ARN = ExportableIdleField.AddMember("RESOURCE_ARN", smithyprelude.Unit)
-
-	ExportableIdleField_RESOURCE_ID = ExportableIdleField.AddMember("RESOURCE_ID", smithyprelude.Unit)
-
-	ExportableIdleField_RESOURCE_TYPE = ExportableIdleField.AddMember("RESOURCE_TYPE", smithyprelude.Unit)
-
-	ExportableIdleField_LAST_REFRESH_TIMESTAMP = ExportableIdleField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableIdleField_LOOKBACK_PERIOD_IN_DAYS = ExportableIdleField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableIdleField_SAVINGS_OPPORTUNITY = ExportableIdleField.AddMember("SAVINGS_OPPORTUNITY", smithyprelude.Unit)
-
-	ExportableIdleField_SAVINGS_OPPORTUNITY_AFTER_DISCOUNT = ExportableIdleField.AddMember("SAVINGS_OPPORTUNITY_AFTER_DISCOUNT", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_NEW_CONNECTIONS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_NEW_CONNECTIONS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CACHE_HITS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CACHE_HITS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CACHE_MISSES_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CACHE_MISSES_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_HITS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_KEYSPACE_HITS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_MISSES_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_KEYSPACE_MISSES_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_IS_IDLE_MINIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_IS_IDLE_MINIMUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_USER_CONNECTED_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_USER_CONNECTED_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_INVOCATIONS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_INVOCATIONS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_GET_TYPE_CMDS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_GET_TYPE_CMDS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_SET_TYPE_CMDS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_SET_TYPE_CMDS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_CURR_CONNECTIONS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_CURR_CONNECTIONS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM", smithyprelude.Unit)
-
-	ExportableIdleField_FINDING = ExportableIdleField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableIdleField_FINDING_DESCRIPTION = ExportableIdleField.AddMember("FINDING_DESCRIPTION", smithyprelude.Unit)
-
-	ExportableIdleField_TAGS = ExportableIdleField.AddMember("TAGS", smithyprelude.Unit)
-
-	_ExportableIdleFields_member = _ExportableIdleFields.AddMember("member", ExportableIdleField)
-
-	ExportableInstanceField_ACCOUNT_ID = ExportableInstanceField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableInstanceField_INSTANCE_ARN = ExportableInstanceField.AddMember("INSTANCE_ARN", smithyprelude.Unit)
-
-	ExportableInstanceField_INSTANCE_NAME = ExportableInstanceField.AddMember("INSTANCE_NAME", smithyprelude.Unit)
-
-	ExportableInstanceField_FINDING = ExportableInstanceField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableInstanceField_Finding_Reason_Codes = ExportableInstanceField.AddMember("Finding_Reason_Codes", smithyprelude.Unit)
-
-	ExportableInstanceField_LOOKBACK_PERIOD_IN_DAYS = ExportableInstanceField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_INSTANCE_TYPE = ExportableInstanceField.AddMember("CURRENT_INSTANCE_TYPE", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_ON_DEMAND_PRICE = ExportableInstanceField.AddMember("CURRENT_ON_DEMAND_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableInstanceField.AddMember("CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableInstanceField.AddMember("CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_VCPUS = ExportableInstanceField.AddMember("CURRENT_VCPUS", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_MEMORY = ExportableInstanceField.AddMember("CURRENT_MEMORY", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_STORAGE = ExportableInstanceField.AddMember("CURRENT_STORAGE", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_NETWORK = ExportableInstanceField.AddMember("CURRENT_NETWORK", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_TYPE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_INSTANCE_TYPE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_VCPUS = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_VCPUS", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_MEMORY = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_MEMORY", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_STORAGE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_STORAGE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_NETWORK = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_NETWORK", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN = ExportableInstanceField.AddMember("RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE = ExportableInstanceField.AddMember("RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE", smithyprelude.Unit)
-
-	ExportableInstanceField_LAST_REFRESH_TIMESTAMP = ExportableInstanceField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_PERFORMANCE_RISK = ExportableInstanceField.AddMember("CURRENT_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	ExportableInstanceField_INFERRED_WORKLOAD_TYPES = ExportableInstanceField.AddMember("INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_MIGRATION_EFFORT", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE", smithyprelude.Unit)
-
-	ExportableInstanceField_TAGS = ExportableInstanceField.AddMember("TAGS", smithyprelude.Unit)
-
-	ExportableInstanceField_INSTANCE_STATE = ExportableInstanceField.AddMember("INSTANCE_STATE", smithyprelude.Unit)
-
-	ExportableInstanceField_EXTERNAL_METRIC_STATUS_CODE = ExportableInstanceField.AddMember("EXTERNAL_METRIC_STATUS_CODE", smithyprelude.Unit)
-
-	ExportableInstanceField_EXTERNAL_METRIC_STATUS_REASON = ExportableInstanceField.AddMember("EXTERNAL_METRIC_STATUS_REASON", smithyprelude.Unit)
-
-	ExportableInstanceField_CURRENT_INSTANCE_GPU_INFO = ExportableInstanceField.AddMember("CURRENT_INSTANCE_GPU_INFO", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = ExportableInstanceField.AddMember("UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableInstanceField_IDLE = ExportableInstanceField.AddMember("IDLE", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES", smithyprelude.Unit)
-
-	ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableInstanceField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableInstanceField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	_ExportableInstanceFields_member = _ExportableInstanceFields.AddMember("member", ExportableInstanceField)
-
-	ExportableLambdaFunctionField_ACCOUNT_ID = ExportableLambdaFunctionField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_FUNCTION_ARN = ExportableLambdaFunctionField.AddMember("FUNCTION_ARN", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_FUNCTION_VERSION = ExportableLambdaFunctionField.AddMember("FUNCTION_VERSION", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_FINDING = ExportableLambdaFunctionField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_FINDING_REASON_CODES = ExportableLambdaFunctionField.AddMember("FINDING_REASON_CODES", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_NUMBER_OF_INVOCATIONS = ExportableLambdaFunctionField.AddMember("NUMBER_OF_INVOCATIONS", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_MAXIMUM = ExportableLambdaFunctionField.AddMember("UTILIZATION_METRICS_DURATION_MAXIMUM", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_AVERAGE = ExportableLambdaFunctionField.AddMember("UTILIZATION_METRICS_DURATION_AVERAGE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableLambdaFunctionField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_AVERAGE = ExportableLambdaFunctionField.AddMember("UTILIZATION_METRICS_MEMORY_AVERAGE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_LOOKBACK_PERIOD_IN_DAYS = ExportableLambdaFunctionField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_CURRENT_CONFIGURATION_MEMORY_SIZE = ExportableLambdaFunctionField.AddMember("CURRENT_CONFIGURATION_MEMORY_SIZE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_CURRENT_CONFIGURATION_TIMEOUT = ExportableLambdaFunctionField.AddMember("CURRENT_CONFIGURATION_TIMEOUT", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_CURRENT_COST_TOTAL = ExportableLambdaFunctionField.AddMember("CURRENT_COST_TOTAL", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_CURRENT_COST_AVERAGE = ExportableLambdaFunctionField.AddMember("CURRENT_COST_AVERAGE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_LOW = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_COST_LOW", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_HIGH = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_COST_HIGH", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_LAST_REFRESH_TIMESTAMP = ExportableLambdaFunctionField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_CURRENT_PERFORMANCE_RISK = ExportableLambdaFunctionField.AddMember("CURRENT_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_TAGS = ExportableLambdaFunctionField.AddMember("TAGS", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableLambdaFunctionField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableLambdaFunctionField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	_ExportableLambdaFunctionFields_member = _ExportableLambdaFunctionFields.AddMember("member", ExportableLambdaFunctionField)
-
-	ExportableLicenseField_ACCOUNT_ID = ExportableLicenseField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableLicenseField_RESOURCE_ARN = ExportableLicenseField.AddMember("RESOURCE_ARN", smithyprelude.Unit)
-
-	ExportableLicenseField_LOOKBACK_PERIOD_IN_DAYS = ExportableLicenseField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableLicenseField_LAST_REFRESH_TIMESTAMP = ExportableLicenseField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableLicenseField_LICENSE_FINDING = ExportableLicenseField.AddMember("LICENSE_FINDING", smithyprelude.Unit)
-
-	ExportableLicenseField_LICENSE_FINDING_REASON_CODES = ExportableLicenseField.AddMember("LICENSE_FINDING_REASON_CODES", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION", smithyprelude.Unit)
-
-	ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE = ExportableLicenseField.AddMember("CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_OPERATING_SYSTEM = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_OPERATING_SYSTEM", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_EDITION = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_LICENSE_EDITION", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_MODEL = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_LICENSE_MODEL", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableLicenseField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableLicenseField_TAGS = ExportableLicenseField.AddMember("TAGS", smithyprelude.Unit)
-
-	_ExportableLicenseFields_member = _ExportableLicenseFields.AddMember("member", ExportableLicenseField)
-
-	ExportableRDSDBField_RESOURCE_ARN = ExportableRDSDBField.AddMember("RESOURCE_ARN", smithyprelude.Unit)
-
-	ExportableRDSDBField_ACCOUNT_ID = ExportableRDSDBField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableRDSDBField_ENGINE = ExportableRDSDBField.AddMember("ENGINE", smithyprelude.Unit)
-
-	ExportableRDSDBField_ENGINE_VERSION = ExportableRDSDBField.AddMember("ENGINE_VERSION", smithyprelude.Unit)
-
-	ExportableRDSDBField_IDLE = ExportableRDSDBField.AddMember("IDLE", smithyprelude.Unit)
-
-	ExportableRDSDBField_MULTI_AZ_DB_INSTANCE = ExportableRDSDBField.AddMember("MULTI_AZ_DB_INSTANCE", smithyprelude.Unit)
-
-	ExportableRDSDBField_CLUSTER_WRITER = ExportableRDSDBField.AddMember("CLUSTER_WRITER", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_DB_INSTANCE_CLASS = ExportableRDSDBField.AddMember("CURRENT_DB_INSTANCE_CLASS", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE = ExportableRDSDBField.AddMember("CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE = ExportableRDSDBField.AddMember("CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE = ExportableRDSDBField.AddMember("CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_IOPS = ExportableRDSDBField.AddMember("CURRENT_STORAGE_CONFIGURATION_IOPS", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT = ExportableRDSDBField.AddMember("CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION = ExportableRDSDBField.AddMember("CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE = ExportableRDSDBField.AddMember("CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE = ExportableRDSDBField.AddMember("CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE", smithyprelude.Unit)
-
-	ExportableRDSDBField_LOOKBACK_PERIOD_IN_DAYS = ExportableRDSDBField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_CURRENT_INSTANCE_PERFORMANCE_RISK = ExportableRDSDBField.AddMember("CURRENT_INSTANCE_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_MEMORY_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_MEMORY_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE = ExportableRDSDBField.AddMember("UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_FINDING = ExportableRDSDBField.AddMember("INSTANCE_FINDING", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_FINDING_REASON_CODES = ExportableRDSDBField.AddMember("INSTANCE_FINDING_REASON_CODES", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_FINDING = ExportableRDSDBField.AddMember("STORAGE_FINDING", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_FINDING_REASON_CODES = ExportableRDSDBField.AddMember("STORAGE_FINDING_REASON_CODES", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_RANK = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_RANK", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_IOPS = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_IOPS", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_RANK = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_RANK", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableRDSDBField.AddMember("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableRDSDBField.AddMember("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = ExportableRDSDBField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", smithyprelude.Unit)
-
-	ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = ExportableRDSDBField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", smithyprelude.Unit)
-
-	ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableRDSDBField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
-
-	ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableRDSDBField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableRDSDBField_LAST_REFRESH_TIMESTAMP = ExportableRDSDBField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableRDSDBField_TAGS = ExportableRDSDBField.AddMember("TAGS", smithyprelude.Unit)
-
-	ExportableRDSDBField_DB_CLUSTER_IDENTIFIER = ExportableRDSDBField.AddMember("DB_CLUSTER_IDENTIFIER", smithyprelude.Unit)
-
-	ExportableRDSDBField_PROMOTION_TIER = ExportableRDSDBField.AddMember("PROMOTION_TIER", smithyprelude.Unit)
-
-	_ExportableRDSDBFields_member = _ExportableRDSDBFields.AddMember("member", ExportableRDSDBField)
-
-	ExportableVolumeField_ACCOUNT_ID = ExportableVolumeField.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ExportableVolumeField_VOLUME_ARN = ExportableVolumeField.AddMember("VOLUME_ARN", smithyprelude.Unit)
-
-	ExportableVolumeField_FINDING = ExportableVolumeField.AddMember("FINDING", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM", smithyprelude.Unit)
-
-	ExportableVolumeField_LOOKBACK_PERIOD_IN_DAYS = ExportableVolumeField.AddMember("LOOKBACK_PERIOD_IN_DAYS", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_TYPE = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_TYPE", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_IOPS = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_BURST_IOPS", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_SIZE = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_VOLUME_SIZE", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_MONTHLY_PRICE = ExportableVolumeField.AddMember("CURRENT_MONTHLY_PRICE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_MONTHLY_PRICE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_MONTHLY_PRICE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableVolumeField_LAST_REFRESH_TIMESTAMP = ExportableVolumeField.AddMember("LAST_REFRESH_TIMESTAMP", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_PERFORMANCE_RISK = ExportableVolumeField.AddMember("CURRENT_PERFORMANCE_RISK", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", smithyprelude.Unit)
-
-	ExportableVolumeField_TAGS = ExportableVolumeField.AddMember("TAGS", smithyprelude.Unit)
-
-	ExportableVolumeField_ROOT_VOLUME = ExportableVolumeField.AddMember("ROOT_VOLUME", smithyprelude.Unit)
-
-	ExportableVolumeField_CURRENT_CONFIGURATION_ROOT_VOLUME = ExportableVolumeField.AddMember("CURRENT_CONFIGURATION_ROOT_VOLUME", smithyprelude.Unit)
-
-	ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = ExportableVolumeField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = ExportableVolumeField.AddMember("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableVolumeField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
-
-	_ExportableVolumeFields_member = _ExportableVolumeFields.AddMember("member", ExportableVolumeField)
-
-	S3Destination_bucket = S3Destination.AddMember("bucket", _DestinationBucket)
-
-	S3Destination_key = S3Destination.AddMember("key", _DestinationKey)
-
-	S3Destination_metadataKey = S3Destination.AddMember("metadataKey", _MetadataKey)
-
-	ExportDestination_s3 = ExportDestination.AddMember("s3", S3Destination)
-
-	ExternalMetricStatusCode_NO_EXTERNAL_METRIC_SET = ExternalMetricStatusCode.AddMember("NO_EXTERNAL_METRIC_SET", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INTEGRATION_SUCCESS = ExternalMetricStatusCode.AddMember("INTEGRATION_SUCCESS", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_DATADOG_INTEGRATION_ERROR = ExternalMetricStatusCode.AddMember("DATADOG_INTEGRATION_ERROR", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_DYNATRACE_INTEGRATION_ERROR = ExternalMetricStatusCode.AddMember("DYNATRACE_INTEGRATION_ERROR", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_NEWRELIC_INTEGRATION_ERROR = ExternalMetricStatusCode.AddMember("NEWRELIC_INTEGRATION_ERROR", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INSTANA_INTEGRATION_ERROR = ExternalMetricStatusCode.AddMember("INSTANA_INTEGRATION_ERROR", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INSUFFICIENT_DATADOG_METRICS = ExternalMetricStatusCode.AddMember("INSUFFICIENT_DATADOG_METRICS", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INSUFFICIENT_DYNATRACE_METRICS = ExternalMetricStatusCode.AddMember("INSUFFICIENT_DYNATRACE_METRICS", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INSUFFICIENT_NEWRELIC_METRICS = ExternalMetricStatusCode.AddMember("INSUFFICIENT_NEWRELIC_METRICS", smithyprelude.Unit)
-
-	ExternalMetricStatusCode_INSUFFICIENT_INSTANA_METRICS = ExternalMetricStatusCode.AddMember("INSUFFICIENT_INSTANA_METRICS", smithyprelude.Unit)
-
-	ExternalMetricStatus_statusCode = ExternalMetricStatus.AddMember("statusCode", ExternalMetricStatusCode)
-
-	ExternalMetricStatus_statusReason = ExternalMetricStatus.AddMember("statusReason", _ExternalMetricStatusReason)
-
-	FileFormat_CSV = FileFormat.AddMember("CSV", smithyprelude.Unit)
-
-	FilterName_FINDING = FilterName.AddMember("FINDING", smithyprelude.Unit)
-
-	FilterName_FINDING_REASON_CODES = FilterName.AddMember("FINDING_REASON_CODES", smithyprelude.Unit)
-
-	FilterName_RECOMMENDATION_SOURCE_TYPE = FilterName.AddMember("RECOMMENDATION_SOURCE_TYPE", smithyprelude.Unit)
-
-	FilterName_INFERRED_WORKLOAD_TYPES = FilterName.AddMember("INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	Filter_name = Filter.AddMember("name", FilterName)
-
-	Filter_values = Filter.AddMember("values", _FilterValues)
-
-	_Filters_member = _Filters.AddMember("member", Filter)
-
-	FindingReasonCode_MEMORY_OVER_PROVISIONED = FindingReasonCode.AddMember("MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	FindingReasonCode_MEMORY_UNDER_PROVISIONED = FindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	_FunctionArns_member = _FunctionArns.AddMember("member", _FunctionArn)
-
-	GetRecommendationError_identifier = GetRecommendationError.AddMember("identifier", _Identifier)
-
-	GetRecommendationError_code = GetRecommendationError.AddMember("code", _Code)
-
-	GetRecommendationError_message = GetRecommendationError.AddMember("message", _Message)
-
-	_GetRecommendationErrors_member = _GetRecommendationErrors.AddMember("member", GetRecommendationError)
-
-	Idle_TRUE = Idle.AddMember("TRUE", smithyprelude.Unit)
-
-	Idle_FALSE = Idle.AddMember("FALSE", smithyprelude.Unit)
-
-	_IdleDimensionValues_member = _IdleDimensionValues.AddMember("member", _IdleDimensionValue)
-
-	IdleDimension_key = IdleDimension.AddMember("key", _IdleDimensionKey)
-
-	IdleDimension_values = IdleDimension.AddMember("values", _IdleDimensionValues)
-
-	_IdleDimensions_member = _IdleDimensions.AddMember("member", IdleDimension)
-
-	IdleEstimatedMonthlySavings_currency = IdleEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	IdleEstimatedMonthlySavings_value = IdleEstimatedMonthlySavings.AddMember("value", _Value)
-
-	IdleFinding_IDLE = IdleFinding.AddMember("IDLE", smithyprelude.Unit)
-
-	IdleFinding_UNATTACHED = IdleFinding.AddMember("UNATTACHED", smithyprelude.Unit)
-
-	IdleFinding_UNUSED = IdleFinding.AddMember("UNUSED", smithyprelude.Unit)
-
-	IdleMetricName_CPU = IdleMetricName.AddMember("CPU", smithyprelude.Unit)
-
-	IdleMetricName_MEMORY = IdleMetricName.AddMember("MEMORY", smithyprelude.Unit)
-
-	IdleMetricName_NETWORK_OUT_BYTES_PER_SECOND = IdleMetricName.AddMember("NETWORK_OUT_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	IdleMetricName_NETWORK_IN_BYTES_PER_SECOND = IdleMetricName.AddMember("NETWORK_IN_BYTES_PER_SECOND", smithyprelude.Unit)
-
-	IdleMetricName_DATABASE_CONNECTIONS = IdleMetricName.AddMember("DATABASE_CONNECTIONS", smithyprelude.Unit)
-
-	IdleMetricName_EBS_VOLUME_READ_IOPS = IdleMetricName.AddMember("EBS_VOLUME_READ_IOPS", smithyprelude.Unit)
-
-	IdleMetricName_EBS_VOLUME_WRITE_IOPS = IdleMetricName.AddMember("EBS_VOLUME_WRITE_IOPS", smithyprelude.Unit)
-
-	IdleMetricName_VOLUME_READ_OPS_PER_SECOND = IdleMetricName.AddMember("VOLUME_READ_OPS_PER_SECOND", smithyprelude.Unit)
-
-	IdleMetricName_VOLUME_WRITE_OPS_PER_SECOND = IdleMetricName.AddMember("VOLUME_WRITE_OPS_PER_SECOND", smithyprelude.Unit)
-
-	IdleMetricName_ACTIVE_CONNECTION_COUNT = IdleMetricName.AddMember("ACTIVE_CONNECTION_COUNT", smithyprelude.Unit)
-
-	IdleMetricName_PACKETS_IN_FROM_SOURCE = IdleMetricName.AddMember("PACKETS_IN_FROM_SOURCE", smithyprelude.Unit)
-
-	IdleMetricName_PACKETS_IN_FROM_DESTINATION = IdleMetricName.AddMember("PACKETS_IN_FROM_DESTINATION", smithyprelude.Unit)
-
-	IdleMetricName_CONSUMED_READ_CAPACITY_UNITS = IdleMetricName.AddMember("CONSUMED_READ_CAPACITY_UNITS", smithyprelude.Unit)
-
-	IdleMetricName_CONSUMED_WRITE_CAPACITY_UNITS = IdleMetricName.AddMember("CONSUMED_WRITE_CAPACITY_UNITS", smithyprelude.Unit)
-
-	IdleMetricName_CONSUMED_CHANGE_DATA_CAPTURE_UNITS = IdleMetricName.AddMember("CONSUMED_CHANGE_DATA_CAPTURE_UNITS", smithyprelude.Unit)
-
-	IdleMetricName_NEW_CONNECTIONS = IdleMetricName.AddMember("NEW_CONNECTIONS", smithyprelude.Unit)
-
-	IdleMetricName_ENGINE_CPU_UTILIZATION = IdleMetricName.AddMember("ENGINE_CPU_UTILIZATION", smithyprelude.Unit)
-
-	IdleMetricName_CACHE_HITS = IdleMetricName.AddMember("CACHE_HITS", smithyprelude.Unit)
-
-	IdleMetricName_CACHE_MISSES = IdleMetricName.AddMember("CACHE_MISSES", smithyprelude.Unit)
-
-	IdleMetricName_KEYSPACE_HITS = IdleMetricName.AddMember("KEYSPACE_HITS", smithyprelude.Unit)
-
-	IdleMetricName_KEYSPACE_MISSES = IdleMetricName.AddMember("KEYSPACE_MISSES", smithyprelude.Unit)
-
-	IdleMetricName_IS_IDLE = IdleMetricName.AddMember("IS_IDLE", smithyprelude.Unit)
-
-	IdleMetricName_USER_CONNECTED = IdleMetricName.AddMember("USER_CONNECTED", smithyprelude.Unit)
-
-	IdleMetricName_INVOCATIONS = IdleMetricName.AddMember("INVOCATIONS", smithyprelude.Unit)
-
-	IdleMetricName_GET_TYPE_CMDS = IdleMetricName.AddMember("GET_TYPE_CMDS", smithyprelude.Unit)
-
-	IdleMetricName_SET_TYPE_CMDS = IdleMetricName.AddMember("SET_TYPE_CMDS", smithyprelude.Unit)
-
-	IdleMetricName_ELASTI_CACHE_PROCESSING_UNITS = IdleMetricName.AddMember("ELASTI_CACHE_PROCESSING_UNITS", smithyprelude.Unit)
-
-	IdleMetricName_CURR_CONNECTIONS = IdleMetricName.AddMember("CURR_CONNECTIONS", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_EC2_INSTANCE = IdleRecommendationResourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_AUTO_SCALING_GROUP = IdleRecommendationResourceType.AddMember("AUTO_SCALING_GROUP", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_EBS_VOLUME = IdleRecommendationResourceType.AddMember("EBS_VOLUME", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_ECS_SERVICE = IdleRecommendationResourceType.AddMember("ECS_SERVICE", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_RDS_DB_INSTANCE = IdleRecommendationResourceType.AddMember("RDS_DB_INSTANCE", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_NAT_GATEWAY = IdleRecommendationResourceType.AddMember("NAT_GATEWAY", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_DYNAMO_DB_TABLE = IdleRecommendationResourceType.AddMember("DYNAMO_DB_TABLE", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_ELASTI_CACHE_CLUSTER = IdleRecommendationResourceType.AddMember("ELASTI_CACHE_CLUSTER", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_MEMORY_DB_CLUSTER = IdleRecommendationResourceType.AddMember("MEMORY_DB_CLUSTER", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_DOCUMENT_DB_CLUSTER = IdleRecommendationResourceType.AddMember("DOCUMENT_DB_CLUSTER", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_WORKSPACES = IdleRecommendationResourceType.AddMember("WORKSPACES", smithyprelude.Unit)
-
-	IdleRecommendationResourceType_SAGE_MAKER_ENDPOINT = IdleRecommendationResourceType.AddMember("SAGE_MAKER_ENDPOINT", smithyprelude.Unit)
-
-	IdleSavingsOpportunity_savingsOpportunityPercentage = IdleSavingsOpportunity.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	IdleSavingsOpportunity_estimatedMonthlySavings = IdleSavingsOpportunity.AddMember("estimatedMonthlySavings", IdleEstimatedMonthlySavings)
-
-	IdleSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = IdleSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	IdleSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = IdleSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", IdleEstimatedMonthlySavings)
-
-	IdleUtilizationMetric_name = IdleUtilizationMetric.AddMember("name", IdleMetricName)
-
-	IdleUtilizationMetric_statistic = IdleUtilizationMetric.AddMember("statistic", MetricStatistic)
-
-	IdleUtilizationMetric_value = IdleUtilizationMetric.AddMember("value", _MetricValue)
-
-	IdleUtilizationMetric_dimensions = IdleUtilizationMetric.AddMember("dimensions", _IdleDimensions)
-
-	_IdleUtilizationMetrics_member = _IdleUtilizationMetrics.AddMember("member", IdleUtilizationMetric)
-
-	IdleRecommendation_resourceArn = IdleRecommendation.AddMember("resourceArn", _ResourceArn)
-
-	IdleRecommendation_resourceId = IdleRecommendation.AddMember("resourceId", _ResourceId)
-
-	IdleRecommendation_resourceType = IdleRecommendation.AddMember("resourceType", IdleRecommendationResourceType)
-
-	IdleRecommendation_accountId = IdleRecommendation.AddMember("accountId", _AccountId)
-
-	IdleRecommendation_finding = IdleRecommendation.AddMember("finding", IdleFinding)
-
-	IdleRecommendation_findingDescription = IdleRecommendation.AddMember("findingDescription", _IdleFindingDescription)
-
-	IdleRecommendation_savingsOpportunity = IdleRecommendation.AddMember("savingsOpportunity", IdleSavingsOpportunity)
-
-	IdleRecommendation_savingsOpportunityAfterDiscounts = IdleRecommendation.AddMember("savingsOpportunityAfterDiscounts", IdleSavingsOpportunityAfterDiscounts)
-
-	IdleRecommendation_utilizationMetrics = IdleRecommendation.AddMember("utilizationMetrics", _IdleUtilizationMetrics)
-
-	IdleRecommendation_lookBackPeriodInDays = IdleRecommendation.AddMember("lookBackPeriodInDays", _LookBackPeriodInDays)
-
-	IdleRecommendation_lastRefreshTimestamp = IdleRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	IdleRecommendation_tags = IdleRecommendation.AddMember("tags", _Tags)
-
-	IdleRecommendationError_identifier = IdleRecommendationError.AddMember("identifier", _Identifier)
-
-	IdleRecommendationError_code = IdleRecommendationError.AddMember("code", _Code)
-
-	IdleRecommendationError_message = IdleRecommendationError.AddMember("message", _Message)
-
-	IdleRecommendationError_resourceType = IdleRecommendationError.AddMember("resourceType", IdleRecommendationResourceType)
-
-	_IdleRecommendationErrors_member = _IdleRecommendationErrors.AddMember("member", IdleRecommendationError)
-
-	IdleRecommendationFilterName_FINDING = IdleRecommendationFilterName.AddMember("FINDING", smithyprelude.Unit)
-
-	IdleRecommendationFilterName_RESOURCE_TYPE = IdleRecommendationFilterName.AddMember("RESOURCE_TYPE", smithyprelude.Unit)
-
-	IdleRecommendationFilter_name = IdleRecommendationFilter.AddMember("name", IdleRecommendationFilterName)
-
-	IdleRecommendationFilter_values = IdleRecommendationFilter.AddMember("values", _FilterValues)
-
-	_IdleRecommendationFilters_member = _IdleRecommendationFilters.AddMember("member", IdleRecommendationFilter)
-
-	_IdleRecommendations_member = _IdleRecommendations.AddMember("member", IdleRecommendation)
-
-	IdleSummary_name = IdleSummary.AddMember("name", IdleFinding)
-
-	IdleSummary_value = IdleSummary.AddMember("value", _SummaryValue)
-
-	_IdleSummaries_member = _IdleSummaries.AddMember("member", IdleSummary)
-
-	InferredWorkloadSaving_inferredWorkloadTypes = InferredWorkloadSaving.AddMember("inferredWorkloadTypes", _InferredWorkloadTypes)
-
-	InferredWorkloadSaving_estimatedMonthlySavings = InferredWorkloadSaving.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	_InferredWorkloadSavings_member = _InferredWorkloadSavings.AddMember("member", InferredWorkloadSaving)
-
-	_InstanceArns_member = _InstanceArns.AddMember("member", _InstanceArn)
-
-	InstanceEstimatedMonthlySavings_currency = InstanceEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	InstanceEstimatedMonthlySavings_value = InstanceEstimatedMonthlySavings.AddMember("value", _Value)
-
-	InstanceIdle_TRUE = InstanceIdle.AddMember("TRUE", smithyprelude.Unit)
-
-	InstanceIdle_FALSE = InstanceIdle.AddMember("FALSE", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("CPU_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("CPU_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("EBS_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("EBS_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_EBS_IOPS_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("EBS_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("EBS_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("NETWORK_BANDWIDTH_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("NETWORK_BANDWIDTH_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_NETWORK_PPS_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("NETWORK_PPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("NETWORK_PPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_DISK_IOPS_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("DISK_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_DISK_IOPS_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("DISK_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("DISK_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("DISK_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_GPU_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("GPU_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_GPU_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("GPU_OVER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_GPU_MEMORY_UNDER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("GPU_MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	InstanceRecommendationFindingReasonCode_GPU_MEMORY_OVER_PROVISIONED = InstanceRecommendationFindingReasonCode.AddMember("GPU_MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	_InstanceRecommendationFindingReasonCodes_member = _InstanceRecommendationFindingReasonCodes.AddMember("member", InstanceRecommendationFindingReasonCode)
-
-	PlatformDifference_HYPERVISOR = PlatformDifference.AddMember("HYPERVISOR", smithyprelude.Unit)
-
-	PlatformDifference_NETWORK_INTERFACE = PlatformDifference.AddMember("NETWORK_INTERFACE", smithyprelude.Unit)
-
-	PlatformDifference_STORAGE_INTERFACE = PlatformDifference.AddMember("STORAGE_INTERFACE", smithyprelude.Unit)
-
-	PlatformDifference_INSTANCE_STORE_AVAILABILITY = PlatformDifference.AddMember("INSTANCE_STORE_AVAILABILITY", smithyprelude.Unit)
-
-	PlatformDifference_VIRTUALIZATION_TYPE = PlatformDifference.AddMember("VIRTUALIZATION_TYPE", smithyprelude.Unit)
-
-	PlatformDifference_ARCHITECTURE = PlatformDifference.AddMember("ARCHITECTURE", smithyprelude.Unit)
-
-	_PlatformDifferences_member = _PlatformDifferences.AddMember("member", PlatformDifference)
-
-	InstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = InstanceSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	InstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = InstanceSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", InstanceEstimatedMonthlySavings)
-
-	InstanceRecommendationOption_instanceType = InstanceRecommendationOption.AddMember("instanceType", _InstanceType)
-
-	InstanceRecommendationOption_instanceGpuInfo = InstanceRecommendationOption.AddMember("instanceGpuInfo", GpuInfo)
-
-	InstanceRecommendationOption_projectedUtilizationMetrics = InstanceRecommendationOption.AddMember("projectedUtilizationMetrics", _ProjectedUtilizationMetrics)
-
-	InstanceRecommendationOption_platformDifferences = InstanceRecommendationOption.AddMember("platformDifferences", _PlatformDifferences)
-
-	InstanceRecommendationOption_performanceRisk = InstanceRecommendationOption.AddMember("performanceRisk", _PerformanceRisk)
-
-	InstanceRecommendationOption_rank = InstanceRecommendationOption.AddMember("rank", _Rank)
-
-	InstanceRecommendationOption_savingsOpportunity = InstanceRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	InstanceRecommendationOption_savingsOpportunityAfterDiscounts = InstanceRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", InstanceSavingsOpportunityAfterDiscounts)
-
-	InstanceRecommendationOption_migrationEffort = InstanceRecommendationOption.AddMember("migrationEffort", MigrationEffort)
-
-	_RecommendationOptions_member = _RecommendationOptions.AddMember("member", InstanceRecommendationOption)
-
-	RecommendationSourceType_EC2_INSTANCE = RecommendationSourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
-
-	RecommendationSourceType_AUTO_SCALING_GROUP = RecommendationSourceType.AddMember("AUTO_SCALING_GROUP", smithyprelude.Unit)
-
-	RecommendationSourceType_EBS_VOLUME = RecommendationSourceType.AddMember("EBS_VOLUME", smithyprelude.Unit)
-
-	RecommendationSourceType_LAMBDA_FUNCTION = RecommendationSourceType.AddMember("LAMBDA_FUNCTION", smithyprelude.Unit)
-
-	RecommendationSourceType_ECS_SERVICE = RecommendationSourceType.AddMember("ECS_SERVICE", smithyprelude.Unit)
-
-	RecommendationSourceType_LICENSE = RecommendationSourceType.AddMember("LICENSE", smithyprelude.Unit)
-
-	RecommendationSourceType_RDS_DB_INSTANCE = RecommendationSourceType.AddMember("RDS_DB_INSTANCE", smithyprelude.Unit)
-
-	RecommendationSourceType_RDS_DB_INSTANCE_STORAGE = RecommendationSourceType.AddMember("RDS_DB_INSTANCE_STORAGE", smithyprelude.Unit)
-
-	RecommendationSourceType_AURORA_DB_CLUSTER_STORAGE = RecommendationSourceType.AddMember("AURORA_DB_CLUSTER_STORAGE", smithyprelude.Unit)
-
-	RecommendationSourceType_NAT_GATEWAY = RecommendationSourceType.AddMember("NAT_GATEWAY", smithyprelude.Unit)
-
-	RecommendationSourceType_DYNAMO_DB_TABLE = RecommendationSourceType.AddMember("DYNAMO_DB_TABLE", smithyprelude.Unit)
-
-	RecommendationSourceType_ELASTI_CACHE_CLUSTER = RecommendationSourceType.AddMember("ELASTI_CACHE_CLUSTER", smithyprelude.Unit)
-
-	RecommendationSourceType_MEMORY_DB_CLUSTER = RecommendationSourceType.AddMember("MEMORY_DB_CLUSTER", smithyprelude.Unit)
-
-	RecommendationSourceType_DOCUMENT_DB_CLUSTER = RecommendationSourceType.AddMember("DOCUMENT_DB_CLUSTER", smithyprelude.Unit)
-
-	RecommendationSourceType_WORKSPACES = RecommendationSourceType.AddMember("WORKSPACES", smithyprelude.Unit)
-
-	RecommendationSourceType_SAGE_MAKER_ENDPOINT = RecommendationSourceType.AddMember("SAGE_MAKER_ENDPOINT", smithyprelude.Unit)
-
-	RecommendationSource_recommendationSourceArn = RecommendationSource.AddMember("recommendationSourceArn", _RecommendationSourceArn)
-
-	RecommendationSource_recommendationSourceType = RecommendationSource.AddMember("recommendationSourceType", RecommendationSourceType)
-
-	_RecommendationSources_member = _RecommendationSources.AddMember("member", RecommendationSource)
-
-	InstanceState_PENDING = InstanceState.AddMember("PENDING", smithyprelude.Unit)
-
-	InstanceState_RUNNING = InstanceState.AddMember("RUNNING", smithyprelude.Unit)
-
-	InstanceState_SHUTTING_DOWN = InstanceState.AddMember("SHUTTING_DOWN", smithyprelude.Unit)
-
-	InstanceState_TERMINATED = InstanceState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	InstanceState_STOPPING = InstanceState.AddMember("STOPPING", smithyprelude.Unit)
-
-	InstanceState_STOPPED = InstanceState.AddMember("STOPPED", smithyprelude.Unit)
-
-	InstanceRecommendation_instanceArn = InstanceRecommendation.AddMember("instanceArn", _InstanceArn)
-
-	InstanceRecommendation_accountId = InstanceRecommendation.AddMember("accountId", _AccountId)
-
-	InstanceRecommendation_instanceName = InstanceRecommendation.AddMember("instanceName", _InstanceName)
-
-	InstanceRecommendation_currentInstanceType = InstanceRecommendation.AddMember("currentInstanceType", _CurrentInstanceType)
-
-	InstanceRecommendation_finding = InstanceRecommendation.AddMember("finding", Finding)
-
-	InstanceRecommendation_findingReasonCodes = InstanceRecommendation.AddMember("findingReasonCodes", _InstanceRecommendationFindingReasonCodes)
-
-	InstanceRecommendation_utilizationMetrics = InstanceRecommendation.AddMember("utilizationMetrics", _UtilizationMetrics)
-
-	InstanceRecommendation_lookBackPeriodInDays = InstanceRecommendation.AddMember("lookBackPeriodInDays", _LookBackPeriodInDays)
-
-	InstanceRecommendation_recommendationOptions = InstanceRecommendation.AddMember("recommendationOptions", _RecommendationOptions)
-
-	InstanceRecommendation_recommendationSources = InstanceRecommendation.AddMember("recommendationSources", _RecommendationSources)
-
-	InstanceRecommendation_lastRefreshTimestamp = InstanceRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	InstanceRecommendation_currentPerformanceRisk = InstanceRecommendation.AddMember("currentPerformanceRisk", CurrentPerformanceRisk)
-
-	InstanceRecommendation_effectiveRecommendationPreferences = InstanceRecommendation.AddMember("effectiveRecommendationPreferences", EffectiveRecommendationPreferences)
-
-	InstanceRecommendation_inferredWorkloadTypes = InstanceRecommendation.AddMember("inferredWorkloadTypes", _InferredWorkloadTypes)
-
-	InstanceRecommendation_instanceState = InstanceRecommendation.AddMember("instanceState", InstanceState)
-
-	InstanceRecommendation_tags = InstanceRecommendation.AddMember("tags", _Tags)
-
-	InstanceRecommendation_externalMetricStatus = InstanceRecommendation.AddMember("externalMetricStatus", ExternalMetricStatus)
-
-	InstanceRecommendation_currentInstanceGpuInfo = InstanceRecommendation.AddMember("currentInstanceGpuInfo", GpuInfo)
-
-	InstanceRecommendation_idle = InstanceRecommendation.AddMember("idle", InstanceIdle)
-
-	_InstanceRecommendations_member = _InstanceRecommendations.AddMember("member", InstanceRecommendation)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ErrorMessage)
-
-	InvalidParameterValueException_message = InvalidParameterValueException.AddMember("message", _ErrorMessage)
-
-	JobFilterName_RESOURCE_TYPE = JobFilterName.AddMember("RESOURCE_TYPE", smithyprelude.Unit)
-
-	JobFilterName_JOB_STATUS = JobFilterName.AddMember("JOB_STATUS", smithyprelude.Unit)
-
-	JobFilter_name = JobFilter.AddMember("name", JobFilterName)
-
-	JobFilter_values = JobFilter.AddMember("values", _FilterValues)
-
-	_JobFilters_member = _JobFilters.AddMember("member", JobFilter)
-
-	_JobIds_member = _JobIds.AddMember("member", _JobId)
-
-	JobStatus_QUEUED = JobStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	JobStatus_IN_PROGRESS = JobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	JobStatus_COMPLETE = JobStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	JobStatus_FAILED = JobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LambdaSavingsEstimationModeSource_PUBLIC_PRICING = LambdaSavingsEstimationModeSource.AddMember("PUBLIC_PRICING", smithyprelude.Unit)
-
-	LambdaSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = LambdaSavingsEstimationModeSource.AddMember("COST_EXPLORER_RIGHTSIZING", smithyprelude.Unit)
-
-	LambdaSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = LambdaSavingsEstimationModeSource.AddMember("COST_OPTIMIZATION_HUB", smithyprelude.Unit)
-
-	LambdaSavingsEstimationMode_source = LambdaSavingsEstimationMode.AddMember("source", LambdaSavingsEstimationModeSource)
-
-	LambdaEffectiveRecommendationPreferences_savingsEstimationMode = LambdaEffectiveRecommendationPreferences.AddMember("savingsEstimationMode", LambdaSavingsEstimationMode)
-
-	LambdaEstimatedMonthlySavings_currency = LambdaEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	LambdaEstimatedMonthlySavings_value = LambdaEstimatedMonthlySavings.AddMember("value", _Value)
-
-	LambdaFunctionMemoryMetricName_DURATION = LambdaFunctionMemoryMetricName.AddMember("DURATION", smithyprelude.Unit)
-
-	LambdaFunctionMemoryMetricStatistic_LOWER_BOUND = LambdaFunctionMemoryMetricStatistic.AddMember("LOWER_BOUND", smithyprelude.Unit)
-
-	LambdaFunctionMemoryMetricStatistic_UPPER_BOUND = LambdaFunctionMemoryMetricStatistic.AddMember("UPPER_BOUND", smithyprelude.Unit)
-
-	LambdaFunctionMemoryMetricStatistic_EXPECTED = LambdaFunctionMemoryMetricStatistic.AddMember("EXPECTED", smithyprelude.Unit)
-
-	LambdaFunctionMemoryProjectedMetric_name = LambdaFunctionMemoryProjectedMetric.AddMember("name", LambdaFunctionMemoryMetricName)
-
-	LambdaFunctionMemoryProjectedMetric_statistic = LambdaFunctionMemoryProjectedMetric.AddMember("statistic", LambdaFunctionMemoryMetricStatistic)
-
-	LambdaFunctionMemoryProjectedMetric_value = LambdaFunctionMemoryProjectedMetric.AddMember("value", _MetricValue)
-
-	_LambdaFunctionMemoryProjectedMetrics_member = _LambdaFunctionMemoryProjectedMetrics.AddMember("member", LambdaFunctionMemoryProjectedMetric)
-
-	LambdaSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = LambdaSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	LambdaSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = LambdaSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", LambdaEstimatedMonthlySavings)
-
-	LambdaFunctionMemoryRecommendationOption_rank = LambdaFunctionMemoryRecommendationOption.AddMember("rank", _Rank)
-
-	LambdaFunctionMemoryRecommendationOption_memorySize = LambdaFunctionMemoryRecommendationOption.AddMember("memorySize", _MemorySize)
-
-	LambdaFunctionMemoryRecommendationOption_projectedUtilizationMetrics = LambdaFunctionMemoryRecommendationOption.AddMember("projectedUtilizationMetrics", _LambdaFunctionMemoryProjectedMetrics)
-
-	LambdaFunctionMemoryRecommendationOption_savingsOpportunity = LambdaFunctionMemoryRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	LambdaFunctionMemoryRecommendationOption_savingsOpportunityAfterDiscounts = LambdaFunctionMemoryRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", LambdaSavingsOpportunityAfterDiscounts)
-
-	_LambdaFunctionMemoryRecommendationOptions_member = _LambdaFunctionMemoryRecommendationOptions.AddMember("member", LambdaFunctionMemoryRecommendationOption)
-
-	LambdaFunctionMetricName_DURATION = LambdaFunctionMetricName.AddMember("DURATION", smithyprelude.Unit)
-
-	LambdaFunctionMetricName_MEMORY = LambdaFunctionMetricName.AddMember("MEMORY", smithyprelude.Unit)
-
-	LambdaFunctionMetricStatistic_MAXIMUM = LambdaFunctionMetricStatistic.AddMember("MAXIMUM", smithyprelude.Unit)
-
-	LambdaFunctionMetricStatistic_AVERAGE = LambdaFunctionMetricStatistic.AddMember("AVERAGE", smithyprelude.Unit)
-
-	LambdaFunctionUtilizationMetric_name = LambdaFunctionUtilizationMetric.AddMember("name", LambdaFunctionMetricName)
-
-	LambdaFunctionUtilizationMetric_statistic = LambdaFunctionUtilizationMetric.AddMember("statistic", LambdaFunctionMetricStatistic)
-
-	LambdaFunctionUtilizationMetric_value = LambdaFunctionUtilizationMetric.AddMember("value", _MetricValue)
-
-	_LambdaFunctionUtilizationMetrics_member = _LambdaFunctionUtilizationMetrics.AddMember("member", LambdaFunctionUtilizationMetric)
-
-	LambdaFunctionRecommendationFinding_OPTIMIZED = LambdaFunctionRecommendationFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFinding_NOT_OPTIMIZED = LambdaFunctionRecommendationFinding.AddMember("NOT_OPTIMIZED", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFinding_UNAVAILABLE = LambdaFunctionRecommendationFinding.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = LambdaFunctionRecommendationFindingReasonCode.AddMember("MEMORY_OVER_PROVISIONED", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = LambdaFunctionRecommendationFindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFindingReasonCode_INSUFFICIENT_DATA = LambdaFunctionRecommendationFindingReasonCode.AddMember("INSUFFICIENT_DATA", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFindingReasonCode_INCONCLUSIVE = LambdaFunctionRecommendationFindingReasonCode.AddMember("INCONCLUSIVE", smithyprelude.Unit)
-
-	_LambdaFunctionRecommendationFindingReasonCodes_member = _LambdaFunctionRecommendationFindingReasonCodes.AddMember("member", LambdaFunctionRecommendationFindingReasonCode)
-
-	LambdaFunctionRecommendation_functionArn = LambdaFunctionRecommendation.AddMember("functionArn", _FunctionArn)
-
-	LambdaFunctionRecommendation_functionVersion = LambdaFunctionRecommendation.AddMember("functionVersion", _FunctionVersion)
-
-	LambdaFunctionRecommendation_accountId = LambdaFunctionRecommendation.AddMember("accountId", _AccountId)
-
-	LambdaFunctionRecommendation_currentMemorySize = LambdaFunctionRecommendation.AddMember("currentMemorySize", _MemorySize)
-
-	LambdaFunctionRecommendation_numberOfInvocations = LambdaFunctionRecommendation.AddMember("numberOfInvocations", _NumberOfInvocations)
-
-	LambdaFunctionRecommendation_utilizationMetrics = LambdaFunctionRecommendation.AddMember("utilizationMetrics", _LambdaFunctionUtilizationMetrics)
-
-	LambdaFunctionRecommendation_lookbackPeriodInDays = LambdaFunctionRecommendation.AddMember("lookbackPeriodInDays", _LookBackPeriodInDays)
-
-	LambdaFunctionRecommendation_lastRefreshTimestamp = LambdaFunctionRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	LambdaFunctionRecommendation_finding = LambdaFunctionRecommendation.AddMember("finding", LambdaFunctionRecommendationFinding)
-
-	LambdaFunctionRecommendation_findingReasonCodes = LambdaFunctionRecommendation.AddMember("findingReasonCodes", _LambdaFunctionRecommendationFindingReasonCodes)
-
-	LambdaFunctionRecommendation_memorySizeRecommendationOptions = LambdaFunctionRecommendation.AddMember("memorySizeRecommendationOptions", _LambdaFunctionMemoryRecommendationOptions)
-
-	LambdaFunctionRecommendation_currentPerformanceRisk = LambdaFunctionRecommendation.AddMember("currentPerformanceRisk", CurrentPerformanceRisk)
-
-	LambdaFunctionRecommendation_effectiveRecommendationPreferences = LambdaFunctionRecommendation.AddMember("effectiveRecommendationPreferences", LambdaEffectiveRecommendationPreferences)
-
-	LambdaFunctionRecommendation_tags = LambdaFunctionRecommendation.AddMember("tags", _Tags)
-
-	LambdaFunctionRecommendationFilterName_FINDING = LambdaFunctionRecommendationFilterName.AddMember("FINDING", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFilterName_FINDING_REASON_CODE = LambdaFunctionRecommendationFilterName.AddMember("FINDING_REASON_CODE", smithyprelude.Unit)
-
-	LambdaFunctionRecommendationFilter_name = LambdaFunctionRecommendationFilter.AddMember("name", LambdaFunctionRecommendationFilterName)
-
-	LambdaFunctionRecommendationFilter_values = LambdaFunctionRecommendationFilter.AddMember("values", _FilterValues)
-
-	_LambdaFunctionRecommendationFilters_member = _LambdaFunctionRecommendationFilters.AddMember("member", LambdaFunctionRecommendationFilter)
-
-	_LambdaFunctionRecommendations_member = _LambdaFunctionRecommendations.AddMember("member", LambdaFunctionRecommendation)
-
-	LicenseEdition_ENTERPRISE = LicenseEdition.AddMember("ENTERPRISE", smithyprelude.Unit)
-
-	LicenseEdition_STANDARD = LicenseEdition.AddMember("STANDARD", smithyprelude.Unit)
-
-	LicenseEdition_FREE = LicenseEdition.AddMember("FREE", smithyprelude.Unit)
-
-	LicenseEdition_NO_LICENSE_EDITION_FOUND = LicenseEdition.AddMember("NO_LICENSE_EDITION_FOUND", smithyprelude.Unit)
-
-	LicenseName_SQLSERVER = LicenseName.AddMember("SQLSERVER", smithyprelude.Unit)
-
-	LicenseModel_LICENSE_INCLUDED = LicenseModel.AddMember("LICENSE_INCLUDED", smithyprelude.Unit)
-
-	LicenseModel_BRING_YOUR_OWN_LICENSE = LicenseModel.AddMember("BRING_YOUR_OWN_LICENSE", smithyprelude.Unit)
-
-	MetricSourceProvider_CloudWatchAppInsights = MetricSourceProvider.AddMember("CloudWatchAppInsights", smithyprelude.Unit)
-
-	MetricSource_provider = MetricSource.AddMember("provider", MetricSourceProvider)
-
-	MetricSource_providerArn = MetricSource.AddMember("providerArn", _MetricProviderArn)
-
-	_MetricsSource_member = _MetricsSource.AddMember("member", MetricSource)
-
-	LicenseConfiguration_numberOfCores = LicenseConfiguration.AddMember("numberOfCores", _NumberOfCores)
-
-	LicenseConfiguration_instanceType = LicenseConfiguration.AddMember("instanceType", _InstanceType)
-
-	LicenseConfiguration_operatingSystem = LicenseConfiguration.AddMember("operatingSystem", _OperatingSystem)
-
-	LicenseConfiguration_licenseEdition = LicenseConfiguration.AddMember("licenseEdition", LicenseEdition)
-
-	LicenseConfiguration_licenseName = LicenseConfiguration.AddMember("licenseName", LicenseName)
-
-	LicenseConfiguration_licenseModel = LicenseConfiguration.AddMember("licenseModel", LicenseModel)
-
-	LicenseConfiguration_licenseVersion = LicenseConfiguration.AddMember("licenseVersion", _LicenseVersion)
-
-	LicenseConfiguration_metricsSource = LicenseConfiguration.AddMember("metricsSource", _MetricsSource)
-
-	LicenseFinding_INSUFFICIENT_METRICS = LicenseFinding.AddMember("INSUFFICIENT_METRICS", smithyprelude.Unit)
-
-	LicenseFinding_OPTIMIZED = LicenseFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	LicenseFinding_NOT_OPTIMIZED = LicenseFinding.AddMember("NOT_OPTIMIZED", smithyprelude.Unit)
-
-	LicenseFindingReasonCode_CW_APP_INSIGHTS_DISABLED = LicenseFindingReasonCode.AddMember("CW_APP_INSIGHTS_DISABLED", smithyprelude.Unit)
-
-	LicenseFindingReasonCode_CW_APP_INSIGHTS_ERROR = LicenseFindingReasonCode.AddMember("CW_APP_INSIGHTS_ERROR", smithyprelude.Unit)
-
-	LicenseFindingReasonCode_LICENSE_OVER_PROVISIONED = LicenseFindingReasonCode.AddMember("LICENSE_OVER_PROVISIONED", smithyprelude.Unit)
-
-	LicenseFindingReasonCode_OPTIMIZED = LicenseFindingReasonCode.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	_LicenseFindingReasonCodes_member = _LicenseFindingReasonCodes.AddMember("member", LicenseFindingReasonCode)
-
-	LicenseRecommendationOption_rank = LicenseRecommendationOption.AddMember("rank", _Rank)
-
-	LicenseRecommendationOption_operatingSystem = LicenseRecommendationOption.AddMember("operatingSystem", _OperatingSystem)
-
-	LicenseRecommendationOption_licenseEdition = LicenseRecommendationOption.AddMember("licenseEdition", LicenseEdition)
-
-	LicenseRecommendationOption_licenseModel = LicenseRecommendationOption.AddMember("licenseModel", LicenseModel)
-
-	LicenseRecommendationOption_savingsOpportunity = LicenseRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	_LicenseRecommendationOptions_member = _LicenseRecommendationOptions.AddMember("member", LicenseRecommendationOption)
-
-	LicenseRecommendation_resourceArn = LicenseRecommendation.AddMember("resourceArn", _ResourceArn)
-
-	LicenseRecommendation_accountId = LicenseRecommendation.AddMember("accountId", _AccountId)
-
-	LicenseRecommendation_currentLicenseConfiguration = LicenseRecommendation.AddMember("currentLicenseConfiguration", LicenseConfiguration)
-
-	LicenseRecommendation_lookbackPeriodInDays = LicenseRecommendation.AddMember("lookbackPeriodInDays", _LookBackPeriodInDays)
-
-	LicenseRecommendation_lastRefreshTimestamp = LicenseRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	LicenseRecommendation_finding = LicenseRecommendation.AddMember("finding", LicenseFinding)
-
-	LicenseRecommendation_findingReasonCodes = LicenseRecommendation.AddMember("findingReasonCodes", _LicenseFindingReasonCodes)
-
-	LicenseRecommendation_licenseRecommendationOptions = LicenseRecommendation.AddMember("licenseRecommendationOptions", _LicenseRecommendationOptions)
-
-	LicenseRecommendation_tags = LicenseRecommendation.AddMember("tags", _Tags)
-
-	LicenseRecommendationFilterName_LICENSE_FINDING = LicenseRecommendationFilterName.AddMember("LICENSE_FINDING", smithyprelude.Unit)
-
-	LicenseRecommendationFilterName_LICENSE_FINDING_REASON_CODE = LicenseRecommendationFilterName.AddMember("LICENSE_FINDING_REASON_CODE", smithyprelude.Unit)
-
-	LicenseRecommendationFilterName_LICENSE_NAME = LicenseRecommendationFilterName.AddMember("LICENSE_NAME", smithyprelude.Unit)
-
-	LicenseRecommendationFilter_name = LicenseRecommendationFilter.AddMember("name", LicenseRecommendationFilterName)
-
-	LicenseRecommendationFilter_values = LicenseRecommendationFilter.AddMember("values", _FilterValues)
-
-	_LicenseRecommendationFilters_member = _LicenseRecommendationFilters.AddMember("member", LicenseRecommendationFilter)
-
-	_LicenseRecommendations_member = _LicenseRecommendations.AddMember("member", LicenseRecommendation)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _ErrorMessage)
-
-	MissingAuthenticationToken_message = MissingAuthenticationToken.AddMember("message", _ErrorMessage)
-
-	OptInRequiredException_message = OptInRequiredException.AddMember("message", _ErrorMessage)
-
-	Order_ASC = Order.AddMember("ASC", smithyprelude.Unit)
-
-	Order_DESC = Order.AddMember("DESC", smithyprelude.Unit)
-
-	OrderBy_dimension = OrderBy.AddMember("dimension", Dimension)
-
-	OrderBy_order = OrderBy.AddMember("order", Order)
-
-	PreferredResource_name = PreferredResource.AddMember("name", PreferredResourceName)
-
-	PreferredResource_includeList = PreferredResource.AddMember("includeList", _PreferredResourceValues)
-
-	PreferredResource_excludeList = PreferredResource.AddMember("excludeList", _PreferredResourceValues)
-
-	_PreferredResources_member = _PreferredResources.AddMember("member", PreferredResource)
-
-	ProjectedMetric_name = ProjectedMetric.AddMember("name", MetricName)
-
-	ProjectedMetric_timestamps = ProjectedMetric.AddMember("timestamps", _Timestamps)
-
-	ProjectedMetric_values = ProjectedMetric.AddMember("values", _MetricValues)
-
-	_ProjectedMetrics_member = _ProjectedMetrics.AddMember("member", ProjectedMetric)
-
-	RDSCurrentInstancePerformanceRisk_VERY_LOW = RDSCurrentInstancePerformanceRisk.AddMember("VERY_LOW", smithyprelude.Unit)
-
-	RDSCurrentInstancePerformanceRisk_LOW = RDSCurrentInstancePerformanceRisk.AddMember("LOW", smithyprelude.Unit)
-
-	RDSCurrentInstancePerformanceRisk_MEDIUM = RDSCurrentInstancePerformanceRisk.AddMember("MEDIUM", smithyprelude.Unit)
-
-	RDSCurrentInstancePerformanceRisk_HIGH = RDSCurrentInstancePerformanceRisk.AddMember("HIGH", smithyprelude.Unit)
-
-	RDSDBMetricName_CPU = RDSDBMetricName.AddMember("CPU", smithyprelude.Unit)
-
-	RDSDBMetricName_MEMORY = RDSDBMetricName.AddMember("MEMORY", smithyprelude.Unit)
-
-	RDSDBMetricName_EBS_VOLUME_STORAGE_SPACE_UTILIZATION = RDSDBMetricName.AddMember("EBS_VOLUME_STORAGE_SPACE_UTILIZATION", smithyprelude.Unit)
-
-	RDSDBMetricName_NETWORK_RECEIVE_THROUGHPUT = RDSDBMetricName.AddMember("NETWORK_RECEIVE_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_NETWORK_TRANSMIT_THROUGHPUT = RDSDBMetricName.AddMember("NETWORK_TRANSMIT_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_EBS_VOLUME_READ_IOPS = RDSDBMetricName.AddMember("EBS_VOLUME_READ_IOPS", smithyprelude.Unit)
-
-	RDSDBMetricName_EBS_VOLUME_WRITE_IOPS = RDSDBMetricName.AddMember("EBS_VOLUME_WRITE_IOPS", smithyprelude.Unit)
-
-	RDSDBMetricName_EBS_VOLUME_READ_THROUGHPUT = RDSDBMetricName.AddMember("EBS_VOLUME_READ_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_EBS_VOLUME_WRITE_THROUGHPUT = RDSDBMetricName.AddMember("EBS_VOLUME_WRITE_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_DATABASE_CONNECTIONS = RDSDBMetricName.AddMember("DATABASE_CONNECTIONS", smithyprelude.Unit)
-
-	RDSDBMetricName_STORAGE_NETWORK_RECEIVE_THROUGHPUT = RDSDBMetricName.AddMember("STORAGE_NETWORK_RECEIVE_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_STORAGE_NETWORK_TRANSMIT_THROUGHPUT = RDSDBMetricName.AddMember("STORAGE_NETWORK_TRANSMIT_THROUGHPUT", smithyprelude.Unit)
-
-	RDSDBMetricName_AURORA_MEMORY_HEALTH_STATE = RDSDBMetricName.AddMember("AURORA_MEMORY_HEALTH_STATE", smithyprelude.Unit)
-
-	RDSDBMetricName_AURORA_MEMORY_NUM_DECLINED_SQL = RDSDBMetricName.AddMember("AURORA_MEMORY_NUM_DECLINED_SQL", smithyprelude.Unit)
-
-	RDSDBMetricName_AURORA_MEMORY_NUM_KILL_CONN_TOTAL = RDSDBMetricName.AddMember("AURORA_MEMORY_NUM_KILL_CONN_TOTAL", smithyprelude.Unit)
-
-	RDSDBMetricName_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL = RDSDBMetricName.AddMember("AURORA_MEMORY_NUM_KILL_QUERY_TOTAL", smithyprelude.Unit)
-
-	RDSDBMetricName_READ_IOPS_EPHEMERAL_STORAGE = RDSDBMetricName.AddMember("READ_IOPS_EPHEMERAL_STORAGE", smithyprelude.Unit)
-
-	RDSDBMetricName_WRITE_IOPS_EPHEMERAL_STORAGE = RDSDBMetricName.AddMember("WRITE_IOPS_EPHEMERAL_STORAGE", smithyprelude.Unit)
-
-	RDSDBMetricName_VOLUME_READ_IOPS = RDSDBMetricName.AddMember("VOLUME_READ_IOPS", smithyprelude.Unit)
-
-	RDSDBMetricName_VOLUME_BYTES_USED = RDSDBMetricName.AddMember("VOLUME_BYTES_USED", smithyprelude.Unit)
-
-	RDSDBMetricName_VOLUME_WRITE_IOPS = RDSDBMetricName.AddMember("VOLUME_WRITE_IOPS", smithyprelude.Unit)
-
-	RDSDatabaseProjectedMetric_name = RDSDatabaseProjectedMetric.AddMember("name", RDSDBMetricName)
-
-	RDSDatabaseProjectedMetric_timestamps = RDSDatabaseProjectedMetric.AddMember("timestamps", _Timestamps)
-
-	RDSDatabaseProjectedMetric_values = RDSDatabaseProjectedMetric.AddMember("values", _MetricValues)
-
-	_RDSDatabaseProjectedMetrics_member = _RDSDatabaseProjectedMetrics.AddMember("member", RDSDatabaseProjectedMetric)
-
-	RDSDatabaseRecommendedOptionProjectedMetric_recommendedDBInstanceClass = RDSDatabaseRecommendedOptionProjectedMetric.AddMember("recommendedDBInstanceClass", _RecommendedDBInstanceClass)
-
-	RDSDatabaseRecommendedOptionProjectedMetric_rank = RDSDatabaseRecommendedOptionProjectedMetric.AddMember("rank", _Rank)
-
-	RDSDatabaseRecommendedOptionProjectedMetric_projectedMetrics = RDSDatabaseRecommendedOptionProjectedMetric.AddMember("projectedMetrics", _RDSDatabaseProjectedMetrics)
-
-	_RDSDatabaseRecommendedOptionProjectedMetrics_member = _RDSDatabaseRecommendedOptionProjectedMetrics.AddMember("member", RDSDatabaseRecommendedOptionProjectedMetric)
-
-	RDSDBMetricStatistic_MAXIMUM = RDSDBMetricStatistic.AddMember("MAXIMUM", smithyprelude.Unit)
-
-	RDSDBMetricStatistic_MINIMUM = RDSDBMetricStatistic.AddMember("MINIMUM", smithyprelude.Unit)
-
-	RDSDBMetricStatistic_AVERAGE = RDSDBMetricStatistic.AddMember("AVERAGE", smithyprelude.Unit)
-
-	RDSDBUtilizationMetric_name = RDSDBUtilizationMetric.AddMember("name", RDSDBMetricName)
-
-	RDSDBUtilizationMetric_statistic = RDSDBUtilizationMetric.AddMember("statistic", RDSDBMetricStatistic)
-
-	RDSDBUtilizationMetric_value = RDSDBUtilizationMetric.AddMember("value", _MetricValue)
-
-	_RDSDBProjectedUtilizationMetrics_member = _RDSDBProjectedUtilizationMetrics.AddMember("member", RDSDBUtilizationMetric)
-
-	RDSInstanceEstimatedMonthlySavings_currency = RDSInstanceEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	RDSInstanceEstimatedMonthlySavings_value = RDSInstanceEstimatedMonthlySavings.AddMember("value", _Value)
-
-	RDSInstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = RDSInstanceSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	RDSInstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = RDSInstanceSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", RDSInstanceEstimatedMonthlySavings)
-
-	RDSDBInstanceRecommendationOption_dbInstanceClass = RDSDBInstanceRecommendationOption.AddMember("dbInstanceClass", _DBInstanceClass)
-
-	RDSDBInstanceRecommendationOption_projectedUtilizationMetrics = RDSDBInstanceRecommendationOption.AddMember("projectedUtilizationMetrics", _RDSDBProjectedUtilizationMetrics)
-
-	RDSDBInstanceRecommendationOption_performanceRisk = RDSDBInstanceRecommendationOption.AddMember("performanceRisk", _PerformanceRisk)
-
-	RDSDBInstanceRecommendationOption_rank = RDSDBInstanceRecommendationOption.AddMember("rank", _Rank)
-
-	RDSDBInstanceRecommendationOption_savingsOpportunity = RDSDBInstanceRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	RDSDBInstanceRecommendationOption_savingsOpportunityAfterDiscounts = RDSDBInstanceRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", RDSInstanceSavingsOpportunityAfterDiscounts)
-
-	_RDSDBInstanceRecommendationOptions_member = _RDSDBInstanceRecommendationOptions.AddMember("member", RDSDBInstanceRecommendationOption)
-
-	RDSInstanceFinding_OPTIMIZED = RDSInstanceFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	RDSInstanceFinding_UNDER_PROVISIONED = RDSInstanceFinding.AddMember("UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFinding_OVER_PROVISIONED = RDSInstanceFinding.AddMember("OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFinding_OPTIMIZED = RDSStorageFinding.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	RDSStorageFinding_UNDER_PROVISIONED = RDSStorageFinding.AddMember("UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFinding_OVER_PROVISIONED = RDSStorageFinding.AddMember("OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFinding_NOT_OPTIMIZED = RDSStorageFinding.AddMember("NOT_OPTIMIZED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_CPU_OVER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("CPU_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("NETWORK_BANDWIDTH_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_EBS_IOPS_OVER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("EBS_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("EBS_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("EBS_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_CPU_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("CPU_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("NETWORK_BANDWIDTH_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("EBS_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_NEW_GENERATION_DB_INSTANCE_CLASS_AVAILABLE = RDSInstanceFindingReasonCode.AddMember("NEW_GENERATION_DB_INSTANCE_CLASS_AVAILABLE", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_NEW_ENGINE_VERSION_AVAILABLE = RDSInstanceFindingReasonCode.AddMember("NEW_ENGINE_VERSION_AVAILABLE", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_DB_CLUSTER_WRITER_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("DB_CLUSTER_WRITER_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_MEMORY_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("MEMORY_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_INSTANCE_STORAGE_READ_IOPS_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("INSTANCE_STORAGE_READ_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSInstanceFindingReasonCode_INSTANCE_STORAGE_WRITE_IOPS_UNDER_PROVISIONED = RDSInstanceFindingReasonCode.AddMember("INSTANCE_STORAGE_WRITE_IOPS_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	_RDSInstanceFindingReasonCodes_member = _RDSInstanceFindingReasonCodes.AddMember("member", RDSInstanceFindingReasonCode)
-
-	RDSEstimatedMonthlyVolumeIOPsCostVariation_NONE = RDSEstimatedMonthlyVolumeIOPsCostVariation.AddMember("NONE", smithyprelude.Unit)
-
-	RDSEstimatedMonthlyVolumeIOPsCostVariation_LOW = RDSEstimatedMonthlyVolumeIOPsCostVariation.AddMember("LOW", smithyprelude.Unit)
-
-	RDSEstimatedMonthlyVolumeIOPsCostVariation_MEDIUM = RDSEstimatedMonthlyVolumeIOPsCostVariation.AddMember("MEDIUM", smithyprelude.Unit)
-
-	RDSEstimatedMonthlyVolumeIOPsCostVariation_HIGH = RDSEstimatedMonthlyVolumeIOPsCostVariation.AddMember("HIGH", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED = RDSStorageFindingReasonCode.AddMember("EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED = RDSStorageFindingReasonCode.AddMember("EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_EBS_VOLUME_IOPS_OVER_PROVISIONED = RDSStorageFindingReasonCode.AddMember("EBS_VOLUME_IOPS_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_OVER_PROVISIONED = RDSStorageFindingReasonCode.AddMember("EBS_VOLUME_THROUGHPUT_OVER_PROVISIONED", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_NEW_GENERATION_STORAGE_TYPE_AVAILABLE = RDSStorageFindingReasonCode.AddMember("NEW_GENERATION_STORAGE_TYPE_AVAILABLE", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_OPTION_AVAILABLE = RDSStorageFindingReasonCode.AddMember("DB_CLUSTER_STORAGE_OPTION_AVAILABLE", smithyprelude.Unit)
-
-	RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_SAVINGS_AVAILABLE = RDSStorageFindingReasonCode.AddMember("DB_CLUSTER_STORAGE_SAVINGS_AVAILABLE", smithyprelude.Unit)
-
-	_RDSStorageFindingReasonCodes_member = _RDSStorageFindingReasonCodes.AddMember("member", RDSStorageFindingReasonCode)
-
-	RDSStorageEstimatedMonthlySavings_currency = RDSStorageEstimatedMonthlySavings.AddMember("currency", Currency)
-
-	RDSStorageEstimatedMonthlySavings_value = RDSStorageEstimatedMonthlySavings.AddMember("value", _Value)
-
-	RDSStorageSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = RDSStorageSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
-
-	RDSStorageSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = RDSStorageSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", RDSStorageEstimatedMonthlySavings)
-
-	RDSDBStorageRecommendationOption_storageConfiguration = RDSDBStorageRecommendationOption.AddMember("storageConfiguration", DBStorageConfiguration)
-
-	RDSDBStorageRecommendationOption_rank = RDSDBStorageRecommendationOption.AddMember("rank", _Rank)
-
-	RDSDBStorageRecommendationOption_savingsOpportunity = RDSDBStorageRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	RDSDBStorageRecommendationOption_savingsOpportunityAfterDiscounts = RDSDBStorageRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", RDSStorageSavingsOpportunityAfterDiscounts)
-
-	RDSDBStorageRecommendationOption_estimatedMonthlyVolumeIOPsCostVariation = RDSDBStorageRecommendationOption.AddMember("estimatedMonthlyVolumeIOPsCostVariation", RDSEstimatedMonthlyVolumeIOPsCostVariation)
-
-	_RDSDBStorageRecommendationOptions_member = _RDSDBStorageRecommendationOptions.AddMember("member", RDSDBStorageRecommendationOption)
-
-	_RDSDBUtilizationMetrics_member = _RDSDBUtilizationMetrics.AddMember("member", RDSDBUtilizationMetric)
-
-	RDSSavingsEstimationModeSource_PUBLIC_PRICING = RDSSavingsEstimationModeSource.AddMember("PUBLIC_PRICING", smithyprelude.Unit)
-
-	RDSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = RDSSavingsEstimationModeSource.AddMember("COST_EXPLORER_RIGHTSIZING", smithyprelude.Unit)
-
-	RDSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = RDSSavingsEstimationModeSource.AddMember("COST_OPTIMIZATION_HUB", smithyprelude.Unit)
-
-	RDSSavingsEstimationMode_source = RDSSavingsEstimationMode.AddMember("source", RDSSavingsEstimationModeSource)
-
-	RDSEffectiveRecommendationPreferences_cpuVendorArchitectures = RDSEffectiveRecommendationPreferences.AddMember("cpuVendorArchitectures", _CpuVendorArchitectures)
-
-	RDSEffectiveRecommendationPreferences_enhancedInfrastructureMetrics = RDSEffectiveRecommendationPreferences.AddMember("enhancedInfrastructureMetrics", EnhancedInfrastructureMetrics)
-
-	RDSEffectiveRecommendationPreferences_lookBackPeriod = RDSEffectiveRecommendationPreferences.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	RDSEffectiveRecommendationPreferences_savingsEstimationMode = RDSEffectiveRecommendationPreferences.AddMember("savingsEstimationMode", RDSSavingsEstimationMode)
-
-	RDSDBRecommendation_resourceArn = RDSDBRecommendation.AddMember("resourceArn", _ResourceArn)
-
-	RDSDBRecommendation_accountId = RDSDBRecommendation.AddMember("accountId", _AccountId)
-
-	RDSDBRecommendation_engine = RDSDBRecommendation.AddMember("engine", _Engine)
-
-	RDSDBRecommendation_engineVersion = RDSDBRecommendation.AddMember("engineVersion", _EngineVersion)
-
-	RDSDBRecommendation_promotionTier = RDSDBRecommendation.AddMember("promotionTier", _PromotionTier)
-
-	RDSDBRecommendation_currentDBInstanceClass = RDSDBRecommendation.AddMember("currentDBInstanceClass", _CurrentDBInstanceClass)
-
-	RDSDBRecommendation_currentStorageConfiguration = RDSDBRecommendation.AddMember("currentStorageConfiguration", DBStorageConfiguration)
-
-	RDSDBRecommendation_dbClusterIdentifier = RDSDBRecommendation.AddMember("dbClusterIdentifier", _DBClusterIdentifier)
-
-	RDSDBRecommendation_idle = RDSDBRecommendation.AddMember("idle", Idle)
-
-	RDSDBRecommendation_instanceFinding = RDSDBRecommendation.AddMember("instanceFinding", RDSInstanceFinding)
-
-	RDSDBRecommendation_storageFinding = RDSDBRecommendation.AddMember("storageFinding", RDSStorageFinding)
-
-	RDSDBRecommendation_instanceFindingReasonCodes = RDSDBRecommendation.AddMember("instanceFindingReasonCodes", _RDSInstanceFindingReasonCodes)
-
-	RDSDBRecommendation_currentInstancePerformanceRisk = RDSDBRecommendation.AddMember("currentInstancePerformanceRisk", RDSCurrentInstancePerformanceRisk)
-
-	RDSDBRecommendation_currentStorageEstimatedMonthlyVolumeIOPsCostVariation = RDSDBRecommendation.AddMember("currentStorageEstimatedMonthlyVolumeIOPsCostVariation", RDSEstimatedMonthlyVolumeIOPsCostVariation)
-
-	RDSDBRecommendation_storageFindingReasonCodes = RDSDBRecommendation.AddMember("storageFindingReasonCodes", _RDSStorageFindingReasonCodes)
-
-	RDSDBRecommendation_instanceRecommendationOptions = RDSDBRecommendation.AddMember("instanceRecommendationOptions", _RDSDBInstanceRecommendationOptions)
-
-	RDSDBRecommendation_storageRecommendationOptions = RDSDBRecommendation.AddMember("storageRecommendationOptions", _RDSDBStorageRecommendationOptions)
-
-	RDSDBRecommendation_utilizationMetrics = RDSDBRecommendation.AddMember("utilizationMetrics", _RDSDBUtilizationMetrics)
-
-	RDSDBRecommendation_effectiveRecommendationPreferences = RDSDBRecommendation.AddMember("effectiveRecommendationPreferences", RDSEffectiveRecommendationPreferences)
-
-	RDSDBRecommendation_lookbackPeriodInDays = RDSDBRecommendation.AddMember("lookbackPeriodInDays", _LookBackPeriodInDays)
-
-	RDSDBRecommendation_lastRefreshTimestamp = RDSDBRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	RDSDBRecommendation_tags = RDSDBRecommendation.AddMember("tags", _Tags)
-
-	RDSDBRecommendationFilterName_INSTANCE_FINDING = RDSDBRecommendationFilterName.AddMember("INSTANCE_FINDING", smithyprelude.Unit)
-
-	RDSDBRecommendationFilterName_INSTANCE_FINDING_REASON_CODE = RDSDBRecommendationFilterName.AddMember("INSTANCE_FINDING_REASON_CODE", smithyprelude.Unit)
-
-	RDSDBRecommendationFilterName_STORAGE_FINDING = RDSDBRecommendationFilterName.AddMember("STORAGE_FINDING", smithyprelude.Unit)
-
-	RDSDBRecommendationFilterName_STORAGE_FINDING_REASON_CODE = RDSDBRecommendationFilterName.AddMember("STORAGE_FINDING_REASON_CODE", smithyprelude.Unit)
-
-	RDSDBRecommendationFilterName_IDLE = RDSDBRecommendationFilterName.AddMember("IDLE", smithyprelude.Unit)
-
-	RDSDBRecommendationFilter_name = RDSDBRecommendationFilter.AddMember("name", RDSDBRecommendationFilterName)
-
-	RDSDBRecommendationFilter_values = RDSDBRecommendationFilter.AddMember("values", _FilterValues)
-
-	_RDSDBRecommendationFilters_member = _RDSDBRecommendationFilters.AddMember("member", RDSDBRecommendationFilter)
-
-	_RDSDBRecommendations_member = _RDSDBRecommendations.AddMember("member", RDSDBRecommendation)
-
-	ReasonCodeSummary_name = ReasonCodeSummary.AddMember("name", FindingReasonCode)
-
-	ReasonCodeSummary_value = ReasonCodeSummary.AddMember("value", _SummaryValue)
-
-	_ReasonCodeSummaries_member = _ReasonCodeSummaries.AddMember("member", ReasonCodeSummary)
-
-	ResourceType_EC2_INSTANCE = ResourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
-
-	ResourceType_AUTO_SCALING_GROUP = ResourceType.AddMember("AUTO_SCALING_GROUP", smithyprelude.Unit)
-
-	ResourceType_EBS_VOLUME = ResourceType.AddMember("EBS_VOLUME", smithyprelude.Unit)
-
-	ResourceType_LAMBDA_FUNCTION = ResourceType.AddMember("LAMBDA_FUNCTION", smithyprelude.Unit)
-
-	ResourceType_NOT_APPLICABLE = ResourceType.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	ResourceType_ECS_SERVICE = ResourceType.AddMember("ECS_SERVICE", smithyprelude.Unit)
-
-	ResourceType_LICENSE = ResourceType.AddMember("LICENSE", smithyprelude.Unit)
-
-	ResourceType_RDS_DB_INSTANCE = ResourceType.AddMember("RDS_DB_INSTANCE", smithyprelude.Unit)
-
-	ResourceType_AURORA_DB_CLUSTER_STORAGE = ResourceType.AddMember("AURORA_DB_CLUSTER_STORAGE", smithyprelude.Unit)
-
-	ResourceType_IDLE = ResourceType.AddMember("IDLE", smithyprelude.Unit)
-
-	RecommendationExportJob_jobId = RecommendationExportJob.AddMember("jobId", _JobId)
-
-	RecommendationExportJob_destination = RecommendationExportJob.AddMember("destination", ExportDestination)
-
-	RecommendationExportJob_resourceType = RecommendationExportJob.AddMember("resourceType", ResourceType)
-
-	RecommendationExportJob_status = RecommendationExportJob.AddMember("status", JobStatus)
-
-	RecommendationExportJob_creationTimestamp = RecommendationExportJob.AddMember("creationTimestamp", _CreationTimestamp)
-
-	RecommendationExportJob_lastUpdatedTimestamp = RecommendationExportJob.AddMember("lastUpdatedTimestamp", _LastUpdatedTimestamp)
-
-	RecommendationExportJob_failureReason = RecommendationExportJob.AddMember("failureReason", _FailureReason)
-
-	_RecommendationExportJobs_member = _RecommendationExportJobs.AddMember("member", RecommendationExportJob)
-
-	RecommendationPreferenceName_ENHANCED_INFRASTRUCTURE_METRICS = RecommendationPreferenceName.AddMember("ENHANCED_INFRASTRUCTURE_METRICS", smithyprelude.Unit)
-
-	RecommendationPreferenceName_INFERRED_WORKLOAD_TYPES = RecommendationPreferenceName.AddMember("INFERRED_WORKLOAD_TYPES", smithyprelude.Unit)
-
-	RecommendationPreferenceName_EXTERNAL_METRICS_PREFERENCE = RecommendationPreferenceName.AddMember("EXTERNAL_METRICS_PREFERENCE", smithyprelude.Unit)
-
-	RecommendationPreferenceName_LOOKBACK_PERIOD_PREFERENCE = RecommendationPreferenceName.AddMember("LOOKBACK_PERIOD_PREFERENCE", smithyprelude.Unit)
-
-	RecommendationPreferenceName_PREFERRED_RESOURCES = RecommendationPreferenceName.AddMember("PREFERRED_RESOURCES", smithyprelude.Unit)
-
-	RecommendationPreferenceName_UTILIZATION_PREFERENCES = RecommendationPreferenceName.AddMember("UTILIZATION_PREFERENCES", smithyprelude.Unit)
-
-	_RecommendationPreferenceNames_member = _RecommendationPreferenceNames.AddMember("member", RecommendationPreferenceName)
-
-	RecommendationPreferences_cpuVendorArchitectures = RecommendationPreferences.AddMember("cpuVendorArchitectures", _CpuVendorArchitectures)
-
-	ScopeName_ORGANIZATION = ScopeName.AddMember("ORGANIZATION", smithyprelude.Unit)
-
-	ScopeName_ACCOUNT_ID = ScopeName.AddMember("ACCOUNT_ID", smithyprelude.Unit)
-
-	ScopeName_RESOURCE_ARN = ScopeName.AddMember("RESOURCE_ARN", smithyprelude.Unit)
-
-	Scope_name = Scope.AddMember("name", ScopeName)
-
-	Scope_value = Scope.AddMember("value", _ScopeValue)
-
-	SavingsEstimationMode_AFTER_DISCOUNTS = SavingsEstimationMode.AddMember("AFTER_DISCOUNTS", smithyprelude.Unit)
-
-	SavingsEstimationMode_BEFORE_DISCOUNTS = SavingsEstimationMode.AddMember("BEFORE_DISCOUNTS", smithyprelude.Unit)
-
-	RecommendationPreferencesDetail_scope = RecommendationPreferencesDetail.AddMember("scope", Scope)
-
-	RecommendationPreferencesDetail_resourceType = RecommendationPreferencesDetail.AddMember("resourceType", ResourceType)
-
-	RecommendationPreferencesDetail_enhancedInfrastructureMetrics = RecommendationPreferencesDetail.AddMember("enhancedInfrastructureMetrics", EnhancedInfrastructureMetrics)
-
-	RecommendationPreferencesDetail_inferredWorkloadTypes = RecommendationPreferencesDetail.AddMember("inferredWorkloadTypes", InferredWorkloadTypesPreference)
-
-	RecommendationPreferencesDetail_externalMetricsPreference = RecommendationPreferencesDetail.AddMember("externalMetricsPreference", ExternalMetricsPreference)
-
-	RecommendationPreferencesDetail_lookBackPeriod = RecommendationPreferencesDetail.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	RecommendationPreferencesDetail_utilizationPreferences = RecommendationPreferencesDetail.AddMember("utilizationPreferences", _UtilizationPreferences)
-
-	RecommendationPreferencesDetail_preferredResources = RecommendationPreferencesDetail.AddMember("preferredResources", _EffectivePreferredResources)
-
-	RecommendationPreferencesDetail_savingsEstimationMode = RecommendationPreferencesDetail.AddMember("savingsEstimationMode", SavingsEstimationMode)
-
-	_RecommendationPreferencesDetails_member = _RecommendationPreferencesDetails.AddMember("member", RecommendationPreferencesDetail)
-
-	Summary_name = Summary.AddMember("name", Finding)
-
-	Summary_value = Summary.AddMember("value", _SummaryValue)
-
-	Summary_reasonCodeSummaries = Summary.AddMember("reasonCodeSummaries", _ReasonCodeSummaries)
-
-	_Summaries_member = _Summaries.AddMember("member", Summary)
-
-	RecommendationSummary_summaries = RecommendationSummary.AddMember("summaries", _Summaries)
-
-	RecommendationSummary_idleSummaries = RecommendationSummary.AddMember("idleSummaries", _IdleSummaries)
-
-	RecommendationSummary_recommendationResourceType = RecommendationSummary.AddMember("recommendationResourceType", RecommendationSourceType)
-
-	RecommendationSummary_accountId = RecommendationSummary.AddMember("accountId", _AccountId)
-
-	RecommendationSummary_savingsOpportunity = RecommendationSummary.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	RecommendationSummary_idleSavingsOpportunity = RecommendationSummary.AddMember("idleSavingsOpportunity", SavingsOpportunity)
-
-	RecommendationSummary_aggregatedSavingsOpportunity = RecommendationSummary.AddMember("aggregatedSavingsOpportunity", SavingsOpportunity)
-
-	RecommendationSummary_currentPerformanceRiskRatings = RecommendationSummary.AddMember("currentPerformanceRiskRatings", CurrentPerformanceRiskRatings)
-
-	RecommendationSummary_inferredWorkloadSavings = RecommendationSummary.AddMember("inferredWorkloadSavings", _InferredWorkloadSavings)
-
-	_RecommendationSummaries_member = _RecommendationSummaries.AddMember("member", RecommendationSummary)
-
-	RecommendedOptionProjectedMetric_recommendedInstanceType = RecommendedOptionProjectedMetric.AddMember("recommendedInstanceType", _RecommendedInstanceType)
-
-	RecommendedOptionProjectedMetric_rank = RecommendedOptionProjectedMetric.AddMember("rank", _Rank)
-
-	RecommendedOptionProjectedMetric_projectedMetrics = RecommendedOptionProjectedMetric.AddMember("projectedMetrics", _ProjectedMetrics)
-
-	_RecommendedOptionProjectedMetrics_member = _RecommendedOptionProjectedMetrics.AddMember("member", RecommendedOptionProjectedMetric)
-
-	_ResourceArns_member = _ResourceArns.AddMember("member", _ResourceArn)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	S3DestinationConfig_bucket = S3DestinationConfig.AddMember("bucket", _DestinationBucket)
-
-	S3DestinationConfig_keyPrefix = S3DestinationConfig.AddMember("keyPrefix", _DestinationKeyPrefix)
-
-	_ServiceArns_member = _ServiceArns.AddMember("member", _ServiceArn)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", _ErrorMessage)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	_VolumeArns_member = _VolumeArns.AddMember("member", _VolumeArn)
-
-	VolumeConfiguration_volumeType = VolumeConfiguration.AddMember("volumeType", _VolumeType)
-
-	VolumeConfiguration_volumeSize = VolumeConfiguration.AddMember("volumeSize", _VolumeSize)
-
-	VolumeConfiguration_volumeBaselineIOPS = VolumeConfiguration.AddMember("volumeBaselineIOPS", _VolumeBaselineIOPS)
-
-	VolumeConfiguration_volumeBurstIOPS = VolumeConfiguration.AddMember("volumeBurstIOPS", _VolumeBurstIOPS)
-
-	VolumeConfiguration_volumeBaselineThroughput = VolumeConfiguration.AddMember("volumeBaselineThroughput", _VolumeBaselineThroughput)
-
-	VolumeConfiguration_volumeBurstThroughput = VolumeConfiguration.AddMember("volumeBurstThroughput", _VolumeBurstThroughput)
-
-	VolumeConfiguration_rootVolume = VolumeConfiguration.AddMember("rootVolume", _RootVolume)
-
-	VolumeRecommendationOption_configuration = VolumeRecommendationOption.AddMember("configuration", VolumeConfiguration)
-
-	VolumeRecommendationOption_performanceRisk = VolumeRecommendationOption.AddMember("performanceRisk", _PerformanceRisk)
-
-	VolumeRecommendationOption_rank = VolumeRecommendationOption.AddMember("rank", _Rank)
-
-	VolumeRecommendationOption_savingsOpportunity = VolumeRecommendationOption.AddMember("savingsOpportunity", SavingsOpportunity)
-
-	VolumeRecommendationOption_savingsOpportunityAfterDiscounts = VolumeRecommendationOption.AddMember("savingsOpportunityAfterDiscounts", EBSSavingsOpportunityAfterDiscounts)
-
-	_VolumeRecommendationOptions_member = _VolumeRecommendationOptions.AddMember("member", VolumeRecommendationOption)
-
-	VolumeRecommendation_volumeArn = VolumeRecommendation.AddMember("volumeArn", _VolumeArn)
-
-	VolumeRecommendation_accountId = VolumeRecommendation.AddMember("accountId", _AccountId)
-
-	VolumeRecommendation_currentConfiguration = VolumeRecommendation.AddMember("currentConfiguration", VolumeConfiguration)
-
-	VolumeRecommendation_finding = VolumeRecommendation.AddMember("finding", EBSFinding)
-
-	VolumeRecommendation_utilizationMetrics = VolumeRecommendation.AddMember("utilizationMetrics", _EBSUtilizationMetrics)
-
-	VolumeRecommendation_lookBackPeriodInDays = VolumeRecommendation.AddMember("lookBackPeriodInDays", _LookBackPeriodInDays)
-
-	VolumeRecommendation_volumeRecommendationOptions = VolumeRecommendation.AddMember("volumeRecommendationOptions", _VolumeRecommendationOptions)
-
-	VolumeRecommendation_lastRefreshTimestamp = VolumeRecommendation.AddMember("lastRefreshTimestamp", _LastRefreshTimestamp)
-
-	VolumeRecommendation_currentPerformanceRisk = VolumeRecommendation.AddMember("currentPerformanceRisk", CurrentPerformanceRisk)
-
-	VolumeRecommendation_effectiveRecommendationPreferences = VolumeRecommendation.AddMember("effectiveRecommendationPreferences", EBSEffectiveRecommendationPreferences)
-
-	VolumeRecommendation_tags = VolumeRecommendation.AddMember("tags", _Tags)
-
-	_VolumeRecommendations_member = _VolumeRecommendations.AddMember("member", VolumeRecommendation)
-
-	DeleteRecommendationPreferencesRequest_resourceType = DeleteRecommendationPreferencesRequest.AddMember("resourceType", ResourceType)
-
-	DeleteRecommendationPreferencesRequest_scope = DeleteRecommendationPreferencesRequest.AddMember("scope", Scope)
-
-	DeleteRecommendationPreferencesRequest_recommendationPreferenceNames = DeleteRecommendationPreferencesRequest.AddMember("recommendationPreferenceNames", _RecommendationPreferenceNames)
-
-	DescribeRecommendationExportJobsRequest_jobIds = DescribeRecommendationExportJobsRequest.AddMember("jobIds", _JobIds)
-
-	DescribeRecommendationExportJobsRequest_filters = DescribeRecommendationExportJobsRequest.AddMember("filters", _JobFilters)
-
-	DescribeRecommendationExportJobsRequest_nextToken = DescribeRecommendationExportJobsRequest.AddMember("nextToken", _NextToken)
-
-	DescribeRecommendationExportJobsRequest_maxResults = DescribeRecommendationExportJobsRequest.AddMember("maxResults", _MaxResults)
-
-	DescribeRecommendationExportJobsResponse_recommendationExportJobs = DescribeRecommendationExportJobsResponse.AddMember("recommendationExportJobs", _RecommendationExportJobs)
-
-	DescribeRecommendationExportJobsResponse_nextToken = DescribeRecommendationExportJobsResponse.AddMember("nextToken", _NextToken)
-
-	ExportAutoScalingGroupRecommendationsRequest_accountIds = ExportAutoScalingGroupRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportAutoScalingGroupRecommendationsRequest_filters = ExportAutoScalingGroupRecommendationsRequest.AddMember("filters", _Filters)
-
-	ExportAutoScalingGroupRecommendationsRequest_fieldsToExport = ExportAutoScalingGroupRecommendationsRequest.AddMember("fieldsToExport", _ExportableAutoScalingGroupFields)
-
-	ExportAutoScalingGroupRecommendationsRequest_s3DestinationConfig = ExportAutoScalingGroupRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportAutoScalingGroupRecommendationsRequest_fileFormat = ExportAutoScalingGroupRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportAutoScalingGroupRecommendationsRequest_includeMemberAccounts = ExportAutoScalingGroupRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportAutoScalingGroupRecommendationsRequest_recommendationPreferences = ExportAutoScalingGroupRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	ExportAutoScalingGroupRecommendationsResponse_jobId = ExportAutoScalingGroupRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportAutoScalingGroupRecommendationsResponse_s3Destination = ExportAutoScalingGroupRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportEBSVolumeRecommendationsRequest_accountIds = ExportEBSVolumeRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportEBSVolumeRecommendationsRequest_filters = ExportEBSVolumeRecommendationsRequest.AddMember("filters", _EBSFilters)
-
-	ExportEBSVolumeRecommendationsRequest_fieldsToExport = ExportEBSVolumeRecommendationsRequest.AddMember("fieldsToExport", _ExportableVolumeFields)
-
-	ExportEBSVolumeRecommendationsRequest_s3DestinationConfig = ExportEBSVolumeRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportEBSVolumeRecommendationsRequest_fileFormat = ExportEBSVolumeRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportEBSVolumeRecommendationsRequest_includeMemberAccounts = ExportEBSVolumeRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportEBSVolumeRecommendationsResponse_jobId = ExportEBSVolumeRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportEBSVolumeRecommendationsResponse_s3Destination = ExportEBSVolumeRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportEC2InstanceRecommendationsRequest_accountIds = ExportEC2InstanceRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportEC2InstanceRecommendationsRequest_filters = ExportEC2InstanceRecommendationsRequest.AddMember("filters", _Filters)
-
-	ExportEC2InstanceRecommendationsRequest_fieldsToExport = ExportEC2InstanceRecommendationsRequest.AddMember("fieldsToExport", _ExportableInstanceFields)
-
-	ExportEC2InstanceRecommendationsRequest_s3DestinationConfig = ExportEC2InstanceRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportEC2InstanceRecommendationsRequest_fileFormat = ExportEC2InstanceRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportEC2InstanceRecommendationsRequest_includeMemberAccounts = ExportEC2InstanceRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportEC2InstanceRecommendationsRequest_recommendationPreferences = ExportEC2InstanceRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	ExportEC2InstanceRecommendationsResponse_jobId = ExportEC2InstanceRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportEC2InstanceRecommendationsResponse_s3Destination = ExportEC2InstanceRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportECSServiceRecommendationsRequest_accountIds = ExportECSServiceRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportECSServiceRecommendationsRequest_filters = ExportECSServiceRecommendationsRequest.AddMember("filters", _ECSServiceRecommendationFilters)
-
-	ExportECSServiceRecommendationsRequest_fieldsToExport = ExportECSServiceRecommendationsRequest.AddMember("fieldsToExport", _ExportableECSServiceFields)
-
-	ExportECSServiceRecommendationsRequest_s3DestinationConfig = ExportECSServiceRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportECSServiceRecommendationsRequest_fileFormat = ExportECSServiceRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportECSServiceRecommendationsRequest_includeMemberAccounts = ExportECSServiceRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportECSServiceRecommendationsResponse_jobId = ExportECSServiceRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportECSServiceRecommendationsResponse_s3Destination = ExportECSServiceRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportIdleRecommendationsRequest_accountIds = ExportIdleRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportIdleRecommendationsRequest_filters = ExportIdleRecommendationsRequest.AddMember("filters", _IdleRecommendationFilters)
-
-	ExportIdleRecommendationsRequest_fieldsToExport = ExportIdleRecommendationsRequest.AddMember("fieldsToExport", _ExportableIdleFields)
-
-	ExportIdleRecommendationsRequest_s3DestinationConfig = ExportIdleRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportIdleRecommendationsRequest_fileFormat = ExportIdleRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportIdleRecommendationsRequest_includeMemberAccounts = ExportIdleRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportIdleRecommendationsResponse_jobId = ExportIdleRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportIdleRecommendationsResponse_s3Destination = ExportIdleRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportLambdaFunctionRecommendationsRequest_accountIds = ExportLambdaFunctionRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportLambdaFunctionRecommendationsRequest_filters = ExportLambdaFunctionRecommendationsRequest.AddMember("filters", _LambdaFunctionRecommendationFilters)
-
-	ExportLambdaFunctionRecommendationsRequest_fieldsToExport = ExportLambdaFunctionRecommendationsRequest.AddMember("fieldsToExport", _ExportableLambdaFunctionFields)
-
-	ExportLambdaFunctionRecommendationsRequest_s3DestinationConfig = ExportLambdaFunctionRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportLambdaFunctionRecommendationsRequest_fileFormat = ExportLambdaFunctionRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportLambdaFunctionRecommendationsRequest_includeMemberAccounts = ExportLambdaFunctionRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportLambdaFunctionRecommendationsResponse_jobId = ExportLambdaFunctionRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportLambdaFunctionRecommendationsResponse_s3Destination = ExportLambdaFunctionRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportLicenseRecommendationsRequest_accountIds = ExportLicenseRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportLicenseRecommendationsRequest_filters = ExportLicenseRecommendationsRequest.AddMember("filters", _LicenseRecommendationFilters)
-
-	ExportLicenseRecommendationsRequest_fieldsToExport = ExportLicenseRecommendationsRequest.AddMember("fieldsToExport", _ExportableLicenseFields)
-
-	ExportLicenseRecommendationsRequest_s3DestinationConfig = ExportLicenseRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportLicenseRecommendationsRequest_fileFormat = ExportLicenseRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportLicenseRecommendationsRequest_includeMemberAccounts = ExportLicenseRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportLicenseRecommendationsResponse_jobId = ExportLicenseRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportLicenseRecommendationsResponse_s3Destination = ExportLicenseRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	ExportRDSDatabaseRecommendationsRequest_accountIds = ExportRDSDatabaseRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	ExportRDSDatabaseRecommendationsRequest_filters = ExportRDSDatabaseRecommendationsRequest.AddMember("filters", _RDSDBRecommendationFilters)
-
-	ExportRDSDatabaseRecommendationsRequest_fieldsToExport = ExportRDSDatabaseRecommendationsRequest.AddMember("fieldsToExport", _ExportableRDSDBFields)
-
-	ExportRDSDatabaseRecommendationsRequest_s3DestinationConfig = ExportRDSDatabaseRecommendationsRequest.AddMember("s3DestinationConfig", S3DestinationConfig)
-
-	ExportRDSDatabaseRecommendationsRequest_fileFormat = ExportRDSDatabaseRecommendationsRequest.AddMember("fileFormat", FileFormat)
-
-	ExportRDSDatabaseRecommendationsRequest_includeMemberAccounts = ExportRDSDatabaseRecommendationsRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	ExportRDSDatabaseRecommendationsRequest_recommendationPreferences = ExportRDSDatabaseRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	ExportRDSDatabaseRecommendationsResponse_jobId = ExportRDSDatabaseRecommendationsResponse.AddMember("jobId", _JobId)
-
-	ExportRDSDatabaseRecommendationsResponse_s3Destination = ExportRDSDatabaseRecommendationsResponse.AddMember("s3Destination", S3Destination)
-
-	GetAutoScalingGroupRecommendationsRequest_accountIds = GetAutoScalingGroupRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetAutoScalingGroupRecommendationsRequest_autoScalingGroupArns = GetAutoScalingGroupRecommendationsRequest.AddMember("autoScalingGroupArns", _AutoScalingGroupArns)
-
-	GetAutoScalingGroupRecommendationsRequest_nextToken = GetAutoScalingGroupRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetAutoScalingGroupRecommendationsRequest_maxResults = GetAutoScalingGroupRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetAutoScalingGroupRecommendationsRequest_filters = GetAutoScalingGroupRecommendationsRequest.AddMember("filters", _Filters)
-
-	GetAutoScalingGroupRecommendationsRequest_recommendationPreferences = GetAutoScalingGroupRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	GetAutoScalingGroupRecommendationsResponse_nextToken = GetAutoScalingGroupRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetAutoScalingGroupRecommendationsResponse_autoScalingGroupRecommendations = GetAutoScalingGroupRecommendationsResponse.AddMember("autoScalingGroupRecommendations", _AutoScalingGroupRecommendations)
-
-	GetAutoScalingGroupRecommendationsResponse_errors = GetAutoScalingGroupRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetEBSVolumeRecommendationsRequest_volumeArns = GetEBSVolumeRecommendationsRequest.AddMember("volumeArns", _VolumeArns)
-
-	GetEBSVolumeRecommendationsRequest_nextToken = GetEBSVolumeRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetEBSVolumeRecommendationsRequest_maxResults = GetEBSVolumeRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetEBSVolumeRecommendationsRequest_filters = GetEBSVolumeRecommendationsRequest.AddMember("filters", _EBSFilters)
-
-	GetEBSVolumeRecommendationsRequest_accountIds = GetEBSVolumeRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetEBSVolumeRecommendationsResponse_nextToken = GetEBSVolumeRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetEBSVolumeRecommendationsResponse_volumeRecommendations = GetEBSVolumeRecommendationsResponse.AddMember("volumeRecommendations", _VolumeRecommendations)
-
-	GetEBSVolumeRecommendationsResponse_errors = GetEBSVolumeRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetEC2InstanceRecommendationsRequest_instanceArns = GetEC2InstanceRecommendationsRequest.AddMember("instanceArns", _InstanceArns)
-
-	GetEC2InstanceRecommendationsRequest_nextToken = GetEC2InstanceRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetEC2InstanceRecommendationsRequest_maxResults = GetEC2InstanceRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetEC2InstanceRecommendationsRequest_filters = GetEC2InstanceRecommendationsRequest.AddMember("filters", _Filters)
-
-	GetEC2InstanceRecommendationsRequest_accountIds = GetEC2InstanceRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetEC2InstanceRecommendationsRequest_recommendationPreferences = GetEC2InstanceRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	GetEC2InstanceRecommendationsResponse_nextToken = GetEC2InstanceRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetEC2InstanceRecommendationsResponse_instanceRecommendations = GetEC2InstanceRecommendationsResponse.AddMember("instanceRecommendations", _InstanceRecommendations)
-
-	GetEC2InstanceRecommendationsResponse_errors = GetEC2InstanceRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetEC2RecommendationProjectedMetricsRequest_instanceArn = GetEC2RecommendationProjectedMetricsRequest.AddMember("instanceArn", _InstanceArn)
-
-	GetEC2RecommendationProjectedMetricsRequest_stat = GetEC2RecommendationProjectedMetricsRequest.AddMember("stat", MetricStatistic)
-
-	GetEC2RecommendationProjectedMetricsRequest_period = GetEC2RecommendationProjectedMetricsRequest.AddMember("period", _Period)
-
-	GetEC2RecommendationProjectedMetricsRequest_startTime = GetEC2RecommendationProjectedMetricsRequest.AddMember("startTime", _Timestamp)
-
-	GetEC2RecommendationProjectedMetricsRequest_endTime = GetEC2RecommendationProjectedMetricsRequest.AddMember("endTime", _Timestamp)
-
-	GetEC2RecommendationProjectedMetricsRequest_recommendationPreferences = GetEC2RecommendationProjectedMetricsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	GetEC2RecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = GetEC2RecommendationProjectedMetricsResponse.AddMember("recommendedOptionProjectedMetrics", _RecommendedOptionProjectedMetrics)
-
-	GetECSServiceRecommendationProjectedMetricsRequest_serviceArn = GetECSServiceRecommendationProjectedMetricsRequest.AddMember("serviceArn", _ServiceArn)
-
-	GetECSServiceRecommendationProjectedMetricsRequest_stat = GetECSServiceRecommendationProjectedMetricsRequest.AddMember("stat", MetricStatistic)
-
-	GetECSServiceRecommendationProjectedMetricsRequest_period = GetECSServiceRecommendationProjectedMetricsRequest.AddMember("period", _Period)
-
-	GetECSServiceRecommendationProjectedMetricsRequest_startTime = GetECSServiceRecommendationProjectedMetricsRequest.AddMember("startTime", _Timestamp)
-
-	GetECSServiceRecommendationProjectedMetricsRequest_endTime = GetECSServiceRecommendationProjectedMetricsRequest.AddMember("endTime", _Timestamp)
-
-	GetECSServiceRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = GetECSServiceRecommendationProjectedMetricsResponse.AddMember("recommendedOptionProjectedMetrics", _ECSServiceRecommendedOptionProjectedMetrics)
-
-	GetECSServiceRecommendationsRequest_serviceArns = GetECSServiceRecommendationsRequest.AddMember("serviceArns", _ServiceArns)
-
-	GetECSServiceRecommendationsRequest_nextToken = GetECSServiceRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetECSServiceRecommendationsRequest_maxResults = GetECSServiceRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetECSServiceRecommendationsRequest_filters = GetECSServiceRecommendationsRequest.AddMember("filters", _ECSServiceRecommendationFilters)
-
-	GetECSServiceRecommendationsRequest_accountIds = GetECSServiceRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetECSServiceRecommendationsResponse_nextToken = GetECSServiceRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetECSServiceRecommendationsResponse_ecsServiceRecommendations = GetECSServiceRecommendationsResponse.AddMember("ecsServiceRecommendations", _ECSServiceRecommendations)
-
-	GetECSServiceRecommendationsResponse_errors = GetECSServiceRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetEffectiveRecommendationPreferencesRequest_resourceArn = GetEffectiveRecommendationPreferencesRequest.AddMember("resourceArn", _ResourceArn)
-
-	GetEffectiveRecommendationPreferencesResponse_enhancedInfrastructureMetrics = GetEffectiveRecommendationPreferencesResponse.AddMember("enhancedInfrastructureMetrics", EnhancedInfrastructureMetrics)
-
-	GetEffectiveRecommendationPreferencesResponse_externalMetricsPreference = GetEffectiveRecommendationPreferencesResponse.AddMember("externalMetricsPreference", ExternalMetricsPreference)
-
-	GetEffectiveRecommendationPreferencesResponse_lookBackPeriod = GetEffectiveRecommendationPreferencesResponse.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	GetEffectiveRecommendationPreferencesResponse_utilizationPreferences = GetEffectiveRecommendationPreferencesResponse.AddMember("utilizationPreferences", _UtilizationPreferences)
-
-	GetEffectiveRecommendationPreferencesResponse_preferredResources = GetEffectiveRecommendationPreferencesResponse.AddMember("preferredResources", _EffectivePreferredResources)
-
-	GetEnrollmentStatusesForOrganizationRequest_filters = GetEnrollmentStatusesForOrganizationRequest.AddMember("filters", _EnrollmentFilters)
-
-	GetEnrollmentStatusesForOrganizationRequest_nextToken = GetEnrollmentStatusesForOrganizationRequest.AddMember("nextToken", _NextToken)
-
-	GetEnrollmentStatusesForOrganizationRequest_maxResults = GetEnrollmentStatusesForOrganizationRequest.AddMember("maxResults", _MaxResults)
-
-	GetEnrollmentStatusesForOrganizationResponse_accountEnrollmentStatuses = GetEnrollmentStatusesForOrganizationResponse.AddMember("accountEnrollmentStatuses", _AccountEnrollmentStatuses)
-
-	GetEnrollmentStatusesForOrganizationResponse_nextToken = GetEnrollmentStatusesForOrganizationResponse.AddMember("nextToken", _NextToken)
-
-	GetEnrollmentStatusResponse_status = GetEnrollmentStatusResponse.AddMember("status", Status)
-
-	GetEnrollmentStatusResponse_statusReason = GetEnrollmentStatusResponse.AddMember("statusReason", _StatusReason)
-
-	GetEnrollmentStatusResponse_memberAccountsEnrolled = GetEnrollmentStatusResponse.AddMember("memberAccountsEnrolled", _MemberAccountsEnrolled)
-
-	GetEnrollmentStatusResponse_lastUpdatedTimestamp = GetEnrollmentStatusResponse.AddMember("lastUpdatedTimestamp", _LastUpdatedTimestamp)
-
-	GetEnrollmentStatusResponse_numberOfMemberAccountsOptedIn = GetEnrollmentStatusResponse.AddMember("numberOfMemberAccountsOptedIn", _NumberOfMemberAccountsOptedIn)
-
-	GetIdleRecommendationsRequest_resourceArns = GetIdleRecommendationsRequest.AddMember("resourceArns", _ResourceArns)
-
-	GetIdleRecommendationsRequest_nextToken = GetIdleRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetIdleRecommendationsRequest_maxResults = GetIdleRecommendationsRequest.AddMember("maxResults", _IdleMaxResults)
-
-	GetIdleRecommendationsRequest_filters = GetIdleRecommendationsRequest.AddMember("filters", _IdleRecommendationFilters)
-
-	GetIdleRecommendationsRequest_accountIds = GetIdleRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetIdleRecommendationsRequest_orderBy = GetIdleRecommendationsRequest.AddMember("orderBy", OrderBy)
-
-	GetIdleRecommendationsResponse_nextToken = GetIdleRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetIdleRecommendationsResponse_idleRecommendations = GetIdleRecommendationsResponse.AddMember("idleRecommendations", _IdleRecommendations)
-
-	GetIdleRecommendationsResponse_errors = GetIdleRecommendationsResponse.AddMember("errors", _IdleRecommendationErrors)
-
-	GetLambdaFunctionRecommendationsRequest_functionArns = GetLambdaFunctionRecommendationsRequest.AddMember("functionArns", _FunctionArns)
-
-	GetLambdaFunctionRecommendationsRequest_accountIds = GetLambdaFunctionRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetLambdaFunctionRecommendationsRequest_filters = GetLambdaFunctionRecommendationsRequest.AddMember("filters", _LambdaFunctionRecommendationFilters)
-
-	GetLambdaFunctionRecommendationsRequest_nextToken = GetLambdaFunctionRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetLambdaFunctionRecommendationsRequest_maxResults = GetLambdaFunctionRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetLambdaFunctionRecommendationsResponse_nextToken = GetLambdaFunctionRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetLambdaFunctionRecommendationsResponse_lambdaFunctionRecommendations = GetLambdaFunctionRecommendationsResponse.AddMember("lambdaFunctionRecommendations", _LambdaFunctionRecommendations)
-
-	GetLicenseRecommendationsRequest_resourceArns = GetLicenseRecommendationsRequest.AddMember("resourceArns", _ResourceArns)
-
-	GetLicenseRecommendationsRequest_nextToken = GetLicenseRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetLicenseRecommendationsRequest_maxResults = GetLicenseRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetLicenseRecommendationsRequest_filters = GetLicenseRecommendationsRequest.AddMember("filters", _LicenseRecommendationFilters)
-
-	GetLicenseRecommendationsRequest_accountIds = GetLicenseRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetLicenseRecommendationsResponse_nextToken = GetLicenseRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetLicenseRecommendationsResponse_licenseRecommendations = GetLicenseRecommendationsResponse.AddMember("licenseRecommendations", _LicenseRecommendations)
-
-	GetLicenseRecommendationsResponse_errors = GetLicenseRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_resourceArn = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("resourceArn", _ResourceArn)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_stat = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("stat", MetricStatistic)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_period = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("period", _Period)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_startTime = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("startTime", _Timestamp)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_endTime = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("endTime", _Timestamp)
-
-	GetRDSDatabaseRecommendationProjectedMetricsRequest_recommendationPreferences = GetRDSDatabaseRecommendationProjectedMetricsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	GetRDSDatabaseRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = GetRDSDatabaseRecommendationProjectedMetricsResponse.AddMember("recommendedOptionProjectedMetrics", _RDSDatabaseRecommendedOptionProjectedMetrics)
-
-	GetRDSDatabaseRecommendationsRequest_resourceArns = GetRDSDatabaseRecommendationsRequest.AddMember("resourceArns", _ResourceArns)
-
-	GetRDSDatabaseRecommendationsRequest_nextToken = GetRDSDatabaseRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	GetRDSDatabaseRecommendationsRequest_maxResults = GetRDSDatabaseRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetRDSDatabaseRecommendationsRequest_filters = GetRDSDatabaseRecommendationsRequest.AddMember("filters", _RDSDBRecommendationFilters)
-
-	GetRDSDatabaseRecommendationsRequest_accountIds = GetRDSDatabaseRecommendationsRequest.AddMember("accountIds", _AccountIds)
-
-	GetRDSDatabaseRecommendationsRequest_recommendationPreferences = GetRDSDatabaseRecommendationsRequest.AddMember("recommendationPreferences", RecommendationPreferences)
-
-	GetRDSDatabaseRecommendationsResponse_nextToken = GetRDSDatabaseRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	GetRDSDatabaseRecommendationsResponse_rdsDBRecommendations = GetRDSDatabaseRecommendationsResponse.AddMember("rdsDBRecommendations", _RDSDBRecommendations)
-
-	GetRDSDatabaseRecommendationsResponse_errors = GetRDSDatabaseRecommendationsResponse.AddMember("errors", _GetRecommendationErrors)
-
-	GetRecommendationPreferencesRequest_resourceType = GetRecommendationPreferencesRequest.AddMember("resourceType", ResourceType)
-
-	GetRecommendationPreferencesRequest_scope = GetRecommendationPreferencesRequest.AddMember("scope", Scope)
-
-	GetRecommendationPreferencesRequest_nextToken = GetRecommendationPreferencesRequest.AddMember("nextToken", _NextToken)
-
-	GetRecommendationPreferencesRequest_maxResults = GetRecommendationPreferencesRequest.AddMember("maxResults", _MaxResults)
-
-	GetRecommendationPreferencesResponse_nextToken = GetRecommendationPreferencesResponse.AddMember("nextToken", _NextToken)
-
-	GetRecommendationPreferencesResponse_recommendationPreferencesDetails = GetRecommendationPreferencesResponse.AddMember("recommendationPreferencesDetails", _RecommendationPreferencesDetails)
-
-	GetRecommendationSummariesRequest_accountIds = GetRecommendationSummariesRequest.AddMember("accountIds", _AccountIds)
-
-	GetRecommendationSummariesRequest_nextToken = GetRecommendationSummariesRequest.AddMember("nextToken", _NextToken)
-
-	GetRecommendationSummariesRequest_maxResults = GetRecommendationSummariesRequest.AddMember("maxResults", _MaxResults)
-
-	GetRecommendationSummariesResponse_nextToken = GetRecommendationSummariesResponse.AddMember("nextToken", _NextToken)
-
-	GetRecommendationSummariesResponse_recommendationSummaries = GetRecommendationSummariesResponse.AddMember("recommendationSummaries", _RecommendationSummaries)
-
-	PutRecommendationPreferencesRequest_resourceType = PutRecommendationPreferencesRequest.AddMember("resourceType", ResourceType)
-
-	PutRecommendationPreferencesRequest_scope = PutRecommendationPreferencesRequest.AddMember("scope", Scope)
-
-	PutRecommendationPreferencesRequest_enhancedInfrastructureMetrics = PutRecommendationPreferencesRequest.AddMember("enhancedInfrastructureMetrics", EnhancedInfrastructureMetrics)
-
-	PutRecommendationPreferencesRequest_inferredWorkloadTypes = PutRecommendationPreferencesRequest.AddMember("inferredWorkloadTypes", InferredWorkloadTypesPreference)
-
-	PutRecommendationPreferencesRequest_externalMetricsPreference = PutRecommendationPreferencesRequest.AddMember("externalMetricsPreference", ExternalMetricsPreference)
-
-	PutRecommendationPreferencesRequest_lookBackPeriod = PutRecommendationPreferencesRequest.AddMember("lookBackPeriod", LookBackPeriodPreference)
-
-	PutRecommendationPreferencesRequest_utilizationPreferences = PutRecommendationPreferencesRequest.AddMember("utilizationPreferences", _UtilizationPreferences)
-
-	PutRecommendationPreferencesRequest_preferredResources = PutRecommendationPreferencesRequest.AddMember("preferredResources", _PreferredResources)
-
-	PutRecommendationPreferencesRequest_savingsEstimationMode = PutRecommendationPreferencesRequest.AddMember("savingsEstimationMode", SavingsEstimationMode)
-
-	UpdateEnrollmentStatusRequest_status = UpdateEnrollmentStatusRequest.AddMember("status", Status)
-
-	UpdateEnrollmentStatusRequest_includeMemberAccounts = UpdateEnrollmentStatusRequest.AddMember("includeMemberAccounts", _IncludeMemberAccounts)
-
-	UpdateEnrollmentStatusResponse_status = UpdateEnrollmentStatusResponse.AddMember("status", Status)
-
-	UpdateEnrollmentStatusResponse_statusReason = UpdateEnrollmentStatusResponse.AddMember("statusReason", _StatusReason)
-
+const ns = "com.amazonaws.computeoptimizer"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eUDOk,
+	eKlua,
+	eLKuA,
+	eUKU5,
+	eWpST,
+	e1j4v,
+	eptw4,
+	etqbw,
+	eL8dJ,
+	e7S7r,
+	eAJfE,
+	e3Crg,
+	ezDOY,
+	eYL6Z,
+	eG6Nb,
+	eDMpf,
+	efnAo,
+	eNVjk,
+	eP67d,
+	enBcB,
+	e5kgN,
+	e29hI,
+	ehgIv,
+	enwmQ,
+	edVW6,
+	e1TCC,
+	eC5b8,
+	ed9sC,
+	euy42,
+	erhKV, eeVOu,
+	elygr, eVujY, eamaJ, ejo1e, eCuIm,
+	e7jIh, et2MW,
+	eB6R6,
+	emXjj, eZbOX,
+	ewMQk,
+	eAzR5, eIwgP, ekqO7,
+	ex8gt, eKbhd, eIfgj,
+	e6wqy, emUmN, eb1Jo,
+	e9cYs,
+	eji7f, eet6s,
+	eHIB4, ehBIy, ewT2K, efQ26, e1hv3, efCpf, enHQu, euGsm, eyxKN,
+	eDNsN, eNQXT, eXyRJ,
+	eMbtW,
+	eE1ql, ex1nf, epNaH, esrfW, eCZOI, eREOz, ehKuc, eWe1H, e1DnK, epAxT, eWTze, eBEVr, ezprr, eI4RR,
+	eKxON, ePI86, evcYg, eejel, eRvkT, eANC3, ejx2l, eoS82, eIroR,
+	edd15, ez88w,
+	egeut, ewiZw,
+	eu9rR, edtGW, eIJuW,
+	e77U8,
+	eGBdg, eyQ4z, eaUYA, eYRh2,
+	eKlBk, ed9XJ,
+	eeTTt,
+	eSNsT, ecMlc, e8Xjs, e3F0M,
+	efsHL, eH7I2,
+	eVuRg,
+	evceA, eLb7z, evvWU,
+	e3mFU, esyHw,
+	eTBP5,
+	eEoZQ, e8CeM, emkzN,
+	ePUxo,
+	etRGS,
+	ekqoB, eM1Kq, eV2mf, efV3b, et2Jr,
+	ekn0d, eESo3, eEO0g, ekGCE, efKtD,
+	ePd3o, esEr9, eYdiT, eTWwh, ea887,
+	eXF2L, eCGKe, eHZlY,
+	e6cB7, eienO, eQgz2,
+	eO56o, eq1VZ, eghcW, egIMe,
+	eU6Kk,
+	eysJq,
+	eXrV4, euFRv, esXli, ebtzX, eT7PZ, elgeu,
+	esXEj,
+	ejhgK,
+	egdHY,
+	eZVyd,
+	eDAGq, etqle, eMFi0,
+	eV0mI, ezLwG, eAdrY,
+	eKflF, eHP2A, eeISp,
+	ejJCX, emC71, eGdCE,
+	e4UVY, eOUI6,
+	e7Djh, eghX3,
+	ezcm7, eQYDN, eZ9fS,
+	eql5z, ee7Rg, esHIa, ewmrB, eOUWV, eRiBM, eddYI, evYZ3,
+	etqwZ, eBZuu,
+	eI1wy, etvAi, evpp0, epYlN,
+	ebmBC, eba9m, ePWrX,
+	eoPsr, eeWLB, ejPMZ, eBCMq,
+	etZ6g, eg9zA,
+	e7XBb, e9eC5, eao7V,
+	eedkP, etXNo, e1mPW,
+	erZZJ, ezoBD,
+	eWhZ7, eArdu, eVY9v, eu3Fu,
+	eSgcK, el3z0, eykiX,
+	eWPsU, ebZT6, evLy8,
+	eLhzX, ejlE5, ekPWa,
+	e7Bfk, eDrj7, eqZcE,
+	eFYoM, e2Uzl, ex0sY, eOdfg, et3DJ,
+	ejBsN, eQaG7,
+	elWz7, e5yeY, e94zS, e7TA4, enGdV,
+	eAWWM, e3DWH,
+	e0Yit, ecteU, euSYo, emGzs, ebnME, eymk2, e401J, e1r39, efDKN, e1oRU, eiggP, euMVm, eQMgw, egNZk,
+	elk56, ezNjY, ehySC,
+	eG22P, ekSUn, ebweb,
+	efbYi, euSpg,
+	edqTw, edoQ6, encd2, eSyVL,
+	ebPuN, eivrT, eM8wA, eOmpT, ewiTH,
+	elgmY, eV1yf,
+	exdg2, evnSR, ezjAL, eXTBE, eXenh, eQ8On, eyJUQ,
+	eOIyn, ema7d,
+	ebeY1, ezofM,
+	eDGLF, e9hOr, exuwO, e0Tcc,
+	ep9Q1, eaBZf,
+	e6jE5, eZycA, eTbmZ, eoixC,
+	eXRTF, eeUF1,
+	eIF7T, efX7E, eJUxl, eDos2, eptS5,
+	eb7zA, e0csm,
+	e67Zv, e6O9A, eOdgN, ewZsW, eAqi8, eH6y3, ewTt4, eWUtE, ePNXb,
+	emjOL,
+	e5lJn,
+	eeXAT, ea4qp, eAarm,
+	e9aJB, ef6qD, etX5x,
+	eWpKM, eeMsv,
+	eFy7U, e0P6d,
+	euPT3,
+	eKyBQ, e3J2C, eQE7O,
+	eEJXo, eCwpm, ev5aU, erM3V, ezIEl, eHgAt, eVCXz, enSea, ehYIj, eEEEc, e3QDD, e9veA, euGtW, eR4am, eBGJO, eETAA, e6Pg1, e8XIn, efgg0, erNIc, eSrnb, ecnWL, e3dUD, eqfDU, ebHMQ, eEFSM, eOPTa, epWWg, eG2Z6, eZsCx, eUrK5, ekPnQ, ergtO, exbkz, eLWVl, e80uR, etwz3, euqn2, eSPnj, eqWgd, ejn9K, etC9T, eOKrX, e3HPL, epsvU, egiDv, e56zW, eFsg8, ej8Ns, e1yJp, eMtLP, eC9Gm, ea3bO, eda6P, eG6L2, eBl8w, eI905, elCrT, e0gQ9, eaDLR, eyJo3, eMYV5, eQl77, edG60, eh7md, efMNI, eC8ex, e7GDG, ep010, ePSw6, e2a2d, erWdJ, ekHVb, e3NGp,
+	egWVX, eTfNZ,
+	ewsum, eO6KJ, e3mZY, e7IdG, eWAKL, exiST, e8g1D, etAXM, e9bdz, e0Wvh, eHaMA, enjLU, eo4zS, e0Vg4, eWutf, eZkDj, emagt, eHJ9P, eyNsB, eChDG, esfJC, eRfMu, eqbU5, epTcI, eVizl, eG25J, eDoTF, eGM6k, e9dXA, eKguN,
+	efOc0, esk82,
+	eKY49, eXdb8, eO31D, eGfJL, eRbxS, ebadV, eOqVK, eKG15, e4wHI, eUg7C, eWZ2A, eCs9Y, eofPV, eUAdT, ekEKq, ee3iu, eGQOj, eEv8S, eHqdX, emXvo, eR6l6, eUrig, e1CEF, eC85D, eoVAV, etREA, eYyEx, euk3l, eY6XB, eI2nL, eiRWe, eOhrS, e56ps, eXkkG, eQ2Nn, eMPew, eKBCZ, eDKL5, eh8Yx, emoQR, eveuq,
+	em0xo, ejJbm,
+	eJFBw, eDkD9, eAkZm, eAPJI, esZ1Z, eahRk, eSmUp, er8hs, ebUSa, eks7E, eEud6, eLPI2, eo5ZT, eIy5p, eNxaC, eQZSv, eIhLC, ejXuG, e5zbv, e0K9s, eoY3Y, elAk1, eKoKl, eWVSY, e7shq, e1K78, eGmwc, eHiWu, eKLyr, eiwuM, eDqqa, eCVBd, ePhRW, euajY, eDd9A, e10LU, evZP2, ebkk0, eHhIJ, eohk4, eIldW, enfwz, eqTz5, epLRK, e8jaD, e5THD, e4THl, egvwS, eurhu, e1k9V, ezezl, edASl, eTiKR, eCLWn, eDWou, eEQ0n, eqJuS, eLVcU, eUMBX, exSKn, e5E2S, erlPN, eTGPM, ekpjO, e7q8M, eN85A, eYVNh, e3bqf, eQXHA, eNq1t, eJsSJ, euC8d,
+	eNEQf, ejqjs,
+	eHGUH, eMzzm, e993e, e9SGg, ebZo5, eM94z, eHTWW, etbYO, ekORX, eGaGN, eKlPY, eXT8a, elUyq, eNbCt, eTB9e, e3ev4, e8vuf, eqkRA, eOITD, eF7UK, eewLJ, eYnJS, eGD92, evuRw, eiEH0, et6tT, ePeYe, ej0C6, eZL6L, evkcH, ergej, egRUL,
+	eFOVf, erm9K,
+	ezfNn, eQro5, ejRnr, efR3Z, epZp7, eG5wh, ehrSO, ehdeR, eTiXL, eHBZd, e0p1J, ezvks, eLEil, eAju3, eAHdq, egMSS, eQuA7, edm7D, esE9q, eVC9b, etDS7, eYVmR,
+	ec1w2, eMw5Y,
+	eaMXH, epTNo, eggB8, e5FXc, epmL9, eAa69, e81zk, eIzwz, eMZsz, epaDc, eeHQX, eGLsc, eu2Gg, euppb, ebXmy, eNe9H, el3xD, em6y4, eAIzw, e85RD, eQjob, eqny6, en2t4, ehV6D, eW68N, eehjY, eWkah, ekffW, euga1, eISZD, e4U1k, ed0Xg, ejHfG, ezeqw, e50fO, eVa9D, eeRWr, eBc9P, eYtgA, eZmfX, eiTxd, ek7GV, eH5ii, eiTqt, eWn7f, egSFP, eKEWJ, es9os, eIhbV, ecM79, eqoxw, e6Ntj, e6PDZ, eb4TP, eVD6k, eEjGX, eJRhf, e5qYh, e5MTq, eM7uf, ex0tE, e3qil, eT41S, eBv8z, eiRjv, ec5uJ, ejKZM, eMdDu, eYHMK, eEorG, evi6Q, e0iKV, eCq7T, eY46y, eCn4k, eq9v6, eIHbO, eegKb, e8rCm, eYnpM, e1KMB, et9HK, eGNXC,
+	e6wyA, eDMPt,
+	eVJzU, eiwOd, eAerk, eQ0iv, e5aDS, eGI5b, eaBL3, eNhfa, e1McS, eWbD3, eB4lQ, eGTOu, ec0Lp, egjbJ, eXwuP, eXnOI, eUHGW, eMN6p, eEDqV, ezsYp, e8uRc, eLp8D, eR9dI, eAUIu, e7FIF, eXwhZ, eRghM, emOs8, eI5Gb, eBbbh, efpzd, eEljj, eFmgR, eZyE7, eA9oz, e5aFE, e64Za, e8xIR, el8c1, eFhyl,
+	eRs4L, esTxK,
+	eoSUo, e4X4u,
+	ec7Ws, eKYI2,
+	elkHW, e1Fdv, eiGc1, e0Ubm, eVrHF,
+	eFsyG, e8AOY, eeiUj,
+	eMM9i, eI8oz, emR9H, epL42, ejyHJ, eCUYd, erH0w, e267q, ehfYN, ewWrS, erPjo,
+	ebFkf,
+	e9PO8,
+	eLZtt, etfND,
+	eq2Rq, e8uYa, eZYjm,
+	emTzE, eAZQX, eWUr6, ewGrc, eSGp3,
+	e0Bz0, eCgzy,
+	eRotc,
+	eCagl, egy5m,
+	effV4, e1ouU, e7yLz, egv6A, ezuEw,
+	eV4UB, ezgLB, eqSpp,
+	eU4ni,
+	enZC8, esNa4,
+	exeMf,
+	eWyN3, ezPCO, ezF8c, eq9Z4,
+	ezK4w, ejJPq,
+	efINg, eAOM3, etwft,
+	efCPq,
+	eT765, eT65K,
+	e5ZEF,
+	eI1JX, erRRh,
+	eTlkx,
+	egsCd,
+	e6LQd, eMkVV, eLY1a,
+	eg8CK, emu7n, ecayp,
+	e2EH5,
+	esR71, eiI2o,
+	eugC2,
+	ewfbS, esXqQ,
+	e6Ydb, efUOv, eXMmM,
+	enHeo, eN2be, eecxs, eO1xD,
+	ewXry,
+	es22O,
+	eWKdW, e8GZp, e9DFH, enK8O, e51la, eF0a0, e0mMW, eV5eQ, ehKRs, e3a6W, eW000, eI6Kt, eq3n6, e1gA0, ear05, eJPU6, eBcpm, eBG2h, eRT9w, eOTGc, e8rtV, ehweM, eI5EF, eYPJF, eI3i7, egjfi, emmIW, e1Kd1, e1gWd, eO3xb,
+	exGtU, ecXEi, e3t4j, eupAV, eIQxd, epAsV, e90TX, ecoH5, ebAHM, eumjG, eRsif, eHAdY, ewXzP,
+	eXtPK, eC9Xl, eMt14, eeW6S, emyQB,
+	eInmq, eho4W,
+	eR36u, ePF8q, e7Lli,
+	ewsej, e4JC8, eamAB,
+	eLeMS, ew7JU,
+	etFAz, eQz90, eSopE, ei7xq, eFSEB, eW7IJ, eHCY2, eUCPM, e99n8, eZEQH, eEiaa, e3gyd, etbLX,
+	ejL9f, e1MCZ,
+	eTute, eILMr, eroui,
+	enwuw, eGgG8, eqcMp,
+	eyLFr, epTHZ,
+	evPOG, e34gd, eAiRd,
+	e3Pm1, eE6g1, ewZLZ, eP4PW, egbn7,
+	eAU6n, erOxz,
+	e5oV6,
+	eEXzf, eDpo8, eEOXK,
+	eQa3a, e2tTE,
+	eYA4v, e1IBY, eDkz4, er52v, eF3zb, eF2yf, eDGFI, e4h6V, e0FyL, e0Xpb,
+	ewRYO, eAhfv,
+	elbSH, e26sq, esL6X,
+	ejuBD,
+	ecdU6, eFLKt,
+	eNYfs, eTWL5, ewB65,
+	enYXK, ex9Z9, e2PDh,
+	ei5dn,
+	eYj2b, ejjix, eQKmp, eunD5, eDIoD, eoK0M, eB26D, eG4Zq, err37, elJba, eQ2Ua, eiz96, enDIB, eTUlx, eUhMH, eR11N, eQwjx, ezorZ, eme71, eSrrs,
+	eEXrP, eSTcO, ekJaP, ebLPQ, ecGy0, eFjkM, ejakR, eYDJz, eyCm5, eBlYW, e4Br7, eq6ZW, eThHu, ervNU, exbug, e83No, eVKfm, eK38Z, emoS3, elvrI, eShl4,
+	eUZ3k, eGvrb,
+	eYdm6, eJlTD, en2wt, eU6tR, e7c1L, elCfe, e89cg, eleUM, eviky, ewxJ3,
+	eJjep, eKGw7,
+	ex3gn, eQTyZ,
+	eG8X9, eXasg, erpez, eUiVC,
+	eN66q, ecRBU, e28iN,
+	eU9t0, eMzBE, ez8gA, eVLCV, eDf5o, eEJ9T, eRagP,
+	enZp0,
+	ew1MU, eFXmQ,
+	eKsSt, ebwJ7,
+	e2991, eUm2l, edC7n,
+	eZanY, eVwn9, eXTdi,
+	e9HXo, eJl1C,
+	e00Ac,
+	eaj51, eewCG,
+	euDlJ, elXgu, ezV1b, eSNK5, eVHJ7,
+	e78hy, eVOn7,
+	es2Ja, e0dKh, eeLEG,
+	eVunC, eQ33J,
+	eHgiC, edzdY, ewpGD, eMWE8,
+	eGDi4, eIofk, eAOvP, ecjmt,
+	evswN, eIeAZ,
+	eMPUb, e165k, e9cD1, ehtZ6, edOyy, e5F7J,
+	eJeBf, eUZzR,
+	eQNaw, egjxS, eytXk,
+	e2mRf, e2Bbv, eMriD,
+	ecsqG, eklmk, eZQZm, ejtBd, ebj11, eX0H4, eiYJG, e6BEs, eU2oM, eWSKG, eYQPO, e4QnX, ez9Vc, eSSc0, eGId3,
+	eySSG, e87qh, ekOfI,
+	enoVI, eJoR6, esFe7,
+	ePrkK, eQNzf,
+	e86wI, exSaX, eQaQX, eXvOb,
+	eGtXW, eiBCZ, eL2fu, eW4GS, eEiT8,
+	e8XC5, e4ouP,
+	edMdI, etF9h,
+	eKGlN, exr4v, eUXoj, em9oq,
+	eXQUh, e3up1,
+	eoyVp, eKSYY,
+	e0ydv, eugZ2, e2biq, eWhgD,
+	e4lea, ekKWF, eNBCr,
+	erJSF,
+	eoSSY,
+	e3eep, eplEA, eEkZZ, e9PrD, e32dF, epILJ, eNxHc, eexjK, e7Ofl,
+	eRPlF, eSsZq, eH84K, eu0rH, e5r56,
+	eiC0q, ewzPU, eeyNT, eP9X2,
+	e80pI, eUf4X, eFR0c, eAoSk, eh0Gk,
+	eb8i8, e4UFe,
+	eWky3, eF90d, eNfry,
+	eNO0Y, eeFZ9,
+	ezy3b, eQVcW, eMO9k, enUkc, efyuS, euLih, ePnWW, esiJA, euND9, ej3b1,
+	eXAbt, eyeBW, etjNi,
+	e7d3D, eeeAF, eX26c, eL0fq,
+	esurW, eR7ng,
+	e4b5q, e6DxX, eYxpv, eaNPw, e8bO8, eZ0WV,
+	eSzhF, eIExM,
+	eySmt, ewl2f,
+	eF34c,
+	eeC8n, ejZ9s,
+	ey7ca,
+	eSl6A, ef7lE, eBn6B, eEGmV,
+	eOoo1,
+	eQAZJ,
+	eXYwW,
+	efJyu,
+	eWHtL,
+	e1Mck,
+	eF0Ze,
+	e7zDd, ed8Hr, ee6yx,
+	eJJJN,
+	eTL6s,
+	erBCY, eIQJh, e7KC2, eqKqf, eEA1G, eTNUZ, eBVZV, e0NLA, eLVQD, ej76C, eT852, eODeg, e9qhZ, e9lhF, eX3rB, eBW0j, e01dJ,
+	eNqvY,
+	euG9n, eXzXo, eBnos,
+	e01Ql, eaX32,
+	eVWbk, eocNd,
+	efyzI, ezQj3, eq7mt,
+	eIRbA,
+	eMC5D, eOUcW,
+	eeB2s, enWzX, eZYEa, eN8D5, eqctt,
+	ej2a4,
+	elxYF, eqJ4W,
+	egm6z,
+	edv8l, eqRdT,
+	eEW8R,
+	eixqF,
+	eOeWz,
+	ecRFN,
+	eMQDp,
+	eMmUL,
+	eiZTA,
+	eJEW6,
+	e9EhU,
+	eF4BU,
+	eL6V0,
+	eYc3K,
+	emVhp,
+	eVDLT, e7V64,
+	eOB4n, eWOWu, eQ9tK,
+	eCQHc, eDp9F, eKlqX,
+	edmI1,
+	eDUjC,
+	eMo6Z, eGQRm, eLO3Y, enDgu, ep96a, eiBPG, eueEK,
+	e2NAy, eSX5E,
+	eqGRM, eKTwB, eeStn, eCx31,
+	eeQVG, eM0xR,
+	eRp3B, e2gxa,
+	eMtUc,
+	ewLAH, esQSm,
+	eXG3E, eSiDO, eRNIa, ezfaM,
+	ezFxa, eYOwi,
+	enQzH, eI5Mf,
+	etvK0,
+	e3leo,
+	eE35t, e9rrY, eYSHX, ehWOO, eiygD,
+	eEKmL, eQheH, erUhf, eSTi8,
+	eS9kP, ehViC,
+	etrl4, eUiMy, eWmvj, eNfsB,
+	euLUA, eFCQL,
+	e38k2, eL47F, eqv3E, efvU3, etlHV, eFS1G, eOosS,
+	ecaza, epNzX,
+	eqYIA, eUN39, eLCX8, e1DiN, en2pA, e6wMd, ep3TJ, e4eOk, et6Gn, eHvV4, efTmP, eDtgP, ekN0J, eyO6l, eUROM, eUrKl, ehGM1, eoVaM, ekAgR, eelOR, ergER, eqtyX,
+	emdHi, et33E, erX81, eWZAv,
+	eoQLl, e7Kdf,
+	eEAyX, essLY, e7Nyo, esLLE, eRMFq, e3GBb, ep4R0, epUNh, eW0Bj, eEXTb, ekSbd, exD46, e2M7B, eSj5p, eQjxb, ezjPv, eKsJX, epylV, esHDD, eEKJS, ej6Bi, eKZKZ, epmwL,
+	eezZU, ezG3r, eLYJ2,
+	eAMXH, eU8Qq, ezQZo, eB1Qa, eS1wh, e5Uxg,
+	e90BW, epn3o,
+	edGEQ, eizZF,
+	eBC8x, eX16o, ehn7V, e48sO, eL2ET, eLJIt,
+	eToax, eA1ru,
+	ecLCy, eX0YQ, eBbE1, e70A7,
+	eKU92, esk7V,
+	ejViE, eMOvq, eNqNq, ekHaX, eNfP0,
+	e4SUN, eJ5Di, eSRQZ, eNQVE, eGGHm,
+	eQLRI, eHqrS, e1G4H,
+	eVxS8, eXV8i, eay4U, eoZJK,
+	e0Qj7, eu9kp, eiwWe, efNFP, ejy8p, eP4J6, ed2Wz, eU3LI, e8P2h, efQDP, eMVjW, eccqc, eQSot, eXati, e9Emk,
+	eN4LB, eA7SK,
+	eAFN1, eeeyw, eUQ3s,
+	eeREc, eHUde,
+	ezs9l, eTtI5, eUDe2, eUa9W,
+	e8JdR, eUL1d, eFSv0,
+	erc6f, eWdwC, eVfDj, eVedb, eSZPq,
+	eD8e3, eUrBh, eOC8a, eSppj, ejPGF, egb4i, eeo5w, e0mLE,
+	emsKm, ecZZD,
+	eo9SH, eQwGo, eXip7,
+	eTfcz, ehw2Y,
+	ecuS5, eH4fe, e16KR,
+	epG8Z, eKpxc, eloyw, ey5HN, ervqu, e6Fx3, eM35E, eVVsm,
+	eHUHY, evElj,
+	eAARl, eWjZm,
+	e9BIq, eFeEK, ecNHZ, eLcxz, egEVp, eLN5p, eF0Ol,
+	eTisG, e0NB0,
+	eX2Wt, exzy9,
+	eWWO7, eLVim, eFuM3, eRgFx, eQcEX, euLyh, e3g7Z, ebsaN, eFky2, edlRx,
+	esEVA, eGT9e,
+	ezXJR, ekYkN, exoZi,
+	ehwFV,
+	eVybl, eLCKs,
+	ejmAi, elPc7, eMyc8, ePYu3, eI7aE, edLdD, ebnzL, ekbVf, ebngY, eV1cm, eYrIa, eBDU5, e1jah, e9U3g, ewBpg, eONKg, eqB7p,
+	eRQix, eX8wi,
+	es4Cq, encWo, emERg, e7eY9, esT01, eWZhr, eftUo, eIdCR, eQ91t, e9Gp7,
+	eQ4t8,
+	eDM5U,
+	edEPP, enE1E, e90x6, eESvt,
+	exrqI, epDTL,
+	eL3Ec,
+	eCmua, ekE7L,
+	eeUog,
+	evunP, ezfzD,
+	e7i0o, eq1Jv, e76Z8, e17oL, e9IzK, ejatL, eggFy, elHU5, ejIbA, eN4lk, eHnzs,
+	e3WY3,
+	e2hGc, eHGF3, eTE9g, eIyj0,
+	eg8ht, eFjJx, eVqL4,
+	e2hvv, e5aAd, eDUtE,
+	eZszQ, eNK9i, ehmSP,
+	eMHgm,
+	eJYTT, e9JQO, eHJPR,
+	eMY0c, eoqtm, eVMLO, eZPtv,
+	eeF0O,
+	etfL7,
+	eBWya, ezUh3,
+	eJZll, eEorI, ePupd, e5yX0, ePsr3, ePdeS,
+	eywKk, elNco,
+	ec8Ol, ePmoZ, efaxt, eIajc, efTdt,
+	eFQg1,
+	ekpP5,
+	epDfN, erfwy,
+	ecUw1, eoXvq, efFxA, epO6c,
+	eO4HC,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eoKcR, egBAt,
+	eH8rv,
+	eREb6,
+	eOkKV, eJb8b,
+	enIVj,
+	etfZq, eFicw,
+	eNfVD,
+	eXgai, e4a8H, eegiw, eKR8f,
+	eFtpe, eLiDA,
+	erRD5, e2HL3, eNq2E,
+	ew8fb, eWoZj,
+	e6R8s,
+	eLQv3,
+	ekIzX,
+	eUa4K, eSBvx,
+	exccP,
+	eeEmc,
+	elAvD,
+	eUtIH,
+	eg4N2, eNMQ1, eZhm3, ebnsj, elBYd, eLRJV, eFR0D, eHqyf,
+	e2QHl, e6to5, e6HuJ, e91i1, esYDg, eyVkP, ehTgS, eFXmX, etYcD, eOiAv, ez2YL, eIi9B,
+	e8GAY, eCNs4, eXa0j, enZ6J, ebeeY, e3uH7,
+	eKsfm, eiUcZ,
+	ewGk6, eIHLn,
+	elIpj,
+	eQ9Fg,
+	eEWqK, eAdON, eqgyD, egif8,
+	eDcdk,
+	eSmwl, eq1dO, eAXrF, eTHGn, eZMLo,
+	euaQk, etig9, eBH51,
+	eIPPP, ec2yk, esN0X, eXrWV, eqHzv, e8ADQ, earJW, ev4Do,
+	eYAxV, ekG7g, eeimw,
+	eqruw, e3FQ7, eQnEW, eMNYh, eAOIC, ekge3, eBScM,
+	eaSpN, elpa9, e8LLQ,
+	eqKtg, ej9cd, ea3Jj, e96tm, efKdZ, eKJqE, e8v9d, eF80c,
+	eI0NW, e6Bg0, enVhi,
+	e5VPl, edIGU, epqZh, e2lnp, ekDSX, ebWLl, enjED,
+	e5OeX, esBrl, e1CST,
+	eG1NM, eVk37, e85cd, ej9RL, ersLo, edUzN, ewyT0,
+	eGmW6, eVHqu, efQYG,
+	em18e, e9Cub, eNlap, ew8TR, eD8Uc, eCTcj, eFhLH,
+	eneob, eTSsz, eAONq,
+	ePx6p, eTixF, ehUwV, eLrDT, ey4uW, ecj4A, e8xaQ,
+	evi9J, e4fDP, ePTBt,
+	epCPT, eH0n0, etF4J, eXXO8, ePcFk, eD1La, eJXpR, eHmVw,
+	eS0KC, exfOt, erBQE,
+	eIzkN, ehSVz, eDuaI, eGcp1, es53u, el8zF, eI0Tz,
+	eE8Ng, e0Cmc, evHFR, eNGwS,
+	ejVZQ, eZWwV, el8Ku, eqfZ4, egEfZ, eSxiQ,
+	el4Gw, e3uw2, edIXV, eZnQN,
+	eDCDW, efF9n, eAjS6, eiEmt, eNPnk, e6i2f, ehRmu,
+	eanSk, enhgC, e9rhV, eIyZj,
+	eIEur, enEz8, eCS5f, ezDPN, eQRlA, eRnRA, eqsb3,
+	eDka7, edD9L,
+	e4EYb, eBli7, eW8bU, eJDYY, eOWJL, eWnCL,
+	eEu2o, ea7YE,
+	erWW4, emorm, eDbyH, eAS1x, el9aI, epuZ5,
+	eDHiN, eDTdb, eC3c3, eXhmk,
+	eYLAO, eXGWn,
+	efo4Q, enw0T, e8R4u, euNze, eQxij, eBEs6,
+	ehD9H, eRqZh, eu53v, eTUc0,
+	eK5Da, et7ys, eogth,
+	eCrHV,
+	exnQ0, efoQz, eX1vx, eC18D, eQ6LQ, eByFM,
+	eJO8Z, eFCXS, eSbxq, eBBuD, eQxFB, ez3U6, eMku0,
+	ewElL, e3wfS, epkBu, ePTrY,
+	e8ncd, eX9ZG, eepXP, efmUF, e8vBF, eqCYF,
+	e5XdL, ebFq4, eDtWs,
+	e8rxo, ewoVa, ePTju, eajb9, eQuR7, evC1P,
+	eFHCT, eYDel, e5WR3, efVDv,
+	eTzLZ, emwJ9, eHwJT, eUcsT, ebiRr, eQ7Ex, eAAPx,
+	eZky2, eQ3IL,
+	exQ34, ePC7F, eihnw, e6lNn, eiHOx, eduoN, ewsVx,
+	ewPum, eUKqX, eQtIQ, eFkBh,
+	eSZkw, e5YHr, epS8m, erY1m, esymE,
+	eBroE, eDinY, ekBX1,
+	eLCuc, eLoq1, eYXXx, e6Ixs,
+	eK3cv, ea52X, eZoKz,
+	epnQ8, eFSJy, eCj3w, eSMWw, ecARQ, eXBx3, ebxmc, eAmqy, eGseh, ePenS,
+	err6M,
+	e1UlQ, eBqkt, eXp9o,
+	epvNu, eZ2Vw, eS3Om smithy.SchemaExtensions
+
+var iUDOk = n("DeleteRecommendationPreferences")
+var iKlua = n("DescribeRecommendationExportJobs")
+var iLKuA = n("ExportAutoScalingGroupRecommendations")
+var iUKU5 = n("ExportEBSVolumeRecommendations")
+var iWpST = n("ExportEC2InstanceRecommendations")
+var i1j4v = n("ExportECSServiceRecommendations")
+var iptw4 = n("ExportIdleRecommendations")
+var itqbw = n("ExportLambdaFunctionRecommendations")
+var iL8dJ = n("ExportLicenseRecommendations")
+var i7S7r = n("ExportRDSDatabaseRecommendations")
+var iAJfE = n("GetAutoScalingGroupRecommendations")
+var i3Crg = n("GetEBSVolumeRecommendations")
+var izDOY = n("GetEC2InstanceRecommendations")
+var iYL6Z = n("GetEC2RecommendationProjectedMetrics")
+var iG6Nb = n("GetECSServiceRecommendationProjectedMetrics")
+var iDMpf = n("GetECSServiceRecommendations")
+var ifnAo = n("GetEffectiveRecommendationPreferences")
+var iNVjk = n("GetEnrollmentStatus")
+var iP67d = n("GetEnrollmentStatusesForOrganization")
+var inBcB = n("GetIdleRecommendations")
+var i5kgN = n("GetLambdaFunctionRecommendations")
+var i29hI = n("GetLicenseRecommendations")
+var ihgIv = n("GetRDSDatabaseRecommendationProjectedMetrics")
+var inwmQ = n("GetRDSDatabaseRecommendations")
+var idVW6 = n("GetRecommendationPreferences")
+var i1TCC = n("GetRecommendationSummaries")
+var iC5b8 = n("PutRecommendationPreferences")
+var id9sC = n("UpdateEnrollmentStatus")
+var iuy42 = n("ComputeOptimizerService")
+var irhKV = n("AccessDeniedException")
+var ilygr = n("AccountEnrollmentStatus")
+var i7jIh = n("AccountEnrollmentStatuses")
+var iB6R6 = n("AccountId")
+var imXjj = n("AccountIds")
+var iwMQk = n("AllocatedStorage")
+var iAzR5 = n("AllocationStrategy")
+var ix8gt = n("AsgType")
+var i6wqy = n("AutoScalingConfiguration")
+var i9cYs = n("AutoScalingGroupArn")
+var iji7f = n("AutoScalingGroupArns")
+var iHIB4 = n("AutoScalingGroupConfiguration")
+var iDNsN = n("AutoScalingGroupEstimatedMonthlySavings")
+var iMbtW = n("AutoScalingGroupName")
+var iE1ql = n("AutoScalingGroupRecommendation")
+var iKxON = n("AutoScalingGroupRecommendationOption")
+var idd15 = n("AutoScalingGroupRecommendationOptions")
+var igeut = n("AutoScalingGroupRecommendations")
+var iu9rR = n("AutoScalingGroupSavingsOpportunityAfterDiscounts")
+var i77U8 = n("Code")
+var iGBdg = n("ContainerConfiguration")
+var iKlBk = n("ContainerConfigurations")
+var ieTTt = n("ContainerName")
+var iSNsT = n("ContainerRecommendation")
+var ifsHL = n("ContainerRecommendations")
+var iVuRg = n("CpuSize")
+var ivceA = n("CpuVendorArchitecture")
+var i3mFU = n("CpuVendorArchitectures")
+var iTBP5 = n("CreationTimestamp")
+var iEoZQ = n("Currency")
+var iPUxo = n("CurrentDBInstanceClass")
+var itRGS = n("CurrentInstanceType")
+var ikqoB = n("CurrentPerformanceRisk")
+var ikn0d = n("CurrentPerformanceRiskRatings")
+var iPd3o = n("CustomizableMetricHeadroom")
+var iXF2L = n("CustomizableMetricName")
+var i6cB7 = n("CustomizableMetricParameters")
+var iO56o = n("CustomizableMetricThreshold")
+var iU6Kk = n("DBClusterIdentifier")
+var iysJq = n("DBInstanceClass")
+var iXrV4 = n("DBStorageConfiguration")
+var isXEj = n("DesiredCapacity")
+var ijhgK = n("DestinationBucket")
+var igdHY = n("DestinationKey")
+var iZVyd = n("DestinationKeyPrefix")
+var iDAGq = n("Dimension")
+var iV0mI = n("EBSEffectiveRecommendationPreferences")
+var iKflF = n("EBSEstimatedMonthlySavings")
+var ijJCX = n("EBSFilter")
+var i4UVY = n("EBSFilterName")
+var i7Djh = n("EBSFilters")
+var izcm7 = n("EBSFinding")
+var iql5z = n("EBSMetricName")
+var itqwZ = n("EBSSavingsEstimationMode")
+var iI1wy = n("EBSSavingsEstimationModeSource")
+var ibmBC = n("EBSSavingsOpportunityAfterDiscounts")
+var ioPsr = n("EBSUtilizationMetric")
+var itZ6g = n("EBSUtilizationMetrics")
+var i7XBb = n("ECSEffectiveRecommendationPreferences")
+var iedkP = n("ECSEstimatedMonthlySavings")
+var irZZJ = n("ECSSavingsEstimationMode")
+var iWhZ7 = n("ECSSavingsEstimationModeSource")
+var iSgcK = n("ECSSavingsOpportunityAfterDiscounts")
+var iWPsU = n("ECSServiceLaunchType")
+var iLhzX = n("ECSServiceMetricName")
+var i7Bfk = n("ECSServiceMetricStatistic")
+var iFYoM = n("ECSServiceProjectedMetric")
+var ijBsN = n("ECSServiceProjectedMetrics")
+var ilWz7 = n("ECSServiceProjectedUtilizationMetric")
+var iAWWM = n("ECSServiceProjectedUtilizationMetrics")
+var i0Yit = n("ECSServiceRecommendation")
+var ilk56 = n("ECSServiceRecommendationFilter")
+var iG22P = n("ECSServiceRecommendationFilterName")
+var ifbYi = n("ECSServiceRecommendationFilters")
+var idqTw = n("ECSServiceRecommendationFinding")
+var ibPuN = n("ECSServiceRecommendationFindingReasonCode")
+var ilgmY = n("ECSServiceRecommendationFindingReasonCodes")
+var ixdg2 = n("ECSServiceRecommendationOption")
+var iOIyn = n("ECSServiceRecommendationOptions")
+var ibeY1 = n("ECSServiceRecommendations")
+var iDGLF = n("ECSServiceRecommendedOptionProjectedMetric")
+var ip9Q1 = n("ECSServiceRecommendedOptionProjectedMetrics")
+var i6jE5 = n("ECSServiceUtilizationMetric")
+var iXRTF = n("ECSServiceUtilizationMetrics")
+var iIF7T = n("EffectivePreferredResource")
+var ib7zA = n("EffectivePreferredResources")
+var i67Zv = n("EffectiveRecommendationPreferences")
+var imjOL = n("Engine")
+var i5lJn = n("EngineVersion")
+var ieXAT = n("EnhancedInfrastructureMetrics")
+var i9aJB = n("EnrollmentFilter")
+var iWpKM = n("EnrollmentFilterName")
+var iFy7U = n("EnrollmentFilters")
+var iuPT3 = n("ErrorMessage")
+var iKyBQ = n("EstimatedMonthlySavings")
+var iEJXo = n("ExportableAutoScalingGroupField")
+var igWVX = n("ExportableAutoScalingGroupFields")
+var iwsum = n("ExportableECSServiceField")
+var ifOc0 = n("ExportableECSServiceFields")
+var iKY49 = n("ExportableIdleField")
+var im0xo = n("ExportableIdleFields")
+var iJFBw = n("ExportableInstanceField")
+var iNEQf = n("ExportableInstanceFields")
+var iHGUH = n("ExportableLambdaFunctionField")
+var iFOVf = n("ExportableLambdaFunctionFields")
+var izfNn = n("ExportableLicenseField")
+var ic1w2 = n("ExportableLicenseFields")
+var iaMXH = n("ExportableRDSDBField")
+var i6wyA = n("ExportableRDSDBFields")
+var iVJzU = n("ExportableVolumeField")
+var iRs4L = n("ExportableVolumeFields")
+var ioSUo = n("ExportDestination")
+var ic7Ws = n("ExternalMetricsPreference")
+var ilkHW = n("ExternalMetricsSource")
+var iFsyG = n("ExternalMetricStatus")
+var iMM9i = n("ExternalMetricStatusCode")
+var ibFkf = n("ExternalMetricStatusReason")
+var i9PO8 = n("FailureReason")
+var iLZtt = n("FileFormat")
+var iq2Rq = n("Filter")
+var imTzE = n("FilterName")
+var i0Bz0 = n("Filters")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iffV4 = n("Finding")
+var iV4UB = n("FindingReasonCode")
+var iU4ni = n("FunctionArn")
+var inZC8 = n("FunctionArns")
+var ixeMf = n("FunctionVersion")
+var iWyN3 = n("GetRecommendationError")
+var izK4w = n("GetRecommendationErrors")
+var ifINg = n("Gpu")
+var ifCPq = n("GpuCount")
+var iT765 = n("GpuInfo")
+var i5ZEF = n("GpuMemorySizeInMiB")
+var iI1JX = n("Gpus")
+var iTlkx = n("High")
+var igsCd = n("Identifier")
+var i6LQd = n("Idle")
+var ig8CK = n("IdleDimension")
+var i2EH5 = n("IdleDimensionKey")
+var isR71 = n("IdleDimensions")
+var iugC2 = n("IdleDimensionValue")
+var iwfbS = n("IdleDimensionValues")
+var i6Ydb = n("IdleEstimatedMonthlySavings")
+var inHeo = n("IdleFinding")
+var iwXry = n("IdleFindingDescription")
+var is22O = n("IdleMaxResults")
+var iWKdW = n("IdleMetricName")
+var ixGtU = n("IdleRecommendation")
+var iXtPK = n("IdleRecommendationError")
+var iInmq = n("IdleRecommendationErrors")
+var iR36u = n("IdleRecommendationFilter")
+var iwsej = n("IdleRecommendationFilterName")
+var iLeMS = n("IdleRecommendationFilters")
+var itFAz = n("IdleRecommendationResourceType")
+var ijL9f = n("IdleRecommendations")
+var iTute = n("IdleSavingsOpportunity")
+var inwuw = n("IdleSavingsOpportunityAfterDiscounts")
+var iyLFr = n("IdleSummaries")
+var ivPOG = n("IdleSummary")
+var i3Pm1 = n("IdleUtilizationMetric")
+var iAU6n = n("IdleUtilizationMetrics")
+var i5oV6 = n("IncludeMemberAccounts")
+var iEXzf = n("InferredWorkloadSaving")
+var iQa3a = n("InferredWorkloadSavings")
+var iYA4v = n("InferredWorkloadType")
+var iwRYO = n("InferredWorkloadTypes")
+var ilbSH = n("InferredWorkloadTypesPreference")
+var ijuBD = n("InstanceArn")
+var icdU6 = n("InstanceArns")
+var iNYfs = n("InstanceEstimatedMonthlySavings")
+var inYXK = n("InstanceIdle")
+var ii5dn = n("InstanceName")
+var iYj2b = n("InstanceRecommendation")
+var iEXrP = n("InstanceRecommendationFindingReasonCode")
+var iUZ3k = n("InstanceRecommendationFindingReasonCodes")
+var iYdm6 = n("InstanceRecommendationOption")
+var iJjep = n("InstanceRecommendations")
+var ix3gn = n("InstanceSavingsEstimationMode")
+var iG8X9 = n("InstanceSavingsEstimationModeSource")
+var iN66q = n("InstanceSavingsOpportunityAfterDiscounts")
+var iU9t0 = n("InstanceState")
+var inZp0 = n("InstanceType")
+var iw1MU = n("InternalServerException")
+var iKsSt = n("InvalidParameterValueException")
+var i2991 = n("JobFilter")
+var iZanY = n("JobFilterName")
+var i9HXo = n("JobFilters")
+var i00Ac = n("JobId")
+var iaj51 = n("JobIds")
+var iuDlJ = n("JobStatus")
+var i78hy = n("LambdaEffectiveRecommendationPreferences")
+var is2Ja = n("LambdaEstimatedMonthlySavings")
+var iVunC = n("LambdaFunctionMemoryMetricName")
+var iHgiC = n("LambdaFunctionMemoryMetricStatistic")
+var iGDi4 = n("LambdaFunctionMemoryProjectedMetric")
+var ivswN = n("LambdaFunctionMemoryProjectedMetrics")
+var iMPUb = n("LambdaFunctionMemoryRecommendationOption")
+var iJeBf = n("LambdaFunctionMemoryRecommendationOptions")
+var iQNaw = n("LambdaFunctionMetricName")
+var i2mRf = n("LambdaFunctionMetricStatistic")
+var icsqG = n("LambdaFunctionRecommendation")
+var iySSG = n("LambdaFunctionRecommendationFilter")
+var inoVI = n("LambdaFunctionRecommendationFilterName")
+var iPrkK = n("LambdaFunctionRecommendationFilters")
+var i86wI = n("LambdaFunctionRecommendationFinding")
+var iGtXW = n("LambdaFunctionRecommendationFindingReasonCode")
+var i8XC5 = n("LambdaFunctionRecommendationFindingReasonCodes")
+var idMdI = n("LambdaFunctionRecommendations")
+var iKGlN = n("LambdaFunctionUtilizationMetric")
+var iXQUh = n("LambdaFunctionUtilizationMetrics")
+var ioyVp = n("LambdaSavingsEstimationMode")
+var i0ydv = n("LambdaSavingsEstimationModeSource")
+var i4lea = n("LambdaSavingsOpportunityAfterDiscounts")
+var irJSF = n("LastRefreshTimestamp")
+var ioSSY = n("LastUpdatedTimestamp")
+var i3eep = n("LicenseConfiguration")
+var iRPlF = n("LicenseEdition")
+var iiC0q = n("LicenseFinding")
+var i80pI = n("LicenseFindingReasonCode")
+var ib8i8 = n("LicenseFindingReasonCodes")
+var iWky3 = n("LicenseModel")
+var iNO0Y = n("LicenseName")
+var izy3b = n("LicenseRecommendation")
+var iXAbt = n("LicenseRecommendationFilter")
+var i7d3D = n("LicenseRecommendationFilterName")
+var isurW = n("LicenseRecommendationFilters")
+var i4b5q = n("LicenseRecommendationOption")
+var iSzhF = n("LicenseRecommendationOptions")
+var iySmt = n("LicenseRecommendations")
+var iF34c = n("LicenseVersion")
+var ieC8n = n("LimitExceededException")
+var iy7ca = n("LookBackPeriodInDays")
+var iSl6A = n("LookBackPeriodPreference")
+var iOoo1 = n("Low")
+var iQAZJ = n("LowerBoundValue")
+var iXYwW = n("MaxResults")
+var ifJyu = n("MaxSize")
+var iWHtL = n("Medium")
+var i1Mck = n("MemberAccountsEnrolled")
+var iF0Ze = n("MemorySize")
+var i7zDd = n("MemorySizeConfiguration")
+var iJJJN = n("Message")
+var iTL6s = n("MetadataKey")
+var irBCY = n("MetricName")
+var iNqvY = n("MetricProviderArn")
+var iuG9n = n("MetricSource")
+var i01Ql = n("MetricSourceProvider")
+var iVWbk = n("MetricsSource")
+var ifyzI = n("MetricStatistic")
+var iIRbA = n("MetricValue")
+var iMC5D = n("MetricValues")
+var ieB2s = n("MigrationEffort")
+var ij2a4 = n("MinSize")
+var ilxYF = n("MissingAuthenticationToken")
+var igm6z = n("MixedInstanceType")
+var idv8l = n("MixedInstanceTypes")
+var iEW8R = n("NextToken")
+var iixqF = n("NullableCpu")
+var iOeWz = n("NullableEstimatedInstanceHourReductionPercentage")
+var icRFN = n("NullableInstanceType")
+var iMQDp = n("NullableIOPS")
+var iMmUL = n("NullableMaxAllocatedStorage")
+var iiZTA = n("NullableMemory")
+var iJEW6 = n("NullableMemoryReservation")
+var i9EhU = n("NullableStorageThroughput")
+var iF4BU = n("NumberOfCores")
+var iL6V0 = n("NumberOfInvocations")
+var iYc3K = n("NumberOfMemberAccountsOptedIn")
+var imVhp = n("OperatingSystem")
+var iVDLT = n("OptInRequiredException")
+var iOB4n = n("Order")
+var iCQHc = n("OrderBy")
+var idmI1 = n("PerformanceRisk")
+var iDUjC = n("Period")
+var iMo6Z = n("PlatformDifference")
+var i2NAy = n("PlatformDifferences")
+var iqGRM = n("PreferredResource")
+var ieQVG = n("PreferredResourceName")
+var iRp3B = n("PreferredResources")
+var iMtUc = n("PreferredResourceValue")
+var iwLAH = n("PreferredResourceValues")
+var iXG3E = n("ProjectedMetric")
+var izFxa = n("ProjectedMetrics")
+var inQzH = n("ProjectedUtilizationMetrics")
+var itvK0 = n("PromotionTier")
+var i3leo = n("Rank")
+var iE35t = n("RDSCurrentInstancePerformanceRisk")
+var iEKmL = n("RDSDatabaseProjectedMetric")
+var iS9kP = n("RDSDatabaseProjectedMetrics")
+var itrl4 = n("RDSDatabaseRecommendedOptionProjectedMetric")
+var iuLUA = n("RDSDatabaseRecommendedOptionProjectedMetrics")
+var i38k2 = n("RDSDBInstanceRecommendationOption")
+var icaza = n("RDSDBInstanceRecommendationOptions")
+var iqYIA = n("RDSDBMetricName")
+var imdHi = n("RDSDBMetricStatistic")
+var ioQLl = n("RDSDBProjectedUtilizationMetrics")
+var iEAyX = n("RDSDBRecommendation")
+var iezZU = n("RDSDBRecommendationFilter")
+var iAMXH = n("RDSDBRecommendationFilterName")
+var i90BW = n("RDSDBRecommendationFilters")
+var idGEQ = n("RDSDBRecommendations")
+var iBC8x = n("RDSDBStorageRecommendationOption")
+var iToax = n("RDSDBStorageRecommendationOptions")
+var icLCy = n("RDSDBUtilizationMetric")
+var iKU92 = n("RDSDBUtilizationMetrics")
+var ijViE = n("RDSEffectiveRecommendationPreferences")
+var i4SUN = n("RDSEstimatedMonthlyVolumeIOPsCostVariation")
+var iQLRI = n("RDSInstanceEstimatedMonthlySavings")
+var iVxS8 = n("RDSInstanceFinding")
+var i0Qj7 = n("RDSInstanceFindingReasonCode")
+var iN4LB = n("RDSInstanceFindingReasonCodes")
+var iAFN1 = n("RDSInstanceSavingsOpportunityAfterDiscounts")
+var ieREc = n("RDSSavingsEstimationMode")
+var izs9l = n("RDSSavingsEstimationModeSource")
+var i8JdR = n("RDSStorageEstimatedMonthlySavings")
+var irc6f = n("RDSStorageFinding")
+var iD8e3 = n("RDSStorageFindingReasonCode")
+var imsKm = n("RDSStorageFindingReasonCodes")
+var io9SH = n("RDSStorageSavingsOpportunityAfterDiscounts")
+var iTfcz = n("ReasonCodeSummaries")
+var icuS5 = n("ReasonCodeSummary")
+var ipG8Z = n("RecommendationExportJob")
+var iHUHY = n("RecommendationExportJobs")
+var iAARl = n("RecommendationOptions")
+var i9BIq = n("RecommendationPreferenceName")
+var iTisG = n("RecommendationPreferenceNames")
+var iX2Wt = n("RecommendationPreferences")
+var iWWO7 = n("RecommendationPreferencesDetail")
+var isEVA = n("RecommendationPreferencesDetails")
+var izXJR = n("RecommendationSource")
+var ihwFV = n("RecommendationSourceArn")
+var iVybl = n("RecommendationSources")
+var ijmAi = n("RecommendationSourceType")
+var iRQix = n("RecommendationSummaries")
+var is4Cq = n("RecommendationSummary")
+var iQ4t8 = n("RecommendedDBInstanceClass")
+var iDM5U = n("RecommendedInstanceType")
+var idEPP = n("RecommendedOptionProjectedMetric")
+var ixrqI = n("RecommendedOptionProjectedMetrics")
+var iL3Ec = n("ResourceArn")
+var iCmua = n("ResourceArns")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var i3WY3 = n("RootVolume")
+var i2hGc = n("S3Destination")
+var ig8ht = n("S3DestinationConfig")
+var i2hvv = n("SavingsEstimationMode")
+var iZszQ = n("SavingsOpportunity")
+var iMHgm = n("SavingsOpportunityPercentage")
+var iJYTT = n("Scope")
+var iMY0c = n("ScopeName")
+var ieF0O = n("ScopeValue")
+var itfL7 = n("ServiceArn")
+var iBWya = n("ServiceArns")
+var iJZll = n("ServiceConfiguration")
+var iywKk = n("ServiceUnavailableException")
+var ic8Ol = n("Status")
+var iFQg1 = n("StatusReason")
+var ikpP5 = n("StorageType")
+var ipDfN = n("Summaries")
+var icUw1 = n("Summary")
+var iO4HC = n("SummaryValue")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iREb6 = n("TaskDefinitionArn")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var itfZq = n("Timestamps")
+var iNfVD = n("UpperBoundValue")
+var iXgai = n("UtilizationMetric")
+var iFtpe = n("UtilizationMetrics")
+var irRD5 = n("UtilizationPreference")
+var iw8fb = n("UtilizationPreferences")
+var i6R8s = n("Value")
+var iLQv3 = n("VeryLow")
+var ikIzX = n("VolumeArn")
+var iUa4K = n("VolumeArns")
+var ixccP = n("VolumeBaselineIOPS")
+var ieEmc = n("VolumeBaselineThroughput")
+var ilAvD = n("VolumeBurstIOPS")
+var iUtIH = n("VolumeBurstThroughput")
+var ig4N2 = n("VolumeConfiguration")
+var i2QHl = n("VolumeRecommendation")
+var i8GAY = n("VolumeRecommendationOption")
+var iKsfm = n("VolumeRecommendationOptions")
+var iwGk6 = n("VolumeRecommendations")
+var ilIpj = n("VolumeSize")
+var iQ9Fg = n("VolumeType")
+var iEWqK = n("DeleteRecommendationPreferencesRequest")
+var iDcdk = n("DeleteRecommendationPreferencesResponse")
+var iSmwl = n("DescribeRecommendationExportJobsRequest")
+var iuaQk = n("DescribeRecommendationExportJobsResponse")
+var iIPPP = n("ExportAutoScalingGroupRecommendationsRequest")
+var iYAxV = n("ExportAutoScalingGroupRecommendationsResponse")
+var iqruw = n("ExportEBSVolumeRecommendationsRequest")
+var iaSpN = n("ExportEBSVolumeRecommendationsResponse")
+var iqKtg = n("ExportEC2InstanceRecommendationsRequest")
+var iI0NW = n("ExportEC2InstanceRecommendationsResponse")
+var i5VPl = n("ExportECSServiceRecommendationsRequest")
+var i5OeX = n("ExportECSServiceRecommendationsResponse")
+var iG1NM = n("ExportIdleRecommendationsRequest")
+var iGmW6 = n("ExportIdleRecommendationsResponse")
+var im18e = n("ExportLambdaFunctionRecommendationsRequest")
+var ineob = n("ExportLambdaFunctionRecommendationsResponse")
+var iPx6p = n("ExportLicenseRecommendationsRequest")
+var ivi9J = n("ExportLicenseRecommendationsResponse")
+var ipCPT = n("ExportRDSDatabaseRecommendationsRequest")
+var iS0KC = n("ExportRDSDatabaseRecommendationsResponse")
+var iIzkN = n("GetAutoScalingGroupRecommendationsRequest")
+var iE8Ng = n("GetAutoScalingGroupRecommendationsResponse")
+var ijVZQ = n("GetEBSVolumeRecommendationsRequest")
+var il4Gw = n("GetEBSVolumeRecommendationsResponse")
+var iDCDW = n("GetEC2InstanceRecommendationsRequest")
+var ianSk = n("GetEC2InstanceRecommendationsResponse")
+var iIEur = n("GetEC2RecommendationProjectedMetricsRequest")
+var iDka7 = n("GetEC2RecommendationProjectedMetricsResponse")
+var i4EYb = n("GetECSServiceRecommendationProjectedMetricsRequest")
+var iEu2o = n("GetECSServiceRecommendationProjectedMetricsResponse")
+var irWW4 = n("GetECSServiceRecommendationsRequest")
+var iDHiN = n("GetECSServiceRecommendationsResponse")
+var iYLAO = n("GetEffectiveRecommendationPreferencesRequest")
+var ifo4Q = n("GetEffectiveRecommendationPreferencesResponse")
+var ihD9H = n("GetEnrollmentStatusesForOrganizationRequest")
+var iK5Da = n("GetEnrollmentStatusesForOrganizationResponse")
+var iCrHV = n("GetEnrollmentStatusRequest")
+var ixnQ0 = n("GetEnrollmentStatusResponse")
+var iJO8Z = n("GetIdleRecommendationsRequest")
+var iwElL = n("GetIdleRecommendationsResponse")
+var i8ncd = n("GetLambdaFunctionRecommendationsRequest")
+var i5XdL = n("GetLambdaFunctionRecommendationsResponse")
+var i8rxo = n("GetLicenseRecommendationsRequest")
+var iFHCT = n("GetLicenseRecommendationsResponse")
+var iTzLZ = n("GetRDSDatabaseRecommendationProjectedMetricsRequest")
+var iZky2 = n("GetRDSDatabaseRecommendationProjectedMetricsResponse")
+var ixQ34 = n("GetRDSDatabaseRecommendationsRequest")
+var iwPum = n("GetRDSDatabaseRecommendationsResponse")
+var iSZkw = n("GetRecommendationPreferencesRequest")
+var iBroE = n("GetRecommendationPreferencesResponse")
+var iLCuc = n("GetRecommendationSummariesRequest")
+var iK3cv = n("GetRecommendationSummariesResponse")
+var ipnQ8 = n("PutRecommendationPreferencesRequest")
+var irr6M = n("PutRecommendationPreferencesResponse")
+var i1UlQ = n("UpdateEnrollmentStatusRequest")
+var ipvNu = n("UpdateEnrollmentStatusResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var mlygr = l(&sVujY, &samaJ, &sjo1e, &sCuIm)
+var m7jIh = l(&st2MW)
+var mmXjj = l(&sZbOX)
+var mAzR5 = l(&sIwgP, &skqO7)
+var mx8gt = l(&sKbhd, &sIfgj)
+var m6wqy = l(&smUmN, &sb1Jo)
+var mji7f = l(&set6s)
+var mHIB4 = l(&shBIy, &swT2K, &sfQ26, &s1hv3, &sfCpf, &snHQu, &suGsm, &syxKN)
+var mDNsN = l(&sNQXT, &sXyRJ)
+var mE1ql = lh(&hE1ql, &sx1nf, &spNaH, &ssrfW, &sCZOI, &sREOz, &shKuc, &sWe1H, &s1DnK, &spAxT, &sWTze, &sBEVr, &szprr, &sI4RR)
+var mKxON = l(&sPI86, &svcYg, &sejel, &sRvkT, &sANC3, &sjx2l, &soS82, &sIroR)
+var mdd15 = l(&sz88w)
+var mgeut = l(&swiZw)
+var mu9rR = l(&sdtGW, &sIJuW)
+var mGBdg = l(&syQ4z, &saUYA, &sYRh2)
+var mKlBk = l(&sd9XJ)
+var mSNsT = l(&scMlc, &s8Xjs, &s3F0M)
+var mfsHL = l(&sH7I2)
+var mvceA = l(&sLb7z, &svvWU)
+var m3mFU = l(&ssyHw)
+var mEoZQ = l(&s8CeM, &smkzN)
+var mkqoB = l(&sM1Kq, &sV2mf, &sfV3b, &st2Jr)
+var mkn0d = l(&sESo3, &sEO0g, &skGCE, &sfKtD)
+var mPd3o = l(&ssEr9, &sYdiT, &sTWwh, &sa887)
+var mXF2L = l(&sCGKe, &sHZlY)
+var m6cB7 = l(&sienO, &sQgz2)
+var mO56o = l(&sq1VZ, &sghcW, &sgIMe)
+var mXrV4 = l(&suFRv, &ssXli, &sbtzX, &sT7PZ, &slgeu)
+var mDAGq = l(&stqle, &sMFi0)
+var mV0mI = l(&szLwG, &sAdrY)
+var mKflF = l(&sHP2A, &seISp)
+var mjJCX = l(&smC71, &sGdCE)
+var m4UVY = l(&sOUI6)
+var m7Djh = l(&sghX3)
+var mzcm7 = l(&sQYDN, &sZ9fS)
+var mql5z = l(&se7Rg, &ssHIa, &swmrB, &sOUWV, &sRiBM, &sddYI, &svYZ3)
+var mtqwZ = l(&sBZuu)
+var mI1wy = l(&stvAi, &svpp0, &spYlN)
+var mbmBC = l(&sba9m, &sPWrX)
+var moPsr = l(&seWLB, &sjPMZ, &sBCMq)
+var mtZ6g = l(&sg9zA)
+var m7XBb = l(&s9eC5, &sao7V)
+var medkP = l(&stXNo, &s1mPW)
+var mrZZJ = l(&szoBD)
+var mWhZ7 = l(&sArdu, &sVY9v, &su3Fu)
+var mSgcK = l(&sl3z0, &sykiX)
+var mWPsU = l(&sbZT6, &svLy8)
+var mLhzX = l(&sjlE5, &skPWa)
+var m7Bfk = l(&sDrj7, &sqZcE)
+var mFYoM = l(&s2Uzl, &sx0sY, &sOdfg, &st3DJ)
+var mjBsN = l(&sQaG7)
+var mlWz7 = l(&s5yeY, &s94zS, &s7TA4, &snGdV)
+var mAWWM = l(&s3DWH)
+var m0Yit = lh(&h0Yit, &scteU, &suSYo, &smGzs, &sbnME, &symk2, &s401J, &s1r39, &sfDKN, &s1oRU, &siggP, &suMVm, &sQMgw, &sgNZk)
+var mlk56 = l(&szNjY, &shySC)
+var mG22P = l(&skSUn, &sbweb)
+var mfbYi = l(&suSpg)
+var mdqTw = l(&sdoQ6, &sncd2, &sSyVL)
+var mbPuN = l(&sivrT, &sM8wA, &sOmpT, &swiTH)
+var mlgmY = l(&sV1yf)
+var mxdg2 = l(&svnSR, &szjAL, &sXTBE, &sXenh, &sQ8On, &syJUQ)
+var mOIyn = l(&sma7d)
+var mbeY1 = l(&szofM)
+var mDGLF = l(&s9hOr, &sxuwO, &s0Tcc)
+var mp9Q1 = l(&saBZf)
+var m6jE5 = l(&sZycA, &sTbmZ, &soixC)
+var mXRTF = l(&seUF1)
+var mIF7T = l(&sfX7E, &sJUxl, &sDos2, &sptS5)
+var mb7zA = l(&s0csm)
+var m67Zv = l(&s6O9A, &sOdgN, &swZsW, &sAqi8, &sH6y3, &swTt4, &sWUtE, &sPNXb)
+var meXAT = l(&sa4qp, &sAarm)
+var m9aJB = l(&sf6qD, &stX5x)
+var mWpKM = l(&seMsv)
+var mFy7U = l(&s0P6d)
+var mKyBQ = l(&s3J2C, &sQE7O)
+var mEJXo = lh(&hEJXo, &sCwpm, &sv5aU, &srM3V, &szIEl, &sHgAt, &sVCXz, &snSea, &shYIj, &sEEEc, &s3QDD, &s9veA, &suGtW, &sR4am, &sBGJO, &sETAA, &s6Pg1, &s8XIn, &sfgg0, &srNIc, &sSrnb, &scnWL, &s3dUD, &sqfDU, &sbHMQ, &sEFSM, &sOPTa, &spWWg, &sG2Z6, &sZsCx, &sUrK5, &skPnQ, &srgtO, &sxbkz, &sLWVl, &s80uR, &stwz3, &suqn2, &sSPnj, &sqWgd, &sjn9K, &stC9T, &sOKrX, &s3HPL, &spsvU, &sgiDv, &s56zW, &sFsg8, &sj8Ns, &s1yJp, &sMtLP, &sC9Gm, &sa3bO, &sda6P, &sG6L2, &sBl8w, &sI905, &slCrT, &s0gQ9, &saDLR, &syJo3, &sMYV5, &sQl77, &sdG60, &sh7md, &sfMNI, &sC8ex, &s7GDG, &sp010, &sPSw6, &s2a2d, &srWdJ, &skHVb, &s3NGp)
+var mgWVX = l(&sTfNZ)
+var mwsum = lh(&hwsum, &sO6KJ, &s3mZY, &s7IdG, &sWAKL, &sxiST, &s8g1D, &stAXM, &s9bdz, &s0Wvh, &sHaMA, &snjLU, &so4zS, &s0Vg4, &sWutf, &sZkDj, &smagt, &sHJ9P, &syNsB, &sChDG, &ssfJC, &sRfMu, &sqbU5, &spTcI, &sVizl, &sG25J, &sDoTF, &sGM6k, &s9dXA, &sKguN)
+var mfOc0 = l(&ssk82)
+var mKY49 = lh(&hKY49, &sXdb8, &sO31D, &sGfJL, &sRbxS, &sbadV, &sOqVK, &sKG15, &s4wHI, &sUg7C, &sWZ2A, &sCs9Y, &sofPV, &sUAdT, &skEKq, &se3iu, &sGQOj, &sEv8S, &sHqdX, &smXvo, &sR6l6, &sUrig, &s1CEF, &sC85D, &soVAV, &stREA, &sYyEx, &suk3l, &sY6XB, &sI2nL, &siRWe, &sOhrS, &s56ps, &sXkkG, &sQ2Nn, &sMPew, &sKBCZ, &sDKL5, &sh8Yx, &smoQR, &sveuq)
+var mm0xo = l(&sjJbm)
+var mJFBw = lh(&hJFBw, &sDkD9, &sAkZm, &sAPJI, &ssZ1Z, &sahRk, &sSmUp, &sr8hs, &sbUSa, &sks7E, &sEud6, &sLPI2, &so5ZT, &sIy5p, &sNxaC, &sQZSv, &sIhLC, &sjXuG, &s5zbv, &s0K9s, &soY3Y, &slAk1, &sKoKl, &sWVSY, &s7shq, &s1K78, &sGmwc, &sHiWu, &sKLyr, &siwuM, &sDqqa, &sCVBd, &sPhRW, &suajY, &sDd9A, &s10LU, &svZP2, &sbkk0, &sHhIJ, &sohk4, &sIldW, &snfwz, &sqTz5, &spLRK, &s8jaD, &s5THD, &s4THl, &sgvwS, &surhu, &s1k9V, &szezl, &sdASl, &sTiKR, &sCLWn, &sDWou, &sEQ0n, &sqJuS, &sLVcU, &sUMBX, &sxSKn, &s5E2S, &srlPN, &sTGPM, &skpjO, &s7q8M, &sN85A, &sYVNh, &s3bqf, &sQXHA, &sNq1t, &sJsSJ, &suC8d)
+var mNEQf = l(&sjqjs)
+var mHGUH = lh(&hHGUH, &sMzzm, &s993e, &s9SGg, &sbZo5, &sM94z, &sHTWW, &stbYO, &skORX, &sGaGN, &sKlPY, &sXT8a, &slUyq, &sNbCt, &sTB9e, &s3ev4, &s8vuf, &sqkRA, &sOITD, &sF7UK, &sewLJ, &sYnJS, &sGD92, &svuRw, &siEH0, &st6tT, &sPeYe, &sj0C6, &sZL6L, &svkcH, &srgej, &sgRUL)
+var mFOVf = l(&srm9K)
+var mzfNn = lh(&hzfNn, &sQro5, &sjRnr, &sfR3Z, &spZp7, &sG5wh, &shrSO, &shdeR, &sTiXL, &sHBZd, &s0p1J, &szvks, &sLEil, &sAju3, &sAHdq, &sgMSS, &sQuA7, &sdm7D, &ssE9q, &sVC9b, &stDS7, &sYVmR)
+var mc1w2 = l(&sMw5Y)
+var maMXH = lh(&haMXH, &spTNo, &sggB8, &s5FXc, &spmL9, &sAa69, &s81zk, &sIzwz, &sMZsz, &spaDc, &seHQX, &sGLsc, &su2Gg, &suppb, &sbXmy, &sNe9H, &sl3xD, &sm6y4, &sAIzw, &s85RD, &sQjob, &sqny6, &sn2t4, &shV6D, &sW68N, &sehjY, &sWkah, &skffW, &suga1, &sISZD, &s4U1k, &sd0Xg, &sjHfG, &szeqw, &s50fO, &sVa9D, &seRWr, &sBc9P, &sYtgA, &sZmfX, &siTxd, &sk7GV, &sH5ii, &siTqt, &sWn7f, &sgSFP, &sKEWJ, &ss9os, &sIhbV, &scM79, &sqoxw, &s6Ntj, &s6PDZ, &sb4TP, &sVD6k, &sEjGX, &sJRhf, &s5qYh, &s5MTq, &sM7uf, &sx0tE, &s3qil, &sT41S, &sBv8z, &siRjv, &sc5uJ, &sjKZM, &sMdDu, &sYHMK, &sEorG, &svi6Q, &s0iKV, &sCq7T, &sY46y, &sCn4k, &sq9v6, &sIHbO, &segKb, &s8rCm, &sYnpM, &s1KMB, &st9HK, &sGNXC)
+var m6wyA = l(&sDMPt)
+var mVJzU = lh(&hVJzU, &siwOd, &sAerk, &sQ0iv, &s5aDS, &sGI5b, &saBL3, &sNhfa, &s1McS, &sWbD3, &sB4lQ, &sGTOu, &sc0Lp, &sgjbJ, &sXwuP, &sXnOI, &sUHGW, &sMN6p, &sEDqV, &szsYp, &s8uRc, &sLp8D, &sR9dI, &sAUIu, &s7FIF, &sXwhZ, &sRghM, &smOs8, &sI5Gb, &sBbbh, &sfpzd, &sEljj, &sFmgR, &sZyE7, &sA9oz, &s5aFE, &s64Za, &s8xIR, &sl8c1, &sFhyl)
+var mRs4L = l(&ssTxK)
+var moSUo = l(&s4X4u)
+var mc7Ws = l(&sKYI2)
+var mlkHW = l(&s1Fdv, &siGc1, &s0Ubm, &sVrHF)
+var mFsyG = l(&s8AOY, &seiUj)
+var mMM9i = lh(&hMM9i, &sI8oz, &smR9H, &spL42, &sjyHJ, &sCUYd, &srH0w, &s267q, &shfYN, &swWrS, &srPjo)
+var mLZtt = l(&stfND)
+var mq2Rq = l(&s8uYa, &sZYjm)
+var mmTzE = l(&sAZQX, &sWUr6, &swGrc, &sSGp3)
+var m0Bz0 = l(&sCgzy)
+var mCagl = l(&sgy5m)
+var mffV4 = l(&s1ouU, &s7yLz, &sgv6A, &szuEw)
+var mV4UB = l(&szgLB, &sqSpp)
+var mnZC8 = l(&ssNa4)
+var mWyN3 = l(&szPCO, &szF8c, &sq9Z4)
+var mzK4w = l(&sjJPq)
+var mfINg = l(&sAOM3, &stwft)
+var mT765 = l(&sT65K)
+var mI1JX = l(&srRRh)
+var m6LQd = l(&sMkVV, &sLY1a)
+var mg8CK = l(&smu7n, &scayp)
+var msR71 = l(&siI2o)
+var mwfbS = l(&ssXqQ)
+var m6Ydb = l(&sfUOv, &sXMmM)
+var mnHeo = l(&sN2be, &secxs, &sO1xD)
+var mWKdW = lh(&hWKdW, &s8GZp, &s9DFH, &snK8O, &s51la, &sF0a0, &s0mMW, &sV5eQ, &shKRs, &s3a6W, &sW000, &sI6Kt, &sq3n6, &s1gA0, &sar05, &sJPU6, &sBcpm, &sBG2h, &sRT9w, &sOTGc, &s8rtV, &shweM, &sI5EF, &sYPJF, &sI3i7, &sgjfi, &smmIW, &s1Kd1, &s1gWd, &sO3xb)
+var mxGtU = lh(&hxGtU, &scXEi, &s3t4j, &supAV, &sIQxd, &spAsV, &s90TX, &scoH5, &sbAHM, &sumjG, &sRsif, &sHAdY, &swXzP)
+var mXtPK = l(&sC9Xl, &sMt14, &seW6S, &smyQB)
+var mInmq = l(&sho4W)
+var mR36u = l(&sPF8q, &s7Lli)
+var mwsej = l(&s4JC8, &samAB)
+var mLeMS = l(&sw7JU)
+var mtFAz = lh(&htFAz, &sQz90, &sSopE, &si7xq, &sFSEB, &sW7IJ, &sHCY2, &sUCPM, &s99n8, &sZEQH, &sEiaa, &s3gyd, &stbLX)
+var mjL9f = l(&s1MCZ)
+var mTute = l(&sILMr, &sroui)
+var mnwuw = l(&sGgG8, &sqcMp)
+var myLFr = l(&spTHZ)
+var mvPOG = l(&s34gd, &sAiRd)
+var m3Pm1 = l(&sE6g1, &swZLZ, &sP4PW, &sgbn7)
+var mAU6n = l(&srOxz)
+var mEXzf = l(&sDpo8, &sEOXK)
+var mQa3a = l(&s2tTE)
+var mYA4v = lh(&hYA4v, &s1IBY, &sDkz4, &sr52v, &sF3zb, &sF2yf, &sDGFI, &s4h6V, &s0FyL, &s0Xpb)
+var mwRYO = l(&sAhfv)
+var mlbSH = l(&s26sq, &ssL6X)
+var mcdU6 = l(&sFLKt)
+var mNYfs = l(&sTWL5, &swB65)
+var mnYXK = l(&sx9Z9, &s2PDh)
+var mYj2b = lh(&hYj2b, &sjjix, &sQKmp, &sunD5, &sDIoD, &soK0M, &sB26D, &sG4Zq, &srr37, &slJba, &sQ2Ua, &siz96, &snDIB, &sTUlx, &sUhMH, &sR11N, &sQwjx, &szorZ, &sme71, &sSrrs)
+var mEXrP = lh(&hEXrP, &sSTcO, &skJaP, &sbLPQ, &scGy0, &sFjkM, &sjakR, &sYDJz, &syCm5, &sBlYW, &s4Br7, &sq6ZW, &sThHu, &srvNU, &sxbug, &s83No, &sVKfm, &sK38Z, &smoS3, &slvrI, &sShl4)
+var mUZ3k = l(&sGvrb)
+var mYdm6 = lh(&hYdm6, &sJlTD, &sn2wt, &sU6tR, &s7c1L, &slCfe, &s89cg, &sleUM, &sviky, &swxJ3)
+var mJjep = l(&sKGw7)
+var mx3gn = l(&sQTyZ)
+var mG8X9 = l(&sXasg, &srpez, &sUiVC)
+var mN66q = l(&scRBU, &s28iN)
+var mU9t0 = l(&sMzBE, &sz8gA, &sVLCV, &sDf5o, &sEJ9T, &sRagP)
+var mw1MU = l(&sFXmQ)
+var mKsSt = l(&sbwJ7)
+var m2991 = l(&sUm2l, &sdC7n)
+var mZanY = l(&sVwn9, &sXTdi)
+var m9HXo = l(&sJl1C)
+var maj51 = l(&sewCG)
+var muDlJ = l(&slXgu, &szV1b, &sSNK5, &sVHJ7)
+var m78hy = l(&sVOn7)
+var ms2Ja = l(&s0dKh, &seLEG)
+var mVunC = l(&sQ33J)
+var mHgiC = l(&sdzdY, &swpGD, &sMWE8)
+var mGDi4 = l(&sIofk, &sAOvP, &scjmt)
+var mvswN = l(&sIeAZ)
+var mMPUb = l(&s165k, &s9cD1, &shtZ6, &sdOyy, &s5F7J)
+var mJeBf = l(&sUZzR)
+var mQNaw = l(&sgjxS, &sytXk)
+var m2mRf = l(&s2Bbv, &sMriD)
+var mcsqG = lh(&hcsqG, &sklmk, &sZQZm, &sjtBd, &sbj11, &sX0H4, &siYJG, &s6BEs, &sU2oM, &sWSKG, &sYQPO, &s4QnX, &sz9Vc, &sSSc0, &sGId3)
+var mySSG = l(&s87qh, &skOfI)
+var mnoVI = l(&sJoR6, &ssFe7)
+var mPrkK = l(&sQNzf)
+var m86wI = l(&sxSaX, &sQaQX, &sXvOb)
+var mGtXW = l(&siBCZ, &sL2fu, &sW4GS, &sEiT8)
+var m8XC5 = l(&s4ouP)
+var mdMdI = l(&stF9h)
+var mKGlN = l(&sxr4v, &sUXoj, &sm9oq)
+var mXQUh = l(&s3up1)
+var moyVp = l(&sKSYY)
+var m0ydv = l(&sugZ2, &s2biq, &sWhgD)
+var m4lea = l(&skKWF, &sNBCr)
+var m3eep = l(&splEA, &sEkZZ, &s9PrD, &s32dF, &spILJ, &sNxHc, &sexjK, &s7Ofl)
+var mRPlF = l(&sSsZq, &sH84K, &su0rH, &s5r56)
+var miC0q = l(&swzPU, &seyNT, &sP9X2)
+var m80pI = l(&sUf4X, &sFR0c, &sAoSk, &sh0Gk)
+var mb8i8 = l(&s4UFe)
+var mWky3 = l(&sF90d, &sNfry)
+var mNO0Y = l(&seFZ9)
+var mzy3b = lh(&hzy3b, &sQVcW, &sMO9k, &snUkc, &sfyuS, &suLih, &sPnWW, &ssiJA, &suND9, &sj3b1)
+var mXAbt = l(&syeBW, &stjNi)
+var m7d3D = l(&seeAF, &sX26c, &sL0fq)
+var msurW = l(&sR7ng)
+var m4b5q = l(&s6DxX, &sYxpv, &saNPw, &s8bO8, &sZ0WV)
+var mSzhF = l(&sIExM)
+var mySmt = l(&swl2f)
+var meC8n = l(&sjZ9s)
+var mSl6A = l(&sf7lE, &sBn6B, &sEGmV)
+var m7zDd = l(&sd8Hr, &se6yx)
+var mrBCY = lh(&hrBCY, &sIQJh, &s7KC2, &sqKqf, &sEA1G, &sTNUZ, &sBVZV, &s0NLA, &sLVQD, &sj76C, &sT852, &sODeg, &s9qhZ, &s9lhF, &sX3rB, &sBW0j, &s01dJ)
+var muG9n = l(&sXzXo, &sBnos)
+var m01Ql = l(&saX32)
+var mVWbk = l(&socNd)
+var mfyzI = l(&szQj3, &sq7mt)
+var mMC5D = l(&sOUcW)
+var meB2s = l(&snWzX, &sZYEa, &sN8D5, &sqctt)
+var mlxYF = l(&sqJ4W)
+var mdv8l = l(&sqRdT)
+var mVDLT = l(&s7V64)
+var mOB4n = l(&sWOWu, &sQ9tK)
+var mCQHc = l(&sDp9F, &sKlqX)
+var mMo6Z = l(&sGQRm, &sLO3Y, &snDgu, &sp96a, &siBPG, &sueEK)
+var m2NAy = l(&sSX5E)
+var mqGRM = l(&sKTwB, &seStn, &sCx31)
+var meQVG = l(&sM0xR)
+var mRp3B = l(&s2gxa)
+var mwLAH = l(&ssQSm)
+var mXG3E = l(&sSiDO, &sRNIa, &szfaM)
+var mzFxa = l(&sYOwi)
+var mnQzH = l(&sI5Mf)
+var mE35t = l(&s9rrY, &sYSHX, &shWOO, &siygD)
+var mEKmL = l(&sQheH, &srUhf, &sSTi8)
+var mS9kP = l(&shViC)
+var mtrl4 = l(&sUiMy, &sWmvj, &sNfsB)
+var muLUA = l(&sFCQL)
+var m38k2 = l(&sL47F, &sqv3E, &sfvU3, &stlHV, &sFS1G, &sOosS)
+var mcaza = l(&spNzX)
+var mqYIA = lh(&hqYIA, &sUN39, &sLCX8, &s1DiN, &sn2pA, &s6wMd, &sp3TJ, &s4eOk, &st6Gn, &sHvV4, &sfTmP, &sDtgP, &skN0J, &syO6l, &sUROM, &sUrKl, &shGM1, &soVaM, &skAgR, &selOR, &srgER, &sqtyX)
+var mmdHi = l(&st33E, &srX81, &sWZAv)
+var moQLl = l(&s7Kdf)
+var mEAyX = lh(&hEAyX, &sssLY, &s7Nyo, &ssLLE, &sRMFq, &s3GBb, &sp4R0, &spUNh, &sW0Bj, &sEXTb, &skSbd, &sxD46, &s2M7B, &sSj5p, &sQjxb, &szjPv, &sKsJX, &spylV, &ssHDD, &sEKJS, &sj6Bi, &sKZKZ, &spmwL)
+var mezZU = l(&szG3r, &sLYJ2)
+var mAMXH = l(&sU8Qq, &szQZo, &sB1Qa, &sS1wh, &s5Uxg)
+var m90BW = l(&spn3o)
+var mdGEQ = l(&sizZF)
+var mBC8x = l(&sX16o, &shn7V, &s48sO, &sL2ET, &sLJIt)
+var mToax = l(&sA1ru)
+var mcLCy = l(&sX0YQ, &sBbE1, &s70A7)
+var mKU92 = l(&ssk7V)
+var mjViE = l(&sMOvq, &sNqNq, &skHaX, &sNfP0)
+var m4SUN = l(&sJ5Di, &sSRQZ, &sNQVE, &sGGHm)
+var mQLRI = l(&sHqrS, &s1G4H)
+var mVxS8 = l(&sXV8i, &say4U, &soZJK)
+var m0Qj7 = lh(&h0Qj7, &su9kp, &siwWe, &sfNFP, &sjy8p, &sP4J6, &sd2Wz, &sU3LI, &s8P2h, &sfQDP, &sMVjW, &sccqc, &sQSot, &sXati, &s9Emk)
+var mN4LB = l(&sA7SK)
+var mAFN1 = l(&seeyw, &sUQ3s)
+var meREc = l(&sHUde)
+var mzs9l = l(&sTtI5, &sUDe2, &sUa9W)
+var m8JdR = l(&sUL1d, &sFSv0)
+var mrc6f = l(&sWdwC, &sVfDj, &sVedb, &sSZPq)
+var mD8e3 = l(&sUrBh, &sOC8a, &sSppj, &sjPGF, &sgb4i, &seo5w, &s0mLE)
+var mmsKm = l(&scZZD)
+var mo9SH = l(&sQwGo, &sXip7)
+var mTfcz = l(&shw2Y)
+var mcuS5 = l(&sH4fe, &s16KR)
+var mpG8Z = l(&sKpxc, &sloyw, &sy5HN, &srvqu, &s6Fx3, &sM35E, &sVVsm)
+var mHUHY = l(&svElj)
+var mAARl = l(&sWjZm)
+var m9BIq = l(&sFeEK, &scNHZ, &sLcxz, &sgEVp, &sLN5p, &sF0Ol)
+var mTisG = l(&s0NB0)
+var mX2Wt = l(&sxzy9)
+var mWWO7 = lh(&hWWO7, &sLVim, &sFuM3, &sRgFx, &sQcEX, &suLyh, &s3g7Z, &sbsaN, &sFky2, &sdlRx)
+var msEVA = l(&sGT9e)
+var mzXJR = l(&skYkN, &sxoZi)
+var mVybl = l(&sLCKs)
+var mjmAi = lh(&hjmAi, &slPc7, &sMyc8, &sPYu3, &sI7aE, &sdLdD, &sbnzL, &skbVf, &sbngY, &sV1cm, &sYrIa, &sBDU5, &s1jah, &s9U3g, &swBpg, &sONKg, &sqB7p)
+var mRQix = l(&sX8wi)
+var ms4Cq = lh(&hs4Cq, &sncWo, &smERg, &s7eY9, &ssT01, &sWZhr, &sftUo, &sIdCR, &sQ91t, &s9Gp7)
+var mdEPP = l(&snE1E, &s90x6, &sESvt)
+var mxrqI = l(&spDTL)
+var mCmua = l(&skE7L)
+var mvunP = l(&szfzD)
+var m7i0o = lh(&h7i0o, &sq1Jv, &s76Z8, &s17oL, &s9IzK, &sjatL, &sggFy, &slHU5, &sjIbA, &sN4lk, &sHnzs)
+var m2hGc = l(&sHGF3, &sTE9g, &sIyj0)
+var mg8ht = l(&sFjJx, &sVqL4)
+var m2hvv = l(&s5aAd, &sDUtE)
+var mZszQ = l(&sNK9i, &shmSP)
+var mJYTT = l(&s9JQO, &sHJPR)
+var mMY0c = l(&soqtm, &sVMLO, &sZPtv)
+var mBWya = l(&szUh3)
+var mJZll = l(&sEorI, &sPupd, &s5yX0, &sPsr3, &sPdeS)
+var mywKk = l(&slNco)
+var mc8Ol = l(&sPmoZ, &sfaxt, &sIajc, &sfTdt)
+var mpDfN = l(&srfwy)
+var mcUw1 = l(&soXvq, &sfFxA, &spO6c)
+var m40B7 = l(&s0SLl, &sLq6I)
+var moKcR = l(&sgBAt)
+var mOkKV = l(&sJb8b)
+var mtfZq = l(&sFicw)
+var mXgai = l(&s4a8H, &segiw, &sKR8f)
+var mFtpe = l(&sLiDA)
+var mrRD5 = l(&s2HL3, &sNq2E)
+var mw8fb = l(&sWoZj)
+var mUa4K = l(&sSBvx)
+var mg4N2 = l(&sNMQ1, &sZhm3, &sbnsj, &slBYd, &sLRJV, &sFR0D, &sHqyf)
+var m2QHl = lh(&h2QHl, &s6to5, &s6HuJ, &s91i1, &ssYDg, &syVkP, &shTgS, &sFXmX, &stYcD, &sOiAv, &sz2YL, &sIi9B)
+var m8GAY = l(&sCNs4, &sXa0j, &snZ6J, &sbeeY, &s3uH7)
+var mKsfm = l(&siUcZ)
+var mwGk6 = l(&sIHLn)
+var mEWqK = l(&sAdON, &sqgyD, &sgif8)
+var mSmwl = l(&sq1dO, &sAXrF, &sTHGn, &sZMLo)
+var muaQk = l(&stig9, &sBH51)
+var mIPPP = l(&sc2yk, &ssN0X, &sXrWV, &sqHzv, &s8ADQ, &sarJW, &sv4Do)
+var mYAxV = l(&skG7g, &seimw)
+var mqruw = l(&s3FQ7, &sQnEW, &sMNYh, &sAOIC, &skge3, &sBScM)
+var maSpN = l(&slpa9, &s8LLQ)
+var mqKtg = l(&sj9cd, &sa3Jj, &s96tm, &sfKdZ, &sKJqE, &s8v9d, &sF80c)
+var mI0NW = l(&s6Bg0, &snVhi)
+var m5VPl = l(&sdIGU, &spqZh, &s2lnp, &skDSX, &sbWLl, &snjED)
+var m5OeX = l(&ssBrl, &s1CST)
+var mG1NM = l(&sVk37, &s85cd, &sj9RL, &srsLo, &sdUzN, &swyT0)
+var mGmW6 = l(&sVHqu, &sfQYG)
+var mm18e = l(&s9Cub, &sNlap, &sw8TR, &sD8Uc, &sCTcj, &sFhLH)
+var mneob = l(&sTSsz, &sAONq)
+var mPx6p = l(&sTixF, &shUwV, &sLrDT, &sy4uW, &scj4A, &s8xaQ)
+var mvi9J = l(&s4fDP, &sPTBt)
+var mpCPT = l(&sH0n0, &stF4J, &sXXO8, &sPcFk, &sD1La, &sJXpR, &sHmVw)
+var mS0KC = l(&sxfOt, &srBQE)
+var mIzkN = l(&shSVz, &sDuaI, &sGcp1, &ss53u, &sl8zF, &sI0Tz)
+var mE8Ng = l(&s0Cmc, &svHFR, &sNGwS)
+var mjVZQ = l(&sZWwV, &sl8Ku, &sqfZ4, &sgEfZ, &sSxiQ)
+var ml4Gw = l(&s3uw2, &sdIXV, &sZnQN)
+var mDCDW = l(&sfF9n, &sAjS6, &siEmt, &sNPnk, &s6i2f, &shRmu)
+var manSk = l(&snhgC, &s9rhV, &sIyZj)
+var mIEur = l(&snEz8, &sCS5f, &szDPN, &sQRlA, &sRnRA, &sqsb3)
+var mDka7 = l(&sdD9L)
+var m4EYb = l(&sBli7, &sW8bU, &sJDYY, &sOWJL, &sWnCL)
+var mEu2o = l(&sa7YE)
+var mrWW4 = l(&smorm, &sDbyH, &sAS1x, &sl9aI, &spuZ5)
+var mDHiN = l(&sDTdb, &sC3c3, &sXhmk)
+var mYLAO = l(&sXGWn)
+var mfo4Q = l(&snw0T, &s8R4u, &suNze, &sQxij, &sBEs6)
+var mhD9H = l(&sRqZh, &su53v, &sTUc0)
+var mK5Da = l(&st7ys, &sogth)
+var mxnQ0 = l(&sfoQz, &sX1vx, &sC18D, &sQ6LQ, &sByFM)
+var mJO8Z = l(&sFCXS, &sSbxq, &sBBuD, &sQxFB, &sz3U6, &sMku0)
+var mwElL = l(&s3wfS, &spkBu, &sPTrY)
+var m8ncd = l(&sX9ZG, &sepXP, &sfmUF, &s8vBF, &sqCYF)
+var m5XdL = l(&sbFq4, &sDtWs)
+var m8rxo = l(&swoVa, &sPTju, &sajb9, &sQuR7, &svC1P)
+var mFHCT = l(&sYDel, &s5WR3, &sfVDv)
+var mTzLZ = l(&smwJ9, &sHwJT, &sUcsT, &sbiRr, &sQ7Ex, &sAAPx)
+var mZky2 = l(&sQ3IL)
+var mxQ34 = l(&sPC7F, &sihnw, &s6lNn, &siHOx, &sduoN, &swsVx)
+var mwPum = l(&sUKqX, &sQtIQ, &sFkBh)
+var mSZkw = l(&s5YHr, &spS8m, &srY1m, &ssymE)
+var mBroE = l(&sDinY, &skBX1)
+var mLCuc = l(&sLoq1, &sYXXx, &s6Ixs)
+var mK3cv = l(&sa52X, &sZoKz)
+var mpnQ8 = lh(&hpnQ8, &sFSJy, &sCj3w, &sSMWw, &scARQ, &sXBx3, &sbxmc, &sAmqy, &sGseh, &sPenS)
+var m1UlQ = l(&sBqkt, &sXp9o)
+var mpvNu = l(&sZ2Vw, &sS3Om)
+
+var hE1ql = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	13, 0, 1, 10, 6, 0, 5, 3, 0, 0, 0, 12, 0, 0, 7, 0, 0, 0, 0, 0, 0, 11, 0, 0,
+	0, 0, 8, 0, 9, 4, 0, 2,
+}}
+var h0Yit = smithy.MemberHash{Seed: 39, Slots: []uint16{
+	6, 0, 9, 0, 0, 1, 0, 12, 4, 0, 0, 0, 0, 11, 0, 0, 0, 0, 13, 0, 0, 8, 0, 0,
+	7, 10, 3, 2, 0, 5, 0, 0,
+}}
+var hEJXo = smithy.MemberHash{Seed: 313, Slots: []uint16{
+	0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0,
+	3, 0, 0, 0, 65, 0, 1, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 59, 0, 0, 0, 35, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19,
+	0, 0, 0, 0, 0, 0, 0, 56, 0, 4, 0, 0, 0, 0, 17, 0, 0, 0, 0, 38, 0, 0, 0, 71,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 49, 0, 41, 42, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 48, 0, 0, 0, 0, 28, 63, 0, 0, 0, 0, 0, 0, 70, 0, 0, 27, 31, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 36, 0, 26, 0, 22, 60, 0, 0, 0, 0, 0, 0,
+	0, 0, 20, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 18, 0, 0,
+	0, 0, 0, 30, 0, 0, 32, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 16, 0, 0, 50, 0, 0, 0,
+	0, 11, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 69, 24, 0, 2, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 58,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0,
+	66, 0, 55, 0, 0, 0, 0, 29, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 9, 0, 57, 0,
+	10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0, 44, 0, 15,
+	73, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0, 47, 0, 0, 0, 0, 0, 34, 0, 51, 0, 0, 0, 0,
+	0, 0, 23, 0, 0, 0, 0, 0,
+}}
+var hwsum = smithy.MemberHash{Seed: 518, Slots: []uint16{
+	0, 2, 0, 28, 11, 12, 0, 0, 0, 9, 0, 13, 0, 15, 0, 0, 25, 22, 0, 0, 0, 18, 0, 3,
+	17, 21, 29, 0, 5, 0, 0, 0, 6, 0, 4, 0, 0, 23, 0, 0, 0, 20, 0, 10, 0, 0, 27, 0,
+	26, 24, 0, 7, 0, 19, 0, 16, 0, 0, 8, 0, 1, 0, 0, 14,
+}}
+var hKY49 = smithy.MemberHash{Seed: 77, Slots: []uint16{
+	0, 39, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0, 0, 17, 0, 24, 0,
+	4, 0, 0, 0, 0, 0, 12, 0, 28, 0, 26, 0, 0, 15, 0, 0, 0, 2, 0, 0, 7, 0, 0, 0,
+	31, 0, 0, 36, 0, 0, 9, 0, 0, 27, 20, 0, 25, 0, 0, 0, 0, 35, 0, 0, 0, 8, 0, 16,
+	6, 37, 34, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 18, 38, 0, 0, 0, 0, 0, 30, 0, 22, 0,
+	33, 0, 0, 32, 0, 10, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 29, 0,
+	14, 23, 13, 0, 0, 19, 0, 0,
+}}
+var hJFBw = smithy.MemberHash{Seed: 106095, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 31, 0, 0, 33, 0, 0, 0, 69, 0, 0, 20, 42,
+	0, 0, 67, 0, 0, 9, 0, 19, 0, 0, 53, 0, 48, 0, 0, 0, 0, 56, 15, 0, 0, 0, 0, 40,
+	0, 0, 0, 25, 13, 0, 0, 51, 0, 58, 0, 36, 55, 35, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 60, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 3, 0, 0, 0, 0, 26, 0, 0,
+	44, 0, 0, 0, 38, 0, 0, 0, 17, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 57, 0, 0, 0,
+	59, 0, 21, 16, 0, 0, 0, 0, 0, 0, 0, 0, 22, 70, 0, 7, 0, 2, 0, 0, 0, 0, 0, 52,
+	0, 0, 0, 0, 0, 23, 0, 0, 0, 29, 32, 0, 0, 61, 8, 0, 0, 0, 43, 0, 0, 0, 0, 0,
+	0, 37, 5, 71, 0, 0, 0, 0, 49, 34, 0, 0, 0, 0, 0, 0, 0, 0, 62, 0, 41, 0, 30, 11,
+	65, 0, 0, 54, 24, 66, 50, 0, 27, 0, 0, 47, 0, 64, 63, 0, 0, 0, 39, 14, 0, 0, 0, 0,
+	0, 0, 0, 0, 18, 0, 45, 28, 1, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hHGUH = smithy.MemberHash{Seed: 8974, Slots: []uint16{
+	31, 0, 0, 0, 0, 11, 0, 0, 15, 0, 0, 0, 9, 0, 29, 3, 20, 0, 27, 0, 25, 0, 21, 0,
+	7, 1, 0, 0, 10, 4, 0, 0, 18, 0, 0, 0, 0, 14, 19, 23, 16, 0, 17, 0, 0, 2, 0, 24,
+	13, 28, 0, 0, 0, 5, 30, 0, 0, 6, 8, 22, 0, 26, 0, 12,
+}}
+var hzfNn = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 4, 19, 15, 20, 0, 0, 0, 0, 0, 21, 13, 0, 0, 9, 0, 7, 10, 0,
+	0, 0, 0, 0, 0, 17, 5, 0, 0, 0, 14, 3, 0, 0, 16, 18, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 11, 2, 6, 8, 0, 1, 0, 0, 12, 0, 0,
+}}
+var haMXH = smithy.MemberHash{Seed: 79033, Slots: []uint16{
+	0, 0, 79, 0, 54, 0, 35, 0, 0, 0, 0, 0, 72, 64, 0, 0, 0, 0, 0, 0, 0, 81, 0, 45,
+	0, 0, 0, 0, 0, 0, 0, 66, 0, 61, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 71, 0, 0, 0,
+	6, 0, 0, 0, 32, 74, 76, 0, 0, 0, 0, 65, 0, 0, 0, 0, 67, 78, 0, 0, 0, 63, 0, 80,
+	0, 0, 41, 0, 0, 43, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0,
+	42, 0, 0, 62, 0, 0, 0, 56, 0, 34, 0, 19, 0, 0, 0, 0, 48, 0, 60, 0, 0, 0, 77, 38,
+	0, 47, 27, 0, 20, 0, 68, 18, 10, 0, 0, 11, 0, 59, 0, 33, 0, 0, 0, 4, 0, 23, 0, 0,
+	0, 24, 57, 0, 0, 0, 46, 0, 0, 25, 29, 0, 0, 9, 70, 0, 73, 0, 0, 0, 0, 0, 0, 53,
+	0, 0, 58, 75, 0, 39, 0, 14, 0, 2, 0, 0, 69, 31, 0, 0, 0, 52, 0, 0, 0, 16, 0, 0,
+	37, 0, 0, 15, 40, 0, 0, 0, 5, 0, 0, 0, 50, 0, 0, 0, 0, 0, 36, 1, 0, 30, 0, 0,
+	0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 8, 55, 51, 0, 0, 0, 22, 0, 82, 0, 0, 44, 13, 17,
+	0, 0, 0, 0, 0, 49, 0, 0, 3, 0, 0, 28, 0, 0, 0, 0,
+}}
+var hVJzU = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	0, 28, 0, 0, 0, 20, 0, 0, 22, 9, 24, 0, 0, 0, 0, 25, 13, 0, 0, 0, 0, 0, 5, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0,
+	0, 0, 2, 21, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 7, 0, 0, 0, 12,
+	0, 11, 0, 0, 0, 29, 0, 18, 0, 35, 0, 0, 0, 19, 39, 0, 3, 0, 0, 0, 0, 0, 0, 16,
+	0, 1, 0, 0, 37, 26, 0, 0, 38, 30, 0, 0, 0, 0, 0, 10, 4, 0, 8, 36, 0, 0, 27, 32,
+	34, 0, 0, 33, 0, 6, 0, 0,
+}}
+var hMM9i = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 6, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 10, 8, 3, 0, 0, 0, 0, 0, 0, 7,
+	1, 9, 0, 0, 0, 5, 0, 0,
+}}
+var hWKdW = smithy.MemberHash{Seed: 943, Slots: []uint16{
+	0, 27, 20, 10, 0, 0, 0, 24, 0, 6, 0, 0, 0, 29, 21, 0, 0, 26, 0, 0, 0, 7, 0, 8,
+	0, 19, 0, 2, 0, 1, 0, 23, 0, 11, 0, 0, 5, 18, 0, 15, 13, 0, 0, 16, 22, 0, 9, 0,
+	0, 14, 0, 3, 0, 17, 25, 28, 0, 0, 0, 0, 0, 12, 0, 4,
+}}
+var hxGtU = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 11, 0, 0, 0, 0, 1, 5, 0, 0, 0, 12, 0, 0, 10, 9, 2, 0, 3, 0, 0, 6, 7, 0,
+	0, 0, 0, 4, 0, 8, 0, 0,
+}}
+var htFAz = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 0, 0, 0, 1, 3, 0, 10, 0, 6, 0, 9, 0, 2, 0, 0, 5, 0, 0, 0, 8, 0, 0, 0,
+	12, 4, 0, 0, 0, 11, 0, 7,
+}}
+var hYA4v = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 2, 0, 0, 0, 3, 9, 0, 0, 0, 0, 0, 0, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7,
+	0, 0, 0, 0, 8, 0, 1, 4,
+}}
+var hYj2b = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 13, 7, 8, 0, 0, 0, 10, 0, 0, 0, 9, 14, 0,
+	16, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 6, 0, 0, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0,
+	15, 4, 19, 12, 18, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hEXrP = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	15, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 16, 0, 0, 0, 0, 5, 0, 0, 0,
+	17, 0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 0, 14, 0, 20, 13, 18, 0, 0, 4, 0, 11, 19, 0,
+	0, 12, 0, 0, 3, 0, 0, 10, 0, 8, 0, 2, 0, 0, 0, 0,
+}}
+var hYdm6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 2, 3, 0, 0, 4, 0, 0, 0, 0, 5, 0, 6, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 9,
+	0, 1, 0, 0, 0, 0, 7, 0,
+}}
+var hcsqG = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	13, 5, 0, 6, 0, 0, 0, 1, 7, 0, 9, 2, 0, 0, 0, 12, 0, 0, 0, 0, 0, 4, 3, 0,
+	11, 0, 8, 0, 10, 0, 14, 0,
+}}
+var hzy3b = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 4, 0, 0, 0, 9, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 2, 0, 8, 0, 0, 0, 0, 0,
+	0, 6, 5, 0, 0, 1, 0, 3,
+}}
+var hrBCY = smithy.MemberHash{Seed: 151, Slots: []uint16{
+	10, 0, 2, 0, 14, 13, 11, 0, 0, 0, 0, 0, 4, 0, 5, 9, 7, 0, 15, 6, 0, 0, 12, 8,
+	0, 0, 0, 1, 0, 16, 0, 3,
+}}
+var hqYIA = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 12, 0, 11, 3, 10, 0, 0, 6, 0, 0, 0, 13, 9, 0,
+	0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 17, 0, 0, 5, 8, 0, 7, 0, 0, 0, 14, 21, 20, 0,
+	0, 0, 16, 4, 0, 1, 2, 18, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hEAyX = smithy.MemberHash{Seed: 169, Slots: []uint16{
+	0, 0, 0, 8, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 21, 0, 22, 0, 0, 0, 0,
+	0, 0, 19, 15, 0, 0, 0, 0, 3, 0, 20, 18, 0, 0, 0, 0, 9, 0, 0, 13, 1, 2, 6, 0,
+	5, 17, 0, 0, 0, 0, 0, 14, 10, 0, 4, 0, 0, 16, 0, 12,
+}}
+var h0Qj7 = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 11, 12, 0, 6, 8, 0, 5, 0, 1, 7, 0, 0, 4, 14, 0, 9, 0, 0, 0, 0,
+	10, 2, 0, 0, 0, 13, 3, 0,
+}}
+var hWWO7 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 3, 0, 0, 0, 0, 2, 0, 0, 5, 0, 0, 1, 8, 0, 0, 4, 6, 0, 0, 0, 0,
+	9, 0, 0, 0, 0, 0, 7, 0,
+}}
+var hjmAi = smithy.MemberHash{Seed: 98, Slots: []uint16{
+	4, 0, 0, 0, 0, 0, 10, 1, 0, 8, 0, 9, 12, 0, 2, 6, 0, 16, 15, 13, 11, 0, 0, 0,
+	0, 14, 5, 0, 0, 7, 0, 3,
+}}
+var hs4Cq = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 1, 6, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 4, 0, 0, 0, 2, 0, 0,
+	0, 0, 0, 3, 0, 9, 5, 0,
+}}
+var h7i0o = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	8, 10, 3, 0, 6, 4, 0, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 2, 0,
+	0, 0, 0, 0, 0, 0, 9, 0,
+}}
+var h2QHl = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 0, 0, 11, 0, 6, 0, 0, 0, 0, 7, 0, 0, 0, 2, 1, 3, 0, 0, 0, 4, 5, 0,
+	10, 0, 9, 0, 0, 8, 0, 0,
+}}
+var hpnQ8 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 2, 8, 0, 0, 4, 6, 0, 0, 0, 0,
+	9, 0, 0, 0, 0, 0, 7, 0,
+}}
+
+var sUDOk = s(&iUDOk, nil, nil, kO, &eUDOk)
+var sKlua = s(&iKlua, nil, nil, kO, &eKlua)
+var sLKuA = s(&iLKuA, nil, nil, kO, &eLKuA)
+var sUKU5 = s(&iUKU5, nil, nil, kO, &eUKU5)
+var sWpST = s(&iWpST, nil, nil, kO, &eWpST)
+var s1j4v = s(&i1j4v, nil, nil, kO, &e1j4v)
+var sptw4 = s(&iptw4, nil, nil, kO, &eptw4)
+var stqbw = s(&itqbw, nil, nil, kO, &etqbw)
+var sL8dJ = s(&iL8dJ, nil, nil, kO, &eL8dJ)
+var s7S7r = s(&i7S7r, nil, nil, kO, &e7S7r)
+var sAJfE = s(&iAJfE, nil, nil, kO, &eAJfE)
+var s3Crg = s(&i3Crg, nil, nil, kO, &e3Crg)
+var szDOY = s(&izDOY, nil, nil, kO, &ezDOY)
+var sYL6Z = s(&iYL6Z, nil, nil, kO, &eYL6Z)
+var sG6Nb = s(&iG6Nb, nil, nil, kO, &eG6Nb)
+var sDMpf = s(&iDMpf, nil, nil, kO, &eDMpf)
+var sfnAo = s(&ifnAo, nil, nil, kO, &efnAo)
+var sNVjk = s(&iNVjk, nil, nil, kO, &eNVjk)
+var sP67d = s(&iP67d, nil, nil, kO, &eP67d)
+var snBcB = s(&inBcB, nil, nil, kO, &enBcB)
+var s5kgN = s(&i5kgN, nil, nil, kO, &e5kgN)
+var s29hI = s(&i29hI, nil, nil, kO, &e29hI)
+var shgIv = s(&ihgIv, nil, nil, kO, &ehgIv)
+var snwmQ = s(&inwmQ, nil, nil, kO, &enwmQ)
+var sdVW6 = s(&idVW6, nil, nil, kO, &edVW6)
+var s1TCC = s(&i1TCC, nil, nil, kO, &e1TCC)
+var sC5b8 = s(&iC5b8, nil, nil, kO, &eC5b8)
+var sd9sC = s(&id9sC, nil, nil, kO, &ed9sC)
+var suy42 = s(&iuy42, nil, nil, kV, &euy42)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var slygr = s(&ilygr, &mlygr, nil, kT, &elygr)
+var sVujY = f("accountId", &iB6R6, nil, nil, ks, &eVujY)
+var samaJ = f("status", &ic8Ol, &mc8Ol, nil, ke, &eamaJ)
+var sjo1e = f("statusReason", &iFQg1, nil, nil, ks, &ejo1e)
+var sCuIm = f("lastUpdatedTimestamp", &ioSSY, nil, nil, kt, &eCuIm)
+var s7jIh = s(&i7jIh, &m7jIh, nil, kL, &e7jIh)
+var st2MW = f("member", &ilygr, &mlygr, nil, kT, &et2MW)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var smXjj = s(&imXjj, &mmXjj, nil, kL, &emXjj)
+var sZbOX = f("member", &iB6R6, nil, nil, ks, &eZbOX)
+var swMQk = s(&iwMQk, nil, nil, ki, &ewMQk)
+var sAzR5 = s(&iAzR5, &mAzR5, nil, ke, &eAzR5)
+var sIwgP = f("PRIORITIZED", &pUnit, nil, nil, kT, &eIwgP)
+var skqO7 = f("LOWEST_PRICE", &pUnit, nil, nil, kT, &ekqO7)
+var sx8gt = s(&ix8gt, &mx8gt, nil, ke, &ex8gt)
+var sKbhd = f("SINGLE_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eKbhd)
+var sIfgj = f("MIXED_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eIfgj)
+var s6wqy = s(&i6wqy, &m6wqy, nil, ke, &e6wqy)
+var smUmN = f("TARGET_TRACKING_SCALING_CPU", &pUnit, nil, nil, kT, &emUmN)
+var sb1Jo = f("TARGET_TRACKING_SCALING_MEMORY", &pUnit, nil, nil, kT, &eb1Jo)
+var s9cYs = s(&i9cYs, nil, nil, ks, &e9cYs)
+var sji7f = s(&iji7f, &mji7f, nil, kL, &eji7f)
+var set6s = f("member", &i9cYs, nil, nil, ks, &eet6s)
+var sHIB4 = s(&iHIB4, &mHIB4, nil, kT, &eHIB4)
+var shBIy = f("desiredCapacity", &isXEj, nil, nil, ki, &ehBIy)
+var swT2K = f("minSize", &ij2a4, nil, nil, ki, &ewT2K)
+var sfQ26 = f("maxSize", &ifJyu, nil, nil, ki, &efQ26)
+var s1hv3 = f("instanceType", &icRFN, nil, nil, ks, &e1hv3)
+var sfCpf = f("allocationStrategy", &iAzR5, &mAzR5, nil, ke, &efCpf)
+var snHQu = f("estimatedInstanceHourReductionPercentage", &iOeWz, nil, nil, kx, &enHQu)
+var suGsm = f("type", &ix8gt, &mx8gt, nil, ke, &euGsm)
+var syxKN = f("mixedInstanceTypes", &idv8l, &mdv8l, nil, kL, &eyxKN)
+var sDNsN = s(&iDNsN, &mDNsN, nil, kT, &eDNsN)
+var sNQXT = f("currency", &iEoZQ, &mEoZQ, nil, ke, &eNQXT)
+var sXyRJ = f("value", &i6R8s, nil, nil, kx, &eXyRJ)
+var sMbtW = s(&iMbtW, nil, nil, ks, &eMbtW)
+var sE1ql = s(&iE1ql, &mE1ql, nil, kT, &eE1ql)
+var sx1nf = f("accountId", &iB6R6, nil, nil, ks, &ex1nf)
+var spNaH = f("autoScalingGroupArn", &i9cYs, nil, nil, ks, &epNaH)
+var ssrfW = f("autoScalingGroupName", &iMbtW, nil, nil, ks, &esrfW)
+var sCZOI = f("finding", &iffV4, &mffV4, nil, ke, &eCZOI)
+var sREOz = f("utilizationMetrics", &iFtpe, &mFtpe, nil, kL, &eREOz)
+var shKuc = f("lookBackPeriodInDays", &iy7ca, nil, nil, kx, &ehKuc)
+var sWe1H = f("currentConfiguration", &iHIB4, &mHIB4, nil, kT, &eWe1H)
+var s1DnK = f("currentInstanceGpuInfo", &iT765, &mT765, nil, kT, &e1DnK)
+var spAxT = f("recommendationOptions", &idd15, &mdd15, nil, kL, &epAxT)
+var sWTze = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &eWTze)
+var sBEVr = f("currentPerformanceRisk", &ikqoB, &mkqoB, nil, ke, &eBEVr)
+var szprr = f("effectiveRecommendationPreferences", &i67Zv, &m67Zv, nil, kT, &ezprr)
+var sI4RR = f("inferredWorkloadTypes", &iwRYO, &mwRYO, nil, kL, &eI4RR)
+var sKxON = s(&iKxON, &mKxON, nil, kT, &eKxON)
+var sPI86 = f("configuration", &iHIB4, &mHIB4, nil, kT, &ePI86)
+var svcYg = f("instanceGpuInfo", &iT765, &mT765, nil, kT, &evcYg)
+var sejel = f("projectedUtilizationMetrics", &inQzH, &mnQzH, nil, kL, &eejel)
+var sRvkT = f("performanceRisk", &idmI1, nil, nil, kx, &eRvkT)
+var sANC3 = f("rank", &i3leo, nil, nil, ki, &eANC3)
+var sjx2l = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &ejx2l)
+var soS82 = f("savingsOpportunityAfterDiscounts", &iu9rR, &mu9rR, nil, kT, &eoS82)
+var sIroR = f("migrationEffort", &ieB2s, &meB2s, nil, ke, &eIroR)
+var sdd15 = s(&idd15, &mdd15, nil, kL, &edd15)
+var sz88w = f("member", &iKxON, &mKxON, nil, kT, &ez88w)
+var sgeut = s(&igeut, &mgeut, nil, kL, &egeut)
+var swiZw = f("member", &iE1ql, &mE1ql, nil, kT, &ewiZw)
+var su9rR = s(&iu9rR, &mu9rR, nil, kT, &eu9rR)
+var sdtGW = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &edtGW)
+var sIJuW = f("estimatedMonthlySavings", &iDNsN, &mDNsN, nil, kT, &eIJuW)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var sGBdg = s(&iGBdg, &mGBdg, nil, kT, &eGBdg)
+var syQ4z = f("containerName", &ieTTt, nil, nil, ks, &eyQ4z)
+var saUYA = f("memorySizeConfiguration", &i7zDd, &m7zDd, nil, kT, &eaUYA)
+var sYRh2 = f("cpu", &iixqF, nil, nil, ki, &eYRh2)
+var sKlBk = s(&iKlBk, &mKlBk, nil, kL, &eKlBk)
+var sd9XJ = f("member", &iGBdg, &mGBdg, nil, kT, &ed9XJ)
+var seTTt = s(&ieTTt, nil, nil, ks, &eeTTt)
+var sSNsT = s(&iSNsT, &mSNsT, nil, kT, &eSNsT)
+var scMlc = f("containerName", &ieTTt, nil, nil, ks, &ecMlc)
+var s8Xjs = f("memorySizeConfiguration", &i7zDd, &m7zDd, nil, kT, &e8Xjs)
+var s3F0M = f("cpu", &iixqF, nil, nil, ki, &e3F0M)
+var sfsHL = s(&ifsHL, &mfsHL, nil, kL, &efsHL)
+var sH7I2 = f("member", &iSNsT, &mSNsT, nil, kT, &eH7I2)
+var sVuRg = s(&iVuRg, nil, nil, ki, &eVuRg)
+var svceA = s(&ivceA, &mvceA, nil, ke, &evceA)
+var sLb7z = f("AWS_ARM64", &pUnit, nil, nil, kT, &eLb7z)
+var svvWU = f("CURRENT", &pUnit, nil, nil, kT, &evvWU)
+var s3mFU = s(&i3mFU, &m3mFU, nil, kL, &e3mFU)
+var ssyHw = f("member", &ivceA, &mvceA, nil, ke, &esyHw)
+var sTBP5 = s(&iTBP5, nil, nil, kt, &eTBP5)
+var sEoZQ = s(&iEoZQ, &mEoZQ, nil, ke, &eEoZQ)
+var s8CeM = f("USD", &pUnit, nil, nil, kT, &e8CeM)
+var smkzN = f("CNY", &pUnit, nil, nil, kT, &emkzN)
+var sPUxo = s(&iPUxo, nil, nil, ks, &ePUxo)
+var stRGS = s(&itRGS, nil, nil, ks, &etRGS)
+var skqoB = s(&ikqoB, &mkqoB, nil, ke, &ekqoB)
+var sM1Kq = f("VERY_LOW", &pUnit, nil, nil, kT, &eM1Kq)
+var sV2mf = f("LOW", &pUnit, nil, nil, kT, &eV2mf)
+var sfV3b = f("MEDIUM", &pUnit, nil, nil, kT, &efV3b)
+var st2Jr = f("HIGH", &pUnit, nil, nil, kT, &et2Jr)
+var skn0d = s(&ikn0d, &mkn0d, nil, kT, &ekn0d)
+var sESo3 = f("high", &iTlkx, nil, nil, kl, &eESo3)
+var sEO0g = f("medium", &iWHtL, nil, nil, kl, &eEO0g)
+var skGCE = f("low", &iOoo1, nil, nil, kl, &ekGCE)
+var sfKtD = f("veryLow", &iLQv3, nil, nil, kl, &efKtD)
+var sPd3o = s(&iPd3o, &mPd3o, nil, ke, &ePd3o)
+var ssEr9 = f("PERCENT_30", &pUnit, nil, nil, kT, &esEr9)
+var sYdiT = f("PERCENT_20", &pUnit, nil, nil, kT, &eYdiT)
+var sTWwh = f("PERCENT_10", &pUnit, nil, nil, kT, &eTWwh)
+var sa887 = f("PERCENT_0", &pUnit, nil, nil, kT, &ea887)
+var sXF2L = s(&iXF2L, &mXF2L, nil, ke, &eXF2L)
+var sCGKe = f("CPU_UTILIZATION", &pUnit, nil, nil, kT, &eCGKe)
+var sHZlY = f("MEMORY_UTILIZATION", &pUnit, nil, nil, kT, &eHZlY)
+var s6cB7 = s(&i6cB7, &m6cB7, nil, kT, &e6cB7)
+var sienO = f("threshold", &iO56o, &mO56o, nil, ke, &eienO)
+var sQgz2 = f("headroom", &iPd3o, &mPd3o, nil, ke, &eQgz2)
+var sO56o = s(&iO56o, &mO56o, nil, ke, &eO56o)
+var sq1VZ = f("P90", &pUnit, nil, nil, kT, &eq1VZ)
+var sghcW = f("P95", &pUnit, nil, nil, kT, &eghcW)
+var sgIMe = f("P99_5", &pUnit, nil, nil, kT, &egIMe)
+var sU6Kk = s(&iU6Kk, nil, nil, ks, &eU6Kk)
+var sysJq = s(&iysJq, nil, nil, ks, &eysJq)
+var sXrV4 = s(&iXrV4, &mXrV4, nil, kT, &eXrV4)
+var suFRv = f("storageType", &ikpP5, nil, nil, ks, &euFRv)
+var ssXli = f("allocatedStorage", &iwMQk, nil, nil, ki, &esXli)
+var sbtzX = f("iops", &iMQDp, nil, nil, ki, &ebtzX)
+var sT7PZ = f("maxAllocatedStorage", &iMmUL, nil, nil, ki, &eT7PZ)
+var slgeu = f("storageThroughput", &i9EhU, nil, nil, ki, &elgeu)
+var ssXEj = s(&isXEj, nil, nil, ki, &esXEj)
+var sjhgK = s(&ijhgK, nil, nil, ks, &ejhgK)
+var sgdHY = s(&igdHY, nil, nil, ks, &egdHY)
+var sZVyd = s(&iZVyd, nil, nil, ks, &eZVyd)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var stqle = f("SAVINGS_VALUE", &pUnit, nil, nil, kT, &etqle)
+var sMFi0 = f("SAVINGS_VALUE_AFTER_DISCOUNT", &pUnit, nil, nil, kT, &eMFi0)
+var sV0mI = s(&iV0mI, &mV0mI, nil, kT, &eV0mI)
+var szLwG = f("savingsEstimationMode", &itqwZ, &mtqwZ, nil, kT, &ezLwG)
+var sAdrY = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &eAdrY)
+var sKflF = s(&iKflF, &mKflF, nil, kT, &eKflF)
+var sHP2A = f("currency", &iEoZQ, &mEoZQ, nil, ke, &eHP2A)
+var seISp = f("value", &i6R8s, nil, nil, kx, &eeISp)
+var sjJCX = s(&ijJCX, &mjJCX, nil, kT, &ejJCX)
+var smC71 = f("name", &i4UVY, &m4UVY, nil, ke, &emC71)
+var sGdCE = f("values", &iCagl, &mCagl, nil, kL, &eGdCE)
+var s4UVY = s(&i4UVY, &m4UVY, nil, ke, &e4UVY)
+var sOUI6 = f("FINDING", &pUnit, nil, nil, kT, &eOUI6)
+var s7Djh = s(&i7Djh, &m7Djh, nil, kL, &e7Djh)
+var sghX3 = f("member", &ijJCX, &mjJCX, nil, kT, &eghX3)
+var szcm7 = s(&izcm7, &mzcm7, nil, ke, &ezcm7)
+var sQYDN = f("OPTIMIZED", &pUnit, nil, nil, kT, &eQYDN)
+var sZ9fS = f("NOT_OPTIMIZED", &pUnit, nil, nil, kT, &eZ9fS)
+var sql5z = s(&iql5z, &mql5z, nil, ke, &eql5z)
+var se7Rg = f("VOLUME_READ_OPS_PER_SECOND", &pUnit, nil, nil, kT, &ee7Rg)
+var ssHIa = f("VOLUME_WRITE_OPS_PER_SECOND", &pUnit, nil, nil, kT, &esHIa)
+var swmrB = f("VOLUME_READ_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &ewmrB)
+var sOUWV = f("VOLUME_WRITE_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eOUWV)
+var sRiBM = f("VOLUME_IOPS_EXCEEDED", &pUnit, nil, nil, kT, &eRiBM)
+var sddYI = f("VOLUME_THROUGHPUT_EXCEEDED", &pUnit, nil, nil, kT, &eddYI)
+var svYZ3 = f("VOLUME_CONSUMED_BYTES", &pUnit, nil, nil, kT, &evYZ3)
+var stqwZ = s(&itqwZ, &mtqwZ, nil, kT, &etqwZ)
+var sBZuu = f("source", &iI1wy, &mI1wy, nil, ke, &eBZuu)
+var sI1wy = s(&iI1wy, &mI1wy, nil, ke, &eI1wy)
+var stvAi = f("PUBLIC_PRICING", &pUnit, nil, nil, kT, &etvAi)
+var svpp0 = f("COST_EXPLORER_RIGHTSIZING", &pUnit, nil, nil, kT, &evpp0)
+var spYlN = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &epYlN)
+var sbmBC = s(&ibmBC, &mbmBC, nil, kT, &ebmBC)
+var sba9m = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eba9m)
+var sPWrX = f("estimatedMonthlySavings", &iKflF, &mKflF, nil, kT, &ePWrX)
+var soPsr = s(&ioPsr, &moPsr, nil, kT, &eoPsr)
+var seWLB = f("name", &iql5z, &mql5z, nil, ke, &eeWLB)
+var sjPMZ = f("statistic", &ifyzI, &mfyzI, nil, ke, &ejPMZ)
+var sBCMq = f("value", &iIRbA, nil, nil, kx, &eBCMq)
+var stZ6g = s(&itZ6g, &mtZ6g, nil, kL, &etZ6g)
+var sg9zA = f("member", &ioPsr, &moPsr, nil, kT, &eg9zA)
+var s7XBb = s(&i7XBb, &m7XBb, nil, kT, &e7XBb)
+var s9eC5 = f("savingsEstimationMode", &irZZJ, &mrZZJ, nil, kT, &e9eC5)
+var sao7V = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &eao7V)
+var sedkP = s(&iedkP, &medkP, nil, kT, &eedkP)
+var stXNo = f("currency", &iEoZQ, &mEoZQ, nil, ke, &etXNo)
+var s1mPW = f("value", &i6R8s, nil, nil, kx, &e1mPW)
+var srZZJ = s(&irZZJ, &mrZZJ, nil, kT, &erZZJ)
+var szoBD = f("source", &iWhZ7, &mWhZ7, nil, ke, &ezoBD)
+var sWhZ7 = s(&iWhZ7, &mWhZ7, nil, ke, &eWhZ7)
+var sArdu = f("PUBLIC_PRICING", &pUnit, nil, nil, kT, &eArdu)
+var sVY9v = f("COST_EXPLORER_RIGHTSIZING", &pUnit, nil, nil, kT, &eVY9v)
+var su3Fu = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &eu3Fu)
+var sSgcK = s(&iSgcK, &mSgcK, nil, kT, &eSgcK)
+var sl3z0 = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &el3z0)
+var sykiX = f("estimatedMonthlySavings", &iedkP, &medkP, nil, kT, &eykiX)
+var sWPsU = s(&iWPsU, &mWPsU, nil, ke, &eWPsU)
+var sbZT6 = f("EC2", &pUnit, nil, nil, kT, &ebZT6)
+var svLy8 = f("FARGATE", &pUnit, nil, nil, kT, &evLy8)
+var sLhzX = s(&iLhzX, &mLhzX, nil, ke, &eLhzX)
+var sjlE5 = f("CPU", &pUnit, nil, nil, kT, &ejlE5)
+var skPWa = f("MEMORY", &pUnit, nil, nil, kT, &ekPWa)
+var s7Bfk = s(&i7Bfk, &m7Bfk, nil, ke, &e7Bfk)
+var sDrj7 = f("MAXIMUM", &pUnit, nil, nil, kT, &eDrj7)
+var sqZcE = f("AVERAGE", &pUnit, nil, nil, kT, &eqZcE)
+var sFYoM = s(&iFYoM, &mFYoM, nil, kT, &eFYoM)
+var s2Uzl = f("name", &iLhzX, &mLhzX, nil, ke, &e2Uzl)
+var sx0sY = f("timestamps", &itfZq, &mtfZq, nil, kL, &ex0sY)
+var sOdfg = f("upperBoundValues", &iMC5D, &mMC5D, nil, kL, &eOdfg)
+var st3DJ = f("lowerBoundValues", &iMC5D, &mMC5D, nil, kL, &et3DJ)
+var sjBsN = s(&ijBsN, &mjBsN, nil, kL, &ejBsN)
+var sQaG7 = f("member", &iFYoM, &mFYoM, nil, kT, &eQaG7)
+var slWz7 = s(&ilWz7, &mlWz7, nil, kT, &elWz7)
+var s5yeY = f("name", &iLhzX, &mLhzX, nil, ke, &e5yeY)
+var s94zS = f("statistic", &i7Bfk, &m7Bfk, nil, ke, &e94zS)
+var s7TA4 = f("lowerBoundValue", &iQAZJ, nil, nil, kx, &e7TA4)
+var snGdV = f("upperBoundValue", &iNfVD, nil, nil, kx, &enGdV)
+var sAWWM = s(&iAWWM, &mAWWM, nil, kL, &eAWWM)
+var s3DWH = f("member", &ilWz7, &mlWz7, nil, kT, &e3DWH)
+var s0Yit = s(&i0Yit, &m0Yit, nil, kT, &e0Yit)
+var scteU = f("serviceArn", &itfL7, nil, nil, ks, &ecteU)
+var suSYo = f("accountId", &iB6R6, nil, nil, ks, &euSYo)
+var smGzs = f("currentServiceConfiguration", &iJZll, &mJZll, nil, kT, &emGzs)
+var sbnME = f("utilizationMetrics", &iXRTF, &mXRTF, nil, kL, &ebnME)
+var symk2 = f("lookbackPeriodInDays", &iy7ca, nil, nil, kx, &eymk2)
+var s401J = f("launchType", &iWPsU, &mWPsU, nil, ke, &e401J)
+var s1r39 = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &e1r39)
+var sfDKN = f("finding", &idqTw, &mdqTw, nil, ke, &efDKN)
+var s1oRU = f("findingReasonCodes", &ilgmY, &mlgmY, nil, kL, &e1oRU)
+var siggP = f("serviceRecommendationOptions", &iOIyn, &mOIyn, nil, kL, &eiggP)
+var suMVm = f("currentPerformanceRisk", &ikqoB, &mkqoB, nil, ke, &euMVm)
+var sQMgw = f("effectiveRecommendationPreferences", &i7XBb, &m7XBb, nil, kT, &eQMgw)
+var sgNZk = f("tags", &ioKcR, &moKcR, nil, kL, &egNZk)
+var slk56 = s(&ilk56, &mlk56, nil, kT, &elk56)
+var szNjY = f("name", &iG22P, &mG22P, nil, ke, &ezNjY)
+var shySC = f("values", &iCagl, &mCagl, nil, kL, &ehySC)
+var sG22P = s(&iG22P, &mG22P, nil, ke, &eG22P)
+var skSUn = f("FINDING", &pUnit, nil, nil, kT, &ekSUn)
+var sbweb = f("FINDING_REASON_CODE", &pUnit, nil, nil, kT, &ebweb)
+var sfbYi = s(&ifbYi, &mfbYi, nil, kL, &efbYi)
+var suSpg = f("member", &ilk56, &mlk56, nil, kT, &euSpg)
+var sdqTw = s(&idqTw, &mdqTw, nil, ke, &edqTw)
+var sdoQ6 = f("OPTIMIZED", &pUnit, nil, nil, kT, &edoQ6)
+var sncd2 = f("UNDER_PROVISIONED", &pUnit, nil, nil, kT, &encd2)
+var sSyVL = f("OVER_PROVISIONED", &pUnit, nil, nil, kT, &eSyVL)
+var sbPuN = s(&ibPuN, &mbPuN, nil, ke, &ebPuN)
+var sivrT = f("MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eivrT)
+var sM8wA = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eM8wA)
+var sOmpT = f("CPU_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eOmpT)
+var swiTH = f("CPU_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ewiTH)
+var slgmY = s(&ilgmY, &mlgmY, nil, kL, &elgmY)
+var sV1yf = f("member", &ibPuN, &mbPuN, nil, ke, &eV1yf)
+var sxdg2 = s(&ixdg2, &mxdg2, nil, kT, &exdg2)
+var svnSR = f("memory", &iiZTA, nil, nil, ki, &evnSR)
+var szjAL = f("cpu", &iixqF, nil, nil, ki, &ezjAL)
+var sXTBE = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eXTBE)
+var sXenh = f("savingsOpportunityAfterDiscounts", &iSgcK, &mSgcK, nil, kT, &eXenh)
+var sQ8On = f("projectedUtilizationMetrics", &iAWWM, &mAWWM, nil, kL, &eQ8On)
+var syJUQ = f("containerRecommendations", &ifsHL, &mfsHL, nil, kL, &eyJUQ)
+var sOIyn = s(&iOIyn, &mOIyn, nil, kL, &eOIyn)
+var sma7d = f("member", &ixdg2, &mxdg2, nil, kT, &ema7d)
+var sbeY1 = s(&ibeY1, &mbeY1, nil, kL, &ebeY1)
+var szofM = f("member", &i0Yit, &m0Yit, nil, kT, &ezofM)
+var sDGLF = s(&iDGLF, &mDGLF, nil, kT, &eDGLF)
+var s9hOr = f("recommendedCpuUnits", &iVuRg, nil, nil, ki, &e9hOr)
+var sxuwO = f("recommendedMemorySize", &iF0Ze, nil, nil, ki, &exuwO)
+var s0Tcc = f("projectedMetrics", &ijBsN, &mjBsN, nil, kL, &e0Tcc)
+var sp9Q1 = s(&ip9Q1, &mp9Q1, nil, kL, &ep9Q1)
+var saBZf = f("member", &iDGLF, &mDGLF, nil, kT, &eaBZf)
+var s6jE5 = s(&i6jE5, &m6jE5, nil, kT, &e6jE5)
+var sZycA = f("name", &iLhzX, &mLhzX, nil, ke, &eZycA)
+var sTbmZ = f("statistic", &i7Bfk, &m7Bfk, nil, ke, &eTbmZ)
+var soixC = f("value", &iIRbA, nil, nil, kx, &eoixC)
+var sXRTF = s(&iXRTF, &mXRTF, nil, kL, &eXRTF)
+var seUF1 = f("member", &i6jE5, &m6jE5, nil, kT, &eeUF1)
+var sIF7T = s(&iIF7T, &mIF7T, nil, kT, &eIF7T)
+var sfX7E = f("name", &ieQVG, &meQVG, nil, ke, &efX7E)
+var sJUxl = f("includeList", &iwLAH, &mwLAH, nil, kL, &eJUxl)
+var sDos2 = f("effectiveIncludeList", &iwLAH, &mwLAH, nil, kL, &eDos2)
+var sptS5 = f("excludeList", &iwLAH, &mwLAH, nil, kL, &eptS5)
+var sb7zA = s(&ib7zA, &mb7zA, nil, kL, &eb7zA)
+var s0csm = f("member", &iIF7T, &mIF7T, nil, kT, &e0csm)
+var s67Zv = s(&i67Zv, &m67Zv, nil, kT, &e67Zv)
+var s6O9A = f("cpuVendorArchitectures", &i3mFU, &m3mFU, nil, kL, &e6O9A)
+var sOdgN = f("enhancedInfrastructureMetrics", &ieXAT, &meXAT, nil, ke, &eOdgN)
+var swZsW = f("inferredWorkloadTypes", &ilbSH, &mlbSH, nil, ke, &ewZsW)
+var sAqi8 = f("externalMetricsPreference", &ic7Ws, &mc7Ws, nil, kT, &eAqi8)
+var sH6y3 = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &eH6y3)
+var swTt4 = f("utilizationPreferences", &iw8fb, &mw8fb, nil, kL, &ewTt4)
+var sWUtE = f("preferredResources", &ib7zA, &mb7zA, nil, kL, &eWUtE)
+var sPNXb = f("savingsEstimationMode", &ix3gn, &mx3gn, nil, kT, &ePNXb)
+var smjOL = s(&imjOL, nil, nil, ks, &emjOL)
+var s5lJn = s(&i5lJn, nil, nil, ks, &e5lJn)
+var seXAT = s(&ieXAT, &meXAT, nil, ke, &eeXAT)
+var sa4qp = f("ACTIVE", &pUnit, nil, nil, kT, &ea4qp)
+var sAarm = f("INACTIVE", &pUnit, nil, nil, kT, &eAarm)
+var s9aJB = s(&i9aJB, &m9aJB, nil, kT, &e9aJB)
+var sf6qD = f("name", &iWpKM, &mWpKM, nil, ke, &ef6qD)
+var stX5x = f("values", &iCagl, &mCagl, nil, kL, &etX5x)
+var sWpKM = s(&iWpKM, &mWpKM, nil, ke, &eWpKM)
+var seMsv = f("STATUS", &pUnit, nil, nil, kT, &eeMsv)
+var sFy7U = s(&iFy7U, &mFy7U, nil, kL, &eFy7U)
+var s0P6d = f("member", &i9aJB, &m9aJB, nil, kT, &e0P6d)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sKyBQ = s(&iKyBQ, &mKyBQ, nil, kT, &eKyBQ)
+var s3J2C = f("currency", &iEoZQ, &mEoZQ, nil, ke, &e3J2C)
+var sQE7O = f("value", &i6R8s, nil, nil, kx, &eQE7O)
+var sEJXo = s(&iEJXo, &mEJXo, nil, ke, &eEJXo)
+var sCwpm = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eCwpm)
+var sv5aU = f("AUTO_SCALING_GROUP_ARN", &pUnit, nil, nil, kT, &ev5aU)
+var srM3V = f("AUTO_SCALING_GROUP_NAME", &pUnit, nil, nil, kT, &erM3V)
+var szIEl = f("FINDING", &pUnit, nil, nil, kT, &ezIEl)
+var sHgAt = f("UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eHgAt)
+var sVCXz = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &eVCXz)
+var snSea = f("UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &enSea)
+var shYIj = f("UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &ehYIj)
+var sEEEc = f("UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eEEEc)
+var s3QDD = f("UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e3QDD)
+var s9veA = f("UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e9veA)
+var suGtW = f("UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &euGtW)
+var sR4am = f("UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eR4am)
+var sBGJO = f("UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eBGJO)
+var sETAA = f("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eETAA)
+var s6Pg1 = f("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e6Pg1)
+var s8XIn = f("UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e8XIn)
+var sfgg0 = f("UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &efgg0)
+var srNIc = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &erNIc)
+var sSrnb = f("CURRENT_CONFIGURATION_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eSrnb)
+var scnWL = f("CURRENT_CONFIGURATION_DESIRED_CAPACITY", &pUnit, nil, nil, kT, &ecnWL)
+var s3dUD = f("CURRENT_CONFIGURATION_MIN_SIZE", &pUnit, nil, nil, kT, &e3dUD)
+var sqfDU = f("CURRENT_CONFIGURATION_MAX_SIZE", &pUnit, nil, nil, kT, &eqfDU)
+var sbHMQ = f("CURRENT_CONFIGURATION_ALLOCATION_STRATEGY", &pUnit, nil, nil, kT, &ebHMQ)
+var sEFSM = f("CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES", &pUnit, nil, nil, kT, &eEFSM)
+var sOPTa = f("CURRENT_CONFIGURATION_TYPE", &pUnit, nil, nil, kT, &eOPTa)
+var spWWg = f("CURRENT_ON_DEMAND_PRICE", &pUnit, nil, nil, kT, &epWWg)
+var sG2Z6 = f("CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eG2Z6)
+var sZsCx = f("CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eZsCx)
+var sUrK5 = f("CURRENT_VCPUS", &pUnit, nil, nil, kT, &eUrK5)
+var skPnQ = f("CURRENT_MEMORY", &pUnit, nil, nil, kT, &ekPnQ)
+var srgtO = f("CURRENT_STORAGE", &pUnit, nil, nil, kT, &ergtO)
+var sxbkz = f("CURRENT_NETWORK", &pUnit, nil, nil, kT, &exbkz)
+var sLWVl = f("RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eLWVl)
+var s80uR = f("RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY", &pUnit, nil, nil, kT, &e80uR)
+var stwz3 = f("RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE", &pUnit, nil, nil, kT, &etwz3)
+var suqn2 = f("RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE", &pUnit, nil, nil, kT, &euqn2)
+var sSPnj = f("RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE", &pUnit, nil, nil, kT, &eSPnj)
+var sqWgd = f("RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY", &pUnit, nil, nil, kT, &eqWgd)
+var sjn9K = f("RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES", &pUnit, nil, nil, kT, &ejn9K)
+var stC9T = f("RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE", &pUnit, nil, nil, kT, &etC9T)
+var sOKrX = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eOKrX)
+var s3HPL = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &e3HPL)
+var spsvU = f("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &epsvU)
+var sgiDv = f("RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE", &pUnit, nil, nil, kT, &egiDv)
+var s56zW = f("RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &e56zW)
+var sFsg8 = f("RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eFsg8)
+var sj8Ns = f("RECOMMENDATION_OPTIONS_VCPUS", &pUnit, nil, nil, kT, &ej8Ns)
+var s1yJp = f("RECOMMENDATION_OPTIONS_MEMORY", &pUnit, nil, nil, kT, &e1yJp)
+var sMtLP = f("RECOMMENDATION_OPTIONS_STORAGE", &pUnit, nil, nil, kT, &eMtLP)
+var sC9Gm = f("RECOMMENDATION_OPTIONS_NETWORK", &pUnit, nil, nil, kT, &eC9Gm)
+var sa3bO = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &ea3bO)
+var sda6P = f("CURRENT_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &eda6P)
+var sG6L2 = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eG6L2)
+var sBl8w = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &eBl8w)
+var sI905 = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &eI905)
+var slCrT = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", &pUnit, nil, nil, kT, &elCrT)
+var s0gQ9 = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", &pUnit, nil, nil, kT, &e0gQ9)
+var saDLR = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &eaDLR)
+var syJo3 = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES", &pUnit, nil, nil, kT, &eyJo3)
+var sMYV5 = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", &pUnit, nil, nil, kT, &eMYV5)
+var sQl77 = f("INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &eQl77)
+var sdG60 = f("RECOMMENDATION_OPTIONS_MIGRATION_EFFORT", &pUnit, nil, nil, kT, &edG60)
+var sh7md = f("CURRENT_INSTANCE_GPU_INFO", &pUnit, nil, nil, kT, &eh7md)
+var sfMNI = f("RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO", &pUnit, nil, nil, kT, &efMNI)
+var sC8ex = f("UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &eC8ex)
+var s7GDG = f("UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &e7GDG)
+var sp010 = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM", &pUnit, nil, nil, kT, &ep010)
+var sPSw6 = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &ePSw6)
+var s2a2d = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &e2a2d)
+var srWdJ = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &erWdJ)
+var skHVb = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &ekHVb)
+var s3NGp = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e3NGp)
+var sgWVX = s(&igWVX, &mgWVX, nil, kL, &egWVX)
+var sTfNZ = f("member", &iEJXo, &mEJXo, nil, ke, &eTfNZ)
+var swsum = s(&iwsum, &mwsum, nil, ke, &ewsum)
+var sO6KJ = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eO6KJ)
+var s3mZY = f("SERVICE_ARN", &pUnit, nil, nil, kT, &e3mZY)
+var s7IdG = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &e7IdG)
+var sWAKL = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &eWAKL)
+var sxiST = f("LAUNCH_TYPE", &pUnit, nil, nil, kT, &exiST)
+var s8g1D = f("CURRENT_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &e8g1D)
+var stAXM = f("CURRENT_SERVICE_CONFIGURATION_MEMORY", &pUnit, nil, nil, kT, &etAXM)
+var s9bdz = f("CURRENT_SERVICE_CONFIGURATION_CPU", &pUnit, nil, nil, kT, &e9bdz)
+var s0Wvh = f("CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN", &pUnit, nil, nil, kT, &e0Wvh)
+var sHaMA = f("CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION", &pUnit, nil, nil, kT, &eHaMA)
+var snjLU = f("CURRENT_SERVICE_CONTAINER_CONFIGURATIONS", &pUnit, nil, nil, kT, &enjLU)
+var so4zS = f("UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eo4zS)
+var s0Vg4 = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &e0Vg4)
+var sWutf = f("FINDING", &pUnit, nil, nil, kT, &eWutf)
+var sZkDj = f("FINDING_REASON_CODES", &pUnit, nil, nil, kT, &eZkDj)
+var smagt = f("RECOMMENDATION_OPTIONS_MEMORY", &pUnit, nil, nil, kT, &emagt)
+var sHJ9P = f("RECOMMENDATION_OPTIONS_CPU", &pUnit, nil, nil, kT, &eHJ9P)
+var syNsB = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eyNsB)
+var sChDG = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &eChDG)
+var ssfJC = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &esfJC)
+var sRfMu = f("RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS", &pUnit, nil, nil, kT, &eRfMu)
+var sqbU5 = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eqbU5)
+var spTcI = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &epTcI)
+var sVizl = f("TAGS", &pUnit, nil, nil, kT, &eVizl)
+var sG25J = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &eG25J)
+var sDoTF = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &eDoTF)
+var sGM6k = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eGM6k)
+var s9dXA = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e9dXA)
+var sKguN = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", &pUnit, nil, nil, kT, &eKguN)
+var sfOc0 = s(&ifOc0, &mfOc0, nil, kL, &efOc0)
+var ssk82 = f("member", &iwsum, &mwsum, nil, ke, &esk82)
+var sKY49 = s(&iKY49, &mKY49, nil, ke, &eKY49)
+var sXdb8 = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eXdb8)
+var sO31D = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &eO31D)
+var sGfJL = f("RESOURCE_ID", &pUnit, nil, nil, kT, &eGfJL)
+var sRbxS = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &eRbxS)
+var sbadV = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &ebadV)
+var sOqVK = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &eOqVK)
+var sKG15 = f("SAVINGS_OPPORTUNITY", &pUnit, nil, nil, kT, &eKG15)
+var s4wHI = f("SAVINGS_OPPORTUNITY_AFTER_DISCOUNT", &pUnit, nil, nil, kT, &e4wHI)
+var sUg7C = f("UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eUg7C)
+var sWZ2A = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &eWZ2A)
+var sCs9Y = f("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eCs9Y)
+var sofPV = f("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eofPV)
+var sUAdT = f("UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM", &pUnit, nil, nil, kT, &eUAdT)
+var skEKq = f("UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM", &pUnit, nil, nil, kT, &ekEKq)
+var se3iu = f("UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM", &pUnit, nil, nil, kT, &ee3iu)
+var sGQOj = f("UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eGQOj)
+var sEv8S = f("UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eEv8S)
+var sHqdX = f("UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM", &pUnit, nil, nil, kT, &eHqdX)
+var smXvo = f("UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM", &pUnit, nil, nil, kT, &emXvo)
+var sR6l6 = f("UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM", &pUnit, nil, nil, kT, &eR6l6)
+var sUrig = f("UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM", &pUnit, nil, nil, kT, &eUrig)
+var s1CEF = f("UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM", &pUnit, nil, nil, kT, &e1CEF)
+var sC85D = f("UTILIZATION_METRICS_NEW_CONNECTIONS_SUM", &pUnit, nil, nil, kT, &eC85D)
+var soVAV = f("UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM", &pUnit, nil, nil, kT, &eoVAV)
+var stREA = f("UTILIZATION_METRICS_CACHE_HITS_SUM", &pUnit, nil, nil, kT, &etREA)
+var sYyEx = f("UTILIZATION_METRICS_CACHE_MISSES_SUM", &pUnit, nil, nil, kT, &eYyEx)
+var suk3l = f("UTILIZATION_METRICS_KEYSPACE_HITS_SUM", &pUnit, nil, nil, kT, &euk3l)
+var sY6XB = f("UTILIZATION_METRICS_KEYSPACE_MISSES_SUM", &pUnit, nil, nil, kT, &eY6XB)
+var sI2nL = f("UTILIZATION_METRICS_IS_IDLE_MINIMUM", &pUnit, nil, nil, kT, &eI2nL)
+var siRWe = f("UTILIZATION_METRICS_USER_CONNECTED_SUM", &pUnit, nil, nil, kT, &eiRWe)
+var sOhrS = f("UTILIZATION_METRICS_INVOCATIONS_SUM", &pUnit, nil, nil, kT, &eOhrS)
+var s56ps = f("UTILIZATION_METRICS_GET_TYPE_CMDS_SUM", &pUnit, nil, nil, kT, &e56ps)
+var sXkkG = f("UTILIZATION_METRICS_SET_TYPE_CMDS_SUM", &pUnit, nil, nil, kT, &eXkkG)
+var sQ2Nn = f("UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM", &pUnit, nil, nil, kT, &eQ2Nn)
+var sMPew = f("UTILIZATION_METRICS_CURR_CONNECTIONS_SUM", &pUnit, nil, nil, kT, &eMPew)
+var sKBCZ = f("UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM", &pUnit, nil, nil, kT, &eKBCZ)
+var sDKL5 = f("FINDING", &pUnit, nil, nil, kT, &eDKL5)
+var sh8Yx = f("FINDING_DESCRIPTION", &pUnit, nil, nil, kT, &eh8Yx)
+var smoQR = f("TAGS", &pUnit, nil, nil, kT, &emoQR)
+var sveuq = f("UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM", &pUnit, nil, nil, kT, &eveuq)
+var sm0xo = s(&im0xo, &mm0xo, nil, kL, &em0xo)
+var sjJbm = f("member", &iKY49, &mKY49, nil, ke, &ejJbm)
+var sJFBw = s(&iJFBw, &mJFBw, nil, ke, &eJFBw)
+var sDkD9 = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eDkD9)
+var sAkZm = f("INSTANCE_ARN", &pUnit, nil, nil, kT, &eAkZm)
+var sAPJI = f("INSTANCE_NAME", &pUnit, nil, nil, kT, &eAPJI)
+var ssZ1Z = f("FINDING", &pUnit, nil, nil, kT, &esZ1Z)
+var sahRk = f("Finding_Reason_Codes", &pUnit, nil, nil, kT, &eahRk)
+var sSmUp = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &eSmUp)
+var sr8hs = f("CURRENT_INSTANCE_TYPE", &pUnit, nil, nil, kT, &er8hs)
+var sbUSa = f("UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &ebUSa)
+var sks7E = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &eks7E)
+var sEud6 = f("UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eEud6)
+var sLPI2 = f("UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eLPI2)
+var so5ZT = f("UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eo5ZT)
+var sIy5p = f("UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eIy5p)
+var sNxaC = f("UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eNxaC)
+var sQZSv = f("UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eQZSv)
+var sIhLC = f("UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eIhLC)
+var sjXuG = f("UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &ejXuG)
+var s5zbv = f("UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e5zbv)
+var s0K9s = f("UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e0K9s)
+var soY3Y = f("UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eoY3Y)
+var slAk1 = f("UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &elAk1)
+var sKoKl = f("CURRENT_ON_DEMAND_PRICE", &pUnit, nil, nil, kT, &eKoKl)
+var sWVSY = f("CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eWVSY)
+var s7shq = f("CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &e7shq)
+var s1K78 = f("CURRENT_VCPUS", &pUnit, nil, nil, kT, &e1K78)
+var sGmwc = f("CURRENT_MEMORY", &pUnit, nil, nil, kT, &eGmwc)
+var sHiWu = f("CURRENT_STORAGE", &pUnit, nil, nil, kT, &eHiWu)
+var sKLyr = f("CURRENT_NETWORK", &pUnit, nil, nil, kT, &eKLyr)
+var siwuM = f("RECOMMENDATION_OPTIONS_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eiwuM)
+var sDqqa = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eDqqa)
+var sCVBd = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &eCVBd)
+var sPhRW = f("RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES", &pUnit, nil, nil, kT, &ePhRW)
+var suajY = f("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &euajY)
+var sDd9A = f("RECOMMENDATION_OPTIONS_VCPUS", &pUnit, nil, nil, kT, &eDd9A)
+var s10LU = f("RECOMMENDATION_OPTIONS_MEMORY", &pUnit, nil, nil, kT, &e10LU)
+var svZP2 = f("RECOMMENDATION_OPTIONS_STORAGE", &pUnit, nil, nil, kT, &evZP2)
+var sbkk0 = f("RECOMMENDATION_OPTIONS_NETWORK", &pUnit, nil, nil, kT, &ebkk0)
+var sHhIJ = f("RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE", &pUnit, nil, nil, kT, &eHhIJ)
+var sohk4 = f("RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eohk4)
+var sIldW = f("RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE", &pUnit, nil, nil, kT, &eIldW)
+var snfwz = f("RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN", &pUnit, nil, nil, kT, &enfwz)
+var sqTz5 = f("RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE", &pUnit, nil, nil, kT, &eqTz5)
+var spLRK = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &epLRK)
+var s8jaD = f("CURRENT_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &e8jaD)
+var s5THD = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &e5THD)
+var s4THl = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &e4THl)
+var sgvwS = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &egvwS)
+var surhu = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", &pUnit, nil, nil, kT, &eurhu)
+var s1k9V = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", &pUnit, nil, nil, kT, &e1k9V)
+var szezl = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &ezezl)
+var sdASl = f("INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &edASl)
+var sTiKR = f("RECOMMENDATION_OPTIONS_MIGRATION_EFFORT", &pUnit, nil, nil, kT, &eTiKR)
+var sCLWn = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE", &pUnit, nil, nil, kT, &eCLWn)
+var sDWou = f("TAGS", &pUnit, nil, nil, kT, &eDWou)
+var sEQ0n = f("INSTANCE_STATE", &pUnit, nil, nil, kT, &eEQ0n)
+var sqJuS = f("EXTERNAL_METRIC_STATUS_CODE", &pUnit, nil, nil, kT, &eqJuS)
+var sLVcU = f("EXTERNAL_METRIC_STATUS_REASON", &pUnit, nil, nil, kT, &eLVcU)
+var sUMBX = f("CURRENT_INSTANCE_GPU_INFO", &pUnit, nil, nil, kT, &eUMBX)
+var sxSKn = f("RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO", &pUnit, nil, nil, kT, &exSKn)
+var s5E2S = f("UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &e5E2S)
+var srlPN = f("UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &erlPN)
+var sTGPM = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &eTGPM)
+var skpjO = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM", &pUnit, nil, nil, kT, &ekpjO)
+var s7q8M = f("IDLE", &pUnit, nil, nil, kT, &e7q8M)
+var sN85A = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES", &pUnit, nil, nil, kT, &eN85A)
+var sYVNh = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", &pUnit, nil, nil, kT, &eYVNh)
+var s3bqf = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES", &pUnit, nil, nil, kT, &e3bqf)
+var sQXHA = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &eQXHA)
+var sNq1t = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &eNq1t)
+var sJsSJ = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eJsSJ)
+var suC8d = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &euC8d)
+var sNEQf = s(&iNEQf, &mNEQf, nil, kL, &eNEQf)
+var sjqjs = f("member", &iJFBw, &mJFBw, nil, ke, &ejqjs)
+var sHGUH = s(&iHGUH, &mHGUH, nil, ke, &eHGUH)
+var sMzzm = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eMzzm)
+var s993e = f("FUNCTION_ARN", &pUnit, nil, nil, kT, &e993e)
+var s9SGg = f("FUNCTION_VERSION", &pUnit, nil, nil, kT, &e9SGg)
+var sbZo5 = f("FINDING", &pUnit, nil, nil, kT, &ebZo5)
+var sM94z = f("FINDING_REASON_CODES", &pUnit, nil, nil, kT, &eM94z)
+var sHTWW = f("NUMBER_OF_INVOCATIONS", &pUnit, nil, nil, kT, &eHTWW)
+var stbYO = f("UTILIZATION_METRICS_DURATION_MAXIMUM", &pUnit, nil, nil, kT, &etbYO)
+var skORX = f("UTILIZATION_METRICS_DURATION_AVERAGE", &pUnit, nil, nil, kT, &ekORX)
+var sGaGN = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &eGaGN)
+var sKlPY = f("UTILIZATION_METRICS_MEMORY_AVERAGE", &pUnit, nil, nil, kT, &eKlPY)
+var sXT8a = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &eXT8a)
+var slUyq = f("CURRENT_CONFIGURATION_MEMORY_SIZE", &pUnit, nil, nil, kT, &elUyq)
+var sNbCt = f("CURRENT_CONFIGURATION_TIMEOUT", &pUnit, nil, nil, kT, &eNbCt)
+var sTB9e = f("CURRENT_COST_TOTAL", &pUnit, nil, nil, kT, &eTB9e)
+var s3ev4 = f("CURRENT_COST_AVERAGE", &pUnit, nil, nil, kT, &e3ev4)
+var s8vuf = f("RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE", &pUnit, nil, nil, kT, &e8vuf)
+var sqkRA = f("RECOMMENDATION_OPTIONS_COST_LOW", &pUnit, nil, nil, kT, &eqkRA)
+var sOITD = f("RECOMMENDATION_OPTIONS_COST_HIGH", &pUnit, nil, nil, kT, &eOITD)
+var sF7UK = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND", &pUnit, nil, nil, kT, &eF7UK)
+var sewLJ = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND", &pUnit, nil, nil, kT, &eewLJ)
+var sYnJS = f("RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED", &pUnit, nil, nil, kT, &eYnJS)
+var sGD92 = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &eGD92)
+var svuRw = f("CURRENT_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &evuRw)
+var siEH0 = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eiEH0)
+var st6tT = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &et6tT)
+var sPeYe = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &ePeYe)
+var sj0C6 = f("TAGS", &pUnit, nil, nil, kT, &ej0C6)
+var sZL6L = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &eZL6L)
+var svkcH = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &evkcH)
+var srgej = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &ergej)
+var sgRUL = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &egRUL)
+var sFOVf = s(&iFOVf, &mFOVf, nil, kL, &eFOVf)
+var srm9K = f("member", &iHGUH, &mHGUH, nil, ke, &erm9K)
+var szfNn = s(&izfNn, &mzfNn, nil, ke, &ezfNn)
+var sQro5 = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eQro5)
+var sjRnr = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &ejRnr)
+var sfR3Z = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &efR3Z)
+var spZp7 = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &epZp7)
+var sG5wh = f("LICENSE_FINDING", &pUnit, nil, nil, kT, &eG5wh)
+var shrSO = f("LICENSE_FINDING_REASON_CODES", &pUnit, nil, nil, kT, &ehrSO)
+var shdeR = f("CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES", &pUnit, nil, nil, kT, &ehdeR)
+var sTiXL = f("CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eTiXL)
+var sHBZd = f("CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM", &pUnit, nil, nil, kT, &eHBZd)
+var s0p1J = f("CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME", &pUnit, nil, nil, kT, &e0p1J)
+var szvks = f("CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION", &pUnit, nil, nil, kT, &ezvks)
+var sLEil = f("CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL", &pUnit, nil, nil, kT, &eLEil)
+var sAju3 = f("CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION", &pUnit, nil, nil, kT, &eAju3)
+var sAHdq = f("CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE", &pUnit, nil, nil, kT, &eAHdq)
+var sgMSS = f("RECOMMENDATION_OPTIONS_OPERATING_SYSTEM", &pUnit, nil, nil, kT, &egMSS)
+var sQuA7 = f("RECOMMENDATION_OPTIONS_LICENSE_EDITION", &pUnit, nil, nil, kT, &eQuA7)
+var sdm7D = f("RECOMMENDATION_OPTIONS_LICENSE_MODEL", &pUnit, nil, nil, kT, &edm7D)
+var ssE9q = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &esE9q)
+var sVC9b = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &eVC9b)
+var stDS7 = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &etDS7)
+var sYVmR = f("TAGS", &pUnit, nil, nil, kT, &eYVmR)
+var sc1w2 = s(&ic1w2, &mc1w2, nil, kL, &ec1w2)
+var sMw5Y = f("member", &izfNn, &mzfNn, nil, ke, &eMw5Y)
+var saMXH = s(&iaMXH, &maMXH, nil, ke, &eaMXH)
+var spTNo = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &epTNo)
+var sggB8 = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eggB8)
+var s5FXc = f("ENGINE", &pUnit, nil, nil, kT, &e5FXc)
+var spmL9 = f("ENGINE_VERSION", &pUnit, nil, nil, kT, &epmL9)
+var sAa69 = f("IDLE", &pUnit, nil, nil, kT, &eAa69)
+var s81zk = f("MULTI_AZ_DB_INSTANCE", &pUnit, nil, nil, kT, &e81zk)
+var sIzwz = f("CLUSTER_WRITER", &pUnit, nil, nil, kT, &eIzwz)
+var sMZsz = f("CURRENT_DB_INSTANCE_CLASS", &pUnit, nil, nil, kT, &eMZsz)
+var spaDc = f("CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE", &pUnit, nil, nil, kT, &epaDc)
+var seHQX = f("CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE", &pUnit, nil, nil, kT, &eeHQX)
+var sGLsc = f("CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE", &pUnit, nil, nil, kT, &eGLsc)
+var su2Gg = f("CURRENT_STORAGE_CONFIGURATION_IOPS", &pUnit, nil, nil, kT, &eu2Gg)
+var suppb = f("CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT", &pUnit, nil, nil, kT, &euppb)
+var sbXmy = f("CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION", &pUnit, nil, nil, kT, &ebXmy)
+var sNe9H = f("CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE", &pUnit, nil, nil, kT, &eNe9H)
+var sl3xD = f("CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE", &pUnit, nil, nil, kT, &el3xD)
+var sm6y4 = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &em6y4)
+var sAIzw = f("CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &eAIzw)
+var s85RD = f("CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &e85RD)
+var sQjob = f("CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &eQjob)
+var sqny6 = f("CURRENT_INSTANCE_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &eqny6)
+var sn2t4 = f("UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &en2t4)
+var shV6D = f("UTILIZATION_METRICS_MEMORY_MAXIMUM", &pUnit, nil, nil, kT, &ehV6D)
+var sW68N = f("UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM", &pUnit, nil, nil, kT, &eW68N)
+var sehjY = f("UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &eehjY)
+var sWkah = f("UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &eWkah)
+var skffW = f("UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM", &pUnit, nil, nil, kT, &ekffW)
+var suga1 = f("UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM", &pUnit, nil, nil, kT, &euga1)
+var sISZD = f("UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &eISZD)
+var s4U1k = f("UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &e4U1k)
+var sd0Xg = f("UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM", &pUnit, nil, nil, kT, &ed0Xg)
+var sjHfG = f("UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &ejHfG)
+var szeqw = f("UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM", &pUnit, nil, nil, kT, &ezeqw)
+var s50fO = f("UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM", &pUnit, nil, nil, kT, &e50fO)
+var sVa9D = f("UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM", &pUnit, nil, nil, kT, &eVa9D)
+var seRWr = f("UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM", &pUnit, nil, nil, kT, &eeRWr)
+var sBc9P = f("UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM", &pUnit, nil, nil, kT, &eBc9P)
+var sYtgA = f("UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM", &pUnit, nil, nil, kT, &eYtgA)
+var sZmfX = f("UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM", &pUnit, nil, nil, kT, &eZmfX)
+var siTxd = f("UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE", &pUnit, nil, nil, kT, &eiTxd)
+var sk7GV = f("UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE", &pUnit, nil, nil, kT, &ek7GV)
+var sH5ii = f("UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE", &pUnit, nil, nil, kT, &eH5ii)
+var siTqt = f("INSTANCE_FINDING", &pUnit, nil, nil, kT, &eiTqt)
+var sWn7f = f("INSTANCE_FINDING_REASON_CODES", &pUnit, nil, nil, kT, &eWn7f)
+var sgSFP = f("STORAGE_FINDING", &pUnit, nil, nil, kT, &egSFP)
+var sKEWJ = f("STORAGE_FINDING_REASON_CODES", &pUnit, nil, nil, kT, &eKEWJ)
+var ss9os = f("INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS", &pUnit, nil, nil, kT, &es9os)
+var sIhbV = f("INSTANCE_RECOMMENDATION_OPTIONS_RANK", &pUnit, nil, nil, kT, &eIhbV)
+var scM79 = f("INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &ecM79)
+var sqoxw = f("INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM", &pUnit, nil, nil, kT, &eqoxw)
+var s6Ntj = f("STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE", &pUnit, nil, nil, kT, &e6Ntj)
+var s6PDZ = f("STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE", &pUnit, nil, nil, kT, &e6PDZ)
+var sb4TP = f("STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE", &pUnit, nil, nil, kT, &eb4TP)
+var sVD6k = f("STORAGE_RECOMMENDATION_OPTIONS_IOPS", &pUnit, nil, nil, kT, &eVD6k)
+var sEjGX = f("STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT", &pUnit, nil, nil, kT, &eEjGX)
+var sJRhf = f("STORAGE_RECOMMENDATION_OPTIONS_RANK", &pUnit, nil, nil, kT, &eJRhf)
+var s5qYh = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION", &pUnit, nil, nil, kT, &e5qYh)
+var s5MTq = f("INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE", &pUnit, nil, nil, kT, &e5MTq)
+var sM7uf = f("INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eM7uf)
+var sx0tE = f("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &ex0tE)
+var s3qil = f("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &e3qil)
+var sT41S = f("INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &eT41S)
+var sBv8z = f("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eBv8z)
+var siRjv = f("INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eiRjv)
+var sc5uJ = f("STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE", &pUnit, nil, nil, kT, &ec5uJ)
+var sjKZM = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &ejKZM)
+var sMdDu = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &eMdDu)
+var sYHMK = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST", &pUnit, nil, nil, kT, &eYHMK)
+var sEorG = f("STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eEorG)
+var svi6Q = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &evi6Q)
+var s0iKV = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &e0iKV)
+var sCq7T = f("STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &eCq7T)
+var sY46y = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eY46y)
+var sCn4k = f("STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &eCn4k)
+var sq9v6 = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES", &pUnit, nil, nil, kT, &eq9v6)
+var sIHbO = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS", &pUnit, nil, nil, kT, &eIHbO)
+var segKb = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", &pUnit, nil, nil, kT, &eegKb)
+var s8rCm = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &e8rCm)
+var sYnpM = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &eYnpM)
+var s1KMB = f("TAGS", &pUnit, nil, nil, kT, &e1KMB)
+var st9HK = f("DB_CLUSTER_IDENTIFIER", &pUnit, nil, nil, kT, &et9HK)
+var sGNXC = f("PROMOTION_TIER", &pUnit, nil, nil, kT, &eGNXC)
+var s6wyA = s(&i6wyA, &m6wyA, nil, kL, &e6wyA)
+var sDMPt = f("member", &iaMXH, &maMXH, nil, ke, &eDMPt)
+var sVJzU = s(&iVJzU, &mVJzU, nil, ke, &eVJzU)
+var siwOd = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eiwOd)
+var sAerk = f("VOLUME_ARN", &pUnit, nil, nil, kT, &eAerk)
+var sQ0iv = f("FINDING", &pUnit, nil, nil, kT, &eQ0iv)
+var s5aDS = f("UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &e5aDS)
+var sGI5b = f("UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eGI5b)
+var saBL3 = f("UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eaBL3)
+var sNhfa = f("UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM", &pUnit, nil, nil, kT, &eNhfa)
+var s1McS = f("UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM", &pUnit, nil, nil, kT, &e1McS)
+var sWbD3 = f("UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM", &pUnit, nil, nil, kT, &eWbD3)
+var sB4lQ = f("LOOKBACK_PERIOD_IN_DAYS", &pUnit, nil, nil, kT, &eB4lQ)
+var sGTOu = f("CURRENT_CONFIGURATION_VOLUME_TYPE", &pUnit, nil, nil, kT, &eGTOu)
+var sc0Lp = f("CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS", &pUnit, nil, nil, kT, &ec0Lp)
+var sgjbJ = f("CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT", &pUnit, nil, nil, kT, &egjbJ)
+var sXwuP = f("CURRENT_CONFIGURATION_VOLUME_BURST_IOPS", &pUnit, nil, nil, kT, &eXwuP)
+var sXnOI = f("CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT", &pUnit, nil, nil, kT, &eXnOI)
+var sUHGW = f("CURRENT_CONFIGURATION_VOLUME_SIZE", &pUnit, nil, nil, kT, &eUHGW)
+var sMN6p = f("CURRENT_MONTHLY_PRICE", &pUnit, nil, nil, kT, &eMN6p)
+var sEDqV = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE", &pUnit, nil, nil, kT, &eEDqV)
+var szsYp = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS", &pUnit, nil, nil, kT, &ezsYp)
+var s8uRc = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT", &pUnit, nil, nil, kT, &e8uRc)
+var sLp8D = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS", &pUnit, nil, nil, kT, &eLp8D)
+var sR9dI = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT", &pUnit, nil, nil, kT, &eR9dI)
+var sAUIu = f("RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE", &pUnit, nil, nil, kT, &eAUIu)
+var s7FIF = f("RECOMMENDATION_OPTIONS_MONTHLY_PRICE", &pUnit, nil, nil, kT, &e7FIF)
+var sXwhZ = f("RECOMMENDATION_OPTIONS_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &eXwhZ)
+var sRghM = f("LAST_REFRESH_TIMESTAMP", &pUnit, nil, nil, kT, &eRghM)
+var smOs8 = f("CURRENT_PERFORMANCE_RISK", &pUnit, nil, nil, kT, &emOs8)
+var sI5Gb = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE", &pUnit, nil, nil, kT, &eI5Gb)
+var sBbbh = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY", &pUnit, nil, nil, kT, &eBbbh)
+var sfpzd = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE", &pUnit, nil, nil, kT, &efpzd)
+var sEljj = f("TAGS", &pUnit, nil, nil, kT, &eEljj)
+var sFmgR = f("ROOT_VOLUME", &pUnit, nil, nil, kT, &eFmgR)
+var sZyE7 = f("CURRENT_CONFIGURATION_ROOT_VOLUME", &pUnit, nil, nil, kT, &eZyE7)
+var sA9oz = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE", &pUnit, nil, nil, kT, &eA9oz)
+var s5aFE = f("RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE", &pUnit, nil, nil, kT, &e5aFE)
+var s64Za = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e64Za)
+var s8xIR = f("RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e8xIR)
+var sl8c1 = f("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", &pUnit, nil, nil, kT, &el8c1)
+var sFhyl = f("UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM", &pUnit, nil, nil, kT, &eFhyl)
+var sRs4L = s(&iRs4L, &mRs4L, nil, kL, &eRs4L)
+var ssTxK = f("member", &iVJzU, &mVJzU, nil, ke, &esTxK)
+var soSUo = s(&ioSUo, &moSUo, nil, kT, &eoSUo)
+var s4X4u = f("s3", &i2hGc, &m2hGc, nil, kT, &e4X4u)
+var sc7Ws = s(&ic7Ws, &mc7Ws, nil, kT, &ec7Ws)
+var sKYI2 = f("source", &ilkHW, &mlkHW, nil, ke, &eKYI2)
+var slkHW = s(&ilkHW, &mlkHW, nil, ke, &elkHW)
+var s1Fdv = f("DATADOG", &pUnit, nil, nil, kT, &e1Fdv)
+var siGc1 = f("DYNATRACE", &pUnit, nil, nil, kT, &eiGc1)
+var s0Ubm = f("NEWRELIC", &pUnit, nil, nil, kT, &e0Ubm)
+var sVrHF = f("INSTANA", &pUnit, nil, nil, kT, &eVrHF)
+var sFsyG = s(&iFsyG, &mFsyG, nil, kT, &eFsyG)
+var s8AOY = f("statusCode", &iMM9i, &mMM9i, nil, ke, &e8AOY)
+var seiUj = f("statusReason", &ibFkf, nil, nil, ks, &eeiUj)
+var sMM9i = s(&iMM9i, &mMM9i, nil, ke, &eMM9i)
+var sI8oz = f("NO_EXTERNAL_METRIC_SET", &pUnit, nil, nil, kT, &eI8oz)
+var smR9H = f("INTEGRATION_SUCCESS", &pUnit, nil, nil, kT, &emR9H)
+var spL42 = f("DATADOG_INTEGRATION_ERROR", &pUnit, nil, nil, kT, &epL42)
+var sjyHJ = f("DYNATRACE_INTEGRATION_ERROR", &pUnit, nil, nil, kT, &ejyHJ)
+var sCUYd = f("NEWRELIC_INTEGRATION_ERROR", &pUnit, nil, nil, kT, &eCUYd)
+var srH0w = f("INSTANA_INTEGRATION_ERROR", &pUnit, nil, nil, kT, &erH0w)
+var s267q = f("INSUFFICIENT_DATADOG_METRICS", &pUnit, nil, nil, kT, &e267q)
+var shfYN = f("INSUFFICIENT_DYNATRACE_METRICS", &pUnit, nil, nil, kT, &ehfYN)
+var swWrS = f("INSUFFICIENT_NEWRELIC_METRICS", &pUnit, nil, nil, kT, &ewWrS)
+var srPjo = f("INSUFFICIENT_INSTANA_METRICS", &pUnit, nil, nil, kT, &erPjo)
+var sbFkf = s(&ibFkf, nil, nil, ks, &ebFkf)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var sLZtt = s(&iLZtt, &mLZtt, nil, ke, &eLZtt)
+var stfND = f("CSV", &pUnit, nil, nil, kT, &etfND)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &imTzE, &mmTzE, nil, ke, &e8uYa)
+var sZYjm = f("values", &iCagl, &mCagl, nil, kL, &eZYjm)
+var smTzE = s(&imTzE, &mmTzE, nil, ke, &emTzE)
+var sAZQX = f("FINDING", &pUnit, nil, nil, kT, &eAZQX)
+var sWUr6 = f("FINDING_REASON_CODES", &pUnit, nil, nil, kT, &eWUr6)
+var swGrc = f("RECOMMENDATION_SOURCE_TYPE", &pUnit, nil, nil, kT, &ewGrc)
+var sSGp3 = f("INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &eSGp3)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sffV4 = s(&iffV4, &mffV4, nil, ke, &effV4)
+var s1ouU = f("UNDER_PROVISIONED", &pUnit, nil, nil, kT, &e1ouU)
+var s7yLz = f("OVER_PROVISIONED", &pUnit, nil, nil, kT, &e7yLz)
+var sgv6A = f("OPTIMIZED", &pUnit, nil, nil, kT, &egv6A)
+var szuEw = f("NOT_OPTIMIZED", &pUnit, nil, nil, kT, &ezuEw)
+var sV4UB = s(&iV4UB, &mV4UB, nil, ke, &eV4UB)
+var szgLB = f("MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ezgLB)
+var sqSpp = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eqSpp)
+var sU4ni = s(&iU4ni, nil, nil, ks, &eU4ni)
+var snZC8 = s(&inZC8, &mnZC8, nil, kL, &enZC8)
+var ssNa4 = f("member", &iU4ni, nil, nil, ks, &esNa4)
+var sxeMf = s(&ixeMf, nil, nil, ks, &exeMf)
+var sWyN3 = s(&iWyN3, &mWyN3, nil, kT, &eWyN3)
+var szPCO = f("identifier", &igsCd, nil, nil, ks, &ezPCO)
+var szF8c = f("code", &i77U8, nil, nil, ks, &ezF8c)
+var sq9Z4 = f("message", &iJJJN, nil, nil, ks, &eq9Z4)
+var szK4w = s(&izK4w, &mzK4w, nil, kL, &ezK4w)
+var sjJPq = f("member", &iWyN3, &mWyN3, nil, kT, &ejJPq)
+var sfINg = s(&ifINg, &mfINg, nil, kT, &efINg)
+var sAOM3 = f("gpuCount", &ifCPq, nil, nil, ki, &eAOM3)
+var stwft = f("gpuMemorySizeInMiB", &i5ZEF, nil, nil, ki, &etwft)
+var sfCPq = s(&ifCPq, nil, nil, ki, &efCPq)
+var sT765 = s(&iT765, &mT765, nil, kT, &eT765)
+var sT65K = f("gpus", &iI1JX, &mI1JX, nil, kL, &eT65K)
+var s5ZEF = s(&i5ZEF, nil, nil, ki, &e5ZEF)
+var sI1JX = s(&iI1JX, &mI1JX, nil, kL, &eI1JX)
+var srRRh = f("member", &ifINg, &mfINg, nil, kT, &erRRh)
+var sTlkx = s(&iTlkx, nil, nil, kl, &eTlkx)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var s6LQd = s(&i6LQd, &m6LQd, nil, ke, &e6LQd)
+var sMkVV = f("TRUE", &pUnit, nil, nil, kT, &eMkVV)
+var sLY1a = f("FALSE", &pUnit, nil, nil, kT, &eLY1a)
+var sg8CK = s(&ig8CK, &mg8CK, nil, kT, &eg8CK)
+var smu7n = f("key", &i2EH5, nil, nil, ks, &emu7n)
+var scayp = f("values", &iwfbS, &mwfbS, nil, kL, &ecayp)
+var s2EH5 = s(&i2EH5, nil, nil, ks, &e2EH5)
+var ssR71 = s(&isR71, &msR71, nil, kL, &esR71)
+var siI2o = f("member", &ig8CK, &mg8CK, nil, kT, &eiI2o)
+var sugC2 = s(&iugC2, nil, nil, ks, &eugC2)
+var swfbS = s(&iwfbS, &mwfbS, nil, kL, &ewfbS)
+var ssXqQ = f("member", &iugC2, nil, nil, ks, &esXqQ)
+var s6Ydb = s(&i6Ydb, &m6Ydb, nil, kT, &e6Ydb)
+var sfUOv = f("currency", &iEoZQ, &mEoZQ, nil, ke, &efUOv)
+var sXMmM = f("value", &i6R8s, nil, nil, kx, &eXMmM)
+var snHeo = s(&inHeo, &mnHeo, nil, ke, &enHeo)
+var sN2be = f("IDLE", &pUnit, nil, nil, kT, &eN2be)
+var secxs = f("UNATTACHED", &pUnit, nil, nil, kT, &eecxs)
+var sO1xD = f("UNUSED", &pUnit, nil, nil, kT, &eO1xD)
+var swXry = s(&iwXry, nil, nil, ks, &ewXry)
+var ss22O = s(&is22O, nil, nil, ki, &es22O)
+var sWKdW = s(&iWKdW, &mWKdW, nil, ke, &eWKdW)
+var s8GZp = f("CPU", &pUnit, nil, nil, kT, &e8GZp)
+var s9DFH = f("MEMORY", &pUnit, nil, nil, kT, &e9DFH)
+var snK8O = f("NETWORK_OUT_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &enK8O)
+var s51la = f("NETWORK_IN_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &e51la)
+var sF0a0 = f("DATABASE_CONNECTIONS", &pUnit, nil, nil, kT, &eF0a0)
+var s0mMW = f("EBS_VOLUME_READ_IOPS", &pUnit, nil, nil, kT, &e0mMW)
+var sV5eQ = f("EBS_VOLUME_WRITE_IOPS", &pUnit, nil, nil, kT, &eV5eQ)
+var shKRs = f("VOLUME_READ_OPS_PER_SECOND", &pUnit, nil, nil, kT, &ehKRs)
+var s3a6W = f("VOLUME_WRITE_OPS_PER_SECOND", &pUnit, nil, nil, kT, &e3a6W)
+var sW000 = f("ACTIVE_CONNECTION_COUNT", &pUnit, nil, nil, kT, &eW000)
+var sI6Kt = f("PACKETS_IN_FROM_SOURCE", &pUnit, nil, nil, kT, &eI6Kt)
+var sq3n6 = f("PACKETS_IN_FROM_DESTINATION", &pUnit, nil, nil, kT, &eq3n6)
+var s1gA0 = f("CONSUMED_READ_CAPACITY_UNITS", &pUnit, nil, nil, kT, &e1gA0)
+var sar05 = f("CONSUMED_WRITE_CAPACITY_UNITS", &pUnit, nil, nil, kT, &ear05)
+var sJPU6 = f("CONSUMED_CHANGE_DATA_CAPTURE_UNITS", &pUnit, nil, nil, kT, &eJPU6)
+var sBcpm = f("NEW_CONNECTIONS", &pUnit, nil, nil, kT, &eBcpm)
+var sBG2h = f("ENGINE_CPU_UTILIZATION", &pUnit, nil, nil, kT, &eBG2h)
+var sRT9w = f("CACHE_HITS", &pUnit, nil, nil, kT, &eRT9w)
+var sOTGc = f("CACHE_MISSES", &pUnit, nil, nil, kT, &eOTGc)
+var s8rtV = f("KEYSPACE_HITS", &pUnit, nil, nil, kT, &e8rtV)
+var shweM = f("KEYSPACE_MISSES", &pUnit, nil, nil, kT, &ehweM)
+var sI5EF = f("IS_IDLE", &pUnit, nil, nil, kT, &eI5EF)
+var sYPJF = f("USER_CONNECTED", &pUnit, nil, nil, kT, &eYPJF)
+var sI3i7 = f("INVOCATIONS", &pUnit, nil, nil, kT, &eI3i7)
+var sgjfi = f("GET_TYPE_CMDS", &pUnit, nil, nil, kT, &egjfi)
+var smmIW = f("SET_TYPE_CMDS", &pUnit, nil, nil, kT, &emmIW)
+var s1Kd1 = f("ELASTI_CACHE_PROCESSING_UNITS", &pUnit, nil, nil, kT, &e1Kd1)
+var s1gWd = f("CURR_CONNECTIONS", &pUnit, nil, nil, kT, &e1gWd)
+var sO3xb = f("VOLUME_CONSUMED_BYTES", &pUnit, nil, nil, kT, &eO3xb)
+var sxGtU = s(&ixGtU, &mxGtU, nil, kT, &exGtU)
+var scXEi = f("resourceArn", &iL3Ec, nil, nil, ks, &ecXEi)
+var s3t4j = f("resourceId", &ieUog, nil, nil, ks, &e3t4j)
+var supAV = f("resourceType", &itFAz, &mtFAz, nil, ke, &eupAV)
+var sIQxd = f("accountId", &iB6R6, nil, nil, ks, &eIQxd)
+var spAsV = f("finding", &inHeo, &mnHeo, nil, ke, &epAsV)
+var s90TX = f("findingDescription", &iwXry, nil, nil, ks, &e90TX)
+var scoH5 = f("savingsOpportunity", &iTute, &mTute, nil, kT, &ecoH5)
+var sbAHM = f("savingsOpportunityAfterDiscounts", &inwuw, &mnwuw, nil, kT, &ebAHM)
+var sumjG = f("utilizationMetrics", &iAU6n, &mAU6n, nil, kL, &eumjG)
+var sRsif = f("lookBackPeriodInDays", &iy7ca, nil, nil, kx, &eRsif)
+var sHAdY = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &eHAdY)
+var swXzP = f("tags", &ioKcR, &moKcR, nil, kL, &ewXzP)
+var sXtPK = s(&iXtPK, &mXtPK, nil, kT, &eXtPK)
+var sC9Xl = f("identifier", &igsCd, nil, nil, ks, &eC9Xl)
+var sMt14 = f("code", &i77U8, nil, nil, ks, &eMt14)
+var seW6S = f("message", &iJJJN, nil, nil, ks, &eeW6S)
+var smyQB = f("resourceType", &itFAz, &mtFAz, nil, ke, &emyQB)
+var sInmq = s(&iInmq, &mInmq, nil, kL, &eInmq)
+var sho4W = f("member", &iXtPK, &mXtPK, nil, kT, &eho4W)
+var sR36u = s(&iR36u, &mR36u, nil, kT, &eR36u)
+var sPF8q = f("name", &iwsej, &mwsej, nil, ke, &ePF8q)
+var s7Lli = f("values", &iCagl, &mCagl, nil, kL, &e7Lli)
+var swsej = s(&iwsej, &mwsej, nil, ke, &ewsej)
+var s4JC8 = f("FINDING", &pUnit, nil, nil, kT, &e4JC8)
+var samAB = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &eamAB)
+var sLeMS = s(&iLeMS, &mLeMS, nil, kL, &eLeMS)
+var sw7JU = f("member", &iR36u, &mR36u, nil, kT, &ew7JU)
+var stFAz = s(&itFAz, &mtFAz, nil, ke, &etFAz)
+var sQz90 = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &eQz90)
+var sSopE = f("AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eSopE)
+var si7xq = f("EBS_VOLUME", &pUnit, nil, nil, kT, &ei7xq)
+var sFSEB = f("ECS_SERVICE", &pUnit, nil, nil, kT, &eFSEB)
+var sW7IJ = f("RDS_DB_INSTANCE", &pUnit, nil, nil, kT, &eW7IJ)
+var sHCY2 = f("NAT_GATEWAY", &pUnit, nil, nil, kT, &eHCY2)
+var sUCPM = f("DYNAMO_DB_TABLE", &pUnit, nil, nil, kT, &eUCPM)
+var s99n8 = f("ELASTI_CACHE_CLUSTER", &pUnit, nil, nil, kT, &e99n8)
+var sZEQH = f("MEMORY_DB_CLUSTER", &pUnit, nil, nil, kT, &eZEQH)
+var sEiaa = f("DOCUMENT_DB_CLUSTER", &pUnit, nil, nil, kT, &eEiaa)
+var s3gyd = f("WORKSPACES", &pUnit, nil, nil, kT, &e3gyd)
+var stbLX = f("SAGE_MAKER_ENDPOINT", &pUnit, nil, nil, kT, &etbLX)
+var sjL9f = s(&ijL9f, &mjL9f, nil, kL, &ejL9f)
+var s1MCZ = f("member", &ixGtU, &mxGtU, nil, kT, &e1MCZ)
+var sTute = s(&iTute, &mTute, nil, kT, &eTute)
+var sILMr = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eILMr)
+var sroui = f("estimatedMonthlySavings", &i6Ydb, &m6Ydb, nil, kT, &eroui)
+var snwuw = s(&inwuw, &mnwuw, nil, kT, &enwuw)
+var sGgG8 = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eGgG8)
+var sqcMp = f("estimatedMonthlySavings", &i6Ydb, &m6Ydb, nil, kT, &eqcMp)
+var syLFr = s(&iyLFr, &myLFr, nil, kL, &eyLFr)
+var spTHZ = f("member", &ivPOG, &mvPOG, nil, kT, &epTHZ)
+var svPOG = s(&ivPOG, &mvPOG, nil, kT, &evPOG)
+var s34gd = f("name", &inHeo, &mnHeo, nil, ke, &e34gd)
+var sAiRd = f("value", &iO4HC, nil, nil, kx, &eAiRd)
+var s3Pm1 = s(&i3Pm1, &m3Pm1, nil, kT, &e3Pm1)
+var sE6g1 = f("name", &iWKdW, &mWKdW, nil, ke, &eE6g1)
+var swZLZ = f("statistic", &ifyzI, &mfyzI, nil, ke, &ewZLZ)
+var sP4PW = f("value", &iIRbA, nil, nil, kx, &eP4PW)
+var sgbn7 = f("dimensions", &isR71, &msR71, nil, kL, &egbn7)
+var sAU6n = s(&iAU6n, &mAU6n, nil, kL, &eAU6n)
+var srOxz = f("member", &i3Pm1, &m3Pm1, nil, kT, &erOxz)
+var s5oV6 = s(&i5oV6, nil, nil, kz, &e5oV6)
+var sEXzf = s(&iEXzf, &mEXzf, nil, kT, &eEXzf)
+var sDpo8 = f("inferredWorkloadTypes", &iwRYO, &mwRYO, nil, kL, &eDpo8)
+var sEOXK = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &eEOXK)
+var sQa3a = s(&iQa3a, &mQa3a, nil, kL, &eQa3a)
+var s2tTE = f("member", &iEXzf, &mEXzf, nil, kT, &e2tTE)
+var sYA4v = s(&iYA4v, &mYA4v, nil, ke, &eYA4v)
+var s1IBY = f("AMAZON_EMR", &pUnit, nil, nil, kT, &e1IBY)
+var sDkz4 = f("APACHE_CASSANDRA", &pUnit, nil, nil, kT, &eDkz4)
+var sr52v = f("APACHE_HADOOP", &pUnit, nil, nil, kT, &er52v)
+var sF3zb = f("MEMCACHED", &pUnit, nil, nil, kT, &eF3zb)
+var sF2yf = f("NGINX", &pUnit, nil, nil, kT, &eF2yf)
+var sDGFI = f("POSTGRE_SQL", &pUnit, nil, nil, kT, &eDGFI)
+var s4h6V = f("REDIS", &pUnit, nil, nil, kT, &e4h6V)
+var s0FyL = f("KAFKA", &pUnit, nil, nil, kT, &e0FyL)
+var s0Xpb = f("SQLSERVER", &pUnit, nil, nil, kT, &e0Xpb)
+var swRYO = s(&iwRYO, &mwRYO, nil, kL, &ewRYO)
+var sAhfv = f("member", &iYA4v, &mYA4v, nil, ke, &eAhfv)
+var slbSH = s(&ilbSH, &mlbSH, nil, ke, &elbSH)
+var s26sq = f("ACTIVE", &pUnit, nil, nil, kT, &e26sq)
+var ssL6X = f("INACTIVE", &pUnit, nil, nil, kT, &esL6X)
+var sjuBD = s(&ijuBD, nil, nil, ks, &ejuBD)
+var scdU6 = s(&icdU6, &mcdU6, nil, kL, &ecdU6)
+var sFLKt = f("member", &ijuBD, nil, nil, ks, &eFLKt)
+var sNYfs = s(&iNYfs, &mNYfs, nil, kT, &eNYfs)
+var sTWL5 = f("currency", &iEoZQ, &mEoZQ, nil, ke, &eTWL5)
+var swB65 = f("value", &i6R8s, nil, nil, kx, &ewB65)
+var snYXK = s(&inYXK, &mnYXK, nil, ke, &enYXK)
+var sx9Z9 = f("TRUE", &pUnit, nil, nil, kT, &ex9Z9)
+var s2PDh = f("FALSE", &pUnit, nil, nil, kT, &e2PDh)
+var si5dn = s(&ii5dn, nil, nil, ks, &ei5dn)
+var sYj2b = s(&iYj2b, &mYj2b, nil, kT, &eYj2b)
+var sjjix = f("instanceArn", &ijuBD, nil, nil, ks, &ejjix)
+var sQKmp = f("accountId", &iB6R6, nil, nil, ks, &eQKmp)
+var sunD5 = f("instanceName", &ii5dn, nil, nil, ks, &eunD5)
+var sDIoD = f("currentInstanceType", &itRGS, nil, nil, ks, &eDIoD)
+var soK0M = f("finding", &iffV4, &mffV4, nil, ke, &eoK0M)
+var sB26D = f("findingReasonCodes", &iUZ3k, &mUZ3k, nil, kL, &eB26D)
+var sG4Zq = f("utilizationMetrics", &iFtpe, &mFtpe, nil, kL, &eG4Zq)
+var srr37 = f("lookBackPeriodInDays", &iy7ca, nil, nil, kx, &err37)
+var slJba = f("recommendationOptions", &iAARl, &mAARl, nil, kL, &elJba)
+var sQ2Ua = f("recommendationSources", &iVybl, &mVybl, nil, kL, &eQ2Ua)
+var siz96 = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &eiz96)
+var snDIB = f("currentPerformanceRisk", &ikqoB, &mkqoB, nil, ke, &enDIB)
+var sTUlx = f("effectiveRecommendationPreferences", &i67Zv, &m67Zv, nil, kT, &eTUlx)
+var sUhMH = f("inferredWorkloadTypes", &iwRYO, &mwRYO, nil, kL, &eUhMH)
+var sR11N = f("instanceState", &iU9t0, &mU9t0, nil, ke, &eR11N)
+var sQwjx = f("tags", &ioKcR, &moKcR, nil, kL, &eQwjx)
+var szorZ = f("externalMetricStatus", &iFsyG, &mFsyG, nil, kT, &ezorZ)
+var sme71 = f("currentInstanceGpuInfo", &iT765, &mT765, nil, kT, &eme71)
+var sSrrs = f("idle", &inYXK, &mnYXK, nil, ke, &eSrrs)
+var sEXrP = s(&iEXrP, &mEXrP, nil, ke, &eEXrP)
+var sSTcO = f("CPU_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eSTcO)
+var skJaP = f("CPU_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ekJaP)
+var sbLPQ = f("MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ebLPQ)
+var scGy0 = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ecGy0)
+var sFjkM = f("EBS_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eFjkM)
+var sjakR = f("EBS_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ejakR)
+var sYDJz = f("EBS_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eYDJz)
+var syCm5 = f("EBS_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eyCm5)
+var sBlYW = f("NETWORK_BANDWIDTH_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eBlYW)
+var s4Br7 = f("NETWORK_BANDWIDTH_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &e4Br7)
+var sq6ZW = f("NETWORK_PPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eq6ZW)
+var sThHu = f("NETWORK_PPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eThHu)
+var srvNU = f("DISK_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ervNU)
+var sxbug = f("DISK_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &exbug)
+var s83No = f("DISK_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &e83No)
+var sVKfm = f("DISK_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eVKfm)
+var sK38Z = f("GPU_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eK38Z)
+var smoS3 = f("GPU_OVER_PROVISIONED", &pUnit, nil, nil, kT, &emoS3)
+var slvrI = f("GPU_MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &elvrI)
+var sShl4 = f("GPU_MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eShl4)
+var sUZ3k = s(&iUZ3k, &mUZ3k, nil, kL, &eUZ3k)
+var sGvrb = f("member", &iEXrP, &mEXrP, nil, ke, &eGvrb)
+var sYdm6 = s(&iYdm6, &mYdm6, nil, kT, &eYdm6)
+var sJlTD = f("instanceType", &inZp0, nil, nil, ks, &eJlTD)
+var sn2wt = f("instanceGpuInfo", &iT765, &mT765, nil, kT, &en2wt)
+var sU6tR = f("projectedUtilizationMetrics", &inQzH, &mnQzH, nil, kL, &eU6tR)
+var s7c1L = f("platformDifferences", &i2NAy, &m2NAy, nil, kL, &e7c1L)
+var slCfe = f("performanceRisk", &idmI1, nil, nil, kx, &elCfe)
+var s89cg = f("rank", &i3leo, nil, nil, ki, &e89cg)
+var sleUM = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eleUM)
+var sviky = f("savingsOpportunityAfterDiscounts", &iN66q, &mN66q, nil, kT, &eviky)
+var swxJ3 = f("migrationEffort", &ieB2s, &meB2s, nil, ke, &ewxJ3)
+var sJjep = s(&iJjep, &mJjep, nil, kL, &eJjep)
+var sKGw7 = f("member", &iYj2b, &mYj2b, nil, kT, &eKGw7)
+var sx3gn = s(&ix3gn, &mx3gn, nil, kT, &ex3gn)
+var sQTyZ = f("source", &iG8X9, &mG8X9, nil, ke, &eQTyZ)
+var sG8X9 = s(&iG8X9, &mG8X9, nil, ke, &eG8X9)
+var sXasg = f("PUBLIC_PRICING", &pUnit, nil, nil, kT, &eXasg)
+var srpez = f("COST_EXPLORER_RIGHTSIZING", &pUnit, nil, nil, kT, &erpez)
+var sUiVC = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &eUiVC)
+var sN66q = s(&iN66q, &mN66q, nil, kT, &eN66q)
+var scRBU = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &ecRBU)
+var s28iN = f("estimatedMonthlySavings", &iNYfs, &mNYfs, nil, kT, &e28iN)
+var sU9t0 = s(&iU9t0, &mU9t0, nil, ke, &eU9t0)
+var sMzBE = f("PENDING", &pUnit, nil, nil, kT, &eMzBE)
+var sz8gA = f("RUNNING", &pUnit, nil, nil, kT, &ez8gA)
+var sVLCV = f("SHUTTING_DOWN", &pUnit, nil, nil, kT, &eVLCV)
+var sDf5o = f("TERMINATED", &pUnit, nil, nil, kT, &eDf5o)
+var sEJ9T = f("STOPPING", &pUnit, nil, nil, kT, &eEJ9T)
+var sRagP = f("STOPPED", &pUnit, nil, nil, kT, &eRagP)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sKsSt = s(&iKsSt, &mKsSt, &t3, kT, &eKsSt)
+var sbwJ7 = f("message", &iuPT3, nil, nil, ks, &ebwJ7)
+var s2991 = s(&i2991, &m2991, nil, kT, &e2991)
+var sUm2l = f("name", &iZanY, &mZanY, nil, ke, &eUm2l)
+var sdC7n = f("values", &iCagl, &mCagl, nil, kL, &edC7n)
+var sZanY = s(&iZanY, &mZanY, nil, ke, &eZanY)
+var sVwn9 = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &eVwn9)
+var sXTdi = f("JOB_STATUS", &pUnit, nil, nil, kT, &eXTdi)
+var s9HXo = s(&i9HXo, &m9HXo, nil, kL, &e9HXo)
+var sJl1C = f("member", &i2991, &m2991, nil, kT, &eJl1C)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var saj51 = s(&iaj51, &maj51, nil, kL, &eaj51)
+var sewCG = f("member", &i00Ac, nil, nil, ks, &eewCG)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var slXgu = f("QUEUED", &pUnit, nil, nil, kT, &elXgu)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sSNK5 = f("COMPLETE", &pUnit, nil, nil, kT, &eSNK5)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var s78hy = s(&i78hy, &m78hy, nil, kT, &e78hy)
+var sVOn7 = f("savingsEstimationMode", &ioyVp, &moyVp, nil, kT, &eVOn7)
+var ss2Ja = s(&is2Ja, &ms2Ja, nil, kT, &es2Ja)
+var s0dKh = f("currency", &iEoZQ, &mEoZQ, nil, ke, &e0dKh)
+var seLEG = f("value", &i6R8s, nil, nil, kx, &eeLEG)
+var sVunC = s(&iVunC, &mVunC, nil, ke, &eVunC)
+var sQ33J = f("DURATION", &pUnit, nil, nil, kT, &eQ33J)
+var sHgiC = s(&iHgiC, &mHgiC, nil, ke, &eHgiC)
+var sdzdY = f("LOWER_BOUND", &pUnit, nil, nil, kT, &edzdY)
+var swpGD = f("UPPER_BOUND", &pUnit, nil, nil, kT, &ewpGD)
+var sMWE8 = f("EXPECTED", &pUnit, nil, nil, kT, &eMWE8)
+var sGDi4 = s(&iGDi4, &mGDi4, nil, kT, &eGDi4)
+var sIofk = f("name", &iVunC, &mVunC, nil, ke, &eIofk)
+var sAOvP = f("statistic", &iHgiC, &mHgiC, nil, ke, &eAOvP)
+var scjmt = f("value", &iIRbA, nil, nil, kx, &ecjmt)
+var svswN = s(&ivswN, &mvswN, nil, kL, &evswN)
+var sIeAZ = f("member", &iGDi4, &mGDi4, nil, kT, &eIeAZ)
+var sMPUb = s(&iMPUb, &mMPUb, nil, kT, &eMPUb)
+var s165k = f("rank", &i3leo, nil, nil, ki, &e165k)
+var s9cD1 = f("memorySize", &iF0Ze, nil, nil, ki, &e9cD1)
+var shtZ6 = f("projectedUtilizationMetrics", &ivswN, &mvswN, nil, kL, &ehtZ6)
+var sdOyy = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &edOyy)
+var s5F7J = f("savingsOpportunityAfterDiscounts", &i4lea, &m4lea, nil, kT, &e5F7J)
+var sJeBf = s(&iJeBf, &mJeBf, nil, kL, &eJeBf)
+var sUZzR = f("member", &iMPUb, &mMPUb, nil, kT, &eUZzR)
+var sQNaw = s(&iQNaw, &mQNaw, nil, ke, &eQNaw)
+var sgjxS = f("DURATION", &pUnit, nil, nil, kT, &egjxS)
+var sytXk = f("MEMORY", &pUnit, nil, nil, kT, &eytXk)
+var s2mRf = s(&i2mRf, &m2mRf, nil, ke, &e2mRf)
+var s2Bbv = f("MAXIMUM", &pUnit, nil, nil, kT, &e2Bbv)
+var sMriD = f("AVERAGE", &pUnit, nil, nil, kT, &eMriD)
+var scsqG = s(&icsqG, &mcsqG, nil, kT, &ecsqG)
+var sklmk = f("functionArn", &iU4ni, nil, nil, ks, &eklmk)
+var sZQZm = f("functionVersion", &ixeMf, nil, nil, ks, &eZQZm)
+var sjtBd = f("accountId", &iB6R6, nil, nil, ks, &ejtBd)
+var sbj11 = f("currentMemorySize", &iF0Ze, nil, nil, ki, &ebj11)
+var sX0H4 = f("numberOfInvocations", &iL6V0, nil, nil, kl, &eX0H4)
+var siYJG = f("utilizationMetrics", &iXQUh, &mXQUh, nil, kL, &eiYJG)
+var s6BEs = f("lookbackPeriodInDays", &iy7ca, nil, nil, kx, &e6BEs)
+var sU2oM = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &eU2oM)
+var sWSKG = f("finding", &i86wI, &m86wI, nil, ke, &eWSKG)
+var sYQPO = f("findingReasonCodes", &i8XC5, &m8XC5, nil, kL, &eYQPO)
+var s4QnX = f("memorySizeRecommendationOptions", &iJeBf, &mJeBf, nil, kL, &e4QnX)
+var sz9Vc = f("currentPerformanceRisk", &ikqoB, &mkqoB, nil, ke, &ez9Vc)
+var sSSc0 = f("effectiveRecommendationPreferences", &i78hy, &m78hy, nil, kT, &eSSc0)
+var sGId3 = f("tags", &ioKcR, &moKcR, nil, kL, &eGId3)
+var sySSG = s(&iySSG, &mySSG, nil, kT, &eySSG)
+var s87qh = f("name", &inoVI, &mnoVI, nil, ke, &e87qh)
+var skOfI = f("values", &iCagl, &mCagl, nil, kL, &ekOfI)
+var snoVI = s(&inoVI, &mnoVI, nil, ke, &enoVI)
+var sJoR6 = f("FINDING", &pUnit, nil, nil, kT, &eJoR6)
+var ssFe7 = f("FINDING_REASON_CODE", &pUnit, nil, nil, kT, &esFe7)
+var sPrkK = s(&iPrkK, &mPrkK, nil, kL, &ePrkK)
+var sQNzf = f("member", &iySSG, &mySSG, nil, kT, &eQNzf)
+var s86wI = s(&i86wI, &m86wI, nil, ke, &e86wI)
+var sxSaX = f("OPTIMIZED", &pUnit, nil, nil, kT, &exSaX)
+var sQaQX = f("NOT_OPTIMIZED", &pUnit, nil, nil, kT, &eQaQX)
+var sXvOb = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eXvOb)
+var sGtXW = s(&iGtXW, &mGtXW, nil, ke, &eGtXW)
+var siBCZ = f("MEMORY_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eiBCZ)
+var sL2fu = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eL2fu)
+var sW4GS = f("INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &eW4GS)
+var sEiT8 = f("INCONCLUSIVE", &pUnit, nil, nil, kT, &eEiT8)
+var s8XC5 = s(&i8XC5, &m8XC5, nil, kL, &e8XC5)
+var s4ouP = f("member", &iGtXW, &mGtXW, nil, ke, &e4ouP)
+var sdMdI = s(&idMdI, &mdMdI, nil, kL, &edMdI)
+var stF9h = f("member", &icsqG, &mcsqG, nil, kT, &etF9h)
+var sKGlN = s(&iKGlN, &mKGlN, nil, kT, &eKGlN)
+var sxr4v = f("name", &iQNaw, &mQNaw, nil, ke, &exr4v)
+var sUXoj = f("statistic", &i2mRf, &m2mRf, nil, ke, &eUXoj)
+var sm9oq = f("value", &iIRbA, nil, nil, kx, &em9oq)
+var sXQUh = s(&iXQUh, &mXQUh, nil, kL, &eXQUh)
+var s3up1 = f("member", &iKGlN, &mKGlN, nil, kT, &e3up1)
+var soyVp = s(&ioyVp, &moyVp, nil, kT, &eoyVp)
+var sKSYY = f("source", &i0ydv, &m0ydv, nil, ke, &eKSYY)
+var s0ydv = s(&i0ydv, &m0ydv, nil, ke, &e0ydv)
+var sugZ2 = f("PUBLIC_PRICING", &pUnit, nil, nil, kT, &eugZ2)
+var s2biq = f("COST_EXPLORER_RIGHTSIZING", &pUnit, nil, nil, kT, &e2biq)
+var sWhgD = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &eWhgD)
+var s4lea = s(&i4lea, &m4lea, nil, kT, &e4lea)
+var skKWF = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &ekKWF)
+var sNBCr = f("estimatedMonthlySavings", &is2Ja, &ms2Ja, nil, kT, &eNBCr)
+var srJSF = s(&irJSF, nil, nil, kt, &erJSF)
+var soSSY = s(&ioSSY, nil, nil, kt, &eoSSY)
+var s3eep = s(&i3eep, &m3eep, nil, kT, &e3eep)
+var splEA = f("numberOfCores", &iF4BU, nil, nil, ki, &eplEA)
+var sEkZZ = f("instanceType", &inZp0, nil, nil, ks, &eEkZZ)
+var s9PrD = f("operatingSystem", &imVhp, nil, nil, ks, &e9PrD)
+var s32dF = f("licenseEdition", &iRPlF, &mRPlF, nil, ke, &e32dF)
+var spILJ = f("licenseName", &iNO0Y, &mNO0Y, nil, ke, &epILJ)
+var sNxHc = f("licenseModel", &iWky3, &mWky3, nil, ke, &eNxHc)
+var sexjK = f("licenseVersion", &iF34c, nil, nil, ks, &eexjK)
+var s7Ofl = f("metricsSource", &iVWbk, &mVWbk, nil, kL, &e7Ofl)
+var sRPlF = s(&iRPlF, &mRPlF, nil, ke, &eRPlF)
+var sSsZq = f("ENTERPRISE", &pUnit, nil, nil, kT, &eSsZq)
+var sH84K = f("STANDARD", &pUnit, nil, nil, kT, &eH84K)
+var su0rH = f("FREE", &pUnit, nil, nil, kT, &eu0rH)
+var s5r56 = f("NO_LICENSE_EDITION_FOUND", &pUnit, nil, nil, kT, &e5r56)
+var siC0q = s(&iiC0q, &miC0q, nil, ke, &eiC0q)
+var swzPU = f("INSUFFICIENT_METRICS", &pUnit, nil, nil, kT, &ewzPU)
+var seyNT = f("OPTIMIZED", &pUnit, nil, nil, kT, &eeyNT)
+var sP9X2 = f("NOT_OPTIMIZED", &pUnit, nil, nil, kT, &eP9X2)
+var s80pI = s(&i80pI, &m80pI, nil, ke, &e80pI)
+var sUf4X = f("CW_APP_INSIGHTS_DISABLED", &pUnit, nil, nil, kT, &eUf4X)
+var sFR0c = f("CW_APP_INSIGHTS_ERROR", &pUnit, nil, nil, kT, &eFR0c)
+var sAoSk = f("LICENSE_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eAoSk)
+var sh0Gk = f("OPTIMIZED", &pUnit, nil, nil, kT, &eh0Gk)
+var sb8i8 = s(&ib8i8, &mb8i8, nil, kL, &eb8i8)
+var s4UFe = f("member", &i80pI, &m80pI, nil, ke, &e4UFe)
+var sWky3 = s(&iWky3, &mWky3, nil, ke, &eWky3)
+var sF90d = f("LICENSE_INCLUDED", &pUnit, nil, nil, kT, &eF90d)
+var sNfry = f("BRING_YOUR_OWN_LICENSE", &pUnit, nil, nil, kT, &eNfry)
+var sNO0Y = s(&iNO0Y, &mNO0Y, nil, ke, &eNO0Y)
+var seFZ9 = f("SQLSERVER", &pUnit, nil, nil, kT, &eeFZ9)
+var szy3b = s(&izy3b, &mzy3b, nil, kT, &ezy3b)
+var sQVcW = f("resourceArn", &iL3Ec, nil, nil, ks, &eQVcW)
+var sMO9k = f("accountId", &iB6R6, nil, nil, ks, &eMO9k)
+var snUkc = f("currentLicenseConfiguration", &i3eep, &m3eep, nil, kT, &enUkc)
+var sfyuS = f("lookbackPeriodInDays", &iy7ca, nil, nil, kx, &efyuS)
+var suLih = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &euLih)
+var sPnWW = f("finding", &iiC0q, &miC0q, nil, ke, &ePnWW)
+var ssiJA = f("findingReasonCodes", &ib8i8, &mb8i8, nil, kL, &esiJA)
+var suND9 = f("licenseRecommendationOptions", &iSzhF, &mSzhF, nil, kL, &euND9)
+var sj3b1 = f("tags", &ioKcR, &moKcR, nil, kL, &ej3b1)
+var sXAbt = s(&iXAbt, &mXAbt, nil, kT, &eXAbt)
+var syeBW = f("name", &i7d3D, &m7d3D, nil, ke, &eyeBW)
+var stjNi = f("values", &iCagl, &mCagl, nil, kL, &etjNi)
+var s7d3D = s(&i7d3D, &m7d3D, nil, ke, &e7d3D)
+var seeAF = f("LICENSE_FINDING", &pUnit, nil, nil, kT, &eeeAF)
+var sX26c = f("LICENSE_FINDING_REASON_CODE", &pUnit, nil, nil, kT, &eX26c)
+var sL0fq = f("LICENSE_NAME", &pUnit, nil, nil, kT, &eL0fq)
+var ssurW = s(&isurW, &msurW, nil, kL, &esurW)
+var sR7ng = f("member", &iXAbt, &mXAbt, nil, kT, &eR7ng)
+var s4b5q = s(&i4b5q, &m4b5q, nil, kT, &e4b5q)
+var s6DxX = f("rank", &i3leo, nil, nil, ki, &e6DxX)
+var sYxpv = f("operatingSystem", &imVhp, nil, nil, ks, &eYxpv)
+var saNPw = f("licenseEdition", &iRPlF, &mRPlF, nil, ke, &eaNPw)
+var s8bO8 = f("licenseModel", &iWky3, &mWky3, nil, ke, &e8bO8)
+var sZ0WV = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eZ0WV)
+var sSzhF = s(&iSzhF, &mSzhF, nil, kL, &eSzhF)
+var sIExM = f("member", &i4b5q, &m4b5q, nil, kT, &eIExM)
+var sySmt = s(&iySmt, &mySmt, nil, kL, &eySmt)
+var swl2f = f("member", &izy3b, &mzy3b, nil, kT, &ewl2f)
+var sF34c = s(&iF34c, nil, nil, ks, &eF34c)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sy7ca = s(&iy7ca, nil, nil, kx, &ey7ca)
+var sSl6A = s(&iSl6A, &mSl6A, nil, ke, &eSl6A)
+var sf7lE = f("DAYS_14", &pUnit, nil, nil, kT, &ef7lE)
+var sBn6B = f("DAYS_32", &pUnit, nil, nil, kT, &eBn6B)
+var sEGmV = f("DAYS_93", &pUnit, nil, nil, kT, &eEGmV)
+var sOoo1 = s(&iOoo1, nil, nil, kl, &eOoo1)
+var sQAZJ = s(&iQAZJ, nil, nil, kx, &eQAZJ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sfJyu = s(&ifJyu, nil, nil, ki, &efJyu)
+var sWHtL = s(&iWHtL, nil, nil, kl, &eWHtL)
+var s1Mck = s(&i1Mck, nil, nil, kz, &e1Mck)
+var sF0Ze = s(&iF0Ze, nil, nil, ki, &eF0Ze)
+var s7zDd = s(&i7zDd, &m7zDd, nil, kT, &e7zDd)
+var sd8Hr = f("memory", &iiZTA, nil, nil, ki, &ed8Hr)
+var se6yx = f("memoryReservation", &iJEW6, nil, nil, ki, &ee6yx)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sTL6s = s(&iTL6s, nil, nil, ks, &eTL6s)
+var srBCY = s(&irBCY, &mrBCY, nil, ke, &erBCY)
+var sIQJh = f("CPU", &pUnit, nil, nil, kT, &eIQJh)
+var s7KC2 = f("MEMORY", &pUnit, nil, nil, kT, &e7KC2)
+var sqKqf = f("EBS_READ_OPS_PER_SECOND", &pUnit, nil, nil, kT, &eqKqf)
+var sEA1G = f("EBS_WRITE_OPS_PER_SECOND", &pUnit, nil, nil, kT, &eEA1G)
+var sTNUZ = f("EBS_READ_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eTNUZ)
+var sBVZV = f("EBS_WRITE_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eBVZV)
+var s0NLA = f("DISK_READ_OPS_PER_SECOND", &pUnit, nil, nil, kT, &e0NLA)
+var sLVQD = f("DISK_WRITE_OPS_PER_SECOND", &pUnit, nil, nil, kT, &eLVQD)
+var sj76C = f("DISK_READ_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &ej76C)
+var sT852 = f("DISK_WRITE_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eT852)
+var sODeg = f("NETWORK_IN_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &eODeg)
+var s9qhZ = f("NETWORK_OUT_BYTES_PER_SECOND", &pUnit, nil, nil, kT, &e9qhZ)
+var s9lhF = f("NETWORK_PACKETS_IN_PER_SECOND", &pUnit, nil, nil, kT, &e9lhF)
+var sX3rB = f("NETWORK_PACKETS_OUT_PER_SECOND", &pUnit, nil, nil, kT, &eX3rB)
+var sBW0j = f("GPU_PERCENTAGE", &pUnit, nil, nil, kT, &eBW0j)
+var s01dJ = f("GPU_MEMORY_PERCENTAGE", &pUnit, nil, nil, kT, &e01dJ)
+var sNqvY = s(&iNqvY, nil, nil, ks, &eNqvY)
+var suG9n = s(&iuG9n, &muG9n, nil, kT, &euG9n)
+var sXzXo = f("provider", &i01Ql, &m01Ql, nil, ke, &eXzXo)
+var sBnos = f("providerArn", &iNqvY, nil, nil, ks, &eBnos)
+var s01Ql = s(&i01Ql, &m01Ql, nil, ke, &e01Ql)
+var saX32 = f("CloudWatchAppInsights", &pUnit, nil, nil, kT, &eaX32)
+var sVWbk = s(&iVWbk, &mVWbk, nil, kL, &eVWbk)
+var socNd = f("member", &iuG9n, &muG9n, nil, kT, &eocNd)
+var sfyzI = s(&ifyzI, &mfyzI, nil, ke, &efyzI)
+var szQj3 = f("MAXIMUM", &pUnit, nil, nil, kT, &ezQj3)
+var sq7mt = f("AVERAGE", &pUnit, nil, nil, kT, &eq7mt)
+var sIRbA = s(&iIRbA, nil, nil, kx, &eIRbA)
+var sMC5D = s(&iMC5D, &mMC5D, nil, kL, &eMC5D)
+var sOUcW = f("member", &iIRbA, nil, nil, kx, &eOUcW)
+var seB2s = s(&ieB2s, &meB2s, nil, ke, &eeB2s)
+var snWzX = f("VERY_LOW", &pUnit, nil, nil, kT, &enWzX)
+var sZYEa = f("LOW", &pUnit, nil, nil, kT, &eZYEa)
+var sN8D5 = f("MEDIUM", &pUnit, nil, nil, kT, &eN8D5)
+var sqctt = f("HIGH", &pUnit, nil, nil, kT, &eqctt)
+var sj2a4 = s(&ij2a4, nil, nil, ki, &ej2a4)
+var slxYF = s(&ilxYF, &mlxYF, &t1, kT, &elxYF)
+var sqJ4W = f("message", &iuPT3, nil, nil, ks, &eqJ4W)
+var sgm6z = s(&igm6z, nil, nil, ks, &egm6z)
+var sdv8l = s(&idv8l, &mdv8l, nil, kL, &edv8l)
+var sqRdT = f("member", &igm6z, nil, nil, ks, &eqRdT)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sixqF = s(&iixqF, nil, nil, ki, &eixqF)
+var sOeWz = s(&iOeWz, nil, nil, kx, &eOeWz)
+var scRFN = s(&icRFN, nil, nil, ks, &ecRFN)
+var sMQDp = s(&iMQDp, nil, nil, ki, &eMQDp)
+var sMmUL = s(&iMmUL, nil, nil, ki, &eMmUL)
+var siZTA = s(&iiZTA, nil, nil, ki, &eiZTA)
+var sJEW6 = s(&iJEW6, nil, nil, ki, &eJEW6)
+var s9EhU = s(&i9EhU, nil, nil, ki, &e9EhU)
+var sF4BU = s(&iF4BU, nil, nil, ki, &eF4BU)
+var sL6V0 = s(&iL6V0, nil, nil, kl, &eL6V0)
+var sYc3K = s(&iYc3K, nil, nil, ki, &eYc3K)
+var smVhp = s(&imVhp, nil, nil, ks, &emVhp)
+var sVDLT = s(&iVDLT, &mVDLT, &t1, kT, &eVDLT)
+var s7V64 = f("message", &iuPT3, nil, nil, ks, &e7V64)
+var sOB4n = s(&iOB4n, &mOB4n, nil, ke, &eOB4n)
+var sWOWu = f("ASC", &pUnit, nil, nil, kT, &eWOWu)
+var sQ9tK = f("DESC", &pUnit, nil, nil, kT, &eQ9tK)
+var sCQHc = s(&iCQHc, &mCQHc, nil, kT, &eCQHc)
+var sDp9F = f("dimension", &iDAGq, &mDAGq, nil, ke, &eDp9F)
+var sKlqX = f("order", &iOB4n, &mOB4n, nil, ke, &eKlqX)
+var sdmI1 = s(&idmI1, nil, nil, kx, &edmI1)
+var sDUjC = s(&iDUjC, nil, nil, ki, &eDUjC)
+var sMo6Z = s(&iMo6Z, &mMo6Z, nil, ke, &eMo6Z)
+var sGQRm = f("HYPERVISOR", &pUnit, nil, nil, kT, &eGQRm)
+var sLO3Y = f("NETWORK_INTERFACE", &pUnit, nil, nil, kT, &eLO3Y)
+var snDgu = f("STORAGE_INTERFACE", &pUnit, nil, nil, kT, &enDgu)
+var sp96a = f("INSTANCE_STORE_AVAILABILITY", &pUnit, nil, nil, kT, &ep96a)
+var siBPG = f("VIRTUALIZATION_TYPE", &pUnit, nil, nil, kT, &eiBPG)
+var sueEK = f("ARCHITECTURE", &pUnit, nil, nil, kT, &eueEK)
+var s2NAy = s(&i2NAy, &m2NAy, nil, kL, &e2NAy)
+var sSX5E = f("member", &iMo6Z, &mMo6Z, nil, ke, &eSX5E)
+var sqGRM = s(&iqGRM, &mqGRM, nil, kT, &eqGRM)
+var sKTwB = f("name", &ieQVG, &meQVG, nil, ke, &eKTwB)
+var seStn = f("includeList", &iwLAH, &mwLAH, nil, kL, &eeStn)
+var sCx31 = f("excludeList", &iwLAH, &mwLAH, nil, kL, &eCx31)
+var seQVG = s(&ieQVG, &meQVG, nil, ke, &eeQVG)
+var sM0xR = f("EC2_INSTANCE_TYPES", &pUnit, nil, nil, kT, &eM0xR)
+var sRp3B = s(&iRp3B, &mRp3B, nil, kL, &eRp3B)
+var s2gxa = f("member", &iqGRM, &mqGRM, nil, kT, &e2gxa)
+var sMtUc = s(&iMtUc, nil, nil, ks, &eMtUc)
+var swLAH = s(&iwLAH, &mwLAH, nil, kL, &ewLAH)
+var ssQSm = f("member", &iMtUc, nil, nil, ks, &esQSm)
+var sXG3E = s(&iXG3E, &mXG3E, nil, kT, &eXG3E)
+var sSiDO = f("name", &irBCY, &mrBCY, nil, ke, &eSiDO)
+var sRNIa = f("timestamps", &itfZq, &mtfZq, nil, kL, &eRNIa)
+var szfaM = f("values", &iMC5D, &mMC5D, nil, kL, &ezfaM)
+var szFxa = s(&izFxa, &mzFxa, nil, kL, &ezFxa)
+var sYOwi = f("member", &iXG3E, &mXG3E, nil, kT, &eYOwi)
+var snQzH = s(&inQzH, &mnQzH, nil, kL, &enQzH)
+var sI5Mf = f("member", &iXgai, &mXgai, nil, kT, &eI5Mf)
+var stvK0 = s(&itvK0, nil, nil, ki, &etvK0)
+var s3leo = s(&i3leo, nil, nil, ki, &e3leo)
+var sE35t = s(&iE35t, &mE35t, nil, ke, &eE35t)
+var s9rrY = f("VERY_LOW", &pUnit, nil, nil, kT, &e9rrY)
+var sYSHX = f("LOW", &pUnit, nil, nil, kT, &eYSHX)
+var shWOO = f("MEDIUM", &pUnit, nil, nil, kT, &ehWOO)
+var siygD = f("HIGH", &pUnit, nil, nil, kT, &eiygD)
+var sEKmL = s(&iEKmL, &mEKmL, nil, kT, &eEKmL)
+var sQheH = f("name", &iqYIA, &mqYIA, nil, ke, &eQheH)
+var srUhf = f("timestamps", &itfZq, &mtfZq, nil, kL, &erUhf)
+var sSTi8 = f("values", &iMC5D, &mMC5D, nil, kL, &eSTi8)
+var sS9kP = s(&iS9kP, &mS9kP, nil, kL, &eS9kP)
+var shViC = f("member", &iEKmL, &mEKmL, nil, kT, &ehViC)
+var strl4 = s(&itrl4, &mtrl4, nil, kT, &etrl4)
+var sUiMy = f("recommendedDBInstanceClass", &iQ4t8, nil, nil, ks, &eUiMy)
+var sWmvj = f("rank", &i3leo, nil, nil, ki, &eWmvj)
+var sNfsB = f("projectedMetrics", &iS9kP, &mS9kP, nil, kL, &eNfsB)
+var suLUA = s(&iuLUA, &muLUA, nil, kL, &euLUA)
+var sFCQL = f("member", &itrl4, &mtrl4, nil, kT, &eFCQL)
+var s38k2 = s(&i38k2, &m38k2, nil, kT, &e38k2)
+var sL47F = f("dbInstanceClass", &iysJq, nil, nil, ks, &eL47F)
+var sqv3E = f("projectedUtilizationMetrics", &ioQLl, &moQLl, nil, kL, &eqv3E)
+var sfvU3 = f("performanceRisk", &idmI1, nil, nil, kx, &efvU3)
+var stlHV = f("rank", &i3leo, nil, nil, ki, &etlHV)
+var sFS1G = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eFS1G)
+var sOosS = f("savingsOpportunityAfterDiscounts", &iAFN1, &mAFN1, nil, kT, &eOosS)
+var scaza = s(&icaza, &mcaza, nil, kL, &ecaza)
+var spNzX = f("member", &i38k2, &m38k2, nil, kT, &epNzX)
+var sqYIA = s(&iqYIA, &mqYIA, nil, ke, &eqYIA)
+var sUN39 = f("CPU", &pUnit, nil, nil, kT, &eUN39)
+var sLCX8 = f("MEMORY", &pUnit, nil, nil, kT, &eLCX8)
+var s1DiN = f("EBS_VOLUME_STORAGE_SPACE_UTILIZATION", &pUnit, nil, nil, kT, &e1DiN)
+var sn2pA = f("NETWORK_RECEIVE_THROUGHPUT", &pUnit, nil, nil, kT, &en2pA)
+var s6wMd = f("NETWORK_TRANSMIT_THROUGHPUT", &pUnit, nil, nil, kT, &e6wMd)
+var sp3TJ = f("EBS_VOLUME_READ_IOPS", &pUnit, nil, nil, kT, &ep3TJ)
+var s4eOk = f("EBS_VOLUME_WRITE_IOPS", &pUnit, nil, nil, kT, &e4eOk)
+var st6Gn = f("EBS_VOLUME_READ_THROUGHPUT", &pUnit, nil, nil, kT, &et6Gn)
+var sHvV4 = f("EBS_VOLUME_WRITE_THROUGHPUT", &pUnit, nil, nil, kT, &eHvV4)
+var sfTmP = f("DATABASE_CONNECTIONS", &pUnit, nil, nil, kT, &efTmP)
+var sDtgP = f("STORAGE_NETWORK_RECEIVE_THROUGHPUT", &pUnit, nil, nil, kT, &eDtgP)
+var skN0J = f("STORAGE_NETWORK_TRANSMIT_THROUGHPUT", &pUnit, nil, nil, kT, &ekN0J)
+var syO6l = f("AURORA_MEMORY_HEALTH_STATE", &pUnit, nil, nil, kT, &eyO6l)
+var sUROM = f("AURORA_MEMORY_NUM_DECLINED_SQL", &pUnit, nil, nil, kT, &eUROM)
+var sUrKl = f("AURORA_MEMORY_NUM_KILL_CONN_TOTAL", &pUnit, nil, nil, kT, &eUrKl)
+var shGM1 = f("AURORA_MEMORY_NUM_KILL_QUERY_TOTAL", &pUnit, nil, nil, kT, &ehGM1)
+var soVaM = f("READ_IOPS_EPHEMERAL_STORAGE", &pUnit, nil, nil, kT, &eoVaM)
+var skAgR = f("WRITE_IOPS_EPHEMERAL_STORAGE", &pUnit, nil, nil, kT, &ekAgR)
+var selOR = f("VOLUME_READ_IOPS", &pUnit, nil, nil, kT, &eelOR)
+var srgER = f("VOLUME_BYTES_USED", &pUnit, nil, nil, kT, &ergER)
+var sqtyX = f("VOLUME_WRITE_IOPS", &pUnit, nil, nil, kT, &eqtyX)
+var smdHi = s(&imdHi, &mmdHi, nil, ke, &emdHi)
+var st33E = f("MAXIMUM", &pUnit, nil, nil, kT, &et33E)
+var srX81 = f("MINIMUM", &pUnit, nil, nil, kT, &erX81)
+var sWZAv = f("AVERAGE", &pUnit, nil, nil, kT, &eWZAv)
+var soQLl = s(&ioQLl, &moQLl, nil, kL, &eoQLl)
+var s7Kdf = f("member", &icLCy, &mcLCy, nil, kT, &e7Kdf)
+var sEAyX = s(&iEAyX, &mEAyX, nil, kT, &eEAyX)
+var sssLY = f("resourceArn", &iL3Ec, nil, nil, ks, &essLY)
+var s7Nyo = f("accountId", &iB6R6, nil, nil, ks, &e7Nyo)
+var ssLLE = f("engine", &imjOL, nil, nil, ks, &esLLE)
+var sRMFq = f("engineVersion", &i5lJn, nil, nil, ks, &eRMFq)
+var s3GBb = f("promotionTier", &itvK0, nil, nil, ki, &e3GBb)
+var sp4R0 = f("currentDBInstanceClass", &iPUxo, nil, nil, ks, &ep4R0)
+var spUNh = f("currentStorageConfiguration", &iXrV4, &mXrV4, nil, kT, &epUNh)
+var sW0Bj = f("dbClusterIdentifier", &iU6Kk, nil, nil, ks, &eW0Bj)
+var sEXTb = f("idle", &i6LQd, &m6LQd, nil, ke, &eEXTb)
+var skSbd = f("instanceFinding", &iVxS8, &mVxS8, nil, ke, &ekSbd)
+var sxD46 = f("storageFinding", &irc6f, &mrc6f, nil, ke, &exD46)
+var s2M7B = f("instanceFindingReasonCodes", &iN4LB, &mN4LB, nil, kL, &e2M7B)
+var sSj5p = f("currentInstancePerformanceRisk", &iE35t, &mE35t, nil, ke, &eSj5p)
+var sQjxb = f("currentStorageEstimatedMonthlyVolumeIOPsCostVariation", &i4SUN, &m4SUN, nil, ke, &eQjxb)
+var szjPv = f("storageFindingReasonCodes", &imsKm, &mmsKm, nil, kL, &ezjPv)
+var sKsJX = f("instanceRecommendationOptions", &icaza, &mcaza, nil, kL, &eKsJX)
+var spylV = f("storageRecommendationOptions", &iToax, &mToax, nil, kL, &epylV)
+var ssHDD = f("utilizationMetrics", &iKU92, &mKU92, nil, kL, &esHDD)
+var sEKJS = f("effectiveRecommendationPreferences", &ijViE, &mjViE, nil, kT, &eEKJS)
+var sj6Bi = f("lookbackPeriodInDays", &iy7ca, nil, nil, kx, &ej6Bi)
+var sKZKZ = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &eKZKZ)
+var spmwL = f("tags", &ioKcR, &moKcR, nil, kL, &epmwL)
+var sezZU = s(&iezZU, &mezZU, nil, kT, &eezZU)
+var szG3r = f("name", &iAMXH, &mAMXH, nil, ke, &ezG3r)
+var sLYJ2 = f("values", &iCagl, &mCagl, nil, kL, &eLYJ2)
+var sAMXH = s(&iAMXH, &mAMXH, nil, ke, &eAMXH)
+var sU8Qq = f("INSTANCE_FINDING", &pUnit, nil, nil, kT, &eU8Qq)
+var szQZo = f("INSTANCE_FINDING_REASON_CODE", &pUnit, nil, nil, kT, &ezQZo)
+var sB1Qa = f("STORAGE_FINDING", &pUnit, nil, nil, kT, &eB1Qa)
+var sS1wh = f("STORAGE_FINDING_REASON_CODE", &pUnit, nil, nil, kT, &eS1wh)
+var s5Uxg = f("IDLE", &pUnit, nil, nil, kT, &e5Uxg)
+var s90BW = s(&i90BW, &m90BW, nil, kL, &e90BW)
+var spn3o = f("member", &iezZU, &mezZU, nil, kT, &epn3o)
+var sdGEQ = s(&idGEQ, &mdGEQ, nil, kL, &edGEQ)
+var sizZF = f("member", &iEAyX, &mEAyX, nil, kT, &eizZF)
+var sBC8x = s(&iBC8x, &mBC8x, nil, kT, &eBC8x)
+var sX16o = f("storageConfiguration", &iXrV4, &mXrV4, nil, kT, &eX16o)
+var shn7V = f("rank", &i3leo, nil, nil, ki, &ehn7V)
+var s48sO = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &e48sO)
+var sL2ET = f("savingsOpportunityAfterDiscounts", &io9SH, &mo9SH, nil, kT, &eL2ET)
+var sLJIt = f("estimatedMonthlyVolumeIOPsCostVariation", &i4SUN, &m4SUN, nil, ke, &eLJIt)
+var sToax = s(&iToax, &mToax, nil, kL, &eToax)
+var sA1ru = f("member", &iBC8x, &mBC8x, nil, kT, &eA1ru)
+var scLCy = s(&icLCy, &mcLCy, nil, kT, &ecLCy)
+var sX0YQ = f("name", &iqYIA, &mqYIA, nil, ke, &eX0YQ)
+var sBbE1 = f("statistic", &imdHi, &mmdHi, nil, ke, &eBbE1)
+var s70A7 = f("value", &iIRbA, nil, nil, kx, &e70A7)
+var sKU92 = s(&iKU92, &mKU92, nil, kL, &eKU92)
+var ssk7V = f("member", &icLCy, &mcLCy, nil, kT, &esk7V)
+var sjViE = s(&ijViE, &mjViE, nil, kT, &ejViE)
+var sMOvq = f("cpuVendorArchitectures", &i3mFU, &m3mFU, nil, kL, &eMOvq)
+var sNqNq = f("enhancedInfrastructureMetrics", &ieXAT, &meXAT, nil, ke, &eNqNq)
+var skHaX = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &ekHaX)
+var sNfP0 = f("savingsEstimationMode", &ieREc, &meREc, nil, kT, &eNfP0)
+var s4SUN = s(&i4SUN, &m4SUN, nil, ke, &e4SUN)
+var sJ5Di = f("NONE", &pUnit, nil, nil, kT, &eJ5Di)
+var sSRQZ = f("LOW", &pUnit, nil, nil, kT, &eSRQZ)
+var sNQVE = f("MEDIUM", &pUnit, nil, nil, kT, &eNQVE)
+var sGGHm = f("HIGH", &pUnit, nil, nil, kT, &eGGHm)
+var sQLRI = s(&iQLRI, &mQLRI, nil, kT, &eQLRI)
+var sHqrS = f("currency", &iEoZQ, &mEoZQ, nil, ke, &eHqrS)
+var s1G4H = f("value", &i6R8s, nil, nil, kx, &e1G4H)
+var sVxS8 = s(&iVxS8, &mVxS8, nil, ke, &eVxS8)
+var sXV8i = f("OPTIMIZED", &pUnit, nil, nil, kT, &eXV8i)
+var say4U = f("UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eay4U)
+var soZJK = f("OVER_PROVISIONED", &pUnit, nil, nil, kT, &eoZJK)
+var s0Qj7 = s(&i0Qj7, &m0Qj7, nil, ke, &e0Qj7)
+var su9kp = f("CPU_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eu9kp)
+var siwWe = f("NETWORK_BANDWIDTH_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eiwWe)
+var sfNFP = f("EBS_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &efNFP)
+var sjy8p = f("EBS_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ejy8p)
+var sP4J6 = f("EBS_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eP4J6)
+var sd2Wz = f("CPU_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &ed2Wz)
+var sU3LI = f("NETWORK_BANDWIDTH_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eU3LI)
+var s8P2h = f("EBS_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &e8P2h)
+var sfQDP = f("NEW_GENERATION_DB_INSTANCE_CLASS_AVAILABLE", &pUnit, nil, nil, kT, &efQDP)
+var sMVjW = f("NEW_ENGINE_VERSION_AVAILABLE", &pUnit, nil, nil, kT, &eMVjW)
+var sccqc = f("DB_CLUSTER_WRITER_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eccqc)
+var sQSot = f("MEMORY_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eQSot)
+var sXati = f("INSTANCE_STORAGE_READ_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eXati)
+var s9Emk = f("INSTANCE_STORAGE_WRITE_IOPS_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &e9Emk)
+var sN4LB = s(&iN4LB, &mN4LB, nil, kL, &eN4LB)
+var sA7SK = f("member", &i0Qj7, &m0Qj7, nil, ke, &eA7SK)
+var sAFN1 = s(&iAFN1, &mAFN1, nil, kT, &eAFN1)
+var seeyw = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eeeyw)
+var sUQ3s = f("estimatedMonthlySavings", &iQLRI, &mQLRI, nil, kT, &eUQ3s)
+var seREc = s(&ieREc, &meREc, nil, kT, &eeREc)
+var sHUde = f("source", &izs9l, &mzs9l, nil, ke, &eHUde)
+var szs9l = s(&izs9l, &mzs9l, nil, ke, &ezs9l)
+var sTtI5 = f("PUBLIC_PRICING", &pUnit, nil, nil, kT, &eTtI5)
+var sUDe2 = f("COST_EXPLORER_RIGHTSIZING", &pUnit, nil, nil, kT, &eUDe2)
+var sUa9W = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &eUa9W)
+var s8JdR = s(&i8JdR, &m8JdR, nil, kT, &e8JdR)
+var sUL1d = f("currency", &iEoZQ, &mEoZQ, nil, ke, &eUL1d)
+var sFSv0 = f("value", &i6R8s, nil, nil, kx, &eFSv0)
+var src6f = s(&irc6f, &mrc6f, nil, ke, &erc6f)
+var sWdwC = f("OPTIMIZED", &pUnit, nil, nil, kT, &eWdwC)
+var sVfDj = f("UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eVfDj)
+var sVedb = f("OVER_PROVISIONED", &pUnit, nil, nil, kT, &eVedb)
+var sSZPq = f("NOT_OPTIMIZED", &pUnit, nil, nil, kT, &eSZPq)
+var sD8e3 = s(&iD8e3, &mD8e3, nil, ke, &eD8e3)
+var sUrBh = f("EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eUrBh)
+var sOC8a = f("EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED", &pUnit, nil, nil, kT, &eOC8a)
+var sSppj = f("EBS_VOLUME_IOPS_OVER_PROVISIONED", &pUnit, nil, nil, kT, &eSppj)
+var sjPGF = f("EBS_VOLUME_THROUGHPUT_OVER_PROVISIONED", &pUnit, nil, nil, kT, &ejPGF)
+var sgb4i = f("NEW_GENERATION_STORAGE_TYPE_AVAILABLE", &pUnit, nil, nil, kT, &egb4i)
+var seo5w = f("DB_CLUSTER_STORAGE_OPTION_AVAILABLE", &pUnit, nil, nil, kT, &eeo5w)
+var s0mLE = f("DB_CLUSTER_STORAGE_SAVINGS_AVAILABLE", &pUnit, nil, nil, kT, &e0mLE)
+var smsKm = s(&imsKm, &mmsKm, nil, kL, &emsKm)
+var scZZD = f("member", &iD8e3, &mD8e3, nil, ke, &ecZZD)
+var so9SH = s(&io9SH, &mo9SH, nil, kT, &eo9SH)
+var sQwGo = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eQwGo)
+var sXip7 = f("estimatedMonthlySavings", &i8JdR, &m8JdR, nil, kT, &eXip7)
+var sTfcz = s(&iTfcz, &mTfcz, nil, kL, &eTfcz)
+var shw2Y = f("member", &icuS5, &mcuS5, nil, kT, &ehw2Y)
+var scuS5 = s(&icuS5, &mcuS5, nil, kT, &ecuS5)
+var sH4fe = f("name", &iV4UB, &mV4UB, nil, ke, &eH4fe)
+var s16KR = f("value", &iO4HC, nil, nil, kx, &e16KR)
+var spG8Z = s(&ipG8Z, &mpG8Z, nil, kT, &epG8Z)
+var sKpxc = f("jobId", &i00Ac, nil, nil, ks, &eKpxc)
+var sloyw = f("destination", &ioSUo, &moSUo, nil, kT, &eloyw)
+var sy5HN = f("resourceType", &i7i0o, &m7i0o, nil, ke, &ey5HN)
+var srvqu = f("status", &iuDlJ, &muDlJ, nil, ke, &ervqu)
+var s6Fx3 = f("creationTimestamp", &iTBP5, nil, nil, kt, &e6Fx3)
+var sM35E = f("lastUpdatedTimestamp", &ioSSY, nil, nil, kt, &eM35E)
+var sVVsm = f("failureReason", &i9PO8, nil, nil, ks, &eVVsm)
+var sHUHY = s(&iHUHY, &mHUHY, nil, kL, &eHUHY)
+var svElj = f("member", &ipG8Z, &mpG8Z, nil, kT, &evElj)
+var sAARl = s(&iAARl, &mAARl, nil, kL, &eAARl)
+var sWjZm = f("member", &iYdm6, &mYdm6, nil, kT, &eWjZm)
+var s9BIq = s(&i9BIq, &m9BIq, nil, ke, &e9BIq)
+var sFeEK = f("ENHANCED_INFRASTRUCTURE_METRICS", &pUnit, nil, nil, kT, &eFeEK)
+var scNHZ = f("INFERRED_WORKLOAD_TYPES", &pUnit, nil, nil, kT, &ecNHZ)
+var sLcxz = f("EXTERNAL_METRICS_PREFERENCE", &pUnit, nil, nil, kT, &eLcxz)
+var sgEVp = f("LOOKBACK_PERIOD_PREFERENCE", &pUnit, nil, nil, kT, &egEVp)
+var sLN5p = f("PREFERRED_RESOURCES", &pUnit, nil, nil, kT, &eLN5p)
+var sF0Ol = f("UTILIZATION_PREFERENCES", &pUnit, nil, nil, kT, &eF0Ol)
+var sTisG = s(&iTisG, &mTisG, nil, kL, &eTisG)
+var s0NB0 = f("member", &i9BIq, &m9BIq, nil, ke, &e0NB0)
+var sX2Wt = s(&iX2Wt, &mX2Wt, nil, kT, &eX2Wt)
+var sxzy9 = f("cpuVendorArchitectures", &i3mFU, &m3mFU, nil, kL, &exzy9)
+var sWWO7 = s(&iWWO7, &mWWO7, nil, kT, &eWWO7)
+var sLVim = f("scope", &iJYTT, &mJYTT, nil, kT, &eLVim)
+var sFuM3 = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eFuM3)
+var sRgFx = f("enhancedInfrastructureMetrics", &ieXAT, &meXAT, nil, ke, &eRgFx)
+var sQcEX = f("inferredWorkloadTypes", &ilbSH, &mlbSH, nil, ke, &eQcEX)
+var suLyh = f("externalMetricsPreference", &ic7Ws, &mc7Ws, nil, kT, &euLyh)
+var s3g7Z = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &e3g7Z)
+var sbsaN = f("utilizationPreferences", &iw8fb, &mw8fb, nil, kL, &ebsaN)
+var sFky2 = f("preferredResources", &ib7zA, &mb7zA, nil, kL, &eFky2)
+var sdlRx = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &edlRx)
+var ssEVA = s(&isEVA, &msEVA, nil, kL, &esEVA)
+var sGT9e = f("member", &iWWO7, &mWWO7, nil, kT, &eGT9e)
+var szXJR = s(&izXJR, &mzXJR, nil, kT, &ezXJR)
+var skYkN = f("recommendationSourceArn", &ihwFV, nil, nil, ks, &ekYkN)
+var sxoZi = f("recommendationSourceType", &ijmAi, &mjmAi, nil, ke, &exoZi)
+var shwFV = s(&ihwFV, nil, nil, ks, &ehwFV)
+var sVybl = s(&iVybl, &mVybl, nil, kL, &eVybl)
+var sLCKs = f("member", &izXJR, &mzXJR, nil, kT, &eLCKs)
+var sjmAi = s(&ijmAi, &mjmAi, nil, ke, &ejmAi)
+var slPc7 = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &elPc7)
+var sMyc8 = f("AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eMyc8)
+var sPYu3 = f("EBS_VOLUME", &pUnit, nil, nil, kT, &ePYu3)
+var sI7aE = f("LAMBDA_FUNCTION", &pUnit, nil, nil, kT, &eI7aE)
+var sdLdD = f("ECS_SERVICE", &pUnit, nil, nil, kT, &edLdD)
+var sbnzL = f("LICENSE", &pUnit, nil, nil, kT, &ebnzL)
+var skbVf = f("RDS_DB_INSTANCE", &pUnit, nil, nil, kT, &ekbVf)
+var sbngY = f("RDS_DB_INSTANCE_STORAGE", &pUnit, nil, nil, kT, &ebngY)
+var sV1cm = f("AURORA_DB_CLUSTER_STORAGE", &pUnit, nil, nil, kT, &eV1cm)
+var sYrIa = f("NAT_GATEWAY", &pUnit, nil, nil, kT, &eYrIa)
+var sBDU5 = f("DYNAMO_DB_TABLE", &pUnit, nil, nil, kT, &eBDU5)
+var s1jah = f("ELASTI_CACHE_CLUSTER", &pUnit, nil, nil, kT, &e1jah)
+var s9U3g = f("MEMORY_DB_CLUSTER", &pUnit, nil, nil, kT, &e9U3g)
+var swBpg = f("DOCUMENT_DB_CLUSTER", &pUnit, nil, nil, kT, &ewBpg)
+var sONKg = f("WORKSPACES", &pUnit, nil, nil, kT, &eONKg)
+var sqB7p = f("SAGE_MAKER_ENDPOINT", &pUnit, nil, nil, kT, &eqB7p)
+var sRQix = s(&iRQix, &mRQix, nil, kL, &eRQix)
+var sX8wi = f("member", &is4Cq, &ms4Cq, nil, kT, &eX8wi)
+var ss4Cq = s(&is4Cq, &ms4Cq, nil, kT, &es4Cq)
+var sncWo = f("summaries", &ipDfN, &mpDfN, nil, kL, &encWo)
+var smERg = f("idleSummaries", &iyLFr, &myLFr, nil, kL, &emERg)
+var s7eY9 = f("recommendationResourceType", &ijmAi, &mjmAi, nil, ke, &e7eY9)
+var ssT01 = f("accountId", &iB6R6, nil, nil, ks, &esT01)
+var sWZhr = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eWZhr)
+var sftUo = f("idleSavingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eftUo)
+var sIdCR = f("aggregatedSavingsOpportunity", &iZszQ, &mZszQ, nil, kT, &eIdCR)
+var sQ91t = f("currentPerformanceRiskRatings", &ikn0d, &mkn0d, nil, kT, &eQ91t)
+var s9Gp7 = f("inferredWorkloadSavings", &iQa3a, &mQa3a, nil, kL, &e9Gp7)
+var sQ4t8 = s(&iQ4t8, nil, nil, ks, &eQ4t8)
+var sDM5U = s(&iDM5U, nil, nil, ks, &eDM5U)
+var sdEPP = s(&idEPP, &mdEPP, nil, kT, &edEPP)
+var snE1E = f("recommendedInstanceType", &iDM5U, nil, nil, ks, &enE1E)
+var s90x6 = f("rank", &i3leo, nil, nil, ki, &e90x6)
+var sESvt = f("projectedMetrics", &izFxa, &mzFxa, nil, kL, &eESvt)
+var sxrqI = s(&ixrqI, &mxrqI, nil, kL, &exrqI)
+var spDTL = f("member", &idEPP, &mdEPP, nil, kT, &epDTL)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sCmua = s(&iCmua, &mCmua, nil, kL, &eCmua)
+var skE7L = f("member", &iL3Ec, nil, nil, ks, &ekE7L)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sq1Jv = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &eq1Jv)
+var s76Z8 = f("AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &e76Z8)
+var s17oL = f("EBS_VOLUME", &pUnit, nil, nil, kT, &e17oL)
+var s9IzK = f("LAMBDA_FUNCTION", &pUnit, nil, nil, kT, &e9IzK)
+var sjatL = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &ejatL)
+var sggFy = f("ECS_SERVICE", &pUnit, nil, nil, kT, &eggFy)
+var slHU5 = f("LICENSE", &pUnit, nil, nil, kT, &elHU5)
+var sjIbA = f("RDS_DB_INSTANCE", &pUnit, nil, nil, kT, &ejIbA)
+var sN4lk = f("AURORA_DB_CLUSTER_STORAGE", &pUnit, nil, nil, kT, &eN4lk)
+var sHnzs = f("IDLE", &pUnit, nil, nil, kT, &eHnzs)
+var s3WY3 = s(&i3WY3, nil, nil, kz, &e3WY3)
+var s2hGc = s(&i2hGc, &m2hGc, nil, kT, &e2hGc)
+var sHGF3 = f("bucket", &ijhgK, nil, nil, ks, &eHGF3)
+var sTE9g = f("key", &igdHY, nil, nil, ks, &eTE9g)
+var sIyj0 = f("metadataKey", &iTL6s, nil, nil, ks, &eIyj0)
+var sg8ht = s(&ig8ht, &mg8ht, nil, kT, &eg8ht)
+var sFjJx = f("bucket", &ijhgK, nil, nil, ks, &eFjJx)
+var sVqL4 = f("keyPrefix", &iZVyd, nil, nil, ks, &eVqL4)
+var s2hvv = s(&i2hvv, &m2hvv, nil, ke, &e2hvv)
+var s5aAd = f("AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e5aAd)
+var sDUtE = f("BEFORE_DISCOUNTS", &pUnit, nil, nil, kT, &eDUtE)
+var sZszQ = s(&iZszQ, &mZszQ, nil, kT, &eZszQ)
+var sNK9i = f("savingsOpportunityPercentage", &iMHgm, nil, nil, kx, &eNK9i)
+var shmSP = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &ehmSP)
+var sMHgm = s(&iMHgm, nil, nil, kx, &eMHgm)
+var sJYTT = s(&iJYTT, &mJYTT, nil, kT, &eJYTT)
+var s9JQO = f("name", &iMY0c, &mMY0c, nil, ke, &e9JQO)
+var sHJPR = f("value", &ieF0O, nil, nil, ks, &eHJPR)
+var sMY0c = s(&iMY0c, &mMY0c, nil, ke, &eMY0c)
+var soqtm = f("ORGANIZATION", &pUnit, nil, nil, kT, &eoqtm)
+var sVMLO = f("ACCOUNT_ID", &pUnit, nil, nil, kT, &eVMLO)
+var sZPtv = f("RESOURCE_ARN", &pUnit, nil, nil, kT, &eZPtv)
+var seF0O = s(&ieF0O, nil, nil, ks, &eeF0O)
+var stfL7 = s(&itfL7, nil, nil, ks, &etfL7)
+var sBWya = s(&iBWya, &mBWya, nil, kL, &eBWya)
+var szUh3 = f("member", &itfL7, nil, nil, ks, &ezUh3)
+var sJZll = s(&iJZll, &mJZll, nil, kT, &eJZll)
+var sEorI = f("memory", &iiZTA, nil, nil, ki, &eEorI)
+var sPupd = f("cpu", &iixqF, nil, nil, ki, &ePupd)
+var s5yX0 = f("containerConfigurations", &iKlBk, &mKlBk, nil, kL, &e5yX0)
+var sPsr3 = f("autoScalingConfiguration", &i6wqy, &m6wqy, nil, ke, &ePsr3)
+var sPdeS = f("taskDefinitionArn", &iREb6, nil, nil, ks, &ePdeS)
+var sywKk = s(&iywKk, &mywKk, &t5, kT, &eywKk)
+var slNco = f("message", &iuPT3, nil, nil, ks, &elNco)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var sfaxt = f("INACTIVE", &pUnit, nil, nil, kT, &efaxt)
+var sIajc = f("PENDING", &pUnit, nil, nil, kT, &eIajc)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var skpP5 = s(&ikpP5, nil, nil, ks, &ekpP5)
+var spDfN = s(&ipDfN, &mpDfN, nil, kL, &epDfN)
+var srfwy = f("member", &icUw1, &mcUw1, nil, kT, &erfwy)
+var scUw1 = s(&icUw1, &mcUw1, nil, kT, &ecUw1)
+var soXvq = f("name", &iffV4, &mffV4, nil, ke, &eoXvq)
+var sfFxA = f("value", &iO4HC, nil, nil, kx, &efFxA)
+var spO6c = f("reasonCodeSummaries", &iTfcz, &mTfcz, nil, kL, &epO6c)
+var sO4HC = s(&iO4HC, nil, nil, kx, &eO4HC)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sREb6 = s(&iREb6, nil, nil, ks, &eREb6)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &inIVj, nil, nil, kt, &eFicw)
+var sNfVD = s(&iNfVD, nil, nil, kx, &eNfVD)
+var sXgai = s(&iXgai, &mXgai, nil, kT, &eXgai)
+var s4a8H = f("name", &irBCY, &mrBCY, nil, ke, &e4a8H)
+var segiw = f("statistic", &ifyzI, &mfyzI, nil, ke, &eegiw)
+var sKR8f = f("value", &iIRbA, nil, nil, kx, &eKR8f)
+var sFtpe = s(&iFtpe, &mFtpe, nil, kL, &eFtpe)
+var sLiDA = f("member", &iXgai, &mXgai, nil, kT, &eLiDA)
+var srRD5 = s(&irRD5, &mrRD5, nil, kT, &erRD5)
+var s2HL3 = f("metricName", &iXF2L, &mXF2L, nil, ke, &e2HL3)
+var sNq2E = f("metricParameters", &i6cB7, &m6cB7, nil, kT, &eNq2E)
+var sw8fb = s(&iw8fb, &mw8fb, nil, kL, &ew8fb)
+var sWoZj = f("member", &irRD5, &mrRD5, nil, kT, &eWoZj)
+var s6R8s = s(&i6R8s, nil, nil, kx, &e6R8s)
+var sLQv3 = s(&iLQv3, nil, nil, kl, &eLQv3)
+var skIzX = s(&ikIzX, nil, nil, ks, &ekIzX)
+var sUa4K = s(&iUa4K, &mUa4K, nil, kL, &eUa4K)
+var sSBvx = f("member", &ikIzX, nil, nil, ks, &eSBvx)
+var sxccP = s(&ixccP, nil, nil, ki, &exccP)
+var seEmc = s(&ieEmc, nil, nil, ki, &eeEmc)
+var slAvD = s(&ilAvD, nil, nil, ki, &elAvD)
+var sUtIH = s(&iUtIH, nil, nil, ki, &eUtIH)
+var sg4N2 = s(&ig4N2, &mg4N2, nil, kT, &eg4N2)
+var sNMQ1 = f("volumeType", &iQ9Fg, nil, nil, ks, &eNMQ1)
+var sZhm3 = f("volumeSize", &ilIpj, nil, nil, ki, &eZhm3)
+var sbnsj = f("volumeBaselineIOPS", &ixccP, nil, nil, ki, &ebnsj)
+var slBYd = f("volumeBurstIOPS", &ilAvD, nil, nil, ki, &elBYd)
+var sLRJV = f("volumeBaselineThroughput", &ieEmc, nil, nil, ki, &eLRJV)
+var sFR0D = f("volumeBurstThroughput", &iUtIH, nil, nil, ki, &eFR0D)
+var sHqyf = f("rootVolume", &i3WY3, nil, nil, kz, &eHqyf)
+var s2QHl = s(&i2QHl, &m2QHl, nil, kT, &e2QHl)
+var s6to5 = f("volumeArn", &ikIzX, nil, nil, ks, &e6to5)
+var s6HuJ = f("accountId", &iB6R6, nil, nil, ks, &e6HuJ)
+var s91i1 = f("currentConfiguration", &ig4N2, &mg4N2, nil, kT, &e91i1)
+var ssYDg = f("finding", &izcm7, &mzcm7, nil, ke, &esYDg)
+var syVkP = f("utilizationMetrics", &itZ6g, &mtZ6g, nil, kL, &eyVkP)
+var shTgS = f("lookBackPeriodInDays", &iy7ca, nil, nil, kx, &ehTgS)
+var sFXmX = f("volumeRecommendationOptions", &iKsfm, &mKsfm, nil, kL, &eFXmX)
+var stYcD = f("lastRefreshTimestamp", &irJSF, nil, nil, kt, &etYcD)
+var sOiAv = f("currentPerformanceRisk", &ikqoB, &mkqoB, nil, ke, &eOiAv)
+var sz2YL = f("effectiveRecommendationPreferences", &iV0mI, &mV0mI, nil, kT, &ez2YL)
+var sIi9B = f("tags", &ioKcR, &moKcR, nil, kL, &eIi9B)
+var s8GAY = s(&i8GAY, &m8GAY, nil, kT, &e8GAY)
+var sCNs4 = f("configuration", &ig4N2, &mg4N2, nil, kT, &eCNs4)
+var sXa0j = f("performanceRisk", &idmI1, nil, nil, kx, &eXa0j)
+var snZ6J = f("rank", &i3leo, nil, nil, ki, &enZ6J)
+var sbeeY = f("savingsOpportunity", &iZszQ, &mZszQ, nil, kT, &ebeeY)
+var s3uH7 = f("savingsOpportunityAfterDiscounts", &ibmBC, &mbmBC, nil, kT, &e3uH7)
+var sKsfm = s(&iKsfm, &mKsfm, nil, kL, &eKsfm)
+var siUcZ = f("member", &i8GAY, &m8GAY, nil, kT, &eiUcZ)
+var swGk6 = s(&iwGk6, &mwGk6, nil, kL, &ewGk6)
+var sIHLn = f("member", &i2QHl, &m2QHl, nil, kT, &eIHLn)
+var slIpj = s(&ilIpj, nil, nil, ki, &elIpj)
+var sQ9Fg = s(&iQ9Fg, nil, nil, ks, &eQ9Fg)
+var sEWqK = s(&iEWqK, &mEWqK, nil, kT, &eEWqK)
+var sAdON = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eAdON)
+var sqgyD = f("scope", &iJYTT, &mJYTT, nil, kT, &eqgyD)
+var sgif8 = f("recommendationPreferenceNames", &iTisG, &mTisG, nil, kL, &egif8)
+var sDcdk = s(&iDcdk, nil, nil, kT, &eDcdk)
+var sSmwl = s(&iSmwl, &mSmwl, nil, kT, &eSmwl)
+var sq1dO = f("jobIds", &iaj51, &maj51, nil, kL, &eq1dO)
+var sAXrF = f("filters", &i9HXo, &m9HXo, nil, kL, &eAXrF)
+var sTHGn = f("nextToken", &iEW8R, nil, nil, ks, &eTHGn)
+var sZMLo = f("maxResults", &iXYwW, nil, nil, ki, &eZMLo)
+var suaQk = s(&iuaQk, &muaQk, nil, kT, &euaQk)
+var stig9 = f("recommendationExportJobs", &iHUHY, &mHUHY, nil, kL, &etig9)
+var sBH51 = f("nextToken", &iEW8R, nil, nil, ks, &eBH51)
+var sIPPP = s(&iIPPP, &mIPPP, nil, kT, &eIPPP)
+var sc2yk = f("accountIds", &imXjj, &mmXjj, nil, kL, &ec2yk)
+var ssN0X = f("filters", &i0Bz0, &m0Bz0, nil, kL, &esN0X)
+var sXrWV = f("fieldsToExport", &igWVX, &mgWVX, nil, kL, &eXrWV)
+var sqHzv = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &eqHzv)
+var s8ADQ = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &e8ADQ)
+var sarJW = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &earJW)
+var sv4Do = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &ev4Do)
+var sYAxV = s(&iYAxV, &mYAxV, nil, kT, &eYAxV)
+var skG7g = f("jobId", &i00Ac, nil, nil, ks, &ekG7g)
+var seimw = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &eeimw)
+var sqruw = s(&iqruw, &mqruw, nil, kT, &eqruw)
+var s3FQ7 = f("accountIds", &imXjj, &mmXjj, nil, kL, &e3FQ7)
+var sQnEW = f("filters", &i7Djh, &m7Djh, nil, kL, &eQnEW)
+var sMNYh = f("fieldsToExport", &iRs4L, &mRs4L, nil, kL, &eMNYh)
+var sAOIC = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &eAOIC)
+var skge3 = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &ekge3)
+var sBScM = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &eBScM)
+var saSpN = s(&iaSpN, &maSpN, nil, kT, &eaSpN)
+var slpa9 = f("jobId", &i00Ac, nil, nil, ks, &elpa9)
+var s8LLQ = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &e8LLQ)
+var sqKtg = s(&iqKtg, &mqKtg, nil, kT, &eqKtg)
+var sj9cd = f("accountIds", &imXjj, &mmXjj, nil, kL, &ej9cd)
+var sa3Jj = f("filters", &i0Bz0, &m0Bz0, nil, kL, &ea3Jj)
+var s96tm = f("fieldsToExport", &iNEQf, &mNEQf, nil, kL, &e96tm)
+var sfKdZ = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &efKdZ)
+var sKJqE = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eKJqE)
+var s8v9d = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &e8v9d)
+var sF80c = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &eF80c)
+var sI0NW = s(&iI0NW, &mI0NW, nil, kT, &eI0NW)
+var s6Bg0 = f("jobId", &i00Ac, nil, nil, ks, &e6Bg0)
+var snVhi = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &enVhi)
+var s5VPl = s(&i5VPl, &m5VPl, nil, kT, &e5VPl)
+var sdIGU = f("accountIds", &imXjj, &mmXjj, nil, kL, &edIGU)
+var spqZh = f("filters", &ifbYi, &mfbYi, nil, kL, &epqZh)
+var s2lnp = f("fieldsToExport", &ifOc0, &mfOc0, nil, kL, &e2lnp)
+var skDSX = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &ekDSX)
+var sbWLl = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &ebWLl)
+var snjED = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &enjED)
+var s5OeX = s(&i5OeX, &m5OeX, nil, kT, &e5OeX)
+var ssBrl = f("jobId", &i00Ac, nil, nil, ks, &esBrl)
+var s1CST = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &e1CST)
+var sG1NM = s(&iG1NM, &mG1NM, nil, kT, &eG1NM)
+var sVk37 = f("accountIds", &imXjj, &mmXjj, nil, kL, &eVk37)
+var s85cd = f("filters", &iLeMS, &mLeMS, nil, kL, &e85cd)
+var sj9RL = f("fieldsToExport", &im0xo, &mm0xo, nil, kL, &ej9RL)
+var srsLo = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &ersLo)
+var sdUzN = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &edUzN)
+var swyT0 = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &ewyT0)
+var sGmW6 = s(&iGmW6, &mGmW6, nil, kT, &eGmW6)
+var sVHqu = f("jobId", &i00Ac, nil, nil, ks, &eVHqu)
+var sfQYG = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &efQYG)
+var sm18e = s(&im18e, &mm18e, nil, kT, &em18e)
+var s9Cub = f("accountIds", &imXjj, &mmXjj, nil, kL, &e9Cub)
+var sNlap = f("filters", &iPrkK, &mPrkK, nil, kL, &eNlap)
+var sw8TR = f("fieldsToExport", &iFOVf, &mFOVf, nil, kL, &ew8TR)
+var sD8Uc = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &eD8Uc)
+var sCTcj = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eCTcj)
+var sFhLH = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &eFhLH)
+var sneob = s(&ineob, &mneob, nil, kT, &eneob)
+var sTSsz = f("jobId", &i00Ac, nil, nil, ks, &eTSsz)
+var sAONq = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &eAONq)
+var sPx6p = s(&iPx6p, &mPx6p, nil, kT, &ePx6p)
+var sTixF = f("accountIds", &imXjj, &mmXjj, nil, kL, &eTixF)
+var shUwV = f("filters", &isurW, &msurW, nil, kL, &ehUwV)
+var sLrDT = f("fieldsToExport", &ic1w2, &mc1w2, nil, kL, &eLrDT)
+var sy4uW = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &ey4uW)
+var scj4A = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &ecj4A)
+var s8xaQ = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &e8xaQ)
+var svi9J = s(&ivi9J, &mvi9J, nil, kT, &evi9J)
+var s4fDP = f("jobId", &i00Ac, nil, nil, ks, &e4fDP)
+var sPTBt = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &ePTBt)
+var spCPT = s(&ipCPT, &mpCPT, nil, kT, &epCPT)
+var sH0n0 = f("accountIds", &imXjj, &mmXjj, nil, kL, &eH0n0)
+var stF4J = f("filters", &i90BW, &m90BW, nil, kL, &etF4J)
+var sXXO8 = f("fieldsToExport", &i6wyA, &m6wyA, nil, kL, &eXXO8)
+var sPcFk = f("s3DestinationConfig", &ig8ht, &mg8ht, nil, kT, &ePcFk)
+var sD1La = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eD1La)
+var sJXpR = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &eJXpR)
+var sHmVw = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &eHmVw)
+var sS0KC = s(&iS0KC, &mS0KC, nil, kT, &eS0KC)
+var sxfOt = f("jobId", &i00Ac, nil, nil, ks, &exfOt)
+var srBQE = f("s3Destination", &i2hGc, &m2hGc, nil, kT, &erBQE)
+var sIzkN = s(&iIzkN, &mIzkN, nil, kT, &eIzkN)
+var shSVz = f("accountIds", &imXjj, &mmXjj, nil, kL, &ehSVz)
+var sDuaI = f("autoScalingGroupArns", &iji7f, &mji7f, nil, kL, &eDuaI)
+var sGcp1 = f("nextToken", &iEW8R, nil, nil, ks, &eGcp1)
+var ss53u = f("maxResults", &iXYwW, nil, nil, ki, &es53u)
+var sl8zF = f("filters", &i0Bz0, &m0Bz0, nil, kL, &el8zF)
+var sI0Tz = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &eI0Tz)
+var sE8Ng = s(&iE8Ng, &mE8Ng, nil, kT, &eE8Ng)
+var s0Cmc = f("nextToken", &iEW8R, nil, nil, ks, &e0Cmc)
+var svHFR = f("autoScalingGroupRecommendations", &igeut, &mgeut, nil, kL, &evHFR)
+var sNGwS = f("errors", &izK4w, &mzK4w, nil, kL, &eNGwS)
+var sjVZQ = s(&ijVZQ, &mjVZQ, nil, kT, &ejVZQ)
+var sZWwV = f("volumeArns", &iUa4K, &mUa4K, nil, kL, &eZWwV)
+var sl8Ku = f("nextToken", &iEW8R, nil, nil, ks, &el8Ku)
+var sqfZ4 = f("maxResults", &iXYwW, nil, nil, ki, &eqfZ4)
+var sgEfZ = f("filters", &i7Djh, &m7Djh, nil, kL, &egEfZ)
+var sSxiQ = f("accountIds", &imXjj, &mmXjj, nil, kL, &eSxiQ)
+var sl4Gw = s(&il4Gw, &ml4Gw, nil, kT, &el4Gw)
+var s3uw2 = f("nextToken", &iEW8R, nil, nil, ks, &e3uw2)
+var sdIXV = f("volumeRecommendations", &iwGk6, &mwGk6, nil, kL, &edIXV)
+var sZnQN = f("errors", &izK4w, &mzK4w, nil, kL, &eZnQN)
+var sDCDW = s(&iDCDW, &mDCDW, nil, kT, &eDCDW)
+var sfF9n = f("instanceArns", &icdU6, &mcdU6, nil, kL, &efF9n)
+var sAjS6 = f("nextToken", &iEW8R, nil, nil, ks, &eAjS6)
+var siEmt = f("maxResults", &iXYwW, nil, nil, ki, &eiEmt)
+var sNPnk = f("filters", &i0Bz0, &m0Bz0, nil, kL, &eNPnk)
+var s6i2f = f("accountIds", &imXjj, &mmXjj, nil, kL, &e6i2f)
+var shRmu = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &ehRmu)
+var sanSk = s(&ianSk, &manSk, nil, kT, &eanSk)
+var snhgC = f("nextToken", &iEW8R, nil, nil, ks, &enhgC)
+var s9rhV = f("instanceRecommendations", &iJjep, &mJjep, nil, kL, &e9rhV)
+var sIyZj = f("errors", &izK4w, &mzK4w, nil, kL, &eIyZj)
+var sIEur = s(&iIEur, &mIEur, nil, kT, &eIEur)
+var snEz8 = f("instanceArn", &ijuBD, nil, nil, ks, &enEz8)
+var sCS5f = f("stat", &ifyzI, &mfyzI, nil, ke, &eCS5f)
+var szDPN = f("period", &iDUjC, nil, nil, ki, &ezDPN)
+var sQRlA = f("startTime", &inIVj, nil, nil, kt, &eQRlA)
+var sRnRA = f("endTime", &inIVj, nil, nil, kt, &eRnRA)
+var sqsb3 = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &eqsb3)
+var sDka7 = s(&iDka7, &mDka7, nil, kT, &eDka7)
+var sdD9L = f("recommendedOptionProjectedMetrics", &ixrqI, &mxrqI, nil, kL, &edD9L)
+var s4EYb = s(&i4EYb, &m4EYb, nil, kT, &e4EYb)
+var sBli7 = f("serviceArn", &itfL7, nil, nil, ks, &eBli7)
+var sW8bU = f("stat", &ifyzI, &mfyzI, nil, ke, &eW8bU)
+var sJDYY = f("period", &iDUjC, nil, nil, ki, &eJDYY)
+var sOWJL = f("startTime", &inIVj, nil, nil, kt, &eOWJL)
+var sWnCL = f("endTime", &inIVj, nil, nil, kt, &eWnCL)
+var sEu2o = s(&iEu2o, &mEu2o, nil, kT, &eEu2o)
+var sa7YE = f("recommendedOptionProjectedMetrics", &ip9Q1, &mp9Q1, nil, kL, &ea7YE)
+var srWW4 = s(&irWW4, &mrWW4, nil, kT, &erWW4)
+var smorm = f("serviceArns", &iBWya, &mBWya, nil, kL, &emorm)
+var sDbyH = f("nextToken", &iEW8R, nil, nil, ks, &eDbyH)
+var sAS1x = f("maxResults", &iXYwW, nil, nil, ki, &eAS1x)
+var sl9aI = f("filters", &ifbYi, &mfbYi, nil, kL, &el9aI)
+var spuZ5 = f("accountIds", &imXjj, &mmXjj, nil, kL, &epuZ5)
+var sDHiN = s(&iDHiN, &mDHiN, nil, kT, &eDHiN)
+var sDTdb = f("nextToken", &iEW8R, nil, nil, ks, &eDTdb)
+var sC3c3 = f("ecsServiceRecommendations", &ibeY1, &mbeY1, nil, kL, &eC3c3)
+var sXhmk = f("errors", &izK4w, &mzK4w, nil, kL, &eXhmk)
+var sYLAO = s(&iYLAO, &mYLAO, nil, kT, &eYLAO)
+var sXGWn = f("resourceArn", &iL3Ec, nil, nil, ks, &eXGWn)
+var sfo4Q = s(&ifo4Q, &mfo4Q, nil, kT, &efo4Q)
+var snw0T = f("enhancedInfrastructureMetrics", &ieXAT, &meXAT, nil, ke, &enw0T)
+var s8R4u = f("externalMetricsPreference", &ic7Ws, &mc7Ws, nil, kT, &e8R4u)
+var suNze = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &euNze)
+var sQxij = f("utilizationPreferences", &iw8fb, &mw8fb, nil, kL, &eQxij)
+var sBEs6 = f("preferredResources", &ib7zA, &mb7zA, nil, kL, &eBEs6)
+var shD9H = s(&ihD9H, &mhD9H, nil, kT, &ehD9H)
+var sRqZh = f("filters", &iFy7U, &mFy7U, nil, kL, &eRqZh)
+var su53v = f("nextToken", &iEW8R, nil, nil, ks, &eu53v)
+var sTUc0 = f("maxResults", &iXYwW, nil, nil, ki, &eTUc0)
+var sK5Da = s(&iK5Da, &mK5Da, nil, kT, &eK5Da)
+var st7ys = f("accountEnrollmentStatuses", &i7jIh, &m7jIh, nil, kL, &et7ys)
+var sogth = f("nextToken", &iEW8R, nil, nil, ks, &eogth)
+var sCrHV = s(&iCrHV, nil, nil, kT, &eCrHV)
+var sxnQ0 = s(&ixnQ0, &mxnQ0, nil, kT, &exnQ0)
+var sfoQz = f("status", &ic8Ol, &mc8Ol, nil, ke, &efoQz)
+var sX1vx = f("statusReason", &iFQg1, nil, nil, ks, &eX1vx)
+var sC18D = f("memberAccountsEnrolled", &i1Mck, nil, nil, kz, &eC18D)
+var sQ6LQ = f("lastUpdatedTimestamp", &ioSSY, nil, nil, kt, &eQ6LQ)
+var sByFM = f("numberOfMemberAccountsOptedIn", &iYc3K, nil, nil, ki, &eByFM)
+var sJO8Z = s(&iJO8Z, &mJO8Z, nil, kT, &eJO8Z)
+var sFCXS = f("resourceArns", &iCmua, &mCmua, nil, kL, &eFCXS)
+var sSbxq = f("nextToken", &iEW8R, nil, nil, ks, &eSbxq)
+var sBBuD = f("maxResults", &is22O, nil, nil, ki, &eBBuD)
+var sQxFB = f("filters", &iLeMS, &mLeMS, nil, kL, &eQxFB)
+var sz3U6 = f("accountIds", &imXjj, &mmXjj, nil, kL, &ez3U6)
+var sMku0 = f("orderBy", &iCQHc, &mCQHc, nil, kT, &eMku0)
+var swElL = s(&iwElL, &mwElL, nil, kT, &ewElL)
+var s3wfS = f("nextToken", &iEW8R, nil, nil, ks, &e3wfS)
+var spkBu = f("idleRecommendations", &ijL9f, &mjL9f, nil, kL, &epkBu)
+var sPTrY = f("errors", &iInmq, &mInmq, nil, kL, &ePTrY)
+var s8ncd = s(&i8ncd, &m8ncd, nil, kT, &e8ncd)
+var sX9ZG = f("functionArns", &inZC8, &mnZC8, nil, kL, &eX9ZG)
+var sepXP = f("accountIds", &imXjj, &mmXjj, nil, kL, &eepXP)
+var sfmUF = f("filters", &iPrkK, &mPrkK, nil, kL, &efmUF)
+var s8vBF = f("nextToken", &iEW8R, nil, nil, ks, &e8vBF)
+var sqCYF = f("maxResults", &iXYwW, nil, nil, ki, &eqCYF)
+var s5XdL = s(&i5XdL, &m5XdL, nil, kT, &e5XdL)
+var sbFq4 = f("nextToken", &iEW8R, nil, nil, ks, &ebFq4)
+var sDtWs = f("lambdaFunctionRecommendations", &idMdI, &mdMdI, nil, kL, &eDtWs)
+var s8rxo = s(&i8rxo, &m8rxo, nil, kT, &e8rxo)
+var swoVa = f("resourceArns", &iCmua, &mCmua, nil, kL, &ewoVa)
+var sPTju = f("nextToken", &iEW8R, nil, nil, ks, &ePTju)
+var sajb9 = f("maxResults", &iXYwW, nil, nil, ki, &eajb9)
+var sQuR7 = f("filters", &isurW, &msurW, nil, kL, &eQuR7)
+var svC1P = f("accountIds", &imXjj, &mmXjj, nil, kL, &evC1P)
+var sFHCT = s(&iFHCT, &mFHCT, nil, kT, &eFHCT)
+var sYDel = f("nextToken", &iEW8R, nil, nil, ks, &eYDel)
+var s5WR3 = f("licenseRecommendations", &iySmt, &mySmt, nil, kL, &e5WR3)
+var sfVDv = f("errors", &izK4w, &mzK4w, nil, kL, &efVDv)
+var sTzLZ = s(&iTzLZ, &mTzLZ, nil, kT, &eTzLZ)
+var smwJ9 = f("resourceArn", &iL3Ec, nil, nil, ks, &emwJ9)
+var sHwJT = f("stat", &ifyzI, &mfyzI, nil, ke, &eHwJT)
+var sUcsT = f("period", &iDUjC, nil, nil, ki, &eUcsT)
+var sbiRr = f("startTime", &inIVj, nil, nil, kt, &ebiRr)
+var sQ7Ex = f("endTime", &inIVj, nil, nil, kt, &eQ7Ex)
+var sAAPx = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &eAAPx)
+var sZky2 = s(&iZky2, &mZky2, nil, kT, &eZky2)
+var sQ3IL = f("recommendedOptionProjectedMetrics", &iuLUA, &muLUA, nil, kL, &eQ3IL)
+var sxQ34 = s(&ixQ34, &mxQ34, nil, kT, &exQ34)
+var sPC7F = f("resourceArns", &iCmua, &mCmua, nil, kL, &ePC7F)
+var sihnw = f("nextToken", &iEW8R, nil, nil, ks, &eihnw)
+var s6lNn = f("maxResults", &iXYwW, nil, nil, ki, &e6lNn)
+var siHOx = f("filters", &i90BW, &m90BW, nil, kL, &eiHOx)
+var sduoN = f("accountIds", &imXjj, &mmXjj, nil, kL, &eduoN)
+var swsVx = f("recommendationPreferences", &iX2Wt, &mX2Wt, nil, kT, &ewsVx)
+var swPum = s(&iwPum, &mwPum, nil, kT, &ewPum)
+var sUKqX = f("nextToken", &iEW8R, nil, nil, ks, &eUKqX)
+var sQtIQ = f("rdsDBRecommendations", &idGEQ, &mdGEQ, nil, kL, &eQtIQ)
+var sFkBh = f("errors", &izK4w, &mzK4w, nil, kL, &eFkBh)
+var sSZkw = s(&iSZkw, &mSZkw, nil, kT, &eSZkw)
+var s5YHr = f("resourceType", &i7i0o, &m7i0o, nil, ke, &e5YHr)
+var spS8m = f("scope", &iJYTT, &mJYTT, nil, kT, &epS8m)
+var srY1m = f("nextToken", &iEW8R, nil, nil, ks, &erY1m)
+var ssymE = f("maxResults", &iXYwW, nil, nil, ki, &esymE)
+var sBroE = s(&iBroE, &mBroE, nil, kT, &eBroE)
+var sDinY = f("nextToken", &iEW8R, nil, nil, ks, &eDinY)
+var skBX1 = f("recommendationPreferencesDetails", &isEVA, &msEVA, nil, kL, &ekBX1)
+var sLCuc = s(&iLCuc, &mLCuc, nil, kT, &eLCuc)
+var sLoq1 = f("accountIds", &imXjj, &mmXjj, nil, kL, &eLoq1)
+var sYXXx = f("nextToken", &iEW8R, nil, nil, ks, &eYXXx)
+var s6Ixs = f("maxResults", &iXYwW, nil, nil, ki, &e6Ixs)
+var sK3cv = s(&iK3cv, &mK3cv, nil, kT, &eK3cv)
+var sa52X = f("nextToken", &iEW8R, nil, nil, ks, &ea52X)
+var sZoKz = f("recommendationSummaries", &iRQix, &mRQix, nil, kL, &eZoKz)
+var spnQ8 = s(&ipnQ8, &mpnQ8, nil, kT, &epnQ8)
+var sFSJy = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eFSJy)
+var sCj3w = f("scope", &iJYTT, &mJYTT, nil, kT, &eCj3w)
+var sSMWw = f("enhancedInfrastructureMetrics", &ieXAT, &meXAT, nil, ke, &eSMWw)
+var scARQ = f("inferredWorkloadTypes", &ilbSH, &mlbSH, nil, ke, &ecARQ)
+var sXBx3 = f("externalMetricsPreference", &ic7Ws, &mc7Ws, nil, kT, &eXBx3)
+var sbxmc = f("lookBackPeriod", &iSl6A, &mSl6A, nil, ke, &ebxmc)
+var sAmqy = f("utilizationPreferences", &iw8fb, &mw8fb, nil, kL, &eAmqy)
+var sGseh = f("preferredResources", &iRp3B, &mRp3B, nil, kL, &eGseh)
+var sPenS = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &ePenS)
+var srr6M = s(&irr6M, nil, nil, kT, &err6M)
+var s1UlQ = s(&i1UlQ, &m1UlQ, nil, kT, &e1UlQ)
+var sBqkt = f("status", &ic8Ol, &mc8Ol, nil, ke, &eBqkt)
+var sXp9o = f("includeMemberAccounts", &i5oV6, nil, nil, kz, &eXp9o)
+var spvNu = s(&ipvNu, &mpvNu, nil, kT, &epvNu)
+var sZ2Vw = f("status", &ic8Ol, &mc8Ol, nil, ke, &eZ2Vw)
+var sS3Om = f("statusReason", &iFQg1, nil, nil, ks, &eS3Om)
+
+var DeleteRecommendationPreferences = &sUDOk
+
+var DescribeRecommendationExportJobs = &sKlua
+
+var ExportAutoScalingGroupRecommendations = &sLKuA
+
+var ExportEBSVolumeRecommendations = &sUKU5
+
+var ExportEC2InstanceRecommendations = &sWpST
+
+var ExportECSServiceRecommendations = &s1j4v
+
+var ExportIdleRecommendations = &sptw4
+
+var ExportLambdaFunctionRecommendations = &stqbw
+
+var ExportLicenseRecommendations = &sL8dJ
+
+var ExportRDSDatabaseRecommendations = &s7S7r
+
+var GetAutoScalingGroupRecommendations = &sAJfE
+
+var GetEBSVolumeRecommendations = &s3Crg
+
+var GetEC2InstanceRecommendations = &szDOY
+
+var GetEC2RecommendationProjectedMetrics = &sYL6Z
+
+var GetECSServiceRecommendationProjectedMetrics = &sG6Nb
+
+var GetECSServiceRecommendations = &sDMpf
+
+var GetEffectiveRecommendationPreferences = &sfnAo
+
+var GetEnrollmentStatus = &sNVjk
+
+var GetEnrollmentStatusesForOrganization = &sP67d
+
+var GetIdleRecommendations = &snBcB
+
+var GetLambdaFunctionRecommendations = &s5kgN
+
+var GetLicenseRecommendations = &s29hI
+
+var GetRDSDatabaseRecommendationProjectedMetrics = &shgIv
+
+var GetRDSDatabaseRecommendations = &snwmQ
+
+var GetRecommendationPreferences = &sdVW6
+
+var GetRecommendationSummaries = &s1TCC
+
+var PutRecommendationPreferences = &sC5b8
+
+var UpdateEnrollmentStatus = &sd9sC
+
+var _ComputeOptimizerService = &suy42
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountEnrollmentStatus = &slygr
+var AccountEnrollmentStatus_accountId = &sVujY
+var AccountEnrollmentStatus_status = &samaJ
+var AccountEnrollmentStatus_statusReason = &sjo1e
+var AccountEnrollmentStatus_lastUpdatedTimestamp = &sCuIm
+
+var _AccountEnrollmentStatuses = &s7jIh
+var _AccountEnrollmentStatuses_member = &st2MW
+
+var _AccountId = &sB6R6
+
+var _AccountIds = &smXjj
+var _AccountIds_member = &sZbOX
+
+var _AllocatedStorage = &swMQk
+
+var AllocationStrategy = &sAzR5
+var AllocationStrategy_PRIORITIZED = &sIwgP
+var AllocationStrategy_LOWEST_PRICE = &skqO7
+
+var AsgType = &sx8gt
+var AsgType_SINGLE_INSTANCE_TYPE = &sKbhd
+var AsgType_MIXED_INSTANCE_TYPE = &sIfgj
+
+var AutoScalingConfiguration = &s6wqy
+var AutoScalingConfiguration_TARGET_TRACKING_SCALING_CPU = &smUmN
+var AutoScalingConfiguration_TARGET_TRACKING_SCALING_MEMORY = &sb1Jo
+
+var _AutoScalingGroupArn = &s9cYs
+
+var _AutoScalingGroupArns = &sji7f
+var _AutoScalingGroupArns_member = &set6s
+
+var AutoScalingGroupConfiguration = &sHIB4
+var AutoScalingGroupConfiguration_desiredCapacity = &shBIy
+var AutoScalingGroupConfiguration_minSize = &swT2K
+var AutoScalingGroupConfiguration_maxSize = &sfQ26
+var AutoScalingGroupConfiguration_instanceType = &s1hv3
+var AutoScalingGroupConfiguration_allocationStrategy = &sfCpf
+var AutoScalingGroupConfiguration_estimatedInstanceHourReductionPercentage = &snHQu
+var AutoScalingGroupConfiguration_type = &suGsm
+var AutoScalingGroupConfiguration_mixedInstanceTypes = &syxKN
+
+var AutoScalingGroupEstimatedMonthlySavings = &sDNsN
+var AutoScalingGroupEstimatedMonthlySavings_currency = &sNQXT
+var AutoScalingGroupEstimatedMonthlySavings_value = &sXyRJ
+
+var _AutoScalingGroupName = &sMbtW
+
+var AutoScalingGroupRecommendation = &sE1ql
+var AutoScalingGroupRecommendation_accountId = &sx1nf
+var AutoScalingGroupRecommendation_autoScalingGroupArn = &spNaH
+var AutoScalingGroupRecommendation_autoScalingGroupName = &ssrfW
+var AutoScalingGroupRecommendation_finding = &sCZOI
+var AutoScalingGroupRecommendation_utilizationMetrics = &sREOz
+var AutoScalingGroupRecommendation_lookBackPeriodInDays = &shKuc
+var AutoScalingGroupRecommendation_currentConfiguration = &sWe1H
+var AutoScalingGroupRecommendation_currentInstanceGpuInfo = &s1DnK
+var AutoScalingGroupRecommendation_recommendationOptions = &spAxT
+var AutoScalingGroupRecommendation_lastRefreshTimestamp = &sWTze
+var AutoScalingGroupRecommendation_currentPerformanceRisk = &sBEVr
+var AutoScalingGroupRecommendation_effectiveRecommendationPreferences = &szprr
+var AutoScalingGroupRecommendation_inferredWorkloadTypes = &sI4RR
+
+var AutoScalingGroupRecommendationOption = &sKxON
+var AutoScalingGroupRecommendationOption_configuration = &sPI86
+var AutoScalingGroupRecommendationOption_instanceGpuInfo = &svcYg
+var AutoScalingGroupRecommendationOption_projectedUtilizationMetrics = &sejel
+var AutoScalingGroupRecommendationOption_performanceRisk = &sRvkT
+var AutoScalingGroupRecommendationOption_rank = &sANC3
+var AutoScalingGroupRecommendationOption_savingsOpportunity = &sjx2l
+var AutoScalingGroupRecommendationOption_savingsOpportunityAfterDiscounts = &soS82
+var AutoScalingGroupRecommendationOption_migrationEffort = &sIroR
+
+var _AutoScalingGroupRecommendationOptions = &sdd15
+var _AutoScalingGroupRecommendationOptions_member = &sz88w
+
+var _AutoScalingGroupRecommendations = &sgeut
+var _AutoScalingGroupRecommendations_member = &swiZw
+
+var AutoScalingGroupSavingsOpportunityAfterDiscounts = &su9rR
+var AutoScalingGroupSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &sdtGW
+var AutoScalingGroupSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sIJuW
+
+var _Code = &s77U8
+
+var ContainerConfiguration = &sGBdg
+var ContainerConfiguration_containerName = &syQ4z
+var ContainerConfiguration_memorySizeConfiguration = &saUYA
+var ContainerConfiguration_cpu = &sYRh2
+
+var _ContainerConfigurations = &sKlBk
+var _ContainerConfigurations_member = &sd9XJ
+
+var _ContainerName = &seTTt
+
+var ContainerRecommendation = &sSNsT
+var ContainerRecommendation_containerName = &scMlc
+var ContainerRecommendation_memorySizeConfiguration = &s8Xjs
+var ContainerRecommendation_cpu = &s3F0M
+
+var _ContainerRecommendations = &sfsHL
+var _ContainerRecommendations_member = &sH7I2
+
+var _CpuSize = &sVuRg
+
+var CpuVendorArchitecture = &svceA
+var CpuVendorArchitecture_AWS_ARM64 = &sLb7z
+var CpuVendorArchitecture_CURRENT = &svvWU
+
+var _CpuVendorArchitectures = &s3mFU
+var _CpuVendorArchitectures_member = &ssyHw
+
+var _CreationTimestamp = &sTBP5
+
+var Currency = &sEoZQ
+var Currency_USD = &s8CeM
+var Currency_CNY = &smkzN
+
+var _CurrentDBInstanceClass = &sPUxo
+
+var _CurrentInstanceType = &stRGS
+
+var CurrentPerformanceRisk = &skqoB
+var CurrentPerformanceRisk_VERY_LOW = &sM1Kq
+var CurrentPerformanceRisk_LOW = &sV2mf
+var CurrentPerformanceRisk_MEDIUM = &sfV3b
+var CurrentPerformanceRisk_HIGH = &st2Jr
+
+var CurrentPerformanceRiskRatings = &skn0d
+var CurrentPerformanceRiskRatings_high = &sESo3
+var CurrentPerformanceRiskRatings_medium = &sEO0g
+var CurrentPerformanceRiskRatings_low = &skGCE
+var CurrentPerformanceRiskRatings_veryLow = &sfKtD
+
+var CustomizableMetricHeadroom = &sPd3o
+var CustomizableMetricHeadroom_PERCENT_30 = &ssEr9
+var CustomizableMetricHeadroom_PERCENT_20 = &sYdiT
+var CustomizableMetricHeadroom_PERCENT_10 = &sTWwh
+var CustomizableMetricHeadroom_PERCENT_0 = &sa887
+
+var CustomizableMetricName = &sXF2L
+var CustomizableMetricName_CPU_UTILIZATION = &sCGKe
+var CustomizableMetricName_MEMORY_UTILIZATION = &sHZlY
+
+var CustomizableMetricParameters = &s6cB7
+var CustomizableMetricParameters_threshold = &sienO
+var CustomizableMetricParameters_headroom = &sQgz2
+
+var CustomizableMetricThreshold = &sO56o
+var CustomizableMetricThreshold_P90 = &sq1VZ
+var CustomizableMetricThreshold_P95 = &sghcW
+var CustomizableMetricThreshold_P99_5 = &sgIMe
+
+var _DBClusterIdentifier = &sU6Kk
+
+var _DBInstanceClass = &sysJq
+
+var DBStorageConfiguration = &sXrV4
+var DBStorageConfiguration_storageType = &suFRv
+var DBStorageConfiguration_allocatedStorage = &ssXli
+var DBStorageConfiguration_iops = &sbtzX
+var DBStorageConfiguration_maxAllocatedStorage = &sT7PZ
+var DBStorageConfiguration_storageThroughput = &slgeu
+
+var _DesiredCapacity = &ssXEj
+
+var _DestinationBucket = &sjhgK
+
+var _DestinationKey = &sgdHY
+
+var _DestinationKeyPrefix = &sZVyd
+
+var Dimension = &sDAGq
+var Dimension_SAVINGS_VALUE = &stqle
+var Dimension_SAVINGS_VALUE_AFTER_DISCOUNT = &sMFi0
+
+var EBSEffectiveRecommendationPreferences = &sV0mI
+var EBSEffectiveRecommendationPreferences_savingsEstimationMode = &szLwG
+var EBSEffectiveRecommendationPreferences_lookBackPeriod = &sAdrY
+
+var EBSEstimatedMonthlySavings = &sKflF
+var EBSEstimatedMonthlySavings_currency = &sHP2A
+var EBSEstimatedMonthlySavings_value = &seISp
+
+var EBSFilter = &sjJCX
+var EBSFilter_name = &smC71
+var EBSFilter_values = &sGdCE
+
+var EBSFilterName = &s4UVY
+var EBSFilterName_FINDING = &sOUI6
+
+var _EBSFilters = &s7Djh
+var _EBSFilters_member = &sghX3
+
+var EBSFinding = &szcm7
+var EBSFinding_OPTIMIZED = &sQYDN
+var EBSFinding_NOT_OPTIMIZED = &sZ9fS
+
+var EBSMetricName = &sql5z
+var EBSMetricName_VOLUME_READ_OPS_PER_SECOND = &se7Rg
+var EBSMetricName_VOLUME_WRITE_OPS_PER_SECOND = &ssHIa
+var EBSMetricName_VOLUME_READ_BYTES_PER_SECOND = &swmrB
+var EBSMetricName_VOLUME_WRITE_BYTES_PER_SECOND = &sOUWV
+var EBSMetricName_VOLUME_IOPS_EXCEEDED = &sRiBM
+var EBSMetricName_VOLUME_THROUGHPUT_EXCEEDED = &sddYI
+var EBSMetricName_VOLUME_CONSUMED_BYTES = &svYZ3
+
+var EBSSavingsEstimationMode = &stqwZ
+var EBSSavingsEstimationMode_source = &sBZuu
+
+var EBSSavingsEstimationModeSource = &sI1wy
+var EBSSavingsEstimationModeSource_PUBLIC_PRICING = &stvAi
+var EBSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = &svpp0
+var EBSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = &spYlN
+
+var EBSSavingsOpportunityAfterDiscounts = &sbmBC
+var EBSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &sba9m
+var EBSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sPWrX
+
+var EBSUtilizationMetric = &soPsr
+var EBSUtilizationMetric_name = &seWLB
+var EBSUtilizationMetric_statistic = &sjPMZ
+var EBSUtilizationMetric_value = &sBCMq
+
+var _EBSUtilizationMetrics = &stZ6g
+var _EBSUtilizationMetrics_member = &sg9zA
+
+var ECSEffectiveRecommendationPreferences = &s7XBb
+var ECSEffectiveRecommendationPreferences_savingsEstimationMode = &s9eC5
+var ECSEffectiveRecommendationPreferences_lookBackPeriod = &sao7V
+
+var ECSEstimatedMonthlySavings = &sedkP
+var ECSEstimatedMonthlySavings_currency = &stXNo
+var ECSEstimatedMonthlySavings_value = &s1mPW
+
+var ECSSavingsEstimationMode = &srZZJ
+var ECSSavingsEstimationMode_source = &szoBD
+
+var ECSSavingsEstimationModeSource = &sWhZ7
+var ECSSavingsEstimationModeSource_PUBLIC_PRICING = &sArdu
+var ECSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = &sVY9v
+var ECSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = &su3Fu
+
+var ECSSavingsOpportunityAfterDiscounts = &sSgcK
+var ECSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &sl3z0
+var ECSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sykiX
+
+var ECSServiceLaunchType = &sWPsU
+var ECSServiceLaunchType_EC2 = &sbZT6
+var ECSServiceLaunchType_FARGATE = &svLy8
+
+var ECSServiceMetricName = &sLhzX
+var ECSServiceMetricName_CPU = &sjlE5
+var ECSServiceMetricName_MEMORY = &skPWa
+
+var ECSServiceMetricStatistic = &s7Bfk
+var ECSServiceMetricStatistic_MAXIMUM = &sDrj7
+var ECSServiceMetricStatistic_AVERAGE = &sqZcE
+
+var ECSServiceProjectedMetric = &sFYoM
+var ECSServiceProjectedMetric_name = &s2Uzl
+var ECSServiceProjectedMetric_timestamps = &sx0sY
+var ECSServiceProjectedMetric_upperBoundValues = &sOdfg
+var ECSServiceProjectedMetric_lowerBoundValues = &st3DJ
+
+var _ECSServiceProjectedMetrics = &sjBsN
+var _ECSServiceProjectedMetrics_member = &sQaG7
+
+var ECSServiceProjectedUtilizationMetric = &slWz7
+var ECSServiceProjectedUtilizationMetric_name = &s5yeY
+var ECSServiceProjectedUtilizationMetric_statistic = &s94zS
+var ECSServiceProjectedUtilizationMetric_lowerBoundValue = &s7TA4
+var ECSServiceProjectedUtilizationMetric_upperBoundValue = &snGdV
+
+var _ECSServiceProjectedUtilizationMetrics = &sAWWM
+var _ECSServiceProjectedUtilizationMetrics_member = &s3DWH
+
+var ECSServiceRecommendation = &s0Yit
+var ECSServiceRecommendation_serviceArn = &scteU
+var ECSServiceRecommendation_accountId = &suSYo
+var ECSServiceRecommendation_currentServiceConfiguration = &smGzs
+var ECSServiceRecommendation_utilizationMetrics = &sbnME
+var ECSServiceRecommendation_lookbackPeriodInDays = &symk2
+var ECSServiceRecommendation_launchType = &s401J
+var ECSServiceRecommendation_lastRefreshTimestamp = &s1r39
+var ECSServiceRecommendation_finding = &sfDKN
+var ECSServiceRecommendation_findingReasonCodes = &s1oRU
+var ECSServiceRecommendation_serviceRecommendationOptions = &siggP
+var ECSServiceRecommendation_currentPerformanceRisk = &suMVm
+var ECSServiceRecommendation_effectiveRecommendationPreferences = &sQMgw
+var ECSServiceRecommendation_tags = &sgNZk
+
+var ECSServiceRecommendationFilter = &slk56
+var ECSServiceRecommendationFilter_name = &szNjY
+var ECSServiceRecommendationFilter_values = &shySC
+
+var ECSServiceRecommendationFilterName = &sG22P
+var ECSServiceRecommendationFilterName_FINDING = &skSUn
+var ECSServiceRecommendationFilterName_FINDING_REASON_CODE = &sbweb
+
+var _ECSServiceRecommendationFilters = &sfbYi
+var _ECSServiceRecommendationFilters_member = &suSpg
+
+var ECSServiceRecommendationFinding = &sdqTw
+var ECSServiceRecommendationFinding_OPTIMIZED = &sdoQ6
+var ECSServiceRecommendationFinding_UNDER_PROVISIONED = &sncd2
+var ECSServiceRecommendationFinding_OVER_PROVISIONED = &sSyVL
+
+var ECSServiceRecommendationFindingReasonCode = &sbPuN
+var ECSServiceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = &sivrT
+var ECSServiceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = &sM8wA
+var ECSServiceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED = &sOmpT
+var ECSServiceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED = &swiTH
+
+var _ECSServiceRecommendationFindingReasonCodes = &slgmY
+var _ECSServiceRecommendationFindingReasonCodes_member = &sV1yf
+
+var ECSServiceRecommendationOption = &sxdg2
+var ECSServiceRecommendationOption_memory = &svnSR
+var ECSServiceRecommendationOption_cpu = &szjAL
+var ECSServiceRecommendationOption_savingsOpportunity = &sXTBE
+var ECSServiceRecommendationOption_savingsOpportunityAfterDiscounts = &sXenh
+var ECSServiceRecommendationOption_projectedUtilizationMetrics = &sQ8On
+var ECSServiceRecommendationOption_containerRecommendations = &syJUQ
+
+var _ECSServiceRecommendationOptions = &sOIyn
+var _ECSServiceRecommendationOptions_member = &sma7d
+
+var _ECSServiceRecommendations = &sbeY1
+var _ECSServiceRecommendations_member = &szofM
+
+var ECSServiceRecommendedOptionProjectedMetric = &sDGLF
+var ECSServiceRecommendedOptionProjectedMetric_recommendedCpuUnits = &s9hOr
+var ECSServiceRecommendedOptionProjectedMetric_recommendedMemorySize = &sxuwO
+var ECSServiceRecommendedOptionProjectedMetric_projectedMetrics = &s0Tcc
+
+var _ECSServiceRecommendedOptionProjectedMetrics = &sp9Q1
+var _ECSServiceRecommendedOptionProjectedMetrics_member = &saBZf
+
+var ECSServiceUtilizationMetric = &s6jE5
+var ECSServiceUtilizationMetric_name = &sZycA
+var ECSServiceUtilizationMetric_statistic = &sTbmZ
+var ECSServiceUtilizationMetric_value = &soixC
+
+var _ECSServiceUtilizationMetrics = &sXRTF
+var _ECSServiceUtilizationMetrics_member = &seUF1
+
+var EffectivePreferredResource = &sIF7T
+var EffectivePreferredResource_name = &sfX7E
+var EffectivePreferredResource_includeList = &sJUxl
+var EffectivePreferredResource_effectiveIncludeList = &sDos2
+var EffectivePreferredResource_excludeList = &sptS5
+
+var _EffectivePreferredResources = &sb7zA
+var _EffectivePreferredResources_member = &s0csm
+
+var EffectiveRecommendationPreferences = &s67Zv
+var EffectiveRecommendationPreferences_cpuVendorArchitectures = &s6O9A
+var EffectiveRecommendationPreferences_enhancedInfrastructureMetrics = &sOdgN
+var EffectiveRecommendationPreferences_inferredWorkloadTypes = &swZsW
+var EffectiveRecommendationPreferences_externalMetricsPreference = &sAqi8
+var EffectiveRecommendationPreferences_lookBackPeriod = &sH6y3
+var EffectiveRecommendationPreferences_utilizationPreferences = &swTt4
+var EffectiveRecommendationPreferences_preferredResources = &sWUtE
+var EffectiveRecommendationPreferences_savingsEstimationMode = &sPNXb
+
+var _Engine = &smjOL
+
+var _EngineVersion = &s5lJn
+
+var EnhancedInfrastructureMetrics = &seXAT
+var EnhancedInfrastructureMetrics_ACTIVE = &sa4qp
+var EnhancedInfrastructureMetrics_INACTIVE = &sAarm
+
+var EnrollmentFilter = &s9aJB
+var EnrollmentFilter_name = &sf6qD
+var EnrollmentFilter_values = &stX5x
+
+var EnrollmentFilterName = &sWpKM
+var EnrollmentFilterName_STATUS = &seMsv
+
+var _EnrollmentFilters = &sFy7U
+var _EnrollmentFilters_member = &s0P6d
+
+var _ErrorMessage = &suPT3
+
+var EstimatedMonthlySavings = &sKyBQ
+var EstimatedMonthlySavings_currency = &s3J2C
+var EstimatedMonthlySavings_value = &sQE7O
+
+var ExportableAutoScalingGroupField = &sEJXo
+var ExportableAutoScalingGroupField_ACCOUNT_ID = &sCwpm
+var ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_ARN = &sv5aU
+var ExportableAutoScalingGroupField_AUTO_SCALING_GROUP_NAME = &srM3V
+var ExportableAutoScalingGroupField_FINDING = &szIEl
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_CPU_MAXIMUM = &sHgAt
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &sVCXz
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM = &snSea
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM = &shYIj
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM = &sEEEc
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM = &s3QDD
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM = &s9veA
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM = &suGtW
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM = &sR4am
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM = &sBGJO
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = &sETAA
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = &s6Pg1
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM = &s8XIn
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM = &sfgg0
+var ExportableAutoScalingGroupField_LOOKBACK_PERIOD_IN_DAYS = &srNIc
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_INSTANCE_TYPE = &sSrnb
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_DESIRED_CAPACITY = &scnWL
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIN_SIZE = &s3dUD
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MAX_SIZE = &sqfDU
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_ALLOCATION_STRATEGY = &sbHMQ
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_MIXED_INSTANCE_TYPES = &sEFSM
+var ExportableAutoScalingGroupField_CURRENT_CONFIGURATION_TYPE = &sOPTa
+var ExportableAutoScalingGroupField_CURRENT_ON_DEMAND_PRICE = &spWWg
+var ExportableAutoScalingGroupField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sG2Z6
+var ExportableAutoScalingGroupField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sZsCx
+var ExportableAutoScalingGroupField_CURRENT_VCPUS = &sUrK5
+var ExportableAutoScalingGroupField_CURRENT_MEMORY = &skPnQ
+var ExportableAutoScalingGroupField_CURRENT_STORAGE = &srgtO
+var ExportableAutoScalingGroupField_CURRENT_NETWORK = &sxbkz
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_INSTANCE_TYPE = &sLWVl
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_DESIRED_CAPACITY = &s80uR
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIN_SIZE = &stwz3
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MAX_SIZE = &suqn2
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ESTIMATED_INSTANCE_HOUR_REDUCTION_PERCENTAGE = &sSPnj
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_ALLOCATION_STRATEGY = &sqWgd
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_MIXED_INSTANCE_TYPES = &sjn9K
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_CONFIGURATION_TYPE = &stC9T
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = &sOKrX
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = &s3HPL
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = &spsvU
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE = &sgiDv
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = &s56zW
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sFsg8
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_VCPUS = &sj8Ns
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MEMORY = &s1yJp
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_STORAGE = &sMtLP
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_NETWORK = &sC9Gm
+var ExportableAutoScalingGroupField_LAST_REFRESH_TIMESTAMP = &sa3bO
+var ExportableAutoScalingGroupField_CURRENT_PERFORMANCE_RISK = &sda6P
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &sG6L2
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &sBl8w
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &sI905
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = &slCrT
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = &s0gQ9
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES = &saDLR
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES = &syJo3
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = &sMYV5
+var ExportableAutoScalingGroupField_INFERRED_WORKLOAD_TYPES = &sQl77
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT = &sdG60
+var ExportableAutoScalingGroupField_CURRENT_INSTANCE_GPU_INFO = &sh7md
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO = &sfMNI
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = &sC8ex
+var ExportableAutoScalingGroupField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = &s7GDG
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MAXIMUM = &sp010
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_MAXIMUM = &sPSw6
+var ExportableAutoScalingGroupField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &s2a2d
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &srWdJ
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &skHVb
+var ExportableAutoScalingGroupField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &s3NGp
+
+var _ExportableAutoScalingGroupFields = &sgWVX
+var _ExportableAutoScalingGroupFields_member = &sTfNZ
+
+var ExportableECSServiceField = &swsum
+var ExportableECSServiceField_ACCOUNT_ID = &sO6KJ
+var ExportableECSServiceField_SERVICE_ARN = &s3mZY
+var ExportableECSServiceField_LOOKBACK_PERIOD_IN_DAYS = &s7IdG
+var ExportableECSServiceField_LAST_REFRESH_TIMESTAMP = &sWAKL
+var ExportableECSServiceField_LAUNCH_TYPE = &sxiST
+var ExportableECSServiceField_CURRENT_PERFORMANCE_RISK = &s8g1D
+var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_MEMORY = &stAXM
+var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_CPU = &s9bdz
+var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_TASK_DEFINITION_ARN = &s0Wvh
+var ExportableECSServiceField_CURRENT_SERVICE_CONFIGURATION_AUTO_SCALING_CONFIGURATION = &sHaMA
+var ExportableECSServiceField_CURRENT_SERVICE_CONTAINER_CONFIGURATIONS = &snjLU
+var ExportableECSServiceField_UTILIZATION_METRICS_CPU_MAXIMUM = &so4zS
+var ExportableECSServiceField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &s0Vg4
+var ExportableECSServiceField_FINDING = &sWutf
+var ExportableECSServiceField_FINDING_REASON_CODES = &sZkDj
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_MEMORY = &smagt
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_CPU = &sHJ9P
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &syNsB
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &sChDG
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &ssfJC
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_CONTAINER_RECOMMENDATIONS = &sRfMu
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = &sqbU5
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = &spTcI
+var ExportableECSServiceField_TAGS = &sVizl
+var ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &sG25J
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &sDoTF
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &sGM6k
+var ExportableECSServiceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &s9dXA
+var ExportableECSServiceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = &sKguN
+
+var _ExportableECSServiceFields = &sfOc0
+var _ExportableECSServiceFields_member = &ssk82
+
+var ExportableIdleField = &sKY49
+var ExportableIdleField_ACCOUNT_ID = &sXdb8
+var ExportableIdleField_RESOURCE_ARN = &sO31D
+var ExportableIdleField_RESOURCE_ID = &sGfJL
+var ExportableIdleField_RESOURCE_TYPE = &sRbxS
+var ExportableIdleField_LAST_REFRESH_TIMESTAMP = &sbadV
+var ExportableIdleField_LOOKBACK_PERIOD_IN_DAYS = &sOqVK
+var ExportableIdleField_SAVINGS_OPPORTUNITY = &sKG15
+var ExportableIdleField_SAVINGS_OPPORTUNITY_AFTER_DISCOUNT = &s4wHI
+var ExportableIdleField_UTILIZATION_METRICS_CPU_MAXIMUM = &sUg7C
+var ExportableIdleField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &sWZ2A
+var ExportableIdleField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = &sCs9Y
+var ExportableIdleField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = &sofPV
+var ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM = &sUAdT
+var ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM = &skEKq
+var ExportableIdleField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM = &se3iu
+var ExportableIdleField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM = &sGQOj
+var ExportableIdleField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM = &sEv8S
+var ExportableIdleField_UTILIZATION_METRICS_ACTIVE_CONNECTION_COUNT_MAXIMUM = &sHqdX
+var ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM = &smXvo
+var ExportableIdleField_UTILIZATION_METRICS_PACKETS_IN_FROM_DESTINATION_MAXIMUM = &sR6l6
+var ExportableIdleField_UTILIZATION_METRICS_CONSUMED_READ_CAPACITY_UNITS_SUM = &sUrig
+var ExportableIdleField_UTILIZATION_METRICS_CONSUMED_WRITE_CAPACITY_UNITS_SUM = &s1CEF
+var ExportableIdleField_UTILIZATION_METRICS_NEW_CONNECTIONS_SUM = &sC85D
+var ExportableIdleField_UTILIZATION_METRICS_ENGINE_CPU_UTILIZATION_MAXIMUM = &soVAV
+var ExportableIdleField_UTILIZATION_METRICS_CACHE_HITS_SUM = &stREA
+var ExportableIdleField_UTILIZATION_METRICS_CACHE_MISSES_SUM = &sYyEx
+var ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_HITS_SUM = &suk3l
+var ExportableIdleField_UTILIZATION_METRICS_KEYSPACE_MISSES_SUM = &sY6XB
+var ExportableIdleField_UTILIZATION_METRICS_IS_IDLE_MINIMUM = &sI2nL
+var ExportableIdleField_UTILIZATION_METRICS_USER_CONNECTED_SUM = &siRWe
+var ExportableIdleField_UTILIZATION_METRICS_INVOCATIONS_SUM = &sOhrS
+var ExportableIdleField_UTILIZATION_METRICS_GET_TYPE_CMDS_SUM = &s56ps
+var ExportableIdleField_UTILIZATION_METRICS_SET_TYPE_CMDS_SUM = &sXkkG
+var ExportableIdleField_UTILIZATION_METRICS_ELASTI_CACHE_PROCESSING_UNITS_SUM = &sQ2Nn
+var ExportableIdleField_UTILIZATION_METRICS_CURR_CONNECTIONS_SUM = &sMPew
+var ExportableIdleField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_SUM = &sKBCZ
+var ExportableIdleField_FINDING = &sDKL5
+var ExportableIdleField_FINDING_DESCRIPTION = &sh8Yx
+var ExportableIdleField_TAGS = &smoQR
+var ExportableIdleField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM = &sveuq
+
+var _ExportableIdleFields = &sm0xo
+var _ExportableIdleFields_member = &sjJbm
+
+var ExportableInstanceField = &sJFBw
+var ExportableInstanceField_ACCOUNT_ID = &sDkD9
+var ExportableInstanceField_INSTANCE_ARN = &sAkZm
+var ExportableInstanceField_INSTANCE_NAME = &sAPJI
+var ExportableInstanceField_FINDING = &ssZ1Z
+var ExportableInstanceField_Finding_Reason_Codes = &sahRk
+var ExportableInstanceField_LOOKBACK_PERIOD_IN_DAYS = &sSmUp
+var ExportableInstanceField_CURRENT_INSTANCE_TYPE = &sr8hs
+var ExportableInstanceField_UTILIZATION_METRICS_CPU_MAXIMUM = &sbUSa
+var ExportableInstanceField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &sks7E
+var ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_OPS_PER_SECOND_MAXIMUM = &sEud6
+var ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_OPS_PER_SECOND_MAXIMUM = &sLPI2
+var ExportableInstanceField_UTILIZATION_METRICS_EBS_READ_BYTES_PER_SECOND_MAXIMUM = &so5ZT
+var ExportableInstanceField_UTILIZATION_METRICS_EBS_WRITE_BYTES_PER_SECOND_MAXIMUM = &sIy5p
+var ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_OPS_PER_SECOND_MAXIMUM = &sNxaC
+var ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_OPS_PER_SECOND_MAXIMUM = &sQZSv
+var ExportableInstanceField_UTILIZATION_METRICS_DISK_READ_BYTES_PER_SECOND_MAXIMUM = &sIhLC
+var ExportableInstanceField_UTILIZATION_METRICS_DISK_WRITE_BYTES_PER_SECOND_MAXIMUM = &sjXuG
+var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_IN_BYTES_PER_SECOND_MAXIMUM = &s5zbv
+var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_OUT_BYTES_PER_SECOND_MAXIMUM = &s0K9s
+var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_IN_PER_SECOND_MAXIMUM = &soY3Y
+var ExportableInstanceField_UTILIZATION_METRICS_NETWORK_PACKETS_OUT_PER_SECOND_MAXIMUM = &slAk1
+var ExportableInstanceField_CURRENT_ON_DEMAND_PRICE = &sKoKl
+var ExportableInstanceField_CURRENT_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sWVSY
+var ExportableInstanceField_CURRENT_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = &s7shq
+var ExportableInstanceField_CURRENT_VCPUS = &s1K78
+var ExportableInstanceField_CURRENT_MEMORY = &sGmwc
+var ExportableInstanceField_CURRENT_STORAGE = &sHiWu
+var ExportableInstanceField_CURRENT_NETWORK = &sKLyr
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_TYPE = &siwuM
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = &sDqqa
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_MEMORY_MAXIMUM = &sCVBd
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PLATFORM_DIFFERENCES = &sPhRW
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = &suajY
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_VCPUS = &sDd9A
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_MEMORY = &s10LU
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_STORAGE = &svZP2
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_NETWORK = &sbkk0
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_ON_DEMAND_PRICE = &sHhIJ
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_ONE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sohk4
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_STANDARD_THREE_YEAR_NO_UPFRONT_RESERVED_PRICE = &sIldW
+var ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_ARN = &snfwz
+var ExportableInstanceField_RECOMMENDATIONS_SOURCES_RECOMMENDATION_SOURCE_TYPE = &sqTz5
+var ExportableInstanceField_LAST_REFRESH_TIMESTAMP = &spLRK
+var ExportableInstanceField_CURRENT_PERFORMANCE_RISK = &s8jaD
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &s5THD
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &s4THl
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &sgvwS
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = &surhu
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = &s1k9V
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_INFERRED_WORKLOAD_TYPES = &szezl
+var ExportableInstanceField_INFERRED_WORKLOAD_TYPES = &sdASl
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_MIGRATION_EFFORT = &sTiKR
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_EXTERNAL_METRICS_SOURCE = &sCLWn
+var ExportableInstanceField_TAGS = &sDWou
+var ExportableInstanceField_INSTANCE_STATE = &sEQ0n
+var ExportableInstanceField_EXTERNAL_METRIC_STATUS_CODE = &sqJuS
+var ExportableInstanceField_EXTERNAL_METRIC_STATUS_REASON = &sLVcU
+var ExportableInstanceField_CURRENT_INSTANCE_GPU_INFO = &sUMBX
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_INSTANCE_GPU_INFO = &sxSKn
+var ExportableInstanceField_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = &s5E2S
+var ExportableInstanceField_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = &srlPN
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_PERCENTAGE_MAXIMUM = &sTGPM
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_GPU_MEMORY_PERCENTAGE_MAXIMUM = &skpjO
+var ExportableInstanceField_IDLE = &s7q8M
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_PREFERRED_RESOURCES = &sN85A
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = &sYVNh
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_UTILIZATION_PREFERENCES = &s3bqf
+var ExportableInstanceField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &sQXHA
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &sNq1t
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &sJsSJ
+var ExportableInstanceField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &suC8d
+
+var _ExportableInstanceFields = &sNEQf
+var _ExportableInstanceFields_member = &sjqjs
+
+var ExportableLambdaFunctionField = &sHGUH
+var ExportableLambdaFunctionField_ACCOUNT_ID = &sMzzm
+var ExportableLambdaFunctionField_FUNCTION_ARN = &s993e
+var ExportableLambdaFunctionField_FUNCTION_VERSION = &s9SGg
+var ExportableLambdaFunctionField_FINDING = &sbZo5
+var ExportableLambdaFunctionField_FINDING_REASON_CODES = &sM94z
+var ExportableLambdaFunctionField_NUMBER_OF_INVOCATIONS = &sHTWW
+var ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_MAXIMUM = &stbYO
+var ExportableLambdaFunctionField_UTILIZATION_METRICS_DURATION_AVERAGE = &skORX
+var ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &sGaGN
+var ExportableLambdaFunctionField_UTILIZATION_METRICS_MEMORY_AVERAGE = &sKlPY
+var ExportableLambdaFunctionField_LOOKBACK_PERIOD_IN_DAYS = &sXT8a
+var ExportableLambdaFunctionField_CURRENT_CONFIGURATION_MEMORY_SIZE = &slUyq
+var ExportableLambdaFunctionField_CURRENT_CONFIGURATION_TIMEOUT = &sNbCt
+var ExportableLambdaFunctionField_CURRENT_COST_TOTAL = &sTB9e
+var ExportableLambdaFunctionField_CURRENT_COST_AVERAGE = &s3ev4
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_CONFIGURATION_MEMORY_SIZE = &s8vuf
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_LOW = &sqkRA
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_COST_HIGH = &sOITD
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_LOWER_BOUND = &sF7UK
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_UPPER_BOUND = &sewLJ
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_DURATION_EXPECTED = &sYnJS
+var ExportableLambdaFunctionField_LAST_REFRESH_TIMESTAMP = &sGD92
+var ExportableLambdaFunctionField_CURRENT_PERFORMANCE_RISK = &svuRw
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &siEH0
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &st6tT
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &sPeYe
+var ExportableLambdaFunctionField_TAGS = &sj0C6
+var ExportableLambdaFunctionField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &sZL6L
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &svkcH
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &srgej
+var ExportableLambdaFunctionField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &sgRUL
+
+var _ExportableLambdaFunctionFields = &sFOVf
+var _ExportableLambdaFunctionFields_member = &srm9K
+
+var ExportableLicenseField = &szfNn
+var ExportableLicenseField_ACCOUNT_ID = &sQro5
+var ExportableLicenseField_RESOURCE_ARN = &sjRnr
+var ExportableLicenseField_LOOKBACK_PERIOD_IN_DAYS = &sfR3Z
+var ExportableLicenseField_LAST_REFRESH_TIMESTAMP = &spZp7
+var ExportableLicenseField_LICENSE_FINDING = &sG5wh
+var ExportableLicenseField_LICENSE_FINDING_REASON_CODES = &shrSO
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_NUMBER_OF_CORES = &shdeR
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_INSTANCE_TYPE = &sTiXL
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_OPERATING_SYSTEM = &sHBZd
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_NAME = &s0p1J
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_EDITION = &szvks
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_MODEL = &sLEil
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_LICENSE_VERSION = &sAju3
+var ExportableLicenseField_CURRENT_LICENSE_CONFIGURATION_METRICS_SOURCE = &sAHdq
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_OPERATING_SYSTEM = &sgMSS
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_EDITION = &sQuA7
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_LICENSE_MODEL = &sdm7D
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &ssE9q
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &sVC9b
+var ExportableLicenseField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &stDS7
+var ExportableLicenseField_TAGS = &sYVmR
+
+var _ExportableLicenseFields = &sc1w2
+var _ExportableLicenseFields_member = &sMw5Y
+
+var ExportableRDSDBField = &saMXH
+var ExportableRDSDBField_RESOURCE_ARN = &spTNo
+var ExportableRDSDBField_ACCOUNT_ID = &sggB8
+var ExportableRDSDBField_ENGINE = &s5FXc
+var ExportableRDSDBField_ENGINE_VERSION = &spmL9
+var ExportableRDSDBField_IDLE = &sAa69
+var ExportableRDSDBField_MULTI_AZ_DB_INSTANCE = &s81zk
+var ExportableRDSDBField_CLUSTER_WRITER = &sIzwz
+var ExportableRDSDBField_CURRENT_DB_INSTANCE_CLASS = &sMZsz
+var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_TYPE = &spaDc
+var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_ALLOCATED_STORAGE = &seHQX
+var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_MAX_ALLOCATED_STORAGE = &sGLsc
+var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_IOPS = &su2Gg
+var ExportableRDSDBField_CURRENT_STORAGE_CONFIGURATION_STORAGE_THROUGHPUT = &suppb
+var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION = &sbXmy
+var ExportableRDSDBField_CURRENT_INSTANCE_ON_DEMAND_HOURLY_PRICE = &sNe9H
+var ExportableRDSDBField_CURRENT_STORAGE_ON_DEMAND_MONTHLY_PRICE = &sl3xD
+var ExportableRDSDBField_LOOKBACK_PERIOD_IN_DAYS = &sm6y4
+var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST = &sAIzw
+var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST = &s85RD
+var ExportableRDSDBField_CURRENT_STORAGE_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST = &sQjob
+var ExportableRDSDBField_CURRENT_INSTANCE_PERFORMANCE_RISK = &sqny6
+var ExportableRDSDBField_UTILIZATION_METRICS_CPU_MAXIMUM = &sn2t4
+var ExportableRDSDBField_UTILIZATION_METRICS_MEMORY_MAXIMUM = &shV6D
+var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_STORAGE_SPACE_UTILIZATION_MAXIMUM = &sW68N
+var ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM = &sehjY
+var ExportableRDSDBField_UTILIZATION_METRICS_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM = &sWkah
+var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_IOPS_MAXIMUM = &skffW
+var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_IOPS_MAXIMUM = &suga1
+var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_READ_THROUGHPUT_MAXIMUM = &sISZD
+var ExportableRDSDBField_UTILIZATION_METRICS_EBS_VOLUME_WRITE_THROUGHPUT_MAXIMUM = &s4U1k
+var ExportableRDSDBField_UTILIZATION_METRICS_DATABASE_CONNECTIONS_MAXIMUM = &sd0Xg
+var ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_RECEIVE_THROUGHPUT_MAXIMUM = &sjHfG
+var ExportableRDSDBField_UTILIZATION_METRICS_STORAGE_NETWORK_TRANSMIT_THROUGHPUT_MAXIMUM = &szeqw
+var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_HEALTH_STATE_MAXIMUM = &s50fO
+var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_DECLINED_SQL_TOTAL_MAXIMUM = &sVa9D
+var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_CONN_TOTAL_MAXIMUM = &seRWr
+var ExportableRDSDBField_UTILIZATION_METRICS_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL_MAXIMUM = &sBc9P
+var ExportableRDSDBField_UTILIZATION_METRICS_READ_IOPS_EPHEMERAL_STORAGE_MAXIMUM = &sYtgA
+var ExportableRDSDBField_UTILIZATION_METRICS_WRITE_IOPS_EPHEMERAL_STORAGE_MAXIMUM = &sZmfX
+var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_BYTES_USED_AVERAGE = &siTxd
+var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_READ_IOPS_AVERAGE = &sk7GV
+var ExportableRDSDBField_UTILIZATION_METRICS_VOLUME_WRITE_IOPS_AVERAGE = &sH5ii
+var ExportableRDSDBField_INSTANCE_FINDING = &siTqt
+var ExportableRDSDBField_INSTANCE_FINDING_REASON_CODES = &sWn7f
+var ExportableRDSDBField_STORAGE_FINDING = &sgSFP
+var ExportableRDSDBField_STORAGE_FINDING_REASON_CODES = &sKEWJ
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_DB_INSTANCE_CLASS = &ss9os
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_RANK = &sIhbV
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = &scM79
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_PROJECTED_UTILIZATION_METRICS_CPU_MAXIMUM = &sqoxw
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_TYPE = &s6Ntj
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ALLOCATED_STORAGE = &s6PDZ
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_MAX_ALLOCATED_STORAGE = &sb4TP
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_IOPS = &sVD6k
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_STORAGE_THROUGHPUT = &sEjGX
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_RANK = &sJRhf
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_VOLUME_IOPS_COST_VARIATION = &s5qYh
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_INSTANCE_ON_DEMAND_HOURLY_PRICE = &s5MTq
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &sM7uf
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &sx0tE
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &s3qil
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &sT41S
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &sBv8z
+var ExportableRDSDBField_INSTANCE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &siRjv
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ON_DEMAND_MONTHLY_PRICE = &sc5uJ
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_INSTANCE_ON_DEMAND_MONTHLY_COST = &sjKZM
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_ON_DEMAND_MONTHLY_COST = &sMdDu
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_CLUSTER_STORAGE_IO_ON_DEMAND_MONTHLY_COST = &sYHMK
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &sEorG
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &svi6Q
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &s0iKV
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &sCq7T
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &sY46y
+var ExportableRDSDBField_STORAGE_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &sCn4k
+var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_CPU_VENDOR_ARCHITECTURES = &sq9v6
+var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_ENHANCED_INFRASTRUCTURE_METRICS = &sIHbO
+var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = &segKb
+var ExportableRDSDBField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &s8rCm
+var ExportableRDSDBField_LAST_REFRESH_TIMESTAMP = &sYnpM
+var ExportableRDSDBField_TAGS = &s1KMB
+var ExportableRDSDBField_DB_CLUSTER_IDENTIFIER = &st9HK
+var ExportableRDSDBField_PROMOTION_TIER = &sGNXC
+
+var _ExportableRDSDBFields = &s6wyA
+var _ExportableRDSDBFields_member = &sDMPt
+
+var ExportableVolumeField = &sVJzU
+var ExportableVolumeField_ACCOUNT_ID = &siwOd
+var ExportableVolumeField_VOLUME_ARN = &sAerk
+var ExportableVolumeField_FINDING = &sQ0iv
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM = &s5aDS
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM = &sGI5b
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM = &saBL3
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_WRITE_BYTES_PER_SECOND_MAXIMUM = &sNhfa
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM = &s1McS
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_THROUGHPUT_EXCEEDED_MAXIMUM = &sWbD3
+var ExportableVolumeField_LOOKBACK_PERIOD_IN_DAYS = &sB4lQ
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_TYPE = &sGTOu
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_IOPS = &sc0Lp
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT = &sgjbJ
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_IOPS = &sXwuP
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_BURST_THROUGHPUT = &sXnOI
+var ExportableVolumeField_CURRENT_CONFIGURATION_VOLUME_SIZE = &sUHGW
+var ExportableVolumeField_CURRENT_MONTHLY_PRICE = &sMN6p
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_TYPE = &sEDqV
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_IOPS = &szsYp
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BASELINE_THROUGHPUT = &s8uRc
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_IOPS = &sLp8D
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_BURST_THROUGHPUT = &sR9dI
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_CONFIGURATION_VOLUME_SIZE = &sAUIu
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_MONTHLY_PRICE = &s7FIF
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_PERFORMANCE_RISK = &sXwhZ
+var ExportableVolumeField_LAST_REFRESH_TIMESTAMP = &sRghM
+var ExportableVolumeField_CURRENT_PERFORMANCE_RISK = &smOs8
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE = &sI5Gb
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY = &sBbbh
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE = &sfpzd
+var ExportableVolumeField_TAGS = &sEljj
+var ExportableVolumeField_ROOT_VOLUME = &sFmgR
+var ExportableVolumeField_CURRENT_CONFIGURATION_ROOT_VOLUME = &sZyE7
+var ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_SAVINGS_ESTIMATION_MODE = &sA9oz
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_AFTER_DISCOUNTS_PERCENTAGE = &s5aFE
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRENCY_AFTER_DISCOUNTS = &s64Za
+var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS = &s8xIR
+var ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = &sl8c1
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM = &sFhyl
+
+var _ExportableVolumeFields = &sRs4L
+var _ExportableVolumeFields_member = &ssTxK
+
+var ExportDestination = &soSUo
+var ExportDestination_s3 = &s4X4u
+
+var ExternalMetricsPreference = &sc7Ws
+var ExternalMetricsPreference_source = &sKYI2
+
+var ExternalMetricsSource = &slkHW
+var ExternalMetricsSource_DATADOG = &s1Fdv
+var ExternalMetricsSource_DYNATRACE = &siGc1
+var ExternalMetricsSource_NEWRELIC = &s0Ubm
+var ExternalMetricsSource_INSTANA = &sVrHF
+
+var ExternalMetricStatus = &sFsyG
+var ExternalMetricStatus_statusCode = &s8AOY
+var ExternalMetricStatus_statusReason = &seiUj
+
+var ExternalMetricStatusCode = &sMM9i
+var ExternalMetricStatusCode_NO_EXTERNAL_METRIC_SET = &sI8oz
+var ExternalMetricStatusCode_INTEGRATION_SUCCESS = &smR9H
+var ExternalMetricStatusCode_DATADOG_INTEGRATION_ERROR = &spL42
+var ExternalMetricStatusCode_DYNATRACE_INTEGRATION_ERROR = &sjyHJ
+var ExternalMetricStatusCode_NEWRELIC_INTEGRATION_ERROR = &sCUYd
+var ExternalMetricStatusCode_INSTANA_INTEGRATION_ERROR = &srH0w
+var ExternalMetricStatusCode_INSUFFICIENT_DATADOG_METRICS = &s267q
+var ExternalMetricStatusCode_INSUFFICIENT_DYNATRACE_METRICS = &shfYN
+var ExternalMetricStatusCode_INSUFFICIENT_NEWRELIC_METRICS = &swWrS
+var ExternalMetricStatusCode_INSUFFICIENT_INSTANA_METRICS = &srPjo
+
+var _ExternalMetricStatusReason = &sbFkf
+
+var _FailureReason = &s9PO8
+
+var FileFormat = &sLZtt
+var FileFormat_CSV = &stfND
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_values = &sZYjm
+
+var FilterName = &smTzE
+var FilterName_FINDING = &sAZQX
+var FilterName_FINDING_REASON_CODES = &sWUr6
+var FilterName_RECOMMENDATION_SOURCE_TYPE = &swGrc
+var FilterName_INFERRED_WORKLOAD_TYPES = &sSGp3
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var Finding = &sffV4
+var Finding_UNDER_PROVISIONED = &s1ouU
+var Finding_OVER_PROVISIONED = &s7yLz
+var Finding_OPTIMIZED = &sgv6A
+var Finding_NOT_OPTIMIZED = &szuEw
+
+var FindingReasonCode = &sV4UB
+var FindingReasonCode_MEMORY_OVER_PROVISIONED = &szgLB
+var FindingReasonCode_MEMORY_UNDER_PROVISIONED = &sqSpp
+
+var _FunctionArn = &sU4ni
+
+var _FunctionArns = &snZC8
+var _FunctionArns_member = &ssNa4
+
+var _FunctionVersion = &sxeMf
+
+var GetRecommendationError = &sWyN3
+var GetRecommendationError_identifier = &szPCO
+var GetRecommendationError_code = &szF8c
+var GetRecommendationError_message = &sq9Z4
+
+var _GetRecommendationErrors = &szK4w
+var _GetRecommendationErrors_member = &sjJPq
+
+var Gpu = &sfINg
+var Gpu_gpuCount = &sAOM3
+var Gpu_gpuMemorySizeInMiB = &stwft
+
+var _GpuCount = &sfCPq
+
+var GpuInfo = &sT765
+var GpuInfo_gpus = &sT65K
+
+var _GpuMemorySizeInMiB = &s5ZEF
+
+var _Gpus = &sI1JX
+var _Gpus_member = &srRRh
+
+var _High = &sTlkx
+
+var _Identifier = &sgsCd
+
+var Idle = &s6LQd
+var Idle_TRUE = &sMkVV
+var Idle_FALSE = &sLY1a
+
+var IdleDimension = &sg8CK
+var IdleDimension_key = &smu7n
+var IdleDimension_values = &scayp
+
+var _IdleDimensionKey = &s2EH5
+
+var _IdleDimensions = &ssR71
+var _IdleDimensions_member = &siI2o
+
+var _IdleDimensionValue = &sugC2
+
+var _IdleDimensionValues = &swfbS
+var _IdleDimensionValues_member = &ssXqQ
+
+var IdleEstimatedMonthlySavings = &s6Ydb
+var IdleEstimatedMonthlySavings_currency = &sfUOv
+var IdleEstimatedMonthlySavings_value = &sXMmM
+
+var IdleFinding = &snHeo
+var IdleFinding_IDLE = &sN2be
+var IdleFinding_UNATTACHED = &secxs
+var IdleFinding_UNUSED = &sO1xD
+
+var _IdleFindingDescription = &swXry
+
+var _IdleMaxResults = &ss22O
+
+var IdleMetricName = &sWKdW
+var IdleMetricName_CPU = &s8GZp
+var IdleMetricName_MEMORY = &s9DFH
+var IdleMetricName_NETWORK_OUT_BYTES_PER_SECOND = &snK8O
+var IdleMetricName_NETWORK_IN_BYTES_PER_SECOND = &s51la
+var IdleMetricName_DATABASE_CONNECTIONS = &sF0a0
+var IdleMetricName_EBS_VOLUME_READ_IOPS = &s0mMW
+var IdleMetricName_EBS_VOLUME_WRITE_IOPS = &sV5eQ
+var IdleMetricName_VOLUME_READ_OPS_PER_SECOND = &shKRs
+var IdleMetricName_VOLUME_WRITE_OPS_PER_SECOND = &s3a6W
+var IdleMetricName_ACTIVE_CONNECTION_COUNT = &sW000
+var IdleMetricName_PACKETS_IN_FROM_SOURCE = &sI6Kt
+var IdleMetricName_PACKETS_IN_FROM_DESTINATION = &sq3n6
+var IdleMetricName_CONSUMED_READ_CAPACITY_UNITS = &s1gA0
+var IdleMetricName_CONSUMED_WRITE_CAPACITY_UNITS = &sar05
+var IdleMetricName_CONSUMED_CHANGE_DATA_CAPTURE_UNITS = &sJPU6
+var IdleMetricName_NEW_CONNECTIONS = &sBcpm
+var IdleMetricName_ENGINE_CPU_UTILIZATION = &sBG2h
+var IdleMetricName_CACHE_HITS = &sRT9w
+var IdleMetricName_CACHE_MISSES = &sOTGc
+var IdleMetricName_KEYSPACE_HITS = &s8rtV
+var IdleMetricName_KEYSPACE_MISSES = &shweM
+var IdleMetricName_IS_IDLE = &sI5EF
+var IdleMetricName_USER_CONNECTED = &sYPJF
+var IdleMetricName_INVOCATIONS = &sI3i7
+var IdleMetricName_GET_TYPE_CMDS = &sgjfi
+var IdleMetricName_SET_TYPE_CMDS = &smmIW
+var IdleMetricName_ELASTI_CACHE_PROCESSING_UNITS = &s1Kd1
+var IdleMetricName_CURR_CONNECTIONS = &s1gWd
+var IdleMetricName_VOLUME_CONSUMED_BYTES = &sO3xb
+
+var IdleRecommendation = &sxGtU
+var IdleRecommendation_resourceArn = &scXEi
+var IdleRecommendation_resourceId = &s3t4j
+var IdleRecommendation_resourceType = &supAV
+var IdleRecommendation_accountId = &sIQxd
+var IdleRecommendation_finding = &spAsV
+var IdleRecommendation_findingDescription = &s90TX
+var IdleRecommendation_savingsOpportunity = &scoH5
+var IdleRecommendation_savingsOpportunityAfterDiscounts = &sbAHM
+var IdleRecommendation_utilizationMetrics = &sumjG
+var IdleRecommendation_lookBackPeriodInDays = &sRsif
+var IdleRecommendation_lastRefreshTimestamp = &sHAdY
+var IdleRecommendation_tags = &swXzP
+
+var IdleRecommendationError = &sXtPK
+var IdleRecommendationError_identifier = &sC9Xl
+var IdleRecommendationError_code = &sMt14
+var IdleRecommendationError_message = &seW6S
+var IdleRecommendationError_resourceType = &smyQB
+
+var _IdleRecommendationErrors = &sInmq
+var _IdleRecommendationErrors_member = &sho4W
+
+var IdleRecommendationFilter = &sR36u
+var IdleRecommendationFilter_name = &sPF8q
+var IdleRecommendationFilter_values = &s7Lli
+
+var IdleRecommendationFilterName = &swsej
+var IdleRecommendationFilterName_FINDING = &s4JC8
+var IdleRecommendationFilterName_RESOURCE_TYPE = &samAB
+
+var _IdleRecommendationFilters = &sLeMS
+var _IdleRecommendationFilters_member = &sw7JU
+
+var IdleRecommendationResourceType = &stFAz
+var IdleRecommendationResourceType_EC2_INSTANCE = &sQz90
+var IdleRecommendationResourceType_AUTO_SCALING_GROUP = &sSopE
+var IdleRecommendationResourceType_EBS_VOLUME = &si7xq
+var IdleRecommendationResourceType_ECS_SERVICE = &sFSEB
+var IdleRecommendationResourceType_RDS_DB_INSTANCE = &sW7IJ
+var IdleRecommendationResourceType_NAT_GATEWAY = &sHCY2
+var IdleRecommendationResourceType_DYNAMO_DB_TABLE = &sUCPM
+var IdleRecommendationResourceType_ELASTI_CACHE_CLUSTER = &s99n8
+var IdleRecommendationResourceType_MEMORY_DB_CLUSTER = &sZEQH
+var IdleRecommendationResourceType_DOCUMENT_DB_CLUSTER = &sEiaa
+var IdleRecommendationResourceType_WORKSPACES = &s3gyd
+var IdleRecommendationResourceType_SAGE_MAKER_ENDPOINT = &stbLX
+
+var _IdleRecommendations = &sjL9f
+var _IdleRecommendations_member = &s1MCZ
+
+var IdleSavingsOpportunity = &sTute
+var IdleSavingsOpportunity_savingsOpportunityPercentage = &sILMr
+var IdleSavingsOpportunity_estimatedMonthlySavings = &sroui
+
+var IdleSavingsOpportunityAfterDiscounts = &snwuw
+var IdleSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &sGgG8
+var IdleSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sqcMp
+
+var _IdleSummaries = &syLFr
+var _IdleSummaries_member = &spTHZ
+
+var IdleSummary = &svPOG
+var IdleSummary_name = &s34gd
+var IdleSummary_value = &sAiRd
+
+var IdleUtilizationMetric = &s3Pm1
+var IdleUtilizationMetric_name = &sE6g1
+var IdleUtilizationMetric_statistic = &swZLZ
+var IdleUtilizationMetric_value = &sP4PW
+var IdleUtilizationMetric_dimensions = &sgbn7
+
+var _IdleUtilizationMetrics = &sAU6n
+var _IdleUtilizationMetrics_member = &srOxz
+
+var _IncludeMemberAccounts = &s5oV6
+
+var InferredWorkloadSaving = &sEXzf
+var InferredWorkloadSaving_inferredWorkloadTypes = &sDpo8
+var InferredWorkloadSaving_estimatedMonthlySavings = &sEOXK
+
+var _InferredWorkloadSavings = &sQa3a
+var _InferredWorkloadSavings_member = &s2tTE
+
+var InferredWorkloadType = &sYA4v
+var InferredWorkloadType_AMAZON_EMR = &s1IBY
+var InferredWorkloadType_APACHE_CASSANDRA = &sDkz4
+var InferredWorkloadType_APACHE_HADOOP = &sr52v
+var InferredWorkloadType_MEMCACHED = &sF3zb
+var InferredWorkloadType_NGINX = &sF2yf
+var InferredWorkloadType_POSTGRE_SQL = &sDGFI
+var InferredWorkloadType_REDIS = &s4h6V
+var InferredWorkloadType_KAFKA = &s0FyL
+var InferredWorkloadType_SQLSERVER = &s0Xpb
+
+var _InferredWorkloadTypes = &swRYO
+var _InferredWorkloadTypes_member = &sAhfv
+
+var InferredWorkloadTypesPreference = &slbSH
+var InferredWorkloadTypesPreference_ACTIVE = &s26sq
+var InferredWorkloadTypesPreference_INACTIVE = &ssL6X
+
+var _InstanceArn = &sjuBD
+
+var _InstanceArns = &scdU6
+var _InstanceArns_member = &sFLKt
+
+var InstanceEstimatedMonthlySavings = &sNYfs
+var InstanceEstimatedMonthlySavings_currency = &sTWL5
+var InstanceEstimatedMonthlySavings_value = &swB65
+
+var InstanceIdle = &snYXK
+var InstanceIdle_TRUE = &sx9Z9
+var InstanceIdle_FALSE = &s2PDh
+
+var _InstanceName = &si5dn
+
+var InstanceRecommendation = &sYj2b
+var InstanceRecommendation_instanceArn = &sjjix
+var InstanceRecommendation_accountId = &sQKmp
+var InstanceRecommendation_instanceName = &sunD5
+var InstanceRecommendation_currentInstanceType = &sDIoD
+var InstanceRecommendation_finding = &soK0M
+var InstanceRecommendation_findingReasonCodes = &sB26D
+var InstanceRecommendation_utilizationMetrics = &sG4Zq
+var InstanceRecommendation_lookBackPeriodInDays = &srr37
+var InstanceRecommendation_recommendationOptions = &slJba
+var InstanceRecommendation_recommendationSources = &sQ2Ua
+var InstanceRecommendation_lastRefreshTimestamp = &siz96
+var InstanceRecommendation_currentPerformanceRisk = &snDIB
+var InstanceRecommendation_effectiveRecommendationPreferences = &sTUlx
+var InstanceRecommendation_inferredWorkloadTypes = &sUhMH
+var InstanceRecommendation_instanceState = &sR11N
+var InstanceRecommendation_tags = &sQwjx
+var InstanceRecommendation_externalMetricStatus = &szorZ
+var InstanceRecommendation_currentInstanceGpuInfo = &sme71
+var InstanceRecommendation_idle = &sSrrs
+
+var InstanceRecommendationFindingReasonCode = &sEXrP
+var InstanceRecommendationFindingReasonCode_CPU_OVER_PROVISIONED = &sSTcO
+var InstanceRecommendationFindingReasonCode_CPU_UNDER_PROVISIONED = &skJaP
+var InstanceRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = &sbLPQ
+var InstanceRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = &scGy0
+var InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = &sFjkM
+var InstanceRecommendationFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = &sjakR
+var InstanceRecommendationFindingReasonCode_EBS_IOPS_OVER_PROVISIONED = &sYDJz
+var InstanceRecommendationFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = &syCm5
+var InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = &sBlYW
+var InstanceRecommendationFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = &s4Br7
+var InstanceRecommendationFindingReasonCode_NETWORK_PPS_OVER_PROVISIONED = &sq6ZW
+var InstanceRecommendationFindingReasonCode_NETWORK_PPS_UNDER_PROVISIONED = &sThHu
+var InstanceRecommendationFindingReasonCode_DISK_IOPS_OVER_PROVISIONED = &srvNU
+var InstanceRecommendationFindingReasonCode_DISK_IOPS_UNDER_PROVISIONED = &sxbug
+var InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_OVER_PROVISIONED = &s83No
+var InstanceRecommendationFindingReasonCode_DISK_THROUGHPUT_UNDER_PROVISIONED = &sVKfm
+var InstanceRecommendationFindingReasonCode_GPU_UNDER_PROVISIONED = &sK38Z
+var InstanceRecommendationFindingReasonCode_GPU_OVER_PROVISIONED = &smoS3
+var InstanceRecommendationFindingReasonCode_GPU_MEMORY_UNDER_PROVISIONED = &slvrI
+var InstanceRecommendationFindingReasonCode_GPU_MEMORY_OVER_PROVISIONED = &sShl4
+
+var _InstanceRecommendationFindingReasonCodes = &sUZ3k
+var _InstanceRecommendationFindingReasonCodes_member = &sGvrb
+
+var InstanceRecommendationOption = &sYdm6
+var InstanceRecommendationOption_instanceType = &sJlTD
+var InstanceRecommendationOption_instanceGpuInfo = &sn2wt
+var InstanceRecommendationOption_projectedUtilizationMetrics = &sU6tR
+var InstanceRecommendationOption_platformDifferences = &s7c1L
+var InstanceRecommendationOption_performanceRisk = &slCfe
+var InstanceRecommendationOption_rank = &s89cg
+var InstanceRecommendationOption_savingsOpportunity = &sleUM
+var InstanceRecommendationOption_savingsOpportunityAfterDiscounts = &sviky
+var InstanceRecommendationOption_migrationEffort = &swxJ3
+
+var _InstanceRecommendations = &sJjep
+var _InstanceRecommendations_member = &sKGw7
+
+var InstanceSavingsEstimationMode = &sx3gn
+var InstanceSavingsEstimationMode_source = &sQTyZ
+
+var InstanceSavingsEstimationModeSource = &sG8X9
+var InstanceSavingsEstimationModeSource_PUBLIC_PRICING = &sXasg
+var InstanceSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = &srpez
+var InstanceSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = &sUiVC
+
+var InstanceSavingsOpportunityAfterDiscounts = &sN66q
+var InstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &scRBU
+var InstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &s28iN
+
+var InstanceState = &sU9t0
+var InstanceState_PENDING = &sMzBE
+var InstanceState_RUNNING = &sz8gA
+var InstanceState_SHUTTING_DOWN = &sVLCV
+var InstanceState_TERMINATED = &sDf5o
+var InstanceState_STOPPING = &sEJ9T
+var InstanceState_STOPPED = &sRagP
+
+var _InstanceType = &snZp0
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var JobFilter = &s2991
+var JobFilter_name = &sUm2l
+var JobFilter_values = &sdC7n
+
+var JobFilterName = &sZanY
+var JobFilterName_RESOURCE_TYPE = &sVwn9
+var JobFilterName_JOB_STATUS = &sXTdi
+
+var _JobFilters = &s9HXo
+var _JobFilters_member = &sJl1C
+
+var _JobId = &s00Ac
+
+var _JobIds = &saj51
+var _JobIds_member = &sewCG
+
+var JobStatus = &suDlJ
+var JobStatus_QUEUED = &slXgu
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETE = &sSNK5
+var JobStatus_FAILED = &sVHJ7
+
+var LambdaEffectiveRecommendationPreferences = &s78hy
+var LambdaEffectiveRecommendationPreferences_savingsEstimationMode = &sVOn7
+
+var LambdaEstimatedMonthlySavings = &ss2Ja
+var LambdaEstimatedMonthlySavings_currency = &s0dKh
+var LambdaEstimatedMonthlySavings_value = &seLEG
+
+var LambdaFunctionMemoryMetricName = &sVunC
+var LambdaFunctionMemoryMetricName_DURATION = &sQ33J
+
+var LambdaFunctionMemoryMetricStatistic = &sHgiC
+var LambdaFunctionMemoryMetricStatistic_LOWER_BOUND = &sdzdY
+var LambdaFunctionMemoryMetricStatistic_UPPER_BOUND = &swpGD
+var LambdaFunctionMemoryMetricStatistic_EXPECTED = &sMWE8
+
+var LambdaFunctionMemoryProjectedMetric = &sGDi4
+var LambdaFunctionMemoryProjectedMetric_name = &sIofk
+var LambdaFunctionMemoryProjectedMetric_statistic = &sAOvP
+var LambdaFunctionMemoryProjectedMetric_value = &scjmt
+
+var _LambdaFunctionMemoryProjectedMetrics = &svswN
+var _LambdaFunctionMemoryProjectedMetrics_member = &sIeAZ
+
+var LambdaFunctionMemoryRecommendationOption = &sMPUb
+var LambdaFunctionMemoryRecommendationOption_rank = &s165k
+var LambdaFunctionMemoryRecommendationOption_memorySize = &s9cD1
+var LambdaFunctionMemoryRecommendationOption_projectedUtilizationMetrics = &shtZ6
+var LambdaFunctionMemoryRecommendationOption_savingsOpportunity = &sdOyy
+var LambdaFunctionMemoryRecommendationOption_savingsOpportunityAfterDiscounts = &s5F7J
+
+var _LambdaFunctionMemoryRecommendationOptions = &sJeBf
+var _LambdaFunctionMemoryRecommendationOptions_member = &sUZzR
+
+var LambdaFunctionMetricName = &sQNaw
+var LambdaFunctionMetricName_DURATION = &sgjxS
+var LambdaFunctionMetricName_MEMORY = &sytXk
+
+var LambdaFunctionMetricStatistic = &s2mRf
+var LambdaFunctionMetricStatistic_MAXIMUM = &s2Bbv
+var LambdaFunctionMetricStatistic_AVERAGE = &sMriD
+
+var LambdaFunctionRecommendation = &scsqG
+var LambdaFunctionRecommendation_functionArn = &sklmk
+var LambdaFunctionRecommendation_functionVersion = &sZQZm
+var LambdaFunctionRecommendation_accountId = &sjtBd
+var LambdaFunctionRecommendation_currentMemorySize = &sbj11
+var LambdaFunctionRecommendation_numberOfInvocations = &sX0H4
+var LambdaFunctionRecommendation_utilizationMetrics = &siYJG
+var LambdaFunctionRecommendation_lookbackPeriodInDays = &s6BEs
+var LambdaFunctionRecommendation_lastRefreshTimestamp = &sU2oM
+var LambdaFunctionRecommendation_finding = &sWSKG
+var LambdaFunctionRecommendation_findingReasonCodes = &sYQPO
+var LambdaFunctionRecommendation_memorySizeRecommendationOptions = &s4QnX
+var LambdaFunctionRecommendation_currentPerformanceRisk = &sz9Vc
+var LambdaFunctionRecommendation_effectiveRecommendationPreferences = &sSSc0
+var LambdaFunctionRecommendation_tags = &sGId3
+
+var LambdaFunctionRecommendationFilter = &sySSG
+var LambdaFunctionRecommendationFilter_name = &s87qh
+var LambdaFunctionRecommendationFilter_values = &skOfI
+
+var LambdaFunctionRecommendationFilterName = &snoVI
+var LambdaFunctionRecommendationFilterName_FINDING = &sJoR6
+var LambdaFunctionRecommendationFilterName_FINDING_REASON_CODE = &ssFe7
+
+var _LambdaFunctionRecommendationFilters = &sPrkK
+var _LambdaFunctionRecommendationFilters_member = &sQNzf
+
+var LambdaFunctionRecommendationFinding = &s86wI
+var LambdaFunctionRecommendationFinding_OPTIMIZED = &sxSaX
+var LambdaFunctionRecommendationFinding_NOT_OPTIMIZED = &sQaQX
+var LambdaFunctionRecommendationFinding_UNAVAILABLE = &sXvOb
+
+var LambdaFunctionRecommendationFindingReasonCode = &sGtXW
+var LambdaFunctionRecommendationFindingReasonCode_MEMORY_OVER_PROVISIONED = &siBCZ
+var LambdaFunctionRecommendationFindingReasonCode_MEMORY_UNDER_PROVISIONED = &sL2fu
+var LambdaFunctionRecommendationFindingReasonCode_INSUFFICIENT_DATA = &sW4GS
+var LambdaFunctionRecommendationFindingReasonCode_INCONCLUSIVE = &sEiT8
+
+var _LambdaFunctionRecommendationFindingReasonCodes = &s8XC5
+var _LambdaFunctionRecommendationFindingReasonCodes_member = &s4ouP
+
+var _LambdaFunctionRecommendations = &sdMdI
+var _LambdaFunctionRecommendations_member = &stF9h
+
+var LambdaFunctionUtilizationMetric = &sKGlN
+var LambdaFunctionUtilizationMetric_name = &sxr4v
+var LambdaFunctionUtilizationMetric_statistic = &sUXoj
+var LambdaFunctionUtilizationMetric_value = &sm9oq
+
+var _LambdaFunctionUtilizationMetrics = &sXQUh
+var _LambdaFunctionUtilizationMetrics_member = &s3up1
+
+var LambdaSavingsEstimationMode = &soyVp
+var LambdaSavingsEstimationMode_source = &sKSYY
+
+var LambdaSavingsEstimationModeSource = &s0ydv
+var LambdaSavingsEstimationModeSource_PUBLIC_PRICING = &sugZ2
+var LambdaSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = &s2biq
+var LambdaSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = &sWhgD
+
+var LambdaSavingsOpportunityAfterDiscounts = &s4lea
+var LambdaSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &skKWF
+var LambdaSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sNBCr
+
+var _LastRefreshTimestamp = &srJSF
+
+var _LastUpdatedTimestamp = &soSSY
+
+var LicenseConfiguration = &s3eep
+var LicenseConfiguration_numberOfCores = &splEA
+var LicenseConfiguration_instanceType = &sEkZZ
+var LicenseConfiguration_operatingSystem = &s9PrD
+var LicenseConfiguration_licenseEdition = &s32dF
+var LicenseConfiguration_licenseName = &spILJ
+var LicenseConfiguration_licenseModel = &sNxHc
+var LicenseConfiguration_licenseVersion = &sexjK
+var LicenseConfiguration_metricsSource = &s7Ofl
+
+var LicenseEdition = &sRPlF
+var LicenseEdition_ENTERPRISE = &sSsZq
+var LicenseEdition_STANDARD = &sH84K
+var LicenseEdition_FREE = &su0rH
+var LicenseEdition_NO_LICENSE_EDITION_FOUND = &s5r56
+
+var LicenseFinding = &siC0q
+var LicenseFinding_INSUFFICIENT_METRICS = &swzPU
+var LicenseFinding_OPTIMIZED = &seyNT
+var LicenseFinding_NOT_OPTIMIZED = &sP9X2
+
+var LicenseFindingReasonCode = &s80pI
+var LicenseFindingReasonCode_CW_APP_INSIGHTS_DISABLED = &sUf4X
+var LicenseFindingReasonCode_CW_APP_INSIGHTS_ERROR = &sFR0c
+var LicenseFindingReasonCode_LICENSE_OVER_PROVISIONED = &sAoSk
+var LicenseFindingReasonCode_OPTIMIZED = &sh0Gk
+
+var _LicenseFindingReasonCodes = &sb8i8
+var _LicenseFindingReasonCodes_member = &s4UFe
+
+var LicenseModel = &sWky3
+var LicenseModel_LICENSE_INCLUDED = &sF90d
+var LicenseModel_BRING_YOUR_OWN_LICENSE = &sNfry
+
+var LicenseName = &sNO0Y
+var LicenseName_SQLSERVER = &seFZ9
+
+var LicenseRecommendation = &szy3b
+var LicenseRecommendation_resourceArn = &sQVcW
+var LicenseRecommendation_accountId = &sMO9k
+var LicenseRecommendation_currentLicenseConfiguration = &snUkc
+var LicenseRecommendation_lookbackPeriodInDays = &sfyuS
+var LicenseRecommendation_lastRefreshTimestamp = &suLih
+var LicenseRecommendation_finding = &sPnWW
+var LicenseRecommendation_findingReasonCodes = &ssiJA
+var LicenseRecommendation_licenseRecommendationOptions = &suND9
+var LicenseRecommendation_tags = &sj3b1
+
+var LicenseRecommendationFilter = &sXAbt
+var LicenseRecommendationFilter_name = &syeBW
+var LicenseRecommendationFilter_values = &stjNi
+
+var LicenseRecommendationFilterName = &s7d3D
+var LicenseRecommendationFilterName_LICENSE_FINDING = &seeAF
+var LicenseRecommendationFilterName_LICENSE_FINDING_REASON_CODE = &sX26c
+var LicenseRecommendationFilterName_LICENSE_NAME = &sL0fq
+
+var _LicenseRecommendationFilters = &ssurW
+var _LicenseRecommendationFilters_member = &sR7ng
+
+var LicenseRecommendationOption = &s4b5q
+var LicenseRecommendationOption_rank = &s6DxX
+var LicenseRecommendationOption_operatingSystem = &sYxpv
+var LicenseRecommendationOption_licenseEdition = &saNPw
+var LicenseRecommendationOption_licenseModel = &s8bO8
+var LicenseRecommendationOption_savingsOpportunity = &sZ0WV
+
+var _LicenseRecommendationOptions = &sSzhF
+var _LicenseRecommendationOptions_member = &sIExM
+
+var _LicenseRecommendations = &sySmt
+var _LicenseRecommendations_member = &swl2f
+
+var _LicenseVersion = &sF34c
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LookBackPeriodInDays = &sy7ca
+
+var LookBackPeriodPreference = &sSl6A
+var LookBackPeriodPreference_DAYS_14 = &sf7lE
+var LookBackPeriodPreference_DAYS_32 = &sBn6B
+var LookBackPeriodPreference_DAYS_93 = &sEGmV
+
+var _Low = &sOoo1
+
+var _LowerBoundValue = &sQAZJ
+
+var _MaxResults = &sXYwW
+
+var _MaxSize = &sfJyu
+
+var _Medium = &sWHtL
+
+var _MemberAccountsEnrolled = &s1Mck
+
+var _MemorySize = &sF0Ze
+
+var MemorySizeConfiguration = &s7zDd
+var MemorySizeConfiguration_memory = &sd8Hr
+var MemorySizeConfiguration_memoryReservation = &se6yx
+
+var _Message = &sJJJN
+
+var _MetadataKey = &sTL6s
+
+var MetricName = &srBCY
+var MetricName_CPU = &sIQJh
+var MetricName_MEMORY = &s7KC2
+var MetricName_EBS_READ_OPS_PER_SECOND = &sqKqf
+var MetricName_EBS_WRITE_OPS_PER_SECOND = &sEA1G
+var MetricName_EBS_READ_BYTES_PER_SECOND = &sTNUZ
+var MetricName_EBS_WRITE_BYTES_PER_SECOND = &sBVZV
+var MetricName_DISK_READ_OPS_PER_SECOND = &s0NLA
+var MetricName_DISK_WRITE_OPS_PER_SECOND = &sLVQD
+var MetricName_DISK_READ_BYTES_PER_SECOND = &sj76C
+var MetricName_DISK_WRITE_BYTES_PER_SECOND = &sT852
+var MetricName_NETWORK_IN_BYTES_PER_SECOND = &sODeg
+var MetricName_NETWORK_OUT_BYTES_PER_SECOND = &s9qhZ
+var MetricName_NETWORK_PACKETS_IN_PER_SECOND = &s9lhF
+var MetricName_NETWORK_PACKETS_OUT_PER_SECOND = &sX3rB
+var MetricName_GPU_PERCENTAGE = &sBW0j
+var MetricName_GPU_MEMORY_PERCENTAGE = &s01dJ
+
+var _MetricProviderArn = &sNqvY
+
+var MetricSource = &suG9n
+var MetricSource_provider = &sXzXo
+var MetricSource_providerArn = &sBnos
+
+var MetricSourceProvider = &s01Ql
+var MetricSourceProvider_CloudWatchAppInsights = &saX32
+
+var _MetricsSource = &sVWbk
+var _MetricsSource_member = &socNd
+
+var MetricStatistic = &sfyzI
+var MetricStatistic_MAXIMUM = &szQj3
+var MetricStatistic_AVERAGE = &sq7mt
+
+var _MetricValue = &sIRbA
+
+var _MetricValues = &sMC5D
+var _MetricValues_member = &sOUcW
+
+var MigrationEffort = &seB2s
+var MigrationEffort_VERY_LOW = &snWzX
+var MigrationEffort_LOW = &sZYEa
+var MigrationEffort_MEDIUM = &sN8D5
+var MigrationEffort_HIGH = &sqctt
+
+var _MinSize = &sj2a4
+
+var MissingAuthenticationToken = &slxYF
+var MissingAuthenticationToken_message = &sqJ4W
+
+var _MixedInstanceType = &sgm6z
+
+var _MixedInstanceTypes = &sdv8l
+var _MixedInstanceTypes_member = &sqRdT
+
+var _NextToken = &sEW8R
+
+var _NullableCpu = &sixqF
+
+var _NullableEstimatedInstanceHourReductionPercentage = &sOeWz
+
+var _NullableInstanceType = &scRFN
+
+var _NullableIOPS = &sMQDp
+
+var _NullableMaxAllocatedStorage = &sMmUL
+
+var _NullableMemory = &siZTA
+
+var _NullableMemoryReservation = &sJEW6
+
+var _NullableStorageThroughput = &s9EhU
+
+var _NumberOfCores = &sF4BU
+
+var _NumberOfInvocations = &sL6V0
+
+var _NumberOfMemberAccountsOptedIn = &sYc3K
+
+var _OperatingSystem = &smVhp
+
+var OptInRequiredException = &sVDLT
+var OptInRequiredException_message = &s7V64
+
+var Order = &sOB4n
+var Order_ASC = &sWOWu
+var Order_DESC = &sQ9tK
+
+var OrderBy = &sCQHc
+var OrderBy_dimension = &sDp9F
+var OrderBy_order = &sKlqX
+
+var _PerformanceRisk = &sdmI1
+
+var _Period = &sDUjC
+
+var PlatformDifference = &sMo6Z
+var PlatformDifference_HYPERVISOR = &sGQRm
+var PlatformDifference_NETWORK_INTERFACE = &sLO3Y
+var PlatformDifference_STORAGE_INTERFACE = &snDgu
+var PlatformDifference_INSTANCE_STORE_AVAILABILITY = &sp96a
+var PlatformDifference_VIRTUALIZATION_TYPE = &siBPG
+var PlatformDifference_ARCHITECTURE = &sueEK
+
+var _PlatformDifferences = &s2NAy
+var _PlatformDifferences_member = &sSX5E
+
+var PreferredResource = &sqGRM
+var PreferredResource_name = &sKTwB
+var PreferredResource_includeList = &seStn
+var PreferredResource_excludeList = &sCx31
+
+var PreferredResourceName = &seQVG
+var PreferredResourceName_EC2_INSTANCE_TYPES = &sM0xR
+
+var _PreferredResources = &sRp3B
+var _PreferredResources_member = &s2gxa
+
+var _PreferredResourceValue = &sMtUc
+
+var _PreferredResourceValues = &swLAH
+var _PreferredResourceValues_member = &ssQSm
+
+var ProjectedMetric = &sXG3E
+var ProjectedMetric_name = &sSiDO
+var ProjectedMetric_timestamps = &sRNIa
+var ProjectedMetric_values = &szfaM
+
+var _ProjectedMetrics = &szFxa
+var _ProjectedMetrics_member = &sYOwi
+
+var _ProjectedUtilizationMetrics = &snQzH
+var _ProjectedUtilizationMetrics_member = &sI5Mf
+
+var _PromotionTier = &stvK0
+
+var _Rank = &s3leo
+
+var RDSCurrentInstancePerformanceRisk = &sE35t
+var RDSCurrentInstancePerformanceRisk_VERY_LOW = &s9rrY
+var RDSCurrentInstancePerformanceRisk_LOW = &sYSHX
+var RDSCurrentInstancePerformanceRisk_MEDIUM = &shWOO
+var RDSCurrentInstancePerformanceRisk_HIGH = &siygD
+
+var RDSDatabaseProjectedMetric = &sEKmL
+var RDSDatabaseProjectedMetric_name = &sQheH
+var RDSDatabaseProjectedMetric_timestamps = &srUhf
+var RDSDatabaseProjectedMetric_values = &sSTi8
+
+var _RDSDatabaseProjectedMetrics = &sS9kP
+var _RDSDatabaseProjectedMetrics_member = &shViC
+
+var RDSDatabaseRecommendedOptionProjectedMetric = &strl4
+var RDSDatabaseRecommendedOptionProjectedMetric_recommendedDBInstanceClass = &sUiMy
+var RDSDatabaseRecommendedOptionProjectedMetric_rank = &sWmvj
+var RDSDatabaseRecommendedOptionProjectedMetric_projectedMetrics = &sNfsB
+
+var _RDSDatabaseRecommendedOptionProjectedMetrics = &suLUA
+var _RDSDatabaseRecommendedOptionProjectedMetrics_member = &sFCQL
+
+var RDSDBInstanceRecommendationOption = &s38k2
+var RDSDBInstanceRecommendationOption_dbInstanceClass = &sL47F
+var RDSDBInstanceRecommendationOption_projectedUtilizationMetrics = &sqv3E
+var RDSDBInstanceRecommendationOption_performanceRisk = &sfvU3
+var RDSDBInstanceRecommendationOption_rank = &stlHV
+var RDSDBInstanceRecommendationOption_savingsOpportunity = &sFS1G
+var RDSDBInstanceRecommendationOption_savingsOpportunityAfterDiscounts = &sOosS
+
+var _RDSDBInstanceRecommendationOptions = &scaza
+var _RDSDBInstanceRecommendationOptions_member = &spNzX
+
+var RDSDBMetricName = &sqYIA
+var RDSDBMetricName_CPU = &sUN39
+var RDSDBMetricName_MEMORY = &sLCX8
+var RDSDBMetricName_EBS_VOLUME_STORAGE_SPACE_UTILIZATION = &s1DiN
+var RDSDBMetricName_NETWORK_RECEIVE_THROUGHPUT = &sn2pA
+var RDSDBMetricName_NETWORK_TRANSMIT_THROUGHPUT = &s6wMd
+var RDSDBMetricName_EBS_VOLUME_READ_IOPS = &sp3TJ
+var RDSDBMetricName_EBS_VOLUME_WRITE_IOPS = &s4eOk
+var RDSDBMetricName_EBS_VOLUME_READ_THROUGHPUT = &st6Gn
+var RDSDBMetricName_EBS_VOLUME_WRITE_THROUGHPUT = &sHvV4
+var RDSDBMetricName_DATABASE_CONNECTIONS = &sfTmP
+var RDSDBMetricName_STORAGE_NETWORK_RECEIVE_THROUGHPUT = &sDtgP
+var RDSDBMetricName_STORAGE_NETWORK_TRANSMIT_THROUGHPUT = &skN0J
+var RDSDBMetricName_AURORA_MEMORY_HEALTH_STATE = &syO6l
+var RDSDBMetricName_AURORA_MEMORY_NUM_DECLINED_SQL = &sUROM
+var RDSDBMetricName_AURORA_MEMORY_NUM_KILL_CONN_TOTAL = &sUrKl
+var RDSDBMetricName_AURORA_MEMORY_NUM_KILL_QUERY_TOTAL = &shGM1
+var RDSDBMetricName_READ_IOPS_EPHEMERAL_STORAGE = &soVaM
+var RDSDBMetricName_WRITE_IOPS_EPHEMERAL_STORAGE = &skAgR
+var RDSDBMetricName_VOLUME_READ_IOPS = &selOR
+var RDSDBMetricName_VOLUME_BYTES_USED = &srgER
+var RDSDBMetricName_VOLUME_WRITE_IOPS = &sqtyX
+
+var RDSDBMetricStatistic = &smdHi
+var RDSDBMetricStatistic_MAXIMUM = &st33E
+var RDSDBMetricStatistic_MINIMUM = &srX81
+var RDSDBMetricStatistic_AVERAGE = &sWZAv
+
+var _RDSDBProjectedUtilizationMetrics = &soQLl
+var _RDSDBProjectedUtilizationMetrics_member = &s7Kdf
+
+var RDSDBRecommendation = &sEAyX
+var RDSDBRecommendation_resourceArn = &sssLY
+var RDSDBRecommendation_accountId = &s7Nyo
+var RDSDBRecommendation_engine = &ssLLE
+var RDSDBRecommendation_engineVersion = &sRMFq
+var RDSDBRecommendation_promotionTier = &s3GBb
+var RDSDBRecommendation_currentDBInstanceClass = &sp4R0
+var RDSDBRecommendation_currentStorageConfiguration = &spUNh
+var RDSDBRecommendation_dbClusterIdentifier = &sW0Bj
+var RDSDBRecommendation_idle = &sEXTb
+var RDSDBRecommendation_instanceFinding = &skSbd
+var RDSDBRecommendation_storageFinding = &sxD46
+var RDSDBRecommendation_instanceFindingReasonCodes = &s2M7B
+var RDSDBRecommendation_currentInstancePerformanceRisk = &sSj5p
+var RDSDBRecommendation_currentStorageEstimatedMonthlyVolumeIOPsCostVariation = &sQjxb
+var RDSDBRecommendation_storageFindingReasonCodes = &szjPv
+var RDSDBRecommendation_instanceRecommendationOptions = &sKsJX
+var RDSDBRecommendation_storageRecommendationOptions = &spylV
+var RDSDBRecommendation_utilizationMetrics = &ssHDD
+var RDSDBRecommendation_effectiveRecommendationPreferences = &sEKJS
+var RDSDBRecommendation_lookbackPeriodInDays = &sj6Bi
+var RDSDBRecommendation_lastRefreshTimestamp = &sKZKZ
+var RDSDBRecommendation_tags = &spmwL
+
+var RDSDBRecommendationFilter = &sezZU
+var RDSDBRecommendationFilter_name = &szG3r
+var RDSDBRecommendationFilter_values = &sLYJ2
+
+var RDSDBRecommendationFilterName = &sAMXH
+var RDSDBRecommendationFilterName_INSTANCE_FINDING = &sU8Qq
+var RDSDBRecommendationFilterName_INSTANCE_FINDING_REASON_CODE = &szQZo
+var RDSDBRecommendationFilterName_STORAGE_FINDING = &sB1Qa
+var RDSDBRecommendationFilterName_STORAGE_FINDING_REASON_CODE = &sS1wh
+var RDSDBRecommendationFilterName_IDLE = &s5Uxg
+
+var _RDSDBRecommendationFilters = &s90BW
+var _RDSDBRecommendationFilters_member = &spn3o
+
+var _RDSDBRecommendations = &sdGEQ
+var _RDSDBRecommendations_member = &sizZF
+
+var RDSDBStorageRecommendationOption = &sBC8x
+var RDSDBStorageRecommendationOption_storageConfiguration = &sX16o
+var RDSDBStorageRecommendationOption_rank = &shn7V
+var RDSDBStorageRecommendationOption_savingsOpportunity = &s48sO
+var RDSDBStorageRecommendationOption_savingsOpportunityAfterDiscounts = &sL2ET
+var RDSDBStorageRecommendationOption_estimatedMonthlyVolumeIOPsCostVariation = &sLJIt
+
+var _RDSDBStorageRecommendationOptions = &sToax
+var _RDSDBStorageRecommendationOptions_member = &sA1ru
+
+var RDSDBUtilizationMetric = &scLCy
+var RDSDBUtilizationMetric_name = &sX0YQ
+var RDSDBUtilizationMetric_statistic = &sBbE1
+var RDSDBUtilizationMetric_value = &s70A7
+
+var _RDSDBUtilizationMetrics = &sKU92
+var _RDSDBUtilizationMetrics_member = &ssk7V
+
+var RDSEffectiveRecommendationPreferences = &sjViE
+var RDSEffectiveRecommendationPreferences_cpuVendorArchitectures = &sMOvq
+var RDSEffectiveRecommendationPreferences_enhancedInfrastructureMetrics = &sNqNq
+var RDSEffectiveRecommendationPreferences_lookBackPeriod = &skHaX
+var RDSEffectiveRecommendationPreferences_savingsEstimationMode = &sNfP0
+
+var RDSEstimatedMonthlyVolumeIOPsCostVariation = &s4SUN
+var RDSEstimatedMonthlyVolumeIOPsCostVariation_NONE = &sJ5Di
+var RDSEstimatedMonthlyVolumeIOPsCostVariation_LOW = &sSRQZ
+var RDSEstimatedMonthlyVolumeIOPsCostVariation_MEDIUM = &sNQVE
+var RDSEstimatedMonthlyVolumeIOPsCostVariation_HIGH = &sGGHm
+
+var RDSInstanceEstimatedMonthlySavings = &sQLRI
+var RDSInstanceEstimatedMonthlySavings_currency = &sHqrS
+var RDSInstanceEstimatedMonthlySavings_value = &s1G4H
+
+var RDSInstanceFinding = &sVxS8
+var RDSInstanceFinding_OPTIMIZED = &sXV8i
+var RDSInstanceFinding_UNDER_PROVISIONED = &say4U
+var RDSInstanceFinding_OVER_PROVISIONED = &soZJK
+
+var RDSInstanceFindingReasonCode = &s0Qj7
+var RDSInstanceFindingReasonCode_CPU_OVER_PROVISIONED = &su9kp
+var RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_OVER_PROVISIONED = &siwWe
+var RDSInstanceFindingReasonCode_EBS_IOPS_OVER_PROVISIONED = &sfNFP
+var RDSInstanceFindingReasonCode_EBS_IOPS_UNDER_PROVISIONED = &sjy8p
+var RDSInstanceFindingReasonCode_EBS_THROUGHPUT_OVER_PROVISIONED = &sP4J6
+var RDSInstanceFindingReasonCode_CPU_UNDER_PROVISIONED = &sd2Wz
+var RDSInstanceFindingReasonCode_NETWORK_BANDWIDTH_UNDER_PROVISIONED = &sU3LI
+var RDSInstanceFindingReasonCode_EBS_THROUGHPUT_UNDER_PROVISIONED = &s8P2h
+var RDSInstanceFindingReasonCode_NEW_GENERATION_DB_INSTANCE_CLASS_AVAILABLE = &sfQDP
+var RDSInstanceFindingReasonCode_NEW_ENGINE_VERSION_AVAILABLE = &sMVjW
+var RDSInstanceFindingReasonCode_DB_CLUSTER_WRITER_UNDER_PROVISIONED = &sccqc
+var RDSInstanceFindingReasonCode_MEMORY_UNDER_PROVISIONED = &sQSot
+var RDSInstanceFindingReasonCode_INSTANCE_STORAGE_READ_IOPS_UNDER_PROVISIONED = &sXati
+var RDSInstanceFindingReasonCode_INSTANCE_STORAGE_WRITE_IOPS_UNDER_PROVISIONED = &s9Emk
+
+var _RDSInstanceFindingReasonCodes = &sN4LB
+var _RDSInstanceFindingReasonCodes_member = &sA7SK
+
+var RDSInstanceSavingsOpportunityAfterDiscounts = &sAFN1
+var RDSInstanceSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &seeyw
+var RDSInstanceSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sUQ3s
+
+var RDSSavingsEstimationMode = &seREc
+var RDSSavingsEstimationMode_source = &sHUde
+
+var RDSSavingsEstimationModeSource = &szs9l
+var RDSSavingsEstimationModeSource_PUBLIC_PRICING = &sTtI5
+var RDSSavingsEstimationModeSource_COST_EXPLORER_RIGHTSIZING = &sUDe2
+var RDSSavingsEstimationModeSource_COST_OPTIMIZATION_HUB = &sUa9W
+
+var RDSStorageEstimatedMonthlySavings = &s8JdR
+var RDSStorageEstimatedMonthlySavings_currency = &sUL1d
+var RDSStorageEstimatedMonthlySavings_value = &sFSv0
+
+var RDSStorageFinding = &src6f
+var RDSStorageFinding_OPTIMIZED = &sWdwC
+var RDSStorageFinding_UNDER_PROVISIONED = &sVfDj
+var RDSStorageFinding_OVER_PROVISIONED = &sVedb
+var RDSStorageFinding_NOT_OPTIMIZED = &sSZPq
+
+var RDSStorageFindingReasonCode = &sD8e3
+var RDSStorageFindingReasonCode_EBS_VOLUME_ALLOCATED_STORAGE_UNDER_PROVISIONED = &sUrBh
+var RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_UNDER_PROVISIONED = &sOC8a
+var RDSStorageFindingReasonCode_EBS_VOLUME_IOPS_OVER_PROVISIONED = &sSppj
+var RDSStorageFindingReasonCode_EBS_VOLUME_THROUGHPUT_OVER_PROVISIONED = &sjPGF
+var RDSStorageFindingReasonCode_NEW_GENERATION_STORAGE_TYPE_AVAILABLE = &sgb4i
+var RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_OPTION_AVAILABLE = &seo5w
+var RDSStorageFindingReasonCode_DB_CLUSTER_STORAGE_SAVINGS_AVAILABLE = &s0mLE
+
+var _RDSStorageFindingReasonCodes = &smsKm
+var _RDSStorageFindingReasonCodes_member = &scZZD
+
+var RDSStorageSavingsOpportunityAfterDiscounts = &so9SH
+var RDSStorageSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = &sQwGo
+var RDSStorageSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = &sXip7
+
+var _ReasonCodeSummaries = &sTfcz
+var _ReasonCodeSummaries_member = &shw2Y
+
+var ReasonCodeSummary = &scuS5
+var ReasonCodeSummary_name = &sH4fe
+var ReasonCodeSummary_value = &s16KR
+
+var RecommendationExportJob = &spG8Z
+var RecommendationExportJob_jobId = &sKpxc
+var RecommendationExportJob_destination = &sloyw
+var RecommendationExportJob_resourceType = &sy5HN
+var RecommendationExportJob_status = &srvqu
+var RecommendationExportJob_creationTimestamp = &s6Fx3
+var RecommendationExportJob_lastUpdatedTimestamp = &sM35E
+var RecommendationExportJob_failureReason = &sVVsm
+
+var _RecommendationExportJobs = &sHUHY
+var _RecommendationExportJobs_member = &svElj
+
+var _RecommendationOptions = &sAARl
+var _RecommendationOptions_member = &sWjZm
+
+var RecommendationPreferenceName = &s9BIq
+var RecommendationPreferenceName_ENHANCED_INFRASTRUCTURE_METRICS = &sFeEK
+var RecommendationPreferenceName_INFERRED_WORKLOAD_TYPES = &scNHZ
+var RecommendationPreferenceName_EXTERNAL_METRICS_PREFERENCE = &sLcxz
+var RecommendationPreferenceName_LOOKBACK_PERIOD_PREFERENCE = &sgEVp
+var RecommendationPreferenceName_PREFERRED_RESOURCES = &sLN5p
+var RecommendationPreferenceName_UTILIZATION_PREFERENCES = &sF0Ol
+
+var _RecommendationPreferenceNames = &sTisG
+var _RecommendationPreferenceNames_member = &s0NB0
+
+var RecommendationPreferences = &sX2Wt
+var RecommendationPreferences_cpuVendorArchitectures = &sxzy9
+
+var RecommendationPreferencesDetail = &sWWO7
+var RecommendationPreferencesDetail_scope = &sLVim
+var RecommendationPreferencesDetail_resourceType = &sFuM3
+var RecommendationPreferencesDetail_enhancedInfrastructureMetrics = &sRgFx
+var RecommendationPreferencesDetail_inferredWorkloadTypes = &sQcEX
+var RecommendationPreferencesDetail_externalMetricsPreference = &suLyh
+var RecommendationPreferencesDetail_lookBackPeriod = &s3g7Z
+var RecommendationPreferencesDetail_utilizationPreferences = &sbsaN
+var RecommendationPreferencesDetail_preferredResources = &sFky2
+var RecommendationPreferencesDetail_savingsEstimationMode = &sdlRx
+
+var _RecommendationPreferencesDetails = &ssEVA
+var _RecommendationPreferencesDetails_member = &sGT9e
+
+var RecommendationSource = &szXJR
+var RecommendationSource_recommendationSourceArn = &skYkN
+var RecommendationSource_recommendationSourceType = &sxoZi
+
+var _RecommendationSourceArn = &shwFV
+
+var _RecommendationSources = &sVybl
+var _RecommendationSources_member = &sLCKs
+
+var RecommendationSourceType = &sjmAi
+var RecommendationSourceType_EC2_INSTANCE = &slPc7
+var RecommendationSourceType_AUTO_SCALING_GROUP = &sMyc8
+var RecommendationSourceType_EBS_VOLUME = &sPYu3
+var RecommendationSourceType_LAMBDA_FUNCTION = &sI7aE
+var RecommendationSourceType_ECS_SERVICE = &sdLdD
+var RecommendationSourceType_LICENSE = &sbnzL
+var RecommendationSourceType_RDS_DB_INSTANCE = &skbVf
+var RecommendationSourceType_RDS_DB_INSTANCE_STORAGE = &sbngY
+var RecommendationSourceType_AURORA_DB_CLUSTER_STORAGE = &sV1cm
+var RecommendationSourceType_NAT_GATEWAY = &sYrIa
+var RecommendationSourceType_DYNAMO_DB_TABLE = &sBDU5
+var RecommendationSourceType_ELASTI_CACHE_CLUSTER = &s1jah
+var RecommendationSourceType_MEMORY_DB_CLUSTER = &s9U3g
+var RecommendationSourceType_DOCUMENT_DB_CLUSTER = &swBpg
+var RecommendationSourceType_WORKSPACES = &sONKg
+var RecommendationSourceType_SAGE_MAKER_ENDPOINT = &sqB7p
+
+var _RecommendationSummaries = &sRQix
+var _RecommendationSummaries_member = &sX8wi
+
+var RecommendationSummary = &ss4Cq
+var RecommendationSummary_summaries = &sncWo
+var RecommendationSummary_idleSummaries = &smERg
+var RecommendationSummary_recommendationResourceType = &s7eY9
+var RecommendationSummary_accountId = &ssT01
+var RecommendationSummary_savingsOpportunity = &sWZhr
+var RecommendationSummary_idleSavingsOpportunity = &sftUo
+var RecommendationSummary_aggregatedSavingsOpportunity = &sIdCR
+var RecommendationSummary_currentPerformanceRiskRatings = &sQ91t
+var RecommendationSummary_inferredWorkloadSavings = &s9Gp7
+
+var _RecommendedDBInstanceClass = &sQ4t8
+
+var _RecommendedInstanceType = &sDM5U
+
+var RecommendedOptionProjectedMetric = &sdEPP
+var RecommendedOptionProjectedMetric_recommendedInstanceType = &snE1E
+var RecommendedOptionProjectedMetric_rank = &s90x6
+var RecommendedOptionProjectedMetric_projectedMetrics = &sESvt
+
+var _RecommendedOptionProjectedMetrics = &sxrqI
+var _RecommendedOptionProjectedMetrics_member = &spDTL
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArns = &sCmua
+var _ResourceArns_member = &skE7L
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceType = &s7i0o
+var ResourceType_EC2_INSTANCE = &sq1Jv
+var ResourceType_AUTO_SCALING_GROUP = &s76Z8
+var ResourceType_EBS_VOLUME = &s17oL
+var ResourceType_LAMBDA_FUNCTION = &s9IzK
+var ResourceType_NOT_APPLICABLE = &sjatL
+var ResourceType_ECS_SERVICE = &sggFy
+var ResourceType_LICENSE = &slHU5
+var ResourceType_RDS_DB_INSTANCE = &sjIbA
+var ResourceType_AURORA_DB_CLUSTER_STORAGE = &sN4lk
+var ResourceType_IDLE = &sHnzs
+
+var _RootVolume = &s3WY3
+
+var S3Destination = &s2hGc
+var S3Destination_bucket = &sHGF3
+var S3Destination_key = &sTE9g
+var S3Destination_metadataKey = &sIyj0
+
+var S3DestinationConfig = &sg8ht
+var S3DestinationConfig_bucket = &sFjJx
+var S3DestinationConfig_keyPrefix = &sVqL4
+
+var SavingsEstimationMode = &s2hvv
+var SavingsEstimationMode_AFTER_DISCOUNTS = &s5aAd
+var SavingsEstimationMode_BEFORE_DISCOUNTS = &sDUtE
+
+var SavingsOpportunity = &sZszQ
+var SavingsOpportunity_savingsOpportunityPercentage = &sNK9i
+var SavingsOpportunity_estimatedMonthlySavings = &shmSP
+
+var _SavingsOpportunityPercentage = &sMHgm
+
+var Scope = &sJYTT
+var Scope_name = &s9JQO
+var Scope_value = &sHJPR
+
+var ScopeName = &sMY0c
+var ScopeName_ORGANIZATION = &soqtm
+var ScopeName_ACCOUNT_ID = &sVMLO
+var ScopeName_RESOURCE_ARN = &sZPtv
+
+var _ScopeValue = &seF0O
+
+var _ServiceArn = &stfL7
+
+var _ServiceArns = &sBWya
+var _ServiceArns_member = &szUh3
+
+var ServiceConfiguration = &sJZll
+var ServiceConfiguration_memory = &sEorI
+var ServiceConfiguration_cpu = &sPupd
+var ServiceConfiguration_containerConfigurations = &s5yX0
+var ServiceConfiguration_autoScalingConfiguration = &sPsr3
+var ServiceConfiguration_taskDefinitionArn = &sPdeS
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var Status = &sc8Ol
+var Status_ACTIVE = &sPmoZ
+var Status_INACTIVE = &sfaxt
+var Status_PENDING = &sIajc
+var Status_FAILED = &sfTdt
+
+var _StatusReason = &sFQg1
+
+var _StorageType = &skpP5
+
+var _Summaries = &spDfN
+var _Summaries_member = &srfwy
+
+var Summary = &scUw1
+var Summary_name = &soXvq
+var Summary_value = &sfFxA
+var Summary_reasonCodeSummaries = &spO6c
+
+var _SummaryValue = &sO4HC
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TaskDefinitionArn = &sREb6
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
+
+var _UpperBoundValue = &sNfVD
+
+var UtilizationMetric = &sXgai
+var UtilizationMetric_name = &s4a8H
+var UtilizationMetric_statistic = &segiw
+var UtilizationMetric_value = &sKR8f
+
+var _UtilizationMetrics = &sFtpe
+var _UtilizationMetrics_member = &sLiDA
+
+var UtilizationPreference = &srRD5
+var UtilizationPreference_metricName = &s2HL3
+var UtilizationPreference_metricParameters = &sNq2E
+
+var _UtilizationPreferences = &sw8fb
+var _UtilizationPreferences_member = &sWoZj
+
+var _Value = &s6R8s
+
+var _VeryLow = &sLQv3
+
+var _VolumeArn = &skIzX
+
+var _VolumeArns = &sUa4K
+var _VolumeArns_member = &sSBvx
+
+var _VolumeBaselineIOPS = &sxccP
+
+var _VolumeBaselineThroughput = &seEmc
+
+var _VolumeBurstIOPS = &slAvD
+
+var _VolumeBurstThroughput = &sUtIH
+
+var VolumeConfiguration = &sg4N2
+var VolumeConfiguration_volumeType = &sNMQ1
+var VolumeConfiguration_volumeSize = &sZhm3
+var VolumeConfiguration_volumeBaselineIOPS = &sbnsj
+var VolumeConfiguration_volumeBurstIOPS = &slBYd
+var VolumeConfiguration_volumeBaselineThroughput = &sLRJV
+var VolumeConfiguration_volumeBurstThroughput = &sFR0D
+var VolumeConfiguration_rootVolume = &sHqyf
+
+var VolumeRecommendation = &s2QHl
+var VolumeRecommendation_volumeArn = &s6to5
+var VolumeRecommendation_accountId = &s6HuJ
+var VolumeRecommendation_currentConfiguration = &s91i1
+var VolumeRecommendation_finding = &ssYDg
+var VolumeRecommendation_utilizationMetrics = &syVkP
+var VolumeRecommendation_lookBackPeriodInDays = &shTgS
+var VolumeRecommendation_volumeRecommendationOptions = &sFXmX
+var VolumeRecommendation_lastRefreshTimestamp = &stYcD
+var VolumeRecommendation_currentPerformanceRisk = &sOiAv
+var VolumeRecommendation_effectiveRecommendationPreferences = &sz2YL
+var VolumeRecommendation_tags = &sIi9B
+
+var VolumeRecommendationOption = &s8GAY
+var VolumeRecommendationOption_configuration = &sCNs4
+var VolumeRecommendationOption_performanceRisk = &sXa0j
+var VolumeRecommendationOption_rank = &snZ6J
+var VolumeRecommendationOption_savingsOpportunity = &sbeeY
+var VolumeRecommendationOption_savingsOpportunityAfterDiscounts = &s3uH7
+
+var _VolumeRecommendationOptions = &sKsfm
+var _VolumeRecommendationOptions_member = &siUcZ
+
+var _VolumeRecommendations = &swGk6
+var _VolumeRecommendations_member = &sIHLn
+
+var _VolumeSize = &slIpj
+
+var _VolumeType = &sQ9Fg
+
+var DeleteRecommendationPreferencesRequest = &sEWqK
+var DeleteRecommendationPreferencesRequest_resourceType = &sAdON
+var DeleteRecommendationPreferencesRequest_scope = &sqgyD
+var DeleteRecommendationPreferencesRequest_recommendationPreferenceNames = &sgif8
+
+var DeleteRecommendationPreferencesResponse = &sDcdk
+
+var DescribeRecommendationExportJobsRequest = &sSmwl
+var DescribeRecommendationExportJobsRequest_jobIds = &sq1dO
+var DescribeRecommendationExportJobsRequest_filters = &sAXrF
+var DescribeRecommendationExportJobsRequest_nextToken = &sTHGn
+var DescribeRecommendationExportJobsRequest_maxResults = &sZMLo
+
+var DescribeRecommendationExportJobsResponse = &suaQk
+var DescribeRecommendationExportJobsResponse_recommendationExportJobs = &stig9
+var DescribeRecommendationExportJobsResponse_nextToken = &sBH51
+
+var ExportAutoScalingGroupRecommendationsRequest = &sIPPP
+var ExportAutoScalingGroupRecommendationsRequest_accountIds = &sc2yk
+var ExportAutoScalingGroupRecommendationsRequest_filters = &ssN0X
+var ExportAutoScalingGroupRecommendationsRequest_fieldsToExport = &sXrWV
+var ExportAutoScalingGroupRecommendationsRequest_s3DestinationConfig = &sqHzv
+var ExportAutoScalingGroupRecommendationsRequest_fileFormat = &s8ADQ
+var ExportAutoScalingGroupRecommendationsRequest_includeMemberAccounts = &sarJW
+var ExportAutoScalingGroupRecommendationsRequest_recommendationPreferences = &sv4Do
+
+var ExportAutoScalingGroupRecommendationsResponse = &sYAxV
+var ExportAutoScalingGroupRecommendationsResponse_jobId = &skG7g
+var ExportAutoScalingGroupRecommendationsResponse_s3Destination = &seimw
+
+var ExportEBSVolumeRecommendationsRequest = &sqruw
+var ExportEBSVolumeRecommendationsRequest_accountIds = &s3FQ7
+var ExportEBSVolumeRecommendationsRequest_filters = &sQnEW
+var ExportEBSVolumeRecommendationsRequest_fieldsToExport = &sMNYh
+var ExportEBSVolumeRecommendationsRequest_s3DestinationConfig = &sAOIC
+var ExportEBSVolumeRecommendationsRequest_fileFormat = &skge3
+var ExportEBSVolumeRecommendationsRequest_includeMemberAccounts = &sBScM
+
+var ExportEBSVolumeRecommendationsResponse = &saSpN
+var ExportEBSVolumeRecommendationsResponse_jobId = &slpa9
+var ExportEBSVolumeRecommendationsResponse_s3Destination = &s8LLQ
+
+var ExportEC2InstanceRecommendationsRequest = &sqKtg
+var ExportEC2InstanceRecommendationsRequest_accountIds = &sj9cd
+var ExportEC2InstanceRecommendationsRequest_filters = &sa3Jj
+var ExportEC2InstanceRecommendationsRequest_fieldsToExport = &s96tm
+var ExportEC2InstanceRecommendationsRequest_s3DestinationConfig = &sfKdZ
+var ExportEC2InstanceRecommendationsRequest_fileFormat = &sKJqE
+var ExportEC2InstanceRecommendationsRequest_includeMemberAccounts = &s8v9d
+var ExportEC2InstanceRecommendationsRequest_recommendationPreferences = &sF80c
+
+var ExportEC2InstanceRecommendationsResponse = &sI0NW
+var ExportEC2InstanceRecommendationsResponse_jobId = &s6Bg0
+var ExportEC2InstanceRecommendationsResponse_s3Destination = &snVhi
+
+var ExportECSServiceRecommendationsRequest = &s5VPl
+var ExportECSServiceRecommendationsRequest_accountIds = &sdIGU
+var ExportECSServiceRecommendationsRequest_filters = &spqZh
+var ExportECSServiceRecommendationsRequest_fieldsToExport = &s2lnp
+var ExportECSServiceRecommendationsRequest_s3DestinationConfig = &skDSX
+var ExportECSServiceRecommendationsRequest_fileFormat = &sbWLl
+var ExportECSServiceRecommendationsRequest_includeMemberAccounts = &snjED
+
+var ExportECSServiceRecommendationsResponse = &s5OeX
+var ExportECSServiceRecommendationsResponse_jobId = &ssBrl
+var ExportECSServiceRecommendationsResponse_s3Destination = &s1CST
+
+var ExportIdleRecommendationsRequest = &sG1NM
+var ExportIdleRecommendationsRequest_accountIds = &sVk37
+var ExportIdleRecommendationsRequest_filters = &s85cd
+var ExportIdleRecommendationsRequest_fieldsToExport = &sj9RL
+var ExportIdleRecommendationsRequest_s3DestinationConfig = &srsLo
+var ExportIdleRecommendationsRequest_fileFormat = &sdUzN
+var ExportIdleRecommendationsRequest_includeMemberAccounts = &swyT0
+
+var ExportIdleRecommendationsResponse = &sGmW6
+var ExportIdleRecommendationsResponse_jobId = &sVHqu
+var ExportIdleRecommendationsResponse_s3Destination = &sfQYG
+
+var ExportLambdaFunctionRecommendationsRequest = &sm18e
+var ExportLambdaFunctionRecommendationsRequest_accountIds = &s9Cub
+var ExportLambdaFunctionRecommendationsRequest_filters = &sNlap
+var ExportLambdaFunctionRecommendationsRequest_fieldsToExport = &sw8TR
+var ExportLambdaFunctionRecommendationsRequest_s3DestinationConfig = &sD8Uc
+var ExportLambdaFunctionRecommendationsRequest_fileFormat = &sCTcj
+var ExportLambdaFunctionRecommendationsRequest_includeMemberAccounts = &sFhLH
+
+var ExportLambdaFunctionRecommendationsResponse = &sneob
+var ExportLambdaFunctionRecommendationsResponse_jobId = &sTSsz
+var ExportLambdaFunctionRecommendationsResponse_s3Destination = &sAONq
+
+var ExportLicenseRecommendationsRequest = &sPx6p
+var ExportLicenseRecommendationsRequest_accountIds = &sTixF
+var ExportLicenseRecommendationsRequest_filters = &shUwV
+var ExportLicenseRecommendationsRequest_fieldsToExport = &sLrDT
+var ExportLicenseRecommendationsRequest_s3DestinationConfig = &sy4uW
+var ExportLicenseRecommendationsRequest_fileFormat = &scj4A
+var ExportLicenseRecommendationsRequest_includeMemberAccounts = &s8xaQ
+
+var ExportLicenseRecommendationsResponse = &svi9J
+var ExportLicenseRecommendationsResponse_jobId = &s4fDP
+var ExportLicenseRecommendationsResponse_s3Destination = &sPTBt
+
+var ExportRDSDatabaseRecommendationsRequest = &spCPT
+var ExportRDSDatabaseRecommendationsRequest_accountIds = &sH0n0
+var ExportRDSDatabaseRecommendationsRequest_filters = &stF4J
+var ExportRDSDatabaseRecommendationsRequest_fieldsToExport = &sXXO8
+var ExportRDSDatabaseRecommendationsRequest_s3DestinationConfig = &sPcFk
+var ExportRDSDatabaseRecommendationsRequest_fileFormat = &sD1La
+var ExportRDSDatabaseRecommendationsRequest_includeMemberAccounts = &sJXpR
+var ExportRDSDatabaseRecommendationsRequest_recommendationPreferences = &sHmVw
+
+var ExportRDSDatabaseRecommendationsResponse = &sS0KC
+var ExportRDSDatabaseRecommendationsResponse_jobId = &sxfOt
+var ExportRDSDatabaseRecommendationsResponse_s3Destination = &srBQE
+
+var GetAutoScalingGroupRecommendationsRequest = &sIzkN
+var GetAutoScalingGroupRecommendationsRequest_accountIds = &shSVz
+var GetAutoScalingGroupRecommendationsRequest_autoScalingGroupArns = &sDuaI
+var GetAutoScalingGroupRecommendationsRequest_nextToken = &sGcp1
+var GetAutoScalingGroupRecommendationsRequest_maxResults = &ss53u
+var GetAutoScalingGroupRecommendationsRequest_filters = &sl8zF
+var GetAutoScalingGroupRecommendationsRequest_recommendationPreferences = &sI0Tz
+
+var GetAutoScalingGroupRecommendationsResponse = &sE8Ng
+var GetAutoScalingGroupRecommendationsResponse_nextToken = &s0Cmc
+var GetAutoScalingGroupRecommendationsResponse_autoScalingGroupRecommendations = &svHFR
+var GetAutoScalingGroupRecommendationsResponse_errors = &sNGwS
+
+var GetEBSVolumeRecommendationsRequest = &sjVZQ
+var GetEBSVolumeRecommendationsRequest_volumeArns = &sZWwV
+var GetEBSVolumeRecommendationsRequest_nextToken = &sl8Ku
+var GetEBSVolumeRecommendationsRequest_maxResults = &sqfZ4
+var GetEBSVolumeRecommendationsRequest_filters = &sgEfZ
+var GetEBSVolumeRecommendationsRequest_accountIds = &sSxiQ
+
+var GetEBSVolumeRecommendationsResponse = &sl4Gw
+var GetEBSVolumeRecommendationsResponse_nextToken = &s3uw2
+var GetEBSVolumeRecommendationsResponse_volumeRecommendations = &sdIXV
+var GetEBSVolumeRecommendationsResponse_errors = &sZnQN
+
+var GetEC2InstanceRecommendationsRequest = &sDCDW
+var GetEC2InstanceRecommendationsRequest_instanceArns = &sfF9n
+var GetEC2InstanceRecommendationsRequest_nextToken = &sAjS6
+var GetEC2InstanceRecommendationsRequest_maxResults = &siEmt
+var GetEC2InstanceRecommendationsRequest_filters = &sNPnk
+var GetEC2InstanceRecommendationsRequest_accountIds = &s6i2f
+var GetEC2InstanceRecommendationsRequest_recommendationPreferences = &shRmu
+
+var GetEC2InstanceRecommendationsResponse = &sanSk
+var GetEC2InstanceRecommendationsResponse_nextToken = &snhgC
+var GetEC2InstanceRecommendationsResponse_instanceRecommendations = &s9rhV
+var GetEC2InstanceRecommendationsResponse_errors = &sIyZj
+
+var GetEC2RecommendationProjectedMetricsRequest = &sIEur
+var GetEC2RecommendationProjectedMetricsRequest_instanceArn = &snEz8
+var GetEC2RecommendationProjectedMetricsRequest_stat = &sCS5f
+var GetEC2RecommendationProjectedMetricsRequest_period = &szDPN
+var GetEC2RecommendationProjectedMetricsRequest_startTime = &sQRlA
+var GetEC2RecommendationProjectedMetricsRequest_endTime = &sRnRA
+var GetEC2RecommendationProjectedMetricsRequest_recommendationPreferences = &sqsb3
+
+var GetEC2RecommendationProjectedMetricsResponse = &sDka7
+var GetEC2RecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = &sdD9L
+
+var GetECSServiceRecommendationProjectedMetricsRequest = &s4EYb
+var GetECSServiceRecommendationProjectedMetricsRequest_serviceArn = &sBli7
+var GetECSServiceRecommendationProjectedMetricsRequest_stat = &sW8bU
+var GetECSServiceRecommendationProjectedMetricsRequest_period = &sJDYY
+var GetECSServiceRecommendationProjectedMetricsRequest_startTime = &sOWJL
+var GetECSServiceRecommendationProjectedMetricsRequest_endTime = &sWnCL
+
+var GetECSServiceRecommendationProjectedMetricsResponse = &sEu2o
+var GetECSServiceRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = &sa7YE
+
+var GetECSServiceRecommendationsRequest = &srWW4
+var GetECSServiceRecommendationsRequest_serviceArns = &smorm
+var GetECSServiceRecommendationsRequest_nextToken = &sDbyH
+var GetECSServiceRecommendationsRequest_maxResults = &sAS1x
+var GetECSServiceRecommendationsRequest_filters = &sl9aI
+var GetECSServiceRecommendationsRequest_accountIds = &spuZ5
+
+var GetECSServiceRecommendationsResponse = &sDHiN
+var GetECSServiceRecommendationsResponse_nextToken = &sDTdb
+var GetECSServiceRecommendationsResponse_ecsServiceRecommendations = &sC3c3
+var GetECSServiceRecommendationsResponse_errors = &sXhmk
+
+var GetEffectiveRecommendationPreferencesRequest = &sYLAO
+var GetEffectiveRecommendationPreferencesRequest_resourceArn = &sXGWn
+
+var GetEffectiveRecommendationPreferencesResponse = &sfo4Q
+var GetEffectiveRecommendationPreferencesResponse_enhancedInfrastructureMetrics = &snw0T
+var GetEffectiveRecommendationPreferencesResponse_externalMetricsPreference = &s8R4u
+var GetEffectiveRecommendationPreferencesResponse_lookBackPeriod = &suNze
+var GetEffectiveRecommendationPreferencesResponse_utilizationPreferences = &sQxij
+var GetEffectiveRecommendationPreferencesResponse_preferredResources = &sBEs6
+
+var GetEnrollmentStatusesForOrganizationRequest = &shD9H
+var GetEnrollmentStatusesForOrganizationRequest_filters = &sRqZh
+var GetEnrollmentStatusesForOrganizationRequest_nextToken = &su53v
+var GetEnrollmentStatusesForOrganizationRequest_maxResults = &sTUc0
+
+var GetEnrollmentStatusesForOrganizationResponse = &sK5Da
+var GetEnrollmentStatusesForOrganizationResponse_accountEnrollmentStatuses = &st7ys
+var GetEnrollmentStatusesForOrganizationResponse_nextToken = &sogth
+
+var GetEnrollmentStatusRequest = &sCrHV
+
+var GetEnrollmentStatusResponse = &sxnQ0
+var GetEnrollmentStatusResponse_status = &sfoQz
+var GetEnrollmentStatusResponse_statusReason = &sX1vx
+var GetEnrollmentStatusResponse_memberAccountsEnrolled = &sC18D
+var GetEnrollmentStatusResponse_lastUpdatedTimestamp = &sQ6LQ
+var GetEnrollmentStatusResponse_numberOfMemberAccountsOptedIn = &sByFM
+
+var GetIdleRecommendationsRequest = &sJO8Z
+var GetIdleRecommendationsRequest_resourceArns = &sFCXS
+var GetIdleRecommendationsRequest_nextToken = &sSbxq
+var GetIdleRecommendationsRequest_maxResults = &sBBuD
+var GetIdleRecommendationsRequest_filters = &sQxFB
+var GetIdleRecommendationsRequest_accountIds = &sz3U6
+var GetIdleRecommendationsRequest_orderBy = &sMku0
+
+var GetIdleRecommendationsResponse = &swElL
+var GetIdleRecommendationsResponse_nextToken = &s3wfS
+var GetIdleRecommendationsResponse_idleRecommendations = &spkBu
+var GetIdleRecommendationsResponse_errors = &sPTrY
+
+var GetLambdaFunctionRecommendationsRequest = &s8ncd
+var GetLambdaFunctionRecommendationsRequest_functionArns = &sX9ZG
+var GetLambdaFunctionRecommendationsRequest_accountIds = &sepXP
+var GetLambdaFunctionRecommendationsRequest_filters = &sfmUF
+var GetLambdaFunctionRecommendationsRequest_nextToken = &s8vBF
+var GetLambdaFunctionRecommendationsRequest_maxResults = &sqCYF
+
+var GetLambdaFunctionRecommendationsResponse = &s5XdL
+var GetLambdaFunctionRecommendationsResponse_nextToken = &sbFq4
+var GetLambdaFunctionRecommendationsResponse_lambdaFunctionRecommendations = &sDtWs
+
+var GetLicenseRecommendationsRequest = &s8rxo
+var GetLicenseRecommendationsRequest_resourceArns = &swoVa
+var GetLicenseRecommendationsRequest_nextToken = &sPTju
+var GetLicenseRecommendationsRequest_maxResults = &sajb9
+var GetLicenseRecommendationsRequest_filters = &sQuR7
+var GetLicenseRecommendationsRequest_accountIds = &svC1P
+
+var GetLicenseRecommendationsResponse = &sFHCT
+var GetLicenseRecommendationsResponse_nextToken = &sYDel
+var GetLicenseRecommendationsResponse_licenseRecommendations = &s5WR3
+var GetLicenseRecommendationsResponse_errors = &sfVDv
+
+var GetRDSDatabaseRecommendationProjectedMetricsRequest = &sTzLZ
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_resourceArn = &smwJ9
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_stat = &sHwJT
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_period = &sUcsT
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_startTime = &sbiRr
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_endTime = &sQ7Ex
+var GetRDSDatabaseRecommendationProjectedMetricsRequest_recommendationPreferences = &sAAPx
+
+var GetRDSDatabaseRecommendationProjectedMetricsResponse = &sZky2
+var GetRDSDatabaseRecommendationProjectedMetricsResponse_recommendedOptionProjectedMetrics = &sQ3IL
+
+var GetRDSDatabaseRecommendationsRequest = &sxQ34
+var GetRDSDatabaseRecommendationsRequest_resourceArns = &sPC7F
+var GetRDSDatabaseRecommendationsRequest_nextToken = &sihnw
+var GetRDSDatabaseRecommendationsRequest_maxResults = &s6lNn
+var GetRDSDatabaseRecommendationsRequest_filters = &siHOx
+var GetRDSDatabaseRecommendationsRequest_accountIds = &sduoN
+var GetRDSDatabaseRecommendationsRequest_recommendationPreferences = &swsVx
+
+var GetRDSDatabaseRecommendationsResponse = &swPum
+var GetRDSDatabaseRecommendationsResponse_nextToken = &sUKqX
+var GetRDSDatabaseRecommendationsResponse_rdsDBRecommendations = &sQtIQ
+var GetRDSDatabaseRecommendationsResponse_errors = &sFkBh
+
+var GetRecommendationPreferencesRequest = &sSZkw
+var GetRecommendationPreferencesRequest_resourceType = &s5YHr
+var GetRecommendationPreferencesRequest_scope = &spS8m
+var GetRecommendationPreferencesRequest_nextToken = &srY1m
+var GetRecommendationPreferencesRequest_maxResults = &ssymE
+
+var GetRecommendationPreferencesResponse = &sBroE
+var GetRecommendationPreferencesResponse_nextToken = &sDinY
+var GetRecommendationPreferencesResponse_recommendationPreferencesDetails = &skBX1
+
+var GetRecommendationSummariesRequest = &sLCuc
+var GetRecommendationSummariesRequest_accountIds = &sLoq1
+var GetRecommendationSummariesRequest_nextToken = &sYXXx
+var GetRecommendationSummariesRequest_maxResults = &s6Ixs
+
+var GetRecommendationSummariesResponse = &sK3cv
+var GetRecommendationSummariesResponse_nextToken = &sa52X
+var GetRecommendationSummariesResponse_recommendationSummaries = &sZoKz
+
+var PutRecommendationPreferencesRequest = &spnQ8
+var PutRecommendationPreferencesRequest_resourceType = &sFSJy
+var PutRecommendationPreferencesRequest_scope = &sCj3w
+var PutRecommendationPreferencesRequest_enhancedInfrastructureMetrics = &sSMWw
+var PutRecommendationPreferencesRequest_inferredWorkloadTypes = &scARQ
+var PutRecommendationPreferencesRequest_externalMetricsPreference = &sXBx3
+var PutRecommendationPreferencesRequest_lookBackPeriod = &sbxmc
+var PutRecommendationPreferencesRequest_utilizationPreferences = &sAmqy
+var PutRecommendationPreferencesRequest_preferredResources = &sGseh
+var PutRecommendationPreferencesRequest_savingsEstimationMode = &sPenS
+
+var PutRecommendationPreferencesResponse = &srr6M
+
+var UpdateEnrollmentStatusRequest = &s1UlQ
+var UpdateEnrollmentStatusRequest_status = &sBqkt
+var UpdateEnrollmentStatusRequest_includeMemberAccounts = &sXp9o
+
+var UpdateEnrollmentStatusResponse = &spvNu
+var UpdateEnrollmentStatusResponse_status = &sZ2Vw
+var UpdateEnrollmentStatusResponse_statusReason = &sS3Om
+
+var ComputeOptimizerService = &smithy.ServiceSchema{Schema: &suy42, Version: "2019-11-01"}

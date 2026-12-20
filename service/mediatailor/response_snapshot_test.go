@@ -785,6 +785,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -894,6 +900,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -1008,6 +1020,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -1117,8 +1135,20 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -1362,6 +1392,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -1471,6 +1507,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -1585,6 +1627,12 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -1694,8 +1742,20 @@ func TestCheckResponseSnapshot_CreateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -2398,6 +2458,12 @@ func TestCheckResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -2507,6 +2573,12 @@ func TestCheckResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -2621,6 +2693,12 @@ func TestCheckResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -2730,8 +2808,20 @@ func TestCheckResponseSnapshot_DescribeProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -2916,6 +3006,12 @@ func TestCheckResponseSnapshot_GetChannelSchedule(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				Scte35Markers: &types.Scte35Markers{
+					ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+						SegmentationUpidType: ptr.Int32(1),
+						SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+					},
+				},
 			},
 			{
 				ApproximateDurationSeconds: ptr.Int64(1),
@@ -2944,6 +3040,12 @@ func TestCheckResponseSnapshot_GetChannelSchedule(t *testing.T) {
 				Audiences: []string{
 					"__Member__",
 					"__Member__",
+				},
+				Scte35Markers: &types.Scte35Markers{
+					ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+						SegmentationUpidType: ptr.Int32(1),
+						SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+					},
 				},
 			},
 		},
@@ -2989,6 +3091,11 @@ func TestCheckResponseSnapshot_GetFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
 		},
 		AwsServiceRequestConfiguration: &types.AwsServiceRequestConfiguration{
 			Runtime: types.RuntimeType("JSONATA"),
@@ -3001,6 +3108,11 @@ func TestCheckResponseSnapshot_GetFunction(t *testing.T) {
 			Body:                       ptr.String("__Body__"),
 			Headers: map[string]string{
 				"key0": "__Value__",
+			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
 			},
 			TargetService: ptr.String("__TargetService__"),
 			TargetRegion:  ptr.String("__TargetRegion__"),
@@ -3062,6 +3174,22 @@ func TestCheckResponseSnapshot_GetFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
+		},
+		HlsTagProcessorConfiguration: &types.HlsTagProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			TagFilter: []types.HlsTagName{
+				types.HlsTagName("EXT-X-DATERANGE"),
+				types.HlsTagName("EXT-X-DATERANGE"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -3208,6 +3336,15 @@ func TestCheckResponseSnapshot_GetPlaybackConfiguration(t *testing.T) {
 		AdsPersonalizationConcurrency: &types.AdsPersonalizationConcurrency{
 			MaxConcurrentAdsRequests:     ptr.Int32(1),
 			EnableVodVastParallelization: ptr.Bool(true),
+		},
+		BeaconingConfiguration: &types.BeaconingConfiguration{
+			ClientSide: &types.ClientSideBeaconingConfiguration{
+				ReportingMode: types.ClientSideBeaconingMode("DISABLED"),
+				AdditionalEventTypes: []types.BeaconEventType{
+					types.BeaconEventType("MUTE"),
+					types.BeaconEventType("MUTE"),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetPlaybackConfiguration.response")
@@ -3546,6 +3683,11 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Headers: map[string]string{
 						"key0": "__Value__",
 					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
+					},
 				},
 				AwsServiceRequestConfiguration: &types.AwsServiceRequestConfiguration{
 					Runtime: types.RuntimeType("JSONATA"),
@@ -3558,6 +3700,11 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Body:                       ptr.String("__Body__"),
 					Headers: map[string]string{
 						"key0": "__Value__",
+					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
 					},
 					TargetService: ptr.String("__TargetService__"),
 					TargetRegion:  ptr.String("__TargetRegion__"),
@@ -3619,6 +3766,22 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Headers: map[string]string{
 						"key0": "__Value__",
 					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
+					},
+				},
+				HlsTagProcessorConfiguration: &types.HlsTagProcessorConfiguration{
+					Runtime: types.RuntimeType("JSONATA"),
+					Output: map[string]string{
+						"key0": "__Value__",
+					},
+					TagFilter: []types.HlsTagName{
+						types.HlsTagName("EXT-X-DATERANGE"),
+						types.HlsTagName("EXT-X-DATERANGE"),
+					},
+					RunCondition: ptr.String("__RunCondition__"),
 				},
 				Tags: map[string]string{
 					"key0": "__Value__",
@@ -3641,6 +3804,11 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Headers: map[string]string{
 						"key0": "__Value__",
 					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
+					},
 				},
 				AwsServiceRequestConfiguration: &types.AwsServiceRequestConfiguration{
 					Runtime: types.RuntimeType("JSONATA"),
@@ -3653,6 +3821,11 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Body:                       ptr.String("__Body__"),
 					Headers: map[string]string{
 						"key0": "__Value__",
+					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
 					},
 					TargetService: ptr.String("__TargetService__"),
 					TargetRegion:  ptr.String("__TargetRegion__"),
@@ -3714,6 +3887,22 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					Headers: map[string]string{
 						"key0": "__Value__",
 					},
+					Cache: &types.HttpRequestCacheConfiguration{
+						TtlMinimumSeconds: ptr.Int32(1),
+						TtlMaximumSeconds: ptr.Int32(1),
+						Key:               ptr.String("__Key__"),
+					},
+				},
+				HlsTagProcessorConfiguration: &types.HlsTagProcessorConfiguration{
+					Runtime: types.RuntimeType("JSONATA"),
+					Output: map[string]string{
+						"key0": "__Value__",
+					},
+					TagFilter: []types.HlsTagName{
+						types.HlsTagName("EXT-X-DATERANGE"),
+						types.HlsTagName("EXT-X-DATERANGE"),
+					},
+					RunCondition: ptr.String("__RunCondition__"),
 				},
 				Tags: map[string]string{
 					"key0": "__Value__",
@@ -3938,6 +4127,15 @@ func TestCheckResponseSnapshot_ListPlaybackConfigurations(t *testing.T) {
 					MaxConcurrentAdsRequests:     ptr.Int32(1),
 					EnableVodVastParallelization: ptr.Bool(true),
 				},
+				BeaconingConfiguration: &types.BeaconingConfiguration{
+					ClientSide: &types.ClientSideBeaconingConfiguration{
+						ReportingMode: types.ClientSideBeaconingMode("DISABLED"),
+						AdditionalEventTypes: []types.BeaconEventType{
+							types.BeaconEventType("MUTE"),
+							types.BeaconEventType("MUTE"),
+						},
+					},
+				},
 			},
 			{
 				AdDecisionServerUrl: ptr.String("__AdDecisionServerUrl__"),
@@ -4059,6 +4257,15 @@ func TestCheckResponseSnapshot_ListPlaybackConfigurations(t *testing.T) {
 				AdsPersonalizationConcurrency: &types.AdsPersonalizationConcurrency{
 					MaxConcurrentAdsRequests:     ptr.Int32(1),
 					EnableVodVastParallelization: ptr.Bool(true),
+				},
+				BeaconingConfiguration: &types.BeaconingConfiguration{
+					ClientSide: &types.ClientSideBeaconingConfiguration{
+						ReportingMode: types.ClientSideBeaconingMode("DISABLED"),
+						AdditionalEventTypes: []types.BeaconEventType{
+							types.BeaconEventType("MUTE"),
+							types.BeaconEventType("MUTE"),
+						},
+					},
 				},
 			},
 		},
@@ -4480,6 +4687,11 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
 		},
 		AwsServiceRequestConfiguration: &types.AwsServiceRequestConfiguration{
 			Runtime: types.RuntimeType("JSONATA"),
@@ -4492,6 +4704,11 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Body:                       ptr.String("__Body__"),
 			Headers: map[string]string{
 				"key0": "__Value__",
+			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
 			},
 			TargetService: ptr.String("__TargetService__"),
 			TargetRegion:  ptr.String("__TargetRegion__"),
@@ -4553,6 +4770,22 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
+		},
+		HlsTagProcessorConfiguration: &types.HlsTagProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			TagFilter: []types.HlsTagName{
+				types.HlsTagName("EXT-X-DATERANGE"),
+				types.HlsTagName("EXT-X-DATERANGE"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -4583,6 +4816,11 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
 		},
 		AwsServiceRequestConfiguration: &types.AwsServiceRequestConfiguration{
 			Runtime: types.RuntimeType("JSONATA"),
@@ -4595,6 +4833,11 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Body:                       ptr.String("__Body__"),
 			Headers: map[string]string{
 				"key0": "__Value__",
+			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
 			},
 			TargetService: ptr.String("__TargetService__"),
 			TargetRegion:  ptr.String("__TargetRegion__"),
@@ -4656,6 +4899,22 @@ func TestCheckResponseSnapshot_PutFunction(t *testing.T) {
 			Headers: map[string]string{
 				"key0": "__Value__",
 			},
+			Cache: &types.HttpRequestCacheConfiguration{
+				TtlMinimumSeconds: ptr.Int32(1),
+				TtlMaximumSeconds: ptr.Int32(1),
+				Key:               ptr.String("__Key__"),
+			},
+		},
+		HlsTagProcessorConfiguration: &types.HlsTagProcessorConfiguration{
+			Runtime: types.RuntimeType("JSONATA"),
+			Output: map[string]string{
+				"key0": "__Value__",
+			},
+			TagFilter: []types.HlsTagName{
+				types.HlsTagName("EXT-X-DATERANGE"),
+				types.HlsTagName("EXT-X-DATERANGE"),
+			},
+			RunCondition: ptr.String("__RunCondition__"),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -4791,6 +5050,15 @@ func TestCheckResponseSnapshot_PutPlaybackConfiguration(t *testing.T) {
 			MaxConcurrentAdsRequests:     ptr.Int32(1),
 			EnableVodVastParallelization: ptr.Bool(true),
 		},
+		BeaconingConfiguration: &types.BeaconingConfiguration{
+			ClientSide: &types.ClientSideBeaconingConfiguration{
+				ReportingMode: types.ClientSideBeaconingMode("DISABLED"),
+				AdditionalEventTypes: []types.BeaconEventType{
+					types.BeaconEventType("MUTE"),
+					types.BeaconEventType("MUTE"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutPlaybackConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4882,6 +5150,15 @@ func TestCheckResponseSnapshot_PutPlaybackConfiguration(t *testing.T) {
 		AdsPersonalizationConcurrency: &types.AdsPersonalizationConcurrency{
 			MaxConcurrentAdsRequests:     ptr.Int32(1),
 			EnableVodVastParallelization: ptr.Bool(true),
+		},
+		BeaconingConfiguration: &types.BeaconingConfiguration{
+			ClientSide: &types.ClientSideBeaconingConfiguration{
+				ReportingMode: types.ClientSideBeaconingMode("DISABLED"),
+				AdditionalEventTypes: []types.BeaconEventType{
+					types.BeaconEventType("MUTE"),
+					types.BeaconEventType("MUTE"),
+				},
+			},
 		},
 	})
 	if err != nil {
@@ -5393,6 +5670,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -5502,6 +5785,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -5616,6 +5905,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -5725,8 +6020,20 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 		Tags: map[string]string{
@@ -5964,6 +6271,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -6073,6 +6386,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
 			},
@@ -6187,6 +6506,12 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 					{
 						SourceLocationName: ptr.String("__SourceLocationName__"),
@@ -6296,8 +6621,20 @@ func TestCheckResponseSnapshot_UpdateProgram(t *testing.T) {
 							},
 						},
 						DurationMillis: ptr.Int64(1),
+						Scte35Markers: &types.Scte35Markers{
+							ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+								SegmentationUpidType: ptr.Int32(1),
+								SegmentationUpid:     ptr.String("__SegmentationUpid__"),
+							},
+						},
 					},
 				},
+			},
+		},
+		Scte35Markers: &types.Scte35Markers{
+			ProgramStartEndMarkers: &types.ProgramStartEndMarkers{
+				SegmentationUpidType: ptr.Int32(1),
+				SegmentationUpid:     ptr.String("__SegmentationUpid__"),
 			},
 		},
 	})

@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODAAccess_20261007.IssueGrantContext
+
+{"GrantContext":{"ExpiresAt":946684800,"ProvidedContext":{"ContextAssertion":"__ContextAssertion__","ProviderArn":"__ProviderArn__"},"RequestId":"__RequestId__","RoleArn":"__RoleArn__"}}

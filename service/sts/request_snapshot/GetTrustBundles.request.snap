@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=GetTrustBundles&ProviderArn=__ProviderArn__&Version=2011-06-15

@@ -4,2783 +4,2312 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreatePipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CreatePipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/pipes/{Name}",
-	Code: 200})
-
-var DeletePipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DeletePipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/pipes/{Name}",
-	Code: 200})
-
-var DescribePipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DescribePipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/pipes/{Name}",
-	Code: 200})
-
-var ListPipes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListPipes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/pipes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var StartPipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StartPipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/pipes/{Name}/start",
-	Code: 200})
-
-var StopPipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StopPipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/pipes/{Name}/stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdatePipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipe",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/pipes/{Name}",
-	Code: 200})
-
-var _Pipes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Pipes",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://events.amazonaws.com/doc/2015-10-07"})
-
-var Pipes = smithy.NewServiceSchema(_Pipes, "2015-10-07")
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnOrJsonPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ArnOrJsonPath",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnOrUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ArnOrUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _AssignPublicIp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "AssignPublicIp",
-}, smithy.ShapeTypeString, 0)
-
-var AwsVpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "AwsVpcConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var AwsVpcConfiguration_Subnets *smithy.Schema
-
-var AwsVpcConfiguration_SecurityGroups *smithy.Schema
-
-var AwsVpcConfiguration_AssignPublicIp *smithy.Schema
-
-var BatchArrayProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchArrayProperties",
-}, smithy.ShapeTypeStructure, 1)
-var BatchArrayProperties_Size *smithy.Schema
-
-var _BatchArraySize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchArraySize",
-}, smithy.ShapeTypeInteger, 0)
-
-var BatchContainerOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchContainerOverrides",
-}, smithy.ShapeTypeStructure, 4)
-var BatchContainerOverrides_Command *smithy.Schema
-
-var BatchContainerOverrides_Environment *smithy.Schema
-
-var BatchContainerOverrides_InstanceType *smithy.Schema
-
-var BatchContainerOverrides_ResourceRequirements *smithy.Schema
-
-var _BatchDependsOn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchDependsOn",
-}, smithy.ShapeTypeList, 1)
-var _BatchDependsOn_member *smithy.Schema
-
-var BatchEnvironmentVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchEnvironmentVariable",
-}, smithy.ShapeTypeStructure, 2)
-var BatchEnvironmentVariable_Name *smithy.Schema
-
-var BatchEnvironmentVariable_Value *smithy.Schema
-
-var _BatchEnvironmentVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchEnvironmentVariableList",
-}, smithy.ShapeTypeList, 1)
-var _BatchEnvironmentVariableList_member *smithy.Schema
-
-var BatchJobDependency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchJobDependency",
-}, smithy.ShapeTypeStructure, 2)
-var BatchJobDependency_JobId *smithy.Schema
-
-var BatchJobDependency_Type *smithy.Schema
-
-var _BatchJobDependencyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchJobDependencyType",
-}, smithy.ShapeTypeString, 0)
-
-var _BatchParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _BatchParametersMap_key *smithy.Schema
-
-var _BatchParametersMap_value *smithy.Schema
-
-var BatchResourceRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchResourceRequirement",
-}, smithy.ShapeTypeStructure, 2)
-var BatchResourceRequirement_Type *smithy.Schema
-
-var BatchResourceRequirement_Value *smithy.Schema
-
-var _BatchResourceRequirementsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchResourceRequirementsList",
-}, smithy.ShapeTypeList, 1)
-var _BatchResourceRequirementsList_member *smithy.Schema
-
-var _BatchResourceRequirementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchResourceRequirementType",
-}, smithy.ShapeTypeString, 0)
-
-var _BatchRetryAttempts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchRetryAttempts",
-}, smithy.ShapeTypeInteger, 0)
-
-var BatchRetryStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "BatchRetryStrategy",
-}, smithy.ShapeTypeStructure, 1)
-var BatchRetryStrategy_Attempts *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _CapacityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CapacityProvider",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CapacityProviderStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CapacityProviderStrategy",
-}, smithy.ShapeTypeList, 1)
-var _CapacityProviderStrategy_member *smithy.Schema
-
-var CapacityProviderStrategyItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CapacityProviderStrategyItem",
-}, smithy.ShapeTypeStructure, 3)
-var CapacityProviderStrategyItem_capacityProvider *smithy.Schema
-
-var CapacityProviderStrategyItem_weight *smithy.Schema
-
-var CapacityProviderStrategyItem_base *smithy.Schema
-
-var _CapacityProviderStrategyItemBase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CapacityProviderStrategyItemBase",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CapacityProviderStrategyItemWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CapacityProviderStrategyItemWeight",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CloudwatchLogGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CloudwatchLogGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var CloudwatchLogsLogDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CloudwatchLogsLogDestination",
-}, smithy.ShapeTypeStructure, 1)
-var CloudwatchLogsLogDestination_LogGroupArn *smithy.Schema
-
-var CloudwatchLogsLogDestinationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CloudwatchLogsLogDestinationParameters",
-}, smithy.ShapeTypeStructure, 1)
-var CloudwatchLogsLogDestinationParameters_LogGroupArn *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var _Database = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Database",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _DbUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DbUser",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DeadLetterConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DeadLetterConfig",
-}, smithy.ShapeTypeStructure, 1)
-var DeadLetterConfig_Arn *smithy.Schema
-
-var DimensionMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DimensionMapping",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionMapping_DimensionValue *smithy.Schema
-
-var DimensionMapping_DimensionValueType *smithy.Schema
-
-var DimensionMapping_DimensionName *smithy.Schema
-
-var _DimensionMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DimensionMappings",
-}, smithy.ShapeTypeList, 1)
-var _DimensionMappings_member *smithy.Schema
-
-var _DimensionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DimensionName",
-}, smithy.ShapeTypeString, 0)
-
-var _DimensionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DimensionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DimensionValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DimensionValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _DynamoDBStreamStartPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DynamoDBStreamStartPosition",
-}, smithy.ShapeTypeString, 0)
-
-var EcsContainerOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsContainerOverride",
-}, smithy.ShapeTypeStructure, 8)
-var EcsContainerOverride_Command *smithy.Schema
-
-var EcsContainerOverride_Cpu *smithy.Schema
-
-var EcsContainerOverride_Environment *smithy.Schema
-
-var EcsContainerOverride_EnvironmentFiles *smithy.Schema
-
-var EcsContainerOverride_Memory *smithy.Schema
-
-var EcsContainerOverride_MemoryReservation *smithy.Schema
-
-var EcsContainerOverride_Name *smithy.Schema
-
-var EcsContainerOverride_ResourceRequirements *smithy.Schema
-
-var _EcsContainerOverrideList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsContainerOverrideList",
-}, smithy.ShapeTypeList, 1)
-var _EcsContainerOverrideList_member *smithy.Schema
-
-var EcsEnvironmentFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEnvironmentFile",
-}, smithy.ShapeTypeStructure, 2)
-var EcsEnvironmentFile_type *smithy.Schema
-
-var EcsEnvironmentFile_value *smithy.Schema
-
-var _EcsEnvironmentFileList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEnvironmentFileList",
-}, smithy.ShapeTypeList, 1)
-var _EcsEnvironmentFileList_member *smithy.Schema
-
-var _EcsEnvironmentFileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEnvironmentFileType",
-}, smithy.ShapeTypeString, 0)
-
-var EcsEnvironmentVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEnvironmentVariable",
-}, smithy.ShapeTypeStructure, 2)
-var EcsEnvironmentVariable_name *smithy.Schema
-
-var EcsEnvironmentVariable_value *smithy.Schema
-
-var _EcsEnvironmentVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEnvironmentVariableList",
-}, smithy.ShapeTypeList, 1)
-var _EcsEnvironmentVariableList_member *smithy.Schema
-
-var EcsEphemeralStorage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsEphemeralStorage",
-}, smithy.ShapeTypeStructure, 1)
-var EcsEphemeralStorage_sizeInGiB *smithy.Schema
-
-var EcsInferenceAcceleratorOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsInferenceAcceleratorOverride",
-}, smithy.ShapeTypeStructure, 2)
-var EcsInferenceAcceleratorOverride_deviceName *smithy.Schema
-
-var EcsInferenceAcceleratorOverride_deviceType *smithy.Schema
-
-var _EcsInferenceAcceleratorOverrideList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsInferenceAcceleratorOverrideList",
-}, smithy.ShapeTypeList, 1)
-var _EcsInferenceAcceleratorOverrideList_member *smithy.Schema
-
-var EcsResourceRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsResourceRequirement",
-}, smithy.ShapeTypeStructure, 2)
-var EcsResourceRequirement_type *smithy.Schema
-
-var EcsResourceRequirement_value *smithy.Schema
-
-var _EcsResourceRequirementsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsResourceRequirementsList",
-}, smithy.ShapeTypeList, 1)
-var _EcsResourceRequirementsList_member *smithy.Schema
-
-var _EcsResourceRequirementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsResourceRequirementType",
-}, smithy.ShapeTypeString, 0)
-
-var EcsTaskOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EcsTaskOverride",
-}, smithy.ShapeTypeStructure, 7)
-var EcsTaskOverride_ContainerOverrides *smithy.Schema
-
-var EcsTaskOverride_Cpu *smithy.Schema
-
-var EcsTaskOverride_EphemeralStorage *smithy.Schema
-
-var EcsTaskOverride_ExecutionRoleArn *smithy.Schema
-
-var EcsTaskOverride_InferenceAcceleratorOverrides *smithy.Schema
-
-var EcsTaskOverride_Memory *smithy.Schema
-
-var EcsTaskOverride_TaskRoleArn *smithy.Schema
-
-var _EndpointString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EndpointString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EphemeralStorageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EphemeralStorageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _EpochTimeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EpochTimeUnit",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _EventBridgeDetailType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EventBridgeDetailType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventBridgeEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EventBridgeEndpointId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventBridgeEventResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EventBridgeEventResourceList",
-}, smithy.ShapeTypeList, 1)
-var _EventBridgeEventResourceList_member *smithy.Schema
-
-var _EventBridgeEventSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EventBridgeEventSource",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "EventPattern",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 1)
-var Filter_Pattern *smithy.Schema
-
-var FilterCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "FilterCriteria",
-}, smithy.ShapeTypeStructure, 1)
-var FilterCriteria_Filters *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _FirehoseArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "FirehoseArn",
-}, smithy.ShapeTypeString, 0)
-
-var FirehoseLogDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "FirehoseLogDestination",
-}, smithy.ShapeTypeStructure, 1)
-var FirehoseLogDestination_DeliveryStreamArn *smithy.Schema
-
-var FirehoseLogDestinationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "FirehoseLogDestinationParameters",
-}, smithy.ShapeTypeStructure, 1)
-var FirehoseLogDestinationParameters_DeliveryStreamArn *smithy.Schema
-
-var _HeaderKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "HeaderKey",
-}, smithy.ShapeTypeString, 0)
-
-var _HeaderParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "HeaderParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _HeaderParametersMap_key *smithy.Schema
-
-var _HeaderParametersMap_value *smithy.Schema
-
-var _HeaderValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "HeaderValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _IncludeExecutionData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "IncludeExecutionData",
-}, smithy.ShapeTypeList, 1)
-var _IncludeExecutionData_member *smithy.Schema
-
-var _IncludeExecutionDataOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "IncludeExecutionDataOption",
-}, smithy.ShapeTypeString, 0)
-
-var _InputTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "InputTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var InternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "InternalException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalException_message *smithy.Schema
-
-var InternalException_retryAfterSeconds *smithy.Schema
-
-var _JsonPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "JsonPath",
-}, smithy.ShapeTypeString, 0)
-
-var _KafkaBootstrapServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "KafkaBootstrapServers",
-}, smithy.ShapeTypeList, 1)
-var _KafkaBootstrapServers_member *smithy.Schema
-
-var _KafkaTopicName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "KafkaTopicName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _KinesisPartitionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "KinesisPartitionKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _KinesisStreamStartPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "KinesisStreamStartPosition",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "KmsKeyIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _LaunchType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LaunchType",
-}, smithy.ShapeTypeString, 0)
-
-var _LimitMax10 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LimitMax10",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LimitMax100 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LimitMax100",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LimitMax10000 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LimitMax10000",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LimitMin1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LimitMin1",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LogLevel",
-}, smithy.ShapeTypeString, 0)
-
-var _LogStreamName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "LogStreamName",
-}, smithy.ShapeTypeString, 0)
-
-var _MaximumBatchingWindowInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MaximumBatchingWindowInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaximumRecordAgeInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MaximumRecordAgeInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaximumRetryAttemptsESM = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MaximumRetryAttemptsESM",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MeasureName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MeasureName",
-}, smithy.ShapeTypeString, 0)
-
-var _MeasureValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MeasureValue",
-}, smithy.ShapeTypeString, 0)
-
-var _MeasureValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MeasureValueType",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageDeduplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MessageDeduplicationId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MessageGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MessageGroupId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var MQBrokerAccessCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MQBrokerAccessCredentials",
-}, smithy.ShapeTypeUnion, 1)
-var MQBrokerAccessCredentials_BasicAuth *smithy.Schema
-
-var _MQBrokerQueueName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MQBrokerQueueName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var MSKAccessCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MSKAccessCredentials",
-}, smithy.ShapeTypeUnion, 2)
-var MSKAccessCredentials_SaslScram512Auth *smithy.Schema
-
-var MSKAccessCredentials_ClientCertificateTlsAuth *smithy.Schema
-
-var _MSKStartPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MSKStartPosition",
-}, smithy.ShapeTypeString, 0)
-
-var MultiMeasureAttributeMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureAttributeMapping",
-}, smithy.ShapeTypeStructure, 3)
-var MultiMeasureAttributeMapping_MeasureValue *smithy.Schema
-
-var MultiMeasureAttributeMapping_MeasureValueType *smithy.Schema
-
-var MultiMeasureAttributeMapping_MultiMeasureAttributeName *smithy.Schema
-
-var _MultiMeasureAttributeMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureAttributeMappings",
-}, smithy.ShapeTypeList, 1)
-var _MultiMeasureAttributeMappings_member *smithy.Schema
-
-var _MultiMeasureAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var MultiMeasureMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureMapping",
-}, smithy.ShapeTypeStructure, 2)
-var MultiMeasureMapping_MultiMeasureName *smithy.Schema
-
-var MultiMeasureMapping_MultiMeasureAttributeMappings *smithy.Schema
-
-var _MultiMeasureMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureMappings",
-}, smithy.ShapeTypeList, 1)
-var _MultiMeasureMappings_member *smithy.Schema
-
-var _MultiMeasureName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "MultiMeasureName",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "NetworkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var NetworkConfiguration_awsvpcConfiguration *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_message *smithy.Schema
-
-var _OnPartialBatchItemFailureStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "OnPartialBatchItemFailureStreams",
-}, smithy.ShapeTypeString, 0)
-
-var _OptionalArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "OptionalArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PathParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PathParameter",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PathParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PathParameterList",
-}, smithy.ShapeTypeList, 1)
-var _PathParameterList_member *smithy.Schema
-
-var Pipe = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Pipe",
-}, smithy.ShapeTypeStructure, 10)
-var Pipe_Name *smithy.Schema
-
-var Pipe_Arn *smithy.Schema
-
-var Pipe_DesiredState *smithy.Schema
-
-var Pipe_CurrentState *smithy.Schema
-
-var Pipe_StateReason *smithy.Schema
-
-var Pipe_CreationTime *smithy.Schema
-
-var Pipe_LastModifiedTime *smithy.Schema
-
-var Pipe_Source *smithy.Schema
-
-var Pipe_Target *smithy.Schema
-
-var Pipe_Enrichment *smithy.Schema
-
-var _PipeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PipeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PipeEnrichmentHttpParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeEnrichmentHttpParameters",
-}, smithy.ShapeTypeStructure, 3)
-var PipeEnrichmentHttpParameters_PathParameterValues *smithy.Schema
-
-var PipeEnrichmentHttpParameters_HeaderParameters *smithy.Schema
-
-var PipeEnrichmentHttpParameters_QueryStringParameters *smithy.Schema
-
-var PipeEnrichmentParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeEnrichmentParameters",
-}, smithy.ShapeTypeStructure, 2)
-var PipeEnrichmentParameters_InputTemplate *smithy.Schema
-
-var PipeEnrichmentParameters_HttpParameters *smithy.Schema
-
-var _PipeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeList",
-}, smithy.ShapeTypeList, 1)
-var _PipeList_member *smithy.Schema
-
-var PipeLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeLogConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var PipeLogConfiguration_S3LogDestination *smithy.Schema
-
-var PipeLogConfiguration_FirehoseLogDestination *smithy.Schema
-
-var PipeLogConfiguration_CloudwatchLogsLogDestination *smithy.Schema
-
-var PipeLogConfiguration_Level *smithy.Schema
-
-var PipeLogConfiguration_IncludeExecutionData *smithy.Schema
-
-var PipeLogConfigurationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeLogConfigurationParameters",
-}, smithy.ShapeTypeStructure, 5)
-var PipeLogConfigurationParameters_S3LogDestination *smithy.Schema
-
-var PipeLogConfigurationParameters_FirehoseLogDestination *smithy.Schema
-
-var PipeLogConfigurationParameters_CloudwatchLogsLogDestination *smithy.Schema
-
-var PipeLogConfigurationParameters_Level *smithy.Schema
-
-var PipeLogConfigurationParameters_IncludeExecutionData *smithy.Schema
-
-var _PipeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeName",
-}, smithy.ShapeTypeString, 0)
-
-var PipeSourceActiveMQBrokerParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceActiveMQBrokerParameters",
-}, smithy.ShapeTypeStructure, 4)
-var PipeSourceActiveMQBrokerParameters_Credentials *smithy.Schema
-
-var PipeSourceActiveMQBrokerParameters_QueueName *smithy.Schema
-
-var PipeSourceActiveMQBrokerParameters_BatchSize *smithy.Schema
-
-var PipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceDynamoDBStreamParameters",
-}, smithy.ShapeTypeStructure, 8)
-var PipeSourceDynamoDBStreamParameters_BatchSize *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_DeadLetterConfig *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_MaximumRetryAttempts *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_ParallelizationFactor *smithy.Schema
-
-var PipeSourceDynamoDBStreamParameters_StartingPosition *smithy.Schema
-
-var PipeSourceKinesisStreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceKinesisStreamParameters",
-}, smithy.ShapeTypeStructure, 9)
-var PipeSourceKinesisStreamParameters_BatchSize *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_DeadLetterConfig *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_OnPartialBatchItemFailure *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_MaximumRetryAttempts *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_ParallelizationFactor *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_StartingPosition *smithy.Schema
-
-var PipeSourceKinesisStreamParameters_StartingPositionTimestamp *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceManagedStreamingKafkaParameters",
-}, smithy.ShapeTypeStructure, 6)
-var PipeSourceManagedStreamingKafkaParameters_TopicName *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters_StartingPosition *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters_BatchSize *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters_ConsumerGroupID *smithy.Schema
-
-var PipeSourceManagedStreamingKafkaParameters_Credentials *smithy.Schema
-
-var PipeSourceParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceParameters",
-}, smithy.ShapeTypeStructure, 8)
-var PipeSourceParameters_FilterCriteria *smithy.Schema
-
-var PipeSourceParameters_KinesisStreamParameters *smithy.Schema
-
-var PipeSourceParameters_DynamoDBStreamParameters *smithy.Schema
-
-var PipeSourceParameters_SqsQueueParameters *smithy.Schema
-
-var PipeSourceParameters_ActiveMQBrokerParameters *smithy.Schema
-
-var PipeSourceParameters_RabbitMQBrokerParameters *smithy.Schema
-
-var PipeSourceParameters_ManagedStreamingKafkaParameters *smithy.Schema
-
-var PipeSourceParameters_SelfManagedKafkaParameters *smithy.Schema
-
-var PipeSourceRabbitMQBrokerParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceRabbitMQBrokerParameters",
-}, smithy.ShapeTypeStructure, 5)
-var PipeSourceRabbitMQBrokerParameters_Credentials *smithy.Schema
-
-var PipeSourceRabbitMQBrokerParameters_QueueName *smithy.Schema
-
-var PipeSourceRabbitMQBrokerParameters_VirtualHost *smithy.Schema
-
-var PipeSourceRabbitMQBrokerParameters_BatchSize *smithy.Schema
-
-var PipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceSelfManagedKafkaParameters",
-}, smithy.ShapeTypeStructure, 9)
-var PipeSourceSelfManagedKafkaParameters_TopicName *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_StartingPosition *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_AdditionalBootstrapServers *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_BatchSize *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_ConsumerGroupID *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_Credentials *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate *smithy.Schema
-
-var PipeSourceSelfManagedKafkaParameters_Vpc *smithy.Schema
-
-var PipeSourceSqsQueueParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeSourceSqsQueueParameters",
-}, smithy.ShapeTypeStructure, 2)
-var PipeSourceSqsQueueParameters_BatchSize *smithy.Schema
-
-var PipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var _PipeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeState",
-}, smithy.ShapeTypeString, 0)
-
-var _PipeStateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeStateReason",
-}, smithy.ShapeTypeString, 0)
-
-var PipeTargetBatchJobParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetBatchJobParameters",
-}, smithy.ShapeTypeStructure, 7)
-var PipeTargetBatchJobParameters_JobDefinition *smithy.Schema
-
-var PipeTargetBatchJobParameters_JobName *smithy.Schema
-
-var PipeTargetBatchJobParameters_ArrayProperties *smithy.Schema
-
-var PipeTargetBatchJobParameters_RetryStrategy *smithy.Schema
-
-var PipeTargetBatchJobParameters_ContainerOverrides *smithy.Schema
-
-var PipeTargetBatchJobParameters_DependsOn *smithy.Schema
-
-var PipeTargetBatchJobParameters_Parameters *smithy.Schema
-
-var PipeTargetCloudWatchLogsParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetCloudWatchLogsParameters",
-}, smithy.ShapeTypeStructure, 2)
-var PipeTargetCloudWatchLogsParameters_LogStreamName *smithy.Schema
-
-var PipeTargetCloudWatchLogsParameters_Timestamp *smithy.Schema
-
-var PipeTargetEcsTaskParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetEcsTaskParameters",
-}, smithy.ShapeTypeStructure, 15)
-var PipeTargetEcsTaskParameters_TaskDefinitionArn *smithy.Schema
-
-var PipeTargetEcsTaskParameters_TaskCount *smithy.Schema
-
-var PipeTargetEcsTaskParameters_LaunchType *smithy.Schema
-
-var PipeTargetEcsTaskParameters_NetworkConfiguration *smithy.Schema
-
-var PipeTargetEcsTaskParameters_PlatformVersion *smithy.Schema
-
-var PipeTargetEcsTaskParameters_Group *smithy.Schema
-
-var PipeTargetEcsTaskParameters_CapacityProviderStrategy *smithy.Schema
-
-var PipeTargetEcsTaskParameters_EnableECSManagedTags *smithy.Schema
-
-var PipeTargetEcsTaskParameters_EnableExecuteCommand *smithy.Schema
-
-var PipeTargetEcsTaskParameters_PlacementConstraints *smithy.Schema
-
-var PipeTargetEcsTaskParameters_PlacementStrategy *smithy.Schema
-
-var PipeTargetEcsTaskParameters_PropagateTags *smithy.Schema
-
-var PipeTargetEcsTaskParameters_ReferenceId *smithy.Schema
-
-var PipeTargetEcsTaskParameters_Overrides *smithy.Schema
-
-var PipeTargetEcsTaskParameters_Tags *smithy.Schema
-
-var PipeTargetEventBridgeEventBusParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetEventBridgeEventBusParameters",
-}, smithy.ShapeTypeStructure, 5)
-var PipeTargetEventBridgeEventBusParameters_EndpointId *smithy.Schema
-
-var PipeTargetEventBridgeEventBusParameters_DetailType *smithy.Schema
-
-var PipeTargetEventBridgeEventBusParameters_Source *smithy.Schema
-
-var PipeTargetEventBridgeEventBusParameters_Resources *smithy.Schema
-
-var PipeTargetEventBridgeEventBusParameters_Time *smithy.Schema
-
-var PipeTargetHttpParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetHttpParameters",
-}, smithy.ShapeTypeStructure, 3)
-var PipeTargetHttpParameters_PathParameterValues *smithy.Schema
-
-var PipeTargetHttpParameters_HeaderParameters *smithy.Schema
-
-var PipeTargetHttpParameters_QueryStringParameters *smithy.Schema
-
-var _PipeTargetInvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetInvocationType",
-}, smithy.ShapeTypeString, 0)
-
-var PipeTargetKinesisStreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetKinesisStreamParameters",
-}, smithy.ShapeTypeStructure, 1)
-var PipeTargetKinesisStreamParameters_PartitionKey *smithy.Schema
-
-var PipeTargetLambdaFunctionParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetLambdaFunctionParameters",
-}, smithy.ShapeTypeStructure, 1)
-var PipeTargetLambdaFunctionParameters_InvocationType *smithy.Schema
-
-var PipeTargetParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetParameters",
-}, smithy.ShapeTypeStructure, 13)
-var PipeTargetParameters_InputTemplate *smithy.Schema
-
-var PipeTargetParameters_LambdaFunctionParameters *smithy.Schema
-
-var PipeTargetParameters_StepFunctionStateMachineParameters *smithy.Schema
-
-var PipeTargetParameters_KinesisStreamParameters *smithy.Schema
-
-var PipeTargetParameters_EcsTaskParameters *smithy.Schema
-
-var PipeTargetParameters_BatchJobParameters *smithy.Schema
-
-var PipeTargetParameters_SqsQueueParameters *smithy.Schema
-
-var PipeTargetParameters_HttpParameters *smithy.Schema
-
-var PipeTargetParameters_RedshiftDataParameters *smithy.Schema
-
-var PipeTargetParameters_SageMakerPipelineParameters *smithy.Schema
-
-var PipeTargetParameters_EventBridgeEventBusParameters *smithy.Schema
-
-var PipeTargetParameters_CloudWatchLogsParameters *smithy.Schema
-
-var PipeTargetParameters_TimestreamParameters *smithy.Schema
-
-var PipeTargetRedshiftDataParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetRedshiftDataParameters",
-}, smithy.ShapeTypeStructure, 6)
-var PipeTargetRedshiftDataParameters_SecretManagerArn *smithy.Schema
-
-var PipeTargetRedshiftDataParameters_Database *smithy.Schema
-
-var PipeTargetRedshiftDataParameters_DbUser *smithy.Schema
-
-var PipeTargetRedshiftDataParameters_StatementName *smithy.Schema
-
-var PipeTargetRedshiftDataParameters_WithEvent *smithy.Schema
-
-var PipeTargetRedshiftDataParameters_Sqls *smithy.Schema
-
-var PipeTargetSageMakerPipelineParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetSageMakerPipelineParameters",
-}, smithy.ShapeTypeStructure, 1)
-var PipeTargetSageMakerPipelineParameters_PipelineParameterList *smithy.Schema
-
-var PipeTargetSqsQueueParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetSqsQueueParameters",
-}, smithy.ShapeTypeStructure, 2)
-var PipeTargetSqsQueueParameters_MessageGroupId *smithy.Schema
-
-var PipeTargetSqsQueueParameters_MessageDeduplicationId *smithy.Schema
-
-var PipeTargetStateMachineParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetStateMachineParameters",
-}, smithy.ShapeTypeStructure, 1)
-var PipeTargetStateMachineParameters_InvocationType *smithy.Schema
-
-var PipeTargetTimestreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PipeTargetTimestreamParameters",
-}, smithy.ShapeTypeStructure, 8)
-var PipeTargetTimestreamParameters_TimeValue *smithy.Schema
-
-var PipeTargetTimestreamParameters_EpochTimeUnit *smithy.Schema
-
-var PipeTargetTimestreamParameters_TimeFieldType *smithy.Schema
-
-var PipeTargetTimestreamParameters_TimestampFormat *smithy.Schema
-
-var PipeTargetTimestreamParameters_VersionValue *smithy.Schema
-
-var PipeTargetTimestreamParameters_DimensionMappings *smithy.Schema
-
-var PipeTargetTimestreamParameters_SingleMeasureMappings *smithy.Schema
-
-var PipeTargetTimestreamParameters_MultiMeasureMappings *smithy.Schema
-
-var PlacementConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementConstraint",
-}, smithy.ShapeTypeStructure, 2)
-var PlacementConstraint_type *smithy.Schema
-
-var PlacementConstraint_expression *smithy.Schema
-
-var _PlacementConstraintExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementConstraintExpression",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PlacementConstraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementConstraints",
-}, smithy.ShapeTypeList, 1)
-var _PlacementConstraints_member *smithy.Schema
-
-var _PlacementConstraintType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementConstraintType",
-}, smithy.ShapeTypeString, 0)
-
-var _PlacementStrategies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementStrategies",
-}, smithy.ShapeTypeList, 1)
-var _PlacementStrategies_member *smithy.Schema
-
-var PlacementStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementStrategy",
-}, smithy.ShapeTypeStructure, 2)
-var PlacementStrategy_type *smithy.Schema
-
-var PlacementStrategy_field *smithy.Schema
-
-var _PlacementStrategyField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementStrategyField",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PlacementStrategyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PlacementStrategyType",
-}, smithy.ShapeTypeString, 0)
-
-var _PropagateTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "PropagateTags",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryStringKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "QueryStringKey",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryStringParametersMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "QueryStringParametersMap",
-}, smithy.ShapeTypeMap, 2)
-var _QueryStringParametersMap_key *smithy.Schema
-
-var _QueryStringParametersMap_value *smithy.Schema
-
-var _QueryStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "QueryStringValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ReferenceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ReferenceId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _RequestedPipeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "RequestedPipeState",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestedPipeStateDescribeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "RequestedPipeStateDescribeResponse",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3LogDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "S3LogDestination",
-}, smithy.ShapeTypeStructure, 4)
-var S3LogDestination_BucketName *smithy.Schema
-
-var S3LogDestination_Prefix *smithy.Schema
-
-var S3LogDestination_BucketOwner *smithy.Schema
-
-var S3LogDestination_OutputFormat *smithy.Schema
-
-var S3LogDestinationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "S3LogDestinationParameters",
-}, smithy.ShapeTypeStructure, 4)
-var S3LogDestinationParameters_BucketName *smithy.Schema
-
-var S3LogDestinationParameters_BucketOwner *smithy.Schema
-
-var S3LogDestinationParameters_OutputFormat *smithy.Schema
-
-var S3LogDestinationParameters_Prefix *smithy.Schema
-
-var _S3OutputFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "S3OutputFormat",
-}, smithy.ShapeTypeString, 0)
-
-var SageMakerPipelineParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SageMakerPipelineParameter",
-}, smithy.ShapeTypeStructure, 2)
-var SageMakerPipelineParameter_Name *smithy.Schema
-
-var SageMakerPipelineParameter_Value *smithy.Schema
-
-var _SageMakerPipelineParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SageMakerPipelineParameterList",
-}, smithy.ShapeTypeList, 1)
-var _SageMakerPipelineParameterList_member *smithy.Schema
-
-var _SageMakerPipelineParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SageMakerPipelineParameterName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SageMakerPipelineParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SageMakerPipelineParameterValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SecretManagerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecretManagerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretManagerArnOrJsonPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecretManagerArnOrJsonPath",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecurityGroup",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _SecurityGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SecurityGroups",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroups_member *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SelfManagedKafkaAccessConfigurationCredentials",
-}, smithy.ShapeTypeUnion, 4)
-var SelfManagedKafkaAccessConfigurationCredentials_BasicAuth *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationCredentials_SaslScram512Auth *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationCredentials_SaslScram256Auth *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationCredentials_ClientCertificateTlsAuth *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationVpc = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SelfManagedKafkaAccessConfigurationVpc",
-}, smithy.ShapeTypeStructure, 2)
-var SelfManagedKafkaAccessConfigurationVpc_Subnets *smithy.Schema
-
-var SelfManagedKafkaAccessConfigurationVpc_SecurityGroup *smithy.Schema
-
-var _SelfManagedKafkaStartPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SelfManagedKafkaStartPosition",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var SingleMeasureMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SingleMeasureMapping",
-}, smithy.ShapeTypeStructure, 3)
-var SingleMeasureMapping_MeasureValue *smithy.Schema
-
-var SingleMeasureMapping_MeasureValueType *smithy.Schema
-
-var SingleMeasureMapping_MeasureName *smithy.Schema
-
-var _SingleMeasureMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SingleMeasureMappings",
-}, smithy.ShapeTypeList, 1)
-var _SingleMeasureMappings_member *smithy.Schema
-
-var _Sql = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Sql",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Sqls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Sqls",
-}, smithy.ShapeTypeList, 1)
-var _Sqls_member *smithy.Schema
-
-var _StatementName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StatementName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _Subnet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Subnet",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var _Subnets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Subnets",
-}, smithy.ShapeTypeList, 1)
-var _Subnets_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var _TimeFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TimeFieldType",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TimestampFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TimestampFormat",
-}, smithy.ShapeTypeString, 0)
-
-var _TimeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TimeValue",
-}, smithy.ShapeTypeString, 0)
-
-var UpdatePipeSourceActiveMQBrokerParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceActiveMQBrokerParameters",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePipeSourceActiveMQBrokerParameters_Credentials *smithy.Schema
-
-var UpdatePipeSourceActiveMQBrokerParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceDynamoDBStreamParameters",
-}, smithy.ShapeTypeStructure, 7)
-var UpdatePipeSourceDynamoDBStreamParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_DeadLetterConfig *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_MaximumRetryAttempts *smithy.Schema
-
-var UpdatePipeSourceDynamoDBStreamParameters_ParallelizationFactor *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceKinesisStreamParameters",
-}, smithy.ShapeTypeStructure, 7)
-var UpdatePipeSourceKinesisStreamParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_DeadLetterConfig *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_OnPartialBatchItemFailure *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_MaximumRetryAttempts *smithy.Schema
-
-var UpdatePipeSourceKinesisStreamParameters_ParallelizationFactor *smithy.Schema
-
-var UpdatePipeSourceManagedStreamingKafkaParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceManagedStreamingKafkaParameters",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePipeSourceManagedStreamingKafkaParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceManagedStreamingKafkaParameters_Credentials *smithy.Schema
-
-var UpdatePipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceParameters",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatePipeSourceParameters_FilterCriteria *smithy.Schema
-
-var UpdatePipeSourceParameters_KinesisStreamParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_DynamoDBStreamParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_SqsQueueParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_ActiveMQBrokerParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_RabbitMQBrokerParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_ManagedStreamingKafkaParameters *smithy.Schema
-
-var UpdatePipeSourceParameters_SelfManagedKafkaParameters *smithy.Schema
-
-var UpdatePipeSourceRabbitMQBrokerParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceRabbitMQBrokerParameters",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePipeSourceRabbitMQBrokerParameters_Credentials *smithy.Schema
-
-var UpdatePipeSourceRabbitMQBrokerParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceSelfManagedKafkaParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceSelfManagedKafkaParameters",
-}, smithy.ShapeTypeStructure, 5)
-var UpdatePipeSourceSelfManagedKafkaParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var UpdatePipeSourceSelfManagedKafkaParameters_Credentials *smithy.Schema
-
-var UpdatePipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate *smithy.Schema
-
-var UpdatePipeSourceSelfManagedKafkaParameters_Vpc *smithy.Schema
-
-var UpdatePipeSourceSqsQueueParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeSourceSqsQueueParameters",
-}, smithy.ShapeTypeStructure, 2)
-var UpdatePipeSourceSqsQueueParameters_BatchSize *smithy.Schema
-
-var UpdatePipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds *smithy.Schema
-
-var _URI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "URI",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var _VersionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "VersionValue",
-}, smithy.ShapeTypeString, 0)
-
-var CreatePipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CreatePipeRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreatePipeRequest_Name *smithy.Schema
-
-var CreatePipeRequest_Description *smithy.Schema
-
-var CreatePipeRequest_DesiredState *smithy.Schema
-
-var CreatePipeRequest_Source *smithy.Schema
-
-var CreatePipeRequest_SourceParameters *smithy.Schema
-
-var CreatePipeRequest_Enrichment *smithy.Schema
-
-var CreatePipeRequest_EnrichmentParameters *smithy.Schema
-
-var CreatePipeRequest_Target *smithy.Schema
-
-var CreatePipeRequest_TargetParameters *smithy.Schema
-
-var CreatePipeRequest_RoleArn *smithy.Schema
-
-var CreatePipeRequest_Tags *smithy.Schema
-
-var CreatePipeRequest_LogConfiguration *smithy.Schema
-
-var CreatePipeRequest_KmsKeyIdentifier *smithy.Schema
-
-var CreatePipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "CreatePipeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var CreatePipeResponse_Arn *smithy.Schema
-
-var CreatePipeResponse_Name *smithy.Schema
-
-var CreatePipeResponse_DesiredState *smithy.Schema
-
-var CreatePipeResponse_CurrentState *smithy.Schema
-
-var CreatePipeResponse_CreationTime *smithy.Schema
-
-var CreatePipeResponse_LastModifiedTime *smithy.Schema
-
-var DeletePipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DeletePipeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePipeRequest_Name *smithy.Schema
-
-var DeletePipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DeletePipeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var DeletePipeResponse_Arn *smithy.Schema
-
-var DeletePipeResponse_Name *smithy.Schema
-
-var DeletePipeResponse_DesiredState *smithy.Schema
-
-var DeletePipeResponse_CurrentState *smithy.Schema
-
-var DeletePipeResponse_CreationTime *smithy.Schema
-
-var DeletePipeResponse_LastModifiedTime *smithy.Schema
-
-var DescribePipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DescribePipeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePipeRequest_Name *smithy.Schema
-
-var DescribePipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "DescribePipeResponse",
-}, smithy.ShapeTypeStructure, 18)
-var DescribePipeResponse_Arn *smithy.Schema
-
-var DescribePipeResponse_Name *smithy.Schema
-
-var DescribePipeResponse_Description *smithy.Schema
-
-var DescribePipeResponse_DesiredState *smithy.Schema
-
-var DescribePipeResponse_CurrentState *smithy.Schema
-
-var DescribePipeResponse_StateReason *smithy.Schema
-
-var DescribePipeResponse_Source *smithy.Schema
-
-var DescribePipeResponse_SourceParameters *smithy.Schema
-
-var DescribePipeResponse_Enrichment *smithy.Schema
-
-var DescribePipeResponse_EnrichmentParameters *smithy.Schema
-
-var DescribePipeResponse_Target *smithy.Schema
-
-var DescribePipeResponse_TargetParameters *smithy.Schema
-
-var DescribePipeResponse_RoleArn *smithy.Schema
-
-var DescribePipeResponse_Tags *smithy.Schema
-
-var DescribePipeResponse_CreationTime *smithy.Schema
-
-var DescribePipeResponse_LastModifiedTime *smithy.Schema
-
-var DescribePipeResponse_LogConfiguration *smithy.Schema
-
-var DescribePipeResponse_KmsKeyIdentifier *smithy.Schema
-
-var ListPipesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListPipesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListPipesRequest_NamePrefix *smithy.Schema
-
-var ListPipesRequest_DesiredState *smithy.Schema
-
-var ListPipesRequest_CurrentState *smithy.Schema
-
-var ListPipesRequest_SourcePrefix *smithy.Schema
-
-var ListPipesRequest_TargetPrefix *smithy.Schema
-
-var ListPipesRequest_NextToken *smithy.Schema
-
-var ListPipesRequest_Limit *smithy.Schema
-
-var ListPipesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListPipesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPipesResponse_Pipes *smithy.Schema
-
-var ListPipesResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var StartPipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StartPipeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartPipeRequest_Name *smithy.Schema
-
-var StartPipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StartPipeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var StartPipeResponse_Arn *smithy.Schema
-
-var StartPipeResponse_Name *smithy.Schema
-
-var StartPipeResponse_DesiredState *smithy.Schema
-
-var StartPipeResponse_CurrentState *smithy.Schema
-
-var StartPipeResponse_CreationTime *smithy.Schema
-
-var StartPipeResponse_LastModifiedTime *smithy.Schema
-
-var StopPipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StopPipeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopPipeRequest_Name *smithy.Schema
-
-var StopPipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "StopPipeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var StopPipeResponse_Arn *smithy.Schema
-
-var StopPipeResponse_Name *smithy.Schema
-
-var StopPipeResponse_DesiredState *smithy.Schema
-
-var StopPipeResponse_CurrentState *smithy.Schema
-
-var StopPipeResponse_CreationTime *smithy.Schema
-
-var StopPipeResponse_LastModifiedTime *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdatePipeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdatePipeRequest_Name *smithy.Schema
-
-var UpdatePipeRequest_Description *smithy.Schema
-
-var UpdatePipeRequest_DesiredState *smithy.Schema
-
-var UpdatePipeRequest_SourceParameters *smithy.Schema
-
-var UpdatePipeRequest_Enrichment *smithy.Schema
-
-var UpdatePipeRequest_EnrichmentParameters *smithy.Schema
-
-var UpdatePipeRequest_Target *smithy.Schema
-
-var UpdatePipeRequest_TargetParameters *smithy.Schema
-
-var UpdatePipeRequest_RoleArn *smithy.Schema
-
-var UpdatePipeRequest_LogConfiguration *smithy.Schema
-
-var UpdatePipeRequest_KmsKeyIdentifier *smithy.Schema
-
-var UpdatePipeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pipes",
-	Name:      "UpdatePipeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpdatePipeResponse_Arn *smithy.Schema
-
-var UpdatePipeResponse_Name *smithy.Schema
-
-var UpdatePipeResponse_DesiredState *smithy.Schema
-
-var UpdatePipeResponse_CurrentState *smithy.Schema
-
-var UpdatePipeResponse_CreationTime *smithy.Schema
-
-var UpdatePipeResponse_LastModifiedTime *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_Subnets_member = _Subnets.AddMember("member", _Subnet)
-
-	_SecurityGroups_member = _SecurityGroups.AddMember("member", _SecurityGroup)
-
-	AwsVpcConfiguration_Subnets = AwsVpcConfiguration.AddMember("Subnets", _Subnets)
-
-	AwsVpcConfiguration_SecurityGroups = AwsVpcConfiguration.AddMember("SecurityGroups", _SecurityGroups)
-
-	AwsVpcConfiguration_AssignPublicIp = AwsVpcConfiguration.AddMember("AssignPublicIp", _AssignPublicIp)
-
-	BatchArrayProperties_Size = BatchArrayProperties.AddMember("Size", _BatchArraySize)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	BatchEnvironmentVariable_Name = BatchEnvironmentVariable.AddMember("Name", smithyprelude.String)
-
-	BatchEnvironmentVariable_Value = BatchEnvironmentVariable.AddMember("Value", smithyprelude.String)
-
-	_BatchEnvironmentVariableList_member = _BatchEnvironmentVariableList.AddMember("member", BatchEnvironmentVariable)
-
-	BatchResourceRequirement_Type = BatchResourceRequirement.AddMember("Type", _BatchResourceRequirementType)
-
-	BatchResourceRequirement_Value = BatchResourceRequirement.AddMember("Value", smithyprelude.String)
-
-	_BatchResourceRequirementsList_member = _BatchResourceRequirementsList.AddMember("member", BatchResourceRequirement)
-
-	BatchContainerOverrides_Command = BatchContainerOverrides.AddMember("Command", _StringList)
-
-	BatchContainerOverrides_Environment = BatchContainerOverrides.AddMember("Environment", _BatchEnvironmentVariableList)
-
-	BatchContainerOverrides_InstanceType = BatchContainerOverrides.AddMember("InstanceType", smithyprelude.String)
-
-	BatchContainerOverrides_ResourceRequirements = BatchContainerOverrides.AddMember("ResourceRequirements", _BatchResourceRequirementsList)
-
-	BatchJobDependency_JobId = BatchJobDependency.AddMember("JobId", smithyprelude.String)
-
-	BatchJobDependency_Type = BatchJobDependency.AddMember("Type", _BatchJobDependencyType)
-
-	_BatchDependsOn_member = _BatchDependsOn.AddMember("member", BatchJobDependency)
-
-	_BatchParametersMap_key = _BatchParametersMap.AddMember("key", smithyprelude.String)
-
-	_BatchParametersMap_value = _BatchParametersMap.AddMember("value", smithyprelude.String)
-
-	BatchRetryStrategy_Attempts = BatchRetryStrategy.AddMember("Attempts", _BatchRetryAttempts)
-
-	CapacityProviderStrategyItem_capacityProvider = CapacityProviderStrategyItem.AddMember("capacityProvider", _CapacityProvider)
-
-	CapacityProviderStrategyItem_weight = CapacityProviderStrategyItem.AddMember("weight", _CapacityProviderStrategyItemWeight)
-
-	CapacityProviderStrategyItem_base = CapacityProviderStrategyItem.AddMember("base", _CapacityProviderStrategyItemBase)
-
-	_CapacityProviderStrategy_member = _CapacityProviderStrategy.AddMember("member", CapacityProviderStrategyItem)
-
-	CloudwatchLogsLogDestination_LogGroupArn = CloudwatchLogsLogDestination.AddMember("LogGroupArn", _CloudwatchLogGroupArn)
-
-	CloudwatchLogsLogDestinationParameters_LogGroupArn = CloudwatchLogsLogDestinationParameters.AddMember("LogGroupArn", _CloudwatchLogGroupArn)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	DeadLetterConfig_Arn = DeadLetterConfig.AddMember("Arn", _Arn)
-
-	DimensionMapping_DimensionValue = DimensionMapping.AddMember("DimensionValue", _DimensionValue)
-
-	DimensionMapping_DimensionValueType = DimensionMapping.AddMember("DimensionValueType", _DimensionValueType)
-
-	DimensionMapping_DimensionName = DimensionMapping.AddMember("DimensionName", _DimensionName)
-
-	_DimensionMappings_member = _DimensionMappings.AddMember("member", DimensionMapping)
-
-	EcsEnvironmentVariable_name = EcsEnvironmentVariable.AddMember("name", _String)
-
-	EcsEnvironmentVariable_value = EcsEnvironmentVariable.AddMember("value", _String)
-
-	_EcsEnvironmentVariableList_member = _EcsEnvironmentVariableList.AddMember("member", EcsEnvironmentVariable)
-
-	EcsEnvironmentFile_type = EcsEnvironmentFile.AddMember("type", _EcsEnvironmentFileType)
-
-	EcsEnvironmentFile_value = EcsEnvironmentFile.AddMember("value", _String)
-
-	_EcsEnvironmentFileList_member = _EcsEnvironmentFileList.AddMember("member", EcsEnvironmentFile)
-
-	EcsResourceRequirement_type = EcsResourceRequirement.AddMember("type", _EcsResourceRequirementType)
-
-	EcsResourceRequirement_value = EcsResourceRequirement.AddMember("value", _String)
-
-	_EcsResourceRequirementsList_member = _EcsResourceRequirementsList.AddMember("member", EcsResourceRequirement)
-
-	EcsContainerOverride_Command = EcsContainerOverride.AddMember("Command", _StringList)
-
-	EcsContainerOverride_Cpu = EcsContainerOverride.AddMember("Cpu", smithyprelude.Integer)
-
-	EcsContainerOverride_Environment = EcsContainerOverride.AddMember("Environment", _EcsEnvironmentVariableList)
-
-	EcsContainerOverride_EnvironmentFiles = EcsContainerOverride.AddMember("EnvironmentFiles", _EcsEnvironmentFileList)
-
-	EcsContainerOverride_Memory = EcsContainerOverride.AddMember("Memory", smithyprelude.Integer)
-
-	EcsContainerOverride_MemoryReservation = EcsContainerOverride.AddMember("MemoryReservation", smithyprelude.Integer)
-
-	EcsContainerOverride_Name = EcsContainerOverride.AddMember("Name", _String)
-
-	EcsContainerOverride_ResourceRequirements = EcsContainerOverride.AddMember("ResourceRequirements", _EcsResourceRequirementsList)
-
-	_EcsContainerOverrideList_member = _EcsContainerOverrideList.AddMember("member", EcsContainerOverride)
-
-	EcsEphemeralStorage_sizeInGiB = EcsEphemeralStorage.AddMember("sizeInGiB", _EphemeralStorageSize)
-
-	EcsInferenceAcceleratorOverride_deviceName = EcsInferenceAcceleratorOverride.AddMember("deviceName", _String)
-
-	EcsInferenceAcceleratorOverride_deviceType = EcsInferenceAcceleratorOverride.AddMember("deviceType", _String)
-
-	_EcsInferenceAcceleratorOverrideList_member = _EcsInferenceAcceleratorOverrideList.AddMember("member", EcsInferenceAcceleratorOverride)
-
-	EcsTaskOverride_ContainerOverrides = EcsTaskOverride.AddMember("ContainerOverrides", _EcsContainerOverrideList)
-
-	EcsTaskOverride_Cpu = EcsTaskOverride.AddMember("Cpu", _String)
-
-	EcsTaskOverride_EphemeralStorage = EcsTaskOverride.AddMember("EphemeralStorage", EcsEphemeralStorage)
-
-	EcsTaskOverride_ExecutionRoleArn = EcsTaskOverride.AddMember("ExecutionRoleArn", _ArnOrJsonPath)
-
-	EcsTaskOverride_InferenceAcceleratorOverrides = EcsTaskOverride.AddMember("InferenceAcceleratorOverrides", _EcsInferenceAcceleratorOverrideList)
-
-	EcsTaskOverride_Memory = EcsTaskOverride.AddMember("Memory", _String)
-
-	EcsTaskOverride_TaskRoleArn = EcsTaskOverride.AddMember("TaskRoleArn", _ArnOrJsonPath)
-
-	_EventBridgeEventResourceList_member = _EventBridgeEventResourceList.AddMember("member", _ArnOrJsonPath)
-
-	Filter_Pattern = Filter.AddMember("Pattern", _EventPattern)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	FilterCriteria_Filters = FilterCriteria.AddMember("Filters", _FilterList)
-
-	FirehoseLogDestination_DeliveryStreamArn = FirehoseLogDestination.AddMember("DeliveryStreamArn", _FirehoseArn)
-
-	FirehoseLogDestinationParameters_DeliveryStreamArn = FirehoseLogDestinationParameters.AddMember("DeliveryStreamArn", _FirehoseArn)
-
-	_HeaderParametersMap_key = _HeaderParametersMap.AddMember("key", _HeaderKey)
-
-	_HeaderParametersMap_value = _HeaderParametersMap.AddMember("value", _HeaderValue)
-
-	_IncludeExecutionData_member = _IncludeExecutionData.AddMember("member", _IncludeExecutionDataOption)
-
-	InternalException_message = InternalException.AddMember("message", smithyprelude.String)
-
-	InternalException_retryAfterSeconds = InternalException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	_KafkaBootstrapServers_member = _KafkaBootstrapServers.AddMember("member", _EndpointString)
-
-	MQBrokerAccessCredentials_BasicAuth = MQBrokerAccessCredentials.AddMember("BasicAuth", _SecretManagerArn)
-
-	MSKAccessCredentials_SaslScram512Auth = MSKAccessCredentials.AddMember("SaslScram512Auth", _SecretManagerArn)
-
-	MSKAccessCredentials_ClientCertificateTlsAuth = MSKAccessCredentials.AddMember("ClientCertificateTlsAuth", _SecretManagerArn)
-
-	MultiMeasureAttributeMapping_MeasureValue = MultiMeasureAttributeMapping.AddMember("MeasureValue", _MeasureValue)
-
-	MultiMeasureAttributeMapping_MeasureValueType = MultiMeasureAttributeMapping.AddMember("MeasureValueType", _MeasureValueType)
-
-	MultiMeasureAttributeMapping_MultiMeasureAttributeName = MultiMeasureAttributeMapping.AddMember("MultiMeasureAttributeName", _MultiMeasureAttributeName)
-
-	_MultiMeasureAttributeMappings_member = _MultiMeasureAttributeMappings.AddMember("member", MultiMeasureAttributeMapping)
-
-	MultiMeasureMapping_MultiMeasureName = MultiMeasureMapping.AddMember("MultiMeasureName", _MultiMeasureName)
-
-	MultiMeasureMapping_MultiMeasureAttributeMappings = MultiMeasureMapping.AddMember("MultiMeasureAttributeMappings", _MultiMeasureAttributeMappings)
-
-	_MultiMeasureMappings_member = _MultiMeasureMappings.AddMember("member", MultiMeasureMapping)
-
-	NetworkConfiguration_awsvpcConfiguration = NetworkConfiguration.AddMember("awsvpcConfiguration", AwsVpcConfiguration)
-
-	NotFoundException_message = NotFoundException.AddMember("message", _ErrorMessage)
-
-	_PathParameterList_member = _PathParameterList.AddMember("member", _PathParameter)
-
-	Pipe_Name = Pipe.AddMember("Name", _PipeName)
-
-	Pipe_Arn = Pipe.AddMember("Arn", _PipeArn)
-
-	Pipe_DesiredState = Pipe.AddMember("DesiredState", _RequestedPipeState)
-
-	Pipe_CurrentState = Pipe.AddMember("CurrentState", _PipeState)
-
-	Pipe_StateReason = Pipe.AddMember("StateReason", _PipeStateReason)
-
-	Pipe_CreationTime = Pipe.AddMember("CreationTime", _Timestamp)
-
-	Pipe_LastModifiedTime = Pipe.AddMember("LastModifiedTime", _Timestamp)
-
-	Pipe_Source = Pipe.AddMember("Source", _ArnOrUrl)
-
-	Pipe_Target = Pipe.AddMember("Target", _Arn)
-
-	Pipe_Enrichment = Pipe.AddMember("Enrichment", _OptionalArn)
-
-	_QueryStringParametersMap_key = _QueryStringParametersMap.AddMember("key", _QueryStringKey)
-
-	_QueryStringParametersMap_value = _QueryStringParametersMap.AddMember("value", _QueryStringValue)
-
-	PipeEnrichmentHttpParameters_PathParameterValues = PipeEnrichmentHttpParameters.AddMember("PathParameterValues", _PathParameterList)
-
-	PipeEnrichmentHttpParameters_HeaderParameters = PipeEnrichmentHttpParameters.AddMember("HeaderParameters", _HeaderParametersMap)
-
-	PipeEnrichmentHttpParameters_QueryStringParameters = PipeEnrichmentHttpParameters.AddMember("QueryStringParameters", _QueryStringParametersMap)
-
-	PipeEnrichmentParameters_InputTemplate = PipeEnrichmentParameters.AddMember("InputTemplate", _InputTemplate)
-
-	PipeEnrichmentParameters_HttpParameters = PipeEnrichmentParameters.AddMember("HttpParameters", PipeEnrichmentHttpParameters)
-
-	_PipeList_member = _PipeList.AddMember("member", Pipe)
-
-	S3LogDestination_BucketName = S3LogDestination.AddMember("BucketName", _String)
-
-	S3LogDestination_Prefix = S3LogDestination.AddMember("Prefix", _String)
-
-	S3LogDestination_BucketOwner = S3LogDestination.AddMember("BucketOwner", _String)
-
-	S3LogDestination_OutputFormat = S3LogDestination.AddMember("OutputFormat", _S3OutputFormat)
-
-	PipeLogConfiguration_S3LogDestination = PipeLogConfiguration.AddMember("S3LogDestination", S3LogDestination)
-
-	PipeLogConfiguration_FirehoseLogDestination = PipeLogConfiguration.AddMember("FirehoseLogDestination", FirehoseLogDestination)
-
-	PipeLogConfiguration_CloudwatchLogsLogDestination = PipeLogConfiguration.AddMember("CloudwatchLogsLogDestination", CloudwatchLogsLogDestination)
-
-	PipeLogConfiguration_Level = PipeLogConfiguration.AddMember("Level", _LogLevel)
-
-	PipeLogConfiguration_IncludeExecutionData = PipeLogConfiguration.AddMember("IncludeExecutionData", _IncludeExecutionData)
-
-	S3LogDestinationParameters_BucketName = S3LogDestinationParameters.AddMember("BucketName", _String)
-
-	S3LogDestinationParameters_BucketOwner = S3LogDestinationParameters.AddMember("BucketOwner", _String)
-
-	S3LogDestinationParameters_OutputFormat = S3LogDestinationParameters.AddMember("OutputFormat", _S3OutputFormat)
-
-	S3LogDestinationParameters_Prefix = S3LogDestinationParameters.AddMember("Prefix", _String)
-
-	PipeLogConfigurationParameters_S3LogDestination = PipeLogConfigurationParameters.AddMember("S3LogDestination", S3LogDestinationParameters)
-
-	PipeLogConfigurationParameters_FirehoseLogDestination = PipeLogConfigurationParameters.AddMember("FirehoseLogDestination", FirehoseLogDestinationParameters)
-
-	PipeLogConfigurationParameters_CloudwatchLogsLogDestination = PipeLogConfigurationParameters.AddMember("CloudwatchLogsLogDestination", CloudwatchLogsLogDestinationParameters)
-
-	PipeLogConfigurationParameters_Level = PipeLogConfigurationParameters.AddMember("Level", _LogLevel)
-
-	PipeLogConfigurationParameters_IncludeExecutionData = PipeLogConfigurationParameters.AddMember("IncludeExecutionData", _IncludeExecutionData)
-
-	PipeSourceActiveMQBrokerParameters_Credentials = PipeSourceActiveMQBrokerParameters.AddMember("Credentials", MQBrokerAccessCredentials)
-
-	PipeSourceActiveMQBrokerParameters_QueueName = PipeSourceActiveMQBrokerParameters.AddMember("QueueName", _MQBrokerQueueName)
-
-	PipeSourceActiveMQBrokerParameters_BatchSize = PipeSourceActiveMQBrokerParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds = PipeSourceActiveMQBrokerParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceDynamoDBStreamParameters_BatchSize = PipeSourceDynamoDBStreamParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceDynamoDBStreamParameters_DeadLetterConfig = PipeSourceDynamoDBStreamParameters.AddMember("DeadLetterConfig", DeadLetterConfig)
-
-	PipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure = PipeSourceDynamoDBStreamParameters.AddMember("OnPartialBatchItemFailure", _OnPartialBatchItemFailureStreams)
-
-	PipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds = PipeSourceDynamoDBStreamParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds = PipeSourceDynamoDBStreamParameters.AddMember("MaximumRecordAgeInSeconds", _MaximumRecordAgeInSeconds)
-
-	PipeSourceDynamoDBStreamParameters_MaximumRetryAttempts = PipeSourceDynamoDBStreamParameters.AddMember("MaximumRetryAttempts", _MaximumRetryAttemptsESM)
-
-	PipeSourceDynamoDBStreamParameters_ParallelizationFactor = PipeSourceDynamoDBStreamParameters.AddMember("ParallelizationFactor", _LimitMax10)
-
-	PipeSourceDynamoDBStreamParameters_StartingPosition = PipeSourceDynamoDBStreamParameters.AddMember("StartingPosition", _DynamoDBStreamStartPosition)
-
-	PipeSourceKinesisStreamParameters_BatchSize = PipeSourceKinesisStreamParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceKinesisStreamParameters_DeadLetterConfig = PipeSourceKinesisStreamParameters.AddMember("DeadLetterConfig", DeadLetterConfig)
-
-	PipeSourceKinesisStreamParameters_OnPartialBatchItemFailure = PipeSourceKinesisStreamParameters.AddMember("OnPartialBatchItemFailure", _OnPartialBatchItemFailureStreams)
-
-	PipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds = PipeSourceKinesisStreamParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds = PipeSourceKinesisStreamParameters.AddMember("MaximumRecordAgeInSeconds", _MaximumRecordAgeInSeconds)
-
-	PipeSourceKinesisStreamParameters_MaximumRetryAttempts = PipeSourceKinesisStreamParameters.AddMember("MaximumRetryAttempts", _MaximumRetryAttemptsESM)
-
-	PipeSourceKinesisStreamParameters_ParallelizationFactor = PipeSourceKinesisStreamParameters.AddMember("ParallelizationFactor", _LimitMax10)
-
-	PipeSourceKinesisStreamParameters_StartingPosition = PipeSourceKinesisStreamParameters.AddMember("StartingPosition", _KinesisStreamStartPosition)
-
-	PipeSourceKinesisStreamParameters_StartingPositionTimestamp = PipeSourceKinesisStreamParameters.AddMember("StartingPositionTimestamp", _Timestamp)
-
-	PipeSourceManagedStreamingKafkaParameters_TopicName = PipeSourceManagedStreamingKafkaParameters.AddMember("TopicName", _KafkaTopicName)
-
-	PipeSourceManagedStreamingKafkaParameters_StartingPosition = PipeSourceManagedStreamingKafkaParameters.AddMember("StartingPosition", _MSKStartPosition)
-
-	PipeSourceManagedStreamingKafkaParameters_BatchSize = PipeSourceManagedStreamingKafkaParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds = PipeSourceManagedStreamingKafkaParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceManagedStreamingKafkaParameters_ConsumerGroupID = PipeSourceManagedStreamingKafkaParameters.AddMember("ConsumerGroupID", _URI)
-
-	PipeSourceManagedStreamingKafkaParameters_Credentials = PipeSourceManagedStreamingKafkaParameters.AddMember("Credentials", MSKAccessCredentials)
-
-	PipeSourceSqsQueueParameters_BatchSize = PipeSourceSqsQueueParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds = PipeSourceSqsQueueParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceRabbitMQBrokerParameters_Credentials = PipeSourceRabbitMQBrokerParameters.AddMember("Credentials", MQBrokerAccessCredentials)
-
-	PipeSourceRabbitMQBrokerParameters_QueueName = PipeSourceRabbitMQBrokerParameters.AddMember("QueueName", _MQBrokerQueueName)
-
-	PipeSourceRabbitMQBrokerParameters_VirtualHost = PipeSourceRabbitMQBrokerParameters.AddMember("VirtualHost", _URI)
-
-	PipeSourceRabbitMQBrokerParameters_BatchSize = PipeSourceRabbitMQBrokerParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds = PipeSourceRabbitMQBrokerParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	SelfManagedKafkaAccessConfigurationCredentials_BasicAuth = SelfManagedKafkaAccessConfigurationCredentials.AddMember("BasicAuth", _SecretManagerArn)
-
-	SelfManagedKafkaAccessConfigurationCredentials_SaslScram512Auth = SelfManagedKafkaAccessConfigurationCredentials.AddMember("SaslScram512Auth", _SecretManagerArn)
-
-	SelfManagedKafkaAccessConfigurationCredentials_SaslScram256Auth = SelfManagedKafkaAccessConfigurationCredentials.AddMember("SaslScram256Auth", _SecretManagerArn)
-
-	SelfManagedKafkaAccessConfigurationCredentials_ClientCertificateTlsAuth = SelfManagedKafkaAccessConfigurationCredentials.AddMember("ClientCertificateTlsAuth", _SecretManagerArn)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	SelfManagedKafkaAccessConfigurationVpc_Subnets = SelfManagedKafkaAccessConfigurationVpc.AddMember("Subnets", _SubnetIds)
-
-	SelfManagedKafkaAccessConfigurationVpc_SecurityGroup = SelfManagedKafkaAccessConfigurationVpc.AddMember("SecurityGroup", _SecurityGroupIds)
-
-	PipeSourceSelfManagedKafkaParameters_TopicName = PipeSourceSelfManagedKafkaParameters.AddMember("TopicName", _KafkaTopicName)
-
-	PipeSourceSelfManagedKafkaParameters_StartingPosition = PipeSourceSelfManagedKafkaParameters.AddMember("StartingPosition", _SelfManagedKafkaStartPosition)
-
-	PipeSourceSelfManagedKafkaParameters_AdditionalBootstrapServers = PipeSourceSelfManagedKafkaParameters.AddMember("AdditionalBootstrapServers", _KafkaBootstrapServers)
-
-	PipeSourceSelfManagedKafkaParameters_BatchSize = PipeSourceSelfManagedKafkaParameters.AddMember("BatchSize", _LimitMax10000)
-
-	PipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds = PipeSourceSelfManagedKafkaParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	PipeSourceSelfManagedKafkaParameters_ConsumerGroupID = PipeSourceSelfManagedKafkaParameters.AddMember("ConsumerGroupID", _URI)
-
-	PipeSourceSelfManagedKafkaParameters_Credentials = PipeSourceSelfManagedKafkaParameters.AddMember("Credentials", SelfManagedKafkaAccessConfigurationCredentials)
-
-	PipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate = PipeSourceSelfManagedKafkaParameters.AddMember("ServerRootCaCertificate", _SecretManagerArn)
-
-	PipeSourceSelfManagedKafkaParameters_Vpc = PipeSourceSelfManagedKafkaParameters.AddMember("Vpc", SelfManagedKafkaAccessConfigurationVpc)
-
-	PipeSourceParameters_FilterCriteria = PipeSourceParameters.AddMember("FilterCriteria", FilterCriteria)
-
-	PipeSourceParameters_KinesisStreamParameters = PipeSourceParameters.AddMember("KinesisStreamParameters", PipeSourceKinesisStreamParameters)
-
-	PipeSourceParameters_DynamoDBStreamParameters = PipeSourceParameters.AddMember("DynamoDBStreamParameters", PipeSourceDynamoDBStreamParameters)
-
-	PipeSourceParameters_SqsQueueParameters = PipeSourceParameters.AddMember("SqsQueueParameters", PipeSourceSqsQueueParameters)
-
-	PipeSourceParameters_ActiveMQBrokerParameters = PipeSourceParameters.AddMember("ActiveMQBrokerParameters", PipeSourceActiveMQBrokerParameters)
-
-	PipeSourceParameters_RabbitMQBrokerParameters = PipeSourceParameters.AddMember("RabbitMQBrokerParameters", PipeSourceRabbitMQBrokerParameters)
-
-	PipeSourceParameters_ManagedStreamingKafkaParameters = PipeSourceParameters.AddMember("ManagedStreamingKafkaParameters", PipeSourceManagedStreamingKafkaParameters)
-
-	PipeSourceParameters_SelfManagedKafkaParameters = PipeSourceParameters.AddMember("SelfManagedKafkaParameters", PipeSourceSelfManagedKafkaParameters)
-
-	PipeTargetBatchJobParameters_JobDefinition = PipeTargetBatchJobParameters.AddMember("JobDefinition", smithyprelude.String)
-
-	PipeTargetBatchJobParameters_JobName = PipeTargetBatchJobParameters.AddMember("JobName", smithyprelude.String)
-
-	PipeTargetBatchJobParameters_ArrayProperties = PipeTargetBatchJobParameters.AddMember("ArrayProperties", BatchArrayProperties)
-
-	PipeTargetBatchJobParameters_RetryStrategy = PipeTargetBatchJobParameters.AddMember("RetryStrategy", BatchRetryStrategy)
-
-	PipeTargetBatchJobParameters_ContainerOverrides = PipeTargetBatchJobParameters.AddMember("ContainerOverrides", BatchContainerOverrides)
-
-	PipeTargetBatchJobParameters_DependsOn = PipeTargetBatchJobParameters.AddMember("DependsOn", _BatchDependsOn)
-
-	PipeTargetBatchJobParameters_Parameters = PipeTargetBatchJobParameters.AddMember("Parameters", _BatchParametersMap)
-
-	PipeTargetCloudWatchLogsParameters_LogStreamName = PipeTargetCloudWatchLogsParameters.AddMember("LogStreamName", _LogStreamName)
-
-	PipeTargetCloudWatchLogsParameters_Timestamp = PipeTargetCloudWatchLogsParameters.AddMember("Timestamp", _JsonPath)
-
-	PlacementConstraint_type = PlacementConstraint.AddMember("type", _PlacementConstraintType)
-
-	PlacementConstraint_expression = PlacementConstraint.AddMember("expression", _PlacementConstraintExpression)
-
-	_PlacementConstraints_member = _PlacementConstraints.AddMember("member", PlacementConstraint)
-
-	PlacementStrategy_type = PlacementStrategy.AddMember("type", _PlacementStrategyType)
-
-	PlacementStrategy_field = PlacementStrategy.AddMember("field", _PlacementStrategyField)
-
-	_PlacementStrategies_member = _PlacementStrategies.AddMember("member", PlacementStrategy)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	PipeTargetEcsTaskParameters_TaskDefinitionArn = PipeTargetEcsTaskParameters.AddMember("TaskDefinitionArn", _ArnOrJsonPath)
-
-	PipeTargetEcsTaskParameters_TaskCount = PipeTargetEcsTaskParameters.AddMember("TaskCount", _LimitMin1)
-
-	PipeTargetEcsTaskParameters_LaunchType = PipeTargetEcsTaskParameters.AddMember("LaunchType", _LaunchType)
-
-	PipeTargetEcsTaskParameters_NetworkConfiguration = PipeTargetEcsTaskParameters.AddMember("NetworkConfiguration", NetworkConfiguration)
-
-	PipeTargetEcsTaskParameters_PlatformVersion = PipeTargetEcsTaskParameters.AddMember("PlatformVersion", _String)
-
-	PipeTargetEcsTaskParameters_Group = PipeTargetEcsTaskParameters.AddMember("Group", _String)
-
-	PipeTargetEcsTaskParameters_CapacityProviderStrategy = PipeTargetEcsTaskParameters.AddMember("CapacityProviderStrategy", _CapacityProviderStrategy)
-
-	PipeTargetEcsTaskParameters_EnableECSManagedTags = PipeTargetEcsTaskParameters.AddMember("EnableECSManagedTags", _Boolean)
-
-	PipeTargetEcsTaskParameters_EnableExecuteCommand = PipeTargetEcsTaskParameters.AddMember("EnableExecuteCommand", _Boolean)
-
-	PipeTargetEcsTaskParameters_PlacementConstraints = PipeTargetEcsTaskParameters.AddMember("PlacementConstraints", _PlacementConstraints)
-
-	PipeTargetEcsTaskParameters_PlacementStrategy = PipeTargetEcsTaskParameters.AddMember("PlacementStrategy", _PlacementStrategies)
-
-	PipeTargetEcsTaskParameters_PropagateTags = PipeTargetEcsTaskParameters.AddMember("PropagateTags", _PropagateTags)
-
-	PipeTargetEcsTaskParameters_ReferenceId = PipeTargetEcsTaskParameters.AddMember("ReferenceId", _ReferenceId)
-
-	PipeTargetEcsTaskParameters_Overrides = PipeTargetEcsTaskParameters.AddMember("Overrides", EcsTaskOverride)
-
-	PipeTargetEcsTaskParameters_Tags = PipeTargetEcsTaskParameters.AddMember("Tags", _TagList)
-
-	PipeTargetEventBridgeEventBusParameters_EndpointId = PipeTargetEventBridgeEventBusParameters.AddMember("EndpointId", _EventBridgeEndpointId)
-
-	PipeTargetEventBridgeEventBusParameters_DetailType = PipeTargetEventBridgeEventBusParameters.AddMember("DetailType", _EventBridgeDetailType)
-
-	PipeTargetEventBridgeEventBusParameters_Source = PipeTargetEventBridgeEventBusParameters.AddMember("Source", _EventBridgeEventSource)
-
-	PipeTargetEventBridgeEventBusParameters_Resources = PipeTargetEventBridgeEventBusParameters.AddMember("Resources", _EventBridgeEventResourceList)
-
-	PipeTargetEventBridgeEventBusParameters_Time = PipeTargetEventBridgeEventBusParameters.AddMember("Time", _JsonPath)
-
-	PipeTargetHttpParameters_PathParameterValues = PipeTargetHttpParameters.AddMember("PathParameterValues", _PathParameterList)
-
-	PipeTargetHttpParameters_HeaderParameters = PipeTargetHttpParameters.AddMember("HeaderParameters", _HeaderParametersMap)
-
-	PipeTargetHttpParameters_QueryStringParameters = PipeTargetHttpParameters.AddMember("QueryStringParameters", _QueryStringParametersMap)
-
-	PipeTargetKinesisStreamParameters_PartitionKey = PipeTargetKinesisStreamParameters.AddMember("PartitionKey", _KinesisPartitionKey)
-
-	PipeTargetLambdaFunctionParameters_InvocationType = PipeTargetLambdaFunctionParameters.AddMember("InvocationType", _PipeTargetInvocationType)
-
-	PipeTargetStateMachineParameters_InvocationType = PipeTargetStateMachineParameters.AddMember("InvocationType", _PipeTargetInvocationType)
-
-	PipeTargetSqsQueueParameters_MessageGroupId = PipeTargetSqsQueueParameters.AddMember("MessageGroupId", _MessageGroupId)
-
-	PipeTargetSqsQueueParameters_MessageDeduplicationId = PipeTargetSqsQueueParameters.AddMember("MessageDeduplicationId", _MessageDeduplicationId)
-
-	_Sqls_member = _Sqls.AddMember("member", _Sql)
-
-	PipeTargetRedshiftDataParameters_SecretManagerArn = PipeTargetRedshiftDataParameters.AddMember("SecretManagerArn", _SecretManagerArnOrJsonPath)
-
-	PipeTargetRedshiftDataParameters_Database = PipeTargetRedshiftDataParameters.AddMember("Database", _Database)
-
-	PipeTargetRedshiftDataParameters_DbUser = PipeTargetRedshiftDataParameters.AddMember("DbUser", _DbUser)
-
-	PipeTargetRedshiftDataParameters_StatementName = PipeTargetRedshiftDataParameters.AddMember("StatementName", _StatementName)
-
-	PipeTargetRedshiftDataParameters_WithEvent = PipeTargetRedshiftDataParameters.AddMember("WithEvent", _Boolean)
-
-	PipeTargetRedshiftDataParameters_Sqls = PipeTargetRedshiftDataParameters.AddMember("Sqls", _Sqls)
-
-	SageMakerPipelineParameter_Name = SageMakerPipelineParameter.AddMember("Name", _SageMakerPipelineParameterName)
-
-	SageMakerPipelineParameter_Value = SageMakerPipelineParameter.AddMember("Value", _SageMakerPipelineParameterValue)
-
-	_SageMakerPipelineParameterList_member = _SageMakerPipelineParameterList.AddMember("member", SageMakerPipelineParameter)
-
-	PipeTargetSageMakerPipelineParameters_PipelineParameterList = PipeTargetSageMakerPipelineParameters.AddMember("PipelineParameterList", _SageMakerPipelineParameterList)
-
-	SingleMeasureMapping_MeasureValue = SingleMeasureMapping.AddMember("MeasureValue", _MeasureValue)
-
-	SingleMeasureMapping_MeasureValueType = SingleMeasureMapping.AddMember("MeasureValueType", _MeasureValueType)
-
-	SingleMeasureMapping_MeasureName = SingleMeasureMapping.AddMember("MeasureName", _MeasureName)
-
-	_SingleMeasureMappings_member = _SingleMeasureMappings.AddMember("member", SingleMeasureMapping)
-
-	PipeTargetTimestreamParameters_TimeValue = PipeTargetTimestreamParameters.AddMember("TimeValue", _TimeValue)
-
-	PipeTargetTimestreamParameters_EpochTimeUnit = PipeTargetTimestreamParameters.AddMember("EpochTimeUnit", _EpochTimeUnit)
-
-	PipeTargetTimestreamParameters_TimeFieldType = PipeTargetTimestreamParameters.AddMember("TimeFieldType", _TimeFieldType)
-
-	PipeTargetTimestreamParameters_TimestampFormat = PipeTargetTimestreamParameters.AddMember("TimestampFormat", _TimestampFormat)
-
-	PipeTargetTimestreamParameters_VersionValue = PipeTargetTimestreamParameters.AddMember("VersionValue", _VersionValue)
-
-	PipeTargetTimestreamParameters_DimensionMappings = PipeTargetTimestreamParameters.AddMember("DimensionMappings", _DimensionMappings)
-
-	PipeTargetTimestreamParameters_SingleMeasureMappings = PipeTargetTimestreamParameters.AddMember("SingleMeasureMappings", _SingleMeasureMappings)
-
-	PipeTargetTimestreamParameters_MultiMeasureMappings = PipeTargetTimestreamParameters.AddMember("MultiMeasureMappings", _MultiMeasureMappings)
-
-	PipeTargetParameters_InputTemplate = PipeTargetParameters.AddMember("InputTemplate", _InputTemplate)
-
-	PipeTargetParameters_LambdaFunctionParameters = PipeTargetParameters.AddMember("LambdaFunctionParameters", PipeTargetLambdaFunctionParameters)
-
-	PipeTargetParameters_StepFunctionStateMachineParameters = PipeTargetParameters.AddMember("StepFunctionStateMachineParameters", PipeTargetStateMachineParameters)
-
-	PipeTargetParameters_KinesisStreamParameters = PipeTargetParameters.AddMember("KinesisStreamParameters", PipeTargetKinesisStreamParameters)
-
-	PipeTargetParameters_EcsTaskParameters = PipeTargetParameters.AddMember("EcsTaskParameters", PipeTargetEcsTaskParameters)
-
-	PipeTargetParameters_BatchJobParameters = PipeTargetParameters.AddMember("BatchJobParameters", PipeTargetBatchJobParameters)
-
-	PipeTargetParameters_SqsQueueParameters = PipeTargetParameters.AddMember("SqsQueueParameters", PipeTargetSqsQueueParameters)
-
-	PipeTargetParameters_HttpParameters = PipeTargetParameters.AddMember("HttpParameters", PipeTargetHttpParameters)
-
-	PipeTargetParameters_RedshiftDataParameters = PipeTargetParameters.AddMember("RedshiftDataParameters", PipeTargetRedshiftDataParameters)
-
-	PipeTargetParameters_SageMakerPipelineParameters = PipeTargetParameters.AddMember("SageMakerPipelineParameters", PipeTargetSageMakerPipelineParameters)
-
-	PipeTargetParameters_EventBridgeEventBusParameters = PipeTargetParameters.AddMember("EventBridgeEventBusParameters", PipeTargetEventBridgeEventBusParameters)
-
-	PipeTargetParameters_CloudWatchLogsParameters = PipeTargetParameters.AddMember("CloudWatchLogsParameters", PipeTargetCloudWatchLogsParameters)
-
-	PipeTargetParameters_TimestreamParameters = PipeTargetParameters.AddMember("TimestreamParameters", PipeTargetTimestreamParameters)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", smithyprelude.String)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	UpdatePipeSourceActiveMQBrokerParameters_Credentials = UpdatePipeSourceActiveMQBrokerParameters.AddMember("Credentials", MQBrokerAccessCredentials)
-
-	UpdatePipeSourceActiveMQBrokerParameters_BatchSize = UpdatePipeSourceActiveMQBrokerParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceActiveMQBrokerParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceDynamoDBStreamParameters_BatchSize = UpdatePipeSourceDynamoDBStreamParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceDynamoDBStreamParameters_DeadLetterConfig = UpdatePipeSourceDynamoDBStreamParameters.AddMember("DeadLetterConfig", DeadLetterConfig)
-
-	UpdatePipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure = UpdatePipeSourceDynamoDBStreamParameters.AddMember("OnPartialBatchItemFailure", _OnPartialBatchItemFailureStreams)
-
-	UpdatePipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceDynamoDBStreamParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds = UpdatePipeSourceDynamoDBStreamParameters.AddMember("MaximumRecordAgeInSeconds", _MaximumRecordAgeInSeconds)
-
-	UpdatePipeSourceDynamoDBStreamParameters_MaximumRetryAttempts = UpdatePipeSourceDynamoDBStreamParameters.AddMember("MaximumRetryAttempts", _MaximumRetryAttemptsESM)
-
-	UpdatePipeSourceDynamoDBStreamParameters_ParallelizationFactor = UpdatePipeSourceDynamoDBStreamParameters.AddMember("ParallelizationFactor", _LimitMax10)
-
-	UpdatePipeSourceKinesisStreamParameters_BatchSize = UpdatePipeSourceKinesisStreamParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceKinesisStreamParameters_DeadLetterConfig = UpdatePipeSourceKinesisStreamParameters.AddMember("DeadLetterConfig", DeadLetterConfig)
-
-	UpdatePipeSourceKinesisStreamParameters_OnPartialBatchItemFailure = UpdatePipeSourceKinesisStreamParameters.AddMember("OnPartialBatchItemFailure", _OnPartialBatchItemFailureStreams)
-
-	UpdatePipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceKinesisStreamParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds = UpdatePipeSourceKinesisStreamParameters.AddMember("MaximumRecordAgeInSeconds", _MaximumRecordAgeInSeconds)
-
-	UpdatePipeSourceKinesisStreamParameters_MaximumRetryAttempts = UpdatePipeSourceKinesisStreamParameters.AddMember("MaximumRetryAttempts", _MaximumRetryAttemptsESM)
-
-	UpdatePipeSourceKinesisStreamParameters_ParallelizationFactor = UpdatePipeSourceKinesisStreamParameters.AddMember("ParallelizationFactor", _LimitMax10)
-
-	UpdatePipeSourceManagedStreamingKafkaParameters_BatchSize = UpdatePipeSourceManagedStreamingKafkaParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceManagedStreamingKafkaParameters_Credentials = UpdatePipeSourceManagedStreamingKafkaParameters.AddMember("Credentials", MSKAccessCredentials)
-
-	UpdatePipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceManagedStreamingKafkaParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceSqsQueueParameters_BatchSize = UpdatePipeSourceSqsQueueParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceSqsQueueParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceRabbitMQBrokerParameters_Credentials = UpdatePipeSourceRabbitMQBrokerParameters.AddMember("Credentials", MQBrokerAccessCredentials)
-
-	UpdatePipeSourceRabbitMQBrokerParameters_BatchSize = UpdatePipeSourceRabbitMQBrokerParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceRabbitMQBrokerParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceSelfManagedKafkaParameters_BatchSize = UpdatePipeSourceSelfManagedKafkaParameters.AddMember("BatchSize", _LimitMax10000)
-
-	UpdatePipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds = UpdatePipeSourceSelfManagedKafkaParameters.AddMember("MaximumBatchingWindowInSeconds", _MaximumBatchingWindowInSeconds)
-
-	UpdatePipeSourceSelfManagedKafkaParameters_Credentials = UpdatePipeSourceSelfManagedKafkaParameters.AddMember("Credentials", SelfManagedKafkaAccessConfigurationCredentials)
-
-	UpdatePipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate = UpdatePipeSourceSelfManagedKafkaParameters.AddMember("ServerRootCaCertificate", _SecretManagerArn)
-
-	UpdatePipeSourceSelfManagedKafkaParameters_Vpc = UpdatePipeSourceSelfManagedKafkaParameters.AddMember("Vpc", SelfManagedKafkaAccessConfigurationVpc)
-
-	UpdatePipeSourceParameters_FilterCriteria = UpdatePipeSourceParameters.AddMember("FilterCriteria", FilterCriteria)
-
-	UpdatePipeSourceParameters_KinesisStreamParameters = UpdatePipeSourceParameters.AddMember("KinesisStreamParameters", UpdatePipeSourceKinesisStreamParameters)
-
-	UpdatePipeSourceParameters_DynamoDBStreamParameters = UpdatePipeSourceParameters.AddMember("DynamoDBStreamParameters", UpdatePipeSourceDynamoDBStreamParameters)
-
-	UpdatePipeSourceParameters_SqsQueueParameters = UpdatePipeSourceParameters.AddMember("SqsQueueParameters", UpdatePipeSourceSqsQueueParameters)
-
-	UpdatePipeSourceParameters_ActiveMQBrokerParameters = UpdatePipeSourceParameters.AddMember("ActiveMQBrokerParameters", UpdatePipeSourceActiveMQBrokerParameters)
-
-	UpdatePipeSourceParameters_RabbitMQBrokerParameters = UpdatePipeSourceParameters.AddMember("RabbitMQBrokerParameters", UpdatePipeSourceRabbitMQBrokerParameters)
-
-	UpdatePipeSourceParameters_ManagedStreamingKafkaParameters = UpdatePipeSourceParameters.AddMember("ManagedStreamingKafkaParameters", UpdatePipeSourceManagedStreamingKafkaParameters)
-
-	UpdatePipeSourceParameters_SelfManagedKafkaParameters = UpdatePipeSourceParameters.AddMember("SelfManagedKafkaParameters", UpdatePipeSourceSelfManagedKafkaParameters)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", _ErrorMessage)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	CreatePipeRequest_Name = CreatePipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	CreatePipeRequest_Description = CreatePipeRequest.AddMember("Description", _PipeDescription)
-
-	CreatePipeRequest_DesiredState = CreatePipeRequest.AddMember("DesiredState", _RequestedPipeState)
-
-	CreatePipeRequest_Source = CreatePipeRequest.AddMember("Source", _ArnOrUrl)
-
-	CreatePipeRequest_SourceParameters = CreatePipeRequest.AddMember("SourceParameters", PipeSourceParameters)
-
-	CreatePipeRequest_Enrichment = CreatePipeRequest.AddMember("Enrichment", _OptionalArn)
-
-	CreatePipeRequest_EnrichmentParameters = CreatePipeRequest.AddMember("EnrichmentParameters", PipeEnrichmentParameters)
-
-	CreatePipeRequest_Target = CreatePipeRequest.AddMember("Target", _Arn)
-
-	CreatePipeRequest_TargetParameters = CreatePipeRequest.AddMember("TargetParameters", PipeTargetParameters)
-
-	CreatePipeRequest_RoleArn = CreatePipeRequest.AddMember("RoleArn", _RoleArn)
-
-	CreatePipeRequest_Tags = CreatePipeRequest.AddMember("Tags", _TagMap)
-
-	CreatePipeRequest_LogConfiguration = CreatePipeRequest.AddMember("LogConfiguration", PipeLogConfigurationParameters)
-
-	CreatePipeRequest_KmsKeyIdentifier = CreatePipeRequest.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	CreatePipeResponse_Arn = CreatePipeResponse.AddMember("Arn", _PipeArn)
-
-	CreatePipeResponse_Name = CreatePipeResponse.AddMember("Name", _PipeName)
-
-	CreatePipeResponse_DesiredState = CreatePipeResponse.AddMember("DesiredState", _RequestedPipeState)
-
-	CreatePipeResponse_CurrentState = CreatePipeResponse.AddMember("CurrentState", _PipeState)
-
-	CreatePipeResponse_CreationTime = CreatePipeResponse.AddMember("CreationTime", _Timestamp)
-
-	CreatePipeResponse_LastModifiedTime = CreatePipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DeletePipeRequest_Name = DeletePipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	DeletePipeResponse_Arn = DeletePipeResponse.AddMember("Arn", _PipeArn)
-
-	DeletePipeResponse_Name = DeletePipeResponse.AddMember("Name", _PipeName)
-
-	DeletePipeResponse_DesiredState = DeletePipeResponse.AddMember("DesiredState", _RequestedPipeStateDescribeResponse)
-
-	DeletePipeResponse_CurrentState = DeletePipeResponse.AddMember("CurrentState", _PipeState)
-
-	DeletePipeResponse_CreationTime = DeletePipeResponse.AddMember("CreationTime", _Timestamp)
-
-	DeletePipeResponse_LastModifiedTime = DeletePipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DescribePipeRequest_Name = DescribePipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	DescribePipeResponse_Arn = DescribePipeResponse.AddMember("Arn", _PipeArn)
-
-	DescribePipeResponse_Name = DescribePipeResponse.AddMember("Name", _PipeName)
-
-	DescribePipeResponse_Description = DescribePipeResponse.AddMember("Description", _PipeDescription)
-
-	DescribePipeResponse_DesiredState = DescribePipeResponse.AddMember("DesiredState", _RequestedPipeStateDescribeResponse)
-
-	DescribePipeResponse_CurrentState = DescribePipeResponse.AddMember("CurrentState", _PipeState)
-
-	DescribePipeResponse_StateReason = DescribePipeResponse.AddMember("StateReason", _PipeStateReason)
-
-	DescribePipeResponse_Source = DescribePipeResponse.AddMember("Source", _ArnOrUrl)
-
-	DescribePipeResponse_SourceParameters = DescribePipeResponse.AddMember("SourceParameters", PipeSourceParameters)
-
-	DescribePipeResponse_Enrichment = DescribePipeResponse.AddMember("Enrichment", _OptionalArn)
-
-	DescribePipeResponse_EnrichmentParameters = DescribePipeResponse.AddMember("EnrichmentParameters", PipeEnrichmentParameters)
-
-	DescribePipeResponse_Target = DescribePipeResponse.AddMember("Target", _Arn)
-
-	DescribePipeResponse_TargetParameters = DescribePipeResponse.AddMember("TargetParameters", PipeTargetParameters)
-
-	DescribePipeResponse_RoleArn = DescribePipeResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribePipeResponse_Tags = DescribePipeResponse.AddMember("Tags", _TagMap)
-
-	DescribePipeResponse_CreationTime = DescribePipeResponse.AddMember("CreationTime", _Timestamp)
-
-	DescribePipeResponse_LastModifiedTime = DescribePipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DescribePipeResponse_LogConfiguration = DescribePipeResponse.AddMember("LogConfiguration", PipeLogConfiguration)
-
-	DescribePipeResponse_KmsKeyIdentifier = DescribePipeResponse.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	ListPipesRequest_NamePrefix = ListPipesRequest.AddMember("NamePrefix", _PipeName, &smithytraits.HTTPQuery{Name: "NamePrefix"})
-
-	ListPipesRequest_DesiredState = ListPipesRequest.AddMember("DesiredState", _RequestedPipeState, &smithytraits.HTTPQuery{Name: "DesiredState"})
-
-	ListPipesRequest_CurrentState = ListPipesRequest.AddMember("CurrentState", _PipeState, &smithytraits.HTTPQuery{Name: "CurrentState"})
-
-	ListPipesRequest_SourcePrefix = ListPipesRequest.AddMember("SourcePrefix", _ResourceArn, &smithytraits.HTTPQuery{Name: "SourcePrefix"})
-
-	ListPipesRequest_TargetPrefix = ListPipesRequest.AddMember("TargetPrefix", _ResourceArn, &smithytraits.HTTPQuery{Name: "TargetPrefix"})
-
-	ListPipesRequest_NextToken = ListPipesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListPipesRequest_Limit = ListPipesRequest.AddMember("Limit", _LimitMax100, &smithytraits.HTTPQuery{Name: "Limit"})
-
-	ListPipesResponse_Pipes = ListPipesResponse.AddMember("Pipes", _PipeList)
-
-	ListPipesResponse_NextToken = ListPipesResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _PipeArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	StartPipeRequest_Name = StartPipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	StartPipeResponse_Arn = StartPipeResponse.AddMember("Arn", _PipeArn)
-
-	StartPipeResponse_Name = StartPipeResponse.AddMember("Name", _PipeName)
-
-	StartPipeResponse_DesiredState = StartPipeResponse.AddMember("DesiredState", _RequestedPipeState)
-
-	StartPipeResponse_CurrentState = StartPipeResponse.AddMember("CurrentState", _PipeState)
-
-	StartPipeResponse_CreationTime = StartPipeResponse.AddMember("CreationTime", _Timestamp)
-
-	StartPipeResponse_LastModifiedTime = StartPipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	StopPipeRequest_Name = StopPipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	StopPipeResponse_Arn = StopPipeResponse.AddMember("Arn", _PipeArn)
-
-	StopPipeResponse_Name = StopPipeResponse.AddMember("Name", _PipeName)
-
-	StopPipeResponse_DesiredState = StopPipeResponse.AddMember("DesiredState", _RequestedPipeState)
-
-	StopPipeResponse_CurrentState = StopPipeResponse.AddMember("CurrentState", _PipeState)
-
-	StopPipeResponse_CreationTime = StopPipeResponse.AddMember("CreationTime", _Timestamp)
-
-	StopPipeResponse_LastModifiedTime = StopPipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _PipeArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _PipeArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdatePipeRequest_Name = UpdatePipeRequest.AddMember("Name", _PipeName, &smithytraits.HTTPLabel{})
-
-	UpdatePipeRequest_Description = UpdatePipeRequest.AddMember("Description", _PipeDescription)
-
-	UpdatePipeRequest_DesiredState = UpdatePipeRequest.AddMember("DesiredState", _RequestedPipeState)
-
-	UpdatePipeRequest_SourceParameters = UpdatePipeRequest.AddMember("SourceParameters", UpdatePipeSourceParameters)
-
-	UpdatePipeRequest_Enrichment = UpdatePipeRequest.AddMember("Enrichment", _OptionalArn)
-
-	UpdatePipeRequest_EnrichmentParameters = UpdatePipeRequest.AddMember("EnrichmentParameters", PipeEnrichmentParameters)
-
-	UpdatePipeRequest_Target = UpdatePipeRequest.AddMember("Target", _Arn)
-
-	UpdatePipeRequest_TargetParameters = UpdatePipeRequest.AddMember("TargetParameters", PipeTargetParameters)
-
-	UpdatePipeRequest_RoleArn = UpdatePipeRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdatePipeRequest_LogConfiguration = UpdatePipeRequest.AddMember("LogConfiguration", PipeLogConfigurationParameters)
-
-	UpdatePipeRequest_KmsKeyIdentifier = UpdatePipeRequest.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	UpdatePipeResponse_Arn = UpdatePipeResponse.AddMember("Arn", _PipeArn)
-
-	UpdatePipeResponse_Name = UpdatePipeResponse.AddMember("Name", _PipeName)
-
-	UpdatePipeResponse_DesiredState = UpdatePipeResponse.AddMember("DesiredState", _RequestedPipeState)
-
-	UpdatePipeResponse_CurrentState = UpdatePipeResponse.AddMember("CurrentState", _PipeState)
-
-	UpdatePipeResponse_CreationTime = UpdatePipeResponse.AddMember("CreationTime", _Timestamp)
-
-	UpdatePipeResponse_LastModifiedTime = UpdatePipeResponse.AddMember("LastModifiedTime", _Timestamp)
-
+const ns = "com.amazonaws.pipes"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3yBe,
+	eOQ5U,
+	ekq9s,
+	eR78u,
+	eM9Sf,
+	efalD,
+	eFzTP,
+	eTF9d,
+	edZFM,
+	e39f6,
+	enTEP,
+	ec9eP,
+	eOlch,
+	eLjUw,
+	eeaF5,
+	eBzuM, eU6p3, eYi19, errxV,
+	ej54D, eexrA,
+	eIkON,
+	eEeOH, efWHM, emYWG, eofj8, eMxME,
+	ee0eY, eh4SI,
+	eX5xb, eSEAd, ez0g8,
+	ePXYz, e5anC,
+	ew0Ak, e2Tkm, eazdm,
+	e1KIi,
+	eCUF1, e9Dpt, emVWs,
+	ewmxd, eNgB6, eCNkD,
+	ezVyR, evOhZ,
+	erb33,
+	eQXNx,
+	eyrKk, eCZaW,
+	eQ92R,
+	e1UtH,
+	elY7e, eD17U,
+	e6CnT, euNuc, eFTwF, eoTvd,
+	et4kq,
+	ecESZ,
+	eUbma,
+	erDF9, e9HDO,
+	ewV2p, e45zt,
+	erXRE, eXdI4, euFRI, erLQn,
+	eJV0t,
+	eFgtd,
+	eBNvO, eTZgt,
+	eas4p, ewHGA, evw63, eOWUl,
+	eViKZ, eUPPR,
+	ey29z,
+	eFPtP,
+	eM9jn,
+	evnwA,
+	eFYXM, egKSc, ezfFy, eBbFE, e8A0c, eQq2q, et4Yv, eBuRg, eUGEY,
+	e55OB, e0MLc,
+	eZVDy, e2Fpa, erb44,
+	eFUvY, edahC,
+	eJ91b,
+	eFs3W, ehxUB, eqfVc,
+	etXQC, eMeuF,
+	e7A9S, eQp3c,
+	efATV, eEJW8, ee5o8,
+	eGbMo, eQuvD,
+	e4tki, ei34v, ehtkO,
+	etVEZ, ewXLK,
+	edvyL,
+	eaZEc, egqeh, eCapK, eTCQH, eVkLr, efZ0j, ePJ18, eMq0L,
+	ecBDs,
+	e7gC6,
+	eeWi8,
+	euPT3,
+	eNlNL,
+	eIpIK,
+	eVUIG, e9m53,
+	e4rjy,
+	elLa6,
+	eq2Rq, eIXdy,
+	eAieC, ehs9b,
+	eWXeG, eYLE4,
+	eYFjy,
+	eXYNI, et3Js,
+	ezhcT, eQJ1i,
+	ektW4,
+	eovMs, eZGjX, ehL2p,
+	ekY0n,
+	eTuMJ, ewvwe,
+	eoB0g,
+	eRKCk,
+	eWH49, elXjA, e7FR3,
+	ehU8T,
+	eEckm, eAXkU,
+	ej9Xs,
+	eEqO9,
+	embCS,
+	eBctP,
+	e0JhT,
+	eQIJ2,
+	eZVuM,
+	eGuqv,
+	eEl8m,
+	ePhyh,
+	esFAF,
+	eqv91,
+	eInDv,
+	ekwmA,
+	eph9D,
+	eGJO0,
+	eqRXh,
+	eHQOe,
+	eVbfo,
+	eQysT, ehK68,
+	eyuKv,
+	eBhEt, e6GZW, ezkoA,
+	e0t9T,
+	eajl4, eLoHY, eLXNB, emrqe,
+	e42JZ, eYMjp,
+	ezodX,
+	elSO9, eOGvb, eOHcC,
+	eFFPL, etDXH,
+	emfI4,
+	eEyg1, exVqs,
+	eEW8R,
+	eoXX2, eQXVR,
+	eMbZ6,
+	enf7r,
+	eKhTb,
+	eTwR0, eWNNR,
+	eIif4, etnS8, ePhKi, e1v7K, erZ4H, efo64, eNY2H, eDUtI, elGFr, eniGN, elTLQ,
+	eh6AX,
+	exULf,
+	eOrHA, e4bWR, eAPkJ, eYimo,
+	ecbn1, eWjsJ, e45Wf,
+	echB7, ejOTd,
+	eKL9Q, e0dyG, eZsr5, etR6z, eMF6y, eoo3U,
+	eHvSj, eoEqZ, ei8Lc, eyr8m, eKZ4i, eBPpb,
+	evjCp,
+	eyMSV, eCFyA, ewfSc, esgYS, efdKy,
+	e9QzG, ebAyw, eF8IG, eMpH2, e2myb, ep8X6, e6Xhe, eGShi, eocom,
+	evyAl, eHtgf, ebPGB, elzzU, ekmQM, eQsWF, eOwcP, eaKnK, eGJW6, e7UG0,
+	eSgxz, eVvfW, etZZh, e50iP, e6Mx3, exCPr, eEnM5,
+	eX1xz, eKeSh, eQU8x, e8OKy, eF3O9, enTOg, eZwM8, eRB6B, exNDC,
+	eqC0y, eSL2N, e43L5, eB0w7, epDdF, eCNWv,
+	ekA3n, eHaFy, etu29, eprtQ, e2Eai, euL2D, enJ03, ekFnN, eJ62g, eMvoE,
+	eiieN, e4N3J, emGR4,
+	eJ0W9,
+	ewM0p,
+	egRJe, eCTeS, eUeqO, eCnGj, eJtWV, e6Cq7, eh3gl, etwQw,
+	e7AEm, eK3Jn, eBSHl,
+	eEm8b, epaYC, ejPwI, eMl6H, eOnG1, eVYMu, eEzI3, eJdg1, e0hjs, eKRmu, eqRAm, eLKzQ, eg0mF, epOtX, eAmPt, eEpXZ,
+	efMYd, eSWSB, eXR0z, esCRo, exXl5, ezBnJ,
+	enc7U, edsfl, eWmez, e66s8,
+	etmiR,
+	eCckl, eHfsX,
+	eSMYO, ezqBq,
+	eKURt, eCiAt, esSTx, ehRLE, eaKtT, e9tFk, elg7R, eN289, eeenT, ec36G, et9Po, eO1OT, emBaF, eBUsN,
+	eIN1a, eyGqp, eXYJg, echoE, euU61, ehISS, eiAYe,
+	eXvU0, eISwS,
+	eUBNi, eFTVa, evgCY,
+	eajSw, eiw2V,
+	epGTz, e6pU9, ezAMt, ey309, eXcuV, eiZvt, eLgFy, emeLd, eWqDL,
+	e7ENq, eptYu, etoMl,
+	eWBRZ,
+	eYj86, ev7g1,
+	ehslp,
+	eRRCm, eu6v2,
+	eJSuE, e4vDb, e59eT,
+	e2k11,
+	eXfwy,
+	e8nEs,
+	e1z53,
+	eQZEV, ejlP4, e5A9V,
+	eFgoX,
+	eF4W8,
+	eXGHO,
+	e7f4V,
+	eL3Ec,
+	eRsV6,
+	ewJjE, eRZTL, eJYcX, ejmZG, ee2D1,
+	er1jd, eVbeQ, eW56d, e7PYZ, e0ddh,
+	ehjAB,
+	e0zgA, eTLPP, eoiMA,
+	eMJog, eQAmt,
+	eHHdX,
+	en8IT,
+	eFeDE,
+	eGGD0,
+	eGvya,
+	eGTa8,
+	eP7pJ, e0WCH,
+	ej8jz, eBhaC,
+	emsMR, eAcIF, enyUd, exWPL, e0FTg,
+	eszoQ, eGuFW, eqH6U,
+	eOmyX,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eD69g, eejkx, eGklh, em7WH,
+	e70sN, ei4N6,
+	et5xG,
+	edWvS, e3jOg,
+	eB59A,
+	eLdlk,
+	e8AwC, eC1Gl,
+	eHQ0e,
+	epeDF,
+	eOzZV, evkqu,
+	eqL0A, eF8Yu,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eh75Z,
+	enIVj,
+	er4vn,
+	eCtJK,
+	efdpP, eKBxc, emkwx, eizv0,
+	eWHgg, eAyBz, eZzoj, eHiFh, ecwiP, eSsSJ, eq4jM, e4SVF,
+	eAzwq, eLezA, ebm5C, eOdbJ, eoHYh, euMkP, exK6A, e87Bd,
+	ewiCc, e5vrd, eGWes, evZfD,
+	ehW31, edE3S, emAfH, eOCnj, eV5KZ, ecV4i, euSnP, esrva, eEM4l,
+	eZKXI, epyEl, eTZ9v, eZe2n,
+	es15v, eQxtK, eKFv4, ejWez, eVNjG, e92JZ,
+	ehx6d, eSXTb, e9TPw,
+	ePrAY,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	e9RVR,
+	eQ4Yp, ex42B, e3nxq, eEHDq, ezs98, e33sT, ejOJd, e5XA1, erbgF, e4uje, e8u0R, eSoJh, e71f6, eLdET,
+	efWmk, ehdb8, ewRx6, e7sYA, eSE6x, eAOxf, e64ug,
+	e5bqq, ez0So,
+	efbIm, eAvta, e226n, eY3HV, eYBze, ezze3, eAtoQ,
+	e97LP, eplQq,
+	eHDS5, euTMi, eUpZF, ezHVI, eHTti, e2wZf, eOyd0, enToq, en5Br, eHKk8, efbqN, eaj3J, eiIGj, eOOvG, e0s4K, eYoFA, eaqCK, eV3uN, ezDeG,
+	e1dXg, e2gYs, et7Tn, elXYA, eajaB, estyn, egcyz, eduan,
+	eZ8vV, ey6Nx, e9mFW,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eG43a, ePmjc,
+	e0BMX, eX3L7, e179T, ejQ3F, eETQ0, ewr83, etYLT,
+	eM1hA, eVioY,
+	eRKml, eggtE, e8JyK, eARPN, epRKp, eyYhQ, eUufT,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	etBuS, eh7XO, eCSPI, e813k, ehIIM, ekdrr, eWsyo, eDHmZ, eY6C1, e59L9, ediAR, eXuoH,
+	eNz9S, emGb6, eQ2mW, egP88, eui7K, eM6nk, eAlb7 smithy.SchemaExtensions
+
+var i3yBe = n("CreatePipe")
+var iOQ5U = n("DeletePipe")
+var ikq9s = n("DescribePipe")
+var iR78u = n("ListPipes")
+var iM9Sf = n("ListTagsForResource")
+var ifalD = n("StartPipe")
+var iFzTP = n("StopPipe")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i39f6 = n("UpdatePipe")
+var inTEP = n("Pipes")
+var ic9eP = n("Arn")
+var iOlch = n("ArnOrJsonPath")
+var iLjUw = n("ArnOrUrl")
+var ieaF5 = n("AssignPublicIp")
+var iBzuM = n("AwsVpcConfiguration")
+var ij54D = n("BatchArrayProperties")
+var iIkON = n("BatchArraySize")
+var iEeOH = n("BatchContainerOverrides")
+var ie0eY = n("BatchDependsOn")
+var iX5xb = n("BatchEnvironmentVariable")
+var iPXYz = n("BatchEnvironmentVariableList")
+var iw0Ak = n("BatchJobDependency")
+var i1KIi = n("BatchJobDependencyType")
+var iCUF1 = n("BatchParametersMap")
+var iwmxd = n("BatchResourceRequirement")
+var izVyR = n("BatchResourceRequirementsList")
+var irb33 = n("BatchResourceRequirementType")
+var iQXNx = n("BatchRetryAttempts")
+var iyrKk = n("BatchRetryStrategy")
+var iQ92R = n("Boolean")
+var i1UtH = n("CapacityProvider")
+var ilY7e = n("CapacityProviderStrategy")
+var i6CnT = n("CapacityProviderStrategyItem")
+var it4kq = n("CapacityProviderStrategyItemBase")
+var icESZ = n("CapacityProviderStrategyItemWeight")
+var iUbma = n("CloudwatchLogGroupArn")
+var irDF9 = n("CloudwatchLogsLogDestination")
+var iwV2p = n("CloudwatchLogsLogDestinationParameters")
+var irXRE = n("ConflictException")
+var iJV0t = n("Database")
+var iFgtd = n("DbUser")
+var iBNvO = n("DeadLetterConfig")
+var ias4p = n("DimensionMapping")
+var iViKZ = n("DimensionMappings")
+var iy29z = n("DimensionName")
+var iFPtP = n("DimensionValue")
+var iM9jn = n("DimensionValueType")
+var ivnwA = n("DynamoDBStreamStartPosition")
+var iFYXM = n("EcsContainerOverride")
+var i55OB = n("EcsContainerOverrideList")
+var iZVDy = n("EcsEnvironmentFile")
+var iFUvY = n("EcsEnvironmentFileList")
+var iJ91b = n("EcsEnvironmentFileType")
+var iFs3W = n("EcsEnvironmentVariable")
+var itXQC = n("EcsEnvironmentVariableList")
+var i7A9S = n("EcsEphemeralStorage")
+var ifATV = n("EcsInferenceAcceleratorOverride")
+var iGbMo = n("EcsInferenceAcceleratorOverrideList")
+var i4tki = n("EcsResourceRequirement")
+var itVEZ = n("EcsResourceRequirementsList")
+var idvyL = n("EcsResourceRequirementType")
+var iaZEc = n("EcsTaskOverride")
+var icBDs = n("EndpointString")
+var i7gC6 = n("EphemeralStorageSize")
+var ieWi8 = n("EpochTimeUnit")
+var iuPT3 = n("ErrorMessage")
+var iNlNL = n("EventBridgeDetailType")
+var iIpIK = n("EventBridgeEndpointId")
+var iVUIG = n("EventBridgeEventResourceList")
+var i4rjy = n("EventBridgeEventSource")
+var ilLa6 = n("EventPattern")
+var iq2Rq = n("Filter")
+var iAieC = n("FilterCriteria")
+var iWXeG = n("FilterList")
+var iYFjy = n("FirehoseArn")
+var iXYNI = n("FirehoseLogDestination")
+var izhcT = n("FirehoseLogDestinationParameters")
+var iktW4 = n("HeaderKey")
+var iovMs = n("HeaderParametersMap")
+var ikY0n = n("HeaderValue")
+var iTuMJ = n("IncludeExecutionData")
+var ioB0g = n("IncludeExecutionDataOption")
+var iRKCk = n("InputTemplate")
+var iWH49 = n("InternalException")
+var ihU8T = n("JsonPath")
+var iEckm = n("KafkaBootstrapServers")
+var ij9Xs = n("KafkaTopicName")
+var iEqO9 = n("KinesisPartitionKey")
+var imbCS = n("KinesisStreamStartPosition")
+var iBctP = n("KmsKeyIdentifier")
+var i0JhT = n("LaunchType")
+var iQIJ2 = n("LimitMax10")
+var iZVuM = n("LimitMax100")
+var iGuqv = n("LimitMax10000")
+var iEl8m = n("LimitMin1")
+var iPhyh = n("LogLevel")
+var isFAF = n("LogStreamName")
+var iqv91 = n("MaximumBatchingWindowInSeconds")
+var iInDv = n("MaximumRecordAgeInSeconds")
+var ikwmA = n("MaximumRetryAttemptsESM")
+var iph9D = n("MeasureName")
+var iGJO0 = n("MeasureValue")
+var iqRXh = n("MeasureValueType")
+var iHQOe = n("MessageDeduplicationId")
+var iVbfo = n("MessageGroupId")
+var iQysT = n("MQBrokerAccessCredentials")
+var iyuKv = n("MQBrokerQueueName")
+var iBhEt = n("MSKAccessCredentials")
+var i0t9T = n("MSKStartPosition")
+var iajl4 = n("MultiMeasureAttributeMapping")
+var i42JZ = n("MultiMeasureAttributeMappings")
+var izodX = n("MultiMeasureAttributeName")
+var ilSO9 = n("MultiMeasureMapping")
+var iFFPL = n("MultiMeasureMappings")
+var imfI4 = n("MultiMeasureName")
+var iEyg1 = n("NetworkConfiguration")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var iMbZ6 = n("OnPartialBatchItemFailureStreams")
+var inf7r = n("OptionalArn")
+var iKhTb = n("PathParameter")
+var iTwR0 = n("PathParameterList")
+var iIif4 = n("Pipe")
+var ih6AX = n("PipeArn")
+var ixULf = n("PipeDescription")
+var iOrHA = n("PipeEnrichmentHttpParameters")
+var icbn1 = n("PipeEnrichmentParameters")
+var ichB7 = n("PipeList")
+var iKL9Q = n("PipeLogConfiguration")
+var iHvSj = n("PipeLogConfigurationParameters")
+var ivjCp = n("PipeName")
+var iyMSV = n("PipeSourceActiveMQBrokerParameters")
+var i9QzG = n("PipeSourceDynamoDBStreamParameters")
+var ivyAl = n("PipeSourceKinesisStreamParameters")
+var iSgxz = n("PipeSourceManagedStreamingKafkaParameters")
+var iX1xz = n("PipeSourceParameters")
+var iqC0y = n("PipeSourceRabbitMQBrokerParameters")
+var ikA3n = n("PipeSourceSelfManagedKafkaParameters")
+var iiieN = n("PipeSourceSqsQueueParameters")
+var iJ0W9 = n("PipeState")
+var iwM0p = n("PipeStateReason")
+var igRJe = n("PipeTargetBatchJobParameters")
+var i7AEm = n("PipeTargetCloudWatchLogsParameters")
+var iEm8b = n("PipeTargetEcsTaskParameters")
+var ifMYd = n("PipeTargetEventBridgeEventBusParameters")
+var inc7U = n("PipeTargetHttpParameters")
+var itmiR = n("PipeTargetInvocationType")
+var iCckl = n("PipeTargetKinesisStreamParameters")
+var iSMYO = n("PipeTargetLambdaFunctionParameters")
+var iKURt = n("PipeTargetParameters")
+var iIN1a = n("PipeTargetRedshiftDataParameters")
+var iXvU0 = n("PipeTargetSageMakerPipelineParameters")
+var iUBNi = n("PipeTargetSqsQueueParameters")
+var iajSw = n("PipeTargetStateMachineParameters")
+var ipGTz = n("PipeTargetTimestreamParameters")
+var i7ENq = n("PlacementConstraint")
+var iWBRZ = n("PlacementConstraintExpression")
+var iYj86 = n("PlacementConstraints")
+var ihslp = n("PlacementConstraintType")
+var iRRCm = n("PlacementStrategies")
+var iJSuE = n("PlacementStrategy")
+var i2k11 = n("PlacementStrategyField")
+var iXfwy = n("PlacementStrategyType")
+var i8nEs = n("PropagateTags")
+var i1z53 = n("QueryStringKey")
+var iQZEV = n("QueryStringParametersMap")
+var iFgoX = n("QueryStringValue")
+var iF4W8 = n("ReferenceId")
+var iXGHO = n("RequestedPipeState")
+var i7f4V = n("RequestedPipeStateDescribeResponse")
+var iL3Ec = n("ResourceArn")
+var iRsV6 = n("RoleArn")
+var iwJjE = n("S3LogDestination")
+var ir1jd = n("S3LogDestinationParameters")
+var ihjAB = n("S3OutputFormat")
+var i0zgA = n("SageMakerPipelineParameter")
+var iMJog = n("SageMakerPipelineParameterList")
+var iHHdX = n("SageMakerPipelineParameterName")
+var in8IT = n("SageMakerPipelineParameterValue")
+var iFeDE = n("SecretManagerArn")
+var iGGD0 = n("SecretManagerArnOrJsonPath")
+var iGvya = n("SecurityGroup")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var ij8jz = n("SecurityGroups")
+var imsMR = n("SelfManagedKafkaAccessConfigurationCredentials")
+var iszoQ = n("SelfManagedKafkaAccessConfigurationVpc")
+var iOmyX = n("SelfManagedKafkaStartPosition")
+var i0a0b = n("ServiceQuotaExceededException")
+var iD69g = n("SingleMeasureMapping")
+var i70sN = n("SingleMeasureMappings")
+var it5xG = n("Sql")
+var idWvS = n("Sqls")
+var iB59A = n("StatementName")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var iHQ0e = n("Subnet")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var iqL0A = n("Subnets")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ih75Z = n("TimeFieldType")
+var inIVj = n("Timestamp")
+var ir4vn = n("TimestampFormat")
+var iCtJK = n("TimeValue")
+var ifdpP = n("UpdatePipeSourceActiveMQBrokerParameters")
+var iWHgg = n("UpdatePipeSourceDynamoDBStreamParameters")
+var iAzwq = n("UpdatePipeSourceKinesisStreamParameters")
+var iwiCc = n("UpdatePipeSourceManagedStreamingKafkaParameters")
+var ihW31 = n("UpdatePipeSourceParameters")
+var iZKXI = n("UpdatePipeSourceRabbitMQBrokerParameters")
+var is15v = n("UpdatePipeSourceSelfManagedKafkaParameters")
+var ihx6d = n("UpdatePipeSourceSqsQueueParameters")
+var iPrAY = n("URI")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var i9RVR = n("VersionValue")
+var iQ4Yp = n("CreatePipeRequest")
+var ifWmk = n("CreatePipeResponse")
+var i5bqq = n("DeletePipeRequest")
+var ifbIm = n("DeletePipeResponse")
+var i97LP = n("DescribePipeRequest")
+var iHDS5 = n("DescribePipeResponse")
+var i1dXg = n("ListPipesRequest")
+var iZ8vV = n("ListPipesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iG43a = n("StartPipeRequest")
+var i0BMX = n("StartPipeResponse")
+var iM1hA = n("StopPipeRequest")
+var iRKml = n("StopPipeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var itBuS = n("UpdatePipeRequest")
+var iNz9S = n("UpdatePipeResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/pipes/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/pipes/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/pipes/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/pipes",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/pipes/{Name}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/pipes/{Name}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/pipes/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://events.amazonaws.com/doc/2015-10-07"}}, DirectMask: 0x8000}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NamePrefix"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DesiredState"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CurrentState"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SourcePrefix"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TargetPrefix"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Limit"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mBzuM = l(&sU6p3, &sYi19, &srrxV)
+var mj54D = l(&sexrA)
+var mEeOH = l(&sfWHM, &smYWG, &sofj8, &sMxME)
+var me0eY = l(&sh4SI)
+var mX5xb = l(&sSEAd, &sz0g8)
+var mPXYz = l(&s5anC)
+var mw0Ak = l(&s2Tkm, &sazdm)
+var mCUF1 = l(&s9Dpt, &smVWs)
+var mwmxd = l(&sNgB6, &sCNkD)
+var mzVyR = l(&svOhZ)
+var myrKk = l(&sCZaW)
+var mlY7e = l(&sD17U)
+var m6CnT = l(&suNuc, &sFTwF, &soTvd)
+var mrDF9 = l(&s9HDO)
+var mwV2p = l(&s45zt)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mBNvO = l(&sTZgt)
+var mas4p = l(&swHGA, &svw63, &sOWUl)
+var mViKZ = l(&sUPPR)
+var mFYXM = l(&sgKSc, &szfFy, &sBbFE, &s8A0c, &sQq2q, &st4Yv, &sBuRg, &sUGEY)
+var m55OB = l(&s0MLc)
+var mZVDy = l(&s2Fpa, &srb44)
+var mFUvY = l(&sdahC)
+var mFs3W = l(&shxUB, &sqfVc)
+var mtXQC = l(&sMeuF)
+var m7A9S = l(&sQp3c)
+var mfATV = l(&sEJW8, &se5o8)
+var mGbMo = l(&sQuvD)
+var m4tki = l(&si34v, &shtkO)
+var mtVEZ = l(&swXLK)
+var maZEc = l(&sgqeh, &sCapK, &sTCQH, &sVkLr, &sfZ0j, &sPJ18, &sMq0L)
+var mVUIG = l(&s9m53)
+var mq2Rq = l(&sIXdy)
+var mAieC = l(&shs9b)
+var mWXeG = l(&sYLE4)
+var mXYNI = l(&st3Js)
+var mzhcT = l(&sQJ1i)
+var movMs = l(&sZGjX, &shL2p)
+var mTuMJ = l(&swvwe)
+var mWH49 = l(&slXjA, &s7FR3)
+var mEckm = l(&sAXkU)
+var mQysT = l(&shK68)
+var mBhEt = l(&s6GZW, &szkoA)
+var majl4 = l(&sLoHY, &sLXNB, &smrqe)
+var m42JZ = l(&sYMjp)
+var mlSO9 = l(&sOGvb, &sOHcC)
+var mFFPL = l(&stDXH)
+var mEyg1 = l(&sxVqs)
+var moXX2 = l(&sQXVR)
+var mTwR0 = l(&sWNNR)
+var mIif4 = lh(&hIif4, &stnS8, &sPhKi, &s1v7K, &srZ4H, &sfo64, &sNY2H, &sDUtI, &slGFr, &sniGN, &slTLQ)
+var mOrHA = l(&s4bWR, &sAPkJ, &sYimo)
+var mcbn1 = l(&sWjsJ, &s45Wf)
+var mchB7 = l(&sjOTd)
+var mKL9Q = l(&s0dyG, &sZsr5, &stR6z, &sMF6y, &soo3U)
+var mHvSj = l(&soEqZ, &si8Lc, &syr8m, &sKZ4i, &sBPpb)
+var myMSV = l(&sCFyA, &swfSc, &ssgYS, &sfdKy)
+var m9QzG = l(&sbAyw, &sF8IG, &sMpH2, &s2myb, &sp8X6, &s6Xhe, &sGShi, &socom)
+var mvyAl = lh(&hvyAl, &sHtgf, &sbPGB, &slzzU, &skmQM, &sQsWF, &sOwcP, &saKnK, &sGJW6, &s7UG0)
+var mSgxz = l(&sVvfW, &stZZh, &s50iP, &s6Mx3, &sxCPr, &sEnM5)
+var mX1xz = l(&sKeSh, &sQU8x, &s8OKy, &sF3O9, &snTOg, &sZwM8, &sRB6B, &sxNDC)
+var mqC0y = l(&sSL2N, &s43L5, &sB0w7, &spDdF, &sCNWv)
+var mkA3n = lh(&hkA3n, &sHaFy, &stu29, &sprtQ, &s2Eai, &suL2D, &snJ03, &skFnN, &sJ62g, &sMvoE)
+var miieN = l(&s4N3J, &smGR4)
+var mgRJe = l(&sCTeS, &sUeqO, &sCnGj, &sJtWV, &s6Cq7, &sh3gl, &stwQw)
+var m7AEm = l(&sK3Jn, &sBSHl)
+var mEm8b = lh(&hEm8b, &spaYC, &sjPwI, &sMl6H, &sOnG1, &sVYMu, &sEzI3, &sJdg1, &s0hjs, &sKRmu, &sqRAm, &sLKzQ, &sg0mF, &spOtX, &sAmPt, &sEpXZ)
+var mfMYd = l(&sSWSB, &sXR0z, &ssCRo, &sxXl5, &szBnJ)
+var mnc7U = l(&sdsfl, &sWmez, &s66s8)
+var mCckl = l(&sHfsX)
+var mSMYO = l(&szqBq)
+var mKURt = lh(&hKURt, &sCiAt, &ssSTx, &shRLE, &saKtT, &s9tFk, &slg7R, &sN289, &seenT, &sc36G, &st9Po, &sO1OT, &smBaF, &sBUsN)
+var mIN1a = l(&syGqp, &sXYJg, &schoE, &suU61, &shISS, &siAYe)
+var mXvU0 = l(&sISwS)
+var mUBNi = l(&sFTVa, &svgCY)
+var majSw = l(&siw2V)
+var mpGTz = l(&s6pU9, &szAMt, &sy309, &sXcuV, &siZvt, &sLgFy, &smeLd, &sWqDL)
+var m7ENq = l(&sptYu, &stoMl)
+var mYj86 = l(&sv7g1)
+var mRRCm = l(&su6v2)
+var mJSuE = l(&s4vDb, &s59eT)
+var mQZEV = l(&sjlP4, &s5A9V)
+var mwJjE = l(&sRZTL, &sJYcX, &sjmZG, &se2D1)
+var mr1jd = l(&sVbeQ, &sW56d, &s7PYZ, &s0ddh)
+var m0zgA = l(&sTLPP, &soiMA)
+var mMJog = l(&sQAmt)
+var mP7pJ = l(&s0WCH)
+var mj8jz = l(&sBhaC)
+var mmsMR = l(&sAcIF, &snyUd, &sxWPL, &s0FTg)
+var mszoQ = l(&sGuFW, &sqH6U)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mD69g = l(&sejkx, &sGklh, &sm7WH)
+var m70sN = l(&si4N6)
+var mdWvS = l(&s3jOg)
+var m8AwC = l(&sC1Gl)
+var mOzZV = l(&svkqu)
+var mqL0A = l(&sF8Yu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mfdpP = l(&sKBxc, &smkwx, &sizv0)
+var mWHgg = l(&sAyBz, &sZzoj, &sHiFh, &scwiP, &sSsSJ, &sq4jM, &s4SVF)
+var mAzwq = l(&sLezA, &sbm5C, &sOdbJ, &soHYh, &suMkP, &sxK6A, &s87Bd)
+var mwiCc = l(&s5vrd, &sGWes, &svZfD)
+var mhW31 = l(&sdE3S, &smAfH, &sOCnj, &sV5KZ, &scV4i, &suSnP, &ssrva, &sEM4l)
+var mZKXI = l(&spyEl, &sTZ9v, &sZe2n)
+var ms15v = l(&sQxtK, &sKFv4, &sjWez, &sVNjG, &s92JZ)
+var mhx6d = l(&sSXTb, &s9TPw)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mQ4Yp = lh(&hQ4Yp, &sx42B, &s3nxq, &sEHDq, &szs98, &s33sT, &sjOJd, &s5XA1, &srbgF, &s4uje, &s8u0R, &sSoJh, &s71f6, &sLdET)
+var mfWmk = l(&shdb8, &swRx6, &s7sYA, &sSE6x, &sAOxf, &s64ug)
+var m5bqq = l(&sz0So)
+var mfbIm = l(&sAvta, &s226n, &sY3HV, &sYBze, &szze3, &sAtoQ)
+var m97LP = l(&splQq)
+var mHDS5 = lh(&hHDS5, &suTMi, &sUpZF, &szHVI, &sHTti, &s2wZf, &sOyd0, &snToq, &sn5Br, &sHKk8, &sfbqN, &saj3J, &siIGj, &sOOvG, &s0s4K, &sYoFA, &saqCK, &sV3uN, &szDeG)
+var m1dXg = l(&s2gYs, &st7Tn, &slXYA, &sajaB, &sstyn, &sgcyz, &sduan)
+var mZ8vV = l(&sy6Nx, &s9mFW)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mG43a = l(&sPmjc)
+var m0BMX = l(&sX3L7, &s179T, &sjQ3F, &sETQ0, &swr83, &stYLT)
+var mM1hA = l(&sVioY)
+var mRKml = l(&sggtE, &s8JyK, &sARPN, &spRKp, &syYhQ, &sUufT)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mtBuS = lh(&htBuS, &sh7XO, &sCSPI, &s813k, &shIIM, &skdrr, &sWsyo, &sDHmZ, &sY6C1, &s59L9, &sdiAR, &sXuoH)
+var mNz9S = l(&smGb6, &sQ2mW, &sgP88, &sui7K, &sM6nk, &sAlb7)
+
+var hIif4 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 4, 9, 0, 0, 0, 0, 10, 3, 0, 0, 0, 0, 7, 2, 0, 0, 0, 8,
+	5, 0, 6, 0, 0, 0, 0, 0,
+}}
+var hvyAl = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 0, 4, 0, 0, 9, 0, 0, 5, 0, 0, 0, 0, 0, 0, 7, 3, 0, 6, 2, 0, 0, 0, 0,
+	0, 1, 0, 8, 0, 0, 0, 0,
+}}
+var hkA3n = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 1, 8, 0, 0, 0, 0, 7, 0, 0, 0, 5, 0, 4, 0,
+	0, 0, 0, 2, 0, 6, 0, 0,
+}}
+var hEm8b = smithy.MemberHash{Seed: 135, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 5, 12, 0, 0, 0, 10, 6, 2, 13, 1, 0, 0, 7, 15, 8, 4, 0, 11,
+	3, 0, 14, 9, 0, 0, 0, 0,
+}}
+var hKURt = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	1, 0, 8, 0, 0, 10, 0, 6, 0, 0, 9, 7, 13, 11, 5, 0, 0, 2, 0, 0, 0, 0, 0, 3,
+	0, 0, 0, 0, 0, 0, 12, 4,
+}}
+var hQ4Yp = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 11, 0, 1, 4, 0, 0, 0, 8, 0, 7, 0, 5, 0, 0, 0, 10, 6, 12, 0, 2, 0, 0, 0,
+	9, 0, 0, 0, 13, 3, 0, 0,
+}}
+var hHDS5 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 5, 0, 0, 12, 0, 0, 0, 8, 0, 17, 15, 0, 0,
+	0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 13, 0, 2, 0, 0, 0, 0, 0, 0, 11, 0, 18, 0, 0,
+	14, 1, 0, 0, 0, 6, 9, 0, 0, 0, 0, 7, 16, 0, 0, 3,
+}}
+var htBuS = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 6, 0, 4, 0, 0, 0, 9, 5, 10, 0, 2, 0, 0, 0,
+	8, 0, 0, 0, 11, 3, 0, 0,
+}}
+
+var s3yBe = s(&i3yBe, nil, &t1, kO, &e3yBe)
+var sOQ5U = s(&iOQ5U, nil, &t2, kO, &eOQ5U)
+var skq9s = s(&ikq9s, nil, &t3, kO, &ekq9s)
+var sR78u = s(&iR78u, nil, &t4, kO, &eR78u)
+var sM9Sf = s(&iM9Sf, nil, &t5, kO, &eM9Sf)
+var sfalD = s(&ifalD, nil, &t6, kO, &efalD)
+var sFzTP = s(&iFzTP, nil, &t7, kO, &eFzTP)
+var sTF9d = s(&iTF9d, nil, &t8, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t9, kO, &edZFM)
+var s39f6 = s(&i39f6, nil, &t10, kO, &e39f6)
+var snTEP = s(&inTEP, nil, &t11, kV, &enTEP)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sOlch = s(&iOlch, nil, nil, ks, &eOlch)
+var sLjUw = s(&iLjUw, nil, nil, ks, &eLjUw)
+var seaF5 = s(&ieaF5, nil, nil, ks, &eeaF5)
+var sBzuM = s(&iBzuM, &mBzuM, nil, kT, &eBzuM)
+var sU6p3 = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eU6p3)
+var sYi19 = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &eYi19)
+var srrxV = f("AssignPublicIp", &ieaF5, nil, nil, ks, &errxV)
+var sj54D = s(&ij54D, &mj54D, nil, kT, &ej54D)
+var sexrA = f("Size", &iIkON, nil, nil, ki, &eexrA)
+var sIkON = s(&iIkON, nil, nil, ki, &eIkON)
+var sEeOH = s(&iEeOH, &mEeOH, nil, kT, &eEeOH)
+var sfWHM = f("Command", &i8AwC, &m8AwC, nil, kL, &efWHM)
+var smYWG = f("Environment", &iPXYz, &mPXYz, nil, kL, &emYWG)
+var sofj8 = f("InstanceType", &pString, nil, nil, ks, &eofj8)
+var sMxME = f("ResourceRequirements", &izVyR, &mzVyR, nil, kL, &eMxME)
+var se0eY = s(&ie0eY, &me0eY, nil, kL, &ee0eY)
+var sh4SI = f("member", &iw0Ak, &mw0Ak, nil, kT, &eh4SI)
+var sX5xb = s(&iX5xb, &mX5xb, nil, kT, &eX5xb)
+var sSEAd = f("Name", &pString, nil, nil, ks, &eSEAd)
+var sz0g8 = f("Value", &pString, nil, nil, ks, &ez0g8)
+var sPXYz = s(&iPXYz, &mPXYz, nil, kL, &ePXYz)
+var s5anC = f("member", &iX5xb, &mX5xb, nil, kT, &e5anC)
+var sw0Ak = s(&iw0Ak, &mw0Ak, nil, kT, &ew0Ak)
+var s2Tkm = f("JobId", &pString, nil, nil, ks, &e2Tkm)
+var sazdm = f("Type", &i1KIi, nil, nil, ks, &eazdm)
+var s1KIi = s(&i1KIi, nil, nil, ks, &e1KIi)
+var sCUF1 = s(&iCUF1, &mCUF1, nil, kM, &eCUF1)
+var s9Dpt = f("key", &pString, nil, nil, ks, &e9Dpt)
+var smVWs = f("value", &pString, nil, nil, ks, &emVWs)
+var swmxd = s(&iwmxd, &mwmxd, nil, kT, &ewmxd)
+var sNgB6 = f("Type", &irb33, nil, nil, ks, &eNgB6)
+var sCNkD = f("Value", &pString, nil, nil, ks, &eCNkD)
+var szVyR = s(&izVyR, &mzVyR, nil, kL, &ezVyR)
+var svOhZ = f("member", &iwmxd, &mwmxd, nil, kT, &evOhZ)
+var srb33 = s(&irb33, nil, nil, ks, &erb33)
+var sQXNx = s(&iQXNx, nil, nil, ki, &eQXNx)
+var syrKk = s(&iyrKk, &myrKk, nil, kT, &eyrKk)
+var sCZaW = f("Attempts", &iQXNx, nil, nil, ki, &eCZaW)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s1UtH = s(&i1UtH, nil, &t12, ks, &e1UtH)
+var slY7e = s(&ilY7e, &mlY7e, nil, kL, &elY7e)
+var sD17U = f("member", &i6CnT, &m6CnT, nil, kT, &eD17U)
+var s6CnT = s(&i6CnT, &m6CnT, nil, kT, &e6CnT)
+var suNuc = f("capacityProvider", &i1UtH, nil, &t13, ks, &euNuc)
+var sFTwF = f("weight", &icESZ, nil, nil, ki, &eFTwF)
+var soTvd = f("base", &it4kq, nil, nil, ki, &eoTvd)
+var st4kq = s(&it4kq, nil, nil, ki, &et4kq)
+var scESZ = s(&icESZ, nil, nil, ki, &ecESZ)
+var sUbma = s(&iUbma, nil, nil, ks, &eUbma)
+var srDF9 = s(&irDF9, &mrDF9, nil, kT, &erDF9)
+var s9HDO = f("LogGroupArn", &iUbma, nil, nil, ks, &e9HDO)
+var swV2p = s(&iwV2p, &mwV2p, nil, kT, &ewV2p)
+var s45zt = f("LogGroupArn", &iUbma, nil, nil, ks, &e45zt)
+var srXRE = s(&irXRE, &mrXRE, &t14, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sJV0t = s(&iJV0t, nil, &t12, ks, &eJV0t)
+var sFgtd = s(&iFgtd, nil, &t12, ks, &eFgtd)
+var sBNvO = s(&iBNvO, &mBNvO, nil, kT, &eBNvO)
+var sTZgt = f("Arn", &ic9eP, nil, nil, ks, &eTZgt)
+var sas4p = s(&ias4p, &mas4p, nil, kT, &eas4p)
+var swHGA = f("DimensionValue", &iFPtP, nil, nil, ks, &ewHGA)
+var svw63 = f("DimensionValueType", &iM9jn, nil, nil, ks, &evw63)
+var sOWUl = f("DimensionName", &iy29z, nil, nil, ks, &eOWUl)
+var sViKZ = s(&iViKZ, &mViKZ, nil, kL, &eViKZ)
+var sUPPR = f("member", &ias4p, &mas4p, nil, kT, &eUPPR)
+var sy29z = s(&iy29z, nil, nil, ks, &ey29z)
+var sFPtP = s(&iFPtP, nil, nil, ks, &eFPtP)
+var sM9jn = s(&iM9jn, nil, nil, ks, &eM9jn)
+var svnwA = s(&ivnwA, nil, nil, ks, &evnwA)
+var sFYXM = s(&iFYXM, &mFYXM, nil, kT, &eFYXM)
+var sgKSc = f("Command", &i8AwC, &m8AwC, nil, kL, &egKSc)
+var szfFy = f("Cpu", &pInteger, nil, nil, ki, &ezfFy)
+var sBbFE = f("Environment", &itXQC, &mtXQC, nil, kL, &eBbFE)
+var s8A0c = f("EnvironmentFiles", &iFUvY, &mFUvY, nil, kL, &e8A0c)
+var sQq2q = f("Memory", &pInteger, nil, nil, ki, &eQq2q)
+var st4Yv = f("MemoryReservation", &pInteger, nil, nil, ki, &et4Yv)
+var sBuRg = f("Name", &iLdlk, nil, nil, ks, &eBuRg)
+var sUGEY = f("ResourceRequirements", &itVEZ, &mtVEZ, nil, kL, &eUGEY)
+var s55OB = s(&i55OB, &m55OB, nil, kL, &e55OB)
+var s0MLc = f("member", &iFYXM, &mFYXM, nil, kT, &e0MLc)
+var sZVDy = s(&iZVDy, &mZVDy, nil, kT, &eZVDy)
+var s2Fpa = f("type", &iJ91b, nil, nil, ks, &e2Fpa)
+var srb44 = f("value", &iLdlk, nil, nil, ks, &erb44)
+var sFUvY = s(&iFUvY, &mFUvY, nil, kL, &eFUvY)
+var sdahC = f("member", &iZVDy, &mZVDy, nil, kT, &edahC)
+var sJ91b = s(&iJ91b, nil, nil, ks, &eJ91b)
+var sFs3W = s(&iFs3W, &mFs3W, nil, kT, &eFs3W)
+var shxUB = f("name", &iLdlk, nil, nil, ks, &ehxUB)
+var sqfVc = f("value", &iLdlk, nil, nil, ks, &eqfVc)
+var stXQC = s(&itXQC, &mtXQC, nil, kL, &etXQC)
+var sMeuF = f("member", &iFs3W, &mFs3W, nil, kT, &eMeuF)
+var s7A9S = s(&i7A9S, &m7A9S, nil, kT, &e7A9S)
+var sQp3c = f("sizeInGiB", &i7gC6, nil, nil, ki, &eQp3c)
+var sfATV = s(&ifATV, &mfATV, nil, kT, &efATV)
+var sEJW8 = f("deviceName", &iLdlk, nil, nil, ks, &eEJW8)
+var se5o8 = f("deviceType", &iLdlk, nil, nil, ks, &ee5o8)
+var sGbMo = s(&iGbMo, &mGbMo, nil, kL, &eGbMo)
+var sQuvD = f("member", &ifATV, &mfATV, nil, kT, &eQuvD)
+var s4tki = s(&i4tki, &m4tki, nil, kT, &e4tki)
+var si34v = f("type", &idvyL, nil, nil, ks, &ei34v)
+var shtkO = f("value", &iLdlk, nil, nil, ks, &ehtkO)
+var stVEZ = s(&itVEZ, &mtVEZ, nil, kL, &etVEZ)
+var swXLK = f("member", &i4tki, &m4tki, nil, kT, &ewXLK)
+var sdvyL = s(&idvyL, nil, nil, ks, &edvyL)
+var saZEc = s(&iaZEc, &maZEc, nil, kT, &eaZEc)
+var sgqeh = f("ContainerOverrides", &i55OB, &m55OB, nil, kL, &egqeh)
+var sCapK = f("Cpu", &iLdlk, nil, nil, ks, &eCapK)
+var sTCQH = f("EphemeralStorage", &i7A9S, &m7A9S, nil, kT, &eTCQH)
+var sVkLr = f("ExecutionRoleArn", &iOlch, nil, nil, ks, &eVkLr)
+var sfZ0j = f("InferenceAcceleratorOverrides", &iGbMo, &mGbMo, nil, kL, &efZ0j)
+var sPJ18 = f("Memory", &iLdlk, nil, nil, ks, &ePJ18)
+var sMq0L = f("TaskRoleArn", &iOlch, nil, nil, ks, &eMq0L)
+var scBDs = s(&icBDs, nil, &t12, ks, &ecBDs)
+var s7gC6 = s(&i7gC6, nil, nil, ki, &e7gC6)
+var seWi8 = s(&ieWi8, nil, nil, ks, &eeWi8)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sNlNL = s(&iNlNL, nil, &t12, ks, &eNlNL)
+var sIpIK = s(&iIpIK, nil, &t12, ks, &eIpIK)
+var sVUIG = s(&iVUIG, &mVUIG, nil, kL, &eVUIG)
+var s9m53 = f("member", &iOlch, nil, nil, ks, &e9m53)
+var s4rjy = s(&i4rjy, nil, &t12, ks, &e4rjy)
+var slLa6 = s(&ilLa6, nil, &t12, ks, &elLa6)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sIXdy = f("Pattern", &ilLa6, nil, &t13, ks, &eIXdy)
+var sAieC = s(&iAieC, &mAieC, nil, kT, &eAieC)
+var shs9b = f("Filters", &iWXeG, &mWXeG, nil, kL, &ehs9b)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sYFjy = s(&iYFjy, nil, nil, ks, &eYFjy)
+var sXYNI = s(&iXYNI, &mXYNI, nil, kT, &eXYNI)
+var st3Js = f("DeliveryStreamArn", &iYFjy, nil, nil, ks, &et3Js)
+var szhcT = s(&izhcT, &mzhcT, nil, kT, &ezhcT)
+var sQJ1i = f("DeliveryStreamArn", &iYFjy, nil, nil, ks, &eQJ1i)
+var sktW4 = s(&iktW4, nil, nil, ks, &ektW4)
+var sovMs = s(&iovMs, &movMs, nil, kM, &eovMs)
+var sZGjX = f("key", &iktW4, nil, nil, ks, &eZGjX)
+var shL2p = f("value", &ikY0n, nil, &t13, ks, &ehL2p)
+var skY0n = s(&ikY0n, nil, &t12, ks, &ekY0n)
+var sTuMJ = s(&iTuMJ, &mTuMJ, nil, kL, &eTuMJ)
+var swvwe = f("member", &ioB0g, nil, nil, ks, &ewvwe)
+var soB0g = s(&ioB0g, nil, nil, ks, &eoB0g)
+var sRKCk = s(&iRKCk, nil, &t12, ks, &eRKCk)
+var sWH49 = s(&iWH49, &mWH49, &t15, kT, &eWH49)
+var slXjA = f("message", &pString, nil, nil, ks, &elXjA)
+var s7FR3 = f("retryAfterSeconds", &pInteger, nil, &t16, ki, &e7FR3)
+var shU8T = s(&ihU8T, nil, nil, ks, &ehU8T)
+var sEckm = s(&iEckm, &mEckm, nil, kL, &eEckm)
+var sAXkU = f("member", &icBDs, nil, &t13, ks, &eAXkU)
+var sj9Xs = s(&ij9Xs, nil, &t12, ks, &ej9Xs)
+var sEqO9 = s(&iEqO9, nil, &t12, ks, &eEqO9)
+var smbCS = s(&imbCS, nil, nil, ks, &embCS)
+var sBctP = s(&iBctP, nil, nil, ks, &eBctP)
+var s0JhT = s(&i0JhT, nil, nil, ks, &e0JhT)
+var sQIJ2 = s(&iQIJ2, nil, nil, ki, &eQIJ2)
+var sZVuM = s(&iZVuM, nil, nil, ki, &eZVuM)
+var sGuqv = s(&iGuqv, nil, nil, ki, &eGuqv)
+var sEl8m = s(&iEl8m, nil, nil, ki, &eEl8m)
+var sPhyh = s(&iPhyh, nil, nil, ks, &ePhyh)
+var ssFAF = s(&isFAF, nil, nil, ks, &esFAF)
+var sqv91 = s(&iqv91, nil, nil, ki, &eqv91)
+var sInDv = s(&iInDv, nil, nil, ki, &eInDv)
+var skwmA = s(&ikwmA, nil, nil, ki, &ekwmA)
+var sph9D = s(&iph9D, nil, nil, ks, &eph9D)
+var sGJO0 = s(&iGJO0, nil, nil, ks, &eGJO0)
+var sqRXh = s(&iqRXh, nil, nil, ks, &eqRXh)
+var sHQOe = s(&iHQOe, nil, &t12, ks, &eHQOe)
+var sVbfo = s(&iVbfo, nil, &t12, ks, &eVbfo)
+var sQysT = s(&iQysT, &mQysT, nil, kU, &eQysT)
+var shK68 = f("BasicAuth", &iFeDE, nil, nil, ks, &ehK68)
+var syuKv = s(&iyuKv, nil, &t12, ks, &eyuKv)
+var sBhEt = s(&iBhEt, &mBhEt, nil, kU, &eBhEt)
+var s6GZW = f("SaslScram512Auth", &iFeDE, nil, nil, ks, &e6GZW)
+var szkoA = f("ClientCertificateTlsAuth", &iFeDE, nil, nil, ks, &ezkoA)
+var s0t9T = s(&i0t9T, nil, nil, ks, &e0t9T)
+var sajl4 = s(&iajl4, &majl4, nil, kT, &eajl4)
+var sLoHY = f("MeasureValue", &iGJO0, nil, nil, ks, &eLoHY)
+var sLXNB = f("MeasureValueType", &iqRXh, nil, nil, ks, &eLXNB)
+var smrqe = f("MultiMeasureAttributeName", &izodX, nil, nil, ks, &emrqe)
+var s42JZ = s(&i42JZ, &m42JZ, nil, kL, &e42JZ)
+var sYMjp = f("member", &iajl4, &majl4, nil, kT, &eYMjp)
+var szodX = s(&izodX, nil, nil, ks, &ezodX)
+var slSO9 = s(&ilSO9, &mlSO9, nil, kT, &elSO9)
+var sOGvb = f("MultiMeasureName", &imfI4, nil, nil, ks, &eOGvb)
+var sOHcC = f("MultiMeasureAttributeMappings", &i42JZ, &m42JZ, nil, kL, &eOHcC)
+var sFFPL = s(&iFFPL, &mFFPL, nil, kL, &eFFPL)
+var stDXH = f("member", &ilSO9, &mlSO9, nil, kT, &etDXH)
+var smfI4 = s(&imfI4, nil, nil, ks, &emfI4)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var sxVqs = f("awsvpcConfiguration", &iBzuM, &mBzuM, nil, kT, &exVqs)
+var sEW8R = s(&iEW8R, nil, &t12, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t17, kT, &eoXX2)
+var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
+var sMbZ6 = s(&iMbZ6, nil, nil, ks, &eMbZ6)
+var snf7r = s(&inf7r, nil, nil, ks, &enf7r)
+var sKhTb = s(&iKhTb, nil, &t12, ks, &eKhTb)
+var sTwR0 = s(&iTwR0, &mTwR0, nil, kL, &eTwR0)
+var sWNNR = f("member", &iKhTb, nil, &t13, ks, &eWNNR)
+var sIif4 = s(&iIif4, &mIif4, nil, kT, &eIif4)
+var stnS8 = f("Name", &ivjCp, nil, nil, ks, &etnS8)
+var sPhKi = f("Arn", &ih6AX, nil, nil, ks, &ePhKi)
+var s1v7K = f("DesiredState", &iXGHO, nil, nil, ks, &e1v7K)
+var srZ4H = f("CurrentState", &iJ0W9, nil, nil, ks, &erZ4H)
+var sfo64 = f("StateReason", &iwM0p, nil, nil, ks, &efo64)
+var sNY2H = f("CreationTime", &inIVj, nil, nil, kt, &eNY2H)
+var sDUtI = f("LastModifiedTime", &inIVj, nil, nil, kt, &eDUtI)
+var slGFr = f("Source", &iLjUw, nil, nil, ks, &elGFr)
+var sniGN = f("Target", &ic9eP, nil, nil, ks, &eniGN)
+var slTLQ = f("Enrichment", &inf7r, nil, nil, ks, &elTLQ)
+var sh6AX = s(&ih6AX, nil, nil, ks, &eh6AX)
+var sxULf = s(&ixULf, nil, &t12, ks, &exULf)
+var sOrHA = s(&iOrHA, &mOrHA, nil, kT, &eOrHA)
+var s4bWR = f("PathParameterValues", &iTwR0, &mTwR0, nil, kL, &e4bWR)
+var sAPkJ = f("HeaderParameters", &iovMs, &movMs, nil, kM, &eAPkJ)
+var sYimo = f("QueryStringParameters", &iQZEV, &mQZEV, nil, kM, &eYimo)
+var scbn1 = s(&icbn1, &mcbn1, nil, kT, &ecbn1)
+var sWjsJ = f("InputTemplate", &iRKCk, nil, &t13, ks, &eWjsJ)
+var s45Wf = f("HttpParameters", &iOrHA, &mOrHA, nil, kT, &e45Wf)
+var schB7 = s(&ichB7, &mchB7, nil, kL, &echB7)
+var sjOTd = f("member", &iIif4, &mIif4, nil, kT, &ejOTd)
+var sKL9Q = s(&iKL9Q, &mKL9Q, nil, kT, &eKL9Q)
+var s0dyG = f("S3LogDestination", &iwJjE, &mwJjE, nil, kT, &e0dyG)
+var sZsr5 = f("FirehoseLogDestination", &iXYNI, &mXYNI, nil, kT, &eZsr5)
+var stR6z = f("CloudwatchLogsLogDestination", &irDF9, &mrDF9, nil, kT, &etR6z)
+var sMF6y = f("Level", &iPhyh, nil, nil, ks, &eMF6y)
+var soo3U = f("IncludeExecutionData", &iTuMJ, &mTuMJ, nil, kL, &eoo3U)
+var sHvSj = s(&iHvSj, &mHvSj, nil, kT, &eHvSj)
+var soEqZ = f("S3LogDestination", &ir1jd, &mr1jd, nil, kT, &eoEqZ)
+var si8Lc = f("FirehoseLogDestination", &izhcT, &mzhcT, nil, kT, &ei8Lc)
+var syr8m = f("CloudwatchLogsLogDestination", &iwV2p, &mwV2p, nil, kT, &eyr8m)
+var sKZ4i = f("Level", &iPhyh, nil, nil, ks, &eKZ4i)
+var sBPpb = f("IncludeExecutionData", &iTuMJ, &mTuMJ, nil, kL, &eBPpb)
+var svjCp = s(&ivjCp, nil, nil, ks, &evjCp)
+var syMSV = s(&iyMSV, &myMSV, nil, kT, &eyMSV)
+var sCFyA = f("Credentials", &iQysT, &mQysT, nil, kU, &eCFyA)
+var swfSc = f("QueueName", &iyuKv, nil, &t13, ks, &ewfSc)
+var ssgYS = f("BatchSize", &iGuqv, nil, nil, ki, &esgYS)
+var sfdKy = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &efdKy)
+var s9QzG = s(&i9QzG, &m9QzG, nil, kT, &e9QzG)
+var sbAyw = f("BatchSize", &iGuqv, nil, nil, ki, &ebAyw)
+var sF8IG = f("DeadLetterConfig", &iBNvO, &mBNvO, nil, kT, &eF8IG)
+var sMpH2 = f("OnPartialBatchItemFailure", &iMbZ6, nil, nil, ks, &eMpH2)
+var s2myb = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &e2myb)
+var sp8X6 = f("MaximumRecordAgeInSeconds", &iInDv, nil, nil, ki, &ep8X6)
+var s6Xhe = f("MaximumRetryAttempts", &ikwmA, nil, nil, ki, &e6Xhe)
+var sGShi = f("ParallelizationFactor", &iQIJ2, nil, nil, ki, &eGShi)
+var socom = f("StartingPosition", &ivnwA, nil, nil, ks, &eocom)
+var svyAl = s(&ivyAl, &mvyAl, nil, kT, &evyAl)
+var sHtgf = f("BatchSize", &iGuqv, nil, nil, ki, &eHtgf)
+var sbPGB = f("DeadLetterConfig", &iBNvO, &mBNvO, nil, kT, &ebPGB)
+var slzzU = f("OnPartialBatchItemFailure", &iMbZ6, nil, nil, ks, &elzzU)
+var skmQM = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &ekmQM)
+var sQsWF = f("MaximumRecordAgeInSeconds", &iInDv, nil, nil, ki, &eQsWF)
+var sOwcP = f("MaximumRetryAttempts", &ikwmA, nil, nil, ki, &eOwcP)
+var saKnK = f("ParallelizationFactor", &iQIJ2, nil, nil, ki, &eaKnK)
+var sGJW6 = f("StartingPosition", &imbCS, nil, nil, ks, &eGJW6)
+var s7UG0 = f("StartingPositionTimestamp", &inIVj, nil, nil, kt, &e7UG0)
+var sSgxz = s(&iSgxz, &mSgxz, nil, kT, &eSgxz)
+var sVvfW = f("TopicName", &ij9Xs, nil, &t13, ks, &eVvfW)
+var stZZh = f("StartingPosition", &i0t9T, nil, nil, ks, &etZZh)
+var s50iP = f("BatchSize", &iGuqv, nil, nil, ki, &e50iP)
+var s6Mx3 = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &e6Mx3)
+var sxCPr = f("ConsumerGroupID", &iPrAY, nil, &t13, ks, &exCPr)
+var sEnM5 = f("Credentials", &iBhEt, &mBhEt, nil, kU, &eEnM5)
+var sX1xz = s(&iX1xz, &mX1xz, nil, kT, &eX1xz)
+var sKeSh = f("FilterCriteria", &iAieC, &mAieC, nil, kT, &eKeSh)
+var sQU8x = f("KinesisStreamParameters", &ivyAl, &mvyAl, nil, kT, &eQU8x)
+var s8OKy = f("DynamoDBStreamParameters", &i9QzG, &m9QzG, nil, kT, &e8OKy)
+var sF3O9 = f("SqsQueueParameters", &iiieN, &miieN, nil, kT, &eF3O9)
+var snTOg = f("ActiveMQBrokerParameters", &iyMSV, &myMSV, nil, kT, &enTOg)
+var sZwM8 = f("RabbitMQBrokerParameters", &iqC0y, &mqC0y, nil, kT, &eZwM8)
+var sRB6B = f("ManagedStreamingKafkaParameters", &iSgxz, &mSgxz, nil, kT, &eRB6B)
+var sxNDC = f("SelfManagedKafkaParameters", &ikA3n, &mkA3n, nil, kT, &exNDC)
+var sqC0y = s(&iqC0y, &mqC0y, nil, kT, &eqC0y)
+var sSL2N = f("Credentials", &iQysT, &mQysT, nil, kU, &eSL2N)
+var s43L5 = f("QueueName", &iyuKv, nil, &t13, ks, &e43L5)
+var sB0w7 = f("VirtualHost", &iPrAY, nil, &t13, ks, &eB0w7)
+var spDdF = f("BatchSize", &iGuqv, nil, nil, ki, &epDdF)
+var sCNWv = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &eCNWv)
+var skA3n = s(&ikA3n, &mkA3n, nil, kT, &ekA3n)
+var sHaFy = f("TopicName", &ij9Xs, nil, &t13, ks, &eHaFy)
+var stu29 = f("StartingPosition", &iOmyX, nil, nil, ks, &etu29)
+var sprtQ = f("AdditionalBootstrapServers", &iEckm, &mEckm, nil, kL, &eprtQ)
+var s2Eai = f("BatchSize", &iGuqv, nil, nil, ki, &e2Eai)
+var suL2D = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &euL2D)
+var snJ03 = f("ConsumerGroupID", &iPrAY, nil, &t13, ks, &enJ03)
+var skFnN = f("Credentials", &imsMR, &mmsMR, nil, kU, &ekFnN)
+var sJ62g = f("ServerRootCaCertificate", &iFeDE, nil, nil, ks, &eJ62g)
+var sMvoE = f("Vpc", &iszoQ, &mszoQ, nil, kT, &eMvoE)
+var siieN = s(&iiieN, &miieN, nil, kT, &eiieN)
+var s4N3J = f("BatchSize", &iGuqv, nil, nil, ki, &e4N3J)
+var smGR4 = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &emGR4)
+var sJ0W9 = s(&iJ0W9, nil, nil, ks, &eJ0W9)
+var swM0p = s(&iwM0p, nil, nil, ks, &ewM0p)
+var sgRJe = s(&igRJe, &mgRJe, nil, kT, &egRJe)
+var sCTeS = f("JobDefinition", &pString, nil, nil, ks, &eCTeS)
+var sUeqO = f("JobName", &pString, nil, nil, ks, &eUeqO)
+var sCnGj = f("ArrayProperties", &ij54D, &mj54D, nil, kT, &eCnGj)
+var sJtWV = f("RetryStrategy", &iyrKk, &myrKk, nil, kT, &eJtWV)
+var s6Cq7 = f("ContainerOverrides", &iEeOH, &mEeOH, nil, kT, &e6Cq7)
+var sh3gl = f("DependsOn", &ie0eY, &me0eY, nil, kL, &eh3gl)
+var stwQw = f("Parameters", &iCUF1, &mCUF1, nil, kM, &etwQw)
+var s7AEm = s(&i7AEm, &m7AEm, nil, kT, &e7AEm)
+var sK3Jn = f("LogStreamName", &isFAF, nil, nil, ks, &eK3Jn)
+var sBSHl = f("Timestamp", &ihU8T, nil, nil, ks, &eBSHl)
+var sEm8b = s(&iEm8b, &mEm8b, nil, kT, &eEm8b)
+var spaYC = f("TaskDefinitionArn", &iOlch, nil, nil, ks, &epaYC)
+var sjPwI = f("TaskCount", &iEl8m, nil, nil, ki, &ejPwI)
+var sMl6H = f("LaunchType", &i0JhT, nil, nil, ks, &eMl6H)
+var sOnG1 = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &eOnG1)
+var sVYMu = f("PlatformVersion", &iLdlk, nil, nil, ks, &eVYMu)
+var sEzI3 = f("Group", &iLdlk, nil, nil, ks, &eEzI3)
+var sJdg1 = f("CapacityProviderStrategy", &ilY7e, &mlY7e, nil, kL, &eJdg1)
+var s0hjs = f("EnableECSManagedTags", &iQ92R, nil, nil, kz, &e0hjs)
+var sKRmu = f("EnableExecuteCommand", &iQ92R, nil, nil, kz, &eKRmu)
+var sqRAm = f("PlacementConstraints", &iYj86, &mYj86, nil, kL, &eqRAm)
+var sLKzQ = f("PlacementStrategy", &iRRCm, &mRRCm, nil, kL, &eLKzQ)
+var sg0mF = f("PropagateTags", &i8nEs, nil, nil, ks, &eg0mF)
+var spOtX = f("ReferenceId", &iF4W8, nil, &t13, ks, &epOtX)
+var sAmPt = f("Overrides", &iaZEc, &maZEc, nil, kT, &eAmPt)
+var sEpXZ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEpXZ)
+var sfMYd = s(&ifMYd, &mfMYd, nil, kT, &efMYd)
+var sSWSB = f("EndpointId", &iIpIK, nil, &t13, ks, &eSWSB)
+var sXR0z = f("DetailType", &iNlNL, nil, &t13, ks, &eXR0z)
+var ssCRo = f("Source", &i4rjy, nil, &t13, ks, &esCRo)
+var sxXl5 = f("Resources", &iVUIG, &mVUIG, nil, kL, &exXl5)
+var szBnJ = f("Time", &ihU8T, nil, nil, ks, &ezBnJ)
+var snc7U = s(&inc7U, &mnc7U, nil, kT, &enc7U)
+var sdsfl = f("PathParameterValues", &iTwR0, &mTwR0, nil, kL, &edsfl)
+var sWmez = f("HeaderParameters", &iovMs, &movMs, nil, kM, &eWmez)
+var s66s8 = f("QueryStringParameters", &iQZEV, &mQZEV, nil, kM, &e66s8)
+var stmiR = s(&itmiR, nil, nil, ks, &etmiR)
+var sCckl = s(&iCckl, &mCckl, nil, kT, &eCckl)
+var sHfsX = f("PartitionKey", &iEqO9, nil, &t13, ks, &eHfsX)
+var sSMYO = s(&iSMYO, &mSMYO, nil, kT, &eSMYO)
+var szqBq = f("InvocationType", &itmiR, nil, nil, ks, &ezqBq)
+var sKURt = s(&iKURt, &mKURt, nil, kT, &eKURt)
+var sCiAt = f("InputTemplate", &iRKCk, nil, &t13, ks, &eCiAt)
+var ssSTx = f("LambdaFunctionParameters", &iSMYO, &mSMYO, nil, kT, &esSTx)
+var shRLE = f("StepFunctionStateMachineParameters", &iajSw, &majSw, nil, kT, &ehRLE)
+var saKtT = f("KinesisStreamParameters", &iCckl, &mCckl, nil, kT, &eaKtT)
+var s9tFk = f("EcsTaskParameters", &iEm8b, &mEm8b, nil, kT, &e9tFk)
+var slg7R = f("BatchJobParameters", &igRJe, &mgRJe, nil, kT, &elg7R)
+var sN289 = f("SqsQueueParameters", &iUBNi, &mUBNi, nil, kT, &eN289)
+var seenT = f("HttpParameters", &inc7U, &mnc7U, nil, kT, &eeenT)
+var sc36G = f("RedshiftDataParameters", &iIN1a, &mIN1a, nil, kT, &ec36G)
+var st9Po = f("SageMakerPipelineParameters", &iXvU0, &mXvU0, nil, kT, &et9Po)
+var sO1OT = f("EventBridgeEventBusParameters", &ifMYd, &mfMYd, nil, kT, &eO1OT)
+var smBaF = f("CloudWatchLogsParameters", &i7AEm, &m7AEm, nil, kT, &emBaF)
+var sBUsN = f("TimestreamParameters", &ipGTz, &mpGTz, nil, kT, &eBUsN)
+var sIN1a = s(&iIN1a, &mIN1a, nil, kT, &eIN1a)
+var syGqp = f("SecretManagerArn", &iGGD0, nil, nil, ks, &eyGqp)
+var sXYJg = f("Database", &iJV0t, nil, &t13, ks, &eXYJg)
+var schoE = f("DbUser", &iFgtd, nil, &t13, ks, &echoE)
+var suU61 = f("StatementName", &iB59A, nil, &t13, ks, &euU61)
+var shISS = f("WithEvent", &iQ92R, nil, nil, kz, &ehISS)
+var siAYe = f("Sqls", &idWvS, &mdWvS, nil, kL, &eiAYe)
+var sXvU0 = s(&iXvU0, &mXvU0, nil, kT, &eXvU0)
+var sISwS = f("PipelineParameterList", &iMJog, &mMJog, nil, kL, &eISwS)
+var sUBNi = s(&iUBNi, &mUBNi, nil, kT, &eUBNi)
+var sFTVa = f("MessageGroupId", &iVbfo, nil, &t13, ks, &eFTVa)
+var svgCY = f("MessageDeduplicationId", &iHQOe, nil, &t13, ks, &evgCY)
+var sajSw = s(&iajSw, &majSw, nil, kT, &eajSw)
+var siw2V = f("InvocationType", &itmiR, nil, nil, ks, &eiw2V)
+var spGTz = s(&ipGTz, &mpGTz, nil, kT, &epGTz)
+var s6pU9 = f("TimeValue", &iCtJK, nil, nil, ks, &e6pU9)
+var szAMt = f("EpochTimeUnit", &ieWi8, nil, nil, ks, &ezAMt)
+var sy309 = f("TimeFieldType", &ih75Z, nil, nil, ks, &ey309)
+var sXcuV = f("TimestampFormat", &ir4vn, nil, nil, ks, &eXcuV)
+var siZvt = f("VersionValue", &i9RVR, nil, nil, ks, &eiZvt)
+var sLgFy = f("DimensionMappings", &iViKZ, &mViKZ, nil, kL, &eLgFy)
+var smeLd = f("SingleMeasureMappings", &i70sN, &m70sN, nil, kL, &emeLd)
+var sWqDL = f("MultiMeasureMappings", &iFFPL, &mFFPL, nil, kL, &eWqDL)
+var s7ENq = s(&i7ENq, &m7ENq, nil, kT, &e7ENq)
+var sptYu = f("type", &ihslp, nil, nil, ks, &eptYu)
+var stoMl = f("expression", &iWBRZ, nil, &t13, ks, &etoMl)
+var sWBRZ = s(&iWBRZ, nil, &t12, ks, &eWBRZ)
+var sYj86 = s(&iYj86, &mYj86, nil, kL, &eYj86)
+var sv7g1 = f("member", &i7ENq, &m7ENq, nil, kT, &ev7g1)
+var shslp = s(&ihslp, nil, nil, ks, &ehslp)
+var sRRCm = s(&iRRCm, &mRRCm, nil, kL, &eRRCm)
+var su6v2 = f("member", &iJSuE, &mJSuE, nil, kT, &eu6v2)
+var sJSuE = s(&iJSuE, &mJSuE, nil, kT, &eJSuE)
+var s4vDb = f("type", &iXfwy, nil, nil, ks, &e4vDb)
+var s59eT = f("field", &i2k11, nil, &t13, ks, &e59eT)
+var s2k11 = s(&i2k11, nil, &t12, ks, &e2k11)
+var sXfwy = s(&iXfwy, nil, nil, ks, &eXfwy)
+var s8nEs = s(&i8nEs, nil, nil, ks, &e8nEs)
+var s1z53 = s(&i1z53, nil, nil, ks, &e1z53)
+var sQZEV = s(&iQZEV, &mQZEV, nil, kM, &eQZEV)
+var sjlP4 = f("key", &i1z53, nil, nil, ks, &ejlP4)
+var s5A9V = f("value", &iFgoX, nil, &t13, ks, &e5A9V)
+var sFgoX = s(&iFgoX, nil, &t12, ks, &eFgoX)
+var sF4W8 = s(&iF4W8, nil, &t12, ks, &eF4W8)
+var sXGHO = s(&iXGHO, nil, nil, ks, &eXGHO)
+var s7f4V = s(&i7f4V, nil, nil, ks, &e7f4V)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var swJjE = s(&iwJjE, &mwJjE, nil, kT, &ewJjE)
+var sRZTL = f("BucketName", &iLdlk, nil, nil, ks, &eRZTL)
+var sJYcX = f("Prefix", &iLdlk, nil, nil, ks, &eJYcX)
+var sjmZG = f("BucketOwner", &iLdlk, nil, nil, ks, &ejmZG)
+var se2D1 = f("OutputFormat", &ihjAB, nil, nil, ks, &ee2D1)
+var sr1jd = s(&ir1jd, &mr1jd, nil, kT, &er1jd)
+var sVbeQ = f("BucketName", &iLdlk, nil, nil, ks, &eVbeQ)
+var sW56d = f("BucketOwner", &iLdlk, nil, nil, ks, &eW56d)
+var s7PYZ = f("OutputFormat", &ihjAB, nil, nil, ks, &e7PYZ)
+var s0ddh = f("Prefix", &iLdlk, nil, nil, ks, &e0ddh)
+var shjAB = s(&ihjAB, nil, nil, ks, &ehjAB)
+var s0zgA = s(&i0zgA, &m0zgA, nil, kT, &e0zgA)
+var sTLPP = f("Name", &iHHdX, nil, &t13, ks, &eTLPP)
+var soiMA = f("Value", &in8IT, nil, &t13, ks, &eoiMA)
+var sMJog = s(&iMJog, &mMJog, nil, kL, &eMJog)
+var sQAmt = f("member", &i0zgA, &m0zgA, nil, kT, &eQAmt)
+var sHHdX = s(&iHHdX, nil, &t12, ks, &eHHdX)
+var sn8IT = s(&in8IT, nil, &t12, ks, &en8IT)
+var sFeDE = s(&iFeDE, nil, nil, ks, &eFeDE)
+var sGGD0 = s(&iGGD0, nil, nil, ks, &eGGD0)
+var sGvya = s(&iGvya, nil, &t12, ks, &eGvya)
+var sGTa8 = s(&iGTa8, nil, &t12, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, &t13, ks, &e0WCH)
+var sj8jz = s(&ij8jz, &mj8jz, nil, kL, &ej8jz)
+var sBhaC = f("member", &iGvya, nil, &t13, ks, &eBhaC)
+var smsMR = s(&imsMR, &mmsMR, nil, kU, &emsMR)
+var sAcIF = f("BasicAuth", &iFeDE, nil, nil, ks, &eAcIF)
+var snyUd = f("SaslScram512Auth", &iFeDE, nil, nil, ks, &enyUd)
+var sxWPL = f("SaslScram256Auth", &iFeDE, nil, nil, ks, &exWPL)
+var s0FTg = f("ClientCertificateTlsAuth", &iFeDE, nil, nil, ks, &e0FTg)
+var sszoQ = s(&iszoQ, &mszoQ, nil, kT, &eszoQ)
+var sGuFW = f("Subnets", &iOzZV, &mOzZV, nil, kL, &eGuFW)
+var sqH6U = f("SecurityGroup", &iP7pJ, &mP7pJ, nil, kL, &eqH6U)
+var sOmyX = s(&iOmyX, nil, nil, ks, &eOmyX)
+var s0a0b = s(&i0a0b, &m0a0b, &t18, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sD69g = s(&iD69g, &mD69g, nil, kT, &eD69g)
+var sejkx = f("MeasureValue", &iGJO0, nil, nil, ks, &eejkx)
+var sGklh = f("MeasureValueType", &iqRXh, nil, nil, ks, &eGklh)
+var sm7WH = f("MeasureName", &iph9D, nil, nil, ks, &em7WH)
+var s70sN = s(&i70sN, &m70sN, nil, kL, &e70sN)
+var si4N6 = f("member", &iD69g, &mD69g, nil, kT, &ei4N6)
+var st5xG = s(&it5xG, nil, &t12, ks, &et5xG)
+var sdWvS = s(&idWvS, &mdWvS, nil, kL, &edWvS)
+var s3jOg = f("member", &it5xG, nil, &t13, ks, &e3jOg)
+var sB59A = s(&iB59A, nil, &t12, ks, &eB59A)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var sHQ0e = s(&iHQ0e, nil, &t12, ks, &eHQ0e)
+var speDF = s(&ipeDF, nil, &t12, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, &t13, ks, &evkqu)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &iHQ0e, nil, &t13, ks, &eF8Yu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, &t13, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, &t13, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, &t12, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t19, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t16, ki, &ezMF9)
+var sh75Z = s(&ih75Z, nil, nil, ks, &eh75Z)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sr4vn = s(&ir4vn, nil, nil, ks, &er4vn)
+var sCtJK = s(&iCtJK, nil, nil, ks, &eCtJK)
+var sfdpP = s(&ifdpP, &mfdpP, nil, kT, &efdpP)
+var sKBxc = f("Credentials", &iQysT, &mQysT, nil, kU, &eKBxc)
+var smkwx = f("BatchSize", &iGuqv, nil, nil, ki, &emkwx)
+var sizv0 = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &eizv0)
+var sWHgg = s(&iWHgg, &mWHgg, nil, kT, &eWHgg)
+var sAyBz = f("BatchSize", &iGuqv, nil, nil, ki, &eAyBz)
+var sZzoj = f("DeadLetterConfig", &iBNvO, &mBNvO, nil, kT, &eZzoj)
+var sHiFh = f("OnPartialBatchItemFailure", &iMbZ6, nil, nil, ks, &eHiFh)
+var scwiP = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &ecwiP)
+var sSsSJ = f("MaximumRecordAgeInSeconds", &iInDv, nil, nil, ki, &eSsSJ)
+var sq4jM = f("MaximumRetryAttempts", &ikwmA, nil, nil, ki, &eq4jM)
+var s4SVF = f("ParallelizationFactor", &iQIJ2, nil, nil, ki, &e4SVF)
+var sAzwq = s(&iAzwq, &mAzwq, nil, kT, &eAzwq)
+var sLezA = f("BatchSize", &iGuqv, nil, nil, ki, &eLezA)
+var sbm5C = f("DeadLetterConfig", &iBNvO, &mBNvO, nil, kT, &ebm5C)
+var sOdbJ = f("OnPartialBatchItemFailure", &iMbZ6, nil, nil, ks, &eOdbJ)
+var soHYh = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &eoHYh)
+var suMkP = f("MaximumRecordAgeInSeconds", &iInDv, nil, nil, ki, &euMkP)
+var sxK6A = f("MaximumRetryAttempts", &ikwmA, nil, nil, ki, &exK6A)
+var s87Bd = f("ParallelizationFactor", &iQIJ2, nil, nil, ki, &e87Bd)
+var swiCc = s(&iwiCc, &mwiCc, nil, kT, &ewiCc)
+var s5vrd = f("BatchSize", &iGuqv, nil, nil, ki, &e5vrd)
+var sGWes = f("Credentials", &iBhEt, &mBhEt, nil, kU, &eGWes)
+var svZfD = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &evZfD)
+var shW31 = s(&ihW31, &mhW31, nil, kT, &ehW31)
+var sdE3S = f("FilterCriteria", &iAieC, &mAieC, nil, kT, &edE3S)
+var smAfH = f("KinesisStreamParameters", &iAzwq, &mAzwq, nil, kT, &emAfH)
+var sOCnj = f("DynamoDBStreamParameters", &iWHgg, &mWHgg, nil, kT, &eOCnj)
+var sV5KZ = f("SqsQueueParameters", &ihx6d, &mhx6d, nil, kT, &eV5KZ)
+var scV4i = f("ActiveMQBrokerParameters", &ifdpP, &mfdpP, nil, kT, &ecV4i)
+var suSnP = f("RabbitMQBrokerParameters", &iZKXI, &mZKXI, nil, kT, &euSnP)
+var ssrva = f("ManagedStreamingKafkaParameters", &iwiCc, &mwiCc, nil, kT, &esrva)
+var sEM4l = f("SelfManagedKafkaParameters", &is15v, &ms15v, nil, kT, &eEM4l)
+var sZKXI = s(&iZKXI, &mZKXI, nil, kT, &eZKXI)
+var spyEl = f("Credentials", &iQysT, &mQysT, nil, kU, &epyEl)
+var sTZ9v = f("BatchSize", &iGuqv, nil, nil, ki, &eTZ9v)
+var sZe2n = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &eZe2n)
+var ss15v = s(&is15v, &ms15v, nil, kT, &es15v)
+var sQxtK = f("BatchSize", &iGuqv, nil, nil, ki, &eQxtK)
+var sKFv4 = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &eKFv4)
+var sjWez = f("Credentials", &imsMR, &mmsMR, nil, kU, &ejWez)
+var sVNjG = f("ServerRootCaCertificate", &iFeDE, nil, nil, ks, &eVNjG)
+var s92JZ = f("Vpc", &iszoQ, &mszoQ, nil, kT, &e92JZ)
+var shx6d = s(&ihx6d, &mhx6d, nil, kT, &ehx6d)
+var sSXTb = f("BatchSize", &iGuqv, nil, nil, ki, &eSXTb)
+var s9TPw = f("MaximumBatchingWindowInSeconds", &iqv91, nil, nil, ki, &e9TPw)
+var sPrAY = s(&iPrAY, nil, &t12, ks, &ePrAY)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iuPT3, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var s9RVR = s(&i9RVR, nil, nil, ks, &e9RVR)
+var sQ4Yp = s(&iQ4Yp, &mQ4Yp, nil, kT, &eQ4Yp)
+var sx42B = f("Name", &ivjCp, nil, &t21, ks, &ex42B)
+var s3nxq = f("Description", &ixULf, nil, &t13, ks, &e3nxq)
+var sEHDq = f("DesiredState", &iXGHO, nil, nil, ks, &eEHDq)
+var szs98 = f("Source", &iLjUw, nil, nil, ks, &ezs98)
+var s33sT = f("SourceParameters", &iX1xz, &mX1xz, nil, kT, &e33sT)
+var sjOJd = f("Enrichment", &inf7r, nil, nil, ks, &ejOJd)
+var s5XA1 = f("EnrichmentParameters", &icbn1, &mcbn1, nil, kT, &e5XA1)
+var srbgF = f("Target", &ic9eP, nil, nil, ks, &erbgF)
+var s4uje = f("TargetParameters", &iKURt, &mKURt, nil, kT, &e4uje)
+var s8u0R = f("RoleArn", &iRsV6, nil, nil, ks, &e8u0R)
+var sSoJh = f("Tags", &i3suJ, &m3suJ, nil, kM, &eSoJh)
+var s71f6 = f("LogConfiguration", &iHvSj, &mHvSj, nil, kT, &e71f6)
+var sLdET = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eLdET)
+var sfWmk = s(&ifWmk, &mfWmk, nil, kT, &efWmk)
+var shdb8 = f("Arn", &ih6AX, nil, nil, ks, &ehdb8)
+var swRx6 = f("Name", &ivjCp, nil, nil, ks, &ewRx6)
+var s7sYA = f("DesiredState", &iXGHO, nil, nil, ks, &e7sYA)
+var sSE6x = f("CurrentState", &iJ0W9, nil, nil, ks, &eSE6x)
+var sAOxf = f("CreationTime", &inIVj, nil, nil, kt, &eAOxf)
+var s64ug = f("LastModifiedTime", &inIVj, nil, nil, kt, &e64ug)
+var s5bqq = s(&i5bqq, &m5bqq, nil, kT, &e5bqq)
+var sz0So = f("Name", &ivjCp, nil, &t21, ks, &ez0So)
+var sfbIm = s(&ifbIm, &mfbIm, nil, kT, &efbIm)
+var sAvta = f("Arn", &ih6AX, nil, nil, ks, &eAvta)
+var s226n = f("Name", &ivjCp, nil, nil, ks, &e226n)
+var sY3HV = f("DesiredState", &i7f4V, nil, nil, ks, &eY3HV)
+var sYBze = f("CurrentState", &iJ0W9, nil, nil, ks, &eYBze)
+var szze3 = f("CreationTime", &inIVj, nil, nil, kt, &ezze3)
+var sAtoQ = f("LastModifiedTime", &inIVj, nil, nil, kt, &eAtoQ)
+var s97LP = s(&i97LP, &m97LP, nil, kT, &e97LP)
+var splQq = f("Name", &ivjCp, nil, &t21, ks, &eplQq)
+var sHDS5 = s(&iHDS5, &mHDS5, nil, kT, &eHDS5)
+var suTMi = f("Arn", &ih6AX, nil, nil, ks, &euTMi)
+var sUpZF = f("Name", &ivjCp, nil, nil, ks, &eUpZF)
+var szHVI = f("Description", &ixULf, nil, &t13, ks, &ezHVI)
+var sHTti = f("DesiredState", &i7f4V, nil, nil, ks, &eHTti)
+var s2wZf = f("CurrentState", &iJ0W9, nil, nil, ks, &e2wZf)
+var sOyd0 = f("StateReason", &iwM0p, nil, nil, ks, &eOyd0)
+var snToq = f("Source", &iLjUw, nil, nil, ks, &enToq)
+var sn5Br = f("SourceParameters", &iX1xz, &mX1xz, nil, kT, &en5Br)
+var sHKk8 = f("Enrichment", &inf7r, nil, nil, ks, &eHKk8)
+var sfbqN = f("EnrichmentParameters", &icbn1, &mcbn1, nil, kT, &efbqN)
+var saj3J = f("Target", &ic9eP, nil, nil, ks, &eaj3J)
+var siIGj = f("TargetParameters", &iKURt, &mKURt, nil, kT, &eiIGj)
+var sOOvG = f("RoleArn", &iRsV6, nil, nil, ks, &eOOvG)
+var s0s4K = f("Tags", &i3suJ, &m3suJ, nil, kM, &e0s4K)
+var sYoFA = f("CreationTime", &inIVj, nil, nil, kt, &eYoFA)
+var saqCK = f("LastModifiedTime", &inIVj, nil, nil, kt, &eaqCK)
+var sV3uN = f("LogConfiguration", &iKL9Q, &mKL9Q, nil, kT, &eV3uN)
+var szDeG = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &ezDeG)
+var s1dXg = s(&i1dXg, &m1dXg, nil, kT, &e1dXg)
+var s2gYs = f("NamePrefix", &ivjCp, nil, &t22, ks, &e2gYs)
+var st7Tn = f("DesiredState", &iXGHO, nil, &t23, ks, &et7Tn)
+var slXYA = f("CurrentState", &iJ0W9, nil, &t24, ks, &elXYA)
+var sajaB = f("SourcePrefix", &iL3Ec, nil, &t25, ks, &eajaB)
+var sstyn = f("TargetPrefix", &iL3Ec, nil, &t26, ks, &estyn)
+var sgcyz = f("NextToken", &iEW8R, nil, &t27, ks, &egcyz)
+var sduan = f("Limit", &iZVuM, nil, &t28, ki, &eduan)
+var sZ8vV = s(&iZ8vV, &mZ8vV, nil, kT, &eZ8vV)
+var sy6Nx = f("Pipes", &ichB7, &mchB7, nil, kL, &ey6Nx)
+var s9mFW = f("NextToken", &iEW8R, nil, &t13, ks, &e9mFW)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ih6AX, nil, &t21, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sG43a = s(&iG43a, &mG43a, nil, kT, &eG43a)
+var sPmjc = f("Name", &ivjCp, nil, &t21, ks, &ePmjc)
+var s0BMX = s(&i0BMX, &m0BMX, nil, kT, &e0BMX)
+var sX3L7 = f("Arn", &ih6AX, nil, nil, ks, &eX3L7)
+var s179T = f("Name", &ivjCp, nil, nil, ks, &e179T)
+var sjQ3F = f("DesiredState", &iXGHO, nil, nil, ks, &ejQ3F)
+var sETQ0 = f("CurrentState", &iJ0W9, nil, nil, ks, &eETQ0)
+var swr83 = f("CreationTime", &inIVj, nil, nil, kt, &ewr83)
+var stYLT = f("LastModifiedTime", &inIVj, nil, nil, kt, &etYLT)
+var sM1hA = s(&iM1hA, &mM1hA, nil, kT, &eM1hA)
+var sVioY = f("Name", &ivjCp, nil, &t21, ks, &eVioY)
+var sRKml = s(&iRKml, &mRKml, nil, kT, &eRKml)
+var sggtE = f("Arn", &ih6AX, nil, nil, ks, &eggtE)
+var s8JyK = f("Name", &ivjCp, nil, nil, ks, &e8JyK)
+var sARPN = f("DesiredState", &iXGHO, nil, nil, ks, &eARPN)
+var spRKp = f("CurrentState", &iJ0W9, nil, nil, ks, &epRKp)
+var syYhQ = f("CreationTime", &inIVj, nil, nil, kt, &eyYhQ)
+var sUufT = f("LastModifiedTime", &inIVj, nil, nil, kt, &eUufT)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ih6AX, nil, &t21, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ih6AX, nil, &t21, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t29, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var stBuS = s(&itBuS, &mtBuS, nil, kT, &etBuS)
+var sh7XO = f("Name", &ivjCp, nil, &t21, ks, &eh7XO)
+var sCSPI = f("Description", &ixULf, nil, &t13, ks, &eCSPI)
+var s813k = f("DesiredState", &iXGHO, nil, nil, ks, &e813k)
+var shIIM = f("SourceParameters", &ihW31, &mhW31, nil, kT, &ehIIM)
+var skdrr = f("Enrichment", &inf7r, nil, nil, ks, &ekdrr)
+var sWsyo = f("EnrichmentParameters", &icbn1, &mcbn1, nil, kT, &eWsyo)
+var sDHmZ = f("Target", &ic9eP, nil, nil, ks, &eDHmZ)
+var sY6C1 = f("TargetParameters", &iKURt, &mKURt, nil, kT, &eY6C1)
+var s59L9 = f("RoleArn", &iRsV6, nil, nil, ks, &e59L9)
+var sdiAR = f("LogConfiguration", &iHvSj, &mHvSj, nil, kT, &ediAR)
+var sXuoH = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eXuoH)
+var sNz9S = s(&iNz9S, &mNz9S, nil, kT, &eNz9S)
+var smGb6 = f("Arn", &ih6AX, nil, nil, ks, &emGb6)
+var sQ2mW = f("Name", &ivjCp, nil, nil, ks, &eQ2mW)
+var sgP88 = f("DesiredState", &iXGHO, nil, nil, ks, &egP88)
+var sui7K = f("CurrentState", &iJ0W9, nil, nil, ks, &eui7K)
+var sM6nk = f("CreationTime", &inIVj, nil, nil, kt, &eM6nk)
+var sAlb7 = f("LastModifiedTime", &inIVj, nil, nil, kt, &eAlb7)
+
+var CreatePipe = &s3yBe
+
+var DeletePipe = &sOQ5U
+
+var DescribePipe = &skq9s
+
+var ListPipes = &sR78u
+
+var ListTagsForResource = &sM9Sf
+
+var StartPipe = &sfalD
+
+var StopPipe = &sFzTP
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePipe = &s39f6
+
+var _Pipes = &snTEP
+
+var _Arn = &sc9eP
+
+var _ArnOrJsonPath = &sOlch
+
+var _ArnOrUrl = &sLjUw
+
+var _AssignPublicIp = &seaF5
+
+var AwsVpcConfiguration = &sBzuM
+var AwsVpcConfiguration_Subnets = &sU6p3
+var AwsVpcConfiguration_SecurityGroups = &sYi19
+var AwsVpcConfiguration_AssignPublicIp = &srrxV
+
+var BatchArrayProperties = &sj54D
+var BatchArrayProperties_Size = &sexrA
+
+var _BatchArraySize = &sIkON
+
+var BatchContainerOverrides = &sEeOH
+var BatchContainerOverrides_Command = &sfWHM
+var BatchContainerOverrides_Environment = &smYWG
+var BatchContainerOverrides_InstanceType = &sofj8
+var BatchContainerOverrides_ResourceRequirements = &sMxME
+
+var _BatchDependsOn = &se0eY
+var _BatchDependsOn_member = &sh4SI
+
+var BatchEnvironmentVariable = &sX5xb
+var BatchEnvironmentVariable_Name = &sSEAd
+var BatchEnvironmentVariable_Value = &sz0g8
+
+var _BatchEnvironmentVariableList = &sPXYz
+var _BatchEnvironmentVariableList_member = &s5anC
+
+var BatchJobDependency = &sw0Ak
+var BatchJobDependency_JobId = &s2Tkm
+var BatchJobDependency_Type = &sazdm
+
+var _BatchJobDependencyType = &s1KIi
+
+var _BatchParametersMap = &sCUF1
+var _BatchParametersMap_key = &s9Dpt
+var _BatchParametersMap_value = &smVWs
+
+var BatchResourceRequirement = &swmxd
+var BatchResourceRequirement_Type = &sNgB6
+var BatchResourceRequirement_Value = &sCNkD
+
+var _BatchResourceRequirementsList = &szVyR
+var _BatchResourceRequirementsList_member = &svOhZ
+
+var _BatchResourceRequirementType = &srb33
+
+var _BatchRetryAttempts = &sQXNx
+
+var BatchRetryStrategy = &syrKk
+var BatchRetryStrategy_Attempts = &sCZaW
+
+var _Boolean = &sQ92R
+
+var _CapacityProvider = &s1UtH
+
+var _CapacityProviderStrategy = &slY7e
+var _CapacityProviderStrategy_member = &sD17U
+
+var CapacityProviderStrategyItem = &s6CnT
+var CapacityProviderStrategyItem_capacityProvider = &suNuc
+var CapacityProviderStrategyItem_weight = &sFTwF
+var CapacityProviderStrategyItem_base = &soTvd
+
+var _CapacityProviderStrategyItemBase = &st4kq
+
+var _CapacityProviderStrategyItemWeight = &scESZ
+
+var _CloudwatchLogGroupArn = &sUbma
+
+var CloudwatchLogsLogDestination = &srDF9
+var CloudwatchLogsLogDestination_LogGroupArn = &s9HDO
+
+var CloudwatchLogsLogDestinationParameters = &swV2p
+var CloudwatchLogsLogDestinationParameters_LogGroupArn = &s45zt
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _Database = &sJV0t
+
+var _DbUser = &sFgtd
+
+var DeadLetterConfig = &sBNvO
+var DeadLetterConfig_Arn = &sTZgt
+
+var DimensionMapping = &sas4p
+var DimensionMapping_DimensionValue = &swHGA
+var DimensionMapping_DimensionValueType = &svw63
+var DimensionMapping_DimensionName = &sOWUl
+
+var _DimensionMappings = &sViKZ
+var _DimensionMappings_member = &sUPPR
+
+var _DimensionName = &sy29z
+
+var _DimensionValue = &sFPtP
+
+var _DimensionValueType = &sM9jn
+
+var _DynamoDBStreamStartPosition = &svnwA
+
+var EcsContainerOverride = &sFYXM
+var EcsContainerOverride_Command = &sgKSc
+var EcsContainerOverride_Cpu = &szfFy
+var EcsContainerOverride_Environment = &sBbFE
+var EcsContainerOverride_EnvironmentFiles = &s8A0c
+var EcsContainerOverride_Memory = &sQq2q
+var EcsContainerOverride_MemoryReservation = &st4Yv
+var EcsContainerOverride_Name = &sBuRg
+var EcsContainerOverride_ResourceRequirements = &sUGEY
+
+var _EcsContainerOverrideList = &s55OB
+var _EcsContainerOverrideList_member = &s0MLc
+
+var EcsEnvironmentFile = &sZVDy
+var EcsEnvironmentFile_type = &s2Fpa
+var EcsEnvironmentFile_value = &srb44
+
+var _EcsEnvironmentFileList = &sFUvY
+var _EcsEnvironmentFileList_member = &sdahC
+
+var _EcsEnvironmentFileType = &sJ91b
+
+var EcsEnvironmentVariable = &sFs3W
+var EcsEnvironmentVariable_name = &shxUB
+var EcsEnvironmentVariable_value = &sqfVc
+
+var _EcsEnvironmentVariableList = &stXQC
+var _EcsEnvironmentVariableList_member = &sMeuF
+
+var EcsEphemeralStorage = &s7A9S
+var EcsEphemeralStorage_sizeInGiB = &sQp3c
+
+var EcsInferenceAcceleratorOverride = &sfATV
+var EcsInferenceAcceleratorOverride_deviceName = &sEJW8
+var EcsInferenceAcceleratorOverride_deviceType = &se5o8
+
+var _EcsInferenceAcceleratorOverrideList = &sGbMo
+var _EcsInferenceAcceleratorOverrideList_member = &sQuvD
+
+var EcsResourceRequirement = &s4tki
+var EcsResourceRequirement_type = &si34v
+var EcsResourceRequirement_value = &shtkO
+
+var _EcsResourceRequirementsList = &stVEZ
+var _EcsResourceRequirementsList_member = &swXLK
+
+var _EcsResourceRequirementType = &sdvyL
+
+var EcsTaskOverride = &saZEc
+var EcsTaskOverride_ContainerOverrides = &sgqeh
+var EcsTaskOverride_Cpu = &sCapK
+var EcsTaskOverride_EphemeralStorage = &sTCQH
+var EcsTaskOverride_ExecutionRoleArn = &sVkLr
+var EcsTaskOverride_InferenceAcceleratorOverrides = &sfZ0j
+var EcsTaskOverride_Memory = &sPJ18
+var EcsTaskOverride_TaskRoleArn = &sMq0L
+
+var _EndpointString = &scBDs
+
+var _EphemeralStorageSize = &s7gC6
+
+var _EpochTimeUnit = &seWi8
+
+var _ErrorMessage = &suPT3
+
+var _EventBridgeDetailType = &sNlNL
+
+var _EventBridgeEndpointId = &sIpIK
+
+var _EventBridgeEventResourceList = &sVUIG
+var _EventBridgeEventResourceList_member = &s9m53
+
+var _EventBridgeEventSource = &s4rjy
+
+var _EventPattern = &slLa6
+
+var Filter = &sq2Rq
+var Filter_Pattern = &sIXdy
+
+var FilterCriteria = &sAieC
+var FilterCriteria_Filters = &shs9b
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FirehoseArn = &sYFjy
+
+var FirehoseLogDestination = &sXYNI
+var FirehoseLogDestination_DeliveryStreamArn = &st3Js
+
+var FirehoseLogDestinationParameters = &szhcT
+var FirehoseLogDestinationParameters_DeliveryStreamArn = &sQJ1i
+
+var _HeaderKey = &sktW4
+
+var _HeaderParametersMap = &sovMs
+var _HeaderParametersMap_key = &sZGjX
+var _HeaderParametersMap_value = &shL2p
+
+var _HeaderValue = &skY0n
+
+var _IncludeExecutionData = &sTuMJ
+var _IncludeExecutionData_member = &swvwe
+
+var _IncludeExecutionDataOption = &soB0g
+
+var _InputTemplate = &sRKCk
+
+var InternalException = &sWH49
+var InternalException_message = &slXjA
+var InternalException_retryAfterSeconds = &s7FR3
+
+var _JsonPath = &shU8T
+
+var _KafkaBootstrapServers = &sEckm
+var _KafkaBootstrapServers_member = &sAXkU
+
+var _KafkaTopicName = &sj9Xs
+
+var _KinesisPartitionKey = &sEqO9
+
+var _KinesisStreamStartPosition = &smbCS
+
+var _KmsKeyIdentifier = &sBctP
+
+var _LaunchType = &s0JhT
+
+var _LimitMax10 = &sQIJ2
+
+var _LimitMax100 = &sZVuM
+
+var _LimitMax10000 = &sGuqv
+
+var _LimitMin1 = &sEl8m
+
+var _LogLevel = &sPhyh
+
+var _LogStreamName = &ssFAF
+
+var _MaximumBatchingWindowInSeconds = &sqv91
+
+var _MaximumRecordAgeInSeconds = &sInDv
+
+var _MaximumRetryAttemptsESM = &skwmA
+
+var _MeasureName = &sph9D
+
+var _MeasureValue = &sGJO0
+
+var _MeasureValueType = &sqRXh
+
+var _MessageDeduplicationId = &sHQOe
+
+var _MessageGroupId = &sVbfo
+
+var MQBrokerAccessCredentials = &sQysT
+var MQBrokerAccessCredentials_BasicAuth = &shK68
+
+var _MQBrokerQueueName = &syuKv
+
+var MSKAccessCredentials = &sBhEt
+var MSKAccessCredentials_SaslScram512Auth = &s6GZW
+var MSKAccessCredentials_ClientCertificateTlsAuth = &szkoA
+
+var _MSKStartPosition = &s0t9T
+
+var MultiMeasureAttributeMapping = &sajl4
+var MultiMeasureAttributeMapping_MeasureValue = &sLoHY
+var MultiMeasureAttributeMapping_MeasureValueType = &sLXNB
+var MultiMeasureAttributeMapping_MultiMeasureAttributeName = &smrqe
+
+var _MultiMeasureAttributeMappings = &s42JZ
+var _MultiMeasureAttributeMappings_member = &sYMjp
+
+var _MultiMeasureAttributeName = &szodX
+
+var MultiMeasureMapping = &slSO9
+var MultiMeasureMapping_MultiMeasureName = &sOGvb
+var MultiMeasureMapping_MultiMeasureAttributeMappings = &sOHcC
+
+var _MultiMeasureMappings = &sFFPL
+var _MultiMeasureMappings_member = &stDXH
+
+var _MultiMeasureName = &smfI4
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_awsvpcConfiguration = &sxVqs
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _OnPartialBatchItemFailureStreams = &sMbZ6
+
+var _OptionalArn = &snf7r
+
+var _PathParameter = &sKhTb
+
+var _PathParameterList = &sTwR0
+var _PathParameterList_member = &sWNNR
+
+var Pipe = &sIif4
+var Pipe_Name = &stnS8
+var Pipe_Arn = &sPhKi
+var Pipe_DesiredState = &s1v7K
+var Pipe_CurrentState = &srZ4H
+var Pipe_StateReason = &sfo64
+var Pipe_CreationTime = &sNY2H
+var Pipe_LastModifiedTime = &sDUtI
+var Pipe_Source = &slGFr
+var Pipe_Target = &sniGN
+var Pipe_Enrichment = &slTLQ
+
+var _PipeArn = &sh6AX
+
+var _PipeDescription = &sxULf
+
+var PipeEnrichmentHttpParameters = &sOrHA
+var PipeEnrichmentHttpParameters_PathParameterValues = &s4bWR
+var PipeEnrichmentHttpParameters_HeaderParameters = &sAPkJ
+var PipeEnrichmentHttpParameters_QueryStringParameters = &sYimo
+
+var PipeEnrichmentParameters = &scbn1
+var PipeEnrichmentParameters_InputTemplate = &sWjsJ
+var PipeEnrichmentParameters_HttpParameters = &s45Wf
+
+var _PipeList = &schB7
+var _PipeList_member = &sjOTd
+
+var PipeLogConfiguration = &sKL9Q
+var PipeLogConfiguration_S3LogDestination = &s0dyG
+var PipeLogConfiguration_FirehoseLogDestination = &sZsr5
+var PipeLogConfiguration_CloudwatchLogsLogDestination = &stR6z
+var PipeLogConfiguration_Level = &sMF6y
+var PipeLogConfiguration_IncludeExecutionData = &soo3U
+
+var PipeLogConfigurationParameters = &sHvSj
+var PipeLogConfigurationParameters_S3LogDestination = &soEqZ
+var PipeLogConfigurationParameters_FirehoseLogDestination = &si8Lc
+var PipeLogConfigurationParameters_CloudwatchLogsLogDestination = &syr8m
+var PipeLogConfigurationParameters_Level = &sKZ4i
+var PipeLogConfigurationParameters_IncludeExecutionData = &sBPpb
+
+var _PipeName = &svjCp
+
+var PipeSourceActiveMQBrokerParameters = &syMSV
+var PipeSourceActiveMQBrokerParameters_Credentials = &sCFyA
+var PipeSourceActiveMQBrokerParameters_QueueName = &swfSc
+var PipeSourceActiveMQBrokerParameters_BatchSize = &ssgYS
+var PipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds = &sfdKy
+
+var PipeSourceDynamoDBStreamParameters = &s9QzG
+var PipeSourceDynamoDBStreamParameters_BatchSize = &sbAyw
+var PipeSourceDynamoDBStreamParameters_DeadLetterConfig = &sF8IG
+var PipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure = &sMpH2
+var PipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds = &s2myb
+var PipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds = &sp8X6
+var PipeSourceDynamoDBStreamParameters_MaximumRetryAttempts = &s6Xhe
+var PipeSourceDynamoDBStreamParameters_ParallelizationFactor = &sGShi
+var PipeSourceDynamoDBStreamParameters_StartingPosition = &socom
+
+var PipeSourceKinesisStreamParameters = &svyAl
+var PipeSourceKinesisStreamParameters_BatchSize = &sHtgf
+var PipeSourceKinesisStreamParameters_DeadLetterConfig = &sbPGB
+var PipeSourceKinesisStreamParameters_OnPartialBatchItemFailure = &slzzU
+var PipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds = &skmQM
+var PipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds = &sQsWF
+var PipeSourceKinesisStreamParameters_MaximumRetryAttempts = &sOwcP
+var PipeSourceKinesisStreamParameters_ParallelizationFactor = &saKnK
+var PipeSourceKinesisStreamParameters_StartingPosition = &sGJW6
+var PipeSourceKinesisStreamParameters_StartingPositionTimestamp = &s7UG0
+
+var PipeSourceManagedStreamingKafkaParameters = &sSgxz
+var PipeSourceManagedStreamingKafkaParameters_TopicName = &sVvfW
+var PipeSourceManagedStreamingKafkaParameters_StartingPosition = &stZZh
+var PipeSourceManagedStreamingKafkaParameters_BatchSize = &s50iP
+var PipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds = &s6Mx3
+var PipeSourceManagedStreamingKafkaParameters_ConsumerGroupID = &sxCPr
+var PipeSourceManagedStreamingKafkaParameters_Credentials = &sEnM5
+
+var PipeSourceParameters = &sX1xz
+var PipeSourceParameters_FilterCriteria = &sKeSh
+var PipeSourceParameters_KinesisStreamParameters = &sQU8x
+var PipeSourceParameters_DynamoDBStreamParameters = &s8OKy
+var PipeSourceParameters_SqsQueueParameters = &sF3O9
+var PipeSourceParameters_ActiveMQBrokerParameters = &snTOg
+var PipeSourceParameters_RabbitMQBrokerParameters = &sZwM8
+var PipeSourceParameters_ManagedStreamingKafkaParameters = &sRB6B
+var PipeSourceParameters_SelfManagedKafkaParameters = &sxNDC
+
+var PipeSourceRabbitMQBrokerParameters = &sqC0y
+var PipeSourceRabbitMQBrokerParameters_Credentials = &sSL2N
+var PipeSourceRabbitMQBrokerParameters_QueueName = &s43L5
+var PipeSourceRabbitMQBrokerParameters_VirtualHost = &sB0w7
+var PipeSourceRabbitMQBrokerParameters_BatchSize = &spDdF
+var PipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds = &sCNWv
+
+var PipeSourceSelfManagedKafkaParameters = &skA3n
+var PipeSourceSelfManagedKafkaParameters_TopicName = &sHaFy
+var PipeSourceSelfManagedKafkaParameters_StartingPosition = &stu29
+var PipeSourceSelfManagedKafkaParameters_AdditionalBootstrapServers = &sprtQ
+var PipeSourceSelfManagedKafkaParameters_BatchSize = &s2Eai
+var PipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds = &suL2D
+var PipeSourceSelfManagedKafkaParameters_ConsumerGroupID = &snJ03
+var PipeSourceSelfManagedKafkaParameters_Credentials = &skFnN
+var PipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate = &sJ62g
+var PipeSourceSelfManagedKafkaParameters_Vpc = &sMvoE
+
+var PipeSourceSqsQueueParameters = &siieN
+var PipeSourceSqsQueueParameters_BatchSize = &s4N3J
+var PipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds = &smGR4
+
+var _PipeState = &sJ0W9
+
+var _PipeStateReason = &swM0p
+
+var PipeTargetBatchJobParameters = &sgRJe
+var PipeTargetBatchJobParameters_JobDefinition = &sCTeS
+var PipeTargetBatchJobParameters_JobName = &sUeqO
+var PipeTargetBatchJobParameters_ArrayProperties = &sCnGj
+var PipeTargetBatchJobParameters_RetryStrategy = &sJtWV
+var PipeTargetBatchJobParameters_ContainerOverrides = &s6Cq7
+var PipeTargetBatchJobParameters_DependsOn = &sh3gl
+var PipeTargetBatchJobParameters_Parameters = &stwQw
+
+var PipeTargetCloudWatchLogsParameters = &s7AEm
+var PipeTargetCloudWatchLogsParameters_LogStreamName = &sK3Jn
+var PipeTargetCloudWatchLogsParameters_Timestamp = &sBSHl
+
+var PipeTargetEcsTaskParameters = &sEm8b
+var PipeTargetEcsTaskParameters_TaskDefinitionArn = &spaYC
+var PipeTargetEcsTaskParameters_TaskCount = &sjPwI
+var PipeTargetEcsTaskParameters_LaunchType = &sMl6H
+var PipeTargetEcsTaskParameters_NetworkConfiguration = &sOnG1
+var PipeTargetEcsTaskParameters_PlatformVersion = &sVYMu
+var PipeTargetEcsTaskParameters_Group = &sEzI3
+var PipeTargetEcsTaskParameters_CapacityProviderStrategy = &sJdg1
+var PipeTargetEcsTaskParameters_EnableECSManagedTags = &s0hjs
+var PipeTargetEcsTaskParameters_EnableExecuteCommand = &sKRmu
+var PipeTargetEcsTaskParameters_PlacementConstraints = &sqRAm
+var PipeTargetEcsTaskParameters_PlacementStrategy = &sLKzQ
+var PipeTargetEcsTaskParameters_PropagateTags = &sg0mF
+var PipeTargetEcsTaskParameters_ReferenceId = &spOtX
+var PipeTargetEcsTaskParameters_Overrides = &sAmPt
+var PipeTargetEcsTaskParameters_Tags = &sEpXZ
+
+var PipeTargetEventBridgeEventBusParameters = &sfMYd
+var PipeTargetEventBridgeEventBusParameters_EndpointId = &sSWSB
+var PipeTargetEventBridgeEventBusParameters_DetailType = &sXR0z
+var PipeTargetEventBridgeEventBusParameters_Source = &ssCRo
+var PipeTargetEventBridgeEventBusParameters_Resources = &sxXl5
+var PipeTargetEventBridgeEventBusParameters_Time = &szBnJ
+
+var PipeTargetHttpParameters = &snc7U
+var PipeTargetHttpParameters_PathParameterValues = &sdsfl
+var PipeTargetHttpParameters_HeaderParameters = &sWmez
+var PipeTargetHttpParameters_QueryStringParameters = &s66s8
+
+var _PipeTargetInvocationType = &stmiR
+
+var PipeTargetKinesisStreamParameters = &sCckl
+var PipeTargetKinesisStreamParameters_PartitionKey = &sHfsX
+
+var PipeTargetLambdaFunctionParameters = &sSMYO
+var PipeTargetLambdaFunctionParameters_InvocationType = &szqBq
+
+var PipeTargetParameters = &sKURt
+var PipeTargetParameters_InputTemplate = &sCiAt
+var PipeTargetParameters_LambdaFunctionParameters = &ssSTx
+var PipeTargetParameters_StepFunctionStateMachineParameters = &shRLE
+var PipeTargetParameters_KinesisStreamParameters = &saKtT
+var PipeTargetParameters_EcsTaskParameters = &s9tFk
+var PipeTargetParameters_BatchJobParameters = &slg7R
+var PipeTargetParameters_SqsQueueParameters = &sN289
+var PipeTargetParameters_HttpParameters = &seenT
+var PipeTargetParameters_RedshiftDataParameters = &sc36G
+var PipeTargetParameters_SageMakerPipelineParameters = &st9Po
+var PipeTargetParameters_EventBridgeEventBusParameters = &sO1OT
+var PipeTargetParameters_CloudWatchLogsParameters = &smBaF
+var PipeTargetParameters_TimestreamParameters = &sBUsN
+
+var PipeTargetRedshiftDataParameters = &sIN1a
+var PipeTargetRedshiftDataParameters_SecretManagerArn = &syGqp
+var PipeTargetRedshiftDataParameters_Database = &sXYJg
+var PipeTargetRedshiftDataParameters_DbUser = &schoE
+var PipeTargetRedshiftDataParameters_StatementName = &suU61
+var PipeTargetRedshiftDataParameters_WithEvent = &shISS
+var PipeTargetRedshiftDataParameters_Sqls = &siAYe
+
+var PipeTargetSageMakerPipelineParameters = &sXvU0
+var PipeTargetSageMakerPipelineParameters_PipelineParameterList = &sISwS
+
+var PipeTargetSqsQueueParameters = &sUBNi
+var PipeTargetSqsQueueParameters_MessageGroupId = &sFTVa
+var PipeTargetSqsQueueParameters_MessageDeduplicationId = &svgCY
+
+var PipeTargetStateMachineParameters = &sajSw
+var PipeTargetStateMachineParameters_InvocationType = &siw2V
+
+var PipeTargetTimestreamParameters = &spGTz
+var PipeTargetTimestreamParameters_TimeValue = &s6pU9
+var PipeTargetTimestreamParameters_EpochTimeUnit = &szAMt
+var PipeTargetTimestreamParameters_TimeFieldType = &sy309
+var PipeTargetTimestreamParameters_TimestampFormat = &sXcuV
+var PipeTargetTimestreamParameters_VersionValue = &siZvt
+var PipeTargetTimestreamParameters_DimensionMappings = &sLgFy
+var PipeTargetTimestreamParameters_SingleMeasureMappings = &smeLd
+var PipeTargetTimestreamParameters_MultiMeasureMappings = &sWqDL
+
+var PlacementConstraint = &s7ENq
+var PlacementConstraint_type = &sptYu
+var PlacementConstraint_expression = &stoMl
+
+var _PlacementConstraintExpression = &sWBRZ
+
+var _PlacementConstraints = &sYj86
+var _PlacementConstraints_member = &sv7g1
+
+var _PlacementConstraintType = &shslp
+
+var _PlacementStrategies = &sRRCm
+var _PlacementStrategies_member = &su6v2
+
+var PlacementStrategy = &sJSuE
+var PlacementStrategy_type = &s4vDb
+var PlacementStrategy_field = &s59eT
+
+var _PlacementStrategyField = &s2k11
+
+var _PlacementStrategyType = &sXfwy
+
+var _PropagateTags = &s8nEs
+
+var _QueryStringKey = &s1z53
+
+var _QueryStringParametersMap = &sQZEV
+var _QueryStringParametersMap_key = &sjlP4
+var _QueryStringParametersMap_value = &s5A9V
+
+var _QueryStringValue = &sFgoX
+
+var _ReferenceId = &sF4W8
+
+var _RequestedPipeState = &sXGHO
+
+var _RequestedPipeStateDescribeResponse = &s7f4V
+
+var _ResourceArn = &sL3Ec
+
+var _RoleArn = &sRsV6
+
+var S3LogDestination = &swJjE
+var S3LogDestination_BucketName = &sRZTL
+var S3LogDestination_Prefix = &sJYcX
+var S3LogDestination_BucketOwner = &sjmZG
+var S3LogDestination_OutputFormat = &se2D1
+
+var S3LogDestinationParameters = &sr1jd
+var S3LogDestinationParameters_BucketName = &sVbeQ
+var S3LogDestinationParameters_BucketOwner = &sW56d
+var S3LogDestinationParameters_OutputFormat = &s7PYZ
+var S3LogDestinationParameters_Prefix = &s0ddh
+
+var _S3OutputFormat = &shjAB
+
+var SageMakerPipelineParameter = &s0zgA
+var SageMakerPipelineParameter_Name = &sTLPP
+var SageMakerPipelineParameter_Value = &soiMA
+
+var _SageMakerPipelineParameterList = &sMJog
+var _SageMakerPipelineParameterList_member = &sQAmt
+
+var _SageMakerPipelineParameterName = &sHHdX
+
+var _SageMakerPipelineParameterValue = &sn8IT
+
+var _SecretManagerArn = &sFeDE
+
+var _SecretManagerArnOrJsonPath = &sGGD0
+
+var _SecurityGroup = &sGvya
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SecurityGroups = &sj8jz
+var _SecurityGroups_member = &sBhaC
+
+var SelfManagedKafkaAccessConfigurationCredentials = &smsMR
+var SelfManagedKafkaAccessConfigurationCredentials_BasicAuth = &sAcIF
+var SelfManagedKafkaAccessConfigurationCredentials_SaslScram512Auth = &snyUd
+var SelfManagedKafkaAccessConfigurationCredentials_SaslScram256Auth = &sxWPL
+var SelfManagedKafkaAccessConfigurationCredentials_ClientCertificateTlsAuth = &s0FTg
+
+var SelfManagedKafkaAccessConfigurationVpc = &sszoQ
+var SelfManagedKafkaAccessConfigurationVpc_Subnets = &sGuFW
+var SelfManagedKafkaAccessConfigurationVpc_SecurityGroup = &sqH6U
+
+var _SelfManagedKafkaStartPosition = &sOmyX
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SingleMeasureMapping = &sD69g
+var SingleMeasureMapping_MeasureValue = &sejkx
+var SingleMeasureMapping_MeasureValueType = &sGklh
+var SingleMeasureMapping_MeasureName = &sm7WH
+
+var _SingleMeasureMappings = &s70sN
+var _SingleMeasureMappings_member = &si4N6
+
+var _Sql = &st5xG
+
+var _Sqls = &sdWvS
+var _Sqls_member = &s3jOg
+
+var _StatementName = &sB59A
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _Subnet = &sHQ0e
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _TimeFieldType = &sh75Z
+
+var _Timestamp = &snIVj
+
+var _TimestampFormat = &sr4vn
+
+var _TimeValue = &sCtJK
+
+var UpdatePipeSourceActiveMQBrokerParameters = &sfdpP
+var UpdatePipeSourceActiveMQBrokerParameters_Credentials = &sKBxc
+var UpdatePipeSourceActiveMQBrokerParameters_BatchSize = &smkwx
+var UpdatePipeSourceActiveMQBrokerParameters_MaximumBatchingWindowInSeconds = &sizv0
+
+var UpdatePipeSourceDynamoDBStreamParameters = &sWHgg
+var UpdatePipeSourceDynamoDBStreamParameters_BatchSize = &sAyBz
+var UpdatePipeSourceDynamoDBStreamParameters_DeadLetterConfig = &sZzoj
+var UpdatePipeSourceDynamoDBStreamParameters_OnPartialBatchItemFailure = &sHiFh
+var UpdatePipeSourceDynamoDBStreamParameters_MaximumBatchingWindowInSeconds = &scwiP
+var UpdatePipeSourceDynamoDBStreamParameters_MaximumRecordAgeInSeconds = &sSsSJ
+var UpdatePipeSourceDynamoDBStreamParameters_MaximumRetryAttempts = &sq4jM
+var UpdatePipeSourceDynamoDBStreamParameters_ParallelizationFactor = &s4SVF
+
+var UpdatePipeSourceKinesisStreamParameters = &sAzwq
+var UpdatePipeSourceKinesisStreamParameters_BatchSize = &sLezA
+var UpdatePipeSourceKinesisStreamParameters_DeadLetterConfig = &sbm5C
+var UpdatePipeSourceKinesisStreamParameters_OnPartialBatchItemFailure = &sOdbJ
+var UpdatePipeSourceKinesisStreamParameters_MaximumBatchingWindowInSeconds = &soHYh
+var UpdatePipeSourceKinesisStreamParameters_MaximumRecordAgeInSeconds = &suMkP
+var UpdatePipeSourceKinesisStreamParameters_MaximumRetryAttempts = &sxK6A
+var UpdatePipeSourceKinesisStreamParameters_ParallelizationFactor = &s87Bd
+
+var UpdatePipeSourceManagedStreamingKafkaParameters = &swiCc
+var UpdatePipeSourceManagedStreamingKafkaParameters_BatchSize = &s5vrd
+var UpdatePipeSourceManagedStreamingKafkaParameters_Credentials = &sGWes
+var UpdatePipeSourceManagedStreamingKafkaParameters_MaximumBatchingWindowInSeconds = &svZfD
+
+var UpdatePipeSourceParameters = &shW31
+var UpdatePipeSourceParameters_FilterCriteria = &sdE3S
+var UpdatePipeSourceParameters_KinesisStreamParameters = &smAfH
+var UpdatePipeSourceParameters_DynamoDBStreamParameters = &sOCnj
+var UpdatePipeSourceParameters_SqsQueueParameters = &sV5KZ
+var UpdatePipeSourceParameters_ActiveMQBrokerParameters = &scV4i
+var UpdatePipeSourceParameters_RabbitMQBrokerParameters = &suSnP
+var UpdatePipeSourceParameters_ManagedStreamingKafkaParameters = &ssrva
+var UpdatePipeSourceParameters_SelfManagedKafkaParameters = &sEM4l
+
+var UpdatePipeSourceRabbitMQBrokerParameters = &sZKXI
+var UpdatePipeSourceRabbitMQBrokerParameters_Credentials = &spyEl
+var UpdatePipeSourceRabbitMQBrokerParameters_BatchSize = &sTZ9v
+var UpdatePipeSourceRabbitMQBrokerParameters_MaximumBatchingWindowInSeconds = &sZe2n
+
+var UpdatePipeSourceSelfManagedKafkaParameters = &ss15v
+var UpdatePipeSourceSelfManagedKafkaParameters_BatchSize = &sQxtK
+var UpdatePipeSourceSelfManagedKafkaParameters_MaximumBatchingWindowInSeconds = &sKFv4
+var UpdatePipeSourceSelfManagedKafkaParameters_Credentials = &sjWez
+var UpdatePipeSourceSelfManagedKafkaParameters_ServerRootCaCertificate = &sVNjG
+var UpdatePipeSourceSelfManagedKafkaParameters_Vpc = &s92JZ
+
+var UpdatePipeSourceSqsQueueParameters = &shx6d
+var UpdatePipeSourceSqsQueueParameters_BatchSize = &sSXTb
+var UpdatePipeSourceSqsQueueParameters_MaximumBatchingWindowInSeconds = &s9TPw
+
+var _URI = &sPrAY
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _VersionValue = &s9RVR
+
+var CreatePipeRequest = &sQ4Yp
+var CreatePipeRequest_Name = &sx42B
+var CreatePipeRequest_Description = &s3nxq
+var CreatePipeRequest_DesiredState = &sEHDq
+var CreatePipeRequest_Source = &szs98
+var CreatePipeRequest_SourceParameters = &s33sT
+var CreatePipeRequest_Enrichment = &sjOJd
+var CreatePipeRequest_EnrichmentParameters = &s5XA1
+var CreatePipeRequest_Target = &srbgF
+var CreatePipeRequest_TargetParameters = &s4uje
+var CreatePipeRequest_RoleArn = &s8u0R
+var CreatePipeRequest_Tags = &sSoJh
+var CreatePipeRequest_LogConfiguration = &s71f6
+var CreatePipeRequest_KmsKeyIdentifier = &sLdET
+
+var CreatePipeResponse = &sfWmk
+var CreatePipeResponse_Arn = &shdb8
+var CreatePipeResponse_Name = &swRx6
+var CreatePipeResponse_DesiredState = &s7sYA
+var CreatePipeResponse_CurrentState = &sSE6x
+var CreatePipeResponse_CreationTime = &sAOxf
+var CreatePipeResponse_LastModifiedTime = &s64ug
+
+var DeletePipeRequest = &s5bqq
+var DeletePipeRequest_Name = &sz0So
+
+var DeletePipeResponse = &sfbIm
+var DeletePipeResponse_Arn = &sAvta
+var DeletePipeResponse_Name = &s226n
+var DeletePipeResponse_DesiredState = &sY3HV
+var DeletePipeResponse_CurrentState = &sYBze
+var DeletePipeResponse_CreationTime = &szze3
+var DeletePipeResponse_LastModifiedTime = &sAtoQ
+
+var DescribePipeRequest = &s97LP
+var DescribePipeRequest_Name = &splQq
+
+var DescribePipeResponse = &sHDS5
+var DescribePipeResponse_Arn = &suTMi
+var DescribePipeResponse_Name = &sUpZF
+var DescribePipeResponse_Description = &szHVI
+var DescribePipeResponse_DesiredState = &sHTti
+var DescribePipeResponse_CurrentState = &s2wZf
+var DescribePipeResponse_StateReason = &sOyd0
+var DescribePipeResponse_Source = &snToq
+var DescribePipeResponse_SourceParameters = &sn5Br
+var DescribePipeResponse_Enrichment = &sHKk8
+var DescribePipeResponse_EnrichmentParameters = &sfbqN
+var DescribePipeResponse_Target = &saj3J
+var DescribePipeResponse_TargetParameters = &siIGj
+var DescribePipeResponse_RoleArn = &sOOvG
+var DescribePipeResponse_Tags = &s0s4K
+var DescribePipeResponse_CreationTime = &sYoFA
+var DescribePipeResponse_LastModifiedTime = &saqCK
+var DescribePipeResponse_LogConfiguration = &sV3uN
+var DescribePipeResponse_KmsKeyIdentifier = &szDeG
+
+var ListPipesRequest = &s1dXg
+var ListPipesRequest_NamePrefix = &s2gYs
+var ListPipesRequest_DesiredState = &st7Tn
+var ListPipesRequest_CurrentState = &slXYA
+var ListPipesRequest_SourcePrefix = &sajaB
+var ListPipesRequest_TargetPrefix = &sstyn
+var ListPipesRequest_NextToken = &sgcyz
+var ListPipesRequest_Limit = &sduan
+
+var ListPipesResponse = &sZ8vV
+var ListPipesResponse_Pipes = &sy6Nx
+var ListPipesResponse_NextToken = &s9mFW
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartPipeRequest = &sG43a
+var StartPipeRequest_Name = &sPmjc
+
+var StartPipeResponse = &s0BMX
+var StartPipeResponse_Arn = &sX3L7
+var StartPipeResponse_Name = &s179T
+var StartPipeResponse_DesiredState = &sjQ3F
+var StartPipeResponse_CurrentState = &sETQ0
+var StartPipeResponse_CreationTime = &swr83
+var StartPipeResponse_LastModifiedTime = &stYLT
+
+var StopPipeRequest = &sM1hA
+var StopPipeRequest_Name = &sVioY
+
+var StopPipeResponse = &sRKml
+var StopPipeResponse_Arn = &sggtE
+var StopPipeResponse_Name = &s8JyK
+var StopPipeResponse_DesiredState = &sARPN
+var StopPipeResponse_CurrentState = &spRKp
+var StopPipeResponse_CreationTime = &syYhQ
+var StopPipeResponse_LastModifiedTime = &sUufT
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdatePipeRequest = &stBuS
+var UpdatePipeRequest_Name = &sh7XO
+var UpdatePipeRequest_Description = &sCSPI
+var UpdatePipeRequest_DesiredState = &s813k
+var UpdatePipeRequest_SourceParameters = &shIIM
+var UpdatePipeRequest_Enrichment = &skdrr
+var UpdatePipeRequest_EnrichmentParameters = &sWsyo
+var UpdatePipeRequest_Target = &sDHmZ
+var UpdatePipeRequest_TargetParameters = &sY6C1
+var UpdatePipeRequest_RoleArn = &s59L9
+var UpdatePipeRequest_LogConfiguration = &sdiAR
+var UpdatePipeRequest_KmsKeyIdentifier = &sXuoH
+
+var UpdatePipeResponse = &sNz9S
+var UpdatePipeResponse_Arn = &smGb6
+var UpdatePipeResponse_Name = &sQ2mW
+var UpdatePipeResponse_DesiredState = &sgP88
+var UpdatePipeResponse_CurrentState = &sui7K
+var UpdatePipeResponse_CreationTime = &sM6nk
+var UpdatePipeResponse_LastModifiedTime = &sAlb7
+
+var Pipes = &smithy.ServiceSchema{Schema: &snTEP, Version: "2015-10-07"}

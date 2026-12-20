@@ -4,11752 +4,9468 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AcceptMatch",
-}, smithy.ShapeTypeOperation, 0)
-
-var ClaimGameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ClaimGameServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBuild = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateBuild",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateContainerFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateContainerGroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerGroupDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFleetLocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleetLocations",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGameSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGameSessionQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSessionQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateLocation",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateMatchmakingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateMatchmakingRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePlayerSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePlayerSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateScript",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVpcPeeringAuthorization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringAuthorization",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVpcPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBuild = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteBuild",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteContainerFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteContainerGroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerGroupDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFleetLocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteFleetLocations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGameSessionQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameSessionQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteLocation",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMatchmakingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMatchmakingRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteScript",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVpcPeeringAuthorization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringAuthorization",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVpcPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterCompute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeregisterCompute",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterGameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeregisterGameServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBuild = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeBuild",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCompute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeCompute",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeContainerFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeContainerGroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeContainerGroupPortMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupPortMappings",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEC2InstanceLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeEC2InstanceLimits",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetCapacity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetDeployment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetLocationAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetLocationCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationCapacity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetLocationUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationUtilization",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetPortSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetPortSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFleetUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetUtilization",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameServerInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameSessionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameSessionPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionPlacement",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameSessionQueues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionQueues",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGameSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMatchmaking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmaking",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMatchmakingConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMatchmakingRuleSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingRuleSets",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePlayerSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribePlayerSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeRuntimeConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeScalingPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScalingPolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScript",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeVpcPeeringAuthorizations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringAuthorizations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeVpcPeeringConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringConnections",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetComputeAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetComputeAuthToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAuthToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGameSessionLogUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetGameSessionLogUrl",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetInstanceAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetInstanceAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPlayerConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetPlayerConnectionDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListAliases",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListBuilds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListBuilds",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCompute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListCompute",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListContainerFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerFleets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListContainerGroupDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListContainerGroupDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFleetDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleetDeployments",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGameServerGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServerGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGameServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListLocations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListScripts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListScripts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PutScalingPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterCompute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterCompute",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterGameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterGameServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var RequestUploadCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RequestUploadCredentials",
-}, smithy.ShapeTypeOperation, 0)
-
-var ResolveAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResolveAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var ResumeGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResumeGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var SearchGameSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SearchGameSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartFleetActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartFleetActions",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartGameSessionPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartGameSessionPlacement",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartMatchBackfill = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchBackfill",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartMatchmaking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchmaking",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopFleetActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopFleetActions",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopGameSessionPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopGameSessionPlacement",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopMatchmaking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopMatchmaking",
-}, smithy.ShapeTypeOperation, 0)
-
-var SuspendGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SuspendGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TerminateGameSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TerminateGameSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateBuild = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateBuild",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateContainerFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerFleet",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateContainerGroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerGroupDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFleetAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFleetCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetCapacity",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFleetPortSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetPortSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServerGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGameSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGameSessionQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSessionQueue",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateMatchmakingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateMatchmakingConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateRuntimeConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateScript",
-}, smithy.ShapeTypeOperation, 0)
-
-var ValidateMatchmakingRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ValidateMatchmakingRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var _GameLift = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameLift",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://gamelift.amazonaws.com/doc/"})
-
-var GameLift = smithy.NewServiceSchema(_GameLift, "2015-10-01")
-
-var AcceptanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AcceptanceType",
-}, smithy.ShapeTypeEnum, 2)
-var AcceptanceType_ACCEPT *smithy.Schema
-
-var AcceptanceType_REJECT *smithy.Schema
-
-var Alias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Alias",
-}, smithy.ShapeTypeStructure, 7)
-var Alias_AliasId *smithy.Schema
-
-var Alias_Name *smithy.Schema
-
-var Alias_AliasArn *smithy.Schema
-
-var Alias_Description *smithy.Schema
-
-var Alias_RoutingStrategy *smithy.Schema
-
-var Alias_CreationTime *smithy.Schema
-
-var Alias_LastUpdatedTime *smithy.Schema
-
-var _AliasArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AliasArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AliasId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AliasId",
-}, smithy.ShapeTypeString, 0)
-
-var _AliasIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AliasIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AliasList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AliasList",
-}, smithy.ShapeTypeList, 1)
-var _AliasList_member *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var AnywhereConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AnywhereConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AnywhereConfiguration_Cost *smithy.Schema
-
-var _ArnStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ArnStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeStructure, 4)
-var AttributeValue_S *smithy.Schema
-
-var AttributeValue_N *smithy.Schema
-
-var AttributeValue_SL *smithy.Schema
-
-var AttributeValue_SDM *smithy.Schema
-
-var _AutoScalingGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AutoScalingGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var AwsCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AwsCredentials",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var AwsCredentials_AccessKeyId *smithy.Schema
-
-var AwsCredentials_SecretAccessKey *smithy.Schema
-
-var AwsCredentials_SessionToken *smithy.Schema
-
-var BackfillMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BackfillMode",
-}, smithy.ShapeTypeEnum, 2)
-var BackfillMode_AUTOMATIC *smithy.Schema
-
-var BackfillMode_MANUAL *smithy.Schema
-
-var BalancingStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BalancingStrategy",
-}, smithy.ShapeTypeEnum, 3)
-var BalancingStrategy_SPOT_ONLY *smithy.Schema
-
-var BalancingStrategy_SPOT_PREFERRED *smithy.Schema
-
-var BalancingStrategy_ON_DEMAND_ONLY *smithy.Schema
-
-var _BooleanModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BooleanModel",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Build = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Build",
-}, smithy.ShapeTypeStructure, 9)
-var Build_BuildId *smithy.Schema
-
-var Build_BuildArn *smithy.Schema
-
-var Build_Name *smithy.Schema
-
-var Build_Version *smithy.Schema
-
-var Build_Status *smithy.Schema
-
-var Build_SizeOnDisk *smithy.Schema
-
-var Build_OperatingSystem *smithy.Schema
-
-var Build_CreationTime *smithy.Schema
-
-var Build_ServerSdkVersion *smithy.Schema
-
-var _BuildArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BuildArn",
-}, smithy.ShapeTypeString, 0)
-
-var _BuildId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BuildId",
-}, smithy.ShapeTypeString, 0)
-
-var _BuildIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BuildIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _BuildList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BuildList",
-}, smithy.ShapeTypeList, 1)
-var _BuildList_member *smithy.Schema
-
-var BuildStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "BuildStatus",
-}, smithy.ShapeTypeEnum, 3)
-var BuildStatus_INITIALIZED *smithy.Schema
-
-var BuildStatus_READY *smithy.Schema
-
-var BuildStatus_FAILED *smithy.Schema
-
-var CertificateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CertificateConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CertificateConfiguration_CertificateType *smithy.Schema
-
-var CertificateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CertificateType",
-}, smithy.ShapeTypeEnum, 2)
-var CertificateType_Disabled *smithy.Schema
-
-var CertificateType_Generated *smithy.Schema
-
-var ClaimFilterOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ClaimFilterOption",
-}, smithy.ShapeTypeStructure, 1)
-var ClaimFilterOption_InstanceStatuses *smithy.Schema
-
-var ComparisonOperatorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComparisonOperatorType",
-}, smithy.ShapeTypeEnum, 4)
-var ComparisonOperatorType_GreaterThanOrEqualToThreshold *smithy.Schema
-
-var ComparisonOperatorType_GreaterThanThreshold *smithy.Schema
-
-var ComparisonOperatorType_LessThanThreshold *smithy.Schema
-
-var ComparisonOperatorType_LessThanOrEqualToThreshold *smithy.Schema
-
-var Compute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Compute",
-}, smithy.ShapeTypeStructure, 16)
-var Compute_FleetId *smithy.Schema
-
-var Compute_FleetArn *smithy.Schema
-
-var Compute_ComputeName *smithy.Schema
-
-var Compute_ComputeArn *smithy.Schema
-
-var Compute_IpAddress *smithy.Schema
-
-var Compute_DnsName *smithy.Schema
-
-var Compute_ComputeStatus *smithy.Schema
-
-var Compute_Location *smithy.Schema
-
-var Compute_CreationTime *smithy.Schema
-
-var Compute_OperatingSystem *smithy.Schema
-
-var Compute_Type *smithy.Schema
-
-var Compute_GameLiftServiceSdkEndpoint *smithy.Schema
-
-var Compute_GameLiftAgentEndpoint *smithy.Schema
-
-var Compute_InstanceId *smithy.Schema
-
-var Compute_ContainerAttributes *smithy.Schema
-
-var Compute_GameServerContainerGroupDefinitionArn *smithy.Schema
-
-var _ComputeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ComputeAuthToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeAuthToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ComputeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeList",
-}, smithy.ShapeTypeList, 1)
-var _ComputeList_member *smithy.Schema
-
-var _ComputeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeName",
-}, smithy.ShapeTypeString, 0)
-
-var _ComputeNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ComputeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ComputeStatus_PENDING *smithy.Schema
-
-var ComputeStatus_ACTIVE *smithy.Schema
-
-var ComputeStatus_TERMINATING *smithy.Schema
-
-var ComputeStatus_IMPAIRED *smithy.Schema
-
-var ComputeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ComputeType",
-}, smithy.ShapeTypeEnum, 2)
-var ComputeType_EC2 *smithy.Schema
-
-var ComputeType_ANYWHERE *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1)
-var ConflictException_Message *smithy.Schema
-
-var ConnectionPortRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ConnectionPortRange",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectionPortRange_FromPort *smithy.Schema
-
-var ConnectionPortRange_ToPort *smithy.Schema
-
-var ContainerAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var ContainerAttribute_ContainerName *smithy.Schema
-
-var ContainerAttribute_ContainerRuntimeId *smithy.Schema
-
-var _ContainerAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerAttributes",
-}, smithy.ShapeTypeList, 1)
-var _ContainerAttributes_member *smithy.Schema
-
-var _ContainerCommandStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerCommandStringList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerCommandStringList_member *smithy.Schema
-
-var ContainerDependency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerDependency",
-}, smithy.ShapeTypeStructure, 2)
-var ContainerDependency_ContainerName *smithy.Schema
-
-var ContainerDependency_Condition *smithy.Schema
-
-var ContainerDependencyCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerDependencyCondition",
-}, smithy.ShapeTypeEnum, 4)
-var ContainerDependencyCondition_START *smithy.Schema
-
-var ContainerDependencyCondition_COMPLETE *smithy.Schema
-
-var ContainerDependencyCondition_SUCCESS *smithy.Schema
-
-var ContainerDependencyCondition_HEALTHY *smithy.Schema
-
-var _ContainerDependencyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerDependencyList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerDependencyList_member *smithy.Schema
-
-var ContainerEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerEnvironment",
-}, smithy.ShapeTypeStructure, 2)
-var ContainerEnvironment_Name *smithy.Schema
-
-var ContainerEnvironment_Value *smithy.Schema
-
-var _ContainerEnvironmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerEnvironmentList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerEnvironmentList_member *smithy.Schema
-
-var ContainerFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleet",
-}, smithy.ShapeTypeStructure, 23)
-var ContainerFleet_FleetId *smithy.Schema
-
-var ContainerFleet_FleetArn *smithy.Schema
-
-var ContainerFleet_FleetRoleArn *smithy.Schema
-
-var ContainerFleet_GameServerContainerGroupDefinitionName *smithy.Schema
-
-var ContainerFleet_GameServerContainerGroupDefinitionArn *smithy.Schema
-
-var ContainerFleet_PerInstanceContainerGroupDefinitionName *smithy.Schema
-
-var ContainerFleet_PerInstanceContainerGroupDefinitionArn *smithy.Schema
-
-var ContainerFleet_InstanceConnectionPortRange *smithy.Schema
-
-var ContainerFleet_InstanceInboundPermissions *smithy.Schema
-
-var ContainerFleet_GameServerContainerGroupsPerInstance *smithy.Schema
-
-var ContainerFleet_MaximumGameServerContainerGroupsPerInstance *smithy.Schema
-
-var ContainerFleet_InstanceType *smithy.Schema
-
-var ContainerFleet_BillingType *smithy.Schema
-
-var ContainerFleet_Description *smithy.Schema
-
-var ContainerFleet_CreationTime *smithy.Schema
-
-var ContainerFleet_MetricGroups *smithy.Schema
-
-var ContainerFleet_NewGameSessionProtectionPolicy *smithy.Schema
-
-var ContainerFleet_GameSessionCreationLimitPolicy *smithy.Schema
-
-var ContainerFleet_Status *smithy.Schema
-
-var ContainerFleet_DeploymentDetails *smithy.Schema
-
-var ContainerFleet_LogConfiguration *smithy.Schema
-
-var ContainerFleet_LocationAttributes *smithy.Schema
-
-var ContainerFleet_PlayerGatewayMode *smithy.Schema
-
-var ContainerFleetBillingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetBillingType",
-}, smithy.ShapeTypeEnum, 2)
-var ContainerFleetBillingType_ON_DEMAND *smithy.Schema
-
-var ContainerFleetBillingType_SPOT *smithy.Schema
-
-var _ContainerFleetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerFleetList_member *smithy.Schema
-
-var ContainerFleetLocationAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetLocationAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerFleetLocationAttributes_Location *smithy.Schema
-
-var ContainerFleetLocationAttributes_Status *smithy.Schema
-
-var ContainerFleetLocationAttributes_PlayerGatewayStatus *smithy.Schema
-
-var _ContainerFleetLocationAttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetLocationAttributesList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerFleetLocationAttributesList_member *smithy.Schema
-
-var ContainerFleetLocationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetLocationStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ContainerFleetLocationStatus_PENDING *smithy.Schema
-
-var ContainerFleetLocationStatus_CREATING *smithy.Schema
-
-var ContainerFleetLocationStatus_CREATED *smithy.Schema
-
-var ContainerFleetLocationStatus_ACTIVATING *smithy.Schema
-
-var ContainerFleetLocationStatus_ACTIVE *smithy.Schema
-
-var ContainerFleetLocationStatus_UPDATING *smithy.Schema
-
-var ContainerFleetLocationStatus_DELETING *smithy.Schema
-
-var ContainerFleetLocationStatus_EXPIRED *smithy.Schema
-
-var ContainerFleetRemoveAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetRemoveAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var ContainerFleetRemoveAttribute_PER_INSTANCE_CONTAINER_GROUP_DEFINITION *smithy.Schema
-
-var _ContainerFleetRemoveAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetRemoveAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerFleetRemoveAttributeList_member *smithy.Schema
-
-var ContainerFleetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerFleetStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ContainerFleetStatus_PENDING *smithy.Schema
-
-var ContainerFleetStatus_CREATING *smithy.Schema
-
-var ContainerFleetStatus_CREATED *smithy.Schema
-
-var ContainerFleetStatus_ACTIVATING *smithy.Schema
-
-var ContainerFleetStatus_ACTIVE *smithy.Schema
-
-var ContainerFleetStatus_UPDATING *smithy.Schema
-
-var ContainerFleetStatus_DELETING *smithy.Schema
-
-var ContainerFleetStatus_EXPIRED *smithy.Schema
-
-var ContainerGroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinition",
-}, smithy.ShapeTypeStructure, 13)
-var ContainerGroupDefinition_ContainerGroupDefinitionArn *smithy.Schema
-
-var ContainerGroupDefinition_CreationTime *smithy.Schema
-
-var ContainerGroupDefinition_OperatingSystem *smithy.Schema
-
-var ContainerGroupDefinition_Name *smithy.Schema
-
-var ContainerGroupDefinition_ContainerGroupType *smithy.Schema
-
-var ContainerGroupDefinition_TotalMemoryLimitMebibytes *smithy.Schema
-
-var ContainerGroupDefinition_TotalVcpuLimit *smithy.Schema
-
-var ContainerGroupDefinition_GameServerContainerDefinition *smithy.Schema
-
-var ContainerGroupDefinition_SupportContainerDefinitions *smithy.Schema
-
-var ContainerGroupDefinition_VersionNumber *smithy.Schema
-
-var ContainerGroupDefinition_VersionDescription *smithy.Schema
-
-var ContainerGroupDefinition_Status *smithy.Schema
-
-var ContainerGroupDefinition_StatusReason *smithy.Schema
-
-var _ContainerGroupDefinitionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinitionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ContainerGroupDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerGroupDefinitionList_member *smithy.Schema
-
-var _ContainerGroupDefinitionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinitionName",
-}, smithy.ShapeTypeString, 0)
-
-var _ContainerGroupDefinitionNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinitionNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ContainerGroupDefinitionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupDefinitionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ContainerGroupDefinitionStatus_READY *smithy.Schema
-
-var ContainerGroupDefinitionStatus_COPYING *smithy.Schema
-
-var ContainerGroupDefinitionStatus_FAILED *smithy.Schema
-
-var ContainerGroupPortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupPortMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerGroupPortMapping_ContainerName *smithy.Schema
-
-var ContainerGroupPortMapping_ContainerRuntimeId *smithy.Schema
-
-var ContainerGroupPortMapping_ContainerPortMappings *smithy.Schema
-
-var _ContainerGroupPortMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupPortMappingList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerGroupPortMappingList_member *smithy.Schema
-
-var ContainerGroupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerGroupType",
-}, smithy.ShapeTypeEnum, 2)
-var ContainerGroupType_GAME_SERVER *smithy.Schema
-
-var ContainerGroupType_PER_INSTANCE *smithy.Schema
-
-var ContainerHealthCheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerHealthCheck",
-}, smithy.ShapeTypeStructure, 5)
-var ContainerHealthCheck_Command *smithy.Schema
-
-var ContainerHealthCheck_Interval *smithy.Schema
-
-var ContainerHealthCheck_Retries *smithy.Schema
-
-var ContainerHealthCheck_StartPeriod *smithy.Schema
-
-var ContainerHealthCheck_Timeout *smithy.Schema
-
-var _ContainerHealthCheckInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerHealthCheckInterval",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ContainerHealthCheckRetries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerHealthCheckRetries",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ContainerHealthCheckStartPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerHealthCheckStartPeriod",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ContainerHealthCheckTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerHealthCheckTimeout",
-}, smithy.ShapeTypeInteger, 0)
-
-var ContainerIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var ContainerIdentifier_ContainerName *smithy.Schema
-
-var ContainerIdentifier_ContainerRuntimeId *smithy.Schema
-
-var _ContainerIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerIdentifierList_member *smithy.Schema
-
-var _ContainerMemoryLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerMemoryLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var ContainerMountPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerMountPoint",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerMountPoint_InstancePath *smithy.Schema
-
-var ContainerMountPoint_ContainerPath *smithy.Schema
-
-var ContainerMountPoint_AccessLevel *smithy.Schema
-
-var ContainerMountPointAccessLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerMountPointAccessLevel",
-}, smithy.ShapeTypeEnum, 2)
-var ContainerMountPointAccessLevel_READ_ONLY *smithy.Schema
-
-var ContainerMountPointAccessLevel_READ_AND_WRITE *smithy.Schema
-
-var _ContainerMountPointList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerMountPointList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerMountPointList_member *smithy.Schema
-
-var _ContainerNameQueryFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerNameQueryFilter",
-}, smithy.ShapeTypeString, 0)
-
-var ContainerOperatingSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerOperatingSystem",
-}, smithy.ShapeTypeEnum, 1)
-var ContainerOperatingSystem_AMAZON_LINUX_2023 *smithy.Schema
-
-var _ContainerPathString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPathString",
-}, smithy.ShapeTypeString, 0)
-
-var ContainerPortConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPortConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ContainerPortConfiguration_ContainerPortRanges *smithy.Schema
-
-var ContainerPortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPortMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerPortMapping_ContainerPort *smithy.Schema
-
-var ContainerPortMapping_ConnectionPort *smithy.Schema
-
-var ContainerPortMapping_Protocol *smithy.Schema
-
-var _ContainerPortMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPortMappingList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerPortMappingList_member *smithy.Schema
-
-var ContainerPortRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPortRange",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerPortRange_FromPort *smithy.Schema
-
-var ContainerPortRange_ToPort *smithy.Schema
-
-var ContainerPortRange_Protocol *smithy.Schema
-
-var _ContainerPortRangeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerPortRangeList",
-}, smithy.ShapeTypeList, 1)
-var _ContainerPortRangeList_member *smithy.Schema
-
-var _ContainerTotalMemoryLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerTotalMemoryLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ContainerTotalVcpuLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerTotalVcpuLimit",
-}, smithy.ShapeTypeDouble, 0)
-
-var _ContainerVcpu = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ContainerVcpu",
-}, smithy.ShapeTypeDouble, 0)
-
-var _CustomEventData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CustomEventData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CustomInputLocationStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CustomInputLocationStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomLocationNameOrArnModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CustomLocationNameOrArnModel",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var DeploymentConfiguration_ProtectionStrategy *smithy.Schema
-
-var DeploymentConfiguration_MinimumHealthyPercentage *smithy.Schema
-
-var DeploymentConfiguration_ImpairmentStrategy *smithy.Schema
-
-var DeploymentDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentDetails",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentDetails_LatestDeploymentId *smithy.Schema
-
-var _DeploymentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentId",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentImpairmentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentImpairmentStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentImpairmentStrategy_MAINTAIN *smithy.Schema
-
-var DeploymentImpairmentStrategy_ROLLBACK *smithy.Schema
-
-var DeploymentProtectionStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentProtectionStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentProtectionStrategy_WITH_PROTECTION *smithy.Schema
-
-var DeploymentProtectionStrategy_IGNORE_PROTECTION *smithy.Schema
-
-var DeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeploymentStatus",
-}, smithy.ShapeTypeEnum, 7)
-var DeploymentStatus_IN_PROGRESS *smithy.Schema
-
-var DeploymentStatus_IMPAIRED *smithy.Schema
-
-var DeploymentStatus_COMPLETE *smithy.Schema
-
-var DeploymentStatus_ROLLBACK_IN_PROGRESS *smithy.Schema
-
-var DeploymentStatus_ROLLBACK_COMPLETE *smithy.Schema
-
-var DeploymentStatus_CANCELLED *smithy.Schema
-
-var DeploymentStatus_PENDING *smithy.Schema
-
-var DesiredPlayerSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DesiredPlayerSession",
-}, smithy.ShapeTypeStructure, 2)
-var DesiredPlayerSession_PlayerId *smithy.Schema
-
-var DesiredPlayerSession_PlayerData *smithy.Schema
-
-var _DesiredPlayerSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DesiredPlayerSessionList",
-}, smithy.ShapeTypeList, 1)
-var _DesiredPlayerSessionList_member *smithy.Schema
-
-var _DnsName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DnsName",
-}, smithy.ShapeTypeString, 0)
-
-var _DnsNameInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DnsNameInput",
-}, smithy.ShapeTypeString, 0)
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _DoubleObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DoubleObject",
-}, smithy.ShapeTypeDouble, 0)
-
-var EC2InstanceCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EC2InstanceCounts",
-}, smithy.ShapeTypeStructure, 7)
-var EC2InstanceCounts_DESIRED *smithy.Schema
-
-var EC2InstanceCounts_MINIMUM *smithy.Schema
-
-var EC2InstanceCounts_MAXIMUM *smithy.Schema
-
-var EC2InstanceCounts_PENDING *smithy.Schema
-
-var EC2InstanceCounts_ACTIVE *smithy.Schema
-
-var EC2InstanceCounts_IDLE *smithy.Schema
-
-var EC2InstanceCounts_TERMINATING *smithy.Schema
-
-var EC2InstanceLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EC2InstanceLimit",
-}, smithy.ShapeTypeStructure, 4)
-var EC2InstanceLimit_EC2InstanceType *smithy.Schema
-
-var EC2InstanceLimit_CurrentInstances *smithy.Schema
-
-var EC2InstanceLimit_InstanceLimit *smithy.Schema
-
-var EC2InstanceLimit_Location *smithy.Schema
-
-var _EC2InstanceLimitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EC2InstanceLimitList",
-}, smithy.ShapeTypeList, 1)
-var _EC2InstanceLimitList_member *smithy.Schema
-
-var EC2InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EC2InstanceType",
-}, smithy.ShapeTypeEnum, 526)
-var EC2InstanceType_t2_micro *smithy.Schema
-
-var EC2InstanceType_t2_small *smithy.Schema
-
-var EC2InstanceType_t2_medium *smithy.Schema
-
-var EC2InstanceType_t2_large *smithy.Schema
-
-var EC2InstanceType_c3_large *smithy.Schema
-
-var EC2InstanceType_c3_xlarge *smithy.Schema
-
-var EC2InstanceType_c3_2xlarge *smithy.Schema
-
-var EC2InstanceType_c3_4xlarge *smithy.Schema
-
-var EC2InstanceType_c3_8xlarge *smithy.Schema
-
-var EC2InstanceType_c4_large *smithy.Schema
-
-var EC2InstanceType_c4_xlarge *smithy.Schema
-
-var EC2InstanceType_c4_2xlarge *smithy.Schema
-
-var EC2InstanceType_c4_4xlarge *smithy.Schema
-
-var EC2InstanceType_c4_8xlarge *smithy.Schema
-
-var EC2InstanceType_c5_large *smithy.Schema
-
-var EC2InstanceType_c5_xlarge *smithy.Schema
-
-var EC2InstanceType_c5_2xlarge *smithy.Schema
-
-var EC2InstanceType_c5_4xlarge *smithy.Schema
-
-var EC2InstanceType_c5_9xlarge *smithy.Schema
-
-var EC2InstanceType_c5_12xlarge *smithy.Schema
-
-var EC2InstanceType_c5_18xlarge *smithy.Schema
-
-var EC2InstanceType_c5_24xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_large *smithy.Schema
-
-var EC2InstanceType_c5a_xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_2xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_4xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_8xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_12xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_16xlarge *smithy.Schema
-
-var EC2InstanceType_c5a_24xlarge *smithy.Schema
-
-var EC2InstanceType_r3_large *smithy.Schema
-
-var EC2InstanceType_r3_xlarge *smithy.Schema
-
-var EC2InstanceType_r3_2xlarge *smithy.Schema
-
-var EC2InstanceType_r3_4xlarge *smithy.Schema
-
-var EC2InstanceType_r3_8xlarge *smithy.Schema
-
-var EC2InstanceType_r4_large *smithy.Schema
-
-var EC2InstanceType_r4_xlarge *smithy.Schema
-
-var EC2InstanceType_r4_2xlarge *smithy.Schema
-
-var EC2InstanceType_r4_4xlarge *smithy.Schema
-
-var EC2InstanceType_r4_8xlarge *smithy.Schema
-
-var EC2InstanceType_r4_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5_large *smithy.Schema
-
-var EC2InstanceType_r5_xlarge *smithy.Schema
-
-var EC2InstanceType_r5_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5_24xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_large *smithy.Schema
-
-var EC2InstanceType_r5a_xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5a_24xlarge *smithy.Schema
-
-var EC2InstanceType_m3_medium *smithy.Schema
-
-var EC2InstanceType_m3_large *smithy.Schema
-
-var EC2InstanceType_m3_xlarge *smithy.Schema
-
-var EC2InstanceType_m3_2xlarge *smithy.Schema
-
-var EC2InstanceType_m4_large *smithy.Schema
-
-var EC2InstanceType_m4_xlarge *smithy.Schema
-
-var EC2InstanceType_m4_2xlarge *smithy.Schema
-
-var EC2InstanceType_m4_4xlarge *smithy.Schema
-
-var EC2InstanceType_m4_10xlarge *smithy.Schema
-
-var EC2InstanceType_m5_large *smithy.Schema
-
-var EC2InstanceType_m5_xlarge *smithy.Schema
-
-var EC2InstanceType_m5_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5_24xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_large *smithy.Schema
-
-var EC2InstanceType_m5a_xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5a_24xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_large *smithy.Schema
-
-var EC2InstanceType_c5d_xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_2xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_4xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_9xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_12xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_18xlarge *smithy.Schema
-
-var EC2InstanceType_c5d_24xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_large *smithy.Schema
-
-var EC2InstanceType_c6a_xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_24xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_large *smithy.Schema
-
-var EC2InstanceType_c6i_xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_24xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_large *smithy.Schema
-
-var EC2InstanceType_r5d_xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5d_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_medium *smithy.Schema
-
-var EC2InstanceType_m6g_large *smithy.Schema
-
-var EC2InstanceType_m6g_xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6g_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_medium *smithy.Schema
-
-var EC2InstanceType_c6g_large *smithy.Schema
-
-var EC2InstanceType_c6g_xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6g_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_medium *smithy.Schema
-
-var EC2InstanceType_r6g_large *smithy.Schema
-
-var EC2InstanceType_r6g_xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6g_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_medium *smithy.Schema
-
-var EC2InstanceType_c6gn_large *smithy.Schema
-
-var EC2InstanceType_c6gn_xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6gn_16xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_medium *smithy.Schema
-
-var EC2InstanceType_c7g_large *smithy.Schema
-
-var EC2InstanceType_c7g_xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_2xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_4xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_8xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_12xlarge *smithy.Schema
-
-var EC2InstanceType_c7g_16xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_medium *smithy.Schema
-
-var EC2InstanceType_r7g_large *smithy.Schema
-
-var EC2InstanceType_r7g_xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_2xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_4xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_8xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_12xlarge *smithy.Schema
-
-var EC2InstanceType_r7g_16xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_medium *smithy.Schema
-
-var EC2InstanceType_m7g_large *smithy.Schema
-
-var EC2InstanceType_m7g_xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_2xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_4xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_8xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_12xlarge *smithy.Schema
-
-var EC2InstanceType_m7g_16xlarge *smithy.Schema
-
-var EC2InstanceType_g5g_xlarge *smithy.Schema
-
-var EC2InstanceType_g5g_2xlarge *smithy.Schema
-
-var EC2InstanceType_g5g_4xlarge *smithy.Schema
-
-var EC2InstanceType_g5g_8xlarge *smithy.Schema
-
-var EC2InstanceType_g5g_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_large *smithy.Schema
-
-var EC2InstanceType_r6i_xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_medium *smithy.Schema
-
-var EC2InstanceType_c6gd_large *smithy.Schema
-
-var EC2InstanceType_c6gd_xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_large *smithy.Schema
-
-var EC2InstanceType_c6in_xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_16xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_medium *smithy.Schema
-
-var EC2InstanceType_c7a_large *smithy.Schema
-
-var EC2InstanceType_c7a_xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_2xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_4xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_8xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_12xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_16xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_medium *smithy.Schema
-
-var EC2InstanceType_c7gd_large *smithy.Schema
-
-var EC2InstanceType_c7gd_xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_c7gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_medium *smithy.Schema
-
-var EC2InstanceType_c7gn_large *smithy.Schema
-
-var EC2InstanceType_c7gn_xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_2xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_4xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_8xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_12xlarge *smithy.Schema
-
-var EC2InstanceType_c7gn_16xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_large *smithy.Schema
-
-var EC2InstanceType_c7i_xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_2xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_4xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_8xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_12xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_large *smithy.Schema
-
-var EC2InstanceType_m6a_xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_medium *smithy.Schema
-
-var EC2InstanceType_m6gd_large *smithy.Schema
-
-var EC2InstanceType_m6gd_xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_large *smithy.Schema
-
-var EC2InstanceType_m6i_xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_16xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_medium *smithy.Schema
-
-var EC2InstanceType_m7a_large *smithy.Schema
-
-var EC2InstanceType_m7a_xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_2xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_4xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_8xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_12xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_16xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_medium *smithy.Schema
-
-var EC2InstanceType_m7gd_large *smithy.Schema
-
-var EC2InstanceType_m7gd_xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_m7gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_large *smithy.Schema
-
-var EC2InstanceType_m7i_xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_2xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_4xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_8xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_12xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_medium *smithy.Schema
-
-var EC2InstanceType_r6gd_large *smithy.Schema
-
-var EC2InstanceType_r6gd_xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_medium *smithy.Schema
-
-var EC2InstanceType_r7a_large *smithy.Schema
-
-var EC2InstanceType_r7a_xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_2xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_4xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_8xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_12xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_16xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_medium *smithy.Schema
-
-var EC2InstanceType_r7gd_large *smithy.Schema
-
-var EC2InstanceType_r7gd_xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_2xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_4xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_8xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_12xlarge *smithy.Schema
-
-var EC2InstanceType_r7gd_16xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_large *smithy.Schema
-
-var EC2InstanceType_r7i_xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_2xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_4xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_8xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_12xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_16xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_24xlarge *smithy.Schema
-
-var EC2InstanceType_r7i_48xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_large *smithy.Schema
-
-var EC2InstanceType_c5ad_xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_2xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_4xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_8xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_12xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_16xlarge *smithy.Schema
-
-var EC2InstanceType_c5ad_24xlarge *smithy.Schema
-
-var EC2InstanceType_c5n_large *smithy.Schema
-
-var EC2InstanceType_c5n_xlarge *smithy.Schema
-
-var EC2InstanceType_c5n_2xlarge *smithy.Schema
-
-var EC2InstanceType_c5n_4xlarge *smithy.Schema
-
-var EC2InstanceType_c5n_9xlarge *smithy.Schema
-
-var EC2InstanceType_c5n_18xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_large *smithy.Schema
-
-var EC2InstanceType_r5ad_xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5ad_24xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_large *smithy.Schema
-
-var EC2InstanceType_c6id_xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_2xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_4xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_8xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_12xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_24xlarge *smithy.Schema
-
-var EC2InstanceType_c6id_32xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_medium *smithy.Schema
-
-var EC2InstanceType_c8g_large *smithy.Schema
-
-var EC2InstanceType_c8g_xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_2xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_4xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_8xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_12xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_16xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_24xlarge *smithy.Schema
-
-var EC2InstanceType_c8g_48xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_large *smithy.Schema
-
-var EC2InstanceType_m5ad_xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5ad_24xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_large *smithy.Schema
-
-var EC2InstanceType_m5d_xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5d_24xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_large *smithy.Schema
-
-var EC2InstanceType_m5dn_xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5dn_24xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_large *smithy.Schema
-
-var EC2InstanceType_m5n_xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_2xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_4xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_8xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_12xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_16xlarge *smithy.Schema
-
-var EC2InstanceType_m5n_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_large *smithy.Schema
-
-var EC2InstanceType_m6id_xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6id_32xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_large *smithy.Schema
-
-var EC2InstanceType_m6idn_xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6idn_32xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_large *smithy.Schema
-
-var EC2InstanceType_m6in_xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_2xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_4xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_8xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_12xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_16xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6in_32xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_medium *smithy.Schema
-
-var EC2InstanceType_m8g_large *smithy.Schema
-
-var EC2InstanceType_m8g_xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_2xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_4xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_8xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_12xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_16xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_24xlarge *smithy.Schema
-
-var EC2InstanceType_m8g_48xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_large *smithy.Schema
-
-var EC2InstanceType_r5dn_xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5dn_24xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_large *smithy.Schema
-
-var EC2InstanceType_r5n_xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_2xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_4xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_8xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_12xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_16xlarge *smithy.Schema
-
-var EC2InstanceType_r5n_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_large *smithy.Schema
-
-var EC2InstanceType_r6a_xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_32xlarge *smithy.Schema
-
-var EC2InstanceType_r6a_48xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_large *smithy.Schema
-
-var EC2InstanceType_r6id_xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6id_32xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_large *smithy.Schema
-
-var EC2InstanceType_r6idn_xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6idn_32xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_large *smithy.Schema
-
-var EC2InstanceType_r6in_xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_2xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_4xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_8xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_12xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_16xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6in_32xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_medium *smithy.Schema
-
-var EC2InstanceType_r8g_large *smithy.Schema
-
-var EC2InstanceType_r8g_xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_2xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_4xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_8xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_12xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_16xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_24xlarge *smithy.Schema
-
-var EC2InstanceType_r8g_48xlarge *smithy.Schema
-
-var EC2InstanceType_m4_16xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_32xlarge *smithy.Schema
-
-var EC2InstanceType_c6a_48xlarge *smithy.Schema
-
-var EC2InstanceType_c6i_32xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_24xlarge *smithy.Schema
-
-var EC2InstanceType_r6i_32xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_24xlarge *smithy.Schema
-
-var EC2InstanceType_c6in_32xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_24xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_32xlarge *smithy.Schema
-
-var EC2InstanceType_c7a_48xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_24xlarge *smithy.Schema
-
-var EC2InstanceType_c7i_48xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_32xlarge *smithy.Schema
-
-var EC2InstanceType_m6a_48xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_24xlarge *smithy.Schema
-
-var EC2InstanceType_m6i_32xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_24xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_32xlarge *smithy.Schema
-
-var EC2InstanceType_m7a_48xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_24xlarge *smithy.Schema
-
-var EC2InstanceType_m7i_48xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_24xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_32xlarge *smithy.Schema
-
-var EC2InstanceType_r7a_48xlarge *smithy.Schema
-
-var EC2InstanceType_c8a_medium *smithy.Schema
-
-var EC2InstanceType_c8a_large *smithy.Schema
-
-var EC2InstanceType_c8a_xlarge *smithy.Schema
-
-var EC2InstanceType_c8a_2xlarge *smithy.Schema
-
-var EC2InstanceType_c8i_large *smithy.Schema
-
-var EC2InstanceType_c8i_xlarge *smithy.Schema
-
-var EC2InstanceType_c8i_2xlarge *smithy.Schema
-
-var EC2InstanceType_c9g_medium *smithy.Schema
-
-var EC2InstanceType_c9g_large *smithy.Schema
-
-var EC2InstanceType_c9g_xlarge *smithy.Schema
-
-var EC2InstanceType_c9g_2xlarge *smithy.Schema
-
-var EC2InstanceType_m8a_medium *smithy.Schema
-
-var EC2InstanceType_m8a_large *smithy.Schema
-
-var EC2InstanceType_m8a_xlarge *smithy.Schema
-
-var EC2InstanceType_m8a_2xlarge *smithy.Schema
-
-var EC2InstanceType_m8i_large *smithy.Schema
-
-var EC2InstanceType_m8i_xlarge *smithy.Schema
-
-var EC2InstanceType_m8i_2xlarge *smithy.Schema
-
-var EC2InstanceType_m9g_large *smithy.Schema
-
-var EC2InstanceType_m9g_xlarge *smithy.Schema
-
-var EC2InstanceType_m9g_2xlarge *smithy.Schema
-
-var Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Event",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.Sensitive{})
-var Event_EventId *smithy.Schema
-
-var Event_ResourceId *smithy.Schema
-
-var Event_EventCode *smithy.Schema
-
-var Event_Message *smithy.Schema
-
-var Event_EventTime *smithy.Schema
-
-var Event_PreSignedLogUrl *smithy.Schema
-
-var Event_Count *smithy.Schema
-
-var EventCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EventCode",
-}, smithy.ShapeTypeEnum, 57)
-var EventCode_GENERIC_EVENT *smithy.Schema
-
-var EventCode_FLEET_CREATED *smithy.Schema
-
-var EventCode_FLEET_DELETED *smithy.Schema
-
-var EventCode_FLEET_EXPIRED *smithy.Schema
-
-var EventCode_FLEET_SCALING_EVENT *smithy.Schema
-
-var EventCode_FLEET_STATE_DOWNLOADING *smithy.Schema
-
-var EventCode_FLEET_STATE_VALIDATING *smithy.Schema
-
-var EventCode_FLEET_STATE_BUILDING *smithy.Schema
-
-var EventCode_FLEET_STATE_ACTIVATING *smithy.Schema
-
-var EventCode_FLEET_STATE_ACTIVE *smithy.Schema
-
-var EventCode_FLEET_STATE_ERROR *smithy.Schema
-
-var EventCode_FLEET_STATE_PENDING *smithy.Schema
-
-var EventCode_FLEET_STATE_CREATING *smithy.Schema
-
-var EventCode_FLEET_STATE_CREATED *smithy.Schema
-
-var EventCode_FLEET_STATE_UPDATING *smithy.Schema
-
-var EventCode_FLEET_INITIALIZATION_FAILED *smithy.Schema
-
-var EventCode_FLEET_BINARY_DOWNLOAD_FAILED *smithy.Schema
-
-var EventCode_FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND *smithy.Schema
-
-var EventCode_FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE *smithy.Schema
-
-var EventCode_FLEET_VALIDATION_TIMED_OUT *smithy.Schema
-
-var EventCode_FLEET_ACTIVATION_FAILED *smithy.Schema
-
-var EventCode_FLEET_ACTIVATION_FAILED_NO_INSTANCES *smithy.Schema
-
-var EventCode_FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED *smithy.Schema
-
-var EventCode_SERVER_PROCESS_INVALID_PATH *smithy.Schema
-
-var EventCode_SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT *smithy.Schema
-
-var EventCode_SERVER_PROCESS_PROCESS_READY_TIMEOUT *smithy.Schema
-
-var EventCode_SERVER_PROCESS_CRASHED *smithy.Schema
-
-var EventCode_SERVER_PROCESS_TERMINATED_UNHEALTHY *smithy.Schema
-
-var EventCode_SERVER_PROCESS_FORCE_TERMINATED *smithy.Schema
-
-var EventCode_SERVER_PROCESS_PROCESS_EXIT_TIMEOUT *smithy.Schema
-
-var EventCode_SERVER_PROCESS_SDK_INITIALIZATION_FAILED *smithy.Schema
-
-var EventCode_SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT *smithy.Schema
-
-var EventCode_GAME_SESSION_ACTIVATION_TIMEOUT *smithy.Schema
-
-var EventCode_FLEET_CREATION_EXTRACTING_BUILD *smithy.Schema
-
-var EventCode_FLEET_CREATION_RUNNING_INSTALLER *smithy.Schema
-
-var EventCode_FLEET_CREATION_VALIDATING_RUNTIME_CONFIG *smithy.Schema
-
-var EventCode_FLEET_VPC_PEERING_SUCCEEDED *smithy.Schema
-
-var EventCode_FLEET_VPC_PEERING_FAILED *smithy.Schema
-
-var EventCode_FLEET_VPC_PEERING_DELETED *smithy.Schema
-
-var EventCode_INSTANCE_INTERRUPTED *smithy.Schema
-
-var EventCode_INSTANCE_RECYCLED *smithy.Schema
-
-var EventCode_INSTANCE_REPLACED_UNHEALTHY *smithy.Schema
-
-var EventCode_FLEET_CREATION_COMPLETED_INSTALLER *smithy.Schema
-
-var EventCode_FLEET_CREATION_FAILED_INSTALLER *smithy.Schema
-
-var EventCode_COMPUTE_LOG_UPLOAD_FAILED *smithy.Schema
-
-var EventCode_GAME_SERVER_CONTAINER_GROUP_CRASHED *smithy.Schema
-
-var EventCode_PER_INSTANCE_CONTAINER_GROUP_CRASHED *smithy.Schema
-
-var EventCode_GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY *smithy.Schema
-
-var EventCode_LOCATION_STATE_PENDING *smithy.Schema
-
-var EventCode_LOCATION_STATE_CREATING *smithy.Schema
-
-var EventCode_LOCATION_STATE_CREATED *smithy.Schema
-
-var EventCode_LOCATION_STATE_ACTIVATING *smithy.Schema
-
-var EventCode_LOCATION_STATE_ACTIVE *smithy.Schema
-
-var EventCode_LOCATION_STATE_UPDATING *smithy.Schema
-
-var EventCode_LOCATION_STATE_ERROR *smithy.Schema
-
-var EventCode_LOCATION_STATE_DELETING *smithy.Schema
-
-var EventCode_LOCATION_STATE_DELETED *smithy.Schema
-
-var _EventCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EventCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _EventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "EventList",
-}, smithy.ShapeTypeList, 1)
-var _EventList_member *smithy.Schema
-
-var FilterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FilterConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var FilterConfiguration_AllowedLocations *smithy.Schema
-
-var FilterInstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FilterInstanceStatus",
-}, smithy.ShapeTypeEnum, 2)
-var FilterInstanceStatus_ACTIVE *smithy.Schema
-
-var FilterInstanceStatus_DRAINING *smithy.Schema
-
-var _FilterInstanceStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FilterInstanceStatuses",
-}, smithy.ShapeTypeList, 1)
-var _FilterInstanceStatuses_member *smithy.Schema
-
-var FleetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetAction",
-}, smithy.ShapeTypeEnum, 1)
-var FleetAction_AutoScaling *smithy.Schema
-
-var _FleetActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetActionList",
-}, smithy.ShapeTypeList, 1)
-var _FleetActionList_member *smithy.Schema
-
-var _FleetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetArn",
-}, smithy.ShapeTypeString, 0)
-
-var FleetAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetAttributes",
-}, smithy.ShapeTypeStructure, 28)
-var FleetAttributes_FleetId *smithy.Schema
-
-var FleetAttributes_FleetArn *smithy.Schema
-
-var FleetAttributes_FleetType *smithy.Schema
-
-var FleetAttributes_InstanceType *smithy.Schema
-
-var FleetAttributes_Description *smithy.Schema
-
-var FleetAttributes_Name *smithy.Schema
-
-var FleetAttributes_CreationTime *smithy.Schema
-
-var FleetAttributes_TerminationTime *smithy.Schema
-
-var FleetAttributes_Status *smithy.Schema
-
-var FleetAttributes_BuildId *smithy.Schema
-
-var FleetAttributes_BuildArn *smithy.Schema
-
-var FleetAttributes_ScriptId *smithy.Schema
-
-var FleetAttributes_ScriptArn *smithy.Schema
-
-var FleetAttributes_ServerLaunchPath *smithy.Schema
-
-var FleetAttributes_ServerLaunchParameters *smithy.Schema
-
-var FleetAttributes_LogPaths *smithy.Schema
-
-var FleetAttributes_NewGameSessionProtectionPolicy *smithy.Schema
-
-var FleetAttributes_OperatingSystem *smithy.Schema
-
-var FleetAttributes_ResourceCreationLimitPolicy *smithy.Schema
-
-var FleetAttributes_MetricGroups *smithy.Schema
-
-var FleetAttributes_StoppedActions *smithy.Schema
-
-var FleetAttributes_InstanceRoleArn *smithy.Schema
-
-var FleetAttributes_CertificateConfiguration *smithy.Schema
-
-var FleetAttributes_ComputeType *smithy.Schema
-
-var FleetAttributes_AnywhereConfiguration *smithy.Schema
-
-var FleetAttributes_InstanceRoleCredentialsProvider *smithy.Schema
-
-var FleetAttributes_PlayerGatewayMode *smithy.Schema
-
-var FleetAttributes_PlayerGatewayConfiguration *smithy.Schema
-
-var _FleetAttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetAttributesList",
-}, smithy.ShapeTypeList, 1)
-var _FleetAttributesList_member *smithy.Schema
-
-var _FleetBinaryArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetBinaryArn",
-}, smithy.ShapeTypeString, 0)
-
-var FleetCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetCapacity",
-}, smithy.ShapeTypeStructure, 7)
-var FleetCapacity_FleetId *smithy.Schema
-
-var FleetCapacity_FleetArn *smithy.Schema
-
-var FleetCapacity_InstanceType *smithy.Schema
-
-var FleetCapacity_InstanceCounts *smithy.Schema
-
-var FleetCapacity_Location *smithy.Schema
-
-var FleetCapacity_GameServerContainerGroupCounts *smithy.Schema
-
-var FleetCapacity_ManagedCapacityConfiguration *smithy.Schema
-
-var FleetCapacityExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetCapacityExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var FleetCapacityExceededException_Message *smithy.Schema
-
-var _FleetCapacityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetCapacityList",
-}, smithy.ShapeTypeList, 1)
-var _FleetCapacityList_member *smithy.Schema
-
-var FleetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetDeployment",
-}, smithy.ShapeTypeStructure, 9)
-var FleetDeployment_DeploymentId *smithy.Schema
-
-var FleetDeployment_FleetId *smithy.Schema
-
-var FleetDeployment_GameServerBinaryArn *smithy.Schema
-
-var FleetDeployment_RollbackGameServerBinaryArn *smithy.Schema
-
-var FleetDeployment_PerInstanceBinaryArn *smithy.Schema
-
-var FleetDeployment_RollbackPerInstanceBinaryArn *smithy.Schema
-
-var FleetDeployment_DeploymentStatus *smithy.Schema
-
-var FleetDeployment_DeploymentConfiguration *smithy.Schema
-
-var FleetDeployment_CreationTime *smithy.Schema
-
-var _FleetDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetDeployments",
-}, smithy.ShapeTypeList, 1)
-var _FleetDeployments_member *smithy.Schema
-
-var _FleetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetId",
-}, smithy.ShapeTypeString, 0)
-
-var _FleetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetIdList",
-}, smithy.ShapeTypeList, 1)
-var _FleetIdList_member *smithy.Schema
-
-var _FleetIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _FleetIdOrArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetIdOrArnList",
-}, smithy.ShapeTypeList, 1)
-var _FleetIdOrArnList_member *smithy.Schema
-
-var FleetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetStatus",
-}, smithy.ShapeTypeEnum, 11)
-var FleetStatus_NEW *smithy.Schema
-
-var FleetStatus_DOWNLOADING *smithy.Schema
-
-var FleetStatus_VALIDATING *smithy.Schema
-
-var FleetStatus_BUILDING *smithy.Schema
-
-var FleetStatus_ACTIVATING *smithy.Schema
-
-var FleetStatus_ACTIVE *smithy.Schema
-
-var FleetStatus_DELETING *smithy.Schema
-
-var FleetStatus_ERROR *smithy.Schema
-
-var FleetStatus_TERMINATED *smithy.Schema
-
-var FleetStatus_NOT_FOUND *smithy.Schema
-
-var FleetStatus_EXPIRED *smithy.Schema
-
-var FleetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetType",
-}, smithy.ShapeTypeEnum, 2)
-var FleetType_OnDemand *smithy.Schema
-
-var FleetType_Spot *smithy.Schema
-
-var FleetUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetUtilization",
-}, smithy.ShapeTypeStructure, 7)
-var FleetUtilization_FleetId *smithy.Schema
-
-var FleetUtilization_FleetArn *smithy.Schema
-
-var FleetUtilization_ActiveServerProcessCount *smithy.Schema
-
-var FleetUtilization_ActiveGameSessionCount *smithy.Schema
-
-var FleetUtilization_CurrentPlayerSessionCount *smithy.Schema
-
-var FleetUtilization_MaximumPlayerSessionCount *smithy.Schema
-
-var FleetUtilization_Location *smithy.Schema
-
-var _FleetUtilizationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FleetUtilizationList",
-}, smithy.ShapeTypeList, 1)
-var _FleetUtilizationList_member *smithy.Schema
-
-var FlexMatchMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FlexMatchMode",
-}, smithy.ShapeTypeEnum, 2)
-var FlexMatchMode_STANDALONE *smithy.Schema
-
-var FlexMatchMode_WITH_QUEUE *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _FreeText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "FreeText",
-}, smithy.ShapeTypeString, 0)
-
-var _GameLiftAgentEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameLiftAgentEndpointOutput",
-}, smithy.ShapeTypeString, 0)
-
-var _GameLiftServiceSdkEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameLiftServiceSdkEndpointOutput",
-}, smithy.ShapeTypeString, 0)
-
-var GameProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameProperty",
-}, smithy.ShapeTypeStructure, 2)
-var GameProperty_Key *smithy.Schema
-
-var GameProperty_Value *smithy.Schema
-
-var _GamePropertyKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GamePropertyKey",
-}, smithy.ShapeTypeString, 0)
-
-var _GamePropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GamePropertyList",
-}, smithy.ShapeTypeList, 1)
-var _GamePropertyList_member *smithy.Schema
-
-var _GamePropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GamePropertyValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var GameServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServer",
-}, smithy.ShapeTypeStructure, 11)
-var GameServer_GameServerGroupName *smithy.Schema
-
-var GameServer_GameServerGroupArn *smithy.Schema
-
-var GameServer_GameServerId *smithy.Schema
-
-var GameServer_InstanceId *smithy.Schema
-
-var GameServer_ConnectionInfo *smithy.Schema
-
-var GameServer_GameServerData *smithy.Schema
-
-var GameServer_ClaimStatus *smithy.Schema
-
-var GameServer_UtilizationStatus *smithy.Schema
-
-var GameServer_RegistrationTime *smithy.Schema
-
-var GameServer_LastClaimTime *smithy.Schema
-
-var GameServer_LastHealthCheckTime *smithy.Schema
-
-var GameServerClaimStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerClaimStatus",
-}, smithy.ShapeTypeEnum, 1)
-var GameServerClaimStatus_CLAIMED *smithy.Schema
-
-var _GameServerConnectionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerConnectionInfo",
-}, smithy.ShapeTypeString, 0)
-
-var GameServerContainerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerContainerDefinition",
-}, smithy.ShapeTypeStructure, 9)
-var GameServerContainerDefinition_ContainerName *smithy.Schema
-
-var GameServerContainerDefinition_DependsOn *smithy.Schema
-
-var GameServerContainerDefinition_MountPoints *smithy.Schema
-
-var GameServerContainerDefinition_EnvironmentOverride *smithy.Schema
-
-var GameServerContainerDefinition_ImageUri *smithy.Schema
-
-var GameServerContainerDefinition_PortConfiguration *smithy.Schema
-
-var GameServerContainerDefinition_ResolvedImageDigest *smithy.Schema
-
-var GameServerContainerDefinition_ServerSdkVersion *smithy.Schema
-
-var GameServerContainerDefinition_LinuxCapabilities *smithy.Schema
-
-var GameServerContainerDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerContainerDefinitionInput",
-}, smithy.ShapeTypeStructure, 8)
-var GameServerContainerDefinitionInput_ContainerName *smithy.Schema
-
-var GameServerContainerDefinitionInput_DependsOn *smithy.Schema
-
-var GameServerContainerDefinitionInput_MountPoints *smithy.Schema
-
-var GameServerContainerDefinitionInput_EnvironmentOverride *smithy.Schema
-
-var GameServerContainerDefinitionInput_ImageUri *smithy.Schema
-
-var GameServerContainerDefinitionInput_PortConfiguration *smithy.Schema
-
-var GameServerContainerDefinitionInput_ServerSdkVersion *smithy.Schema
-
-var GameServerContainerDefinitionInput_LinuxCapabilities *smithy.Schema
-
-var GameServerContainerGroupCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerContainerGroupCounts",
-}, smithy.ShapeTypeStructure, 4)
-var GameServerContainerGroupCounts_PENDING *smithy.Schema
-
-var GameServerContainerGroupCounts_ACTIVE *smithy.Schema
-
-var GameServerContainerGroupCounts_IDLE *smithy.Schema
-
-var GameServerContainerGroupCounts_TERMINATING *smithy.Schema
-
-var _GameServerContainerGroupsPerInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerContainerGroupsPerInstance",
-}, smithy.ShapeTypeInteger, 0)
-
-var _GameServerData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var GameServerGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroup",
-}, smithy.ShapeTypeStructure, 12)
-var GameServerGroup_GameServerGroupName *smithy.Schema
-
-var GameServerGroup_GameServerGroupArn *smithy.Schema
-
-var GameServerGroup_RoleArn *smithy.Schema
-
-var GameServerGroup_InstanceDefinitions *smithy.Schema
-
-var GameServerGroup_BalancingStrategy *smithy.Schema
-
-var GameServerGroup_GameServerProtectionPolicy *smithy.Schema
-
-var GameServerGroup_AutoScalingGroupArn *smithy.Schema
-
-var GameServerGroup_Status *smithy.Schema
-
-var GameServerGroup_StatusReason *smithy.Schema
-
-var GameServerGroup_SuspendedActions *smithy.Schema
-
-var GameServerGroup_CreationTime *smithy.Schema
-
-var GameServerGroup_LastUpdatedTime *smithy.Schema
-
-var GameServerGroupAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupAction",
-}, smithy.ShapeTypeEnum, 1)
-var GameServerGroupAction_REPLACE_INSTANCE_TYPES *smithy.Schema
-
-var _GameServerGroupActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupActions",
-}, smithy.ShapeTypeList, 1)
-var _GameServerGroupActions_member *smithy.Schema
-
-var _GameServerGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var GameServerGroupAutoScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupAutoScalingPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var GameServerGroupAutoScalingPolicy_EstimatedInstanceWarmup *smithy.Schema
-
-var GameServerGroupAutoScalingPolicy_TargetTrackingConfiguration *smithy.Schema
-
-var GameServerGroupDeleteOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupDeleteOption",
-}, smithy.ShapeTypeEnum, 3)
-var GameServerGroupDeleteOption_SAFE_DELETE *smithy.Schema
-
-var GameServerGroupDeleteOption_FORCE_DELETE *smithy.Schema
-
-var GameServerGroupDeleteOption_RETAIN *smithy.Schema
-
-var GameServerGroupInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupInstanceType",
-}, smithy.ShapeTypeEnum, 88)
-var GameServerGroupInstanceType_c4_large *smithy.Schema
-
-var GameServerGroupInstanceType_c4_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c4_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c4_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c4_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_large *smithy.Schema
-
-var GameServerGroupInstanceType_c5_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_9xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_18xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_large *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c5a_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_medium *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_large *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_c6g_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r4_large *smithy.Schema
-
-var GameServerGroupInstanceType_r4_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r4_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r4_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r4_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r4_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_large *smithy.Schema
-
-var GameServerGroupInstanceType_r5_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_large *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r5a_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_medium *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_large *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_r6g_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m4_large *smithy.Schema
-
-var GameServerGroupInstanceType_m4_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m4_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m4_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m4_10xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_large *smithy.Schema
-
-var GameServerGroupInstanceType_m5_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_large *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_16xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m5a_24xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_medium *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_large *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_2xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_4xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_8xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_12xlarge *smithy.Schema
-
-var GameServerGroupInstanceType_m6g_16xlarge *smithy.Schema
-
-var _GameServerGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _GameServerGroupNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GameServerGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroups",
-}, smithy.ShapeTypeList, 1)
-var _GameServerGroups_member *smithy.Schema
-
-var GameServerGroupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerGroupStatus",
-}, smithy.ShapeTypeEnum, 7)
-var GameServerGroupStatus_NEW *smithy.Schema
-
-var GameServerGroupStatus_ACTIVATING *smithy.Schema
-
-var GameServerGroupStatus_ACTIVE *smithy.Schema
-
-var GameServerGroupStatus_DELETE_SCHEDULED *smithy.Schema
-
-var GameServerGroupStatus_DELETING *smithy.Schema
-
-var GameServerGroupStatus_DELETED *smithy.Schema
-
-var GameServerGroupStatus_ERROR *smithy.Schema
-
-var GameServerHealthCheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerHealthCheck",
-}, smithy.ShapeTypeEnum, 1)
-var GameServerHealthCheck_HEALTHY *smithy.Schema
-
-var _GameServerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerId",
-}, smithy.ShapeTypeString, 0)
-
-var GameServerInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerInstance",
-}, smithy.ShapeTypeStructure, 4)
-var GameServerInstance_GameServerGroupName *smithy.Schema
-
-var GameServerInstance_GameServerGroupArn *smithy.Schema
-
-var GameServerInstance_InstanceId *smithy.Schema
-
-var GameServerInstance_InstanceStatus *smithy.Schema
-
-var _GameServerInstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerInstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _GameServerInstanceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerInstanceIds",
-}, smithy.ShapeTypeList, 1)
-var _GameServerInstanceIds_member *smithy.Schema
-
-var _GameServerInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerInstances",
-}, smithy.ShapeTypeList, 1)
-var _GameServerInstances_member *smithy.Schema
-
-var GameServerInstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerInstanceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var GameServerInstanceStatus_ACTIVE *smithy.Schema
-
-var GameServerInstanceStatus_DRAINING *smithy.Schema
-
-var GameServerInstanceStatus_SPOT_TERMINATING *smithy.Schema
-
-var GameServerIpProtocolSupported = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerIpProtocolSupported",
-}, smithy.ShapeTypeEnum, 2)
-var GameServerIpProtocolSupported_IPv4 *smithy.Schema
-
-var GameServerIpProtocolSupported_DUAL_STACK *smithy.Schema
-
-var GameServerProtectionPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerProtectionPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var GameServerProtectionPolicy_NO_PROTECTION *smithy.Schema
-
-var GameServerProtectionPolicy_FULL_PROTECTION *smithy.Schema
-
-var _GameServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServers",
-}, smithy.ShapeTypeList, 1)
-var _GameServers_member *smithy.Schema
-
-var GameServerUtilizationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameServerUtilizationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var GameServerUtilizationStatus_AVAILABLE *smithy.Schema
-
-var GameServerUtilizationStatus_UTILIZED *smithy.Schema
-
-var GameSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSession",
-}, smithy.ShapeTypeStructure, 21)
-var GameSession_GameSessionId *smithy.Schema
-
-var GameSession_Name *smithy.Schema
-
-var GameSession_FleetId *smithy.Schema
-
-var GameSession_FleetArn *smithy.Schema
-
-var GameSession_CreationTime *smithy.Schema
-
-var GameSession_TerminationTime *smithy.Schema
-
-var GameSession_CurrentPlayerSessionCount *smithy.Schema
-
-var GameSession_MaximumPlayerSessionCount *smithy.Schema
-
-var GameSession_Status *smithy.Schema
-
-var GameSession_StatusReason *smithy.Schema
-
-var GameSession_GameProperties *smithy.Schema
-
-var GameSession_IpAddress *smithy.Schema
-
-var GameSession_DnsName *smithy.Schema
-
-var GameSession_Port *smithy.Schema
-
-var GameSession_PlayerSessionCreationPolicy *smithy.Schema
-
-var GameSession_CreatorId *smithy.Schema
-
-var GameSession_GameSessionData *smithy.Schema
-
-var GameSession_MatchmakerData *smithy.Schema
-
-var GameSession_Location *smithy.Schema
-
-var GameSession_ComputeName *smithy.Schema
-
-var GameSession_PlayerGatewayStatus *smithy.Schema
-
-var _GameSessionActivationTimeoutSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionActivationTimeoutSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var GameSessionConnectionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionConnectionInfo",
-}, smithy.ShapeTypeStructure, 6)
-var GameSessionConnectionInfo_GameSessionArn *smithy.Schema
-
-var GameSessionConnectionInfo_IpAddress *smithy.Schema
-
-var GameSessionConnectionInfo_DnsName *smithy.Schema
-
-var GameSessionConnectionInfo_Port *smithy.Schema
-
-var GameSessionConnectionInfo_MatchedPlayerSessions *smithy.Schema
-
-var GameSessionConnectionInfo_PlayerGatewayStatus *smithy.Schema
-
-var GameSessionCreationLimitPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionCreationLimitPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var GameSessionCreationLimitPolicy_NewGameSessionsPerCreator *smithy.Schema
-
-var GameSessionCreationLimitPolicy_PolicyPeriodInMinutes *smithy.Schema
-
-var _GameSessionData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var GameSessionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionDetail",
-}, smithy.ShapeTypeStructure, 2)
-var GameSessionDetail_GameSession *smithy.Schema
-
-var GameSessionDetail_ProtectionPolicy *smithy.Schema
-
-var _GameSessionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _GameSessionDetailList_member *smithy.Schema
-
-var GameSessionFullException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionFullException",
-}, smithy.ShapeTypeStructure, 1)
-var GameSessionFullException_Message *smithy.Schema
-
-var _GameSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionList",
-}, smithy.ShapeTypeList, 1)
-var _GameSessionList_member *smithy.Schema
-
-var GameSessionPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionPlacement",
-}, smithy.ShapeTypeStructure, 20)
-var GameSessionPlacement_PlacementId *smithy.Schema
-
-var GameSessionPlacement_GameSessionQueueName *smithy.Schema
-
-var GameSessionPlacement_Status *smithy.Schema
-
-var GameSessionPlacement_GameProperties *smithy.Schema
-
-var GameSessionPlacement_MaximumPlayerSessionCount *smithy.Schema
-
-var GameSessionPlacement_GameSessionName *smithy.Schema
-
-var GameSessionPlacement_GameSessionId *smithy.Schema
-
-var GameSessionPlacement_GameSessionArn *smithy.Schema
-
-var GameSessionPlacement_GameSessionRegion *smithy.Schema
-
-var GameSessionPlacement_PlayerLatencies *smithy.Schema
-
-var GameSessionPlacement_StartTime *smithy.Schema
-
-var GameSessionPlacement_EndTime *smithy.Schema
-
-var GameSessionPlacement_IpAddress *smithy.Schema
-
-var GameSessionPlacement_DnsName *smithy.Schema
-
-var GameSessionPlacement_Port *smithy.Schema
-
-var GameSessionPlacement_PlacedPlayerSessions *smithy.Schema
-
-var GameSessionPlacement_GameSessionData *smithy.Schema
-
-var GameSessionPlacement_MatchmakerData *smithy.Schema
-
-var GameSessionPlacement_PriorityConfigurationOverride *smithy.Schema
-
-var GameSessionPlacement_PlayerGatewayStatus *smithy.Schema
-
-var GameSessionPlacementState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionPlacementState",
-}, smithy.ShapeTypeEnum, 5)
-var GameSessionPlacementState_PENDING *smithy.Schema
-
-var GameSessionPlacementState_FULFILLED *smithy.Schema
-
-var GameSessionPlacementState_CANCELLED *smithy.Schema
-
-var GameSessionPlacementState_TIMED_OUT *smithy.Schema
-
-var GameSessionPlacementState_FAILED *smithy.Schema
-
-var GameSessionQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueue",
-}, smithy.ShapeTypeStructure, 9)
-var GameSessionQueue_Name *smithy.Schema
-
-var GameSessionQueue_GameSessionQueueArn *smithy.Schema
-
-var GameSessionQueue_TimeoutInSeconds *smithy.Schema
-
-var GameSessionQueue_PlayerLatencyPolicies *smithy.Schema
-
-var GameSessionQueue_Destinations *smithy.Schema
-
-var GameSessionQueue_FilterConfiguration *smithy.Schema
-
-var GameSessionQueue_PriorityConfiguration *smithy.Schema
-
-var GameSessionQueue_CustomEventData *smithy.Schema
-
-var GameSessionQueue_NotificationTarget *smithy.Schema
-
-var _GameSessionQueueArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueArn",
-}, smithy.ShapeTypeString, 0)
-
-var GameSessionQueueDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueDestination",
-}, smithy.ShapeTypeStructure, 1)
-var GameSessionQueueDestination_DestinationArn *smithy.Schema
-
-var _GameSessionQueueDestinationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueDestinationList",
-}, smithy.ShapeTypeList, 1)
-var _GameSessionQueueDestinationList_member *smithy.Schema
-
-var _GameSessionQueueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueList",
-}, smithy.ShapeTypeList, 1)
-var _GameSessionQueueList_member *smithy.Schema
-
-var _GameSessionQueueName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueName",
-}, smithy.ShapeTypeString, 0)
-
-var _GameSessionQueueNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GameSessionQueueNameOrArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionQueueNameOrArnList",
-}, smithy.ShapeTypeList, 1)
-var _GameSessionQueueNameOrArnList_member *smithy.Schema
-
-var GameSessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionStatus",
-}, smithy.ShapeTypeEnum, 5)
-var GameSessionStatus_ACTIVE *smithy.Schema
-
-var GameSessionStatus_ACTIVATING *smithy.Schema
-
-var GameSessionStatus_TERMINATED *smithy.Schema
-
-var GameSessionStatus_TERMINATING *smithy.Schema
-
-var GameSessionStatus_ERROR *smithy.Schema
-
-var GameSessionStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GameSessionStatusReason",
-}, smithy.ShapeTypeEnum, 3)
-var GameSessionStatusReason_INTERRUPTED *smithy.Schema
-
-var GameSessionStatusReason_TRIGGERED_ON_PROCESS_TERMINATE *smithy.Schema
-
-var GameSessionStatusReason_FORCE_TERMINATED *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IdempotentParameterMismatchException",
-}, smithy.ShapeTypeStructure, 1)
-var IdempotentParameterMismatchException_Message *smithy.Schema
-
-var _IdStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IdStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var _ImageUriString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ImageUriString",
-}, smithy.ShapeTypeString, 0)
-
-var Instance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Instance",
-}, smithy.ShapeTypeStructure, 10)
-var Instance_FleetId *smithy.Schema
-
-var Instance_FleetArn *smithy.Schema
-
-var Instance_InstanceId *smithy.Schema
-
-var Instance_IpAddress *smithy.Schema
-
-var Instance_DnsName *smithy.Schema
-
-var Instance_OperatingSystem *smithy.Schema
-
-var Instance_Type *smithy.Schema
-
-var Instance_Status *smithy.Schema
-
-var Instance_CreationTime *smithy.Schema
-
-var Instance_Location *smithy.Schema
-
-var InstanceAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceAccess",
-}, smithy.ShapeTypeStructure, 5)
-var InstanceAccess_FleetId *smithy.Schema
-
-var InstanceAccess_InstanceId *smithy.Schema
-
-var InstanceAccess_IpAddress *smithy.Schema
-
-var InstanceAccess_OperatingSystem *smithy.Schema
-
-var InstanceAccess_Credentials *smithy.Schema
-
-var InstanceCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceCredentials",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var InstanceCredentials_UserName *smithy.Schema
-
-var InstanceCredentials_Secret *smithy.Schema
-
-var InstanceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceDefinition_InstanceType *smithy.Schema
-
-var InstanceDefinition_WeightedCapacity *smithy.Schema
-
-var _InstanceDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _InstanceDefinitions_member *smithy.Schema
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceList_member *smithy.Schema
-
-var _InstancePathString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstancePathString",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceRoleCredentialsProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceRoleCredentialsProvider",
-}, smithy.ShapeTypeEnum, 1)
-var InstanceRoleCredentialsProvider_SHARED_CREDENTIAL_FILE *smithy.Schema
-
-var InstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InstanceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var InstanceStatus_PENDING *smithy.Schema
-
-var InstanceStatus_ACTIVE *smithy.Schema
-
-var InstanceStatus_TERMINATING *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InternalServiceException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServiceException_Message *smithy.Schema
-
-var InvalidFleetStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InvalidFleetStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidFleetStatusException_Message *smithy.Schema
-
-var InvalidGameSessionStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InvalidGameSessionStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidGameSessionStatusException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRequestException_Message *smithy.Schema
-
-var _IpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IpAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var IpPermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IpPermission",
-}, smithy.ShapeTypeStructure, 4)
-var IpPermission_FromPort *smithy.Schema
-
-var IpPermission_ToPort *smithy.Schema
-
-var IpPermission_IpRange *smithy.Schema
-
-var IpPermission_Protocol *smithy.Schema
-
-var _IpPermissionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IpPermissionsList",
-}, smithy.ShapeTypeList, 1)
-var _IpPermissionsList_member *smithy.Schema
-
-var IpProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IpProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var IpProtocol_TCP *smithy.Schema
-
-var IpProtocol_UDP *smithy.Schema
-
-var _IpRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "IpRange",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _LargeGameSessionData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LargeGameSessionData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _LatencyMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LatencyMap",
-}, smithy.ShapeTypeMap, 2)
-var _LatencyMap_key *smithy.Schema
-
-var _LatencyMap_value *smithy.Schema
-
-var _LaunchParametersStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchParametersStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var _LaunchPathStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchPathStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var _LaunchTemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchTemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var _LaunchTemplateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchTemplateName",
-}, smithy.ShapeTypeString, 0)
-
-var LaunchTemplateSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchTemplateSpecification",
-}, smithy.ShapeTypeStructure, 3)
-var LaunchTemplateSpecification_LaunchTemplateId *smithy.Schema
-
-var LaunchTemplateSpecification_LaunchTemplateName *smithy.Schema
-
-var LaunchTemplateSpecification_Version *smithy.Schema
-
-var _LaunchTemplateVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LaunchTemplateVersion",
-}, smithy.ShapeTypeString, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_Message *smithy.Schema
-
-var LinuxCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LinuxCapabilities",
-}, smithy.ShapeTypeStructure, 1)
-var LinuxCapabilities_Include *smithy.Schema
-
-var LinuxCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LinuxCapability",
-}, smithy.ShapeTypeEnum, 37)
-var LinuxCapability_AUDIT_CONTROL *smithy.Schema
-
-var LinuxCapability_AUDIT_WRITE *smithy.Schema
-
-var LinuxCapability_BLOCK_SUSPEND *smithy.Schema
-
-var LinuxCapability_CHOWN *smithy.Schema
-
-var LinuxCapability_DAC_OVERRIDE *smithy.Schema
-
-var LinuxCapability_DAC_READ_SEARCH *smithy.Schema
-
-var LinuxCapability_FOWNER *smithy.Schema
-
-var LinuxCapability_FSETID *smithy.Schema
-
-var LinuxCapability_IPC_LOCK *smithy.Schema
-
-var LinuxCapability_IPC_OWNER *smithy.Schema
-
-var LinuxCapability_KILL *smithy.Schema
-
-var LinuxCapability_LEASE *smithy.Schema
-
-var LinuxCapability_LINUX_IMMUTABLE *smithy.Schema
-
-var LinuxCapability_MAC_ADMIN *smithy.Schema
-
-var LinuxCapability_MAC_OVERRIDE *smithy.Schema
-
-var LinuxCapability_MKNOD *smithy.Schema
-
-var LinuxCapability_NET_ADMIN *smithy.Schema
-
-var LinuxCapability_NET_BIND_SERVICE *smithy.Schema
-
-var LinuxCapability_NET_BROADCAST *smithy.Schema
-
-var LinuxCapability_NET_RAW *smithy.Schema
-
-var LinuxCapability_SETFCAP *smithy.Schema
-
-var LinuxCapability_SETGID *smithy.Schema
-
-var LinuxCapability_SETPCAP *smithy.Schema
-
-var LinuxCapability_SETUID *smithy.Schema
-
-var LinuxCapability_SYS_ADMIN *smithy.Schema
-
-var LinuxCapability_SYS_BOOT *smithy.Schema
-
-var LinuxCapability_SYS_CHROOT *smithy.Schema
-
-var LinuxCapability_SYS_MODULE *smithy.Schema
-
-var LinuxCapability_SYS_NICE *smithy.Schema
-
-var LinuxCapability_SYS_PACCT *smithy.Schema
-
-var LinuxCapability_SYS_PTRACE *smithy.Schema
-
-var LinuxCapability_SYS_RAWIO *smithy.Schema
-
-var LinuxCapability_SYS_RESOURCE *smithy.Schema
-
-var LinuxCapability_SYS_TIME *smithy.Schema
-
-var LinuxCapability_SYS_TTY_CONFIG *smithy.Schema
-
-var LinuxCapability_SYSLOG *smithy.Schema
-
-var LinuxCapability_WAKE_ALARM *smithy.Schema
-
-var _LinuxCapabilityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LinuxCapabilityList",
-}, smithy.ShapeTypeList, 1)
-var _LinuxCapabilityList_member *smithy.Schema
-
-var ListComputeInputStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListComputeInputStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ListComputeInputStatus_ACTIVE *smithy.Schema
-
-var ListComputeInputStatus_IMPAIRED *smithy.Schema
-
-var _ListContainerGroupDefinitionsLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionsLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListContainerGroupDefinitionVersionsLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionVersionsLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListLocationsLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListLocationsLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var LocationalDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationalDeployment",
-}, smithy.ShapeTypeStructure, 1)
-var LocationalDeployment_DeploymentStatus *smithy.Schema
-
-var _LocationalDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationalDeployments",
-}, smithy.ShapeTypeMap, 2)
-var _LocationalDeployments_key *smithy.Schema
-
-var _LocationalDeployments_value *smithy.Schema
-
-var _LocationArnModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationArnModel",
-}, smithy.ShapeTypeString, 0)
-
-var LocationAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var LocationAttributes_LocationState *smithy.Schema
-
-var LocationAttributes_StoppedActions *smithy.Schema
-
-var LocationAttributes_UpdateStatus *smithy.Schema
-
-var _LocationAttributesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationAttributesList",
-}, smithy.ShapeTypeList, 1)
-var _LocationAttributesList_member *smithy.Schema
-
-var LocationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LocationConfiguration_Location *smithy.Schema
-
-var _LocationConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _LocationConfigurationList_member *smithy.Schema
-
-var LocationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationFilter",
-}, smithy.ShapeTypeEnum, 2)
-var LocationFilter_AWS *smithy.Schema
-
-var LocationFilter_CUSTOM *smithy.Schema
-
-var _LocationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _LocationFilterList_member *smithy.Schema
-
-var _LocationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationList",
-}, smithy.ShapeTypeList, 1)
-var _LocationList_member *smithy.Schema
-
-var LocationModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationModel",
-}, smithy.ShapeTypeStructure, 3)
-var LocationModel_LocationName *smithy.Schema
-
-var LocationModel_LocationArn *smithy.Schema
-
-var LocationModel_PingBeacon *smithy.Schema
-
-var _LocationModelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationModelList",
-}, smithy.ShapeTypeList, 1)
-var _LocationModelList_member *smithy.Schema
-
-var _LocationOrderOverrideList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationOrderOverrideList",
-}, smithy.ShapeTypeList, 1)
-var _LocationOrderOverrideList_member *smithy.Schema
-
-var LocationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationState",
-}, smithy.ShapeTypeStructure, 3)
-var LocationState_Location *smithy.Schema
-
-var LocationState_Status *smithy.Schema
-
-var LocationState_PlayerGatewayStatus *smithy.Schema
-
-var _LocationStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationStateList",
-}, smithy.ShapeTypeList, 1)
-var _LocationStateList_member *smithy.Schema
-
-var _LocationStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var LocationUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LocationUpdateStatus",
-}, smithy.ShapeTypeEnum, 1)
-var LocationUpdateStatus_PENDING_UPDATE *smithy.Schema
-
-var LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LogConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var LogConfiguration_LogDestination *smithy.Schema
-
-var LogConfiguration_S3BucketName *smithy.Schema
-
-var LogConfiguration_LogGroupArn *smithy.Schema
-
-var LogDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LogDestination",
-}, smithy.ShapeTypeEnum, 3)
-var LogDestination_NONE *smithy.Schema
-
-var LogDestination_CLOUDWATCH *smithy.Schema
-
-var LogDestination_S3 *smithy.Schema
-
-var _LogGroupArnStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "LogGroupArnStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var ManagedCapacityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ManagedCapacityConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedCapacityConfiguration_ZeroCapacityStrategy *smithy.Schema
-
-var ManagedCapacityConfiguration_ScaleInAfterInactivityMinutes *smithy.Schema
-
-var MatchedPlayerSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchedPlayerSession",
-}, smithy.ShapeTypeStructure, 2)
-var MatchedPlayerSession_PlayerId *smithy.Schema
-
-var MatchedPlayerSession_PlayerSessionId *smithy.Schema
-
-var _MatchedPlayerSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchedPlayerSessionList",
-}, smithy.ShapeTypeList, 1)
-var _MatchedPlayerSessionList_member *smithy.Schema
-
-var _MatchmakerData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakerData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MatchmakingAcceptanceTimeoutInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingAcceptanceTimeoutInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var MatchmakingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfiguration",
-}, smithy.ShapeTypeStructure, 17)
-var MatchmakingConfiguration_Name *smithy.Schema
-
-var MatchmakingConfiguration_ConfigurationArn *smithy.Schema
-
-var MatchmakingConfiguration_Description *smithy.Schema
-
-var MatchmakingConfiguration_GameSessionQueueArns *smithy.Schema
-
-var MatchmakingConfiguration_RequestTimeoutSeconds *smithy.Schema
-
-var MatchmakingConfiguration_AcceptanceTimeoutSeconds *smithy.Schema
-
-var MatchmakingConfiguration_AcceptanceRequired *smithy.Schema
-
-var MatchmakingConfiguration_RuleSetName *smithy.Schema
-
-var MatchmakingConfiguration_RuleSetArn *smithy.Schema
-
-var MatchmakingConfiguration_NotificationTarget *smithy.Schema
-
-var MatchmakingConfiguration_AdditionalPlayerCount *smithy.Schema
-
-var MatchmakingConfiguration_CustomEventData *smithy.Schema
-
-var MatchmakingConfiguration_CreationTime *smithy.Schema
-
-var MatchmakingConfiguration_GameProperties *smithy.Schema
-
-var MatchmakingConfiguration_GameSessionData *smithy.Schema
-
-var MatchmakingConfiguration_BackfillMode *smithy.Schema
-
-var MatchmakingConfiguration_FlexMatchMode *smithy.Schema
-
-var _MatchmakingConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchmakingConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingConfigurationList_member *smithy.Schema
-
-var _MatchmakingConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchmakingConfigurationNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfigurationNameList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingConfigurationNameList_member *smithy.Schema
-
-var MatchmakingConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingConfigurationStatus",
-}, smithy.ShapeTypeEnum, 8)
-var MatchmakingConfigurationStatus_CANCELLED *smithy.Schema
-
-var MatchmakingConfigurationStatus_COMPLETED *smithy.Schema
-
-var MatchmakingConfigurationStatus_FAILED *smithy.Schema
-
-var MatchmakingConfigurationStatus_PLACING *smithy.Schema
-
-var MatchmakingConfigurationStatus_QUEUED *smithy.Schema
-
-var MatchmakingConfigurationStatus_REQUIRES_ACCEPTANCE *smithy.Schema
-
-var MatchmakingConfigurationStatus_SEARCHING *smithy.Schema
-
-var MatchmakingConfigurationStatus_TIMED_OUT *smithy.Schema
-
-var _MatchmakingIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingIdList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingIdList_member *smithy.Schema
-
-var _MatchmakingIdStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingIdStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchmakingRequestTimeoutInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRequestTimeoutInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var MatchmakingRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRuleSet",
-}, smithy.ShapeTypeStructure, 4)
-var MatchmakingRuleSet_RuleSetName *smithy.Schema
-
-var MatchmakingRuleSet_RuleSetArn *smithy.Schema
-
-var MatchmakingRuleSet_RuleSetBody *smithy.Schema
-
-var MatchmakingRuleSet_CreationTime *smithy.Schema
-
-var _MatchmakingRuleSetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRuleSetArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchmakingRuleSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRuleSetList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingRuleSetList_member *smithy.Schema
-
-var _MatchmakingRuleSetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRuleSetName",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchmakingRuleSetNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingRuleSetNameList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingRuleSetNameList_member *smithy.Schema
-
-var MatchmakingTicket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingTicket",
-}, smithy.ShapeTypeStructure, 11)
-var MatchmakingTicket_TicketId *smithy.Schema
-
-var MatchmakingTicket_ConfigurationName *smithy.Schema
-
-var MatchmakingTicket_ConfigurationArn *smithy.Schema
-
-var MatchmakingTicket_Status *smithy.Schema
-
-var MatchmakingTicket_StatusReason *smithy.Schema
-
-var MatchmakingTicket_StatusMessage *smithy.Schema
-
-var MatchmakingTicket_StartTime *smithy.Schema
-
-var MatchmakingTicket_EndTime *smithy.Schema
-
-var MatchmakingTicket_Players *smithy.Schema
-
-var MatchmakingTicket_GameSessionConnectionInfo *smithy.Schema
-
-var MatchmakingTicket_EstimatedWaitTime *smithy.Schema
-
-var _MatchmakingTicketList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MatchmakingTicketList",
-}, smithy.ShapeTypeList, 1)
-var _MatchmakingTicketList_member *smithy.Schema
-
-var _MaxConcurrentGameSessionActivations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MaxConcurrentGameSessionActivations",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaximumGameServerContainerGroupsPerInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MaximumGameServerContainerGroupsPerInstance",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MaxString",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MetricGroup",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MetricGroupList",
-}, smithy.ShapeTypeList, 1)
-var _MetricGroupList_member *smithy.Schema
-
-var MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MetricName",
-}, smithy.ShapeTypeEnum, 12)
-var MetricName_ActivatingGameSessions *smithy.Schema
-
-var MetricName_ActiveGameSessions *smithy.Schema
-
-var MetricName_ActiveInstances *smithy.Schema
-
-var MetricName_AvailableGameSessions *smithy.Schema
-
-var MetricName_AvailablePlayerSessions *smithy.Schema
-
-var MetricName_CurrentPlayerSessions *smithy.Schema
-
-var MetricName_IdleInstances *smithy.Schema
-
-var MetricName_PercentAvailableGameSessions *smithy.Schema
-
-var MetricName_PercentIdleInstances *smithy.Schema
-
-var MetricName_QueueDepth *smithy.Schema
-
-var MetricName_WaitTime *smithy.Schema
-
-var MetricName_ConcurrentActivatableGameSessions *smithy.Schema
-
-var _MinimumHealthyPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "MinimumHealthyPercentage",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NodeJsVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NodeJsVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _NonBlankAndLengthConstraintString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonBlankAndLengthConstraintString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonNegativeDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonNegativeDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var _NonNegativeLimitedLengthDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonNegativeLimitedLengthDouble",
-}, smithy.ShapeTypeString, 0)
-
-var _NonZeroAnd128MaxAsciiString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonZeroAnd128MaxAsciiString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonZeroAnd255MaxString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonZeroAnd255MaxString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonZeroAndMaxString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NonZeroAndMaxString",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var NotFoundException_Message *smithy.Schema
-
-var NotReadyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "NotReadyException",
-}, smithy.ShapeTypeStructure, 1)
-var NotReadyException_Message *smithy.Schema
-
-var OperatingSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "OperatingSystem",
-}, smithy.ShapeTypeEnum, 6)
-var OperatingSystem_WINDOWS_2012 *smithy.Schema
-
-var OperatingSystem_AMAZON_LINUX *smithy.Schema
-
-var OperatingSystem_AMAZON_LINUX_2 *smithy.Schema
-
-var OperatingSystem_WINDOWS_2016 *smithy.Schema
-
-var OperatingSystem_AMAZON_LINUX_2023 *smithy.Schema
-
-var OperatingSystem_WINDOWS_2022 *smithy.Schema
-
-var OutOfCapacityException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "OutOfCapacityException",
-}, smithy.ShapeTypeStructure, 1)
-var OutOfCapacityException_Message *smithy.Schema
-
-var PingBeacon = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PingBeacon",
-}, smithy.ShapeTypeStructure, 1)
-var PingBeacon_UDPEndpoint *smithy.Schema
-
-var PlacedPlayerSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlacedPlayerSession",
-}, smithy.ShapeTypeStructure, 2)
-var PlacedPlayerSession_PlayerId *smithy.Schema
-
-var PlacedPlayerSession_PlayerSessionId *smithy.Schema
-
-var _PlacedPlayerSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlacedPlayerSessionList",
-}, smithy.ShapeTypeList, 1)
-var _PlacedPlayerSessionList_member *smithy.Schema
-
-var PlacementFallbackStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlacementFallbackStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var PlacementFallbackStrategy_DEFAULT_AFTER_SINGLE_PASS *smithy.Schema
-
-var PlacementFallbackStrategy_NONE *smithy.Schema
-
-var Player = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Player",
-}, smithy.ShapeTypeStructure, 4)
-var Player_PlayerId *smithy.Schema
-
-var Player_PlayerAttributes *smithy.Schema
-
-var Player_Team *smithy.Schema
-
-var Player_LatencyInMs *smithy.Schema
-
-var _PlayerAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _PlayerAttributeMap_key *smithy.Schema
-
-var _PlayerAttributeMap_value *smithy.Schema
-
-var _PlayerAttributeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerAttributeString",
-}, smithy.ShapeTypeString, 0)
-
-var _PlayerAttributeStringDoubleMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerAttributeStringDoubleMap",
-}, smithy.ShapeTypeMap, 2)
-var _PlayerAttributeStringDoubleMap_key *smithy.Schema
-
-var _PlayerAttributeStringDoubleMap_value *smithy.Schema
-
-var _PlayerAttributeStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerAttributeStringList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerAttributeStringList_member *smithy.Schema
-
-var PlayerConnectionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerConnectionDetail",
-}, smithy.ShapeTypeStructure, 4)
-var PlayerConnectionDetail_PlayerId *smithy.Schema
-
-var PlayerConnectionDetail_Endpoints *smithy.Schema
-
-var PlayerConnectionDetail_PlayerGatewayToken *smithy.Schema
-
-var PlayerConnectionDetail_Expiration *smithy.Schema
-
-var _PlayerConnectionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerConnectionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerConnectionDetailList_member *smithy.Schema
-
-var PlayerConnectionEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerConnectionEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var PlayerConnectionEndpoint_IpAddress *smithy.Schema
-
-var PlayerConnectionEndpoint_Port *smithy.Schema
-
-var _PlayerConnectionEndpointList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerConnectionEndpointList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerConnectionEndpointList_member *smithy.Schema
-
-var _PlayerData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PlayerDataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerDataMap",
-}, smithy.ShapeTypeMap, 2)
-var _PlayerDataMap_key *smithy.Schema
-
-var _PlayerDataMap_value *smithy.Schema
-
-var PlayerGatewayConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerGatewayConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PlayerGatewayConfiguration_GameServerIpProtocolSupported *smithy.Schema
-
-var PlayerGatewayMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerGatewayMode",
-}, smithy.ShapeTypeEnum, 3)
-var PlayerGatewayMode_DISABLED *smithy.Schema
-
-var PlayerGatewayMode_ENABLED *smithy.Schema
-
-var PlayerGatewayMode_REQUIRED *smithy.Schema
-
-var PlayerGatewayStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerGatewayStatus",
-}, smithy.ShapeTypeEnum, 2)
-var PlayerGatewayStatus_DISABLED *smithy.Schema
-
-var PlayerGatewayStatus_ENABLED *smithy.Schema
-
-var _PlayerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PlayerIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerIdList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _PlayerIdList_member *smithy.Schema
-
-var _PlayerIdsForAcceptMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerIdsForAcceptMatch",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _PlayerIdsForAcceptMatch_member *smithy.Schema
-
-var PlayerLatency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerLatency",
-}, smithy.ShapeTypeStructure, 3)
-var PlayerLatency_PlayerId *smithy.Schema
-
-var PlayerLatency_RegionIdentifier *smithy.Schema
-
-var PlayerLatency_LatencyInMilliseconds *smithy.Schema
-
-var _PlayerLatencyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerLatencyList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerLatencyList_member *smithy.Schema
-
-var PlayerLatencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerLatencyPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var PlayerLatencyPolicy_MaximumIndividualPlayerLatencyMilliseconds *smithy.Schema
-
-var PlayerLatencyPolicy_PolicyDurationSeconds *smithy.Schema
-
-var _PlayerLatencyPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerLatencyPolicyList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerLatencyPolicyList_member *smithy.Schema
-
-var _PlayerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerList_member *smithy.Schema
-
-var PlayerSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerSession",
-}, smithy.ShapeTypeStructure, 12)
-var PlayerSession_PlayerSessionId *smithy.Schema
-
-var PlayerSession_PlayerId *smithy.Schema
-
-var PlayerSession_GameSessionId *smithy.Schema
-
-var PlayerSession_FleetId *smithy.Schema
-
-var PlayerSession_FleetArn *smithy.Schema
-
-var PlayerSession_CreationTime *smithy.Schema
-
-var PlayerSession_TerminationTime *smithy.Schema
-
-var PlayerSession_Status *smithy.Schema
-
-var PlayerSession_IpAddress *smithy.Schema
-
-var PlayerSession_DnsName *smithy.Schema
-
-var PlayerSession_Port *smithy.Schema
-
-var PlayerSession_PlayerData *smithy.Schema
-
-var PlayerSessionCreationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerSessionCreationPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var PlayerSessionCreationPolicy_ACCEPT_ALL *smithy.Schema
-
-var PlayerSessionCreationPolicy_DENY_ALL *smithy.Schema
-
-var _PlayerSessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerSessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _PlayerSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerSessionList",
-}, smithy.ShapeTypeList, 1)
-var _PlayerSessionList_member *smithy.Schema
-
-var PlayerSessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PlayerSessionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var PlayerSessionStatus_RESERVED *smithy.Schema
-
-var PlayerSessionStatus_ACTIVE *smithy.Schema
-
-var PlayerSessionStatus_COMPLETED *smithy.Schema
-
-var PlayerSessionStatus_TIMEDOUT *smithy.Schema
-
-var PolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PolicyType",
-}, smithy.ShapeTypeEnum, 2)
-var PolicyType_RuleBased *smithy.Schema
-
-var PolicyType_TargetBased *smithy.Schema
-
-var _PortNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PortNumber",
-}, smithy.ShapeTypeInteger, 0, &smithytraits.Sensitive{})
-
-var _PositiveInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PositiveInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var PriorityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PriorityConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var PriorityConfiguration_PriorityOrder *smithy.Schema
-
-var PriorityConfiguration_LocationOrder *smithy.Schema
-
-var PriorityConfigurationOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PriorityConfigurationOverride",
-}, smithy.ShapeTypeStructure, 2)
-var PriorityConfigurationOverride_PlacementFallbackStrategy *smithy.Schema
-
-var PriorityConfigurationOverride_LocationOrder *smithy.Schema
-
-var PriorityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PriorityType",
-}, smithy.ShapeTypeEnum, 4)
-var PriorityType_LATENCY *smithy.Schema
-
-var PriorityType_COST *smithy.Schema
-
-var PriorityType_DESTINATION *smithy.Schema
-
-var PriorityType_LOCATION *smithy.Schema
-
-var _PriorityTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PriorityTypeList",
-}, smithy.ShapeTypeList, 1)
-var _PriorityTypeList_member *smithy.Schema
-
-var ProtectionPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ProtectionPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var ProtectionPolicy_NoProtection *smithy.Schema
-
-var ProtectionPolicy_FullProtection *smithy.Schema
-
-var _QueueArnsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "QueueArnsList",
-}, smithy.ShapeTypeList, 1)
-var _QueueArnsList_member *smithy.Schema
-
-var _QueueCustomEventData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "QueueCustomEventData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _QueueSnsArnStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "QueueSnsArnStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceCreationLimitPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResourceCreationLimitPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceCreationLimitPolicy_NewGameSessionsPerCreator *smithy.Schema
-
-var ResourceCreationLimitPolicy_PolicyPeriodInMinutes *smithy.Schema
-
-var RoutingStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RoutingStrategy",
-}, smithy.ShapeTypeStructure, 3)
-var RoutingStrategy_Type *smithy.Schema
-
-var RoutingStrategy_FleetId *smithy.Schema
-
-var RoutingStrategy_Message *smithy.Schema
-
-var RoutingStrategyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RoutingStrategyType",
-}, smithy.ShapeTypeEnum, 2)
-var RoutingStrategyType_SIMPLE *smithy.Schema
-
-var RoutingStrategyType_TERMINAL *smithy.Schema
-
-var _RuleSetBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RuleSetBody",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleSetLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RuleSetLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var RuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RuntimeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var RuntimeConfiguration_ServerProcesses *smithy.Schema
-
-var RuntimeConfiguration_MaxConcurrentGameSessionActivations *smithy.Schema
-
-var RuntimeConfiguration_GameSessionActivationTimeoutSeconds *smithy.Schema
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 4)
-var S3Location_Bucket *smithy.Schema
-
-var S3Location_Key *smithy.Schema
-
-var S3Location_RoleArn *smithy.Schema
-
-var S3Location_ObjectVersion *smithy.Schema
-
-var _ScaleInAfterInactivityMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScaleInAfterInactivityMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var ScalingAdjustmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScalingAdjustmentType",
-}, smithy.ShapeTypeEnum, 3)
-var ScalingAdjustmentType_ChangeInCapacity *smithy.Schema
-
-var ScalingAdjustmentType_ExactCapacity *smithy.Schema
-
-var ScalingAdjustmentType_PercentChangeInCapacity *smithy.Schema
-
-var ScalingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScalingPolicy",
-}, smithy.ShapeTypeStructure, 14)
-var ScalingPolicy_FleetId *smithy.Schema
-
-var ScalingPolicy_FleetArn *smithy.Schema
-
-var ScalingPolicy_Name *smithy.Schema
-
-var ScalingPolicy_Status *smithy.Schema
-
-var ScalingPolicy_ScalingAdjustment *smithy.Schema
-
-var ScalingPolicy_ScalingAdjustmentType *smithy.Schema
-
-var ScalingPolicy_ComparisonOperator *smithy.Schema
-
-var ScalingPolicy_Threshold *smithy.Schema
-
-var ScalingPolicy_EvaluationPeriods *smithy.Schema
-
-var ScalingPolicy_MetricName *smithy.Schema
-
-var ScalingPolicy_PolicyType *smithy.Schema
-
-var ScalingPolicy_TargetConfiguration *smithy.Schema
-
-var ScalingPolicy_UpdateStatus *smithy.Schema
-
-var ScalingPolicy_Location *smithy.Schema
-
-var _ScalingPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScalingPolicyList",
-}, smithy.ShapeTypeList, 1)
-var _ScalingPolicyList_member *smithy.Schema
-
-var ScalingStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScalingStatusType",
-}, smithy.ShapeTypeEnum, 7)
-var ScalingStatusType_ACTIVE *smithy.Schema
-
-var ScalingStatusType_UPDATE_REQUESTED *smithy.Schema
-
-var ScalingStatusType_UPDATING *smithy.Schema
-
-var ScalingStatusType_DELETE_REQUESTED *smithy.Schema
-
-var ScalingStatusType_DELETING *smithy.Schema
-
-var ScalingStatusType_DELETED *smithy.Schema
-
-var ScalingStatusType_ERROR *smithy.Schema
-
-var Script = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Script",
-}, smithy.ShapeTypeStructure, 8)
-var Script_ScriptId *smithy.Schema
-
-var Script_ScriptArn *smithy.Schema
-
-var Script_Name *smithy.Schema
-
-var Script_Version *smithy.Schema
-
-var Script_SizeOnDisk *smithy.Schema
-
-var Script_CreationTime *smithy.Schema
-
-var Script_StorageLocation *smithy.Schema
-
-var Script_NodeJsVersion *smithy.Schema
-
-var _ScriptArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScriptArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ScriptId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScriptId",
-}, smithy.ShapeTypeString, 0)
-
-var _ScriptIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScriptIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ScriptList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ScriptList",
-}, smithy.ShapeTypeList, 1)
-var _ScriptList_member *smithy.Schema
-
-var ServerProcess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ServerProcess",
-}, smithy.ShapeTypeStructure, 3)
-var ServerProcess_LaunchPath *smithy.Schema
-
-var ServerProcess_Parameters *smithy.Schema
-
-var ServerProcess_ConcurrentExecutions *smithy.Schema
-
-var _ServerProcessList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ServerProcessList",
-}, smithy.ShapeTypeList, 1)
-var _ServerProcessList_member *smithy.Schema
-
-var _ServerSdkVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ServerSdkVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SessionTarget",
-}, smithy.ShapeTypeString, 0)
-
-var _Sha256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Sha256",
-}, smithy.ShapeTypeString, 0)
-
-var _SnsArnStringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SnsArnStringModel",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StringModel",
-}, smithy.ShapeTypeString, 0)
-
-var SupportContainerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SupportContainerDefinition",
-}, smithy.ShapeTypeStructure, 12)
-var SupportContainerDefinition_ContainerName *smithy.Schema
-
-var SupportContainerDefinition_DependsOn *smithy.Schema
-
-var SupportContainerDefinition_MountPoints *smithy.Schema
-
-var SupportContainerDefinition_EnvironmentOverride *smithy.Schema
-
-var SupportContainerDefinition_Essential *smithy.Schema
-
-var SupportContainerDefinition_HealthCheck *smithy.Schema
-
-var SupportContainerDefinition_ImageUri *smithy.Schema
-
-var SupportContainerDefinition_MemoryHardLimitMebibytes *smithy.Schema
-
-var SupportContainerDefinition_PortConfiguration *smithy.Schema
-
-var SupportContainerDefinition_ResolvedImageDigest *smithy.Schema
-
-var SupportContainerDefinition_Vcpu *smithy.Schema
-
-var SupportContainerDefinition_LinuxCapabilities *smithy.Schema
-
-var SupportContainerDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SupportContainerDefinitionInput",
-}, smithy.ShapeTypeStructure, 11)
-var SupportContainerDefinitionInput_ContainerName *smithy.Schema
-
-var SupportContainerDefinitionInput_DependsOn *smithy.Schema
-
-var SupportContainerDefinitionInput_MountPoints *smithy.Schema
-
-var SupportContainerDefinitionInput_EnvironmentOverride *smithy.Schema
-
-var SupportContainerDefinitionInput_Essential *smithy.Schema
-
-var SupportContainerDefinitionInput_HealthCheck *smithy.Schema
-
-var SupportContainerDefinitionInput_ImageUri *smithy.Schema
-
-var SupportContainerDefinitionInput_MemoryHardLimitMebibytes *smithy.Schema
-
-var SupportContainerDefinitionInput_PortConfiguration *smithy.Schema
-
-var SupportContainerDefinitionInput_Vcpu *smithy.Schema
-
-var SupportContainerDefinitionInput_LinuxCapabilities *smithy.Schema
-
-var _SupportContainerDefinitionInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SupportContainerDefinitionInputList",
-}, smithy.ShapeTypeList, 1)
-var _SupportContainerDefinitionInputList_member *smithy.Schema
-
-var _SupportContainerDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SupportContainerDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _SupportContainerDefinitionList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var TaggingFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TaggingFailedException",
-}, smithy.ShapeTypeStructure, 1)
-var TaggingFailedException_Message *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TargetConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TargetConfiguration_TargetValue *smithy.Schema
-
-var TargetTrackingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TargetTrackingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TargetTrackingConfiguration_TargetValue *smithy.Schema
-
-var TerminalRoutingStrategyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TerminalRoutingStrategyException",
-}, smithy.ShapeTypeStructure, 1)
-var TerminalRoutingStrategyException_Message *smithy.Schema
-
-var TerminationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TerminationMode",
-}, smithy.ShapeTypeEnum, 2)
-var TerminationMode_TRIGGER_ON_PROCESS_TERMINATE *smithy.Schema
-
-var TerminationMode_FORCE_TERMINATE *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UDPEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UDPEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var UDPEndpoint_Domain *smithy.Schema
-
-var UDPEndpoint_Port *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 1)
-var UnauthorizedException_Message *smithy.Schema
-
-var UnsupportedRegionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UnsupportedRegionException",
-}, smithy.ShapeTypeStructure, 1)
-var UnsupportedRegionException_Message *smithy.Schema
-
-var VpcPeeringAuthorization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcPeeringAuthorization",
-}, smithy.ShapeTypeStructure, 5)
-var VpcPeeringAuthorization_GameLiftAwsAccountId *smithy.Schema
-
-var VpcPeeringAuthorization_PeerVpcAwsAccountId *smithy.Schema
-
-var VpcPeeringAuthorization_PeerVpcId *smithy.Schema
-
-var VpcPeeringAuthorization_CreationTime *smithy.Schema
-
-var VpcPeeringAuthorization_ExpirationTime *smithy.Schema
-
-var _VpcPeeringAuthorizationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcPeeringAuthorizationList",
-}, smithy.ShapeTypeList, 1)
-var _VpcPeeringAuthorizationList_member *smithy.Schema
-
-var VpcPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcPeeringConnection",
-}, smithy.ShapeTypeStructure, 7)
-var VpcPeeringConnection_FleetId *smithy.Schema
-
-var VpcPeeringConnection_FleetArn *smithy.Schema
-
-var VpcPeeringConnection_IpV4CidrBlock *smithy.Schema
-
-var VpcPeeringConnection_VpcPeeringConnectionId *smithy.Schema
-
-var VpcPeeringConnection_Status *smithy.Schema
-
-var VpcPeeringConnection_PeerVpcId *smithy.Schema
-
-var VpcPeeringConnection_GameLiftVpcId *smithy.Schema
-
-var _VpcPeeringConnectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcPeeringConnectionList",
-}, smithy.ShapeTypeList, 1)
-var _VpcPeeringConnectionList_member *smithy.Schema
-
-var VpcPeeringConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcPeeringConnectionStatus",
-}, smithy.ShapeTypeStructure, 2)
-var VpcPeeringConnectionStatus_Code *smithy.Schema
-
-var VpcPeeringConnectionStatus_Message *smithy.Schema
-
-var _VpcSubnet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcSubnet",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcSubnets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "VpcSubnets",
-}, smithy.ShapeTypeList, 1)
-var _VpcSubnets_member *smithy.Schema
-
-var _WeightedCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "WeightedCapacity",
-}, smithy.ShapeTypeString, 0)
-
-var _WholeNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "WholeNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _WholeNumberLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "WholeNumberLong",
-}, smithy.ShapeTypeLong, 0)
-
-var ZeroCapacityStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ZeroCapacityStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var ZeroCapacityStrategy_MANUAL *smithy.Schema
-
-var ZeroCapacityStrategy_SCALE_TO_AND_FROM_ZERO *smithy.Schema
-
-var _ZipBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ZipBlob",
-}, smithy.ShapeTypeBlob, 0)
-
-var AcceptMatchInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AcceptMatchInput",
-}, smithy.ShapeTypeStructure, 3)
-var AcceptMatchInput_TicketId *smithy.Schema
-
-var AcceptMatchInput_PlayerIds *smithy.Schema
-
-var AcceptMatchInput_AcceptanceType *smithy.Schema
-
-var AcceptMatchOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "AcceptMatchOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var ClaimGameServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ClaimGameServerInput",
-}, smithy.ShapeTypeStructure, 4)
-var ClaimGameServerInput_GameServerGroupName *smithy.Schema
-
-var ClaimGameServerInput_GameServerId *smithy.Schema
-
-var ClaimGameServerInput_GameServerData *smithy.Schema
-
-var ClaimGameServerInput_FilterOption *smithy.Schema
-
-var ClaimGameServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ClaimGameServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ClaimGameServerOutput_GameServer *smithy.Schema
-
-var CreateAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateAliasInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAliasInput_Name *smithy.Schema
-
-var CreateAliasInput_Description *smithy.Schema
-
-var CreateAliasInput_RoutingStrategy *smithy.Schema
-
-var CreateAliasInput_Tags *smithy.Schema
-
-var CreateAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateAliasOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAliasOutput_Alias *smithy.Schema
-
-var CreateBuildInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateBuildInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateBuildInput_Name *smithy.Schema
-
-var CreateBuildInput_Version *smithy.Schema
-
-var CreateBuildInput_StorageLocation *smithy.Schema
-
-var CreateBuildInput_OperatingSystem *smithy.Schema
-
-var CreateBuildInput_Tags *smithy.Schema
-
-var CreateBuildInput_ServerSdkVersion *smithy.Schema
-
-var CreateBuildOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateBuildOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBuildOutput_Build *smithy.Schema
-
-var CreateBuildOutput_UploadCredentials *smithy.Schema
-
-var CreateBuildOutput_StorageLocation *smithy.Schema
-
-var CreateContainerFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerFleetInput",
-}, smithy.ShapeTypeStructure, 16)
-var CreateContainerFleetInput_FleetRoleArn *smithy.Schema
-
-var CreateContainerFleetInput_Description *smithy.Schema
-
-var CreateContainerFleetInput_GameServerContainerGroupDefinitionName *smithy.Schema
-
-var CreateContainerFleetInput_PerInstanceContainerGroupDefinitionName *smithy.Schema
-
-var CreateContainerFleetInput_InstanceConnectionPortRange *smithy.Schema
-
-var CreateContainerFleetInput_InstanceInboundPermissions *smithy.Schema
-
-var CreateContainerFleetInput_GameServerContainerGroupsPerInstance *smithy.Schema
-
-var CreateContainerFleetInput_InstanceType *smithy.Schema
-
-var CreateContainerFleetInput_BillingType *smithy.Schema
-
-var CreateContainerFleetInput_Locations *smithy.Schema
-
-var CreateContainerFleetInput_MetricGroups *smithy.Schema
-
-var CreateContainerFleetInput_NewGameSessionProtectionPolicy *smithy.Schema
-
-var CreateContainerFleetInput_GameSessionCreationLimitPolicy *smithy.Schema
-
-var CreateContainerFleetInput_LogConfiguration *smithy.Schema
-
-var CreateContainerFleetInput_Tags *smithy.Schema
-
-var CreateContainerFleetInput_PlayerGatewayMode *smithy.Schema
-
-var CreateContainerFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerFleetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateContainerFleetOutput_ContainerFleet *smithy.Schema
-
-var CreateContainerGroupDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerGroupDefinitionInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateContainerGroupDefinitionInput_Name *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_ContainerGroupType *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_TotalVcpuLimit *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_GameServerContainerDefinition *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_SupportContainerDefinitions *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_OperatingSystem *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_VersionDescription *smithy.Schema
-
-var CreateContainerGroupDefinitionInput_Tags *smithy.Schema
-
-var CreateContainerGroupDefinitionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateContainerGroupDefinitionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateContainerGroupDefinitionOutput_ContainerGroupDefinition *smithy.Schema
-
-var CreateFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleetInput",
-}, smithy.ShapeTypeStructure, 25)
-var CreateFleetInput_Name *smithy.Schema
-
-var CreateFleetInput_Description *smithy.Schema
-
-var CreateFleetInput_BuildId *smithy.Schema
-
-var CreateFleetInput_ScriptId *smithy.Schema
-
-var CreateFleetInput_ServerLaunchPath *smithy.Schema
-
-var CreateFleetInput_ServerLaunchParameters *smithy.Schema
-
-var CreateFleetInput_LogPaths *smithy.Schema
-
-var CreateFleetInput_EC2InstanceType *smithy.Schema
-
-var CreateFleetInput_EC2InboundPermissions *smithy.Schema
-
-var CreateFleetInput_NewGameSessionProtectionPolicy *smithy.Schema
-
-var CreateFleetInput_RuntimeConfiguration *smithy.Schema
-
-var CreateFleetInput_ResourceCreationLimitPolicy *smithy.Schema
-
-var CreateFleetInput_MetricGroups *smithy.Schema
-
-var CreateFleetInput_PeerVpcAwsAccountId *smithy.Schema
-
-var CreateFleetInput_PeerVpcId *smithy.Schema
-
-var CreateFleetInput_FleetType *smithy.Schema
-
-var CreateFleetInput_InstanceRoleArn *smithy.Schema
-
-var CreateFleetInput_CertificateConfiguration *smithy.Schema
-
-var CreateFleetInput_Locations *smithy.Schema
-
-var CreateFleetInput_Tags *smithy.Schema
-
-var CreateFleetInput_ComputeType *smithy.Schema
-
-var CreateFleetInput_AnywhereConfiguration *smithy.Schema
-
-var CreateFleetInput_InstanceRoleCredentialsProvider *smithy.Schema
-
-var CreateFleetInput_PlayerGatewayMode *smithy.Schema
-
-var CreateFleetInput_PlayerGatewayConfiguration *smithy.Schema
-
-var CreateFleetLocationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleetLocationsInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFleetLocationsInput_FleetId *smithy.Schema
-
-var CreateFleetLocationsInput_Locations *smithy.Schema
-
-var CreateFleetLocationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleetLocationsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateFleetLocationsOutput_FleetId *smithy.Schema
-
-var CreateFleetLocationsOutput_FleetArn *smithy.Schema
-
-var CreateFleetLocationsOutput_LocationStates *smithy.Schema
-
-var CreateFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateFleetOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFleetOutput_FleetAttributes *smithy.Schema
-
-var CreateFleetOutput_LocationStates *smithy.Schema
-
-var CreateGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 11)
-var CreateGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var CreateGameServerGroupInput_RoleArn *smithy.Schema
-
-var CreateGameServerGroupInput_MinSize *smithy.Schema
-
-var CreateGameServerGroupInput_MaxSize *smithy.Schema
-
-var CreateGameServerGroupInput_LaunchTemplate *smithy.Schema
-
-var CreateGameServerGroupInput_InstanceDefinitions *smithy.Schema
-
-var CreateGameServerGroupInput_AutoScalingPolicy *smithy.Schema
-
-var CreateGameServerGroupInput_BalancingStrategy *smithy.Schema
-
-var CreateGameServerGroupInput_GameServerProtectionPolicy *smithy.Schema
-
-var CreateGameServerGroupInput_VpcSubnets *smithy.Schema
-
-var CreateGameServerGroupInput_Tags *smithy.Schema
-
-var CreateGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var CreateGameSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSessionInput",
-}, smithy.ShapeTypeStructure, 10)
-var CreateGameSessionInput_FleetId *smithy.Schema
-
-var CreateGameSessionInput_AliasId *smithy.Schema
-
-var CreateGameSessionInput_MaximumPlayerSessionCount *smithy.Schema
-
-var CreateGameSessionInput_Name *smithy.Schema
-
-var CreateGameSessionInput_GameProperties *smithy.Schema
-
-var CreateGameSessionInput_CreatorId *smithy.Schema
-
-var CreateGameSessionInput_GameSessionId *smithy.Schema
-
-var CreateGameSessionInput_IdempotencyToken *smithy.Schema
-
-var CreateGameSessionInput_GameSessionData *smithy.Schema
-
-var CreateGameSessionInput_Location *smithy.Schema
-
-var CreateGameSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSessionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGameSessionOutput_GameSession *smithy.Schema
-
-var CreateGameSessionQueueInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSessionQueueInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateGameSessionQueueInput_Name *smithy.Schema
-
-var CreateGameSessionQueueInput_TimeoutInSeconds *smithy.Schema
-
-var CreateGameSessionQueueInput_PlayerLatencyPolicies *smithy.Schema
-
-var CreateGameSessionQueueInput_Destinations *smithy.Schema
-
-var CreateGameSessionQueueInput_FilterConfiguration *smithy.Schema
-
-var CreateGameSessionQueueInput_PriorityConfiguration *smithy.Schema
-
-var CreateGameSessionQueueInput_CustomEventData *smithy.Schema
-
-var CreateGameSessionQueueInput_NotificationTarget *smithy.Schema
-
-var CreateGameSessionQueueInput_Tags *smithy.Schema
-
-var CreateGameSessionQueueOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateGameSessionQueueOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGameSessionQueueOutput_GameSessionQueue *smithy.Schema
-
-var CreateLocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateLocationInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateLocationInput_LocationName *smithy.Schema
-
-var CreateLocationInput_Tags *smithy.Schema
-
-var CreateLocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateLocationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLocationOutput_Location *smithy.Schema
-
-var CreateMatchmakingConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingConfigurationInput",
-}, smithy.ShapeTypeStructure, 15)
-var CreateMatchmakingConfigurationInput_Name *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_Description *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_GameSessionQueueArns *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_RequestTimeoutSeconds *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_AcceptanceRequired *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_RuleSetName *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_NotificationTarget *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_AdditionalPlayerCount *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_CustomEventData *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_GameProperties *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_GameSessionData *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_BackfillMode *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_FlexMatchMode *smithy.Schema
-
-var CreateMatchmakingConfigurationInput_Tags *smithy.Schema
-
-var CreateMatchmakingConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMatchmakingConfigurationOutput_Configuration *smithy.Schema
-
-var CreateMatchmakingRuleSetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingRuleSetInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateMatchmakingRuleSetInput_Name *smithy.Schema
-
-var CreateMatchmakingRuleSetInput_RuleSetBody *smithy.Schema
-
-var CreateMatchmakingRuleSetInput_Tags *smithy.Schema
-
-var CreateMatchmakingRuleSetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateMatchmakingRuleSetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMatchmakingRuleSetOutput_RuleSet *smithy.Schema
-
-var CreatePlayerSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSessionInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreatePlayerSessionInput_GameSessionId *smithy.Schema
-
-var CreatePlayerSessionInput_PlayerId *smithy.Schema
-
-var CreatePlayerSessionInput_PlayerData *smithy.Schema
-
-var CreatePlayerSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSessionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePlayerSessionOutput_PlayerSession *smithy.Schema
-
-var CreatePlayerSessionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSessionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreatePlayerSessionsInput_GameSessionId *smithy.Schema
-
-var CreatePlayerSessionsInput_PlayerIds *smithy.Schema
-
-var CreatePlayerSessionsInput_PlayerDataMap *smithy.Schema
-
-var CreatePlayerSessionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreatePlayerSessionsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePlayerSessionsOutput_PlayerSessions *smithy.Schema
-
-var CreateScriptInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateScriptInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateScriptInput_Name *smithy.Schema
-
-var CreateScriptInput_Version *smithy.Schema
-
-var CreateScriptInput_StorageLocation *smithy.Schema
-
-var CreateScriptInput_ZipFile *smithy.Schema
-
-var CreateScriptInput_Tags *smithy.Schema
-
-var CreateScriptInput_NodeJsVersion *smithy.Schema
-
-var CreateScriptOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateScriptOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateScriptOutput_Script *smithy.Schema
-
-var CreateVpcPeeringAuthorizationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringAuthorizationInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateVpcPeeringAuthorizationInput_GameLiftAwsAccountId *smithy.Schema
-
-var CreateVpcPeeringAuthorizationInput_PeerVpcId *smithy.Schema
-
-var CreateVpcPeeringAuthorizationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringAuthorizationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVpcPeeringAuthorizationOutput_VpcPeeringAuthorization *smithy.Schema
-
-var CreateVpcPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVpcPeeringConnectionInput_FleetId *smithy.Schema
-
-var CreateVpcPeeringConnectionInput_PeerVpcAwsAccountId *smithy.Schema
-
-var CreateVpcPeeringConnectionInput_PeerVpcId *smithy.Schema
-
-var CreateVpcPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "CreateVpcPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteAliasInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAliasInput_AliasId *smithy.Schema
-
-var DeleteBuildInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteBuildInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBuildInput_BuildId *smithy.Schema
-
-var DeleteContainerFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerFleetInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteContainerFleetInput_FleetId *smithy.Schema
-
-var DeleteContainerFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerFleetOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteContainerGroupDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerGroupDefinitionInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteContainerGroupDefinitionInput_Name *smithy.Schema
-
-var DeleteContainerGroupDefinitionInput_VersionNumber *smithy.Schema
-
-var DeleteContainerGroupDefinitionInput_VersionCountToRetain *smithy.Schema
-
-var DeleteContainerGroupDefinitionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteContainerGroupDefinitionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteFleetInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFleetInput_FleetId *smithy.Schema
-
-var DeleteFleetLocationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteFleetLocationsInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFleetLocationsInput_FleetId *smithy.Schema
-
-var DeleteFleetLocationsInput_Locations *smithy.Schema
-
-var DeleteFleetLocationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteFleetLocationsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteFleetLocationsOutput_FleetId *smithy.Schema
-
-var DeleteFleetLocationsOutput_FleetArn *smithy.Schema
-
-var DeleteFleetLocationsOutput_LocationStates *smithy.Schema
-
-var DeleteGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var DeleteGameServerGroupInput_DeleteOption *smithy.Schema
-
-var DeleteGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var DeleteGameSessionQueueInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameSessionQueueInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGameSessionQueueInput_Name *smithy.Schema
-
-var DeleteGameSessionQueueOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteGameSessionQueueOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLocationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteLocationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLocationInput_LocationName *smithy.Schema
-
-var DeleteLocationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteLocationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMatchmakingConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMatchmakingConfigurationInput_Name *smithy.Schema
-
-var DeleteMatchmakingConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMatchmakingRuleSetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingRuleSetInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMatchmakingRuleSetInput_Name *smithy.Schema
-
-var DeleteMatchmakingRuleSetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteMatchmakingRuleSetOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteScalingPolicyInput_Name *smithy.Schema
-
-var DeleteScalingPolicyInput_FleetId *smithy.Schema
-
-var DeleteScriptInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteScriptInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteScriptInput_ScriptId *smithy.Schema
-
-var DeleteVpcPeeringAuthorizationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringAuthorizationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVpcPeeringAuthorizationInput_GameLiftAwsAccountId *smithy.Schema
-
-var DeleteVpcPeeringAuthorizationInput_PeerVpcId *smithy.Schema
-
-var DeleteVpcPeeringAuthorizationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringAuthorizationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVpcPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVpcPeeringConnectionInput_FleetId *smithy.Schema
-
-var DeleteVpcPeeringConnectionInput_VpcPeeringConnectionId *smithy.Schema
-
-var DeleteVpcPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeleteVpcPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterComputeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeregisterComputeInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterComputeInput_FleetId *smithy.Schema
-
-var DeregisterComputeInput_ComputeName *smithy.Schema
-
-var DeregisterComputeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeregisterComputeOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterGameServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DeregisterGameServerInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterGameServerInput_GameServerGroupName *smithy.Schema
-
-var DeregisterGameServerInput_GameServerId *smithy.Schema
-
-var DescribeAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeAliasInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAliasInput_AliasId *smithy.Schema
-
-var DescribeAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeAliasOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAliasOutput_Alias *smithy.Schema
-
-var DescribeBuildInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeBuildInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBuildInput_BuildId *smithy.Schema
-
-var DescribeBuildOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeBuildOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBuildOutput_Build *smithy.Schema
-
-var DescribeComputeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeComputeInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeComputeInput_FleetId *smithy.Schema
-
-var DescribeComputeInput_ComputeName *smithy.Schema
-
-var DescribeComputeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeComputeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeComputeOutput_Compute *smithy.Schema
-
-var DescribeContainerFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerFleetInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeContainerFleetInput_FleetId *smithy.Schema
-
-var DescribeContainerFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerFleetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeContainerFleetOutput_ContainerFleet *smithy.Schema
-
-var DescribeContainerGroupDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupDefinitionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeContainerGroupDefinitionInput_Name *smithy.Schema
-
-var DescribeContainerGroupDefinitionInput_VersionNumber *smithy.Schema
-
-var DescribeContainerGroupDefinitionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupDefinitionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeContainerGroupDefinitionOutput_ContainerGroupDefinition *smithy.Schema
-
-var DescribeContainerGroupPortMappingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupPortMappingsInput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeContainerGroupPortMappingsInput_FleetId *smithy.Schema
-
-var DescribeContainerGroupPortMappingsInput_ContainerGroupType *smithy.Schema
-
-var DescribeContainerGroupPortMappingsInput_ComputeName *smithy.Schema
-
-var DescribeContainerGroupPortMappingsInput_InstanceId *smithy.Schema
-
-var DescribeContainerGroupPortMappingsInput_ContainerName *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeContainerGroupPortMappingsOutput",
-}, smithy.ShapeTypeStructure, 8)
-var DescribeContainerGroupPortMappingsOutput_FleetId *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_FleetArn *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_Location *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_ContainerGroupDefinitionArn *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_ContainerGroupType *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_ComputeName *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_InstanceId *smithy.Schema
-
-var DescribeContainerGroupPortMappingsOutput_ContainerGroupPortMappings *smithy.Schema
-
-var DescribeEC2InstanceLimitsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeEC2InstanceLimitsInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeEC2InstanceLimitsInput_EC2InstanceType *smithy.Schema
-
-var DescribeEC2InstanceLimitsInput_Location *smithy.Schema
-
-var DescribeEC2InstanceLimitsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeEC2InstanceLimitsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEC2InstanceLimitsOutput_EC2InstanceLimits *smithy.Schema
-
-var DescribeFleetAttributesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetAttributesInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFleetAttributesInput_FleetIds *smithy.Schema
-
-var DescribeFleetAttributesInput_Limit *smithy.Schema
-
-var DescribeFleetAttributesInput_NextToken *smithy.Schema
-
-var DescribeFleetAttributesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetAttributesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetAttributesOutput_FleetAttributes *smithy.Schema
-
-var DescribeFleetAttributesOutput_NextToken *smithy.Schema
-
-var DescribeFleetCapacityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetCapacityInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFleetCapacityInput_FleetIds *smithy.Schema
-
-var DescribeFleetCapacityInput_Limit *smithy.Schema
-
-var DescribeFleetCapacityInput_NextToken *smithy.Schema
-
-var DescribeFleetCapacityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetCapacityOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetCapacityOutput_FleetCapacity *smithy.Schema
-
-var DescribeFleetCapacityOutput_NextToken *smithy.Schema
-
-var DescribeFleetDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetDeploymentInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetDeploymentInput_FleetId *smithy.Schema
-
-var DescribeFleetDeploymentInput_DeploymentId *smithy.Schema
-
-var DescribeFleetDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetDeploymentOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetDeploymentOutput_FleetDeployment *smithy.Schema
-
-var DescribeFleetDeploymentOutput_LocationalDeployments *smithy.Schema
-
-var DescribeFleetEventsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetEventsInput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeFleetEventsInput_FleetId *smithy.Schema
-
-var DescribeFleetEventsInput_StartTime *smithy.Schema
-
-var DescribeFleetEventsInput_EndTime *smithy.Schema
-
-var DescribeFleetEventsInput_Limit *smithy.Schema
-
-var DescribeFleetEventsInput_NextToken *smithy.Schema
-
-var DescribeFleetEventsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetEventsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetEventsOutput_Events *smithy.Schema
-
-var DescribeFleetEventsOutput_NextToken *smithy.Schema
-
-var DescribeFleetLocationAttributesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationAttributesInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeFleetLocationAttributesInput_FleetId *smithy.Schema
-
-var DescribeFleetLocationAttributesInput_Locations *smithy.Schema
-
-var DescribeFleetLocationAttributesInput_Limit *smithy.Schema
-
-var DescribeFleetLocationAttributesInput_NextToken *smithy.Schema
-
-var DescribeFleetLocationAttributesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationAttributesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeFleetLocationAttributesOutput_FleetId *smithy.Schema
-
-var DescribeFleetLocationAttributesOutput_FleetArn *smithy.Schema
-
-var DescribeFleetLocationAttributesOutput_LocationAttributes *smithy.Schema
-
-var DescribeFleetLocationAttributesOutput_NextToken *smithy.Schema
-
-var DescribeFleetLocationCapacityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationCapacityInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetLocationCapacityInput_FleetId *smithy.Schema
-
-var DescribeFleetLocationCapacityInput_Location *smithy.Schema
-
-var DescribeFleetLocationCapacityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationCapacityOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFleetLocationCapacityOutput_FleetCapacity *smithy.Schema
-
-var DescribeFleetLocationUtilizationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationUtilizationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetLocationUtilizationInput_FleetId *smithy.Schema
-
-var DescribeFleetLocationUtilizationInput_Location *smithy.Schema
-
-var DescribeFleetLocationUtilizationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetLocationUtilizationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFleetLocationUtilizationOutput_FleetUtilization *smithy.Schema
-
-var DescribeFleetPortSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetPortSettingsInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetPortSettingsInput_FleetId *smithy.Schema
-
-var DescribeFleetPortSettingsInput_Location *smithy.Schema
-
-var DescribeFleetPortSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetPortSettingsOutput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeFleetPortSettingsOutput_FleetId *smithy.Schema
-
-var DescribeFleetPortSettingsOutput_FleetArn *smithy.Schema
-
-var DescribeFleetPortSettingsOutput_InboundPermissions *smithy.Schema
-
-var DescribeFleetPortSettingsOutput_UpdateStatus *smithy.Schema
-
-var DescribeFleetPortSettingsOutput_Location *smithy.Schema
-
-var DescribeFleetUtilizationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetUtilizationInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFleetUtilizationInput_FleetIds *smithy.Schema
-
-var DescribeFleetUtilizationInput_Limit *smithy.Schema
-
-var DescribeFleetUtilizationInput_NextToken *smithy.Schema
-
-var DescribeFleetUtilizationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeFleetUtilizationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFleetUtilizationOutput_FleetUtilization *smithy.Schema
-
-var DescribeFleetUtilizationOutput_NextToken *smithy.Schema
-
-var DescribeGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var DescribeGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var DescribeGameServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGameServerInput_GameServerGroupName *smithy.Schema
-
-var DescribeGameServerInput_GameServerId *smithy.Schema
-
-var DescribeGameServerInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerInstancesInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeGameServerInstancesInput_GameServerGroupName *smithy.Schema
-
-var DescribeGameServerInstancesInput_InstanceIds *smithy.Schema
-
-var DescribeGameServerInstancesInput_Limit *smithy.Schema
-
-var DescribeGameServerInstancesInput_NextToken *smithy.Schema
-
-var DescribeGameServerInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGameServerInstancesOutput_GameServerInstances *smithy.Schema
-
-var DescribeGameServerInstancesOutput_NextToken *smithy.Schema
-
-var DescribeGameServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGameServerOutput_GameServer *smithy.Schema
-
-var DescribeGameSessionDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionDetailsInput",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeGameSessionDetailsInput_FleetId *smithy.Schema
-
-var DescribeGameSessionDetailsInput_GameSessionId *smithy.Schema
-
-var DescribeGameSessionDetailsInput_AliasId *smithy.Schema
-
-var DescribeGameSessionDetailsInput_Location *smithy.Schema
-
-var DescribeGameSessionDetailsInput_StatusFilter *smithy.Schema
-
-var DescribeGameSessionDetailsInput_Limit *smithy.Schema
-
-var DescribeGameSessionDetailsInput_NextToken *smithy.Schema
-
-var DescribeGameSessionDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionDetailsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGameSessionDetailsOutput_GameSessionDetails *smithy.Schema
-
-var DescribeGameSessionDetailsOutput_NextToken *smithy.Schema
-
-var DescribeGameSessionPlacementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionPlacementInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGameSessionPlacementInput_PlacementId *smithy.Schema
-
-var DescribeGameSessionPlacementOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionPlacementOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGameSessionPlacementOutput_GameSessionPlacement *smithy.Schema
-
-var DescribeGameSessionQueuesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionQueuesInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeGameSessionQueuesInput_Names *smithy.Schema
-
-var DescribeGameSessionQueuesInput_Limit *smithy.Schema
-
-var DescribeGameSessionQueuesInput_NextToken *smithy.Schema
-
-var DescribeGameSessionQueuesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionQueuesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGameSessionQueuesOutput_GameSessionQueues *smithy.Schema
-
-var DescribeGameSessionQueuesOutput_NextToken *smithy.Schema
-
-var DescribeGameSessionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionsInput",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeGameSessionsInput_FleetId *smithy.Schema
-
-var DescribeGameSessionsInput_GameSessionId *smithy.Schema
-
-var DescribeGameSessionsInput_AliasId *smithy.Schema
-
-var DescribeGameSessionsInput_Location *smithy.Schema
-
-var DescribeGameSessionsInput_StatusFilter *smithy.Schema
-
-var DescribeGameSessionsInput_Limit *smithy.Schema
-
-var DescribeGameSessionsInput_NextToken *smithy.Schema
-
-var DescribeGameSessionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeGameSessionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGameSessionsOutput_GameSessions *smithy.Schema
-
-var DescribeGameSessionsOutput_NextToken *smithy.Schema
-
-var DescribeInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeInstancesInput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeInstancesInput_FleetId *smithy.Schema
-
-var DescribeInstancesInput_InstanceId *smithy.Schema
-
-var DescribeInstancesInput_Limit *smithy.Schema
-
-var DescribeInstancesInput_NextToken *smithy.Schema
-
-var DescribeInstancesInput_Location *smithy.Schema
-
-var DescribeInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeInstancesOutput_Instances *smithy.Schema
-
-var DescribeInstancesOutput_NextToken *smithy.Schema
-
-var DescribeMatchmakingConfigurationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingConfigurationsInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeMatchmakingConfigurationsInput_Names *smithy.Schema
-
-var DescribeMatchmakingConfigurationsInput_RuleSetName *smithy.Schema
-
-var DescribeMatchmakingConfigurationsInput_Limit *smithy.Schema
-
-var DescribeMatchmakingConfigurationsInput_NextToken *smithy.Schema
-
-var DescribeMatchmakingConfigurationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingConfigurationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMatchmakingConfigurationsOutput_Configurations *smithy.Schema
-
-var DescribeMatchmakingConfigurationsOutput_NextToken *smithy.Schema
-
-var DescribeMatchmakingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMatchmakingInput_TicketIds *smithy.Schema
-
-var DescribeMatchmakingOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMatchmakingOutput_TicketList *smithy.Schema
-
-var DescribeMatchmakingRuleSetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingRuleSetsInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeMatchmakingRuleSetsInput_Names *smithy.Schema
-
-var DescribeMatchmakingRuleSetsInput_Limit *smithy.Schema
-
-var DescribeMatchmakingRuleSetsInput_NextToken *smithy.Schema
-
-var DescribeMatchmakingRuleSetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeMatchmakingRuleSetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMatchmakingRuleSetsOutput_RuleSets *smithy.Schema
-
-var DescribeMatchmakingRuleSetsOutput_NextToken *smithy.Schema
-
-var DescribePlayerSessionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribePlayerSessionsInput",
-}, smithy.ShapeTypeStructure, 6)
-var DescribePlayerSessionsInput_GameSessionId *smithy.Schema
-
-var DescribePlayerSessionsInput_PlayerId *smithy.Schema
-
-var DescribePlayerSessionsInput_PlayerSessionId *smithy.Schema
-
-var DescribePlayerSessionsInput_PlayerSessionStatusFilter *smithy.Schema
-
-var DescribePlayerSessionsInput_Limit *smithy.Schema
-
-var DescribePlayerSessionsInput_NextToken *smithy.Schema
-
-var DescribePlayerSessionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribePlayerSessionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribePlayerSessionsOutput_PlayerSessions *smithy.Schema
-
-var DescribePlayerSessionsOutput_NextToken *smithy.Schema
-
-var DescribeRuntimeConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeRuntimeConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRuntimeConfigurationInput_FleetId *smithy.Schema
-
-var DescribeRuntimeConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeRuntimeConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRuntimeConfigurationOutput_RuntimeConfiguration *smithy.Schema
-
-var DescribeScalingPoliciesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScalingPoliciesInput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeScalingPoliciesInput_FleetId *smithy.Schema
-
-var DescribeScalingPoliciesInput_StatusFilter *smithy.Schema
-
-var DescribeScalingPoliciesInput_Limit *smithy.Schema
-
-var DescribeScalingPoliciesInput_NextToken *smithy.Schema
-
-var DescribeScalingPoliciesInput_Location *smithy.Schema
-
-var DescribeScalingPoliciesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScalingPoliciesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeScalingPoliciesOutput_ScalingPolicies *smithy.Schema
-
-var DescribeScalingPoliciesOutput_NextToken *smithy.Schema
-
-var DescribeScriptInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScriptInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeScriptInput_ScriptId *smithy.Schema
-
-var DescribeScriptOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeScriptOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeScriptOutput_Script *smithy.Schema
-
-var DescribeVpcPeeringAuthorizationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringAuthorizationsInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeVpcPeeringAuthorizationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringAuthorizationsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVpcPeeringAuthorizationsOutput_VpcPeeringAuthorizations *smithy.Schema
-
-var DescribeVpcPeeringConnectionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringConnectionsInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVpcPeeringConnectionsInput_FleetId *smithy.Schema
-
-var DescribeVpcPeeringConnectionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "DescribeVpcPeeringConnectionsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVpcPeeringConnectionsOutput_VpcPeeringConnections *smithy.Schema
-
-var GetComputeAccessInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAccessInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetComputeAccessInput_FleetId *smithy.Schema
-
-var GetComputeAccessInput_ComputeName *smithy.Schema
-
-var GetComputeAccessOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAccessOutput",
-}, smithy.ShapeTypeStructure, 7)
-var GetComputeAccessOutput_FleetId *smithy.Schema
-
-var GetComputeAccessOutput_FleetArn *smithy.Schema
-
-var GetComputeAccessOutput_ComputeName *smithy.Schema
-
-var GetComputeAccessOutput_ComputeArn *smithy.Schema
-
-var GetComputeAccessOutput_Credentials *smithy.Schema
-
-var GetComputeAccessOutput_Target *smithy.Schema
-
-var GetComputeAccessOutput_ContainerIdentifiers *smithy.Schema
-
-var GetComputeAuthTokenInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAuthTokenInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetComputeAuthTokenInput_FleetId *smithy.Schema
-
-var GetComputeAuthTokenInput_ComputeName *smithy.Schema
-
-var GetComputeAuthTokenOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetComputeAuthTokenOutput",
-}, smithy.ShapeTypeStructure, 6)
-var GetComputeAuthTokenOutput_FleetId *smithy.Schema
-
-var GetComputeAuthTokenOutput_FleetArn *smithy.Schema
-
-var GetComputeAuthTokenOutput_ComputeName *smithy.Schema
-
-var GetComputeAuthTokenOutput_ComputeArn *smithy.Schema
-
-var GetComputeAuthTokenOutput_AuthToken *smithy.Schema
-
-var GetComputeAuthTokenOutput_ExpirationTimestamp *smithy.Schema
-
-var GetGameSessionLogUrlInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetGameSessionLogUrlInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGameSessionLogUrlInput_GameSessionId *smithy.Schema
-
-var GetGameSessionLogUrlOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetGameSessionLogUrlOutput",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var GetGameSessionLogUrlOutput_PreSignedUrl *smithy.Schema
-
-var GetInstanceAccessInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetInstanceAccessInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetInstanceAccessInput_FleetId *smithy.Schema
-
-var GetInstanceAccessInput_InstanceId *smithy.Schema
-
-var GetInstanceAccessOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetInstanceAccessOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetInstanceAccessOutput_InstanceAccess *smithy.Schema
-
-var GetPlayerConnectionDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetPlayerConnectionDetailsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPlayerConnectionDetailsInput_GameSessionId *smithy.Schema
-
-var GetPlayerConnectionDetailsInput_PlayerIds *smithy.Schema
-
-var GetPlayerConnectionDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "GetPlayerConnectionDetailsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPlayerConnectionDetailsOutput_GameSessionId *smithy.Schema
-
-var GetPlayerConnectionDetailsOutput_PlayerConnectionDetails *smithy.Schema
-
-var ListAliasesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListAliasesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListAliasesInput_RoutingStrategyType *smithy.Schema
-
-var ListAliasesInput_Name *smithy.Schema
-
-var ListAliasesInput_Limit *smithy.Schema
-
-var ListAliasesInput_NextToken *smithy.Schema
-
-var ListAliasesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListAliasesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAliasesOutput_Aliases *smithy.Schema
-
-var ListAliasesOutput_NextToken *smithy.Schema
-
-var ListBuildsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListBuildsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListBuildsInput_Status *smithy.Schema
-
-var ListBuildsInput_Limit *smithy.Schema
-
-var ListBuildsInput_NextToken *smithy.Schema
-
-var ListBuildsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListBuildsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBuildsOutput_Builds *smithy.Schema
-
-var ListBuildsOutput_NextToken *smithy.Schema
-
-var ListComputeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListComputeInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListComputeInput_FleetId *smithy.Schema
-
-var ListComputeInput_Location *smithy.Schema
-
-var ListComputeInput_ContainerGroupDefinitionName *smithy.Schema
-
-var ListComputeInput_ComputeStatus *smithy.Schema
-
-var ListComputeInput_Limit *smithy.Schema
-
-var ListComputeInput_NextToken *smithy.Schema
-
-var ListComputeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListComputeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListComputeOutput_ComputeList *smithy.Schema
-
-var ListComputeOutput_NextToken *smithy.Schema
-
-var ListContainerFleetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerFleetsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListContainerFleetsInput_ContainerGroupDefinitionName *smithy.Schema
-
-var ListContainerFleetsInput_Limit *smithy.Schema
-
-var ListContainerFleetsInput_NextToken *smithy.Schema
-
-var ListContainerFleetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerFleetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListContainerFleetsOutput_ContainerFleets *smithy.Schema
-
-var ListContainerFleetsOutput_NextToken *smithy.Schema
-
-var ListContainerGroupDefinitionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListContainerGroupDefinitionsInput_ContainerGroupType *smithy.Schema
-
-var ListContainerGroupDefinitionsInput_Limit *smithy.Schema
-
-var ListContainerGroupDefinitionsInput_NextToken *smithy.Schema
-
-var ListContainerGroupDefinitionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListContainerGroupDefinitionsOutput_ContainerGroupDefinitions *smithy.Schema
-
-var ListContainerGroupDefinitionsOutput_NextToken *smithy.Schema
-
-var ListContainerGroupDefinitionVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionVersionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListContainerGroupDefinitionVersionsInput_Name *smithy.Schema
-
-var ListContainerGroupDefinitionVersionsInput_Limit *smithy.Schema
-
-var ListContainerGroupDefinitionVersionsInput_NextToken *smithy.Schema
-
-var ListContainerGroupDefinitionVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListContainerGroupDefinitionVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListContainerGroupDefinitionVersionsOutput_ContainerGroupDefinitions *smithy.Schema
-
-var ListContainerGroupDefinitionVersionsOutput_NextToken *smithy.Schema
-
-var ListFleetDeploymentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleetDeploymentsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListFleetDeploymentsInput_FleetId *smithy.Schema
-
-var ListFleetDeploymentsInput_Limit *smithy.Schema
-
-var ListFleetDeploymentsInput_NextToken *smithy.Schema
-
-var ListFleetDeploymentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleetDeploymentsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetDeploymentsOutput_FleetDeployments *smithy.Schema
-
-var ListFleetDeploymentsOutput_NextToken *smithy.Schema
-
-var ListFleetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleetsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListFleetsInput_BuildId *smithy.Schema
-
-var ListFleetsInput_ScriptId *smithy.Schema
-
-var ListFleetsInput_Limit *smithy.Schema
-
-var ListFleetsInput_NextToken *smithy.Schema
-
-var ListFleetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListFleetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetsOutput_FleetIds *smithy.Schema
-
-var ListFleetsOutput_NextToken *smithy.Schema
-
-var ListGameServerGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServerGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGameServerGroupsInput_Limit *smithy.Schema
-
-var ListGameServerGroupsInput_NextToken *smithy.Schema
-
-var ListGameServerGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServerGroupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGameServerGroupsOutput_GameServerGroups *smithy.Schema
-
-var ListGameServerGroupsOutput_NextToken *smithy.Schema
-
-var ListGameServersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServersInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListGameServersInput_GameServerGroupName *smithy.Schema
-
-var ListGameServersInput_SortOrder *smithy.Schema
-
-var ListGameServersInput_Limit *smithy.Schema
-
-var ListGameServersInput_NextToken *smithy.Schema
-
-var ListGameServersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListGameServersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGameServersOutput_GameServers *smithy.Schema
-
-var ListGameServersOutput_NextToken *smithy.Schema
-
-var ListLocationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListLocationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListLocationsInput_Filters *smithy.Schema
-
-var ListLocationsInput_Limit *smithy.Schema
-
-var ListLocationsInput_NextToken *smithy.Schema
-
-var ListLocationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListLocationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListLocationsOutput_Locations *smithy.Schema
-
-var ListLocationsOutput_NextToken *smithy.Schema
-
-var ListScriptsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListScriptsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScriptsInput_Limit *smithy.Schema
-
-var ListScriptsInput_NextToken *smithy.Schema
-
-var ListScriptsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListScriptsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScriptsOutput_Scripts *smithy.Schema
-
-var ListScriptsOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PutScalingPolicyInput",
-}, smithy.ShapeTypeStructure, 10)
-var PutScalingPolicyInput_Name *smithy.Schema
-
-var PutScalingPolicyInput_FleetId *smithy.Schema
-
-var PutScalingPolicyInput_ScalingAdjustment *smithy.Schema
-
-var PutScalingPolicyInput_ScalingAdjustmentType *smithy.Schema
-
-var PutScalingPolicyInput_Threshold *smithy.Schema
-
-var PutScalingPolicyInput_ComparisonOperator *smithy.Schema
-
-var PutScalingPolicyInput_EvaluationPeriods *smithy.Schema
-
-var PutScalingPolicyInput_MetricName *smithy.Schema
-
-var PutScalingPolicyInput_PolicyType *smithy.Schema
-
-var PutScalingPolicyInput_TargetConfiguration *smithy.Schema
-
-var PutScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "PutScalingPolicyOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutScalingPolicyOutput_Name *smithy.Schema
-
-var RegisterComputeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterComputeInput",
-}, smithy.ShapeTypeStructure, 6)
-var RegisterComputeInput_FleetId *smithy.Schema
-
-var RegisterComputeInput_ComputeName *smithy.Schema
-
-var RegisterComputeInput_CertificatePath *smithy.Schema
-
-var RegisterComputeInput_DnsName *smithy.Schema
-
-var RegisterComputeInput_IpAddress *smithy.Schema
-
-var RegisterComputeInput_Location *smithy.Schema
-
-var RegisterComputeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterComputeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterComputeOutput_Compute *smithy.Schema
-
-var RegisterGameServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterGameServerInput",
-}, smithy.ShapeTypeStructure, 5)
-var RegisterGameServerInput_GameServerGroupName *smithy.Schema
-
-var RegisterGameServerInput_GameServerId *smithy.Schema
-
-var RegisterGameServerInput_InstanceId *smithy.Schema
-
-var RegisterGameServerInput_ConnectionInfo *smithy.Schema
-
-var RegisterGameServerInput_GameServerData *smithy.Schema
-
-var RegisterGameServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RegisterGameServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterGameServerOutput_GameServer *smithy.Schema
-
-var RequestUploadCredentialsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RequestUploadCredentialsInput",
-}, smithy.ShapeTypeStructure, 1)
-var RequestUploadCredentialsInput_BuildId *smithy.Schema
-
-var RequestUploadCredentialsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "RequestUploadCredentialsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var RequestUploadCredentialsOutput_UploadCredentials *smithy.Schema
-
-var RequestUploadCredentialsOutput_StorageLocation *smithy.Schema
-
-var ResolveAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResolveAliasInput",
-}, smithy.ShapeTypeStructure, 1)
-var ResolveAliasInput_AliasId *smithy.Schema
-
-var ResolveAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResolveAliasOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ResolveAliasOutput_FleetId *smithy.Schema
-
-var ResolveAliasOutput_FleetArn *smithy.Schema
-
-var ResumeGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResumeGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var ResumeGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var ResumeGameServerGroupInput_ResumeActions *smithy.Schema
-
-var ResumeGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ResumeGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ResumeGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var SearchGameSessionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SearchGameSessionsInput",
-}, smithy.ShapeTypeStructure, 7)
-var SearchGameSessionsInput_FleetId *smithy.Schema
-
-var SearchGameSessionsInput_AliasId *smithy.Schema
-
-var SearchGameSessionsInput_Location *smithy.Schema
-
-var SearchGameSessionsInput_FilterExpression *smithy.Schema
-
-var SearchGameSessionsInput_SortExpression *smithy.Schema
-
-var SearchGameSessionsInput_Limit *smithy.Schema
-
-var SearchGameSessionsInput_NextToken *smithy.Schema
-
-var SearchGameSessionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SearchGameSessionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var SearchGameSessionsOutput_GameSessions *smithy.Schema
-
-var SearchGameSessionsOutput_NextToken *smithy.Schema
-
-var StartFleetActionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartFleetActionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var StartFleetActionsInput_FleetId *smithy.Schema
-
-var StartFleetActionsInput_Actions *smithy.Schema
-
-var StartFleetActionsInput_Location *smithy.Schema
-
-var StartFleetActionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartFleetActionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StartFleetActionsOutput_FleetId *smithy.Schema
-
-var StartFleetActionsOutput_FleetArn *smithy.Schema
-
-var StartGameSessionPlacementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartGameSessionPlacementInput",
-}, smithy.ShapeTypeStructure, 9)
-var StartGameSessionPlacementInput_PlacementId *smithy.Schema
-
-var StartGameSessionPlacementInput_GameSessionQueueName *smithy.Schema
-
-var StartGameSessionPlacementInput_GameProperties *smithy.Schema
-
-var StartGameSessionPlacementInput_MaximumPlayerSessionCount *smithy.Schema
-
-var StartGameSessionPlacementInput_GameSessionName *smithy.Schema
-
-var StartGameSessionPlacementInput_PlayerLatencies *smithy.Schema
-
-var StartGameSessionPlacementInput_DesiredPlayerSessions *smithy.Schema
-
-var StartGameSessionPlacementInput_GameSessionData *smithy.Schema
-
-var StartGameSessionPlacementInput_PriorityConfigurationOverride *smithy.Schema
-
-var StartGameSessionPlacementOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartGameSessionPlacementOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartGameSessionPlacementOutput_GameSessionPlacement *smithy.Schema
-
-var StartMatchBackfillInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchBackfillInput",
-}, smithy.ShapeTypeStructure, 4)
-var StartMatchBackfillInput_TicketId *smithy.Schema
-
-var StartMatchBackfillInput_ConfigurationName *smithy.Schema
-
-var StartMatchBackfillInput_GameSessionArn *smithy.Schema
-
-var StartMatchBackfillInput_Players *smithy.Schema
-
-var StartMatchBackfillOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchBackfillOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartMatchBackfillOutput_MatchmakingTicket *smithy.Schema
-
-var StartMatchmakingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchmakingInput",
-}, smithy.ShapeTypeStructure, 3)
-var StartMatchmakingInput_TicketId *smithy.Schema
-
-var StartMatchmakingInput_ConfigurationName *smithy.Schema
-
-var StartMatchmakingInput_Players *smithy.Schema
-
-var StartMatchmakingOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StartMatchmakingOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartMatchmakingOutput_MatchmakingTicket *smithy.Schema
-
-var StopFleetActionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopFleetActionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var StopFleetActionsInput_FleetId *smithy.Schema
-
-var StopFleetActionsInput_Actions *smithy.Schema
-
-var StopFleetActionsInput_Location *smithy.Schema
-
-var StopFleetActionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopFleetActionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StopFleetActionsOutput_FleetId *smithy.Schema
-
-var StopFleetActionsOutput_FleetArn *smithy.Schema
-
-var StopGameSessionPlacementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopGameSessionPlacementInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopGameSessionPlacementInput_PlacementId *smithy.Schema
-
-var StopGameSessionPlacementOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopGameSessionPlacementOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StopGameSessionPlacementOutput_GameSessionPlacement *smithy.Schema
-
-var StopMatchmakingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopMatchmakingInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopMatchmakingInput_TicketId *smithy.Schema
-
-var StopMatchmakingOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "StopMatchmakingOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var SuspendGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SuspendGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var SuspendGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var SuspendGameServerGroupInput_SuspendActions *smithy.Schema
-
-var SuspendGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "SuspendGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var SuspendGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TerminateGameSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TerminateGameSessionInput",
-}, smithy.ShapeTypeStructure, 2)
-var TerminateGameSessionInput_GameSessionId *smithy.Schema
-
-var TerminateGameSessionInput_TerminationMode *smithy.Schema
-
-var TerminateGameSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "TerminateGameSessionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var TerminateGameSessionOutput_GameSession *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateAliasInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAliasInput_AliasId *smithy.Schema
-
-var UpdateAliasInput_Name *smithy.Schema
-
-var UpdateAliasInput_Description *smithy.Schema
-
-var UpdateAliasInput_RoutingStrategy *smithy.Schema
-
-var UpdateAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateAliasOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAliasOutput_Alias *smithy.Schema
-
-var UpdateBuildInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateBuildInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBuildInput_BuildId *smithy.Schema
-
-var UpdateBuildInput_Name *smithy.Schema
-
-var UpdateBuildInput_Version *smithy.Schema
-
-var UpdateBuildOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateBuildOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateBuildOutput_Build *smithy.Schema
-
-var UpdateContainerFleetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerFleetInput",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateContainerFleetInput_FleetId *smithy.Schema
-
-var UpdateContainerFleetInput_GameServerContainerGroupDefinitionName *smithy.Schema
-
-var UpdateContainerFleetInput_PerInstanceContainerGroupDefinitionName *smithy.Schema
-
-var UpdateContainerFleetInput_GameServerContainerGroupsPerInstance *smithy.Schema
-
-var UpdateContainerFleetInput_InstanceConnectionPortRange *smithy.Schema
-
-var UpdateContainerFleetInput_InstanceInboundPermissionAuthorizations *smithy.Schema
-
-var UpdateContainerFleetInput_InstanceInboundPermissionRevocations *smithy.Schema
-
-var UpdateContainerFleetInput_DeploymentConfiguration *smithy.Schema
-
-var UpdateContainerFleetInput_Description *smithy.Schema
-
-var UpdateContainerFleetInput_MetricGroups *smithy.Schema
-
-var UpdateContainerFleetInput_NewGameSessionProtectionPolicy *smithy.Schema
-
-var UpdateContainerFleetInput_GameSessionCreationLimitPolicy *smithy.Schema
-
-var UpdateContainerFleetInput_LogConfiguration *smithy.Schema
-
-var UpdateContainerFleetInput_RemoveAttributes *smithy.Schema
-
-var UpdateContainerFleetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerFleetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateContainerFleetOutput_ContainerFleet *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerGroupDefinitionInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateContainerGroupDefinitionInput_Name *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_GameServerContainerDefinition *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_SupportContainerDefinitions *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_TotalVcpuLimit *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_VersionDescription *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_SourceVersionNumber *smithy.Schema
-
-var UpdateContainerGroupDefinitionInput_OperatingSystem *smithy.Schema
-
-var UpdateContainerGroupDefinitionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateContainerGroupDefinitionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateContainerGroupDefinitionOutput_ContainerGroupDefinition *smithy.Schema
-
-var UpdateFleetAttributesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetAttributesInput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateFleetAttributesInput_FleetId *smithy.Schema
-
-var UpdateFleetAttributesInput_Name *smithy.Schema
-
-var UpdateFleetAttributesInput_Description *smithy.Schema
-
-var UpdateFleetAttributesInput_NewGameSessionProtectionPolicy *smithy.Schema
-
-var UpdateFleetAttributesInput_ResourceCreationLimitPolicy *smithy.Schema
-
-var UpdateFleetAttributesInput_MetricGroups *smithy.Schema
-
-var UpdateFleetAttributesInput_AnywhereConfiguration *smithy.Schema
-
-var UpdateFleetAttributesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetAttributesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFleetAttributesOutput_FleetId *smithy.Schema
-
-var UpdateFleetAttributesOutput_FleetArn *smithy.Schema
-
-var UpdateFleetCapacityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetCapacityInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateFleetCapacityInput_FleetId *smithy.Schema
-
-var UpdateFleetCapacityInput_DesiredInstances *smithy.Schema
-
-var UpdateFleetCapacityInput_MinSize *smithy.Schema
-
-var UpdateFleetCapacityInput_MaxSize *smithy.Schema
-
-var UpdateFleetCapacityInput_Location *smithy.Schema
-
-var UpdateFleetCapacityInput_ManagedCapacityConfiguration *smithy.Schema
-
-var UpdateFleetCapacityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetCapacityOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFleetCapacityOutput_FleetId *smithy.Schema
-
-var UpdateFleetCapacityOutput_FleetArn *smithy.Schema
-
-var UpdateFleetCapacityOutput_Location *smithy.Schema
-
-var UpdateFleetCapacityOutput_ManagedCapacityConfiguration *smithy.Schema
-
-var UpdateFleetPortSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetPortSettingsInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateFleetPortSettingsInput_FleetId *smithy.Schema
-
-var UpdateFleetPortSettingsInput_InboundPermissionAuthorizations *smithy.Schema
-
-var UpdateFleetPortSettingsInput_InboundPermissionRevocations *smithy.Schema
-
-var UpdateFleetPortSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateFleetPortSettingsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFleetPortSettingsOutput_FleetId *smithy.Schema
-
-var UpdateFleetPortSettingsOutput_FleetArn *smithy.Schema
-
-var UpdateGameServerGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServerGroupInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateGameServerGroupInput_GameServerGroupName *smithy.Schema
-
-var UpdateGameServerGroupInput_RoleArn *smithy.Schema
-
-var UpdateGameServerGroupInput_InstanceDefinitions *smithy.Schema
-
-var UpdateGameServerGroupInput_GameServerProtectionPolicy *smithy.Schema
-
-var UpdateGameServerGroupInput_BalancingStrategy *smithy.Schema
-
-var UpdateGameServerGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServerGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGameServerGroupOutput_GameServerGroup *smithy.Schema
-
-var UpdateGameServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServerInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateGameServerInput_GameServerGroupName *smithy.Schema
-
-var UpdateGameServerInput_GameServerId *smithy.Schema
-
-var UpdateGameServerInput_GameServerData *smithy.Schema
-
-var UpdateGameServerInput_UtilizationStatus *smithy.Schema
-
-var UpdateGameServerInput_HealthCheck *smithy.Schema
-
-var UpdateGameServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGameServerOutput_GameServer *smithy.Schema
-
-var UpdateGameSessionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSessionInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateGameSessionInput_GameSessionId *smithy.Schema
-
-var UpdateGameSessionInput_MaximumPlayerSessionCount *smithy.Schema
-
-var UpdateGameSessionInput_Name *smithy.Schema
-
-var UpdateGameSessionInput_PlayerSessionCreationPolicy *smithy.Schema
-
-var UpdateGameSessionInput_ProtectionPolicy *smithy.Schema
-
-var UpdateGameSessionInput_GameProperties *smithy.Schema
-
-var UpdateGameSessionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSessionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGameSessionOutput_GameSession *smithy.Schema
-
-var UpdateGameSessionQueueInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSessionQueueInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateGameSessionQueueInput_Name *smithy.Schema
-
-var UpdateGameSessionQueueInput_TimeoutInSeconds *smithy.Schema
-
-var UpdateGameSessionQueueInput_PlayerLatencyPolicies *smithy.Schema
-
-var UpdateGameSessionQueueInput_Destinations *smithy.Schema
-
-var UpdateGameSessionQueueInput_FilterConfiguration *smithy.Schema
-
-var UpdateGameSessionQueueInput_PriorityConfiguration *smithy.Schema
-
-var UpdateGameSessionQueueInput_CustomEventData *smithy.Schema
-
-var UpdateGameSessionQueueInput_NotificationTarget *smithy.Schema
-
-var UpdateGameSessionQueueOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateGameSessionQueueOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGameSessionQueueOutput_GameSessionQueue *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateMatchmakingConfigurationInput",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateMatchmakingConfigurationInput_Name *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_Description *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_GameSessionQueueArns *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_RequestTimeoutSeconds *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_AcceptanceRequired *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_RuleSetName *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_NotificationTarget *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_AdditionalPlayerCount *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_CustomEventData *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_GameProperties *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_GameSessionData *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_BackfillMode *smithy.Schema
-
-var UpdateMatchmakingConfigurationInput_FlexMatchMode *smithy.Schema
-
-var UpdateMatchmakingConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateMatchmakingConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMatchmakingConfigurationOutput_Configuration *smithy.Schema
-
-var UpdateRuntimeConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateRuntimeConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateRuntimeConfigurationInput_FleetId *smithy.Schema
-
-var UpdateRuntimeConfigurationInput_RuntimeConfiguration *smithy.Schema
-
-var UpdateRuntimeConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateRuntimeConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRuntimeConfigurationOutput_RuntimeConfiguration *smithy.Schema
-
-var UpdateScriptInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateScriptInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateScriptInput_ScriptId *smithy.Schema
-
-var UpdateScriptInput_Name *smithy.Schema
-
-var UpdateScriptInput_Version *smithy.Schema
-
-var UpdateScriptInput_StorageLocation *smithy.Schema
-
-var UpdateScriptInput_ZipFile *smithy.Schema
-
-var UpdateScriptOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "UpdateScriptOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateScriptOutput_Script *smithy.Schema
-
-var ValidateMatchmakingRuleSetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ValidateMatchmakingRuleSetInput",
-}, smithy.ShapeTypeStructure, 1)
-var ValidateMatchmakingRuleSetInput_RuleSetBody *smithy.Schema
-
-var ValidateMatchmakingRuleSetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.gamelift",
-	Name:      "ValidateMatchmakingRuleSetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ValidateMatchmakingRuleSetOutput_Valid *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceptanceType_ACCEPT = AcceptanceType.AddMember("ACCEPT", smithyprelude.Unit)
-
-	AcceptanceType_REJECT = AcceptanceType.AddMember("REJECT", smithyprelude.Unit)
-
-	RoutingStrategyType_SIMPLE = RoutingStrategyType.AddMember("SIMPLE", smithyprelude.Unit)
-
-	RoutingStrategyType_TERMINAL = RoutingStrategyType.AddMember("TERMINAL", smithyprelude.Unit)
-
-	RoutingStrategy_Type = RoutingStrategy.AddMember("Type", RoutingStrategyType)
-
-	RoutingStrategy_FleetId = RoutingStrategy.AddMember("FleetId", _FleetId)
-
-	RoutingStrategy_Message = RoutingStrategy.AddMember("Message", _FreeText)
-
-	Alias_AliasId = Alias.AddMember("AliasId", _AliasId)
-
-	Alias_Name = Alias.AddMember("Name", _NonBlankAndLengthConstraintString)
-
-	Alias_AliasArn = Alias.AddMember("AliasArn", _AliasArn)
-
-	Alias_Description = Alias.AddMember("Description", _FreeText)
-
-	Alias_RoutingStrategy = Alias.AddMember("RoutingStrategy", RoutingStrategy)
-
-	Alias_CreationTime = Alias.AddMember("CreationTime", _Timestamp)
-
-	Alias_LastUpdatedTime = Alias.AddMember("LastUpdatedTime", _Timestamp)
-
-	_AliasList_member = _AliasList.AddMember("member", Alias)
-
-	AnywhereConfiguration_Cost = AnywhereConfiguration.AddMember("Cost", _NonNegativeLimitedLengthDouble)
-
-	_PlayerAttributeStringList_member = _PlayerAttributeStringList.AddMember("member", _PlayerAttributeString)
-
-	_PlayerAttributeStringDoubleMap_key = _PlayerAttributeStringDoubleMap.AddMember("key", _PlayerAttributeString)
-
-	_PlayerAttributeStringDoubleMap_value = _PlayerAttributeStringDoubleMap.AddMember("value", _DoubleObject)
-
-	AttributeValue_S = AttributeValue.AddMember("S", _PlayerAttributeString)
-
-	AttributeValue_N = AttributeValue.AddMember("N", _DoubleObject)
-
-	AttributeValue_SL = AttributeValue.AddMember("SL", _PlayerAttributeStringList)
-
-	AttributeValue_SDM = AttributeValue.AddMember("SDM", _PlayerAttributeStringDoubleMap)
-
-	AwsCredentials_AccessKeyId = AwsCredentials.AddMember("AccessKeyId", _NonEmptyString)
-
-	AwsCredentials_SecretAccessKey = AwsCredentials.AddMember("SecretAccessKey", _NonEmptyString)
-
-	AwsCredentials_SessionToken = AwsCredentials.AddMember("SessionToken", _NonEmptyString)
-
-	BackfillMode_AUTOMATIC = BackfillMode.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	BackfillMode_MANUAL = BackfillMode.AddMember("MANUAL", smithyprelude.Unit)
-
-	BalancingStrategy_SPOT_ONLY = BalancingStrategy.AddMember("SPOT_ONLY", smithyprelude.Unit)
-
-	BalancingStrategy_SPOT_PREFERRED = BalancingStrategy.AddMember("SPOT_PREFERRED", smithyprelude.Unit)
-
-	BalancingStrategy_ON_DEMAND_ONLY = BalancingStrategy.AddMember("ON_DEMAND_ONLY", smithyprelude.Unit)
-
-	BuildStatus_INITIALIZED = BuildStatus.AddMember("INITIALIZED", smithyprelude.Unit)
-
-	BuildStatus_READY = BuildStatus.AddMember("READY", smithyprelude.Unit)
-
-	BuildStatus_FAILED = BuildStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	OperatingSystem_WINDOWS_2012 = OperatingSystem.AddMember("WINDOWS_2012", smithyprelude.Unit)
-
-	OperatingSystem_AMAZON_LINUX = OperatingSystem.AddMember("AMAZON_LINUX", smithyprelude.Unit)
-
-	OperatingSystem_AMAZON_LINUX_2 = OperatingSystem.AddMember("AMAZON_LINUX_2", smithyprelude.Unit)
-
-	OperatingSystem_WINDOWS_2016 = OperatingSystem.AddMember("WINDOWS_2016", smithyprelude.Unit)
-
-	OperatingSystem_AMAZON_LINUX_2023 = OperatingSystem.AddMember("AMAZON_LINUX_2023", smithyprelude.Unit)
-
-	OperatingSystem_WINDOWS_2022 = OperatingSystem.AddMember("WINDOWS_2022", smithyprelude.Unit)
-
-	Build_BuildId = Build.AddMember("BuildId", _BuildId)
-
-	Build_BuildArn = Build.AddMember("BuildArn", _BuildArn)
-
-	Build_Name = Build.AddMember("Name", _FreeText)
-
-	Build_Version = Build.AddMember("Version", _FreeText)
-
-	Build_Status = Build.AddMember("Status", BuildStatus)
-
-	Build_SizeOnDisk = Build.AddMember("SizeOnDisk", _WholeNumberLong)
-
-	Build_OperatingSystem = Build.AddMember("OperatingSystem", OperatingSystem)
-
-	Build_CreationTime = Build.AddMember("CreationTime", _Timestamp)
-
-	Build_ServerSdkVersion = Build.AddMember("ServerSdkVersion", _ServerSdkVersion)
-
-	_BuildList_member = _BuildList.AddMember("member", Build)
-
-	CertificateType_Disabled = CertificateType.AddMember("Disabled", smithyprelude.Unit)
-
-	CertificateType_Generated = CertificateType.AddMember("Generated", smithyprelude.Unit)
-
-	CertificateConfiguration_CertificateType = CertificateConfiguration.AddMember("CertificateType", CertificateType)
-
-	FilterInstanceStatus_ACTIVE = FilterInstanceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FilterInstanceStatus_DRAINING = FilterInstanceStatus.AddMember("DRAINING", smithyprelude.Unit)
-
-	_FilterInstanceStatuses_member = _FilterInstanceStatuses.AddMember("member", FilterInstanceStatus)
-
-	ClaimFilterOption_InstanceStatuses = ClaimFilterOption.AddMember("InstanceStatuses", _FilterInstanceStatuses)
-
-	ComparisonOperatorType_GreaterThanOrEqualToThreshold = ComparisonOperatorType.AddMember("GreaterThanOrEqualToThreshold", smithyprelude.Unit)
-
-	ComparisonOperatorType_GreaterThanThreshold = ComparisonOperatorType.AddMember("GreaterThanThreshold", smithyprelude.Unit)
-
-	ComparisonOperatorType_LessThanThreshold = ComparisonOperatorType.AddMember("LessThanThreshold", smithyprelude.Unit)
-
-	ComparisonOperatorType_LessThanOrEqualToThreshold = ComparisonOperatorType.AddMember("LessThanOrEqualToThreshold", smithyprelude.Unit)
-
-	ComputeStatus_PENDING = ComputeStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ComputeStatus_ACTIVE = ComputeStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ComputeStatus_TERMINATING = ComputeStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	ComputeStatus_IMPAIRED = ComputeStatus.AddMember("IMPAIRED", smithyprelude.Unit)
-
-	EC2InstanceType_t2_micro = EC2InstanceType.AddMember("t2_micro", smithyprelude.Unit)
-
-	EC2InstanceType_t2_small = EC2InstanceType.AddMember("t2_small", smithyprelude.Unit)
-
-	EC2InstanceType_t2_medium = EC2InstanceType.AddMember("t2_medium", smithyprelude.Unit)
-
-	EC2InstanceType_t2_large = EC2InstanceType.AddMember("t2_large", smithyprelude.Unit)
-
-	EC2InstanceType_c3_large = EC2InstanceType.AddMember("c3_large", smithyprelude.Unit)
-
-	EC2InstanceType_c3_xlarge = EC2InstanceType.AddMember("c3_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c3_2xlarge = EC2InstanceType.AddMember("c3_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c3_4xlarge = EC2InstanceType.AddMember("c3_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c3_8xlarge = EC2InstanceType.AddMember("c3_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c4_large = EC2InstanceType.AddMember("c4_large", smithyprelude.Unit)
-
-	EC2InstanceType_c4_xlarge = EC2InstanceType.AddMember("c4_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c4_2xlarge = EC2InstanceType.AddMember("c4_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c4_4xlarge = EC2InstanceType.AddMember("c4_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c4_8xlarge = EC2InstanceType.AddMember("c4_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_large = EC2InstanceType.AddMember("c5_large", smithyprelude.Unit)
-
-	EC2InstanceType_c5_xlarge = EC2InstanceType.AddMember("c5_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_2xlarge = EC2InstanceType.AddMember("c5_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_4xlarge = EC2InstanceType.AddMember("c5_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_9xlarge = EC2InstanceType.AddMember("c5_9xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_12xlarge = EC2InstanceType.AddMember("c5_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_18xlarge = EC2InstanceType.AddMember("c5_18xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5_24xlarge = EC2InstanceType.AddMember("c5_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_large = EC2InstanceType.AddMember("c5a_large", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_xlarge = EC2InstanceType.AddMember("c5a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_2xlarge = EC2InstanceType.AddMember("c5a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_4xlarge = EC2InstanceType.AddMember("c5a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_8xlarge = EC2InstanceType.AddMember("c5a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_12xlarge = EC2InstanceType.AddMember("c5a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_16xlarge = EC2InstanceType.AddMember("c5a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5a_24xlarge = EC2InstanceType.AddMember("c5a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r3_large = EC2InstanceType.AddMember("r3_large", smithyprelude.Unit)
-
-	EC2InstanceType_r3_xlarge = EC2InstanceType.AddMember("r3_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r3_2xlarge = EC2InstanceType.AddMember("r3_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r3_4xlarge = EC2InstanceType.AddMember("r3_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r3_8xlarge = EC2InstanceType.AddMember("r3_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r4_large = EC2InstanceType.AddMember("r4_large", smithyprelude.Unit)
-
-	EC2InstanceType_r4_xlarge = EC2InstanceType.AddMember("r4_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r4_2xlarge = EC2InstanceType.AddMember("r4_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r4_4xlarge = EC2InstanceType.AddMember("r4_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r4_8xlarge = EC2InstanceType.AddMember("r4_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r4_16xlarge = EC2InstanceType.AddMember("r4_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_large = EC2InstanceType.AddMember("r5_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5_xlarge = EC2InstanceType.AddMember("r5_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_2xlarge = EC2InstanceType.AddMember("r5_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_4xlarge = EC2InstanceType.AddMember("r5_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_8xlarge = EC2InstanceType.AddMember("r5_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_12xlarge = EC2InstanceType.AddMember("r5_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_16xlarge = EC2InstanceType.AddMember("r5_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5_24xlarge = EC2InstanceType.AddMember("r5_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_large = EC2InstanceType.AddMember("r5a_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_xlarge = EC2InstanceType.AddMember("r5a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_2xlarge = EC2InstanceType.AddMember("r5a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_4xlarge = EC2InstanceType.AddMember("r5a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_8xlarge = EC2InstanceType.AddMember("r5a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_12xlarge = EC2InstanceType.AddMember("r5a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_16xlarge = EC2InstanceType.AddMember("r5a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5a_24xlarge = EC2InstanceType.AddMember("r5a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m3_medium = EC2InstanceType.AddMember("m3_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m3_large = EC2InstanceType.AddMember("m3_large", smithyprelude.Unit)
-
-	EC2InstanceType_m3_xlarge = EC2InstanceType.AddMember("m3_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m3_2xlarge = EC2InstanceType.AddMember("m3_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m4_large = EC2InstanceType.AddMember("m4_large", smithyprelude.Unit)
-
-	EC2InstanceType_m4_xlarge = EC2InstanceType.AddMember("m4_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m4_2xlarge = EC2InstanceType.AddMember("m4_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m4_4xlarge = EC2InstanceType.AddMember("m4_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m4_10xlarge = EC2InstanceType.AddMember("m4_10xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_large = EC2InstanceType.AddMember("m5_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5_xlarge = EC2InstanceType.AddMember("m5_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_2xlarge = EC2InstanceType.AddMember("m5_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_4xlarge = EC2InstanceType.AddMember("m5_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_8xlarge = EC2InstanceType.AddMember("m5_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_12xlarge = EC2InstanceType.AddMember("m5_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_16xlarge = EC2InstanceType.AddMember("m5_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5_24xlarge = EC2InstanceType.AddMember("m5_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_large = EC2InstanceType.AddMember("m5a_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_xlarge = EC2InstanceType.AddMember("m5a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_2xlarge = EC2InstanceType.AddMember("m5a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_4xlarge = EC2InstanceType.AddMember("m5a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_8xlarge = EC2InstanceType.AddMember("m5a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_12xlarge = EC2InstanceType.AddMember("m5a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_16xlarge = EC2InstanceType.AddMember("m5a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5a_24xlarge = EC2InstanceType.AddMember("m5a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_large = EC2InstanceType.AddMember("c5d_large", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_xlarge = EC2InstanceType.AddMember("c5d_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_2xlarge = EC2InstanceType.AddMember("c5d_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_4xlarge = EC2InstanceType.AddMember("c5d_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_9xlarge = EC2InstanceType.AddMember("c5d_9xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_12xlarge = EC2InstanceType.AddMember("c5d_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_18xlarge = EC2InstanceType.AddMember("c5d_18xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5d_24xlarge = EC2InstanceType.AddMember("c5d_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_large = EC2InstanceType.AddMember("c6a_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_xlarge = EC2InstanceType.AddMember("c6a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_2xlarge = EC2InstanceType.AddMember("c6a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_4xlarge = EC2InstanceType.AddMember("c6a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_8xlarge = EC2InstanceType.AddMember("c6a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_12xlarge = EC2InstanceType.AddMember("c6a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_16xlarge = EC2InstanceType.AddMember("c6a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_24xlarge = EC2InstanceType.AddMember("c6a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_large = EC2InstanceType.AddMember("c6i_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_xlarge = EC2InstanceType.AddMember("c6i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_2xlarge = EC2InstanceType.AddMember("c6i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_4xlarge = EC2InstanceType.AddMember("c6i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_8xlarge = EC2InstanceType.AddMember("c6i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_12xlarge = EC2InstanceType.AddMember("c6i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_16xlarge = EC2InstanceType.AddMember("c6i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_24xlarge = EC2InstanceType.AddMember("c6i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_large = EC2InstanceType.AddMember("r5d_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_xlarge = EC2InstanceType.AddMember("r5d_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_2xlarge = EC2InstanceType.AddMember("r5d_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_4xlarge = EC2InstanceType.AddMember("r5d_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_8xlarge = EC2InstanceType.AddMember("r5d_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_12xlarge = EC2InstanceType.AddMember("r5d_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_16xlarge = EC2InstanceType.AddMember("r5d_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5d_24xlarge = EC2InstanceType.AddMember("r5d_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_medium = EC2InstanceType.AddMember("m6g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_large = EC2InstanceType.AddMember("m6g_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_xlarge = EC2InstanceType.AddMember("m6g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_2xlarge = EC2InstanceType.AddMember("m6g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_4xlarge = EC2InstanceType.AddMember("m6g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_8xlarge = EC2InstanceType.AddMember("m6g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_12xlarge = EC2InstanceType.AddMember("m6g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6g_16xlarge = EC2InstanceType.AddMember("m6g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_medium = EC2InstanceType.AddMember("c6g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_large = EC2InstanceType.AddMember("c6g_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_xlarge = EC2InstanceType.AddMember("c6g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_2xlarge = EC2InstanceType.AddMember("c6g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_4xlarge = EC2InstanceType.AddMember("c6g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_8xlarge = EC2InstanceType.AddMember("c6g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_12xlarge = EC2InstanceType.AddMember("c6g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6g_16xlarge = EC2InstanceType.AddMember("c6g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_medium = EC2InstanceType.AddMember("r6g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_large = EC2InstanceType.AddMember("r6g_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_xlarge = EC2InstanceType.AddMember("r6g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_2xlarge = EC2InstanceType.AddMember("r6g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_4xlarge = EC2InstanceType.AddMember("r6g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_8xlarge = EC2InstanceType.AddMember("r6g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_12xlarge = EC2InstanceType.AddMember("r6g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6g_16xlarge = EC2InstanceType.AddMember("r6g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_medium = EC2InstanceType.AddMember("c6gn_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_large = EC2InstanceType.AddMember("c6gn_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_xlarge = EC2InstanceType.AddMember("c6gn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_2xlarge = EC2InstanceType.AddMember("c6gn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_4xlarge = EC2InstanceType.AddMember("c6gn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_8xlarge = EC2InstanceType.AddMember("c6gn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_12xlarge = EC2InstanceType.AddMember("c6gn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gn_16xlarge = EC2InstanceType.AddMember("c6gn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_medium = EC2InstanceType.AddMember("c7g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_large = EC2InstanceType.AddMember("c7g_large", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_xlarge = EC2InstanceType.AddMember("c7g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_2xlarge = EC2InstanceType.AddMember("c7g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_4xlarge = EC2InstanceType.AddMember("c7g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_8xlarge = EC2InstanceType.AddMember("c7g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_12xlarge = EC2InstanceType.AddMember("c7g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7g_16xlarge = EC2InstanceType.AddMember("c7g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_medium = EC2InstanceType.AddMember("r7g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_large = EC2InstanceType.AddMember("r7g_large", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_xlarge = EC2InstanceType.AddMember("r7g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_2xlarge = EC2InstanceType.AddMember("r7g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_4xlarge = EC2InstanceType.AddMember("r7g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_8xlarge = EC2InstanceType.AddMember("r7g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_12xlarge = EC2InstanceType.AddMember("r7g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7g_16xlarge = EC2InstanceType.AddMember("r7g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_medium = EC2InstanceType.AddMember("m7g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_large = EC2InstanceType.AddMember("m7g_large", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_xlarge = EC2InstanceType.AddMember("m7g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_2xlarge = EC2InstanceType.AddMember("m7g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_4xlarge = EC2InstanceType.AddMember("m7g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_8xlarge = EC2InstanceType.AddMember("m7g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_12xlarge = EC2InstanceType.AddMember("m7g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7g_16xlarge = EC2InstanceType.AddMember("m7g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_g5g_xlarge = EC2InstanceType.AddMember("g5g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_g5g_2xlarge = EC2InstanceType.AddMember("g5g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_g5g_4xlarge = EC2InstanceType.AddMember("g5g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_g5g_8xlarge = EC2InstanceType.AddMember("g5g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_g5g_16xlarge = EC2InstanceType.AddMember("g5g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_large = EC2InstanceType.AddMember("r6i_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_xlarge = EC2InstanceType.AddMember("r6i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_2xlarge = EC2InstanceType.AddMember("r6i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_4xlarge = EC2InstanceType.AddMember("r6i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_8xlarge = EC2InstanceType.AddMember("r6i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_12xlarge = EC2InstanceType.AddMember("r6i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_16xlarge = EC2InstanceType.AddMember("r6i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_medium = EC2InstanceType.AddMember("c6gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_large = EC2InstanceType.AddMember("c6gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_xlarge = EC2InstanceType.AddMember("c6gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_2xlarge = EC2InstanceType.AddMember("c6gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_4xlarge = EC2InstanceType.AddMember("c6gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_8xlarge = EC2InstanceType.AddMember("c6gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_12xlarge = EC2InstanceType.AddMember("c6gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6gd_16xlarge = EC2InstanceType.AddMember("c6gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_large = EC2InstanceType.AddMember("c6in_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_xlarge = EC2InstanceType.AddMember("c6in_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_2xlarge = EC2InstanceType.AddMember("c6in_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_4xlarge = EC2InstanceType.AddMember("c6in_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_8xlarge = EC2InstanceType.AddMember("c6in_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_12xlarge = EC2InstanceType.AddMember("c6in_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_16xlarge = EC2InstanceType.AddMember("c6in_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_medium = EC2InstanceType.AddMember("c7a_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_large = EC2InstanceType.AddMember("c7a_large", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_xlarge = EC2InstanceType.AddMember("c7a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_2xlarge = EC2InstanceType.AddMember("c7a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_4xlarge = EC2InstanceType.AddMember("c7a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_8xlarge = EC2InstanceType.AddMember("c7a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_12xlarge = EC2InstanceType.AddMember("c7a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_16xlarge = EC2InstanceType.AddMember("c7a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_medium = EC2InstanceType.AddMember("c7gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_large = EC2InstanceType.AddMember("c7gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_xlarge = EC2InstanceType.AddMember("c7gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_2xlarge = EC2InstanceType.AddMember("c7gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_4xlarge = EC2InstanceType.AddMember("c7gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_8xlarge = EC2InstanceType.AddMember("c7gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_12xlarge = EC2InstanceType.AddMember("c7gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gd_16xlarge = EC2InstanceType.AddMember("c7gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_medium = EC2InstanceType.AddMember("c7gn_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_large = EC2InstanceType.AddMember("c7gn_large", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_xlarge = EC2InstanceType.AddMember("c7gn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_2xlarge = EC2InstanceType.AddMember("c7gn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_4xlarge = EC2InstanceType.AddMember("c7gn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_8xlarge = EC2InstanceType.AddMember("c7gn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_12xlarge = EC2InstanceType.AddMember("c7gn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7gn_16xlarge = EC2InstanceType.AddMember("c7gn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_large = EC2InstanceType.AddMember("c7i_large", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_xlarge = EC2InstanceType.AddMember("c7i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_2xlarge = EC2InstanceType.AddMember("c7i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_4xlarge = EC2InstanceType.AddMember("c7i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_8xlarge = EC2InstanceType.AddMember("c7i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_12xlarge = EC2InstanceType.AddMember("c7i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_16xlarge = EC2InstanceType.AddMember("c7i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_large = EC2InstanceType.AddMember("m6a_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_xlarge = EC2InstanceType.AddMember("m6a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_2xlarge = EC2InstanceType.AddMember("m6a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_4xlarge = EC2InstanceType.AddMember("m6a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_8xlarge = EC2InstanceType.AddMember("m6a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_12xlarge = EC2InstanceType.AddMember("m6a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_16xlarge = EC2InstanceType.AddMember("m6a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_medium = EC2InstanceType.AddMember("m6gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_large = EC2InstanceType.AddMember("m6gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_xlarge = EC2InstanceType.AddMember("m6gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_2xlarge = EC2InstanceType.AddMember("m6gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_4xlarge = EC2InstanceType.AddMember("m6gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_8xlarge = EC2InstanceType.AddMember("m6gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_12xlarge = EC2InstanceType.AddMember("m6gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6gd_16xlarge = EC2InstanceType.AddMember("m6gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_large = EC2InstanceType.AddMember("m6i_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_xlarge = EC2InstanceType.AddMember("m6i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_2xlarge = EC2InstanceType.AddMember("m6i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_4xlarge = EC2InstanceType.AddMember("m6i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_8xlarge = EC2InstanceType.AddMember("m6i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_12xlarge = EC2InstanceType.AddMember("m6i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_16xlarge = EC2InstanceType.AddMember("m6i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_medium = EC2InstanceType.AddMember("m7a_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_large = EC2InstanceType.AddMember("m7a_large", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_xlarge = EC2InstanceType.AddMember("m7a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_2xlarge = EC2InstanceType.AddMember("m7a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_4xlarge = EC2InstanceType.AddMember("m7a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_8xlarge = EC2InstanceType.AddMember("m7a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_12xlarge = EC2InstanceType.AddMember("m7a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_16xlarge = EC2InstanceType.AddMember("m7a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_medium = EC2InstanceType.AddMember("m7gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_large = EC2InstanceType.AddMember("m7gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_xlarge = EC2InstanceType.AddMember("m7gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_2xlarge = EC2InstanceType.AddMember("m7gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_4xlarge = EC2InstanceType.AddMember("m7gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_8xlarge = EC2InstanceType.AddMember("m7gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_12xlarge = EC2InstanceType.AddMember("m7gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7gd_16xlarge = EC2InstanceType.AddMember("m7gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_large = EC2InstanceType.AddMember("m7i_large", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_xlarge = EC2InstanceType.AddMember("m7i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_2xlarge = EC2InstanceType.AddMember("m7i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_4xlarge = EC2InstanceType.AddMember("m7i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_8xlarge = EC2InstanceType.AddMember("m7i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_12xlarge = EC2InstanceType.AddMember("m7i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_16xlarge = EC2InstanceType.AddMember("m7i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_medium = EC2InstanceType.AddMember("r6gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_large = EC2InstanceType.AddMember("r6gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_xlarge = EC2InstanceType.AddMember("r6gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_2xlarge = EC2InstanceType.AddMember("r6gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_4xlarge = EC2InstanceType.AddMember("r6gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_8xlarge = EC2InstanceType.AddMember("r6gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_12xlarge = EC2InstanceType.AddMember("r6gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6gd_16xlarge = EC2InstanceType.AddMember("r6gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_medium = EC2InstanceType.AddMember("r7a_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_large = EC2InstanceType.AddMember("r7a_large", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_xlarge = EC2InstanceType.AddMember("r7a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_2xlarge = EC2InstanceType.AddMember("r7a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_4xlarge = EC2InstanceType.AddMember("r7a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_8xlarge = EC2InstanceType.AddMember("r7a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_12xlarge = EC2InstanceType.AddMember("r7a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_16xlarge = EC2InstanceType.AddMember("r7a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_medium = EC2InstanceType.AddMember("r7gd_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_large = EC2InstanceType.AddMember("r7gd_large", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_xlarge = EC2InstanceType.AddMember("r7gd_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_2xlarge = EC2InstanceType.AddMember("r7gd_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_4xlarge = EC2InstanceType.AddMember("r7gd_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_8xlarge = EC2InstanceType.AddMember("r7gd_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_12xlarge = EC2InstanceType.AddMember("r7gd_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7gd_16xlarge = EC2InstanceType.AddMember("r7gd_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_large = EC2InstanceType.AddMember("r7i_large", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_xlarge = EC2InstanceType.AddMember("r7i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_2xlarge = EC2InstanceType.AddMember("r7i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_4xlarge = EC2InstanceType.AddMember("r7i_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_8xlarge = EC2InstanceType.AddMember("r7i_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_12xlarge = EC2InstanceType.AddMember("r7i_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_16xlarge = EC2InstanceType.AddMember("r7i_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_24xlarge = EC2InstanceType.AddMember("r7i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7i_48xlarge = EC2InstanceType.AddMember("r7i_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_large = EC2InstanceType.AddMember("c5ad_large", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_xlarge = EC2InstanceType.AddMember("c5ad_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_2xlarge = EC2InstanceType.AddMember("c5ad_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_4xlarge = EC2InstanceType.AddMember("c5ad_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_8xlarge = EC2InstanceType.AddMember("c5ad_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_12xlarge = EC2InstanceType.AddMember("c5ad_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_16xlarge = EC2InstanceType.AddMember("c5ad_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5ad_24xlarge = EC2InstanceType.AddMember("c5ad_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_large = EC2InstanceType.AddMember("c5n_large", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_xlarge = EC2InstanceType.AddMember("c5n_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_2xlarge = EC2InstanceType.AddMember("c5n_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_4xlarge = EC2InstanceType.AddMember("c5n_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_9xlarge = EC2InstanceType.AddMember("c5n_9xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c5n_18xlarge = EC2InstanceType.AddMember("c5n_18xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_large = EC2InstanceType.AddMember("r5ad_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_xlarge = EC2InstanceType.AddMember("r5ad_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_2xlarge = EC2InstanceType.AddMember("r5ad_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_4xlarge = EC2InstanceType.AddMember("r5ad_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_8xlarge = EC2InstanceType.AddMember("r5ad_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_12xlarge = EC2InstanceType.AddMember("r5ad_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_16xlarge = EC2InstanceType.AddMember("r5ad_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5ad_24xlarge = EC2InstanceType.AddMember("r5ad_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_large = EC2InstanceType.AddMember("c6id_large", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_xlarge = EC2InstanceType.AddMember("c6id_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_2xlarge = EC2InstanceType.AddMember("c6id_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_4xlarge = EC2InstanceType.AddMember("c6id_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_8xlarge = EC2InstanceType.AddMember("c6id_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_12xlarge = EC2InstanceType.AddMember("c6id_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_16xlarge = EC2InstanceType.AddMember("c6id_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_24xlarge = EC2InstanceType.AddMember("c6id_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6id_32xlarge = EC2InstanceType.AddMember("c6id_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_medium = EC2InstanceType.AddMember("c8g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_large = EC2InstanceType.AddMember("c8g_large", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_xlarge = EC2InstanceType.AddMember("c8g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_2xlarge = EC2InstanceType.AddMember("c8g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_4xlarge = EC2InstanceType.AddMember("c8g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_8xlarge = EC2InstanceType.AddMember("c8g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_12xlarge = EC2InstanceType.AddMember("c8g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_16xlarge = EC2InstanceType.AddMember("c8g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_24xlarge = EC2InstanceType.AddMember("c8g_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8g_48xlarge = EC2InstanceType.AddMember("c8g_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_large = EC2InstanceType.AddMember("m5ad_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_xlarge = EC2InstanceType.AddMember("m5ad_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_2xlarge = EC2InstanceType.AddMember("m5ad_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_4xlarge = EC2InstanceType.AddMember("m5ad_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_8xlarge = EC2InstanceType.AddMember("m5ad_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_12xlarge = EC2InstanceType.AddMember("m5ad_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_16xlarge = EC2InstanceType.AddMember("m5ad_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5ad_24xlarge = EC2InstanceType.AddMember("m5ad_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_large = EC2InstanceType.AddMember("m5d_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_xlarge = EC2InstanceType.AddMember("m5d_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_2xlarge = EC2InstanceType.AddMember("m5d_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_4xlarge = EC2InstanceType.AddMember("m5d_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_8xlarge = EC2InstanceType.AddMember("m5d_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_12xlarge = EC2InstanceType.AddMember("m5d_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_16xlarge = EC2InstanceType.AddMember("m5d_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5d_24xlarge = EC2InstanceType.AddMember("m5d_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_large = EC2InstanceType.AddMember("m5dn_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_xlarge = EC2InstanceType.AddMember("m5dn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_2xlarge = EC2InstanceType.AddMember("m5dn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_4xlarge = EC2InstanceType.AddMember("m5dn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_8xlarge = EC2InstanceType.AddMember("m5dn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_12xlarge = EC2InstanceType.AddMember("m5dn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_16xlarge = EC2InstanceType.AddMember("m5dn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5dn_24xlarge = EC2InstanceType.AddMember("m5dn_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_large = EC2InstanceType.AddMember("m5n_large", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_xlarge = EC2InstanceType.AddMember("m5n_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_2xlarge = EC2InstanceType.AddMember("m5n_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_4xlarge = EC2InstanceType.AddMember("m5n_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_8xlarge = EC2InstanceType.AddMember("m5n_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_12xlarge = EC2InstanceType.AddMember("m5n_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_16xlarge = EC2InstanceType.AddMember("m5n_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m5n_24xlarge = EC2InstanceType.AddMember("m5n_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_large = EC2InstanceType.AddMember("m6id_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_xlarge = EC2InstanceType.AddMember("m6id_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_2xlarge = EC2InstanceType.AddMember("m6id_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_4xlarge = EC2InstanceType.AddMember("m6id_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_8xlarge = EC2InstanceType.AddMember("m6id_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_12xlarge = EC2InstanceType.AddMember("m6id_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_16xlarge = EC2InstanceType.AddMember("m6id_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_24xlarge = EC2InstanceType.AddMember("m6id_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6id_32xlarge = EC2InstanceType.AddMember("m6id_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_large = EC2InstanceType.AddMember("m6idn_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_xlarge = EC2InstanceType.AddMember("m6idn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_2xlarge = EC2InstanceType.AddMember("m6idn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_4xlarge = EC2InstanceType.AddMember("m6idn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_8xlarge = EC2InstanceType.AddMember("m6idn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_12xlarge = EC2InstanceType.AddMember("m6idn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_16xlarge = EC2InstanceType.AddMember("m6idn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_24xlarge = EC2InstanceType.AddMember("m6idn_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6idn_32xlarge = EC2InstanceType.AddMember("m6idn_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_large = EC2InstanceType.AddMember("m6in_large", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_xlarge = EC2InstanceType.AddMember("m6in_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_2xlarge = EC2InstanceType.AddMember("m6in_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_4xlarge = EC2InstanceType.AddMember("m6in_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_8xlarge = EC2InstanceType.AddMember("m6in_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_12xlarge = EC2InstanceType.AddMember("m6in_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_16xlarge = EC2InstanceType.AddMember("m6in_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_24xlarge = EC2InstanceType.AddMember("m6in_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6in_32xlarge = EC2InstanceType.AddMember("m6in_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_medium = EC2InstanceType.AddMember("m8g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_large = EC2InstanceType.AddMember("m8g_large", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_xlarge = EC2InstanceType.AddMember("m8g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_2xlarge = EC2InstanceType.AddMember("m8g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_4xlarge = EC2InstanceType.AddMember("m8g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_8xlarge = EC2InstanceType.AddMember("m8g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_12xlarge = EC2InstanceType.AddMember("m8g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_16xlarge = EC2InstanceType.AddMember("m8g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_24xlarge = EC2InstanceType.AddMember("m8g_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8g_48xlarge = EC2InstanceType.AddMember("m8g_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_large = EC2InstanceType.AddMember("r5dn_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_xlarge = EC2InstanceType.AddMember("r5dn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_2xlarge = EC2InstanceType.AddMember("r5dn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_4xlarge = EC2InstanceType.AddMember("r5dn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_8xlarge = EC2InstanceType.AddMember("r5dn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_12xlarge = EC2InstanceType.AddMember("r5dn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_16xlarge = EC2InstanceType.AddMember("r5dn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5dn_24xlarge = EC2InstanceType.AddMember("r5dn_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_large = EC2InstanceType.AddMember("r5n_large", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_xlarge = EC2InstanceType.AddMember("r5n_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_2xlarge = EC2InstanceType.AddMember("r5n_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_4xlarge = EC2InstanceType.AddMember("r5n_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_8xlarge = EC2InstanceType.AddMember("r5n_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_12xlarge = EC2InstanceType.AddMember("r5n_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_16xlarge = EC2InstanceType.AddMember("r5n_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r5n_24xlarge = EC2InstanceType.AddMember("r5n_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_large = EC2InstanceType.AddMember("r6a_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_xlarge = EC2InstanceType.AddMember("r6a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_2xlarge = EC2InstanceType.AddMember("r6a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_4xlarge = EC2InstanceType.AddMember("r6a_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_8xlarge = EC2InstanceType.AddMember("r6a_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_12xlarge = EC2InstanceType.AddMember("r6a_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_16xlarge = EC2InstanceType.AddMember("r6a_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_24xlarge = EC2InstanceType.AddMember("r6a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_32xlarge = EC2InstanceType.AddMember("r6a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6a_48xlarge = EC2InstanceType.AddMember("r6a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_large = EC2InstanceType.AddMember("r6id_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_xlarge = EC2InstanceType.AddMember("r6id_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_2xlarge = EC2InstanceType.AddMember("r6id_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_4xlarge = EC2InstanceType.AddMember("r6id_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_8xlarge = EC2InstanceType.AddMember("r6id_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_12xlarge = EC2InstanceType.AddMember("r6id_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_16xlarge = EC2InstanceType.AddMember("r6id_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_24xlarge = EC2InstanceType.AddMember("r6id_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6id_32xlarge = EC2InstanceType.AddMember("r6id_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_large = EC2InstanceType.AddMember("r6idn_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_xlarge = EC2InstanceType.AddMember("r6idn_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_2xlarge = EC2InstanceType.AddMember("r6idn_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_4xlarge = EC2InstanceType.AddMember("r6idn_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_8xlarge = EC2InstanceType.AddMember("r6idn_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_12xlarge = EC2InstanceType.AddMember("r6idn_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_16xlarge = EC2InstanceType.AddMember("r6idn_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_24xlarge = EC2InstanceType.AddMember("r6idn_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6idn_32xlarge = EC2InstanceType.AddMember("r6idn_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_large = EC2InstanceType.AddMember("r6in_large", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_xlarge = EC2InstanceType.AddMember("r6in_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_2xlarge = EC2InstanceType.AddMember("r6in_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_4xlarge = EC2InstanceType.AddMember("r6in_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_8xlarge = EC2InstanceType.AddMember("r6in_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_12xlarge = EC2InstanceType.AddMember("r6in_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_16xlarge = EC2InstanceType.AddMember("r6in_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_24xlarge = EC2InstanceType.AddMember("r6in_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6in_32xlarge = EC2InstanceType.AddMember("r6in_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_medium = EC2InstanceType.AddMember("r8g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_large = EC2InstanceType.AddMember("r8g_large", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_xlarge = EC2InstanceType.AddMember("r8g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_2xlarge = EC2InstanceType.AddMember("r8g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_4xlarge = EC2InstanceType.AddMember("r8g_4xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_8xlarge = EC2InstanceType.AddMember("r8g_8xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_12xlarge = EC2InstanceType.AddMember("r8g_12xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_16xlarge = EC2InstanceType.AddMember("r8g_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_24xlarge = EC2InstanceType.AddMember("r8g_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r8g_48xlarge = EC2InstanceType.AddMember("r8g_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m4_16xlarge = EC2InstanceType.AddMember("m4_16xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_32xlarge = EC2InstanceType.AddMember("c6a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6a_48xlarge = EC2InstanceType.AddMember("c6a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6i_32xlarge = EC2InstanceType.AddMember("c6i_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_24xlarge = EC2InstanceType.AddMember("r6i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r6i_32xlarge = EC2InstanceType.AddMember("r6i_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_24xlarge = EC2InstanceType.AddMember("c6in_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c6in_32xlarge = EC2InstanceType.AddMember("c6in_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_24xlarge = EC2InstanceType.AddMember("c7a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_32xlarge = EC2InstanceType.AddMember("c7a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7a_48xlarge = EC2InstanceType.AddMember("c7a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_24xlarge = EC2InstanceType.AddMember("c7i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c7i_48xlarge = EC2InstanceType.AddMember("c7i_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_24xlarge = EC2InstanceType.AddMember("m6a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_32xlarge = EC2InstanceType.AddMember("m6a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6a_48xlarge = EC2InstanceType.AddMember("m6a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_24xlarge = EC2InstanceType.AddMember("m6i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m6i_32xlarge = EC2InstanceType.AddMember("m6i_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_24xlarge = EC2InstanceType.AddMember("m7a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_32xlarge = EC2InstanceType.AddMember("m7a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7a_48xlarge = EC2InstanceType.AddMember("m7a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_24xlarge = EC2InstanceType.AddMember("m7i_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m7i_48xlarge = EC2InstanceType.AddMember("m7i_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_24xlarge = EC2InstanceType.AddMember("r7a_24xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_32xlarge = EC2InstanceType.AddMember("r7a_32xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_r7a_48xlarge = EC2InstanceType.AddMember("r7a_48xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8a_medium = EC2InstanceType.AddMember("c8a_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c8a_large = EC2InstanceType.AddMember("c8a_large", smithyprelude.Unit)
-
-	EC2InstanceType_c8a_xlarge = EC2InstanceType.AddMember("c8a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8a_2xlarge = EC2InstanceType.AddMember("c8a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8i_large = EC2InstanceType.AddMember("c8i_large", smithyprelude.Unit)
-
-	EC2InstanceType_c8i_xlarge = EC2InstanceType.AddMember("c8i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c8i_2xlarge = EC2InstanceType.AddMember("c8i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c9g_medium = EC2InstanceType.AddMember("c9g_medium", smithyprelude.Unit)
-
-	EC2InstanceType_c9g_large = EC2InstanceType.AddMember("c9g_large", smithyprelude.Unit)
-
-	EC2InstanceType_c9g_xlarge = EC2InstanceType.AddMember("c9g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_c9g_2xlarge = EC2InstanceType.AddMember("c9g_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8a_medium = EC2InstanceType.AddMember("m8a_medium", smithyprelude.Unit)
-
-	EC2InstanceType_m8a_large = EC2InstanceType.AddMember("m8a_large", smithyprelude.Unit)
-
-	EC2InstanceType_m8a_xlarge = EC2InstanceType.AddMember("m8a_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8a_2xlarge = EC2InstanceType.AddMember("m8a_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8i_large = EC2InstanceType.AddMember("m8i_large", smithyprelude.Unit)
-
-	EC2InstanceType_m8i_xlarge = EC2InstanceType.AddMember("m8i_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m8i_2xlarge = EC2InstanceType.AddMember("m8i_2xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m9g_large = EC2InstanceType.AddMember("m9g_large", smithyprelude.Unit)
-
-	EC2InstanceType_m9g_xlarge = EC2InstanceType.AddMember("m9g_xlarge", smithyprelude.Unit)
-
-	EC2InstanceType_m9g_2xlarge = EC2InstanceType.AddMember("m9g_2xlarge", smithyprelude.Unit)
-
-	ContainerAttribute_ContainerName = ContainerAttribute.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	ContainerAttribute_ContainerRuntimeId = ContainerAttribute.AddMember("ContainerRuntimeId", _NonEmptyString)
-
-	_ContainerAttributes_member = _ContainerAttributes.AddMember("member", ContainerAttribute)
-
-	Compute_FleetId = Compute.AddMember("FleetId", _FleetId)
-
-	Compute_FleetArn = Compute.AddMember("FleetArn", _FleetArn)
-
-	Compute_ComputeName = Compute.AddMember("ComputeName", _ComputeName)
-
-	Compute_ComputeArn = Compute.AddMember("ComputeArn", _ComputeArn)
-
-	Compute_IpAddress = Compute.AddMember("IpAddress", _IpAddress)
-
-	Compute_DnsName = Compute.AddMember("DnsName", _DnsName)
-
-	Compute_ComputeStatus = Compute.AddMember("ComputeStatus", ComputeStatus)
-
-	Compute_Location = Compute.AddMember("Location", _LocationStringModel)
-
-	Compute_CreationTime = Compute.AddMember("CreationTime", _Timestamp)
-
-	Compute_OperatingSystem = Compute.AddMember("OperatingSystem", OperatingSystem)
-
-	Compute_Type = Compute.AddMember("Type", EC2InstanceType)
-
-	Compute_GameLiftServiceSdkEndpoint = Compute.AddMember("GameLiftServiceSdkEndpoint", _GameLiftServiceSdkEndpointOutput)
-
-	Compute_GameLiftAgentEndpoint = Compute.AddMember("GameLiftAgentEndpoint", _GameLiftAgentEndpointOutput)
-
-	Compute_InstanceId = Compute.AddMember("InstanceId", _InstanceId)
-
-	Compute_ContainerAttributes = Compute.AddMember("ContainerAttributes", _ContainerAttributes)
-
-	Compute_GameServerContainerGroupDefinitionArn = Compute.AddMember("GameServerContainerGroupDefinitionArn", _ContainerGroupDefinitionNameOrArn)
-
-	_ComputeList_member = _ComputeList.AddMember("member", Compute)
-
-	ComputeType_EC2 = ComputeType.AddMember("EC2", smithyprelude.Unit)
-
-	ComputeType_ANYWHERE = ComputeType.AddMember("ANYWHERE", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _NonEmptyString)
-
-	ConnectionPortRange_FromPort = ConnectionPortRange.AddMember("FromPort", _PortNumber)
-
-	ConnectionPortRange_ToPort = ConnectionPortRange.AddMember("ToPort", _PortNumber)
-
-	_ContainerCommandStringList_member = _ContainerCommandStringList.AddMember("member", _NonZeroAnd255MaxString)
-
-	ContainerDependencyCondition_START = ContainerDependencyCondition.AddMember("START", smithyprelude.Unit)
-
-	ContainerDependencyCondition_COMPLETE = ContainerDependencyCondition.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ContainerDependencyCondition_SUCCESS = ContainerDependencyCondition.AddMember("SUCCESS", smithyprelude.Unit)
-
-	ContainerDependencyCondition_HEALTHY = ContainerDependencyCondition.AddMember("HEALTHY", smithyprelude.Unit)
-
-	ContainerDependency_ContainerName = ContainerDependency.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	ContainerDependency_Condition = ContainerDependency.AddMember("Condition", ContainerDependencyCondition)
-
-	_ContainerDependencyList_member = _ContainerDependencyList.AddMember("member", ContainerDependency)
-
-	ContainerEnvironment_Name = ContainerEnvironment.AddMember("Name", _NonZeroAnd255MaxString)
-
-	ContainerEnvironment_Value = ContainerEnvironment.AddMember("Value", _NonZeroAnd255MaxString)
-
-	_ContainerEnvironmentList_member = _ContainerEnvironmentList.AddMember("member", ContainerEnvironment)
-
-	IpProtocol_TCP = IpProtocol.AddMember("TCP", smithyprelude.Unit)
-
-	IpProtocol_UDP = IpProtocol.AddMember("UDP", smithyprelude.Unit)
-
-	IpPermission_FromPort = IpPermission.AddMember("FromPort", _PortNumber)
-
-	IpPermission_ToPort = IpPermission.AddMember("ToPort", _PortNumber)
-
-	IpPermission_IpRange = IpPermission.AddMember("IpRange", _IpRange)
-
-	IpPermission_Protocol = IpPermission.AddMember("Protocol", IpProtocol)
-
-	_IpPermissionsList_member = _IpPermissionsList.AddMember("member", IpPermission)
-
-	ContainerFleetBillingType_ON_DEMAND = ContainerFleetBillingType.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	ContainerFleetBillingType_SPOT = ContainerFleetBillingType.AddMember("SPOT", smithyprelude.Unit)
-
-	_MetricGroupList_member = _MetricGroupList.AddMember("member", _MetricGroup)
-
-	ProtectionPolicy_NoProtection = ProtectionPolicy.AddMember("NoProtection", smithyprelude.Unit)
-
-	ProtectionPolicy_FullProtection = ProtectionPolicy.AddMember("FullProtection", smithyprelude.Unit)
-
-	GameSessionCreationLimitPolicy_NewGameSessionsPerCreator = GameSessionCreationLimitPolicy.AddMember("NewGameSessionsPerCreator", _WholeNumber)
-
-	GameSessionCreationLimitPolicy_PolicyPeriodInMinutes = GameSessionCreationLimitPolicy.AddMember("PolicyPeriodInMinutes", _WholeNumber)
-
-	ContainerFleetStatus_PENDING = ContainerFleetStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ContainerFleetStatus_CREATING = ContainerFleetStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ContainerFleetStatus_CREATED = ContainerFleetStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	ContainerFleetStatus_ACTIVATING = ContainerFleetStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	ContainerFleetStatus_ACTIVE = ContainerFleetStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ContainerFleetStatus_UPDATING = ContainerFleetStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ContainerFleetStatus_DELETING = ContainerFleetStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ContainerFleetStatus_EXPIRED = ContainerFleetStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	DeploymentDetails_LatestDeploymentId = DeploymentDetails.AddMember("LatestDeploymentId", _DeploymentId)
-
-	LogDestination_NONE = LogDestination.AddMember("NONE", smithyprelude.Unit)
-
-	LogDestination_CLOUDWATCH = LogDestination.AddMember("CLOUDWATCH", smithyprelude.Unit)
-
-	LogDestination_S3 = LogDestination.AddMember("S3", smithyprelude.Unit)
-
-	LogConfiguration_LogDestination = LogConfiguration.AddMember("LogDestination", LogDestination)
-
-	LogConfiguration_S3BucketName = LogConfiguration.AddMember("S3BucketName", _NonEmptyString)
-
-	LogConfiguration_LogGroupArn = LogConfiguration.AddMember("LogGroupArn", _LogGroupArnStringModel)
-
-	ContainerFleetLocationStatus_PENDING = ContainerFleetLocationStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_CREATING = ContainerFleetLocationStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_CREATED = ContainerFleetLocationStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_ACTIVATING = ContainerFleetLocationStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_ACTIVE = ContainerFleetLocationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_UPDATING = ContainerFleetLocationStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_DELETING = ContainerFleetLocationStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ContainerFleetLocationStatus_EXPIRED = ContainerFleetLocationStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	PlayerGatewayStatus_DISABLED = PlayerGatewayStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	PlayerGatewayStatus_ENABLED = PlayerGatewayStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	ContainerFleetLocationAttributes_Location = ContainerFleetLocationAttributes.AddMember("Location", _LocationStringModel)
-
-	ContainerFleetLocationAttributes_Status = ContainerFleetLocationAttributes.AddMember("Status", ContainerFleetLocationStatus)
-
-	ContainerFleetLocationAttributes_PlayerGatewayStatus = ContainerFleetLocationAttributes.AddMember("PlayerGatewayStatus", PlayerGatewayStatus)
-
-	_ContainerFleetLocationAttributesList_member = _ContainerFleetLocationAttributesList.AddMember("member", ContainerFleetLocationAttributes)
-
-	PlayerGatewayMode_DISABLED = PlayerGatewayMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	PlayerGatewayMode_ENABLED = PlayerGatewayMode.AddMember("ENABLED", smithyprelude.Unit)
-
-	PlayerGatewayMode_REQUIRED = PlayerGatewayMode.AddMember("REQUIRED", smithyprelude.Unit)
-
-	ContainerFleet_FleetId = ContainerFleet.AddMember("FleetId", _FleetId)
-
-	ContainerFleet_FleetArn = ContainerFleet.AddMember("FleetArn", _FleetArn)
-
-	ContainerFleet_FleetRoleArn = ContainerFleet.AddMember("FleetRoleArn", _IamRoleArn)
-
-	ContainerFleet_GameServerContainerGroupDefinitionName = ContainerFleet.AddMember("GameServerContainerGroupDefinitionName", _ContainerGroupDefinitionName)
-
-	ContainerFleet_GameServerContainerGroupDefinitionArn = ContainerFleet.AddMember("GameServerContainerGroupDefinitionArn", _ContainerGroupDefinitionArn)
-
-	ContainerFleet_PerInstanceContainerGroupDefinitionName = ContainerFleet.AddMember("PerInstanceContainerGroupDefinitionName", _ContainerGroupDefinitionName)
-
-	ContainerFleet_PerInstanceContainerGroupDefinitionArn = ContainerFleet.AddMember("PerInstanceContainerGroupDefinitionArn", _ContainerGroupDefinitionArn)
-
-	ContainerFleet_InstanceConnectionPortRange = ContainerFleet.AddMember("InstanceConnectionPortRange", ConnectionPortRange)
-
-	ContainerFleet_InstanceInboundPermissions = ContainerFleet.AddMember("InstanceInboundPermissions", _IpPermissionsList)
-
-	ContainerFleet_GameServerContainerGroupsPerInstance = ContainerFleet.AddMember("GameServerContainerGroupsPerInstance", _GameServerContainerGroupsPerInstance)
-
-	ContainerFleet_MaximumGameServerContainerGroupsPerInstance = ContainerFleet.AddMember("MaximumGameServerContainerGroupsPerInstance", _MaximumGameServerContainerGroupsPerInstance)
-
-	ContainerFleet_InstanceType = ContainerFleet.AddMember("InstanceType", _NonZeroAndMaxString)
-
-	ContainerFleet_BillingType = ContainerFleet.AddMember("BillingType", ContainerFleetBillingType)
-
-	ContainerFleet_Description = ContainerFleet.AddMember("Description", _NonZeroAndMaxString)
-
-	ContainerFleet_CreationTime = ContainerFleet.AddMember("CreationTime", _Timestamp)
-
-	ContainerFleet_MetricGroups = ContainerFleet.AddMember("MetricGroups", _MetricGroupList)
-
-	ContainerFleet_NewGameSessionProtectionPolicy = ContainerFleet.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	ContainerFleet_GameSessionCreationLimitPolicy = ContainerFleet.AddMember("GameSessionCreationLimitPolicy", GameSessionCreationLimitPolicy)
-
-	ContainerFleet_Status = ContainerFleet.AddMember("Status", ContainerFleetStatus)
-
-	ContainerFleet_DeploymentDetails = ContainerFleet.AddMember("DeploymentDetails", DeploymentDetails)
-
-	ContainerFleet_LogConfiguration = ContainerFleet.AddMember("LogConfiguration", LogConfiguration)
-
-	ContainerFleet_LocationAttributes = ContainerFleet.AddMember("LocationAttributes", _ContainerFleetLocationAttributesList)
-
-	ContainerFleet_PlayerGatewayMode = ContainerFleet.AddMember("PlayerGatewayMode", PlayerGatewayMode)
-
-	_ContainerFleetList_member = _ContainerFleetList.AddMember("member", ContainerFleet)
-
-	ContainerFleetRemoveAttribute_PER_INSTANCE_CONTAINER_GROUP_DEFINITION = ContainerFleetRemoveAttribute.AddMember("PER_INSTANCE_CONTAINER_GROUP_DEFINITION", smithyprelude.Unit)
-
-	_ContainerFleetRemoveAttributeList_member = _ContainerFleetRemoveAttributeList.AddMember("member", ContainerFleetRemoveAttribute)
-
-	ContainerOperatingSystem_AMAZON_LINUX_2023 = ContainerOperatingSystem.AddMember("AMAZON_LINUX_2023", smithyprelude.Unit)
-
-	ContainerGroupType_GAME_SERVER = ContainerGroupType.AddMember("GAME_SERVER", smithyprelude.Unit)
-
-	ContainerGroupType_PER_INSTANCE = ContainerGroupType.AddMember("PER_INSTANCE", smithyprelude.Unit)
-
-	ContainerMountPointAccessLevel_READ_ONLY = ContainerMountPointAccessLevel.AddMember("READ_ONLY", smithyprelude.Unit)
-
-	ContainerMountPointAccessLevel_READ_AND_WRITE = ContainerMountPointAccessLevel.AddMember("READ_AND_WRITE", smithyprelude.Unit)
-
-	ContainerMountPoint_InstancePath = ContainerMountPoint.AddMember("InstancePath", _InstancePathString)
-
-	ContainerMountPoint_ContainerPath = ContainerMountPoint.AddMember("ContainerPath", _ContainerPathString)
-
-	ContainerMountPoint_AccessLevel = ContainerMountPoint.AddMember("AccessLevel", ContainerMountPointAccessLevel)
-
-	_ContainerMountPointList_member = _ContainerMountPointList.AddMember("member", ContainerMountPoint)
-
-	ContainerPortRange_FromPort = ContainerPortRange.AddMember("FromPort", _PortNumber)
-
-	ContainerPortRange_ToPort = ContainerPortRange.AddMember("ToPort", _PortNumber)
-
-	ContainerPortRange_Protocol = ContainerPortRange.AddMember("Protocol", IpProtocol)
-
-	_ContainerPortRangeList_member = _ContainerPortRangeList.AddMember("member", ContainerPortRange)
-
-	ContainerPortConfiguration_ContainerPortRanges = ContainerPortConfiguration.AddMember("ContainerPortRanges", _ContainerPortRangeList)
-
-	LinuxCapability_AUDIT_CONTROL = LinuxCapability.AddMember("AUDIT_CONTROL", smithyprelude.Unit)
-
-	LinuxCapability_AUDIT_WRITE = LinuxCapability.AddMember("AUDIT_WRITE", smithyprelude.Unit)
-
-	LinuxCapability_BLOCK_SUSPEND = LinuxCapability.AddMember("BLOCK_SUSPEND", smithyprelude.Unit)
-
-	LinuxCapability_CHOWN = LinuxCapability.AddMember("CHOWN", smithyprelude.Unit)
-
-	LinuxCapability_DAC_OVERRIDE = LinuxCapability.AddMember("DAC_OVERRIDE", smithyprelude.Unit)
-
-	LinuxCapability_DAC_READ_SEARCH = LinuxCapability.AddMember("DAC_READ_SEARCH", smithyprelude.Unit)
-
-	LinuxCapability_FOWNER = LinuxCapability.AddMember("FOWNER", smithyprelude.Unit)
-
-	LinuxCapability_FSETID = LinuxCapability.AddMember("FSETID", smithyprelude.Unit)
-
-	LinuxCapability_IPC_LOCK = LinuxCapability.AddMember("IPC_LOCK", smithyprelude.Unit)
-
-	LinuxCapability_IPC_OWNER = LinuxCapability.AddMember("IPC_OWNER", smithyprelude.Unit)
-
-	LinuxCapability_KILL = LinuxCapability.AddMember("KILL", smithyprelude.Unit)
-
-	LinuxCapability_LEASE = LinuxCapability.AddMember("LEASE", smithyprelude.Unit)
-
-	LinuxCapability_LINUX_IMMUTABLE = LinuxCapability.AddMember("LINUX_IMMUTABLE", smithyprelude.Unit)
-
-	LinuxCapability_MAC_ADMIN = LinuxCapability.AddMember("MAC_ADMIN", smithyprelude.Unit)
-
-	LinuxCapability_MAC_OVERRIDE = LinuxCapability.AddMember("MAC_OVERRIDE", smithyprelude.Unit)
-
-	LinuxCapability_MKNOD = LinuxCapability.AddMember("MKNOD", smithyprelude.Unit)
-
-	LinuxCapability_NET_ADMIN = LinuxCapability.AddMember("NET_ADMIN", smithyprelude.Unit)
-
-	LinuxCapability_NET_BIND_SERVICE = LinuxCapability.AddMember("NET_BIND_SERVICE", smithyprelude.Unit)
-
-	LinuxCapability_NET_BROADCAST = LinuxCapability.AddMember("NET_BROADCAST", smithyprelude.Unit)
-
-	LinuxCapability_NET_RAW = LinuxCapability.AddMember("NET_RAW", smithyprelude.Unit)
-
-	LinuxCapability_SETFCAP = LinuxCapability.AddMember("SETFCAP", smithyprelude.Unit)
-
-	LinuxCapability_SETGID = LinuxCapability.AddMember("SETGID", smithyprelude.Unit)
-
-	LinuxCapability_SETPCAP = LinuxCapability.AddMember("SETPCAP", smithyprelude.Unit)
-
-	LinuxCapability_SETUID = LinuxCapability.AddMember("SETUID", smithyprelude.Unit)
-
-	LinuxCapability_SYS_ADMIN = LinuxCapability.AddMember("SYS_ADMIN", smithyprelude.Unit)
-
-	LinuxCapability_SYS_BOOT = LinuxCapability.AddMember("SYS_BOOT", smithyprelude.Unit)
-
-	LinuxCapability_SYS_CHROOT = LinuxCapability.AddMember("SYS_CHROOT", smithyprelude.Unit)
-
-	LinuxCapability_SYS_MODULE = LinuxCapability.AddMember("SYS_MODULE", smithyprelude.Unit)
-
-	LinuxCapability_SYS_NICE = LinuxCapability.AddMember("SYS_NICE", smithyprelude.Unit)
-
-	LinuxCapability_SYS_PACCT = LinuxCapability.AddMember("SYS_PACCT", smithyprelude.Unit)
-
-	LinuxCapability_SYS_PTRACE = LinuxCapability.AddMember("SYS_PTRACE", smithyprelude.Unit)
-
-	LinuxCapability_SYS_RAWIO = LinuxCapability.AddMember("SYS_RAWIO", smithyprelude.Unit)
-
-	LinuxCapability_SYS_RESOURCE = LinuxCapability.AddMember("SYS_RESOURCE", smithyprelude.Unit)
-
-	LinuxCapability_SYS_TIME = LinuxCapability.AddMember("SYS_TIME", smithyprelude.Unit)
-
-	LinuxCapability_SYS_TTY_CONFIG = LinuxCapability.AddMember("SYS_TTY_CONFIG", smithyprelude.Unit)
-
-	LinuxCapability_SYSLOG = LinuxCapability.AddMember("SYSLOG", smithyprelude.Unit)
-
-	LinuxCapability_WAKE_ALARM = LinuxCapability.AddMember("WAKE_ALARM", smithyprelude.Unit)
-
-	_LinuxCapabilityList_member = _LinuxCapabilityList.AddMember("member", LinuxCapability)
-
-	LinuxCapabilities_Include = LinuxCapabilities.AddMember("Include", _LinuxCapabilityList)
-
-	GameServerContainerDefinition_ContainerName = GameServerContainerDefinition.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	GameServerContainerDefinition_DependsOn = GameServerContainerDefinition.AddMember("DependsOn", _ContainerDependencyList)
-
-	GameServerContainerDefinition_MountPoints = GameServerContainerDefinition.AddMember("MountPoints", _ContainerMountPointList)
-
-	GameServerContainerDefinition_EnvironmentOverride = GameServerContainerDefinition.AddMember("EnvironmentOverride", _ContainerEnvironmentList)
-
-	GameServerContainerDefinition_ImageUri = GameServerContainerDefinition.AddMember("ImageUri", _ImageUriString)
-
-	GameServerContainerDefinition_PortConfiguration = GameServerContainerDefinition.AddMember("PortConfiguration", ContainerPortConfiguration)
-
-	GameServerContainerDefinition_ResolvedImageDigest = GameServerContainerDefinition.AddMember("ResolvedImageDigest", _Sha256)
-
-	GameServerContainerDefinition_ServerSdkVersion = GameServerContainerDefinition.AddMember("ServerSdkVersion", _ServerSdkVersion)
-
-	GameServerContainerDefinition_LinuxCapabilities = GameServerContainerDefinition.AddMember("LinuxCapabilities", LinuxCapabilities)
-
-	ContainerHealthCheck_Command = ContainerHealthCheck.AddMember("Command", _ContainerCommandStringList)
-
-	ContainerHealthCheck_Interval = ContainerHealthCheck.AddMember("Interval", _ContainerHealthCheckInterval)
-
-	ContainerHealthCheck_Retries = ContainerHealthCheck.AddMember("Retries", _ContainerHealthCheckRetries)
-
-	ContainerHealthCheck_StartPeriod = ContainerHealthCheck.AddMember("StartPeriod", _ContainerHealthCheckStartPeriod)
-
-	ContainerHealthCheck_Timeout = ContainerHealthCheck.AddMember("Timeout", _ContainerHealthCheckTimeout)
-
-	SupportContainerDefinition_ContainerName = SupportContainerDefinition.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	SupportContainerDefinition_DependsOn = SupportContainerDefinition.AddMember("DependsOn", _ContainerDependencyList)
-
-	SupportContainerDefinition_MountPoints = SupportContainerDefinition.AddMember("MountPoints", _ContainerMountPointList)
-
-	SupportContainerDefinition_EnvironmentOverride = SupportContainerDefinition.AddMember("EnvironmentOverride", _ContainerEnvironmentList)
-
-	SupportContainerDefinition_Essential = SupportContainerDefinition.AddMember("Essential", _BooleanModel)
-
-	SupportContainerDefinition_HealthCheck = SupportContainerDefinition.AddMember("HealthCheck", ContainerHealthCheck)
-
-	SupportContainerDefinition_ImageUri = SupportContainerDefinition.AddMember("ImageUri", _ImageUriString)
-
-	SupportContainerDefinition_MemoryHardLimitMebibytes = SupportContainerDefinition.AddMember("MemoryHardLimitMebibytes", _ContainerMemoryLimit)
-
-	SupportContainerDefinition_PortConfiguration = SupportContainerDefinition.AddMember("PortConfiguration", ContainerPortConfiguration)
-
-	SupportContainerDefinition_ResolvedImageDigest = SupportContainerDefinition.AddMember("ResolvedImageDigest", _Sha256)
-
-	SupportContainerDefinition_Vcpu = SupportContainerDefinition.AddMember("Vcpu", _ContainerVcpu)
-
-	SupportContainerDefinition_LinuxCapabilities = SupportContainerDefinition.AddMember("LinuxCapabilities", LinuxCapabilities)
-
-	_SupportContainerDefinitionList_member = _SupportContainerDefinitionList.AddMember("member", SupportContainerDefinition)
-
-	ContainerGroupDefinitionStatus_READY = ContainerGroupDefinitionStatus.AddMember("READY", smithyprelude.Unit)
-
-	ContainerGroupDefinitionStatus_COPYING = ContainerGroupDefinitionStatus.AddMember("COPYING", smithyprelude.Unit)
-
-	ContainerGroupDefinitionStatus_FAILED = ContainerGroupDefinitionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ContainerGroupDefinition_ContainerGroupDefinitionArn = ContainerGroupDefinition.AddMember("ContainerGroupDefinitionArn", _ContainerGroupDefinitionArn)
-
-	ContainerGroupDefinition_CreationTime = ContainerGroupDefinition.AddMember("CreationTime", _Timestamp)
-
-	ContainerGroupDefinition_OperatingSystem = ContainerGroupDefinition.AddMember("OperatingSystem", ContainerOperatingSystem)
-
-	ContainerGroupDefinition_Name = ContainerGroupDefinition.AddMember("Name", _ContainerGroupDefinitionName)
-
-	ContainerGroupDefinition_ContainerGroupType = ContainerGroupDefinition.AddMember("ContainerGroupType", ContainerGroupType)
-
-	ContainerGroupDefinition_TotalMemoryLimitMebibytes = ContainerGroupDefinition.AddMember("TotalMemoryLimitMebibytes", _ContainerTotalMemoryLimit)
-
-	ContainerGroupDefinition_TotalVcpuLimit = ContainerGroupDefinition.AddMember("TotalVcpuLimit", _ContainerTotalVcpuLimit)
-
-	ContainerGroupDefinition_GameServerContainerDefinition = ContainerGroupDefinition.AddMember("GameServerContainerDefinition", GameServerContainerDefinition)
-
-	ContainerGroupDefinition_SupportContainerDefinitions = ContainerGroupDefinition.AddMember("SupportContainerDefinitions", _SupportContainerDefinitionList)
-
-	ContainerGroupDefinition_VersionNumber = ContainerGroupDefinition.AddMember("VersionNumber", _PositiveInteger)
-
-	ContainerGroupDefinition_VersionDescription = ContainerGroupDefinition.AddMember("VersionDescription", _NonZeroAndMaxString)
-
-	ContainerGroupDefinition_Status = ContainerGroupDefinition.AddMember("Status", ContainerGroupDefinitionStatus)
-
-	ContainerGroupDefinition_StatusReason = ContainerGroupDefinition.AddMember("StatusReason", _NonZeroAndMaxString)
-
-	_ContainerGroupDefinitionList_member = _ContainerGroupDefinitionList.AddMember("member", ContainerGroupDefinition)
-
-	ContainerPortMapping_ContainerPort = ContainerPortMapping.AddMember("ContainerPort", _PortNumber)
-
-	ContainerPortMapping_ConnectionPort = ContainerPortMapping.AddMember("ConnectionPort", _PortNumber)
-
-	ContainerPortMapping_Protocol = ContainerPortMapping.AddMember("Protocol", IpProtocol)
-
-	_ContainerPortMappingList_member = _ContainerPortMappingList.AddMember("member", ContainerPortMapping)
-
-	ContainerGroupPortMapping_ContainerName = ContainerGroupPortMapping.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	ContainerGroupPortMapping_ContainerRuntimeId = ContainerGroupPortMapping.AddMember("ContainerRuntimeId", _NonEmptyString)
-
-	ContainerGroupPortMapping_ContainerPortMappings = ContainerGroupPortMapping.AddMember("ContainerPortMappings", _ContainerPortMappingList)
-
-	_ContainerGroupPortMappingList_member = _ContainerGroupPortMappingList.AddMember("member", ContainerGroupPortMapping)
-
-	ContainerIdentifier_ContainerName = ContainerIdentifier.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	ContainerIdentifier_ContainerRuntimeId = ContainerIdentifier.AddMember("ContainerRuntimeId", _NonEmptyString)
-
-	_ContainerIdentifierList_member = _ContainerIdentifierList.AddMember("member", ContainerIdentifier)
-
-	DeploymentProtectionStrategy_WITH_PROTECTION = DeploymentProtectionStrategy.AddMember("WITH_PROTECTION", smithyprelude.Unit)
-
-	DeploymentProtectionStrategy_IGNORE_PROTECTION = DeploymentProtectionStrategy.AddMember("IGNORE_PROTECTION", smithyprelude.Unit)
-
-	DeploymentImpairmentStrategy_MAINTAIN = DeploymentImpairmentStrategy.AddMember("MAINTAIN", smithyprelude.Unit)
-
-	DeploymentImpairmentStrategy_ROLLBACK = DeploymentImpairmentStrategy.AddMember("ROLLBACK", smithyprelude.Unit)
-
-	DeploymentConfiguration_ProtectionStrategy = DeploymentConfiguration.AddMember("ProtectionStrategy", DeploymentProtectionStrategy)
-
-	DeploymentConfiguration_MinimumHealthyPercentage = DeploymentConfiguration.AddMember("MinimumHealthyPercentage", _MinimumHealthyPercentage)
-
-	DeploymentConfiguration_ImpairmentStrategy = DeploymentConfiguration.AddMember("ImpairmentStrategy", DeploymentImpairmentStrategy)
-
-	DeploymentStatus_IN_PROGRESS = DeploymentStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	DeploymentStatus_IMPAIRED = DeploymentStatus.AddMember("IMPAIRED", smithyprelude.Unit)
-
-	DeploymentStatus_COMPLETE = DeploymentStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	DeploymentStatus_ROLLBACK_IN_PROGRESS = DeploymentStatus.AddMember("ROLLBACK_IN_PROGRESS", smithyprelude.Unit)
-
-	DeploymentStatus_ROLLBACK_COMPLETE = DeploymentStatus.AddMember("ROLLBACK_COMPLETE", smithyprelude.Unit)
-
-	DeploymentStatus_CANCELLED = DeploymentStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	DeploymentStatus_PENDING = DeploymentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	DesiredPlayerSession_PlayerId = DesiredPlayerSession.AddMember("PlayerId", _PlayerId)
-
-	DesiredPlayerSession_PlayerData = DesiredPlayerSession.AddMember("PlayerData", _PlayerData)
-
-	_DesiredPlayerSessionList_member = _DesiredPlayerSessionList.AddMember("member", DesiredPlayerSession)
-
-	EC2InstanceCounts_DESIRED = EC2InstanceCounts.AddMember("DESIRED", _WholeNumber)
-
-	EC2InstanceCounts_MINIMUM = EC2InstanceCounts.AddMember("MINIMUM", _WholeNumber)
-
-	EC2InstanceCounts_MAXIMUM = EC2InstanceCounts.AddMember("MAXIMUM", _WholeNumber)
-
-	EC2InstanceCounts_PENDING = EC2InstanceCounts.AddMember("PENDING", _WholeNumber)
-
-	EC2InstanceCounts_ACTIVE = EC2InstanceCounts.AddMember("ACTIVE", _WholeNumber)
-
-	EC2InstanceCounts_IDLE = EC2InstanceCounts.AddMember("IDLE", _WholeNumber)
-
-	EC2InstanceCounts_TERMINATING = EC2InstanceCounts.AddMember("TERMINATING", _WholeNumber)
-
-	EC2InstanceLimit_EC2InstanceType = EC2InstanceLimit.AddMember("EC2InstanceType", EC2InstanceType)
-
-	EC2InstanceLimit_CurrentInstances = EC2InstanceLimit.AddMember("CurrentInstances", _WholeNumber)
-
-	EC2InstanceLimit_InstanceLimit = EC2InstanceLimit.AddMember("InstanceLimit", _WholeNumber)
-
-	EC2InstanceLimit_Location = EC2InstanceLimit.AddMember("Location", _LocationStringModel)
-
-	_EC2InstanceLimitList_member = _EC2InstanceLimitList.AddMember("member", EC2InstanceLimit)
-
-	EventCode_GENERIC_EVENT = EventCode.AddMember("GENERIC_EVENT", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATED = EventCode.AddMember("FLEET_CREATED", smithyprelude.Unit)
-
-	EventCode_FLEET_DELETED = EventCode.AddMember("FLEET_DELETED", smithyprelude.Unit)
-
-	EventCode_FLEET_EXPIRED = EventCode.AddMember("FLEET_EXPIRED", smithyprelude.Unit)
-
-	EventCode_FLEET_SCALING_EVENT = EventCode.AddMember("FLEET_SCALING_EVENT", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_DOWNLOADING = EventCode.AddMember("FLEET_STATE_DOWNLOADING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_VALIDATING = EventCode.AddMember("FLEET_STATE_VALIDATING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_BUILDING = EventCode.AddMember("FLEET_STATE_BUILDING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_ACTIVATING = EventCode.AddMember("FLEET_STATE_ACTIVATING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_ACTIVE = EventCode.AddMember("FLEET_STATE_ACTIVE", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_ERROR = EventCode.AddMember("FLEET_STATE_ERROR", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_PENDING = EventCode.AddMember("FLEET_STATE_PENDING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_CREATING = EventCode.AddMember("FLEET_STATE_CREATING", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_CREATED = EventCode.AddMember("FLEET_STATE_CREATED", smithyprelude.Unit)
-
-	EventCode_FLEET_STATE_UPDATING = EventCode.AddMember("FLEET_STATE_UPDATING", smithyprelude.Unit)
-
-	EventCode_FLEET_INITIALIZATION_FAILED = EventCode.AddMember("FLEET_INITIALIZATION_FAILED", smithyprelude.Unit)
-
-	EventCode_FLEET_BINARY_DOWNLOAD_FAILED = EventCode.AddMember("FLEET_BINARY_DOWNLOAD_FAILED", smithyprelude.Unit)
-
-	EventCode_FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND = EventCode.AddMember("FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND", smithyprelude.Unit)
-
-	EventCode_FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE = EventCode.AddMember("FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE", smithyprelude.Unit)
-
-	EventCode_FLEET_VALIDATION_TIMED_OUT = EventCode.AddMember("FLEET_VALIDATION_TIMED_OUT", smithyprelude.Unit)
-
-	EventCode_FLEET_ACTIVATION_FAILED = EventCode.AddMember("FLEET_ACTIVATION_FAILED", smithyprelude.Unit)
-
-	EventCode_FLEET_ACTIVATION_FAILED_NO_INSTANCES = EventCode.AddMember("FLEET_ACTIVATION_FAILED_NO_INSTANCES", smithyprelude.Unit)
-
-	EventCode_FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED = EventCode.AddMember("FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_INVALID_PATH = EventCode.AddMember("SERVER_PROCESS_INVALID_PATH", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT = EventCode.AddMember("SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_PROCESS_READY_TIMEOUT = EventCode.AddMember("SERVER_PROCESS_PROCESS_READY_TIMEOUT", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_CRASHED = EventCode.AddMember("SERVER_PROCESS_CRASHED", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_TERMINATED_UNHEALTHY = EventCode.AddMember("SERVER_PROCESS_TERMINATED_UNHEALTHY", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_FORCE_TERMINATED = EventCode.AddMember("SERVER_PROCESS_FORCE_TERMINATED", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_PROCESS_EXIT_TIMEOUT = EventCode.AddMember("SERVER_PROCESS_PROCESS_EXIT_TIMEOUT", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_SDK_INITIALIZATION_FAILED = EventCode.AddMember("SERVER_PROCESS_SDK_INITIALIZATION_FAILED", smithyprelude.Unit)
-
-	EventCode_SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT = EventCode.AddMember("SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT", smithyprelude.Unit)
-
-	EventCode_GAME_SESSION_ACTIVATION_TIMEOUT = EventCode.AddMember("GAME_SESSION_ACTIVATION_TIMEOUT", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATION_EXTRACTING_BUILD = EventCode.AddMember("FLEET_CREATION_EXTRACTING_BUILD", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATION_RUNNING_INSTALLER = EventCode.AddMember("FLEET_CREATION_RUNNING_INSTALLER", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATION_VALIDATING_RUNTIME_CONFIG = EventCode.AddMember("FLEET_CREATION_VALIDATING_RUNTIME_CONFIG", smithyprelude.Unit)
-
-	EventCode_FLEET_VPC_PEERING_SUCCEEDED = EventCode.AddMember("FLEET_VPC_PEERING_SUCCEEDED", smithyprelude.Unit)
-
-	EventCode_FLEET_VPC_PEERING_FAILED = EventCode.AddMember("FLEET_VPC_PEERING_FAILED", smithyprelude.Unit)
-
-	EventCode_FLEET_VPC_PEERING_DELETED = EventCode.AddMember("FLEET_VPC_PEERING_DELETED", smithyprelude.Unit)
-
-	EventCode_INSTANCE_INTERRUPTED = EventCode.AddMember("INSTANCE_INTERRUPTED", smithyprelude.Unit)
-
-	EventCode_INSTANCE_RECYCLED = EventCode.AddMember("INSTANCE_RECYCLED", smithyprelude.Unit)
-
-	EventCode_INSTANCE_REPLACED_UNHEALTHY = EventCode.AddMember("INSTANCE_REPLACED_UNHEALTHY", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATION_COMPLETED_INSTALLER = EventCode.AddMember("FLEET_CREATION_COMPLETED_INSTALLER", smithyprelude.Unit)
-
-	EventCode_FLEET_CREATION_FAILED_INSTALLER = EventCode.AddMember("FLEET_CREATION_FAILED_INSTALLER", smithyprelude.Unit)
-
-	EventCode_COMPUTE_LOG_UPLOAD_FAILED = EventCode.AddMember("COMPUTE_LOG_UPLOAD_FAILED", smithyprelude.Unit)
-
-	EventCode_GAME_SERVER_CONTAINER_GROUP_CRASHED = EventCode.AddMember("GAME_SERVER_CONTAINER_GROUP_CRASHED", smithyprelude.Unit)
-
-	EventCode_PER_INSTANCE_CONTAINER_GROUP_CRASHED = EventCode.AddMember("PER_INSTANCE_CONTAINER_GROUP_CRASHED", smithyprelude.Unit)
-
-	EventCode_GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY = EventCode.AddMember("GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_PENDING = EventCode.AddMember("LOCATION_STATE_PENDING", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_CREATING = EventCode.AddMember("LOCATION_STATE_CREATING", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_CREATED = EventCode.AddMember("LOCATION_STATE_CREATED", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_ACTIVATING = EventCode.AddMember("LOCATION_STATE_ACTIVATING", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_ACTIVE = EventCode.AddMember("LOCATION_STATE_ACTIVE", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_UPDATING = EventCode.AddMember("LOCATION_STATE_UPDATING", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_ERROR = EventCode.AddMember("LOCATION_STATE_ERROR", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_DELETING = EventCode.AddMember("LOCATION_STATE_DELETING", smithyprelude.Unit)
-
-	EventCode_LOCATION_STATE_DELETED = EventCode.AddMember("LOCATION_STATE_DELETED", smithyprelude.Unit)
-
-	Event_EventId = Event.AddMember("EventId", _NonZeroAndMaxString)
-
-	Event_ResourceId = Event.AddMember("ResourceId", _NonZeroAndMaxString)
-
-	Event_EventCode = Event.AddMember("EventCode", EventCode)
-
-	Event_Message = Event.AddMember("Message", _NonEmptyString)
-
-	Event_EventTime = Event.AddMember("EventTime", _Timestamp)
-
-	Event_PreSignedLogUrl = Event.AddMember("PreSignedLogUrl", _NonZeroAndMaxString)
-
-	Event_Count = Event.AddMember("Count", _EventCount)
-
-	_EventList_member = _EventList.AddMember("member", Event)
-
-	_LocationList_member = _LocationList.AddMember("member", _LocationStringModel)
-
-	FilterConfiguration_AllowedLocations = FilterConfiguration.AddMember("AllowedLocations", _LocationList)
-
-	FleetAction_AutoScaling = FleetAction.AddMember("AutoScaling", smithyprelude.Unit)
-
-	_FleetActionList_member = _FleetActionList.AddMember("member", FleetAction)
-
-	FleetType_OnDemand = FleetType.AddMember("OnDemand", smithyprelude.Unit)
-
-	FleetType_Spot = FleetType.AddMember("Spot", smithyprelude.Unit)
-
-	FleetStatus_NEW = FleetStatus.AddMember("NEW", smithyprelude.Unit)
-
-	FleetStatus_DOWNLOADING = FleetStatus.AddMember("DOWNLOADING", smithyprelude.Unit)
-
-	FleetStatus_VALIDATING = FleetStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	FleetStatus_BUILDING = FleetStatus.AddMember("BUILDING", smithyprelude.Unit)
-
-	FleetStatus_ACTIVATING = FleetStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	FleetStatus_ACTIVE = FleetStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FleetStatus_DELETING = FleetStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FleetStatus_ERROR = FleetStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	FleetStatus_TERMINATED = FleetStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	FleetStatus_NOT_FOUND = FleetStatus.AddMember("NOT_FOUND", smithyprelude.Unit)
-
-	FleetStatus_EXPIRED = FleetStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	_StringList_member = _StringList.AddMember("member", _NonZeroAndMaxString)
-
-	ResourceCreationLimitPolicy_NewGameSessionsPerCreator = ResourceCreationLimitPolicy.AddMember("NewGameSessionsPerCreator", _WholeNumber)
-
-	ResourceCreationLimitPolicy_PolicyPeriodInMinutes = ResourceCreationLimitPolicy.AddMember("PolicyPeriodInMinutes", _WholeNumber)
-
-	InstanceRoleCredentialsProvider_SHARED_CREDENTIAL_FILE = InstanceRoleCredentialsProvider.AddMember("SHARED_CREDENTIAL_FILE", smithyprelude.Unit)
-
-	GameServerIpProtocolSupported_IPv4 = GameServerIpProtocolSupported.AddMember("IPv4", smithyprelude.Unit)
-
-	GameServerIpProtocolSupported_DUAL_STACK = GameServerIpProtocolSupported.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	PlayerGatewayConfiguration_GameServerIpProtocolSupported = PlayerGatewayConfiguration.AddMember("GameServerIpProtocolSupported", GameServerIpProtocolSupported)
-
-	FleetAttributes_FleetId = FleetAttributes.AddMember("FleetId", _FleetId)
-
-	FleetAttributes_FleetArn = FleetAttributes.AddMember("FleetArn", _FleetArn)
-
-	FleetAttributes_FleetType = FleetAttributes.AddMember("FleetType", FleetType)
-
-	FleetAttributes_InstanceType = FleetAttributes.AddMember("InstanceType", EC2InstanceType)
-
-	FleetAttributes_Description = FleetAttributes.AddMember("Description", _NonZeroAndMaxString)
-
-	FleetAttributes_Name = FleetAttributes.AddMember("Name", _NonZeroAndMaxString)
-
-	FleetAttributes_CreationTime = FleetAttributes.AddMember("CreationTime", _Timestamp)
-
-	FleetAttributes_TerminationTime = FleetAttributes.AddMember("TerminationTime", _Timestamp)
-
-	FleetAttributes_Status = FleetAttributes.AddMember("Status", FleetStatus)
-
-	FleetAttributes_BuildId = FleetAttributes.AddMember("BuildId", _BuildId)
-
-	FleetAttributes_BuildArn = FleetAttributes.AddMember("BuildArn", _BuildArn)
-
-	FleetAttributes_ScriptId = FleetAttributes.AddMember("ScriptId", _ScriptId)
-
-	FleetAttributes_ScriptArn = FleetAttributes.AddMember("ScriptArn", _ScriptArn)
-
-	FleetAttributes_ServerLaunchPath = FleetAttributes.AddMember("ServerLaunchPath", _LaunchPathStringModel)
-
-	FleetAttributes_ServerLaunchParameters = FleetAttributes.AddMember("ServerLaunchParameters", _LaunchParametersStringModel)
-
-	FleetAttributes_LogPaths = FleetAttributes.AddMember("LogPaths", _StringList)
-
-	FleetAttributes_NewGameSessionProtectionPolicy = FleetAttributes.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	FleetAttributes_OperatingSystem = FleetAttributes.AddMember("OperatingSystem", OperatingSystem)
-
-	FleetAttributes_ResourceCreationLimitPolicy = FleetAttributes.AddMember("ResourceCreationLimitPolicy", ResourceCreationLimitPolicy)
-
-	FleetAttributes_MetricGroups = FleetAttributes.AddMember("MetricGroups", _MetricGroupList)
-
-	FleetAttributes_StoppedActions = FleetAttributes.AddMember("StoppedActions", _FleetActionList)
-
-	FleetAttributes_InstanceRoleArn = FleetAttributes.AddMember("InstanceRoleArn", _NonEmptyString)
-
-	FleetAttributes_CertificateConfiguration = FleetAttributes.AddMember("CertificateConfiguration", CertificateConfiguration)
-
-	FleetAttributes_ComputeType = FleetAttributes.AddMember("ComputeType", ComputeType)
-
-	FleetAttributes_AnywhereConfiguration = FleetAttributes.AddMember("AnywhereConfiguration", AnywhereConfiguration)
-
-	FleetAttributes_InstanceRoleCredentialsProvider = FleetAttributes.AddMember("InstanceRoleCredentialsProvider", InstanceRoleCredentialsProvider)
-
-	FleetAttributes_PlayerGatewayMode = FleetAttributes.AddMember("PlayerGatewayMode", PlayerGatewayMode)
-
-	FleetAttributes_PlayerGatewayConfiguration = FleetAttributes.AddMember("PlayerGatewayConfiguration", PlayerGatewayConfiguration)
-
-	_FleetAttributesList_member = _FleetAttributesList.AddMember("member", FleetAttributes)
-
-	GameServerContainerGroupCounts_PENDING = GameServerContainerGroupCounts.AddMember("PENDING", _WholeNumber)
-
-	GameServerContainerGroupCounts_ACTIVE = GameServerContainerGroupCounts.AddMember("ACTIVE", _WholeNumber)
-
-	GameServerContainerGroupCounts_IDLE = GameServerContainerGroupCounts.AddMember("IDLE", _WholeNumber)
-
-	GameServerContainerGroupCounts_TERMINATING = GameServerContainerGroupCounts.AddMember("TERMINATING", _WholeNumber)
-
-	ZeroCapacityStrategy_MANUAL = ZeroCapacityStrategy.AddMember("MANUAL", smithyprelude.Unit)
-
-	ZeroCapacityStrategy_SCALE_TO_AND_FROM_ZERO = ZeroCapacityStrategy.AddMember("SCALE_TO_AND_FROM_ZERO", smithyprelude.Unit)
-
-	ManagedCapacityConfiguration_ZeroCapacityStrategy = ManagedCapacityConfiguration.AddMember("ZeroCapacityStrategy", ZeroCapacityStrategy)
-
-	ManagedCapacityConfiguration_ScaleInAfterInactivityMinutes = ManagedCapacityConfiguration.AddMember("ScaleInAfterInactivityMinutes", _ScaleInAfterInactivityMinutes)
-
-	FleetCapacity_FleetId = FleetCapacity.AddMember("FleetId", _FleetId)
-
-	FleetCapacity_FleetArn = FleetCapacity.AddMember("FleetArn", _FleetArn)
-
-	FleetCapacity_InstanceType = FleetCapacity.AddMember("InstanceType", EC2InstanceType)
-
-	FleetCapacity_InstanceCounts = FleetCapacity.AddMember("InstanceCounts", EC2InstanceCounts)
-
-	FleetCapacity_Location = FleetCapacity.AddMember("Location", _LocationStringModel)
-
-	FleetCapacity_GameServerContainerGroupCounts = FleetCapacity.AddMember("GameServerContainerGroupCounts", GameServerContainerGroupCounts)
-
-	FleetCapacity_ManagedCapacityConfiguration = FleetCapacity.AddMember("ManagedCapacityConfiguration", ManagedCapacityConfiguration)
-
-	FleetCapacityExceededException_Message = FleetCapacityExceededException.AddMember("Message", _NonEmptyString)
-
-	_FleetCapacityList_member = _FleetCapacityList.AddMember("member", FleetCapacity)
-
-	FleetDeployment_DeploymentId = FleetDeployment.AddMember("DeploymentId", _DeploymentId)
-
-	FleetDeployment_FleetId = FleetDeployment.AddMember("FleetId", _FleetId)
-
-	FleetDeployment_GameServerBinaryArn = FleetDeployment.AddMember("GameServerBinaryArn", _FleetBinaryArn)
-
-	FleetDeployment_RollbackGameServerBinaryArn = FleetDeployment.AddMember("RollbackGameServerBinaryArn", _FleetBinaryArn)
-
-	FleetDeployment_PerInstanceBinaryArn = FleetDeployment.AddMember("PerInstanceBinaryArn", _FleetBinaryArn)
-
-	FleetDeployment_RollbackPerInstanceBinaryArn = FleetDeployment.AddMember("RollbackPerInstanceBinaryArn", _FleetBinaryArn)
-
-	FleetDeployment_DeploymentStatus = FleetDeployment.AddMember("DeploymentStatus", DeploymentStatus)
-
-	FleetDeployment_DeploymentConfiguration = FleetDeployment.AddMember("DeploymentConfiguration", DeploymentConfiguration)
-
-	FleetDeployment_CreationTime = FleetDeployment.AddMember("CreationTime", _Timestamp)
-
-	_FleetDeployments_member = _FleetDeployments.AddMember("member", FleetDeployment)
-
-	_FleetIdList_member = _FleetIdList.AddMember("member", _FleetId)
-
-	_FleetIdOrArnList_member = _FleetIdOrArnList.AddMember("member", _FleetIdOrArn)
-
-	FleetUtilization_FleetId = FleetUtilization.AddMember("FleetId", _FleetId)
-
-	FleetUtilization_FleetArn = FleetUtilization.AddMember("FleetArn", _FleetArn)
-
-	FleetUtilization_ActiveServerProcessCount = FleetUtilization.AddMember("ActiveServerProcessCount", _WholeNumber)
-
-	FleetUtilization_ActiveGameSessionCount = FleetUtilization.AddMember("ActiveGameSessionCount", _WholeNumber)
-
-	FleetUtilization_CurrentPlayerSessionCount = FleetUtilization.AddMember("CurrentPlayerSessionCount", _WholeNumber)
-
-	FleetUtilization_MaximumPlayerSessionCount = FleetUtilization.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	FleetUtilization_Location = FleetUtilization.AddMember("Location", _LocationStringModel)
-
-	_FleetUtilizationList_member = _FleetUtilizationList.AddMember("member", FleetUtilization)
-
-	FlexMatchMode_STANDALONE = FlexMatchMode.AddMember("STANDALONE", smithyprelude.Unit)
-
-	FlexMatchMode_WITH_QUEUE = FlexMatchMode.AddMember("WITH_QUEUE", smithyprelude.Unit)
-
-	GameProperty_Key = GameProperty.AddMember("Key", _GamePropertyKey)
-
-	GameProperty_Value = GameProperty.AddMember("Value", _GamePropertyValue)
-
-	_GamePropertyList_member = _GamePropertyList.AddMember("member", GameProperty)
-
-	GameServerClaimStatus_CLAIMED = GameServerClaimStatus.AddMember("CLAIMED", smithyprelude.Unit)
-
-	GameServerUtilizationStatus_AVAILABLE = GameServerUtilizationStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	GameServerUtilizationStatus_UTILIZED = GameServerUtilizationStatus.AddMember("UTILIZED", smithyprelude.Unit)
-
-	GameServer_GameServerGroupName = GameServer.AddMember("GameServerGroupName", _GameServerGroupName)
-
-	GameServer_GameServerGroupArn = GameServer.AddMember("GameServerGroupArn", _GameServerGroupArn)
-
-	GameServer_GameServerId = GameServer.AddMember("GameServerId", _GameServerId)
-
-	GameServer_InstanceId = GameServer.AddMember("InstanceId", _GameServerInstanceId)
-
-	GameServer_ConnectionInfo = GameServer.AddMember("ConnectionInfo", _GameServerConnectionInfo)
-
-	GameServer_GameServerData = GameServer.AddMember("GameServerData", _GameServerData)
-
-	GameServer_ClaimStatus = GameServer.AddMember("ClaimStatus", GameServerClaimStatus)
-
-	GameServer_UtilizationStatus = GameServer.AddMember("UtilizationStatus", GameServerUtilizationStatus)
-
-	GameServer_RegistrationTime = GameServer.AddMember("RegistrationTime", _Timestamp)
-
-	GameServer_LastClaimTime = GameServer.AddMember("LastClaimTime", _Timestamp)
-
-	GameServer_LastHealthCheckTime = GameServer.AddMember("LastHealthCheckTime", _Timestamp)
-
-	GameServerContainerDefinitionInput_ContainerName = GameServerContainerDefinitionInput.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	GameServerContainerDefinitionInput_DependsOn = GameServerContainerDefinitionInput.AddMember("DependsOn", _ContainerDependencyList)
-
-	GameServerContainerDefinitionInput_MountPoints = GameServerContainerDefinitionInput.AddMember("MountPoints", _ContainerMountPointList)
-
-	GameServerContainerDefinitionInput_EnvironmentOverride = GameServerContainerDefinitionInput.AddMember("EnvironmentOverride", _ContainerEnvironmentList)
-
-	GameServerContainerDefinitionInput_ImageUri = GameServerContainerDefinitionInput.AddMember("ImageUri", _ImageUriString)
-
-	GameServerContainerDefinitionInput_PortConfiguration = GameServerContainerDefinitionInput.AddMember("PortConfiguration", ContainerPortConfiguration)
-
-	GameServerContainerDefinitionInput_ServerSdkVersion = GameServerContainerDefinitionInput.AddMember("ServerSdkVersion", _ServerSdkVersion)
-
-	GameServerContainerDefinitionInput_LinuxCapabilities = GameServerContainerDefinitionInput.AddMember("LinuxCapabilities", LinuxCapabilities)
-
-	GameServerGroupInstanceType_c4_large = GameServerGroupInstanceType.AddMember("c4_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c4_xlarge = GameServerGroupInstanceType.AddMember("c4_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c4_2xlarge = GameServerGroupInstanceType.AddMember("c4_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c4_4xlarge = GameServerGroupInstanceType.AddMember("c4_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c4_8xlarge = GameServerGroupInstanceType.AddMember("c4_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_large = GameServerGroupInstanceType.AddMember("c5_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_xlarge = GameServerGroupInstanceType.AddMember("c5_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_2xlarge = GameServerGroupInstanceType.AddMember("c5_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_4xlarge = GameServerGroupInstanceType.AddMember("c5_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_9xlarge = GameServerGroupInstanceType.AddMember("c5_9xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_12xlarge = GameServerGroupInstanceType.AddMember("c5_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_18xlarge = GameServerGroupInstanceType.AddMember("c5_18xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5_24xlarge = GameServerGroupInstanceType.AddMember("c5_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_large = GameServerGroupInstanceType.AddMember("c5a_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_xlarge = GameServerGroupInstanceType.AddMember("c5a_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_2xlarge = GameServerGroupInstanceType.AddMember("c5a_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_4xlarge = GameServerGroupInstanceType.AddMember("c5a_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_8xlarge = GameServerGroupInstanceType.AddMember("c5a_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_12xlarge = GameServerGroupInstanceType.AddMember("c5a_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_16xlarge = GameServerGroupInstanceType.AddMember("c5a_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c5a_24xlarge = GameServerGroupInstanceType.AddMember("c5a_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_medium = GameServerGroupInstanceType.AddMember("c6g_medium", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_large = GameServerGroupInstanceType.AddMember("c6g_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_xlarge = GameServerGroupInstanceType.AddMember("c6g_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_2xlarge = GameServerGroupInstanceType.AddMember("c6g_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_4xlarge = GameServerGroupInstanceType.AddMember("c6g_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_8xlarge = GameServerGroupInstanceType.AddMember("c6g_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_12xlarge = GameServerGroupInstanceType.AddMember("c6g_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_c6g_16xlarge = GameServerGroupInstanceType.AddMember("c6g_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_large = GameServerGroupInstanceType.AddMember("r4_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_xlarge = GameServerGroupInstanceType.AddMember("r4_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_2xlarge = GameServerGroupInstanceType.AddMember("r4_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_4xlarge = GameServerGroupInstanceType.AddMember("r4_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_8xlarge = GameServerGroupInstanceType.AddMember("r4_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r4_16xlarge = GameServerGroupInstanceType.AddMember("r4_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_large = GameServerGroupInstanceType.AddMember("r5_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_xlarge = GameServerGroupInstanceType.AddMember("r5_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_2xlarge = GameServerGroupInstanceType.AddMember("r5_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_4xlarge = GameServerGroupInstanceType.AddMember("r5_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_8xlarge = GameServerGroupInstanceType.AddMember("r5_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_12xlarge = GameServerGroupInstanceType.AddMember("r5_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_16xlarge = GameServerGroupInstanceType.AddMember("r5_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5_24xlarge = GameServerGroupInstanceType.AddMember("r5_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_large = GameServerGroupInstanceType.AddMember("r5a_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_xlarge = GameServerGroupInstanceType.AddMember("r5a_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_2xlarge = GameServerGroupInstanceType.AddMember("r5a_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_4xlarge = GameServerGroupInstanceType.AddMember("r5a_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_8xlarge = GameServerGroupInstanceType.AddMember("r5a_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_12xlarge = GameServerGroupInstanceType.AddMember("r5a_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_16xlarge = GameServerGroupInstanceType.AddMember("r5a_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r5a_24xlarge = GameServerGroupInstanceType.AddMember("r5a_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_medium = GameServerGroupInstanceType.AddMember("r6g_medium", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_large = GameServerGroupInstanceType.AddMember("r6g_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_xlarge = GameServerGroupInstanceType.AddMember("r6g_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_2xlarge = GameServerGroupInstanceType.AddMember("r6g_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_4xlarge = GameServerGroupInstanceType.AddMember("r6g_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_8xlarge = GameServerGroupInstanceType.AddMember("r6g_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_12xlarge = GameServerGroupInstanceType.AddMember("r6g_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_r6g_16xlarge = GameServerGroupInstanceType.AddMember("r6g_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m4_large = GameServerGroupInstanceType.AddMember("m4_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m4_xlarge = GameServerGroupInstanceType.AddMember("m4_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m4_2xlarge = GameServerGroupInstanceType.AddMember("m4_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m4_4xlarge = GameServerGroupInstanceType.AddMember("m4_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m4_10xlarge = GameServerGroupInstanceType.AddMember("m4_10xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_large = GameServerGroupInstanceType.AddMember("m5_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_xlarge = GameServerGroupInstanceType.AddMember("m5_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_2xlarge = GameServerGroupInstanceType.AddMember("m5_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_4xlarge = GameServerGroupInstanceType.AddMember("m5_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_8xlarge = GameServerGroupInstanceType.AddMember("m5_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_12xlarge = GameServerGroupInstanceType.AddMember("m5_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_16xlarge = GameServerGroupInstanceType.AddMember("m5_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5_24xlarge = GameServerGroupInstanceType.AddMember("m5_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_large = GameServerGroupInstanceType.AddMember("m5a_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_xlarge = GameServerGroupInstanceType.AddMember("m5a_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_2xlarge = GameServerGroupInstanceType.AddMember("m5a_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_4xlarge = GameServerGroupInstanceType.AddMember("m5a_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_8xlarge = GameServerGroupInstanceType.AddMember("m5a_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_12xlarge = GameServerGroupInstanceType.AddMember("m5a_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_16xlarge = GameServerGroupInstanceType.AddMember("m5a_16xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m5a_24xlarge = GameServerGroupInstanceType.AddMember("m5a_24xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_medium = GameServerGroupInstanceType.AddMember("m6g_medium", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_large = GameServerGroupInstanceType.AddMember("m6g_large", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_xlarge = GameServerGroupInstanceType.AddMember("m6g_xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_2xlarge = GameServerGroupInstanceType.AddMember("m6g_2xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_4xlarge = GameServerGroupInstanceType.AddMember("m6g_4xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_8xlarge = GameServerGroupInstanceType.AddMember("m6g_8xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_12xlarge = GameServerGroupInstanceType.AddMember("m6g_12xlarge", smithyprelude.Unit)
-
-	GameServerGroupInstanceType_m6g_16xlarge = GameServerGroupInstanceType.AddMember("m6g_16xlarge", smithyprelude.Unit)
-
-	InstanceDefinition_InstanceType = InstanceDefinition.AddMember("InstanceType", GameServerGroupInstanceType)
-
-	InstanceDefinition_WeightedCapacity = InstanceDefinition.AddMember("WeightedCapacity", _WeightedCapacity)
-
-	_InstanceDefinitions_member = _InstanceDefinitions.AddMember("member", InstanceDefinition)
-
-	GameServerProtectionPolicy_NO_PROTECTION = GameServerProtectionPolicy.AddMember("NO_PROTECTION", smithyprelude.Unit)
-
-	GameServerProtectionPolicy_FULL_PROTECTION = GameServerProtectionPolicy.AddMember("FULL_PROTECTION", smithyprelude.Unit)
-
-	GameServerGroupStatus_NEW = GameServerGroupStatus.AddMember("NEW", smithyprelude.Unit)
-
-	GameServerGroupStatus_ACTIVATING = GameServerGroupStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	GameServerGroupStatus_ACTIVE = GameServerGroupStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GameServerGroupStatus_DELETE_SCHEDULED = GameServerGroupStatus.AddMember("DELETE_SCHEDULED", smithyprelude.Unit)
-
-	GameServerGroupStatus_DELETING = GameServerGroupStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	GameServerGroupStatus_DELETED = GameServerGroupStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	GameServerGroupStatus_ERROR = GameServerGroupStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	GameServerGroupAction_REPLACE_INSTANCE_TYPES = GameServerGroupAction.AddMember("REPLACE_INSTANCE_TYPES", smithyprelude.Unit)
-
-	_GameServerGroupActions_member = _GameServerGroupActions.AddMember("member", GameServerGroupAction)
-
-	GameServerGroup_GameServerGroupName = GameServerGroup.AddMember("GameServerGroupName", _GameServerGroupName)
-
-	GameServerGroup_GameServerGroupArn = GameServerGroup.AddMember("GameServerGroupArn", _GameServerGroupArn)
-
-	GameServerGroup_RoleArn = GameServerGroup.AddMember("RoleArn", _IamRoleArn)
-
-	GameServerGroup_InstanceDefinitions = GameServerGroup.AddMember("InstanceDefinitions", _InstanceDefinitions)
-
-	GameServerGroup_BalancingStrategy = GameServerGroup.AddMember("BalancingStrategy", BalancingStrategy)
-
-	GameServerGroup_GameServerProtectionPolicy = GameServerGroup.AddMember("GameServerProtectionPolicy", GameServerProtectionPolicy)
-
-	GameServerGroup_AutoScalingGroupArn = GameServerGroup.AddMember("AutoScalingGroupArn", _AutoScalingGroupArn)
-
-	GameServerGroup_Status = GameServerGroup.AddMember("Status", GameServerGroupStatus)
-
-	GameServerGroup_StatusReason = GameServerGroup.AddMember("StatusReason", _NonZeroAndMaxString)
-
-	GameServerGroup_SuspendedActions = GameServerGroup.AddMember("SuspendedActions", _GameServerGroupActions)
-
-	GameServerGroup_CreationTime = GameServerGroup.AddMember("CreationTime", _Timestamp)
-
-	GameServerGroup_LastUpdatedTime = GameServerGroup.AddMember("LastUpdatedTime", _Timestamp)
-
-	TargetTrackingConfiguration_TargetValue = TargetTrackingConfiguration.AddMember("TargetValue", _NonNegativeDouble)
-
-	GameServerGroupAutoScalingPolicy_EstimatedInstanceWarmup = GameServerGroupAutoScalingPolicy.AddMember("EstimatedInstanceWarmup", _PositiveInteger)
-
-	GameServerGroupAutoScalingPolicy_TargetTrackingConfiguration = GameServerGroupAutoScalingPolicy.AddMember("TargetTrackingConfiguration", TargetTrackingConfiguration)
-
-	GameServerGroupDeleteOption_SAFE_DELETE = GameServerGroupDeleteOption.AddMember("SAFE_DELETE", smithyprelude.Unit)
-
-	GameServerGroupDeleteOption_FORCE_DELETE = GameServerGroupDeleteOption.AddMember("FORCE_DELETE", smithyprelude.Unit)
-
-	GameServerGroupDeleteOption_RETAIN = GameServerGroupDeleteOption.AddMember("RETAIN", smithyprelude.Unit)
-
-	_GameServerGroups_member = _GameServerGroups.AddMember("member", GameServerGroup)
-
-	GameServerHealthCheck_HEALTHY = GameServerHealthCheck.AddMember("HEALTHY", smithyprelude.Unit)
-
-	GameServerInstanceStatus_ACTIVE = GameServerInstanceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GameServerInstanceStatus_DRAINING = GameServerInstanceStatus.AddMember("DRAINING", smithyprelude.Unit)
-
-	GameServerInstanceStatus_SPOT_TERMINATING = GameServerInstanceStatus.AddMember("SPOT_TERMINATING", smithyprelude.Unit)
-
-	GameServerInstance_GameServerGroupName = GameServerInstance.AddMember("GameServerGroupName", _GameServerGroupName)
-
-	GameServerInstance_GameServerGroupArn = GameServerInstance.AddMember("GameServerGroupArn", _GameServerGroupArn)
-
-	GameServerInstance_InstanceId = GameServerInstance.AddMember("InstanceId", _GameServerInstanceId)
-
-	GameServerInstance_InstanceStatus = GameServerInstance.AddMember("InstanceStatus", GameServerInstanceStatus)
-
-	_GameServerInstanceIds_member = _GameServerInstanceIds.AddMember("member", _GameServerInstanceId)
-
-	_GameServerInstances_member = _GameServerInstances.AddMember("member", GameServerInstance)
-
-	_GameServers_member = _GameServers.AddMember("member", GameServer)
-
-	GameSessionStatus_ACTIVE = GameSessionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GameSessionStatus_ACTIVATING = GameSessionStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	GameSessionStatus_TERMINATED = GameSessionStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	GameSessionStatus_TERMINATING = GameSessionStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	GameSessionStatus_ERROR = GameSessionStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	GameSessionStatusReason_INTERRUPTED = GameSessionStatusReason.AddMember("INTERRUPTED", smithyprelude.Unit)
-
-	GameSessionStatusReason_TRIGGERED_ON_PROCESS_TERMINATE = GameSessionStatusReason.AddMember("TRIGGERED_ON_PROCESS_TERMINATE", smithyprelude.Unit)
-
-	GameSessionStatusReason_FORCE_TERMINATED = GameSessionStatusReason.AddMember("FORCE_TERMINATED", smithyprelude.Unit)
-
-	PlayerSessionCreationPolicy_ACCEPT_ALL = PlayerSessionCreationPolicy.AddMember("ACCEPT_ALL", smithyprelude.Unit)
-
-	PlayerSessionCreationPolicy_DENY_ALL = PlayerSessionCreationPolicy.AddMember("DENY_ALL", smithyprelude.Unit)
-
-	GameSession_GameSessionId = GameSession.AddMember("GameSessionId", _NonZeroAndMaxString)
-
-	GameSession_Name = GameSession.AddMember("Name", _NonZeroAndMaxString)
-
-	GameSession_FleetId = GameSession.AddMember("FleetId", _FleetId)
-
-	GameSession_FleetArn = GameSession.AddMember("FleetArn", _FleetArn)
-
-	GameSession_CreationTime = GameSession.AddMember("CreationTime", _Timestamp)
-
-	GameSession_TerminationTime = GameSession.AddMember("TerminationTime", _Timestamp)
-
-	GameSession_CurrentPlayerSessionCount = GameSession.AddMember("CurrentPlayerSessionCount", _WholeNumber)
-
-	GameSession_MaximumPlayerSessionCount = GameSession.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	GameSession_Status = GameSession.AddMember("Status", GameSessionStatus)
-
-	GameSession_StatusReason = GameSession.AddMember("StatusReason", GameSessionStatusReason)
-
-	GameSession_GameProperties = GameSession.AddMember("GameProperties", _GamePropertyList)
-
-	GameSession_IpAddress = GameSession.AddMember("IpAddress", _IpAddress)
-
-	GameSession_DnsName = GameSession.AddMember("DnsName", _DnsName)
-
-	GameSession_Port = GameSession.AddMember("Port", _PortNumber)
-
-	GameSession_PlayerSessionCreationPolicy = GameSession.AddMember("PlayerSessionCreationPolicy", PlayerSessionCreationPolicy)
-
-	GameSession_CreatorId = GameSession.AddMember("CreatorId", _NonZeroAndMaxString)
-
-	GameSession_GameSessionData = GameSession.AddMember("GameSessionData", _LargeGameSessionData)
-
-	GameSession_MatchmakerData = GameSession.AddMember("MatchmakerData", _MatchmakerData)
-
-	GameSession_Location = GameSession.AddMember("Location", _LocationStringModel)
-
-	GameSession_ComputeName = GameSession.AddMember("ComputeName", _ComputeName)
-
-	GameSession_PlayerGatewayStatus = GameSession.AddMember("PlayerGatewayStatus", PlayerGatewayStatus)
-
-	MatchedPlayerSession_PlayerId = MatchedPlayerSession.AddMember("PlayerId", _PlayerId)
-
-	MatchedPlayerSession_PlayerSessionId = MatchedPlayerSession.AddMember("PlayerSessionId", _PlayerSessionId)
-
-	_MatchedPlayerSessionList_member = _MatchedPlayerSessionList.AddMember("member", MatchedPlayerSession)
-
-	GameSessionConnectionInfo_GameSessionArn = GameSessionConnectionInfo.AddMember("GameSessionArn", _ArnStringModel)
-
-	GameSessionConnectionInfo_IpAddress = GameSessionConnectionInfo.AddMember("IpAddress", _IpAddress)
-
-	GameSessionConnectionInfo_DnsName = GameSessionConnectionInfo.AddMember("DnsName", _DnsName)
-
-	GameSessionConnectionInfo_Port = GameSessionConnectionInfo.AddMember("Port", _PositiveInteger)
-
-	GameSessionConnectionInfo_MatchedPlayerSessions = GameSessionConnectionInfo.AddMember("MatchedPlayerSessions", _MatchedPlayerSessionList)
-
-	GameSessionConnectionInfo_PlayerGatewayStatus = GameSessionConnectionInfo.AddMember("PlayerGatewayStatus", PlayerGatewayStatus)
-
-	GameSessionDetail_GameSession = GameSessionDetail.AddMember("GameSession", GameSession)
-
-	GameSessionDetail_ProtectionPolicy = GameSessionDetail.AddMember("ProtectionPolicy", ProtectionPolicy)
-
-	_GameSessionDetailList_member = _GameSessionDetailList.AddMember("member", GameSessionDetail)
-
-	GameSessionFullException_Message = GameSessionFullException.AddMember("Message", _NonEmptyString)
-
-	_GameSessionList_member = _GameSessionList.AddMember("member", GameSession)
-
-	GameSessionPlacementState_PENDING = GameSessionPlacementState.AddMember("PENDING", smithyprelude.Unit)
-
-	GameSessionPlacementState_FULFILLED = GameSessionPlacementState.AddMember("FULFILLED", smithyprelude.Unit)
-
-	GameSessionPlacementState_CANCELLED = GameSessionPlacementState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	GameSessionPlacementState_TIMED_OUT = GameSessionPlacementState.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	GameSessionPlacementState_FAILED = GameSessionPlacementState.AddMember("FAILED", smithyprelude.Unit)
-
-	PlayerLatency_PlayerId = PlayerLatency.AddMember("PlayerId", _PlayerId)
-
-	PlayerLatency_RegionIdentifier = PlayerLatency.AddMember("RegionIdentifier", _NonZeroAndMaxString)
-
-	PlayerLatency_LatencyInMilliseconds = PlayerLatency.AddMember("LatencyInMilliseconds", _Float)
-
-	_PlayerLatencyList_member = _PlayerLatencyList.AddMember("member", PlayerLatency)
-
-	PlacedPlayerSession_PlayerId = PlacedPlayerSession.AddMember("PlayerId", _PlayerId)
-
-	PlacedPlayerSession_PlayerSessionId = PlacedPlayerSession.AddMember("PlayerSessionId", _PlayerSessionId)
-
-	_PlacedPlayerSessionList_member = _PlacedPlayerSessionList.AddMember("member", PlacedPlayerSession)
-
-	PlacementFallbackStrategy_DEFAULT_AFTER_SINGLE_PASS = PlacementFallbackStrategy.AddMember("DEFAULT_AFTER_SINGLE_PASS", smithyprelude.Unit)
-
-	PlacementFallbackStrategy_NONE = PlacementFallbackStrategy.AddMember("NONE", smithyprelude.Unit)
-
-	_LocationOrderOverrideList_member = _LocationOrderOverrideList.AddMember("member", _LocationStringModel)
-
-	PriorityConfigurationOverride_PlacementFallbackStrategy = PriorityConfigurationOverride.AddMember("PlacementFallbackStrategy", PlacementFallbackStrategy)
-
-	PriorityConfigurationOverride_LocationOrder = PriorityConfigurationOverride.AddMember("LocationOrder", _LocationOrderOverrideList)
-
-	GameSessionPlacement_PlacementId = GameSessionPlacement.AddMember("PlacementId", _IdStringModel)
-
-	GameSessionPlacement_GameSessionQueueName = GameSessionPlacement.AddMember("GameSessionQueueName", _GameSessionQueueName)
-
-	GameSessionPlacement_Status = GameSessionPlacement.AddMember("Status", GameSessionPlacementState)
-
-	GameSessionPlacement_GameProperties = GameSessionPlacement.AddMember("GameProperties", _GamePropertyList)
-
-	GameSessionPlacement_MaximumPlayerSessionCount = GameSessionPlacement.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	GameSessionPlacement_GameSessionName = GameSessionPlacement.AddMember("GameSessionName", _NonZeroAndMaxString)
-
-	GameSessionPlacement_GameSessionId = GameSessionPlacement.AddMember("GameSessionId", _NonZeroAndMaxString)
-
-	GameSessionPlacement_GameSessionArn = GameSessionPlacement.AddMember("GameSessionArn", _NonZeroAndMaxString)
-
-	GameSessionPlacement_GameSessionRegion = GameSessionPlacement.AddMember("GameSessionRegion", _NonZeroAndMaxString)
-
-	GameSessionPlacement_PlayerLatencies = GameSessionPlacement.AddMember("PlayerLatencies", _PlayerLatencyList)
-
-	GameSessionPlacement_StartTime = GameSessionPlacement.AddMember("StartTime", _Timestamp)
-
-	GameSessionPlacement_EndTime = GameSessionPlacement.AddMember("EndTime", _Timestamp)
-
-	GameSessionPlacement_IpAddress = GameSessionPlacement.AddMember("IpAddress", _IpAddress)
-
-	GameSessionPlacement_DnsName = GameSessionPlacement.AddMember("DnsName", _DnsName)
-
-	GameSessionPlacement_Port = GameSessionPlacement.AddMember("Port", _PortNumber)
-
-	GameSessionPlacement_PlacedPlayerSessions = GameSessionPlacement.AddMember("PlacedPlayerSessions", _PlacedPlayerSessionList)
-
-	GameSessionPlacement_GameSessionData = GameSessionPlacement.AddMember("GameSessionData", _LargeGameSessionData)
-
-	GameSessionPlacement_MatchmakerData = GameSessionPlacement.AddMember("MatchmakerData", _MatchmakerData)
-
-	GameSessionPlacement_PriorityConfigurationOverride = GameSessionPlacement.AddMember("PriorityConfigurationOverride", PriorityConfigurationOverride)
-
-	GameSessionPlacement_PlayerGatewayStatus = GameSessionPlacement.AddMember("PlayerGatewayStatus", PlayerGatewayStatus)
-
-	PlayerLatencyPolicy_MaximumIndividualPlayerLatencyMilliseconds = PlayerLatencyPolicy.AddMember("MaximumIndividualPlayerLatencyMilliseconds", _WholeNumber)
-
-	PlayerLatencyPolicy_PolicyDurationSeconds = PlayerLatencyPolicy.AddMember("PolicyDurationSeconds", _WholeNumber)
-
-	_PlayerLatencyPolicyList_member = _PlayerLatencyPolicyList.AddMember("member", PlayerLatencyPolicy)
-
-	GameSessionQueueDestination_DestinationArn = GameSessionQueueDestination.AddMember("DestinationArn", _ArnStringModel)
-
-	_GameSessionQueueDestinationList_member = _GameSessionQueueDestinationList.AddMember("member", GameSessionQueueDestination)
-
-	PriorityType_LATENCY = PriorityType.AddMember("LATENCY", smithyprelude.Unit)
-
-	PriorityType_COST = PriorityType.AddMember("COST", smithyprelude.Unit)
-
-	PriorityType_DESTINATION = PriorityType.AddMember("DESTINATION", smithyprelude.Unit)
-
-	PriorityType_LOCATION = PriorityType.AddMember("LOCATION", smithyprelude.Unit)
-
-	_PriorityTypeList_member = _PriorityTypeList.AddMember("member", PriorityType)
-
-	PriorityConfiguration_PriorityOrder = PriorityConfiguration.AddMember("PriorityOrder", _PriorityTypeList)
-
-	PriorityConfiguration_LocationOrder = PriorityConfiguration.AddMember("LocationOrder", _LocationList)
-
-	GameSessionQueue_Name = GameSessionQueue.AddMember("Name", _GameSessionQueueName)
-
-	GameSessionQueue_GameSessionQueueArn = GameSessionQueue.AddMember("GameSessionQueueArn", _GameSessionQueueArn)
-
-	GameSessionQueue_TimeoutInSeconds = GameSessionQueue.AddMember("TimeoutInSeconds", _WholeNumber)
-
-	GameSessionQueue_PlayerLatencyPolicies = GameSessionQueue.AddMember("PlayerLatencyPolicies", _PlayerLatencyPolicyList)
-
-	GameSessionQueue_Destinations = GameSessionQueue.AddMember("Destinations", _GameSessionQueueDestinationList)
-
-	GameSessionQueue_FilterConfiguration = GameSessionQueue.AddMember("FilterConfiguration", FilterConfiguration)
-
-	GameSessionQueue_PriorityConfiguration = GameSessionQueue.AddMember("PriorityConfiguration", PriorityConfiguration)
-
-	GameSessionQueue_CustomEventData = GameSessionQueue.AddMember("CustomEventData", _QueueCustomEventData)
-
-	GameSessionQueue_NotificationTarget = GameSessionQueue.AddMember("NotificationTarget", _QueueSnsArnStringModel)
-
-	_GameSessionQueueList_member = _GameSessionQueueList.AddMember("member", GameSessionQueue)
-
-	_GameSessionQueueNameOrArnList_member = _GameSessionQueueNameOrArnList.AddMember("member", _GameSessionQueueNameOrArn)
-
-	IdempotentParameterMismatchException_Message = IdempotentParameterMismatchException.AddMember("Message", _NonEmptyString)
-
-	InstanceStatus_PENDING = InstanceStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	InstanceStatus_ACTIVE = InstanceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InstanceStatus_TERMINATING = InstanceStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	Instance_FleetId = Instance.AddMember("FleetId", _FleetId)
-
-	Instance_FleetArn = Instance.AddMember("FleetArn", _FleetArn)
-
-	Instance_InstanceId = Instance.AddMember("InstanceId", _InstanceId)
-
-	Instance_IpAddress = Instance.AddMember("IpAddress", _IpAddress)
-
-	Instance_DnsName = Instance.AddMember("DnsName", _DnsName)
-
-	Instance_OperatingSystem = Instance.AddMember("OperatingSystem", OperatingSystem)
-
-	Instance_Type = Instance.AddMember("Type", EC2InstanceType)
-
-	Instance_Status = Instance.AddMember("Status", InstanceStatus)
-
-	Instance_CreationTime = Instance.AddMember("CreationTime", _Timestamp)
-
-	Instance_Location = Instance.AddMember("Location", _LocationStringModel)
-
-	InstanceCredentials_UserName = InstanceCredentials.AddMember("UserName", _NonEmptyString)
-
-	InstanceCredentials_Secret = InstanceCredentials.AddMember("Secret", _NonEmptyString)
-
-	InstanceAccess_FleetId = InstanceAccess.AddMember("FleetId", _FleetId)
-
-	InstanceAccess_InstanceId = InstanceAccess.AddMember("InstanceId", _InstanceId)
-
-	InstanceAccess_IpAddress = InstanceAccess.AddMember("IpAddress", _IpAddress)
-
-	InstanceAccess_OperatingSystem = InstanceAccess.AddMember("OperatingSystem", OperatingSystem)
-
-	InstanceAccess_Credentials = InstanceAccess.AddMember("Credentials", InstanceCredentials)
-
-	_InstanceList_member = _InstanceList.AddMember("member", Instance)
-
-	InternalServiceException_Message = InternalServiceException.AddMember("Message", _NonEmptyString)
-
-	InvalidFleetStatusException_Message = InvalidFleetStatusException.AddMember("Message", _NonEmptyString)
-
-	InvalidGameSessionStatusException_Message = InvalidGameSessionStatusException.AddMember("Message", _NonEmptyString)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _NonEmptyString)
-
-	_LatencyMap_key = _LatencyMap.AddMember("key", _NonEmptyString)
-
-	_LatencyMap_value = _LatencyMap.AddMember("value", _PositiveInteger)
-
-	LaunchTemplateSpecification_LaunchTemplateId = LaunchTemplateSpecification.AddMember("LaunchTemplateId", _LaunchTemplateId)
-
-	LaunchTemplateSpecification_LaunchTemplateName = LaunchTemplateSpecification.AddMember("LaunchTemplateName", _LaunchTemplateName)
-
-	LaunchTemplateSpecification_Version = LaunchTemplateSpecification.AddMember("Version", _LaunchTemplateVersion)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _NonEmptyString)
-
-	ListComputeInputStatus_ACTIVE = ListComputeInputStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ListComputeInputStatus_IMPAIRED = ListComputeInputStatus.AddMember("IMPAIRED", smithyprelude.Unit)
-
-	LocationalDeployment_DeploymentStatus = LocationalDeployment.AddMember("DeploymentStatus", DeploymentStatus)
-
-	_LocationalDeployments_key = _LocationalDeployments.AddMember("key", _NonZeroAnd128MaxAsciiString)
-
-	_LocationalDeployments_value = _LocationalDeployments.AddMember("value", LocationalDeployment)
-
-	LocationState_Location = LocationState.AddMember("Location", _LocationStringModel)
-
-	LocationState_Status = LocationState.AddMember("Status", FleetStatus)
-
-	LocationState_PlayerGatewayStatus = LocationState.AddMember("PlayerGatewayStatus", PlayerGatewayStatus)
-
-	LocationUpdateStatus_PENDING_UPDATE = LocationUpdateStatus.AddMember("PENDING_UPDATE", smithyprelude.Unit)
-
-	LocationAttributes_LocationState = LocationAttributes.AddMember("LocationState", LocationState)
-
-	LocationAttributes_StoppedActions = LocationAttributes.AddMember("StoppedActions", _FleetActionList)
-
-	LocationAttributes_UpdateStatus = LocationAttributes.AddMember("UpdateStatus", LocationUpdateStatus)
-
-	_LocationAttributesList_member = _LocationAttributesList.AddMember("member", LocationAttributes)
-
-	LocationConfiguration_Location = LocationConfiguration.AddMember("Location", _LocationStringModel)
-
-	_LocationConfigurationList_member = _LocationConfigurationList.AddMember("member", LocationConfiguration)
-
-	LocationFilter_AWS = LocationFilter.AddMember("AWS", smithyprelude.Unit)
-
-	LocationFilter_CUSTOM = LocationFilter.AddMember("CUSTOM", smithyprelude.Unit)
-
-	_LocationFilterList_member = _LocationFilterList.AddMember("member", LocationFilter)
-
-	UDPEndpoint_Domain = UDPEndpoint.AddMember("Domain", _NonZeroAndMaxString)
-
-	UDPEndpoint_Port = UDPEndpoint.AddMember("Port", _PositiveInteger)
-
-	PingBeacon_UDPEndpoint = PingBeacon.AddMember("UDPEndpoint", UDPEndpoint)
-
-	LocationModel_LocationName = LocationModel.AddMember("LocationName", _LocationStringModel)
-
-	LocationModel_LocationArn = LocationModel.AddMember("LocationArn", _LocationArnModel)
-
-	LocationModel_PingBeacon = LocationModel.AddMember("PingBeacon", PingBeacon)
-
-	_LocationModelList_member = _LocationModelList.AddMember("member", LocationModel)
-
-	_LocationStateList_member = _LocationStateList.AddMember("member", LocationState)
-
-	_QueueArnsList_member = _QueueArnsList.AddMember("member", _ArnStringModel)
-
-	MatchmakingConfiguration_Name = MatchmakingConfiguration.AddMember("Name", _MatchmakingIdStringModel)
-
-	MatchmakingConfiguration_ConfigurationArn = MatchmakingConfiguration.AddMember("ConfigurationArn", _MatchmakingConfigurationArn)
-
-	MatchmakingConfiguration_Description = MatchmakingConfiguration.AddMember("Description", _NonZeroAndMaxString)
-
-	MatchmakingConfiguration_GameSessionQueueArns = MatchmakingConfiguration.AddMember("GameSessionQueueArns", _QueueArnsList)
-
-	MatchmakingConfiguration_RequestTimeoutSeconds = MatchmakingConfiguration.AddMember("RequestTimeoutSeconds", _MatchmakingRequestTimeoutInteger)
-
-	MatchmakingConfiguration_AcceptanceTimeoutSeconds = MatchmakingConfiguration.AddMember("AcceptanceTimeoutSeconds", _MatchmakingAcceptanceTimeoutInteger)
-
-	MatchmakingConfiguration_AcceptanceRequired = MatchmakingConfiguration.AddMember("AcceptanceRequired", _BooleanModel)
-
-	MatchmakingConfiguration_RuleSetName = MatchmakingConfiguration.AddMember("RuleSetName", _MatchmakingIdStringModel)
-
-	MatchmakingConfiguration_RuleSetArn = MatchmakingConfiguration.AddMember("RuleSetArn", _MatchmakingRuleSetArn)
-
-	MatchmakingConfiguration_NotificationTarget = MatchmakingConfiguration.AddMember("NotificationTarget", _SnsArnStringModel)
-
-	MatchmakingConfiguration_AdditionalPlayerCount = MatchmakingConfiguration.AddMember("AdditionalPlayerCount", _WholeNumber)
-
-	MatchmakingConfiguration_CustomEventData = MatchmakingConfiguration.AddMember("CustomEventData", _CustomEventData)
-
-	MatchmakingConfiguration_CreationTime = MatchmakingConfiguration.AddMember("CreationTime", _Timestamp)
-
-	MatchmakingConfiguration_GameProperties = MatchmakingConfiguration.AddMember("GameProperties", _GamePropertyList)
-
-	MatchmakingConfiguration_GameSessionData = MatchmakingConfiguration.AddMember("GameSessionData", _GameSessionData)
-
-	MatchmakingConfiguration_BackfillMode = MatchmakingConfiguration.AddMember("BackfillMode", BackfillMode)
-
-	MatchmakingConfiguration_FlexMatchMode = MatchmakingConfiguration.AddMember("FlexMatchMode", FlexMatchMode)
-
-	_MatchmakingConfigurationList_member = _MatchmakingConfigurationList.AddMember("member", MatchmakingConfiguration)
-
-	_MatchmakingConfigurationNameList_member = _MatchmakingConfigurationNameList.AddMember("member", _MatchmakingConfigurationName)
-
-	MatchmakingConfigurationStatus_CANCELLED = MatchmakingConfigurationStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_COMPLETED = MatchmakingConfigurationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_FAILED = MatchmakingConfigurationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_PLACING = MatchmakingConfigurationStatus.AddMember("PLACING", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_QUEUED = MatchmakingConfigurationStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_REQUIRES_ACCEPTANCE = MatchmakingConfigurationStatus.AddMember("REQUIRES_ACCEPTANCE", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_SEARCHING = MatchmakingConfigurationStatus.AddMember("SEARCHING", smithyprelude.Unit)
-
-	MatchmakingConfigurationStatus_TIMED_OUT = MatchmakingConfigurationStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	_MatchmakingIdList_member = _MatchmakingIdList.AddMember("member", _MatchmakingIdStringModel)
-
-	MatchmakingRuleSet_RuleSetName = MatchmakingRuleSet.AddMember("RuleSetName", _MatchmakingIdStringModel)
-
-	MatchmakingRuleSet_RuleSetArn = MatchmakingRuleSet.AddMember("RuleSetArn", _MatchmakingRuleSetArn)
-
-	MatchmakingRuleSet_RuleSetBody = MatchmakingRuleSet.AddMember("RuleSetBody", _RuleSetBody)
-
-	MatchmakingRuleSet_CreationTime = MatchmakingRuleSet.AddMember("CreationTime", _Timestamp)
-
-	_MatchmakingRuleSetList_member = _MatchmakingRuleSetList.AddMember("member", MatchmakingRuleSet)
-
-	_MatchmakingRuleSetNameList_member = _MatchmakingRuleSetNameList.AddMember("member", _MatchmakingRuleSetName)
-
-	_PlayerAttributeMap_key = _PlayerAttributeMap.AddMember("key", _NonZeroAndMaxString)
-
-	_PlayerAttributeMap_value = _PlayerAttributeMap.AddMember("value", AttributeValue)
-
-	Player_PlayerId = Player.AddMember("PlayerId", _PlayerId)
-
-	Player_PlayerAttributes = Player.AddMember("PlayerAttributes", _PlayerAttributeMap)
-
-	Player_Team = Player.AddMember("Team", _NonZeroAndMaxString)
-
-	Player_LatencyInMs = Player.AddMember("LatencyInMs", _LatencyMap)
-
-	_PlayerList_member = _PlayerList.AddMember("member", Player)
-
-	MatchmakingTicket_TicketId = MatchmakingTicket.AddMember("TicketId", _MatchmakingIdStringModel)
-
-	MatchmakingTicket_ConfigurationName = MatchmakingTicket.AddMember("ConfigurationName", _MatchmakingIdStringModel)
-
-	MatchmakingTicket_ConfigurationArn = MatchmakingTicket.AddMember("ConfigurationArn", _MatchmakingConfigurationArn)
-
-	MatchmakingTicket_Status = MatchmakingTicket.AddMember("Status", MatchmakingConfigurationStatus)
-
-	MatchmakingTicket_StatusReason = MatchmakingTicket.AddMember("StatusReason", _StringModel)
-
-	MatchmakingTicket_StatusMessage = MatchmakingTicket.AddMember("StatusMessage", _StringModel)
-
-	MatchmakingTicket_StartTime = MatchmakingTicket.AddMember("StartTime", _Timestamp)
-
-	MatchmakingTicket_EndTime = MatchmakingTicket.AddMember("EndTime", _Timestamp)
-
-	MatchmakingTicket_Players = MatchmakingTicket.AddMember("Players", _PlayerList)
-
-	MatchmakingTicket_GameSessionConnectionInfo = MatchmakingTicket.AddMember("GameSessionConnectionInfo", GameSessionConnectionInfo)
-
-	MatchmakingTicket_EstimatedWaitTime = MatchmakingTicket.AddMember("EstimatedWaitTime", _WholeNumber)
-
-	_MatchmakingTicketList_member = _MatchmakingTicketList.AddMember("member", MatchmakingTicket)
-
-	MetricName_ActivatingGameSessions = MetricName.AddMember("ActivatingGameSessions", smithyprelude.Unit)
-
-	MetricName_ActiveGameSessions = MetricName.AddMember("ActiveGameSessions", smithyprelude.Unit)
-
-	MetricName_ActiveInstances = MetricName.AddMember("ActiveInstances", smithyprelude.Unit)
-
-	MetricName_AvailableGameSessions = MetricName.AddMember("AvailableGameSessions", smithyprelude.Unit)
-
-	MetricName_AvailablePlayerSessions = MetricName.AddMember("AvailablePlayerSessions", smithyprelude.Unit)
-
-	MetricName_CurrentPlayerSessions = MetricName.AddMember("CurrentPlayerSessions", smithyprelude.Unit)
-
-	MetricName_IdleInstances = MetricName.AddMember("IdleInstances", smithyprelude.Unit)
-
-	MetricName_PercentAvailableGameSessions = MetricName.AddMember("PercentAvailableGameSessions", smithyprelude.Unit)
-
-	MetricName_PercentIdleInstances = MetricName.AddMember("PercentIdleInstances", smithyprelude.Unit)
-
-	MetricName_QueueDepth = MetricName.AddMember("QueueDepth", smithyprelude.Unit)
-
-	MetricName_WaitTime = MetricName.AddMember("WaitTime", smithyprelude.Unit)
-
-	MetricName_ConcurrentActivatableGameSessions = MetricName.AddMember("ConcurrentActivatableGameSessions", smithyprelude.Unit)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _NonEmptyString)
-
-	NotReadyException_Message = NotReadyException.AddMember("Message", _NonEmptyString)
-
-	OutOfCapacityException_Message = OutOfCapacityException.AddMember("Message", _NonEmptyString)
-
-	PlayerConnectionEndpoint_IpAddress = PlayerConnectionEndpoint.AddMember("IpAddress", _IpAddress)
-
-	PlayerConnectionEndpoint_Port = PlayerConnectionEndpoint.AddMember("Port", _PortNumber)
-
-	_PlayerConnectionEndpointList_member = _PlayerConnectionEndpointList.AddMember("member", PlayerConnectionEndpoint)
-
-	PlayerConnectionDetail_PlayerId = PlayerConnectionDetail.AddMember("PlayerId", _PlayerId)
-
-	PlayerConnectionDetail_Endpoints = PlayerConnectionDetail.AddMember("Endpoints", _PlayerConnectionEndpointList)
-
-	PlayerConnectionDetail_PlayerGatewayToken = PlayerConnectionDetail.AddMember("PlayerGatewayToken", _MaxString)
-
-	PlayerConnectionDetail_Expiration = PlayerConnectionDetail.AddMember("Expiration", _Timestamp)
-
-	_PlayerConnectionDetailList_member = _PlayerConnectionDetailList.AddMember("member", PlayerConnectionDetail)
-
-	_PlayerDataMap_key = _PlayerDataMap.AddMember("key", _NonZeroAndMaxString)
-
-	_PlayerDataMap_value = _PlayerDataMap.AddMember("value", _PlayerData)
-
-	_PlayerIdList_member = _PlayerIdList.AddMember("member", _PlayerId)
-
-	_PlayerIdsForAcceptMatch_member = _PlayerIdsForAcceptMatch.AddMember("member", _PlayerId)
-
-	PlayerSessionStatus_RESERVED = PlayerSessionStatus.AddMember("RESERVED", smithyprelude.Unit)
-
-	PlayerSessionStatus_ACTIVE = PlayerSessionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	PlayerSessionStatus_COMPLETED = PlayerSessionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	PlayerSessionStatus_TIMEDOUT = PlayerSessionStatus.AddMember("TIMEDOUT", smithyprelude.Unit)
-
-	PlayerSession_PlayerSessionId = PlayerSession.AddMember("PlayerSessionId", _PlayerSessionId)
-
-	PlayerSession_PlayerId = PlayerSession.AddMember("PlayerId", _PlayerId)
-
-	PlayerSession_GameSessionId = PlayerSession.AddMember("GameSessionId", _NonZeroAndMaxString)
-
-	PlayerSession_FleetId = PlayerSession.AddMember("FleetId", _FleetId)
-
-	PlayerSession_FleetArn = PlayerSession.AddMember("FleetArn", _FleetArn)
-
-	PlayerSession_CreationTime = PlayerSession.AddMember("CreationTime", _Timestamp)
-
-	PlayerSession_TerminationTime = PlayerSession.AddMember("TerminationTime", _Timestamp)
-
-	PlayerSession_Status = PlayerSession.AddMember("Status", PlayerSessionStatus)
-
-	PlayerSession_IpAddress = PlayerSession.AddMember("IpAddress", _IpAddress)
-
-	PlayerSession_DnsName = PlayerSession.AddMember("DnsName", _DnsName)
-
-	PlayerSession_Port = PlayerSession.AddMember("Port", _PortNumber)
-
-	PlayerSession_PlayerData = PlayerSession.AddMember("PlayerData", _PlayerData)
-
-	_PlayerSessionList_member = _PlayerSessionList.AddMember("member", PlayerSession)
-
-	PolicyType_RuleBased = PolicyType.AddMember("RuleBased", smithyprelude.Unit)
-
-	PolicyType_TargetBased = PolicyType.AddMember("TargetBased", smithyprelude.Unit)
-
-	ServerProcess_LaunchPath = ServerProcess.AddMember("LaunchPath", _LaunchPathStringModel)
-
-	ServerProcess_Parameters = ServerProcess.AddMember("Parameters", _LaunchParametersStringModel)
-
-	ServerProcess_ConcurrentExecutions = ServerProcess.AddMember("ConcurrentExecutions", _PositiveInteger)
-
-	_ServerProcessList_member = _ServerProcessList.AddMember("member", ServerProcess)
-
-	RuntimeConfiguration_ServerProcesses = RuntimeConfiguration.AddMember("ServerProcesses", _ServerProcessList)
-
-	RuntimeConfiguration_MaxConcurrentGameSessionActivations = RuntimeConfiguration.AddMember("MaxConcurrentGameSessionActivations", _MaxConcurrentGameSessionActivations)
-
-	RuntimeConfiguration_GameSessionActivationTimeoutSeconds = RuntimeConfiguration.AddMember("GameSessionActivationTimeoutSeconds", _GameSessionActivationTimeoutSeconds)
-
-	S3Location_Bucket = S3Location.AddMember("Bucket", _NonEmptyString)
-
-	S3Location_Key = S3Location.AddMember("Key", _NonEmptyString)
-
-	S3Location_RoleArn = S3Location.AddMember("RoleArn", _NonEmptyString)
-
-	S3Location_ObjectVersion = S3Location.AddMember("ObjectVersion", _NonEmptyString)
-
-	ScalingAdjustmentType_ChangeInCapacity = ScalingAdjustmentType.AddMember("ChangeInCapacity", smithyprelude.Unit)
-
-	ScalingAdjustmentType_ExactCapacity = ScalingAdjustmentType.AddMember("ExactCapacity", smithyprelude.Unit)
-
-	ScalingAdjustmentType_PercentChangeInCapacity = ScalingAdjustmentType.AddMember("PercentChangeInCapacity", smithyprelude.Unit)
-
-	ScalingStatusType_ACTIVE = ScalingStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ScalingStatusType_UPDATE_REQUESTED = ScalingStatusType.AddMember("UPDATE_REQUESTED", smithyprelude.Unit)
-
-	ScalingStatusType_UPDATING = ScalingStatusType.AddMember("UPDATING", smithyprelude.Unit)
-
-	ScalingStatusType_DELETE_REQUESTED = ScalingStatusType.AddMember("DELETE_REQUESTED", smithyprelude.Unit)
-
-	ScalingStatusType_DELETING = ScalingStatusType.AddMember("DELETING", smithyprelude.Unit)
-
-	ScalingStatusType_DELETED = ScalingStatusType.AddMember("DELETED", smithyprelude.Unit)
-
-	ScalingStatusType_ERROR = ScalingStatusType.AddMember("ERROR", smithyprelude.Unit)
-
-	TargetConfiguration_TargetValue = TargetConfiguration.AddMember("TargetValue", _Double)
-
-	ScalingPolicy_FleetId = ScalingPolicy.AddMember("FleetId", _FleetId)
-
-	ScalingPolicy_FleetArn = ScalingPolicy.AddMember("FleetArn", _FleetArn)
-
-	ScalingPolicy_Name = ScalingPolicy.AddMember("Name", _NonZeroAndMaxString)
-
-	ScalingPolicy_Status = ScalingPolicy.AddMember("Status", ScalingStatusType)
-
-	ScalingPolicy_ScalingAdjustment = ScalingPolicy.AddMember("ScalingAdjustment", _Integer)
-
-	ScalingPolicy_ScalingAdjustmentType = ScalingPolicy.AddMember("ScalingAdjustmentType", ScalingAdjustmentType)
-
-	ScalingPolicy_ComparisonOperator = ScalingPolicy.AddMember("ComparisonOperator", ComparisonOperatorType)
-
-	ScalingPolicy_Threshold = ScalingPolicy.AddMember("Threshold", _Double)
-
-	ScalingPolicy_EvaluationPeriods = ScalingPolicy.AddMember("EvaluationPeriods", _PositiveInteger)
-
-	ScalingPolicy_MetricName = ScalingPolicy.AddMember("MetricName", MetricName)
-
-	ScalingPolicy_PolicyType = ScalingPolicy.AddMember("PolicyType", PolicyType)
-
-	ScalingPolicy_TargetConfiguration = ScalingPolicy.AddMember("TargetConfiguration", TargetConfiguration)
-
-	ScalingPolicy_UpdateStatus = ScalingPolicy.AddMember("UpdateStatus", LocationUpdateStatus)
-
-	ScalingPolicy_Location = ScalingPolicy.AddMember("Location", _LocationStringModel)
-
-	_ScalingPolicyList_member = _ScalingPolicyList.AddMember("member", ScalingPolicy)
-
-	Script_ScriptId = Script.AddMember("ScriptId", _ScriptId)
-
-	Script_ScriptArn = Script.AddMember("ScriptArn", _ScriptArn)
-
-	Script_Name = Script.AddMember("Name", _NonZeroAndMaxString)
-
-	Script_Version = Script.AddMember("Version", _NonZeroAndMaxString)
-
-	Script_SizeOnDisk = Script.AddMember("SizeOnDisk", _WholeNumberLong)
-
-	Script_CreationTime = Script.AddMember("CreationTime", _Timestamp)
-
-	Script_StorageLocation = Script.AddMember("StorageLocation", S3Location)
-
-	Script_NodeJsVersion = Script.AddMember("NodeJsVersion", _NodeJsVersion)
-
-	_ScriptList_member = _ScriptList.AddMember("member", Script)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	SupportContainerDefinitionInput_ContainerName = SupportContainerDefinitionInput.AddMember("ContainerName", _NonZeroAnd128MaxAsciiString)
-
-	SupportContainerDefinitionInput_DependsOn = SupportContainerDefinitionInput.AddMember("DependsOn", _ContainerDependencyList)
-
-	SupportContainerDefinitionInput_MountPoints = SupportContainerDefinitionInput.AddMember("MountPoints", _ContainerMountPointList)
-
-	SupportContainerDefinitionInput_EnvironmentOverride = SupportContainerDefinitionInput.AddMember("EnvironmentOverride", _ContainerEnvironmentList)
-
-	SupportContainerDefinitionInput_Essential = SupportContainerDefinitionInput.AddMember("Essential", _BooleanModel)
-
-	SupportContainerDefinitionInput_HealthCheck = SupportContainerDefinitionInput.AddMember("HealthCheck", ContainerHealthCheck)
-
-	SupportContainerDefinitionInput_ImageUri = SupportContainerDefinitionInput.AddMember("ImageUri", _ImageUriString)
-
-	SupportContainerDefinitionInput_MemoryHardLimitMebibytes = SupportContainerDefinitionInput.AddMember("MemoryHardLimitMebibytes", _ContainerMemoryLimit)
-
-	SupportContainerDefinitionInput_PortConfiguration = SupportContainerDefinitionInput.AddMember("PortConfiguration", ContainerPortConfiguration)
-
-	SupportContainerDefinitionInput_Vcpu = SupportContainerDefinitionInput.AddMember("Vcpu", _ContainerVcpu)
-
-	SupportContainerDefinitionInput_LinuxCapabilities = SupportContainerDefinitionInput.AddMember("LinuxCapabilities", LinuxCapabilities)
-
-	_SupportContainerDefinitionInputList_member = _SupportContainerDefinitionInputList.AddMember("member", SupportContainerDefinitionInput)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	TaggingFailedException_Message = TaggingFailedException.AddMember("Message", _NonEmptyString)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TerminalRoutingStrategyException_Message = TerminalRoutingStrategyException.AddMember("Message", _NonEmptyString)
-
-	TerminationMode_TRIGGER_ON_PROCESS_TERMINATE = TerminationMode.AddMember("TRIGGER_ON_PROCESS_TERMINATE", smithyprelude.Unit)
-
-	TerminationMode_FORCE_TERMINATE = TerminationMode.AddMember("FORCE_TERMINATE", smithyprelude.Unit)
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", _NonEmptyString)
-
-	UnsupportedRegionException_Message = UnsupportedRegionException.AddMember("Message", _NonEmptyString)
-
-	VpcPeeringAuthorization_GameLiftAwsAccountId = VpcPeeringAuthorization.AddMember("GameLiftAwsAccountId", _NonZeroAndMaxString)
-
-	VpcPeeringAuthorization_PeerVpcAwsAccountId = VpcPeeringAuthorization.AddMember("PeerVpcAwsAccountId", _NonZeroAndMaxString)
-
-	VpcPeeringAuthorization_PeerVpcId = VpcPeeringAuthorization.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	VpcPeeringAuthorization_CreationTime = VpcPeeringAuthorization.AddMember("CreationTime", _Timestamp)
-
-	VpcPeeringAuthorization_ExpirationTime = VpcPeeringAuthorization.AddMember("ExpirationTime", _Timestamp)
-
-	_VpcPeeringAuthorizationList_member = _VpcPeeringAuthorizationList.AddMember("member", VpcPeeringAuthorization)
-
-	VpcPeeringConnectionStatus_Code = VpcPeeringConnectionStatus.AddMember("Code", _NonZeroAndMaxString)
-
-	VpcPeeringConnectionStatus_Message = VpcPeeringConnectionStatus.AddMember("Message", _NonZeroAndMaxString)
-
-	VpcPeeringConnection_FleetId = VpcPeeringConnection.AddMember("FleetId", _FleetId)
-
-	VpcPeeringConnection_FleetArn = VpcPeeringConnection.AddMember("FleetArn", _FleetArn)
-
-	VpcPeeringConnection_IpV4CidrBlock = VpcPeeringConnection.AddMember("IpV4CidrBlock", _NonZeroAndMaxString)
-
-	VpcPeeringConnection_VpcPeeringConnectionId = VpcPeeringConnection.AddMember("VpcPeeringConnectionId", _NonZeroAndMaxString)
-
-	VpcPeeringConnection_Status = VpcPeeringConnection.AddMember("Status", VpcPeeringConnectionStatus)
-
-	VpcPeeringConnection_PeerVpcId = VpcPeeringConnection.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	VpcPeeringConnection_GameLiftVpcId = VpcPeeringConnection.AddMember("GameLiftVpcId", _NonZeroAndMaxString)
-
-	_VpcPeeringConnectionList_member = _VpcPeeringConnectionList.AddMember("member", VpcPeeringConnection)
-
-	_VpcSubnets_member = _VpcSubnets.AddMember("member", _VpcSubnet)
-
-	AcceptMatchInput_TicketId = AcceptMatchInput.AddMember("TicketId", _MatchmakingIdStringModel)
-
-	AcceptMatchInput_PlayerIds = AcceptMatchInput.AddMember("PlayerIds", _PlayerIdsForAcceptMatch)
-
-	AcceptMatchInput_AcceptanceType = AcceptMatchInput.AddMember("AcceptanceType", AcceptanceType)
-
-	ClaimGameServerInput_GameServerGroupName = ClaimGameServerInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	ClaimGameServerInput_GameServerId = ClaimGameServerInput.AddMember("GameServerId", _GameServerId)
-
-	ClaimGameServerInput_GameServerData = ClaimGameServerInput.AddMember("GameServerData", _GameServerData)
-
-	ClaimGameServerInput_FilterOption = ClaimGameServerInput.AddMember("FilterOption", ClaimFilterOption)
-
-	ClaimGameServerOutput_GameServer = ClaimGameServerOutput.AddMember("GameServer", GameServer)
-
-	CreateAliasInput_Name = CreateAliasInput.AddMember("Name", _NonBlankAndLengthConstraintString)
-
-	CreateAliasInput_Description = CreateAliasInput.AddMember("Description", _NonZeroAndMaxString)
-
-	CreateAliasInput_RoutingStrategy = CreateAliasInput.AddMember("RoutingStrategy", RoutingStrategy)
-
-	CreateAliasInput_Tags = CreateAliasInput.AddMember("Tags", _TagList)
-
-	CreateAliasOutput_Alias = CreateAliasOutput.AddMember("Alias", Alias)
-
-	CreateBuildInput_Name = CreateBuildInput.AddMember("Name", _NonZeroAndMaxString)
-
-	CreateBuildInput_Version = CreateBuildInput.AddMember("Version", _NonZeroAndMaxString)
-
-	CreateBuildInput_StorageLocation = CreateBuildInput.AddMember("StorageLocation", S3Location)
-
-	CreateBuildInput_OperatingSystem = CreateBuildInput.AddMember("OperatingSystem", OperatingSystem)
-
-	CreateBuildInput_Tags = CreateBuildInput.AddMember("Tags", _TagList)
-
-	CreateBuildInput_ServerSdkVersion = CreateBuildInput.AddMember("ServerSdkVersion", _ServerSdkVersion)
-
-	CreateBuildOutput_Build = CreateBuildOutput.AddMember("Build", Build)
-
-	CreateBuildOutput_UploadCredentials = CreateBuildOutput.AddMember("UploadCredentials", AwsCredentials)
-
-	CreateBuildOutput_StorageLocation = CreateBuildOutput.AddMember("StorageLocation", S3Location)
-
-	CreateContainerFleetInput_FleetRoleArn = CreateContainerFleetInput.AddMember("FleetRoleArn", _IamRoleArn)
-
-	CreateContainerFleetInput_Description = CreateContainerFleetInput.AddMember("Description", _NonZeroAndMaxString)
-
-	CreateContainerFleetInput_GameServerContainerGroupDefinitionName = CreateContainerFleetInput.AddMember("GameServerContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	CreateContainerFleetInput_PerInstanceContainerGroupDefinitionName = CreateContainerFleetInput.AddMember("PerInstanceContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	CreateContainerFleetInput_InstanceConnectionPortRange = CreateContainerFleetInput.AddMember("InstanceConnectionPortRange", ConnectionPortRange)
-
-	CreateContainerFleetInput_InstanceInboundPermissions = CreateContainerFleetInput.AddMember("InstanceInboundPermissions", _IpPermissionsList)
-
-	CreateContainerFleetInput_GameServerContainerGroupsPerInstance = CreateContainerFleetInput.AddMember("GameServerContainerGroupsPerInstance", _GameServerContainerGroupsPerInstance)
-
-	CreateContainerFleetInput_InstanceType = CreateContainerFleetInput.AddMember("InstanceType", _NonZeroAndMaxString)
-
-	CreateContainerFleetInput_BillingType = CreateContainerFleetInput.AddMember("BillingType", ContainerFleetBillingType)
-
-	CreateContainerFleetInput_Locations = CreateContainerFleetInput.AddMember("Locations", _LocationConfigurationList)
-
-	CreateContainerFleetInput_MetricGroups = CreateContainerFleetInput.AddMember("MetricGroups", _MetricGroupList)
-
-	CreateContainerFleetInput_NewGameSessionProtectionPolicy = CreateContainerFleetInput.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	CreateContainerFleetInput_GameSessionCreationLimitPolicy = CreateContainerFleetInput.AddMember("GameSessionCreationLimitPolicy", GameSessionCreationLimitPolicy)
-
-	CreateContainerFleetInput_LogConfiguration = CreateContainerFleetInput.AddMember("LogConfiguration", LogConfiguration)
-
-	CreateContainerFleetInput_Tags = CreateContainerFleetInput.AddMember("Tags", _TagList)
-
-	CreateContainerFleetInput_PlayerGatewayMode = CreateContainerFleetInput.AddMember("PlayerGatewayMode", PlayerGatewayMode)
-
-	CreateContainerFleetOutput_ContainerFleet = CreateContainerFleetOutput.AddMember("ContainerFleet", ContainerFleet)
-
-	CreateContainerGroupDefinitionInput_Name = CreateContainerGroupDefinitionInput.AddMember("Name", _ContainerGroupDefinitionName)
-
-	CreateContainerGroupDefinitionInput_ContainerGroupType = CreateContainerGroupDefinitionInput.AddMember("ContainerGroupType", ContainerGroupType)
-
-	CreateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes = CreateContainerGroupDefinitionInput.AddMember("TotalMemoryLimitMebibytes", _ContainerTotalMemoryLimit)
-
-	CreateContainerGroupDefinitionInput_TotalVcpuLimit = CreateContainerGroupDefinitionInput.AddMember("TotalVcpuLimit", _ContainerTotalVcpuLimit)
-
-	CreateContainerGroupDefinitionInput_GameServerContainerDefinition = CreateContainerGroupDefinitionInput.AddMember("GameServerContainerDefinition", GameServerContainerDefinitionInput)
-
-	CreateContainerGroupDefinitionInput_SupportContainerDefinitions = CreateContainerGroupDefinitionInput.AddMember("SupportContainerDefinitions", _SupportContainerDefinitionInputList)
-
-	CreateContainerGroupDefinitionInput_OperatingSystem = CreateContainerGroupDefinitionInput.AddMember("OperatingSystem", ContainerOperatingSystem)
-
-	CreateContainerGroupDefinitionInput_VersionDescription = CreateContainerGroupDefinitionInput.AddMember("VersionDescription", _NonZeroAndMaxString)
-
-	CreateContainerGroupDefinitionInput_Tags = CreateContainerGroupDefinitionInput.AddMember("Tags", _TagList)
-
-	CreateContainerGroupDefinitionOutput_ContainerGroupDefinition = CreateContainerGroupDefinitionOutput.AddMember("ContainerGroupDefinition", ContainerGroupDefinition)
-
-	CreateFleetInput_Name = CreateFleetInput.AddMember("Name", _NonZeroAndMaxString)
-
-	CreateFleetInput_Description = CreateFleetInput.AddMember("Description", _NonZeroAndMaxString)
-
-	CreateFleetInput_BuildId = CreateFleetInput.AddMember("BuildId", _BuildIdOrArn)
-
-	CreateFleetInput_ScriptId = CreateFleetInput.AddMember("ScriptId", _ScriptIdOrArn)
-
-	CreateFleetInput_ServerLaunchPath = CreateFleetInput.AddMember("ServerLaunchPath", _LaunchPathStringModel)
-
-	CreateFleetInput_ServerLaunchParameters = CreateFleetInput.AddMember("ServerLaunchParameters", _LaunchParametersStringModel)
-
-	CreateFleetInput_LogPaths = CreateFleetInput.AddMember("LogPaths", _StringList)
-
-	CreateFleetInput_EC2InstanceType = CreateFleetInput.AddMember("EC2InstanceType", EC2InstanceType)
-
-	CreateFleetInput_EC2InboundPermissions = CreateFleetInput.AddMember("EC2InboundPermissions", _IpPermissionsList)
-
-	CreateFleetInput_NewGameSessionProtectionPolicy = CreateFleetInput.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	CreateFleetInput_RuntimeConfiguration = CreateFleetInput.AddMember("RuntimeConfiguration", RuntimeConfiguration)
-
-	CreateFleetInput_ResourceCreationLimitPolicy = CreateFleetInput.AddMember("ResourceCreationLimitPolicy", ResourceCreationLimitPolicy)
-
-	CreateFleetInput_MetricGroups = CreateFleetInput.AddMember("MetricGroups", _MetricGroupList)
-
-	CreateFleetInput_PeerVpcAwsAccountId = CreateFleetInput.AddMember("PeerVpcAwsAccountId", _NonZeroAndMaxString)
-
-	CreateFleetInput_PeerVpcId = CreateFleetInput.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	CreateFleetInput_FleetType = CreateFleetInput.AddMember("FleetType", FleetType)
-
-	CreateFleetInput_InstanceRoleArn = CreateFleetInput.AddMember("InstanceRoleArn", _NonEmptyString)
-
-	CreateFleetInput_CertificateConfiguration = CreateFleetInput.AddMember("CertificateConfiguration", CertificateConfiguration)
-
-	CreateFleetInput_Locations = CreateFleetInput.AddMember("Locations", _LocationConfigurationList)
-
-	CreateFleetInput_Tags = CreateFleetInput.AddMember("Tags", _TagList)
-
-	CreateFleetInput_ComputeType = CreateFleetInput.AddMember("ComputeType", ComputeType)
-
-	CreateFleetInput_AnywhereConfiguration = CreateFleetInput.AddMember("AnywhereConfiguration", AnywhereConfiguration)
-
-	CreateFleetInput_InstanceRoleCredentialsProvider = CreateFleetInput.AddMember("InstanceRoleCredentialsProvider", InstanceRoleCredentialsProvider)
-
-	CreateFleetInput_PlayerGatewayMode = CreateFleetInput.AddMember("PlayerGatewayMode", PlayerGatewayMode)
-
-	CreateFleetInput_PlayerGatewayConfiguration = CreateFleetInput.AddMember("PlayerGatewayConfiguration", PlayerGatewayConfiguration)
-
-	CreateFleetLocationsInput_FleetId = CreateFleetLocationsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	CreateFleetLocationsInput_Locations = CreateFleetLocationsInput.AddMember("Locations", _LocationConfigurationList)
-
-	CreateFleetLocationsOutput_FleetId = CreateFleetLocationsOutput.AddMember("FleetId", _FleetIdOrArn)
-
-	CreateFleetLocationsOutput_FleetArn = CreateFleetLocationsOutput.AddMember("FleetArn", _FleetArn)
-
-	CreateFleetLocationsOutput_LocationStates = CreateFleetLocationsOutput.AddMember("LocationStates", _LocationStateList)
-
-	CreateFleetOutput_FleetAttributes = CreateFleetOutput.AddMember("FleetAttributes", FleetAttributes)
-
-	CreateFleetOutput_LocationStates = CreateFleetOutput.AddMember("LocationStates", _LocationStateList)
-
-	CreateGameServerGroupInput_GameServerGroupName = CreateGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupName)
-
-	CreateGameServerGroupInput_RoleArn = CreateGameServerGroupInput.AddMember("RoleArn", _IamRoleArn)
-
-	CreateGameServerGroupInput_MinSize = CreateGameServerGroupInput.AddMember("MinSize", _WholeNumber)
-
-	CreateGameServerGroupInput_MaxSize = CreateGameServerGroupInput.AddMember("MaxSize", _PositiveInteger)
-
-	CreateGameServerGroupInput_LaunchTemplate = CreateGameServerGroupInput.AddMember("LaunchTemplate", LaunchTemplateSpecification)
-
-	CreateGameServerGroupInput_InstanceDefinitions = CreateGameServerGroupInput.AddMember("InstanceDefinitions", _InstanceDefinitions)
-
-	CreateGameServerGroupInput_AutoScalingPolicy = CreateGameServerGroupInput.AddMember("AutoScalingPolicy", GameServerGroupAutoScalingPolicy)
-
-	CreateGameServerGroupInput_BalancingStrategy = CreateGameServerGroupInput.AddMember("BalancingStrategy", BalancingStrategy)
-
-	CreateGameServerGroupInput_GameServerProtectionPolicy = CreateGameServerGroupInput.AddMember("GameServerProtectionPolicy", GameServerProtectionPolicy)
-
-	CreateGameServerGroupInput_VpcSubnets = CreateGameServerGroupInput.AddMember("VpcSubnets", _VpcSubnets)
-
-	CreateGameServerGroupInput_Tags = CreateGameServerGroupInput.AddMember("Tags", _TagList)
-
-	CreateGameServerGroupOutput_GameServerGroup = CreateGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	CreateGameSessionInput_FleetId = CreateGameSessionInput.AddMember("FleetId", _FleetIdOrArn)
-
-	CreateGameSessionInput_AliasId = CreateGameSessionInput.AddMember("AliasId", _AliasIdOrArn)
-
-	CreateGameSessionInput_MaximumPlayerSessionCount = CreateGameSessionInput.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	CreateGameSessionInput_Name = CreateGameSessionInput.AddMember("Name", _NonZeroAndMaxString)
-
-	CreateGameSessionInput_GameProperties = CreateGameSessionInput.AddMember("GameProperties", _GamePropertyList)
-
-	CreateGameSessionInput_CreatorId = CreateGameSessionInput.AddMember("CreatorId", _NonZeroAndMaxString)
-
-	CreateGameSessionInput_GameSessionId = CreateGameSessionInput.AddMember("GameSessionId", _IdStringModel)
-
-	CreateGameSessionInput_IdempotencyToken = CreateGameSessionInput.AddMember("IdempotencyToken", _IdStringModel)
-
-	CreateGameSessionInput_GameSessionData = CreateGameSessionInput.AddMember("GameSessionData", _LargeGameSessionData)
-
-	CreateGameSessionInput_Location = CreateGameSessionInput.AddMember("Location", _LocationStringModel)
-
-	CreateGameSessionOutput_GameSession = CreateGameSessionOutput.AddMember("GameSession", GameSession)
-
-	CreateGameSessionQueueInput_Name = CreateGameSessionQueueInput.AddMember("Name", _GameSessionQueueName)
-
-	CreateGameSessionQueueInput_TimeoutInSeconds = CreateGameSessionQueueInput.AddMember("TimeoutInSeconds", _WholeNumber)
-
-	CreateGameSessionQueueInput_PlayerLatencyPolicies = CreateGameSessionQueueInput.AddMember("PlayerLatencyPolicies", _PlayerLatencyPolicyList)
-
-	CreateGameSessionQueueInput_Destinations = CreateGameSessionQueueInput.AddMember("Destinations", _GameSessionQueueDestinationList)
-
-	CreateGameSessionQueueInput_FilterConfiguration = CreateGameSessionQueueInput.AddMember("FilterConfiguration", FilterConfiguration)
-
-	CreateGameSessionQueueInput_PriorityConfiguration = CreateGameSessionQueueInput.AddMember("PriorityConfiguration", PriorityConfiguration)
-
-	CreateGameSessionQueueInput_CustomEventData = CreateGameSessionQueueInput.AddMember("CustomEventData", _QueueCustomEventData)
-
-	CreateGameSessionQueueInput_NotificationTarget = CreateGameSessionQueueInput.AddMember("NotificationTarget", _QueueSnsArnStringModel)
-
-	CreateGameSessionQueueInput_Tags = CreateGameSessionQueueInput.AddMember("Tags", _TagList)
-
-	CreateGameSessionQueueOutput_GameSessionQueue = CreateGameSessionQueueOutput.AddMember("GameSessionQueue", GameSessionQueue)
-
-	CreateLocationInput_LocationName = CreateLocationInput.AddMember("LocationName", _CustomInputLocationStringModel)
-
-	CreateLocationInput_Tags = CreateLocationInput.AddMember("Tags", _TagList)
-
-	CreateLocationOutput_Location = CreateLocationOutput.AddMember("Location", LocationModel)
-
-	CreateMatchmakingConfigurationInput_Name = CreateMatchmakingConfigurationInput.AddMember("Name", _MatchmakingIdStringModel)
-
-	CreateMatchmakingConfigurationInput_Description = CreateMatchmakingConfigurationInput.AddMember("Description", _NonZeroAndMaxString)
-
-	CreateMatchmakingConfigurationInput_GameSessionQueueArns = CreateMatchmakingConfigurationInput.AddMember("GameSessionQueueArns", _QueueArnsList)
-
-	CreateMatchmakingConfigurationInput_RequestTimeoutSeconds = CreateMatchmakingConfigurationInput.AddMember("RequestTimeoutSeconds", _MatchmakingRequestTimeoutInteger)
-
-	CreateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds = CreateMatchmakingConfigurationInput.AddMember("AcceptanceTimeoutSeconds", _MatchmakingAcceptanceTimeoutInteger)
-
-	CreateMatchmakingConfigurationInput_AcceptanceRequired = CreateMatchmakingConfigurationInput.AddMember("AcceptanceRequired", _BooleanModel)
-
-	CreateMatchmakingConfigurationInput_RuleSetName = CreateMatchmakingConfigurationInput.AddMember("RuleSetName", _MatchmakingRuleSetName)
-
-	CreateMatchmakingConfigurationInput_NotificationTarget = CreateMatchmakingConfigurationInput.AddMember("NotificationTarget", _SnsArnStringModel)
-
-	CreateMatchmakingConfigurationInput_AdditionalPlayerCount = CreateMatchmakingConfigurationInput.AddMember("AdditionalPlayerCount", _WholeNumber)
-
-	CreateMatchmakingConfigurationInput_CustomEventData = CreateMatchmakingConfigurationInput.AddMember("CustomEventData", _CustomEventData)
-
-	CreateMatchmakingConfigurationInput_GameProperties = CreateMatchmakingConfigurationInput.AddMember("GameProperties", _GamePropertyList)
-
-	CreateMatchmakingConfigurationInput_GameSessionData = CreateMatchmakingConfigurationInput.AddMember("GameSessionData", _GameSessionData)
-
-	CreateMatchmakingConfigurationInput_BackfillMode = CreateMatchmakingConfigurationInput.AddMember("BackfillMode", BackfillMode)
-
-	CreateMatchmakingConfigurationInput_FlexMatchMode = CreateMatchmakingConfigurationInput.AddMember("FlexMatchMode", FlexMatchMode)
-
-	CreateMatchmakingConfigurationInput_Tags = CreateMatchmakingConfigurationInput.AddMember("Tags", _TagList)
-
-	CreateMatchmakingConfigurationOutput_Configuration = CreateMatchmakingConfigurationOutput.AddMember("Configuration", MatchmakingConfiguration)
-
-	CreateMatchmakingRuleSetInput_Name = CreateMatchmakingRuleSetInput.AddMember("Name", _MatchmakingIdStringModel)
-
-	CreateMatchmakingRuleSetInput_RuleSetBody = CreateMatchmakingRuleSetInput.AddMember("RuleSetBody", _RuleSetBody)
-
-	CreateMatchmakingRuleSetInput_Tags = CreateMatchmakingRuleSetInput.AddMember("Tags", _TagList)
-
-	CreateMatchmakingRuleSetOutput_RuleSet = CreateMatchmakingRuleSetOutput.AddMember("RuleSet", MatchmakingRuleSet)
-
-	CreatePlayerSessionInput_GameSessionId = CreatePlayerSessionInput.AddMember("GameSessionId", _ArnStringModel)
-
-	CreatePlayerSessionInput_PlayerId = CreatePlayerSessionInput.AddMember("PlayerId", _PlayerId)
-
-	CreatePlayerSessionInput_PlayerData = CreatePlayerSessionInput.AddMember("PlayerData", _PlayerData)
-
-	CreatePlayerSessionOutput_PlayerSession = CreatePlayerSessionOutput.AddMember("PlayerSession", PlayerSession)
-
-	CreatePlayerSessionsInput_GameSessionId = CreatePlayerSessionsInput.AddMember("GameSessionId", _ArnStringModel)
-
-	CreatePlayerSessionsInput_PlayerIds = CreatePlayerSessionsInput.AddMember("PlayerIds", _PlayerIdList)
-
-	CreatePlayerSessionsInput_PlayerDataMap = CreatePlayerSessionsInput.AddMember("PlayerDataMap", _PlayerDataMap)
-
-	CreatePlayerSessionsOutput_PlayerSessions = CreatePlayerSessionsOutput.AddMember("PlayerSessions", _PlayerSessionList)
-
-	CreateScriptInput_Name = CreateScriptInput.AddMember("Name", _NonZeroAndMaxString)
-
-	CreateScriptInput_Version = CreateScriptInput.AddMember("Version", _NonZeroAndMaxString)
-
-	CreateScriptInput_StorageLocation = CreateScriptInput.AddMember("StorageLocation", S3Location)
-
-	CreateScriptInput_ZipFile = CreateScriptInput.AddMember("ZipFile", _ZipBlob)
-
-	CreateScriptInput_Tags = CreateScriptInput.AddMember("Tags", _TagList)
-
-	CreateScriptInput_NodeJsVersion = CreateScriptInput.AddMember("NodeJsVersion", _NodeJsVersion)
-
-	CreateScriptOutput_Script = CreateScriptOutput.AddMember("Script", Script)
-
-	CreateVpcPeeringAuthorizationInput_GameLiftAwsAccountId = CreateVpcPeeringAuthorizationInput.AddMember("GameLiftAwsAccountId", _NonZeroAndMaxString)
-
-	CreateVpcPeeringAuthorizationInput_PeerVpcId = CreateVpcPeeringAuthorizationInput.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	CreateVpcPeeringAuthorizationOutput_VpcPeeringAuthorization = CreateVpcPeeringAuthorizationOutput.AddMember("VpcPeeringAuthorization", VpcPeeringAuthorization)
-
-	CreateVpcPeeringConnectionInput_FleetId = CreateVpcPeeringConnectionInput.AddMember("FleetId", _FleetId)
-
-	CreateVpcPeeringConnectionInput_PeerVpcAwsAccountId = CreateVpcPeeringConnectionInput.AddMember("PeerVpcAwsAccountId", _NonZeroAndMaxString)
-
-	CreateVpcPeeringConnectionInput_PeerVpcId = CreateVpcPeeringConnectionInput.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	DeleteAliasInput_AliasId = DeleteAliasInput.AddMember("AliasId", _AliasIdOrArn)
-
-	DeleteBuildInput_BuildId = DeleteBuildInput.AddMember("BuildId", _BuildIdOrArn)
-
-	DeleteContainerFleetInput_FleetId = DeleteContainerFleetInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeleteContainerGroupDefinitionInput_Name = DeleteContainerGroupDefinitionInput.AddMember("Name", _ContainerGroupDefinitionNameOrArn)
-
-	DeleteContainerGroupDefinitionInput_VersionNumber = DeleteContainerGroupDefinitionInput.AddMember("VersionNumber", _PositiveInteger)
-
-	DeleteContainerGroupDefinitionInput_VersionCountToRetain = DeleteContainerGroupDefinitionInput.AddMember("VersionCountToRetain", _WholeNumber)
-
-	DeleteFleetInput_FleetId = DeleteFleetInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeleteFleetLocationsInput_FleetId = DeleteFleetLocationsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeleteFleetLocationsInput_Locations = DeleteFleetLocationsInput.AddMember("Locations", _LocationList)
-
-	DeleteFleetLocationsOutput_FleetId = DeleteFleetLocationsOutput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeleteFleetLocationsOutput_FleetArn = DeleteFleetLocationsOutput.AddMember("FleetArn", _FleetArn)
-
-	DeleteFleetLocationsOutput_LocationStates = DeleteFleetLocationsOutput.AddMember("LocationStates", _LocationStateList)
-
-	DeleteGameServerGroupInput_GameServerGroupName = DeleteGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	DeleteGameServerGroupInput_DeleteOption = DeleteGameServerGroupInput.AddMember("DeleteOption", GameServerGroupDeleteOption)
-
-	DeleteGameServerGroupOutput_GameServerGroup = DeleteGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	DeleteGameSessionQueueInput_Name = DeleteGameSessionQueueInput.AddMember("Name", _GameSessionQueueNameOrArn)
-
-	DeleteLocationInput_LocationName = DeleteLocationInput.AddMember("LocationName", _CustomLocationNameOrArnModel)
-
-	DeleteMatchmakingConfigurationInput_Name = DeleteMatchmakingConfigurationInput.AddMember("Name", _MatchmakingConfigurationName)
-
-	DeleteMatchmakingRuleSetInput_Name = DeleteMatchmakingRuleSetInput.AddMember("Name", _MatchmakingRuleSetName)
-
-	DeleteScalingPolicyInput_Name = DeleteScalingPolicyInput.AddMember("Name", _NonZeroAndMaxString)
-
-	DeleteScalingPolicyInput_FleetId = DeleteScalingPolicyInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeleteScriptInput_ScriptId = DeleteScriptInput.AddMember("ScriptId", _ScriptIdOrArn)
-
-	DeleteVpcPeeringAuthorizationInput_GameLiftAwsAccountId = DeleteVpcPeeringAuthorizationInput.AddMember("GameLiftAwsAccountId", _NonZeroAndMaxString)
-
-	DeleteVpcPeeringAuthorizationInput_PeerVpcId = DeleteVpcPeeringAuthorizationInput.AddMember("PeerVpcId", _NonZeroAndMaxString)
-
-	DeleteVpcPeeringConnectionInput_FleetId = DeleteVpcPeeringConnectionInput.AddMember("FleetId", _FleetId)
-
-	DeleteVpcPeeringConnectionInput_VpcPeeringConnectionId = DeleteVpcPeeringConnectionInput.AddMember("VpcPeeringConnectionId", _NonZeroAndMaxString)
-
-	DeregisterComputeInput_FleetId = DeregisterComputeInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DeregisterComputeInput_ComputeName = DeregisterComputeInput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	DeregisterGameServerInput_GameServerGroupName = DeregisterGameServerInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	DeregisterGameServerInput_GameServerId = DeregisterGameServerInput.AddMember("GameServerId", _GameServerId)
-
-	DescribeAliasInput_AliasId = DescribeAliasInput.AddMember("AliasId", _AliasIdOrArn)
-
-	DescribeAliasOutput_Alias = DescribeAliasOutput.AddMember("Alias", Alias)
-
-	DescribeBuildInput_BuildId = DescribeBuildInput.AddMember("BuildId", _BuildIdOrArn)
-
-	DescribeBuildOutput_Build = DescribeBuildOutput.AddMember("Build", Build)
-
-	DescribeComputeInput_FleetId = DescribeComputeInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeComputeInput_ComputeName = DescribeComputeInput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	DescribeComputeOutput_Compute = DescribeComputeOutput.AddMember("Compute", Compute)
-
-	DescribeContainerFleetInput_FleetId = DescribeContainerFleetInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeContainerFleetOutput_ContainerFleet = DescribeContainerFleetOutput.AddMember("ContainerFleet", ContainerFleet)
-
-	DescribeContainerGroupDefinitionInput_Name = DescribeContainerGroupDefinitionInput.AddMember("Name", _ContainerGroupDefinitionNameOrArn)
-
-	DescribeContainerGroupDefinitionInput_VersionNumber = DescribeContainerGroupDefinitionInput.AddMember("VersionNumber", _PositiveInteger)
-
-	DescribeContainerGroupDefinitionOutput_ContainerGroupDefinition = DescribeContainerGroupDefinitionOutput.AddMember("ContainerGroupDefinition", ContainerGroupDefinition)
-
-	DescribeContainerGroupPortMappingsInput_FleetId = DescribeContainerGroupPortMappingsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeContainerGroupPortMappingsInput_ContainerGroupType = DescribeContainerGroupPortMappingsInput.AddMember("ContainerGroupType", ContainerGroupType)
-
-	DescribeContainerGroupPortMappingsInput_ComputeName = DescribeContainerGroupPortMappingsInput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	DescribeContainerGroupPortMappingsInput_InstanceId = DescribeContainerGroupPortMappingsInput.AddMember("InstanceId", _InstanceId)
-
-	DescribeContainerGroupPortMappingsInput_ContainerName = DescribeContainerGroupPortMappingsInput.AddMember("ContainerName", _ContainerNameQueryFilter)
-
-	DescribeContainerGroupPortMappingsOutput_FleetId = DescribeContainerGroupPortMappingsOutput.AddMember("FleetId", _FleetId)
-
-	DescribeContainerGroupPortMappingsOutput_FleetArn = DescribeContainerGroupPortMappingsOutput.AddMember("FleetArn", _FleetArn)
-
-	DescribeContainerGroupPortMappingsOutput_Location = DescribeContainerGroupPortMappingsOutput.AddMember("Location", _LocationStringModel)
-
-	DescribeContainerGroupPortMappingsOutput_ContainerGroupDefinitionArn = DescribeContainerGroupPortMappingsOutput.AddMember("ContainerGroupDefinitionArn", _ContainerGroupDefinitionArn)
-
-	DescribeContainerGroupPortMappingsOutput_ContainerGroupType = DescribeContainerGroupPortMappingsOutput.AddMember("ContainerGroupType", ContainerGroupType)
-
-	DescribeContainerGroupPortMappingsOutput_ComputeName = DescribeContainerGroupPortMappingsOutput.AddMember("ComputeName", _ComputeName)
-
-	DescribeContainerGroupPortMappingsOutput_InstanceId = DescribeContainerGroupPortMappingsOutput.AddMember("InstanceId", _InstanceId)
-
-	DescribeContainerGroupPortMappingsOutput_ContainerGroupPortMappings = DescribeContainerGroupPortMappingsOutput.AddMember("ContainerGroupPortMappings", _ContainerGroupPortMappingList)
-
-	DescribeEC2InstanceLimitsInput_EC2InstanceType = DescribeEC2InstanceLimitsInput.AddMember("EC2InstanceType", EC2InstanceType)
-
-	DescribeEC2InstanceLimitsInput_Location = DescribeEC2InstanceLimitsInput.AddMember("Location", _LocationStringModel)
-
-	DescribeEC2InstanceLimitsOutput_EC2InstanceLimits = DescribeEC2InstanceLimitsOutput.AddMember("EC2InstanceLimits", _EC2InstanceLimitList)
-
-	DescribeFleetAttributesInput_FleetIds = DescribeFleetAttributesInput.AddMember("FleetIds", _FleetIdOrArnList)
-
-	DescribeFleetAttributesInput_Limit = DescribeFleetAttributesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeFleetAttributesInput_NextToken = DescribeFleetAttributesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetAttributesOutput_FleetAttributes = DescribeFleetAttributesOutput.AddMember("FleetAttributes", _FleetAttributesList)
-
-	DescribeFleetAttributesOutput_NextToken = DescribeFleetAttributesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetCapacityInput_FleetIds = DescribeFleetCapacityInput.AddMember("FleetIds", _FleetIdOrArnList)
-
-	DescribeFleetCapacityInput_Limit = DescribeFleetCapacityInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeFleetCapacityInput_NextToken = DescribeFleetCapacityInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetCapacityOutput_FleetCapacity = DescribeFleetCapacityOutput.AddMember("FleetCapacity", _FleetCapacityList)
-
-	DescribeFleetCapacityOutput_NextToken = DescribeFleetCapacityOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetDeploymentInput_FleetId = DescribeFleetDeploymentInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetDeploymentInput_DeploymentId = DescribeFleetDeploymentInput.AddMember("DeploymentId", _DeploymentId)
-
-	DescribeFleetDeploymentOutput_FleetDeployment = DescribeFleetDeploymentOutput.AddMember("FleetDeployment", FleetDeployment)
-
-	DescribeFleetDeploymentOutput_LocationalDeployments = DescribeFleetDeploymentOutput.AddMember("LocationalDeployments", _LocationalDeployments)
-
-	DescribeFleetEventsInput_FleetId = DescribeFleetEventsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetEventsInput_StartTime = DescribeFleetEventsInput.AddMember("StartTime", _Timestamp)
-
-	DescribeFleetEventsInput_EndTime = DescribeFleetEventsInput.AddMember("EndTime", _Timestamp)
-
-	DescribeFleetEventsInput_Limit = DescribeFleetEventsInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeFleetEventsInput_NextToken = DescribeFleetEventsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetEventsOutput_Events = DescribeFleetEventsOutput.AddMember("Events", _EventList)
-
-	DescribeFleetEventsOutput_NextToken = DescribeFleetEventsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetLocationAttributesInput_FleetId = DescribeFleetLocationAttributesInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetLocationAttributesInput_Locations = DescribeFleetLocationAttributesInput.AddMember("Locations", _LocationList)
-
-	DescribeFleetLocationAttributesInput_Limit = DescribeFleetLocationAttributesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeFleetLocationAttributesInput_NextToken = DescribeFleetLocationAttributesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetLocationAttributesOutput_FleetId = DescribeFleetLocationAttributesOutput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetLocationAttributesOutput_FleetArn = DescribeFleetLocationAttributesOutput.AddMember("FleetArn", _FleetArn)
-
-	DescribeFleetLocationAttributesOutput_LocationAttributes = DescribeFleetLocationAttributesOutput.AddMember("LocationAttributes", _LocationAttributesList)
-
-	DescribeFleetLocationAttributesOutput_NextToken = DescribeFleetLocationAttributesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetLocationCapacityInput_FleetId = DescribeFleetLocationCapacityInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetLocationCapacityInput_Location = DescribeFleetLocationCapacityInput.AddMember("Location", _LocationStringModel)
-
-	DescribeFleetLocationCapacityOutput_FleetCapacity = DescribeFleetLocationCapacityOutput.AddMember("FleetCapacity", FleetCapacity)
-
-	DescribeFleetLocationUtilizationInput_FleetId = DescribeFleetLocationUtilizationInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetLocationUtilizationInput_Location = DescribeFleetLocationUtilizationInput.AddMember("Location", _LocationStringModel)
-
-	DescribeFleetLocationUtilizationOutput_FleetUtilization = DescribeFleetLocationUtilizationOutput.AddMember("FleetUtilization", FleetUtilization)
-
-	DescribeFleetPortSettingsInput_FleetId = DescribeFleetPortSettingsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeFleetPortSettingsInput_Location = DescribeFleetPortSettingsInput.AddMember("Location", _LocationStringModel)
-
-	DescribeFleetPortSettingsOutput_FleetId = DescribeFleetPortSettingsOutput.AddMember("FleetId", _FleetId)
-
-	DescribeFleetPortSettingsOutput_FleetArn = DescribeFleetPortSettingsOutput.AddMember("FleetArn", _FleetArn)
-
-	DescribeFleetPortSettingsOutput_InboundPermissions = DescribeFleetPortSettingsOutput.AddMember("InboundPermissions", _IpPermissionsList)
-
-	DescribeFleetPortSettingsOutput_UpdateStatus = DescribeFleetPortSettingsOutput.AddMember("UpdateStatus", LocationUpdateStatus)
-
-	DescribeFleetPortSettingsOutput_Location = DescribeFleetPortSettingsOutput.AddMember("Location", _LocationStringModel)
-
-	DescribeFleetUtilizationInput_FleetIds = DescribeFleetUtilizationInput.AddMember("FleetIds", _FleetIdOrArnList)
-
-	DescribeFleetUtilizationInput_Limit = DescribeFleetUtilizationInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeFleetUtilizationInput_NextToken = DescribeFleetUtilizationInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeFleetUtilizationOutput_FleetUtilization = DescribeFleetUtilizationOutput.AddMember("FleetUtilization", _FleetUtilizationList)
-
-	DescribeFleetUtilizationOutput_NextToken = DescribeFleetUtilizationOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameServerGroupInput_GameServerGroupName = DescribeGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	DescribeGameServerGroupOutput_GameServerGroup = DescribeGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	DescribeGameServerInput_GameServerGroupName = DescribeGameServerInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	DescribeGameServerInput_GameServerId = DescribeGameServerInput.AddMember("GameServerId", _GameServerId)
-
-	DescribeGameServerInstancesInput_GameServerGroupName = DescribeGameServerInstancesInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	DescribeGameServerInstancesInput_InstanceIds = DescribeGameServerInstancesInput.AddMember("InstanceIds", _GameServerInstanceIds)
-
-	DescribeGameServerInstancesInput_Limit = DescribeGameServerInstancesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeGameServerInstancesInput_NextToken = DescribeGameServerInstancesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameServerInstancesOutput_GameServerInstances = DescribeGameServerInstancesOutput.AddMember("GameServerInstances", _GameServerInstances)
-
-	DescribeGameServerInstancesOutput_NextToken = DescribeGameServerInstancesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameServerOutput_GameServer = DescribeGameServerOutput.AddMember("GameServer", GameServer)
-
-	DescribeGameSessionDetailsInput_FleetId = DescribeGameSessionDetailsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeGameSessionDetailsInput_GameSessionId = DescribeGameSessionDetailsInput.AddMember("GameSessionId", _ArnStringModel)
-
-	DescribeGameSessionDetailsInput_AliasId = DescribeGameSessionDetailsInput.AddMember("AliasId", _AliasIdOrArn)
-
-	DescribeGameSessionDetailsInput_Location = DescribeGameSessionDetailsInput.AddMember("Location", _LocationStringModel)
-
-	DescribeGameSessionDetailsInput_StatusFilter = DescribeGameSessionDetailsInput.AddMember("StatusFilter", _NonZeroAndMaxString)
-
-	DescribeGameSessionDetailsInput_Limit = DescribeGameSessionDetailsInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeGameSessionDetailsInput_NextToken = DescribeGameSessionDetailsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameSessionDetailsOutput_GameSessionDetails = DescribeGameSessionDetailsOutput.AddMember("GameSessionDetails", _GameSessionDetailList)
-
-	DescribeGameSessionDetailsOutput_NextToken = DescribeGameSessionDetailsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameSessionPlacementInput_PlacementId = DescribeGameSessionPlacementInput.AddMember("PlacementId", _IdStringModel)
-
-	DescribeGameSessionPlacementOutput_GameSessionPlacement = DescribeGameSessionPlacementOutput.AddMember("GameSessionPlacement", GameSessionPlacement)
-
-	DescribeGameSessionQueuesInput_Names = DescribeGameSessionQueuesInput.AddMember("Names", _GameSessionQueueNameOrArnList)
-
-	DescribeGameSessionQueuesInput_Limit = DescribeGameSessionQueuesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeGameSessionQueuesInput_NextToken = DescribeGameSessionQueuesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameSessionQueuesOutput_GameSessionQueues = DescribeGameSessionQueuesOutput.AddMember("GameSessionQueues", _GameSessionQueueList)
-
-	DescribeGameSessionQueuesOutput_NextToken = DescribeGameSessionQueuesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameSessionsInput_FleetId = DescribeGameSessionsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeGameSessionsInput_GameSessionId = DescribeGameSessionsInput.AddMember("GameSessionId", _ArnStringModel)
-
-	DescribeGameSessionsInput_AliasId = DescribeGameSessionsInput.AddMember("AliasId", _AliasIdOrArn)
-
-	DescribeGameSessionsInput_Location = DescribeGameSessionsInput.AddMember("Location", _LocationStringModel)
-
-	DescribeGameSessionsInput_StatusFilter = DescribeGameSessionsInput.AddMember("StatusFilter", _NonZeroAndMaxString)
-
-	DescribeGameSessionsInput_Limit = DescribeGameSessionsInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeGameSessionsInput_NextToken = DescribeGameSessionsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeGameSessionsOutput_GameSessions = DescribeGameSessionsOutput.AddMember("GameSessions", _GameSessionList)
-
-	DescribeGameSessionsOutput_NextToken = DescribeGameSessionsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeInstancesInput_FleetId = DescribeInstancesInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeInstancesInput_InstanceId = DescribeInstancesInput.AddMember("InstanceId", _InstanceId)
-
-	DescribeInstancesInput_Limit = DescribeInstancesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeInstancesInput_NextToken = DescribeInstancesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeInstancesInput_Location = DescribeInstancesInput.AddMember("Location", _LocationStringModel)
-
-	DescribeInstancesOutput_Instances = DescribeInstancesOutput.AddMember("Instances", _InstanceList)
-
-	DescribeInstancesOutput_NextToken = DescribeInstancesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeMatchmakingConfigurationsInput_Names = DescribeMatchmakingConfigurationsInput.AddMember("Names", _MatchmakingConfigurationNameList)
-
-	DescribeMatchmakingConfigurationsInput_RuleSetName = DescribeMatchmakingConfigurationsInput.AddMember("RuleSetName", _MatchmakingRuleSetName)
-
-	DescribeMatchmakingConfigurationsInput_Limit = DescribeMatchmakingConfigurationsInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeMatchmakingConfigurationsInput_NextToken = DescribeMatchmakingConfigurationsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeMatchmakingConfigurationsOutput_Configurations = DescribeMatchmakingConfigurationsOutput.AddMember("Configurations", _MatchmakingConfigurationList)
-
-	DescribeMatchmakingConfigurationsOutput_NextToken = DescribeMatchmakingConfigurationsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeMatchmakingInput_TicketIds = DescribeMatchmakingInput.AddMember("TicketIds", _MatchmakingIdList)
-
-	DescribeMatchmakingOutput_TicketList = DescribeMatchmakingOutput.AddMember("TicketList", _MatchmakingTicketList)
-
-	DescribeMatchmakingRuleSetsInput_Names = DescribeMatchmakingRuleSetsInput.AddMember("Names", _MatchmakingRuleSetNameList)
-
-	DescribeMatchmakingRuleSetsInput_Limit = DescribeMatchmakingRuleSetsInput.AddMember("Limit", _RuleSetLimit)
-
-	DescribeMatchmakingRuleSetsInput_NextToken = DescribeMatchmakingRuleSetsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeMatchmakingRuleSetsOutput_RuleSets = DescribeMatchmakingRuleSetsOutput.AddMember("RuleSets", _MatchmakingRuleSetList)
-
-	DescribeMatchmakingRuleSetsOutput_NextToken = DescribeMatchmakingRuleSetsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribePlayerSessionsInput_GameSessionId = DescribePlayerSessionsInput.AddMember("GameSessionId", _ArnStringModel)
-
-	DescribePlayerSessionsInput_PlayerId = DescribePlayerSessionsInput.AddMember("PlayerId", _PlayerId)
-
-	DescribePlayerSessionsInput_PlayerSessionId = DescribePlayerSessionsInput.AddMember("PlayerSessionId", _PlayerSessionId)
-
-	DescribePlayerSessionsInput_PlayerSessionStatusFilter = DescribePlayerSessionsInput.AddMember("PlayerSessionStatusFilter", _NonZeroAndMaxString)
-
-	DescribePlayerSessionsInput_Limit = DescribePlayerSessionsInput.AddMember("Limit", _PositiveInteger)
-
-	DescribePlayerSessionsInput_NextToken = DescribePlayerSessionsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribePlayerSessionsOutput_PlayerSessions = DescribePlayerSessionsOutput.AddMember("PlayerSessions", _PlayerSessionList)
-
-	DescribePlayerSessionsOutput_NextToken = DescribePlayerSessionsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeRuntimeConfigurationInput_FleetId = DescribeRuntimeConfigurationInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeRuntimeConfigurationOutput_RuntimeConfiguration = DescribeRuntimeConfigurationOutput.AddMember("RuntimeConfiguration", RuntimeConfiguration)
-
-	DescribeScalingPoliciesInput_FleetId = DescribeScalingPoliciesInput.AddMember("FleetId", _FleetIdOrArn)
-
-	DescribeScalingPoliciesInput_StatusFilter = DescribeScalingPoliciesInput.AddMember("StatusFilter", ScalingStatusType)
-
-	DescribeScalingPoliciesInput_Limit = DescribeScalingPoliciesInput.AddMember("Limit", _PositiveInteger)
-
-	DescribeScalingPoliciesInput_NextToken = DescribeScalingPoliciesInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeScalingPoliciesInput_Location = DescribeScalingPoliciesInput.AddMember("Location", _LocationStringModel)
-
-	DescribeScalingPoliciesOutput_ScalingPolicies = DescribeScalingPoliciesOutput.AddMember("ScalingPolicies", _ScalingPolicyList)
-
-	DescribeScalingPoliciesOutput_NextToken = DescribeScalingPoliciesOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	DescribeScriptInput_ScriptId = DescribeScriptInput.AddMember("ScriptId", _ScriptIdOrArn)
-
-	DescribeScriptOutput_Script = DescribeScriptOutput.AddMember("Script", Script)
-
-	DescribeVpcPeeringAuthorizationsOutput_VpcPeeringAuthorizations = DescribeVpcPeeringAuthorizationsOutput.AddMember("VpcPeeringAuthorizations", _VpcPeeringAuthorizationList)
-
-	DescribeVpcPeeringConnectionsInput_FleetId = DescribeVpcPeeringConnectionsInput.AddMember("FleetId", _FleetId)
-
-	DescribeVpcPeeringConnectionsOutput_VpcPeeringConnections = DescribeVpcPeeringConnectionsOutput.AddMember("VpcPeeringConnections", _VpcPeeringConnectionList)
-
-	GetComputeAccessInput_FleetId = GetComputeAccessInput.AddMember("FleetId", _FleetIdOrArn)
-
-	GetComputeAccessInput_ComputeName = GetComputeAccessInput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	GetComputeAccessOutput_FleetId = GetComputeAccessOutput.AddMember("FleetId", _FleetIdOrArn)
-
-	GetComputeAccessOutput_FleetArn = GetComputeAccessOutput.AddMember("FleetArn", _FleetArn)
-
-	GetComputeAccessOutput_ComputeName = GetComputeAccessOutput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	GetComputeAccessOutput_ComputeArn = GetComputeAccessOutput.AddMember("ComputeArn", _ComputeArn)
-
-	GetComputeAccessOutput_Credentials = GetComputeAccessOutput.AddMember("Credentials", AwsCredentials)
-
-	GetComputeAccessOutput_Target = GetComputeAccessOutput.AddMember("Target", _SessionTarget)
-
-	GetComputeAccessOutput_ContainerIdentifiers = GetComputeAccessOutput.AddMember("ContainerIdentifiers", _ContainerIdentifierList)
-
-	GetComputeAuthTokenInput_FleetId = GetComputeAuthTokenInput.AddMember("FleetId", _FleetIdOrArn)
-
-	GetComputeAuthTokenInput_ComputeName = GetComputeAuthTokenInput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	GetComputeAuthTokenOutput_FleetId = GetComputeAuthTokenOutput.AddMember("FleetId", _FleetIdOrArn)
-
-	GetComputeAuthTokenOutput_FleetArn = GetComputeAuthTokenOutput.AddMember("FleetArn", _FleetArn)
-
-	GetComputeAuthTokenOutput_ComputeName = GetComputeAuthTokenOutput.AddMember("ComputeName", _ComputeNameOrArn)
-
-	GetComputeAuthTokenOutput_ComputeArn = GetComputeAuthTokenOutput.AddMember("ComputeArn", _ComputeArn)
-
-	GetComputeAuthTokenOutput_AuthToken = GetComputeAuthTokenOutput.AddMember("AuthToken", _ComputeAuthToken)
-
-	GetComputeAuthTokenOutput_ExpirationTimestamp = GetComputeAuthTokenOutput.AddMember("ExpirationTimestamp", _Timestamp)
-
-	GetGameSessionLogUrlInput_GameSessionId = GetGameSessionLogUrlInput.AddMember("GameSessionId", _ArnStringModel)
-
-	GetGameSessionLogUrlOutput_PreSignedUrl = GetGameSessionLogUrlOutput.AddMember("PreSignedUrl", _NonZeroAndMaxString)
-
-	GetInstanceAccessInput_FleetId = GetInstanceAccessInput.AddMember("FleetId", _FleetIdOrArn)
-
-	GetInstanceAccessInput_InstanceId = GetInstanceAccessInput.AddMember("InstanceId", _InstanceId)
-
-	GetInstanceAccessOutput_InstanceAccess = GetInstanceAccessOutput.AddMember("InstanceAccess", InstanceAccess)
-
-	GetPlayerConnectionDetailsInput_GameSessionId = GetPlayerConnectionDetailsInput.AddMember("GameSessionId", _ArnStringModel)
-
-	GetPlayerConnectionDetailsInput_PlayerIds = GetPlayerConnectionDetailsInput.AddMember("PlayerIds", _PlayerIdList)
-
-	GetPlayerConnectionDetailsOutput_GameSessionId = GetPlayerConnectionDetailsOutput.AddMember("GameSessionId", _ArnStringModel)
-
-	GetPlayerConnectionDetailsOutput_PlayerConnectionDetails = GetPlayerConnectionDetailsOutput.AddMember("PlayerConnectionDetails", _PlayerConnectionDetailList)
-
-	ListAliasesInput_RoutingStrategyType = ListAliasesInput.AddMember("RoutingStrategyType", RoutingStrategyType)
-
-	ListAliasesInput_Name = ListAliasesInput.AddMember("Name", _NonEmptyString)
-
-	ListAliasesInput_Limit = ListAliasesInput.AddMember("Limit", _PositiveInteger)
-
-	ListAliasesInput_NextToken = ListAliasesInput.AddMember("NextToken", _NonEmptyString)
-
-	ListAliasesOutput_Aliases = ListAliasesOutput.AddMember("Aliases", _AliasList)
-
-	ListAliasesOutput_NextToken = ListAliasesOutput.AddMember("NextToken", _NonEmptyString)
-
-	ListBuildsInput_Status = ListBuildsInput.AddMember("Status", BuildStatus)
-
-	ListBuildsInput_Limit = ListBuildsInput.AddMember("Limit", _PositiveInteger)
-
-	ListBuildsInput_NextToken = ListBuildsInput.AddMember("NextToken", _NonEmptyString)
-
-	ListBuildsOutput_Builds = ListBuildsOutput.AddMember("Builds", _BuildList)
-
-	ListBuildsOutput_NextToken = ListBuildsOutput.AddMember("NextToken", _NonEmptyString)
-
-	ListComputeInput_FleetId = ListComputeInput.AddMember("FleetId", _FleetIdOrArn)
-
-	ListComputeInput_Location = ListComputeInput.AddMember("Location", _LocationStringModel)
-
-	ListComputeInput_ContainerGroupDefinitionName = ListComputeInput.AddMember("ContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	ListComputeInput_ComputeStatus = ListComputeInput.AddMember("ComputeStatus", ListComputeInputStatus)
-
-	ListComputeInput_Limit = ListComputeInput.AddMember("Limit", _PositiveInteger)
-
-	ListComputeInput_NextToken = ListComputeInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListComputeOutput_ComputeList = ListComputeOutput.AddMember("ComputeList", _ComputeList)
-
-	ListComputeOutput_NextToken = ListComputeOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerFleetsInput_ContainerGroupDefinitionName = ListContainerFleetsInput.AddMember("ContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	ListContainerFleetsInput_Limit = ListContainerFleetsInput.AddMember("Limit", _PositiveInteger)
-
-	ListContainerFleetsInput_NextToken = ListContainerFleetsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerFleetsOutput_ContainerFleets = ListContainerFleetsOutput.AddMember("ContainerFleets", _ContainerFleetList)
-
-	ListContainerFleetsOutput_NextToken = ListContainerFleetsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerGroupDefinitionsInput_ContainerGroupType = ListContainerGroupDefinitionsInput.AddMember("ContainerGroupType", ContainerGroupType)
-
-	ListContainerGroupDefinitionsInput_Limit = ListContainerGroupDefinitionsInput.AddMember("Limit", _ListContainerGroupDefinitionsLimit)
-
-	ListContainerGroupDefinitionsInput_NextToken = ListContainerGroupDefinitionsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerGroupDefinitionsOutput_ContainerGroupDefinitions = ListContainerGroupDefinitionsOutput.AddMember("ContainerGroupDefinitions", _ContainerGroupDefinitionList)
-
-	ListContainerGroupDefinitionsOutput_NextToken = ListContainerGroupDefinitionsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerGroupDefinitionVersionsInput_Name = ListContainerGroupDefinitionVersionsInput.AddMember("Name", _ContainerGroupDefinitionNameOrArn)
-
-	ListContainerGroupDefinitionVersionsInput_Limit = ListContainerGroupDefinitionVersionsInput.AddMember("Limit", _ListContainerGroupDefinitionVersionsLimit)
-
-	ListContainerGroupDefinitionVersionsInput_NextToken = ListContainerGroupDefinitionVersionsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListContainerGroupDefinitionVersionsOutput_ContainerGroupDefinitions = ListContainerGroupDefinitionVersionsOutput.AddMember("ContainerGroupDefinitions", _ContainerGroupDefinitionList)
-
-	ListContainerGroupDefinitionVersionsOutput_NextToken = ListContainerGroupDefinitionVersionsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListFleetDeploymentsInput_FleetId = ListFleetDeploymentsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	ListFleetDeploymentsInput_Limit = ListFleetDeploymentsInput.AddMember("Limit", _PositiveInteger)
-
-	ListFleetDeploymentsInput_NextToken = ListFleetDeploymentsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListFleetDeploymentsOutput_FleetDeployments = ListFleetDeploymentsOutput.AddMember("FleetDeployments", _FleetDeployments)
-
-	ListFleetDeploymentsOutput_NextToken = ListFleetDeploymentsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListFleetsInput_BuildId = ListFleetsInput.AddMember("BuildId", _BuildIdOrArn)
-
-	ListFleetsInput_ScriptId = ListFleetsInput.AddMember("ScriptId", _ScriptIdOrArn)
-
-	ListFleetsInput_Limit = ListFleetsInput.AddMember("Limit", _PositiveInteger)
-
-	ListFleetsInput_NextToken = ListFleetsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListFleetsOutput_FleetIds = ListFleetsOutput.AddMember("FleetIds", _FleetIdList)
-
-	ListFleetsOutput_NextToken = ListFleetsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListGameServerGroupsInput_Limit = ListGameServerGroupsInput.AddMember("Limit", _PositiveInteger)
-
-	ListGameServerGroupsInput_NextToken = ListGameServerGroupsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListGameServerGroupsOutput_GameServerGroups = ListGameServerGroupsOutput.AddMember("GameServerGroups", _GameServerGroups)
-
-	ListGameServerGroupsOutput_NextToken = ListGameServerGroupsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListGameServersInput_GameServerGroupName = ListGameServersInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	ListGameServersInput_SortOrder = ListGameServersInput.AddMember("SortOrder", SortOrder)
-
-	ListGameServersInput_Limit = ListGameServersInput.AddMember("Limit", _PositiveInteger)
-
-	ListGameServersInput_NextToken = ListGameServersInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListGameServersOutput_GameServers = ListGameServersOutput.AddMember("GameServers", _GameServers)
-
-	ListGameServersOutput_NextToken = ListGameServersOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListLocationsInput_Filters = ListLocationsInput.AddMember("Filters", _LocationFilterList)
-
-	ListLocationsInput_Limit = ListLocationsInput.AddMember("Limit", _ListLocationsLimit)
-
-	ListLocationsInput_NextToken = ListLocationsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListLocationsOutput_Locations = ListLocationsOutput.AddMember("Locations", _LocationModelList)
-
-	ListLocationsOutput_NextToken = ListLocationsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	ListScriptsInput_Limit = ListScriptsInput.AddMember("Limit", _PositiveInteger)
-
-	ListScriptsInput_NextToken = ListScriptsInput.AddMember("NextToken", _NonEmptyString)
-
-	ListScriptsOutput_Scripts = ListScriptsOutput.AddMember("Scripts", _ScriptList)
-
-	ListScriptsOutput_NextToken = ListScriptsOutput.AddMember("NextToken", _NonEmptyString)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	PutScalingPolicyInput_Name = PutScalingPolicyInput.AddMember("Name", _NonZeroAndMaxString)
-
-	PutScalingPolicyInput_FleetId = PutScalingPolicyInput.AddMember("FleetId", _FleetIdOrArn)
-
-	PutScalingPolicyInput_ScalingAdjustment = PutScalingPolicyInput.AddMember("ScalingAdjustment", _Integer)
-
-	PutScalingPolicyInput_ScalingAdjustmentType = PutScalingPolicyInput.AddMember("ScalingAdjustmentType", ScalingAdjustmentType)
-
-	PutScalingPolicyInput_Threshold = PutScalingPolicyInput.AddMember("Threshold", _Double)
-
-	PutScalingPolicyInput_ComparisonOperator = PutScalingPolicyInput.AddMember("ComparisonOperator", ComparisonOperatorType)
-
-	PutScalingPolicyInput_EvaluationPeriods = PutScalingPolicyInput.AddMember("EvaluationPeriods", _PositiveInteger)
-
-	PutScalingPolicyInput_MetricName = PutScalingPolicyInput.AddMember("MetricName", MetricName)
-
-	PutScalingPolicyInput_PolicyType = PutScalingPolicyInput.AddMember("PolicyType", PolicyType)
-
-	PutScalingPolicyInput_TargetConfiguration = PutScalingPolicyInput.AddMember("TargetConfiguration", TargetConfiguration)
-
-	PutScalingPolicyOutput_Name = PutScalingPolicyOutput.AddMember("Name", _NonZeroAndMaxString)
-
-	RegisterComputeInput_FleetId = RegisterComputeInput.AddMember("FleetId", _FleetIdOrArn)
-
-	RegisterComputeInput_ComputeName = RegisterComputeInput.AddMember("ComputeName", _ComputeName)
-
-	RegisterComputeInput_CertificatePath = RegisterComputeInput.AddMember("CertificatePath", _NonZeroAndMaxString)
-
-	RegisterComputeInput_DnsName = RegisterComputeInput.AddMember("DnsName", _DnsNameInput)
-
-	RegisterComputeInput_IpAddress = RegisterComputeInput.AddMember("IpAddress", _IpAddress)
-
-	RegisterComputeInput_Location = RegisterComputeInput.AddMember("Location", _LocationStringModel)
-
-	RegisterComputeOutput_Compute = RegisterComputeOutput.AddMember("Compute", Compute)
-
-	RegisterGameServerInput_GameServerGroupName = RegisterGameServerInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	RegisterGameServerInput_GameServerId = RegisterGameServerInput.AddMember("GameServerId", _GameServerId)
-
-	RegisterGameServerInput_InstanceId = RegisterGameServerInput.AddMember("InstanceId", _GameServerInstanceId)
-
-	RegisterGameServerInput_ConnectionInfo = RegisterGameServerInput.AddMember("ConnectionInfo", _GameServerConnectionInfo)
-
-	RegisterGameServerInput_GameServerData = RegisterGameServerInput.AddMember("GameServerData", _GameServerData)
-
-	RegisterGameServerOutput_GameServer = RegisterGameServerOutput.AddMember("GameServer", GameServer)
-
-	RequestUploadCredentialsInput_BuildId = RequestUploadCredentialsInput.AddMember("BuildId", _BuildIdOrArn)
-
-	RequestUploadCredentialsOutput_UploadCredentials = RequestUploadCredentialsOutput.AddMember("UploadCredentials", AwsCredentials)
-
-	RequestUploadCredentialsOutput_StorageLocation = RequestUploadCredentialsOutput.AddMember("StorageLocation", S3Location)
-
-	ResolveAliasInput_AliasId = ResolveAliasInput.AddMember("AliasId", _AliasIdOrArn)
-
-	ResolveAliasOutput_FleetId = ResolveAliasOutput.AddMember("FleetId", _FleetId)
-
-	ResolveAliasOutput_FleetArn = ResolveAliasOutput.AddMember("FleetArn", _FleetArn)
-
-	ResumeGameServerGroupInput_GameServerGroupName = ResumeGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	ResumeGameServerGroupInput_ResumeActions = ResumeGameServerGroupInput.AddMember("ResumeActions", _GameServerGroupActions)
-
-	ResumeGameServerGroupOutput_GameServerGroup = ResumeGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	SearchGameSessionsInput_FleetId = SearchGameSessionsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	SearchGameSessionsInput_AliasId = SearchGameSessionsInput.AddMember("AliasId", _AliasIdOrArn)
-
-	SearchGameSessionsInput_Location = SearchGameSessionsInput.AddMember("Location", _LocationStringModel)
-
-	SearchGameSessionsInput_FilterExpression = SearchGameSessionsInput.AddMember("FilterExpression", _NonZeroAndMaxString)
-
-	SearchGameSessionsInput_SortExpression = SearchGameSessionsInput.AddMember("SortExpression", _NonZeroAndMaxString)
-
-	SearchGameSessionsInput_Limit = SearchGameSessionsInput.AddMember("Limit", _PositiveInteger)
-
-	SearchGameSessionsInput_NextToken = SearchGameSessionsInput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	SearchGameSessionsOutput_GameSessions = SearchGameSessionsOutput.AddMember("GameSessions", _GameSessionList)
-
-	SearchGameSessionsOutput_NextToken = SearchGameSessionsOutput.AddMember("NextToken", _NonZeroAndMaxString)
-
-	StartFleetActionsInput_FleetId = StartFleetActionsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	StartFleetActionsInput_Actions = StartFleetActionsInput.AddMember("Actions", _FleetActionList)
-
-	StartFleetActionsInput_Location = StartFleetActionsInput.AddMember("Location", _LocationStringModel)
-
-	StartFleetActionsOutput_FleetId = StartFleetActionsOutput.AddMember("FleetId", _FleetId)
-
-	StartFleetActionsOutput_FleetArn = StartFleetActionsOutput.AddMember("FleetArn", _FleetArn)
-
-	StartGameSessionPlacementInput_PlacementId = StartGameSessionPlacementInput.AddMember("PlacementId", _IdStringModel)
-
-	StartGameSessionPlacementInput_GameSessionQueueName = StartGameSessionPlacementInput.AddMember("GameSessionQueueName", _GameSessionQueueNameOrArn)
-
-	StartGameSessionPlacementInput_GameProperties = StartGameSessionPlacementInput.AddMember("GameProperties", _GamePropertyList)
-
-	StartGameSessionPlacementInput_MaximumPlayerSessionCount = StartGameSessionPlacementInput.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	StartGameSessionPlacementInput_GameSessionName = StartGameSessionPlacementInput.AddMember("GameSessionName", _NonZeroAndMaxString)
-
-	StartGameSessionPlacementInput_PlayerLatencies = StartGameSessionPlacementInput.AddMember("PlayerLatencies", _PlayerLatencyList)
-
-	StartGameSessionPlacementInput_DesiredPlayerSessions = StartGameSessionPlacementInput.AddMember("DesiredPlayerSessions", _DesiredPlayerSessionList)
-
-	StartGameSessionPlacementInput_GameSessionData = StartGameSessionPlacementInput.AddMember("GameSessionData", _LargeGameSessionData)
-
-	StartGameSessionPlacementInput_PriorityConfigurationOverride = StartGameSessionPlacementInput.AddMember("PriorityConfigurationOverride", PriorityConfigurationOverride)
-
-	StartGameSessionPlacementOutput_GameSessionPlacement = StartGameSessionPlacementOutput.AddMember("GameSessionPlacement", GameSessionPlacement)
-
-	StartMatchBackfillInput_TicketId = StartMatchBackfillInput.AddMember("TicketId", _MatchmakingIdStringModel)
-
-	StartMatchBackfillInput_ConfigurationName = StartMatchBackfillInput.AddMember("ConfigurationName", _MatchmakingConfigurationName)
-
-	StartMatchBackfillInput_GameSessionArn = StartMatchBackfillInput.AddMember("GameSessionArn", _ArnStringModel)
-
-	StartMatchBackfillInput_Players = StartMatchBackfillInput.AddMember("Players", _PlayerList)
-
-	StartMatchBackfillOutput_MatchmakingTicket = StartMatchBackfillOutput.AddMember("MatchmakingTicket", MatchmakingTicket)
-
-	StartMatchmakingInput_TicketId = StartMatchmakingInput.AddMember("TicketId", _MatchmakingIdStringModel)
-
-	StartMatchmakingInput_ConfigurationName = StartMatchmakingInput.AddMember("ConfigurationName", _MatchmakingConfigurationName)
-
-	StartMatchmakingInput_Players = StartMatchmakingInput.AddMember("Players", _PlayerList)
-
-	StartMatchmakingOutput_MatchmakingTicket = StartMatchmakingOutput.AddMember("MatchmakingTicket", MatchmakingTicket)
-
-	StopFleetActionsInput_FleetId = StopFleetActionsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	StopFleetActionsInput_Actions = StopFleetActionsInput.AddMember("Actions", _FleetActionList)
-
-	StopFleetActionsInput_Location = StopFleetActionsInput.AddMember("Location", _LocationStringModel)
-
-	StopFleetActionsOutput_FleetId = StopFleetActionsOutput.AddMember("FleetId", _FleetId)
-
-	StopFleetActionsOutput_FleetArn = StopFleetActionsOutput.AddMember("FleetArn", _FleetArn)
-
-	StopGameSessionPlacementInput_PlacementId = StopGameSessionPlacementInput.AddMember("PlacementId", _IdStringModel)
-
-	StopGameSessionPlacementOutput_GameSessionPlacement = StopGameSessionPlacementOutput.AddMember("GameSessionPlacement", GameSessionPlacement)
-
-	StopMatchmakingInput_TicketId = StopMatchmakingInput.AddMember("TicketId", _MatchmakingIdStringModel)
-
-	SuspendGameServerGroupInput_GameServerGroupName = SuspendGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	SuspendGameServerGroupInput_SuspendActions = SuspendGameServerGroupInput.AddMember("SuspendActions", _GameServerGroupActions)
-
-	SuspendGameServerGroupOutput_GameServerGroup = SuspendGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	TerminateGameSessionInput_GameSessionId = TerminateGameSessionInput.AddMember("GameSessionId", _ArnStringModel)
-
-	TerminateGameSessionInput_TerminationMode = TerminateGameSessionInput.AddMember("TerminationMode", TerminationMode)
-
-	TerminateGameSessionOutput_GameSession = TerminateGameSessionOutput.AddMember("GameSession", GameSession)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAliasInput_AliasId = UpdateAliasInput.AddMember("AliasId", _AliasIdOrArn)
-
-	UpdateAliasInput_Name = UpdateAliasInput.AddMember("Name", _NonBlankAndLengthConstraintString)
-
-	UpdateAliasInput_Description = UpdateAliasInput.AddMember("Description", _NonZeroAndMaxString)
-
-	UpdateAliasInput_RoutingStrategy = UpdateAliasInput.AddMember("RoutingStrategy", RoutingStrategy)
-
-	UpdateAliasOutput_Alias = UpdateAliasOutput.AddMember("Alias", Alias)
-
-	UpdateBuildInput_BuildId = UpdateBuildInput.AddMember("BuildId", _BuildIdOrArn)
-
-	UpdateBuildInput_Name = UpdateBuildInput.AddMember("Name", _NonZeroAndMaxString)
-
-	UpdateBuildInput_Version = UpdateBuildInput.AddMember("Version", _NonZeroAndMaxString)
-
-	UpdateBuildOutput_Build = UpdateBuildOutput.AddMember("Build", Build)
-
-	UpdateContainerFleetInput_FleetId = UpdateContainerFleetInput.AddMember("FleetId", _FleetIdOrArn)
-
-	UpdateContainerFleetInput_GameServerContainerGroupDefinitionName = UpdateContainerFleetInput.AddMember("GameServerContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	UpdateContainerFleetInput_PerInstanceContainerGroupDefinitionName = UpdateContainerFleetInput.AddMember("PerInstanceContainerGroupDefinitionName", _ContainerGroupDefinitionNameOrArn)
-
-	UpdateContainerFleetInput_GameServerContainerGroupsPerInstance = UpdateContainerFleetInput.AddMember("GameServerContainerGroupsPerInstance", _GameServerContainerGroupsPerInstance)
-
-	UpdateContainerFleetInput_InstanceConnectionPortRange = UpdateContainerFleetInput.AddMember("InstanceConnectionPortRange", ConnectionPortRange)
-
-	UpdateContainerFleetInput_InstanceInboundPermissionAuthorizations = UpdateContainerFleetInput.AddMember("InstanceInboundPermissionAuthorizations", _IpPermissionsList)
-
-	UpdateContainerFleetInput_InstanceInboundPermissionRevocations = UpdateContainerFleetInput.AddMember("InstanceInboundPermissionRevocations", _IpPermissionsList)
-
-	UpdateContainerFleetInput_DeploymentConfiguration = UpdateContainerFleetInput.AddMember("DeploymentConfiguration", DeploymentConfiguration)
-
-	UpdateContainerFleetInput_Description = UpdateContainerFleetInput.AddMember("Description", _NonZeroAndMaxString)
-
-	UpdateContainerFleetInput_MetricGroups = UpdateContainerFleetInput.AddMember("MetricGroups", _MetricGroupList)
-
-	UpdateContainerFleetInput_NewGameSessionProtectionPolicy = UpdateContainerFleetInput.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	UpdateContainerFleetInput_GameSessionCreationLimitPolicy = UpdateContainerFleetInput.AddMember("GameSessionCreationLimitPolicy", GameSessionCreationLimitPolicy)
-
-	UpdateContainerFleetInput_LogConfiguration = UpdateContainerFleetInput.AddMember("LogConfiguration", LogConfiguration)
-
-	UpdateContainerFleetInput_RemoveAttributes = UpdateContainerFleetInput.AddMember("RemoveAttributes", _ContainerFleetRemoveAttributeList)
-
-	UpdateContainerFleetOutput_ContainerFleet = UpdateContainerFleetOutput.AddMember("ContainerFleet", ContainerFleet)
-
-	UpdateContainerGroupDefinitionInput_Name = UpdateContainerGroupDefinitionInput.AddMember("Name", _ContainerGroupDefinitionNameOrArn)
-
-	UpdateContainerGroupDefinitionInput_GameServerContainerDefinition = UpdateContainerGroupDefinitionInput.AddMember("GameServerContainerDefinition", GameServerContainerDefinitionInput)
-
-	UpdateContainerGroupDefinitionInput_SupportContainerDefinitions = UpdateContainerGroupDefinitionInput.AddMember("SupportContainerDefinitions", _SupportContainerDefinitionInputList)
-
-	UpdateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes = UpdateContainerGroupDefinitionInput.AddMember("TotalMemoryLimitMebibytes", _ContainerTotalMemoryLimit)
-
-	UpdateContainerGroupDefinitionInput_TotalVcpuLimit = UpdateContainerGroupDefinitionInput.AddMember("TotalVcpuLimit", _ContainerTotalVcpuLimit)
-
-	UpdateContainerGroupDefinitionInput_VersionDescription = UpdateContainerGroupDefinitionInput.AddMember("VersionDescription", _NonZeroAndMaxString)
-
-	UpdateContainerGroupDefinitionInput_SourceVersionNumber = UpdateContainerGroupDefinitionInput.AddMember("SourceVersionNumber", _PositiveInteger)
-
-	UpdateContainerGroupDefinitionInput_OperatingSystem = UpdateContainerGroupDefinitionInput.AddMember("OperatingSystem", ContainerOperatingSystem)
-
-	UpdateContainerGroupDefinitionOutput_ContainerGroupDefinition = UpdateContainerGroupDefinitionOutput.AddMember("ContainerGroupDefinition", ContainerGroupDefinition)
-
-	UpdateFleetAttributesInput_FleetId = UpdateFleetAttributesInput.AddMember("FleetId", _FleetIdOrArn)
-
-	UpdateFleetAttributesInput_Name = UpdateFleetAttributesInput.AddMember("Name", _NonZeroAndMaxString)
-
-	UpdateFleetAttributesInput_Description = UpdateFleetAttributesInput.AddMember("Description", _NonZeroAndMaxString)
-
-	UpdateFleetAttributesInput_NewGameSessionProtectionPolicy = UpdateFleetAttributesInput.AddMember("NewGameSessionProtectionPolicy", ProtectionPolicy)
-
-	UpdateFleetAttributesInput_ResourceCreationLimitPolicy = UpdateFleetAttributesInput.AddMember("ResourceCreationLimitPolicy", ResourceCreationLimitPolicy)
-
-	UpdateFleetAttributesInput_MetricGroups = UpdateFleetAttributesInput.AddMember("MetricGroups", _MetricGroupList)
-
-	UpdateFleetAttributesInput_AnywhereConfiguration = UpdateFleetAttributesInput.AddMember("AnywhereConfiguration", AnywhereConfiguration)
-
-	UpdateFleetAttributesOutput_FleetId = UpdateFleetAttributesOutput.AddMember("FleetId", _FleetId)
-
-	UpdateFleetAttributesOutput_FleetArn = UpdateFleetAttributesOutput.AddMember("FleetArn", _FleetArn)
-
-	UpdateFleetCapacityInput_FleetId = UpdateFleetCapacityInput.AddMember("FleetId", _FleetIdOrArn)
-
-	UpdateFleetCapacityInput_DesiredInstances = UpdateFleetCapacityInput.AddMember("DesiredInstances", _WholeNumber)
-
-	UpdateFleetCapacityInput_MinSize = UpdateFleetCapacityInput.AddMember("MinSize", _WholeNumber)
-
-	UpdateFleetCapacityInput_MaxSize = UpdateFleetCapacityInput.AddMember("MaxSize", _WholeNumber)
-
-	UpdateFleetCapacityInput_Location = UpdateFleetCapacityInput.AddMember("Location", _LocationStringModel)
-
-	UpdateFleetCapacityInput_ManagedCapacityConfiguration = UpdateFleetCapacityInput.AddMember("ManagedCapacityConfiguration", ManagedCapacityConfiguration)
-
-	UpdateFleetCapacityOutput_FleetId = UpdateFleetCapacityOutput.AddMember("FleetId", _FleetId)
-
-	UpdateFleetCapacityOutput_FleetArn = UpdateFleetCapacityOutput.AddMember("FleetArn", _FleetArn)
-
-	UpdateFleetCapacityOutput_Location = UpdateFleetCapacityOutput.AddMember("Location", _LocationStringModel)
-
-	UpdateFleetCapacityOutput_ManagedCapacityConfiguration = UpdateFleetCapacityOutput.AddMember("ManagedCapacityConfiguration", ManagedCapacityConfiguration)
-
-	UpdateFleetPortSettingsInput_FleetId = UpdateFleetPortSettingsInput.AddMember("FleetId", _FleetIdOrArn)
-
-	UpdateFleetPortSettingsInput_InboundPermissionAuthorizations = UpdateFleetPortSettingsInput.AddMember("InboundPermissionAuthorizations", _IpPermissionsList)
-
-	UpdateFleetPortSettingsInput_InboundPermissionRevocations = UpdateFleetPortSettingsInput.AddMember("InboundPermissionRevocations", _IpPermissionsList)
-
-	UpdateFleetPortSettingsOutput_FleetId = UpdateFleetPortSettingsOutput.AddMember("FleetId", _FleetId)
-
-	UpdateFleetPortSettingsOutput_FleetArn = UpdateFleetPortSettingsOutput.AddMember("FleetArn", _FleetArn)
-
-	UpdateGameServerGroupInput_GameServerGroupName = UpdateGameServerGroupInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	UpdateGameServerGroupInput_RoleArn = UpdateGameServerGroupInput.AddMember("RoleArn", _IamRoleArn)
-
-	UpdateGameServerGroupInput_InstanceDefinitions = UpdateGameServerGroupInput.AddMember("InstanceDefinitions", _InstanceDefinitions)
-
-	UpdateGameServerGroupInput_GameServerProtectionPolicy = UpdateGameServerGroupInput.AddMember("GameServerProtectionPolicy", GameServerProtectionPolicy)
-
-	UpdateGameServerGroupInput_BalancingStrategy = UpdateGameServerGroupInput.AddMember("BalancingStrategy", BalancingStrategy)
-
-	UpdateGameServerGroupOutput_GameServerGroup = UpdateGameServerGroupOutput.AddMember("GameServerGroup", GameServerGroup)
-
-	UpdateGameServerInput_GameServerGroupName = UpdateGameServerInput.AddMember("GameServerGroupName", _GameServerGroupNameOrArn)
-
-	UpdateGameServerInput_GameServerId = UpdateGameServerInput.AddMember("GameServerId", _GameServerId)
-
-	UpdateGameServerInput_GameServerData = UpdateGameServerInput.AddMember("GameServerData", _GameServerData)
-
-	UpdateGameServerInput_UtilizationStatus = UpdateGameServerInput.AddMember("UtilizationStatus", GameServerUtilizationStatus)
-
-	UpdateGameServerInput_HealthCheck = UpdateGameServerInput.AddMember("HealthCheck", GameServerHealthCheck)
-
-	UpdateGameServerOutput_GameServer = UpdateGameServerOutput.AddMember("GameServer", GameServer)
-
-	UpdateGameSessionInput_GameSessionId = UpdateGameSessionInput.AddMember("GameSessionId", _ArnStringModel)
-
-	UpdateGameSessionInput_MaximumPlayerSessionCount = UpdateGameSessionInput.AddMember("MaximumPlayerSessionCount", _WholeNumber)
-
-	UpdateGameSessionInput_Name = UpdateGameSessionInput.AddMember("Name", _NonZeroAndMaxString)
-
-	UpdateGameSessionInput_PlayerSessionCreationPolicy = UpdateGameSessionInput.AddMember("PlayerSessionCreationPolicy", PlayerSessionCreationPolicy)
-
-	UpdateGameSessionInput_ProtectionPolicy = UpdateGameSessionInput.AddMember("ProtectionPolicy", ProtectionPolicy)
-
-	UpdateGameSessionInput_GameProperties = UpdateGameSessionInput.AddMember("GameProperties", _GamePropertyList)
-
-	UpdateGameSessionOutput_GameSession = UpdateGameSessionOutput.AddMember("GameSession", GameSession)
-
-	UpdateGameSessionQueueInput_Name = UpdateGameSessionQueueInput.AddMember("Name", _GameSessionQueueNameOrArn)
-
-	UpdateGameSessionQueueInput_TimeoutInSeconds = UpdateGameSessionQueueInput.AddMember("TimeoutInSeconds", _WholeNumber)
-
-	UpdateGameSessionQueueInput_PlayerLatencyPolicies = UpdateGameSessionQueueInput.AddMember("PlayerLatencyPolicies", _PlayerLatencyPolicyList)
-
-	UpdateGameSessionQueueInput_Destinations = UpdateGameSessionQueueInput.AddMember("Destinations", _GameSessionQueueDestinationList)
-
-	UpdateGameSessionQueueInput_FilterConfiguration = UpdateGameSessionQueueInput.AddMember("FilterConfiguration", FilterConfiguration)
-
-	UpdateGameSessionQueueInput_PriorityConfiguration = UpdateGameSessionQueueInput.AddMember("PriorityConfiguration", PriorityConfiguration)
-
-	UpdateGameSessionQueueInput_CustomEventData = UpdateGameSessionQueueInput.AddMember("CustomEventData", _QueueCustomEventData)
-
-	UpdateGameSessionQueueInput_NotificationTarget = UpdateGameSessionQueueInput.AddMember("NotificationTarget", _QueueSnsArnStringModel)
-
-	UpdateGameSessionQueueOutput_GameSessionQueue = UpdateGameSessionQueueOutput.AddMember("GameSessionQueue", GameSessionQueue)
-
-	UpdateMatchmakingConfigurationInput_Name = UpdateMatchmakingConfigurationInput.AddMember("Name", _MatchmakingConfigurationName)
-
-	UpdateMatchmakingConfigurationInput_Description = UpdateMatchmakingConfigurationInput.AddMember("Description", _NonZeroAndMaxString)
-
-	UpdateMatchmakingConfigurationInput_GameSessionQueueArns = UpdateMatchmakingConfigurationInput.AddMember("GameSessionQueueArns", _QueueArnsList)
-
-	UpdateMatchmakingConfigurationInput_RequestTimeoutSeconds = UpdateMatchmakingConfigurationInput.AddMember("RequestTimeoutSeconds", _MatchmakingRequestTimeoutInteger)
-
-	UpdateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds = UpdateMatchmakingConfigurationInput.AddMember("AcceptanceTimeoutSeconds", _MatchmakingAcceptanceTimeoutInteger)
-
-	UpdateMatchmakingConfigurationInput_AcceptanceRequired = UpdateMatchmakingConfigurationInput.AddMember("AcceptanceRequired", _BooleanModel)
-
-	UpdateMatchmakingConfigurationInput_RuleSetName = UpdateMatchmakingConfigurationInput.AddMember("RuleSetName", _MatchmakingRuleSetName)
-
-	UpdateMatchmakingConfigurationInput_NotificationTarget = UpdateMatchmakingConfigurationInput.AddMember("NotificationTarget", _SnsArnStringModel)
-
-	UpdateMatchmakingConfigurationInput_AdditionalPlayerCount = UpdateMatchmakingConfigurationInput.AddMember("AdditionalPlayerCount", _WholeNumber)
-
-	UpdateMatchmakingConfigurationInput_CustomEventData = UpdateMatchmakingConfigurationInput.AddMember("CustomEventData", _CustomEventData)
-
-	UpdateMatchmakingConfigurationInput_GameProperties = UpdateMatchmakingConfigurationInput.AddMember("GameProperties", _GamePropertyList)
-
-	UpdateMatchmakingConfigurationInput_GameSessionData = UpdateMatchmakingConfigurationInput.AddMember("GameSessionData", _GameSessionData)
-
-	UpdateMatchmakingConfigurationInput_BackfillMode = UpdateMatchmakingConfigurationInput.AddMember("BackfillMode", BackfillMode)
-
-	UpdateMatchmakingConfigurationInput_FlexMatchMode = UpdateMatchmakingConfigurationInput.AddMember("FlexMatchMode", FlexMatchMode)
-
-	UpdateMatchmakingConfigurationOutput_Configuration = UpdateMatchmakingConfigurationOutput.AddMember("Configuration", MatchmakingConfiguration)
-
-	UpdateRuntimeConfigurationInput_FleetId = UpdateRuntimeConfigurationInput.AddMember("FleetId", _FleetIdOrArn)
-
-	UpdateRuntimeConfigurationInput_RuntimeConfiguration = UpdateRuntimeConfigurationInput.AddMember("RuntimeConfiguration", RuntimeConfiguration)
-
-	UpdateRuntimeConfigurationOutput_RuntimeConfiguration = UpdateRuntimeConfigurationOutput.AddMember("RuntimeConfiguration", RuntimeConfiguration)
-
-	UpdateScriptInput_ScriptId = UpdateScriptInput.AddMember("ScriptId", _ScriptIdOrArn)
-
-	UpdateScriptInput_Name = UpdateScriptInput.AddMember("Name", _NonZeroAndMaxString)
-
-	UpdateScriptInput_Version = UpdateScriptInput.AddMember("Version", _NonZeroAndMaxString)
-
-	UpdateScriptInput_StorageLocation = UpdateScriptInput.AddMember("StorageLocation", S3Location)
-
-	UpdateScriptInput_ZipFile = UpdateScriptInput.AddMember("ZipFile", _ZipBlob)
-
-	UpdateScriptOutput_Script = UpdateScriptOutput.AddMember("Script", Script)
-
-	ValidateMatchmakingRuleSetInput_RuleSetBody = ValidateMatchmakingRuleSetInput.AddMember("RuleSetBody", _RuleSetBody)
-
-	ValidateMatchmakingRuleSetOutput_Valid = ValidateMatchmakingRuleSetOutput.AddMember("Valid", _BooleanModel)
-
+const ns = "com.amazonaws.gamelift"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var effYl,
+	eY99I,
+	evstQ,
+	eTjp6,
+	eQyxX,
+	e1SEu,
+	eFrOj,
+	eU4bY,
+	eqLic,
+	eGyaf,
+	eDKC0,
+	e6Z7S,
+	eeL2s,
+	emT3i,
+	ek0ie,
+	ezGMq,
+	eLHtG,
+	eR7C9,
+	eWYKF,
+	eqPmR,
+	eRA1m,
+	eFP5y,
+	e1u8g,
+	eGvjJ,
+	eQGIY,
+	e0fvd,
+	eRKMA,
+	eh4nV,
+	e5jhA,
+	ezXbj,
+	eDEni,
+	eVMjn,
+	eNeRj,
+	eWBvo,
+	egDmO,
+	eSSOA,
+	exMKu,
+	eaa4B,
+	epNaR,
+	ev7qd,
+	e6h7V,
+	eYAld,
+	eE1pv,
+	eigTy,
+	eipbZ,
+	e0DPZ,
+	eNzEf,
+	exgun,
+	eqXyZ,
+	eoSnk,
+	eyR66,
+	e9Vsg,
+	ewjll,
+	eaHX7,
+	eOyaT,
+	eO0Q3,
+	e4SLM,
+	e2VMi,
+	emTHy,
+	eYAmx,
+	eINyd,
+	e8Las,
+	e2TN9,
+	eAHYm,
+	eQZET,
+	ecM4b,
+	eBrNs,
+	e56bd,
+	ejpG8,
+	ecJDY,
+	etw3O,
+	eGowo,
+	eo1Ww,
+	eZ8YJ,
+	eNM4Z,
+	e3tqe,
+	eLTAe,
+	eK0L3,
+	e4Wra,
+	e03iS,
+	ev1Am,
+	eJAa1,
+	e68PZ,
+	eue6d,
+	eHAxG,
+	eQxuw,
+	eM9Sf,
+	eRUOV,
+	ewvUT,
+	eW4p7,
+	egNwS,
+	eqN8o,
+	eZtl0,
+	ettGA,
+	eRiU5,
+	eVLqV,
+	epgm8,
+	e7SAo,
+	eiRo9,
+	eWcre,
+	eyfPz,
+	eTZg3,
+	eTF9d,
+	e8A23,
+	edZFM,
+	e99uP,
+	e1FMs,
+	eenmv,
+	egtrb,
+	ea9pv,
+	eqRjK,
+	emE52,
+	ezhkq,
+	eOHPu,
+	emU9Q,
+	ecEUM,
+	eDnqr,
+	eKQUQ,
+	eSfHb,
+	elAKJ,
+	e7vY3,
+	elEac, el3tL, erlwR,
+	eItWa, e2apX, eCWFE, euHOU, eQ5Ae, eoy4n, eKPdt, e2NOq,
+	etB58,
+	epE3o,
+	eObfU,
+	efr3J, ezQ5h,
+	e5dau,
+	efYki, eIAkK,
+	ef76V,
+	eVNik, eZ7HO, eC0q3, eWd0S, eM7Og,
+	e9cYs,
+	exzzn, eGqcZ, eECgY, e6xMb,
+	e3Bqt, eUXol, eFIAJ,
+	eKKns, eEKMq, eyLBU, eD2Dk,
+	elg0s,
+	e85oR, eyaSy, e2PIV, e2dhI, ejFM3, ehtvh, eYunF, eNEEe, eCIcu, eYHQB,
+	eDVLN,
+	eF6Xv,
+	eUXvr,
+	eTHo3, eVVgf,
+	etbCH, eGcmK, eaT1z, eOik3,
+	ebHT5, eSjeh,
+	eApBQ, eMo8Y, eVD2o,
+	eh8dG, eqJWm,
+	eohVK, eQ1Qw, e0xiG, emfWB, ecMoY,
+	eDaP7, eJTK2, eACa2, eWtp5, eex14, eDfso, ei9WT, eoG7z, eiU3J, eUjCM, eTXGK, eiry2, eJx1J, emH8L, eVvXe, e4Fdm, eylc2,
+	eJzNf,
+	elxzX,
+	e8lPX, e8DLX,
+	ehfi4,
+	ejn6s,
+	eUqIk, e37ew, eBe8Z, eQnXB, exf7A,
+	ei1z0, elOBc, epEYa,
+	erXRE, eNc7w,
+	eehJu, ecVUf, ecS8O,
+	eQ1Hj, eojts, e516c,
+	emB80, eMUtN,
+	eHR9R, ei5MI,
+	e66fs, e8t7n, er2UE,
+	edO7z, eeFZx, eELtk, eWi0j, ehrPM,
+	egjzK, e9nP8,
+	e3gdK, eerpe, e0AGG,
+	e70lO, eXbAe,
+	etP9d, e2RVk, eW7L2, ePEKT, eXKvc, eRvaR, evBOI, epFQR, eQkGA, ejrF8, emFyR, eZSYb, eXGZ3, evuVr, eEJFg, eX73m, ec0WL, eER9f, e0pgz, eamyq, euSoY, efx14, eJ3nJ, eh5wJ,
+	eaGgM, eVQBq, edQit,
+	e00RJ, elpQM,
+	eQsIX, eByNz, eqkUf, exkwv,
+	e8pil, e6G0e,
+	eK9pv, e1UPM, e95l0, ekGyi, ehnHi, eCqNf, e4DJq, esXN7, eKQHI,
+	eowDA, eydU0,
+	edw5Q, ec3om,
+	eWyUA, eOctC, epv5p, eSihi, ebXlZ, eRWKu, eFfpa, edpxU, ecr6p,
+	ecUi5, esg43, eDTko, eqiCS, eEThy, eIzbL, eUU9G, ekyTD, efknq, e1CMN, eC4Y1, eiuhN, e9lCx, eGJIa,
+	eFYJx,
+	eJoRR, e7y16,
+	emyUM,
+	elHkq,
+	eH8ij, eyDdy,
+	e4otA, eZStc,
+	eHSyb, esXeZ, eLBaC, ecM6d,
+	ewYg8, eaESa, eapx8, e4NKa,
+	eqda4, eDXb9,
+	e289u, eyOHH, edmzj,
+	eXIVJ, eTcfu, e7W8U, eToqj, eE3Sr, eLfW4,
+	e4K79,
+	eALpo,
+	eBecL,
+	efdu7,
+	eomaD, eM08T, eO6dx,
+	eAXdD, expJ1,
+	e7Gou,
+	ezAxi, eDn7Q, eGIeq, enMim,
+	eKgPg, e2Tij, ex4u5,
+	eqACW, eGvFe,
+	e6wlA,
+	eoSyD, ew94Y,
+	eFngv,
+	e9BMY, eGAJA,
+	e0YW7, eX788, ep2HJ, eici6,
+	en6Li, eUKWV,
+	eu2ck, ernqo, eFw8G, e6EOj,
+	eievx, edFxP,
+	eoUOT,
+	e1aJe,
+	emUId,
+	eabdC,
+	e9CNY,
+	eKuCl,
+	eFfXb,
+	e6RCV, ebNFz, e04FX, eLfG9,
+	eroyH, e3vzQ,
+	e0tVl,
+	eTRLt, e8Dio, etKFV,
+	eCq1b, e4M1I, e66UI,
+	ePj2I, ewkb7, eoYQG, evs3N, eDF3x, eD3CB, eHYxC, e3Fpr,
+	epkL9, ePk53, eeuvm,
+	evQyh, eRZX4,
+	eIaCg,
+	ebfed,
+	ey7ad,
+	eS5Cm,
+	eGg87, eqB0M, e3QoG, exJ9G, e6ors, eXWeU, ejHdY, ebT93,
+	eljI2, etzlH, eeCVl, eIud6, eCPfF,
+	eRYGj, eYjqN,
+	eqoey, etwHh, eXfnO, e4ZM3, exc2x, eR6Es, emCFK, eWVkV, eh9G1, eG7j6, eWZGS, e7o23, emUw1, eOMZl, eN3cM, eTv53, ee3Yu, eWHsF, eQAGS, eXsE8, eIZrx, ejS77, eiZ8a, e5lZx, eqWhk, eoaeG, eusX4, eAKPb, e4ggh, e5EVf, et5xP, e3XKm, ePzk5, eAZaY, eCvmS, e7d0f, eQnLL, eLWQk, efwWl, eV4VV, ebEKW, eDpv0, eo21N, eBDp3, epI4f, ekBoS, e0lOb, eKgrQ, eXu3N, eLE4F, eUMyX, eRuRR, ePZNL, eu4dW, enVXN, e429h, eWZs8, efSqV, eTXsd, elkP2, eHzCx, e6nfV, e2kG6, eIMdQ, el4lP, ehdIW, eHNCM, ehHuj, etGPt, entv0, eF9yH, eIffK, e0MsX, ePg55, eCpox, e3bWe, eoqHP, eyQZd, eEtBX, e0plA, eNnOF, eaXdU, ejIxt, eH92z, eaOYN, eMXEU, e5MA4, eZhOL, exjzb, eKVeY, eFGTu, ejgtE, e3gEY, e9mRI, eTQQ1, ePOtO, ex0Ls, enrSl, eQ6KT, eWLeg, eQnmQ, eZ30a, ekSlQ, eh36E, e6GkM, eAUp6, eWHOL, eAggL, eO4Yi, eNtYw, e2yzc, ecVC4, eMAud, eTiHx, esfdh, ekVeq, ewK9A, eCjPS, eIDl6, eGhKG, e4aGw, eN2Dm, eQ61H, eqb0B, eHEmV, eKJ2p, ezyZC, euJVQ, eNoZL, e0v0q, eolgm, e4MeZ, esFzA, eYMmK, eU11p, e8KJH, eGwla, eYRH2, eOVfK, efg3V, eLgqC, e0eqY, e2Jan, etZsJ, eCeTl, eABiz, etaOL, eCxZF, eTMtp, et4Vt, eWeoI, eWl7r, eDFp4, eca1n, e9sgH, e8AgX, eyrGt, eEzgK, e653s, eIdcp, eW3lS, eCTJG, ekvli, en1gJ, eWxcv, eLPQV, e9OYV, eyQnX, eTUiU, eX3D8, ekPS1, eyemR, ew4uP, ejBil, eVxZU, ea8i3, edic6, eppxu, eP9xp, eprW6, e7dtA, eLmQ0, egbjv, eQke9, e0wAT, edwZM, e35MM, eYVr3, e7ZFO, esTne, es156, ew2Tg, eYRle, eRqMw, eEIzg, eMw1K, eOKxE, e1Ys7, ecSA6, ewHmD, euYWa, eVqxm, ekzW3, eyjgt, e4LVv, epLWV, e81nX, e5gN0, eyDjI, e6TSR, eFFxK, eMWyy, extao, eSH3C, eipZu, eed5c, ehhH5, eceGD, eQTFX, ekMnf, e7tCN, eqkmC, eRxnK, ev43M, etLow, eFoaW, eggeQ, eKqYY, e1E4m, e9ORA, eKs8g, eZT6t, eTQ8X, e7MJy, exqlA, ePxte, eFsRr, eSuWY, e9slQ, eoGo2, eTkJ9, eerAp, eFj2J, eDzn1, eGr5U, eIDCx, eC8uk, e4gRm, eqGtc, eLg9z, eQlR7, epIy0, eNMr0, eIbe5, efNhL, emnhg, ezfgC, eUXoS, ehNYH, edaHP, erfz7, emgIc, eZK34, eX5Cp, eihSz, ePx4A, eil73, e9XPx, ebgzr, eBNql, eKEKC, ek8M6, e2yuh, eonz0, eTlnj, e5qdv, eDrjn, ejm91, eaUZ9, eHeY7, eg3JG, eVDZd, eFOFq, ejRqQ, eH81c, eamzO, eoMKM, eKoGN, eZEJD, e7VRz, evjIV, eoiAp, eSKEa, e2oBg, e7Th9, e8EUb, eiNRE, erysu, e4IOC, eonSg, ewVDt, eAxqK, ecwy0, eBUpX, eAu8U, e91ql, eR3VY, e1eDU, eWzLH, eh0GJ, eWfDz, eZyxA, eEWht, ehPma, eSyTT, e9v7f, eZ9EK, emqgR, eJzFk, eqzNj, eYkb5, ecdb4, egp8v, eKHWi, efthI, enUfM, exYYv, e5biQ, eJhQa, e6TZY, esIuQ, eqqAp, e0YZQ, euRrg, eNjOw, ekPU9, epc7c, eNLBe, exw8d, eFIFL, eXW63, edq0O, eERWK, eSCw5, eintu, ekZkK, ePaKU, eI8ay, eHybQ, ezj8K, eeDrR, eddSX, eqnmX, eDXVk, eOx3V, eoiyb, ec9Rk, e3ouL, eK09a, eK5vI, evRu2, euI4w, et83a, ec1HV, eGeXx, elYuv, eKJjk, eFd0t, egcU9, eT7Kt, eqdNZ, ecSaF, eTrth, eLfBe, eJ4uU, ecqRW, ezxA9, eCIdA, e0OSz, eBrFC, e1mHW, eL4Ae, evzjN, elFeP, eOxvU, eMtku, eSWsE, ekpV1, eC8B2, enmHG, ePbiq, ezbxw, eVDnd, enUvJ, e7hNB, eZz3u, eCMde, eJzVf, ef80l, eO3eP, eEth1, eboMT, e2gNR, eppoP, ewXQ5, eTHmj, ejK3U, eneqE, ewYw3, eikGd, ekR1Z, ePyJ4, eGSsj, emftB, eiGVt, e2c6w, eQJ5b, es2JD, eRs5U, et7wI, eWx3W, e8IhM, eRLTP, eOxHj, e1BiF, eQCf5, efdEJ, ecSTg, ehKIY, e6KOl, eojJY, eTkeD, eEkSs, ezaYB, eraRT, e0UTU, eJ3ya, eNzHm, evqlM, eoEhM, e2S0t, emiC0, ee4jX, eAa1c, ejAkQ, ehGcQ, eYIrP, e751u, e0OhN, eO7rH, e42Uz, eiS0a, ez5sN, evMXa, es08O, eJvjm, e7WBs, e5oS9, enlmt, ecUeO, eL18Z, ev4x9, eku6l, ee2Lb, eoxIC, ejwuT, eNVbq, eC6hU, eunqX, eRsaO, eFEQ0, elp2d, eUwMv, ee2g9, eWlQr, e0WJF, eaCij, e9ZeJ, eqBkZ, eQso5, eyO4U, ekM9Q, eUTv5, ef7El, eQhy4, ej03D, ehGuB, e1RCI, eUi9t, eVCFF, eMiR0, eswS4, ekySi, eiTFt, eWZmy, ep21a, eHaa7, ej1AS, ejI7r, eHwXh, eDSwk, eGTIY, eNFsq, eexAT, ecwli, eVqSt, eiMDw, eu1lM, eYB83, eq6uN, eBgx6, eELKW, eTodY, eZK3V, e7CuZ, eHlrj, eFXkd, eyGah, ea8Ku, edO9T, evmt6, eFWTa, eQ8hz, erYqp, eCLyL, eNBtM, efiwQ, e3Lse, eN1w3, ewum0, enmFt, eeNtZ, e26Jo, epN9H, ejEvi, eoZVq, eR1yk, egUJx, efWyY, eAuQ0,
+	eo44t, ehjFq, ecfMr, ethbJ, ePuJv, ej4qB, ekW69, eudLe,
+	eHSgZ, eN6tL, edO2M, efNwu, ezfd0, etrMh, eiSEO, eQqwM, eLb3E, e0RrD, enm0W, ermBo, eZeoR, e2hDG, enQ4y, eALsn, emVZV, eK6ro, eq6KQ, eAPk2, e3gat, eZZ53, ebXnG, eTg2o, ezzou, eGVk3, eykVt, eLoZU, e7PWW, eCxyl, eXGFS, euHx7, euIft, erJnV, eKbID, eVkhj, e1EDe, eyONO, eXace, eLHkW, eQqbH, esVx9, ezv7g, e9qoe, eFolB, eJEHf, epEOJ, es9Rx, ePfDa, eaYAh, ex8NT, eXV8o, eFLLO, enAQR, eHLg4, eF19v, edbdf, eM01M,
+	eOA8O,
+	erinv, eBhAA,
+	ezLpD, erXVe,
+	eXrWN, en1p9, egRl9,
+	ekdH5, eVbMH,
+	eaOiX, eVkXF,
+	epH6Y, eIhUd,
+	eXvSV,
+	eXuHA, edibY, e3ZP0, eaDaY, e9zzv, eNVfd, ewmWL, ey1vC, eMqYl, eyYmy, erf5v, eVmVp, ex5aI, eZ829, eMu7r, e0QOC, ezw5j, eTLC3, etdG8, e3ilt, eJXKn, eFaxe, eYaxh, enMtD, eWTwn, ednOA, eTETq, e2XSF, eD9vX,
+	em8PZ, efu0P,
+	ee0Ir,
+	enKLp, enE0q, eX3HK, eHaAT, ey7yq, ege1k, es4kn, ezWeF,
+	eexke, eaO0w,
+	eJCgi, ek2gO,
+	eFXDl, eVgc1, eNy8c, eoEzp, exfWZ, e4aFs, eHn8r, eI3F5, eSleR, eH6I2,
+	eCQ0X, eWAXM,
+	egFJB,
+	ePaEo, e7yj5,
+	ecMLI,
+	e19np, e1pJo,
+	egg4d, euotg, eJtSn, efaDM, e4GJE, eRrbm, eL2m6, eI9qo, e7NZr, eQWdz, eDDr3, etrvv,
+	eUlBT, eEXGW, eLevy,
+	exiuy, einxc, e3AT0, eChMD, eTTTq, empLP, eJI8V, euEU8,
+	eBSuZ, e2aG0,
+	eKgBM, etgHA, ecWXK,
+	eCA4B,
+	e1gvS,
+	ej92l,
+	ewtJU,
+	eD41l, e0nZs, eWCiX,
+	eVXEQ,
+	e68bq, eiFOO,
+	ePLpl,
+	eWKOM, e2Ndn, eSsKT, eSU3n, eD3rn, e7kz3, erQ2N, ePfk0, eepvU, ebv8X, egcWp, etM0d,
+	e7v5H, e2bhk,
+	eN8CS,
+	eRqan, eTMTH, ek9cm, ev8Il, ewn8E, e8BGy, eOAtZ, ebLxj, eHoJO, e01rc, ebpZN,
+	ec4qO, e4x0k, esg58, e64MN, eUma9, eZW1l, eFlYp, egKbI, ecF0Y, eMZPv,
+	eddNS, eTvuP, eeQzX, eppGi, eV2d2,
+	eRhkJ,
+	eXG6w,
+	eEfBh, e5hXW, eEogr, eMJSc, eOPRa, eowic, eTUw6, ebxUJ, eCoZP, e8ka2, ecyLj, ezHI5, eW3Mq,
+	eqxId, erq82,
+	eNacO, eStlC,
+	eMi3S,
+	exRkI, e3imS, e9DFt,
+	eULBL, eS708, eGDam, e7NDh,
+	ei42z, edd7c, eG3aL, e0FBc, eGQ9x, eWoYl, eYjFc, e38xH, ecR39, eSzAf, ejc2c, eFc2v, eDcSX, eDKRn, e5YGi, e00QU, eB83l, efwBs, ervXm, eg5DC, eHYTA, e1IQC, e9E6p, ecTL1, emude, eJjcd, etWDi, ehqKX, eis7s, ejf4M, ewBLJ, e8zUF, ez6fK, eXNaw, euqnN, eRQX9, eqxth, eUKVF, eqMFp, eJRqn, ez0uX, elUio, ezae4, ey3OI, e2Ht4, eQS5P, eTJEj, ec9Xk, enqW9, exAE3, eSrAB, ev61U, e4oim, e6aL9, eIumi, eJ9cM, e85Tp, eZQm7, eo1Wo, egoV3, ejMGl, eDx7y, eY0Sg, eUzOo, e1Nl6, erHVa, ebT1F, e5DjR, eDPP5, eU8Wz, e4WKz, eTWGf, eQWu0, eA2wK, eDn5i, euMEj, eM6Q8, ekvhw, ePVck, ezKWy, ejUQU, ebzab, eBZSi, eV79z, eqhT1, eyd4I, eZHoR, eyvlK, eVFvZ,
+	e7Gfw,
+	eL2i0,
+	ehGAy, eSubh,
+	eDkPv, ehn40, e1JHE, eStOk, emBoQ, eeOLo, ecgRE, e3pjf,
+	e3GpX, eH5i2,
+	e7LIW,
+	eU5xb, eCMGG, efD8B, e84Nb, ehomO,
+	e3TUJ,
+	eo6qp, eWBE3,
+	ee16h, evgDU,
+	eS4mO, ecmof, eo4N2, eF46S,
+	eyNm5, ebNVx, eHRrS,
+	eaaeY, eNmZI, ezLye,
+	erV80, eLQIT,
+	eWUB1, evDr8, elnbd,
+	eTkyh, eBNU5, etPp7, ej7Ne, eN7QI, evXa5, eJOiH, exVTk, eIPo0, elwgd, ecrqO, ebmA7, e4Dmc, ei4FB, eyVx5, eVeJj, efSQM, eojJt, elcKk, e3Z1O, ejGFz, eFPYH,
+	eR7NP,
+	ePYYe, eIdkI, e6Un9, ewLYO, ehvkV, eTe8g, eI3NI,
+	eWLGL, eRiLy, ecWKd,
+	erMIa,
+	e1jW8, eb6vf, epcsl,
+	enpAB, eRcOe,
+	eBEqo, eDFmo,
+	ePIxq, eqteF,
+	e2TXE, eroqR, eU2pP, e0um1, eWcmC, ebxwk, erp2D, eVXWd, eXYmH, ecfUv, eewLk, eKnOR, eNdfb, enhZn, eInJM, eYVG6, ewvPp, eIB4l, ekhyJ, eVeGP, etMvU,
+	eTxPm, eH3EG, elsyc, ejckC, eAmzx, exaKw,
+	exBJT, e4dHm, eyuTR, epeQI, e2uzv, eXi1Z, e9udj, eVWu3, ebIIr, eMa9w, eXAlE,
+	e9CDy,
+	ewgCb, e8ddT,
+	eVzTz, eb9Rw,
+	esOjg, eIHsd,
+	eGV1P, eAYIT,
+	etG3x,
+	eIHP7,
+	eymAk, e75VU,
+	ehDRP, ewK8b, eNs9t, emUY9, e09RR, enhDF,
+	efNVv, e8h7e, ew79q, eTBm2,
+	eXW48,
+	e8CHn, eTT2m,
+	eoggW,
+	eKQYX,
+	ekKj0, eYZoF, eckDd, e3GTK, ekI2W, eEV49, eXVec, eMJmm, eiPJN, ebWiV, eqcx9,
+	exKsC, e3yIw, ehvXZ, eIZkV, e5Lw0, eDaPx,
+	e6j8I, eEViM, eiwiA,
+	e6SwU, elpNC, ewFwm,
+	eq1lM, e2El6,
+	eIBhK,
+	eoo4W, e8beU,
+	eGjA4,
+	egCmU, eKyRx,
+	egriZ, eXLxs, eGO2z, eedGt,
+	eaffA,
+	eyoPS, eJENV,
+	eKP4i, ehtNz,
+	ehaWb, eUFm9,
+	eZR0K, eiqIo,
+	eo9yo,
+	eaDJr, eZihI, eNjHC, ew2kF, eX9mI,
+	e4GS6, ezg1x,
+	eT6Mg, eHwWI, euM3Y,
+	elQxV,
+	ehaVt,
+	eZDbb, eK3Nk, eB3VA,
+	eKldR,
+	e0AOg,
+	epo1o,
+	eYaXn,
+	eq0sB, eWaj4, ezZDc, eJiYx,
+	eZiYz,
+	eeC8n, eSrIW,
+	eRosO, egcSW,
+	e09Dt, ek2rL, en7XM, e1ce6, eLzcg, eihbX, eaPnw, eeGUH, ezVee, eMnUN, eBwvg, eb2Ci, e2G2u, eegD7, eDWk5, e6kJr, eU7XX, e5tm7, e3GLt, eJnwN, e8IF7, en23V, eQ6Sl, eruC2, eNgFE, efXUu, eQo7j, e4jdC, ei3NG, eaiGH, eJdLo, e0SOr, e8vD1, ePxoA, eSk2D, eF3Or, esFVL, eNMy2,
+	eiC2Y, elvXR,
+	eS4MH, ekPrx, euB5L,
+	ej04g,
+	ePMF8,
+	eW4sP,
+	e1xRl, eZPlI,
+	ePN4G, ed6QH, e6ES9,
+	eBu3H,
+	ehlCK, ekrBt, eJqdz, e7MBV,
+	ewU2a, e6Flm,
+	ejjN4, eZHWB,
+	ejytD, eplEe,
+	eKuVg, emCwS, eYAzN,
+	eiMiw, eZiWO,
+	evnSc, eOI8p,
+	e1RrY, ernkH, e1x30, ea8sZ,
+	ekvGO, eKG7X,
+	ezdHX, ehvQM,
+	ebdez, ex5vQ, eWKYW, eZ9l5,
+	ejrei, eBb3q,
+	eat1o,
+	et2C6, e0Uym,
+	eNHzv, e4GbN, e4OcH, elqz5,
+	euPbF, eJTxa, eQOpY,
+	eUd81, eyx4e,
+	e6vJ2, ekNYC, eJWPc, eeRzP,
+	ef18G, eYakv, eQBQJ, eDwHZ,
+	eUBqE,
+	evQjq, ebbqf, e1Yb9,
+	eQKmq, ePMWz, eK2vU,
+	eXGX3, ehftw,
+	eeyPw,
+	ez47V,
+	eEXWo, eJF3H, ekGry, ejwHX, eqCof, eHYCV, ewDqN, exVsQ, eRcZM, e8twE, eRKuP, e34pS, ekb3i, eWV3s, eAcrK, eeRe4, edTMr, ebU9n,
+	eW02G,
+	eSQ8p, eZJH9,
+	e2vrS,
+	ehoM7, eBw1b,
+	e8Lot, eGIxi, eYpF5, ed4b4, eVUcS, ehObN, eZqhb, eLqLn, ect1E,
+	eUAfK, eQMK3,
+	egjgB,
+	e0khe,
+	eO3uV, ePX0u, eQTn4, er3Xs, eMlok,
+	e7s4X,
+	eqXk9, eQlUp,
+	ek9yd,
+	eZ673, eIPfp,
+	eatol, eZDxs, e1GhV, eduHY, eRbmN, eDxip, enK5o, eYeRY, eBMT8, eQDtX, eyy7r, eJf1z,
+	eE4CJ, e9w21,
+	eXJwI,
+	e7d5m,
+	eX8Yc,
+	eotyR,
+	egL2T, e8vKE,
+	erBCY, egQix, ez4Yo, eFOph, ez8Rl, emdrQ, eOahO, ersTR, erxdo, eqEXM, eEVGZ, ekKTW, eV1Xz,
+	eYaEj,
+	eDnYt,
+	ejl8z,
+	e5PaG,
+	e7QJu,
+	edFVp,
+	eHbo5,
+	eUZ48,
+	eBZJ6,
+	eoXX2, eXmQ2,
+	eSOvg, erLdz,
+	exe8z, eTwYW, eCYCQ, eYGqe, eCsWH, eGrEQ, eQ6bs,
+	e4hBh, ebIRB,
+	esRhh, eOsUU,
+	ekpCt, e2a6R, eFbPX,
+	eYP8D, eLauF,
+	evicM, eaEiX, eMrLH,
+	ewP7H, eFHQM, ehzyz, epBDk, ewdZz,
+	ePihP, eEuJh, eF6S0,
+	eyN4K,
+	ezagE, edoqW, eD6lC,
+	evsJ5, eB7zb,
+	elcae, ey6yE, epVL3, e2Wu4, eKgNq,
+	eSA3g, eSQLP,
+	eOrBU, ezGhI, e6Ry1,
+	eEIXd, eikXb,
+	eMQAH,
+	e6NdJ, eQTgQ, eM1vf,
+	eKh40, e0exX,
+	eWIgQ, eC27B, e7TFr, eLc36,
+	e35jW, egado, eVJeC,
+	ecfVH,
+	e5Sxg, eEtrI,
+	eB46D, eneiW,
+	eoTCu, e5ayU, ehsYg, ez1KR,
+	eVvjH, e8msx,
+	eTXiE, eZLnw, eEdM6,
+	ekTwG, e47rW,
+	eOzDH, eoHXG,
+	e7p3z, el6Wt, ecgk4, etNXb, eWHZv, e4Pow, eUQHn, eccj1, eAlO3, exNWp, eQKtB, eSkie, ezHIp,
+	eH1L9, e7uod, e5ulH,
+	eQ3TJ,
+	eM4vr, e48vd,
+	ezztf, e05eA, eyyUK, e131W, ekCM9,
+	eKfar, e5MlY, eScsb,
+	e6r39,
+	e3j1L,
+	ek9Kr, e6ip0, eEWLs,
+	e4nWt, eGLsl, eT4Aq,
+	ewER1, efMmg, eFnKJ, e1IYs, ezcx4,
+	eJdZE, eOPdO,
+	eGhb0, ehrDV, eU29Y,
+	eurZC, eoiHP,
+	egAQT,
+	e8DPm,
+	eqYpu, ewzcZ, edlTv,
+	eaVq3, eP6OD, e9X8Y, eKghS,
+	eXXqN, ejaaE, eobQS,
+	ej0F3,
+	eDApP,
+	e9wXD, e77Mj, eucKX, eiOXO,
+	eKK2D, e7pfB, eml1n, eZ3rR, eQiYr,
+	eiCBE,
+	ejSc1, eumeH, eIQQR, eRmIB,
+	edUAJ, ecLpA, eGcAg, e7u57, efXOc, eQDAm, eXafa, e0oW3, ef6td, eeNFy, e3J2r, eVC3O, ey8Jj, eDQMj, efLQz,
+	e8vGH, eI70X,
+	eLQ63, ea7kS, eQWvW, ejbN2, ekxe3, eCIeF, engV6, e3JCA,
+	erx2R, eZlha, egZz8, eDZab, e3xHk, ec9WN, eOyQF, eWCgU, ecucK,
+	egSnP,
+	e7G6D,
+	epCFY,
+	eE0ZW, e80x6,
+	eNGmT, exFAu, eEGkN, eOkb9,
+	eUCae, ewNIF,
+	etBNW,
+	evAtC,
+	eWVu1,
+	eiwg4,
+	eUAS0, e3j2g, eDAXC,
+	e8AwC, eC1Gl,
+	eMWr2,
+	ewhsh, epK8K, eL5YQ, e7PiO, eBgau, eTdai, eBvcZ, e4Nqb, eqVOt, e1U0f, eGoWi, eelCF, eZWon,
+	ecJWv, eZoV8, eRvoG, ee404, ezsza, eZqkb, eZBAR, e7Zsc, eWKH7, egleX, eEvxZ, ebLuZ,
+	eQ7Mu, e7oIA,
+	eBTAg, erqjA,
+	e40B7, etmIz, eevSQ,
+	ekQOD, eG7r9,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ex6Pu, ezBYt,
+	eGNMT, elU1b,
+	eTdXw, eaSPi,
+	etVuu, eD8BJ, eImAb,
+	enIVj,
+	ei5L6, eF1J8, exAlw,
+	eZNCy, ePGSX,
+	eh4SP, enMLI,
+	eAjRo, ejjBx, eC79I, eDWtV, eXUmv, e28RX,
+	eAC0U, enGZJ,
+	e92c5, eGg7j, e0au4, eW9su, e8ig3, eGSk6, eTwjI, eQRyV,
+	eyea9, et5aF,
+	eOBDa, e9qnM, efF77,
+	eOuKb,
+	ehMOP, esOtV,
+	ebBvs,
+	eqF5r,
+	etggT,
+	eJLfc, eFgjg, e8PQd,
+	erP3p,
+	elrd9, e6mfV, eGg5w, eQ92b,
+	eHiNN,
+	eVffb, ecywL, eA31k, ecak6, eRcT0,
+	ekRmo, eTvUg,
+	ePRZp, e55Ja, emCyQ, evNl7, ekP2G,
+	evebX, eF2yC,
+	emSEF, exSk4, eEn8h, efs24, eCE8t, eWXWJ, eXgQL,
+	eMzFO, erl0m, e9YPH, e3VSs,
+	eIVdU, ecaAY, elN8L, ezJz0, eKz0O, eMdAU, e10zD, eavxA, e3ch6, eBEc5, elGFW, eMMS8, ecs5r, eWF5n, e7J96, eehdE, eSg7d,
+	erTjl, ewxFY,
+	eOTwt, eK5MP, eHunp, ePgJV, e0Xqd, eAwSE, e1MP4, erVRs, ehmr1, e47yy,
+	eQM1o, exQ0k,
+	e9n6p, eZ6xz, e1DKF, eKN3H, e0YoU, eH43z, e2Mbw, eazv1, e1cUk, eAIjs, eHcDn, eI6YG, eLMfg, eNqAw, ekti8, eITLS, evRIK, eznbL, el212, e0DDu, eTQGo, ef5PK, eMXyV, eVLA9, e2KLz, erNo4,
+	eY6l0, e9RlO, e2LT9,
+	er6wL, eKKJU, e0SSi, etm1U,
+	emHcI, eTtgz, eUCwM,
+	eTZb6, eIo1K, ec0GI, ecBPw, eH2y2, eHpR2, elWNt, eojiQ, eEONL, ecLMe, e2D5P, ezIjG,
+	e2C8C, eVSKY,
+	eExYo, e2NVc, e3Yr5, exX0J, e76bU, esMHF, e2LtJ, e6CwA, eyuV1, eOKkx, e7gz8,
+	eV42W, eAU0n,
+	e7dAu, egeQC, ee4EI, eHUpB, eXOZY, esTzG, eGqBe, e6Jnk, eTRoD, ePqYv, emPKZ,
+	eSkSv, eBdpc,
+	epa4c, e2F9l, eruIC,
+	eEXCb, eTdGP,
+	eNwwe, eZUQe, epj6L, ecxww, enBFd, e3FaU, e0NH3, ej8ep, eVaKS, ecsTf, eSSny, eZV5n, e1f7u, e0WEu, ejwRI, eNDds,
+	elOwy, enTIb,
+	esItw, epHVi, ewIge, enjP8,
+	eWUr8, e1jGe,
+	eVSMr, e5nLD, eG98R, e8wrz,
+	e1GGV, erwdO,
+	e6iIt, epD9N, ejbmw, eJaQC,
+	erBRQ, eo4N6,
+	e99uK, euIbX, eba2Y, e7jcv, eD9K7, e8buB, eXByw,
+	ebn1o, eMyHh,
+	em6gF, etf5B, esHTe,
+	eaXma, exHGg,
+	eAaLb, etOLA, eu7lH, eHt3H,
+	eKIJu,
+	eQBPS, eKpsf,
+	eJdl9, eyPau,
+	e9svV, ehG1j,
+	eC0ti,
+	erLJg, ey0Xh, eXNkg, eRSyF,
+	e7G9D,
+	eb2ry, eioD2,
+	eBlt4, esuwF, elsht,
+	eq58k, e7Fg0, ecCu4, ew2DF,
+	eodIV, enXqX, edT60,
+	eCxyn, eGxOJ,
+	ezuI8, eokO7,
+	e5mIp,
+	eGHOv, et2zP,
+	edRHb,
+	eI6Q5, eenF1,
+	eRh3m,
+	e6JtE, eR9zc,
+	ewXOR,
+	e8zq6, emvlU, eUf5c,
+	ecv30, e5qys,
+	eesb1, eTmQX, eo32N,
+	eltMj,
+	em7GR, ekUF7, eECiO,
+	eoeK2,
+	eOL05, eTbqU, e27vV,
+	eyUMr,
+	euUb7, eP54H, eUawM,
+	ed2ed, eh2Kg,
+	eLY6k, en3Je,
+	es6na, esHa5,
+	eT3yr, eJvdB,
+	e2hWc, eqZ7k, eUdHS,
+	eIunH, eJSFT,
+	emWtA, eYWAJ,
+	eTJ2z, eSW7g,
+	epYBa, eh0zO, etb3T,
+	ePtgH, eH5Fc,
+	etpRG, e9oKY, e4ptZ, ertqr, eG482, eOBV7,
+	eTjiz, emKuj, epSqx, eq4l4, et7Kf, eVUD3, eYxI5, epS6h, eVrx7,
+	eJLgp, eLDgS, eSDHi,
+	e8ejg, en1ml,
+	eJpzi, ehUsp, e7c5C, eahw8,
+	ezH1T, eZ4a2, epGGl,
+	ehoHe, e2Cmh, e92t2, emmMd,
+	envcE, eckfU, epRCA,
+	eptZG, eGUA4, eEl54,
+	e33qW, eQjzQ, eynEX,
+	evcxa, eux67, eLRSw, eLe3G, ezlHU, eDnhR,
+	e8VC0, ef0W4, e8fzg,
+	eBcED, elJeo, eMgN8, e6wYw, eymAl,
+	eUQEC, eyL1e, eSZpd, eacTV, eNK51,
+	eAo2U, e0cQT, e00UG,
+	eVcH7, eUWqg,
+	ezUMj, eSc4N, e8U5z,
+	eIZqw, e5xws,
+	eZhqh, eGRry, e4XMA,
+	erozi, eWXQy, eio64, eYelL, eyEfl, e3DmX,
+	eF0NY, ePLAr, e7TuV, e3QFH,
+	exoKv, eU3AW, egS8W,
+	edzGZ, egaH8,
+	eCUP5, eA289,
+	eb2xQ, eTLsL, eQhzY,
+	eioZm, enYow, eWVWV, e54f7, eGXHd,
+	eWwMS, exnx2, eoxpN,
+	ejpuF, eri5F,
+	erFng, eVNvr, eIY9d, egjNH, e3G5u, e1oWE, eNHns, eI8Wk,
+	eIgit, eQjt1, eIW71,
+	eLGBf, eV0Wg,
+	eHru9, erXgY,
+	eQUtn, eJNad, e4BkL, eSBSr,
+	eWNId, eZQmn, eMrhM,
+	eawCC, eYBpi, eiV2c, eEHnv, ey6ml, eTLr0, elWKP, eBoHQ,
+	epjaP, ezZqD, e7Am3,
+	e7eSH, eC8UA, euR1Y, eHnes, eTfaF, eEEXu,
+	eGrw5, elwgU, ePCqf,
+	ezTZi, etpLM, e3zj8, el2Rg, ew4fo,
+	eIwKR, euvjk, einGY,
+	eqiiv, ej5OL,
+	efbgO, eWXgk,
+	eAT1f, e6qSR, efzjl, e0zFt,
+	eO0pa, eSXyO, efc3H,
+	e5rHF, ePDyc, eVn8z, eiwhD, eTx6e, eKlYz, eTTW6,
+	eHeHq, eLswZ, e8ivp,
+	eY1mw, eaKpA,
+	eazlX, eAjkG,
+	eegm1, ed1hU, ehzAV, ejnJR, epe9b, emrbB,
+	ec7tZ, e19Ua, eHVNa,
+	e2dLe, eibUx,
+	ecdth, eJU67,
+	ejKJS,
+	esbMq, eaEAD,
+	eGbb0, e46wT,
+	eOCMJ, eMN5P,
+	ef36A, eUjwj, eDCiZ,
+	edQfb, eIgEe, eMvsQ, eAUEG, eOjdZ, eV7d9, evntW, euV21,
+	eRD5T, eo2FM, eLZgA,
+	e6bSX, eaCbd, eoa6k, eXsDl, ex29J, eysAw, eGnWn,
+	eJZ1V, eANTQ,
+	etdRU, eaGVl,
+	eRe3Q, eWSsY, eqvjr,
+	ez9cj, eXX3a,
+	eUPj4, eKBnZ, eH6MM,
+	eVOTz, edzi7, eNWsN,
+	eWiju, e0YsA, emJ0d, e7Ary, efqus,
+	e7VnN, eUSeR, ej3Te,
+	eWiNX, e9EQy, eJGwh, eTaj0,
+	et6Vr, eyETf, eiqdo,
+	ecvb0, e2NuD, ePg8e, euyGI, eKm5O, eprHK, e3UAW,
+	e6xxl, eD1to, e1rX8,
+	emeE1, ey1mI, ekz3k, e1Zaw,
+	eB0hw, ezIWV, ewCMu,
+	e6zXh, e4yV7, eRINx, eiBK6,
+	eFOM4, eiXTU, eKLYw,
+	eCLE0, e1ufF, e0bj7, eorOj,
+	eShMB, ees6R, e9TQG,
+	eIaU9, eHxfP, eRFKq, e55qa,
+	eR9hE, eDyU3, e9dgJ,
+	eEjoE, eT7DA, erevP, e9XoW, exgyF,
+	eklBH, ePafY, esdgP,
+	e1op3, eBtdg, eseLX,
+	ecWux, eH3Ec, enAKg,
+	eFSPW, e0ez9, esOzi, eiffA, eTHGP,
+	evEP7, eCm1f, eWZMh,
+	e5sB3, eH0zk, eMrtg, ee3Nk,
+	emKtT, eOT1q, eI1vG,
+	e8nWv, edZf5, eaVMz,
+	e7yKQ, eJdx3, eOhJx,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eYpoK, e5yNK, ens5W, eGMYT, eUnoO, eDjR2, exzgt, eLfNF, eaEbe, ecVAX, erHLD,
+	ezdzV, eFaDR,
+	eHqkD, evCuL, eG47A, e7jwi, ebdd7, epn3o, eJiHt,
+	e7rHm, eVAMJ,
+	eBTlj, eAI3Z, eSCj1, eBoVi, enM7j, eEMHR,
+	eL3m7, erm1N,
+	exf6j, ehxpW,
+	ejXuc, egpKv, eE40w,
+	ey7dz, eprfP,
+	eX9SX, eMJgC, eMOGU,
+	e2jJD, eHvzb, eC4tO,
+	eVQUl, eXPbn,
+	epe1i, enj5H, eQ0kZ, etOYA, e9fCa, ehOgP, eInwY, e2s2G,
+	e6umR, eeCne, ekl1Y,
+	e84tm, ed9mL, eLWWi, emgfN,
+	eevdz, eUvqV, eegwP,
+	elEsT, eZ00I, e1duB, e4yC4, eDEJ8, eQgiP, eHkC1, evDX5, eprne, eqFyd,
+	eK1dt, eQqVM,
+	evxLi, elLHQ, eCLoC, ec01e, ej3Nh,
+	eYTGG, eV4Rk,
+	e774I, ePS0t, eXLrJ, eXOhU,
+	ePvOG, eGryR,
+	eD0A8, e4lif, es3cg, emNsL,
+	ePHlr, esO6k, e1K5B,
+	eMg6a, eEbL1,
+	ewfas, ehwLv,
+	eaoyo, eX5ds,
+	eDs8A,
+	eKo4U, eDDID, ecAOE,
+	e3f4m, ecf2K,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHP2v, eKtYU, eZh30,
+	eHuvP, eVV5X,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eb8pQ, eKysg, eWqYG, ed9Vm, eabx4,
+	eXr96, ecuLx,
+	eFEeS, ewVHQ, eWClP, ewpaG,
+	enRcp, ekXgx,
+	euWYY, eT1kj, exVb3, ez1tp, ePARD, enmjn, e8O3k, eMKNU, eDwNB, eCscP, ecfIR, eQUHF, eRWgN, exO6m, eC653,
+	eZLfz, eWPkx,
+	eUP5C, e7J3I, eP8Uw, eDH3J, ewLhI, evgzK, eUdDe, ePY2C, eveAj, ev08P,
+	erPMm, eXVYU,
+	epvfa, eQR0L, epdwa, ehgQt, ebAum, eS6CN, eNwfM, eHlcH,
+	eue9Q, efade, estWv,
+	eDHq1, eD05R, ex3DR, eW4hK, eOM6e, eEA3U, eiCiE,
+	eqA4B, eRhSm, e7HED, emOYv, eW11K,
+	eQzl2, exJrs, eZnZD, eCNGx,
+	eqsUf, eYlqQ, eDr43,
+	etU7H, eObMC, exf80, eXyNa, eegxP, edElA,
+	eq4KE, eYgVF,
+	e94gw, eQDL8, ejoB1, eptGf, eRRjP, ebKLY,
+	eaHbD, eteCc,
+	esChX, eQU3h, efxBF, ehCvY, epKIr, eYb1e, est09,
+	e7XKh, eCy0x,
+	eid4X, eXpeV, eBAGX, eEfN0, ehSJP, etN3B, emlA3, edinh, ejA4p, emuW2, eSbo9,
+	e40og, eWcs1,
+	euwM7, epOgo, efxPX, e5vkn, ex7uP, e1RgP, eE8VC, e0X33, eJFE8, eYvY3, emFrd, edFAY, e1n89, eOIYj, eNELl,
+	eUNZS, ePiw5,
+	eK1tl, esBlK, esqju,
+	ejRI6, eZcnX,
+	eylSV, e0n2z, ejz2m, eTFiK, ex6NJ, enEDK,
+	eUfTW, ekMb9,
+	euydM, ePA7a,
+	eTd1h, eDy03 smithy.SchemaExtensions
+
+var iffYl = n("AcceptMatch")
+var iY99I = n("ClaimGameServer")
+var ivstQ = n("CreateAlias")
+var iTjp6 = n("CreateBuild")
+var iQyxX = n("CreateContainerFleet")
+var i1SEu = n("CreateContainerGroupDefinition")
+var iFrOj = n("CreateFleet")
+var iU4bY = n("CreateFleetLocations")
+var iqLic = n("CreateGameServerGroup")
+var iGyaf = n("CreateGameSession")
+var iDKC0 = n("CreateGameSessionQueue")
+var i6Z7S = n("CreateLocation")
+var ieL2s = n("CreateMatchmakingConfiguration")
+var imT3i = n("CreateMatchmakingRuleSet")
+var ik0ie = n("CreatePlayerSession")
+var izGMq = n("CreatePlayerSessions")
+var iLHtG = n("CreateScript")
+var iR7C9 = n("CreateVpcPeeringAuthorization")
+var iWYKF = n("CreateVpcPeeringConnection")
+var iqPmR = n("DeleteAlias")
+var iRA1m = n("DeleteBuild")
+var iFP5y = n("DeleteContainerFleet")
+var i1u8g = n("DeleteContainerGroupDefinition")
+var iGvjJ = n("DeleteFleet")
+var iQGIY = n("DeleteFleetLocations")
+var i0fvd = n("DeleteGameServerGroup")
+var iRKMA = n("DeleteGameSessionQueue")
+var ih4nV = n("DeleteLocation")
+var i5jhA = n("DeleteMatchmakingConfiguration")
+var izXbj = n("DeleteMatchmakingRuleSet")
+var iDEni = n("DeleteScalingPolicy")
+var iVMjn = n("DeleteScript")
+var iNeRj = n("DeleteVpcPeeringAuthorization")
+var iWBvo = n("DeleteVpcPeeringConnection")
+var igDmO = n("DeregisterCompute")
+var iSSOA = n("DeregisterGameServer")
+var ixMKu = n("DescribeAlias")
+var iaa4B = n("DescribeBuild")
+var ipNaR = n("DescribeCompute")
+var iv7qd = n("DescribeContainerFleet")
+var i6h7V = n("DescribeContainerGroupDefinition")
+var iYAld = n("DescribeContainerGroupPortMappings")
+var iE1pv = n("DescribeEC2InstanceLimits")
+var iigTy = n("DescribeFleetAttributes")
+var iipbZ = n("DescribeFleetCapacity")
+var i0DPZ = n("DescribeFleetDeployment")
+var iNzEf = n("DescribeFleetEvents")
+var ixgun = n("DescribeFleetLocationAttributes")
+var iqXyZ = n("DescribeFleetLocationCapacity")
+var ioSnk = n("DescribeFleetLocationUtilization")
+var iyR66 = n("DescribeFleetPortSettings")
+var i9Vsg = n("DescribeFleetUtilization")
+var iwjll = n("DescribeGameServer")
+var iaHX7 = n("DescribeGameServerGroup")
+var iOyaT = n("DescribeGameServerInstances")
+var iO0Q3 = n("DescribeGameSessionDetails")
+var i4SLM = n("DescribeGameSessionPlacement")
+var i2VMi = n("DescribeGameSessionQueues")
+var imTHy = n("DescribeGameSessions")
+var iYAmx = n("DescribeInstances")
+var iINyd = n("DescribeMatchmaking")
+var i8Las = n("DescribeMatchmakingConfigurations")
+var i2TN9 = n("DescribeMatchmakingRuleSets")
+var iAHYm = n("DescribePlayerSessions")
+var iQZET = n("DescribeRuntimeConfiguration")
+var icM4b = n("DescribeScalingPolicies")
+var iBrNs = n("DescribeScript")
+var i56bd = n("DescribeVpcPeeringAuthorizations")
+var ijpG8 = n("DescribeVpcPeeringConnections")
+var icJDY = n("GetComputeAccess")
+var itw3O = n("GetComputeAuthToken")
+var iGowo = n("GetGameSessionLogUrl")
+var io1Ww = n("GetInstanceAccess")
+var iZ8YJ = n("GetPlayerConnectionDetails")
+var iNM4Z = n("ListAliases")
+var i3tqe = n("ListBuilds")
+var iLTAe = n("ListCompute")
+var iK0L3 = n("ListContainerFleets")
+var i4Wra = n("ListContainerGroupDefinitions")
+var i03iS = n("ListContainerGroupDefinitionVersions")
+var iv1Am = n("ListFleetDeployments")
+var iJAa1 = n("ListFleets")
+var i68PZ = n("ListGameServerGroups")
+var iue6d = n("ListGameServers")
+var iHAxG = n("ListLocations")
+var iQxuw = n("ListScripts")
+var iM9Sf = n("ListTagsForResource")
+var iRUOV = n("PutScalingPolicy")
+var iwvUT = n("RegisterCompute")
+var iW4p7 = n("RegisterGameServer")
+var igNwS = n("RequestUploadCredentials")
+var iqN8o = n("ResolveAlias")
+var iZtl0 = n("ResumeGameServerGroup")
+var ittGA = n("SearchGameSessions")
+var iRiU5 = n("StartFleetActions")
+var iVLqV = n("StartGameSessionPlacement")
+var ipgm8 = n("StartMatchBackfill")
+var i7SAo = n("StartMatchmaking")
+var iiRo9 = n("StopFleetActions")
+var iWcre = n("StopGameSessionPlacement")
+var iyfPz = n("StopMatchmaking")
+var iTZg3 = n("SuspendGameServerGroup")
+var iTF9d = n("TagResource")
+var i8A23 = n("TerminateGameSession")
+var idZFM = n("UntagResource")
+var i99uP = n("UpdateAlias")
+var i1FMs = n("UpdateBuild")
+var ienmv = n("UpdateContainerFleet")
+var igtrb = n("UpdateContainerGroupDefinition")
+var ia9pv = n("UpdateFleetAttributes")
+var iqRjK = n("UpdateFleetCapacity")
+var imE52 = n("UpdateFleetPortSettings")
+var izhkq = n("UpdateGameServer")
+var iOHPu = n("UpdateGameServerGroup")
+var imU9Q = n("UpdateGameSession")
+var icEUM = n("UpdateGameSessionQueue")
+var iDnqr = n("UpdateMatchmakingConfiguration")
+var iKQUQ = n("UpdateRuntimeConfiguration")
+var iSfHb = n("UpdateScript")
+var ilAKJ = n("ValidateMatchmakingRuleSet")
+var i7vY3 = n("GameLift")
+var ilEac = n("AcceptanceType")
+var iItWa = n("Alias")
+var itB58 = n("AliasArn")
+var ipE3o = n("AliasId")
+var iObfU = n("AliasIdOrArn")
+var ifr3J = n("AliasList")
+var i5dau = n("AmazonResourceName")
+var ifYki = n("AnywhereConfiguration")
+var if76V = n("ArnStringModel")
+var iVNik = n("AttributeValue")
+var i9cYs = n("AutoScalingGroupArn")
+var ixzzn = n("AwsCredentials")
+var i3Bqt = n("BackfillMode")
+var iKKns = n("BalancingStrategy")
+var ilg0s = n("BooleanModel")
+var i85oR = n("Build")
+var iDVLN = n("BuildArn")
+var iF6Xv = n("BuildId")
+var iUXvr = n("BuildIdOrArn")
+var iTHo3 = n("BuildList")
+var itbCH = n("BuildStatus")
+var ibHT5 = n("CertificateConfiguration")
+var iApBQ = n("CertificateType")
+var ih8dG = n("ClaimFilterOption")
+var iohVK = n("ComparisonOperatorType")
+var iDaP7 = n("Compute")
+var iJzNf = n("ComputeArn")
+var ilxzX = n("ComputeAuthToken")
+var i8lPX = n("ComputeList")
+var ihfi4 = n("ComputeName")
+var ijn6s = n("ComputeNameOrArn")
+var iUqIk = n("ComputeStatus")
+var ii1z0 = n("ComputeType")
+var irXRE = n("ConflictException")
+var iehJu = n("ConnectionPortRange")
+var iQ1Hj = n("ContainerAttribute")
+var imB80 = n("ContainerAttributes")
+var iHR9R = n("ContainerCommandStringList")
+var i66fs = n("ContainerDependency")
+var idO7z = n("ContainerDependencyCondition")
+var igjzK = n("ContainerDependencyList")
+var i3gdK = n("ContainerEnvironment")
+var i70lO = n("ContainerEnvironmentList")
+var itP9d = n("ContainerFleet")
+var iaGgM = n("ContainerFleetBillingType")
+var i00RJ = n("ContainerFleetList")
+var iQsIX = n("ContainerFleetLocationAttributes")
+var i8pil = n("ContainerFleetLocationAttributesList")
+var iK9pv = n("ContainerFleetLocationStatus")
+var iowDA = n("ContainerFleetRemoveAttribute")
+var idw5Q = n("ContainerFleetRemoveAttributeList")
+var iWyUA = n("ContainerFleetStatus")
+var icUi5 = n("ContainerGroupDefinition")
+var iFYJx = n("ContainerGroupDefinitionArn")
+var iJoRR = n("ContainerGroupDefinitionList")
+var imyUM = n("ContainerGroupDefinitionName")
+var ilHkq = n("ContainerGroupDefinitionNameOrArn")
+var iH8ij = n("ContainerGroupDefinitionRemoveAttribute")
+var i4otA = n("ContainerGroupDefinitionRemoveAttributeList")
+var iHSyb = n("ContainerGroupDefinitionStatus")
+var iwYg8 = n("ContainerGroupPortMapping")
+var iqda4 = n("ContainerGroupPortMappingList")
+var i289u = n("ContainerGroupType")
+var iXIVJ = n("ContainerHealthCheck")
+var i4K79 = n("ContainerHealthCheckInterval")
+var iALpo = n("ContainerHealthCheckRetries")
+var iBecL = n("ContainerHealthCheckStartPeriod")
+var ifdu7 = n("ContainerHealthCheckTimeout")
+var iomaD = n("ContainerIdentifier")
+var iAXdD = n("ContainerIdentifierList")
+var i7Gou = n("ContainerMemoryLimit")
+var izAxi = n("ContainerMountPoint")
+var iKgPg = n("ContainerMountPointAccessLevel")
+var iqACW = n("ContainerMountPointList")
+var i6wlA = n("ContainerNameQueryFilter")
+var ioSyD = n("ContainerOperatingSystem")
+var iFngv = n("ContainerPathString")
+var i9BMY = n("ContainerPortConfiguration")
+var i0YW7 = n("ContainerPortMapping")
+var in6Li = n("ContainerPortMappingList")
+var iu2ck = n("ContainerPortRange")
+var iievx = n("ContainerPortRangeList")
+var ioUOT = n("ContainerTotalMemoryLimit")
+var i1aJe = n("ContainerTotalVcpuLimit")
+var imUId = n("ContainerVcpu")
+var iabdC = n("CustomEventData")
+var i9CNY = n("CustomInputLocationStringModel")
+var iKuCl = n("CustomLocationNameOrArnModel")
+var iFfXb = n("DeliveryDestinationArnStringModel")
+var i6RCV = n("DeploymentConfiguration")
+var iroyH = n("DeploymentDetails")
+var i0tVl = n("DeploymentId")
+var iTRLt = n("DeploymentImpairmentStrategy")
+var iCq1b = n("DeploymentProtectionStrategy")
+var iPj2I = n("DeploymentStatus")
+var ipkL9 = n("DesiredPlayerSession")
+var ivQyh = n("DesiredPlayerSessionList")
+var iIaCg = n("DnsName")
+var ibfed = n("DnsNameInput")
+var iy7ad = n("Double")
+var iS5Cm = n("DoubleObject")
+var iGg87 = n("EC2InstanceCounts")
+var iljI2 = n("EC2InstanceLimit")
+var iRYGj = n("EC2InstanceLimitList")
+var iqoey = n("EC2InstanceType")
+var io44t = n("Event")
+var iHSgZ = n("EventCode")
+var iOA8O = n("EventCount")
+var irinv = n("EventList")
+var izLpD = n("FilterConfiguration")
+var iXrWN = n("FilterInstanceStatus")
+var ikdH5 = n("FilterInstanceStatuses")
+var iaOiX = n("FleetAction")
+var ipH6Y = n("FleetActionList")
+var iXvSV = n("FleetArn")
+var iXuHA = n("FleetAttributes")
+var im8PZ = n("FleetAttributesList")
+var ie0Ir = n("FleetBinaryArn")
+var inKLp = n("FleetCapacity")
+var iexke = n("FleetCapacityExceededException")
+var iJCgi = n("FleetCapacityList")
+var iFXDl = n("FleetDeployment")
+var iCQ0X = n("FleetDeployments")
+var igFJB = n("FleetId")
+var iPaEo = n("FleetIdList")
+var icMLI = n("FleetIdOrArn")
+var i19np = n("FleetIdOrArnList")
+var igg4d = n("FleetStatus")
+var iUlBT = n("FleetType")
+var ixiuy = n("FleetUtilization")
+var iBSuZ = n("FleetUtilizationList")
+var iKgBM = n("FlexMatchMode")
+var iCA4B = n("Float")
+var i1gvS = n("FreeText")
+var ij92l = n("GameLiftAgentEndpointOutput")
+var iwtJU = n("GameLiftServiceSdkEndpointOutput")
+var iD41l = n("GameProperty")
+var iVXEQ = n("GamePropertyKey")
+var i68bq = n("GamePropertyList")
+var iPLpl = n("GamePropertyValue")
+var iWKOM = n("GameServer")
+var i7v5H = n("GameServerClaimStatus")
+var iN8CS = n("GameServerConnectionInfo")
+var iRqan = n("GameServerContainerDefinition")
+var ic4qO = n("GameServerContainerDefinitionInput")
+var iddNS = n("GameServerContainerGroupCounts")
+var iRhkJ = n("GameServerContainerGroupsPerInstance")
+var iXG6w = n("GameServerData")
+var iEfBh = n("GameServerGroup")
+var iqxId = n("GameServerGroupAction")
+var iNacO = n("GameServerGroupActions")
+var iMi3S = n("GameServerGroupArn")
+var ixRkI = n("GameServerGroupAutoScalingPolicy")
+var iULBL = n("GameServerGroupDeleteOption")
+var ii42z = n("GameServerGroupInstanceType")
+var i7Gfw = n("GameServerGroupName")
+var iL2i0 = n("GameServerGroupNameOrArn")
+var ihGAy = n("GameServerGroups")
+var iDkPv = n("GameServerGroupStatus")
+var i3GpX = n("GameServerHealthCheck")
+var i7LIW = n("GameServerId")
+var iU5xb = n("GameServerInstance")
+var i3TUJ = n("GameServerInstanceId")
+var io6qp = n("GameServerInstanceIds")
+var ie16h = n("GameServerInstances")
+var iS4mO = n("GameServerInstanceStatus")
+var iyNm5 = n("GameServerIpProtocolSupported")
+var iaaeY = n("GameServerProtectionPolicy")
+var irV80 = n("GameServers")
+var iWUB1 = n("GameServerUtilizationStatus")
+var iTkyh = n("GameSession")
+var iR7NP = n("GameSessionActivationTimeoutSeconds")
+var iPYYe = n("GameSessionConnectionInfo")
+var iWLGL = n("GameSessionCreationLimitPolicy")
+var irMIa = n("GameSessionData")
+var i1jW8 = n("GameSessionDetail")
+var inpAB = n("GameSessionDetailList")
+var iBEqo = n("GameSessionFullException")
+var iPIxq = n("GameSessionList")
+var i2TXE = n("GameSessionPlacement")
+var iTxPm = n("GameSessionPlacementState")
+var ixBJT = n("GameSessionQueue")
+var i9CDy = n("GameSessionQueueArn")
+var iwgCb = n("GameSessionQueueDestination")
+var iVzTz = n("GameSessionQueueDestinationList")
+var isOjg = n("GameSessionQueueList")
+var iGV1P = n("GameSessionQueueLogConfiguration")
+var itG3x = n("GameSessionQueueName")
+var iIHP7 = n("GameSessionQueueNameOrArn")
+var iymAk = n("GameSessionQueueNameOrArnList")
+var ihDRP = n("GameSessionStatus")
+var ifNVv = n("GameSessionStatusReason")
+var iXW48 = n("IamRoleArn")
+var i8CHn = n("IdempotentParameterMismatchException")
+var ioggW = n("IdStringModel")
+var iKQYX = n("ImageUriString")
+var ikKj0 = n("Instance")
+var ixKsC = n("InstanceAccess")
+var i6j8I = n("InstanceCredentials")
+var i6SwU = n("InstanceDefinition")
+var iq1lM = n("InstanceDefinitions")
+var iIBhK = n("InstanceId")
+var ioo4W = n("InstanceList")
+var iGjA4 = n("InstancePathString")
+var igCmU = n("InstanceRoleCredentialsProvider")
+var igriZ = n("InstanceStatus")
+var iaffA = n("Integer")
+var iyoPS = n("InternalServiceException")
+var iKP4i = n("InvalidFleetStatusException")
+var ihaWb = n("InvalidGameSessionStatusException")
+var iZR0K = n("InvalidRequestException")
+var io9yo = n("IpAddress")
+var iaDJr = n("IpPermission")
+var i4GS6 = n("IpPermissionsList")
+var iT6Mg = n("IpProtocol")
+var ilQxV = n("IpRange")
+var ihaVt = n("LargeGameSessionData")
+var iZDbb = n("LatencyMap")
+var iKldR = n("LaunchParametersStringModel")
+var i0AOg = n("LaunchPathStringModel")
+var ipo1o = n("LaunchTemplateId")
+var iYaXn = n("LaunchTemplateName")
+var iq0sB = n("LaunchTemplateSpecification")
+var iZiYz = n("LaunchTemplateVersion")
+var ieC8n = n("LimitExceededException")
+var iRosO = n("LinuxCapabilities")
+var i09Dt = n("LinuxCapability")
+var iiC2Y = n("LinuxCapabilityList")
+var iS4MH = n("ListComputeInputStatus")
+var ij04g = n("ListContainerGroupDefinitionsLimit")
+var iPMF8 = n("ListContainerGroupDefinitionVersionsLimit")
+var iW4sP = n("ListLocationsLimit")
+var i1xRl = n("LocationalDeployment")
+var iPN4G = n("LocationalDeployments")
+var iBu3H = n("LocationArnModel")
+var ihlCK = n("LocationAttributes")
+var iwU2a = n("LocationAttributesList")
+var ijjN4 = n("LocationConfiguration")
+var ijytD = n("LocationConfigurationList")
+var iKuVg = n("LocationFilter")
+var iiMiw = n("LocationFilterList")
+var ivnSc = n("LocationList")
+var i1RrY = n("LocationModel")
+var ikvGO = n("LocationModelList")
+var izdHX = n("LocationOrderOverrideList")
+var ibdez = n("LocationState")
+var ijrei = n("LocationStateList")
+var iat1o = n("LocationStringModel")
+var it2C6 = n("LocationUpdateStatus")
+var iNHzv = n("LogConfiguration")
+var iuPbF = n("LogDeliveryDestination")
+var iUd81 = n("LogDeliveryDestinationList")
+var i6vJ2 = n("LogDeliveryDestinationType")
+var if18G = n("LogDestination")
+var iUBqE = n("LogGroupArnStringModel")
+var ivQjq = n("ManagedCapacityConfiguration")
+var iQKmq = n("MatchedPlayerSession")
+var iXGX3 = n("MatchedPlayerSessionList")
+var ieyPw = n("MatchmakerData")
+var iz47V = n("MatchmakingAcceptanceTimeoutInteger")
+var iEXWo = n("MatchmakingConfiguration")
+var iW02G = n("MatchmakingConfigurationArn")
+var iSQ8p = n("MatchmakingConfigurationList")
+var i2vrS = n("MatchmakingConfigurationName")
+var ihoM7 = n("MatchmakingConfigurationNameList")
+var i8Lot = n("MatchmakingConfigurationStatus")
+var iUAfK = n("MatchmakingIdList")
+var igjgB = n("MatchmakingIdStringModel")
+var i0khe = n("MatchmakingRequestTimeoutInteger")
+var iO3uV = n("MatchmakingRuleSet")
+var i7s4X = n("MatchmakingRuleSetArn")
+var iqXk9 = n("MatchmakingRuleSetList")
+var ik9yd = n("MatchmakingRuleSetName")
+var iZ673 = n("MatchmakingRuleSetNameList")
+var iatol = n("MatchmakingTicket")
+var iE4CJ = n("MatchmakingTicketList")
+var iXJwI = n("MaxConcurrentGameSessionActivations")
+var i7d5m = n("MaximumGameServerContainerGroupsPerInstance")
+var iX8Yc = n("MaxString")
+var iotyR = n("MetricGroup")
+var igL2T = n("MetricGroupList")
+var irBCY = n("MetricName")
+var iYaEj = n("MinimumHealthyPercentage")
+var iDnYt = n("NodeJsVersion")
+var ijl8z = n("NonBlankAndLengthConstraintString")
+var i5PaG = n("NonEmptyString")
+var i7QJu = n("NonNegativeDouble")
+var idFVp = n("NonNegativeLimitedLengthDouble")
+var iHbo5 = n("NonZeroAnd128MaxAsciiString")
+var iUZ48 = n("NonZeroAnd255MaxString")
+var iBZJ6 = n("NonZeroAndMaxString")
+var ioXX2 = n("NotFoundException")
+var iSOvg = n("NotReadyException")
+var ixe8z = n("OperatingSystem")
+var i4hBh = n("OutOfCapacityException")
+var isRhh = n("PingBeacon")
+var ikpCt = n("PlacedPlayerSession")
+var iYP8D = n("PlacedPlayerSessionList")
+var ivicM = n("PlacementFallbackStrategy")
+var iwP7H = n("Player")
+var iPihP = n("PlayerAttributeMap")
+var iyN4K = n("PlayerAttributeString")
+var izagE = n("PlayerAttributeStringDoubleMap")
+var ivsJ5 = n("PlayerAttributeStringList")
+var ilcae = n("PlayerConnectionDetail")
+var iSA3g = n("PlayerConnectionDetailList")
+var iOrBU = n("PlayerConnectionEndpoint")
+var iEIXd = n("PlayerConnectionEndpointList")
+var iMQAH = n("PlayerData")
+var i6NdJ = n("PlayerDataMap")
+var iKh40 = n("PlayerGatewayConfiguration")
+var iWIgQ = n("PlayerGatewayMode")
+var i35jW = n("PlayerGatewayStatus")
+var icfVH = n("PlayerId")
+var i5Sxg = n("PlayerIdList")
+var iB46D = n("PlayerIdsForAcceptMatch")
+var ioTCu = n("PlayerLatency")
+var iVvjH = n("PlayerLatencyList")
+var iTXiE = n("PlayerLatencyPolicy")
+var ikTwG = n("PlayerLatencyPolicyList")
+var iOzDH = n("PlayerList")
+var i7p3z = n("PlayerSession")
+var iH1L9 = n("PlayerSessionCreationPolicy")
+var iQ3TJ = n("PlayerSessionId")
+var iM4vr = n("PlayerSessionList")
+var izztf = n("PlayerSessionStatus")
+var iKfar = n("PolicyType")
+var i6r39 = n("PortNumber")
+var i3j1L = n("PositiveInteger")
+var ik9Kr = n("PriorityConfiguration")
+var i4nWt = n("PriorityConfigurationOverride")
+var iwER1 = n("PriorityType")
+var iJdZE = n("PriorityTypeList")
+var iGhb0 = n("ProtectionPolicy")
+var iurZC = n("QueueArnsList")
+var igAQT = n("QueueCustomEventData")
+var i8DPm = n("QueueSnsArnStringModel")
+var iqYpu = n("ResourceCreationLimitPolicy")
+var iaVq3 = n("RoutingStrategy")
+var iXXqN = n("RoutingStrategyType")
+var ij0F3 = n("RuleSetBody")
+var iDApP = n("RuleSetLimit")
+var i9wXD = n("RuntimeConfiguration")
+var iKK2D = n("S3Location")
+var iiCBE = n("ScaleInAfterInactivityMinutes")
+var ijSc1 = n("ScalingAdjustmentType")
+var idUAJ = n("ScalingPolicy")
+var i8vGH = n("ScalingPolicyList")
+var iLQ63 = n("ScalingStatusType")
+var irx2R = n("Script")
+var igSnP = n("ScriptArn")
+var i7G6D = n("ScriptId")
+var ipCFY = n("ScriptIdOrArn")
+var iE0ZW = n("ScriptList")
+var iNGmT = n("ServerProcess")
+var iUCae = n("ServerProcessList")
+var itBNW = n("ServerSdkVersion")
+var ivAtC = n("SessionTarget")
+var iWVu1 = n("Sha256")
+var iiwg4 = n("SnsArnStringModel")
+var iUAS0 = n("SortOrder")
+var i8AwC = n("StringList")
+var iMWr2 = n("StringModel")
+var iwhsh = n("SupportContainerDefinition")
+var icJWv = n("SupportContainerDefinitionInput")
+var iQ7Mu = n("SupportContainerDefinitionInputList")
+var iBTAg = n("SupportContainerDefinitionList")
+var i40B7 = n("Tag")
+var ikQOD = n("TaggingFailedException")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ix6Pu = n("TargetConfiguration")
+var iGNMT = n("TargetTrackingConfiguration")
+var iTdXw = n("TerminalRoutingStrategyException")
+var itVuu = n("TerminationMode")
+var inIVj = n("Timestamp")
+var ii5L6 = n("UDPEndpoint")
+var iZNCy = n("UnauthorizedException")
+var ih4SP = n("UnsupportedRegionException")
+var iAjRo = n("VpcPeeringAuthorization")
+var iAC0U = n("VpcPeeringAuthorizationList")
+var i92c5 = n("VpcPeeringConnection")
+var iyea9 = n("VpcPeeringConnectionList")
+var iOBDa = n("VpcPeeringConnectionStatus")
+var iOuKb = n("VpcSubnet")
+var ihMOP = n("VpcSubnets")
+var ibBvs = n("WeightedCapacity")
+var iqF5r = n("WholeNumber")
+var itggT = n("WholeNumberLong")
+var iJLfc = n("ZeroCapacityStrategy")
+var irP3p = n("ZipBlob")
+var ilrd9 = n("AcceptMatchInput")
+var iHiNN = n("AcceptMatchOutput")
+var iVffb = n("ClaimGameServerInput")
+var ikRmo = n("ClaimGameServerOutput")
+var iPRZp = n("CreateAliasInput")
+var ivebX = n("CreateAliasOutput")
+var imSEF = n("CreateBuildInput")
+var iMzFO = n("CreateBuildOutput")
+var iIVdU = n("CreateContainerFleetInput")
+var irTjl = n("CreateContainerFleetOutput")
+var iOTwt = n("CreateContainerGroupDefinitionInput")
+var iQM1o = n("CreateContainerGroupDefinitionOutput")
+var i9n6p = n("CreateFleetInput")
+var iY6l0 = n("CreateFleetLocationsInput")
+var ir6wL = n("CreateFleetLocationsOutput")
+var imHcI = n("CreateFleetOutput")
+var iTZb6 = n("CreateGameServerGroupInput")
+var i2C8C = n("CreateGameServerGroupOutput")
+var iExYo = n("CreateGameSessionInput")
+var iV42W = n("CreateGameSessionOutput")
+var i7dAu = n("CreateGameSessionQueueInput")
+var iSkSv = n("CreateGameSessionQueueOutput")
+var ipa4c = n("CreateLocationInput")
+var iEXCb = n("CreateLocationOutput")
+var iNwwe = n("CreateMatchmakingConfigurationInput")
+var ilOwy = n("CreateMatchmakingConfigurationOutput")
+var isItw = n("CreateMatchmakingRuleSetInput")
+var iWUr8 = n("CreateMatchmakingRuleSetOutput")
+var iVSMr = n("CreatePlayerSessionInput")
+var i1GGV = n("CreatePlayerSessionOutput")
+var i6iIt = n("CreatePlayerSessionsInput")
+var irBRQ = n("CreatePlayerSessionsOutput")
+var i99uK = n("CreateScriptInput")
+var ibn1o = n("CreateScriptOutput")
+var im6gF = n("CreateVpcPeeringAuthorizationInput")
+var iaXma = n("CreateVpcPeeringAuthorizationOutput")
+var iAaLb = n("CreateVpcPeeringConnectionInput")
+var iKIJu = n("CreateVpcPeeringConnectionOutput")
+var iQBPS = n("DeleteAliasInput")
+var iJdl9 = n("DeleteBuildInput")
+var i9svV = n("DeleteContainerFleetInput")
+var iC0ti = n("DeleteContainerFleetOutput")
+var irLJg = n("DeleteContainerGroupDefinitionInput")
+var i7G9D = n("DeleteContainerGroupDefinitionOutput")
+var ib2ry = n("DeleteFleetInput")
+var iBlt4 = n("DeleteFleetLocationsInput")
+var iq58k = n("DeleteFleetLocationsOutput")
+var iodIV = n("DeleteGameServerGroupInput")
+var iCxyn = n("DeleteGameServerGroupOutput")
+var izuI8 = n("DeleteGameSessionQueueInput")
+var i5mIp = n("DeleteGameSessionQueueOutput")
+var iGHOv = n("DeleteLocationInput")
+var idRHb = n("DeleteLocationOutput")
+var iI6Q5 = n("DeleteMatchmakingConfigurationInput")
+var iRh3m = n("DeleteMatchmakingConfigurationOutput")
+var i6JtE = n("DeleteMatchmakingRuleSetInput")
+var iwXOR = n("DeleteMatchmakingRuleSetOutput")
+var i8zq6 = n("DeleteScalingPolicyInput")
+var icv30 = n("DeleteScriptInput")
+var iesb1 = n("DeleteVpcPeeringAuthorizationInput")
+var iltMj = n("DeleteVpcPeeringAuthorizationOutput")
+var im7GR = n("DeleteVpcPeeringConnectionInput")
+var ioeK2 = n("DeleteVpcPeeringConnectionOutput")
+var iOL05 = n("DeregisterComputeInput")
+var iyUMr = n("DeregisterComputeOutput")
+var iuUb7 = n("DeregisterGameServerInput")
+var id2ed = n("DescribeAliasInput")
+var iLY6k = n("DescribeAliasOutput")
+var is6na = n("DescribeBuildInput")
+var iT3yr = n("DescribeBuildOutput")
+var i2hWc = n("DescribeComputeInput")
+var iIunH = n("DescribeComputeOutput")
+var imWtA = n("DescribeContainerFleetInput")
+var iTJ2z = n("DescribeContainerFleetOutput")
+var ipYBa = n("DescribeContainerGroupDefinitionInput")
+var iPtgH = n("DescribeContainerGroupDefinitionOutput")
+var itpRG = n("DescribeContainerGroupPortMappingsInput")
+var iTjiz = n("DescribeContainerGroupPortMappingsOutput")
+var iJLgp = n("DescribeEC2InstanceLimitsInput")
+var i8ejg = n("DescribeEC2InstanceLimitsOutput")
+var iJpzi = n("DescribeFleetAttributesInput")
+var izH1T = n("DescribeFleetAttributesOutput")
+var ihoHe = n("DescribeFleetCapacityInput")
+var invcE = n("DescribeFleetCapacityOutput")
+var iptZG = n("DescribeFleetDeploymentInput")
+var i33qW = n("DescribeFleetDeploymentOutput")
+var ivcxa = n("DescribeFleetEventsInput")
+var i8VC0 = n("DescribeFleetEventsOutput")
+var iBcED = n("DescribeFleetLocationAttributesInput")
+var iUQEC = n("DescribeFleetLocationAttributesOutput")
+var iAo2U = n("DescribeFleetLocationCapacityInput")
+var iVcH7 = n("DescribeFleetLocationCapacityOutput")
+var izUMj = n("DescribeFleetLocationUtilizationInput")
+var iIZqw = n("DescribeFleetLocationUtilizationOutput")
+var iZhqh = n("DescribeFleetPortSettingsInput")
+var irozi = n("DescribeFleetPortSettingsOutput")
+var iF0NY = n("DescribeFleetUtilizationInput")
+var ixoKv = n("DescribeFleetUtilizationOutput")
+var idzGZ = n("DescribeGameServerGroupInput")
+var iCUP5 = n("DescribeGameServerGroupOutput")
+var ib2xQ = n("DescribeGameServerInput")
+var iioZm = n("DescribeGameServerInstancesInput")
+var iWwMS = n("DescribeGameServerInstancesOutput")
+var ijpuF = n("DescribeGameServerOutput")
+var irFng = n("DescribeGameSessionDetailsInput")
+var iIgit = n("DescribeGameSessionDetailsOutput")
+var iLGBf = n("DescribeGameSessionPlacementInput")
+var iHru9 = n("DescribeGameSessionPlacementOutput")
+var iQUtn = n("DescribeGameSessionQueuesInput")
+var iWNId = n("DescribeGameSessionQueuesOutput")
+var iawCC = n("DescribeGameSessionsInput")
+var ipjaP = n("DescribeGameSessionsOutput")
+var i7eSH = n("DescribeInstancesInput")
+var iGrw5 = n("DescribeInstancesOutput")
+var izTZi = n("DescribeMatchmakingConfigurationsInput")
+var iIwKR = n("DescribeMatchmakingConfigurationsOutput")
+var iqiiv = n("DescribeMatchmakingInput")
+var ifbgO = n("DescribeMatchmakingOutput")
+var iAT1f = n("DescribeMatchmakingRuleSetsInput")
+var iO0pa = n("DescribeMatchmakingRuleSetsOutput")
+var i5rHF = n("DescribePlayerSessionsInput")
+var iHeHq = n("DescribePlayerSessionsOutput")
+var iY1mw = n("DescribeRuntimeConfigurationInput")
+var iazlX = n("DescribeRuntimeConfigurationOutput")
+var iegm1 = n("DescribeScalingPoliciesInput")
+var ic7tZ = n("DescribeScalingPoliciesOutput")
+var i2dLe = n("DescribeScriptInput")
+var icdth = n("DescribeScriptOutput")
+var ijKJS = n("DescribeVpcPeeringAuthorizationsInput")
+var isbMq = n("DescribeVpcPeeringAuthorizationsOutput")
+var iGbb0 = n("DescribeVpcPeeringConnectionsInput")
+var iOCMJ = n("DescribeVpcPeeringConnectionsOutput")
+var if36A = n("GetComputeAccessInput")
+var idQfb = n("GetComputeAccessOutput")
+var iRD5T = n("GetComputeAuthTokenInput")
+var i6bSX = n("GetComputeAuthTokenOutput")
+var iJZ1V = n("GetGameSessionLogUrlInput")
+var itdRU = n("GetGameSessionLogUrlOutput")
+var iRe3Q = n("GetInstanceAccessInput")
+var iz9cj = n("GetInstanceAccessOutput")
+var iUPj4 = n("GetPlayerConnectionDetailsInput")
+var iVOTz = n("GetPlayerConnectionDetailsOutput")
+var iWiju = n("ListAliasesInput")
+var i7VnN = n("ListAliasesOutput")
+var iWiNX = n("ListBuildsInput")
+var it6Vr = n("ListBuildsOutput")
+var icvb0 = n("ListComputeInput")
+var i6xxl = n("ListComputeOutput")
+var imeE1 = n("ListContainerFleetsInput")
+var iB0hw = n("ListContainerFleetsOutput")
+var i6zXh = n("ListContainerGroupDefinitionsInput")
+var iFOM4 = n("ListContainerGroupDefinitionsOutput")
+var iCLE0 = n("ListContainerGroupDefinitionVersionsInput")
+var iShMB = n("ListContainerGroupDefinitionVersionsOutput")
+var iIaU9 = n("ListFleetDeploymentsInput")
+var iR9hE = n("ListFleetDeploymentsOutput")
+var iEjoE = n("ListFleetsInput")
+var iklBH = n("ListFleetsOutput")
+var i1op3 = n("ListGameServerGroupsInput")
+var icWux = n("ListGameServerGroupsOutput")
+var iFSPW = n("ListGameServersInput")
+var ivEP7 = n("ListGameServersOutput")
+var i5sB3 = n("ListLocationsInput")
+var imKtT = n("ListLocationsOutput")
+var i8nWv = n("ListScriptsInput")
+var i7yKQ = n("ListScriptsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iYpoK = n("PutScalingPolicyInput")
+var izdzV = n("PutScalingPolicyOutput")
+var iHqkD = n("RegisterComputeInput")
+var i7rHm = n("RegisterComputeOutput")
+var iBTlj = n("RegisterGameServerInput")
+var iL3m7 = n("RegisterGameServerOutput")
+var ixf6j = n("RequestUploadCredentialsInput")
+var ijXuc = n("RequestUploadCredentialsOutput")
+var iy7dz = n("ResolveAliasInput")
+var iX9SX = n("ResolveAliasOutput")
+var i2jJD = n("ResumeGameServerGroupInput")
+var iVQUl = n("ResumeGameServerGroupOutput")
+var ipe1i = n("SearchGameSessionsInput")
+var i6umR = n("SearchGameSessionsOutput")
+var i84tm = n("StartFleetActionsInput")
+var ievdz = n("StartFleetActionsOutput")
+var ilEsT = n("StartGameSessionPlacementInput")
+var iK1dt = n("StartGameSessionPlacementOutput")
+var ivxLi = n("StartMatchBackfillInput")
+var iYTGG = n("StartMatchBackfillOutput")
+var i774I = n("StartMatchmakingInput")
+var iPvOG = n("StartMatchmakingOutput")
+var iD0A8 = n("StopFleetActionsInput")
+var iPHlr = n("StopFleetActionsOutput")
+var iMg6a = n("StopGameSessionPlacementInput")
+var iwfas = n("StopGameSessionPlacementOutput")
+var iaoyo = n("StopMatchmakingInput")
+var iDs8A = n("StopMatchmakingOutput")
+var iKo4U = n("SuspendGameServerGroupInput")
+var i3f4m = n("SuspendGameServerGroupOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHP2v = n("TerminateGameSessionInput")
+var iHuvP = n("TerminateGameSessionOutput")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ib8pQ = n("UpdateAliasInput")
+var iXr96 = n("UpdateAliasOutput")
+var iFEeS = n("UpdateBuildInput")
+var inRcp = n("UpdateBuildOutput")
+var iuWYY = n("UpdateContainerFleetInput")
+var iZLfz = n("UpdateContainerFleetOutput")
+var iUP5C = n("UpdateContainerGroupDefinitionInput")
+var irPMm = n("UpdateContainerGroupDefinitionOutput")
+var ipvfa = n("UpdateFleetAttributesInput")
+var iue9Q = n("UpdateFleetAttributesOutput")
+var iDHq1 = n("UpdateFleetCapacityInput")
+var iqA4B = n("UpdateFleetCapacityOutput")
+var iQzl2 = n("UpdateFleetPortSettingsInput")
+var iqsUf = n("UpdateFleetPortSettingsOutput")
+var itU7H = n("UpdateGameServerGroupInput")
+var iq4KE = n("UpdateGameServerGroupOutput")
+var i94gw = n("UpdateGameServerInput")
+var iaHbD = n("UpdateGameServerOutput")
+var isChX = n("UpdateGameSessionInput")
+var i7XKh = n("UpdateGameSessionOutput")
+var iid4X = n("UpdateGameSessionQueueInput")
+var i40og = n("UpdateGameSessionQueueOutput")
+var iuwM7 = n("UpdateMatchmakingConfigurationInput")
+var iUNZS = n("UpdateMatchmakingConfigurationOutput")
+var iK1tl = n("UpdateRuntimeConfigurationInput")
+var ijRI6 = n("UpdateRuntimeConfigurationOutput")
+var iylSV = n("UpdateScriptInput")
+var iUfTW = n("UpdateScriptOutput")
+var iuydM = n("ValidateMatchmakingRuleSetInput")
+var iTd1h = n("ValidateMatchmakingRuleSetOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://gamelift.amazonaws.com/doc/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mlEac = l(&sl3tL, &srlwR)
+var mItWa = l(&s2apX, &sCWFE, &suHOU, &sQ5Ae, &soy4n, &sKPdt, &s2NOq)
+var mfr3J = l(&szQ5h)
+var mfYki = l(&sIAkK)
+var mVNik = l(&sZ7HO, &sC0q3, &sWd0S, &sM7Og)
+var mxzzn = l(&sGqcZ, &sECgY, &s6xMb)
+var m3Bqt = l(&sUXol, &sFIAJ)
+var mKKns = l(&sEKMq, &syLBU, &sD2Dk)
+var m85oR = lh(&h85oR, &syaSy, &s2PIV, &s2dhI, &sjFM3, &shtvh, &sYunF, &sNEEe, &sCIcu, &sYHQB)
+var mTHo3 = l(&sVVgf)
+var mtbCH = l(&sGcmK, &saT1z, &sOik3)
+var mbHT5 = l(&sSjeh)
+var mApBQ = l(&sMo8Y, &sVD2o)
+var mh8dG = l(&sqJWm)
+var mohVK = l(&sQ1Qw, &s0xiG, &smfWB, &scMoY)
+var mDaP7 = lh(&hDaP7, &sJTK2, &sACa2, &sWtp5, &sex14, &sDfso, &si9WT, &soG7z, &siU3J, &sUjCM, &sTXGK, &siry2, &sJx1J, &smH8L, &sVvXe, &s4Fdm, &sylc2)
+var m8lPX = l(&s8DLX)
+var mUqIk = l(&s37ew, &sBe8Z, &sQnXB, &sxf7A)
+var mi1z0 = l(&slOBc, &spEYa)
+var mrXRE = l(&sNc7w)
+var mehJu = l(&scVUf, &scS8O)
+var mQ1Hj = l(&sojts, &s516c)
+var mmB80 = l(&sMUtN)
+var mHR9R = l(&si5MI)
+var m66fs = l(&s8t7n, &sr2UE)
+var mdO7z = l(&seFZx, &sELtk, &sWi0j, &shrPM)
+var mgjzK = l(&s9nP8)
+var m3gdK = l(&serpe, &s0AGG)
+var m70lO = l(&sXbAe)
+var mtP9d = lh(&htP9d, &s2RVk, &sW7L2, &sPEKT, &sXKvc, &sRvaR, &svBOI, &spFQR, &sQkGA, &sjrF8, &smFyR, &sZSYb, &sXGZ3, &svuVr, &sEJFg, &sX73m, &sc0WL, &sER9f, &s0pgz, &samyq, &suSoY, &sfx14, &sJ3nJ, &sh5wJ)
+var maGgM = l(&sVQBq, &sdQit)
+var m00RJ = l(&slpQM)
+var mQsIX = l(&sByNz, &sqkUf, &sxkwv)
+var m8pil = l(&s6G0e)
+var mK9pv = l(&s1UPM, &s95l0, &skGyi, &shnHi, &sCqNf, &s4DJq, &ssXN7, &sKQHI)
+var mowDA = l(&sydU0)
+var mdw5Q = l(&sc3om)
+var mWyUA = l(&sOctC, &spv5p, &sSihi, &sbXlZ, &sRWKu, &sFfpa, &sdpxU, &scr6p)
+var mcUi5 = lh(&hcUi5, &ssg43, &sDTko, &sqiCS, &sEThy, &sIzbL, &sUU9G, &skyTD, &sfknq, &s1CMN, &sC4Y1, &siuhN, &s9lCx, &sGJIa)
+var mJoRR = l(&s7y16)
+var mH8ij = l(&syDdy)
+var m4otA = l(&sZStc)
+var mHSyb = l(&ssXeZ, &sLBaC, &scM6d)
+var mwYg8 = l(&saESa, &sapx8, &s4NKa)
+var mqda4 = l(&sDXb9)
+var m289u = l(&syOHH, &sdmzj)
+var mXIVJ = l(&sTcfu, &s7W8U, &sToqj, &sE3Sr, &sLfW4)
+var momaD = l(&sM08T, &sO6dx)
+var mAXdD = l(&sxpJ1)
+var mzAxi = l(&sDn7Q, &sGIeq, &snMim)
+var mKgPg = l(&s2Tij, &sx4u5)
+var mqACW = l(&sGvFe)
+var moSyD = l(&sw94Y)
+var m9BMY = l(&sGAJA)
+var m0YW7 = l(&sX788, &sp2HJ, &sici6)
+var mn6Li = l(&sUKWV)
+var mu2ck = l(&srnqo, &sFw8G, &s6EOj)
+var mievx = l(&sdFxP)
+var m6RCV = l(&sbNFz, &s04FX, &sLfG9)
+var mroyH = l(&s3vzQ)
+var mTRLt = l(&s8Dio, &stKFV)
+var mCq1b = l(&s4M1I, &s66UI)
+var mPj2I = l(&swkb7, &soYQG, &svs3N, &sDF3x, &sD3CB, &sHYxC, &s3Fpr)
+var mpkL9 = l(&sPk53, &seuvm)
+var mvQyh = l(&sRZX4)
+var mGg87 = l(&sqB0M, &s3QoG, &sxJ9G, &s6ors, &sXWeU, &sjHdY, &sbT93)
+var mljI2 = l(&stzlH, &seCVl, &sIud6, &sCPfF)
+var mRYGj = l(&sYjqN)
+var mqoey = lh(&hqoey, &stwHh, &sXfnO, &s4ZM3, &sxc2x, &sR6Es, &smCFK, &sWVkV, &sh9G1, &sG7j6, &sWZGS, &s7o23, &smUw1, &sOMZl, &sN3cM, &sTv53, &se3Yu, &sWHsF, &sQAGS, &sXsE8, &sIZrx, &sjS77, &siZ8a, &s5lZx, &sqWhk, &soaeG, &susX4, &sAKPb, &s4ggh, &s5EVf, &st5xP, &s3XKm, &sPzk5, &sAZaY, &sCvmS, &s7d0f, &sQnLL, &sLWQk, &sfwWl, &sV4VV, &sbEKW, &sDpv0, &so21N, &sBDp3, &spI4f, &skBoS, &s0lOb, &sKgrQ, &sXu3N, &sLE4F, &sUMyX, &sRuRR, &sPZNL, &su4dW, &snVXN, &s429h, &sWZs8, &sfSqV, &sTXsd, &slkP2, &sHzCx, &s6nfV, &s2kG6, &sIMdQ, &sl4lP, &shdIW, &sHNCM, &shHuj, &stGPt, &sntv0, &sF9yH, &sIffK, &s0MsX, &sPg55, &sCpox, &s3bWe, &soqHP, &syQZd, &sEtBX, &s0plA, &sNnOF, &saXdU, &sjIxt, &sH92z, &saOYN, &sMXEU, &s5MA4, &sZhOL, &sxjzb, &sKVeY, &sFGTu, &sjgtE, &s3gEY, &s9mRI, &sTQQ1, &sPOtO, &sx0Ls, &snrSl, &sQ6KT, &sWLeg, &sQnmQ, &sZ30a, &skSlQ, &sh36E, &s6GkM, &sAUp6, &sWHOL, &sAggL, &sO4Yi, &sNtYw, &s2yzc, &scVC4, &sMAud, &sTiHx, &ssfdh, &skVeq, &swK9A, &sCjPS, &sIDl6, &sGhKG, &s4aGw, &sN2Dm, &sQ61H, &sqb0B, &sHEmV, &sKJ2p, &szyZC, &suJVQ, &sNoZL, &s0v0q, &solgm, &s4MeZ, &ssFzA, &sYMmK, &sU11p, &s8KJH, &sGwla, &sYRH2, &sOVfK, &sfg3V, &sLgqC, &s0eqY, &s2Jan, &stZsJ, &sCeTl, &sABiz, &staOL, &sCxZF, &sTMtp, &st4Vt, &sWeoI, &sWl7r, &sDFp4, &sca1n, &s9sgH, &s8AgX, &syrGt, &sEzgK, &s653s, &sIdcp, &sW3lS, &sCTJG, &skvli, &sn1gJ, &sWxcv, &sLPQV, &s9OYV, &syQnX, &sTUiU, &sX3D8, &skPS1, &syemR, &sw4uP, &sjBil, &sVxZU, &sa8i3, &sdic6, &sppxu, &sP9xp, &sprW6, &s7dtA, &sLmQ0, &sgbjv, &sQke9, &s0wAT, &sdwZM, &s35MM, &sYVr3, &s7ZFO, &ssTne, &ss156, &sw2Tg, &sYRle, &sRqMw, &sEIzg, &sMw1K, &sOKxE, &s1Ys7, &scSA6, &swHmD, &suYWa, &sVqxm, &skzW3, &syjgt, &s4LVv, &spLWV, &s81nX, &s5gN0, &syDjI, &s6TSR, &sFFxK, &sMWyy, &sxtao, &sSH3C, &sipZu, &sed5c, &shhH5, &sceGD, &sQTFX, &skMnf, &s7tCN, &sqkmC, &sRxnK, &sv43M, &stLow, &sFoaW, &sggeQ, &sKqYY, &s1E4m, &s9ORA, &sKs8g, &sZT6t, &sTQ8X, &s7MJy, &sxqlA, &sPxte, &sFsRr, &sSuWY, &s9slQ, &soGo2, &sTkJ9, &serAp, &sFj2J, &sDzn1, &sGr5U, &sIDCx, &sC8uk, &s4gRm, &sqGtc, &sLg9z, &sQlR7, &spIy0, &sNMr0, &sIbe5, &sfNhL, &smnhg, &szfgC, &sUXoS, &shNYH, &sdaHP, &srfz7, &smgIc, &sZK34, &sX5Cp, &sihSz, &sPx4A, &sil73, &s9XPx, &sbgzr, &sBNql, &sKEKC, &sk8M6, &s2yuh, &sonz0, &sTlnj, &s5qdv, &sDrjn, &sjm91, &saUZ9, &sHeY7, &sg3JG, &sVDZd, &sFOFq, &sjRqQ, &sH81c, &samzO, &soMKM, &sKoGN, &sZEJD, &s7VRz, &svjIV, &soiAp, &sSKEa, &s2oBg, &s7Th9, &s8EUb, &siNRE, &srysu, &s4IOC, &sonSg, &swVDt, &sAxqK, &scwy0, &sBUpX, &sAu8U, &s91ql, &sR3VY, &s1eDU, &sWzLH, &sh0GJ, &sWfDz, &sZyxA, &sEWht, &shPma, &sSyTT, &s9v7f, &sZ9EK, &smqgR, &sJzFk, &sqzNj, &sYkb5, &scdb4, &sgp8v, &sKHWi, &sfthI, &snUfM, &sxYYv, &s5biQ, &sJhQa, &s6TZY, &ssIuQ, &sqqAp, &s0YZQ, &suRrg, &sNjOw, &skPU9, &spc7c, &sNLBe, &sxw8d, &sFIFL, &sXW63, &sdq0O, &sERWK, &sSCw5, &sintu, &skZkK, &sPaKU, &sI8ay, &sHybQ, &szj8K, &seDrR, &sddSX, &sqnmX, &sDXVk, &sOx3V, &soiyb, &sc9Rk, &s3ouL, &sK09a, &sK5vI, &svRu2, &suI4w, &st83a, &sc1HV, &sGeXx, &slYuv, &sKJjk, &sFd0t, &sgcU9, &sT7Kt, &sqdNZ, &scSaF, &sTrth, &sLfBe, &sJ4uU, &scqRW, &szxA9, &sCIdA, &s0OSz, &sBrFC, &s1mHW, &sL4Ae, &svzjN, &slFeP, &sOxvU, &sMtku, &sSWsE, &skpV1, &sC8B2, &snmHG, &sPbiq, &szbxw, &sVDnd, &snUvJ, &s7hNB, &sZz3u, &sCMde, &sJzVf, &sf80l, &sO3eP, &sEth1, &sboMT, &s2gNR, &sppoP, &swXQ5, &sTHmj, &sjK3U, &sneqE, &swYw3, &sikGd, &skR1Z, &sPyJ4, &sGSsj, &smftB, &siGVt, &s2c6w, &sQJ5b, &ss2JD, &sRs5U, &st7wI, &sWx3W, &s8IhM, &sRLTP, &sOxHj, &s1BiF, &sQCf5, &sfdEJ, &scSTg, &shKIY, &s6KOl, &sojJY, &sTkeD, &sEkSs, &szaYB, &sraRT, &s0UTU, &sJ3ya, &sNzHm, &svqlM, &soEhM, &s2S0t, &smiC0, &se4jX, &sAa1c, &sjAkQ, &shGcQ, &sYIrP, &s751u, &s0OhN, &sO7rH, &s42Uz, &siS0a, &sz5sN, &svMXa, &ss08O, &sJvjm, &s7WBs, &s5oS9, &snlmt, &scUeO, &sL18Z, &sv4x9, &sku6l, &se2Lb, &soxIC, &sjwuT, &sNVbq, &sC6hU, &sunqX, &sRsaO, &sFEQ0, &slp2d, &sUwMv, &se2g9, &sWlQr, &s0WJF, &saCij, &s9ZeJ, &sqBkZ, &sQso5, &syO4U, &skM9Q, &sUTv5, &sf7El, &sQhy4, &sj03D, &shGuB, &s1RCI, &sUi9t, &sVCFF, &sMiR0, &sswS4, &skySi, &siTFt, &sWZmy, &sp21a, &sHaa7, &sj1AS, &sjI7r, &sHwXh, &sDSwk, &sGTIY, &sNFsq, &sexAT, &scwli, &sVqSt, &siMDw, &su1lM, &sYB83, &sq6uN, &sBgx6, &sELKW, &sTodY, &sZK3V, &s7CuZ, &sHlrj, &sFXkd, &syGah, &sa8Ku, &sdO9T, &svmt6, &sFWTa, &sQ8hz, &srYqp, &sCLyL, &sNBtM, &sfiwQ, &s3Lse, &sN1w3, &swum0, &snmFt, &seNtZ, &s26Jo, &spN9H, &sjEvi, &soZVq, &sR1yk, &sgUJx, &sfWyY, &sAuQ0)
+var mo44t = l(&shjFq, &scfMr, &sthbJ, &sPuJv, &sj4qB, &skW69, &sudLe)
+var mHSgZ = lh(&hHSgZ, &sN6tL, &sdO2M, &sfNwu, &szfd0, &strMh, &siSEO, &sQqwM, &sLb3E, &s0RrD, &snm0W, &srmBo, &sZeoR, &s2hDG, &snQ4y, &sALsn, &smVZV, &sK6ro, &sq6KQ, &sAPk2, &s3gat, &sZZ53, &sbXnG, &sTg2o, &szzou, &sGVk3, &sykVt, &sLoZU, &s7PWW, &sCxyl, &sXGFS, &suHx7, &suIft, &srJnV, &sKbID, &sVkhj, &s1EDe, &syONO, &sXace, &sLHkW, &sQqbH, &ssVx9, &szv7g, &s9qoe, &sFolB, &sJEHf, &spEOJ, &ss9Rx, &sPfDa, &saYAh, &sx8NT, &sXV8o, &sFLLO, &snAQR, &sHLg4, &sF19v, &sdbdf, &sM01M)
+var mrinv = l(&sBhAA)
+var mzLpD = l(&srXVe)
+var mXrWN = l(&sn1p9, &sgRl9)
+var mkdH5 = l(&sVbMH)
+var maOiX = l(&sVkXF)
+var mpH6Y = l(&sIhUd)
+var mXuHA = lh(&hXuHA, &sdibY, &s3ZP0, &saDaY, &s9zzv, &sNVfd, &swmWL, &sy1vC, &sMqYl, &syYmy, &srf5v, &sVmVp, &sx5aI, &sZ829, &sMu7r, &s0QOC, &szw5j, &sTLC3, &stdG8, &s3ilt, &sJXKn, &sFaxe, &sYaxh, &snMtD, &sWTwn, &sdnOA, &sTETq, &s2XSF, &sD9vX)
+var mm8PZ = l(&sfu0P)
+var mnKLp = l(&snE0q, &sX3HK, &sHaAT, &sy7yq, &sge1k, &ss4kn, &szWeF)
+var mexke = l(&saO0w)
+var mJCgi = l(&sk2gO)
+var mFXDl = lh(&hFXDl, &sVgc1, &sNy8c, &soEzp, &sxfWZ, &s4aFs, &sHn8r, &sI3F5, &sSleR, &sH6I2)
+var mCQ0X = l(&sWAXM)
+var mPaEo = l(&s7yj5)
+var m19np = l(&s1pJo)
+var mgg4d = lh(&hgg4d, &suotg, &sJtSn, &sfaDM, &s4GJE, &sRrbm, &sL2m6, &sI9qo, &s7NZr, &sQWdz, &sDDr3, &strvv)
+var mUlBT = l(&sEXGW, &sLevy)
+var mxiuy = l(&sinxc, &s3AT0, &sChMD, &sTTTq, &smpLP, &sJI8V, &suEU8)
+var mBSuZ = l(&s2aG0)
+var mKgBM = l(&stgHA, &scWXK)
+var mD41l = l(&s0nZs, &sWCiX)
+var m68bq = l(&siFOO)
+var mWKOM = lh(&hWKOM, &s2Ndn, &sSsKT, &sSU3n, &sD3rn, &s7kz3, &srQ2N, &sPfk0, &sepvU, &sbv8X, &sgcWp, &stM0d)
+var m7v5H = l(&s2bhk)
+var mRqan = lh(&hRqan, &sTMTH, &sk9cm, &sv8Il, &swn8E, &s8BGy, &sOAtZ, &sbLxj, &sHoJO, &s01rc, &sbpZN)
+var mc4qO = lh(&hc4qO, &s4x0k, &ssg58, &s64MN, &sUma9, &sZW1l, &sFlYp, &sgKbI, &scF0Y, &sMZPv)
+var mddNS = l(&sTvuP, &seQzX, &sppGi, &sV2d2)
+var mEfBh = lh(&hEfBh, &s5hXW, &sEogr, &sMJSc, &sOPRa, &sowic, &sTUw6, &sbxUJ, &sCoZP, &s8ka2, &scyLj, &szHI5, &sW3Mq)
+var mqxId = l(&srq82)
+var mNacO = l(&sStlC)
+var mxRkI = l(&s3imS, &s9DFt)
+var mULBL = l(&sS708, &sGDam, &s7NDh)
+var mi42z = lh(&hi42z, &sdd7c, &sG3aL, &s0FBc, &sGQ9x, &sWoYl, &sYjFc, &s38xH, &scR39, &sSzAf, &sjc2c, &sFc2v, &sDcSX, &sDKRn, &s5YGi, &s00QU, &sB83l, &sfwBs, &srvXm, &sg5DC, &sHYTA, &s1IQC, &s9E6p, &scTL1, &smude, &sJjcd, &stWDi, &shqKX, &sis7s, &sjf4M, &swBLJ, &s8zUF, &sz6fK, &sXNaw, &suqnN, &sRQX9, &sqxth, &sUKVF, &sqMFp, &sJRqn, &sz0uX, &slUio, &szae4, &sy3OI, &s2Ht4, &sQS5P, &sTJEj, &sc9Xk, &snqW9, &sxAE3, &sSrAB, &sv61U, &s4oim, &s6aL9, &sIumi, &sJ9cM, &s85Tp, &sZQm7, &so1Wo, &sgoV3, &sjMGl, &sDx7y, &sY0Sg, &sUzOo, &s1Nl6, &srHVa, &sbT1F, &s5DjR, &sDPP5, &sU8Wz, &s4WKz, &sTWGf, &sQWu0, &sA2wK, &sDn5i, &suMEj, &sM6Q8, &skvhw, &sPVck, &szKWy, &sjUQU, &sbzab, &sBZSi, &sV79z, &sqhT1, &syd4I, &sZHoR, &syvlK, &sVFvZ)
+var mhGAy = l(&sSubh)
+var mDkPv = l(&shn40, &s1JHE, &sStOk, &smBoQ, &seOLo, &scgRE, &s3pjf)
+var m3GpX = l(&sH5i2)
+var mU5xb = l(&sCMGG, &sfD8B, &s84Nb, &shomO)
+var mo6qp = l(&sWBE3)
+var me16h = l(&svgDU)
+var mS4mO = l(&scmof, &so4N2, &sF46S)
+var myNm5 = l(&sbNVx, &sHRrS)
+var maaeY = l(&sNmZI, &szLye)
+var mrV80 = l(&sLQIT)
+var mWUB1 = l(&svDr8, &slnbd)
+var mTkyh = lh(&hTkyh, &sBNU5, &stPp7, &sj7Ne, &sN7QI, &svXa5, &sJOiH, &sxVTk, &sIPo0, &slwgd, &scrqO, &sbmA7, &s4Dmc, &si4FB, &syVx5, &sVeJj, &sfSQM, &sojJt, &slcKk, &s3Z1O, &sjGFz, &sFPYH)
+var mPYYe = l(&sIdkI, &s6Un9, &swLYO, &shvkV, &sTe8g, &sI3NI)
+var mWLGL = l(&sRiLy, &scWKd)
+var m1jW8 = l(&sb6vf, &spcsl)
+var mnpAB = l(&sRcOe)
+var mBEqo = l(&sDFmo)
+var mPIxq = l(&sqteF)
+var m2TXE = lh(&h2TXE, &sroqR, &sU2pP, &s0um1, &sWcmC, &sbxwk, &srp2D, &sVXWd, &sXYmH, &scfUv, &sewLk, &sKnOR, &sNdfb, &snhZn, &sInJM, &sYVG6, &swvPp, &sIB4l, &skhyJ, &sVeGP, &stMvU)
+var mTxPm = l(&sH3EG, &slsyc, &sjckC, &sAmzx, &sxaKw)
+var mxBJT = lh(&hxBJT, &s4dHm, &syuTR, &speQI, &s2uzv, &sXi1Z, &s9udj, &sVWu3, &sbIIr, &sMa9w, &sXAlE)
+var mwgCb = l(&s8ddT)
+var mVzTz = l(&sb9Rw)
+var msOjg = l(&sIHsd)
+var mGV1P = l(&sAYIT)
+var mymAk = l(&s75VU)
+var mhDRP = l(&swK8b, &sNs9t, &smUY9, &s09RR, &snhDF)
+var mfNVv = l(&s8h7e, &sw79q, &sTBm2)
+var m8CHn = l(&sTT2m)
+var mkKj0 = lh(&hkKj0, &sYZoF, &sckDd, &s3GTK, &skI2W, &sEV49, &sXVec, &sMJmm, &siPJN, &sbWiV, &sqcx9)
+var mxKsC = l(&s3yIw, &shvXZ, &sIZkV, &s5Lw0, &sDaPx)
+var m6j8I = l(&sEViM, &siwiA)
+var m6SwU = l(&slpNC, &swFwm)
+var mq1lM = l(&s2El6)
+var moo4W = l(&s8beU)
+var mgCmU = l(&sKyRx)
+var mgriZ = l(&sXLxs, &sGO2z, &sedGt)
+var myoPS = l(&sJENV)
+var mKP4i = l(&shtNz)
+var mhaWb = l(&sUFm9)
+var mZR0K = l(&siqIo)
+var maDJr = l(&sZihI, &sNjHC, &sw2kF, &sX9mI)
+var m4GS6 = l(&szg1x)
+var mT6Mg = l(&sHwWI, &suM3Y)
+var mZDbb = l(&sK3Nk, &sB3VA)
+var mq0sB = l(&sWaj4, &szZDc, &sJiYx)
+var meC8n = l(&sSrIW)
+var mRosO = l(&sgcSW)
+var m09Dt = lh(&h09Dt, &sk2rL, &sn7XM, &s1ce6, &sLzcg, &sihbX, &saPnw, &seGUH, &szVee, &sMnUN, &sBwvg, &sb2Ci, &s2G2u, &segD7, &sDWk5, &s6kJr, &sU7XX, &s5tm7, &s3GLt, &sJnwN, &s8IF7, &sn23V, &sQ6Sl, &sruC2, &sNgFE, &sfXUu, &sQo7j, &s4jdC, &si3NG, &saiGH, &sJdLo, &s0SOr, &s8vD1, &sPxoA, &sSk2D, &sF3Or, &ssFVL, &sNMy2)
+var miC2Y = l(&slvXR)
+var mS4MH = l(&skPrx, &suB5L)
+var m1xRl = l(&sZPlI)
+var mPN4G = l(&sd6QH, &s6ES9)
+var mhlCK = l(&skrBt, &sJqdz, &s7MBV)
+var mwU2a = l(&s6Flm)
+var mjjN4 = l(&sZHWB)
+var mjytD = l(&splEe)
+var mKuVg = l(&smCwS, &sYAzN)
+var miMiw = l(&sZiWO)
+var mvnSc = l(&sOI8p)
+var m1RrY = l(&srnkH, &s1x30, &sa8sZ)
+var mkvGO = l(&sKG7X)
+var mzdHX = l(&shvQM)
+var mbdez = l(&sx5vQ, &sWKYW, &sZ9l5)
+var mjrei = l(&sBb3q)
+var mt2C6 = l(&s0Uym)
+var mNHzv = l(&s4GbN, &s4OcH, &slqz5)
+var muPbF = l(&sJTxa, &sQOpY)
+var mUd81 = l(&syx4e)
+var m6vJ2 = l(&skNYC, &sJWPc, &seRzP)
+var mf18G = l(&sYakv, &sQBQJ, &sDwHZ)
+var mvQjq = l(&sbbqf, &s1Yb9)
+var mQKmq = l(&sPMWz, &sK2vU)
+var mXGX3 = l(&shftw)
+var mEXWo = lh(&hEXWo, &sJF3H, &skGry, &sjwHX, &sqCof, &sHYCV, &swDqN, &sxVsQ, &sRcZM, &s8twE, &sRKuP, &s34pS, &skb3i, &sWV3s, &sAcrK, &seRe4, &sdTMr, &sbU9n)
+var mSQ8p = l(&sZJH9)
+var mhoM7 = l(&sBw1b)
+var m8Lot = l(&sGIxi, &sYpF5, &sd4b4, &sVUcS, &shObN, &sZqhb, &sLqLn, &sct1E)
+var mUAfK = l(&sQMK3)
+var mO3uV = l(&sPX0u, &sQTn4, &sr3Xs, &sMlok)
+var mqXk9 = l(&sQlUp)
+var mZ673 = l(&sIPfp)
+var matol = lh(&hatol, &sZDxs, &s1GhV, &sduHY, &sRbmN, &sDxip, &snK5o, &sYeRY, &sBMT8, &sQDtX, &syy7r, &sJf1z)
+var mE4CJ = l(&s9w21)
+var mgL2T = l(&s8vKE)
+var mrBCY = lh(&hrBCY, &sgQix, &sz4Yo, &sFOph, &sz8Rl, &smdrQ, &sOahO, &srsTR, &srxdo, &sqEXM, &sEVGZ, &skKTW, &sV1Xz)
+var moXX2 = l(&sXmQ2)
+var mSOvg = l(&srLdz)
+var mxe8z = l(&sTwYW, &sCYCQ, &sYGqe, &sCsWH, &sGrEQ, &sQ6bs)
+var m4hBh = l(&sbIRB)
+var msRhh = l(&sOsUU)
+var mkpCt = l(&s2a6R, &sFbPX)
+var mYP8D = l(&sLauF)
+var mvicM = l(&saEiX, &sMrLH)
+var mwP7H = l(&sFHQM, &shzyz, &spBDk, &swdZz)
+var mPihP = l(&sEuJh, &sF6S0)
+var mzagE = l(&sdoqW, &sD6lC)
+var mvsJ5 = l(&sB7zb)
+var mlcae = l(&sy6yE, &spVL3, &s2Wu4, &sKgNq)
+var mSA3g = l(&sSQLP)
+var mOrBU = l(&szGhI, &s6Ry1)
+var mEIXd = l(&sikXb)
+var m6NdJ = l(&sQTgQ, &sM1vf)
+var mKh40 = l(&s0exX)
+var mWIgQ = l(&sC27B, &s7TFr, &sLc36)
+var m35jW = l(&sgado, &sVJeC)
+var m5Sxg = l(&sEtrI)
+var mB46D = l(&sneiW)
+var moTCu = l(&s5ayU, &shsYg, &sz1KR)
+var mVvjH = l(&s8msx)
+var mTXiE = l(&sZLnw, &sEdM6)
+var mkTwG = l(&s47rW)
+var mOzDH = l(&soHXG)
+var m7p3z = lh(&h7p3z, &sl6Wt, &scgk4, &stNXb, &sWHZv, &s4Pow, &sUQHn, &sccj1, &sAlO3, &sxNWp, &sQKtB, &sSkie, &szHIp)
+var mH1L9 = l(&s7uod, &s5ulH)
+var mM4vr = l(&s48vd)
+var mzztf = l(&s05eA, &syyUK, &s131W, &skCM9)
+var mKfar = l(&s5MlY, &sScsb)
+var mk9Kr = l(&s6ip0, &sEWLs)
+var m4nWt = l(&sGLsl, &sT4Aq)
+var mwER1 = l(&sfMmg, &sFnKJ, &s1IYs, &szcx4)
+var mJdZE = l(&sOPdO)
+var mGhb0 = l(&shrDV, &sU29Y)
+var murZC = l(&soiHP)
+var mqYpu = l(&swzcZ, &sdlTv)
+var maVq3 = l(&sP6OD, &s9X8Y, &sKghS)
+var mXXqN = l(&sjaaE, &sobQS)
+var m9wXD = l(&s77Mj, &sucKX, &siOXO)
+var mKK2D = l(&s7pfB, &sml1n, &sZ3rR, &sQiYr)
+var mjSc1 = l(&sumeH, &sIQQR, &sRmIB)
+var mdUAJ = lh(&hdUAJ, &scLpA, &sGcAg, &s7u57, &sfXOc, &sQDAm, &sXafa, &s0oW3, &sf6td, &seNFy, &s3J2r, &sVC3O, &sy8Jj, &sDQMj, &sfLQz)
+var m8vGH = l(&sI70X)
+var mLQ63 = l(&sa7kS, &sQWvW, &sjbN2, &skxe3, &sCIeF, &sngV6, &s3JCA)
+var mrx2R = l(&sZlha, &sgZz8, &sDZab, &s3xHk, &sc9WN, &sOyQF, &sWCgU, &scucK)
+var mE0ZW = l(&s80x6)
+var mNGmT = l(&sxFAu, &sEGkN, &sOkb9)
+var mUCae = l(&swNIF)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m8AwC = l(&sC1Gl)
+var mwhsh = lh(&hwhsh, &spK8K, &sL5YQ, &s7PiO, &sBgau, &sTdai, &sBvcZ, &s4Nqb, &sqVOt, &s1U0f, &sGoWi, &selCF, &sZWon)
+var mcJWv = lh(&hcJWv, &sZoV8, &sRvoG, &se404, &szsza, &sZqkb, &sZBAR, &s7Zsc, &sWKH7, &sgleX, &sEvxZ, &sbLuZ)
+var mQ7Mu = l(&s7oIA)
+var mBTAg = l(&srqjA)
+var m40B7 = l(&stmIz, &sevSQ)
+var mkQOD = l(&sG7r9)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mx6Pu = l(&szBYt)
+var mGNMT = l(&slU1b)
+var mTdXw = l(&saSPi)
+var mtVuu = l(&sD8BJ, &sImAb)
+var mi5L6 = l(&sF1J8, &sxAlw)
+var mZNCy = l(&sPGSX)
+var mh4SP = l(&snMLI)
+var mAjRo = l(&sjjBx, &sC79I, &sDWtV, &sXUmv, &s28RX)
+var mAC0U = l(&snGZJ)
+var m92c5 = l(&sGg7j, &s0au4, &sW9su, &s8ig3, &sGSk6, &sTwjI, &sQRyV)
+var myea9 = l(&st5aF)
+var mOBDa = l(&s9qnM, &sfF77)
+var mhMOP = l(&ssOtV)
+var mJLfc = l(&sFgjg, &s8PQd)
+var mlrd9 = l(&s6mfV, &sGg5w, &sQ92b)
+var mVffb = l(&scywL, &sA31k, &scak6, &sRcT0)
+var mkRmo = l(&sTvUg)
+var mPRZp = l(&s55Ja, &smCyQ, &svNl7, &skP2G)
+var mvebX = l(&sF2yC)
+var mmSEF = l(&sxSk4, &sEn8h, &sfs24, &sCE8t, &sWXWJ, &sXgQL)
+var mMzFO = l(&srl0m, &s9YPH, &s3VSs)
+var mIVdU = lh(&hIVdU, &scaAY, &slN8L, &szJz0, &sKz0O, &sMdAU, &s10zD, &savxA, &s3ch6, &sBEc5, &slGFW, &sMMS8, &scs5r, &sWF5n, &s7J96, &sehdE, &sSg7d)
+var mrTjl = l(&swxFY)
+var mOTwt = lh(&hOTwt, &sK5MP, &sHunp, &sPgJV, &s0Xqd, &sAwSE, &s1MP4, &srVRs, &shmr1, &s47yy)
+var mQM1o = l(&sxQ0k)
+var m9n6p = lh(&h9n6p, &sZ6xz, &s1DKF, &sKN3H, &s0YoU, &sH43z, &s2Mbw, &sazv1, &s1cUk, &sAIjs, &sHcDn, &sI6YG, &sLMfg, &sNqAw, &skti8, &sITLS, &svRIK, &sznbL, &sl212, &s0DDu, &sTQGo, &sf5PK, &sMXyV, &sVLA9, &s2KLz, &srNo4)
+var mY6l0 = l(&s9RlO, &s2LT9)
+var mr6wL = l(&sKKJU, &s0SSi, &stm1U)
+var mmHcI = l(&sTtgz, &sUCwM)
+var mTZb6 = lh(&hTZb6, &sIo1K, &sc0GI, &scBPw, &sH2y2, &sHpR2, &slWNt, &sojiQ, &sEONL, &scLMe, &s2D5P, &szIjG)
+var m2C8C = l(&sVSKY)
+var mExYo = lh(&hExYo, &s2NVc, &s3Yr5, &sxX0J, &s76bU, &ssMHF, &s2LtJ, &s6CwA, &syuV1, &sOKkx, &s7gz8)
+var mV42W = l(&sAU0n)
+var m7dAu = lh(&h7dAu, &sgeQC, &se4EI, &sHUpB, &sXOZY, &ssTzG, &sGqBe, &s6Jnk, &sTRoD, &sPqYv, &smPKZ)
+var mSkSv = l(&sBdpc)
+var mpa4c = l(&s2F9l, &sruIC)
+var mEXCb = l(&sTdGP)
+var mNwwe = lh(&hNwwe, &sZUQe, &spj6L, &scxww, &snBFd, &s3FaU, &s0NH3, &sj8ep, &sVaKS, &scsTf, &sSSny, &sZV5n, &s1f7u, &s0WEu, &sjwRI, &sNDds)
+var mlOwy = l(&snTIb)
+var msItw = l(&spHVi, &swIge, &snjP8)
+var mWUr8 = l(&s1jGe)
+var mVSMr = l(&s5nLD, &sG98R, &s8wrz)
+var m1GGV = l(&srwdO)
+var m6iIt = l(&spD9N, &sjbmw, &sJaQC)
+var mrBRQ = l(&so4N6)
+var m99uK = l(&suIbX, &sba2Y, &s7jcv, &sD9K7, &s8buB, &sXByw)
+var mbn1o = l(&sMyHh)
+var mm6gF = l(&stf5B, &ssHTe)
+var maXma = l(&sxHGg)
+var mAaLb = l(&stOLA, &su7lH, &sHt3H)
+var mQBPS = l(&sKpsf)
+var mJdl9 = l(&syPau)
+var m9svV = l(&shG1j)
+var mrLJg = l(&sy0Xh, &sXNkg, &sRSyF)
+var mb2ry = l(&sioD2)
+var mBlt4 = l(&ssuwF, &slsht)
+var mq58k = l(&s7Fg0, &scCu4, &sw2DF)
+var modIV = l(&snXqX, &sdT60)
+var mCxyn = l(&sGxOJ)
+var mzuI8 = l(&sokO7)
+var mGHOv = l(&st2zP)
+var mI6Q5 = l(&senF1)
+var m6JtE = l(&sR9zc)
+var m8zq6 = l(&smvlU, &sUf5c)
+var mcv30 = l(&s5qys)
+var mesb1 = l(&sTmQX, &so32N)
+var mm7GR = l(&skUF7, &sECiO)
+var mOL05 = l(&sTbqU, &s27vV)
+var muUb7 = l(&sP54H, &sUawM)
+var md2ed = l(&sh2Kg)
+var mLY6k = l(&sn3Je)
+var ms6na = l(&ssHa5)
+var mT3yr = l(&sJvdB)
+var m2hWc = l(&sqZ7k, &sUdHS)
+var mIunH = l(&sJSFT)
+var mmWtA = l(&sYWAJ)
+var mTJ2z = l(&sSW7g)
+var mpYBa = l(&sh0zO, &stb3T)
+var mPtgH = l(&sH5Fc)
+var mtpRG = l(&s9oKY, &s4ptZ, &srtqr, &sG482, &sOBV7)
+var mTjiz = l(&smKuj, &spSqx, &sq4l4, &st7Kf, &sVUD3, &sYxI5, &spS6h, &sVrx7)
+var mJLgp = l(&sLDgS, &sSDHi)
+var m8ejg = l(&sn1ml)
+var mJpzi = l(&shUsp, &s7c5C, &sahw8)
+var mzH1T = l(&sZ4a2, &spGGl)
+var mhoHe = l(&s2Cmh, &s92t2, &smmMd)
+var mnvcE = l(&sckfU, &spRCA)
+var mptZG = l(&sGUA4, &sEl54)
+var m33qW = l(&sQjzQ, &synEX)
+var mvcxa = l(&sux67, &sLRSw, &sLe3G, &szlHU, &sDnhR)
+var m8VC0 = l(&sf0W4, &s8fzg)
+var mBcED = l(&slJeo, &sMgN8, &s6wYw, &symAl)
+var mUQEC = l(&syL1e, &sSZpd, &sacTV, &sNK51)
+var mAo2U = l(&s0cQT, &s00UG)
+var mVcH7 = l(&sUWqg)
+var mzUMj = l(&sSc4N, &s8U5z)
+var mIZqw = l(&s5xws)
+var mZhqh = l(&sGRry, &s4XMA)
+var mrozi = l(&sWXQy, &sio64, &sYelL, &syEfl, &s3DmX)
+var mF0NY = l(&sPLAr, &s7TuV, &s3QFH)
+var mxoKv = l(&sU3AW, &sgS8W)
+var mdzGZ = l(&sgaH8)
+var mCUP5 = l(&sA289)
+var mb2xQ = l(&sTLsL, &sQhzY)
+var mioZm = l(&snYow, &sWVWV, &s54f7, &sGXHd)
+var mWwMS = l(&sxnx2, &soxpN)
+var mjpuF = l(&sri5F)
+var mrFng = l(&sVNvr, &sIY9d, &sgjNH, &s3G5u, &s1oWE, &sNHns, &sI8Wk)
+var mIgit = l(&sQjt1, &sIW71)
+var mLGBf = l(&sV0Wg)
+var mHru9 = l(&srXgY)
+var mQUtn = l(&sJNad, &s4BkL, &sSBSr)
+var mWNId = l(&sZQmn, &sMrhM)
+var mawCC = l(&sYBpi, &siV2c, &sEHnv, &sy6ml, &sTLr0, &slWKP, &sBoHQ)
+var mpjaP = l(&szZqD, &s7Am3)
+var m7eSH = l(&sC8UA, &suR1Y, &sHnes, &sTfaF, &sEEXu)
+var mGrw5 = l(&slwgU, &sPCqf)
+var mzTZi = l(&stpLM, &s3zj8, &sl2Rg, &sw4fo)
+var mIwKR = l(&suvjk, &sinGY)
+var mqiiv = l(&sj5OL)
+var mfbgO = l(&sWXgk)
+var mAT1f = l(&s6qSR, &sfzjl, &s0zFt)
+var mO0pa = l(&sSXyO, &sfc3H)
+var m5rHF = l(&sPDyc, &sVn8z, &siwhD, &sTx6e, &sKlYz, &sTTW6)
+var mHeHq = l(&sLswZ, &s8ivp)
+var mY1mw = l(&saKpA)
+var mazlX = l(&sAjkG)
+var megm1 = l(&sd1hU, &shzAV, &sjnJR, &spe9b, &smrbB)
+var mc7tZ = l(&s19Ua, &sHVNa)
+var m2dLe = l(&sibUx)
+var mcdth = l(&sJU67)
+var msbMq = l(&saEAD)
+var mGbb0 = l(&s46wT)
+var mOCMJ = l(&sMN5P)
+var mf36A = l(&sUjwj, &sDCiZ)
+var mdQfb = l(&sIgEe, &sMvsQ, &sAUEG, &sOjdZ, &sV7d9, &svntW, &suV21)
+var mRD5T = l(&so2FM, &sLZgA)
+var m6bSX = l(&saCbd, &soa6k, &sXsDl, &sx29J, &sysAw, &sGnWn)
+var mJZ1V = l(&sANTQ)
+var mtdRU = l(&saGVl)
+var mRe3Q = l(&sWSsY, &sqvjr)
+var mz9cj = l(&sXX3a)
+var mUPj4 = l(&sKBnZ, &sH6MM)
+var mVOTz = l(&sdzi7, &sNWsN)
+var mWiju = l(&s0YsA, &smJ0d, &s7Ary, &sfqus)
+var m7VnN = l(&sUSeR, &sj3Te)
+var mWiNX = l(&s9EQy, &sJGwh, &sTaj0)
+var mt6Vr = l(&syETf, &siqdo)
+var mcvb0 = l(&s2NuD, &sPg8e, &suyGI, &sKm5O, &sprHK, &s3UAW)
+var m6xxl = l(&sD1to, &s1rX8)
+var mmeE1 = l(&sy1mI, &skz3k, &s1Zaw)
+var mB0hw = l(&szIWV, &swCMu)
+var m6zXh = l(&s4yV7, &sRINx, &siBK6)
+var mFOM4 = l(&siXTU, &sKLYw)
+var mCLE0 = l(&s1ufF, &s0bj7, &sorOj)
+var mShMB = l(&ses6R, &s9TQG)
+var mIaU9 = l(&sHxfP, &sRFKq, &s55qa)
+var mR9hE = l(&sDyU3, &s9dgJ)
+var mEjoE = l(&sT7DA, &srevP, &s9XoW, &sxgyF)
+var mklBH = l(&sPafY, &ssdgP)
+var m1op3 = l(&sBtdg, &sseLX)
+var mcWux = l(&sH3Ec, &snAKg)
+var mFSPW = l(&s0ez9, &ssOzi, &siffA, &sTHGP)
+var mvEP7 = l(&sCm1f, &sWZMh)
+var m5sB3 = l(&sH0zk, &sMrtg, &se3Nk)
+var mmKtT = l(&sOT1q, &sI1vG)
+var m8nWv = l(&sdZf5, &saVMz)
+var m7yKQ = l(&sJdx3, &sOhJx)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mYpoK = lh(&hYpoK, &s5yNK, &sns5W, &sGMYT, &sUnoO, &sDjR2, &sxzgt, &sLfNF, &saEbe, &scVAX, &srHLD)
+var mzdzV = l(&sFaDR)
+var mHqkD = l(&svCuL, &sG47A, &s7jwi, &sbdd7, &spn3o, &sJiHt)
+var m7rHm = l(&sVAMJ)
+var mBTlj = l(&sAI3Z, &sSCj1, &sBoVi, &snM7j, &sEMHR)
+var mL3m7 = l(&srm1N)
+var mxf6j = l(&shxpW)
+var mjXuc = l(&sgpKv, &sE40w)
+var my7dz = l(&sprfP)
+var mX9SX = l(&sMJgC, &sMOGU)
+var m2jJD = l(&sHvzb, &sC4tO)
+var mVQUl = l(&sXPbn)
+var mpe1i = l(&snj5H, &sQ0kZ, &stOYA, &s9fCa, &shOgP, &sInwY, &s2s2G)
+var m6umR = l(&seCne, &skl1Y)
+var m84tm = l(&sd9mL, &sLWWi, &smgfN)
+var mevdz = l(&sUvqV, &segwP)
+var mlEsT = lh(&hlEsT, &sZ00I, &s1duB, &s4yC4, &sDEJ8, &sQgiP, &sHkC1, &svDX5, &sprne, &sqFyd)
+var mK1dt = l(&sQqVM)
+var mvxLi = l(&slLHQ, &sCLoC, &sc01e, &sj3Nh)
+var mYTGG = l(&sV4Rk)
+var m774I = l(&sPS0t, &sXLrJ, &sXOhU)
+var mPvOG = l(&sGryR)
+var mD0A8 = l(&s4lif, &ss3cg, &smNsL)
+var mPHlr = l(&ssO6k, &s1K5B)
+var mMg6a = l(&sEbL1)
+var mwfas = l(&shwLv)
+var maoyo = l(&sX5ds)
+var mKo4U = l(&sDDID, &scAOE)
+var m3f4m = l(&scf2K)
+var mHpCO = l(&sdysU, &seLaW)
+var mHP2v = l(&sKtYU, &sZh30)
+var mHuvP = l(&sVV5X)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mb8pQ = l(&sKysg, &sWqYG, &sd9Vm, &sabx4)
+var mXr96 = l(&scuLx)
+var mFEeS = l(&swVHQ, &sWClP, &swpaG)
+var mnRcp = l(&skXgx)
+var muWYY = lh(&huWYY, &sT1kj, &sxVb3, &sz1tp, &sPARD, &snmjn, &s8O3k, &sMKNU, &sDwNB, &sCscP, &scfIR, &sQUHF, &sRWgN, &sxO6m, &sC653)
+var mZLfz = l(&sWPkx)
+var mUP5C = lh(&hUP5C, &s7J3I, &sP8Uw, &sDH3J, &swLhI, &svgzK, &sUdDe, &sPY2C, &sveAj, &sv08P)
+var mrPMm = l(&sXVYU)
+var mpvfa = l(&sQR0L, &spdwa, &shgQt, &sbAum, &sS6CN, &sNwfM, &sHlcH)
+var mue9Q = l(&sfade, &sstWv)
+var mDHq1 = l(&sD05R, &sx3DR, &sW4hK, &sOM6e, &sEA3U, &siCiE)
+var mqA4B = l(&sRhSm, &s7HED, &smOYv, &sW11K)
+var mQzl2 = l(&sxJrs, &sZnZD, &sCNGx)
+var mqsUf = l(&sYlqQ, &sDr43)
+var mtU7H = l(&sObMC, &sxf80, &sXyNa, &segxP, &sdElA)
+var mq4KE = l(&sYgVF)
+var m94gw = l(&sQDL8, &sjoB1, &sptGf, &sRRjP, &sbKLY)
+var maHbD = l(&steCc)
+var msChX = l(&sQU3h, &sfxBF, &shCvY, &spKIr, &sYb1e, &sst09)
+var m7XKh = l(&sCy0x)
+var mid4X = lh(&hid4X, &sXpeV, &sBAGX, &sEfN0, &shSJP, &stN3B, &smlA3, &sdinh, &sjA4p, &smuW2, &sSbo9)
+var m40og = l(&sWcs1)
+var muwM7 = lh(&huwM7, &spOgo, &sfxPX, &s5vkn, &sx7uP, &s1RgP, &sE8VC, &s0X33, &sJFE8, &sYvY3, &smFrd, &sdFAY, &s1n89, &sOIYj, &sNELl)
+var mUNZS = l(&sPiw5)
+var mK1tl = l(&ssBlK, &ssqju)
+var mjRI6 = l(&sZcnX)
+var mylSV = l(&s0n2z, &sjz2m, &sTFiK, &sx6NJ, &snEDK)
+var mUfTW = l(&skMb9)
+var muydM = l(&sPA7a)
+var mTd1h = l(&sDy03)
+
+var h85oR = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 7, 0,
+	5, 6, 0, 8, 9, 0, 4, 0,
+}}
+var hDaP7 = smithy.MemberHash{Seed: 133, Slots: []uint16{
+	8, 4, 0, 9, 0, 0, 14, 0, 11, 2, 7, 0, 0, 0, 0, 13, 0, 0, 1, 0, 0, 0, 5, 10,
+	0, 12, 16, 3, 6, 0, 0, 15,
+}}
+var htP9d = smithy.MemberHash{Seed: 213, Slots: []uint16{
+	0, 0, 7, 14, 0, 0, 0, 4, 8, 9, 3, 0, 0, 0, 0, 0, 2, 21, 0, 0, 0, 13, 0, 11,
+	0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 6, 15, 22, 0, 16, 0, 0, 0, 0, 0, 5, 20, 0, 0,
+	0, 0, 12, 0, 0, 18, 0, 23, 0, 19, 10, 0, 1, 0, 0, 0,
+}}
+var hcUi5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 0, 4, 5, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 0, 0, 10, 3, 0, 8, 0, 0,
+	13, 11, 7, 0, 9, 12, 0, 0,
+}}
+var hqoey = smithy.MemberHash{Seed: 2792, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 191, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 487, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 174, 0, 0, 0, 0, 0, 0,
+	379, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 435, 0, 0, 0, 0, 0, 0, 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 130, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 308, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 523, 0, 0, 0, 0, 0, 0, 0, 327, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 58,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 354, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 525, 0, 0, 0, 0, 339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 358,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 513, 0, 0, 0, 0, 0, 0,
+	538, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 267, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 292, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 237, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 242, 0,
+	0, 0, 0, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 367, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 479, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 343, 0, 0, 0, 0, 0, 81, 372, 0, 0, 410, 114, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 225, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 344, 0, 147, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 505, 0,
+	0, 407, 0, 0, 0, 0, 0, 306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 179, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 245, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 448, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 77, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 163, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 510, 0, 0, 0, 0, 0, 0, 0,
+	524, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 185, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	240, 0, 0, 0, 265, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	275, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 376, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 382, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 347, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 445, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 299, 0, 0, 0, 0,
+	0, 0, 288, 0, 0, 490, 0, 0, 0, 0, 0, 0, 0, 0, 492, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 346, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 173, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 533, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 214, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 446, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 303, 0, 0, 168,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 307, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 178, 0, 0, 483, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 481, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 209, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 430,
+	0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 107, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 455, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 341, 0, 42, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 85, 0,
+	0, 0, 0, 0, 495, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 286, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 530, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 449, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 386, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 272, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 222, 0, 37, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 125, 0, 0, 0, 0, 157, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 193, 0, 472, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 257, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	232, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0,
+	0, 160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 404, 28, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 501, 0, 0, 0, 0, 0, 498, 0, 0,
+	0, 0, 0, 0, 0, 0, 515, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 462, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 467, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 151, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 264, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 519, 0, 0, 0, 0, 0, 0, 0, 318, 0,
+	0, 0, 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 228, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 205, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 429, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 377, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 368, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 283, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 506, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 466, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 357,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 508, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 330, 0, 0, 0, 0,
+	0, 0, 45, 0, 0, 0, 0, 0, 0, 464, 0, 0, 0, 0, 0, 0, 0, 0, 0, 320, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 451, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 122, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 528, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 215, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 409, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 124, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 188, 0, 0, 0, 0, 0, 0, 426, 0, 370,
+	0, 0, 0, 423, 0, 0, 0, 0, 298, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 402, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 251, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 413, 0,
+	0, 0, 0, 0, 164, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 296, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 411, 0, 0, 0, 0, 0, 0, 0, 0, 415, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 345, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 537, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 450, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 378, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 507, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 219, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 294,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 331, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 313,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 253, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 229, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 149, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 484, 0, 0, 0, 0, 0, 0, 0, 0, 0, 440, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	531, 0, 332, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 476, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 469, 0, 0, 0, 0, 0, 0, 0, 0, 111, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 183, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 352, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 244, 0, 0, 0, 0, 0, 0,
+	190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 238, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 0,
+	104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 144, 0, 0,
+	0, 0, 0, 470, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 384, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	394, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 486, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 322, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 419, 0, 0, 520, 0, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 366, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 414, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	443, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 504, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 337, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 211, 0, 0, 0, 113, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 418, 0, 0, 0, 0, 0, 392, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 153, 0, 0, 0, 0, 0, 17,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 207, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 223, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 417,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 334, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 198, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0,
+	0, 326, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 137,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 99, 0, 0, 0,
+	304, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 289, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 360, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 380, 0, 0, 290, 38, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 324, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 381,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 391, 0, 213, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 123,
+	0, 0, 155, 0, 199, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	80, 0, 459, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 398, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 463, 0, 0, 499, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 134, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 405, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 457, 0, 0, 0, 0, 0, 0, 0, 0, 369, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 309, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 103, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 268, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 517, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 279, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 514,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 453, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 535, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 363, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 249, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 434, 0, 0, 0, 0, 0,
+	0, 158, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 139, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 477, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 529, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 336, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 432, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 295, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 527, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 388, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 437, 0, 0, 0, 442, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 281, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 106, 0, 0, 0, 192, 0, 98, 0, 0, 0, 0, 0,
+	0, 0, 0, 243, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 420, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 221, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 387, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 512, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 171, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 220, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 383, 0, 0, 270, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 393, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 0, 22, 0, 0, 0, 534, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 521,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 474, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 108, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 156, 0, 0, 0, 0, 0, 0, 460, 0, 0, 0, 239, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 203, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 277, 0, 0, 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 161, 0, 0, 0, 0, 0, 3, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 72, 0, 0, 365, 0, 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 509, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 176, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 278, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 115, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 252, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 110, 0, 0, 0, 482, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 233, 0, 468, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 348, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 189, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 132, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 314, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 128, 0, 0, 0, 424, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	310, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 208, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 375,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 422, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 496,
+	0, 0, 0, 0, 0, 493, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 502, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 175, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 94, 0, 0, 0, 0, 0, 0, 0, 416, 0, 0, 0, 0, 142, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 167, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 532, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	180, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 169, 0,
+	0, 0, 0, 0, 0, 0, 177, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 321, 0, 0, 0, 0, 0, 0, 146, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 421, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 526, 0, 0, 0, 0,
+	53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 401, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 539, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 201, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 311, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 154, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 361,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 274, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 133, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 269, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 305, 0, 0, 0, 0, 0, 0, 0, 0, 0, 503, 0, 0, 0, 0, 145, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 395, 427, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 34, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 353, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 89, 0, 0, 0, 0, 0, 266, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 235, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 452, 250, 0, 0, 297, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 385, 0, 0, 0, 0, 0, 317, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 359,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 425, 0,
+	5, 0, 0, 0, 0, 0, 0, 0, 0, 511, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 44, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 333, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	263, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	323, 0, 0, 0, 0, 0, 0, 0, 0, 489, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 271,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 518, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 301, 0, 18, 0, 0, 0, 0, 522, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 287, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 57, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 389, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 408, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 285, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 186, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 316, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 0,
+	0, 0, 0, 0, 399, 0, 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 454, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 206, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 187, 0, 258, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 273, 0, 0, 247, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 325, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 231, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 441, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 485, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 312, 0, 0, 0, 0, 0, 0, 0, 396, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 230, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0,
+	0, 0, 475, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 291, 315, 0, 0, 0, 0, 0, 0, 0, 342, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 218, 0, 0, 536, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 182, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 473, 0, 0, 0, 439, 0, 0, 0, 0, 0, 0, 0, 465, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 444, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 129, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 478, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	140, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 371, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 335, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 195, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 282, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 373, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 364, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 516, 0, 0, 0, 0, 0, 0, 0, 0, 0, 131, 0, 0, 0, 0, 0, 0,
+	0, 0, 494, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	497, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 397, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 406, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 328, 0, 241, 0, 471, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 356, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 119, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 302, 0, 431, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 456, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 227, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 204, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 284,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 351, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0,
+	403, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 260, 0,
+	0, 0, 0, 0, 0, 0, 0, 202, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	374, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 319, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 436, 0, 0, 0, 262, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 293, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 261, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 181, 0, 0, 0, 0, 0, 143, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 438, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 162, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 92, 0, 0, 0, 159, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 88, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 458, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 276, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 433, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 329, 0,
+	0, 338, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 428, 0, 0, 0, 0, 246, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 412, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 491, 0, 0, 0, 0, 0, 488, 0, 0, 447, 0, 0,
+	0, 0, 210, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	116, 197, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 93,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 461, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 349, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 212, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 150, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 148, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hHSgZ = smithy.MemberHash{Seed: 361, Slots: []uint16{
+	0, 25, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 19, 0, 24, 51, 0, 50, 0, 0, 0, 0,
+	0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 47, 21, 53, 0, 0, 0, 0, 0, 0, 15,
+	0, 31, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 14, 0,
+	0, 30, 0, 0, 0, 33, 0, 0, 0, 0, 0, 57, 0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 0, 0,
+	0, 0, 38, 37, 0, 35, 12, 52, 8, 0, 48, 0, 0, 39, 0, 0, 0, 0, 0, 49, 0, 29, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 54, 40, 0, 0, 0, 0, 55, 0, 2, 0, 0, 0, 0, 0, 23, 22, 0,
+	0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0,
+	5, 0, 9, 0, 0, 0, 0, 0, 0, 32, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27,
+	0, 0, 0, 10, 0, 0, 0, 6, 16, 0, 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0,
+	0, 0, 0, 0, 1, 0, 0, 0, 36, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0,
+	20, 0, 0, 56, 0, 0, 0, 0, 42, 0, 0, 0, 0, 0, 0, 46,
+}}
+var hXuHA = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	0, 0, 28, 23, 0, 0, 0, 0, 4, 16, 18, 0, 24, 0, 25, 0, 6, 5, 0, 0, 2, 0, 0, 27,
+	0, 11, 0, 0, 0, 0, 1, 9, 0, 0, 20, 7, 0, 0, 13, 15, 17, 26, 0, 8, 21, 0, 0, 10,
+	0, 0, 0, 0, 0, 0, 19, 0, 22, 12, 0, 0, 14, 0, 0, 3,
+}}
+var hFXDl = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 6, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 5, 0, 0, 7,
+	4, 0, 0, 9, 0, 0, 2, 0,
+}}
+var hgg4d = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 2, 10, 0, 8, 0, 0, 5, 0, 0, 0, 3, 0, 0, 0, 0, 0, 11, 7, 0, 0, 0,
+	6, 0, 9, 0, 0, 1, 4, 0,
+}}
+var hWKOM = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 1, 10, 0, 3, 6, 0, 0, 0, 2, 9, 0, 5, 0, 0, 0, 8, 0, 4, 0, 0, 0,
+	0, 0, 0, 7, 0, 0, 11, 0,
+}}
+var hRqan = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 5, 0, 7, 1, 3, 0, 0, 0, 2, 0, 0, 9, 0, 0, 0, 8, 4, 10, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 6, 0, 0,
+}}
+var hc4qO = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 5, 0, 0, 1, 3, 0, 0, 0, 2, 0, 0, 8, 0, 0, 0, 7, 4, 9, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 6, 0, 0,
+}}
+var hEfBh = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 5, 0, 7, 0, 11, 0, 3, 0, 0, 0, 0, 0, 0, 6,
+	9, 0, 4, 1, 0, 8, 12, 10,
+}}
+var hi42z = smithy.MemberHash{Seed: 705, Slots: []uint16{
+	80, 0, 0, 0, 0, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 81, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 61, 0, 0, 0, 0, 0, 0, 29, 5, 0, 0,
+	0, 0, 0, 55, 0, 0, 0, 0, 0, 0, 20, 0, 3, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 30, 0, 0, 0, 0, 0, 0, 14,
+	0, 0, 42, 0, 0, 0, 0, 8, 0, 0, 0, 0, 12, 0, 0, 4, 0, 0, 66, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 60, 70, 0, 0, 0, 0, 0, 0, 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 40, 51, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 88, 58, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 48, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 18, 39, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 52, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 17,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 57, 0, 0, 0, 0, 82, 74, 0, 0, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 32, 0, 0, 27, 62, 0, 0, 13, 0, 0, 0,
+	73, 0, 0, 0, 37, 0, 36, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0, 34, 0, 38, 0, 0, 0, 63, 0, 0, 0,
+	28, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 22, 44, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 85, 0, 21, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 65,
+	0, 71, 0, 0, 0, 0, 0, 76, 0, 0, 46, 0, 0, 0, 0, 0, 0, 64, 9, 0, 0, 0, 2, 0,
+	87, 59, 0, 0, 0, 0, 31, 86, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 23, 0, 0, 50,
+	0, 0, 41, 0, 0, 78, 53, 0,
+}}
+var hTkyh = smithy.MemberHash{Seed: 73, Slots: []uint16{
+	0, 14, 18, 5, 0, 4, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 6, 0, 0, 15, 0, 0, 8, 0,
+	0, 0, 0, 11, 0, 0, 0, 3, 0, 0, 0, 10, 0, 13, 0, 19, 2, 20, 0, 0, 0, 0, 0, 12,
+	9, 0, 0, 16, 0, 0, 21, 0, 0, 7, 0, 0, 0, 0, 1, 0,
+}}
+var h2TXE = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	11, 4, 0, 0, 0, 5, 0, 0, 18, 13, 0, 0, 0, 0, 20, 0, 0, 14, 0, 16, 0, 1, 6, 0,
+	0, 0, 0, 0, 0, 0, 9, 3, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+	0, 0, 0, 0, 0, 7, 0, 0, 19, 0, 15, 8, 0, 10, 0, 12,
+}}
+var hxBJT = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	1, 0, 0, 3, 0, 0, 0, 2, 4, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 9, 0, 7,
+	6, 10, 0, 0, 0, 0, 5, 0,
+}}
+var hkKj0 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 8, 5, 0, 0, 0, 6, 0, 2, 0, 0, 0, 0, 0,
+	7, 3, 9, 0, 0, 0, 0, 4,
+}}
+var h09Dt = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	0, 0, 0, 0, 27, 7, 0, 0, 4, 0, 0, 13, 0, 0, 12, 0, 0, 31, 0, 0, 24, 0, 14, 0,
+	28, 0, 0, 0, 35, 0, 30, 36, 0, 0, 16, 0, 0, 0, 0, 0, 0, 2, 0, 11, 0, 0, 0, 0,
+	3, 20, 26, 17, 0, 0, 0, 0, 22, 0, 0, 6, 0, 0, 0, 29, 0, 0, 0, 0, 23, 0, 0, 0,
+	0, 0, 0, 0, 34, 15, 1, 0, 25, 18, 0, 0, 0, 0, 0, 0, 0, 21, 32, 0, 0, 0, 0, 33,
+	0, 0, 0, 19, 0, 37, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8,
+	0, 0, 0, 0, 10, 5, 0, 0,
+}}
+var hEXWo = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 5, 0, 0, 0,
+	6, 15, 16, 0, 2, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 0, 0, 0, 10, 0,
+	0, 7, 0, 17, 0, 0, 0, 12, 8, 0, 0, 0, 11, 0, 0, 0,
+}}
+var hatol = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	1, 0, 0, 0, 8, 11, 0, 0, 3, 0, 0, 0, 0, 2, 9, 0, 0, 5, 0, 10, 0, 0, 0, 7,
+	4, 0, 0, 0, 0, 0, 0, 6,
+}}
+var hrBCY = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 5, 0, 0, 4, 11, 1, 0, 3, 0, 6, 9, 7, 0, 0, 2, 10, 0, 8, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 12, 0,
+}}
+var h7p3z = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 7, 6, 0, 0, 0, 0, 0, 0, 2, 0, 9, 4, 0, 0, 0, 1, 0, 12, 3, 0, 0, 0, 5,
+	10, 0, 0, 0, 11, 8, 0, 0,
+}}
+var hdUAJ = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	9, 0, 8, 0, 0, 0, 0, 2, 12, 6, 0, 0, 5, 0, 4, 0, 11, 1, 0, 0, 0, 0, 3, 7,
+	0, 0, 0, 10, 13, 0, 14, 0,
+}}
+var hwhsh = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 6, 8, 2, 0, 0, 1, 0, 0, 9, 0, 0, 0, 5, 0, 12, 0, 0, 0, 4, 0, 11,
+	0, 10, 0, 0, 7, 3, 0, 0,
+}}
+var hcJWv = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 6, 8, 2, 0, 0, 1, 0, 0, 9, 0, 0, 0, 5, 0, 11, 0, 0, 0, 4, 0, 10,
+	0, 0, 0, 0, 7, 3, 0, 0,
+}}
+var hIVdU = smithy.MemberHash{Seed: 224, Slots: []uint16{
+	0, 0, 0, 4, 2, 8, 15, 0, 13, 5, 0, 14, 0, 0, 0, 9, 0, 0, 10, 0, 16, 7, 0, 6,
+	0, 0, 0, 11, 0, 12, 3, 1,
+}}
+var hOTwt = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 1, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 5, 0, 0,
+	0, 8, 4, 0, 6, 0, 0, 0,
+}}
+var h9n6p = smithy.MemberHash{Seed: 450, Slots: []uint16{
+	25, 0, 3, 0, 0, 20, 0, 9, 24, 0, 0, 19, 0, 5, 0, 0, 8, 14, 0, 0, 21, 0, 1, 6,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 23, 7, 17, 0, 13, 22, 0, 0, 0, 18, 0, 16,
+	0, 0, 4, 0, 12, 0, 0, 0, 0, 11, 15, 0, 10, 0, 0, 0,
+}}
+var hTZb6 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	9, 8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 11, 5, 0, 0, 3, 0, 6, 0, 10, 0, 7,
+	4, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hExYo = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 2, 0, 5, 0, 0, 6, 3, 0, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 1,
+	0, 9, 10, 0, 0, 0, 7, 0,
+}}
+var h7dAu = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 1, 2, 5, 0, 0, 0, 8, 0, 3, 0, 7, 4, 0, 0, 0, 10, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 0, 0,
+}}
+var hNwwe = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 8, 0, 9, 0, 14, 11, 12, 0, 0, 0, 4, 13, 6, 2, 15, 0, 0, 10,
+	0, 0, 0, 0, 3, 5, 7, 0,
+}}
+var hYpoK = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 0, 2, 0, 10, 0, 9, 0, 5, 0, 0, 0, 0, 3, 4, 6, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 7, 1, 8,
+}}
+var hlEsT = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 1, 8, 0, 4, 0, 0, 0, 2, 0, 0, 0, 7, 0, 0, 0, 3, 0,
+	0, 0, 0, 5, 0, 9, 0, 6,
+}}
+var huWYY = smithy.MemberHash{Seed: 48, Slots: []uint16{
+	0, 0, 0, 0, 5, 0, 3, 0, 12, 0, 0, 4, 0, 2, 0, 8, 7, 0, 0, 10, 0, 6, 9, 0,
+	11, 0, 0, 1, 0, 0, 13, 14,
+}}
+var hUP5C = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0,
+	9, 6, 5, 0, 3, 7, 0, 0,
+}}
+var hid4X = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 2, 5, 0, 0, 0, 8, 0, 3, 0, 7, 4, 0, 0, 10, 0, 0, 0, 0, 0, 0,
+	0, 9, 0, 6, 0, 0, 0, 0,
+}}
+var huwM7 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 11, 0, 1, 0, 6, 0, 0, 0, 3, 9, 13, 0, 0, 0, 0, 0, 7, 12, 0, 2, 0,
+	10, 0, 4, 0, 14, 0, 5, 8,
+}}
+
+var sffYl = s(&iffYl, nil, nil, kO, &effYl)
+var sY99I = s(&iY99I, nil, nil, kO, &eY99I)
+var svstQ = s(&ivstQ, nil, nil, kO, &evstQ)
+var sTjp6 = s(&iTjp6, nil, nil, kO, &eTjp6)
+var sQyxX = s(&iQyxX, nil, nil, kO, &eQyxX)
+var s1SEu = s(&i1SEu, nil, nil, kO, &e1SEu)
+var sFrOj = s(&iFrOj, nil, nil, kO, &eFrOj)
+var sU4bY = s(&iU4bY, nil, nil, kO, &eU4bY)
+var sqLic = s(&iqLic, nil, nil, kO, &eqLic)
+var sGyaf = s(&iGyaf, nil, nil, kO, &eGyaf)
+var sDKC0 = s(&iDKC0, nil, nil, kO, &eDKC0)
+var s6Z7S = s(&i6Z7S, nil, nil, kO, &e6Z7S)
+var seL2s = s(&ieL2s, nil, nil, kO, &eeL2s)
+var smT3i = s(&imT3i, nil, nil, kO, &emT3i)
+var sk0ie = s(&ik0ie, nil, nil, kO, &ek0ie)
+var szGMq = s(&izGMq, nil, nil, kO, &ezGMq)
+var sLHtG = s(&iLHtG, nil, nil, kO, &eLHtG)
+var sR7C9 = s(&iR7C9, nil, nil, kO, &eR7C9)
+var sWYKF = s(&iWYKF, nil, nil, kO, &eWYKF)
+var sqPmR = s(&iqPmR, nil, nil, kO, &eqPmR)
+var sRA1m = s(&iRA1m, nil, nil, kO, &eRA1m)
+var sFP5y = s(&iFP5y, nil, nil, kO, &eFP5y)
+var s1u8g = s(&i1u8g, nil, nil, kO, &e1u8g)
+var sGvjJ = s(&iGvjJ, nil, nil, kO, &eGvjJ)
+var sQGIY = s(&iQGIY, nil, nil, kO, &eQGIY)
+var s0fvd = s(&i0fvd, nil, nil, kO, &e0fvd)
+var sRKMA = s(&iRKMA, nil, nil, kO, &eRKMA)
+var sh4nV = s(&ih4nV, nil, nil, kO, &eh4nV)
+var s5jhA = s(&i5jhA, nil, nil, kO, &e5jhA)
+var szXbj = s(&izXbj, nil, nil, kO, &ezXbj)
+var sDEni = s(&iDEni, nil, nil, kO, &eDEni)
+var sVMjn = s(&iVMjn, nil, nil, kO, &eVMjn)
+var sNeRj = s(&iNeRj, nil, nil, kO, &eNeRj)
+var sWBvo = s(&iWBvo, nil, nil, kO, &eWBvo)
+var sgDmO = s(&igDmO, nil, nil, kO, &egDmO)
+var sSSOA = s(&iSSOA, nil, nil, kO, &eSSOA)
+var sxMKu = s(&ixMKu, nil, nil, kO, &exMKu)
+var saa4B = s(&iaa4B, nil, nil, kO, &eaa4B)
+var spNaR = s(&ipNaR, nil, nil, kO, &epNaR)
+var sv7qd = s(&iv7qd, nil, nil, kO, &ev7qd)
+var s6h7V = s(&i6h7V, nil, nil, kO, &e6h7V)
+var sYAld = s(&iYAld, nil, nil, kO, &eYAld)
+var sE1pv = s(&iE1pv, nil, nil, kO, &eE1pv)
+var sigTy = s(&iigTy, nil, nil, kO, &eigTy)
+var sipbZ = s(&iipbZ, nil, nil, kO, &eipbZ)
+var s0DPZ = s(&i0DPZ, nil, nil, kO, &e0DPZ)
+var sNzEf = s(&iNzEf, nil, nil, kO, &eNzEf)
+var sxgun = s(&ixgun, nil, nil, kO, &exgun)
+var sqXyZ = s(&iqXyZ, nil, nil, kO, &eqXyZ)
+var soSnk = s(&ioSnk, nil, nil, kO, &eoSnk)
+var syR66 = s(&iyR66, nil, nil, kO, &eyR66)
+var s9Vsg = s(&i9Vsg, nil, nil, kO, &e9Vsg)
+var swjll = s(&iwjll, nil, nil, kO, &ewjll)
+var saHX7 = s(&iaHX7, nil, nil, kO, &eaHX7)
+var sOyaT = s(&iOyaT, nil, nil, kO, &eOyaT)
+var sO0Q3 = s(&iO0Q3, nil, nil, kO, &eO0Q3)
+var s4SLM = s(&i4SLM, nil, nil, kO, &e4SLM)
+var s2VMi = s(&i2VMi, nil, nil, kO, &e2VMi)
+var smTHy = s(&imTHy, nil, nil, kO, &emTHy)
+var sYAmx = s(&iYAmx, nil, nil, kO, &eYAmx)
+var sINyd = s(&iINyd, nil, nil, kO, &eINyd)
+var s8Las = s(&i8Las, nil, nil, kO, &e8Las)
+var s2TN9 = s(&i2TN9, nil, nil, kO, &e2TN9)
+var sAHYm = s(&iAHYm, nil, nil, kO, &eAHYm)
+var sQZET = s(&iQZET, nil, nil, kO, &eQZET)
+var scM4b = s(&icM4b, nil, nil, kO, &ecM4b)
+var sBrNs = s(&iBrNs, nil, nil, kO, &eBrNs)
+var s56bd = s(&i56bd, nil, nil, kO, &e56bd)
+var sjpG8 = s(&ijpG8, nil, nil, kO, &ejpG8)
+var scJDY = s(&icJDY, nil, nil, kO, &ecJDY)
+var stw3O = s(&itw3O, nil, nil, kO, &etw3O)
+var sGowo = s(&iGowo, nil, nil, kO, &eGowo)
+var so1Ww = s(&io1Ww, nil, nil, kO, &eo1Ww)
+var sZ8YJ = s(&iZ8YJ, nil, nil, kO, &eZ8YJ)
+var sNM4Z = s(&iNM4Z, nil, nil, kO, &eNM4Z)
+var s3tqe = s(&i3tqe, nil, nil, kO, &e3tqe)
+var sLTAe = s(&iLTAe, nil, nil, kO, &eLTAe)
+var sK0L3 = s(&iK0L3, nil, nil, kO, &eK0L3)
+var s4Wra = s(&i4Wra, nil, nil, kO, &e4Wra)
+var s03iS = s(&i03iS, nil, nil, kO, &e03iS)
+var sv1Am = s(&iv1Am, nil, nil, kO, &ev1Am)
+var sJAa1 = s(&iJAa1, nil, nil, kO, &eJAa1)
+var s68PZ = s(&i68PZ, nil, nil, kO, &e68PZ)
+var sue6d = s(&iue6d, nil, nil, kO, &eue6d)
+var sHAxG = s(&iHAxG, nil, nil, kO, &eHAxG)
+var sQxuw = s(&iQxuw, nil, nil, kO, &eQxuw)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sRUOV = s(&iRUOV, nil, nil, kO, &eRUOV)
+var swvUT = s(&iwvUT, nil, nil, kO, &ewvUT)
+var sW4p7 = s(&iW4p7, nil, nil, kO, &eW4p7)
+var sgNwS = s(&igNwS, nil, nil, kO, &egNwS)
+var sqN8o = s(&iqN8o, nil, nil, kO, &eqN8o)
+var sZtl0 = s(&iZtl0, nil, nil, kO, &eZtl0)
+var sttGA = s(&ittGA, nil, nil, kO, &ettGA)
+var sRiU5 = s(&iRiU5, nil, nil, kO, &eRiU5)
+var sVLqV = s(&iVLqV, nil, nil, kO, &eVLqV)
+var spgm8 = s(&ipgm8, nil, nil, kO, &epgm8)
+var s7SAo = s(&i7SAo, nil, nil, kO, &e7SAo)
+var siRo9 = s(&iiRo9, nil, nil, kO, &eiRo9)
+var sWcre = s(&iWcre, nil, nil, kO, &eWcre)
+var syfPz = s(&iyfPz, nil, nil, kO, &eyfPz)
+var sTZg3 = s(&iTZg3, nil, nil, kO, &eTZg3)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var s8A23 = s(&i8A23, nil, nil, kO, &e8A23)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s99uP = s(&i99uP, nil, nil, kO, &e99uP)
+var s1FMs = s(&i1FMs, nil, nil, kO, &e1FMs)
+var senmv = s(&ienmv, nil, nil, kO, &eenmv)
+var sgtrb = s(&igtrb, nil, nil, kO, &egtrb)
+var sa9pv = s(&ia9pv, nil, nil, kO, &ea9pv)
+var sqRjK = s(&iqRjK, nil, nil, kO, &eqRjK)
+var smE52 = s(&imE52, nil, nil, kO, &emE52)
+var szhkq = s(&izhkq, nil, nil, kO, &ezhkq)
+var sOHPu = s(&iOHPu, nil, nil, kO, &eOHPu)
+var smU9Q = s(&imU9Q, nil, nil, kO, &emU9Q)
+var scEUM = s(&icEUM, nil, nil, kO, &ecEUM)
+var sDnqr = s(&iDnqr, nil, nil, kO, &eDnqr)
+var sKQUQ = s(&iKQUQ, nil, nil, kO, &eKQUQ)
+var sSfHb = s(&iSfHb, nil, nil, kO, &eSfHb)
+var slAKJ = s(&ilAKJ, nil, nil, kO, &elAKJ)
+var s7vY3 = s(&i7vY3, nil, &t1, kV, &e7vY3)
+var slEac = s(&ilEac, &mlEac, nil, ke, &elEac)
+var sl3tL = f("ACCEPT", &pUnit, nil, nil, kT, &el3tL)
+var srlwR = f("REJECT", &pUnit, nil, nil, kT, &erlwR)
+var sItWa = s(&iItWa, &mItWa, nil, kT, &eItWa)
+var s2apX = f("AliasId", &ipE3o, nil, nil, ks, &e2apX)
+var sCWFE = f("Name", &ijl8z, nil, nil, ks, &eCWFE)
+var suHOU = f("AliasArn", &itB58, nil, nil, ks, &euHOU)
+var sQ5Ae = f("Description", &i1gvS, nil, nil, ks, &eQ5Ae)
+var soy4n = f("RoutingStrategy", &iaVq3, &maVq3, nil, kT, &eoy4n)
+var sKPdt = f("CreationTime", &inIVj, nil, nil, kt, &eKPdt)
+var s2NOq = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e2NOq)
+var stB58 = s(&itB58, nil, nil, ks, &etB58)
+var spE3o = s(&ipE3o, nil, nil, ks, &epE3o)
+var sObfU = s(&iObfU, nil, nil, ks, &eObfU)
+var sfr3J = s(&ifr3J, &mfr3J, nil, kL, &efr3J)
+var szQ5h = f("member", &iItWa, &mItWa, nil, kT, &ezQ5h)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sfYki = s(&ifYki, &mfYki, nil, kT, &efYki)
+var sIAkK = f("Cost", &idFVp, nil, nil, ks, &eIAkK)
+var sf76V = s(&if76V, nil, nil, ks, &ef76V)
+var sVNik = s(&iVNik, &mVNik, nil, kT, &eVNik)
+var sZ7HO = f("S", &iyN4K, nil, nil, ks, &eZ7HO)
+var sC0q3 = f("N", &iS5Cm, nil, nil, kx, &eC0q3)
+var sWd0S = f("SL", &ivsJ5, &mvsJ5, nil, kL, &eWd0S)
+var sM7Og = f("SDM", &izagE, &mzagE, nil, kM, &eM7Og)
+var s9cYs = s(&i9cYs, nil, nil, ks, &e9cYs)
+var sxzzn = s(&ixzzn, &mxzzn, &t2, kT, &exzzn)
+var sGqcZ = f("AccessKeyId", &i5PaG, nil, nil, ks, &eGqcZ)
+var sECgY = f("SecretAccessKey", &i5PaG, nil, nil, ks, &eECgY)
+var s6xMb = f("SessionToken", &i5PaG, nil, nil, ks, &e6xMb)
+var s3Bqt = s(&i3Bqt, &m3Bqt, nil, ke, &e3Bqt)
+var sUXol = f("AUTOMATIC", &pUnit, nil, nil, kT, &eUXol)
+var sFIAJ = f("MANUAL", &pUnit, nil, nil, kT, &eFIAJ)
+var sKKns = s(&iKKns, &mKKns, nil, ke, &eKKns)
+var sEKMq = f("SPOT_ONLY", &pUnit, nil, nil, kT, &eEKMq)
+var syLBU = f("SPOT_PREFERRED", &pUnit, nil, nil, kT, &eyLBU)
+var sD2Dk = f("ON_DEMAND_ONLY", &pUnit, nil, nil, kT, &eD2Dk)
+var slg0s = s(&ilg0s, nil, nil, kz, &elg0s)
+var s85oR = s(&i85oR, &m85oR, nil, kT, &e85oR)
+var syaSy = f("BuildId", &iF6Xv, nil, nil, ks, &eyaSy)
+var s2PIV = f("BuildArn", &iDVLN, nil, nil, ks, &e2PIV)
+var s2dhI = f("Name", &i1gvS, nil, nil, ks, &e2dhI)
+var sjFM3 = f("Version", &i1gvS, nil, nil, ks, &ejFM3)
+var shtvh = f("Status", &itbCH, &mtbCH, nil, ke, &ehtvh)
+var sYunF = f("SizeOnDisk", &itggT, nil, nil, kl, &eYunF)
+var sNEEe = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &eNEEe)
+var sCIcu = f("CreationTime", &inIVj, nil, nil, kt, &eCIcu)
+var sYHQB = f("ServerSdkVersion", &itBNW, nil, nil, ks, &eYHQB)
+var sDVLN = s(&iDVLN, nil, nil, ks, &eDVLN)
+var sF6Xv = s(&iF6Xv, nil, nil, ks, &eF6Xv)
+var sUXvr = s(&iUXvr, nil, nil, ks, &eUXvr)
+var sTHo3 = s(&iTHo3, &mTHo3, nil, kL, &eTHo3)
+var sVVgf = f("member", &i85oR, &m85oR, nil, kT, &eVVgf)
+var stbCH = s(&itbCH, &mtbCH, nil, ke, &etbCH)
+var sGcmK = f("INITIALIZED", &pUnit, nil, nil, kT, &eGcmK)
+var saT1z = f("READY", &pUnit, nil, nil, kT, &eaT1z)
+var sOik3 = f("FAILED", &pUnit, nil, nil, kT, &eOik3)
+var sbHT5 = s(&ibHT5, &mbHT5, nil, kT, &ebHT5)
+var sSjeh = f("CertificateType", &iApBQ, &mApBQ, nil, ke, &eSjeh)
+var sApBQ = s(&iApBQ, &mApBQ, nil, ke, &eApBQ)
+var sMo8Y = f("Disabled", &pUnit, nil, nil, kT, &eMo8Y)
+var sVD2o = f("Generated", &pUnit, nil, nil, kT, &eVD2o)
+var sh8dG = s(&ih8dG, &mh8dG, nil, kT, &eh8dG)
+var sqJWm = f("InstanceStatuses", &ikdH5, &mkdH5, nil, kL, &eqJWm)
+var sohVK = s(&iohVK, &mohVK, nil, ke, &eohVK)
+var sQ1Qw = f("GreaterThanOrEqualToThreshold", &pUnit, nil, nil, kT, &eQ1Qw)
+var s0xiG = f("GreaterThanThreshold", &pUnit, nil, nil, kT, &e0xiG)
+var smfWB = f("LessThanThreshold", &pUnit, nil, nil, kT, &emfWB)
+var scMoY = f("LessThanOrEqualToThreshold", &pUnit, nil, nil, kT, &ecMoY)
+var sDaP7 = s(&iDaP7, &mDaP7, nil, kT, &eDaP7)
+var sJTK2 = f("FleetId", &igFJB, nil, nil, ks, &eJTK2)
+var sACa2 = f("FleetArn", &iXvSV, nil, nil, ks, &eACa2)
+var sWtp5 = f("ComputeName", &ihfi4, nil, nil, ks, &eWtp5)
+var sex14 = f("ComputeArn", &iJzNf, nil, nil, ks, &eex14)
+var sDfso = f("IpAddress", &io9yo, nil, &t3, ks, &eDfso)
+var si9WT = f("DnsName", &iIaCg, nil, nil, ks, &ei9WT)
+var soG7z = f("ComputeStatus", &iUqIk, &mUqIk, nil, ke, &eoG7z)
+var siU3J = f("Location", &iat1o, nil, nil, ks, &eiU3J)
+var sUjCM = f("CreationTime", &inIVj, nil, nil, kt, &eUjCM)
+var sTXGK = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &eTXGK)
+var siry2 = f("Type", &iqoey, &mqoey, nil, ke, &eiry2)
+var sJx1J = f("GameLiftServiceSdkEndpoint", &iwtJU, nil, nil, ks, &eJx1J)
+var smH8L = f("GameLiftAgentEndpoint", &ij92l, nil, nil, ks, &emH8L)
+var sVvXe = f("InstanceId", &iIBhK, nil, nil, ks, &eVvXe)
+var s4Fdm = f("ContainerAttributes", &imB80, &mmB80, nil, kL, &e4Fdm)
+var sylc2 = f("GameServerContainerGroupDefinitionArn", &ilHkq, nil, nil, ks, &eylc2)
+var sJzNf = s(&iJzNf, nil, nil, ks, &eJzNf)
+var slxzX = s(&ilxzX, nil, nil, ks, &elxzX)
+var s8lPX = s(&i8lPX, &m8lPX, nil, kL, &e8lPX)
+var s8DLX = f("member", &iDaP7, &mDaP7, nil, kT, &e8DLX)
+var shfi4 = s(&ihfi4, nil, nil, ks, &ehfi4)
+var sjn6s = s(&ijn6s, nil, nil, ks, &ejn6s)
+var sUqIk = s(&iUqIk, &mUqIk, nil, ke, &eUqIk)
+var s37ew = f("PENDING", &pUnit, nil, nil, kT, &e37ew)
+var sBe8Z = f("ACTIVE", &pUnit, nil, nil, kT, &eBe8Z)
+var sQnXB = f("TERMINATING", &pUnit, nil, nil, kT, &eQnXB)
+var sxf7A = f("IMPAIRED", &pUnit, nil, nil, kT, &exf7A)
+var si1z0 = s(&ii1z0, &mi1z0, nil, ke, &ei1z0)
+var slOBc = f("EC2", &pUnit, nil, nil, kT, &elOBc)
+var spEYa = f("ANYWHERE", &pUnit, nil, nil, kT, &epEYa)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &i5PaG, nil, nil, ks, &eNc7w)
+var sehJu = s(&iehJu, &mehJu, nil, kT, &eehJu)
+var scVUf = f("FromPort", &i6r39, nil, &t3, ki, &ecVUf)
+var scS8O = f("ToPort", &i6r39, nil, &t3, ki, &ecS8O)
+var sQ1Hj = s(&iQ1Hj, &mQ1Hj, nil, kT, &eQ1Hj)
+var sojts = f("ContainerName", &iHbo5, nil, nil, ks, &eojts)
+var s516c = f("ContainerRuntimeId", &i5PaG, nil, nil, ks, &e516c)
+var smB80 = s(&imB80, &mmB80, nil, kL, &emB80)
+var sMUtN = f("member", &iQ1Hj, &mQ1Hj, nil, kT, &eMUtN)
+var sHR9R = s(&iHR9R, &mHR9R, nil, kL, &eHR9R)
+var si5MI = f("member", &iUZ48, nil, nil, ks, &ei5MI)
+var s66fs = s(&i66fs, &m66fs, nil, kT, &e66fs)
+var s8t7n = f("ContainerName", &iHbo5, nil, nil, ks, &e8t7n)
+var sr2UE = f("Condition", &idO7z, &mdO7z, nil, ke, &er2UE)
+var sdO7z = s(&idO7z, &mdO7z, nil, ke, &edO7z)
+var seFZx = f("START", &pUnit, nil, nil, kT, &eeFZx)
+var sELtk = f("COMPLETE", &pUnit, nil, nil, kT, &eELtk)
+var sWi0j = f("SUCCESS", &pUnit, nil, nil, kT, &eWi0j)
+var shrPM = f("HEALTHY", &pUnit, nil, nil, kT, &ehrPM)
+var sgjzK = s(&igjzK, &mgjzK, nil, kL, &egjzK)
+var s9nP8 = f("member", &i66fs, &m66fs, nil, kT, &e9nP8)
+var s3gdK = s(&i3gdK, &m3gdK, nil, kT, &e3gdK)
+var serpe = f("Name", &iUZ48, nil, nil, ks, &eerpe)
+var s0AGG = f("Value", &iUZ48, nil, nil, ks, &e0AGG)
+var s70lO = s(&i70lO, &m70lO, nil, kL, &e70lO)
+var sXbAe = f("member", &i3gdK, &m3gdK, nil, kT, &eXbAe)
+var stP9d = s(&itP9d, &mtP9d, nil, kT, &etP9d)
+var s2RVk = f("FleetId", &igFJB, nil, nil, ks, &e2RVk)
+var sW7L2 = f("FleetArn", &iXvSV, nil, nil, ks, &eW7L2)
+var sPEKT = f("FleetRoleArn", &iXW48, nil, nil, ks, &ePEKT)
+var sXKvc = f("GameServerContainerGroupDefinitionName", &imyUM, nil, nil, ks, &eXKvc)
+var sRvaR = f("GameServerContainerGroupDefinitionArn", &iFYJx, nil, nil, ks, &eRvaR)
+var svBOI = f("PerInstanceContainerGroupDefinitionName", &imyUM, nil, nil, ks, &evBOI)
+var spFQR = f("PerInstanceContainerGroupDefinitionArn", &iFYJx, nil, nil, ks, &epFQR)
+var sQkGA = f("InstanceConnectionPortRange", &iehJu, &mehJu, nil, kT, &eQkGA)
+var sjrF8 = f("InstanceInboundPermissions", &i4GS6, &m4GS6, nil, kL, &ejrF8)
+var smFyR = f("GameServerContainerGroupsPerInstance", &iRhkJ, nil, nil, ki, &emFyR)
+var sZSYb = f("MaximumGameServerContainerGroupsPerInstance", &i7d5m, nil, nil, ki, &eZSYb)
+var sXGZ3 = f("InstanceType", &iBZJ6, nil, nil, ks, &eXGZ3)
+var svuVr = f("BillingType", &iaGgM, &maGgM, nil, ke, &evuVr)
+var sEJFg = f("Description", &iBZJ6, nil, nil, ks, &eEJFg)
+var sX73m = f("CreationTime", &inIVj, nil, nil, kt, &eX73m)
+var sc0WL = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &ec0WL)
+var sER9f = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &eER9f)
+var s0pgz = f("GameSessionCreationLimitPolicy", &iWLGL, &mWLGL, nil, kT, &e0pgz)
+var samyq = f("Status", &iWyUA, &mWyUA, nil, ke, &eamyq)
+var suSoY = f("DeploymentDetails", &iroyH, &mroyH, nil, kT, &euSoY)
+var sfx14 = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &efx14)
+var sJ3nJ = f("LocationAttributes", &i8pil, &m8pil, nil, kL, &eJ3nJ)
+var sh5wJ = f("PlayerGatewayMode", &iWIgQ, &mWIgQ, nil, ke, &eh5wJ)
+var saGgM = s(&iaGgM, &maGgM, nil, ke, &eaGgM)
+var sVQBq = f("ON_DEMAND", &pUnit, nil, nil, kT, &eVQBq)
+var sdQit = f("SPOT", &pUnit, nil, nil, kT, &edQit)
+var s00RJ = s(&i00RJ, &m00RJ, nil, kL, &e00RJ)
+var slpQM = f("member", &itP9d, &mtP9d, nil, kT, &elpQM)
+var sQsIX = s(&iQsIX, &mQsIX, nil, kT, &eQsIX)
+var sByNz = f("Location", &iat1o, nil, nil, ks, &eByNz)
+var sqkUf = f("Status", &iK9pv, &mK9pv, nil, ke, &eqkUf)
+var sxkwv = f("PlayerGatewayStatus", &i35jW, &m35jW, nil, ke, &exkwv)
+var s8pil = s(&i8pil, &m8pil, nil, kL, &e8pil)
+var s6G0e = f("member", &iQsIX, &mQsIX, nil, kT, &e6G0e)
+var sK9pv = s(&iK9pv, &mK9pv, nil, ke, &eK9pv)
+var s1UPM = f("PENDING", &pUnit, nil, nil, kT, &e1UPM)
+var s95l0 = f("CREATING", &pUnit, nil, nil, kT, &e95l0)
+var skGyi = f("CREATED", &pUnit, nil, nil, kT, &ekGyi)
+var shnHi = f("ACTIVATING", &pUnit, nil, nil, kT, &ehnHi)
+var sCqNf = f("ACTIVE", &pUnit, nil, nil, kT, &eCqNf)
+var s4DJq = f("UPDATING", &pUnit, nil, nil, kT, &e4DJq)
+var ssXN7 = f("DELETING", &pUnit, nil, nil, kT, &esXN7)
+var sKQHI = f("EXPIRED", &pUnit, nil, nil, kT, &eKQHI)
+var sowDA = s(&iowDA, &mowDA, nil, ke, &eowDA)
+var sydU0 = f("PER_INSTANCE_CONTAINER_GROUP_DEFINITION", &pUnit, nil, nil, kT, &eydU0)
+var sdw5Q = s(&idw5Q, &mdw5Q, nil, kL, &edw5Q)
+var sc3om = f("member", &iowDA, &mowDA, nil, ke, &ec3om)
+var sWyUA = s(&iWyUA, &mWyUA, nil, ke, &eWyUA)
+var sOctC = f("PENDING", &pUnit, nil, nil, kT, &eOctC)
+var spv5p = f("CREATING", &pUnit, nil, nil, kT, &epv5p)
+var sSihi = f("CREATED", &pUnit, nil, nil, kT, &eSihi)
+var sbXlZ = f("ACTIVATING", &pUnit, nil, nil, kT, &ebXlZ)
+var sRWKu = f("ACTIVE", &pUnit, nil, nil, kT, &eRWKu)
+var sFfpa = f("UPDATING", &pUnit, nil, nil, kT, &eFfpa)
+var sdpxU = f("DELETING", &pUnit, nil, nil, kT, &edpxU)
+var scr6p = f("EXPIRED", &pUnit, nil, nil, kT, &ecr6p)
+var scUi5 = s(&icUi5, &mcUi5, nil, kT, &ecUi5)
+var ssg43 = f("ContainerGroupDefinitionArn", &iFYJx, nil, nil, ks, &esg43)
+var sDTko = f("CreationTime", &inIVj, nil, nil, kt, &eDTko)
+var sqiCS = f("OperatingSystem", &ioSyD, &moSyD, nil, ke, &eqiCS)
+var sEThy = f("Name", &imyUM, nil, nil, ks, &eEThy)
+var sIzbL = f("ContainerGroupType", &i289u, &m289u, nil, ke, &eIzbL)
+var sUU9G = f("TotalMemoryLimitMebibytes", &ioUOT, nil, nil, ki, &eUU9G)
+var skyTD = f("TotalVcpuLimit", &i1aJe, nil, nil, kx, &ekyTD)
+var sfknq = f("GameServerContainerDefinition", &iRqan, &mRqan, nil, kT, &efknq)
+var s1CMN = f("SupportContainerDefinitions", &iBTAg, &mBTAg, nil, kL, &e1CMN)
+var sC4Y1 = f("VersionNumber", &i3j1L, nil, nil, ki, &eC4Y1)
+var siuhN = f("VersionDescription", &iBZJ6, nil, nil, ks, &eiuhN)
+var s9lCx = f("Status", &iHSyb, &mHSyb, nil, ke, &e9lCx)
+var sGJIa = f("StatusReason", &iBZJ6, nil, nil, ks, &eGJIa)
+var sFYJx = s(&iFYJx, nil, nil, ks, &eFYJx)
+var sJoRR = s(&iJoRR, &mJoRR, nil, kL, &eJoRR)
+var s7y16 = f("member", &icUi5, &mcUi5, nil, kT, &e7y16)
+var smyUM = s(&imyUM, nil, nil, ks, &emyUM)
+var slHkq = s(&ilHkq, nil, nil, ks, &elHkq)
+var sH8ij = s(&iH8ij, &mH8ij, nil, ke, &eH8ij)
+var syDdy = f("TOTAL_VCPU_LIMIT", &pUnit, nil, nil, kT, &eyDdy)
+var s4otA = s(&i4otA, &m4otA, nil, kL, &e4otA)
+var sZStc = f("member", &iH8ij, &mH8ij, nil, ke, &eZStc)
+var sHSyb = s(&iHSyb, &mHSyb, nil, ke, &eHSyb)
+var ssXeZ = f("READY", &pUnit, nil, nil, kT, &esXeZ)
+var sLBaC = f("COPYING", &pUnit, nil, nil, kT, &eLBaC)
+var scM6d = f("FAILED", &pUnit, nil, nil, kT, &ecM6d)
+var swYg8 = s(&iwYg8, &mwYg8, nil, kT, &ewYg8)
+var saESa = f("ContainerName", &iHbo5, nil, nil, ks, &eaESa)
+var sapx8 = f("ContainerRuntimeId", &i5PaG, nil, nil, ks, &eapx8)
+var s4NKa = f("ContainerPortMappings", &in6Li, &mn6Li, nil, kL, &e4NKa)
+var sqda4 = s(&iqda4, &mqda4, nil, kL, &eqda4)
+var sDXb9 = f("member", &iwYg8, &mwYg8, nil, kT, &eDXb9)
+var s289u = s(&i289u, &m289u, nil, ke, &e289u)
+var syOHH = f("GAME_SERVER", &pUnit, nil, nil, kT, &eyOHH)
+var sdmzj = f("PER_INSTANCE", &pUnit, nil, nil, kT, &edmzj)
+var sXIVJ = s(&iXIVJ, &mXIVJ, nil, kT, &eXIVJ)
+var sTcfu = f("Command", &iHR9R, &mHR9R, nil, kL, &eTcfu)
+var s7W8U = f("Interval", &i4K79, nil, nil, ki, &e7W8U)
+var sToqj = f("Retries", &iALpo, nil, nil, ki, &eToqj)
+var sE3Sr = f("StartPeriod", &iBecL, nil, nil, ki, &eE3Sr)
+var sLfW4 = f("Timeout", &ifdu7, nil, nil, ki, &eLfW4)
+var s4K79 = s(&i4K79, nil, nil, ki, &e4K79)
+var sALpo = s(&iALpo, nil, nil, ki, &eALpo)
+var sBecL = s(&iBecL, nil, nil, ki, &eBecL)
+var sfdu7 = s(&ifdu7, nil, nil, ki, &efdu7)
+var somaD = s(&iomaD, &momaD, nil, kT, &eomaD)
+var sM08T = f("ContainerName", &iHbo5, nil, nil, ks, &eM08T)
+var sO6dx = f("ContainerRuntimeId", &i5PaG, nil, nil, ks, &eO6dx)
+var sAXdD = s(&iAXdD, &mAXdD, nil, kL, &eAXdD)
+var sxpJ1 = f("member", &iomaD, &momaD, nil, kT, &expJ1)
+var s7Gou = s(&i7Gou, nil, nil, ki, &e7Gou)
+var szAxi = s(&izAxi, &mzAxi, nil, kT, &ezAxi)
+var sDn7Q = f("InstancePath", &iGjA4, nil, nil, ks, &eDn7Q)
+var sGIeq = f("ContainerPath", &iFngv, nil, nil, ks, &eGIeq)
+var snMim = f("AccessLevel", &iKgPg, &mKgPg, nil, ke, &enMim)
+var sKgPg = s(&iKgPg, &mKgPg, nil, ke, &eKgPg)
+var s2Tij = f("READ_ONLY", &pUnit, nil, nil, kT, &e2Tij)
+var sx4u5 = f("READ_AND_WRITE", &pUnit, nil, nil, kT, &ex4u5)
+var sqACW = s(&iqACW, &mqACW, nil, kL, &eqACW)
+var sGvFe = f("member", &izAxi, &mzAxi, nil, kT, &eGvFe)
+var s6wlA = s(&i6wlA, nil, nil, ks, &e6wlA)
+var soSyD = s(&ioSyD, &moSyD, nil, ke, &eoSyD)
+var sw94Y = f("AMAZON_LINUX_2023", &pUnit, nil, nil, kT, &ew94Y)
+var sFngv = s(&iFngv, nil, nil, ks, &eFngv)
+var s9BMY = s(&i9BMY, &m9BMY, nil, kT, &e9BMY)
+var sGAJA = f("ContainerPortRanges", &iievx, &mievx, nil, kL, &eGAJA)
+var s0YW7 = s(&i0YW7, &m0YW7, nil, kT, &e0YW7)
+var sX788 = f("ContainerPort", &i6r39, nil, &t3, ki, &eX788)
+var sp2HJ = f("ConnectionPort", &i6r39, nil, &t3, ki, &ep2HJ)
+var sici6 = f("Protocol", &iT6Mg, &mT6Mg, nil, ke, &eici6)
+var sn6Li = s(&in6Li, &mn6Li, nil, kL, &en6Li)
+var sUKWV = f("member", &i0YW7, &m0YW7, nil, kT, &eUKWV)
+var su2ck = s(&iu2ck, &mu2ck, nil, kT, &eu2ck)
+var srnqo = f("FromPort", &i6r39, nil, &t3, ki, &ernqo)
+var sFw8G = f("ToPort", &i6r39, nil, &t3, ki, &eFw8G)
+var s6EOj = f("Protocol", &iT6Mg, &mT6Mg, nil, ke, &e6EOj)
+var sievx = s(&iievx, &mievx, nil, kL, &eievx)
+var sdFxP = f("member", &iu2ck, &mu2ck, nil, kT, &edFxP)
+var soUOT = s(&ioUOT, nil, nil, ki, &eoUOT)
+var s1aJe = s(&i1aJe, nil, nil, kx, &e1aJe)
+var smUId = s(&imUId, nil, nil, kx, &emUId)
+var sabdC = s(&iabdC, nil, &t2, ks, &eabdC)
+var s9CNY = s(&i9CNY, nil, nil, ks, &e9CNY)
+var sKuCl = s(&iKuCl, nil, nil, ks, &eKuCl)
+var sFfXb = s(&iFfXb, nil, nil, ks, &eFfXb)
+var s6RCV = s(&i6RCV, &m6RCV, nil, kT, &e6RCV)
+var sbNFz = f("ProtectionStrategy", &iCq1b, &mCq1b, nil, ke, &ebNFz)
+var s04FX = f("MinimumHealthyPercentage", &iYaEj, nil, nil, ki, &e04FX)
+var sLfG9 = f("ImpairmentStrategy", &iTRLt, &mTRLt, nil, ke, &eLfG9)
+var sroyH = s(&iroyH, &mroyH, nil, kT, &eroyH)
+var s3vzQ = f("LatestDeploymentId", &i0tVl, nil, nil, ks, &e3vzQ)
+var s0tVl = s(&i0tVl, nil, nil, ks, &e0tVl)
+var sTRLt = s(&iTRLt, &mTRLt, nil, ke, &eTRLt)
+var s8Dio = f("MAINTAIN", &pUnit, nil, nil, kT, &e8Dio)
+var stKFV = f("ROLLBACK", &pUnit, nil, nil, kT, &etKFV)
+var sCq1b = s(&iCq1b, &mCq1b, nil, ke, &eCq1b)
+var s4M1I = f("WITH_PROTECTION", &pUnit, nil, nil, kT, &e4M1I)
+var s66UI = f("IGNORE_PROTECTION", &pUnit, nil, nil, kT, &e66UI)
+var sPj2I = s(&iPj2I, &mPj2I, nil, ke, &ePj2I)
+var swkb7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ewkb7)
+var soYQG = f("IMPAIRED", &pUnit, nil, nil, kT, &eoYQG)
+var svs3N = f("COMPLETE", &pUnit, nil, nil, kT, &evs3N)
+var sDF3x = f("ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &eDF3x)
+var sD3CB = f("ROLLBACK_COMPLETE", &pUnit, nil, nil, kT, &eD3CB)
+var sHYxC = f("CANCELLED", &pUnit, nil, nil, kT, &eHYxC)
+var s3Fpr = f("PENDING", &pUnit, nil, nil, kT, &e3Fpr)
+var spkL9 = s(&ipkL9, &mpkL9, nil, kT, &epkL9)
+var sPk53 = f("PlayerId", &icfVH, nil, &t3, ks, &ePk53)
+var seuvm = f("PlayerData", &iMQAH, nil, &t3, ks, &eeuvm)
+var svQyh = s(&ivQyh, &mvQyh, nil, kL, &evQyh)
+var sRZX4 = f("member", &ipkL9, &mpkL9, nil, kT, &eRZX4)
+var sIaCg = s(&iIaCg, nil, nil, ks, &eIaCg)
+var sbfed = s(&ibfed, nil, nil, ks, &ebfed)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sS5Cm = s(&iS5Cm, nil, nil, kx, &eS5Cm)
+var sGg87 = s(&iGg87, &mGg87, nil, kT, &eGg87)
+var sqB0M = f("DESIRED", &iqF5r, nil, nil, ki, &eqB0M)
+var s3QoG = f("MINIMUM", &iqF5r, nil, nil, ki, &e3QoG)
+var sxJ9G = f("MAXIMUM", &iqF5r, nil, nil, ki, &exJ9G)
+var s6ors = f("PENDING", &iqF5r, nil, nil, ki, &e6ors)
+var sXWeU = f("ACTIVE", &iqF5r, nil, nil, ki, &eXWeU)
+var sjHdY = f("IDLE", &iqF5r, nil, nil, ki, &ejHdY)
+var sbT93 = f("TERMINATING", &iqF5r, nil, nil, ki, &ebT93)
+var sljI2 = s(&iljI2, &mljI2, nil, kT, &eljI2)
+var stzlH = f("EC2InstanceType", &iqoey, &mqoey, nil, ke, &etzlH)
+var seCVl = f("CurrentInstances", &iqF5r, nil, nil, ki, &eeCVl)
+var sIud6 = f("InstanceLimit", &iqF5r, nil, nil, ki, &eIud6)
+var sCPfF = f("Location", &iat1o, nil, nil, ks, &eCPfF)
+var sRYGj = s(&iRYGj, &mRYGj, nil, kL, &eRYGj)
+var sYjqN = f("member", &iljI2, &mljI2, nil, kT, &eYjqN)
+var sqoey = s(&iqoey, &mqoey, nil, ke, &eqoey)
+var stwHh = f("t2_micro", &pUnit, nil, nil, kT, &etwHh)
+var sXfnO = f("t2_small", &pUnit, nil, nil, kT, &eXfnO)
+var s4ZM3 = f("t2_medium", &pUnit, nil, nil, kT, &e4ZM3)
+var sxc2x = f("t2_large", &pUnit, nil, nil, kT, &exc2x)
+var sR6Es = f("c3_large", &pUnit, nil, nil, kT, &eR6Es)
+var smCFK = f("c3_xlarge", &pUnit, nil, nil, kT, &emCFK)
+var sWVkV = f("c3_2xlarge", &pUnit, nil, nil, kT, &eWVkV)
+var sh9G1 = f("c3_4xlarge", &pUnit, nil, nil, kT, &eh9G1)
+var sG7j6 = f("c3_8xlarge", &pUnit, nil, nil, kT, &eG7j6)
+var sWZGS = f("c4_large", &pUnit, nil, nil, kT, &eWZGS)
+var s7o23 = f("c4_xlarge", &pUnit, nil, nil, kT, &e7o23)
+var smUw1 = f("c4_2xlarge", &pUnit, nil, nil, kT, &emUw1)
+var sOMZl = f("c4_4xlarge", &pUnit, nil, nil, kT, &eOMZl)
+var sN3cM = f("c4_8xlarge", &pUnit, nil, nil, kT, &eN3cM)
+var sTv53 = f("c5_large", &pUnit, nil, nil, kT, &eTv53)
+var se3Yu = f("c5_xlarge", &pUnit, nil, nil, kT, &ee3Yu)
+var sWHsF = f("c5_2xlarge", &pUnit, nil, nil, kT, &eWHsF)
+var sQAGS = f("c5_4xlarge", &pUnit, nil, nil, kT, &eQAGS)
+var sXsE8 = f("c5_9xlarge", &pUnit, nil, nil, kT, &eXsE8)
+var sIZrx = f("c5_12xlarge", &pUnit, nil, nil, kT, &eIZrx)
+var sjS77 = f("c5_18xlarge", &pUnit, nil, nil, kT, &ejS77)
+var siZ8a = f("c5_24xlarge", &pUnit, nil, nil, kT, &eiZ8a)
+var s5lZx = f("c5a_large", &pUnit, nil, nil, kT, &e5lZx)
+var sqWhk = f("c5a_xlarge", &pUnit, nil, nil, kT, &eqWhk)
+var soaeG = f("c5a_2xlarge", &pUnit, nil, nil, kT, &eoaeG)
+var susX4 = f("c5a_4xlarge", &pUnit, nil, nil, kT, &eusX4)
+var sAKPb = f("c5a_8xlarge", &pUnit, nil, nil, kT, &eAKPb)
+var s4ggh = f("c5a_12xlarge", &pUnit, nil, nil, kT, &e4ggh)
+var s5EVf = f("c5a_16xlarge", &pUnit, nil, nil, kT, &e5EVf)
+var st5xP = f("c5a_24xlarge", &pUnit, nil, nil, kT, &et5xP)
+var s3XKm = f("r3_large", &pUnit, nil, nil, kT, &e3XKm)
+var sPzk5 = f("r3_xlarge", &pUnit, nil, nil, kT, &ePzk5)
+var sAZaY = f("r3_2xlarge", &pUnit, nil, nil, kT, &eAZaY)
+var sCvmS = f("r3_4xlarge", &pUnit, nil, nil, kT, &eCvmS)
+var s7d0f = f("r3_8xlarge", &pUnit, nil, nil, kT, &e7d0f)
+var sQnLL = f("r4_large", &pUnit, nil, nil, kT, &eQnLL)
+var sLWQk = f("r4_xlarge", &pUnit, nil, nil, kT, &eLWQk)
+var sfwWl = f("r4_2xlarge", &pUnit, nil, nil, kT, &efwWl)
+var sV4VV = f("r4_4xlarge", &pUnit, nil, nil, kT, &eV4VV)
+var sbEKW = f("r4_8xlarge", &pUnit, nil, nil, kT, &ebEKW)
+var sDpv0 = f("r4_16xlarge", &pUnit, nil, nil, kT, &eDpv0)
+var so21N = f("r5_large", &pUnit, nil, nil, kT, &eo21N)
+var sBDp3 = f("r5_xlarge", &pUnit, nil, nil, kT, &eBDp3)
+var spI4f = f("r5_2xlarge", &pUnit, nil, nil, kT, &epI4f)
+var skBoS = f("r5_4xlarge", &pUnit, nil, nil, kT, &ekBoS)
+var s0lOb = f("r5_8xlarge", &pUnit, nil, nil, kT, &e0lOb)
+var sKgrQ = f("r5_12xlarge", &pUnit, nil, nil, kT, &eKgrQ)
+var sXu3N = f("r5_16xlarge", &pUnit, nil, nil, kT, &eXu3N)
+var sLE4F = f("r5_24xlarge", &pUnit, nil, nil, kT, &eLE4F)
+var sUMyX = f("r5a_large", &pUnit, nil, nil, kT, &eUMyX)
+var sRuRR = f("r5a_xlarge", &pUnit, nil, nil, kT, &eRuRR)
+var sPZNL = f("r5a_2xlarge", &pUnit, nil, nil, kT, &ePZNL)
+var su4dW = f("r5a_4xlarge", &pUnit, nil, nil, kT, &eu4dW)
+var snVXN = f("r5a_8xlarge", &pUnit, nil, nil, kT, &enVXN)
+var s429h = f("r5a_12xlarge", &pUnit, nil, nil, kT, &e429h)
+var sWZs8 = f("r5a_16xlarge", &pUnit, nil, nil, kT, &eWZs8)
+var sfSqV = f("r5a_24xlarge", &pUnit, nil, nil, kT, &efSqV)
+var sTXsd = f("m3_medium", &pUnit, nil, nil, kT, &eTXsd)
+var slkP2 = f("m3_large", &pUnit, nil, nil, kT, &elkP2)
+var sHzCx = f("m3_xlarge", &pUnit, nil, nil, kT, &eHzCx)
+var s6nfV = f("m3_2xlarge", &pUnit, nil, nil, kT, &e6nfV)
+var s2kG6 = f("m4_large", &pUnit, nil, nil, kT, &e2kG6)
+var sIMdQ = f("m4_xlarge", &pUnit, nil, nil, kT, &eIMdQ)
+var sl4lP = f("m4_2xlarge", &pUnit, nil, nil, kT, &el4lP)
+var shdIW = f("m4_4xlarge", &pUnit, nil, nil, kT, &ehdIW)
+var sHNCM = f("m4_10xlarge", &pUnit, nil, nil, kT, &eHNCM)
+var shHuj = f("m5_large", &pUnit, nil, nil, kT, &ehHuj)
+var stGPt = f("m5_xlarge", &pUnit, nil, nil, kT, &etGPt)
+var sntv0 = f("m5_2xlarge", &pUnit, nil, nil, kT, &entv0)
+var sF9yH = f("m5_4xlarge", &pUnit, nil, nil, kT, &eF9yH)
+var sIffK = f("m5_8xlarge", &pUnit, nil, nil, kT, &eIffK)
+var s0MsX = f("m5_12xlarge", &pUnit, nil, nil, kT, &e0MsX)
+var sPg55 = f("m5_16xlarge", &pUnit, nil, nil, kT, &ePg55)
+var sCpox = f("m5_24xlarge", &pUnit, nil, nil, kT, &eCpox)
+var s3bWe = f("m5a_large", &pUnit, nil, nil, kT, &e3bWe)
+var soqHP = f("m5a_xlarge", &pUnit, nil, nil, kT, &eoqHP)
+var syQZd = f("m5a_2xlarge", &pUnit, nil, nil, kT, &eyQZd)
+var sEtBX = f("m5a_4xlarge", &pUnit, nil, nil, kT, &eEtBX)
+var s0plA = f("m5a_8xlarge", &pUnit, nil, nil, kT, &e0plA)
+var sNnOF = f("m5a_12xlarge", &pUnit, nil, nil, kT, &eNnOF)
+var saXdU = f("m5a_16xlarge", &pUnit, nil, nil, kT, &eaXdU)
+var sjIxt = f("m5a_24xlarge", &pUnit, nil, nil, kT, &ejIxt)
+var sH92z = f("c5d_large", &pUnit, nil, nil, kT, &eH92z)
+var saOYN = f("c5d_xlarge", &pUnit, nil, nil, kT, &eaOYN)
+var sMXEU = f("c5d_2xlarge", &pUnit, nil, nil, kT, &eMXEU)
+var s5MA4 = f("c5d_4xlarge", &pUnit, nil, nil, kT, &e5MA4)
+var sZhOL = f("c5d_9xlarge", &pUnit, nil, nil, kT, &eZhOL)
+var sxjzb = f("c5d_12xlarge", &pUnit, nil, nil, kT, &exjzb)
+var sKVeY = f("c5d_18xlarge", &pUnit, nil, nil, kT, &eKVeY)
+var sFGTu = f("c5d_24xlarge", &pUnit, nil, nil, kT, &eFGTu)
+var sjgtE = f("c6a_large", &pUnit, nil, nil, kT, &ejgtE)
+var s3gEY = f("c6a_xlarge", &pUnit, nil, nil, kT, &e3gEY)
+var s9mRI = f("c6a_2xlarge", &pUnit, nil, nil, kT, &e9mRI)
+var sTQQ1 = f("c6a_4xlarge", &pUnit, nil, nil, kT, &eTQQ1)
+var sPOtO = f("c6a_8xlarge", &pUnit, nil, nil, kT, &ePOtO)
+var sx0Ls = f("c6a_12xlarge", &pUnit, nil, nil, kT, &ex0Ls)
+var snrSl = f("c6a_16xlarge", &pUnit, nil, nil, kT, &enrSl)
+var sQ6KT = f("c6a_24xlarge", &pUnit, nil, nil, kT, &eQ6KT)
+var sWLeg = f("c6i_large", &pUnit, nil, nil, kT, &eWLeg)
+var sQnmQ = f("c6i_xlarge", &pUnit, nil, nil, kT, &eQnmQ)
+var sZ30a = f("c6i_2xlarge", &pUnit, nil, nil, kT, &eZ30a)
+var skSlQ = f("c6i_4xlarge", &pUnit, nil, nil, kT, &ekSlQ)
+var sh36E = f("c6i_8xlarge", &pUnit, nil, nil, kT, &eh36E)
+var s6GkM = f("c6i_12xlarge", &pUnit, nil, nil, kT, &e6GkM)
+var sAUp6 = f("c6i_16xlarge", &pUnit, nil, nil, kT, &eAUp6)
+var sWHOL = f("c6i_24xlarge", &pUnit, nil, nil, kT, &eWHOL)
+var sAggL = f("r5d_large", &pUnit, nil, nil, kT, &eAggL)
+var sO4Yi = f("r5d_xlarge", &pUnit, nil, nil, kT, &eO4Yi)
+var sNtYw = f("r5d_2xlarge", &pUnit, nil, nil, kT, &eNtYw)
+var s2yzc = f("r5d_4xlarge", &pUnit, nil, nil, kT, &e2yzc)
+var scVC4 = f("r5d_8xlarge", &pUnit, nil, nil, kT, &ecVC4)
+var sMAud = f("r5d_12xlarge", &pUnit, nil, nil, kT, &eMAud)
+var sTiHx = f("r5d_16xlarge", &pUnit, nil, nil, kT, &eTiHx)
+var ssfdh = f("r5d_24xlarge", &pUnit, nil, nil, kT, &esfdh)
+var skVeq = f("m6g_medium", &pUnit, nil, nil, kT, &ekVeq)
+var swK9A = f("m6g_large", &pUnit, nil, nil, kT, &ewK9A)
+var sCjPS = f("m6g_xlarge", &pUnit, nil, nil, kT, &eCjPS)
+var sIDl6 = f("m6g_2xlarge", &pUnit, nil, nil, kT, &eIDl6)
+var sGhKG = f("m6g_4xlarge", &pUnit, nil, nil, kT, &eGhKG)
+var s4aGw = f("m6g_8xlarge", &pUnit, nil, nil, kT, &e4aGw)
+var sN2Dm = f("m6g_12xlarge", &pUnit, nil, nil, kT, &eN2Dm)
+var sQ61H = f("m6g_16xlarge", &pUnit, nil, nil, kT, &eQ61H)
+var sqb0B = f("c6g_medium", &pUnit, nil, nil, kT, &eqb0B)
+var sHEmV = f("c6g_large", &pUnit, nil, nil, kT, &eHEmV)
+var sKJ2p = f("c6g_xlarge", &pUnit, nil, nil, kT, &eKJ2p)
+var szyZC = f("c6g_2xlarge", &pUnit, nil, nil, kT, &ezyZC)
+var suJVQ = f("c6g_4xlarge", &pUnit, nil, nil, kT, &euJVQ)
+var sNoZL = f("c6g_8xlarge", &pUnit, nil, nil, kT, &eNoZL)
+var s0v0q = f("c6g_12xlarge", &pUnit, nil, nil, kT, &e0v0q)
+var solgm = f("c6g_16xlarge", &pUnit, nil, nil, kT, &eolgm)
+var s4MeZ = f("r6g_medium", &pUnit, nil, nil, kT, &e4MeZ)
+var ssFzA = f("r6g_large", &pUnit, nil, nil, kT, &esFzA)
+var sYMmK = f("r6g_xlarge", &pUnit, nil, nil, kT, &eYMmK)
+var sU11p = f("r6g_2xlarge", &pUnit, nil, nil, kT, &eU11p)
+var s8KJH = f("r6g_4xlarge", &pUnit, nil, nil, kT, &e8KJH)
+var sGwla = f("r6g_8xlarge", &pUnit, nil, nil, kT, &eGwla)
+var sYRH2 = f("r6g_12xlarge", &pUnit, nil, nil, kT, &eYRH2)
+var sOVfK = f("r6g_16xlarge", &pUnit, nil, nil, kT, &eOVfK)
+var sfg3V = f("c6gn_medium", &pUnit, nil, nil, kT, &efg3V)
+var sLgqC = f("c6gn_large", &pUnit, nil, nil, kT, &eLgqC)
+var s0eqY = f("c6gn_xlarge", &pUnit, nil, nil, kT, &e0eqY)
+var s2Jan = f("c6gn_2xlarge", &pUnit, nil, nil, kT, &e2Jan)
+var stZsJ = f("c6gn_4xlarge", &pUnit, nil, nil, kT, &etZsJ)
+var sCeTl = f("c6gn_8xlarge", &pUnit, nil, nil, kT, &eCeTl)
+var sABiz = f("c6gn_12xlarge", &pUnit, nil, nil, kT, &eABiz)
+var staOL = f("c6gn_16xlarge", &pUnit, nil, nil, kT, &etaOL)
+var sCxZF = f("c7g_medium", &pUnit, nil, nil, kT, &eCxZF)
+var sTMtp = f("c7g_large", &pUnit, nil, nil, kT, &eTMtp)
+var st4Vt = f("c7g_xlarge", &pUnit, nil, nil, kT, &et4Vt)
+var sWeoI = f("c7g_2xlarge", &pUnit, nil, nil, kT, &eWeoI)
+var sWl7r = f("c7g_4xlarge", &pUnit, nil, nil, kT, &eWl7r)
+var sDFp4 = f("c7g_8xlarge", &pUnit, nil, nil, kT, &eDFp4)
+var sca1n = f("c7g_12xlarge", &pUnit, nil, nil, kT, &eca1n)
+var s9sgH = f("c7g_16xlarge", &pUnit, nil, nil, kT, &e9sgH)
+var s8AgX = f("r7g_medium", &pUnit, nil, nil, kT, &e8AgX)
+var syrGt = f("r7g_large", &pUnit, nil, nil, kT, &eyrGt)
+var sEzgK = f("r7g_xlarge", &pUnit, nil, nil, kT, &eEzgK)
+var s653s = f("r7g_2xlarge", &pUnit, nil, nil, kT, &e653s)
+var sIdcp = f("r7g_4xlarge", &pUnit, nil, nil, kT, &eIdcp)
+var sW3lS = f("r7g_8xlarge", &pUnit, nil, nil, kT, &eW3lS)
+var sCTJG = f("r7g_12xlarge", &pUnit, nil, nil, kT, &eCTJG)
+var skvli = f("r7g_16xlarge", &pUnit, nil, nil, kT, &ekvli)
+var sn1gJ = f("m7g_medium", &pUnit, nil, nil, kT, &en1gJ)
+var sWxcv = f("m7g_large", &pUnit, nil, nil, kT, &eWxcv)
+var sLPQV = f("m7g_xlarge", &pUnit, nil, nil, kT, &eLPQV)
+var s9OYV = f("m7g_2xlarge", &pUnit, nil, nil, kT, &e9OYV)
+var syQnX = f("m7g_4xlarge", &pUnit, nil, nil, kT, &eyQnX)
+var sTUiU = f("m7g_8xlarge", &pUnit, nil, nil, kT, &eTUiU)
+var sX3D8 = f("m7g_12xlarge", &pUnit, nil, nil, kT, &eX3D8)
+var skPS1 = f("m7g_16xlarge", &pUnit, nil, nil, kT, &ekPS1)
+var syemR = f("g5g_xlarge", &pUnit, nil, nil, kT, &eyemR)
+var sw4uP = f("g5g_2xlarge", &pUnit, nil, nil, kT, &ew4uP)
+var sjBil = f("g5g_4xlarge", &pUnit, nil, nil, kT, &ejBil)
+var sVxZU = f("g5g_8xlarge", &pUnit, nil, nil, kT, &eVxZU)
+var sa8i3 = f("g5g_16xlarge", &pUnit, nil, nil, kT, &ea8i3)
+var sdic6 = f("r6i_large", &pUnit, nil, nil, kT, &edic6)
+var sppxu = f("r6i_xlarge", &pUnit, nil, nil, kT, &eppxu)
+var sP9xp = f("r6i_2xlarge", &pUnit, nil, nil, kT, &eP9xp)
+var sprW6 = f("r6i_4xlarge", &pUnit, nil, nil, kT, &eprW6)
+var s7dtA = f("r6i_8xlarge", &pUnit, nil, nil, kT, &e7dtA)
+var sLmQ0 = f("r6i_12xlarge", &pUnit, nil, nil, kT, &eLmQ0)
+var sgbjv = f("r6i_16xlarge", &pUnit, nil, nil, kT, &egbjv)
+var sQke9 = f("c6gd_medium", &pUnit, nil, nil, kT, &eQke9)
+var s0wAT = f("c6gd_large", &pUnit, nil, nil, kT, &e0wAT)
+var sdwZM = f("c6gd_xlarge", &pUnit, nil, nil, kT, &edwZM)
+var s35MM = f("c6gd_2xlarge", &pUnit, nil, nil, kT, &e35MM)
+var sYVr3 = f("c6gd_4xlarge", &pUnit, nil, nil, kT, &eYVr3)
+var s7ZFO = f("c6gd_8xlarge", &pUnit, nil, nil, kT, &e7ZFO)
+var ssTne = f("c6gd_12xlarge", &pUnit, nil, nil, kT, &esTne)
+var ss156 = f("c6gd_16xlarge", &pUnit, nil, nil, kT, &es156)
+var sw2Tg = f("c6in_large", &pUnit, nil, nil, kT, &ew2Tg)
+var sYRle = f("c6in_xlarge", &pUnit, nil, nil, kT, &eYRle)
+var sRqMw = f("c6in_2xlarge", &pUnit, nil, nil, kT, &eRqMw)
+var sEIzg = f("c6in_4xlarge", &pUnit, nil, nil, kT, &eEIzg)
+var sMw1K = f("c6in_8xlarge", &pUnit, nil, nil, kT, &eMw1K)
+var sOKxE = f("c6in_12xlarge", &pUnit, nil, nil, kT, &eOKxE)
+var s1Ys7 = f("c6in_16xlarge", &pUnit, nil, nil, kT, &e1Ys7)
+var scSA6 = f("c7a_medium", &pUnit, nil, nil, kT, &ecSA6)
+var swHmD = f("c7a_large", &pUnit, nil, nil, kT, &ewHmD)
+var suYWa = f("c7a_xlarge", &pUnit, nil, nil, kT, &euYWa)
+var sVqxm = f("c7a_2xlarge", &pUnit, nil, nil, kT, &eVqxm)
+var skzW3 = f("c7a_4xlarge", &pUnit, nil, nil, kT, &ekzW3)
+var syjgt = f("c7a_8xlarge", &pUnit, nil, nil, kT, &eyjgt)
+var s4LVv = f("c7a_12xlarge", &pUnit, nil, nil, kT, &e4LVv)
+var spLWV = f("c7a_16xlarge", &pUnit, nil, nil, kT, &epLWV)
+var s81nX = f("c7gd_medium", &pUnit, nil, nil, kT, &e81nX)
+var s5gN0 = f("c7gd_large", &pUnit, nil, nil, kT, &e5gN0)
+var syDjI = f("c7gd_xlarge", &pUnit, nil, nil, kT, &eyDjI)
+var s6TSR = f("c7gd_2xlarge", &pUnit, nil, nil, kT, &e6TSR)
+var sFFxK = f("c7gd_4xlarge", &pUnit, nil, nil, kT, &eFFxK)
+var sMWyy = f("c7gd_8xlarge", &pUnit, nil, nil, kT, &eMWyy)
+var sxtao = f("c7gd_12xlarge", &pUnit, nil, nil, kT, &extao)
+var sSH3C = f("c7gd_16xlarge", &pUnit, nil, nil, kT, &eSH3C)
+var sipZu = f("c7gn_medium", &pUnit, nil, nil, kT, &eipZu)
+var sed5c = f("c7gn_large", &pUnit, nil, nil, kT, &eed5c)
+var shhH5 = f("c7gn_xlarge", &pUnit, nil, nil, kT, &ehhH5)
+var sceGD = f("c7gn_2xlarge", &pUnit, nil, nil, kT, &eceGD)
+var sQTFX = f("c7gn_4xlarge", &pUnit, nil, nil, kT, &eQTFX)
+var skMnf = f("c7gn_8xlarge", &pUnit, nil, nil, kT, &ekMnf)
+var s7tCN = f("c7gn_12xlarge", &pUnit, nil, nil, kT, &e7tCN)
+var sqkmC = f("c7gn_16xlarge", &pUnit, nil, nil, kT, &eqkmC)
+var sRxnK = f("c7i_large", &pUnit, nil, nil, kT, &eRxnK)
+var sv43M = f("c7i_xlarge", &pUnit, nil, nil, kT, &ev43M)
+var stLow = f("c7i_2xlarge", &pUnit, nil, nil, kT, &etLow)
+var sFoaW = f("c7i_4xlarge", &pUnit, nil, nil, kT, &eFoaW)
+var sggeQ = f("c7i_8xlarge", &pUnit, nil, nil, kT, &eggeQ)
+var sKqYY = f("c7i_12xlarge", &pUnit, nil, nil, kT, &eKqYY)
+var s1E4m = f("c7i_16xlarge", &pUnit, nil, nil, kT, &e1E4m)
+var s9ORA = f("m6a_large", &pUnit, nil, nil, kT, &e9ORA)
+var sKs8g = f("m6a_xlarge", &pUnit, nil, nil, kT, &eKs8g)
+var sZT6t = f("m6a_2xlarge", &pUnit, nil, nil, kT, &eZT6t)
+var sTQ8X = f("m6a_4xlarge", &pUnit, nil, nil, kT, &eTQ8X)
+var s7MJy = f("m6a_8xlarge", &pUnit, nil, nil, kT, &e7MJy)
+var sxqlA = f("m6a_12xlarge", &pUnit, nil, nil, kT, &exqlA)
+var sPxte = f("m6a_16xlarge", &pUnit, nil, nil, kT, &ePxte)
+var sFsRr = f("m6gd_medium", &pUnit, nil, nil, kT, &eFsRr)
+var sSuWY = f("m6gd_large", &pUnit, nil, nil, kT, &eSuWY)
+var s9slQ = f("m6gd_xlarge", &pUnit, nil, nil, kT, &e9slQ)
+var soGo2 = f("m6gd_2xlarge", &pUnit, nil, nil, kT, &eoGo2)
+var sTkJ9 = f("m6gd_4xlarge", &pUnit, nil, nil, kT, &eTkJ9)
+var serAp = f("m6gd_8xlarge", &pUnit, nil, nil, kT, &eerAp)
+var sFj2J = f("m6gd_12xlarge", &pUnit, nil, nil, kT, &eFj2J)
+var sDzn1 = f("m6gd_16xlarge", &pUnit, nil, nil, kT, &eDzn1)
+var sGr5U = f("m6i_large", &pUnit, nil, nil, kT, &eGr5U)
+var sIDCx = f("m6i_xlarge", &pUnit, nil, nil, kT, &eIDCx)
+var sC8uk = f("m6i_2xlarge", &pUnit, nil, nil, kT, &eC8uk)
+var s4gRm = f("m6i_4xlarge", &pUnit, nil, nil, kT, &e4gRm)
+var sqGtc = f("m6i_8xlarge", &pUnit, nil, nil, kT, &eqGtc)
+var sLg9z = f("m6i_12xlarge", &pUnit, nil, nil, kT, &eLg9z)
+var sQlR7 = f("m6i_16xlarge", &pUnit, nil, nil, kT, &eQlR7)
+var spIy0 = f("m7a_medium", &pUnit, nil, nil, kT, &epIy0)
+var sNMr0 = f("m7a_large", &pUnit, nil, nil, kT, &eNMr0)
+var sIbe5 = f("m7a_xlarge", &pUnit, nil, nil, kT, &eIbe5)
+var sfNhL = f("m7a_2xlarge", &pUnit, nil, nil, kT, &efNhL)
+var smnhg = f("m7a_4xlarge", &pUnit, nil, nil, kT, &emnhg)
+var szfgC = f("m7a_8xlarge", &pUnit, nil, nil, kT, &ezfgC)
+var sUXoS = f("m7a_12xlarge", &pUnit, nil, nil, kT, &eUXoS)
+var shNYH = f("m7a_16xlarge", &pUnit, nil, nil, kT, &ehNYH)
+var sdaHP = f("m7gd_medium", &pUnit, nil, nil, kT, &edaHP)
+var srfz7 = f("m7gd_large", &pUnit, nil, nil, kT, &erfz7)
+var smgIc = f("m7gd_xlarge", &pUnit, nil, nil, kT, &emgIc)
+var sZK34 = f("m7gd_2xlarge", &pUnit, nil, nil, kT, &eZK34)
+var sX5Cp = f("m7gd_4xlarge", &pUnit, nil, nil, kT, &eX5Cp)
+var sihSz = f("m7gd_8xlarge", &pUnit, nil, nil, kT, &eihSz)
+var sPx4A = f("m7gd_12xlarge", &pUnit, nil, nil, kT, &ePx4A)
+var sil73 = f("m7gd_16xlarge", &pUnit, nil, nil, kT, &eil73)
+var s9XPx = f("m7i_large", &pUnit, nil, nil, kT, &e9XPx)
+var sbgzr = f("m7i_xlarge", &pUnit, nil, nil, kT, &ebgzr)
+var sBNql = f("m7i_2xlarge", &pUnit, nil, nil, kT, &eBNql)
+var sKEKC = f("m7i_4xlarge", &pUnit, nil, nil, kT, &eKEKC)
+var sk8M6 = f("m7i_8xlarge", &pUnit, nil, nil, kT, &ek8M6)
+var s2yuh = f("m7i_12xlarge", &pUnit, nil, nil, kT, &e2yuh)
+var sonz0 = f("m7i_16xlarge", &pUnit, nil, nil, kT, &eonz0)
+var sTlnj = f("r6gd_medium", &pUnit, nil, nil, kT, &eTlnj)
+var s5qdv = f("r6gd_large", &pUnit, nil, nil, kT, &e5qdv)
+var sDrjn = f("r6gd_xlarge", &pUnit, nil, nil, kT, &eDrjn)
+var sjm91 = f("r6gd_2xlarge", &pUnit, nil, nil, kT, &ejm91)
+var saUZ9 = f("r6gd_4xlarge", &pUnit, nil, nil, kT, &eaUZ9)
+var sHeY7 = f("r6gd_8xlarge", &pUnit, nil, nil, kT, &eHeY7)
+var sg3JG = f("r6gd_12xlarge", &pUnit, nil, nil, kT, &eg3JG)
+var sVDZd = f("r6gd_16xlarge", &pUnit, nil, nil, kT, &eVDZd)
+var sFOFq = f("r7a_medium", &pUnit, nil, nil, kT, &eFOFq)
+var sjRqQ = f("r7a_large", &pUnit, nil, nil, kT, &ejRqQ)
+var sH81c = f("r7a_xlarge", &pUnit, nil, nil, kT, &eH81c)
+var samzO = f("r7a_2xlarge", &pUnit, nil, nil, kT, &eamzO)
+var soMKM = f("r7a_4xlarge", &pUnit, nil, nil, kT, &eoMKM)
+var sKoGN = f("r7a_8xlarge", &pUnit, nil, nil, kT, &eKoGN)
+var sZEJD = f("r7a_12xlarge", &pUnit, nil, nil, kT, &eZEJD)
+var s7VRz = f("r7a_16xlarge", &pUnit, nil, nil, kT, &e7VRz)
+var svjIV = f("r7gd_medium", &pUnit, nil, nil, kT, &evjIV)
+var soiAp = f("r7gd_large", &pUnit, nil, nil, kT, &eoiAp)
+var sSKEa = f("r7gd_xlarge", &pUnit, nil, nil, kT, &eSKEa)
+var s2oBg = f("r7gd_2xlarge", &pUnit, nil, nil, kT, &e2oBg)
+var s7Th9 = f("r7gd_4xlarge", &pUnit, nil, nil, kT, &e7Th9)
+var s8EUb = f("r7gd_8xlarge", &pUnit, nil, nil, kT, &e8EUb)
+var siNRE = f("r7gd_12xlarge", &pUnit, nil, nil, kT, &eiNRE)
+var srysu = f("r7gd_16xlarge", &pUnit, nil, nil, kT, &erysu)
+var s4IOC = f("r7i_large", &pUnit, nil, nil, kT, &e4IOC)
+var sonSg = f("r7i_xlarge", &pUnit, nil, nil, kT, &eonSg)
+var swVDt = f("r7i_2xlarge", &pUnit, nil, nil, kT, &ewVDt)
+var sAxqK = f("r7i_4xlarge", &pUnit, nil, nil, kT, &eAxqK)
+var scwy0 = f("r7i_8xlarge", &pUnit, nil, nil, kT, &ecwy0)
+var sBUpX = f("r7i_12xlarge", &pUnit, nil, nil, kT, &eBUpX)
+var sAu8U = f("r7i_16xlarge", &pUnit, nil, nil, kT, &eAu8U)
+var s91ql = f("r7i_24xlarge", &pUnit, nil, nil, kT, &e91ql)
+var sR3VY = f("r7i_48xlarge", &pUnit, nil, nil, kT, &eR3VY)
+var s1eDU = f("c5ad_large", &pUnit, nil, nil, kT, &e1eDU)
+var sWzLH = f("c5ad_xlarge", &pUnit, nil, nil, kT, &eWzLH)
+var sh0GJ = f("c5ad_2xlarge", &pUnit, nil, nil, kT, &eh0GJ)
+var sWfDz = f("c5ad_4xlarge", &pUnit, nil, nil, kT, &eWfDz)
+var sZyxA = f("c5ad_8xlarge", &pUnit, nil, nil, kT, &eZyxA)
+var sEWht = f("c5ad_12xlarge", &pUnit, nil, nil, kT, &eEWht)
+var shPma = f("c5ad_16xlarge", &pUnit, nil, nil, kT, &ehPma)
+var sSyTT = f("c5ad_24xlarge", &pUnit, nil, nil, kT, &eSyTT)
+var s9v7f = f("c5n_large", &pUnit, nil, nil, kT, &e9v7f)
+var sZ9EK = f("c5n_xlarge", &pUnit, nil, nil, kT, &eZ9EK)
+var smqgR = f("c5n_2xlarge", &pUnit, nil, nil, kT, &emqgR)
+var sJzFk = f("c5n_4xlarge", &pUnit, nil, nil, kT, &eJzFk)
+var sqzNj = f("c5n_9xlarge", &pUnit, nil, nil, kT, &eqzNj)
+var sYkb5 = f("c5n_18xlarge", &pUnit, nil, nil, kT, &eYkb5)
+var scdb4 = f("r5ad_large", &pUnit, nil, nil, kT, &ecdb4)
+var sgp8v = f("r5ad_xlarge", &pUnit, nil, nil, kT, &egp8v)
+var sKHWi = f("r5ad_2xlarge", &pUnit, nil, nil, kT, &eKHWi)
+var sfthI = f("r5ad_4xlarge", &pUnit, nil, nil, kT, &efthI)
+var snUfM = f("r5ad_8xlarge", &pUnit, nil, nil, kT, &enUfM)
+var sxYYv = f("r5ad_12xlarge", &pUnit, nil, nil, kT, &exYYv)
+var s5biQ = f("r5ad_16xlarge", &pUnit, nil, nil, kT, &e5biQ)
+var sJhQa = f("r5ad_24xlarge", &pUnit, nil, nil, kT, &eJhQa)
+var s6TZY = f("c6id_large", &pUnit, nil, nil, kT, &e6TZY)
+var ssIuQ = f("c6id_xlarge", &pUnit, nil, nil, kT, &esIuQ)
+var sqqAp = f("c6id_2xlarge", &pUnit, nil, nil, kT, &eqqAp)
+var s0YZQ = f("c6id_4xlarge", &pUnit, nil, nil, kT, &e0YZQ)
+var suRrg = f("c6id_8xlarge", &pUnit, nil, nil, kT, &euRrg)
+var sNjOw = f("c6id_12xlarge", &pUnit, nil, nil, kT, &eNjOw)
+var skPU9 = f("c6id_16xlarge", &pUnit, nil, nil, kT, &ekPU9)
+var spc7c = f("c6id_24xlarge", &pUnit, nil, nil, kT, &epc7c)
+var sNLBe = f("c6id_32xlarge", &pUnit, nil, nil, kT, &eNLBe)
+var sxw8d = f("c8g_medium", &pUnit, nil, nil, kT, &exw8d)
+var sFIFL = f("c8g_large", &pUnit, nil, nil, kT, &eFIFL)
+var sXW63 = f("c8g_xlarge", &pUnit, nil, nil, kT, &eXW63)
+var sdq0O = f("c8g_2xlarge", &pUnit, nil, nil, kT, &edq0O)
+var sERWK = f("c8g_4xlarge", &pUnit, nil, nil, kT, &eERWK)
+var sSCw5 = f("c8g_8xlarge", &pUnit, nil, nil, kT, &eSCw5)
+var sintu = f("c8g_12xlarge", &pUnit, nil, nil, kT, &eintu)
+var skZkK = f("c8g_16xlarge", &pUnit, nil, nil, kT, &ekZkK)
+var sPaKU = f("c8g_24xlarge", &pUnit, nil, nil, kT, &ePaKU)
+var sI8ay = f("c8g_48xlarge", &pUnit, nil, nil, kT, &eI8ay)
+var sHybQ = f("m5ad_large", &pUnit, nil, nil, kT, &eHybQ)
+var szj8K = f("m5ad_xlarge", &pUnit, nil, nil, kT, &ezj8K)
+var seDrR = f("m5ad_2xlarge", &pUnit, nil, nil, kT, &eeDrR)
+var sddSX = f("m5ad_4xlarge", &pUnit, nil, nil, kT, &eddSX)
+var sqnmX = f("m5ad_8xlarge", &pUnit, nil, nil, kT, &eqnmX)
+var sDXVk = f("m5ad_12xlarge", &pUnit, nil, nil, kT, &eDXVk)
+var sOx3V = f("m5ad_16xlarge", &pUnit, nil, nil, kT, &eOx3V)
+var soiyb = f("m5ad_24xlarge", &pUnit, nil, nil, kT, &eoiyb)
+var sc9Rk = f("m5d_large", &pUnit, nil, nil, kT, &ec9Rk)
+var s3ouL = f("m5d_xlarge", &pUnit, nil, nil, kT, &e3ouL)
+var sK09a = f("m5d_2xlarge", &pUnit, nil, nil, kT, &eK09a)
+var sK5vI = f("m5d_4xlarge", &pUnit, nil, nil, kT, &eK5vI)
+var svRu2 = f("m5d_8xlarge", &pUnit, nil, nil, kT, &evRu2)
+var suI4w = f("m5d_12xlarge", &pUnit, nil, nil, kT, &euI4w)
+var st83a = f("m5d_16xlarge", &pUnit, nil, nil, kT, &et83a)
+var sc1HV = f("m5d_24xlarge", &pUnit, nil, nil, kT, &ec1HV)
+var sGeXx = f("m5dn_large", &pUnit, nil, nil, kT, &eGeXx)
+var slYuv = f("m5dn_xlarge", &pUnit, nil, nil, kT, &elYuv)
+var sKJjk = f("m5dn_2xlarge", &pUnit, nil, nil, kT, &eKJjk)
+var sFd0t = f("m5dn_4xlarge", &pUnit, nil, nil, kT, &eFd0t)
+var sgcU9 = f("m5dn_8xlarge", &pUnit, nil, nil, kT, &egcU9)
+var sT7Kt = f("m5dn_12xlarge", &pUnit, nil, nil, kT, &eT7Kt)
+var sqdNZ = f("m5dn_16xlarge", &pUnit, nil, nil, kT, &eqdNZ)
+var scSaF = f("m5dn_24xlarge", &pUnit, nil, nil, kT, &ecSaF)
+var sTrth = f("m5n_large", &pUnit, nil, nil, kT, &eTrth)
+var sLfBe = f("m5n_xlarge", &pUnit, nil, nil, kT, &eLfBe)
+var sJ4uU = f("m5n_2xlarge", &pUnit, nil, nil, kT, &eJ4uU)
+var scqRW = f("m5n_4xlarge", &pUnit, nil, nil, kT, &ecqRW)
+var szxA9 = f("m5n_8xlarge", &pUnit, nil, nil, kT, &ezxA9)
+var sCIdA = f("m5n_12xlarge", &pUnit, nil, nil, kT, &eCIdA)
+var s0OSz = f("m5n_16xlarge", &pUnit, nil, nil, kT, &e0OSz)
+var sBrFC = f("m5n_24xlarge", &pUnit, nil, nil, kT, &eBrFC)
+var s1mHW = f("m6id_large", &pUnit, nil, nil, kT, &e1mHW)
+var sL4Ae = f("m6id_xlarge", &pUnit, nil, nil, kT, &eL4Ae)
+var svzjN = f("m6id_2xlarge", &pUnit, nil, nil, kT, &evzjN)
+var slFeP = f("m6id_4xlarge", &pUnit, nil, nil, kT, &elFeP)
+var sOxvU = f("m6id_8xlarge", &pUnit, nil, nil, kT, &eOxvU)
+var sMtku = f("m6id_12xlarge", &pUnit, nil, nil, kT, &eMtku)
+var sSWsE = f("m6id_16xlarge", &pUnit, nil, nil, kT, &eSWsE)
+var skpV1 = f("m6id_24xlarge", &pUnit, nil, nil, kT, &ekpV1)
+var sC8B2 = f("m6id_32xlarge", &pUnit, nil, nil, kT, &eC8B2)
+var snmHG = f("m6idn_large", &pUnit, nil, nil, kT, &enmHG)
+var sPbiq = f("m6idn_xlarge", &pUnit, nil, nil, kT, &ePbiq)
+var szbxw = f("m6idn_2xlarge", &pUnit, nil, nil, kT, &ezbxw)
+var sVDnd = f("m6idn_4xlarge", &pUnit, nil, nil, kT, &eVDnd)
+var snUvJ = f("m6idn_8xlarge", &pUnit, nil, nil, kT, &enUvJ)
+var s7hNB = f("m6idn_12xlarge", &pUnit, nil, nil, kT, &e7hNB)
+var sZz3u = f("m6idn_16xlarge", &pUnit, nil, nil, kT, &eZz3u)
+var sCMde = f("m6idn_24xlarge", &pUnit, nil, nil, kT, &eCMde)
+var sJzVf = f("m6idn_32xlarge", &pUnit, nil, nil, kT, &eJzVf)
+var sf80l = f("m6in_large", &pUnit, nil, nil, kT, &ef80l)
+var sO3eP = f("m6in_xlarge", &pUnit, nil, nil, kT, &eO3eP)
+var sEth1 = f("m6in_2xlarge", &pUnit, nil, nil, kT, &eEth1)
+var sboMT = f("m6in_4xlarge", &pUnit, nil, nil, kT, &eboMT)
+var s2gNR = f("m6in_8xlarge", &pUnit, nil, nil, kT, &e2gNR)
+var sppoP = f("m6in_12xlarge", &pUnit, nil, nil, kT, &eppoP)
+var swXQ5 = f("m6in_16xlarge", &pUnit, nil, nil, kT, &ewXQ5)
+var sTHmj = f("m6in_24xlarge", &pUnit, nil, nil, kT, &eTHmj)
+var sjK3U = f("m6in_32xlarge", &pUnit, nil, nil, kT, &ejK3U)
+var sneqE = f("m8g_medium", &pUnit, nil, nil, kT, &eneqE)
+var swYw3 = f("m8g_large", &pUnit, nil, nil, kT, &ewYw3)
+var sikGd = f("m8g_xlarge", &pUnit, nil, nil, kT, &eikGd)
+var skR1Z = f("m8g_2xlarge", &pUnit, nil, nil, kT, &ekR1Z)
+var sPyJ4 = f("m8g_4xlarge", &pUnit, nil, nil, kT, &ePyJ4)
+var sGSsj = f("m8g_8xlarge", &pUnit, nil, nil, kT, &eGSsj)
+var smftB = f("m8g_12xlarge", &pUnit, nil, nil, kT, &emftB)
+var siGVt = f("m8g_16xlarge", &pUnit, nil, nil, kT, &eiGVt)
+var s2c6w = f("m8g_24xlarge", &pUnit, nil, nil, kT, &e2c6w)
+var sQJ5b = f("m8g_48xlarge", &pUnit, nil, nil, kT, &eQJ5b)
+var ss2JD = f("r5dn_large", &pUnit, nil, nil, kT, &es2JD)
+var sRs5U = f("r5dn_xlarge", &pUnit, nil, nil, kT, &eRs5U)
+var st7wI = f("r5dn_2xlarge", &pUnit, nil, nil, kT, &et7wI)
+var sWx3W = f("r5dn_4xlarge", &pUnit, nil, nil, kT, &eWx3W)
+var s8IhM = f("r5dn_8xlarge", &pUnit, nil, nil, kT, &e8IhM)
+var sRLTP = f("r5dn_12xlarge", &pUnit, nil, nil, kT, &eRLTP)
+var sOxHj = f("r5dn_16xlarge", &pUnit, nil, nil, kT, &eOxHj)
+var s1BiF = f("r5dn_24xlarge", &pUnit, nil, nil, kT, &e1BiF)
+var sQCf5 = f("r5n_large", &pUnit, nil, nil, kT, &eQCf5)
+var sfdEJ = f("r5n_xlarge", &pUnit, nil, nil, kT, &efdEJ)
+var scSTg = f("r5n_2xlarge", &pUnit, nil, nil, kT, &ecSTg)
+var shKIY = f("r5n_4xlarge", &pUnit, nil, nil, kT, &ehKIY)
+var s6KOl = f("r5n_8xlarge", &pUnit, nil, nil, kT, &e6KOl)
+var sojJY = f("r5n_12xlarge", &pUnit, nil, nil, kT, &eojJY)
+var sTkeD = f("r5n_16xlarge", &pUnit, nil, nil, kT, &eTkeD)
+var sEkSs = f("r5n_24xlarge", &pUnit, nil, nil, kT, &eEkSs)
+var szaYB = f("r6a_large", &pUnit, nil, nil, kT, &ezaYB)
+var sraRT = f("r6a_xlarge", &pUnit, nil, nil, kT, &eraRT)
+var s0UTU = f("r6a_2xlarge", &pUnit, nil, nil, kT, &e0UTU)
+var sJ3ya = f("r6a_4xlarge", &pUnit, nil, nil, kT, &eJ3ya)
+var sNzHm = f("r6a_8xlarge", &pUnit, nil, nil, kT, &eNzHm)
+var svqlM = f("r6a_12xlarge", &pUnit, nil, nil, kT, &evqlM)
+var soEhM = f("r6a_16xlarge", &pUnit, nil, nil, kT, &eoEhM)
+var s2S0t = f("r6a_24xlarge", &pUnit, nil, nil, kT, &e2S0t)
+var smiC0 = f("r6a_32xlarge", &pUnit, nil, nil, kT, &emiC0)
+var se4jX = f("r6a_48xlarge", &pUnit, nil, nil, kT, &ee4jX)
+var sAa1c = f("r6id_large", &pUnit, nil, nil, kT, &eAa1c)
+var sjAkQ = f("r6id_xlarge", &pUnit, nil, nil, kT, &ejAkQ)
+var shGcQ = f("r6id_2xlarge", &pUnit, nil, nil, kT, &ehGcQ)
+var sYIrP = f("r6id_4xlarge", &pUnit, nil, nil, kT, &eYIrP)
+var s751u = f("r6id_8xlarge", &pUnit, nil, nil, kT, &e751u)
+var s0OhN = f("r6id_12xlarge", &pUnit, nil, nil, kT, &e0OhN)
+var sO7rH = f("r6id_16xlarge", &pUnit, nil, nil, kT, &eO7rH)
+var s42Uz = f("r6id_24xlarge", &pUnit, nil, nil, kT, &e42Uz)
+var siS0a = f("r6id_32xlarge", &pUnit, nil, nil, kT, &eiS0a)
+var sz5sN = f("r6idn_large", &pUnit, nil, nil, kT, &ez5sN)
+var svMXa = f("r6idn_xlarge", &pUnit, nil, nil, kT, &evMXa)
+var ss08O = f("r6idn_2xlarge", &pUnit, nil, nil, kT, &es08O)
+var sJvjm = f("r6idn_4xlarge", &pUnit, nil, nil, kT, &eJvjm)
+var s7WBs = f("r6idn_8xlarge", &pUnit, nil, nil, kT, &e7WBs)
+var s5oS9 = f("r6idn_12xlarge", &pUnit, nil, nil, kT, &e5oS9)
+var snlmt = f("r6idn_16xlarge", &pUnit, nil, nil, kT, &enlmt)
+var scUeO = f("r6idn_24xlarge", &pUnit, nil, nil, kT, &ecUeO)
+var sL18Z = f("r6idn_32xlarge", &pUnit, nil, nil, kT, &eL18Z)
+var sv4x9 = f("r6in_large", &pUnit, nil, nil, kT, &ev4x9)
+var sku6l = f("r6in_xlarge", &pUnit, nil, nil, kT, &eku6l)
+var se2Lb = f("r6in_2xlarge", &pUnit, nil, nil, kT, &ee2Lb)
+var soxIC = f("r6in_4xlarge", &pUnit, nil, nil, kT, &eoxIC)
+var sjwuT = f("r6in_8xlarge", &pUnit, nil, nil, kT, &ejwuT)
+var sNVbq = f("r6in_12xlarge", &pUnit, nil, nil, kT, &eNVbq)
+var sC6hU = f("r6in_16xlarge", &pUnit, nil, nil, kT, &eC6hU)
+var sunqX = f("r6in_24xlarge", &pUnit, nil, nil, kT, &eunqX)
+var sRsaO = f("r6in_32xlarge", &pUnit, nil, nil, kT, &eRsaO)
+var sFEQ0 = f("r8g_medium", &pUnit, nil, nil, kT, &eFEQ0)
+var slp2d = f("r8g_large", &pUnit, nil, nil, kT, &elp2d)
+var sUwMv = f("r8g_xlarge", &pUnit, nil, nil, kT, &eUwMv)
+var se2g9 = f("r8g_2xlarge", &pUnit, nil, nil, kT, &ee2g9)
+var sWlQr = f("r8g_4xlarge", &pUnit, nil, nil, kT, &eWlQr)
+var s0WJF = f("r8g_8xlarge", &pUnit, nil, nil, kT, &e0WJF)
+var saCij = f("r8g_12xlarge", &pUnit, nil, nil, kT, &eaCij)
+var s9ZeJ = f("r8g_16xlarge", &pUnit, nil, nil, kT, &e9ZeJ)
+var sqBkZ = f("r8g_24xlarge", &pUnit, nil, nil, kT, &eqBkZ)
+var sQso5 = f("r8g_48xlarge", &pUnit, nil, nil, kT, &eQso5)
+var syO4U = f("m4_16xlarge", &pUnit, nil, nil, kT, &eyO4U)
+var skM9Q = f("c6a_32xlarge", &pUnit, nil, nil, kT, &ekM9Q)
+var sUTv5 = f("c6a_48xlarge", &pUnit, nil, nil, kT, &eUTv5)
+var sf7El = f("c6i_32xlarge", &pUnit, nil, nil, kT, &ef7El)
+var sQhy4 = f("r6i_24xlarge", &pUnit, nil, nil, kT, &eQhy4)
+var sj03D = f("r6i_32xlarge", &pUnit, nil, nil, kT, &ej03D)
+var shGuB = f("c6in_24xlarge", &pUnit, nil, nil, kT, &ehGuB)
+var s1RCI = f("c6in_32xlarge", &pUnit, nil, nil, kT, &e1RCI)
+var sUi9t = f("c7a_24xlarge", &pUnit, nil, nil, kT, &eUi9t)
+var sVCFF = f("c7a_32xlarge", &pUnit, nil, nil, kT, &eVCFF)
+var sMiR0 = f("c7a_48xlarge", &pUnit, nil, nil, kT, &eMiR0)
+var sswS4 = f("c7i_24xlarge", &pUnit, nil, nil, kT, &eswS4)
+var skySi = f("c7i_48xlarge", &pUnit, nil, nil, kT, &ekySi)
+var siTFt = f("m6a_24xlarge", &pUnit, nil, nil, kT, &eiTFt)
+var sWZmy = f("m6a_32xlarge", &pUnit, nil, nil, kT, &eWZmy)
+var sp21a = f("m6a_48xlarge", &pUnit, nil, nil, kT, &ep21a)
+var sHaa7 = f("m6i_24xlarge", &pUnit, nil, nil, kT, &eHaa7)
+var sj1AS = f("m6i_32xlarge", &pUnit, nil, nil, kT, &ej1AS)
+var sjI7r = f("m7a_24xlarge", &pUnit, nil, nil, kT, &ejI7r)
+var sHwXh = f("m7a_32xlarge", &pUnit, nil, nil, kT, &eHwXh)
+var sDSwk = f("m7a_48xlarge", &pUnit, nil, nil, kT, &eDSwk)
+var sGTIY = f("m7i_24xlarge", &pUnit, nil, nil, kT, &eGTIY)
+var sNFsq = f("m7i_48xlarge", &pUnit, nil, nil, kT, &eNFsq)
+var sexAT = f("r7a_24xlarge", &pUnit, nil, nil, kT, &eexAT)
+var scwli = f("r7a_32xlarge", &pUnit, nil, nil, kT, &ecwli)
+var sVqSt = f("r7a_48xlarge", &pUnit, nil, nil, kT, &eVqSt)
+var siMDw = f("c8a_medium", &pUnit, nil, nil, kT, &eiMDw)
+var su1lM = f("c8a_large", &pUnit, nil, nil, kT, &eu1lM)
+var sYB83 = f("c8a_xlarge", &pUnit, nil, nil, kT, &eYB83)
+var sq6uN = f("c8a_2xlarge", &pUnit, nil, nil, kT, &eq6uN)
+var sBgx6 = f("c8a_4xlarge", &pUnit, nil, nil, kT, &eBgx6)
+var sELKW = f("c8a_8xlarge", &pUnit, nil, nil, kT, &eELKW)
+var sTodY = f("c8i_large", &pUnit, nil, nil, kT, &eTodY)
+var sZK3V = f("c8i_xlarge", &pUnit, nil, nil, kT, &eZK3V)
+var s7CuZ = f("c8i_2xlarge", &pUnit, nil, nil, kT, &e7CuZ)
+var sHlrj = f("c8i_4xlarge", &pUnit, nil, nil, kT, &eHlrj)
+var sFXkd = f("c8i_8xlarge", &pUnit, nil, nil, kT, &eFXkd)
+var syGah = f("c9g_medium", &pUnit, nil, nil, kT, &eyGah)
+var sa8Ku = f("c9g_large", &pUnit, nil, nil, kT, &ea8Ku)
+var sdO9T = f("c9g_xlarge", &pUnit, nil, nil, kT, &edO9T)
+var svmt6 = f("c9g_2xlarge", &pUnit, nil, nil, kT, &evmt6)
+var sFWTa = f("c9g_4xlarge", &pUnit, nil, nil, kT, &eFWTa)
+var sQ8hz = f("c9g_8xlarge", &pUnit, nil, nil, kT, &eQ8hz)
+var srYqp = f("m8a_medium", &pUnit, nil, nil, kT, &erYqp)
+var sCLyL = f("m8a_large", &pUnit, nil, nil, kT, &eCLyL)
+var sNBtM = f("m8a_xlarge", &pUnit, nil, nil, kT, &eNBtM)
+var sfiwQ = f("m8a_2xlarge", &pUnit, nil, nil, kT, &efiwQ)
+var s3Lse = f("m8a_4xlarge", &pUnit, nil, nil, kT, &e3Lse)
+var sN1w3 = f("m8a_8xlarge", &pUnit, nil, nil, kT, &eN1w3)
+var swum0 = f("m8i_large", &pUnit, nil, nil, kT, &ewum0)
+var snmFt = f("m8i_xlarge", &pUnit, nil, nil, kT, &enmFt)
+var seNtZ = f("m8i_2xlarge", &pUnit, nil, nil, kT, &eeNtZ)
+var s26Jo = f("m8i_4xlarge", &pUnit, nil, nil, kT, &e26Jo)
+var spN9H = f("m8i_8xlarge", &pUnit, nil, nil, kT, &epN9H)
+var sjEvi = f("m9g_medium", &pUnit, nil, nil, kT, &ejEvi)
+var soZVq = f("m9g_large", &pUnit, nil, nil, kT, &eoZVq)
+var sR1yk = f("m9g_xlarge", &pUnit, nil, nil, kT, &eR1yk)
+var sgUJx = f("m9g_2xlarge", &pUnit, nil, nil, kT, &egUJx)
+var sfWyY = f("m9g_4xlarge", &pUnit, nil, nil, kT, &efWyY)
+var sAuQ0 = f("m9g_8xlarge", &pUnit, nil, nil, kT, &eAuQ0)
+var so44t = s(&io44t, &mo44t, &t2, kT, &eo44t)
+var shjFq = f("EventId", &iBZJ6, nil, nil, ks, &ehjFq)
+var scfMr = f("ResourceId", &iBZJ6, nil, nil, ks, &ecfMr)
+var sthbJ = f("EventCode", &iHSgZ, &mHSgZ, nil, ke, &ethbJ)
+var sPuJv = f("Message", &i5PaG, nil, nil, ks, &ePuJv)
+var sj4qB = f("EventTime", &inIVj, nil, nil, kt, &ej4qB)
+var skW69 = f("PreSignedLogUrl", &iBZJ6, nil, nil, ks, &ekW69)
+var sudLe = f("Count", &iOA8O, nil, nil, kl, &eudLe)
+var sHSgZ = s(&iHSgZ, &mHSgZ, nil, ke, &eHSgZ)
+var sN6tL = f("GENERIC_EVENT", &pUnit, nil, nil, kT, &eN6tL)
+var sdO2M = f("FLEET_CREATED", &pUnit, nil, nil, kT, &edO2M)
+var sfNwu = f("FLEET_DELETED", &pUnit, nil, nil, kT, &efNwu)
+var szfd0 = f("FLEET_EXPIRED", &pUnit, nil, nil, kT, &ezfd0)
+var strMh = f("FLEET_SCALING_EVENT", &pUnit, nil, nil, kT, &etrMh)
+var siSEO = f("FLEET_STATE_DOWNLOADING", &pUnit, nil, nil, kT, &eiSEO)
+var sQqwM = f("FLEET_STATE_VALIDATING", &pUnit, nil, nil, kT, &eQqwM)
+var sLb3E = f("FLEET_STATE_BUILDING", &pUnit, nil, nil, kT, &eLb3E)
+var s0RrD = f("FLEET_STATE_ACTIVATING", &pUnit, nil, nil, kT, &e0RrD)
+var snm0W = f("FLEET_STATE_ACTIVE", &pUnit, nil, nil, kT, &enm0W)
+var srmBo = f("FLEET_STATE_ERROR", &pUnit, nil, nil, kT, &ermBo)
+var sZeoR = f("FLEET_STATE_PENDING", &pUnit, nil, nil, kT, &eZeoR)
+var s2hDG = f("FLEET_STATE_CREATING", &pUnit, nil, nil, kT, &e2hDG)
+var snQ4y = f("FLEET_STATE_CREATED", &pUnit, nil, nil, kT, &enQ4y)
+var sALsn = f("FLEET_STATE_UPDATING", &pUnit, nil, nil, kT, &eALsn)
+var smVZV = f("FLEET_INITIALIZATION_FAILED", &pUnit, nil, nil, kT, &emVZV)
+var sK6ro = f("FLEET_BINARY_DOWNLOAD_FAILED", &pUnit, nil, nil, kT, &eK6ro)
+var sq6KQ = f("FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND", &pUnit, nil, nil, kT, &eq6KQ)
+var sAPk2 = f("FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE", &pUnit, nil, nil, kT, &eAPk2)
+var s3gat = f("FLEET_VALIDATION_TIMED_OUT", &pUnit, nil, nil, kT, &e3gat)
+var sZZ53 = f("FLEET_ACTIVATION_FAILED", &pUnit, nil, nil, kT, &eZZ53)
+var sbXnG = f("FLEET_ACTIVATION_FAILED_NO_INSTANCES", &pUnit, nil, nil, kT, &ebXnG)
+var sTg2o = f("FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED", &pUnit, nil, nil, kT, &eTg2o)
+var szzou = f("SERVER_PROCESS_INVALID_PATH", &pUnit, nil, nil, kT, &ezzou)
+var sGVk3 = f("SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT", &pUnit, nil, nil, kT, &eGVk3)
+var sykVt = f("SERVER_PROCESS_PROCESS_READY_TIMEOUT", &pUnit, nil, nil, kT, &eykVt)
+var sLoZU = f("SERVER_PROCESS_CRASHED", &pUnit, nil, nil, kT, &eLoZU)
+var s7PWW = f("SERVER_PROCESS_TERMINATED_UNHEALTHY", &pUnit, nil, nil, kT, &e7PWW)
+var sCxyl = f("SERVER_PROCESS_FORCE_TERMINATED", &pUnit, nil, nil, kT, &eCxyl)
+var sXGFS = f("SERVER_PROCESS_PROCESS_EXIT_TIMEOUT", &pUnit, nil, nil, kT, &eXGFS)
+var suHx7 = f("SERVER_PROCESS_SDK_INITIALIZATION_FAILED", &pUnit, nil, nil, kT, &euHx7)
+var suIft = f("SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT", &pUnit, nil, nil, kT, &euIft)
+var srJnV = f("GAME_SESSION_ACTIVATION_TIMEOUT", &pUnit, nil, nil, kT, &erJnV)
+var sKbID = f("FLEET_CREATION_EXTRACTING_BUILD", &pUnit, nil, nil, kT, &eKbID)
+var sVkhj = f("FLEET_CREATION_RUNNING_INSTALLER", &pUnit, nil, nil, kT, &eVkhj)
+var s1EDe = f("FLEET_CREATION_VALIDATING_RUNTIME_CONFIG", &pUnit, nil, nil, kT, &e1EDe)
+var syONO = f("FLEET_VPC_PEERING_SUCCEEDED", &pUnit, nil, nil, kT, &eyONO)
+var sXace = f("FLEET_VPC_PEERING_FAILED", &pUnit, nil, nil, kT, &eXace)
+var sLHkW = f("FLEET_VPC_PEERING_DELETED", &pUnit, nil, nil, kT, &eLHkW)
+var sQqbH = f("INSTANCE_INTERRUPTED", &pUnit, nil, nil, kT, &eQqbH)
+var ssVx9 = f("INSTANCE_RECYCLED", &pUnit, nil, nil, kT, &esVx9)
+var szv7g = f("INSTANCE_REPLACED_UNHEALTHY", &pUnit, nil, nil, kT, &ezv7g)
+var s9qoe = f("FLEET_CREATION_COMPLETED_INSTALLER", &pUnit, nil, nil, kT, &e9qoe)
+var sFolB = f("FLEET_CREATION_FAILED_INSTALLER", &pUnit, nil, nil, kT, &eFolB)
+var sJEHf = f("COMPUTE_LOG_UPLOAD_FAILED", &pUnit, nil, nil, kT, &eJEHf)
+var spEOJ = f("GAME_SERVER_CONTAINER_GROUP_CRASHED", &pUnit, nil, nil, kT, &epEOJ)
+var ss9Rx = f("PER_INSTANCE_CONTAINER_GROUP_CRASHED", &pUnit, nil, nil, kT, &es9Rx)
+var sPfDa = f("GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY", &pUnit, nil, nil, kT, &ePfDa)
+var saYAh = f("LOCATION_STATE_PENDING", &pUnit, nil, nil, kT, &eaYAh)
+var sx8NT = f("LOCATION_STATE_CREATING", &pUnit, nil, nil, kT, &ex8NT)
+var sXV8o = f("LOCATION_STATE_CREATED", &pUnit, nil, nil, kT, &eXV8o)
+var sFLLO = f("LOCATION_STATE_ACTIVATING", &pUnit, nil, nil, kT, &eFLLO)
+var snAQR = f("LOCATION_STATE_ACTIVE", &pUnit, nil, nil, kT, &enAQR)
+var sHLg4 = f("LOCATION_STATE_UPDATING", &pUnit, nil, nil, kT, &eHLg4)
+var sF19v = f("LOCATION_STATE_ERROR", &pUnit, nil, nil, kT, &eF19v)
+var sdbdf = f("LOCATION_STATE_DELETING", &pUnit, nil, nil, kT, &edbdf)
+var sM01M = f("LOCATION_STATE_DELETED", &pUnit, nil, nil, kT, &eM01M)
+var sOA8O = s(&iOA8O, nil, nil, kl, &eOA8O)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, &t3, kT, &eBhAA)
+var szLpD = s(&izLpD, &mzLpD, nil, kT, &ezLpD)
+var srXVe = f("AllowedLocations", &ivnSc, &mvnSc, nil, kL, &erXVe)
+var sXrWN = s(&iXrWN, &mXrWN, nil, ke, &eXrWN)
+var sn1p9 = f("ACTIVE", &pUnit, nil, nil, kT, &en1p9)
+var sgRl9 = f("DRAINING", &pUnit, nil, nil, kT, &egRl9)
+var skdH5 = s(&ikdH5, &mkdH5, nil, kL, &ekdH5)
+var sVbMH = f("member", &iXrWN, &mXrWN, nil, ke, &eVbMH)
+var saOiX = s(&iaOiX, &maOiX, nil, ke, &eaOiX)
+var sVkXF = f("AutoScaling", &pUnit, nil, nil, kT, &eVkXF)
+var spH6Y = s(&ipH6Y, &mpH6Y, nil, kL, &epH6Y)
+var sIhUd = f("member", &iaOiX, &maOiX, nil, ke, &eIhUd)
+var sXvSV = s(&iXvSV, nil, nil, ks, &eXvSV)
+var sXuHA = s(&iXuHA, &mXuHA, nil, kT, &eXuHA)
+var sdibY = f("FleetId", &igFJB, nil, nil, ks, &edibY)
+var s3ZP0 = f("FleetArn", &iXvSV, nil, nil, ks, &e3ZP0)
+var saDaY = f("FleetType", &iUlBT, &mUlBT, nil, ke, &eaDaY)
+var s9zzv = f("InstanceType", &iqoey, &mqoey, nil, ke, &e9zzv)
+var sNVfd = f("Description", &iBZJ6, nil, nil, ks, &eNVfd)
+var swmWL = f("Name", &iBZJ6, nil, nil, ks, &ewmWL)
+var sy1vC = f("CreationTime", &inIVj, nil, nil, kt, &ey1vC)
+var sMqYl = f("TerminationTime", &inIVj, nil, nil, kt, &eMqYl)
+var syYmy = f("Status", &igg4d, &mgg4d, nil, ke, &eyYmy)
+var srf5v = f("BuildId", &iF6Xv, nil, nil, ks, &erf5v)
+var sVmVp = f("BuildArn", &iDVLN, nil, nil, ks, &eVmVp)
+var sx5aI = f("ScriptId", &i7G6D, nil, nil, ks, &ex5aI)
+var sZ829 = f("ScriptArn", &igSnP, nil, nil, ks, &eZ829)
+var sMu7r = f("ServerLaunchPath", &i0AOg, nil, nil, ks, &eMu7r)
+var s0QOC = f("ServerLaunchParameters", &iKldR, nil, nil, ks, &e0QOC)
+var szw5j = f("LogPaths", &i8AwC, &m8AwC, nil, kL, &ezw5j)
+var sTLC3 = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &eTLC3)
+var stdG8 = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &etdG8)
+var s3ilt = f("ResourceCreationLimitPolicy", &iqYpu, &mqYpu, nil, kT, &e3ilt)
+var sJXKn = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &eJXKn)
+var sFaxe = f("StoppedActions", &ipH6Y, &mpH6Y, nil, kL, &eFaxe)
+var sYaxh = f("InstanceRoleArn", &i5PaG, nil, nil, ks, &eYaxh)
+var snMtD = f("CertificateConfiguration", &ibHT5, &mbHT5, nil, kT, &enMtD)
+var sWTwn = f("ComputeType", &ii1z0, &mi1z0, nil, ke, &eWTwn)
+var sdnOA = f("AnywhereConfiguration", &ifYki, &mfYki, nil, kT, &ednOA)
+var sTETq = f("InstanceRoleCredentialsProvider", &igCmU, &mgCmU, nil, ke, &eTETq)
+var s2XSF = f("PlayerGatewayMode", &iWIgQ, &mWIgQ, nil, ke, &e2XSF)
+var sD9vX = f("PlayerGatewayConfiguration", &iKh40, &mKh40, nil, kT, &eD9vX)
+var sm8PZ = s(&im8PZ, &mm8PZ, nil, kL, &em8PZ)
+var sfu0P = f("member", &iXuHA, &mXuHA, nil, kT, &efu0P)
+var se0Ir = s(&ie0Ir, nil, nil, ks, &ee0Ir)
+var snKLp = s(&inKLp, &mnKLp, nil, kT, &enKLp)
+var snE0q = f("FleetId", &igFJB, nil, nil, ks, &enE0q)
+var sX3HK = f("FleetArn", &iXvSV, nil, nil, ks, &eX3HK)
+var sHaAT = f("InstanceType", &iqoey, &mqoey, nil, ke, &eHaAT)
+var sy7yq = f("InstanceCounts", &iGg87, &mGg87, nil, kT, &ey7yq)
+var sge1k = f("Location", &iat1o, nil, nil, ks, &ege1k)
+var ss4kn = f("GameServerContainerGroupCounts", &iddNS, &mddNS, nil, kT, &es4kn)
+var szWeF = f("ManagedCapacityConfiguration", &ivQjq, &mvQjq, nil, kT, &ezWeF)
+var sexke = s(&iexke, &mexke, &t4, kT, &eexke)
+var saO0w = f("Message", &i5PaG, nil, nil, ks, &eaO0w)
+var sJCgi = s(&iJCgi, &mJCgi, nil, kL, &eJCgi)
+var sk2gO = f("member", &inKLp, &mnKLp, nil, kT, &ek2gO)
+var sFXDl = s(&iFXDl, &mFXDl, nil, kT, &eFXDl)
+var sVgc1 = f("DeploymentId", &i0tVl, nil, nil, ks, &eVgc1)
+var sNy8c = f("FleetId", &igFJB, nil, nil, ks, &eNy8c)
+var soEzp = f("GameServerBinaryArn", &ie0Ir, nil, nil, ks, &eoEzp)
+var sxfWZ = f("RollbackGameServerBinaryArn", &ie0Ir, nil, nil, ks, &exfWZ)
+var s4aFs = f("PerInstanceBinaryArn", &ie0Ir, nil, nil, ks, &e4aFs)
+var sHn8r = f("RollbackPerInstanceBinaryArn", &ie0Ir, nil, nil, ks, &eHn8r)
+var sI3F5 = f("DeploymentStatus", &iPj2I, &mPj2I, nil, ke, &eI3F5)
+var sSleR = f("DeploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eSleR)
+var sH6I2 = f("CreationTime", &inIVj, nil, nil, kt, &eH6I2)
+var sCQ0X = s(&iCQ0X, &mCQ0X, nil, kL, &eCQ0X)
+var sWAXM = f("member", &iFXDl, &mFXDl, nil, kT, &eWAXM)
+var sgFJB = s(&igFJB, nil, nil, ks, &egFJB)
+var sPaEo = s(&iPaEo, &mPaEo, nil, kL, &ePaEo)
+var s7yj5 = f("member", &igFJB, nil, nil, ks, &e7yj5)
+var scMLI = s(&icMLI, nil, nil, ks, &ecMLI)
+var s19np = s(&i19np, &m19np, nil, kL, &e19np)
+var s1pJo = f("member", &icMLI, nil, nil, ks, &e1pJo)
+var sgg4d = s(&igg4d, &mgg4d, nil, ke, &egg4d)
+var suotg = f("NEW", &pUnit, nil, nil, kT, &euotg)
+var sJtSn = f("DOWNLOADING", &pUnit, nil, nil, kT, &eJtSn)
+var sfaDM = f("VALIDATING", &pUnit, nil, nil, kT, &efaDM)
+var s4GJE = f("BUILDING", &pUnit, nil, nil, kT, &e4GJE)
+var sRrbm = f("ACTIVATING", &pUnit, nil, nil, kT, &eRrbm)
+var sL2m6 = f("ACTIVE", &pUnit, nil, nil, kT, &eL2m6)
+var sI9qo = f("DELETING", &pUnit, nil, nil, kT, &eI9qo)
+var s7NZr = f("ERROR", &pUnit, nil, nil, kT, &e7NZr)
+var sQWdz = f("TERMINATED", &pUnit, nil, nil, kT, &eQWdz)
+var sDDr3 = f("NOT_FOUND", &pUnit, nil, nil, kT, &eDDr3)
+var strvv = f("EXPIRED", &pUnit, nil, nil, kT, &etrvv)
+var sUlBT = s(&iUlBT, &mUlBT, nil, ke, &eUlBT)
+var sEXGW = f("OnDemand", &pUnit, nil, nil, kT, &eEXGW)
+var sLevy = f("Spot", &pUnit, nil, nil, kT, &eLevy)
+var sxiuy = s(&ixiuy, &mxiuy, nil, kT, &exiuy)
+var sinxc = f("FleetId", &igFJB, nil, nil, ks, &einxc)
+var s3AT0 = f("FleetArn", &iXvSV, nil, nil, ks, &e3AT0)
+var sChMD = f("ActiveServerProcessCount", &iqF5r, nil, nil, ki, &eChMD)
+var sTTTq = f("ActiveGameSessionCount", &iqF5r, nil, nil, ki, &eTTTq)
+var smpLP = f("CurrentPlayerSessionCount", &iqF5r, nil, nil, ki, &empLP)
+var sJI8V = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &eJI8V)
+var suEU8 = f("Location", &iat1o, nil, nil, ks, &euEU8)
+var sBSuZ = s(&iBSuZ, &mBSuZ, nil, kL, &eBSuZ)
+var s2aG0 = f("member", &ixiuy, &mxiuy, nil, kT, &e2aG0)
+var sKgBM = s(&iKgBM, &mKgBM, nil, ke, &eKgBM)
+var stgHA = f("STANDALONE", &pUnit, nil, nil, kT, &etgHA)
+var scWXK = f("WITH_QUEUE", &pUnit, nil, nil, kT, &ecWXK)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var s1gvS = s(&i1gvS, nil, nil, ks, &e1gvS)
+var sj92l = s(&ij92l, nil, nil, ks, &ej92l)
+var swtJU = s(&iwtJU, nil, nil, ks, &ewtJU)
+var sD41l = s(&iD41l, &mD41l, nil, kT, &eD41l)
+var s0nZs = f("Key", &iVXEQ, nil, nil, ks, &e0nZs)
+var sWCiX = f("Value", &iPLpl, nil, &t3, ks, &eWCiX)
+var sVXEQ = s(&iVXEQ, nil, nil, ks, &eVXEQ)
+var s68bq = s(&i68bq, &m68bq, nil, kL, &e68bq)
+var siFOO = f("member", &iD41l, &mD41l, nil, kT, &eiFOO)
+var sPLpl = s(&iPLpl, nil, &t2, ks, &ePLpl)
+var sWKOM = s(&iWKOM, &mWKOM, nil, kT, &eWKOM)
+var s2Ndn = f("GameServerGroupName", &i7Gfw, nil, nil, ks, &e2Ndn)
+var sSsKT = f("GameServerGroupArn", &iMi3S, nil, nil, ks, &eSsKT)
+var sSU3n = f("GameServerId", &i7LIW, nil, nil, ks, &eSU3n)
+var sD3rn = f("InstanceId", &i3TUJ, nil, nil, ks, &eD3rn)
+var s7kz3 = f("ConnectionInfo", &iN8CS, nil, nil, ks, &e7kz3)
+var srQ2N = f("GameServerData", &iXG6w, nil, &t3, ks, &erQ2N)
+var sPfk0 = f("ClaimStatus", &i7v5H, &m7v5H, nil, ke, &ePfk0)
+var sepvU = f("UtilizationStatus", &iWUB1, &mWUB1, nil, ke, &eepvU)
+var sbv8X = f("RegistrationTime", &inIVj, nil, nil, kt, &ebv8X)
+var sgcWp = f("LastClaimTime", &inIVj, nil, nil, kt, &egcWp)
+var stM0d = f("LastHealthCheckTime", &inIVj, nil, nil, kt, &etM0d)
+var s7v5H = s(&i7v5H, &m7v5H, nil, ke, &e7v5H)
+var s2bhk = f("CLAIMED", &pUnit, nil, nil, kT, &e2bhk)
+var sN8CS = s(&iN8CS, nil, nil, ks, &eN8CS)
+var sRqan = s(&iRqan, &mRqan, nil, kT, &eRqan)
+var sTMTH = f("ContainerName", &iHbo5, nil, nil, ks, &eTMTH)
+var sk9cm = f("DependsOn", &igjzK, &mgjzK, nil, kL, &ek9cm)
+var sv8Il = f("MountPoints", &iqACW, &mqACW, nil, kL, &ev8Il)
+var swn8E = f("EnvironmentOverride", &i70lO, &m70lO, nil, kL, &ewn8E)
+var s8BGy = f("ImageUri", &iKQYX, nil, nil, ks, &e8BGy)
+var sOAtZ = f("PortConfiguration", &i9BMY, &m9BMY, nil, kT, &eOAtZ)
+var sbLxj = f("ResolvedImageDigest", &iWVu1, nil, nil, ks, &ebLxj)
+var sHoJO = f("ServerSdkVersion", &itBNW, nil, nil, ks, &eHoJO)
+var s01rc = f("LinuxCapabilities", &iRosO, &mRosO, nil, kT, &e01rc)
+var sbpZN = f("Vcpu", &imUId, nil, nil, kx, &ebpZN)
+var sc4qO = s(&ic4qO, &mc4qO, nil, kT, &ec4qO)
+var s4x0k = f("ContainerName", &iHbo5, nil, nil, ks, &e4x0k)
+var ssg58 = f("DependsOn", &igjzK, &mgjzK, nil, kL, &esg58)
+var s64MN = f("MountPoints", &iqACW, &mqACW, nil, kL, &e64MN)
+var sUma9 = f("EnvironmentOverride", &i70lO, &m70lO, nil, kL, &eUma9)
+var sZW1l = f("ImageUri", &iKQYX, nil, nil, ks, &eZW1l)
+var sFlYp = f("PortConfiguration", &i9BMY, &m9BMY, nil, kT, &eFlYp)
+var sgKbI = f("ServerSdkVersion", &itBNW, nil, nil, ks, &egKbI)
+var scF0Y = f("LinuxCapabilities", &iRosO, &mRosO, nil, kT, &ecF0Y)
+var sMZPv = f("Vcpu", &imUId, nil, nil, kx, &eMZPv)
+var sddNS = s(&iddNS, &mddNS, nil, kT, &eddNS)
+var sTvuP = f("PENDING", &iqF5r, nil, nil, ki, &eTvuP)
+var seQzX = f("ACTIVE", &iqF5r, nil, nil, ki, &eeQzX)
+var sppGi = f("IDLE", &iqF5r, nil, nil, ki, &eppGi)
+var sV2d2 = f("TERMINATING", &iqF5r, nil, nil, ki, &eV2d2)
+var sRhkJ = s(&iRhkJ, nil, nil, ki, &eRhkJ)
+var sXG6w = s(&iXG6w, nil, &t2, ks, &eXG6w)
+var sEfBh = s(&iEfBh, &mEfBh, nil, kT, &eEfBh)
+var s5hXW = f("GameServerGroupName", &i7Gfw, nil, nil, ks, &e5hXW)
+var sEogr = f("GameServerGroupArn", &iMi3S, nil, nil, ks, &eEogr)
+var sMJSc = f("RoleArn", &iXW48, nil, nil, ks, &eMJSc)
+var sOPRa = f("InstanceDefinitions", &iq1lM, &mq1lM, nil, kL, &eOPRa)
+var sowic = f("BalancingStrategy", &iKKns, &mKKns, nil, ke, &eowic)
+var sTUw6 = f("GameServerProtectionPolicy", &iaaeY, &maaeY, nil, ke, &eTUw6)
+var sbxUJ = f("AutoScalingGroupArn", &i9cYs, nil, nil, ks, &ebxUJ)
+var sCoZP = f("Status", &iDkPv, &mDkPv, nil, ke, &eCoZP)
+var s8ka2 = f("StatusReason", &iBZJ6, nil, nil, ks, &e8ka2)
+var scyLj = f("SuspendedActions", &iNacO, &mNacO, nil, kL, &ecyLj)
+var szHI5 = f("CreationTime", &inIVj, nil, nil, kt, &ezHI5)
+var sW3Mq = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eW3Mq)
+var sqxId = s(&iqxId, &mqxId, nil, ke, &eqxId)
+var srq82 = f("REPLACE_INSTANCE_TYPES", &pUnit, nil, nil, kT, &erq82)
+var sNacO = s(&iNacO, &mNacO, nil, kL, &eNacO)
+var sStlC = f("member", &iqxId, &mqxId, nil, ke, &eStlC)
+var sMi3S = s(&iMi3S, nil, nil, ks, &eMi3S)
+var sxRkI = s(&ixRkI, &mxRkI, nil, kT, &exRkI)
+var s3imS = f("EstimatedInstanceWarmup", &i3j1L, nil, nil, ki, &e3imS)
+var s9DFt = f("TargetTrackingConfiguration", &iGNMT, &mGNMT, nil, kT, &e9DFt)
+var sULBL = s(&iULBL, &mULBL, nil, ke, &eULBL)
+var sS708 = f("SAFE_DELETE", &pUnit, nil, nil, kT, &eS708)
+var sGDam = f("FORCE_DELETE", &pUnit, nil, nil, kT, &eGDam)
+var s7NDh = f("RETAIN", &pUnit, nil, nil, kT, &e7NDh)
+var si42z = s(&ii42z, &mi42z, nil, ke, &ei42z)
+var sdd7c = f("c4_large", &pUnit, nil, nil, kT, &edd7c)
+var sG3aL = f("c4_xlarge", &pUnit, nil, nil, kT, &eG3aL)
+var s0FBc = f("c4_2xlarge", &pUnit, nil, nil, kT, &e0FBc)
+var sGQ9x = f("c4_4xlarge", &pUnit, nil, nil, kT, &eGQ9x)
+var sWoYl = f("c4_8xlarge", &pUnit, nil, nil, kT, &eWoYl)
+var sYjFc = f("c5_large", &pUnit, nil, nil, kT, &eYjFc)
+var s38xH = f("c5_xlarge", &pUnit, nil, nil, kT, &e38xH)
+var scR39 = f("c5_2xlarge", &pUnit, nil, nil, kT, &ecR39)
+var sSzAf = f("c5_4xlarge", &pUnit, nil, nil, kT, &eSzAf)
+var sjc2c = f("c5_9xlarge", &pUnit, nil, nil, kT, &ejc2c)
+var sFc2v = f("c5_12xlarge", &pUnit, nil, nil, kT, &eFc2v)
+var sDcSX = f("c5_18xlarge", &pUnit, nil, nil, kT, &eDcSX)
+var sDKRn = f("c5_24xlarge", &pUnit, nil, nil, kT, &eDKRn)
+var s5YGi = f("c5a_large", &pUnit, nil, nil, kT, &e5YGi)
+var s00QU = f("c5a_xlarge", &pUnit, nil, nil, kT, &e00QU)
+var sB83l = f("c5a_2xlarge", &pUnit, nil, nil, kT, &eB83l)
+var sfwBs = f("c5a_4xlarge", &pUnit, nil, nil, kT, &efwBs)
+var srvXm = f("c5a_8xlarge", &pUnit, nil, nil, kT, &ervXm)
+var sg5DC = f("c5a_12xlarge", &pUnit, nil, nil, kT, &eg5DC)
+var sHYTA = f("c5a_16xlarge", &pUnit, nil, nil, kT, &eHYTA)
+var s1IQC = f("c5a_24xlarge", &pUnit, nil, nil, kT, &e1IQC)
+var s9E6p = f("c6g_medium", &pUnit, nil, nil, kT, &e9E6p)
+var scTL1 = f("c6g_large", &pUnit, nil, nil, kT, &ecTL1)
+var smude = f("c6g_xlarge", &pUnit, nil, nil, kT, &emude)
+var sJjcd = f("c6g_2xlarge", &pUnit, nil, nil, kT, &eJjcd)
+var stWDi = f("c6g_4xlarge", &pUnit, nil, nil, kT, &etWDi)
+var shqKX = f("c6g_8xlarge", &pUnit, nil, nil, kT, &ehqKX)
+var sis7s = f("c6g_12xlarge", &pUnit, nil, nil, kT, &eis7s)
+var sjf4M = f("c6g_16xlarge", &pUnit, nil, nil, kT, &ejf4M)
+var swBLJ = f("r4_large", &pUnit, nil, nil, kT, &ewBLJ)
+var s8zUF = f("r4_xlarge", &pUnit, nil, nil, kT, &e8zUF)
+var sz6fK = f("r4_2xlarge", &pUnit, nil, nil, kT, &ez6fK)
+var sXNaw = f("r4_4xlarge", &pUnit, nil, nil, kT, &eXNaw)
+var suqnN = f("r4_8xlarge", &pUnit, nil, nil, kT, &euqnN)
+var sRQX9 = f("r4_16xlarge", &pUnit, nil, nil, kT, &eRQX9)
+var sqxth = f("r5_large", &pUnit, nil, nil, kT, &eqxth)
+var sUKVF = f("r5_xlarge", &pUnit, nil, nil, kT, &eUKVF)
+var sqMFp = f("r5_2xlarge", &pUnit, nil, nil, kT, &eqMFp)
+var sJRqn = f("r5_4xlarge", &pUnit, nil, nil, kT, &eJRqn)
+var sz0uX = f("r5_8xlarge", &pUnit, nil, nil, kT, &ez0uX)
+var slUio = f("r5_12xlarge", &pUnit, nil, nil, kT, &elUio)
+var szae4 = f("r5_16xlarge", &pUnit, nil, nil, kT, &ezae4)
+var sy3OI = f("r5_24xlarge", &pUnit, nil, nil, kT, &ey3OI)
+var s2Ht4 = f("r5a_large", &pUnit, nil, nil, kT, &e2Ht4)
+var sQS5P = f("r5a_xlarge", &pUnit, nil, nil, kT, &eQS5P)
+var sTJEj = f("r5a_2xlarge", &pUnit, nil, nil, kT, &eTJEj)
+var sc9Xk = f("r5a_4xlarge", &pUnit, nil, nil, kT, &ec9Xk)
+var snqW9 = f("r5a_8xlarge", &pUnit, nil, nil, kT, &enqW9)
+var sxAE3 = f("r5a_12xlarge", &pUnit, nil, nil, kT, &exAE3)
+var sSrAB = f("r5a_16xlarge", &pUnit, nil, nil, kT, &eSrAB)
+var sv61U = f("r5a_24xlarge", &pUnit, nil, nil, kT, &ev61U)
+var s4oim = f("r6g_medium", &pUnit, nil, nil, kT, &e4oim)
+var s6aL9 = f("r6g_large", &pUnit, nil, nil, kT, &e6aL9)
+var sIumi = f("r6g_xlarge", &pUnit, nil, nil, kT, &eIumi)
+var sJ9cM = f("r6g_2xlarge", &pUnit, nil, nil, kT, &eJ9cM)
+var s85Tp = f("r6g_4xlarge", &pUnit, nil, nil, kT, &e85Tp)
+var sZQm7 = f("r6g_8xlarge", &pUnit, nil, nil, kT, &eZQm7)
+var so1Wo = f("r6g_12xlarge", &pUnit, nil, nil, kT, &eo1Wo)
+var sgoV3 = f("r6g_16xlarge", &pUnit, nil, nil, kT, &egoV3)
+var sjMGl = f("m4_large", &pUnit, nil, nil, kT, &ejMGl)
+var sDx7y = f("m4_xlarge", &pUnit, nil, nil, kT, &eDx7y)
+var sY0Sg = f("m4_2xlarge", &pUnit, nil, nil, kT, &eY0Sg)
+var sUzOo = f("m4_4xlarge", &pUnit, nil, nil, kT, &eUzOo)
+var s1Nl6 = f("m4_10xlarge", &pUnit, nil, nil, kT, &e1Nl6)
+var srHVa = f("m5_large", &pUnit, nil, nil, kT, &erHVa)
+var sbT1F = f("m5_xlarge", &pUnit, nil, nil, kT, &ebT1F)
+var s5DjR = f("m5_2xlarge", &pUnit, nil, nil, kT, &e5DjR)
+var sDPP5 = f("m5_4xlarge", &pUnit, nil, nil, kT, &eDPP5)
+var sU8Wz = f("m5_8xlarge", &pUnit, nil, nil, kT, &eU8Wz)
+var s4WKz = f("m5_12xlarge", &pUnit, nil, nil, kT, &e4WKz)
+var sTWGf = f("m5_16xlarge", &pUnit, nil, nil, kT, &eTWGf)
+var sQWu0 = f("m5_24xlarge", &pUnit, nil, nil, kT, &eQWu0)
+var sA2wK = f("m5a_large", &pUnit, nil, nil, kT, &eA2wK)
+var sDn5i = f("m5a_xlarge", &pUnit, nil, nil, kT, &eDn5i)
+var suMEj = f("m5a_2xlarge", &pUnit, nil, nil, kT, &euMEj)
+var sM6Q8 = f("m5a_4xlarge", &pUnit, nil, nil, kT, &eM6Q8)
+var skvhw = f("m5a_8xlarge", &pUnit, nil, nil, kT, &ekvhw)
+var sPVck = f("m5a_12xlarge", &pUnit, nil, nil, kT, &ePVck)
+var szKWy = f("m5a_16xlarge", &pUnit, nil, nil, kT, &ezKWy)
+var sjUQU = f("m5a_24xlarge", &pUnit, nil, nil, kT, &ejUQU)
+var sbzab = f("m6g_medium", &pUnit, nil, nil, kT, &ebzab)
+var sBZSi = f("m6g_large", &pUnit, nil, nil, kT, &eBZSi)
+var sV79z = f("m6g_xlarge", &pUnit, nil, nil, kT, &eV79z)
+var sqhT1 = f("m6g_2xlarge", &pUnit, nil, nil, kT, &eqhT1)
+var syd4I = f("m6g_4xlarge", &pUnit, nil, nil, kT, &eyd4I)
+var sZHoR = f("m6g_8xlarge", &pUnit, nil, nil, kT, &eZHoR)
+var syvlK = f("m6g_12xlarge", &pUnit, nil, nil, kT, &eyvlK)
+var sVFvZ = f("m6g_16xlarge", &pUnit, nil, nil, kT, &eVFvZ)
+var s7Gfw = s(&i7Gfw, nil, nil, ks, &e7Gfw)
+var sL2i0 = s(&iL2i0, nil, nil, ks, &eL2i0)
+var shGAy = s(&ihGAy, &mhGAy, nil, kL, &ehGAy)
+var sSubh = f("member", &iEfBh, &mEfBh, nil, kT, &eSubh)
+var sDkPv = s(&iDkPv, &mDkPv, nil, ke, &eDkPv)
+var shn40 = f("NEW", &pUnit, nil, nil, kT, &ehn40)
+var s1JHE = f("ACTIVATING", &pUnit, nil, nil, kT, &e1JHE)
+var sStOk = f("ACTIVE", &pUnit, nil, nil, kT, &eStOk)
+var smBoQ = f("DELETE_SCHEDULED", &pUnit, nil, nil, kT, &emBoQ)
+var seOLo = f("DELETING", &pUnit, nil, nil, kT, &eeOLo)
+var scgRE = f("DELETED", &pUnit, nil, nil, kT, &ecgRE)
+var s3pjf = f("ERROR", &pUnit, nil, nil, kT, &e3pjf)
+var s3GpX = s(&i3GpX, &m3GpX, nil, ke, &e3GpX)
+var sH5i2 = f("HEALTHY", &pUnit, nil, nil, kT, &eH5i2)
+var s7LIW = s(&i7LIW, nil, nil, ks, &e7LIW)
+var sU5xb = s(&iU5xb, &mU5xb, nil, kT, &eU5xb)
+var sCMGG = f("GameServerGroupName", &i7Gfw, nil, nil, ks, &eCMGG)
+var sfD8B = f("GameServerGroupArn", &iMi3S, nil, nil, ks, &efD8B)
+var s84Nb = f("InstanceId", &i3TUJ, nil, nil, ks, &e84Nb)
+var shomO = f("InstanceStatus", &iS4mO, &mS4mO, nil, ke, &ehomO)
+var s3TUJ = s(&i3TUJ, nil, nil, ks, &e3TUJ)
+var so6qp = s(&io6qp, &mo6qp, nil, kL, &eo6qp)
+var sWBE3 = f("member", &i3TUJ, nil, nil, ks, &eWBE3)
+var se16h = s(&ie16h, &me16h, nil, kL, &ee16h)
+var svgDU = f("member", &iU5xb, &mU5xb, nil, kT, &evgDU)
+var sS4mO = s(&iS4mO, &mS4mO, nil, ke, &eS4mO)
+var scmof = f("ACTIVE", &pUnit, nil, nil, kT, &ecmof)
+var so4N2 = f("DRAINING", &pUnit, nil, nil, kT, &eo4N2)
+var sF46S = f("SPOT_TERMINATING", &pUnit, nil, nil, kT, &eF46S)
+var syNm5 = s(&iyNm5, &myNm5, nil, ke, &eyNm5)
+var sbNVx = f("IPv4", &pUnit, nil, nil, kT, &ebNVx)
+var sHRrS = f("DUAL_STACK", &pUnit, nil, nil, kT, &eHRrS)
+var saaeY = s(&iaaeY, &maaeY, nil, ke, &eaaeY)
+var sNmZI = f("NO_PROTECTION", &pUnit, nil, nil, kT, &eNmZI)
+var szLye = f("FULL_PROTECTION", &pUnit, nil, nil, kT, &ezLye)
+var srV80 = s(&irV80, &mrV80, nil, kL, &erV80)
+var sLQIT = f("member", &iWKOM, &mWKOM, nil, kT, &eLQIT)
+var sWUB1 = s(&iWUB1, &mWUB1, nil, ke, &eWUB1)
+var svDr8 = f("AVAILABLE", &pUnit, nil, nil, kT, &evDr8)
+var slnbd = f("UTILIZED", &pUnit, nil, nil, kT, &elnbd)
+var sTkyh = s(&iTkyh, &mTkyh, nil, kT, &eTkyh)
+var sBNU5 = f("GameSessionId", &iBZJ6, nil, nil, ks, &eBNU5)
+var stPp7 = f("Name", &iBZJ6, nil, nil, ks, &etPp7)
+var sj7Ne = f("FleetId", &igFJB, nil, nil, ks, &ej7Ne)
+var sN7QI = f("FleetArn", &iXvSV, nil, nil, ks, &eN7QI)
+var svXa5 = f("CreationTime", &inIVj, nil, nil, kt, &evXa5)
+var sJOiH = f("TerminationTime", &inIVj, nil, nil, kt, &eJOiH)
+var sxVTk = f("CurrentPlayerSessionCount", &iqF5r, nil, nil, ki, &exVTk)
+var sIPo0 = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &eIPo0)
+var slwgd = f("Status", &ihDRP, &mhDRP, nil, ke, &elwgd)
+var scrqO = f("StatusReason", &ifNVv, &mfNVv, nil, ke, &ecrqO)
+var sbmA7 = f("GameProperties", &i68bq, &m68bq, nil, kL, &ebmA7)
+var s4Dmc = f("IpAddress", &io9yo, nil, &t3, ks, &e4Dmc)
+var si4FB = f("DnsName", &iIaCg, nil, nil, ks, &ei4FB)
+var syVx5 = f("Port", &i6r39, nil, &t3, ki, &eyVx5)
+var sVeJj = f("PlayerSessionCreationPolicy", &iH1L9, &mH1L9, nil, ke, &eVeJj)
+var sfSQM = f("CreatorId", &iBZJ6, nil, nil, ks, &efSQM)
+var sojJt = f("GameSessionData", &ihaVt, nil, &t3, ks, &eojJt)
+var slcKk = f("MatchmakerData", &ieyPw, nil, &t3, ks, &elcKk)
+var s3Z1O = f("Location", &iat1o, nil, nil, ks, &e3Z1O)
+var sjGFz = f("ComputeName", &ihfi4, nil, nil, ks, &ejGFz)
+var sFPYH = f("PlayerGatewayStatus", &i35jW, &m35jW, nil, ke, &eFPYH)
+var sR7NP = s(&iR7NP, nil, nil, ki, &eR7NP)
+var sPYYe = s(&iPYYe, &mPYYe, nil, kT, &ePYYe)
+var sIdkI = f("GameSessionArn", &if76V, nil, nil, ks, &eIdkI)
+var s6Un9 = f("IpAddress", &io9yo, nil, &t3, ks, &e6Un9)
+var swLYO = f("DnsName", &iIaCg, nil, nil, ks, &ewLYO)
+var shvkV = f("Port", &i3j1L, nil, nil, ki, &ehvkV)
+var sTe8g = f("MatchedPlayerSessions", &iXGX3, &mXGX3, nil, kL, &eTe8g)
+var sI3NI = f("PlayerGatewayStatus", &i35jW, &m35jW, nil, ke, &eI3NI)
+var sWLGL = s(&iWLGL, &mWLGL, nil, kT, &eWLGL)
+var sRiLy = f("NewGameSessionsPerCreator", &iqF5r, nil, nil, ki, &eRiLy)
+var scWKd = f("PolicyPeriodInMinutes", &iqF5r, nil, nil, ki, &ecWKd)
+var srMIa = s(&irMIa, nil, &t2, ks, &erMIa)
+var s1jW8 = s(&i1jW8, &m1jW8, nil, kT, &e1jW8)
+var sb6vf = f("GameSession", &iTkyh, &mTkyh, nil, kT, &eb6vf)
+var spcsl = f("ProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &epcsl)
+var snpAB = s(&inpAB, &mnpAB, nil, kL, &enpAB)
+var sRcOe = f("member", &i1jW8, &m1jW8, nil, kT, &eRcOe)
+var sBEqo = s(&iBEqo, &mBEqo, &t4, kT, &eBEqo)
+var sDFmo = f("Message", &i5PaG, nil, nil, ks, &eDFmo)
+var sPIxq = s(&iPIxq, &mPIxq, nil, kL, &ePIxq)
+var sqteF = f("member", &iTkyh, &mTkyh, nil, kT, &eqteF)
+var s2TXE = s(&i2TXE, &m2TXE, nil, kT, &e2TXE)
+var sroqR = f("PlacementId", &ioggW, nil, nil, ks, &eroqR)
+var sU2pP = f("GameSessionQueueName", &itG3x, nil, nil, ks, &eU2pP)
+var s0um1 = f("Status", &iTxPm, &mTxPm, nil, ke, &e0um1)
+var sWcmC = f("GameProperties", &i68bq, &m68bq, nil, kL, &eWcmC)
+var sbxwk = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &ebxwk)
+var srp2D = f("GameSessionName", &iBZJ6, nil, nil, ks, &erp2D)
+var sVXWd = f("GameSessionId", &iBZJ6, nil, nil, ks, &eVXWd)
+var sXYmH = f("GameSessionArn", &iBZJ6, nil, nil, ks, &eXYmH)
+var scfUv = f("GameSessionRegion", &iBZJ6, nil, nil, ks, &ecfUv)
+var sewLk = f("PlayerLatencies", &iVvjH, &mVvjH, nil, kL, &eewLk)
+var sKnOR = f("StartTime", &inIVj, nil, nil, kt, &eKnOR)
+var sNdfb = f("EndTime", &inIVj, nil, nil, kt, &eNdfb)
+var snhZn = f("IpAddress", &io9yo, nil, &t3, ks, &enhZn)
+var sInJM = f("DnsName", &iIaCg, nil, nil, ks, &eInJM)
+var sYVG6 = f("Port", &i6r39, nil, &t3, ki, &eYVG6)
+var swvPp = f("PlacedPlayerSessions", &iYP8D, &mYP8D, nil, kL, &ewvPp)
+var sIB4l = f("GameSessionData", &ihaVt, nil, &t3, ks, &eIB4l)
+var skhyJ = f("MatchmakerData", &ieyPw, nil, &t3, ks, &ekhyJ)
+var sVeGP = f("PriorityConfigurationOverride", &i4nWt, &m4nWt, nil, kT, &eVeGP)
+var stMvU = f("PlayerGatewayStatus", &i35jW, &m35jW, nil, ke, &etMvU)
+var sTxPm = s(&iTxPm, &mTxPm, nil, ke, &eTxPm)
+var sH3EG = f("PENDING", &pUnit, nil, nil, kT, &eH3EG)
+var slsyc = f("FULFILLED", &pUnit, nil, nil, kT, &elsyc)
+var sjckC = f("CANCELLED", &pUnit, nil, nil, kT, &ejckC)
+var sAmzx = f("TIMED_OUT", &pUnit, nil, nil, kT, &eAmzx)
+var sxaKw = f("FAILED", &pUnit, nil, nil, kT, &exaKw)
+var sxBJT = s(&ixBJT, &mxBJT, nil, kT, &exBJT)
+var s4dHm = f("Name", &itG3x, nil, nil, ks, &e4dHm)
+var syuTR = f("GameSessionQueueArn", &i9CDy, nil, nil, ks, &eyuTR)
+var speQI = f("TimeoutInSeconds", &iqF5r, nil, nil, ki, &epeQI)
+var s2uzv = f("PlayerLatencyPolicies", &ikTwG, &mkTwG, nil, kL, &e2uzv)
+var sXi1Z = f("Destinations", &iVzTz, &mVzTz, nil, kL, &eXi1Z)
+var s9udj = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &e9udj)
+var sVWu3 = f("PriorityConfiguration", &ik9Kr, &mk9Kr, nil, kT, &eVWu3)
+var sbIIr = f("CustomEventData", &igAQT, nil, &t3, ks, &ebIIr)
+var sMa9w = f("NotificationTarget", &i8DPm, nil, nil, ks, &eMa9w)
+var sXAlE = f("LogConfiguration", &iGV1P, &mGV1P, nil, kT, &eXAlE)
+var s9CDy = s(&i9CDy, nil, nil, ks, &e9CDy)
+var swgCb = s(&iwgCb, &mwgCb, nil, kT, &ewgCb)
+var s8ddT = f("DestinationArn", &if76V, nil, nil, ks, &e8ddT)
+var sVzTz = s(&iVzTz, &mVzTz, nil, kL, &eVzTz)
+var sb9Rw = f("member", &iwgCb, &mwgCb, nil, kT, &eb9Rw)
+var ssOjg = s(&isOjg, &msOjg, nil, kL, &esOjg)
+var sIHsd = f("member", &ixBJT, &mxBJT, nil, kT, &eIHsd)
+var sGV1P = s(&iGV1P, &mGV1P, nil, kT, &eGV1P)
+var sAYIT = f("DeliveryDestinations", &iUd81, &mUd81, nil, kL, &eAYIT)
+var stG3x = s(&itG3x, nil, nil, ks, &etG3x)
+var sIHP7 = s(&iIHP7, nil, nil, ks, &eIHP7)
+var symAk = s(&iymAk, &mymAk, nil, kL, &eymAk)
+var s75VU = f("member", &iIHP7, nil, nil, ks, &e75VU)
+var shDRP = s(&ihDRP, &mhDRP, nil, ke, &ehDRP)
+var swK8b = f("ACTIVE", &pUnit, nil, nil, kT, &ewK8b)
+var sNs9t = f("ACTIVATING", &pUnit, nil, nil, kT, &eNs9t)
+var smUY9 = f("TERMINATED", &pUnit, nil, nil, kT, &emUY9)
+var s09RR = f("TERMINATING", &pUnit, nil, nil, kT, &e09RR)
+var snhDF = f("ERROR", &pUnit, nil, nil, kT, &enhDF)
+var sfNVv = s(&ifNVv, &mfNVv, nil, ke, &efNVv)
+var s8h7e = f("INTERRUPTED", &pUnit, nil, nil, kT, &e8h7e)
+var sw79q = f("TRIGGERED_ON_PROCESS_TERMINATE", &pUnit, nil, nil, kT, &ew79q)
+var sTBm2 = f("FORCE_TERMINATED", &pUnit, nil, nil, kT, &eTBm2)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var s8CHn = s(&i8CHn, &m8CHn, &t4, kT, &e8CHn)
+var sTT2m = f("Message", &i5PaG, nil, nil, ks, &eTT2m)
+var soggW = s(&ioggW, nil, nil, ks, &eoggW)
+var sKQYX = s(&iKQYX, nil, nil, ks, &eKQYX)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var sYZoF = f("FleetId", &igFJB, nil, nil, ks, &eYZoF)
+var sckDd = f("FleetArn", &iXvSV, nil, nil, ks, &eckDd)
+var s3GTK = f("InstanceId", &iIBhK, nil, nil, ks, &e3GTK)
+var skI2W = f("IpAddress", &io9yo, nil, &t3, ks, &ekI2W)
+var sEV49 = f("DnsName", &iIaCg, nil, nil, ks, &eEV49)
+var sXVec = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &eXVec)
+var sMJmm = f("Type", &iqoey, &mqoey, nil, ke, &eMJmm)
+var siPJN = f("Status", &igriZ, &mgriZ, nil, ke, &eiPJN)
+var sbWiV = f("CreationTime", &inIVj, nil, nil, kt, &ebWiV)
+var sqcx9 = f("Location", &iat1o, nil, nil, ks, &eqcx9)
+var sxKsC = s(&ixKsC, &mxKsC, nil, kT, &exKsC)
+var s3yIw = f("FleetId", &igFJB, nil, nil, ks, &e3yIw)
+var shvXZ = f("InstanceId", &iIBhK, nil, nil, ks, &ehvXZ)
+var sIZkV = f("IpAddress", &io9yo, nil, &t3, ks, &eIZkV)
+var s5Lw0 = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &e5Lw0)
+var sDaPx = f("Credentials", &i6j8I, &m6j8I, &t3, kT, &eDaPx)
+var s6j8I = s(&i6j8I, &m6j8I, &t2, kT, &e6j8I)
+var sEViM = f("UserName", &i5PaG, nil, nil, ks, &eEViM)
+var siwiA = f("Secret", &i5PaG, nil, nil, ks, &eiwiA)
+var s6SwU = s(&i6SwU, &m6SwU, nil, kT, &e6SwU)
+var slpNC = f("InstanceType", &ii42z, &mi42z, nil, ke, &elpNC)
+var swFwm = f("WeightedCapacity", &ibBvs, nil, nil, ks, &ewFwm)
+var sq1lM = s(&iq1lM, &mq1lM, nil, kL, &eq1lM)
+var s2El6 = f("member", &i6SwU, &m6SwU, nil, kT, &e2El6)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &ikKj0, &mkKj0, nil, kT, &e8beU)
+var sGjA4 = s(&iGjA4, nil, nil, ks, &eGjA4)
+var sgCmU = s(&igCmU, &mgCmU, nil, ke, &egCmU)
+var sKyRx = f("SHARED_CREDENTIAL_FILE", &pUnit, nil, nil, kT, &eKyRx)
+var sgriZ = s(&igriZ, &mgriZ, nil, ke, &egriZ)
+var sXLxs = f("PENDING", &pUnit, nil, nil, kT, &eXLxs)
+var sGO2z = f("ACTIVE", &pUnit, nil, nil, kT, &eGO2z)
+var sedGt = f("TERMINATING", &pUnit, nil, nil, kT, &eedGt)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var syoPS = s(&iyoPS, &myoPS, &t5, kT, &eyoPS)
+var sJENV = f("Message", &i5PaG, nil, nil, ks, &eJENV)
+var sKP4i = s(&iKP4i, &mKP4i, &t4, kT, &eKP4i)
+var shtNz = f("Message", &i5PaG, nil, nil, ks, &ehtNz)
+var shaWb = s(&ihaWb, &mhaWb, &t4, kT, &ehaWb)
+var sUFm9 = f("Message", &i5PaG, nil, nil, ks, &eUFm9)
+var sZR0K = s(&iZR0K, &mZR0K, &t4, kT, &eZR0K)
+var siqIo = f("Message", &i5PaG, nil, nil, ks, &eiqIo)
+var so9yo = s(&io9yo, nil, &t2, ks, &eo9yo)
+var saDJr = s(&iaDJr, &maDJr, nil, kT, &eaDJr)
+var sZihI = f("FromPort", &i6r39, nil, &t3, ki, &eZihI)
+var sNjHC = f("ToPort", &i6r39, nil, &t3, ki, &eNjHC)
+var sw2kF = f("IpRange", &ilQxV, nil, &t3, ks, &ew2kF)
+var sX9mI = f("Protocol", &iT6Mg, &mT6Mg, nil, ke, &eX9mI)
+var s4GS6 = s(&i4GS6, &m4GS6, nil, kL, &e4GS6)
+var szg1x = f("member", &iaDJr, &maDJr, nil, kT, &ezg1x)
+var sT6Mg = s(&iT6Mg, &mT6Mg, nil, ke, &eT6Mg)
+var sHwWI = f("TCP", &pUnit, nil, nil, kT, &eHwWI)
+var suM3Y = f("UDP", &pUnit, nil, nil, kT, &euM3Y)
+var slQxV = s(&ilQxV, nil, &t2, ks, &elQxV)
+var shaVt = s(&ihaVt, nil, &t2, ks, &ehaVt)
+var sZDbb = s(&iZDbb, &mZDbb, nil, kM, &eZDbb)
+var sK3Nk = f("key", &i5PaG, nil, nil, ks, &eK3Nk)
+var sB3VA = f("value", &i3j1L, nil, nil, ki, &eB3VA)
+var sKldR = s(&iKldR, nil, nil, ks, &eKldR)
+var s0AOg = s(&i0AOg, nil, nil, ks, &e0AOg)
+var spo1o = s(&ipo1o, nil, nil, ks, &epo1o)
+var sYaXn = s(&iYaXn, nil, nil, ks, &eYaXn)
+var sq0sB = s(&iq0sB, &mq0sB, nil, kT, &eq0sB)
+var sWaj4 = f("LaunchTemplateId", &ipo1o, nil, nil, ks, &eWaj4)
+var szZDc = f("LaunchTemplateName", &iYaXn, nil, nil, ks, &ezZDc)
+var sJiYx = f("Version", &iZiYz, nil, nil, ks, &eJiYx)
+var sZiYz = s(&iZiYz, nil, nil, ks, &eZiYz)
+var seC8n = s(&ieC8n, &meC8n, &t4, kT, &eeC8n)
+var sSrIW = f("Message", &i5PaG, nil, nil, ks, &eSrIW)
+var sRosO = s(&iRosO, &mRosO, nil, kT, &eRosO)
+var sgcSW = f("Include", &iiC2Y, &miC2Y, nil, kL, &egcSW)
+var s09Dt = s(&i09Dt, &m09Dt, nil, ke, &e09Dt)
+var sk2rL = f("AUDIT_CONTROL", &pUnit, nil, nil, kT, &ek2rL)
+var sn7XM = f("AUDIT_WRITE", &pUnit, nil, nil, kT, &en7XM)
+var s1ce6 = f("BLOCK_SUSPEND", &pUnit, nil, nil, kT, &e1ce6)
+var sLzcg = f("CHOWN", &pUnit, nil, nil, kT, &eLzcg)
+var sihbX = f("DAC_OVERRIDE", &pUnit, nil, nil, kT, &eihbX)
+var saPnw = f("DAC_READ_SEARCH", &pUnit, nil, nil, kT, &eaPnw)
+var seGUH = f("FOWNER", &pUnit, nil, nil, kT, &eeGUH)
+var szVee = f("FSETID", &pUnit, nil, nil, kT, &ezVee)
+var sMnUN = f("IPC_LOCK", &pUnit, nil, nil, kT, &eMnUN)
+var sBwvg = f("IPC_OWNER", &pUnit, nil, nil, kT, &eBwvg)
+var sb2Ci = f("KILL", &pUnit, nil, nil, kT, &eb2Ci)
+var s2G2u = f("LEASE", &pUnit, nil, nil, kT, &e2G2u)
+var segD7 = f("LINUX_IMMUTABLE", &pUnit, nil, nil, kT, &eegD7)
+var sDWk5 = f("MAC_ADMIN", &pUnit, nil, nil, kT, &eDWk5)
+var s6kJr = f("MAC_OVERRIDE", &pUnit, nil, nil, kT, &e6kJr)
+var sU7XX = f("MKNOD", &pUnit, nil, nil, kT, &eU7XX)
+var s5tm7 = f("NET_ADMIN", &pUnit, nil, nil, kT, &e5tm7)
+var s3GLt = f("NET_BIND_SERVICE", &pUnit, nil, nil, kT, &e3GLt)
+var sJnwN = f("NET_BROADCAST", &pUnit, nil, nil, kT, &eJnwN)
+var s8IF7 = f("NET_RAW", &pUnit, nil, nil, kT, &e8IF7)
+var sn23V = f("SETFCAP", &pUnit, nil, nil, kT, &en23V)
+var sQ6Sl = f("SETGID", &pUnit, nil, nil, kT, &eQ6Sl)
+var sruC2 = f("SETPCAP", &pUnit, nil, nil, kT, &eruC2)
+var sNgFE = f("SETUID", &pUnit, nil, nil, kT, &eNgFE)
+var sfXUu = f("SYS_ADMIN", &pUnit, nil, nil, kT, &efXUu)
+var sQo7j = f("SYS_BOOT", &pUnit, nil, nil, kT, &eQo7j)
+var s4jdC = f("SYS_CHROOT", &pUnit, nil, nil, kT, &e4jdC)
+var si3NG = f("SYS_MODULE", &pUnit, nil, nil, kT, &ei3NG)
+var saiGH = f("SYS_NICE", &pUnit, nil, nil, kT, &eaiGH)
+var sJdLo = f("SYS_PACCT", &pUnit, nil, nil, kT, &eJdLo)
+var s0SOr = f("SYS_PTRACE", &pUnit, nil, nil, kT, &e0SOr)
+var s8vD1 = f("SYS_RAWIO", &pUnit, nil, nil, kT, &e8vD1)
+var sPxoA = f("SYS_RESOURCE", &pUnit, nil, nil, kT, &ePxoA)
+var sSk2D = f("SYS_TIME", &pUnit, nil, nil, kT, &eSk2D)
+var sF3Or = f("SYS_TTY_CONFIG", &pUnit, nil, nil, kT, &eF3Or)
+var ssFVL = f("SYSLOG", &pUnit, nil, nil, kT, &esFVL)
+var sNMy2 = f("WAKE_ALARM", &pUnit, nil, nil, kT, &eNMy2)
+var siC2Y = s(&iiC2Y, &miC2Y, nil, kL, &eiC2Y)
+var slvXR = f("member", &i09Dt, &m09Dt, nil, ke, &elvXR)
+var sS4MH = s(&iS4MH, &mS4MH, nil, ke, &eS4MH)
+var skPrx = f("ACTIVE", &pUnit, nil, nil, kT, &ekPrx)
+var suB5L = f("IMPAIRED", &pUnit, nil, nil, kT, &euB5L)
+var sj04g = s(&ij04g, nil, nil, ki, &ej04g)
+var sPMF8 = s(&iPMF8, nil, nil, ki, &ePMF8)
+var sW4sP = s(&iW4sP, nil, nil, ki, &eW4sP)
+var s1xRl = s(&i1xRl, &m1xRl, nil, kT, &e1xRl)
+var sZPlI = f("DeploymentStatus", &iPj2I, &mPj2I, nil, ke, &eZPlI)
+var sPN4G = s(&iPN4G, &mPN4G, nil, kM, &ePN4G)
+var sd6QH = f("key", &iHbo5, nil, nil, ks, &ed6QH)
+var s6ES9 = f("value", &i1xRl, &m1xRl, nil, kT, &e6ES9)
+var sBu3H = s(&iBu3H, nil, nil, ks, &eBu3H)
+var shlCK = s(&ihlCK, &mhlCK, nil, kT, &ehlCK)
+var skrBt = f("LocationState", &ibdez, &mbdez, nil, kT, &ekrBt)
+var sJqdz = f("StoppedActions", &ipH6Y, &mpH6Y, nil, kL, &eJqdz)
+var s7MBV = f("UpdateStatus", &it2C6, &mt2C6, nil, ke, &e7MBV)
+var swU2a = s(&iwU2a, &mwU2a, nil, kL, &ewU2a)
+var s6Flm = f("member", &ihlCK, &mhlCK, nil, kT, &e6Flm)
+var sjjN4 = s(&ijjN4, &mjjN4, nil, kT, &ejjN4)
+var sZHWB = f("Location", &iat1o, nil, nil, ks, &eZHWB)
+var sjytD = s(&ijytD, &mjytD, nil, kL, &ejytD)
+var splEe = f("member", &ijjN4, &mjjN4, nil, kT, &eplEe)
+var sKuVg = s(&iKuVg, &mKuVg, nil, ke, &eKuVg)
+var smCwS = f("AWS", &pUnit, nil, nil, kT, &emCwS)
+var sYAzN = f("CUSTOM", &pUnit, nil, nil, kT, &eYAzN)
+var siMiw = s(&iiMiw, &miMiw, nil, kL, &eiMiw)
+var sZiWO = f("member", &iKuVg, &mKuVg, nil, ke, &eZiWO)
+var svnSc = s(&ivnSc, &mvnSc, nil, kL, &evnSc)
+var sOI8p = f("member", &iat1o, nil, nil, ks, &eOI8p)
+var s1RrY = s(&i1RrY, &m1RrY, nil, kT, &e1RrY)
+var srnkH = f("LocationName", &iat1o, nil, nil, ks, &ernkH)
+var s1x30 = f("LocationArn", &iBu3H, nil, nil, ks, &e1x30)
+var sa8sZ = f("PingBeacon", &isRhh, &msRhh, nil, kT, &ea8sZ)
+var skvGO = s(&ikvGO, &mkvGO, nil, kL, &ekvGO)
+var sKG7X = f("member", &i1RrY, &m1RrY, nil, kT, &eKG7X)
+var szdHX = s(&izdHX, &mzdHX, nil, kL, &ezdHX)
+var shvQM = f("member", &iat1o, nil, nil, ks, &ehvQM)
+var sbdez = s(&ibdez, &mbdez, nil, kT, &ebdez)
+var sx5vQ = f("Location", &iat1o, nil, nil, ks, &ex5vQ)
+var sWKYW = f("Status", &igg4d, &mgg4d, nil, ke, &eWKYW)
+var sZ9l5 = f("PlayerGatewayStatus", &i35jW, &m35jW, nil, ke, &eZ9l5)
+var sjrei = s(&ijrei, &mjrei, nil, kL, &ejrei)
+var sBb3q = f("member", &ibdez, &mbdez, nil, kT, &eBb3q)
+var sat1o = s(&iat1o, nil, nil, ks, &eat1o)
+var st2C6 = s(&it2C6, &mt2C6, nil, ke, &et2C6)
+var s0Uym = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &e0Uym)
+var sNHzv = s(&iNHzv, &mNHzv, nil, kT, &eNHzv)
+var s4GbN = f("LogDestination", &if18G, &mf18G, nil, ke, &e4GbN)
+var s4OcH = f("S3BucketName", &i5PaG, nil, nil, ks, &e4OcH)
+var slqz5 = f("LogGroupArn", &iUBqE, nil, nil, ks, &elqz5)
+var suPbF = s(&iuPbF, &muPbF, nil, kT, &euPbF)
+var sJTxa = f("LogDestination", &i6vJ2, &m6vJ2, nil, ke, &eJTxa)
+var sQOpY = f("DestinationArn", &iFfXb, nil, nil, ks, &eQOpY)
+var sUd81 = s(&iUd81, &mUd81, nil, kL, &eUd81)
+var syx4e = f("member", &iuPbF, &muPbF, nil, kT, &eyx4e)
+var s6vJ2 = s(&i6vJ2, &m6vJ2, nil, ke, &e6vJ2)
+var skNYC = f("CLOUDWATCH", &pUnit, nil, nil, kT, &ekNYC)
+var sJWPc = f("S3", &pUnit, nil, nil, kT, &eJWPc)
+var seRzP = f("FIREHOSE", &pUnit, nil, nil, kT, &eeRzP)
+var sf18G = s(&if18G, &mf18G, nil, ke, &ef18G)
+var sYakv = f("NONE", &pUnit, nil, nil, kT, &eYakv)
+var sQBQJ = f("CLOUDWATCH", &pUnit, nil, nil, kT, &eQBQJ)
+var sDwHZ = f("S3", &pUnit, nil, nil, kT, &eDwHZ)
+var sUBqE = s(&iUBqE, nil, nil, ks, &eUBqE)
+var svQjq = s(&ivQjq, &mvQjq, nil, kT, &evQjq)
+var sbbqf = f("ZeroCapacityStrategy", &iJLfc, &mJLfc, nil, ke, &ebbqf)
+var s1Yb9 = f("ScaleInAfterInactivityMinutes", &iiCBE, nil, nil, ki, &e1Yb9)
+var sQKmq = s(&iQKmq, &mQKmq, nil, kT, &eQKmq)
+var sPMWz = f("PlayerId", &icfVH, nil, &t3, ks, &ePMWz)
+var sK2vU = f("PlayerSessionId", &iQ3TJ, nil, nil, ks, &eK2vU)
+var sXGX3 = s(&iXGX3, &mXGX3, nil, kL, &eXGX3)
+var shftw = f("member", &iQKmq, &mQKmq, nil, kT, &ehftw)
+var seyPw = s(&ieyPw, nil, &t2, ks, &eeyPw)
+var sz47V = s(&iz47V, nil, nil, ki, &ez47V)
+var sEXWo = s(&iEXWo, &mEXWo, nil, kT, &eEXWo)
+var sJF3H = f("Name", &igjgB, nil, nil, ks, &eJF3H)
+var skGry = f("ConfigurationArn", &iW02G, nil, nil, ks, &ekGry)
+var sjwHX = f("Description", &iBZJ6, nil, nil, ks, &ejwHX)
+var sqCof = f("GameSessionQueueArns", &iurZC, &murZC, nil, kL, &eqCof)
+var sHYCV = f("RequestTimeoutSeconds", &i0khe, nil, nil, ki, &eHYCV)
+var swDqN = f("AcceptanceTimeoutSeconds", &iz47V, nil, nil, ki, &ewDqN)
+var sxVsQ = f("AcceptanceRequired", &ilg0s, nil, nil, kz, &exVsQ)
+var sRcZM = f("RuleSetName", &igjgB, nil, nil, ks, &eRcZM)
+var s8twE = f("RuleSetArn", &i7s4X, nil, nil, ks, &e8twE)
+var sRKuP = f("NotificationTarget", &iiwg4, nil, nil, ks, &eRKuP)
+var s34pS = f("AdditionalPlayerCount", &iqF5r, nil, nil, ki, &e34pS)
+var skb3i = f("CustomEventData", &iabdC, nil, &t3, ks, &ekb3i)
+var sWV3s = f("CreationTime", &inIVj, nil, nil, kt, &eWV3s)
+var sAcrK = f("GameProperties", &i68bq, &m68bq, nil, kL, &eAcrK)
+var seRe4 = f("GameSessionData", &irMIa, nil, &t3, ks, &eeRe4)
+var sdTMr = f("BackfillMode", &i3Bqt, &m3Bqt, nil, ke, &edTMr)
+var sbU9n = f("FlexMatchMode", &iKgBM, &mKgBM, nil, ke, &ebU9n)
+var sW02G = s(&iW02G, nil, nil, ks, &eW02G)
+var sSQ8p = s(&iSQ8p, &mSQ8p, nil, kL, &eSQ8p)
+var sZJH9 = f("member", &iEXWo, &mEXWo, nil, kT, &eZJH9)
+var s2vrS = s(&i2vrS, nil, nil, ks, &e2vrS)
+var shoM7 = s(&ihoM7, &mhoM7, nil, kL, &ehoM7)
+var sBw1b = f("member", &i2vrS, nil, nil, ks, &eBw1b)
+var s8Lot = s(&i8Lot, &m8Lot, nil, ke, &e8Lot)
+var sGIxi = f("CANCELLED", &pUnit, nil, nil, kT, &eGIxi)
+var sYpF5 = f("COMPLETED", &pUnit, nil, nil, kT, &eYpF5)
+var sd4b4 = f("FAILED", &pUnit, nil, nil, kT, &ed4b4)
+var sVUcS = f("PLACING", &pUnit, nil, nil, kT, &eVUcS)
+var shObN = f("QUEUED", &pUnit, nil, nil, kT, &ehObN)
+var sZqhb = f("REQUIRES_ACCEPTANCE", &pUnit, nil, nil, kT, &eZqhb)
+var sLqLn = f("SEARCHING", &pUnit, nil, nil, kT, &eLqLn)
+var sct1E = f("TIMED_OUT", &pUnit, nil, nil, kT, &ect1E)
+var sUAfK = s(&iUAfK, &mUAfK, nil, kL, &eUAfK)
+var sQMK3 = f("member", &igjgB, nil, nil, ks, &eQMK3)
+var sgjgB = s(&igjgB, nil, nil, ks, &egjgB)
+var s0khe = s(&i0khe, nil, nil, ki, &e0khe)
+var sO3uV = s(&iO3uV, &mO3uV, nil, kT, &eO3uV)
+var sPX0u = f("RuleSetName", &igjgB, nil, nil, ks, &ePX0u)
+var sQTn4 = f("RuleSetArn", &i7s4X, nil, nil, ks, &eQTn4)
+var sr3Xs = f("RuleSetBody", &ij0F3, nil, nil, ks, &er3Xs)
+var sMlok = f("CreationTime", &inIVj, nil, nil, kt, &eMlok)
+var s7s4X = s(&i7s4X, nil, nil, ks, &e7s4X)
+var sqXk9 = s(&iqXk9, &mqXk9, nil, kL, &eqXk9)
+var sQlUp = f("member", &iO3uV, &mO3uV, nil, kT, &eQlUp)
+var sk9yd = s(&ik9yd, nil, nil, ks, &ek9yd)
+var sZ673 = s(&iZ673, &mZ673, nil, kL, &eZ673)
+var sIPfp = f("member", &ik9yd, nil, nil, ks, &eIPfp)
+var satol = s(&iatol, &matol, nil, kT, &eatol)
+var sZDxs = f("TicketId", &igjgB, nil, nil, ks, &eZDxs)
+var s1GhV = f("ConfigurationName", &igjgB, nil, nil, ks, &e1GhV)
+var sduHY = f("ConfigurationArn", &iW02G, nil, nil, ks, &eduHY)
+var sRbmN = f("Status", &i8Lot, &m8Lot, nil, ke, &eRbmN)
+var sDxip = f("StatusReason", &iMWr2, nil, nil, ks, &eDxip)
+var snK5o = f("StatusMessage", &iMWr2, nil, nil, ks, &enK5o)
+var sYeRY = f("StartTime", &inIVj, nil, nil, kt, &eYeRY)
+var sBMT8 = f("EndTime", &inIVj, nil, nil, kt, &eBMT8)
+var sQDtX = f("Players", &iOzDH, &mOzDH, nil, kL, &eQDtX)
+var syy7r = f("GameSessionConnectionInfo", &iPYYe, &mPYYe, nil, kT, &eyy7r)
+var sJf1z = f("EstimatedWaitTime", &iqF5r, nil, nil, ki, &eJf1z)
+var sE4CJ = s(&iE4CJ, &mE4CJ, nil, kL, &eE4CJ)
+var s9w21 = f("member", &iatol, &matol, nil, kT, &e9w21)
+var sXJwI = s(&iXJwI, nil, nil, ki, &eXJwI)
+var s7d5m = s(&i7d5m, nil, nil, ki, &e7d5m)
+var sX8Yc = s(&iX8Yc, nil, nil, ks, &eX8Yc)
+var sotyR = s(&iotyR, nil, nil, ks, &eotyR)
+var sgL2T = s(&igL2T, &mgL2T, nil, kL, &egL2T)
+var s8vKE = f("member", &iotyR, nil, nil, ks, &e8vKE)
+var srBCY = s(&irBCY, &mrBCY, nil, ke, &erBCY)
+var sgQix = f("ActivatingGameSessions", &pUnit, nil, nil, kT, &egQix)
+var sz4Yo = f("ActiveGameSessions", &pUnit, nil, nil, kT, &ez4Yo)
+var sFOph = f("ActiveInstances", &pUnit, nil, nil, kT, &eFOph)
+var sz8Rl = f("AvailableGameSessions", &pUnit, nil, nil, kT, &ez8Rl)
+var smdrQ = f("AvailablePlayerSessions", &pUnit, nil, nil, kT, &emdrQ)
+var sOahO = f("CurrentPlayerSessions", &pUnit, nil, nil, kT, &eOahO)
+var srsTR = f("IdleInstances", &pUnit, nil, nil, kT, &ersTR)
+var srxdo = f("PercentAvailableGameSessions", &pUnit, nil, nil, kT, &erxdo)
+var sqEXM = f("PercentIdleInstances", &pUnit, nil, nil, kT, &eqEXM)
+var sEVGZ = f("QueueDepth", &pUnit, nil, nil, kT, &eEVGZ)
+var skKTW = f("WaitTime", &pUnit, nil, nil, kT, &ekKTW)
+var sV1Xz = f("ConcurrentActivatableGameSessions", &pUnit, nil, nil, kT, &eV1Xz)
+var sYaEj = s(&iYaEj, nil, nil, ki, &eYaEj)
+var sDnYt = s(&iDnYt, nil, nil, ks, &eDnYt)
+var sjl8z = s(&ijl8z, nil, nil, ks, &ejl8z)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var s7QJu = s(&i7QJu, nil, nil, kx, &e7QJu)
+var sdFVp = s(&idFVp, nil, nil, ks, &edFVp)
+var sHbo5 = s(&iHbo5, nil, nil, ks, &eHbo5)
+var sUZ48 = s(&iUZ48, nil, nil, ks, &eUZ48)
+var sBZJ6 = s(&iBZJ6, nil, nil, ks, &eBZJ6)
+var soXX2 = s(&ioXX2, &moXX2, &t4, kT, &eoXX2)
+var sXmQ2 = f("Message", &i5PaG, nil, nil, ks, &eXmQ2)
+var sSOvg = s(&iSOvg, &mSOvg, &t4, kT, &eSOvg)
+var srLdz = f("Message", &i5PaG, nil, nil, ks, &erLdz)
+var sxe8z = s(&ixe8z, &mxe8z, nil, ke, &exe8z)
+var sTwYW = f("WINDOWS_2012", &pUnit, nil, nil, kT, &eTwYW)
+var sCYCQ = f("AMAZON_LINUX", &pUnit, nil, nil, kT, &eCYCQ)
+var sYGqe = f("AMAZON_LINUX_2", &pUnit, nil, nil, kT, &eYGqe)
+var sCsWH = f("WINDOWS_2016", &pUnit, nil, nil, kT, &eCsWH)
+var sGrEQ = f("AMAZON_LINUX_2023", &pUnit, nil, nil, kT, &eGrEQ)
+var sQ6bs = f("WINDOWS_2022", &pUnit, nil, nil, kT, &eQ6bs)
+var s4hBh = s(&i4hBh, &m4hBh, &t4, kT, &e4hBh)
+var sbIRB = f("Message", &i5PaG, nil, nil, ks, &ebIRB)
+var ssRhh = s(&isRhh, &msRhh, nil, kT, &esRhh)
+var sOsUU = f("UDPEndpoint", &ii5L6, &mi5L6, nil, kT, &eOsUU)
+var skpCt = s(&ikpCt, &mkpCt, nil, kT, &ekpCt)
+var s2a6R = f("PlayerId", &icfVH, nil, &t3, ks, &e2a6R)
+var sFbPX = f("PlayerSessionId", &iQ3TJ, nil, nil, ks, &eFbPX)
+var sYP8D = s(&iYP8D, &mYP8D, nil, kL, &eYP8D)
+var sLauF = f("member", &ikpCt, &mkpCt, nil, kT, &eLauF)
+var svicM = s(&ivicM, &mvicM, nil, ke, &evicM)
+var saEiX = f("DEFAULT_AFTER_SINGLE_PASS", &pUnit, nil, nil, kT, &eaEiX)
+var sMrLH = f("NONE", &pUnit, nil, nil, kT, &eMrLH)
+var swP7H = s(&iwP7H, &mwP7H, nil, kT, &ewP7H)
+var sFHQM = f("PlayerId", &icfVH, nil, &t3, ks, &eFHQM)
+var shzyz = f("PlayerAttributes", &iPihP, &mPihP, nil, kM, &ehzyz)
+var spBDk = f("Team", &iBZJ6, nil, nil, ks, &epBDk)
+var swdZz = f("LatencyInMs", &iZDbb, &mZDbb, nil, kM, &ewdZz)
+var sPihP = s(&iPihP, &mPihP, nil, kM, &ePihP)
+var sEuJh = f("key", &iBZJ6, nil, nil, ks, &eEuJh)
+var sF6S0 = f("value", &iVNik, &mVNik, nil, kT, &eF6S0)
+var syN4K = s(&iyN4K, nil, nil, ks, &eyN4K)
+var szagE = s(&izagE, &mzagE, nil, kM, &ezagE)
+var sdoqW = f("key", &iyN4K, nil, nil, ks, &edoqW)
+var sD6lC = f("value", &iS5Cm, nil, nil, kx, &eD6lC)
+var svsJ5 = s(&ivsJ5, &mvsJ5, nil, kL, &evsJ5)
+var sB7zb = f("member", &iyN4K, nil, nil, ks, &eB7zb)
+var slcae = s(&ilcae, &mlcae, nil, kT, &elcae)
+var sy6yE = f("PlayerId", &icfVH, nil, &t3, ks, &ey6yE)
+var spVL3 = f("Endpoints", &iEIXd, &mEIXd, nil, kL, &epVL3)
+var s2Wu4 = f("PlayerGatewayToken", &iX8Yc, nil, nil, ks, &e2Wu4)
+var sKgNq = f("Expiration", &inIVj, nil, nil, kt, &eKgNq)
+var sSA3g = s(&iSA3g, &mSA3g, nil, kL, &eSA3g)
+var sSQLP = f("member", &ilcae, &mlcae, nil, kT, &eSQLP)
+var sOrBU = s(&iOrBU, &mOrBU, nil, kT, &eOrBU)
+var szGhI = f("IpAddress", &io9yo, nil, &t3, ks, &ezGhI)
+var s6Ry1 = f("Port", &i6r39, nil, &t3, ki, &e6Ry1)
+var sEIXd = s(&iEIXd, &mEIXd, nil, kL, &eEIXd)
+var sikXb = f("member", &iOrBU, &mOrBU, nil, kT, &eikXb)
+var sMQAH = s(&iMQAH, nil, &t2, ks, &eMQAH)
+var s6NdJ = s(&i6NdJ, &m6NdJ, nil, kM, &e6NdJ)
+var sQTgQ = f("key", &iBZJ6, nil, nil, ks, &eQTgQ)
+var sM1vf = f("value", &iMQAH, nil, &t3, ks, &eM1vf)
+var sKh40 = s(&iKh40, &mKh40, nil, kT, &eKh40)
+var s0exX = f("GameServerIpProtocolSupported", &iyNm5, &myNm5, nil, ke, &e0exX)
+var sWIgQ = s(&iWIgQ, &mWIgQ, nil, ke, &eWIgQ)
+var sC27B = f("DISABLED", &pUnit, nil, nil, kT, &eC27B)
+var s7TFr = f("ENABLED", &pUnit, nil, nil, kT, &e7TFr)
+var sLc36 = f("REQUIRED", &pUnit, nil, nil, kT, &eLc36)
+var s35jW = s(&i35jW, &m35jW, nil, ke, &e35jW)
+var sgado = f("DISABLED", &pUnit, nil, nil, kT, &egado)
+var sVJeC = f("ENABLED", &pUnit, nil, nil, kT, &eVJeC)
+var scfVH = s(&icfVH, nil, &t2, ks, &ecfVH)
+var s5Sxg = s(&i5Sxg, &m5Sxg, &t2, kL, &e5Sxg)
+var sEtrI = f("member", &icfVH, nil, &t3, ks, &eEtrI)
+var sB46D = s(&iB46D, &mB46D, &t2, kL, &eB46D)
+var sneiW = f("member", &icfVH, nil, &t3, ks, &eneiW)
+var soTCu = s(&ioTCu, &moTCu, nil, kT, &eoTCu)
+var s5ayU = f("PlayerId", &icfVH, nil, &t3, ks, &e5ayU)
+var shsYg = f("RegionIdentifier", &iBZJ6, nil, nil, ks, &ehsYg)
+var sz1KR = f("LatencyInMilliseconds", &iCA4B, nil, nil, kf, &ez1KR)
+var sVvjH = s(&iVvjH, &mVvjH, nil, kL, &eVvjH)
+var s8msx = f("member", &ioTCu, &moTCu, nil, kT, &e8msx)
+var sTXiE = s(&iTXiE, &mTXiE, nil, kT, &eTXiE)
+var sZLnw = f("MaximumIndividualPlayerLatencyMilliseconds", &iqF5r, nil, nil, ki, &eZLnw)
+var sEdM6 = f("PolicyDurationSeconds", &iqF5r, nil, nil, ki, &eEdM6)
+var skTwG = s(&ikTwG, &mkTwG, nil, kL, &ekTwG)
+var s47rW = f("member", &iTXiE, &mTXiE, nil, kT, &e47rW)
+var sOzDH = s(&iOzDH, &mOzDH, nil, kL, &eOzDH)
+var soHXG = f("member", &iwP7H, &mwP7H, nil, kT, &eoHXG)
+var s7p3z = s(&i7p3z, &m7p3z, nil, kT, &e7p3z)
+var sl6Wt = f("PlayerSessionId", &iQ3TJ, nil, nil, ks, &el6Wt)
+var scgk4 = f("PlayerId", &icfVH, nil, &t3, ks, &ecgk4)
+var stNXb = f("GameSessionId", &iBZJ6, nil, nil, ks, &etNXb)
+var sWHZv = f("FleetId", &igFJB, nil, nil, ks, &eWHZv)
+var s4Pow = f("FleetArn", &iXvSV, nil, nil, ks, &e4Pow)
+var sUQHn = f("CreationTime", &inIVj, nil, nil, kt, &eUQHn)
+var sccj1 = f("TerminationTime", &inIVj, nil, nil, kt, &eccj1)
+var sAlO3 = f("Status", &izztf, &mzztf, nil, ke, &eAlO3)
+var sxNWp = f("IpAddress", &io9yo, nil, &t3, ks, &exNWp)
+var sQKtB = f("DnsName", &iIaCg, nil, nil, ks, &eQKtB)
+var sSkie = f("Port", &i6r39, nil, &t3, ki, &eSkie)
+var szHIp = f("PlayerData", &iMQAH, nil, &t3, ks, &ezHIp)
+var sH1L9 = s(&iH1L9, &mH1L9, nil, ke, &eH1L9)
+var s7uod = f("ACCEPT_ALL", &pUnit, nil, nil, kT, &e7uod)
+var s5ulH = f("DENY_ALL", &pUnit, nil, nil, kT, &e5ulH)
+var sQ3TJ = s(&iQ3TJ, nil, nil, ks, &eQ3TJ)
+var sM4vr = s(&iM4vr, &mM4vr, nil, kL, &eM4vr)
+var s48vd = f("member", &i7p3z, &m7p3z, nil, kT, &e48vd)
+var szztf = s(&izztf, &mzztf, nil, ke, &ezztf)
+var s05eA = f("RESERVED", &pUnit, nil, nil, kT, &e05eA)
+var syyUK = f("ACTIVE", &pUnit, nil, nil, kT, &eyyUK)
+var s131W = f("COMPLETED", &pUnit, nil, nil, kT, &e131W)
+var skCM9 = f("TIMEDOUT", &pUnit, nil, nil, kT, &ekCM9)
+var sKfar = s(&iKfar, &mKfar, nil, ke, &eKfar)
+var s5MlY = f("RuleBased", &pUnit, nil, nil, kT, &e5MlY)
+var sScsb = f("TargetBased", &pUnit, nil, nil, kT, &eScsb)
+var s6r39 = s(&i6r39, nil, &t2, ki, &e6r39)
+var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
+var sk9Kr = s(&ik9Kr, &mk9Kr, nil, kT, &ek9Kr)
+var s6ip0 = f("PriorityOrder", &iJdZE, &mJdZE, nil, kL, &e6ip0)
+var sEWLs = f("LocationOrder", &ivnSc, &mvnSc, nil, kL, &eEWLs)
+var s4nWt = s(&i4nWt, &m4nWt, nil, kT, &e4nWt)
+var sGLsl = f("PlacementFallbackStrategy", &ivicM, &mvicM, nil, ke, &eGLsl)
+var sT4Aq = f("LocationOrder", &izdHX, &mzdHX, nil, kL, &eT4Aq)
+var swER1 = s(&iwER1, &mwER1, nil, ke, &ewER1)
+var sfMmg = f("LATENCY", &pUnit, nil, nil, kT, &efMmg)
+var sFnKJ = f("COST", &pUnit, nil, nil, kT, &eFnKJ)
+var s1IYs = f("DESTINATION", &pUnit, nil, nil, kT, &e1IYs)
+var szcx4 = f("LOCATION", &pUnit, nil, nil, kT, &ezcx4)
+var sJdZE = s(&iJdZE, &mJdZE, nil, kL, &eJdZE)
+var sOPdO = f("member", &iwER1, &mwER1, nil, ke, &eOPdO)
+var sGhb0 = s(&iGhb0, &mGhb0, nil, ke, &eGhb0)
+var shrDV = f("NoProtection", &pUnit, nil, nil, kT, &ehrDV)
+var sU29Y = f("FullProtection", &pUnit, nil, nil, kT, &eU29Y)
+var surZC = s(&iurZC, &murZC, nil, kL, &eurZC)
+var soiHP = f("member", &if76V, nil, nil, ks, &eoiHP)
+var sgAQT = s(&igAQT, nil, &t2, ks, &egAQT)
+var s8DPm = s(&i8DPm, nil, nil, ks, &e8DPm)
+var sqYpu = s(&iqYpu, &mqYpu, nil, kT, &eqYpu)
+var swzcZ = f("NewGameSessionsPerCreator", &iqF5r, nil, nil, ki, &ewzcZ)
+var sdlTv = f("PolicyPeriodInMinutes", &iqF5r, nil, nil, ki, &edlTv)
+var saVq3 = s(&iaVq3, &maVq3, nil, kT, &eaVq3)
+var sP6OD = f("Type", &iXXqN, &mXXqN, nil, ke, &eP6OD)
+var s9X8Y = f("FleetId", &igFJB, nil, nil, ks, &e9X8Y)
+var sKghS = f("Message", &i1gvS, nil, nil, ks, &eKghS)
+var sXXqN = s(&iXXqN, &mXXqN, nil, ke, &eXXqN)
+var sjaaE = f("SIMPLE", &pUnit, nil, nil, kT, &ejaaE)
+var sobQS = f("TERMINAL", &pUnit, nil, nil, kT, &eobQS)
+var sj0F3 = s(&ij0F3, nil, nil, ks, &ej0F3)
+var sDApP = s(&iDApP, nil, nil, ki, &eDApP)
+var s9wXD = s(&i9wXD, &m9wXD, nil, kT, &e9wXD)
+var s77Mj = f("ServerProcesses", &iUCae, &mUCae, nil, kL, &e77Mj)
+var sucKX = f("MaxConcurrentGameSessionActivations", &iXJwI, nil, nil, ki, &eucKX)
+var siOXO = f("GameSessionActivationTimeoutSeconds", &iR7NP, nil, nil, ki, &eiOXO)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var s7pfB = f("Bucket", &i5PaG, nil, nil, ks, &e7pfB)
+var sml1n = f("Key", &i5PaG, nil, nil, ks, &eml1n)
+var sZ3rR = f("RoleArn", &i5PaG, nil, nil, ks, &eZ3rR)
+var sQiYr = f("ObjectVersion", &i5PaG, nil, nil, ks, &eQiYr)
+var siCBE = s(&iiCBE, nil, nil, ki, &eiCBE)
+var sjSc1 = s(&ijSc1, &mjSc1, nil, ke, &ejSc1)
+var sumeH = f("ChangeInCapacity", &pUnit, nil, nil, kT, &eumeH)
+var sIQQR = f("ExactCapacity", &pUnit, nil, nil, kT, &eIQQR)
+var sRmIB = f("PercentChangeInCapacity", &pUnit, nil, nil, kT, &eRmIB)
+var sdUAJ = s(&idUAJ, &mdUAJ, nil, kT, &edUAJ)
+var scLpA = f("FleetId", &igFJB, nil, nil, ks, &ecLpA)
+var sGcAg = f("FleetArn", &iXvSV, nil, nil, ks, &eGcAg)
+var s7u57 = f("Name", &iBZJ6, nil, nil, ks, &e7u57)
+var sfXOc = f("Status", &iLQ63, &mLQ63, nil, ke, &efXOc)
+var sQDAm = f("ScalingAdjustment", &iaffA, nil, nil, ki, &eQDAm)
+var sXafa = f("ScalingAdjustmentType", &ijSc1, &mjSc1, nil, ke, &eXafa)
+var s0oW3 = f("ComparisonOperator", &iohVK, &mohVK, nil, ke, &e0oW3)
+var sf6td = f("Threshold", &iy7ad, nil, nil, kx, &ef6td)
+var seNFy = f("EvaluationPeriods", &i3j1L, nil, nil, ki, &eeNFy)
+var s3J2r = f("MetricName", &irBCY, &mrBCY, nil, ke, &e3J2r)
+var sVC3O = f("PolicyType", &iKfar, &mKfar, nil, ke, &eVC3O)
+var sy8Jj = f("TargetConfiguration", &ix6Pu, &mx6Pu, nil, kT, &ey8Jj)
+var sDQMj = f("UpdateStatus", &it2C6, &mt2C6, nil, ke, &eDQMj)
+var sfLQz = f("Location", &iat1o, nil, nil, ks, &efLQz)
+var s8vGH = s(&i8vGH, &m8vGH, nil, kL, &e8vGH)
+var sI70X = f("member", &idUAJ, &mdUAJ, nil, kT, &eI70X)
+var sLQ63 = s(&iLQ63, &mLQ63, nil, ke, &eLQ63)
+var sa7kS = f("ACTIVE", &pUnit, nil, nil, kT, &ea7kS)
+var sQWvW = f("UPDATE_REQUESTED", &pUnit, nil, nil, kT, &eQWvW)
+var sjbN2 = f("UPDATING", &pUnit, nil, nil, kT, &ejbN2)
+var skxe3 = f("DELETE_REQUESTED", &pUnit, nil, nil, kT, &ekxe3)
+var sCIeF = f("DELETING", &pUnit, nil, nil, kT, &eCIeF)
+var sngV6 = f("DELETED", &pUnit, nil, nil, kT, &engV6)
+var s3JCA = f("ERROR", &pUnit, nil, nil, kT, &e3JCA)
+var srx2R = s(&irx2R, &mrx2R, nil, kT, &erx2R)
+var sZlha = f("ScriptId", &i7G6D, nil, nil, ks, &eZlha)
+var sgZz8 = f("ScriptArn", &igSnP, nil, nil, ks, &egZz8)
+var sDZab = f("Name", &iBZJ6, nil, nil, ks, &eDZab)
+var s3xHk = f("Version", &iBZJ6, nil, nil, ks, &e3xHk)
+var sc9WN = f("SizeOnDisk", &itggT, nil, nil, kl, &ec9WN)
+var sOyQF = f("CreationTime", &inIVj, nil, nil, kt, &eOyQF)
+var sWCgU = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &eWCgU)
+var scucK = f("NodeJsVersion", &iDnYt, nil, nil, ks, &ecucK)
+var sgSnP = s(&igSnP, nil, nil, ks, &egSnP)
+var s7G6D = s(&i7G6D, nil, nil, ks, &e7G6D)
+var spCFY = s(&ipCFY, nil, nil, ks, &epCFY)
+var sE0ZW = s(&iE0ZW, &mE0ZW, nil, kL, &eE0ZW)
+var s80x6 = f("member", &irx2R, &mrx2R, nil, kT, &e80x6)
+var sNGmT = s(&iNGmT, &mNGmT, nil, kT, &eNGmT)
+var sxFAu = f("LaunchPath", &i0AOg, nil, nil, ks, &exFAu)
+var sEGkN = f("Parameters", &iKldR, nil, nil, ks, &eEGkN)
+var sOkb9 = f("ConcurrentExecutions", &i3j1L, nil, nil, ki, &eOkb9)
+var sUCae = s(&iUCae, &mUCae, nil, kL, &eUCae)
+var swNIF = f("member", &iNGmT, &mNGmT, nil, kT, &ewNIF)
+var stBNW = s(&itBNW, nil, nil, ks, &etBNW)
+var svAtC = s(&ivAtC, nil, nil, ks, &evAtC)
+var sWVu1 = s(&iWVu1, nil, nil, ks, &eWVu1)
+var siwg4 = s(&iiwg4, nil, nil, ks, &eiwg4)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iBZJ6, nil, nil, ks, &eC1Gl)
+var sMWr2 = s(&iMWr2, nil, nil, ks, &eMWr2)
+var swhsh = s(&iwhsh, &mwhsh, nil, kT, &ewhsh)
+var spK8K = f("ContainerName", &iHbo5, nil, nil, ks, &epK8K)
+var sL5YQ = f("DependsOn", &igjzK, &mgjzK, nil, kL, &eL5YQ)
+var s7PiO = f("MountPoints", &iqACW, &mqACW, nil, kL, &e7PiO)
+var sBgau = f("EnvironmentOverride", &i70lO, &m70lO, nil, kL, &eBgau)
+var sTdai = f("Essential", &ilg0s, nil, nil, kz, &eTdai)
+var sBvcZ = f("HealthCheck", &iXIVJ, &mXIVJ, nil, kT, &eBvcZ)
+var s4Nqb = f("ImageUri", &iKQYX, nil, nil, ks, &e4Nqb)
+var sqVOt = f("MemoryHardLimitMebibytes", &i7Gou, nil, nil, ki, &eqVOt)
+var s1U0f = f("PortConfiguration", &i9BMY, &m9BMY, nil, kT, &e1U0f)
+var sGoWi = f("ResolvedImageDigest", &iWVu1, nil, nil, ks, &eGoWi)
+var selCF = f("Vcpu", &imUId, nil, nil, kx, &eelCF)
+var sZWon = f("LinuxCapabilities", &iRosO, &mRosO, nil, kT, &eZWon)
+var scJWv = s(&icJWv, &mcJWv, nil, kT, &ecJWv)
+var sZoV8 = f("ContainerName", &iHbo5, nil, nil, ks, &eZoV8)
+var sRvoG = f("DependsOn", &igjzK, &mgjzK, nil, kL, &eRvoG)
+var se404 = f("MountPoints", &iqACW, &mqACW, nil, kL, &ee404)
+var szsza = f("EnvironmentOverride", &i70lO, &m70lO, nil, kL, &ezsza)
+var sZqkb = f("Essential", &ilg0s, nil, nil, kz, &eZqkb)
+var sZBAR = f("HealthCheck", &iXIVJ, &mXIVJ, nil, kT, &eZBAR)
+var s7Zsc = f("ImageUri", &iKQYX, nil, nil, ks, &e7Zsc)
+var sWKH7 = f("MemoryHardLimitMebibytes", &i7Gou, nil, nil, ki, &eWKH7)
+var sgleX = f("PortConfiguration", &i9BMY, &m9BMY, nil, kT, &egleX)
+var sEvxZ = f("Vcpu", &imUId, nil, nil, kx, &eEvxZ)
+var sbLuZ = f("LinuxCapabilities", &iRosO, &mRosO, nil, kT, &ebLuZ)
+var sQ7Mu = s(&iQ7Mu, &mQ7Mu, nil, kL, &eQ7Mu)
+var s7oIA = f("member", &icJWv, &mcJWv, nil, kT, &e7oIA)
+var sBTAg = s(&iBTAg, &mBTAg, nil, kL, &eBTAg)
+var srqjA = f("member", &iwhsh, &mwhsh, nil, kT, &erqjA)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var skQOD = s(&ikQOD, &mkQOD, &t4, kT, &ekQOD)
+var sG7r9 = f("Message", &i5PaG, nil, nil, ks, &eG7r9)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sx6Pu = s(&ix6Pu, &mx6Pu, nil, kT, &ex6Pu)
+var szBYt = f("TargetValue", &iy7ad, nil, nil, kx, &ezBYt)
+var sGNMT = s(&iGNMT, &mGNMT, nil, kT, &eGNMT)
+var slU1b = f("TargetValue", &i7QJu, nil, nil, kx, &elU1b)
+var sTdXw = s(&iTdXw, &mTdXw, &t4, kT, &eTdXw)
+var saSPi = f("Message", &i5PaG, nil, nil, ks, &eaSPi)
+var stVuu = s(&itVuu, &mtVuu, nil, ke, &etVuu)
+var sD8BJ = f("TRIGGER_ON_PROCESS_TERMINATE", &pUnit, nil, nil, kT, &eD8BJ)
+var sImAb = f("FORCE_TERMINATE", &pUnit, nil, nil, kT, &eImAb)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var si5L6 = s(&ii5L6, &mi5L6, nil, kT, &ei5L6)
+var sF1J8 = f("Domain", &iBZJ6, nil, nil, ks, &eF1J8)
+var sxAlw = f("Port", &i3j1L, nil, nil, ki, &exAlw)
+var sZNCy = s(&iZNCy, &mZNCy, &t4, kT, &eZNCy)
+var sPGSX = f("Message", &i5PaG, nil, nil, ks, &ePGSX)
+var sh4SP = s(&ih4SP, &mh4SP, &t4, kT, &eh4SP)
+var snMLI = f("Message", &i5PaG, nil, nil, ks, &enMLI)
+var sAjRo = s(&iAjRo, &mAjRo, nil, kT, &eAjRo)
+var sjjBx = f("GameLiftAwsAccountId", &iBZJ6, nil, nil, ks, &ejjBx)
+var sC79I = f("PeerVpcAwsAccountId", &iBZJ6, nil, nil, ks, &eC79I)
+var sDWtV = f("PeerVpcId", &iBZJ6, nil, nil, ks, &eDWtV)
+var sXUmv = f("CreationTime", &inIVj, nil, nil, kt, &eXUmv)
+var s28RX = f("ExpirationTime", &inIVj, nil, nil, kt, &e28RX)
+var sAC0U = s(&iAC0U, &mAC0U, nil, kL, &eAC0U)
+var snGZJ = f("member", &iAjRo, &mAjRo, nil, kT, &enGZJ)
+var s92c5 = s(&i92c5, &m92c5, nil, kT, &e92c5)
+var sGg7j = f("FleetId", &igFJB, nil, nil, ks, &eGg7j)
+var s0au4 = f("FleetArn", &iXvSV, nil, nil, ks, &e0au4)
+var sW9su = f("IpV4CidrBlock", &iBZJ6, nil, nil, ks, &eW9su)
+var s8ig3 = f("VpcPeeringConnectionId", &iBZJ6, nil, nil, ks, &e8ig3)
+var sGSk6 = f("Status", &iOBDa, &mOBDa, nil, kT, &eGSk6)
+var sTwjI = f("PeerVpcId", &iBZJ6, nil, nil, ks, &eTwjI)
+var sQRyV = f("GameLiftVpcId", &iBZJ6, nil, nil, ks, &eQRyV)
+var syea9 = s(&iyea9, &myea9, nil, kL, &eyea9)
+var st5aF = f("member", &i92c5, &m92c5, nil, kT, &et5aF)
+var sOBDa = s(&iOBDa, &mOBDa, nil, kT, &eOBDa)
+var s9qnM = f("Code", &iBZJ6, nil, nil, ks, &e9qnM)
+var sfF77 = f("Message", &iBZJ6, nil, nil, ks, &efF77)
+var sOuKb = s(&iOuKb, nil, nil, ks, &eOuKb)
+var shMOP = s(&ihMOP, &mhMOP, nil, kL, &ehMOP)
+var ssOtV = f("member", &iOuKb, nil, nil, ks, &esOtV)
+var sbBvs = s(&ibBvs, nil, nil, ks, &ebBvs)
+var sqF5r = s(&iqF5r, nil, nil, ki, &eqF5r)
+var stggT = s(&itggT, nil, nil, kl, &etggT)
+var sJLfc = s(&iJLfc, &mJLfc, nil, ke, &eJLfc)
+var sFgjg = f("MANUAL", &pUnit, nil, nil, kT, &eFgjg)
+var s8PQd = f("SCALE_TO_AND_FROM_ZERO", &pUnit, nil, nil, kT, &e8PQd)
+var srP3p = s(&irP3p, nil, nil, kb, &erP3p)
+var slrd9 = s(&ilrd9, &mlrd9, nil, kT, &elrd9)
+var s6mfV = f("TicketId", &igjgB, nil, nil, ks, &e6mfV)
+var sGg5w = f("PlayerIds", &iB46D, &mB46D, &t3, kL, &eGg5w)
+var sQ92b = f("AcceptanceType", &ilEac, &mlEac, nil, ke, &eQ92b)
+var sHiNN = s(&iHiNN, nil, nil, kT, &eHiNN)
+var sVffb = s(&iVffb, &mVffb, nil, kT, &eVffb)
+var scywL = f("GameServerGroupName", &iL2i0, nil, nil, ks, &ecywL)
+var sA31k = f("GameServerId", &i7LIW, nil, nil, ks, &eA31k)
+var scak6 = f("GameServerData", &iXG6w, nil, &t3, ks, &ecak6)
+var sRcT0 = f("FilterOption", &ih8dG, &mh8dG, nil, kT, &eRcT0)
+var skRmo = s(&ikRmo, &mkRmo, nil, kT, &ekRmo)
+var sTvUg = f("GameServer", &iWKOM, &mWKOM, nil, kT, &eTvUg)
+var sPRZp = s(&iPRZp, &mPRZp, nil, kT, &ePRZp)
+var s55Ja = f("Name", &ijl8z, nil, nil, ks, &e55Ja)
+var smCyQ = f("Description", &iBZJ6, nil, nil, ks, &emCyQ)
+var svNl7 = f("RoutingStrategy", &iaVq3, &maVq3, nil, kT, &evNl7)
+var skP2G = f("Tags", &ivT8A, &mvT8A, nil, kL, &ekP2G)
+var svebX = s(&ivebX, &mvebX, nil, kT, &evebX)
+var sF2yC = f("Alias", &iItWa, &mItWa, nil, kT, &eF2yC)
+var smSEF = s(&imSEF, &mmSEF, nil, kT, &emSEF)
+var sxSk4 = f("Name", &iBZJ6, nil, nil, ks, &exSk4)
+var sEn8h = f("Version", &iBZJ6, nil, nil, ks, &eEn8h)
+var sfs24 = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &efs24)
+var sCE8t = f("OperatingSystem", &ixe8z, &mxe8z, nil, ke, &eCE8t)
+var sWXWJ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eWXWJ)
+var sXgQL = f("ServerSdkVersion", &itBNW, nil, nil, ks, &eXgQL)
+var sMzFO = s(&iMzFO, &mMzFO, nil, kT, &eMzFO)
+var srl0m = f("Build", &i85oR, &m85oR, nil, kT, &erl0m)
+var s9YPH = f("UploadCredentials", &ixzzn, &mxzzn, &t3, kT, &e9YPH)
+var s3VSs = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &e3VSs)
+var sIVdU = s(&iIVdU, &mIVdU, nil, kT, &eIVdU)
+var scaAY = f("FleetRoleArn", &iXW48, nil, nil, ks, &ecaAY)
+var slN8L = f("Description", &iBZJ6, nil, nil, ks, &elN8L)
+var szJz0 = f("GameServerContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &ezJz0)
+var sKz0O = f("PerInstanceContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &eKz0O)
+var sMdAU = f("InstanceConnectionPortRange", &iehJu, &mehJu, nil, kT, &eMdAU)
+var s10zD = f("InstanceInboundPermissions", &i4GS6, &m4GS6, nil, kL, &e10zD)
+var savxA = f("GameServerContainerGroupsPerInstance", &iRhkJ, nil, nil, ki, &eavxA)
+var s3ch6 = f("InstanceType", &iBZJ6, nil, nil, ks, &e3ch6)
+var sBEc5 = f("BillingType", &iaGgM, &maGgM, nil, ke, &eBEc5)
+var slGFW = f("Locations", &ijytD, &mjytD, nil, kL, &elGFW)
+var sMMS8 = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &eMMS8)
+var scs5r = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &ecs5r)
+var sWF5n = f("GameSessionCreationLimitPolicy", &iWLGL, &mWLGL, nil, kT, &eWF5n)
+var s7J96 = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &e7J96)
+var sehdE = f("Tags", &ivT8A, &mvT8A, nil, kL, &eehdE)
+var sSg7d = f("PlayerGatewayMode", &iWIgQ, &mWIgQ, nil, ke, &eSg7d)
+var srTjl = s(&irTjl, &mrTjl, nil, kT, &erTjl)
+var swxFY = f("ContainerFleet", &itP9d, &mtP9d, nil, kT, &ewxFY)
+var sOTwt = s(&iOTwt, &mOTwt, nil, kT, &eOTwt)
+var sK5MP = f("Name", &imyUM, nil, nil, ks, &eK5MP)
+var sHunp = f("ContainerGroupType", &i289u, &m289u, nil, ke, &eHunp)
+var sPgJV = f("TotalMemoryLimitMebibytes", &ioUOT, nil, nil, ki, &ePgJV)
+var s0Xqd = f("TotalVcpuLimit", &i1aJe, nil, nil, kx, &e0Xqd)
+var sAwSE = f("GameServerContainerDefinition", &ic4qO, &mc4qO, nil, kT, &eAwSE)
+var s1MP4 = f("SupportContainerDefinitions", &iQ7Mu, &mQ7Mu, nil, kL, &e1MP4)
+var srVRs = f("OperatingSystem", &ioSyD, &moSyD, nil, ke, &erVRs)
+var shmr1 = f("VersionDescription", &iBZJ6, nil, nil, ks, &ehmr1)
+var s47yy = f("Tags", &ivT8A, &mvT8A, nil, kL, &e47yy)
+var sQM1o = s(&iQM1o, &mQM1o, nil, kT, &eQM1o)
+var sxQ0k = f("ContainerGroupDefinition", &icUi5, &mcUi5, nil, kT, &exQ0k)
+var s9n6p = s(&i9n6p, &m9n6p, nil, kT, &e9n6p)
+var sZ6xz = f("Name", &iBZJ6, nil, nil, ks, &eZ6xz)
+var s1DKF = f("Description", &iBZJ6, nil, nil, ks, &e1DKF)
+var sKN3H = f("BuildId", &iUXvr, nil, nil, ks, &eKN3H)
+var s0YoU = f("ScriptId", &ipCFY, nil, nil, ks, &e0YoU)
+var sH43z = f("ServerLaunchPath", &i0AOg, nil, nil, ks, &eH43z)
+var s2Mbw = f("ServerLaunchParameters", &iKldR, nil, nil, ks, &e2Mbw)
+var sazv1 = f("LogPaths", &i8AwC, &m8AwC, nil, kL, &eazv1)
+var s1cUk = f("EC2InstanceType", &iqoey, &mqoey, nil, ke, &e1cUk)
+var sAIjs = f("EC2InboundPermissions", &i4GS6, &m4GS6, nil, kL, &eAIjs)
+var sHcDn = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &eHcDn)
+var sI6YG = f("RuntimeConfiguration", &i9wXD, &m9wXD, nil, kT, &eI6YG)
+var sLMfg = f("ResourceCreationLimitPolicy", &iqYpu, &mqYpu, nil, kT, &eLMfg)
+var sNqAw = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &eNqAw)
+var skti8 = f("PeerVpcAwsAccountId", &iBZJ6, nil, nil, ks, &ekti8)
+var sITLS = f("PeerVpcId", &iBZJ6, nil, nil, ks, &eITLS)
+var svRIK = f("FleetType", &iUlBT, &mUlBT, nil, ke, &evRIK)
+var sznbL = f("InstanceRoleArn", &i5PaG, nil, nil, ks, &eznbL)
+var sl212 = f("CertificateConfiguration", &ibHT5, &mbHT5, nil, kT, &el212)
+var s0DDu = f("Locations", &ijytD, &mjytD, nil, kL, &e0DDu)
+var sTQGo = f("Tags", &ivT8A, &mvT8A, nil, kL, &eTQGo)
+var sf5PK = f("ComputeType", &ii1z0, &mi1z0, nil, ke, &ef5PK)
+var sMXyV = f("AnywhereConfiguration", &ifYki, &mfYki, nil, kT, &eMXyV)
+var sVLA9 = f("InstanceRoleCredentialsProvider", &igCmU, &mgCmU, nil, ke, &eVLA9)
+var s2KLz = f("PlayerGatewayMode", &iWIgQ, &mWIgQ, nil, ke, &e2KLz)
+var srNo4 = f("PlayerGatewayConfiguration", &iKh40, &mKh40, nil, kT, &erNo4)
+var sY6l0 = s(&iY6l0, &mY6l0, nil, kT, &eY6l0)
+var s9RlO = f("FleetId", &icMLI, nil, nil, ks, &e9RlO)
+var s2LT9 = f("Locations", &ijytD, &mjytD, nil, kL, &e2LT9)
+var sr6wL = s(&ir6wL, &mr6wL, nil, kT, &er6wL)
+var sKKJU = f("FleetId", &icMLI, nil, nil, ks, &eKKJU)
+var s0SSi = f("FleetArn", &iXvSV, nil, nil, ks, &e0SSi)
+var stm1U = f("LocationStates", &ijrei, &mjrei, nil, kL, &etm1U)
+var smHcI = s(&imHcI, &mmHcI, nil, kT, &emHcI)
+var sTtgz = f("FleetAttributes", &iXuHA, &mXuHA, nil, kT, &eTtgz)
+var sUCwM = f("LocationStates", &ijrei, &mjrei, nil, kL, &eUCwM)
+var sTZb6 = s(&iTZb6, &mTZb6, nil, kT, &eTZb6)
+var sIo1K = f("GameServerGroupName", &i7Gfw, nil, nil, ks, &eIo1K)
+var sc0GI = f("RoleArn", &iXW48, nil, nil, ks, &ec0GI)
+var scBPw = f("MinSize", &iqF5r, nil, nil, ki, &ecBPw)
+var sH2y2 = f("MaxSize", &i3j1L, nil, nil, ki, &eH2y2)
+var sHpR2 = f("LaunchTemplate", &iq0sB, &mq0sB, nil, kT, &eHpR2)
+var slWNt = f("InstanceDefinitions", &iq1lM, &mq1lM, nil, kL, &elWNt)
+var sojiQ = f("AutoScalingPolicy", &ixRkI, &mxRkI, nil, kT, &eojiQ)
+var sEONL = f("BalancingStrategy", &iKKns, &mKKns, nil, ke, &eEONL)
+var scLMe = f("GameServerProtectionPolicy", &iaaeY, &maaeY, nil, ke, &ecLMe)
+var s2D5P = f("VpcSubnets", &ihMOP, &mhMOP, nil, kL, &e2D5P)
+var szIjG = f("Tags", &ivT8A, &mvT8A, nil, kL, &ezIjG)
+var s2C8C = s(&i2C8C, &m2C8C, nil, kT, &e2C8C)
+var sVSKY = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &eVSKY)
+var sExYo = s(&iExYo, &mExYo, nil, kT, &eExYo)
+var s2NVc = f("FleetId", &icMLI, nil, nil, ks, &e2NVc)
+var s3Yr5 = f("AliasId", &iObfU, nil, nil, ks, &e3Yr5)
+var sxX0J = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &exX0J)
+var s76bU = f("Name", &iBZJ6, nil, nil, ks, &e76bU)
+var ssMHF = f("GameProperties", &i68bq, &m68bq, nil, kL, &esMHF)
+var s2LtJ = f("CreatorId", &iBZJ6, nil, nil, ks, &e2LtJ)
+var s6CwA = f("GameSessionId", &ioggW, nil, nil, ks, &e6CwA)
+var syuV1 = f("IdempotencyToken", &ioggW, nil, nil, ks, &eyuV1)
+var sOKkx = f("GameSessionData", &ihaVt, nil, &t3, ks, &eOKkx)
+var s7gz8 = f("Location", &iat1o, nil, nil, ks, &e7gz8)
+var sV42W = s(&iV42W, &mV42W, nil, kT, &eV42W)
+var sAU0n = f("GameSession", &iTkyh, &mTkyh, nil, kT, &eAU0n)
+var s7dAu = s(&i7dAu, &m7dAu, nil, kT, &e7dAu)
+var sgeQC = f("Name", &itG3x, nil, nil, ks, &egeQC)
+var se4EI = f("TimeoutInSeconds", &iqF5r, nil, nil, ki, &ee4EI)
+var sHUpB = f("PlayerLatencyPolicies", &ikTwG, &mkTwG, nil, kL, &eHUpB)
+var sXOZY = f("Destinations", &iVzTz, &mVzTz, nil, kL, &eXOZY)
+var ssTzG = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &esTzG)
+var sGqBe = f("PriorityConfiguration", &ik9Kr, &mk9Kr, nil, kT, &eGqBe)
+var s6Jnk = f("CustomEventData", &igAQT, nil, &t3, ks, &e6Jnk)
+var sTRoD = f("NotificationTarget", &i8DPm, nil, nil, ks, &eTRoD)
+var sPqYv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePqYv)
+var smPKZ = f("LogConfiguration", &iGV1P, &mGV1P, nil, kT, &emPKZ)
+var sSkSv = s(&iSkSv, &mSkSv, nil, kT, &eSkSv)
+var sBdpc = f("GameSessionQueue", &ixBJT, &mxBJT, nil, kT, &eBdpc)
+var spa4c = s(&ipa4c, &mpa4c, nil, kT, &epa4c)
+var s2F9l = f("LocationName", &i9CNY, nil, nil, ks, &e2F9l)
+var sruIC = f("Tags", &ivT8A, &mvT8A, nil, kL, &eruIC)
+var sEXCb = s(&iEXCb, &mEXCb, nil, kT, &eEXCb)
+var sTdGP = f("Location", &i1RrY, &m1RrY, nil, kT, &eTdGP)
+var sNwwe = s(&iNwwe, &mNwwe, nil, kT, &eNwwe)
+var sZUQe = f("Name", &igjgB, nil, nil, ks, &eZUQe)
+var spj6L = f("Description", &iBZJ6, nil, nil, ks, &epj6L)
+var scxww = f("GameSessionQueueArns", &iurZC, &murZC, nil, kL, &ecxww)
+var snBFd = f("RequestTimeoutSeconds", &i0khe, nil, nil, ki, &enBFd)
+var s3FaU = f("AcceptanceTimeoutSeconds", &iz47V, nil, nil, ki, &e3FaU)
+var s0NH3 = f("AcceptanceRequired", &ilg0s, nil, nil, kz, &e0NH3)
+var sj8ep = f("RuleSetName", &ik9yd, nil, nil, ks, &ej8ep)
+var sVaKS = f("NotificationTarget", &iiwg4, nil, nil, ks, &eVaKS)
+var scsTf = f("AdditionalPlayerCount", &iqF5r, nil, nil, ki, &ecsTf)
+var sSSny = f("CustomEventData", &iabdC, nil, &t3, ks, &eSSny)
+var sZV5n = f("GameProperties", &i68bq, &m68bq, nil, kL, &eZV5n)
+var s1f7u = f("GameSessionData", &irMIa, nil, &t3, ks, &e1f7u)
+var s0WEu = f("BackfillMode", &i3Bqt, &m3Bqt, nil, ke, &e0WEu)
+var sjwRI = f("FlexMatchMode", &iKgBM, &mKgBM, nil, ke, &ejwRI)
+var sNDds = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNDds)
+var slOwy = s(&ilOwy, &mlOwy, nil, kT, &elOwy)
+var snTIb = f("Configuration", &iEXWo, &mEXWo, nil, kT, &enTIb)
+var ssItw = s(&isItw, &msItw, nil, kT, &esItw)
+var spHVi = f("Name", &igjgB, nil, nil, ks, &epHVi)
+var swIge = f("RuleSetBody", &ij0F3, nil, nil, ks, &ewIge)
+var snjP8 = f("Tags", &ivT8A, &mvT8A, nil, kL, &enjP8)
+var sWUr8 = s(&iWUr8, &mWUr8, nil, kT, &eWUr8)
+var s1jGe = f("RuleSet", &iO3uV, &mO3uV, nil, kT, &e1jGe)
+var sVSMr = s(&iVSMr, &mVSMr, nil, kT, &eVSMr)
+var s5nLD = f("GameSessionId", &if76V, nil, nil, ks, &e5nLD)
+var sG98R = f("PlayerId", &icfVH, nil, &t3, ks, &eG98R)
+var s8wrz = f("PlayerData", &iMQAH, nil, &t3, ks, &e8wrz)
+var s1GGV = s(&i1GGV, &m1GGV, nil, kT, &e1GGV)
+var srwdO = f("PlayerSession", &i7p3z, &m7p3z, nil, kT, &erwdO)
+var s6iIt = s(&i6iIt, &m6iIt, nil, kT, &e6iIt)
+var spD9N = f("GameSessionId", &if76V, nil, nil, ks, &epD9N)
+var sjbmw = f("PlayerIds", &i5Sxg, &m5Sxg, &t3, kL, &ejbmw)
+var sJaQC = f("PlayerDataMap", &i6NdJ, &m6NdJ, nil, kM, &eJaQC)
+var srBRQ = s(&irBRQ, &mrBRQ, nil, kT, &erBRQ)
+var so4N6 = f("PlayerSessions", &iM4vr, &mM4vr, nil, kL, &eo4N6)
+var s99uK = s(&i99uK, &m99uK, nil, kT, &e99uK)
+var suIbX = f("Name", &iBZJ6, nil, nil, ks, &euIbX)
+var sba2Y = f("Version", &iBZJ6, nil, nil, ks, &eba2Y)
+var s7jcv = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &e7jcv)
+var sD9K7 = f("ZipFile", &irP3p, nil, nil, kb, &eD9K7)
+var s8buB = f("Tags", &ivT8A, &mvT8A, nil, kL, &e8buB)
+var sXByw = f("NodeJsVersion", &iDnYt, nil, nil, ks, &eXByw)
+var sbn1o = s(&ibn1o, &mbn1o, nil, kT, &ebn1o)
+var sMyHh = f("Script", &irx2R, &mrx2R, nil, kT, &eMyHh)
+var sm6gF = s(&im6gF, &mm6gF, nil, kT, &em6gF)
+var stf5B = f("GameLiftAwsAccountId", &iBZJ6, nil, nil, ks, &etf5B)
+var ssHTe = f("PeerVpcId", &iBZJ6, nil, nil, ks, &esHTe)
+var saXma = s(&iaXma, &maXma, nil, kT, &eaXma)
+var sxHGg = f("VpcPeeringAuthorization", &iAjRo, &mAjRo, nil, kT, &exHGg)
+var sAaLb = s(&iAaLb, &mAaLb, nil, kT, &eAaLb)
+var stOLA = f("FleetId", &igFJB, nil, nil, ks, &etOLA)
+var su7lH = f("PeerVpcAwsAccountId", &iBZJ6, nil, nil, ks, &eu7lH)
+var sHt3H = f("PeerVpcId", &iBZJ6, nil, nil, ks, &eHt3H)
+var sKIJu = s(&iKIJu, nil, nil, kT, &eKIJu)
+var sQBPS = s(&iQBPS, &mQBPS, nil, kT, &eQBPS)
+var sKpsf = f("AliasId", &iObfU, nil, nil, ks, &eKpsf)
+var sJdl9 = s(&iJdl9, &mJdl9, nil, kT, &eJdl9)
+var syPau = f("BuildId", &iUXvr, nil, nil, ks, &eyPau)
+var s9svV = s(&i9svV, &m9svV, nil, kT, &e9svV)
+var shG1j = f("FleetId", &icMLI, nil, nil, ks, &ehG1j)
+var sC0ti = s(&iC0ti, nil, nil, kT, &eC0ti)
+var srLJg = s(&irLJg, &mrLJg, nil, kT, &erLJg)
+var sy0Xh = f("Name", &ilHkq, nil, nil, ks, &ey0Xh)
+var sXNkg = f("VersionNumber", &i3j1L, nil, nil, ki, &eXNkg)
+var sRSyF = f("VersionCountToRetain", &iqF5r, nil, nil, ki, &eRSyF)
+var s7G9D = s(&i7G9D, nil, nil, kT, &e7G9D)
+var sb2ry = s(&ib2ry, &mb2ry, nil, kT, &eb2ry)
+var sioD2 = f("FleetId", &icMLI, nil, nil, ks, &eioD2)
+var sBlt4 = s(&iBlt4, &mBlt4, nil, kT, &eBlt4)
+var ssuwF = f("FleetId", &icMLI, nil, nil, ks, &esuwF)
+var slsht = f("Locations", &ivnSc, &mvnSc, nil, kL, &elsht)
+var sq58k = s(&iq58k, &mq58k, nil, kT, &eq58k)
+var s7Fg0 = f("FleetId", &icMLI, nil, nil, ks, &e7Fg0)
+var scCu4 = f("FleetArn", &iXvSV, nil, nil, ks, &ecCu4)
+var sw2DF = f("LocationStates", &ijrei, &mjrei, nil, kL, &ew2DF)
+var sodIV = s(&iodIV, &modIV, nil, kT, &eodIV)
+var snXqX = f("GameServerGroupName", &iL2i0, nil, nil, ks, &enXqX)
+var sdT60 = f("DeleteOption", &iULBL, &mULBL, nil, ke, &edT60)
+var sCxyn = s(&iCxyn, &mCxyn, nil, kT, &eCxyn)
+var sGxOJ = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &eGxOJ)
+var szuI8 = s(&izuI8, &mzuI8, nil, kT, &ezuI8)
+var sokO7 = f("Name", &iIHP7, nil, nil, ks, &eokO7)
+var s5mIp = s(&i5mIp, nil, nil, kT, &e5mIp)
+var sGHOv = s(&iGHOv, &mGHOv, nil, kT, &eGHOv)
+var st2zP = f("LocationName", &iKuCl, nil, nil, ks, &et2zP)
+var sdRHb = s(&idRHb, nil, nil, kT, &edRHb)
+var sI6Q5 = s(&iI6Q5, &mI6Q5, nil, kT, &eI6Q5)
+var senF1 = f("Name", &i2vrS, nil, nil, ks, &eenF1)
+var sRh3m = s(&iRh3m, nil, nil, kT, &eRh3m)
+var s6JtE = s(&i6JtE, &m6JtE, nil, kT, &e6JtE)
+var sR9zc = f("Name", &ik9yd, nil, nil, ks, &eR9zc)
+var swXOR = s(&iwXOR, nil, nil, kT, &ewXOR)
+var s8zq6 = s(&i8zq6, &m8zq6, nil, kT, &e8zq6)
+var smvlU = f("Name", &iBZJ6, nil, nil, ks, &emvlU)
+var sUf5c = f("FleetId", &icMLI, nil, nil, ks, &eUf5c)
+var scv30 = s(&icv30, &mcv30, nil, kT, &ecv30)
+var s5qys = f("ScriptId", &ipCFY, nil, nil, ks, &e5qys)
+var sesb1 = s(&iesb1, &mesb1, nil, kT, &eesb1)
+var sTmQX = f("GameLiftAwsAccountId", &iBZJ6, nil, nil, ks, &eTmQX)
+var so32N = f("PeerVpcId", &iBZJ6, nil, nil, ks, &eo32N)
+var sltMj = s(&iltMj, nil, nil, kT, &eltMj)
+var sm7GR = s(&im7GR, &mm7GR, nil, kT, &em7GR)
+var skUF7 = f("FleetId", &igFJB, nil, nil, ks, &ekUF7)
+var sECiO = f("VpcPeeringConnectionId", &iBZJ6, nil, nil, ks, &eECiO)
+var soeK2 = s(&ioeK2, nil, nil, kT, &eoeK2)
+var sOL05 = s(&iOL05, &mOL05, nil, kT, &eOL05)
+var sTbqU = f("FleetId", &icMLI, nil, nil, ks, &eTbqU)
+var s27vV = f("ComputeName", &ijn6s, nil, nil, ks, &e27vV)
+var syUMr = s(&iyUMr, nil, nil, kT, &eyUMr)
+var suUb7 = s(&iuUb7, &muUb7, nil, kT, &euUb7)
+var sP54H = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eP54H)
+var sUawM = f("GameServerId", &i7LIW, nil, nil, ks, &eUawM)
+var sd2ed = s(&id2ed, &md2ed, nil, kT, &ed2ed)
+var sh2Kg = f("AliasId", &iObfU, nil, nil, ks, &eh2Kg)
+var sLY6k = s(&iLY6k, &mLY6k, nil, kT, &eLY6k)
+var sn3Je = f("Alias", &iItWa, &mItWa, nil, kT, &en3Je)
+var ss6na = s(&is6na, &ms6na, nil, kT, &es6na)
+var ssHa5 = f("BuildId", &iUXvr, nil, nil, ks, &esHa5)
+var sT3yr = s(&iT3yr, &mT3yr, nil, kT, &eT3yr)
+var sJvdB = f("Build", &i85oR, &m85oR, nil, kT, &eJvdB)
+var s2hWc = s(&i2hWc, &m2hWc, nil, kT, &e2hWc)
+var sqZ7k = f("FleetId", &icMLI, nil, nil, ks, &eqZ7k)
+var sUdHS = f("ComputeName", &ijn6s, nil, nil, ks, &eUdHS)
+var sIunH = s(&iIunH, &mIunH, nil, kT, &eIunH)
+var sJSFT = f("Compute", &iDaP7, &mDaP7, nil, kT, &eJSFT)
+var smWtA = s(&imWtA, &mmWtA, nil, kT, &emWtA)
+var sYWAJ = f("FleetId", &icMLI, nil, nil, ks, &eYWAJ)
+var sTJ2z = s(&iTJ2z, &mTJ2z, nil, kT, &eTJ2z)
+var sSW7g = f("ContainerFleet", &itP9d, &mtP9d, nil, kT, &eSW7g)
+var spYBa = s(&ipYBa, &mpYBa, nil, kT, &epYBa)
+var sh0zO = f("Name", &ilHkq, nil, nil, ks, &eh0zO)
+var stb3T = f("VersionNumber", &i3j1L, nil, nil, ki, &etb3T)
+var sPtgH = s(&iPtgH, &mPtgH, nil, kT, &ePtgH)
+var sH5Fc = f("ContainerGroupDefinition", &icUi5, &mcUi5, nil, kT, &eH5Fc)
+var stpRG = s(&itpRG, &mtpRG, nil, kT, &etpRG)
+var s9oKY = f("FleetId", &icMLI, nil, nil, ks, &e9oKY)
+var s4ptZ = f("ContainerGroupType", &i289u, &m289u, nil, ke, &e4ptZ)
+var srtqr = f("ComputeName", &ijn6s, nil, nil, ks, &ertqr)
+var sG482 = f("InstanceId", &iIBhK, nil, nil, ks, &eG482)
+var sOBV7 = f("ContainerName", &i6wlA, nil, nil, ks, &eOBV7)
+var sTjiz = s(&iTjiz, &mTjiz, nil, kT, &eTjiz)
+var smKuj = f("FleetId", &igFJB, nil, nil, ks, &emKuj)
+var spSqx = f("FleetArn", &iXvSV, nil, nil, ks, &epSqx)
+var sq4l4 = f("Location", &iat1o, nil, nil, ks, &eq4l4)
+var st7Kf = f("ContainerGroupDefinitionArn", &iFYJx, nil, nil, ks, &et7Kf)
+var sVUD3 = f("ContainerGroupType", &i289u, &m289u, nil, ke, &eVUD3)
+var sYxI5 = f("ComputeName", &ihfi4, nil, nil, ks, &eYxI5)
+var spS6h = f("InstanceId", &iIBhK, nil, nil, ks, &epS6h)
+var sVrx7 = f("ContainerGroupPortMappings", &iqda4, &mqda4, nil, kL, &eVrx7)
+var sJLgp = s(&iJLgp, &mJLgp, nil, kT, &eJLgp)
+var sLDgS = f("EC2InstanceType", &iqoey, &mqoey, nil, ke, &eLDgS)
+var sSDHi = f("Location", &iat1o, nil, nil, ks, &eSDHi)
+var s8ejg = s(&i8ejg, &m8ejg, nil, kT, &e8ejg)
+var sn1ml = f("EC2InstanceLimits", &iRYGj, &mRYGj, nil, kL, &en1ml)
+var sJpzi = s(&iJpzi, &mJpzi, nil, kT, &eJpzi)
+var shUsp = f("FleetIds", &i19np, &m19np, nil, kL, &ehUsp)
+var s7c5C = f("Limit", &i3j1L, nil, nil, ki, &e7c5C)
+var sahw8 = f("NextToken", &iBZJ6, nil, nil, ks, &eahw8)
+var szH1T = s(&izH1T, &mzH1T, nil, kT, &ezH1T)
+var sZ4a2 = f("FleetAttributes", &im8PZ, &mm8PZ, nil, kL, &eZ4a2)
+var spGGl = f("NextToken", &iBZJ6, nil, nil, ks, &epGGl)
+var shoHe = s(&ihoHe, &mhoHe, nil, kT, &ehoHe)
+var s2Cmh = f("FleetIds", &i19np, &m19np, nil, kL, &e2Cmh)
+var s92t2 = f("Limit", &i3j1L, nil, nil, ki, &e92t2)
+var smmMd = f("NextToken", &iBZJ6, nil, nil, ks, &emmMd)
+var snvcE = s(&invcE, &mnvcE, nil, kT, &envcE)
+var sckfU = f("FleetCapacity", &iJCgi, &mJCgi, nil, kL, &eckfU)
+var spRCA = f("NextToken", &iBZJ6, nil, nil, ks, &epRCA)
+var sptZG = s(&iptZG, &mptZG, nil, kT, &eptZG)
+var sGUA4 = f("FleetId", &icMLI, nil, nil, ks, &eGUA4)
+var sEl54 = f("DeploymentId", &i0tVl, nil, nil, ks, &eEl54)
+var s33qW = s(&i33qW, &m33qW, nil, kT, &e33qW)
+var sQjzQ = f("FleetDeployment", &iFXDl, &mFXDl, nil, kT, &eQjzQ)
+var synEX = f("LocationalDeployments", &iPN4G, &mPN4G, nil, kM, &eynEX)
+var svcxa = s(&ivcxa, &mvcxa, nil, kT, &evcxa)
+var sux67 = f("FleetId", &icMLI, nil, nil, ks, &eux67)
+var sLRSw = f("StartTime", &inIVj, nil, nil, kt, &eLRSw)
+var sLe3G = f("EndTime", &inIVj, nil, nil, kt, &eLe3G)
+var szlHU = f("Limit", &i3j1L, nil, nil, ki, &ezlHU)
+var sDnhR = f("NextToken", &iBZJ6, nil, nil, ks, &eDnhR)
+var s8VC0 = s(&i8VC0, &m8VC0, nil, kT, &e8VC0)
+var sf0W4 = f("Events", &irinv, &mrinv, nil, kL, &ef0W4)
+var s8fzg = f("NextToken", &iBZJ6, nil, nil, ks, &e8fzg)
+var sBcED = s(&iBcED, &mBcED, nil, kT, &eBcED)
+var slJeo = f("FleetId", &icMLI, nil, nil, ks, &elJeo)
+var sMgN8 = f("Locations", &ivnSc, &mvnSc, nil, kL, &eMgN8)
+var s6wYw = f("Limit", &i3j1L, nil, nil, ki, &e6wYw)
+var symAl = f("NextToken", &iBZJ6, nil, nil, ks, &eymAl)
+var sUQEC = s(&iUQEC, &mUQEC, nil, kT, &eUQEC)
+var syL1e = f("FleetId", &icMLI, nil, nil, ks, &eyL1e)
+var sSZpd = f("FleetArn", &iXvSV, nil, nil, ks, &eSZpd)
+var sacTV = f("LocationAttributes", &iwU2a, &mwU2a, nil, kL, &eacTV)
+var sNK51 = f("NextToken", &iBZJ6, nil, nil, ks, &eNK51)
+var sAo2U = s(&iAo2U, &mAo2U, nil, kT, &eAo2U)
+var s0cQT = f("FleetId", &icMLI, nil, nil, ks, &e0cQT)
+var s00UG = f("Location", &iat1o, nil, nil, ks, &e00UG)
+var sVcH7 = s(&iVcH7, &mVcH7, nil, kT, &eVcH7)
+var sUWqg = f("FleetCapacity", &inKLp, &mnKLp, nil, kT, &eUWqg)
+var szUMj = s(&izUMj, &mzUMj, nil, kT, &ezUMj)
+var sSc4N = f("FleetId", &icMLI, nil, nil, ks, &eSc4N)
+var s8U5z = f("Location", &iat1o, nil, nil, ks, &e8U5z)
+var sIZqw = s(&iIZqw, &mIZqw, nil, kT, &eIZqw)
+var s5xws = f("FleetUtilization", &ixiuy, &mxiuy, nil, kT, &e5xws)
+var sZhqh = s(&iZhqh, &mZhqh, nil, kT, &eZhqh)
+var sGRry = f("FleetId", &icMLI, nil, nil, ks, &eGRry)
+var s4XMA = f("Location", &iat1o, nil, nil, ks, &e4XMA)
+var srozi = s(&irozi, &mrozi, nil, kT, &erozi)
+var sWXQy = f("FleetId", &igFJB, nil, nil, ks, &eWXQy)
+var sio64 = f("FleetArn", &iXvSV, nil, nil, ks, &eio64)
+var sYelL = f("InboundPermissions", &i4GS6, &m4GS6, nil, kL, &eYelL)
+var syEfl = f("UpdateStatus", &it2C6, &mt2C6, nil, ke, &eyEfl)
+var s3DmX = f("Location", &iat1o, nil, nil, ks, &e3DmX)
+var sF0NY = s(&iF0NY, &mF0NY, nil, kT, &eF0NY)
+var sPLAr = f("FleetIds", &i19np, &m19np, nil, kL, &ePLAr)
+var s7TuV = f("Limit", &i3j1L, nil, nil, ki, &e7TuV)
+var s3QFH = f("NextToken", &iBZJ6, nil, nil, ks, &e3QFH)
+var sxoKv = s(&ixoKv, &mxoKv, nil, kT, &exoKv)
+var sU3AW = f("FleetUtilization", &iBSuZ, &mBSuZ, nil, kL, &eU3AW)
+var sgS8W = f("NextToken", &iBZJ6, nil, nil, ks, &egS8W)
+var sdzGZ = s(&idzGZ, &mdzGZ, nil, kT, &edzGZ)
+var sgaH8 = f("GameServerGroupName", &iL2i0, nil, nil, ks, &egaH8)
+var sCUP5 = s(&iCUP5, &mCUP5, nil, kT, &eCUP5)
+var sA289 = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &eA289)
+var sb2xQ = s(&ib2xQ, &mb2xQ, nil, kT, &eb2xQ)
+var sTLsL = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eTLsL)
+var sQhzY = f("GameServerId", &i7LIW, nil, nil, ks, &eQhzY)
+var sioZm = s(&iioZm, &mioZm, nil, kT, &eioZm)
+var snYow = f("GameServerGroupName", &iL2i0, nil, nil, ks, &enYow)
+var sWVWV = f("InstanceIds", &io6qp, &mo6qp, nil, kL, &eWVWV)
+var s54f7 = f("Limit", &i3j1L, nil, nil, ki, &e54f7)
+var sGXHd = f("NextToken", &iBZJ6, nil, nil, ks, &eGXHd)
+var sWwMS = s(&iWwMS, &mWwMS, nil, kT, &eWwMS)
+var sxnx2 = f("GameServerInstances", &ie16h, &me16h, nil, kL, &exnx2)
+var soxpN = f("NextToken", &iBZJ6, nil, nil, ks, &eoxpN)
+var sjpuF = s(&ijpuF, &mjpuF, nil, kT, &ejpuF)
+var sri5F = f("GameServer", &iWKOM, &mWKOM, nil, kT, &eri5F)
+var srFng = s(&irFng, &mrFng, nil, kT, &erFng)
+var sVNvr = f("FleetId", &icMLI, nil, nil, ks, &eVNvr)
+var sIY9d = f("GameSessionId", &if76V, nil, nil, ks, &eIY9d)
+var sgjNH = f("AliasId", &iObfU, nil, nil, ks, &egjNH)
+var s3G5u = f("Location", &iat1o, nil, nil, ks, &e3G5u)
+var s1oWE = f("StatusFilter", &iBZJ6, nil, nil, ks, &e1oWE)
+var sNHns = f("Limit", &i3j1L, nil, nil, ki, &eNHns)
+var sI8Wk = f("NextToken", &iBZJ6, nil, nil, ks, &eI8Wk)
+var sIgit = s(&iIgit, &mIgit, nil, kT, &eIgit)
+var sQjt1 = f("GameSessionDetails", &inpAB, &mnpAB, nil, kL, &eQjt1)
+var sIW71 = f("NextToken", &iBZJ6, nil, nil, ks, &eIW71)
+var sLGBf = s(&iLGBf, &mLGBf, nil, kT, &eLGBf)
+var sV0Wg = f("PlacementId", &ioggW, nil, nil, ks, &eV0Wg)
+var sHru9 = s(&iHru9, &mHru9, nil, kT, &eHru9)
+var srXgY = f("GameSessionPlacement", &i2TXE, &m2TXE, nil, kT, &erXgY)
+var sQUtn = s(&iQUtn, &mQUtn, nil, kT, &eQUtn)
+var sJNad = f("Names", &iymAk, &mymAk, nil, kL, &eJNad)
+var s4BkL = f("Limit", &i3j1L, nil, nil, ki, &e4BkL)
+var sSBSr = f("NextToken", &iBZJ6, nil, nil, ks, &eSBSr)
+var sWNId = s(&iWNId, &mWNId, nil, kT, &eWNId)
+var sZQmn = f("GameSessionQueues", &isOjg, &msOjg, nil, kL, &eZQmn)
+var sMrhM = f("NextToken", &iBZJ6, nil, nil, ks, &eMrhM)
+var sawCC = s(&iawCC, &mawCC, nil, kT, &eawCC)
+var sYBpi = f("FleetId", &icMLI, nil, nil, ks, &eYBpi)
+var siV2c = f("GameSessionId", &if76V, nil, nil, ks, &eiV2c)
+var sEHnv = f("AliasId", &iObfU, nil, nil, ks, &eEHnv)
+var sy6ml = f("Location", &iat1o, nil, nil, ks, &ey6ml)
+var sTLr0 = f("StatusFilter", &iBZJ6, nil, nil, ks, &eTLr0)
+var slWKP = f("Limit", &i3j1L, nil, nil, ki, &elWKP)
+var sBoHQ = f("NextToken", &iBZJ6, nil, nil, ks, &eBoHQ)
+var spjaP = s(&ipjaP, &mpjaP, nil, kT, &epjaP)
+var szZqD = f("GameSessions", &iPIxq, &mPIxq, nil, kL, &ezZqD)
+var s7Am3 = f("NextToken", &iBZJ6, nil, nil, ks, &e7Am3)
+var s7eSH = s(&i7eSH, &m7eSH, nil, kT, &e7eSH)
+var sC8UA = f("FleetId", &icMLI, nil, nil, ks, &eC8UA)
+var suR1Y = f("InstanceId", &iIBhK, nil, nil, ks, &euR1Y)
+var sHnes = f("Limit", &i3j1L, nil, nil, ki, &eHnes)
+var sTfaF = f("NextToken", &iBZJ6, nil, nil, ks, &eTfaF)
+var sEEXu = f("Location", &iat1o, nil, nil, ks, &eEEXu)
+var sGrw5 = s(&iGrw5, &mGrw5, nil, kT, &eGrw5)
+var slwgU = f("Instances", &ioo4W, &moo4W, nil, kL, &elwgU)
+var sPCqf = f("NextToken", &iBZJ6, nil, nil, ks, &ePCqf)
+var szTZi = s(&izTZi, &mzTZi, nil, kT, &ezTZi)
+var stpLM = f("Names", &ihoM7, &mhoM7, nil, kL, &etpLM)
+var s3zj8 = f("RuleSetName", &ik9yd, nil, nil, ks, &e3zj8)
+var sl2Rg = f("Limit", &i3j1L, nil, nil, ki, &el2Rg)
+var sw4fo = f("NextToken", &iBZJ6, nil, nil, ks, &ew4fo)
+var sIwKR = s(&iIwKR, &mIwKR, nil, kT, &eIwKR)
+var suvjk = f("Configurations", &iSQ8p, &mSQ8p, nil, kL, &euvjk)
+var sinGY = f("NextToken", &iBZJ6, nil, nil, ks, &einGY)
+var sqiiv = s(&iqiiv, &mqiiv, nil, kT, &eqiiv)
+var sj5OL = f("TicketIds", &iUAfK, &mUAfK, nil, kL, &ej5OL)
+var sfbgO = s(&ifbgO, &mfbgO, nil, kT, &efbgO)
+var sWXgk = f("TicketList", &iE4CJ, &mE4CJ, nil, kL, &eWXgk)
+var sAT1f = s(&iAT1f, &mAT1f, nil, kT, &eAT1f)
+var s6qSR = f("Names", &iZ673, &mZ673, nil, kL, &e6qSR)
+var sfzjl = f("Limit", &iDApP, nil, nil, ki, &efzjl)
+var s0zFt = f("NextToken", &iBZJ6, nil, nil, ks, &e0zFt)
+var sO0pa = s(&iO0pa, &mO0pa, nil, kT, &eO0pa)
+var sSXyO = f("RuleSets", &iqXk9, &mqXk9, nil, kL, &eSXyO)
+var sfc3H = f("NextToken", &iBZJ6, nil, nil, ks, &efc3H)
+var s5rHF = s(&i5rHF, &m5rHF, nil, kT, &e5rHF)
+var sPDyc = f("GameSessionId", &if76V, nil, nil, ks, &ePDyc)
+var sVn8z = f("PlayerId", &icfVH, nil, &t3, ks, &eVn8z)
+var siwhD = f("PlayerSessionId", &iQ3TJ, nil, nil, ks, &eiwhD)
+var sTx6e = f("PlayerSessionStatusFilter", &iBZJ6, nil, nil, ks, &eTx6e)
+var sKlYz = f("Limit", &i3j1L, nil, nil, ki, &eKlYz)
+var sTTW6 = f("NextToken", &iBZJ6, nil, nil, ks, &eTTW6)
+var sHeHq = s(&iHeHq, &mHeHq, nil, kT, &eHeHq)
+var sLswZ = f("PlayerSessions", &iM4vr, &mM4vr, nil, kL, &eLswZ)
+var s8ivp = f("NextToken", &iBZJ6, nil, nil, ks, &e8ivp)
+var sY1mw = s(&iY1mw, &mY1mw, nil, kT, &eY1mw)
+var saKpA = f("FleetId", &icMLI, nil, nil, ks, &eaKpA)
+var sazlX = s(&iazlX, &mazlX, nil, kT, &eazlX)
+var sAjkG = f("RuntimeConfiguration", &i9wXD, &m9wXD, nil, kT, &eAjkG)
+var segm1 = s(&iegm1, &megm1, nil, kT, &eegm1)
+var sd1hU = f("FleetId", &icMLI, nil, nil, ks, &ed1hU)
+var shzAV = f("StatusFilter", &iLQ63, &mLQ63, nil, ke, &ehzAV)
+var sjnJR = f("Limit", &i3j1L, nil, nil, ki, &ejnJR)
+var spe9b = f("NextToken", &iBZJ6, nil, nil, ks, &epe9b)
+var smrbB = f("Location", &iat1o, nil, nil, ks, &emrbB)
+var sc7tZ = s(&ic7tZ, &mc7tZ, nil, kT, &ec7tZ)
+var s19Ua = f("ScalingPolicies", &i8vGH, &m8vGH, nil, kL, &e19Ua)
+var sHVNa = f("NextToken", &iBZJ6, nil, nil, ks, &eHVNa)
+var s2dLe = s(&i2dLe, &m2dLe, nil, kT, &e2dLe)
+var sibUx = f("ScriptId", &ipCFY, nil, nil, ks, &eibUx)
+var scdth = s(&icdth, &mcdth, nil, kT, &ecdth)
+var sJU67 = f("Script", &irx2R, &mrx2R, nil, kT, &eJU67)
+var sjKJS = s(&ijKJS, nil, nil, kT, &ejKJS)
+var ssbMq = s(&isbMq, &msbMq, nil, kT, &esbMq)
+var saEAD = f("VpcPeeringAuthorizations", &iAC0U, &mAC0U, nil, kL, &eaEAD)
+var sGbb0 = s(&iGbb0, &mGbb0, nil, kT, &eGbb0)
+var s46wT = f("FleetId", &igFJB, nil, nil, ks, &e46wT)
+var sOCMJ = s(&iOCMJ, &mOCMJ, nil, kT, &eOCMJ)
+var sMN5P = f("VpcPeeringConnections", &iyea9, &myea9, nil, kL, &eMN5P)
+var sf36A = s(&if36A, &mf36A, nil, kT, &ef36A)
+var sUjwj = f("FleetId", &icMLI, nil, nil, ks, &eUjwj)
+var sDCiZ = f("ComputeName", &ijn6s, nil, nil, ks, &eDCiZ)
+var sdQfb = s(&idQfb, &mdQfb, nil, kT, &edQfb)
+var sIgEe = f("FleetId", &icMLI, nil, nil, ks, &eIgEe)
+var sMvsQ = f("FleetArn", &iXvSV, nil, nil, ks, &eMvsQ)
+var sAUEG = f("ComputeName", &ijn6s, nil, nil, ks, &eAUEG)
+var sOjdZ = f("ComputeArn", &iJzNf, nil, nil, ks, &eOjdZ)
+var sV7d9 = f("Credentials", &ixzzn, &mxzzn, &t3, kT, &eV7d9)
+var svntW = f("Target", &ivAtC, nil, nil, ks, &evntW)
+var suV21 = f("ContainerIdentifiers", &iAXdD, &mAXdD, nil, kL, &euV21)
+var sRD5T = s(&iRD5T, &mRD5T, nil, kT, &eRD5T)
+var so2FM = f("FleetId", &icMLI, nil, nil, ks, &eo2FM)
+var sLZgA = f("ComputeName", &ijn6s, nil, nil, ks, &eLZgA)
+var s6bSX = s(&i6bSX, &m6bSX, nil, kT, &e6bSX)
+var saCbd = f("FleetId", &icMLI, nil, nil, ks, &eaCbd)
+var soa6k = f("FleetArn", &iXvSV, nil, nil, ks, &eoa6k)
+var sXsDl = f("ComputeName", &ijn6s, nil, nil, ks, &eXsDl)
+var sx29J = f("ComputeArn", &iJzNf, nil, nil, ks, &ex29J)
+var sysAw = f("AuthToken", &ilxzX, nil, nil, ks, &eysAw)
+var sGnWn = f("ExpirationTimestamp", &inIVj, nil, nil, kt, &eGnWn)
+var sJZ1V = s(&iJZ1V, &mJZ1V, nil, kT, &eJZ1V)
+var sANTQ = f("GameSessionId", &if76V, nil, nil, ks, &eANTQ)
+var stdRU = s(&itdRU, &mtdRU, &t2, kT, &etdRU)
+var saGVl = f("PreSignedUrl", &iBZJ6, nil, nil, ks, &eaGVl)
+var sRe3Q = s(&iRe3Q, &mRe3Q, nil, kT, &eRe3Q)
+var sWSsY = f("FleetId", &icMLI, nil, nil, ks, &eWSsY)
+var sqvjr = f("InstanceId", &iIBhK, nil, nil, ks, &eqvjr)
+var sz9cj = s(&iz9cj, &mz9cj, nil, kT, &ez9cj)
+var sXX3a = f("InstanceAccess", &ixKsC, &mxKsC, nil, kT, &eXX3a)
+var sUPj4 = s(&iUPj4, &mUPj4, nil, kT, &eUPj4)
+var sKBnZ = f("GameSessionId", &if76V, nil, nil, ks, &eKBnZ)
+var sH6MM = f("PlayerIds", &i5Sxg, &m5Sxg, &t3, kL, &eH6MM)
+var sVOTz = s(&iVOTz, &mVOTz, nil, kT, &eVOTz)
+var sdzi7 = f("GameSessionId", &if76V, nil, nil, ks, &edzi7)
+var sNWsN = f("PlayerConnectionDetails", &iSA3g, &mSA3g, nil, kL, &eNWsN)
+var sWiju = s(&iWiju, &mWiju, nil, kT, &eWiju)
+var s0YsA = f("RoutingStrategyType", &iXXqN, &mXXqN, nil, ke, &e0YsA)
+var smJ0d = f("Name", &i5PaG, nil, nil, ks, &emJ0d)
+var s7Ary = f("Limit", &i3j1L, nil, nil, ki, &e7Ary)
+var sfqus = f("NextToken", &i5PaG, nil, nil, ks, &efqus)
+var s7VnN = s(&i7VnN, &m7VnN, nil, kT, &e7VnN)
+var sUSeR = f("Aliases", &ifr3J, &mfr3J, nil, kL, &eUSeR)
+var sj3Te = f("NextToken", &i5PaG, nil, nil, ks, &ej3Te)
+var sWiNX = s(&iWiNX, &mWiNX, nil, kT, &eWiNX)
+var s9EQy = f("Status", &itbCH, &mtbCH, nil, ke, &e9EQy)
+var sJGwh = f("Limit", &i3j1L, nil, nil, ki, &eJGwh)
+var sTaj0 = f("NextToken", &i5PaG, nil, nil, ks, &eTaj0)
+var st6Vr = s(&it6Vr, &mt6Vr, nil, kT, &et6Vr)
+var syETf = f("Builds", &iTHo3, &mTHo3, nil, kL, &eyETf)
+var siqdo = f("NextToken", &i5PaG, nil, nil, ks, &eiqdo)
+var scvb0 = s(&icvb0, &mcvb0, nil, kT, &ecvb0)
+var s2NuD = f("FleetId", &icMLI, nil, nil, ks, &e2NuD)
+var sPg8e = f("Location", &iat1o, nil, nil, ks, &ePg8e)
+var suyGI = f("ContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &euyGI)
+var sKm5O = f("ComputeStatus", &iS4MH, &mS4MH, nil, ke, &eKm5O)
+var sprHK = f("Limit", &i3j1L, nil, nil, ki, &eprHK)
+var s3UAW = f("NextToken", &iBZJ6, nil, nil, ks, &e3UAW)
+var s6xxl = s(&i6xxl, &m6xxl, nil, kT, &e6xxl)
+var sD1to = f("ComputeList", &i8lPX, &m8lPX, nil, kL, &eD1to)
+var s1rX8 = f("NextToken", &iBZJ6, nil, nil, ks, &e1rX8)
+var smeE1 = s(&imeE1, &mmeE1, nil, kT, &emeE1)
+var sy1mI = f("ContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &ey1mI)
+var skz3k = f("Limit", &i3j1L, nil, nil, ki, &ekz3k)
+var s1Zaw = f("NextToken", &iBZJ6, nil, nil, ks, &e1Zaw)
+var sB0hw = s(&iB0hw, &mB0hw, nil, kT, &eB0hw)
+var szIWV = f("ContainerFleets", &i00RJ, &m00RJ, nil, kL, &ezIWV)
+var swCMu = f("NextToken", &iBZJ6, nil, nil, ks, &ewCMu)
+var s6zXh = s(&i6zXh, &m6zXh, nil, kT, &e6zXh)
+var s4yV7 = f("ContainerGroupType", &i289u, &m289u, nil, ke, &e4yV7)
+var sRINx = f("Limit", &ij04g, nil, nil, ki, &eRINx)
+var siBK6 = f("NextToken", &iBZJ6, nil, nil, ks, &eiBK6)
+var sFOM4 = s(&iFOM4, &mFOM4, nil, kT, &eFOM4)
+var siXTU = f("ContainerGroupDefinitions", &iJoRR, &mJoRR, nil, kL, &eiXTU)
+var sKLYw = f("NextToken", &iBZJ6, nil, nil, ks, &eKLYw)
+var sCLE0 = s(&iCLE0, &mCLE0, nil, kT, &eCLE0)
+var s1ufF = f("Name", &ilHkq, nil, nil, ks, &e1ufF)
+var s0bj7 = f("Limit", &iPMF8, nil, nil, ki, &e0bj7)
+var sorOj = f("NextToken", &iBZJ6, nil, nil, ks, &eorOj)
+var sShMB = s(&iShMB, &mShMB, nil, kT, &eShMB)
+var ses6R = f("ContainerGroupDefinitions", &iJoRR, &mJoRR, nil, kL, &ees6R)
+var s9TQG = f("NextToken", &iBZJ6, nil, nil, ks, &e9TQG)
+var sIaU9 = s(&iIaU9, &mIaU9, nil, kT, &eIaU9)
+var sHxfP = f("FleetId", &icMLI, nil, nil, ks, &eHxfP)
+var sRFKq = f("Limit", &i3j1L, nil, nil, ki, &eRFKq)
+var s55qa = f("NextToken", &iBZJ6, nil, nil, ks, &e55qa)
+var sR9hE = s(&iR9hE, &mR9hE, nil, kT, &eR9hE)
+var sDyU3 = f("FleetDeployments", &iCQ0X, &mCQ0X, nil, kL, &eDyU3)
+var s9dgJ = f("NextToken", &iBZJ6, nil, nil, ks, &e9dgJ)
+var sEjoE = s(&iEjoE, &mEjoE, nil, kT, &eEjoE)
+var sT7DA = f("BuildId", &iUXvr, nil, nil, ks, &eT7DA)
+var srevP = f("ScriptId", &ipCFY, nil, nil, ks, &erevP)
+var s9XoW = f("Limit", &i3j1L, nil, nil, ki, &e9XoW)
+var sxgyF = f("NextToken", &iBZJ6, nil, nil, ks, &exgyF)
+var sklBH = s(&iklBH, &mklBH, nil, kT, &eklBH)
+var sPafY = f("FleetIds", &iPaEo, &mPaEo, nil, kL, &ePafY)
+var ssdgP = f("NextToken", &iBZJ6, nil, nil, ks, &esdgP)
+var s1op3 = s(&i1op3, &m1op3, nil, kT, &e1op3)
+var sBtdg = f("Limit", &i3j1L, nil, nil, ki, &eBtdg)
+var sseLX = f("NextToken", &iBZJ6, nil, nil, ks, &eseLX)
+var scWux = s(&icWux, &mcWux, nil, kT, &ecWux)
+var sH3Ec = f("GameServerGroups", &ihGAy, &mhGAy, nil, kL, &eH3Ec)
+var snAKg = f("NextToken", &iBZJ6, nil, nil, ks, &enAKg)
+var sFSPW = s(&iFSPW, &mFSPW, nil, kT, &eFSPW)
+var s0ez9 = f("GameServerGroupName", &iL2i0, nil, nil, ks, &e0ez9)
+var ssOzi = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &esOzi)
+var siffA = f("Limit", &i3j1L, nil, nil, ki, &eiffA)
+var sTHGP = f("NextToken", &iBZJ6, nil, nil, ks, &eTHGP)
+var svEP7 = s(&ivEP7, &mvEP7, nil, kT, &evEP7)
+var sCm1f = f("GameServers", &irV80, &mrV80, nil, kL, &eCm1f)
+var sWZMh = f("NextToken", &iBZJ6, nil, nil, ks, &eWZMh)
+var s5sB3 = s(&i5sB3, &m5sB3, nil, kT, &e5sB3)
+var sH0zk = f("Filters", &iiMiw, &miMiw, nil, kL, &eH0zk)
+var sMrtg = f("Limit", &iW4sP, nil, nil, ki, &eMrtg)
+var se3Nk = f("NextToken", &iBZJ6, nil, nil, ks, &ee3Nk)
+var smKtT = s(&imKtT, &mmKtT, nil, kT, &emKtT)
+var sOT1q = f("Locations", &ikvGO, &mkvGO, nil, kL, &eOT1q)
+var sI1vG = f("NextToken", &iBZJ6, nil, nil, ks, &eI1vG)
+var s8nWv = s(&i8nWv, &m8nWv, nil, kT, &e8nWv)
+var sdZf5 = f("Limit", &i3j1L, nil, nil, ki, &edZf5)
+var saVMz = f("NextToken", &i5PaG, nil, nil, ks, &eaVMz)
+var s7yKQ = s(&i7yKQ, &m7yKQ, nil, kT, &e7yKQ)
+var sJdx3 = f("Scripts", &iE0ZW, &mE0ZW, nil, kL, &eJdx3)
+var sOhJx = f("NextToken", &i5PaG, nil, nil, ks, &eOhJx)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sYpoK = s(&iYpoK, &mYpoK, nil, kT, &eYpoK)
+var s5yNK = f("Name", &iBZJ6, nil, nil, ks, &e5yNK)
+var sns5W = f("FleetId", &icMLI, nil, nil, ks, &ens5W)
+var sGMYT = f("ScalingAdjustment", &iaffA, nil, nil, ki, &eGMYT)
+var sUnoO = f("ScalingAdjustmentType", &ijSc1, &mjSc1, nil, ke, &eUnoO)
+var sDjR2 = f("Threshold", &iy7ad, nil, nil, kx, &eDjR2)
+var sxzgt = f("ComparisonOperator", &iohVK, &mohVK, nil, ke, &exzgt)
+var sLfNF = f("EvaluationPeriods", &i3j1L, nil, nil, ki, &eLfNF)
+var saEbe = f("MetricName", &irBCY, &mrBCY, nil, ke, &eaEbe)
+var scVAX = f("PolicyType", &iKfar, &mKfar, nil, ke, &ecVAX)
+var srHLD = f("TargetConfiguration", &ix6Pu, &mx6Pu, nil, kT, &erHLD)
+var szdzV = s(&izdzV, &mzdzV, nil, kT, &ezdzV)
+var sFaDR = f("Name", &iBZJ6, nil, nil, ks, &eFaDR)
+var sHqkD = s(&iHqkD, &mHqkD, nil, kT, &eHqkD)
+var svCuL = f("FleetId", &icMLI, nil, nil, ks, &evCuL)
+var sG47A = f("ComputeName", &ihfi4, nil, nil, ks, &eG47A)
+var s7jwi = f("CertificatePath", &iBZJ6, nil, nil, ks, &e7jwi)
+var sbdd7 = f("DnsName", &ibfed, nil, nil, ks, &ebdd7)
+var spn3o = f("IpAddress", &io9yo, nil, &t3, ks, &epn3o)
+var sJiHt = f("Location", &iat1o, nil, nil, ks, &eJiHt)
+var s7rHm = s(&i7rHm, &m7rHm, nil, kT, &e7rHm)
+var sVAMJ = f("Compute", &iDaP7, &mDaP7, nil, kT, &eVAMJ)
+var sBTlj = s(&iBTlj, &mBTlj, nil, kT, &eBTlj)
+var sAI3Z = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eAI3Z)
+var sSCj1 = f("GameServerId", &i7LIW, nil, nil, ks, &eSCj1)
+var sBoVi = f("InstanceId", &i3TUJ, nil, nil, ks, &eBoVi)
+var snM7j = f("ConnectionInfo", &iN8CS, nil, nil, ks, &enM7j)
+var sEMHR = f("GameServerData", &iXG6w, nil, &t3, ks, &eEMHR)
+var sL3m7 = s(&iL3m7, &mL3m7, nil, kT, &eL3m7)
+var srm1N = f("GameServer", &iWKOM, &mWKOM, nil, kT, &erm1N)
+var sxf6j = s(&ixf6j, &mxf6j, nil, kT, &exf6j)
+var shxpW = f("BuildId", &iUXvr, nil, nil, ks, &ehxpW)
+var sjXuc = s(&ijXuc, &mjXuc, nil, kT, &ejXuc)
+var sgpKv = f("UploadCredentials", &ixzzn, &mxzzn, &t3, kT, &egpKv)
+var sE40w = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &eE40w)
+var sy7dz = s(&iy7dz, &my7dz, nil, kT, &ey7dz)
+var sprfP = f("AliasId", &iObfU, nil, nil, ks, &eprfP)
+var sX9SX = s(&iX9SX, &mX9SX, nil, kT, &eX9SX)
+var sMJgC = f("FleetId", &igFJB, nil, nil, ks, &eMJgC)
+var sMOGU = f("FleetArn", &iXvSV, nil, nil, ks, &eMOGU)
+var s2jJD = s(&i2jJD, &m2jJD, nil, kT, &e2jJD)
+var sHvzb = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eHvzb)
+var sC4tO = f("ResumeActions", &iNacO, &mNacO, nil, kL, &eC4tO)
+var sVQUl = s(&iVQUl, &mVQUl, nil, kT, &eVQUl)
+var sXPbn = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &eXPbn)
+var spe1i = s(&ipe1i, &mpe1i, nil, kT, &epe1i)
+var snj5H = f("FleetId", &icMLI, nil, nil, ks, &enj5H)
+var sQ0kZ = f("AliasId", &iObfU, nil, nil, ks, &eQ0kZ)
+var stOYA = f("Location", &iat1o, nil, nil, ks, &etOYA)
+var s9fCa = f("FilterExpression", &iBZJ6, nil, nil, ks, &e9fCa)
+var shOgP = f("SortExpression", &iBZJ6, nil, nil, ks, &ehOgP)
+var sInwY = f("Limit", &i3j1L, nil, nil, ki, &eInwY)
+var s2s2G = f("NextToken", &iBZJ6, nil, nil, ks, &e2s2G)
+var s6umR = s(&i6umR, &m6umR, nil, kT, &e6umR)
+var seCne = f("GameSessions", &iPIxq, &mPIxq, nil, kL, &eeCne)
+var skl1Y = f("NextToken", &iBZJ6, nil, nil, ks, &ekl1Y)
+var s84tm = s(&i84tm, &m84tm, nil, kT, &e84tm)
+var sd9mL = f("FleetId", &icMLI, nil, nil, ks, &ed9mL)
+var sLWWi = f("Actions", &ipH6Y, &mpH6Y, nil, kL, &eLWWi)
+var smgfN = f("Location", &iat1o, nil, nil, ks, &emgfN)
+var sevdz = s(&ievdz, &mevdz, nil, kT, &eevdz)
+var sUvqV = f("FleetId", &igFJB, nil, nil, ks, &eUvqV)
+var segwP = f("FleetArn", &iXvSV, nil, nil, ks, &eegwP)
+var slEsT = s(&ilEsT, &mlEsT, nil, kT, &elEsT)
+var sZ00I = f("PlacementId", &ioggW, nil, nil, ks, &eZ00I)
+var s1duB = f("GameSessionQueueName", &iIHP7, nil, nil, ks, &e1duB)
+var s4yC4 = f("GameProperties", &i68bq, &m68bq, nil, kL, &e4yC4)
+var sDEJ8 = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &eDEJ8)
+var sQgiP = f("GameSessionName", &iBZJ6, nil, nil, ks, &eQgiP)
+var sHkC1 = f("PlayerLatencies", &iVvjH, &mVvjH, nil, kL, &eHkC1)
+var svDX5 = f("DesiredPlayerSessions", &ivQyh, &mvQyh, nil, kL, &evDX5)
+var sprne = f("GameSessionData", &ihaVt, nil, &t3, ks, &eprne)
+var sqFyd = f("PriorityConfigurationOverride", &i4nWt, &m4nWt, nil, kT, &eqFyd)
+var sK1dt = s(&iK1dt, &mK1dt, nil, kT, &eK1dt)
+var sQqVM = f("GameSessionPlacement", &i2TXE, &m2TXE, nil, kT, &eQqVM)
+var svxLi = s(&ivxLi, &mvxLi, nil, kT, &evxLi)
+var slLHQ = f("TicketId", &igjgB, nil, nil, ks, &elLHQ)
+var sCLoC = f("ConfigurationName", &i2vrS, nil, nil, ks, &eCLoC)
+var sc01e = f("GameSessionArn", &if76V, nil, nil, ks, &ec01e)
+var sj3Nh = f("Players", &iOzDH, &mOzDH, nil, kL, &ej3Nh)
+var sYTGG = s(&iYTGG, &mYTGG, nil, kT, &eYTGG)
+var sV4Rk = f("MatchmakingTicket", &iatol, &matol, nil, kT, &eV4Rk)
+var s774I = s(&i774I, &m774I, nil, kT, &e774I)
+var sPS0t = f("TicketId", &igjgB, nil, nil, ks, &ePS0t)
+var sXLrJ = f("ConfigurationName", &i2vrS, nil, nil, ks, &eXLrJ)
+var sXOhU = f("Players", &iOzDH, &mOzDH, nil, kL, &eXOhU)
+var sPvOG = s(&iPvOG, &mPvOG, nil, kT, &ePvOG)
+var sGryR = f("MatchmakingTicket", &iatol, &matol, nil, kT, &eGryR)
+var sD0A8 = s(&iD0A8, &mD0A8, nil, kT, &eD0A8)
+var s4lif = f("FleetId", &icMLI, nil, nil, ks, &e4lif)
+var ss3cg = f("Actions", &ipH6Y, &mpH6Y, nil, kL, &es3cg)
+var smNsL = f("Location", &iat1o, nil, nil, ks, &emNsL)
+var sPHlr = s(&iPHlr, &mPHlr, nil, kT, &ePHlr)
+var ssO6k = f("FleetId", &igFJB, nil, nil, ks, &esO6k)
+var s1K5B = f("FleetArn", &iXvSV, nil, nil, ks, &e1K5B)
+var sMg6a = s(&iMg6a, &mMg6a, nil, kT, &eMg6a)
+var sEbL1 = f("PlacementId", &ioggW, nil, nil, ks, &eEbL1)
+var swfas = s(&iwfas, &mwfas, nil, kT, &ewfas)
+var shwLv = f("GameSessionPlacement", &i2TXE, &m2TXE, nil, kT, &ehwLv)
+var saoyo = s(&iaoyo, &maoyo, nil, kT, &eaoyo)
+var sX5ds = f("TicketId", &igjgB, nil, nil, ks, &eX5ds)
+var sDs8A = s(&iDs8A, nil, nil, kT, &eDs8A)
+var sKo4U = s(&iKo4U, &mKo4U, nil, kT, &eKo4U)
+var sDDID = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eDDID)
+var scAOE = f("SuspendActions", &iNacO, &mNacO, nil, kL, &ecAOE)
+var s3f4m = s(&i3f4m, &m3f4m, nil, kT, &e3f4m)
+var scf2K = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &ecf2K)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHP2v = s(&iHP2v, &mHP2v, nil, kT, &eHP2v)
+var sKtYU = f("GameSessionId", &if76V, nil, nil, ks, &eKtYU)
+var sZh30 = f("TerminationMode", &itVuu, &mtVuu, nil, ke, &eZh30)
+var sHuvP = s(&iHuvP, &mHuvP, nil, kT, &eHuvP)
+var sVV5X = f("GameSession", &iTkyh, &mTkyh, nil, kT, &eVV5X)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sb8pQ = s(&ib8pQ, &mb8pQ, nil, kT, &eb8pQ)
+var sKysg = f("AliasId", &iObfU, nil, nil, ks, &eKysg)
+var sWqYG = f("Name", &ijl8z, nil, nil, ks, &eWqYG)
+var sd9Vm = f("Description", &iBZJ6, nil, nil, ks, &ed9Vm)
+var sabx4 = f("RoutingStrategy", &iaVq3, &maVq3, nil, kT, &eabx4)
+var sXr96 = s(&iXr96, &mXr96, nil, kT, &eXr96)
+var scuLx = f("Alias", &iItWa, &mItWa, nil, kT, &ecuLx)
+var sFEeS = s(&iFEeS, &mFEeS, nil, kT, &eFEeS)
+var swVHQ = f("BuildId", &iUXvr, nil, nil, ks, &ewVHQ)
+var sWClP = f("Name", &iBZJ6, nil, nil, ks, &eWClP)
+var swpaG = f("Version", &iBZJ6, nil, nil, ks, &ewpaG)
+var snRcp = s(&inRcp, &mnRcp, nil, kT, &enRcp)
+var skXgx = f("Build", &i85oR, &m85oR, nil, kT, &ekXgx)
+var suWYY = s(&iuWYY, &muWYY, nil, kT, &euWYY)
+var sT1kj = f("FleetId", &icMLI, nil, nil, ks, &eT1kj)
+var sxVb3 = f("GameServerContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &exVb3)
+var sz1tp = f("PerInstanceContainerGroupDefinitionName", &ilHkq, nil, nil, ks, &ez1tp)
+var sPARD = f("GameServerContainerGroupsPerInstance", &iRhkJ, nil, nil, ki, &ePARD)
+var snmjn = f("InstanceConnectionPortRange", &iehJu, &mehJu, nil, kT, &enmjn)
+var s8O3k = f("InstanceInboundPermissionAuthorizations", &i4GS6, &m4GS6, nil, kL, &e8O3k)
+var sMKNU = f("InstanceInboundPermissionRevocations", &i4GS6, &m4GS6, nil, kL, &eMKNU)
+var sDwNB = f("DeploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eDwNB)
+var sCscP = f("Description", &iBZJ6, nil, nil, ks, &eCscP)
+var scfIR = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &ecfIR)
+var sQUHF = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &eQUHF)
+var sRWgN = f("GameSessionCreationLimitPolicy", &iWLGL, &mWLGL, nil, kT, &eRWgN)
+var sxO6m = f("LogConfiguration", &iNHzv, &mNHzv, nil, kT, &exO6m)
+var sC653 = f("RemoveAttributes", &idw5Q, &mdw5Q, nil, kL, &eC653)
+var sZLfz = s(&iZLfz, &mZLfz, nil, kT, &eZLfz)
+var sWPkx = f("ContainerFleet", &itP9d, &mtP9d, nil, kT, &eWPkx)
+var sUP5C = s(&iUP5C, &mUP5C, nil, kT, &eUP5C)
+var s7J3I = f("Name", &ilHkq, nil, nil, ks, &e7J3I)
+var sP8Uw = f("GameServerContainerDefinition", &ic4qO, &mc4qO, nil, kT, &eP8Uw)
+var sDH3J = f("SupportContainerDefinitions", &iQ7Mu, &mQ7Mu, nil, kL, &eDH3J)
+var swLhI = f("TotalMemoryLimitMebibytes", &ioUOT, nil, nil, ki, &ewLhI)
+var svgzK = f("TotalVcpuLimit", &i1aJe, nil, nil, kx, &evgzK)
+var sUdDe = f("VersionDescription", &iBZJ6, nil, nil, ks, &eUdDe)
+var sPY2C = f("SourceVersionNumber", &i3j1L, nil, nil, ki, &ePY2C)
+var sveAj = f("OperatingSystem", &ioSyD, &moSyD, nil, ke, &eveAj)
+var sv08P = f("RemoveAttributes", &i4otA, &m4otA, nil, kL, &ev08P)
+var srPMm = s(&irPMm, &mrPMm, nil, kT, &erPMm)
+var sXVYU = f("ContainerGroupDefinition", &icUi5, &mcUi5, nil, kT, &eXVYU)
+var spvfa = s(&ipvfa, &mpvfa, nil, kT, &epvfa)
+var sQR0L = f("FleetId", &icMLI, nil, nil, ks, &eQR0L)
+var spdwa = f("Name", &iBZJ6, nil, nil, ks, &epdwa)
+var shgQt = f("Description", &iBZJ6, nil, nil, ks, &ehgQt)
+var sbAum = f("NewGameSessionProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &ebAum)
+var sS6CN = f("ResourceCreationLimitPolicy", &iqYpu, &mqYpu, nil, kT, &eS6CN)
+var sNwfM = f("MetricGroups", &igL2T, &mgL2T, nil, kL, &eNwfM)
+var sHlcH = f("AnywhereConfiguration", &ifYki, &mfYki, nil, kT, &eHlcH)
+var sue9Q = s(&iue9Q, &mue9Q, nil, kT, &eue9Q)
+var sfade = f("FleetId", &igFJB, nil, nil, ks, &efade)
+var sstWv = f("FleetArn", &iXvSV, nil, nil, ks, &estWv)
+var sDHq1 = s(&iDHq1, &mDHq1, nil, kT, &eDHq1)
+var sD05R = f("FleetId", &icMLI, nil, nil, ks, &eD05R)
+var sx3DR = f("DesiredInstances", &iqF5r, nil, nil, ki, &ex3DR)
+var sW4hK = f("MinSize", &iqF5r, nil, nil, ki, &eW4hK)
+var sOM6e = f("MaxSize", &iqF5r, nil, nil, ki, &eOM6e)
+var sEA3U = f("Location", &iat1o, nil, nil, ks, &eEA3U)
+var siCiE = f("ManagedCapacityConfiguration", &ivQjq, &mvQjq, nil, kT, &eiCiE)
+var sqA4B = s(&iqA4B, &mqA4B, nil, kT, &eqA4B)
+var sRhSm = f("FleetId", &igFJB, nil, nil, ks, &eRhSm)
+var s7HED = f("FleetArn", &iXvSV, nil, nil, ks, &e7HED)
+var smOYv = f("Location", &iat1o, nil, nil, ks, &emOYv)
+var sW11K = f("ManagedCapacityConfiguration", &ivQjq, &mvQjq, nil, kT, &eW11K)
+var sQzl2 = s(&iQzl2, &mQzl2, nil, kT, &eQzl2)
+var sxJrs = f("FleetId", &icMLI, nil, nil, ks, &exJrs)
+var sZnZD = f("InboundPermissionAuthorizations", &i4GS6, &m4GS6, nil, kL, &eZnZD)
+var sCNGx = f("InboundPermissionRevocations", &i4GS6, &m4GS6, nil, kL, &eCNGx)
+var sqsUf = s(&iqsUf, &mqsUf, nil, kT, &eqsUf)
+var sYlqQ = f("FleetId", &igFJB, nil, nil, ks, &eYlqQ)
+var sDr43 = f("FleetArn", &iXvSV, nil, nil, ks, &eDr43)
+var stU7H = s(&itU7H, &mtU7H, nil, kT, &etU7H)
+var sObMC = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eObMC)
+var sxf80 = f("RoleArn", &iXW48, nil, nil, ks, &exf80)
+var sXyNa = f("InstanceDefinitions", &iq1lM, &mq1lM, nil, kL, &eXyNa)
+var segxP = f("GameServerProtectionPolicy", &iaaeY, &maaeY, nil, ke, &eegxP)
+var sdElA = f("BalancingStrategy", &iKKns, &mKKns, nil, ke, &edElA)
+var sq4KE = s(&iq4KE, &mq4KE, nil, kT, &eq4KE)
+var sYgVF = f("GameServerGroup", &iEfBh, &mEfBh, nil, kT, &eYgVF)
+var s94gw = s(&i94gw, &m94gw, nil, kT, &e94gw)
+var sQDL8 = f("GameServerGroupName", &iL2i0, nil, nil, ks, &eQDL8)
+var sjoB1 = f("GameServerId", &i7LIW, nil, nil, ks, &ejoB1)
+var sptGf = f("GameServerData", &iXG6w, nil, &t3, ks, &eptGf)
+var sRRjP = f("UtilizationStatus", &iWUB1, &mWUB1, nil, ke, &eRRjP)
+var sbKLY = f("HealthCheck", &i3GpX, &m3GpX, nil, ke, &ebKLY)
+var saHbD = s(&iaHbD, &maHbD, nil, kT, &eaHbD)
+var steCc = f("GameServer", &iWKOM, &mWKOM, nil, kT, &eteCc)
+var ssChX = s(&isChX, &msChX, nil, kT, &esChX)
+var sQU3h = f("GameSessionId", &if76V, nil, nil, ks, &eQU3h)
+var sfxBF = f("MaximumPlayerSessionCount", &iqF5r, nil, nil, ki, &efxBF)
+var shCvY = f("Name", &iBZJ6, nil, nil, ks, &ehCvY)
+var spKIr = f("PlayerSessionCreationPolicy", &iH1L9, &mH1L9, nil, ke, &epKIr)
+var sYb1e = f("ProtectionPolicy", &iGhb0, &mGhb0, nil, ke, &eYb1e)
+var sst09 = f("GameProperties", &i68bq, &m68bq, nil, kL, &est09)
+var s7XKh = s(&i7XKh, &m7XKh, nil, kT, &e7XKh)
+var sCy0x = f("GameSession", &iTkyh, &mTkyh, nil, kT, &eCy0x)
+var sid4X = s(&iid4X, &mid4X, nil, kT, &eid4X)
+var sXpeV = f("Name", &iIHP7, nil, nil, ks, &eXpeV)
+var sBAGX = f("TimeoutInSeconds", &iqF5r, nil, nil, ki, &eBAGX)
+var sEfN0 = f("PlayerLatencyPolicies", &ikTwG, &mkTwG, nil, kL, &eEfN0)
+var shSJP = f("Destinations", &iVzTz, &mVzTz, nil, kL, &ehSJP)
+var stN3B = f("FilterConfiguration", &izLpD, &mzLpD, nil, kT, &etN3B)
+var smlA3 = f("PriorityConfiguration", &ik9Kr, &mk9Kr, nil, kT, &emlA3)
+var sdinh = f("CustomEventData", &igAQT, nil, &t3, ks, &edinh)
+var sjA4p = f("NotificationTarget", &i8DPm, nil, nil, ks, &ejA4p)
+var smuW2 = f("AddLogDeliveryDestinations", &iUd81, &mUd81, nil, kL, &emuW2)
+var sSbo9 = f("RemoveLogDeliveryDestinations", &iUd81, &mUd81, nil, kL, &eSbo9)
+var s40og = s(&i40og, &m40og, nil, kT, &e40og)
+var sWcs1 = f("GameSessionQueue", &ixBJT, &mxBJT, nil, kT, &eWcs1)
+var suwM7 = s(&iuwM7, &muwM7, nil, kT, &euwM7)
+var spOgo = f("Name", &i2vrS, nil, nil, ks, &epOgo)
+var sfxPX = f("Description", &iBZJ6, nil, nil, ks, &efxPX)
+var s5vkn = f("GameSessionQueueArns", &iurZC, &murZC, nil, kL, &e5vkn)
+var sx7uP = f("RequestTimeoutSeconds", &i0khe, nil, nil, ki, &ex7uP)
+var s1RgP = f("AcceptanceTimeoutSeconds", &iz47V, nil, nil, ki, &e1RgP)
+var sE8VC = f("AcceptanceRequired", &ilg0s, nil, nil, kz, &eE8VC)
+var s0X33 = f("RuleSetName", &ik9yd, nil, nil, ks, &e0X33)
+var sJFE8 = f("NotificationTarget", &iiwg4, nil, nil, ks, &eJFE8)
+var sYvY3 = f("AdditionalPlayerCount", &iqF5r, nil, nil, ki, &eYvY3)
+var smFrd = f("CustomEventData", &iabdC, nil, &t3, ks, &emFrd)
+var sdFAY = f("GameProperties", &i68bq, &m68bq, nil, kL, &edFAY)
+var s1n89 = f("GameSessionData", &irMIa, nil, &t3, ks, &e1n89)
+var sOIYj = f("BackfillMode", &i3Bqt, &m3Bqt, nil, ke, &eOIYj)
+var sNELl = f("FlexMatchMode", &iKgBM, &mKgBM, nil, ke, &eNELl)
+var sUNZS = s(&iUNZS, &mUNZS, nil, kT, &eUNZS)
+var sPiw5 = f("Configuration", &iEXWo, &mEXWo, nil, kT, &ePiw5)
+var sK1tl = s(&iK1tl, &mK1tl, nil, kT, &eK1tl)
+var ssBlK = f("FleetId", &icMLI, nil, nil, ks, &esBlK)
+var ssqju = f("RuntimeConfiguration", &i9wXD, &m9wXD, nil, kT, &esqju)
+var sjRI6 = s(&ijRI6, &mjRI6, nil, kT, &ejRI6)
+var sZcnX = f("RuntimeConfiguration", &i9wXD, &m9wXD, nil, kT, &eZcnX)
+var sylSV = s(&iylSV, &mylSV, nil, kT, &eylSV)
+var s0n2z = f("ScriptId", &ipCFY, nil, nil, ks, &e0n2z)
+var sjz2m = f("Name", &iBZJ6, nil, nil, ks, &ejz2m)
+var sTFiK = f("Version", &iBZJ6, nil, nil, ks, &eTFiK)
+var sx6NJ = f("StorageLocation", &iKK2D, &mKK2D, nil, kT, &ex6NJ)
+var snEDK = f("ZipFile", &irP3p, nil, nil, kb, &enEDK)
+var sUfTW = s(&iUfTW, &mUfTW, nil, kT, &eUfTW)
+var skMb9 = f("Script", &irx2R, &mrx2R, nil, kT, &ekMb9)
+var suydM = s(&iuydM, &muydM, nil, kT, &euydM)
+var sPA7a = f("RuleSetBody", &ij0F3, nil, nil, ks, &ePA7a)
+var sTd1h = s(&iTd1h, &mTd1h, nil, kT, &eTd1h)
+var sDy03 = f("Valid", &ilg0s, nil, nil, kz, &eDy03)
+
+var AcceptMatch = &sffYl
+
+var ClaimGameServer = &sY99I
+
+var CreateAlias = &svstQ
+
+var CreateBuild = &sTjp6
+
+var CreateContainerFleet = &sQyxX
+
+var CreateContainerGroupDefinition = &s1SEu
+
+var CreateFleet = &sFrOj
+
+var CreateFleetLocations = &sU4bY
+
+var CreateGameServerGroup = &sqLic
+
+var CreateGameSession = &sGyaf
+
+var CreateGameSessionQueue = &sDKC0
+
+var CreateLocation = &s6Z7S
+
+var CreateMatchmakingConfiguration = &seL2s
+
+var CreateMatchmakingRuleSet = &smT3i
+
+var CreatePlayerSession = &sk0ie
+
+var CreatePlayerSessions = &szGMq
+
+var CreateScript = &sLHtG
+
+var CreateVpcPeeringAuthorization = &sR7C9
+
+var CreateVpcPeeringConnection = &sWYKF
+
+var DeleteAlias = &sqPmR
+
+var DeleteBuild = &sRA1m
+
+var DeleteContainerFleet = &sFP5y
+
+var DeleteContainerGroupDefinition = &s1u8g
+
+var DeleteFleet = &sGvjJ
+
+var DeleteFleetLocations = &sQGIY
+
+var DeleteGameServerGroup = &s0fvd
+
+var DeleteGameSessionQueue = &sRKMA
+
+var DeleteLocation = &sh4nV
+
+var DeleteMatchmakingConfiguration = &s5jhA
+
+var DeleteMatchmakingRuleSet = &szXbj
+
+var DeleteScalingPolicy = &sDEni
+
+var DeleteScript = &sVMjn
+
+var DeleteVpcPeeringAuthorization = &sNeRj
+
+var DeleteVpcPeeringConnection = &sWBvo
+
+var DeregisterCompute = &sgDmO
+
+var DeregisterGameServer = &sSSOA
+
+var DescribeAlias = &sxMKu
+
+var DescribeBuild = &saa4B
+
+var DescribeCompute = &spNaR
+
+var DescribeContainerFleet = &sv7qd
+
+var DescribeContainerGroupDefinition = &s6h7V
+
+var DescribeContainerGroupPortMappings = &sYAld
+
+var DescribeEC2InstanceLimits = &sE1pv
+
+var DescribeFleetAttributes = &sigTy
+
+var DescribeFleetCapacity = &sipbZ
+
+var DescribeFleetDeployment = &s0DPZ
+
+var DescribeFleetEvents = &sNzEf
+
+var DescribeFleetLocationAttributes = &sxgun
+
+var DescribeFleetLocationCapacity = &sqXyZ
+
+var DescribeFleetLocationUtilization = &soSnk
+
+var DescribeFleetPortSettings = &syR66
+
+var DescribeFleetUtilization = &s9Vsg
+
+var DescribeGameServer = &swjll
+
+var DescribeGameServerGroup = &saHX7
+
+var DescribeGameServerInstances = &sOyaT
+
+var DescribeGameSessionDetails = &sO0Q3
+
+var DescribeGameSessionPlacement = &s4SLM
+
+var DescribeGameSessionQueues = &s2VMi
+
+var DescribeGameSessions = &smTHy
+
+var DescribeInstances = &sYAmx
+
+var DescribeMatchmaking = &sINyd
+
+var DescribeMatchmakingConfigurations = &s8Las
+
+var DescribeMatchmakingRuleSets = &s2TN9
+
+var DescribePlayerSessions = &sAHYm
+
+var DescribeRuntimeConfiguration = &sQZET
+
+var DescribeScalingPolicies = &scM4b
+
+var DescribeScript = &sBrNs
+
+var DescribeVpcPeeringAuthorizations = &s56bd
+
+var DescribeVpcPeeringConnections = &sjpG8
+
+var GetComputeAccess = &scJDY
+
+var GetComputeAuthToken = &stw3O
+
+var GetGameSessionLogUrl = &sGowo
+
+var GetInstanceAccess = &so1Ww
+
+var GetPlayerConnectionDetails = &sZ8YJ
+
+var ListAliases = &sNM4Z
+
+var ListBuilds = &s3tqe
+
+var ListCompute = &sLTAe
+
+var ListContainerFleets = &sK0L3
+
+var ListContainerGroupDefinitions = &s4Wra
+
+var ListContainerGroupDefinitionVersions = &s03iS
+
+var ListFleetDeployments = &sv1Am
+
+var ListFleets = &sJAa1
+
+var ListGameServerGroups = &s68PZ
+
+var ListGameServers = &sue6d
+
+var ListLocations = &sHAxG
+
+var ListScripts = &sQxuw
+
+var ListTagsForResource = &sM9Sf
+
+var PutScalingPolicy = &sRUOV
+
+var RegisterCompute = &swvUT
+
+var RegisterGameServer = &sW4p7
+
+var RequestUploadCredentials = &sgNwS
+
+var ResolveAlias = &sqN8o
+
+var ResumeGameServerGroup = &sZtl0
+
+var SearchGameSessions = &sttGA
+
+var StartFleetActions = &sRiU5
+
+var StartGameSessionPlacement = &sVLqV
+
+var StartMatchBackfill = &spgm8
+
+var StartMatchmaking = &s7SAo
+
+var StopFleetActions = &siRo9
+
+var StopGameSessionPlacement = &sWcre
+
+var StopMatchmaking = &syfPz
+
+var SuspendGameServerGroup = &sTZg3
+
+var TagResource = &sTF9d
+
+var TerminateGameSession = &s8A23
+
+var UntagResource = &sdZFM
+
+var UpdateAlias = &s99uP
+
+var UpdateBuild = &s1FMs
+
+var UpdateContainerFleet = &senmv
+
+var UpdateContainerGroupDefinition = &sgtrb
+
+var UpdateFleetAttributes = &sa9pv
+
+var UpdateFleetCapacity = &sqRjK
+
+var UpdateFleetPortSettings = &smE52
+
+var UpdateGameServer = &szhkq
+
+var UpdateGameServerGroup = &sOHPu
+
+var UpdateGameSession = &smU9Q
+
+var UpdateGameSessionQueue = &scEUM
+
+var UpdateMatchmakingConfiguration = &sDnqr
+
+var UpdateRuntimeConfiguration = &sKQUQ
+
+var UpdateScript = &sSfHb
+
+var ValidateMatchmakingRuleSet = &slAKJ
+
+var _GameLift = &s7vY3
+
+var AcceptanceType = &slEac
+var AcceptanceType_ACCEPT = &sl3tL
+var AcceptanceType_REJECT = &srlwR
+
+var Alias = &sItWa
+var Alias_AliasId = &s2apX
+var Alias_Name = &sCWFE
+var Alias_AliasArn = &suHOU
+var Alias_Description = &sQ5Ae
+var Alias_RoutingStrategy = &soy4n
+var Alias_CreationTime = &sKPdt
+var Alias_LastUpdatedTime = &s2NOq
+
+var _AliasArn = &stB58
+
+var _AliasId = &spE3o
+
+var _AliasIdOrArn = &sObfU
+
+var _AliasList = &sfr3J
+var _AliasList_member = &szQ5h
+
+var _AmazonResourceName = &s5dau
+
+var AnywhereConfiguration = &sfYki
+var AnywhereConfiguration_Cost = &sIAkK
+
+var _ArnStringModel = &sf76V
+
+var AttributeValue = &sVNik
+var AttributeValue_S = &sZ7HO
+var AttributeValue_N = &sC0q3
+var AttributeValue_SL = &sWd0S
+var AttributeValue_SDM = &sM7Og
+
+var _AutoScalingGroupArn = &s9cYs
+
+var AwsCredentials = &sxzzn
+var AwsCredentials_AccessKeyId = &sGqcZ
+var AwsCredentials_SecretAccessKey = &sECgY
+var AwsCredentials_SessionToken = &s6xMb
+
+var BackfillMode = &s3Bqt
+var BackfillMode_AUTOMATIC = &sUXol
+var BackfillMode_MANUAL = &sFIAJ
+
+var BalancingStrategy = &sKKns
+var BalancingStrategy_SPOT_ONLY = &sEKMq
+var BalancingStrategy_SPOT_PREFERRED = &syLBU
+var BalancingStrategy_ON_DEMAND_ONLY = &sD2Dk
+
+var _BooleanModel = &slg0s
+
+var Build = &s85oR
+var Build_BuildId = &syaSy
+var Build_BuildArn = &s2PIV
+var Build_Name = &s2dhI
+var Build_Version = &sjFM3
+var Build_Status = &shtvh
+var Build_SizeOnDisk = &sYunF
+var Build_OperatingSystem = &sNEEe
+var Build_CreationTime = &sCIcu
+var Build_ServerSdkVersion = &sYHQB
+
+var _BuildArn = &sDVLN
+
+var _BuildId = &sF6Xv
+
+var _BuildIdOrArn = &sUXvr
+
+var _BuildList = &sTHo3
+var _BuildList_member = &sVVgf
+
+var BuildStatus = &stbCH
+var BuildStatus_INITIALIZED = &sGcmK
+var BuildStatus_READY = &saT1z
+var BuildStatus_FAILED = &sOik3
+
+var CertificateConfiguration = &sbHT5
+var CertificateConfiguration_CertificateType = &sSjeh
+
+var CertificateType = &sApBQ
+var CertificateType_Disabled = &sMo8Y
+var CertificateType_Generated = &sVD2o
+
+var ClaimFilterOption = &sh8dG
+var ClaimFilterOption_InstanceStatuses = &sqJWm
+
+var ComparisonOperatorType = &sohVK
+var ComparisonOperatorType_GreaterThanOrEqualToThreshold = &sQ1Qw
+var ComparisonOperatorType_GreaterThanThreshold = &s0xiG
+var ComparisonOperatorType_LessThanThreshold = &smfWB
+var ComparisonOperatorType_LessThanOrEqualToThreshold = &scMoY
+
+var Compute = &sDaP7
+var Compute_FleetId = &sJTK2
+var Compute_FleetArn = &sACa2
+var Compute_ComputeName = &sWtp5
+var Compute_ComputeArn = &sex14
+var Compute_IpAddress = &sDfso
+var Compute_DnsName = &si9WT
+var Compute_ComputeStatus = &soG7z
+var Compute_Location = &siU3J
+var Compute_CreationTime = &sUjCM
+var Compute_OperatingSystem = &sTXGK
+var Compute_Type = &siry2
+var Compute_GameLiftServiceSdkEndpoint = &sJx1J
+var Compute_GameLiftAgentEndpoint = &smH8L
+var Compute_InstanceId = &sVvXe
+var Compute_ContainerAttributes = &s4Fdm
+var Compute_GameServerContainerGroupDefinitionArn = &sylc2
+
+var _ComputeArn = &sJzNf
+
+var _ComputeAuthToken = &slxzX
+
+var _ComputeList = &s8lPX
+var _ComputeList_member = &s8DLX
+
+var _ComputeName = &shfi4
+
+var _ComputeNameOrArn = &sjn6s
+
+var ComputeStatus = &sUqIk
+var ComputeStatus_PENDING = &s37ew
+var ComputeStatus_ACTIVE = &sBe8Z
+var ComputeStatus_TERMINATING = &sQnXB
+var ComputeStatus_IMPAIRED = &sxf7A
+
+var ComputeType = &si1z0
+var ComputeType_EC2 = &slOBc
+var ComputeType_ANYWHERE = &spEYa
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectionPortRange = &sehJu
+var ConnectionPortRange_FromPort = &scVUf
+var ConnectionPortRange_ToPort = &scS8O
+
+var ContainerAttribute = &sQ1Hj
+var ContainerAttribute_ContainerName = &sojts
+var ContainerAttribute_ContainerRuntimeId = &s516c
+
+var _ContainerAttributes = &smB80
+var _ContainerAttributes_member = &sMUtN
+
+var _ContainerCommandStringList = &sHR9R
+var _ContainerCommandStringList_member = &si5MI
+
+var ContainerDependency = &s66fs
+var ContainerDependency_ContainerName = &s8t7n
+var ContainerDependency_Condition = &sr2UE
+
+var ContainerDependencyCondition = &sdO7z
+var ContainerDependencyCondition_START = &seFZx
+var ContainerDependencyCondition_COMPLETE = &sELtk
+var ContainerDependencyCondition_SUCCESS = &sWi0j
+var ContainerDependencyCondition_HEALTHY = &shrPM
+
+var _ContainerDependencyList = &sgjzK
+var _ContainerDependencyList_member = &s9nP8
+
+var ContainerEnvironment = &s3gdK
+var ContainerEnvironment_Name = &serpe
+var ContainerEnvironment_Value = &s0AGG
+
+var _ContainerEnvironmentList = &s70lO
+var _ContainerEnvironmentList_member = &sXbAe
+
+var ContainerFleet = &stP9d
+var ContainerFleet_FleetId = &s2RVk
+var ContainerFleet_FleetArn = &sW7L2
+var ContainerFleet_FleetRoleArn = &sPEKT
+var ContainerFleet_GameServerContainerGroupDefinitionName = &sXKvc
+var ContainerFleet_GameServerContainerGroupDefinitionArn = &sRvaR
+var ContainerFleet_PerInstanceContainerGroupDefinitionName = &svBOI
+var ContainerFleet_PerInstanceContainerGroupDefinitionArn = &spFQR
+var ContainerFleet_InstanceConnectionPortRange = &sQkGA
+var ContainerFleet_InstanceInboundPermissions = &sjrF8
+var ContainerFleet_GameServerContainerGroupsPerInstance = &smFyR
+var ContainerFleet_MaximumGameServerContainerGroupsPerInstance = &sZSYb
+var ContainerFleet_InstanceType = &sXGZ3
+var ContainerFleet_BillingType = &svuVr
+var ContainerFleet_Description = &sEJFg
+var ContainerFleet_CreationTime = &sX73m
+var ContainerFleet_MetricGroups = &sc0WL
+var ContainerFleet_NewGameSessionProtectionPolicy = &sER9f
+var ContainerFleet_GameSessionCreationLimitPolicy = &s0pgz
+var ContainerFleet_Status = &samyq
+var ContainerFleet_DeploymentDetails = &suSoY
+var ContainerFleet_LogConfiguration = &sfx14
+var ContainerFleet_LocationAttributes = &sJ3nJ
+var ContainerFleet_PlayerGatewayMode = &sh5wJ
+
+var ContainerFleetBillingType = &saGgM
+var ContainerFleetBillingType_ON_DEMAND = &sVQBq
+var ContainerFleetBillingType_SPOT = &sdQit
+
+var _ContainerFleetList = &s00RJ
+var _ContainerFleetList_member = &slpQM
+
+var ContainerFleetLocationAttributes = &sQsIX
+var ContainerFleetLocationAttributes_Location = &sByNz
+var ContainerFleetLocationAttributes_Status = &sqkUf
+var ContainerFleetLocationAttributes_PlayerGatewayStatus = &sxkwv
+
+var _ContainerFleetLocationAttributesList = &s8pil
+var _ContainerFleetLocationAttributesList_member = &s6G0e
+
+var ContainerFleetLocationStatus = &sK9pv
+var ContainerFleetLocationStatus_PENDING = &s1UPM
+var ContainerFleetLocationStatus_CREATING = &s95l0
+var ContainerFleetLocationStatus_CREATED = &skGyi
+var ContainerFleetLocationStatus_ACTIVATING = &shnHi
+var ContainerFleetLocationStatus_ACTIVE = &sCqNf
+var ContainerFleetLocationStatus_UPDATING = &s4DJq
+var ContainerFleetLocationStatus_DELETING = &ssXN7
+var ContainerFleetLocationStatus_EXPIRED = &sKQHI
+
+var ContainerFleetRemoveAttribute = &sowDA
+var ContainerFleetRemoveAttribute_PER_INSTANCE_CONTAINER_GROUP_DEFINITION = &sydU0
+
+var _ContainerFleetRemoveAttributeList = &sdw5Q
+var _ContainerFleetRemoveAttributeList_member = &sc3om
+
+var ContainerFleetStatus = &sWyUA
+var ContainerFleetStatus_PENDING = &sOctC
+var ContainerFleetStatus_CREATING = &spv5p
+var ContainerFleetStatus_CREATED = &sSihi
+var ContainerFleetStatus_ACTIVATING = &sbXlZ
+var ContainerFleetStatus_ACTIVE = &sRWKu
+var ContainerFleetStatus_UPDATING = &sFfpa
+var ContainerFleetStatus_DELETING = &sdpxU
+var ContainerFleetStatus_EXPIRED = &scr6p
+
+var ContainerGroupDefinition = &scUi5
+var ContainerGroupDefinition_ContainerGroupDefinitionArn = &ssg43
+var ContainerGroupDefinition_CreationTime = &sDTko
+var ContainerGroupDefinition_OperatingSystem = &sqiCS
+var ContainerGroupDefinition_Name = &sEThy
+var ContainerGroupDefinition_ContainerGroupType = &sIzbL
+var ContainerGroupDefinition_TotalMemoryLimitMebibytes = &sUU9G
+var ContainerGroupDefinition_TotalVcpuLimit = &skyTD
+var ContainerGroupDefinition_GameServerContainerDefinition = &sfknq
+var ContainerGroupDefinition_SupportContainerDefinitions = &s1CMN
+var ContainerGroupDefinition_VersionNumber = &sC4Y1
+var ContainerGroupDefinition_VersionDescription = &siuhN
+var ContainerGroupDefinition_Status = &s9lCx
+var ContainerGroupDefinition_StatusReason = &sGJIa
+
+var _ContainerGroupDefinitionArn = &sFYJx
+
+var _ContainerGroupDefinitionList = &sJoRR
+var _ContainerGroupDefinitionList_member = &s7y16
+
+var _ContainerGroupDefinitionName = &smyUM
+
+var _ContainerGroupDefinitionNameOrArn = &slHkq
+
+var ContainerGroupDefinitionRemoveAttribute = &sH8ij
+var ContainerGroupDefinitionRemoveAttribute_TOTAL_VCPU_LIMIT = &syDdy
+
+var _ContainerGroupDefinitionRemoveAttributeList = &s4otA
+var _ContainerGroupDefinitionRemoveAttributeList_member = &sZStc
+
+var ContainerGroupDefinitionStatus = &sHSyb
+var ContainerGroupDefinitionStatus_READY = &ssXeZ
+var ContainerGroupDefinitionStatus_COPYING = &sLBaC
+var ContainerGroupDefinitionStatus_FAILED = &scM6d
+
+var ContainerGroupPortMapping = &swYg8
+var ContainerGroupPortMapping_ContainerName = &saESa
+var ContainerGroupPortMapping_ContainerRuntimeId = &sapx8
+var ContainerGroupPortMapping_ContainerPortMappings = &s4NKa
+
+var _ContainerGroupPortMappingList = &sqda4
+var _ContainerGroupPortMappingList_member = &sDXb9
+
+var ContainerGroupType = &s289u
+var ContainerGroupType_GAME_SERVER = &syOHH
+var ContainerGroupType_PER_INSTANCE = &sdmzj
+
+var ContainerHealthCheck = &sXIVJ
+var ContainerHealthCheck_Command = &sTcfu
+var ContainerHealthCheck_Interval = &s7W8U
+var ContainerHealthCheck_Retries = &sToqj
+var ContainerHealthCheck_StartPeriod = &sE3Sr
+var ContainerHealthCheck_Timeout = &sLfW4
+
+var _ContainerHealthCheckInterval = &s4K79
+
+var _ContainerHealthCheckRetries = &sALpo
+
+var _ContainerHealthCheckStartPeriod = &sBecL
+
+var _ContainerHealthCheckTimeout = &sfdu7
+
+var ContainerIdentifier = &somaD
+var ContainerIdentifier_ContainerName = &sM08T
+var ContainerIdentifier_ContainerRuntimeId = &sO6dx
+
+var _ContainerIdentifierList = &sAXdD
+var _ContainerIdentifierList_member = &sxpJ1
+
+var _ContainerMemoryLimit = &s7Gou
+
+var ContainerMountPoint = &szAxi
+var ContainerMountPoint_InstancePath = &sDn7Q
+var ContainerMountPoint_ContainerPath = &sGIeq
+var ContainerMountPoint_AccessLevel = &snMim
+
+var ContainerMountPointAccessLevel = &sKgPg
+var ContainerMountPointAccessLevel_READ_ONLY = &s2Tij
+var ContainerMountPointAccessLevel_READ_AND_WRITE = &sx4u5
+
+var _ContainerMountPointList = &sqACW
+var _ContainerMountPointList_member = &sGvFe
+
+var _ContainerNameQueryFilter = &s6wlA
+
+var ContainerOperatingSystem = &soSyD
+var ContainerOperatingSystem_AMAZON_LINUX_2023 = &sw94Y
+
+var _ContainerPathString = &sFngv
+
+var ContainerPortConfiguration = &s9BMY
+var ContainerPortConfiguration_ContainerPortRanges = &sGAJA
+
+var ContainerPortMapping = &s0YW7
+var ContainerPortMapping_ContainerPort = &sX788
+var ContainerPortMapping_ConnectionPort = &sp2HJ
+var ContainerPortMapping_Protocol = &sici6
+
+var _ContainerPortMappingList = &sn6Li
+var _ContainerPortMappingList_member = &sUKWV
+
+var ContainerPortRange = &su2ck
+var ContainerPortRange_FromPort = &srnqo
+var ContainerPortRange_ToPort = &sFw8G
+var ContainerPortRange_Protocol = &s6EOj
+
+var _ContainerPortRangeList = &sievx
+var _ContainerPortRangeList_member = &sdFxP
+
+var _ContainerTotalMemoryLimit = &soUOT
+
+var _ContainerTotalVcpuLimit = &s1aJe
+
+var _ContainerVcpu = &smUId
+
+var _CustomEventData = &sabdC
+
+var _CustomInputLocationStringModel = &s9CNY
+
+var _CustomLocationNameOrArnModel = &sKuCl
+
+var _DeliveryDestinationArnStringModel = &sFfXb
+
+var DeploymentConfiguration = &s6RCV
+var DeploymentConfiguration_ProtectionStrategy = &sbNFz
+var DeploymentConfiguration_MinimumHealthyPercentage = &s04FX
+var DeploymentConfiguration_ImpairmentStrategy = &sLfG9
+
+var DeploymentDetails = &sroyH
+var DeploymentDetails_LatestDeploymentId = &s3vzQ
+
+var _DeploymentId = &s0tVl
+
+var DeploymentImpairmentStrategy = &sTRLt
+var DeploymentImpairmentStrategy_MAINTAIN = &s8Dio
+var DeploymentImpairmentStrategy_ROLLBACK = &stKFV
+
+var DeploymentProtectionStrategy = &sCq1b
+var DeploymentProtectionStrategy_WITH_PROTECTION = &s4M1I
+var DeploymentProtectionStrategy_IGNORE_PROTECTION = &s66UI
+
+var DeploymentStatus = &sPj2I
+var DeploymentStatus_IN_PROGRESS = &swkb7
+var DeploymentStatus_IMPAIRED = &soYQG
+var DeploymentStatus_COMPLETE = &svs3N
+var DeploymentStatus_ROLLBACK_IN_PROGRESS = &sDF3x
+var DeploymentStatus_ROLLBACK_COMPLETE = &sD3CB
+var DeploymentStatus_CANCELLED = &sHYxC
+var DeploymentStatus_PENDING = &s3Fpr
+
+var DesiredPlayerSession = &spkL9
+var DesiredPlayerSession_PlayerId = &sPk53
+var DesiredPlayerSession_PlayerData = &seuvm
+
+var _DesiredPlayerSessionList = &svQyh
+var _DesiredPlayerSessionList_member = &sRZX4
+
+var _DnsName = &sIaCg
+
+var _DnsNameInput = &sbfed
+
+var _Double = &sy7ad
+
+var _DoubleObject = &sS5Cm
+
+var EC2InstanceCounts = &sGg87
+var EC2InstanceCounts_DESIRED = &sqB0M
+var EC2InstanceCounts_MINIMUM = &s3QoG
+var EC2InstanceCounts_MAXIMUM = &sxJ9G
+var EC2InstanceCounts_PENDING = &s6ors
+var EC2InstanceCounts_ACTIVE = &sXWeU
+var EC2InstanceCounts_IDLE = &sjHdY
+var EC2InstanceCounts_TERMINATING = &sbT93
+
+var EC2InstanceLimit = &sljI2
+var EC2InstanceLimit_EC2InstanceType = &stzlH
+var EC2InstanceLimit_CurrentInstances = &seCVl
+var EC2InstanceLimit_InstanceLimit = &sIud6
+var EC2InstanceLimit_Location = &sCPfF
+
+var _EC2InstanceLimitList = &sRYGj
+var _EC2InstanceLimitList_member = &sYjqN
+
+var EC2InstanceType = &sqoey
+var EC2InstanceType_t2_micro = &stwHh
+var EC2InstanceType_t2_small = &sXfnO
+var EC2InstanceType_t2_medium = &s4ZM3
+var EC2InstanceType_t2_large = &sxc2x
+var EC2InstanceType_c3_large = &sR6Es
+var EC2InstanceType_c3_xlarge = &smCFK
+var EC2InstanceType_c3_2xlarge = &sWVkV
+var EC2InstanceType_c3_4xlarge = &sh9G1
+var EC2InstanceType_c3_8xlarge = &sG7j6
+var EC2InstanceType_c4_large = &sWZGS
+var EC2InstanceType_c4_xlarge = &s7o23
+var EC2InstanceType_c4_2xlarge = &smUw1
+var EC2InstanceType_c4_4xlarge = &sOMZl
+var EC2InstanceType_c4_8xlarge = &sN3cM
+var EC2InstanceType_c5_large = &sTv53
+var EC2InstanceType_c5_xlarge = &se3Yu
+var EC2InstanceType_c5_2xlarge = &sWHsF
+var EC2InstanceType_c5_4xlarge = &sQAGS
+var EC2InstanceType_c5_9xlarge = &sXsE8
+var EC2InstanceType_c5_12xlarge = &sIZrx
+var EC2InstanceType_c5_18xlarge = &sjS77
+var EC2InstanceType_c5_24xlarge = &siZ8a
+var EC2InstanceType_c5a_large = &s5lZx
+var EC2InstanceType_c5a_xlarge = &sqWhk
+var EC2InstanceType_c5a_2xlarge = &soaeG
+var EC2InstanceType_c5a_4xlarge = &susX4
+var EC2InstanceType_c5a_8xlarge = &sAKPb
+var EC2InstanceType_c5a_12xlarge = &s4ggh
+var EC2InstanceType_c5a_16xlarge = &s5EVf
+var EC2InstanceType_c5a_24xlarge = &st5xP
+var EC2InstanceType_r3_large = &s3XKm
+var EC2InstanceType_r3_xlarge = &sPzk5
+var EC2InstanceType_r3_2xlarge = &sAZaY
+var EC2InstanceType_r3_4xlarge = &sCvmS
+var EC2InstanceType_r3_8xlarge = &s7d0f
+var EC2InstanceType_r4_large = &sQnLL
+var EC2InstanceType_r4_xlarge = &sLWQk
+var EC2InstanceType_r4_2xlarge = &sfwWl
+var EC2InstanceType_r4_4xlarge = &sV4VV
+var EC2InstanceType_r4_8xlarge = &sbEKW
+var EC2InstanceType_r4_16xlarge = &sDpv0
+var EC2InstanceType_r5_large = &so21N
+var EC2InstanceType_r5_xlarge = &sBDp3
+var EC2InstanceType_r5_2xlarge = &spI4f
+var EC2InstanceType_r5_4xlarge = &skBoS
+var EC2InstanceType_r5_8xlarge = &s0lOb
+var EC2InstanceType_r5_12xlarge = &sKgrQ
+var EC2InstanceType_r5_16xlarge = &sXu3N
+var EC2InstanceType_r5_24xlarge = &sLE4F
+var EC2InstanceType_r5a_large = &sUMyX
+var EC2InstanceType_r5a_xlarge = &sRuRR
+var EC2InstanceType_r5a_2xlarge = &sPZNL
+var EC2InstanceType_r5a_4xlarge = &su4dW
+var EC2InstanceType_r5a_8xlarge = &snVXN
+var EC2InstanceType_r5a_12xlarge = &s429h
+var EC2InstanceType_r5a_16xlarge = &sWZs8
+var EC2InstanceType_r5a_24xlarge = &sfSqV
+var EC2InstanceType_m3_medium = &sTXsd
+var EC2InstanceType_m3_large = &slkP2
+var EC2InstanceType_m3_xlarge = &sHzCx
+var EC2InstanceType_m3_2xlarge = &s6nfV
+var EC2InstanceType_m4_large = &s2kG6
+var EC2InstanceType_m4_xlarge = &sIMdQ
+var EC2InstanceType_m4_2xlarge = &sl4lP
+var EC2InstanceType_m4_4xlarge = &shdIW
+var EC2InstanceType_m4_10xlarge = &sHNCM
+var EC2InstanceType_m5_large = &shHuj
+var EC2InstanceType_m5_xlarge = &stGPt
+var EC2InstanceType_m5_2xlarge = &sntv0
+var EC2InstanceType_m5_4xlarge = &sF9yH
+var EC2InstanceType_m5_8xlarge = &sIffK
+var EC2InstanceType_m5_12xlarge = &s0MsX
+var EC2InstanceType_m5_16xlarge = &sPg55
+var EC2InstanceType_m5_24xlarge = &sCpox
+var EC2InstanceType_m5a_large = &s3bWe
+var EC2InstanceType_m5a_xlarge = &soqHP
+var EC2InstanceType_m5a_2xlarge = &syQZd
+var EC2InstanceType_m5a_4xlarge = &sEtBX
+var EC2InstanceType_m5a_8xlarge = &s0plA
+var EC2InstanceType_m5a_12xlarge = &sNnOF
+var EC2InstanceType_m5a_16xlarge = &saXdU
+var EC2InstanceType_m5a_24xlarge = &sjIxt
+var EC2InstanceType_c5d_large = &sH92z
+var EC2InstanceType_c5d_xlarge = &saOYN
+var EC2InstanceType_c5d_2xlarge = &sMXEU
+var EC2InstanceType_c5d_4xlarge = &s5MA4
+var EC2InstanceType_c5d_9xlarge = &sZhOL
+var EC2InstanceType_c5d_12xlarge = &sxjzb
+var EC2InstanceType_c5d_18xlarge = &sKVeY
+var EC2InstanceType_c5d_24xlarge = &sFGTu
+var EC2InstanceType_c6a_large = &sjgtE
+var EC2InstanceType_c6a_xlarge = &s3gEY
+var EC2InstanceType_c6a_2xlarge = &s9mRI
+var EC2InstanceType_c6a_4xlarge = &sTQQ1
+var EC2InstanceType_c6a_8xlarge = &sPOtO
+var EC2InstanceType_c6a_12xlarge = &sx0Ls
+var EC2InstanceType_c6a_16xlarge = &snrSl
+var EC2InstanceType_c6a_24xlarge = &sQ6KT
+var EC2InstanceType_c6i_large = &sWLeg
+var EC2InstanceType_c6i_xlarge = &sQnmQ
+var EC2InstanceType_c6i_2xlarge = &sZ30a
+var EC2InstanceType_c6i_4xlarge = &skSlQ
+var EC2InstanceType_c6i_8xlarge = &sh36E
+var EC2InstanceType_c6i_12xlarge = &s6GkM
+var EC2InstanceType_c6i_16xlarge = &sAUp6
+var EC2InstanceType_c6i_24xlarge = &sWHOL
+var EC2InstanceType_r5d_large = &sAggL
+var EC2InstanceType_r5d_xlarge = &sO4Yi
+var EC2InstanceType_r5d_2xlarge = &sNtYw
+var EC2InstanceType_r5d_4xlarge = &s2yzc
+var EC2InstanceType_r5d_8xlarge = &scVC4
+var EC2InstanceType_r5d_12xlarge = &sMAud
+var EC2InstanceType_r5d_16xlarge = &sTiHx
+var EC2InstanceType_r5d_24xlarge = &ssfdh
+var EC2InstanceType_m6g_medium = &skVeq
+var EC2InstanceType_m6g_large = &swK9A
+var EC2InstanceType_m6g_xlarge = &sCjPS
+var EC2InstanceType_m6g_2xlarge = &sIDl6
+var EC2InstanceType_m6g_4xlarge = &sGhKG
+var EC2InstanceType_m6g_8xlarge = &s4aGw
+var EC2InstanceType_m6g_12xlarge = &sN2Dm
+var EC2InstanceType_m6g_16xlarge = &sQ61H
+var EC2InstanceType_c6g_medium = &sqb0B
+var EC2InstanceType_c6g_large = &sHEmV
+var EC2InstanceType_c6g_xlarge = &sKJ2p
+var EC2InstanceType_c6g_2xlarge = &szyZC
+var EC2InstanceType_c6g_4xlarge = &suJVQ
+var EC2InstanceType_c6g_8xlarge = &sNoZL
+var EC2InstanceType_c6g_12xlarge = &s0v0q
+var EC2InstanceType_c6g_16xlarge = &solgm
+var EC2InstanceType_r6g_medium = &s4MeZ
+var EC2InstanceType_r6g_large = &ssFzA
+var EC2InstanceType_r6g_xlarge = &sYMmK
+var EC2InstanceType_r6g_2xlarge = &sU11p
+var EC2InstanceType_r6g_4xlarge = &s8KJH
+var EC2InstanceType_r6g_8xlarge = &sGwla
+var EC2InstanceType_r6g_12xlarge = &sYRH2
+var EC2InstanceType_r6g_16xlarge = &sOVfK
+var EC2InstanceType_c6gn_medium = &sfg3V
+var EC2InstanceType_c6gn_large = &sLgqC
+var EC2InstanceType_c6gn_xlarge = &s0eqY
+var EC2InstanceType_c6gn_2xlarge = &s2Jan
+var EC2InstanceType_c6gn_4xlarge = &stZsJ
+var EC2InstanceType_c6gn_8xlarge = &sCeTl
+var EC2InstanceType_c6gn_12xlarge = &sABiz
+var EC2InstanceType_c6gn_16xlarge = &staOL
+var EC2InstanceType_c7g_medium = &sCxZF
+var EC2InstanceType_c7g_large = &sTMtp
+var EC2InstanceType_c7g_xlarge = &st4Vt
+var EC2InstanceType_c7g_2xlarge = &sWeoI
+var EC2InstanceType_c7g_4xlarge = &sWl7r
+var EC2InstanceType_c7g_8xlarge = &sDFp4
+var EC2InstanceType_c7g_12xlarge = &sca1n
+var EC2InstanceType_c7g_16xlarge = &s9sgH
+var EC2InstanceType_r7g_medium = &s8AgX
+var EC2InstanceType_r7g_large = &syrGt
+var EC2InstanceType_r7g_xlarge = &sEzgK
+var EC2InstanceType_r7g_2xlarge = &s653s
+var EC2InstanceType_r7g_4xlarge = &sIdcp
+var EC2InstanceType_r7g_8xlarge = &sW3lS
+var EC2InstanceType_r7g_12xlarge = &sCTJG
+var EC2InstanceType_r7g_16xlarge = &skvli
+var EC2InstanceType_m7g_medium = &sn1gJ
+var EC2InstanceType_m7g_large = &sWxcv
+var EC2InstanceType_m7g_xlarge = &sLPQV
+var EC2InstanceType_m7g_2xlarge = &s9OYV
+var EC2InstanceType_m7g_4xlarge = &syQnX
+var EC2InstanceType_m7g_8xlarge = &sTUiU
+var EC2InstanceType_m7g_12xlarge = &sX3D8
+var EC2InstanceType_m7g_16xlarge = &skPS1
+var EC2InstanceType_g5g_xlarge = &syemR
+var EC2InstanceType_g5g_2xlarge = &sw4uP
+var EC2InstanceType_g5g_4xlarge = &sjBil
+var EC2InstanceType_g5g_8xlarge = &sVxZU
+var EC2InstanceType_g5g_16xlarge = &sa8i3
+var EC2InstanceType_r6i_large = &sdic6
+var EC2InstanceType_r6i_xlarge = &sppxu
+var EC2InstanceType_r6i_2xlarge = &sP9xp
+var EC2InstanceType_r6i_4xlarge = &sprW6
+var EC2InstanceType_r6i_8xlarge = &s7dtA
+var EC2InstanceType_r6i_12xlarge = &sLmQ0
+var EC2InstanceType_r6i_16xlarge = &sgbjv
+var EC2InstanceType_c6gd_medium = &sQke9
+var EC2InstanceType_c6gd_large = &s0wAT
+var EC2InstanceType_c6gd_xlarge = &sdwZM
+var EC2InstanceType_c6gd_2xlarge = &s35MM
+var EC2InstanceType_c6gd_4xlarge = &sYVr3
+var EC2InstanceType_c6gd_8xlarge = &s7ZFO
+var EC2InstanceType_c6gd_12xlarge = &ssTne
+var EC2InstanceType_c6gd_16xlarge = &ss156
+var EC2InstanceType_c6in_large = &sw2Tg
+var EC2InstanceType_c6in_xlarge = &sYRle
+var EC2InstanceType_c6in_2xlarge = &sRqMw
+var EC2InstanceType_c6in_4xlarge = &sEIzg
+var EC2InstanceType_c6in_8xlarge = &sMw1K
+var EC2InstanceType_c6in_12xlarge = &sOKxE
+var EC2InstanceType_c6in_16xlarge = &s1Ys7
+var EC2InstanceType_c7a_medium = &scSA6
+var EC2InstanceType_c7a_large = &swHmD
+var EC2InstanceType_c7a_xlarge = &suYWa
+var EC2InstanceType_c7a_2xlarge = &sVqxm
+var EC2InstanceType_c7a_4xlarge = &skzW3
+var EC2InstanceType_c7a_8xlarge = &syjgt
+var EC2InstanceType_c7a_12xlarge = &s4LVv
+var EC2InstanceType_c7a_16xlarge = &spLWV
+var EC2InstanceType_c7gd_medium = &s81nX
+var EC2InstanceType_c7gd_large = &s5gN0
+var EC2InstanceType_c7gd_xlarge = &syDjI
+var EC2InstanceType_c7gd_2xlarge = &s6TSR
+var EC2InstanceType_c7gd_4xlarge = &sFFxK
+var EC2InstanceType_c7gd_8xlarge = &sMWyy
+var EC2InstanceType_c7gd_12xlarge = &sxtao
+var EC2InstanceType_c7gd_16xlarge = &sSH3C
+var EC2InstanceType_c7gn_medium = &sipZu
+var EC2InstanceType_c7gn_large = &sed5c
+var EC2InstanceType_c7gn_xlarge = &shhH5
+var EC2InstanceType_c7gn_2xlarge = &sceGD
+var EC2InstanceType_c7gn_4xlarge = &sQTFX
+var EC2InstanceType_c7gn_8xlarge = &skMnf
+var EC2InstanceType_c7gn_12xlarge = &s7tCN
+var EC2InstanceType_c7gn_16xlarge = &sqkmC
+var EC2InstanceType_c7i_large = &sRxnK
+var EC2InstanceType_c7i_xlarge = &sv43M
+var EC2InstanceType_c7i_2xlarge = &stLow
+var EC2InstanceType_c7i_4xlarge = &sFoaW
+var EC2InstanceType_c7i_8xlarge = &sggeQ
+var EC2InstanceType_c7i_12xlarge = &sKqYY
+var EC2InstanceType_c7i_16xlarge = &s1E4m
+var EC2InstanceType_m6a_large = &s9ORA
+var EC2InstanceType_m6a_xlarge = &sKs8g
+var EC2InstanceType_m6a_2xlarge = &sZT6t
+var EC2InstanceType_m6a_4xlarge = &sTQ8X
+var EC2InstanceType_m6a_8xlarge = &s7MJy
+var EC2InstanceType_m6a_12xlarge = &sxqlA
+var EC2InstanceType_m6a_16xlarge = &sPxte
+var EC2InstanceType_m6gd_medium = &sFsRr
+var EC2InstanceType_m6gd_large = &sSuWY
+var EC2InstanceType_m6gd_xlarge = &s9slQ
+var EC2InstanceType_m6gd_2xlarge = &soGo2
+var EC2InstanceType_m6gd_4xlarge = &sTkJ9
+var EC2InstanceType_m6gd_8xlarge = &serAp
+var EC2InstanceType_m6gd_12xlarge = &sFj2J
+var EC2InstanceType_m6gd_16xlarge = &sDzn1
+var EC2InstanceType_m6i_large = &sGr5U
+var EC2InstanceType_m6i_xlarge = &sIDCx
+var EC2InstanceType_m6i_2xlarge = &sC8uk
+var EC2InstanceType_m6i_4xlarge = &s4gRm
+var EC2InstanceType_m6i_8xlarge = &sqGtc
+var EC2InstanceType_m6i_12xlarge = &sLg9z
+var EC2InstanceType_m6i_16xlarge = &sQlR7
+var EC2InstanceType_m7a_medium = &spIy0
+var EC2InstanceType_m7a_large = &sNMr0
+var EC2InstanceType_m7a_xlarge = &sIbe5
+var EC2InstanceType_m7a_2xlarge = &sfNhL
+var EC2InstanceType_m7a_4xlarge = &smnhg
+var EC2InstanceType_m7a_8xlarge = &szfgC
+var EC2InstanceType_m7a_12xlarge = &sUXoS
+var EC2InstanceType_m7a_16xlarge = &shNYH
+var EC2InstanceType_m7gd_medium = &sdaHP
+var EC2InstanceType_m7gd_large = &srfz7
+var EC2InstanceType_m7gd_xlarge = &smgIc
+var EC2InstanceType_m7gd_2xlarge = &sZK34
+var EC2InstanceType_m7gd_4xlarge = &sX5Cp
+var EC2InstanceType_m7gd_8xlarge = &sihSz
+var EC2InstanceType_m7gd_12xlarge = &sPx4A
+var EC2InstanceType_m7gd_16xlarge = &sil73
+var EC2InstanceType_m7i_large = &s9XPx
+var EC2InstanceType_m7i_xlarge = &sbgzr
+var EC2InstanceType_m7i_2xlarge = &sBNql
+var EC2InstanceType_m7i_4xlarge = &sKEKC
+var EC2InstanceType_m7i_8xlarge = &sk8M6
+var EC2InstanceType_m7i_12xlarge = &s2yuh
+var EC2InstanceType_m7i_16xlarge = &sonz0
+var EC2InstanceType_r6gd_medium = &sTlnj
+var EC2InstanceType_r6gd_large = &s5qdv
+var EC2InstanceType_r6gd_xlarge = &sDrjn
+var EC2InstanceType_r6gd_2xlarge = &sjm91
+var EC2InstanceType_r6gd_4xlarge = &saUZ9
+var EC2InstanceType_r6gd_8xlarge = &sHeY7
+var EC2InstanceType_r6gd_12xlarge = &sg3JG
+var EC2InstanceType_r6gd_16xlarge = &sVDZd
+var EC2InstanceType_r7a_medium = &sFOFq
+var EC2InstanceType_r7a_large = &sjRqQ
+var EC2InstanceType_r7a_xlarge = &sH81c
+var EC2InstanceType_r7a_2xlarge = &samzO
+var EC2InstanceType_r7a_4xlarge = &soMKM
+var EC2InstanceType_r7a_8xlarge = &sKoGN
+var EC2InstanceType_r7a_12xlarge = &sZEJD
+var EC2InstanceType_r7a_16xlarge = &s7VRz
+var EC2InstanceType_r7gd_medium = &svjIV
+var EC2InstanceType_r7gd_large = &soiAp
+var EC2InstanceType_r7gd_xlarge = &sSKEa
+var EC2InstanceType_r7gd_2xlarge = &s2oBg
+var EC2InstanceType_r7gd_4xlarge = &s7Th9
+var EC2InstanceType_r7gd_8xlarge = &s8EUb
+var EC2InstanceType_r7gd_12xlarge = &siNRE
+var EC2InstanceType_r7gd_16xlarge = &srysu
+var EC2InstanceType_r7i_large = &s4IOC
+var EC2InstanceType_r7i_xlarge = &sonSg
+var EC2InstanceType_r7i_2xlarge = &swVDt
+var EC2InstanceType_r7i_4xlarge = &sAxqK
+var EC2InstanceType_r7i_8xlarge = &scwy0
+var EC2InstanceType_r7i_12xlarge = &sBUpX
+var EC2InstanceType_r7i_16xlarge = &sAu8U
+var EC2InstanceType_r7i_24xlarge = &s91ql
+var EC2InstanceType_r7i_48xlarge = &sR3VY
+var EC2InstanceType_c5ad_large = &s1eDU
+var EC2InstanceType_c5ad_xlarge = &sWzLH
+var EC2InstanceType_c5ad_2xlarge = &sh0GJ
+var EC2InstanceType_c5ad_4xlarge = &sWfDz
+var EC2InstanceType_c5ad_8xlarge = &sZyxA
+var EC2InstanceType_c5ad_12xlarge = &sEWht
+var EC2InstanceType_c5ad_16xlarge = &shPma
+var EC2InstanceType_c5ad_24xlarge = &sSyTT
+var EC2InstanceType_c5n_large = &s9v7f
+var EC2InstanceType_c5n_xlarge = &sZ9EK
+var EC2InstanceType_c5n_2xlarge = &smqgR
+var EC2InstanceType_c5n_4xlarge = &sJzFk
+var EC2InstanceType_c5n_9xlarge = &sqzNj
+var EC2InstanceType_c5n_18xlarge = &sYkb5
+var EC2InstanceType_r5ad_large = &scdb4
+var EC2InstanceType_r5ad_xlarge = &sgp8v
+var EC2InstanceType_r5ad_2xlarge = &sKHWi
+var EC2InstanceType_r5ad_4xlarge = &sfthI
+var EC2InstanceType_r5ad_8xlarge = &snUfM
+var EC2InstanceType_r5ad_12xlarge = &sxYYv
+var EC2InstanceType_r5ad_16xlarge = &s5biQ
+var EC2InstanceType_r5ad_24xlarge = &sJhQa
+var EC2InstanceType_c6id_large = &s6TZY
+var EC2InstanceType_c6id_xlarge = &ssIuQ
+var EC2InstanceType_c6id_2xlarge = &sqqAp
+var EC2InstanceType_c6id_4xlarge = &s0YZQ
+var EC2InstanceType_c6id_8xlarge = &suRrg
+var EC2InstanceType_c6id_12xlarge = &sNjOw
+var EC2InstanceType_c6id_16xlarge = &skPU9
+var EC2InstanceType_c6id_24xlarge = &spc7c
+var EC2InstanceType_c6id_32xlarge = &sNLBe
+var EC2InstanceType_c8g_medium = &sxw8d
+var EC2InstanceType_c8g_large = &sFIFL
+var EC2InstanceType_c8g_xlarge = &sXW63
+var EC2InstanceType_c8g_2xlarge = &sdq0O
+var EC2InstanceType_c8g_4xlarge = &sERWK
+var EC2InstanceType_c8g_8xlarge = &sSCw5
+var EC2InstanceType_c8g_12xlarge = &sintu
+var EC2InstanceType_c8g_16xlarge = &skZkK
+var EC2InstanceType_c8g_24xlarge = &sPaKU
+var EC2InstanceType_c8g_48xlarge = &sI8ay
+var EC2InstanceType_m5ad_large = &sHybQ
+var EC2InstanceType_m5ad_xlarge = &szj8K
+var EC2InstanceType_m5ad_2xlarge = &seDrR
+var EC2InstanceType_m5ad_4xlarge = &sddSX
+var EC2InstanceType_m5ad_8xlarge = &sqnmX
+var EC2InstanceType_m5ad_12xlarge = &sDXVk
+var EC2InstanceType_m5ad_16xlarge = &sOx3V
+var EC2InstanceType_m5ad_24xlarge = &soiyb
+var EC2InstanceType_m5d_large = &sc9Rk
+var EC2InstanceType_m5d_xlarge = &s3ouL
+var EC2InstanceType_m5d_2xlarge = &sK09a
+var EC2InstanceType_m5d_4xlarge = &sK5vI
+var EC2InstanceType_m5d_8xlarge = &svRu2
+var EC2InstanceType_m5d_12xlarge = &suI4w
+var EC2InstanceType_m5d_16xlarge = &st83a
+var EC2InstanceType_m5d_24xlarge = &sc1HV
+var EC2InstanceType_m5dn_large = &sGeXx
+var EC2InstanceType_m5dn_xlarge = &slYuv
+var EC2InstanceType_m5dn_2xlarge = &sKJjk
+var EC2InstanceType_m5dn_4xlarge = &sFd0t
+var EC2InstanceType_m5dn_8xlarge = &sgcU9
+var EC2InstanceType_m5dn_12xlarge = &sT7Kt
+var EC2InstanceType_m5dn_16xlarge = &sqdNZ
+var EC2InstanceType_m5dn_24xlarge = &scSaF
+var EC2InstanceType_m5n_large = &sTrth
+var EC2InstanceType_m5n_xlarge = &sLfBe
+var EC2InstanceType_m5n_2xlarge = &sJ4uU
+var EC2InstanceType_m5n_4xlarge = &scqRW
+var EC2InstanceType_m5n_8xlarge = &szxA9
+var EC2InstanceType_m5n_12xlarge = &sCIdA
+var EC2InstanceType_m5n_16xlarge = &s0OSz
+var EC2InstanceType_m5n_24xlarge = &sBrFC
+var EC2InstanceType_m6id_large = &s1mHW
+var EC2InstanceType_m6id_xlarge = &sL4Ae
+var EC2InstanceType_m6id_2xlarge = &svzjN
+var EC2InstanceType_m6id_4xlarge = &slFeP
+var EC2InstanceType_m6id_8xlarge = &sOxvU
+var EC2InstanceType_m6id_12xlarge = &sMtku
+var EC2InstanceType_m6id_16xlarge = &sSWsE
+var EC2InstanceType_m6id_24xlarge = &skpV1
+var EC2InstanceType_m6id_32xlarge = &sC8B2
+var EC2InstanceType_m6idn_large = &snmHG
+var EC2InstanceType_m6idn_xlarge = &sPbiq
+var EC2InstanceType_m6idn_2xlarge = &szbxw
+var EC2InstanceType_m6idn_4xlarge = &sVDnd
+var EC2InstanceType_m6idn_8xlarge = &snUvJ
+var EC2InstanceType_m6idn_12xlarge = &s7hNB
+var EC2InstanceType_m6idn_16xlarge = &sZz3u
+var EC2InstanceType_m6idn_24xlarge = &sCMde
+var EC2InstanceType_m6idn_32xlarge = &sJzVf
+var EC2InstanceType_m6in_large = &sf80l
+var EC2InstanceType_m6in_xlarge = &sO3eP
+var EC2InstanceType_m6in_2xlarge = &sEth1
+var EC2InstanceType_m6in_4xlarge = &sboMT
+var EC2InstanceType_m6in_8xlarge = &s2gNR
+var EC2InstanceType_m6in_12xlarge = &sppoP
+var EC2InstanceType_m6in_16xlarge = &swXQ5
+var EC2InstanceType_m6in_24xlarge = &sTHmj
+var EC2InstanceType_m6in_32xlarge = &sjK3U
+var EC2InstanceType_m8g_medium = &sneqE
+var EC2InstanceType_m8g_large = &swYw3
+var EC2InstanceType_m8g_xlarge = &sikGd
+var EC2InstanceType_m8g_2xlarge = &skR1Z
+var EC2InstanceType_m8g_4xlarge = &sPyJ4
+var EC2InstanceType_m8g_8xlarge = &sGSsj
+var EC2InstanceType_m8g_12xlarge = &smftB
+var EC2InstanceType_m8g_16xlarge = &siGVt
+var EC2InstanceType_m8g_24xlarge = &s2c6w
+var EC2InstanceType_m8g_48xlarge = &sQJ5b
+var EC2InstanceType_r5dn_large = &ss2JD
+var EC2InstanceType_r5dn_xlarge = &sRs5U
+var EC2InstanceType_r5dn_2xlarge = &st7wI
+var EC2InstanceType_r5dn_4xlarge = &sWx3W
+var EC2InstanceType_r5dn_8xlarge = &s8IhM
+var EC2InstanceType_r5dn_12xlarge = &sRLTP
+var EC2InstanceType_r5dn_16xlarge = &sOxHj
+var EC2InstanceType_r5dn_24xlarge = &s1BiF
+var EC2InstanceType_r5n_large = &sQCf5
+var EC2InstanceType_r5n_xlarge = &sfdEJ
+var EC2InstanceType_r5n_2xlarge = &scSTg
+var EC2InstanceType_r5n_4xlarge = &shKIY
+var EC2InstanceType_r5n_8xlarge = &s6KOl
+var EC2InstanceType_r5n_12xlarge = &sojJY
+var EC2InstanceType_r5n_16xlarge = &sTkeD
+var EC2InstanceType_r5n_24xlarge = &sEkSs
+var EC2InstanceType_r6a_large = &szaYB
+var EC2InstanceType_r6a_xlarge = &sraRT
+var EC2InstanceType_r6a_2xlarge = &s0UTU
+var EC2InstanceType_r6a_4xlarge = &sJ3ya
+var EC2InstanceType_r6a_8xlarge = &sNzHm
+var EC2InstanceType_r6a_12xlarge = &svqlM
+var EC2InstanceType_r6a_16xlarge = &soEhM
+var EC2InstanceType_r6a_24xlarge = &s2S0t
+var EC2InstanceType_r6a_32xlarge = &smiC0
+var EC2InstanceType_r6a_48xlarge = &se4jX
+var EC2InstanceType_r6id_large = &sAa1c
+var EC2InstanceType_r6id_xlarge = &sjAkQ
+var EC2InstanceType_r6id_2xlarge = &shGcQ
+var EC2InstanceType_r6id_4xlarge = &sYIrP
+var EC2InstanceType_r6id_8xlarge = &s751u
+var EC2InstanceType_r6id_12xlarge = &s0OhN
+var EC2InstanceType_r6id_16xlarge = &sO7rH
+var EC2InstanceType_r6id_24xlarge = &s42Uz
+var EC2InstanceType_r6id_32xlarge = &siS0a
+var EC2InstanceType_r6idn_large = &sz5sN
+var EC2InstanceType_r6idn_xlarge = &svMXa
+var EC2InstanceType_r6idn_2xlarge = &ss08O
+var EC2InstanceType_r6idn_4xlarge = &sJvjm
+var EC2InstanceType_r6idn_8xlarge = &s7WBs
+var EC2InstanceType_r6idn_12xlarge = &s5oS9
+var EC2InstanceType_r6idn_16xlarge = &snlmt
+var EC2InstanceType_r6idn_24xlarge = &scUeO
+var EC2InstanceType_r6idn_32xlarge = &sL18Z
+var EC2InstanceType_r6in_large = &sv4x9
+var EC2InstanceType_r6in_xlarge = &sku6l
+var EC2InstanceType_r6in_2xlarge = &se2Lb
+var EC2InstanceType_r6in_4xlarge = &soxIC
+var EC2InstanceType_r6in_8xlarge = &sjwuT
+var EC2InstanceType_r6in_12xlarge = &sNVbq
+var EC2InstanceType_r6in_16xlarge = &sC6hU
+var EC2InstanceType_r6in_24xlarge = &sunqX
+var EC2InstanceType_r6in_32xlarge = &sRsaO
+var EC2InstanceType_r8g_medium = &sFEQ0
+var EC2InstanceType_r8g_large = &slp2d
+var EC2InstanceType_r8g_xlarge = &sUwMv
+var EC2InstanceType_r8g_2xlarge = &se2g9
+var EC2InstanceType_r8g_4xlarge = &sWlQr
+var EC2InstanceType_r8g_8xlarge = &s0WJF
+var EC2InstanceType_r8g_12xlarge = &saCij
+var EC2InstanceType_r8g_16xlarge = &s9ZeJ
+var EC2InstanceType_r8g_24xlarge = &sqBkZ
+var EC2InstanceType_r8g_48xlarge = &sQso5
+var EC2InstanceType_m4_16xlarge = &syO4U
+var EC2InstanceType_c6a_32xlarge = &skM9Q
+var EC2InstanceType_c6a_48xlarge = &sUTv5
+var EC2InstanceType_c6i_32xlarge = &sf7El
+var EC2InstanceType_r6i_24xlarge = &sQhy4
+var EC2InstanceType_r6i_32xlarge = &sj03D
+var EC2InstanceType_c6in_24xlarge = &shGuB
+var EC2InstanceType_c6in_32xlarge = &s1RCI
+var EC2InstanceType_c7a_24xlarge = &sUi9t
+var EC2InstanceType_c7a_32xlarge = &sVCFF
+var EC2InstanceType_c7a_48xlarge = &sMiR0
+var EC2InstanceType_c7i_24xlarge = &sswS4
+var EC2InstanceType_c7i_48xlarge = &skySi
+var EC2InstanceType_m6a_24xlarge = &siTFt
+var EC2InstanceType_m6a_32xlarge = &sWZmy
+var EC2InstanceType_m6a_48xlarge = &sp21a
+var EC2InstanceType_m6i_24xlarge = &sHaa7
+var EC2InstanceType_m6i_32xlarge = &sj1AS
+var EC2InstanceType_m7a_24xlarge = &sjI7r
+var EC2InstanceType_m7a_32xlarge = &sHwXh
+var EC2InstanceType_m7a_48xlarge = &sDSwk
+var EC2InstanceType_m7i_24xlarge = &sGTIY
+var EC2InstanceType_m7i_48xlarge = &sNFsq
+var EC2InstanceType_r7a_24xlarge = &sexAT
+var EC2InstanceType_r7a_32xlarge = &scwli
+var EC2InstanceType_r7a_48xlarge = &sVqSt
+var EC2InstanceType_c8a_medium = &siMDw
+var EC2InstanceType_c8a_large = &su1lM
+var EC2InstanceType_c8a_xlarge = &sYB83
+var EC2InstanceType_c8a_2xlarge = &sq6uN
+var EC2InstanceType_c8a_4xlarge = &sBgx6
+var EC2InstanceType_c8a_8xlarge = &sELKW
+var EC2InstanceType_c8i_large = &sTodY
+var EC2InstanceType_c8i_xlarge = &sZK3V
+var EC2InstanceType_c8i_2xlarge = &s7CuZ
+var EC2InstanceType_c8i_4xlarge = &sHlrj
+var EC2InstanceType_c8i_8xlarge = &sFXkd
+var EC2InstanceType_c9g_medium = &syGah
+var EC2InstanceType_c9g_large = &sa8Ku
+var EC2InstanceType_c9g_xlarge = &sdO9T
+var EC2InstanceType_c9g_2xlarge = &svmt6
+var EC2InstanceType_c9g_4xlarge = &sFWTa
+var EC2InstanceType_c9g_8xlarge = &sQ8hz
+var EC2InstanceType_m8a_medium = &srYqp
+var EC2InstanceType_m8a_large = &sCLyL
+var EC2InstanceType_m8a_xlarge = &sNBtM
+var EC2InstanceType_m8a_2xlarge = &sfiwQ
+var EC2InstanceType_m8a_4xlarge = &s3Lse
+var EC2InstanceType_m8a_8xlarge = &sN1w3
+var EC2InstanceType_m8i_large = &swum0
+var EC2InstanceType_m8i_xlarge = &snmFt
+var EC2InstanceType_m8i_2xlarge = &seNtZ
+var EC2InstanceType_m8i_4xlarge = &s26Jo
+var EC2InstanceType_m8i_8xlarge = &spN9H
+var EC2InstanceType_m9g_medium = &sjEvi
+var EC2InstanceType_m9g_large = &soZVq
+var EC2InstanceType_m9g_xlarge = &sR1yk
+var EC2InstanceType_m9g_2xlarge = &sgUJx
+var EC2InstanceType_m9g_4xlarge = &sfWyY
+var EC2InstanceType_m9g_8xlarge = &sAuQ0
+
+var Event = &so44t
+var Event_EventId = &shjFq
+var Event_ResourceId = &scfMr
+var Event_EventCode = &sthbJ
+var Event_Message = &sPuJv
+var Event_EventTime = &sj4qB
+var Event_PreSignedLogUrl = &skW69
+var Event_Count = &sudLe
+
+var EventCode = &sHSgZ
+var EventCode_GENERIC_EVENT = &sN6tL
+var EventCode_FLEET_CREATED = &sdO2M
+var EventCode_FLEET_DELETED = &sfNwu
+var EventCode_FLEET_EXPIRED = &szfd0
+var EventCode_FLEET_SCALING_EVENT = &strMh
+var EventCode_FLEET_STATE_DOWNLOADING = &siSEO
+var EventCode_FLEET_STATE_VALIDATING = &sQqwM
+var EventCode_FLEET_STATE_BUILDING = &sLb3E
+var EventCode_FLEET_STATE_ACTIVATING = &s0RrD
+var EventCode_FLEET_STATE_ACTIVE = &snm0W
+var EventCode_FLEET_STATE_ERROR = &srmBo
+var EventCode_FLEET_STATE_PENDING = &sZeoR
+var EventCode_FLEET_STATE_CREATING = &s2hDG
+var EventCode_FLEET_STATE_CREATED = &snQ4y
+var EventCode_FLEET_STATE_UPDATING = &sALsn
+var EventCode_FLEET_INITIALIZATION_FAILED = &smVZV
+var EventCode_FLEET_BINARY_DOWNLOAD_FAILED = &sK6ro
+var EventCode_FLEET_VALIDATION_LAUNCH_PATH_NOT_FOUND = &sq6KQ
+var EventCode_FLEET_VALIDATION_EXECUTABLE_RUNTIME_FAILURE = &sAPk2
+var EventCode_FLEET_VALIDATION_TIMED_OUT = &s3gat
+var EventCode_FLEET_ACTIVATION_FAILED = &sZZ53
+var EventCode_FLEET_ACTIVATION_FAILED_NO_INSTANCES = &sbXnG
+var EventCode_FLEET_NEW_GAME_SESSION_PROTECTION_POLICY_UPDATED = &sTg2o
+var EventCode_SERVER_PROCESS_INVALID_PATH = &szzou
+var EventCode_SERVER_PROCESS_SDK_INITIALIZATION_TIMEOUT = &sGVk3
+var EventCode_SERVER_PROCESS_PROCESS_READY_TIMEOUT = &sykVt
+var EventCode_SERVER_PROCESS_CRASHED = &sLoZU
+var EventCode_SERVER_PROCESS_TERMINATED_UNHEALTHY = &s7PWW
+var EventCode_SERVER_PROCESS_FORCE_TERMINATED = &sCxyl
+var EventCode_SERVER_PROCESS_PROCESS_EXIT_TIMEOUT = &sXGFS
+var EventCode_SERVER_PROCESS_SDK_INITIALIZATION_FAILED = &suHx7
+var EventCode_SERVER_PROCESS_MISCONFIGURED_CONTAINER_PORT = &suIft
+var EventCode_GAME_SESSION_ACTIVATION_TIMEOUT = &srJnV
+var EventCode_FLEET_CREATION_EXTRACTING_BUILD = &sKbID
+var EventCode_FLEET_CREATION_RUNNING_INSTALLER = &sVkhj
+var EventCode_FLEET_CREATION_VALIDATING_RUNTIME_CONFIG = &s1EDe
+var EventCode_FLEET_VPC_PEERING_SUCCEEDED = &syONO
+var EventCode_FLEET_VPC_PEERING_FAILED = &sXace
+var EventCode_FLEET_VPC_PEERING_DELETED = &sLHkW
+var EventCode_INSTANCE_INTERRUPTED = &sQqbH
+var EventCode_INSTANCE_RECYCLED = &ssVx9
+var EventCode_INSTANCE_REPLACED_UNHEALTHY = &szv7g
+var EventCode_FLEET_CREATION_COMPLETED_INSTALLER = &s9qoe
+var EventCode_FLEET_CREATION_FAILED_INSTALLER = &sFolB
+var EventCode_COMPUTE_LOG_UPLOAD_FAILED = &sJEHf
+var EventCode_GAME_SERVER_CONTAINER_GROUP_CRASHED = &spEOJ
+var EventCode_PER_INSTANCE_CONTAINER_GROUP_CRASHED = &ss9Rx
+var EventCode_GAME_SERVER_CONTAINER_GROUP_REPLACED_UNHEALTHY = &sPfDa
+var EventCode_LOCATION_STATE_PENDING = &saYAh
+var EventCode_LOCATION_STATE_CREATING = &sx8NT
+var EventCode_LOCATION_STATE_CREATED = &sXV8o
+var EventCode_LOCATION_STATE_ACTIVATING = &sFLLO
+var EventCode_LOCATION_STATE_ACTIVE = &snAQR
+var EventCode_LOCATION_STATE_UPDATING = &sHLg4
+var EventCode_LOCATION_STATE_ERROR = &sF19v
+var EventCode_LOCATION_STATE_DELETING = &sdbdf
+var EventCode_LOCATION_STATE_DELETED = &sM01M
+
+var _EventCount = &sOA8O
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var FilterConfiguration = &szLpD
+var FilterConfiguration_AllowedLocations = &srXVe
+
+var FilterInstanceStatus = &sXrWN
+var FilterInstanceStatus_ACTIVE = &sn1p9
+var FilterInstanceStatus_DRAINING = &sgRl9
+
+var _FilterInstanceStatuses = &skdH5
+var _FilterInstanceStatuses_member = &sVbMH
+
+var FleetAction = &saOiX
+var FleetAction_AutoScaling = &sVkXF
+
+var _FleetActionList = &spH6Y
+var _FleetActionList_member = &sIhUd
+
+var _FleetArn = &sXvSV
+
+var FleetAttributes = &sXuHA
+var FleetAttributes_FleetId = &sdibY
+var FleetAttributes_FleetArn = &s3ZP0
+var FleetAttributes_FleetType = &saDaY
+var FleetAttributes_InstanceType = &s9zzv
+var FleetAttributes_Description = &sNVfd
+var FleetAttributes_Name = &swmWL
+var FleetAttributes_CreationTime = &sy1vC
+var FleetAttributes_TerminationTime = &sMqYl
+var FleetAttributes_Status = &syYmy
+var FleetAttributes_BuildId = &srf5v
+var FleetAttributes_BuildArn = &sVmVp
+var FleetAttributes_ScriptId = &sx5aI
+var FleetAttributes_ScriptArn = &sZ829
+var FleetAttributes_ServerLaunchPath = &sMu7r
+var FleetAttributes_ServerLaunchParameters = &s0QOC
+var FleetAttributes_LogPaths = &szw5j
+var FleetAttributes_NewGameSessionProtectionPolicy = &sTLC3
+var FleetAttributes_OperatingSystem = &stdG8
+var FleetAttributes_ResourceCreationLimitPolicy = &s3ilt
+var FleetAttributes_MetricGroups = &sJXKn
+var FleetAttributes_StoppedActions = &sFaxe
+var FleetAttributes_InstanceRoleArn = &sYaxh
+var FleetAttributes_CertificateConfiguration = &snMtD
+var FleetAttributes_ComputeType = &sWTwn
+var FleetAttributes_AnywhereConfiguration = &sdnOA
+var FleetAttributes_InstanceRoleCredentialsProvider = &sTETq
+var FleetAttributes_PlayerGatewayMode = &s2XSF
+var FleetAttributes_PlayerGatewayConfiguration = &sD9vX
+
+var _FleetAttributesList = &sm8PZ
+var _FleetAttributesList_member = &sfu0P
+
+var _FleetBinaryArn = &se0Ir
+
+var FleetCapacity = &snKLp
+var FleetCapacity_FleetId = &snE0q
+var FleetCapacity_FleetArn = &sX3HK
+var FleetCapacity_InstanceType = &sHaAT
+var FleetCapacity_InstanceCounts = &sy7yq
+var FleetCapacity_Location = &sge1k
+var FleetCapacity_GameServerContainerGroupCounts = &ss4kn
+var FleetCapacity_ManagedCapacityConfiguration = &szWeF
+
+var FleetCapacityExceededException = &sexke
+var FleetCapacityExceededException_Message = &saO0w
+
+var _FleetCapacityList = &sJCgi
+var _FleetCapacityList_member = &sk2gO
+
+var FleetDeployment = &sFXDl
+var FleetDeployment_DeploymentId = &sVgc1
+var FleetDeployment_FleetId = &sNy8c
+var FleetDeployment_GameServerBinaryArn = &soEzp
+var FleetDeployment_RollbackGameServerBinaryArn = &sxfWZ
+var FleetDeployment_PerInstanceBinaryArn = &s4aFs
+var FleetDeployment_RollbackPerInstanceBinaryArn = &sHn8r
+var FleetDeployment_DeploymentStatus = &sI3F5
+var FleetDeployment_DeploymentConfiguration = &sSleR
+var FleetDeployment_CreationTime = &sH6I2
+
+var _FleetDeployments = &sCQ0X
+var _FleetDeployments_member = &sWAXM
+
+var _FleetId = &sgFJB
+
+var _FleetIdList = &sPaEo
+var _FleetIdList_member = &s7yj5
+
+var _FleetIdOrArn = &scMLI
+
+var _FleetIdOrArnList = &s19np
+var _FleetIdOrArnList_member = &s1pJo
+
+var FleetStatus = &sgg4d
+var FleetStatus_NEW = &suotg
+var FleetStatus_DOWNLOADING = &sJtSn
+var FleetStatus_VALIDATING = &sfaDM
+var FleetStatus_BUILDING = &s4GJE
+var FleetStatus_ACTIVATING = &sRrbm
+var FleetStatus_ACTIVE = &sL2m6
+var FleetStatus_DELETING = &sI9qo
+var FleetStatus_ERROR = &s7NZr
+var FleetStatus_TERMINATED = &sQWdz
+var FleetStatus_NOT_FOUND = &sDDr3
+var FleetStatus_EXPIRED = &strvv
+
+var FleetType = &sUlBT
+var FleetType_OnDemand = &sEXGW
+var FleetType_Spot = &sLevy
+
+var FleetUtilization = &sxiuy
+var FleetUtilization_FleetId = &sinxc
+var FleetUtilization_FleetArn = &s3AT0
+var FleetUtilization_ActiveServerProcessCount = &sChMD
+var FleetUtilization_ActiveGameSessionCount = &sTTTq
+var FleetUtilization_CurrentPlayerSessionCount = &smpLP
+var FleetUtilization_MaximumPlayerSessionCount = &sJI8V
+var FleetUtilization_Location = &suEU8
+
+var _FleetUtilizationList = &sBSuZ
+var _FleetUtilizationList_member = &s2aG0
+
+var FlexMatchMode = &sKgBM
+var FlexMatchMode_STANDALONE = &stgHA
+var FlexMatchMode_WITH_QUEUE = &scWXK
+
+var _Float = &sCA4B
+
+var _FreeText = &s1gvS
+
+var _GameLiftAgentEndpointOutput = &sj92l
+
+var _GameLiftServiceSdkEndpointOutput = &swtJU
+
+var GameProperty = &sD41l
+var GameProperty_Key = &s0nZs
+var GameProperty_Value = &sWCiX
+
+var _GamePropertyKey = &sVXEQ
+
+var _GamePropertyList = &s68bq
+var _GamePropertyList_member = &siFOO
+
+var _GamePropertyValue = &sPLpl
+
+var GameServer = &sWKOM
+var GameServer_GameServerGroupName = &s2Ndn
+var GameServer_GameServerGroupArn = &sSsKT
+var GameServer_GameServerId = &sSU3n
+var GameServer_InstanceId = &sD3rn
+var GameServer_ConnectionInfo = &s7kz3
+var GameServer_GameServerData = &srQ2N
+var GameServer_ClaimStatus = &sPfk0
+var GameServer_UtilizationStatus = &sepvU
+var GameServer_RegistrationTime = &sbv8X
+var GameServer_LastClaimTime = &sgcWp
+var GameServer_LastHealthCheckTime = &stM0d
+
+var GameServerClaimStatus = &s7v5H
+var GameServerClaimStatus_CLAIMED = &s2bhk
+
+var _GameServerConnectionInfo = &sN8CS
+
+var GameServerContainerDefinition = &sRqan
+var GameServerContainerDefinition_ContainerName = &sTMTH
+var GameServerContainerDefinition_DependsOn = &sk9cm
+var GameServerContainerDefinition_MountPoints = &sv8Il
+var GameServerContainerDefinition_EnvironmentOverride = &swn8E
+var GameServerContainerDefinition_ImageUri = &s8BGy
+var GameServerContainerDefinition_PortConfiguration = &sOAtZ
+var GameServerContainerDefinition_ResolvedImageDigest = &sbLxj
+var GameServerContainerDefinition_ServerSdkVersion = &sHoJO
+var GameServerContainerDefinition_LinuxCapabilities = &s01rc
+var GameServerContainerDefinition_Vcpu = &sbpZN
+
+var GameServerContainerDefinitionInput = &sc4qO
+var GameServerContainerDefinitionInput_ContainerName = &s4x0k
+var GameServerContainerDefinitionInput_DependsOn = &ssg58
+var GameServerContainerDefinitionInput_MountPoints = &s64MN
+var GameServerContainerDefinitionInput_EnvironmentOverride = &sUma9
+var GameServerContainerDefinitionInput_ImageUri = &sZW1l
+var GameServerContainerDefinitionInput_PortConfiguration = &sFlYp
+var GameServerContainerDefinitionInput_ServerSdkVersion = &sgKbI
+var GameServerContainerDefinitionInput_LinuxCapabilities = &scF0Y
+var GameServerContainerDefinitionInput_Vcpu = &sMZPv
+
+var GameServerContainerGroupCounts = &sddNS
+var GameServerContainerGroupCounts_PENDING = &sTvuP
+var GameServerContainerGroupCounts_ACTIVE = &seQzX
+var GameServerContainerGroupCounts_IDLE = &sppGi
+var GameServerContainerGroupCounts_TERMINATING = &sV2d2
+
+var _GameServerContainerGroupsPerInstance = &sRhkJ
+
+var _GameServerData = &sXG6w
+
+var GameServerGroup = &sEfBh
+var GameServerGroup_GameServerGroupName = &s5hXW
+var GameServerGroup_GameServerGroupArn = &sEogr
+var GameServerGroup_RoleArn = &sMJSc
+var GameServerGroup_InstanceDefinitions = &sOPRa
+var GameServerGroup_BalancingStrategy = &sowic
+var GameServerGroup_GameServerProtectionPolicy = &sTUw6
+var GameServerGroup_AutoScalingGroupArn = &sbxUJ
+var GameServerGroup_Status = &sCoZP
+var GameServerGroup_StatusReason = &s8ka2
+var GameServerGroup_SuspendedActions = &scyLj
+var GameServerGroup_CreationTime = &szHI5
+var GameServerGroup_LastUpdatedTime = &sW3Mq
+
+var GameServerGroupAction = &sqxId
+var GameServerGroupAction_REPLACE_INSTANCE_TYPES = &srq82
+
+var _GameServerGroupActions = &sNacO
+var _GameServerGroupActions_member = &sStlC
+
+var _GameServerGroupArn = &sMi3S
+
+var GameServerGroupAutoScalingPolicy = &sxRkI
+var GameServerGroupAutoScalingPolicy_EstimatedInstanceWarmup = &s3imS
+var GameServerGroupAutoScalingPolicy_TargetTrackingConfiguration = &s9DFt
+
+var GameServerGroupDeleteOption = &sULBL
+var GameServerGroupDeleteOption_SAFE_DELETE = &sS708
+var GameServerGroupDeleteOption_FORCE_DELETE = &sGDam
+var GameServerGroupDeleteOption_RETAIN = &s7NDh
+
+var GameServerGroupInstanceType = &si42z
+var GameServerGroupInstanceType_c4_large = &sdd7c
+var GameServerGroupInstanceType_c4_xlarge = &sG3aL
+var GameServerGroupInstanceType_c4_2xlarge = &s0FBc
+var GameServerGroupInstanceType_c4_4xlarge = &sGQ9x
+var GameServerGroupInstanceType_c4_8xlarge = &sWoYl
+var GameServerGroupInstanceType_c5_large = &sYjFc
+var GameServerGroupInstanceType_c5_xlarge = &s38xH
+var GameServerGroupInstanceType_c5_2xlarge = &scR39
+var GameServerGroupInstanceType_c5_4xlarge = &sSzAf
+var GameServerGroupInstanceType_c5_9xlarge = &sjc2c
+var GameServerGroupInstanceType_c5_12xlarge = &sFc2v
+var GameServerGroupInstanceType_c5_18xlarge = &sDcSX
+var GameServerGroupInstanceType_c5_24xlarge = &sDKRn
+var GameServerGroupInstanceType_c5a_large = &s5YGi
+var GameServerGroupInstanceType_c5a_xlarge = &s00QU
+var GameServerGroupInstanceType_c5a_2xlarge = &sB83l
+var GameServerGroupInstanceType_c5a_4xlarge = &sfwBs
+var GameServerGroupInstanceType_c5a_8xlarge = &srvXm
+var GameServerGroupInstanceType_c5a_12xlarge = &sg5DC
+var GameServerGroupInstanceType_c5a_16xlarge = &sHYTA
+var GameServerGroupInstanceType_c5a_24xlarge = &s1IQC
+var GameServerGroupInstanceType_c6g_medium = &s9E6p
+var GameServerGroupInstanceType_c6g_large = &scTL1
+var GameServerGroupInstanceType_c6g_xlarge = &smude
+var GameServerGroupInstanceType_c6g_2xlarge = &sJjcd
+var GameServerGroupInstanceType_c6g_4xlarge = &stWDi
+var GameServerGroupInstanceType_c6g_8xlarge = &shqKX
+var GameServerGroupInstanceType_c6g_12xlarge = &sis7s
+var GameServerGroupInstanceType_c6g_16xlarge = &sjf4M
+var GameServerGroupInstanceType_r4_large = &swBLJ
+var GameServerGroupInstanceType_r4_xlarge = &s8zUF
+var GameServerGroupInstanceType_r4_2xlarge = &sz6fK
+var GameServerGroupInstanceType_r4_4xlarge = &sXNaw
+var GameServerGroupInstanceType_r4_8xlarge = &suqnN
+var GameServerGroupInstanceType_r4_16xlarge = &sRQX9
+var GameServerGroupInstanceType_r5_large = &sqxth
+var GameServerGroupInstanceType_r5_xlarge = &sUKVF
+var GameServerGroupInstanceType_r5_2xlarge = &sqMFp
+var GameServerGroupInstanceType_r5_4xlarge = &sJRqn
+var GameServerGroupInstanceType_r5_8xlarge = &sz0uX
+var GameServerGroupInstanceType_r5_12xlarge = &slUio
+var GameServerGroupInstanceType_r5_16xlarge = &szae4
+var GameServerGroupInstanceType_r5_24xlarge = &sy3OI
+var GameServerGroupInstanceType_r5a_large = &s2Ht4
+var GameServerGroupInstanceType_r5a_xlarge = &sQS5P
+var GameServerGroupInstanceType_r5a_2xlarge = &sTJEj
+var GameServerGroupInstanceType_r5a_4xlarge = &sc9Xk
+var GameServerGroupInstanceType_r5a_8xlarge = &snqW9
+var GameServerGroupInstanceType_r5a_12xlarge = &sxAE3
+var GameServerGroupInstanceType_r5a_16xlarge = &sSrAB
+var GameServerGroupInstanceType_r5a_24xlarge = &sv61U
+var GameServerGroupInstanceType_r6g_medium = &s4oim
+var GameServerGroupInstanceType_r6g_large = &s6aL9
+var GameServerGroupInstanceType_r6g_xlarge = &sIumi
+var GameServerGroupInstanceType_r6g_2xlarge = &sJ9cM
+var GameServerGroupInstanceType_r6g_4xlarge = &s85Tp
+var GameServerGroupInstanceType_r6g_8xlarge = &sZQm7
+var GameServerGroupInstanceType_r6g_12xlarge = &so1Wo
+var GameServerGroupInstanceType_r6g_16xlarge = &sgoV3
+var GameServerGroupInstanceType_m4_large = &sjMGl
+var GameServerGroupInstanceType_m4_xlarge = &sDx7y
+var GameServerGroupInstanceType_m4_2xlarge = &sY0Sg
+var GameServerGroupInstanceType_m4_4xlarge = &sUzOo
+var GameServerGroupInstanceType_m4_10xlarge = &s1Nl6
+var GameServerGroupInstanceType_m5_large = &srHVa
+var GameServerGroupInstanceType_m5_xlarge = &sbT1F
+var GameServerGroupInstanceType_m5_2xlarge = &s5DjR
+var GameServerGroupInstanceType_m5_4xlarge = &sDPP5
+var GameServerGroupInstanceType_m5_8xlarge = &sU8Wz
+var GameServerGroupInstanceType_m5_12xlarge = &s4WKz
+var GameServerGroupInstanceType_m5_16xlarge = &sTWGf
+var GameServerGroupInstanceType_m5_24xlarge = &sQWu0
+var GameServerGroupInstanceType_m5a_large = &sA2wK
+var GameServerGroupInstanceType_m5a_xlarge = &sDn5i
+var GameServerGroupInstanceType_m5a_2xlarge = &suMEj
+var GameServerGroupInstanceType_m5a_4xlarge = &sM6Q8
+var GameServerGroupInstanceType_m5a_8xlarge = &skvhw
+var GameServerGroupInstanceType_m5a_12xlarge = &sPVck
+var GameServerGroupInstanceType_m5a_16xlarge = &szKWy
+var GameServerGroupInstanceType_m5a_24xlarge = &sjUQU
+var GameServerGroupInstanceType_m6g_medium = &sbzab
+var GameServerGroupInstanceType_m6g_large = &sBZSi
+var GameServerGroupInstanceType_m6g_xlarge = &sV79z
+var GameServerGroupInstanceType_m6g_2xlarge = &sqhT1
+var GameServerGroupInstanceType_m6g_4xlarge = &syd4I
+var GameServerGroupInstanceType_m6g_8xlarge = &sZHoR
+var GameServerGroupInstanceType_m6g_12xlarge = &syvlK
+var GameServerGroupInstanceType_m6g_16xlarge = &sVFvZ
+
+var _GameServerGroupName = &s7Gfw
+
+var _GameServerGroupNameOrArn = &sL2i0
+
+var _GameServerGroups = &shGAy
+var _GameServerGroups_member = &sSubh
+
+var GameServerGroupStatus = &sDkPv
+var GameServerGroupStatus_NEW = &shn40
+var GameServerGroupStatus_ACTIVATING = &s1JHE
+var GameServerGroupStatus_ACTIVE = &sStOk
+var GameServerGroupStatus_DELETE_SCHEDULED = &smBoQ
+var GameServerGroupStatus_DELETING = &seOLo
+var GameServerGroupStatus_DELETED = &scgRE
+var GameServerGroupStatus_ERROR = &s3pjf
+
+var GameServerHealthCheck = &s3GpX
+var GameServerHealthCheck_HEALTHY = &sH5i2
+
+var _GameServerId = &s7LIW
+
+var GameServerInstance = &sU5xb
+var GameServerInstance_GameServerGroupName = &sCMGG
+var GameServerInstance_GameServerGroupArn = &sfD8B
+var GameServerInstance_InstanceId = &s84Nb
+var GameServerInstance_InstanceStatus = &shomO
+
+var _GameServerInstanceId = &s3TUJ
+
+var _GameServerInstanceIds = &so6qp
+var _GameServerInstanceIds_member = &sWBE3
+
+var _GameServerInstances = &se16h
+var _GameServerInstances_member = &svgDU
+
+var GameServerInstanceStatus = &sS4mO
+var GameServerInstanceStatus_ACTIVE = &scmof
+var GameServerInstanceStatus_DRAINING = &so4N2
+var GameServerInstanceStatus_SPOT_TERMINATING = &sF46S
+
+var GameServerIpProtocolSupported = &syNm5
+var GameServerIpProtocolSupported_IPv4 = &sbNVx
+var GameServerIpProtocolSupported_DUAL_STACK = &sHRrS
+
+var GameServerProtectionPolicy = &saaeY
+var GameServerProtectionPolicy_NO_PROTECTION = &sNmZI
+var GameServerProtectionPolicy_FULL_PROTECTION = &szLye
+
+var _GameServers = &srV80
+var _GameServers_member = &sLQIT
+
+var GameServerUtilizationStatus = &sWUB1
+var GameServerUtilizationStatus_AVAILABLE = &svDr8
+var GameServerUtilizationStatus_UTILIZED = &slnbd
+
+var GameSession = &sTkyh
+var GameSession_GameSessionId = &sBNU5
+var GameSession_Name = &stPp7
+var GameSession_FleetId = &sj7Ne
+var GameSession_FleetArn = &sN7QI
+var GameSession_CreationTime = &svXa5
+var GameSession_TerminationTime = &sJOiH
+var GameSession_CurrentPlayerSessionCount = &sxVTk
+var GameSession_MaximumPlayerSessionCount = &sIPo0
+var GameSession_Status = &slwgd
+var GameSession_StatusReason = &scrqO
+var GameSession_GameProperties = &sbmA7
+var GameSession_IpAddress = &s4Dmc
+var GameSession_DnsName = &si4FB
+var GameSession_Port = &syVx5
+var GameSession_PlayerSessionCreationPolicy = &sVeJj
+var GameSession_CreatorId = &sfSQM
+var GameSession_GameSessionData = &sojJt
+var GameSession_MatchmakerData = &slcKk
+var GameSession_Location = &s3Z1O
+var GameSession_ComputeName = &sjGFz
+var GameSession_PlayerGatewayStatus = &sFPYH
+
+var _GameSessionActivationTimeoutSeconds = &sR7NP
+
+var GameSessionConnectionInfo = &sPYYe
+var GameSessionConnectionInfo_GameSessionArn = &sIdkI
+var GameSessionConnectionInfo_IpAddress = &s6Un9
+var GameSessionConnectionInfo_DnsName = &swLYO
+var GameSessionConnectionInfo_Port = &shvkV
+var GameSessionConnectionInfo_MatchedPlayerSessions = &sTe8g
+var GameSessionConnectionInfo_PlayerGatewayStatus = &sI3NI
+
+var GameSessionCreationLimitPolicy = &sWLGL
+var GameSessionCreationLimitPolicy_NewGameSessionsPerCreator = &sRiLy
+var GameSessionCreationLimitPolicy_PolicyPeriodInMinutes = &scWKd
+
+var _GameSessionData = &srMIa
+
+var GameSessionDetail = &s1jW8
+var GameSessionDetail_GameSession = &sb6vf
+var GameSessionDetail_ProtectionPolicy = &spcsl
+
+var _GameSessionDetailList = &snpAB
+var _GameSessionDetailList_member = &sRcOe
+
+var GameSessionFullException = &sBEqo
+var GameSessionFullException_Message = &sDFmo
+
+var _GameSessionList = &sPIxq
+var _GameSessionList_member = &sqteF
+
+var GameSessionPlacement = &s2TXE
+var GameSessionPlacement_PlacementId = &sroqR
+var GameSessionPlacement_GameSessionQueueName = &sU2pP
+var GameSessionPlacement_Status = &s0um1
+var GameSessionPlacement_GameProperties = &sWcmC
+var GameSessionPlacement_MaximumPlayerSessionCount = &sbxwk
+var GameSessionPlacement_GameSessionName = &srp2D
+var GameSessionPlacement_GameSessionId = &sVXWd
+var GameSessionPlacement_GameSessionArn = &sXYmH
+var GameSessionPlacement_GameSessionRegion = &scfUv
+var GameSessionPlacement_PlayerLatencies = &sewLk
+var GameSessionPlacement_StartTime = &sKnOR
+var GameSessionPlacement_EndTime = &sNdfb
+var GameSessionPlacement_IpAddress = &snhZn
+var GameSessionPlacement_DnsName = &sInJM
+var GameSessionPlacement_Port = &sYVG6
+var GameSessionPlacement_PlacedPlayerSessions = &swvPp
+var GameSessionPlacement_GameSessionData = &sIB4l
+var GameSessionPlacement_MatchmakerData = &skhyJ
+var GameSessionPlacement_PriorityConfigurationOverride = &sVeGP
+var GameSessionPlacement_PlayerGatewayStatus = &stMvU
+
+var GameSessionPlacementState = &sTxPm
+var GameSessionPlacementState_PENDING = &sH3EG
+var GameSessionPlacementState_FULFILLED = &slsyc
+var GameSessionPlacementState_CANCELLED = &sjckC
+var GameSessionPlacementState_TIMED_OUT = &sAmzx
+var GameSessionPlacementState_FAILED = &sxaKw
+
+var GameSessionQueue = &sxBJT
+var GameSessionQueue_Name = &s4dHm
+var GameSessionQueue_GameSessionQueueArn = &syuTR
+var GameSessionQueue_TimeoutInSeconds = &speQI
+var GameSessionQueue_PlayerLatencyPolicies = &s2uzv
+var GameSessionQueue_Destinations = &sXi1Z
+var GameSessionQueue_FilterConfiguration = &s9udj
+var GameSessionQueue_PriorityConfiguration = &sVWu3
+var GameSessionQueue_CustomEventData = &sbIIr
+var GameSessionQueue_NotificationTarget = &sMa9w
+var GameSessionQueue_LogConfiguration = &sXAlE
+
+var _GameSessionQueueArn = &s9CDy
+
+var GameSessionQueueDestination = &swgCb
+var GameSessionQueueDestination_DestinationArn = &s8ddT
+
+var _GameSessionQueueDestinationList = &sVzTz
+var _GameSessionQueueDestinationList_member = &sb9Rw
+
+var _GameSessionQueueList = &ssOjg
+var _GameSessionQueueList_member = &sIHsd
+
+var GameSessionQueueLogConfiguration = &sGV1P
+var GameSessionQueueLogConfiguration_DeliveryDestinations = &sAYIT
+
+var _GameSessionQueueName = &stG3x
+
+var _GameSessionQueueNameOrArn = &sIHP7
+
+var _GameSessionQueueNameOrArnList = &symAk
+var _GameSessionQueueNameOrArnList_member = &s75VU
+
+var GameSessionStatus = &shDRP
+var GameSessionStatus_ACTIVE = &swK8b
+var GameSessionStatus_ACTIVATING = &sNs9t
+var GameSessionStatus_TERMINATED = &smUY9
+var GameSessionStatus_TERMINATING = &s09RR
+var GameSessionStatus_ERROR = &snhDF
+
+var GameSessionStatusReason = &sfNVv
+var GameSessionStatusReason_INTERRUPTED = &s8h7e
+var GameSessionStatusReason_TRIGGERED_ON_PROCESS_TERMINATE = &sw79q
+var GameSessionStatusReason_FORCE_TERMINATED = &sTBm2
+
+var _IamRoleArn = &sXW48
+
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_Message = &sTT2m
+
+var _IdStringModel = &soggW
+
+var _ImageUriString = &sKQYX
+
+var Instance = &skKj0
+var Instance_FleetId = &sYZoF
+var Instance_FleetArn = &sckDd
+var Instance_InstanceId = &s3GTK
+var Instance_IpAddress = &skI2W
+var Instance_DnsName = &sEV49
+var Instance_OperatingSystem = &sXVec
+var Instance_Type = &sMJmm
+var Instance_Status = &siPJN
+var Instance_CreationTime = &sbWiV
+var Instance_Location = &sqcx9
+
+var InstanceAccess = &sxKsC
+var InstanceAccess_FleetId = &s3yIw
+var InstanceAccess_InstanceId = &shvXZ
+var InstanceAccess_IpAddress = &sIZkV
+var InstanceAccess_OperatingSystem = &s5Lw0
+var InstanceAccess_Credentials = &sDaPx
+
+var InstanceCredentials = &s6j8I
+var InstanceCredentials_UserName = &sEViM
+var InstanceCredentials_Secret = &siwiA
+
+var InstanceDefinition = &s6SwU
+var InstanceDefinition_InstanceType = &slpNC
+var InstanceDefinition_WeightedCapacity = &swFwm
+
+var _InstanceDefinitions = &sq1lM
+var _InstanceDefinitions_member = &s2El6
+
+var _InstanceId = &sIBhK
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var _InstancePathString = &sGjA4
+
+var InstanceRoleCredentialsProvider = &sgCmU
+var InstanceRoleCredentialsProvider_SHARED_CREDENTIAL_FILE = &sKyRx
+
+var InstanceStatus = &sgriZ
+var InstanceStatus_PENDING = &sXLxs
+var InstanceStatus_ACTIVE = &sGO2z
+var InstanceStatus_TERMINATING = &sedGt
+
+var _Integer = &saffA
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidFleetStatusException = &sKP4i
+var InvalidFleetStatusException_Message = &shtNz
+
+var InvalidGameSessionStatusException = &shaWb
+var InvalidGameSessionStatusException_Message = &sUFm9
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _IpAddress = &so9yo
+
+var IpPermission = &saDJr
+var IpPermission_FromPort = &sZihI
+var IpPermission_ToPort = &sNjHC
+var IpPermission_IpRange = &sw2kF
+var IpPermission_Protocol = &sX9mI
+
+var _IpPermissionsList = &s4GS6
+var _IpPermissionsList_member = &szg1x
+
+var IpProtocol = &sT6Mg
+var IpProtocol_TCP = &sHwWI
+var IpProtocol_UDP = &suM3Y
+
+var _IpRange = &slQxV
+
+var _LargeGameSessionData = &shaVt
+
+var _LatencyMap = &sZDbb
+var _LatencyMap_key = &sK3Nk
+var _LatencyMap_value = &sB3VA
+
+var _LaunchParametersStringModel = &sKldR
+
+var _LaunchPathStringModel = &s0AOg
+
+var _LaunchTemplateId = &spo1o
+
+var _LaunchTemplateName = &sYaXn
+
+var LaunchTemplateSpecification = &sq0sB
+var LaunchTemplateSpecification_LaunchTemplateId = &sWaj4
+var LaunchTemplateSpecification_LaunchTemplateName = &szZDc
+var LaunchTemplateSpecification_Version = &sJiYx
+
+var _LaunchTemplateVersion = &sZiYz
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var LinuxCapabilities = &sRosO
+var LinuxCapabilities_Include = &sgcSW
+
+var LinuxCapability = &s09Dt
+var LinuxCapability_AUDIT_CONTROL = &sk2rL
+var LinuxCapability_AUDIT_WRITE = &sn7XM
+var LinuxCapability_BLOCK_SUSPEND = &s1ce6
+var LinuxCapability_CHOWN = &sLzcg
+var LinuxCapability_DAC_OVERRIDE = &sihbX
+var LinuxCapability_DAC_READ_SEARCH = &saPnw
+var LinuxCapability_FOWNER = &seGUH
+var LinuxCapability_FSETID = &szVee
+var LinuxCapability_IPC_LOCK = &sMnUN
+var LinuxCapability_IPC_OWNER = &sBwvg
+var LinuxCapability_KILL = &sb2Ci
+var LinuxCapability_LEASE = &s2G2u
+var LinuxCapability_LINUX_IMMUTABLE = &segD7
+var LinuxCapability_MAC_ADMIN = &sDWk5
+var LinuxCapability_MAC_OVERRIDE = &s6kJr
+var LinuxCapability_MKNOD = &sU7XX
+var LinuxCapability_NET_ADMIN = &s5tm7
+var LinuxCapability_NET_BIND_SERVICE = &s3GLt
+var LinuxCapability_NET_BROADCAST = &sJnwN
+var LinuxCapability_NET_RAW = &s8IF7
+var LinuxCapability_SETFCAP = &sn23V
+var LinuxCapability_SETGID = &sQ6Sl
+var LinuxCapability_SETPCAP = &sruC2
+var LinuxCapability_SETUID = &sNgFE
+var LinuxCapability_SYS_ADMIN = &sfXUu
+var LinuxCapability_SYS_BOOT = &sQo7j
+var LinuxCapability_SYS_CHROOT = &s4jdC
+var LinuxCapability_SYS_MODULE = &si3NG
+var LinuxCapability_SYS_NICE = &saiGH
+var LinuxCapability_SYS_PACCT = &sJdLo
+var LinuxCapability_SYS_PTRACE = &s0SOr
+var LinuxCapability_SYS_RAWIO = &s8vD1
+var LinuxCapability_SYS_RESOURCE = &sPxoA
+var LinuxCapability_SYS_TIME = &sSk2D
+var LinuxCapability_SYS_TTY_CONFIG = &sF3Or
+var LinuxCapability_SYSLOG = &ssFVL
+var LinuxCapability_WAKE_ALARM = &sNMy2
+
+var _LinuxCapabilityList = &siC2Y
+var _LinuxCapabilityList_member = &slvXR
+
+var ListComputeInputStatus = &sS4MH
+var ListComputeInputStatus_ACTIVE = &skPrx
+var ListComputeInputStatus_IMPAIRED = &suB5L
+
+var _ListContainerGroupDefinitionsLimit = &sj04g
+
+var _ListContainerGroupDefinitionVersionsLimit = &sPMF8
+
+var _ListLocationsLimit = &sW4sP
+
+var LocationalDeployment = &s1xRl
+var LocationalDeployment_DeploymentStatus = &sZPlI
+
+var _LocationalDeployments = &sPN4G
+var _LocationalDeployments_key = &sd6QH
+var _LocationalDeployments_value = &s6ES9
+
+var _LocationArnModel = &sBu3H
+
+var LocationAttributes = &shlCK
+var LocationAttributes_LocationState = &skrBt
+var LocationAttributes_StoppedActions = &sJqdz
+var LocationAttributes_UpdateStatus = &s7MBV
+
+var _LocationAttributesList = &swU2a
+var _LocationAttributesList_member = &s6Flm
+
+var LocationConfiguration = &sjjN4
+var LocationConfiguration_Location = &sZHWB
+
+var _LocationConfigurationList = &sjytD
+var _LocationConfigurationList_member = &splEe
+
+var LocationFilter = &sKuVg
+var LocationFilter_AWS = &smCwS
+var LocationFilter_CUSTOM = &sYAzN
+
+var _LocationFilterList = &siMiw
+var _LocationFilterList_member = &sZiWO
+
+var _LocationList = &svnSc
+var _LocationList_member = &sOI8p
+
+var LocationModel = &s1RrY
+var LocationModel_LocationName = &srnkH
+var LocationModel_LocationArn = &s1x30
+var LocationModel_PingBeacon = &sa8sZ
+
+var _LocationModelList = &skvGO
+var _LocationModelList_member = &sKG7X
+
+var _LocationOrderOverrideList = &szdHX
+var _LocationOrderOverrideList_member = &shvQM
+
+var LocationState = &sbdez
+var LocationState_Location = &sx5vQ
+var LocationState_Status = &sWKYW
+var LocationState_PlayerGatewayStatus = &sZ9l5
+
+var _LocationStateList = &sjrei
+var _LocationStateList_member = &sBb3q
+
+var _LocationStringModel = &sat1o
+
+var LocationUpdateStatus = &st2C6
+var LocationUpdateStatus_PENDING_UPDATE = &s0Uym
+
+var LogConfiguration = &sNHzv
+var LogConfiguration_LogDestination = &s4GbN
+var LogConfiguration_S3BucketName = &s4OcH
+var LogConfiguration_LogGroupArn = &slqz5
+
+var LogDeliveryDestination = &suPbF
+var LogDeliveryDestination_LogDestination = &sJTxa
+var LogDeliveryDestination_DestinationArn = &sQOpY
+
+var _LogDeliveryDestinationList = &sUd81
+var _LogDeliveryDestinationList_member = &syx4e
+
+var LogDeliveryDestinationType = &s6vJ2
+var LogDeliveryDestinationType_CLOUDWATCH = &skNYC
+var LogDeliveryDestinationType_S3 = &sJWPc
+var LogDeliveryDestinationType_FIREHOSE = &seRzP
+
+var LogDestination = &sf18G
+var LogDestination_NONE = &sYakv
+var LogDestination_CLOUDWATCH = &sQBQJ
+var LogDestination_S3 = &sDwHZ
+
+var _LogGroupArnStringModel = &sUBqE
+
+var ManagedCapacityConfiguration = &svQjq
+var ManagedCapacityConfiguration_ZeroCapacityStrategy = &sbbqf
+var ManagedCapacityConfiguration_ScaleInAfterInactivityMinutes = &s1Yb9
+
+var MatchedPlayerSession = &sQKmq
+var MatchedPlayerSession_PlayerId = &sPMWz
+var MatchedPlayerSession_PlayerSessionId = &sK2vU
+
+var _MatchedPlayerSessionList = &sXGX3
+var _MatchedPlayerSessionList_member = &shftw
+
+var _MatchmakerData = &seyPw
+
+var _MatchmakingAcceptanceTimeoutInteger = &sz47V
+
+var MatchmakingConfiguration = &sEXWo
+var MatchmakingConfiguration_Name = &sJF3H
+var MatchmakingConfiguration_ConfigurationArn = &skGry
+var MatchmakingConfiguration_Description = &sjwHX
+var MatchmakingConfiguration_GameSessionQueueArns = &sqCof
+var MatchmakingConfiguration_RequestTimeoutSeconds = &sHYCV
+var MatchmakingConfiguration_AcceptanceTimeoutSeconds = &swDqN
+var MatchmakingConfiguration_AcceptanceRequired = &sxVsQ
+var MatchmakingConfiguration_RuleSetName = &sRcZM
+var MatchmakingConfiguration_RuleSetArn = &s8twE
+var MatchmakingConfiguration_NotificationTarget = &sRKuP
+var MatchmakingConfiguration_AdditionalPlayerCount = &s34pS
+var MatchmakingConfiguration_CustomEventData = &skb3i
+var MatchmakingConfiguration_CreationTime = &sWV3s
+var MatchmakingConfiguration_GameProperties = &sAcrK
+var MatchmakingConfiguration_GameSessionData = &seRe4
+var MatchmakingConfiguration_BackfillMode = &sdTMr
+var MatchmakingConfiguration_FlexMatchMode = &sbU9n
+
+var _MatchmakingConfigurationArn = &sW02G
+
+var _MatchmakingConfigurationList = &sSQ8p
+var _MatchmakingConfigurationList_member = &sZJH9
+
+var _MatchmakingConfigurationName = &s2vrS
+
+var _MatchmakingConfigurationNameList = &shoM7
+var _MatchmakingConfigurationNameList_member = &sBw1b
+
+var MatchmakingConfigurationStatus = &s8Lot
+var MatchmakingConfigurationStatus_CANCELLED = &sGIxi
+var MatchmakingConfigurationStatus_COMPLETED = &sYpF5
+var MatchmakingConfigurationStatus_FAILED = &sd4b4
+var MatchmakingConfigurationStatus_PLACING = &sVUcS
+var MatchmakingConfigurationStatus_QUEUED = &shObN
+var MatchmakingConfigurationStatus_REQUIRES_ACCEPTANCE = &sZqhb
+var MatchmakingConfigurationStatus_SEARCHING = &sLqLn
+var MatchmakingConfigurationStatus_TIMED_OUT = &sct1E
+
+var _MatchmakingIdList = &sUAfK
+var _MatchmakingIdList_member = &sQMK3
+
+var _MatchmakingIdStringModel = &sgjgB
+
+var _MatchmakingRequestTimeoutInteger = &s0khe
+
+var MatchmakingRuleSet = &sO3uV
+var MatchmakingRuleSet_RuleSetName = &sPX0u
+var MatchmakingRuleSet_RuleSetArn = &sQTn4
+var MatchmakingRuleSet_RuleSetBody = &sr3Xs
+var MatchmakingRuleSet_CreationTime = &sMlok
+
+var _MatchmakingRuleSetArn = &s7s4X
+
+var _MatchmakingRuleSetList = &sqXk9
+var _MatchmakingRuleSetList_member = &sQlUp
+
+var _MatchmakingRuleSetName = &sk9yd
+
+var _MatchmakingRuleSetNameList = &sZ673
+var _MatchmakingRuleSetNameList_member = &sIPfp
+
+var MatchmakingTicket = &satol
+var MatchmakingTicket_TicketId = &sZDxs
+var MatchmakingTicket_ConfigurationName = &s1GhV
+var MatchmakingTicket_ConfigurationArn = &sduHY
+var MatchmakingTicket_Status = &sRbmN
+var MatchmakingTicket_StatusReason = &sDxip
+var MatchmakingTicket_StatusMessage = &snK5o
+var MatchmakingTicket_StartTime = &sYeRY
+var MatchmakingTicket_EndTime = &sBMT8
+var MatchmakingTicket_Players = &sQDtX
+var MatchmakingTicket_GameSessionConnectionInfo = &syy7r
+var MatchmakingTicket_EstimatedWaitTime = &sJf1z
+
+var _MatchmakingTicketList = &sE4CJ
+var _MatchmakingTicketList_member = &s9w21
+
+var _MaxConcurrentGameSessionActivations = &sXJwI
+
+var _MaximumGameServerContainerGroupsPerInstance = &s7d5m
+
+var _MaxString = &sX8Yc
+
+var _MetricGroup = &sotyR
+
+var _MetricGroupList = &sgL2T
+var _MetricGroupList_member = &s8vKE
+
+var MetricName = &srBCY
+var MetricName_ActivatingGameSessions = &sgQix
+var MetricName_ActiveGameSessions = &sz4Yo
+var MetricName_ActiveInstances = &sFOph
+var MetricName_AvailableGameSessions = &sz8Rl
+var MetricName_AvailablePlayerSessions = &smdrQ
+var MetricName_CurrentPlayerSessions = &sOahO
+var MetricName_IdleInstances = &srsTR
+var MetricName_PercentAvailableGameSessions = &srxdo
+var MetricName_PercentIdleInstances = &sqEXM
+var MetricName_QueueDepth = &sEVGZ
+var MetricName_WaitTime = &skKTW
+var MetricName_ConcurrentActivatableGameSessions = &sV1Xz
+
+var _MinimumHealthyPercentage = &sYaEj
+
+var _NodeJsVersion = &sDnYt
+
+var _NonBlankAndLengthConstraintString = &sjl8z
+
+var _NonEmptyString = &s5PaG
+
+var _NonNegativeDouble = &s7QJu
+
+var _NonNegativeLimitedLengthDouble = &sdFVp
+
+var _NonZeroAnd128MaxAsciiString = &sHbo5
+
+var _NonZeroAnd255MaxString = &sUZ48
+
+var _NonZeroAndMaxString = &sBZJ6
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var NotReadyException = &sSOvg
+var NotReadyException_Message = &srLdz
+
+var OperatingSystem = &sxe8z
+var OperatingSystem_WINDOWS_2012 = &sTwYW
+var OperatingSystem_AMAZON_LINUX = &sCYCQ
+var OperatingSystem_AMAZON_LINUX_2 = &sYGqe
+var OperatingSystem_WINDOWS_2016 = &sCsWH
+var OperatingSystem_AMAZON_LINUX_2023 = &sGrEQ
+var OperatingSystem_WINDOWS_2022 = &sQ6bs
+
+var OutOfCapacityException = &s4hBh
+var OutOfCapacityException_Message = &sbIRB
+
+var PingBeacon = &ssRhh
+var PingBeacon_UDPEndpoint = &sOsUU
+
+var PlacedPlayerSession = &skpCt
+var PlacedPlayerSession_PlayerId = &s2a6R
+var PlacedPlayerSession_PlayerSessionId = &sFbPX
+
+var _PlacedPlayerSessionList = &sYP8D
+var _PlacedPlayerSessionList_member = &sLauF
+
+var PlacementFallbackStrategy = &svicM
+var PlacementFallbackStrategy_DEFAULT_AFTER_SINGLE_PASS = &saEiX
+var PlacementFallbackStrategy_NONE = &sMrLH
+
+var Player = &swP7H
+var Player_PlayerId = &sFHQM
+var Player_PlayerAttributes = &shzyz
+var Player_Team = &spBDk
+var Player_LatencyInMs = &swdZz
+
+var _PlayerAttributeMap = &sPihP
+var _PlayerAttributeMap_key = &sEuJh
+var _PlayerAttributeMap_value = &sF6S0
+
+var _PlayerAttributeString = &syN4K
+
+var _PlayerAttributeStringDoubleMap = &szagE
+var _PlayerAttributeStringDoubleMap_key = &sdoqW
+var _PlayerAttributeStringDoubleMap_value = &sD6lC
+
+var _PlayerAttributeStringList = &svsJ5
+var _PlayerAttributeStringList_member = &sB7zb
+
+var PlayerConnectionDetail = &slcae
+var PlayerConnectionDetail_PlayerId = &sy6yE
+var PlayerConnectionDetail_Endpoints = &spVL3
+var PlayerConnectionDetail_PlayerGatewayToken = &s2Wu4
+var PlayerConnectionDetail_Expiration = &sKgNq
+
+var _PlayerConnectionDetailList = &sSA3g
+var _PlayerConnectionDetailList_member = &sSQLP
+
+var PlayerConnectionEndpoint = &sOrBU
+var PlayerConnectionEndpoint_IpAddress = &szGhI
+var PlayerConnectionEndpoint_Port = &s6Ry1
+
+var _PlayerConnectionEndpointList = &sEIXd
+var _PlayerConnectionEndpointList_member = &sikXb
+
+var _PlayerData = &sMQAH
+
+var _PlayerDataMap = &s6NdJ
+var _PlayerDataMap_key = &sQTgQ
+var _PlayerDataMap_value = &sM1vf
+
+var PlayerGatewayConfiguration = &sKh40
+var PlayerGatewayConfiguration_GameServerIpProtocolSupported = &s0exX
+
+var PlayerGatewayMode = &sWIgQ
+var PlayerGatewayMode_DISABLED = &sC27B
+var PlayerGatewayMode_ENABLED = &s7TFr
+var PlayerGatewayMode_REQUIRED = &sLc36
+
+var PlayerGatewayStatus = &s35jW
+var PlayerGatewayStatus_DISABLED = &sgado
+var PlayerGatewayStatus_ENABLED = &sVJeC
+
+var _PlayerId = &scfVH
+
+var _PlayerIdList = &s5Sxg
+var _PlayerIdList_member = &sEtrI
+
+var _PlayerIdsForAcceptMatch = &sB46D
+var _PlayerIdsForAcceptMatch_member = &sneiW
+
+var PlayerLatency = &soTCu
+var PlayerLatency_PlayerId = &s5ayU
+var PlayerLatency_RegionIdentifier = &shsYg
+var PlayerLatency_LatencyInMilliseconds = &sz1KR
+
+var _PlayerLatencyList = &sVvjH
+var _PlayerLatencyList_member = &s8msx
+
+var PlayerLatencyPolicy = &sTXiE
+var PlayerLatencyPolicy_MaximumIndividualPlayerLatencyMilliseconds = &sZLnw
+var PlayerLatencyPolicy_PolicyDurationSeconds = &sEdM6
+
+var _PlayerLatencyPolicyList = &skTwG
+var _PlayerLatencyPolicyList_member = &s47rW
+
+var _PlayerList = &sOzDH
+var _PlayerList_member = &soHXG
+
+var PlayerSession = &s7p3z
+var PlayerSession_PlayerSessionId = &sl6Wt
+var PlayerSession_PlayerId = &scgk4
+var PlayerSession_GameSessionId = &stNXb
+var PlayerSession_FleetId = &sWHZv
+var PlayerSession_FleetArn = &s4Pow
+var PlayerSession_CreationTime = &sUQHn
+var PlayerSession_TerminationTime = &sccj1
+var PlayerSession_Status = &sAlO3
+var PlayerSession_IpAddress = &sxNWp
+var PlayerSession_DnsName = &sQKtB
+var PlayerSession_Port = &sSkie
+var PlayerSession_PlayerData = &szHIp
+
+var PlayerSessionCreationPolicy = &sH1L9
+var PlayerSessionCreationPolicy_ACCEPT_ALL = &s7uod
+var PlayerSessionCreationPolicy_DENY_ALL = &s5ulH
+
+var _PlayerSessionId = &sQ3TJ
+
+var _PlayerSessionList = &sM4vr
+var _PlayerSessionList_member = &s48vd
+
+var PlayerSessionStatus = &szztf
+var PlayerSessionStatus_RESERVED = &s05eA
+var PlayerSessionStatus_ACTIVE = &syyUK
+var PlayerSessionStatus_COMPLETED = &s131W
+var PlayerSessionStatus_TIMEDOUT = &skCM9
+
+var PolicyType = &sKfar
+var PolicyType_RuleBased = &s5MlY
+var PolicyType_TargetBased = &sScsb
+
+var _PortNumber = &s6r39
+
+var _PositiveInteger = &s3j1L
+
+var PriorityConfiguration = &sk9Kr
+var PriorityConfiguration_PriorityOrder = &s6ip0
+var PriorityConfiguration_LocationOrder = &sEWLs
+
+var PriorityConfigurationOverride = &s4nWt
+var PriorityConfigurationOverride_PlacementFallbackStrategy = &sGLsl
+var PriorityConfigurationOverride_LocationOrder = &sT4Aq
+
+var PriorityType = &swER1
+var PriorityType_LATENCY = &sfMmg
+var PriorityType_COST = &sFnKJ
+var PriorityType_DESTINATION = &s1IYs
+var PriorityType_LOCATION = &szcx4
+
+var _PriorityTypeList = &sJdZE
+var _PriorityTypeList_member = &sOPdO
+
+var ProtectionPolicy = &sGhb0
+var ProtectionPolicy_NoProtection = &shrDV
+var ProtectionPolicy_FullProtection = &sU29Y
+
+var _QueueArnsList = &surZC
+var _QueueArnsList_member = &soiHP
+
+var _QueueCustomEventData = &sgAQT
+
+var _QueueSnsArnStringModel = &s8DPm
+
+var ResourceCreationLimitPolicy = &sqYpu
+var ResourceCreationLimitPolicy_NewGameSessionsPerCreator = &swzcZ
+var ResourceCreationLimitPolicy_PolicyPeriodInMinutes = &sdlTv
+
+var RoutingStrategy = &saVq3
+var RoutingStrategy_Type = &sP6OD
+var RoutingStrategy_FleetId = &s9X8Y
+var RoutingStrategy_Message = &sKghS
+
+var RoutingStrategyType = &sXXqN
+var RoutingStrategyType_SIMPLE = &sjaaE
+var RoutingStrategyType_TERMINAL = &sobQS
+
+var _RuleSetBody = &sj0F3
+
+var _RuleSetLimit = &sDApP
+
+var RuntimeConfiguration = &s9wXD
+var RuntimeConfiguration_ServerProcesses = &s77Mj
+var RuntimeConfiguration_MaxConcurrentGameSessionActivations = &sucKX
+var RuntimeConfiguration_GameSessionActivationTimeoutSeconds = &siOXO
+
+var S3Location = &sKK2D
+var S3Location_Bucket = &s7pfB
+var S3Location_Key = &sml1n
+var S3Location_RoleArn = &sZ3rR
+var S3Location_ObjectVersion = &sQiYr
+
+var _ScaleInAfterInactivityMinutes = &siCBE
+
+var ScalingAdjustmentType = &sjSc1
+var ScalingAdjustmentType_ChangeInCapacity = &sumeH
+var ScalingAdjustmentType_ExactCapacity = &sIQQR
+var ScalingAdjustmentType_PercentChangeInCapacity = &sRmIB
+
+var ScalingPolicy = &sdUAJ
+var ScalingPolicy_FleetId = &scLpA
+var ScalingPolicy_FleetArn = &sGcAg
+var ScalingPolicy_Name = &s7u57
+var ScalingPolicy_Status = &sfXOc
+var ScalingPolicy_ScalingAdjustment = &sQDAm
+var ScalingPolicy_ScalingAdjustmentType = &sXafa
+var ScalingPolicy_ComparisonOperator = &s0oW3
+var ScalingPolicy_Threshold = &sf6td
+var ScalingPolicy_EvaluationPeriods = &seNFy
+var ScalingPolicy_MetricName = &s3J2r
+var ScalingPolicy_PolicyType = &sVC3O
+var ScalingPolicy_TargetConfiguration = &sy8Jj
+var ScalingPolicy_UpdateStatus = &sDQMj
+var ScalingPolicy_Location = &sfLQz
+
+var _ScalingPolicyList = &s8vGH
+var _ScalingPolicyList_member = &sI70X
+
+var ScalingStatusType = &sLQ63
+var ScalingStatusType_ACTIVE = &sa7kS
+var ScalingStatusType_UPDATE_REQUESTED = &sQWvW
+var ScalingStatusType_UPDATING = &sjbN2
+var ScalingStatusType_DELETE_REQUESTED = &skxe3
+var ScalingStatusType_DELETING = &sCIeF
+var ScalingStatusType_DELETED = &sngV6
+var ScalingStatusType_ERROR = &s3JCA
+
+var Script = &srx2R
+var Script_ScriptId = &sZlha
+var Script_ScriptArn = &sgZz8
+var Script_Name = &sDZab
+var Script_Version = &s3xHk
+var Script_SizeOnDisk = &sc9WN
+var Script_CreationTime = &sOyQF
+var Script_StorageLocation = &sWCgU
+var Script_NodeJsVersion = &scucK
+
+var _ScriptArn = &sgSnP
+
+var _ScriptId = &s7G6D
+
+var _ScriptIdOrArn = &spCFY
+
+var _ScriptList = &sE0ZW
+var _ScriptList_member = &s80x6
+
+var ServerProcess = &sNGmT
+var ServerProcess_LaunchPath = &sxFAu
+var ServerProcess_Parameters = &sEGkN
+var ServerProcess_ConcurrentExecutions = &sOkb9
+
+var _ServerProcessList = &sUCae
+var _ServerProcessList_member = &swNIF
+
+var _ServerSdkVersion = &stBNW
+
+var _SessionTarget = &svAtC
+
+var _Sha256 = &sWVu1
+
+var _SnsArnStringModel = &siwg4
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringModel = &sMWr2
+
+var SupportContainerDefinition = &swhsh
+var SupportContainerDefinition_ContainerName = &spK8K
+var SupportContainerDefinition_DependsOn = &sL5YQ
+var SupportContainerDefinition_MountPoints = &s7PiO
+var SupportContainerDefinition_EnvironmentOverride = &sBgau
+var SupportContainerDefinition_Essential = &sTdai
+var SupportContainerDefinition_HealthCheck = &sBvcZ
+var SupportContainerDefinition_ImageUri = &s4Nqb
+var SupportContainerDefinition_MemoryHardLimitMebibytes = &sqVOt
+var SupportContainerDefinition_PortConfiguration = &s1U0f
+var SupportContainerDefinition_ResolvedImageDigest = &sGoWi
+var SupportContainerDefinition_Vcpu = &selCF
+var SupportContainerDefinition_LinuxCapabilities = &sZWon
+
+var SupportContainerDefinitionInput = &scJWv
+var SupportContainerDefinitionInput_ContainerName = &sZoV8
+var SupportContainerDefinitionInput_DependsOn = &sRvoG
+var SupportContainerDefinitionInput_MountPoints = &se404
+var SupportContainerDefinitionInput_EnvironmentOverride = &szsza
+var SupportContainerDefinitionInput_Essential = &sZqkb
+var SupportContainerDefinitionInput_HealthCheck = &sZBAR
+var SupportContainerDefinitionInput_ImageUri = &s7Zsc
+var SupportContainerDefinitionInput_MemoryHardLimitMebibytes = &sWKH7
+var SupportContainerDefinitionInput_PortConfiguration = &sgleX
+var SupportContainerDefinitionInput_Vcpu = &sEvxZ
+var SupportContainerDefinitionInput_LinuxCapabilities = &sbLuZ
+
+var _SupportContainerDefinitionInputList = &sQ7Mu
+var _SupportContainerDefinitionInputList_member = &s7oIA
+
+var _SupportContainerDefinitionList = &sBTAg
+var _SupportContainerDefinitionList_member = &srqjA
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TaggingFailedException = &skQOD
+var TaggingFailedException_Message = &sG7r9
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetConfiguration = &sx6Pu
+var TargetConfiguration_TargetValue = &szBYt
+
+var TargetTrackingConfiguration = &sGNMT
+var TargetTrackingConfiguration_TargetValue = &slU1b
+
+var TerminalRoutingStrategyException = &sTdXw
+var TerminalRoutingStrategyException_Message = &saSPi
+
+var TerminationMode = &stVuu
+var TerminationMode_TRIGGER_ON_PROCESS_TERMINATE = &sD8BJ
+var TerminationMode_FORCE_TERMINATE = &sImAb
+
+var _Timestamp = &snIVj
+
+var UDPEndpoint = &si5L6
+var UDPEndpoint_Domain = &sF1J8
+var UDPEndpoint_Port = &sxAlw
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_Message = &sPGSX
+
+var UnsupportedRegionException = &sh4SP
+var UnsupportedRegionException_Message = &snMLI
+
+var VpcPeeringAuthorization = &sAjRo
+var VpcPeeringAuthorization_GameLiftAwsAccountId = &sjjBx
+var VpcPeeringAuthorization_PeerVpcAwsAccountId = &sC79I
+var VpcPeeringAuthorization_PeerVpcId = &sDWtV
+var VpcPeeringAuthorization_CreationTime = &sXUmv
+var VpcPeeringAuthorization_ExpirationTime = &s28RX
+
+var _VpcPeeringAuthorizationList = &sAC0U
+var _VpcPeeringAuthorizationList_member = &snGZJ
+
+var VpcPeeringConnection = &s92c5
+var VpcPeeringConnection_FleetId = &sGg7j
+var VpcPeeringConnection_FleetArn = &s0au4
+var VpcPeeringConnection_IpV4CidrBlock = &sW9su
+var VpcPeeringConnection_VpcPeeringConnectionId = &s8ig3
+var VpcPeeringConnection_Status = &sGSk6
+var VpcPeeringConnection_PeerVpcId = &sTwjI
+var VpcPeeringConnection_GameLiftVpcId = &sQRyV
+
+var _VpcPeeringConnectionList = &syea9
+var _VpcPeeringConnectionList_member = &st5aF
+
+var VpcPeeringConnectionStatus = &sOBDa
+var VpcPeeringConnectionStatus_Code = &s9qnM
+var VpcPeeringConnectionStatus_Message = &sfF77
+
+var _VpcSubnet = &sOuKb
+
+var _VpcSubnets = &shMOP
+var _VpcSubnets_member = &ssOtV
+
+var _WeightedCapacity = &sbBvs
+
+var _WholeNumber = &sqF5r
+
+var _WholeNumberLong = &stggT
+
+var ZeroCapacityStrategy = &sJLfc
+var ZeroCapacityStrategy_MANUAL = &sFgjg
+var ZeroCapacityStrategy_SCALE_TO_AND_FROM_ZERO = &s8PQd
+
+var _ZipBlob = &srP3p
+
+var AcceptMatchInput = &slrd9
+var AcceptMatchInput_TicketId = &s6mfV
+var AcceptMatchInput_PlayerIds = &sGg5w
+var AcceptMatchInput_AcceptanceType = &sQ92b
+
+var AcceptMatchOutput = &sHiNN
+
+var ClaimGameServerInput = &sVffb
+var ClaimGameServerInput_GameServerGroupName = &scywL
+var ClaimGameServerInput_GameServerId = &sA31k
+var ClaimGameServerInput_GameServerData = &scak6
+var ClaimGameServerInput_FilterOption = &sRcT0
+
+var ClaimGameServerOutput = &skRmo
+var ClaimGameServerOutput_GameServer = &sTvUg
+
+var CreateAliasInput = &sPRZp
+var CreateAliasInput_Name = &s55Ja
+var CreateAliasInput_Description = &smCyQ
+var CreateAliasInput_RoutingStrategy = &svNl7
+var CreateAliasInput_Tags = &skP2G
+
+var CreateAliasOutput = &svebX
+var CreateAliasOutput_Alias = &sF2yC
+
+var CreateBuildInput = &smSEF
+var CreateBuildInput_Name = &sxSk4
+var CreateBuildInput_Version = &sEn8h
+var CreateBuildInput_StorageLocation = &sfs24
+var CreateBuildInput_OperatingSystem = &sCE8t
+var CreateBuildInput_Tags = &sWXWJ
+var CreateBuildInput_ServerSdkVersion = &sXgQL
+
+var CreateBuildOutput = &sMzFO
+var CreateBuildOutput_Build = &srl0m
+var CreateBuildOutput_UploadCredentials = &s9YPH
+var CreateBuildOutput_StorageLocation = &s3VSs
+
+var CreateContainerFleetInput = &sIVdU
+var CreateContainerFleetInput_FleetRoleArn = &scaAY
+var CreateContainerFleetInput_Description = &slN8L
+var CreateContainerFleetInput_GameServerContainerGroupDefinitionName = &szJz0
+var CreateContainerFleetInput_PerInstanceContainerGroupDefinitionName = &sKz0O
+var CreateContainerFleetInput_InstanceConnectionPortRange = &sMdAU
+var CreateContainerFleetInput_InstanceInboundPermissions = &s10zD
+var CreateContainerFleetInput_GameServerContainerGroupsPerInstance = &savxA
+var CreateContainerFleetInput_InstanceType = &s3ch6
+var CreateContainerFleetInput_BillingType = &sBEc5
+var CreateContainerFleetInput_Locations = &slGFW
+var CreateContainerFleetInput_MetricGroups = &sMMS8
+var CreateContainerFleetInput_NewGameSessionProtectionPolicy = &scs5r
+var CreateContainerFleetInput_GameSessionCreationLimitPolicy = &sWF5n
+var CreateContainerFleetInput_LogConfiguration = &s7J96
+var CreateContainerFleetInput_Tags = &sehdE
+var CreateContainerFleetInput_PlayerGatewayMode = &sSg7d
+
+var CreateContainerFleetOutput = &srTjl
+var CreateContainerFleetOutput_ContainerFleet = &swxFY
+
+var CreateContainerGroupDefinitionInput = &sOTwt
+var CreateContainerGroupDefinitionInput_Name = &sK5MP
+var CreateContainerGroupDefinitionInput_ContainerGroupType = &sHunp
+var CreateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes = &sPgJV
+var CreateContainerGroupDefinitionInput_TotalVcpuLimit = &s0Xqd
+var CreateContainerGroupDefinitionInput_GameServerContainerDefinition = &sAwSE
+var CreateContainerGroupDefinitionInput_SupportContainerDefinitions = &s1MP4
+var CreateContainerGroupDefinitionInput_OperatingSystem = &srVRs
+var CreateContainerGroupDefinitionInput_VersionDescription = &shmr1
+var CreateContainerGroupDefinitionInput_Tags = &s47yy
+
+var CreateContainerGroupDefinitionOutput = &sQM1o
+var CreateContainerGroupDefinitionOutput_ContainerGroupDefinition = &sxQ0k
+
+var CreateFleetInput = &s9n6p
+var CreateFleetInput_Name = &sZ6xz
+var CreateFleetInput_Description = &s1DKF
+var CreateFleetInput_BuildId = &sKN3H
+var CreateFleetInput_ScriptId = &s0YoU
+var CreateFleetInput_ServerLaunchPath = &sH43z
+var CreateFleetInput_ServerLaunchParameters = &s2Mbw
+var CreateFleetInput_LogPaths = &sazv1
+var CreateFleetInput_EC2InstanceType = &s1cUk
+var CreateFleetInput_EC2InboundPermissions = &sAIjs
+var CreateFleetInput_NewGameSessionProtectionPolicy = &sHcDn
+var CreateFleetInput_RuntimeConfiguration = &sI6YG
+var CreateFleetInput_ResourceCreationLimitPolicy = &sLMfg
+var CreateFleetInput_MetricGroups = &sNqAw
+var CreateFleetInput_PeerVpcAwsAccountId = &skti8
+var CreateFleetInput_PeerVpcId = &sITLS
+var CreateFleetInput_FleetType = &svRIK
+var CreateFleetInput_InstanceRoleArn = &sznbL
+var CreateFleetInput_CertificateConfiguration = &sl212
+var CreateFleetInput_Locations = &s0DDu
+var CreateFleetInput_Tags = &sTQGo
+var CreateFleetInput_ComputeType = &sf5PK
+var CreateFleetInput_AnywhereConfiguration = &sMXyV
+var CreateFleetInput_InstanceRoleCredentialsProvider = &sVLA9
+var CreateFleetInput_PlayerGatewayMode = &s2KLz
+var CreateFleetInput_PlayerGatewayConfiguration = &srNo4
+
+var CreateFleetLocationsInput = &sY6l0
+var CreateFleetLocationsInput_FleetId = &s9RlO
+var CreateFleetLocationsInput_Locations = &s2LT9
+
+var CreateFleetLocationsOutput = &sr6wL
+var CreateFleetLocationsOutput_FleetId = &sKKJU
+var CreateFleetLocationsOutput_FleetArn = &s0SSi
+var CreateFleetLocationsOutput_LocationStates = &stm1U
+
+var CreateFleetOutput = &smHcI
+var CreateFleetOutput_FleetAttributes = &sTtgz
+var CreateFleetOutput_LocationStates = &sUCwM
+
+var CreateGameServerGroupInput = &sTZb6
+var CreateGameServerGroupInput_GameServerGroupName = &sIo1K
+var CreateGameServerGroupInput_RoleArn = &sc0GI
+var CreateGameServerGroupInput_MinSize = &scBPw
+var CreateGameServerGroupInput_MaxSize = &sH2y2
+var CreateGameServerGroupInput_LaunchTemplate = &sHpR2
+var CreateGameServerGroupInput_InstanceDefinitions = &slWNt
+var CreateGameServerGroupInput_AutoScalingPolicy = &sojiQ
+var CreateGameServerGroupInput_BalancingStrategy = &sEONL
+var CreateGameServerGroupInput_GameServerProtectionPolicy = &scLMe
+var CreateGameServerGroupInput_VpcSubnets = &s2D5P
+var CreateGameServerGroupInput_Tags = &szIjG
+
+var CreateGameServerGroupOutput = &s2C8C
+var CreateGameServerGroupOutput_GameServerGroup = &sVSKY
+
+var CreateGameSessionInput = &sExYo
+var CreateGameSessionInput_FleetId = &s2NVc
+var CreateGameSessionInput_AliasId = &s3Yr5
+var CreateGameSessionInput_MaximumPlayerSessionCount = &sxX0J
+var CreateGameSessionInput_Name = &s76bU
+var CreateGameSessionInput_GameProperties = &ssMHF
+var CreateGameSessionInput_CreatorId = &s2LtJ
+var CreateGameSessionInput_GameSessionId = &s6CwA
+var CreateGameSessionInput_IdempotencyToken = &syuV1
+var CreateGameSessionInput_GameSessionData = &sOKkx
+var CreateGameSessionInput_Location = &s7gz8
+
+var CreateGameSessionOutput = &sV42W
+var CreateGameSessionOutput_GameSession = &sAU0n
+
+var CreateGameSessionQueueInput = &s7dAu
+var CreateGameSessionQueueInput_Name = &sgeQC
+var CreateGameSessionQueueInput_TimeoutInSeconds = &se4EI
+var CreateGameSessionQueueInput_PlayerLatencyPolicies = &sHUpB
+var CreateGameSessionQueueInput_Destinations = &sXOZY
+var CreateGameSessionQueueInput_FilterConfiguration = &ssTzG
+var CreateGameSessionQueueInput_PriorityConfiguration = &sGqBe
+var CreateGameSessionQueueInput_CustomEventData = &s6Jnk
+var CreateGameSessionQueueInput_NotificationTarget = &sTRoD
+var CreateGameSessionQueueInput_Tags = &sPqYv
+var CreateGameSessionQueueInput_LogConfiguration = &smPKZ
+
+var CreateGameSessionQueueOutput = &sSkSv
+var CreateGameSessionQueueOutput_GameSessionQueue = &sBdpc
+
+var CreateLocationInput = &spa4c
+var CreateLocationInput_LocationName = &s2F9l
+var CreateLocationInput_Tags = &sruIC
+
+var CreateLocationOutput = &sEXCb
+var CreateLocationOutput_Location = &sTdGP
+
+var CreateMatchmakingConfigurationInput = &sNwwe
+var CreateMatchmakingConfigurationInput_Name = &sZUQe
+var CreateMatchmakingConfigurationInput_Description = &spj6L
+var CreateMatchmakingConfigurationInput_GameSessionQueueArns = &scxww
+var CreateMatchmakingConfigurationInput_RequestTimeoutSeconds = &snBFd
+var CreateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds = &s3FaU
+var CreateMatchmakingConfigurationInput_AcceptanceRequired = &s0NH3
+var CreateMatchmakingConfigurationInput_RuleSetName = &sj8ep
+var CreateMatchmakingConfigurationInput_NotificationTarget = &sVaKS
+var CreateMatchmakingConfigurationInput_AdditionalPlayerCount = &scsTf
+var CreateMatchmakingConfigurationInput_CustomEventData = &sSSny
+var CreateMatchmakingConfigurationInput_GameProperties = &sZV5n
+var CreateMatchmakingConfigurationInput_GameSessionData = &s1f7u
+var CreateMatchmakingConfigurationInput_BackfillMode = &s0WEu
+var CreateMatchmakingConfigurationInput_FlexMatchMode = &sjwRI
+var CreateMatchmakingConfigurationInput_Tags = &sNDds
+
+var CreateMatchmakingConfigurationOutput = &slOwy
+var CreateMatchmakingConfigurationOutput_Configuration = &snTIb
+
+var CreateMatchmakingRuleSetInput = &ssItw
+var CreateMatchmakingRuleSetInput_Name = &spHVi
+var CreateMatchmakingRuleSetInput_RuleSetBody = &swIge
+var CreateMatchmakingRuleSetInput_Tags = &snjP8
+
+var CreateMatchmakingRuleSetOutput = &sWUr8
+var CreateMatchmakingRuleSetOutput_RuleSet = &s1jGe
+
+var CreatePlayerSessionInput = &sVSMr
+var CreatePlayerSessionInput_GameSessionId = &s5nLD
+var CreatePlayerSessionInput_PlayerId = &sG98R
+var CreatePlayerSessionInput_PlayerData = &s8wrz
+
+var CreatePlayerSessionOutput = &s1GGV
+var CreatePlayerSessionOutput_PlayerSession = &srwdO
+
+var CreatePlayerSessionsInput = &s6iIt
+var CreatePlayerSessionsInput_GameSessionId = &spD9N
+var CreatePlayerSessionsInput_PlayerIds = &sjbmw
+var CreatePlayerSessionsInput_PlayerDataMap = &sJaQC
+
+var CreatePlayerSessionsOutput = &srBRQ
+var CreatePlayerSessionsOutput_PlayerSessions = &so4N6
+
+var CreateScriptInput = &s99uK
+var CreateScriptInput_Name = &suIbX
+var CreateScriptInput_Version = &sba2Y
+var CreateScriptInput_StorageLocation = &s7jcv
+var CreateScriptInput_ZipFile = &sD9K7
+var CreateScriptInput_Tags = &s8buB
+var CreateScriptInput_NodeJsVersion = &sXByw
+
+var CreateScriptOutput = &sbn1o
+var CreateScriptOutput_Script = &sMyHh
+
+var CreateVpcPeeringAuthorizationInput = &sm6gF
+var CreateVpcPeeringAuthorizationInput_GameLiftAwsAccountId = &stf5B
+var CreateVpcPeeringAuthorizationInput_PeerVpcId = &ssHTe
+
+var CreateVpcPeeringAuthorizationOutput = &saXma
+var CreateVpcPeeringAuthorizationOutput_VpcPeeringAuthorization = &sxHGg
+
+var CreateVpcPeeringConnectionInput = &sAaLb
+var CreateVpcPeeringConnectionInput_FleetId = &stOLA
+var CreateVpcPeeringConnectionInput_PeerVpcAwsAccountId = &su7lH
+var CreateVpcPeeringConnectionInput_PeerVpcId = &sHt3H
+
+var CreateVpcPeeringConnectionOutput = &sKIJu
+
+var DeleteAliasInput = &sQBPS
+var DeleteAliasInput_AliasId = &sKpsf
+
+var DeleteBuildInput = &sJdl9
+var DeleteBuildInput_BuildId = &syPau
+
+var DeleteContainerFleetInput = &s9svV
+var DeleteContainerFleetInput_FleetId = &shG1j
+
+var DeleteContainerFleetOutput = &sC0ti
+
+var DeleteContainerGroupDefinitionInput = &srLJg
+var DeleteContainerGroupDefinitionInput_Name = &sy0Xh
+var DeleteContainerGroupDefinitionInput_VersionNumber = &sXNkg
+var DeleteContainerGroupDefinitionInput_VersionCountToRetain = &sRSyF
+
+var DeleteContainerGroupDefinitionOutput = &s7G9D
+
+var DeleteFleetInput = &sb2ry
+var DeleteFleetInput_FleetId = &sioD2
+
+var DeleteFleetLocationsInput = &sBlt4
+var DeleteFleetLocationsInput_FleetId = &ssuwF
+var DeleteFleetLocationsInput_Locations = &slsht
+
+var DeleteFleetLocationsOutput = &sq58k
+var DeleteFleetLocationsOutput_FleetId = &s7Fg0
+var DeleteFleetLocationsOutput_FleetArn = &scCu4
+var DeleteFleetLocationsOutput_LocationStates = &sw2DF
+
+var DeleteGameServerGroupInput = &sodIV
+var DeleteGameServerGroupInput_GameServerGroupName = &snXqX
+var DeleteGameServerGroupInput_DeleteOption = &sdT60
+
+var DeleteGameServerGroupOutput = &sCxyn
+var DeleteGameServerGroupOutput_GameServerGroup = &sGxOJ
+
+var DeleteGameSessionQueueInput = &szuI8
+var DeleteGameSessionQueueInput_Name = &sokO7
+
+var DeleteGameSessionQueueOutput = &s5mIp
+
+var DeleteLocationInput = &sGHOv
+var DeleteLocationInput_LocationName = &st2zP
+
+var DeleteLocationOutput = &sdRHb
+
+var DeleteMatchmakingConfigurationInput = &sI6Q5
+var DeleteMatchmakingConfigurationInput_Name = &senF1
+
+var DeleteMatchmakingConfigurationOutput = &sRh3m
+
+var DeleteMatchmakingRuleSetInput = &s6JtE
+var DeleteMatchmakingRuleSetInput_Name = &sR9zc
+
+var DeleteMatchmakingRuleSetOutput = &swXOR
+
+var DeleteScalingPolicyInput = &s8zq6
+var DeleteScalingPolicyInput_Name = &smvlU
+var DeleteScalingPolicyInput_FleetId = &sUf5c
+
+var DeleteScriptInput = &scv30
+var DeleteScriptInput_ScriptId = &s5qys
+
+var DeleteVpcPeeringAuthorizationInput = &sesb1
+var DeleteVpcPeeringAuthorizationInput_GameLiftAwsAccountId = &sTmQX
+var DeleteVpcPeeringAuthorizationInput_PeerVpcId = &so32N
+
+var DeleteVpcPeeringAuthorizationOutput = &sltMj
+
+var DeleteVpcPeeringConnectionInput = &sm7GR
+var DeleteVpcPeeringConnectionInput_FleetId = &skUF7
+var DeleteVpcPeeringConnectionInput_VpcPeeringConnectionId = &sECiO
+
+var DeleteVpcPeeringConnectionOutput = &soeK2
+
+var DeregisterComputeInput = &sOL05
+var DeregisterComputeInput_FleetId = &sTbqU
+var DeregisterComputeInput_ComputeName = &s27vV
+
+var DeregisterComputeOutput = &syUMr
+
+var DeregisterGameServerInput = &suUb7
+var DeregisterGameServerInput_GameServerGroupName = &sP54H
+var DeregisterGameServerInput_GameServerId = &sUawM
+
+var DescribeAliasInput = &sd2ed
+var DescribeAliasInput_AliasId = &sh2Kg
+
+var DescribeAliasOutput = &sLY6k
+var DescribeAliasOutput_Alias = &sn3Je
+
+var DescribeBuildInput = &ss6na
+var DescribeBuildInput_BuildId = &ssHa5
+
+var DescribeBuildOutput = &sT3yr
+var DescribeBuildOutput_Build = &sJvdB
+
+var DescribeComputeInput = &s2hWc
+var DescribeComputeInput_FleetId = &sqZ7k
+var DescribeComputeInput_ComputeName = &sUdHS
+
+var DescribeComputeOutput = &sIunH
+var DescribeComputeOutput_Compute = &sJSFT
+
+var DescribeContainerFleetInput = &smWtA
+var DescribeContainerFleetInput_FleetId = &sYWAJ
+
+var DescribeContainerFleetOutput = &sTJ2z
+var DescribeContainerFleetOutput_ContainerFleet = &sSW7g
+
+var DescribeContainerGroupDefinitionInput = &spYBa
+var DescribeContainerGroupDefinitionInput_Name = &sh0zO
+var DescribeContainerGroupDefinitionInput_VersionNumber = &stb3T
+
+var DescribeContainerGroupDefinitionOutput = &sPtgH
+var DescribeContainerGroupDefinitionOutput_ContainerGroupDefinition = &sH5Fc
+
+var DescribeContainerGroupPortMappingsInput = &stpRG
+var DescribeContainerGroupPortMappingsInput_FleetId = &s9oKY
+var DescribeContainerGroupPortMappingsInput_ContainerGroupType = &s4ptZ
+var DescribeContainerGroupPortMappingsInput_ComputeName = &srtqr
+var DescribeContainerGroupPortMappingsInput_InstanceId = &sG482
+var DescribeContainerGroupPortMappingsInput_ContainerName = &sOBV7
+
+var DescribeContainerGroupPortMappingsOutput = &sTjiz
+var DescribeContainerGroupPortMappingsOutput_FleetId = &smKuj
+var DescribeContainerGroupPortMappingsOutput_FleetArn = &spSqx
+var DescribeContainerGroupPortMappingsOutput_Location = &sq4l4
+var DescribeContainerGroupPortMappingsOutput_ContainerGroupDefinitionArn = &st7Kf
+var DescribeContainerGroupPortMappingsOutput_ContainerGroupType = &sVUD3
+var DescribeContainerGroupPortMappingsOutput_ComputeName = &sYxI5
+var DescribeContainerGroupPortMappingsOutput_InstanceId = &spS6h
+var DescribeContainerGroupPortMappingsOutput_ContainerGroupPortMappings = &sVrx7
+
+var DescribeEC2InstanceLimitsInput = &sJLgp
+var DescribeEC2InstanceLimitsInput_EC2InstanceType = &sLDgS
+var DescribeEC2InstanceLimitsInput_Location = &sSDHi
+
+var DescribeEC2InstanceLimitsOutput = &s8ejg
+var DescribeEC2InstanceLimitsOutput_EC2InstanceLimits = &sn1ml
+
+var DescribeFleetAttributesInput = &sJpzi
+var DescribeFleetAttributesInput_FleetIds = &shUsp
+var DescribeFleetAttributesInput_Limit = &s7c5C
+var DescribeFleetAttributesInput_NextToken = &sahw8
+
+var DescribeFleetAttributesOutput = &szH1T
+var DescribeFleetAttributesOutput_FleetAttributes = &sZ4a2
+var DescribeFleetAttributesOutput_NextToken = &spGGl
+
+var DescribeFleetCapacityInput = &shoHe
+var DescribeFleetCapacityInput_FleetIds = &s2Cmh
+var DescribeFleetCapacityInput_Limit = &s92t2
+var DescribeFleetCapacityInput_NextToken = &smmMd
+
+var DescribeFleetCapacityOutput = &snvcE
+var DescribeFleetCapacityOutput_FleetCapacity = &sckfU
+var DescribeFleetCapacityOutput_NextToken = &spRCA
+
+var DescribeFleetDeploymentInput = &sptZG
+var DescribeFleetDeploymentInput_FleetId = &sGUA4
+var DescribeFleetDeploymentInput_DeploymentId = &sEl54
+
+var DescribeFleetDeploymentOutput = &s33qW
+var DescribeFleetDeploymentOutput_FleetDeployment = &sQjzQ
+var DescribeFleetDeploymentOutput_LocationalDeployments = &synEX
+
+var DescribeFleetEventsInput = &svcxa
+var DescribeFleetEventsInput_FleetId = &sux67
+var DescribeFleetEventsInput_StartTime = &sLRSw
+var DescribeFleetEventsInput_EndTime = &sLe3G
+var DescribeFleetEventsInput_Limit = &szlHU
+var DescribeFleetEventsInput_NextToken = &sDnhR
+
+var DescribeFleetEventsOutput = &s8VC0
+var DescribeFleetEventsOutput_Events = &sf0W4
+var DescribeFleetEventsOutput_NextToken = &s8fzg
+
+var DescribeFleetLocationAttributesInput = &sBcED
+var DescribeFleetLocationAttributesInput_FleetId = &slJeo
+var DescribeFleetLocationAttributesInput_Locations = &sMgN8
+var DescribeFleetLocationAttributesInput_Limit = &s6wYw
+var DescribeFleetLocationAttributesInput_NextToken = &symAl
+
+var DescribeFleetLocationAttributesOutput = &sUQEC
+var DescribeFleetLocationAttributesOutput_FleetId = &syL1e
+var DescribeFleetLocationAttributesOutput_FleetArn = &sSZpd
+var DescribeFleetLocationAttributesOutput_LocationAttributes = &sacTV
+var DescribeFleetLocationAttributesOutput_NextToken = &sNK51
+
+var DescribeFleetLocationCapacityInput = &sAo2U
+var DescribeFleetLocationCapacityInput_FleetId = &s0cQT
+var DescribeFleetLocationCapacityInput_Location = &s00UG
+
+var DescribeFleetLocationCapacityOutput = &sVcH7
+var DescribeFleetLocationCapacityOutput_FleetCapacity = &sUWqg
+
+var DescribeFleetLocationUtilizationInput = &szUMj
+var DescribeFleetLocationUtilizationInput_FleetId = &sSc4N
+var DescribeFleetLocationUtilizationInput_Location = &s8U5z
+
+var DescribeFleetLocationUtilizationOutput = &sIZqw
+var DescribeFleetLocationUtilizationOutput_FleetUtilization = &s5xws
+
+var DescribeFleetPortSettingsInput = &sZhqh
+var DescribeFleetPortSettingsInput_FleetId = &sGRry
+var DescribeFleetPortSettingsInput_Location = &s4XMA
+
+var DescribeFleetPortSettingsOutput = &srozi
+var DescribeFleetPortSettingsOutput_FleetId = &sWXQy
+var DescribeFleetPortSettingsOutput_FleetArn = &sio64
+var DescribeFleetPortSettingsOutput_InboundPermissions = &sYelL
+var DescribeFleetPortSettingsOutput_UpdateStatus = &syEfl
+var DescribeFleetPortSettingsOutput_Location = &s3DmX
+
+var DescribeFleetUtilizationInput = &sF0NY
+var DescribeFleetUtilizationInput_FleetIds = &sPLAr
+var DescribeFleetUtilizationInput_Limit = &s7TuV
+var DescribeFleetUtilizationInput_NextToken = &s3QFH
+
+var DescribeFleetUtilizationOutput = &sxoKv
+var DescribeFleetUtilizationOutput_FleetUtilization = &sU3AW
+var DescribeFleetUtilizationOutput_NextToken = &sgS8W
+
+var DescribeGameServerGroupInput = &sdzGZ
+var DescribeGameServerGroupInput_GameServerGroupName = &sgaH8
+
+var DescribeGameServerGroupOutput = &sCUP5
+var DescribeGameServerGroupOutput_GameServerGroup = &sA289
+
+var DescribeGameServerInput = &sb2xQ
+var DescribeGameServerInput_GameServerGroupName = &sTLsL
+var DescribeGameServerInput_GameServerId = &sQhzY
+
+var DescribeGameServerInstancesInput = &sioZm
+var DescribeGameServerInstancesInput_GameServerGroupName = &snYow
+var DescribeGameServerInstancesInput_InstanceIds = &sWVWV
+var DescribeGameServerInstancesInput_Limit = &s54f7
+var DescribeGameServerInstancesInput_NextToken = &sGXHd
+
+var DescribeGameServerInstancesOutput = &sWwMS
+var DescribeGameServerInstancesOutput_GameServerInstances = &sxnx2
+var DescribeGameServerInstancesOutput_NextToken = &soxpN
+
+var DescribeGameServerOutput = &sjpuF
+var DescribeGameServerOutput_GameServer = &sri5F
+
+var DescribeGameSessionDetailsInput = &srFng
+var DescribeGameSessionDetailsInput_FleetId = &sVNvr
+var DescribeGameSessionDetailsInput_GameSessionId = &sIY9d
+var DescribeGameSessionDetailsInput_AliasId = &sgjNH
+var DescribeGameSessionDetailsInput_Location = &s3G5u
+var DescribeGameSessionDetailsInput_StatusFilter = &s1oWE
+var DescribeGameSessionDetailsInput_Limit = &sNHns
+var DescribeGameSessionDetailsInput_NextToken = &sI8Wk
+
+var DescribeGameSessionDetailsOutput = &sIgit
+var DescribeGameSessionDetailsOutput_GameSessionDetails = &sQjt1
+var DescribeGameSessionDetailsOutput_NextToken = &sIW71
+
+var DescribeGameSessionPlacementInput = &sLGBf
+var DescribeGameSessionPlacementInput_PlacementId = &sV0Wg
+
+var DescribeGameSessionPlacementOutput = &sHru9
+var DescribeGameSessionPlacementOutput_GameSessionPlacement = &srXgY
+
+var DescribeGameSessionQueuesInput = &sQUtn
+var DescribeGameSessionQueuesInput_Names = &sJNad
+var DescribeGameSessionQueuesInput_Limit = &s4BkL
+var DescribeGameSessionQueuesInput_NextToken = &sSBSr
+
+var DescribeGameSessionQueuesOutput = &sWNId
+var DescribeGameSessionQueuesOutput_GameSessionQueues = &sZQmn
+var DescribeGameSessionQueuesOutput_NextToken = &sMrhM
+
+var DescribeGameSessionsInput = &sawCC
+var DescribeGameSessionsInput_FleetId = &sYBpi
+var DescribeGameSessionsInput_GameSessionId = &siV2c
+var DescribeGameSessionsInput_AliasId = &sEHnv
+var DescribeGameSessionsInput_Location = &sy6ml
+var DescribeGameSessionsInput_StatusFilter = &sTLr0
+var DescribeGameSessionsInput_Limit = &slWKP
+var DescribeGameSessionsInput_NextToken = &sBoHQ
+
+var DescribeGameSessionsOutput = &spjaP
+var DescribeGameSessionsOutput_GameSessions = &szZqD
+var DescribeGameSessionsOutput_NextToken = &s7Am3
+
+var DescribeInstancesInput = &s7eSH
+var DescribeInstancesInput_FleetId = &sC8UA
+var DescribeInstancesInput_InstanceId = &suR1Y
+var DescribeInstancesInput_Limit = &sHnes
+var DescribeInstancesInput_NextToken = &sTfaF
+var DescribeInstancesInput_Location = &sEEXu
+
+var DescribeInstancesOutput = &sGrw5
+var DescribeInstancesOutput_Instances = &slwgU
+var DescribeInstancesOutput_NextToken = &sPCqf
+
+var DescribeMatchmakingConfigurationsInput = &szTZi
+var DescribeMatchmakingConfigurationsInput_Names = &stpLM
+var DescribeMatchmakingConfigurationsInput_RuleSetName = &s3zj8
+var DescribeMatchmakingConfigurationsInput_Limit = &sl2Rg
+var DescribeMatchmakingConfigurationsInput_NextToken = &sw4fo
+
+var DescribeMatchmakingConfigurationsOutput = &sIwKR
+var DescribeMatchmakingConfigurationsOutput_Configurations = &suvjk
+var DescribeMatchmakingConfigurationsOutput_NextToken = &sinGY
+
+var DescribeMatchmakingInput = &sqiiv
+var DescribeMatchmakingInput_TicketIds = &sj5OL
+
+var DescribeMatchmakingOutput = &sfbgO
+var DescribeMatchmakingOutput_TicketList = &sWXgk
+
+var DescribeMatchmakingRuleSetsInput = &sAT1f
+var DescribeMatchmakingRuleSetsInput_Names = &s6qSR
+var DescribeMatchmakingRuleSetsInput_Limit = &sfzjl
+var DescribeMatchmakingRuleSetsInput_NextToken = &s0zFt
+
+var DescribeMatchmakingRuleSetsOutput = &sO0pa
+var DescribeMatchmakingRuleSetsOutput_RuleSets = &sSXyO
+var DescribeMatchmakingRuleSetsOutput_NextToken = &sfc3H
+
+var DescribePlayerSessionsInput = &s5rHF
+var DescribePlayerSessionsInput_GameSessionId = &sPDyc
+var DescribePlayerSessionsInput_PlayerId = &sVn8z
+var DescribePlayerSessionsInput_PlayerSessionId = &siwhD
+var DescribePlayerSessionsInput_PlayerSessionStatusFilter = &sTx6e
+var DescribePlayerSessionsInput_Limit = &sKlYz
+var DescribePlayerSessionsInput_NextToken = &sTTW6
+
+var DescribePlayerSessionsOutput = &sHeHq
+var DescribePlayerSessionsOutput_PlayerSessions = &sLswZ
+var DescribePlayerSessionsOutput_NextToken = &s8ivp
+
+var DescribeRuntimeConfigurationInput = &sY1mw
+var DescribeRuntimeConfigurationInput_FleetId = &saKpA
+
+var DescribeRuntimeConfigurationOutput = &sazlX
+var DescribeRuntimeConfigurationOutput_RuntimeConfiguration = &sAjkG
+
+var DescribeScalingPoliciesInput = &segm1
+var DescribeScalingPoliciesInput_FleetId = &sd1hU
+var DescribeScalingPoliciesInput_StatusFilter = &shzAV
+var DescribeScalingPoliciesInput_Limit = &sjnJR
+var DescribeScalingPoliciesInput_NextToken = &spe9b
+var DescribeScalingPoliciesInput_Location = &smrbB
+
+var DescribeScalingPoliciesOutput = &sc7tZ
+var DescribeScalingPoliciesOutput_ScalingPolicies = &s19Ua
+var DescribeScalingPoliciesOutput_NextToken = &sHVNa
+
+var DescribeScriptInput = &s2dLe
+var DescribeScriptInput_ScriptId = &sibUx
+
+var DescribeScriptOutput = &scdth
+var DescribeScriptOutput_Script = &sJU67
+
+var DescribeVpcPeeringAuthorizationsInput = &sjKJS
+
+var DescribeVpcPeeringAuthorizationsOutput = &ssbMq
+var DescribeVpcPeeringAuthorizationsOutput_VpcPeeringAuthorizations = &saEAD
+
+var DescribeVpcPeeringConnectionsInput = &sGbb0
+var DescribeVpcPeeringConnectionsInput_FleetId = &s46wT
+
+var DescribeVpcPeeringConnectionsOutput = &sOCMJ
+var DescribeVpcPeeringConnectionsOutput_VpcPeeringConnections = &sMN5P
+
+var GetComputeAccessInput = &sf36A
+var GetComputeAccessInput_FleetId = &sUjwj
+var GetComputeAccessInput_ComputeName = &sDCiZ
+
+var GetComputeAccessOutput = &sdQfb
+var GetComputeAccessOutput_FleetId = &sIgEe
+var GetComputeAccessOutput_FleetArn = &sMvsQ
+var GetComputeAccessOutput_ComputeName = &sAUEG
+var GetComputeAccessOutput_ComputeArn = &sOjdZ
+var GetComputeAccessOutput_Credentials = &sV7d9
+var GetComputeAccessOutput_Target = &svntW
+var GetComputeAccessOutput_ContainerIdentifiers = &suV21
+
+var GetComputeAuthTokenInput = &sRD5T
+var GetComputeAuthTokenInput_FleetId = &so2FM
+var GetComputeAuthTokenInput_ComputeName = &sLZgA
+
+var GetComputeAuthTokenOutput = &s6bSX
+var GetComputeAuthTokenOutput_FleetId = &saCbd
+var GetComputeAuthTokenOutput_FleetArn = &soa6k
+var GetComputeAuthTokenOutput_ComputeName = &sXsDl
+var GetComputeAuthTokenOutput_ComputeArn = &sx29J
+var GetComputeAuthTokenOutput_AuthToken = &sysAw
+var GetComputeAuthTokenOutput_ExpirationTimestamp = &sGnWn
+
+var GetGameSessionLogUrlInput = &sJZ1V
+var GetGameSessionLogUrlInput_GameSessionId = &sANTQ
+
+var GetGameSessionLogUrlOutput = &stdRU
+var GetGameSessionLogUrlOutput_PreSignedUrl = &saGVl
+
+var GetInstanceAccessInput = &sRe3Q
+var GetInstanceAccessInput_FleetId = &sWSsY
+var GetInstanceAccessInput_InstanceId = &sqvjr
+
+var GetInstanceAccessOutput = &sz9cj
+var GetInstanceAccessOutput_InstanceAccess = &sXX3a
+
+var GetPlayerConnectionDetailsInput = &sUPj4
+var GetPlayerConnectionDetailsInput_GameSessionId = &sKBnZ
+var GetPlayerConnectionDetailsInput_PlayerIds = &sH6MM
+
+var GetPlayerConnectionDetailsOutput = &sVOTz
+var GetPlayerConnectionDetailsOutput_GameSessionId = &sdzi7
+var GetPlayerConnectionDetailsOutput_PlayerConnectionDetails = &sNWsN
+
+var ListAliasesInput = &sWiju
+var ListAliasesInput_RoutingStrategyType = &s0YsA
+var ListAliasesInput_Name = &smJ0d
+var ListAliasesInput_Limit = &s7Ary
+var ListAliasesInput_NextToken = &sfqus
+
+var ListAliasesOutput = &s7VnN
+var ListAliasesOutput_Aliases = &sUSeR
+var ListAliasesOutput_NextToken = &sj3Te
+
+var ListBuildsInput = &sWiNX
+var ListBuildsInput_Status = &s9EQy
+var ListBuildsInput_Limit = &sJGwh
+var ListBuildsInput_NextToken = &sTaj0
+
+var ListBuildsOutput = &st6Vr
+var ListBuildsOutput_Builds = &syETf
+var ListBuildsOutput_NextToken = &siqdo
+
+var ListComputeInput = &scvb0
+var ListComputeInput_FleetId = &s2NuD
+var ListComputeInput_Location = &sPg8e
+var ListComputeInput_ContainerGroupDefinitionName = &suyGI
+var ListComputeInput_ComputeStatus = &sKm5O
+var ListComputeInput_Limit = &sprHK
+var ListComputeInput_NextToken = &s3UAW
+
+var ListComputeOutput = &s6xxl
+var ListComputeOutput_ComputeList = &sD1to
+var ListComputeOutput_NextToken = &s1rX8
+
+var ListContainerFleetsInput = &smeE1
+var ListContainerFleetsInput_ContainerGroupDefinitionName = &sy1mI
+var ListContainerFleetsInput_Limit = &skz3k
+var ListContainerFleetsInput_NextToken = &s1Zaw
+
+var ListContainerFleetsOutput = &sB0hw
+var ListContainerFleetsOutput_ContainerFleets = &szIWV
+var ListContainerFleetsOutput_NextToken = &swCMu
+
+var ListContainerGroupDefinitionsInput = &s6zXh
+var ListContainerGroupDefinitionsInput_ContainerGroupType = &s4yV7
+var ListContainerGroupDefinitionsInput_Limit = &sRINx
+var ListContainerGroupDefinitionsInput_NextToken = &siBK6
+
+var ListContainerGroupDefinitionsOutput = &sFOM4
+var ListContainerGroupDefinitionsOutput_ContainerGroupDefinitions = &siXTU
+var ListContainerGroupDefinitionsOutput_NextToken = &sKLYw
+
+var ListContainerGroupDefinitionVersionsInput = &sCLE0
+var ListContainerGroupDefinitionVersionsInput_Name = &s1ufF
+var ListContainerGroupDefinitionVersionsInput_Limit = &s0bj7
+var ListContainerGroupDefinitionVersionsInput_NextToken = &sorOj
+
+var ListContainerGroupDefinitionVersionsOutput = &sShMB
+var ListContainerGroupDefinitionVersionsOutput_ContainerGroupDefinitions = &ses6R
+var ListContainerGroupDefinitionVersionsOutput_NextToken = &s9TQG
+
+var ListFleetDeploymentsInput = &sIaU9
+var ListFleetDeploymentsInput_FleetId = &sHxfP
+var ListFleetDeploymentsInput_Limit = &sRFKq
+var ListFleetDeploymentsInput_NextToken = &s55qa
+
+var ListFleetDeploymentsOutput = &sR9hE
+var ListFleetDeploymentsOutput_FleetDeployments = &sDyU3
+var ListFleetDeploymentsOutput_NextToken = &s9dgJ
+
+var ListFleetsInput = &sEjoE
+var ListFleetsInput_BuildId = &sT7DA
+var ListFleetsInput_ScriptId = &srevP
+var ListFleetsInput_Limit = &s9XoW
+var ListFleetsInput_NextToken = &sxgyF
+
+var ListFleetsOutput = &sklBH
+var ListFleetsOutput_FleetIds = &sPafY
+var ListFleetsOutput_NextToken = &ssdgP
+
+var ListGameServerGroupsInput = &s1op3
+var ListGameServerGroupsInput_Limit = &sBtdg
+var ListGameServerGroupsInput_NextToken = &sseLX
+
+var ListGameServerGroupsOutput = &scWux
+var ListGameServerGroupsOutput_GameServerGroups = &sH3Ec
+var ListGameServerGroupsOutput_NextToken = &snAKg
+
+var ListGameServersInput = &sFSPW
+var ListGameServersInput_GameServerGroupName = &s0ez9
+var ListGameServersInput_SortOrder = &ssOzi
+var ListGameServersInput_Limit = &siffA
+var ListGameServersInput_NextToken = &sTHGP
+
+var ListGameServersOutput = &svEP7
+var ListGameServersOutput_GameServers = &sCm1f
+var ListGameServersOutput_NextToken = &sWZMh
+
+var ListLocationsInput = &s5sB3
+var ListLocationsInput_Filters = &sH0zk
+var ListLocationsInput_Limit = &sMrtg
+var ListLocationsInput_NextToken = &se3Nk
+
+var ListLocationsOutput = &smKtT
+var ListLocationsOutput_Locations = &sOT1q
+var ListLocationsOutput_NextToken = &sI1vG
+
+var ListScriptsInput = &s8nWv
+var ListScriptsInput_Limit = &sdZf5
+var ListScriptsInput_NextToken = &saVMz
+
+var ListScriptsOutput = &s7yKQ
+var ListScriptsOutput_Scripts = &sJdx3
+var ListScriptsOutput_NextToken = &sOhJx
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutScalingPolicyInput = &sYpoK
+var PutScalingPolicyInput_Name = &s5yNK
+var PutScalingPolicyInput_FleetId = &sns5W
+var PutScalingPolicyInput_ScalingAdjustment = &sGMYT
+var PutScalingPolicyInput_ScalingAdjustmentType = &sUnoO
+var PutScalingPolicyInput_Threshold = &sDjR2
+var PutScalingPolicyInput_ComparisonOperator = &sxzgt
+var PutScalingPolicyInput_EvaluationPeriods = &sLfNF
+var PutScalingPolicyInput_MetricName = &saEbe
+var PutScalingPolicyInput_PolicyType = &scVAX
+var PutScalingPolicyInput_TargetConfiguration = &srHLD
+
+var PutScalingPolicyOutput = &szdzV
+var PutScalingPolicyOutput_Name = &sFaDR
+
+var RegisterComputeInput = &sHqkD
+var RegisterComputeInput_FleetId = &svCuL
+var RegisterComputeInput_ComputeName = &sG47A
+var RegisterComputeInput_CertificatePath = &s7jwi
+var RegisterComputeInput_DnsName = &sbdd7
+var RegisterComputeInput_IpAddress = &spn3o
+var RegisterComputeInput_Location = &sJiHt
+
+var RegisterComputeOutput = &s7rHm
+var RegisterComputeOutput_Compute = &sVAMJ
+
+var RegisterGameServerInput = &sBTlj
+var RegisterGameServerInput_GameServerGroupName = &sAI3Z
+var RegisterGameServerInput_GameServerId = &sSCj1
+var RegisterGameServerInput_InstanceId = &sBoVi
+var RegisterGameServerInput_ConnectionInfo = &snM7j
+var RegisterGameServerInput_GameServerData = &sEMHR
+
+var RegisterGameServerOutput = &sL3m7
+var RegisterGameServerOutput_GameServer = &srm1N
+
+var RequestUploadCredentialsInput = &sxf6j
+var RequestUploadCredentialsInput_BuildId = &shxpW
+
+var RequestUploadCredentialsOutput = &sjXuc
+var RequestUploadCredentialsOutput_UploadCredentials = &sgpKv
+var RequestUploadCredentialsOutput_StorageLocation = &sE40w
+
+var ResolveAliasInput = &sy7dz
+var ResolveAliasInput_AliasId = &sprfP
+
+var ResolveAliasOutput = &sX9SX
+var ResolveAliasOutput_FleetId = &sMJgC
+var ResolveAliasOutput_FleetArn = &sMOGU
+
+var ResumeGameServerGroupInput = &s2jJD
+var ResumeGameServerGroupInput_GameServerGroupName = &sHvzb
+var ResumeGameServerGroupInput_ResumeActions = &sC4tO
+
+var ResumeGameServerGroupOutput = &sVQUl
+var ResumeGameServerGroupOutput_GameServerGroup = &sXPbn
+
+var SearchGameSessionsInput = &spe1i
+var SearchGameSessionsInput_FleetId = &snj5H
+var SearchGameSessionsInput_AliasId = &sQ0kZ
+var SearchGameSessionsInput_Location = &stOYA
+var SearchGameSessionsInput_FilterExpression = &s9fCa
+var SearchGameSessionsInput_SortExpression = &shOgP
+var SearchGameSessionsInput_Limit = &sInwY
+var SearchGameSessionsInput_NextToken = &s2s2G
+
+var SearchGameSessionsOutput = &s6umR
+var SearchGameSessionsOutput_GameSessions = &seCne
+var SearchGameSessionsOutput_NextToken = &skl1Y
+
+var StartFleetActionsInput = &s84tm
+var StartFleetActionsInput_FleetId = &sd9mL
+var StartFleetActionsInput_Actions = &sLWWi
+var StartFleetActionsInput_Location = &smgfN
+
+var StartFleetActionsOutput = &sevdz
+var StartFleetActionsOutput_FleetId = &sUvqV
+var StartFleetActionsOutput_FleetArn = &segwP
+
+var StartGameSessionPlacementInput = &slEsT
+var StartGameSessionPlacementInput_PlacementId = &sZ00I
+var StartGameSessionPlacementInput_GameSessionQueueName = &s1duB
+var StartGameSessionPlacementInput_GameProperties = &s4yC4
+var StartGameSessionPlacementInput_MaximumPlayerSessionCount = &sDEJ8
+var StartGameSessionPlacementInput_GameSessionName = &sQgiP
+var StartGameSessionPlacementInput_PlayerLatencies = &sHkC1
+var StartGameSessionPlacementInput_DesiredPlayerSessions = &svDX5
+var StartGameSessionPlacementInput_GameSessionData = &sprne
+var StartGameSessionPlacementInput_PriorityConfigurationOverride = &sqFyd
+
+var StartGameSessionPlacementOutput = &sK1dt
+var StartGameSessionPlacementOutput_GameSessionPlacement = &sQqVM
+
+var StartMatchBackfillInput = &svxLi
+var StartMatchBackfillInput_TicketId = &slLHQ
+var StartMatchBackfillInput_ConfigurationName = &sCLoC
+var StartMatchBackfillInput_GameSessionArn = &sc01e
+var StartMatchBackfillInput_Players = &sj3Nh
+
+var StartMatchBackfillOutput = &sYTGG
+var StartMatchBackfillOutput_MatchmakingTicket = &sV4Rk
+
+var StartMatchmakingInput = &s774I
+var StartMatchmakingInput_TicketId = &sPS0t
+var StartMatchmakingInput_ConfigurationName = &sXLrJ
+var StartMatchmakingInput_Players = &sXOhU
+
+var StartMatchmakingOutput = &sPvOG
+var StartMatchmakingOutput_MatchmakingTicket = &sGryR
+
+var StopFleetActionsInput = &sD0A8
+var StopFleetActionsInput_FleetId = &s4lif
+var StopFleetActionsInput_Actions = &ss3cg
+var StopFleetActionsInput_Location = &smNsL
+
+var StopFleetActionsOutput = &sPHlr
+var StopFleetActionsOutput_FleetId = &ssO6k
+var StopFleetActionsOutput_FleetArn = &s1K5B
+
+var StopGameSessionPlacementInput = &sMg6a
+var StopGameSessionPlacementInput_PlacementId = &sEbL1
+
+var StopGameSessionPlacementOutput = &swfas
+var StopGameSessionPlacementOutput_GameSessionPlacement = &shwLv
+
+var StopMatchmakingInput = &saoyo
+var StopMatchmakingInput_TicketId = &sX5ds
+
+var StopMatchmakingOutput = &sDs8A
+
+var SuspendGameServerGroupInput = &sKo4U
+var SuspendGameServerGroupInput_GameServerGroupName = &sDDID
+var SuspendGameServerGroupInput_SuspendActions = &scAOE
+
+var SuspendGameServerGroupOutput = &s3f4m
+var SuspendGameServerGroupOutput_GameServerGroup = &scf2K
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var TerminateGameSessionInput = &sHP2v
+var TerminateGameSessionInput_GameSessionId = &sKtYU
+var TerminateGameSessionInput_TerminationMode = &sZh30
+
+var TerminateGameSessionOutput = &sHuvP
+var TerminateGameSessionOutput_GameSession = &sVV5X
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAliasInput = &sb8pQ
+var UpdateAliasInput_AliasId = &sKysg
+var UpdateAliasInput_Name = &sWqYG
+var UpdateAliasInput_Description = &sd9Vm
+var UpdateAliasInput_RoutingStrategy = &sabx4
+
+var UpdateAliasOutput = &sXr96
+var UpdateAliasOutput_Alias = &scuLx
+
+var UpdateBuildInput = &sFEeS
+var UpdateBuildInput_BuildId = &swVHQ
+var UpdateBuildInput_Name = &sWClP
+var UpdateBuildInput_Version = &swpaG
+
+var UpdateBuildOutput = &snRcp
+var UpdateBuildOutput_Build = &skXgx
+
+var UpdateContainerFleetInput = &suWYY
+var UpdateContainerFleetInput_FleetId = &sT1kj
+var UpdateContainerFleetInput_GameServerContainerGroupDefinitionName = &sxVb3
+var UpdateContainerFleetInput_PerInstanceContainerGroupDefinitionName = &sz1tp
+var UpdateContainerFleetInput_GameServerContainerGroupsPerInstance = &sPARD
+var UpdateContainerFleetInput_InstanceConnectionPortRange = &snmjn
+var UpdateContainerFleetInput_InstanceInboundPermissionAuthorizations = &s8O3k
+var UpdateContainerFleetInput_InstanceInboundPermissionRevocations = &sMKNU
+var UpdateContainerFleetInput_DeploymentConfiguration = &sDwNB
+var UpdateContainerFleetInput_Description = &sCscP
+var UpdateContainerFleetInput_MetricGroups = &scfIR
+var UpdateContainerFleetInput_NewGameSessionProtectionPolicy = &sQUHF
+var UpdateContainerFleetInput_GameSessionCreationLimitPolicy = &sRWgN
+var UpdateContainerFleetInput_LogConfiguration = &sxO6m
+var UpdateContainerFleetInput_RemoveAttributes = &sC653
+
+var UpdateContainerFleetOutput = &sZLfz
+var UpdateContainerFleetOutput_ContainerFleet = &sWPkx
+
+var UpdateContainerGroupDefinitionInput = &sUP5C
+var UpdateContainerGroupDefinitionInput_Name = &s7J3I
+var UpdateContainerGroupDefinitionInput_GameServerContainerDefinition = &sP8Uw
+var UpdateContainerGroupDefinitionInput_SupportContainerDefinitions = &sDH3J
+var UpdateContainerGroupDefinitionInput_TotalMemoryLimitMebibytes = &swLhI
+var UpdateContainerGroupDefinitionInput_TotalVcpuLimit = &svgzK
+var UpdateContainerGroupDefinitionInput_VersionDescription = &sUdDe
+var UpdateContainerGroupDefinitionInput_SourceVersionNumber = &sPY2C
+var UpdateContainerGroupDefinitionInput_OperatingSystem = &sveAj
+var UpdateContainerGroupDefinitionInput_RemoveAttributes = &sv08P
+
+var UpdateContainerGroupDefinitionOutput = &srPMm
+var UpdateContainerGroupDefinitionOutput_ContainerGroupDefinition = &sXVYU
+
+var UpdateFleetAttributesInput = &spvfa
+var UpdateFleetAttributesInput_FleetId = &sQR0L
+var UpdateFleetAttributesInput_Name = &spdwa
+var UpdateFleetAttributesInput_Description = &shgQt
+var UpdateFleetAttributesInput_NewGameSessionProtectionPolicy = &sbAum
+var UpdateFleetAttributesInput_ResourceCreationLimitPolicy = &sS6CN
+var UpdateFleetAttributesInput_MetricGroups = &sNwfM
+var UpdateFleetAttributesInput_AnywhereConfiguration = &sHlcH
+
+var UpdateFleetAttributesOutput = &sue9Q
+var UpdateFleetAttributesOutput_FleetId = &sfade
+var UpdateFleetAttributesOutput_FleetArn = &sstWv
+
+var UpdateFleetCapacityInput = &sDHq1
+var UpdateFleetCapacityInput_FleetId = &sD05R
+var UpdateFleetCapacityInput_DesiredInstances = &sx3DR
+var UpdateFleetCapacityInput_MinSize = &sW4hK
+var UpdateFleetCapacityInput_MaxSize = &sOM6e
+var UpdateFleetCapacityInput_Location = &sEA3U
+var UpdateFleetCapacityInput_ManagedCapacityConfiguration = &siCiE
+
+var UpdateFleetCapacityOutput = &sqA4B
+var UpdateFleetCapacityOutput_FleetId = &sRhSm
+var UpdateFleetCapacityOutput_FleetArn = &s7HED
+var UpdateFleetCapacityOutput_Location = &smOYv
+var UpdateFleetCapacityOutput_ManagedCapacityConfiguration = &sW11K
+
+var UpdateFleetPortSettingsInput = &sQzl2
+var UpdateFleetPortSettingsInput_FleetId = &sxJrs
+var UpdateFleetPortSettingsInput_InboundPermissionAuthorizations = &sZnZD
+var UpdateFleetPortSettingsInput_InboundPermissionRevocations = &sCNGx
+
+var UpdateFleetPortSettingsOutput = &sqsUf
+var UpdateFleetPortSettingsOutput_FleetId = &sYlqQ
+var UpdateFleetPortSettingsOutput_FleetArn = &sDr43
+
+var UpdateGameServerGroupInput = &stU7H
+var UpdateGameServerGroupInput_GameServerGroupName = &sObMC
+var UpdateGameServerGroupInput_RoleArn = &sxf80
+var UpdateGameServerGroupInput_InstanceDefinitions = &sXyNa
+var UpdateGameServerGroupInput_GameServerProtectionPolicy = &segxP
+var UpdateGameServerGroupInput_BalancingStrategy = &sdElA
+
+var UpdateGameServerGroupOutput = &sq4KE
+var UpdateGameServerGroupOutput_GameServerGroup = &sYgVF
+
+var UpdateGameServerInput = &s94gw
+var UpdateGameServerInput_GameServerGroupName = &sQDL8
+var UpdateGameServerInput_GameServerId = &sjoB1
+var UpdateGameServerInput_GameServerData = &sptGf
+var UpdateGameServerInput_UtilizationStatus = &sRRjP
+var UpdateGameServerInput_HealthCheck = &sbKLY
+
+var UpdateGameServerOutput = &saHbD
+var UpdateGameServerOutput_GameServer = &steCc
+
+var UpdateGameSessionInput = &ssChX
+var UpdateGameSessionInput_GameSessionId = &sQU3h
+var UpdateGameSessionInput_MaximumPlayerSessionCount = &sfxBF
+var UpdateGameSessionInput_Name = &shCvY
+var UpdateGameSessionInput_PlayerSessionCreationPolicy = &spKIr
+var UpdateGameSessionInput_ProtectionPolicy = &sYb1e
+var UpdateGameSessionInput_GameProperties = &sst09
+
+var UpdateGameSessionOutput = &s7XKh
+var UpdateGameSessionOutput_GameSession = &sCy0x
+
+var UpdateGameSessionQueueInput = &sid4X
+var UpdateGameSessionQueueInput_Name = &sXpeV
+var UpdateGameSessionQueueInput_TimeoutInSeconds = &sBAGX
+var UpdateGameSessionQueueInput_PlayerLatencyPolicies = &sEfN0
+var UpdateGameSessionQueueInput_Destinations = &shSJP
+var UpdateGameSessionQueueInput_FilterConfiguration = &stN3B
+var UpdateGameSessionQueueInput_PriorityConfiguration = &smlA3
+var UpdateGameSessionQueueInput_CustomEventData = &sdinh
+var UpdateGameSessionQueueInput_NotificationTarget = &sjA4p
+var UpdateGameSessionQueueInput_AddLogDeliveryDestinations = &smuW2
+var UpdateGameSessionQueueInput_RemoveLogDeliveryDestinations = &sSbo9
+
+var UpdateGameSessionQueueOutput = &s40og
+var UpdateGameSessionQueueOutput_GameSessionQueue = &sWcs1
+
+var UpdateMatchmakingConfigurationInput = &suwM7
+var UpdateMatchmakingConfigurationInput_Name = &spOgo
+var UpdateMatchmakingConfigurationInput_Description = &sfxPX
+var UpdateMatchmakingConfigurationInput_GameSessionQueueArns = &s5vkn
+var UpdateMatchmakingConfigurationInput_RequestTimeoutSeconds = &sx7uP
+var UpdateMatchmakingConfigurationInput_AcceptanceTimeoutSeconds = &s1RgP
+var UpdateMatchmakingConfigurationInput_AcceptanceRequired = &sE8VC
+var UpdateMatchmakingConfigurationInput_RuleSetName = &s0X33
+var UpdateMatchmakingConfigurationInput_NotificationTarget = &sJFE8
+var UpdateMatchmakingConfigurationInput_AdditionalPlayerCount = &sYvY3
+var UpdateMatchmakingConfigurationInput_CustomEventData = &smFrd
+var UpdateMatchmakingConfigurationInput_GameProperties = &sdFAY
+var UpdateMatchmakingConfigurationInput_GameSessionData = &s1n89
+var UpdateMatchmakingConfigurationInput_BackfillMode = &sOIYj
+var UpdateMatchmakingConfigurationInput_FlexMatchMode = &sNELl
+
+var UpdateMatchmakingConfigurationOutput = &sUNZS
+var UpdateMatchmakingConfigurationOutput_Configuration = &sPiw5
+
+var UpdateRuntimeConfigurationInput = &sK1tl
+var UpdateRuntimeConfigurationInput_FleetId = &ssBlK
+var UpdateRuntimeConfigurationInput_RuntimeConfiguration = &ssqju
+
+var UpdateRuntimeConfigurationOutput = &sjRI6
+var UpdateRuntimeConfigurationOutput_RuntimeConfiguration = &sZcnX
+
+var UpdateScriptInput = &sylSV
+var UpdateScriptInput_ScriptId = &s0n2z
+var UpdateScriptInput_Name = &sjz2m
+var UpdateScriptInput_Version = &sTFiK
+var UpdateScriptInput_StorageLocation = &sx6NJ
+var UpdateScriptInput_ZipFile = &snEDK
+
+var UpdateScriptOutput = &sUfTW
+var UpdateScriptOutput_Script = &skMb9
+
+var ValidateMatchmakingRuleSetInput = &suydM
+var ValidateMatchmakingRuleSetInput_RuleSetBody = &sPA7a
+
+var ValidateMatchmakingRuleSetOutput = &sTd1h
+var ValidateMatchmakingRuleSetOutput_Valid = &sDy03
+
+var GameLift = &smithy.ServiceSchema{Schema: &s7vY3, Version: "2015-10-01"}

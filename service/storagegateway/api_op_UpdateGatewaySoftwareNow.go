@@ -10,7 +10,14 @@ import (
 )
 
 // Updates the gateway virtual machine (VM) software. The request immediately
-// triggers the software update.
+// triggers the software update. By default, the gateway updates to the latest
+// software version that is available to it. To update the gateway to a specific
+// software version that was already made available to it instead, specify
+// TargetSoftwareVersion . You can't specify TargetSoftwareVersion for Amazon FSx
+// File Gateway.
+//
+// For information about the software versions for each gateway type, see the
+// release notes in the [Amazon S3 File Gateway User Guide], the [Volume Gateway User Guide], or the [Tape Gateway User Guide].
 //
 // When you make this request, you get a 200 OK success response immediately.
 // However, it might take some time for the update to complete. You can call DescribeGatewayInformationto
@@ -21,8 +28,11 @@ import (
 // Initiators' timeouts. For more information about increasing iSCSI Initiator
 // timeouts for Windows and Linux, see [Customizing your Windows iSCSI settings]and [Customizing your Linux iSCSI settings], respectively.
 //
+// [Tape Gateway User Guide]: https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html
 // [Customizing your Linux iSCSI settings]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings
+// [Amazon S3 File Gateway User Guide]: https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html
 // [Customizing your Windows iSCSI settings]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings
+// [Volume Gateway User Guide]: https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html
 func (c *Client) UpdateGatewaySoftwareNow(ctx context.Context, params *UpdateGatewaySoftwareNowInput, optFns ...func(*Options)) (*UpdateGatewaySoftwareNowOutput, error) {
 	if params == nil {
 		params = &UpdateGatewaySoftwareNowInput{}
@@ -48,6 +58,9 @@ type UpdateGatewaySoftwareNowInput struct {
 	// This member is required.
 	GatewayARN *string
 
+	// The available software version that you want to update the gateway to.
+	TargetSoftwareVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -61,6 +74,9 @@ func (v *UpdateGatewaySoftwareNowInput) SerializeMembers(s smithy.ShapeSerialize
 	if v.GatewayARN != nil {
 		s.WriteString(schemas.UpdateGatewaySoftwareNowInput_GatewayARN, *v.GatewayARN)
 	}
+	if v.TargetSoftwareVersion != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowInput_TargetSoftwareVersion, *v.TargetSoftwareVersion)
+	}
 }
 
 // A JSON object containing the Amazon Resource Name (ARN) of the gateway that was
@@ -70,6 +86,9 @@ type UpdateGatewaySoftwareNowOutput struct {
 	// The Amazon Resource Name (ARN) of the gateway. Use the ListGateways operation to return a
 	// list of gateways for your account and Amazon Web Services Region.
 	GatewayARN *string
+
+	// The available software version that you want to update the gateway to.
+	TargetSoftwareVersion *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -87,6 +106,9 @@ func (v *UpdateGatewaySoftwareNowOutput) SerializeMembers(s smithy.ShapeSerializ
 	if v.GatewayARN != nil {
 		s.WriteString(schemas.UpdateGatewaySoftwareNowOutput_GatewayARN, *v.GatewayARN)
 	}
+	if v.TargetSoftwareVersion != nil {
+		s.WriteString(schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion, *v.TargetSoftwareVersion)
+	}
 }
 func (v *UpdateGatewaySoftwareNowOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateGatewaySoftwareNowOutput, func(s *smithy.Schema) error {
@@ -94,6 +116,9 @@ func (v *UpdateGatewaySoftwareNowOutput) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.UpdateGatewaySoftwareNowOutput_GatewayARN:
 			v.GatewayARN = new(string)
 			return d.ReadString(schemas.UpdateGatewaySoftwareNowOutput_GatewayARN, v.GatewayARN)
+		case schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion:
+			v.TargetSoftwareVersion = new(string)
+			return d.ReadString(schemas.UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion, v.TargetSoftwareVersion)
 		}
 		return nil
 	})

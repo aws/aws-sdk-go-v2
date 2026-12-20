@@ -41,7 +41,8 @@ type AddLayerVersionPermissionInput struct {
 	// This member is required.
 	Action *string
 
-	// The name or Amazon Resource Name (ARN) of the layer.
+	// The name or Amazon Resource Name (ARN) of the layer. If you specify only the
+	// layer name, it is limited to 140 characters in length.
 	//
 	// This member is required.
 	LayerName *string

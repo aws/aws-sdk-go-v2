@@ -4,1745 +4,1539 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelTagSyncTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CancelTagSyncTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cancel-tag-sync-task",
-	Code: 200})
-
-var CreateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CreateGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/groups",
-	Code: 200})
-
-var DeleteGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "DeleteGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-group",
-	Code: 200})
-
-var GetAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-account-settings",
-	Code: 200})
-
-var GetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-group",
-	Code: 200})
-
-var GetGroupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-group-configuration",
-	Code: 200})
-
-var GetGroupQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-group-query",
-	Code: 200})
-
-var GetTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resources/{Arn}/tags",
-	Code: 200})
-
-var GetTagSyncTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTagSyncTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-tag-sync-task",
-	Code: 200})
-
-var GroupResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/group-resources",
-	Code: 200})
-
-var ListGroupingStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatuses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-grouping-statuses",
-	Code: 200})
-
-var ListGroupResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-group-resources",
-	Code: 200})
-
-var ListGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroups",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/groups-list",
-	Code: 200})
-
-var ListTagSyncTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListTagSyncTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-tag-sync-tasks",
-	Code: 200})
-
-var PutGroupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "PutGroupConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/put-group-configuration",
-	Code: 202})
-
-var SearchResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "SearchResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resources/search",
-	Code: 200})
-
-var StartTagSyncTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "StartTagSyncTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-tag-sync-task",
-	Code: 200})
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Tag",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/resources/{Arn}/tags",
-	Code: 200})
-
-var UngroupResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UngroupResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ungroup-resources",
-	Code: 200})
-
-var Untag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Untag",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/resources/{Arn}/tags",
-	Code: 200})
-
-var UpdateAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-account-settings",
-	Code: 200})
-
-var UpdateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-group",
-	Code: 200})
-
-var UpdateGroupQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroupQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-group-query",
-	Code: 200})
-
-var _Ardi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Ardi",
-}, smithy.ShapeTypeService, 0)
-
-var Ardi = smithy.NewServiceSchema(_Ardi, "2017-11-27")
-
-var AccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "AccountSettings",
-}, smithy.ShapeTypeStructure, 3)
-var AccountSettings_GroupLifecycleEventsDesiredStatus *smithy.Schema
-
-var AccountSettings_GroupLifecycleEventsStatus *smithy.Schema
-
-var AccountSettings_GroupLifecycleEventsStatusMessage *smithy.Schema
-
-var _ApplicationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ApplicationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ApplicationTag",
-}, smithy.ShapeTypeMap, 2)
-var _ApplicationTag_key *smithy.Schema
-
-var _ApplicationTag_value *smithy.Schema
-
-var _ApplicationTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ApplicationTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Message *smithy.Schema
-
-var _CreateGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CreateGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _Criticality = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Criticality",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var FailedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "FailedResource",
-}, smithy.ShapeTypeStructure, 3)
-var FailedResource_ResourceArn *smithy.Schema
-
-var FailedResource_ErrorMessage *smithy.Schema
-
-var FailedResource_ErrorCode *smithy.Schema
-
-var _FailedResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "FailedResourceList",
-}, smithy.ShapeTypeList, 1)
-var _FailedResourceList_member *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Message *smithy.Schema
-
-var Group = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Group",
-}, smithy.ShapeTypeStructure, 7)
-var Group_GroupArn *smithy.Schema
-
-var Group_Name *smithy.Schema
-
-var Group_Description *smithy.Schema
-
-var Group_Criticality *smithy.Schema
-
-var Group_Owner *smithy.Schema
-
-var Group_DisplayName *smithy.Schema
-
-var Group_ApplicationTag *smithy.Schema
-
-var _GroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupArnV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupArnV2",
-}, smithy.ShapeTypeString, 0)
-
-var GroupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var GroupConfiguration_Configuration *smithy.Schema
-
-var GroupConfiguration_ProposedConfiguration *smithy.Schema
-
-var GroupConfiguration_Status *smithy.Schema
-
-var GroupConfiguration_FailureReason *smithy.Schema
-
-var _GroupConfigurationFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationFailureReason",
-}, smithy.ShapeTypeString, 0)
-
-var GroupConfigurationItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationItem",
-}, smithy.ShapeTypeStructure, 2)
-var GroupConfigurationItem_Type *smithy.Schema
-
-var GroupConfigurationItem_Parameters *smithy.Schema
-
-var _GroupConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _GroupConfigurationList_member *smithy.Schema
-
-var GroupConfigurationParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationParameter",
-}, smithy.ShapeTypeStructure, 2)
-var GroupConfigurationParameter_Name *smithy.Schema
-
-var GroupConfigurationParameter_Values *smithy.Schema
-
-var _GroupConfigurationParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupConfigurationParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupConfigurationParameterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationParameterValueList",
-}, smithy.ShapeTypeList, 1)
-var _GroupConfigurationParameterValueList_member *smithy.Schema
-
-var GroupConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var GroupConfigurationStatus_UPDATING *smithy.Schema
-
-var GroupConfigurationStatus_UPDATE_COMPLETE *smithy.Schema
-
-var GroupConfigurationStatus_UPDATE_FAILED *smithy.Schema
-
-var _GroupConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupConfigurationType",
-}, smithy.ShapeTypeString, 0)
-
-var GroupFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupFilter",
-}, smithy.ShapeTypeStructure, 2)
-var GroupFilter_Name *smithy.Schema
-
-var GroupFilter_Values *smithy.Schema
-
-var _GroupFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupFilterList",
-}, smithy.ShapeTypeList, 1)
-var _GroupFilterList_member *smithy.Schema
-
-var GroupFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupFilterName",
-}, smithy.ShapeTypeEnum, 5)
-var GroupFilterName_ResourceType *smithy.Schema
-
-var GroupFilterName_ConfigurationType *smithy.Schema
-
-var GroupFilterName_Owner *smithy.Schema
-
-var GroupFilterName_DisplayName *smithy.Schema
-
-var GroupFilterName_Criticality *smithy.Schema
-
-var _GroupFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _GroupFilterValues_member *smithy.Schema
-
-var GroupIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupIdentifier",
-}, smithy.ShapeTypeStructure, 6)
-var GroupIdentifier_GroupName *smithy.Schema
-
-var GroupIdentifier_GroupArn *smithy.Schema
-
-var GroupIdentifier_Description *smithy.Schema
-
-var GroupIdentifier_Criticality *smithy.Schema
-
-var GroupIdentifier_Owner *smithy.Schema
-
-var GroupIdentifier_DisplayName *smithy.Schema
-
-var _GroupIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _GroupIdentifierList_member *smithy.Schema
-
-var GroupingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupingStatus",
-}, smithy.ShapeTypeEnum, 4)
-var GroupingStatus_SUCCESS *smithy.Schema
-
-var GroupingStatus_FAILED *smithy.Schema
-
-var GroupingStatus_IN_PROGRESS *smithy.Schema
-
-var GroupingStatus_SKIPPED *smithy.Schema
-
-var GroupingStatusesItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupingStatusesItem",
-}, smithy.ShapeTypeStructure, 6)
-var GroupingStatusesItem_ResourceArn *smithy.Schema
-
-var GroupingStatusesItem_Action *smithy.Schema
-
-var GroupingStatusesItem_Status *smithy.Schema
-
-var GroupingStatusesItem_ErrorMessage *smithy.Schema
-
-var GroupingStatusesItem_ErrorCode *smithy.Schema
-
-var GroupingStatusesItem_UpdatedAt *smithy.Schema
-
-var _GroupingStatusesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupingStatusesList",
-}, smithy.ShapeTypeList, 1)
-var _GroupingStatusesList_member *smithy.Schema
-
-var GroupingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupingType",
-}, smithy.ShapeTypeEnum, 2)
-var GroupingType_GROUP *smithy.Schema
-
-var GroupingType_UNGROUP *smithy.Schema
-
-var GroupLifecycleEventsDesiredStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupLifecycleEventsDesiredStatus",
-}, smithy.ShapeTypeEnum, 2)
-var GroupLifecycleEventsDesiredStatus_ACTIVE *smithy.Schema
-
-var GroupLifecycleEventsDesiredStatus_INACTIVE *smithy.Schema
-
-var GroupLifecycleEventsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupLifecycleEventsStatus",
-}, smithy.ShapeTypeEnum, 4)
-var GroupLifecycleEventsStatus_ACTIVE *smithy.Schema
-
-var GroupLifecycleEventsStatus_INACTIVE *smithy.Schema
-
-var GroupLifecycleEventsStatus_IN_PROGRESS *smithy.Schema
-
-var GroupLifecycleEventsStatus_ERROR *smithy.Schema
-
-var _GroupLifecycleEventsStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupLifecycleEventsStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupList",
-}, smithy.ShapeTypeList, 1)
-var _GroupList_member *smithy.Schema
-
-var _GroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupParameterList",
-}, smithy.ShapeTypeList, 1)
-var _GroupParameterList_member *smithy.Schema
-
-var GroupQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupQuery",
-}, smithy.ShapeTypeStructure, 2)
-var GroupQuery_GroupName *smithy.Schema
-
-var GroupQuery_ResourceQuery *smithy.Schema
-
-var _GroupString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupString",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupStringV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupStringV2",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_Message *smithy.Schema
-
-var ListGroupingStatusesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupingStatusesFilter_Name *smithy.Schema
-
-var ListGroupingStatusesFilter_Values *smithy.Schema
-
-var _ListGroupingStatusesFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ListGroupingStatusesFilterList_member *smithy.Schema
-
-var ListGroupingStatusesFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var ListGroupingStatusesFilterName_Status *smithy.Schema
-
-var ListGroupingStatusesFilterName_ResourceArn *smithy.Schema
-
-var _ListGroupingStatusesFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ListGroupingStatusesFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _ListGroupingStatusesFilterValues_member *smithy.Schema
-
-var ListGroupResourcesItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupResourcesItem",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupResourcesItem_Identifier *smithy.Schema
-
-var ListGroupResourcesItem_Status *smithy.Schema
-
-var _ListGroupResourcesItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupResourcesItemList",
-}, smithy.ShapeTypeList, 1)
-var _ListGroupResourcesItemList_member *smithy.Schema
-
-var ListTagSyncTasksFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListTagSyncTasksFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagSyncTasksFilter_GroupArn *smithy.Schema
-
-var ListTagSyncTasksFilter_GroupName *smithy.Schema
-
-var _ListTagSyncTasksFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListTagSyncTasksFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ListTagSyncTasksFilterList_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MethodNotAllowedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "MethodNotAllowedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 405})
-var MethodNotAllowedException_Message *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var _Owner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Owner",
-}, smithy.ShapeTypeString, 0)
-
-var PendingResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "PendingResource",
-}, smithy.ShapeTypeStructure, 1)
-var PendingResource_ResourceArn *smithy.Schema
-
-var _PendingResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "PendingResourceList",
-}, smithy.ShapeTypeList, 1)
-var _PendingResourceList_member *smithy.Schema
-
-var _Query = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Query",
-}, smithy.ShapeTypeString, 0)
-
-var QueryError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "QueryError",
-}, smithy.ShapeTypeStructure, 2)
-var QueryError_ErrorCode *smithy.Schema
-
-var QueryError_Message *smithy.Schema
-
-var QueryErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "QueryErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var QueryErrorCode_CLOUDFORMATION_STACK_INACTIVE *smithy.Schema
-
-var QueryErrorCode_CLOUDFORMATION_STACK_NOT_EXISTING *smithy.Schema
-
-var QueryErrorCode_CLOUDFORMATION_STACK_UNASSUMABLE_ROLE *smithy.Schema
-
-var QueryErrorCode_RESOURCE_TYPE_NOT_SUPPORTED *smithy.Schema
-
-var _QueryErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "QueryErrorList",
-}, smithy.ShapeTypeList, 1)
-var _QueryErrorList_member *smithy.Schema
-
-var _QueryErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "QueryErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var QueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "QueryType",
-}, smithy.ShapeTypeEnum, 2)
-var QueryType_TAG_FILTERS_1_0 *smithy.Schema
-
-var QueryType_CLOUDFORMATION_STACK_1_0 *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArnList_member *smithy.Schema
-
-var ResourceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceFilter_Name *smithy.Schema
-
-var ResourceFilter_Values *smithy.Schema
-
-var _ResourceFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceFilterList_member *smithy.Schema
-
-var ResourceFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceFilterName",
-}, smithy.ShapeTypeEnum, 1)
-var ResourceFilterName_ResourceType *smithy.Schema
-
-var _ResourceFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _ResourceFilterValues_member *smithy.Schema
-
-var ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceIdentifier_ResourceArn *smithy.Schema
-
-var ResourceIdentifier_ResourceType *smithy.Schema
-
-var _ResourceIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceIdentifierList_member *smithy.Schema
-
-var ResourceQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceQuery",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceQuery_Type *smithy.Schema
-
-var ResourceQuery_Query *smithy.Schema
-
-var ResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceStatus",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceStatus_Name *smithy.Schema
-
-var ResourceStatusValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceStatusValue",
-}, smithy.ShapeTypeEnum, 1)
-var ResourceStatusValue_Pending *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagSyncTaskArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagSyncTaskArn",
-}, smithy.ShapeTypeString, 0)
-
-var TagSyncTaskItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagSyncTaskItem",
-}, smithy.ShapeTypeStructure, 10)
-var TagSyncTaskItem_GroupArn *smithy.Schema
-
-var TagSyncTaskItem_GroupName *smithy.Schema
-
-var TagSyncTaskItem_TaskArn *smithy.Schema
-
-var TagSyncTaskItem_TagKey *smithy.Schema
-
-var TagSyncTaskItem_TagValue *smithy.Schema
-
-var TagSyncTaskItem_ResourceQuery *smithy.Schema
-
-var TagSyncTaskItem_RoleArn *smithy.Schema
-
-var TagSyncTaskItem_Status *smithy.Schema
-
-var TagSyncTaskItem_ErrorMessage *smithy.Schema
-
-var TagSyncTaskItem_CreatedAt *smithy.Schema
-
-var _TagSyncTaskList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagSyncTaskList",
-}, smithy.ShapeTypeList, 1)
-var _TagSyncTaskList_member *smithy.Schema
-
-var TagSyncTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagSyncTaskStatus",
-}, smithy.ShapeTypeEnum, 2)
-var TagSyncTaskStatus_ACTIVE *smithy.Schema
-
-var TagSyncTaskStatus_ERROR *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_Message *smithy.Schema
-
-var CancelTagSyncTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CancelTagSyncTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelTagSyncTaskInput_TaskArn *smithy.Schema
-
-var CreateGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CreateGroupInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateGroupInput_Name *smithy.Schema
-
-var CreateGroupInput_Description *smithy.Schema
-
-var CreateGroupInput_ResourceQuery *smithy.Schema
-
-var CreateGroupInput_Tags *smithy.Schema
-
-var CreateGroupInput_Configuration *smithy.Schema
-
-var CreateGroupInput_Criticality *smithy.Schema
-
-var CreateGroupInput_Owner *smithy.Schema
-
-var CreateGroupInput_DisplayName *smithy.Schema
-
-var CreateGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "CreateGroupOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateGroupOutput_Group *smithy.Schema
-
-var CreateGroupOutput_ResourceQuery *smithy.Schema
-
-var CreateGroupOutput_Tags *smithy.Schema
-
-var CreateGroupOutput_GroupConfiguration *smithy.Schema
-
-var DeleteGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "DeleteGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGroupInput_GroupName *smithy.Schema
-
-var DeleteGroupInput_Group *smithy.Schema
-
-var DeleteGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "DeleteGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGroupOutput_Group *smithy.Schema
-
-var GetAccountSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetAccountSettingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccountSettingsOutput_AccountSettings *smithy.Schema
-
-var GetGroupConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupConfigurationInput_Group *smithy.Schema
-
-var GetGroupConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupConfigurationOutput_GroupConfiguration *smithy.Schema
-
-var GetGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupInput_GroupName *smithy.Schema
-
-var GetGroupInput_Group *smithy.Schema
-
-var GetGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupOutput_Group *smithy.Schema
-
-var GetGroupQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupQueryInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupQueryInput_GroupName *smithy.Schema
-
-var GetGroupQueryInput_Group *smithy.Schema
-
-var GetGroupQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetGroupQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupQueryOutput_GroupQuery *smithy.Schema
-
-var GetTagsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTagsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetTagsInput_Arn *smithy.Schema
-
-var GetTagsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTagsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetTagsOutput_Arn *smithy.Schema
-
-var GetTagsOutput_Tags *smithy.Schema
-
-var GetTagSyncTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTagSyncTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetTagSyncTaskInput_TaskArn *smithy.Schema
-
-var GetTagSyncTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GetTagSyncTaskOutput",
-}, smithy.ShapeTypeStructure, 10)
-var GetTagSyncTaskOutput_GroupArn *smithy.Schema
-
-var GetTagSyncTaskOutput_GroupName *smithy.Schema
-
-var GetTagSyncTaskOutput_TaskArn *smithy.Schema
-
-var GetTagSyncTaskOutput_TagKey *smithy.Schema
-
-var GetTagSyncTaskOutput_TagValue *smithy.Schema
-
-var GetTagSyncTaskOutput_ResourceQuery *smithy.Schema
-
-var GetTagSyncTaskOutput_RoleArn *smithy.Schema
-
-var GetTagSyncTaskOutput_Status *smithy.Schema
-
-var GetTagSyncTaskOutput_ErrorMessage *smithy.Schema
-
-var GetTagSyncTaskOutput_CreatedAt *smithy.Schema
-
-var GroupResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupResourcesInput",
-}, smithy.ShapeTypeStructure, 2)
-var GroupResourcesInput_Group *smithy.Schema
-
-var GroupResourcesInput_ResourceArns *smithy.Schema
-
-var GroupResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "GroupResourcesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GroupResourcesOutput_Succeeded *smithy.Schema
-
-var GroupResourcesOutput_Failed *smithy.Schema
-
-var GroupResourcesOutput_Pending *smithy.Schema
-
-var ListGroupingStatusesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListGroupingStatusesInput_Group *smithy.Schema
-
-var ListGroupingStatusesInput_MaxResults *smithy.Schema
-
-var ListGroupingStatusesInput_Filters *smithy.Schema
-
-var ListGroupingStatusesInput_NextToken *smithy.Schema
-
-var ListGroupingStatusesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupingStatusesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupingStatusesOutput_Group *smithy.Schema
-
-var ListGroupingStatusesOutput_GroupingStatuses *smithy.Schema
-
-var ListGroupingStatusesOutput_NextToken *smithy.Schema
-
-var ListGroupResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupResourcesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListGroupResourcesInput_GroupName *smithy.Schema
-
-var ListGroupResourcesInput_Group *smithy.Schema
-
-var ListGroupResourcesInput_Filters *smithy.Schema
-
-var ListGroupResourcesInput_MaxResults *smithy.Schema
-
-var ListGroupResourcesInput_NextToken *smithy.Schema
-
-var ListGroupResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupResourcesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListGroupResourcesOutput_Resources *smithy.Schema
-
-var ListGroupResourcesOutput_ResourceIdentifiers *smithy.Schema
-
-var ListGroupResourcesOutput_NextToken *smithy.Schema
-
-var ListGroupResourcesOutput_QueryErrors *smithy.Schema
-
-var ListGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupsInput_Filters *smithy.Schema
-
-var ListGroupsInput_MaxResults *smithy.Schema
-
-var ListGroupsInput_NextToken *smithy.Schema
-
-var ListGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListGroupsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupsOutput_GroupIdentifiers *smithy.Schema
-
-var ListGroupsOutput_Groups *smithy.Schema
-
-var ListGroupsOutput_NextToken *smithy.Schema
-
-var ListTagSyncTasksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListTagSyncTasksInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagSyncTasksInput_Filters *smithy.Schema
-
-var ListTagSyncTasksInput_MaxResults *smithy.Schema
-
-var ListTagSyncTasksInput_NextToken *smithy.Schema
-
-var ListTagSyncTasksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "ListTagSyncTasksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagSyncTasksOutput_TagSyncTasks *smithy.Schema
-
-var ListTagSyncTasksOutput_NextToken *smithy.Schema
-
-var PutGroupConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "PutGroupConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutGroupConfigurationInput_Group *smithy.Schema
-
-var PutGroupConfigurationInput_Configuration *smithy.Schema
-
-var PutGroupConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "PutGroupConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var SearchResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "SearchResourcesInput",
-}, smithy.ShapeTypeStructure, 3)
-var SearchResourcesInput_ResourceQuery *smithy.Schema
-
-var SearchResourcesInput_MaxResults *smithy.Schema
-
-var SearchResourcesInput_NextToken *smithy.Schema
-
-var SearchResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "SearchResourcesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var SearchResourcesOutput_ResourceIdentifiers *smithy.Schema
-
-var SearchResourcesOutput_NextToken *smithy.Schema
-
-var SearchResourcesOutput_QueryErrors *smithy.Schema
-
-var StartTagSyncTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "StartTagSyncTaskInput",
-}, smithy.ShapeTypeStructure, 5)
-var StartTagSyncTaskInput_Group *smithy.Schema
-
-var StartTagSyncTaskInput_TagKey *smithy.Schema
-
-var StartTagSyncTaskInput_TagValue *smithy.Schema
-
-var StartTagSyncTaskInput_ResourceQuery *smithy.Schema
-
-var StartTagSyncTaskInput_RoleArn *smithy.Schema
-
-var StartTagSyncTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "StartTagSyncTaskOutput",
-}, smithy.ShapeTypeStructure, 7)
-var StartTagSyncTaskOutput_GroupArn *smithy.Schema
-
-var StartTagSyncTaskOutput_GroupName *smithy.Schema
-
-var StartTagSyncTaskOutput_TaskArn *smithy.Schema
-
-var StartTagSyncTaskOutput_TagKey *smithy.Schema
-
-var StartTagSyncTaskOutput_TagValue *smithy.Schema
-
-var StartTagSyncTaskOutput_ResourceQuery *smithy.Schema
-
-var StartTagSyncTaskOutput_RoleArn *smithy.Schema
-
-var TagInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagInput_Arn *smithy.Schema
-
-var TagInput_Tags *smithy.Schema
-
-var TagOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "TagOutput",
-}, smithy.ShapeTypeStructure, 2)
-var TagOutput_Arn *smithy.Schema
-
-var TagOutput_Tags *smithy.Schema
-
-var UngroupResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UngroupResourcesInput",
-}, smithy.ShapeTypeStructure, 2)
-var UngroupResourcesInput_Group *smithy.Schema
-
-var UngroupResourcesInput_ResourceArns *smithy.Schema
-
-var UngroupResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UngroupResourcesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UngroupResourcesOutput_Succeeded *smithy.Schema
-
-var UngroupResourcesOutput_Failed *smithy.Schema
-
-var UngroupResourcesOutput_Pending *smithy.Schema
-
-var UntagInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UntagInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagInput_Arn *smithy.Schema
-
-var UntagInput_Keys *smithy.Schema
-
-var UntagOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UntagOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagOutput_Arn *smithy.Schema
-
-var UntagOutput_Keys *smithy.Schema
-
-var UpdateAccountSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateAccountSettingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsInput_GroupLifecycleEventsDesiredStatus *smithy.Schema
-
-var UpdateAccountSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateAccountSettingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsOutput_AccountSettings *smithy.Schema
-
-var UpdateGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroupInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateGroupInput_GroupName *smithy.Schema
-
-var UpdateGroupInput_Group *smithy.Schema
-
-var UpdateGroupInput_Description *smithy.Schema
-
-var UpdateGroupInput_Criticality *smithy.Schema
-
-var UpdateGroupInput_Owner *smithy.Schema
-
-var UpdateGroupInput_DisplayName *smithy.Schema
-
-var UpdateGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGroupOutput_Group *smithy.Schema
-
-var UpdateGroupQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroupQueryInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateGroupQueryInput_GroupName *smithy.Schema
-
-var UpdateGroupQueryInput_Group *smithy.Schema
-
-var UpdateGroupQueryInput_ResourceQuery *smithy.Schema
-
-var UpdateGroupQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resourcegroups",
-	Name:      "UpdateGroupQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGroupQueryOutput_GroupQuery *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	GroupLifecycleEventsDesiredStatus_ACTIVE = GroupLifecycleEventsDesiredStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GroupLifecycleEventsDesiredStatus_INACTIVE = GroupLifecycleEventsDesiredStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	GroupLifecycleEventsStatus_ACTIVE = GroupLifecycleEventsStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GroupLifecycleEventsStatus_INACTIVE = GroupLifecycleEventsStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	GroupLifecycleEventsStatus_IN_PROGRESS = GroupLifecycleEventsStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	GroupLifecycleEventsStatus_ERROR = GroupLifecycleEventsStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	AccountSettings_GroupLifecycleEventsDesiredStatus = AccountSettings.AddMember("GroupLifecycleEventsDesiredStatus", GroupLifecycleEventsDesiredStatus)
-
-	AccountSettings_GroupLifecycleEventsStatus = AccountSettings.AddMember("GroupLifecycleEventsStatus", GroupLifecycleEventsStatus)
-
-	AccountSettings_GroupLifecycleEventsStatusMessage = AccountSettings.AddMember("GroupLifecycleEventsStatusMessage", _GroupLifecycleEventsStatusMessage)
-
-	_ApplicationTag_key = _ApplicationTag.AddMember("key", _ApplicationTagKey)
-
-	_ApplicationTag_value = _ApplicationTag.AddMember("value", _ApplicationArn)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _ErrorMessage)
-
-	FailedResource_ResourceArn = FailedResource.AddMember("ResourceArn", _ResourceArn)
-
-	FailedResource_ErrorMessage = FailedResource.AddMember("ErrorMessage", _ErrorMessage)
-
-	FailedResource_ErrorCode = FailedResource.AddMember("ErrorCode", _ErrorCode)
-
-	_FailedResourceList_member = _FailedResourceList.AddMember("member", FailedResource)
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", _ErrorMessage)
-
-	Group_GroupArn = Group.AddMember("GroupArn", _GroupArnV2)
-
-	Group_Name = Group.AddMember("Name", _GroupName)
-
-	Group_Description = Group.AddMember("Description", _Description)
-
-	Group_Criticality = Group.AddMember("Criticality", _Criticality)
-
-	Group_Owner = Group.AddMember("Owner", _Owner)
-
-	Group_DisplayName = Group.AddMember("DisplayName", _DisplayName)
-
-	Group_ApplicationTag = Group.AddMember("ApplicationTag", _ApplicationTag)
-
-	_GroupConfigurationParameterValueList_member = _GroupConfigurationParameterValueList.AddMember("member", _GroupConfigurationParameterValue)
-
-	GroupConfigurationParameter_Name = GroupConfigurationParameter.AddMember("Name", _GroupConfigurationParameterName)
-
-	GroupConfigurationParameter_Values = GroupConfigurationParameter.AddMember("Values", _GroupConfigurationParameterValueList)
-
-	_GroupParameterList_member = _GroupParameterList.AddMember("member", GroupConfigurationParameter)
-
-	GroupConfigurationItem_Type = GroupConfigurationItem.AddMember("Type", _GroupConfigurationType)
-
-	GroupConfigurationItem_Parameters = GroupConfigurationItem.AddMember("Parameters", _GroupParameterList)
-
-	_GroupConfigurationList_member = _GroupConfigurationList.AddMember("member", GroupConfigurationItem)
-
-	GroupConfigurationStatus_UPDATING = GroupConfigurationStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	GroupConfigurationStatus_UPDATE_COMPLETE = GroupConfigurationStatus.AddMember("UPDATE_COMPLETE", smithyprelude.Unit)
-
-	GroupConfigurationStatus_UPDATE_FAILED = GroupConfigurationStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	GroupConfiguration_Configuration = GroupConfiguration.AddMember("Configuration", _GroupConfigurationList)
-
-	GroupConfiguration_ProposedConfiguration = GroupConfiguration.AddMember("ProposedConfiguration", _GroupConfigurationList)
-
-	GroupConfiguration_Status = GroupConfiguration.AddMember("Status", GroupConfigurationStatus)
-
-	GroupConfiguration_FailureReason = GroupConfiguration.AddMember("FailureReason", _GroupConfigurationFailureReason)
-
-	GroupFilterName_ResourceType = GroupFilterName.AddMember("ResourceType", smithyprelude.Unit)
-
-	GroupFilterName_ConfigurationType = GroupFilterName.AddMember("ConfigurationType", smithyprelude.Unit)
-
-	GroupFilterName_Owner = GroupFilterName.AddMember("Owner", smithyprelude.Unit)
-
-	GroupFilterName_DisplayName = GroupFilterName.AddMember("DisplayName", smithyprelude.Unit)
-
-	GroupFilterName_Criticality = GroupFilterName.AddMember("Criticality", smithyprelude.Unit)
-
-	_GroupFilterValues_member = _GroupFilterValues.AddMember("member", _GroupFilterValue)
-
-	GroupFilter_Name = GroupFilter.AddMember("Name", GroupFilterName)
-
-	GroupFilter_Values = GroupFilter.AddMember("Values", _GroupFilterValues)
-
-	_GroupFilterList_member = _GroupFilterList.AddMember("member", GroupFilter)
-
-	GroupIdentifier_GroupName = GroupIdentifier.AddMember("GroupName", _GroupName)
-
-	GroupIdentifier_GroupArn = GroupIdentifier.AddMember("GroupArn", _GroupArn)
-
-	GroupIdentifier_Description = GroupIdentifier.AddMember("Description", _Description)
-
-	GroupIdentifier_Criticality = GroupIdentifier.AddMember("Criticality", _Criticality)
-
-	GroupIdentifier_Owner = GroupIdentifier.AddMember("Owner", _Owner)
-
-	GroupIdentifier_DisplayName = GroupIdentifier.AddMember("DisplayName", _DisplayName)
-
-	_GroupIdentifierList_member = _GroupIdentifierList.AddMember("member", GroupIdentifier)
-
-	GroupingStatus_SUCCESS = GroupingStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	GroupingStatus_FAILED = GroupingStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	GroupingStatus_IN_PROGRESS = GroupingStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	GroupingStatus_SKIPPED = GroupingStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	GroupingType_GROUP = GroupingType.AddMember("GROUP", smithyprelude.Unit)
-
-	GroupingType_UNGROUP = GroupingType.AddMember("UNGROUP", smithyprelude.Unit)
-
-	GroupingStatusesItem_ResourceArn = GroupingStatusesItem.AddMember("ResourceArn", _ResourceArn)
-
-	GroupingStatusesItem_Action = GroupingStatusesItem.AddMember("Action", GroupingType)
-
-	GroupingStatusesItem_Status = GroupingStatusesItem.AddMember("Status", GroupingStatus)
-
-	GroupingStatusesItem_ErrorMessage = GroupingStatusesItem.AddMember("ErrorMessage", _ErrorMessage)
-
-	GroupingStatusesItem_ErrorCode = GroupingStatusesItem.AddMember("ErrorCode", _ErrorCode)
-
-	GroupingStatusesItem_UpdatedAt = GroupingStatusesItem.AddMember("UpdatedAt", _timestamp)
-
-	_GroupingStatusesList_member = _GroupingStatusesList.AddMember("member", GroupingStatusesItem)
-
-	_GroupList_member = _GroupList.AddMember("member", Group)
-
-	QueryType_TAG_FILTERS_1_0 = QueryType.AddMember("TAG_FILTERS_1_0", smithyprelude.Unit)
-
-	QueryType_CLOUDFORMATION_STACK_1_0 = QueryType.AddMember("CLOUDFORMATION_STACK_1_0", smithyprelude.Unit)
-
-	ResourceQuery_Type = ResourceQuery.AddMember("Type", QueryType)
-
-	ResourceQuery_Query = ResourceQuery.AddMember("Query", _Query)
-
-	GroupQuery_GroupName = GroupQuery.AddMember("GroupName", _GroupName)
-
-	GroupQuery_ResourceQuery = GroupQuery.AddMember("ResourceQuery", ResourceQuery)
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", _ErrorMessage)
-
-	ListGroupingStatusesFilterName_Status = ListGroupingStatusesFilterName.AddMember("Status", smithyprelude.Unit)
-
-	ListGroupingStatusesFilterName_ResourceArn = ListGroupingStatusesFilterName.AddMember("ResourceArn", smithyprelude.Unit)
-
-	_ListGroupingStatusesFilterValues_member = _ListGroupingStatusesFilterValues.AddMember("member", _ListGroupingStatusesFilterValue)
-
-	ListGroupingStatusesFilter_Name = ListGroupingStatusesFilter.AddMember("Name", ListGroupingStatusesFilterName)
-
-	ListGroupingStatusesFilter_Values = ListGroupingStatusesFilter.AddMember("Values", _ListGroupingStatusesFilterValues)
-
-	_ListGroupingStatusesFilterList_member = _ListGroupingStatusesFilterList.AddMember("member", ListGroupingStatusesFilter)
-
-	ResourceIdentifier_ResourceArn = ResourceIdentifier.AddMember("ResourceArn", _ResourceArn)
-
-	ResourceIdentifier_ResourceType = ResourceIdentifier.AddMember("ResourceType", _ResourceType)
-
-	ResourceStatusValue_Pending = ResourceStatusValue.AddMember("Pending", smithyprelude.Unit)
-
-	ResourceStatus_Name = ResourceStatus.AddMember("Name", ResourceStatusValue)
-
-	ListGroupResourcesItem_Identifier = ListGroupResourcesItem.AddMember("Identifier", ResourceIdentifier)
-
-	ListGroupResourcesItem_Status = ListGroupResourcesItem.AddMember("Status", ResourceStatus)
-
-	_ListGroupResourcesItemList_member = _ListGroupResourcesItemList.AddMember("member", ListGroupResourcesItem)
-
-	ListTagSyncTasksFilter_GroupArn = ListTagSyncTasksFilter.AddMember("GroupArn", _GroupArnV2)
-
-	ListTagSyncTasksFilter_GroupName = ListTagSyncTasksFilter.AddMember("GroupName", _GroupName)
-
-	_ListTagSyncTasksFilterList_member = _ListTagSyncTasksFilterList.AddMember("member", ListTagSyncTasksFilter)
-
-	MethodNotAllowedException_Message = MethodNotAllowedException.AddMember("Message", _ErrorMessage)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _ErrorMessage)
-
-	PendingResource_ResourceArn = PendingResource.AddMember("ResourceArn", _ResourceArn)
-
-	_PendingResourceList_member = _PendingResourceList.AddMember("member", PendingResource)
-
-	QueryErrorCode_CLOUDFORMATION_STACK_INACTIVE = QueryErrorCode.AddMember("CLOUDFORMATION_STACK_INACTIVE", smithyprelude.Unit)
-
-	QueryErrorCode_CLOUDFORMATION_STACK_NOT_EXISTING = QueryErrorCode.AddMember("CLOUDFORMATION_STACK_NOT_EXISTING", smithyprelude.Unit)
-
-	QueryErrorCode_CLOUDFORMATION_STACK_UNASSUMABLE_ROLE = QueryErrorCode.AddMember("CLOUDFORMATION_STACK_UNASSUMABLE_ROLE", smithyprelude.Unit)
-
-	QueryErrorCode_RESOURCE_TYPE_NOT_SUPPORTED = QueryErrorCode.AddMember("RESOURCE_TYPE_NOT_SUPPORTED", smithyprelude.Unit)
-
-	QueryError_ErrorCode = QueryError.AddMember("ErrorCode", QueryErrorCode)
-
-	QueryError_Message = QueryError.AddMember("Message", _QueryErrorMessage)
-
-	_QueryErrorList_member = _QueryErrorList.AddMember("member", QueryError)
-
-	_ResourceArnList_member = _ResourceArnList.AddMember("member", _ResourceArn)
-
-	ResourceFilterName_ResourceType = ResourceFilterName.AddMember("ResourceType", smithyprelude.Unit)
-
-	_ResourceFilterValues_member = _ResourceFilterValues.AddMember("member", _ResourceFilterValue)
-
-	ResourceFilter_Name = ResourceFilter.AddMember("Name", ResourceFilterName)
-
-	ResourceFilter_Values = ResourceFilter.AddMember("Values", _ResourceFilterValues)
-
-	_ResourceFilterList_member = _ResourceFilterList.AddMember("member", ResourceFilter)
-
-	_ResourceIdentifierList_member = _ResourceIdentifierList.AddMember("member", ResourceIdentifier)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	TagSyncTaskStatus_ACTIVE = TagSyncTaskStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	TagSyncTaskStatus_ERROR = TagSyncTaskStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	TagSyncTaskItem_GroupArn = TagSyncTaskItem.AddMember("GroupArn", _GroupArnV2)
-
-	TagSyncTaskItem_GroupName = TagSyncTaskItem.AddMember("GroupName", _GroupName)
-
-	TagSyncTaskItem_TaskArn = TagSyncTaskItem.AddMember("TaskArn", _TagSyncTaskArn)
-
-	TagSyncTaskItem_TagKey = TagSyncTaskItem.AddMember("TagKey", _TagKey)
-
-	TagSyncTaskItem_TagValue = TagSyncTaskItem.AddMember("TagValue", _TagValue)
-
-	TagSyncTaskItem_ResourceQuery = TagSyncTaskItem.AddMember("ResourceQuery", ResourceQuery)
-
-	TagSyncTaskItem_RoleArn = TagSyncTaskItem.AddMember("RoleArn", _RoleArn)
-
-	TagSyncTaskItem_Status = TagSyncTaskItem.AddMember("Status", TagSyncTaskStatus)
-
-	TagSyncTaskItem_ErrorMessage = TagSyncTaskItem.AddMember("ErrorMessage", _ErrorMessage)
-
-	TagSyncTaskItem_CreatedAt = TagSyncTaskItem.AddMember("CreatedAt", _timestamp)
-
-	_TagSyncTaskList_member = _TagSyncTaskList.AddMember("member", TagSyncTaskItem)
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", _ErrorMessage)
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", _ErrorMessage)
-
-	CancelTagSyncTaskInput_TaskArn = CancelTagSyncTaskInput.AddMember("TaskArn", _TagSyncTaskArn)
-
-	CreateGroupInput_Name = CreateGroupInput.AddMember("Name", _CreateGroupName)
-
-	CreateGroupInput_Description = CreateGroupInput.AddMember("Description", _Description)
-
-	CreateGroupInput_ResourceQuery = CreateGroupInput.AddMember("ResourceQuery", ResourceQuery)
-
-	CreateGroupInput_Tags = CreateGroupInput.AddMember("Tags", _Tags)
-
-	CreateGroupInput_Configuration = CreateGroupInput.AddMember("Configuration", _GroupConfigurationList)
-
-	CreateGroupInput_Criticality = CreateGroupInput.AddMember("Criticality", _Criticality)
-
-	CreateGroupInput_Owner = CreateGroupInput.AddMember("Owner", _Owner)
-
-	CreateGroupInput_DisplayName = CreateGroupInput.AddMember("DisplayName", _DisplayName)
-
-	CreateGroupOutput_Group = CreateGroupOutput.AddMember("Group", Group)
-
-	CreateGroupOutput_ResourceQuery = CreateGroupOutput.AddMember("ResourceQuery", ResourceQuery)
-
-	CreateGroupOutput_Tags = CreateGroupOutput.AddMember("Tags", _Tags)
-
-	CreateGroupOutput_GroupConfiguration = CreateGroupOutput.AddMember("GroupConfiguration", GroupConfiguration)
-
-	DeleteGroupInput_GroupName = DeleteGroupInput.AddMember("GroupName", _GroupName)
-
-	DeleteGroupInput_Group = DeleteGroupInput.AddMember("Group", _GroupStringV2)
-
-	DeleteGroupOutput_Group = DeleteGroupOutput.AddMember("Group", Group)
-
-	GetAccountSettingsOutput_AccountSettings = GetAccountSettingsOutput.AddMember("AccountSettings", AccountSettings)
-
-	GetGroupConfigurationInput_Group = GetGroupConfigurationInput.AddMember("Group", _GroupString)
-
-	GetGroupConfigurationOutput_GroupConfiguration = GetGroupConfigurationOutput.AddMember("GroupConfiguration", GroupConfiguration)
-
-	GetGroupInput_GroupName = GetGroupInput.AddMember("GroupName", _GroupName)
-
-	GetGroupInput_Group = GetGroupInput.AddMember("Group", _GroupStringV2)
-
-	GetGroupOutput_Group = GetGroupOutput.AddMember("Group", Group)
-
-	GetGroupQueryInput_GroupName = GetGroupQueryInput.AddMember("GroupName", _GroupName)
-
-	GetGroupQueryInput_Group = GetGroupQueryInput.AddMember("Group", _GroupString)
-
-	GetGroupQueryOutput_GroupQuery = GetGroupQueryOutput.AddMember("GroupQuery", GroupQuery)
-
-	GetTagsInput_Arn = GetTagsInput.AddMember("Arn", _GroupArnV2, &smithytraits.HTTPLabel{})
-
-	GetTagsOutput_Arn = GetTagsOutput.AddMember("Arn", _GroupArnV2)
-
-	GetTagsOutput_Tags = GetTagsOutput.AddMember("Tags", _Tags)
-
-	GetTagSyncTaskInput_TaskArn = GetTagSyncTaskInput.AddMember("TaskArn", _TagSyncTaskArn)
-
-	GetTagSyncTaskOutput_GroupArn = GetTagSyncTaskOutput.AddMember("GroupArn", _GroupArnV2)
-
-	GetTagSyncTaskOutput_GroupName = GetTagSyncTaskOutput.AddMember("GroupName", _GroupName)
-
-	GetTagSyncTaskOutput_TaskArn = GetTagSyncTaskOutput.AddMember("TaskArn", _TagSyncTaskArn)
-
-	GetTagSyncTaskOutput_TagKey = GetTagSyncTaskOutput.AddMember("TagKey", _TagKey)
-
-	GetTagSyncTaskOutput_TagValue = GetTagSyncTaskOutput.AddMember("TagValue", _TagValue)
-
-	GetTagSyncTaskOutput_ResourceQuery = GetTagSyncTaskOutput.AddMember("ResourceQuery", ResourceQuery)
-
-	GetTagSyncTaskOutput_RoleArn = GetTagSyncTaskOutput.AddMember("RoleArn", _RoleArn)
-
-	GetTagSyncTaskOutput_Status = GetTagSyncTaskOutput.AddMember("Status", TagSyncTaskStatus)
-
-	GetTagSyncTaskOutput_ErrorMessage = GetTagSyncTaskOutput.AddMember("ErrorMessage", _ErrorMessage)
-
-	GetTagSyncTaskOutput_CreatedAt = GetTagSyncTaskOutput.AddMember("CreatedAt", _timestamp)
-
-	GroupResourcesInput_Group = GroupResourcesInput.AddMember("Group", _GroupStringV2)
-
-	GroupResourcesInput_ResourceArns = GroupResourcesInput.AddMember("ResourceArns", _ResourceArnList)
-
-	GroupResourcesOutput_Succeeded = GroupResourcesOutput.AddMember("Succeeded", _ResourceArnList)
-
-	GroupResourcesOutput_Failed = GroupResourcesOutput.AddMember("Failed", _FailedResourceList)
-
-	GroupResourcesOutput_Pending = GroupResourcesOutput.AddMember("Pending", _PendingResourceList)
-
-	ListGroupingStatusesInput_Group = ListGroupingStatusesInput.AddMember("Group", _GroupStringV2)
-
-	ListGroupingStatusesInput_MaxResults = ListGroupingStatusesInput.AddMember("MaxResults", _MaxResults)
-
-	ListGroupingStatusesInput_Filters = ListGroupingStatusesInput.AddMember("Filters", _ListGroupingStatusesFilterList)
-
-	ListGroupingStatusesInput_NextToken = ListGroupingStatusesInput.AddMember("NextToken", _NextToken)
-
-	ListGroupingStatusesOutput_Group = ListGroupingStatusesOutput.AddMember("Group", _GroupStringV2)
-
-	ListGroupingStatusesOutput_GroupingStatuses = ListGroupingStatusesOutput.AddMember("GroupingStatuses", _GroupingStatusesList)
-
-	ListGroupingStatusesOutput_NextToken = ListGroupingStatusesOutput.AddMember("NextToken", _NextToken)
-
-	ListGroupResourcesInput_GroupName = ListGroupResourcesInput.AddMember("GroupName", _GroupName)
-
-	ListGroupResourcesInput_Group = ListGroupResourcesInput.AddMember("Group", _GroupStringV2)
-
-	ListGroupResourcesInput_Filters = ListGroupResourcesInput.AddMember("Filters", _ResourceFilterList)
-
-	ListGroupResourcesInput_MaxResults = ListGroupResourcesInput.AddMember("MaxResults", _MaxResults)
-
-	ListGroupResourcesInput_NextToken = ListGroupResourcesInput.AddMember("NextToken", _NextToken)
-
-	ListGroupResourcesOutput_Resources = ListGroupResourcesOutput.AddMember("Resources", _ListGroupResourcesItemList)
-
-	ListGroupResourcesOutput_ResourceIdentifiers = ListGroupResourcesOutput.AddMember("ResourceIdentifiers", _ResourceIdentifierList)
-
-	ListGroupResourcesOutput_NextToken = ListGroupResourcesOutput.AddMember("NextToken", _NextToken)
-
-	ListGroupResourcesOutput_QueryErrors = ListGroupResourcesOutput.AddMember("QueryErrors", _QueryErrorList)
-
-	ListGroupsInput_Filters = ListGroupsInput.AddMember("Filters", _GroupFilterList)
-
-	ListGroupsInput_MaxResults = ListGroupsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGroupsInput_NextToken = ListGroupsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGroupsOutput_GroupIdentifiers = ListGroupsOutput.AddMember("GroupIdentifiers", _GroupIdentifierList)
-
-	ListGroupsOutput_Groups = ListGroupsOutput.AddMember("Groups", _GroupList)
-
-	ListGroupsOutput_NextToken = ListGroupsOutput.AddMember("NextToken", _NextToken)
-
-	ListTagSyncTasksInput_Filters = ListTagSyncTasksInput.AddMember("Filters", _ListTagSyncTasksFilterList)
-
-	ListTagSyncTasksInput_MaxResults = ListTagSyncTasksInput.AddMember("MaxResults", _MaxResults)
-
-	ListTagSyncTasksInput_NextToken = ListTagSyncTasksInput.AddMember("NextToken", _NextToken)
-
-	ListTagSyncTasksOutput_TagSyncTasks = ListTagSyncTasksOutput.AddMember("TagSyncTasks", _TagSyncTaskList)
-
-	ListTagSyncTasksOutput_NextToken = ListTagSyncTasksOutput.AddMember("NextToken", _NextToken)
-
-	PutGroupConfigurationInput_Group = PutGroupConfigurationInput.AddMember("Group", _GroupString)
-
-	PutGroupConfigurationInput_Configuration = PutGroupConfigurationInput.AddMember("Configuration", _GroupConfigurationList)
-
-	SearchResourcesInput_ResourceQuery = SearchResourcesInput.AddMember("ResourceQuery", ResourceQuery)
-
-	SearchResourcesInput_MaxResults = SearchResourcesInput.AddMember("MaxResults", _MaxResults)
-
-	SearchResourcesInput_NextToken = SearchResourcesInput.AddMember("NextToken", _NextToken)
-
-	SearchResourcesOutput_ResourceIdentifiers = SearchResourcesOutput.AddMember("ResourceIdentifiers", _ResourceIdentifierList)
-
-	SearchResourcesOutput_NextToken = SearchResourcesOutput.AddMember("NextToken", _NextToken)
-
-	SearchResourcesOutput_QueryErrors = SearchResourcesOutput.AddMember("QueryErrors", _QueryErrorList)
-
-	StartTagSyncTaskInput_Group = StartTagSyncTaskInput.AddMember("Group", _GroupStringV2)
-
-	StartTagSyncTaskInput_TagKey = StartTagSyncTaskInput.AddMember("TagKey", _TagKey)
-
-	StartTagSyncTaskInput_TagValue = StartTagSyncTaskInput.AddMember("TagValue", _TagValue)
-
-	StartTagSyncTaskInput_ResourceQuery = StartTagSyncTaskInput.AddMember("ResourceQuery", ResourceQuery)
-
-	StartTagSyncTaskInput_RoleArn = StartTagSyncTaskInput.AddMember("RoleArn", _RoleArn)
-
-	StartTagSyncTaskOutput_GroupArn = StartTagSyncTaskOutput.AddMember("GroupArn", _GroupArnV2)
-
-	StartTagSyncTaskOutput_GroupName = StartTagSyncTaskOutput.AddMember("GroupName", _GroupName)
-
-	StartTagSyncTaskOutput_TaskArn = StartTagSyncTaskOutput.AddMember("TaskArn", _TagSyncTaskArn)
-
-	StartTagSyncTaskOutput_TagKey = StartTagSyncTaskOutput.AddMember("TagKey", _TagKey)
-
-	StartTagSyncTaskOutput_TagValue = StartTagSyncTaskOutput.AddMember("TagValue", _TagValue)
-
-	StartTagSyncTaskOutput_ResourceQuery = StartTagSyncTaskOutput.AddMember("ResourceQuery", ResourceQuery)
-
-	StartTagSyncTaskOutput_RoleArn = StartTagSyncTaskOutput.AddMember("RoleArn", _RoleArn)
-
-	TagInput_Arn = TagInput.AddMember("Arn", _GroupArnV2, &smithytraits.HTTPLabel{})
-
-	TagInput_Tags = TagInput.AddMember("Tags", _Tags)
-
-	TagOutput_Arn = TagOutput.AddMember("Arn", _GroupArnV2)
-
-	TagOutput_Tags = TagOutput.AddMember("Tags", _Tags)
-
-	UngroupResourcesInput_Group = UngroupResourcesInput.AddMember("Group", _GroupStringV2)
-
-	UngroupResourcesInput_ResourceArns = UngroupResourcesInput.AddMember("ResourceArns", _ResourceArnList)
-
-	UngroupResourcesOutput_Succeeded = UngroupResourcesOutput.AddMember("Succeeded", _ResourceArnList)
-
-	UngroupResourcesOutput_Failed = UngroupResourcesOutput.AddMember("Failed", _FailedResourceList)
-
-	UngroupResourcesOutput_Pending = UngroupResourcesOutput.AddMember("Pending", _PendingResourceList)
-
-	UntagInput_Arn = UntagInput.AddMember("Arn", _GroupArnV2, &smithytraits.HTTPLabel{})
-
-	UntagInput_Keys = UntagInput.AddMember("Keys", _TagKeyList)
-
-	UntagOutput_Arn = UntagOutput.AddMember("Arn", _GroupArnV2)
-
-	UntagOutput_Keys = UntagOutput.AddMember("Keys", _TagKeyList)
-
-	UpdateAccountSettingsInput_GroupLifecycleEventsDesiredStatus = UpdateAccountSettingsInput.AddMember("GroupLifecycleEventsDesiredStatus", GroupLifecycleEventsDesiredStatus)
-
-	UpdateAccountSettingsOutput_AccountSettings = UpdateAccountSettingsOutput.AddMember("AccountSettings", AccountSettings)
-
-	UpdateGroupInput_GroupName = UpdateGroupInput.AddMember("GroupName", _GroupName)
-
-	UpdateGroupInput_Group = UpdateGroupInput.AddMember("Group", _GroupStringV2)
-
-	UpdateGroupInput_Description = UpdateGroupInput.AddMember("Description", _Description)
-
-	UpdateGroupInput_Criticality = UpdateGroupInput.AddMember("Criticality", _Criticality)
-
-	UpdateGroupInput_Owner = UpdateGroupInput.AddMember("Owner", _Owner)
-
-	UpdateGroupInput_DisplayName = UpdateGroupInput.AddMember("DisplayName", _DisplayName)
-
-	UpdateGroupOutput_Group = UpdateGroupOutput.AddMember("Group", Group)
-
-	UpdateGroupQueryInput_GroupName = UpdateGroupQueryInput.AddMember("GroupName", _GroupName)
-
-	UpdateGroupQueryInput_Group = UpdateGroupQueryInput.AddMember("Group", _GroupString)
-
-	UpdateGroupQueryInput_ResourceQuery = UpdateGroupQueryInput.AddMember("ResourceQuery", ResourceQuery)
-
-	UpdateGroupQueryOutput_GroupQuery = UpdateGroupQueryOutput.AddMember("GroupQuery", GroupQuery)
-
+const ns = "com.amazonaws.resourcegroups"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCBI9,
+	ePU5s,
+	ebPfK,
+	e8p2r,
+	ed5st,
+	eSMXM,
+	ejHDj,
+	eXuvX,
+	eHusV,
+	epPLW,
+	eKcam,
+	etnhs,
+	eS8kT,
+	eclzC,
+	eFCVh,
+	eWHts,
+	ehAgl,
+	e40B7,
+	etP5g,
+	e2JNj,
+	eUNRB,
+	en7Qa,
+	e2N3k,
+	evpUd,
+	e56yS, enKI8, eyCPE, eeGJ9,
+	eICym,
+	eJzrW, eyqzs, enGHF,
+	e0ton,
+	efMKj, eAEtf,
+	eGwgG,
+	eiWEP,
+	eaKgY,
+	eKtJd,
+	ew8IN,
+	euPT3,
+	eQmf9, evi8p, eXNqz, eGvqa,
+	eEgLl, eqLh2,
+	ejwP3, eoMT2,
+	eNoon, eOfQM, e03YW, eBPyj, eUVYA, e6JhC, eQNvK, edDUf,
+	eDt6A,
+	esJz6,
+	egIY8, eAX9d, e5gHl, eBMXP, ez4ep,
+	eesvG,
+	epLn0, eWMpz, eNPWQ,
+	eaGZZ, eQXXD,
+	epMGs, eDrYt, efymX,
+	e6lSs,
+	e5cOo,
+	eOnqe, exyGo,
+	ecAsQ, eUJbp, ebUTC, e6j93,
+	e9S00,
+	eEl1R, e6faC, euTIo,
+	ea5tY, e5dNE,
+	eULCV, eJeIr, et28W, e13nh, eEqos, emLT3,
+	eObfz,
+	e2iGe, e0V4J,
+	elxpj, eiRMA, eSqGr, eY8AL, eKPVb, el0cV, efCuC,
+	eawkz, eHaT1,
+	e0tYr, eGTbj, eSRvN, eg5zC, e6IiB,
+	et1HH, eJd2X, eDBjs, ebLPB, e1q8V, eMyhM, eSSwf,
+	efe30, elUVc,
+	evbWE, eLjmu, etAjb,
+	e5RKf, eZnOl, e1rgk,
+	ey8RW, e3SgB, exWnv, e0VZz, evD9n,
+	e0psc,
+	eGGLC, eJTKe,
+	eqcZb,
+	e0WIc, eCBGQ,
+	egehG, e7tBc, eI03e,
+	envoc,
+	eBweP,
+	eZcOk, eBb3j,
+	eMFvZ, eXhwX, euZFP,
+	eQFvI, eU89l,
+	eR117, eJHRF, ecwM8,
+	esVoS,
+	elhrq, e5oPf,
+	eNBMb, ecv1q, eNBzi,
+	ePRPL, exENb,
+	eqLMh, en3bL, eHyza,
+	eA5Q1, e7ARm,
+	eXYwW,
+	eMsBS, ewHVZ,
+	eEW8R,
+	eoXX2, eXmQ2,
+	e4STZ,
+	eLygK, ekeGX,
+	e0oHP, e1bnz,
+	ekzCX,
+	eYTE2, eqAOs, e1Kwx,
+	eJToq, e7B0U, eg9km, eODiO, eAVKN,
+	eed6l, eYcDW,
+	eNCsp,
+	eVxzS, egOtY, esqoZ,
+	eL3Ec,
+	e2wrj, el0QT,
+	e9WJn, ecNtV, eWRiu,
+	eyXId, etc46,
+	eWAyY, eKpUb,
+	eRott,
+	eLHjD, eqRVB,
+	ew4o3, eadAA, e1aD9,
+	eUiDr, ecB11,
+	e91Mu, e59SL, erqa2,
+	eG4rh, ebEgW,
+	eq3lA, e7BPT,
+	egfo9,
+	eRsV6,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eb0G1,
+	eswmY, epzpI, eF9NQ, ehjxA, e1ULN, eRyRl, ef4KC, e9wGx, eAi8e, eCQNT, ev9d9,
+	eSKQc, e8xbJ,
+	eKAK0, enKlN, e5Xwl,
+	eH8rv,
+	eZrIO,
+	erBxz, euCcj,
+	eZNCy, ePGSX,
+	eaKyi, emtqV,
+	eFPps, eDkMB, eLRFh, e2Ayq, e7Abo, e0oZz, e8hKq, effDz, e3JCc,
+	eId6h, elrvd, e45qh, eHn2r, e3p5I,
+	eg7YS, eZrbo, eAJBj,
+	eds57, eJ53b,
+	eq1lt, ewCpq,
+	eQ3qp, eljVk,
+	e6t0U, eBzMN,
+	eXA15, ehTzR, ejYnL,
+	e0owk, eq3i7,
+	e5Ekd, edOaE, eZXhj,
+	eP0jQ, eVQva,
+	eBzEK, e0OBr,
+	en8el, e9KAo, eNPCv,
+	eZNqQ, eepgd,
+	ePvRU, ec6Ju, eW302, eoiqE, egOEw, eNAi0, eWtKz, eM7ox, eRgPf, e3GDb, eqQf2,
+	eXAn9, eCHQx, eWLLh,
+	e9m9W, e2DBi, eEqAQ, eMxPY,
+	eJBbZ, eo3BJ, e7kTo, eVtSE, emlEm,
+	eQISx, ePkQU, eA7ih, eZtQX,
+	eQsdf, e4mCH, eEdM2, eep14, eK6yn, e1L3Y,
+	et8u4, eshv0, eZCeL, eM0xP, ereJ2,
+	elmaS, eKGZW, e9LI6, e4fku,
+	e9pEI, eWmOb, eALSA, e6q9H,
+	eL6vN, ed49N, eSgou, e2RFa,
+	e7hXI, eeoT2, eIZBJ,
+	eB92C, efncT, e9FHG,
+	e1HLM,
+	emyJ9, etxaf, eFa80, eeGdy,
+	ePeEK, e4iug, ef21s, emFqI,
+	ewtBP, eWhy9, ez4GT, emrXv, eGGli, eg4h0,
+	eucxG, eR8nr, eF1Tx, e7shH, eBQwR, ezZde, exFna, efETh,
+	e5X7m, ei1o4, es1E4,
+	e1Fyw, eeoUU, eKRet,
+	eWAAs, eQaCX, eHj0y,
+	ejcV7, eIvdf, e9lpN, e4mtG,
+	eAObn, erlnS, eoC9m,
+	eH4Ku, eiz29, eaLiz,
+	eN7e7, eLDaq,
+	e4GvY, eLAYM,
+	ecF9T, eVAVa, eShWT, ePwkr, ecb0t, eBUov, e4hKo,
+	e8eDE, ebQjJ,
+	eu8js, eAdqn, eemGs, eDA6A,
+	eD9AX, ejuF6 smithy.SchemaExtensions
+
+var iCBI9 = n("CancelTagSyncTask")
+var iPU5s = n("CreateGroup")
+var ibPfK = n("DeleteGroup")
+var i8p2r = n("GetAccountSettings")
+var id5st = n("GetGroup")
+var iSMXM = n("GetGroupConfiguration")
+var ijHDj = n("GetGroupQuery")
+var iXuvX = n("GetTags")
+var iHusV = n("GetTagSyncTask")
+var ipPLW = n("GroupResources")
+var iKcam = n("ListGroupingStatuses")
+var itnhs = n("ListGroupResources")
+var iS8kT = n("ListGroups")
+var iclzC = n("ListTagSyncTasks")
+var iFCVh = n("PutGroupConfiguration")
+var iWHts = n("SearchResources")
+var ihAgl = n("StartTagSyncTask")
+var i40B7 = n("Tag")
+var itP5g = n("UngroupResources")
+var i2JNj = n("Untag")
+var iUNRB = n("UpdateAccountSettings")
+var in7Qa = n("UpdateGroup")
+var i2N3k = n("UpdateGroupQuery")
+var ivpUd = n("Ardi")
+var i56yS = n("AccountSettings")
+var iICym = n("ApplicationArn")
+var iJzrW = n("ApplicationTag")
+var i0ton = n("ApplicationTagKey")
+var ifMKj = n("BadRequestException")
+var iGwgG = n("CreateGroupName")
+var iiWEP = n("Criticality")
+var iaKgY = n("Description")
+var iKtJd = n("DisplayName")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iQmf9 = n("FailedResource")
+var iEgLl = n("FailedResourceList")
+var ijwP3 = n("ForbiddenException")
+var iNoon = n("Group")
+var iDt6A = n("GroupArn")
+var isJz6 = n("GroupArnV2")
+var igIY8 = n("GroupConfiguration")
+var iesvG = n("GroupConfigurationFailureReason")
+var ipLn0 = n("GroupConfigurationItem")
+var iaGZZ = n("GroupConfigurationList")
+var ipMGs = n("GroupConfigurationParameter")
+var i6lSs = n("GroupConfigurationParameterName")
+var i5cOo = n("GroupConfigurationParameterValue")
+var iOnqe = n("GroupConfigurationParameterValueList")
+var icAsQ = n("GroupConfigurationStatus")
+var i9S00 = n("GroupConfigurationType")
+var iEl1R = n("GroupFilter")
+var ia5tY = n("GroupFilterList")
+var iULCV = n("GroupFilterName")
+var iObfz = n("GroupFilterValue")
+var i2iGe = n("GroupFilterValues")
+var ilxpj = n("GroupIdentifier")
+var iawkz = n("GroupIdentifierList")
+var i0tYr = n("GroupingStatus")
+var it1HH = n("GroupingStatusesItem")
+var ife30 = n("GroupingStatusesList")
+var ivbWE = n("GroupingType")
+var i5RKf = n("GroupLifecycleEventsDesiredStatus")
+var iy8RW = n("GroupLifecycleEventsStatus")
+var i0psc = n("GroupLifecycleEventsStatusMessage")
+var iGGLC = n("GroupList")
+var iqcZb = n("GroupName")
+var i0WIc = n("GroupParameterList")
+var igehG = n("GroupQuery")
+var invoc = n("GroupString")
+var iBweP = n("GroupStringV2")
+var iZcOk = n("InternalServerErrorException")
+var iMFvZ = n("ListGroupingStatusesFilter")
+var iQFvI = n("ListGroupingStatusesFilterList")
+var iR117 = n("ListGroupingStatusesFilterName")
+var isVoS = n("ListGroupingStatusesFilterValue")
+var ilhrq = n("ListGroupingStatusesFilterValues")
+var iNBMb = n("ListGroupResourcesItem")
+var iPRPL = n("ListGroupResourcesItemList")
+var iqLMh = n("ListTagSyncTasksFilter")
+var iA5Q1 = n("ListTagSyncTasksFilterList")
+var iXYwW = n("MaxResults")
+var iMsBS = n("MethodNotAllowedException")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var i4STZ = n("Owner")
+var iLygK = n("PendingResource")
+var i0oHP = n("PendingResourceList")
+var ikzCX = n("Query")
+var iYTE2 = n("QueryError")
+var iJToq = n("QueryErrorCode")
+var ied6l = n("QueryErrorList")
+var iNCsp = n("QueryErrorMessage")
+var iVxzS = n("QueryType")
+var iL3Ec = n("ResourceArn")
+var i2wrj = n("ResourceArnList")
+var i9WJn = n("ResourceFilter")
+var iyXId = n("ResourceFilterList")
+var iWAyY = n("ResourceFilterName")
+var iRott = n("ResourceFilterValue")
+var iLHjD = n("ResourceFilterValues")
+var iw4o3 = n("ResourceIdentifier")
+var iUiDr = n("ResourceIdentifierList")
+var i91Mu = n("ResourceQuery")
+var iG4rh = n("ResourceStatus")
+var iq3lA = n("ResourceStatusValue")
+var igfo9 = n("ResourceType")
+var iRsV6 = n("RoleArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var ib0G1 = n("TagSyncTaskArn")
+var iswmY = n("TagSyncTaskItem")
+var iSKQc = n("TagSyncTaskList")
+var iKAK0 = n("TagSyncTaskStatus")
+var iH8rv = n("TagValue")
+var iZrIO = n("timestamp")
+var irBxz = n("TooManyRequestsException")
+var iZNCy = n("UnauthorizedException")
+var iaKyi = n("CancelTagSyncTaskInput")
+var iFPps = n("CreateGroupInput")
+var iId6h = n("CreateGroupOutput")
+var ig7YS = n("DeleteGroupInput")
+var ids57 = n("DeleteGroupOutput")
+var iq1lt = n("GetAccountSettingsOutput")
+var iQ3qp = n("GetGroupConfigurationInput")
+var i6t0U = n("GetGroupConfigurationOutput")
+var iXA15 = n("GetGroupInput")
+var i0owk = n("GetGroupOutput")
+var i5Ekd = n("GetGroupQueryInput")
+var iP0jQ = n("GetGroupQueryOutput")
+var iBzEK = n("GetTagsInput")
+var in8el = n("GetTagsOutput")
+var iZNqQ = n("GetTagSyncTaskInput")
+var iPvRU = n("GetTagSyncTaskOutput")
+var iXAn9 = n("GroupResourcesInput")
+var i9m9W = n("GroupResourcesOutput")
+var iJBbZ = n("ListGroupingStatusesInput")
+var iQISx = n("ListGroupingStatusesOutput")
+var iQsdf = n("ListGroupResourcesInput")
+var it8u4 = n("ListGroupResourcesOutput")
+var ilmaS = n("ListGroupsInput")
+var i9pEI = n("ListGroupsOutput")
+var iL6vN = n("ListTagSyncTasksInput")
+var i7hXI = n("ListTagSyncTasksOutput")
+var iB92C = n("PutGroupConfigurationInput")
+var i1HLM = n("PutGroupConfigurationOutput")
+var imyJ9 = n("SearchResourcesInput")
+var iPeEK = n("SearchResourcesOutput")
+var iwtBP = n("StartTagSyncTaskInput")
+var iucxG = n("StartTagSyncTaskOutput")
+var i5X7m = n("TagInput")
+var i1Fyw = n("TagOutput")
+var iWAAs = n("UngroupResourcesInput")
+var ijcV7 = n("UngroupResourcesOutput")
+var iAObn = n("UntagInput")
+var iH4Ku = n("UntagOutput")
+var iN7e7 = n("UpdateAccountSettingsInput")
+var i4GvY = n("UpdateAccountSettingsOutput")
+var icF9T = n("UpdateGroupInput")
+var i8eDE = n("UpdateGroupOutput")
+var iu8js = n("UpdateGroupQueryInput")
+var iD9AX = n("UpdateGroupQueryOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cancel-tag-sync-task",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/groups",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-group",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-account-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-group",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-group-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-group-query",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resources/{Arn}/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-tag-sync-task",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/group-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-grouping-statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-group-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/groups-list",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-tag-sync-tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/put-group-configuration",
+	Code: 202}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/resources/search",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-tag-sync-task",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/resources/{Arn}/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ungroup-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/resources/{Arn}/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-account-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-group",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-group-query",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+
+var m56yS = l(&snKI8, &syCPE, &seGJ9)
+var mJzrW = l(&syqzs, &snGHF)
+var mfMKj = l(&sAEtf)
+var mQmf9 = l(&svi8p, &sXNqz, &sGvqa)
+var mEgLl = l(&sqLh2)
+var mjwP3 = l(&soMT2)
+var mNoon = l(&sOfQM, &s03YW, &sBPyj, &sUVYA, &s6JhC, &sQNvK, &sdDUf)
+var mgIY8 = l(&sAX9d, &s5gHl, &sBMXP, &sz4ep)
+var mpLn0 = l(&sWMpz, &sNPWQ)
+var maGZZ = l(&sQXXD)
+var mpMGs = l(&sDrYt, &sfymX)
+var mOnqe = l(&sxyGo)
+var mcAsQ = l(&sUJbp, &sbUTC, &s6j93)
+var mEl1R = l(&s6faC, &suTIo)
+var ma5tY = l(&s5dNE)
+var mULCV = l(&sJeIr, &st28W, &s13nh, &sEqos, &smLT3)
+var m2iGe = l(&s0V4J)
+var mlxpj = l(&siRMA, &sSqGr, &sY8AL, &sKPVb, &sl0cV, &sfCuC)
+var mawkz = l(&sHaT1)
+var m0tYr = l(&sGTbj, &sSRvN, &sg5zC, &s6IiB)
+var mt1HH = l(&sJd2X, &sDBjs, &sbLPB, &s1q8V, &sMyhM, &sSSwf)
+var mfe30 = l(&slUVc)
+var mvbWE = l(&sLjmu, &stAjb)
+var m5RKf = l(&sZnOl, &s1rgk)
+var my8RW = l(&s3SgB, &sxWnv, &s0VZz, &svD9n)
+var mGGLC = l(&sJTKe)
+var m0WIc = l(&sCBGQ)
+var mgehG = l(&s7tBc, &sI03e)
+var mZcOk = l(&sBb3j)
+var mMFvZ = l(&sXhwX, &suZFP)
+var mQFvI = l(&sU89l)
+var mR117 = l(&sJHRF, &scwM8)
+var mlhrq = l(&s5oPf)
+var mNBMb = l(&scv1q, &sNBzi)
+var mPRPL = l(&sxENb)
+var mqLMh = l(&sn3bL, &sHyza)
+var mA5Q1 = l(&s7ARm)
+var mMsBS = l(&swHVZ)
+var moXX2 = l(&sXmQ2)
+var mLygK = l(&skeGX)
+var m0oHP = l(&s1bnz)
+var mYTE2 = l(&sqAOs, &s1Kwx)
+var mJToq = l(&s7B0U, &sg9km, &sODiO, &sAVKN)
+var med6l = l(&sYcDW)
+var mVxzS = l(&sgOtY, &ssqoZ)
+var m2wrj = l(&sl0QT)
+var m9WJn = l(&scNtV, &sWRiu)
+var myXId = l(&stc46)
+var mWAyY = l(&sKpUb)
+var mLHjD = l(&sqRVB)
+var mw4o3 = l(&sadAA, &s1aD9)
+var mUiDr = l(&scB11)
+var m91Mu = l(&s59SL, &srqa2)
+var mG4rh = l(&sbEgW)
+var mq3lA = l(&s7BPT)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mswmY = lh(&hswmY, &spzpI, &sF9NQ, &shjxA, &s1ULN, &sRyRl, &sf4KC, &s9wGx, &sAi8e, &sCQNT, &sv9d9)
+var mSKQc = l(&s8xbJ)
+var mKAK0 = l(&snKlN, &s5Xwl)
+var mrBxz = l(&suCcj)
+var mZNCy = l(&sPGSX)
+var maKyi = l(&smtqV)
+var mFPps = l(&sDkMB, &sLRFh, &s2Ayq, &s7Abo, &s0oZz, &s8hKq, &sffDz, &s3JCc)
+var mId6h = l(&slrvd, &s45qh, &sHn2r, &s3p5I)
+var mg7YS = l(&sZrbo, &sAJBj)
+var mds57 = l(&sJ53b)
+var mq1lt = l(&swCpq)
+var mQ3qp = l(&sljVk)
+var m6t0U = l(&sBzMN)
+var mXA15 = l(&shTzR, &sjYnL)
+var m0owk = l(&sq3i7)
+var m5Ekd = l(&sdOaE, &sZXhj)
+var mP0jQ = l(&sVQva)
+var mBzEK = l(&s0OBr)
+var mn8el = l(&s9KAo, &sNPCv)
+var mZNqQ = l(&sepgd)
+var mPvRU = lh(&hPvRU, &sc6Ju, &sW302, &soiqE, &sgOEw, &sNAi0, &sWtKz, &sM7ox, &sRgPf, &s3GDb, &sqQf2)
+var mXAn9 = l(&sCHQx, &sWLLh)
+var m9m9W = l(&s2DBi, &sEqAQ, &sMxPY)
+var mJBbZ = l(&so3BJ, &s7kTo, &sVtSE, &smlEm)
+var mQISx = l(&sPkQU, &sA7ih, &sZtQX)
+var mQsdf = l(&s4mCH, &sEdM2, &sep14, &sK6yn, &s1L3Y)
+var mt8u4 = l(&sshv0, &sZCeL, &sM0xP, &sreJ2)
+var mlmaS = l(&sKGZW, &s9LI6, &s4fku)
+var m9pEI = l(&sWmOb, &sALSA, &s6q9H)
+var mL6vN = l(&sd49N, &sSgou, &s2RFa)
+var m7hXI = l(&seoT2, &sIZBJ)
+var mB92C = l(&sfncT, &s9FHG)
+var mmyJ9 = l(&stxaf, &sFa80, &seGdy)
+var mPeEK = l(&s4iug, &sf21s, &smFqI)
+var mwtBP = l(&sWhy9, &sz4GT, &smrXv, &sGGli, &sg4h0)
+var mucxG = l(&sR8nr, &sF1Tx, &s7shH, &sBQwR, &szZde, &sxFna, &sfETh)
+var m5X7m = l(&si1o4, &ss1E4)
+var m1Fyw = l(&seoUU, &sKRet)
+var mWAAs = l(&sQaCX, &sHj0y)
+var mjcV7 = l(&sIvdf, &s9lpN, &s4mtG)
+var mAObn = l(&srlnS, &soC9m)
+var mH4Ku = l(&siz29, &saLiz)
+var mN7e7 = l(&sLDaq)
+var m4GvY = l(&sLAYM)
+var mcF9T = l(&sVAVa, &sShWT, &sPwkr, &scb0t, &sBUov, &s4hKo)
+var m8eDE = l(&sbQjJ)
+var mu8js = l(&sAdqn, &semGs, &sDA6A)
+var mD9AX = l(&sjuF6)
+
+var hswmY = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 7, 0, 0, 6, 0, 0, 0, 3, 0, 0, 1, 5, 0, 0, 0, 9, 0, 0, 0, 2, 8, 0,
+	10, 0, 0, 0, 0, 0, 4, 0,
+}}
+var hPvRU = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 7, 0, 0, 6, 0, 0, 0, 3, 0, 0, 1, 5, 0, 0, 0, 9, 0, 0, 0, 2, 8, 0,
+	10, 0, 0, 0, 0, 0, 4, 0,
+}}
+
+var sCBI9 = s(&iCBI9, nil, &t1, kO, &eCBI9)
+var sPU5s = s(&iPU5s, nil, &t2, kO, &ePU5s)
+var sbPfK = s(&ibPfK, nil, &t3, kO, &ebPfK)
+var s8p2r = s(&i8p2r, nil, &t4, kO, &e8p2r)
+var sd5st = s(&id5st, nil, &t5, kO, &ed5st)
+var sSMXM = s(&iSMXM, nil, &t6, kO, &eSMXM)
+var sjHDj = s(&ijHDj, nil, &t7, kO, &ejHDj)
+var sXuvX = s(&iXuvX, nil, &t8, kO, &eXuvX)
+var sHusV = s(&iHusV, nil, &t9, kO, &eHusV)
+var spPLW = s(&ipPLW, nil, &t10, kO, &epPLW)
+var sKcam = s(&iKcam, nil, &t11, kO, &eKcam)
+var stnhs = s(&itnhs, nil, &t12, kO, &etnhs)
+var sS8kT = s(&iS8kT, nil, &t13, kO, &eS8kT)
+var sclzC = s(&iclzC, nil, &t14, kO, &eclzC)
+var sFCVh = s(&iFCVh, nil, &t15, kO, &eFCVh)
+var sWHts = s(&iWHts, nil, &t16, kO, &eWHts)
+var shAgl = s(&ihAgl, nil, &t17, kO, &ehAgl)
+var s40B7 = s(&i40B7, nil, &t18, kO, &e40B7)
+var stP5g = s(&itP5g, nil, &t19, kO, &etP5g)
+var s2JNj = s(&i2JNj, nil, &t20, kO, &e2JNj)
+var sUNRB = s(&iUNRB, nil, &t21, kO, &eUNRB)
+var sn7Qa = s(&in7Qa, nil, &t22, kO, &en7Qa)
+var s2N3k = s(&i2N3k, nil, &t23, kO, &e2N3k)
+var svpUd = s(&ivpUd, nil, nil, kV, &evpUd)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var snKI8 = f("GroupLifecycleEventsDesiredStatus", &i5RKf, &m5RKf, nil, ke, &enKI8)
+var syCPE = f("GroupLifecycleEventsStatus", &iy8RW, &my8RW, nil, ke, &eyCPE)
+var seGJ9 = f("GroupLifecycleEventsStatusMessage", &i0psc, nil, nil, ks, &eeGJ9)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var sJzrW = s(&iJzrW, &mJzrW, nil, kM, &eJzrW)
+var syqzs = f("key", &i0ton, nil, nil, ks, &eyqzs)
+var snGHF = f("value", &iICym, nil, nil, ks, &enGHF)
+var s0ton = s(&i0ton, nil, nil, ks, &e0ton)
+var sfMKj = s(&ifMKj, &mfMKj, &t24, kT, &efMKj)
+var sAEtf = f("Message", &iuPT3, nil, nil, ks, &eAEtf)
+var sGwgG = s(&iGwgG, nil, nil, ks, &eGwgG)
+var siWEP = s(&iiWEP, nil, nil, ki, &eiWEP)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sQmf9 = s(&iQmf9, &mQmf9, nil, kT, &eQmf9)
+var svi8p = f("ResourceArn", &iL3Ec, nil, nil, ks, &evi8p)
+var sXNqz = f("ErrorMessage", &iuPT3, nil, nil, ks, &eXNqz)
+var sGvqa = f("ErrorCode", &iw8IN, nil, nil, ks, &eGvqa)
+var sEgLl = s(&iEgLl, &mEgLl, nil, kL, &eEgLl)
+var sqLh2 = f("member", &iQmf9, &mQmf9, nil, kT, &eqLh2)
+var sjwP3 = s(&ijwP3, &mjwP3, &t25, kT, &ejwP3)
+var soMT2 = f("Message", &iuPT3, nil, nil, ks, &eoMT2)
+var sNoon = s(&iNoon, &mNoon, nil, kT, &eNoon)
+var sOfQM = f("GroupArn", &isJz6, nil, nil, ks, &eOfQM)
+var s03YW = f("Name", &iqcZb, nil, nil, ks, &e03YW)
+var sBPyj = f("Description", &iaKgY, nil, nil, ks, &eBPyj)
+var sUVYA = f("Criticality", &iiWEP, nil, nil, ki, &eUVYA)
+var s6JhC = f("Owner", &i4STZ, nil, nil, ks, &e6JhC)
+var sQNvK = f("DisplayName", &iKtJd, nil, nil, ks, &eQNvK)
+var sdDUf = f("ApplicationTag", &iJzrW, &mJzrW, nil, kM, &edDUf)
+var sDt6A = s(&iDt6A, nil, nil, ks, &eDt6A)
+var ssJz6 = s(&isJz6, nil, nil, ks, &esJz6)
+var sgIY8 = s(&igIY8, &mgIY8, nil, kT, &egIY8)
+var sAX9d = f("Configuration", &iaGZZ, &maGZZ, nil, kL, &eAX9d)
+var s5gHl = f("ProposedConfiguration", &iaGZZ, &maGZZ, nil, kL, &e5gHl)
+var sBMXP = f("Status", &icAsQ, &mcAsQ, nil, ke, &eBMXP)
+var sz4ep = f("FailureReason", &iesvG, nil, nil, ks, &ez4ep)
+var sesvG = s(&iesvG, nil, nil, ks, &eesvG)
+var spLn0 = s(&ipLn0, &mpLn0, nil, kT, &epLn0)
+var sWMpz = f("Type", &i9S00, nil, nil, ks, &eWMpz)
+var sNPWQ = f("Parameters", &i0WIc, &m0WIc, nil, kL, &eNPWQ)
+var saGZZ = s(&iaGZZ, &maGZZ, nil, kL, &eaGZZ)
+var sQXXD = f("member", &ipLn0, &mpLn0, nil, kT, &eQXXD)
+var spMGs = s(&ipMGs, &mpMGs, nil, kT, &epMGs)
+var sDrYt = f("Name", &i6lSs, nil, nil, ks, &eDrYt)
+var sfymX = f("Values", &iOnqe, &mOnqe, nil, kL, &efymX)
+var s6lSs = s(&i6lSs, nil, nil, ks, &e6lSs)
+var s5cOo = s(&i5cOo, nil, nil, ks, &e5cOo)
+var sOnqe = s(&iOnqe, &mOnqe, nil, kL, &eOnqe)
+var sxyGo = f("member", &i5cOo, nil, nil, ks, &exyGo)
+var scAsQ = s(&icAsQ, &mcAsQ, nil, ke, &ecAsQ)
+var sUJbp = f("UPDATING", &pUnit, nil, nil, kT, &eUJbp)
+var sbUTC = f("UPDATE_COMPLETE", &pUnit, nil, nil, kT, &ebUTC)
+var s6j93 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &e6j93)
+var s9S00 = s(&i9S00, nil, nil, ks, &e9S00)
+var sEl1R = s(&iEl1R, &mEl1R, nil, kT, &eEl1R)
+var s6faC = f("Name", &iULCV, &mULCV, nil, ke, &e6faC)
+var suTIo = f("Values", &i2iGe, &m2iGe, nil, kL, &euTIo)
+var sa5tY = s(&ia5tY, &ma5tY, nil, kL, &ea5tY)
+var s5dNE = f("member", &iEl1R, &mEl1R, nil, kT, &e5dNE)
+var sULCV = s(&iULCV, &mULCV, nil, ke, &eULCV)
+var sJeIr = f("ResourceType", &pUnit, nil, nil, kT, &eJeIr)
+var st28W = f("ConfigurationType", &pUnit, nil, nil, kT, &et28W)
+var s13nh = f("Owner", &pUnit, nil, nil, kT, &e13nh)
+var sEqos = f("DisplayName", &pUnit, nil, nil, kT, &eEqos)
+var smLT3 = f("Criticality", &pUnit, nil, nil, kT, &emLT3)
+var sObfz = s(&iObfz, nil, nil, ks, &eObfz)
+var s2iGe = s(&i2iGe, &m2iGe, nil, kL, &e2iGe)
+var s0V4J = f("member", &iObfz, nil, nil, ks, &e0V4J)
+var slxpj = s(&ilxpj, &mlxpj, nil, kT, &elxpj)
+var siRMA = f("GroupName", &iqcZb, nil, nil, ks, &eiRMA)
+var sSqGr = f("GroupArn", &iDt6A, nil, nil, ks, &eSqGr)
+var sY8AL = f("Description", &iaKgY, nil, nil, ks, &eY8AL)
+var sKPVb = f("Criticality", &iiWEP, nil, nil, ki, &eKPVb)
+var sl0cV = f("Owner", &i4STZ, nil, nil, ks, &el0cV)
+var sfCuC = f("DisplayName", &iKtJd, nil, nil, ks, &efCuC)
+var sawkz = s(&iawkz, &mawkz, nil, kL, &eawkz)
+var sHaT1 = f("member", &ilxpj, &mlxpj, nil, kT, &eHaT1)
+var s0tYr = s(&i0tYr, &m0tYr, nil, ke, &e0tYr)
+var sGTbj = f("SUCCESS", &pUnit, nil, nil, kT, &eGTbj)
+var sSRvN = f("FAILED", &pUnit, nil, nil, kT, &eSRvN)
+var sg5zC = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eg5zC)
+var s6IiB = f("SKIPPED", &pUnit, nil, nil, kT, &e6IiB)
+var st1HH = s(&it1HH, &mt1HH, nil, kT, &et1HH)
+var sJd2X = f("ResourceArn", &iL3Ec, nil, nil, ks, &eJd2X)
+var sDBjs = f("Action", &ivbWE, &mvbWE, nil, ke, &eDBjs)
+var sbLPB = f("Status", &i0tYr, &m0tYr, nil, ke, &ebLPB)
+var s1q8V = f("ErrorMessage", &iuPT3, nil, nil, ks, &e1q8V)
+var sMyhM = f("ErrorCode", &iw8IN, nil, nil, ks, &eMyhM)
+var sSSwf = f("UpdatedAt", &iZrIO, nil, nil, kt, &eSSwf)
+var sfe30 = s(&ife30, &mfe30, nil, kL, &efe30)
+var slUVc = f("member", &it1HH, &mt1HH, nil, kT, &elUVc)
+var svbWE = s(&ivbWE, &mvbWE, nil, ke, &evbWE)
+var sLjmu = f("GROUP", &pUnit, nil, nil, kT, &eLjmu)
+var stAjb = f("UNGROUP", &pUnit, nil, nil, kT, &etAjb)
+var s5RKf = s(&i5RKf, &m5RKf, nil, ke, &e5RKf)
+var sZnOl = f("ACTIVE", &pUnit, nil, nil, kT, &eZnOl)
+var s1rgk = f("INACTIVE", &pUnit, nil, nil, kT, &e1rgk)
+var sy8RW = s(&iy8RW, &my8RW, nil, ke, &ey8RW)
+var s3SgB = f("ACTIVE", &pUnit, nil, nil, kT, &e3SgB)
+var sxWnv = f("INACTIVE", &pUnit, nil, nil, kT, &exWnv)
+var s0VZz = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e0VZz)
+var svD9n = f("ERROR", &pUnit, nil, nil, kT, &evD9n)
+var s0psc = s(&i0psc, nil, nil, ks, &e0psc)
+var sGGLC = s(&iGGLC, &mGGLC, nil, kL, &eGGLC)
+var sJTKe = f("member", &iNoon, &mNoon, nil, kT, &eJTKe)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var s0WIc = s(&i0WIc, &m0WIc, nil, kL, &e0WIc)
+var sCBGQ = f("member", &ipMGs, &mpMGs, nil, kT, &eCBGQ)
+var sgehG = s(&igehG, &mgehG, nil, kT, &egehG)
+var s7tBc = f("GroupName", &iqcZb, nil, nil, ks, &e7tBc)
+var sI03e = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &eI03e)
+var snvoc = s(&invoc, nil, nil, ks, &envoc)
+var sBweP = s(&iBweP, nil, nil, ks, &eBweP)
+var sZcOk = s(&iZcOk, &mZcOk, &t26, kT, &eZcOk)
+var sBb3j = f("Message", &iuPT3, nil, nil, ks, &eBb3j)
+var sMFvZ = s(&iMFvZ, &mMFvZ, nil, kT, &eMFvZ)
+var sXhwX = f("Name", &iR117, &mR117, nil, ke, &eXhwX)
+var suZFP = f("Values", &ilhrq, &mlhrq, nil, kL, &euZFP)
+var sQFvI = s(&iQFvI, &mQFvI, nil, kL, &eQFvI)
+var sU89l = f("member", &iMFvZ, &mMFvZ, nil, kT, &eU89l)
+var sR117 = s(&iR117, &mR117, nil, ke, &eR117)
+var sJHRF = f("Status", &pUnit, nil, nil, kT, &eJHRF)
+var scwM8 = f("ResourceArn", &pUnit, nil, nil, kT, &ecwM8)
+var ssVoS = s(&isVoS, nil, nil, ks, &esVoS)
+var slhrq = s(&ilhrq, &mlhrq, nil, kL, &elhrq)
+var s5oPf = f("member", &isVoS, nil, nil, ks, &e5oPf)
+var sNBMb = s(&iNBMb, &mNBMb, nil, kT, &eNBMb)
+var scv1q = f("Identifier", &iw4o3, &mw4o3, nil, kT, &ecv1q)
+var sNBzi = f("Status", &iG4rh, &mG4rh, nil, kT, &eNBzi)
+var sPRPL = s(&iPRPL, &mPRPL, nil, kL, &ePRPL)
+var sxENb = f("member", &iNBMb, &mNBMb, nil, kT, &exENb)
+var sqLMh = s(&iqLMh, &mqLMh, nil, kT, &eqLMh)
+var sn3bL = f("GroupArn", &isJz6, nil, nil, ks, &en3bL)
+var sHyza = f("GroupName", &iqcZb, nil, nil, ks, &eHyza)
+var sA5Q1 = s(&iA5Q1, &mA5Q1, nil, kL, &eA5Q1)
+var s7ARm = f("member", &iqLMh, &mqLMh, nil, kT, &e7ARm)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sMsBS = s(&iMsBS, &mMsBS, &t27, kT, &eMsBS)
+var swHVZ = f("Message", &iuPT3, nil, nil, ks, &ewHVZ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t28, kT, &eoXX2)
+var sXmQ2 = f("Message", &iuPT3, nil, nil, ks, &eXmQ2)
+var s4STZ = s(&i4STZ, nil, nil, ks, &e4STZ)
+var sLygK = s(&iLygK, &mLygK, nil, kT, &eLygK)
+var skeGX = f("ResourceArn", &iL3Ec, nil, nil, ks, &ekeGX)
+var s0oHP = s(&i0oHP, &m0oHP, nil, kL, &e0oHP)
+var s1bnz = f("member", &iLygK, &mLygK, nil, kT, &e1bnz)
+var skzCX = s(&ikzCX, nil, nil, ks, &ekzCX)
+var sYTE2 = s(&iYTE2, &mYTE2, nil, kT, &eYTE2)
+var sqAOs = f("ErrorCode", &iJToq, &mJToq, nil, ke, &eqAOs)
+var s1Kwx = f("Message", &iNCsp, nil, nil, ks, &e1Kwx)
+var sJToq = s(&iJToq, &mJToq, nil, ke, &eJToq)
+var s7B0U = f("CLOUDFORMATION_STACK_INACTIVE", &pUnit, nil, nil, kT, &e7B0U)
+var sg9km = f("CLOUDFORMATION_STACK_NOT_EXISTING", &pUnit, nil, nil, kT, &eg9km)
+var sODiO = f("CLOUDFORMATION_STACK_UNASSUMABLE_ROLE", &pUnit, nil, nil, kT, &eODiO)
+var sAVKN = f("RESOURCE_TYPE_NOT_SUPPORTED", &pUnit, nil, nil, kT, &eAVKN)
+var sed6l = s(&ied6l, &med6l, nil, kL, &eed6l)
+var sYcDW = f("member", &iYTE2, &mYTE2, nil, kT, &eYcDW)
+var sNCsp = s(&iNCsp, nil, nil, ks, &eNCsp)
+var sVxzS = s(&iVxzS, &mVxzS, nil, ke, &eVxzS)
+var sgOtY = f("TAG_FILTERS_1_0", &pUnit, nil, nil, kT, &egOtY)
+var ssqoZ = f("CLOUDFORMATION_STACK_1_0", &pUnit, nil, nil, kT, &esqoZ)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iL3Ec, nil, nil, ks, &el0QT)
+var s9WJn = s(&i9WJn, &m9WJn, nil, kT, &e9WJn)
+var scNtV = f("Name", &iWAyY, &mWAyY, nil, ke, &ecNtV)
+var sWRiu = f("Values", &iLHjD, &mLHjD, nil, kL, &eWRiu)
+var syXId = s(&iyXId, &myXId, nil, kL, &eyXId)
+var stc46 = f("member", &i9WJn, &m9WJn, nil, kT, &etc46)
+var sWAyY = s(&iWAyY, &mWAyY, nil, ke, &eWAyY)
+var sKpUb = f("ResourceType", &pUnit, nil, nil, kT, &eKpUb)
+var sRott = s(&iRott, nil, nil, ks, &eRott)
+var sLHjD = s(&iLHjD, &mLHjD, nil, kL, &eLHjD)
+var sqRVB = f("member", &iRott, nil, nil, ks, &eqRVB)
+var sw4o3 = s(&iw4o3, &mw4o3, nil, kT, &ew4o3)
+var sadAA = f("ResourceArn", &iL3Ec, nil, nil, ks, &eadAA)
+var s1aD9 = f("ResourceType", &igfo9, nil, nil, ks, &e1aD9)
+var sUiDr = s(&iUiDr, &mUiDr, nil, kL, &eUiDr)
+var scB11 = f("member", &iw4o3, &mw4o3, nil, kT, &ecB11)
+var s91Mu = s(&i91Mu, &m91Mu, nil, kT, &e91Mu)
+var s59SL = f("Type", &iVxzS, &mVxzS, nil, ke, &e59SL)
+var srqa2 = f("Query", &ikzCX, nil, nil, ks, &erqa2)
+var sG4rh = s(&iG4rh, &mG4rh, nil, kT, &eG4rh)
+var sbEgW = f("Name", &iq3lA, &mq3lA, nil, ke, &ebEgW)
+var sq3lA = s(&iq3lA, &mq3lA, nil, ke, &eq3lA)
+var s7BPT = f("Pending", &pUnit, nil, nil, kT, &e7BPT)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sb0G1 = s(&ib0G1, nil, nil, ks, &eb0G1)
+var sswmY = s(&iswmY, &mswmY, nil, kT, &eswmY)
+var spzpI = f("GroupArn", &isJz6, nil, nil, ks, &epzpI)
+var sF9NQ = f("GroupName", &iqcZb, nil, nil, ks, &eF9NQ)
+var shjxA = f("TaskArn", &ib0G1, nil, nil, ks, &ehjxA)
+var s1ULN = f("TagKey", &inU9A, nil, nil, ks, &e1ULN)
+var sRyRl = f("TagValue", &iH8rv, nil, nil, ks, &eRyRl)
+var sf4KC = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &ef4KC)
+var s9wGx = f("RoleArn", &iRsV6, nil, nil, ks, &e9wGx)
+var sAi8e = f("Status", &iKAK0, &mKAK0, nil, ke, &eAi8e)
+var sCQNT = f("ErrorMessage", &iuPT3, nil, nil, ks, &eCQNT)
+var sv9d9 = f("CreatedAt", &iZrIO, nil, nil, kt, &ev9d9)
+var sSKQc = s(&iSKQc, &mSKQc, nil, kL, &eSKQc)
+var s8xbJ = f("member", &iswmY, &mswmY, nil, kT, &e8xbJ)
+var sKAK0 = s(&iKAK0, &mKAK0, nil, ke, &eKAK0)
+var snKlN = f("ACTIVE", &pUnit, nil, nil, kT, &enKlN)
+var s5Xwl = f("ERROR", &pUnit, nil, nil, kT, &e5Xwl)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sZrIO = s(&iZrIO, nil, nil, kt, &eZrIO)
+var srBxz = s(&irBxz, &mrBxz, &t29, kT, &erBxz)
+var suCcj = f("Message", &iuPT3, nil, nil, ks, &euCcj)
+var sZNCy = s(&iZNCy, &mZNCy, &t30, kT, &eZNCy)
+var sPGSX = f("Message", &iuPT3, nil, nil, ks, &ePGSX)
+var saKyi = s(&iaKyi, &maKyi, nil, kT, &eaKyi)
+var smtqV = f("TaskArn", &ib0G1, nil, nil, ks, &emtqV)
+var sFPps = s(&iFPps, &mFPps, nil, kT, &eFPps)
+var sDkMB = f("Name", &iGwgG, nil, nil, ks, &eDkMB)
+var sLRFh = f("Description", &iaKgY, nil, nil, ks, &eLRFh)
+var s2Ayq = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &e2Ayq)
+var s7Abo = f("Tags", &ioKcR, &moKcR, nil, kM, &e7Abo)
+var s0oZz = f("Configuration", &iaGZZ, &maGZZ, nil, kL, &e0oZz)
+var s8hKq = f("Criticality", &iiWEP, nil, nil, ki, &e8hKq)
+var sffDz = f("Owner", &i4STZ, nil, nil, ks, &effDz)
+var s3JCc = f("DisplayName", &iKtJd, nil, nil, ks, &e3JCc)
+var sId6h = s(&iId6h, &mId6h, nil, kT, &eId6h)
+var slrvd = f("Group", &iNoon, &mNoon, nil, kT, &elrvd)
+var s45qh = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &e45qh)
+var sHn2r = f("Tags", &ioKcR, &moKcR, nil, kM, &eHn2r)
+var s3p5I = f("GroupConfiguration", &igIY8, &mgIY8, nil, kT, &e3p5I)
+var sg7YS = s(&ig7YS, &mg7YS, nil, kT, &eg7YS)
+var sZrbo = f("GroupName", &iqcZb, nil, nil, ks, &eZrbo)
+var sAJBj = f("Group", &iBweP, nil, nil, ks, &eAJBj)
+var sds57 = s(&ids57, &mds57, nil, kT, &eds57)
+var sJ53b = f("Group", &iNoon, &mNoon, nil, kT, &eJ53b)
+var sq1lt = s(&iq1lt, &mq1lt, nil, kT, &eq1lt)
+var swCpq = f("AccountSettings", &i56yS, &m56yS, nil, kT, &ewCpq)
+var sQ3qp = s(&iQ3qp, &mQ3qp, nil, kT, &eQ3qp)
+var sljVk = f("Group", &invoc, nil, nil, ks, &eljVk)
+var s6t0U = s(&i6t0U, &m6t0U, nil, kT, &e6t0U)
+var sBzMN = f("GroupConfiguration", &igIY8, &mgIY8, nil, kT, &eBzMN)
+var sXA15 = s(&iXA15, &mXA15, nil, kT, &eXA15)
+var shTzR = f("GroupName", &iqcZb, nil, nil, ks, &ehTzR)
+var sjYnL = f("Group", &iBweP, nil, nil, ks, &ejYnL)
+var s0owk = s(&i0owk, &m0owk, nil, kT, &e0owk)
+var sq3i7 = f("Group", &iNoon, &mNoon, nil, kT, &eq3i7)
+var s5Ekd = s(&i5Ekd, &m5Ekd, nil, kT, &e5Ekd)
+var sdOaE = f("GroupName", &iqcZb, nil, nil, ks, &edOaE)
+var sZXhj = f("Group", &invoc, nil, nil, ks, &eZXhj)
+var sP0jQ = s(&iP0jQ, &mP0jQ, nil, kT, &eP0jQ)
+var sVQva = f("GroupQuery", &igehG, &mgehG, nil, kT, &eVQva)
+var sBzEK = s(&iBzEK, &mBzEK, nil, kT, &eBzEK)
+var s0OBr = f("Arn", &isJz6, nil, &t31, ks, &e0OBr)
+var sn8el = s(&in8el, &mn8el, nil, kT, &en8el)
+var s9KAo = f("Arn", &isJz6, nil, nil, ks, &e9KAo)
+var sNPCv = f("Tags", &ioKcR, &moKcR, nil, kM, &eNPCv)
+var sZNqQ = s(&iZNqQ, &mZNqQ, nil, kT, &eZNqQ)
+var sepgd = f("TaskArn", &ib0G1, nil, nil, ks, &eepgd)
+var sPvRU = s(&iPvRU, &mPvRU, nil, kT, &ePvRU)
+var sc6Ju = f("GroupArn", &isJz6, nil, nil, ks, &ec6Ju)
+var sW302 = f("GroupName", &iqcZb, nil, nil, ks, &eW302)
+var soiqE = f("TaskArn", &ib0G1, nil, nil, ks, &eoiqE)
+var sgOEw = f("TagKey", &inU9A, nil, nil, ks, &egOEw)
+var sNAi0 = f("TagValue", &iH8rv, nil, nil, ks, &eNAi0)
+var sWtKz = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &eWtKz)
+var sM7ox = f("RoleArn", &iRsV6, nil, nil, ks, &eM7ox)
+var sRgPf = f("Status", &iKAK0, &mKAK0, nil, ke, &eRgPf)
+var s3GDb = f("ErrorMessage", &iuPT3, nil, nil, ks, &e3GDb)
+var sqQf2 = f("CreatedAt", &iZrIO, nil, nil, kt, &eqQf2)
+var sXAn9 = s(&iXAn9, &mXAn9, nil, kT, &eXAn9)
+var sCHQx = f("Group", &iBweP, nil, nil, ks, &eCHQx)
+var sWLLh = f("ResourceArns", &i2wrj, &m2wrj, nil, kL, &eWLLh)
+var s9m9W = s(&i9m9W, &m9m9W, nil, kT, &e9m9W)
+var s2DBi = f("Succeeded", &i2wrj, &m2wrj, nil, kL, &e2DBi)
+var sEqAQ = f("Failed", &iEgLl, &mEgLl, nil, kL, &eEqAQ)
+var sMxPY = f("Pending", &i0oHP, &m0oHP, nil, kL, &eMxPY)
+var sJBbZ = s(&iJBbZ, &mJBbZ, nil, kT, &eJBbZ)
+var so3BJ = f("Group", &iBweP, nil, nil, ks, &eo3BJ)
+var s7kTo = f("MaxResults", &iXYwW, nil, nil, ki, &e7kTo)
+var sVtSE = f("Filters", &iQFvI, &mQFvI, nil, kL, &eVtSE)
+var smlEm = f("NextToken", &iEW8R, nil, nil, ks, &emlEm)
+var sQISx = s(&iQISx, &mQISx, nil, kT, &eQISx)
+var sPkQU = f("Group", &iBweP, nil, nil, ks, &ePkQU)
+var sA7ih = f("GroupingStatuses", &ife30, &mfe30, nil, kL, &eA7ih)
+var sZtQX = f("NextToken", &iEW8R, nil, nil, ks, &eZtQX)
+var sQsdf = s(&iQsdf, &mQsdf, nil, kT, &eQsdf)
+var s4mCH = f("GroupName", &iqcZb, nil, nil, ks, &e4mCH)
+var sEdM2 = f("Group", &iBweP, nil, nil, ks, &eEdM2)
+var sep14 = f("Filters", &iyXId, &myXId, nil, kL, &eep14)
+var sK6yn = f("MaxResults", &iXYwW, nil, nil, ki, &eK6yn)
+var s1L3Y = f("NextToken", &iEW8R, nil, nil, ks, &e1L3Y)
+var st8u4 = s(&it8u4, &mt8u4, nil, kT, &et8u4)
+var sshv0 = f("Resources", &iPRPL, &mPRPL, nil, kL, &eshv0)
+var sZCeL = f("ResourceIdentifiers", &iUiDr, &mUiDr, nil, kL, &eZCeL)
+var sM0xP = f("NextToken", &iEW8R, nil, nil, ks, &eM0xP)
+var sreJ2 = f("QueryErrors", &ied6l, &med6l, nil, kL, &ereJ2)
+var slmaS = s(&ilmaS, &mlmaS, nil, kT, &elmaS)
+var sKGZW = f("Filters", &ia5tY, &ma5tY, nil, kL, &eKGZW)
+var s9LI6 = f("MaxResults", &iXYwW, nil, &t32, ki, &e9LI6)
+var s4fku = f("NextToken", &iEW8R, nil, &t33, ks, &e4fku)
+var s9pEI = s(&i9pEI, &m9pEI, nil, kT, &e9pEI)
+var sWmOb = f("GroupIdentifiers", &iawkz, &mawkz, nil, kL, &eWmOb)
+var sALSA = f("Groups", &iGGLC, &mGGLC, nil, kL, &eALSA)
+var s6q9H = f("NextToken", &iEW8R, nil, nil, ks, &e6q9H)
+var sL6vN = s(&iL6vN, &mL6vN, nil, kT, &eL6vN)
+var sd49N = f("Filters", &iA5Q1, &mA5Q1, nil, kL, &ed49N)
+var sSgou = f("MaxResults", &iXYwW, nil, nil, ki, &eSgou)
+var s2RFa = f("NextToken", &iEW8R, nil, nil, ks, &e2RFa)
+var s7hXI = s(&i7hXI, &m7hXI, nil, kT, &e7hXI)
+var seoT2 = f("TagSyncTasks", &iSKQc, &mSKQc, nil, kL, &eeoT2)
+var sIZBJ = f("NextToken", &iEW8R, nil, nil, ks, &eIZBJ)
+var sB92C = s(&iB92C, &mB92C, nil, kT, &eB92C)
+var sfncT = f("Group", &invoc, nil, nil, ks, &efncT)
+var s9FHG = f("Configuration", &iaGZZ, &maGZZ, nil, kL, &e9FHG)
+var s1HLM = s(&i1HLM, nil, nil, kT, &e1HLM)
+var smyJ9 = s(&imyJ9, &mmyJ9, nil, kT, &emyJ9)
+var stxaf = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &etxaf)
+var sFa80 = f("MaxResults", &iXYwW, nil, nil, ki, &eFa80)
+var seGdy = f("NextToken", &iEW8R, nil, nil, ks, &eeGdy)
+var sPeEK = s(&iPeEK, &mPeEK, nil, kT, &ePeEK)
+var s4iug = f("ResourceIdentifiers", &iUiDr, &mUiDr, nil, kL, &e4iug)
+var sf21s = f("NextToken", &iEW8R, nil, nil, ks, &ef21s)
+var smFqI = f("QueryErrors", &ied6l, &med6l, nil, kL, &emFqI)
+var swtBP = s(&iwtBP, &mwtBP, nil, kT, &ewtBP)
+var sWhy9 = f("Group", &iBweP, nil, nil, ks, &eWhy9)
+var sz4GT = f("TagKey", &inU9A, nil, nil, ks, &ez4GT)
+var smrXv = f("TagValue", &iH8rv, nil, nil, ks, &emrXv)
+var sGGli = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &eGGli)
+var sg4h0 = f("RoleArn", &iRsV6, nil, nil, ks, &eg4h0)
+var sucxG = s(&iucxG, &mucxG, nil, kT, &eucxG)
+var sR8nr = f("GroupArn", &isJz6, nil, nil, ks, &eR8nr)
+var sF1Tx = f("GroupName", &iqcZb, nil, nil, ks, &eF1Tx)
+var s7shH = f("TaskArn", &ib0G1, nil, nil, ks, &e7shH)
+var sBQwR = f("TagKey", &inU9A, nil, nil, ks, &eBQwR)
+var szZde = f("TagValue", &iH8rv, nil, nil, ks, &ezZde)
+var sxFna = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &exFna)
+var sfETh = f("RoleArn", &iRsV6, nil, nil, ks, &efETh)
+var s5X7m = s(&i5X7m, &m5X7m, nil, kT, &e5X7m)
+var si1o4 = f("Arn", &isJz6, nil, &t31, ks, &ei1o4)
+var ss1E4 = f("Tags", &ioKcR, &moKcR, nil, kM, &es1E4)
+var s1Fyw = s(&i1Fyw, &m1Fyw, nil, kT, &e1Fyw)
+var seoUU = f("Arn", &isJz6, nil, nil, ks, &eeoUU)
+var sKRet = f("Tags", &ioKcR, &moKcR, nil, kM, &eKRet)
+var sWAAs = s(&iWAAs, &mWAAs, nil, kT, &eWAAs)
+var sQaCX = f("Group", &iBweP, nil, nil, ks, &eQaCX)
+var sHj0y = f("ResourceArns", &i2wrj, &m2wrj, nil, kL, &eHj0y)
+var sjcV7 = s(&ijcV7, &mjcV7, nil, kT, &ejcV7)
+var sIvdf = f("Succeeded", &i2wrj, &m2wrj, nil, kL, &eIvdf)
+var s9lpN = f("Failed", &iEgLl, &mEgLl, nil, kL, &e9lpN)
+var s4mtG = f("Pending", &i0oHP, &m0oHP, nil, kL, &e4mtG)
+var sAObn = s(&iAObn, &mAObn, nil, kT, &eAObn)
+var srlnS = f("Arn", &isJz6, nil, &t31, ks, &erlnS)
+var soC9m = f("Keys", &iB7IJ, &mB7IJ, nil, kL, &eoC9m)
+var sH4Ku = s(&iH4Ku, &mH4Ku, nil, kT, &eH4Ku)
+var siz29 = f("Arn", &isJz6, nil, nil, ks, &eiz29)
+var saLiz = f("Keys", &iB7IJ, &mB7IJ, nil, kL, &eaLiz)
+var sN7e7 = s(&iN7e7, &mN7e7, nil, kT, &eN7e7)
+var sLDaq = f("GroupLifecycleEventsDesiredStatus", &i5RKf, &m5RKf, nil, ke, &eLDaq)
+var s4GvY = s(&i4GvY, &m4GvY, nil, kT, &e4GvY)
+var sLAYM = f("AccountSettings", &i56yS, &m56yS, nil, kT, &eLAYM)
+var scF9T = s(&icF9T, &mcF9T, nil, kT, &ecF9T)
+var sVAVa = f("GroupName", &iqcZb, nil, nil, ks, &eVAVa)
+var sShWT = f("Group", &iBweP, nil, nil, ks, &eShWT)
+var sPwkr = f("Description", &iaKgY, nil, nil, ks, &ePwkr)
+var scb0t = f("Criticality", &iiWEP, nil, nil, ki, &ecb0t)
+var sBUov = f("Owner", &i4STZ, nil, nil, ks, &eBUov)
+var s4hKo = f("DisplayName", &iKtJd, nil, nil, ks, &e4hKo)
+var s8eDE = s(&i8eDE, &m8eDE, nil, kT, &e8eDE)
+var sbQjJ = f("Group", &iNoon, &mNoon, nil, kT, &ebQjJ)
+var su8js = s(&iu8js, &mu8js, nil, kT, &eu8js)
+var sAdqn = f("GroupName", &iqcZb, nil, nil, ks, &eAdqn)
+var semGs = f("Group", &invoc, nil, nil, ks, &eemGs)
+var sDA6A = f("ResourceQuery", &i91Mu, &m91Mu, nil, kT, &eDA6A)
+var sD9AX = s(&iD9AX, &mD9AX, nil, kT, &eD9AX)
+var sjuF6 = f("GroupQuery", &igehG, &mgehG, nil, kT, &ejuF6)
+
+var CancelTagSyncTask = &sCBI9
+
+var CreateGroup = &sPU5s
+
+var DeleteGroup = &sbPfK
+
+var GetAccountSettings = &s8p2r
+
+var GetGroup = &sd5st
+
+var GetGroupConfiguration = &sSMXM
+
+var GetGroupQuery = &sjHDj
+
+var GetTags = &sXuvX
+
+var GetTagSyncTask = &sHusV
+
+var GroupResources = &spPLW
+
+var ListGroupingStatuses = &sKcam
+
+var ListGroupResources = &stnhs
+
+var ListGroups = &sS8kT
+
+var ListTagSyncTasks = &sclzC
+
+var PutGroupConfiguration = &sFCVh
+
+var SearchResources = &sWHts
+
+var StartTagSyncTask = &shAgl
+
+var Tag = &s40B7
+
+var UngroupResources = &stP5g
+
+var Untag = &s2JNj
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateGroup = &sn7Qa
+
+var UpdateGroupQuery = &s2N3k
+
+var _Ardi = &svpUd
+
+var AccountSettings = &s56yS
+var AccountSettings_GroupLifecycleEventsDesiredStatus = &snKI8
+var AccountSettings_GroupLifecycleEventsStatus = &syCPE
+var AccountSettings_GroupLifecycleEventsStatusMessage = &seGJ9
+
+var _ApplicationArn = &sICym
+
+var _ApplicationTag = &sJzrW
+var _ApplicationTag_key = &syqzs
+var _ApplicationTag_value = &snGHF
+
+var _ApplicationTagKey = &s0ton
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+
+var _CreateGroupName = &sGwgG
+
+var _Criticality = &siWEP
+
+var _Description = &saKgY
+
+var _DisplayName = &sKtJd
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var FailedResource = &sQmf9
+var FailedResource_ResourceArn = &svi8p
+var FailedResource_ErrorMessage = &sXNqz
+var FailedResource_ErrorCode = &sGvqa
+
+var _FailedResourceList = &sEgLl
+var _FailedResourceList_member = &sqLh2
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Message = &soMT2
+
+var Group = &sNoon
+var Group_GroupArn = &sOfQM
+var Group_Name = &s03YW
+var Group_Description = &sBPyj
+var Group_Criticality = &sUVYA
+var Group_Owner = &s6JhC
+var Group_DisplayName = &sQNvK
+var Group_ApplicationTag = &sdDUf
+
+var _GroupArn = &sDt6A
+
+var _GroupArnV2 = &ssJz6
+
+var GroupConfiguration = &sgIY8
+var GroupConfiguration_Configuration = &sAX9d
+var GroupConfiguration_ProposedConfiguration = &s5gHl
+var GroupConfiguration_Status = &sBMXP
+var GroupConfiguration_FailureReason = &sz4ep
+
+var _GroupConfigurationFailureReason = &sesvG
+
+var GroupConfigurationItem = &spLn0
+var GroupConfigurationItem_Type = &sWMpz
+var GroupConfigurationItem_Parameters = &sNPWQ
+
+var _GroupConfigurationList = &saGZZ
+var _GroupConfigurationList_member = &sQXXD
+
+var GroupConfigurationParameter = &spMGs
+var GroupConfigurationParameter_Name = &sDrYt
+var GroupConfigurationParameter_Values = &sfymX
+
+var _GroupConfigurationParameterName = &s6lSs
+
+var _GroupConfigurationParameterValue = &s5cOo
+
+var _GroupConfigurationParameterValueList = &sOnqe
+var _GroupConfigurationParameterValueList_member = &sxyGo
+
+var GroupConfigurationStatus = &scAsQ
+var GroupConfigurationStatus_UPDATING = &sUJbp
+var GroupConfigurationStatus_UPDATE_COMPLETE = &sbUTC
+var GroupConfigurationStatus_UPDATE_FAILED = &s6j93
+
+var _GroupConfigurationType = &s9S00
+
+var GroupFilter = &sEl1R
+var GroupFilter_Name = &s6faC
+var GroupFilter_Values = &suTIo
+
+var _GroupFilterList = &sa5tY
+var _GroupFilterList_member = &s5dNE
+
+var GroupFilterName = &sULCV
+var GroupFilterName_ResourceType = &sJeIr
+var GroupFilterName_ConfigurationType = &st28W
+var GroupFilterName_Owner = &s13nh
+var GroupFilterName_DisplayName = &sEqos
+var GroupFilterName_Criticality = &smLT3
+
+var _GroupFilterValue = &sObfz
+
+var _GroupFilterValues = &s2iGe
+var _GroupFilterValues_member = &s0V4J
+
+var GroupIdentifier = &slxpj
+var GroupIdentifier_GroupName = &siRMA
+var GroupIdentifier_GroupArn = &sSqGr
+var GroupIdentifier_Description = &sY8AL
+var GroupIdentifier_Criticality = &sKPVb
+var GroupIdentifier_Owner = &sl0cV
+var GroupIdentifier_DisplayName = &sfCuC
+
+var _GroupIdentifierList = &sawkz
+var _GroupIdentifierList_member = &sHaT1
+
+var GroupingStatus = &s0tYr
+var GroupingStatus_SUCCESS = &sGTbj
+var GroupingStatus_FAILED = &sSRvN
+var GroupingStatus_IN_PROGRESS = &sg5zC
+var GroupingStatus_SKIPPED = &s6IiB
+
+var GroupingStatusesItem = &st1HH
+var GroupingStatusesItem_ResourceArn = &sJd2X
+var GroupingStatusesItem_Action = &sDBjs
+var GroupingStatusesItem_Status = &sbLPB
+var GroupingStatusesItem_ErrorMessage = &s1q8V
+var GroupingStatusesItem_ErrorCode = &sMyhM
+var GroupingStatusesItem_UpdatedAt = &sSSwf
+
+var _GroupingStatusesList = &sfe30
+var _GroupingStatusesList_member = &slUVc
+
+var GroupingType = &svbWE
+var GroupingType_GROUP = &sLjmu
+var GroupingType_UNGROUP = &stAjb
+
+var GroupLifecycleEventsDesiredStatus = &s5RKf
+var GroupLifecycleEventsDesiredStatus_ACTIVE = &sZnOl
+var GroupLifecycleEventsDesiredStatus_INACTIVE = &s1rgk
+
+var GroupLifecycleEventsStatus = &sy8RW
+var GroupLifecycleEventsStatus_ACTIVE = &s3SgB
+var GroupLifecycleEventsStatus_INACTIVE = &sxWnv
+var GroupLifecycleEventsStatus_IN_PROGRESS = &s0VZz
+var GroupLifecycleEventsStatus_ERROR = &svD9n
+
+var _GroupLifecycleEventsStatusMessage = &s0psc
+
+var _GroupList = &sGGLC
+var _GroupList_member = &sJTKe
+
+var _GroupName = &sqcZb
+
+var _GroupParameterList = &s0WIc
+var _GroupParameterList_member = &sCBGQ
+
+var GroupQuery = &sgehG
+var GroupQuery_GroupName = &s7tBc
+var GroupQuery_ResourceQuery = &sI03e
+
+var _GroupString = &snvoc
+
+var _GroupStringV2 = &sBweP
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_Message = &sBb3j
+
+var ListGroupingStatusesFilter = &sMFvZ
+var ListGroupingStatusesFilter_Name = &sXhwX
+var ListGroupingStatusesFilter_Values = &suZFP
+
+var _ListGroupingStatusesFilterList = &sQFvI
+var _ListGroupingStatusesFilterList_member = &sU89l
+
+var ListGroupingStatusesFilterName = &sR117
+var ListGroupingStatusesFilterName_Status = &sJHRF
+var ListGroupingStatusesFilterName_ResourceArn = &scwM8
+
+var _ListGroupingStatusesFilterValue = &ssVoS
+
+var _ListGroupingStatusesFilterValues = &slhrq
+var _ListGroupingStatusesFilterValues_member = &s5oPf
+
+var ListGroupResourcesItem = &sNBMb
+var ListGroupResourcesItem_Identifier = &scv1q
+var ListGroupResourcesItem_Status = &sNBzi
+
+var _ListGroupResourcesItemList = &sPRPL
+var _ListGroupResourcesItemList_member = &sxENb
+
+var ListTagSyncTasksFilter = &sqLMh
+var ListTagSyncTasksFilter_GroupArn = &sn3bL
+var ListTagSyncTasksFilter_GroupName = &sHyza
+
+var _ListTagSyncTasksFilterList = &sA5Q1
+var _ListTagSyncTasksFilterList_member = &s7ARm
+
+var _MaxResults = &sXYwW
+
+var MethodNotAllowedException = &sMsBS
+var MethodNotAllowedException_Message = &swHVZ
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var _Owner = &s4STZ
+
+var PendingResource = &sLygK
+var PendingResource_ResourceArn = &skeGX
+
+var _PendingResourceList = &s0oHP
+var _PendingResourceList_member = &s1bnz
+
+var _Query = &skzCX
+
+var QueryError = &sYTE2
+var QueryError_ErrorCode = &sqAOs
+var QueryError_Message = &s1Kwx
+
+var QueryErrorCode = &sJToq
+var QueryErrorCode_CLOUDFORMATION_STACK_INACTIVE = &s7B0U
+var QueryErrorCode_CLOUDFORMATION_STACK_NOT_EXISTING = &sg9km
+var QueryErrorCode_CLOUDFORMATION_STACK_UNASSUMABLE_ROLE = &sODiO
+var QueryErrorCode_RESOURCE_TYPE_NOT_SUPPORTED = &sAVKN
+
+var _QueryErrorList = &sed6l
+var _QueryErrorList_member = &sYcDW
+
+var _QueryErrorMessage = &sNCsp
+
+var QueryType = &sVxzS
+var QueryType_TAG_FILTERS_1_0 = &sgOtY
+var QueryType_CLOUDFORMATION_STACK_1_0 = &ssqoZ
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceFilter = &s9WJn
+var ResourceFilter_Name = &scNtV
+var ResourceFilter_Values = &sWRiu
+
+var _ResourceFilterList = &syXId
+var _ResourceFilterList_member = &stc46
+
+var ResourceFilterName = &sWAyY
+var ResourceFilterName_ResourceType = &sKpUb
+
+var _ResourceFilterValue = &sRott
+
+var _ResourceFilterValues = &sLHjD
+var _ResourceFilterValues_member = &sqRVB
+
+var ResourceIdentifier = &sw4o3
+var ResourceIdentifier_ResourceArn = &sadAA
+var ResourceIdentifier_ResourceType = &s1aD9
+
+var _ResourceIdentifierList = &sUiDr
+var _ResourceIdentifierList_member = &scB11
+
+var ResourceQuery = &s91Mu
+var ResourceQuery_Type = &s59SL
+var ResourceQuery_Query = &srqa2
+
+var ResourceStatus = &sG4rh
+var ResourceStatus_Name = &sbEgW
+
+var ResourceStatusValue = &sq3lA
+var ResourceStatusValue_Pending = &s7BPT
+
+var _ResourceType = &sgfo9
+
+var _RoleArn = &sRsV6
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagSyncTaskArn = &sb0G1
+
+var TagSyncTaskItem = &sswmY
+var TagSyncTaskItem_GroupArn = &spzpI
+var TagSyncTaskItem_GroupName = &sF9NQ
+var TagSyncTaskItem_TaskArn = &shjxA
+var TagSyncTaskItem_TagKey = &s1ULN
+var TagSyncTaskItem_TagValue = &sRyRl
+var TagSyncTaskItem_ResourceQuery = &sf4KC
+var TagSyncTaskItem_RoleArn = &s9wGx
+var TagSyncTaskItem_Status = &sAi8e
+var TagSyncTaskItem_ErrorMessage = &sCQNT
+var TagSyncTaskItem_CreatedAt = &sv9d9
+
+var _TagSyncTaskList = &sSKQc
+var _TagSyncTaskList_member = &s8xbJ
+
+var TagSyncTaskStatus = &sKAK0
+var TagSyncTaskStatus_ACTIVE = &snKlN
+var TagSyncTaskStatus_ERROR = &s5Xwl
+
+var _TagValue = &sH8rv
+
+var _timestamp = &sZrIO
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_Message = &sPGSX
+
+var CancelTagSyncTaskInput = &saKyi
+var CancelTagSyncTaskInput_TaskArn = &smtqV
+
+var CreateGroupInput = &sFPps
+var CreateGroupInput_Name = &sDkMB
+var CreateGroupInput_Description = &sLRFh
+var CreateGroupInput_ResourceQuery = &s2Ayq
+var CreateGroupInput_Tags = &s7Abo
+var CreateGroupInput_Configuration = &s0oZz
+var CreateGroupInput_Criticality = &s8hKq
+var CreateGroupInput_Owner = &sffDz
+var CreateGroupInput_DisplayName = &s3JCc
+
+var CreateGroupOutput = &sId6h
+var CreateGroupOutput_Group = &slrvd
+var CreateGroupOutput_ResourceQuery = &s45qh
+var CreateGroupOutput_Tags = &sHn2r
+var CreateGroupOutput_GroupConfiguration = &s3p5I
+
+var DeleteGroupInput = &sg7YS
+var DeleteGroupInput_GroupName = &sZrbo
+var DeleteGroupInput_Group = &sAJBj
+
+var DeleteGroupOutput = &sds57
+var DeleteGroupOutput_Group = &sJ53b
+
+var GetAccountSettingsOutput = &sq1lt
+var GetAccountSettingsOutput_AccountSettings = &swCpq
+
+var GetGroupConfigurationInput = &sQ3qp
+var GetGroupConfigurationInput_Group = &sljVk
+
+var GetGroupConfigurationOutput = &s6t0U
+var GetGroupConfigurationOutput_GroupConfiguration = &sBzMN
+
+var GetGroupInput = &sXA15
+var GetGroupInput_GroupName = &shTzR
+var GetGroupInput_Group = &sjYnL
+
+var GetGroupOutput = &s0owk
+var GetGroupOutput_Group = &sq3i7
+
+var GetGroupQueryInput = &s5Ekd
+var GetGroupQueryInput_GroupName = &sdOaE
+var GetGroupQueryInput_Group = &sZXhj
+
+var GetGroupQueryOutput = &sP0jQ
+var GetGroupQueryOutput_GroupQuery = &sVQva
+
+var GetTagsInput = &sBzEK
+var GetTagsInput_Arn = &s0OBr
+
+var GetTagsOutput = &sn8el
+var GetTagsOutput_Arn = &s9KAo
+var GetTagsOutput_Tags = &sNPCv
+
+var GetTagSyncTaskInput = &sZNqQ
+var GetTagSyncTaskInput_TaskArn = &sepgd
+
+var GetTagSyncTaskOutput = &sPvRU
+var GetTagSyncTaskOutput_GroupArn = &sc6Ju
+var GetTagSyncTaskOutput_GroupName = &sW302
+var GetTagSyncTaskOutput_TaskArn = &soiqE
+var GetTagSyncTaskOutput_TagKey = &sgOEw
+var GetTagSyncTaskOutput_TagValue = &sNAi0
+var GetTagSyncTaskOutput_ResourceQuery = &sWtKz
+var GetTagSyncTaskOutput_RoleArn = &sM7ox
+var GetTagSyncTaskOutput_Status = &sRgPf
+var GetTagSyncTaskOutput_ErrorMessage = &s3GDb
+var GetTagSyncTaskOutput_CreatedAt = &sqQf2
+
+var GroupResourcesInput = &sXAn9
+var GroupResourcesInput_Group = &sCHQx
+var GroupResourcesInput_ResourceArns = &sWLLh
+
+var GroupResourcesOutput = &s9m9W
+var GroupResourcesOutput_Succeeded = &s2DBi
+var GroupResourcesOutput_Failed = &sEqAQ
+var GroupResourcesOutput_Pending = &sMxPY
+
+var ListGroupingStatusesInput = &sJBbZ
+var ListGroupingStatusesInput_Group = &so3BJ
+var ListGroupingStatusesInput_MaxResults = &s7kTo
+var ListGroupingStatusesInput_Filters = &sVtSE
+var ListGroupingStatusesInput_NextToken = &smlEm
+
+var ListGroupingStatusesOutput = &sQISx
+var ListGroupingStatusesOutput_Group = &sPkQU
+var ListGroupingStatusesOutput_GroupingStatuses = &sA7ih
+var ListGroupingStatusesOutput_NextToken = &sZtQX
+
+var ListGroupResourcesInput = &sQsdf
+var ListGroupResourcesInput_GroupName = &s4mCH
+var ListGroupResourcesInput_Group = &sEdM2
+var ListGroupResourcesInput_Filters = &sep14
+var ListGroupResourcesInput_MaxResults = &sK6yn
+var ListGroupResourcesInput_NextToken = &s1L3Y
+
+var ListGroupResourcesOutput = &st8u4
+var ListGroupResourcesOutput_Resources = &sshv0
+var ListGroupResourcesOutput_ResourceIdentifiers = &sZCeL
+var ListGroupResourcesOutput_NextToken = &sM0xP
+var ListGroupResourcesOutput_QueryErrors = &sreJ2
+
+var ListGroupsInput = &slmaS
+var ListGroupsInput_Filters = &sKGZW
+var ListGroupsInput_MaxResults = &s9LI6
+var ListGroupsInput_NextToken = &s4fku
+
+var ListGroupsOutput = &s9pEI
+var ListGroupsOutput_GroupIdentifiers = &sWmOb
+var ListGroupsOutput_Groups = &sALSA
+var ListGroupsOutput_NextToken = &s6q9H
+
+var ListTagSyncTasksInput = &sL6vN
+var ListTagSyncTasksInput_Filters = &sd49N
+var ListTagSyncTasksInput_MaxResults = &sSgou
+var ListTagSyncTasksInput_NextToken = &s2RFa
+
+var ListTagSyncTasksOutput = &s7hXI
+var ListTagSyncTasksOutput_TagSyncTasks = &seoT2
+var ListTagSyncTasksOutput_NextToken = &sIZBJ
+
+var PutGroupConfigurationInput = &sB92C
+var PutGroupConfigurationInput_Group = &sfncT
+var PutGroupConfigurationInput_Configuration = &s9FHG
+
+var PutGroupConfigurationOutput = &s1HLM
+
+var SearchResourcesInput = &smyJ9
+var SearchResourcesInput_ResourceQuery = &stxaf
+var SearchResourcesInput_MaxResults = &sFa80
+var SearchResourcesInput_NextToken = &seGdy
+
+var SearchResourcesOutput = &sPeEK
+var SearchResourcesOutput_ResourceIdentifiers = &s4iug
+var SearchResourcesOutput_NextToken = &sf21s
+var SearchResourcesOutput_QueryErrors = &smFqI
+
+var StartTagSyncTaskInput = &swtBP
+var StartTagSyncTaskInput_Group = &sWhy9
+var StartTagSyncTaskInput_TagKey = &sz4GT
+var StartTagSyncTaskInput_TagValue = &smrXv
+var StartTagSyncTaskInput_ResourceQuery = &sGGli
+var StartTagSyncTaskInput_RoleArn = &sg4h0
+
+var StartTagSyncTaskOutput = &sucxG
+var StartTagSyncTaskOutput_GroupArn = &sR8nr
+var StartTagSyncTaskOutput_GroupName = &sF1Tx
+var StartTagSyncTaskOutput_TaskArn = &s7shH
+var StartTagSyncTaskOutput_TagKey = &sBQwR
+var StartTagSyncTaskOutput_TagValue = &szZde
+var StartTagSyncTaskOutput_ResourceQuery = &sxFna
+var StartTagSyncTaskOutput_RoleArn = &sfETh
+
+var TagInput = &s5X7m
+var TagInput_Arn = &si1o4
+var TagInput_Tags = &ss1E4
+
+var TagOutput = &s1Fyw
+var TagOutput_Arn = &seoUU
+var TagOutput_Tags = &sKRet
+
+var UngroupResourcesInput = &sWAAs
+var UngroupResourcesInput_Group = &sQaCX
+var UngroupResourcesInput_ResourceArns = &sHj0y
+
+var UngroupResourcesOutput = &sjcV7
+var UngroupResourcesOutput_Succeeded = &sIvdf
+var UngroupResourcesOutput_Failed = &s9lpN
+var UngroupResourcesOutput_Pending = &s4mtG
+
+var UntagInput = &sAObn
+var UntagInput_Arn = &srlnS
+var UntagInput_Keys = &soC9m
+
+var UntagOutput = &sH4Ku
+var UntagOutput_Arn = &siz29
+var UntagOutput_Keys = &saLiz
+
+var UpdateAccountSettingsInput = &sN7e7
+var UpdateAccountSettingsInput_GroupLifecycleEventsDesiredStatus = &sLDaq
+
+var UpdateAccountSettingsOutput = &s4GvY
+var UpdateAccountSettingsOutput_AccountSettings = &sLAYM
+
+var UpdateGroupInput = &scF9T
+var UpdateGroupInput_GroupName = &sVAVa
+var UpdateGroupInput_Group = &sShWT
+var UpdateGroupInput_Description = &sPwkr
+var UpdateGroupInput_Criticality = &scb0t
+var UpdateGroupInput_Owner = &sBUov
+var UpdateGroupInput_DisplayName = &s4hKo
+
+var UpdateGroupOutput = &s8eDE
+var UpdateGroupOutput_Group = &sbQjJ
+
+var UpdateGroupQueryInput = &su8js
+var UpdateGroupQueryInput_GroupName = &sAdqn
+var UpdateGroupQueryInput_Group = &semGs
+var UpdateGroupQueryInput_ResourceQuery = &sDA6A
+
+var UpdateGroupQueryOutput = &sD9AX
+var UpdateGroupQueryOutput_GroupQuery = &sjuF6
+
+var Ardi = &smithy.ServiceSchema{Schema: &svpUd, Version: "2017-11-27"}

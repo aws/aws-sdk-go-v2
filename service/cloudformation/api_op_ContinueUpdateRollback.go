@@ -4,6 +4,8 @@ package cloudformation
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudformation/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -22,6 +24,9 @@ import (
 //
 // For more information, see [Continue rolling back an update] in the CloudFormation User Guide. For information
 // for troubleshooting a failed update rollback, see [Update rollback failed].
+//
+// ForceRollback and ResourcesToSkip are mutually exclusive. For details, see the
+// ForceRollback parameter.
 //
 // [Continue rolling back an update]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html
 // [Update rollback failed]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed
@@ -58,6 +63,30 @@ type ContinueUpdateRollbackInput struct {
 	// retry ContinueUpdateRollback requests to ensure that CloudFormation
 	// successfully received them.
 	ClientRequestToken *string
+
+	// Specifies whether CloudFormation forces the rollback to continue by skipping
+	// resources currently in the UPDATE_FAILED state. Use this instead of listing
+	// each resource individually in ResourcesToSkip . Only resources that entered the
+	// UPDATE_FAILED state because a rollback failed are skipped. If you don't specify
+	// a value, the default is false and CloudFormation doesn't skip any resources.
+	//
+	// ForceRollback and ResourcesToSkip are mutually exclusive. Specifying both in
+	// the same request returns a validation error.
+	//
+	// We recommend that you [troubleshoot] resources before skipping them. CloudFormation sets the
+	// status of the skipped resources to UPDATE_COMPLETE and continues to roll back
+	// the stack, including resources in nested stacks. After the rollback completes,
+	// the skipped resources no longer match the resources in the stack template.
+	// Before performing another stack update, you must update the stack or resources
+	// to be consistent with each other. If you don't, subsequent stack updates might
+	// fail, and the stack will become unrecoverable.
+	//
+	// Drift detection reports skipped resources as NOT_CHECKED . For guidance, see [Continue rolling back an update]
+	// in the CloudFormation User Guide.
+	//
+	// [troubleshoot]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed
+	// [Continue rolling back an update]: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html
+	ForceRollback *bool
 
 	// A list of the logical IDs of the resources that CloudFormation skips during the
 	// continue update rollback operation. You can specify only resources that are in
@@ -108,6 +137,30 @@ type ContinueUpdateRollbackInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinueUpdateRollbackInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinueUpdateRollbackInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinueUpdateRollbackInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientRequestToken != nil {
+		s.WriteString(schemas.ContinueUpdateRollbackInput_ClientRequestToken, *v.ClientRequestToken)
+	}
+	if v.ForceRollback != nil {
+		s.WriteBool(schemas.ContinueUpdateRollbackInput_ForceRollback, *v.ForceRollback)
+	}
+	if v.ResourcesToSkip != nil {
+		serializeResourcesToSkip(s, schemas.ContinueUpdateRollbackInput_ResourcesToSkip, v.ResourcesToSkip)
+	}
+	if v.RoleARN != nil {
+		s.WriteString(schemas.ContinueUpdateRollbackInput_RoleARN, *v.RoleARN)
+	}
+	if v.StackName != nil {
+		s.WriteString(schemas.ContinueUpdateRollbackInput_StackName, *v.StackName)
+	}
+}
+
 // The output for a ContinueUpdateRollback operation.
 type ContinueUpdateRollbackOutput struct {
 	// Metadata pertaining to the operation's result.
@@ -116,13 +169,26 @@ type ContinueUpdateRollbackOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinueUpdateRollbackOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinueUpdateRollbackOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinueUpdateRollbackOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ContinueUpdateRollbackOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinueUpdateRollbackOutput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationContinueUpdateRollbackMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpContinueUpdateRollback{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ContinueUpdateRollback, schemas.ContinueUpdateRollbackInput, schemas.ContinueUpdateRollbackOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpContinueUpdateRollback{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ContinueUpdateRollback, schemas.ContinueUpdateRollbackInput, schemas.ContinueUpdateRollbackOutput), output: &ContinueUpdateRollbackOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

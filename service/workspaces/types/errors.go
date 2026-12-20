@@ -137,11 +137,15 @@ func (v *ComputeNotCompatibleException) Deserialize(d smithy.ShapeDeserializer) 
 	})
 }
 
-// The TargetAccountId is already linked or invited.
+// The request conflicts with the current state of a resource, for example because
+// a name is already in use or the resource is still in use. Resolve the conflict,
+// and then retry your request.
 type ConflictException struct {
 	Message *string
 
 	ErrorCodeOverride *string
+
+	ResourceId *string
 
 	noSmithyDocumentSerde
 }
@@ -169,6 +173,9 @@ func (v *ConflictException) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ConflictException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ConflictException_ResourceId, *v.ResourceId)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.ConflictException_message, *v.Message)
 	}
@@ -176,6 +183,9 @@ func (v *ConflictException) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ConflictException, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ConflictException_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ConflictException_ResourceId, v.ResourceId)
 		case schemas.ConflictException_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.ConflictException_message, v.Message)
@@ -225,7 +235,7 @@ func (v *IncompatibleApplicationsException) Deserialize(d smithy.ShapeDeserializ
 	})
 }
 
-// Unexpected server error occured.
+// An unexpected server error occurred. Retry your request.
 type InternalServerException struct {
 	Message *string
 
@@ -561,6 +571,56 @@ func (v *OperationNotSupportedException) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
+// The service associated the enforced policy, but it couldn't apply it: the
+// WorkSpace or its agent rejected it, or the service couldn't deliver it to the
+// WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call
+// GetAgenticWorkspaceConfiguration .
+type PolicyApplyFailedException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *PolicyApplyFailedException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *PolicyApplyFailedException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *PolicyApplyFailedException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "PolicyApplyFailedException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *PolicyApplyFailedException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *PolicyApplyFailedException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyApplyFailedException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyApplyFailedException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.PolicyApplyFailedException_message, *v.Message)
+	}
+}
+func (v *PolicyApplyFailedException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyApplyFailedException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyApplyFailedException_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PolicyApplyFailedException_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // The specified resource already exists.
 type ResourceAlreadyExistsException struct {
 	Message *string
@@ -810,7 +870,8 @@ type ResourceNotFoundException struct {
 
 	ErrorCodeOverride *string
 
-	ResourceId *string
+	ResourceId   *string
+	ResourceType *string
 
 	noSmithyDocumentSerde
 }
@@ -841,6 +902,9 @@ func (v *ResourceNotFoundException) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceId != nil {
 		s.WriteString(schemas.ResourceNotFoundException_ResourceId, *v.ResourceId)
 	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.ResourceNotFoundException_ResourceType, *v.ResourceType)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.ResourceNotFoundException_message, *v.Message)
 	}
@@ -851,6 +915,9 @@ func (v *ResourceNotFoundException) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.ResourceNotFoundException_ResourceId:
 			v.ResourceId = new(string)
 			return d.ReadString(schemas.ResourceNotFoundException_ResourceId, v.ResourceId)
+		case schemas.ResourceNotFoundException_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.ResourceNotFoundException_ResourceType, v.ResourceType)
 		case schemas.ResourceNotFoundException_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.ResourceNotFoundException_message, v.Message)
@@ -909,6 +976,130 @@ func (v *ResourceUnavailableException) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.ResourceUnavailableException_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.ResourceUnavailableException_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request would exceed a service quota. Request a quota increase or reduce
+// the number of resources in your request.
+type ServiceQuotaExceededException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	ResourceId   *string
+	ResourceType *string
+	ServiceCode  *string
+	QuotaCode    *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *ServiceQuotaExceededException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *ServiceQuotaExceededException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *ServiceQuotaExceededException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "ServiceQuotaExceededException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *ServiceQuotaExceededException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ServiceQuotaExceededException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceQuotaExceededException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceQuotaExceededException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QuotaCode != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_QuotaCode, *v.QuotaCode)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ResourceType, *v.ResourceType)
+	}
+	if v.ServiceCode != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_ServiceCode, *v.ServiceCode)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ServiceQuotaExceededException_message, *v.Message)
+	}
+}
+func (v *ServiceQuotaExceededException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceQuotaExceededException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceQuotaExceededException_QuotaCode:
+			v.QuotaCode = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_QuotaCode, v.QuotaCode)
+		case schemas.ServiceQuotaExceededException_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ResourceId, v.ResourceId)
+		case schemas.ServiceQuotaExceededException_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ResourceType, v.ResourceType)
+		case schemas.ServiceQuotaExceededException_ServiceCode:
+			v.ServiceCode = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_ServiceCode, v.ServiceCode)
+		case schemas.ServiceQuotaExceededException_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ServiceQuotaExceededException_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request was throttled. Retry the request with exponential backoff.
+type ThrottlingException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *ThrottlingException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *ThrottlingException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *ThrottlingException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "ThrottlingException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *ThrottlingException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ThrottlingException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThrottlingException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThrottlingException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ThrottlingException_message, *v.Message)
+	}
+}
+func (v *ThrottlingException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThrottlingException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThrottlingException_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ThrottlingException_message, v.Message)
 		}
 		return nil
 	})
@@ -1019,8 +1210,8 @@ func (v *UnsupportedWorkspaceConfigurationException) Deserialize(d smithy.ShapeD
 	})
 }
 
-// You either haven't provided a TargetAccountId or are using the same value for
-// TargetAccountId and SourceAccountId .
+// Your request failed validation. Check the error message for the parameter that
+// isn't valid.
 type ValidationException struct {
 	Message *string
 

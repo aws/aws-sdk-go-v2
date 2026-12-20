@@ -44,6 +44,29 @@ func (AutoRollbackEvent) Values() []AutoRollbackEvent {
 	}
 }
 
+type AutoScalingGroupProcess string
+
+// Enum values for AutoScalingGroupProcess
+const (
+	AutoScalingGroupProcessTerminate        AutoScalingGroupProcess = "Terminate"
+	AutoScalingGroupProcessAzRebalance      AutoScalingGroupProcess = "AZRebalance"
+	AutoScalingGroupProcessInstanceRefresh  AutoScalingGroupProcess = "InstanceRefresh"
+	AutoScalingGroupProcessScheduledActions AutoScalingGroupProcess = "ScheduledActions"
+)
+
+// Values returns all known values for AutoScalingGroupProcess. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoScalingGroupProcess) Values() []AutoScalingGroupProcess {
+	return []AutoScalingGroupProcess{
+		"Terminate",
+		"AZRebalance",
+		"InstanceRefresh",
+		"ScheduledActions",
+	}
+}
+
 type BundleType string
 
 // Enum values for BundleType
@@ -159,6 +182,44 @@ func (DeploymentOption) Values() []DeploymentOption {
 	}
 }
 
+type DeploymentPriority string
+
+// Enum values for DeploymentPriority
+const (
+	DeploymentPriorityNormal    DeploymentPriority = "NORMAL"
+	DeploymentPriorityExpedited DeploymentPriority = "EXPEDITED"
+)
+
+// Values returns all known values for DeploymentPriority. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentPriority) Values() []DeploymentPriority {
+	return []DeploymentPriority{
+		"NORMAL",
+		"EXPEDITED",
+	}
+}
+
+type DeploymentQueueStatus string
+
+// Enum values for DeploymentQueueStatus
+const (
+	DeploymentQueueStatusEnabled  DeploymentQueueStatus = "ENABLED"
+	DeploymentQueueStatusDisabled DeploymentQueueStatus = "DISABLED"
+)
+
+// Values returns all known values for DeploymentQueueStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentQueueStatus) Values() []DeploymentQueueStatus {
+	return []DeploymentQueueStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type DeploymentReadyAction string
 
 // Enum values for DeploymentReadyAction
@@ -251,6 +312,23 @@ func (DeploymentType) Values() []DeploymentType {
 	}
 }
 
+type DeploymentWaitReason string
+
+// Enum values for DeploymentWaitReason
+const (
+	DeploymentWaitReasonTargetBusy DeploymentWaitReason = "TARGET_BUSY"
+)
+
+// Values returns all known values for DeploymentWaitReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeploymentWaitReason) Values() []DeploymentWaitReason {
+	return []DeploymentWaitReason{
+		"TARGET_BUSY",
+	}
+}
+
 type DeploymentWaitType string
 
 // Enum values for DeploymentWaitType
@@ -329,6 +407,7 @@ const (
 	ErrorCodeThrottled                               ErrorCode = "THROTTLED"
 	ErrorCodeTimeout                                 ErrorCode = "TIMEOUT"
 	ErrorCodeCloudformationStackFailure              ErrorCode = "CLOUDFORMATION_STACK_FAILURE"
+	ErrorCodeDeploymentPreempted                     ErrorCode = "DEPLOYMENT_PREEMPTED"
 )
 
 // Values returns all known values for ErrorCode. Note that this can be expanded
@@ -371,6 +450,7 @@ func (ErrorCode) Values() []ErrorCode {
 		"THROTTLED",
 		"TIMEOUT",
 		"CLOUDFORMATION_STACK_FAILURE",
+		"DEPLOYMENT_PREEMPTED",
 	}
 }
 

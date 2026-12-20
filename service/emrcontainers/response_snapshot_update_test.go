@@ -759,6 +759,8 @@ func TestUpdateResponseSnapshot_DescribeVirtualCluster(t *testing.T) {
 				CurrentInQueueJobRuns:    1,
 				CurrentConcurrentJobRuns: 1,
 			},
+			StateDetails:  ptr.String("__StateDetails__"),
+			FailureReason: types.FailureReason("INTERNAL_ERROR"),
 		},
 	}
 	proto := restjson1.New(schemas.AwsChicagoWebService)
@@ -1508,6 +1510,8 @@ func TestUpdateResponseSnapshot_ListVirtualClusters(t *testing.T) {
 					CurrentInQueueJobRuns:    1,
 					CurrentConcurrentJobRuns: 1,
 				},
+				StateDetails:  ptr.String("__StateDetails__"),
+				FailureReason: types.FailureReason("INTERNAL_ERROR"),
 			},
 			{
 				Id:    ptr.String("__Id__"),
@@ -1538,6 +1542,8 @@ func TestUpdateResponseSnapshot_ListVirtualClusters(t *testing.T) {
 					CurrentInQueueJobRuns:    1,
 					CurrentConcurrentJobRuns: 1,
 				},
+				StateDetails:  ptr.String("__StateDetails__"),
+				FailureReason: types.FailureReason("INTERNAL_ERROR"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1664,6 +1670,8 @@ func TestUpdateResponseSnapshot_UpdateVirtualCluster(t *testing.T) {
 				CurrentInQueueJobRuns:    1,
 				CurrentConcurrentJobRuns: 1,
 			},
+			StateDetails:  ptr.String("__StateDetails__"),
+			FailureReason: types.FailureReason("INTERNAL_ERROR"),
 		},
 	}
 	proto := restjson1.New(schemas.AwsChicagoWebService)

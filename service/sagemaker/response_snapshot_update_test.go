@@ -166,6 +166,62 @@ func TestUpdateResponseSnapshot_AddAssociation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AddCandidate(t *testing.T) {
+	want := &AddCandidateOutput{
+		CandidateId: ptr.String("__CandidateId__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.AddCandidate, schemas.AddCandidateResponse, schemas.AddCandidateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AddCandidate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AddInferenceGateway(t *testing.T) {
+	want := &AddInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+		Gateway: &types.GlobalInferenceGatewayMember{
+			Name:       ptr.String("__Name__"),
+			Namespace:  ptr.String("__Namespace__"),
+			ClusterArn: ptr.String("__ClusterArn__"),
+		},
+		Status: types.GlobalInferenceGatewayMemberStatus("ADDING"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.AddInferenceGateway, schemas.AddInferenceGatewayResponse, schemas.AddInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AddInferenceGateway.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AddTags(t *testing.T) {
 	want := &AddTagsOutput{
 		Tags: []types.Tag{
@@ -1013,6 +1069,30 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateClusterExtension(t *testing.T) {
+	want := &CreateClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateClusterExtension, schemas.CreateClusterExtensionResponse, schemas.CreateClusterExtensionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateClusterExtension.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateClusterSchedulerConfig(t *testing.T) {
 	want := &CreateClusterSchedulerConfigOutput{
 		ClusterSchedulerConfigArn: ptr.String("__ClusterSchedulerConfigArn__"),
@@ -1395,6 +1475,54 @@ func TestUpdateResponseSnapshot_CreateFlowDefinition(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateGlobalInferenceGateway(t *testing.T) {
+	want := &CreateGlobalInferenceGatewayOutput{
+		Arn:              ptr.String("__Arn__"),
+		Id:               ptr.String("__Id__"),
+		Name:             ptr.String("__Name__"),
+		Status:           types.GlobalInferenceGatewayStatus("CREATING"),
+		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		Gateways: []types.GlobalInferenceGatewayMember{
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateGlobalInferenceGateway, schemas.CreateGlobalInferenceGatewayResponse, schemas.CreateGlobalInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateGlobalInferenceGateway.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateHub(t *testing.T) {
 	want := &CreateHubOutput{
 		HubArn: ptr.String("__HubArn__"),
@@ -1646,6 +1774,30 @@ func TestUpdateResponseSnapshot_CreateInferenceRecommendationsJob(t *testing.T) 
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateInferenceRouter(t *testing.T) {
+	want := &CreateInferenceRouterOutput{
+		InferenceRouterArn: ptr.String("__InferenceRouterArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateInferenceRouter, schemas.CreateInferenceRouterOutput, schemas.CreateInferenceRouterOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateInferenceRouter.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateJob(t *testing.T) {
 	want := &CreateJobOutput{
 		JobArn: ptr.String("__JobArn__"),
@@ -1690,6 +1842,30 @@ func TestUpdateResponseSnapshot_CreateLabelingJob(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateLabelingJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateLeaderboard(t *testing.T) {
+	want := &CreateLeaderboardOutput{
+		Arn: ptr.String("__Arn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateLeaderboard, schemas.CreateLeaderboardResponse, schemas.CreateLeaderboardResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateLeaderboard.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1858,6 +2034,30 @@ func TestUpdateResponseSnapshot_CreateModelExplainabilityJobDefinition(t *testin
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateModelExplainabilityJobDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	want := &CreateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateModelMonitorConfig, schemas.CreateModelMonitorConfigResponse, schemas.CreateModelMonitorConfigResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateModelMonitorConfig.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2343,6 +2543,30 @@ func TestUpdateResponseSnapshot_CreateTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateTrainingSession(t *testing.T) {
+	want := &CreateTrainingSessionOutput{
+		TrainingSessionArn: ptr.String("__TrainingSessionArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateTrainingSession, schemas.CreateTrainingSessionResponse, schemas.CreateTrainingSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateTrainingSession.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateTransformJob(t *testing.T) {
 	want := &CreateTransformJobOutput{
 		TransformJobArn: ptr.String("__TransformJobArn__"),
@@ -2698,6 +2922,28 @@ func TestUpdateResponseSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteCandidate(t *testing.T) {
+	want := &DeleteCandidateOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteCandidate, schemas.DeleteCandidateResponse, schemas.DeleteCandidateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteCandidate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteCluster(t *testing.T) {
 	want := &DeleteClusterOutput{
 		ClusterArn: ptr.String("__ClusterArn__"),
@@ -2718,6 +2964,30 @@ func TestUpdateResponseSnapshot_DeleteCluster(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteCluster.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteClusterExtension(t *testing.T) {
+	want := &DeleteClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteClusterExtension, schemas.DeleteClusterExtensionResponse, schemas.DeleteClusterExtensionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteClusterExtension.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2988,6 +3258,28 @@ func TestUpdateResponseSnapshot_DeleteEndpointConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteEndpointPolicy(t *testing.T) {
+	want := &DeleteEndpointPolicyOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteEndpointPolicy, schemas.DeleteEndpointPolicyResponse, schemas.DeleteEndpointPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteEndpointPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteExperiment(t *testing.T) {
 	want := &DeleteExperimentOutput{
 		ExperimentArn: ptr.String("__ExperimentArn__"),
@@ -3052,6 +3344,32 @@ func TestUpdateResponseSnapshot_DeleteFlowDefinition(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteFlowDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteGlobalInferenceGateway(t *testing.T) {
+	want := &DeleteGlobalInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteGlobalInferenceGateway, schemas.DeleteGlobalInferenceGatewayResponse, schemas.DeleteGlobalInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteGlobalInferenceGateway.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3256,6 +3574,28 @@ func TestUpdateResponseSnapshot_DeleteInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteInferenceRouter(t *testing.T) {
+	want := &DeleteInferenceRouterOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteInferenceRouter, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteInferenceRouter.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteJob(t *testing.T) {
 	want := &DeleteJobOutput{}
 	proto := awsjson.New11(schemas.SageMaker)
@@ -3274,6 +3614,28 @@ func TestUpdateResponseSnapshot_DeleteJob(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteLeaderboard(t *testing.T) {
+	want := &DeleteLeaderboardOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteLeaderboard, schemas.DeleteLeaderboardResponse, schemas.DeleteLeaderboardResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteLeaderboard.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3410,6 +3772,28 @@ func TestUpdateResponseSnapshot_DeleteModelExplainabilityJobDefinition(t *testin
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteModelExplainabilityJobDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	want := &DeleteModelMonitorConfigOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteModelMonitorConfig, schemas.DeleteModelMonitorConfigResponse, schemas.DeleteModelMonitorConfigResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteModelMonitorConfig.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3770,6 +4154,28 @@ func TestUpdateResponseSnapshot_DeleteTrainingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteTrainingSession(t *testing.T) {
+	want := &DeleteTrainingSessionOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteTrainingSession, schemas.DeleteTrainingSessionResponse, schemas.DeleteTrainingSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteTrainingSession.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteTrial(t *testing.T) {
 	want := &DeleteTrialOutput{
 		TrialArn: ptr.String("__TrialArn__"),
@@ -4023,9 +4429,13 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -4081,6 +4491,9 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						"key0": "__Value__",
 					},
 					MinCpuMemoryRequiredInMb: ptr.Int32(1),
+					RoutingConfig: &types.AIRecommendationRoutingConfig{
+						RoutingStrategy: types.AIRecommendationRoutingStrategy("LEAST_OUTSTANDING_REQUESTS"),
+					},
 				},
 				AIBenchmarkJobArn: ptr.String("__AIBenchmarkJobArn__"),
 				ExpectedPerformance: []types.AIRecommendationPerformanceMetric{
@@ -4116,6 +4529,40 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						{
 							AdapterId: ptr.String("__AdapterId__"),
 							S3Uri:     ptr.String("__S3Uri__"),
+						},
+					},
+				},
+				TargetEvaluations: []types.AIRecommendationTargetEvaluation{
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+				},
+				EstimatedCost: &types.AIRecommendationEstimatedCost{
+					HourlyPrice:          ptr.Float64(1.0),
+					CostPerMillionTokens: ptr.Float64(1.0),
+					Currency:             types.AIRecommendationCurrency("USD"),
+					PriceSource: &types.AIRecommendationPriceSource{
+						ServiceCode: ptr.String("__ServiceCode__"),
+						Filters: []types.AIRecommendationPriceFilter{
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
 						},
 					},
 				},
@@ -4171,6 +4618,9 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						"key0": "__Value__",
 					},
 					MinCpuMemoryRequiredInMb: ptr.Int32(1),
+					RoutingConfig: &types.AIRecommendationRoutingConfig{
+						RoutingStrategy: types.AIRecommendationRoutingStrategy("LEAST_OUTSTANDING_REQUESTS"),
+					},
 				},
 				AIBenchmarkJobArn: ptr.String("__AIBenchmarkJobArn__"),
 				ExpectedPerformance: []types.AIRecommendationPerformanceMetric{
@@ -4209,6 +4659,40 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 						},
 					},
 				},
+				TargetEvaluations: []types.AIRecommendationTargetEvaluation{
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+					{
+						Metric: types.AIRecommendationTargetEvaluationMetric("ttft-ms"),
+						Stat:   types.AIRecommendationStat("average"),
+						Target: ptr.Float32(1.0),
+						Value:  ptr.Float64(1.0),
+						Result: types.AIRecommendationTargetResult("MET"),
+					},
+				},
+				EstimatedCost: &types.AIRecommendationEstimatedCost{
+					HourlyPrice:          ptr.Float64(1.0),
+					CostPerMillionTokens: ptr.Float64(1.0),
+					Currency:             types.AIRecommendationCurrency("USD"),
+					PriceSource: &types.AIRecommendationPriceSource{
+						ServiceCode: ptr.String("__ServiceCode__"),
+						Filters: []types.AIRecommendationPriceFilter{
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Field: ptr.String("__Field__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
 			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
@@ -4222,6 +4706,44 @@ func TestUpdateResponseSnapshot_DescribeAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -5765,6 +6287,42 @@ func TestUpdateResponseSnapshot_DescribeAutoMLJobV2(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeCapacityReservation(t *testing.T) {
+	want := &DescribeCapacityReservationOutput{
+		CapacityReservation: &types.CapacityReservationDetail{
+			SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+			SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+			Owner:                    ptr.String("__Owner__"),
+			Status:                   types.CapacityReservationStatus("Scheduled"),
+			InstanceType:             ptr.String("__InstanceType__"),
+			AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+			TotalInstanceCount:       ptr.Int32(1),
+			StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeCapacityReservation, schemas.DescribeCapacityReservationResponse, schemas.DescribeCapacityReservationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeCapacityReservation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeCluster(t *testing.T) {
 	want := &DescribeClusterOutput{
 		ClusterArn:     ptr.String("__ClusterArn__"),
@@ -5893,6 +6451,11 @@ func TestUpdateResponseSnapshot_DescribeCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				CurrentImageId:             ptr.String("__CurrentImageId__"),
@@ -6093,6 +6656,11 @@ func TestUpdateResponseSnapshot_DescribeCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				CurrentImageId:             ptr.String("__CurrentImageId__"),
@@ -6350,6 +6918,12 @@ func TestUpdateResponseSnapshot_DescribeCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 		TieredStorageConfig: &types.ClusterTieredStorageConfig{
@@ -6410,6 +6984,7 @@ func TestUpdateResponseSnapshot_DescribeClusterEvent(t *testing.T) {
 			},
 			Description: ptr.String("__Description__"),
 			EventLevel:  types.ClusterEventLevel("Info"),
+			OperationId: ptr.String("__OperationId__"),
 		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
@@ -6428,6 +7003,57 @@ func TestUpdateResponseSnapshot_DescribeClusterEvent(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeClusterEvent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeClusterExtension(t *testing.T) {
+	want := &DescribeClusterExtensionOutput{
+		ExtensionDetails: &types.ExtensionDetails{
+			ClusterArn:          ptr.String("__ClusterArn__"),
+			ExtensionArn:        ptr.String("__ExtensionArn__"),
+			ExtensionName:       ptr.String("__ExtensionName__"),
+			ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+			Status:              types.ExtensionStatus("Creating"),
+			ConfigurationValues: ptr.String("__ConfigurationValues__"),
+			CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		NodeSummary: &types.ExtensionNodeSummary{
+			TotalCount:  ptr.Int32(1),
+			ActiveCount: ptr.Int32(1),
+		},
+		Health: &types.ExtensionHealth{
+			Issues: []types.ExtensionHealthIssue{
+				{
+					Code:      types.ExtensionHealthIssueCode("InvalidConfiguration"),
+					Message:   ptr.String("__Message__"),
+					NodeCount: ptr.Int32(1),
+				},
+				{
+					Code:      types.ExtensionHealthIssueCode("InvalidConfiguration"),
+					Message:   ptr.String("__Message__"),
+					NodeCount: ptr.Int32(1),
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeClusterExtension, schemas.DescribeClusterExtensionResponse, schemas.DescribeClusterExtensionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeClusterExtension.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6547,6 +7173,88 @@ func TestUpdateResponseSnapshot_DescribeClusterNode(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeClusterNode.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeClusterOperation(t *testing.T) {
+	want := &DescribeClusterOperationOutput{
+		OperationId:  ptr.String("__OperationId__"),
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		Type:         types.ClusterOperationType("Scaling"),
+		Status:       types.ClusterOperationStatus("InProgress"),
+		CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScalingDetails: []types.ClusterOperationScalingDetails{
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				Status:            types.ClusterOperationStatus("InProgress"),
+				Original: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+				Desired: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+			},
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				Status:            types.ClusterOperationStatus("InProgress"),
+				Original: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+				Desired: &types.ClusterOperationScalingConfiguration{
+					CurrentCount: ptr.Int32(1),
+					TargetCount:  ptr.Int32(1),
+					MinCount:     ptr.Int32(1),
+				},
+			},
+		},
+		DeepHealthCheckDetails: []types.InstanceGroupHealthCheckConfiguration{
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				InstanceIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				DeepHealthChecks: []types.DeepHealthCheckType{
+					types.DeepHealthCheckType("InstanceStress"),
+					types.DeepHealthCheckType("InstanceStress"),
+				},
+			},
+			{
+				InstanceGroupName: ptr.String("__InstanceGroupName__"),
+				InstanceIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				DeepHealthChecks: []types.DeepHealthCheckType{
+					types.DeepHealthCheckType("InstanceStress"),
+					types.DeepHealthCheckType("InstanceStress"),
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeClusterOperation, schemas.DescribeClusterOperationResponse, schemas.DescribeClusterOperationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeClusterOperation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7407,6 +8115,10 @@ func TestUpdateResponseSnapshot_DescribeDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -7853,6 +8565,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName: ptr.String("__VariantName__"),
@@ -7939,6 +8665,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							TotalInstanceCount:       ptr.Int32(1),
 							AvailableInstanceCount:   ptr.Int32(1),
 							UsedByCurrentEndpoint:    ptr.Int32(1),
+						},
+					},
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
 						},
 					},
 				},
@@ -8085,6 +8825,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							ConcurrencyThreshold: ptr.Int32(1),
 						},
 					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				{
 					VariantName: ptr.String("__VariantName__"),
@@ -8153,6 +8907,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						PrefixAwareRoutingConfig: &types.PrefixAwareRoutingConfig{
 							PrefixLength:         ptr.Int32(1),
 							ConcurrencyThreshold: ptr.Int32(1),
+						},
+					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 				},
@@ -8228,6 +8996,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 							ConcurrencyThreshold: ptr.Int32(1),
 						},
 					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				{
 					VariantName: ptr.String("__VariantName__"),
@@ -8296,6 +9078,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						PrefixAwareRoutingConfig: &types.PrefixAwareRoutingConfig{
 							PrefixLength:         ptr.Int32(1),
 							ConcurrencyThreshold: ptr.Int32(1),
+						},
+					},
+					AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							AcceleratorPartitionTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 				},
@@ -8431,6 +9227,20 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName: ptr.String("__VariantName__"),
@@ -8520,12 +9330,36 @@ func TestUpdateResponseSnapshot_DescribeEndpoint(t *testing.T) {
 						},
 					},
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		MetricsConfig: &types.MetricsConfig{
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
@@ -8608,6 +9442,20 @@ func TestUpdateResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -8663,6 +9511,20 @@ func TestUpdateResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 				CapacityReservationConfig: &types.ProductionVariantCapacityReservationConfig{
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -8807,6 +9669,20 @@ func TestUpdateResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -8863,6 +9739,20 @@ func TestUpdateResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -8881,6 +9771,16 @@ func TestUpdateResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
@@ -9152,6 +10052,46 @@ func TestUpdateResponseSnapshot_DescribeFlowDefinition(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeGlobalInferenceGateway(t *testing.T) {
+	want := &DescribeGlobalInferenceGatewayOutput{
+		Arn:                    ptr.String("__Arn__"),
+		Id:                     ptr.String("__Id__"),
+		Name:                   ptr.String("__Name__"),
+		ExecutionRoleArn:       ptr.String("__ExecutionRoleArn__"),
+		Status:                 types.GlobalInferenceGatewayStatus("CREATING"),
+		EndpointUrl:            ptr.String("__EndpointUrl__"),
+		VpcEndpointServiceName: ptr.String("__VpcEndpointServiceName__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		CreationTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason: ptr.String("__FailureReason__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeGlobalInferenceGateway, schemas.DescribeGlobalInferenceGatewayResponse, schemas.DescribeGlobalInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeGlobalInferenceGateway.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeHub(t *testing.T) {
 	want := &DescribeHubOutput{
 		HubName:        ptr.String("__HubName__"),
@@ -9169,6 +10109,26 @@ func TestUpdateResponseSnapshot_DescribeHub(t *testing.T) {
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
+		LastModifiedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeHub, schemas.DescribeHubResponse, schemas.DescribeHubResponse)
@@ -9224,6 +10184,26 @@ func TestUpdateResponseSnapshot_DescribeHubContent(t *testing.T) {
 		FailureReason:    ptr.String("__FailureReason__"),
 		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
+		LastModifiedBy: &types.UserContext{
+			UserProfileArn:  ptr.String("__UserProfileArn__"),
+			UserProfileName: ptr.String("__UserProfileName__"),
+			DomainId:        ptr.String("__DomainId__"),
+			IamIdentity: &types.IamIdentity{
+				Arn:            ptr.String("__Arn__"),
+				PrincipalId:    ptr.String("__PrincipalId__"),
+				SourceIdentity: ptr.String("__SourceIdentity__"),
+			},
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeHubContent, schemas.DescribeHubContentResponse, schemas.DescribeHubContentResponse)
@@ -10387,6 +11367,7 @@ func TestUpdateResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -10436,6 +11417,7 @@ func TestUpdateResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -10484,6 +11466,7 @@ func TestUpdateResponseSnapshot_DescribeInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfigSummary{
@@ -10936,6 +11919,93 @@ func TestUpdateResponseSnapshot_DescribeInferenceRecommendationsJob(t *testing.T
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeInferenceRouter(t *testing.T) {
+	want := &DescribeInferenceRouterOutput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		Status:           types.InferenceRouterStatus("InService"),
+		StatusReason:     ptr.String("__StatusReason__"),
+		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeInferenceRouter, schemas.DescribeInferenceRouterOutput, schemas.DescribeInferenceRouterOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeInferenceRouter.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeJob(t *testing.T) {
 	want := &DescribeJobOutput{
 		JobName:                ptr.String("__JobName__"),
@@ -11196,12 +12266,16 @@ func TestUpdateResponseSnapshot_DescribeLineageGroup(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DescribeMlflowApp(t *testing.T) {
 	want := &DescribeMlflowAppOutput{
-		Arn:                   ptr.String("__Arn__"),
-		Name:                  ptr.String("__Name__"),
-		ArtifactStoreUri:      ptr.String("__ArtifactStoreUri__"),
-		MlflowVersion:         ptr.String("__MlflowVersion__"),
-		RoleArn:               ptr.String("__RoleArn__"),
-		KmsKeyId:              ptr.String("__KmsKeyId__"),
+		Arn:              ptr.String("__Arn__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		MlflowVersion:    ptr.String("__MlflowVersion__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		Status:                types.MlflowAppStatus("Creating"),
 		ModelRegistrationMode: types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		AccountDefaultStatus:  types.AccountDefaultStatus("ENABLED"),
@@ -13461,6 +14535,9 @@ func TestUpdateResponseSnapshot_DescribePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		AuthType:                      types.PartnerAppAuthType("IAM"),
 		EnableIamSessionBasedIdentity: ptr.Bool(true),
@@ -13539,6 +14616,10 @@ func TestUpdateResponseSnapshot_DescribePipeline(t *testing.T) {
 		},
 		PipelineVersionDisplayName: ptr.String("__PipelineVersionDisplayName__"),
 		PipelineVersionDescription: ptr.String("__PipelineVersionDescription__"),
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribePipeline, schemas.DescribePipelineResponse, schemas.DescribePipelineResponse)
@@ -13638,6 +14719,11 @@ func TestUpdateResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 			MlflowResourceArn:    ptr.String("__MlflowResourceArn__"),
 			MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
 		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RoleArn: ptr.String("__RoleArn__"),
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribePipelineExecution, schemas.DescribePipelineExecutionResponse, schemas.DescribePipelineExecutionResponse)
@@ -13953,6 +15039,17 @@ func TestUpdateResponseSnapshot_DescribeProject(t *testing.T) {
 				SourceIdentity: ptr.String("__SourceIdentity__"),
 			},
 		},
+		ProjectType: types.ProjectType("CLASSIC"),
+		ProjectConfigDetails: &types.ProjectConfigDetails{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
+			StatusMessage:  ptr.String("__StatusMessage__"),
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeProject, schemas.DescribeProjectOutput, schemas.DescribeProjectOutput)
@@ -13980,6 +15077,7 @@ func TestUpdateResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 		ReservedCapacityType:   types.ReservedCapacityType("UltraServer"),
 		Status:                 types.ReservedCapacityStatus("Pending"),
 		AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
 		DurationHours:          ptr.Int64(1),
 		DurationMinutes:        ptr.Int64(1),
 		StartTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -14012,6 +15110,48 @@ func TestUpdateResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeReservedCapacity.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeResourceAssociations(t *testing.T) {
+	want := &DescribeResourceAssociationsOutput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+		ResourceAssociations: []types.CapacityReservationResourceAssociation{
+			&types.CapacityReservationResourceAssociationMemberHyperPodClusters{
+				Value: types.CapacityReservationHyperPodClustersAssociation{
+					Status:         types.CapacityReservationOptInStatus("Pending"),
+					FailureReason:  ptr.String("__FailureReason__"),
+					AssociatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			&types.CapacityReservationResourceAssociationMemberHyperPodClusters{
+				Value: types.CapacityReservationHyperPodClustersAssociation{
+					Status:         types.CapacityReservationOptInStatus("Pending"),
+					FailureReason:  ptr.String("__FailureReason__"),
+					AssociatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeResourceAssociations, schemas.DescribeResourceAssociationsResponse, schemas.DescribeResourceAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeResourceAssociations.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14631,6 +15771,20 @@ func TestUpdateResponseSnapshot_DescribeTrainingJob(t *testing.T) {
 			MaxEpoch:               ptr.Int64(1),
 		},
 		OutputModelPackageArn: ptr.String("__OutputModelPackageArn__"),
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeTrainingJob, schemas.DescribeTrainingJobResponse, schemas.DescribeTrainingJobResponse)
@@ -14673,6 +15827,16 @@ func TestUpdateResponseSnapshot_DescribeTrainingPlan(t *testing.T) {
 		TargetResources: []types.SageMakerResourceName{
 			types.SageMakerResourceName("training-job"),
 			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
 		},
 		ReservedCapacitySummaries: []types.ReservedCapacitySummary{
 			{
@@ -14775,6 +15939,80 @@ func TestUpdateResponseSnapshot_DescribeTrainingPlanExtensionHistory(t *testing.
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeTrainingPlanExtensionHistory.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTrainingSession(t *testing.T) {
+	want := &DescribeTrainingSessionOutput{
+		TrainingSessionDetail: &types.TrainingSessionDetail{
+			TrainingSessionArn:         ptr.String("__TrainingSessionArn__"),
+			TrainingSessionName:        ptr.String("__TrainingSessionName__"),
+			TrainingSessionStatus:      types.TrainingSessionStatus("Created"),
+			ModelPackageGroupArn:       ptr.String("__ModelPackageGroupArn__"),
+			CreationTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedTime:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EndTime:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ErrorDetails:               ptr.String("__ErrorDetails__"),
+			LastReceivedSequenceNumber: ptr.Int32(1),
+			BillableTokenUsage: &types.BillableTokenUsage{
+				PrefillTokenCount:  ptr.Int64(1),
+				SampleTokenCount:   ptr.Int64(1),
+				TrainingTokenCount: ptr.Int64(1),
+			},
+			VpcConfig: &types.VpcConfig{
+				SecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Subnets: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			RoleArn: ptr.String("__RoleArn__"),
+			LoraConfig: &types.LoraConfig{
+				Rank:  ptr.Int32(1),
+				Alpha: ptr.Int32(1),
+			},
+			ModelConfig: &types.TrainingSessionModelConfig{
+				BaseModelArn: ptr.String("__BaseModelArn__"),
+				AcceptEula:   ptr.Bool(true),
+			},
+			OutputConfig: &types.TrainingSessionOutputConfig{
+				S3Location: &types.TrainingSessionS3Location{
+					Path:      ptr.String("__Path__"),
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTrainingSession, schemas.DescribeTrainingSessionResponse, schemas.DescribeTrainingSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTrainingSession.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15326,6 +16564,10 @@ func TestUpdateResponseSnapshot_DescribeUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -15642,6 +16884,143 @@ func TestUpdateResponseSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetCandidate(t *testing.T) {
+	want := &GetCandidateOutput{
+		CandidateId:    ptr.String("__CandidateId__"),
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetCandidate, schemas.GetCandidateResponse, schemas.GetCandidateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetCandidate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetCapacityReservationUsage(t *testing.T) {
+	want := &GetCapacityReservationUsageOutput{
+		SMCapacityReservationId: ptr.String("__SMCapacityReservationId__"),
+		TotalInstanceCount:      ptr.Int32(1),
+		AvailableInstanceCount:  ptr.Int32(1),
+		LastRefreshTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		InstanceUsageSet: []types.CapacityReservationInstanceUsage{
+			{
+				AccountId:          ptr.String("__AccountId__"),
+				InUseInstanceCount: ptr.Int32(1),
+				ResourcesUsage: []types.CapacityReservationResourceUsage{
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+				},
+			},
+			{
+				AccountId:          ptr.String("__AccountId__"),
+				InUseInstanceCount: ptr.Int32(1),
+				ResourcesUsage: []types.CapacityReservationResourceUsage{
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+					{
+						ResourceType:       types.CapacityReservationResourceType("HyperPodClusters"),
+						InUseInstanceCount: ptr.Int32(1),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetCapacityReservationUsage, schemas.GetCapacityReservationUsageResponse, schemas.GetCapacityReservationUsageResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetCapacityReservationUsage.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetDeviceFleetReport(t *testing.T) {
 	want := &GetDeviceFleetReportOutput{
 		DeviceFleetArn:  ptr.String("__DeviceFleetArn__"),
@@ -15707,6 +17086,86 @@ func TestUpdateResponseSnapshot_GetDeviceFleetReport(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetEndpointPolicy(t *testing.T) {
+	want := &GetEndpointPolicyOutput{
+		EndpointName:   ptr.String("__EndpointName__"),
+		EndpointArn:    ptr.String("__EndpointArn__"),
+		ResourcePolicy: ptr.String("__ResourcePolicy__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetEndpointPolicy, schemas.GetEndpointPolicyResponse, schemas.GetEndpointPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetEndpointPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetLeaderboard(t *testing.T) {
+	want := &GetLeaderboardOutput{
+		Arn:         ptr.String("__Arn__"),
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetLeaderboard, schemas.GetLeaderboardResponse, schemas.GetLeaderboardResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetLeaderboard.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	want := &GetLineageGroupPolicyOutput{
 		LineageGroupArn: ptr.String("__LineageGroupArn__"),
@@ -15728,6 +17187,111 @@ func TestUpdateResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetLineageGroupPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetModelMonitorConfig(t *testing.T) {
+	want := &GetModelMonitorConfigOutput{
+		ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		Status:       types.ModelMonitorConfigStatus("Creating"),
+		StatusReason: ptr.String("__StatusReason__"),
+		Version:      ptr.Int64(1),
+		RoleArn:      ptr.String("__RoleArn__"),
+		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetModelMonitorConfig, schemas.GetModelMonitorConfigResponse, schemas.GetModelMonitorConfigResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetModelMonitorConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetModelMonitorExecution(t *testing.T) {
+	want := &GetModelMonitorExecutionOutput{
+		ModelMonitorConfigArn:      ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName:     ptr.String("__ModelMonitorConfigName__"),
+		ConfigVersion:              ptr.Int64(1),
+		ScheduledAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StartedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                     types.ModelMonitorExecutionStatus("Pending"),
+		FailureReason:              ptr.String("__FailureReason__"),
+		ReasonCode:                 types.ModelMonitorExecutionReasonCode("NoTraffic"),
+		TracesRead:                 ptr.Int64(1),
+		TracesSampled:              ptr.Int64(1),
+		ScorerCount:                ptr.Int32(1),
+		ScorerInvocationsRun:       ptr.Int64(1),
+		ScorerInvocationsSucceeded: ptr.Int64(1),
+		ScorerInvocationsFailed:    ptr.Int64(1),
+		PerScorer: []types.ModelMonitorScorerStat{
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+		},
+		EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.GetModelMonitorExecution, schemas.GetModelMonitorExecutionResponse, schemas.GetModelMonitorExecutionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetModelMonitorExecution.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16543,6 +18107,118 @@ func TestUpdateResponseSnapshot_ListAutoMLJobs(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListCandidates(t *testing.T) {
+	want := &ListCandidatesOutput{
+		Items: []types.LeaderboardCandidateSummary{
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListCandidates, schemas.ListCandidatesResponse, schemas.ListCandidatesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListCandidates.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	want := &ListCandidatesForAutoMLJobOutput{
 		Candidates: []types.AutoMLCandidate{
@@ -16733,6 +18409,58 @@ func TestUpdateResponseSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListCapacityReservations(t *testing.T) {
+	want := &ListCapacityReservationsOutput{
+		CapacityReservationSummaries: []types.CapacityReservationSummary{
+			{
+				SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+				SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+				Owner:                    ptr.String("__Owner__"),
+				Status:                   types.CapacityReservationStatus("Scheduled"),
+				InstanceType:             ptr.String("__InstanceType__"),
+				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+				TotalInstanceCount:       ptr.Int32(1),
+				StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+				SMCapacityReservationId:  ptr.String("__SMCapacityReservationId__"),
+				Owner:                    ptr.String("__Owner__"),
+				Status:                   types.CapacityReservationStatus("Scheduled"),
+				InstanceType:             ptr.String("__InstanceType__"),
+				AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
+				TotalInstanceCount:       ptr.Int32(1),
+				StartTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreationTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListCapacityReservations, schemas.ListCapacityReservationsResponse, schemas.ListCapacityReservationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListCapacityReservations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListClusterEvents(t *testing.T) {
 	want := &ListClusterEventsOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -16747,6 +18475,7 @@ func TestUpdateResponseSnapshot_ListClusterEvents(t *testing.T) {
 				EventTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Description:       ptr.String("__Description__"),
 				EventLevel:        types.ClusterEventLevel("Info"),
+				OperationId:       ptr.String("__OperationId__"),
 			},
 			{
 				EventId:           ptr.String("__EventId__"),
@@ -16758,6 +18487,7 @@ func TestUpdateResponseSnapshot_ListClusterEvents(t *testing.T) {
 				EventTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Description:       ptr.String("__Description__"),
 				EventLevel:        types.ClusterEventLevel("Info"),
+				OperationId:       ptr.String("__OperationId__"),
 			},
 		},
 	}
@@ -16777,6 +18507,78 @@ func TestUpdateResponseSnapshot_ListClusterEvents(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListClusterEvents.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListClusterExtensionVersions(t *testing.T) {
+	want := &ListClusterExtensionVersionsOutput{
+		ExtensionVersions: []types.ExtensionVersionSummary{
+			{
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+			},
+			{
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListClusterExtensionVersions, schemas.ListClusterExtensionVersionsResponse, schemas.ListClusterExtensionVersionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListClusterExtensionVersions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListClusterExtensions(t *testing.T) {
+	want := &ListClusterExtensionsOutput{
+		Extensions: []types.ExtensionSummary{
+			{
+				ExtensionArn:     ptr.String("__ExtensionArn__"),
+				ExtensionName:    ptr.String("__ExtensionName__"),
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+				Status:           types.ExtensionStatus("Creating"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ExtensionArn:     ptr.String("__ExtensionArn__"),
+				ExtensionName:    ptr.String("__ExtensionName__"),
+				ExtensionVersion: ptr.String("__ExtensionVersion__"),
+				Status:           types.ExtensionStatus("Creating"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListClusterExtensions, schemas.ListClusterExtensionsResponse, schemas.ListClusterExtensionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListClusterExtensions.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16841,6 +18643,46 @@ func TestUpdateResponseSnapshot_ListClusterNodes(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListClusterNodes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListClusterOperations(t *testing.T) {
+	want := &ListClusterOperationsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		ClusterOperationSummaries: []types.ClusterOperationSummary{
+			{
+				OperationId:  ptr.String("__OperationId__"),
+				ClusterArn:   ptr.String("__ClusterArn__"),
+				Type:         types.ClusterOperationType("Scaling"),
+				Status:       types.ClusterOperationStatus("InProgress"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				OperationId:  ptr.String("__OperationId__"),
+				ClusterArn:   ptr.String("__ClusterArn__"),
+				Type:         types.ClusterOperationType("Scaling"),
+				Status:       types.ClusterOperationStatus("InProgress"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListClusterOperations, schemas.ListClusterOperationsResponse, schemas.ListClusterOperationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListClusterOperations.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -17743,6 +19585,46 @@ func TestUpdateResponseSnapshot_ListFlowDefinitions(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListGlobalInferenceGateways(t *testing.T) {
+	want := &ListGlobalInferenceGatewaysOutput{
+		GlobalInferenceGatewaySummaries: []types.GlobalInferenceGatewaySummary{
+			{
+				Arn:          ptr.String("__Arn__"),
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Status:       types.GlobalInferenceGatewayStatus("CREATING"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:          ptr.String("__Arn__"),
+				Id:           ptr.String("__Id__"),
+				Name:         ptr.String("__Name__"),
+				Status:       types.GlobalInferenceGatewayStatus("CREATING"),
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListGlobalInferenceGateways, schemas.ListGlobalInferenceGatewaysResponse, schemas.ListGlobalInferenceGatewaysResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListGlobalInferenceGateways.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListHubContentVersions(t *testing.T) {
 	want := &ListHubContentVersionsOutput{
 		HubContentSummaries: []types.HubContentInfo{
@@ -18225,6 +20107,46 @@ func TestUpdateResponseSnapshot_ListInferenceExperiments(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListInferenceGateways(t *testing.T) {
+	want := &ListInferenceGatewaysOutput{
+		InferenceGatewaySummaries: []types.GlobalInferenceGatewayMemberSummary{
+			{
+				Name:          ptr.String("__Name__"),
+				Namespace:     ptr.String("__Namespace__"),
+				ClusterArn:    ptr.String("__ClusterArn__"),
+				Status:        types.GlobalInferenceGatewayMemberStatus("ADDING"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+			{
+				Name:          ptr.String("__Name__"),
+				Namespace:     ptr.String("__Namespace__"),
+				ClusterArn:    ptr.String("__ClusterArn__"),
+				Status:        types.GlobalInferenceGatewayMemberStatus("ADDING"),
+				FailureReason: ptr.String("__FailureReason__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListInferenceGateways, schemas.ListInferenceGatewaysResponse, schemas.ListInferenceGatewaysResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListInferenceGateways.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListInferenceRecommendationsJobSteps(t *testing.T) {
 	want := &ListInferenceRecommendationsJobStepsOutput{
 		Steps: []types.InferenceRecommendationsJobStep{
@@ -18403,6 +20325,44 @@ func TestUpdateResponseSnapshot_ListInferenceRecommendationsJobs(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListInferenceRecommendationsJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListInferenceRouters(t *testing.T) {
+	want := &ListInferenceRoutersOutput{
+		InferenceRouters: []types.InferenceRouterSummary{
+			{
+				InferenceRouterName: ptr.String("__InferenceRouterName__"),
+				InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				InferenceRouterName: ptr.String("__InferenceRouterName__"),
+				InferenceRouterArn:  ptr.String("__InferenceRouterArn__"),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListInferenceRouters, schemas.ListInferenceRoutersOutput, schemas.ListInferenceRoutersOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListInferenceRouters.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -18633,6 +20593,44 @@ func TestUpdateResponseSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListLabelingJobsForWorkteam.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListLeaderboards(t *testing.T) {
+	want := &ListLeaderboardsOutput{
+		Items: []types.LeaderboardSummary{
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListLeaderboards, schemas.ListLeaderboardsResponse, schemas.ListLeaderboardsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListLeaderboards.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -19001,6 +20999,94 @@ func TestUpdateResponseSnapshot_ListModelMetadata(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListModelMetadata.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	want := &ListModelMonitorConfigsOutput{
+		ModelMonitorConfigSummaries: []types.ModelMonitorConfigSummary{
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListModelMonitorConfigs, schemas.ListModelMonitorConfigsResponse, schemas.ListModelMonitorConfigsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListModelMonitorConfigs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	want := &ListModelMonitorExecutionsOutput{
+		ModelMonitorExecutionSummaries: []types.ModelMonitorExecutionSummary{
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListModelMonitorExecutions, schemas.ListModelMonitorExecutionsResponse, schemas.ListModelMonitorExecutionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListModelMonitorExecutions.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -19628,6 +21714,12 @@ func TestUpdateResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 						StepName:    ptr.String("__StepName__"),
 						LogFilePath: ptr.String("__LogFilePath__"),
 					},
+					EMRServerless: &types.EMRServerlessStepMetadata{
+						ApplicationId: ptr.String("__ApplicationId__"),
+						JobRunId:      ptr.String("__JobRunId__"),
+						JobRunName:    ptr.String("__JobRunName__"),
+						LogFilePath:   ptr.String("__LogFilePath__"),
+					},
 					QualityCheck: &types.QualityCheckStepMetadata{
 						CheckType:                            ptr.String("__CheckType__"),
 						BaselineUsedForDriftCheckStatistics:  ptr.String("__BaselineUsedForDriftCheckStatistics__"),
@@ -19701,10 +21793,57 @@ func TestUpdateResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 					Job: &types.JobStepMetadata{
 						Arn: ptr.String("__Arn__"),
 					},
+					Athena: &types.AthenaStepMetadata{
+						QueryExecutionId: ptr.String("__QueryExecutionId__"),
+						S3OutputLocation: ptr.String("__S3OutputLocation__"),
+					},
+					Cleanup: &types.CleanupStepMetadata{
+						CleanedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FailedSteps: []types.CleanupFailure{
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+						SkippedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ForEach: &types.ForEachStepMetadata{
+						Status:             types.ForEachStatus("Succeeded"),
+						InputItemCount:     ptr.Int32(1),
+						TotalStepCount:     ptr.Int32(1),
+						SucceededStepCount: ptr.Int32(1),
+						FailedStepCount:    ptr.Int32(1),
+						StoppedStepCount:   ptr.Int32(1),
+						Selector: &types.ForEachSelectorResult{
+							StepName: ptr.String("__StepName__"),
+							Index:    ptr.Int32(1),
+						},
+					},
+					HubContent: &types.HubContentStepMetadata{
+						HubArn:        ptr.String("__HubArn__"),
+						HubContentArn: ptr.String("__HubContentArn__"),
+					},
 				},
 				AttemptCount: ptr.Int32(1),
 				SelectiveExecutionResult: &types.SelectiveExecutionResult{
 					SourcePipelineExecutionArn: ptr.String("__SourcePipelineExecutionArn__"),
+				},
+				IterationContext: &types.IterationContext{
+					ParentStepName: ptr.String("__ParentStepName__"),
+					Index:          ptr.Int32(1),
+					Item:           ptr.String("__Item__"),
 				},
 			},
 			{
@@ -19773,6 +21912,12 @@ func TestUpdateResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 						StepName:    ptr.String("__StepName__"),
 						LogFilePath: ptr.String("__LogFilePath__"),
 					},
+					EMRServerless: &types.EMRServerlessStepMetadata{
+						ApplicationId: ptr.String("__ApplicationId__"),
+						JobRunId:      ptr.String("__JobRunId__"),
+						JobRunName:    ptr.String("__JobRunName__"),
+						LogFilePath:   ptr.String("__LogFilePath__"),
+					},
 					QualityCheck: &types.QualityCheckStepMetadata{
 						CheckType:                            ptr.String("__CheckType__"),
 						BaselineUsedForDriftCheckStatistics:  ptr.String("__BaselineUsedForDriftCheckStatistics__"),
@@ -19846,10 +21991,57 @@ func TestUpdateResponseSnapshot_ListPipelineExecutionSteps(t *testing.T) {
 					Job: &types.JobStepMetadata{
 						Arn: ptr.String("__Arn__"),
 					},
+					Athena: &types.AthenaStepMetadata{
+						QueryExecutionId: ptr.String("__QueryExecutionId__"),
+						S3OutputLocation: ptr.String("__S3OutputLocation__"),
+					},
+					Cleanup: &types.CleanupStepMetadata{
+						CleanedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+						FailedSteps: []types.CleanupFailure{
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+							{
+								StepName:     ptr.String("__StepName__"),
+								ErrorCode:    types.CleanupFailureErrorCode("ClientError"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+						SkippedSteps: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ForEach: &types.ForEachStepMetadata{
+						Status:             types.ForEachStatus("Succeeded"),
+						InputItemCount:     ptr.Int32(1),
+						TotalStepCount:     ptr.Int32(1),
+						SucceededStepCount: ptr.Int32(1),
+						FailedStepCount:    ptr.Int32(1),
+						StoppedStepCount:   ptr.Int32(1),
+						Selector: &types.ForEachSelectorResult{
+							StepName: ptr.String("__StepName__"),
+							Index:    ptr.Int32(1),
+						},
+					},
+					HubContent: &types.HubContentStepMetadata{
+						HubArn:        ptr.String("__HubArn__"),
+						HubContentArn: ptr.String("__HubContentArn__"),
+					},
 				},
 				AttemptCount: ptr.Int32(1),
 				SelectiveExecutionResult: &types.SelectiveExecutionResult{
 					SourcePipelineExecutionArn: ptr.String("__SourcePipelineExecutionArn__"),
+				},
+				IterationContext: &types.IterationContext{
+					ParentStepName: ptr.String("__ParentStepName__"),
+					Index:          ptr.Int32(1),
+					Item:           ptr.String("__Item__"),
 				},
 			},
 		},
@@ -19885,6 +22077,10 @@ func TestUpdateResponseSnapshot_ListPipelineExecutions(t *testing.T) {
 				PipelineExecutionDescription:   ptr.String("__PipelineExecutionDescription__"),
 				PipelineExecutionDisplayName:   ptr.String("__PipelineExecutionDisplayName__"),
 				PipelineExecutionFailureReason: ptr.String("__PipelineExecutionFailureReason__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
 				PipelineExecutionArn:           ptr.String("__PipelineExecutionArn__"),
@@ -19893,6 +22089,10 @@ func TestUpdateResponseSnapshot_ListPipelineExecutions(t *testing.T) {
 				PipelineExecutionDescription:   ptr.String("__PipelineExecutionDescription__"),
 				PipelineExecutionDisplayName:   ptr.String("__PipelineExecutionDisplayName__"),
 				PipelineExecutionFailureReason: ptr.String("__PipelineExecutionFailureReason__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -19961,6 +22161,10 @@ func TestUpdateResponseSnapshot_ListPipelineVersions(t *testing.T) {
 				PipelineVersionDescription:        ptr.String("__PipelineVersionDescription__"),
 				PipelineVersionDisplayName:        ptr.String("__PipelineVersionDisplayName__"),
 				LastExecutionPipelineExecutionArn: ptr.String("__LastExecutionPipelineExecutionArn__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
 				PipelineArn:                       ptr.String("__PipelineArn__"),
@@ -19969,6 +22173,10 @@ func TestUpdateResponseSnapshot_ListPipelineVersions(t *testing.T) {
 				PipelineVersionDescription:        ptr.String("__PipelineVersionDescription__"),
 				PipelineVersionDisplayName:        ptr.String("__PipelineVersionDisplayName__"),
 				LastExecutionPipelineExecutionArn: ptr.String("__LastExecutionPipelineExecutionArn__"),
+				PipelineVersionAliases: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -20095,6 +22303,7 @@ func TestUpdateResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 			{
 				ProjectName:        ptr.String("__ProjectName__"),
@@ -20103,6 +22312,7 @@ func TestUpdateResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -20655,6 +22865,44 @@ func TestUpdateResponseSnapshot_ListTrainingPlans(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListTrainingSessions(t *testing.T) {
+	want := &ListTrainingSessionsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		TrainingSessionSummaries: []types.TrainingSessionSummary{
+			{
+				TrainingSessionArn:    ptr.String("__TrainingSessionArn__"),
+				TrainingSessionStatus: types.TrainingSessionStatus("Created"),
+				CreationTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				TrainingSessionArn:    ptr.String("__TrainingSessionArn__"),
+				TrainingSessionStatus: types.TrainingSessionStatus("Created"),
+				CreationTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.ListTrainingSessions, schemas.ListTrainingSessionsResponse, schemas.ListTrainingSessionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTrainingSessions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTransformJobs(t *testing.T) {
 	want := &ListTransformJobsOutput{
 		TransformJobSummaries: []types.TransformJobSummary{
@@ -21185,6 +23433,85 @@ func TestUpdateResponseSnapshot_ListWorkteams(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_MoveClusterNodes(t *testing.T) {
+	want := &MoveClusterNodesOutput{
+		Successful: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Failed: []types.MoveClusterNodesError{
+			{
+				Code:    types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message: ptr.String("__Message__"),
+				NodeId:  ptr.String("__NodeId__"),
+			},
+			{
+				Code:    types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message: ptr.String("__Message__"),
+				NodeId:  ptr.String("__NodeId__"),
+			},
+		},
+		SuccessfulNodeLogicalIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FailedNodeLogicalIds: []types.MoveClusterNodeLogicalIdsError{
+			{
+				Code:          types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message:       ptr.String("__Message__"),
+				NodeLogicalId: ptr.String("__NodeLogicalId__"),
+			},
+			{
+				Code:          types.MoveClusterNodesErrorCode("NodeIdNotFound"),
+				Message:       ptr.String("__Message__"),
+				NodeLogicalId: ptr.String("__NodeLogicalId__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.MoveClusterNodes, schemas.MoveClusterNodesResponse, schemas.MoveClusterNodesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("MoveClusterNodes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutEndpointPolicy(t *testing.T) {
+	want := &PutEndpointPolicyOutput{
+		EndpointArn: ptr.String("__EndpointArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.PutEndpointPolicy, schemas.PutEndpointPolicyResponse, schemas.PutEndpointPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutEndpointPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutModelPackageGroupPolicy(t *testing.T) {
 	want := &PutModelPackageGroupPolicyOutput{
 		ModelPackageGroupArn: ptr.String("__ModelPackageGroupArn__"),
@@ -21216,11 +23543,17 @@ func TestUpdateResponseSnapshot_QueryLineage(t *testing.T) {
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 			{
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 		},
 		Edges: []types.Edge{
@@ -21275,6 +23608,38 @@ func TestUpdateResponseSnapshot_RegisterDevices(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("RegisterDevices.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RemoveInferenceGateway(t *testing.T) {
+	want := &RemoveInferenceGatewayOutput{
+		Arn:  ptr.String("__Arn__"),
+		Id:   ptr.String("__Id__"),
+		Name: ptr.String("__Name__"),
+		Gateway: &types.GlobalInferenceGatewayMember{
+			Name:       ptr.String("__Name__"),
+			Namespace:  ptr.String("__Namespace__"),
+			ClusterArn: ptr.String("__ClusterArn__"),
+		},
+		Status: types.GlobalInferenceGatewayMemberStatus("ADDING"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.RemoveInferenceGateway, schemas.RemoveInferenceGatewayResponse, schemas.RemoveInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RemoveInferenceGateway.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -22625,6 +24990,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -22711,6 +25090,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -23206,6 +25599,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -23292,6 +25699,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -24331,6 +26752,10 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 					LastExecutedPipelineExecutionArn:         ptr.String("__LastExecutedPipelineExecutionArn__"),
 					LastExecutedPipelineExecutionDisplayName: ptr.String("__LastExecutedPipelineExecutionDisplayName__"),
 					LastExecutedPipelineExecutionStatus:      types.PipelineExecutionStatus("Executing"),
+					PipelineVersionAliases: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				FeatureGroup: &types.FeatureGroup{
 					FeatureGroupArn:             ptr.String("__FeatureGroupArn__"),
@@ -24530,6 +26955,17 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -26526,6 +28962,26 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 					FailureReason:    ptr.String("__FailureReason__"),
 					CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CreatedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
+					LastModifiedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
 					Tags: []types.Tag{
 						{
 							Key:   ptr.String("__Key__"),
@@ -27823,6 +30279,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -27909,6 +30379,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -28404,6 +30888,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 									},
 								},
 							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
 						},
 						{
 							VariantName: ptr.String("__VariantName__"),
@@ -28490,6 +30988,20 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 										TotalInstanceCount:       ptr.Int32(1),
 										AvailableInstanceCount:   ptr.Int32(1),
 										UsedByCurrentEndpoint:    ptr.Int32(1),
+									},
+								},
+							},
+							AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									AcceleratorPartitionTypes: []string{
+										"__Member__",
+										"__Member__",
 									},
 								},
 							},
@@ -29529,6 +32041,10 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 					LastExecutedPipelineExecutionArn:         ptr.String("__LastExecutedPipelineExecutionArn__"),
 					LastExecutedPipelineExecutionDisplayName: ptr.String("__LastExecutedPipelineExecutionDisplayName__"),
 					LastExecutedPipelineExecutionStatus:      types.PipelineExecutionStatus("Executing"),
+					PipelineVersionAliases: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				FeatureGroup: &types.FeatureGroup{
 					FeatureGroupArn:             ptr.String("__FeatureGroupArn__"),
@@ -29728,6 +32244,17 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -31724,6 +34251,26 @@ func TestUpdateResponseSnapshot_Search(t *testing.T) {
 					FailureReason:    ptr.String("__FailureReason__"),
 					CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CreatedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
+					LastModifiedBy: &types.UserContext{
+						UserProfileArn:  ptr.String("__UserProfileArn__"),
+						UserProfileName: ptr.String("__UserProfileName__"),
+						DomainId:        ptr.String("__DomainId__"),
+						IamIdentity: &types.IamIdentity{
+							Arn:            ptr.String("__Arn__"),
+							PrincipalId:    ptr.String("__PrincipalId__"),
+							SourceIdentity: ptr.String("__SourceIdentity__"),
+						},
+					},
 					Tags: []types.Tag{
 						{
 							Key:   ptr.String("__Key__"),
@@ -31772,6 +34319,10 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -31786,6 +34337,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -31800,6 +34352,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -31815,6 +34368,10 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -31829,6 +34386,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -31843,6 +34401,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -32536,6 +35095,28 @@ func TestUpdateResponseSnapshot_StopTrainingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_StopTrainingSession(t *testing.T) {
+	want := &StopTrainingSessionOutput{}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.StopTrainingSession, schemas.StopTrainingSessionResponse, schemas.StopTrainingSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopTrainingSession.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_StopTransformJob(t *testing.T) {
 	want := &StopTransformJobOutput{}
 	proto := awsjson.New11(schemas.SageMaker)
@@ -32650,6 +35231,30 @@ func TestUpdateResponseSnapshot_UpdateCluster(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateCluster.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateClusterExtension(t *testing.T) {
+	want := &UpdateClusterExtensionOutput{
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateClusterExtension, schemas.UpdateClusterExtensionResponse, schemas.UpdateClusterExtensionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateClusterExtension.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -32962,6 +35567,41 @@ func TestUpdateResponseSnapshot_UpdateFeatureMetadata(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateGlobalInferenceGateway(t *testing.T) {
+	want := &UpdateGlobalInferenceGatewayOutput{
+		Arn:    ptr.String("__Arn__"),
+		Id:     ptr.String("__Id__"),
+		Name:   ptr.String("__Name__"),
+		Status: types.GlobalInferenceGatewayStatus("CREATING"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateGlobalInferenceGateway, schemas.UpdateGlobalInferenceGatewayResponse, schemas.UpdateGlobalInferenceGatewayResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateGlobalInferenceGateway.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateHub(t *testing.T) {
 	want := &UpdateHubOutput{
 		HubArn: ptr.String("__HubArn__"),
@@ -33156,6 +35796,30 @@ func TestUpdateResponseSnapshot_UpdateInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateInferenceRouter(t *testing.T) {
+	want := &UpdateInferenceRouterOutput{
+		InferenceRouterArn: ptr.String("__InferenceRouterArn__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateInferenceRouter, schemas.UpdateInferenceRouterOutput, schemas.UpdateInferenceRouterOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateInferenceRouter.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateMlflowApp(t *testing.T) {
 	want := &UpdateMlflowAppOutput{
 		Arn: ptr.String("__Arn__"),
@@ -33224,6 +35888,32 @@ func TestUpdateResponseSnapshot_UpdateModelCard(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateModelCard.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	want := &UpdateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+		Version:               ptr.Int64(1),
+		Status:                types.ModelMonitorConfigStatus("Creating"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateModelMonitorConfig, schemas.UpdateModelMonitorConfigResponse, schemas.UpdateModelMonitorConfigResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateModelMonitorConfig.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33515,6 +36205,45 @@ func TestUpdateResponseSnapshot_UpdateTrainingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateTrainingPlan(t *testing.T) {
+	want := &UpdateTrainingPlanOutput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		Status:          types.TrainingPlanStatus("Pending"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateTrainingPlan, schemas.UpdateTrainingPlanResponse, schemas.UpdateTrainingPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateTrainingPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateTrial(t *testing.T) {
 	want := &UpdateTrialOutput{
 		TrialArn: ptr.String("__TrialArn__"),
@@ -33735,7 +36464,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SageMaker)
-	opSchema := smithy.NewOperationSchema(schemas.CreateClusterSchedulerConfig, schemas.ConflictException, schemas.ConflictException)
+	opSchema := smithy.NewOperationSchema(schemas.AddCandidate, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -33755,12 +36484,37 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_ResourceAlreadyExists(t *testing.T) {
+	want := &types.ResourceAlreadyExists{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.CreateInferenceRouter, schemas.ResourceAlreadyExists, schemas.ResourceAlreadyExists)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ResourceAlreadyExists.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_ResourceInUse(t *testing.T) {
 	want := &types.ResourceInUse{
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SageMaker)
-	opSchema := smithy.NewOperationSchema(schemas.CreateAIBenchmarkJob, schemas.ResourceInUse, schemas.ResourceInUse)
+	opSchema := smithy.NewOperationSchema(schemas.AddInferenceGateway, schemas.ResourceInUse, schemas.ResourceInUse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

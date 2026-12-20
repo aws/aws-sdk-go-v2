@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/document"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/types"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/middleware"
@@ -179,6 +180,108 @@ func TestCheckResponseSnapshot_AssociateAwsTrainingCertificationEmailDomain(t *t
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateBusinessPlan(t *testing.T) {
+	want := &AssociateBusinessPlanOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateBusinessPlan(context.Background(), &AssociateBusinessPlanInput{
+		Catalog:                       ptr.String("__Catalog__"),
+		PlanIdentifier:                ptr.String("__PlanIdentifier__"),
+		PlanItemId:                    ptr.String("__PlanItemId__"),
+		AssociationResourceIdentifier: ptr.String("__AssociationResourceIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateBusinessPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CancelBusinessPlan(t *testing.T) {
+	want := &CancelBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelBusinessPlan(context.Background(), &CancelBusinessPlanInput{
+		Catalog:     ptr.String("__Catalog__"),
+		Identifier:  ptr.String("__Identifier__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelBusinessPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CancelBusinessPlanSubmissionTask(t *testing.T) {
+	want := &CancelBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelBusinessPlanSubmissionTask.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelBusinessPlanSubmissionTask(context.Background(), &CancelBusinessPlanSubmissionTaskInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		ClientToken:    ptr.String("__ClientToken__"),
+		TaskId:         ptr.String("__TaskId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelBusinessPlanSubmissionTask.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CancelConnection(t *testing.T) {
 	want := &CancelConnectionOutput{
 		Catalog:                   ptr.String("__Catalog__"),
@@ -340,6 +443,118 @@ func TestCheckResponseSnapshot_CancelProfileUpdateTask(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateBusinessPlan(t *testing.T) {
+	want := &CreateBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateBusinessPlan(context.Background(), &CreateBusinessPlanInput{
+		Catalog:          ptr.String("__Catalog__"),
+		ClientToken:      ptr.String("__ClientToken__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateBusinessPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateBusinessPlanItem(t *testing.T) {
+	want := &CreateBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateBusinessPlanItem.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateBusinessPlanItem(context.Background(), &CreateBusinessPlanItemInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		Type:           types.BusinessPlanItemType("GOAL"),
+		Name:           ptr.String("__Name__"),
+		Status:         types.BusinessPlanItemStatus("NOT_STARTED"),
+		Owner:          ptr.String("__Owner__"),
+		Location:       types.BusinessPlanLocation("GLOBAL"),
+		Stage:          types.BusinessPlanItemStage("BUILD"),
+		DueAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ParentItemId:   ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:      document.NewLazyDocument("__Document__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateBusinessPlanItem.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateConnectionInvitation(t *testing.T) {
 	want := &CreateConnectionInvitationOutput{
 		Catalog:                    ptr.String("__Catalog__"),
@@ -478,6 +693,68 @@ func TestCheckResponseSnapshot_CreatePartner(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteBusinessPlanAttachment(t *testing.T) {
+	want := &DeleteBusinessPlanAttachmentOutput{
+		Id:      ptr.String("__Id__"),
+		Arn:     ptr.String("__Arn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Attachment: &types.AttachmentSummary{
+			PlanId:      ptr.String("__PlanId__"),
+			PlanArn:     ptr.String("__PlanArn__"),
+			Catalog:     ptr.String("__Catalog__"),
+			FileName:    ptr.String("__FileName__"),
+			Source:      types.AttachmentSource("AWS"),
+			PlanItemId:  ptr.String("__PlanItemId__"),
+			SizeBytes:   ptr.Int64(1),
+			ContentType: ptr.String("__ContentType__"),
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteBusinessPlanAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteBusinessPlanAttachment(context.Background(), &DeleteBusinessPlanAttachmentInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		FileName:       ptr.String("__FileName__"),
+		ClientToken:    ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteBusinessPlanAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteBusinessPlanItem(t *testing.T) {
+	want := &DeleteBusinessPlanItemOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteBusinessPlanItem.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteBusinessPlanItem(context.Background(), &DeleteBusinessPlanItemInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		PlanItemId:     ptr.String("__PlanItemId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteBusinessPlanItem.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testing.T) {
 	want := &DisassociateAwsTrainingCertificationEmailDomainOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DisassociateAwsTrainingCertificationEmailDomain.response")
@@ -499,6 +776,30 @@ func TestCheckResponseSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateAwsTrainingCertificationEmailDomain.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateBusinessPlan(t *testing.T) {
+	want := &DisassociateBusinessPlanOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateBusinessPlan(context.Background(), &DisassociateBusinessPlanInput{
+		Catalog:                       ptr.String("__Catalog__"),
+		PlanIdentifier:                ptr.String("__PlanIdentifier__"),
+		PlanItemId:                    ptr.String("__PlanItemId__"),
+		AssociationResourceIdentifier: ptr.String("__AssociationResourceIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateBusinessPlan.response", err)
 	}
 }
 
@@ -531,6 +832,262 @@ func TestCheckResponseSnapshot_GetAllianceLeadContact(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetAllianceLeadContact.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlan(t *testing.T) {
+	want := &GetBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlan(context.Background(), &GetBusinessPlanInput{
+		Catalog:    ptr.String("__Catalog__"),
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanAttachment(t *testing.T) {
+	want := &GetBusinessPlanAttachmentOutput{
+		Id:      ptr.String("__Id__"),
+		Arn:     ptr.String("__Arn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Attachment: &types.AttachmentDetail{
+			FileName:    ptr.String("__FileName__"),
+			Source:      types.AttachmentSource("AWS"),
+			PlanItemId:  ptr.String("__PlanItemId__"),
+			SizeBytes:   ptr.Int64(1),
+			ContentType: ptr.String("__ContentType__"),
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		DownloadUrl: ptr.String("__DownloadUrl__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanAttachment(context.Background(), &GetBusinessPlanAttachmentInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		FileName:       ptr.String("__FileName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanAttachmentImportTask(t *testing.T) {
+	want := &GetBusinessPlanAttachmentImportTaskOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Catalog:    ptr.String("__Catalog__"),
+		TaskId:     ptr.String("__TaskId__"),
+		Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+		FileName:   ptr.String("__FileName__"),
+		PlanItemId: ptr.String("__PlanItemId__"),
+		StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanAttachmentImportTask.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanAttachmentImportTask(context.Background(), &GetBusinessPlanAttachmentImportTaskInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		TaskId:         ptr.String("__TaskId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanAttachmentImportTask.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanItem(t *testing.T) {
+	want := &GetBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanItem.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanItem(context.Background(), &GetBusinessPlanItemInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		PlanItemId:     ptr.String("__PlanItemId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanItem.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanItemSchema(t *testing.T) {
+	want := &GetBusinessPlanItemSchemaOutput{
+		PlanId:  ptr.String("__PlanId__"),
+		PlanArn: ptr.String("__PlanArn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Schema:  document.NewLazyDocument("__Document__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanItemSchema.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanItemSchema(context.Background(), &GetBusinessPlanItemSchemaInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanItemSchema.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanSettings(t *testing.T) {
+	want := &GetBusinessPlanSettingsOutput{
+		AllowAwsEngagement: types.AwsEngagement("ENABLED"),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanSettings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanSettings(context.Background(), &GetBusinessPlanSettingsInput{
+		Catalog: ptr.String("__Catalog__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanSettings.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetBusinessPlanSubmissionTask(t *testing.T) {
+	want := &GetBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBusinessPlanSubmissionTask.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBusinessPlanSubmissionTask(context.Background(), &GetBusinessPlanSubmissionTaskInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		TaskId:         ptr.String("__TaskId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBusinessPlanSubmissionTask.response", err)
 	}
 }
 
@@ -968,6 +1525,441 @@ func TestCheckResponseSnapshot_GetVerification(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListBusinessPlanAssociations(t *testing.T) {
+	want := &ListBusinessPlanAssociationsOutput{
+		Associations: []types.AssociationSummary{
+			{
+				Catalog:                ptr.String("__Catalog__"),
+				PlanId:                 ptr.String("__PlanId__"),
+				PlanItemId:             ptr.String("__PlanItemId__"),
+				AssociationResourceArn: ptr.String("__AssociationResourceArn__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Catalog:                ptr.String("__Catalog__"),
+				PlanId:                 ptr.String("__PlanId__"),
+				PlanItemId:             ptr.String("__PlanItemId__"),
+				AssociationResourceArn: ptr.String("__AssociationResourceArn__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanAssociations(context.Background(), &ListBusinessPlanAssociationsInput{
+		Catalog:                       ptr.String("__Catalog__"),
+		MaxResults:                    ptr.Int32(1),
+		NextToken:                     ptr.String("__NextToken__"),
+		PlanIdentifier:                ptr.String("__PlanIdentifier__"),
+		AssociationResourceIdentifier: ptr.String("__AssociationResourceIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlanAttachmentImportTasks(t *testing.T) {
+	want := &ListBusinessPlanAttachmentImportTasksOutput{
+		Tasks: []types.BusinessPlanAttachmentImportTask{
+			{
+				Id:         ptr.String("__Id__"),
+				Arn:        ptr.String("__Arn__"),
+				Catalog:    ptr.String("__Catalog__"),
+				TaskId:     ptr.String("__TaskId__"),
+				Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+				FileName:   ptr.String("__FileName__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Arn:        ptr.String("__Arn__"),
+				Catalog:    ptr.String("__Catalog__"),
+				TaskId:     ptr.String("__TaskId__"),
+				Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+				FileName:   ptr.String("__FileName__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanAttachmentImportTasks.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanAttachmentImportTasks(context.Background(), &ListBusinessPlanAttachmentImportTasksInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanAttachmentImportTasks.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlanAttachments(t *testing.T) {
+	want := &ListBusinessPlanAttachmentsOutput{
+		AttachmentSummaryList: []types.AttachmentSummary{
+			{
+				PlanId:      ptr.String("__PlanId__"),
+				PlanArn:     ptr.String("__PlanArn__"),
+				Catalog:     ptr.String("__Catalog__"),
+				FileName:    ptr.String("__FileName__"),
+				Source:      types.AttachmentSource("AWS"),
+				PlanItemId:  ptr.String("__PlanItemId__"),
+				SizeBytes:   ptr.Int64(1),
+				ContentType: ptr.String("__ContentType__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PlanId:      ptr.String("__PlanId__"),
+				PlanArn:     ptr.String("__PlanArn__"),
+				Catalog:     ptr.String("__Catalog__"),
+				FileName:    ptr.String("__FileName__"),
+				Source:      types.AttachmentSource("AWS"),
+				PlanItemId:  ptr.String("__PlanItemId__"),
+				SizeBytes:   ptr.Int64(1),
+				ContentType: ptr.String("__ContentType__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanAttachments.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanAttachments(context.Background(), &ListBusinessPlanAttachmentsInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		PlanItemId:     ptr.String("__PlanItemId__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanAttachments.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlanHistory(t *testing.T) {
+	want := &ListBusinessPlanHistoryOutput{
+		Entries: []types.BusinessPlanHistoryEntry{
+			{
+				Id:         ptr.String("__Id__"),
+				Scope:      types.BusinessPlanHistoryScope("PLAN"),
+				Action:     types.BusinessPlanHistoryAction("CREATE"),
+				PlanId:     ptr.String("__PlanId__"),
+				PlanArn:    ptr.String("__PlanArn__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				Catalog:    ptr.String("__Catalog__"),
+				Type:       types.BusinessPlanItemType("GOAL"),
+				ChangedBy:  types.BusinessPlanHistoryChangeActor("PARTNER"),
+				ChangedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Changes: []types.BusinessPlanHistoryAttributeChange{
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+				},
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Scope:      types.BusinessPlanHistoryScope("PLAN"),
+				Action:     types.BusinessPlanHistoryAction("CREATE"),
+				PlanId:     ptr.String("__PlanId__"),
+				PlanArn:    ptr.String("__PlanArn__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				Catalog:    ptr.String("__Catalog__"),
+				Type:       types.BusinessPlanItemType("GOAL"),
+				ChangedBy:  types.BusinessPlanHistoryChangeActor("PARTNER"),
+				ChangedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Changes: []types.BusinessPlanHistoryAttributeChange{
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanHistory.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanHistory(context.Background(), &ListBusinessPlanHistoryInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+		Scope:          types.BusinessPlanHistoryScope("PLAN"),
+		PlanItemId:     ptr.String("__PlanItemId__"),
+		Type:           types.BusinessPlanItemType("GOAL"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanHistory.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlanItems(t *testing.T) {
+	want := &ListBusinessPlanItemsOutput{
+		BusinessPlanItemSummaryList: []types.BusinessPlanItemSummary{
+			{
+				PlanItemId:   ptr.String("__PlanItemId__"),
+				PlanId:       ptr.String("__PlanId__"),
+				PlanArn:      ptr.String("__PlanArn__"),
+				Catalog:      ptr.String("__Catalog__"),
+				Type:         types.BusinessPlanItemType("GOAL"),
+				Name:         ptr.String("__Name__"),
+				DisplayName:  ptr.String("__DisplayName__"),
+				Owner:        ptr.String("__Owner__"),
+				Status:       types.BusinessPlanItemStatus("NOT_STARTED"),
+				Stage:        types.BusinessPlanItemStage("BUILD"),
+				Location:     types.BusinessPlanLocation("GLOBAL"),
+				ParentItemId: ptr.String("__ParentItemId__"),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PlanItemId:   ptr.String("__PlanItemId__"),
+				PlanId:       ptr.String("__PlanId__"),
+				PlanArn:      ptr.String("__PlanArn__"),
+				Catalog:      ptr.String("__Catalog__"),
+				Type:         types.BusinessPlanItemType("GOAL"),
+				Name:         ptr.String("__Name__"),
+				DisplayName:  ptr.String("__DisplayName__"),
+				Owner:        ptr.String("__Owner__"),
+				Status:       types.BusinessPlanItemStatus("NOT_STARTED"),
+				Stage:        types.BusinessPlanItemStage("BUILD"),
+				Location:     types.BusinessPlanLocation("GLOBAL"),
+				ParentItemId: ptr.String("__ParentItemId__"),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanItems.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanItems(context.Background(), &ListBusinessPlanItemsInput{
+		Catalog:              ptr.String("__Catalog__"),
+		MaxResults:           ptr.Int32(1),
+		NextToken:            ptr.String("__NextToken__"),
+		PlanIdentifier:       ptr.String("__PlanIdentifier__"),
+		Type:                 types.BusinessPlanItemType("GOAL"),
+		Status:               types.BusinessPlanItemStatus("NOT_STARTED"),
+		Location:             types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:         ptr.String("__ParentItemId__"),
+		ContributionByItemId: ptr.String("__ContributionByItemId__"),
+		ContributionToItemId: ptr.String("__ContributionToItemId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanItems.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlanSubmissionTasks(t *testing.T) {
+	want := &ListBusinessPlanSubmissionTasksOutput{
+		Tasks: []types.BusinessPlanSubmissionTask{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				TaskId:    ptr.String("__TaskId__"),
+				Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+				StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				TaskId:    ptr.String("__TaskId__"),
+				Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+				StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlanSubmissionTasks.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlanSubmissionTasks(context.Background(), &ListBusinessPlanSubmissionTasksInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlanSubmissionTasks.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListBusinessPlans(t *testing.T) {
+	want := &ListBusinessPlansOutput{
+		BusinessPlanSummaryList: []types.BusinessPlanSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				Name:      ptr.String("__Name__"),
+				Status:    types.BusinessPlanStatus("DRAFT"),
+				Location:  types.BusinessPlanLocation("GLOBAL"),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				Name:      ptr.String("__Name__"),
+				Status:    types.BusinessPlanStatus("DRAFT"),
+				Location:  types.BusinessPlanLocation("GLOBAL"),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListBusinessPlans.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListBusinessPlans(context.Background(), &ListBusinessPlansInput{
+		Catalog:     ptr.String("__Catalog__"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+		Status:      types.BusinessPlanStatus("DRAFT"),
+		Name:        ptr.String("__Name__"),
+		Location:    types.BusinessPlanLocation("GLOBAL"),
+		EndedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListBusinessPlans.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListConnectionInvitations(t *testing.T) {
 	want := &ListConnectionInvitationsOutput{
 		ConnectionInvitationSummaries: []types.ConnectionInvitationSummary{
@@ -1208,6 +2200,32 @@ func TestCheckResponseSnapshot_PutAllianceLeadContact(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutBusinessPlanSettings(t *testing.T) {
+	want := &PutBusinessPlanSettingsOutput{
+		AllowAwsEngagement: types.AwsEngagement("ENABLED"),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutBusinessPlanSettings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutBusinessPlanSettings(context.Background(), &PutBusinessPlanSettingsInput{
+		Catalog:            ptr.String("__Catalog__"),
+		AllowAwsEngagement: types.AwsEngagement("ENABLED"),
+		ClientToken:        ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutBusinessPlanSettings.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutProfileVisibility(t *testing.T) {
 	want := &PutProfileVisibilityOutput{
 		Catalog:    ptr.String("__Catalog__"),
@@ -1295,6 +2313,96 @@ func TestCheckResponseSnapshot_SendEmailVerificationCode(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "SendEmailVerificationCode.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartBusinessPlanAttachmentImportTask(t *testing.T) {
+	want := &StartBusinessPlanAttachmentImportTaskOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Catalog:    ptr.String("__Catalog__"),
+		TaskId:     ptr.String("__TaskId__"),
+		Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+		FileName:   ptr.String("__FileName__"),
+		PlanItemId: ptr.String("__PlanItemId__"),
+		StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartBusinessPlanAttachmentImportTask.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartBusinessPlanAttachmentImportTask(context.Background(), &StartBusinessPlanAttachmentImportTaskInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		FileUrl:        ptr.String("__FileUrl__"),
+		PlanItemId:     ptr.String("__PlanItemId__"),
+		ClientToken:    ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartBusinessPlanAttachmentImportTask.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartBusinessPlanSubmissionTask(t *testing.T) {
+	want := &StartBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartBusinessPlanSubmissionTask.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartBusinessPlanSubmissionTask(context.Background(), &StartBusinessPlanSubmissionTaskInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		ClientToken:    ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartBusinessPlanSubmissionTask.response", err)
 	}
 }
 
@@ -1581,6 +2689,108 @@ func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UntagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateBusinessPlan(t *testing.T) {
+	want := &UpdateBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateBusinessPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateBusinessPlan(context.Background(), &UpdateBusinessPlanInput{
+		Catalog:          ptr.String("__Catalog__"),
+		Identifier:       ptr.String("__Identifier__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateBusinessPlan.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateBusinessPlanItem(t *testing.T) {
+	want := &UpdateBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateBusinessPlanItem.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateBusinessPlanItem(context.Background(), &UpdateBusinessPlanItemInput{
+		Catalog:        ptr.String("__Catalog__"),
+		PlanIdentifier: ptr.String("__PlanIdentifier__"),
+		Type:           types.BusinessPlanItemType("GOAL"),
+		Name:           ptr.String("__Name__"),
+		Status:         types.BusinessPlanItemStatus("NOT_STARTED"),
+		Owner:          ptr.String("__Owner__"),
+		Location:       types.BusinessPlanLocation("GLOBAL"),
+		Stage:          types.BusinessPlanItemStage("BUILD"),
+		DueAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ParentItemId:   ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:     document.NewLazyDocument("__Document__"),
+		PlanItemId: ptr.String("__PlanItemId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateBusinessPlanItem.response", err)
 	}
 }
 

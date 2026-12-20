@@ -1,0 +1,5 @@
+PATCH /resources/targets/__Arn__
+
+Content-Type: application/json
+
+{"Name":"__Name__","TargetConfiguration":{"MssqlDatabase":{"BackupStreamCount":1,"FullBackupAfterDays":1,"FullBackupAfterScheduleExpression":"__FullBackupAfterScheduleExpression__","IsCopyOnlyFull":true,"LogBackupFrequencyInMinutes":1}},"TargetConfigurationSource":"PROVIDER"}

@@ -7,757 +7,697 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CancelResourceRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CreateResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "DeleteResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourceRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResourceRequestStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResourceRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResourceRequests",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "UpdateResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var _CloudApiService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CloudApiService",
-}, smithy.ShapeTypeService, 0)
-
-var CloudApiService = smithy.NewServiceSchema(_CloudApiService, "2021-09-30")
-
-var AlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "AlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "AlreadyExistsException",
-		StatusCode: 400})
-var AlreadyExistsException_Message *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ClientTokenConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ClientTokenConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ClientTokenConflictException",
-		StatusCode: 409})
-var ClientTokenConflictException_Message *smithy.Schema
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500},
-	&smithytraits.AWSQueryError{ErrorCode: "ConcurrentModificationException",
-		StatusCode: 500})
-var ConcurrentModificationException_Message *smithy.Schema
-
-var ConcurrentOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ConcurrentOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ConcurrentOperationException",
-		StatusCode: 409})
-var ConcurrentOperationException_Message *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var GeneralServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GeneralServiceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "GeneralServiceException",
-		StatusCode: 400})
-var GeneralServiceException_Message *smithy.Schema
-
-var _HandlerErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HandlerErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var HandlerFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HandlerFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 502},
-	&smithytraits.AWSQueryError{ErrorCode: "HandlerFailureException",
-		StatusCode: 502})
-var HandlerFailureException_Message *smithy.Schema
-
-var HandlerInternalFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HandlerInternalFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 502},
-	&smithytraits.AWSQueryError{ErrorCode: "HandlerInternalFailureException",
-		StatusCode: 502})
-var HandlerInternalFailureException_Message *smithy.Schema
-
-var _HandlerNextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HandlerNextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _HookFailureMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HookFailureMode",
-}, smithy.ShapeTypeString, 0)
-
-var _HookInvocationPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HookInvocationPoint",
-}, smithy.ShapeTypeString, 0)
-
-var HookProgressEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HookProgressEvent",
-}, smithy.ShapeTypeStructure, 8)
-var HookProgressEvent_HookTypeName *smithy.Schema
-
-var HookProgressEvent_HookTypeVersionId *smithy.Schema
-
-var HookProgressEvent_HookTypeArn *smithy.Schema
-
-var HookProgressEvent_InvocationPoint *smithy.Schema
-
-var HookProgressEvent_HookStatus *smithy.Schema
-
-var HookProgressEvent_HookEventTime *smithy.Schema
-
-var HookProgressEvent_HookStatusMessage *smithy.Schema
-
-var HookProgressEvent_FailureMode *smithy.Schema
-
-var _HooksProgressEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HooksProgressEvent",
-}, smithy.ShapeTypeList, 1)
-var _HooksProgressEvent_member *smithy.Schema
-
-var _HookStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HookStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _HookTypeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "HookTypeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var InvalidCredentialsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "InvalidCredentialsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidCredentialsException",
-		StatusCode: 401})
-var InvalidCredentialsException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidRequestException",
-		StatusCode: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var NetworkFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "NetworkFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 502},
-	&smithytraits.AWSQueryError{ErrorCode: "NetworkFailureException",
-		StatusCode: 502})
-var NetworkFailureException_Message *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotStabilizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "NotStabilizedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "NotStabilizedException",
-		StatusCode: 400})
-var NotStabilizedException_Message *smithy.Schema
-
-var NotUpdatableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "NotUpdatableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "NotUpdatableException",
-		StatusCode: 400})
-var NotUpdatableException_Message *smithy.Schema
-
-var _Operation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "Operation",
-}, smithy.ShapeTypeString, 0)
-
-var _Operations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "Operations",
-}, smithy.ShapeTypeList, 1)
-var _Operations_member *smithy.Schema
-
-var _OperationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "OperationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _OperationStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "OperationStatuses",
-}, smithy.ShapeTypeList, 1)
-var _OperationStatuses_member *smithy.Schema
-
-var _PatchDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "PatchDocument",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PrivateTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "PrivateTypeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "PrivateTypeException",
-		StatusCode: 400})
-var PrivateTypeException_Message *smithy.Schema
-
-var ProgressEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ProgressEvent",
-}, smithy.ShapeTypeStructure, 11)
-var ProgressEvent_TypeName *smithy.Schema
-
-var ProgressEvent_Identifier *smithy.Schema
-
-var ProgressEvent_RequestToken *smithy.Schema
-
-var ProgressEvent_HooksRequestToken *smithy.Schema
-
-var ProgressEvent_Operation *smithy.Schema
-
-var ProgressEvent_OperationStatus *smithy.Schema
-
-var ProgressEvent_EventTime *smithy.Schema
-
-var ProgressEvent_ResourceModel *smithy.Schema
-
-var ProgressEvent_StatusMessage *smithy.Schema
-
-var ProgressEvent_ErrorCode *smithy.Schema
-
-var ProgressEvent_RetryAfter *smithy.Schema
-
-var _Properties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "Properties",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _RequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "RequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var RequestTokenNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "RequestTokenNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "RequestTokenNotFoundException",
-		StatusCode: 404})
-var RequestTokenNotFoundException_Message *smithy.Schema
-
-var ResourceConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceConflictException",
-		StatusCode: 409})
-var ResourceConflictException_Message *smithy.Schema
-
-var ResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceDescription",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceDescription_Identifier *smithy.Schema
-
-var ResourceDescription_Properties *smithy.Schema
-
-var _ResourceDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _ResourceDescriptions_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
-		StatusCode: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceRequestStatusFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceRequestStatusFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceRequestStatusFilter_Operations *smithy.Schema
-
-var ResourceRequestStatusFilter_OperationStatuses *smithy.Schema
-
-var _ResourceRequestStatusSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ResourceRequestStatusSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ResourceRequestStatusSummaries_member *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceInternalErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ServiceInternalErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 502},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceInternalErrorException",
-		StatusCode: 502})
-var ServiceInternalErrorException_Message *smithy.Schema
-
-var ServiceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ServiceLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceLimitExceededException",
-		StatusCode: 400})
-var ServiceLimitExceededException_Message *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429},
-	&smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
-		StatusCode: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "TypeName",
-}, smithy.ShapeTypeString, 0)
-
-var TypeNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "TypeNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "TypeNotFoundException",
-		StatusCode: 404})
-var TypeNotFoundException_Message *smithy.Schema
-
-var _TypeVersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "TypeVersionId",
-}, smithy.ShapeTypeString, 0)
-
-var UnsupportedActionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "UnsupportedActionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 405},
-	&smithytraits.AWSQueryError{ErrorCode: "UnsupportedActionException",
-		StatusCode: 405})
-var UnsupportedActionException_Message *smithy.Schema
-
-var CancelResourceRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CancelResourceRequestInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelResourceRequestInput_RequestToken *smithy.Schema
-
-var CancelResourceRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CancelResourceRequestOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelResourceRequestOutput_ProgressEvent *smithy.Schema
-
-var CreateResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CreateResourceInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateResourceInput_TypeName *smithy.Schema
-
-var CreateResourceInput_TypeVersionId *smithy.Schema
-
-var CreateResourceInput_RoleArn *smithy.Schema
-
-var CreateResourceInput_ClientToken *smithy.Schema
-
-var CreateResourceInput_DesiredState *smithy.Schema
-
-var CreateResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "CreateResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResourceOutput_ProgressEvent *smithy.Schema
-
-var DeleteResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "DeleteResourceInput",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteResourceInput_TypeName *smithy.Schema
-
-var DeleteResourceInput_TypeVersionId *smithy.Schema
-
-var DeleteResourceInput_RoleArn *smithy.Schema
-
-var DeleteResourceInput_ClientToken *smithy.Schema
-
-var DeleteResourceInput_Identifier *smithy.Schema
-
-var DeleteResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "DeleteResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourceOutput_ProgressEvent *smithy.Schema
-
-var GetResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResourceInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetResourceInput_TypeName *smithy.Schema
-
-var GetResourceInput_TypeVersionId *smithy.Schema
-
-var GetResourceInput_RoleArn *smithy.Schema
-
-var GetResourceInput_Identifier *smithy.Schema
-
-var GetResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceOutput_TypeName *smithy.Schema
-
-var GetResourceOutput_ResourceDescription *smithy.Schema
-
-var GetResourceRequestStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResourceRequestStatusInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourceRequestStatusInput_RequestToken *smithy.Schema
-
-var GetResourceRequestStatusOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "GetResourceRequestStatusOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceRequestStatusOutput_ProgressEvent *smithy.Schema
-
-var GetResourceRequestStatusOutput_HooksProgressEvent *smithy.Schema
-
-var ListResourceRequestsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResourceRequestsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceRequestsInput_MaxResults *smithy.Schema
-
-var ListResourceRequestsInput_NextToken *smithy.Schema
-
-var ListResourceRequestsInput_ResourceRequestStatusFilter *smithy.Schema
-
-var ListResourceRequestsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResourceRequestsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceRequestsOutput_ResourceRequestStatusSummaries *smithy.Schema
-
-var ListResourceRequestsOutput_NextToken *smithy.Schema
-
-var ListResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResourcesInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListResourcesInput_TypeName *smithy.Schema
-
-var ListResourcesInput_TypeVersionId *smithy.Schema
-
-var ListResourcesInput_RoleArn *smithy.Schema
-
-var ListResourcesInput_NextToken *smithy.Schema
-
-var ListResourcesInput_MaxResults *smithy.Schema
-
-var ListResourcesInput_ResourceModel *smithy.Schema
-
-var ListResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "ListResourcesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourcesOutput_TypeName *smithy.Schema
-
-var ListResourcesOutput_ResourceDescriptions *smithy.Schema
-
-var ListResourcesOutput_NextToken *smithy.Schema
-
-var UpdateResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "UpdateResourceInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateResourceInput_TypeName *smithy.Schema
-
-var UpdateResourceInput_TypeVersionId *smithy.Schema
-
-var UpdateResourceInput_RoleArn *smithy.Schema
-
-var UpdateResourceInput_ClientToken *smithy.Schema
-
-var UpdateResourceInput_Identifier *smithy.Schema
-
-var UpdateResourceInput_PatchDocument *smithy.Schema
-
-var UpdateResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudcontrol",
-	Name:      "UpdateResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResourceOutput_ProgressEvent *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AlreadyExistsException_Message = AlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	ClientTokenConflictException_Message = ClientTokenConflictException.AddMember("Message", _ErrorMessage)
-
-	ConcurrentModificationException_Message = ConcurrentModificationException.AddMember("Message", _ErrorMessage)
-
-	ConcurrentOperationException_Message = ConcurrentOperationException.AddMember("Message", _ErrorMessage)
-
-	GeneralServiceException_Message = GeneralServiceException.AddMember("Message", _ErrorMessage)
-
-	HandlerFailureException_Message = HandlerFailureException.AddMember("Message", _ErrorMessage)
-
-	HandlerInternalFailureException_Message = HandlerInternalFailureException.AddMember("Message", _ErrorMessage)
-
-	HookProgressEvent_HookTypeName = HookProgressEvent.AddMember("HookTypeName", _TypeName)
-
-	HookProgressEvent_HookTypeVersionId = HookProgressEvent.AddMember("HookTypeVersionId", _TypeVersionId)
-
-	HookProgressEvent_HookTypeArn = HookProgressEvent.AddMember("HookTypeArn", _HookTypeArn)
-
-	HookProgressEvent_InvocationPoint = HookProgressEvent.AddMember("InvocationPoint", _HookInvocationPoint)
-
-	HookProgressEvent_HookStatus = HookProgressEvent.AddMember("HookStatus", _HookStatus)
-
-	HookProgressEvent_HookEventTime = HookProgressEvent.AddMember("HookEventTime", _Timestamp)
-
-	HookProgressEvent_HookStatusMessage = HookProgressEvent.AddMember("HookStatusMessage", _StatusMessage)
-
-	HookProgressEvent_FailureMode = HookProgressEvent.AddMember("FailureMode", _HookFailureMode)
-
-	_HooksProgressEvent_member = _HooksProgressEvent.AddMember("member", HookProgressEvent)
-
-	InvalidCredentialsException_Message = InvalidCredentialsException.AddMember("Message", _ErrorMessage)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _ErrorMessage)
-
-	NetworkFailureException_Message = NetworkFailureException.AddMember("Message", _ErrorMessage)
-
-	NotStabilizedException_Message = NotStabilizedException.AddMember("Message", _ErrorMessage)
-
-	NotUpdatableException_Message = NotUpdatableException.AddMember("Message", _ErrorMessage)
-
-	_Operations_member = _Operations.AddMember("member", _Operation)
-
-	_OperationStatuses_member = _OperationStatuses.AddMember("member", _OperationStatus)
-
-	PrivateTypeException_Message = PrivateTypeException.AddMember("Message", _ErrorMessage)
-
-	ProgressEvent_TypeName = ProgressEvent.AddMember("TypeName", _TypeName)
-
-	ProgressEvent_Identifier = ProgressEvent.AddMember("Identifier", _Identifier)
-
-	ProgressEvent_RequestToken = ProgressEvent.AddMember("RequestToken", _RequestToken)
-
-	ProgressEvent_HooksRequestToken = ProgressEvent.AddMember("HooksRequestToken", _RequestToken)
-
-	ProgressEvent_Operation = ProgressEvent.AddMember("Operation", _Operation)
-
-	ProgressEvent_OperationStatus = ProgressEvent.AddMember("OperationStatus", _OperationStatus)
-
-	ProgressEvent_EventTime = ProgressEvent.AddMember("EventTime", _Timestamp)
-
-	ProgressEvent_ResourceModel = ProgressEvent.AddMember("ResourceModel", _Properties)
-
-	ProgressEvent_StatusMessage = ProgressEvent.AddMember("StatusMessage", _StatusMessage)
-
-	ProgressEvent_ErrorCode = ProgressEvent.AddMember("ErrorCode", _HandlerErrorCode)
-
-	ProgressEvent_RetryAfter = ProgressEvent.AddMember("RetryAfter", _Timestamp)
-
-	RequestTokenNotFoundException_Message = RequestTokenNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceConflictException_Message = ResourceConflictException.AddMember("Message", _ErrorMessage)
-
-	ResourceDescription_Identifier = ResourceDescription.AddMember("Identifier", _Identifier)
-
-	ResourceDescription_Properties = ResourceDescription.AddMember("Properties", _Properties)
-
-	_ResourceDescriptions_member = _ResourceDescriptions.AddMember("member", ResourceDescription)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceRequestStatusFilter_Operations = ResourceRequestStatusFilter.AddMember("Operations", _Operations)
-
-	ResourceRequestStatusFilter_OperationStatuses = ResourceRequestStatusFilter.AddMember("OperationStatuses", _OperationStatuses)
-
-	_ResourceRequestStatusSummaries_member = _ResourceRequestStatusSummaries.AddMember("member", ProgressEvent)
-
-	ServiceInternalErrorException_Message = ServiceInternalErrorException.AddMember("Message", _ErrorMessage)
-
-	ServiceLimitExceededException_Message = ServiceLimitExceededException.AddMember("Message", _ErrorMessage)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	TypeNotFoundException_Message = TypeNotFoundException.AddMember("Message", _ErrorMessage)
-
-	UnsupportedActionException_Message = UnsupportedActionException.AddMember("Message", _ErrorMessage)
-
-	CancelResourceRequestInput_RequestToken = CancelResourceRequestInput.AddMember("RequestToken", _RequestToken)
-
-	CancelResourceRequestOutput_ProgressEvent = CancelResourceRequestOutput.AddMember("ProgressEvent", ProgressEvent)
-
-	CreateResourceInput_TypeName = CreateResourceInput.AddMember("TypeName", _TypeName)
-
-	CreateResourceInput_TypeVersionId = CreateResourceInput.AddMember("TypeVersionId", _TypeVersionId)
-
-	CreateResourceInput_RoleArn = CreateResourceInput.AddMember("RoleArn", _RoleArn)
-
-	CreateResourceInput_ClientToken = CreateResourceInput.AddMember("ClientToken", _ClientToken)
-
-	CreateResourceInput_DesiredState = CreateResourceInput.AddMember("DesiredState", _Properties)
-
-	CreateResourceOutput_ProgressEvent = CreateResourceOutput.AddMember("ProgressEvent", ProgressEvent)
-
-	DeleteResourceInput_TypeName = DeleteResourceInput.AddMember("TypeName", _TypeName)
-
-	DeleteResourceInput_TypeVersionId = DeleteResourceInput.AddMember("TypeVersionId", _TypeVersionId)
-
-	DeleteResourceInput_RoleArn = DeleteResourceInput.AddMember("RoleArn", _RoleArn)
-
-	DeleteResourceInput_ClientToken = DeleteResourceInput.AddMember("ClientToken", _ClientToken)
-
-	DeleteResourceInput_Identifier = DeleteResourceInput.AddMember("Identifier", _Identifier)
-
-	DeleteResourceOutput_ProgressEvent = DeleteResourceOutput.AddMember("ProgressEvent", ProgressEvent)
-
-	GetResourceInput_TypeName = GetResourceInput.AddMember("TypeName", _TypeName)
-
-	GetResourceInput_TypeVersionId = GetResourceInput.AddMember("TypeVersionId", _TypeVersionId)
-
-	GetResourceInput_RoleArn = GetResourceInput.AddMember("RoleArn", _RoleArn)
-
-	GetResourceInput_Identifier = GetResourceInput.AddMember("Identifier", _Identifier)
-
-	GetResourceOutput_TypeName = GetResourceOutput.AddMember("TypeName", _TypeName)
-
-	GetResourceOutput_ResourceDescription = GetResourceOutput.AddMember("ResourceDescription", ResourceDescription)
-
-	GetResourceRequestStatusInput_RequestToken = GetResourceRequestStatusInput.AddMember("RequestToken", _RequestToken)
-
-	GetResourceRequestStatusOutput_ProgressEvent = GetResourceRequestStatusOutput.AddMember("ProgressEvent", ProgressEvent)
-
-	GetResourceRequestStatusOutput_HooksProgressEvent = GetResourceRequestStatusOutput.AddMember("HooksProgressEvent", _HooksProgressEvent)
-
-	ListResourceRequestsInput_MaxResults = ListResourceRequestsInput.AddMember("MaxResults", _MaxResults)
-
-	ListResourceRequestsInput_NextToken = ListResourceRequestsInput.AddMember("NextToken", _NextToken)
-
-	ListResourceRequestsInput_ResourceRequestStatusFilter = ListResourceRequestsInput.AddMember("ResourceRequestStatusFilter", ResourceRequestStatusFilter)
-
-	ListResourceRequestsOutput_ResourceRequestStatusSummaries = ListResourceRequestsOutput.AddMember("ResourceRequestStatusSummaries", _ResourceRequestStatusSummaries)
-
-	ListResourceRequestsOutput_NextToken = ListResourceRequestsOutput.AddMember("NextToken", _NextToken)
-
-	ListResourcesInput_TypeName = ListResourcesInput.AddMember("TypeName", _TypeName)
-
-	ListResourcesInput_TypeVersionId = ListResourcesInput.AddMember("TypeVersionId", _TypeVersionId)
-
-	ListResourcesInput_RoleArn = ListResourcesInput.AddMember("RoleArn", _RoleArn)
-
-	ListResourcesInput_NextToken = ListResourcesInput.AddMember("NextToken", _HandlerNextToken)
-
-	ListResourcesInput_MaxResults = ListResourcesInput.AddMember("MaxResults", _MaxResults)
-
-	ListResourcesInput_ResourceModel = ListResourcesInput.AddMember("ResourceModel", _Properties)
-
-	ListResourcesOutput_TypeName = ListResourcesOutput.AddMember("TypeName", _TypeName)
-
-	ListResourcesOutput_ResourceDescriptions = ListResourcesOutput.AddMember("ResourceDescriptions", _ResourceDescriptions)
-
-	ListResourcesOutput_NextToken = ListResourcesOutput.AddMember("NextToken", _HandlerNextToken)
-
-	UpdateResourceInput_TypeName = UpdateResourceInput.AddMember("TypeName", _TypeName)
-
-	UpdateResourceInput_TypeVersionId = UpdateResourceInput.AddMember("TypeVersionId", _TypeVersionId)
-
-	UpdateResourceInput_RoleArn = UpdateResourceInput.AddMember("RoleArn", _RoleArn)
-
-	UpdateResourceInput_ClientToken = UpdateResourceInput.AddMember("ClientToken", _ClientToken)
-
-	UpdateResourceInput_Identifier = UpdateResourceInput.AddMember("Identifier", _Identifier)
-
-	UpdateResourceInput_PatchDocument = UpdateResourceInput.AddMember("PatchDocument", _PatchDocument)
-
-	UpdateResourceOutput_ProgressEvent = UpdateResourceOutput.AddMember("ProgressEvent", ProgressEvent)
-
+const ns = "com.amazonaws.cloudcontrol"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eJT1z,
+	euRAh,
+	eciy0,
+	e28Bm,
+	eYyg6,
+	eFPT2,
+	eCXbc,
+	enJGP,
+	ebjaB,
+	ev1yG, ebcPK,
+	eMQq9,
+	eoojY, eIG0K,
+	eXhbY, eBycr,
+	eorjZ, e9g8Y,
+	euPT3,
+	eK0Hz, ejJtO,
+	eUQ63,
+	eGlhh, eYeo1,
+	epzJx, e9F1r,
+	eLB2H,
+	emPau,
+	eqBNd,
+	e0S6t, eoWlh, eAfT6, e0u0R, ezzPA, ehJ5a, eryc1, e1gFY, eGL2n,
+	eYGMs, es8MF,
+	e7ZS0,
+	eI5PG,
+	egsCd,
+	eKc67, eHknH,
+	eZR0K, eiqIo,
+	eXYwW,
+	eHk9M, eLLfQ,
+	eEW8R,
+	e4BHq, eTaiN,
+	eEbF3, eh661,
+	e81HJ,
+	etIVf, eYuVv,
+	e2dzO,
+	ekez3, erhTa,
+	e0rK0,
+	eyvpd, eEH1F,
+	eSspY, eGC9t, exvZJ, eMQvT, eMeTC, eAFUr, e2Lsw, ecenC, e0vC9, eLKej, e7C4B, erNAT,
+	eObCx,
+	e2WWl,
+	eTCBm, ePvIo,
+	eaY7k, eyGz1,
+	eJiqr, eLXtf, e8M7k,
+	eb4VK, eKdgb,
+	evunP, eYgrR,
+	elilm, eCW6m, ennPw,
+	eX4YH, e5ZB2,
+	eRsV6,
+	eAxhH, eiG8Y,
+	ezn4q, ey246,
+	ebS30,
+	eOkKV, emGb8,
+	enIVj,
+	eBrYd,
+	eLFbO, eNm6X,
+	eacmz,
+	eXWFT, eWqqc,
+	eRdI6, eY21L,
+	efoWP, eZLoI,
+	erSMH, es308, eF2iu, enB1L, e04A7, e0USA,
+	eT2zX, ebfUh,
+	e8KqJ, eABqJ, e6cAk, ewTdN, eqAoY, ehyPx,
+	eo3R2, eV9Zk,
+	etY1A, evchF, e5Lhb, eyo7h, eo7qy,
+	ehCkr, eBcLM, eabPv,
+	enTR2, eZ0sT,
+	ed89d, eVKQw, etj4L,
+	ejh1h, eDdbK, eTTid, eOMql,
+	eDHSy, e7B6d, eoCpP,
+	etbTa, eHgGA, e722i, eVRXS, ejno3, eBfNz, ewN1M,
+	eqE7O, e1FJZ, eoym9, ecKxi,
+	eQ8bO, edOrS, e4sAW, eLi3C, edZSW, e50hg, eboSP,
+	evsNZ, e5isV smithy.SchemaExtensions
+
+var iJT1z = n("CancelResourceRequest")
+var iuRAh = n("CreateResource")
+var iciy0 = n("DeleteResource")
+var i28Bm = n("GetResource")
+var iYyg6 = n("GetResourceRequestStatus")
+var iFPT2 = n("ListResourceRequests")
+var iCXbc = n("ListResources")
+var inJGP = n("UpdateResource")
+var ibjaB = n("CloudApiService")
+var iv1yG = n("AlreadyExistsException")
+var iMQq9 = n("ClientToken")
+var ioojY = n("ClientTokenConflictException")
+var iXhbY = n("ConcurrentModificationException")
+var iorjZ = n("ConcurrentOperationException")
+var iuPT3 = n("ErrorMessage")
+var iK0Hz = n("GeneralServiceException")
+var iUQ63 = n("HandlerErrorCode")
+var iGlhh = n("HandlerFailureException")
+var ipzJx = n("HandlerInternalFailureException")
+var iLB2H = n("HandlerNextToken")
+var imPau = n("HookFailureMode")
+var iqBNd = n("HookInvocationPoint")
+var i0S6t = n("HookProgressEvent")
+var iYGMs = n("HooksProgressEvent")
+var i7ZS0 = n("HookStatus")
+var iI5PG = n("HookTypeArn")
+var igsCd = n("Identifier")
+var iKc67 = n("InvalidCredentialsException")
+var iZR0K = n("InvalidRequestException")
+var iXYwW = n("MaxResults")
+var iHk9M = n("NetworkFailureException")
+var iEW8R = n("NextToken")
+var i4BHq = n("NotStabilizedException")
+var iEbF3 = n("NotUpdatableException")
+var i81HJ = n("Operation")
+var itIVf = n("Operations")
+var i2dzO = n("OperationStatus")
+var ikez3 = n("OperationStatuses")
+var i0rK0 = n("PatchDocument")
+var iyvpd = n("PrivateTypeException")
+var iSspY = n("ProgressEvent")
+var iObCx = n("Properties")
+var i2WWl = n("RequestToken")
+var iTCBm = n("RequestTokenNotFoundException")
+var iaY7k = n("ResourceConflictException")
+var iJiqr = n("ResourceDescription")
+var ib4VK = n("ResourceDescriptions")
+var ivunP = n("ResourceNotFoundException")
+var ililm = n("ResourceRequestStatusFilter")
+var iX4YH = n("ResourceRequestStatusSummaries")
+var iRsV6 = n("RoleArn")
+var iAxhH = n("ServiceInternalErrorException")
+var izn4q = n("ServiceLimitExceededException")
+var ibS30 = n("StatusMessage")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iBrYd = n("TypeName")
+var iLFbO = n("TypeNotFoundException")
+var iacmz = n("TypeVersionId")
+var iXWFT = n("UnsupportedActionException")
+var iRdI6 = n("CancelResourceRequestInput")
+var ifoWP = n("CancelResourceRequestOutput")
+var irSMH = n("CreateResourceInput")
+var iT2zX = n("CreateResourceOutput")
+var i8KqJ = n("DeleteResourceInput")
+var io3R2 = n("DeleteResourceOutput")
+var itY1A = n("GetResourceInput")
+var ihCkr = n("GetResourceOutput")
+var inTR2 = n("GetResourceRequestStatusInput")
+var id89d = n("GetResourceRequestStatusOutput")
+var ijh1h = n("ListResourceRequestsInput")
+var iDHSy = n("ListResourceRequestsOutput")
+var itbTa = n("ListResourcesInput")
+var iqE7O = n("ListResourcesOutput")
+var iQ8bO = n("UpdateResourceInput")
+var ivsNZ = n("UpdateResourceOutput")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AlreadyExistsException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClientTokenConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentModificationException",
+	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConcurrentOperationException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "GeneralServiceException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "HandlerFailureException",
+	StatusCode: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "HandlerInternalFailureException",
+	StatusCode: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCredentialsException",
+	StatusCode: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidRequestException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NetworkFailureException",
+	StatusCode: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotStabilizedException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotUpdatableException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PrivateTypeException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "RequestTokenNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceInternalErrorException",
+	StatusCode: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceLimitExceededException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TypeNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedActionException",
+	StatusCode: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+
+var mv1yG = l(&sbcPK)
+var moojY = l(&sIG0K)
+var mXhbY = l(&sBycr)
+var morjZ = l(&s9g8Y)
+var mK0Hz = l(&sjJtO)
+var mGlhh = l(&sYeo1)
+var mpzJx = l(&s9F1r)
+var m0S6t = l(&soWlh, &sAfT6, &s0u0R, &szzPA, &shJ5a, &sryc1, &s1gFY, &sGL2n)
+var mYGMs = l(&ss8MF)
+var mKc67 = l(&sHknH)
+var mZR0K = l(&siqIo)
+var mHk9M = l(&sLLfQ)
+var m4BHq = l(&sTaiN)
+var mEbF3 = l(&sh661)
+var mtIVf = l(&sYuVv)
+var mkez3 = l(&srhTa)
+var myvpd = l(&sEH1F)
+var mSspY = lh(&hSspY, &sGC9t, &sxvZJ, &sMQvT, &sMeTC, &sAFUr, &s2Lsw, &scenC, &s0vC9, &sLKej, &s7C4B, &srNAT)
+var mTCBm = l(&sPvIo)
+var maY7k = l(&syGz1)
+var mJiqr = l(&sLXtf, &s8M7k)
+var mb4VK = l(&sKdgb)
+var mvunP = l(&sYgrR)
+var mlilm = l(&sCW6m, &snnPw)
+var mX4YH = l(&s5ZB2)
+var mAxhH = l(&siG8Y)
+var mzn4q = l(&sy246)
+var mOkKV = l(&smGb8)
+var mLFbO = l(&sNm6X)
+var mXWFT = l(&sWqqc)
+var mRdI6 = l(&sY21L)
+var mfoWP = l(&sZLoI)
+var mrSMH = l(&ss308, &sF2iu, &snB1L, &s04A7, &s0USA)
+var mT2zX = l(&sbfUh)
+var m8KqJ = l(&sABqJ, &s6cAk, &swTdN, &sqAoY, &shyPx)
+var mo3R2 = l(&sV9Zk)
+var mtY1A = l(&svchF, &s5Lhb, &syo7h, &so7qy)
+var mhCkr = l(&sBcLM, &sabPv)
+var mnTR2 = l(&sZ0sT)
+var md89d = l(&sVKQw, &stj4L)
+var mjh1h = l(&sDdbK, &sTTid, &sOMql)
+var mDHSy = l(&s7B6d, &soCpP)
+var mtbTa = l(&sHgGA, &s722i, &sVRXS, &sjno3, &sBfNz, &swN1M)
+var mqE7O = l(&s1FJZ, &soym9, &scKxi)
+var mQ8bO = l(&sdOrS, &s4sAW, &sLi3C, &sdZSW, &s50hg, &sboSP)
+var mvsNZ = l(&s5isV)
+
+var hSspY = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	11, 0, 0, 0, 0, 0, 2, 0, 0, 0, 8, 0, 4, 0, 0, 9, 3, 6, 0, 0, 5, 0, 0, 0,
+	10, 0, 0, 0, 0, 1, 0, 7,
+}}
+
+var sJT1z = s(&iJT1z, nil, nil, kO, &eJT1z)
+var suRAh = s(&iuRAh, nil, nil, kO, &euRAh)
+var sciy0 = s(&iciy0, nil, nil, kO, &eciy0)
+var s28Bm = s(&i28Bm, nil, nil, kO, &e28Bm)
+var sYyg6 = s(&iYyg6, nil, nil, kO, &eYyg6)
+var sFPT2 = s(&iFPT2, nil, nil, kO, &eFPT2)
+var sCXbc = s(&iCXbc, nil, nil, kO, &eCXbc)
+var snJGP = s(&inJGP, nil, nil, kO, &enJGP)
+var sbjaB = s(&ibjaB, nil, nil, kV, &ebjaB)
+var sv1yG = s(&iv1yG, &mv1yG, &t1, kT, &ev1yG)
+var sbcPK = f("Message", &iuPT3, nil, nil, ks, &ebcPK)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var soojY = s(&ioojY, &moojY, &t2, kT, &eoojY)
+var sIG0K = f("Message", &iuPT3, nil, nil, ks, &eIG0K)
+var sXhbY = s(&iXhbY, &mXhbY, &t3, kT, &eXhbY)
+var sBycr = f("Message", &iuPT3, nil, nil, ks, &eBycr)
+var sorjZ = s(&iorjZ, &morjZ, &t4, kT, &eorjZ)
+var s9g8Y = f("Message", &iuPT3, nil, nil, ks, &e9g8Y)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sK0Hz = s(&iK0Hz, &mK0Hz, &t5, kT, &eK0Hz)
+var sjJtO = f("Message", &iuPT3, nil, nil, ks, &ejJtO)
+var sUQ63 = s(&iUQ63, nil, nil, ks, &eUQ63)
+var sGlhh = s(&iGlhh, &mGlhh, &t6, kT, &eGlhh)
+var sYeo1 = f("Message", &iuPT3, nil, nil, ks, &eYeo1)
+var spzJx = s(&ipzJx, &mpzJx, &t7, kT, &epzJx)
+var s9F1r = f("Message", &iuPT3, nil, nil, ks, &e9F1r)
+var sLB2H = s(&iLB2H, nil, nil, ks, &eLB2H)
+var smPau = s(&imPau, nil, nil, ks, &emPau)
+var sqBNd = s(&iqBNd, nil, nil, ks, &eqBNd)
+var s0S6t = s(&i0S6t, &m0S6t, nil, kT, &e0S6t)
+var soWlh = f("HookTypeName", &iBrYd, nil, nil, ks, &eoWlh)
+var sAfT6 = f("HookTypeVersionId", &iacmz, nil, nil, ks, &eAfT6)
+var s0u0R = f("HookTypeArn", &iI5PG, nil, nil, ks, &e0u0R)
+var szzPA = f("InvocationPoint", &iqBNd, nil, nil, ks, &ezzPA)
+var shJ5a = f("HookStatus", &i7ZS0, nil, nil, ks, &ehJ5a)
+var sryc1 = f("HookEventTime", &inIVj, nil, nil, kt, &eryc1)
+var s1gFY = f("HookStatusMessage", &ibS30, nil, nil, ks, &e1gFY)
+var sGL2n = f("FailureMode", &imPau, nil, nil, ks, &eGL2n)
+var sYGMs = s(&iYGMs, &mYGMs, nil, kL, &eYGMs)
+var ss8MF = f("member", &i0S6t, &m0S6t, nil, kT, &es8MF)
+var s7ZS0 = s(&i7ZS0, nil, nil, ks, &e7ZS0)
+var sI5PG = s(&iI5PG, nil, nil, ks, &eI5PG)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var sKc67 = s(&iKc67, &mKc67, &t8, kT, &eKc67)
+var sHknH = f("Message", &iuPT3, nil, nil, ks, &eHknH)
+var sZR0K = s(&iZR0K, &mZR0K, &t9, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sHk9M = s(&iHk9M, &mHk9M, &t10, kT, &eHk9M)
+var sLLfQ = f("Message", &iuPT3, nil, nil, ks, &eLLfQ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s4BHq = s(&i4BHq, &m4BHq, &t11, kT, &e4BHq)
+var sTaiN = f("Message", &iuPT3, nil, nil, ks, &eTaiN)
+var sEbF3 = s(&iEbF3, &mEbF3, &t12, kT, &eEbF3)
+var sh661 = f("Message", &iuPT3, nil, nil, ks, &eh661)
+var s81HJ = s(&i81HJ, nil, nil, ks, &e81HJ)
+var stIVf = s(&itIVf, &mtIVf, nil, kL, &etIVf)
+var sYuVv = f("member", &i81HJ, nil, nil, ks, &eYuVv)
+var s2dzO = s(&i2dzO, nil, nil, ks, &e2dzO)
+var skez3 = s(&ikez3, &mkez3, nil, kL, &ekez3)
+var srhTa = f("member", &i2dzO, nil, nil, ks, &erhTa)
+var s0rK0 = s(&i0rK0, nil, &t13, ks, &e0rK0)
+var syvpd = s(&iyvpd, &myvpd, &t14, kT, &eyvpd)
+var sEH1F = f("Message", &iuPT3, nil, nil, ks, &eEH1F)
+var sSspY = s(&iSspY, &mSspY, nil, kT, &eSspY)
+var sGC9t = f("TypeName", &iBrYd, nil, nil, ks, &eGC9t)
+var sxvZJ = f("Identifier", &igsCd, nil, nil, ks, &exvZJ)
+var sMQvT = f("RequestToken", &i2WWl, nil, nil, ks, &eMQvT)
+var sMeTC = f("HooksRequestToken", &i2WWl, nil, nil, ks, &eMeTC)
+var sAFUr = f("Operation", &i81HJ, nil, nil, ks, &eAFUr)
+var s2Lsw = f("OperationStatus", &i2dzO, nil, nil, ks, &e2Lsw)
+var scenC = f("EventTime", &inIVj, nil, nil, kt, &ecenC)
+var s0vC9 = f("ResourceModel", &iObCx, nil, &t15, ks, &e0vC9)
+var sLKej = f("StatusMessage", &ibS30, nil, nil, ks, &eLKej)
+var s7C4B = f("ErrorCode", &iUQ63, nil, nil, ks, &e7C4B)
+var srNAT = f("RetryAfter", &inIVj, nil, nil, kt, &erNAT)
+var sObCx = s(&iObCx, nil, &t13, ks, &eObCx)
+var s2WWl = s(&i2WWl, nil, nil, ks, &e2WWl)
+var sTCBm = s(&iTCBm, &mTCBm, &t16, kT, &eTCBm)
+var sPvIo = f("Message", &iuPT3, nil, nil, ks, &ePvIo)
+var saY7k = s(&iaY7k, &maY7k, &t17, kT, &eaY7k)
+var syGz1 = f("Message", &iuPT3, nil, nil, ks, &eyGz1)
+var sJiqr = s(&iJiqr, &mJiqr, nil, kT, &eJiqr)
+var sLXtf = f("Identifier", &igsCd, nil, nil, ks, &eLXtf)
+var s8M7k = f("Properties", &iObCx, nil, &t15, ks, &e8M7k)
+var sb4VK = s(&ib4VK, &mb4VK, nil, kL, &eb4VK)
+var sKdgb = f("member", &iJiqr, &mJiqr, nil, kT, &eKdgb)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var slilm = s(&ililm, &mlilm, nil, kT, &elilm)
+var sCW6m = f("Operations", &itIVf, &mtIVf, nil, kL, &eCW6m)
+var snnPw = f("OperationStatuses", &ikez3, &mkez3, nil, kL, &ennPw)
+var sX4YH = s(&iX4YH, &mX4YH, nil, kL, &eX4YH)
+var s5ZB2 = f("member", &iSspY, &mSspY, nil, kT, &e5ZB2)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sAxhH = s(&iAxhH, &mAxhH, &t19, kT, &eAxhH)
+var siG8Y = f("Message", &iuPT3, nil, nil, ks, &eiG8Y)
+var szn4q = s(&izn4q, &mzn4q, &t20, kT, &ezn4q)
+var sy246 = f("Message", &iuPT3, nil, nil, ks, &ey246)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var sOkKV = s(&iOkKV, &mOkKV, &t21, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sBrYd = s(&iBrYd, nil, nil, ks, &eBrYd)
+var sLFbO = s(&iLFbO, &mLFbO, &t22, kT, &eLFbO)
+var sNm6X = f("Message", &iuPT3, nil, nil, ks, &eNm6X)
+var sacmz = s(&iacmz, nil, nil, ks, &eacmz)
+var sXWFT = s(&iXWFT, &mXWFT, &t23, kT, &eXWFT)
+var sWqqc = f("Message", &iuPT3, nil, nil, ks, &eWqqc)
+var sRdI6 = s(&iRdI6, &mRdI6, nil, kT, &eRdI6)
+var sY21L = f("RequestToken", &i2WWl, nil, nil, ks, &eY21L)
+var sfoWP = s(&ifoWP, &mfoWP, nil, kT, &efoWP)
+var sZLoI = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &eZLoI)
+var srSMH = s(&irSMH, &mrSMH, nil, kT, &erSMH)
+var ss308 = f("TypeName", &iBrYd, nil, nil, ks, &es308)
+var sF2iu = f("TypeVersionId", &iacmz, nil, nil, ks, &eF2iu)
+var snB1L = f("RoleArn", &iRsV6, nil, nil, ks, &enB1L)
+var s04A7 = f("ClientToken", &iMQq9, nil, nil, ks, &e04A7)
+var s0USA = f("DesiredState", &iObCx, nil, &t15, ks, &e0USA)
+var sT2zX = s(&iT2zX, &mT2zX, nil, kT, &eT2zX)
+var sbfUh = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &ebfUh)
+var s8KqJ = s(&i8KqJ, &m8KqJ, nil, kT, &e8KqJ)
+var sABqJ = f("TypeName", &iBrYd, nil, nil, ks, &eABqJ)
+var s6cAk = f("TypeVersionId", &iacmz, nil, nil, ks, &e6cAk)
+var swTdN = f("RoleArn", &iRsV6, nil, nil, ks, &ewTdN)
+var sqAoY = f("ClientToken", &iMQq9, nil, nil, ks, &eqAoY)
+var shyPx = f("Identifier", &igsCd, nil, nil, ks, &ehyPx)
+var so3R2 = s(&io3R2, &mo3R2, nil, kT, &eo3R2)
+var sV9Zk = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &eV9Zk)
+var stY1A = s(&itY1A, &mtY1A, nil, kT, &etY1A)
+var svchF = f("TypeName", &iBrYd, nil, nil, ks, &evchF)
+var s5Lhb = f("TypeVersionId", &iacmz, nil, nil, ks, &e5Lhb)
+var syo7h = f("RoleArn", &iRsV6, nil, nil, ks, &eyo7h)
+var so7qy = f("Identifier", &igsCd, nil, nil, ks, &eo7qy)
+var shCkr = s(&ihCkr, &mhCkr, nil, kT, &ehCkr)
+var sBcLM = f("TypeName", &iBrYd, nil, nil, ks, &eBcLM)
+var sabPv = f("ResourceDescription", &iJiqr, &mJiqr, nil, kT, &eabPv)
+var snTR2 = s(&inTR2, &mnTR2, nil, kT, &enTR2)
+var sZ0sT = f("RequestToken", &i2WWl, nil, nil, ks, &eZ0sT)
+var sd89d = s(&id89d, &md89d, nil, kT, &ed89d)
+var sVKQw = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &eVKQw)
+var stj4L = f("HooksProgressEvent", &iYGMs, &mYGMs, nil, kL, &etj4L)
+var sjh1h = s(&ijh1h, &mjh1h, nil, kT, &ejh1h)
+var sDdbK = f("MaxResults", &iXYwW, nil, nil, ki, &eDdbK)
+var sTTid = f("NextToken", &iEW8R, nil, nil, ks, &eTTid)
+var sOMql = f("ResourceRequestStatusFilter", &ililm, &mlilm, nil, kT, &eOMql)
+var sDHSy = s(&iDHSy, &mDHSy, nil, kT, &eDHSy)
+var s7B6d = f("ResourceRequestStatusSummaries", &iX4YH, &mX4YH, nil, kL, &e7B6d)
+var soCpP = f("NextToken", &iEW8R, nil, nil, ks, &eoCpP)
+var stbTa = s(&itbTa, &mtbTa, nil, kT, &etbTa)
+var sHgGA = f("TypeName", &iBrYd, nil, nil, ks, &eHgGA)
+var s722i = f("TypeVersionId", &iacmz, nil, nil, ks, &e722i)
+var sVRXS = f("RoleArn", &iRsV6, nil, nil, ks, &eVRXS)
+var sjno3 = f("NextToken", &iLB2H, nil, nil, ks, &ejno3)
+var sBfNz = f("MaxResults", &iXYwW, nil, nil, ki, &eBfNz)
+var swN1M = f("ResourceModel", &iObCx, nil, &t15, ks, &ewN1M)
+var sqE7O = s(&iqE7O, &mqE7O, nil, kT, &eqE7O)
+var s1FJZ = f("TypeName", &iBrYd, nil, nil, ks, &e1FJZ)
+var soym9 = f("ResourceDescriptions", &ib4VK, &mb4VK, nil, kL, &eoym9)
+var scKxi = f("NextToken", &iLB2H, nil, nil, ks, &ecKxi)
+var sQ8bO = s(&iQ8bO, &mQ8bO, nil, kT, &eQ8bO)
+var sdOrS = f("TypeName", &iBrYd, nil, nil, ks, &edOrS)
+var s4sAW = f("TypeVersionId", &iacmz, nil, nil, ks, &e4sAW)
+var sLi3C = f("RoleArn", &iRsV6, nil, nil, ks, &eLi3C)
+var sdZSW = f("ClientToken", &iMQq9, nil, nil, ks, &edZSW)
+var s50hg = f("Identifier", &igsCd, nil, nil, ks, &e50hg)
+var sboSP = f("PatchDocument", &i0rK0, nil, &t15, ks, &eboSP)
+var svsNZ = s(&ivsNZ, &mvsNZ, nil, kT, &evsNZ)
+var s5isV = f("ProgressEvent", &iSspY, &mSspY, nil, kT, &e5isV)
+
+var CancelResourceRequest = &sJT1z
+
+var CreateResource = &suRAh
+
+var DeleteResource = &sciy0
+
+var GetResource = &s28Bm
+
+var GetResourceRequestStatus = &sYyg6
+
+var ListResourceRequests = &sFPT2
+
+var ListResources = &sCXbc
+
+var UpdateResource = &snJGP
+
+var _CloudApiService = &sbjaB
+
+var AlreadyExistsException = &sv1yG
+var AlreadyExistsException_Message = &sbcPK
+
+var _ClientToken = &sMQq9
+
+var ClientTokenConflictException = &soojY
+var ClientTokenConflictException_Message = &sIG0K
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConcurrentOperationException = &sorjZ
+var ConcurrentOperationException_Message = &s9g8Y
+
+var _ErrorMessage = &suPT3
+
+var GeneralServiceException = &sK0Hz
+var GeneralServiceException_Message = &sjJtO
+
+var _HandlerErrorCode = &sUQ63
+
+var HandlerFailureException = &sGlhh
+var HandlerFailureException_Message = &sYeo1
+
+var HandlerInternalFailureException = &spzJx
+var HandlerInternalFailureException_Message = &s9F1r
+
+var _HandlerNextToken = &sLB2H
+
+var _HookFailureMode = &smPau
+
+var _HookInvocationPoint = &sqBNd
+
+var HookProgressEvent = &s0S6t
+var HookProgressEvent_HookTypeName = &soWlh
+var HookProgressEvent_HookTypeVersionId = &sAfT6
+var HookProgressEvent_HookTypeArn = &s0u0R
+var HookProgressEvent_InvocationPoint = &szzPA
+var HookProgressEvent_HookStatus = &shJ5a
+var HookProgressEvent_HookEventTime = &sryc1
+var HookProgressEvent_HookStatusMessage = &s1gFY
+var HookProgressEvent_FailureMode = &sGL2n
+
+var _HooksProgressEvent = &sYGMs
+var _HooksProgressEvent_member = &ss8MF
+
+var _HookStatus = &s7ZS0
+
+var _HookTypeArn = &sI5PG
+
+var _Identifier = &sgsCd
+
+var InvalidCredentialsException = &sKc67
+var InvalidCredentialsException_Message = &sHknH
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _MaxResults = &sXYwW
+
+var NetworkFailureException = &sHk9M
+var NetworkFailureException_Message = &sLLfQ
+
+var _NextToken = &sEW8R
+
+var NotStabilizedException = &s4BHq
+var NotStabilizedException_Message = &sTaiN
+
+var NotUpdatableException = &sEbF3
+var NotUpdatableException_Message = &sh661
+
+var _Operation = &s81HJ
+
+var _Operations = &stIVf
+var _Operations_member = &sYuVv
+
+var _OperationStatus = &s2dzO
+
+var _OperationStatuses = &skez3
+var _OperationStatuses_member = &srhTa
+
+var _PatchDocument = &s0rK0
+
+var PrivateTypeException = &syvpd
+var PrivateTypeException_Message = &sEH1F
+
+var ProgressEvent = &sSspY
+var ProgressEvent_TypeName = &sGC9t
+var ProgressEvent_Identifier = &sxvZJ
+var ProgressEvent_RequestToken = &sMQvT
+var ProgressEvent_HooksRequestToken = &sMeTC
+var ProgressEvent_Operation = &sAFUr
+var ProgressEvent_OperationStatus = &s2Lsw
+var ProgressEvent_EventTime = &scenC
+var ProgressEvent_ResourceModel = &s0vC9
+var ProgressEvent_StatusMessage = &sLKej
+var ProgressEvent_ErrorCode = &s7C4B
+var ProgressEvent_RetryAfter = &srNAT
+
+var _Properties = &sObCx
+
+var _RequestToken = &s2WWl
+
+var RequestTokenNotFoundException = &sTCBm
+var RequestTokenNotFoundException_Message = &sPvIo
+
+var ResourceConflictException = &saY7k
+var ResourceConflictException_Message = &syGz1
+
+var ResourceDescription = &sJiqr
+var ResourceDescription_Identifier = &sLXtf
+var ResourceDescription_Properties = &s8M7k
+
+var _ResourceDescriptions = &sb4VK
+var _ResourceDescriptions_member = &sKdgb
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceRequestStatusFilter = &slilm
+var ResourceRequestStatusFilter_Operations = &sCW6m
+var ResourceRequestStatusFilter_OperationStatuses = &snnPw
+
+var _ResourceRequestStatusSummaries = &sX4YH
+var _ResourceRequestStatusSummaries_member = &s5ZB2
+
+var _RoleArn = &sRsV6
+
+var ServiceInternalErrorException = &sAxhH
+var ServiceInternalErrorException_Message = &siG8Y
+
+var ServiceLimitExceededException = &szn4q
+var ServiceLimitExceededException_Message = &sy246
+
+var _StatusMessage = &sbS30
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _TypeName = &sBrYd
+
+var TypeNotFoundException = &sLFbO
+var TypeNotFoundException_Message = &sNm6X
+
+var _TypeVersionId = &sacmz
+
+var UnsupportedActionException = &sXWFT
+var UnsupportedActionException_Message = &sWqqc
+
+var CancelResourceRequestInput = &sRdI6
+var CancelResourceRequestInput_RequestToken = &sY21L
+
+var CancelResourceRequestOutput = &sfoWP
+var CancelResourceRequestOutput_ProgressEvent = &sZLoI
+
+var CreateResourceInput = &srSMH
+var CreateResourceInput_TypeName = &ss308
+var CreateResourceInput_TypeVersionId = &sF2iu
+var CreateResourceInput_RoleArn = &snB1L
+var CreateResourceInput_ClientToken = &s04A7
+var CreateResourceInput_DesiredState = &s0USA
+
+var CreateResourceOutput = &sT2zX
+var CreateResourceOutput_ProgressEvent = &sbfUh
+
+var DeleteResourceInput = &s8KqJ
+var DeleteResourceInput_TypeName = &sABqJ
+var DeleteResourceInput_TypeVersionId = &s6cAk
+var DeleteResourceInput_RoleArn = &swTdN
+var DeleteResourceInput_ClientToken = &sqAoY
+var DeleteResourceInput_Identifier = &shyPx
+
+var DeleteResourceOutput = &so3R2
+var DeleteResourceOutput_ProgressEvent = &sV9Zk
+
+var GetResourceInput = &stY1A
+var GetResourceInput_TypeName = &svchF
+var GetResourceInput_TypeVersionId = &s5Lhb
+var GetResourceInput_RoleArn = &syo7h
+var GetResourceInput_Identifier = &so7qy
+
+var GetResourceOutput = &shCkr
+var GetResourceOutput_TypeName = &sBcLM
+var GetResourceOutput_ResourceDescription = &sabPv
+
+var GetResourceRequestStatusInput = &snTR2
+var GetResourceRequestStatusInput_RequestToken = &sZ0sT
+
+var GetResourceRequestStatusOutput = &sd89d
+var GetResourceRequestStatusOutput_ProgressEvent = &sVKQw
+var GetResourceRequestStatusOutput_HooksProgressEvent = &stj4L
+
+var ListResourceRequestsInput = &sjh1h
+var ListResourceRequestsInput_MaxResults = &sDdbK
+var ListResourceRequestsInput_NextToken = &sTTid
+var ListResourceRequestsInput_ResourceRequestStatusFilter = &sOMql
+
+var ListResourceRequestsOutput = &sDHSy
+var ListResourceRequestsOutput_ResourceRequestStatusSummaries = &s7B6d
+var ListResourceRequestsOutput_NextToken = &soCpP
+
+var ListResourcesInput = &stbTa
+var ListResourcesInput_TypeName = &sHgGA
+var ListResourcesInput_TypeVersionId = &s722i
+var ListResourcesInput_RoleArn = &sVRXS
+var ListResourcesInput_NextToken = &sjno3
+var ListResourcesInput_MaxResults = &sBfNz
+var ListResourcesInput_ResourceModel = &swN1M
+
+var ListResourcesOutput = &sqE7O
+var ListResourcesOutput_TypeName = &s1FJZ
+var ListResourcesOutput_ResourceDescriptions = &soym9
+var ListResourcesOutput_NextToken = &scKxi
+
+var UpdateResourceInput = &sQ8bO
+var UpdateResourceInput_TypeName = &sdOrS
+var UpdateResourceInput_TypeVersionId = &s4sAW
+var UpdateResourceInput_RoleArn = &sLi3C
+var UpdateResourceInput_ClientToken = &sdZSW
+var UpdateResourceInput_Identifier = &s50hg
+var UpdateResourceInput_PatchDocument = &sboSP
+
+var UpdateResourceOutput = &svsNZ
+var UpdateResourceOutput_ProgressEvent = &s5isV
+
+var CloudApiService = &smithy.ServiceSchema{Schema: &sbjaB, Version: "2021-09-30"}

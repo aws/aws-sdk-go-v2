@@ -1,4 +1,4 @@
 200
 Content-Type: application/json
 
-{"CipherText":"__CipherText__","KeyArn":"__KeyArn__","KeyCheckValue":"__KeyCheckValue__"}
+{"CipherText":"__CipherText__","KeyArn":"__KeyArn__","KeyCheckValue":"__KeyCheckValue__","RandomValue":"__RandomValue__"}

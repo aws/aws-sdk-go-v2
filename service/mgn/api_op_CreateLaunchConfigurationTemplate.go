@@ -55,6 +55,9 @@ type CreateLaunchConfigurationTemplateInput struct {
 	// Configure Licensing.
 	Licensing *types.Licensing
 
+	// Launch configuration template map auto tagging key.
+	MapAutoTaggingKey *string
+
 	// Launch configuration template map auto tagging MPE ID.
 	MapAutoTaggingMpeID *string
 
@@ -117,6 +120,9 @@ func (v *CreateLaunchConfigurationTemplateInput) SerializeMembers(s smithy.Shape
 		v.Licensing.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MapAutoTaggingKey != nil {
+		s.WriteString(schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingKey, *v.MapAutoTaggingKey)
+	}
 	if v.MapAutoTaggingMpeID != nil {
 		s.WriteString(schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingMpeID, *v.MapAutoTaggingMpeID)
 	}
@@ -136,7 +142,9 @@ func (v *CreateLaunchConfigurationTemplateInput) SerializeMembers(s smithy.Shape
 	if v.SmallVolumeMaxSize != 0 {
 		s.WriteInt64(schemas.CreateLaunchConfigurationTemplateRequest_smallVolumeMaxSize, v.SmallVolumeMaxSize)
 	}
-	serializeTagsMap(s, schemas.CreateLaunchConfigurationTemplateRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateLaunchConfigurationTemplateRequest_tags, v.Tags)
+	}
 	if v.TargetInstanceTypeRightSizingMethod != "" {
 		s.WriteString(schemas.CreateLaunchConfigurationTemplateRequest_targetInstanceTypeRightSizingMethod, string(v.TargetInstanceTypeRightSizingMethod))
 	}
@@ -179,6 +187,9 @@ func (v *CreateLaunchConfigurationTemplateInput) Deserialize(d smithy.ShapeDeser
 		case schemas.CreateLaunchConfigurationTemplateRequest_licensing:
 			v.Licensing = &types.Licensing{}
 			return v.Licensing.Deserialize(d)
+		case schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingKey:
+			v.MapAutoTaggingKey = new(string)
+			return d.ReadString(schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingKey, v.MapAutoTaggingKey)
 		case schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingMpeID:
 			v.MapAutoTaggingMpeID = new(string)
 			return d.ReadString(schemas.CreateLaunchConfigurationTemplateRequest_mapAutoTaggingMpeID, v.MapAutoTaggingMpeID)
@@ -246,6 +257,9 @@ type CreateLaunchConfigurationTemplateOutput struct {
 
 	// Configure Licensing.
 	Licensing *types.Licensing
+
+	// Launch configuration template map auto tagging key.
+	MapAutoTaggingKey *string
 
 	// Launch configuration template map auto tagging MPE ID.
 	MapAutoTaggingMpeID *string
@@ -321,6 +335,9 @@ func (v *CreateLaunchConfigurationTemplateOutput) SerializeMembers(s smithy.Shap
 		v.Licensing.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MapAutoTaggingKey != nil {
+		s.WriteString(schemas.LaunchConfigurationTemplate_mapAutoTaggingKey, *v.MapAutoTaggingKey)
+	}
 	if v.MapAutoTaggingMpeID != nil {
 		s.WriteString(schemas.LaunchConfigurationTemplate_mapAutoTaggingMpeID, *v.MapAutoTaggingMpeID)
 	}
@@ -340,7 +357,9 @@ func (v *CreateLaunchConfigurationTemplateOutput) SerializeMembers(s smithy.Shap
 	if v.SmallVolumeMaxSize != 0 {
 		s.WriteInt64(schemas.LaunchConfigurationTemplate_smallVolumeMaxSize, v.SmallVolumeMaxSize)
 	}
-	serializeTagsMap(s, schemas.LaunchConfigurationTemplate_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.LaunchConfigurationTemplate_tags, v.Tags)
+	}
 	if v.TargetInstanceTypeRightSizingMethod != "" {
 		s.WriteString(schemas.LaunchConfigurationTemplate_targetInstanceTypeRightSizingMethod, string(v.TargetInstanceTypeRightSizingMethod))
 	}
@@ -392,6 +411,9 @@ func (v *CreateLaunchConfigurationTemplateOutput) Deserialize(d smithy.ShapeDese
 		case schemas.LaunchConfigurationTemplate_licensing:
 			v.Licensing = &types.Licensing{}
 			return v.Licensing.Deserialize(d)
+		case schemas.LaunchConfigurationTemplate_mapAutoTaggingKey:
+			v.MapAutoTaggingKey = new(string)
+			return d.ReadString(schemas.LaunchConfigurationTemplate_mapAutoTaggingKey, v.MapAutoTaggingKey)
 		case schemas.LaunchConfigurationTemplate_mapAutoTaggingMpeID:
 			v.MapAutoTaggingMpeID = new(string)
 			return d.ReadString(schemas.LaunchConfigurationTemplate_mapAutoTaggingMpeID, v.MapAutoTaggingMpeID)

@@ -195,7 +195,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Associates the specified origination identity with a pool.</p> <p>If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.</p> <p>If the origination identity configuration doesn't match the pool's configuration, an error is returned.</p>"
+                "smithy.api#documentation": "<p>Associates the specified origination identity with a pool.</p> <p>If the origination identity is a phone number or an Amazon Web Services RCS Agent and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.</p> <p>If the origination identity configuration doesn't match the pool's configuration, an error is returned.</p>"
             }
         },
         "com.amazonaws.pinpointsmsvoicev2#AssociateOriginationIdentityRequest": {
@@ -211,7 +211,7 @@
                 "OriginationIdentity": {
                     "target": "com.amazonaws.pinpointsmsvoicev2#PhoneOrSenderIdOrArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>",
+                        "smithy.api#documentation": "<p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn, and <a>DescribeRcsAgents</a> to get the Amazon Web Services RCS Agent ARN.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>",
                         "smithy.api#required": {}
                     }
                 },
@@ -493,6 +493,12 @@
                         "smithy.api#documentation": "<p>The phone number that you want to retrieve information about. You can provide the phone number in various formats including special characters such as parentheses, brackets, spaces, hyphens, periods, and commas. The service automatically converts the input to E164 format for processing.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "EnableCleansing": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the service cleanses the phone number that you provide. When set to <code>true</code>, the service normalizes the phone number according to the destination country's national numbering plan and dialing rules. The service returns the cleansed number in E.164 format in the <code>E164PhoneNumber</code> field and returns the number that you provided in the <code>OriginalPhoneNumber</code> field.</p>"
+                    }
                 }
             },
             "traits": {
@@ -548,8 +554,14 @@
                 "PhoneNumberType": {
                     "target": "com.amazonaws.pinpointsmsvoicev2#PhoneNumberType",
                     "traits": {
-                        "smithy.api#documentation": "<p>Describes the type of phone number. Valid values are: MOBILE, LANDLINE, OTHER, and INVALID. Avoid sending SMS or voice messages to INVALID phone numbers, as these numbers are unlikely to belong to actual recipients.</p>",
+                        "smithy.api#documentation": "<p>Describes the type of phone number. Valid values are: MOBILE, LANDLINE, VOIP, PREPAID, OTHER, and INVALID. Avoid sending SMS or voice messages to INVALID phone numbers, as these numbers are unlikely to belong to actual recipients.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "OriginalPhoneNumber": {
+                    "target": "com.amazonaws.pinpointsmsvoicev2#CarrierLookupInputPhoneNumberType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The phone number exactly as you supplied it in the request. This field is returned only when you set <code>EnableCleansing</code> to <code>true</code>, the phone number was cleansed, and a normalized E.164 phone number was returned in the <code>E164PhoneNumber</code> field.</p>"
                     }
                 }
             },
@@ -1889,7 +1901,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p> <p>The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false.</p> <p>If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.</p>"
+                "smithy.api#documentation": "<p>Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account.</p> <p>The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false.</p> <p>A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If the origination identity you specify already belongs to another pool, this operation returns an error. A sender ID can belong to multiple pools.</p>"
             }
         },
         "com.amazonaws.pinpointsmsvoicev2#CreatePoolRequest": {
@@ -8239,7 +8251,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Search available phone numbers from aggregator inventory, optionally filtered by pattern.\nIf NumberPreference is omitted, returns unfiltered available numbers.\nReturns empty list (not an exception) when no numbers match.\nResourceNotFoundException is thrown only for invalid RegistrationId (campaign not found).",
+                "smithy.api#documentation": "<p>Retrieves a list of phone numbers that are available to request, based on the country, capabilities, and number type that you specify. You can optionally provide a number preference to return only numbers that match a specific digit pattern.</p> <p>If no numbers match your search, this operation returns an empty list rather than an error. This operation currently supports only <code>TEN_DLC</code> number types in the <code>US</code>.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "ListAvailablePhoneNumbers",
@@ -8321,7 +8333,7 @@
                 "NumberPreference": {
                     "target": "com.amazonaws.pinpointsmsvoicev2#NumberPreferenceList",
                     "traits": {
-                        "smithy.api#documentation": "Optional. If omitted, returns unfiltered available numbers.\nMax 1 element for List API."
+                        "smithy.api#documentation": "<p>An optional selection preference used to return only phone numbers that match a specific digit pattern, such as numbers that start with, end with, or contain a particular sequence. You can specify at most one preference. Number preferences apply only to <code>TEN_DLC</code> numbers in the <code>US</code>.</p>"
                     }
                 },
                 "NextToken": {
@@ -9792,7 +9804,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A single number preference — specifies a pattern type and filter value."
+                "smithy.api#documentation": "<p>A single number preference that specifies how to match available phone numbers. Each preference pairs a match type with one or more filter values.</p>"
             }
         },
         "com.amazonaws.pinpointsmsvoicev2#NumberPreferenceList": {
@@ -10326,6 +10338,12 @@
                         "smithy.api#documentation": "<p>The messaging limits that apply to the phone number, including the per-capability send rates and any advisory per-provider daily message caps.</p>"
                     }
                 },
+                "PricingTier": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pricing model.</p>"
+                    }
+                },
                 "CreatedTimestamp": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
@@ -10355,6 +10373,14 @@
                     {
                         "value": "LANDLINE",
                         "name": "LANDLINE"
+                    },
+                    {
+                        "value": "VOIP",
+                        "name": "VOIP"
+                    },
+                    {
+                        "value": "PREPAID",
+                        "name": "PREPAID"
                     },
                     {
                         "value": "OTHER",
@@ -14631,6 +14657,10 @@
                         "name": "REQUIRES_UPDATES"
                     },
                     {
+                        "value": "ARCHIVED",
+                        "name": "ARCHIVED"
+                    },
+                    {
                         "value": "CLOSED",
                         "name": "CLOSED"
                     },
@@ -14941,6 +14971,10 @@
                     {
                         "value": "REQUIRES_OFFLINE_REVIEW",
                         "name": "REQUIRES_OFFLINE_REVIEW"
+                    },
+                    {
+                        "value": "PARTIALLY_APPROVED",
+                        "name": "PARTIALLY_APPROVED"
                     }
                 ]
             }
@@ -17023,6 +17057,12 @@
                     "target": "com.amazonaws.pinpointsmsvoicev2#MessagingLimits",
                     "traits": {
                         "smithy.api#documentation": "<p>The messaging limits that apply to the sender ID, including the per-capability send rates.</p>"
+                    }
+                },
+                "PricingTier": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The pricing model.</p>"
                     }
                 }
             },

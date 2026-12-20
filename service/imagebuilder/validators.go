@@ -1513,6 +1513,21 @@ func validateAutoDisablePolicy(v *types.AutoDisablePolicy) error {
 	}
 }
 
+func validateAutoScalingGroupConfiguration(v *types.AutoScalingGroupConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AutoScalingGroupConfiguration"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateComponentConfiguration(v *types.ComponentConfiguration) error {
 	if v == nil {
 		return nil
@@ -1681,6 +1696,23 @@ func validateFastLaunchConfigurationList(v []types.FastLaunchConfiguration) erro
 	for i := range v {
 		if err := validateFastLaunchConfiguration(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateImageScanningConfiguration(v *types.ImageScanningConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ImageScanningConfiguration"}
+	if v.ScanResultCondition != nil {
+		if err := validateScanResultCondition(v.ScanResultCondition); err != nil {
+			invalidParams.AddNested("ScanResultCondition", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1907,6 +1939,25 @@ func validateLifecyclePolicyResourceSelectionRecipes(v []types.LifecyclePolicyRe
 	}
 }
 
+func validateParentInstanceConfiguration(v *types.ParentInstanceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ParentInstanceConfiguration"}
+	if v.AutoScalingGroup == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AutoScalingGroup"))
+	} else if v.AutoScalingGroup != nil {
+		if err := validateAutoScalingGroupConfiguration(v.AutoScalingGroup); err != nil {
+			invalidParams.AddNested("AutoScalingGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateResourceStateUpdateExclusionRules(v *types.ResourceStateUpdateExclusionRules) error {
 	if v == nil {
 		return nil
@@ -1937,6 +1988,21 @@ func validateS3ExportConfiguration(v *types.S3ExportConfiguration) error {
 	}
 	if v.S3Bucket == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("S3Bucket"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScanResultCondition(v *types.ScanResultCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScanResultCondition"}
+	if len(v.MaximumSeverityLabel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MaximumSeverityLabel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2234,6 +2300,11 @@ func validateOpCreateImageInput(v *CreateImageInput) error {
 	if v.ClientToken == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClientToken"))
 	}
+	if v.ImageScanningConfiguration != nil {
+		if err := validateImageScanningConfiguration(v.ImageScanningConfiguration); err != nil {
+			invalidParams.AddNested("ImageScanningConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Workflows != nil {
 		if err := validateWorkflowConfigurationList(v.Workflows); err != nil {
 			invalidParams.AddNested("Workflows", err.(smithy.InvalidParamsError))
@@ -2264,6 +2335,11 @@ func validateOpCreateImagePipelineInput(v *CreateImagePipelineInput) error {
 	}
 	if v.ClientToken == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClientToken"))
+	}
+	if v.ImageScanningConfiguration != nil {
+		if err := validateImageScanningConfiguration(v.ImageScanningConfiguration); err != nil {
+			invalidParams.AddNested("ImageScanningConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Workflows != nil {
 		if err := validateWorkflowConfigurationList(v.Workflows); err != nil {
@@ -2316,6 +2392,11 @@ func validateOpCreateInfrastructureConfigurationInput(v *CreateInfrastructureCon
 	}
 	if v.InstanceProfileName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("InstanceProfileName"))
+	}
+	if v.ParentInstance != nil {
+		if err := validateParentInstanceConfiguration(v.ParentInstance); err != nil {
+			invalidParams.AddNested("ParentInstance", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.ClientToken == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClientToken"))
@@ -3244,6 +3325,11 @@ func validateOpUpdateImagePipelineInput(v *UpdateImagePipelineInput) error {
 	if v.ClientToken == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClientToken"))
 	}
+	if v.ImageScanningConfiguration != nil {
+		if err := validateImageScanningConfiguration(v.ImageScanningConfiguration); err != nil {
+			invalidParams.AddNested("ImageScanningConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Workflows != nil {
 		if err := validateWorkflowConfigurationList(v.Workflows); err != nil {
 			invalidParams.AddNested("Workflows", err.(smithy.InvalidParamsError))
@@ -3266,6 +3352,11 @@ func validateOpUpdateInfrastructureConfigurationInput(v *UpdateInfrastructureCon
 	}
 	if v.InstanceProfileName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("InstanceProfileName"))
+	}
+	if v.ParentInstance != nil {
+		if err := validateParentInstanceConfiguration(v.ParentInstance); err != nil {
+			invalidParams.AddNested("ParentInstance", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.ClientToken == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClientToken"))

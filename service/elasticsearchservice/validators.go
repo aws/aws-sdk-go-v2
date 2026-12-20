@@ -750,6 +750,26 @@ func (m *validateOpStartElasticsearchServiceSoftwareUpdate) HandleInitialize(ctx
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateClone struct {
+}
+
+func (*validateOpUpdateClone) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateClone) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateCloneInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateCloneInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateElasticsearchDomainConfig struct {
 }
 
@@ -978,6 +998,10 @@ func addOpStartElasticsearchServiceSoftwareUpdateValidationMiddleware(stack *mid
 	return stack.Initialize.Add(&validateOpStartElasticsearchServiceSoftwareUpdate{}, middleware.After)
 }
 
+func addOpUpdateCloneValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateClone{}, middleware.After)
+}
+
 func addOpUpdateElasticsearchDomainConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateElasticsearchDomainConfig{}, middleware.After)
 }
@@ -1026,6 +1050,21 @@ func validateAutomatedSnapshotPauseRequestOptions(v *types.AutomatedSnapshotPaus
 	}
 }
 
+func validateCatalogOptions(v *types.CatalogOptions) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CatalogOptions"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateColdStorageOptions(v *types.ColdStorageOptions) error {
 	if v == nil {
 		return nil
@@ -1041,11 +1080,41 @@ func validateColdStorageOptions(v *types.ColdStorageOptions) error {
 	}
 }
 
+func validateCutoverRequestOptions(v *types.CutoverRequestOptions) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CutoverRequestOptions"}
+	if len(v.Target) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDeploymentStrategyOptions(v *types.DeploymentStrategyOptions) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DeploymentStrategyOptions"}
+	if len(v.DeploymentStrategy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentStrategy"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDeploymentStrategyOverrideOptions(v *types.DeploymentStrategyOverrideOptions) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeploymentStrategyOverrideOptions"}
 	if len(v.DeploymentStrategy) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("DeploymentStrategy"))
 	}
@@ -1150,6 +1219,21 @@ func validateTagList(v []types.Tag) error {
 		if err := validateTag(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTrafficSplitRequestOptions(v *types.TrafficSplitRequestOptions) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TrafficSplitRequestOptions"}
+	if len(v.Strategy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Strategy"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1272,6 +1356,11 @@ func validateOpCreateElasticsearchDomainInput(v *CreateElasticsearchDomainInput)
 	if v.ElasticsearchClusterConfig != nil {
 		if err := validateElasticsearchClusterConfig(v.ElasticsearchClusterConfig); err != nil {
 			invalidParams.AddNested("ElasticsearchClusterConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CatalogOptions != nil {
+		if err := validateCatalogOptions(v.CatalogOptions); err != nil {
+			invalidParams.AddNested("CatalogOptions", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.AdvancedSecurityOptions != nil {
@@ -1789,6 +1878,31 @@ func validateOpStartElasticsearchServiceSoftwareUpdateInput(v *StartElasticsearc
 	}
 }
 
+func validateOpUpdateCloneInput(v *UpdateCloneInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateCloneInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.TrafficSplitOptions != nil {
+		if err := validateTrafficSplitRequestOptions(v.TrafficSplitOptions); err != nil {
+			invalidParams.AddNested("TrafficSplitOptions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CutoverOptions != nil {
+		if err := validateCutoverRequestOptions(v.CutoverOptions); err != nil {
+			invalidParams.AddNested("CutoverOptions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateElasticsearchDomainConfigInput(v *UpdateElasticsearchDomainConfigInput) error {
 	if v == nil {
 		return nil
@@ -1800,6 +1914,11 @@ func validateOpUpdateElasticsearchDomainConfigInput(v *UpdateElasticsearchDomain
 	if v.ElasticsearchClusterConfig != nil {
 		if err := validateElasticsearchClusterConfig(v.ElasticsearchClusterConfig); err != nil {
 			invalidParams.AddNested("ElasticsearchClusterConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CatalogOptions != nil {
+		if err := validateCatalogOptions(v.CatalogOptions); err != nil {
+			invalidParams.AddNested("CatalogOptions", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.AdvancedSecurityOptions != nil {
@@ -1870,6 +1989,11 @@ func validateOpUpgradeElasticsearchDomainInput(v *UpgradeElasticsearchDomainInpu
 	}
 	if v.TargetVersion == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TargetVersion"))
+	}
+	if v.DeploymentStrategyOptions != nil {
+		if err := validateDeploymentStrategyOverrideOptions(v.DeploymentStrategyOptions); err != nil {
+			invalidParams.AddNested("DeploymentStrategyOptions", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -69,8 +69,6 @@ func (v *GetJobInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Mixin that adds an optional ARN field to response structures. Apply to
-// SummaryMixins (flows into Get, Summary, and BatchGet) and Create outputs.
 type GetJobOutput struct {
 
 	// The date and time the resource was created.
@@ -118,7 +116,8 @@ type GetJobOutput struct {
 	// of this field.
 	Description *string
 
-	// The date and time the resource ended running.
+	// The date and time the resource ended running. Returned only when the job has
+	// finished.
 	EndedAt *time.Time
 
 	// The number of task failures before the job stops running and is marked as FAILED
@@ -142,7 +141,8 @@ type GetJobOutput struct {
 	// The job ID for the source job.
 	SourceJobId *string
 
-	// The date and time the resource started running.
+	// The date and time the resource started running. Requeuing the job doesn't
+	// change this value.
 	StartedAt *time.Time
 
 	// The storage profile ID associated with the job.
@@ -160,7 +160,8 @@ type GetJobOutput struct {
 	// The number of tasks running on the job.
 	TaskRunStatusCounts map[string]int32
 
-	// The date and time the resource was updated.
+	// The date and time the resource was updated. Task status changes don't update
+	// this value.
 	UpdatedAt *time.Time
 
 	// The user or system that updated this resource.
@@ -217,7 +218,9 @@ func (v *GetJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetJobResponse_name, *v.Name)
 	}
-	serializeJobParameters(s, schemas.GetJobResponse_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeJobParameters(s, schemas.GetJobResponse_parameters, v.Parameters)
+	}
 	if v.Priority != nil {
 		s.WriteInt32(schemas.GetJobResponse_priority, *v.Priority)
 	}
@@ -239,7 +242,9 @@ func (v *GetJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.GetJobResponse_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.GetJobResponse_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.GetJobResponse_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GetJobResponse_updatedAt, *v.UpdatedAt)
 	}

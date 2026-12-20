@@ -141,6 +141,34 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_AssociateRepositories(t *testing.T) {
+	want := &AssociateRepositoriesOutput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.AssociateRepositoriesResponse, schemas.AssociateRepositoriesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateRepositories.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	want := &BatchCheckLayerAvailabilityOutput{
 		Layers: []types.Layer{
@@ -245,6 +273,7 @@ func TestUpdateResponseSnapshot_CompleteLayerUpload(t *testing.T) {
 	want := &CompleteLayerUploadOutput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigest:    ptr.String("__LayerDigest__"),
 	}
@@ -268,14 +297,29 @@ func TestUpdateResponseSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
-func TestUpdateResponseSnapshot_CreateRepository(t *testing.T) {
-	want := &CreateRepositoryOutput{
-		Repository: &types.Repository{
+func TestUpdateResponseSnapshot_CreatePremiumRepository(t *testing.T) {
+	want := &CreatePremiumRepositoryOutput{
+		PremiumRepository: &types.PremiumRepository{
 			RepositoryArn:  ptr.String("__RepositoryArn__"),
 			RegistryId:     ptr.String("__RegistryId__"),
 			RepositoryName: ptr.String("__RepositoryName__"),
 			RepositoryUri:  ptr.String("__RepositoryUri__"),
 			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			MarketplaceProducts: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+			State: types.RepositoryState("DRAFT"),
 		},
 		CatalogData: &types.RepositoryCatalogData{
 			Description: ptr.String("__Description__"),
@@ -291,6 +335,85 @@ func TestUpdateResponseSnapshot_CreateRepository(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePremiumRepository, schemas.CreatePremiumRepositoryResponse, schemas.CreatePremiumRepositoryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreatePremiumRepository.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateRepository(t *testing.T) {
+	want := &CreateRepositoryOutput{
+		Repository: &types.Repository{
+			RepositoryArn:  ptr.String("__RepositoryArn__"),
+			RegistryId:     ptr.String("__RegistryId__"),
+			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryUri:  ptr.String("__RepositoryUri__"),
+			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+		},
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -313,6 +436,77 @@ func TestUpdateResponseSnapshot_CreateRepository(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeletePremiumRepository(t *testing.T) {
+	want := &DeletePremiumRepositoryOutput{
+		PremiumRepository: &types.PremiumRepository{
+			RepositoryArn:  ptr.String("__RepositoryArn__"),
+			RegistryId:     ptr.String("__RegistryId__"),
+			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryUri:  ptr.String("__RepositoryUri__"),
+			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			MarketplaceProducts: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+			State: types.RepositoryState("DRAFT"),
+		},
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DeletePremiumRepository, schemas.DeletePremiumRepositoryResponse, schemas.DeletePremiumRepositoryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeletePremiumRepository.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	want := &DeletePremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DeletePremiumRepositoryPolicy, schemas.DeletePremiumRepositoryPolicyResponse, schemas.DeletePremiumRepositoryPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeletePremiumRepositoryPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteRepository(t *testing.T) {
 	want := &DeleteRepositoryOutput{
 		Repository: &types.Repository{
@@ -321,6 +515,16 @@ func TestUpdateResponseSnapshot_DeleteRepository(t *testing.T) {
 			RepositoryName: ptr.String("__RepositoryName__"),
 			RepositoryUri:  ptr.String("__RepositoryUri__"),
 			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -369,6 +573,465 @@ func TestUpdateResponseSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	want := &DescribeEntitledImageTagsOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageTagDetails: []types.EntitledImageTagDetail{
+			{
+				ImageTag:  ptr.String("__ImageTag__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageDetail: &types.ReferencedImageDetail{
+					ImageDigest:            ptr.String("__ImageDigest__"),
+					ImageSizeInBytes:       ptr.Int64(1),
+					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				ImageTag:  ptr.String("__ImageTag__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageDetail: &types.ReferencedImageDetail{
+					ImageDigest:            ptr.String("__ImageDigest__"),
+					ImageSizeInBytes:       ptr.Int64(1),
+					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeEntitledImageTags, schemas.DescribeEntitledImageTagsResponse, schemas.DescribeEntitledImageTagsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeEntitledImageTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeEntitledImages(t *testing.T) {
+	want := &DescribeEntitledImagesOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageDetails: []types.EntitledImageDetail{
+			{
+				RepositoryName: ptr.String("__RepositoryName__"),
+				ImageDigest:    ptr.String("__ImageDigest__"),
+				ImageTags: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ImageSizeInBytes:       ptr.Int64(1),
+				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				RepositoryName: ptr.String("__RepositoryName__"),
+				ImageDigest:    ptr.String("__ImageDigest__"),
+				ImageTags: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ImageSizeInBytes:       ptr.Int64(1),
+				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeEntitledImages, schemas.DescribeEntitledImagesResponse, schemas.DescribeEntitledImagesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeEntitledImages.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	want := &DescribeEntitledRepositoriesOutput{
+		Repositories: []types.EntitledRepository{
+			{
+				RegistryAlias:        ptr.String("__RegistryAlias__"),
+				RepositoryName:       ptr.String("__RepositoryName__"),
+				RepositoryArn:        ptr.String("__RepositoryArn__"),
+				RepositoryUri:        ptr.String("__RepositoryUri__"),
+				State:                types.RepositoryState("DRAFT"),
+				EntitledViaProductId: ptr.String("__EntitledViaProductId__"),
+				RegistryDisplayName:  ptr.String("__RegistryDisplayName__"),
+			},
+			{
+				RegistryAlias:        ptr.String("__RegistryAlias__"),
+				RepositoryName:       ptr.String("__RepositoryName__"),
+				RepositoryArn:        ptr.String("__RepositoryArn__"),
+				RepositoryUri:        ptr.String("__RepositoryUri__"),
+				State:                types.RepositoryState("DRAFT"),
+				EntitledViaProductId: ptr.String("__EntitledViaProductId__"),
+				RegistryDisplayName:  ptr.String("__RegistryDisplayName__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeEntitledRepositories, schemas.DescribeEntitledRepositoriesResponse, schemas.DescribeEntitledRepositoriesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeEntitledRepositories.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeImageScanFindings(t *testing.T) {
+	want := &DescribeImageScanFindingsOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		ImageScanStatus: &types.ImageScanStatus{
+			Status:      types.ScanStatus("FAILED"),
+			Description: ptr.String("__Description__"),
+		},
+		ImageScanFindings: &types.ImageScanFindings{
+			ImageScanCompletedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VulnerabilitySourceUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			FindingSeverityCounts: map[string]int32{
+				"key0": 1,
+			},
+			Findings: []types.ImageScanFinding{
+				{
+					AwsAccountId:    ptr.String("__AwsAccountId__"),
+					FindingId:       ptr.String("__FindingId__"),
+					Description:     ptr.String("__Description__"),
+					FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LastObservedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					PackageVulnerabilityDetails: &types.PackageVulnerabilityDetails{
+						Cvss: []types.CvssScore{
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+						},
+						ReferenceUrls: []string{
+							"__Member__",
+							"__Member__",
+						},
+						RelatedVulnerabilities: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Source:          ptr.String("__Source__"),
+						SourceUrl:       ptr.String("__SourceUrl__"),
+						VendorCreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VendorSeverity:  ptr.String("__VendorSeverity__"),
+						VendorUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VulnerabilityId: ptr.String("__VulnerabilityId__"),
+						VulnerablePackages: []types.VulnerablePackage{
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+						},
+					},
+					Remediation: &types.Remediation{
+						Recommendation: &types.Recommendation{
+							Url:  ptr.String("__Url__"),
+							Text: ptr.String("__Text__"),
+						},
+					},
+					Resources: []types.Resource{
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+					},
+					Score: 1.0,
+					ScoreDetails: &types.ScoreDetails{
+						Cvss: &types.CvssScoreDetails{
+							Adjustments: []types.CvssScoreAdjustment{
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+							},
+							Score:         1.0,
+							ScoreSource:   ptr.String("__ScoreSource__"),
+							ScoringVector: ptr.String("__ScoringVector__"),
+							Version:       ptr.String("__Version__"),
+						},
+					},
+					Severity:         ptr.String("__Severity__"),
+					Status:           ptr.String("__Status__"),
+					Title:            ptr.String("__Title__"),
+					Type:             ptr.String("__Type__"),
+					UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					FixAvailable:     ptr.String("__FixAvailable__"),
+					ExploitAvailable: ptr.String("__ExploitAvailable__"),
+				},
+				{
+					AwsAccountId:    ptr.String("__AwsAccountId__"),
+					FindingId:       ptr.String("__FindingId__"),
+					Description:     ptr.String("__Description__"),
+					FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LastObservedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					PackageVulnerabilityDetails: &types.PackageVulnerabilityDetails{
+						Cvss: []types.CvssScore{
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+						},
+						ReferenceUrls: []string{
+							"__Member__",
+							"__Member__",
+						},
+						RelatedVulnerabilities: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Source:          ptr.String("__Source__"),
+						SourceUrl:       ptr.String("__SourceUrl__"),
+						VendorCreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VendorSeverity:  ptr.String("__VendorSeverity__"),
+						VendorUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VulnerabilityId: ptr.String("__VulnerabilityId__"),
+						VulnerablePackages: []types.VulnerablePackage{
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+						},
+					},
+					Remediation: &types.Remediation{
+						Recommendation: &types.Recommendation{
+							Url:  ptr.String("__Url__"),
+							Text: ptr.String("__Text__"),
+						},
+					},
+					Resources: []types.Resource{
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+					},
+					Score: 1.0,
+					ScoreDetails: &types.ScoreDetails{
+						Cvss: &types.CvssScoreDetails{
+							Adjustments: []types.CvssScoreAdjustment{
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+							},
+							Score:         1.0,
+							ScoreSource:   ptr.String("__ScoreSource__"),
+							ScoringVector: ptr.String("__ScoringVector__"),
+							Version:       ptr.String("__Version__"),
+						},
+					},
+					Severity:         ptr.String("__Severity__"),
+					Status:           ptr.String("__Status__"),
+					Title:            ptr.String("__Title__"),
+					Type:             ptr.String("__Type__"),
+					UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					FixAvailable:     ptr.String("__FixAvailable__"),
+					ExploitAvailable: ptr.String("__ExploitAvailable__"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeImageScanFindings, schemas.DescribeImageScanFindingsResponse, schemas.DescribeImageScanFindingsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeImageScanFindings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeImageTags(t *testing.T) {
 	want := &DescribeImageTagsOutput{
 		ImageTagDetails: []types.ImageTagDetail{
@@ -381,6 +1044,8 @@ func TestUpdateResponseSnapshot_DescribeImageTags(t *testing.T) {
 					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
 			{
@@ -392,6 +1057,8 @@ func TestUpdateResponseSnapshot_DescribeImageTags(t *testing.T) {
 					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
 		},
@@ -423,6 +1090,7 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 			{
 				RegistryId:     ptr.String("__RegistryId__"),
 				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryType: types.RepositoryType("FREE"),
 				ImageDigest:    ptr.String("__ImageDigest__"),
 				ImageTags: []string{
 					"__Member__",
@@ -432,10 +1100,14 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				RegistryId:     ptr.String("__RegistryId__"),
 				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryType: types.RepositoryType("FREE"),
 				ImageDigest:    ptr.String("__ImageDigest__"),
 				ImageTags: []string{
 					"__Member__",
@@ -445,6 +1117,9 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -465,6 +1140,76 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeImages.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribePremiumRepositories(t *testing.T) {
+	want := &DescribePremiumRepositoriesOutput{
+		Repositories: []types.PremiumRepository{
+			{
+				RepositoryArn:  ptr.String("__RepositoryArn__"),
+				RegistryId:     ptr.String("__RegistryId__"),
+				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryUri:  ptr.String("__RepositoryUri__"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MarketplaceProducts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
+				State: types.RepositoryState("DRAFT"),
+			},
+			{
+				RepositoryArn:  ptr.String("__RepositoryArn__"),
+				RegistryId:     ptr.String("__RegistryId__"),
+				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryUri:  ptr.String("__RepositoryUri__"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MarketplaceProducts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
+				State: types.RepositoryState("DRAFT"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribePremiumRepositories, schemas.DescribePremiumRepositoriesResponse, schemas.DescribePremiumRepositoriesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribePremiumRepositories.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -491,6 +1236,8 @@ func TestUpdateResponseSnapshot_DescribeRegistries(t *testing.T) {
 						DefaultRegistryAlias: true,
 					},
 				},
+				PremiumStatus:      types.RegistryPremiumStatus("ENABLED"),
+				PremiumRegistryUri: ptr.String("__PremiumRegistryUri__"),
 			},
 			{
 				RegistryId:  ptr.String("__RegistryId__"),
@@ -511,6 +1258,8 @@ func TestUpdateResponseSnapshot_DescribeRegistries(t *testing.T) {
 						DefaultRegistryAlias: true,
 					},
 				},
+				PremiumStatus:      types.RegistryPremiumStatus("ENABLED"),
+				PremiumRegistryUri: ptr.String("__PremiumRegistryUri__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -544,6 +1293,16 @@ func TestUpdateResponseSnapshot_DescribeRepositories(t *testing.T) {
 				RepositoryName: ptr.String("__RepositoryName__"),
 				RepositoryUri:  ptr.String("__RepositoryUri__"),
 				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
 			},
 			{
 				RepositoryArn:  ptr.String("__RepositoryArn__"),
@@ -551,6 +1310,16 @@ func TestUpdateResponseSnapshot_DescribeRepositories(t *testing.T) {
 				RepositoryName: ptr.String("__RepositoryName__"),
 				RepositoryUri:  ptr.String("__RepositoryUri__"),
 				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -571,6 +1340,34 @@ func TestUpdateResponseSnapshot_DescribeRepositories(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DescribeRepositories.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisassociateRepositories(t *testing.T) {
+	want := &DisassociateRepositoriesOutput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateRepositories, schemas.DisassociateRepositoriesResponse, schemas.DisassociateRepositoriesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateRepositories.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -602,10 +1399,115 @@ func TestUpdateResponseSnapshot_GetAuthorizationToken(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	want := &GetDownloadUrlForPublisherReportOutput{
+		ReportId:    ptr.String("__ReportId__"),
+		DownloadUrl: ptr.String("__DownloadUrl__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.GetDownloadUrlForPublisherReport, schemas.GetDownloadUrlForPublisherReportResponse, schemas.GetDownloadUrlForPublisherReportResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDownloadUrlForPublisherReport.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	want := &GetPremiumRepositoryCatalogDataOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.GetPremiumRepositoryCatalogData, schemas.GetPremiumRepositoryCatalogDataResponse, schemas.GetPremiumRepositoryCatalogDataResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPremiumRepositoryCatalogData.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	want := &GetPremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.GetPremiumRepositoryPolicy, schemas.GetPremiumRepositoryPolicyResponse, schemas.GetPremiumRepositoryPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPremiumRepositoryPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetRegistryCatalogData(t *testing.T) {
 	want := &GetRegistryCatalogDataOutput{
 		RegistryCatalogData: &types.RegistryCatalogData{
 			DisplayName: ptr.String("__DisplayName__"),
+			Description: ptr.String("__Description__"),
+			LogoUrl:     ptr.String("__LogoUrl__"),
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -644,6 +1546,18 @@ func TestUpdateResponseSnapshot_GetRepositoryCatalogData(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -717,6 +1631,54 @@ func TestUpdateResponseSnapshot_InitiateLayerUpload(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListPublisherReports(t *testing.T) {
+	want := &ListPublisherReportsOutput{
+		Reports: []types.PublisherReport{
+			{
+				ReportId:    ptr.String("__ReportId__"),
+				ReportType:  types.PublisherReportType("SUMMARY"),
+				Granularity: types.PublisherReportGranularity("WEEKLY"),
+				Period: &types.PublisherReportPeriod{
+					StartDate: ptr.String("__StartDate__"),
+					EndDate:   ptr.String("__EndDate__"),
+				},
+				SizeInBytes: ptr.Int64(1),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ReportId:    ptr.String("__ReportId__"),
+				ReportType:  types.PublisherReportType("SUMMARY"),
+				Granularity: types.PublisherReportGranularity("WEEKLY"),
+				Period: &types.PublisherReportPeriod{
+					StartDate: ptr.String("__StartDate__"),
+					EndDate:   ptr.String("__EndDate__"),
+				},
+				SizeInBytes: ptr.Int64(1),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.ListPublisherReports, schemas.ListPublisherReportsResponse, schemas.ListPublisherReportsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPublisherReports.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	want := &ListTagsForResourceOutput{
 		Tags: []types.Tag{
@@ -755,12 +1717,14 @@ func TestUpdateResponseSnapshot_PutImage(t *testing.T) {
 		Image: &types.Image{
 			RegistryId:     ptr.String("__RegistryId__"),
 			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryType: types.RepositoryType("FREE"),
 			ImageId: &types.ImageIdentifier{
 				ImageDigest: ptr.String("__ImageDigest__"),
 				ImageTag:    ptr.String("__ImageTag__"),
 			},
 			ImageManifest:          ptr.String("__ImageManifest__"),
 			ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+			SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -783,10 +1747,93 @@ func TestUpdateResponseSnapshot_PutImage(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	want := &PutPremiumRepositoryCatalogDataOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.PutPremiumRepositoryCatalogData, schemas.PutPremiumRepositoryCatalogDataResponse, schemas.PutPremiumRepositoryCatalogDataResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutPremiumRepositoryCatalogData.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	want := &PutPremiumRepositoryProductsOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.PutPremiumRepositoryProducts, schemas.PutPremiumRepositoryProductsResponse, schemas.PutPremiumRepositoryProductsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutPremiumRepositoryProducts.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutRegistryCatalogData(t *testing.T) {
 	want := &PutRegistryCatalogDataOutput{
 		RegistryCatalogData: &types.RegistryCatalogData{
 			DisplayName: ptr.String("__DisplayName__"),
+			Description: ptr.String("__Description__"),
+			LogoUrl:     ptr.String("__LogoUrl__"),
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -825,6 +1872,18 @@ func TestUpdateResponseSnapshot_PutRepositoryCatalogData(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
@@ -843,6 +1902,63 @@ func TestUpdateResponseSnapshot_PutRepositoryCatalogData(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutRepositoryCatalogData.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_SetImageStatus(t *testing.T) {
+	want := &SetImageStatusOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		Status:              types.ImageStatus("ACTIVE"),
+		ScheduledDeletionAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.SetImageStatus, schemas.SetImageStatusResponse, schemas.SetImageStatusResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SetImageStatus.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	want := &SetPremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.SetPremiumRepositoryPolicy, schemas.SetPremiumRepositoryPolicyResponse, schemas.SetPremiumRepositoryPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SetPremiumRepositoryPolicy.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -869,6 +1985,33 @@ func TestUpdateResponseSnapshot_SetRepositoryPolicy(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("SetRepositoryPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_SetRepositoryState(t *testing.T) {
+	want := &SetRepositoryStateOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		State:          types.RepositoryState("DRAFT"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.SetRepositoryState, schemas.SetRepositoryStateResponse, schemas.SetRepositoryStateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SetRepositoryState.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -921,6 +2064,7 @@ func TestUpdateResponseSnapshot_UploadLayerPart(t *testing.T) {
 	want := &UploadLayerPartOutput{
 		RegistryId:       ptr.String("__RegistryId__"),
 		RepositoryName:   ptr.String("__RepositoryName__"),
+		RepositoryType:   types.RepositoryType("FREE"),
 		UploadId:         ptr.String("__UploadId__"),
 		LastByteReceived: ptr.Int64(1),
 	}
@@ -940,6 +2084,106 @@ func TestUpdateResponseSnapshot_UploadLayerPart(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UploadLayerPart.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_AssociationAlreadyExistsException(t *testing.T) {
+	want := &types.AssociationAlreadyExistsException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.AssociationAlreadyExistsException, schemas.AssociationAlreadyExistsException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("AssociationAlreadyExistsException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_AssociationNotFoundException(t *testing.T) {
+	want := &types.AssociationNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateRepositories, schemas.AssociationNotFoundException, schemas.AssociationNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("AssociationNotFoundException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.PutImage, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DeletionNotAllowedException(t *testing.T) {
+	want := &types.DeletionNotAllowedException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchDeleteImage, schemas.DeletionNotAllowedException, schemas.DeletionNotAllowedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DeletionNotAllowedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -965,6 +2209,31 @@ func TestUpdateResponseSnapshot_Error_EmptyUploadException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("EmptyUploadException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_EntitlementNotFoundException(t *testing.T) {
+	want := &types.EntitlementNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeEntitledImageTags, schemas.EntitlementNotFoundException, schemas.EntitlementNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("EntitlementNotFoundException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1024,7 +2293,7 @@ func TestUpdateResponseSnapshot_Error_ImageNotFoundException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.DescribeImages, schemas.ImageNotFoundException, schemas.ImageNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeEntitledImages, schemas.ImageNotFoundException, schemas.ImageNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1128,7 +2397,7 @@ func TestUpdateResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCheckLayerAvailability, schemas.InvalidParameterException, schemas.InvalidParameterException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.InvalidParameterException, schemas.InvalidParameterException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1153,7 +2422,7 @@ func TestUpdateResponseSnapshot_Error_InvalidTagParameterException(t *testing.T)
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateRepository, schemas.InvalidTagParameterException, schemas.InvalidTagParameterException)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePremiumRepository, schemas.InvalidTagParameterException, schemas.InvalidTagParameterException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1253,7 +2522,7 @@ func TestUpdateResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateRepository, schemas.LimitExceededException, schemas.LimitExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.LimitExceededException, schemas.LimitExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1269,6 +2538,31 @@ func TestUpdateResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("LimitExceededException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_PublisherReportNotFoundException(t *testing.T) {
+	want := &types.PublisherReportNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.GetDownloadUrlForPublisherReport, schemas.PublisherReportNotFoundException, schemas.PublisherReportNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("PublisherReportNotFoundException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1328,7 +2622,7 @@ func TestUpdateResponseSnapshot_Error_RepositoryAlreadyExistsException(t *testin
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateRepository, schemas.RepositoryAlreadyExistsException, schemas.RepositoryAlreadyExistsException)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePremiumRepository, schemas.RepositoryAlreadyExistsException, schemas.RepositoryAlreadyExistsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1353,7 +2647,7 @@ func TestUpdateResponseSnapshot_Error_RepositoryCatalogDataNotFoundException(t *
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.GetRepositoryCatalogData, schemas.RepositoryCatalogDataNotFoundException, schemas.RepositoryCatalogDataNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.GetPremiumRepositoryCatalogData, schemas.RepositoryCatalogDataNotFoundException, schemas.RepositoryCatalogDataNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1378,7 +2672,7 @@ func TestUpdateResponseSnapshot_Error_RepositoryNotEmptyException(t *testing.T) 
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.DeleteRepository, schemas.RepositoryNotEmptyException, schemas.RepositoryNotEmptyException)
+	opSchema := smithy.NewOperationSchema(schemas.DeletePremiumRepository, schemas.RepositoryNotEmptyException, schemas.RepositoryNotEmptyException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1403,7 +2697,7 @@ func TestUpdateResponseSnapshot_Error_RepositoryNotFoundException(t *testing.T) 
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCheckLayerAvailability, schemas.RepositoryNotFoundException, schemas.RepositoryNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.RepositoryNotFoundException, schemas.RepositoryNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1428,7 +2722,7 @@ func TestUpdateResponseSnapshot_Error_RepositoryPolicyNotFoundException(t *testi
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.DeleteRepositoryPolicy, schemas.RepositoryPolicyNotFoundException, schemas.RepositoryPolicyNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.DeletePremiumRepositoryPolicy, schemas.RepositoryPolicyNotFoundException, schemas.RepositoryPolicyNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1448,12 +2742,37 @@ func TestUpdateResponseSnapshot_Error_RepositoryPolicyNotFoundException(t *testi
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_ScanNotFoundException(t *testing.T) {
+	want := &types.ScanNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeImageScanFindings, schemas.ScanNotFoundException, schemas.ScanNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ScanNotFoundException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_ServerException(t *testing.T) {
 	want := &types.ServerException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCheckLayerAvailability, schemas.ServerException, schemas.ServerException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.ServerException, schemas.ServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1478,7 +2797,7 @@ func TestUpdateResponseSnapshot_Error_TooManyTagsException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateRepository, schemas.TooManyTagsException, schemas.TooManyTagsException)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePremiumRepository, schemas.TooManyTagsException, schemas.TooManyTagsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1503,7 +2822,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedCommandException(t *testing.T) 
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.SpencerFrontendService)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCheckLayerAvailability, schemas.UnsupportedCommandException, schemas.UnsupportedCommandException)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateRepositories, schemas.UnsupportedCommandException, schemas.UnsupportedCommandException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1544,6 +2863,31 @@ func TestUpdateResponseSnapshot_Error_UploadNotFoundException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("UploadNotFoundException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.SpencerFrontendService)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePremiumRepository, schemas.ValidationException, schemas.ValidationException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ValidationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

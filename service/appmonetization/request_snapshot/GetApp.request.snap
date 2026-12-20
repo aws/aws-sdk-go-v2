@@ -1,0 +1,4 @@
+GET /apps/__AppId__?scope=sandbox
+
+X-Amz-Monetization-Resource-Arn: __Identifier__
+

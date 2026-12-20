@@ -72,12 +72,11 @@ type StartTranscriptionJobInput struct {
 	// This member is required.
 	TranscriptionJobName *string
 
-	// Makes it possible to redact or flag specified personally identifiable
-	// information (PII) in your transcript. If you use ContentRedaction , you must
-	// also include the sub-parameters: RedactionOutput and RedactionType . You can
-	// optionally include PiiEntityTypes to choose which types of PII you want to
-	// redact. If you do not include PiiEntityTypes in your request, all PII is
-	// redacted.
+	// Makes it possible to redact specified personally identifiable information (PII)
+	// in your transcript. If you use ContentRedaction , you must also include the
+	// sub-parameters: RedactionOutput and RedactionType . You can optionally include
+	// PiiEntityTypes to choose which types of PII you want to redact. If you do not
+	// include PiiEntityTypes in your request, all PII is redacted.
 	ContentRedaction *types.ContentRedaction
 
 	// Enables automatic language identification in your transcription job request.
@@ -355,12 +354,18 @@ func (v *StartTranscriptionJobInput) SerializeMembers(s smithy.ShapeSerializer) 
 		v.JobExecutionSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeKMSEncryptionContextMap(s, schemas.StartTranscriptionJobRequest_KMSEncryptionContext, v.KMSEncryptionContext)
+	if v.KMSEncryptionContext != nil {
+		serializeKMSEncryptionContextMap(s, schemas.StartTranscriptionJobRequest_KMSEncryptionContext, v.KMSEncryptionContext)
+	}
 	if v.LanguageCode != "" {
 		s.WriteString(schemas.StartTranscriptionJobRequest_LanguageCode, string(v.LanguageCode))
 	}
-	serializeLanguageIdSettingsMap(s, schemas.StartTranscriptionJobRequest_LanguageIdSettings, v.LanguageIdSettings)
-	serializeLanguageOptions(s, schemas.StartTranscriptionJobRequest_LanguageOptions, v.LanguageOptions)
+	if v.LanguageIdSettings != nil {
+		serializeLanguageIdSettingsMap(s, schemas.StartTranscriptionJobRequest_LanguageIdSettings, v.LanguageIdSettings)
+	}
+	if v.LanguageOptions != nil {
+		serializeLanguageOptions(s, schemas.StartTranscriptionJobRequest_LanguageOptions, v.LanguageOptions)
+	}
 	if v.Media != nil {
 		s.WriteStruct(schemas.StartTranscriptionJobRequest_Media)
 		v.Media.SerializeMembers(s)
@@ -396,8 +401,12 @@ func (v *StartTranscriptionJobInput) SerializeMembers(s smithy.ShapeSerializer) 
 		v.Subtitles.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.StartTranscriptionJobRequest_Tags, v.Tags)
-	serializeToxicityDetection(s, schemas.StartTranscriptionJobRequest_ToxicityDetection, v.ToxicityDetection)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.StartTranscriptionJobRequest_Tags, v.Tags)
+	}
+	if v.ToxicityDetection != nil {
+		serializeToxicityDetection(s, schemas.StartTranscriptionJobRequest_ToxicityDetection, v.ToxicityDetection)
+	}
 	if v.TranscriptionJobName != nil {
 		s.WriteString(schemas.StartTranscriptionJobRequest_TranscriptionJobName, *v.TranscriptionJobName)
 	}
@@ -453,6 +462,9 @@ func (c *Client) addOperationStartTranscriptionJobMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

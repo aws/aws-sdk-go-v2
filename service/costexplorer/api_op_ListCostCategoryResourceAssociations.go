@@ -13,8 +13,13 @@ import (
 
 // Returns resource associations of all cost categories defined in the account.
 // You have the option to use CostCategoryArn to get the association for a
-// specific cost category. ListCostCategoryResourceAssociations supports
-// pagination. The request can have a MaxResults range up to 100.
+// specific cost category. For benefit level sharing, the resource ARN is
+// arn:aws:billing:::benefitlevelsharing/// or
+// arn:aws:billing:::benefitlevelsharing/credit/ . For a Reserved Instance,  is
+// the management account. For a Savings Plan, it's the account that owns the
+// Savings Plan. For benefit group sharing, the resource ARN is
+// arn:aws:billing:::benefitgroupsharing// . ListCostCategoryResourceAssociations
+// supports pagination. The request can have a MaxResults range up to 100.
 func (c *Client) ListCostCategoryResourceAssociations(ctx context.Context, params *ListCostCategoryResourceAssociationsInput, optFns ...func(*Options)) (*ListCostCategoryResourceAssociationsOutput, error) {
 	if params == nil {
 		params = &ListCostCategoryResourceAssociationsInput{}
@@ -35,7 +40,8 @@ type ListCostCategoryResourceAssociationsInput struct {
 	// The unique identifier for your cost category.
 	CostCategoryArn *string
 
-	//  The number of entries a paginated response contains.
+	//  The number of entries a paginated response contains. The default is 100. To
+	// get the next page of results, use NextToken .
 	MaxResults *int32
 
 	//  The token to retrieve the next set of results. Amazon Web Services provides
@@ -88,7 +94,9 @@ func (v *ListCostCategoryResourceAssociationsOutput) Serialize(s smithy.ShapeSer
 }
 
 func (v *ListCostCategoryResourceAssociationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCostCategoryResourceAssociations(s, schemas.ListCostCategoryResourceAssociationsResponse_CostCategoryResourceAssociations, v.CostCategoryResourceAssociations)
+	if v.CostCategoryResourceAssociations != nil {
+		serializeCostCategoryResourceAssociations(s, schemas.ListCostCategoryResourceAssociationsResponse_CostCategoryResourceAssociations, v.CostCategoryResourceAssociations)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCostCategoryResourceAssociationsResponse_NextToken, *v.NextToken)
 	}
@@ -146,7 +154,8 @@ func (c *Client) addOperationListCostCategoryResourceAssociationsMiddlewares(sta
 // ListCostCategoryResourceAssociationsPaginatorOptions is the paginator options
 // for ListCostCategoryResourceAssociations
 type ListCostCategoryResourceAssociationsPaginatorOptions struct {
-	//  The number of entries a paginated response contains.
+	//  The number of entries a paginated response contains. The default is 100. To
+	// get the next page of results, use NextToken .
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

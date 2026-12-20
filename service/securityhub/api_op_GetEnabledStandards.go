@@ -40,7 +40,8 @@ type GetEnabledStandardsInput struct {
 	NextToken *string
 
 	// A list of cloud providers to filter the enabled standards by. For example,
-	// specify Azure to return only enabled standards that evaluate Azure resources.
+	// specify Azure to return only enabled standards that evaluate Azure resources,
+	// or GCP to return only enabled standards that evaluate GCP resources.
 	Providers []types.StandardsProvider
 
 	// The list of the standards subscription ARNs for the standards to retrieve.
@@ -62,8 +63,12 @@ func (v *GetEnabledStandardsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetEnabledStandardsRequest_NextToken, *v.NextToken)
 	}
-	serializeStandardsProviders(s, schemas.GetEnabledStandardsRequest_Providers, v.Providers)
-	serializeStandardsSubscriptionArns(s, schemas.GetEnabledStandardsRequest_StandardsSubscriptionArns, v.StandardsSubscriptionArns)
+	if v.Providers != nil {
+		serializeStandardsProviders(s, schemas.GetEnabledStandardsRequest_Providers, v.Providers)
+	}
+	if v.StandardsSubscriptionArns != nil {
+		serializeStandardsSubscriptionArns(s, schemas.GetEnabledStandardsRequest_StandardsSubscriptionArns, v.StandardsSubscriptionArns)
+	}
 }
 
 type GetEnabledStandardsOutput struct {
@@ -91,7 +96,9 @@ func (v *GetEnabledStandardsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetEnabledStandardsResponse_NextToken, *v.NextToken)
 	}
-	serializeStandardsSubscriptions(s, schemas.GetEnabledStandardsResponse_StandardsSubscriptions, v.StandardsSubscriptions)
+	if v.StandardsSubscriptions != nil {
+		serializeStandardsSubscriptions(s, schemas.GetEnabledStandardsResponse_StandardsSubscriptions, v.StandardsSubscriptions)
+	}
 }
 func (v *GetEnabledStandardsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetEnabledStandardsResponse, func(s *smithy.Schema) error {

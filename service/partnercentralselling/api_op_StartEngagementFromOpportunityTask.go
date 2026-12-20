@@ -35,11 +35,12 @@ func (c *Client) StartEngagementFromOpportunityTask(ctx context.Context, params 
 	return out, nil
 }
 
+// Contains the request parameters for the StartEngagementFromOpportunityTask
+// operation.
 type StartEngagementFromOpportunityTaskInput struct {
 
-	// Indicates the level of AWS involvement in the opportunity. This field helps
-	// track AWS participation throughout the engagement, such as providing technical
-	// support, deal assistance, and sales support.
+	// Specifies the level of AWS involvement for the opportunity. The value includes
+	// the involvement type and the visibility of that involvement.
 	//
 	// This member is required.
 	AwsSubmission *types.AwsSubmission
@@ -90,9 +91,13 @@ func (v *StartEngagementFromOpportunityTaskInput) SerializeMembers(s smithy.Shap
 	if v.Identifier != nil {
 		s.WriteString(schemas.StartEngagementFromOpportunityTaskRequest_Identifier, *v.Identifier)
 	}
-	serializeTagList(s, schemas.StartEngagementFromOpportunityTaskRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.StartEngagementFromOpportunityTaskRequest_Tags, v.Tags)
+	}
 }
 
+// Contains the response that the StartEngagementFromOpportunityTask action
+// returns.
 type StartEngagementFromOpportunityTaskOutput struct {
 
 	// The identifier of the newly created Engagement. Only populated if TaskStatus is

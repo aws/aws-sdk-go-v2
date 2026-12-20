@@ -94,6 +94,7 @@
         "api_op_UpdateDirectoryConfig.go",
         "api_op_UpdateEntitlement.go",
         "api_op_UpdateFleet.go",
+        "api_op_UpdateImageBuilder.go",
         "api_op_UpdateImagePermissions.go",
         "api_op_UpdateStack.go",
         "api_op_UpdateThemeForStack.go",
@@ -120,7 +121,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/appstream",
     "unstable": false
 }

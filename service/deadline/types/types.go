@@ -24,11 +24,13 @@ import (
 //
 //   - a10g : Uses G5 instance family
 //
-//   - l4 : Uses G6 and Gr6 instance families
+//   - l4 : Uses G6, G6f, Gr6, and Gr6f instance families
 //
 //   - l40s : Uses G6e instance family
 //
 //   - rtx-pro-server-6000 : Uses G7e instance family
+//
+//   - rtx-pro-4500 : Uses G7 instance family
 type AcceleratorCapabilities struct {
 
 	// A list of accelerator capabilities requested for this fleet. Only Amazon
@@ -70,7 +72,9 @@ func (v *AcceleratorCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Count.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAcceleratorSelections(s, schemas.AcceleratorCapabilities_selections, v.Selections)
+	if v.Selections != nil {
+		serializeAcceleratorSelections(s, schemas.AcceleratorCapabilities_selections, v.Selections)
+	}
 }
 func (v *AcceleratorCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AcceleratorCapabilities, func(s *smithy.Schema) error {
@@ -146,6 +150,8 @@ type AcceleratorSelection struct {
 	//
 	//   - rtx-pro-server-6000 - NVIDIA RTX PRO Server 6000 GPU (96 GiB memory)
 	//
+	//   - rtx-pro-4500 - NVIDIA RTX PRO 4500 GPU (32 GiB memory)
+	//
 	// This member is required.
 	Name AcceleratorName
 
@@ -158,34 +164,27 @@ type AcceleratorSelection struct {
 	//   latest and a new version of the runtime is released, the new version of the
 	//   runtime is used.
 	//
+	//   - grid:r595 - [NVIDIA vGPU software 20]
+	//
 	//   - grid:r580 - [NVIDIA vGPU software 19]
-	//
-	//   - grid:r570 - [NVIDIA vGPU software 18]
-	//
-	//   - grid:r535 - [NVIDIA vGPU software 16]
 	//
 	// If you don't specify a runtime, Amazon Web Services Deadline Cloud uses latest
 	// as the default. However, if you have multiple accelerators and specify latest
 	// for some and leave others blank, Amazon Web Services Deadline Cloud raises an
 	// exception.
 	//
-	// Not all runtimes are compatible with all accelerator types:
-	//
-	//   - t4 and a10g : Support all runtimes ( grid:r580 , grid:r570 , grid:r535 )
-	//
-	//   - l4 and l40s : Only support grid:r570 and newer
-	//
-	//   - rtx-pro-server-6000 : Only supports grid:r580
+	// Most accelerator types support grid:r595 and grid:r580 . The rtx-pro-4500
+	// accelerator requires the latest runtime and does not support setting grid:r595
+	// or grid:r580 directly.
 	//
 	// All accelerators in a fleet must use the same runtime version. You cannot mix
 	// different runtime versions within a single fleet.
 	//
-	// When you specify latest , it resolves to grid:r580 for all currently supported
+	// When you specify latest , it resolves to grid:r595 for all currently supported
 	// accelerators.
 	//
 	// [NVIDIA vGPU software 19]: https://docs.nvidia.com/vgpu/19.0/index.html
-	// [NVIDIA vGPU software 16]: https://docs.nvidia.com/vgpu/16.0/index.html
-	// [NVIDIA vGPU software 18]: https://docs.nvidia.com/vgpu/18.0/index.html
+	// [NVIDIA vGPU software 20]: https://docs.nvidia.com/vgpu/20.0/index.html
 	Runtime *string
 
 	noSmithyDocumentSerde
@@ -399,6 +398,10 @@ type AssignedSession struct {
 	// This member is required.
 	SessionActions []AssignedSessionAction
 
+	// Key-value hints that the service provides to guide how the session runs. This
+	// value is used by the worker agent.
+	Metadata map[string]string
+
 	noSmithyDocumentSerde
 }
 
@@ -417,10 +420,15 @@ func (v *AssignedSession) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LogConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Metadata != nil {
+		serializeSessionMetadata(s, schemas.AssignedSession_metadata, v.Metadata)
+	}
 	if v.QueueId != nil {
 		s.WriteString(schemas.AssignedSession_queueId, *v.QueueId)
 	}
-	serializeAssignedSessionActions(s, schemas.AssignedSession_sessionActions, v.SessionActions)
+	if v.SessionActions != nil {
+		serializeAssignedSessionActions(s, schemas.AssignedSession_sessionActions, v.SessionActions)
+	}
 }
 func (v *AssignedSession) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssignedSession, func(s *smithy.Schema) error {
@@ -431,6 +439,8 @@ func (v *AssignedSession) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AssignedSession_logConfiguration:
 			v.LogConfiguration = &LogConfiguration{}
 			return v.LogConfiguration.Deserialize(d)
+		case schemas.AssignedSession_metadata:
+			return deserializeSessionMetadata(d, schemas.AssignedSession_metadata, &v.Metadata)
 		case schemas.AssignedSession_queueId:
 			v.QueueId = new(string)
 			return d.ReadString(schemas.AssignedSession_queueId, v.QueueId)
@@ -464,7 +474,9 @@ func (v *AssignedSessionAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssignedSessionAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssignedSessionActionDefinition(s, schemas.AssignedSessionAction_definition, v.Definition)
+	if v.Definition != nil {
+		serializeAssignedSessionActionDefinition(s, schemas.AssignedSessionAction_definition, v.Definition)
+	}
 	if v.SessionActionId != nil {
 		s.WriteString(schemas.AssignedSessionAction_sessionActionId, *v.SessionActionId)
 	}
@@ -620,7 +632,9 @@ func (v *AssignedTaskRunSessionActionDefinition) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *AssignedTaskRunSessionActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTaskParameters(s, schemas.AssignedTaskRunSessionActionDefinition_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.AssignedTaskRunSessionActionDefinition_parameters, v.Parameters)
+	}
 	if v.StepId != nil {
 		s.WriteString(schemas.AssignedTaskRunSessionActionDefinition_stepId, *v.StepId)
 	}
@@ -668,7 +682,9 @@ func (v *Attachments) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FileSystem != "" {
 		s.WriteString(schemas.Attachments_fileSystem, string(v.FileSystem))
 	}
-	serializeManifestPropertiesList(s, schemas.Attachments_manifests, v.Manifests)
+	if v.Manifests != nil {
+		serializeManifestPropertiesList(s, schemas.Attachments_manifests, v.Manifests)
+	}
 }
 func (v *Attachments) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Attachments, func(s *smithy.Schema) error {
@@ -944,7 +960,8 @@ type BatchGetJobItem struct {
 	// The description of the job.
 	Description *string
 
-	// The date and time the resource ended running.
+	// The date and time the resource ended running. Returned only when the job has
+	// finished.
 	EndedAt *time.Time
 
 	// The number of task failures before the job stops running and is marked as FAILED
@@ -963,7 +980,8 @@ type BatchGetJobItem struct {
 	// The job ID for the source job.
 	SourceJobId *string
 
-	// The date and time the resource started running.
+	// The date and time the resource started running. Requeuing the job doesn't
+	// change this value.
 	StartedAt *time.Time
 
 	// The storage profile ID associated with the job.
@@ -981,7 +999,8 @@ type BatchGetJobItem struct {
 	// The number of tasks for each run status for the job.
 	TaskRunStatusCounts map[string]int32
 
-	// The date and time the resource was updated.
+	// The date and time the resource was updated. Task status changes don't update
+	// this value.
 	UpdatedAt *time.Time
 
 	// The user or system that updated this resource.
@@ -1038,7 +1057,9 @@ func (v *BatchGetJobItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.BatchGetJobItem_name, *v.Name)
 	}
-	serializeJobParameters(s, schemas.BatchGetJobItem_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeJobParameters(s, schemas.BatchGetJobItem_parameters, v.Parameters)
+	}
 	if v.Priority != nil {
 		s.WriteInt32(schemas.BatchGetJobItem_priority, *v.Priority)
 	}
@@ -1063,7 +1084,9 @@ func (v *BatchGetJobItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.BatchGetJobItem_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.BatchGetJobItem_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.BatchGetJobItem_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.BatchGetJobItem_updatedAt, *v.UpdatedAt)
 	}
@@ -1395,8 +1418,12 @@ func (v *BatchGetSessionActionItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchGetSessionActionItem) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAcquiredLimits(s, schemas.BatchGetSessionActionItem_acquiredLimits, v.AcquiredLimits)
-	serializeSessionActionDefinition(s, schemas.BatchGetSessionActionItem_definition, v.Definition)
+	if v.AcquiredLimits != nil {
+		serializeAcquiredLimits(s, schemas.BatchGetSessionActionItem_acquiredLimits, v.AcquiredLimits)
+	}
+	if v.Definition != nil {
+		serializeSessionActionDefinition(s, schemas.BatchGetSessionActionItem_definition, v.Definition)
+	}
 	if v.EndedAt != nil {
 		s.WriteTime(schemas.BatchGetSessionActionItem_endedAt, *v.EndedAt)
 	}
@@ -1406,7 +1433,9 @@ func (v *BatchGetSessionActionItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.JobId != nil {
 		s.WriteString(schemas.BatchGetSessionActionItem_jobId, *v.JobId)
 	}
-	serializeTaskRunManifestPropertiesListResponse(s, schemas.BatchGetSessionActionItem_manifests, v.Manifests)
+	if v.Manifests != nil {
+		serializeTaskRunManifestPropertiesListResponse(s, schemas.BatchGetSessionActionItem_manifests, v.Manifests)
+	}
 	if v.ProcessExitCode != nil {
 		s.WriteInt32(schemas.BatchGetSessionActionItem_processExitCode, *v.ProcessExitCode)
 	}
@@ -2152,7 +2181,9 @@ func (v *BatchGetStepItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.BatchGetStepItem_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.BatchGetStepItem_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.BatchGetStepItem_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.BatchGetStepItem_updatedAt, *v.UpdatedAt)
 	}
@@ -2521,7 +2552,9 @@ func (v *BatchGetTaskItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LatestSessionActionId != nil {
 		s.WriteString(schemas.BatchGetTaskItem_latestSessionActionId, *v.LatestSessionActionId)
 	}
-	serializeTaskParameters(s, schemas.BatchGetTaskItem_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.BatchGetTaskItem_parameters, v.Parameters)
+	}
 	if v.QueueId != nil {
 		s.WriteString(schemas.BatchGetTaskItem_queueId, *v.QueueId)
 	}
@@ -3466,9 +3499,9 @@ type BudgetSummary struct {
 
 	// The status of the budget.
 	//
-	//   - ACTIVE –The budget is being evaluated.
+	//   - ACTIVE - The budget is being evaluated.
 	//
-	//   - INACTIVE –The budget is inactive. This can include Expired, Canceled, or
+	//   - INACTIVE - The budget is inactive. This can include Expired, Canceled, or
 	//   deleted Deleted statuses.
 	//
 	// This member is required.
@@ -3537,7 +3570,9 @@ func (v *BudgetSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UpdatedBy != nil {
 		s.WriteString(schemas.BudgetSummary_updatedBy, *v.UpdatedBy)
 	}
-	serializeUsageTrackingResource(s, schemas.BudgetSummary_usageTrackingResource, v.UsageTrackingResource)
+	if v.UsageTrackingResource != nil {
+		serializeUsageTrackingResource(s, schemas.BudgetSummary_usageTrackingResource, v.UsageTrackingResource)
+	}
 	if v.Usages != nil {
 		s.WriteStruct(schemas.BudgetSummary_usages)
 		v.Usages.SerializeMembers(s)
@@ -3814,12 +3849,18 @@ func (v *CustomerManagedWorkerCapabilities) SerializeMembers(s smithy.ShapeSeria
 		v.AcceleratorTotalMemoryMiB.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAcceleratorTypes(s, schemas.CustomerManagedWorkerCapabilities_acceleratorTypes, v.AcceleratorTypes)
+	if v.AcceleratorTypes != nil {
+		serializeAcceleratorTypes(s, schemas.CustomerManagedWorkerCapabilities_acceleratorTypes, v.AcceleratorTypes)
+	}
 	if v.CpuArchitectureType != "" {
 		s.WriteString(schemas.CustomerManagedWorkerCapabilities_cpuArchitectureType, string(v.CpuArchitectureType))
 	}
-	serializeCustomFleetAmountCapabilities(s, schemas.CustomerManagedWorkerCapabilities_customAmounts, v.CustomAmounts)
-	serializeCustomFleetAttributeCapabilities(s, schemas.CustomerManagedWorkerCapabilities_customAttributes, v.CustomAttributes)
+	if v.CustomAmounts != nil {
+		serializeCustomFleetAmountCapabilities(s, schemas.CustomerManagedWorkerCapabilities_customAmounts, v.CustomAmounts)
+	}
+	if v.CustomAttributes != nil {
+		serializeCustomFleetAttributeCapabilities(s, schemas.CustomerManagedWorkerCapabilities_customAttributes, v.CustomAttributes)
+	}
 	if v.MemoryMiB != nil {
 		s.WriteStruct(schemas.CustomerManagedWorkerCapabilities_memoryMiB)
 		v.MemoryMiB.SerializeMembers(s)
@@ -3874,7 +3915,7 @@ func (v *CustomerManagedWorkerCapabilities) Deserialize(d smithy.ShapeDeserializ
 	})
 }
 
-// The time stamp in date-time format.
+// The timestamp in date-time format.
 type DateTimeFilterExpression struct {
 
 	// The date and time.
@@ -3887,7 +3928,8 @@ type DateTimeFilterExpression struct {
 	// This member is required.
 	Name *string
 
-	// The type of comparison to use to filter the results.
+	// The type of comparison to use to filter the results. NOT_EQUAL , ANY_EQUALS ,
+	// and ALL_NOT_EQUALS aren't supported.
 	//
 	// This member is required.
 	Operator ComparisonOperator
@@ -4071,6 +4113,14 @@ type EnvironmentDetailsEntity struct {
 	// This member is required.
 	Template document.Interface
 
+	// The Open Job Description extensions that the environment uses. This value is
+	// used by the worker agent.
+	Extensions []string
+
+	// The resolved symbol table for the environment's expressions, serialized as
+	// JSON. This value is used by the worker agent.
+	ResolvedSymbolTable *string
+
 	noSmithyDocumentSerde
 }
 
@@ -4084,8 +4134,14 @@ func (v *EnvironmentDetailsEntity) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnvironmentId != nil {
 		s.WriteString(schemas.EnvironmentDetailsEntity_environmentId, *v.EnvironmentId)
 	}
+	if v.Extensions != nil {
+		serializeOpenjdExtensionNameList(s, schemas.EnvironmentDetailsEntity_extensions, v.Extensions)
+	}
 	if v.JobId != nil {
 		s.WriteString(schemas.EnvironmentDetailsEntity_jobId, *v.JobId)
+	}
+	if v.ResolvedSymbolTable != nil {
+		s.WriteString(schemas.EnvironmentDetailsEntity_resolvedSymbolTable, *v.ResolvedSymbolTable)
 	}
 	if v.SchemaVersion != nil {
 		s.WriteString(schemas.EnvironmentDetailsEntity_schemaVersion, *v.SchemaVersion)
@@ -4100,9 +4156,14 @@ func (v *EnvironmentDetailsEntity) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.EnvironmentDetailsEntity_environmentId:
 			v.EnvironmentId = new(string)
 			return d.ReadString(schemas.EnvironmentDetailsEntity_environmentId, v.EnvironmentId)
+		case schemas.EnvironmentDetailsEntity_extensions:
+			return deserializeOpenjdExtensionNameList(d, schemas.EnvironmentDetailsEntity_extensions, &v.Extensions)
 		case schemas.EnvironmentDetailsEntity_jobId:
 			v.JobId = new(string)
 			return d.ReadString(schemas.EnvironmentDetailsEntity_jobId, v.JobId)
+		case schemas.EnvironmentDetailsEntity_resolvedSymbolTable:
+			v.ResolvedSymbolTable = new(string)
+			return d.ReadString(schemas.EnvironmentDetailsEntity_resolvedSymbolTable, v.ResolvedSymbolTable)
 		case schemas.EnvironmentDetailsEntity_schemaVersion:
 			v.SchemaVersion = new(string)
 			return d.ReadString(schemas.EnvironmentDetailsEntity_schemaVersion, v.SchemaVersion)
@@ -4778,7 +4839,9 @@ func (v *FleetAttributeCapability) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.FleetAttributeCapability_name, *v.Name)
 	}
-	serializeAttributeCapabilityValuesList(s, schemas.FleetAttributeCapability_values, v.Values)
+	if v.Values != nil {
+		serializeAttributeCapabilityValuesList(s, schemas.FleetAttributeCapability_values, v.Values)
+	}
 }
 func (v *FleetAttributeCapability) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FleetAttributeCapability, func(s *smithy.Schema) error {
@@ -4812,8 +4875,12 @@ func (v *FleetCapabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FleetCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFleetAmountCapabilities(s, schemas.FleetCapabilities_amounts, v.Amounts)
-	serializeFleetAttributeCapabilities(s, schemas.FleetCapabilities_attributes, v.Attributes)
+	if v.Amounts != nil {
+		serializeFleetAmountCapabilities(s, schemas.FleetCapabilities_amounts, v.Amounts)
+	}
+	if v.Attributes != nil {
+		serializeFleetAttributeCapabilities(s, schemas.FleetCapabilities_attributes, v.Attributes)
+	}
 }
 func (v *FleetCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FleetCapabilities, func(s *smithy.Schema) error {
@@ -4967,6 +5034,43 @@ func (v *FleetMember) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Software that the service installs on worker hosts in a service-managed fleet.
+type FleetSoftwareAddOn struct {
+
+	// The name of the software add-on. The supported value is docker .
+	//
+	// This member is required.
+	Name FleetSoftwareAddOnName
+
+	noSmithyDocumentSerde
+}
+
+func (v *FleetSoftwareAddOn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FleetSoftwareAddOn)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FleetSoftwareAddOn) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.FleetSoftwareAddOn_name, string(v.Name))
+	}
+}
+func (v *FleetSoftwareAddOn) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FleetSoftwareAddOn, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FleetSoftwareAddOn_name:
+			var ev string
+			if err := d.ReadString(schemas.FleetSoftwareAddOn_name, &ev); err != nil {
+				return err
+			}
+			v.Name = FleetSoftwareAddOnName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The details of a fleet.
 type FleetSummary struct {
 
@@ -5052,7 +5156,9 @@ func (v *FleetSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AutoScalingStatus != "" {
 		s.WriteString(schemas.FleetSummary_autoScalingStatus, string(v.AutoScalingStatus))
 	}
-	serializeFleetConfiguration(s, schemas.FleetSummary_configuration, v.Configuration)
+	if v.Configuration != nil {
+		serializeFleetConfiguration(s, schemas.FleetSummary_configuration, v.Configuration)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.FleetSummary_createdAt, *v.CreatedAt)
 	}
@@ -5355,6 +5461,11 @@ type HostPropertiesResponse struct {
 	// The IP address of the host.
 	IpAddresses *IpAddresses
 
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the host is
+	// running. For a worker in a multi-Region fleet, this can differ from the Region
+	// of the fleet's farm.
+	Region *string
+
 	noSmithyDocumentSerde
 }
 
@@ -5379,6 +5490,9 @@ func (v *HostPropertiesResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IpAddresses.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Region != nil {
+		s.WriteString(schemas.HostPropertiesResponse_region, *v.Region)
+	}
 }
 func (v *HostPropertiesResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HostPropertiesResponse, func(s *smithy.Schema) error {
@@ -5395,6 +5509,9 @@ func (v *HostPropertiesResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HostPropertiesResponse_ipAddresses:
 			v.IpAddresses = &IpAddresses{}
 			return v.IpAddresses.Deserialize(d)
+		case schemas.HostPropertiesResponse_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.HostPropertiesResponse_region, v.Region)
 		}
 		return nil
 	})
@@ -5419,8 +5536,12 @@ func (v *IpAddresses) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IpAddresses) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIpV4Addresses(s, schemas.IpAddresses_ipV4Addresses, v.IpV4Addresses)
-	serializeIpV6Addresses(s, schemas.IpAddresses_ipV6Addresses, v.IpV6Addresses)
+	if v.IpV4Addresses != nil {
+		serializeIpV4Addresses(s, schemas.IpAddresses_ipV4Addresses, v.IpV4Addresses)
+	}
+	if v.IpV6Addresses != nil {
+		serializeIpV6Addresses(s, schemas.IpAddresses_ipV6Addresses, v.IpV6Addresses)
+	}
 }
 func (v *IpAddresses) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IpAddresses, func(s *smithy.Schema) error {
@@ -5586,6 +5707,14 @@ type JobAttachmentSettings struct {
 	// This member is required.
 	S3BucketName *string
 
+	// The job attachment storage for additional Amazon Web Services Regions when the
+	// queue is associated with a multi-Region fleet. Workers in each additional Region
+	// read job attachments data from the bucket configured for that Region instead of
+	// accessing the home Region's bucket. If not provided, the queue has no
+	// additional-Region job attachment storage and can't be associated with a
+	// multi-Region fleet.
+	MultiRegionSettings *MultiRegionJobAttachmentSettings
+
 	noSmithyDocumentSerde
 }
 
@@ -5596,6 +5725,11 @@ func (v *JobAttachmentSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MultiRegionSettings != nil {
+		s.WriteStruct(schemas.JobAttachmentSettings_multiRegionSettings)
+		v.MultiRegionSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RootPrefix != nil {
 		s.WriteString(schemas.JobAttachmentSettings_rootPrefix, *v.RootPrefix)
 	}
@@ -5606,6 +5740,9 @@ func (v *JobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *JobAttachmentSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JobAttachmentSettings, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.JobAttachmentSettings_multiRegionSettings:
+			v.MultiRegionSettings = &MultiRegionJobAttachmentSettings{}
+			return v.MultiRegionSettings.Deserialize(d)
 		case schemas.JobAttachmentSettings_rootPrefix:
 			v.RootPrefix = new(string)
 			return d.ReadString(schemas.JobAttachmentSettings_rootPrefix, v.RootPrefix)
@@ -5635,6 +5772,10 @@ type JobDetailsEntity struct {
 	// This member is required.
 	SchemaVersion *string
 
+	// The Open Job Description extensions that the job template uses. This value is
+	// used by the worker agent.
+	Extensions []string
+
 	// The job attachment settings.
 	JobAttachmentSettings *JobDetailsJobAttachmentSettings
 
@@ -5660,6 +5801,9 @@ func (v *JobDetailsEntity) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JobDetailsEntity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Extensions != nil {
+		serializeOpenjdExtensionNameList(s, schemas.JobDetailsEntity_extensions, v.Extensions)
+	}
 	if v.JobAttachmentSettings != nil {
 		s.WriteStruct(schemas.JobDetailsEntity_jobAttachmentSettings)
 		v.JobAttachmentSettings.SerializeMembers(s)
@@ -5676,8 +5820,12 @@ func (v *JobDetailsEntity) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LogGroupName != nil {
 		s.WriteString(schemas.JobDetailsEntity_logGroupName, *v.LogGroupName)
 	}
-	serializeJobParameters(s, schemas.JobDetailsEntity_parameters, v.Parameters)
-	serializePathMappingRules(s, schemas.JobDetailsEntity_pathMappingRules, v.PathMappingRules)
+	if v.Parameters != nil {
+		serializeJobParameters(s, schemas.JobDetailsEntity_parameters, v.Parameters)
+	}
+	if v.PathMappingRules != nil {
+		serializePathMappingRules(s, schemas.JobDetailsEntity_pathMappingRules, v.PathMappingRules)
+	}
 	if v.QueueRoleArn != nil {
 		s.WriteString(schemas.JobDetailsEntity_queueRoleArn, *v.QueueRoleArn)
 	}
@@ -5688,6 +5836,8 @@ func (v *JobDetailsEntity) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *JobDetailsEntity) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JobDetailsEntity, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.JobDetailsEntity_extensions:
+			return deserializeOpenjdExtensionNameList(d, schemas.JobDetailsEntity_extensions, &v.Extensions)
 		case schemas.JobDetailsEntity_jobAttachmentSettings:
 			v.JobAttachmentSettings = &JobDetailsJobAttachmentSettings{}
 			return v.JobAttachmentSettings.Deserialize(d)
@@ -6123,12 +6273,51 @@ func (v *JobMember) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // The following types satisfy this interface:
 //
+//	JobParameterMemberBool
+//	JobParameterMemberBoolList
 //	JobParameterMemberFloat
+//	JobParameterMemberFloatList
 //	JobParameterMemberInt
+//	JobParameterMemberIntList
+//	JobParameterMemberIntListList
 //	JobParameterMemberPath
+//	JobParameterMemberPathList
+//	JobParameterMemberRangeExpr
 //	JobParameterMemberString
+//	JobParameterMemberStringList
 type JobParameter interface {
 	isJobParameter()
+}
+
+// A boolean value represented as a string. Accepted values are true , false , yes
+// , no , on , off , 1 , and 0 , case-insensitive.
+type JobParameterMemberBool struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberBool) isJobParameter() {}
+func (v *JobParameterMemberBool) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.JobParameter_bool, v.Value)
+}
+func (v *JobParameterMemberBool) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.JobParameter_bool, &v.Value)
+}
+
+// A list of boolean values, each represented as a string.
+type JobParameterMemberBoolList struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberBoolList) isJobParameter() {}
+func (v *JobParameterMemberBoolList) Serialize(s smithy.ShapeSerializer) {
+	serializeBooleanStringList(s, schemas.JobParameter_boolList, v.Value)
+}
+func (v *JobParameterMemberBoolList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeBooleanStringList(d, schemas.JobParameter_boolList, &v.Value)
 }
 
 // A double precision IEEE-754 floating point number represented as a string.
@@ -6146,6 +6335,22 @@ func (v *JobParameterMemberFloat) Deserialize(d smithy.ShapeDeserializer) error 
 	return d.ReadString(schemas.JobParameter_float, &v.Value)
 }
 
+// A list of double precision IEEE-754 floating point numbers, each represented as
+// a string.
+type JobParameterMemberFloatList struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberFloatList) isJobParameter() {}
+func (v *JobParameterMemberFloatList) Serialize(s smithy.ShapeSerializer) {
+	serializeFloatStringList(s, schemas.JobParameter_floatList, v.Value)
+}
+func (v *JobParameterMemberFloatList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeFloatStringList(d, schemas.JobParameter_floatList, &v.Value)
+}
+
 // A signed integer represented as a string.
 type JobParameterMemberInt struct {
 	Value string
@@ -6159,6 +6364,36 @@ func (v *JobParameterMemberInt) Serialize(s smithy.ShapeSerializer) {
 }
 func (v *JobParameterMemberInt) Deserialize(d smithy.ShapeDeserializer) error {
 	return d.ReadString(schemas.JobParameter_int, &v.Value)
+}
+
+// A list of signed integers, each represented as a string.
+type JobParameterMemberIntList struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberIntList) isJobParameter() {}
+func (v *JobParameterMemberIntList) Serialize(s smithy.ShapeSerializer) {
+	serializeIntStringList(s, schemas.JobParameter_intList, v.Value)
+}
+func (v *JobParameterMemberIntList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeIntStringList(d, schemas.JobParameter_intList, &v.Value)
+}
+
+// A list of lists of signed integers, each represented as a string.
+type JobParameterMemberIntListList struct {
+	Value [][]string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberIntListList) isJobParameter() {}
+func (v *JobParameterMemberIntListList) Serialize(s smithy.ShapeSerializer) {
+	serializeIntStringListList(s, schemas.JobParameter_intListList, v.Value)
+}
+func (v *JobParameterMemberIntListList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeIntStringListList(d, schemas.JobParameter_intListList, &v.Value)
 }
 
 // A file system path represented as a string.
@@ -6176,6 +6411,37 @@ func (v *JobParameterMemberPath) Deserialize(d smithy.ShapeDeserializer) error {
 	return d.ReadString(schemas.JobParameter_path, &v.Value)
 }
 
+// A list of file system paths, each represented as a string.
+type JobParameterMemberPathList struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberPathList) isJobParameter() {}
+func (v *JobParameterMemberPathList) Serialize(s smithy.ShapeSerializer) {
+	serializePathStringList(s, schemas.JobParameter_pathList, v.Value)
+}
+func (v *JobParameterMemberPathList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializePathStringList(d, schemas.JobParameter_pathList, &v.Value)
+}
+
+// An Open Job Description range expression represented as a string, such as 1-10:2
+// .
+type JobParameterMemberRangeExpr struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberRangeExpr) isJobParameter() {}
+func (v *JobParameterMemberRangeExpr) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.JobParameter_rangeExpr, v.Value)
+}
+func (v *JobParameterMemberRangeExpr) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.JobParameter_rangeExpr, &v.Value)
+}
+
 // A UTF-8 string.
 type JobParameterMemberString struct {
 	Value string
@@ -6189,6 +6455,21 @@ func (v *JobParameterMemberString) Serialize(s smithy.ShapeSerializer) {
 }
 func (v *JobParameterMemberString) Deserialize(d smithy.ShapeDeserializer) error {
 	return d.ReadString(schemas.JobParameter_string, &v.Value)
+}
+
+// A list of UTF-8 strings.
+type JobParameterMemberStringList struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*JobParameterMemberStringList) isJobParameter() {}
+func (v *JobParameterMemberStringList) Serialize(s smithy.ShapeSerializer) {
+	serializeParameterStringList(s, schemas.JobParameter_stringList, v.Value)
+}
+func (v *JobParameterMemberStringList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeParameterStringList(d, schemas.JobParameter_stringList, &v.Value)
 }
 
 // Identifies the user for a job.
@@ -6315,25 +6596,25 @@ type JobSearchSummary struct {
 
 	// The task run status for the job.
 	//
-	//   - PENDING –pending and waiting for resources.
+	//   - PENDING - pending and waiting for resources.
 	//
-	//   - READY –ready to be processed.
+	//   - READY - ready to be processed.
 	//
-	//   - ASSIGNED –assigned and will run next on a worker.
+	//   - ASSIGNED - assigned and will run next on a worker.
 	//
-	//   - SCHEDULED –scheduled to be run on a worker.
+	//   - SCHEDULED - scheduled to be run on a worker.
 	//
-	//   - INTERRUPTING –being interrupted.
+	//   - INTERRUPTING - being interrupted.
 	//
-	//   - RUNNING –running on a worker.
+	//   - RUNNING - running on a worker.
 	//
-	//   - SUSPENDED –the task is suspended.
+	//   - SUSPENDED - the task is suspended.
 	//
-	//   - CANCELED –the task has been canceled.
+	//   - CANCELED - the task has been canceled.
 	//
-	//   - FAILED –the task has failed.
+	//   - FAILED - the task has failed.
 	//
-	//   - SUCCEEDED –the task has succeeded.
+	//   - SUCCEEDED - the task has succeeded.
 	TaskRunStatus TaskRunStatus
 
 	// The number of tasks running on the job.
@@ -6367,7 +6648,9 @@ func (v *JobSearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.JobId != nil {
 		s.WriteString(schemas.JobSearchSummary_jobId, *v.JobId)
 	}
-	serializeJobParameters(s, schemas.JobSearchSummary_jobParameters, v.JobParameters)
+	if v.JobParameters != nil {
+		serializeJobParameters(s, schemas.JobSearchSummary_jobParameters, v.JobParameters)
+	}
 	if v.LifecycleStatus != "" {
 		s.WriteString(schemas.JobSearchSummary_lifecycleStatus, string(v.LifecycleStatus))
 	}
@@ -6407,7 +6690,9 @@ func (v *JobSearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.JobSearchSummary_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.JobSearchSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.JobSearchSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.JobSearchSummary_updatedAt, *v.UpdatedAt)
 	}
@@ -6568,25 +6853,25 @@ type JobSummary struct {
 
 	// The task run status for the job.
 	//
-	//   - PENDING –pending and waiting for resources.
+	//   - PENDING - pending and waiting for resources.
 	//
-	//   - READY –ready to be processed.
+	//   - READY - ready to be processed.
 	//
-	//   - ASSIGNED –assigned and will run next on a worker.
+	//   - ASSIGNED - assigned and will run next on a worker.
 	//
-	//   - SCHEDULED –scheduled to be run on a worker.
+	//   - SCHEDULED - scheduled to be run on a worker.
 	//
-	//   - INTERRUPTING –being interrupted.
+	//   - INTERRUPTING - being interrupted.
 	//
-	//   - RUNNING –running on a worker.
+	//   - RUNNING - running on a worker.
 	//
-	//   - SUSPENDED –the task is suspended.
+	//   - SUSPENDED - the task is suspended.
 	//
-	//   - CANCELED –the task has been canceled.
+	//   - CANCELED - the task has been canceled.
 	//
-	//   - FAILED –the task has failed.
+	//   - FAILED - the task has failed.
 	//
-	//   - SUCCEEDED –the task has succeeded.
+	//   - SUCCEEDED - the task has succeeded.
 	TaskRunStatus TaskRunStatus
 
 	// The number of tasks running on the job.
@@ -6656,7 +6941,9 @@ func (v *JobSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.JobSummary_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.JobSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.JobSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.JobSummary_updatedAt, *v.UpdatedAt)
 	}
@@ -6974,8 +7261,12 @@ func (v *LogConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LogDriver != nil {
 		s.WriteString(schemas.LogConfiguration_logDriver, *v.LogDriver)
 	}
-	serializeLogOptions(s, schemas.LogConfiguration_options, v.Options)
-	serializeLogParameters(s, schemas.LogConfiguration_parameters, v.Parameters)
+	if v.Options != nil {
+		serializeLogOptions(s, schemas.LogConfiguration_options, v.Options)
+	}
+	if v.Parameters != nil {
+		serializeLogParameters(s, schemas.LogConfiguration_parameters, v.Parameters)
+	}
 }
 func (v *LogConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LogConfiguration, func(s *smithy.Schema) error {
@@ -7039,7 +7330,9 @@ func (v *ManifestProperties) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InputManifestPath != nil {
 		s.WriteString(schemas.ManifestProperties_inputManifestPath, *v.InputManifestPath)
 	}
-	serializeOutputRelativeDirectoriesList(s, schemas.ManifestProperties_outputRelativeDirectories, v.OutputRelativeDirectories)
+	if v.OutputRelativeDirectories != nil {
+		serializeOutputRelativeDirectoriesList(s, schemas.ManifestProperties_outputRelativeDirectories, v.OutputRelativeDirectories)
+	}
 	if v.RootPath != nil {
 		s.WriteString(schemas.ManifestProperties_rootPath, *v.RootPath)
 	}
@@ -7074,6 +7367,88 @@ func (v *ManifestProperties) Deserialize(d smithy.ShapeDeserializer) error {
 		}
 		return nil
 	})
+}
+
+// A membership record for a principal on a single Deadline Cloud resource. The
+// summary identifies the resource that the principal is a member of and the
+// principal's membership level for that resource.
+//
+// The following types satisfy this interface:
+//
+//	MembershipSummaryMemberFarm
+//	MembershipSummaryMemberFleet
+//	MembershipSummaryMemberJob
+//	MembershipSummaryMemberQueue
+type MembershipSummary interface {
+	isMembershipSummary()
+}
+
+// A membership on a farm.
+type MembershipSummaryMemberFarm struct {
+	Value FarmMember
+
+	noSmithyDocumentSerde
+}
+
+func (*MembershipSummaryMemberFarm) isMembershipSummary() {}
+func (v *MembershipSummaryMemberFarm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MembershipSummary_farm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MembershipSummaryMemberFarm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A membership on a fleet.
+type MembershipSummaryMemberFleet struct {
+	Value FleetMember
+
+	noSmithyDocumentSerde
+}
+
+func (*MembershipSummaryMemberFleet) isMembershipSummary() {}
+func (v *MembershipSummaryMemberFleet) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MembershipSummary_fleet)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MembershipSummaryMemberFleet) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A membership on a job.
+type MembershipSummaryMemberJob struct {
+	Value JobMember
+
+	noSmithyDocumentSerde
+}
+
+func (*MembershipSummaryMemberJob) isMembershipSummary() {}
+func (v *MembershipSummaryMemberJob) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MembershipSummary_job)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MembershipSummaryMemberJob) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A membership on a queue.
+type MembershipSummaryMemberQueue struct {
+	Value QueueMember
+
+	noSmithyDocumentSerde
+}
+
+func (*MembershipSummaryMemberQueue) isMembershipSummary() {}
+func (v *MembershipSummaryMemberQueue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MembershipSummary_queue)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MembershipSummaryMemberQueue) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The range of memory in MiB.
@@ -7341,6 +7716,69 @@ func (v *MonitorSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines how a multi-Region service managed Amazon EC2 fleet selects the Amazon
+// Web Services Regions in which it launches workers.
+//
+// The following types satisfy this interface:
+//
+//	MultiRegionConfigurationMemberRegionSelection
+type MultiRegionConfiguration interface {
+	isMultiRegionConfiguration()
+}
+
+// Specifies the Amazon Web Services Regions in which the fleet can launch workers
+// in addition to the Region of the fleet's farm.
+type MultiRegionConfigurationMemberRegionSelection struct {
+	Value RegionSelectionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*MultiRegionConfigurationMemberRegionSelection) isMultiRegionConfiguration() {}
+func (v *MultiRegionConfigurationMemberRegionSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionConfiguration_regionSelection)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MultiRegionConfigurationMemberRegionSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Describes where a queue's job attachments data is stored across additional
+// Amazon Web Services Regions for use with a multi-Region fleet.
+type MultiRegionJobAttachmentSettings struct {
+
+	// The per-Region job attachment storage settings. When the queue is associated
+	// with a multi-Region fleet, every additional Region of the fleet must have an
+	// entry.
+	//
+	// This member is required.
+	Regions []RegionalJobAttachmentSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *MultiRegionJobAttachmentSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionJobAttachmentSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MultiRegionJobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeRegionalJobAttachmentSettings(s, schemas.MultiRegionJobAttachmentSettings_regions, v.Regions)
+	}
+}
+func (v *MultiRegionJobAttachmentSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MultiRegionJobAttachmentSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MultiRegionJobAttachmentSettings_regions:
+			return deserializeRegionalJobAttachmentSettings(d, schemas.MultiRegionJobAttachmentSettings_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // The details of a filtered search for parameters.
 type ParameterFilterExpression struct {
 
@@ -7472,7 +7910,9 @@ func (v *ParameterSpace) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Combination != nil {
 		s.WriteString(schemas.ParameterSpace_combination, *v.Combination)
 	}
-	serializeStepParameterList(s, schemas.ParameterSpace_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeStepParameterList(s, schemas.ParameterSpace_parameters, v.Parameters)
+	}
 }
 func (v *ParameterSpace) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParameterSpace, func(s *smithy.Schema) error {
@@ -7560,7 +8000,7 @@ type PersistentVolumeConfiguration struct {
 	Iops *int32
 
 	// The number of hours a persistent volume can remain unused before it is deleted.
-	// The default is 168 (7 days).
+	// The default is 12.
 	LastUsedTtlHours *int32
 
 	// The persistent volume size in GiB. The default is 250.
@@ -7800,15 +8240,15 @@ type QueueFleetAssociationSummary struct {
 
 	// The status of task scheduling in the queue-fleet association.
 	//
-	//   - ACTIVE –Association is active.
+	//   - ACTIVE - Association is active.
 	//
-	//   - STOP_SCHEDULING_AND_COMPLETE_TASKS –Association has stopped scheduling new
+	//   - STOP_SCHEDULING_AND_COMPLETE_TASKS - Association has stopped scheduling new
 	//   tasks and is completing current tasks.
 	//
-	//   - STOP_SCHEDULING_AND_CANCEL_TASKS –Association has stopped scheduling new
+	//   - STOP_SCHEDULING_AND_CANCEL_TASKS - Association has stopped scheduling new
 	//   tasks and is canceling current tasks.
 	//
-	//   - STOPPED –Association has been stopped.
+	//   - STOPPED - Association has been stopped.
 	//
 	// This member is required.
 	Status QueueFleetAssociationStatus
@@ -8231,6 +8671,134 @@ func (v *QueueSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The job attachments storage settings for a single additional Amazon Web
+// Services Region, including the Amazon S3 bucket name and an optional Amazon S3
+// prefix.
+type RegionalJobAttachmentSetting struct {
+
+	// The Amazon Web Services Region (for example, us-west-2 ) that these job
+	// attachments storage settings apply to.
+	//
+	// This member is required.
+	Region *string
+
+	// The root prefix for job attachments storage in this Region.
+	//
+	// This member is required.
+	RootPrefix *string
+
+	// The Amazon S3 bucket name for job attachments storage in this Region.
+	//
+	// This member is required.
+	S3BucketName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionalJobAttachmentSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionalJobAttachmentSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionalJobAttachmentSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_region, *v.Region)
+	}
+	if v.RootPrefix != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_rootPrefix, *v.RootPrefix)
+	}
+	if v.S3BucketName != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_s3BucketName, *v.S3BucketName)
+	}
+}
+func (v *RegionalJobAttachmentSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionalJobAttachmentSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionalJobAttachmentSetting_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_region, v.Region)
+		case schemas.RegionalJobAttachmentSetting_rootPrefix:
+			v.RootPrefix = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_rootPrefix, v.RootPrefix)
+		case schemas.RegionalJobAttachmentSetting_s3BucketName:
+			v.S3BucketName = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_s3BucketName, v.S3BucketName)
+		}
+		return nil
+	})
+}
+
+// Identifies an Amazon Web Services Region in which a multi-Region fleet can
+// launch workers.
+type RegionConfiguration struct {
+
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the fleet can
+	// launch workers.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.RegionConfiguration_region, *v.Region)
+	}
+}
+func (v *RegionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionConfiguration_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RegionConfiguration_region, v.Region)
+		}
+		return nil
+	})
+}
+
+// Configures multi-Region selection using an explicit list of additional Amazon
+// Web Services Regions, beyond the Region of the fleet's farm.
+type RegionSelectionConfiguration struct {
+
+	// The list of additional Amazon Web Services Regions in which the fleet can
+	// launch workers. Each entry identifies one Region. To make the fleet
+	// single-Region, omit multiRegionConfiguration .
+	//
+	// This member is required.
+	Regions []RegionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionSelectionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionSelectionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionSelectionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeAdditionalFleetRegions(s, schemas.RegionSelectionConfiguration_regions, v.Regions)
+	}
+}
+func (v *RegionSelectionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionSelectionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionSelectionConfiguration_regions:
+			return deserializeAdditionalFleetRegions(d, schemas.RegionSelectionConfiguration_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // The details of a budget action.
 type ResponseBudgetAction struct {
 
@@ -8647,7 +9215,9 @@ func (v *SearchGroupedFilterExpressions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SearchGroupedFilterExpressions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSearchFilterExpressions(s, schemas.SearchGroupedFilterExpressions_filters, v.Filters)
+	if v.Filters != nil {
+		serializeSearchFilterExpressions(s, schemas.SearchGroupedFilterExpressions_filters, v.Filters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.SearchGroupedFilterExpressions_operator, string(v.Operator))
 	}
@@ -8850,6 +9420,10 @@ type ServiceManagedEc2FleetConfiguration struct {
 	// The auto scaling configuration settings for the service managed EC2 fleet.
 	AutoScalingConfiguration *ServiceManagedEc2AutoScalingConfiguration
 
+	// The multi-Region configuration for the service managed Amazon EC2 fleet, which
+	// controls the Amazon Web Services Regions in which the fleet can launch workers.
+	MultiRegionConfiguration MultiRegionConfiguration
+
 	// The persistent volume configuration for the service managed EC2 fleet.
 	PersistentVolumeConfiguration *PersistentVolumeConfiguration
 
@@ -8884,6 +9458,9 @@ func (v *ServiceManagedEc2FleetConfiguration) SerializeMembers(s smithy.ShapeSer
 		v.InstanceMarketOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MultiRegionConfiguration != nil {
+		serializeMultiRegionConfiguration(s, schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration, v.MultiRegionConfiguration)
+	}
 	if v.PersistentVolumeConfiguration != nil {
 		s.WriteStruct(schemas.ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration)
 		v.PersistentVolumeConfiguration.SerializeMembers(s)
@@ -8910,6 +9487,8 @@ func (v *ServiceManagedEc2FleetConfiguration) Deserialize(d smithy.ShapeDeserial
 		case schemas.ServiceManagedEc2FleetConfiguration_instanceMarketOptions:
 			v.InstanceMarketOptions = &ServiceManagedEc2InstanceMarketOptions{}
 			return v.InstanceMarketOptions.Deserialize(d)
+		case schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration:
+			return deserializeMultiRegionConfiguration(d, schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration, &v.MultiRegionConfiguration)
 		case schemas.ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration:
 			v.PersistentVolumeConfiguration = &PersistentVolumeConfiguration{}
 			return v.PersistentVolumeConfiguration.Deserialize(d)
@@ -8952,6 +9531,8 @@ type ServiceManagedEc2InstanceCapabilities struct {
 	AcceleratorCapabilities *AcceleratorCapabilities
 
 	// The allowable Amazon EC2 instance types.
+	//
+	// If you specify allowedInstanceTypes , you can't specify excludedInstanceTypes .
 	AllowedInstanceTypes []string
 
 	// The custom capability amounts to require for instances in this fleet.
@@ -8961,10 +9542,15 @@ type ServiceManagedEc2InstanceCapabilities struct {
 	CustomAttributes []FleetAttributeCapability
 
 	// The instance types to exclude from the fleet.
+	//
+	// If you specify excludedInstanceTypes , you can't specify allowedInstanceTypes .
 	ExcludedInstanceTypes []string
 
 	// The root EBS volume.
 	RootEbsVolume *Ec2EbsVolume
+
+	// The software add-ons that the service installs on worker hosts when they launch.
+	SoftwareAddOns []FleetSoftwareAddOn
 
 	noSmithyDocumentSerde
 }
@@ -8981,13 +9567,21 @@ func (v *ServiceManagedEc2InstanceCapabilities) SerializeMembers(s smithy.ShapeS
 		v.AcceleratorCapabilities.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInstanceTypes(s, schemas.ServiceManagedEc2InstanceCapabilities_allowedInstanceTypes, v.AllowedInstanceTypes)
+	if v.AllowedInstanceTypes != nil {
+		serializeInstanceTypes(s, schemas.ServiceManagedEc2InstanceCapabilities_allowedInstanceTypes, v.AllowedInstanceTypes)
+	}
 	if v.CpuArchitectureType != "" {
 		s.WriteString(schemas.ServiceManagedEc2InstanceCapabilities_cpuArchitectureType, string(v.CpuArchitectureType))
 	}
-	serializeCustomFleetAmountCapabilities(s, schemas.ServiceManagedEc2InstanceCapabilities_customAmounts, v.CustomAmounts)
-	serializeCustomFleetAttributeCapabilities(s, schemas.ServiceManagedEc2InstanceCapabilities_customAttributes, v.CustomAttributes)
-	serializeInstanceTypes(s, schemas.ServiceManagedEc2InstanceCapabilities_excludedInstanceTypes, v.ExcludedInstanceTypes)
+	if v.CustomAmounts != nil {
+		serializeCustomFleetAmountCapabilities(s, schemas.ServiceManagedEc2InstanceCapabilities_customAmounts, v.CustomAmounts)
+	}
+	if v.CustomAttributes != nil {
+		serializeCustomFleetAttributeCapabilities(s, schemas.ServiceManagedEc2InstanceCapabilities_customAttributes, v.CustomAttributes)
+	}
+	if v.ExcludedInstanceTypes != nil {
+		serializeInstanceTypes(s, schemas.ServiceManagedEc2InstanceCapabilities_excludedInstanceTypes, v.ExcludedInstanceTypes)
+	}
 	if v.MemoryMiB != nil {
 		s.WriteStruct(schemas.ServiceManagedEc2InstanceCapabilities_memoryMiB)
 		v.MemoryMiB.SerializeMembers(s)
@@ -9000,6 +9594,9 @@ func (v *ServiceManagedEc2InstanceCapabilities) SerializeMembers(s smithy.ShapeS
 		s.WriteStruct(schemas.ServiceManagedEc2InstanceCapabilities_rootEbsVolume)
 		v.RootEbsVolume.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.SoftwareAddOns != nil {
+		serializeFleetSoftwareAddOns(s, schemas.ServiceManagedEc2InstanceCapabilities_softwareAddOns, v.SoftwareAddOns)
 	}
 	if v.VCpuCount != nil {
 		s.WriteStruct(schemas.ServiceManagedEc2InstanceCapabilities_vCpuCount)
@@ -9041,6 +9638,8 @@ func (v *ServiceManagedEc2InstanceCapabilities) Deserialize(d smithy.ShapeDeseri
 		case schemas.ServiceManagedEc2InstanceCapabilities_rootEbsVolume:
 			v.RootEbsVolume = &Ec2EbsVolume{}
 			return v.RootEbsVolume.Deserialize(d)
+		case schemas.ServiceManagedEc2InstanceCapabilities_softwareAddOns:
+			return deserializeFleetSoftwareAddOns(d, schemas.ServiceManagedEc2InstanceCapabilities_softwareAddOns, &v.SoftwareAddOns)
 		case schemas.ServiceManagedEc2InstanceCapabilities_vCpuCount:
 			v.VCpuCount = &VCpuCountRange{}
 			return v.VCpuCount.Deserialize(d)
@@ -9292,11 +9891,15 @@ func (v *SessionActionSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SessionActionSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSessionActionDefinitionSummary(s, schemas.SessionActionSummary_definition, v.Definition)
+	if v.Definition != nil {
+		serializeSessionActionDefinitionSummary(s, schemas.SessionActionSummary_definition, v.Definition)
+	}
 	if v.EndedAt != nil {
 		s.WriteTime(schemas.SessionActionSummary_endedAt, *v.EndedAt)
 	}
-	serializeTaskRunManifestPropertiesListResponse(s, schemas.SessionActionSummary_manifests, v.Manifests)
+	if v.Manifests != nil {
+		serializeTaskRunManifestPropertiesListResponse(s, schemas.SessionActionSummary_manifests, v.Manifests)
+	}
 	if v.ProgressPercent != nil {
 		s.WriteFloat32(schemas.SessionActionSummary_progressPercent, *v.ProgressPercent)
 	}
@@ -9554,6 +10157,10 @@ type Statistics struct {
 	// The queue ID.
 	QueueId *string
 
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the usage
+	// occurred.
+	Region *string
+
 	// The type of usage for the statistics.
 	UsageType UsageType
 
@@ -9602,6 +10209,9 @@ func (v *Statistics) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QueueId != nil {
 		s.WriteString(schemas.Statistics_queueId, *v.QueueId)
 	}
+	if v.Region != nil {
+		s.WriteString(schemas.Statistics_region, *v.Region)
+	}
 	if v.RuntimeInSeconds != nil {
 		s.WriteStruct(schemas.Statistics_runtimeInSeconds)
 		v.RuntimeInSeconds.SerializeMembers(s)
@@ -9647,6 +10257,9 @@ func (v *Statistics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Statistics_queueId:
 			v.QueueId = new(string)
 			return d.ReadString(schemas.Statistics_queueId, v.QueueId)
+		case schemas.Statistics_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Statistics_region, v.Region)
 		case schemas.Statistics_runtimeInSeconds:
 			v.RuntimeInSeconds = &Stats{}
 			return v.RuntimeInSeconds.Deserialize(d)
@@ -9807,8 +10420,12 @@ func (v *StepAttributeCapability) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StepAttributeCapability) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListAttributeCapabilityValue(s, schemas.StepAttributeCapability_allOf, v.AllOf)
-	serializeListAttributeCapabilityValue(s, schemas.StepAttributeCapability_anyOf, v.AnyOf)
+	if v.AllOf != nil {
+		serializeListAttributeCapabilityValue(s, schemas.StepAttributeCapability_allOf, v.AllOf)
+	}
+	if v.AnyOf != nil {
+		serializeListAttributeCapabilityValue(s, schemas.StepAttributeCapability_anyOf, v.AnyOf)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.StepAttributeCapability_name, *v.Name)
 	}
@@ -9952,6 +10569,14 @@ type StepDetailsEntity struct {
 	// This member is required.
 	Template document.Interface
 
+	// The Open Job Description extensions that the step uses. This value is used by
+	// the worker agent.
+	Extensions []string
+
+	// The resolved symbol table for the step's expressions, serialized as JSON. This
+	// value is used by the worker agent.
+	ResolvedSymbolTable *string
+
 	noSmithyDocumentSerde
 }
 
@@ -9962,9 +10587,17 @@ func (v *StepDetailsEntity) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StepDetailsEntity) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDependenciesList(s, schemas.StepDetailsEntity_dependencies, v.Dependencies)
+	if v.Dependencies != nil {
+		serializeDependenciesList(s, schemas.StepDetailsEntity_dependencies, v.Dependencies)
+	}
+	if v.Extensions != nil {
+		serializeOpenjdExtensionNameList(s, schemas.StepDetailsEntity_extensions, v.Extensions)
+	}
 	if v.JobId != nil {
 		s.WriteString(schemas.StepDetailsEntity_jobId, *v.JobId)
+	}
+	if v.ResolvedSymbolTable != nil {
+		s.WriteString(schemas.StepDetailsEntity_resolvedSymbolTable, *v.ResolvedSymbolTable)
 	}
 	if v.SchemaVersion != nil {
 		s.WriteString(schemas.StepDetailsEntity_schemaVersion, *v.SchemaVersion)
@@ -9981,9 +10614,14 @@ func (v *StepDetailsEntity) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.StepDetailsEntity_dependencies:
 			return deserializeDependenciesList(d, schemas.StepDetailsEntity_dependencies, &v.Dependencies)
+		case schemas.StepDetailsEntity_extensions:
+			return deserializeOpenjdExtensionNameList(d, schemas.StepDetailsEntity_extensions, &v.Extensions)
 		case schemas.StepDetailsEntity_jobId:
 			v.JobId = new(string)
 			return d.ReadString(schemas.StepDetailsEntity_jobId, v.JobId)
+		case schemas.StepDetailsEntity_resolvedSymbolTable:
+			v.ResolvedSymbolTable = new(string)
+			return d.ReadString(schemas.StepDetailsEntity_resolvedSymbolTable, v.ResolvedSymbolTable)
 		case schemas.StepDetailsEntity_schemaVersion:
 			v.SchemaVersion = new(string)
 			return d.ReadString(schemas.StepDetailsEntity_schemaVersion, v.SchemaVersion)
@@ -10258,8 +10896,12 @@ func (v *StepRequiredCapabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StepRequiredCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStepAmountCapabilities(s, schemas.StepRequiredCapabilities_amounts, v.Amounts)
-	serializeStepAttributeCapabilities(s, schemas.StepRequiredCapabilities_attributes, v.Attributes)
+	if v.Amounts != nil {
+		serializeStepAmountCapabilities(s, schemas.StepRequiredCapabilities_amounts, v.Amounts)
+	}
+	if v.Attributes != nil {
+		serializeStepAttributeCapabilities(s, schemas.StepRequiredCapabilities_attributes, v.Attributes)
+	}
 }
 func (v *StepRequiredCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StepRequiredCapabilities, func(s *smithy.Schema) error {
@@ -10317,25 +10959,25 @@ type StepSearchSummary struct {
 
 	// The task run status for the job.
 	//
-	//   - PENDING –pending and waiting for resources.
+	//   - PENDING - pending and waiting for resources.
 	//
-	//   - READY –ready to be processed.
+	//   - READY - ready to be processed.
 	//
-	//   - ASSIGNED –assigned and will run next on a worker.
+	//   - ASSIGNED - assigned and will run next on a worker.
 	//
-	//   - SCHEDULED –scheduled to be run on a worker.
+	//   - SCHEDULED - scheduled to be run on a worker.
 	//
-	//   - INTERRUPTING –being interrupted.
+	//   - INTERRUPTING - being interrupted.
 	//
-	//   - RUNNING –running on a worker.
+	//   - RUNNING - running on a worker.
 	//
-	//   - SUSPENDED –the task is suspended.
+	//   - SUSPENDED - the task is suspended.
 	//
-	//   - CANCELED –the task has been canceled.
+	//   - CANCELED - the task has been canceled.
 	//
-	//   - FAILED –the task has failed.
+	//   - FAILED - the task has failed.
 	//
-	//   - SUCCEEDED –the task has succeeded.
+	//   - SUCCEEDED - the task has succeeded.
 	TaskRunStatus TaskRunStatus
 
 	// The number of tasks running on the job.
@@ -10401,7 +11043,9 @@ func (v *StepSearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.StepSearchSummary_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.StepSearchSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.StepSearchSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.StepSearchSummary_updatedAt, *v.UpdatedAt)
 	}
@@ -10509,25 +11153,25 @@ type StepSummary struct {
 
 	// The task run status for the job.
 	//
-	//   - PENDING –pending and waiting for resources.
+	//   - PENDING - pending and waiting for resources.
 	//
-	//   - READY –ready to process.
+	//   - READY - ready to process.
 	//
-	//   - ASSIGNED –assigned and will run next on a worker.
+	//   - ASSIGNED - assigned and will run next on a worker.
 	//
-	//   - SCHEDULED –scheduled to run on a worker.
+	//   - SCHEDULED - scheduled to run on a worker.
 	//
-	//   - INTERRUPTING –being interrupted.
+	//   - INTERRUPTING - being interrupted.
 	//
-	//   - RUNNING –running on a worker.
+	//   - RUNNING - running on a worker.
 	//
-	//   - SUSPENDED –the task is suspended.
+	//   - SUSPENDED - the task is suspended.
 	//
-	//   - CANCELED –the task has been canceled.
+	//   - CANCELED - the task has been canceled.
 	//
-	//   - FAILED –the task has failed.
+	//   - FAILED - the task has failed.
 	//
-	//   - SUCCEEDED –the task has succeeded.
+	//   - SUCCEEDED - the task has succeeded.
 	//
 	// This member is required.
 	TaskRunStatus TaskRunStatus
@@ -10609,7 +11253,9 @@ func (v *StepSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskRunStatus != "" {
 		s.WriteString(schemas.StepSummary_taskRunStatus, string(v.TaskRunStatus))
 	}
-	serializeTaskRunStatusCounts(s, schemas.StepSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	if v.TaskRunStatusCounts != nil {
+		serializeTaskRunStatusCounts(s, schemas.StepSummary_taskRunStatusCounts, v.TaskRunStatusCounts)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.StepSummary_updatedAt, *v.UpdatedAt)
 	}
@@ -10752,7 +11398,8 @@ type StringFilterExpression struct {
 	// This member is required.
 	Name *string
 
-	// The type of comparison to use for this search.
+	// The type of comparison to use for this search. Only EQUAL and NOT_EQUAL are
+	// supported.
 	//
 	// This member is required.
 	Operator ComparisonOperator
@@ -10811,7 +11458,8 @@ type StringListFilterExpression struct {
 	// This member is required.
 	Name *string
 
-	// The type of comparison to use for this search.
+	// The type of comparison to use for this search. Only ANY_EQUALS and
+	// ALL_NOT_EQUALS are supported.
 	//
 	// This member is required.
 	Operator ComparisonOperator
@@ -10837,7 +11485,9 @@ func (v *StringListFilterExpression) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.Operator != "" {
 		s.WriteString(schemas.StringListFilterExpression_operator, string(v.Operator))
 	}
-	serializeStringFilterList(s, schemas.StringListFilterExpression_values, v.Values)
+	if v.Values != nil {
+		serializeStringFilterList(s, schemas.StringListFilterExpression_values, v.Values)
+	}
 }
 func (v *StringListFilterExpression) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StringListFilterExpression, func(s *smithy.Schema) error {
@@ -11118,7 +11768,9 @@ func (v *TaskRunSessionActionDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TaskRunSessionActionDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTaskParameters(s, schemas.TaskRunSessionActionDefinition_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.TaskRunSessionActionDefinition_parameters, v.Parameters)
+	}
 	if v.StepId != nil {
 		s.WriteString(schemas.TaskRunSessionActionDefinition_stepId, *v.StepId)
 	}
@@ -11166,7 +11818,9 @@ func (v *TaskRunSessionActionDefinitionSummary) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *TaskRunSessionActionDefinitionSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTaskParameters(s, schemas.TaskRunSessionActionDefinitionSummary_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.TaskRunSessionActionDefinitionSummary_parameters, v.Parameters)
+	}
 	if v.StepId != nil {
 		s.WriteString(schemas.TaskRunSessionActionDefinitionSummary_stepId, *v.StepId)
 	}
@@ -11254,7 +11908,9 @@ func (v *TaskSearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LatestSessionActionId != nil {
 		s.WriteString(schemas.TaskSearchSummary_latestSessionActionId, *v.LatestSessionActionId)
 	}
-	serializeTaskParameters(s, schemas.TaskSearchSummary_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.TaskSearchSummary_parameters, v.Parameters)
+	}
 	if v.QueueId != nil {
 		s.WriteString(schemas.TaskSearchSummary_queueId, *v.QueueId)
 	}
@@ -11406,7 +12062,9 @@ func (v *TaskSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LatestSessionActionId != nil {
 		s.WriteString(schemas.TaskSummary_latestSessionActionId, *v.LatestSessionActionId)
 	}
-	serializeTaskParameters(s, schemas.TaskSummary_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTaskParameters(s, schemas.TaskSummary_parameters, v.Parameters)
+	}
 	if v.RunStatus != "" {
 		s.WriteString(schemas.TaskSummary_runStatus, string(v.RunStatus))
 	}
@@ -11523,7 +12181,9 @@ func (v *UpdatedSessionActionInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndedAt != nil {
 		s.WriteTime(schemas.UpdatedSessionActionInfo_endedAt, *v.EndedAt)
 	}
-	serializeTaskRunManifestPropertiesListRequest(s, schemas.UpdatedSessionActionInfo_manifests, v.Manifests)
+	if v.Manifests != nil {
+		serializeTaskRunManifestPropertiesListRequest(s, schemas.UpdatedSessionActionInfo_manifests, v.Manifests)
+	}
 	if v.ProcessExitCode != nil {
 		s.WriteInt32(schemas.UpdatedSessionActionInfo_processExitCode, *v.ProcessExitCode)
 	}
@@ -11835,7 +12495,9 @@ func (v *VpcConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VpcConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVpcResourceConfigurationArns(s, schemas.VpcConfiguration_resourceConfigurationArns, v.ResourceConfigurationArns)
+	if v.ResourceConfigurationArns != nil {
+		serializeVpcResourceConfigurationArns(s, schemas.VpcConfiguration_resourceConfigurationArns, v.ResourceConfigurationArns)
+	}
 }
 func (v *VpcConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VpcConfiguration, func(s *smithy.Schema) error {
@@ -11910,8 +12572,12 @@ func (v *WeightedBalancedSchedulingConfiguration) SerializeMembers(s smithy.Shap
 	if v.ErrorWeight != nil {
 		s.WriteFloat64(schemas.WeightedBalancedSchedulingConfiguration_errorWeight, *v.ErrorWeight)
 	}
-	serializeSchedulingMaxPriorityOverride(s, schemas.WeightedBalancedSchedulingConfiguration_maxPriorityOverride, v.MaxPriorityOverride)
-	serializeSchedulingMinPriorityOverride(s, schemas.WeightedBalancedSchedulingConfiguration_minPriorityOverride, v.MinPriorityOverride)
+	if v.MaxPriorityOverride != nil {
+		serializeSchedulingMaxPriorityOverride(s, schemas.WeightedBalancedSchedulingConfiguration_maxPriorityOverride, v.MaxPriorityOverride)
+	}
+	if v.MinPriorityOverride != nil {
+		serializeSchedulingMinPriorityOverride(s, schemas.WeightedBalancedSchedulingConfiguration_minPriorityOverride, v.MinPriorityOverride)
+	}
 	if v.PriorityWeight != nil {
 		s.WriteFloat64(schemas.WeightedBalancedSchedulingConfiguration_priorityWeight, *v.PriorityWeight)
 	}
@@ -12066,7 +12732,9 @@ func (v *WorkerAttributeCapability) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.WorkerAttributeCapability_name, *v.Name)
 	}
-	serializeAttributeCapabilityValuesList(s, schemas.WorkerAttributeCapability_values, v.Values)
+	if v.Values != nil {
+		serializeAttributeCapabilityValuesList(s, schemas.WorkerAttributeCapability_values, v.Values)
+	}
 }
 func (v *WorkerAttributeCapability) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkerAttributeCapability, func(s *smithy.Schema) error {
@@ -12104,8 +12772,12 @@ func (v *WorkerCapabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkerCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWorkerAmountCapabilityList(s, schemas.WorkerCapabilities_amounts, v.Amounts)
-	serializeWorkerAttributeCapabilityList(s, schemas.WorkerCapabilities_attributes, v.Attributes)
+	if v.Amounts != nil {
+		serializeWorkerAmountCapabilityList(s, schemas.WorkerCapabilities_amounts, v.Amounts)
+	}
+	if v.Attributes != nil {
+		serializeWorkerAttributeCapabilityList(s, schemas.WorkerCapabilities_attributes, v.Attributes)
+	}
 }
 func (v *WorkerCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkerCapabilities, func(s *smithy.Schema) error {
@@ -12472,6 +13144,8 @@ func (*UnknownUnionMember) isGetJobEntityError()               {}
 func (*UnknownUnionMember) isJobEntity()                       {}
 func (*UnknownUnionMember) isJobEntityIdentifiersUnion()       {}
 func (*UnknownUnionMember) isJobParameter()                    {}
+func (*UnknownUnionMember) isMembershipSummary()               {}
+func (*UnknownUnionMember) isMultiRegionConfiguration()        {}
 func (*UnknownUnionMember) isSchedulingConfiguration()         {}
 func (*UnknownUnionMember) isSchedulingMaxPriorityOverride()   {}
 func (*UnknownUnionMember) isSchedulingMinPriorityOverride()   {}

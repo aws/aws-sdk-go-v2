@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateIpamResourceDiscoveryResponse><ipamResourceDiscoveryAssociation><ipamArn>__IpamArn__</ipamArn><ipamId>__IpamId__</ipamId><ipamRegion>__IpamRegion__</ipamRegion><ipamResourceDiscoveryAssociationArn>__IpamResourceDiscoveryAssociationArn__</ipamResourceDiscoveryAssociationArn><ipamResourceDiscoveryAssociationId>__IpamResourceDiscoveryAssociationId__</ipamResourceDiscoveryAssociationId><ipamResourceDiscoveryId>__IpamResourceDiscoveryId__</ipamResourceDiscoveryId><isDefault>true</isDefault><ownerId>__OwnerId__</ownerId><resourceDiscoveryStatus>active</resourceDiscoveryStatus><state>associate-in-progress</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ipamResourceDiscoveryAssociation></DisassociateIpamResourceDiscoveryResponse>

@@ -30,9 +30,6 @@ func deserializeBadRequestDetails(d smithy.ShapeDeserializer, s *smithy.Schema, 
 }
 
 func serializeInvalidParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.InvalidParameterDetail) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -44,9 +41,6 @@ func serializeInvalidParameterMap(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeStringMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -59,6 +53,14 @@ func deserializeInvalidParameterMap(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make(map[string]types.InvalidParameterDetail)
 	var vv types.InvalidParameterDetail
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InvalidParameterDetail
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.InvalidParameterDetail{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -73,6 +75,13 @@ func deserializeStringMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[s
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

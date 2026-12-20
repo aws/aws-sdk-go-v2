@@ -5,7 +5,9 @@ package polly
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
+	"github.com/aws/aws-sdk-go-v2/service/polly/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/polly/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"io"
 )
@@ -14,6 +16,18 @@ import (
 // must be valid, well-formed SSML. Some alphabets might not be available with all
 // the voices (for example, Cyrillic might not be read at all by English voices)
 // unless phoneme mapping is used. For more information, see [How it Works].
+//
+// To use a custom voice, specify its ID in VoiceId . The voice must be in active
+// status. If the voice is in pending or failed status, the request fails with
+// ConflictException . If no custom voice with the specified ID exists in your
+// account and Region, the request fails with ResourceNotFoundException .
+//
+// If the custom voice uses a customer managed key, you need kms:Decrypt
+// permission on the key. If you disabled the key or scheduled it for deletion, the
+// request fails with ValidationException . If you don't have permission to use the
+// key, the request fails with AccessDeniedException . If Amazon Web Services KMS
+// throttles Amazon Polly's request to use the key, the request fails with
+// ThrottlingException .
 //
 // [How it Works]: https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html
 func (c *Client) SynthesizeSpeech(ctx context.Context, params *SynthesizeSpeechInput, optFns ...func(*Options)) (*SynthesizeSpeechOutput, error) {
@@ -49,8 +63,10 @@ type SynthesizeSpeechInput struct {
 	// This member is required.
 	Text *string
 
-	//  Voice ID to use for the synthesis. You can get a list of available voice IDs
-	// by calling the [DescribeVoices]operation.
+	// The voice ID to use for the synthesis. You can get a list of available voice
+	// IDs by calling the [DescribeVoices]operation. To use a custom voice, specify the voice ID that
+	// CreateVoice returned, for example, vc-9a8fa85dd3 . You can't specify the ARN of
+	// a voice.
 	//
 	// [DescribeVoices]: https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html
 	//
@@ -114,6 +130,42 @@ type SynthesizeSpeechInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SynthesizeSpeechInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SynthesizeSpeechInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SynthesizeSpeechInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Engine != "" {
+		s.WriteString(schemas.SynthesizeSpeechInput_Engine, string(v.Engine))
+	}
+	if v.LanguageCode != "" {
+		s.WriteString(schemas.SynthesizeSpeechInput_LanguageCode, string(v.LanguageCode))
+	}
+	if v.LexiconNames != nil {
+		serializeLexiconNameList(s, schemas.SynthesizeSpeechInput_LexiconNames, v.LexiconNames)
+	}
+	if v.OutputFormat != "" {
+		s.WriteString(schemas.SynthesizeSpeechInput_OutputFormat, string(v.OutputFormat))
+	}
+	if v.SampleRate != nil {
+		s.WriteString(schemas.SynthesizeSpeechInput_SampleRate, *v.SampleRate)
+	}
+	if v.SpeechMarkTypes != nil {
+		serializeSpeechMarkTypeList(s, schemas.SynthesizeSpeechInput_SpeechMarkTypes, v.SpeechMarkTypes)
+	}
+	if v.Text != nil {
+		s.WriteString(schemas.SynthesizeSpeechInput_Text, *v.Text)
+	}
+	if v.TextType != "" {
+		s.WriteString(schemas.SynthesizeSpeechInput_TextType, string(v.TextType))
+	}
+	if v.VoiceId != "" {
+		s.WriteString(schemas.SynthesizeSpeechInput_VoiceId, string(v.VoiceId))
+	}
+}
+
 type SynthesizeSpeechOutput struct {
 
 	//  Stream containing the synthesized speech.
@@ -153,13 +205,45 @@ type SynthesizeSpeechOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SynthesizeSpeechOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SynthesizeSpeechOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SynthesizeSpeechOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != nil {
+		s.WriteString(schemas.SynthesizeSpeechOutput_ContentType, *v.ContentType)
+	}
+	if v.RequestCharacters != 0 {
+		s.WriteInt32(schemas.SynthesizeSpeechOutput_RequestCharacters, v.RequestCharacters)
+	}
+}
+func (v *SynthesizeSpeechOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SynthesizeSpeechOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SynthesizeSpeechOutput_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.SynthesizeSpeechOutput_ContentType, v.ContentType)
+		case schemas.SynthesizeSpeechOutput_RequestCharacters:
+			return d.ReadInt32(schemas.SynthesizeSpeechOutput_RequestCharacters, &v.RequestCharacters)
+		}
+		return nil
+	})
+}
+func (v *SynthesizeSpeechOutput) GetPayloadStream() io.Reader { return v.AudioStream }
+
+var _ smithy.StreamingInput = (*SynthesizeSpeechOutput)(nil)
+
+func (v *SynthesizeSpeechOutput) SetPayloadStream(r io.ReadCloser) { v.AudioStream = r }
+
+var _ smithy.StreamingOutput = (*SynthesizeSpeechOutput)(nil)
+
 func (c *Client) addOperationSynthesizeSpeechMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSynthesizeSpeech{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SynthesizeSpeech, schemas.SynthesizeSpeechInput, schemas.SynthesizeSpeechOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSynthesizeSpeech{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SynthesizeSpeech, schemas.SynthesizeSpeechInput, schemas.SynthesizeSpeechOutput), output: &SynthesizeSpeechOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

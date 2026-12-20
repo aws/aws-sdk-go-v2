@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyPublicIpDnsNameOptionsResponse><successful>true</successful></ModifyPublicIpDnsNameOptionsResponse>

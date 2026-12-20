@@ -401,6 +401,53 @@ func TestUpdateResponseSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	want := &CreateDnsSetupUrlOutput{
+		SetupUrl: ptr.String("__SetupUrl__"),
+		SetupRecords: &types.DnsSetupRecords{
+			Dkim: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			MailFrom: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Dmarc: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Tracking: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Bimi: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+		},
+		DnsProvider: ptr.String("__DnsProvider__"),
+	}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDnsSetupUrl, schemas.CreateDnsSetupUrlResponse, schemas.CreateDnsSetupUrlResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateDnsSetupUrl.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateEmailIdentity(t *testing.T) {
 	want := &CreateEmailIdentityOutput{
 		IdentityType:             types.IdentityType("EMAIL_ADDRESS"),
@@ -979,11 +1026,15 @@ func TestUpdateResponseSnapshot_GetAccount(t *testing.T) {
 			},
 			GuardianAttributes: &types.GuardianAttributes{
 				OptimizedSharedDelivery: types.FeatureStatus("ENABLED"),
+				ActionMode:              types.RecommendationActionMode("MANUAL"),
 			},
 		},
 		PricingAttributes: &types.PricingAttributes{
 			CurrentPlan: types.PricingPlan("NONE"),
 			NextPlan:    types.PricingPlan("NONE"),
+		},
+		DeliveryAttributes: &types.DeliveryAttributes{
+			SharedPoolDeliveryMode: types.AccountSharedPoolDeliveryMode("GLOBAL"),
 		},
 	}
 	proto := restjson1.New(schemas.SimpleEmailService_v2)
@@ -1049,11 +1100,18 @@ func TestUpdateResponseSnapshot_GetConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
-			TlsPolicy:          types.TlsPolicy("REQUIRE"),
-			SendingPoolName:    ptr.String("__SendingPoolName__"),
-			MaxDeliverySeconds: ptr.Int64(1),
+			TlsPolicy:              types.TlsPolicy("REQUIRE"),
+			SendingPoolName:        ptr.String("__SendingPoolName__"),
+			MaxDeliverySeconds:     ptr.Int64(1),
+			SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 		},
 		ReputationOptions: &types.ReputationOptions{
 			ReputationMetricsEnabled: true,
@@ -1102,6 +1160,9 @@ func TestUpdateResponseSnapshot_GetConfigurationSet(t *testing.T) {
 			SigningScheme: &types.SigningSchemeMemberDefaultScheme{
 				Value: types.DefaultSigningScheme{},
 			},
+		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
 		},
 	}
 	proto := restjson1.New(schemas.SimpleEmailService_v2)
@@ -1243,10 +1304,12 @@ func TestUpdateResponseSnapshot_GetContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll:       true,
-		AttributesData:       ptr.String("__AttributesData__"),
-		CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		CreatedTimestamp:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	proto := restjson1.New(schemas.SimpleEmailService_v2)
 	opSchema := smithy.NewOperationSchema(schemas.GetContact, schemas.GetContactResponse, schemas.GetContactResponse)
@@ -1277,12 +1340,14 @@ func TestUpdateResponseSnapshot_GetContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description:          ptr.String("__Description__"),
@@ -1296,6 +1361,12 @@ func TestUpdateResponseSnapshot_GetContactList(t *testing.T) {
 			{
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
+			},
+		},
+		AttributesSchemaDetails: map[string]types.ContactAttributesSchemaDetail{
+			"key0": {
+				Type:   types.ContactAttributeType("STRING"),
+				Status: types.ContactAttributesSchemaStatus("PENDING"),
 			},
 		},
 	}
@@ -2052,6 +2123,84 @@ func TestUpdateResponseSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetHealth(t *testing.T) {
+	want := &GetHealthOutput{
+		Score:                ptr.Int32(1),
+		Status:               types.HealthStatus("HEALTHY"),
+		LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Vitals: []types.HealthVital{
+			{
+				VitalName: types.HealthVitalName("READINESS"),
+				Status:    types.HealthStatus("HEALTHY"),
+				Reason:    types.HealthStatusReason("PENDING"),
+				Score:     ptr.Int32(1),
+				MaxScore:  ptr.Int32(1),
+				Issues: []types.HealthIssue{
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			{
+				VitalName: types.HealthVitalName("READINESS"),
+				Status:    types.HealthStatus("HEALTHY"),
+				Reason:    types.HealthStatusReason("PENDING"),
+				Score:     ptr.Int32(1),
+				MaxScore:  ptr.Int32(1),
+				Issues: []types.HealthIssue{
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.GetHealth, schemas.GetHealthResponse, schemas.GetHealthResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetHealth.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetImportJob(t *testing.T) {
 	want := &GetImportJobOutput{
 		JobId: ptr.String("__JobId__"),
@@ -2062,6 +2211,10 @@ func TestUpdateResponseSnapshot_GetImportJob(t *testing.T) {
 			ContactListDestination: &types.ContactListDestination{
 				ContactListName:         ptr.String("__ContactListName__"),
 				ContactListImportAction: types.ContactListImportAction("DELETE"),
+				EmailAddressValidation: &types.EmailAddressValidation{
+					Status:                     types.FeatureStatus("ENABLED"),
+					ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+				},
 			},
 		},
 		ImportDataSource: &types.ImportDataSource{
@@ -2240,6 +2393,48 @@ func TestUpdateResponseSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetMultiRegionEndpoint.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetRecommendation(t *testing.T) {
+	want := &GetRecommendationOutput{
+		Recommendation: &types.RecommendationDetails{
+			RecommendationId:     ptr.String("__RecommendationId__"),
+			Title:                ptr.String("__Title__"),
+			ResourceArn:          ptr.String("__ResourceArn__"),
+			Type:                 types.RecommendationType("DKIM"),
+			Description:          ptr.String("__Description__"),
+			Status:               types.RecommendationStatus("OPEN"),
+			Impact:               types.RecommendationImpact("LOW"),
+			Vital:                types.HealthVitalName("READINESS"),
+			SuccessCondition:     ptr.String("__SuccessCondition__"),
+			CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Action: &types.RecommendationAction{
+				Description:   ptr.String("__Description__"),
+				ActionType:    types.RecommendationActionType("SES_MANAGED"),
+				Status:        types.RecommendationActionStatus("PENDING"),
+				Reversibility: types.RecommendationActionReversibility("REVERSIBLE"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.GetRecommendation, schemas.GetRecommendationResponse, schemas.GetRecommendationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetRecommendation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2451,8 +2646,11 @@ func TestUpdateResponseSnapshot_ListContacts(t *testing.T) {
 						SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 					},
 				},
-				UnsubscribeAll:       true,
-				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UnsubscribeAll:            true,
+				AttributesData:            ptr.String("__AttributesData__"),
+				LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 			},
 			{
 				EmailAddress: ptr.String("__EmailAddress__"),
@@ -2476,8 +2674,11 @@ func TestUpdateResponseSnapshot_ListContacts(t *testing.T) {
 						SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 					},
 				},
-				UnsubscribeAll:       true,
-				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UnsubscribeAll:            true,
+				AttributesData:            ptr.String("__AttributesData__"),
+				LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2844,6 +3045,10 @@ func TestUpdateResponseSnapshot_ListImportJobs(t *testing.T) {
 					ContactListDestination: &types.ContactListDestination{
 						ContactListName:         ptr.String("__ContactListName__"),
 						ContactListImportAction: types.ContactListImportAction("DELETE"),
+						EmailAddressValidation: &types.EmailAddressValidation{
+							Status:                     types.FeatureStatus("ENABLED"),
+							ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+						},
 					},
 				},
 				JobStatus:             types.JobStatus("CREATED"),
@@ -2860,6 +3065,10 @@ func TestUpdateResponseSnapshot_ListImportJobs(t *testing.T) {
 					ContactListDestination: &types.ContactListDestination{
 						ContactListName:         ptr.String("__ContactListName__"),
 						ContactListImportAction: types.ContactListImportAction("DELETE"),
+						EmailAddressValidation: &types.EmailAddressValidation{
+							Status:                     types.FeatureStatus("ENABLED"),
+							ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+						},
 					},
 				},
 				JobStatus:             types.JobStatus("CREATED"),
@@ -2938,6 +3147,56 @@ func TestUpdateResponseSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListRecommendationEvents(t *testing.T) {
+	want := &ListRecommendationEventsOutput{
+		Events: []types.RecommendationEvent{
+			{
+				EventId:     ptr.String("__EventId__"),
+				Type:        types.RecommendationEventType("EVIDENCE"),
+				Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description: ptr.String("__Description__"),
+				Metadata: map[string][]string{
+					"key0": {
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			{
+				EventId:     ptr.String("__EventId__"),
+				Type:        types.RecommendationEventType("EVIDENCE"),
+				Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description: ptr.String("__Description__"),
+				Metadata: map[string][]string{
+					"key0": {
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.ListRecommendationEvents, schemas.ListRecommendationEventsResponse, schemas.ListRecommendationEventsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListRecommendationEvents.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListRecommendations(t *testing.T) {
 	want := &ListRecommendationsOutput{
 		Recommendations: []types.Recommendation{
@@ -2949,6 +3208,9 @@ func TestUpdateResponseSnapshot_ListRecommendations(t *testing.T) {
 				CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Impact:               types.RecommendationImpact("LOW"),
+				RecommendationId:     ptr.String("__RecommendationId__"),
+				Title:                ptr.String("__Title__"),
+				Vital:                types.HealthVitalName("READINESS"),
 			},
 			{
 				ResourceArn:          ptr.String("__ResourceArn__"),
@@ -2958,6 +3220,9 @@ func TestUpdateResponseSnapshot_ListRecommendations(t *testing.T) {
 				CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Impact:               types.RecommendationImpact("LOW"),
+				RecommendationId:     ptr.String("__RecommendationId__"),
+				Title:                ptr.String("__Title__"),
+				Vital:                types.HealthVitalName("READINESS"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3191,12 +3456,14 @@ func TestUpdateResponseSnapshot_ListTenants(t *testing.T) {
 				TenantId:         ptr.String("__TenantId__"),
 				TenantArn:        ptr.String("__TenantArn__"),
 				CreatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SendingStatus:    types.SendingStatus("ENABLED"),
 			},
 			{
 				TenantName:       ptr.String("__TenantName__"),
 				TenantId:         ptr.String("__TenantId__"),
 				TenantArn:        ptr.String("__TenantArn__"),
 				CreatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SendingStatus:    types.SendingStatus("ENABLED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3239,6 +3506,28 @@ func TestUpdateResponseSnapshot_PutAccountDedicatedIpWarmupAttributes(t *testing
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutAccountDedicatedIpWarmupAttributes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutAccountDeliveryAttributes(t *testing.T) {
+	want := &PutAccountDeliveryAttributesOutput{}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.PutAccountDeliveryAttributes, schemas.PutAccountDeliveryAttributesResponse, schemas.PutAccountDeliveryAttributesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutAccountDeliveryAttributes.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4061,6 +4350,28 @@ func TestUpdateResponseSnapshot_UpdateEmailTemplate(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateRecommendation(t *testing.T) {
+	want := &UpdateRecommendationOutput{}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateRecommendation, schemas.UpdateRecommendationResponse, schemas.UpdateRecommendationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateRecommendation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateReputationEntityCustomerManagedStatus(t *testing.T) {
 	want := &UpdateReputationEntityCustomerManagedStatusOutput{}
 	proto := restjson1.New(schemas.SimpleEmailService_v2)
@@ -4226,6 +4537,31 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DnsSetupNotSupportedException(t *testing.T) {
+	want := &types.DnsSetupNotSupportedException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.SimpleEmailService_v2)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDnsSetupUrl, schemas.DnsSetupNotSupportedException, schemas.DnsSetupNotSupportedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DnsSetupNotSupportedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

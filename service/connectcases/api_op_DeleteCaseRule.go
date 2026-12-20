@@ -5,13 +5,14 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes a case rule. In the Amazon Connect admin website, case rules are known
-// as case field conditions. For more information about case field conditions, see [Add case field conditions to a case template]
-// .
+// Deletes a case rule. In the Connect Customer admin website, case rules are
+// known as case field conditions. For more information about case field
+// conditions, see [Add case field conditions to a case template].
 //
 // [Add case field conditions to a case template]: https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html
 func (c *Client) DeleteCaseRule(ctx context.Context, params *DeleteCaseRuleInput, optFns ...func(*Options)) (*DeleteCaseRuleOutput, error) {
@@ -41,6 +42,10 @@ type DeleteCaseRuleInput struct {
 	// This member is required.
 	DomainId *string
 
+	// Specifies how to read caseRuleId . To identify the case rule by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -56,6 +61,9 @@ func (v *DeleteCaseRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.DeleteCaseRuleRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteCaseRuleRequest_identifierType, string(v.IdentifierType))
 	}
 }
 

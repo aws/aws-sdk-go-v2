@@ -11,6 +11,7 @@ import (
 )
 
 // Describes the details of a connection proposal generated at a partner's portal.
+// This proposal is delivered in the form of an Activation Key.
 func (c *Client) DescribeConnectionProposal(ctx context.Context, params *DescribeConnectionProposalInput, optFns ...func(*Options)) (*DescribeConnectionProposalOutput, error) {
 	if params == nil {
 		params = &DescribeConnectionProposalInput{}
@@ -94,7 +95,9 @@ func (v *DescribeConnectionProposalOutput) SerializeMembers(s smithy.ShapeSerial
 	if v.Location != nil {
 		s.WriteString(schemas.DescribeConnectionProposalResponse_location, *v.Location)
 	}
-	serializeProvider(s, schemas.DescribeConnectionProposalResponse_provider, v.Provider)
+	if v.Provider != nil {
+		serializeProvider(s, schemas.DescribeConnectionProposalResponse_provider, v.Provider)
+	}
 }
 func (v *DescribeConnectionProposalOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeConnectionProposalResponse, func(s *smithy.Schema) error {

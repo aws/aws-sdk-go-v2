@@ -4,1769 +4,1525 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateHost",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRepositoryLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateRepositoryLink",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateSyncConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteHost",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRepositoryLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteRepositoryLink",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteSyncConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetHost",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRepositoryLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositoryLink",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRepositorySyncStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositorySyncStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourceSyncStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetResourceSyncStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSyncBlockerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncBlockerSummary",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListConnections",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListHosts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListHosts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRepositoryLinks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositoryLinks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRepositorySyncDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositorySyncDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSyncConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListSyncConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateHost",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRepositoryLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateRepositoryLink",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSyncBlocker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncBlocker",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var _CodeStar_connections_20191201 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CodeStar_connections_20191201",
-}, smithy.ShapeTypeService, 0)
-
-var CodeStar_connections_20191201 = smithy.NewServiceSchema(_CodeStar_connections_20191201, "2019-12-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var BlockerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "BlockerStatus",
-}, smithy.ShapeTypeEnum, 2)
-var BlockerStatus_ACTIVE *smithy.Schema
-
-var BlockerStatus_RESOLVED *smithy.Schema
-
-var BlockerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "BlockerType",
-}, smithy.ShapeTypeEnum, 1)
-var BlockerType_AUTOMATED *smithy.Schema
-
-var _BranchName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "BranchName",
-}, smithy.ShapeTypeString, 0)
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConcurrentModificationException_Message *smithy.Schema
-
-var ConditionalCheckFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConditionalCheckFailedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConditionalCheckFailedException_Message *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var Connection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Connection",
-}, smithy.ShapeTypeStructure, 6)
-var Connection_ConnectionName *smithy.Schema
-
-var Connection_ConnectionArn *smithy.Schema
-
-var Connection_ProviderType *smithy.Schema
-
-var Connection_OwnerAccountId *smithy.Schema
-
-var Connection_ConnectionStatus *smithy.Schema
-
-var Connection_HostArn *smithy.Schema
-
-var _ConnectionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConnectionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConnectionList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectionList_member *smithy.Schema
-
-var _ConnectionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConnectionName",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ConnectionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ConnectionStatus_PENDING *smithy.Schema
-
-var ConnectionStatus_AVAILABLE *smithy.Schema
-
-var ConnectionStatus_ERROR *smithy.Schema
-
-var _CreatedReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreatedReason",
-}, smithy.ShapeTypeString, 0)
-
-var _DeploymentFilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeploymentFilePath",
-}, smithy.ShapeTypeString, 0)
-
-var _Directory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Directory",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Event",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ExternalId",
-}, smithy.ShapeTypeString, 0)
-
-var Host = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Host",
-}, smithy.ShapeTypeStructure, 7)
-var Host_Name *smithy.Schema
-
-var Host_HostArn *smithy.Schema
-
-var Host_ProviderType *smithy.Schema
-
-var Host_ProviderEndpoint *smithy.Schema
-
-var Host_VpcConfiguration *smithy.Schema
-
-var Host_Status *smithy.Schema
-
-var Host_StatusMessage *smithy.Schema
-
-var _HostArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "HostArn",
-}, smithy.ShapeTypeString, 0)
-
-var _HostList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "HostList",
-}, smithy.ShapeTypeList, 1)
-var _HostList_member *smithy.Schema
-
-var _HostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "HostName",
-}, smithy.ShapeTypeString, 0)
-
-var _HostStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "HostStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _HostStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "HostStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var InternalServerException_Message *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidInputException_Message *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LatestSyncBlockerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "LatestSyncBlockerList",
-}, smithy.ShapeTypeList, 1)
-var _LatestSyncBlockerList_member *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var LimitExceededException_Message *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OwnerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "OwnerId",
-}, smithy.ShapeTypeString, 0)
-
-var _Parent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Parent",
-}, smithy.ShapeTypeString, 0)
-
-var ProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ProviderType",
-}, smithy.ShapeTypeEnum, 5)
-var ProviderType_BITBUCKET *smithy.Schema
-
-var ProviderType_GITHUB *smithy.Schema
-
-var ProviderType_GITHUB_ENTERPRISE_SERVER *smithy.Schema
-
-var ProviderType_GITLAB *smithy.Schema
-
-var ProviderType_GITLAB_SELF_MANAGED *smithy.Schema
-
-var PublishDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "PublishDeploymentStatus",
-}, smithy.ShapeTypeEnum, 2)
-var PublishDeploymentStatus_ENABLED *smithy.Schema
-
-var PublishDeploymentStatus_DISABLED *smithy.Schema
-
-var _RepositoryLinkArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositoryLinkArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RepositoryLinkId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositoryLinkId",
-}, smithy.ShapeTypeString, 0)
-
-var RepositoryLinkInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositoryLinkInfo",
-}, smithy.ShapeTypeStructure, 7)
-var RepositoryLinkInfo_ConnectionArn *smithy.Schema
-
-var RepositoryLinkInfo_EncryptionKeyArn *smithy.Schema
-
-var RepositoryLinkInfo_OwnerId *smithy.Schema
-
-var RepositoryLinkInfo_ProviderType *smithy.Schema
-
-var RepositoryLinkInfo_RepositoryLinkArn *smithy.Schema
-
-var RepositoryLinkInfo_RepositoryLinkId *smithy.Schema
-
-var RepositoryLinkInfo_RepositoryName *smithy.Schema
-
-var _RepositoryLinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositoryLinkList",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryLinkList_member *smithy.Schema
-
-var _RepositoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositoryName",
-}, smithy.ShapeTypeString, 0)
-
-var RepositorySyncAttempt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncAttempt",
-}, smithy.ShapeTypeStructure, 3)
-var RepositorySyncAttempt_StartedAt *smithy.Schema
-
-var RepositorySyncAttempt_Status *smithy.Schema
-
-var RepositorySyncAttempt_Events *smithy.Schema
-
-var RepositorySyncDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var RepositorySyncDefinition_Branch *smithy.Schema
-
-var RepositorySyncDefinition_Directory *smithy.Schema
-
-var RepositorySyncDefinition_Parent *smithy.Schema
-
-var RepositorySyncDefinition_Target *smithy.Schema
-
-var _RepositorySyncDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _RepositorySyncDefinitionList_member *smithy.Schema
-
-var RepositorySyncEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncEvent",
-}, smithy.ShapeTypeStructure, 4)
-var RepositorySyncEvent_Event *smithy.Schema
-
-var RepositorySyncEvent_ExternalId *smithy.Schema
-
-var RepositorySyncEvent_Time *smithy.Schema
-
-var RepositorySyncEvent_Type *smithy.Schema
-
-var _RepositorySyncEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncEventList",
-}, smithy.ShapeTypeList, 1)
-var _RepositorySyncEventList_member *smithy.Schema
-
-var RepositorySyncStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RepositorySyncStatus",
-}, smithy.ShapeTypeEnum, 5)
-var RepositorySyncStatus_FAILED *smithy.Schema
-
-var RepositorySyncStatus_INITIATED *smithy.Schema
-
-var RepositorySyncStatus_IN_PROGRESS *smithy.Schema
-
-var RepositorySyncStatus_SUCCEEDED *smithy.Schema
-
-var RepositorySyncStatus_QUEUED *smithy.Schema
-
-var _ResolvedReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResolvedReason",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceAlreadyExistsException_Message *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceSyncAttempt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceSyncAttempt",
-}, smithy.ShapeTypeStructure, 6)
-var ResourceSyncAttempt_Events *smithy.Schema
-
-var ResourceSyncAttempt_InitialRevision *smithy.Schema
-
-var ResourceSyncAttempt_StartedAt *smithy.Schema
-
-var ResourceSyncAttempt_Status *smithy.Schema
-
-var ResourceSyncAttempt_TargetRevision *smithy.Schema
-
-var ResourceSyncAttempt_Target *smithy.Schema
-
-var ResourceSyncEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceSyncEvent",
-}, smithy.ShapeTypeStructure, 4)
-var ResourceSyncEvent_Event *smithy.Schema
-
-var ResourceSyncEvent_ExternalId *smithy.Schema
-
-var ResourceSyncEvent_Time *smithy.Schema
-
-var ResourceSyncEvent_Type *smithy.Schema
-
-var _ResourceSyncEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceSyncEventList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceSyncEventList_member *smithy.Schema
-
-var ResourceSyncStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceSyncStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ResourceSyncStatus_FAILED *smithy.Schema
-
-var ResourceSyncStatus_INITIATED *smithy.Schema
-
-var ResourceSyncStatus_IN_PROGRESS *smithy.Schema
-
-var ResourceSyncStatus_SUCCEEDED *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceUnavailableException_Message *smithy.Schema
-
-var RetryLatestCommitFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "RetryLatestCommitFailedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var RetryLatestCommitFailedException_Message *smithy.Schema
-
-var Revision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Revision",
-}, smithy.ShapeTypeStructure, 6)
-var Revision_Branch *smithy.Schema
-
-var Revision_Directory *smithy.Schema
-
-var Revision_OwnerId *smithy.Schema
-
-var Revision_RepositoryName *smithy.Schema
-
-var Revision_ProviderType *smithy.Schema
-
-var Revision_Sha *smithy.Schema
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _SHA = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SHA",
-}, smithy.ShapeTypeString, 0)
-
-var _SharpNextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SharpNextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var SyncBlocker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlocker",
-}, smithy.ShapeTypeStructure, 8)
-var SyncBlocker_Id *smithy.Schema
-
-var SyncBlocker_Type *smithy.Schema
-
-var SyncBlocker_Status *smithy.Schema
-
-var SyncBlocker_CreatedReason *smithy.Schema
-
-var SyncBlocker_CreatedAt *smithy.Schema
-
-var SyncBlocker_Contexts *smithy.Schema
-
-var SyncBlocker_ResolvedReason *smithy.Schema
-
-var SyncBlocker_ResolvedAt *smithy.Schema
-
-var SyncBlockerContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerContext",
-}, smithy.ShapeTypeStructure, 2)
-var SyncBlockerContext_Key *smithy.Schema
-
-var SyncBlockerContext_Value *smithy.Schema
-
-var _SyncBlockerContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SyncBlockerContextList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerContextList",
-}, smithy.ShapeTypeList, 1)
-var _SyncBlockerContextList_member *smithy.Schema
-
-var _SyncBlockerContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var SyncBlockerDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var SyncBlockerDoesNotExistException_Message *smithy.Schema
-
-var SyncBlockerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncBlockerSummary",
-}, smithy.ShapeTypeStructure, 3)
-var SyncBlockerSummary_ResourceName *smithy.Schema
-
-var SyncBlockerSummary_ParentResourceName *smithy.Schema
-
-var SyncBlockerSummary_LatestBlockers *smithy.Schema
-
-var SyncConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var SyncConfiguration_Branch *smithy.Schema
-
-var SyncConfiguration_ConfigFile *smithy.Schema
-
-var SyncConfiguration_OwnerId *smithy.Schema
-
-var SyncConfiguration_ProviderType *smithy.Schema
-
-var SyncConfiguration_RepositoryLinkId *smithy.Schema
-
-var SyncConfiguration_RepositoryName *smithy.Schema
-
-var SyncConfiguration_ResourceName *smithy.Schema
-
-var SyncConfiguration_RoleArn *smithy.Schema
-
-var SyncConfiguration_SyncType *smithy.Schema
-
-var SyncConfiguration_PublishDeploymentStatus *smithy.Schema
-
-var SyncConfiguration_TriggerResourceUpdateOn *smithy.Schema
-
-var _SyncConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SyncConfigurationList_member *smithy.Schema
-
-var SyncConfigurationStillExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncConfigurationStillExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var SyncConfigurationStillExistsException_Message *smithy.Schema
-
-var SyncConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "SyncConfigurationType",
-}, smithy.ShapeTypeEnum, 1)
-var SyncConfigurationType_CFN_STACK_SYNC *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Target = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Target",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TlsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TlsCertificate",
-}, smithy.ShapeTypeString, 0)
-
-var TriggerResourceUpdateOn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TriggerResourceUpdateOn",
-}, smithy.ShapeTypeEnum, 2)
-var TriggerResourceUpdateOn_ANY_CHANGE *smithy.Schema
-
-var TriggerResourceUpdateOn_FILE_CHANGE *smithy.Schema
-
-var _Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Type",
-}, smithy.ShapeTypeString, 0)
-
-var UnsupportedOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UnsupportedOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedOperationException_Message *smithy.Schema
-
-var UnsupportedProviderTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UnsupportedProviderTypeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedProviderTypeException_Message *smithy.Schema
-
-var UpdateOutOfSyncException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateOutOfSyncException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var UpdateOutOfSyncException_Message *smithy.Schema
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var VpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "VpcConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var VpcConfiguration_VpcId *smithy.Schema
-
-var VpcConfiguration_SubnetIds *smithy.Schema
-
-var VpcConfiguration_SecurityGroupIds *smithy.Schema
-
-var VpcConfiguration_TlsCertificate *smithy.Schema
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var CreateConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateConnectionInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConnectionInput_ProviderType *smithy.Schema
-
-var CreateConnectionInput_ConnectionName *smithy.Schema
-
-var CreateConnectionInput_Tags *smithy.Schema
-
-var CreateConnectionInput_HostArn *smithy.Schema
-
-var CreateConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateConnectionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateConnectionOutput_ConnectionArn *smithy.Schema
-
-var CreateConnectionOutput_Tags *smithy.Schema
-
-var CreateHostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateHostInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateHostInput_Name *smithy.Schema
-
-var CreateHostInput_ProviderType *smithy.Schema
-
-var CreateHostInput_ProviderEndpoint *smithy.Schema
-
-var CreateHostInput_VpcConfiguration *smithy.Schema
-
-var CreateHostInput_Tags *smithy.Schema
-
-var CreateHostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateHostOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateHostOutput_HostArn *smithy.Schema
-
-var CreateHostOutput_Tags *smithy.Schema
-
-var CreateRepositoryLinkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateRepositoryLinkInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRepositoryLinkInput_ConnectionArn *smithy.Schema
-
-var CreateRepositoryLinkInput_OwnerId *smithy.Schema
-
-var CreateRepositoryLinkInput_RepositoryName *smithy.Schema
-
-var CreateRepositoryLinkInput_EncryptionKeyArn *smithy.Schema
-
-var CreateRepositoryLinkInput_Tags *smithy.Schema
-
-var CreateRepositoryLinkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateRepositoryLinkOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRepositoryLinkOutput_RepositoryLinkInfo *smithy.Schema
-
-var CreateSyncConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateSyncConfigurationInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateSyncConfigurationInput_Branch *smithy.Schema
-
-var CreateSyncConfigurationInput_ConfigFile *smithy.Schema
-
-var CreateSyncConfigurationInput_RepositoryLinkId *smithy.Schema
-
-var CreateSyncConfigurationInput_ResourceName *smithy.Schema
-
-var CreateSyncConfigurationInput_RoleArn *smithy.Schema
-
-var CreateSyncConfigurationInput_SyncType *smithy.Schema
-
-var CreateSyncConfigurationInput_PublishDeploymentStatus *smithy.Schema
-
-var CreateSyncConfigurationInput_TriggerResourceUpdateOn *smithy.Schema
-
-var CreateSyncConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "CreateSyncConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSyncConfigurationOutput_SyncConfiguration *smithy.Schema
-
-var DeleteConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteConnectionInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectionInput_ConnectionArn *smithy.Schema
-
-var DeleteConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteConnectionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteHostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteHostInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHostInput_HostArn *smithy.Schema
-
-var DeleteHostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteHostOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRepositoryLinkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteRepositoryLinkInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRepositoryLinkInput_RepositoryLinkId *smithy.Schema
-
-var DeleteRepositoryLinkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteRepositoryLinkOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSyncConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteSyncConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSyncConfigurationInput_SyncType *smithy.Schema
-
-var DeleteSyncConfigurationInput_ResourceName *smithy.Schema
-
-var DeleteSyncConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "DeleteSyncConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetConnectionInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectionInput_ConnectionArn *smithy.Schema
-
-var GetConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetConnectionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectionOutput_Connection *smithy.Schema
-
-var GetHostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetHostInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetHostInput_HostArn *smithy.Schema
-
-var GetHostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetHostOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetHostOutput_Name *smithy.Schema
-
-var GetHostOutput_Status *smithy.Schema
-
-var GetHostOutput_ProviderType *smithy.Schema
-
-var GetHostOutput_ProviderEndpoint *smithy.Schema
-
-var GetHostOutput_VpcConfiguration *smithy.Schema
-
-var GetRepositoryLinkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositoryLinkInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRepositoryLinkInput_RepositoryLinkId *smithy.Schema
-
-var GetRepositoryLinkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositoryLinkOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRepositoryLinkOutput_RepositoryLinkInfo *smithy.Schema
-
-var GetRepositorySyncStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositorySyncStatusInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetRepositorySyncStatusInput_Branch *smithy.Schema
-
-var GetRepositorySyncStatusInput_RepositoryLinkId *smithy.Schema
-
-var GetRepositorySyncStatusInput_SyncType *smithy.Schema
-
-var GetRepositorySyncStatusOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetRepositorySyncStatusOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRepositorySyncStatusOutput_LatestSync *smithy.Schema
-
-var GetResourceSyncStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetResourceSyncStatusInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceSyncStatusInput_ResourceName *smithy.Schema
-
-var GetResourceSyncStatusInput_SyncType *smithy.Schema
-
-var GetResourceSyncStatusOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetResourceSyncStatusOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetResourceSyncStatusOutput_DesiredState *smithy.Schema
-
-var GetResourceSyncStatusOutput_LatestSuccessfulSync *smithy.Schema
-
-var GetResourceSyncStatusOutput_LatestSync *smithy.Schema
-
-var GetSyncBlockerSummaryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncBlockerSummaryInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSyncBlockerSummaryInput_SyncType *smithy.Schema
-
-var GetSyncBlockerSummaryInput_ResourceName *smithy.Schema
-
-var GetSyncBlockerSummaryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncBlockerSummaryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSyncBlockerSummaryOutput_SyncBlockerSummary *smithy.Schema
-
-var GetSyncConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSyncConfigurationInput_SyncType *smithy.Schema
-
-var GetSyncConfigurationInput_ResourceName *smithy.Schema
-
-var GetSyncConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "GetSyncConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSyncConfigurationOutput_SyncConfiguration *smithy.Schema
-
-var ListConnectionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListConnectionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListConnectionsInput_ProviderTypeFilter *smithy.Schema
-
-var ListConnectionsInput_HostArnFilter *smithy.Schema
-
-var ListConnectionsInput_MaxResults *smithy.Schema
-
-var ListConnectionsInput_NextToken *smithy.Schema
-
-var ListConnectionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListConnectionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectionsOutput_Connections *smithy.Schema
-
-var ListConnectionsOutput_NextToken *smithy.Schema
-
-var ListHostsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListHostsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListHostsInput_MaxResults *smithy.Schema
-
-var ListHostsInput_NextToken *smithy.Schema
-
-var ListHostsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListHostsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListHostsOutput_Hosts *smithy.Schema
-
-var ListHostsOutput_NextToken *smithy.Schema
-
-var ListRepositoryLinksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositoryLinksInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRepositoryLinksInput_MaxResults *smithy.Schema
-
-var ListRepositoryLinksInput_NextToken *smithy.Schema
-
-var ListRepositoryLinksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositoryLinksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRepositoryLinksOutput_RepositoryLinks *smithy.Schema
-
-var ListRepositoryLinksOutput_NextToken *smithy.Schema
-
-var ListRepositorySyncDefinitionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositorySyncDefinitionsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRepositorySyncDefinitionsInput_RepositoryLinkId *smithy.Schema
-
-var ListRepositorySyncDefinitionsInput_SyncType *smithy.Schema
-
-var ListRepositorySyncDefinitionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListRepositorySyncDefinitionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRepositorySyncDefinitionsOutput_RepositorySyncDefinitions *smithy.Schema
-
-var ListRepositorySyncDefinitionsOutput_NextToken *smithy.Schema
-
-var ListSyncConfigurationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListSyncConfigurationsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListSyncConfigurationsInput_MaxResults *smithy.Schema
-
-var ListSyncConfigurationsInput_NextToken *smithy.Schema
-
-var ListSyncConfigurationsInput_RepositoryLinkId *smithy.Schema
-
-var ListSyncConfigurationsInput_SyncType *smithy.Schema
-
-var ListSyncConfigurationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListSyncConfigurationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSyncConfigurationsOutput_SyncConfigurations *smithy.Schema
-
-var ListSyncConfigurationsOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_ResourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateHostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateHostInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateHostInput_HostArn *smithy.Schema
-
-var UpdateHostInput_ProviderEndpoint *smithy.Schema
-
-var UpdateHostInput_VpcConfiguration *smithy.Schema
-
-var UpdateHostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateHostOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRepositoryLinkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateRepositoryLinkInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRepositoryLinkInput_ConnectionArn *smithy.Schema
-
-var UpdateRepositoryLinkInput_EncryptionKeyArn *smithy.Schema
-
-var UpdateRepositoryLinkInput_RepositoryLinkId *smithy.Schema
-
-var UpdateRepositoryLinkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateRepositoryLinkOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRepositoryLinkOutput_RepositoryLinkInfo *smithy.Schema
-
-var UpdateSyncBlockerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncBlockerInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateSyncBlockerInput_Id *smithy.Schema
-
-var UpdateSyncBlockerInput_SyncType *smithy.Schema
-
-var UpdateSyncBlockerInput_ResourceName *smithy.Schema
-
-var UpdateSyncBlockerInput_ResolvedReason *smithy.Schema
-
-var UpdateSyncBlockerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncBlockerOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSyncBlockerOutput_ResourceName *smithy.Schema
-
-var UpdateSyncBlockerOutput_ParentResourceName *smithy.Schema
-
-var UpdateSyncBlockerOutput_SyncBlocker *smithy.Schema
-
-var UpdateSyncConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncConfigurationInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateSyncConfigurationInput_Branch *smithy.Schema
-
-var UpdateSyncConfigurationInput_ConfigFile *smithy.Schema
-
-var UpdateSyncConfigurationInput_RepositoryLinkId *smithy.Schema
-
-var UpdateSyncConfigurationInput_ResourceName *smithy.Schema
-
-var UpdateSyncConfigurationInput_RoleArn *smithy.Schema
-
-var UpdateSyncConfigurationInput_SyncType *smithy.Schema
-
-var UpdateSyncConfigurationInput_PublishDeploymentStatus *smithy.Schema
-
-var UpdateSyncConfigurationInput_TriggerResourceUpdateOn *smithy.Schema
-
-var UpdateSyncConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codestarconnections",
-	Name:      "UpdateSyncConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSyncConfigurationOutput_SyncConfiguration *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	BlockerStatus_ACTIVE = BlockerStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	BlockerStatus_RESOLVED = BlockerStatus.AddMember("RESOLVED", smithyprelude.Unit)
-
-	BlockerType_AUTOMATED = BlockerType.AddMember("AUTOMATED", smithyprelude.Unit)
-
-	ConcurrentModificationException_Message = ConcurrentModificationException.AddMember("Message", _ErrorMessage)
-
-	ConditionalCheckFailedException_Message = ConditionalCheckFailedException.AddMember("Message", _ErrorMessage)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	ProviderType_BITBUCKET = ProviderType.AddMember("BITBUCKET", smithyprelude.Unit)
-
-	ProviderType_GITHUB = ProviderType.AddMember("GITHUB", smithyprelude.Unit)
-
-	ProviderType_GITHUB_ENTERPRISE_SERVER = ProviderType.AddMember("GITHUB_ENTERPRISE_SERVER", smithyprelude.Unit)
-
-	ProviderType_GITLAB = ProviderType.AddMember("GITLAB", smithyprelude.Unit)
-
-	ProviderType_GITLAB_SELF_MANAGED = ProviderType.AddMember("GITLAB_SELF_MANAGED", smithyprelude.Unit)
-
-	ConnectionStatus_PENDING = ConnectionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ConnectionStatus_AVAILABLE = ConnectionStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ConnectionStatus_ERROR = ConnectionStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	Connection_ConnectionName = Connection.AddMember("ConnectionName", _ConnectionName)
-
-	Connection_ConnectionArn = Connection.AddMember("ConnectionArn", _ConnectionArn)
-
-	Connection_ProviderType = Connection.AddMember("ProviderType", ProviderType)
-
-	Connection_OwnerAccountId = Connection.AddMember("OwnerAccountId", _AccountId)
-
-	Connection_ConnectionStatus = Connection.AddMember("ConnectionStatus", ConnectionStatus)
-
-	Connection_HostArn = Connection.AddMember("HostArn", _HostArn)
-
-	_ConnectionList_member = _ConnectionList.AddMember("member", Connection)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	VpcConfiguration_VpcId = VpcConfiguration.AddMember("VpcId", _VpcId)
-
-	VpcConfiguration_SubnetIds = VpcConfiguration.AddMember("SubnetIds", _SubnetIds)
-
-	VpcConfiguration_SecurityGroupIds = VpcConfiguration.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	VpcConfiguration_TlsCertificate = VpcConfiguration.AddMember("TlsCertificate", _TlsCertificate)
-
-	Host_Name = Host.AddMember("Name", _HostName)
-
-	Host_HostArn = Host.AddMember("HostArn", _HostArn)
-
-	Host_ProviderType = Host.AddMember("ProviderType", ProviderType)
-
-	Host_ProviderEndpoint = Host.AddMember("ProviderEndpoint", _Url)
-
-	Host_VpcConfiguration = Host.AddMember("VpcConfiguration", VpcConfiguration)
-
-	Host_Status = Host.AddMember("Status", _HostStatus)
-
-	Host_StatusMessage = Host.AddMember("StatusMessage", _HostStatusMessage)
-
-	_HostList_member = _HostList.AddMember("member", Host)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	InvalidInputException_Message = InvalidInputException.AddMember("Message", _ErrorMessage)
-
-	SyncBlockerContext_Key = SyncBlockerContext.AddMember("Key", _SyncBlockerContextKey)
-
-	SyncBlockerContext_Value = SyncBlockerContext.AddMember("Value", _SyncBlockerContextValue)
-
-	_SyncBlockerContextList_member = _SyncBlockerContextList.AddMember("member", SyncBlockerContext)
-
-	SyncBlocker_Id = SyncBlocker.AddMember("Id", _Id)
-
-	SyncBlocker_Type = SyncBlocker.AddMember("Type", BlockerType)
-
-	SyncBlocker_Status = SyncBlocker.AddMember("Status", BlockerStatus)
-
-	SyncBlocker_CreatedReason = SyncBlocker.AddMember("CreatedReason", _CreatedReason)
-
-	SyncBlocker_CreatedAt = SyncBlocker.AddMember("CreatedAt", _Timestamp)
-
-	SyncBlocker_Contexts = SyncBlocker.AddMember("Contexts", _SyncBlockerContextList)
-
-	SyncBlocker_ResolvedReason = SyncBlocker.AddMember("ResolvedReason", _ResolvedReason)
-
-	SyncBlocker_ResolvedAt = SyncBlocker.AddMember("ResolvedAt", _Timestamp)
-
-	_LatestSyncBlockerList_member = _LatestSyncBlockerList.AddMember("member", SyncBlocker)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _ErrorMessage)
-
-	PublishDeploymentStatus_ENABLED = PublishDeploymentStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	PublishDeploymentStatus_DISABLED = PublishDeploymentStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	RepositoryLinkInfo_ConnectionArn = RepositoryLinkInfo.AddMember("ConnectionArn", _ConnectionArn)
-
-	RepositoryLinkInfo_EncryptionKeyArn = RepositoryLinkInfo.AddMember("EncryptionKeyArn", _KmsKeyArn)
-
-	RepositoryLinkInfo_OwnerId = RepositoryLinkInfo.AddMember("OwnerId", _OwnerId)
-
-	RepositoryLinkInfo_ProviderType = RepositoryLinkInfo.AddMember("ProviderType", ProviderType)
-
-	RepositoryLinkInfo_RepositoryLinkArn = RepositoryLinkInfo.AddMember("RepositoryLinkArn", _RepositoryLinkArn)
-
-	RepositoryLinkInfo_RepositoryLinkId = RepositoryLinkInfo.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	RepositoryLinkInfo_RepositoryName = RepositoryLinkInfo.AddMember("RepositoryName", _RepositoryName)
-
-	_RepositoryLinkList_member = _RepositoryLinkList.AddMember("member", RepositoryLinkInfo)
-
-	RepositorySyncStatus_FAILED = RepositorySyncStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RepositorySyncStatus_INITIATED = RepositorySyncStatus.AddMember("INITIATED", smithyprelude.Unit)
-
-	RepositorySyncStatus_IN_PROGRESS = RepositorySyncStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	RepositorySyncStatus_SUCCEEDED = RepositorySyncStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	RepositorySyncStatus_QUEUED = RepositorySyncStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	RepositorySyncEvent_Event = RepositorySyncEvent.AddMember("Event", _Event)
-
-	RepositorySyncEvent_ExternalId = RepositorySyncEvent.AddMember("ExternalId", _ExternalId)
-
-	RepositorySyncEvent_Time = RepositorySyncEvent.AddMember("Time", _Timestamp)
-
-	RepositorySyncEvent_Type = RepositorySyncEvent.AddMember("Type", _Type)
-
-	_RepositorySyncEventList_member = _RepositorySyncEventList.AddMember("member", RepositorySyncEvent)
-
-	RepositorySyncAttempt_StartedAt = RepositorySyncAttempt.AddMember("StartedAt", _Timestamp)
-
-	RepositorySyncAttempt_Status = RepositorySyncAttempt.AddMember("Status", RepositorySyncStatus)
-
-	RepositorySyncAttempt_Events = RepositorySyncAttempt.AddMember("Events", _RepositorySyncEventList)
-
-	RepositorySyncDefinition_Branch = RepositorySyncDefinition.AddMember("Branch", _BranchName)
-
-	RepositorySyncDefinition_Directory = RepositorySyncDefinition.AddMember("Directory", _Directory)
-
-	RepositorySyncDefinition_Parent = RepositorySyncDefinition.AddMember("Parent", _Parent)
-
-	RepositorySyncDefinition_Target = RepositorySyncDefinition.AddMember("Target", _Target)
-
-	_RepositorySyncDefinitionList_member = _RepositorySyncDefinitionList.AddMember("member", RepositorySyncDefinition)
-
-	ResourceAlreadyExistsException_Message = ResourceAlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceSyncEvent_Event = ResourceSyncEvent.AddMember("Event", _Event)
-
-	ResourceSyncEvent_ExternalId = ResourceSyncEvent.AddMember("ExternalId", _ExternalId)
-
-	ResourceSyncEvent_Time = ResourceSyncEvent.AddMember("Time", _Timestamp)
-
-	ResourceSyncEvent_Type = ResourceSyncEvent.AddMember("Type", _Type)
-
-	_ResourceSyncEventList_member = _ResourceSyncEventList.AddMember("member", ResourceSyncEvent)
-
-	Revision_Branch = Revision.AddMember("Branch", _BranchName)
-
-	Revision_Directory = Revision.AddMember("Directory", _Directory)
-
-	Revision_OwnerId = Revision.AddMember("OwnerId", _OwnerId)
-
-	Revision_RepositoryName = Revision.AddMember("RepositoryName", _RepositoryName)
-
-	Revision_ProviderType = Revision.AddMember("ProviderType", ProviderType)
-
-	Revision_Sha = Revision.AddMember("Sha", _SHA)
-
-	ResourceSyncStatus_FAILED = ResourceSyncStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceSyncStatus_INITIATED = ResourceSyncStatus.AddMember("INITIATED", smithyprelude.Unit)
-
-	ResourceSyncStatus_IN_PROGRESS = ResourceSyncStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ResourceSyncStatus_SUCCEEDED = ResourceSyncStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ResourceSyncAttempt_Events = ResourceSyncAttempt.AddMember("Events", _ResourceSyncEventList)
-
-	ResourceSyncAttempt_InitialRevision = ResourceSyncAttempt.AddMember("InitialRevision", Revision)
-
-	ResourceSyncAttempt_StartedAt = ResourceSyncAttempt.AddMember("StartedAt", _Timestamp)
-
-	ResourceSyncAttempt_Status = ResourceSyncAttempt.AddMember("Status", ResourceSyncStatus)
-
-	ResourceSyncAttempt_TargetRevision = ResourceSyncAttempt.AddMember("TargetRevision", Revision)
-
-	ResourceSyncAttempt_Target = ResourceSyncAttempt.AddMember("Target", _Target)
-
-	ResourceUnavailableException_Message = ResourceUnavailableException.AddMember("Message", _ErrorMessage)
-
-	RetryLatestCommitFailedException_Message = RetryLatestCommitFailedException.AddMember("Message", _ErrorMessage)
-
-	SyncBlockerDoesNotExistException_Message = SyncBlockerDoesNotExistException.AddMember("Message", _ErrorMessage)
-
-	SyncBlockerSummary_ResourceName = SyncBlockerSummary.AddMember("ResourceName", _ResourceName)
-
-	SyncBlockerSummary_ParentResourceName = SyncBlockerSummary.AddMember("ParentResourceName", _ResourceName)
-
-	SyncBlockerSummary_LatestBlockers = SyncBlockerSummary.AddMember("LatestBlockers", _LatestSyncBlockerList)
-
-	SyncConfigurationType_CFN_STACK_SYNC = SyncConfigurationType.AddMember("CFN_STACK_SYNC", smithyprelude.Unit)
-
-	TriggerResourceUpdateOn_ANY_CHANGE = TriggerResourceUpdateOn.AddMember("ANY_CHANGE", smithyprelude.Unit)
-
-	TriggerResourceUpdateOn_FILE_CHANGE = TriggerResourceUpdateOn.AddMember("FILE_CHANGE", smithyprelude.Unit)
-
-	SyncConfiguration_Branch = SyncConfiguration.AddMember("Branch", _BranchName)
-
-	SyncConfiguration_ConfigFile = SyncConfiguration.AddMember("ConfigFile", _DeploymentFilePath)
-
-	SyncConfiguration_OwnerId = SyncConfiguration.AddMember("OwnerId", _OwnerId)
-
-	SyncConfiguration_ProviderType = SyncConfiguration.AddMember("ProviderType", ProviderType)
-
-	SyncConfiguration_RepositoryLinkId = SyncConfiguration.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	SyncConfiguration_RepositoryName = SyncConfiguration.AddMember("RepositoryName", _RepositoryName)
-
-	SyncConfiguration_ResourceName = SyncConfiguration.AddMember("ResourceName", _ResourceName)
-
-	SyncConfiguration_RoleArn = SyncConfiguration.AddMember("RoleArn", _IamRoleArn)
-
-	SyncConfiguration_SyncType = SyncConfiguration.AddMember("SyncType", SyncConfigurationType)
-
-	SyncConfiguration_PublishDeploymentStatus = SyncConfiguration.AddMember("PublishDeploymentStatus", PublishDeploymentStatus)
-
-	SyncConfiguration_TriggerResourceUpdateOn = SyncConfiguration.AddMember("TriggerResourceUpdateOn", TriggerResourceUpdateOn)
-
-	_SyncConfigurationList_member = _SyncConfigurationList.AddMember("member", SyncConfiguration)
-
-	SyncConfigurationStillExistsException_Message = SyncConfigurationStillExistsException.AddMember("Message", _ErrorMessage)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	UnsupportedOperationException_Message = UnsupportedOperationException.AddMember("Message", _ErrorMessage)
-
-	UnsupportedProviderTypeException_Message = UnsupportedProviderTypeException.AddMember("Message", _ErrorMessage)
-
-	UpdateOutOfSyncException_Message = UpdateOutOfSyncException.AddMember("Message", _ErrorMessage)
-
-	CreateConnectionInput_ProviderType = CreateConnectionInput.AddMember("ProviderType", ProviderType)
-
-	CreateConnectionInput_ConnectionName = CreateConnectionInput.AddMember("ConnectionName", _ConnectionName)
-
-	CreateConnectionInput_Tags = CreateConnectionInput.AddMember("Tags", _TagList)
-
-	CreateConnectionInput_HostArn = CreateConnectionInput.AddMember("HostArn", _HostArn)
-
-	CreateConnectionOutput_ConnectionArn = CreateConnectionOutput.AddMember("ConnectionArn", _ConnectionArn)
-
-	CreateConnectionOutput_Tags = CreateConnectionOutput.AddMember("Tags", _TagList)
-
-	CreateHostInput_Name = CreateHostInput.AddMember("Name", _HostName)
-
-	CreateHostInput_ProviderType = CreateHostInput.AddMember("ProviderType", ProviderType)
-
-	CreateHostInput_ProviderEndpoint = CreateHostInput.AddMember("ProviderEndpoint", _Url)
-
-	CreateHostInput_VpcConfiguration = CreateHostInput.AddMember("VpcConfiguration", VpcConfiguration)
-
-	CreateHostInput_Tags = CreateHostInput.AddMember("Tags", _TagList)
-
-	CreateHostOutput_HostArn = CreateHostOutput.AddMember("HostArn", _HostArn)
-
-	CreateHostOutput_Tags = CreateHostOutput.AddMember("Tags", _TagList)
-
-	CreateRepositoryLinkInput_ConnectionArn = CreateRepositoryLinkInput.AddMember("ConnectionArn", _ConnectionArn)
-
-	CreateRepositoryLinkInput_OwnerId = CreateRepositoryLinkInput.AddMember("OwnerId", _OwnerId)
-
-	CreateRepositoryLinkInput_RepositoryName = CreateRepositoryLinkInput.AddMember("RepositoryName", _RepositoryName)
-
-	CreateRepositoryLinkInput_EncryptionKeyArn = CreateRepositoryLinkInput.AddMember("EncryptionKeyArn", _KmsKeyArn)
-
-	CreateRepositoryLinkInput_Tags = CreateRepositoryLinkInput.AddMember("Tags", _TagList)
-
-	CreateRepositoryLinkOutput_RepositoryLinkInfo = CreateRepositoryLinkOutput.AddMember("RepositoryLinkInfo", RepositoryLinkInfo)
-
-	CreateSyncConfigurationInput_Branch = CreateSyncConfigurationInput.AddMember("Branch", _BranchName)
-
-	CreateSyncConfigurationInput_ConfigFile = CreateSyncConfigurationInput.AddMember("ConfigFile", _DeploymentFilePath)
-
-	CreateSyncConfigurationInput_RepositoryLinkId = CreateSyncConfigurationInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	CreateSyncConfigurationInput_ResourceName = CreateSyncConfigurationInput.AddMember("ResourceName", _ResourceName)
-
-	CreateSyncConfigurationInput_RoleArn = CreateSyncConfigurationInput.AddMember("RoleArn", _IamRoleArn)
-
-	CreateSyncConfigurationInput_SyncType = CreateSyncConfigurationInput.AddMember("SyncType", SyncConfigurationType)
-
-	CreateSyncConfigurationInput_PublishDeploymentStatus = CreateSyncConfigurationInput.AddMember("PublishDeploymentStatus", PublishDeploymentStatus)
-
-	CreateSyncConfigurationInput_TriggerResourceUpdateOn = CreateSyncConfigurationInput.AddMember("TriggerResourceUpdateOn", TriggerResourceUpdateOn)
-
-	CreateSyncConfigurationOutput_SyncConfiguration = CreateSyncConfigurationOutput.AddMember("SyncConfiguration", SyncConfiguration)
-
-	DeleteConnectionInput_ConnectionArn = DeleteConnectionInput.AddMember("ConnectionArn", _ConnectionArn)
-
-	DeleteHostInput_HostArn = DeleteHostInput.AddMember("HostArn", _HostArn)
-
-	DeleteRepositoryLinkInput_RepositoryLinkId = DeleteRepositoryLinkInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	DeleteSyncConfigurationInput_SyncType = DeleteSyncConfigurationInput.AddMember("SyncType", SyncConfigurationType)
-
-	DeleteSyncConfigurationInput_ResourceName = DeleteSyncConfigurationInput.AddMember("ResourceName", _ResourceName)
-
-	GetConnectionInput_ConnectionArn = GetConnectionInput.AddMember("ConnectionArn", _ConnectionArn)
-
-	GetConnectionOutput_Connection = GetConnectionOutput.AddMember("Connection", Connection)
-
-	GetHostInput_HostArn = GetHostInput.AddMember("HostArn", _HostArn)
-
-	GetHostOutput_Name = GetHostOutput.AddMember("Name", _HostName)
-
-	GetHostOutput_Status = GetHostOutput.AddMember("Status", _HostStatus)
-
-	GetHostOutput_ProviderType = GetHostOutput.AddMember("ProviderType", ProviderType)
-
-	GetHostOutput_ProviderEndpoint = GetHostOutput.AddMember("ProviderEndpoint", _Url)
-
-	GetHostOutput_VpcConfiguration = GetHostOutput.AddMember("VpcConfiguration", VpcConfiguration)
-
-	GetRepositoryLinkInput_RepositoryLinkId = GetRepositoryLinkInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	GetRepositoryLinkOutput_RepositoryLinkInfo = GetRepositoryLinkOutput.AddMember("RepositoryLinkInfo", RepositoryLinkInfo)
-
-	GetRepositorySyncStatusInput_Branch = GetRepositorySyncStatusInput.AddMember("Branch", _BranchName)
-
-	GetRepositorySyncStatusInput_RepositoryLinkId = GetRepositorySyncStatusInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	GetRepositorySyncStatusInput_SyncType = GetRepositorySyncStatusInput.AddMember("SyncType", SyncConfigurationType)
-
-	GetRepositorySyncStatusOutput_LatestSync = GetRepositorySyncStatusOutput.AddMember("LatestSync", RepositorySyncAttempt)
-
-	GetResourceSyncStatusInput_ResourceName = GetResourceSyncStatusInput.AddMember("ResourceName", _ResourceName)
-
-	GetResourceSyncStatusInput_SyncType = GetResourceSyncStatusInput.AddMember("SyncType", SyncConfigurationType)
-
-	GetResourceSyncStatusOutput_DesiredState = GetResourceSyncStatusOutput.AddMember("DesiredState", Revision)
-
-	GetResourceSyncStatusOutput_LatestSuccessfulSync = GetResourceSyncStatusOutput.AddMember("LatestSuccessfulSync", ResourceSyncAttempt)
-
-	GetResourceSyncStatusOutput_LatestSync = GetResourceSyncStatusOutput.AddMember("LatestSync", ResourceSyncAttempt)
-
-	GetSyncBlockerSummaryInput_SyncType = GetSyncBlockerSummaryInput.AddMember("SyncType", SyncConfigurationType)
-
-	GetSyncBlockerSummaryInput_ResourceName = GetSyncBlockerSummaryInput.AddMember("ResourceName", _ResourceName)
-
-	GetSyncBlockerSummaryOutput_SyncBlockerSummary = GetSyncBlockerSummaryOutput.AddMember("SyncBlockerSummary", SyncBlockerSummary)
-
-	GetSyncConfigurationInput_SyncType = GetSyncConfigurationInput.AddMember("SyncType", SyncConfigurationType)
-
-	GetSyncConfigurationInput_ResourceName = GetSyncConfigurationInput.AddMember("ResourceName", _ResourceName)
-
-	GetSyncConfigurationOutput_SyncConfiguration = GetSyncConfigurationOutput.AddMember("SyncConfiguration", SyncConfiguration)
-
-	ListConnectionsInput_ProviderTypeFilter = ListConnectionsInput.AddMember("ProviderTypeFilter", ProviderType)
-
-	ListConnectionsInput_HostArnFilter = ListConnectionsInput.AddMember("HostArnFilter", _HostArn)
-
-	ListConnectionsInput_MaxResults = ListConnectionsInput.AddMember("MaxResults", _MaxResults)
-
-	ListConnectionsInput_NextToken = ListConnectionsInput.AddMember("NextToken", _NextToken)
-
-	ListConnectionsOutput_Connections = ListConnectionsOutput.AddMember("Connections", _ConnectionList)
-
-	ListConnectionsOutput_NextToken = ListConnectionsOutput.AddMember("NextToken", _NextToken)
-
-	ListHostsInput_MaxResults = ListHostsInput.AddMember("MaxResults", _MaxResults)
-
-	ListHostsInput_NextToken = ListHostsInput.AddMember("NextToken", _NextToken)
-
-	ListHostsOutput_Hosts = ListHostsOutput.AddMember("Hosts", _HostList)
-
-	ListHostsOutput_NextToken = ListHostsOutput.AddMember("NextToken", _NextToken)
-
-	ListRepositoryLinksInput_MaxResults = ListRepositoryLinksInput.AddMember("MaxResults", _MaxResults)
-
-	ListRepositoryLinksInput_NextToken = ListRepositoryLinksInput.AddMember("NextToken", _SharpNextToken)
-
-	ListRepositoryLinksOutput_RepositoryLinks = ListRepositoryLinksOutput.AddMember("RepositoryLinks", _RepositoryLinkList)
-
-	ListRepositoryLinksOutput_NextToken = ListRepositoryLinksOutput.AddMember("NextToken", _SharpNextToken)
-
-	ListRepositorySyncDefinitionsInput_RepositoryLinkId = ListRepositorySyncDefinitionsInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	ListRepositorySyncDefinitionsInput_SyncType = ListRepositorySyncDefinitionsInput.AddMember("SyncType", SyncConfigurationType)
-
-	ListRepositorySyncDefinitionsOutput_RepositorySyncDefinitions = ListRepositorySyncDefinitionsOutput.AddMember("RepositorySyncDefinitions", _RepositorySyncDefinitionList)
-
-	ListRepositorySyncDefinitionsOutput_NextToken = ListRepositorySyncDefinitionsOutput.AddMember("NextToken", _SharpNextToken)
-
-	ListSyncConfigurationsInput_MaxResults = ListSyncConfigurationsInput.AddMember("MaxResults", _MaxResults)
-
-	ListSyncConfigurationsInput_NextToken = ListSyncConfigurationsInput.AddMember("NextToken", _SharpNextToken)
-
-	ListSyncConfigurationsInput_RepositoryLinkId = ListSyncConfigurationsInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	ListSyncConfigurationsInput_SyncType = ListSyncConfigurationsInput.AddMember("SyncType", SyncConfigurationType)
-
-	ListSyncConfigurationsOutput_SyncConfigurations = ListSyncConfigurationsOutput.AddMember("SyncConfigurations", _SyncConfigurationList)
-
-	ListSyncConfigurationsOutput_NextToken = ListSyncConfigurationsOutput.AddMember("NextToken", _SharpNextToken)
-
-	ListTagsForResourceInput_ResourceArn = ListTagsForResourceInput.AddMember("ResourceArn", _AmazonResourceName)
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagList)
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", _AmazonResourceName)
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagList)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", _AmazonResourceName)
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList)
-
-	UpdateHostInput_HostArn = UpdateHostInput.AddMember("HostArn", _HostArn)
-
-	UpdateHostInput_ProviderEndpoint = UpdateHostInput.AddMember("ProviderEndpoint", _Url)
-
-	UpdateHostInput_VpcConfiguration = UpdateHostInput.AddMember("VpcConfiguration", VpcConfiguration)
-
-	UpdateRepositoryLinkInput_ConnectionArn = UpdateRepositoryLinkInput.AddMember("ConnectionArn", _ConnectionArn)
-
-	UpdateRepositoryLinkInput_EncryptionKeyArn = UpdateRepositoryLinkInput.AddMember("EncryptionKeyArn", _KmsKeyArn)
-
-	UpdateRepositoryLinkInput_RepositoryLinkId = UpdateRepositoryLinkInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	UpdateRepositoryLinkOutput_RepositoryLinkInfo = UpdateRepositoryLinkOutput.AddMember("RepositoryLinkInfo", RepositoryLinkInfo)
-
-	UpdateSyncBlockerInput_Id = UpdateSyncBlockerInput.AddMember("Id", _Id)
-
-	UpdateSyncBlockerInput_SyncType = UpdateSyncBlockerInput.AddMember("SyncType", SyncConfigurationType)
-
-	UpdateSyncBlockerInput_ResourceName = UpdateSyncBlockerInput.AddMember("ResourceName", _ResourceName)
-
-	UpdateSyncBlockerInput_ResolvedReason = UpdateSyncBlockerInput.AddMember("ResolvedReason", _ResolvedReason)
-
-	UpdateSyncBlockerOutput_ResourceName = UpdateSyncBlockerOutput.AddMember("ResourceName", _ResourceName)
-
-	UpdateSyncBlockerOutput_ParentResourceName = UpdateSyncBlockerOutput.AddMember("ParentResourceName", _ResourceName)
-
-	UpdateSyncBlockerOutput_SyncBlocker = UpdateSyncBlockerOutput.AddMember("SyncBlocker", SyncBlocker)
-
-	UpdateSyncConfigurationInput_Branch = UpdateSyncConfigurationInput.AddMember("Branch", _BranchName)
-
-	UpdateSyncConfigurationInput_ConfigFile = UpdateSyncConfigurationInput.AddMember("ConfigFile", _DeploymentFilePath)
-
-	UpdateSyncConfigurationInput_RepositoryLinkId = UpdateSyncConfigurationInput.AddMember("RepositoryLinkId", _RepositoryLinkId)
-
-	UpdateSyncConfigurationInput_ResourceName = UpdateSyncConfigurationInput.AddMember("ResourceName", _ResourceName)
-
-	UpdateSyncConfigurationInput_RoleArn = UpdateSyncConfigurationInput.AddMember("RoleArn", _IamRoleArn)
-
-	UpdateSyncConfigurationInput_SyncType = UpdateSyncConfigurationInput.AddMember("SyncType", SyncConfigurationType)
-
-	UpdateSyncConfigurationInput_PublishDeploymentStatus = UpdateSyncConfigurationInput.AddMember("PublishDeploymentStatus", PublishDeploymentStatus)
-
-	UpdateSyncConfigurationInput_TriggerResourceUpdateOn = UpdateSyncConfigurationInput.AddMember("TriggerResourceUpdateOn", TriggerResourceUpdateOn)
-
-	UpdateSyncConfigurationOutput_SyncConfiguration = UpdateSyncConfigurationOutput.AddMember("SyncConfiguration", SyncConfiguration)
-
+const ns = "com.amazonaws.codestarconnections"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e0Ivg,
+	ekPCo,
+	e5PhI,
+	eDXg6,
+	egA3c,
+	eTDri,
+	eUsIS,
+	eD2rc,
+	eQGoK,
+	e8VN3,
+	epZDj,
+	et6Si,
+	ep1aM,
+	eoSIj,
+	e3t5a,
+	eEZnD,
+	ewbr6,
+	etaeI,
+	eyED5,
+	ekJuG,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	etvMF,
+	eE18P,
+	eWah7,
+	eVDzG,
+	eWz9H,
+	erhKV, exSnA,
+	eB6R6,
+	e5dau,
+	eQARK, eN1wl, eYblw,
+	eqsf9, eDLN1,
+	eaOVx,
+	eXhbY, eBycr,
+	eUaG4, eTwMY,
+	erXRE, eNc7w,
+	ejTBm, eOrg4, eRpwP, eo4ER, e5Ldo, eIfk7, eYxKW,
+	ef4SA,
+	ei0DV, eLLSP,
+	eooog,
+	eKKyN, eeyWj, evS5G, eJK5t,
+	ebBWs,
+	euhEv,
+	eFcQb,
+	euPT3,
+	einbK,
+	eAbOw,
+	e0haq, elCk2, eDPlf, eKrGH, ericd, esY0T, eMelh, eMF2V,
+	eRFP3,
+	eBrra, eaNTq,
+	e9OG1,
+	enXFj,
+	e1itW,
+	eXW48,
+	etlYD,
+	ew1MU, evx6u,
+	eHciu, eg5db,
+	eNyb9,
+	eVx3G, epPey,
+	eeC8n, eSrIW,
+	eXYwW,
+	eEW8R,
+	eDYTt,
+	eIDtg,
+	e0gw9, eZO3w, e7N2d, e3vzl, egDtT, e4tQH,
+	e7iwz, eVTAd, eMiuk,
+	e1721,
+	eamGe,
+	e852Q, eoGcs, eyBeJ, eFVYX, eipdp, egaMz, ebaVp, e8YCa,
+	ewjNq, exJaW,
+	e0SVp,
+	eFuNa, eFBKz, e65LX, eCv6u,
+	euhr0, eevGV, ec6ZT, emv9L, eQzIM,
+	e1H5l, elxLX,
+	eWbmu, eFh6N, e1lf5, eIF8H, egljW,
+	e40jh, ea9rW,
+	eitYc, eIKzf, e7giB, ebh1F, eM4vX, eCxxb,
+	eZp66,
+	emHkZ, er4tv,
+	eSKtp,
+	evunP, eYgrR,
+	efwUI, ew7HT, eHnmx, ek4eI, e6ohd, eM4Qc, eQm0R,
+	eIylL, ehvNp, egDxg, ew5oU, eSb84,
+	eW452, e5BuU,
+	ekqga, eOMSn, eR3up, e6Vwu, eMZkI,
+	eZr70, ei6KE,
+	eXwJm, epg53,
+	eAnPf, e0Qu5, eVcr6, e8TPp, e42yI, e7o6z, eYY4V,
+	eGTa8,
+	eP7pJ, e0WCH,
+	egsF5,
+	eQ0m8,
+	epeDF,
+	eOzZV, evkqu,
+	epBci, eQHfL, eRwmS, edEqb, eP4CG, eZJpz, esvSu, e8IBB, e7OAd,
+	eYDjK, e09Lq, ecPh2,
+	e3L1p,
+	eZxIG, eUtht,
+	eNZMP,
+	ehioq, eud5K,
+	eEM4h, e9x4G, e8k4O, erBFM,
+	eGGAz, eVJNN, eMNbq, eYqqC, eMWnt, e49CX, e1fMG, eY8Iz, eUyvR, eajaF, e2HvP, ecfyO,
+	e3kMZ, ebAfU,
+	eJRZl, es8V8,
+	evOuA, e5cC5,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eh94q,
+	eOkKV, emGb8,
+	enIVj,
+	euwfP,
+	eC1a2, eUPtY, eP0pN,
+	exmMB,
+	e1xfn, eeG7V,
+	eXQne, e5h7o,
+	eVbUI, efLpY,
+	e0vDA,
+	eMaPT, er5eK, ernK9, e09dm, eYWnS,
+	ebhaQ,
+	edj1j, e8G2l, eFXj4, etWV8, eXZSK,
+	eaRBk, ea72Y, eVxL5,
+	eF1xU, eN3EN, eOwjR, eq0tl, ezHLt, e0ejE,
+	eWkIN, eGRez, eT4OM,
+	e8ISH, e7a5r, e3s0c, ea1S4, e8zaZ, eQlQK,
+	eVKBx, eUtiH,
+	eiijv, etZT3, eMXqB, e94xb, eCI1o, eJ7bv, ekXf9, ecYoJ, emJqN,
+	e7Ncl, eLqch,
+	eWROo, etgrQ,
+	eA6hv,
+	eS13c, ezDih,
+	ewT63,
+	efc48, eRU4u,
+	ew4xH,
+	er9A8, eIxZk, ebpll,
+	ehLDX,
+	e4Qar, eezjp,
+	eOD8J, e4Wgx,
+	epXKJ, eKrzu,
+	egAlq, eoMEj, eR0O7, e8IkR, eI2Pk, ebvdI,
+	eLtWi, eb886,
+	e0VQ0, e15E8,
+	ezb9t, eSQv7, eR8xm, eVHTY,
+	eD9g4, eWaGy,
+	eTSJI, efuHW, eTrJI,
+	emvwQ, eO2AL, ea4kL, evDzi,
+	e6PAv, efnEY, eTGEK,
+	eeVcP, eIR3d,
+	edoah, efoFT, encdD,
+	ejkpA, eAHah,
+	ePW8o, eX8pf, erXKS, em9B5, enL3D,
+	eLtFu, eBauH, eexqj,
+	e25dS, eMD1o, e9XIZ,
+	e87TQ, e6bqX, eU3nk,
+	eNomh, e2qNV, eYmrm,
+	eZI7X, een4x, ex606,
+	epmhj, eVzqx, eJEAc,
+	eC8ZS, eeVG1, eaAIx,
+	ezcSo, edXsC, eGrf5, edhDz, eDffY,
+	eenqH, ebIB0, e5VrV,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6,
+	e4ws9, eFNXu, eeaQp, e7INd,
+	emlrP,
+	eJiEF, evJJB, eTS4j, eWUjA,
+	eCQu3, e22vw,
+	eMsch, esWSs, ecpt7, eTv6K, eAA70,
+	eQjXJ, e7q9i, eLzrE, egZCh,
+	e9PHq, esiqC, eBlJW, eAF4X, eAgmA, euAtz, eZwgV, eX0mU, ekyWp,
+	eGxyS, emlhE smithy.SchemaExtensions
+
+var i0Ivg = n("CreateConnection")
+var ikPCo = n("CreateHost")
+var i5PhI = n("CreateRepositoryLink")
+var iDXg6 = n("CreateSyncConfiguration")
+var igA3c = n("DeleteConnection")
+var iTDri = n("DeleteHost")
+var iUsIS = n("DeleteRepositoryLink")
+var iD2rc = n("DeleteSyncConfiguration")
+var iQGoK = n("GetConnection")
+var i8VN3 = n("GetHost")
+var ipZDj = n("GetRepositoryLink")
+var it6Si = n("GetRepositorySyncStatus")
+var ip1aM = n("GetResourceSyncStatus")
+var ioSIj = n("GetSyncBlockerSummary")
+var i3t5a = n("GetSyncConfiguration")
+var iEZnD = n("ListConnections")
+var iwbr6 = n("ListHosts")
+var itaeI = n("ListRepositoryLinks")
+var iyED5 = n("ListRepositorySyncDefinitions")
+var ikJuG = n("ListSyncConfigurations")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var itvMF = n("UpdateHost")
+var iE18P = n("UpdateRepositoryLink")
+var iWah7 = n("UpdateSyncBlocker")
+var iVDzG = n("UpdateSyncConfiguration")
+var iWz9H = n("CodeStar_connections_20191201")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var i5dau = n("AmazonResourceName")
+var iQARK = n("BlockerStatus")
+var iqsf9 = n("BlockerType")
+var iaOVx = n("BranchName")
+var iXhbY = n("ConcurrentModificationException")
+var iUaG4 = n("ConditionalCheckFailedException")
+var irXRE = n("ConflictException")
+var ijTBm = n("Connection")
+var if4SA = n("ConnectionArn")
+var ii0DV = n("ConnectionList")
+var iooog = n("ConnectionName")
+var iKKyN = n("ConnectionStatus")
+var ibBWs = n("CreatedReason")
+var iuhEv = n("DeploymentFilePath")
+var iFcQb = n("Directory")
+var iuPT3 = n("ErrorMessage")
+var iinbK = n("Event")
+var iAbOw = n("ExternalId")
+var i0haq = n("Host")
+var iRFP3 = n("HostArn")
+var iBrra = n("HostList")
+var i9OG1 = n("HostName")
+var inXFj = n("HostStatus")
+var i1itW = n("HostStatusMessage")
+var iXW48 = n("IamRoleArn")
+var itlYD = n("Id")
+var iw1MU = n("InternalServerException")
+var iHciu = n("InvalidInputException")
+var iNyb9 = n("KmsKeyArn")
+var iVx3G = n("LatestSyncBlockerList")
+var ieC8n = n("LimitExceededException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iDYTt = n("OwnerId")
+var iIDtg = n("Parent")
+var i0gw9 = n("ProviderType")
+var i7iwz = n("PublishDeploymentStatus")
+var i1721 = n("RepositoryLinkArn")
+var iamGe = n("RepositoryLinkId")
+var i852Q = n("RepositoryLinkInfo")
+var iwjNq = n("RepositoryLinkList")
+var i0SVp = n("RepositoryName")
+var iFuNa = n("RepositorySyncAttempt")
+var iuhr0 = n("RepositorySyncDefinition")
+var i1H5l = n("RepositorySyncDefinitionList")
+var iWbmu = n("RepositorySyncEvent")
+var i40jh = n("RepositorySyncEventList")
+var iitYc = n("RepositorySyncStatus")
+var iZp66 = n("ResolvedReason")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var ifwUI = n("ResourceSyncAttempt")
+var iIylL = n("ResourceSyncEvent")
+var iW452 = n("ResourceSyncEventList")
+var ikqga = n("ResourceSyncStatus")
+var iZr70 = n("ResourceUnavailableException")
+var iXwJm = n("RetryLatestCommitFailedException")
+var iAnPf = n("Revision")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var igsF5 = n("SHA")
+var iQ0m8 = n("SharpNextToken")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var ipBci = n("SyncBlocker")
+var iYDjK = n("SyncBlockerContext")
+var i3L1p = n("SyncBlockerContextKey")
+var iZxIG = n("SyncBlockerContextList")
+var iNZMP = n("SyncBlockerContextValue")
+var ihioq = n("SyncBlockerDoesNotExistException")
+var iEM4h = n("SyncBlockerSummary")
+var iGGAz = n("SyncConfiguration")
+var i3kMZ = n("SyncConfigurationList")
+var iJRZl = n("SyncConfigurationStillExistsException")
+var ivOuA = n("SyncConfigurationType")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ih94q = n("Target")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iuwfP = n("TlsCertificate")
+var iC1a2 = n("TriggerResourceUpdateOn")
+var ixmMB = n("Type")
+var i1xfn = n("UnsupportedOperationException")
+var iXQne = n("UnsupportedProviderTypeException")
+var iVbUI = n("UpdateOutOfSyncException")
+var i0vDA = n("Url")
+var iMaPT = n("VpcConfiguration")
+var ibhaQ = n("VpcId")
+var idj1j = n("CreateConnectionInput")
+var iaRBk = n("CreateConnectionOutput")
+var iF1xU = n("CreateHostInput")
+var iWkIN = n("CreateHostOutput")
+var i8ISH = n("CreateRepositoryLinkInput")
+var iVKBx = n("CreateRepositoryLinkOutput")
+var iiijv = n("CreateSyncConfigurationInput")
+var i7Ncl = n("CreateSyncConfigurationOutput")
+var iWROo = n("DeleteConnectionInput")
+var iA6hv = n("DeleteConnectionOutput")
+var iS13c = n("DeleteHostInput")
+var iwT63 = n("DeleteHostOutput")
+var ifc48 = n("DeleteRepositoryLinkInput")
+var iw4xH = n("DeleteRepositoryLinkOutput")
+var ir9A8 = n("DeleteSyncConfigurationInput")
+var ihLDX = n("DeleteSyncConfigurationOutput")
+var i4Qar = n("GetConnectionInput")
+var iOD8J = n("GetConnectionOutput")
+var ipXKJ = n("GetHostInput")
+var igAlq = n("GetHostOutput")
+var iLtWi = n("GetRepositoryLinkInput")
+var i0VQ0 = n("GetRepositoryLinkOutput")
+var izb9t = n("GetRepositorySyncStatusInput")
+var iD9g4 = n("GetRepositorySyncStatusOutput")
+var iTSJI = n("GetResourceSyncStatusInput")
+var imvwQ = n("GetResourceSyncStatusOutput")
+var i6PAv = n("GetSyncBlockerSummaryInput")
+var ieVcP = n("GetSyncBlockerSummaryOutput")
+var idoah = n("GetSyncConfigurationInput")
+var ijkpA = n("GetSyncConfigurationOutput")
+var iPW8o = n("ListConnectionsInput")
+var iLtFu = n("ListConnectionsOutput")
+var i25dS = n("ListHostsInput")
+var i87TQ = n("ListHostsOutput")
+var iNomh = n("ListRepositoryLinksInput")
+var iZI7X = n("ListRepositoryLinksOutput")
+var ipmhj = n("ListRepositorySyncDefinitionsInput")
+var iC8ZS = n("ListRepositorySyncDefinitionsOutput")
+var izcSo = n("ListSyncConfigurationsInput")
+var ienqH = n("ListSyncConfigurationsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var i4ws9 = n("UpdateHostInput")
+var imlrP = n("UpdateHostOutput")
+var iJiEF = n("UpdateRepositoryLinkInput")
+var iCQu3 = n("UpdateRepositoryLinkOutput")
+var iMsch = n("UpdateSyncBlockerInput")
+var iQjXJ = n("UpdateSyncBlockerOutput")
+var i9PHq = n("UpdateSyncConfigurationInput")
+var iGxyS = n("UpdateSyncConfigurationOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mQARK = l(&sN1wl, &sYblw)
+var mqsf9 = l(&sDLN1)
+var mXhbY = l(&sBycr)
+var mUaG4 = l(&sTwMY)
+var mrXRE = l(&sNc7w)
+var mjTBm = l(&sOrg4, &sRpwP, &so4ER, &s5Ldo, &sIfk7, &sYxKW)
+var mi0DV = l(&sLLSP)
+var mKKyN = l(&seyWj, &svS5G, &sJK5t)
+var m0haq = l(&slCk2, &sDPlf, &sKrGH, &sricd, &ssY0T, &sMelh, &sMF2V)
+var mBrra = l(&saNTq)
+var mw1MU = l(&svx6u)
+var mHciu = l(&sg5db)
+var mVx3G = l(&spPey)
+var meC8n = l(&sSrIW)
+var m0gw9 = l(&sZO3w, &s7N2d, &s3vzl, &sgDtT, &s4tQH)
+var m7iwz = l(&sVTAd, &sMiuk)
+var m852Q = l(&soGcs, &syBeJ, &sFVYX, &sipdp, &sgaMz, &sbaVp, &s8YCa)
+var mwjNq = l(&sxJaW)
+var mFuNa = l(&sFBKz, &s65LX, &sCv6u)
+var muhr0 = l(&sevGV, &sc6ZT, &smv9L, &sQzIM)
+var m1H5l = l(&slxLX)
+var mWbmu = l(&sFh6N, &s1lf5, &sIF8H, &sgljW)
+var m40jh = l(&sa9rW)
+var mitYc = l(&sIKzf, &s7giB, &sbh1F, &sM4vX, &sCxxb)
+var mmHkZ = l(&sr4tv)
+var mvunP = l(&sYgrR)
+var mfwUI = l(&sw7HT, &sHnmx, &sk4eI, &s6ohd, &sM4Qc, &sQm0R)
+var mIylL = l(&shvNp, &sgDxg, &sw5oU, &sSb84)
+var mW452 = l(&s5BuU)
+var mkqga = l(&sOMSn, &sR3up, &s6Vwu, &sMZkI)
+var mZr70 = l(&si6KE)
+var mXwJm = l(&spg53)
+var mAnPf = l(&s0Qu5, &sVcr6, &s8TPp, &s42yI, &s7o6z, &sYY4V)
+var mP7pJ = l(&s0WCH)
+var mOzZV = l(&svkqu)
+var mpBci = l(&sQHfL, &sRwmS, &sdEqb, &sP4CG, &sZJpz, &ssvSu, &s8IBB, &s7OAd)
+var mYDjK = l(&s09Lq, &scPh2)
+var mZxIG = l(&sUtht)
+var mhioq = l(&sud5K)
+var mEM4h = l(&s9x4G, &s8k4O, &srBFM)
+var mGGAz = lh(&hGGAz, &sVJNN, &sMNbq, &sYqqC, &sMWnt, &s49CX, &s1fMG, &sY8Iz, &sUyvR, &sajaF, &s2HvP, &scfyO)
+var m3kMZ = l(&sbAfU)
+var mJRZl = l(&ss8V8)
+var mvOuA = l(&s5cC5)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mC1a2 = l(&sUPtY, &sP0pN)
+var m1xfn = l(&seG7V)
+var mXQne = l(&s5h7o)
+var mVbUI = l(&sfLpY)
+var mMaPT = l(&sr5eK, &srnK9, &s09dm, &sYWnS)
+var mdj1j = l(&s8G2l, &sFXj4, &stWV8, &sXZSK)
+var maRBk = l(&sa72Y, &sVxL5)
+var mF1xU = l(&sN3EN, &sOwjR, &sq0tl, &szHLt, &s0ejE)
+var mWkIN = l(&sGRez, &sT4OM)
+var m8ISH = l(&s7a5r, &s3s0c, &sa1S4, &s8zaZ, &sQlQK)
+var mVKBx = l(&sUtiH)
+var miijv = l(&stZT3, &sMXqB, &s94xb, &sCI1o, &sJ7bv, &skXf9, &scYoJ, &smJqN)
+var m7Ncl = l(&sLqch)
+var mWROo = l(&stgrQ)
+var mS13c = l(&szDih)
+var mfc48 = l(&sRU4u)
+var mr9A8 = l(&sIxZk, &sbpll)
+var m4Qar = l(&sezjp)
+var mOD8J = l(&s4Wgx)
+var mpXKJ = l(&sKrzu)
+var mgAlq = l(&soMEj, &sR0O7, &s8IkR, &sI2Pk, &sbvdI)
+var mLtWi = l(&sb886)
+var m0VQ0 = l(&s15E8)
+var mzb9t = l(&sSQv7, &sR8xm, &sVHTY)
+var mD9g4 = l(&sWaGy)
+var mTSJI = l(&sfuHW, &sTrJI)
+var mmvwQ = l(&sO2AL, &sa4kL, &svDzi)
+var m6PAv = l(&sfnEY, &sTGEK)
+var meVcP = l(&sIR3d)
+var mdoah = l(&sfoFT, &sncdD)
+var mjkpA = l(&sAHah)
+var mPW8o = l(&sX8pf, &srXKS, &sm9B5, &snL3D)
+var mLtFu = l(&sBauH, &sexqj)
+var m25dS = l(&sMD1o, &s9XIZ)
+var m87TQ = l(&s6bqX, &sU3nk)
+var mNomh = l(&s2qNV, &sYmrm)
+var mZI7X = l(&sen4x, &sx606)
+var mpmhj = l(&sVzqx, &sJEAc)
+var mC8ZS = l(&seVG1, &saAIx)
+var mzcSo = l(&sdXsC, &sGrf5, &sdhDz, &sDffY)
+var menqH = l(&sbIB0, &s5VrV)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var m4ws9 = l(&sFNXu, &seaQp, &s7INd)
+var mJiEF = l(&svJJB, &sTS4j, &sWUjA)
+var mCQu3 = l(&s22vw)
+var mMsch = l(&ssWSs, &scpt7, &sTv6K, &sAA70)
+var mQjXJ = l(&s7q9i, &sLzrE, &sgZCh)
+var m9PHq = l(&ssiqC, &sBlJW, &sAF4X, &sAgmA, &suAtz, &sZwgV, &sX0mU, &skyWp)
+var mGxyS = l(&smlhE)
+
+var hGGAz = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 11, 6, 4, 0, 0, 0, 10, 1, 5, 0, 0, 0, 0, 0, 3, 0, 8, 0, 0, 2, 0,
+	0, 7, 0, 0, 0, 0, 0, 9,
+}}
+
+var s0Ivg = s(&i0Ivg, nil, nil, kO, &e0Ivg)
+var skPCo = s(&ikPCo, nil, nil, kO, &ekPCo)
+var s5PhI = s(&i5PhI, nil, nil, kO, &e5PhI)
+var sDXg6 = s(&iDXg6, nil, nil, kO, &eDXg6)
+var sgA3c = s(&igA3c, nil, nil, kO, &egA3c)
+var sTDri = s(&iTDri, nil, nil, kO, &eTDri)
+var sUsIS = s(&iUsIS, nil, nil, kO, &eUsIS)
+var sD2rc = s(&iD2rc, nil, nil, kO, &eD2rc)
+var sQGoK = s(&iQGoK, nil, nil, kO, &eQGoK)
+var s8VN3 = s(&i8VN3, nil, nil, kO, &e8VN3)
+var spZDj = s(&ipZDj, nil, nil, kO, &epZDj)
+var st6Si = s(&it6Si, nil, nil, kO, &et6Si)
+var sp1aM = s(&ip1aM, nil, nil, kO, &ep1aM)
+var soSIj = s(&ioSIj, nil, nil, kO, &eoSIj)
+var s3t5a = s(&i3t5a, nil, nil, kO, &e3t5a)
+var sEZnD = s(&iEZnD, nil, nil, kO, &eEZnD)
+var swbr6 = s(&iwbr6, nil, nil, kO, &ewbr6)
+var staeI = s(&itaeI, nil, nil, kO, &etaeI)
+var syED5 = s(&iyED5, nil, nil, kO, &eyED5)
+var skJuG = s(&ikJuG, nil, nil, kO, &ekJuG)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var stvMF = s(&itvMF, nil, nil, kO, &etvMF)
+var sE18P = s(&iE18P, nil, nil, kO, &eE18P)
+var sWah7 = s(&iWah7, nil, nil, kO, &eWah7)
+var sVDzG = s(&iVDzG, nil, nil, kO, &eVDzG)
+var sWz9H = s(&iWz9H, nil, nil, kV, &eWz9H)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sQARK = s(&iQARK, &mQARK, nil, ke, &eQARK)
+var sN1wl = f("ACTIVE", &pUnit, nil, nil, kT, &eN1wl)
+var sYblw = f("RESOLVED", &pUnit, nil, nil, kT, &eYblw)
+var sqsf9 = s(&iqsf9, &mqsf9, nil, ke, &eqsf9)
+var sDLN1 = f("AUTOMATED", &pUnit, nil, nil, kT, &eDLN1)
+var saOVx = s(&iaOVx, nil, nil, ks, &eaOVx)
+var sXhbY = s(&iXhbY, &mXhbY, &t2, kT, &eXhbY)
+var sBycr = f("Message", &iuPT3, nil, nil, ks, &eBycr)
+var sUaG4 = s(&iUaG4, &mUaG4, &t2, kT, &eUaG4)
+var sTwMY = f("Message", &iuPT3, nil, nil, ks, &eTwMY)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sjTBm = s(&ijTBm, &mjTBm, nil, kT, &ejTBm)
+var sOrg4 = f("ConnectionName", &iooog, nil, nil, ks, &eOrg4)
+var sRpwP = f("ConnectionArn", &if4SA, nil, nil, ks, &eRpwP)
+var so4ER = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eo4ER)
+var s5Ldo = f("OwnerAccountId", &iB6R6, nil, nil, ks, &e5Ldo)
+var sIfk7 = f("ConnectionStatus", &iKKyN, &mKKyN, nil, ke, &eIfk7)
+var sYxKW = f("HostArn", &iRFP3, nil, nil, ks, &eYxKW)
+var sf4SA = s(&if4SA, nil, nil, ks, &ef4SA)
+var si0DV = s(&ii0DV, &mi0DV, nil, kL, &ei0DV)
+var sLLSP = f("member", &ijTBm, &mjTBm, nil, kT, &eLLSP)
+var sooog = s(&iooog, nil, nil, ks, &eooog)
+var sKKyN = s(&iKKyN, &mKKyN, nil, ke, &eKKyN)
+var seyWj = f("PENDING", &pUnit, nil, nil, kT, &eeyWj)
+var svS5G = f("AVAILABLE", &pUnit, nil, nil, kT, &evS5G)
+var sJK5t = f("ERROR", &pUnit, nil, nil, kT, &eJK5t)
+var sbBWs = s(&ibBWs, nil, nil, ks, &ebBWs)
+var suhEv = s(&iuhEv, nil, nil, ks, &euhEv)
+var sFcQb = s(&iFcQb, nil, nil, ks, &eFcQb)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sinbK = s(&iinbK, nil, nil, ks, &einbK)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var s0haq = s(&i0haq, &m0haq, nil, kT, &e0haq)
+var slCk2 = f("Name", &i9OG1, nil, nil, ks, &elCk2)
+var sDPlf = f("HostArn", &iRFP3, nil, nil, ks, &eDPlf)
+var sKrGH = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eKrGH)
+var sricd = f("ProviderEndpoint", &i0vDA, nil, nil, ks, &ericd)
+var ssY0T = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &esY0T)
+var sMelh = f("Status", &inXFj, nil, nil, ks, &eMelh)
+var sMF2V = f("StatusMessage", &i1itW, nil, nil, ks, &eMF2V)
+var sRFP3 = s(&iRFP3, nil, nil, ks, &eRFP3)
+var sBrra = s(&iBrra, &mBrra, nil, kL, &eBrra)
+var saNTq = f("member", &i0haq, &m0haq, nil, kT, &eaNTq)
+var s9OG1 = s(&i9OG1, nil, nil, ks, &e9OG1)
+var snXFj = s(&inXFj, nil, nil, ks, &enXFj)
+var s1itW = s(&i1itW, nil, nil, ks, &e1itW)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sHciu = s(&iHciu, &mHciu, &t4, kT, &eHciu)
+var sg5db = f("Message", &iuPT3, nil, nil, ks, &eg5db)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sVx3G = s(&iVx3G, &mVx3G, nil, kL, &eVx3G)
+var spPey = f("member", &ipBci, &mpBci, nil, kT, &epPey)
+var seC8n = s(&ieC8n, &meC8n, &t5, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sDYTt = s(&iDYTt, nil, nil, ks, &eDYTt)
+var sIDtg = s(&iIDtg, nil, nil, ks, &eIDtg)
+var s0gw9 = s(&i0gw9, &m0gw9, nil, ke, &e0gw9)
+var sZO3w = f("BITBUCKET", &pUnit, nil, nil, kT, &eZO3w)
+var s7N2d = f("GITHUB", &pUnit, nil, nil, kT, &e7N2d)
+var s3vzl = f("GITHUB_ENTERPRISE_SERVER", &pUnit, nil, nil, kT, &e3vzl)
+var sgDtT = f("GITLAB", &pUnit, nil, nil, kT, &egDtT)
+var s4tQH = f("GITLAB_SELF_MANAGED", &pUnit, nil, nil, kT, &e4tQH)
+var s7iwz = s(&i7iwz, &m7iwz, nil, ke, &e7iwz)
+var sVTAd = f("ENABLED", &pUnit, nil, nil, kT, &eVTAd)
+var sMiuk = f("DISABLED", &pUnit, nil, nil, kT, &eMiuk)
+var s1721 = s(&i1721, nil, nil, ks, &e1721)
+var samGe = s(&iamGe, nil, nil, ks, &eamGe)
+var s852Q = s(&i852Q, &m852Q, nil, kT, &e852Q)
+var soGcs = f("ConnectionArn", &if4SA, nil, nil, ks, &eoGcs)
+var syBeJ = f("EncryptionKeyArn", &iNyb9, nil, nil, ks, &eyBeJ)
+var sFVYX = f("OwnerId", &iDYTt, nil, nil, ks, &eFVYX)
+var sipdp = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eipdp)
+var sgaMz = f("RepositoryLinkArn", &i1721, nil, nil, ks, &egaMz)
+var sbaVp = f("RepositoryLinkId", &iamGe, nil, nil, ks, &ebaVp)
+var s8YCa = f("RepositoryName", &i0SVp, nil, nil, ks, &e8YCa)
+var swjNq = s(&iwjNq, &mwjNq, nil, kL, &ewjNq)
+var sxJaW = f("member", &i852Q, &m852Q, nil, kT, &exJaW)
+var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
+var sFuNa = s(&iFuNa, &mFuNa, nil, kT, &eFuNa)
+var sFBKz = f("StartedAt", &inIVj, nil, nil, kt, &eFBKz)
+var s65LX = f("Status", &iitYc, &mitYc, nil, ke, &e65LX)
+var sCv6u = f("Events", &i40jh, &m40jh, nil, kL, &eCv6u)
+var suhr0 = s(&iuhr0, &muhr0, nil, kT, &euhr0)
+var sevGV = f("Branch", &iaOVx, nil, nil, ks, &eevGV)
+var sc6ZT = f("Directory", &iFcQb, nil, nil, ks, &ec6ZT)
+var smv9L = f("Parent", &iIDtg, nil, nil, ks, &emv9L)
+var sQzIM = f("Target", &ih94q, nil, nil, ks, &eQzIM)
+var s1H5l = s(&i1H5l, &m1H5l, nil, kL, &e1H5l)
+var slxLX = f("member", &iuhr0, &muhr0, nil, kT, &elxLX)
+var sWbmu = s(&iWbmu, &mWbmu, nil, kT, &eWbmu)
+var sFh6N = f("Event", &iinbK, nil, nil, ks, &eFh6N)
+var s1lf5 = f("ExternalId", &iAbOw, nil, nil, ks, &e1lf5)
+var sIF8H = f("Time", &inIVj, nil, nil, kt, &eIF8H)
+var sgljW = f("Type", &ixmMB, nil, nil, ks, &egljW)
+var s40jh = s(&i40jh, &m40jh, nil, kL, &e40jh)
+var sa9rW = f("member", &iWbmu, &mWbmu, nil, kT, &ea9rW)
+var sitYc = s(&iitYc, &mitYc, nil, ke, &eitYc)
+var sIKzf = f("FAILED", &pUnit, nil, nil, kT, &eIKzf)
+var s7giB = f("INITIATED", &pUnit, nil, nil, kT, &e7giB)
+var sbh1F = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ebh1F)
+var sM4vX = f("SUCCEEDED", &pUnit, nil, nil, kT, &eM4vX)
+var sCxxb = f("QUEUED", &pUnit, nil, nil, kT, &eCxxb)
+var sZp66 = s(&iZp66, nil, nil, ks, &eZp66)
+var smHkZ = s(&imHkZ, &mmHkZ, &t2, kT, &emHkZ)
+var sr4tv = f("Message", &iuPT3, nil, nil, ks, &er4tv)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sfwUI = s(&ifwUI, &mfwUI, nil, kT, &efwUI)
+var sw7HT = f("Events", &iW452, &mW452, nil, kL, &ew7HT)
+var sHnmx = f("InitialRevision", &iAnPf, &mAnPf, nil, kT, &eHnmx)
+var sk4eI = f("StartedAt", &inIVj, nil, nil, kt, &ek4eI)
+var s6ohd = f("Status", &ikqga, &mkqga, nil, ke, &e6ohd)
+var sM4Qc = f("TargetRevision", &iAnPf, &mAnPf, nil, kT, &eM4Qc)
+var sQm0R = f("Target", &ih94q, nil, nil, ks, &eQm0R)
+var sIylL = s(&iIylL, &mIylL, nil, kT, &eIylL)
+var shvNp = f("Event", &iinbK, nil, nil, ks, &ehvNp)
+var sgDxg = f("ExternalId", &iAbOw, nil, nil, ks, &egDxg)
+var sw5oU = f("Time", &inIVj, nil, nil, kt, &ew5oU)
+var sSb84 = f("Type", &ixmMB, nil, nil, ks, &eSb84)
+var sW452 = s(&iW452, &mW452, nil, kL, &eW452)
+var s5BuU = f("member", &iIylL, &mIylL, nil, kT, &e5BuU)
+var skqga = s(&ikqga, &mkqga, nil, ke, &ekqga)
+var sOMSn = f("FAILED", &pUnit, nil, nil, kT, &eOMSn)
+var sR3up = f("INITIATED", &pUnit, nil, nil, kT, &eR3up)
+var s6Vwu = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e6Vwu)
+var sMZkI = f("SUCCEEDED", &pUnit, nil, nil, kT, &eMZkI)
+var sZr70 = s(&iZr70, &mZr70, &t4, kT, &eZr70)
+var si6KE = f("Message", &iuPT3, nil, nil, ks, &ei6KE)
+var sXwJm = s(&iXwJm, &mXwJm, &t3, kT, &eXwJm)
+var spg53 = f("Message", &iuPT3, nil, nil, ks, &epg53)
+var sAnPf = s(&iAnPf, &mAnPf, nil, kT, &eAnPf)
+var s0Qu5 = f("Branch", &iaOVx, nil, nil, ks, &e0Qu5)
+var sVcr6 = f("Directory", &iFcQb, nil, nil, ks, &eVcr6)
+var s8TPp = f("OwnerId", &iDYTt, nil, nil, ks, &e8TPp)
+var s42yI = f("RepositoryName", &i0SVp, nil, nil, ks, &e42yI)
+var s7o6z = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &e7o6z)
+var sYY4V = f("Sha", &igsF5, nil, nil, ks, &eYY4V)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var sgsF5 = s(&igsF5, nil, nil, ks, &egsF5)
+var sQ0m8 = s(&iQ0m8, nil, nil, ks, &eQ0m8)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var spBci = s(&ipBci, &mpBci, nil, kT, &epBci)
+var sQHfL = f("Id", &itlYD, nil, nil, ks, &eQHfL)
+var sRwmS = f("Type", &iqsf9, &mqsf9, nil, ke, &eRwmS)
+var sdEqb = f("Status", &iQARK, &mQARK, nil, ke, &edEqb)
+var sP4CG = f("CreatedReason", &ibBWs, nil, nil, ks, &eP4CG)
+var sZJpz = f("CreatedAt", &inIVj, nil, nil, kt, &eZJpz)
+var ssvSu = f("Contexts", &iZxIG, &mZxIG, nil, kL, &esvSu)
+var s8IBB = f("ResolvedReason", &iZp66, nil, nil, ks, &e8IBB)
+var s7OAd = f("ResolvedAt", &inIVj, nil, nil, kt, &e7OAd)
+var sYDjK = s(&iYDjK, &mYDjK, nil, kT, &eYDjK)
+var s09Lq = f("Key", &i3L1p, nil, nil, ks, &e09Lq)
+var scPh2 = f("Value", &iNZMP, nil, nil, ks, &ecPh2)
+var s3L1p = s(&i3L1p, nil, nil, ks, &e3L1p)
+var sZxIG = s(&iZxIG, &mZxIG, nil, kL, &eZxIG)
+var sUtht = f("member", &iYDjK, &mYDjK, nil, kT, &eUtht)
+var sNZMP = s(&iNZMP, nil, nil, ks, &eNZMP)
+var shioq = s(&ihioq, &mhioq, &t6, kT, &ehioq)
+var sud5K = f("Message", &iuPT3, nil, nil, ks, &eud5K)
+var sEM4h = s(&iEM4h, &mEM4h, nil, kT, &eEM4h)
+var s9x4G = f("ResourceName", &iSKtp, nil, nil, ks, &e9x4G)
+var s8k4O = f("ParentResourceName", &iSKtp, nil, nil, ks, &e8k4O)
+var srBFM = f("LatestBlockers", &iVx3G, &mVx3G, nil, kL, &erBFM)
+var sGGAz = s(&iGGAz, &mGGAz, nil, kT, &eGGAz)
+var sVJNN = f("Branch", &iaOVx, nil, nil, ks, &eVJNN)
+var sMNbq = f("ConfigFile", &iuhEv, nil, nil, ks, &eMNbq)
+var sYqqC = f("OwnerId", &iDYTt, nil, nil, ks, &eYqqC)
+var sMWnt = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eMWnt)
+var s49CX = f("RepositoryLinkId", &iamGe, nil, nil, ks, &e49CX)
+var s1fMG = f("RepositoryName", &i0SVp, nil, nil, ks, &e1fMG)
+var sY8Iz = f("ResourceName", &iSKtp, nil, nil, ks, &eY8Iz)
+var sUyvR = f("RoleArn", &iXW48, nil, nil, ks, &eUyvR)
+var sajaF = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eajaF)
+var s2HvP = f("PublishDeploymentStatus", &i7iwz, &m7iwz, nil, ke, &e2HvP)
+var scfyO = f("TriggerResourceUpdateOn", &iC1a2, &mC1a2, nil, ke, &ecfyO)
+var s3kMZ = s(&i3kMZ, &m3kMZ, nil, kL, &e3kMZ)
+var sbAfU = f("member", &iGGAz, &mGGAz, nil, kT, &ebAfU)
+var sJRZl = s(&iJRZl, &mJRZl, &t2, kT, &eJRZl)
+var ss8V8 = f("Message", &iuPT3, nil, nil, ks, &es8V8)
+var svOuA = s(&ivOuA, &mvOuA, nil, ke, &evOuA)
+var s5cC5 = f("CFN_STACK_SYNC", &pUnit, nil, nil, kT, &e5cC5)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sh94q = s(&ih94q, nil, nil, ks, &eh94q)
+var sOkKV = s(&iOkKV, &mOkKV, &t5, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var suwfP = s(&iuwfP, nil, nil, ks, &euwfP)
+var sC1a2 = s(&iC1a2, &mC1a2, nil, ke, &eC1a2)
+var sUPtY = f("ANY_CHANGE", &pUnit, nil, nil, kT, &eUPtY)
+var sP0pN = f("FILE_CHANGE", &pUnit, nil, nil, kT, &eP0pN)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var s1xfn = s(&i1xfn, &m1xfn, &t4, kT, &e1xfn)
+var seG7V = f("Message", &iuPT3, nil, nil, ks, &eeG7V)
+var sXQne = s(&iXQne, &mXQne, &t4, kT, &eXQne)
+var s5h7o = f("Message", &iuPT3, nil, nil, ks, &e5h7o)
+var sVbUI = s(&iVbUI, &mVbUI, &t2, kT, &eVbUI)
+var sfLpY = f("Message", &iuPT3, nil, nil, ks, &efLpY)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var sr5eK = f("VpcId", &ibhaQ, nil, nil, ks, &er5eK)
+var srnK9 = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &ernK9)
+var s09dm = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e09dm)
+var sYWnS = f("TlsCertificate", &iuwfP, nil, nil, ks, &eYWnS)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sdj1j = s(&idj1j, &mdj1j, nil, kT, &edj1j)
+var s8G2l = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &e8G2l)
+var sFXj4 = f("ConnectionName", &iooog, nil, nil, ks, &eFXj4)
+var stWV8 = f("Tags", &ivT8A, &mvT8A, nil, kL, &etWV8)
+var sXZSK = f("HostArn", &iRFP3, nil, nil, ks, &eXZSK)
+var saRBk = s(&iaRBk, &maRBk, nil, kT, &eaRBk)
+var sa72Y = f("ConnectionArn", &if4SA, nil, nil, ks, &ea72Y)
+var sVxL5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eVxL5)
+var sF1xU = s(&iF1xU, &mF1xU, nil, kT, &eF1xU)
+var sN3EN = f("Name", &i9OG1, nil, nil, ks, &eN3EN)
+var sOwjR = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eOwjR)
+var sq0tl = f("ProviderEndpoint", &i0vDA, nil, nil, ks, &eq0tl)
+var szHLt = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &ezHLt)
+var s0ejE = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0ejE)
+var sWkIN = s(&iWkIN, &mWkIN, nil, kT, &eWkIN)
+var sGRez = f("HostArn", &iRFP3, nil, nil, ks, &eGRez)
+var sT4OM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eT4OM)
+var s8ISH = s(&i8ISH, &m8ISH, nil, kT, &e8ISH)
+var s7a5r = f("ConnectionArn", &if4SA, nil, nil, ks, &e7a5r)
+var s3s0c = f("OwnerId", &iDYTt, nil, nil, ks, &e3s0c)
+var sa1S4 = f("RepositoryName", &i0SVp, nil, nil, ks, &ea1S4)
+var s8zaZ = f("EncryptionKeyArn", &iNyb9, nil, nil, ks, &e8zaZ)
+var sQlQK = f("Tags", &ivT8A, &mvT8A, nil, kL, &eQlQK)
+var sVKBx = s(&iVKBx, &mVKBx, nil, kT, &eVKBx)
+var sUtiH = f("RepositoryLinkInfo", &i852Q, &m852Q, nil, kT, &eUtiH)
+var siijv = s(&iiijv, &miijv, nil, kT, &eiijv)
+var stZT3 = f("Branch", &iaOVx, nil, nil, ks, &etZT3)
+var sMXqB = f("ConfigFile", &iuhEv, nil, nil, ks, &eMXqB)
+var s94xb = f("RepositoryLinkId", &iamGe, nil, nil, ks, &e94xb)
+var sCI1o = f("ResourceName", &iSKtp, nil, nil, ks, &eCI1o)
+var sJ7bv = f("RoleArn", &iXW48, nil, nil, ks, &eJ7bv)
+var skXf9 = f("SyncType", &ivOuA, &mvOuA, nil, ke, &ekXf9)
+var scYoJ = f("PublishDeploymentStatus", &i7iwz, &m7iwz, nil, ke, &ecYoJ)
+var smJqN = f("TriggerResourceUpdateOn", &iC1a2, &mC1a2, nil, ke, &emJqN)
+var s7Ncl = s(&i7Ncl, &m7Ncl, nil, kT, &e7Ncl)
+var sLqch = f("SyncConfiguration", &iGGAz, &mGGAz, nil, kT, &eLqch)
+var sWROo = s(&iWROo, &mWROo, nil, kT, &eWROo)
+var stgrQ = f("ConnectionArn", &if4SA, nil, nil, ks, &etgrQ)
+var sA6hv = s(&iA6hv, nil, nil, kT, &eA6hv)
+var sS13c = s(&iS13c, &mS13c, nil, kT, &eS13c)
+var szDih = f("HostArn", &iRFP3, nil, nil, ks, &ezDih)
+var swT63 = s(&iwT63, nil, nil, kT, &ewT63)
+var sfc48 = s(&ifc48, &mfc48, nil, kT, &efc48)
+var sRU4u = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eRU4u)
+var sw4xH = s(&iw4xH, nil, nil, kT, &ew4xH)
+var sr9A8 = s(&ir9A8, &mr9A8, nil, kT, &er9A8)
+var sIxZk = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eIxZk)
+var sbpll = f("ResourceName", &iSKtp, nil, nil, ks, &ebpll)
+var shLDX = s(&ihLDX, nil, nil, kT, &ehLDX)
+var s4Qar = s(&i4Qar, &m4Qar, nil, kT, &e4Qar)
+var sezjp = f("ConnectionArn", &if4SA, nil, nil, ks, &eezjp)
+var sOD8J = s(&iOD8J, &mOD8J, nil, kT, &eOD8J)
+var s4Wgx = f("Connection", &ijTBm, &mjTBm, nil, kT, &e4Wgx)
+var spXKJ = s(&ipXKJ, &mpXKJ, nil, kT, &epXKJ)
+var sKrzu = f("HostArn", &iRFP3, nil, nil, ks, &eKrzu)
+var sgAlq = s(&igAlq, &mgAlq, nil, kT, &egAlq)
+var soMEj = f("Name", &i9OG1, nil, nil, ks, &eoMEj)
+var sR0O7 = f("Status", &inXFj, nil, nil, ks, &eR0O7)
+var s8IkR = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &e8IkR)
+var sI2Pk = f("ProviderEndpoint", &i0vDA, nil, nil, ks, &eI2Pk)
+var sbvdI = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &ebvdI)
+var sLtWi = s(&iLtWi, &mLtWi, nil, kT, &eLtWi)
+var sb886 = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eb886)
+var s0VQ0 = s(&i0VQ0, &m0VQ0, nil, kT, &e0VQ0)
+var s15E8 = f("RepositoryLinkInfo", &i852Q, &m852Q, nil, kT, &e15E8)
+var szb9t = s(&izb9t, &mzb9t, nil, kT, &ezb9t)
+var sSQv7 = f("Branch", &iaOVx, nil, nil, ks, &eSQv7)
+var sR8xm = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eR8xm)
+var sVHTY = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eVHTY)
+var sD9g4 = s(&iD9g4, &mD9g4, nil, kT, &eD9g4)
+var sWaGy = f("LatestSync", &iFuNa, &mFuNa, nil, kT, &eWaGy)
+var sTSJI = s(&iTSJI, &mTSJI, nil, kT, &eTSJI)
+var sfuHW = f("ResourceName", &iSKtp, nil, nil, ks, &efuHW)
+var sTrJI = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eTrJI)
+var smvwQ = s(&imvwQ, &mmvwQ, nil, kT, &emvwQ)
+var sO2AL = f("DesiredState", &iAnPf, &mAnPf, nil, kT, &eO2AL)
+var sa4kL = f("LatestSuccessfulSync", &ifwUI, &mfwUI, nil, kT, &ea4kL)
+var svDzi = f("LatestSync", &ifwUI, &mfwUI, nil, kT, &evDzi)
+var s6PAv = s(&i6PAv, &m6PAv, nil, kT, &e6PAv)
+var sfnEY = f("SyncType", &ivOuA, &mvOuA, nil, ke, &efnEY)
+var sTGEK = f("ResourceName", &iSKtp, nil, nil, ks, &eTGEK)
+var seVcP = s(&ieVcP, &meVcP, nil, kT, &eeVcP)
+var sIR3d = f("SyncBlockerSummary", &iEM4h, &mEM4h, nil, kT, &eIR3d)
+var sdoah = s(&idoah, &mdoah, nil, kT, &edoah)
+var sfoFT = f("SyncType", &ivOuA, &mvOuA, nil, ke, &efoFT)
+var sncdD = f("ResourceName", &iSKtp, nil, nil, ks, &encdD)
+var sjkpA = s(&ijkpA, &mjkpA, nil, kT, &ejkpA)
+var sAHah = f("SyncConfiguration", &iGGAz, &mGGAz, nil, kT, &eAHah)
+var sPW8o = s(&iPW8o, &mPW8o, nil, kT, &ePW8o)
+var sX8pf = f("ProviderTypeFilter", &i0gw9, &m0gw9, nil, ke, &eX8pf)
+var srXKS = f("HostArnFilter", &iRFP3, nil, nil, ks, &erXKS)
+var sm9B5 = f("MaxResults", &iXYwW, nil, nil, ki, &em9B5)
+var snL3D = f("NextToken", &iEW8R, nil, nil, ks, &enL3D)
+var sLtFu = s(&iLtFu, &mLtFu, nil, kT, &eLtFu)
+var sBauH = f("Connections", &ii0DV, &mi0DV, nil, kL, &eBauH)
+var sexqj = f("NextToken", &iEW8R, nil, nil, ks, &eexqj)
+var s25dS = s(&i25dS, &m25dS, nil, kT, &e25dS)
+var sMD1o = f("MaxResults", &iXYwW, nil, nil, ki, &eMD1o)
+var s9XIZ = f("NextToken", &iEW8R, nil, nil, ks, &e9XIZ)
+var s87TQ = s(&i87TQ, &m87TQ, nil, kT, &e87TQ)
+var s6bqX = f("Hosts", &iBrra, &mBrra, nil, kL, &e6bqX)
+var sU3nk = f("NextToken", &iEW8R, nil, nil, ks, &eU3nk)
+var sNomh = s(&iNomh, &mNomh, nil, kT, &eNomh)
+var s2qNV = f("MaxResults", &iXYwW, nil, nil, ki, &e2qNV)
+var sYmrm = f("NextToken", &iQ0m8, nil, nil, ks, &eYmrm)
+var sZI7X = s(&iZI7X, &mZI7X, nil, kT, &eZI7X)
+var sen4x = f("RepositoryLinks", &iwjNq, &mwjNq, nil, kL, &een4x)
+var sx606 = f("NextToken", &iQ0m8, nil, nil, ks, &ex606)
+var spmhj = s(&ipmhj, &mpmhj, nil, kT, &epmhj)
+var sVzqx = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eVzqx)
+var sJEAc = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eJEAc)
+var sC8ZS = s(&iC8ZS, &mC8ZS, nil, kT, &eC8ZS)
+var seVG1 = f("RepositorySyncDefinitions", &i1H5l, &m1H5l, nil, kL, &eeVG1)
+var saAIx = f("NextToken", &iQ0m8, nil, nil, ks, &eaAIx)
+var szcSo = s(&izcSo, &mzcSo, nil, kT, &ezcSo)
+var sdXsC = f("MaxResults", &iXYwW, nil, nil, ki, &edXsC)
+var sGrf5 = f("NextToken", &iQ0m8, nil, nil, ks, &eGrf5)
+var sdhDz = f("RepositoryLinkId", &iamGe, nil, nil, ks, &edhDz)
+var sDffY = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eDffY)
+var senqH = s(&ienqH, &menqH, nil, kT, &eenqH)
+var sbIB0 = f("SyncConfigurations", &i3kMZ, &m3kMZ, nil, kL, &ebIB0)
+var s5VrV = f("NextToken", &iQ0m8, nil, nil, ks, &e5VrV)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &i5dau, nil, nil, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &i5dau, nil, nil, ks, &e1qS3)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &i5dau, nil, nil, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var s4ws9 = s(&i4ws9, &m4ws9, nil, kT, &e4ws9)
+var sFNXu = f("HostArn", &iRFP3, nil, nil, ks, &eFNXu)
+var seaQp = f("ProviderEndpoint", &i0vDA, nil, nil, ks, &eeaQp)
+var s7INd = f("VpcConfiguration", &iMaPT, &mMaPT, nil, kT, &e7INd)
+var smlrP = s(&imlrP, nil, nil, kT, &emlrP)
+var sJiEF = s(&iJiEF, &mJiEF, nil, kT, &eJiEF)
+var svJJB = f("ConnectionArn", &if4SA, nil, nil, ks, &evJJB)
+var sTS4j = f("EncryptionKeyArn", &iNyb9, nil, nil, ks, &eTS4j)
+var sWUjA = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eWUjA)
+var sCQu3 = s(&iCQu3, &mCQu3, nil, kT, &eCQu3)
+var s22vw = f("RepositoryLinkInfo", &i852Q, &m852Q, nil, kT, &e22vw)
+var sMsch = s(&iMsch, &mMsch, nil, kT, &eMsch)
+var ssWSs = f("Id", &itlYD, nil, nil, ks, &esWSs)
+var scpt7 = f("SyncType", &ivOuA, &mvOuA, nil, ke, &ecpt7)
+var sTv6K = f("ResourceName", &iSKtp, nil, nil, ks, &eTv6K)
+var sAA70 = f("ResolvedReason", &iZp66, nil, nil, ks, &eAA70)
+var sQjXJ = s(&iQjXJ, &mQjXJ, nil, kT, &eQjXJ)
+var s7q9i = f("ResourceName", &iSKtp, nil, nil, ks, &e7q9i)
+var sLzrE = f("ParentResourceName", &iSKtp, nil, nil, ks, &eLzrE)
+var sgZCh = f("SyncBlocker", &ipBci, &mpBci, nil, kT, &egZCh)
+var s9PHq = s(&i9PHq, &m9PHq, nil, kT, &e9PHq)
+var ssiqC = f("Branch", &iaOVx, nil, nil, ks, &esiqC)
+var sBlJW = f("ConfigFile", &iuhEv, nil, nil, ks, &eBlJW)
+var sAF4X = f("RepositoryLinkId", &iamGe, nil, nil, ks, &eAF4X)
+var sAgmA = f("ResourceName", &iSKtp, nil, nil, ks, &eAgmA)
+var suAtz = f("RoleArn", &iXW48, nil, nil, ks, &euAtz)
+var sZwgV = f("SyncType", &ivOuA, &mvOuA, nil, ke, &eZwgV)
+var sX0mU = f("PublishDeploymentStatus", &i7iwz, &m7iwz, nil, ke, &eX0mU)
+var skyWp = f("TriggerResourceUpdateOn", &iC1a2, &mC1a2, nil, ke, &ekyWp)
+var sGxyS = s(&iGxyS, &mGxyS, nil, kT, &eGxyS)
+var smlhE = f("SyncConfiguration", &iGGAz, &mGGAz, nil, kT, &emlhE)
+
+var CreateConnection = &s0Ivg
+
+var CreateHost = &skPCo
+
+var CreateRepositoryLink = &s5PhI
+
+var CreateSyncConfiguration = &sDXg6
+
+var DeleteConnection = &sgA3c
+
+var DeleteHost = &sTDri
+
+var DeleteRepositoryLink = &sUsIS
+
+var DeleteSyncConfiguration = &sD2rc
+
+var GetConnection = &sQGoK
+
+var GetHost = &s8VN3
+
+var GetRepositoryLink = &spZDj
+
+var GetRepositorySyncStatus = &st6Si
+
+var GetResourceSyncStatus = &sp1aM
+
+var GetSyncBlockerSummary = &soSIj
+
+var GetSyncConfiguration = &s3t5a
+
+var ListConnections = &sEZnD
+
+var ListHosts = &swbr6
+
+var ListRepositoryLinks = &staeI
+
+var ListRepositorySyncDefinitions = &syED5
+
+var ListSyncConfigurations = &skJuG
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateHost = &stvMF
+
+var UpdateRepositoryLink = &sE18P
+
+var UpdateSyncBlocker = &sWah7
+
+var UpdateSyncConfiguration = &sVDzG
+
+var _CodeStar_connections_20191201 = &sWz9H
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AmazonResourceName = &s5dau
+
+var BlockerStatus = &sQARK
+var BlockerStatus_ACTIVE = &sN1wl
+var BlockerStatus_RESOLVED = &sYblw
+
+var BlockerType = &sqsf9
+var BlockerType_AUTOMATED = &sDLN1
+
+var _BranchName = &saOVx
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConditionalCheckFailedException = &sUaG4
+var ConditionalCheckFailedException_Message = &sTwMY
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var Connection = &sjTBm
+var Connection_ConnectionName = &sOrg4
+var Connection_ConnectionArn = &sRpwP
+var Connection_ProviderType = &so4ER
+var Connection_OwnerAccountId = &s5Ldo
+var Connection_ConnectionStatus = &sIfk7
+var Connection_HostArn = &sYxKW
+
+var _ConnectionArn = &sf4SA
+
+var _ConnectionList = &si0DV
+var _ConnectionList_member = &sLLSP
+
+var _ConnectionName = &sooog
+
+var ConnectionStatus = &sKKyN
+var ConnectionStatus_PENDING = &seyWj
+var ConnectionStatus_AVAILABLE = &svS5G
+var ConnectionStatus_ERROR = &sJK5t
+
+var _CreatedReason = &sbBWs
+
+var _DeploymentFilePath = &suhEv
+
+var _Directory = &sFcQb
+
+var _ErrorMessage = &suPT3
+
+var _Event = &sinbK
+
+var _ExternalId = &sAbOw
+
+var Host = &s0haq
+var Host_Name = &slCk2
+var Host_HostArn = &sDPlf
+var Host_ProviderType = &sKrGH
+var Host_ProviderEndpoint = &sricd
+var Host_VpcConfiguration = &ssY0T
+var Host_Status = &sMelh
+var Host_StatusMessage = &sMF2V
+
+var _HostArn = &sRFP3
+
+var _HostList = &sBrra
+var _HostList_member = &saNTq
+
+var _HostName = &s9OG1
+
+var _HostStatus = &snXFj
+
+var _HostStatusMessage = &s1itW
+
+var _IamRoleArn = &sXW48
+
+var _Id = &stlYD
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
+
+var _KmsKeyArn = &sNyb9
+
+var _LatestSyncBlockerList = &sVx3G
+var _LatestSyncBlockerList_member = &spPey
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _OwnerId = &sDYTt
+
+var _Parent = &sIDtg
+
+var ProviderType = &s0gw9
+var ProviderType_BITBUCKET = &sZO3w
+var ProviderType_GITHUB = &s7N2d
+var ProviderType_GITHUB_ENTERPRISE_SERVER = &s3vzl
+var ProviderType_GITLAB = &sgDtT
+var ProviderType_GITLAB_SELF_MANAGED = &s4tQH
+
+var PublishDeploymentStatus = &s7iwz
+var PublishDeploymentStatus_ENABLED = &sVTAd
+var PublishDeploymentStatus_DISABLED = &sMiuk
+
+var _RepositoryLinkArn = &s1721
+
+var _RepositoryLinkId = &samGe
+
+var RepositoryLinkInfo = &s852Q
+var RepositoryLinkInfo_ConnectionArn = &soGcs
+var RepositoryLinkInfo_EncryptionKeyArn = &syBeJ
+var RepositoryLinkInfo_OwnerId = &sFVYX
+var RepositoryLinkInfo_ProviderType = &sipdp
+var RepositoryLinkInfo_RepositoryLinkArn = &sgaMz
+var RepositoryLinkInfo_RepositoryLinkId = &sbaVp
+var RepositoryLinkInfo_RepositoryName = &s8YCa
+
+var _RepositoryLinkList = &swjNq
+var _RepositoryLinkList_member = &sxJaW
+
+var _RepositoryName = &s0SVp
+
+var RepositorySyncAttempt = &sFuNa
+var RepositorySyncAttempt_StartedAt = &sFBKz
+var RepositorySyncAttempt_Status = &s65LX
+var RepositorySyncAttempt_Events = &sCv6u
+
+var RepositorySyncDefinition = &suhr0
+var RepositorySyncDefinition_Branch = &sevGV
+var RepositorySyncDefinition_Directory = &sc6ZT
+var RepositorySyncDefinition_Parent = &smv9L
+var RepositorySyncDefinition_Target = &sQzIM
+
+var _RepositorySyncDefinitionList = &s1H5l
+var _RepositorySyncDefinitionList_member = &slxLX
+
+var RepositorySyncEvent = &sWbmu
+var RepositorySyncEvent_Event = &sFh6N
+var RepositorySyncEvent_ExternalId = &s1lf5
+var RepositorySyncEvent_Time = &sIF8H
+var RepositorySyncEvent_Type = &sgljW
+
+var _RepositorySyncEventList = &s40jh
+var _RepositorySyncEventList_member = &sa9rW
+
+var RepositorySyncStatus = &sitYc
+var RepositorySyncStatus_FAILED = &sIKzf
+var RepositorySyncStatus_INITIATED = &s7giB
+var RepositorySyncStatus_IN_PROGRESS = &sbh1F
+var RepositorySyncStatus_SUCCEEDED = &sM4vX
+var RepositorySyncStatus_QUEUED = &sCxxb
+
+var _ResolvedReason = &sZp66
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceSyncAttempt = &sfwUI
+var ResourceSyncAttempt_Events = &sw7HT
+var ResourceSyncAttempt_InitialRevision = &sHnmx
+var ResourceSyncAttempt_StartedAt = &sk4eI
+var ResourceSyncAttempt_Status = &s6ohd
+var ResourceSyncAttempt_TargetRevision = &sM4Qc
+var ResourceSyncAttempt_Target = &sQm0R
+
+var ResourceSyncEvent = &sIylL
+var ResourceSyncEvent_Event = &shvNp
+var ResourceSyncEvent_ExternalId = &sgDxg
+var ResourceSyncEvent_Time = &sw5oU
+var ResourceSyncEvent_Type = &sSb84
+
+var _ResourceSyncEventList = &sW452
+var _ResourceSyncEventList_member = &s5BuU
+
+var ResourceSyncStatus = &skqga
+var ResourceSyncStatus_FAILED = &sOMSn
+var ResourceSyncStatus_INITIATED = &sR3up
+var ResourceSyncStatus_IN_PROGRESS = &s6Vwu
+var ResourceSyncStatus_SUCCEEDED = &sMZkI
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_Message = &si6KE
+
+var RetryLatestCommitFailedException = &sXwJm
+var RetryLatestCommitFailedException_Message = &spg53
+
+var Revision = &sAnPf
+var Revision_Branch = &s0Qu5
+var Revision_Directory = &sVcr6
+var Revision_OwnerId = &s8TPp
+var Revision_RepositoryName = &s42yI
+var Revision_ProviderType = &s7o6z
+var Revision_Sha = &sYY4V
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SHA = &sgsF5
+
+var _SharpNextToken = &sQ0m8
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var SyncBlocker = &spBci
+var SyncBlocker_Id = &sQHfL
+var SyncBlocker_Type = &sRwmS
+var SyncBlocker_Status = &sdEqb
+var SyncBlocker_CreatedReason = &sP4CG
+var SyncBlocker_CreatedAt = &sZJpz
+var SyncBlocker_Contexts = &ssvSu
+var SyncBlocker_ResolvedReason = &s8IBB
+var SyncBlocker_ResolvedAt = &s7OAd
+
+var SyncBlockerContext = &sYDjK
+var SyncBlockerContext_Key = &s09Lq
+var SyncBlockerContext_Value = &scPh2
+
+var _SyncBlockerContextKey = &s3L1p
+
+var _SyncBlockerContextList = &sZxIG
+var _SyncBlockerContextList_member = &sUtht
+
+var _SyncBlockerContextValue = &sNZMP
+
+var SyncBlockerDoesNotExistException = &shioq
+var SyncBlockerDoesNotExistException_Message = &sud5K
+
+var SyncBlockerSummary = &sEM4h
+var SyncBlockerSummary_ResourceName = &s9x4G
+var SyncBlockerSummary_ParentResourceName = &s8k4O
+var SyncBlockerSummary_LatestBlockers = &srBFM
+
+var SyncConfiguration = &sGGAz
+var SyncConfiguration_Branch = &sVJNN
+var SyncConfiguration_ConfigFile = &sMNbq
+var SyncConfiguration_OwnerId = &sYqqC
+var SyncConfiguration_ProviderType = &sMWnt
+var SyncConfiguration_RepositoryLinkId = &s49CX
+var SyncConfiguration_RepositoryName = &s1fMG
+var SyncConfiguration_ResourceName = &sY8Iz
+var SyncConfiguration_RoleArn = &sUyvR
+var SyncConfiguration_SyncType = &sajaF
+var SyncConfiguration_PublishDeploymentStatus = &s2HvP
+var SyncConfiguration_TriggerResourceUpdateOn = &scfyO
+
+var _SyncConfigurationList = &s3kMZ
+var _SyncConfigurationList_member = &sbAfU
+
+var SyncConfigurationStillExistsException = &sJRZl
+var SyncConfigurationStillExistsException_Message = &ss8V8
+
+var SyncConfigurationType = &svOuA
+var SyncConfigurationType_CFN_STACK_SYNC = &s5cC5
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Target = &sh94q
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var _TlsCertificate = &suwfP
+
+var TriggerResourceUpdateOn = &sC1a2
+var TriggerResourceUpdateOn_ANY_CHANGE = &sUPtY
+var TriggerResourceUpdateOn_FILE_CHANGE = &sP0pN
+
+var _Type = &sxmMB
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_Message = &seG7V
+
+var UnsupportedProviderTypeException = &sXQne
+var UnsupportedProviderTypeException_Message = &s5h7o
+
+var UpdateOutOfSyncException = &sVbUI
+var UpdateOutOfSyncException_Message = &sfLpY
+
+var _Url = &s0vDA
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_VpcId = &sr5eK
+var VpcConfiguration_SubnetIds = &srnK9
+var VpcConfiguration_SecurityGroupIds = &s09dm
+var VpcConfiguration_TlsCertificate = &sYWnS
+
+var _VpcId = &sbhaQ
+
+var CreateConnectionInput = &sdj1j
+var CreateConnectionInput_ProviderType = &s8G2l
+var CreateConnectionInput_ConnectionName = &sFXj4
+var CreateConnectionInput_Tags = &stWV8
+var CreateConnectionInput_HostArn = &sXZSK
+
+var CreateConnectionOutput = &saRBk
+var CreateConnectionOutput_ConnectionArn = &sa72Y
+var CreateConnectionOutput_Tags = &sVxL5
+
+var CreateHostInput = &sF1xU
+var CreateHostInput_Name = &sN3EN
+var CreateHostInput_ProviderType = &sOwjR
+var CreateHostInput_ProviderEndpoint = &sq0tl
+var CreateHostInput_VpcConfiguration = &szHLt
+var CreateHostInput_Tags = &s0ejE
+
+var CreateHostOutput = &sWkIN
+var CreateHostOutput_HostArn = &sGRez
+var CreateHostOutput_Tags = &sT4OM
+
+var CreateRepositoryLinkInput = &s8ISH
+var CreateRepositoryLinkInput_ConnectionArn = &s7a5r
+var CreateRepositoryLinkInput_OwnerId = &s3s0c
+var CreateRepositoryLinkInput_RepositoryName = &sa1S4
+var CreateRepositoryLinkInput_EncryptionKeyArn = &s8zaZ
+var CreateRepositoryLinkInput_Tags = &sQlQK
+
+var CreateRepositoryLinkOutput = &sVKBx
+var CreateRepositoryLinkOutput_RepositoryLinkInfo = &sUtiH
+
+var CreateSyncConfigurationInput = &siijv
+var CreateSyncConfigurationInput_Branch = &stZT3
+var CreateSyncConfigurationInput_ConfigFile = &sMXqB
+var CreateSyncConfigurationInput_RepositoryLinkId = &s94xb
+var CreateSyncConfigurationInput_ResourceName = &sCI1o
+var CreateSyncConfigurationInput_RoleArn = &sJ7bv
+var CreateSyncConfigurationInput_SyncType = &skXf9
+var CreateSyncConfigurationInput_PublishDeploymentStatus = &scYoJ
+var CreateSyncConfigurationInput_TriggerResourceUpdateOn = &smJqN
+
+var CreateSyncConfigurationOutput = &s7Ncl
+var CreateSyncConfigurationOutput_SyncConfiguration = &sLqch
+
+var DeleteConnectionInput = &sWROo
+var DeleteConnectionInput_ConnectionArn = &stgrQ
+
+var DeleteConnectionOutput = &sA6hv
+
+var DeleteHostInput = &sS13c
+var DeleteHostInput_HostArn = &szDih
+
+var DeleteHostOutput = &swT63
+
+var DeleteRepositoryLinkInput = &sfc48
+var DeleteRepositoryLinkInput_RepositoryLinkId = &sRU4u
+
+var DeleteRepositoryLinkOutput = &sw4xH
+
+var DeleteSyncConfigurationInput = &sr9A8
+var DeleteSyncConfigurationInput_SyncType = &sIxZk
+var DeleteSyncConfigurationInput_ResourceName = &sbpll
+
+var DeleteSyncConfigurationOutput = &shLDX
+
+var GetConnectionInput = &s4Qar
+var GetConnectionInput_ConnectionArn = &sezjp
+
+var GetConnectionOutput = &sOD8J
+var GetConnectionOutput_Connection = &s4Wgx
+
+var GetHostInput = &spXKJ
+var GetHostInput_HostArn = &sKrzu
+
+var GetHostOutput = &sgAlq
+var GetHostOutput_Name = &soMEj
+var GetHostOutput_Status = &sR0O7
+var GetHostOutput_ProviderType = &s8IkR
+var GetHostOutput_ProviderEndpoint = &sI2Pk
+var GetHostOutput_VpcConfiguration = &sbvdI
+
+var GetRepositoryLinkInput = &sLtWi
+var GetRepositoryLinkInput_RepositoryLinkId = &sb886
+
+var GetRepositoryLinkOutput = &s0VQ0
+var GetRepositoryLinkOutput_RepositoryLinkInfo = &s15E8
+
+var GetRepositorySyncStatusInput = &szb9t
+var GetRepositorySyncStatusInput_Branch = &sSQv7
+var GetRepositorySyncStatusInput_RepositoryLinkId = &sR8xm
+var GetRepositorySyncStatusInput_SyncType = &sVHTY
+
+var GetRepositorySyncStatusOutput = &sD9g4
+var GetRepositorySyncStatusOutput_LatestSync = &sWaGy
+
+var GetResourceSyncStatusInput = &sTSJI
+var GetResourceSyncStatusInput_ResourceName = &sfuHW
+var GetResourceSyncStatusInput_SyncType = &sTrJI
+
+var GetResourceSyncStatusOutput = &smvwQ
+var GetResourceSyncStatusOutput_DesiredState = &sO2AL
+var GetResourceSyncStatusOutput_LatestSuccessfulSync = &sa4kL
+var GetResourceSyncStatusOutput_LatestSync = &svDzi
+
+var GetSyncBlockerSummaryInput = &s6PAv
+var GetSyncBlockerSummaryInput_SyncType = &sfnEY
+var GetSyncBlockerSummaryInput_ResourceName = &sTGEK
+
+var GetSyncBlockerSummaryOutput = &seVcP
+var GetSyncBlockerSummaryOutput_SyncBlockerSummary = &sIR3d
+
+var GetSyncConfigurationInput = &sdoah
+var GetSyncConfigurationInput_SyncType = &sfoFT
+var GetSyncConfigurationInput_ResourceName = &sncdD
+
+var GetSyncConfigurationOutput = &sjkpA
+var GetSyncConfigurationOutput_SyncConfiguration = &sAHah
+
+var ListConnectionsInput = &sPW8o
+var ListConnectionsInput_ProviderTypeFilter = &sX8pf
+var ListConnectionsInput_HostArnFilter = &srXKS
+var ListConnectionsInput_MaxResults = &sm9B5
+var ListConnectionsInput_NextToken = &snL3D
+
+var ListConnectionsOutput = &sLtFu
+var ListConnectionsOutput_Connections = &sBauH
+var ListConnectionsOutput_NextToken = &sexqj
+
+var ListHostsInput = &s25dS
+var ListHostsInput_MaxResults = &sMD1o
+var ListHostsInput_NextToken = &s9XIZ
+
+var ListHostsOutput = &s87TQ
+var ListHostsOutput_Hosts = &s6bqX
+var ListHostsOutput_NextToken = &sU3nk
+
+var ListRepositoryLinksInput = &sNomh
+var ListRepositoryLinksInput_MaxResults = &s2qNV
+var ListRepositoryLinksInput_NextToken = &sYmrm
+
+var ListRepositoryLinksOutput = &sZI7X
+var ListRepositoryLinksOutput_RepositoryLinks = &sen4x
+var ListRepositoryLinksOutput_NextToken = &sx606
+
+var ListRepositorySyncDefinitionsInput = &spmhj
+var ListRepositorySyncDefinitionsInput_RepositoryLinkId = &sVzqx
+var ListRepositorySyncDefinitionsInput_SyncType = &sJEAc
+
+var ListRepositorySyncDefinitionsOutput = &sC8ZS
+var ListRepositorySyncDefinitionsOutput_RepositorySyncDefinitions = &seVG1
+var ListRepositorySyncDefinitionsOutput_NextToken = &saAIx
+
+var ListSyncConfigurationsInput = &szcSo
+var ListSyncConfigurationsInput_MaxResults = &sdXsC
+var ListSyncConfigurationsInput_NextToken = &sGrf5
+var ListSyncConfigurationsInput_RepositoryLinkId = &sdhDz
+var ListSyncConfigurationsInput_SyncType = &sDffY
+
+var ListSyncConfigurationsOutput = &senqH
+var ListSyncConfigurationsOutput_SyncConfigurations = &sbIB0
+var ListSyncConfigurationsOutput_NextToken = &s5VrV
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateHostInput = &s4ws9
+var UpdateHostInput_HostArn = &sFNXu
+var UpdateHostInput_ProviderEndpoint = &seaQp
+var UpdateHostInput_VpcConfiguration = &s7INd
+
+var UpdateHostOutput = &smlrP
+
+var UpdateRepositoryLinkInput = &sJiEF
+var UpdateRepositoryLinkInput_ConnectionArn = &svJJB
+var UpdateRepositoryLinkInput_EncryptionKeyArn = &sTS4j
+var UpdateRepositoryLinkInput_RepositoryLinkId = &sWUjA
+
+var UpdateRepositoryLinkOutput = &sCQu3
+var UpdateRepositoryLinkOutput_RepositoryLinkInfo = &s22vw
+
+var UpdateSyncBlockerInput = &sMsch
+var UpdateSyncBlockerInput_Id = &ssWSs
+var UpdateSyncBlockerInput_SyncType = &scpt7
+var UpdateSyncBlockerInput_ResourceName = &sTv6K
+var UpdateSyncBlockerInput_ResolvedReason = &sAA70
+
+var UpdateSyncBlockerOutput = &sQjXJ
+var UpdateSyncBlockerOutput_ResourceName = &s7q9i
+var UpdateSyncBlockerOutput_ParentResourceName = &sLzrE
+var UpdateSyncBlockerOutput_SyncBlocker = &sgZCh
+
+var UpdateSyncConfigurationInput = &s9PHq
+var UpdateSyncConfigurationInput_Branch = &ssiqC
+var UpdateSyncConfigurationInput_ConfigFile = &sBlJW
+var UpdateSyncConfigurationInput_RepositoryLinkId = &sAF4X
+var UpdateSyncConfigurationInput_ResourceName = &sAgmA
+var UpdateSyncConfigurationInput_RoleArn = &suAtz
+var UpdateSyncConfigurationInput_SyncType = &sZwgV
+var UpdateSyncConfigurationInput_PublishDeploymentStatus = &sX0mU
+var UpdateSyncConfigurationInput_TriggerResourceUpdateOn = &skyWp
+
+var UpdateSyncConfigurationOutput = &sGxyS
+var UpdateSyncConfigurationOutput_SyncConfiguration = &smlhE
+
+var CodeStar_connections_20191201 = &smithy.ServiceSchema{Schema: &sWz9H, Version: "2019-12-01"}

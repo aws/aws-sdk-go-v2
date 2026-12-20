@@ -87,7 +87,9 @@ func (v *ListRepositorySyncDefinitionsOutput) SerializeMembers(s smithy.ShapeSer
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListRepositorySyncDefinitionsOutput_NextToken, *v.NextToken)
 	}
-	serializeRepositorySyncDefinitionList(s, schemas.ListRepositorySyncDefinitionsOutput_RepositorySyncDefinitions, v.RepositorySyncDefinitions)
+	if v.RepositorySyncDefinitions != nil {
+		serializeRepositorySyncDefinitionList(s, schemas.ListRepositorySyncDefinitionsOutput_RepositorySyncDefinitions, v.RepositorySyncDefinitions)
+	}
 }
 func (v *ListRepositorySyncDefinitionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListRepositorySyncDefinitionsOutput, func(s *smithy.Schema) error {
@@ -116,6 +118,9 @@ func (c *Client) addOperationListRepositorySyncDefinitionsMiddlewares(stack *mid
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

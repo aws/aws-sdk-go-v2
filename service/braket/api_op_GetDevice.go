@@ -4,7 +4,9 @@ package braket
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/braket/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/braket/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,28 @@ type GetDeviceInput struct {
 	DeviceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetDeviceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDeviceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDeviceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceArn != nil {
+		s.WriteString(schemas.GetDeviceRequest_deviceArn, *v.DeviceArn)
+	}
+}
+func (v *GetDeviceInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDeviceRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDeviceRequest_deviceArn:
+			v.DeviceArn = new(string)
+			return d.ReadString(schemas.GetDeviceRequest_deviceArn, v.DeviceArn)
+		}
+		return nil
+	})
 }
 
 type GetDeviceOutput struct {
@@ -80,19 +104,93 @@ type GetDeviceOutput struct {
 	// The number of quantum tasks and hybrid jobs currently queued on the device.
 	DeviceQueueInfo []types.DeviceQueueInfo
 
+	// The reason for the current status of the device, including status reason codes
+	// and timestamps.
+	DeviceStatusReason *types.DeviceStatusReason
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
 	noSmithyDocumentSerde
 }
 
+func (v *GetDeviceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDeviceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDeviceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeviceArn != nil {
+		s.WriteString(schemas.GetDeviceResponse_deviceArn, *v.DeviceArn)
+	}
+	if v.DeviceCapabilities != nil {
+		s.WriteString(schemas.GetDeviceResponse_deviceCapabilities, *v.DeviceCapabilities)
+	}
+	if v.DeviceName != nil {
+		s.WriteString(schemas.GetDeviceResponse_deviceName, *v.DeviceName)
+	}
+	if v.DeviceQueueInfo != nil {
+		serializeDeviceQueueInfoList(s, schemas.GetDeviceResponse_deviceQueueInfo, v.DeviceQueueInfo)
+	}
+	if v.DeviceStatus != "" {
+		s.WriteString(schemas.GetDeviceResponse_deviceStatus, string(v.DeviceStatus))
+	}
+	if v.DeviceStatusReason != nil {
+		s.WriteStruct(schemas.GetDeviceResponse_deviceStatusReason)
+		v.DeviceStatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DeviceType != "" {
+		s.WriteString(schemas.GetDeviceResponse_deviceType, string(v.DeviceType))
+	}
+	if v.ProviderName != nil {
+		s.WriteString(schemas.GetDeviceResponse_providerName, *v.ProviderName)
+	}
+}
+func (v *GetDeviceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDeviceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDeviceResponse_deviceArn:
+			v.DeviceArn = new(string)
+			return d.ReadString(schemas.GetDeviceResponse_deviceArn, v.DeviceArn)
+		case schemas.GetDeviceResponse_deviceCapabilities:
+			v.DeviceCapabilities = new(string)
+			return d.ReadString(schemas.GetDeviceResponse_deviceCapabilities, v.DeviceCapabilities)
+		case schemas.GetDeviceResponse_deviceName:
+			v.DeviceName = new(string)
+			return d.ReadString(schemas.GetDeviceResponse_deviceName, v.DeviceName)
+		case schemas.GetDeviceResponse_deviceQueueInfo:
+			return deserializeDeviceQueueInfoList(d, schemas.GetDeviceResponse_deviceQueueInfo, &v.DeviceQueueInfo)
+		case schemas.GetDeviceResponse_deviceStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetDeviceResponse_deviceStatus, &ev); err != nil {
+				return err
+			}
+			v.DeviceStatus = types.DeviceStatus(ev)
+			return nil
+		case schemas.GetDeviceResponse_deviceStatusReason:
+			v.DeviceStatusReason = &types.DeviceStatusReason{}
+			return v.DeviceStatusReason.Deserialize(d)
+		case schemas.GetDeviceResponse_deviceType:
+			var ev string
+			if err := d.ReadString(schemas.GetDeviceResponse_deviceType, &ev); err != nil {
+				return err
+			}
+			v.DeviceType = types.DeviceType(ev)
+			return nil
+		case schemas.GetDeviceResponse_providerName:
+			v.ProviderName = new(string)
+			return d.ReadString(schemas.GetDeviceResponse_providerName, v.ProviderName)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDeviceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetDevice{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDevice, schemas.GetDeviceRequest, schemas.GetDeviceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetDevice{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDevice, schemas.GetDeviceRequest, schemas.GetDeviceResponse), output: &GetDeviceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

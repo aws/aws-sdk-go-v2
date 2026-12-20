@@ -4,7 +4,9 @@ package iam
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iam/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -46,6 +48,18 @@ type GetSAMLProviderInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSAMLProviderInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSAMLProviderRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSAMLProviderInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SAMLProviderArn != nil {
+		s.WriteString(schemas.GetSAMLProviderRequest_SAMLProviderArn, *v.SAMLProviderArn)
+	}
+}
+
 // Contains the response to a successful [GetSAMLProvider] request.
 //
 // [GetSAMLProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html
@@ -54,11 +68,48 @@ type GetSAMLProviderOutput struct {
 	// Specifies the encryption setting for the SAML provider.
 	AssertionEncryptionMode types.AssertionEncryptionModeType
 
+	// The trusted identity propagation context provider configuration associated with
+	// the SAML provider. For more information, see [ContextProvider].
+	//
+	// This element is returned only when a trusted identity propagation context
+	// provider is configured for the SAML provider.
+	//
+	// [ContextProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html
+	ContextProvider *types.ContextProvider
+
 	// The date and time when the SAML provider was created.
 	CreateDate *time.Time
 
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance associated
+	// with the SAML provider.
+	//
+	// For the format, see [InstanceMetadata] in the IAM Identity Center API Reference.
+	//
+	// This element is returned only when an IAM Identity Center instance is
+	// associated with the SAML provider.
+	//
+	// [InstanceMetadata]: https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html
+	IdentityCenterInstanceArn *string
+
+	// The Amazon Resource Name (ARN) of the identity store that is resolved from the
+	// associated IAM Identity Center instance.
+	//
+	// For the format, see [InstanceMetadata] in the IAM Identity Center API Reference.
+	//
+	// This element is returned only when an IAM Identity Center instance is
+	// associated with the SAML provider.
+	//
+	// [InstanceMetadata]: https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html
+	IdentityStoreArn *string
+
 	// The private key metadata for the SAML provider.
 	PrivateKeyList []types.SAMLPrivateKey
+
+	// The key hashes associated with the SAML provider, grouped by identity provider
+	// issuer. For more information, see [SAMLKeyHashEntry].
+	//
+	// [SAMLKeyHashEntry]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_SAMLKeyHashEntry.html
+	SAMLKeyHashes []types.SAMLKeyHashEntry
 
 	// The XML metadata document that includes information about an identity provider.
 	SAMLMetadataDocument *string
@@ -82,13 +133,95 @@ type GetSAMLProviderOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetSAMLProviderOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetSAMLProviderResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetSAMLProviderOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssertionEncryptionMode != "" {
+		s.WriteString(schemas.GetSAMLProviderResponse_AssertionEncryptionMode, string(v.AssertionEncryptionMode))
+	}
+	if v.ContextProvider != nil {
+		s.WriteStruct(schemas.GetSAMLProviderResponse_ContextProvider)
+		v.ContextProvider.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.GetSAMLProviderResponse_CreateDate, *v.CreateDate)
+	}
+	if v.IdentityCenterInstanceArn != nil {
+		s.WriteString(schemas.GetSAMLProviderResponse_IdentityCenterInstanceArn, *v.IdentityCenterInstanceArn)
+	}
+	if v.IdentityStoreArn != nil {
+		s.WriteString(schemas.GetSAMLProviderResponse_IdentityStoreArn, *v.IdentityStoreArn)
+	}
+	if v.PrivateKeyList != nil {
+		serializeprivateKeyList(s, schemas.GetSAMLProviderResponse_PrivateKeyList, v.PrivateKeyList)
+	}
+	if v.SAMLKeyHashes != nil {
+		serializeSAMLKeyHashListType(s, schemas.GetSAMLProviderResponse_SAMLKeyHashes, v.SAMLKeyHashes)
+	}
+	if v.SAMLMetadataDocument != nil {
+		s.WriteString(schemas.GetSAMLProviderResponse_SAMLMetadataDocument, *v.SAMLMetadataDocument)
+	}
+	if v.SAMLProviderUUID != nil {
+		s.WriteString(schemas.GetSAMLProviderResponse_SAMLProviderUUID, *v.SAMLProviderUUID)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.GetSAMLProviderResponse_Tags, v.Tags)
+	}
+	if v.ValidUntil != nil {
+		s.WriteTime(schemas.GetSAMLProviderResponse_ValidUntil, *v.ValidUntil)
+	}
+}
+func (v *GetSAMLProviderOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetSAMLProviderResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetSAMLProviderResponse_AssertionEncryptionMode:
+			var ev string
+			if err := d.ReadString(schemas.GetSAMLProviderResponse_AssertionEncryptionMode, &ev); err != nil {
+				return err
+			}
+			v.AssertionEncryptionMode = types.AssertionEncryptionModeType(ev)
+			return nil
+		case schemas.GetSAMLProviderResponse_ContextProvider:
+			v.ContextProvider = &types.ContextProvider{}
+			return v.ContextProvider.Deserialize(d)
+		case schemas.GetSAMLProviderResponse_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.GetSAMLProviderResponse_CreateDate, v.CreateDate)
+		case schemas.GetSAMLProviderResponse_IdentityCenterInstanceArn:
+			v.IdentityCenterInstanceArn = new(string)
+			return d.ReadString(schemas.GetSAMLProviderResponse_IdentityCenterInstanceArn, v.IdentityCenterInstanceArn)
+		case schemas.GetSAMLProviderResponse_IdentityStoreArn:
+			v.IdentityStoreArn = new(string)
+			return d.ReadString(schemas.GetSAMLProviderResponse_IdentityStoreArn, v.IdentityStoreArn)
+		case schemas.GetSAMLProviderResponse_PrivateKeyList:
+			return deserializeprivateKeyList(d, schemas.GetSAMLProviderResponse_PrivateKeyList, &v.PrivateKeyList)
+		case schemas.GetSAMLProviderResponse_SAMLKeyHashes:
+			return deserializeSAMLKeyHashListType(d, schemas.GetSAMLProviderResponse_SAMLKeyHashes, &v.SAMLKeyHashes)
+		case schemas.GetSAMLProviderResponse_SAMLMetadataDocument:
+			v.SAMLMetadataDocument = new(string)
+			return d.ReadString(schemas.GetSAMLProviderResponse_SAMLMetadataDocument, v.SAMLMetadataDocument)
+		case schemas.GetSAMLProviderResponse_SAMLProviderUUID:
+			v.SAMLProviderUUID = new(string)
+			return d.ReadString(schemas.GetSAMLProviderResponse_SAMLProviderUUID, v.SAMLProviderUUID)
+		case schemas.GetSAMLProviderResponse_Tags:
+			return deserializetagListType(d, schemas.GetSAMLProviderResponse_Tags, &v.Tags)
+		case schemas.GetSAMLProviderResponse_ValidUntil:
+			v.ValidUntil = new(time.Time)
+			return d.ReadTime(schemas.GetSAMLProviderResponse_ValidUntil, v.ValidUntil)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetSAMLProviderMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpGetSAMLProvider{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSAMLProvider, schemas.GetSAMLProviderRequest, schemas.GetSAMLProviderResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpGetSAMLProvider{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetSAMLProvider, schemas.GetSAMLProviderRequest, schemas.GetSAMLProviderResponse), output: &GetSAMLProviderOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

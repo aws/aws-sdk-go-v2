@@ -4,1204 +4,1037 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications",
-	Code: 201})
-
-var CreateApplicationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplicationVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/applications/{ApplicationId}/versions/{SemanticVersion}",
-	Code: 201})
-
-var CreateCloudFormationChangeSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationChangeSet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/changesets",
-	Code: 201})
-
-var CreateCloudFormationTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/templates",
-	Code: 201})
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}",
-	Code: 204})
-
-var GetApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}",
-	Code: 200})
-
-var GetApplicationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplicationPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/policy",
-	Code: 200})
-
-var GetCloudFormationTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetCloudFormationTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/templates/{TemplateId}",
-	Code: 200})
-
-var ListApplicationDependencies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationDependencies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/dependencies",
-	Code: 200})
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200})
-
-var ListApplicationVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/versions",
-	Code: 200})
-
-var PutApplicationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "PutApplicationPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/applications/{ApplicationId}/policy",
-	Code: 200})
-
-var UnshareApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "UnshareApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/unshare",
-	Code: 204})
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationId}",
-	Code: 200})
-
-var _ServerlessApplicationRepository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ServerlessApplicationRepository",
-}, smithy.ShapeTypeService, 0)
-
-var ServerlessApplicationRepository = smithy.NewServiceSchema(_ServerlessApplicationRepository, "2017-09-08")
-
-var ___boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ___integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___listOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOf__string",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__string_member *smithy.Schema
-
-var ___listOfApplicationDependencySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfApplicationDependencySummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfApplicationDependencySummary_member *smithy.Schema
-
-var ___listOfApplicationPolicyStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfApplicationPolicyStatement",
-}, smithy.ShapeTypeList, 1)
-var ___listOfApplicationPolicyStatement_member *smithy.Schema
-
-var ___listOfApplicationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfApplicationSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfApplicationSummary_member *smithy.Schema
-
-var ___listOfCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfCapability",
-}, smithy.ShapeTypeList, 1)
-var ___listOfCapability_member *smithy.Schema
-
-var ___listOfParameterDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfParameterDefinition",
-}, smithy.ShapeTypeList, 1)
-var ___listOfParameterDefinition_member *smithy.Schema
-
-var ___listOfParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfParameterValue",
-}, smithy.ShapeTypeList, 1)
-var ___listOfParameterValue_member *smithy.Schema
-
-var ___listOfRollbackTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfRollbackTrigger",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRollbackTrigger_member *smithy.Schema
-
-var ___listOfTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfTag",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTag_member *smithy.Schema
-
-var ___listOfVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__listOfVersionSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVersionSummary_member *smithy.Schema
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationDependencySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ApplicationDependencySummary",
-}, smithy.ShapeTypeStructure, 2)
-var ApplicationDependencySummary_ApplicationId *smithy.Schema
-
-var ApplicationDependencySummary_SemanticVersion *smithy.Schema
-
-var ApplicationPolicyStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ApplicationPolicyStatement",
-}, smithy.ShapeTypeStructure, 4)
-var ApplicationPolicyStatement_Actions *smithy.Schema
-
-var ApplicationPolicyStatement_PrincipalOrgIDs *smithy.Schema
-
-var ApplicationPolicyStatement_Principals *smithy.Schema
-
-var ApplicationPolicyStatement_StatementId *smithy.Schema
-
-var ApplicationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ApplicationSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ApplicationSummary_ApplicationId *smithy.Schema
-
-var ApplicationSummary_Author *smithy.Schema
-
-var ApplicationSummary_CreationTime *smithy.Schema
-
-var ApplicationSummary_Description *smithy.Schema
-
-var ApplicationSummary_HomePageUrl *smithy.Schema
-
-var ApplicationSummary_Labels *smithy.Schema
-
-var ApplicationSummary_Name *smithy.Schema
-
-var ApplicationSummary_SpdxLicenseId *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_ErrorCode *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var Capability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "Capability",
-}, smithy.ShapeTypeEnum, 4)
-var Capability_CAPABILITY_IAM *smithy.Schema
-
-var Capability_CAPABILITY_NAMED_IAM *smithy.Schema
-
-var Capability_CAPABILITY_AUTO_EXPAND *smithy.Schema
-
-var Capability_CAPABILITY_RESOURCE_POLICY *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_ErrorCode *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_ErrorCode *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_ErrorCode *smithy.Schema
-
-var InternalServerErrorException_Message *smithy.Schema
-
-var _MaxItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "MaxItems",
-}, smithy.ShapeTypeInteger, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_ErrorCode *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var ParameterDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ParameterDefinition",
-}, smithy.ShapeTypeStructure, 13)
-var ParameterDefinition_AllowedPattern *smithy.Schema
-
-var ParameterDefinition_AllowedValues *smithy.Schema
-
-var ParameterDefinition_ConstraintDescription *smithy.Schema
-
-var ParameterDefinition_DefaultValue *smithy.Schema
-
-var ParameterDefinition_Description *smithy.Schema
-
-var ParameterDefinition_MaxLength *smithy.Schema
-
-var ParameterDefinition_MaxValue *smithy.Schema
-
-var ParameterDefinition_MinLength *smithy.Schema
-
-var ParameterDefinition_MinValue *smithy.Schema
-
-var ParameterDefinition_Name *smithy.Schema
-
-var ParameterDefinition_NoEcho *smithy.Schema
-
-var ParameterDefinition_ReferencedByResources *smithy.Schema
-
-var ParameterDefinition_Type *smithy.Schema
-
-var ParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ParameterValue",
-}, smithy.ShapeTypeStructure, 2)
-var ParameterValue_Name *smithy.Schema
-
-var ParameterValue_Value *smithy.Schema
-
-var RollbackConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "RollbackConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RollbackConfiguration_MonitoringTimeInMinutes *smithy.Schema
-
-var RollbackConfiguration_RollbackTriggers *smithy.Schema
-
-var RollbackTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "RollbackTrigger",
-}, smithy.ShapeTypeStructure, 2)
-var RollbackTrigger_Arn *smithy.Schema
-
-var RollbackTrigger_Type *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 3)
-var Status_PREPARING *smithy.Schema
-
-var Status_ACTIVE *smithy.Schema
-
-var Status_EXPIRED *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_ErrorCode *smithy.Schema
-
-var TooManyRequestsException_Message *smithy.Schema
-
-var Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "Version",
-}, smithy.ShapeTypeStructure, 9)
-var Version_ApplicationId *smithy.Schema
-
-var Version_CreationTime *smithy.Schema
-
-var Version_ParameterDefinitions *smithy.Schema
-
-var Version_RequiredCapabilities *smithy.Schema
-
-var Version_ResourcesSupported *smithy.Schema
-
-var Version_SemanticVersion *smithy.Schema
-
-var Version_SourceCodeArchiveUrl *smithy.Schema
-
-var Version_SourceCodeUrl *smithy.Schema
-
-var Version_TemplateUrl *smithy.Schema
-
-var VersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "VersionSummary",
-}, smithy.ShapeTypeStructure, 4)
-var VersionSummary_ApplicationId *smithy.Schema
-
-var VersionSummary_CreationTime *smithy.Schema
-
-var VersionSummary_SemanticVersion *smithy.Schema
-
-var VersionSummary_SourceCodeUrl *smithy.Schema
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 15)
-var CreateApplicationRequest_Author *smithy.Schema
-
-var CreateApplicationRequest_Description *smithy.Schema
-
-var CreateApplicationRequest_HomePageUrl *smithy.Schema
-
-var CreateApplicationRequest_Labels *smithy.Schema
-
-var CreateApplicationRequest_LicenseBody *smithy.Schema
-
-var CreateApplicationRequest_LicenseUrl *smithy.Schema
-
-var CreateApplicationRequest_Name *smithy.Schema
-
-var CreateApplicationRequest_ReadmeBody *smithy.Schema
-
-var CreateApplicationRequest_ReadmeUrl *smithy.Schema
-
-var CreateApplicationRequest_SemanticVersion *smithy.Schema
-
-var CreateApplicationRequest_SourceCodeArchiveUrl *smithy.Schema
-
-var CreateApplicationRequest_SourceCodeUrl *smithy.Schema
-
-var CreateApplicationRequest_SpdxLicenseId *smithy.Schema
-
-var CreateApplicationRequest_TemplateBody *smithy.Schema
-
-var CreateApplicationRequest_TemplateUrl *smithy.Schema
-
-var CreateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplicationResponse",
-}, smithy.ShapeTypeStructure, 13)
-var CreateApplicationResponse_ApplicationId *smithy.Schema
-
-var CreateApplicationResponse_Author *smithy.Schema
-
-var CreateApplicationResponse_CreationTime *smithy.Schema
-
-var CreateApplicationResponse_Description *smithy.Schema
-
-var CreateApplicationResponse_HomePageUrl *smithy.Schema
-
-var CreateApplicationResponse_IsVerifiedAuthor *smithy.Schema
-
-var CreateApplicationResponse_Labels *smithy.Schema
-
-var CreateApplicationResponse_LicenseUrl *smithy.Schema
-
-var CreateApplicationResponse_Name *smithy.Schema
-
-var CreateApplicationResponse_ReadmeUrl *smithy.Schema
-
-var CreateApplicationResponse_SpdxLicenseId *smithy.Schema
-
-var CreateApplicationResponse_VerifiedAuthorUrl *smithy.Schema
-
-var CreateApplicationResponse_Version *smithy.Schema
-
-var CreateApplicationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplicationVersionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateApplicationVersionRequest_ApplicationId *smithy.Schema
-
-var CreateApplicationVersionRequest_SemanticVersion *smithy.Schema
-
-var CreateApplicationVersionRequest_SourceCodeArchiveUrl *smithy.Schema
-
-var CreateApplicationVersionRequest_SourceCodeUrl *smithy.Schema
-
-var CreateApplicationVersionRequest_TemplateBody *smithy.Schema
-
-var CreateApplicationVersionRequest_TemplateUrl *smithy.Schema
-
-var CreateApplicationVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateApplicationVersionResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateApplicationVersionResponse_ApplicationId *smithy.Schema
-
-var CreateApplicationVersionResponse_CreationTime *smithy.Schema
-
-var CreateApplicationVersionResponse_ParameterDefinitions *smithy.Schema
-
-var CreateApplicationVersionResponse_RequiredCapabilities *smithy.Schema
-
-var CreateApplicationVersionResponse_ResourcesSupported *smithy.Schema
-
-var CreateApplicationVersionResponse_SemanticVersion *smithy.Schema
-
-var CreateApplicationVersionResponse_SourceCodeArchiveUrl *smithy.Schema
-
-var CreateApplicationVersionResponse_SourceCodeUrl *smithy.Schema
-
-var CreateApplicationVersionResponse_TemplateUrl *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationChangeSetRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateCloudFormationChangeSetRequest_ApplicationId *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_Capabilities *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_ChangeSetName *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_ClientToken *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_Description *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_NotificationArns *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_ParameterOverrides *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_ResourceTypes *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_RollbackConfiguration *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_SemanticVersion *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_StackName *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_Tags *smithy.Schema
-
-var CreateCloudFormationChangeSetRequest_TemplateId *smithy.Schema
-
-var CreateCloudFormationChangeSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationChangeSetResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCloudFormationChangeSetResponse_ApplicationId *smithy.Schema
-
-var CreateCloudFormationChangeSetResponse_ChangeSetId *smithy.Schema
-
-var CreateCloudFormationChangeSetResponse_SemanticVersion *smithy.Schema
-
-var CreateCloudFormationChangeSetResponse_StackId *smithy.Schema
-
-var CreateCloudFormationTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCloudFormationTemplateRequest_ApplicationId *smithy.Schema
-
-var CreateCloudFormationTemplateRequest_SemanticVersion *smithy.Schema
-
-var CreateCloudFormationTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "CreateCloudFormationTemplateResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateCloudFormationTemplateResponse_ApplicationId *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_CreationTime *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_ExpirationTime *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_SemanticVersion *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_Status *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_TemplateId *smithy.Schema
-
-var CreateCloudFormationTemplateResponse_TemplateUrl *smithy.Schema
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApplicationRequest_ApplicationId *smithy.Schema
-
-var GetApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetApplicationRequest_ApplicationId *smithy.Schema
-
-var GetApplicationRequest_SemanticVersion *smithy.Schema
-
-var GetApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplicationResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetApplicationResponse_ApplicationId *smithy.Schema
-
-var GetApplicationResponse_Author *smithy.Schema
-
-var GetApplicationResponse_CreationTime *smithy.Schema
-
-var GetApplicationResponse_Description *smithy.Schema
-
-var GetApplicationResponse_HomePageUrl *smithy.Schema
-
-var GetApplicationResponse_IsVerifiedAuthor *smithy.Schema
-
-var GetApplicationResponse_Labels *smithy.Schema
-
-var GetApplicationResponse_LicenseUrl *smithy.Schema
-
-var GetApplicationResponse_Name *smithy.Schema
-
-var GetApplicationResponse_ReadmeUrl *smithy.Schema
-
-var GetApplicationResponse_SpdxLicenseId *smithy.Schema
-
-var GetApplicationResponse_VerifiedAuthorUrl *smithy.Schema
-
-var GetApplicationResponse_Version *smithy.Schema
-
-var GetApplicationPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplicationPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationPolicyRequest_ApplicationId *smithy.Schema
-
-var GetApplicationPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetApplicationPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationPolicyResponse_Statements *smithy.Schema
-
-var GetCloudFormationTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetCloudFormationTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCloudFormationTemplateRequest_ApplicationId *smithy.Schema
-
-var GetCloudFormationTemplateRequest_TemplateId *smithy.Schema
-
-var GetCloudFormationTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "GetCloudFormationTemplateResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetCloudFormationTemplateResponse_ApplicationId *smithy.Schema
-
-var GetCloudFormationTemplateResponse_CreationTime *smithy.Schema
-
-var GetCloudFormationTemplateResponse_ExpirationTime *smithy.Schema
-
-var GetCloudFormationTemplateResponse_SemanticVersion *smithy.Schema
-
-var GetCloudFormationTemplateResponse_Status *smithy.Schema
-
-var GetCloudFormationTemplateResponse_TemplateId *smithy.Schema
-
-var GetCloudFormationTemplateResponse_TemplateUrl *smithy.Schema
-
-var ListApplicationDependenciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationDependenciesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListApplicationDependenciesRequest_ApplicationId *smithy.Schema
-
-var ListApplicationDependenciesRequest_MaxItems *smithy.Schema
-
-var ListApplicationDependenciesRequest_NextToken *smithy.Schema
-
-var ListApplicationDependenciesRequest_SemanticVersion *smithy.Schema
-
-var ListApplicationDependenciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationDependenciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationDependenciesResponse_Dependencies *smithy.Schema
-
-var ListApplicationDependenciesResponse_NextToken *smithy.Schema
-
-var ListApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsRequest_MaxItems *smithy.Schema
-
-var ListApplicationsRequest_NextToken *smithy.Schema
-
-var ListApplicationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsResponse_Applications *smithy.Schema
-
-var ListApplicationsResponse_NextToken *smithy.Schema
-
-var ListApplicationVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListApplicationVersionsRequest_ApplicationId *smithy.Schema
-
-var ListApplicationVersionsRequest_MaxItems *smithy.Schema
-
-var ListApplicationVersionsRequest_NextToken *smithy.Schema
-
-var ListApplicationVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "ListApplicationVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationVersionsResponse_NextToken *smithy.Schema
-
-var ListApplicationVersionsResponse_Versions *smithy.Schema
-
-var PutApplicationPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "PutApplicationPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutApplicationPolicyRequest_ApplicationId *smithy.Schema
-
-var PutApplicationPolicyRequest_Statements *smithy.Schema
-
-var PutApplicationPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "PutApplicationPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutApplicationPolicyResponse_Statements *smithy.Schema
-
-var UnshareApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "UnshareApplicationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UnshareApplicationRequest_ApplicationId *smithy.Schema
-
-var UnshareApplicationRequest_OrganizationId *smithy.Schema
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateApplicationRequest_ApplicationId *smithy.Schema
-
-var UpdateApplicationRequest_Author *smithy.Schema
-
-var UpdateApplicationRequest_Description *smithy.Schema
-
-var UpdateApplicationRequest_HomePageUrl *smithy.Schema
-
-var UpdateApplicationRequest_Labels *smithy.Schema
-
-var UpdateApplicationRequest_ReadmeBody *smithy.Schema
-
-var UpdateApplicationRequest_ReadmeUrl *smithy.Schema
-
-var UpdateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.serverlessapplicationrepository",
-	Name:      "UpdateApplicationResponse",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateApplicationResponse_ApplicationId *smithy.Schema
-
-var UpdateApplicationResponse_Author *smithy.Schema
-
-var UpdateApplicationResponse_CreationTime *smithy.Schema
-
-var UpdateApplicationResponse_Description *smithy.Schema
-
-var UpdateApplicationResponse_HomePageUrl *smithy.Schema
-
-var UpdateApplicationResponse_IsVerifiedAuthor *smithy.Schema
-
-var UpdateApplicationResponse_Labels *smithy.Schema
-
-var UpdateApplicationResponse_LicenseUrl *smithy.Schema
-
-var UpdateApplicationResponse_Name *smithy.Schema
-
-var UpdateApplicationResponse_ReadmeUrl *smithy.Schema
-
-var UpdateApplicationResponse_SpdxLicenseId *smithy.Schema
-
-var UpdateApplicationResponse_VerifiedAuthorUrl *smithy.Schema
-
-var UpdateApplicationResponse_Version *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	___listOf__string_member = ___listOf__string.AddMember("member", ___string)
-
-	ApplicationDependencySummary_ApplicationId = ApplicationDependencySummary.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	ApplicationDependencySummary_SemanticVersion = ApplicationDependencySummary.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	___listOfApplicationDependencySummary_member = ___listOfApplicationDependencySummary.AddMember("member", ApplicationDependencySummary)
-
-	ApplicationPolicyStatement_Actions = ApplicationPolicyStatement.AddMember("Actions", ___listOf__string, &smithytraits.JSONName{Name: "actions"})
-
-	ApplicationPolicyStatement_PrincipalOrgIDs = ApplicationPolicyStatement.AddMember("PrincipalOrgIDs", ___listOf__string, &smithytraits.JSONName{Name: "principalOrgIDs"})
-
-	ApplicationPolicyStatement_Principals = ApplicationPolicyStatement.AddMember("Principals", ___listOf__string, &smithytraits.JSONName{Name: "principals"})
-
-	ApplicationPolicyStatement_StatementId = ApplicationPolicyStatement.AddMember("StatementId", ___string, &smithytraits.JSONName{Name: "statementId"})
-
-	___listOfApplicationPolicyStatement_member = ___listOfApplicationPolicyStatement.AddMember("member", ApplicationPolicyStatement)
-
-	ApplicationSummary_ApplicationId = ApplicationSummary.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	ApplicationSummary_Author = ApplicationSummary.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	ApplicationSummary_CreationTime = ApplicationSummary.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	ApplicationSummary_Description = ApplicationSummary.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	ApplicationSummary_HomePageUrl = ApplicationSummary.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	ApplicationSummary_Labels = ApplicationSummary.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	ApplicationSummary_Name = ApplicationSummary.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	ApplicationSummary_SpdxLicenseId = ApplicationSummary.AddMember("SpdxLicenseId", ___string, &smithytraits.JSONName{Name: "spdxLicenseId"})
-
-	___listOfApplicationSummary_member = ___listOfApplicationSummary.AddMember("member", ApplicationSummary)
-
-	Capability_CAPABILITY_IAM = Capability.AddMember("CAPABILITY_IAM", smithyprelude.Unit)
-
-	Capability_CAPABILITY_NAMED_IAM = Capability.AddMember("CAPABILITY_NAMED_IAM", smithyprelude.Unit)
-
-	Capability_CAPABILITY_AUTO_EXPAND = Capability.AddMember("CAPABILITY_AUTO_EXPAND", smithyprelude.Unit)
-
-	Capability_CAPABILITY_RESOURCE_POLICY = Capability.AddMember("CAPABILITY_RESOURCE_POLICY", smithyprelude.Unit)
-
-	___listOfCapability_member = ___listOfCapability.AddMember("member", Capability)
-
-	ParameterDefinition_AllowedPattern = ParameterDefinition.AddMember("AllowedPattern", ___string, &smithytraits.JSONName{Name: "allowedPattern"})
-
-	ParameterDefinition_AllowedValues = ParameterDefinition.AddMember("AllowedValues", ___listOf__string, &smithytraits.JSONName{Name: "allowedValues"})
-
-	ParameterDefinition_ConstraintDescription = ParameterDefinition.AddMember("ConstraintDescription", ___string, &smithytraits.JSONName{Name: "constraintDescription"})
-
-	ParameterDefinition_DefaultValue = ParameterDefinition.AddMember("DefaultValue", ___string, &smithytraits.JSONName{Name: "defaultValue"})
-
-	ParameterDefinition_Description = ParameterDefinition.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	ParameterDefinition_MaxLength = ParameterDefinition.AddMember("MaxLength", ___integer, &smithytraits.JSONName{Name: "maxLength"})
-
-	ParameterDefinition_MaxValue = ParameterDefinition.AddMember("MaxValue", ___integer, &smithytraits.JSONName{Name: "maxValue"})
-
-	ParameterDefinition_MinLength = ParameterDefinition.AddMember("MinLength", ___integer, &smithytraits.JSONName{Name: "minLength"})
-
-	ParameterDefinition_MinValue = ParameterDefinition.AddMember("MinValue", ___integer, &smithytraits.JSONName{Name: "minValue"})
-
-	ParameterDefinition_Name = ParameterDefinition.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	ParameterDefinition_NoEcho = ParameterDefinition.AddMember("NoEcho", ___boolean, &smithytraits.JSONName{Name: "noEcho"})
-
-	ParameterDefinition_ReferencedByResources = ParameterDefinition.AddMember("ReferencedByResources", ___listOf__string, &smithytraits.JSONName{Name: "referencedByResources"})
-
-	ParameterDefinition_Type = ParameterDefinition.AddMember("Type", ___string, &smithytraits.JSONName{Name: "type"})
-
-	___listOfParameterDefinition_member = ___listOfParameterDefinition.AddMember("member", ParameterDefinition)
-
-	ParameterValue_Name = ParameterValue.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	ParameterValue_Value = ParameterValue.AddMember("Value", ___string, &smithytraits.JSONName{Name: "value"})
-
-	___listOfParameterValue_member = ___listOfParameterValue.AddMember("member", ParameterValue)
-
-	RollbackTrigger_Arn = RollbackTrigger.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	RollbackTrigger_Type = RollbackTrigger.AddMember("Type", ___string, &smithytraits.JSONName{Name: "type"})
-
-	___listOfRollbackTrigger_member = ___listOfRollbackTrigger.AddMember("member", RollbackTrigger)
-
-	Tag_Key = Tag.AddMember("Key", ___string, &smithytraits.JSONName{Name: "key"})
-
-	Tag_Value = Tag.AddMember("Value", ___string, &smithytraits.JSONName{Name: "value"})
-
-	___listOfTag_member = ___listOfTag.AddMember("member", Tag)
-
-	VersionSummary_ApplicationId = VersionSummary.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	VersionSummary_CreationTime = VersionSummary.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	VersionSummary_SemanticVersion = VersionSummary.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	VersionSummary_SourceCodeUrl = VersionSummary.AddMember("SourceCodeUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeUrl"})
-
-	___listOfVersionSummary_member = ___listOfVersionSummary.AddMember("member", VersionSummary)
-
-	BadRequestException_ErrorCode = BadRequestException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ConflictException_ErrorCode = ConflictException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	ConflictException_Message = ConflictException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ForbiddenException_ErrorCode = ForbiddenException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	InternalServerErrorException_ErrorCode = InternalServerErrorException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	NotFoundException_ErrorCode = NotFoundException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	RollbackConfiguration_MonitoringTimeInMinutes = RollbackConfiguration.AddMember("MonitoringTimeInMinutes", ___integer, &smithytraits.JSONName{Name: "monitoringTimeInMinutes"})
-
-	RollbackConfiguration_RollbackTriggers = RollbackConfiguration.AddMember("RollbackTriggers", ___listOfRollbackTrigger, &smithytraits.JSONName{Name: "rollbackTriggers"})
-
-	Status_PREPARING = Status.AddMember("PREPARING", smithyprelude.Unit)
-
-	Status_ACTIVE = Status.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Status_EXPIRED = Status.AddMember("EXPIRED", smithyprelude.Unit)
-
-	TooManyRequestsException_ErrorCode = TooManyRequestsException.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	Version_ApplicationId = Version.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	Version_CreationTime = Version.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	Version_ParameterDefinitions = Version.AddMember("ParameterDefinitions", ___listOfParameterDefinition, &smithytraits.JSONName{Name: "parameterDefinitions"})
-
-	Version_RequiredCapabilities = Version.AddMember("RequiredCapabilities", ___listOfCapability, &smithytraits.JSONName{Name: "requiredCapabilities"})
-
-	Version_ResourcesSupported = Version.AddMember("ResourcesSupported", ___boolean, &smithytraits.JSONName{Name: "resourcesSupported"})
-
-	Version_SemanticVersion = Version.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	Version_SourceCodeArchiveUrl = Version.AddMember("SourceCodeArchiveUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeArchiveUrl"})
-
-	Version_SourceCodeUrl = Version.AddMember("SourceCodeUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeUrl"})
-
-	Version_TemplateUrl = Version.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	CreateApplicationRequest_Author = CreateApplicationRequest.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	CreateApplicationRequest_Description = CreateApplicationRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	CreateApplicationRequest_HomePageUrl = CreateApplicationRequest.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	CreateApplicationRequest_Labels = CreateApplicationRequest.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	CreateApplicationRequest_LicenseBody = CreateApplicationRequest.AddMember("LicenseBody", ___string, &smithytraits.JSONName{Name: "licenseBody"})
-
-	CreateApplicationRequest_LicenseUrl = CreateApplicationRequest.AddMember("LicenseUrl", ___string, &smithytraits.JSONName{Name: "licenseUrl"})
-
-	CreateApplicationRequest_Name = CreateApplicationRequest.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateApplicationRequest_ReadmeBody = CreateApplicationRequest.AddMember("ReadmeBody", ___string, &smithytraits.JSONName{Name: "readmeBody"})
-
-	CreateApplicationRequest_ReadmeUrl = CreateApplicationRequest.AddMember("ReadmeUrl", ___string, &smithytraits.JSONName{Name: "readmeUrl"})
-
-	CreateApplicationRequest_SemanticVersion = CreateApplicationRequest.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateApplicationRequest_SourceCodeArchiveUrl = CreateApplicationRequest.AddMember("SourceCodeArchiveUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeArchiveUrl"})
-
-	CreateApplicationRequest_SourceCodeUrl = CreateApplicationRequest.AddMember("SourceCodeUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeUrl"})
-
-	CreateApplicationRequest_SpdxLicenseId = CreateApplicationRequest.AddMember("SpdxLicenseId", ___string, &smithytraits.JSONName{Name: "spdxLicenseId"})
-
-	CreateApplicationRequest_TemplateBody = CreateApplicationRequest.AddMember("TemplateBody", ___string, &smithytraits.JSONName{Name: "templateBody"})
-
-	CreateApplicationRequest_TemplateUrl = CreateApplicationRequest.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	CreateApplicationResponse_ApplicationId = CreateApplicationResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	CreateApplicationResponse_Author = CreateApplicationResponse.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	CreateApplicationResponse_CreationTime = CreateApplicationResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	CreateApplicationResponse_Description = CreateApplicationResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	CreateApplicationResponse_HomePageUrl = CreateApplicationResponse.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	CreateApplicationResponse_IsVerifiedAuthor = CreateApplicationResponse.AddMember("IsVerifiedAuthor", ___boolean, &smithytraits.JSONName{Name: "isVerifiedAuthor"})
-
-	CreateApplicationResponse_Labels = CreateApplicationResponse.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	CreateApplicationResponse_LicenseUrl = CreateApplicationResponse.AddMember("LicenseUrl", ___string, &smithytraits.JSONName{Name: "licenseUrl"})
-
-	CreateApplicationResponse_Name = CreateApplicationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateApplicationResponse_ReadmeUrl = CreateApplicationResponse.AddMember("ReadmeUrl", ___string, &smithytraits.JSONName{Name: "readmeUrl"})
-
-	CreateApplicationResponse_SpdxLicenseId = CreateApplicationResponse.AddMember("SpdxLicenseId", ___string, &smithytraits.JSONName{Name: "spdxLicenseId"})
-
-	CreateApplicationResponse_VerifiedAuthorUrl = CreateApplicationResponse.AddMember("VerifiedAuthorUrl", ___string, &smithytraits.JSONName{Name: "verifiedAuthorUrl"})
-
-	CreateApplicationResponse_Version = CreateApplicationResponse.AddMember("Version", Version, &smithytraits.JSONName{Name: "version"})
-
-	CreateApplicationVersionRequest_ApplicationId = CreateApplicationVersionRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateApplicationVersionRequest_SemanticVersion = CreateApplicationVersionRequest.AddMember("SemanticVersion", ___string, &smithytraits.HTTPLabel{})
-
-	CreateApplicationVersionRequest_SourceCodeArchiveUrl = CreateApplicationVersionRequest.AddMember("SourceCodeArchiveUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeArchiveUrl"})
-
-	CreateApplicationVersionRequest_SourceCodeUrl = CreateApplicationVersionRequest.AddMember("SourceCodeUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeUrl"})
-
-	CreateApplicationVersionRequest_TemplateBody = CreateApplicationVersionRequest.AddMember("TemplateBody", ___string, &smithytraits.JSONName{Name: "templateBody"})
-
-	CreateApplicationVersionRequest_TemplateUrl = CreateApplicationVersionRequest.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	CreateApplicationVersionResponse_ApplicationId = CreateApplicationVersionResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	CreateApplicationVersionResponse_CreationTime = CreateApplicationVersionResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	CreateApplicationVersionResponse_ParameterDefinitions = CreateApplicationVersionResponse.AddMember("ParameterDefinitions", ___listOfParameterDefinition, &smithytraits.JSONName{Name: "parameterDefinitions"})
-
-	CreateApplicationVersionResponse_RequiredCapabilities = CreateApplicationVersionResponse.AddMember("RequiredCapabilities", ___listOfCapability, &smithytraits.JSONName{Name: "requiredCapabilities"})
-
-	CreateApplicationVersionResponse_ResourcesSupported = CreateApplicationVersionResponse.AddMember("ResourcesSupported", ___boolean, &smithytraits.JSONName{Name: "resourcesSupported"})
-
-	CreateApplicationVersionResponse_SemanticVersion = CreateApplicationVersionResponse.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateApplicationVersionResponse_SourceCodeArchiveUrl = CreateApplicationVersionResponse.AddMember("SourceCodeArchiveUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeArchiveUrl"})
-
-	CreateApplicationVersionResponse_SourceCodeUrl = CreateApplicationVersionResponse.AddMember("SourceCodeUrl", ___string, &smithytraits.JSONName{Name: "sourceCodeUrl"})
-
-	CreateApplicationVersionResponse_TemplateUrl = CreateApplicationVersionResponse.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	CreateCloudFormationChangeSetRequest_ApplicationId = CreateCloudFormationChangeSetRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateCloudFormationChangeSetRequest_Capabilities = CreateCloudFormationChangeSetRequest.AddMember("Capabilities", ___listOf__string, &smithytraits.JSONName{Name: "capabilities"})
-
-	CreateCloudFormationChangeSetRequest_ChangeSetName = CreateCloudFormationChangeSetRequest.AddMember("ChangeSetName", ___string, &smithytraits.JSONName{Name: "changeSetName"})
-
-	CreateCloudFormationChangeSetRequest_ClientToken = CreateCloudFormationChangeSetRequest.AddMember("ClientToken", ___string, &smithytraits.JSONName{Name: "clientToken"})
-
-	CreateCloudFormationChangeSetRequest_Description = CreateCloudFormationChangeSetRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	CreateCloudFormationChangeSetRequest_NotificationArns = CreateCloudFormationChangeSetRequest.AddMember("NotificationArns", ___listOf__string, &smithytraits.JSONName{Name: "notificationArns"})
-
-	CreateCloudFormationChangeSetRequest_ParameterOverrides = CreateCloudFormationChangeSetRequest.AddMember("ParameterOverrides", ___listOfParameterValue, &smithytraits.JSONName{Name: "parameterOverrides"})
-
-	CreateCloudFormationChangeSetRequest_ResourceTypes = CreateCloudFormationChangeSetRequest.AddMember("ResourceTypes", ___listOf__string, &smithytraits.JSONName{Name: "resourceTypes"})
-
-	CreateCloudFormationChangeSetRequest_RollbackConfiguration = CreateCloudFormationChangeSetRequest.AddMember("RollbackConfiguration", RollbackConfiguration, &smithytraits.JSONName{Name: "rollbackConfiguration"})
-
-	CreateCloudFormationChangeSetRequest_SemanticVersion = CreateCloudFormationChangeSetRequest.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateCloudFormationChangeSetRequest_StackName = CreateCloudFormationChangeSetRequest.AddMember("StackName", ___string, &smithytraits.JSONName{Name: "stackName"})
-
-	CreateCloudFormationChangeSetRequest_Tags = CreateCloudFormationChangeSetRequest.AddMember("Tags", ___listOfTag, &smithytraits.JSONName{Name: "tags"})
-
-	CreateCloudFormationChangeSetRequest_TemplateId = CreateCloudFormationChangeSetRequest.AddMember("TemplateId", ___string, &smithytraits.JSONName{Name: "templateId"})
-
-	CreateCloudFormationChangeSetResponse_ApplicationId = CreateCloudFormationChangeSetResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	CreateCloudFormationChangeSetResponse_ChangeSetId = CreateCloudFormationChangeSetResponse.AddMember("ChangeSetId", ___string, &smithytraits.JSONName{Name: "changeSetId"})
-
-	CreateCloudFormationChangeSetResponse_SemanticVersion = CreateCloudFormationChangeSetResponse.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateCloudFormationChangeSetResponse_StackId = CreateCloudFormationChangeSetResponse.AddMember("StackId", ___string, &smithytraits.JSONName{Name: "stackId"})
-
-	CreateCloudFormationTemplateRequest_ApplicationId = CreateCloudFormationTemplateRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateCloudFormationTemplateRequest_SemanticVersion = CreateCloudFormationTemplateRequest.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateCloudFormationTemplateResponse_ApplicationId = CreateCloudFormationTemplateResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	CreateCloudFormationTemplateResponse_CreationTime = CreateCloudFormationTemplateResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	CreateCloudFormationTemplateResponse_ExpirationTime = CreateCloudFormationTemplateResponse.AddMember("ExpirationTime", ___string, &smithytraits.JSONName{Name: "expirationTime"})
-
-	CreateCloudFormationTemplateResponse_SemanticVersion = CreateCloudFormationTemplateResponse.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	CreateCloudFormationTemplateResponse_Status = CreateCloudFormationTemplateResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	CreateCloudFormationTemplateResponse_TemplateId = CreateCloudFormationTemplateResponse.AddMember("TemplateId", ___string, &smithytraits.JSONName{Name: "templateId"})
-
-	CreateCloudFormationTemplateResponse_TemplateUrl = CreateCloudFormationTemplateResponse.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	DeleteApplicationRequest_ApplicationId = DeleteApplicationRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetApplicationRequest_ApplicationId = GetApplicationRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetApplicationRequest_SemanticVersion = GetApplicationRequest.AddMember("SemanticVersion", ___string, &smithytraits.HTTPQuery{Name: "semanticVersion"})
-
-	GetApplicationResponse_ApplicationId = GetApplicationResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	GetApplicationResponse_Author = GetApplicationResponse.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	GetApplicationResponse_CreationTime = GetApplicationResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	GetApplicationResponse_Description = GetApplicationResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	GetApplicationResponse_HomePageUrl = GetApplicationResponse.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	GetApplicationResponse_IsVerifiedAuthor = GetApplicationResponse.AddMember("IsVerifiedAuthor", ___boolean, &smithytraits.JSONName{Name: "isVerifiedAuthor"})
-
-	GetApplicationResponse_Labels = GetApplicationResponse.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	GetApplicationResponse_LicenseUrl = GetApplicationResponse.AddMember("LicenseUrl", ___string, &smithytraits.JSONName{Name: "licenseUrl"})
-
-	GetApplicationResponse_Name = GetApplicationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	GetApplicationResponse_ReadmeUrl = GetApplicationResponse.AddMember("ReadmeUrl", ___string, &smithytraits.JSONName{Name: "readmeUrl"})
-
-	GetApplicationResponse_SpdxLicenseId = GetApplicationResponse.AddMember("SpdxLicenseId", ___string, &smithytraits.JSONName{Name: "spdxLicenseId"})
-
-	GetApplicationResponse_VerifiedAuthorUrl = GetApplicationResponse.AddMember("VerifiedAuthorUrl", ___string, &smithytraits.JSONName{Name: "verifiedAuthorUrl"})
-
-	GetApplicationResponse_Version = GetApplicationResponse.AddMember("Version", Version, &smithytraits.JSONName{Name: "version"})
-
-	GetApplicationPolicyRequest_ApplicationId = GetApplicationPolicyRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetApplicationPolicyResponse_Statements = GetApplicationPolicyResponse.AddMember("Statements", ___listOfApplicationPolicyStatement, &smithytraits.JSONName{Name: "statements"})
-
-	GetCloudFormationTemplateRequest_ApplicationId = GetCloudFormationTemplateRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetCloudFormationTemplateRequest_TemplateId = GetCloudFormationTemplateRequest.AddMember("TemplateId", ___string, &smithytraits.HTTPLabel{})
-
-	GetCloudFormationTemplateResponse_ApplicationId = GetCloudFormationTemplateResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	GetCloudFormationTemplateResponse_CreationTime = GetCloudFormationTemplateResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	GetCloudFormationTemplateResponse_ExpirationTime = GetCloudFormationTemplateResponse.AddMember("ExpirationTime", ___string, &smithytraits.JSONName{Name: "expirationTime"})
-
-	GetCloudFormationTemplateResponse_SemanticVersion = GetCloudFormationTemplateResponse.AddMember("SemanticVersion", ___string, &smithytraits.JSONName{Name: "semanticVersion"})
-
-	GetCloudFormationTemplateResponse_Status = GetCloudFormationTemplateResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	GetCloudFormationTemplateResponse_TemplateId = GetCloudFormationTemplateResponse.AddMember("TemplateId", ___string, &smithytraits.JSONName{Name: "templateId"})
-
-	GetCloudFormationTemplateResponse_TemplateUrl = GetCloudFormationTemplateResponse.AddMember("TemplateUrl", ___string, &smithytraits.JSONName{Name: "templateUrl"})
-
-	ListApplicationDependenciesRequest_ApplicationId = ListApplicationDependenciesRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	ListApplicationDependenciesRequest_MaxItems = ListApplicationDependenciesRequest.AddMember("MaxItems", _MaxItems, &smithytraits.HTTPQuery{Name: "maxItems"})
-
-	ListApplicationDependenciesRequest_NextToken = ListApplicationDependenciesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationDependenciesRequest_SemanticVersion = ListApplicationDependenciesRequest.AddMember("SemanticVersion", ___string, &smithytraits.HTTPQuery{Name: "semanticVersion"})
-
-	ListApplicationDependenciesResponse_Dependencies = ListApplicationDependenciesResponse.AddMember("Dependencies", ___listOfApplicationDependencySummary, &smithytraits.JSONName{Name: "dependencies"})
-
-	ListApplicationDependenciesResponse_NextToken = ListApplicationDependenciesResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListApplicationsRequest_MaxItems = ListApplicationsRequest.AddMember("MaxItems", _MaxItems, &smithytraits.HTTPQuery{Name: "maxItems"})
-
-	ListApplicationsRequest_NextToken = ListApplicationsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationsResponse_Applications = ListApplicationsResponse.AddMember("Applications", ___listOfApplicationSummary, &smithytraits.JSONName{Name: "applications"})
-
-	ListApplicationsResponse_NextToken = ListApplicationsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListApplicationVersionsRequest_ApplicationId = ListApplicationVersionsRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	ListApplicationVersionsRequest_MaxItems = ListApplicationVersionsRequest.AddMember("MaxItems", _MaxItems, &smithytraits.HTTPQuery{Name: "maxItems"})
-
-	ListApplicationVersionsRequest_NextToken = ListApplicationVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationVersionsResponse_NextToken = ListApplicationVersionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListApplicationVersionsResponse_Versions = ListApplicationVersionsResponse.AddMember("Versions", ___listOfVersionSummary, &smithytraits.JSONName{Name: "versions"})
-
-	PutApplicationPolicyRequest_ApplicationId = PutApplicationPolicyRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	PutApplicationPolicyRequest_Statements = PutApplicationPolicyRequest.AddMember("Statements", ___listOfApplicationPolicyStatement, &smithytraits.JSONName{Name: "statements"})
-
-	PutApplicationPolicyResponse_Statements = PutApplicationPolicyResponse.AddMember("Statements", ___listOfApplicationPolicyStatement, &smithytraits.JSONName{Name: "statements"})
-
-	UnshareApplicationRequest_ApplicationId = UnshareApplicationRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	UnshareApplicationRequest_OrganizationId = UnshareApplicationRequest.AddMember("OrganizationId", ___string, &smithytraits.JSONName{Name: "organizationId"})
-
-	UpdateApplicationRequest_ApplicationId = UpdateApplicationRequest.AddMember("ApplicationId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateApplicationRequest_Author = UpdateApplicationRequest.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	UpdateApplicationRequest_Description = UpdateApplicationRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	UpdateApplicationRequest_HomePageUrl = UpdateApplicationRequest.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	UpdateApplicationRequest_Labels = UpdateApplicationRequest.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	UpdateApplicationRequest_ReadmeBody = UpdateApplicationRequest.AddMember("ReadmeBody", ___string, &smithytraits.JSONName{Name: "readmeBody"})
-
-	UpdateApplicationRequest_ReadmeUrl = UpdateApplicationRequest.AddMember("ReadmeUrl", ___string, &smithytraits.JSONName{Name: "readmeUrl"})
-
-	UpdateApplicationResponse_ApplicationId = UpdateApplicationResponse.AddMember("ApplicationId", ___string, &smithytraits.JSONName{Name: "applicationId"})
-
-	UpdateApplicationResponse_Author = UpdateApplicationResponse.AddMember("Author", ___string, &smithytraits.JSONName{Name: "author"})
-
-	UpdateApplicationResponse_CreationTime = UpdateApplicationResponse.AddMember("CreationTime", ___string, &smithytraits.JSONName{Name: "creationTime"})
-
-	UpdateApplicationResponse_Description = UpdateApplicationResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	UpdateApplicationResponse_HomePageUrl = UpdateApplicationResponse.AddMember("HomePageUrl", ___string, &smithytraits.JSONName{Name: "homePageUrl"})
-
-	UpdateApplicationResponse_IsVerifiedAuthor = UpdateApplicationResponse.AddMember("IsVerifiedAuthor", ___boolean, &smithytraits.JSONName{Name: "isVerifiedAuthor"})
-
-	UpdateApplicationResponse_Labels = UpdateApplicationResponse.AddMember("Labels", ___listOf__string, &smithytraits.JSONName{Name: "labels"})
-
-	UpdateApplicationResponse_LicenseUrl = UpdateApplicationResponse.AddMember("LicenseUrl", ___string, &smithytraits.JSONName{Name: "licenseUrl"})
-
-	UpdateApplicationResponse_Name = UpdateApplicationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	UpdateApplicationResponse_ReadmeUrl = UpdateApplicationResponse.AddMember("ReadmeUrl", ___string, &smithytraits.JSONName{Name: "readmeUrl"})
-
-	UpdateApplicationResponse_SpdxLicenseId = UpdateApplicationResponse.AddMember("SpdxLicenseId", ___string, &smithytraits.JSONName{Name: "spdxLicenseId"})
-
-	UpdateApplicationResponse_VerifiedAuthorUrl = UpdateApplicationResponse.AddMember("VerifiedAuthorUrl", ___string, &smithytraits.JSONName{Name: "verifiedAuthorUrl"})
-
-	UpdateApplicationResponse_Version = UpdateApplicationResponse.AddMember("Version", Version, &smithytraits.JSONName{Name: "version"})
-
+const ns = "com.amazonaws.serverlessapplicationrepository"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3gdN,
+	ePqTs,
+	eJ655,
+	eCXJG,
+	eE6nC,
+	e6YBE,
+	eRBkq,
+	e4CB8,
+	eLtmr,
+	evyQH,
+	elx6n,
+	eXItz,
+	e29ae,
+	emJVB,
+	e8URg,
+	ezBjx,
+	eJ8LX,
+	eBfkx, e9UHn,
+	ePeUs, eWK8L,
+	e9MLc, e5dq7,
+	erPnR, elcOq,
+	eXzOS, e3nE1,
+	eOX3a, eel3K,
+	efIFd, eAcWa,
+	ecmrI, eLlA5,
+	eAk9B, e034K,
+	exuDs, ejKDp,
+	eoC68,
+	eEtLs, eG95C, ezQne,
+	edd7p, eAXYT, etafj, eNE30, eJWT0,
+	ennph, e2lRe, eKnX1, eMTJ2, eGBsC, el4J0, ex28S, ei0AN, e1hbT,
+	efMKj, e5jBy, eAEtf,
+	enL28, ewORN, eAsA6, eRQWj, eoQsL,
+	erXRE, eGSeD, eNc7w,
+	ejwP3, eVcV7, eoMT2,
+	eZcOk, eKSgx, eBb3j,
+	eW6iw,
+	eoXX2, e1mS8, eXmQ2,
+	e1YeP, e311V, ekJ83, eZOH6, eTGzm, ex2Qx, ewuLT, e4UCE, ecDGl, esaOL, e8EcH, e98wj, ejZpu, eyRP2,
+	ePpLi, eRsgI, eBfda,
+	ezFM6, e4yZ3, eBKH3,
+	eeBqC, eSa2z, ecqa2,
+	ec8Ol, eolh2, ePmoZ, e9VrN,
+	e40B7, etmIz, eevSQ,
+	erBxz, e3xec, euCcj,
+	eRVOy, epX0J, eoNfq, eNES5, ewjYv, eL8s9, eow1G, eXvyO, ewlPO, eqKo5,
+	ewJZr, e8BwX, eqLuI, eAZmW, ekUt2,
+	extqj, ehrRz, eRyc0, e2OgL, eJcFI, eLYXK, eRM5z, ekDP8, ehudT, efteb, eg6Q4, ePh4y, eHAJ3, efMQN, eK2iF, ertIa,
+	eRjpK, e9sZv, eAyCz, eLEkO, eTYUO, eqLzq, ecDR0, e35PG, eaT8N, ezT16, e5QhH, evUog, enLsC, edmRm,
+	eYTDy, et6wd, eUvU6, eUzQ6, efpCh, eAfK2, eRUmM,
+	e9yvZ, eKISb, e2Mx2, engeW, emXRj, ev5zv, eTJaM, eR3QB, eeYXi, esegS,
+	eeEdL, ecLqY, eYvWF, eTOsa, eHUrU, eM8e9, eEUzG, eIH2y, eI5FB, elniw, e5psx, eW2LB, eJyjD, ez4uv,
+	edtCC, eFlr0, erhZf, epN5l, eyklt,
+	eCD0l, eQFtN, e8buH,
+	e1fwa, eV5ip, eePkb, eDfgb, eCYcn, egY7Z, eKGGP, e5Pmf,
+	eU60K, ecR66,
+	eOhYn, e3dsI, ekjJJ,
+	ezCWs, eYsNy, edYbU, esk5s, eQemU, e9hK1, e4YHB, eIzH4, ewHT0, eWAtd, e29Gi, e2rTP, ecaYD, eH7Pm,
+	el75z, eYF57,
+	epOdS, e3UgJ,
+	eYrZq, eW2rm, eiFQa,
+	eYWWQ, eSFP8, ef3uj, e4n9U, e0WD3, eT6eP, eNQqH, e4z1X,
+	eXCOp, eXezq, emLrR, eh8Rd, e2VU2,
+	eiXLy, e9cpY, etnBD,
+	elCNQ, eRLNE, eCqVT,
+	em9f6, ee49I, eW9TT,
+	eSAeg, eZwVi, e6i8Z, elfJe,
+	eBWll, ez4oT, eSy4j,
+	eEadB, e16tI, eVCj3,
+	eu5F9, eDLRF,
+	ew3xv, e1ulU, e2pAq,
+	eS3Ed, et2dn, eBVtX, eUtzg, een5D, eCWzm, eqitB, eMJvP,
+	e2lom, eRLFA, esOt9, eKdux, em6ld, eLl5x, e6VTc, ePGn8, elYCC, ev3dS, ecNdg, exB7w, ecaJi, eSWH3 smithy.SchemaExtensions
+
+var i3gdN = n("CreateApplication")
+var iPqTs = n("CreateApplicationVersion")
+var iJ655 = n("CreateCloudFormationChangeSet")
+var iCXJG = n("CreateCloudFormationTemplate")
+var iE6nC = n("DeleteApplication")
+var i6YBE = n("GetApplication")
+var iRBkq = n("GetApplicationPolicy")
+var i4CB8 = n("GetCloudFormationTemplate")
+var iLtmr = n("ListApplicationDependencies")
+var ivyQH = n("ListApplications")
+var ilx6n = n("ListApplicationVersions")
+var iXItz = n("PutApplicationPolicy")
+var i29ae = n("UnshareApplication")
+var imJVB = n("UpdateApplication")
+var i8URg = n("ServerlessApplicationRepository")
+var izBjx = n("__boolean")
+var iJ8LX = n("__integer")
+var iBfkx = n("__listOf__string")
+var iPeUs = n("__listOfApplicationDependencySummary")
+var i9MLc = n("__listOfApplicationPolicyStatement")
+var irPnR = n("__listOfApplicationSummary")
+var iXzOS = n("__listOfCapability")
+var iOX3a = n("__listOfParameterDefinition")
+var ifIFd = n("__listOfParameterValue")
+var icmrI = n("__listOfRollbackTrigger")
+var iAk9B = n("__listOfTag")
+var ixuDs = n("__listOfVersionSummary")
+var ioC68 = n("__string")
+var iEtLs = n("ApplicationDependencySummary")
+var idd7p = n("ApplicationPolicyStatement")
+var innph = n("ApplicationSummary")
+var ifMKj = n("BadRequestException")
+var inL28 = n("Capability")
+var irXRE = n("ConflictException")
+var ijwP3 = n("ForbiddenException")
+var iZcOk = n("InternalServerErrorException")
+var iW6iw = n("MaxItems")
+var ioXX2 = n("NotFoundException")
+var i1YeP = n("ParameterDefinition")
+var iPpLi = n("ParameterValue")
+var izFM6 = n("RollbackConfiguration")
+var ieBqC = n("RollbackTrigger")
+var ic8Ol = n("Status")
+var i40B7 = n("Tag")
+var irBxz = n("TooManyRequestsException")
+var iRVOy = n("Version")
+var iwJZr = n("VersionSummary")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var iYTDy = n("CreateApplicationVersionRequest")
+var i9yvZ = n("CreateApplicationVersionResponse")
+var ieEdL = n("CreateCloudFormationChangeSetRequest")
+var idtCC = n("CreateCloudFormationChangeSetResponse")
+var iCD0l = n("CreateCloudFormationTemplateRequest")
+var i1fwa = n("CreateCloudFormationTemplateResponse")
+var iU60K = n("DeleteApplicationRequest")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var il75z = n("GetApplicationPolicyRequest")
+var ipOdS = n("GetApplicationPolicyResponse")
+var iYrZq = n("GetCloudFormationTemplateRequest")
+var iYWWQ = n("GetCloudFormationTemplateResponse")
+var iXCOp = n("ListApplicationDependenciesRequest")
+var iiXLy = n("ListApplicationDependenciesResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var iSAeg = n("ListApplicationVersionsRequest")
+var iBWll = n("ListApplicationVersionsResponse")
+var iEadB = n("PutApplicationPolicyRequest")
+var iu5F9 = n("PutApplicationPolicyResponse")
+var iw3xv = n("UnshareApplicationRequest")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/applications/{ApplicationId}/versions/{SemanticVersion}",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/changesets",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/templates",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/templates/{TemplateId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/dependencies",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/applications/{ApplicationId}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/unshare",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "applicationId"}}, DirectMask: 0x1}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "semanticVersion"}}, DirectMask: 0x1}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "actions"}}, DirectMask: 0x1}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "principalOrgIDs"}}, DirectMask: 0x1}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "principals"}}, DirectMask: 0x1}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "statementId"}}, DirectMask: 0x1}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "author"}}, DirectMask: 0x1}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "creationTime"}}, DirectMask: 0x1}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "homePageUrl"}}, DirectMask: 0x1}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "labels"}}, DirectMask: 0x1}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "spdxLicenseId"}}, DirectMask: 0x1}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorCode"}}, DirectMask: 0x1}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowedPattern"}}, DirectMask: 0x1}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowedValues"}}, DirectMask: 0x1}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "constraintDescription"}}, DirectMask: 0x1}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "defaultValue"}}, DirectMask: 0x1}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxLength"}}, DirectMask: 0x1}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxValue"}}, DirectMask: 0x1}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minLength"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "minValue"}}, DirectMask: 0x1}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "noEcho"}}, DirectMask: 0x1}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "referencedByResources"}}, DirectMask: 0x1}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "type"}}, DirectMask: 0x1}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "value"}}, DirectMask: 0x1}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "monitoringTimeInMinutes"}}, DirectMask: 0x1}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rollbackTriggers"}}, DirectMask: 0x1}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "key"}}, DirectMask: 0x1}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "parameterDefinitions"}}, DirectMask: 0x1}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requiredCapabilities"}}, DirectMask: 0x1}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourcesSupported"}}, DirectMask: 0x1}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceCodeArchiveUrl"}}, DirectMask: 0x1}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceCodeUrl"}}, DirectMask: 0x1}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "templateUrl"}}, DirectMask: 0x1}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "licenseBody"}}, DirectMask: 0x1}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "licenseUrl"}}, DirectMask: 0x1}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readmeBody"}}, DirectMask: 0x1}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "readmeUrl"}}, DirectMask: 0x1}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "templateBody"}}, DirectMask: 0x1}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "isVerifiedAuthor"}}, DirectMask: 0x1}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "verifiedAuthorUrl"}}, DirectMask: 0x1}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "version"}}, DirectMask: 0x1}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "capabilities"}}, DirectMask: 0x1}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "changeSetName"}}, DirectMask: 0x1}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientToken"}}, DirectMask: 0x1}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "notificationArns"}}, DirectMask: 0x1}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "parameterOverrides"}}, DirectMask: 0x1}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceTypes"}}, DirectMask: 0x1}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rollbackConfiguration"}}, DirectMask: 0x1}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stackName"}}, DirectMask: 0x1}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "templateId"}}, DirectMask: 0x1}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "changeSetId"}}, DirectMask: 0x1}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stackId"}}, DirectMask: 0x1}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expirationTime"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "semanticVersion"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "statements"}}, DirectMask: 0x1}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxItems"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dependencies"}}, DirectMask: 0x1}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "applications"}}, DirectMask: 0x1}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "versions"}}, DirectMask: 0x1}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "organizationId"}}, DirectMask: 0x1}
+
+var mBfkx = l(&s9UHn)
+var mPeUs = l(&sWK8L)
+var m9MLc = l(&s5dq7)
+var mrPnR = l(&slcOq)
+var mXzOS = l(&s3nE1)
+var mOX3a = l(&sel3K)
+var mfIFd = l(&sAcWa)
+var mcmrI = l(&sLlA5)
+var mAk9B = l(&s034K)
+var mxuDs = l(&sjKDp)
+var mEtLs = l(&sG95C, &szQne)
+var mdd7p = l(&sAXYT, &stafj, &sNE30, &sJWT0)
+var mnnph = l(&s2lRe, &sKnX1, &sMTJ2, &sGBsC, &sl4J0, &sx28S, &si0AN, &s1hbT)
+var mfMKj = l(&s5jBy, &sAEtf)
+var mnL28 = l(&swORN, &sAsA6, &sRQWj, &soQsL)
+var mrXRE = l(&sGSeD, &sNc7w)
+var mjwP3 = l(&sVcV7, &soMT2)
+var mZcOk = l(&sKSgx, &sBb3j)
+var moXX2 = l(&s1mS8, &sXmQ2)
+var m1YeP = lh(&h1YeP, &s311V, &skJ83, &sZOH6, &sTGzm, &sx2Qx, &swuLT, &s4UCE, &scDGl, &ssaOL, &s8EcH, &s98wj, &sjZpu, &syRP2)
+var mPpLi = l(&sRsgI, &sBfda)
+var mzFM6 = l(&s4yZ3, &sBKH3)
+var meBqC = l(&sSa2z, &scqa2)
+var mc8Ol = l(&solh2, &sPmoZ, &s9VrN)
+var m40B7 = l(&stmIz, &sevSQ)
+var mrBxz = l(&s3xec, &suCcj)
+var mRVOy = lh(&hRVOy, &spX0J, &soNfq, &sNES5, &swjYv, &sL8s9, &sow1G, &sXvyO, &swlPO, &sqKo5)
+var mwJZr = l(&s8BwX, &sqLuI, &sAZmW, &skUt2)
+var mxtqj = lh(&hxtqj, &shrRz, &sRyc0, &s2OgL, &sJcFI, &sLYXK, &sRM5z, &skDP8, &shudT, &sfteb, &sg6Q4, &sPh4y, &sHAJ3, &sfMQN, &sK2iF, &srtIa)
+var mRjpK = lh(&hRjpK, &s9sZv, &sAyCz, &sLEkO, &sTYUO, &sqLzq, &scDR0, &s35PG, &saT8N, &szT16, &s5QhH, &svUog, &snLsC, &sdmRm)
+var mYTDy = l(&st6wd, &sUvU6, &sUzQ6, &sfpCh, &sAfK2, &sRUmM)
+var m9yvZ = lh(&h9yvZ, &sKISb, &s2Mx2, &sngeW, &smXRj, &sv5zv, &sTJaM, &sR3QB, &seYXi, &ssegS)
+var meEdL = lh(&heEdL, &scLqY, &sYvWF, &sTOsa, &sHUrU, &sM8e9, &sEUzG, &sIH2y, &sI5FB, &slniw, &s5psx, &sW2LB, &sJyjD, &sz4uv)
+var mdtCC = l(&sFlr0, &srhZf, &spN5l, &syklt)
+var mCD0l = l(&sQFtN, &s8buH)
+var m1fwa = l(&sV5ip, &sePkb, &sDfgb, &sCYcn, &sgY7Z, &sKGGP, &s5Pmf)
+var mU60K = l(&scR66)
+var mOhYn = l(&s3dsI, &skjJJ)
+var mzCWs = lh(&hzCWs, &sYsNy, &sdYbU, &ssk5s, &sQemU, &s9hK1, &s4YHB, &sIzH4, &swHT0, &sWAtd, &s29Gi, &s2rTP, &scaYD, &sH7Pm)
+var ml75z = l(&sYF57)
+var mpOdS = l(&s3UgJ)
+var mYrZq = l(&sW2rm, &siFQa)
+var mYWWQ = l(&sSFP8, &sf3uj, &s4n9U, &s0WD3, &sT6eP, &sNQqH, &s4z1X)
+var mXCOp = l(&sXezq, &smLrR, &sh8Rd, &s2VU2)
+var miXLy = l(&s9cpY, &stnBD)
+var mlCNQ = l(&sRLNE, &sCqVT)
+var mm9f6 = l(&se49I, &sW9TT)
+var mSAeg = l(&sZwVi, &s6i8Z, &slfJe)
+var mBWll = l(&sz4oT, &sSy4j)
+var mEadB = l(&s16tI, &sVCj3)
+var mu5F9 = l(&sDLRF)
+var mw3xv = l(&s1ulU, &s2pAq)
+var mS3Ed = l(&st2dn, &sBVtX, &sUtzg, &sen5D, &sCWzm, &sqitB, &sMJvP)
+var m2lom = lh(&h2lom, &sRLFA, &ssOt9, &sKdux, &sm6ld, &sLl5x, &s6VTc, &sPGn8, &slYCC, &sv3dS, &scNdg, &sxB7w, &scaJi, &sSWH3)
+
+var h1YeP = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 8, 0, 0, 10, 0, 0, 0, 9, 0, 0, 6, 13, 0, 7, 0, 0, 0, 0, 11, 4, 12, 5,
+	0, 0, 0, 2, 3, 0, 1, 0,
+}}
+var hRVOy = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 7, 3, 0, 0, 0, 4, 0, 0, 0, 9, 6, 1, 0, 0, 0, 0, 0, 8,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hxtqj = smithy.MemberHash{Seed: 226, Slots: []uint16{
+	0, 0, 0, 0, 12, 0, 3, 9, 0, 0, 0, 2, 15, 0, 11, 5, 8, 0, 0, 13, 0, 10, 6, 0,
+	0, 1, 4, 7, 0, 0, 0, 14,
+}}
+var hRjpK = smithy.MemberHash{Seed: 34, Slots: []uint16{
+	10, 2, 11, 0, 1, 3, 12, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 9, 0, 6, 8, 0, 0,
+	5, 0, 0, 0, 4, 7, 0, 0,
+}}
+var h9yvZ = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 7, 3, 0, 0, 0, 4, 0, 0, 0, 9, 6, 1, 0, 0, 0, 0, 0, 8,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var heEdL = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 11, 10, 7, 0, 4, 6, 0, 0, 8, 0, 0, 0, 0, 3, 2, 0, 0, 0, 13, 0, 0, 0,
+	9, 1, 0, 5, 0, 0, 0, 12,
+}}
+var hzCWs = smithy.MemberHash{Seed: 34, Slots: []uint16{
+	10, 2, 11, 0, 1, 3, 12, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 9, 0, 6, 8, 0, 0,
+	5, 0, 0, 0, 4, 7, 0, 0,
+}}
+var h2lom = smithy.MemberHash{Seed: 34, Slots: []uint16{
+	10, 2, 11, 0, 1, 3, 12, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 9, 0, 6, 8, 0, 0,
+	5, 0, 0, 0, 4, 7, 0, 0,
+}}
+
+var s3gdN = s(&i3gdN, nil, &t1, kO, &e3gdN)
+var sPqTs = s(&iPqTs, nil, &t2, kO, &ePqTs)
+var sJ655 = s(&iJ655, nil, &t3, kO, &eJ655)
+var sCXJG = s(&iCXJG, nil, &t4, kO, &eCXJG)
+var sE6nC = s(&iE6nC, nil, &t5, kO, &eE6nC)
+var s6YBE = s(&i6YBE, nil, &t6, kO, &e6YBE)
+var sRBkq = s(&iRBkq, nil, &t7, kO, &eRBkq)
+var s4CB8 = s(&i4CB8, nil, &t8, kO, &e4CB8)
+var sLtmr = s(&iLtmr, nil, &t9, kO, &eLtmr)
+var svyQH = s(&ivyQH, nil, &t10, kO, &evyQH)
+var slx6n = s(&ilx6n, nil, &t11, kO, &elx6n)
+var sXItz = s(&iXItz, nil, &t12, kO, &eXItz)
+var s29ae = s(&i29ae, nil, &t13, kO, &e29ae)
+var smJVB = s(&imJVB, nil, &t14, kO, &emJVB)
+var s8URg = s(&i8URg, nil, nil, kV, &e8URg)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var sPeUs = s(&iPeUs, &mPeUs, nil, kL, &ePeUs)
+var sWK8L = f("member", &iEtLs, &mEtLs, nil, kT, &eWK8L)
+var s9MLc = s(&i9MLc, &m9MLc, nil, kL, &e9MLc)
+var s5dq7 = f("member", &idd7p, &mdd7p, nil, kT, &e5dq7)
+var srPnR = s(&irPnR, &mrPnR, nil, kL, &erPnR)
+var slcOq = f("member", &innph, &mnnph, nil, kT, &elcOq)
+var sXzOS = s(&iXzOS, &mXzOS, nil, kL, &eXzOS)
+var s3nE1 = f("member", &inL28, &mnL28, nil, ke, &e3nE1)
+var sOX3a = s(&iOX3a, &mOX3a, nil, kL, &eOX3a)
+var sel3K = f("member", &i1YeP, &m1YeP, nil, kT, &eel3K)
+var sfIFd = s(&ifIFd, &mfIFd, nil, kL, &efIFd)
+var sAcWa = f("member", &iPpLi, &mPpLi, nil, kT, &eAcWa)
+var scmrI = s(&icmrI, &mcmrI, nil, kL, &ecmrI)
+var sLlA5 = f("member", &ieBqC, &meBqC, nil, kT, &eLlA5)
+var sAk9B = s(&iAk9B, &mAk9B, nil, kL, &eAk9B)
+var s034K = f("member", &i40B7, &m40B7, nil, kT, &e034K)
+var sxuDs = s(&ixuDs, &mxuDs, nil, kL, &exuDs)
+var sjKDp = f("member", &iwJZr, &mwJZr, nil, kT, &ejKDp)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sEtLs = s(&iEtLs, &mEtLs, nil, kT, &eEtLs)
+var sG95C = f("ApplicationId", &ioC68, nil, &t15, ks, &eG95C)
+var szQne = f("SemanticVersion", &ioC68, nil, &t16, ks, &ezQne)
+var sdd7p = s(&idd7p, &mdd7p, nil, kT, &edd7p)
+var sAXYT = f("Actions", &iBfkx, &mBfkx, &t17, kL, &eAXYT)
+var stafj = f("PrincipalOrgIDs", &iBfkx, &mBfkx, &t18, kL, &etafj)
+var sNE30 = f("Principals", &iBfkx, &mBfkx, &t19, kL, &eNE30)
+var sJWT0 = f("StatementId", &ioC68, nil, &t20, ks, &eJWT0)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var s2lRe = f("ApplicationId", &ioC68, nil, &t15, ks, &e2lRe)
+var sKnX1 = f("Author", &ioC68, nil, &t21, ks, &eKnX1)
+var sMTJ2 = f("CreationTime", &ioC68, nil, &t22, ks, &eMTJ2)
+var sGBsC = f("Description", &ioC68, nil, &t23, ks, &eGBsC)
+var sl4J0 = f("HomePageUrl", &ioC68, nil, &t24, ks, &el4J0)
+var sx28S = f("Labels", &iBfkx, &mBfkx, &t25, kL, &ex28S)
+var si0AN = f("Name", &ioC68, nil, &t26, ks, &ei0AN)
+var s1hbT = f("SpdxLicenseId", &ioC68, nil, &t27, ks, &e1hbT)
+var sfMKj = s(&ifMKj, &mfMKj, &t28, kT, &efMKj)
+var s5jBy = f("ErrorCode", &ioC68, nil, &t29, ks, &e5jBy)
+var sAEtf = f("Message", &ioC68, nil, &t30, ks, &eAEtf)
+var snL28 = s(&inL28, &mnL28, nil, ke, &enL28)
+var swORN = f("CAPABILITY_IAM", &pUnit, nil, nil, kT, &ewORN)
+var sAsA6 = f("CAPABILITY_NAMED_IAM", &pUnit, nil, nil, kT, &eAsA6)
+var sRQWj = f("CAPABILITY_AUTO_EXPAND", &pUnit, nil, nil, kT, &eRQWj)
+var soQsL = f("CAPABILITY_RESOURCE_POLICY", &pUnit, nil, nil, kT, &eoQsL)
+var srXRE = s(&irXRE, &mrXRE, &t31, kT, &erXRE)
+var sGSeD = f("ErrorCode", &ioC68, nil, &t29, ks, &eGSeD)
+var sNc7w = f("Message", &ioC68, nil, &t30, ks, &eNc7w)
+var sjwP3 = s(&ijwP3, &mjwP3, &t32, kT, &ejwP3)
+var sVcV7 = f("ErrorCode", &ioC68, nil, &t29, ks, &eVcV7)
+var soMT2 = f("Message", &ioC68, nil, &t30, ks, &eoMT2)
+var sZcOk = s(&iZcOk, &mZcOk, &t33, kT, &eZcOk)
+var sKSgx = f("ErrorCode", &ioC68, nil, &t29, ks, &eKSgx)
+var sBb3j = f("Message", &ioC68, nil, &t30, ks, &eBb3j)
+var sW6iw = s(&iW6iw, nil, nil, ki, &eW6iw)
+var soXX2 = s(&ioXX2, &moXX2, &t34, kT, &eoXX2)
+var s1mS8 = f("ErrorCode", &ioC68, nil, &t29, ks, &e1mS8)
+var sXmQ2 = f("Message", &ioC68, nil, &t30, ks, &eXmQ2)
+var s1YeP = s(&i1YeP, &m1YeP, nil, kT, &e1YeP)
+var s311V = f("AllowedPattern", &ioC68, nil, &t35, ks, &e311V)
+var skJ83 = f("AllowedValues", &iBfkx, &mBfkx, &t36, kL, &ekJ83)
+var sZOH6 = f("ConstraintDescription", &ioC68, nil, &t37, ks, &eZOH6)
+var sTGzm = f("DefaultValue", &ioC68, nil, &t38, ks, &eTGzm)
+var sx2Qx = f("Description", &ioC68, nil, &t23, ks, &ex2Qx)
+var swuLT = f("MaxLength", &iJ8LX, nil, &t39, ki, &ewuLT)
+var s4UCE = f("MaxValue", &iJ8LX, nil, &t40, ki, &e4UCE)
+var scDGl = f("MinLength", &iJ8LX, nil, &t41, ki, &ecDGl)
+var ssaOL = f("MinValue", &iJ8LX, nil, &t42, ki, &esaOL)
+var s8EcH = f("Name", &ioC68, nil, &t26, ks, &e8EcH)
+var s98wj = f("NoEcho", &izBjx, nil, &t43, kz, &e98wj)
+var sjZpu = f("ReferencedByResources", &iBfkx, &mBfkx, &t44, kL, &ejZpu)
+var syRP2 = f("Type", &ioC68, nil, &t45, ks, &eyRP2)
+var sPpLi = s(&iPpLi, &mPpLi, nil, kT, &ePpLi)
+var sRsgI = f("Name", &ioC68, nil, &t26, ks, &eRsgI)
+var sBfda = f("Value", &ioC68, nil, &t46, ks, &eBfda)
+var szFM6 = s(&izFM6, &mzFM6, nil, kT, &ezFM6)
+var s4yZ3 = f("MonitoringTimeInMinutes", &iJ8LX, nil, &t47, ki, &e4yZ3)
+var sBKH3 = f("RollbackTriggers", &icmrI, &mcmrI, &t48, kL, &eBKH3)
+var seBqC = s(&ieBqC, &meBqC, nil, kT, &eeBqC)
+var sSa2z = f("Arn", &ioC68, nil, &t49, ks, &eSa2z)
+var scqa2 = f("Type", &ioC68, nil, &t45, ks, &ecqa2)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var solh2 = f("PREPARING", &pUnit, nil, nil, kT, &eolh2)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var s9VrN = f("EXPIRED", &pUnit, nil, nil, kT, &e9VrN)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &ioC68, nil, &t50, ks, &etmIz)
+var sevSQ = f("Value", &ioC68, nil, &t46, ks, &eevSQ)
+var srBxz = s(&irBxz, &mrBxz, &t51, kT, &erBxz)
+var s3xec = f("ErrorCode", &ioC68, nil, &t29, ks, &e3xec)
+var suCcj = f("Message", &ioC68, nil, &t30, ks, &euCcj)
+var sRVOy = s(&iRVOy, &mRVOy, nil, kT, &eRVOy)
+var spX0J = f("ApplicationId", &ioC68, nil, &t15, ks, &epX0J)
+var soNfq = f("CreationTime", &ioC68, nil, &t22, ks, &eoNfq)
+var sNES5 = f("ParameterDefinitions", &iOX3a, &mOX3a, &t52, kL, &eNES5)
+var swjYv = f("RequiredCapabilities", &iXzOS, &mXzOS, &t53, kL, &ewjYv)
+var sL8s9 = f("ResourcesSupported", &izBjx, nil, &t54, kz, &eL8s9)
+var sow1G = f("SemanticVersion", &ioC68, nil, &t16, ks, &eow1G)
+var sXvyO = f("SourceCodeArchiveUrl", &ioC68, nil, &t55, ks, &eXvyO)
+var swlPO = f("SourceCodeUrl", &ioC68, nil, &t56, ks, &ewlPO)
+var sqKo5 = f("TemplateUrl", &ioC68, nil, &t57, ks, &eqKo5)
+var swJZr = s(&iwJZr, &mwJZr, nil, kT, &ewJZr)
+var s8BwX = f("ApplicationId", &ioC68, nil, &t15, ks, &e8BwX)
+var sqLuI = f("CreationTime", &ioC68, nil, &t22, ks, &eqLuI)
+var sAZmW = f("SemanticVersion", &ioC68, nil, &t16, ks, &eAZmW)
+var skUt2 = f("SourceCodeUrl", &ioC68, nil, &t56, ks, &ekUt2)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var shrRz = f("Author", &ioC68, nil, &t21, ks, &ehrRz)
+var sRyc0 = f("Description", &ioC68, nil, &t23, ks, &eRyc0)
+var s2OgL = f("HomePageUrl", &ioC68, nil, &t24, ks, &e2OgL)
+var sJcFI = f("Labels", &iBfkx, &mBfkx, &t25, kL, &eJcFI)
+var sLYXK = f("LicenseBody", &ioC68, nil, &t58, ks, &eLYXK)
+var sRM5z = f("LicenseUrl", &ioC68, nil, &t59, ks, &eRM5z)
+var skDP8 = f("Name", &ioC68, nil, &t26, ks, &ekDP8)
+var shudT = f("ReadmeBody", &ioC68, nil, &t60, ks, &ehudT)
+var sfteb = f("ReadmeUrl", &ioC68, nil, &t61, ks, &efteb)
+var sg6Q4 = f("SemanticVersion", &ioC68, nil, &t16, ks, &eg6Q4)
+var sPh4y = f("SourceCodeArchiveUrl", &ioC68, nil, &t55, ks, &ePh4y)
+var sHAJ3 = f("SourceCodeUrl", &ioC68, nil, &t56, ks, &eHAJ3)
+var sfMQN = f("SpdxLicenseId", &ioC68, nil, &t27, ks, &efMQN)
+var sK2iF = f("TemplateBody", &ioC68, nil, &t62, ks, &eK2iF)
+var srtIa = f("TemplateUrl", &ioC68, nil, &t57, ks, &ertIa)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var s9sZv = f("ApplicationId", &ioC68, nil, &t15, ks, &e9sZv)
+var sAyCz = f("Author", &ioC68, nil, &t21, ks, &eAyCz)
+var sLEkO = f("CreationTime", &ioC68, nil, &t22, ks, &eLEkO)
+var sTYUO = f("Description", &ioC68, nil, &t23, ks, &eTYUO)
+var sqLzq = f("HomePageUrl", &ioC68, nil, &t24, ks, &eqLzq)
+var scDR0 = f("IsVerifiedAuthor", &izBjx, nil, &t63, kz, &ecDR0)
+var s35PG = f("Labels", &iBfkx, &mBfkx, &t25, kL, &e35PG)
+var saT8N = f("LicenseUrl", &ioC68, nil, &t59, ks, &eaT8N)
+var szT16 = f("Name", &ioC68, nil, &t26, ks, &ezT16)
+var s5QhH = f("ReadmeUrl", &ioC68, nil, &t61, ks, &e5QhH)
+var svUog = f("SpdxLicenseId", &ioC68, nil, &t27, ks, &evUog)
+var snLsC = f("VerifiedAuthorUrl", &ioC68, nil, &t64, ks, &enLsC)
+var sdmRm = f("Version", &iRVOy, &mRVOy, &t65, kT, &edmRm)
+var sYTDy = s(&iYTDy, &mYTDy, nil, kT, &eYTDy)
+var st6wd = f("ApplicationId", &ioC68, nil, &t66, ks, &et6wd)
+var sUvU6 = f("SemanticVersion", &ioC68, nil, &t66, ks, &eUvU6)
+var sUzQ6 = f("SourceCodeArchiveUrl", &ioC68, nil, &t55, ks, &eUzQ6)
+var sfpCh = f("SourceCodeUrl", &ioC68, nil, &t56, ks, &efpCh)
+var sAfK2 = f("TemplateBody", &ioC68, nil, &t62, ks, &eAfK2)
+var sRUmM = f("TemplateUrl", &ioC68, nil, &t57, ks, &eRUmM)
+var s9yvZ = s(&i9yvZ, &m9yvZ, nil, kT, &e9yvZ)
+var sKISb = f("ApplicationId", &ioC68, nil, &t15, ks, &eKISb)
+var s2Mx2 = f("CreationTime", &ioC68, nil, &t22, ks, &e2Mx2)
+var sngeW = f("ParameterDefinitions", &iOX3a, &mOX3a, &t52, kL, &engeW)
+var smXRj = f("RequiredCapabilities", &iXzOS, &mXzOS, &t53, kL, &emXRj)
+var sv5zv = f("ResourcesSupported", &izBjx, nil, &t54, kz, &ev5zv)
+var sTJaM = f("SemanticVersion", &ioC68, nil, &t16, ks, &eTJaM)
+var sR3QB = f("SourceCodeArchiveUrl", &ioC68, nil, &t55, ks, &eR3QB)
+var seYXi = f("SourceCodeUrl", &ioC68, nil, &t56, ks, &eeYXi)
+var ssegS = f("TemplateUrl", &ioC68, nil, &t57, ks, &esegS)
+var seEdL = s(&ieEdL, &meEdL, nil, kT, &eeEdL)
+var scLqY = f("ApplicationId", &ioC68, nil, &t66, ks, &ecLqY)
+var sYvWF = f("Capabilities", &iBfkx, &mBfkx, &t67, kL, &eYvWF)
+var sTOsa = f("ChangeSetName", &ioC68, nil, &t68, ks, &eTOsa)
+var sHUrU = f("ClientToken", &ioC68, nil, &t69, ks, &eHUrU)
+var sM8e9 = f("Description", &ioC68, nil, &t23, ks, &eM8e9)
+var sEUzG = f("NotificationArns", &iBfkx, &mBfkx, &t70, kL, &eEUzG)
+var sIH2y = f("ParameterOverrides", &ifIFd, &mfIFd, &t71, kL, &eIH2y)
+var sI5FB = f("ResourceTypes", &iBfkx, &mBfkx, &t72, kL, &eI5FB)
+var slniw = f("RollbackConfiguration", &izFM6, &mzFM6, &t73, kT, &elniw)
+var s5psx = f("SemanticVersion", &ioC68, nil, &t16, ks, &e5psx)
+var sW2LB = f("StackName", &ioC68, nil, &t74, ks, &eW2LB)
+var sJyjD = f("Tags", &iAk9B, &mAk9B, &t75, kL, &eJyjD)
+var sz4uv = f("TemplateId", &ioC68, nil, &t76, ks, &ez4uv)
+var sdtCC = s(&idtCC, &mdtCC, nil, kT, &edtCC)
+var sFlr0 = f("ApplicationId", &ioC68, nil, &t15, ks, &eFlr0)
+var srhZf = f("ChangeSetId", &ioC68, nil, &t77, ks, &erhZf)
+var spN5l = f("SemanticVersion", &ioC68, nil, &t16, ks, &epN5l)
+var syklt = f("StackId", &ioC68, nil, &t78, ks, &eyklt)
+var sCD0l = s(&iCD0l, &mCD0l, nil, kT, &eCD0l)
+var sQFtN = f("ApplicationId", &ioC68, nil, &t66, ks, &eQFtN)
+var s8buH = f("SemanticVersion", &ioC68, nil, &t16, ks, &e8buH)
+var s1fwa = s(&i1fwa, &m1fwa, nil, kT, &e1fwa)
+var sV5ip = f("ApplicationId", &ioC68, nil, &t15, ks, &eV5ip)
+var sePkb = f("CreationTime", &ioC68, nil, &t22, ks, &eePkb)
+var sDfgb = f("ExpirationTime", &ioC68, nil, &t79, ks, &eDfgb)
+var sCYcn = f("SemanticVersion", &ioC68, nil, &t16, ks, &eCYcn)
+var sgY7Z = f("Status", &ic8Ol, &mc8Ol, &t80, ke, &egY7Z)
+var sKGGP = f("TemplateId", &ioC68, nil, &t76, ks, &eKGGP)
+var s5Pmf = f("TemplateUrl", &ioC68, nil, &t57, ks, &e5Pmf)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var scR66 = f("ApplicationId", &ioC68, nil, &t66, ks, &ecR66)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var s3dsI = f("ApplicationId", &ioC68, nil, &t66, ks, &e3dsI)
+var skjJJ = f("SemanticVersion", &ioC68, nil, &t81, ks, &ekjJJ)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sYsNy = f("ApplicationId", &ioC68, nil, &t15, ks, &eYsNy)
+var sdYbU = f("Author", &ioC68, nil, &t21, ks, &edYbU)
+var ssk5s = f("CreationTime", &ioC68, nil, &t22, ks, &esk5s)
+var sQemU = f("Description", &ioC68, nil, &t23, ks, &eQemU)
+var s9hK1 = f("HomePageUrl", &ioC68, nil, &t24, ks, &e9hK1)
+var s4YHB = f("IsVerifiedAuthor", &izBjx, nil, &t63, kz, &e4YHB)
+var sIzH4 = f("Labels", &iBfkx, &mBfkx, &t25, kL, &eIzH4)
+var swHT0 = f("LicenseUrl", &ioC68, nil, &t59, ks, &ewHT0)
+var sWAtd = f("Name", &ioC68, nil, &t26, ks, &eWAtd)
+var s29Gi = f("ReadmeUrl", &ioC68, nil, &t61, ks, &e29Gi)
+var s2rTP = f("SpdxLicenseId", &ioC68, nil, &t27, ks, &e2rTP)
+var scaYD = f("VerifiedAuthorUrl", &ioC68, nil, &t64, ks, &ecaYD)
+var sH7Pm = f("Version", &iRVOy, &mRVOy, &t65, kT, &eH7Pm)
+var sl75z = s(&il75z, &ml75z, nil, kT, &el75z)
+var sYF57 = f("ApplicationId", &ioC68, nil, &t66, ks, &eYF57)
+var spOdS = s(&ipOdS, &mpOdS, nil, kT, &epOdS)
+var s3UgJ = f("Statements", &i9MLc, &m9MLc, &t82, kL, &e3UgJ)
+var sYrZq = s(&iYrZq, &mYrZq, nil, kT, &eYrZq)
+var sW2rm = f("ApplicationId", &ioC68, nil, &t66, ks, &eW2rm)
+var siFQa = f("TemplateId", &ioC68, nil, &t66, ks, &eiFQa)
+var sYWWQ = s(&iYWWQ, &mYWWQ, nil, kT, &eYWWQ)
+var sSFP8 = f("ApplicationId", &ioC68, nil, &t15, ks, &eSFP8)
+var sf3uj = f("CreationTime", &ioC68, nil, &t22, ks, &ef3uj)
+var s4n9U = f("ExpirationTime", &ioC68, nil, &t79, ks, &e4n9U)
+var s0WD3 = f("SemanticVersion", &ioC68, nil, &t16, ks, &e0WD3)
+var sT6eP = f("Status", &ic8Ol, &mc8Ol, &t80, ke, &eT6eP)
+var sNQqH = f("TemplateId", &ioC68, nil, &t76, ks, &eNQqH)
+var s4z1X = f("TemplateUrl", &ioC68, nil, &t57, ks, &e4z1X)
+var sXCOp = s(&iXCOp, &mXCOp, nil, kT, &eXCOp)
+var sXezq = f("ApplicationId", &ioC68, nil, &t66, ks, &eXezq)
+var smLrR = f("MaxItems", &iW6iw, nil, &t83, ki, &emLrR)
+var sh8Rd = f("NextToken", &ioC68, nil, &t84, ks, &eh8Rd)
+var s2VU2 = f("SemanticVersion", &ioC68, nil, &t81, ks, &e2VU2)
+var siXLy = s(&iiXLy, &miXLy, nil, kT, &eiXLy)
+var s9cpY = f("Dependencies", &iPeUs, &mPeUs, &t85, kL, &e9cpY)
+var stnBD = f("NextToken", &ioC68, nil, &t86, ks, &etnBD)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var sRLNE = f("MaxItems", &iW6iw, nil, &t83, ki, &eRLNE)
+var sCqVT = f("NextToken", &ioC68, nil, &t84, ks, &eCqVT)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var se49I = f("Applications", &irPnR, &mrPnR, &t87, kL, &ee49I)
+var sW9TT = f("NextToken", &ioC68, nil, &t86, ks, &eW9TT)
+var sSAeg = s(&iSAeg, &mSAeg, nil, kT, &eSAeg)
+var sZwVi = f("ApplicationId", &ioC68, nil, &t66, ks, &eZwVi)
+var s6i8Z = f("MaxItems", &iW6iw, nil, &t83, ki, &e6i8Z)
+var slfJe = f("NextToken", &ioC68, nil, &t84, ks, &elfJe)
+var sBWll = s(&iBWll, &mBWll, nil, kT, &eBWll)
+var sz4oT = f("NextToken", &ioC68, nil, &t86, ks, &ez4oT)
+var sSy4j = f("Versions", &ixuDs, &mxuDs, &t88, kL, &eSy4j)
+var sEadB = s(&iEadB, &mEadB, nil, kT, &eEadB)
+var s16tI = f("ApplicationId", &ioC68, nil, &t66, ks, &e16tI)
+var sVCj3 = f("Statements", &i9MLc, &m9MLc, &t82, kL, &eVCj3)
+var su5F9 = s(&iu5F9, &mu5F9, nil, kT, &eu5F9)
+var sDLRF = f("Statements", &i9MLc, &m9MLc, &t82, kL, &eDLRF)
+var sw3xv = s(&iw3xv, &mw3xv, nil, kT, &ew3xv)
+var s1ulU = f("ApplicationId", &ioC68, nil, &t66, ks, &e1ulU)
+var s2pAq = f("OrganizationId", &ioC68, nil, &t89, ks, &e2pAq)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var st2dn = f("ApplicationId", &ioC68, nil, &t66, ks, &et2dn)
+var sBVtX = f("Author", &ioC68, nil, &t21, ks, &eBVtX)
+var sUtzg = f("Description", &ioC68, nil, &t23, ks, &eUtzg)
+var sen5D = f("HomePageUrl", &ioC68, nil, &t24, ks, &een5D)
+var sCWzm = f("Labels", &iBfkx, &mBfkx, &t25, kL, &eCWzm)
+var sqitB = f("ReadmeBody", &ioC68, nil, &t60, ks, &eqitB)
+var sMJvP = f("ReadmeUrl", &ioC68, nil, &t61, ks, &eMJvP)
+var s2lom = s(&i2lom, &m2lom, nil, kT, &e2lom)
+var sRLFA = f("ApplicationId", &ioC68, nil, &t15, ks, &eRLFA)
+var ssOt9 = f("Author", &ioC68, nil, &t21, ks, &esOt9)
+var sKdux = f("CreationTime", &ioC68, nil, &t22, ks, &eKdux)
+var sm6ld = f("Description", &ioC68, nil, &t23, ks, &em6ld)
+var sLl5x = f("HomePageUrl", &ioC68, nil, &t24, ks, &eLl5x)
+var s6VTc = f("IsVerifiedAuthor", &izBjx, nil, &t63, kz, &e6VTc)
+var sPGn8 = f("Labels", &iBfkx, &mBfkx, &t25, kL, &ePGn8)
+var slYCC = f("LicenseUrl", &ioC68, nil, &t59, ks, &elYCC)
+var sv3dS = f("Name", &ioC68, nil, &t26, ks, &ev3dS)
+var scNdg = f("ReadmeUrl", &ioC68, nil, &t61, ks, &ecNdg)
+var sxB7w = f("SpdxLicenseId", &ioC68, nil, &t27, ks, &exB7w)
+var scaJi = f("VerifiedAuthorUrl", &ioC68, nil, &t64, ks, &ecaJi)
+var sSWH3 = f("Version", &iRVOy, &mRVOy, &t65, kT, &eSWH3)
+
+var CreateApplication = &s3gdN
+
+var CreateApplicationVersion = &sPqTs
+
+var CreateCloudFormationChangeSet = &sJ655
+
+var CreateCloudFormationTemplate = &sCXJG
+
+var DeleteApplication = &sE6nC
+
+var GetApplication = &s6YBE
+
+var GetApplicationPolicy = &sRBkq
+
+var GetCloudFormationTemplate = &s4CB8
+
+var ListApplicationDependencies = &sLtmr
+
+var ListApplications = &svyQH
+
+var ListApplicationVersions = &slx6n
+
+var PutApplicationPolicy = &sXItz
+
+var UnshareApplication = &s29ae
+
+var UpdateApplication = &smJVB
+
+var _ServerlessApplicationRepository = &s8URg
+
+var ___boolean = &szBjx
+
+var ___integer = &sJ8LX
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOfApplicationDependencySummary = &sPeUs
+var ___listOfApplicationDependencySummary_member = &sWK8L
+
+var ___listOfApplicationPolicyStatement = &s9MLc
+var ___listOfApplicationPolicyStatement_member = &s5dq7
+
+var ___listOfApplicationSummary = &srPnR
+var ___listOfApplicationSummary_member = &slcOq
+
+var ___listOfCapability = &sXzOS
+var ___listOfCapability_member = &s3nE1
+
+var ___listOfParameterDefinition = &sOX3a
+var ___listOfParameterDefinition_member = &sel3K
+
+var ___listOfParameterValue = &sfIFd
+var ___listOfParameterValue_member = &sAcWa
+
+var ___listOfRollbackTrigger = &scmrI
+var ___listOfRollbackTrigger_member = &sLlA5
+
+var ___listOfTag = &sAk9B
+var ___listOfTag_member = &s034K
+
+var ___listOfVersionSummary = &sxuDs
+var ___listOfVersionSummary_member = &sjKDp
+
+var ___string = &soC68
+
+var ApplicationDependencySummary = &sEtLs
+var ApplicationDependencySummary_ApplicationId = &sG95C
+var ApplicationDependencySummary_SemanticVersion = &szQne
+
+var ApplicationPolicyStatement = &sdd7p
+var ApplicationPolicyStatement_Actions = &sAXYT
+var ApplicationPolicyStatement_PrincipalOrgIDs = &stafj
+var ApplicationPolicyStatement_Principals = &sNE30
+var ApplicationPolicyStatement_StatementId = &sJWT0
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_ApplicationId = &s2lRe
+var ApplicationSummary_Author = &sKnX1
+var ApplicationSummary_CreationTime = &sMTJ2
+var ApplicationSummary_Description = &sGBsC
+var ApplicationSummary_HomePageUrl = &sl4J0
+var ApplicationSummary_Labels = &sx28S
+var ApplicationSummary_Name = &si0AN
+var ApplicationSummary_SpdxLicenseId = &s1hbT
+
+var BadRequestException = &sfMKj
+var BadRequestException_ErrorCode = &s5jBy
+var BadRequestException_Message = &sAEtf
+
+var Capability = &snL28
+var Capability_CAPABILITY_IAM = &swORN
+var Capability_CAPABILITY_NAMED_IAM = &sAsA6
+var Capability_CAPABILITY_AUTO_EXPAND = &sRQWj
+var Capability_CAPABILITY_RESOURCE_POLICY = &soQsL
+
+var ConflictException = &srXRE
+var ConflictException_ErrorCode = &sGSeD
+var ConflictException_Message = &sNc7w
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_ErrorCode = &sVcV7
+var ForbiddenException_Message = &soMT2
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_ErrorCode = &sKSgx
+var InternalServerErrorException_Message = &sBb3j
+
+var _MaxItems = &sW6iw
+
+var NotFoundException = &soXX2
+var NotFoundException_ErrorCode = &s1mS8
+var NotFoundException_Message = &sXmQ2
+
+var ParameterDefinition = &s1YeP
+var ParameterDefinition_AllowedPattern = &s311V
+var ParameterDefinition_AllowedValues = &skJ83
+var ParameterDefinition_ConstraintDescription = &sZOH6
+var ParameterDefinition_DefaultValue = &sTGzm
+var ParameterDefinition_Description = &sx2Qx
+var ParameterDefinition_MaxLength = &swuLT
+var ParameterDefinition_MaxValue = &s4UCE
+var ParameterDefinition_MinLength = &scDGl
+var ParameterDefinition_MinValue = &ssaOL
+var ParameterDefinition_Name = &s8EcH
+var ParameterDefinition_NoEcho = &s98wj
+var ParameterDefinition_ReferencedByResources = &sjZpu
+var ParameterDefinition_Type = &syRP2
+
+var ParameterValue = &sPpLi
+var ParameterValue_Name = &sRsgI
+var ParameterValue_Value = &sBfda
+
+var RollbackConfiguration = &szFM6
+var RollbackConfiguration_MonitoringTimeInMinutes = &s4yZ3
+var RollbackConfiguration_RollbackTriggers = &sBKH3
+
+var RollbackTrigger = &seBqC
+var RollbackTrigger_Arn = &sSa2z
+var RollbackTrigger_Type = &scqa2
+
+var Status = &sc8Ol
+var Status_PREPARING = &solh2
+var Status_ACTIVE = &sPmoZ
+var Status_EXPIRED = &s9VrN
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_ErrorCode = &s3xec
+var TooManyRequestsException_Message = &suCcj
+
+var Version = &sRVOy
+var Version_ApplicationId = &spX0J
+var Version_CreationTime = &soNfq
+var Version_ParameterDefinitions = &sNES5
+var Version_RequiredCapabilities = &swjYv
+var Version_ResourcesSupported = &sL8s9
+var Version_SemanticVersion = &sow1G
+var Version_SourceCodeArchiveUrl = &sXvyO
+var Version_SourceCodeUrl = &swlPO
+var Version_TemplateUrl = &sqKo5
+
+var VersionSummary = &swJZr
+var VersionSummary_ApplicationId = &s8BwX
+var VersionSummary_CreationTime = &sqLuI
+var VersionSummary_SemanticVersion = &sAZmW
+var VersionSummary_SourceCodeUrl = &skUt2
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_Author = &shrRz
+var CreateApplicationRequest_Description = &sRyc0
+var CreateApplicationRequest_HomePageUrl = &s2OgL
+var CreateApplicationRequest_Labels = &sJcFI
+var CreateApplicationRequest_LicenseBody = &sLYXK
+var CreateApplicationRequest_LicenseUrl = &sRM5z
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_ReadmeBody = &shudT
+var CreateApplicationRequest_ReadmeUrl = &sfteb
+var CreateApplicationRequest_SemanticVersion = &sg6Q4
+var CreateApplicationRequest_SourceCodeArchiveUrl = &sPh4y
+var CreateApplicationRequest_SourceCodeUrl = &sHAJ3
+var CreateApplicationRequest_SpdxLicenseId = &sfMQN
+var CreateApplicationRequest_TemplateBody = &sK2iF
+var CreateApplicationRequest_TemplateUrl = &srtIa
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_ApplicationId = &s9sZv
+var CreateApplicationResponse_Author = &sAyCz
+var CreateApplicationResponse_CreationTime = &sLEkO
+var CreateApplicationResponse_Description = &sTYUO
+var CreateApplicationResponse_HomePageUrl = &sqLzq
+var CreateApplicationResponse_IsVerifiedAuthor = &scDR0
+var CreateApplicationResponse_Labels = &s35PG
+var CreateApplicationResponse_LicenseUrl = &saT8N
+var CreateApplicationResponse_Name = &szT16
+var CreateApplicationResponse_ReadmeUrl = &s5QhH
+var CreateApplicationResponse_SpdxLicenseId = &svUog
+var CreateApplicationResponse_VerifiedAuthorUrl = &snLsC
+var CreateApplicationResponse_Version = &sdmRm
+
+var CreateApplicationVersionRequest = &sYTDy
+var CreateApplicationVersionRequest_ApplicationId = &st6wd
+var CreateApplicationVersionRequest_SemanticVersion = &sUvU6
+var CreateApplicationVersionRequest_SourceCodeArchiveUrl = &sUzQ6
+var CreateApplicationVersionRequest_SourceCodeUrl = &sfpCh
+var CreateApplicationVersionRequest_TemplateBody = &sAfK2
+var CreateApplicationVersionRequest_TemplateUrl = &sRUmM
+
+var CreateApplicationVersionResponse = &s9yvZ
+var CreateApplicationVersionResponse_ApplicationId = &sKISb
+var CreateApplicationVersionResponse_CreationTime = &s2Mx2
+var CreateApplicationVersionResponse_ParameterDefinitions = &sngeW
+var CreateApplicationVersionResponse_RequiredCapabilities = &smXRj
+var CreateApplicationVersionResponse_ResourcesSupported = &sv5zv
+var CreateApplicationVersionResponse_SemanticVersion = &sTJaM
+var CreateApplicationVersionResponse_SourceCodeArchiveUrl = &sR3QB
+var CreateApplicationVersionResponse_SourceCodeUrl = &seYXi
+var CreateApplicationVersionResponse_TemplateUrl = &ssegS
+
+var CreateCloudFormationChangeSetRequest = &seEdL
+var CreateCloudFormationChangeSetRequest_ApplicationId = &scLqY
+var CreateCloudFormationChangeSetRequest_Capabilities = &sYvWF
+var CreateCloudFormationChangeSetRequest_ChangeSetName = &sTOsa
+var CreateCloudFormationChangeSetRequest_ClientToken = &sHUrU
+var CreateCloudFormationChangeSetRequest_Description = &sM8e9
+var CreateCloudFormationChangeSetRequest_NotificationArns = &sEUzG
+var CreateCloudFormationChangeSetRequest_ParameterOverrides = &sIH2y
+var CreateCloudFormationChangeSetRequest_ResourceTypes = &sI5FB
+var CreateCloudFormationChangeSetRequest_RollbackConfiguration = &slniw
+var CreateCloudFormationChangeSetRequest_SemanticVersion = &s5psx
+var CreateCloudFormationChangeSetRequest_StackName = &sW2LB
+var CreateCloudFormationChangeSetRequest_Tags = &sJyjD
+var CreateCloudFormationChangeSetRequest_TemplateId = &sz4uv
+
+var CreateCloudFormationChangeSetResponse = &sdtCC
+var CreateCloudFormationChangeSetResponse_ApplicationId = &sFlr0
+var CreateCloudFormationChangeSetResponse_ChangeSetId = &srhZf
+var CreateCloudFormationChangeSetResponse_SemanticVersion = &spN5l
+var CreateCloudFormationChangeSetResponse_StackId = &syklt
+
+var CreateCloudFormationTemplateRequest = &sCD0l
+var CreateCloudFormationTemplateRequest_ApplicationId = &sQFtN
+var CreateCloudFormationTemplateRequest_SemanticVersion = &s8buH
+
+var CreateCloudFormationTemplateResponse = &s1fwa
+var CreateCloudFormationTemplateResponse_ApplicationId = &sV5ip
+var CreateCloudFormationTemplateResponse_CreationTime = &sePkb
+var CreateCloudFormationTemplateResponse_ExpirationTime = &sDfgb
+var CreateCloudFormationTemplateResponse_SemanticVersion = &sCYcn
+var CreateCloudFormationTemplateResponse_Status = &sgY7Z
+var CreateCloudFormationTemplateResponse_TemplateId = &sKGGP
+var CreateCloudFormationTemplateResponse_TemplateUrl = &s5Pmf
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_ApplicationId = &scR66
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_ApplicationId = &s3dsI
+var GetApplicationRequest_SemanticVersion = &skjJJ
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_ApplicationId = &sYsNy
+var GetApplicationResponse_Author = &sdYbU
+var GetApplicationResponse_CreationTime = &ssk5s
+var GetApplicationResponse_Description = &sQemU
+var GetApplicationResponse_HomePageUrl = &s9hK1
+var GetApplicationResponse_IsVerifiedAuthor = &s4YHB
+var GetApplicationResponse_Labels = &sIzH4
+var GetApplicationResponse_LicenseUrl = &swHT0
+var GetApplicationResponse_Name = &sWAtd
+var GetApplicationResponse_ReadmeUrl = &s29Gi
+var GetApplicationResponse_SpdxLicenseId = &s2rTP
+var GetApplicationResponse_VerifiedAuthorUrl = &scaYD
+var GetApplicationResponse_Version = &sH7Pm
+
+var GetApplicationPolicyRequest = &sl75z
+var GetApplicationPolicyRequest_ApplicationId = &sYF57
+
+var GetApplicationPolicyResponse = &spOdS
+var GetApplicationPolicyResponse_Statements = &s3UgJ
+
+var GetCloudFormationTemplateRequest = &sYrZq
+var GetCloudFormationTemplateRequest_ApplicationId = &sW2rm
+var GetCloudFormationTemplateRequest_TemplateId = &siFQa
+
+var GetCloudFormationTemplateResponse = &sYWWQ
+var GetCloudFormationTemplateResponse_ApplicationId = &sSFP8
+var GetCloudFormationTemplateResponse_CreationTime = &sf3uj
+var GetCloudFormationTemplateResponse_ExpirationTime = &s4n9U
+var GetCloudFormationTemplateResponse_SemanticVersion = &s0WD3
+var GetCloudFormationTemplateResponse_Status = &sT6eP
+var GetCloudFormationTemplateResponse_TemplateId = &sNQqH
+var GetCloudFormationTemplateResponse_TemplateUrl = &s4z1X
+
+var ListApplicationDependenciesRequest = &sXCOp
+var ListApplicationDependenciesRequest_ApplicationId = &sXezq
+var ListApplicationDependenciesRequest_MaxItems = &smLrR
+var ListApplicationDependenciesRequest_NextToken = &sh8Rd
+var ListApplicationDependenciesRequest_SemanticVersion = &s2VU2
+
+var ListApplicationDependenciesResponse = &siXLy
+var ListApplicationDependenciesResponse_Dependencies = &s9cpY
+var ListApplicationDependenciesResponse_NextToken = &stnBD
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_MaxItems = &sRLNE
+var ListApplicationsRequest_NextToken = &sCqVT
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_Applications = &se49I
+var ListApplicationsResponse_NextToken = &sW9TT
+
+var ListApplicationVersionsRequest = &sSAeg
+var ListApplicationVersionsRequest_ApplicationId = &sZwVi
+var ListApplicationVersionsRequest_MaxItems = &s6i8Z
+var ListApplicationVersionsRequest_NextToken = &slfJe
+
+var ListApplicationVersionsResponse = &sBWll
+var ListApplicationVersionsResponse_NextToken = &sz4oT
+var ListApplicationVersionsResponse_Versions = &sSy4j
+
+var PutApplicationPolicyRequest = &sEadB
+var PutApplicationPolicyRequest_ApplicationId = &s16tI
+var PutApplicationPolicyRequest_Statements = &sVCj3
+
+var PutApplicationPolicyResponse = &su5F9
+var PutApplicationPolicyResponse_Statements = &sDLRF
+
+var UnshareApplicationRequest = &sw3xv
+var UnshareApplicationRequest_ApplicationId = &s1ulU
+var UnshareApplicationRequest_OrganizationId = &s2pAq
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_ApplicationId = &st2dn
+var UpdateApplicationRequest_Author = &sBVtX
+var UpdateApplicationRequest_Description = &sUtzg
+var UpdateApplicationRequest_HomePageUrl = &sen5D
+var UpdateApplicationRequest_Labels = &sCWzm
+var UpdateApplicationRequest_ReadmeBody = &sqitB
+var UpdateApplicationRequest_ReadmeUrl = &sMJvP
+
+var UpdateApplicationResponse = &s2lom
+var UpdateApplicationResponse_ApplicationId = &sRLFA
+var UpdateApplicationResponse_Author = &ssOt9
+var UpdateApplicationResponse_CreationTime = &sKdux
+var UpdateApplicationResponse_Description = &sm6ld
+var UpdateApplicationResponse_HomePageUrl = &sLl5x
+var UpdateApplicationResponse_IsVerifiedAuthor = &s6VTc
+var UpdateApplicationResponse_Labels = &sPGn8
+var UpdateApplicationResponse_LicenseUrl = &slYCC
+var UpdateApplicationResponse_Name = &sv3dS
+var UpdateApplicationResponse_ReadmeUrl = &scNdg
+var UpdateApplicationResponse_SpdxLicenseId = &sxB7w
+var UpdateApplicationResponse_VerifiedAuthorUrl = &scaJi
+var UpdateApplicationResponse_Version = &sSWH3
+
+var ServerlessApplicationRepository = &smithy.ServiceSchema{Schema: &s8URg, Version: "2017-09-08"}

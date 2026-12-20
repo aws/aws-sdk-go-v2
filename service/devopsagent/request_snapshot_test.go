@@ -252,6 +252,23 @@ func TestCheckRequestSnapshot_AssociateService(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -289,6 +306,7 @@ func TestCheckRequestSnapshot_CreateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -513,6 +531,11 @@ func TestCheckRequestSnapshot_CreateTrigger(t *testing.T) {
 		Condition: &types.TriggerConditionMemberSchedule{
 			Value: types.ScheduleCondition{
 				Expression: ptr.String("__Expression__"),
+				Spec: &types.ScheduleSpecMemberCron{
+					Value: types.CronSchedule{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
 			},
 		},
 		Action:      document.NewLazyDocument("__Document__"),
@@ -853,6 +876,7 @@ func TestCheckRequestSnapshot_GetAccountUsage(t *testing.T) {
 func TestCheckRequestSnapshot_GetAgentSpace(t *testing.T) {
 	input := &GetAgentSpaceInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1021,6 +1045,34 @@ func TestCheckRequestSnapshot_GetBacklogTask(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetChat(t *testing.T) {
+	input := &GetChatInput{
+		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		ExecutionId:  ptr.String("__ExecutionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetChat(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetChat"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetOperatorApp(t *testing.T) {
 	input := &GetOperatorAppInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
@@ -1134,8 +1186,9 @@ func TestCheckRequestSnapshot_GetTrigger(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListAgentSpaces(t *testing.T) {
 	input := &ListAgentSpacesInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1361,10 +1414,11 @@ func TestCheckRequestSnapshot_ListBacklogTasks(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListChats(t *testing.T) {
 	input := &ListChatsInput{
-		AgentSpaceId: ptr.String("__AgentSpaceId__"),
-		UserId:       ptr.String("__UserId__"),
-		MaxResults:   ptr.Int32(1),
-		NextToken:    ptr.String("__NextToken__"),
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		UserId:        ptr.String("__UserId__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1802,6 +1856,7 @@ func TestCheckRequestSnapshot_UpdateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1982,6 +2037,23 @@ func TestCheckRequestSnapshot_UpdateAssociation(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2032,6 +2104,37 @@ func TestCheckRequestSnapshot_UpdateBacklogTask(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateBacklogTask"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateChat(t *testing.T) {
+	input := &UpdateChatInput{
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		ExecutionId:   ptr.String("__ExecutionId__"),
+		Summary:       ptr.String("__Summary__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
+		ClientToken:   ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateChat(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateChat"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2256,6 +2359,23 @@ func TestUpdateRequestSnapshot_AssociateService(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2293,6 +2413,7 @@ func TestUpdateRequestSnapshot_CreateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2517,6 +2638,11 @@ func TestUpdateRequestSnapshot_CreateTrigger(t *testing.T) {
 		Condition: &types.TriggerConditionMemberSchedule{
 			Value: types.ScheduleCondition{
 				Expression: ptr.String("__Expression__"),
+				Spec: &types.ScheduleSpecMemberCron{
+					Value: types.CronSchedule{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
 			},
 		},
 		Action:      document.NewLazyDocument("__Document__"),
@@ -2857,6 +2983,7 @@ func TestUpdateRequestSnapshot_GetAccountUsage(t *testing.T) {
 func TestUpdateRequestSnapshot_GetAgentSpace(t *testing.T) {
 	input := &GetAgentSpaceInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3025,6 +3152,34 @@ func TestUpdateRequestSnapshot_GetBacklogTask(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetChat(t *testing.T) {
+	input := &GetChatInput{
+		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		ExecutionId:  ptr.String("__ExecutionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetChat(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetChat"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetOperatorApp(t *testing.T) {
 	input := &GetOperatorAppInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
@@ -3138,8 +3293,9 @@ func TestUpdateRequestSnapshot_GetTrigger(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListAgentSpaces(t *testing.T) {
 	input := &ListAgentSpacesInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3365,10 +3521,11 @@ func TestUpdateRequestSnapshot_ListBacklogTasks(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListChats(t *testing.T) {
 	input := &ListChatsInput{
-		AgentSpaceId: ptr.String("__AgentSpaceId__"),
-		UserId:       ptr.String("__UserId__"),
-		MaxResults:   ptr.Int32(1),
-		NextToken:    ptr.String("__NextToken__"),
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		UserId:        ptr.String("__UserId__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3806,6 +3963,7 @@ func TestUpdateRequestSnapshot_UpdateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3986,6 +4144,23 @@ func TestUpdateRequestSnapshot_UpdateAssociation(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4036,6 +4211,37 @@ func TestUpdateRequestSnapshot_UpdateBacklogTask(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateBacklogTask"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateChat(t *testing.T) {
+	input := &UpdateChatInput{
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		ExecutionId:   ptr.String("__ExecutionId__"),
+		Summary:       ptr.String("__Summary__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
+		ClientToken:   ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateChat(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateChat"); err != nil {
 		t.Fatal(err)
 	}
 }

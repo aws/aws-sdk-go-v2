@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -57,6 +59,32 @@ type CreateAnycastIpListInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAnycastIpListInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAnycastIpListRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAnycastIpListInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateAnycastIpListRequest_IpAddressType, string(v.IpAddressType))
+	}
+	if v.IpCount != nil {
+		s.WriteInt32(schemas.CreateAnycastIpListRequest_IpCount, *v.IpCount)
+	}
+	if v.IpamCidrConfigs != nil {
+		serializeIpamCidrConfigList(s, schemas.CreateAnycastIpListRequest_IpamCidrConfigs, v.IpamCidrConfigs)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAnycastIpListRequest_Name, *v.Name)
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.CreateAnycastIpListRequest_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateAnycastIpListOutput struct {
 
 	// A response structure that includes the version identifier (ETag) and the
@@ -72,13 +100,40 @@ type CreateAnycastIpListOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAnycastIpListOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAnycastIpListResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAnycastIpListOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpList != nil {
+		s.WriteStruct(schemas.CreateAnycastIpListResult_AnycastIpList)
+		v.AnycastIpList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateAnycastIpListResult_ETag, *v.ETag)
+	}
+}
+func (v *CreateAnycastIpListOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAnycastIpListResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAnycastIpListResult_AnycastIpList:
+			v.AnycastIpList = &types.AnycastIpList{}
+			return v.AnycastIpList.Deserialize(d)
+		case schemas.CreateAnycastIpListResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateAnycastIpListResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAnycastIpListMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateAnycastIpList{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAnycastIpList, schemas.CreateAnycastIpListRequest, schemas.CreateAnycastIpListResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateAnycastIpList{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAnycastIpList, schemas.CreateAnycastIpListRequest, schemas.CreateAnycastIpListResult), output: &CreateAnycastIpListOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -150,9 +150,11 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 					CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 					Dimension:          ptr.String("__Dimension__"),
 					Quantity:           ptr.Int32(1),
+					QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 					UsageAllocations: []types.UsageAllocation{
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -165,7 +167,8 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 							},
 						},
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -190,9 +193,11 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 					CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 					Dimension:          ptr.String("__Dimension__"),
 					Quantity:           ptr.Int32(1),
+					QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 					UsageAllocations: []types.UsageAllocation{
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -205,7 +210,8 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 							},
 						},
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -231,9 +237,11 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -246,7 +254,8 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -267,9 +276,11 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -282,7 +293,8 @@ func TestUpdateResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -375,6 +387,9 @@ func TestUpdateResponseSnapshot_ResolveCustomer(t *testing.T) {
 		ProductCode:          ptr.String("__ProductCode__"),
 		CustomerAWSAccountId: ptr.String("__CustomerAWSAccountId__"),
 		LicenseArn:           ptr.String("__LicenseArn__"),
+		Metadata: &types.Metadata{
+			AgreementId: ptr.String("__AgreementId__"),
+		},
 	}
 	proto := awsjson.New11(schemas.AWSMPMeteringService)
 	opSchema := smithy.NewOperationSchema(schemas.ResolveCustomer, schemas.ResolveCustomerResult, schemas.ResolveCustomerResult)

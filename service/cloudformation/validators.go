@@ -310,6 +310,26 @@ func (m *validateOpDeleteStackSet) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteTypePolicy struct {
+}
+
+func (*validateOpDeleteTypePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteTypePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteTypePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteTypePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeChangeSetHooks struct {
 }
 
@@ -710,6 +730,26 @@ func (m *validateOpGetStackPolicy) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetTypePolicy struct {
+}
+
+func (*validateOpGetTypePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetTypePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetTypePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetTypePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpImportStacksToStackSet struct {
 }
 
@@ -950,6 +990,26 @@ func (m *validateOpListStackSetOperations) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutTypePolicy struct {
+}
+
+func (*validateOpPutTypePolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutTypePolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutTypePolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutTypePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRecordHandlerProgress struct {
 }
 
@@ -990,6 +1050,26 @@ func (m *validateOpRegisterType) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRemoveAlias struct {
+}
+
+func (*validateOpRemoveAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRemoveAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RemoveAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRemoveAliasInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRollbackStack struct {
 }
 
@@ -1005,6 +1085,26 @@ func (m *validateOpRollbackStack) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRollbackStackInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSetAlias struct {
+}
+
+func (*validateOpSetAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSetAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SetAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSetAliasInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1250,6 +1350,10 @@ func addOpDeleteStackSetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteStackSet{}, middleware.After)
 }
 
+func addOpDeleteTypePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteTypePolicy{}, middleware.After)
+}
+
 func addOpDescribeChangeSetHooksValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeChangeSetHooks{}, middleware.After)
 }
@@ -1330,6 +1434,10 @@ func addOpGetStackPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetStackPolicy{}, middleware.After)
 }
 
+func addOpGetTypePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetTypePolicy{}, middleware.After)
+}
+
 func addOpImportStacksToStackSetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpImportStacksToStackSet{}, middleware.After)
 }
@@ -1378,6 +1486,10 @@ func addOpListStackSetOperationsValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpListStackSetOperations{}, middleware.After)
 }
 
+func addOpPutTypePolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutTypePolicy{}, middleware.After)
+}
+
 func addOpRecordHandlerProgressValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRecordHandlerProgress{}, middleware.After)
 }
@@ -1386,8 +1498,16 @@ func addOpRegisterTypeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRegisterType{}, middleware.After)
 }
 
+func addOpRemoveAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRemoveAlias{}, middleware.After)
+}
+
 func addOpRollbackStackValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRollbackStack{}, middleware.After)
+}
+
+func addOpSetAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSetAlias{}, middleware.After)
 }
 
 func addOpSetStackPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -1979,6 +2099,24 @@ func validateOpDeleteStackSetInput(v *DeleteStackSetInput) error {
 	}
 }
 
+func validateOpDeleteTypePolicyInput(v *DeleteTypePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteTypePolicyInput"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.TypeName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TypeName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeChangeSetHooksInput(v *DescribeChangeSetHooksInput) error {
 	if v == nil {
 		return nil
@@ -2294,6 +2432,24 @@ func validateOpGetStackPolicyInput(v *GetStackPolicyInput) error {
 	}
 }
 
+func validateOpGetTypePolicyInput(v *GetTypePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetTypePolicyInput"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.TypeName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TypeName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpImportStacksToStackSetInput(v *ImportStacksToStackSetInput) error {
 	if v == nil {
 		return nil
@@ -2493,6 +2649,27 @@ func validateOpListStackSetOperationsInput(v *ListStackSetOperationsInput) error
 	}
 }
 
+func validateOpPutTypePolicyInput(v *PutTypePolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutTypePolicyInput"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.TypeName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TypeName"))
+	}
+	if v.PolicyDocument == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyDocument"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpRecordHandlerProgressInput(v *RecordHandlerProgressInput) error {
 	if v == nil {
 		return nil
@@ -2534,6 +2711,21 @@ func validateOpRegisterTypeInput(v *RegisterTypeInput) error {
 	}
 }
 
+func validateOpRemoveAliasInput(v *RemoveAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RemoveAliasInput"}
+	if v.AliasName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpRollbackStackInput(v *RollbackStackInput) error {
 	if v == nil {
 		return nil
@@ -2541,6 +2733,24 @@ func validateOpRollbackStackInput(v *RollbackStackInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "RollbackStackInput"}
 	if v.StackName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("StackName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSetAliasInput(v *SetAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SetAliasInput"}
+	if v.StackName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StackName"))
+	}
+	if v.AliasName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -275,7 +275,9 @@ func (v *DiscountsBreakdown) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DiscountsBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDiscountsBreakdownAmountList(s, schemas.DiscountsBreakdown_Breakdown, v.Breakdown)
+	if v.Breakdown != nil {
+		serializeDiscountsBreakdownAmountList(s, schemas.DiscountsBreakdown_Breakdown, v.Breakdown)
+	}
 	if v.TotalAmount != nil {
 		s.WriteString(schemas.DiscountsBreakdown_TotalAmount, *v.TotalAmount)
 	}
@@ -346,7 +348,10 @@ func (v *DiscountsBreakdownAmount) Deserialize(d smithy.ShapeDeserializer) error
 // attachment types, and customization settings.
 type EinvoiceDeliveryPreference struct {
 
-	// The method to use for testing the connection to the procurement portal.
+	// The method to use for testing the connection to the procurement portal. For a
+	// CUSTOM preference, this is a placeholder. Set it to PROD_ENV_DOLLAR_TEST ;
+	// TEST_ENV_REPLAY_TEST isn't supported. Amazon Web Services sends one test event
+	// with the e-invoice ID TEST-EINVOICE instead.
 	//
 	// This member is required.
 	ConnectionTestingMethod ConnectionTestingMethod
@@ -356,22 +361,34 @@ type EinvoiceDeliveryPreference struct {
 	// This member is required.
 	EinvoiceDeliveryActivationDate *time.Time
 
-	// The types of e-invoice documents to be delivered.
+	// The types of e-invoice documents to be delivered. A CUSTOM preference doesn't
+	// support AWS_REQUEST_FOR_PAYMENT .
 	//
 	// This member is required.
 	EinvoiceDeliveryDocumentTypes []EinvoiceDeliveryDocumentType
 
-	// The communication protocol to use for e-invoice delivery.
+	// The communication protocol to use for e-invoice delivery. The value depends on
+	// the portal:
+	//
+	//   - For Zip, use Universal Business Language ( UBL ).
+	//
+	//   - For CUSTOM , this is a placeholder. Set it to CXML .
+	//
+	//   - For all other procurement portals, use commerce eXtensible Markup Language
+	//   (cXML).
 	//
 	// This member is required.
 	Protocol Protocol
 
-	// The sources of purchase order data to use for e-invoice generation and delivery.
+	// The sources of purchase order data to use for e-invoice generation and
+	// delivery. A CUSTOM preference doesn't support an entry for
+	// AWS_REQUEST_FOR_PAYMENT .
 	//
 	// This member is required.
 	PurchaseOrderDataSources []PurchaseOrderDataSource
 
-	// The types of attachments to include with the e-invoice delivery.
+	// The types of attachments to include with the e-invoice delivery. Not supported
+	// for a CUSTOM preference.
 	EinvoiceDeliveryAttachmentTypes []EinvoiceDeliveryAttachmentType
 
 	noSmithyDocumentSerde
@@ -390,12 +407,18 @@ func (v *EinvoiceDeliveryPreference) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.EinvoiceDeliveryActivationDate != nil {
 		s.WriteTime(schemas.EinvoiceDeliveryPreference_EinvoiceDeliveryActivationDate, *v.EinvoiceDeliveryActivationDate)
 	}
-	serializeEinvoiceDeliveryAttachmentTypes(s, schemas.EinvoiceDeliveryPreference_EinvoiceDeliveryAttachmentTypes, v.EinvoiceDeliveryAttachmentTypes)
-	serializeEinvoiceDeliveryDocumentTypes(s, schemas.EinvoiceDeliveryPreference_EinvoiceDeliveryDocumentTypes, v.EinvoiceDeliveryDocumentTypes)
+	if v.EinvoiceDeliveryAttachmentTypes != nil {
+		serializeEinvoiceDeliveryAttachmentTypes(s, schemas.EinvoiceDeliveryPreference_EinvoiceDeliveryAttachmentTypes, v.EinvoiceDeliveryAttachmentTypes)
+	}
+	if v.EinvoiceDeliveryDocumentTypes != nil {
+		serializeEinvoiceDeliveryDocumentTypes(s, schemas.EinvoiceDeliveryPreference_EinvoiceDeliveryDocumentTypes, v.EinvoiceDeliveryDocumentTypes)
+	}
 	if v.Protocol != "" {
 		s.WriteString(schemas.EinvoiceDeliveryPreference_Protocol, string(v.Protocol))
 	}
-	serializePurchaseOrderDataSources(s, schemas.EinvoiceDeliveryPreference_PurchaseOrderDataSources, v.PurchaseOrderDataSources)
+	if v.PurchaseOrderDataSources != nil {
+		serializePurchaseOrderDataSources(s, schemas.EinvoiceDeliveryPreference_PurchaseOrderDataSources, v.PurchaseOrderDataSources)
+	}
 }
 func (v *EinvoiceDeliveryPreference) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EinvoiceDeliveryPreference, func(s *smithy.Schema) error {
@@ -525,7 +548,9 @@ func (v *FeesBreakdown) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FeesBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFeesBreakdownAmountList(s, schemas.FeesBreakdown_Breakdown, v.Breakdown)
+	if v.Breakdown != nil {
+		serializeFeesBreakdownAmountList(s, schemas.FeesBreakdown_Breakdown, v.Breakdown)
+	}
 	if v.TotalAmount != nil {
 		s.WriteString(schemas.FeesBreakdown_TotalAmount, *v.TotalAmount)
 	}
@@ -632,10 +657,18 @@ func (v *Filters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Filters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccountIdList(s, schemas.Filters_Accounts, v.Accounts)
-	serializeAccountIdList(s, schemas.Filters_BillSourceAccounts, v.BillSourceAccounts)
-	serializeAccountIdList(s, schemas.Filters_InvoiceReceivers, v.InvoiceReceivers)
-	serializeInvoiceUnitNames(s, schemas.Filters_Names, v.Names)
+	if v.Accounts != nil {
+		serializeAccountIdList(s, schemas.Filters_Accounts, v.Accounts)
+	}
+	if v.BillSourceAccounts != nil {
+		serializeAccountIdList(s, schemas.Filters_BillSourceAccounts, v.BillSourceAccounts)
+	}
+	if v.InvoiceReceivers != nil {
+		serializeAccountIdList(s, schemas.Filters_InvoiceReceivers, v.InvoiceReceivers)
+	}
+	if v.Names != nil {
+		serializeInvoiceUnitNames(s, schemas.Filters_Names, v.Names)
+	}
 }
 func (v *Filters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Filters, func(s *smithy.Schema) error {
@@ -673,8 +706,12 @@ func (v *InvoiceConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InvoiceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEinvoiceDeliveryAttachmentTypes(s, schemas.InvoiceConfiguration_AttachmentTypes, v.AttachmentTypes)
-	serializeEinvoiceDeliveryDocumentTypes(s, schemas.InvoiceConfiguration_DocumentTypes, v.DocumentTypes)
+	if v.AttachmentTypes != nil {
+		serializeEinvoiceDeliveryAttachmentTypes(s, schemas.InvoiceConfiguration_AttachmentTypes, v.AttachmentTypes)
+	}
+	if v.DocumentTypes != nil {
+		serializeEinvoiceDeliveryDocumentTypes(s, schemas.InvoiceConfiguration_DocumentTypes, v.DocumentTypes)
+	}
 }
 func (v *InvoiceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InvoiceConfiguration, func(s *smithy.Schema) error {
@@ -793,7 +830,9 @@ func (v *InvoicePDF) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InvoiceId != nil {
 		s.WriteString(schemas.InvoicePDF_InvoiceId, *v.InvoiceId)
 	}
-	serializeSupplementalDocuments(s, schemas.InvoicePDF_SupplementalDocuments, v.SupplementalDocuments)
+	if v.SupplementalDocuments != nil {
+		serializeSupplementalDocuments(s, schemas.InvoicePDF_SupplementalDocuments, v.SupplementalDocuments)
+	}
 }
 func (v *InvoicePDF) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InvoicePDF, func(s *smithy.Schema) error {
@@ -1098,7 +1137,9 @@ func (v *InvoiceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 		v.BaseCurrencyAmount.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeBillSourceAccountList(s, schemas.InvoiceSummary_BillSourceAccounts, v.BillSourceAccounts)
+	if v.BillSourceAccounts != nil {
+		serializeBillSourceAccountList(s, schemas.InvoiceSummary_BillSourceAccounts, v.BillSourceAccounts)
+	}
 	if v.BillSourceAccountsTotalCount != nil {
 		s.WriteInt32(schemas.InvoiceSummary_BillSourceAccountsTotalCount, *v.BillSourceAccountsTotalCount)
 	}
@@ -1368,8 +1409,12 @@ func (v *InvoiceUnitRule) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InvoiceUnitRule) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRuleAccountIdList(s, schemas.InvoiceUnitRule_BillSourceAccounts, v.BillSourceAccounts)
-	serializeRuleAccountIdList(s, schemas.InvoiceUnitRule_LinkedAccounts, v.LinkedAccounts)
+	if v.BillSourceAccounts != nil {
+		serializeRuleAccountIdList(s, schemas.InvoiceUnitRule_BillSourceAccounts, v.BillSourceAccounts)
+	}
+	if v.LinkedAccounts != nil {
+		serializeRuleAccountIdList(s, schemas.InvoiceUnitRule_LinkedAccounts, v.LinkedAccounts)
+	}
 }
 func (v *InvoiceUnitRule) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InvoiceUnitRule, func(s *smithy.Schema) error {
@@ -1378,6 +1423,41 @@ func (v *InvoiceUnitRule) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeRuleAccountIdList(d, schemas.InvoiceUnitRule_BillSourceAccounts, &v.BillSourceAccounts)
 		case schemas.InvoiceUnitRule_LinkedAccounts:
 			return deserializeRuleAccountIdList(d, schemas.InvoiceUnitRule_LinkedAccounts, &v.LinkedAccounts)
+		}
+		return nil
+	})
+}
+
+// Represents the Amazon Web Services Marketplace PunchOut configuration for a
+// procurement portal preference.
+type MarketplacePunchOutPreference struct {
+
+	// The URL that buyers are redirected to for approval requests in the procurement
+	// portal. This is only supported for Coupa. When provided together with the
+	// procurement portal instance endpoint, its host must match the host of that
+	// endpoint.
+	ApprovalRequestRedirectUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MarketplacePunchOutPreference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MarketplacePunchOutPreference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MarketplacePunchOutPreference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApprovalRequestRedirectUrl != nil {
+		s.WriteString(schemas.MarketplacePunchOutPreference_ApprovalRequestRedirectUrl, *v.ApprovalRequestRedirectUrl)
+	}
+}
+func (v *MarketplacePunchOutPreference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MarketplacePunchOutPreference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MarketplacePunchOutPreference_ApprovalRequestRedirectUrl:
+			v.ApprovalRequestRedirectUrl = new(string)
+			return d.ReadString(schemas.MarketplacePunchOutPreference_ApprovalRequestRedirectUrl, v.ApprovalRequestRedirectUrl)
 		}
 		return nil
 	})
@@ -1509,7 +1589,7 @@ type ProcurementPortalPreference struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the procurement portal.
+	// The supplier identifier in the procurement portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -1520,10 +1600,14 @@ type ProcurementPortalPreference struct {
 	Version *int64
 
 	// List of contact information for portal administrators and technical contacts.
+	// This list is empty for a CUSTOM preference.
 	Contacts []Contact
 
-	// The configuration settings that specify how e-invoices are delivered to the
-	// procurement portal.
+	// The production email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
+
+	// The e-invoice delivery configuration including document types, attachment
+	// types, and customization settings.
 	EinvoiceDeliveryPreference *EinvoiceDeliveryPreference
 
 	// The current status of the e-invoice delivery preference.
@@ -1531,6 +1615,14 @@ type ProcurementPortalPreference struct {
 
 	// The reason for the current e-invoice delivery preference status.
 	EinvoiceDeliveryPreferenceStatusReason *string
+
+	// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// procurement portal preference. Defaults to false .
+	MarketplacePunchOutEnabled *bool
+
+	// The Amazon Web Services Marketplace PunchOut configuration for this procurement
+	// portal preference. This is present when MarketplacePunchOutEnabled is true .
+	MarketplacePunchOutPreference *MarketplacePunchOutPreference
 
 	// The endpoint URL where e-invoices are delivered to the procurement portal.
 	ProcurementPortalInstanceEndpoint *string
@@ -1575,9 +1667,14 @@ func (v *ProcurementPortalPreference) SerializeMembers(s smithy.ShapeSerializer)
 	if v.BuyerIdentifier != nil {
 		s.WriteString(schemas.ProcurementPortalPreference_BuyerIdentifier, *v.BuyerIdentifier)
 	}
-	serializeContacts(s, schemas.ProcurementPortalPreference_Contacts, v.Contacts)
+	if v.Contacts != nil {
+		serializeContacts(s, schemas.ProcurementPortalPreference_Contacts, v.Contacts)
+	}
 	if v.CreateDate != nil {
 		s.WriteTime(schemas.ProcurementPortalPreference_CreateDate, *v.CreateDate)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.EinvoiceDeliveryEnabled != nil {
 		s.WriteBool(schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled, *v.EinvoiceDeliveryEnabled)
@@ -1595,6 +1692,14 @@ func (v *ProcurementPortalPreference) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.LastUpdateDate != nil {
 		s.WriteTime(schemas.ProcurementPortalPreference_LastUpdateDate, *v.LastUpdateDate)
+	}
+	if v.MarketplacePunchOutEnabled != nil {
+		s.WriteBool(schemas.ProcurementPortalPreference_MarketplacePunchOutEnabled, *v.MarketplacePunchOutEnabled)
+	}
+	if v.MarketplacePunchOutPreference != nil {
+		s.WriteStruct(schemas.ProcurementPortalPreference_MarketplacePunchOutPreference)
+		v.MarketplacePunchOutPreference.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {
 		s.WriteString(schemas.ProcurementPortalPreference_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
@@ -1661,6 +1766,9 @@ func (v *ProcurementPortalPreference) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.ProcurementPortalPreference_CreateDate:
 			v.CreateDate = new(time.Time)
 			return d.ReadTime(schemas.ProcurementPortalPreference_CreateDate, v.CreateDate)
+		case schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled:
 			v.EinvoiceDeliveryEnabled = new(bool)
 			return d.ReadBool(schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled, v.EinvoiceDeliveryEnabled)
@@ -1680,6 +1788,12 @@ func (v *ProcurementPortalPreference) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.ProcurementPortalPreference_LastUpdateDate:
 			v.LastUpdateDate = new(time.Time)
 			return d.ReadTime(schemas.ProcurementPortalPreference_LastUpdateDate, v.LastUpdateDate)
+		case schemas.ProcurementPortalPreference_MarketplacePunchOutEnabled:
+			v.MarketplacePunchOutEnabled = new(bool)
+			return d.ReadBool(schemas.ProcurementPortalPreference_MarketplacePunchOutEnabled, v.MarketplacePunchOutEnabled)
+		case schemas.ProcurementPortalPreference_MarketplacePunchOutPreference:
+			v.MarketplacePunchOutPreference = &MarketplacePunchOutPreference{}
+			return v.MarketplacePunchOutPreference.Deserialize(d)
 		case schemas.ProcurementPortalPreference_ProcurementPortalInstanceEndpoint:
 			v.ProcurementPortalInstanceEndpoint = new(string)
 			return d.ReadString(schemas.ProcurementPortalPreference_ProcurementPortalInstanceEndpoint, v.ProcurementPortalInstanceEndpoint)
@@ -1757,8 +1871,12 @@ func (v *ProcurementPortalPreferenceSelector) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *ProcurementPortalPreferenceSelector) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeInvoiceUnitArns(s, schemas.ProcurementPortalPreferenceSelector_InvoiceUnitArns, v.InvoiceUnitArns)
-	serializeSellerOfRecords(s, schemas.ProcurementPortalPreferenceSelector_SellerOfRecords, v.SellerOfRecords)
+	if v.InvoiceUnitArns != nil {
+		serializeInvoiceUnitArns(s, schemas.ProcurementPortalPreferenceSelector_InvoiceUnitArns, v.InvoiceUnitArns)
+	}
+	if v.SellerOfRecords != nil {
+		serializeSellerOfRecords(s, schemas.ProcurementPortalPreferenceSelector_SellerOfRecords, v.SellerOfRecords)
+	}
 }
 func (v *ProcurementPortalPreferenceSelector) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProcurementPortalPreferenceSelector, func(s *smithy.Schema) error {
@@ -1829,7 +1947,7 @@ type ProcurementPortalPreferenceSummary struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the procurement portal.
+	// The supplier identifier in the procurement portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -1845,6 +1963,10 @@ type ProcurementPortalPreferenceSummary struct {
 
 	// The reason for the current e-invoice delivery preference status in this summary.
 	EinvoiceDeliveryPreferenceStatusReason *string
+
+	// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// procurement portal preference. Defaults to false .
+	MarketplacePunchOutEnabled *bool
 
 	// The current status of the purchase order retrieval preference in this summary.
 	PurchaseOrderRetrievalPreferenceStatus ProcurementPortalPreferenceStatus
@@ -1890,6 +2012,9 @@ func (v *ProcurementPortalPreferenceSummary) SerializeMembers(s smithy.ShapeSeri
 	}
 	if v.LastUpdateDate != nil {
 		s.WriteTime(schemas.ProcurementPortalPreferenceSummary_LastUpdateDate, *v.LastUpdateDate)
+	}
+	if v.MarketplacePunchOutEnabled != nil {
+		s.WriteBool(schemas.ProcurementPortalPreferenceSummary_MarketplacePunchOutEnabled, *v.MarketplacePunchOutEnabled)
 	}
 	if v.ProcurementPortalName != "" {
 		s.WriteString(schemas.ProcurementPortalPreferenceSummary_ProcurementPortalName, string(v.ProcurementPortalName))
@@ -1956,6 +2081,9 @@ func (v *ProcurementPortalPreferenceSummary) Deserialize(d smithy.ShapeDeseriali
 		case schemas.ProcurementPortalPreferenceSummary_LastUpdateDate:
 			v.LastUpdateDate = new(time.Time)
 			return d.ReadTime(schemas.ProcurementPortalPreferenceSummary_LastUpdateDate, v.LastUpdateDate)
+		case schemas.ProcurementPortalPreferenceSummary_MarketplacePunchOutEnabled:
+			v.MarketplacePunchOutEnabled = new(bool)
+			return d.ReadBool(schemas.ProcurementPortalPreferenceSummary_MarketplacePunchOutEnabled, v.MarketplacePunchOutEnabled)
 		case schemas.ProcurementPortalPreferenceSummary_ProcurementPortalName:
 			var ev string
 			if err := d.ReadString(schemas.ProcurementPortalPreferenceSummary_ProcurementPortalName, &ev); err != nil {
@@ -2003,7 +2131,9 @@ func (v *ProcurementPortalPreferenceSummary) Deserialize(d smithy.ShapeDeseriali
 // Contains metadata for a supplier configured within a procurement portal.
 type ProcurementPortalSupplier struct {
 
-	// The unique identifier of the supplier within the procurement portal.
+	// The allowlisted supplier identifier in the procurement portal. Use this exact
+	// value as the SupplierIdentifier when you create the procurement portal
+	// preference.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -2343,7 +2473,9 @@ func (v *TaxesBreakdown) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TaxesBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTaxesBreakdownAmountList(s, schemas.TaxesBreakdown_Breakdown, v.Breakdown)
+	if v.Breakdown != nil {
+		serializeTaxesBreakdownAmountList(s, schemas.TaxesBreakdown_Breakdown, v.Breakdown)
+	}
 	if v.TotalAmount != nil {
 		s.WriteString(schemas.TaxesBreakdown_TotalAmount, *v.TotalAmount)
 	}
@@ -2432,11 +2564,14 @@ type TestEnvPreference struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the test environment of the
-	// procurement portal.
+	// Specifies the supplier identifier in the test environment of the procurement
+	// portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
+
+	// The test environment email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
 
 	// The endpoint URL where e-invoices are delivered in the test environment.
 	ProcurementPortalInstanceEndpoint *string
@@ -2463,6 +2598,9 @@ func (v *TestEnvPreference) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.BuyerIdentifier != nil {
 		s.WriteString(schemas.TestEnvPreference_BuyerIdentifier, *v.BuyerIdentifier)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.TestEnvPreference_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {
 		s.WriteString(schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
@@ -2493,6 +2631,9 @@ func (v *TestEnvPreference) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestEnvPreference_BuyerIdentifier:
 			v.BuyerIdentifier = new(string)
 			return d.ReadString(schemas.TestEnvPreference_BuyerIdentifier, v.BuyerIdentifier)
+		case schemas.TestEnvPreference_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.TestEnvPreference_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint:
 			v.ProcurementPortalInstanceEndpoint = new(string)
 			return d.ReadString(schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint, v.ProcurementPortalInstanceEndpoint)
@@ -2536,10 +2677,19 @@ type TestEnvPreferenceInput struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier to use for the supplier in the test environment.
+	// Specifies the supplier identifier in the test environment. The value depends on
+	// the portal:
+	//
+	//   - For Coupa, specify a free-form value.
+	//
+	//   - For all other portals, use the exact SupplierIdentifier that
+	//   ListProcurementPortalSuppliers returns for the test environment.
 	//
 	// This member is required.
 	SupplierIdentifier *string
+
+	// The test environment email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
 
 	// The endpoint URL where e-invoices will be delivered in the test environment.
 	ProcurementPortalInstanceEndpoint *string
@@ -2563,6 +2713,9 @@ func (v *TestEnvPreferenceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.BuyerIdentifier != nil {
 		s.WriteString(schemas.TestEnvPreferenceInput_BuyerIdentifier, *v.BuyerIdentifier)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {
 		s.WriteString(schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
@@ -2590,6 +2743,9 @@ func (v *TestEnvPreferenceInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestEnvPreferenceInput_BuyerIdentifier:
 			v.BuyerIdentifier = new(string)
 			return d.ReadString(schemas.TestEnvPreferenceInput_BuyerIdentifier, v.BuyerIdentifier)
+		case schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint:
 			v.ProcurementPortalInstanceEndpoint = new(string)
 			return d.ReadString(schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint, v.ProcurementPortalInstanceEndpoint)

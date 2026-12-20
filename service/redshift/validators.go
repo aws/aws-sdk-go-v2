@@ -1450,6 +1450,26 @@ func (m *validateOpGetResourcePolicy) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpModifyAccountAttributes struct {
+}
+
+func (*validateOpModifyAccountAttributes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyAccountAttributes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyAccountAttributesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyAccountAttributesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpModifyAquaConfiguration struct {
 }
 
@@ -2458,6 +2478,10 @@ func addOpGetResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetResourcePolicy{}, middleware.After)
 }
 
+func addOpModifyAccountAttributesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyAccountAttributes{}, middleware.After)
+}
+
 func addOpModifyAquaConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyAquaConfiguration{}, middleware.After)
 }
@@ -2600,6 +2624,38 @@ func addOpRotateEncryptionKeyValidationMiddleware(stack *middleware.Stack) error
 
 func addOpUpdatePartnerStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdatePartnerStatus{}, middleware.After)
+}
+
+func validateAccountIdentityConfiguration(v *types.AccountIdentityConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AccountIdentityConfiguration"}
+	if v.IdentityFederation != nil {
+		if err := validateAccountIdentityFederation(v.IdentityFederation); err != nil {
+			invalidParams.AddNested("IdentityFederation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAccountIdentityFederation(v *types.AccountIdentityFederation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AccountIdentityFederation"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateConnect(v *types.Connect) error {
@@ -4300,6 +4356,23 @@ func validateOpGetResourcePolicyInput(v *GetResourcePolicyInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetResourcePolicyInput"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpModifyAccountAttributesInput(v *ModifyAccountAttributesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyAccountAttributesInput"}
+	if v.IdentityConfiguration != nil {
+		if err := validateAccountIdentityConfiguration(v.IdentityConfiguration); err != nil {
+			invalidParams.AddNested("IdentityConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

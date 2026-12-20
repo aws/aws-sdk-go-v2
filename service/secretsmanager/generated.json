@@ -8,15 +8,18 @@
     "files": [
         "api_client.go",
         "api_client_test.go",
+        "api_op_AssociateCrossAccountReplica.go",
         "api_op_BatchGetSecretValue.go",
         "api_op_CancelRotateSecret.go",
         "api_op_CreateSecret.go",
         "api_op_DeleteResourcePolicy.go",
         "api_op_DeleteSecret.go",
         "api_op_DescribeSecret.go",
+        "api_op_DisassociateCrossAccountReplica.go",
         "api_op_GetRandomPassword.go",
         "api_op_GetResourcePolicy.go",
         "api_op_GetSecretValue.go",
+        "api_op_ListResourcePolicies.go",
         "api_op_ListSecretVersionIds.go",
         "api_op_ListSecrets.go",
         "api_op_PutResourcePolicy.go",
@@ -54,7 +57,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/secretsmanager",
     "unstable": false
 }

@@ -1692,6 +1692,37 @@ func TestCheckRequestSnapshot_CreateContactFlow(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateContactFlowAlias(t *testing.T) {
+	input := &CreateContactFlowAliasInput{
+		InstanceId:         ptr.String("__InstanceId__"),
+		Description:        ptr.String("__Description__"),
+		ContactFlowId:      ptr.String("__ContactFlowId__"),
+		ContactFlowVersion: ptr.Int64(1),
+		AliasName:          ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateContactFlowAlias"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateContactFlowModule(t *testing.T) {
 	input := &CreateContactFlowModuleInput{
 		InstanceId:  ptr.String("__InstanceId__"),
@@ -2008,17 +2039,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2027,17 +2071,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2128,17 +2185,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2147,17 +2217,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2210,6 +2293,79 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 							MinScorePercentage:  1.0,
 							MaxScorePercentage:  1.0,
 						},
+					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
 					},
 				},
 			},
@@ -2271,17 +2427,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2290,17 +2459,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2391,17 +2573,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2410,17 +2605,30 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -2474,6 +2682,79 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 							MaxScorePercentage:  1.0,
 						},
 					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
+					},
 				},
 			},
 		},
@@ -2519,7 +2800,8 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 			EligibilityDays: 1,
 		},
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -3498,9 +3780,18 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -3511,6 +3802,30 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 			{
@@ -3625,9 +3940,18 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -3638,6 +3962,30 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 		},
@@ -3805,6 +4153,9 @@ func TestCheckRequestSnapshot_CreateTaskTemplate(t *testing.T) {
 		Description:      ptr.String("__Description__"),
 		ContactFlowId:    ptr.String("__ContactFlowId__"),
 		SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+		ContactHooks: &types.TaskTemplateContactHooks{
+			WrapUpFlowId: ptr.String("__WrapUpFlowId__"),
+		},
 		Constraints: &types.TaskTemplateConstraints{
 			RequiredFields: []types.RequiredFieldInfo{
 				{
@@ -3921,14 +4272,50 @@ func TestCheckRequestSnapshot_CreateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
-		Status:             types.TestCaseStatus("PUBLISHED"),
-		TestCaseId:         ptr.String("__TestCaseId__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
+		Status:     types.TestCaseStatus("PUBLISHED"),
+		TestCaseId: ptr.String("__TestCaseId__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -4453,6 +4840,35 @@ func TestCheckRequestSnapshot_DeactivateEvaluationForm(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteAllEntitySessions(t *testing.T) {
+	input := &DeleteAllEntitySessionsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		EntityId:   ptr.String("__EntityId__"),
+		EntityType: types.SessionEntityType("USER"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAllEntitySessions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAllEntitySessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteAttachedFile(t *testing.T) {
 	input := &DeleteAttachedFileInput{
 		InstanceId:            ptr.String("__InstanceId__"),
@@ -4566,6 +4982,35 @@ func TestCheckRequestSnapshot_DeleteContactFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteContactFlow"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteContactFlowAlias(t *testing.T) {
+	input := &DeleteContactFlowAliasInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		AliasId:       ptr.String("__AliasId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5752,6 +6197,35 @@ func TestCheckRequestSnapshot_DescribeContactFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeContactFlow"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeContactFlowAlias(t *testing.T) {
+	input := &DescribeContactFlowAliasInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		AliasId:       ptr.String("__AliasId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7279,6 +7753,7 @@ func TestCheckRequestSnapshot_GetAttachedFile(t *testing.T) {
 		FileId:                ptr.String("__FileId__"),
 		UrlExpiryInSeconds:    ptr.Int32(1),
 		AssociatedResourceArn: ptr.String("__AssociatedResourceArn__"),
+		UrlContentDisposition: types.ContentDisposition("INLINE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8329,6 +8804,36 @@ func TestCheckRequestSnapshot_ListContactEvaluations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContactEvaluations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListContactFlowAliases(t *testing.T) {
+	input := &ListContactFlowAliasesInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		MaxResults:    ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListContactFlowAliases(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContactFlowAliases"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9456,6 +9961,52 @@ func TestCheckRequestSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.T
 			types.RealTimeContactAnalysisSegmentType("Transcript"),
 			types.RealTimeContactAnalysisSegmentType("Transcript"),
 		},
+		ListFilter: &types.RealTimeContactAnalysisSegmentsFilter{
+			CategoriesAttributeFilter: &types.CategoriesAttributeFilter{
+				OrConditions: []types.CategoriesAttributeAndCondition{
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+				},
+				AndCondition: &types.CategoriesAttributeAndCondition{
+					TagConditions: []types.TagCondition{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9476,6 +10027,36 @@ func TestCheckRequestSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRealtimeContactAnalysisSegmentsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListReplicationFindings(t *testing.T) {
+	input := &ListReplicationFindingsInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListReplicationFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListReplicationFindings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13595,6 +14176,10 @@ func TestCheckRequestSnapshot_StartContactEvaluation(t *testing.T) {
 		InstanceId:       ptr.String("__InstanceId__"),
 		ContactId:        ptr.String("__ContactId__"),
 		EvaluationFormId: ptr.String("__EvaluationFormId__"),
+		ContactParticipant: &types.EvaluationContactParticipant{
+			ContactParticipantRole: types.ContactParticipantRole("AGENT"),
+			ContactParticipantId:   ptr.String("__ContactParticipantId__"),
+		},
 		AutoEvaluationConfiguration: &types.AutoEvaluationConfiguration{
 			Enabled: true,
 		},
@@ -14803,6 +15388,18 @@ func TestCheckRequestSnapshot_UpdateContact(t *testing.T) {
 			Type:    types.EndpointType("TELEPHONE_NUMBER"),
 			Address: ptr.String("__Address__"),
 		},
+		AdditionalRecipients: &types.NullableAdditionalRecipients{
+			CcEmailAddresses: []types.EmailAddressInfo{
+				{
+					EmailAddress: ptr.String("__EmailAddress__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+				},
+				{
+					EmailAddress: ptr.String("__EmailAddress__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -14897,6 +15494,38 @@ func TestCheckRequestSnapshot_UpdateContactEvaluation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateContactEvaluation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateContactFlowAlias(t *testing.T) {
+	input := &UpdateContactFlowAliasInput{
+		InstanceId:         ptr.String("__InstanceId__"),
+		ContactFlowId:      ptr.String("__ContactFlowId__"),
+		AliasId:            ptr.String("__AliasId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		ContactFlowVersion: ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15542,17 +16171,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15561,17 +16203,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15662,17 +16317,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15681,17 +16349,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15744,6 +16425,79 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 							MinScorePercentage:  1.0,
 							MaxScorePercentage:  1.0,
 						},
+					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
 					},
 				},
 			},
@@ -15805,17 +16559,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15824,17 +16591,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15925,17 +16705,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -15944,17 +16737,30 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -16008,6 +16814,79 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 							MaxScorePercentage:  1.0,
 						},
 					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
+					},
 				},
 			},
 		},
@@ -16050,7 +16929,8 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 		AsDraft:     true,
 		ClientToken: ptr.String("__ClientToken__"),
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -16527,6 +17407,41 @@ func TestCheckRequestSnapshot_UpdateNotificationContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateNotificationContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateOutboundEmailContactMessage(t *testing.T) {
+	input := &UpdateOutboundEmailContactMessageInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		ContactId:  ptr.String("__ContactId__"),
+		EmailMessage: &types.UpdateOutboundEmailContent{
+			MessageSourceType: types.UpdateOutboundEmailMessageSourceType("RAW"),
+			RawMessage: &types.UpdateOutboundRawMessage{
+				Body:        ptr.String("__Body__"),
+				ContentType: ptr.String("__ContentType__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateOutboundEmailContactMessage(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateOutboundEmailContactMessage"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -17326,9 +18241,18 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -17339,6 +18263,30 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 			{
@@ -17453,9 +18401,18 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -17466,6 +18423,30 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 		},
@@ -17627,6 +18608,9 @@ func TestCheckRequestSnapshot_UpdateTaskTemplate(t *testing.T) {
 		Description:      ptr.String("__Description__"),
 		ContactFlowId:    ptr.String("__ContactFlowId__"),
 		SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+		ContactHooks: &types.TaskTemplateContactHooks{
+			WrapUpFlowId: ptr.String("__WrapUpFlowId__"),
+		},
 		Constraints: &types.TaskTemplateConstraints{
 			RequiredFields: []types.RequiredFieldInfo{
 				{
@@ -17741,12 +18725,48 @@ func TestCheckRequestSnapshot_UpdateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
 		Name:               ptr.String("__Name__"),
 		Description:        ptr.String("__Description__"),
 		Status:             types.TestCaseStatus("PUBLISHED"),
@@ -17812,6 +18832,18 @@ func TestCheckRequestSnapshot_UpdateTrafficDistribution(t *testing.T) {
 				{
 					Region:     ptr.String("__Region__"),
 					Percentage: 1,
+				},
+			},
+		},
+		ChannelsConfig: &types.ChannelsConfig{
+			Distributions: []types.ChannelsDistribution{
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
 				},
 			},
 		},
@@ -19990,6 +21022,37 @@ func TestUpdateRequestSnapshot_CreateContactFlow(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateContactFlowAlias(t *testing.T) {
+	input := &CreateContactFlowAliasInput{
+		InstanceId:         ptr.String("__InstanceId__"),
+		Description:        ptr.String("__Description__"),
+		ContactFlowId:      ptr.String("__ContactFlowId__"),
+		ContactFlowVersion: ptr.Int64(1),
+		AliasName:          ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateContactFlowAlias"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateContactFlowModule(t *testing.T) {
 	input := &CreateContactFlowModuleInput{
 		InstanceId:  ptr.String("__InstanceId__"),
@@ -20306,17 +21369,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20325,17 +21401,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20426,17 +21515,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20445,17 +21547,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20508,6 +21623,79 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 							MinScorePercentage:  1.0,
 							MaxScorePercentage:  1.0,
 						},
+					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
 					},
 				},
 			},
@@ -20569,17 +21757,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20588,17 +21789,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20689,17 +21903,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20708,17 +21935,30 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -20772,6 +22012,79 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 							MaxScorePercentage:  1.0,
 						},
 					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
+					},
 				},
 			},
 		},
@@ -20817,7 +22130,8 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 			EligibilityDays: 1,
 		},
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -21796,9 +23110,18 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -21809,6 +23132,30 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 			{
@@ -21923,9 +23270,18 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -21936,6 +23292,30 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 		},
@@ -22103,6 +23483,9 @@ func TestUpdateRequestSnapshot_CreateTaskTemplate(t *testing.T) {
 		Description:      ptr.String("__Description__"),
 		ContactFlowId:    ptr.String("__ContactFlowId__"),
 		SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+		ContactHooks: &types.TaskTemplateContactHooks{
+			WrapUpFlowId: ptr.String("__WrapUpFlowId__"),
+		},
 		Constraints: &types.TaskTemplateConstraints{
 			RequiredFields: []types.RequiredFieldInfo{
 				{
@@ -22219,14 +23602,50 @@ func TestUpdateRequestSnapshot_CreateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
-		Status:             types.TestCaseStatus("PUBLISHED"),
-		TestCaseId:         ptr.String("__TestCaseId__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
+		Status:     types.TestCaseStatus("PUBLISHED"),
+		TestCaseId: ptr.String("__TestCaseId__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -22751,6 +24170,35 @@ func TestUpdateRequestSnapshot_DeactivateEvaluationForm(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteAllEntitySessions(t *testing.T) {
+	input := &DeleteAllEntitySessionsInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		EntityId:   ptr.String("__EntityId__"),
+		EntityType: types.SessionEntityType("USER"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAllEntitySessions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAllEntitySessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteAttachedFile(t *testing.T) {
 	input := &DeleteAttachedFileInput{
 		InstanceId:            ptr.String("__InstanceId__"),
@@ -22864,6 +24312,35 @@ func TestUpdateRequestSnapshot_DeleteContactFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteContactFlow"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteContactFlowAlias(t *testing.T) {
+	input := &DeleteContactFlowAliasInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		AliasId:       ptr.String("__AliasId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -24050,6 +25527,35 @@ func TestUpdateRequestSnapshot_DescribeContactFlow(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeContactFlow"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeContactFlowAlias(t *testing.T) {
+	input := &DescribeContactFlowAliasInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		AliasId:       ptr.String("__AliasId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -25577,6 +27083,7 @@ func TestUpdateRequestSnapshot_GetAttachedFile(t *testing.T) {
 		FileId:                ptr.String("__FileId__"),
 		UrlExpiryInSeconds:    ptr.Int32(1),
 		AssociatedResourceArn: ptr.String("__AssociatedResourceArn__"),
+		UrlContentDisposition: types.ContentDisposition("INLINE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -26627,6 +28134,36 @@ func TestUpdateRequestSnapshot_ListContactEvaluations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContactEvaluations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListContactFlowAliases(t *testing.T) {
+	input := &ListContactFlowAliasesInput{
+		InstanceId:    ptr.String("__InstanceId__"),
+		ContactFlowId: ptr.String("__ContactFlowId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		MaxResults:    ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListContactFlowAliases(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContactFlowAliases"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -27754,6 +29291,52 @@ func TestUpdateRequestSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.
 			types.RealTimeContactAnalysisSegmentType("Transcript"),
 			types.RealTimeContactAnalysisSegmentType("Transcript"),
 		},
+		ListFilter: &types.RealTimeContactAnalysisSegmentsFilter{
+			CategoriesAttributeFilter: &types.CategoriesAttributeFilter{
+				OrConditions: []types.CategoriesAttributeAndCondition{
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+					{
+						TagConditions: []types.TagCondition{
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+							{
+								TagKey:   ptr.String("__TagKey__"),
+								TagValue: ptr.String("__TagValue__"),
+							},
+						},
+					},
+				},
+				AndCondition: &types.CategoriesAttributeAndCondition{
+					TagConditions: []types.TagCondition{
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+						{
+							TagKey:   ptr.String("__TagKey__"),
+							TagValue: ptr.String("__TagValue__"),
+						},
+					},
+				},
+				TagCondition: &types.TagCondition{
+					TagKey:   ptr.String("__TagKey__"),
+					TagValue: ptr.String("__TagValue__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -27774,6 +29357,36 @@ func TestUpdateRequestSnapshot_ListRealtimeContactAnalysisSegmentsV2(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRealtimeContactAnalysisSegmentsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListReplicationFindings(t *testing.T) {
+	input := &ListReplicationFindingsInput{
+		InstanceId:   ptr.String("__InstanceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListReplicationFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListReplicationFindings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -31893,6 +33506,10 @@ func TestUpdateRequestSnapshot_StartContactEvaluation(t *testing.T) {
 		InstanceId:       ptr.String("__InstanceId__"),
 		ContactId:        ptr.String("__ContactId__"),
 		EvaluationFormId: ptr.String("__EvaluationFormId__"),
+		ContactParticipant: &types.EvaluationContactParticipant{
+			ContactParticipantRole: types.ContactParticipantRole("AGENT"),
+			ContactParticipantId:   ptr.String("__ContactParticipantId__"),
+		},
 		AutoEvaluationConfiguration: &types.AutoEvaluationConfiguration{
 			Enabled: true,
 		},
@@ -33101,6 +34718,18 @@ func TestUpdateRequestSnapshot_UpdateContact(t *testing.T) {
 			Type:    types.EndpointType("TELEPHONE_NUMBER"),
 			Address: ptr.String("__Address__"),
 		},
+		AdditionalRecipients: &types.NullableAdditionalRecipients{
+			CcEmailAddresses: []types.EmailAddressInfo{
+				{
+					EmailAddress: ptr.String("__EmailAddress__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+				},
+				{
+					EmailAddress: ptr.String("__EmailAddress__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -33195,6 +34824,38 @@ func TestUpdateRequestSnapshot_UpdateContactEvaluation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateContactEvaluation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateContactFlowAlias(t *testing.T) {
+	input := &UpdateContactFlowAliasInput{
+		InstanceId:         ptr.String("__InstanceId__"),
+		ContactFlowId:      ptr.String("__ContactFlowId__"),
+		AliasId:            ptr.String("__AliasId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		ContactFlowVersion: ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateContactFlowAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateContactFlowAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33840,17 +35501,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -33859,17 +35533,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -33960,17 +35647,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -33979,17 +35679,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -34042,6 +35755,79 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 							MinScorePercentage:  1.0,
 							MaxScorePercentage:  1.0,
 						},
+					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
 					},
 				},
 			},
@@ -34103,17 +35889,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -34122,17 +35921,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -34223,17 +36035,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -34242,17 +36067,30 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 											&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
 												Value: types.EvaluationFormItemEnablementExpression{
 													Source: &types.EvaluationFormItemEnablementSource{
-														Type:  types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
-														RefId: ptr.String("__RefId__"),
+														Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+														RefId:                   ptr.String("__RefId__"),
+														ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+														ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+														SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+														EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+														AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
 													},
 													Values: []types.EvaluationFormItemEnablementSourceValue{
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 														{
-															Type:  types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
-															RefId: ptr.String("__RefId__"),
+															Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+															RefId:         ptr.String("__RefId__"),
+															StringValue:   ptr.String("__StringValue__"),
+															NumericValue:  ptr.Float64(1.0),
+															BooleanValue:  ptr.Bool(true),
+															DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 														},
 													},
 													Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
@@ -34306,6 +36144,79 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 							MaxScorePercentage:  1.0,
 						},
 					},
+					Enablement: &types.EvaluationFormItemEnablementConfiguration{
+						Condition: &types.EvaluationFormItemEnablementCondition{
+							Operands: []types.EvaluationFormItemEnablementConditionOperand{
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+								&types.EvaluationFormItemEnablementConditionOperandMemberExpression{
+									Value: types.EvaluationFormItemEnablementExpression{
+										Source: &types.EvaluationFormItemEnablementSource{
+											Type:                    types.EvaluationFormItemEnablementSourceType("QUESTION_REF_ID"),
+											RefId:                   ptr.String("__RefId__"),
+											ContactField:            types.EvaluationFormContactField("CATEGORIES"),
+											ContactAttributeKey:     ptr.String("__ContactAttributeKey__"),
+											SegmentAttributeKey:     ptr.String("__SegmentAttributeKey__"),
+											EvaluationMetadataField: types.EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"),
+											AiMetricsField:          types.EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"),
+										},
+										Values: []types.EvaluationFormItemEnablementSourceValue{
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+											{
+												Type:          types.EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID"),
+												RefId:         ptr.String("__RefId__"),
+												StringValue:   ptr.String("__StringValue__"),
+												NumericValue:  ptr.Float64(1.0),
+												BooleanValue:  ptr.Bool(true),
+												DateTimeValue: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+											},
+										},
+										Comparator: types.EvaluationFormItemSourceValuesComparator("IN"),
+									},
+								},
+							},
+							Operator: types.EvaluationFormItemEnablementOperator("OR"),
+						},
+						Action:        types.EvaluationFormItemEnablementAction("DISABLE"),
+						DefaultAction: types.EvaluationFormItemEnablementAction("DISABLE"),
+					},
 				},
 			},
 		},
@@ -34348,7 +36259,8 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 		AsDraft:     true,
 		ClientToken: ptr.String("__ClientToken__"),
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -34825,6 +36737,41 @@ func TestUpdateRequestSnapshot_UpdateNotificationContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateNotificationContent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateOutboundEmailContactMessage(t *testing.T) {
+	input := &UpdateOutboundEmailContactMessageInput{
+		InstanceId: ptr.String("__InstanceId__"),
+		ContactId:  ptr.String("__ContactId__"),
+		EmailMessage: &types.UpdateOutboundEmailContent{
+			MessageSourceType: types.UpdateOutboundEmailMessageSourceType("RAW"),
+			RawMessage: &types.UpdateOutboundRawMessage{
+				Body:        ptr.String("__Body__"),
+				ContentType: ptr.String("__ContentType__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateOutboundEmailContactMessage(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateOutboundEmailContactMessage"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -35624,9 +37571,18 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -35637,6 +37593,30 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 			{
@@ -35751,9 +37731,18 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 						TargetSlaMinutes: ptr.Int64(1),
 					},
 				},
-				EndAssociatedTasksAction: &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedTasksAction:  &types.EndAssociatedTasksActionDefinition{},
+				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -35764,6 +37753,30 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 							Identifier: ptr.String("__Identifier__"),
 						},
 					},
+				},
+				SendInAppNotificationAction: &types.SendInAppNotificationActionDefinition{
+					Content: map[string]string{
+						"key0": "__Value__",
+					},
+					Recipient: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Exclusion: &types.NotificationRecipientType{
+						UserTags: map[string]string{
+							"key0": "__Value__",
+						},
+						UserIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Priority: types.ConfigurableNotificationPriority("HIGH"),
 				},
 			},
 		},
@@ -35925,6 +37938,9 @@ func TestUpdateRequestSnapshot_UpdateTaskTemplate(t *testing.T) {
 		Description:      ptr.String("__Description__"),
 		ContactFlowId:    ptr.String("__ContactFlowId__"),
 		SelfAssignFlowId: ptr.String("__SelfAssignFlowId__"),
+		ContactHooks: &types.TaskTemplateContactHooks{
+			WrapUpFlowId: ptr.String("__WrapUpFlowId__"),
+		},
 		Constraints: &types.TaskTemplateConstraints{
 			RequiredFields: []types.RequiredFieldInfo{
 				{
@@ -36039,12 +38055,48 @@ func TestUpdateRequestSnapshot_UpdateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
 		Name:               ptr.String("__Name__"),
 		Description:        ptr.String("__Description__"),
 		Status:             types.TestCaseStatus("PUBLISHED"),
@@ -36110,6 +38162,18 @@ func TestUpdateRequestSnapshot_UpdateTrafficDistribution(t *testing.T) {
 				{
 					Region:     ptr.String("__Region__"),
 					Percentage: 1,
+				},
+			},
+		},
+		ChannelsConfig: &types.ChannelsConfig{
+			Distributions: []types.ChannelsDistribution{
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
+				},
+				{
+					Region:  ptr.String("__Region__"),
+					Enabled: true,
 				},
 			},
 		},

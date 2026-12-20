@@ -4,8788 +4,6960 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
+	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateOriginationIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CarrierLookup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierLookup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateConfigurationSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateConfigurationSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEventDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateEventDestination",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateNotifyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateNotifyConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateOptOutList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateOptOutList",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreatePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRcsAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRcsAgent",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRegistrationAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAssociation",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRegistrationAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRegistrationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVerifiedDestinationNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateVerifiedDestinationNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAccountDefaultProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteAccountDefaultProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteConfigurationSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteConfigurationSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDefaultMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultMessageType",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDefaultSenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultSenderId",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEventDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteEventDestination",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteKeyword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteKeyword",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMediaMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteMediaMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteNotifyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteNotifyMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOptedOutNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptedOutNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOptOutList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptOutList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeletePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeletePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProtectConfigurationRuleSetNumberOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfigurationRuleSetNumberOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRcsAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsAgent",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRcsMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRegistrationAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRegistrationFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationFieldValue",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteTextMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteTextMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVerifiedDestinationNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVerifiedDestinationNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVoiceMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVoiceMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccountAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccountLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountLimits",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeConfigurationSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeConfigurationSets",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeKeywords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeKeywords",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeNotifyConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeNotifyTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyTemplates",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeOptedOutNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptedOutNumbers",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeOptOutLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptOutLists",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePhoneNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePhoneNumbers",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePools",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeProtectConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeProtectConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRcsAgentCountryLaunchStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgentCountryLaunchStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRcsAgents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgents",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationAttachments",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationFieldDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationFieldValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldValues",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrations",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationSectionDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationSectionDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationTypeDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationTypeDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRegistrationVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSenderIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSenderIds",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSpendLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSpendLimits",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeVerifiedDestinationNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeVerifiedDestinationNumbers",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateOriginationIdentity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DiscardRegistrationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DiscardRegistrationVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetProtectConfigurationCountryRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetProtectConfigurationCountryRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAvailablePhoneNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListAvailablePhoneNumbers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListNotifyCountries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListNotifyCountries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPoolOriginationIdentities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListPoolOriginationIdentities",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListProtectConfigurationRuleSetNumberOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListProtectConfigurationRuleSetNumberOverrides",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRegistrationAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListRegistrationAssociations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutKeyword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutKeyword",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutMessageFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutMessageFeedback",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutOptedOutNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutOptedOutNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutProtectConfigurationRuleSetNumberOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutProtectConfigurationRuleSetNumberOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutRegistrationFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutRegistrationFieldValue",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ReleasePhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleasePhoneNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var ReleaseSenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleaseSenderId",
-}, smithy.ShapeTypeOperation, 0)
-
-var RequestPhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestPhoneNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var RequestSenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestSenderId",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendDestinationNumberVerificationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendDestinationNumberVerificationCode",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendMediaMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendMediaMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendNotifyTextMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyTextMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendNotifyVoiceMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyVoiceMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendRcsMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendRcsMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendTextMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendTextMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendVoiceMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendVoiceMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetAccountDefaultProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetAccountDefaultProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetDefaultMessageFeedbackEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageFeedbackEnabled",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetDefaultMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageType",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetDefaultSenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultSenderId",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetMediaMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetMediaMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetNotifyMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetNotifyMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetRcsMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetRcsMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetTextMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetTextMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var SetVoiceMessageSpendLimitOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetVoiceMessageSpendLimitOverride",
-}, smithy.ShapeTypeOperation, 0)
-
-var SubmitRegistrationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SubmitRegistrationVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEventDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateEventDestination",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateNotifyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateNotifyConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePhoneNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProtectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProtectConfigurationCountryRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfigurationCountryRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRcsAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateRcsAgent",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateSenderId",
-}, smithy.ShapeTypeOperation, 0)
-
-var VerifyDestinationNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifyDestinationNumber",
-}, smithy.ShapeTypeOperation, 0)
-
-var _PinpointSMSVoiceV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PinpointSMSVoiceV2",
-}, smithy.ShapeTypeService, 0)
-
-var PinpointSMSVoiceV2 = smithy.NewServiceSchema(_PinpointSMSVoiceV2, "2022-03-31")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2)
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessDeniedException_Reason *smithy.Schema
-
-var _AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var AccountAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var AccountAttribute_Name *smithy.Schema
-
-var AccountAttribute_Value *smithy.Schema
-
-var _AccountAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _AccountAttributeList_member *smithy.Schema
-
-var _AccountAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var AccountLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountLimit",
-}, smithy.ShapeTypeStructure, 3)
-var AccountLimit_Name *smithy.Schema
-
-var AccountLimit_Used *smithy.Schema
-
-var AccountLimit_Max *smithy.Schema
-
-var _AccountLimitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountLimitList",
-}, smithy.ShapeTypeList, 1)
-var _AccountLimitList_member *smithy.Schema
-
-var _AccountLimitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AccountLimitName",
-}, smithy.ShapeTypeString, 0)
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _AttachmentBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AttachmentBody",
-}, smithy.ShapeTypeBlob, 0)
-
-var _AttachmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AttachmentStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _AttachmentUploadErrorReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AttachmentUploadErrorReason",
-}, smithy.ShapeTypeString, 0)
-
-var _AttachmentUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AttachmentUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailablePhoneNumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AvailablePhoneNumberList",
-}, smithy.ShapeTypeList, 1)
-var _AvailablePhoneNumberList_member *smithy.Schema
-
-var _CarrierLookupInputPhoneNumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierLookupInputPhoneNumberType",
-}, smithy.ShapeTypeString, 0)
-
-var _CarrierStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierStatus",
-}, smithy.ShapeTypeString, 0)
-
-var CarrierStatusInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierStatusInformation",
-}, smithy.ShapeTypeStructure, 2)
-var CarrierStatusInformation_CarrierName *smithy.Schema
-
-var CarrierStatusInformation_Status *smithy.Schema
-
-var _CarrierStatusInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierStatusInformationList",
-}, smithy.ShapeTypeList, 1)
-var _CarrierStatusInformationList_member *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchLogsDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CloudWatchLogsDestination",
-}, smithy.ShapeTypeStructure, 2)
-var CloudWatchLogsDestination_IamRoleArn *smithy.Schema
-
-var CloudWatchLogsDestination_LogGroupArn *smithy.Schema
-
-var ConditionalBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionalBehavior",
-}, smithy.ShapeTypeStructure, 2)
-var ConditionalBehavior_Rules *smithy.Schema
-
-var ConditionalBehavior_DefaultBehavior *smithy.Schema
-
-var _ConditionalFieldBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionalFieldBehavior",
-}, smithy.ShapeTypeString, 0)
-
-var ConditionalRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionalRule",
-}, smithy.ShapeTypeStructure, 3)
-var ConditionalRule_Conditions *smithy.Schema
-
-var ConditionalRule_RuleBehavior *smithy.Schema
-
-var ConditionalRule_ConditionalValidation *smithy.Schema
-
-var _ConditionalRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionalRuleList",
-}, smithy.ShapeTypeList, 1)
-var _ConditionalRuleList_member *smithy.Schema
-
-var ConditionalValidation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionalValidation",
-}, smithy.ShapeTypeStructure, 4)
-var ConditionalValidation_MinLength *smithy.Schema
-
-var ConditionalValidation_MaxLength *smithy.Schema
-
-var ConditionalValidation_Pattern *smithy.Schema
-
-var ConditionalValidation_AllowedValues *smithy.Schema
-
-var _ConditionOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionOperator",
-}, smithy.ShapeTypeString, 0)
-
-var _ConditionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ConditionValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConditionValueList",
-}, smithy.ShapeTypeList, 1)
-var _ConditionValueList_member *smithy.Schema
-
-var ConfigurationSetFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurationSetFilter_Name *smithy.Schema
-
-var ConfigurationSetFilter_Values *smithy.Schema
-
-var _ConfigurationSetFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationSetFilterList_member *smithy.Schema
-
-var _ConfigurationSetFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var ConfigurationSetInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetInformation",
-}, smithy.ShapeTypeStructure, 8)
-var ConfigurationSetInformation_ConfigurationSetArn *smithy.Schema
-
-var ConfigurationSetInformation_ConfigurationSetName *smithy.Schema
-
-var ConfigurationSetInformation_EventDestinations *smithy.Schema
-
-var ConfigurationSetInformation_DefaultMessageType *smithy.Schema
-
-var ConfigurationSetInformation_DefaultSenderId *smithy.Schema
-
-var ConfigurationSetInformation_DefaultMessageFeedbackEnabled *smithy.Schema
-
-var ConfigurationSetInformation_CreatedTimestamp *smithy.Schema
-
-var ConfigurationSetInformation_ProtectConfigurationId *smithy.Schema
-
-var _ConfigurationSetInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetInformationList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationSetInformationList_member *smithy.Schema
-
-var _ConfigurationSetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetName",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfigurationSetNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetNameList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationSetNameList_member *smithy.Schema
-
-var _ConfigurationSetNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConfigurationSetNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4)
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_Reason *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var _ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _ContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ContextMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ContextMap",
-}, smithy.ShapeTypeMap, 2)
-var _ContextMap_key *smithy.Schema
-
-var _ContextMap_value *smithy.Schema
-
-var _ContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var _CountryLaunchStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatus",
-}, smithy.ShapeTypeString, 0)
-
-var CountryLaunchStatusFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatusFilter",
-}, smithy.ShapeTypeStructure, 2)
-var CountryLaunchStatusFilter_Name *smithy.Schema
-
-var CountryLaunchStatusFilter_Values *smithy.Schema
-
-var _CountryLaunchStatusFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatusFilterList",
-}, smithy.ShapeTypeList, 1)
-var _CountryLaunchStatusFilterList_member *smithy.Schema
-
-var _CountryLaunchStatusFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatusFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var CountryLaunchStatusInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatusInformation",
-}, smithy.ShapeTypeStructure, 5)
-var CountryLaunchStatusInformation_IsoCountryCode *smithy.Schema
-
-var CountryLaunchStatusInformation_Status *smithy.Schema
-
-var CountryLaunchStatusInformation_RcsPlatformId *smithy.Schema
-
-var CountryLaunchStatusInformation_RegistrationId *smithy.Schema
-
-var CountryLaunchStatusInformation_CarrierStatus *smithy.Schema
-
-var _CountryLaunchStatusInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CountryLaunchStatusInformationList",
-}, smithy.ShapeTypeList, 1)
-var _CountryLaunchStatusInformationList_member *smithy.Schema
-
-var _DeliveryStreamArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeliveryStreamArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationCountryParameterKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DestinationCountryParameterKey",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationCountryParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DestinationCountryParameters",
-}, smithy.ShapeTypeMap, 2)
-var _DestinationCountryParameters_key *smithy.Schema
-
-var _DestinationCountryParameters_value *smithy.Schema
-
-var _DestinationCountryParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DestinationCountryParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DestinationPhoneNumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DestinationPhoneNumberList",
-}, smithy.ShapeTypeList, 1)
-var _DestinationPhoneNumberList_member *smithy.Schema
-
-var _DialingCountryCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DialingCountryCodeType",
-}, smithy.ShapeTypeString, 0)
-
-var _E164PhoneNumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "E164PhoneNumberType",
-}, smithy.ShapeTypeString, 0)
-
-var EventDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "EventDestination",
-}, smithy.ShapeTypeStructure, 6)
-var EventDestination_EventDestinationName *smithy.Schema
-
-var EventDestination_Enabled *smithy.Schema
-
-var EventDestination_MatchingEventTypes *smithy.Schema
-
-var EventDestination_CloudWatchLogsDestination *smithy.Schema
-
-var EventDestination_KinesisFirehoseDestination *smithy.Schema
-
-var EventDestination_SnsDestination *smithy.Schema
-
-var _EventDestinationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "EventDestinationList",
-}, smithy.ShapeTypeList, 1)
-var _EventDestinationList_member *smithy.Schema
-
-var _EventDestinationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "EventDestinationName",
-}, smithy.ShapeTypeString, 0)
-
-var _EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "EventType",
-}, smithy.ShapeTypeString, 0)
-
-var _EventTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "EventTypeList",
-}, smithy.ShapeTypeList, 1)
-var _EventTypeList_member *smithy.Schema
-
-var FieldCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldCondition",
-}, smithy.ShapeTypeStructure, 3)
-var FieldCondition_DependsOnFieldPath *smithy.Schema
-
-var FieldCondition_Operator *smithy.Schema
-
-var FieldCondition_Values *smithy.Schema
-
-var _FieldConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldConditionList",
-}, smithy.ShapeTypeList, 1)
-var _FieldConditionList_member *smithy.Schema
-
-var _FieldPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldPath",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldPathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldPathList",
-}, smithy.ShapeTypeList, 1)
-var _FieldPathList_member *smithy.Schema
-
-var _FieldRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldRequirement",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FieldType",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "FilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValueList_member *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArnOrUnset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "IamRoleArnOrUnset",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2)
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RequestId *smithy.Schema
-
-var _IsoCountryCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "IsoCountryCode",
-}, smithy.ShapeTypeString, 0)
-
-var _IsoCountryCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "IsoCountryCodeList",
-}, smithy.ShapeTypeList, 1)
-var _IsoCountryCodeList_member *smithy.Schema
-
-var _Keyword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "Keyword",
-}, smithy.ShapeTypeString, 0)
-
-var _KeywordAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordAction",
-}, smithy.ShapeTypeString, 0)
-
-var KeywordFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordFilter",
-}, smithy.ShapeTypeStructure, 2)
-var KeywordFilter_Name *smithy.Schema
-
-var KeywordFilter_Values *smithy.Schema
-
-var _KeywordFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordFilterList",
-}, smithy.ShapeTypeList, 1)
-var _KeywordFilterList_member *smithy.Schema
-
-var _KeywordFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var KeywordInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordInformation",
-}, smithy.ShapeTypeStructure, 3)
-var KeywordInformation_Keyword *smithy.Schema
-
-var KeywordInformation_KeywordMessage *smithy.Schema
-
-var KeywordInformation_KeywordAction *smithy.Schema
-
-var _KeywordInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordInformationList",
-}, smithy.ShapeTypeList, 1)
-var _KeywordInformationList_member *smithy.Schema
-
-var _KeywordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordList",
-}, smithy.ShapeTypeList, 1)
-var _KeywordList_member *smithy.Schema
-
-var _KeywordMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KeywordMessage",
-}, smithy.ShapeTypeString, 0)
-
-var KinesisFirehoseDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "KinesisFirehoseDestination",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisFirehoseDestination_IamRoleArn *smithy.Schema
-
-var KinesisFirehoseDestination_DeliveryStreamArn *smithy.Schema
-
-var _LanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "LanguageCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ListAvailablePhoneNumbersMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListAvailablePhoneNumbersMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListProtectConfigurationRuleSetNumberOverrideFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListProtectConfigurationRuleSetNumberOverrideFilter",
-}, smithy.ShapeTypeList, 1)
-var _ListProtectConfigurationRuleSetNumberOverrideFilter_member *smithy.Schema
-
-var _LogGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "LogGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LongMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "LongMap",
-}, smithy.ShapeTypeMap, 2)
-var _LongMap_key *smithy.Schema
-
-var _LongMap_value *smithy.Schema
-
-var _MaxPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MaxPrice",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MCCType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MCCType",
-}, smithy.ShapeTypeString, 0)
-
-var _MediaMessageOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MediaMessageOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var _MediaUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MediaUrlList",
-}, smithy.ShapeTypeList, 1)
-var _MediaUrlList_member *smithy.Schema
-
-var _MediaUrlValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MediaUrlValue",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageFeedbackStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MessageFeedbackStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MessageId",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MessageType",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MessageTypeList",
-}, smithy.ShapeTypeList, 1)
-var _MessageTypeList_member *smithy.Schema
-
-var MessagingLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MessagingLimits",
-}, smithy.ShapeTypeStructure, 2)
-var MessagingLimits_RateLimits *smithy.Schema
-
-var MessagingLimits_DailyMessageCaps *smithy.Schema
-
-var _MNCType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MNCType",
-}, smithy.ShapeTypeString, 0)
-
-var _MonthlyLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "MonthlyLimit",
-}, smithy.ShapeTypeLong, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NonEmptyTagList",
-}, smithy.ShapeTypeList, 1)
-var _NonEmptyTagList_member *smithy.Schema
-
-var _NotifyConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyConfigurationDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var NotifyConfigurationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var NotifyConfigurationFilter_Name *smithy.Schema
-
-var NotifyConfigurationFilter_Values *smithy.Schema
-
-var _NotifyConfigurationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyConfigurationFilterList_member *smithy.Schema
-
-var _NotifyConfigurationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationId",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyConfigurationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationIdList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyConfigurationIdList_member *smithy.Schema
-
-var _NotifyConfigurationIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var NotifyConfigurationInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationInformation",
-}, smithy.ShapeTypeStructure, 14)
-var NotifyConfigurationInformation_NotifyConfigurationArn *smithy.Schema
-
-var NotifyConfigurationInformation_NotifyConfigurationId *smithy.Schema
-
-var NotifyConfigurationInformation_DisplayName *smithy.Schema
-
-var NotifyConfigurationInformation_UseCase *smithy.Schema
-
-var NotifyConfigurationInformation_DefaultTemplateId *smithy.Schema
-
-var NotifyConfigurationInformation_PoolId *smithy.Schema
-
-var NotifyConfigurationInformation_EnabledCountries *smithy.Schema
-
-var NotifyConfigurationInformation_EnabledChannels *smithy.Schema
-
-var NotifyConfigurationInformation_Tier *smithy.Schema
-
-var NotifyConfigurationInformation_TierUpgradeStatus *smithy.Schema
-
-var NotifyConfigurationInformation_Status *smithy.Schema
-
-var NotifyConfigurationInformation_RejectionReason *smithy.Schema
-
-var NotifyConfigurationInformation_DeletionProtectionEnabled *smithy.Schema
-
-var NotifyConfigurationInformation_CreatedTimestamp *smithy.Schema
-
-var _NotifyConfigurationInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationInformationList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyConfigurationInformationList_member *smithy.Schema
-
-var _NotifyConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyConfigurationTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationTier",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyConfigurationTierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationTierList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyConfigurationTierList_member *smithy.Schema
-
-var _NotifyConfigurationUseCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyConfigurationUseCase",
-}, smithy.ShapeTypeString, 0)
-
-var NotifyCountryInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyCountryInformation",
-}, smithy.ShapeTypeStructure, 6)
-var NotifyCountryInformation_IsoCountryCode *smithy.Schema
-
-var NotifyCountryInformation_CountryName *smithy.Schema
-
-var NotifyCountryInformation_SupportedChannels *smithy.Schema
-
-var NotifyCountryInformation_SupportedUseCases *smithy.Schema
-
-var NotifyCountryInformation_SupportedTiers *smithy.Schema
-
-var NotifyCountryInformation_CustomerOwnedIdentityRequired *smithy.Schema
-
-var _NotifyCountryInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyCountryInformationList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyCountryInformationList_member *smithy.Schema
-
-var _NotifyEnabledChannelsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyEnabledChannelsList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyEnabledChannelsList_member *smithy.Schema
-
-var _NotifyLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyLanguageCode",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyPoolIdOrUnset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyPoolIdOrUnset",
-}, smithy.ShapeTypeString, 0)
-
-var NotifyTemplateFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateFilter",
-}, smithy.ShapeTypeStructure, 2)
-var NotifyTemplateFilter_Name *smithy.Schema
-
-var NotifyTemplateFilter_Values *smithy.Schema
-
-var _NotifyTemplateFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateFilterList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyTemplateFilterList_member *smithy.Schema
-
-var _NotifyTemplateFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyTemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyTemplateIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateIdList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyTemplateIdList_member *smithy.Schema
-
-var NotifyTemplateInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateInformation",
-}, smithy.ShapeTypeStructure, 12)
-var NotifyTemplateInformation_TemplateId *smithy.Schema
-
-var NotifyTemplateInformation_Version *smithy.Schema
-
-var NotifyTemplateInformation_TemplateType *smithy.Schema
-
-var NotifyTemplateInformation_Channels *smithy.Schema
-
-var NotifyTemplateInformation_TierAccess *smithy.Schema
-
-var NotifyTemplateInformation_Status *smithy.Schema
-
-var NotifyTemplateInformation_SupportedCountries *smithy.Schema
-
-var NotifyTemplateInformation_LanguageCode *smithy.Schema
-
-var NotifyTemplateInformation_Content *smithy.Schema
-
-var NotifyTemplateInformation_Variables *smithy.Schema
-
-var NotifyTemplateInformation_SupportedVoiceIds *smithy.Schema
-
-var NotifyTemplateInformation_CreatedTimestamp *smithy.Schema
-
-var _NotifyTemplateInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateInformationList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyTemplateInformationList_member *smithy.Schema
-
-var _NotifyTemplateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateType",
-}, smithy.ShapeTypeString, 0)
-
-var _NotifyTemplateVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTemplateVersion",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NotifyTierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyTierList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyTierList_member *smithy.Schema
-
-var _NotifyUseCaseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NotifyUseCaseList",
-}, smithy.ShapeTypeList, 1)
-var _NotifyUseCaseList_member *smithy.Schema
-
-var _NumberCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberCapability",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberCapabilityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberCapabilityList",
-}, smithy.ShapeTypeList, 1)
-var _NumberCapabilityList_member *smithy.Schema
-
-var _NumberFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberFilterList",
-}, smithy.ShapeTypeList, 1)
-var _NumberFilterList_member *smithy.Schema
-
-var _NumberFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var NumberPreferenceItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberPreferenceItem",
-}, smithy.ShapeTypeStructure, 2)
-var NumberPreferenceItem_PreferenceType *smithy.Schema
-
-var NumberPreferenceItem_Filter *smithy.Schema
-
-var _NumberPreferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberPreferenceList",
-}, smithy.ShapeTypeList, 1)
-var _NumberPreferenceList_member *smithy.Schema
-
-var _NumberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "NumberType",
-}, smithy.ShapeTypeString, 0)
-
-var OptedOutFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutFilter",
-}, smithy.ShapeTypeStructure, 2)
-var OptedOutFilter_Name *smithy.Schema
-
-var OptedOutFilter_Values *smithy.Schema
-
-var _OptedOutFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutFilterList",
-}, smithy.ShapeTypeList, 1)
-var _OptedOutFilterList_member *smithy.Schema
-
-var _OptedOutFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var OptedOutNumberInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutNumberInformation",
-}, smithy.ShapeTypeStructure, 3)
-var OptedOutNumberInformation_OptedOutNumber *smithy.Schema
-
-var OptedOutNumberInformation_OptedOutTimestamp *smithy.Schema
-
-var OptedOutNumberInformation_EndUserOptedOut *smithy.Schema
-
-var _OptedOutNumberInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutNumberInformationList",
-}, smithy.ShapeTypeList, 1)
-var _OptedOutNumberInformationList_member *smithy.Schema
-
-var _OptedOutNumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptedOutNumberList",
-}, smithy.ShapeTypeList, 1)
-var _OptedOutNumberList_member *smithy.Schema
-
-var OptOutListInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptOutListInformation",
-}, smithy.ShapeTypeStructure, 3)
-var OptOutListInformation_OptOutListArn *smithy.Schema
-
-var OptOutListInformation_OptOutListName *smithy.Schema
-
-var OptOutListInformation_CreatedTimestamp *smithy.Schema
-
-var _OptOutListInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptOutListInformationList",
-}, smithy.ShapeTypeList, 1)
-var _OptOutListInformationList_member *smithy.Schema
-
-var _OptOutListName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptOutListName",
-}, smithy.ShapeTypeString, 0)
-
-var _OptOutListNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptOutListNameList",
-}, smithy.ShapeTypeList, 1)
-var _OptOutListNameList_member *smithy.Schema
-
-var _OptOutListNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OptOutListNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var OriginationIdentityMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OriginationIdentityMetadata",
-}, smithy.ShapeTypeStructure, 5)
-var OriginationIdentityMetadata_OriginationIdentityArn *smithy.Schema
-
-var OriginationIdentityMetadata_OriginationIdentity *smithy.Schema
-
-var OriginationIdentityMetadata_IsoCountryCode *smithy.Schema
-
-var OriginationIdentityMetadata_NumberCapabilities *smithy.Schema
-
-var OriginationIdentityMetadata_PhoneNumber *smithy.Schema
-
-var _OriginationIdentityMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "OriginationIdentityMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _OriginationIdentityMetadataList_member *smithy.Schema
-
-var _Owner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "Owner",
-}, smithy.ShapeTypeString, 0)
-
-var _PhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumber",
-}, smithy.ShapeTypeString, 0)
-
-var PhoneNumberFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberFilter",
-}, smithy.ShapeTypeStructure, 2)
-var PhoneNumberFilter_Name *smithy.Schema
-
-var PhoneNumberFilter_Values *smithy.Schema
-
-var _PhoneNumberFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberFilterList",
-}, smithy.ShapeTypeList, 1)
-var _PhoneNumberFilterList_member *smithy.Schema
-
-var _PhoneNumberFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _PhoneNumberIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberIdList",
-}, smithy.ShapeTypeList, 1)
-var _PhoneNumberIdList_member *smithy.Schema
-
-var _PhoneNumberIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var PhoneNumberInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberInformation",
-}, smithy.ShapeTypeStructure, 20)
-var PhoneNumberInformation_PhoneNumberArn *smithy.Schema
-
-var PhoneNumberInformation_PhoneNumberId *smithy.Schema
-
-var PhoneNumberInformation_PhoneNumber *smithy.Schema
-
-var PhoneNumberInformation_Status *smithy.Schema
-
-var PhoneNumberInformation_IsoCountryCode *smithy.Schema
-
-var PhoneNumberInformation_MessageType *smithy.Schema
-
-var PhoneNumberInformation_NumberCapabilities *smithy.Schema
-
-var PhoneNumberInformation_NumberType *smithy.Schema
-
-var PhoneNumberInformation_MonthlyLeasingPrice *smithy.Schema
-
-var PhoneNumberInformation_TwoWayEnabled *smithy.Schema
-
-var PhoneNumberInformation_TwoWayChannelArn *smithy.Schema
-
-var PhoneNumberInformation_TwoWayChannelRole *smithy.Schema
-
-var PhoneNumberInformation_SelfManagedOptOutsEnabled *smithy.Schema
-
-var PhoneNumberInformation_OptOutListName *smithy.Schema
-
-var PhoneNumberInformation_InternationalSendingEnabled *smithy.Schema
-
-var PhoneNumberInformation_DeletionProtectionEnabled *smithy.Schema
-
-var PhoneNumberInformation_PoolId *smithy.Schema
-
-var PhoneNumberInformation_RegistrationId *smithy.Schema
-
-var PhoneNumberInformation_MessagingLimits *smithy.Schema
-
-var PhoneNumberInformation_CreatedTimestamp *smithy.Schema
-
-var _PhoneNumberInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberInformationList",
-}, smithy.ShapeTypeList, 1)
-var _PhoneNumberInformationList_member *smithy.Schema
-
-var _PhoneNumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneNumberType",
-}, smithy.ShapeTypeString, 0)
-
-var _PhoneOrPoolIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneOrPoolIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PhoneOrSenderIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PhoneOrSenderIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var PoolFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolFilter",
-}, smithy.ShapeTypeStructure, 2)
-var PoolFilter_Name *smithy.Schema
-
-var PoolFilter_Values *smithy.Schema
-
-var _PoolFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolFilterList",
-}, smithy.ShapeTypeList, 1)
-var _PoolFilterList_member *smithy.Schema
-
-var _PoolFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _PoolIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolIdList",
-}, smithy.ShapeTypeList, 1)
-var _PoolIdList_member *smithy.Schema
-
-var _PoolIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var PoolInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolInformation",
-}, smithy.ShapeTypeStructure, 12)
-var PoolInformation_PoolArn *smithy.Schema
-
-var PoolInformation_PoolId *smithy.Schema
-
-var PoolInformation_Status *smithy.Schema
-
-var PoolInformation_MessageType *smithy.Schema
-
-var PoolInformation_TwoWayEnabled *smithy.Schema
-
-var PoolInformation_TwoWayChannelArn *smithy.Schema
-
-var PoolInformation_TwoWayChannelRole *smithy.Schema
-
-var PoolInformation_SelfManagedOptOutsEnabled *smithy.Schema
-
-var PoolInformation_OptOutListName *smithy.Schema
-
-var PoolInformation_SharedRoutesEnabled *smithy.Schema
-
-var PoolInformation_DeletionProtectionEnabled *smithy.Schema
-
-var PoolInformation_CreatedTimestamp *smithy.Schema
-
-var _PoolInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolInformationList",
-}, smithy.ShapeTypeList, 1)
-var _PoolInformationList_member *smithy.Schema
-
-var PoolOriginationIdentitiesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolOriginationIdentitiesFilter",
-}, smithy.ShapeTypeStructure, 2)
-var PoolOriginationIdentitiesFilter_Name *smithy.Schema
-
-var PoolOriginationIdentitiesFilter_Values *smithy.Schema
-
-var _PoolOriginationIdentitiesFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolOriginationIdentitiesFilterList",
-}, smithy.ShapeTypeList, 1)
-var _PoolOriginationIdentitiesFilterList_member *smithy.Schema
-
-var _PoolOriginationIdentitiesFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolOriginationIdentitiesFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _PoolStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PoolStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _PreferenceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PreferenceType",
-}, smithy.ShapeTypeString, 0)
-
-var _PreferenceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PreferenceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _PreferenceTypeList_member *smithy.Schema
-
-var _ProtectConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ProtectConfigurationCountryRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationCountryRuleSet",
-}, smithy.ShapeTypeMap, 2)
-var _ProtectConfigurationCountryRuleSet_key *smithy.Schema
-
-var _ProtectConfigurationCountryRuleSet_value *smithy.Schema
-
-var ProtectConfigurationCountryRuleSetInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationCountryRuleSetInformation",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectConfigurationCountryRuleSetInformation_ProtectStatus *smithy.Schema
-
-var ProtectConfigurationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectConfigurationFilter_Name *smithy.Schema
-
-var ProtectConfigurationFilter_Values *smithy.Schema
-
-var _ProtectConfigurationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectConfigurationFilterList_member *smithy.Schema
-
-var _ProtectConfigurationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ProtectConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationId",
-}, smithy.ShapeTypeString, 0)
-
-var _ProtectConfigurationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationIdList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectConfigurationIdList_member *smithy.Schema
-
-var _ProtectConfigurationIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectConfigurationInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationInformation",
-}, smithy.ShapeTypeStructure, 5)
-var ProtectConfigurationInformation_ProtectConfigurationArn *smithy.Schema
-
-var ProtectConfigurationInformation_ProtectConfigurationId *smithy.Schema
-
-var ProtectConfigurationInformation_CreatedTimestamp *smithy.Schema
-
-var ProtectConfigurationInformation_AccountDefault *smithy.Schema
-
-var ProtectConfigurationInformation_DeletionProtectionEnabled *smithy.Schema
-
-var _ProtectConfigurationInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationInformationList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectConfigurationInformationList_member *smithy.Schema
-
-var _ProtectConfigurationRuleOverrideAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationRuleOverrideAction",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectConfigurationRuleSetNumberOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationRuleSetNumberOverride",
-}, smithy.ShapeTypeStructure, 5)
-var ProtectConfigurationRuleSetNumberOverride_DestinationPhoneNumber *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverride_CreatedTimestamp *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverride_Action *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverride_IsoCountryCode *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverride_ExpirationTimestamp *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverrideFilterItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationRuleSetNumberOverrideFilterItem",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectConfigurationRuleSetNumberOverrideFilterItem_Name *smithy.Schema
-
-var ProtectConfigurationRuleSetNumberOverrideFilterItem_Values *smithy.Schema
-
-var _ProtectConfigurationRuleSetNumberOverrideFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationRuleSetNumberOverrideFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ProtectConfigurationRuleSetNumberOverrideList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectConfigurationRuleSetNumberOverrideList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectConfigurationRuleSetNumberOverrideList_member *smithy.Schema
-
-var _ProtectStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ProtectStatus",
-}, smithy.ShapeTypeString, 0)
-
-var RcsAgentFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RcsAgentFilter_Name *smithy.Schema
-
-var RcsAgentFilter_Values *smithy.Schema
-
-var _RcsAgentFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RcsAgentFilterList_member *smithy.Schema
-
-var _RcsAgentFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsAgentIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentIdList",
-}, smithy.ShapeTypeList, 1)
-var _RcsAgentIdList_member *smithy.Schema
-
-var _RcsAgentIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var RcsAgentInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentInformation",
-}, smithy.ShapeTypeStructure, 17)
-var RcsAgentInformation_RcsAgentArn *smithy.Schema
-
-var RcsAgentInformation_RcsAgentId *smithy.Schema
-
-var RcsAgentInformation_Status *smithy.Schema
-
-var RcsAgentInformation_CreatedTimestamp *smithy.Schema
-
-var RcsAgentInformation_DeletionProtectionEnabled *smithy.Schema
-
-var RcsAgentInformation_OptOutListName *smithy.Schema
-
-var RcsAgentInformation_SelfManagedOptOutsEnabled *smithy.Schema
-
-var RcsAgentInformation_TwoWayChannelArn *smithy.Schema
-
-var RcsAgentInformation_TwoWayChannelRole *smithy.Schema
-
-var RcsAgentInformation_TwoWayEnabled *smithy.Schema
-
-var RcsAgentInformation_PoolId *smithy.Schema
-
-var RcsAgentInformation_TwoWayMediaS3BucketName *smithy.Schema
-
-var RcsAgentInformation_TwoWayMediaS3KeyPrefix *smithy.Schema
-
-var RcsAgentInformation_TwoWayMediaS3Role *smithy.Schema
-
-var RcsAgentInformation_TwoWayRcsEventsEnabled *smithy.Schema
-
-var RcsAgentInformation_TestingAgent *smithy.Schema
-
-var RcsAgentInformation_MessagingLimits *smithy.Schema
-
-var _RcsAgentInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RcsAgentInformationList_member *smithy.Schema
-
-var _RcsAgentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsAgentStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsCalendarEventDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCalendarEventDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsCalendarEventTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCalendarEventTitle",
-}, smithy.ShapeTypeString, 0)
-
-var RcsCardContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCardContent",
-}, smithy.ShapeTypeStructure, 4)
-var RcsCardContent_Title *smithy.Schema
-
-var RcsCardContent_Description *smithy.Schema
-
-var RcsCardContent_Media *smithy.Schema
-
-var RcsCardContent_Suggestions *smithy.Schema
-
-var _RcsCardDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCardDescription",
-}, smithy.ShapeTypeString, 0)
-
-var RcsCardMedia = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCardMedia",
-}, smithy.ShapeTypeStructure, 3)
-var RcsCardMedia_FileUrl *smithy.Schema
-
-var RcsCardMedia_ThumbnailUrl *smithy.Schema
-
-var RcsCardMedia_Height *smithy.Schema
-
-var _RcsCardSuggestedActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCardSuggestedActionList",
-}, smithy.ShapeTypeList, 1)
-var _RcsCardSuggestedActionList_member *smithy.Schema
-
-var _RcsCardTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCardTitle",
-}, smithy.ShapeTypeString, 0)
-
-var RcsCarousel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCarousel",
-}, smithy.ShapeTypeStructure, 2)
-var RcsCarousel_CardWidth *smithy.Schema
-
-var RcsCarousel_CardContents *smithy.Schema
-
-var RcsCarouselCardContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCarouselCardContent",
-}, smithy.ShapeTypeStructure, 4)
-var RcsCarouselCardContent_Title *smithy.Schema
-
-var RcsCarouselCardContent_Description *smithy.Schema
-
-var RcsCarouselCardContent_Media *smithy.Schema
-
-var RcsCarouselCardContent_Suggestions *smithy.Schema
-
-var _RcsCarouselCardContentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCarouselCardContentList",
-}, smithy.ShapeTypeList, 1)
-var _RcsCarouselCardContentList_member *smithy.Schema
-
-var RcsCarouselCardMedia = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCarouselCardMedia",
-}, smithy.ShapeTypeStructure, 3)
-var RcsCarouselCardMedia_FileUrl *smithy.Schema
-
-var RcsCarouselCardMedia_ThumbnailUrl *smithy.Schema
-
-var RcsCarouselCardMedia_Height *smithy.Schema
-
-var RcsContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsContent",
-}, smithy.ShapeTypeUnion, 4)
-var RcsContent_TextMessage *smithy.Schema
-
-var RcsContent_FileMessage *smithy.Schema
-
-var RcsContent_RichCard *smithy.Schema
-
-var RcsContent_Carousel *smithy.Schema
-
-var RcsCreateCalendarEventAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsCreateCalendarEventAction",
-}, smithy.ShapeTypeStructure, 6)
-var RcsCreateCalendarEventAction_Text *smithy.Schema
-
-var RcsCreateCalendarEventAction_PostbackData *smithy.Schema
-
-var RcsCreateCalendarEventAction_Title *smithy.Schema
-
-var RcsCreateCalendarEventAction_StartTime *smithy.Schema
-
-var RcsCreateCalendarEventAction_EndTime *smithy.Schema
-
-var RcsCreateCalendarEventAction_Description *smithy.Schema
-
-var RcsDialPhoneAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsDialPhoneAction",
-}, smithy.ShapeTypeStructure, 3)
-var RcsDialPhoneAction_Text *smithy.Schema
-
-var RcsDialPhoneAction_PostbackData *smithy.Schema
-
-var RcsDialPhoneAction_PhoneNumber *smithy.Schema
-
-var _RcsEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsEventType",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsEventTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsEventTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RcsEventTypeList_member *smithy.Schema
-
-var _RcsFallbackChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsFallbackChannel",
-}, smithy.ShapeTypeString, 0)
-
-var RcsFallbackConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsFallbackConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var RcsFallbackConfiguration_Channel *smithy.Schema
-
-var RcsFallbackConfiguration_MessageBody *smithy.Schema
-
-var RcsFallbackConfiguration_MediaUrls *smithy.Schema
-
-var RcsFallbackConfiguration_OriginationIdentity *smithy.Schema
-
-var _RcsFallbackMessageBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsFallbackMessageBody",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsFallbackOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsFallbackOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var RcsFileMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsFileMessage",
-}, smithy.ShapeTypeStructure, 2)
-var RcsFileMessage_FileUrl *smithy.Schema
-
-var RcsFileMessage_ThumbnailUrl *smithy.Schema
-
-var _RcsLocationLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsLocationLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsMediaUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsMediaUrl",
-}, smithy.ShapeTypeString, 0)
-
-var RcsMessageContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsMessageContent",
-}, smithy.ShapeTypeStructure, 2)
-var RcsMessageContent_Content *smithy.Schema
-
-var RcsMessageContent_Suggestions *smithy.Schema
-
-var _RcsMessageOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsMessageOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsMessageTrafficType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsMessageTrafficType",
-}, smithy.ShapeTypeString, 0)
-
-var RcsOpenUrlAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsOpenUrlAction",
-}, smithy.ShapeTypeStructure, 5)
-var RcsOpenUrlAction_Text *smithy.Schema
-
-var RcsOpenUrlAction_PostbackData *smithy.Schema
-
-var RcsOpenUrlAction_Url *smithy.Schema
-
-var RcsOpenUrlAction_Application *smithy.Schema
-
-var RcsOpenUrlAction_WebviewViewMode *smithy.Schema
-
-var _RcsOpenUrlValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsOpenUrlValue",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsPostbackData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsPostbackData",
-}, smithy.ShapeTypeString, 0)
-
-var RcsReplyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsReplyAction",
-}, smithy.ShapeTypeStructure, 2)
-var RcsReplyAction_Text *smithy.Schema
-
-var RcsReplyAction_PostbackData *smithy.Schema
-
-var RcsRequestLocationAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsRequestLocationAction",
-}, smithy.ShapeTypeStructure, 2)
-var RcsRequestLocationAction_Text *smithy.Schema
-
-var RcsRequestLocationAction_PostbackData *smithy.Schema
-
-var RcsShowLocationAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsShowLocationAction",
-}, smithy.ShapeTypeStructure, 5)
-var RcsShowLocationAction_Text *smithy.Schema
-
-var RcsShowLocationAction_PostbackData *smithy.Schema
-
-var RcsShowLocationAction_Latitude *smithy.Schema
-
-var RcsShowLocationAction_Longitude *smithy.Schema
-
-var RcsShowLocationAction_Label *smithy.Schema
-
-var RcsStandaloneCard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsStandaloneCard",
-}, smithy.ShapeTypeStructure, 3)
-var RcsStandaloneCard_CardOrientation *smithy.Schema
-
-var RcsStandaloneCard_ThumbnailImageAlignment *smithy.Schema
-
-var RcsStandaloneCard_CardContent *smithy.Schema
-
-var RcsSuggestedAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsSuggestedAction",
-}, smithy.ShapeTypeUnion, 6)
-var RcsSuggestedAction_Reply *smithy.Schema
-
-var RcsSuggestedAction_OpenUrl *smithy.Schema
-
-var RcsSuggestedAction_DialPhone *smithy.Schema
-
-var RcsSuggestedAction_ShowLocation *smithy.Schema
-
-var RcsSuggestedAction_RequestLocation *smithy.Schema
-
-var RcsSuggestedAction_CreateCalendarEvent *smithy.Schema
-
-var _RcsSuggestedActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsSuggestedActionList",
-}, smithy.ShapeTypeList, 1)
-var _RcsSuggestedActionList_member *smithy.Schema
-
-var _RcsSuggestedActionText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsSuggestedActionText",
-}, smithy.ShapeTypeString, 0)
-
-var _RcsTextBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsTextBody",
-}, smithy.ShapeTypeString, 0)
-
-var RcsTextMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsTextMessage",
-}, smithy.ShapeTypeStructure, 1)
-var RcsTextMessage_Body *smithy.Schema
-
-var _RcsTimeToLive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RcsTimeToLive",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RegistrationAssociationBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationBehavior",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationAssociationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationAssociationFilter_Name *smithy.Schema
-
-var RegistrationAssociationFilter_Values *smithy.Schema
-
-var _RegistrationAssociationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationAssociationFilterList_member *smithy.Schema
-
-var _RegistrationAssociationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationAssociationMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationMetadata",
-}, smithy.ShapeTypeStructure, 5)
-var RegistrationAssociationMetadata_ResourceArn *smithy.Schema
-
-var RegistrationAssociationMetadata_ResourceId *smithy.Schema
-
-var RegistrationAssociationMetadata_ResourceType *smithy.Schema
-
-var RegistrationAssociationMetadata_IsoCountryCode *smithy.Schema
-
-var RegistrationAssociationMetadata_PhoneNumber *smithy.Schema
-
-var _RegistrationAssociationMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAssociationMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationAssociationMetadataList_member *smithy.Schema
-
-var RegistrationAttachmentFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationAttachmentFilter_Name *smithy.Schema
-
-var RegistrationAttachmentFilter_Values *smithy.Schema
-
-var _RegistrationAttachmentFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationAttachmentFilterList_member *smithy.Schema
-
-var _RegistrationAttachmentFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _RegistrationAttachmentIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentIdList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationAttachmentIdList_member *smithy.Schema
-
-var _RegistrationAttachmentIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationAttachmentsInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentsInformation",
-}, smithy.ShapeTypeStructure, 6)
-var RegistrationAttachmentsInformation_RegistrationAttachmentArn *smithy.Schema
-
-var RegistrationAttachmentsInformation_RegistrationAttachmentId *smithy.Schema
-
-var RegistrationAttachmentsInformation_AttachmentStatus *smithy.Schema
-
-var RegistrationAttachmentsInformation_AttachmentUploadErrorReason *smithy.Schema
-
-var RegistrationAttachmentsInformation_CreatedTimestamp *smithy.Schema
-
-var RegistrationAttachmentsInformation_AttachmentUrl *smithy.Schema
-
-var _RegistrationAttachmentsInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationAttachmentsInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationAttachmentsInformationList_member *smithy.Schema
-
-var RegistrationDeniedReasonInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationDeniedReasonInformation",
-}, smithy.ShapeTypeStructure, 5)
-var RegistrationDeniedReasonInformation_Reason *smithy.Schema
-
-var RegistrationDeniedReasonInformation_ShortDescription *smithy.Schema
-
-var RegistrationDeniedReasonInformation_LongDescription *smithy.Schema
-
-var RegistrationDeniedReasonInformation_DocumentationTitle *smithy.Schema
-
-var RegistrationDeniedReasonInformation_DocumentationLink *smithy.Schema
-
-var _RegistrationDeniedReasonInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationDeniedReasonInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationDeniedReasonInformationList_member *smithy.Schema
-
-var _RegistrationDisassociationBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationDisassociationBehavior",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationFieldDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFieldDefinition",
-}, smithy.ShapeTypeStructure, 8)
-var RegistrationFieldDefinition_SectionPath *smithy.Schema
-
-var RegistrationFieldDefinition_FieldPath *smithy.Schema
-
-var RegistrationFieldDefinition_FieldType *smithy.Schema
-
-var RegistrationFieldDefinition_FieldRequirement *smithy.Schema
-
-var RegistrationFieldDefinition_SelectValidation *smithy.Schema
-
-var RegistrationFieldDefinition_TextValidation *smithy.Schema
-
-var RegistrationFieldDefinition_DisplayHints *smithy.Schema
-
-var RegistrationFieldDefinition_ConditionalBehavior *smithy.Schema
-
-var _RegistrationFieldDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFieldDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationFieldDefinitionList_member *smithy.Schema
-
-var RegistrationFieldDisplayHints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFieldDisplayHints",
-}, smithy.ShapeTypeStructure, 8)
-var RegistrationFieldDisplayHints_Title *smithy.Schema
-
-var RegistrationFieldDisplayHints_ShortDescription *smithy.Schema
-
-var RegistrationFieldDisplayHints_LongDescription *smithy.Schema
-
-var RegistrationFieldDisplayHints_DocumentationTitle *smithy.Schema
-
-var RegistrationFieldDisplayHints_DocumentationLink *smithy.Schema
-
-var RegistrationFieldDisplayHints_SelectOptionDescriptions *smithy.Schema
-
-var RegistrationFieldDisplayHints_TextValidationDescription *smithy.Schema
-
-var RegistrationFieldDisplayHints_ExampleTextValue *smithy.Schema
-
-var RegistrationFieldValueInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFieldValueInformation",
-}, smithy.ShapeTypeStructure, 6)
-var RegistrationFieldValueInformation_FieldPath *smithy.Schema
-
-var RegistrationFieldValueInformation_SelectChoices *smithy.Schema
-
-var RegistrationFieldValueInformation_TextValue *smithy.Schema
-
-var RegistrationFieldValueInformation_RegistrationAttachmentId *smithy.Schema
-
-var RegistrationFieldValueInformation_DeniedReason *smithy.Schema
-
-var RegistrationFieldValueInformation_Feedback *smithy.Schema
-
-var _RegistrationFieldValueInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFieldValueInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationFieldValueInformationList_member *smithy.Schema
-
-var RegistrationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationFilter_Name *smithy.Schema
-
-var RegistrationFilter_Values *smithy.Schema
-
-var _RegistrationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationFilterList_member *smithy.Schema
-
-var _RegistrationFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _RegistrationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationIdList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationIdList_member *smithy.Schema
-
-var _RegistrationIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationInformation",
-}, smithy.ShapeTypeStructure, 9)
-var RegistrationInformation_RegistrationArn *smithy.Schema
-
-var RegistrationInformation_RegistrationId *smithy.Schema
-
-var RegistrationInformation_RegistrationType *smithy.Schema
-
-var RegistrationInformation_RegistrationStatus *smithy.Schema
-
-var RegistrationInformation_CurrentVersionNumber *smithy.Schema
-
-var RegistrationInformation_ApprovedVersionNumber *smithy.Schema
-
-var RegistrationInformation_LatestDeniedVersionNumber *smithy.Schema
-
-var RegistrationInformation_AdditionalAttributes *smithy.Schema
-
-var RegistrationInformation_CreatedTimestamp *smithy.Schema
-
-var _RegistrationInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationInformationList_member *smithy.Schema
-
-var RegistrationSectionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationSectionDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationSectionDefinition_SectionPath *smithy.Schema
-
-var RegistrationSectionDefinition_DisplayHints *smithy.Schema
-
-var _RegistrationSectionDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationSectionDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationSectionDefinitionList_member *smithy.Schema
-
-var RegistrationSectionDisplayHints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationSectionDisplayHints",
-}, smithy.ShapeTypeStructure, 5)
-var RegistrationSectionDisplayHints_Title *smithy.Schema
-
-var RegistrationSectionDisplayHints_ShortDescription *smithy.Schema
-
-var RegistrationSectionDisplayHints_LongDescription *smithy.Schema
-
-var RegistrationSectionDisplayHints_DocumentationTitle *smithy.Schema
-
-var RegistrationSectionDisplayHints_DocumentationLink *smithy.Schema
-
-var _RegistrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _RegistrationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationType",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationTypeDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var RegistrationTypeDefinition_RegistrationType *smithy.Schema
-
-var RegistrationTypeDefinition_SupportedAssociations *smithy.Schema
-
-var RegistrationTypeDefinition_DisplayHints *smithy.Schema
-
-var _RegistrationTypeDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationTypeDefinitionList_member *smithy.Schema
-
-var RegistrationTypeDisplayHints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeDisplayHints",
-}, smithy.ShapeTypeStructure, 5)
-var RegistrationTypeDisplayHints_Title *smithy.Schema
-
-var RegistrationTypeDisplayHints_ShortDescription *smithy.Schema
-
-var RegistrationTypeDisplayHints_LongDescription *smithy.Schema
-
-var RegistrationTypeDisplayHints_DocumentationTitle *smithy.Schema
-
-var RegistrationTypeDisplayHints_DocumentationLink *smithy.Schema
-
-var RegistrationTypeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationTypeFilter_Name *smithy.Schema
-
-var RegistrationTypeFilter_Values *smithy.Schema
-
-var _RegistrationTypeFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationTypeFilterList_member *smithy.Schema
-
-var _RegistrationTypeFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _RegistrationTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationTypeList_member *smithy.Schema
-
-var RegistrationVersionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RegistrationVersionFilter_Name *smithy.Schema
-
-var RegistrationVersionFilter_Values *smithy.Schema
-
-var _RegistrationVersionFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationVersionFilterList_member *smithy.Schema
-
-var _RegistrationVersionFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationVersionInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionInformation",
-}, smithy.ShapeTypeStructure, 5)
-var RegistrationVersionInformation_VersionNumber *smithy.Schema
-
-var RegistrationVersionInformation_RegistrationVersionStatus *smithy.Schema
-
-var RegistrationVersionInformation_RegistrationVersionStatusHistory *smithy.Schema
-
-var RegistrationVersionInformation_DeniedReasons *smithy.Schema
-
-var RegistrationVersionInformation_Feedback *smithy.Schema
-
-var _RegistrationVersionInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionInformationList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationVersionInformationList_member *smithy.Schema
-
-var _RegistrationVersionNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionNumber",
-}, smithy.ShapeTypeLong, 0)
-
-var _RegistrationVersionNumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionNumberList",
-}, smithy.ShapeTypeList, 1)
-var _RegistrationVersionNumberList_member *smithy.Schema
-
-var _RegistrationVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionStatus",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationVersionStatusHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RegistrationVersionStatusHistory",
-}, smithy.ShapeTypeStructure, 10)
-var RegistrationVersionStatusHistory_DraftTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_SubmittedTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_AwsReviewingTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_ReviewingTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_RequiresAuthenticationTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_ApprovedTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_DiscardedTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_DeniedTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_RevokedTimestamp *smithy.Schema
-
-var RegistrationVersionStatusHistory_ArchivedTimestamp *smithy.Schema
-
-var _RequestableNumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestableNumberType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ResourceIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var _ResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ResourcePolicy",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchableNumberType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SearchableNumberType",
-}, smithy.ShapeTypeString, 0)
-
-var _SectionPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SectionPath",
-}, smithy.ShapeTypeString, 0)
-
-var _SectionPathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SectionPathList",
-}, smithy.ShapeTypeList, 1)
-var _SectionPathList_member *smithy.Schema
-
-var _SelectChoice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SelectChoice",
-}, smithy.ShapeTypeString, 0)
-
-var _SelectChoiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SelectChoiceList",
-}, smithy.ShapeTypeList, 1)
-var _SelectChoiceList_member *smithy.Schema
-
-var SelectOptionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SelectOptionDescription",
-}, smithy.ShapeTypeStructure, 3)
-var SelectOptionDescription_Option *smithy.Schema
-
-var SelectOptionDescription_Title *smithy.Schema
-
-var SelectOptionDescription_Description *smithy.Schema
-
-var _SelectOptionDescriptionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SelectOptionDescriptionsList",
-}, smithy.ShapeTypeList, 1)
-var _SelectOptionDescriptionsList_member *smithy.Schema
-
-var SelectValidation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SelectValidation",
-}, smithy.ShapeTypeStructure, 3)
-var SelectValidation_MinChoices *smithy.Schema
-
-var SelectValidation_MaxChoices *smithy.Schema
-
-var SelectValidation_Options *smithy.Schema
-
-var _SenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderId",
-}, smithy.ShapeTypeString, 0)
-
-var SenderIdAndCountry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdAndCountry",
-}, smithy.ShapeTypeStructure, 2)
-var SenderIdAndCountry_SenderId *smithy.Schema
-
-var SenderIdAndCountry_IsoCountryCode *smithy.Schema
-
-var SenderIdFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdFilter",
-}, smithy.ShapeTypeStructure, 2)
-var SenderIdFilter_Name *smithy.Schema
-
-var SenderIdFilter_Values *smithy.Schema
-
-var _SenderIdFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdFilterList",
-}, smithy.ShapeTypeList, 1)
-var _SenderIdFilterList_member *smithy.Schema
-
-var _SenderIdFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var SenderIdInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdInformation",
-}, smithy.ShapeTypeStructure, 9)
-var SenderIdInformation_SenderIdArn *smithy.Schema
-
-var SenderIdInformation_SenderId *smithy.Schema
-
-var SenderIdInformation_IsoCountryCode *smithy.Schema
-
-var SenderIdInformation_MessageTypes *smithy.Schema
-
-var SenderIdInformation_MonthlyLeasingPrice *smithy.Schema
-
-var SenderIdInformation_DeletionProtectionEnabled *smithy.Schema
-
-var SenderIdInformation_Registered *smithy.Schema
-
-var SenderIdInformation_RegistrationId *smithy.Schema
-
-var SenderIdInformation_MessagingLimits *smithy.Schema
-
-var _SenderIdInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdInformationList",
-}, smithy.ShapeTypeList, 1)
-var _SenderIdInformationList_member *smithy.Schema
-
-var _SenderIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdList",
-}, smithy.ShapeTypeList, 1)
-var _SenderIdList_member *smithy.Schema
-
-var _SenderIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SenderIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_Reason *smithy.Schema
-
-var _ServiceQuotaExceededExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ServiceQuotaExceededExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var SnsDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SnsDestination",
-}, smithy.ShapeTypeStructure, 1)
-var SnsDestination_TopicArn *smithy.Schema
-
-var _SnsTopicArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SnsTopicArn",
-}, smithy.ShapeTypeString, 0)
-
-var SpendLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SpendLimit",
-}, smithy.ShapeTypeStructure, 4)
-var SpendLimit_Name *smithy.Schema
-
-var SpendLimit_EnforcedLimit *smithy.Schema
-
-var SpendLimit_MaxLimit *smithy.Schema
-
-var SpendLimit_Overridden *smithy.Schema
-
-var _SpendLimitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SpendLimitList",
-}, smithy.ShapeTypeList, 1)
-var _SpendLimitList_member *smithy.Schema
-
-var _SpendLimitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SpendLimitName",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "StringMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringMap_key *smithy.Schema
-
-var _StringMap_value *smithy.Schema
-
-var SupportedAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SupportedAssociation",
-}, smithy.ShapeTypeStructure, 4)
-var SupportedAssociation_ResourceType *smithy.Schema
-
-var SupportedAssociation_IsoCountryCode *smithy.Schema
-
-var SupportedAssociation_AssociationBehavior *smithy.Schema
-
-var SupportedAssociation_DisassociationBehavior *smithy.Schema
-
-var _SupportedAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SupportedAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedAssociationList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateContent",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateVariableMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableMetadata",
-}, smithy.ShapeTypeStructure, 10)
-var TemplateVariableMetadata_Type *smithy.Schema
-
-var TemplateVariableMetadata_Required *smithy.Schema
-
-var TemplateVariableMetadata_Description *smithy.Schema
-
-var TemplateVariableMetadata_MaxLength *smithy.Schema
-
-var TemplateVariableMetadata_MinValue *smithy.Schema
-
-var TemplateVariableMetadata_MaxValue *smithy.Schema
-
-var TemplateVariableMetadata_DefaultValue *smithy.Schema
-
-var TemplateVariableMetadata_Pattern *smithy.Schema
-
-var TemplateVariableMetadata_Sample *smithy.Schema
-
-var TemplateVariableMetadata_Source *smithy.Schema
-
-var _TemplateVariableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableName",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateVariablesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariablesMap",
-}, smithy.ShapeTypeMap, 2)
-var _TemplateVariablesMap_key *smithy.Schema
-
-var _TemplateVariablesMap_value *smithy.Schema
-
-var _TemplateVariableSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableSource",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateVariableSubstitutionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableSubstitutionMap",
-}, smithy.ShapeTypeMap, 2)
-var _TemplateVariableSubstitutionMap_key *smithy.Schema
-
-var _TemplateVariableSubstitutionMap_value *smithy.Schema
-
-var _TemplateVariableType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableType",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateVariableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TemplateVariableValue",
-}, smithy.ShapeTypeString, 0)
-
-var TestingAgentInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TestingAgentInformation",
-}, smithy.ShapeTypeStructure, 3)
-var TestingAgentInformation_Status *smithy.Schema
-
-var TestingAgentInformation_TestingAgentId *smithy.Schema
-
-var TestingAgentInformation_RegistrationId *smithy.Schema
-
-var _TestingAgentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TestingAgentStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _TextMessageBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TextMessageBody",
-}, smithy.ShapeTypeString, 0)
-
-var _TextMessageOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TextMessageOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var TextValidation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TextValidation",
-}, smithy.ShapeTypeStructure, 3)
-var TextValidation_MinLength *smithy.Schema
-
-var TextValidation_MaxLength *smithy.Schema
-
-var TextValidation_Pattern *smithy.Schema
-
-var _TextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TextValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1)
-var ThrottlingException_Message *smithy.Schema
-
-var _TierUpgradeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TierUpgradeStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _TimeToLive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TimeToLive",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TwoWayChannelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TwoWayChannelArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TwoWayMediaS3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TwoWayMediaS3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _TwoWayMediaS3BucketNameOrUnset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TwoWayMediaS3BucketNameOrUnset",
-}, smithy.ShapeTypeString, 0)
-
-var _TwoWayMediaS3KeyPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TwoWayMediaS3KeyPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3)
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_Fields *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var _ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _VerificationChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerificationChannel",
-}, smithy.ShapeTypeString, 0)
-
-var _VerificationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerificationCode",
-}, smithy.ShapeTypeString, 0)
-
-var _VerificationMessageOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerificationMessageOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var _VerificationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerificationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var VerifiedDestinationNumberFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberFilter",
-}, smithy.ShapeTypeStructure, 2)
-var VerifiedDestinationNumberFilter_Name *smithy.Schema
-
-var VerifiedDestinationNumberFilter_Values *smithy.Schema
-
-var _VerifiedDestinationNumberFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberFilterList",
-}, smithy.ShapeTypeList, 1)
-var _VerifiedDestinationNumberFilterList_member *smithy.Schema
-
-var _VerifiedDestinationNumberFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _VerifiedDestinationNumberIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberIdList",
-}, smithy.ShapeTypeList, 1)
-var _VerifiedDestinationNumberIdList_member *smithy.Schema
-
-var _VerifiedDestinationNumberIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var VerifiedDestinationNumberInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberInformation",
-}, smithy.ShapeTypeStructure, 6)
-var VerifiedDestinationNumberInformation_VerifiedDestinationNumberArn *smithy.Schema
-
-var VerifiedDestinationNumberInformation_VerifiedDestinationNumberId *smithy.Schema
-
-var VerifiedDestinationNumberInformation_DestinationPhoneNumber *smithy.Schema
-
-var VerifiedDestinationNumberInformation_Status *smithy.Schema
-
-var VerifiedDestinationNumberInformation_RcsAgentId *smithy.Schema
-
-var VerifiedDestinationNumberInformation_CreatedTimestamp *smithy.Schema
-
-var _VerifiedDestinationNumberInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifiedDestinationNumberInformationList",
-}, smithy.ShapeTypeList, 1)
-var _VerifiedDestinationNumberInformationList_member *smithy.Schema
-
-var _VoiceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VoiceId",
-}, smithy.ShapeTypeString, 0)
-
-var _VoiceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VoiceIdList",
-}, smithy.ShapeTypeList, 1)
-var _VoiceIdList_member *smithy.Schema
-
-var _VoiceMessageBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VoiceMessageBody",
-}, smithy.ShapeTypeString, 0)
-
-var _VoiceMessageBodyTextType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VoiceMessageBodyTextType",
-}, smithy.ShapeTypeString, 0)
-
-var _VoiceMessageOriginationIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VoiceMessageOriginationIdentity",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateOriginationIdentityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateOriginationIdentityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateOriginationIdentityRequest_PoolId *smithy.Schema
-
-var AssociateOriginationIdentityRequest_OriginationIdentity *smithy.Schema
-
-var AssociateOriginationIdentityRequest_IsoCountryCode *smithy.Schema
-
-var AssociateOriginationIdentityRequest_ClientToken *smithy.Schema
-
-var AssociateOriginationIdentityResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateOriginationIdentityResult",
-}, smithy.ShapeTypeStructure, 5)
-var AssociateOriginationIdentityResult_PoolArn *smithy.Schema
-
-var AssociateOriginationIdentityResult_PoolId *smithy.Schema
-
-var AssociateOriginationIdentityResult_OriginationIdentityArn *smithy.Schema
-
-var AssociateOriginationIdentityResult_OriginationIdentity *smithy.Schema
-
-var AssociateOriginationIdentityResult_IsoCountryCode *smithy.Schema
-
-var AssociateProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateProtectConfigurationRequest_ProtectConfigurationId *smithy.Schema
-
-var AssociateProtectConfigurationRequest_ConfigurationSetName *smithy.Schema
-
-var AssociateProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "AssociateProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateProtectConfigurationResult_ConfigurationSetArn *smithy.Schema
-
-var AssociateProtectConfigurationResult_ConfigurationSetName *smithy.Schema
-
-var AssociateProtectConfigurationResult_ProtectConfigurationArn *smithy.Schema
-
-var AssociateProtectConfigurationResult_ProtectConfigurationId *smithy.Schema
-
-var CarrierLookupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierLookupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CarrierLookupRequest_PhoneNumber *smithy.Schema
-
-var CarrierLookupResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CarrierLookupResult",
-}, smithy.ShapeTypeStructure, 8)
-var CarrierLookupResult_E164PhoneNumber *smithy.Schema
-
-var CarrierLookupResult_DialingCountryCode *smithy.Schema
-
-var CarrierLookupResult_IsoCountryCode *smithy.Schema
-
-var CarrierLookupResult_Country *smithy.Schema
-
-var CarrierLookupResult_MCC *smithy.Schema
-
-var CarrierLookupResult_MNC *smithy.Schema
-
-var CarrierLookupResult_Carrier *smithy.Schema
-
-var CarrierLookupResult_PhoneNumberType *smithy.Schema
-
-var CreateConfigurationSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateConfigurationSetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateConfigurationSetRequest_ConfigurationSetName *smithy.Schema
-
-var CreateConfigurationSetRequest_Tags *smithy.Schema
-
-var CreateConfigurationSetRequest_ClientToken *smithy.Schema
-
-var CreateConfigurationSetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateConfigurationSetResult",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConfigurationSetResult_ConfigurationSetArn *smithy.Schema
-
-var CreateConfigurationSetResult_ConfigurationSetName *smithy.Schema
-
-var CreateConfigurationSetResult_Tags *smithy.Schema
-
-var CreateConfigurationSetResult_CreatedTimestamp *smithy.Schema
-
-var CreateEventDestinationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateEventDestinationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateEventDestinationRequest_ConfigurationSetName *smithy.Schema
-
-var CreateEventDestinationRequest_EventDestinationName *smithy.Schema
-
-var CreateEventDestinationRequest_MatchingEventTypes *smithy.Schema
-
-var CreateEventDestinationRequest_CloudWatchLogsDestination *smithy.Schema
-
-var CreateEventDestinationRequest_KinesisFirehoseDestination *smithy.Schema
-
-var CreateEventDestinationRequest_SnsDestination *smithy.Schema
-
-var CreateEventDestinationRequest_ClientToken *smithy.Schema
-
-var CreateEventDestinationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateEventDestinationResult",
-}, smithy.ShapeTypeStructure, 3)
-var CreateEventDestinationResult_ConfigurationSetArn *smithy.Schema
-
-var CreateEventDestinationResult_ConfigurationSetName *smithy.Schema
-
-var CreateEventDestinationResult_EventDestination *smithy.Schema
-
-var CreateNotifyConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateNotifyConfigurationRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateNotifyConfigurationRequest_DisplayName *smithy.Schema
-
-var CreateNotifyConfigurationRequest_UseCase *smithy.Schema
-
-var CreateNotifyConfigurationRequest_DefaultTemplateId *smithy.Schema
-
-var CreateNotifyConfigurationRequest_PoolId *smithy.Schema
-
-var CreateNotifyConfigurationRequest_EnabledCountries *smithy.Schema
-
-var CreateNotifyConfigurationRequest_EnabledChannels *smithy.Schema
-
-var CreateNotifyConfigurationRequest_DeletionProtectionEnabled *smithy.Schema
-
-var CreateNotifyConfigurationRequest_ClientToken *smithy.Schema
-
-var CreateNotifyConfigurationRequest_Tags *smithy.Schema
-
-var CreateNotifyConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateNotifyConfigurationResult",
-}, smithy.ShapeTypeStructure, 15)
-var CreateNotifyConfigurationResult_NotifyConfigurationArn *smithy.Schema
-
-var CreateNotifyConfigurationResult_NotifyConfigurationId *smithy.Schema
-
-var CreateNotifyConfigurationResult_DisplayName *smithy.Schema
-
-var CreateNotifyConfigurationResult_UseCase *smithy.Schema
-
-var CreateNotifyConfigurationResult_DefaultTemplateId *smithy.Schema
-
-var CreateNotifyConfigurationResult_PoolId *smithy.Schema
-
-var CreateNotifyConfigurationResult_EnabledCountries *smithy.Schema
-
-var CreateNotifyConfigurationResult_EnabledChannels *smithy.Schema
-
-var CreateNotifyConfigurationResult_Tier *smithy.Schema
-
-var CreateNotifyConfigurationResult_TierUpgradeStatus *smithy.Schema
-
-var CreateNotifyConfigurationResult_Status *smithy.Schema
-
-var CreateNotifyConfigurationResult_RejectionReason *smithy.Schema
-
-var CreateNotifyConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var CreateNotifyConfigurationResult_Tags *smithy.Schema
-
-var CreateNotifyConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var CreateOptOutListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateOptOutListRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateOptOutListRequest_OptOutListName *smithy.Schema
-
-var CreateOptOutListRequest_Tags *smithy.Schema
-
-var CreateOptOutListRequest_ClientToken *smithy.Schema
-
-var CreateOptOutListResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateOptOutListResult",
-}, smithy.ShapeTypeStructure, 4)
-var CreateOptOutListResult_OptOutListArn *smithy.Schema
-
-var CreateOptOutListResult_OptOutListName *smithy.Schema
-
-var CreateOptOutListResult_Tags *smithy.Schema
-
-var CreateOptOutListResult_CreatedTimestamp *smithy.Schema
-
-var CreatePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreatePoolRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreatePoolRequest_OriginationIdentity *smithy.Schema
-
-var CreatePoolRequest_IsoCountryCode *smithy.Schema
-
-var CreatePoolRequest_MessageType *smithy.Schema
-
-var CreatePoolRequest_DeletionProtectionEnabled *smithy.Schema
-
-var CreatePoolRequest_Tags *smithy.Schema
-
-var CreatePoolRequest_ClientToken *smithy.Schema
-
-var CreatePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreatePoolResult",
-}, smithy.ShapeTypeStructure, 13)
-var CreatePoolResult_PoolArn *smithy.Schema
-
-var CreatePoolResult_PoolId *smithy.Schema
-
-var CreatePoolResult_Status *smithy.Schema
-
-var CreatePoolResult_MessageType *smithy.Schema
-
-var CreatePoolResult_TwoWayEnabled *smithy.Schema
-
-var CreatePoolResult_TwoWayChannelArn *smithy.Schema
-
-var CreatePoolResult_TwoWayChannelRole *smithy.Schema
-
-var CreatePoolResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var CreatePoolResult_OptOutListName *smithy.Schema
-
-var CreatePoolResult_SharedRoutesEnabled *smithy.Schema
-
-var CreatePoolResult_DeletionProtectionEnabled *smithy.Schema
-
-var CreatePoolResult_Tags *smithy.Schema
-
-var CreatePoolResult_CreatedTimestamp *smithy.Schema
-
-var CreateProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateProtectConfigurationRequest_ClientToken *smithy.Schema
-
-var CreateProtectConfigurationRequest_DeletionProtectionEnabled *smithy.Schema
-
-var CreateProtectConfigurationRequest_Tags *smithy.Schema
-
-var CreateProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 6)
-var CreateProtectConfigurationResult_ProtectConfigurationArn *smithy.Schema
-
-var CreateProtectConfigurationResult_ProtectConfigurationId *smithy.Schema
-
-var CreateProtectConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var CreateProtectConfigurationResult_AccountDefault *smithy.Schema
-
-var CreateProtectConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var CreateProtectConfigurationResult_Tags *smithy.Schema
-
-var CreateRcsAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRcsAgentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRcsAgentRequest_DeletionProtectionEnabled *smithy.Schema
-
-var CreateRcsAgentRequest_OptOutListName *smithy.Schema
-
-var CreateRcsAgentRequest_Tags *smithy.Schema
-
-var CreateRcsAgentRequest_ClientToken *smithy.Schema
-
-var CreateRcsAgentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRcsAgentResult",
-}, smithy.ShapeTypeStructure, 15)
-var CreateRcsAgentResult_RcsAgentArn *smithy.Schema
-
-var CreateRcsAgentResult_RcsAgentId *smithy.Schema
-
-var CreateRcsAgentResult_Status *smithy.Schema
-
-var CreateRcsAgentResult_DeletionProtectionEnabled *smithy.Schema
-
-var CreateRcsAgentResult_OptOutListName *smithy.Schema
-
-var CreateRcsAgentResult_CreatedTimestamp *smithy.Schema
-
-var CreateRcsAgentResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayChannelArn *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayChannelRole *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayEnabled *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayMediaS3BucketName *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayMediaS3KeyPrefix *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayMediaS3Role *smithy.Schema
-
-var CreateRcsAgentResult_TwoWayRcsEventsEnabled *smithy.Schema
-
-var CreateRcsAgentResult_Tags *smithy.Schema
-
-var CreateRegistrationAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAssociationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateRegistrationAssociationRequest_RegistrationId *smithy.Schema
-
-var CreateRegistrationAssociationRequest_ResourceId *smithy.Schema
-
-var CreateRegistrationAssociationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAssociationResult",
-}, smithy.ShapeTypeStructure, 8)
-var CreateRegistrationAssociationResult_RegistrationArn *smithy.Schema
-
-var CreateRegistrationAssociationResult_RegistrationId *smithy.Schema
-
-var CreateRegistrationAssociationResult_RegistrationType *smithy.Schema
-
-var CreateRegistrationAssociationResult_ResourceArn *smithy.Schema
-
-var CreateRegistrationAssociationResult_ResourceId *smithy.Schema
-
-var CreateRegistrationAssociationResult_ResourceType *smithy.Schema
-
-var CreateRegistrationAssociationResult_IsoCountryCode *smithy.Schema
-
-var CreateRegistrationAssociationResult_PhoneNumber *smithy.Schema
-
-var CreateRegistrationAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAttachmentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRegistrationAttachmentRequest_AttachmentBody *smithy.Schema
-
-var CreateRegistrationAttachmentRequest_AttachmentUrl *smithy.Schema
-
-var CreateRegistrationAttachmentRequest_Tags *smithy.Schema
-
-var CreateRegistrationAttachmentRequest_ClientToken *smithy.Schema
-
-var CreateRegistrationAttachmentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationAttachmentResult",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRegistrationAttachmentResult_RegistrationAttachmentArn *smithy.Schema
-
-var CreateRegistrationAttachmentResult_RegistrationAttachmentId *smithy.Schema
-
-var CreateRegistrationAttachmentResult_AttachmentStatus *smithy.Schema
-
-var CreateRegistrationAttachmentResult_Tags *smithy.Schema
-
-var CreateRegistrationAttachmentResult_CreatedTimestamp *smithy.Schema
-
-var CreateRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateRegistrationRequest_RegistrationType *smithy.Schema
-
-var CreateRegistrationRequest_Tags *smithy.Schema
-
-var CreateRegistrationRequest_ClientToken *smithy.Schema
-
-var CreateRegistrationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationResult",
-}, smithy.ShapeTypeStructure, 8)
-var CreateRegistrationResult_RegistrationArn *smithy.Schema
-
-var CreateRegistrationResult_RegistrationId *smithy.Schema
-
-var CreateRegistrationResult_RegistrationType *smithy.Schema
-
-var CreateRegistrationResult_RegistrationStatus *smithy.Schema
-
-var CreateRegistrationResult_CurrentVersionNumber *smithy.Schema
-
-var CreateRegistrationResult_AdditionalAttributes *smithy.Schema
-
-var CreateRegistrationResult_Tags *smithy.Schema
-
-var CreateRegistrationResult_CreatedTimestamp *smithy.Schema
-
-var CreateRegistrationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationVersionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRegistrationVersionRequest_RegistrationId *smithy.Schema
-
-var CreateRegistrationVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateRegistrationVersionResult",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRegistrationVersionResult_RegistrationArn *smithy.Schema
-
-var CreateRegistrationVersionResult_RegistrationId *smithy.Schema
-
-var CreateRegistrationVersionResult_VersionNumber *smithy.Schema
-
-var CreateRegistrationVersionResult_RegistrationVersionStatus *smithy.Schema
-
-var CreateRegistrationVersionResult_RegistrationVersionStatusHistory *smithy.Schema
-
-var CreateVerifiedDestinationNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateVerifiedDestinationNumberRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateVerifiedDestinationNumberRequest_DestinationPhoneNumber *smithy.Schema
-
-var CreateVerifiedDestinationNumberRequest_RcsAgentId *smithy.Schema
-
-var CreateVerifiedDestinationNumberRequest_Tags *smithy.Schema
-
-var CreateVerifiedDestinationNumberRequest_ClientToken *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "CreateVerifiedDestinationNumberResult",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberArn *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberId *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_DestinationPhoneNumber *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_Status *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_RcsAgentId *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_Tags *smithy.Schema
-
-var CreateVerifiedDestinationNumberResult_CreatedTimestamp *smithy.Schema
-
-var DeleteAccountDefaultProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteAccountDefaultProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAccountDefaultProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteAccountDefaultProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn *smithy.Schema
-
-var DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId *smithy.Schema
-
-var DeleteConfigurationSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteConfigurationSetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfigurationSetRequest_ConfigurationSetName *smithy.Schema
-
-var DeleteConfigurationSetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteConfigurationSetResult",
-}, smithy.ShapeTypeStructure, 7)
-var DeleteConfigurationSetResult_ConfigurationSetArn *smithy.Schema
-
-var DeleteConfigurationSetResult_ConfigurationSetName *smithy.Schema
-
-var DeleteConfigurationSetResult_EventDestinations *smithy.Schema
-
-var DeleteConfigurationSetResult_DefaultMessageType *smithy.Schema
-
-var DeleteConfigurationSetResult_DefaultSenderId *smithy.Schema
-
-var DeleteConfigurationSetResult_DefaultMessageFeedbackEnabled *smithy.Schema
-
-var DeleteConfigurationSetResult_CreatedTimestamp *smithy.Schema
-
-var DeleteDefaultMessageTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultMessageTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDefaultMessageTypeRequest_ConfigurationSetName *smithy.Schema
-
-var DeleteDefaultMessageTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultMessageTypeResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteDefaultMessageTypeResult_ConfigurationSetArn *smithy.Schema
-
-var DeleteDefaultMessageTypeResult_ConfigurationSetName *smithy.Schema
-
-var DeleteDefaultMessageTypeResult_MessageType *smithy.Schema
-
-var DeleteDefaultSenderIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultSenderIdRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDefaultSenderIdRequest_ConfigurationSetName *smithy.Schema
-
-var DeleteDefaultSenderIdResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteDefaultSenderIdResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteDefaultSenderIdResult_ConfigurationSetArn *smithy.Schema
-
-var DeleteDefaultSenderIdResult_ConfigurationSetName *smithy.Schema
-
-var DeleteDefaultSenderIdResult_SenderId *smithy.Schema
-
-var DeleteEventDestinationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteEventDestinationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteEventDestinationRequest_ConfigurationSetName *smithy.Schema
-
-var DeleteEventDestinationRequest_EventDestinationName *smithy.Schema
-
-var DeleteEventDestinationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteEventDestinationResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteEventDestinationResult_ConfigurationSetArn *smithy.Schema
-
-var DeleteEventDestinationResult_ConfigurationSetName *smithy.Schema
-
-var DeleteEventDestinationResult_EventDestination *smithy.Schema
-
-var DeleteKeywordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteKeywordRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteKeywordRequest_OriginationIdentity *smithy.Schema
-
-var DeleteKeywordRequest_Keyword *smithy.Schema
-
-var DeleteKeywordResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteKeywordResult",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteKeywordResult_OriginationIdentityArn *smithy.Schema
-
-var DeleteKeywordResult_OriginationIdentity *smithy.Schema
-
-var DeleteKeywordResult_Keyword *smithy.Schema
-
-var DeleteKeywordResult_KeywordMessage *smithy.Schema
-
-var DeleteKeywordResult_KeywordAction *smithy.Schema
-
-var DeleteMediaMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteMediaMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMediaMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteMediaMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMediaMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var DeleteNotifyConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteNotifyConfigurationRequest_NotifyConfigurationId *smithy.Schema
-
-var DeleteNotifyConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyConfigurationResult",
-}, smithy.ShapeTypeStructure, 14)
-var DeleteNotifyConfigurationResult_NotifyConfigurationArn *smithy.Schema
-
-var DeleteNotifyConfigurationResult_NotifyConfigurationId *smithy.Schema
-
-var DeleteNotifyConfigurationResult_DisplayName *smithy.Schema
-
-var DeleteNotifyConfigurationResult_UseCase *smithy.Schema
-
-var DeleteNotifyConfigurationResult_DefaultTemplateId *smithy.Schema
-
-var DeleteNotifyConfigurationResult_PoolId *smithy.Schema
-
-var DeleteNotifyConfigurationResult_EnabledCountries *smithy.Schema
-
-var DeleteNotifyConfigurationResult_EnabledChannels *smithy.Schema
-
-var DeleteNotifyConfigurationResult_Tier *smithy.Schema
-
-var DeleteNotifyConfigurationResult_TierUpgradeStatus *smithy.Schema
-
-var DeleteNotifyConfigurationResult_Status *smithy.Schema
-
-var DeleteNotifyConfigurationResult_RejectionReason *smithy.Schema
-
-var DeleteNotifyConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var DeleteNotifyConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var DeleteNotifyMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteNotifyMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteNotifyMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteNotifyMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var DeleteOptedOutNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptedOutNumberRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteOptedOutNumberRequest_OptOutListName *smithy.Schema
-
-var DeleteOptedOutNumberRequest_OptedOutNumber *smithy.Schema
-
-var DeleteOptedOutNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptedOutNumberResult",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteOptedOutNumberResult_OptOutListArn *smithy.Schema
-
-var DeleteOptedOutNumberResult_OptOutListName *smithy.Schema
-
-var DeleteOptedOutNumberResult_OptedOutNumber *smithy.Schema
-
-var DeleteOptedOutNumberResult_OptedOutTimestamp *smithy.Schema
-
-var DeleteOptedOutNumberResult_EndUserOptedOut *smithy.Schema
-
-var DeleteOptOutListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptOutListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOptOutListRequest_OptOutListName *smithy.Schema
-
-var DeleteOptOutListResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteOptOutListResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteOptOutListResult_OptOutListArn *smithy.Schema
-
-var DeleteOptOutListResult_OptOutListName *smithy.Schema
-
-var DeleteOptOutListResult_CreatedTimestamp *smithy.Schema
-
-var DeletePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeletePoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePoolRequest_PoolId *smithy.Schema
-
-var DeletePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeletePoolResult",
-}, smithy.ShapeTypeStructure, 11)
-var DeletePoolResult_PoolArn *smithy.Schema
-
-var DeletePoolResult_PoolId *smithy.Schema
-
-var DeletePoolResult_Status *smithy.Schema
-
-var DeletePoolResult_MessageType *smithy.Schema
-
-var DeletePoolResult_TwoWayEnabled *smithy.Schema
-
-var DeletePoolResult_TwoWayChannelArn *smithy.Schema
-
-var DeletePoolResult_TwoWayChannelRole *smithy.Schema
-
-var DeletePoolResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var DeletePoolResult_OptOutListName *smithy.Schema
-
-var DeletePoolResult_SharedRoutesEnabled *smithy.Schema
-
-var DeletePoolResult_CreatedTimestamp *smithy.Schema
-
-var DeleteProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteProtectConfigurationRequest_ProtectConfigurationId *smithy.Schema
-
-var DeleteProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteProtectConfigurationResult_ProtectConfigurationArn *smithy.Schema
-
-var DeleteProtectConfigurationResult_ProtectConfigurationId *smithy.Schema
-
-var DeleteProtectConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var DeleteProtectConfigurationResult_AccountDefault *smithy.Schema
-
-var DeleteProtectConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfigurationRuleSetNumberOverrideRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteProtectConfigurationRuleSetNumberOverrideResult",
-}, smithy.ShapeTypeStructure, 7)
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_Action *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode *smithy.Schema
-
-var DeleteProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp *smithy.Schema
-
-var DeleteRcsAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsAgentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRcsAgentRequest_RcsAgentId *smithy.Schema
-
-var DeleteRcsAgentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsAgentResult",
-}, smithy.ShapeTypeStructure, 11)
-var DeleteRcsAgentResult_RcsAgentArn *smithy.Schema
-
-var DeleteRcsAgentResult_RcsAgentId *smithy.Schema
-
-var DeleteRcsAgentResult_Status *smithy.Schema
-
-var DeleteRcsAgentResult_CreatedTimestamp *smithy.Schema
-
-var DeleteRcsAgentResult_DeletionProtectionEnabled *smithy.Schema
-
-var DeleteRcsAgentResult_OptOutListName *smithy.Schema
-
-var DeleteRcsAgentResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var DeleteRcsAgentResult_TwoWayChannelArn *smithy.Schema
-
-var DeleteRcsAgentResult_TwoWayChannelRole *smithy.Schema
-
-var DeleteRcsAgentResult_TwoWayEnabled *smithy.Schema
-
-var DeleteRcsAgentResult_TwoWayRcsEventsEnabled *smithy.Schema
-
-var DeleteRcsMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRcsMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRcsMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRcsMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var DeleteRegistrationAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRegistrationAttachmentRequest_RegistrationAttachmentId *smithy.Schema
-
-var DeleteRegistrationAttachmentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationAttachmentResult",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteRegistrationAttachmentResult_RegistrationAttachmentArn *smithy.Schema
-
-var DeleteRegistrationAttachmentResult_RegistrationAttachmentId *smithy.Schema
-
-var DeleteRegistrationAttachmentResult_AttachmentStatus *smithy.Schema
-
-var DeleteRegistrationAttachmentResult_AttachmentUploadErrorReason *smithy.Schema
-
-var DeleteRegistrationAttachmentResult_CreatedTimestamp *smithy.Schema
-
-var DeleteRegistrationFieldValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationFieldValueRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRegistrationFieldValueRequest_RegistrationId *smithy.Schema
-
-var DeleteRegistrationFieldValueRequest_FieldPath *smithy.Schema
-
-var DeleteRegistrationFieldValueResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationFieldValueResult",
-}, smithy.ShapeTypeStructure, 7)
-var DeleteRegistrationFieldValueResult_RegistrationArn *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_RegistrationId *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_VersionNumber *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_FieldPath *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_SelectChoices *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_TextValue *smithy.Schema
-
-var DeleteRegistrationFieldValueResult_RegistrationAttachmentId *smithy.Schema
-
-var DeleteRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRegistrationRequest_RegistrationId *smithy.Schema
-
-var DeleteRegistrationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteRegistrationResult",
-}, smithy.ShapeTypeStructure, 9)
-var DeleteRegistrationResult_RegistrationArn *smithy.Schema
-
-var DeleteRegistrationResult_RegistrationId *smithy.Schema
-
-var DeleteRegistrationResult_RegistrationType *smithy.Schema
-
-var DeleteRegistrationResult_RegistrationStatus *smithy.Schema
-
-var DeleteRegistrationResult_CurrentVersionNumber *smithy.Schema
-
-var DeleteRegistrationResult_ApprovedVersionNumber *smithy.Schema
-
-var DeleteRegistrationResult_LatestDeniedVersionNumber *smithy.Schema
-
-var DeleteRegistrationResult_AdditionalAttributes *smithy.Schema
-
-var DeleteRegistrationResult_CreatedTimestamp *smithy.Schema
-
-var DeleteResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var DeleteResourcePolicyResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteResourcePolicyResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteResourcePolicyResult_ResourceArn *smithy.Schema
-
-var DeleteResourcePolicyResult_Policy *smithy.Schema
-
-var DeleteResourcePolicyResult_CreatedTimestamp *smithy.Schema
-
-var DeleteTextMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteTextMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteTextMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteTextMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTextMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var DeleteVerifiedDestinationNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVerifiedDestinationNumberRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVerifiedDestinationNumberRequest_VerifiedDestinationNumberId *smithy.Schema
-
-var DeleteVerifiedDestinationNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVerifiedDestinationNumberResult",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberArn *smithy.Schema
-
-var DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberId *smithy.Schema
-
-var DeleteVerifiedDestinationNumberResult_DestinationPhoneNumber *smithy.Schema
-
-var DeleteVerifiedDestinationNumberResult_CreatedTimestamp *smithy.Schema
-
-var DeleteVoiceMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVoiceMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVoiceMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DeleteVoiceMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVoiceMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var DescribeAccountAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccountAttributesRequest_NextToken *smithy.Schema
-
-var DescribeAccountAttributesRequest_MaxResults *smithy.Schema
-
-var DescribeAccountAttributesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountAttributesResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccountAttributesResult_AccountAttributes *smithy.Schema
-
-var DescribeAccountAttributesResult_NextToken *smithy.Schema
-
-var DescribeAccountLimitsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountLimitsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccountLimitsRequest_NextToken *smithy.Schema
-
-var DescribeAccountLimitsRequest_MaxResults *smithy.Schema
-
-var DescribeAccountLimitsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeAccountLimitsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccountLimitsResult_AccountLimits *smithy.Schema
-
-var DescribeAccountLimitsResult_NextToken *smithy.Schema
-
-var DescribeConfigurationSetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeConfigurationSetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeConfigurationSetsRequest_ConfigurationSetNames *smithy.Schema
-
-var DescribeConfigurationSetsRequest_Filters *smithy.Schema
-
-var DescribeConfigurationSetsRequest_NextToken *smithy.Schema
-
-var DescribeConfigurationSetsRequest_MaxResults *smithy.Schema
-
-var DescribeConfigurationSetsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeConfigurationSetsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeConfigurationSetsResult_ConfigurationSets *smithy.Schema
-
-var DescribeConfigurationSetsResult_NextToken *smithy.Schema
-
-var DescribeKeywordsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeKeywordsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeKeywordsRequest_OriginationIdentity *smithy.Schema
-
-var DescribeKeywordsRequest_Keywords *smithy.Schema
-
-var DescribeKeywordsRequest_Filters *smithy.Schema
-
-var DescribeKeywordsRequest_NextToken *smithy.Schema
-
-var DescribeKeywordsRequest_MaxResults *smithy.Schema
-
-var DescribeKeywordsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeKeywordsResult",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeKeywordsResult_OriginationIdentityArn *smithy.Schema
-
-var DescribeKeywordsResult_OriginationIdentity *smithy.Schema
-
-var DescribeKeywordsResult_Keywords *smithy.Schema
-
-var DescribeKeywordsResult_NextToken *smithy.Schema
-
-var DescribeNotifyConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeNotifyConfigurationsRequest_NotifyConfigurationIds *smithy.Schema
-
-var DescribeNotifyConfigurationsRequest_Filters *smithy.Schema
-
-var DescribeNotifyConfigurationsRequest_NextToken *smithy.Schema
-
-var DescribeNotifyConfigurationsRequest_MaxResults *smithy.Schema
-
-var DescribeNotifyConfigurationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyConfigurationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeNotifyConfigurationsResult_NotifyConfigurations *smithy.Schema
-
-var DescribeNotifyConfigurationsResult_NextToken *smithy.Schema
-
-var DescribeNotifyTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyTemplatesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeNotifyTemplatesRequest_TemplateIds *smithy.Schema
-
-var DescribeNotifyTemplatesRequest_Filters *smithy.Schema
-
-var DescribeNotifyTemplatesRequest_NextToken *smithy.Schema
-
-var DescribeNotifyTemplatesRequest_MaxResults *smithy.Schema
-
-var DescribeNotifyTemplatesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeNotifyTemplatesResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeNotifyTemplatesResult_NotifyTemplates *smithy.Schema
-
-var DescribeNotifyTemplatesResult_NextToken *smithy.Schema
-
-var DescribeOptedOutNumbersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptedOutNumbersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeOptedOutNumbersRequest_OptOutListName *smithy.Schema
-
-var DescribeOptedOutNumbersRequest_OptedOutNumbers *smithy.Schema
-
-var DescribeOptedOutNumbersRequest_Filters *smithy.Schema
-
-var DescribeOptedOutNumbersRequest_NextToken *smithy.Schema
-
-var DescribeOptedOutNumbersRequest_MaxResults *smithy.Schema
-
-var DescribeOptedOutNumbersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptedOutNumbersResult",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeOptedOutNumbersResult_OptOutListArn *smithy.Schema
-
-var DescribeOptedOutNumbersResult_OptOutListName *smithy.Schema
-
-var DescribeOptedOutNumbersResult_OptedOutNumbers *smithy.Schema
-
-var DescribeOptedOutNumbersResult_NextToken *smithy.Schema
-
-var DescribeOptOutListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptOutListsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeOptOutListsRequest_OptOutListNames *smithy.Schema
-
-var DescribeOptOutListsRequest_NextToken *smithy.Schema
-
-var DescribeOptOutListsRequest_MaxResults *smithy.Schema
-
-var DescribeOptOutListsRequest_Owner *smithy.Schema
-
-var DescribeOptOutListsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeOptOutListsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeOptOutListsResult_OptOutLists *smithy.Schema
-
-var DescribeOptOutListsResult_NextToken *smithy.Schema
-
-var DescribePhoneNumbersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePhoneNumbersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribePhoneNumbersRequest_PhoneNumberIds *smithy.Schema
-
-var DescribePhoneNumbersRequest_Filters *smithy.Schema
-
-var DescribePhoneNumbersRequest_NextToken *smithy.Schema
-
-var DescribePhoneNumbersRequest_MaxResults *smithy.Schema
-
-var DescribePhoneNumbersRequest_Owner *smithy.Schema
-
-var DescribePhoneNumbersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePhoneNumbersResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribePhoneNumbersResult_PhoneNumbers *smithy.Schema
-
-var DescribePhoneNumbersResult_NextToken *smithy.Schema
-
-var DescribePoolsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePoolsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribePoolsRequest_PoolIds *smithy.Schema
-
-var DescribePoolsRequest_Filters *smithy.Schema
-
-var DescribePoolsRequest_NextToken *smithy.Schema
-
-var DescribePoolsRequest_MaxResults *smithy.Schema
-
-var DescribePoolsRequest_Owner *smithy.Schema
-
-var DescribePoolsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribePoolsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribePoolsResult_Pools *smithy.Schema
-
-var DescribePoolsResult_NextToken *smithy.Schema
-
-var DescribeProtectConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeProtectConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeProtectConfigurationsRequest_ProtectConfigurationIds *smithy.Schema
-
-var DescribeProtectConfigurationsRequest_Filters *smithy.Schema
-
-var DescribeProtectConfigurationsRequest_NextToken *smithy.Schema
-
-var DescribeProtectConfigurationsRequest_MaxResults *smithy.Schema
-
-var DescribeProtectConfigurationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeProtectConfigurationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeProtectConfigurationsResult_ProtectConfigurations *smithy.Schema
-
-var DescribeProtectConfigurationsResult_NextToken *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgentCountryLaunchStatusRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeRcsAgentCountryLaunchStatusRequest_RcsAgentId *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusRequest_IsoCountryCodes *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusRequest_Filters *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusRequest_MaxResults *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusRequest_NextToken *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgentCountryLaunchStatusResult",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRcsAgentCountryLaunchStatusResult_RcsAgentId *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusResult_RcsAgentArn *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusResult_CountryLaunchStatus *smithy.Schema
-
-var DescribeRcsAgentCountryLaunchStatusResult_NextToken *smithy.Schema
-
-var DescribeRcsAgentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgentsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeRcsAgentsRequest_RcsAgentIds *smithy.Schema
-
-var DescribeRcsAgentsRequest_Owner *smithy.Schema
-
-var DescribeRcsAgentsRequest_Filters *smithy.Schema
-
-var DescribeRcsAgentsRequest_NextToken *smithy.Schema
-
-var DescribeRcsAgentsRequest_MaxResults *smithy.Schema
-
-var DescribeRcsAgentsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRcsAgentsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRcsAgentsResult_RcsAgents *smithy.Schema
-
-var DescribeRcsAgentsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationAttachmentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRegistrationAttachmentsRequest_RegistrationAttachmentIds *smithy.Schema
-
-var DescribeRegistrationAttachmentsRequest_Filters *smithy.Schema
-
-var DescribeRegistrationAttachmentsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationAttachmentsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationAttachmentsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationAttachmentsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRegistrationAttachmentsResult_RegistrationAttachments *smithy.Schema
-
-var DescribeRegistrationAttachmentsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeRegistrationFieldDefinitionsRequest_RegistrationType *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsRequest_SectionPath *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsRequest_FieldPaths *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldDefinitionsResult",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeRegistrationFieldDefinitionsResult_RegistrationType *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsResult_RegistrationFieldDefinitions *smithy.Schema
-
-var DescribeRegistrationFieldDefinitionsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldValuesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeRegistrationFieldValuesRequest_RegistrationId *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest_VersionNumber *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest_SectionPath *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest_FieldPaths *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationFieldValuesRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationFieldValuesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationFieldValuesResult",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeRegistrationFieldValuesResult_RegistrationArn *smithy.Schema
-
-var DescribeRegistrationFieldValuesResult_RegistrationId *smithy.Schema
-
-var DescribeRegistrationFieldValuesResult_VersionNumber *smithy.Schema
-
-var DescribeRegistrationFieldValuesResult_RegistrationFieldValues *smithy.Schema
-
-var DescribeRegistrationFieldValuesResult_NextToken *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationSectionDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRegistrationSectionDefinitionsRequest_RegistrationType *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsRequest_SectionPaths *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationSectionDefinitionsResult",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeRegistrationSectionDefinitionsResult_RegistrationType *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsResult_RegistrationSectionDefinitions *smithy.Schema
-
-var DescribeRegistrationSectionDefinitionsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRegistrationsRequest_RegistrationIds *smithy.Schema
-
-var DescribeRegistrationsRequest_Filters *smithy.Schema
-
-var DescribeRegistrationsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRegistrationsResult_Registrations *smithy.Schema
-
-var DescribeRegistrationsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationTypeDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRegistrationTypeDefinitionsRequest_RegistrationTypes *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsRequest_Filters *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationTypeDefinitionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRegistrationTypeDefinitionsResult_RegistrationTypeDefinitions *smithy.Schema
-
-var DescribeRegistrationTypeDefinitionsResult_NextToken *smithy.Schema
-
-var DescribeRegistrationVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationVersionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeRegistrationVersionsRequest_RegistrationId *smithy.Schema
-
-var DescribeRegistrationVersionsRequest_VersionNumbers *smithy.Schema
-
-var DescribeRegistrationVersionsRequest_Filters *smithy.Schema
-
-var DescribeRegistrationVersionsRequest_NextToken *smithy.Schema
-
-var DescribeRegistrationVersionsRequest_MaxResults *smithy.Schema
-
-var DescribeRegistrationVersionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeRegistrationVersionsResult",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRegistrationVersionsResult_RegistrationArn *smithy.Schema
-
-var DescribeRegistrationVersionsResult_RegistrationId *smithy.Schema
-
-var DescribeRegistrationVersionsResult_RegistrationVersions *smithy.Schema
-
-var DescribeRegistrationVersionsResult_NextToken *smithy.Schema
-
-var DescribeSenderIdsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSenderIdsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeSenderIdsRequest_SenderIds *smithy.Schema
-
-var DescribeSenderIdsRequest_Filters *smithy.Schema
-
-var DescribeSenderIdsRequest_NextToken *smithy.Schema
-
-var DescribeSenderIdsRequest_MaxResults *smithy.Schema
-
-var DescribeSenderIdsRequest_Owner *smithy.Schema
-
-var DescribeSenderIdsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSenderIdsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSenderIdsResult_SenderIds *smithy.Schema
-
-var DescribeSenderIdsResult_NextToken *smithy.Schema
-
-var DescribeSpendLimitsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSpendLimitsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSpendLimitsRequest_NextToken *smithy.Schema
-
-var DescribeSpendLimitsRequest_MaxResults *smithy.Schema
-
-var DescribeSpendLimitsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeSpendLimitsResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSpendLimitsResult_SpendLimits *smithy.Schema
-
-var DescribeSpendLimitsResult_NextToken *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeVerifiedDestinationNumbersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeVerifiedDestinationNumbersRequest_VerifiedDestinationNumberIds *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersRequest_DestinationPhoneNumbers *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersRequest_Filters *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersRequest_NextToken *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersRequest_MaxResults *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DescribeVerifiedDestinationNumbersResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeVerifiedDestinationNumbersResult_VerifiedDestinationNumbers *smithy.Schema
-
-var DescribeVerifiedDestinationNumbersResult_NextToken *smithy.Schema
-
-var DisassociateOriginationIdentityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateOriginationIdentityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateOriginationIdentityRequest_PoolId *smithy.Schema
-
-var DisassociateOriginationIdentityRequest_OriginationIdentity *smithy.Schema
-
-var DisassociateOriginationIdentityRequest_IsoCountryCode *smithy.Schema
-
-var DisassociateOriginationIdentityRequest_ClientToken *smithy.Schema
-
-var DisassociateOriginationIdentityResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateOriginationIdentityResult",
-}, smithy.ShapeTypeStructure, 5)
-var DisassociateOriginationIdentityResult_PoolArn *smithy.Schema
-
-var DisassociateOriginationIdentityResult_PoolId *smithy.Schema
-
-var DisassociateOriginationIdentityResult_OriginationIdentityArn *smithy.Schema
-
-var DisassociateOriginationIdentityResult_OriginationIdentity *smithy.Schema
-
-var DisassociateOriginationIdentityResult_IsoCountryCode *smithy.Schema
-
-var DisassociateProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateProtectConfigurationRequest_ProtectConfigurationId *smithy.Schema
-
-var DisassociateProtectConfigurationRequest_ConfigurationSetName *smithy.Schema
-
-var DisassociateProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DisassociateProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateProtectConfigurationResult_ConfigurationSetArn *smithy.Schema
-
-var DisassociateProtectConfigurationResult_ConfigurationSetName *smithy.Schema
-
-var DisassociateProtectConfigurationResult_ProtectConfigurationArn *smithy.Schema
-
-var DisassociateProtectConfigurationResult_ProtectConfigurationId *smithy.Schema
-
-var DiscardRegistrationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DiscardRegistrationVersionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DiscardRegistrationVersionRequest_RegistrationId *smithy.Schema
-
-var DiscardRegistrationVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "DiscardRegistrationVersionResult",
-}, smithy.ShapeTypeStructure, 5)
-var DiscardRegistrationVersionResult_RegistrationArn *smithy.Schema
-
-var DiscardRegistrationVersionResult_RegistrationId *smithy.Schema
-
-var DiscardRegistrationVersionResult_VersionNumber *smithy.Schema
-
-var DiscardRegistrationVersionResult_RegistrationVersionStatus *smithy.Schema
-
-var DiscardRegistrationVersionResult_RegistrationVersionStatusHistory *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetProtectConfigurationCountryRuleSetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetRequest_NumberCapability *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetProtectConfigurationCountryRuleSetResult",
-}, smithy.ShapeTypeStructure, 4)
-var GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationId *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetResult_NumberCapability *smithy.Schema
-
-var GetProtectConfigurationCountryRuleSetResult_CountryRuleSet *smithy.Schema
-
-var GetResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var GetResourcePolicyResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "GetResourcePolicyResult",
-}, smithy.ShapeTypeStructure, 3)
-var GetResourcePolicyResult_ResourceArn *smithy.Schema
-
-var GetResourcePolicyResult_Policy *smithy.Schema
-
-var GetResourcePolicyResult_CreatedTimestamp *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListAvailablePhoneNumbersRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListAvailablePhoneNumbersRequest_IsoCountryCode *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_NumberCapabilities *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_NumberType *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_RegistrationId *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_NumberPreference *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_NextToken *smithy.Schema
-
-var ListAvailablePhoneNumbersRequest_MaxResults *smithy.Schema
-
-var ListAvailablePhoneNumbersResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListAvailablePhoneNumbersResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListAvailablePhoneNumbersResult_AvailablePhoneNumbers *smithy.Schema
-
-var ListAvailablePhoneNumbersResult_NextToken *smithy.Schema
-
-var ListNotifyCountriesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListNotifyCountriesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListNotifyCountriesRequest_Channels *smithy.Schema
-
-var ListNotifyCountriesRequest_UseCases *smithy.Schema
-
-var ListNotifyCountriesRequest_Tier *smithy.Schema
-
-var ListNotifyCountriesRequest_NextToken *smithy.Schema
-
-var ListNotifyCountriesRequest_MaxResults *smithy.Schema
-
-var ListNotifyCountriesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListNotifyCountriesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListNotifyCountriesResult_NotifyCountries *smithy.Schema
-
-var ListNotifyCountriesResult_NextToken *smithy.Schema
-
-var ListPoolOriginationIdentitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListPoolOriginationIdentitiesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListPoolOriginationIdentitiesRequest_PoolId *smithy.Schema
-
-var ListPoolOriginationIdentitiesRequest_Filters *smithy.Schema
-
-var ListPoolOriginationIdentitiesRequest_NextToken *smithy.Schema
-
-var ListPoolOriginationIdentitiesRequest_MaxResults *smithy.Schema
-
-var ListPoolOriginationIdentitiesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListPoolOriginationIdentitiesResult",
-}, smithy.ShapeTypeStructure, 4)
-var ListPoolOriginationIdentitiesResult_PoolArn *smithy.Schema
-
-var ListPoolOriginationIdentitiesResult_PoolId *smithy.Schema
-
-var ListPoolOriginationIdentitiesResult_OriginationIdentities *smithy.Schema
-
-var ListPoolOriginationIdentitiesResult_NextToken *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListProtectConfigurationRuleSetNumberOverridesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListProtectConfigurationRuleSetNumberOverridesRequest_ProtectConfigurationId *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesRequest_Filters *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesRequest_NextToken *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesRequest_MaxResults *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListProtectConfigurationRuleSetNumberOverridesResult",
-}, smithy.ShapeTypeStructure, 4)
-var ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationArn *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationId *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesResult_RuleSetNumberOverrides *smithy.Schema
-
-var ListProtectConfigurationRuleSetNumberOverridesResult_NextToken *smithy.Schema
-
-var ListRegistrationAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListRegistrationAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListRegistrationAssociationsRequest_RegistrationId *smithy.Schema
-
-var ListRegistrationAssociationsRequest_Filters *smithy.Schema
-
-var ListRegistrationAssociationsRequest_NextToken *smithy.Schema
-
-var ListRegistrationAssociationsRequest_MaxResults *smithy.Schema
-
-var ListRegistrationAssociationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListRegistrationAssociationsResult",
-}, smithy.ShapeTypeStructure, 5)
-var ListRegistrationAssociationsResult_RegistrationArn *smithy.Schema
-
-var ListRegistrationAssociationsResult_RegistrationId *smithy.Schema
-
-var ListRegistrationAssociationsResult_RegistrationType *smithy.Schema
-
-var ListRegistrationAssociationsResult_RegistrationAssociations *smithy.Schema
-
-var ListRegistrationAssociationsResult_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ListTagsForResourceResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResult_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResult_Tags *smithy.Schema
-
-var PutKeywordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutKeywordRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutKeywordRequest_OriginationIdentity *smithy.Schema
-
-var PutKeywordRequest_Keyword *smithy.Schema
-
-var PutKeywordRequest_KeywordMessage *smithy.Schema
-
-var PutKeywordRequest_KeywordAction *smithy.Schema
-
-var PutKeywordResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutKeywordResult",
-}, smithy.ShapeTypeStructure, 5)
-var PutKeywordResult_OriginationIdentityArn *smithy.Schema
-
-var PutKeywordResult_OriginationIdentity *smithy.Schema
-
-var PutKeywordResult_Keyword *smithy.Schema
-
-var PutKeywordResult_KeywordMessage *smithy.Schema
-
-var PutKeywordResult_KeywordAction *smithy.Schema
-
-var PutMessageFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutMessageFeedbackRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutMessageFeedbackRequest_MessageId *smithy.Schema
-
-var PutMessageFeedbackRequest_MessageFeedbackStatus *smithy.Schema
-
-var PutMessageFeedbackResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutMessageFeedbackResult",
-}, smithy.ShapeTypeStructure, 2)
-var PutMessageFeedbackResult_MessageId *smithy.Schema
-
-var PutMessageFeedbackResult_MessageFeedbackStatus *smithy.Schema
-
-var PutOptedOutNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutOptedOutNumberRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutOptedOutNumberRequest_OptOutListName *smithy.Schema
-
-var PutOptedOutNumberRequest_OptedOutNumber *smithy.Schema
-
-var PutOptedOutNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutOptedOutNumberResult",
-}, smithy.ShapeTypeStructure, 5)
-var PutOptedOutNumberResult_OptOutListArn *smithy.Schema
-
-var PutOptedOutNumberResult_OptOutListName *smithy.Schema
-
-var PutOptedOutNumberResult_OptedOutNumber *smithy.Schema
-
-var PutOptedOutNumberResult_OptedOutTimestamp *smithy.Schema
-
-var PutOptedOutNumberResult_EndUserOptedOut *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutProtectConfigurationRuleSetNumberOverrideRequest",
-}, smithy.ShapeTypeStructure, 5)
-var PutProtectConfigurationRuleSetNumberOverrideRequest_ClientToken *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideRequest_Action *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideRequest_ExpirationTimestamp *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutProtectConfigurationRuleSetNumberOverrideResult",
-}, smithy.ShapeTypeStructure, 7)
-var PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_Action *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode *smithy.Schema
-
-var PutProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp *smithy.Schema
-
-var PutRegistrationFieldValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutRegistrationFieldValueRequest",
-}, smithy.ShapeTypeStructure, 5)
-var PutRegistrationFieldValueRequest_RegistrationId *smithy.Schema
-
-var PutRegistrationFieldValueRequest_FieldPath *smithy.Schema
-
-var PutRegistrationFieldValueRequest_SelectChoices *smithy.Schema
-
-var PutRegistrationFieldValueRequest_TextValue *smithy.Schema
-
-var PutRegistrationFieldValueRequest_RegistrationAttachmentId *smithy.Schema
-
-var PutRegistrationFieldValueResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutRegistrationFieldValueResult",
-}, smithy.ShapeTypeStructure, 7)
-var PutRegistrationFieldValueResult_RegistrationArn *smithy.Schema
-
-var PutRegistrationFieldValueResult_RegistrationId *smithy.Schema
-
-var PutRegistrationFieldValueResult_VersionNumber *smithy.Schema
-
-var PutRegistrationFieldValueResult_FieldPath *smithy.Schema
-
-var PutRegistrationFieldValueResult_SelectChoices *smithy.Schema
-
-var PutRegistrationFieldValueResult_TextValue *smithy.Schema
-
-var PutRegistrationFieldValueResult_RegistrationAttachmentId *smithy.Schema
-
-var PutResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var PutResourcePolicyRequest_Policy *smithy.Schema
-
-var PutResourcePolicyResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "PutResourcePolicyResult",
-}, smithy.ShapeTypeStructure, 3)
-var PutResourcePolicyResult_ResourceArn *smithy.Schema
-
-var PutResourcePolicyResult_Policy *smithy.Schema
-
-var PutResourcePolicyResult_CreatedTimestamp *smithy.Schema
-
-var ReleasePhoneNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleasePhoneNumberRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ReleasePhoneNumberRequest_PhoneNumberId *smithy.Schema
-
-var ReleasePhoneNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleasePhoneNumberResult",
-}, smithy.ShapeTypeStructure, 16)
-var ReleasePhoneNumberResult_PhoneNumberArn *smithy.Schema
-
-var ReleasePhoneNumberResult_PhoneNumberId *smithy.Schema
-
-var ReleasePhoneNumberResult_PhoneNumber *smithy.Schema
-
-var ReleasePhoneNumberResult_Status *smithy.Schema
-
-var ReleasePhoneNumberResult_IsoCountryCode *smithy.Schema
-
-var ReleasePhoneNumberResult_MessageType *smithy.Schema
-
-var ReleasePhoneNumberResult_NumberCapabilities *smithy.Schema
-
-var ReleasePhoneNumberResult_NumberType *smithy.Schema
-
-var ReleasePhoneNumberResult_MonthlyLeasingPrice *smithy.Schema
-
-var ReleasePhoneNumberResult_TwoWayEnabled *smithy.Schema
-
-var ReleasePhoneNumberResult_TwoWayChannelArn *smithy.Schema
-
-var ReleasePhoneNumberResult_TwoWayChannelRole *smithy.Schema
-
-var ReleasePhoneNumberResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var ReleasePhoneNumberResult_OptOutListName *smithy.Schema
-
-var ReleasePhoneNumberResult_RegistrationId *smithy.Schema
-
-var ReleasePhoneNumberResult_CreatedTimestamp *smithy.Schema
-
-var ReleaseSenderIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleaseSenderIdRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ReleaseSenderIdRequest_SenderId *smithy.Schema
-
-var ReleaseSenderIdRequest_IsoCountryCode *smithy.Schema
-
-var ReleaseSenderIdResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "ReleaseSenderIdResult",
-}, smithy.ShapeTypeStructure, 7)
-var ReleaseSenderIdResult_SenderIdArn *smithy.Schema
-
-var ReleaseSenderIdResult_SenderId *smithy.Schema
-
-var ReleaseSenderIdResult_IsoCountryCode *smithy.Schema
-
-var ReleaseSenderIdResult_MessageTypes *smithy.Schema
-
-var ReleaseSenderIdResult_MonthlyLeasingPrice *smithy.Schema
-
-var ReleaseSenderIdResult_Registered *smithy.Schema
-
-var ReleaseSenderIdResult_RegistrationId *smithy.Schema
-
-var RequestPhoneNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestPhoneNumberRequest",
-}, smithy.ShapeTypeStructure, 12)
-var RequestPhoneNumberRequest_IsoCountryCode *smithy.Schema
-
-var RequestPhoneNumberRequest_MessageType *smithy.Schema
-
-var RequestPhoneNumberRequest_NumberCapabilities *smithy.Schema
-
-var RequestPhoneNumberRequest_NumberType *smithy.Schema
-
-var RequestPhoneNumberRequest_OptOutListName *smithy.Schema
-
-var RequestPhoneNumberRequest_PoolId *smithy.Schema
-
-var RequestPhoneNumberRequest_RegistrationId *smithy.Schema
-
-var RequestPhoneNumberRequest_NumberPreference *smithy.Schema
-
-var RequestPhoneNumberRequest_InternationalSendingEnabled *smithy.Schema
-
-var RequestPhoneNumberRequest_DeletionProtectionEnabled *smithy.Schema
-
-var RequestPhoneNumberRequest_Tags *smithy.Schema
-
-var RequestPhoneNumberRequest_ClientToken *smithy.Schema
-
-var RequestPhoneNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestPhoneNumberResult",
-}, smithy.ShapeTypeStructure, 20)
-var RequestPhoneNumberResult_PhoneNumberArn *smithy.Schema
-
-var RequestPhoneNumberResult_PhoneNumberId *smithy.Schema
-
-var RequestPhoneNumberResult_PhoneNumber *smithy.Schema
-
-var RequestPhoneNumberResult_Status *smithy.Schema
-
-var RequestPhoneNumberResult_IsoCountryCode *smithy.Schema
-
-var RequestPhoneNumberResult_MessageType *smithy.Schema
-
-var RequestPhoneNumberResult_NumberCapabilities *smithy.Schema
-
-var RequestPhoneNumberResult_NumberType *smithy.Schema
-
-var RequestPhoneNumberResult_MonthlyLeasingPrice *smithy.Schema
-
-var RequestPhoneNumberResult_TwoWayEnabled *smithy.Schema
-
-var RequestPhoneNumberResult_TwoWayChannelArn *smithy.Schema
-
-var RequestPhoneNumberResult_TwoWayChannelRole *smithy.Schema
-
-var RequestPhoneNumberResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var RequestPhoneNumberResult_OptOutListName *smithy.Schema
-
-var RequestPhoneNumberResult_InternationalSendingEnabled *smithy.Schema
-
-var RequestPhoneNumberResult_DeletionProtectionEnabled *smithy.Schema
-
-var RequestPhoneNumberResult_PoolId *smithy.Schema
-
-var RequestPhoneNumberResult_RegistrationId *smithy.Schema
-
-var RequestPhoneNumberResult_Tags *smithy.Schema
-
-var RequestPhoneNumberResult_CreatedTimestamp *smithy.Schema
-
-var RequestSenderIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestSenderIdRequest",
-}, smithy.ShapeTypeStructure, 6)
-var RequestSenderIdRequest_SenderId *smithy.Schema
-
-var RequestSenderIdRequest_IsoCountryCode *smithy.Schema
-
-var RequestSenderIdRequest_MessageTypes *smithy.Schema
-
-var RequestSenderIdRequest_DeletionProtectionEnabled *smithy.Schema
-
-var RequestSenderIdRequest_Tags *smithy.Schema
-
-var RequestSenderIdRequest_ClientToken *smithy.Schema
-
-var RequestSenderIdResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "RequestSenderIdResult",
-}, smithy.ShapeTypeStructure, 8)
-var RequestSenderIdResult_SenderIdArn *smithy.Schema
-
-var RequestSenderIdResult_SenderId *smithy.Schema
-
-var RequestSenderIdResult_IsoCountryCode *smithy.Schema
-
-var RequestSenderIdResult_MessageTypes *smithy.Schema
-
-var RequestSenderIdResult_MonthlyLeasingPrice *smithy.Schema
-
-var RequestSenderIdResult_DeletionProtectionEnabled *smithy.Schema
-
-var RequestSenderIdResult_Registered *smithy.Schema
-
-var RequestSenderIdResult_Tags *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendDestinationNumberVerificationCodeRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SendDestinationNumberVerificationCodeRequest_VerifiedDestinationNumberId *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_VerificationChannel *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_LanguageCode *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_OriginationIdentity *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_ConfigurationSetName *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_Context *smithy.Schema
-
-var SendDestinationNumberVerificationCodeRequest_DestinationCountryParameters *smithy.Schema
-
-var SendDestinationNumberVerificationCodeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendDestinationNumberVerificationCodeResult",
-}, smithy.ShapeTypeStructure, 1)
-var SendDestinationNumberVerificationCodeResult_MessageId *smithy.Schema
-
-var SendMediaMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendMediaMessageRequest",
-}, smithy.ShapeTypeStructure, 11)
-var SendMediaMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendMediaMessageRequest_OriginationIdentity *smithy.Schema
-
-var SendMediaMessageRequest_MessageBody *smithy.Schema
-
-var SendMediaMessageRequest_MediaUrls *smithy.Schema
-
-var SendMediaMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendMediaMessageRequest_MaxPrice *smithy.Schema
-
-var SendMediaMessageRequest_TimeToLive *smithy.Schema
-
-var SendMediaMessageRequest_Context *smithy.Schema
-
-var SendMediaMessageRequest_DryRun *smithy.Schema
-
-var SendMediaMessageRequest_ProtectConfigurationId *smithy.Schema
-
-var SendMediaMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendMediaMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendMediaMessageResult",
-}, smithy.ShapeTypeStructure, 1)
-var SendMediaMessageResult_MessageId *smithy.Schema
-
-var SendNotifyTextMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyTextMessageRequest",
-}, smithy.ShapeTypeStructure, 9)
-var SendNotifyTextMessageRequest_NotifyConfigurationId *smithy.Schema
-
-var SendNotifyTextMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendNotifyTextMessageRequest_TemplateId *smithy.Schema
-
-var SendNotifyTextMessageRequest_TemplateVariables *smithy.Schema
-
-var SendNotifyTextMessageRequest_TimeToLive *smithy.Schema
-
-var SendNotifyTextMessageRequest_Context *smithy.Schema
-
-var SendNotifyTextMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendNotifyTextMessageRequest_DryRun *smithy.Schema
-
-var SendNotifyTextMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendNotifyTextMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyTextMessageResult",
-}, smithy.ShapeTypeStructure, 3)
-var SendNotifyTextMessageResult_MessageId *smithy.Schema
-
-var SendNotifyTextMessageResult_TemplateId *smithy.Schema
-
-var SendNotifyTextMessageResult_ResolvedMessageBody *smithy.Schema
-
-var SendNotifyVoiceMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyVoiceMessageRequest",
-}, smithy.ShapeTypeStructure, 10)
-var SendNotifyVoiceMessageRequest_NotifyConfigurationId *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_TemplateId *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_TemplateVariables *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_VoiceId *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_TimeToLive *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_Context *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_DryRun *smithy.Schema
-
-var SendNotifyVoiceMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendNotifyVoiceMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendNotifyVoiceMessageResult",
-}, smithy.ShapeTypeStructure, 3)
-var SendNotifyVoiceMessageResult_MessageId *smithy.Schema
-
-var SendNotifyVoiceMessageResult_TemplateId *smithy.Schema
-
-var SendNotifyVoiceMessageResult_ResolvedMessageBody *smithy.Schema
-
-var SendRcsMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendRcsMessageRequest",
-}, smithy.ShapeTypeStructure, 12)
-var SendRcsMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendRcsMessageRequest_OriginationIdentity *smithy.Schema
-
-var SendRcsMessageRequest_RcsMessageContent *smithy.Schema
-
-var SendRcsMessageRequest_TimeToLive *smithy.Schema
-
-var SendRcsMessageRequest_MessageTrafficType *smithy.Schema
-
-var SendRcsMessageRequest_FallbackConfiguration *smithy.Schema
-
-var SendRcsMessageRequest_ProtectConfigurationId *smithy.Schema
-
-var SendRcsMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendRcsMessageRequest_MaxPrice *smithy.Schema
-
-var SendRcsMessageRequest_DryRun *smithy.Schema
-
-var SendRcsMessageRequest_Context *smithy.Schema
-
-var SendRcsMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendRcsMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendRcsMessageResult",
-}, smithy.ShapeTypeStructure, 1)
-var SendRcsMessageResult_MessageId *smithy.Schema
-
-var SendTextMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendTextMessageRequest",
-}, smithy.ShapeTypeStructure, 13)
-var SendTextMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendTextMessageRequest_OriginationIdentity *smithy.Schema
-
-var SendTextMessageRequest_MessageBody *smithy.Schema
-
-var SendTextMessageRequest_MessageType *smithy.Schema
-
-var SendTextMessageRequest_Keyword *smithy.Schema
-
-var SendTextMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendTextMessageRequest_MaxPrice *smithy.Schema
-
-var SendTextMessageRequest_TimeToLive *smithy.Schema
-
-var SendTextMessageRequest_Context *smithy.Schema
-
-var SendTextMessageRequest_DestinationCountryParameters *smithy.Schema
-
-var SendTextMessageRequest_DryRun *smithy.Schema
-
-var SendTextMessageRequest_ProtectConfigurationId *smithy.Schema
-
-var SendTextMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendTextMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendTextMessageResult",
-}, smithy.ShapeTypeStructure, 1)
-var SendTextMessageResult_MessageId *smithy.Schema
-
-var SendVoiceMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendVoiceMessageRequest",
-}, smithy.ShapeTypeStructure, 12)
-var SendVoiceMessageRequest_DestinationPhoneNumber *smithy.Schema
-
-var SendVoiceMessageRequest_OriginationIdentity *smithy.Schema
-
-var SendVoiceMessageRequest_MessageBody *smithy.Schema
-
-var SendVoiceMessageRequest_MessageBodyTextType *smithy.Schema
-
-var SendVoiceMessageRequest_VoiceId *smithy.Schema
-
-var SendVoiceMessageRequest_ConfigurationSetName *smithy.Schema
-
-var SendVoiceMessageRequest_MaxPricePerMinute *smithy.Schema
-
-var SendVoiceMessageRequest_TimeToLive *smithy.Schema
-
-var SendVoiceMessageRequest_Context *smithy.Schema
-
-var SendVoiceMessageRequest_DryRun *smithy.Schema
-
-var SendVoiceMessageRequest_ProtectConfigurationId *smithy.Schema
-
-var SendVoiceMessageRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SendVoiceMessageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SendVoiceMessageResult",
-}, smithy.ShapeTypeStructure, 1)
-var SendVoiceMessageResult_MessageId *smithy.Schema
-
-var SetAccountDefaultProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetAccountDefaultProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetAccountDefaultProtectConfigurationRequest_ProtectConfigurationId *smithy.Schema
-
-var SetAccountDefaultProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetAccountDefaultProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 2)
-var SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn *smithy.Schema
-
-var SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId *smithy.Schema
-
-var SetDefaultMessageFeedbackEnabledRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageFeedbackEnabledRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetDefaultMessageFeedbackEnabledRequest_ConfigurationSetName *smithy.Schema
-
-var SetDefaultMessageFeedbackEnabledRequest_MessageFeedbackEnabled *smithy.Schema
-
-var SetDefaultMessageFeedbackEnabledResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageFeedbackEnabledResult",
-}, smithy.ShapeTypeStructure, 3)
-var SetDefaultMessageFeedbackEnabledResult_ConfigurationSetArn *smithy.Schema
-
-var SetDefaultMessageFeedbackEnabledResult_ConfigurationSetName *smithy.Schema
-
-var SetDefaultMessageFeedbackEnabledResult_MessageFeedbackEnabled *smithy.Schema
-
-var SetDefaultMessageTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageTypeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetDefaultMessageTypeRequest_ConfigurationSetName *smithy.Schema
-
-var SetDefaultMessageTypeRequest_MessageType *smithy.Schema
-
-var SetDefaultMessageTypeResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultMessageTypeResult",
-}, smithy.ShapeTypeStructure, 3)
-var SetDefaultMessageTypeResult_ConfigurationSetArn *smithy.Schema
-
-var SetDefaultMessageTypeResult_ConfigurationSetName *smithy.Schema
-
-var SetDefaultMessageTypeResult_MessageType *smithy.Schema
-
-var SetDefaultSenderIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultSenderIdRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SetDefaultSenderIdRequest_ConfigurationSetName *smithy.Schema
-
-var SetDefaultSenderIdRequest_SenderId *smithy.Schema
-
-var SetDefaultSenderIdResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetDefaultSenderIdResult",
-}, smithy.ShapeTypeStructure, 3)
-var SetDefaultSenderIdResult_ConfigurationSetArn *smithy.Schema
-
-var SetDefaultSenderIdResult_ConfigurationSetName *smithy.Schema
-
-var SetDefaultSenderIdResult_SenderId *smithy.Schema
-
-var SetMediaMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetMediaMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetMediaMessageSpendLimitOverrideRequest_MonthlyLimit *smithy.Schema
-
-var SetMediaMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetMediaMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var SetMediaMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var SetNotifyMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetNotifyMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetNotifyMessageSpendLimitOverrideRequest_MonthlyLimit *smithy.Schema
-
-var SetNotifyMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetNotifyMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var SetNotifyMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var SetRcsMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetRcsMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetRcsMessageSpendLimitOverrideRequest_MonthlyLimit *smithy.Schema
-
-var SetRcsMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetRcsMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var SetRcsMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var SetTextMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetTextMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetTextMessageSpendLimitOverrideRequest_MonthlyLimit *smithy.Schema
-
-var SetTextMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetTextMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var SetTextMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var SetVoiceMessageSpendLimitOverrideRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetVoiceMessageSpendLimitOverrideRequest",
-}, smithy.ShapeTypeStructure, 1)
-var SetVoiceMessageSpendLimitOverrideRequest_MonthlyLimit *smithy.Schema
-
-var SetVoiceMessageSpendLimitOverrideResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SetVoiceMessageSpendLimitOverrideResult",
-}, smithy.ShapeTypeStructure, 1)
-var SetVoiceMessageSpendLimitOverrideResult_MonthlyLimit *smithy.Schema
-
-var SubmitRegistrationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SubmitRegistrationVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SubmitRegistrationVersionRequest_RegistrationId *smithy.Schema
-
-var SubmitRegistrationVersionRequest_AwsReview *smithy.Schema
-
-var SubmitRegistrationVersionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "SubmitRegistrationVersionResult",
-}, smithy.ShapeTypeStructure, 6)
-var SubmitRegistrationVersionResult_RegistrationArn *smithy.Schema
-
-var SubmitRegistrationVersionResult_RegistrationId *smithy.Schema
-
-var SubmitRegistrationVersionResult_VersionNumber *smithy.Schema
-
-var SubmitRegistrationVersionResult_RegistrationVersionStatus *smithy.Schema
-
-var SubmitRegistrationVersionResult_RegistrationVersionStatusHistory *smithy.Schema
-
-var SubmitRegistrationVersionResult_AwsReview *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "TagResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UntagResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEventDestinationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateEventDestinationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateEventDestinationRequest_ConfigurationSetName *smithy.Schema
-
-var UpdateEventDestinationRequest_EventDestinationName *smithy.Schema
-
-var UpdateEventDestinationRequest_Enabled *smithy.Schema
-
-var UpdateEventDestinationRequest_MatchingEventTypes *smithy.Schema
-
-var UpdateEventDestinationRequest_CloudWatchLogsDestination *smithy.Schema
-
-var UpdateEventDestinationRequest_KinesisFirehoseDestination *smithy.Schema
-
-var UpdateEventDestinationRequest_SnsDestination *smithy.Schema
-
-var UpdateEventDestinationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateEventDestinationResult",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateEventDestinationResult_ConfigurationSetArn *smithy.Schema
-
-var UpdateEventDestinationResult_ConfigurationSetName *smithy.Schema
-
-var UpdateEventDestinationResult_EventDestination *smithy.Schema
-
-var UpdateNotifyConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateNotifyConfigurationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateNotifyConfigurationRequest_NotifyConfigurationId *smithy.Schema
-
-var UpdateNotifyConfigurationRequest_DefaultTemplateId *smithy.Schema
-
-var UpdateNotifyConfigurationRequest_PoolId *smithy.Schema
-
-var UpdateNotifyConfigurationRequest_EnabledCountries *smithy.Schema
-
-var UpdateNotifyConfigurationRequest_EnabledChannels *smithy.Schema
-
-var UpdateNotifyConfigurationRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateNotifyConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateNotifyConfigurationResult",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateNotifyConfigurationResult_NotifyConfigurationArn *smithy.Schema
-
-var UpdateNotifyConfigurationResult_NotifyConfigurationId *smithy.Schema
-
-var UpdateNotifyConfigurationResult_DisplayName *smithy.Schema
-
-var UpdateNotifyConfigurationResult_UseCase *smithy.Schema
-
-var UpdateNotifyConfigurationResult_DefaultTemplateId *smithy.Schema
-
-var UpdateNotifyConfigurationResult_PoolId *smithy.Schema
-
-var UpdateNotifyConfigurationResult_EnabledCountries *smithy.Schema
-
-var UpdateNotifyConfigurationResult_EnabledChannels *smithy.Schema
-
-var UpdateNotifyConfigurationResult_Tier *smithy.Schema
-
-var UpdateNotifyConfigurationResult_TierUpgradeStatus *smithy.Schema
-
-var UpdateNotifyConfigurationResult_Status *smithy.Schema
-
-var UpdateNotifyConfigurationResult_RejectionReason *smithy.Schema
-
-var UpdateNotifyConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateNotifyConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var UpdatePhoneNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePhoneNumberRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatePhoneNumberRequest_PhoneNumberId *smithy.Schema
-
-var UpdatePhoneNumberRequest_TwoWayEnabled *smithy.Schema
-
-var UpdatePhoneNumberRequest_TwoWayChannelArn *smithy.Schema
-
-var UpdatePhoneNumberRequest_TwoWayChannelRole *smithy.Schema
-
-var UpdatePhoneNumberRequest_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdatePhoneNumberRequest_OptOutListName *smithy.Schema
-
-var UpdatePhoneNumberRequest_InternationalSendingEnabled *smithy.Schema
-
-var UpdatePhoneNumberRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdatePhoneNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePhoneNumberResult",
-}, smithy.ShapeTypeStructure, 18)
-var UpdatePhoneNumberResult_PhoneNumberArn *smithy.Schema
-
-var UpdatePhoneNumberResult_PhoneNumberId *smithy.Schema
-
-var UpdatePhoneNumberResult_PhoneNumber *smithy.Schema
-
-var UpdatePhoneNumberResult_Status *smithy.Schema
-
-var UpdatePhoneNumberResult_IsoCountryCode *smithy.Schema
-
-var UpdatePhoneNumberResult_MessageType *smithy.Schema
-
-var UpdatePhoneNumberResult_NumberCapabilities *smithy.Schema
-
-var UpdatePhoneNumberResult_NumberType *smithy.Schema
-
-var UpdatePhoneNumberResult_MonthlyLeasingPrice *smithy.Schema
-
-var UpdatePhoneNumberResult_TwoWayEnabled *smithy.Schema
-
-var UpdatePhoneNumberResult_TwoWayChannelArn *smithy.Schema
-
-var UpdatePhoneNumberResult_TwoWayChannelRole *smithy.Schema
-
-var UpdatePhoneNumberResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdatePhoneNumberResult_OptOutListName *smithy.Schema
-
-var UpdatePhoneNumberResult_InternationalSendingEnabled *smithy.Schema
-
-var UpdatePhoneNumberResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdatePhoneNumberResult_RegistrationId *smithy.Schema
-
-var UpdatePhoneNumberResult_CreatedTimestamp *smithy.Schema
-
-var UpdatePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePoolRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatePoolRequest_PoolId *smithy.Schema
-
-var UpdatePoolRequest_TwoWayEnabled *smithy.Schema
-
-var UpdatePoolRequest_TwoWayChannelArn *smithy.Schema
-
-var UpdatePoolRequest_TwoWayChannelRole *smithy.Schema
-
-var UpdatePoolRequest_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdatePoolRequest_OptOutListName *smithy.Schema
-
-var UpdatePoolRequest_SharedRoutesEnabled *smithy.Schema
-
-var UpdatePoolRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdatePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdatePoolResult",
-}, smithy.ShapeTypeStructure, 12)
-var UpdatePoolResult_PoolArn *smithy.Schema
-
-var UpdatePoolResult_PoolId *smithy.Schema
-
-var UpdatePoolResult_Status *smithy.Schema
-
-var UpdatePoolResult_MessageType *smithy.Schema
-
-var UpdatePoolResult_TwoWayEnabled *smithy.Schema
-
-var UpdatePoolResult_TwoWayChannelArn *smithy.Schema
-
-var UpdatePoolResult_TwoWayChannelRole *smithy.Schema
-
-var UpdatePoolResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdatePoolResult_OptOutListName *smithy.Schema
-
-var UpdatePoolResult_SharedRoutesEnabled *smithy.Schema
-
-var UpdatePoolResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdatePoolResult_CreatedTimestamp *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfigurationCountryRuleSetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetRequest_NumberCapability *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetRequest_CountryRuleSetUpdates *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfigurationCountryRuleSetResult",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationId *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetResult_NumberCapability *smithy.Schema
-
-var UpdateProtectConfigurationCountryRuleSetResult_CountryRuleSet *smithy.Schema
-
-var UpdateProtectConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateProtectConfigurationRequest_ProtectConfigurationId *smithy.Schema
-
-var UpdateProtectConfigurationRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateProtectConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateProtectConfigurationResult",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateProtectConfigurationResult_ProtectConfigurationArn *smithy.Schema
-
-var UpdateProtectConfigurationResult_ProtectConfigurationId *smithy.Schema
-
-var UpdateProtectConfigurationResult_CreatedTimestamp *smithy.Schema
-
-var UpdateProtectConfigurationResult_AccountDefault *smithy.Schema
-
-var UpdateProtectConfigurationResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateRcsAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateRcsAgentRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateRcsAgentRequest_RcsAgentId *smithy.Schema
-
-var UpdateRcsAgentRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateRcsAgentRequest_OptOutListName *smithy.Schema
-
-var UpdateRcsAgentRequest_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayChannelArn *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayChannelRole *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayEnabled *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayMediaS3BucketName *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayMediaS3KeyPrefix *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayMediaS3Role *smithy.Schema
-
-var UpdateRcsAgentRequest_TwoWayRcsEventsEnabled *smithy.Schema
-
-var UpdateRcsAgentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateRcsAgentResult",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateRcsAgentResult_RcsAgentArn *smithy.Schema
-
-var UpdateRcsAgentResult_RcsAgentId *smithy.Schema
-
-var UpdateRcsAgentResult_Status *smithy.Schema
-
-var UpdateRcsAgentResult_CreatedTimestamp *smithy.Schema
-
-var UpdateRcsAgentResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateRcsAgentResult_OptOutListName *smithy.Schema
-
-var UpdateRcsAgentResult_SelfManagedOptOutsEnabled *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayChannelArn *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayChannelRole *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayEnabled *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayMediaS3BucketName *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayMediaS3KeyPrefix *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayMediaS3Role *smithy.Schema
-
-var UpdateRcsAgentResult_TwoWayRcsEventsEnabled *smithy.Schema
-
-var UpdateSenderIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateSenderIdRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSenderIdRequest_SenderId *smithy.Schema
-
-var UpdateSenderIdRequest_IsoCountryCode *smithy.Schema
-
-var UpdateSenderIdRequest_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateSenderIdResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "UpdateSenderIdResult",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateSenderIdResult_SenderIdArn *smithy.Schema
-
-var UpdateSenderIdResult_SenderId *smithy.Schema
-
-var UpdateSenderIdResult_IsoCountryCode *smithy.Schema
-
-var UpdateSenderIdResult_MessageTypes *smithy.Schema
-
-var UpdateSenderIdResult_MonthlyLeasingPrice *smithy.Schema
-
-var UpdateSenderIdResult_DeletionProtectionEnabled *smithy.Schema
-
-var UpdateSenderIdResult_Registered *smithy.Schema
-
-var UpdateSenderIdResult_RegistrationId *smithy.Schema
-
-var VerifyDestinationNumberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifyDestinationNumberRequest",
-}, smithy.ShapeTypeStructure, 2)
-var VerifyDestinationNumberRequest_VerifiedDestinationNumberId *smithy.Schema
-
-var VerifyDestinationNumberRequest_VerificationCode *smithy.Schema
-
-var VerifyDestinationNumberResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pinpointsmsvoicev2",
-	Name:      "VerifyDestinationNumberResult",
-}, smithy.ShapeTypeStructure, 5)
-var VerifyDestinationNumberResult_VerifiedDestinationNumberArn *smithy.Schema
-
-var VerifyDestinationNumberResult_VerifiedDestinationNumberId *smithy.Schema
-
-var VerifyDestinationNumberResult_DestinationPhoneNumber *smithy.Schema
-
-var VerifyDestinationNumberResult_Status *smithy.Schema
-
-var VerifyDestinationNumberResult_CreatedTimestamp *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	AccessDeniedException_Reason = AccessDeniedException.AddMember("Reason", _AccessDeniedExceptionReason)
-
-	AccountAttribute_Name = AccountAttribute.AddMember("Name", _AccountAttributeName)
-
-	AccountAttribute_Value = AccountAttribute.AddMember("Value", smithyprelude.String)
-
-	_AccountAttributeList_member = _AccountAttributeList.AddMember("member", AccountAttribute)
-
-	AccountLimit_Name = AccountLimit.AddMember("Name", _AccountLimitName)
-
-	AccountLimit_Used = AccountLimit.AddMember("Used", smithyprelude.PrimitiveLong)
-
-	AccountLimit_Max = AccountLimit.AddMember("Max", smithyprelude.PrimitiveLong)
-
-	_AccountLimitList_member = _AccountLimitList.AddMember("member", AccountLimit)
-
-	_AvailablePhoneNumberList_member = _AvailablePhoneNumberList.AddMember("member", _PhoneNumber)
-
-	CarrierStatusInformation_CarrierName = CarrierStatusInformation.AddMember("CarrierName", smithyprelude.String)
-
-	CarrierStatusInformation_Status = CarrierStatusInformation.AddMember("Status", _CarrierStatus)
-
-	_CarrierStatusInformationList_member = _CarrierStatusInformationList.AddMember("member", CarrierStatusInformation)
-
-	CloudWatchLogsDestination_IamRoleArn = CloudWatchLogsDestination.AddMember("IamRoleArn", _IamRoleArn)
-
-	CloudWatchLogsDestination_LogGroupArn = CloudWatchLogsDestination.AddMember("LogGroupArn", _LogGroupArn)
-
-	_ConditionValueList_member = _ConditionValueList.AddMember("member", _ConditionValue)
-
-	FieldCondition_DependsOnFieldPath = FieldCondition.AddMember("DependsOnFieldPath", _FieldPath)
-
-	FieldCondition_Operator = FieldCondition.AddMember("Operator", _ConditionOperator)
-
-	FieldCondition_Values = FieldCondition.AddMember("Values", _ConditionValueList)
-
-	_FieldConditionList_member = _FieldConditionList.AddMember("member", FieldCondition)
-
-	_SelectChoiceList_member = _SelectChoiceList.AddMember("member", _SelectChoice)
-
-	ConditionalValidation_MinLength = ConditionalValidation.AddMember("MinLength", smithyprelude.Integer)
-
-	ConditionalValidation_MaxLength = ConditionalValidation.AddMember("MaxLength", smithyprelude.Integer)
-
-	ConditionalValidation_Pattern = ConditionalValidation.AddMember("Pattern", smithyprelude.String)
-
-	ConditionalValidation_AllowedValues = ConditionalValidation.AddMember("AllowedValues", _SelectChoiceList)
-
-	ConditionalRule_Conditions = ConditionalRule.AddMember("Conditions", _FieldConditionList)
-
-	ConditionalRule_RuleBehavior = ConditionalRule.AddMember("RuleBehavior", _ConditionalFieldBehavior)
-
-	ConditionalRule_ConditionalValidation = ConditionalRule.AddMember("ConditionalValidation", ConditionalValidation)
-
-	_ConditionalRuleList_member = _ConditionalRuleList.AddMember("member", ConditionalRule)
-
-	ConditionalBehavior_Rules = ConditionalBehavior.AddMember("Rules", _ConditionalRuleList)
-
-	ConditionalBehavior_DefaultBehavior = ConditionalBehavior.AddMember("DefaultBehavior", _ConditionalFieldBehavior)
-
-	_FilterValueList_member = _FilterValueList.AddMember("member", _FilterValue)
-
-	ConfigurationSetFilter_Name = ConfigurationSetFilter.AddMember("Name", _ConfigurationSetFilterName)
-
-	ConfigurationSetFilter_Values = ConfigurationSetFilter.AddMember("Values", _FilterValueList)
-
-	_ConfigurationSetFilterList_member = _ConfigurationSetFilterList.AddMember("member", ConfigurationSetFilter)
-
-	_EventTypeList_member = _EventTypeList.AddMember("member", _EventType)
-
-	KinesisFirehoseDestination_IamRoleArn = KinesisFirehoseDestination.AddMember("IamRoleArn", _IamRoleArn)
-
-	KinesisFirehoseDestination_DeliveryStreamArn = KinesisFirehoseDestination.AddMember("DeliveryStreamArn", _DeliveryStreamArn)
-
-	SnsDestination_TopicArn = SnsDestination.AddMember("TopicArn", _SnsTopicArn)
-
-	EventDestination_EventDestinationName = EventDestination.AddMember("EventDestinationName", _EventDestinationName)
-
-	EventDestination_Enabled = EventDestination.AddMember("Enabled", smithyprelude.Boolean)
-
-	EventDestination_MatchingEventTypes = EventDestination.AddMember("MatchingEventTypes", _EventTypeList)
-
-	EventDestination_CloudWatchLogsDestination = EventDestination.AddMember("CloudWatchLogsDestination", CloudWatchLogsDestination)
-
-	EventDestination_KinesisFirehoseDestination = EventDestination.AddMember("KinesisFirehoseDestination", KinesisFirehoseDestination)
-
-	EventDestination_SnsDestination = EventDestination.AddMember("SnsDestination", SnsDestination)
-
-	_EventDestinationList_member = _EventDestinationList.AddMember("member", EventDestination)
-
-	ConfigurationSetInformation_ConfigurationSetArn = ConfigurationSetInformation.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	ConfigurationSetInformation_ConfigurationSetName = ConfigurationSetInformation.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	ConfigurationSetInformation_EventDestinations = ConfigurationSetInformation.AddMember("EventDestinations", _EventDestinationList)
-
-	ConfigurationSetInformation_DefaultMessageType = ConfigurationSetInformation.AddMember("DefaultMessageType", _MessageType)
-
-	ConfigurationSetInformation_DefaultSenderId = ConfigurationSetInformation.AddMember("DefaultSenderId", _SenderId)
-
-	ConfigurationSetInformation_DefaultMessageFeedbackEnabled = ConfigurationSetInformation.AddMember("DefaultMessageFeedbackEnabled", smithyprelude.Boolean)
-
-	ConfigurationSetInformation_CreatedTimestamp = ConfigurationSetInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ConfigurationSetInformation_ProtectConfigurationId = ConfigurationSetInformation.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	_ConfigurationSetInformationList_member = _ConfigurationSetInformationList.AddMember("member", ConfigurationSetInformation)
-
-	_ConfigurationSetNameList_member = _ConfigurationSetNameList.AddMember("member", _ConfigurationSetNameOrArn)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	ConflictException_Reason = ConflictException.AddMember("Reason", _ConflictExceptionReason)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", _ResourceType)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", smithyprelude.String)
-
-	_ContextMap_key = _ContextMap.AddMember("key", _ContextKey)
-
-	_ContextMap_value = _ContextMap.AddMember("value", _ContextValue)
-
-	CountryLaunchStatusFilter_Name = CountryLaunchStatusFilter.AddMember("Name", _CountryLaunchStatusFilterName)
-
-	CountryLaunchStatusFilter_Values = CountryLaunchStatusFilter.AddMember("Values", _FilterValueList)
-
-	_CountryLaunchStatusFilterList_member = _CountryLaunchStatusFilterList.AddMember("member", CountryLaunchStatusFilter)
-
-	CountryLaunchStatusInformation_IsoCountryCode = CountryLaunchStatusInformation.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	CountryLaunchStatusInformation_Status = CountryLaunchStatusInformation.AddMember("Status", _CountryLaunchStatus)
-
-	CountryLaunchStatusInformation_RcsPlatformId = CountryLaunchStatusInformation.AddMember("RcsPlatformId", smithyprelude.String)
-
-	CountryLaunchStatusInformation_RegistrationId = CountryLaunchStatusInformation.AddMember("RegistrationId", smithyprelude.String)
-
-	CountryLaunchStatusInformation_CarrierStatus = CountryLaunchStatusInformation.AddMember("CarrierStatus", _CarrierStatusInformationList)
-
-	_CountryLaunchStatusInformationList_member = _CountryLaunchStatusInformationList.AddMember("member", CountryLaunchStatusInformation)
-
-	_DestinationCountryParameters_key = _DestinationCountryParameters.AddMember("key", _DestinationCountryParameterKey)
-
-	_DestinationCountryParameters_value = _DestinationCountryParameters.AddMember("value", _DestinationCountryParameterValue)
-
-	_DestinationPhoneNumberList_member = _DestinationPhoneNumberList.AddMember("member", _PhoneNumber)
-
-	_FieldPathList_member = _FieldPathList.AddMember("member", _FieldPath)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", smithyprelude.String)
-
-	InternalServerException_RequestId = InternalServerException.AddMember("RequestId", smithyprelude.String)
-
-	_IsoCountryCodeList_member = _IsoCountryCodeList.AddMember("member", _IsoCountryCode)
-
-	KeywordFilter_Name = KeywordFilter.AddMember("Name", _KeywordFilterName)
-
-	KeywordFilter_Values = KeywordFilter.AddMember("Values", _FilterValueList)
-
-	_KeywordFilterList_member = _KeywordFilterList.AddMember("member", KeywordFilter)
-
-	KeywordInformation_Keyword = KeywordInformation.AddMember("Keyword", _Keyword)
-
-	KeywordInformation_KeywordMessage = KeywordInformation.AddMember("KeywordMessage", _KeywordMessage)
-
-	KeywordInformation_KeywordAction = KeywordInformation.AddMember("KeywordAction", _KeywordAction)
-
-	_KeywordInformationList_member = _KeywordInformationList.AddMember("member", KeywordInformation)
-
-	_KeywordList_member = _KeywordList.AddMember("member", _Keyword)
-
-	ProtectConfigurationRuleSetNumberOverrideFilterItem_Name = ProtectConfigurationRuleSetNumberOverrideFilterItem.AddMember("Name", _ProtectConfigurationRuleSetNumberOverrideFilterName)
-
-	ProtectConfigurationRuleSetNumberOverrideFilterItem_Values = ProtectConfigurationRuleSetNumberOverrideFilterItem.AddMember("Values", _FilterValueList)
-
-	_ListProtectConfigurationRuleSetNumberOverrideFilter_member = _ListProtectConfigurationRuleSetNumberOverrideFilter.AddMember("member", ProtectConfigurationRuleSetNumberOverrideFilterItem)
-
-	_LongMap_key = _LongMap.AddMember("key", smithyprelude.String)
-
-	_LongMap_value = _LongMap.AddMember("value", smithyprelude.PrimitiveLong)
-
-	_MediaUrlList_member = _MediaUrlList.AddMember("member", _MediaUrlValue)
-
-	_MessageTypeList_member = _MessageTypeList.AddMember("member", _MessageType)
-
-	MessagingLimits_RateLimits = MessagingLimits.AddMember("RateLimits", _LongMap)
-
-	MessagingLimits_DailyMessageCaps = MessagingLimits.AddMember("DailyMessageCaps", _LongMap)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_NonEmptyTagList_member = _NonEmptyTagList.AddMember("member", Tag)
-
-	NotifyConfigurationFilter_Name = NotifyConfigurationFilter.AddMember("Name", _NotifyConfigurationFilterName)
-
-	NotifyConfigurationFilter_Values = NotifyConfigurationFilter.AddMember("Values", _FilterValueList)
-
-	_NotifyConfigurationFilterList_member = _NotifyConfigurationFilterList.AddMember("member", NotifyConfigurationFilter)
-
-	_NotifyConfigurationIdList_member = _NotifyConfigurationIdList.AddMember("member", _NotifyConfigurationIdOrArn)
-
-	_NotifyEnabledChannelsList_member = _NotifyEnabledChannelsList.AddMember("member", _NumberCapability)
-
-	NotifyConfigurationInformation_NotifyConfigurationArn = NotifyConfigurationInformation.AddMember("NotifyConfigurationArn", _NotifyConfigurationArn)
-
-	NotifyConfigurationInformation_NotifyConfigurationId = NotifyConfigurationInformation.AddMember("NotifyConfigurationId", _NotifyConfigurationId)
-
-	NotifyConfigurationInformation_DisplayName = NotifyConfigurationInformation.AddMember("DisplayName", _NotifyConfigurationDisplayName)
-
-	NotifyConfigurationInformation_UseCase = NotifyConfigurationInformation.AddMember("UseCase", _NotifyConfigurationUseCase)
-
-	NotifyConfigurationInformation_DefaultTemplateId = NotifyConfigurationInformation.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	NotifyConfigurationInformation_PoolId = NotifyConfigurationInformation.AddMember("PoolId", smithyprelude.String)
-
-	NotifyConfigurationInformation_EnabledCountries = NotifyConfigurationInformation.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	NotifyConfigurationInformation_EnabledChannels = NotifyConfigurationInformation.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	NotifyConfigurationInformation_Tier = NotifyConfigurationInformation.AddMember("Tier", _NotifyConfigurationTier)
-
-	NotifyConfigurationInformation_TierUpgradeStatus = NotifyConfigurationInformation.AddMember("TierUpgradeStatus", _TierUpgradeStatus)
-
-	NotifyConfigurationInformation_Status = NotifyConfigurationInformation.AddMember("Status", _NotifyConfigurationStatus)
-
-	NotifyConfigurationInformation_RejectionReason = NotifyConfigurationInformation.AddMember("RejectionReason", smithyprelude.String)
-
-	NotifyConfigurationInformation_DeletionProtectionEnabled = NotifyConfigurationInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	NotifyConfigurationInformation_CreatedTimestamp = NotifyConfigurationInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_NotifyConfigurationInformationList_member = _NotifyConfigurationInformationList.AddMember("member", NotifyConfigurationInformation)
-
-	_NotifyConfigurationTierList_member = _NotifyConfigurationTierList.AddMember("member", _NotifyConfigurationTier)
-
-	_NotifyUseCaseList_member = _NotifyUseCaseList.AddMember("member", _NotifyConfigurationUseCase)
-
-	_NotifyTierList_member = _NotifyTierList.AddMember("member", _NotifyConfigurationTier)
-
-	NotifyCountryInformation_IsoCountryCode = NotifyCountryInformation.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	NotifyCountryInformation_CountryName = NotifyCountryInformation.AddMember("CountryName", smithyprelude.String)
-
-	NotifyCountryInformation_SupportedChannels = NotifyCountryInformation.AddMember("SupportedChannels", _NotifyEnabledChannelsList)
-
-	NotifyCountryInformation_SupportedUseCases = NotifyCountryInformation.AddMember("SupportedUseCases", _NotifyUseCaseList)
-
-	NotifyCountryInformation_SupportedTiers = NotifyCountryInformation.AddMember("SupportedTiers", _NotifyTierList)
-
-	NotifyCountryInformation_CustomerOwnedIdentityRequired = NotifyCountryInformation.AddMember("CustomerOwnedIdentityRequired", smithyprelude.PrimitiveBoolean)
-
-	_NotifyCountryInformationList_member = _NotifyCountryInformationList.AddMember("member", NotifyCountryInformation)
-
-	NotifyTemplateFilter_Name = NotifyTemplateFilter.AddMember("Name", _NotifyTemplateFilterName)
-
-	NotifyTemplateFilter_Values = NotifyTemplateFilter.AddMember("Values", _FilterValueList)
-
-	_NotifyTemplateFilterList_member = _NotifyTemplateFilterList.AddMember("member", NotifyTemplateFilter)
-
-	_NotifyTemplateIdList_member = _NotifyTemplateIdList.AddMember("member", _NotifyTemplateId)
-
-	_NumberCapabilityList_member = _NumberCapabilityList.AddMember("member", _NumberCapability)
-
-	TemplateVariableMetadata_Type = TemplateVariableMetadata.AddMember("Type", _TemplateVariableType)
-
-	TemplateVariableMetadata_Required = TemplateVariableMetadata.AddMember("Required", smithyprelude.PrimitiveBoolean)
-
-	TemplateVariableMetadata_Description = TemplateVariableMetadata.AddMember("Description", smithyprelude.String)
-
-	TemplateVariableMetadata_MaxLength = TemplateVariableMetadata.AddMember("MaxLength", smithyprelude.Integer)
-
-	TemplateVariableMetadata_MinValue = TemplateVariableMetadata.AddMember("MinValue", smithyprelude.Integer)
-
-	TemplateVariableMetadata_MaxValue = TemplateVariableMetadata.AddMember("MaxValue", smithyprelude.Integer)
-
-	TemplateVariableMetadata_DefaultValue = TemplateVariableMetadata.AddMember("DefaultValue", smithyprelude.String)
-
-	TemplateVariableMetadata_Pattern = TemplateVariableMetadata.AddMember("Pattern", smithyprelude.String)
-
-	TemplateVariableMetadata_Sample = TemplateVariableMetadata.AddMember("Sample", smithyprelude.String)
-
-	TemplateVariableMetadata_Source = TemplateVariableMetadata.AddMember("Source", _TemplateVariableSource)
-
-	_TemplateVariablesMap_key = _TemplateVariablesMap.AddMember("key", smithyprelude.String)
-
-	_TemplateVariablesMap_value = _TemplateVariablesMap.AddMember("value", TemplateVariableMetadata)
-
-	_VoiceIdList_member = _VoiceIdList.AddMember("member", _VoiceId)
-
-	NotifyTemplateInformation_TemplateId = NotifyTemplateInformation.AddMember("TemplateId", _NotifyTemplateId)
-
-	NotifyTemplateInformation_Version = NotifyTemplateInformation.AddMember("Version", _NotifyTemplateVersion)
-
-	NotifyTemplateInformation_TemplateType = NotifyTemplateInformation.AddMember("TemplateType", _NotifyTemplateType)
-
-	NotifyTemplateInformation_Channels = NotifyTemplateInformation.AddMember("Channels", _NumberCapabilityList)
-
-	NotifyTemplateInformation_TierAccess = NotifyTemplateInformation.AddMember("TierAccess", _NotifyConfigurationTierList)
-
-	NotifyTemplateInformation_Status = NotifyTemplateInformation.AddMember("Status", _NotifyTemplateStatus)
-
-	NotifyTemplateInformation_SupportedCountries = NotifyTemplateInformation.AddMember("SupportedCountries", _IsoCountryCodeList)
-
-	NotifyTemplateInformation_LanguageCode = NotifyTemplateInformation.AddMember("LanguageCode", _NotifyLanguageCode)
-
-	NotifyTemplateInformation_Content = NotifyTemplateInformation.AddMember("Content", _TemplateContent)
-
-	NotifyTemplateInformation_Variables = NotifyTemplateInformation.AddMember("Variables", _TemplateVariablesMap)
-
-	NotifyTemplateInformation_SupportedVoiceIds = NotifyTemplateInformation.AddMember("SupportedVoiceIds", _VoiceIdList)
-
-	NotifyTemplateInformation_CreatedTimestamp = NotifyTemplateInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_NotifyTemplateInformationList_member = _NotifyTemplateInformationList.AddMember("member", NotifyTemplateInformation)
-
-	_NumberFilterList_member = _NumberFilterList.AddMember("member", _NumberFilterValue)
-
-	_PreferenceTypeList_member = _PreferenceTypeList.AddMember("member", _PreferenceType)
-
-	NumberPreferenceItem_PreferenceType = NumberPreferenceItem.AddMember("PreferenceType", _PreferenceTypeList)
-
-	NumberPreferenceItem_Filter = NumberPreferenceItem.AddMember("Filter", _NumberFilterList)
-
-	_NumberPreferenceList_member = _NumberPreferenceList.AddMember("member", NumberPreferenceItem)
-
-	OptedOutFilter_Name = OptedOutFilter.AddMember("Name", _OptedOutFilterName)
-
-	OptedOutFilter_Values = OptedOutFilter.AddMember("Values", _FilterValueList)
-
-	_OptedOutFilterList_member = _OptedOutFilterList.AddMember("member", OptedOutFilter)
-
-	OptedOutNumberInformation_OptedOutNumber = OptedOutNumberInformation.AddMember("OptedOutNumber", _PhoneNumber)
-
-	OptedOutNumberInformation_OptedOutTimestamp = OptedOutNumberInformation.AddMember("OptedOutTimestamp", smithyprelude.Timestamp)
-
-	OptedOutNumberInformation_EndUserOptedOut = OptedOutNumberInformation.AddMember("EndUserOptedOut", smithyprelude.PrimitiveBoolean)
-
-	_OptedOutNumberInformationList_member = _OptedOutNumberInformationList.AddMember("member", OptedOutNumberInformation)
-
-	_OptedOutNumberList_member = _OptedOutNumberList.AddMember("member", _PhoneNumber)
-
-	OptOutListInformation_OptOutListArn = OptOutListInformation.AddMember("OptOutListArn", smithyprelude.String)
-
-	OptOutListInformation_OptOutListName = OptOutListInformation.AddMember("OptOutListName", _OptOutListName)
-
-	OptOutListInformation_CreatedTimestamp = OptOutListInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_OptOutListInformationList_member = _OptOutListInformationList.AddMember("member", OptOutListInformation)
-
-	_OptOutListNameList_member = _OptOutListNameList.AddMember("member", _OptOutListNameOrArn)
-
-	OriginationIdentityMetadata_OriginationIdentityArn = OriginationIdentityMetadata.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	OriginationIdentityMetadata_OriginationIdentity = OriginationIdentityMetadata.AddMember("OriginationIdentity", smithyprelude.String)
-
-	OriginationIdentityMetadata_IsoCountryCode = OriginationIdentityMetadata.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	OriginationIdentityMetadata_NumberCapabilities = OriginationIdentityMetadata.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	OriginationIdentityMetadata_PhoneNumber = OriginationIdentityMetadata.AddMember("PhoneNumber", _PhoneNumber)
-
-	_OriginationIdentityMetadataList_member = _OriginationIdentityMetadataList.AddMember("member", OriginationIdentityMetadata)
-
-	PhoneNumberFilter_Name = PhoneNumberFilter.AddMember("Name", _PhoneNumberFilterName)
-
-	PhoneNumberFilter_Values = PhoneNumberFilter.AddMember("Values", _FilterValueList)
-
-	_PhoneNumberFilterList_member = _PhoneNumberFilterList.AddMember("member", PhoneNumberFilter)
-
-	_PhoneNumberIdList_member = _PhoneNumberIdList.AddMember("member", _PhoneNumberIdOrArn)
-
-	PhoneNumberInformation_PhoneNumberArn = PhoneNumberInformation.AddMember("PhoneNumberArn", smithyprelude.String)
-
-	PhoneNumberInformation_PhoneNumberId = PhoneNumberInformation.AddMember("PhoneNumberId", smithyprelude.String)
-
-	PhoneNumberInformation_PhoneNumber = PhoneNumberInformation.AddMember("PhoneNumber", _PhoneNumber)
-
-	PhoneNumberInformation_Status = PhoneNumberInformation.AddMember("Status", _NumberStatus)
-
-	PhoneNumberInformation_IsoCountryCode = PhoneNumberInformation.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	PhoneNumberInformation_MessageType = PhoneNumberInformation.AddMember("MessageType", _MessageType)
-
-	PhoneNumberInformation_NumberCapabilities = PhoneNumberInformation.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	PhoneNumberInformation_NumberType = PhoneNumberInformation.AddMember("NumberType", _NumberType)
-
-	PhoneNumberInformation_MonthlyLeasingPrice = PhoneNumberInformation.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	PhoneNumberInformation_TwoWayEnabled = PhoneNumberInformation.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	PhoneNumberInformation_TwoWayChannelArn = PhoneNumberInformation.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	PhoneNumberInformation_TwoWayChannelRole = PhoneNumberInformation.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	PhoneNumberInformation_SelfManagedOptOutsEnabled = PhoneNumberInformation.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	PhoneNumberInformation_OptOutListName = PhoneNumberInformation.AddMember("OptOutListName", _OptOutListName)
-
-	PhoneNumberInformation_InternationalSendingEnabled = PhoneNumberInformation.AddMember("InternationalSendingEnabled", smithyprelude.PrimitiveBoolean)
-
-	PhoneNumberInformation_DeletionProtectionEnabled = PhoneNumberInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	PhoneNumberInformation_PoolId = PhoneNumberInformation.AddMember("PoolId", smithyprelude.String)
-
-	PhoneNumberInformation_RegistrationId = PhoneNumberInformation.AddMember("RegistrationId", smithyprelude.String)
-
-	PhoneNumberInformation_MessagingLimits = PhoneNumberInformation.AddMember("MessagingLimits", MessagingLimits)
-
-	PhoneNumberInformation_CreatedTimestamp = PhoneNumberInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_PhoneNumberInformationList_member = _PhoneNumberInformationList.AddMember("member", PhoneNumberInformation)
-
-	PoolFilter_Name = PoolFilter.AddMember("Name", _PoolFilterName)
-
-	PoolFilter_Values = PoolFilter.AddMember("Values", _FilterValueList)
-
-	_PoolFilterList_member = _PoolFilterList.AddMember("member", PoolFilter)
-
-	_PoolIdList_member = _PoolIdList.AddMember("member", _PoolIdOrArn)
-
-	PoolInformation_PoolArn = PoolInformation.AddMember("PoolArn", smithyprelude.String)
-
-	PoolInformation_PoolId = PoolInformation.AddMember("PoolId", smithyprelude.String)
-
-	PoolInformation_Status = PoolInformation.AddMember("Status", _PoolStatus)
-
-	PoolInformation_MessageType = PoolInformation.AddMember("MessageType", _MessageType)
-
-	PoolInformation_TwoWayEnabled = PoolInformation.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	PoolInformation_TwoWayChannelArn = PoolInformation.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	PoolInformation_TwoWayChannelRole = PoolInformation.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	PoolInformation_SelfManagedOptOutsEnabled = PoolInformation.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	PoolInformation_OptOutListName = PoolInformation.AddMember("OptOutListName", _OptOutListName)
-
-	PoolInformation_SharedRoutesEnabled = PoolInformation.AddMember("SharedRoutesEnabled", smithyprelude.PrimitiveBoolean)
-
-	PoolInformation_DeletionProtectionEnabled = PoolInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	PoolInformation_CreatedTimestamp = PoolInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_PoolInformationList_member = _PoolInformationList.AddMember("member", PoolInformation)
-
-	PoolOriginationIdentitiesFilter_Name = PoolOriginationIdentitiesFilter.AddMember("Name", _PoolOriginationIdentitiesFilterName)
-
-	PoolOriginationIdentitiesFilter_Values = PoolOriginationIdentitiesFilter.AddMember("Values", _FilterValueList)
-
-	_PoolOriginationIdentitiesFilterList_member = _PoolOriginationIdentitiesFilterList.AddMember("member", PoolOriginationIdentitiesFilter)
-
-	ProtectConfigurationCountryRuleSetInformation_ProtectStatus = ProtectConfigurationCountryRuleSetInformation.AddMember("ProtectStatus", _ProtectStatus)
-
-	_ProtectConfigurationCountryRuleSet_key = _ProtectConfigurationCountryRuleSet.AddMember("key", _IsoCountryCode)
-
-	_ProtectConfigurationCountryRuleSet_value = _ProtectConfigurationCountryRuleSet.AddMember("value", ProtectConfigurationCountryRuleSetInformation)
-
-	ProtectConfigurationFilter_Name = ProtectConfigurationFilter.AddMember("Name", _ProtectConfigurationFilterName)
-
-	ProtectConfigurationFilter_Values = ProtectConfigurationFilter.AddMember("Values", _FilterValueList)
-
-	_ProtectConfigurationFilterList_member = _ProtectConfigurationFilterList.AddMember("member", ProtectConfigurationFilter)
-
-	_ProtectConfigurationIdList_member = _ProtectConfigurationIdList.AddMember("member", _ProtectConfigurationIdOrArn)
-
-	ProtectConfigurationInformation_ProtectConfigurationArn = ProtectConfigurationInformation.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	ProtectConfigurationInformation_ProtectConfigurationId = ProtectConfigurationInformation.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	ProtectConfigurationInformation_CreatedTimestamp = ProtectConfigurationInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ProtectConfigurationInformation_AccountDefault = ProtectConfigurationInformation.AddMember("AccountDefault", smithyprelude.PrimitiveBoolean)
-
-	ProtectConfigurationInformation_DeletionProtectionEnabled = ProtectConfigurationInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	_ProtectConfigurationInformationList_member = _ProtectConfigurationInformationList.AddMember("member", ProtectConfigurationInformation)
-
-	ProtectConfigurationRuleSetNumberOverride_DestinationPhoneNumber = ProtectConfigurationRuleSetNumberOverride.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	ProtectConfigurationRuleSetNumberOverride_CreatedTimestamp = ProtectConfigurationRuleSetNumberOverride.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ProtectConfigurationRuleSetNumberOverride_Action = ProtectConfigurationRuleSetNumberOverride.AddMember("Action", _ProtectConfigurationRuleOverrideAction)
-
-	ProtectConfigurationRuleSetNumberOverride_IsoCountryCode = ProtectConfigurationRuleSetNumberOverride.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	ProtectConfigurationRuleSetNumberOverride_ExpirationTimestamp = ProtectConfigurationRuleSetNumberOverride.AddMember("ExpirationTimestamp", smithyprelude.Timestamp)
-
-	_ProtectConfigurationRuleSetNumberOverrideList_member = _ProtectConfigurationRuleSetNumberOverrideList.AddMember("member", ProtectConfigurationRuleSetNumberOverride)
-
-	RcsAgentFilter_Name = RcsAgentFilter.AddMember("Name", _RcsAgentFilterName)
-
-	RcsAgentFilter_Values = RcsAgentFilter.AddMember("Values", _FilterValueList)
-
-	_RcsAgentFilterList_member = _RcsAgentFilterList.AddMember("member", RcsAgentFilter)
-
-	_RcsAgentIdList_member = _RcsAgentIdList.AddMember("member", _RcsAgentIdOrArn)
-
-	_RcsEventTypeList_member = _RcsEventTypeList.AddMember("member", _RcsEventType)
-
-	TestingAgentInformation_Status = TestingAgentInformation.AddMember("Status", _TestingAgentStatus)
-
-	TestingAgentInformation_TestingAgentId = TestingAgentInformation.AddMember("TestingAgentId", smithyprelude.String)
-
-	TestingAgentInformation_RegistrationId = TestingAgentInformation.AddMember("RegistrationId", smithyprelude.String)
-
-	RcsAgentInformation_RcsAgentArn = RcsAgentInformation.AddMember("RcsAgentArn", smithyprelude.String)
-
-	RcsAgentInformation_RcsAgentId = RcsAgentInformation.AddMember("RcsAgentId", smithyprelude.String)
-
-	RcsAgentInformation_Status = RcsAgentInformation.AddMember("Status", _RcsAgentStatus)
-
-	RcsAgentInformation_CreatedTimestamp = RcsAgentInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	RcsAgentInformation_DeletionProtectionEnabled = RcsAgentInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	RcsAgentInformation_OptOutListName = RcsAgentInformation.AddMember("OptOutListName", _OptOutListName)
-
-	RcsAgentInformation_SelfManagedOptOutsEnabled = RcsAgentInformation.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	RcsAgentInformation_TwoWayChannelArn = RcsAgentInformation.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	RcsAgentInformation_TwoWayChannelRole = RcsAgentInformation.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	RcsAgentInformation_TwoWayEnabled = RcsAgentInformation.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	RcsAgentInformation_PoolId = RcsAgentInformation.AddMember("PoolId", smithyprelude.String)
-
-	RcsAgentInformation_TwoWayMediaS3BucketName = RcsAgentInformation.AddMember("TwoWayMediaS3BucketName", _TwoWayMediaS3BucketName)
-
-	RcsAgentInformation_TwoWayMediaS3KeyPrefix = RcsAgentInformation.AddMember("TwoWayMediaS3KeyPrefix", _TwoWayMediaS3KeyPrefix)
-
-	RcsAgentInformation_TwoWayMediaS3Role = RcsAgentInformation.AddMember("TwoWayMediaS3Role", _IamRoleArn)
-
-	RcsAgentInformation_TwoWayRcsEventsEnabled = RcsAgentInformation.AddMember("TwoWayRcsEventsEnabled", _RcsEventTypeList)
-
-	RcsAgentInformation_TestingAgent = RcsAgentInformation.AddMember("TestingAgent", TestingAgentInformation)
-
-	RcsAgentInformation_MessagingLimits = RcsAgentInformation.AddMember("MessagingLimits", MessagingLimits)
-
-	_RcsAgentInformationList_member = _RcsAgentInformationList.AddMember("member", RcsAgentInformation)
-
-	RcsCardMedia_FileUrl = RcsCardMedia.AddMember("FileUrl", _RcsMediaUrl)
-
-	RcsCardMedia_ThumbnailUrl = RcsCardMedia.AddMember("ThumbnailUrl", _RcsMediaUrl)
-
-	RcsCardMedia_Height = RcsCardMedia.AddMember("Height", smithyprelude.String)
-
-	RcsReplyAction_Text = RcsReplyAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsReplyAction_PostbackData = RcsReplyAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsOpenUrlAction_Text = RcsOpenUrlAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsOpenUrlAction_PostbackData = RcsOpenUrlAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsOpenUrlAction_Url = RcsOpenUrlAction.AddMember("Url", _RcsOpenUrlValue)
-
-	RcsOpenUrlAction_Application = RcsOpenUrlAction.AddMember("Application", smithyprelude.String)
-
-	RcsOpenUrlAction_WebviewViewMode = RcsOpenUrlAction.AddMember("WebviewViewMode", smithyprelude.String)
-
-	RcsDialPhoneAction_Text = RcsDialPhoneAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsDialPhoneAction_PostbackData = RcsDialPhoneAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsDialPhoneAction_PhoneNumber = RcsDialPhoneAction.AddMember("PhoneNumber", _PhoneNumber)
-
-	RcsShowLocationAction_Text = RcsShowLocationAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsShowLocationAction_PostbackData = RcsShowLocationAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsShowLocationAction_Latitude = RcsShowLocationAction.AddMember("Latitude", smithyprelude.Double)
-
-	RcsShowLocationAction_Longitude = RcsShowLocationAction.AddMember("Longitude", smithyprelude.Double)
-
-	RcsShowLocationAction_Label = RcsShowLocationAction.AddMember("Label", _RcsLocationLabel)
-
-	RcsRequestLocationAction_Text = RcsRequestLocationAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsRequestLocationAction_PostbackData = RcsRequestLocationAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsCreateCalendarEventAction_Text = RcsCreateCalendarEventAction.AddMember("Text", _RcsSuggestedActionText)
-
-	RcsCreateCalendarEventAction_PostbackData = RcsCreateCalendarEventAction.AddMember("PostbackData", _RcsPostbackData)
-
-	RcsCreateCalendarEventAction_Title = RcsCreateCalendarEventAction.AddMember("Title", _RcsCalendarEventTitle)
-
-	RcsCreateCalendarEventAction_StartTime = RcsCreateCalendarEventAction.AddMember("StartTime", smithyprelude.Timestamp)
-
-	RcsCreateCalendarEventAction_EndTime = RcsCreateCalendarEventAction.AddMember("EndTime", smithyprelude.Timestamp)
-
-	RcsCreateCalendarEventAction_Description = RcsCreateCalendarEventAction.AddMember("Description", _RcsCalendarEventDescription)
-
-	RcsSuggestedAction_Reply = RcsSuggestedAction.AddMember("Reply", RcsReplyAction)
-
-	RcsSuggestedAction_OpenUrl = RcsSuggestedAction.AddMember("OpenUrl", RcsOpenUrlAction)
-
-	RcsSuggestedAction_DialPhone = RcsSuggestedAction.AddMember("DialPhone", RcsDialPhoneAction)
-
-	RcsSuggestedAction_ShowLocation = RcsSuggestedAction.AddMember("ShowLocation", RcsShowLocationAction)
-
-	RcsSuggestedAction_RequestLocation = RcsSuggestedAction.AddMember("RequestLocation", RcsRequestLocationAction)
-
-	RcsSuggestedAction_CreateCalendarEvent = RcsSuggestedAction.AddMember("CreateCalendarEvent", RcsCreateCalendarEventAction)
-
-	_RcsCardSuggestedActionList_member = _RcsCardSuggestedActionList.AddMember("member", RcsSuggestedAction)
-
-	RcsCardContent_Title = RcsCardContent.AddMember("Title", _RcsCardTitle)
-
-	RcsCardContent_Description = RcsCardContent.AddMember("Description", _RcsCardDescription)
-
-	RcsCardContent_Media = RcsCardContent.AddMember("Media", RcsCardMedia)
-
-	RcsCardContent_Suggestions = RcsCardContent.AddMember("Suggestions", _RcsCardSuggestedActionList)
-
-	RcsCarouselCardMedia_FileUrl = RcsCarouselCardMedia.AddMember("FileUrl", _RcsMediaUrl)
-
-	RcsCarouselCardMedia_ThumbnailUrl = RcsCarouselCardMedia.AddMember("ThumbnailUrl", _RcsMediaUrl)
-
-	RcsCarouselCardMedia_Height = RcsCarouselCardMedia.AddMember("Height", smithyprelude.String)
-
-	RcsCarouselCardContent_Title = RcsCarouselCardContent.AddMember("Title", _RcsCardTitle)
-
-	RcsCarouselCardContent_Description = RcsCarouselCardContent.AddMember("Description", _RcsCardDescription)
-
-	RcsCarouselCardContent_Media = RcsCarouselCardContent.AddMember("Media", RcsCarouselCardMedia)
-
-	RcsCarouselCardContent_Suggestions = RcsCarouselCardContent.AddMember("Suggestions", _RcsCardSuggestedActionList)
-
-	_RcsCarouselCardContentList_member = _RcsCarouselCardContentList.AddMember("member", RcsCarouselCardContent)
-
-	RcsCarousel_CardWidth = RcsCarousel.AddMember("CardWidth", smithyprelude.String)
-
-	RcsCarousel_CardContents = RcsCarousel.AddMember("CardContents", _RcsCarouselCardContentList)
-
-	RcsTextMessage_Body = RcsTextMessage.AddMember("Body", _RcsTextBody)
-
-	RcsFileMessage_FileUrl = RcsFileMessage.AddMember("FileUrl", _RcsMediaUrl)
-
-	RcsFileMessage_ThumbnailUrl = RcsFileMessage.AddMember("ThumbnailUrl", _RcsMediaUrl)
-
-	RcsStandaloneCard_CardOrientation = RcsStandaloneCard.AddMember("CardOrientation", smithyprelude.String)
-
-	RcsStandaloneCard_ThumbnailImageAlignment = RcsStandaloneCard.AddMember("ThumbnailImageAlignment", smithyprelude.String)
-
-	RcsStandaloneCard_CardContent = RcsStandaloneCard.AddMember("CardContent", RcsCardContent)
-
-	RcsContent_TextMessage = RcsContent.AddMember("TextMessage", RcsTextMessage)
-
-	RcsContent_FileMessage = RcsContent.AddMember("FileMessage", RcsFileMessage)
-
-	RcsContent_RichCard = RcsContent.AddMember("RichCard", RcsStandaloneCard)
-
-	RcsContent_Carousel = RcsContent.AddMember("Carousel", RcsCarousel)
-
-	RcsFallbackConfiguration_Channel = RcsFallbackConfiguration.AddMember("Channel", _RcsFallbackChannel)
-
-	RcsFallbackConfiguration_MessageBody = RcsFallbackConfiguration.AddMember("MessageBody", _RcsFallbackMessageBody)
-
-	RcsFallbackConfiguration_MediaUrls = RcsFallbackConfiguration.AddMember("MediaUrls", _MediaUrlList)
-
-	RcsFallbackConfiguration_OriginationIdentity = RcsFallbackConfiguration.AddMember("OriginationIdentity", _RcsFallbackOriginationIdentity)
-
-	_RcsSuggestedActionList_member = _RcsSuggestedActionList.AddMember("member", RcsSuggestedAction)
-
-	RcsMessageContent_Content = RcsMessageContent.AddMember("Content", RcsContent)
-
-	RcsMessageContent_Suggestions = RcsMessageContent.AddMember("Suggestions", _RcsSuggestedActionList)
-
-	RegistrationAssociationFilter_Name = RegistrationAssociationFilter.AddMember("Name", _RegistrationAssociationFilterName)
-
-	RegistrationAssociationFilter_Values = RegistrationAssociationFilter.AddMember("Values", _FilterValueList)
-
-	_RegistrationAssociationFilterList_member = _RegistrationAssociationFilterList.AddMember("member", RegistrationAssociationFilter)
-
-	RegistrationAssociationMetadata_ResourceArn = RegistrationAssociationMetadata.AddMember("ResourceArn", smithyprelude.String)
-
-	RegistrationAssociationMetadata_ResourceId = RegistrationAssociationMetadata.AddMember("ResourceId", smithyprelude.String)
-
-	RegistrationAssociationMetadata_ResourceType = RegistrationAssociationMetadata.AddMember("ResourceType", smithyprelude.String)
-
-	RegistrationAssociationMetadata_IsoCountryCode = RegistrationAssociationMetadata.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	RegistrationAssociationMetadata_PhoneNumber = RegistrationAssociationMetadata.AddMember("PhoneNumber", _PhoneNumber)
-
-	_RegistrationAssociationMetadataList_member = _RegistrationAssociationMetadataList.AddMember("member", RegistrationAssociationMetadata)
-
-	RegistrationAttachmentFilter_Name = RegistrationAttachmentFilter.AddMember("Name", _RegistrationAttachmentFilterName)
-
-	RegistrationAttachmentFilter_Values = RegistrationAttachmentFilter.AddMember("Values", _FilterValueList)
-
-	_RegistrationAttachmentFilterList_member = _RegistrationAttachmentFilterList.AddMember("member", RegistrationAttachmentFilter)
-
-	_RegistrationAttachmentIdList_member = _RegistrationAttachmentIdList.AddMember("member", _RegistrationIdOrArn)
-
-	RegistrationAttachmentsInformation_RegistrationAttachmentArn = RegistrationAttachmentsInformation.AddMember("RegistrationAttachmentArn", smithyprelude.String)
-
-	RegistrationAttachmentsInformation_RegistrationAttachmentId = RegistrationAttachmentsInformation.AddMember("RegistrationAttachmentId", smithyprelude.String)
-
-	RegistrationAttachmentsInformation_AttachmentStatus = RegistrationAttachmentsInformation.AddMember("AttachmentStatus", _AttachmentStatus)
-
-	RegistrationAttachmentsInformation_AttachmentUploadErrorReason = RegistrationAttachmentsInformation.AddMember("AttachmentUploadErrorReason", _AttachmentUploadErrorReason)
-
-	RegistrationAttachmentsInformation_CreatedTimestamp = RegistrationAttachmentsInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationAttachmentsInformation_AttachmentUrl = RegistrationAttachmentsInformation.AddMember("AttachmentUrl", smithyprelude.String)
-
-	_RegistrationAttachmentsInformationList_member = _RegistrationAttachmentsInformationList.AddMember("member", RegistrationAttachmentsInformation)
-
-	RegistrationDeniedReasonInformation_Reason = RegistrationDeniedReasonInformation.AddMember("Reason", smithyprelude.String)
-
-	RegistrationDeniedReasonInformation_ShortDescription = RegistrationDeniedReasonInformation.AddMember("ShortDescription", smithyprelude.String)
-
-	RegistrationDeniedReasonInformation_LongDescription = RegistrationDeniedReasonInformation.AddMember("LongDescription", smithyprelude.String)
-
-	RegistrationDeniedReasonInformation_DocumentationTitle = RegistrationDeniedReasonInformation.AddMember("DocumentationTitle", smithyprelude.String)
-
-	RegistrationDeniedReasonInformation_DocumentationLink = RegistrationDeniedReasonInformation.AddMember("DocumentationLink", smithyprelude.String)
-
-	_RegistrationDeniedReasonInformationList_member = _RegistrationDeniedReasonInformationList.AddMember("member", RegistrationDeniedReasonInformation)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	SelectValidation_MinChoices = SelectValidation.AddMember("MinChoices", smithyprelude.Integer)
-
-	SelectValidation_MaxChoices = SelectValidation.AddMember("MaxChoices", smithyprelude.Integer)
-
-	SelectValidation_Options = SelectValidation.AddMember("Options", _StringList)
-
-	TextValidation_MinLength = TextValidation.AddMember("MinLength", smithyprelude.Integer)
-
-	TextValidation_MaxLength = TextValidation.AddMember("MaxLength", smithyprelude.Integer)
-
-	TextValidation_Pattern = TextValidation.AddMember("Pattern", smithyprelude.String)
-
-	SelectOptionDescription_Option = SelectOptionDescription.AddMember("Option", smithyprelude.String)
-
-	SelectOptionDescription_Title = SelectOptionDescription.AddMember("Title", smithyprelude.String)
-
-	SelectOptionDescription_Description = SelectOptionDescription.AddMember("Description", smithyprelude.String)
-
-	_SelectOptionDescriptionsList_member = _SelectOptionDescriptionsList.AddMember("member", SelectOptionDescription)
-
-	RegistrationFieldDisplayHints_Title = RegistrationFieldDisplayHints.AddMember("Title", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_ShortDescription = RegistrationFieldDisplayHints.AddMember("ShortDescription", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_LongDescription = RegistrationFieldDisplayHints.AddMember("LongDescription", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_DocumentationTitle = RegistrationFieldDisplayHints.AddMember("DocumentationTitle", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_DocumentationLink = RegistrationFieldDisplayHints.AddMember("DocumentationLink", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_SelectOptionDescriptions = RegistrationFieldDisplayHints.AddMember("SelectOptionDescriptions", _SelectOptionDescriptionsList)
-
-	RegistrationFieldDisplayHints_TextValidationDescription = RegistrationFieldDisplayHints.AddMember("TextValidationDescription", smithyprelude.String)
-
-	RegistrationFieldDisplayHints_ExampleTextValue = RegistrationFieldDisplayHints.AddMember("ExampleTextValue", smithyprelude.String)
-
-	RegistrationFieldDefinition_SectionPath = RegistrationFieldDefinition.AddMember("SectionPath", _SectionPath)
-
-	RegistrationFieldDefinition_FieldPath = RegistrationFieldDefinition.AddMember("FieldPath", _FieldPath)
-
-	RegistrationFieldDefinition_FieldType = RegistrationFieldDefinition.AddMember("FieldType", _FieldType)
-
-	RegistrationFieldDefinition_FieldRequirement = RegistrationFieldDefinition.AddMember("FieldRequirement", _FieldRequirement)
-
-	RegistrationFieldDefinition_SelectValidation = RegistrationFieldDefinition.AddMember("SelectValidation", SelectValidation)
-
-	RegistrationFieldDefinition_TextValidation = RegistrationFieldDefinition.AddMember("TextValidation", TextValidation)
-
-	RegistrationFieldDefinition_DisplayHints = RegistrationFieldDefinition.AddMember("DisplayHints", RegistrationFieldDisplayHints)
-
-	RegistrationFieldDefinition_ConditionalBehavior = RegistrationFieldDefinition.AddMember("ConditionalBehavior", ConditionalBehavior)
-
-	_RegistrationFieldDefinitionList_member = _RegistrationFieldDefinitionList.AddMember("member", RegistrationFieldDefinition)
-
-	RegistrationFieldValueInformation_FieldPath = RegistrationFieldValueInformation.AddMember("FieldPath", _FieldPath)
-
-	RegistrationFieldValueInformation_SelectChoices = RegistrationFieldValueInformation.AddMember("SelectChoices", _SelectChoiceList)
-
-	RegistrationFieldValueInformation_TextValue = RegistrationFieldValueInformation.AddMember("TextValue", _TextValue)
-
-	RegistrationFieldValueInformation_RegistrationAttachmentId = RegistrationFieldValueInformation.AddMember("RegistrationAttachmentId", _RegistrationAttachmentIdOrArn)
-
-	RegistrationFieldValueInformation_DeniedReason = RegistrationFieldValueInformation.AddMember("DeniedReason", smithyprelude.String)
-
-	RegistrationFieldValueInformation_Feedback = RegistrationFieldValueInformation.AddMember("Feedback", smithyprelude.String)
-
-	_RegistrationFieldValueInformationList_member = _RegistrationFieldValueInformationList.AddMember("member", RegistrationFieldValueInformation)
-
-	RegistrationFilter_Name = RegistrationFilter.AddMember("Name", _RegistrationFilterName)
-
-	RegistrationFilter_Values = RegistrationFilter.AddMember("Values", _FilterValueList)
-
-	_RegistrationFilterList_member = _RegistrationFilterList.AddMember("member", RegistrationFilter)
-
-	_RegistrationIdList_member = _RegistrationIdList.AddMember("member", _RegistrationIdOrArn)
-
-	_StringMap_key = _StringMap.AddMember("key", smithyprelude.String)
-
-	_StringMap_value = _StringMap.AddMember("value", smithyprelude.String)
-
-	RegistrationInformation_RegistrationArn = RegistrationInformation.AddMember("RegistrationArn", smithyprelude.String)
-
-	RegistrationInformation_RegistrationId = RegistrationInformation.AddMember("RegistrationId", smithyprelude.String)
-
-	RegistrationInformation_RegistrationType = RegistrationInformation.AddMember("RegistrationType", _RegistrationType)
-
-	RegistrationInformation_RegistrationStatus = RegistrationInformation.AddMember("RegistrationStatus", _RegistrationStatus)
-
-	RegistrationInformation_CurrentVersionNumber = RegistrationInformation.AddMember("CurrentVersionNumber", _RegistrationVersionNumber)
-
-	RegistrationInformation_ApprovedVersionNumber = RegistrationInformation.AddMember("ApprovedVersionNumber", _RegistrationVersionNumber)
-
-	RegistrationInformation_LatestDeniedVersionNumber = RegistrationInformation.AddMember("LatestDeniedVersionNumber", _RegistrationVersionNumber)
-
-	RegistrationInformation_AdditionalAttributes = RegistrationInformation.AddMember("AdditionalAttributes", _StringMap)
-
-	RegistrationInformation_CreatedTimestamp = RegistrationInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_RegistrationInformationList_member = _RegistrationInformationList.AddMember("member", RegistrationInformation)
-
-	RegistrationSectionDisplayHints_Title = RegistrationSectionDisplayHints.AddMember("Title", smithyprelude.String)
-
-	RegistrationSectionDisplayHints_ShortDescription = RegistrationSectionDisplayHints.AddMember("ShortDescription", smithyprelude.String)
-
-	RegistrationSectionDisplayHints_LongDescription = RegistrationSectionDisplayHints.AddMember("LongDescription", smithyprelude.String)
-
-	RegistrationSectionDisplayHints_DocumentationTitle = RegistrationSectionDisplayHints.AddMember("DocumentationTitle", smithyprelude.String)
-
-	RegistrationSectionDisplayHints_DocumentationLink = RegistrationSectionDisplayHints.AddMember("DocumentationLink", smithyprelude.String)
-
-	RegistrationSectionDefinition_SectionPath = RegistrationSectionDefinition.AddMember("SectionPath", _SectionPath)
-
-	RegistrationSectionDefinition_DisplayHints = RegistrationSectionDefinition.AddMember("DisplayHints", RegistrationSectionDisplayHints)
-
-	_RegistrationSectionDefinitionList_member = _RegistrationSectionDefinitionList.AddMember("member", RegistrationSectionDefinition)
-
-	SupportedAssociation_ResourceType = SupportedAssociation.AddMember("ResourceType", smithyprelude.String)
-
-	SupportedAssociation_IsoCountryCode = SupportedAssociation.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	SupportedAssociation_AssociationBehavior = SupportedAssociation.AddMember("AssociationBehavior", _RegistrationAssociationBehavior)
-
-	SupportedAssociation_DisassociationBehavior = SupportedAssociation.AddMember("DisassociationBehavior", _RegistrationDisassociationBehavior)
-
-	_SupportedAssociationList_member = _SupportedAssociationList.AddMember("member", SupportedAssociation)
-
-	RegistrationTypeDisplayHints_Title = RegistrationTypeDisplayHints.AddMember("Title", smithyprelude.String)
-
-	RegistrationTypeDisplayHints_ShortDescription = RegistrationTypeDisplayHints.AddMember("ShortDescription", smithyprelude.String)
-
-	RegistrationTypeDisplayHints_LongDescription = RegistrationTypeDisplayHints.AddMember("LongDescription", smithyprelude.String)
-
-	RegistrationTypeDisplayHints_DocumentationTitle = RegistrationTypeDisplayHints.AddMember("DocumentationTitle", smithyprelude.String)
-
-	RegistrationTypeDisplayHints_DocumentationLink = RegistrationTypeDisplayHints.AddMember("DocumentationLink", smithyprelude.String)
-
-	RegistrationTypeDefinition_RegistrationType = RegistrationTypeDefinition.AddMember("RegistrationType", _RegistrationType)
-
-	RegistrationTypeDefinition_SupportedAssociations = RegistrationTypeDefinition.AddMember("SupportedAssociations", _SupportedAssociationList)
-
-	RegistrationTypeDefinition_DisplayHints = RegistrationTypeDefinition.AddMember("DisplayHints", RegistrationTypeDisplayHints)
-
-	_RegistrationTypeDefinitionList_member = _RegistrationTypeDefinitionList.AddMember("member", RegistrationTypeDefinition)
-
-	RegistrationTypeFilter_Name = RegistrationTypeFilter.AddMember("Name", _RegistrationTypeFilterName)
-
-	RegistrationTypeFilter_Values = RegistrationTypeFilter.AddMember("Values", _FilterValueList)
-
-	_RegistrationTypeFilterList_member = _RegistrationTypeFilterList.AddMember("member", RegistrationTypeFilter)
-
-	_RegistrationTypeList_member = _RegistrationTypeList.AddMember("member", _RegistrationType)
-
-	RegistrationVersionFilter_Name = RegistrationVersionFilter.AddMember("Name", _RegistrationVersionFilterName)
-
-	RegistrationVersionFilter_Values = RegistrationVersionFilter.AddMember("Values", _FilterValueList)
-
-	_RegistrationVersionFilterList_member = _RegistrationVersionFilterList.AddMember("member", RegistrationVersionFilter)
-
-	RegistrationVersionStatusHistory_DraftTimestamp = RegistrationVersionStatusHistory.AddMember("DraftTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_SubmittedTimestamp = RegistrationVersionStatusHistory.AddMember("SubmittedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_AwsReviewingTimestamp = RegistrationVersionStatusHistory.AddMember("AwsReviewingTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_ReviewingTimestamp = RegistrationVersionStatusHistory.AddMember("ReviewingTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_RequiresAuthenticationTimestamp = RegistrationVersionStatusHistory.AddMember("RequiresAuthenticationTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_ApprovedTimestamp = RegistrationVersionStatusHistory.AddMember("ApprovedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_DiscardedTimestamp = RegistrationVersionStatusHistory.AddMember("DiscardedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_DeniedTimestamp = RegistrationVersionStatusHistory.AddMember("DeniedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_RevokedTimestamp = RegistrationVersionStatusHistory.AddMember("RevokedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionStatusHistory_ArchivedTimestamp = RegistrationVersionStatusHistory.AddMember("ArchivedTimestamp", smithyprelude.Timestamp)
-
-	RegistrationVersionInformation_VersionNumber = RegistrationVersionInformation.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	RegistrationVersionInformation_RegistrationVersionStatus = RegistrationVersionInformation.AddMember("RegistrationVersionStatus", _RegistrationVersionStatus)
-
-	RegistrationVersionInformation_RegistrationVersionStatusHistory = RegistrationVersionInformation.AddMember("RegistrationVersionStatusHistory", RegistrationVersionStatusHistory)
-
-	RegistrationVersionInformation_DeniedReasons = RegistrationVersionInformation.AddMember("DeniedReasons", _RegistrationDeniedReasonInformationList)
-
-	RegistrationVersionInformation_Feedback = RegistrationVersionInformation.AddMember("Feedback", smithyprelude.String)
-
-	_RegistrationVersionInformationList_member = _RegistrationVersionInformationList.AddMember("member", RegistrationVersionInformation)
-
-	_RegistrationVersionNumberList_member = _RegistrationVersionNumberList.AddMember("member", _RegistrationVersionNumber)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ResourceType)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", smithyprelude.String)
-
-	_SectionPathList_member = _SectionPathList.AddMember("member", _SectionPath)
-
-	SenderIdAndCountry_SenderId = SenderIdAndCountry.AddMember("SenderId", _SenderIdOrArn)
-
-	SenderIdAndCountry_IsoCountryCode = SenderIdAndCountry.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	SenderIdFilter_Name = SenderIdFilter.AddMember("Name", _SenderIdFilterName)
-
-	SenderIdFilter_Values = SenderIdFilter.AddMember("Values", _FilterValueList)
-
-	_SenderIdFilterList_member = _SenderIdFilterList.AddMember("member", SenderIdFilter)
-
-	SenderIdInformation_SenderIdArn = SenderIdInformation.AddMember("SenderIdArn", smithyprelude.String)
-
-	SenderIdInformation_SenderId = SenderIdInformation.AddMember("SenderId", _SenderId)
-
-	SenderIdInformation_IsoCountryCode = SenderIdInformation.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	SenderIdInformation_MessageTypes = SenderIdInformation.AddMember("MessageTypes", _MessageTypeList)
-
-	SenderIdInformation_MonthlyLeasingPrice = SenderIdInformation.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	SenderIdInformation_DeletionProtectionEnabled = SenderIdInformation.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	SenderIdInformation_Registered = SenderIdInformation.AddMember("Registered", smithyprelude.PrimitiveBoolean)
-
-	SenderIdInformation_RegistrationId = SenderIdInformation.AddMember("RegistrationId", smithyprelude.String)
-
-	SenderIdInformation_MessagingLimits = SenderIdInformation.AddMember("MessagingLimits", MessagingLimits)
-
-	_SenderIdInformationList_member = _SenderIdInformationList.AddMember("member", SenderIdInformation)
-
-	_SenderIdList_member = _SenderIdList.AddMember("member", SenderIdAndCountry)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", smithyprelude.String)
-
-	ServiceQuotaExceededException_Reason = ServiceQuotaExceededException.AddMember("Reason", _ServiceQuotaExceededExceptionReason)
-
-	SpendLimit_Name = SpendLimit.AddMember("Name", _SpendLimitName)
-
-	SpendLimit_EnforcedLimit = SpendLimit.AddMember("EnforcedLimit", smithyprelude.PrimitiveLong)
-
-	SpendLimit_MaxLimit = SpendLimit.AddMember("MaxLimit", smithyprelude.PrimitiveLong)
-
-	SpendLimit_Overridden = SpendLimit.AddMember("Overridden", smithyprelude.PrimitiveBoolean)
-
-	_SpendLimitList_member = _SpendLimitList.AddMember("member", SpendLimit)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	_TemplateVariableSubstitutionMap_key = _TemplateVariableSubstitutionMap.AddMember("key", _TemplateVariableName)
-
-	_TemplateVariableSubstitutionMap_value = _TemplateVariableSubstitutionMap.AddMember("value", _TemplateVariableValue)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", smithyprelude.String)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", smithyprelude.String)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", _ValidationExceptionReason)
-
-	ValidationException_Fields = ValidationException.AddMember("Fields", _ValidationExceptionFieldList)
-
-	VerifiedDestinationNumberFilter_Name = VerifiedDestinationNumberFilter.AddMember("Name", _VerifiedDestinationNumberFilterName)
-
-	VerifiedDestinationNumberFilter_Values = VerifiedDestinationNumberFilter.AddMember("Values", _FilterValueList)
-
-	_VerifiedDestinationNumberFilterList_member = _VerifiedDestinationNumberFilterList.AddMember("member", VerifiedDestinationNumberFilter)
-
-	_VerifiedDestinationNumberIdList_member = _VerifiedDestinationNumberIdList.AddMember("member", _VerifiedDestinationNumberIdOrArn)
-
-	VerifiedDestinationNumberInformation_VerifiedDestinationNumberArn = VerifiedDestinationNumberInformation.AddMember("VerifiedDestinationNumberArn", smithyprelude.String)
-
-	VerifiedDestinationNumberInformation_VerifiedDestinationNumberId = VerifiedDestinationNumberInformation.AddMember("VerifiedDestinationNumberId", smithyprelude.String)
-
-	VerifiedDestinationNumberInformation_DestinationPhoneNumber = VerifiedDestinationNumberInformation.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	VerifiedDestinationNumberInformation_Status = VerifiedDestinationNumberInformation.AddMember("Status", _VerificationStatus)
-
-	VerifiedDestinationNumberInformation_RcsAgentId = VerifiedDestinationNumberInformation.AddMember("RcsAgentId", smithyprelude.String)
-
-	VerifiedDestinationNumberInformation_CreatedTimestamp = VerifiedDestinationNumberInformation.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_VerifiedDestinationNumberInformationList_member = _VerifiedDestinationNumberInformationList.AddMember("member", VerifiedDestinationNumberInformation)
-
-	AssociateOriginationIdentityRequest_PoolId = AssociateOriginationIdentityRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	AssociateOriginationIdentityRequest_OriginationIdentity = AssociateOriginationIdentityRequest.AddMember("OriginationIdentity", _PhoneOrSenderIdOrArn)
-
-	AssociateOriginationIdentityRequest_IsoCountryCode = AssociateOriginationIdentityRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	AssociateOriginationIdentityRequest_ClientToken = AssociateOriginationIdentityRequest.AddMember("ClientToken", _ClientToken)
-
-	AssociateOriginationIdentityResult_PoolArn = AssociateOriginationIdentityResult.AddMember("PoolArn", smithyprelude.String)
-
-	AssociateOriginationIdentityResult_PoolId = AssociateOriginationIdentityResult.AddMember("PoolId", smithyprelude.String)
-
-	AssociateOriginationIdentityResult_OriginationIdentityArn = AssociateOriginationIdentityResult.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	AssociateOriginationIdentityResult_OriginationIdentity = AssociateOriginationIdentityResult.AddMember("OriginationIdentity", smithyprelude.String)
-
-	AssociateOriginationIdentityResult_IsoCountryCode = AssociateOriginationIdentityResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	AssociateProtectConfigurationRequest_ProtectConfigurationId = AssociateProtectConfigurationRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	AssociateProtectConfigurationRequest_ConfigurationSetName = AssociateProtectConfigurationRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	AssociateProtectConfigurationResult_ConfigurationSetArn = AssociateProtectConfigurationResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	AssociateProtectConfigurationResult_ConfigurationSetName = AssociateProtectConfigurationResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	AssociateProtectConfigurationResult_ProtectConfigurationArn = AssociateProtectConfigurationResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	AssociateProtectConfigurationResult_ProtectConfigurationId = AssociateProtectConfigurationResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	CarrierLookupRequest_PhoneNumber = CarrierLookupRequest.AddMember("PhoneNumber", _CarrierLookupInputPhoneNumberType)
-
-	CarrierLookupResult_E164PhoneNumber = CarrierLookupResult.AddMember("E164PhoneNumber", _E164PhoneNumberType)
-
-	CarrierLookupResult_DialingCountryCode = CarrierLookupResult.AddMember("DialingCountryCode", _DialingCountryCodeType)
-
-	CarrierLookupResult_IsoCountryCode = CarrierLookupResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	CarrierLookupResult_Country = CarrierLookupResult.AddMember("Country", smithyprelude.String)
-
-	CarrierLookupResult_MCC = CarrierLookupResult.AddMember("MCC", _MCCType)
-
-	CarrierLookupResult_MNC = CarrierLookupResult.AddMember("MNC", _MNCType)
-
-	CarrierLookupResult_Carrier = CarrierLookupResult.AddMember("Carrier", smithyprelude.String)
-
-	CarrierLookupResult_PhoneNumberType = CarrierLookupResult.AddMember("PhoneNumberType", _PhoneNumberType)
-
-	CreateConfigurationSetRequest_ConfigurationSetName = CreateConfigurationSetRequest.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	CreateConfigurationSetRequest_Tags = CreateConfigurationSetRequest.AddMember("Tags", _TagList)
-
-	CreateConfigurationSetRequest_ClientToken = CreateConfigurationSetRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateConfigurationSetResult_ConfigurationSetArn = CreateConfigurationSetResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	CreateConfigurationSetResult_ConfigurationSetName = CreateConfigurationSetResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	CreateConfigurationSetResult_Tags = CreateConfigurationSetResult.AddMember("Tags", _TagList)
-
-	CreateConfigurationSetResult_CreatedTimestamp = CreateConfigurationSetResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateEventDestinationRequest_ConfigurationSetName = CreateEventDestinationRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	CreateEventDestinationRequest_EventDestinationName = CreateEventDestinationRequest.AddMember("EventDestinationName", _EventDestinationName)
-
-	CreateEventDestinationRequest_MatchingEventTypes = CreateEventDestinationRequest.AddMember("MatchingEventTypes", _EventTypeList)
-
-	CreateEventDestinationRequest_CloudWatchLogsDestination = CreateEventDestinationRequest.AddMember("CloudWatchLogsDestination", CloudWatchLogsDestination)
-
-	CreateEventDestinationRequest_KinesisFirehoseDestination = CreateEventDestinationRequest.AddMember("KinesisFirehoseDestination", KinesisFirehoseDestination)
-
-	CreateEventDestinationRequest_SnsDestination = CreateEventDestinationRequest.AddMember("SnsDestination", SnsDestination)
-
-	CreateEventDestinationRequest_ClientToken = CreateEventDestinationRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateEventDestinationResult_ConfigurationSetArn = CreateEventDestinationResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	CreateEventDestinationResult_ConfigurationSetName = CreateEventDestinationResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	CreateEventDestinationResult_EventDestination = CreateEventDestinationResult.AddMember("EventDestination", EventDestination)
-
-	CreateNotifyConfigurationRequest_DisplayName = CreateNotifyConfigurationRequest.AddMember("DisplayName", _NotifyConfigurationDisplayName)
-
-	CreateNotifyConfigurationRequest_UseCase = CreateNotifyConfigurationRequest.AddMember("UseCase", _NotifyConfigurationUseCase)
-
-	CreateNotifyConfigurationRequest_DefaultTemplateId = CreateNotifyConfigurationRequest.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	CreateNotifyConfigurationRequest_PoolId = CreateNotifyConfigurationRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	CreateNotifyConfigurationRequest_EnabledCountries = CreateNotifyConfigurationRequest.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	CreateNotifyConfigurationRequest_EnabledChannels = CreateNotifyConfigurationRequest.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	CreateNotifyConfigurationRequest_DeletionProtectionEnabled = CreateNotifyConfigurationRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	CreateNotifyConfigurationRequest_ClientToken = CreateNotifyConfigurationRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateNotifyConfigurationRequest_Tags = CreateNotifyConfigurationRequest.AddMember("Tags", _TagList)
-
-	CreateNotifyConfigurationResult_NotifyConfigurationArn = CreateNotifyConfigurationResult.AddMember("NotifyConfigurationArn", _NotifyConfigurationArn)
-
-	CreateNotifyConfigurationResult_NotifyConfigurationId = CreateNotifyConfigurationResult.AddMember("NotifyConfigurationId", _NotifyConfigurationId)
-
-	CreateNotifyConfigurationResult_DisplayName = CreateNotifyConfigurationResult.AddMember("DisplayName", _NotifyConfigurationDisplayName)
-
-	CreateNotifyConfigurationResult_UseCase = CreateNotifyConfigurationResult.AddMember("UseCase", _NotifyConfigurationUseCase)
-
-	CreateNotifyConfigurationResult_DefaultTemplateId = CreateNotifyConfigurationResult.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	CreateNotifyConfigurationResult_PoolId = CreateNotifyConfigurationResult.AddMember("PoolId", smithyprelude.String)
-
-	CreateNotifyConfigurationResult_EnabledCountries = CreateNotifyConfigurationResult.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	CreateNotifyConfigurationResult_EnabledChannels = CreateNotifyConfigurationResult.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	CreateNotifyConfigurationResult_Tier = CreateNotifyConfigurationResult.AddMember("Tier", _NotifyConfigurationTier)
-
-	CreateNotifyConfigurationResult_TierUpgradeStatus = CreateNotifyConfigurationResult.AddMember("TierUpgradeStatus", _TierUpgradeStatus)
-
-	CreateNotifyConfigurationResult_Status = CreateNotifyConfigurationResult.AddMember("Status", _NotifyConfigurationStatus)
-
-	CreateNotifyConfigurationResult_RejectionReason = CreateNotifyConfigurationResult.AddMember("RejectionReason", smithyprelude.String)
-
-	CreateNotifyConfigurationResult_DeletionProtectionEnabled = CreateNotifyConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreateNotifyConfigurationResult_Tags = CreateNotifyConfigurationResult.AddMember("Tags", _TagList)
-
-	CreateNotifyConfigurationResult_CreatedTimestamp = CreateNotifyConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateOptOutListRequest_OptOutListName = CreateOptOutListRequest.AddMember("OptOutListName", _OptOutListName)
-
-	CreateOptOutListRequest_Tags = CreateOptOutListRequest.AddMember("Tags", _TagList)
-
-	CreateOptOutListRequest_ClientToken = CreateOptOutListRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateOptOutListResult_OptOutListArn = CreateOptOutListResult.AddMember("OptOutListArn", smithyprelude.String)
-
-	CreateOptOutListResult_OptOutListName = CreateOptOutListResult.AddMember("OptOutListName", _OptOutListName)
-
-	CreateOptOutListResult_Tags = CreateOptOutListResult.AddMember("Tags", _TagList)
-
-	CreateOptOutListResult_CreatedTimestamp = CreateOptOutListResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreatePoolRequest_OriginationIdentity = CreatePoolRequest.AddMember("OriginationIdentity", _PhoneOrSenderIdOrArn)
-
-	CreatePoolRequest_IsoCountryCode = CreatePoolRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	CreatePoolRequest_MessageType = CreatePoolRequest.AddMember("MessageType", _MessageType)
-
-	CreatePoolRequest_DeletionProtectionEnabled = CreatePoolRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	CreatePoolRequest_Tags = CreatePoolRequest.AddMember("Tags", _TagList)
-
-	CreatePoolRequest_ClientToken = CreatePoolRequest.AddMember("ClientToken", _ClientToken)
-
-	CreatePoolResult_PoolArn = CreatePoolResult.AddMember("PoolArn", smithyprelude.String)
-
-	CreatePoolResult_PoolId = CreatePoolResult.AddMember("PoolId", smithyprelude.String)
-
-	CreatePoolResult_Status = CreatePoolResult.AddMember("Status", _PoolStatus)
-
-	CreatePoolResult_MessageType = CreatePoolResult.AddMember("MessageType", _MessageType)
-
-	CreatePoolResult_TwoWayEnabled = CreatePoolResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreatePoolResult_TwoWayChannelArn = CreatePoolResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	CreatePoolResult_TwoWayChannelRole = CreatePoolResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	CreatePoolResult_SelfManagedOptOutsEnabled = CreatePoolResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreatePoolResult_OptOutListName = CreatePoolResult.AddMember("OptOutListName", _OptOutListName)
-
-	CreatePoolResult_SharedRoutesEnabled = CreatePoolResult.AddMember("SharedRoutesEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreatePoolResult_DeletionProtectionEnabled = CreatePoolResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreatePoolResult_Tags = CreatePoolResult.AddMember("Tags", _TagList)
-
-	CreatePoolResult_CreatedTimestamp = CreatePoolResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateProtectConfigurationRequest_ClientToken = CreateProtectConfigurationRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateProtectConfigurationRequest_DeletionProtectionEnabled = CreateProtectConfigurationRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	CreateProtectConfigurationRequest_Tags = CreateProtectConfigurationRequest.AddMember("Tags", _TagList)
-
-	CreateProtectConfigurationResult_ProtectConfigurationArn = CreateProtectConfigurationResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	CreateProtectConfigurationResult_ProtectConfigurationId = CreateProtectConfigurationResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	CreateProtectConfigurationResult_CreatedTimestamp = CreateProtectConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateProtectConfigurationResult_AccountDefault = CreateProtectConfigurationResult.AddMember("AccountDefault", smithyprelude.PrimitiveBoolean)
-
-	CreateProtectConfigurationResult_DeletionProtectionEnabled = CreateProtectConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreateProtectConfigurationResult_Tags = CreateProtectConfigurationResult.AddMember("Tags", _TagList)
-
-	CreateRcsAgentRequest_DeletionProtectionEnabled = CreateRcsAgentRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	CreateRcsAgentRequest_OptOutListName = CreateRcsAgentRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	CreateRcsAgentRequest_Tags = CreateRcsAgentRequest.AddMember("Tags", _TagList)
-
-	CreateRcsAgentRequest_ClientToken = CreateRcsAgentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateRcsAgentResult_RcsAgentArn = CreateRcsAgentResult.AddMember("RcsAgentArn", smithyprelude.String)
-
-	CreateRcsAgentResult_RcsAgentId = CreateRcsAgentResult.AddMember("RcsAgentId", smithyprelude.String)
-
-	CreateRcsAgentResult_Status = CreateRcsAgentResult.AddMember("Status", _RcsAgentStatus)
-
-	CreateRcsAgentResult_DeletionProtectionEnabled = CreateRcsAgentResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreateRcsAgentResult_OptOutListName = CreateRcsAgentResult.AddMember("OptOutListName", _OptOutListName)
-
-	CreateRcsAgentResult_CreatedTimestamp = CreateRcsAgentResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateRcsAgentResult_SelfManagedOptOutsEnabled = CreateRcsAgentResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreateRcsAgentResult_TwoWayChannelArn = CreateRcsAgentResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	CreateRcsAgentResult_TwoWayChannelRole = CreateRcsAgentResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	CreateRcsAgentResult_TwoWayEnabled = CreateRcsAgentResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	CreateRcsAgentResult_TwoWayMediaS3BucketName = CreateRcsAgentResult.AddMember("TwoWayMediaS3BucketName", _TwoWayMediaS3BucketName)
-
-	CreateRcsAgentResult_TwoWayMediaS3KeyPrefix = CreateRcsAgentResult.AddMember("TwoWayMediaS3KeyPrefix", _TwoWayMediaS3KeyPrefix)
-
-	CreateRcsAgentResult_TwoWayMediaS3Role = CreateRcsAgentResult.AddMember("TwoWayMediaS3Role", _IamRoleArn)
-
-	CreateRcsAgentResult_TwoWayRcsEventsEnabled = CreateRcsAgentResult.AddMember("TwoWayRcsEventsEnabled", _RcsEventTypeList)
-
-	CreateRcsAgentResult_Tags = CreateRcsAgentResult.AddMember("Tags", _TagList)
-
-	CreateRegistrationAssociationRequest_RegistrationId = CreateRegistrationAssociationRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	CreateRegistrationAssociationRequest_ResourceId = CreateRegistrationAssociationRequest.AddMember("ResourceId", _ResourceIdOrArn)
-
-	CreateRegistrationAssociationResult_RegistrationArn = CreateRegistrationAssociationResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	CreateRegistrationAssociationResult_RegistrationId = CreateRegistrationAssociationResult.AddMember("RegistrationId", smithyprelude.String)
-
-	CreateRegistrationAssociationResult_RegistrationType = CreateRegistrationAssociationResult.AddMember("RegistrationType", _RegistrationType)
-
-	CreateRegistrationAssociationResult_ResourceArn = CreateRegistrationAssociationResult.AddMember("ResourceArn", smithyprelude.String)
-
-	CreateRegistrationAssociationResult_ResourceId = CreateRegistrationAssociationResult.AddMember("ResourceId", smithyprelude.String)
-
-	CreateRegistrationAssociationResult_ResourceType = CreateRegistrationAssociationResult.AddMember("ResourceType", smithyprelude.String)
-
-	CreateRegistrationAssociationResult_IsoCountryCode = CreateRegistrationAssociationResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	CreateRegistrationAssociationResult_PhoneNumber = CreateRegistrationAssociationResult.AddMember("PhoneNumber", _PhoneNumber)
-
-	CreateRegistrationAttachmentRequest_AttachmentBody = CreateRegistrationAttachmentRequest.AddMember("AttachmentBody", _AttachmentBody)
-
-	CreateRegistrationAttachmentRequest_AttachmentUrl = CreateRegistrationAttachmentRequest.AddMember("AttachmentUrl", _AttachmentUrl)
-
-	CreateRegistrationAttachmentRequest_Tags = CreateRegistrationAttachmentRequest.AddMember("Tags", _TagList)
-
-	CreateRegistrationAttachmentRequest_ClientToken = CreateRegistrationAttachmentRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateRegistrationAttachmentResult_RegistrationAttachmentArn = CreateRegistrationAttachmentResult.AddMember("RegistrationAttachmentArn", smithyprelude.String)
-
-	CreateRegistrationAttachmentResult_RegistrationAttachmentId = CreateRegistrationAttachmentResult.AddMember("RegistrationAttachmentId", smithyprelude.String)
-
-	CreateRegistrationAttachmentResult_AttachmentStatus = CreateRegistrationAttachmentResult.AddMember("AttachmentStatus", _AttachmentStatus)
-
-	CreateRegistrationAttachmentResult_Tags = CreateRegistrationAttachmentResult.AddMember("Tags", _TagList)
-
-	CreateRegistrationAttachmentResult_CreatedTimestamp = CreateRegistrationAttachmentResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateRegistrationRequest_RegistrationType = CreateRegistrationRequest.AddMember("RegistrationType", _RegistrationType)
-
-	CreateRegistrationRequest_Tags = CreateRegistrationRequest.AddMember("Tags", _TagList)
-
-	CreateRegistrationRequest_ClientToken = CreateRegistrationRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateRegistrationResult_RegistrationArn = CreateRegistrationResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	CreateRegistrationResult_RegistrationId = CreateRegistrationResult.AddMember("RegistrationId", smithyprelude.String)
-
-	CreateRegistrationResult_RegistrationType = CreateRegistrationResult.AddMember("RegistrationType", _RegistrationType)
-
-	CreateRegistrationResult_RegistrationStatus = CreateRegistrationResult.AddMember("RegistrationStatus", _RegistrationStatus)
-
-	CreateRegistrationResult_CurrentVersionNumber = CreateRegistrationResult.AddMember("CurrentVersionNumber", _RegistrationVersionNumber)
-
-	CreateRegistrationResult_AdditionalAttributes = CreateRegistrationResult.AddMember("AdditionalAttributes", _StringMap)
-
-	CreateRegistrationResult_Tags = CreateRegistrationResult.AddMember("Tags", _TagList)
-
-	CreateRegistrationResult_CreatedTimestamp = CreateRegistrationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	CreateRegistrationVersionRequest_RegistrationId = CreateRegistrationVersionRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	CreateRegistrationVersionResult_RegistrationArn = CreateRegistrationVersionResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	CreateRegistrationVersionResult_RegistrationId = CreateRegistrationVersionResult.AddMember("RegistrationId", smithyprelude.String)
-
-	CreateRegistrationVersionResult_VersionNumber = CreateRegistrationVersionResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	CreateRegistrationVersionResult_RegistrationVersionStatus = CreateRegistrationVersionResult.AddMember("RegistrationVersionStatus", _RegistrationVersionStatus)
-
-	CreateRegistrationVersionResult_RegistrationVersionStatusHistory = CreateRegistrationVersionResult.AddMember("RegistrationVersionStatusHistory", RegistrationVersionStatusHistory)
-
-	CreateVerifiedDestinationNumberRequest_DestinationPhoneNumber = CreateVerifiedDestinationNumberRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	CreateVerifiedDestinationNumberRequest_RcsAgentId = CreateVerifiedDestinationNumberRequest.AddMember("RcsAgentId", _RcsAgentIdOrArn)
-
-	CreateVerifiedDestinationNumberRequest_Tags = CreateVerifiedDestinationNumberRequest.AddMember("Tags", _TagList)
-
-	CreateVerifiedDestinationNumberRequest_ClientToken = CreateVerifiedDestinationNumberRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberArn = CreateVerifiedDestinationNumberResult.AddMember("VerifiedDestinationNumberArn", smithyprelude.String)
-
-	CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberId = CreateVerifiedDestinationNumberResult.AddMember("VerifiedDestinationNumberId", smithyprelude.String)
-
-	CreateVerifiedDestinationNumberResult_DestinationPhoneNumber = CreateVerifiedDestinationNumberResult.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	CreateVerifiedDestinationNumberResult_Status = CreateVerifiedDestinationNumberResult.AddMember("Status", _VerificationStatus)
-
-	CreateVerifiedDestinationNumberResult_RcsAgentId = CreateVerifiedDestinationNumberResult.AddMember("RcsAgentId", smithyprelude.String)
-
-	CreateVerifiedDestinationNumberResult_Tags = CreateVerifiedDestinationNumberResult.AddMember("Tags", _TagList)
-
-	CreateVerifiedDestinationNumberResult_CreatedTimestamp = CreateVerifiedDestinationNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn = DeleteAccountDefaultProtectConfigurationResult.AddMember("DefaultProtectConfigurationArn", _ProtectConfigurationArn)
-
-	DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId = DeleteAccountDefaultProtectConfigurationResult.AddMember("DefaultProtectConfigurationId", _ProtectConfigurationId)
-
-	DeleteConfigurationSetRequest_ConfigurationSetName = DeleteConfigurationSetRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	DeleteConfigurationSetResult_ConfigurationSetArn = DeleteConfigurationSetResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	DeleteConfigurationSetResult_ConfigurationSetName = DeleteConfigurationSetResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	DeleteConfigurationSetResult_EventDestinations = DeleteConfigurationSetResult.AddMember("EventDestinations", _EventDestinationList)
-
-	DeleteConfigurationSetResult_DefaultMessageType = DeleteConfigurationSetResult.AddMember("DefaultMessageType", _MessageType)
-
-	DeleteConfigurationSetResult_DefaultSenderId = DeleteConfigurationSetResult.AddMember("DefaultSenderId", _SenderId)
-
-	DeleteConfigurationSetResult_DefaultMessageFeedbackEnabled = DeleteConfigurationSetResult.AddMember("DefaultMessageFeedbackEnabled", smithyprelude.Boolean)
-
-	DeleteConfigurationSetResult_CreatedTimestamp = DeleteConfigurationSetResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteDefaultMessageTypeRequest_ConfigurationSetName = DeleteDefaultMessageTypeRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	DeleteDefaultMessageTypeResult_ConfigurationSetArn = DeleteDefaultMessageTypeResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	DeleteDefaultMessageTypeResult_ConfigurationSetName = DeleteDefaultMessageTypeResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	DeleteDefaultMessageTypeResult_MessageType = DeleteDefaultMessageTypeResult.AddMember("MessageType", _MessageType)
-
-	DeleteDefaultSenderIdRequest_ConfigurationSetName = DeleteDefaultSenderIdRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	DeleteDefaultSenderIdResult_ConfigurationSetArn = DeleteDefaultSenderIdResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	DeleteDefaultSenderIdResult_ConfigurationSetName = DeleteDefaultSenderIdResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	DeleteDefaultSenderIdResult_SenderId = DeleteDefaultSenderIdResult.AddMember("SenderId", _SenderId)
-
-	DeleteEventDestinationRequest_ConfigurationSetName = DeleteEventDestinationRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	DeleteEventDestinationRequest_EventDestinationName = DeleteEventDestinationRequest.AddMember("EventDestinationName", _EventDestinationName)
-
-	DeleteEventDestinationResult_ConfigurationSetArn = DeleteEventDestinationResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	DeleteEventDestinationResult_ConfigurationSetName = DeleteEventDestinationResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	DeleteEventDestinationResult_EventDestination = DeleteEventDestinationResult.AddMember("EventDestination", EventDestination)
-
-	DeleteKeywordRequest_OriginationIdentity = DeleteKeywordRequest.AddMember("OriginationIdentity", _PhoneOrPoolIdOrArn)
-
-	DeleteKeywordRequest_Keyword = DeleteKeywordRequest.AddMember("Keyword", _Keyword)
-
-	DeleteKeywordResult_OriginationIdentityArn = DeleteKeywordResult.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	DeleteKeywordResult_OriginationIdentity = DeleteKeywordResult.AddMember("OriginationIdentity", smithyprelude.String)
-
-	DeleteKeywordResult_Keyword = DeleteKeywordResult.AddMember("Keyword", _Keyword)
-
-	DeleteKeywordResult_KeywordMessage = DeleteKeywordResult.AddMember("KeywordMessage", _KeywordMessage)
-
-	DeleteKeywordResult_KeywordAction = DeleteKeywordResult.AddMember("KeywordAction", _KeywordAction)
-
-	DeleteMediaMessageSpendLimitOverrideResult_MonthlyLimit = DeleteMediaMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	DeleteNotifyConfigurationRequest_NotifyConfigurationId = DeleteNotifyConfigurationRequest.AddMember("NotifyConfigurationId", _NotifyConfigurationIdOrArn)
-
-	DeleteNotifyConfigurationResult_NotifyConfigurationArn = DeleteNotifyConfigurationResult.AddMember("NotifyConfigurationArn", _NotifyConfigurationArn)
-
-	DeleteNotifyConfigurationResult_NotifyConfigurationId = DeleteNotifyConfigurationResult.AddMember("NotifyConfigurationId", _NotifyConfigurationId)
-
-	DeleteNotifyConfigurationResult_DisplayName = DeleteNotifyConfigurationResult.AddMember("DisplayName", _NotifyConfigurationDisplayName)
-
-	DeleteNotifyConfigurationResult_UseCase = DeleteNotifyConfigurationResult.AddMember("UseCase", _NotifyConfigurationUseCase)
-
-	DeleteNotifyConfigurationResult_DefaultTemplateId = DeleteNotifyConfigurationResult.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	DeleteNotifyConfigurationResult_PoolId = DeleteNotifyConfigurationResult.AddMember("PoolId", smithyprelude.String)
-
-	DeleteNotifyConfigurationResult_EnabledCountries = DeleteNotifyConfigurationResult.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	DeleteNotifyConfigurationResult_EnabledChannels = DeleteNotifyConfigurationResult.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	DeleteNotifyConfigurationResult_Tier = DeleteNotifyConfigurationResult.AddMember("Tier", _NotifyConfigurationTier)
-
-	DeleteNotifyConfigurationResult_TierUpgradeStatus = DeleteNotifyConfigurationResult.AddMember("TierUpgradeStatus", _TierUpgradeStatus)
-
-	DeleteNotifyConfigurationResult_Status = DeleteNotifyConfigurationResult.AddMember("Status", _NotifyConfigurationStatus)
-
-	DeleteNotifyConfigurationResult_RejectionReason = DeleteNotifyConfigurationResult.AddMember("RejectionReason", smithyprelude.String)
-
-	DeleteNotifyConfigurationResult_DeletionProtectionEnabled = DeleteNotifyConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeleteNotifyConfigurationResult_CreatedTimestamp = DeleteNotifyConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteNotifyMessageSpendLimitOverrideResult_MonthlyLimit = DeleteNotifyMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	DeleteOptedOutNumberRequest_OptOutListName = DeleteOptedOutNumberRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	DeleteOptedOutNumberRequest_OptedOutNumber = DeleteOptedOutNumberRequest.AddMember("OptedOutNumber", _PhoneNumber)
-
-	DeleteOptedOutNumberResult_OptOutListArn = DeleteOptedOutNumberResult.AddMember("OptOutListArn", smithyprelude.String)
-
-	DeleteOptedOutNumberResult_OptOutListName = DeleteOptedOutNumberResult.AddMember("OptOutListName", _OptOutListName)
-
-	DeleteOptedOutNumberResult_OptedOutNumber = DeleteOptedOutNumberResult.AddMember("OptedOutNumber", _PhoneNumber)
-
-	DeleteOptedOutNumberResult_OptedOutTimestamp = DeleteOptedOutNumberResult.AddMember("OptedOutTimestamp", smithyprelude.Timestamp)
-
-	DeleteOptedOutNumberResult_EndUserOptedOut = DeleteOptedOutNumberResult.AddMember("EndUserOptedOut", smithyprelude.PrimitiveBoolean)
-
-	DeleteOptOutListRequest_OptOutListName = DeleteOptOutListRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	DeleteOptOutListResult_OptOutListArn = DeleteOptOutListResult.AddMember("OptOutListArn", smithyprelude.String)
-
-	DeleteOptOutListResult_OptOutListName = DeleteOptOutListResult.AddMember("OptOutListName", _OptOutListName)
-
-	DeleteOptOutListResult_CreatedTimestamp = DeleteOptOutListResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeletePoolRequest_PoolId = DeletePoolRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	DeletePoolResult_PoolArn = DeletePoolResult.AddMember("PoolArn", smithyprelude.String)
-
-	DeletePoolResult_PoolId = DeletePoolResult.AddMember("PoolId", smithyprelude.String)
-
-	DeletePoolResult_Status = DeletePoolResult.AddMember("Status", _PoolStatus)
-
-	DeletePoolResult_MessageType = DeletePoolResult.AddMember("MessageType", _MessageType)
-
-	DeletePoolResult_TwoWayEnabled = DeletePoolResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeletePoolResult_TwoWayChannelArn = DeletePoolResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	DeletePoolResult_TwoWayChannelRole = DeletePoolResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	DeletePoolResult_SelfManagedOptOutsEnabled = DeletePoolResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeletePoolResult_OptOutListName = DeletePoolResult.AddMember("OptOutListName", _OptOutListName)
-
-	DeletePoolResult_SharedRoutesEnabled = DeletePoolResult.AddMember("SharedRoutesEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeletePoolResult_CreatedTimestamp = DeletePoolResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteProtectConfigurationRequest_ProtectConfigurationId = DeleteProtectConfigurationRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	DeleteProtectConfigurationResult_ProtectConfigurationArn = DeleteProtectConfigurationResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	DeleteProtectConfigurationResult_ProtectConfigurationId = DeleteProtectConfigurationResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	DeleteProtectConfigurationResult_CreatedTimestamp = DeleteProtectConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteProtectConfigurationResult_AccountDefault = DeleteProtectConfigurationResult.AddMember("AccountDefault", smithyprelude.PrimitiveBoolean)
-
-	DeleteProtectConfigurationResult_DeletionProtectionEnabled = DeleteProtectConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId = DeleteProtectConfigurationRuleSetNumberOverrideRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber = DeleteProtectConfigurationRuleSetNumberOverrideRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_Action = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("Action", _ProtectConfigurationRuleOverrideAction)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	DeleteProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp = DeleteProtectConfigurationRuleSetNumberOverrideResult.AddMember("ExpirationTimestamp", smithyprelude.Timestamp)
-
-	DeleteRcsAgentRequest_RcsAgentId = DeleteRcsAgentRequest.AddMember("RcsAgentId", _RcsAgentIdOrArn)
-
-	DeleteRcsAgentResult_RcsAgentArn = DeleteRcsAgentResult.AddMember("RcsAgentArn", smithyprelude.String)
-
-	DeleteRcsAgentResult_RcsAgentId = DeleteRcsAgentResult.AddMember("RcsAgentId", smithyprelude.String)
-
-	DeleteRcsAgentResult_Status = DeleteRcsAgentResult.AddMember("Status", _RcsAgentStatus)
-
-	DeleteRcsAgentResult_CreatedTimestamp = DeleteRcsAgentResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteRcsAgentResult_DeletionProtectionEnabled = DeleteRcsAgentResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeleteRcsAgentResult_OptOutListName = DeleteRcsAgentResult.AddMember("OptOutListName", _OptOutListName)
-
-	DeleteRcsAgentResult_SelfManagedOptOutsEnabled = DeleteRcsAgentResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeleteRcsAgentResult_TwoWayChannelArn = DeleteRcsAgentResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	DeleteRcsAgentResult_TwoWayChannelRole = DeleteRcsAgentResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	DeleteRcsAgentResult_TwoWayEnabled = DeleteRcsAgentResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	DeleteRcsAgentResult_TwoWayRcsEventsEnabled = DeleteRcsAgentResult.AddMember("TwoWayRcsEventsEnabled", _RcsEventTypeList)
-
-	DeleteRcsMessageSpendLimitOverrideResult_MonthlyLimit = DeleteRcsMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	DeleteRegistrationAttachmentRequest_RegistrationAttachmentId = DeleteRegistrationAttachmentRequest.AddMember("RegistrationAttachmentId", _RegistrationAttachmentIdOrArn)
-
-	DeleteRegistrationAttachmentResult_RegistrationAttachmentArn = DeleteRegistrationAttachmentResult.AddMember("RegistrationAttachmentArn", smithyprelude.String)
-
-	DeleteRegistrationAttachmentResult_RegistrationAttachmentId = DeleteRegistrationAttachmentResult.AddMember("RegistrationAttachmentId", smithyprelude.String)
-
-	DeleteRegistrationAttachmentResult_AttachmentStatus = DeleteRegistrationAttachmentResult.AddMember("AttachmentStatus", _AttachmentStatus)
-
-	DeleteRegistrationAttachmentResult_AttachmentUploadErrorReason = DeleteRegistrationAttachmentResult.AddMember("AttachmentUploadErrorReason", _AttachmentUploadErrorReason)
-
-	DeleteRegistrationAttachmentResult_CreatedTimestamp = DeleteRegistrationAttachmentResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteRegistrationFieldValueRequest_RegistrationId = DeleteRegistrationFieldValueRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	DeleteRegistrationFieldValueRequest_FieldPath = DeleteRegistrationFieldValueRequest.AddMember("FieldPath", _FieldPath)
-
-	DeleteRegistrationFieldValueResult_RegistrationArn = DeleteRegistrationFieldValueResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	DeleteRegistrationFieldValueResult_RegistrationId = DeleteRegistrationFieldValueResult.AddMember("RegistrationId", smithyprelude.String)
-
-	DeleteRegistrationFieldValueResult_VersionNumber = DeleteRegistrationFieldValueResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	DeleteRegistrationFieldValueResult_FieldPath = DeleteRegistrationFieldValueResult.AddMember("FieldPath", _FieldPath)
-
-	DeleteRegistrationFieldValueResult_SelectChoices = DeleteRegistrationFieldValueResult.AddMember("SelectChoices", _SelectChoiceList)
-
-	DeleteRegistrationFieldValueResult_TextValue = DeleteRegistrationFieldValueResult.AddMember("TextValue", _TextValue)
-
-	DeleteRegistrationFieldValueResult_RegistrationAttachmentId = DeleteRegistrationFieldValueResult.AddMember("RegistrationAttachmentId", smithyprelude.String)
-
-	DeleteRegistrationRequest_RegistrationId = DeleteRegistrationRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	DeleteRegistrationResult_RegistrationArn = DeleteRegistrationResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	DeleteRegistrationResult_RegistrationId = DeleteRegistrationResult.AddMember("RegistrationId", smithyprelude.String)
-
-	DeleteRegistrationResult_RegistrationType = DeleteRegistrationResult.AddMember("RegistrationType", _RegistrationType)
-
-	DeleteRegistrationResult_RegistrationStatus = DeleteRegistrationResult.AddMember("RegistrationStatus", _RegistrationStatus)
-
-	DeleteRegistrationResult_CurrentVersionNumber = DeleteRegistrationResult.AddMember("CurrentVersionNumber", _RegistrationVersionNumber)
-
-	DeleteRegistrationResult_ApprovedVersionNumber = DeleteRegistrationResult.AddMember("ApprovedVersionNumber", _RegistrationVersionNumber)
-
-	DeleteRegistrationResult_LatestDeniedVersionNumber = DeleteRegistrationResult.AddMember("LatestDeniedVersionNumber", _RegistrationVersionNumber)
-
-	DeleteRegistrationResult_AdditionalAttributes = DeleteRegistrationResult.AddMember("AdditionalAttributes", _StringMap)
-
-	DeleteRegistrationResult_CreatedTimestamp = DeleteRegistrationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteResourcePolicyRequest_ResourceArn = DeleteResourcePolicyRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	DeleteResourcePolicyResult_ResourceArn = DeleteResourcePolicyResult.AddMember("ResourceArn", _AmazonResourceName)
-
-	DeleteResourcePolicyResult_Policy = DeleteResourcePolicyResult.AddMember("Policy", _ResourcePolicy)
-
-	DeleteResourcePolicyResult_CreatedTimestamp = DeleteResourcePolicyResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteTextMessageSpendLimitOverrideResult_MonthlyLimit = DeleteTextMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	DeleteVerifiedDestinationNumberRequest_VerifiedDestinationNumberId = DeleteVerifiedDestinationNumberRequest.AddMember("VerifiedDestinationNumberId", _VerifiedDestinationNumberIdOrArn)
-
-	DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberArn = DeleteVerifiedDestinationNumberResult.AddMember("VerifiedDestinationNumberArn", smithyprelude.String)
-
-	DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberId = DeleteVerifiedDestinationNumberResult.AddMember("VerifiedDestinationNumberId", smithyprelude.String)
-
-	DeleteVerifiedDestinationNumberResult_DestinationPhoneNumber = DeleteVerifiedDestinationNumberResult.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	DeleteVerifiedDestinationNumberResult_CreatedTimestamp = DeleteVerifiedDestinationNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	DeleteVoiceMessageSpendLimitOverrideResult_MonthlyLimit = DeleteVoiceMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	DescribeAccountAttributesRequest_NextToken = DescribeAccountAttributesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeAccountAttributesRequest_MaxResults = DescribeAccountAttributesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeAccountAttributesResult_AccountAttributes = DescribeAccountAttributesResult.AddMember("AccountAttributes", _AccountAttributeList)
-
-	DescribeAccountAttributesResult_NextToken = DescribeAccountAttributesResult.AddMember("NextToken", _NextToken)
-
-	DescribeAccountLimitsRequest_NextToken = DescribeAccountLimitsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeAccountLimitsRequest_MaxResults = DescribeAccountLimitsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeAccountLimitsResult_AccountLimits = DescribeAccountLimitsResult.AddMember("AccountLimits", _AccountLimitList)
-
-	DescribeAccountLimitsResult_NextToken = DescribeAccountLimitsResult.AddMember("NextToken", _NextToken)
-
-	DescribeConfigurationSetsRequest_ConfigurationSetNames = DescribeConfigurationSetsRequest.AddMember("ConfigurationSetNames", _ConfigurationSetNameList)
-
-	DescribeConfigurationSetsRequest_Filters = DescribeConfigurationSetsRequest.AddMember("Filters", _ConfigurationSetFilterList)
-
-	DescribeConfigurationSetsRequest_NextToken = DescribeConfigurationSetsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeConfigurationSetsRequest_MaxResults = DescribeConfigurationSetsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeConfigurationSetsResult_ConfigurationSets = DescribeConfigurationSetsResult.AddMember("ConfigurationSets", _ConfigurationSetInformationList)
-
-	DescribeConfigurationSetsResult_NextToken = DescribeConfigurationSetsResult.AddMember("NextToken", _NextToken)
-
-	DescribeKeywordsRequest_OriginationIdentity = DescribeKeywordsRequest.AddMember("OriginationIdentity", _PhoneOrPoolIdOrArn)
-
-	DescribeKeywordsRequest_Keywords = DescribeKeywordsRequest.AddMember("Keywords", _KeywordList)
-
-	DescribeKeywordsRequest_Filters = DescribeKeywordsRequest.AddMember("Filters", _KeywordFilterList)
-
-	DescribeKeywordsRequest_NextToken = DescribeKeywordsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeKeywordsRequest_MaxResults = DescribeKeywordsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeKeywordsResult_OriginationIdentityArn = DescribeKeywordsResult.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	DescribeKeywordsResult_OriginationIdentity = DescribeKeywordsResult.AddMember("OriginationIdentity", smithyprelude.String)
-
-	DescribeKeywordsResult_Keywords = DescribeKeywordsResult.AddMember("Keywords", _KeywordInformationList)
-
-	DescribeKeywordsResult_NextToken = DescribeKeywordsResult.AddMember("NextToken", _NextToken)
-
-	DescribeNotifyConfigurationsRequest_NotifyConfigurationIds = DescribeNotifyConfigurationsRequest.AddMember("NotifyConfigurationIds", _NotifyConfigurationIdList)
-
-	DescribeNotifyConfigurationsRequest_Filters = DescribeNotifyConfigurationsRequest.AddMember("Filters", _NotifyConfigurationFilterList)
-
-	DescribeNotifyConfigurationsRequest_NextToken = DescribeNotifyConfigurationsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeNotifyConfigurationsRequest_MaxResults = DescribeNotifyConfigurationsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeNotifyConfigurationsResult_NotifyConfigurations = DescribeNotifyConfigurationsResult.AddMember("NotifyConfigurations", _NotifyConfigurationInformationList)
-
-	DescribeNotifyConfigurationsResult_NextToken = DescribeNotifyConfigurationsResult.AddMember("NextToken", _NextToken)
-
-	DescribeNotifyTemplatesRequest_TemplateIds = DescribeNotifyTemplatesRequest.AddMember("TemplateIds", _NotifyTemplateIdList)
-
-	DescribeNotifyTemplatesRequest_Filters = DescribeNotifyTemplatesRequest.AddMember("Filters", _NotifyTemplateFilterList)
-
-	DescribeNotifyTemplatesRequest_NextToken = DescribeNotifyTemplatesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeNotifyTemplatesRequest_MaxResults = DescribeNotifyTemplatesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeNotifyTemplatesResult_NotifyTemplates = DescribeNotifyTemplatesResult.AddMember("NotifyTemplates", _NotifyTemplateInformationList)
-
-	DescribeNotifyTemplatesResult_NextToken = DescribeNotifyTemplatesResult.AddMember("NextToken", _NextToken)
-
-	DescribeOptedOutNumbersRequest_OptOutListName = DescribeOptedOutNumbersRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	DescribeOptedOutNumbersRequest_OptedOutNumbers = DescribeOptedOutNumbersRequest.AddMember("OptedOutNumbers", _OptedOutNumberList)
-
-	DescribeOptedOutNumbersRequest_Filters = DescribeOptedOutNumbersRequest.AddMember("Filters", _OptedOutFilterList)
-
-	DescribeOptedOutNumbersRequest_NextToken = DescribeOptedOutNumbersRequest.AddMember("NextToken", _NextToken)
-
-	DescribeOptedOutNumbersRequest_MaxResults = DescribeOptedOutNumbersRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeOptedOutNumbersResult_OptOutListArn = DescribeOptedOutNumbersResult.AddMember("OptOutListArn", smithyprelude.String)
-
-	DescribeOptedOutNumbersResult_OptOutListName = DescribeOptedOutNumbersResult.AddMember("OptOutListName", _OptOutListName)
-
-	DescribeOptedOutNumbersResult_OptedOutNumbers = DescribeOptedOutNumbersResult.AddMember("OptedOutNumbers", _OptedOutNumberInformationList)
-
-	DescribeOptedOutNumbersResult_NextToken = DescribeOptedOutNumbersResult.AddMember("NextToken", _NextToken)
-
-	DescribeOptOutListsRequest_OptOutListNames = DescribeOptOutListsRequest.AddMember("OptOutListNames", _OptOutListNameList)
-
-	DescribeOptOutListsRequest_NextToken = DescribeOptOutListsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeOptOutListsRequest_MaxResults = DescribeOptOutListsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeOptOutListsRequest_Owner = DescribeOptOutListsRequest.AddMember("Owner", _Owner)
-
-	DescribeOptOutListsResult_OptOutLists = DescribeOptOutListsResult.AddMember("OptOutLists", _OptOutListInformationList)
-
-	DescribeOptOutListsResult_NextToken = DescribeOptOutListsResult.AddMember("NextToken", _NextToken)
-
-	DescribePhoneNumbersRequest_PhoneNumberIds = DescribePhoneNumbersRequest.AddMember("PhoneNumberIds", _PhoneNumberIdList)
-
-	DescribePhoneNumbersRequest_Filters = DescribePhoneNumbersRequest.AddMember("Filters", _PhoneNumberFilterList)
-
-	DescribePhoneNumbersRequest_NextToken = DescribePhoneNumbersRequest.AddMember("NextToken", _NextToken)
-
-	DescribePhoneNumbersRequest_MaxResults = DescribePhoneNumbersRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribePhoneNumbersRequest_Owner = DescribePhoneNumbersRequest.AddMember("Owner", _Owner)
-
-	DescribePhoneNumbersResult_PhoneNumbers = DescribePhoneNumbersResult.AddMember("PhoneNumbers", _PhoneNumberInformationList)
-
-	DescribePhoneNumbersResult_NextToken = DescribePhoneNumbersResult.AddMember("NextToken", _NextToken)
-
-	DescribePoolsRequest_PoolIds = DescribePoolsRequest.AddMember("PoolIds", _PoolIdList)
-
-	DescribePoolsRequest_Filters = DescribePoolsRequest.AddMember("Filters", _PoolFilterList)
-
-	DescribePoolsRequest_NextToken = DescribePoolsRequest.AddMember("NextToken", _NextToken)
-
-	DescribePoolsRequest_MaxResults = DescribePoolsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribePoolsRequest_Owner = DescribePoolsRequest.AddMember("Owner", _Owner)
-
-	DescribePoolsResult_Pools = DescribePoolsResult.AddMember("Pools", _PoolInformationList)
-
-	DescribePoolsResult_NextToken = DescribePoolsResult.AddMember("NextToken", _NextToken)
-
-	DescribeProtectConfigurationsRequest_ProtectConfigurationIds = DescribeProtectConfigurationsRequest.AddMember("ProtectConfigurationIds", _ProtectConfigurationIdList)
-
-	DescribeProtectConfigurationsRequest_Filters = DescribeProtectConfigurationsRequest.AddMember("Filters", _ProtectConfigurationFilterList)
-
-	DescribeProtectConfigurationsRequest_NextToken = DescribeProtectConfigurationsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeProtectConfigurationsRequest_MaxResults = DescribeProtectConfigurationsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeProtectConfigurationsResult_ProtectConfigurations = DescribeProtectConfigurationsResult.AddMember("ProtectConfigurations", _ProtectConfigurationInformationList)
-
-	DescribeProtectConfigurationsResult_NextToken = DescribeProtectConfigurationsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRcsAgentCountryLaunchStatusRequest_RcsAgentId = DescribeRcsAgentCountryLaunchStatusRequest.AddMember("RcsAgentId", _RcsAgentIdOrArn)
-
-	DescribeRcsAgentCountryLaunchStatusRequest_IsoCountryCodes = DescribeRcsAgentCountryLaunchStatusRequest.AddMember("IsoCountryCodes", _IsoCountryCodeList)
-
-	DescribeRcsAgentCountryLaunchStatusRequest_Filters = DescribeRcsAgentCountryLaunchStatusRequest.AddMember("Filters", _CountryLaunchStatusFilterList)
-
-	DescribeRcsAgentCountryLaunchStatusRequest_MaxResults = DescribeRcsAgentCountryLaunchStatusRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRcsAgentCountryLaunchStatusRequest_NextToken = DescribeRcsAgentCountryLaunchStatusRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRcsAgentCountryLaunchStatusResult_RcsAgentId = DescribeRcsAgentCountryLaunchStatusResult.AddMember("RcsAgentId", smithyprelude.String)
-
-	DescribeRcsAgentCountryLaunchStatusResult_RcsAgentArn = DescribeRcsAgentCountryLaunchStatusResult.AddMember("RcsAgentArn", smithyprelude.String)
-
-	DescribeRcsAgentCountryLaunchStatusResult_CountryLaunchStatus = DescribeRcsAgentCountryLaunchStatusResult.AddMember("CountryLaunchStatus", _CountryLaunchStatusInformationList)
-
-	DescribeRcsAgentCountryLaunchStatusResult_NextToken = DescribeRcsAgentCountryLaunchStatusResult.AddMember("NextToken", _NextToken)
-
-	DescribeRcsAgentsRequest_RcsAgentIds = DescribeRcsAgentsRequest.AddMember("RcsAgentIds", _RcsAgentIdList)
-
-	DescribeRcsAgentsRequest_Owner = DescribeRcsAgentsRequest.AddMember("Owner", _Owner)
-
-	DescribeRcsAgentsRequest_Filters = DescribeRcsAgentsRequest.AddMember("Filters", _RcsAgentFilterList)
-
-	DescribeRcsAgentsRequest_NextToken = DescribeRcsAgentsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRcsAgentsRequest_MaxResults = DescribeRcsAgentsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRcsAgentsResult_RcsAgents = DescribeRcsAgentsResult.AddMember("RcsAgents", _RcsAgentInformationList)
-
-	DescribeRcsAgentsResult_NextToken = DescribeRcsAgentsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationAttachmentsRequest_RegistrationAttachmentIds = DescribeRegistrationAttachmentsRequest.AddMember("RegistrationAttachmentIds", _RegistrationAttachmentIdList)
-
-	DescribeRegistrationAttachmentsRequest_Filters = DescribeRegistrationAttachmentsRequest.AddMember("Filters", _RegistrationAttachmentFilterList)
-
-	DescribeRegistrationAttachmentsRequest_NextToken = DescribeRegistrationAttachmentsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationAttachmentsRequest_MaxResults = DescribeRegistrationAttachmentsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationAttachmentsResult_RegistrationAttachments = DescribeRegistrationAttachmentsResult.AddMember("RegistrationAttachments", _RegistrationAttachmentsInformationList)
-
-	DescribeRegistrationAttachmentsResult_NextToken = DescribeRegistrationAttachmentsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationFieldDefinitionsRequest_RegistrationType = DescribeRegistrationFieldDefinitionsRequest.AddMember("RegistrationType", _RegistrationType)
-
-	DescribeRegistrationFieldDefinitionsRequest_SectionPath = DescribeRegistrationFieldDefinitionsRequest.AddMember("SectionPath", _SectionPath)
-
-	DescribeRegistrationFieldDefinitionsRequest_FieldPaths = DescribeRegistrationFieldDefinitionsRequest.AddMember("FieldPaths", _FieldPathList)
-
-	DescribeRegistrationFieldDefinitionsRequest_NextToken = DescribeRegistrationFieldDefinitionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationFieldDefinitionsRequest_MaxResults = DescribeRegistrationFieldDefinitionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationFieldDefinitionsResult_RegistrationType = DescribeRegistrationFieldDefinitionsResult.AddMember("RegistrationType", _RegistrationType)
-
-	DescribeRegistrationFieldDefinitionsResult_RegistrationFieldDefinitions = DescribeRegistrationFieldDefinitionsResult.AddMember("RegistrationFieldDefinitions", _RegistrationFieldDefinitionList)
-
-	DescribeRegistrationFieldDefinitionsResult_NextToken = DescribeRegistrationFieldDefinitionsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationFieldValuesRequest_RegistrationId = DescribeRegistrationFieldValuesRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	DescribeRegistrationFieldValuesRequest_VersionNumber = DescribeRegistrationFieldValuesRequest.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	DescribeRegistrationFieldValuesRequest_SectionPath = DescribeRegistrationFieldValuesRequest.AddMember("SectionPath", _SectionPath)
-
-	DescribeRegistrationFieldValuesRequest_FieldPaths = DescribeRegistrationFieldValuesRequest.AddMember("FieldPaths", _FieldPathList)
-
-	DescribeRegistrationFieldValuesRequest_NextToken = DescribeRegistrationFieldValuesRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationFieldValuesRequest_MaxResults = DescribeRegistrationFieldValuesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationFieldValuesResult_RegistrationArn = DescribeRegistrationFieldValuesResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	DescribeRegistrationFieldValuesResult_RegistrationId = DescribeRegistrationFieldValuesResult.AddMember("RegistrationId", smithyprelude.String)
-
-	DescribeRegistrationFieldValuesResult_VersionNumber = DescribeRegistrationFieldValuesResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	DescribeRegistrationFieldValuesResult_RegistrationFieldValues = DescribeRegistrationFieldValuesResult.AddMember("RegistrationFieldValues", _RegistrationFieldValueInformationList)
-
-	DescribeRegistrationFieldValuesResult_NextToken = DescribeRegistrationFieldValuesResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationSectionDefinitionsRequest_RegistrationType = DescribeRegistrationSectionDefinitionsRequest.AddMember("RegistrationType", _RegistrationType)
-
-	DescribeRegistrationSectionDefinitionsRequest_SectionPaths = DescribeRegistrationSectionDefinitionsRequest.AddMember("SectionPaths", _SectionPathList)
-
-	DescribeRegistrationSectionDefinitionsRequest_NextToken = DescribeRegistrationSectionDefinitionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationSectionDefinitionsRequest_MaxResults = DescribeRegistrationSectionDefinitionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationSectionDefinitionsResult_RegistrationType = DescribeRegistrationSectionDefinitionsResult.AddMember("RegistrationType", _RegistrationType)
-
-	DescribeRegistrationSectionDefinitionsResult_RegistrationSectionDefinitions = DescribeRegistrationSectionDefinitionsResult.AddMember("RegistrationSectionDefinitions", _RegistrationSectionDefinitionList)
-
-	DescribeRegistrationSectionDefinitionsResult_NextToken = DescribeRegistrationSectionDefinitionsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationsRequest_RegistrationIds = DescribeRegistrationsRequest.AddMember("RegistrationIds", _RegistrationIdList)
-
-	DescribeRegistrationsRequest_Filters = DescribeRegistrationsRequest.AddMember("Filters", _RegistrationFilterList)
-
-	DescribeRegistrationsRequest_NextToken = DescribeRegistrationsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationsRequest_MaxResults = DescribeRegistrationsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationsResult_Registrations = DescribeRegistrationsResult.AddMember("Registrations", _RegistrationInformationList)
-
-	DescribeRegistrationsResult_NextToken = DescribeRegistrationsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationTypeDefinitionsRequest_RegistrationTypes = DescribeRegistrationTypeDefinitionsRequest.AddMember("RegistrationTypes", _RegistrationTypeList)
-
-	DescribeRegistrationTypeDefinitionsRequest_Filters = DescribeRegistrationTypeDefinitionsRequest.AddMember("Filters", _RegistrationTypeFilterList)
-
-	DescribeRegistrationTypeDefinitionsRequest_NextToken = DescribeRegistrationTypeDefinitionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationTypeDefinitionsRequest_MaxResults = DescribeRegistrationTypeDefinitionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationTypeDefinitionsResult_RegistrationTypeDefinitions = DescribeRegistrationTypeDefinitionsResult.AddMember("RegistrationTypeDefinitions", _RegistrationTypeDefinitionList)
-
-	DescribeRegistrationTypeDefinitionsResult_NextToken = DescribeRegistrationTypeDefinitionsResult.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationVersionsRequest_RegistrationId = DescribeRegistrationVersionsRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	DescribeRegistrationVersionsRequest_VersionNumbers = DescribeRegistrationVersionsRequest.AddMember("VersionNumbers", _RegistrationVersionNumberList)
-
-	DescribeRegistrationVersionsRequest_Filters = DescribeRegistrationVersionsRequest.AddMember("Filters", _RegistrationVersionFilterList)
-
-	DescribeRegistrationVersionsRequest_NextToken = DescribeRegistrationVersionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeRegistrationVersionsRequest_MaxResults = DescribeRegistrationVersionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeRegistrationVersionsResult_RegistrationArn = DescribeRegistrationVersionsResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	DescribeRegistrationVersionsResult_RegistrationId = DescribeRegistrationVersionsResult.AddMember("RegistrationId", smithyprelude.String)
-
-	DescribeRegistrationVersionsResult_RegistrationVersions = DescribeRegistrationVersionsResult.AddMember("RegistrationVersions", _RegistrationVersionInformationList)
-
-	DescribeRegistrationVersionsResult_NextToken = DescribeRegistrationVersionsResult.AddMember("NextToken", _NextToken)
-
-	DescribeSenderIdsRequest_SenderIds = DescribeSenderIdsRequest.AddMember("SenderIds", _SenderIdList)
-
-	DescribeSenderIdsRequest_Filters = DescribeSenderIdsRequest.AddMember("Filters", _SenderIdFilterList)
-
-	DescribeSenderIdsRequest_NextToken = DescribeSenderIdsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeSenderIdsRequest_MaxResults = DescribeSenderIdsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeSenderIdsRequest_Owner = DescribeSenderIdsRequest.AddMember("Owner", _Owner)
-
-	DescribeSenderIdsResult_SenderIds = DescribeSenderIdsResult.AddMember("SenderIds", _SenderIdInformationList)
-
-	DescribeSenderIdsResult_NextToken = DescribeSenderIdsResult.AddMember("NextToken", _NextToken)
-
-	DescribeSpendLimitsRequest_NextToken = DescribeSpendLimitsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeSpendLimitsRequest_MaxResults = DescribeSpendLimitsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeSpendLimitsResult_SpendLimits = DescribeSpendLimitsResult.AddMember("SpendLimits", _SpendLimitList)
-
-	DescribeSpendLimitsResult_NextToken = DescribeSpendLimitsResult.AddMember("NextToken", _NextToken)
-
-	DescribeVerifiedDestinationNumbersRequest_VerifiedDestinationNumberIds = DescribeVerifiedDestinationNumbersRequest.AddMember("VerifiedDestinationNumberIds", _VerifiedDestinationNumberIdList)
-
-	DescribeVerifiedDestinationNumbersRequest_DestinationPhoneNumbers = DescribeVerifiedDestinationNumbersRequest.AddMember("DestinationPhoneNumbers", _DestinationPhoneNumberList)
-
-	DescribeVerifiedDestinationNumbersRequest_Filters = DescribeVerifiedDestinationNumbersRequest.AddMember("Filters", _VerifiedDestinationNumberFilterList)
-
-	DescribeVerifiedDestinationNumbersRequest_NextToken = DescribeVerifiedDestinationNumbersRequest.AddMember("NextToken", _NextToken)
-
-	DescribeVerifiedDestinationNumbersRequest_MaxResults = DescribeVerifiedDestinationNumbersRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeVerifiedDestinationNumbersResult_VerifiedDestinationNumbers = DescribeVerifiedDestinationNumbersResult.AddMember("VerifiedDestinationNumbers", _VerifiedDestinationNumberInformationList)
-
-	DescribeVerifiedDestinationNumbersResult_NextToken = DescribeVerifiedDestinationNumbersResult.AddMember("NextToken", _NextToken)
-
-	DisassociateOriginationIdentityRequest_PoolId = DisassociateOriginationIdentityRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	DisassociateOriginationIdentityRequest_OriginationIdentity = DisassociateOriginationIdentityRequest.AddMember("OriginationIdentity", _PhoneOrSenderIdOrArn)
-
-	DisassociateOriginationIdentityRequest_IsoCountryCode = DisassociateOriginationIdentityRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	DisassociateOriginationIdentityRequest_ClientToken = DisassociateOriginationIdentityRequest.AddMember("ClientToken", _ClientToken)
-
-	DisassociateOriginationIdentityResult_PoolArn = DisassociateOriginationIdentityResult.AddMember("PoolArn", smithyprelude.String)
-
-	DisassociateOriginationIdentityResult_PoolId = DisassociateOriginationIdentityResult.AddMember("PoolId", smithyprelude.String)
-
-	DisassociateOriginationIdentityResult_OriginationIdentityArn = DisassociateOriginationIdentityResult.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	DisassociateOriginationIdentityResult_OriginationIdentity = DisassociateOriginationIdentityResult.AddMember("OriginationIdentity", smithyprelude.String)
-
-	DisassociateOriginationIdentityResult_IsoCountryCode = DisassociateOriginationIdentityResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	DisassociateProtectConfigurationRequest_ProtectConfigurationId = DisassociateProtectConfigurationRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	DisassociateProtectConfigurationRequest_ConfigurationSetName = DisassociateProtectConfigurationRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	DisassociateProtectConfigurationResult_ConfigurationSetArn = DisassociateProtectConfigurationResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	DisassociateProtectConfigurationResult_ConfigurationSetName = DisassociateProtectConfigurationResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	DisassociateProtectConfigurationResult_ProtectConfigurationArn = DisassociateProtectConfigurationResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	DisassociateProtectConfigurationResult_ProtectConfigurationId = DisassociateProtectConfigurationResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	DiscardRegistrationVersionRequest_RegistrationId = DiscardRegistrationVersionRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	DiscardRegistrationVersionResult_RegistrationArn = DiscardRegistrationVersionResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	DiscardRegistrationVersionResult_RegistrationId = DiscardRegistrationVersionResult.AddMember("RegistrationId", smithyprelude.String)
-
-	DiscardRegistrationVersionResult_VersionNumber = DiscardRegistrationVersionResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	DiscardRegistrationVersionResult_RegistrationVersionStatus = DiscardRegistrationVersionResult.AddMember("RegistrationVersionStatus", _RegistrationVersionStatus)
-
-	DiscardRegistrationVersionResult_RegistrationVersionStatusHistory = DiscardRegistrationVersionResult.AddMember("RegistrationVersionStatusHistory", RegistrationVersionStatusHistory)
-
-	GetProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId = GetProtectConfigurationCountryRuleSetRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	GetProtectConfigurationCountryRuleSetRequest_NumberCapability = GetProtectConfigurationCountryRuleSetRequest.AddMember("NumberCapability", _NumberCapability)
-
-	GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn = GetProtectConfigurationCountryRuleSetResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationId = GetProtectConfigurationCountryRuleSetResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	GetProtectConfigurationCountryRuleSetResult_NumberCapability = GetProtectConfigurationCountryRuleSetResult.AddMember("NumberCapability", _NumberCapability)
-
-	GetProtectConfigurationCountryRuleSetResult_CountryRuleSet = GetProtectConfigurationCountryRuleSetResult.AddMember("CountryRuleSet", _ProtectConfigurationCountryRuleSet)
-
-	GetResourcePolicyRequest_ResourceArn = GetResourcePolicyRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	GetResourcePolicyResult_ResourceArn = GetResourcePolicyResult.AddMember("ResourceArn", _AmazonResourceName)
-
-	GetResourcePolicyResult_Policy = GetResourcePolicyResult.AddMember("Policy", _ResourcePolicy)
-
-	GetResourcePolicyResult_CreatedTimestamp = GetResourcePolicyResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ListAvailablePhoneNumbersRequest_IsoCountryCode = ListAvailablePhoneNumbersRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	ListAvailablePhoneNumbersRequest_NumberCapabilities = ListAvailablePhoneNumbersRequest.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	ListAvailablePhoneNumbersRequest_NumberType = ListAvailablePhoneNumbersRequest.AddMember("NumberType", _SearchableNumberType)
-
-	ListAvailablePhoneNumbersRequest_RegistrationId = ListAvailablePhoneNumbersRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	ListAvailablePhoneNumbersRequest_NumberPreference = ListAvailablePhoneNumbersRequest.AddMember("NumberPreference", _NumberPreferenceList)
-
-	ListAvailablePhoneNumbersRequest_NextToken = ListAvailablePhoneNumbersRequest.AddMember("NextToken", _NextToken)
-
-	ListAvailablePhoneNumbersRequest_MaxResults = ListAvailablePhoneNumbersRequest.AddMember("MaxResults", _ListAvailablePhoneNumbersMaxResults)
-
-	ListAvailablePhoneNumbersResult_AvailablePhoneNumbers = ListAvailablePhoneNumbersResult.AddMember("AvailablePhoneNumbers", _AvailablePhoneNumberList)
-
-	ListAvailablePhoneNumbersResult_NextToken = ListAvailablePhoneNumbersResult.AddMember("NextToken", _NextToken)
-
-	ListNotifyCountriesRequest_Channels = ListNotifyCountriesRequest.AddMember("Channels", _NotifyEnabledChannelsList)
-
-	ListNotifyCountriesRequest_UseCases = ListNotifyCountriesRequest.AddMember("UseCases", _NotifyUseCaseList)
-
-	ListNotifyCountriesRequest_Tier = ListNotifyCountriesRequest.AddMember("Tier", _NotifyConfigurationTier)
-
-	ListNotifyCountriesRequest_NextToken = ListNotifyCountriesRequest.AddMember("NextToken", _NextToken)
-
-	ListNotifyCountriesRequest_MaxResults = ListNotifyCountriesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListNotifyCountriesResult_NotifyCountries = ListNotifyCountriesResult.AddMember("NotifyCountries", _NotifyCountryInformationList)
-
-	ListNotifyCountriesResult_NextToken = ListNotifyCountriesResult.AddMember("NextToken", _NextToken)
-
-	ListPoolOriginationIdentitiesRequest_PoolId = ListPoolOriginationIdentitiesRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	ListPoolOriginationIdentitiesRequest_Filters = ListPoolOriginationIdentitiesRequest.AddMember("Filters", _PoolOriginationIdentitiesFilterList)
-
-	ListPoolOriginationIdentitiesRequest_NextToken = ListPoolOriginationIdentitiesRequest.AddMember("NextToken", _NextToken)
-
-	ListPoolOriginationIdentitiesRequest_MaxResults = ListPoolOriginationIdentitiesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListPoolOriginationIdentitiesResult_PoolArn = ListPoolOriginationIdentitiesResult.AddMember("PoolArn", smithyprelude.String)
-
-	ListPoolOriginationIdentitiesResult_PoolId = ListPoolOriginationIdentitiesResult.AddMember("PoolId", smithyprelude.String)
-
-	ListPoolOriginationIdentitiesResult_OriginationIdentities = ListPoolOriginationIdentitiesResult.AddMember("OriginationIdentities", _OriginationIdentityMetadataList)
-
-	ListPoolOriginationIdentitiesResult_NextToken = ListPoolOriginationIdentitiesResult.AddMember("NextToken", _NextToken)
-
-	ListProtectConfigurationRuleSetNumberOverridesRequest_ProtectConfigurationId = ListProtectConfigurationRuleSetNumberOverridesRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	ListProtectConfigurationRuleSetNumberOverridesRequest_Filters = ListProtectConfigurationRuleSetNumberOverridesRequest.AddMember("Filters", _ListProtectConfigurationRuleSetNumberOverrideFilter)
-
-	ListProtectConfigurationRuleSetNumberOverridesRequest_NextToken = ListProtectConfigurationRuleSetNumberOverridesRequest.AddMember("NextToken", _NextToken)
-
-	ListProtectConfigurationRuleSetNumberOverridesRequest_MaxResults = ListProtectConfigurationRuleSetNumberOverridesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationArn = ListProtectConfigurationRuleSetNumberOverridesResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationId = ListProtectConfigurationRuleSetNumberOverridesResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	ListProtectConfigurationRuleSetNumberOverridesResult_RuleSetNumberOverrides = ListProtectConfigurationRuleSetNumberOverridesResult.AddMember("RuleSetNumberOverrides", _ProtectConfigurationRuleSetNumberOverrideList)
-
-	ListProtectConfigurationRuleSetNumberOverridesResult_NextToken = ListProtectConfigurationRuleSetNumberOverridesResult.AddMember("NextToken", _NextToken)
-
-	ListRegistrationAssociationsRequest_RegistrationId = ListRegistrationAssociationsRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	ListRegistrationAssociationsRequest_Filters = ListRegistrationAssociationsRequest.AddMember("Filters", _RegistrationAssociationFilterList)
-
-	ListRegistrationAssociationsRequest_NextToken = ListRegistrationAssociationsRequest.AddMember("NextToken", _NextToken)
-
-	ListRegistrationAssociationsRequest_MaxResults = ListRegistrationAssociationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListRegistrationAssociationsResult_RegistrationArn = ListRegistrationAssociationsResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	ListRegistrationAssociationsResult_RegistrationId = ListRegistrationAssociationsResult.AddMember("RegistrationId", smithyprelude.String)
-
-	ListRegistrationAssociationsResult_RegistrationType = ListRegistrationAssociationsResult.AddMember("RegistrationType", _RegistrationType)
-
-	ListRegistrationAssociationsResult_RegistrationAssociations = ListRegistrationAssociationsResult.AddMember("RegistrationAssociations", _RegistrationAssociationMetadataList)
-
-	ListRegistrationAssociationsResult_NextToken = ListRegistrationAssociationsResult.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	ListTagsForResourceResult_ResourceArn = ListTagsForResourceResult.AddMember("ResourceArn", _AmazonResourceName)
-
-	ListTagsForResourceResult_Tags = ListTagsForResourceResult.AddMember("Tags", _TagList)
-
-	PutKeywordRequest_OriginationIdentity = PutKeywordRequest.AddMember("OriginationIdentity", _PhoneOrPoolIdOrArn)
-
-	PutKeywordRequest_Keyword = PutKeywordRequest.AddMember("Keyword", _Keyword)
-
-	PutKeywordRequest_KeywordMessage = PutKeywordRequest.AddMember("KeywordMessage", _KeywordMessage)
-
-	PutKeywordRequest_KeywordAction = PutKeywordRequest.AddMember("KeywordAction", _KeywordAction)
-
-	PutKeywordResult_OriginationIdentityArn = PutKeywordResult.AddMember("OriginationIdentityArn", smithyprelude.String)
-
-	PutKeywordResult_OriginationIdentity = PutKeywordResult.AddMember("OriginationIdentity", smithyprelude.String)
-
-	PutKeywordResult_Keyword = PutKeywordResult.AddMember("Keyword", _Keyword)
-
-	PutKeywordResult_KeywordMessage = PutKeywordResult.AddMember("KeywordMessage", _KeywordMessage)
-
-	PutKeywordResult_KeywordAction = PutKeywordResult.AddMember("KeywordAction", _KeywordAction)
-
-	PutMessageFeedbackRequest_MessageId = PutMessageFeedbackRequest.AddMember("MessageId", _MessageId)
-
-	PutMessageFeedbackRequest_MessageFeedbackStatus = PutMessageFeedbackRequest.AddMember("MessageFeedbackStatus", _MessageFeedbackStatus)
-
-	PutMessageFeedbackResult_MessageId = PutMessageFeedbackResult.AddMember("MessageId", _MessageId)
-
-	PutMessageFeedbackResult_MessageFeedbackStatus = PutMessageFeedbackResult.AddMember("MessageFeedbackStatus", _MessageFeedbackStatus)
-
-	PutOptedOutNumberRequest_OptOutListName = PutOptedOutNumberRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	PutOptedOutNumberRequest_OptedOutNumber = PutOptedOutNumberRequest.AddMember("OptedOutNumber", _PhoneNumber)
-
-	PutOptedOutNumberResult_OptOutListArn = PutOptedOutNumberResult.AddMember("OptOutListArn", smithyprelude.String)
-
-	PutOptedOutNumberResult_OptOutListName = PutOptedOutNumberResult.AddMember("OptOutListName", _OptOutListName)
-
-	PutOptedOutNumberResult_OptedOutNumber = PutOptedOutNumberResult.AddMember("OptedOutNumber", _PhoneNumber)
-
-	PutOptedOutNumberResult_OptedOutTimestamp = PutOptedOutNumberResult.AddMember("OptedOutTimestamp", smithyprelude.Timestamp)
-
-	PutOptedOutNumberResult_EndUserOptedOut = PutOptedOutNumberResult.AddMember("EndUserOptedOut", smithyprelude.PrimitiveBoolean)
-
-	PutProtectConfigurationRuleSetNumberOverrideRequest_ClientToken = PutProtectConfigurationRuleSetNumberOverrideRequest.AddMember("ClientToken", _ClientToken)
-
-	PutProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId = PutProtectConfigurationRuleSetNumberOverrideRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	PutProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber = PutProtectConfigurationRuleSetNumberOverrideRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	PutProtectConfigurationRuleSetNumberOverrideRequest_Action = PutProtectConfigurationRuleSetNumberOverrideRequest.AddMember("Action", _ProtectConfigurationRuleOverrideAction)
-
-	PutProtectConfigurationRuleSetNumberOverrideRequest_ExpirationTimestamp = PutProtectConfigurationRuleSetNumberOverrideRequest.AddMember("ExpirationTimestamp", smithyprelude.Timestamp)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_Action = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("Action", _ProtectConfigurationRuleOverrideAction)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	PutProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp = PutProtectConfigurationRuleSetNumberOverrideResult.AddMember("ExpirationTimestamp", smithyprelude.Timestamp)
-
-	PutRegistrationFieldValueRequest_RegistrationId = PutRegistrationFieldValueRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	PutRegistrationFieldValueRequest_FieldPath = PutRegistrationFieldValueRequest.AddMember("FieldPath", _FieldPath)
-
-	PutRegistrationFieldValueRequest_SelectChoices = PutRegistrationFieldValueRequest.AddMember("SelectChoices", _SelectChoiceList)
-
-	PutRegistrationFieldValueRequest_TextValue = PutRegistrationFieldValueRequest.AddMember("TextValue", _TextValue)
-
-	PutRegistrationFieldValueRequest_RegistrationAttachmentId = PutRegistrationFieldValueRequest.AddMember("RegistrationAttachmentId", _RegistrationAttachmentIdOrArn)
-
-	PutRegistrationFieldValueResult_RegistrationArn = PutRegistrationFieldValueResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	PutRegistrationFieldValueResult_RegistrationId = PutRegistrationFieldValueResult.AddMember("RegistrationId", smithyprelude.String)
-
-	PutRegistrationFieldValueResult_VersionNumber = PutRegistrationFieldValueResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	PutRegistrationFieldValueResult_FieldPath = PutRegistrationFieldValueResult.AddMember("FieldPath", _FieldPath)
-
-	PutRegistrationFieldValueResult_SelectChoices = PutRegistrationFieldValueResult.AddMember("SelectChoices", _SelectChoiceList)
-
-	PutRegistrationFieldValueResult_TextValue = PutRegistrationFieldValueResult.AddMember("TextValue", _TextValue)
-
-	PutRegistrationFieldValueResult_RegistrationAttachmentId = PutRegistrationFieldValueResult.AddMember("RegistrationAttachmentId", smithyprelude.String)
-
-	PutResourcePolicyRequest_ResourceArn = PutResourcePolicyRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	PutResourcePolicyRequest_Policy = PutResourcePolicyRequest.AddMember("Policy", _ResourcePolicy)
-
-	PutResourcePolicyResult_ResourceArn = PutResourcePolicyResult.AddMember("ResourceArn", _AmazonResourceName)
-
-	PutResourcePolicyResult_Policy = PutResourcePolicyResult.AddMember("Policy", _ResourcePolicy)
-
-	PutResourcePolicyResult_CreatedTimestamp = PutResourcePolicyResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ReleasePhoneNumberRequest_PhoneNumberId = ReleasePhoneNumberRequest.AddMember("PhoneNumberId", _PhoneNumberIdOrArn)
-
-	ReleasePhoneNumberResult_PhoneNumberArn = ReleasePhoneNumberResult.AddMember("PhoneNumberArn", smithyprelude.String)
-
-	ReleasePhoneNumberResult_PhoneNumberId = ReleasePhoneNumberResult.AddMember("PhoneNumberId", smithyprelude.String)
-
-	ReleasePhoneNumberResult_PhoneNumber = ReleasePhoneNumberResult.AddMember("PhoneNumber", _PhoneNumber)
-
-	ReleasePhoneNumberResult_Status = ReleasePhoneNumberResult.AddMember("Status", _NumberStatus)
-
-	ReleasePhoneNumberResult_IsoCountryCode = ReleasePhoneNumberResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	ReleasePhoneNumberResult_MessageType = ReleasePhoneNumberResult.AddMember("MessageType", _MessageType)
-
-	ReleasePhoneNumberResult_NumberCapabilities = ReleasePhoneNumberResult.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	ReleasePhoneNumberResult_NumberType = ReleasePhoneNumberResult.AddMember("NumberType", _NumberType)
-
-	ReleasePhoneNumberResult_MonthlyLeasingPrice = ReleasePhoneNumberResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	ReleasePhoneNumberResult_TwoWayEnabled = ReleasePhoneNumberResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	ReleasePhoneNumberResult_TwoWayChannelArn = ReleasePhoneNumberResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	ReleasePhoneNumberResult_TwoWayChannelRole = ReleasePhoneNumberResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	ReleasePhoneNumberResult_SelfManagedOptOutsEnabled = ReleasePhoneNumberResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	ReleasePhoneNumberResult_OptOutListName = ReleasePhoneNumberResult.AddMember("OptOutListName", _OptOutListName)
-
-	ReleasePhoneNumberResult_RegistrationId = ReleasePhoneNumberResult.AddMember("RegistrationId", smithyprelude.String)
-
-	ReleasePhoneNumberResult_CreatedTimestamp = ReleasePhoneNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ReleaseSenderIdRequest_SenderId = ReleaseSenderIdRequest.AddMember("SenderId", _SenderIdOrArn)
-
-	ReleaseSenderIdRequest_IsoCountryCode = ReleaseSenderIdRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	ReleaseSenderIdResult_SenderIdArn = ReleaseSenderIdResult.AddMember("SenderIdArn", smithyprelude.String)
-
-	ReleaseSenderIdResult_SenderId = ReleaseSenderIdResult.AddMember("SenderId", _SenderId)
-
-	ReleaseSenderIdResult_IsoCountryCode = ReleaseSenderIdResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	ReleaseSenderIdResult_MessageTypes = ReleaseSenderIdResult.AddMember("MessageTypes", _MessageTypeList)
-
-	ReleaseSenderIdResult_MonthlyLeasingPrice = ReleaseSenderIdResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	ReleaseSenderIdResult_Registered = ReleaseSenderIdResult.AddMember("Registered", smithyprelude.PrimitiveBoolean)
-
-	ReleaseSenderIdResult_RegistrationId = ReleaseSenderIdResult.AddMember("RegistrationId", smithyprelude.String)
-
-	RequestPhoneNumberRequest_IsoCountryCode = RequestPhoneNumberRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	RequestPhoneNumberRequest_MessageType = RequestPhoneNumberRequest.AddMember("MessageType", _MessageType)
-
-	RequestPhoneNumberRequest_NumberCapabilities = RequestPhoneNumberRequest.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	RequestPhoneNumberRequest_NumberType = RequestPhoneNumberRequest.AddMember("NumberType", _RequestableNumberType)
-
-	RequestPhoneNumberRequest_OptOutListName = RequestPhoneNumberRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	RequestPhoneNumberRequest_PoolId = RequestPhoneNumberRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	RequestPhoneNumberRequest_RegistrationId = RequestPhoneNumberRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	RequestPhoneNumberRequest_NumberPreference = RequestPhoneNumberRequest.AddMember("NumberPreference", _NumberPreferenceList)
-
-	RequestPhoneNumberRequest_InternationalSendingEnabled = RequestPhoneNumberRequest.AddMember("InternationalSendingEnabled", smithyprelude.Boolean)
-
-	RequestPhoneNumberRequest_DeletionProtectionEnabled = RequestPhoneNumberRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	RequestPhoneNumberRequest_Tags = RequestPhoneNumberRequest.AddMember("Tags", _TagList)
-
-	RequestPhoneNumberRequest_ClientToken = RequestPhoneNumberRequest.AddMember("ClientToken", _ClientToken)
-
-	RequestPhoneNumberResult_PhoneNumberArn = RequestPhoneNumberResult.AddMember("PhoneNumberArn", smithyprelude.String)
-
-	RequestPhoneNumberResult_PhoneNumberId = RequestPhoneNumberResult.AddMember("PhoneNumberId", smithyprelude.String)
-
-	RequestPhoneNumberResult_PhoneNumber = RequestPhoneNumberResult.AddMember("PhoneNumber", _PhoneNumber)
-
-	RequestPhoneNumberResult_Status = RequestPhoneNumberResult.AddMember("Status", _NumberStatus)
-
-	RequestPhoneNumberResult_IsoCountryCode = RequestPhoneNumberResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	RequestPhoneNumberResult_MessageType = RequestPhoneNumberResult.AddMember("MessageType", _MessageType)
-
-	RequestPhoneNumberResult_NumberCapabilities = RequestPhoneNumberResult.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	RequestPhoneNumberResult_NumberType = RequestPhoneNumberResult.AddMember("NumberType", _RequestableNumberType)
-
-	RequestPhoneNumberResult_MonthlyLeasingPrice = RequestPhoneNumberResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	RequestPhoneNumberResult_TwoWayEnabled = RequestPhoneNumberResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	RequestPhoneNumberResult_TwoWayChannelArn = RequestPhoneNumberResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	RequestPhoneNumberResult_TwoWayChannelRole = RequestPhoneNumberResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	RequestPhoneNumberResult_SelfManagedOptOutsEnabled = RequestPhoneNumberResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	RequestPhoneNumberResult_OptOutListName = RequestPhoneNumberResult.AddMember("OptOutListName", _OptOutListName)
-
-	RequestPhoneNumberResult_InternationalSendingEnabled = RequestPhoneNumberResult.AddMember("InternationalSendingEnabled", smithyprelude.PrimitiveBoolean)
-
-	RequestPhoneNumberResult_DeletionProtectionEnabled = RequestPhoneNumberResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	RequestPhoneNumberResult_PoolId = RequestPhoneNumberResult.AddMember("PoolId", smithyprelude.String)
-
-	RequestPhoneNumberResult_RegistrationId = RequestPhoneNumberResult.AddMember("RegistrationId", smithyprelude.String)
-
-	RequestPhoneNumberResult_Tags = RequestPhoneNumberResult.AddMember("Tags", _TagList)
-
-	RequestPhoneNumberResult_CreatedTimestamp = RequestPhoneNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	RequestSenderIdRequest_SenderId = RequestSenderIdRequest.AddMember("SenderId", _SenderId)
-
-	RequestSenderIdRequest_IsoCountryCode = RequestSenderIdRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	RequestSenderIdRequest_MessageTypes = RequestSenderIdRequest.AddMember("MessageTypes", _MessageTypeList)
-
-	RequestSenderIdRequest_DeletionProtectionEnabled = RequestSenderIdRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	RequestSenderIdRequest_Tags = RequestSenderIdRequest.AddMember("Tags", _TagList)
-
-	RequestSenderIdRequest_ClientToken = RequestSenderIdRequest.AddMember("ClientToken", _ClientToken)
-
-	RequestSenderIdResult_SenderIdArn = RequestSenderIdResult.AddMember("SenderIdArn", smithyprelude.String)
-
-	RequestSenderIdResult_SenderId = RequestSenderIdResult.AddMember("SenderId", _SenderId)
-
-	RequestSenderIdResult_IsoCountryCode = RequestSenderIdResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	RequestSenderIdResult_MessageTypes = RequestSenderIdResult.AddMember("MessageTypes", _MessageTypeList)
-
-	RequestSenderIdResult_MonthlyLeasingPrice = RequestSenderIdResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	RequestSenderIdResult_DeletionProtectionEnabled = RequestSenderIdResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	RequestSenderIdResult_Registered = RequestSenderIdResult.AddMember("Registered", smithyprelude.PrimitiveBoolean)
-
-	RequestSenderIdResult_Tags = RequestSenderIdResult.AddMember("Tags", _TagList)
-
-	SendDestinationNumberVerificationCodeRequest_VerifiedDestinationNumberId = SendDestinationNumberVerificationCodeRequest.AddMember("VerifiedDestinationNumberId", _VerifiedDestinationNumberIdOrArn)
-
-	SendDestinationNumberVerificationCodeRequest_VerificationChannel = SendDestinationNumberVerificationCodeRequest.AddMember("VerificationChannel", _VerificationChannel)
-
-	SendDestinationNumberVerificationCodeRequest_LanguageCode = SendDestinationNumberVerificationCodeRequest.AddMember("LanguageCode", _LanguageCode)
-
-	SendDestinationNumberVerificationCodeRequest_OriginationIdentity = SendDestinationNumberVerificationCodeRequest.AddMember("OriginationIdentity", _VerificationMessageOriginationIdentity)
-
-	SendDestinationNumberVerificationCodeRequest_ConfigurationSetName = SendDestinationNumberVerificationCodeRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendDestinationNumberVerificationCodeRequest_Context = SendDestinationNumberVerificationCodeRequest.AddMember("Context", _ContextMap)
-
-	SendDestinationNumberVerificationCodeRequest_DestinationCountryParameters = SendDestinationNumberVerificationCodeRequest.AddMember("DestinationCountryParameters", _DestinationCountryParameters)
-
-	SendDestinationNumberVerificationCodeResult_MessageId = SendDestinationNumberVerificationCodeResult.AddMember("MessageId", smithyprelude.String)
-
-	SendMediaMessageRequest_DestinationPhoneNumber = SendMediaMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendMediaMessageRequest_OriginationIdentity = SendMediaMessageRequest.AddMember("OriginationIdentity", _MediaMessageOriginationIdentity)
-
-	SendMediaMessageRequest_MessageBody = SendMediaMessageRequest.AddMember("MessageBody", _TextMessageBody)
-
-	SendMediaMessageRequest_MediaUrls = SendMediaMessageRequest.AddMember("MediaUrls", _MediaUrlList)
-
-	SendMediaMessageRequest_ConfigurationSetName = SendMediaMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendMediaMessageRequest_MaxPrice = SendMediaMessageRequest.AddMember("MaxPrice", _MaxPrice)
-
-	SendMediaMessageRequest_TimeToLive = SendMediaMessageRequest.AddMember("TimeToLive", _TimeToLive)
-
-	SendMediaMessageRequest_Context = SendMediaMessageRequest.AddMember("Context", _ContextMap)
-
-	SendMediaMessageRequest_DryRun = SendMediaMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendMediaMessageRequest_ProtectConfigurationId = SendMediaMessageRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	SendMediaMessageRequest_MessageFeedbackEnabled = SendMediaMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendMediaMessageResult_MessageId = SendMediaMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SendNotifyTextMessageRequest_NotifyConfigurationId = SendNotifyTextMessageRequest.AddMember("NotifyConfigurationId", _NotifyConfigurationIdOrArn)
-
-	SendNotifyTextMessageRequest_DestinationPhoneNumber = SendNotifyTextMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendNotifyTextMessageRequest_TemplateId = SendNotifyTextMessageRequest.AddMember("TemplateId", _NotifyTemplateId)
-
-	SendNotifyTextMessageRequest_TemplateVariables = SendNotifyTextMessageRequest.AddMember("TemplateVariables", _TemplateVariableSubstitutionMap)
-
-	SendNotifyTextMessageRequest_TimeToLive = SendNotifyTextMessageRequest.AddMember("TimeToLive", _TimeToLive)
-
-	SendNotifyTextMessageRequest_Context = SendNotifyTextMessageRequest.AddMember("Context", _ContextMap)
-
-	SendNotifyTextMessageRequest_ConfigurationSetName = SendNotifyTextMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendNotifyTextMessageRequest_DryRun = SendNotifyTextMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendNotifyTextMessageRequest_MessageFeedbackEnabled = SendNotifyTextMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendNotifyTextMessageResult_MessageId = SendNotifyTextMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SendNotifyTextMessageResult_TemplateId = SendNotifyTextMessageResult.AddMember("TemplateId", _NotifyTemplateId)
-
-	SendNotifyTextMessageResult_ResolvedMessageBody = SendNotifyTextMessageResult.AddMember("ResolvedMessageBody", smithyprelude.String)
-
-	SendNotifyVoiceMessageRequest_NotifyConfigurationId = SendNotifyVoiceMessageRequest.AddMember("NotifyConfigurationId", _NotifyConfigurationIdOrArn)
-
-	SendNotifyVoiceMessageRequest_DestinationPhoneNumber = SendNotifyVoiceMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendNotifyVoiceMessageRequest_TemplateId = SendNotifyVoiceMessageRequest.AddMember("TemplateId", _NotifyTemplateId)
-
-	SendNotifyVoiceMessageRequest_TemplateVariables = SendNotifyVoiceMessageRequest.AddMember("TemplateVariables", _TemplateVariableSubstitutionMap)
-
-	SendNotifyVoiceMessageRequest_VoiceId = SendNotifyVoiceMessageRequest.AddMember("VoiceId", _VoiceId)
-
-	SendNotifyVoiceMessageRequest_TimeToLive = SendNotifyVoiceMessageRequest.AddMember("TimeToLive", _TimeToLive)
-
-	SendNotifyVoiceMessageRequest_Context = SendNotifyVoiceMessageRequest.AddMember("Context", _ContextMap)
-
-	SendNotifyVoiceMessageRequest_ConfigurationSetName = SendNotifyVoiceMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendNotifyVoiceMessageRequest_DryRun = SendNotifyVoiceMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendNotifyVoiceMessageRequest_MessageFeedbackEnabled = SendNotifyVoiceMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendNotifyVoiceMessageResult_MessageId = SendNotifyVoiceMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SendNotifyVoiceMessageResult_TemplateId = SendNotifyVoiceMessageResult.AddMember("TemplateId", _NotifyTemplateId)
-
-	SendNotifyVoiceMessageResult_ResolvedMessageBody = SendNotifyVoiceMessageResult.AddMember("ResolvedMessageBody", smithyprelude.String)
-
-	SendRcsMessageRequest_DestinationPhoneNumber = SendRcsMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendRcsMessageRequest_OriginationIdentity = SendRcsMessageRequest.AddMember("OriginationIdentity", _RcsMessageOriginationIdentity)
-
-	SendRcsMessageRequest_RcsMessageContent = SendRcsMessageRequest.AddMember("RcsMessageContent", RcsMessageContent)
-
-	SendRcsMessageRequest_TimeToLive = SendRcsMessageRequest.AddMember("TimeToLive", _RcsTimeToLive)
-
-	SendRcsMessageRequest_MessageTrafficType = SendRcsMessageRequest.AddMember("MessageTrafficType", _RcsMessageTrafficType)
-
-	SendRcsMessageRequest_FallbackConfiguration = SendRcsMessageRequest.AddMember("FallbackConfiguration", RcsFallbackConfiguration)
-
-	SendRcsMessageRequest_ProtectConfigurationId = SendRcsMessageRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	SendRcsMessageRequest_ConfigurationSetName = SendRcsMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendRcsMessageRequest_MaxPrice = SendRcsMessageRequest.AddMember("MaxPrice", _MaxPrice)
-
-	SendRcsMessageRequest_DryRun = SendRcsMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendRcsMessageRequest_Context = SendRcsMessageRequest.AddMember("Context", _ContextMap)
-
-	SendRcsMessageRequest_MessageFeedbackEnabled = SendRcsMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendRcsMessageResult_MessageId = SendRcsMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SendTextMessageRequest_DestinationPhoneNumber = SendTextMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendTextMessageRequest_OriginationIdentity = SendTextMessageRequest.AddMember("OriginationIdentity", _TextMessageOriginationIdentity)
-
-	SendTextMessageRequest_MessageBody = SendTextMessageRequest.AddMember("MessageBody", _TextMessageBody)
-
-	SendTextMessageRequest_MessageType = SendTextMessageRequest.AddMember("MessageType", _MessageType)
-
-	SendTextMessageRequest_Keyword = SendTextMessageRequest.AddMember("Keyword", _Keyword)
-
-	SendTextMessageRequest_ConfigurationSetName = SendTextMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendTextMessageRequest_MaxPrice = SendTextMessageRequest.AddMember("MaxPrice", _MaxPrice)
-
-	SendTextMessageRequest_TimeToLive = SendTextMessageRequest.AddMember("TimeToLive", _TimeToLive)
-
-	SendTextMessageRequest_Context = SendTextMessageRequest.AddMember("Context", _ContextMap)
-
-	SendTextMessageRequest_DestinationCountryParameters = SendTextMessageRequest.AddMember("DestinationCountryParameters", _DestinationCountryParameters)
-
-	SendTextMessageRequest_DryRun = SendTextMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendTextMessageRequest_ProtectConfigurationId = SendTextMessageRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	SendTextMessageRequest_MessageFeedbackEnabled = SendTextMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendTextMessageResult_MessageId = SendTextMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SendVoiceMessageRequest_DestinationPhoneNumber = SendVoiceMessageRequest.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	SendVoiceMessageRequest_OriginationIdentity = SendVoiceMessageRequest.AddMember("OriginationIdentity", _VoiceMessageOriginationIdentity)
-
-	SendVoiceMessageRequest_MessageBody = SendVoiceMessageRequest.AddMember("MessageBody", _VoiceMessageBody)
-
-	SendVoiceMessageRequest_MessageBodyTextType = SendVoiceMessageRequest.AddMember("MessageBodyTextType", _VoiceMessageBodyTextType)
-
-	SendVoiceMessageRequest_VoiceId = SendVoiceMessageRequest.AddMember("VoiceId", _VoiceId)
-
-	SendVoiceMessageRequest_ConfigurationSetName = SendVoiceMessageRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SendVoiceMessageRequest_MaxPricePerMinute = SendVoiceMessageRequest.AddMember("MaxPricePerMinute", _MaxPrice)
-
-	SendVoiceMessageRequest_TimeToLive = SendVoiceMessageRequest.AddMember("TimeToLive", _TimeToLive)
-
-	SendVoiceMessageRequest_Context = SendVoiceMessageRequest.AddMember("Context", _ContextMap)
-
-	SendVoiceMessageRequest_DryRun = SendVoiceMessageRequest.AddMember("DryRun", smithyprelude.PrimitiveBoolean)
-
-	SendVoiceMessageRequest_ProtectConfigurationId = SendVoiceMessageRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	SendVoiceMessageRequest_MessageFeedbackEnabled = SendVoiceMessageRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SendVoiceMessageResult_MessageId = SendVoiceMessageResult.AddMember("MessageId", smithyprelude.String)
-
-	SetAccountDefaultProtectConfigurationRequest_ProtectConfigurationId = SetAccountDefaultProtectConfigurationRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn = SetAccountDefaultProtectConfigurationResult.AddMember("DefaultProtectConfigurationArn", _ProtectConfigurationArn)
-
-	SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId = SetAccountDefaultProtectConfigurationResult.AddMember("DefaultProtectConfigurationId", _ProtectConfigurationId)
-
-	SetDefaultMessageFeedbackEnabledRequest_ConfigurationSetName = SetDefaultMessageFeedbackEnabledRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SetDefaultMessageFeedbackEnabledRequest_MessageFeedbackEnabled = SetDefaultMessageFeedbackEnabledRequest.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SetDefaultMessageFeedbackEnabledResult_ConfigurationSetArn = SetDefaultMessageFeedbackEnabledResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	SetDefaultMessageFeedbackEnabledResult_ConfigurationSetName = SetDefaultMessageFeedbackEnabledResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	SetDefaultMessageFeedbackEnabledResult_MessageFeedbackEnabled = SetDefaultMessageFeedbackEnabledResult.AddMember("MessageFeedbackEnabled", smithyprelude.Boolean)
-
-	SetDefaultMessageTypeRequest_ConfigurationSetName = SetDefaultMessageTypeRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SetDefaultMessageTypeRequest_MessageType = SetDefaultMessageTypeRequest.AddMember("MessageType", _MessageType)
-
-	SetDefaultMessageTypeResult_ConfigurationSetArn = SetDefaultMessageTypeResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	SetDefaultMessageTypeResult_ConfigurationSetName = SetDefaultMessageTypeResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	SetDefaultMessageTypeResult_MessageType = SetDefaultMessageTypeResult.AddMember("MessageType", _MessageType)
-
-	SetDefaultSenderIdRequest_ConfigurationSetName = SetDefaultSenderIdRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	SetDefaultSenderIdRequest_SenderId = SetDefaultSenderIdRequest.AddMember("SenderId", _SenderId)
-
-	SetDefaultSenderIdResult_ConfigurationSetArn = SetDefaultSenderIdResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	SetDefaultSenderIdResult_ConfigurationSetName = SetDefaultSenderIdResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	SetDefaultSenderIdResult_SenderId = SetDefaultSenderIdResult.AddMember("SenderId", _SenderId)
-
-	SetMediaMessageSpendLimitOverrideRequest_MonthlyLimit = SetMediaMessageSpendLimitOverrideRequest.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetMediaMessageSpendLimitOverrideResult_MonthlyLimit = SetMediaMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetNotifyMessageSpendLimitOverrideRequest_MonthlyLimit = SetNotifyMessageSpendLimitOverrideRequest.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetNotifyMessageSpendLimitOverrideResult_MonthlyLimit = SetNotifyMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetRcsMessageSpendLimitOverrideRequest_MonthlyLimit = SetRcsMessageSpendLimitOverrideRequest.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetRcsMessageSpendLimitOverrideResult_MonthlyLimit = SetRcsMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetTextMessageSpendLimitOverrideRequest_MonthlyLimit = SetTextMessageSpendLimitOverrideRequest.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetTextMessageSpendLimitOverrideResult_MonthlyLimit = SetTextMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetVoiceMessageSpendLimitOverrideRequest_MonthlyLimit = SetVoiceMessageSpendLimitOverrideRequest.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SetVoiceMessageSpendLimitOverrideResult_MonthlyLimit = SetVoiceMessageSpendLimitOverrideResult.AddMember("MonthlyLimit", _MonthlyLimit)
-
-	SubmitRegistrationVersionRequest_RegistrationId = SubmitRegistrationVersionRequest.AddMember("RegistrationId", _RegistrationIdOrArn)
-
-	SubmitRegistrationVersionRequest_AwsReview = SubmitRegistrationVersionRequest.AddMember("AwsReview", smithyprelude.PrimitiveBoolean)
-
-	SubmitRegistrationVersionResult_RegistrationArn = SubmitRegistrationVersionResult.AddMember("RegistrationArn", smithyprelude.String)
-
-	SubmitRegistrationVersionResult_RegistrationId = SubmitRegistrationVersionResult.AddMember("RegistrationId", smithyprelude.String)
-
-	SubmitRegistrationVersionResult_VersionNumber = SubmitRegistrationVersionResult.AddMember("VersionNumber", _RegistrationVersionNumber)
-
-	SubmitRegistrationVersionResult_RegistrationVersionStatus = SubmitRegistrationVersionResult.AddMember("RegistrationVersionStatus", _RegistrationVersionStatus)
-
-	SubmitRegistrationVersionResult_RegistrationVersionStatusHistory = SubmitRegistrationVersionResult.AddMember("RegistrationVersionStatusHistory", RegistrationVersionStatusHistory)
-
-	SubmitRegistrationVersionResult_AwsReview = SubmitRegistrationVersionResult.AddMember("AwsReview", smithyprelude.PrimitiveBoolean)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _NonEmptyTagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateEventDestinationRequest_ConfigurationSetName = UpdateEventDestinationRequest.AddMember("ConfigurationSetName", _ConfigurationSetNameOrArn)
-
-	UpdateEventDestinationRequest_EventDestinationName = UpdateEventDestinationRequest.AddMember("EventDestinationName", _EventDestinationName)
-
-	UpdateEventDestinationRequest_Enabled = UpdateEventDestinationRequest.AddMember("Enabled", smithyprelude.Boolean)
-
-	UpdateEventDestinationRequest_MatchingEventTypes = UpdateEventDestinationRequest.AddMember("MatchingEventTypes", _EventTypeList)
-
-	UpdateEventDestinationRequest_CloudWatchLogsDestination = UpdateEventDestinationRequest.AddMember("CloudWatchLogsDestination", CloudWatchLogsDestination)
-
-	UpdateEventDestinationRequest_KinesisFirehoseDestination = UpdateEventDestinationRequest.AddMember("KinesisFirehoseDestination", KinesisFirehoseDestination)
-
-	UpdateEventDestinationRequest_SnsDestination = UpdateEventDestinationRequest.AddMember("SnsDestination", SnsDestination)
-
-	UpdateEventDestinationResult_ConfigurationSetArn = UpdateEventDestinationResult.AddMember("ConfigurationSetArn", smithyprelude.String)
-
-	UpdateEventDestinationResult_ConfigurationSetName = UpdateEventDestinationResult.AddMember("ConfigurationSetName", _ConfigurationSetName)
-
-	UpdateEventDestinationResult_EventDestination = UpdateEventDestinationResult.AddMember("EventDestination", EventDestination)
-
-	UpdateNotifyConfigurationRequest_NotifyConfigurationId = UpdateNotifyConfigurationRequest.AddMember("NotifyConfigurationId", _NotifyConfigurationIdOrArn)
-
-	UpdateNotifyConfigurationRequest_DefaultTemplateId = UpdateNotifyConfigurationRequest.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	UpdateNotifyConfigurationRequest_PoolId = UpdateNotifyConfigurationRequest.AddMember("PoolId", _NotifyPoolIdOrUnset)
-
-	UpdateNotifyConfigurationRequest_EnabledCountries = UpdateNotifyConfigurationRequest.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	UpdateNotifyConfigurationRequest_EnabledChannels = UpdateNotifyConfigurationRequest.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	UpdateNotifyConfigurationRequest_DeletionProtectionEnabled = UpdateNotifyConfigurationRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdateNotifyConfigurationResult_NotifyConfigurationArn = UpdateNotifyConfigurationResult.AddMember("NotifyConfigurationArn", _NotifyConfigurationArn)
-
-	UpdateNotifyConfigurationResult_NotifyConfigurationId = UpdateNotifyConfigurationResult.AddMember("NotifyConfigurationId", _NotifyConfigurationId)
-
-	UpdateNotifyConfigurationResult_DisplayName = UpdateNotifyConfigurationResult.AddMember("DisplayName", _NotifyConfigurationDisplayName)
-
-	UpdateNotifyConfigurationResult_UseCase = UpdateNotifyConfigurationResult.AddMember("UseCase", _NotifyConfigurationUseCase)
-
-	UpdateNotifyConfigurationResult_DefaultTemplateId = UpdateNotifyConfigurationResult.AddMember("DefaultTemplateId", _NotifyTemplateId)
-
-	UpdateNotifyConfigurationResult_PoolId = UpdateNotifyConfigurationResult.AddMember("PoolId", smithyprelude.String)
-
-	UpdateNotifyConfigurationResult_EnabledCountries = UpdateNotifyConfigurationResult.AddMember("EnabledCountries", _IsoCountryCodeList)
-
-	UpdateNotifyConfigurationResult_EnabledChannels = UpdateNotifyConfigurationResult.AddMember("EnabledChannels", _NotifyEnabledChannelsList)
-
-	UpdateNotifyConfigurationResult_Tier = UpdateNotifyConfigurationResult.AddMember("Tier", _NotifyConfigurationTier)
-
-	UpdateNotifyConfigurationResult_TierUpgradeStatus = UpdateNotifyConfigurationResult.AddMember("TierUpgradeStatus", _TierUpgradeStatus)
-
-	UpdateNotifyConfigurationResult_Status = UpdateNotifyConfigurationResult.AddMember("Status", _NotifyConfigurationStatus)
-
-	UpdateNotifyConfigurationResult_RejectionReason = UpdateNotifyConfigurationResult.AddMember("RejectionReason", smithyprelude.String)
-
-	UpdateNotifyConfigurationResult_DeletionProtectionEnabled = UpdateNotifyConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateNotifyConfigurationResult_CreatedTimestamp = UpdateNotifyConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	UpdatePhoneNumberRequest_PhoneNumberId = UpdatePhoneNumberRequest.AddMember("PhoneNumberId", _PhoneNumberIdOrArn)
-
-	UpdatePhoneNumberRequest_TwoWayEnabled = UpdatePhoneNumberRequest.AddMember("TwoWayEnabled", smithyprelude.Boolean)
-
-	UpdatePhoneNumberRequest_TwoWayChannelArn = UpdatePhoneNumberRequest.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdatePhoneNumberRequest_TwoWayChannelRole = UpdatePhoneNumberRequest.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdatePhoneNumberRequest_SelfManagedOptOutsEnabled = UpdatePhoneNumberRequest.AddMember("SelfManagedOptOutsEnabled", smithyprelude.Boolean)
-
-	UpdatePhoneNumberRequest_OptOutListName = UpdatePhoneNumberRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	UpdatePhoneNumberRequest_InternationalSendingEnabled = UpdatePhoneNumberRequest.AddMember("InternationalSendingEnabled", smithyprelude.Boolean)
-
-	UpdatePhoneNumberRequest_DeletionProtectionEnabled = UpdatePhoneNumberRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdatePhoneNumberResult_PhoneNumberArn = UpdatePhoneNumberResult.AddMember("PhoneNumberArn", smithyprelude.String)
-
-	UpdatePhoneNumberResult_PhoneNumberId = UpdatePhoneNumberResult.AddMember("PhoneNumberId", smithyprelude.String)
-
-	UpdatePhoneNumberResult_PhoneNumber = UpdatePhoneNumberResult.AddMember("PhoneNumber", _PhoneNumber)
-
-	UpdatePhoneNumberResult_Status = UpdatePhoneNumberResult.AddMember("Status", _NumberStatus)
-
-	UpdatePhoneNumberResult_IsoCountryCode = UpdatePhoneNumberResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	UpdatePhoneNumberResult_MessageType = UpdatePhoneNumberResult.AddMember("MessageType", _MessageType)
-
-	UpdatePhoneNumberResult_NumberCapabilities = UpdatePhoneNumberResult.AddMember("NumberCapabilities", _NumberCapabilityList)
-
-	UpdatePhoneNumberResult_NumberType = UpdatePhoneNumberResult.AddMember("NumberType", _NumberType)
-
-	UpdatePhoneNumberResult_MonthlyLeasingPrice = UpdatePhoneNumberResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	UpdatePhoneNumberResult_TwoWayEnabled = UpdatePhoneNumberResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePhoneNumberResult_TwoWayChannelArn = UpdatePhoneNumberResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdatePhoneNumberResult_TwoWayChannelRole = UpdatePhoneNumberResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdatePhoneNumberResult_SelfManagedOptOutsEnabled = UpdatePhoneNumberResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePhoneNumberResult_OptOutListName = UpdatePhoneNumberResult.AddMember("OptOutListName", _OptOutListName)
-
-	UpdatePhoneNumberResult_InternationalSendingEnabled = UpdatePhoneNumberResult.AddMember("InternationalSendingEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePhoneNumberResult_DeletionProtectionEnabled = UpdatePhoneNumberResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePhoneNumberResult_RegistrationId = UpdatePhoneNumberResult.AddMember("RegistrationId", smithyprelude.String)
-
-	UpdatePhoneNumberResult_CreatedTimestamp = UpdatePhoneNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	UpdatePoolRequest_PoolId = UpdatePoolRequest.AddMember("PoolId", _PoolIdOrArn)
-
-	UpdatePoolRequest_TwoWayEnabled = UpdatePoolRequest.AddMember("TwoWayEnabled", smithyprelude.Boolean)
-
-	UpdatePoolRequest_TwoWayChannelArn = UpdatePoolRequest.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdatePoolRequest_TwoWayChannelRole = UpdatePoolRequest.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdatePoolRequest_SelfManagedOptOutsEnabled = UpdatePoolRequest.AddMember("SelfManagedOptOutsEnabled", smithyprelude.Boolean)
-
-	UpdatePoolRequest_OptOutListName = UpdatePoolRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	UpdatePoolRequest_SharedRoutesEnabled = UpdatePoolRequest.AddMember("SharedRoutesEnabled", smithyprelude.Boolean)
-
-	UpdatePoolRequest_DeletionProtectionEnabled = UpdatePoolRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdatePoolResult_PoolArn = UpdatePoolResult.AddMember("PoolArn", smithyprelude.String)
-
-	UpdatePoolResult_PoolId = UpdatePoolResult.AddMember("PoolId", smithyprelude.String)
-
-	UpdatePoolResult_Status = UpdatePoolResult.AddMember("Status", _PoolStatus)
-
-	UpdatePoolResult_MessageType = UpdatePoolResult.AddMember("MessageType", _MessageType)
-
-	UpdatePoolResult_TwoWayEnabled = UpdatePoolResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePoolResult_TwoWayChannelArn = UpdatePoolResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdatePoolResult_TwoWayChannelRole = UpdatePoolResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdatePoolResult_SelfManagedOptOutsEnabled = UpdatePoolResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePoolResult_OptOutListName = UpdatePoolResult.AddMember("OptOutListName", _OptOutListName)
-
-	UpdatePoolResult_SharedRoutesEnabled = UpdatePoolResult.AddMember("SharedRoutesEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePoolResult_DeletionProtectionEnabled = UpdatePoolResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdatePoolResult_CreatedTimestamp = UpdatePoolResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	UpdateProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId = UpdateProtectConfigurationCountryRuleSetRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	UpdateProtectConfigurationCountryRuleSetRequest_NumberCapability = UpdateProtectConfigurationCountryRuleSetRequest.AddMember("NumberCapability", _NumberCapability)
-
-	UpdateProtectConfigurationCountryRuleSetRequest_CountryRuleSetUpdates = UpdateProtectConfigurationCountryRuleSetRequest.AddMember("CountryRuleSetUpdates", _ProtectConfigurationCountryRuleSet)
-
-	UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn = UpdateProtectConfigurationCountryRuleSetResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationId = UpdateProtectConfigurationCountryRuleSetResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	UpdateProtectConfigurationCountryRuleSetResult_NumberCapability = UpdateProtectConfigurationCountryRuleSetResult.AddMember("NumberCapability", _NumberCapability)
-
-	UpdateProtectConfigurationCountryRuleSetResult_CountryRuleSet = UpdateProtectConfigurationCountryRuleSetResult.AddMember("CountryRuleSet", _ProtectConfigurationCountryRuleSet)
-
-	UpdateProtectConfigurationRequest_ProtectConfigurationId = UpdateProtectConfigurationRequest.AddMember("ProtectConfigurationId", _ProtectConfigurationIdOrArn)
-
-	UpdateProtectConfigurationRequest_DeletionProtectionEnabled = UpdateProtectConfigurationRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdateProtectConfigurationResult_ProtectConfigurationArn = UpdateProtectConfigurationResult.AddMember("ProtectConfigurationArn", _ProtectConfigurationArn)
-
-	UpdateProtectConfigurationResult_ProtectConfigurationId = UpdateProtectConfigurationResult.AddMember("ProtectConfigurationId", _ProtectConfigurationId)
-
-	UpdateProtectConfigurationResult_CreatedTimestamp = UpdateProtectConfigurationResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	UpdateProtectConfigurationResult_AccountDefault = UpdateProtectConfigurationResult.AddMember("AccountDefault", smithyprelude.PrimitiveBoolean)
-
-	UpdateProtectConfigurationResult_DeletionProtectionEnabled = UpdateProtectConfigurationResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateRcsAgentRequest_RcsAgentId = UpdateRcsAgentRequest.AddMember("RcsAgentId", _RcsAgentIdOrArn)
-
-	UpdateRcsAgentRequest_DeletionProtectionEnabled = UpdateRcsAgentRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdateRcsAgentRequest_OptOutListName = UpdateRcsAgentRequest.AddMember("OptOutListName", _OptOutListNameOrArn)
-
-	UpdateRcsAgentRequest_SelfManagedOptOutsEnabled = UpdateRcsAgentRequest.AddMember("SelfManagedOptOutsEnabled", smithyprelude.Boolean)
-
-	UpdateRcsAgentRequest_TwoWayChannelArn = UpdateRcsAgentRequest.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdateRcsAgentRequest_TwoWayChannelRole = UpdateRcsAgentRequest.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdateRcsAgentRequest_TwoWayEnabled = UpdateRcsAgentRequest.AddMember("TwoWayEnabled", smithyprelude.Boolean)
-
-	UpdateRcsAgentRequest_TwoWayMediaS3BucketName = UpdateRcsAgentRequest.AddMember("TwoWayMediaS3BucketName", _TwoWayMediaS3BucketNameOrUnset)
-
-	UpdateRcsAgentRequest_TwoWayMediaS3KeyPrefix = UpdateRcsAgentRequest.AddMember("TwoWayMediaS3KeyPrefix", _TwoWayMediaS3KeyPrefix)
-
-	UpdateRcsAgentRequest_TwoWayMediaS3Role = UpdateRcsAgentRequest.AddMember("TwoWayMediaS3Role", _IamRoleArnOrUnset)
-
-	UpdateRcsAgentRequest_TwoWayRcsEventsEnabled = UpdateRcsAgentRequest.AddMember("TwoWayRcsEventsEnabled", _RcsEventTypeList)
-
-	UpdateRcsAgentResult_RcsAgentArn = UpdateRcsAgentResult.AddMember("RcsAgentArn", smithyprelude.String)
-
-	UpdateRcsAgentResult_RcsAgentId = UpdateRcsAgentResult.AddMember("RcsAgentId", smithyprelude.String)
-
-	UpdateRcsAgentResult_Status = UpdateRcsAgentResult.AddMember("Status", _RcsAgentStatus)
-
-	UpdateRcsAgentResult_CreatedTimestamp = UpdateRcsAgentResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	UpdateRcsAgentResult_DeletionProtectionEnabled = UpdateRcsAgentResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateRcsAgentResult_OptOutListName = UpdateRcsAgentResult.AddMember("OptOutListName", _OptOutListName)
-
-	UpdateRcsAgentResult_SelfManagedOptOutsEnabled = UpdateRcsAgentResult.AddMember("SelfManagedOptOutsEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateRcsAgentResult_TwoWayChannelArn = UpdateRcsAgentResult.AddMember("TwoWayChannelArn", _TwoWayChannelArn)
-
-	UpdateRcsAgentResult_TwoWayChannelRole = UpdateRcsAgentResult.AddMember("TwoWayChannelRole", _IamRoleArn)
-
-	UpdateRcsAgentResult_TwoWayEnabled = UpdateRcsAgentResult.AddMember("TwoWayEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateRcsAgentResult_TwoWayMediaS3BucketName = UpdateRcsAgentResult.AddMember("TwoWayMediaS3BucketName", _TwoWayMediaS3BucketName)
-
-	UpdateRcsAgentResult_TwoWayMediaS3KeyPrefix = UpdateRcsAgentResult.AddMember("TwoWayMediaS3KeyPrefix", _TwoWayMediaS3KeyPrefix)
-
-	UpdateRcsAgentResult_TwoWayMediaS3Role = UpdateRcsAgentResult.AddMember("TwoWayMediaS3Role", _IamRoleArn)
-
-	UpdateRcsAgentResult_TwoWayRcsEventsEnabled = UpdateRcsAgentResult.AddMember("TwoWayRcsEventsEnabled", _RcsEventTypeList)
-
-	UpdateSenderIdRequest_SenderId = UpdateSenderIdRequest.AddMember("SenderId", _SenderIdOrArn)
-
-	UpdateSenderIdRequest_IsoCountryCode = UpdateSenderIdRequest.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	UpdateSenderIdRequest_DeletionProtectionEnabled = UpdateSenderIdRequest.AddMember("DeletionProtectionEnabled", smithyprelude.Boolean)
-
-	UpdateSenderIdResult_SenderIdArn = UpdateSenderIdResult.AddMember("SenderIdArn", smithyprelude.String)
-
-	UpdateSenderIdResult_SenderId = UpdateSenderIdResult.AddMember("SenderId", _SenderId)
-
-	UpdateSenderIdResult_IsoCountryCode = UpdateSenderIdResult.AddMember("IsoCountryCode", _IsoCountryCode)
-
-	UpdateSenderIdResult_MessageTypes = UpdateSenderIdResult.AddMember("MessageTypes", _MessageTypeList)
-
-	UpdateSenderIdResult_MonthlyLeasingPrice = UpdateSenderIdResult.AddMember("MonthlyLeasingPrice", smithyprelude.String)
-
-	UpdateSenderIdResult_DeletionProtectionEnabled = UpdateSenderIdResult.AddMember("DeletionProtectionEnabled", smithyprelude.PrimitiveBoolean)
-
-	UpdateSenderIdResult_Registered = UpdateSenderIdResult.AddMember("Registered", smithyprelude.PrimitiveBoolean)
-
-	UpdateSenderIdResult_RegistrationId = UpdateSenderIdResult.AddMember("RegistrationId", smithyprelude.String)
-
-	VerifyDestinationNumberRequest_VerifiedDestinationNumberId = VerifyDestinationNumberRequest.AddMember("VerifiedDestinationNumberId", _VerifiedDestinationNumberIdOrArn)
-
-	VerifyDestinationNumberRequest_VerificationCode = VerifyDestinationNumberRequest.AddMember("VerificationCode", _VerificationCode)
-
-	VerifyDestinationNumberResult_VerifiedDestinationNumberArn = VerifyDestinationNumberResult.AddMember("VerifiedDestinationNumberArn", smithyprelude.String)
-
-	VerifyDestinationNumberResult_VerifiedDestinationNumberId = VerifyDestinationNumberResult.AddMember("VerifiedDestinationNumberId", smithyprelude.String)
-
-	VerifyDestinationNumberResult_DestinationPhoneNumber = VerifyDestinationNumberResult.AddMember("DestinationPhoneNumber", _PhoneNumber)
-
-	VerifyDestinationNumberResult_Status = VerifyDestinationNumberResult.AddMember("Status", _VerificationStatus)
-
-	VerifyDestinationNumberResult_CreatedTimestamp = VerifyDestinationNumberResult.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
+const ns = "com.amazonaws.pinpointsmsvoicev2"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eYBlC,
+	egaoJ,
+	evx2D,
+	e7FNA,
+	ezliH,
+	ezKUX,
+	e3KrP,
+	ettrI,
+	eotUR,
+	eNOO8,
+	e3sls,
+	eNQ55,
+	ef9nD,
+	esuLs,
+	e4Q0u,
+	ePaWN,
+	en5re,
+	e3YKq,
+	e77yq,
+	eCcU4,
+	e5xJA,
+	eTlEl,
+	ePjBw,
+	eyjC8,
+	ew6TK,
+	eu85J,
+	e72cB,
+	eLCtm,
+	eKEWr,
+	e2hWr,
+	eg15r,
+	e5m5t,
+	efHEM,
+	eM0GS,
+	e3kzo,
+	ebgSN,
+	ezuDf,
+	ef7pT,
+	eKtYk,
+	eEVej,
+	eBDXA,
+	eb9Ix,
+	e1KiA,
+	estIt,
+	edJBh,
+	enRAD,
+	e6CW8,
+	eT0Sk,
+	eAGtk,
+	eQzi5,
+	e2lW3,
+	ezJej,
+	e409o,
+	eQRhz,
+	eE0LE,
+	ehOF9,
+	ezCQA,
+	eJcuY,
+	elv3T,
+	erKM1,
+	eR622,
+	e0cMn,
+	efsh6,
+	e3sqV,
+	enqjq,
+	ebnaL,
+	e4Pq3,
+	ezjn1,
+	eQrSv,
+	e74Cq,
+	e8t5l,
+	eM9Sf,
+	eUKrt,
+	e1HVv,
+	e0OGh,
+	e3J1y,
+	enleO,
+	eoTjO,
+	eRKc9,
+	e67Df,
+	eiaxh,
+	eFtJX,
+	euTOG,
+	eMeil,
+	ek6Va,
+	eE8yZ,
+	eRryA,
+	evoNf,
+	eILTl,
+	eWTK4,
+	eL1Fg,
+	eH0Fc,
+	e8aes,
+	e3bUT,
+	eRQ0s,
+	ejYNs,
+	eOGQZ,
+	eeFgz,
+	e4Iv9,
+	eTF9d,
+	edZFM,
+	eVBw1,
+	eii9s,
+	eEKYz,
+	elSBa,
+	eQGRk,
+	eUy8Z,
+	ea9Hr,
+	emMjf,
+	eIqen,
+	epmV1,
+	erhKV, exSnA, eSATV,
+	eBzHt,
+	e5hKu, edyzc, e9Yks,
+	ekUPA, eGbT4,
+	eztIA,
+	eMhXI, eir1Y, e26wI, e2oGH,
+	eo5MM, eJnih,
+	eD9KH,
+	e5dau,
+	eFxoi,
+	eNPn5,
+	eBf6U,
+	eP5ra,
+	eWaAR, ewAAp,
+	e2OW1,
+	e5CPq,
+	euAIM, epRfb, evvtp,
+	eJLT4, eRtpW,
+	eMQq9,
+	ebqg9, eY8tp, ehAlW,
+	e2tsv, etTKw, epHOV,
+	ebzGB,
+	ehbBk, eCD0k, eJIob, eCZMp,
+	ez79O, eI2d2,
+	ePTjU, eHFvn, eXTy8, e4F8Z, egzDU,
+	eNz3L,
+	evFwt,
+	eTXTq, ezqHT,
+	eTd1d, epSUf, eeizQ,
+	edZj8, e95Ze,
+	evY4H,
+	eGHQP, e5swr, enPle, elZ8j, eMx63, eH2UO, ewEVC, e59h5, eDzg7,
+	ebGb3, eleI7,
+	emrqU,
+	e04S3, engUv,
+	eHD1o,
+	erXRE, eNc7w, eQodh, eYDjQ, eq6sr,
+	ec6YZ,
+	eaoOx,
+	eWcAG, eV9sS, eQxpY,
+	eIH7y,
+	eWUZq,
+	ea8h0, eIeiH, ermY4,
+	eTzlm, eHwKH,
+	eXKqY,
+	eh83B, eolon, eWZII, evk1G, eN0Xz, eRqZk,
+	egNfW, eXiFZ,
+	eparQ,
+	e6eOx,
+	eJfke, eF4Nq, eg4dg,
+	eA59D,
+	eV6IT, eUYGP,
+	eN2Fp,
+	efi67,
+	eYKp9, eeRu6, e2SwQ, eW5bT, eXTUR, ezlTO, eKGc9,
+	e7XUi, eZR0j,
+	e4TDP,
+	eCB9J,
+	eRZSi, evZoK,
+	eq4Bx, e0sHu, exImp, eCC0x,
+	eA6YU, e60o7,
+	eK3xR,
+	etqA5, ecQua,
+	ef4PL,
+	eif2j,
+	eRotc,
+	ePBpc, e4atd,
+	eXW48,
+	ePUeY,
+	ew1MU, evx6u, eOfCY,
+	e5sVj,
+	eb9fv, eLGOH,
+	e9TWb,
+	ebiIy,
+	ejcVX, esANn, eDHPo,
+	eB0hx, eoa6Z,
+	eCDpm,
+	e2Bhq, el4ov, eeM1O, eCQ91,
+	epAvk, e9TFo,
+	eCia0, eOZvd,
+	ekJ7E,
+	enxab, emSLD, eKuOG,
+	evN3g,
+	ej6x9,
+	eXT7W, eouK5,
+	e99Z9,
+	eaEYW, ezgTm, e8Hq6,
+	ePh18,
+	eXYwW,
+	e0E53,
+	eZCkn,
+	eN79H, el0If,
+	eA3US,
+	edCbh,
+	e52jg,
+	eWcDz,
+	e778y, evagU,
+	e4SAp, eV4me, ecFc0,
+	e6gTN,
+	eNKFJ,
+	eEW8R,
+	egHNk, ezPWs,
+	e54sx,
+	euC2W,
+	ecTa1, eo2NU, eGX5T,
+	eSNCu, etonJ,
+	ezx2A,
+	eho7q,
+	e5rKW, eL9ky,
+	ezHNy,
+	eWDSk, eBKCo, e5WJ0, ecF1a, ePjrT, eaGIC, eDG8y, eSppi, eKJFf, emKBL, eg0JD, eRHZU, e4xil, ezMbT, ed5H5,
+	e6rN9, eg3zx,
+	ePOnM,
+	egjfD,
+	eUpPe, ezhKV,
+	eM1QR,
+	e3PKO, ebp4q, e7MM2, e3blz, eeLTX, ecgaP, e0lpO,
+	esajJ, eGX5m,
+	eAZbl, emxAz,
+	eC7Z5,
+	ep0AA,
+	eMsxO, eI0UD, e5B1N,
+	eDPrZ, eowod,
+	epFir,
+	eLZLr,
+	exowx, ev3bP,
+	eq0KB, euxGG, ett6g, eFWtk, eNFZa, eBdKo, eezGp, eoUvs, eskzq, eky1H, eieVk, ejkiT, eTyHB,
+	eSC7X, eElpm,
+	ee69J,
+	e9FsG,
+	ehrRS,
+	eDKhW, eYYUV,
+	ergyx, eTF7r,
+	eOtCK,
+	eYYaA, enmvo,
+	eNp2v, ekVsE,
+	e9SgN,
+	eQPQL, emJGa, esnB2,
+	esMPM, eWbtV,
+	epmoB,
+	e05sj,
+	enJr6, eqyn4, eNcWA,
+	e0QMH, e85wt,
+	eHUGo,
+	eu5nX, e0Pw2, eNeRL, egBLj,
+	e1dZD, eSDWe,
+	elhGD, ef8OI,
+	eq6B6, eAhE8, ewFoN, eXD09,
+	eofqM, eo3qx,
+	ehSpl,
+	eSoKD, eK7gW,
+	eexHf,
+	eKaER, e6Gm6, evS7s, e1ghS, eXQkH, eysMb,
+	ewCwV, eWMxJ,
+	e4STZ,
+	eKrWq,
+	eeHDT, eUHvu, eVguE,
+	ecxHE, ehxdE,
+	eSgjJ,
+	eyYMB, e2ZKG,
+	edKyw,
+	eOlZl, eZxui, ecWfb, elC1K, eDOqD, eb0Ip, eYiTG, eGNVy, ehEdq, egjQ9, eRxxD, eS1w8, eRAGk, eans9, e3GiA, enUB9, eaUKE, eEv0W, eijpc, eg1Yh, e3yRW, eLz4H,
+	e6wdO, eftXu,
+	ed4Oi,
+	eWt9q,
+	eDwbR,
+	eBpY5, eftfr, eMdT1,
+	eyzDP, ednTP,
+	ehs8H,
+	eaqwi, em5C3,
+	e3le4,
+	eP3nb, e6dEz, eJvbm, eoe7M, e0ib3, eMR6V, eyqXa, ez01r, ew7hd, eb6Gh, eQ1wJ, ehs9g, etqmG,
+	eYen5, ewOPG,
+	e2E91, eyQwD, eaHdX,
+	eEx6e, epkWk,
+	eokKG,
+	eOqUk,
+	ewSrD,
+	e1cLG, eqrmx,
+	ee6EV,
+	eRAz1, eiRLe, ensKs,
+	eenKP, e03XH,
+	ekgyJ, exJZq, eBpG3,
+	eEzSi, eXfDJ,
+	eyWfr,
+	e7RpJ,
+	e4ctk, em1Fe,
+	eYN2U,
+	eatap, e3KQQ, epOIN, eOfH0, eJILx, ecKIG,
+	eowxm, eRBAR,
+	eF0Mf,
+	eC2qU, e0GVa, eg6Za, eHF11, eJiLH, e60mJ,
+	efA2P, ehfEN, eBcWc,
+	eURJP,
+	eP9nN, eIID5,
+	erJZg,
+	eBASC, ePn4O, eIhTZ,
+	ewCCn, eZsug,
+	e4MDe,
+	eTzCe, eVd9K,
+	eeavE,
+	eC4dX, e34TV, eostY, ejV6F, eLqo0, eN29j, eSz0i, ePgX8, eKfeF, eb0Y0, eTJqb, eC5ME, e0d8u, eDUbp, eUTcB, ePM7G, edCG5, exdjJ,
+	ewNu6, ewhIv,
+	eVg3J,
+	eugC4,
+	eTbYW,
+	e6OpP, eCuHb, elKTE, e2rT3, eFRBR,
+	e4x8y,
+	eVjsI, ew8rw, eq2kD, eFn9l,
+	elzb0, erSK7,
+	eZPOb,
+	eNym0, eY5eV, esr3K,
+	eyvWo, ewzSU, eFHvJ, eZ9Be, eW6Bt,
+	elcYl, emtSV,
+	eX583, eTT2t, e5PwV, e0GkZ,
+	e2dqY, eqaDc, e4RMY, eCjGS, ehd42,
+	eUzHn, e76ta, ew5eK, eUNO6, ez7yi, esHIO, e5nVc,
+	eJ1NG, ecfql, elltZ, egH5z,
+	eCyYf,
+	eg5X9, eXFF0,
+	eyIQm,
+	evi3y, epolU, emwLq, e2lEL, ek5XY,
+	em37i,
+	eRG6j,
+	eCV3x, eQZh5, elMMF,
+	eDVdS,
+	e4tRs,
+	eSYLq, eF5tG, ee1CI,
+	evLQQ,
+	eMmM5,
+	eQX3D, eFpqP, evxio, eyLNS, ekZEH, e2Dk5,
+	erAN2,
+	emxgq,
+	ed3Lk, epzpp, eEpM5,
+	e02f6, eYrEQ, e8pFL,
+	eBFmp, e9mj8, ehGTJ, epXCA, efJmZ, eNMt5,
+	e3CQq, e46IC, ezdWh, eXw9S,
+	eJl0V, eWnP4, eAEUB, eR9TN, etflG, evJxX, eqtiD,
+	e97ng, ea0Ey,
+	epXwX,
+	euw5p,
+	e77dO, eurnp,
+	ejLMz,
+	ejpWd,
+	ekASI, ebxbw, egWpW,
+	eWdo4, eFMKV,
+	emAaW,
+	egxbl, evcCw, eWB2L, eJXhT, eJZCe, eO2Hu,
+	ethdA, eLYJY,
+	e8JqK, eJvME, e6iJB,
+	escUF, eGyuH,
+	eQWki,
+	esaIu, e2DOw,
+	emamM,
+	evfl4, epbnY, eC4bL, e1Z9q, eavX2, efIpR, ehkQY,
+	eqd8V, eaYy3,
+	emYG3, eIHUl, eAkjg, ejrzn, ehnjz, ei1bR,
+	e59vt, edTAn,
+	eXcmR,
+	eqN8f, ed6Y6, eLnfO, eopC9, eagKR, eSIaL, eXfYX, eGehW, eC9sk,
+	eQM5o, eRkAg,
+	eEjxI, ewRYi, eFVs6, elioW, eqcUw, eiX43, eoCkE, ex1yn, ee5mz,
+	elQiN, e2D3f, eyZTL, eBEC9, exP2E, ehykW, e5ClS,
+	exBzc, eL7bS,
+	eJrLe, eTa0f, ewr2h,
+	eyPqy, eL8ix,
+	edmj3,
+	eKcXo, emRjd,
+	e0Cdq,
+	eFbX9, eDtlP, ejyyd, eYqZP, eIMq9, e9DUU, ehzMX, eMaWP, ecnS4, eJvzf,
+	eski3, ebPkl,
+	ezBL2, edI5e, eQmsY,
+	eiAZh, eJxco,
+	eV9Ip, ewjcd, ekP3c, erHFP, eDqKn, eJ3Kz,
+	ePvwu,
+	eX0Kk,
+	ePYO1, e4EVV, e1Fsx, egdcF,
+	e5can, ewCdN,
+	eXyII, efoQn, em99x, eLZrw, eS6Fw, esG78,
+	eQCYN, eeflN, eGPEL,
+	efxNo, e3IMo,
+	eT8Xy,
+	ekCFx, e63Cj,
+	eXqRf, eJxJj, eGnxe,
+	ek67o, eGqfY,
+	eJt0b,
+	ehOUU, eLlpJ, eQsgA, eazb5, eSJWy, eT9K4,
+	eEAt2, eni7p,
+	ezWZ8,
+	eX5ad, eTokM,
+	eNAQ7,
+	eM1HZ, eVhGa, ez3h2, ed2Jd, e2msg, ehv5Z, e2bbS, ePPgq, eJWoL, enqOj, eROlK,
+	eolzw,
+	e5NcX,
+	evunP, eYgrR, ezgDS, ePVt0,
+	eWtiW,
+	egfo9,
+	eYhvA,
+	e52MA,
+	e2CRi, e9T8H,
+	eD4Zw,
+	e6kPL, e8jrR,
+	eYbL3, eBDMx, ebznu, eJ8uK,
+	ene5o, eeMDw,
+	euRWe, eNJwV, eMBY4, emESk,
+	e9qjv,
+	eIbAw, eqpn2, e1yyt,
+	e7Nz3, eoCJG, eKbij,
+	exp9Z, eUTWI,
+	eT6di,
+	eMSeA, ewP4q, eSSgX, eLSAx, eGZ3u, eQoku, eZunP, e5IGd, efbEm, eHgWb, exRMP,
+	eiZAY, eE2of,
+	eXMuF, eGYSZ,
+	ePsDo,
+	e0a0b, eCqnO, egyed,
+	eUSGT,
+	ezEZe, ejTxm,
+	eCCH1,
+	eYQKY, eKPyt, er2We, eGYTC, eD86I,
+	exJBd, evyGl,
+	eOeOW,
+	e8AwC, eC1Gl,
+	e5fqj, eitSt, eSF18,
+	eHIGK, eqY8c, eAtDH, e5t0q, e8q0Y,
+	eFoHw, eL1R9,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eVX4w,
+	eai2q, eHptE, eK0wg, eUzeV, egiOP, ecRiJ, egNDt, eELaK, e7bmP, emE22, eZH7o,
+	eTLwf,
+	ekwji, evaXk, eJ4jk,
+	e7epz,
+	ezerf, eO36j, eezsg,
+	ec1eE,
+	eyc3F,
+	esDom, eMSDL, eTjjU, eMdqT,
+	eYDek,
+	eKPNi,
+	eLKez,
+	eXm6n, eSpp7, e2AUy, e2TWo,
+	eivkq,
+	eOkKV, emGb8,
+	eibp4,
+	e1yfl,
+	eFjQp,
+	ecsaa,
+	eZ1OL,
+	eWqUh,
+	eOfYK, ed9Ix, eD5fK, ePlHw,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eRTRn,
+	edE6h,
+	enhvv,
+	eAbFA,
+	eSIMo,
+	eRffN, ezhAZ, eb5dL,
+	e8Mo8, ep4wZ,
+	ecxT6,
+	epxVV, eDEc9,
+	eq6Vb,
+	eVLT3, ezP50, eM04y, eTrIp, eoPWc, eVZeZ, ee6sh,
+	ewGSz, eckhy,
+	em5uy,
+	eUa28, eG7k2,
+	eQDd5,
+	eAHDd,
+	eUIPL,
+	eSKUx, e7yIt, eXapV, eSSGf, ebfS3,
+	esIjh, efYuv, eoViL, ejVoy, ecGpD, e9uKv,
+	ewIrm, eXUhJ, eq3xD,
+	eJQf0, eeLhv, egsNP, eZaaH, eKUT3,
+	ezZFY, eXHv5, e7a7s,
+	ew7St, eS5O7, eibD1, ewWOO, eP3Zq, ekkTq, eVnum, eaTjE, eEMNs, eEbRh,
+	eQKa5, ehsEr, eBlVa, ejenc,
+	eitzh, ef8B0, eGbz8, eDhbW, eZaFg,
+	eU0Ph, eYtgQ, ehUzI, eToOj, e5nkY, eE1sr, epvZ4, eYYkM,
+	erznB, e0Zr6, eonvU, eaNqc,
+	evvU4, exQoa, eGDzH, e3Oxt, elt14, eZnPN, eJhRx, euvgW, eRYuT, eumR1,
+	eX167, euKYN, e198m, eb0Gf, eERO0, e1V8e, eWkzV, eTrBj, eRyOL, etNPU, eAIKT, eOhJV, ecHRb, evt0a, ex65R, eNtk6,
+	eiuog, eAehx, eRRrg, ejtZF,
+	eHP1B, ezRLF, eRADm, e1qbh, eZbzN,
+	exq6v, eY2d9, ecfAh, e3XJe, eTEQo, eZ2T1, e5wqu,
+	eZ95E, eC0Vj, eEDu6, eaNGD, etSAJ, eR5eU, egsj1, edh1n, edazs, eiFVA, eYLiV, e8fwk, ekm0H, eFpGt,
+	euGCx, eCay1, e7OQi, emA4k,
+	ekvyZ, eDCBe, eGr4t, eOYYF, exPph, eck2P, empWs,
+	e7oqe, eMyom, eCHpu, emcRy, eDF9I,
+	eOdaG, eSCbQ, eKfCc, enkgR, eSEAE, e6ZJX, eBmBD, eXMCO, eYR18, e1PEa, e5H3X, eK0bH, ebkPQ, eQot4, eeX8m, e1nsk,
+	eoBZt, eFPj3, eR03i,
+	eW2lg, eDWNA, eK1Iv, eHiW4, e0clm, eqzg6, essgA, eQgPd, eHvIV,
+	eFNsz, epYqW, eBtPE, eXkZV, e4QCu,
+	emE1z, e3Y7A, e6zDJ, etfYm, etFg7, eb3xl,
+	eeGTI, eULqW, eEcYe, eCF7X,
+	eChTS, epxmb, e266z, eNDVo, eawxL, eJLi6, eg1OW, eBiqw, ewVV4,
+	eVQcC, eZ1af,
+	eWPe6, e6ZXW, ePpeF, em9tH, eLoaQ, ezFum,
+	ekkeJ, eG7UW, e5ZJ2, e4lma, egvBX,
+	egebX, eSBO4, exX4j, eOdCq, eHy3e, eXbkr, eCiZj, eWr9Z,
+	eIzrc,
+	eYsMO, eruZT, eZZfu,
+	ejooB, eRmcm,
+	edgib, eTRxL, eGKUP, eOsrh, eI7OD, eifSw, e2B0B, elZsJ,
+	enutu, eZHue,
+	e86n0, eLXpF, ewgxn, epau1,
+	ehhSo, ejyBJ,
+	eEIBn, exfe3, exhBX, e8jVf,
+	ewlUT, eJ6l3, eJzPM,
+	eF1pC, ekME3, eWv1X, eFrYs,
+	erPZB, e4Xbh, eiWal,
+	ej4kK, eEmSc, eMj4o, ehmux, ex9kp, eTct8,
+	eMsiz,
+	epSOa, ekHCb,
+	e4PRT, ew7bu,
+	eUfZ6, eAxye, eC1gX, eE6KO, eicp4, ecptN, eXNIm, e8LqK, elKWs, eiVYi, eS3se, e5vwd, efI3c, eUgr3, eJjIO,
+	esHRF,
+	e7rmW, etr87,
+	eFMQN, emJrW, eEYC5,
+	elbbq, eMftX, eLnZX, eHOZp, ebM1f, eHtwR,
+	ehZU2, e9PyO,
+	eW0wo, etBLZ, eJa8k, eCRUP,
+	eKxFh, esOUZ,
+	ejUfn, eUUIL, ewsjj, eqFKQ, eMhXr, ekq9t, ez6Bb, eSI0o, eRyFo, ewXQ7, eXsfy, e2eYD,
+	e8nHK, eCm9n,
+	ecHu9, efXCK, egPo7, eHdAX, ewgRT, ePJKT,
+	e6UMW, ehXiq, eC0eD,
+	ebPmT, egfOS, eZFHg, eA78w, et7Be, ewz6d, eZJEY, eax4D,
+	eWon8, e3ZDb,
+	eBEfQ, e9SFZ, eXJJs, edBk3, eoCjZ, eK6pm, euAFL, ecMDT, eANPB, euoDL, eGeUn, eae9T,
+	eYUF7,
+	eKV47, e7lqv,
+	eVynE, euJWk,
+	e0IKU, e99JS, eU1Uh, eRUK1, ea84H, ekHOS,
+	eENzC, euE44, eql2Z,
+	eDzn7, eYyKd, eE3Kc, eErZN, e7zKA, eXjJB, eSZWx, eEJn0,
+	e4jaZ, e5lHN,
+	eFS2j, ewox6, ej9Hg, eIRDe, eh8A6, ePgMu, ehv0v, ecmQH, eP8wM, e86yE,
+	egsIJ, ehmXI,
+	eU06f, epv4a, eTU0z, eKwpM,
+	e3xci,
+	eSMUQ, e9SkJ,
+	e8AI2, ekH41,
+	egHQ8, eBqxu, e2Chh, epIeT, eM1E0,
+	eduVE,
+	e5yQ1, ejEaa,
+	enStW, eqxv4, eEsV0,
+	eApxJ, eznR2, e7cTW,
+	ejDqJ, ehDrj, eYeZt,
+	efvE9, eXlbS, eQGtQ,
+	evRXD, eBBcX, eZhYk, eos80, ebfPY,
+	ebKie, epaqz, eSt4N,
+	eV7wp, eEJJs, emISw, enjp7, eigYg, eqUp5,
+	eMNJs, eKf5d, eG8R2, emsFI, eyxnr,
+	e8ajk, esiRq, eSfHV, eHfrg, el8dV,
+	eXUts, eFzDe, eD5gE,
+	e4T6v, eDgPQ, eARkL, e71k5, ebwU0,
+	e17v7, e0P0W, evFTt,
+	egbH0, eL7fc, eEg9v, et6mJ, eYT0l, eNq7Z,
+	eOFVG, e9R2w, eLZdo, eZS6i, eMNAM,
+	eWzOu, eO9zP, emrlw, eEnvl, e0daZ,
+	esIAj, eS1fQ, eVk4Z,
+	eMKLA, ePC5I, eJ2qi, eWLoy, eTOHz, esIqK,
+	eM5gS, eE2RM, eoSxs,
+	eaHEg, eSJEi, eoJHp, ewMZN, e4PZf, eYKH1,
+	e5XRF, eo6jV, eucp5,
+	ecvCw, enQu2, e6JUW, ecD0q, e4Oe0,
+	eb8gp, e8Xzc, e65w0,
+	emCG8, eTc1U, eXOoq, eCVd6, et6Lm, eofYT,
+	es4SA, e84lz, e9ZrM, e58iU, eMINj,
+	eiQev, egHjL, eVrsV, eluys, eWukw, eEcBK,
+	ePcQM, eNnht, eSrb7,
+	eoMIc, ex8CA, eKbw4, ei4J8, e0wt0,
+	exjhO, eG9Nz, e7Gb3,
+	ezQv7, e4Y7O, epP9N, eXZRO, etOL3, e0SS2,
+	ehUlw, ej77K, eGKim, ermVY,
+	e7qdl, eMQ07, eUG1d, eRtfD, eTPVZ, etfRe, eaVc3,
+	eLSBK, ePU7T, e2KGv, eB1Pg, enHN0, eB499,
+	eGyWW, eCfHz, e72lS, ezLxJ, eL8Sm,
+	eETSN, ezzSA, e0uP3, e7jAA,
+	etDIe, e3xOi, eT6X0, eCChW, exFmL,
+	e71Uj, e8kvc, eiMBp,
+	e0Bd1, elUGb, euVMU, enWD1, e0RvC,
+	eWv83, eH9v1, evsB7,
+	eUdLs, eIM3e, e2jRA, e6WlD, eWoTB, e2iJc,
+	eROzl, etNeJ, eIxWz, e3Ndf, ewvAD,
+	enFHn, e8bn3, eRHl1, eA1d5, eZdwP, exW8x,
+	eCr5z, eP62Z, enR7L,
+	eCBiG, ePVeU, eofW4,
+	eTi9s, eftkk, eRDoj,
+	enCQb, eqqfE, el7Y9, eI8Kw, eMoFZ, ehn92,
+	esDUd, egkJe, eV53p,
+	enQOk, ehv38, einwN, eUOXa, eE94U,
+	e2Mtd, e3FZ9, eH24d, escFo, e5Gpc, eSFzh,
+	esp4g, edpH2, e79RD,
+	eNLnr, e9JEs, efCdw, e9n3W, eoFFg,
+	egCvh, e2mRL,
+	eM9xD, eHECg, eND6K, ep0Ik, eiSQ8, ebFZW,
+	eMGl2, exufo, eM4ll,
+	eg1kQ, eCgdT, e2djm, efokw, eIoBm,
+	eibBv, escNp,
+	eZsVd, eUOMG, eWyIm, e9fHM,
+	eLUhM, e0Lkt, e0L5S, e9tum, enhvJ, enlNZ, esPWO, eiJBZ,
+	eehHu, epzPf, epENV,
+	eMtFv, eSZ4n, eiWss, ek32i, eXdWg, ee0cc,
+	eWGyt, ewWnq, esA8P,
+	eRFXv, erWUO, eD1lU, eCvtY, evI2r,
+	eDya4, eB9CX, en1Yv, eB4w9, eSVNy,
+	esV1d, eN8it, elWam, eeBKJ, eUEK6,
+	ezdtO, eGt0j, ezTwP, eKFGO, e5pP9,
+	ehdjQ, eTXID, eLwzb, eudbl, eHAmT,
+	eU4tk, edxe1, ewqok, ent7q, ePMWL, eY9wc,
+	ehTxW, ecWhG,
+	eq0Qz, eCKkS, eKHuR,
+	eaop1, eM8Fu, euWax, egcej, eZd9B,
+	ecisA, e1RGT, ehCRG, edidy, eoZMJ, eN3j6,
+	ecUGw, eNTtp, e0KYV,
+	e5CTE, e6sq9, ePjqZ,
+	eFnX5, eZnVD, ebPDD,
+	eyILL, e5cbd, ehaPN, el4FD, eueEQ, eMzfL,
+	eoDle, e7QVC, eT3VC, eLXu8, etP8t, ezIUI,
+	eL4HL, emuy2, ePazZ, eTELZ, ePO4f, eFaU6, eKuv0, eAOs2,
+	eUseI, e2StZ, ehjfB, eJig6, eOwP1, e5Sgt,
+	epeTS, e1Jb4, ejsVP, eKYc0, e5I1R, eOs4G, eRYpm, e9835,
+	ehSGw, eInC0, eIJpK,
+	eFn6n, ejydU, el532, e3fLs,
+	erkoP, endSj,
+	eSzhe, e1NRc, et54h, e7Aqj, eGHPR, e0Mpl, eqjp6, eSjDM, eTd56, eEcTL, edCVA, e6GrX, e2VbS, eCSct, eyUye, eD7CU, e00OT,
+	e3d78, eNFbD, eBQ0i,
+	e9Dzm, eJYWd, edkgi, eeXZ8, eDURj, eZIE7, eAZMa, eaxhg,
+	euinN, eZn60, e2kzv, el1zT, eoz9i, e8ZeK, eW2Ru, e8OpQ, eSKsF, e7lDD, eODas, e3ULt, eFOC6,
+	eV3xK, eGsZm, eieG1, eC4db, eqaji, ek37u, egI9i, e9LCk, ebtpR, eUmiA, eGMGL, e70Yv, eOPIx, e5evI, eLHnO, eUUEP, enUET, eF5iV, egJ2i, eKKMa, eLWAH,
+	eZcTR, ek9yf, eFh2w, e9Wct, evN2x, eeljf, eW7LY,
+	ehziH, eEg4t, eFgCk, ezzSQ, eH2B8, eBMyX, eNmx4, eRgP0, ehyNG,
+	e7FHd, ekJik, eOhA6, eeafI, enuA5, eoDHL, eyGoT, ezflI,
+	elJiO, eN2SM,
+	euLFl, eIcxp, eleJ6, e2rB2, eOIji, eL5iS, e4R1N, eBZ2i, eUppm, eKyAH, ei6SI, eIygS,
+	e52QG, ejkja,
+	ePefZ, efN3k, ecrUj, eHSZa, eortf, eYExf, ecfsh, eMr3R, eFydh, eEH7H,
+	eQasT, eu8zu, eB4Qm, eqvlw,
+	eKmZg, eYvqu, efsbI, e0uVc, ehrLS, eltZf, ekpDq, eVGKr, eTrLO, e8tL3, eDO14,
+	eRNPP, esuZA, enYep, ebcGg,
+	epRj5, e0Zcz, eWwBa, eX3aT, evgvF, eairU, eYEv5, eeAkt, ebAEV, eGlXU, ehZ1V, enXhD, emPNI,
+	eYUS8, eb5Pf,
+	e9cN2, eDnDD, ej1hG, erDie, eT0pl, e2l81, eCILi, e4J2x, eso4Q, e5nk4, e1GEa, eP97x, ewpaW, eBB7k,
+	ey7yh, eURSc,
+	ezo99, erwVC, eGMrL, ee2W4, eIOuU, e9ErJ, eun4l, eZZOf, eG8h1, eEjNo, eaP2H, egptv, egFvC,
+	e14W1, e2646,
+	eKuMF, eDRWq,
+	epTqj, ephGG, ezE9W,
+	ev4nt, e82in, eypBC,
+	eAUN3, e5B8B, eiUvQ, eNcMN,
+	e3Onr, eESIu, ebr41,
+	emSMU, egMGZ, eUmCb, ePPeO,
+	ebuX3, eS4ow, ejjct,
+	epEHU, eGpRT, eXEHV, eMaVM,
+	eRlpI, eY6QZ,
+	eh17f, effnY,
+	egDs2, eIXmV,
+	em7PE, euew4,
+	eSJ17, eOscJ,
+	eKmBd, eENDl,
+	enSxv, eB0nq,
+	e2ayR, ec9Sn,
+	eo9r5, eeaXU,
+	eKOGP, eWEqC,
+	ey53i, eqPkG, eOqLF,
+	egxTR, e2PrH, ei4Sr, e1COi, eNCQm, eZ42w, eoThk,
+	eHpCO, eRXzc, eeLaW,
+	eejn4,
+	eHL0K, etqNI, eK3Vp,
+	epciD,
+	eJniy, eozd6, eonvl, e9NnT, eNQ4n, echBP, eQrAo, edaC5,
+	ePmKM, e9bRZ, eAgV7, eSdcO,
+	eEjcM, e01vx, e9uEf, ergWA, emgR7, eafUh, edZvX,
+	e0IwM, eX88P, eytYf, eh0QR, edm5a, eNlgL, eFKE5, eUEG7, ess9H, e5szt, e1L9V, ev9Xv, eWXdh, e2bkk, eZg4z,
+	eGUDL, e7kl5, eSSna, e6fqB, edWSk, eMosY, eYGRT, ey9Wf, eZeee,
+	eCg8f, eV89c, eweDn, eqHM0, eGCnL, eydG4, e6ZmR, eLZ0d, eN4DM, etTuT, eucJU, evge5, eyGw8, ecxAi, ehM8p, e6pH7, eD9m3, elFFD, e5un3,
+	edVBw, eibR0, e1ZBm, eVksS, eykVp, e5z3W, e2CC0, e50uY, eVMMN,
+	eBiHe, eN3QG, ejJTc, eUpGX, eINVY, etjaA, eKnLX, e4mks, e1wyR, enYuW, ezrhN, edLJ8, ee9hz,
+	eXBgd, eLUB2, eiP5S, ecVHA,
+	eON33, eQC52, eR5aN, edwh9, ecAXe,
+	eKfTZ, ewAL5, eTWMc,
+	eomul, eewhs, eyJfn, ekuFn, ekEpK, eY5qm,
+	e0KUm, eFoqH, e6i9J, egfdk, e4xW2, exqJS, eNTGB, e1de4, eWdZX, eHmuc, e6aOK, enKBX,
+	eGfdJ, e5Ffm, ekde0, e7Kmy, ekxlS, e2zad, ebylv, ec1ei, eNZ7S, ejJMu, eZcQH, eWdJk, ec2Wm, eYPJT, ek4EQ,
+	eC1zz, eDEIx, e6iAu, esbXM,
+	e0d6B, eTFFw, eg2rf, ek3Kg, eFQkO, eLPsw, ecGYC, eZMzq, eahrC,
+	e6a8T, ePb13, ejpuo,
+	em8xa, e6gLl, e80m8, eI4Hg, e6dp3, e9Pqw smithy.SchemaExtensions
+
+var iYBlC = n("AssociateOriginationIdentity")
+var igaoJ = n("AssociateProtectConfiguration")
+var ivx2D = n("CarrierLookup")
+var i7FNA = n("CreateConfigurationSet")
+var izliH = n("CreateEventDestination")
+var izKUX = n("CreateNotifyConfiguration")
+var i3KrP = n("CreateOptOutList")
+var ittrI = n("CreatePool")
+var iotUR = n("CreateProtectConfiguration")
+var iNOO8 = n("CreateRcsAgent")
+var i3sls = n("CreateRegistration")
+var iNQ55 = n("CreateRegistrationAssociation")
+var if9nD = n("CreateRegistrationAttachment")
+var isuLs = n("CreateRegistrationVersion")
+var i4Q0u = n("CreateVerifiedDestinationNumber")
+var iPaWN = n("DeleteAccountDefaultProtectConfiguration")
+var in5re = n("DeleteConfigurationSet")
+var i3YKq = n("DeleteDefaultMessageType")
+var i77yq = n("DeleteDefaultSenderId")
+var iCcU4 = n("DeleteEventDestination")
+var i5xJA = n("DeleteKeyword")
+var iTlEl = n("DeleteMediaMessageSpendLimitOverride")
+var iPjBw = n("DeleteNotifyConfiguration")
+var iyjC8 = n("DeleteNotifyMessageSpendLimitOverride")
+var iw6TK = n("DeleteOptedOutNumber")
+var iu85J = n("DeleteOptOutList")
+var i72cB = n("DeletePool")
+var iLCtm = n("DeleteProtectConfiguration")
+var iKEWr = n("DeleteProtectConfigurationRuleSetNumberOverride")
+var i2hWr = n("DeleteRcsAgent")
+var ig15r = n("DeleteRcsMessageSpendLimitOverride")
+var i5m5t = n("DeleteRegistration")
+var ifHEM = n("DeleteRegistrationAttachment")
+var iM0GS = n("DeleteRegistrationFieldValue")
+var i3kzo = n("DeleteResourcePolicy")
+var ibgSN = n("DeleteTextMessageSpendLimitOverride")
+var izuDf = n("DeleteVerifiedDestinationNumber")
+var if7pT = n("DeleteVoiceMessageSpendLimitOverride")
+var iKtYk = n("DescribeAccountAttributes")
+var iEVej = n("DescribeAccountLimits")
+var iBDXA = n("DescribeConfigurationSets")
+var ib9Ix = n("DescribeKeywords")
+var i1KiA = n("DescribeNotifyConfigurations")
+var istIt = n("DescribeNotifyTemplates")
+var idJBh = n("DescribeOptedOutNumbers")
+var inRAD = n("DescribeOptOutLists")
+var i6CW8 = n("DescribePhoneNumbers")
+var iT0Sk = n("DescribePools")
+var iAGtk = n("DescribeProtectConfigurations")
+var iQzi5 = n("DescribeRcsAgentCountryLaunchStatus")
+var i2lW3 = n("DescribeRcsAgents")
+var izJej = n("DescribeRegistrationAttachments")
+var i409o = n("DescribeRegistrationFieldDefinitions")
+var iQRhz = n("DescribeRegistrationFieldValues")
+var iE0LE = n("DescribeRegistrations")
+var ihOF9 = n("DescribeRegistrationSectionDefinitions")
+var izCQA = n("DescribeRegistrationTypeDefinitions")
+var iJcuY = n("DescribeRegistrationVersions")
+var ilv3T = n("DescribeSenderIds")
+var irKM1 = n("DescribeSpendLimits")
+var iR622 = n("DescribeVerifiedDestinationNumbers")
+var i0cMn = n("DisassociateOriginationIdentity")
+var ifsh6 = n("DisassociateProtectConfiguration")
+var i3sqV = n("DiscardRegistrationVersion")
+var inqjq = n("GetProtectConfigurationCountryRuleSet")
+var ibnaL = n("GetResourcePolicy")
+var i4Pq3 = n("ListAvailablePhoneNumbers")
+var izjn1 = n("ListNotifyCountries")
+var iQrSv = n("ListPoolOriginationIdentities")
+var i74Cq = n("ListProtectConfigurationRuleSetNumberOverrides")
+var i8t5l = n("ListRegistrationAssociations")
+var iM9Sf = n("ListTagsForResource")
+var iUKrt = n("PutKeyword")
+var i1HVv = n("PutMessageFeedback")
+var i0OGh = n("PutOptedOutNumber")
+var i3J1y = n("PutProtectConfigurationRuleSetNumberOverride")
+var inleO = n("PutRegistrationFieldValue")
+var ioTjO = n("PutResourcePolicy")
+var iRKc9 = n("ReleasePhoneNumber")
+var i67Df = n("ReleaseSenderId")
+var iiaxh = n("RequestPhoneNumber")
+var iFtJX = n("RequestSenderId")
+var iuTOG = n("SendDestinationNumberVerificationCode")
+var iMeil = n("SendMediaMessage")
+var ik6Va = n("SendNotifyTextMessage")
+var iE8yZ = n("SendNotifyVoiceMessage")
+var iRryA = n("SendRcsMessage")
+var ivoNf = n("SendTextMessage")
+var iILTl = n("SendVoiceMessage")
+var iWTK4 = n("SetAccountDefaultProtectConfiguration")
+var iL1Fg = n("SetDefaultMessageFeedbackEnabled")
+var iH0Fc = n("SetDefaultMessageType")
+var i8aes = n("SetDefaultSenderId")
+var i3bUT = n("SetMediaMessageSpendLimitOverride")
+var iRQ0s = n("SetNotifyMessageSpendLimitOverride")
+var ijYNs = n("SetRcsMessageSpendLimitOverride")
+var iOGQZ = n("SetTextMessageSpendLimitOverride")
+var ieFgz = n("SetVoiceMessageSpendLimitOverride")
+var i4Iv9 = n("SubmitRegistrationVersion")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iVBw1 = n("UpdateEventDestination")
+var iii9s = n("UpdateNotifyConfiguration")
+var iEKYz = n("UpdatePhoneNumber")
+var ilSBa = n("UpdatePool")
+var iQGRk = n("UpdateProtectConfiguration")
+var iUy8Z = n("UpdateProtectConfigurationCountryRuleSet")
+var ia9Hr = n("UpdateRcsAgent")
+var imMjf = n("UpdateSenderId")
+var iIqen = n("VerifyDestinationNumber")
+var ipmV1 = n("PinpointSMSVoiceV2")
+var irhKV = n("AccessDeniedException")
+var iBzHt = n("AccessDeniedExceptionReason")
+var i5hKu = n("AccountAttribute")
+var ikUPA = n("AccountAttributeList")
+var iztIA = n("AccountAttributeName")
+var iMhXI = n("AccountLimit")
+var io5MM = n("AccountLimitList")
+var iD9KH = n("AccountLimitName")
+var i5dau = n("AmazonResourceName")
+var iFxoi = n("AttachmentBody")
+var iNPn5 = n("AttachmentStatus")
+var iBf6U = n("AttachmentUploadErrorReason")
+var iP5ra = n("AttachmentUrl")
+var iWaAR = n("AvailablePhoneNumberList")
+var i2OW1 = n("CarrierLookupInputPhoneNumberType")
+var i5CPq = n("CarrierStatus")
+var iuAIM = n("CarrierStatusInformation")
+var iJLT4 = n("CarrierStatusInformationList")
+var iMQq9 = n("ClientToken")
+var ibqg9 = n("CloudWatchLogsDestination")
+var i2tsv = n("ConditionalBehavior")
+var ibzGB = n("ConditionalFieldBehavior")
+var ihbBk = n("ConditionalRule")
+var iz79O = n("ConditionalRuleList")
+var iPTjU = n("ConditionalValidation")
+var iNz3L = n("ConditionOperator")
+var ivFwt = n("ConditionValue")
+var iTXTq = n("ConditionValueList")
+var iTd1d = n("ConfigurationSetFilter")
+var idZj8 = n("ConfigurationSetFilterList")
+var ivY4H = n("ConfigurationSetFilterName")
+var iGHQP = n("ConfigurationSetInformation")
+var ibGb3 = n("ConfigurationSetInformationList")
+var imrqU = n("ConfigurationSetName")
+var i04S3 = n("ConfigurationSetNameList")
+var iHD1o = n("ConfigurationSetNameOrArn")
+var irXRE = n("ConflictException")
+var ic6YZ = n("ConflictExceptionReason")
+var iaoOx = n("ContextKey")
+var iWcAG = n("ContextMap")
+var iIH7y = n("ContextValue")
+var iWUZq = n("CountryLaunchStatus")
+var ia8h0 = n("CountryLaunchStatusFilter")
+var iTzlm = n("CountryLaunchStatusFilterList")
+var iXKqY = n("CountryLaunchStatusFilterName")
+var ih83B = n("CountryLaunchStatusInformation")
+var igNfW = n("CountryLaunchStatusInformationList")
+var iparQ = n("DeliveryStreamArn")
+var i6eOx = n("DestinationCountryParameterKey")
+var iJfke = n("DestinationCountryParameters")
+var iA59D = n("DestinationCountryParameterValue")
+var iV6IT = n("DestinationPhoneNumberList")
+var iN2Fp = n("DialingCountryCodeType")
+var ifi67 = n("E164PhoneNumberType")
+var iYKp9 = n("EventDestination")
+var i7XUi = n("EventDestinationList")
+var i4TDP = n("EventDestinationName")
+var iCB9J = n("EventType")
+var iRZSi = n("EventTypeList")
+var iq4Bx = n("FieldCondition")
+var iA6YU = n("FieldConditionList")
+var iK3xR = n("FieldPath")
+var itqA5 = n("FieldPathList")
+var if4PL = n("FieldRequirement")
+var iif2j = n("FieldType")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
+var iXW48 = n("IamRoleArn")
+var iPUeY = n("IamRoleArnOrUnset")
+var iw1MU = n("InternalServerException")
+var i5sVj = n("IsoCountryCode")
+var ib9fv = n("IsoCountryCodeList")
+var i9TWb = n("Keyword")
+var ibiIy = n("KeywordAction")
+var ijcVX = n("KeywordFilter")
+var iB0hx = n("KeywordFilterList")
+var iCDpm = n("KeywordFilterName")
+var i2Bhq = n("KeywordInformation")
+var ipAvk = n("KeywordInformationList")
+var iCia0 = n("KeywordList")
+var ikJ7E = n("KeywordMessage")
+var inxab = n("KinesisFirehoseDestination")
+var ivN3g = n("LanguageCode")
+var ij6x9 = n("ListAvailablePhoneNumbersMaxResults")
+var iXT7W = n("ListProtectConfigurationRuleSetNumberOverrideFilter")
+var i99Z9 = n("LogGroupArn")
+var iaEYW = n("LongMap")
+var iPh18 = n("MaxPrice")
+var iXYwW = n("MaxResults")
+var i0E53 = n("MCCType")
+var iZCkn = n("MediaMessageOriginationIdentity")
+var iN79H = n("MediaUrlList")
+var iA3US = n("MediaUrlValue")
+var idCbh = n("MessageFeedbackStatus")
+var i52jg = n("MessageId")
+var iWcDz = n("MessageType")
+var i778y = n("MessageTypeList")
+var i4SAp = n("MessagingLimits")
+var i6gTN = n("MNCType")
+var iNKFJ = n("MonthlyLimit")
+var iEW8R = n("NextToken")
+var igHNk = n("NonEmptyTagList")
+var i54sx = n("NotifyConfigurationArn")
+var iuC2W = n("NotifyConfigurationDisplayName")
+var icTa1 = n("NotifyConfigurationFilter")
+var iSNCu = n("NotifyConfigurationFilterList")
+var izx2A = n("NotifyConfigurationFilterName")
+var iho7q = n("NotifyConfigurationId")
+var i5rKW = n("NotifyConfigurationIdList")
+var izHNy = n("NotifyConfigurationIdOrArn")
+var iWDSk = n("NotifyConfigurationInformation")
+var i6rN9 = n("NotifyConfigurationInformationList")
+var iPOnM = n("NotifyConfigurationStatus")
+var igjfD = n("NotifyConfigurationTier")
+var iUpPe = n("NotifyConfigurationTierList")
+var iM1QR = n("NotifyConfigurationUseCase")
+var i3PKO = n("NotifyCountryInformation")
+var isajJ = n("NotifyCountryInformationList")
+var iAZbl = n("NotifyEnabledChannelsList")
+var iC7Z5 = n("NotifyLanguageCode")
+var ip0AA = n("NotifyPoolIdOrUnset")
+var iMsxO = n("NotifyTemplateFilter")
+var iDPrZ = n("NotifyTemplateFilterList")
+var ipFir = n("NotifyTemplateFilterName")
+var iLZLr = n("NotifyTemplateId")
+var ixowx = n("NotifyTemplateIdList")
+var iq0KB = n("NotifyTemplateInformation")
+var iSC7X = n("NotifyTemplateInformationList")
+var ie69J = n("NotifyTemplateStatus")
+var i9FsG = n("NotifyTemplateType")
+var ihrRS = n("NotifyTemplateVersion")
+var iDKhW = n("NotifyTierList")
+var irgyx = n("NotifyUseCaseList")
+var iOtCK = n("NumberCapability")
+var iYYaA = n("NumberCapabilityList")
+var iNp2v = n("NumberFilterList")
+var i9SgN = n("NumberFilterValue")
+var iQPQL = n("NumberPreferenceItem")
+var isMPM = n("NumberPreferenceList")
+var ipmoB = n("NumberStatus")
+var i05sj = n("NumberType")
+var inJr6 = n("OptedOutFilter")
+var i0QMH = n("OptedOutFilterList")
+var iHUGo = n("OptedOutFilterName")
+var iu5nX = n("OptedOutNumberInformation")
+var i1dZD = n("OptedOutNumberInformationList")
+var ilhGD = n("OptedOutNumberList")
+var iq6B6 = n("OptOutListInformation")
+var iofqM = n("OptOutListInformationList")
+var ihSpl = n("OptOutListName")
+var iSoKD = n("OptOutListNameList")
+var iexHf = n("OptOutListNameOrArn")
+var iKaER = n("OriginationIdentityMetadata")
+var iwCwV = n("OriginationIdentityMetadataList")
+var i4STZ = n("Owner")
+var iKrWq = n("PhoneNumber")
+var ieHDT = n("PhoneNumberFilter")
+var icxHE = n("PhoneNumberFilterList")
+var iSgjJ = n("PhoneNumberFilterName")
+var iyYMB = n("PhoneNumberIdList")
+var idKyw = n("PhoneNumberIdOrArn")
+var iOlZl = n("PhoneNumberInformation")
+var i6wdO = n("PhoneNumberInformationList")
+var id4Oi = n("PhoneNumberType")
+var iWt9q = n("PhoneOrPoolIdOrArn")
+var iDwbR = n("PhoneOrSenderIdOrArn")
+var iBpY5 = n("PoolFilter")
+var iyzDP = n("PoolFilterList")
+var ihs8H = n("PoolFilterName")
+var iaqwi = n("PoolIdList")
+var i3le4 = n("PoolIdOrArn")
+var iP3nb = n("PoolInformation")
+var iYen5 = n("PoolInformationList")
+var i2E91 = n("PoolOriginationIdentitiesFilter")
+var iEx6e = n("PoolOriginationIdentitiesFilterList")
+var iokKG = n("PoolOriginationIdentitiesFilterName")
+var iOqUk = n("PoolStatus")
+var iwSrD = n("PreferenceType")
+var i1cLG = n("PreferenceTypeList")
+var ie6EV = n("ProtectConfigurationArn")
+var iRAz1 = n("ProtectConfigurationCountryRuleSet")
+var ienKP = n("ProtectConfigurationCountryRuleSetInformation")
+var ikgyJ = n("ProtectConfigurationFilter")
+var iEzSi = n("ProtectConfigurationFilterList")
+var iyWfr = n("ProtectConfigurationFilterName")
+var i7RpJ = n("ProtectConfigurationId")
+var i4ctk = n("ProtectConfigurationIdList")
+var iYN2U = n("ProtectConfigurationIdOrArn")
+var iatap = n("ProtectConfigurationInformation")
+var iowxm = n("ProtectConfigurationInformationList")
+var iF0Mf = n("ProtectConfigurationRuleOverrideAction")
+var iC2qU = n("ProtectConfigurationRuleSetNumberOverride")
+var ifA2P = n("ProtectConfigurationRuleSetNumberOverrideFilterItem")
+var iURJP = n("ProtectConfigurationRuleSetNumberOverrideFilterName")
+var iP9nN = n("ProtectConfigurationRuleSetNumberOverrideList")
+var irJZg = n("ProtectStatus")
+var iBASC = n("RcsAgentFilter")
+var iwCCn = n("RcsAgentFilterList")
+var i4MDe = n("RcsAgentFilterName")
+var iTzCe = n("RcsAgentIdList")
+var ieavE = n("RcsAgentIdOrArn")
+var iC4dX = n("RcsAgentInformation")
+var iwNu6 = n("RcsAgentInformationList")
+var iVg3J = n("RcsAgentStatus")
+var iugC4 = n("RcsCalendarEventDescription")
+var iTbYW = n("RcsCalendarEventTitle")
+var i6OpP = n("RcsCardContent")
+var i4x8y = n("RcsCardDescription")
+var iVjsI = n("RcsCardMedia")
+var ilzb0 = n("RcsCardSuggestedActionList")
+var iZPOb = n("RcsCardTitle")
+var iNym0 = n("RcsCarousel")
+var iyvWo = n("RcsCarouselCardContent")
+var ilcYl = n("RcsCarouselCardContentList")
+var iX583 = n("RcsCarouselCardMedia")
+var i2dqY = n("RcsContent")
+var iUzHn = n("RcsCreateCalendarEventAction")
+var iJ1NG = n("RcsDialPhoneAction")
+var iCyYf = n("RcsEventType")
+var ig5X9 = n("RcsEventTypeList")
+var iyIQm = n("RcsFallbackChannel")
+var ivi3y = n("RcsFallbackConfiguration")
+var im37i = n("RcsFallbackMessageBody")
+var iRG6j = n("RcsFallbackOriginationIdentity")
+var iCV3x = n("RcsFileMessage")
+var iDVdS = n("RcsLocationLabel")
+var i4tRs = n("RcsMediaUrl")
+var iSYLq = n("RcsMessageContent")
+var ivLQQ = n("RcsMessageOriginationIdentity")
+var iMmM5 = n("RcsMessageTrafficType")
+var iQX3D = n("RcsOpenUrlAction")
+var irAN2 = n("RcsOpenUrlValue")
+var imxgq = n("RcsPostbackData")
+var id3Lk = n("RcsReplyAction")
+var i02f6 = n("RcsRequestLocationAction")
+var iBFmp = n("RcsShowLocationAction")
+var i3CQq = n("RcsStandaloneCard")
+var iJl0V = n("RcsSuggestedAction")
+var i97ng = n("RcsSuggestedActionList")
+var ipXwX = n("RcsSuggestedActionText")
+var iuw5p = n("RcsTextBody")
+var i77dO = n("RcsTextMessage")
+var ijLMz = n("RcsTimeToLive")
+var ijpWd = n("RegistrationAssociationBehavior")
+var ikASI = n("RegistrationAssociationFilter")
+var iWdo4 = n("RegistrationAssociationFilterList")
+var imAaW = n("RegistrationAssociationFilterName")
+var igxbl = n("RegistrationAssociationMetadata")
+var ithdA = n("RegistrationAssociationMetadataList")
+var i8JqK = n("RegistrationAttachmentFilter")
+var iscUF = n("RegistrationAttachmentFilterList")
+var iQWki = n("RegistrationAttachmentFilterName")
+var isaIu = n("RegistrationAttachmentIdList")
+var imamM = n("RegistrationAttachmentIdOrArn")
+var ivfl4 = n("RegistrationAttachmentsInformation")
+var iqd8V = n("RegistrationAttachmentsInformationList")
+var imYG3 = n("RegistrationDeniedReasonInformation")
+var i59vt = n("RegistrationDeniedReasonInformationList")
+var iXcmR = n("RegistrationDisassociationBehavior")
+var iqN8f = n("RegistrationFieldDefinition")
+var iQM5o = n("RegistrationFieldDefinitionList")
+var iEjxI = n("RegistrationFieldDisplayHints")
+var ilQiN = n("RegistrationFieldValueInformation")
+var ixBzc = n("RegistrationFieldValueInformationList")
+var iJrLe = n("RegistrationFilter")
+var iyPqy = n("RegistrationFilterList")
+var idmj3 = n("RegistrationFilterName")
+var iKcXo = n("RegistrationIdList")
+var i0Cdq = n("RegistrationIdOrArn")
+var iFbX9 = n("RegistrationInformation")
+var iski3 = n("RegistrationInformationList")
+var izBL2 = n("RegistrationSectionDefinition")
+var iiAZh = n("RegistrationSectionDefinitionList")
+var iV9Ip = n("RegistrationSectionDisplayHints")
+var iPvwu = n("RegistrationStatus")
+var iX0Kk = n("RegistrationType")
+var iPYO1 = n("RegistrationTypeDefinition")
+var i5can = n("RegistrationTypeDefinitionList")
+var iXyII = n("RegistrationTypeDisplayHints")
+var iQCYN = n("RegistrationTypeFilter")
+var ifxNo = n("RegistrationTypeFilterList")
+var iT8Xy = n("RegistrationTypeFilterName")
+var ikCFx = n("RegistrationTypeList")
+var iXqRf = n("RegistrationVersionFilter")
+var ik67o = n("RegistrationVersionFilterList")
+var iJt0b = n("RegistrationVersionFilterName")
+var ihOUU = n("RegistrationVersionInformation")
+var iEAt2 = n("RegistrationVersionInformationList")
+var izWZ8 = n("RegistrationVersionNumber")
+var iX5ad = n("RegistrationVersionNumberList")
+var iNAQ7 = n("RegistrationVersionStatus")
+var iM1HZ = n("RegistrationVersionStatusHistory")
+var iolzw = n("RequestableNumberType")
+var i5NcX = n("ResourceIdOrArn")
+var ivunP = n("ResourceNotFoundException")
+var iWtiW = n("ResourcePolicy")
+var igfo9 = n("ResourceType")
+var iYhvA = n("SearchableNumberType")
+var i52MA = n("SectionPath")
+var i2CRi = n("SectionPathList")
+var iD4Zw = n("SelectChoice")
+var i6kPL = n("SelectChoiceList")
+var iYbL3 = n("SelectOptionDescription")
+var ine5o = n("SelectOptionDescriptionsList")
+var iuRWe = n("SelectValidation")
+var i9qjv = n("SenderId")
+var iIbAw = n("SenderIdAndCountry")
+var i7Nz3 = n("SenderIdFilter")
+var ixp9Z = n("SenderIdFilterList")
+var iT6di = n("SenderIdFilterName")
+var iMSeA = n("SenderIdInformation")
+var iiZAY = n("SenderIdInformationList")
+var iXMuF = n("SenderIdList")
+var iPsDo = n("SenderIdOrArn")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUSGT = n("ServiceQuotaExceededExceptionReason")
+var izEZe = n("SnsDestination")
+var iCCH1 = n("SnsTopicArn")
+var iYQKY = n("SpendLimit")
+var ixJBd = n("SpendLimitList")
+var iOeOW = n("SpendLimitName")
+var i8AwC = n("StringList")
+var i5fqj = n("StringMap")
+var iHIGK = n("SupportedAssociation")
+var iFoHw = n("SupportedAssociationList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iVX4w = n("TemplateContent")
+var iai2q = n("TemplateVariableMetadata")
+var iTLwf = n("TemplateVariableName")
+var ikwji = n("TemplateVariablesMap")
+var i7epz = n("TemplateVariableSource")
+var izerf = n("TemplateVariableSubstitutionMap")
+var ic1eE = n("TemplateVariableType")
+var iyc3F = n("TemplateVariableValue")
+var isDom = n("TestingAgentInformation")
+var iYDek = n("TestingAgentStatus")
+var iKPNi = n("TextMessageBody")
+var iLKez = n("TextMessageOriginationIdentity")
+var iXm6n = n("TextValidation")
+var iivkq = n("TextValue")
+var iOkKV = n("ThrottlingException")
+var iibp4 = n("TierUpgradeStatus")
+var i1yfl = n("TimeToLive")
+var iFjQp = n("TwoWayChannelArn")
+var icsaa = n("TwoWayMediaS3BucketName")
+var iZ1OL = n("TwoWayMediaS3BucketNameOrUnset")
+var iWqUh = n("TwoWayMediaS3KeyPrefix")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var idE6h = n("VerificationChannel")
+var inhvv = n("VerificationCode")
+var iAbFA = n("VerificationMessageOriginationIdentity")
+var iSIMo = n("VerificationStatus")
+var iRffN = n("VerifiedDestinationNumberFilter")
+var i8Mo8 = n("VerifiedDestinationNumberFilterList")
+var icxT6 = n("VerifiedDestinationNumberFilterName")
+var ipxVV = n("VerifiedDestinationNumberIdList")
+var iq6Vb = n("VerifiedDestinationNumberIdOrArn")
+var iVLT3 = n("VerifiedDestinationNumberInformation")
+var iwGSz = n("VerifiedDestinationNumberInformationList")
+var im5uy = n("VoiceId")
+var iUa28 = n("VoiceIdList")
+var iQDd5 = n("VoiceMessageBody")
+var iAHDd = n("VoiceMessageBodyTextType")
+var iUIPL = n("VoiceMessageOriginationIdentity")
+var iSKUx = n("AssociateOriginationIdentityRequest")
+var isIjh = n("AssociateOriginationIdentityResult")
+var iwIrm = n("AssociateProtectConfigurationRequest")
+var iJQf0 = n("AssociateProtectConfigurationResult")
+var izZFY = n("CarrierLookupRequest")
+var iw7St = n("CarrierLookupResult")
+var iQKa5 = n("CreateConfigurationSetRequest")
+var iitzh = n("CreateConfigurationSetResult")
+var iU0Ph = n("CreateEventDestinationRequest")
+var irznB = n("CreateEventDestinationResult")
+var ivvU4 = n("CreateNotifyConfigurationRequest")
+var iX167 = n("CreateNotifyConfigurationResult")
+var iiuog = n("CreateOptOutListRequest")
+var iHP1B = n("CreateOptOutListResult")
+var ixq6v = n("CreatePoolRequest")
+var iZ95E = n("CreatePoolResult")
+var iuGCx = n("CreateProtectConfigurationRequest")
+var ikvyZ = n("CreateProtectConfigurationResult")
+var i7oqe = n("CreateRcsAgentRequest")
+var iOdaG = n("CreateRcsAgentResult")
+var ioBZt = n("CreateRegistrationAssociationRequest")
+var iW2lg = n("CreateRegistrationAssociationResult")
+var iFNsz = n("CreateRegistrationAttachmentRequest")
+var imE1z = n("CreateRegistrationAttachmentResult")
+var ieGTI = n("CreateRegistrationRequest")
+var iChTS = n("CreateRegistrationResult")
+var iVQcC = n("CreateRegistrationVersionRequest")
+var iWPe6 = n("CreateRegistrationVersionResult")
+var ikkeJ = n("CreateVerifiedDestinationNumberRequest")
+var igebX = n("CreateVerifiedDestinationNumberResult")
+var iIzrc = n("DeleteAccountDefaultProtectConfigurationRequest")
+var iYsMO = n("DeleteAccountDefaultProtectConfigurationResult")
+var ijooB = n("DeleteConfigurationSetRequest")
+var idgib = n("DeleteConfigurationSetResult")
+var inutu = n("DeleteDefaultMessageTypeRequest")
+var i86n0 = n("DeleteDefaultMessageTypeResult")
+var ihhSo = n("DeleteDefaultSenderIdRequest")
+var iEIBn = n("DeleteDefaultSenderIdResult")
+var iwlUT = n("DeleteEventDestinationRequest")
+var iF1pC = n("DeleteEventDestinationResult")
+var irPZB = n("DeleteKeywordRequest")
+var ij4kK = n("DeleteKeywordResult")
+var iMsiz = n("DeleteMediaMessageSpendLimitOverrideRequest")
+var ipSOa = n("DeleteMediaMessageSpendLimitOverrideResult")
+var i4PRT = n("DeleteNotifyConfigurationRequest")
+var iUfZ6 = n("DeleteNotifyConfigurationResult")
+var isHRF = n("DeleteNotifyMessageSpendLimitOverrideRequest")
+var i7rmW = n("DeleteNotifyMessageSpendLimitOverrideResult")
+var iFMQN = n("DeleteOptedOutNumberRequest")
+var ilbbq = n("DeleteOptedOutNumberResult")
+var ihZU2 = n("DeleteOptOutListRequest")
+var iW0wo = n("DeleteOptOutListResult")
+var iKxFh = n("DeletePoolRequest")
+var ijUfn = n("DeletePoolResult")
+var i8nHK = n("DeleteProtectConfigurationRequest")
+var icHu9 = n("DeleteProtectConfigurationResult")
+var i6UMW = n("DeleteProtectConfigurationRuleSetNumberOverrideRequest")
+var ibPmT = n("DeleteProtectConfigurationRuleSetNumberOverrideResult")
+var iWon8 = n("DeleteRcsAgentRequest")
+var iBEfQ = n("DeleteRcsAgentResult")
+var iYUF7 = n("DeleteRcsMessageSpendLimitOverrideRequest")
+var iKV47 = n("DeleteRcsMessageSpendLimitOverrideResult")
+var iVynE = n("DeleteRegistrationAttachmentRequest")
+var i0IKU = n("DeleteRegistrationAttachmentResult")
+var iENzC = n("DeleteRegistrationFieldValueRequest")
+var iDzn7 = n("DeleteRegistrationFieldValueResult")
+var i4jaZ = n("DeleteRegistrationRequest")
+var iFS2j = n("DeleteRegistrationResult")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var iU06f = n("DeleteResourcePolicyResult")
+var i3xci = n("DeleteTextMessageSpendLimitOverrideRequest")
+var iSMUQ = n("DeleteTextMessageSpendLimitOverrideResult")
+var i8AI2 = n("DeleteVerifiedDestinationNumberRequest")
+var igHQ8 = n("DeleteVerifiedDestinationNumberResult")
+var iduVE = n("DeleteVoiceMessageSpendLimitOverrideRequest")
+var i5yQ1 = n("DeleteVoiceMessageSpendLimitOverrideResult")
+var inStW = n("DescribeAccountAttributesRequest")
+var iApxJ = n("DescribeAccountAttributesResult")
+var ijDqJ = n("DescribeAccountLimitsRequest")
+var ifvE9 = n("DescribeAccountLimitsResult")
+var ivRXD = n("DescribeConfigurationSetsRequest")
+var ibKie = n("DescribeConfigurationSetsResult")
+var iV7wp = n("DescribeKeywordsRequest")
+var iMNJs = n("DescribeKeywordsResult")
+var i8ajk = n("DescribeNotifyConfigurationsRequest")
+var iXUts = n("DescribeNotifyConfigurationsResult")
+var i4T6v = n("DescribeNotifyTemplatesRequest")
+var i17v7 = n("DescribeNotifyTemplatesResult")
+var igbH0 = n("DescribeOptedOutNumbersRequest")
+var iOFVG = n("DescribeOptedOutNumbersResult")
+var iWzOu = n("DescribeOptOutListsRequest")
+var isIAj = n("DescribeOptOutListsResult")
+var iMKLA = n("DescribePhoneNumbersRequest")
+var iM5gS = n("DescribePhoneNumbersResult")
+var iaHEg = n("DescribePoolsRequest")
+var i5XRF = n("DescribePoolsResult")
+var icvCw = n("DescribeProtectConfigurationsRequest")
+var ib8gp = n("DescribeProtectConfigurationsResult")
+var imCG8 = n("DescribeRcsAgentCountryLaunchStatusRequest")
+var is4SA = n("DescribeRcsAgentCountryLaunchStatusResult")
+var iiQev = n("DescribeRcsAgentsRequest")
+var iPcQM = n("DescribeRcsAgentsResult")
+var ioMIc = n("DescribeRegistrationAttachmentsRequest")
+var ixjhO = n("DescribeRegistrationAttachmentsResult")
+var izQv7 = n("DescribeRegistrationFieldDefinitionsRequest")
+var ihUlw = n("DescribeRegistrationFieldDefinitionsResult")
+var i7qdl = n("DescribeRegistrationFieldValuesRequest")
+var iLSBK = n("DescribeRegistrationFieldValuesResult")
+var iGyWW = n("DescribeRegistrationSectionDefinitionsRequest")
+var iETSN = n("DescribeRegistrationSectionDefinitionsResult")
+var itDIe = n("DescribeRegistrationsRequest")
+var i71Uj = n("DescribeRegistrationsResult")
+var i0Bd1 = n("DescribeRegistrationTypeDefinitionsRequest")
+var iWv83 = n("DescribeRegistrationTypeDefinitionsResult")
+var iUdLs = n("DescribeRegistrationVersionsRequest")
+var iROzl = n("DescribeRegistrationVersionsResult")
+var inFHn = n("DescribeSenderIdsRequest")
+var iCr5z = n("DescribeSenderIdsResult")
+var iCBiG = n("DescribeSpendLimitsRequest")
+var iTi9s = n("DescribeSpendLimitsResult")
+var inCQb = n("DescribeVerifiedDestinationNumbersRequest")
+var isDUd = n("DescribeVerifiedDestinationNumbersResult")
+var inQOk = n("DisassociateOriginationIdentityRequest")
+var i2Mtd = n("DisassociateOriginationIdentityResult")
+var isp4g = n("DisassociateProtectConfigurationRequest")
+var iNLnr = n("DisassociateProtectConfigurationResult")
+var igCvh = n("DiscardRegistrationVersionRequest")
+var iM9xD = n("DiscardRegistrationVersionResult")
+var iMGl2 = n("GetProtectConfigurationCountryRuleSetRequest")
+var ig1kQ = n("GetProtectConfigurationCountryRuleSetResult")
+var iibBv = n("GetResourcePolicyRequest")
+var iZsVd = n("GetResourcePolicyResult")
+var iLUhM = n("ListAvailablePhoneNumbersRequest")
+var iehHu = n("ListAvailablePhoneNumbersResult")
+var iMtFv = n("ListNotifyCountriesRequest")
+var iWGyt = n("ListNotifyCountriesResult")
+var iRFXv = n("ListPoolOriginationIdentitiesRequest")
+var iDya4 = n("ListPoolOriginationIdentitiesResult")
+var isV1d = n("ListProtectConfigurationRuleSetNumberOverridesRequest")
+var izdtO = n("ListProtectConfigurationRuleSetNumberOverridesResult")
+var ihdjQ = n("ListRegistrationAssociationsRequest")
+var iU4tk = n("ListRegistrationAssociationsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var iaop1 = n("PutKeywordRequest")
+var icisA = n("PutKeywordResult")
+var icUGw = n("PutMessageFeedbackRequest")
+var i5CTE = n("PutMessageFeedbackResult")
+var iFnX5 = n("PutOptedOutNumberRequest")
+var iyILL = n("PutOptedOutNumberResult")
+var ioDle = n("PutProtectConfigurationRuleSetNumberOverrideRequest")
+var iL4HL = n("PutProtectConfigurationRuleSetNumberOverrideResult")
+var iUseI = n("PutRegistrationFieldValueRequest")
+var ipeTS = n("PutRegistrationFieldValueResult")
+var ihSGw = n("PutResourcePolicyRequest")
+var iFn6n = n("PutResourcePolicyResult")
+var irkoP = n("ReleasePhoneNumberRequest")
+var iSzhe = n("ReleasePhoneNumberResult")
+var i3d78 = n("ReleaseSenderIdRequest")
+var i9Dzm = n("ReleaseSenderIdResult")
+var iuinN = n("RequestPhoneNumberRequest")
+var iV3xK = n("RequestPhoneNumberResult")
+var iZcTR = n("RequestSenderIdRequest")
+var ihziH = n("RequestSenderIdResult")
+var i7FHd = n("SendDestinationNumberVerificationCodeRequest")
+var ilJiO = n("SendDestinationNumberVerificationCodeResult")
+var iuLFl = n("SendMediaMessageRequest")
+var i52QG = n("SendMediaMessageResult")
+var iPefZ = n("SendNotifyTextMessageRequest")
+var iQasT = n("SendNotifyTextMessageResult")
+var iKmZg = n("SendNotifyVoiceMessageRequest")
+var iRNPP = n("SendNotifyVoiceMessageResult")
+var ipRj5 = n("SendRcsMessageRequest")
+var iYUS8 = n("SendRcsMessageResult")
+var i9cN2 = n("SendTextMessageRequest")
+var iy7yh = n("SendTextMessageResult")
+var izo99 = n("SendVoiceMessageRequest")
+var i14W1 = n("SendVoiceMessageResult")
+var iKuMF = n("SetAccountDefaultProtectConfigurationRequest")
+var ipTqj = n("SetAccountDefaultProtectConfigurationResult")
+var iv4nt = n("SetDefaultMessageFeedbackEnabledRequest")
+var iAUN3 = n("SetDefaultMessageFeedbackEnabledResult")
+var i3Onr = n("SetDefaultMessageTypeRequest")
+var imSMU = n("SetDefaultMessageTypeResult")
+var ibuX3 = n("SetDefaultSenderIdRequest")
+var ipEHU = n("SetDefaultSenderIdResult")
+var iRlpI = n("SetMediaMessageSpendLimitOverrideRequest")
+var ih17f = n("SetMediaMessageSpendLimitOverrideResult")
+var igDs2 = n("SetNotifyMessageSpendLimitOverrideRequest")
+var im7PE = n("SetNotifyMessageSpendLimitOverrideResult")
+var iSJ17 = n("SetRcsMessageSpendLimitOverrideRequest")
+var iKmBd = n("SetRcsMessageSpendLimitOverrideResult")
+var inSxv = n("SetTextMessageSpendLimitOverrideRequest")
+var i2ayR = n("SetTextMessageSpendLimitOverrideResult")
+var io9r5 = n("SetVoiceMessageSpendLimitOverrideRequest")
+var iKOGP = n("SetVoiceMessageSpendLimitOverrideResult")
+var iy53i = n("SubmitRegistrationVersionRequest")
+var igxTR = n("SubmitRegistrationVersionResult")
+var iHpCO = n("TagResourceRequest")
+var iejn4 = n("TagResourceResult")
+var iHL0K = n("UntagResourceRequest")
+var ipciD = n("UntagResourceResult")
+var iJniy = n("UpdateEventDestinationRequest")
+var iPmKM = n("UpdateEventDestinationResult")
+var iEjcM = n("UpdateNotifyConfigurationRequest")
+var i0IwM = n("UpdateNotifyConfigurationResult")
+var iGUDL = n("UpdatePhoneNumberRequest")
+var iCg8f = n("UpdatePhoneNumberResult")
+var idVBw = n("UpdatePoolRequest")
+var iBiHe = n("UpdatePoolResult")
+var iXBgd = n("UpdateProtectConfigurationCountryRuleSetRequest")
+var iON33 = n("UpdateProtectConfigurationCountryRuleSetResult")
+var iKfTZ = n("UpdateProtectConfigurationRequest")
+var iomul = n("UpdateProtectConfigurationResult")
+var i0KUm = n("UpdateRcsAgentRequest")
+var iGfdJ = n("UpdateRcsAgentResult")
+var iC1zz = n("UpdateSenderIdRequest")
+var i0d6B = n("UpdateSenderIdResult")
+var i6a8T = n("VerifyDestinationNumberRequest")
+var im8xa = n("VerifyDestinationNumberResult")
+var pString = p("String")
+var pPrimitiveLong = p("PrimitiveLong")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pPrimitiveBoolean = p("PrimitiveBoolean")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mrhKV = l(&sxSnA, &sSATV)
+var m5hKu = l(&sdyzc, &s9Yks)
+var mkUPA = l(&sGbT4)
+var mMhXI = l(&sir1Y, &s26wI, &s2oGH)
+var mo5MM = l(&sJnih)
+var mWaAR = l(&swAAp)
+var muAIM = l(&spRfb, &svvtp)
+var mJLT4 = l(&sRtpW)
+var mbqg9 = l(&sY8tp, &shAlW)
+var m2tsv = l(&stTKw, &spHOV)
+var mhbBk = l(&sCD0k, &sJIob, &sCZMp)
+var mz79O = l(&sI2d2)
+var mPTjU = l(&sHFvn, &sXTy8, &s4F8Z, &sgzDU)
+var mTXTq = l(&szqHT)
+var mTd1d = l(&spSUf, &seizQ)
+var mdZj8 = l(&s95Ze)
+var mGHQP = l(&s5swr, &snPle, &slZ8j, &sMx63, &sH2UO, &swEVC, &s59h5, &sDzg7)
+var mbGb3 = l(&sleI7)
+var m04S3 = l(&sngUv)
+var mrXRE = l(&sNc7w, &sQodh, &sYDjQ, &sq6sr)
+var mWcAG = l(&sV9sS, &sQxpY)
+var ma8h0 = l(&sIeiH, &srmY4)
+var mTzlm = l(&sHwKH)
+var mh83B = l(&solon, &sWZII, &svk1G, &sN0Xz, &sRqZk)
+var mgNfW = l(&sXiFZ)
+var mJfke = l(&sF4Nq, &sg4dg)
+var mV6IT = l(&sUYGP)
+var mYKp9 = l(&seRu6, &s2SwQ, &sW5bT, &sXTUR, &szlTO, &sKGc9)
+var m7XUi = l(&sZR0j)
+var mRZSi = l(&svZoK)
+var mq4Bx = l(&s0sHu, &sxImp, &sCC0x)
+var mA6YU = l(&s60o7)
+var mtqA5 = l(&scQua)
+var mPBpc = l(&s4atd)
+var mw1MU = l(&svx6u, &sOfCY)
+var mb9fv = l(&sLGOH)
+var mjcVX = l(&ssANn, &sDHPo)
+var mB0hx = l(&soa6Z)
+var m2Bhq = l(&sl4ov, &seM1O, &sCQ91)
+var mpAvk = l(&s9TFo)
+var mCia0 = l(&sOZvd)
+var mnxab = l(&smSLD, &sKuOG)
+var mXT7W = l(&souK5)
+var maEYW = l(&szgTm, &s8Hq6)
+var mN79H = l(&sl0If)
+var m778y = l(&svagU)
+var m4SAp = l(&sV4me, &scFc0)
+var mgHNk = l(&szPWs)
+var mcTa1 = l(&so2NU, &sGX5T)
+var mSNCu = l(&stonJ)
+var m5rKW = l(&sL9ky)
+var mWDSk = lh(&hWDSk, &sBKCo, &s5WJ0, &scF1a, &sPjrT, &saGIC, &sDG8y, &sSppi, &sKJFf, &smKBL, &sg0JD, &sRHZU, &s4xil, &szMbT, &sd5H5)
+var m6rN9 = l(&sg3zx)
+var mUpPe = l(&szhKV)
+var m3PKO = l(&sbp4q, &s7MM2, &s3blz, &seLTX, &scgaP, &s0lpO)
+var msajJ = l(&sGX5m)
+var mAZbl = l(&smxAz)
+var mMsxO = l(&sI0UD, &s5B1N)
+var mDPrZ = l(&sowod)
+var mxowx = l(&sv3bP)
+var mq0KB = lh(&hq0KB, &suxGG, &stt6g, &sFWtk, &sNFZa, &sBdKo, &sezGp, &soUvs, &sskzq, &sky1H, &sieVk, &sjkiT, &sTyHB)
+var mSC7X = l(&sElpm)
+var mDKhW = l(&sYYUV)
+var mrgyx = l(&sTF7r)
+var mYYaA = l(&snmvo)
+var mNp2v = l(&skVsE)
+var mQPQL = l(&smJGa, &ssnB2)
+var msMPM = l(&sWbtV)
+var mnJr6 = l(&sqyn4, &sNcWA)
+var m0QMH = l(&s85wt)
+var mu5nX = l(&s0Pw2, &sNeRL, &sgBLj)
+var m1dZD = l(&sSDWe)
+var mlhGD = l(&sf8OI)
+var mq6B6 = l(&sAhE8, &swFoN, &sXD09)
+var mofqM = l(&so3qx)
+var mSoKD = l(&sK7gW)
+var mKaER = l(&s6Gm6, &svS7s, &s1ghS, &sXQkH, &sysMb)
+var mwCwV = l(&sWMxJ)
+var meHDT = l(&sUHvu, &sVguE)
+var mcxHE = l(&shxdE)
+var myYMB = l(&s2ZKG)
+var mOlZl = lh(&hOlZl, &sZxui, &scWfb, &slC1K, &sDOqD, &sb0Ip, &sYiTG, &sGNVy, &shEdq, &sgjQ9, &sRxxD, &sS1w8, &sRAGk, &sans9, &s3GiA, &snUB9, &saUKE, &sEv0W, &sijpc, &sg1Yh, &s3yRW, &sLz4H)
+var m6wdO = l(&sftXu)
+var mBpY5 = l(&sftfr, &sMdT1)
+var myzDP = l(&sdnTP)
+var maqwi = l(&sm5C3)
+var mP3nb = lh(&hP3nb, &s6dEz, &sJvbm, &soe7M, &s0ib3, &sMR6V, &syqXa, &sz01r, &sw7hd, &sb6Gh, &sQ1wJ, &shs9g, &stqmG)
+var mYen5 = l(&swOPG)
+var m2E91 = l(&syQwD, &saHdX)
+var mEx6e = l(&spkWk)
+var m1cLG = l(&sqrmx)
+var mRAz1 = l(&siRLe, &snsKs)
+var menKP = l(&s03XH)
+var mkgyJ = l(&sxJZq, &sBpG3)
+var mEzSi = l(&sXfDJ)
+var m4ctk = l(&sm1Fe)
+var matap = l(&s3KQQ, &spOIN, &sOfH0, &sJILx, &scKIG)
+var mowxm = l(&sRBAR)
+var mC2qU = l(&s0GVa, &sg6Za, &sHF11, &sJiLH, &s60mJ)
+var mfA2P = l(&shfEN, &sBcWc)
+var mP9nN = l(&sIID5)
+var mBASC = l(&sPn4O, &sIhTZ)
+var mwCCn = l(&sZsug)
+var mTzCe = l(&sVd9K)
+var mC4dX = lh(&hC4dX, &s34TV, &sostY, &sjV6F, &sLqo0, &sN29j, &sSz0i, &sPgX8, &sKfeF, &sb0Y0, &sTJqb, &sC5ME, &s0d8u, &sDUbp, &sUTcB, &sPM7G, &sdCG5, &sxdjJ)
+var mwNu6 = l(&swhIv)
+var m6OpP = l(&sCuHb, &slKTE, &s2rT3, &sFRBR)
+var mVjsI = l(&sw8rw, &sq2kD, &sFn9l)
+var mlzb0 = l(&srSK7)
+var mNym0 = l(&sY5eV, &ssr3K)
+var myvWo = l(&swzSU, &sFHvJ, &sZ9Be, &sW6Bt)
+var mlcYl = l(&smtSV)
+var mX583 = l(&sTT2t, &s5PwV, &s0GkZ)
+var m2dqY = l(&sqaDc, &s4RMY, &sCjGS, &shd42)
+var mUzHn = l(&s76ta, &sw5eK, &sUNO6, &sz7yi, &ssHIO, &s5nVc)
+var mJ1NG = l(&scfql, &slltZ, &sgH5z)
+var mg5X9 = l(&sXFF0)
+var mvi3y = l(&spolU, &smwLq, &s2lEL, &sk5XY)
+var mCV3x = l(&sQZh5, &slMMF)
+var mSYLq = l(&sF5tG, &se1CI)
+var mQX3D = l(&sFpqP, &svxio, &syLNS, &skZEH, &s2Dk5)
+var md3Lk = l(&spzpp, &sEpM5)
+var m02f6 = l(&sYrEQ, &s8pFL)
+var mBFmp = l(&s9mj8, &shGTJ, &spXCA, &sfJmZ, &sNMt5)
+var m3CQq = l(&s46IC, &szdWh, &sXw9S)
+var mJl0V = l(&sWnP4, &sAEUB, &sR9TN, &stflG, &svJxX, &sqtiD)
+var m97ng = l(&sa0Ey)
+var m77dO = l(&surnp)
+var mkASI = l(&sbxbw, &sgWpW)
+var mWdo4 = l(&sFMKV)
+var mgxbl = l(&svcCw, &sWB2L, &sJXhT, &sJZCe, &sO2Hu)
+var mthdA = l(&sLYJY)
+var m8JqK = l(&sJvME, &s6iJB)
+var mscUF = l(&sGyuH)
+var msaIu = l(&s2DOw)
+var mvfl4 = l(&spbnY, &sC4bL, &s1Z9q, &savX2, &sfIpR, &shkQY)
+var mqd8V = l(&saYy3)
+var mmYG3 = l(&sIHUl, &sAkjg, &sjrzn, &shnjz, &si1bR)
+var m59vt = l(&sdTAn)
+var mqN8f = l(&sd6Y6, &sLnfO, &sopC9, &sagKR, &sSIaL, &sXfYX, &sGehW, &sC9sk)
+var mQM5o = l(&sRkAg)
+var mEjxI = l(&swRYi, &sFVs6, &slioW, &sqcUw, &siX43, &soCkE, &sx1yn, &se5mz)
+var mlQiN = l(&s2D3f, &syZTL, &sBEC9, &sxP2E, &shykW, &s5ClS)
+var mxBzc = l(&sL7bS)
+var mJrLe = l(&sTa0f, &swr2h)
+var myPqy = l(&sL8ix)
+var mKcXo = l(&smRjd)
+var mFbX9 = lh(&hFbX9, &sDtlP, &sjyyd, &sYqZP, &sIMq9, &s9DUU, &shzMX, &sMaWP, &scnS4, &sJvzf)
+var mski3 = l(&sbPkl)
+var mzBL2 = l(&sdI5e, &sQmsY)
+var miAZh = l(&sJxco)
+var mV9Ip = l(&swjcd, &skP3c, &srHFP, &sDqKn, &sJ3Kz)
+var mPYO1 = l(&s4EVV, &s1Fsx, &sgdcF)
+var m5can = l(&swCdN)
+var mXyII = l(&sfoQn, &sm99x, &sLZrw, &sS6Fw, &ssG78)
+var mQCYN = l(&seflN, &sGPEL)
+var mfxNo = l(&s3IMo)
+var mkCFx = l(&s63Cj)
+var mXqRf = l(&sJxJj, &sGnxe)
+var mk67o = l(&sGqfY)
+var mhOUU = l(&sLlpJ, &sQsgA, &sazb5, &sSJWy, &sT9K4)
+var mEAt2 = l(&sni7p)
+var mX5ad = l(&sTokM)
+var mM1HZ = lh(&hM1HZ, &sVhGa, &sz3h2, &sd2Jd, &s2msg, &shv5Z, &s2bbS, &sPPgq, &sJWoL, &snqOj, &sROlK)
+var mvunP = l(&sYgrR, &szgDS, &sPVt0)
+var m2CRi = l(&s9T8H)
+var m6kPL = l(&s8jrR)
+var mYbL3 = l(&sBDMx, &sbznu, &sJ8uK)
+var mne5o = l(&seMDw)
+var muRWe = l(&sNJwV, &sMBY4, &smESk)
+var mIbAw = l(&sqpn2, &s1yyt)
+var m7Nz3 = l(&soCJG, &sKbij)
+var mxp9Z = l(&sUTWI)
+var mMSeA = lh(&hMSeA, &swP4q, &sSSgX, &sLSAx, &sGZ3u, &sQoku, &sZunP, &s5IGd, &sfbEm, &sHgWb, &sxRMP)
+var miZAY = l(&sE2of)
+var mXMuF = l(&sGYSZ)
+var m0a0b = l(&sCqnO, &sgyed)
+var mzEZe = l(&sjTxm)
+var mYQKY = l(&sKPyt, &sr2We, &sGYTC, &sD86I)
+var mxJBd = l(&svyGl)
+var m8AwC = l(&sC1Gl)
+var m5fqj = l(&sitSt, &sSF18)
+var mHIGK = l(&sqY8c, &sAtDH, &s5t0q, &s8q0Y)
+var mFoHw = l(&sL1R9)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mai2q = lh(&hai2q, &sHptE, &sK0wg, &sUzeV, &sgiOP, &scRiJ, &sgNDt, &sELaK, &s7bmP, &smE22, &sZH7o)
+var mkwji = l(&svaXk, &sJ4jk)
+var mzerf = l(&sO36j, &sezsg)
+var msDom = l(&sMSDL, &sTjjU, &sMdqT)
+var mXm6n = l(&sSpp7, &s2AUy, &s2TWo)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mRffN = l(&szhAZ, &sb5dL)
+var m8Mo8 = l(&sp4wZ)
+var mpxVV = l(&sDEc9)
+var mVLT3 = l(&szP50, &sM04y, &sTrIp, &soPWc, &sVZeZ, &se6sh)
+var mwGSz = l(&sckhy)
+var mUa28 = l(&sG7k2)
+var mSKUx = l(&s7yIt, &sXapV, &sSSGf, &sbfS3)
+var msIjh = l(&sfYuv, &soViL, &sjVoy, &scGpD, &s9uKv)
+var mwIrm = l(&sXUhJ, &sq3xD)
+var mJQf0 = l(&seLhv, &sgsNP, &sZaaH, &sKUT3)
+var mzZFY = l(&sXHv5, &s7a7s)
+var mw7St = lh(&hw7St, &sS5O7, &sibD1, &swWOO, &sP3Zq, &skkTq, &sVnum, &saTjE, &sEMNs, &sEbRh)
+var mQKa5 = l(&shsEr, &sBlVa, &sjenc)
+var mitzh = l(&sf8B0, &sGbz8, &sDhbW, &sZaFg)
+var mU0Ph = l(&sYtgQ, &shUzI, &sToOj, &s5nkY, &sE1sr, &spvZ4, &sYYkM)
+var mrznB = l(&s0Zr6, &sonvU, &saNqc)
+var mvvU4 = lh(&hvvU4, &sxQoa, &sGDzH, &s3Oxt, &slt14, &sZnPN, &sJhRx, &suvgW, &sRYuT, &sumR1)
+var mX167 = lh(&hX167, &suKYN, &s198m, &sb0Gf, &sERO0, &s1V8e, &sWkzV, &sTrBj, &sRyOL, &stNPU, &sAIKT, &sOhJV, &scHRb, &svt0a, &sx65R, &sNtk6)
+var miuog = l(&sAehx, &sRRrg, &sjtZF)
+var mHP1B = l(&szRLF, &sRADm, &s1qbh, &sZbzN)
+var mxq6v = l(&sY2d9, &scfAh, &s3XJe, &sTEQo, &sZ2T1, &s5wqu)
+var mZ95E = lh(&hZ95E, &sC0Vj, &sEDu6, &saNGD, &stSAJ, &sR5eU, &sgsj1, &sdh1n, &sdazs, &siFVA, &sYLiV, &s8fwk, &skm0H, &sFpGt)
+var muGCx = l(&sCay1, &s7OQi, &smA4k)
+var mkvyZ = l(&sDCBe, &sGr4t, &sOYYF, &sxPph, &sck2P, &smpWs)
+var m7oqe = l(&sMyom, &sCHpu, &smcRy, &sDF9I)
+var mOdaG = lh(&hOdaG, &sSCbQ, &sKfCc, &snkgR, &sSEAE, &s6ZJX, &sBmBD, &sXMCO, &sYR18, &s1PEa, &s5H3X, &sK0bH, &sbkPQ, &sQot4, &seX8m, &s1nsk)
+var moBZt = l(&sFPj3, &sR03i)
+var mW2lg = l(&sDWNA, &sK1Iv, &sHiW4, &s0clm, &sqzg6, &sssgA, &sQgPd, &sHvIV)
+var mFNsz = l(&spYqW, &sBtPE, &sXkZV, &s4QCu)
+var mmE1z = l(&s3Y7A, &s6zDJ, &stfYm, &stFg7, &sb3xl)
+var meGTI = l(&sULqW, &sEcYe, &sCF7X)
+var mChTS = l(&spxmb, &s266z, &sNDVo, &sawxL, &sJLi6, &sg1OW, &sBiqw, &swVV4)
+var mVQcC = l(&sZ1af)
+var mWPe6 = l(&s6ZXW, &sPpeF, &sm9tH, &sLoaQ, &szFum)
+var mkkeJ = l(&sG7UW, &s5ZJ2, &s4lma, &sgvBX)
+var mgebX = l(&sSBO4, &sxX4j, &sOdCq, &sHy3e, &sXbkr, &sCiZj, &sWr9Z)
+var mYsMO = l(&sruZT, &sZZfu)
+var mjooB = l(&sRmcm)
+var mdgib = l(&sTRxL, &sGKUP, &sOsrh, &sI7OD, &sifSw, &s2B0B, &slZsJ)
+var mnutu = l(&sZHue)
+var m86n0 = l(&sLXpF, &swgxn, &spau1)
+var mhhSo = l(&sjyBJ)
+var mEIBn = l(&sxfe3, &sxhBX, &s8jVf)
+var mwlUT = l(&sJ6l3, &sJzPM)
+var mF1pC = l(&skME3, &sWv1X, &sFrYs)
+var mrPZB = l(&s4Xbh, &siWal)
+var mj4kK = l(&sEmSc, &sMj4o, &shmux, &sx9kp, &sTct8)
+var mpSOa = l(&skHCb)
+var m4PRT = l(&sw7bu)
+var mUfZ6 = lh(&hUfZ6, &sAxye, &sC1gX, &sE6KO, &sicp4, &scptN, &sXNIm, &s8LqK, &slKWs, &siVYi, &sS3se, &s5vwd, &sfI3c, &sUgr3, &sJjIO)
+var m7rmW = l(&str87)
+var mFMQN = l(&smJrW, &sEYC5)
+var mlbbq = l(&sMftX, &sLnZX, &sHOZp, &sbM1f, &sHtwR)
+var mhZU2 = l(&s9PyO)
+var mW0wo = l(&stBLZ, &sJa8k, &sCRUP)
+var mKxFh = l(&ssOUZ)
+var mjUfn = lh(&hjUfn, &sUUIL, &swsjj, &sqFKQ, &sMhXr, &skq9t, &sz6Bb, &sSI0o, &sRyFo, &swXQ7, &sXsfy, &s2eYD)
+var m8nHK = l(&sCm9n)
+var mcHu9 = l(&sfXCK, &sgPo7, &sHdAX, &swgRT, &sPJKT)
+var m6UMW = l(&shXiq, &sC0eD)
+var mbPmT = l(&sgfOS, &sZFHg, &sA78w, &st7Be, &swz6d, &sZJEY, &sax4D)
+var mWon8 = l(&s3ZDb)
+var mBEfQ = lh(&hBEfQ, &s9SFZ, &sXJJs, &sdBk3, &soCjZ, &sK6pm, &suAFL, &scMDT, &sANPB, &suoDL, &sGeUn, &sae9T)
+var mKV47 = l(&s7lqv)
+var mVynE = l(&suJWk)
+var m0IKU = l(&s99JS, &sU1Uh, &sRUK1, &sa84H, &skHOS)
+var mENzC = l(&suE44, &sql2Z)
+var mDzn7 = l(&sYyKd, &sE3Kc, &sErZN, &s7zKA, &sXjJB, &sSZWx, &sEJn0)
+var m4jaZ = l(&s5lHN)
+var mFS2j = lh(&hFS2j, &swox6, &sj9Hg, &sIRDe, &sh8A6, &sPgMu, &shv0v, &scmQH, &sP8wM, &s86yE)
+var mgsIJ = l(&shmXI)
+var mU06f = l(&spv4a, &sTU0z, &sKwpM)
+var mSMUQ = l(&s9SkJ)
+var m8AI2 = l(&skH41)
+var mgHQ8 = l(&sBqxu, &s2Chh, &spIeT, &sM1E0)
+var m5yQ1 = l(&sjEaa)
+var mnStW = l(&sqxv4, &sEsV0)
+var mApxJ = l(&sznR2, &s7cTW)
+var mjDqJ = l(&shDrj, &sYeZt)
+var mfvE9 = l(&sXlbS, &sQGtQ)
+var mvRXD = l(&sBBcX, &sZhYk, &sos80, &sbfPY)
+var mbKie = l(&spaqz, &sSt4N)
+var mV7wp = l(&sEJJs, &smISw, &snjp7, &sigYg, &sqUp5)
+var mMNJs = l(&sKf5d, &sG8R2, &smsFI, &syxnr)
+var m8ajk = l(&ssiRq, &sSfHV, &sHfrg, &sl8dV)
+var mXUts = l(&sFzDe, &sD5gE)
+var m4T6v = l(&sDgPQ, &sARkL, &s71k5, &sbwU0)
+var m17v7 = l(&s0P0W, &svFTt)
+var mgbH0 = l(&sL7fc, &sEg9v, &st6mJ, &sYT0l, &sNq7Z)
+var mOFVG = l(&s9R2w, &sLZdo, &sZS6i, &sMNAM)
+var mWzOu = l(&sO9zP, &smrlw, &sEnvl, &s0daZ)
+var msIAj = l(&sS1fQ, &sVk4Z)
+var mMKLA = l(&sPC5I, &sJ2qi, &sWLoy, &sTOHz, &ssIqK)
+var mM5gS = l(&sE2RM, &soSxs)
+var maHEg = l(&sSJEi, &soJHp, &swMZN, &s4PZf, &sYKH1)
+var m5XRF = l(&so6jV, &sucp5)
+var mcvCw = l(&snQu2, &s6JUW, &scD0q, &s4Oe0)
+var mb8gp = l(&s8Xzc, &s65w0)
+var mmCG8 = l(&sTc1U, &sXOoq, &sCVd6, &st6Lm, &sofYT)
+var ms4SA = l(&s84lz, &s9ZrM, &s58iU, &sMINj)
+var miQev = l(&sgHjL, &sVrsV, &sluys, &sWukw, &sEcBK)
+var mPcQM = l(&sNnht, &sSrb7)
+var moMIc = l(&sx8CA, &sKbw4, &si4J8, &s0wt0)
+var mxjhO = l(&sG9Nz, &s7Gb3)
+var mzQv7 = l(&s4Y7O, &spP9N, &sXZRO, &stOL3, &s0SS2)
+var mhUlw = l(&sj77K, &sGKim, &srmVY)
+var m7qdl = l(&sMQ07, &sUG1d, &sRtfD, &sTPVZ, &stfRe, &saVc3)
+var mLSBK = l(&sPU7T, &s2KGv, &sB1Pg, &snHN0, &sB499)
+var mGyWW = l(&sCfHz, &s72lS, &szLxJ, &sL8Sm)
+var mETSN = l(&szzSA, &s0uP3, &s7jAA)
+var mtDIe = l(&s3xOi, &sT6X0, &sCChW, &sxFmL)
+var m71Uj = l(&s8kvc, &siMBp)
+var m0Bd1 = l(&slUGb, &suVMU, &snWD1, &s0RvC)
+var mWv83 = l(&sH9v1, &svsB7)
+var mUdLs = l(&sIM3e, &s2jRA, &s6WlD, &sWoTB, &s2iJc)
+var mROzl = l(&stNeJ, &sIxWz, &s3Ndf, &swvAD)
+var mnFHn = l(&s8bn3, &sRHl1, &sA1d5, &sZdwP, &sxW8x)
+var mCr5z = l(&sP62Z, &snR7L)
+var mCBiG = l(&sPVeU, &sofW4)
+var mTi9s = l(&sftkk, &sRDoj)
+var mnCQb = l(&sqqfE, &sl7Y9, &sI8Kw, &sMoFZ, &shn92)
+var msDUd = l(&sgkJe, &sV53p)
+var mnQOk = l(&shv38, &sinwN, &sUOXa, &sE94U)
+var m2Mtd = l(&s3FZ9, &sH24d, &sscFo, &s5Gpc, &sSFzh)
+var msp4g = l(&sdpH2, &s79RD)
+var mNLnr = l(&s9JEs, &sfCdw, &s9n3W, &soFFg)
+var mgCvh = l(&s2mRL)
+var mM9xD = l(&sHECg, &sND6K, &sp0Ik, &siSQ8, &sbFZW)
+var mMGl2 = l(&sxufo, &sM4ll)
+var mg1kQ = l(&sCgdT, &s2djm, &sfokw, &sIoBm)
+var mibBv = l(&sscNp)
+var mZsVd = l(&sUOMG, &sWyIm, &s9fHM)
+var mLUhM = l(&s0Lkt, &s0L5S, &s9tum, &snhvJ, &snlNZ, &ssPWO, &siJBZ)
+var mehHu = l(&spzPf, &spENV)
+var mMtFv = l(&sSZ4n, &siWss, &sk32i, &sXdWg, &se0cc)
+var mWGyt = l(&swWnq, &ssA8P)
+var mRFXv = l(&srWUO, &sD1lU, &sCvtY, &svI2r)
+var mDya4 = l(&sB9CX, &sn1Yv, &sB4w9, &sSVNy)
+var msV1d = l(&sN8it, &slWam, &seBKJ, &sUEK6)
+var mzdtO = l(&sGt0j, &szTwP, &sKFGO, &s5pP9)
+var mhdjQ = l(&sTXID, &sLwzb, &sudbl, &sHAmT)
+var mU4tk = l(&sdxe1, &swqok, &snt7q, &sPMWL, &sY9wc)
+var mhTxW = l(&scWhG)
+var mq0Qz = l(&sCKkS, &sKHuR)
+var maop1 = l(&sM8Fu, &suWax, &sgcej, &sZd9B)
+var mcisA = l(&s1RGT, &shCRG, &sdidy, &soZMJ, &sN3j6)
+var mcUGw = l(&sNTtp, &s0KYV)
+var m5CTE = l(&s6sq9, &sPjqZ)
+var mFnX5 = l(&sZnVD, &sbPDD)
+var myILL = l(&s5cbd, &shaPN, &sl4FD, &sueEQ, &sMzfL)
+var moDle = l(&s7QVC, &sT3VC, &sLXu8, &stP8t, &szIUI)
+var mL4HL = l(&smuy2, &sPazZ, &sTELZ, &sPO4f, &sFaU6, &sKuv0, &sAOs2)
+var mUseI = l(&s2StZ, &shjfB, &sJig6, &sOwP1, &s5Sgt)
+var mpeTS = l(&s1Jb4, &sjsVP, &sKYc0, &s5I1R, &sOs4G, &sRYpm, &s9835)
+var mhSGw = l(&sInC0, &sIJpK)
+var mFn6n = l(&sjydU, &sl532, &s3fLs)
+var mrkoP = l(&sndSj)
+var mSzhe = lh(&hSzhe, &s1NRc, &st54h, &s7Aqj, &sGHPR, &s0Mpl, &sqjp6, &sSjDM, &sTd56, &sEcTL, &sdCVA, &s6GrX, &s2VbS, &sCSct, &syUye, &sD7CU, &s00OT)
+var m3d78 = l(&sNFbD, &sBQ0i)
+var m9Dzm = l(&sJYWd, &sdkgi, &seXZ8, &sDURj, &sZIE7, &sAZMa, &saxhg)
+var muinN = lh(&huinN, &sZn60, &s2kzv, &sl1zT, &soz9i, &s8ZeK, &sW2Ru, &s8OpQ, &sSKsF, &s7lDD, &sODas, &s3ULt, &sFOC6)
+var mV3xK = lh(&hV3xK, &sGsZm, &sieG1, &sC4db, &sqaji, &sk37u, &sgI9i, &s9LCk, &sbtpR, &sUmiA, &sGMGL, &s70Yv, &sOPIx, &s5evI, &sLHnO, &sUUEP, &snUET, &sF5iV, &sgJ2i, &sKKMa, &sLWAH)
+var mZcTR = l(&sk9yf, &sFh2w, &s9Wct, &svN2x, &seljf, &sW7LY)
+var mhziH = l(&sEg4t, &sFgCk, &szzSQ, &sH2B8, &sBMyX, &sNmx4, &sRgP0, &shyNG)
+var m7FHd = l(&skJik, &sOhA6, &seafI, &snuA5, &soDHL, &syGoT, &szflI)
+var mlJiO = l(&sN2SM)
+var muLFl = lh(&huLFl, &sIcxp, &sleJ6, &s2rB2, &sOIji, &sL5iS, &s4R1N, &sBZ2i, &sUppm, &sKyAH, &si6SI, &sIygS)
+var m52QG = l(&sjkja)
+var mPefZ = lh(&hPefZ, &sfN3k, &scrUj, &sHSZa, &sortf, &sYExf, &scfsh, &sMr3R, &sFydh, &sEH7H)
+var mQasT = l(&su8zu, &sB4Qm, &sqvlw)
+var mKmZg = lh(&hKmZg, &sYvqu, &sfsbI, &s0uVc, &shrLS, &sltZf, &skpDq, &sVGKr, &sTrLO, &s8tL3, &sDO14)
+var mRNPP = l(&ssuZA, &snYep, &sbcGg)
+var mpRj5 = lh(&hpRj5, &s0Zcz, &sWwBa, &sX3aT, &svgvF, &sairU, &sYEv5, &seAkt, &sbAEV, &sGlXU, &shZ1V, &snXhD, &smPNI)
+var mYUS8 = l(&sb5Pf)
+var m9cN2 = lh(&h9cN2, &sDnDD, &sj1hG, &srDie, &sT0pl, &s2l81, &sCILi, &s4J2x, &sso4Q, &s5nk4, &s1GEa, &sP97x, &swpaW, &sBB7k)
+var my7yh = l(&sURSc)
+var mzo99 = lh(&hzo99, &srwVC, &sGMrL, &se2W4, &sIOuU, &s9ErJ, &sun4l, &sZZOf, &sG8h1, &sEjNo, &saP2H, &sgptv, &sgFvC)
+var m14W1 = l(&s2646)
+var mKuMF = l(&sDRWq)
+var mpTqj = l(&sphGG, &szE9W)
+var mv4nt = l(&s82in, &sypBC)
+var mAUN3 = l(&s5B8B, &siUvQ, &sNcMN)
+var m3Onr = l(&sESIu, &sbr41)
+var mmSMU = l(&sgMGZ, &sUmCb, &sPPeO)
+var mbuX3 = l(&sS4ow, &sjjct)
+var mpEHU = l(&sGpRT, &sXEHV, &sMaVM)
+var mRlpI = l(&sY6QZ)
+var mh17f = l(&sffnY)
+var mgDs2 = l(&sIXmV)
+var mm7PE = l(&suew4)
+var mSJ17 = l(&sOscJ)
+var mKmBd = l(&sENDl)
+var mnSxv = l(&sB0nq)
+var m2ayR = l(&sc9Sn)
+var mo9r5 = l(&seaXU)
+var mKOGP = l(&sWEqC)
+var my53i = l(&sqPkG, &sOqLF)
+var mgxTR = l(&s2PrH, &si4Sr, &s1COi, &sNCQm, &sZ42w, &soThk)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mJniy = l(&sozd6, &sonvl, &s9NnT, &sNQ4n, &schBP, &sQrAo, &sdaC5)
+var mPmKM = l(&s9bRZ, &sAgV7, &sSdcO)
+var mEjcM = l(&s01vx, &s9uEf, &srgWA, &smgR7, &safUh, &sdZvX)
+var m0IwM = lh(&h0IwM, &sX88P, &sytYf, &sh0QR, &sdm5a, &sNlgL, &sFKE5, &sUEG7, &sss9H, &s5szt, &s1L9V, &sv9Xv, &sWXdh, &s2bkk, &sZg4z)
+var mGUDL = l(&s7kl5, &sSSna, &s6fqB, &sdWSk, &sMosY, &sYGRT, &sy9Wf, &sZeee)
+var mCg8f = lh(&hCg8f, &sV89c, &sweDn, &sqHM0, &sGCnL, &sydG4, &s6ZmR, &sLZ0d, &sN4DM, &stTuT, &sucJU, &svge5, &syGw8, &scxAi, &shM8p, &s6pH7, &sD9m3, &slFFD, &s5un3)
+var mdVBw = l(&sibR0, &s1ZBm, &sVksS, &sykVp, &s5z3W, &s2CC0, &s50uY, &sVMMN)
+var mBiHe = lh(&hBiHe, &sN3QG, &sjJTc, &sUpGX, &sINVY, &stjaA, &sKnLX, &s4mks, &s1wyR, &snYuW, &szrhN, &sdLJ8, &se9hz)
+var mXBgd = l(&sLUB2, &siP5S, &scVHA)
+var mON33 = l(&sQC52, &sR5aN, &sdwh9, &scAXe)
+var mKfTZ = l(&swAL5, &sTWMc)
+var momul = l(&sewhs, &syJfn, &skuFn, &skEpK, &sY5qm)
+var m0KUm = lh(&h0KUm, &sFoqH, &s6i9J, &sgfdk, &s4xW2, &sxqJS, &sNTGB, &s1de4, &sWdZX, &sHmuc, &s6aOK, &snKBX)
+var mGfdJ = lh(&hGfdJ, &s5Ffm, &skde0, &s7Kmy, &skxlS, &s2zad, &sbylv, &sc1ei, &sNZ7S, &sjJMu, &sZcQH, &sWdJk, &sc2Wm, &sYPJT, &sk4EQ)
+var mC1zz = l(&sDEIx, &s6iAu, &ssbXM)
+var m0d6B = l(&sTFFw, &sg2rf, &sk3Kg, &sFQkO, &sLPsw, &scGYC, &sZMzq, &sahrC)
+var m6a8T = l(&sPb13, &sjpuo)
+var mm8xa = l(&s6gLl, &s80m8, &sI4Hg, &s6dp3, &s9Pqw)
+
+var hWDSk = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 7, 11, 0, 3, 0, 8, 14, 1, 0, 0, 13, 5, 0, 0, 12, 0, 6, 0, 4, 10, 9, 0,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hq0KB = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 0, 6, 0, 7, 0, 10, 12, 3, 0, 0, 0, 8, 0, 0, 0, 11, 0, 0, 1, 9, 0, 0,
+	5, 0, 0, 4, 2, 0, 0, 0,
+}}
+var hOlZl = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	0, 6, 0, 3, 0, 0, 0, 20, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 14, 19, 0,
+	0, 21, 4, 0, 0, 0, 0, 0, 11, 13, 1, 0, 0, 0, 12, 0, 0, 10, 17, 0, 15, 0, 0, 0,
+	2, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 7, 9, 8, 0,
+}}
+var hP3nb = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 9, 0, 5, 10, 8, 0, 0, 0, 0, 11, 0, 0, 0, 2, 0, 0, 7, 0,
+	3, 0, 0, 6, 1, 0, 12, 0,
+}}
+var hC4dX = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 14, 6, 0, 0, 0, 7, 0, 0, 0, 15, 5, 0, 2, 0, 0, 0, 0, 9, 0,
+	0, 0, 0, 0, 17, 0, 0, 0, 16, 13, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0,
+	0, 0, 0, 11, 0, 0, 0, 0, 3, 0, 0, 8, 0, 0, 4, 12,
+}}
+var hFbX9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 9, 8, 4, 1, 0, 0, 2, 0, 0, 0, 0, 7, 0,
+	0, 0, 0, 0, 0, 3, 0, 0,
+}}
+var hM1HZ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 6, 0, 0, 4, 0, 0, 0, 0, 10, 9, 3, 0,
+	2, 7, 5, 0, 1, 0, 0, 0,
+}}
+var hMSeA = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 4, 0, 0, 0, 3, 1, 7, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 2,
+	0, 0, 10, 5, 9, 0, 8, 0,
+}}
+var hai2q = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 5, 0, 3, 7, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 1, 0, 0, 0, 4, 0,
+	0, 6, 8, 0, 9, 0, 0, 0,
+}}
+var hw7St = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 0, 0, 0, 7, 0, 0, 9, 8, 1, 0, 0, 3, 4, 0, 0, 6, 0, 0, 0, 0, 2, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hvvU4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 5, 6, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 8, 0, 7, 0,
+}}
+var hX167 = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 7, 11, 0, 3, 0, 8, 15, 1, 0, 0, 13, 5, 0, 14, 12, 0, 6, 0, 4, 10, 9, 0,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hZ95E = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 9, 0, 5, 10, 8, 0, 0, 12, 0, 11, 0, 0, 0, 2, 0, 0, 7, 0,
+	3, 0, 0, 6, 1, 0, 13, 0,
+}}
+var hOdaG = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 12, 0, 0, 0, 13, 5, 0, 10, 0, 7, 0, 1, 15, 14, 4, 0, 2, 0, 0, 0, 0, 9, 0,
+	3, 0, 0, 8, 0, 0, 6, 11,
+}}
+var hUfZ6 = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 7, 11, 0, 3, 0, 8, 14, 1, 0, 0, 13, 5, 0, 0, 12, 0, 6, 0, 4, 10, 9, 0,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hjUfn = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 9, 0, 5, 10, 8, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 7, 0,
+	3, 0, 0, 6, 1, 0, 11, 0,
+}}
+var hBEfQ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 0, 10, 0, 7, 0, 1, 0, 11, 5, 0, 2, 0, 0, 0, 0, 9, 0,
+	3, 0, 0, 8, 0, 0, 4, 0,
+}}
+var hFS2j = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 9, 8, 4, 1, 0, 0, 2, 0, 0, 0, 0, 7, 0,
+	0, 0, 0, 0, 0, 3, 0, 0,
+}}
+var hSzhe = smithy.MemberHash{Seed: 79, Slots: []uint16{
+	0, 0, 0, 0, 8, 12, 6, 0, 7, 5, 13, 3, 0, 10, 0, 9, 0, 14, 0, 1, 4, 2, 0, 0,
+	0, 0, 16, 0, 15, 0, 0, 11,
+}}
+var huinN = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 5, 1, 0, 0, 0, 0, 0, 11, 0, 10, 9, 0, 0, 6, 4, 0, 12, 0,
+	0, 3, 8, 0, 0, 0, 7, 0,
+}}
+var hV3xK = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	13, 0, 0, 19, 0, 5, 0, 0, 0, 15, 17, 0, 0, 0, 7, 11, 0, 4, 0, 0, 0, 0, 0, 2,
+	0, 0, 0, 0, 8, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 6, 0, 1,
+	9, 0, 0, 0, 0, 20, 0, 3, 0, 18, 12, 0, 0, 0, 0, 16,
+}}
+var huLFl = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	7, 0, 0, 0, 0, 0, 0, 2, 6, 0, 3, 0, 0, 10, 0, 5, 11, 1, 0, 9, 0, 0, 8, 0,
+	0, 0, 0, 0, 0, 4, 0, 0,
+}}
+var hPefZ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 7, 2, 0, 0, 0, 8, 5, 0, 0, 0, 0, 3, 0, 9, 0, 0, 0, 0, 0,
+	6, 0, 4, 1, 0, 0, 0, 0,
+}}
+var hKmZg = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 8, 2, 0, 0, 0, 9, 6, 0, 0, 5, 0, 3, 0, 10, 0, 0, 0, 0, 0,
+	7, 0, 4, 1, 0, 0, 0, 0,
+}}
+var hpRj5 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 2, 7, 9, 0, 0, 0, 0, 0, 6, 8, 0, 5, 0, 3, 4, 10, 0, 0, 11, 1, 0, 0, 12,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h9cN2 = smithy.MemberHash{Seed: 73, Slots: []uint16{
+	0, 0, 0, 0, 0, 9, 0, 0, 6, 0, 0, 4, 0, 0, 5, 11, 12, 0, 0, 0, 13, 0, 3, 0,
+	7, 0, 10, 1, 0, 2, 0, 8,
+}}
+var hzo99 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 0, 0, 7, 0, 10, 8, 0, 0, 6, 2, 11, 0, 0, 5, 0, 4, 0, 0,
+	0, 0, 12, 1, 0, 0, 0, 9,
+}}
+var h0IwM = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 7, 11, 0, 3, 0, 8, 14, 1, 0, 0, 13, 5, 0, 0, 12, 0, 6, 0, 4, 10, 9, 0,
+	0, 0, 0, 0, 0, 0, 2, 0,
+}}
+var hCg8f = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	13, 0, 0, 0, 0, 5, 0, 0, 0, 15, 0, 0, 0, 0, 7, 11, 0, 4, 0, 0, 0, 0, 0, 2,
+	0, 0, 0, 0, 8, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 6, 0, 1,
+	9, 0, 0, 0, 0, 18, 0, 3, 0, 17, 12, 0, 0, 0, 0, 16,
+}}
+var hBiHe = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 9, 0, 5, 10, 8, 0, 0, 0, 0, 11, 0, 0, 0, 2, 0, 0, 7, 0,
+	3, 0, 0, 6, 1, 0, 12, 0,
+}}
+var h0KUm = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 9, 0, 0, 0, 10, 3, 0, 7, 0, 4, 0, 0, 0, 11, 2, 0, 1, 0, 0, 0, 0, 6, 0,
+	0, 0, 0, 5, 0, 0, 0, 8,
+}}
+var hGfdJ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 12, 0, 0, 0, 13, 6, 0, 10, 0, 7, 0, 1, 0, 14, 5, 0, 2, 0, 0, 0, 0, 9, 0,
+	3, 0, 0, 8, 0, 0, 4, 11,
+}}
+
+var sYBlC = s(&iYBlC, nil, nil, kO, &eYBlC)
+var sgaoJ = s(&igaoJ, nil, nil, kO, &egaoJ)
+var svx2D = s(&ivx2D, nil, nil, kO, &evx2D)
+var s7FNA = s(&i7FNA, nil, nil, kO, &e7FNA)
+var szliH = s(&izliH, nil, nil, kO, &ezliH)
+var szKUX = s(&izKUX, nil, nil, kO, &ezKUX)
+var s3KrP = s(&i3KrP, nil, nil, kO, &e3KrP)
+var sttrI = s(&ittrI, nil, nil, kO, &ettrI)
+var sotUR = s(&iotUR, nil, nil, kO, &eotUR)
+var sNOO8 = s(&iNOO8, nil, nil, kO, &eNOO8)
+var s3sls = s(&i3sls, nil, nil, kO, &e3sls)
+var sNQ55 = s(&iNQ55, nil, nil, kO, &eNQ55)
+var sf9nD = s(&if9nD, nil, nil, kO, &ef9nD)
+var ssuLs = s(&isuLs, nil, nil, kO, &esuLs)
+var s4Q0u = s(&i4Q0u, nil, nil, kO, &e4Q0u)
+var sPaWN = s(&iPaWN, nil, nil, kO, &ePaWN)
+var sn5re = s(&in5re, nil, nil, kO, &en5re)
+var s3YKq = s(&i3YKq, nil, nil, kO, &e3YKq)
+var s77yq = s(&i77yq, nil, nil, kO, &e77yq)
+var sCcU4 = s(&iCcU4, nil, nil, kO, &eCcU4)
+var s5xJA = s(&i5xJA, nil, nil, kO, &e5xJA)
+var sTlEl = s(&iTlEl, nil, nil, kO, &eTlEl)
+var sPjBw = s(&iPjBw, nil, nil, kO, &ePjBw)
+var syjC8 = s(&iyjC8, nil, nil, kO, &eyjC8)
+var sw6TK = s(&iw6TK, nil, nil, kO, &ew6TK)
+var su85J = s(&iu85J, nil, nil, kO, &eu85J)
+var s72cB = s(&i72cB, nil, nil, kO, &e72cB)
+var sLCtm = s(&iLCtm, nil, nil, kO, &eLCtm)
+var sKEWr = s(&iKEWr, nil, nil, kO, &eKEWr)
+var s2hWr = s(&i2hWr, nil, nil, kO, &e2hWr)
+var sg15r = s(&ig15r, nil, nil, kO, &eg15r)
+var s5m5t = s(&i5m5t, nil, nil, kO, &e5m5t)
+var sfHEM = s(&ifHEM, nil, nil, kO, &efHEM)
+var sM0GS = s(&iM0GS, nil, nil, kO, &eM0GS)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var sbgSN = s(&ibgSN, nil, nil, kO, &ebgSN)
+var szuDf = s(&izuDf, nil, nil, kO, &ezuDf)
+var sf7pT = s(&if7pT, nil, nil, kO, &ef7pT)
+var sKtYk = s(&iKtYk, nil, nil, kO, &eKtYk)
+var sEVej = s(&iEVej, nil, nil, kO, &eEVej)
+var sBDXA = s(&iBDXA, nil, nil, kO, &eBDXA)
+var sb9Ix = s(&ib9Ix, nil, nil, kO, &eb9Ix)
+var s1KiA = s(&i1KiA, nil, nil, kO, &e1KiA)
+var sstIt = s(&istIt, nil, nil, kO, &estIt)
+var sdJBh = s(&idJBh, nil, nil, kO, &edJBh)
+var snRAD = s(&inRAD, nil, nil, kO, &enRAD)
+var s6CW8 = s(&i6CW8, nil, nil, kO, &e6CW8)
+var sT0Sk = s(&iT0Sk, nil, nil, kO, &eT0Sk)
+var sAGtk = s(&iAGtk, nil, nil, kO, &eAGtk)
+var sQzi5 = s(&iQzi5, nil, nil, kO, &eQzi5)
+var s2lW3 = s(&i2lW3, nil, nil, kO, &e2lW3)
+var szJej = s(&izJej, nil, nil, kO, &ezJej)
+var s409o = s(&i409o, nil, nil, kO, &e409o)
+var sQRhz = s(&iQRhz, nil, nil, kO, &eQRhz)
+var sE0LE = s(&iE0LE, nil, nil, kO, &eE0LE)
+var shOF9 = s(&ihOF9, nil, nil, kO, &ehOF9)
+var szCQA = s(&izCQA, nil, nil, kO, &ezCQA)
+var sJcuY = s(&iJcuY, nil, nil, kO, &eJcuY)
+var slv3T = s(&ilv3T, nil, nil, kO, &elv3T)
+var srKM1 = s(&irKM1, nil, nil, kO, &erKM1)
+var sR622 = s(&iR622, nil, nil, kO, &eR622)
+var s0cMn = s(&i0cMn, nil, nil, kO, &e0cMn)
+var sfsh6 = s(&ifsh6, nil, nil, kO, &efsh6)
+var s3sqV = s(&i3sqV, nil, nil, kO, &e3sqV)
+var snqjq = s(&inqjq, nil, nil, kO, &enqjq)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var s4Pq3 = s(&i4Pq3, nil, nil, kO, &e4Pq3)
+var szjn1 = s(&izjn1, nil, nil, kO, &ezjn1)
+var sQrSv = s(&iQrSv, nil, nil, kO, &eQrSv)
+var s74Cq = s(&i74Cq, nil, nil, kO, &e74Cq)
+var s8t5l = s(&i8t5l, nil, nil, kO, &e8t5l)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sUKrt = s(&iUKrt, nil, nil, kO, &eUKrt)
+var s1HVv = s(&i1HVv, nil, nil, kO, &e1HVv)
+var s0OGh = s(&i0OGh, nil, nil, kO, &e0OGh)
+var s3J1y = s(&i3J1y, nil, nil, kO, &e3J1y)
+var snleO = s(&inleO, nil, nil, kO, &enleO)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sRKc9 = s(&iRKc9, nil, nil, kO, &eRKc9)
+var s67Df = s(&i67Df, nil, nil, kO, &e67Df)
+var siaxh = s(&iiaxh, nil, nil, kO, &eiaxh)
+var sFtJX = s(&iFtJX, nil, nil, kO, &eFtJX)
+var suTOG = s(&iuTOG, nil, nil, kO, &euTOG)
+var sMeil = s(&iMeil, nil, nil, kO, &eMeil)
+var sk6Va = s(&ik6Va, nil, nil, kO, &ek6Va)
+var sE8yZ = s(&iE8yZ, nil, nil, kO, &eE8yZ)
+var sRryA = s(&iRryA, nil, nil, kO, &eRryA)
+var svoNf = s(&ivoNf, nil, nil, kO, &evoNf)
+var sILTl = s(&iILTl, nil, nil, kO, &eILTl)
+var sWTK4 = s(&iWTK4, nil, nil, kO, &eWTK4)
+var sL1Fg = s(&iL1Fg, nil, nil, kO, &eL1Fg)
+var sH0Fc = s(&iH0Fc, nil, nil, kO, &eH0Fc)
+var s8aes = s(&i8aes, nil, nil, kO, &e8aes)
+var s3bUT = s(&i3bUT, nil, nil, kO, &e3bUT)
+var sRQ0s = s(&iRQ0s, nil, nil, kO, &eRQ0s)
+var sjYNs = s(&ijYNs, nil, nil, kO, &ejYNs)
+var sOGQZ = s(&iOGQZ, nil, nil, kO, &eOGQZ)
+var seFgz = s(&ieFgz, nil, nil, kO, &eeFgz)
+var s4Iv9 = s(&i4Iv9, nil, nil, kO, &e4Iv9)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sVBw1 = s(&iVBw1, nil, nil, kO, &eVBw1)
+var sii9s = s(&iii9s, nil, nil, kO, &eii9s)
+var sEKYz = s(&iEKYz, nil, nil, kO, &eEKYz)
+var slSBa = s(&ilSBa, nil, nil, kO, &elSBa)
+var sQGRk = s(&iQGRk, nil, nil, kO, &eQGRk)
+var sUy8Z = s(&iUy8Z, nil, nil, kO, &eUy8Z)
+var sa9Hr = s(&ia9Hr, nil, nil, kO, &ea9Hr)
+var smMjf = s(&imMjf, nil, nil, kO, &emMjf)
+var sIqen = s(&iIqen, nil, nil, kO, &eIqen)
+var spmV1 = s(&ipmV1, nil, nil, kV, &epmV1)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sSATV = f("Reason", &iBzHt, nil, nil, ks, &eSATV)
+var sBzHt = s(&iBzHt, nil, nil, ks, &eBzHt)
+var s5hKu = s(&i5hKu, &m5hKu, nil, kT, &e5hKu)
+var sdyzc = f("Name", &iztIA, nil, nil, ks, &edyzc)
+var s9Yks = f("Value", &pString, nil, nil, ks, &e9Yks)
+var skUPA = s(&ikUPA, &mkUPA, nil, kL, &ekUPA)
+var sGbT4 = f("member", &i5hKu, &m5hKu, nil, kT, &eGbT4)
+var sztIA = s(&iztIA, nil, nil, ks, &eztIA)
+var sMhXI = s(&iMhXI, &mMhXI, nil, kT, &eMhXI)
+var sir1Y = f("Name", &iD9KH, nil, nil, ks, &eir1Y)
+var s26wI = f("Used", &pPrimitiveLong, nil, nil, kl, &e26wI)
+var s2oGH = f("Max", &pPrimitiveLong, nil, nil, kl, &e2oGH)
+var so5MM = s(&io5MM, &mo5MM, nil, kL, &eo5MM)
+var sJnih = f("member", &iMhXI, &mMhXI, nil, kT, &eJnih)
+var sD9KH = s(&iD9KH, nil, nil, ks, &eD9KH)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sFxoi = s(&iFxoi, nil, nil, kb, &eFxoi)
+var sNPn5 = s(&iNPn5, nil, nil, ks, &eNPn5)
+var sBf6U = s(&iBf6U, nil, nil, ks, &eBf6U)
+var sP5ra = s(&iP5ra, nil, nil, ks, &eP5ra)
+var sWaAR = s(&iWaAR, &mWaAR, nil, kL, &eWaAR)
+var swAAp = f("member", &iKrWq, nil, nil, ks, &ewAAp)
+var s2OW1 = s(&i2OW1, nil, nil, ks, &e2OW1)
+var s5CPq = s(&i5CPq, nil, nil, ks, &e5CPq)
+var suAIM = s(&iuAIM, &muAIM, nil, kT, &euAIM)
+var spRfb = f("CarrierName", &pString, nil, nil, ks, &epRfb)
+var svvtp = f("Status", &i5CPq, nil, nil, ks, &evvtp)
+var sJLT4 = s(&iJLT4, &mJLT4, nil, kL, &eJLT4)
+var sRtpW = f("member", &iuAIM, &muAIM, nil, kT, &eRtpW)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sbqg9 = s(&ibqg9, &mbqg9, nil, kT, &ebqg9)
+var sY8tp = f("IamRoleArn", &iXW48, nil, nil, ks, &eY8tp)
+var shAlW = f("LogGroupArn", &i99Z9, nil, nil, ks, &ehAlW)
+var s2tsv = s(&i2tsv, &m2tsv, nil, kT, &e2tsv)
+var stTKw = f("Rules", &iz79O, &mz79O, nil, kL, &etTKw)
+var spHOV = f("DefaultBehavior", &ibzGB, nil, nil, ks, &epHOV)
+var sbzGB = s(&ibzGB, nil, nil, ks, &ebzGB)
+var shbBk = s(&ihbBk, &mhbBk, nil, kT, &ehbBk)
+var sCD0k = f("Conditions", &iA6YU, &mA6YU, nil, kL, &eCD0k)
+var sJIob = f("RuleBehavior", &ibzGB, nil, nil, ks, &eJIob)
+var sCZMp = f("ConditionalValidation", &iPTjU, &mPTjU, nil, kT, &eCZMp)
+var sz79O = s(&iz79O, &mz79O, nil, kL, &ez79O)
+var sI2d2 = f("member", &ihbBk, &mhbBk, nil, kT, &eI2d2)
+var sPTjU = s(&iPTjU, &mPTjU, nil, kT, &ePTjU)
+var sHFvn = f("MinLength", &pInteger, nil, nil, ki, &eHFvn)
+var sXTy8 = f("MaxLength", &pInteger, nil, nil, ki, &eXTy8)
+var s4F8Z = f("Pattern", &pString, nil, nil, ks, &e4F8Z)
+var sgzDU = f("AllowedValues", &i6kPL, &m6kPL, nil, kL, &egzDU)
+var sNz3L = s(&iNz3L, nil, nil, ks, &eNz3L)
+var svFwt = s(&ivFwt, nil, nil, ks, &evFwt)
+var sTXTq = s(&iTXTq, &mTXTq, nil, kL, &eTXTq)
+var szqHT = f("member", &ivFwt, nil, nil, ks, &ezqHT)
+var sTd1d = s(&iTd1d, &mTd1d, nil, kT, &eTd1d)
+var spSUf = f("Name", &ivY4H, nil, nil, ks, &epSUf)
+var seizQ = f("Values", &iPBpc, &mPBpc, nil, kL, &eeizQ)
+var sdZj8 = s(&idZj8, &mdZj8, nil, kL, &edZj8)
+var s95Ze = f("member", &iTd1d, &mTd1d, nil, kT, &e95Ze)
+var svY4H = s(&ivY4H, nil, nil, ks, &evY4H)
+var sGHQP = s(&iGHQP, &mGHQP, nil, kT, &eGHQP)
+var s5swr = f("ConfigurationSetArn", &pString, nil, nil, ks, &e5swr)
+var snPle = f("ConfigurationSetName", &imrqU, nil, nil, ks, &enPle)
+var slZ8j = f("EventDestinations", &i7XUi, &m7XUi, nil, kL, &elZ8j)
+var sMx63 = f("DefaultMessageType", &iWcDz, nil, nil, ks, &eMx63)
+var sH2UO = f("DefaultSenderId", &i9qjv, nil, nil, ks, &eH2UO)
+var swEVC = f("DefaultMessageFeedbackEnabled", &pBoolean, nil, nil, kz, &ewEVC)
+var s59h5 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e59h5)
+var sDzg7 = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eDzg7)
+var sbGb3 = s(&ibGb3, &mbGb3, nil, kL, &ebGb3)
+var sleI7 = f("member", &iGHQP, &mGHQP, nil, kT, &eleI7)
+var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
+var s04S3 = s(&i04S3, &m04S3, nil, kL, &e04S3)
+var sngUv = f("member", &iHD1o, nil, nil, ks, &engUv)
+var sHD1o = s(&iHD1o, nil, nil, ks, &eHD1o)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sQodh = f("Reason", &ic6YZ, nil, nil, ks, &eQodh)
+var sYDjQ = f("ResourceType", &igfo9, nil, nil, ks, &eYDjQ)
+var sq6sr = f("ResourceId", &pString, nil, nil, ks, &eq6sr)
+var sc6YZ = s(&ic6YZ, nil, nil, ks, &ec6YZ)
+var saoOx = s(&iaoOx, nil, nil, ks, &eaoOx)
+var sWcAG = s(&iWcAG, &mWcAG, nil, kM, &eWcAG)
+var sV9sS = f("key", &iaoOx, nil, nil, ks, &eV9sS)
+var sQxpY = f("value", &iIH7y, nil, nil, ks, &eQxpY)
+var sIH7y = s(&iIH7y, nil, nil, ks, &eIH7y)
+var sWUZq = s(&iWUZq, nil, nil, ks, &eWUZq)
+var sa8h0 = s(&ia8h0, &ma8h0, nil, kT, &ea8h0)
+var sIeiH = f("Name", &iXKqY, nil, nil, ks, &eIeiH)
+var srmY4 = f("Values", &iPBpc, &mPBpc, nil, kL, &ermY4)
+var sTzlm = s(&iTzlm, &mTzlm, nil, kL, &eTzlm)
+var sHwKH = f("member", &ia8h0, &ma8h0, nil, kT, &eHwKH)
+var sXKqY = s(&iXKqY, nil, nil, ks, &eXKqY)
+var sh83B = s(&ih83B, &mh83B, nil, kT, &eh83B)
+var solon = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eolon)
+var sWZII = f("Status", &iWUZq, nil, nil, ks, &eWZII)
+var svk1G = f("RcsPlatformId", &pString, nil, nil, ks, &evk1G)
+var sN0Xz = f("RegistrationId", &pString, nil, nil, ks, &eN0Xz)
+var sRqZk = f("CarrierStatus", &iJLT4, &mJLT4, nil, kL, &eRqZk)
+var sgNfW = s(&igNfW, &mgNfW, nil, kL, &egNfW)
+var sXiFZ = f("member", &ih83B, &mh83B, nil, kT, &eXiFZ)
+var sparQ = s(&iparQ, nil, nil, ks, &eparQ)
+var s6eOx = s(&i6eOx, nil, nil, ks, &e6eOx)
+var sJfke = s(&iJfke, &mJfke, nil, kM, &eJfke)
+var sF4Nq = f("key", &i6eOx, nil, nil, ks, &eF4Nq)
+var sg4dg = f("value", &iA59D, nil, nil, ks, &eg4dg)
+var sA59D = s(&iA59D, nil, nil, ks, &eA59D)
+var sV6IT = s(&iV6IT, &mV6IT, nil, kL, &eV6IT)
+var sUYGP = f("member", &iKrWq, nil, nil, ks, &eUYGP)
+var sN2Fp = s(&iN2Fp, nil, nil, ks, &eN2Fp)
+var sfi67 = s(&ifi67, nil, nil, ks, &efi67)
+var sYKp9 = s(&iYKp9, &mYKp9, nil, kT, &eYKp9)
+var seRu6 = f("EventDestinationName", &i4TDP, nil, nil, ks, &eeRu6)
+var s2SwQ = f("Enabled", &pBoolean, nil, nil, kz, &e2SwQ)
+var sW5bT = f("MatchingEventTypes", &iRZSi, &mRZSi, nil, kL, &eW5bT)
+var sXTUR = f("CloudWatchLogsDestination", &ibqg9, &mbqg9, nil, kT, &eXTUR)
+var szlTO = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &ezlTO)
+var sKGc9 = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &eKGc9)
+var s7XUi = s(&i7XUi, &m7XUi, nil, kL, &e7XUi)
+var sZR0j = f("member", &iYKp9, &mYKp9, nil, kT, &eZR0j)
+var s4TDP = s(&i4TDP, nil, nil, ks, &e4TDP)
+var sCB9J = s(&iCB9J, nil, nil, ks, &eCB9J)
+var sRZSi = s(&iRZSi, &mRZSi, nil, kL, &eRZSi)
+var svZoK = f("member", &iCB9J, nil, nil, ks, &evZoK)
+var sq4Bx = s(&iq4Bx, &mq4Bx, nil, kT, &eq4Bx)
+var s0sHu = f("DependsOnFieldPath", &iK3xR, nil, nil, ks, &e0sHu)
+var sxImp = f("Operator", &iNz3L, nil, nil, ks, &exImp)
+var sCC0x = f("Values", &iTXTq, &mTXTq, nil, kL, &eCC0x)
+var sA6YU = s(&iA6YU, &mA6YU, nil, kL, &eA6YU)
+var s60o7 = f("member", &iq4Bx, &mq4Bx, nil, kT, &e60o7)
+var sK3xR = s(&iK3xR, nil, nil, ks, &eK3xR)
+var stqA5 = s(&itqA5, &mtqA5, nil, kL, &etqA5)
+var scQua = f("member", &iK3xR, nil, nil, ks, &ecQua)
+var sf4PL = s(&if4PL, nil, nil, ks, &ef4PL)
+var sif2j = s(&iif2j, nil, nil, ks, &eif2j)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sPUeY = s(&iPUeY, nil, nil, ks, &ePUeY)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sOfCY = f("RequestId", &pString, nil, nil, ks, &eOfCY)
+var s5sVj = s(&i5sVj, nil, nil, ks, &e5sVj)
+var sb9fv = s(&ib9fv, &mb9fv, nil, kL, &eb9fv)
+var sLGOH = f("member", &i5sVj, nil, nil, ks, &eLGOH)
+var s9TWb = s(&i9TWb, nil, nil, ks, &e9TWb)
+var sbiIy = s(&ibiIy, nil, nil, ks, &ebiIy)
+var sjcVX = s(&ijcVX, &mjcVX, nil, kT, &ejcVX)
+var ssANn = f("Name", &iCDpm, nil, nil, ks, &esANn)
+var sDHPo = f("Values", &iPBpc, &mPBpc, nil, kL, &eDHPo)
+var sB0hx = s(&iB0hx, &mB0hx, nil, kL, &eB0hx)
+var soa6Z = f("member", &ijcVX, &mjcVX, nil, kT, &eoa6Z)
+var sCDpm = s(&iCDpm, nil, nil, ks, &eCDpm)
+var s2Bhq = s(&i2Bhq, &m2Bhq, nil, kT, &e2Bhq)
+var sl4ov = f("Keyword", &i9TWb, nil, nil, ks, &el4ov)
+var seM1O = f("KeywordMessage", &ikJ7E, nil, nil, ks, &eeM1O)
+var sCQ91 = f("KeywordAction", &ibiIy, nil, nil, ks, &eCQ91)
+var spAvk = s(&ipAvk, &mpAvk, nil, kL, &epAvk)
+var s9TFo = f("member", &i2Bhq, &m2Bhq, nil, kT, &e9TFo)
+var sCia0 = s(&iCia0, &mCia0, nil, kL, &eCia0)
+var sOZvd = f("member", &i9TWb, nil, nil, ks, &eOZvd)
+var skJ7E = s(&ikJ7E, nil, nil, ks, &ekJ7E)
+var snxab = s(&inxab, &mnxab, nil, kT, &enxab)
+var smSLD = f("IamRoleArn", &iXW48, nil, nil, ks, &emSLD)
+var sKuOG = f("DeliveryStreamArn", &iparQ, nil, nil, ks, &eKuOG)
+var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
+var sj6x9 = s(&ij6x9, nil, nil, ki, &ej6x9)
+var sXT7W = s(&iXT7W, &mXT7W, nil, kL, &eXT7W)
+var souK5 = f("member", &ifA2P, &mfA2P, nil, kT, &eouK5)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var saEYW = s(&iaEYW, &maEYW, nil, kM, &eaEYW)
+var szgTm = f("key", &pString, nil, nil, ks, &ezgTm)
+var s8Hq6 = f("value", &pPrimitiveLong, nil, nil, kl, &e8Hq6)
+var sPh18 = s(&iPh18, nil, nil, ks, &ePh18)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s0E53 = s(&i0E53, nil, nil, ks, &e0E53)
+var sZCkn = s(&iZCkn, nil, nil, ks, &eZCkn)
+var sN79H = s(&iN79H, &mN79H, nil, kL, &eN79H)
+var sl0If = f("member", &iA3US, nil, nil, ks, &el0If)
+var sA3US = s(&iA3US, nil, nil, ks, &eA3US)
+var sdCbh = s(&idCbh, nil, nil, ks, &edCbh)
+var s52jg = s(&i52jg, nil, nil, ks, &e52jg)
+var sWcDz = s(&iWcDz, nil, nil, ks, &eWcDz)
+var s778y = s(&i778y, &m778y, nil, kL, &e778y)
+var svagU = f("member", &iWcDz, nil, nil, ks, &evagU)
+var s4SAp = s(&i4SAp, &m4SAp, nil, kT, &e4SAp)
+var sV4me = f("RateLimits", &iaEYW, &maEYW, nil, kM, &eV4me)
+var scFc0 = f("DailyMessageCaps", &iaEYW, &maEYW, nil, kM, &ecFc0)
+var s6gTN = s(&i6gTN, nil, nil, ks, &e6gTN)
+var sNKFJ = s(&iNKFJ, nil, nil, kl, &eNKFJ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sgHNk = s(&igHNk, &mgHNk, nil, kL, &egHNk)
+var szPWs = f("member", &i40B7, &m40B7, nil, kT, &ezPWs)
+var s54sx = s(&i54sx, nil, nil, ks, &e54sx)
+var suC2W = s(&iuC2W, nil, nil, ks, &euC2W)
+var scTa1 = s(&icTa1, &mcTa1, nil, kT, &ecTa1)
+var so2NU = f("Name", &izx2A, nil, nil, ks, &eo2NU)
+var sGX5T = f("Values", &iPBpc, &mPBpc, nil, kL, &eGX5T)
+var sSNCu = s(&iSNCu, &mSNCu, nil, kL, &eSNCu)
+var stonJ = f("member", &icTa1, &mcTa1, nil, kT, &etonJ)
+var szx2A = s(&izx2A, nil, nil, ks, &ezx2A)
+var sho7q = s(&iho7q, nil, nil, ks, &eho7q)
+var s5rKW = s(&i5rKW, &m5rKW, nil, kL, &e5rKW)
+var sL9ky = f("member", &izHNy, nil, nil, ks, &eL9ky)
+var szHNy = s(&izHNy, nil, nil, ks, &ezHNy)
+var sWDSk = s(&iWDSk, &mWDSk, nil, kT, &eWDSk)
+var sBKCo = f("NotifyConfigurationArn", &i54sx, nil, nil, ks, &eBKCo)
+var s5WJ0 = f("NotifyConfigurationId", &iho7q, nil, nil, ks, &e5WJ0)
+var scF1a = f("DisplayName", &iuC2W, nil, nil, ks, &ecF1a)
+var sPjrT = f("UseCase", &iM1QR, nil, nil, ks, &ePjrT)
+var saGIC = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &eaGIC)
+var sDG8y = f("PoolId", &pString, nil, nil, ks, &eDG8y)
+var sSppi = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &eSppi)
+var sKJFf = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &eKJFf)
+var smKBL = f("Tier", &igjfD, nil, nil, ks, &emKBL)
+var sg0JD = f("TierUpgradeStatus", &iibp4, nil, nil, ks, &eg0JD)
+var sRHZU = f("Status", &iPOnM, nil, nil, ks, &eRHZU)
+var s4xil = f("RejectionReason", &pString, nil, nil, ks, &e4xil)
+var szMbT = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &ezMbT)
+var sd5H5 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ed5H5)
+var s6rN9 = s(&i6rN9, &m6rN9, nil, kL, &e6rN9)
+var sg3zx = f("member", &iWDSk, &mWDSk, nil, kT, &eg3zx)
+var sPOnM = s(&iPOnM, nil, nil, ks, &ePOnM)
+var sgjfD = s(&igjfD, nil, nil, ks, &egjfD)
+var sUpPe = s(&iUpPe, &mUpPe, nil, kL, &eUpPe)
+var szhKV = f("member", &igjfD, nil, nil, ks, &ezhKV)
+var sM1QR = s(&iM1QR, nil, nil, ks, &eM1QR)
+var s3PKO = s(&i3PKO, &m3PKO, nil, kT, &e3PKO)
+var sbp4q = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ebp4q)
+var s7MM2 = f("CountryName", &pString, nil, nil, ks, &e7MM2)
+var s3blz = f("SupportedChannels", &iAZbl, &mAZbl, nil, kL, &e3blz)
+var seLTX = f("SupportedUseCases", &irgyx, &mrgyx, nil, kL, &eeLTX)
+var scgaP = f("SupportedTiers", &iDKhW, &mDKhW, nil, kL, &ecgaP)
+var s0lpO = f("CustomerOwnedIdentityRequired", &pPrimitiveBoolean, nil, nil, kz, &e0lpO)
+var ssajJ = s(&isajJ, &msajJ, nil, kL, &esajJ)
+var sGX5m = f("member", &i3PKO, &m3PKO, nil, kT, &eGX5m)
+var sAZbl = s(&iAZbl, &mAZbl, nil, kL, &eAZbl)
+var smxAz = f("member", &iOtCK, nil, nil, ks, &emxAz)
+var sC7Z5 = s(&iC7Z5, nil, nil, ks, &eC7Z5)
+var sp0AA = s(&ip0AA, nil, nil, ks, &ep0AA)
+var sMsxO = s(&iMsxO, &mMsxO, nil, kT, &eMsxO)
+var sI0UD = f("Name", &ipFir, nil, nil, ks, &eI0UD)
+var s5B1N = f("Values", &iPBpc, &mPBpc, nil, kL, &e5B1N)
+var sDPrZ = s(&iDPrZ, &mDPrZ, nil, kL, &eDPrZ)
+var sowod = f("member", &iMsxO, &mMsxO, nil, kT, &eowod)
+var spFir = s(&ipFir, nil, nil, ks, &epFir)
+var sLZLr = s(&iLZLr, nil, nil, ks, &eLZLr)
+var sxowx = s(&ixowx, &mxowx, nil, kL, &exowx)
+var sv3bP = f("member", &iLZLr, nil, nil, ks, &ev3bP)
+var sq0KB = s(&iq0KB, &mq0KB, nil, kT, &eq0KB)
+var suxGG = f("TemplateId", &iLZLr, nil, nil, ks, &euxGG)
+var stt6g = f("Version", &ihrRS, nil, nil, ki, &ett6g)
+var sFWtk = f("TemplateType", &i9FsG, nil, nil, ks, &eFWtk)
+var sNFZa = f("Channels", &iYYaA, &mYYaA, nil, kL, &eNFZa)
+var sBdKo = f("TierAccess", &iUpPe, &mUpPe, nil, kL, &eBdKo)
+var sezGp = f("Status", &ie69J, nil, nil, ks, &eezGp)
+var soUvs = f("SupportedCountries", &ib9fv, &mb9fv, nil, kL, &eoUvs)
+var sskzq = f("LanguageCode", &iC7Z5, nil, nil, ks, &eskzq)
+var sky1H = f("Content", &iVX4w, nil, nil, ks, &eky1H)
+var sieVk = f("Variables", &ikwji, &mkwji, nil, kM, &eieVk)
+var sjkiT = f("SupportedVoiceIds", &iUa28, &mUa28, nil, kL, &ejkiT)
+var sTyHB = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eTyHB)
+var sSC7X = s(&iSC7X, &mSC7X, nil, kL, &eSC7X)
+var sElpm = f("member", &iq0KB, &mq0KB, nil, kT, &eElpm)
+var se69J = s(&ie69J, nil, nil, ks, &ee69J)
+var s9FsG = s(&i9FsG, nil, nil, ks, &e9FsG)
+var shrRS = s(&ihrRS, nil, nil, ki, &ehrRS)
+var sDKhW = s(&iDKhW, &mDKhW, nil, kL, &eDKhW)
+var sYYUV = f("member", &igjfD, nil, nil, ks, &eYYUV)
+var srgyx = s(&irgyx, &mrgyx, nil, kL, &ergyx)
+var sTF7r = f("member", &iM1QR, nil, nil, ks, &eTF7r)
+var sOtCK = s(&iOtCK, nil, nil, ks, &eOtCK)
+var sYYaA = s(&iYYaA, &mYYaA, nil, kL, &eYYaA)
+var snmvo = f("member", &iOtCK, nil, nil, ks, &enmvo)
+var sNp2v = s(&iNp2v, &mNp2v, nil, kL, &eNp2v)
+var skVsE = f("member", &i9SgN, nil, nil, ks, &ekVsE)
+var s9SgN = s(&i9SgN, nil, nil, ks, &e9SgN)
+var sQPQL = s(&iQPQL, &mQPQL, nil, kT, &eQPQL)
+var smJGa = f("PreferenceType", &i1cLG, &m1cLG, nil, kL, &emJGa)
+var ssnB2 = f("Filter", &iNp2v, &mNp2v, nil, kL, &esnB2)
+var ssMPM = s(&isMPM, &msMPM, nil, kL, &esMPM)
+var sWbtV = f("member", &iQPQL, &mQPQL, nil, kT, &eWbtV)
+var spmoB = s(&ipmoB, nil, nil, ks, &epmoB)
+var s05sj = s(&i05sj, nil, nil, ks, &e05sj)
+var snJr6 = s(&inJr6, &mnJr6, nil, kT, &enJr6)
+var sqyn4 = f("Name", &iHUGo, nil, nil, ks, &eqyn4)
+var sNcWA = f("Values", &iPBpc, &mPBpc, nil, kL, &eNcWA)
+var s0QMH = s(&i0QMH, &m0QMH, nil, kL, &e0QMH)
+var s85wt = f("member", &inJr6, &mnJr6, nil, kT, &e85wt)
+var sHUGo = s(&iHUGo, nil, nil, ks, &eHUGo)
+var su5nX = s(&iu5nX, &mu5nX, nil, kT, &eu5nX)
+var s0Pw2 = f("OptedOutNumber", &iKrWq, nil, nil, ks, &e0Pw2)
+var sNeRL = f("OptedOutTimestamp", &pTimestamp, nil, nil, kt, &eNeRL)
+var sgBLj = f("EndUserOptedOut", &pPrimitiveBoolean, nil, nil, kz, &egBLj)
+var s1dZD = s(&i1dZD, &m1dZD, nil, kL, &e1dZD)
+var sSDWe = f("member", &iu5nX, &mu5nX, nil, kT, &eSDWe)
+var slhGD = s(&ilhGD, &mlhGD, nil, kL, &elhGD)
+var sf8OI = f("member", &iKrWq, nil, nil, ks, &ef8OI)
+var sq6B6 = s(&iq6B6, &mq6B6, nil, kT, &eq6B6)
+var sAhE8 = f("OptOutListArn", &pString, nil, nil, ks, &eAhE8)
+var swFoN = f("OptOutListName", &ihSpl, nil, nil, ks, &ewFoN)
+var sXD09 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eXD09)
+var sofqM = s(&iofqM, &mofqM, nil, kL, &eofqM)
+var so3qx = f("member", &iq6B6, &mq6B6, nil, kT, &eo3qx)
+var shSpl = s(&ihSpl, nil, nil, ks, &ehSpl)
+var sSoKD = s(&iSoKD, &mSoKD, nil, kL, &eSoKD)
+var sK7gW = f("member", &iexHf, nil, nil, ks, &eK7gW)
+var sexHf = s(&iexHf, nil, nil, ks, &eexHf)
+var sKaER = s(&iKaER, &mKaER, nil, kT, &eKaER)
+var s6Gm6 = f("OriginationIdentityArn", &pString, nil, nil, ks, &e6Gm6)
+var svS7s = f("OriginationIdentity", &pString, nil, nil, ks, &evS7s)
+var s1ghS = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e1ghS)
+var sXQkH = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &eXQkH)
+var sysMb = f("PhoneNumber", &iKrWq, nil, nil, ks, &eysMb)
+var swCwV = s(&iwCwV, &mwCwV, nil, kL, &ewCwV)
+var sWMxJ = f("member", &iKaER, &mKaER, nil, kT, &eWMxJ)
+var s4STZ = s(&i4STZ, nil, nil, ks, &e4STZ)
+var sKrWq = s(&iKrWq, nil, nil, ks, &eKrWq)
+var seHDT = s(&ieHDT, &meHDT, nil, kT, &eeHDT)
+var sUHvu = f("Name", &iSgjJ, nil, nil, ks, &eUHvu)
+var sVguE = f("Values", &iPBpc, &mPBpc, nil, kL, &eVguE)
+var scxHE = s(&icxHE, &mcxHE, nil, kL, &ecxHE)
+var shxdE = f("member", &ieHDT, &meHDT, nil, kT, &ehxdE)
+var sSgjJ = s(&iSgjJ, nil, nil, ks, &eSgjJ)
+var syYMB = s(&iyYMB, &myYMB, nil, kL, &eyYMB)
+var s2ZKG = f("member", &idKyw, nil, nil, ks, &e2ZKG)
+var sdKyw = s(&idKyw, nil, nil, ks, &edKyw)
+var sOlZl = s(&iOlZl, &mOlZl, nil, kT, &eOlZl)
+var sZxui = f("PhoneNumberArn", &pString, nil, nil, ks, &eZxui)
+var scWfb = f("PhoneNumberId", &pString, nil, nil, ks, &ecWfb)
+var slC1K = f("PhoneNumber", &iKrWq, nil, nil, ks, &elC1K)
+var sDOqD = f("Status", &ipmoB, nil, nil, ks, &eDOqD)
+var sb0Ip = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eb0Ip)
+var sYiTG = f("MessageType", &iWcDz, nil, nil, ks, &eYiTG)
+var sGNVy = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &eGNVy)
+var shEdq = f("NumberType", &i05sj, nil, nil, ks, &ehEdq)
+var sgjQ9 = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &egjQ9)
+var sRxxD = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eRxxD)
+var sS1w8 = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eS1w8)
+var sRAGk = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eRAGk)
+var sans9 = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &eans9)
+var s3GiA = f("OptOutListName", &ihSpl, nil, nil, ks, &e3GiA)
+var snUB9 = f("InternationalSendingEnabled", &pPrimitiveBoolean, nil, nil, kz, &enUB9)
+var saUKE = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eaUKE)
+var sEv0W = f("PoolId", &pString, nil, nil, ks, &eEv0W)
+var sijpc = f("RegistrationId", &pString, nil, nil, ks, &eijpc)
+var sg1Yh = f("MessagingLimits", &i4SAp, &m4SAp, nil, kT, &eg1Yh)
+var s3yRW = f("PricingTier", &pString, nil, nil, ks, &e3yRW)
+var sLz4H = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eLz4H)
+var s6wdO = s(&i6wdO, &m6wdO, nil, kL, &e6wdO)
+var sftXu = f("member", &iOlZl, &mOlZl, nil, kT, &eftXu)
+var sd4Oi = s(&id4Oi, nil, nil, ks, &ed4Oi)
+var sWt9q = s(&iWt9q, nil, nil, ks, &eWt9q)
+var sDwbR = s(&iDwbR, nil, nil, ks, &eDwbR)
+var sBpY5 = s(&iBpY5, &mBpY5, nil, kT, &eBpY5)
+var sftfr = f("Name", &ihs8H, nil, nil, ks, &eftfr)
+var sMdT1 = f("Values", &iPBpc, &mPBpc, nil, kL, &eMdT1)
+var syzDP = s(&iyzDP, &myzDP, nil, kL, &eyzDP)
+var sdnTP = f("member", &iBpY5, &mBpY5, nil, kT, &ednTP)
+var shs8H = s(&ihs8H, nil, nil, ks, &ehs8H)
+var saqwi = s(&iaqwi, &maqwi, nil, kL, &eaqwi)
+var sm5C3 = f("member", &i3le4, nil, nil, ks, &em5C3)
+var s3le4 = s(&i3le4, nil, nil, ks, &e3le4)
+var sP3nb = s(&iP3nb, &mP3nb, nil, kT, &eP3nb)
+var s6dEz = f("PoolArn", &pString, nil, nil, ks, &e6dEz)
+var sJvbm = f("PoolId", &pString, nil, nil, ks, &eJvbm)
+var soe7M = f("Status", &iOqUk, nil, nil, ks, &eoe7M)
+var s0ib3 = f("MessageType", &iWcDz, nil, nil, ks, &e0ib3)
+var sMR6V = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eMR6V)
+var syqXa = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eyqXa)
+var sz01r = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &ez01r)
+var sw7hd = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &ew7hd)
+var sb6Gh = f("OptOutListName", &ihSpl, nil, nil, ks, &eb6Gh)
+var sQ1wJ = f("SharedRoutesEnabled", &pPrimitiveBoolean, nil, nil, kz, &eQ1wJ)
+var shs9g = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &ehs9g)
+var stqmG = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &etqmG)
+var sYen5 = s(&iYen5, &mYen5, nil, kL, &eYen5)
+var swOPG = f("member", &iP3nb, &mP3nb, nil, kT, &ewOPG)
+var s2E91 = s(&i2E91, &m2E91, nil, kT, &e2E91)
+var syQwD = f("Name", &iokKG, nil, nil, ks, &eyQwD)
+var saHdX = f("Values", &iPBpc, &mPBpc, nil, kL, &eaHdX)
+var sEx6e = s(&iEx6e, &mEx6e, nil, kL, &eEx6e)
+var spkWk = f("member", &i2E91, &m2E91, nil, kT, &epkWk)
+var sokKG = s(&iokKG, nil, nil, ks, &eokKG)
+var sOqUk = s(&iOqUk, nil, nil, ks, &eOqUk)
+var swSrD = s(&iwSrD, nil, nil, ks, &ewSrD)
+var s1cLG = s(&i1cLG, &m1cLG, nil, kL, &e1cLG)
+var sqrmx = f("member", &iwSrD, nil, nil, ks, &eqrmx)
+var se6EV = s(&ie6EV, nil, nil, ks, &ee6EV)
+var sRAz1 = s(&iRAz1, &mRAz1, nil, kM, &eRAz1)
+var siRLe = f("key", &i5sVj, nil, nil, ks, &eiRLe)
+var snsKs = f("value", &ienKP, &menKP, nil, kT, &ensKs)
+var senKP = s(&ienKP, &menKP, nil, kT, &eenKP)
+var s03XH = f("ProtectStatus", &irJZg, nil, nil, ks, &e03XH)
+var skgyJ = s(&ikgyJ, &mkgyJ, nil, kT, &ekgyJ)
+var sxJZq = f("Name", &iyWfr, nil, nil, ks, &exJZq)
+var sBpG3 = f("Values", &iPBpc, &mPBpc, nil, kL, &eBpG3)
+var sEzSi = s(&iEzSi, &mEzSi, nil, kL, &eEzSi)
+var sXfDJ = f("member", &ikgyJ, &mkgyJ, nil, kT, &eXfDJ)
+var syWfr = s(&iyWfr, nil, nil, ks, &eyWfr)
+var s7RpJ = s(&i7RpJ, nil, nil, ks, &e7RpJ)
+var s4ctk = s(&i4ctk, &m4ctk, nil, kL, &e4ctk)
+var sm1Fe = f("member", &iYN2U, nil, nil, ks, &em1Fe)
+var sYN2U = s(&iYN2U, nil, nil, ks, &eYN2U)
+var satap = s(&iatap, &matap, nil, kT, &eatap)
+var s3KQQ = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &e3KQQ)
+var spOIN = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &epOIN)
+var sOfH0 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eOfH0)
+var sJILx = f("AccountDefault", &pPrimitiveBoolean, nil, nil, kz, &eJILx)
+var scKIG = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &ecKIG)
+var sowxm = s(&iowxm, &mowxm, nil, kL, &eowxm)
+var sRBAR = f("member", &iatap, &matap, nil, kT, &eRBAR)
+var sF0Mf = s(&iF0Mf, nil, nil, ks, &eF0Mf)
+var sC2qU = s(&iC2qU, &mC2qU, nil, kT, &eC2qU)
+var s0GVa = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &e0GVa)
+var sg6Za = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eg6Za)
+var sHF11 = f("Action", &iF0Mf, nil, nil, ks, &eHF11)
+var sJiLH = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eJiLH)
+var s60mJ = f("ExpirationTimestamp", &pTimestamp, nil, nil, kt, &e60mJ)
+var sfA2P = s(&ifA2P, &mfA2P, nil, kT, &efA2P)
+var shfEN = f("Name", &iURJP, nil, nil, ks, &ehfEN)
+var sBcWc = f("Values", &iPBpc, &mPBpc, nil, kL, &eBcWc)
+var sURJP = s(&iURJP, nil, nil, ks, &eURJP)
+var sP9nN = s(&iP9nN, &mP9nN, nil, kL, &eP9nN)
+var sIID5 = f("member", &iC2qU, &mC2qU, nil, kT, &eIID5)
+var srJZg = s(&irJZg, nil, nil, ks, &erJZg)
+var sBASC = s(&iBASC, &mBASC, nil, kT, &eBASC)
+var sPn4O = f("Name", &i4MDe, nil, nil, ks, &ePn4O)
+var sIhTZ = f("Values", &iPBpc, &mPBpc, nil, kL, &eIhTZ)
+var swCCn = s(&iwCCn, &mwCCn, nil, kL, &ewCCn)
+var sZsug = f("member", &iBASC, &mBASC, nil, kT, &eZsug)
+var s4MDe = s(&i4MDe, nil, nil, ks, &e4MDe)
+var sTzCe = s(&iTzCe, &mTzCe, nil, kL, &eTzCe)
+var sVd9K = f("member", &ieavE, nil, nil, ks, &eVd9K)
+var seavE = s(&ieavE, nil, nil, ks, &eeavE)
+var sC4dX = s(&iC4dX, &mC4dX, nil, kT, &eC4dX)
+var s34TV = f("RcsAgentArn", &pString, nil, nil, ks, &e34TV)
+var sostY = f("RcsAgentId", &pString, nil, nil, ks, &eostY)
+var sjV6F = f("Status", &iVg3J, nil, nil, ks, &ejV6F)
+var sLqo0 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eLqo0)
+var sN29j = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eN29j)
+var sSz0i = f("OptOutListName", &ihSpl, nil, nil, ks, &eSz0i)
+var sPgX8 = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &ePgX8)
+var sKfeF = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eKfeF)
+var sb0Y0 = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eb0Y0)
+var sTJqb = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eTJqb)
+var sC5ME = f("PoolId", &pString, nil, nil, ks, &eC5ME)
+var s0d8u = f("TwoWayMediaS3BucketName", &icsaa, nil, nil, ks, &e0d8u)
+var sDUbp = f("TwoWayMediaS3KeyPrefix", &iWqUh, nil, nil, ks, &eDUbp)
+var sUTcB = f("TwoWayMediaS3Role", &iXW48, nil, nil, ks, &eUTcB)
+var sPM7G = f("TwoWayRcsEventsEnabled", &ig5X9, &mg5X9, nil, kL, &ePM7G)
+var sdCG5 = f("TestingAgent", &isDom, &msDom, nil, kT, &edCG5)
+var sxdjJ = f("MessagingLimits", &i4SAp, &m4SAp, nil, kT, &exdjJ)
+var swNu6 = s(&iwNu6, &mwNu6, nil, kL, &ewNu6)
+var swhIv = f("member", &iC4dX, &mC4dX, nil, kT, &ewhIv)
+var sVg3J = s(&iVg3J, nil, nil, ks, &eVg3J)
+var sugC4 = s(&iugC4, nil, nil, ks, &eugC4)
+var sTbYW = s(&iTbYW, nil, nil, ks, &eTbYW)
+var s6OpP = s(&i6OpP, &m6OpP, nil, kT, &e6OpP)
+var sCuHb = f("Title", &iZPOb, nil, nil, ks, &eCuHb)
+var slKTE = f("Description", &i4x8y, nil, nil, ks, &elKTE)
+var s2rT3 = f("Media", &iVjsI, &mVjsI, nil, kT, &e2rT3)
+var sFRBR = f("Suggestions", &ilzb0, &mlzb0, nil, kL, &eFRBR)
+var s4x8y = s(&i4x8y, nil, nil, ks, &e4x8y)
+var sVjsI = s(&iVjsI, &mVjsI, nil, kT, &eVjsI)
+var sw8rw = f("FileUrl", &i4tRs, nil, nil, ks, &ew8rw)
+var sq2kD = f("ThumbnailUrl", &i4tRs, nil, nil, ks, &eq2kD)
+var sFn9l = f("Height", &pString, nil, nil, ks, &eFn9l)
+var slzb0 = s(&ilzb0, &mlzb0, nil, kL, &elzb0)
+var srSK7 = f("member", &iJl0V, &mJl0V, nil, kU, &erSK7)
+var sZPOb = s(&iZPOb, nil, nil, ks, &eZPOb)
+var sNym0 = s(&iNym0, &mNym0, nil, kT, &eNym0)
+var sY5eV = f("CardWidth", &pString, nil, nil, ks, &eY5eV)
+var ssr3K = f("CardContents", &ilcYl, &mlcYl, nil, kL, &esr3K)
+var syvWo = s(&iyvWo, &myvWo, nil, kT, &eyvWo)
+var swzSU = f("Title", &iZPOb, nil, nil, ks, &ewzSU)
+var sFHvJ = f("Description", &i4x8y, nil, nil, ks, &eFHvJ)
+var sZ9Be = f("Media", &iX583, &mX583, nil, kT, &eZ9Be)
+var sW6Bt = f("Suggestions", &ilzb0, &mlzb0, nil, kL, &eW6Bt)
+var slcYl = s(&ilcYl, &mlcYl, nil, kL, &elcYl)
+var smtSV = f("member", &iyvWo, &myvWo, nil, kT, &emtSV)
+var sX583 = s(&iX583, &mX583, nil, kT, &eX583)
+var sTT2t = f("FileUrl", &i4tRs, nil, nil, ks, &eTT2t)
+var s5PwV = f("ThumbnailUrl", &i4tRs, nil, nil, ks, &e5PwV)
+var s0GkZ = f("Height", &pString, nil, nil, ks, &e0GkZ)
+var s2dqY = s(&i2dqY, &m2dqY, nil, kU, &e2dqY)
+var sqaDc = f("TextMessage", &i77dO, &m77dO, nil, kT, &eqaDc)
+var s4RMY = f("FileMessage", &iCV3x, &mCV3x, nil, kT, &e4RMY)
+var sCjGS = f("RichCard", &i3CQq, &m3CQq, nil, kT, &eCjGS)
+var shd42 = f("Carousel", &iNym0, &mNym0, nil, kT, &ehd42)
+var sUzHn = s(&iUzHn, &mUzHn, nil, kT, &eUzHn)
+var s76ta = f("Text", &ipXwX, nil, nil, ks, &e76ta)
+var sw5eK = f("PostbackData", &imxgq, nil, nil, ks, &ew5eK)
+var sUNO6 = f("Title", &iTbYW, nil, nil, ks, &eUNO6)
+var sz7yi = f("StartTime", &pTimestamp, nil, nil, kt, &ez7yi)
+var ssHIO = f("EndTime", &pTimestamp, nil, nil, kt, &esHIO)
+var s5nVc = f("Description", &iugC4, nil, nil, ks, &e5nVc)
+var sJ1NG = s(&iJ1NG, &mJ1NG, nil, kT, &eJ1NG)
+var scfql = f("Text", &ipXwX, nil, nil, ks, &ecfql)
+var slltZ = f("PostbackData", &imxgq, nil, nil, ks, &elltZ)
+var sgH5z = f("PhoneNumber", &iKrWq, nil, nil, ks, &egH5z)
+var sCyYf = s(&iCyYf, nil, nil, ks, &eCyYf)
+var sg5X9 = s(&ig5X9, &mg5X9, nil, kL, &eg5X9)
+var sXFF0 = f("member", &iCyYf, nil, nil, ks, &eXFF0)
+var syIQm = s(&iyIQm, nil, nil, ks, &eyIQm)
+var svi3y = s(&ivi3y, &mvi3y, nil, kT, &evi3y)
+var spolU = f("Channel", &iyIQm, nil, nil, ks, &epolU)
+var smwLq = f("MessageBody", &im37i, nil, nil, ks, &emwLq)
+var s2lEL = f("MediaUrls", &iN79H, &mN79H, nil, kL, &e2lEL)
+var sk5XY = f("OriginationIdentity", &iRG6j, nil, nil, ks, &ek5XY)
+var sm37i = s(&im37i, nil, nil, ks, &em37i)
+var sRG6j = s(&iRG6j, nil, nil, ks, &eRG6j)
+var sCV3x = s(&iCV3x, &mCV3x, nil, kT, &eCV3x)
+var sQZh5 = f("FileUrl", &i4tRs, nil, nil, ks, &eQZh5)
+var slMMF = f("ThumbnailUrl", &i4tRs, nil, nil, ks, &elMMF)
+var sDVdS = s(&iDVdS, nil, nil, ks, &eDVdS)
+var s4tRs = s(&i4tRs, nil, nil, ks, &e4tRs)
+var sSYLq = s(&iSYLq, &mSYLq, nil, kT, &eSYLq)
+var sF5tG = f("Content", &i2dqY, &m2dqY, nil, kU, &eF5tG)
+var se1CI = f("Suggestions", &i97ng, &m97ng, nil, kL, &ee1CI)
+var svLQQ = s(&ivLQQ, nil, nil, ks, &evLQQ)
+var sMmM5 = s(&iMmM5, nil, nil, ks, &eMmM5)
+var sQX3D = s(&iQX3D, &mQX3D, nil, kT, &eQX3D)
+var sFpqP = f("Text", &ipXwX, nil, nil, ks, &eFpqP)
+var svxio = f("PostbackData", &imxgq, nil, nil, ks, &evxio)
+var syLNS = f("Url", &irAN2, nil, nil, ks, &eyLNS)
+var skZEH = f("Application", &pString, nil, nil, ks, &ekZEH)
+var s2Dk5 = f("WebviewViewMode", &pString, nil, nil, ks, &e2Dk5)
+var srAN2 = s(&irAN2, nil, nil, ks, &erAN2)
+var smxgq = s(&imxgq, nil, nil, ks, &emxgq)
+var sd3Lk = s(&id3Lk, &md3Lk, nil, kT, &ed3Lk)
+var spzpp = f("Text", &ipXwX, nil, nil, ks, &epzpp)
+var sEpM5 = f("PostbackData", &imxgq, nil, nil, ks, &eEpM5)
+var s02f6 = s(&i02f6, &m02f6, nil, kT, &e02f6)
+var sYrEQ = f("Text", &ipXwX, nil, nil, ks, &eYrEQ)
+var s8pFL = f("PostbackData", &imxgq, nil, nil, ks, &e8pFL)
+var sBFmp = s(&iBFmp, &mBFmp, nil, kT, &eBFmp)
+var s9mj8 = f("Text", &ipXwX, nil, nil, ks, &e9mj8)
+var shGTJ = f("PostbackData", &imxgq, nil, nil, ks, &ehGTJ)
+var spXCA = f("Latitude", &pDouble, nil, nil, kx, &epXCA)
+var sfJmZ = f("Longitude", &pDouble, nil, nil, kx, &efJmZ)
+var sNMt5 = f("Label", &iDVdS, nil, nil, ks, &eNMt5)
+var s3CQq = s(&i3CQq, &m3CQq, nil, kT, &e3CQq)
+var s46IC = f("CardOrientation", &pString, nil, nil, ks, &e46IC)
+var szdWh = f("ThumbnailImageAlignment", &pString, nil, nil, ks, &ezdWh)
+var sXw9S = f("CardContent", &i6OpP, &m6OpP, nil, kT, &eXw9S)
+var sJl0V = s(&iJl0V, &mJl0V, nil, kU, &eJl0V)
+var sWnP4 = f("Reply", &id3Lk, &md3Lk, nil, kT, &eWnP4)
+var sAEUB = f("OpenUrl", &iQX3D, &mQX3D, nil, kT, &eAEUB)
+var sR9TN = f("DialPhone", &iJ1NG, &mJ1NG, nil, kT, &eR9TN)
+var stflG = f("ShowLocation", &iBFmp, &mBFmp, nil, kT, &etflG)
+var svJxX = f("RequestLocation", &i02f6, &m02f6, nil, kT, &evJxX)
+var sqtiD = f("CreateCalendarEvent", &iUzHn, &mUzHn, nil, kT, &eqtiD)
+var s97ng = s(&i97ng, &m97ng, nil, kL, &e97ng)
+var sa0Ey = f("member", &iJl0V, &mJl0V, nil, kU, &ea0Ey)
+var spXwX = s(&ipXwX, nil, nil, ks, &epXwX)
+var suw5p = s(&iuw5p, nil, nil, ks, &euw5p)
+var s77dO = s(&i77dO, &m77dO, nil, kT, &e77dO)
+var surnp = f("Body", &iuw5p, nil, nil, ks, &eurnp)
+var sjLMz = s(&ijLMz, nil, nil, ki, &ejLMz)
+var sjpWd = s(&ijpWd, nil, nil, ks, &ejpWd)
+var skASI = s(&ikASI, &mkASI, nil, kT, &ekASI)
+var sbxbw = f("Name", &imAaW, nil, nil, ks, &ebxbw)
+var sgWpW = f("Values", &iPBpc, &mPBpc, nil, kL, &egWpW)
+var sWdo4 = s(&iWdo4, &mWdo4, nil, kL, &eWdo4)
+var sFMKV = f("member", &ikASI, &mkASI, nil, kT, &eFMKV)
+var smAaW = s(&imAaW, nil, nil, ks, &emAaW)
+var sgxbl = s(&igxbl, &mgxbl, nil, kT, &egxbl)
+var svcCw = f("ResourceArn", &pString, nil, nil, ks, &evcCw)
+var sWB2L = f("ResourceId", &pString, nil, nil, ks, &eWB2L)
+var sJXhT = f("ResourceType", &pString, nil, nil, ks, &eJXhT)
+var sJZCe = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eJZCe)
+var sO2Hu = f("PhoneNumber", &iKrWq, nil, nil, ks, &eO2Hu)
+var sthdA = s(&ithdA, &mthdA, nil, kL, &ethdA)
+var sLYJY = f("member", &igxbl, &mgxbl, nil, kT, &eLYJY)
+var s8JqK = s(&i8JqK, &m8JqK, nil, kT, &e8JqK)
+var sJvME = f("Name", &iQWki, nil, nil, ks, &eJvME)
+var s6iJB = f("Values", &iPBpc, &mPBpc, nil, kL, &e6iJB)
+var sscUF = s(&iscUF, &mscUF, nil, kL, &escUF)
+var sGyuH = f("member", &i8JqK, &m8JqK, nil, kT, &eGyuH)
+var sQWki = s(&iQWki, nil, nil, ks, &eQWki)
+var ssaIu = s(&isaIu, &msaIu, nil, kL, &esaIu)
+var s2DOw = f("member", &i0Cdq, nil, nil, ks, &e2DOw)
+var smamM = s(&imamM, nil, nil, ks, &emamM)
+var svfl4 = s(&ivfl4, &mvfl4, nil, kT, &evfl4)
+var spbnY = f("RegistrationAttachmentArn", &pString, nil, nil, ks, &epbnY)
+var sC4bL = f("RegistrationAttachmentId", &pString, nil, nil, ks, &eC4bL)
+var s1Z9q = f("AttachmentStatus", &iNPn5, nil, nil, ks, &e1Z9q)
+var savX2 = f("AttachmentUploadErrorReason", &iBf6U, nil, nil, ks, &eavX2)
+var sfIpR = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &efIpR)
+var shkQY = f("AttachmentUrl", &pString, nil, nil, ks, &ehkQY)
+var sqd8V = s(&iqd8V, &mqd8V, nil, kL, &eqd8V)
+var saYy3 = f("member", &ivfl4, &mvfl4, nil, kT, &eaYy3)
+var smYG3 = s(&imYG3, &mmYG3, nil, kT, &emYG3)
+var sIHUl = f("Reason", &pString, nil, nil, ks, &eIHUl)
+var sAkjg = f("ShortDescription", &pString, nil, nil, ks, &eAkjg)
+var sjrzn = f("LongDescription", &pString, nil, nil, ks, &ejrzn)
+var shnjz = f("DocumentationTitle", &pString, nil, nil, ks, &ehnjz)
+var si1bR = f("DocumentationLink", &pString, nil, nil, ks, &ei1bR)
+var s59vt = s(&i59vt, &m59vt, nil, kL, &e59vt)
+var sdTAn = f("member", &imYG3, &mmYG3, nil, kT, &edTAn)
+var sXcmR = s(&iXcmR, nil, nil, ks, &eXcmR)
+var sqN8f = s(&iqN8f, &mqN8f, nil, kT, &eqN8f)
+var sd6Y6 = f("SectionPath", &i52MA, nil, nil, ks, &ed6Y6)
+var sLnfO = f("FieldPath", &iK3xR, nil, nil, ks, &eLnfO)
+var sopC9 = f("FieldType", &iif2j, nil, nil, ks, &eopC9)
+var sagKR = f("FieldRequirement", &if4PL, nil, nil, ks, &eagKR)
+var sSIaL = f("SelectValidation", &iuRWe, &muRWe, nil, kT, &eSIaL)
+var sXfYX = f("TextValidation", &iXm6n, &mXm6n, nil, kT, &eXfYX)
+var sGehW = f("DisplayHints", &iEjxI, &mEjxI, nil, kT, &eGehW)
+var sC9sk = f("ConditionalBehavior", &i2tsv, &m2tsv, nil, kT, &eC9sk)
+var sQM5o = s(&iQM5o, &mQM5o, nil, kL, &eQM5o)
+var sRkAg = f("member", &iqN8f, &mqN8f, nil, kT, &eRkAg)
+var sEjxI = s(&iEjxI, &mEjxI, nil, kT, &eEjxI)
+var swRYi = f("Title", &pString, nil, nil, ks, &ewRYi)
+var sFVs6 = f("ShortDescription", &pString, nil, nil, ks, &eFVs6)
+var slioW = f("LongDescription", &pString, nil, nil, ks, &elioW)
+var sqcUw = f("DocumentationTitle", &pString, nil, nil, ks, &eqcUw)
+var siX43 = f("DocumentationLink", &pString, nil, nil, ks, &eiX43)
+var soCkE = f("SelectOptionDescriptions", &ine5o, &mne5o, nil, kL, &eoCkE)
+var sx1yn = f("TextValidationDescription", &pString, nil, nil, ks, &ex1yn)
+var se5mz = f("ExampleTextValue", &pString, nil, nil, ks, &ee5mz)
+var slQiN = s(&ilQiN, &mlQiN, nil, kT, &elQiN)
+var s2D3f = f("FieldPath", &iK3xR, nil, nil, ks, &e2D3f)
+var syZTL = f("SelectChoices", &i6kPL, &m6kPL, nil, kL, &eyZTL)
+var sBEC9 = f("TextValue", &iivkq, nil, nil, ks, &eBEC9)
+var sxP2E = f("RegistrationAttachmentId", &imamM, nil, nil, ks, &exP2E)
+var shykW = f("DeniedReason", &pString, nil, nil, ks, &ehykW)
+var s5ClS = f("Feedback", &pString, nil, nil, ks, &e5ClS)
+var sxBzc = s(&ixBzc, &mxBzc, nil, kL, &exBzc)
+var sL7bS = f("member", &ilQiN, &mlQiN, nil, kT, &eL7bS)
+var sJrLe = s(&iJrLe, &mJrLe, nil, kT, &eJrLe)
+var sTa0f = f("Name", &idmj3, nil, nil, ks, &eTa0f)
+var swr2h = f("Values", &iPBpc, &mPBpc, nil, kL, &ewr2h)
+var syPqy = s(&iyPqy, &myPqy, nil, kL, &eyPqy)
+var sL8ix = f("member", &iJrLe, &mJrLe, nil, kT, &eL8ix)
+var sdmj3 = s(&idmj3, nil, nil, ks, &edmj3)
+var sKcXo = s(&iKcXo, &mKcXo, nil, kL, &eKcXo)
+var smRjd = f("member", &i0Cdq, nil, nil, ks, &emRjd)
+var s0Cdq = s(&i0Cdq, nil, nil, ks, &e0Cdq)
+var sFbX9 = s(&iFbX9, &mFbX9, nil, kT, &eFbX9)
+var sDtlP = f("RegistrationArn", &pString, nil, nil, ks, &eDtlP)
+var sjyyd = f("RegistrationId", &pString, nil, nil, ks, &ejyyd)
+var sYqZP = f("RegistrationType", &iX0Kk, nil, nil, ks, &eYqZP)
+var sIMq9 = f("RegistrationStatus", &iPvwu, nil, nil, ks, &eIMq9)
+var s9DUU = f("CurrentVersionNumber", &izWZ8, nil, nil, kl, &e9DUU)
+var shzMX = f("ApprovedVersionNumber", &izWZ8, nil, nil, kl, &ehzMX)
+var sMaWP = f("LatestDeniedVersionNumber", &izWZ8, nil, nil, kl, &eMaWP)
+var scnS4 = f("AdditionalAttributes", &i5fqj, &m5fqj, nil, kM, &ecnS4)
+var sJvzf = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eJvzf)
+var sski3 = s(&iski3, &mski3, nil, kL, &eski3)
+var sbPkl = f("member", &iFbX9, &mFbX9, nil, kT, &ebPkl)
+var szBL2 = s(&izBL2, &mzBL2, nil, kT, &ezBL2)
+var sdI5e = f("SectionPath", &i52MA, nil, nil, ks, &edI5e)
+var sQmsY = f("DisplayHints", &iV9Ip, &mV9Ip, nil, kT, &eQmsY)
+var siAZh = s(&iiAZh, &miAZh, nil, kL, &eiAZh)
+var sJxco = f("member", &izBL2, &mzBL2, nil, kT, &eJxco)
+var sV9Ip = s(&iV9Ip, &mV9Ip, nil, kT, &eV9Ip)
+var swjcd = f("Title", &pString, nil, nil, ks, &ewjcd)
+var skP3c = f("ShortDescription", &pString, nil, nil, ks, &ekP3c)
+var srHFP = f("LongDescription", &pString, nil, nil, ks, &erHFP)
+var sDqKn = f("DocumentationTitle", &pString, nil, nil, ks, &eDqKn)
+var sJ3Kz = f("DocumentationLink", &pString, nil, nil, ks, &eJ3Kz)
+var sPvwu = s(&iPvwu, nil, nil, ks, &ePvwu)
+var sX0Kk = s(&iX0Kk, nil, nil, ks, &eX0Kk)
+var sPYO1 = s(&iPYO1, &mPYO1, nil, kT, &ePYO1)
+var s4EVV = f("RegistrationType", &iX0Kk, nil, nil, ks, &e4EVV)
+var s1Fsx = f("SupportedAssociations", &iFoHw, &mFoHw, nil, kL, &e1Fsx)
+var sgdcF = f("DisplayHints", &iXyII, &mXyII, nil, kT, &egdcF)
+var s5can = s(&i5can, &m5can, nil, kL, &e5can)
+var swCdN = f("member", &iPYO1, &mPYO1, nil, kT, &ewCdN)
+var sXyII = s(&iXyII, &mXyII, nil, kT, &eXyII)
+var sfoQn = f("Title", &pString, nil, nil, ks, &efoQn)
+var sm99x = f("ShortDescription", &pString, nil, nil, ks, &em99x)
+var sLZrw = f("LongDescription", &pString, nil, nil, ks, &eLZrw)
+var sS6Fw = f("DocumentationTitle", &pString, nil, nil, ks, &eS6Fw)
+var ssG78 = f("DocumentationLink", &pString, nil, nil, ks, &esG78)
+var sQCYN = s(&iQCYN, &mQCYN, nil, kT, &eQCYN)
+var seflN = f("Name", &iT8Xy, nil, nil, ks, &eeflN)
+var sGPEL = f("Values", &iPBpc, &mPBpc, nil, kL, &eGPEL)
+var sfxNo = s(&ifxNo, &mfxNo, nil, kL, &efxNo)
+var s3IMo = f("member", &iQCYN, &mQCYN, nil, kT, &e3IMo)
+var sT8Xy = s(&iT8Xy, nil, nil, ks, &eT8Xy)
+var skCFx = s(&ikCFx, &mkCFx, nil, kL, &ekCFx)
+var s63Cj = f("member", &iX0Kk, nil, nil, ks, &e63Cj)
+var sXqRf = s(&iXqRf, &mXqRf, nil, kT, &eXqRf)
+var sJxJj = f("Name", &iJt0b, nil, nil, ks, &eJxJj)
+var sGnxe = f("Values", &iPBpc, &mPBpc, nil, kL, &eGnxe)
+var sk67o = s(&ik67o, &mk67o, nil, kL, &ek67o)
+var sGqfY = f("member", &iXqRf, &mXqRf, nil, kT, &eGqfY)
+var sJt0b = s(&iJt0b, nil, nil, ks, &eJt0b)
+var shOUU = s(&ihOUU, &mhOUU, nil, kT, &ehOUU)
+var sLlpJ = f("VersionNumber", &izWZ8, nil, nil, kl, &eLlpJ)
+var sQsgA = f("RegistrationVersionStatus", &iNAQ7, nil, nil, ks, &eQsgA)
+var sazb5 = f("RegistrationVersionStatusHistory", &iM1HZ, &mM1HZ, nil, kT, &eazb5)
+var sSJWy = f("DeniedReasons", &i59vt, &m59vt, nil, kL, &eSJWy)
+var sT9K4 = f("Feedback", &pString, nil, nil, ks, &eT9K4)
+var sEAt2 = s(&iEAt2, &mEAt2, nil, kL, &eEAt2)
+var sni7p = f("member", &ihOUU, &mhOUU, nil, kT, &eni7p)
+var szWZ8 = s(&izWZ8, nil, nil, kl, &ezWZ8)
+var sX5ad = s(&iX5ad, &mX5ad, nil, kL, &eX5ad)
+var sTokM = f("member", &izWZ8, nil, nil, kl, &eTokM)
+var sNAQ7 = s(&iNAQ7, nil, nil, ks, &eNAQ7)
+var sM1HZ = s(&iM1HZ, &mM1HZ, nil, kT, &eM1HZ)
+var sVhGa = f("DraftTimestamp", &pTimestamp, nil, nil, kt, &eVhGa)
+var sz3h2 = f("SubmittedTimestamp", &pTimestamp, nil, nil, kt, &ez3h2)
+var sd2Jd = f("AwsReviewingTimestamp", &pTimestamp, nil, nil, kt, &ed2Jd)
+var s2msg = f("ReviewingTimestamp", &pTimestamp, nil, nil, kt, &e2msg)
+var shv5Z = f("RequiresAuthenticationTimestamp", &pTimestamp, nil, nil, kt, &ehv5Z)
+var s2bbS = f("ApprovedTimestamp", &pTimestamp, nil, nil, kt, &e2bbS)
+var sPPgq = f("DiscardedTimestamp", &pTimestamp, nil, nil, kt, &ePPgq)
+var sJWoL = f("DeniedTimestamp", &pTimestamp, nil, nil, kt, &eJWoL)
+var snqOj = f("RevokedTimestamp", &pTimestamp, nil, nil, kt, &enqOj)
+var sROlK = f("ArchivedTimestamp", &pTimestamp, nil, nil, kt, &eROlK)
+var solzw = s(&iolzw, nil, nil, ks, &eolzw)
+var s5NcX = s(&i5NcX, nil, nil, ks, &e5NcX)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sPVt0 = f("ResourceId", &pString, nil, nil, ks, &ePVt0)
+var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sYhvA = s(&iYhvA, nil, nil, ks, &eYhvA)
+var s52MA = s(&i52MA, nil, nil, ks, &e52MA)
+var s2CRi = s(&i2CRi, &m2CRi, nil, kL, &e2CRi)
+var s9T8H = f("member", &i52MA, nil, nil, ks, &e9T8H)
+var sD4Zw = s(&iD4Zw, nil, nil, ks, &eD4Zw)
+var s6kPL = s(&i6kPL, &m6kPL, nil, kL, &e6kPL)
+var s8jrR = f("member", &iD4Zw, nil, nil, ks, &e8jrR)
+var sYbL3 = s(&iYbL3, &mYbL3, nil, kT, &eYbL3)
+var sBDMx = f("Option", &pString, nil, nil, ks, &eBDMx)
+var sbznu = f("Title", &pString, nil, nil, ks, &ebznu)
+var sJ8uK = f("Description", &pString, nil, nil, ks, &eJ8uK)
+var sne5o = s(&ine5o, &mne5o, nil, kL, &ene5o)
+var seMDw = f("member", &iYbL3, &mYbL3, nil, kT, &eeMDw)
+var suRWe = s(&iuRWe, &muRWe, nil, kT, &euRWe)
+var sNJwV = f("MinChoices", &pInteger, nil, nil, ki, &eNJwV)
+var sMBY4 = f("MaxChoices", &pInteger, nil, nil, ki, &eMBY4)
+var smESk = f("Options", &i8AwC, &m8AwC, nil, kL, &emESk)
+var s9qjv = s(&i9qjv, nil, nil, ks, &e9qjv)
+var sIbAw = s(&iIbAw, &mIbAw, nil, kT, &eIbAw)
+var sqpn2 = f("SenderId", &iPsDo, nil, nil, ks, &eqpn2)
+var s1yyt = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e1yyt)
+var s7Nz3 = s(&i7Nz3, &m7Nz3, nil, kT, &e7Nz3)
+var soCJG = f("Name", &iT6di, nil, nil, ks, &eoCJG)
+var sKbij = f("Values", &iPBpc, &mPBpc, nil, kL, &eKbij)
+var sxp9Z = s(&ixp9Z, &mxp9Z, nil, kL, &exp9Z)
+var sUTWI = f("member", &i7Nz3, &m7Nz3, nil, kT, &eUTWI)
+var sT6di = s(&iT6di, nil, nil, ks, &eT6di)
+var sMSeA = s(&iMSeA, &mMSeA, nil, kT, &eMSeA)
+var swP4q = f("SenderIdArn", &pString, nil, nil, ks, &ewP4q)
+var sSSgX = f("SenderId", &i9qjv, nil, nil, ks, &eSSgX)
+var sLSAx = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eLSAx)
+var sGZ3u = f("MessageTypes", &i778y, &m778y, nil, kL, &eGZ3u)
+var sQoku = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eQoku)
+var sZunP = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eZunP)
+var s5IGd = f("Registered", &pPrimitiveBoolean, nil, nil, kz, &e5IGd)
+var sfbEm = f("RegistrationId", &pString, nil, nil, ks, &efbEm)
+var sHgWb = f("MessagingLimits", &i4SAp, &m4SAp, nil, kT, &eHgWb)
+var sxRMP = f("PricingTier", &pString, nil, nil, ks, &exRMP)
+var siZAY = s(&iiZAY, &miZAY, nil, kL, &eiZAY)
+var sE2of = f("member", &iMSeA, &mMSeA, nil, kT, &eE2of)
+var sXMuF = s(&iXMuF, &mXMuF, nil, kL, &eXMuF)
+var sGYSZ = f("member", &iIbAw, &mIbAw, nil, kT, &eGYSZ)
+var sPsDo = s(&iPsDo, nil, nil, ks, &ePsDo)
+var s0a0b = s(&i0a0b, &m0a0b, &t1, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sgyed = f("Reason", &iUSGT, nil, nil, ks, &egyed)
+var sUSGT = s(&iUSGT, nil, nil, ks, &eUSGT)
+var szEZe = s(&izEZe, &mzEZe, nil, kT, &ezEZe)
+var sjTxm = f("TopicArn", &iCCH1, nil, nil, ks, &ejTxm)
+var sCCH1 = s(&iCCH1, nil, nil, ks, &eCCH1)
+var sYQKY = s(&iYQKY, &mYQKY, nil, kT, &eYQKY)
+var sKPyt = f("Name", &iOeOW, nil, nil, ks, &eKPyt)
+var sr2We = f("EnforcedLimit", &pPrimitiveLong, nil, nil, kl, &er2We)
+var sGYTC = f("MaxLimit", &pPrimitiveLong, nil, nil, kl, &eGYTC)
+var sD86I = f("Overridden", &pPrimitiveBoolean, nil, nil, kz, &eD86I)
+var sxJBd = s(&ixJBd, &mxJBd, nil, kL, &exJBd)
+var svyGl = f("member", &iYQKY, &mYQKY, nil, kT, &evyGl)
+var sOeOW = s(&iOeOW, nil, nil, ks, &eOeOW)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var sHIGK = s(&iHIGK, &mHIGK, nil, kT, &eHIGK)
+var sqY8c = f("ResourceType", &pString, nil, nil, ks, &eqY8c)
+var sAtDH = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eAtDH)
+var s5t0q = f("AssociationBehavior", &ijpWd, nil, nil, ks, &e5t0q)
+var s8q0Y = f("DisassociationBehavior", &iXcmR, nil, nil, ks, &e8q0Y)
+var sFoHw = s(&iFoHw, &mFoHw, nil, kL, &eFoHw)
+var sL1R9 = f("member", &iHIGK, &mHIGK, nil, kT, &eL1R9)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sVX4w = s(&iVX4w, nil, nil, ks, &eVX4w)
+var sai2q = s(&iai2q, &mai2q, nil, kT, &eai2q)
+var sHptE = f("Type", &ic1eE, nil, nil, ks, &eHptE)
+var sK0wg = f("Required", &pPrimitiveBoolean, nil, nil, kz, &eK0wg)
+var sUzeV = f("Description", &pString, nil, nil, ks, &eUzeV)
+var sgiOP = f("MaxLength", &pInteger, nil, nil, ki, &egiOP)
+var scRiJ = f("MinValue", &pInteger, nil, nil, ki, &ecRiJ)
+var sgNDt = f("MaxValue", &pInteger, nil, nil, ki, &egNDt)
+var sELaK = f("DefaultValue", &pString, nil, nil, ks, &eELaK)
+var s7bmP = f("Pattern", &pString, nil, nil, ks, &e7bmP)
+var smE22 = f("Sample", &pString, nil, nil, ks, &emE22)
+var sZH7o = f("Source", &i7epz, nil, nil, ks, &eZH7o)
+var sTLwf = s(&iTLwf, nil, nil, ks, &eTLwf)
+var skwji = s(&ikwji, &mkwji, nil, kM, &ekwji)
+var svaXk = f("key", &pString, nil, nil, ks, &evaXk)
+var sJ4jk = f("value", &iai2q, &mai2q, nil, kT, &eJ4jk)
+var s7epz = s(&i7epz, nil, nil, ks, &e7epz)
+var szerf = s(&izerf, &mzerf, nil, kM, &ezerf)
+var sO36j = f("key", &iTLwf, nil, nil, ks, &eO36j)
+var sezsg = f("value", &iyc3F, nil, nil, ks, &eezsg)
+var sc1eE = s(&ic1eE, nil, nil, ks, &ec1eE)
+var syc3F = s(&iyc3F, nil, nil, ks, &eyc3F)
+var ssDom = s(&isDom, &msDom, nil, kT, &esDom)
+var sMSDL = f("Status", &iYDek, nil, nil, ks, &eMSDL)
+var sTjjU = f("TestingAgentId", &pString, nil, nil, ks, &eTjjU)
+var sMdqT = f("RegistrationId", &pString, nil, nil, ks, &eMdqT)
+var sYDek = s(&iYDek, nil, nil, ks, &eYDek)
+var sKPNi = s(&iKPNi, nil, nil, ks, &eKPNi)
+var sLKez = s(&iLKez, nil, nil, ks, &eLKez)
+var sXm6n = s(&iXm6n, &mXm6n, nil, kT, &eXm6n)
+var sSpp7 = f("MinLength", &pInteger, nil, nil, ki, &eSpp7)
+var s2AUy = f("MaxLength", &pInteger, nil, nil, ki, &e2AUy)
+var s2TWo = f("Pattern", &pString, nil, nil, ks, &e2TWo)
+var sivkq = s(&iivkq, nil, nil, ks, &eivkq)
+var sOkKV = s(&iOkKV, &mOkKV, &t1, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sibp4 = s(&iibp4, nil, nil, ks, &eibp4)
+var s1yfl = s(&i1yfl, nil, nil, ki, &e1yfl)
+var sFjQp = s(&iFjQp, nil, nil, ks, &eFjQp)
+var scsaa = s(&icsaa, nil, nil, ks, &ecsaa)
+var sZ1OL = s(&iZ1OL, nil, nil, ks, &eZ1OL)
+var sWqUh = s(&iWqUh, nil, nil, ks, &eWqUh)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iRTRn, nil, nil, ks, &eD5fK)
+var sPlHw = f("Fields", &iin10, &min10, nil, kL, &ePlHw)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sdE6h = s(&idE6h, nil, nil, ks, &edE6h)
+var snhvv = s(&inhvv, nil, nil, ks, &enhvv)
+var sAbFA = s(&iAbFA, nil, nil, ks, &eAbFA)
+var sSIMo = s(&iSIMo, nil, nil, ks, &eSIMo)
+var sRffN = s(&iRffN, &mRffN, nil, kT, &eRffN)
+var szhAZ = f("Name", &icxT6, nil, nil, ks, &ezhAZ)
+var sb5dL = f("Values", &iPBpc, &mPBpc, nil, kL, &eb5dL)
+var s8Mo8 = s(&i8Mo8, &m8Mo8, nil, kL, &e8Mo8)
+var sp4wZ = f("member", &iRffN, &mRffN, nil, kT, &ep4wZ)
+var scxT6 = s(&icxT6, nil, nil, ks, &ecxT6)
+var spxVV = s(&ipxVV, &mpxVV, nil, kL, &epxVV)
+var sDEc9 = f("member", &iq6Vb, nil, nil, ks, &eDEc9)
+var sq6Vb = s(&iq6Vb, nil, nil, ks, &eq6Vb)
+var sVLT3 = s(&iVLT3, &mVLT3, nil, kT, &eVLT3)
+var szP50 = f("VerifiedDestinationNumberArn", &pString, nil, nil, ks, &ezP50)
+var sM04y = f("VerifiedDestinationNumberId", &pString, nil, nil, ks, &eM04y)
+var sTrIp = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eTrIp)
+var soPWc = f("Status", &iSIMo, nil, nil, ks, &eoPWc)
+var sVZeZ = f("RcsAgentId", &pString, nil, nil, ks, &eVZeZ)
+var se6sh = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ee6sh)
+var swGSz = s(&iwGSz, &mwGSz, nil, kL, &ewGSz)
+var sckhy = f("member", &iVLT3, &mVLT3, nil, kT, &eckhy)
+var sm5uy = s(&im5uy, nil, nil, ks, &em5uy)
+var sUa28 = s(&iUa28, &mUa28, nil, kL, &eUa28)
+var sG7k2 = f("member", &im5uy, nil, nil, ks, &eG7k2)
+var sQDd5 = s(&iQDd5, nil, nil, ks, &eQDd5)
+var sAHDd = s(&iAHDd, nil, nil, ks, &eAHDd)
+var sUIPL = s(&iUIPL, nil, nil, ks, &eUIPL)
+var sSKUx = s(&iSKUx, &mSKUx, nil, kT, &eSKUx)
+var s7yIt = f("PoolId", &i3le4, nil, nil, ks, &e7yIt)
+var sXapV = f("OriginationIdentity", &iDwbR, nil, nil, ks, &eXapV)
+var sSSGf = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eSSGf)
+var sbfS3 = f("ClientToken", &iMQq9, nil, nil, ks, &ebfS3)
+var ssIjh = s(&isIjh, &msIjh, nil, kT, &esIjh)
+var sfYuv = f("PoolArn", &pString, nil, nil, ks, &efYuv)
+var soViL = f("PoolId", &pString, nil, nil, ks, &eoViL)
+var sjVoy = f("OriginationIdentityArn", &pString, nil, nil, ks, &ejVoy)
+var scGpD = f("OriginationIdentity", &pString, nil, nil, ks, &ecGpD)
+var s9uKv = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e9uKv)
+var swIrm = s(&iwIrm, &mwIrm, nil, kT, &ewIrm)
+var sXUhJ = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eXUhJ)
+var sq3xD = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eq3xD)
+var sJQf0 = s(&iJQf0, &mJQf0, nil, kT, &eJQf0)
+var seLhv = f("ConfigurationSetArn", &pString, nil, nil, ks, &eeLhv)
+var sgsNP = f("ConfigurationSetName", &imrqU, nil, nil, ks, &egsNP)
+var sZaaH = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eZaaH)
+var sKUT3 = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eKUT3)
+var szZFY = s(&izZFY, &mzZFY, nil, kT, &ezZFY)
+var sXHv5 = f("PhoneNumber", &i2OW1, nil, nil, ks, &eXHv5)
+var s7a7s = f("EnableCleansing", &pBoolean, nil, nil, kz, &e7a7s)
+var sw7St = s(&iw7St, &mw7St, nil, kT, &ew7St)
+var sS5O7 = f("E164PhoneNumber", &ifi67, nil, nil, ks, &eS5O7)
+var sibD1 = f("DialingCountryCode", &iN2Fp, nil, nil, ks, &eibD1)
+var swWOO = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ewWOO)
+var sP3Zq = f("Country", &pString, nil, nil, ks, &eP3Zq)
+var skkTq = f("MCC", &i0E53, nil, nil, ks, &ekkTq)
+var sVnum = f("MNC", &i6gTN, nil, nil, ks, &eVnum)
+var saTjE = f("Carrier", &pString, nil, nil, ks, &eaTjE)
+var sEMNs = f("PhoneNumberType", &id4Oi, nil, nil, ks, &eEMNs)
+var sEbRh = f("OriginalPhoneNumber", &i2OW1, nil, nil, ks, &eEbRh)
+var sQKa5 = s(&iQKa5, &mQKa5, nil, kT, &eQKa5)
+var shsEr = f("ConfigurationSetName", &imrqU, nil, nil, ks, &ehsEr)
+var sBlVa = f("Tags", &ivT8A, &mvT8A, nil, kL, &eBlVa)
+var sjenc = f("ClientToken", &iMQq9, nil, nil, ks, &ejenc)
+var sitzh = s(&iitzh, &mitzh, nil, kT, &eitzh)
+var sf8B0 = f("ConfigurationSetArn", &pString, nil, nil, ks, &ef8B0)
+var sGbz8 = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eGbz8)
+var sDhbW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eDhbW)
+var sZaFg = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eZaFg)
+var sU0Ph = s(&iU0Ph, &mU0Ph, nil, kT, &eU0Ph)
+var sYtgQ = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eYtgQ)
+var shUzI = f("EventDestinationName", &i4TDP, nil, nil, ks, &ehUzI)
+var sToOj = f("MatchingEventTypes", &iRZSi, &mRZSi, nil, kL, &eToOj)
+var s5nkY = f("CloudWatchLogsDestination", &ibqg9, &mbqg9, nil, kT, &e5nkY)
+var sE1sr = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &eE1sr)
+var spvZ4 = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &epvZ4)
+var sYYkM = f("ClientToken", &iMQq9, nil, nil, ks, &eYYkM)
+var srznB = s(&irznB, &mrznB, nil, kT, &erznB)
+var s0Zr6 = f("ConfigurationSetArn", &pString, nil, nil, ks, &e0Zr6)
+var sonvU = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eonvU)
+var saNqc = f("EventDestination", &iYKp9, &mYKp9, nil, kT, &eaNqc)
+var svvU4 = s(&ivvU4, &mvvU4, nil, kT, &evvU4)
+var sxQoa = f("DisplayName", &iuC2W, nil, nil, ks, &exQoa)
+var sGDzH = f("UseCase", &iM1QR, nil, nil, ks, &eGDzH)
+var s3Oxt = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &e3Oxt)
+var slt14 = f("PoolId", &i3le4, nil, nil, ks, &elt14)
+var sZnPN = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &eZnPN)
+var sJhRx = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &eJhRx)
+var suvgW = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &euvgW)
+var sRYuT = f("ClientToken", &iMQq9, nil, nil, ks, &eRYuT)
+var sumR1 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eumR1)
+var sX167 = s(&iX167, &mX167, nil, kT, &eX167)
+var suKYN = f("NotifyConfigurationArn", &i54sx, nil, nil, ks, &euKYN)
+var s198m = f("NotifyConfigurationId", &iho7q, nil, nil, ks, &e198m)
+var sb0Gf = f("DisplayName", &iuC2W, nil, nil, ks, &eb0Gf)
+var sERO0 = f("UseCase", &iM1QR, nil, nil, ks, &eERO0)
+var s1V8e = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &e1V8e)
+var sWkzV = f("PoolId", &pString, nil, nil, ks, &eWkzV)
+var sTrBj = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &eTrBj)
+var sRyOL = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &eRyOL)
+var stNPU = f("Tier", &igjfD, nil, nil, ks, &etNPU)
+var sAIKT = f("TierUpgradeStatus", &iibp4, nil, nil, ks, &eAIKT)
+var sOhJV = f("Status", &iPOnM, nil, nil, ks, &eOhJV)
+var scHRb = f("RejectionReason", &pString, nil, nil, ks, &ecHRb)
+var svt0a = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &evt0a)
+var sx65R = f("Tags", &ivT8A, &mvT8A, nil, kL, &ex65R)
+var sNtk6 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eNtk6)
+var siuog = s(&iiuog, &miuog, nil, kT, &eiuog)
+var sAehx = f("OptOutListName", &ihSpl, nil, nil, ks, &eAehx)
+var sRRrg = f("Tags", &ivT8A, &mvT8A, nil, kL, &eRRrg)
+var sjtZF = f("ClientToken", &iMQq9, nil, nil, ks, &ejtZF)
+var sHP1B = s(&iHP1B, &mHP1B, nil, kT, &eHP1B)
+var szRLF = f("OptOutListArn", &pString, nil, nil, ks, &ezRLF)
+var sRADm = f("OptOutListName", &ihSpl, nil, nil, ks, &eRADm)
+var s1qbh = f("Tags", &ivT8A, &mvT8A, nil, kL, &e1qbh)
+var sZbzN = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eZbzN)
+var sxq6v = s(&ixq6v, &mxq6v, nil, kT, &exq6v)
+var sY2d9 = f("OriginationIdentity", &iDwbR, nil, nil, ks, &eY2d9)
+var scfAh = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ecfAh)
+var s3XJe = f("MessageType", &iWcDz, nil, nil, ks, &e3XJe)
+var sTEQo = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eTEQo)
+var sZ2T1 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZ2T1)
+var s5wqu = f("ClientToken", &iMQq9, nil, nil, ks, &e5wqu)
+var sZ95E = s(&iZ95E, &mZ95E, nil, kT, &eZ95E)
+var sC0Vj = f("PoolArn", &pString, nil, nil, ks, &eC0Vj)
+var sEDu6 = f("PoolId", &pString, nil, nil, ks, &eEDu6)
+var saNGD = f("Status", &iOqUk, nil, nil, ks, &eaNGD)
+var stSAJ = f("MessageType", &iWcDz, nil, nil, ks, &etSAJ)
+var sR5eU = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eR5eU)
+var sgsj1 = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &egsj1)
+var sdh1n = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &edh1n)
+var sdazs = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &edazs)
+var siFVA = f("OptOutListName", &ihSpl, nil, nil, ks, &eiFVA)
+var sYLiV = f("SharedRoutesEnabled", &pPrimitiveBoolean, nil, nil, kz, &eYLiV)
+var s8fwk = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &e8fwk)
+var skm0H = f("Tags", &ivT8A, &mvT8A, nil, kL, &ekm0H)
+var sFpGt = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eFpGt)
+var suGCx = s(&iuGCx, &muGCx, nil, kT, &euGCx)
+var sCay1 = f("ClientToken", &iMQq9, nil, nil, ks, &eCay1)
+var s7OQi = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &e7OQi)
+var smA4k = f("Tags", &ivT8A, &mvT8A, nil, kL, &emA4k)
+var skvyZ = s(&ikvyZ, &mkvyZ, nil, kT, &ekvyZ)
+var sDCBe = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eDCBe)
+var sGr4t = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eGr4t)
+var sOYYF = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eOYYF)
+var sxPph = f("AccountDefault", &pPrimitiveBoolean, nil, nil, kz, &exPph)
+var sck2P = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eck2P)
+var smpWs = f("Tags", &ivT8A, &mvT8A, nil, kL, &empWs)
+var s7oqe = s(&i7oqe, &m7oqe, nil, kT, &e7oqe)
+var sMyom = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eMyom)
+var sCHpu = f("OptOutListName", &iexHf, nil, nil, ks, &eCHpu)
+var smcRy = f("Tags", &ivT8A, &mvT8A, nil, kL, &emcRy)
+var sDF9I = f("ClientToken", &iMQq9, nil, nil, ks, &eDF9I)
+var sOdaG = s(&iOdaG, &mOdaG, nil, kT, &eOdaG)
+var sSCbQ = f("RcsAgentArn", &pString, nil, nil, ks, &eSCbQ)
+var sKfCc = f("RcsAgentId", &pString, nil, nil, ks, &eKfCc)
+var snkgR = f("Status", &iVg3J, nil, nil, ks, &enkgR)
+var sSEAE = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eSEAE)
+var s6ZJX = f("OptOutListName", &ihSpl, nil, nil, ks, &e6ZJX)
+var sBmBD = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eBmBD)
+var sXMCO = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &eXMCO)
+var sYR18 = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eYR18)
+var s1PEa = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &e1PEa)
+var s5H3X = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &e5H3X)
+var sK0bH = f("TwoWayMediaS3BucketName", &icsaa, nil, nil, ks, &eK0bH)
+var sbkPQ = f("TwoWayMediaS3KeyPrefix", &iWqUh, nil, nil, ks, &ebkPQ)
+var sQot4 = f("TwoWayMediaS3Role", &iXW48, nil, nil, ks, &eQot4)
+var seX8m = f("TwoWayRcsEventsEnabled", &ig5X9, &mg5X9, nil, kL, &eeX8m)
+var s1nsk = f("Tags", &ivT8A, &mvT8A, nil, kL, &e1nsk)
+var soBZt = s(&ioBZt, &moBZt, nil, kT, &eoBZt)
+var sFPj3 = f("RegistrationId", &i0Cdq, nil, nil, ks, &eFPj3)
+var sR03i = f("ResourceId", &i5NcX, nil, nil, ks, &eR03i)
+var sW2lg = s(&iW2lg, &mW2lg, nil, kT, &eW2lg)
+var sDWNA = f("RegistrationArn", &pString, nil, nil, ks, &eDWNA)
+var sK1Iv = f("RegistrationId", &pString, nil, nil, ks, &eK1Iv)
+var sHiW4 = f("RegistrationType", &iX0Kk, nil, nil, ks, &eHiW4)
+var s0clm = f("ResourceArn", &pString, nil, nil, ks, &e0clm)
+var sqzg6 = f("ResourceId", &pString, nil, nil, ks, &eqzg6)
+var sssgA = f("ResourceType", &pString, nil, nil, ks, &essgA)
+var sQgPd = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eQgPd)
+var sHvIV = f("PhoneNumber", &iKrWq, nil, nil, ks, &eHvIV)
+var sFNsz = s(&iFNsz, &mFNsz, nil, kT, &eFNsz)
+var spYqW = f("AttachmentBody", &iFxoi, nil, nil, kb, &epYqW)
+var sBtPE = f("AttachmentUrl", &iP5ra, nil, nil, ks, &eBtPE)
+var sXkZV = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXkZV)
+var s4QCu = f("ClientToken", &iMQq9, nil, nil, ks, &e4QCu)
+var smE1z = s(&imE1z, &mmE1z, nil, kT, &emE1z)
+var s3Y7A = f("RegistrationAttachmentArn", &pString, nil, nil, ks, &e3Y7A)
+var s6zDJ = f("RegistrationAttachmentId", &pString, nil, nil, ks, &e6zDJ)
+var stfYm = f("AttachmentStatus", &iNPn5, nil, nil, ks, &etfYm)
+var stFg7 = f("Tags", &ivT8A, &mvT8A, nil, kL, &etFg7)
+var sb3xl = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eb3xl)
+var seGTI = s(&ieGTI, &meGTI, nil, kT, &eeGTI)
+var sULqW = f("RegistrationType", &iX0Kk, nil, nil, ks, &eULqW)
+var sEcYe = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEcYe)
+var sCF7X = f("ClientToken", &iMQq9, nil, nil, ks, &eCF7X)
+var sChTS = s(&iChTS, &mChTS, nil, kT, &eChTS)
+var spxmb = f("RegistrationArn", &pString, nil, nil, ks, &epxmb)
+var s266z = f("RegistrationId", &pString, nil, nil, ks, &e266z)
+var sNDVo = f("RegistrationType", &iX0Kk, nil, nil, ks, &eNDVo)
+var sawxL = f("RegistrationStatus", &iPvwu, nil, nil, ks, &eawxL)
+var sJLi6 = f("CurrentVersionNumber", &izWZ8, nil, nil, kl, &eJLi6)
+var sg1OW = f("AdditionalAttributes", &i5fqj, &m5fqj, nil, kM, &eg1OW)
+var sBiqw = f("Tags", &ivT8A, &mvT8A, nil, kL, &eBiqw)
+var swVV4 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ewVV4)
+var sVQcC = s(&iVQcC, &mVQcC, nil, kT, &eVQcC)
+var sZ1af = f("RegistrationId", &i0Cdq, nil, nil, ks, &eZ1af)
+var sWPe6 = s(&iWPe6, &mWPe6, nil, kT, &eWPe6)
+var s6ZXW = f("RegistrationArn", &pString, nil, nil, ks, &e6ZXW)
+var sPpeF = f("RegistrationId", &pString, nil, nil, ks, &ePpeF)
+var sm9tH = f("VersionNumber", &izWZ8, nil, nil, kl, &em9tH)
+var sLoaQ = f("RegistrationVersionStatus", &iNAQ7, nil, nil, ks, &eLoaQ)
+var szFum = f("RegistrationVersionStatusHistory", &iM1HZ, &mM1HZ, nil, kT, &ezFum)
+var skkeJ = s(&ikkeJ, &mkkeJ, nil, kT, &ekkeJ)
+var sG7UW = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eG7UW)
+var s5ZJ2 = f("RcsAgentId", &ieavE, nil, nil, ks, &e5ZJ2)
+var s4lma = f("Tags", &ivT8A, &mvT8A, nil, kL, &e4lma)
+var sgvBX = f("ClientToken", &iMQq9, nil, nil, ks, &egvBX)
+var sgebX = s(&igebX, &mgebX, nil, kT, &egebX)
+var sSBO4 = f("VerifiedDestinationNumberArn", &pString, nil, nil, ks, &eSBO4)
+var sxX4j = f("VerifiedDestinationNumberId", &pString, nil, nil, ks, &exX4j)
+var sOdCq = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eOdCq)
+var sHy3e = f("Status", &iSIMo, nil, nil, ks, &eHy3e)
+var sXbkr = f("RcsAgentId", &pString, nil, nil, ks, &eXbkr)
+var sCiZj = f("Tags", &ivT8A, &mvT8A, nil, kL, &eCiZj)
+var sWr9Z = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eWr9Z)
+var sIzrc = s(&iIzrc, nil, nil, kT, &eIzrc)
+var sYsMO = s(&iYsMO, &mYsMO, nil, kT, &eYsMO)
+var sruZT = f("DefaultProtectConfigurationArn", &ie6EV, nil, nil, ks, &eruZT)
+var sZZfu = f("DefaultProtectConfigurationId", &i7RpJ, nil, nil, ks, &eZZfu)
+var sjooB = s(&ijooB, &mjooB, nil, kT, &ejooB)
+var sRmcm = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eRmcm)
+var sdgib = s(&idgib, &mdgib, nil, kT, &edgib)
+var sTRxL = f("ConfigurationSetArn", &pString, nil, nil, ks, &eTRxL)
+var sGKUP = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eGKUP)
+var sOsrh = f("EventDestinations", &i7XUi, &m7XUi, nil, kL, &eOsrh)
+var sI7OD = f("DefaultMessageType", &iWcDz, nil, nil, ks, &eI7OD)
+var sifSw = f("DefaultSenderId", &i9qjv, nil, nil, ks, &eifSw)
+var s2B0B = f("DefaultMessageFeedbackEnabled", &pBoolean, nil, nil, kz, &e2B0B)
+var slZsJ = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &elZsJ)
+var snutu = s(&inutu, &mnutu, nil, kT, &enutu)
+var sZHue = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eZHue)
+var s86n0 = s(&i86n0, &m86n0, nil, kT, &e86n0)
+var sLXpF = f("ConfigurationSetArn", &pString, nil, nil, ks, &eLXpF)
+var swgxn = f("ConfigurationSetName", &imrqU, nil, nil, ks, &ewgxn)
+var spau1 = f("MessageType", &iWcDz, nil, nil, ks, &epau1)
+var shhSo = s(&ihhSo, &mhhSo, nil, kT, &ehhSo)
+var sjyBJ = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &ejyBJ)
+var sEIBn = s(&iEIBn, &mEIBn, nil, kT, &eEIBn)
+var sxfe3 = f("ConfigurationSetArn", &pString, nil, nil, ks, &exfe3)
+var sxhBX = f("ConfigurationSetName", &imrqU, nil, nil, ks, &exhBX)
+var s8jVf = f("SenderId", &i9qjv, nil, nil, ks, &e8jVf)
+var swlUT = s(&iwlUT, &mwlUT, nil, kT, &ewlUT)
+var sJ6l3 = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eJ6l3)
+var sJzPM = f("EventDestinationName", &i4TDP, nil, nil, ks, &eJzPM)
+var sF1pC = s(&iF1pC, &mF1pC, nil, kT, &eF1pC)
+var skME3 = f("ConfigurationSetArn", &pString, nil, nil, ks, &ekME3)
+var sWv1X = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eWv1X)
+var sFrYs = f("EventDestination", &iYKp9, &mYKp9, nil, kT, &eFrYs)
+var srPZB = s(&irPZB, &mrPZB, nil, kT, &erPZB)
+var s4Xbh = f("OriginationIdentity", &iWt9q, nil, nil, ks, &e4Xbh)
+var siWal = f("Keyword", &i9TWb, nil, nil, ks, &eiWal)
+var sj4kK = s(&ij4kK, &mj4kK, nil, kT, &ej4kK)
+var sEmSc = f("OriginationIdentityArn", &pString, nil, nil, ks, &eEmSc)
+var sMj4o = f("OriginationIdentity", &pString, nil, nil, ks, &eMj4o)
+var shmux = f("Keyword", &i9TWb, nil, nil, ks, &ehmux)
+var sx9kp = f("KeywordMessage", &ikJ7E, nil, nil, ks, &ex9kp)
+var sTct8 = f("KeywordAction", &ibiIy, nil, nil, ks, &eTct8)
+var sMsiz = s(&iMsiz, nil, nil, kT, &eMsiz)
+var spSOa = s(&ipSOa, &mpSOa, nil, kT, &epSOa)
+var skHCb = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &ekHCb)
+var s4PRT = s(&i4PRT, &m4PRT, nil, kT, &e4PRT)
+var sw7bu = f("NotifyConfigurationId", &izHNy, nil, nil, ks, &ew7bu)
+var sUfZ6 = s(&iUfZ6, &mUfZ6, nil, kT, &eUfZ6)
+var sAxye = f("NotifyConfigurationArn", &i54sx, nil, nil, ks, &eAxye)
+var sC1gX = f("NotifyConfigurationId", &iho7q, nil, nil, ks, &eC1gX)
+var sE6KO = f("DisplayName", &iuC2W, nil, nil, ks, &eE6KO)
+var sicp4 = f("UseCase", &iM1QR, nil, nil, ks, &eicp4)
+var scptN = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &ecptN)
+var sXNIm = f("PoolId", &pString, nil, nil, ks, &eXNIm)
+var s8LqK = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &e8LqK)
+var slKWs = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &elKWs)
+var siVYi = f("Tier", &igjfD, nil, nil, ks, &eiVYi)
+var sS3se = f("TierUpgradeStatus", &iibp4, nil, nil, ks, &eS3se)
+var s5vwd = f("Status", &iPOnM, nil, nil, ks, &e5vwd)
+var sfI3c = f("RejectionReason", &pString, nil, nil, ks, &efI3c)
+var sUgr3 = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eUgr3)
+var sJjIO = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eJjIO)
+var ssHRF = s(&isHRF, nil, nil, kT, &esHRF)
+var s7rmW = s(&i7rmW, &m7rmW, nil, kT, &e7rmW)
+var str87 = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &etr87)
+var sFMQN = s(&iFMQN, &mFMQN, nil, kT, &eFMQN)
+var smJrW = f("OptOutListName", &iexHf, nil, nil, ks, &emJrW)
+var sEYC5 = f("OptedOutNumber", &iKrWq, nil, nil, ks, &eEYC5)
+var slbbq = s(&ilbbq, &mlbbq, nil, kT, &elbbq)
+var sMftX = f("OptOutListArn", &pString, nil, nil, ks, &eMftX)
+var sLnZX = f("OptOutListName", &ihSpl, nil, nil, ks, &eLnZX)
+var sHOZp = f("OptedOutNumber", &iKrWq, nil, nil, ks, &eHOZp)
+var sbM1f = f("OptedOutTimestamp", &pTimestamp, nil, nil, kt, &ebM1f)
+var sHtwR = f("EndUserOptedOut", &pPrimitiveBoolean, nil, nil, kz, &eHtwR)
+var shZU2 = s(&ihZU2, &mhZU2, nil, kT, &ehZU2)
+var s9PyO = f("OptOutListName", &iexHf, nil, nil, ks, &e9PyO)
+var sW0wo = s(&iW0wo, &mW0wo, nil, kT, &eW0wo)
+var stBLZ = f("OptOutListArn", &pString, nil, nil, ks, &etBLZ)
+var sJa8k = f("OptOutListName", &ihSpl, nil, nil, ks, &eJa8k)
+var sCRUP = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eCRUP)
+var sKxFh = s(&iKxFh, &mKxFh, nil, kT, &eKxFh)
+var ssOUZ = f("PoolId", &i3le4, nil, nil, ks, &esOUZ)
+var sjUfn = s(&ijUfn, &mjUfn, nil, kT, &ejUfn)
+var sUUIL = f("PoolArn", &pString, nil, nil, ks, &eUUIL)
+var swsjj = f("PoolId", &pString, nil, nil, ks, &ewsjj)
+var sqFKQ = f("Status", &iOqUk, nil, nil, ks, &eqFKQ)
+var sMhXr = f("MessageType", &iWcDz, nil, nil, ks, &eMhXr)
+var skq9t = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &ekq9t)
+var sz6Bb = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &ez6Bb)
+var sSI0o = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eSI0o)
+var sRyFo = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &eRyFo)
+var swXQ7 = f("OptOutListName", &ihSpl, nil, nil, ks, &ewXQ7)
+var sXsfy = f("SharedRoutesEnabled", &pPrimitiveBoolean, nil, nil, kz, &eXsfy)
+var s2eYD = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e2eYD)
+var s8nHK = s(&i8nHK, &m8nHK, nil, kT, &e8nHK)
+var sCm9n = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eCm9n)
+var scHu9 = s(&icHu9, &mcHu9, nil, kT, &ecHu9)
+var sfXCK = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &efXCK)
+var sgPo7 = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &egPo7)
+var sHdAX = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eHdAX)
+var swgRT = f("AccountDefault", &pPrimitiveBoolean, nil, nil, kz, &ewgRT)
+var sPJKT = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &ePJKT)
+var s6UMW = s(&i6UMW, &m6UMW, nil, kT, &e6UMW)
+var shXiq = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &ehXiq)
+var sC0eD = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eC0eD)
+var sbPmT = s(&ibPmT, &mbPmT, nil, kT, &ebPmT)
+var sgfOS = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &egfOS)
+var sZFHg = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eZFHg)
+var sA78w = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eA78w)
+var st7Be = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &et7Be)
+var swz6d = f("Action", &iF0Mf, nil, nil, ks, &ewz6d)
+var sZJEY = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eZJEY)
+var sax4D = f("ExpirationTimestamp", &pTimestamp, nil, nil, kt, &eax4D)
+var sWon8 = s(&iWon8, &mWon8, nil, kT, &eWon8)
+var s3ZDb = f("RcsAgentId", &ieavE, nil, nil, ks, &e3ZDb)
+var sBEfQ = s(&iBEfQ, &mBEfQ, nil, kT, &eBEfQ)
+var s9SFZ = f("RcsAgentArn", &pString, nil, nil, ks, &e9SFZ)
+var sXJJs = f("RcsAgentId", &pString, nil, nil, ks, &eXJJs)
+var sdBk3 = f("Status", &iVg3J, nil, nil, ks, &edBk3)
+var soCjZ = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eoCjZ)
+var sK6pm = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eK6pm)
+var suAFL = f("OptOutListName", &ihSpl, nil, nil, ks, &euAFL)
+var scMDT = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &ecMDT)
+var sANPB = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eANPB)
+var suoDL = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &euoDL)
+var sGeUn = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eGeUn)
+var sae9T = f("TwoWayRcsEventsEnabled", &ig5X9, &mg5X9, nil, kL, &eae9T)
+var sYUF7 = s(&iYUF7, nil, nil, kT, &eYUF7)
+var sKV47 = s(&iKV47, &mKV47, nil, kT, &eKV47)
+var s7lqv = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &e7lqv)
+var sVynE = s(&iVynE, &mVynE, nil, kT, &eVynE)
+var suJWk = f("RegistrationAttachmentId", &imamM, nil, nil, ks, &euJWk)
+var s0IKU = s(&i0IKU, &m0IKU, nil, kT, &e0IKU)
+var s99JS = f("RegistrationAttachmentArn", &pString, nil, nil, ks, &e99JS)
+var sU1Uh = f("RegistrationAttachmentId", &pString, nil, nil, ks, &eU1Uh)
+var sRUK1 = f("AttachmentStatus", &iNPn5, nil, nil, ks, &eRUK1)
+var sa84H = f("AttachmentUploadErrorReason", &iBf6U, nil, nil, ks, &ea84H)
+var skHOS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ekHOS)
+var sENzC = s(&iENzC, &mENzC, nil, kT, &eENzC)
+var suE44 = f("RegistrationId", &i0Cdq, nil, nil, ks, &euE44)
+var sql2Z = f("FieldPath", &iK3xR, nil, nil, ks, &eql2Z)
+var sDzn7 = s(&iDzn7, &mDzn7, nil, kT, &eDzn7)
+var sYyKd = f("RegistrationArn", &pString, nil, nil, ks, &eYyKd)
+var sE3Kc = f("RegistrationId", &pString, nil, nil, ks, &eE3Kc)
+var sErZN = f("VersionNumber", &izWZ8, nil, nil, kl, &eErZN)
+var s7zKA = f("FieldPath", &iK3xR, nil, nil, ks, &e7zKA)
+var sXjJB = f("SelectChoices", &i6kPL, &m6kPL, nil, kL, &eXjJB)
+var sSZWx = f("TextValue", &iivkq, nil, nil, ks, &eSZWx)
+var sEJn0 = f("RegistrationAttachmentId", &pString, nil, nil, ks, &eEJn0)
+var s4jaZ = s(&i4jaZ, &m4jaZ, nil, kT, &e4jaZ)
+var s5lHN = f("RegistrationId", &i0Cdq, nil, nil, ks, &e5lHN)
+var sFS2j = s(&iFS2j, &mFS2j, nil, kT, &eFS2j)
+var swox6 = f("RegistrationArn", &pString, nil, nil, ks, &ewox6)
+var sj9Hg = f("RegistrationId", &pString, nil, nil, ks, &ej9Hg)
+var sIRDe = f("RegistrationType", &iX0Kk, nil, nil, ks, &eIRDe)
+var sh8A6 = f("RegistrationStatus", &iPvwu, nil, nil, ks, &eh8A6)
+var sPgMu = f("CurrentVersionNumber", &izWZ8, nil, nil, kl, &ePgMu)
+var shv0v = f("ApprovedVersionNumber", &izWZ8, nil, nil, kl, &ehv0v)
+var scmQH = f("LatestDeniedVersionNumber", &izWZ8, nil, nil, kl, &ecmQH)
+var sP8wM = f("AdditionalAttributes", &i5fqj, &m5fqj, nil, kM, &eP8wM)
+var s86yE = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e86yE)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &i5dau, nil, nil, ks, &ehmXI)
+var sU06f = s(&iU06f, &mU06f, nil, kT, &eU06f)
+var spv4a = f("ResourceArn", &i5dau, nil, nil, ks, &epv4a)
+var sTU0z = f("Policy", &iWtiW, nil, nil, ks, &eTU0z)
+var sKwpM = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eKwpM)
+var s3xci = s(&i3xci, nil, nil, kT, &e3xci)
+var sSMUQ = s(&iSMUQ, &mSMUQ, nil, kT, &eSMUQ)
+var s9SkJ = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &e9SkJ)
+var s8AI2 = s(&i8AI2, &m8AI2, nil, kT, &e8AI2)
+var skH41 = f("VerifiedDestinationNumberId", &iq6Vb, nil, nil, ks, &ekH41)
+var sgHQ8 = s(&igHQ8, &mgHQ8, nil, kT, &egHQ8)
+var sBqxu = f("VerifiedDestinationNumberArn", &pString, nil, nil, ks, &eBqxu)
+var s2Chh = f("VerifiedDestinationNumberId", &pString, nil, nil, ks, &e2Chh)
+var spIeT = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &epIeT)
+var sM1E0 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eM1E0)
+var sduVE = s(&iduVE, nil, nil, kT, &eduVE)
+var s5yQ1 = s(&i5yQ1, &m5yQ1, nil, kT, &e5yQ1)
+var sjEaa = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &ejEaa)
+var snStW = s(&inStW, &mnStW, nil, kT, &enStW)
+var sqxv4 = f("NextToken", &iEW8R, nil, nil, ks, &eqxv4)
+var sEsV0 = f("MaxResults", &iXYwW, nil, nil, ki, &eEsV0)
+var sApxJ = s(&iApxJ, &mApxJ, nil, kT, &eApxJ)
+var sznR2 = f("AccountAttributes", &ikUPA, &mkUPA, nil, kL, &eznR2)
+var s7cTW = f("NextToken", &iEW8R, nil, nil, ks, &e7cTW)
+var sjDqJ = s(&ijDqJ, &mjDqJ, nil, kT, &ejDqJ)
+var shDrj = f("NextToken", &iEW8R, nil, nil, ks, &ehDrj)
+var sYeZt = f("MaxResults", &iXYwW, nil, nil, ki, &eYeZt)
+var sfvE9 = s(&ifvE9, &mfvE9, nil, kT, &efvE9)
+var sXlbS = f("AccountLimits", &io5MM, &mo5MM, nil, kL, &eXlbS)
+var sQGtQ = f("NextToken", &iEW8R, nil, nil, ks, &eQGtQ)
+var svRXD = s(&ivRXD, &mvRXD, nil, kT, &evRXD)
+var sBBcX = f("ConfigurationSetNames", &i04S3, &m04S3, nil, kL, &eBBcX)
+var sZhYk = f("Filters", &idZj8, &mdZj8, nil, kL, &eZhYk)
+var sos80 = f("NextToken", &iEW8R, nil, nil, ks, &eos80)
+var sbfPY = f("MaxResults", &iXYwW, nil, nil, ki, &ebfPY)
+var sbKie = s(&ibKie, &mbKie, nil, kT, &ebKie)
+var spaqz = f("ConfigurationSets", &ibGb3, &mbGb3, nil, kL, &epaqz)
+var sSt4N = f("NextToken", &iEW8R, nil, nil, ks, &eSt4N)
+var sV7wp = s(&iV7wp, &mV7wp, nil, kT, &eV7wp)
+var sEJJs = f("OriginationIdentity", &iWt9q, nil, nil, ks, &eEJJs)
+var smISw = f("Keywords", &iCia0, &mCia0, nil, kL, &emISw)
+var snjp7 = f("Filters", &iB0hx, &mB0hx, nil, kL, &enjp7)
+var sigYg = f("NextToken", &iEW8R, nil, nil, ks, &eigYg)
+var sqUp5 = f("MaxResults", &iXYwW, nil, nil, ki, &eqUp5)
+var sMNJs = s(&iMNJs, &mMNJs, nil, kT, &eMNJs)
+var sKf5d = f("OriginationIdentityArn", &pString, nil, nil, ks, &eKf5d)
+var sG8R2 = f("OriginationIdentity", &pString, nil, nil, ks, &eG8R2)
+var smsFI = f("Keywords", &ipAvk, &mpAvk, nil, kL, &emsFI)
+var syxnr = f("NextToken", &iEW8R, nil, nil, ks, &eyxnr)
+var s8ajk = s(&i8ajk, &m8ajk, nil, kT, &e8ajk)
+var ssiRq = f("NotifyConfigurationIds", &i5rKW, &m5rKW, nil, kL, &esiRq)
+var sSfHV = f("Filters", &iSNCu, &mSNCu, nil, kL, &eSfHV)
+var sHfrg = f("NextToken", &iEW8R, nil, nil, ks, &eHfrg)
+var sl8dV = f("MaxResults", &iXYwW, nil, nil, ki, &el8dV)
+var sXUts = s(&iXUts, &mXUts, nil, kT, &eXUts)
+var sFzDe = f("NotifyConfigurations", &i6rN9, &m6rN9, nil, kL, &eFzDe)
+var sD5gE = f("NextToken", &iEW8R, nil, nil, ks, &eD5gE)
+var s4T6v = s(&i4T6v, &m4T6v, nil, kT, &e4T6v)
+var sDgPQ = f("TemplateIds", &ixowx, &mxowx, nil, kL, &eDgPQ)
+var sARkL = f("Filters", &iDPrZ, &mDPrZ, nil, kL, &eARkL)
+var s71k5 = f("NextToken", &iEW8R, nil, nil, ks, &e71k5)
+var sbwU0 = f("MaxResults", &iXYwW, nil, nil, ki, &ebwU0)
+var s17v7 = s(&i17v7, &m17v7, nil, kT, &e17v7)
+var s0P0W = f("NotifyTemplates", &iSC7X, &mSC7X, nil, kL, &e0P0W)
+var svFTt = f("NextToken", &iEW8R, nil, nil, ks, &evFTt)
+var sgbH0 = s(&igbH0, &mgbH0, nil, kT, &egbH0)
+var sL7fc = f("OptOutListName", &iexHf, nil, nil, ks, &eL7fc)
+var sEg9v = f("OptedOutNumbers", &ilhGD, &mlhGD, nil, kL, &eEg9v)
+var st6mJ = f("Filters", &i0QMH, &m0QMH, nil, kL, &et6mJ)
+var sYT0l = f("NextToken", &iEW8R, nil, nil, ks, &eYT0l)
+var sNq7Z = f("MaxResults", &iXYwW, nil, nil, ki, &eNq7Z)
+var sOFVG = s(&iOFVG, &mOFVG, nil, kT, &eOFVG)
+var s9R2w = f("OptOutListArn", &pString, nil, nil, ks, &e9R2w)
+var sLZdo = f("OptOutListName", &ihSpl, nil, nil, ks, &eLZdo)
+var sZS6i = f("OptedOutNumbers", &i1dZD, &m1dZD, nil, kL, &eZS6i)
+var sMNAM = f("NextToken", &iEW8R, nil, nil, ks, &eMNAM)
+var sWzOu = s(&iWzOu, &mWzOu, nil, kT, &eWzOu)
+var sO9zP = f("OptOutListNames", &iSoKD, &mSoKD, nil, kL, &eO9zP)
+var smrlw = f("NextToken", &iEW8R, nil, nil, ks, &emrlw)
+var sEnvl = f("MaxResults", &iXYwW, nil, nil, ki, &eEnvl)
+var s0daZ = f("Owner", &i4STZ, nil, nil, ks, &e0daZ)
+var ssIAj = s(&isIAj, &msIAj, nil, kT, &esIAj)
+var sS1fQ = f("OptOutLists", &iofqM, &mofqM, nil, kL, &eS1fQ)
+var sVk4Z = f("NextToken", &iEW8R, nil, nil, ks, &eVk4Z)
+var sMKLA = s(&iMKLA, &mMKLA, nil, kT, &eMKLA)
+var sPC5I = f("PhoneNumberIds", &iyYMB, &myYMB, nil, kL, &ePC5I)
+var sJ2qi = f("Filters", &icxHE, &mcxHE, nil, kL, &eJ2qi)
+var sWLoy = f("NextToken", &iEW8R, nil, nil, ks, &eWLoy)
+var sTOHz = f("MaxResults", &iXYwW, nil, nil, ki, &eTOHz)
+var ssIqK = f("Owner", &i4STZ, nil, nil, ks, &esIqK)
+var sM5gS = s(&iM5gS, &mM5gS, nil, kT, &eM5gS)
+var sE2RM = f("PhoneNumbers", &i6wdO, &m6wdO, nil, kL, &eE2RM)
+var soSxs = f("NextToken", &iEW8R, nil, nil, ks, &eoSxs)
+var saHEg = s(&iaHEg, &maHEg, nil, kT, &eaHEg)
+var sSJEi = f("PoolIds", &iaqwi, &maqwi, nil, kL, &eSJEi)
+var soJHp = f("Filters", &iyzDP, &myzDP, nil, kL, &eoJHp)
+var swMZN = f("NextToken", &iEW8R, nil, nil, ks, &ewMZN)
+var s4PZf = f("MaxResults", &iXYwW, nil, nil, ki, &e4PZf)
+var sYKH1 = f("Owner", &i4STZ, nil, nil, ks, &eYKH1)
+var s5XRF = s(&i5XRF, &m5XRF, nil, kT, &e5XRF)
+var so6jV = f("Pools", &iYen5, &mYen5, nil, kL, &eo6jV)
+var sucp5 = f("NextToken", &iEW8R, nil, nil, ks, &eucp5)
+var scvCw = s(&icvCw, &mcvCw, nil, kT, &ecvCw)
+var snQu2 = f("ProtectConfigurationIds", &i4ctk, &m4ctk, nil, kL, &enQu2)
+var s6JUW = f("Filters", &iEzSi, &mEzSi, nil, kL, &e6JUW)
+var scD0q = f("NextToken", &iEW8R, nil, nil, ks, &ecD0q)
+var s4Oe0 = f("MaxResults", &iXYwW, nil, nil, ki, &e4Oe0)
+var sb8gp = s(&ib8gp, &mb8gp, nil, kT, &eb8gp)
+var s8Xzc = f("ProtectConfigurations", &iowxm, &mowxm, nil, kL, &e8Xzc)
+var s65w0 = f("NextToken", &iEW8R, nil, nil, ks, &e65w0)
+var smCG8 = s(&imCG8, &mmCG8, nil, kT, &emCG8)
+var sTc1U = f("RcsAgentId", &ieavE, nil, nil, ks, &eTc1U)
+var sXOoq = f("IsoCountryCodes", &ib9fv, &mb9fv, nil, kL, &eXOoq)
+var sCVd6 = f("Filters", &iTzlm, &mTzlm, nil, kL, &eCVd6)
+var st6Lm = f("MaxResults", &iXYwW, nil, nil, ki, &et6Lm)
+var sofYT = f("NextToken", &iEW8R, nil, nil, ks, &eofYT)
+var ss4SA = s(&is4SA, &ms4SA, nil, kT, &es4SA)
+var s84lz = f("RcsAgentId", &pString, nil, nil, ks, &e84lz)
+var s9ZrM = f("RcsAgentArn", &pString, nil, nil, ks, &e9ZrM)
+var s58iU = f("CountryLaunchStatus", &igNfW, &mgNfW, nil, kL, &e58iU)
+var sMINj = f("NextToken", &iEW8R, nil, nil, ks, &eMINj)
+var siQev = s(&iiQev, &miQev, nil, kT, &eiQev)
+var sgHjL = f("RcsAgentIds", &iTzCe, &mTzCe, nil, kL, &egHjL)
+var sVrsV = f("Owner", &i4STZ, nil, nil, ks, &eVrsV)
+var sluys = f("Filters", &iwCCn, &mwCCn, nil, kL, &eluys)
+var sWukw = f("NextToken", &iEW8R, nil, nil, ks, &eWukw)
+var sEcBK = f("MaxResults", &iXYwW, nil, nil, ki, &eEcBK)
+var sPcQM = s(&iPcQM, &mPcQM, nil, kT, &ePcQM)
+var sNnht = f("RcsAgents", &iwNu6, &mwNu6, nil, kL, &eNnht)
+var sSrb7 = f("NextToken", &iEW8R, nil, nil, ks, &eSrb7)
+var soMIc = s(&ioMIc, &moMIc, nil, kT, &eoMIc)
+var sx8CA = f("RegistrationAttachmentIds", &isaIu, &msaIu, nil, kL, &ex8CA)
+var sKbw4 = f("Filters", &iscUF, &mscUF, nil, kL, &eKbw4)
+var si4J8 = f("NextToken", &iEW8R, nil, nil, ks, &ei4J8)
+var s0wt0 = f("MaxResults", &iXYwW, nil, nil, ki, &e0wt0)
+var sxjhO = s(&ixjhO, &mxjhO, nil, kT, &exjhO)
+var sG9Nz = f("RegistrationAttachments", &iqd8V, &mqd8V, nil, kL, &eG9Nz)
+var s7Gb3 = f("NextToken", &iEW8R, nil, nil, ks, &e7Gb3)
+var szQv7 = s(&izQv7, &mzQv7, nil, kT, &ezQv7)
+var s4Y7O = f("RegistrationType", &iX0Kk, nil, nil, ks, &e4Y7O)
+var spP9N = f("SectionPath", &i52MA, nil, nil, ks, &epP9N)
+var sXZRO = f("FieldPaths", &itqA5, &mtqA5, nil, kL, &eXZRO)
+var stOL3 = f("NextToken", &iEW8R, nil, nil, ks, &etOL3)
+var s0SS2 = f("MaxResults", &iXYwW, nil, nil, ki, &e0SS2)
+var shUlw = s(&ihUlw, &mhUlw, nil, kT, &ehUlw)
+var sj77K = f("RegistrationType", &iX0Kk, nil, nil, ks, &ej77K)
+var sGKim = f("RegistrationFieldDefinitions", &iQM5o, &mQM5o, nil, kL, &eGKim)
+var srmVY = f("NextToken", &iEW8R, nil, nil, ks, &ermVY)
+var s7qdl = s(&i7qdl, &m7qdl, nil, kT, &e7qdl)
+var sMQ07 = f("RegistrationId", &i0Cdq, nil, nil, ks, &eMQ07)
+var sUG1d = f("VersionNumber", &izWZ8, nil, nil, kl, &eUG1d)
+var sRtfD = f("SectionPath", &i52MA, nil, nil, ks, &eRtfD)
+var sTPVZ = f("FieldPaths", &itqA5, &mtqA5, nil, kL, &eTPVZ)
+var stfRe = f("NextToken", &iEW8R, nil, nil, ks, &etfRe)
+var saVc3 = f("MaxResults", &iXYwW, nil, nil, ki, &eaVc3)
+var sLSBK = s(&iLSBK, &mLSBK, nil, kT, &eLSBK)
+var sPU7T = f("RegistrationArn", &pString, nil, nil, ks, &ePU7T)
+var s2KGv = f("RegistrationId", &pString, nil, nil, ks, &e2KGv)
+var sB1Pg = f("VersionNumber", &izWZ8, nil, nil, kl, &eB1Pg)
+var snHN0 = f("RegistrationFieldValues", &ixBzc, &mxBzc, nil, kL, &enHN0)
+var sB499 = f("NextToken", &iEW8R, nil, nil, ks, &eB499)
+var sGyWW = s(&iGyWW, &mGyWW, nil, kT, &eGyWW)
+var sCfHz = f("RegistrationType", &iX0Kk, nil, nil, ks, &eCfHz)
+var s72lS = f("SectionPaths", &i2CRi, &m2CRi, nil, kL, &e72lS)
+var szLxJ = f("NextToken", &iEW8R, nil, nil, ks, &ezLxJ)
+var sL8Sm = f("MaxResults", &iXYwW, nil, nil, ki, &eL8Sm)
+var sETSN = s(&iETSN, &mETSN, nil, kT, &eETSN)
+var szzSA = f("RegistrationType", &iX0Kk, nil, nil, ks, &ezzSA)
+var s0uP3 = f("RegistrationSectionDefinitions", &iiAZh, &miAZh, nil, kL, &e0uP3)
+var s7jAA = f("NextToken", &iEW8R, nil, nil, ks, &e7jAA)
+var stDIe = s(&itDIe, &mtDIe, nil, kT, &etDIe)
+var s3xOi = f("RegistrationIds", &iKcXo, &mKcXo, nil, kL, &e3xOi)
+var sT6X0 = f("Filters", &iyPqy, &myPqy, nil, kL, &eT6X0)
+var sCChW = f("NextToken", &iEW8R, nil, nil, ks, &eCChW)
+var sxFmL = f("MaxResults", &iXYwW, nil, nil, ki, &exFmL)
+var s71Uj = s(&i71Uj, &m71Uj, nil, kT, &e71Uj)
+var s8kvc = f("Registrations", &iski3, &mski3, nil, kL, &e8kvc)
+var siMBp = f("NextToken", &iEW8R, nil, nil, ks, &eiMBp)
+var s0Bd1 = s(&i0Bd1, &m0Bd1, nil, kT, &e0Bd1)
+var slUGb = f("RegistrationTypes", &ikCFx, &mkCFx, nil, kL, &elUGb)
+var suVMU = f("Filters", &ifxNo, &mfxNo, nil, kL, &euVMU)
+var snWD1 = f("NextToken", &iEW8R, nil, nil, ks, &enWD1)
+var s0RvC = f("MaxResults", &iXYwW, nil, nil, ki, &e0RvC)
+var sWv83 = s(&iWv83, &mWv83, nil, kT, &eWv83)
+var sH9v1 = f("RegistrationTypeDefinitions", &i5can, &m5can, nil, kL, &eH9v1)
+var svsB7 = f("NextToken", &iEW8R, nil, nil, ks, &evsB7)
+var sUdLs = s(&iUdLs, &mUdLs, nil, kT, &eUdLs)
+var sIM3e = f("RegistrationId", &i0Cdq, nil, nil, ks, &eIM3e)
+var s2jRA = f("VersionNumbers", &iX5ad, &mX5ad, nil, kL, &e2jRA)
+var s6WlD = f("Filters", &ik67o, &mk67o, nil, kL, &e6WlD)
+var sWoTB = f("NextToken", &iEW8R, nil, nil, ks, &eWoTB)
+var s2iJc = f("MaxResults", &iXYwW, nil, nil, ki, &e2iJc)
+var sROzl = s(&iROzl, &mROzl, nil, kT, &eROzl)
+var stNeJ = f("RegistrationArn", &pString, nil, nil, ks, &etNeJ)
+var sIxWz = f("RegistrationId", &pString, nil, nil, ks, &eIxWz)
+var s3Ndf = f("RegistrationVersions", &iEAt2, &mEAt2, nil, kL, &e3Ndf)
+var swvAD = f("NextToken", &iEW8R, nil, nil, ks, &ewvAD)
+var snFHn = s(&inFHn, &mnFHn, nil, kT, &enFHn)
+var s8bn3 = f("SenderIds", &iXMuF, &mXMuF, nil, kL, &e8bn3)
+var sRHl1 = f("Filters", &ixp9Z, &mxp9Z, nil, kL, &eRHl1)
+var sA1d5 = f("NextToken", &iEW8R, nil, nil, ks, &eA1d5)
+var sZdwP = f("MaxResults", &iXYwW, nil, nil, ki, &eZdwP)
+var sxW8x = f("Owner", &i4STZ, nil, nil, ks, &exW8x)
+var sCr5z = s(&iCr5z, &mCr5z, nil, kT, &eCr5z)
+var sP62Z = f("SenderIds", &iiZAY, &miZAY, nil, kL, &eP62Z)
+var snR7L = f("NextToken", &iEW8R, nil, nil, ks, &enR7L)
+var sCBiG = s(&iCBiG, &mCBiG, nil, kT, &eCBiG)
+var sPVeU = f("NextToken", &iEW8R, nil, nil, ks, &ePVeU)
+var sofW4 = f("MaxResults", &iXYwW, nil, nil, ki, &eofW4)
+var sTi9s = s(&iTi9s, &mTi9s, nil, kT, &eTi9s)
+var sftkk = f("SpendLimits", &ixJBd, &mxJBd, nil, kL, &eftkk)
+var sRDoj = f("NextToken", &iEW8R, nil, nil, ks, &eRDoj)
+var snCQb = s(&inCQb, &mnCQb, nil, kT, &enCQb)
+var sqqfE = f("VerifiedDestinationNumberIds", &ipxVV, &mpxVV, nil, kL, &eqqfE)
+var sl7Y9 = f("DestinationPhoneNumbers", &iV6IT, &mV6IT, nil, kL, &el7Y9)
+var sI8Kw = f("Filters", &i8Mo8, &m8Mo8, nil, kL, &eI8Kw)
+var sMoFZ = f("NextToken", &iEW8R, nil, nil, ks, &eMoFZ)
+var shn92 = f("MaxResults", &iXYwW, nil, nil, ki, &ehn92)
+var ssDUd = s(&isDUd, &msDUd, nil, kT, &esDUd)
+var sgkJe = f("VerifiedDestinationNumbers", &iwGSz, &mwGSz, nil, kL, &egkJe)
+var sV53p = f("NextToken", &iEW8R, nil, nil, ks, &eV53p)
+var snQOk = s(&inQOk, &mnQOk, nil, kT, &enQOk)
+var shv38 = f("PoolId", &i3le4, nil, nil, ks, &ehv38)
+var sinwN = f("OriginationIdentity", &iDwbR, nil, nil, ks, &einwN)
+var sUOXa = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eUOXa)
+var sE94U = f("ClientToken", &iMQq9, nil, nil, ks, &eE94U)
+var s2Mtd = s(&i2Mtd, &m2Mtd, nil, kT, &e2Mtd)
+var s3FZ9 = f("PoolArn", &pString, nil, nil, ks, &e3FZ9)
+var sH24d = f("PoolId", &pString, nil, nil, ks, &eH24d)
+var sscFo = f("OriginationIdentityArn", &pString, nil, nil, ks, &escFo)
+var s5Gpc = f("OriginationIdentity", &pString, nil, nil, ks, &e5Gpc)
+var sSFzh = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eSFzh)
+var ssp4g = s(&isp4g, &msp4g, nil, kT, &esp4g)
+var sdpH2 = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &edpH2)
+var s79RD = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &e79RD)
+var sNLnr = s(&iNLnr, &mNLnr, nil, kT, &eNLnr)
+var s9JEs = f("ConfigurationSetArn", &pString, nil, nil, ks, &e9JEs)
+var sfCdw = f("ConfigurationSetName", &imrqU, nil, nil, ks, &efCdw)
+var s9n3W = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &e9n3W)
+var soFFg = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eoFFg)
+var sgCvh = s(&igCvh, &mgCvh, nil, kT, &egCvh)
+var s2mRL = f("RegistrationId", &i0Cdq, nil, nil, ks, &e2mRL)
+var sM9xD = s(&iM9xD, &mM9xD, nil, kT, &eM9xD)
+var sHECg = f("RegistrationArn", &pString, nil, nil, ks, &eHECg)
+var sND6K = f("RegistrationId", &pString, nil, nil, ks, &eND6K)
+var sp0Ik = f("VersionNumber", &izWZ8, nil, nil, kl, &ep0Ik)
+var siSQ8 = f("RegistrationVersionStatus", &iNAQ7, nil, nil, ks, &eiSQ8)
+var sbFZW = f("RegistrationVersionStatusHistory", &iM1HZ, &mM1HZ, nil, kT, &ebFZW)
+var sMGl2 = s(&iMGl2, &mMGl2, nil, kT, &eMGl2)
+var sxufo = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &exufo)
+var sM4ll = f("NumberCapability", &iOtCK, nil, nil, ks, &eM4ll)
+var sg1kQ = s(&ig1kQ, &mg1kQ, nil, kT, &eg1kQ)
+var sCgdT = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eCgdT)
+var s2djm = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &e2djm)
+var sfokw = f("NumberCapability", &iOtCK, nil, nil, ks, &efokw)
+var sIoBm = f("CountryRuleSet", &iRAz1, &mRAz1, nil, kM, &eIoBm)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &i5dau, nil, nil, ks, &escNp)
+var sZsVd = s(&iZsVd, &mZsVd, nil, kT, &eZsVd)
+var sUOMG = f("ResourceArn", &i5dau, nil, nil, ks, &eUOMG)
+var sWyIm = f("Policy", &iWtiW, nil, nil, ks, &eWyIm)
+var s9fHM = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e9fHM)
+var sLUhM = s(&iLUhM, &mLUhM, nil, kT, &eLUhM)
+var s0Lkt = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e0Lkt)
+var s0L5S = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &e0L5S)
+var s9tum = f("NumberType", &iYhvA, nil, nil, ks, &e9tum)
+var snhvJ = f("RegistrationId", &i0Cdq, nil, nil, ks, &enhvJ)
+var snlNZ = f("NumberPreference", &isMPM, &msMPM, nil, kL, &enlNZ)
+var ssPWO = f("NextToken", &iEW8R, nil, nil, ks, &esPWO)
+var siJBZ = f("MaxResults", &ij6x9, nil, nil, ki, &eiJBZ)
+var sehHu = s(&iehHu, &mehHu, nil, kT, &eehHu)
+var spzPf = f("AvailablePhoneNumbers", &iWaAR, &mWaAR, nil, kL, &epzPf)
+var spENV = f("NextToken", &iEW8R, nil, nil, ks, &epENV)
+var sMtFv = s(&iMtFv, &mMtFv, nil, kT, &eMtFv)
+var sSZ4n = f("Channels", &iAZbl, &mAZbl, nil, kL, &eSZ4n)
+var siWss = f("UseCases", &irgyx, &mrgyx, nil, kL, &eiWss)
+var sk32i = f("Tier", &igjfD, nil, nil, ks, &ek32i)
+var sXdWg = f("NextToken", &iEW8R, nil, nil, ks, &eXdWg)
+var se0cc = f("MaxResults", &iXYwW, nil, nil, ki, &ee0cc)
+var sWGyt = s(&iWGyt, &mWGyt, nil, kT, &eWGyt)
+var swWnq = f("NotifyCountries", &isajJ, &msajJ, nil, kL, &ewWnq)
+var ssA8P = f("NextToken", &iEW8R, nil, nil, ks, &esA8P)
+var sRFXv = s(&iRFXv, &mRFXv, nil, kT, &eRFXv)
+var srWUO = f("PoolId", &i3le4, nil, nil, ks, &erWUO)
+var sD1lU = f("Filters", &iEx6e, &mEx6e, nil, kL, &eD1lU)
+var sCvtY = f("NextToken", &iEW8R, nil, nil, ks, &eCvtY)
+var svI2r = f("MaxResults", &iXYwW, nil, nil, ki, &evI2r)
+var sDya4 = s(&iDya4, &mDya4, nil, kT, &eDya4)
+var sB9CX = f("PoolArn", &pString, nil, nil, ks, &eB9CX)
+var sn1Yv = f("PoolId", &pString, nil, nil, ks, &en1Yv)
+var sB4w9 = f("OriginationIdentities", &iwCwV, &mwCwV, nil, kL, &eB4w9)
+var sSVNy = f("NextToken", &iEW8R, nil, nil, ks, &eSVNy)
+var ssV1d = s(&isV1d, &msV1d, nil, kT, &esV1d)
+var sN8it = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eN8it)
+var slWam = f("Filters", &iXT7W, &mXT7W, nil, kL, &elWam)
+var seBKJ = f("NextToken", &iEW8R, nil, nil, ks, &eeBKJ)
+var sUEK6 = f("MaxResults", &iXYwW, nil, nil, ki, &eUEK6)
+var szdtO = s(&izdtO, &mzdtO, nil, kT, &ezdtO)
+var sGt0j = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eGt0j)
+var szTwP = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &ezTwP)
+var sKFGO = f("RuleSetNumberOverrides", &iP9nN, &mP9nN, nil, kL, &eKFGO)
+var s5pP9 = f("NextToken", &iEW8R, nil, nil, ks, &e5pP9)
+var shdjQ = s(&ihdjQ, &mhdjQ, nil, kT, &ehdjQ)
+var sTXID = f("RegistrationId", &i0Cdq, nil, nil, ks, &eTXID)
+var sLwzb = f("Filters", &iWdo4, &mWdo4, nil, kL, &eLwzb)
+var sudbl = f("NextToken", &iEW8R, nil, nil, ks, &eudbl)
+var sHAmT = f("MaxResults", &iXYwW, nil, nil, ki, &eHAmT)
+var sU4tk = s(&iU4tk, &mU4tk, nil, kT, &eU4tk)
+var sdxe1 = f("RegistrationArn", &pString, nil, nil, ks, &edxe1)
+var swqok = f("RegistrationId", &pString, nil, nil, ks, &ewqok)
+var snt7q = f("RegistrationType", &iX0Kk, nil, nil, ks, &ent7q)
+var sPMWL = f("RegistrationAssociations", &ithdA, &mthdA, nil, kL, &ePMWL)
+var sY9wc = f("NextToken", &iEW8R, nil, nil, ks, &eY9wc)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5dau, nil, nil, ks, &ecWhG)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sCKkS = f("ResourceArn", &i5dau, nil, nil, ks, &eCKkS)
+var sKHuR = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKHuR)
+var saop1 = s(&iaop1, &maop1, nil, kT, &eaop1)
+var sM8Fu = f("OriginationIdentity", &iWt9q, nil, nil, ks, &eM8Fu)
+var suWax = f("Keyword", &i9TWb, nil, nil, ks, &euWax)
+var sgcej = f("KeywordMessage", &ikJ7E, nil, nil, ks, &egcej)
+var sZd9B = f("KeywordAction", &ibiIy, nil, nil, ks, &eZd9B)
+var scisA = s(&icisA, &mcisA, nil, kT, &ecisA)
+var s1RGT = f("OriginationIdentityArn", &pString, nil, nil, ks, &e1RGT)
+var shCRG = f("OriginationIdentity", &pString, nil, nil, ks, &ehCRG)
+var sdidy = f("Keyword", &i9TWb, nil, nil, ks, &edidy)
+var soZMJ = f("KeywordMessage", &ikJ7E, nil, nil, ks, &eoZMJ)
+var sN3j6 = f("KeywordAction", &ibiIy, nil, nil, ks, &eN3j6)
+var scUGw = s(&icUGw, &mcUGw, nil, kT, &ecUGw)
+var sNTtp = f("MessageId", &i52jg, nil, nil, ks, &eNTtp)
+var s0KYV = f("MessageFeedbackStatus", &idCbh, nil, nil, ks, &e0KYV)
+var s5CTE = s(&i5CTE, &m5CTE, nil, kT, &e5CTE)
+var s6sq9 = f("MessageId", &i52jg, nil, nil, ks, &e6sq9)
+var sPjqZ = f("MessageFeedbackStatus", &idCbh, nil, nil, ks, &ePjqZ)
+var sFnX5 = s(&iFnX5, &mFnX5, nil, kT, &eFnX5)
+var sZnVD = f("OptOutListName", &iexHf, nil, nil, ks, &eZnVD)
+var sbPDD = f("OptedOutNumber", &iKrWq, nil, nil, ks, &ebPDD)
+var syILL = s(&iyILL, &myILL, nil, kT, &eyILL)
+var s5cbd = f("OptOutListArn", &pString, nil, nil, ks, &e5cbd)
+var shaPN = f("OptOutListName", &ihSpl, nil, nil, ks, &ehaPN)
+var sl4FD = f("OptedOutNumber", &iKrWq, nil, nil, ks, &el4FD)
+var sueEQ = f("OptedOutTimestamp", &pTimestamp, nil, nil, kt, &eueEQ)
+var sMzfL = f("EndUserOptedOut", &pPrimitiveBoolean, nil, nil, kz, &eMzfL)
+var soDle = s(&ioDle, &moDle, nil, kT, &eoDle)
+var s7QVC = f("ClientToken", &iMQq9, nil, nil, ks, &e7QVC)
+var sT3VC = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eT3VC)
+var sLXu8 = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eLXu8)
+var stP8t = f("Action", &iF0Mf, nil, nil, ks, &etP8t)
+var szIUI = f("ExpirationTimestamp", &pTimestamp, nil, nil, kt, &ezIUI)
+var sL4HL = s(&iL4HL, &mL4HL, nil, kT, &eL4HL)
+var smuy2 = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &emuy2)
+var sPazZ = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &ePazZ)
+var sTELZ = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eTELZ)
+var sPO4f = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ePO4f)
+var sFaU6 = f("Action", &iF0Mf, nil, nil, ks, &eFaU6)
+var sKuv0 = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eKuv0)
+var sAOs2 = f("ExpirationTimestamp", &pTimestamp, nil, nil, kt, &eAOs2)
+var sUseI = s(&iUseI, &mUseI, nil, kT, &eUseI)
+var s2StZ = f("RegistrationId", &i0Cdq, nil, nil, ks, &e2StZ)
+var shjfB = f("FieldPath", &iK3xR, nil, nil, ks, &ehjfB)
+var sJig6 = f("SelectChoices", &i6kPL, &m6kPL, nil, kL, &eJig6)
+var sOwP1 = f("TextValue", &iivkq, nil, nil, ks, &eOwP1)
+var s5Sgt = f("RegistrationAttachmentId", &imamM, nil, nil, ks, &e5Sgt)
+var speTS = s(&ipeTS, &mpeTS, nil, kT, &epeTS)
+var s1Jb4 = f("RegistrationArn", &pString, nil, nil, ks, &e1Jb4)
+var sjsVP = f("RegistrationId", &pString, nil, nil, ks, &ejsVP)
+var sKYc0 = f("VersionNumber", &izWZ8, nil, nil, kl, &eKYc0)
+var s5I1R = f("FieldPath", &iK3xR, nil, nil, ks, &e5I1R)
+var sOs4G = f("SelectChoices", &i6kPL, &m6kPL, nil, kL, &eOs4G)
+var sRYpm = f("TextValue", &iivkq, nil, nil, ks, &eRYpm)
+var s9835 = f("RegistrationAttachmentId", &pString, nil, nil, ks, &e9835)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &i5dau, nil, nil, ks, &eInC0)
+var sIJpK = f("Policy", &iWtiW, nil, nil, ks, &eIJpK)
+var sFn6n = s(&iFn6n, &mFn6n, nil, kT, &eFn6n)
+var sjydU = f("ResourceArn", &i5dau, nil, nil, ks, &ejydU)
+var sl532 = f("Policy", &iWtiW, nil, nil, ks, &el532)
+var s3fLs = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e3fLs)
+var srkoP = s(&irkoP, &mrkoP, nil, kT, &erkoP)
+var sndSj = f("PhoneNumberId", &idKyw, nil, nil, ks, &endSj)
+var sSzhe = s(&iSzhe, &mSzhe, nil, kT, &eSzhe)
+var s1NRc = f("PhoneNumberArn", &pString, nil, nil, ks, &e1NRc)
+var st54h = f("PhoneNumberId", &pString, nil, nil, ks, &et54h)
+var s7Aqj = f("PhoneNumber", &iKrWq, nil, nil, ks, &e7Aqj)
+var sGHPR = f("Status", &ipmoB, nil, nil, ks, &eGHPR)
+var s0Mpl = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e0Mpl)
+var sqjp6 = f("MessageType", &iWcDz, nil, nil, ks, &eqjp6)
+var sSjDM = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &eSjDM)
+var sTd56 = f("NumberType", &i05sj, nil, nil, ks, &eTd56)
+var sEcTL = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eEcTL)
+var sdCVA = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &edCVA)
+var s6GrX = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &e6GrX)
+var s2VbS = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &e2VbS)
+var sCSct = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &eCSct)
+var syUye = f("OptOutListName", &ihSpl, nil, nil, ks, &eyUye)
+var sD7CU = f("RegistrationId", &pString, nil, nil, ks, &eD7CU)
+var s00OT = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e00OT)
+var s3d78 = s(&i3d78, &m3d78, nil, kT, &e3d78)
+var sNFbD = f("SenderId", &iPsDo, nil, nil, ks, &eNFbD)
+var sBQ0i = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eBQ0i)
+var s9Dzm = s(&i9Dzm, &m9Dzm, nil, kT, &e9Dzm)
+var sJYWd = f("SenderIdArn", &pString, nil, nil, ks, &eJYWd)
+var sdkgi = f("SenderId", &i9qjv, nil, nil, ks, &edkgi)
+var seXZ8 = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eeXZ8)
+var sDURj = f("MessageTypes", &i778y, &m778y, nil, kL, &eDURj)
+var sZIE7 = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eZIE7)
+var sAZMa = f("Registered", &pPrimitiveBoolean, nil, nil, kz, &eAZMa)
+var saxhg = f("RegistrationId", &pString, nil, nil, ks, &eaxhg)
+var suinN = s(&iuinN, &muinN, nil, kT, &euinN)
+var sZn60 = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eZn60)
+var s2kzv = f("MessageType", &iWcDz, nil, nil, ks, &e2kzv)
+var sl1zT = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &el1zT)
+var soz9i = f("NumberType", &iolzw, nil, nil, ks, &eoz9i)
+var s8ZeK = f("OptOutListName", &iexHf, nil, nil, ks, &e8ZeK)
+var sW2Ru = f("PoolId", &i3le4, nil, nil, ks, &eW2Ru)
+var s8OpQ = f("RegistrationId", &i0Cdq, nil, nil, ks, &e8OpQ)
+var sSKsF = f("NumberPreference", &isMPM, &msMPM, nil, kL, &eSKsF)
+var s7lDD = f("InternationalSendingEnabled", &pBoolean, nil, nil, kz, &e7lDD)
+var sODas = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eODas)
+var s3ULt = f("Tags", &ivT8A, &mvT8A, nil, kL, &e3ULt)
+var sFOC6 = f("ClientToken", &iMQq9, nil, nil, ks, &eFOC6)
+var sV3xK = s(&iV3xK, &mV3xK, nil, kT, &eV3xK)
+var sGsZm = f("PhoneNumberArn", &pString, nil, nil, ks, &eGsZm)
+var sieG1 = f("PhoneNumberId", &pString, nil, nil, ks, &eieG1)
+var sC4db = f("PhoneNumber", &iKrWq, nil, nil, ks, &eC4db)
+var sqaji = f("Status", &ipmoB, nil, nil, ks, &eqaji)
+var sk37u = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ek37u)
+var sgI9i = f("MessageType", &iWcDz, nil, nil, ks, &egI9i)
+var s9LCk = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &e9LCk)
+var sbtpR = f("NumberType", &iolzw, nil, nil, ks, &ebtpR)
+var sUmiA = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eUmiA)
+var sGMGL = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eGMGL)
+var s70Yv = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &e70Yv)
+var sOPIx = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eOPIx)
+var s5evI = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &e5evI)
+var sLHnO = f("OptOutListName", &ihSpl, nil, nil, ks, &eLHnO)
+var sUUEP = f("InternationalSendingEnabled", &pPrimitiveBoolean, nil, nil, kz, &eUUEP)
+var snUET = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &enUET)
+var sF5iV = f("PoolId", &pString, nil, nil, ks, &eF5iV)
+var sgJ2i = f("RegistrationId", &pString, nil, nil, ks, &egJ2i)
+var sKKMa = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKKMa)
+var sLWAH = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eLWAH)
+var sZcTR = s(&iZcTR, &mZcTR, nil, kT, &eZcTR)
+var sk9yf = f("SenderId", &i9qjv, nil, nil, ks, &ek9yf)
+var sFh2w = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eFh2w)
+var s9Wct = f("MessageTypes", &i778y, &m778y, nil, kL, &e9Wct)
+var svN2x = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &evN2x)
+var seljf = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeljf)
+var sW7LY = f("ClientToken", &iMQq9, nil, nil, ks, &eW7LY)
+var shziH = s(&ihziH, &mhziH, nil, kT, &ehziH)
+var sEg4t = f("SenderIdArn", &pString, nil, nil, ks, &eEg4t)
+var sFgCk = f("SenderId", &i9qjv, nil, nil, ks, &eFgCk)
+var szzSQ = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ezzSQ)
+var sH2B8 = f("MessageTypes", &i778y, &m778y, nil, kL, &eH2B8)
+var sBMyX = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eBMyX)
+var sNmx4 = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eNmx4)
+var sRgP0 = f("Registered", &pPrimitiveBoolean, nil, nil, kz, &eRgP0)
+var shyNG = f("Tags", &ivT8A, &mvT8A, nil, kL, &ehyNG)
+var s7FHd = s(&i7FHd, &m7FHd, nil, kT, &e7FHd)
+var skJik = f("VerifiedDestinationNumberId", &iq6Vb, nil, nil, ks, &ekJik)
+var sOhA6 = f("VerificationChannel", &idE6h, nil, nil, ks, &eOhA6)
+var seafI = f("LanguageCode", &ivN3g, nil, nil, ks, &eeafI)
+var snuA5 = f("OriginationIdentity", &iAbFA, nil, nil, ks, &enuA5)
+var soDHL = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eoDHL)
+var syGoT = f("Context", &iWcAG, &mWcAG, nil, kM, &eyGoT)
+var szflI = f("DestinationCountryParameters", &iJfke, &mJfke, nil, kM, &ezflI)
+var slJiO = s(&ilJiO, &mlJiO, nil, kT, &elJiO)
+var sN2SM = f("MessageId", &pString, nil, nil, ks, &eN2SM)
+var suLFl = s(&iuLFl, &muLFl, nil, kT, &euLFl)
+var sIcxp = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eIcxp)
+var sleJ6 = f("OriginationIdentity", &iZCkn, nil, nil, ks, &eleJ6)
+var s2rB2 = f("MessageBody", &iKPNi, nil, nil, ks, &e2rB2)
+var sOIji = f("MediaUrls", &iN79H, &mN79H, nil, kL, &eOIji)
+var sL5iS = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eL5iS)
+var s4R1N = f("MaxPrice", &iPh18, nil, nil, ks, &e4R1N)
+var sBZ2i = f("TimeToLive", &i1yfl, nil, nil, ki, &eBZ2i)
+var sUppm = f("Context", &iWcAG, &mWcAG, nil, kM, &eUppm)
+var sKyAH = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &eKyAH)
+var si6SI = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &ei6SI)
+var sIygS = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eIygS)
+var s52QG = s(&i52QG, &m52QG, nil, kT, &e52QG)
+var sjkja = f("MessageId", &pString, nil, nil, ks, &ejkja)
+var sPefZ = s(&iPefZ, &mPefZ, nil, kT, &ePefZ)
+var sfN3k = f("NotifyConfigurationId", &izHNy, nil, nil, ks, &efN3k)
+var scrUj = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &ecrUj)
+var sHSZa = f("TemplateId", &iLZLr, nil, nil, ks, &eHSZa)
+var sortf = f("TemplateVariables", &izerf, &mzerf, nil, kM, &eortf)
+var sYExf = f("TimeToLive", &i1yfl, nil, nil, ki, &eYExf)
+var scfsh = f("Context", &iWcAG, &mWcAG, nil, kM, &ecfsh)
+var sMr3R = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eMr3R)
+var sFydh = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &eFydh)
+var sEH7H = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eEH7H)
+var sQasT = s(&iQasT, &mQasT, nil, kT, &eQasT)
+var su8zu = f("MessageId", &pString, nil, nil, ks, &eu8zu)
+var sB4Qm = f("TemplateId", &iLZLr, nil, nil, ks, &eB4Qm)
+var sqvlw = f("ResolvedMessageBody", &pString, nil, nil, ks, &eqvlw)
+var sKmZg = s(&iKmZg, &mKmZg, nil, kT, &eKmZg)
+var sYvqu = f("NotifyConfigurationId", &izHNy, nil, nil, ks, &eYvqu)
+var sfsbI = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &efsbI)
+var s0uVc = f("TemplateId", &iLZLr, nil, nil, ks, &e0uVc)
+var shrLS = f("TemplateVariables", &izerf, &mzerf, nil, kM, &ehrLS)
+var sltZf = f("VoiceId", &im5uy, nil, nil, ks, &eltZf)
+var skpDq = f("TimeToLive", &i1yfl, nil, nil, ki, &ekpDq)
+var sVGKr = f("Context", &iWcAG, &mWcAG, nil, kM, &eVGKr)
+var sTrLO = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eTrLO)
+var s8tL3 = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &e8tL3)
+var sDO14 = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eDO14)
+var sRNPP = s(&iRNPP, &mRNPP, nil, kT, &eRNPP)
+var ssuZA = f("MessageId", &pString, nil, nil, ks, &esuZA)
+var snYep = f("TemplateId", &iLZLr, nil, nil, ks, &enYep)
+var sbcGg = f("ResolvedMessageBody", &pString, nil, nil, ks, &ebcGg)
+var spRj5 = s(&ipRj5, &mpRj5, nil, kT, &epRj5)
+var s0Zcz = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &e0Zcz)
+var sWwBa = f("OriginationIdentity", &ivLQQ, nil, nil, ks, &eWwBa)
+var sX3aT = f("RcsMessageContent", &iSYLq, &mSYLq, nil, kT, &eX3aT)
+var svgvF = f("TimeToLive", &ijLMz, nil, nil, ki, &evgvF)
+var sairU = f("MessageTrafficType", &iMmM5, nil, nil, ks, &eairU)
+var sYEv5 = f("FallbackConfiguration", &ivi3y, &mvi3y, nil, kT, &eYEv5)
+var seAkt = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eeAkt)
+var sbAEV = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &ebAEV)
+var sGlXU = f("MaxPrice", &iPh18, nil, nil, ks, &eGlXU)
+var shZ1V = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &ehZ1V)
+var snXhD = f("Context", &iWcAG, &mWcAG, nil, kM, &enXhD)
+var smPNI = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &emPNI)
+var sYUS8 = s(&iYUS8, &mYUS8, nil, kT, &eYUS8)
+var sb5Pf = f("MessageId", &pString, nil, nil, ks, &eb5Pf)
+var s9cN2 = s(&i9cN2, &m9cN2, nil, kT, &e9cN2)
+var sDnDD = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eDnDD)
+var sj1hG = f("OriginationIdentity", &iLKez, nil, nil, ks, &ej1hG)
+var srDie = f("MessageBody", &iKPNi, nil, nil, ks, &erDie)
+var sT0pl = f("MessageType", &iWcDz, nil, nil, ks, &eT0pl)
+var s2l81 = f("Keyword", &i9TWb, nil, nil, ks, &e2l81)
+var sCILi = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eCILi)
+var s4J2x = f("MaxPrice", &iPh18, nil, nil, ks, &e4J2x)
+var sso4Q = f("TimeToLive", &i1yfl, nil, nil, ki, &eso4Q)
+var s5nk4 = f("Context", &iWcAG, &mWcAG, nil, kM, &e5nk4)
+var s1GEa = f("DestinationCountryParameters", &iJfke, &mJfke, nil, kM, &e1GEa)
+var sP97x = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &eP97x)
+var swpaW = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &ewpaW)
+var sBB7k = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eBB7k)
+var sy7yh = s(&iy7yh, &my7yh, nil, kT, &ey7yh)
+var sURSc = f("MessageId", &pString, nil, nil, ks, &eURSc)
+var szo99 = s(&izo99, &mzo99, nil, kT, &ezo99)
+var srwVC = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &erwVC)
+var sGMrL = f("OriginationIdentity", &iUIPL, nil, nil, ks, &eGMrL)
+var se2W4 = f("MessageBody", &iQDd5, nil, nil, ks, &ee2W4)
+var sIOuU = f("MessageBodyTextType", &iAHDd, nil, nil, ks, &eIOuU)
+var s9ErJ = f("VoiceId", &im5uy, nil, nil, ks, &e9ErJ)
+var sun4l = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eun4l)
+var sZZOf = f("MaxPricePerMinute", &iPh18, nil, nil, ks, &eZZOf)
+var sG8h1 = f("TimeToLive", &i1yfl, nil, nil, ki, &eG8h1)
+var sEjNo = f("Context", &iWcAG, &mWcAG, nil, kM, &eEjNo)
+var saP2H = f("DryRun", &pPrimitiveBoolean, nil, nil, kz, &eaP2H)
+var sgptv = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &egptv)
+var sgFvC = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &egFvC)
+var s14W1 = s(&i14W1, &m14W1, nil, kT, &e14W1)
+var s2646 = f("MessageId", &pString, nil, nil, ks, &e2646)
+var sKuMF = s(&iKuMF, &mKuMF, nil, kT, &eKuMF)
+var sDRWq = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eDRWq)
+var spTqj = s(&ipTqj, &mpTqj, nil, kT, &epTqj)
+var sphGG = f("DefaultProtectConfigurationArn", &ie6EV, nil, nil, ks, &ephGG)
+var szE9W = f("DefaultProtectConfigurationId", &i7RpJ, nil, nil, ks, &ezE9W)
+var sv4nt = s(&iv4nt, &mv4nt, nil, kT, &ev4nt)
+var s82in = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &e82in)
+var sypBC = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eypBC)
+var sAUN3 = s(&iAUN3, &mAUN3, nil, kT, &eAUN3)
+var s5B8B = f("ConfigurationSetArn", &pString, nil, nil, ks, &e5B8B)
+var siUvQ = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eiUvQ)
+var sNcMN = f("MessageFeedbackEnabled", &pBoolean, nil, nil, kz, &eNcMN)
+var s3Onr = s(&i3Onr, &m3Onr, nil, kT, &e3Onr)
+var sESIu = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eESIu)
+var sbr41 = f("MessageType", &iWcDz, nil, nil, ks, &ebr41)
+var smSMU = s(&imSMU, &mmSMU, nil, kT, &emSMU)
+var sgMGZ = f("ConfigurationSetArn", &pString, nil, nil, ks, &egMGZ)
+var sUmCb = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eUmCb)
+var sPPeO = f("MessageType", &iWcDz, nil, nil, ks, &ePPeO)
+var sbuX3 = s(&ibuX3, &mbuX3, nil, kT, &ebuX3)
+var sS4ow = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eS4ow)
+var sjjct = f("SenderId", &i9qjv, nil, nil, ks, &ejjct)
+var spEHU = s(&ipEHU, &mpEHU, nil, kT, &epEHU)
+var sGpRT = f("ConfigurationSetArn", &pString, nil, nil, ks, &eGpRT)
+var sXEHV = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eXEHV)
+var sMaVM = f("SenderId", &i9qjv, nil, nil, ks, &eMaVM)
+var sRlpI = s(&iRlpI, &mRlpI, nil, kT, &eRlpI)
+var sY6QZ = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eY6QZ)
+var sh17f = s(&ih17f, &mh17f, nil, kT, &eh17f)
+var sffnY = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &effnY)
+var sgDs2 = s(&igDs2, &mgDs2, nil, kT, &egDs2)
+var sIXmV = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eIXmV)
+var sm7PE = s(&im7PE, &mm7PE, nil, kT, &em7PE)
+var suew4 = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &euew4)
+var sSJ17 = s(&iSJ17, &mSJ17, nil, kT, &eSJ17)
+var sOscJ = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eOscJ)
+var sKmBd = s(&iKmBd, &mKmBd, nil, kT, &eKmBd)
+var sENDl = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eENDl)
+var snSxv = s(&inSxv, &mnSxv, nil, kT, &enSxv)
+var sB0nq = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eB0nq)
+var s2ayR = s(&i2ayR, &m2ayR, nil, kT, &e2ayR)
+var sc9Sn = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &ec9Sn)
+var so9r5 = s(&io9r5, &mo9r5, nil, kT, &eo9r5)
+var seaXU = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eeaXU)
+var sKOGP = s(&iKOGP, &mKOGP, nil, kT, &eKOGP)
+var sWEqC = f("MonthlyLimit", &iNKFJ, nil, nil, kl, &eWEqC)
+var sy53i = s(&iy53i, &my53i, nil, kT, &ey53i)
+var sqPkG = f("RegistrationId", &i0Cdq, nil, nil, ks, &eqPkG)
+var sOqLF = f("AwsReview", &pPrimitiveBoolean, nil, nil, kz, &eOqLF)
+var sgxTR = s(&igxTR, &mgxTR, nil, kT, &egxTR)
+var s2PrH = f("RegistrationArn", &pString, nil, nil, ks, &e2PrH)
+var si4Sr = f("RegistrationId", &pString, nil, nil, ks, &ei4Sr)
+var s1COi = f("VersionNumber", &izWZ8, nil, nil, kl, &e1COi)
+var sNCQm = f("RegistrationVersionStatus", &iNAQ7, nil, nil, ks, &eNCQm)
+var sZ42w = f("RegistrationVersionStatusHistory", &iM1HZ, &mM1HZ, nil, kT, &eZ42w)
+var soThk = f("AwsReview", &pPrimitiveBoolean, nil, nil, kz, &eoThk)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &igHNk, &mgHNk, nil, kL, &eeLaW)
+var sejn4 = s(&iejn4, nil, nil, kT, &eejn4)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5dau, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var spciD = s(&ipciD, nil, nil, kT, &epciD)
+var sJniy = s(&iJniy, &mJniy, nil, kT, &eJniy)
+var sozd6 = f("ConfigurationSetName", &iHD1o, nil, nil, ks, &eozd6)
+var sonvl = f("EventDestinationName", &i4TDP, nil, nil, ks, &eonvl)
+var s9NnT = f("Enabled", &pBoolean, nil, nil, kz, &e9NnT)
+var sNQ4n = f("MatchingEventTypes", &iRZSi, &mRZSi, nil, kL, &eNQ4n)
+var schBP = f("CloudWatchLogsDestination", &ibqg9, &mbqg9, nil, kT, &echBP)
+var sQrAo = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &eQrAo)
+var sdaC5 = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &edaC5)
+var sPmKM = s(&iPmKM, &mPmKM, nil, kT, &ePmKM)
+var s9bRZ = f("ConfigurationSetArn", &pString, nil, nil, ks, &e9bRZ)
+var sAgV7 = f("ConfigurationSetName", &imrqU, nil, nil, ks, &eAgV7)
+var sSdcO = f("EventDestination", &iYKp9, &mYKp9, nil, kT, &eSdcO)
+var sEjcM = s(&iEjcM, &mEjcM, nil, kT, &eEjcM)
+var s01vx = f("NotifyConfigurationId", &izHNy, nil, nil, ks, &e01vx)
+var s9uEf = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &e9uEf)
+var srgWA = f("PoolId", &ip0AA, nil, nil, ks, &ergWA)
+var smgR7 = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &emgR7)
+var safUh = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &eafUh)
+var sdZvX = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &edZvX)
+var s0IwM = s(&i0IwM, &m0IwM, nil, kT, &e0IwM)
+var sX88P = f("NotifyConfigurationArn", &i54sx, nil, nil, ks, &eX88P)
+var sytYf = f("NotifyConfigurationId", &iho7q, nil, nil, ks, &eytYf)
+var sh0QR = f("DisplayName", &iuC2W, nil, nil, ks, &eh0QR)
+var sdm5a = f("UseCase", &iM1QR, nil, nil, ks, &edm5a)
+var sNlgL = f("DefaultTemplateId", &iLZLr, nil, nil, ks, &eNlgL)
+var sFKE5 = f("PoolId", &pString, nil, nil, ks, &eFKE5)
+var sUEG7 = f("EnabledCountries", &ib9fv, &mb9fv, nil, kL, &eUEG7)
+var sss9H = f("EnabledChannels", &iAZbl, &mAZbl, nil, kL, &ess9H)
+var s5szt = f("Tier", &igjfD, nil, nil, ks, &e5szt)
+var s1L9V = f("TierUpgradeStatus", &iibp4, nil, nil, ks, &e1L9V)
+var sv9Xv = f("Status", &iPOnM, nil, nil, ks, &ev9Xv)
+var sWXdh = f("RejectionReason", &pString, nil, nil, ks, &eWXdh)
+var s2bkk = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &e2bkk)
+var sZg4z = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eZg4z)
+var sGUDL = s(&iGUDL, &mGUDL, nil, kT, &eGUDL)
+var s7kl5 = f("PhoneNumberId", &idKyw, nil, nil, ks, &e7kl5)
+var sSSna = f("TwoWayEnabled", &pBoolean, nil, nil, kz, &eSSna)
+var s6fqB = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &e6fqB)
+var sdWSk = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &edWSk)
+var sMosY = f("SelfManagedOptOutsEnabled", &pBoolean, nil, nil, kz, &eMosY)
+var sYGRT = f("OptOutListName", &iexHf, nil, nil, ks, &eYGRT)
+var sy9Wf = f("InternationalSendingEnabled", &pBoolean, nil, nil, kz, &ey9Wf)
+var sZeee = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eZeee)
+var sCg8f = s(&iCg8f, &mCg8f, nil, kT, &eCg8f)
+var sV89c = f("PhoneNumberArn", &pString, nil, nil, ks, &eV89c)
+var sweDn = f("PhoneNumberId", &pString, nil, nil, ks, &eweDn)
+var sqHM0 = f("PhoneNumber", &iKrWq, nil, nil, ks, &eqHM0)
+var sGCnL = f("Status", &ipmoB, nil, nil, ks, &eGCnL)
+var sydG4 = f("IsoCountryCode", &i5sVj, nil, nil, ks, &eydG4)
+var s6ZmR = f("MessageType", &iWcDz, nil, nil, ks, &e6ZmR)
+var sLZ0d = f("NumberCapabilities", &iYYaA, &mYYaA, nil, kL, &eLZ0d)
+var sN4DM = f("NumberType", &i05sj, nil, nil, ks, &eN4DM)
+var stTuT = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &etTuT)
+var sucJU = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eucJU)
+var svge5 = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &evge5)
+var syGw8 = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eyGw8)
+var scxAi = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &ecxAi)
+var shM8p = f("OptOutListName", &ihSpl, nil, nil, ks, &ehM8p)
+var s6pH7 = f("InternationalSendingEnabled", &pPrimitiveBoolean, nil, nil, kz, &e6pH7)
+var sD9m3 = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eD9m3)
+var slFFD = f("RegistrationId", &pString, nil, nil, ks, &elFFD)
+var s5un3 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e5un3)
+var sdVBw = s(&idVBw, &mdVBw, nil, kT, &edVBw)
+var sibR0 = f("PoolId", &i3le4, nil, nil, ks, &eibR0)
+var s1ZBm = f("TwoWayEnabled", &pBoolean, nil, nil, kz, &e1ZBm)
+var sVksS = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eVksS)
+var sykVp = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eykVp)
+var s5z3W = f("SelfManagedOptOutsEnabled", &pBoolean, nil, nil, kz, &e5z3W)
+var s2CC0 = f("OptOutListName", &iexHf, nil, nil, ks, &e2CC0)
+var s50uY = f("SharedRoutesEnabled", &pBoolean, nil, nil, kz, &e50uY)
+var sVMMN = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eVMMN)
+var sBiHe = s(&iBiHe, &mBiHe, nil, kT, &eBiHe)
+var sN3QG = f("PoolArn", &pString, nil, nil, ks, &eN3QG)
+var sjJTc = f("PoolId", &pString, nil, nil, ks, &ejJTc)
+var sUpGX = f("Status", &iOqUk, nil, nil, ks, &eUpGX)
+var sINVY = f("MessageType", &iWcDz, nil, nil, ks, &eINVY)
+var stjaA = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &etjaA)
+var sKnLX = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eKnLX)
+var s4mks = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &e4mks)
+var s1wyR = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &e1wyR)
+var snYuW = f("OptOutListName", &ihSpl, nil, nil, ks, &enYuW)
+var szrhN = f("SharedRoutesEnabled", &pPrimitiveBoolean, nil, nil, kz, &ezrhN)
+var sdLJ8 = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &edLJ8)
+var se9hz = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ee9hz)
+var sXBgd = s(&iXBgd, &mXBgd, nil, kT, &eXBgd)
+var sLUB2 = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &eLUB2)
+var siP5S = f("NumberCapability", &iOtCK, nil, nil, ks, &eiP5S)
+var scVHA = f("CountryRuleSetUpdates", &iRAz1, &mRAz1, nil, kM, &ecVHA)
+var sON33 = s(&iON33, &mON33, nil, kT, &eON33)
+var sQC52 = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eQC52)
+var sR5aN = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eR5aN)
+var sdwh9 = f("NumberCapability", &iOtCK, nil, nil, ks, &edwh9)
+var scAXe = f("CountryRuleSet", &iRAz1, &mRAz1, nil, kM, &ecAXe)
+var sKfTZ = s(&iKfTZ, &mKfTZ, nil, kT, &eKfTZ)
+var swAL5 = f("ProtectConfigurationId", &iYN2U, nil, nil, ks, &ewAL5)
+var sTWMc = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &eTWMc)
+var somul = s(&iomul, &momul, nil, kT, &eomul)
+var sewhs = f("ProtectConfigurationArn", &ie6EV, nil, nil, ks, &eewhs)
+var syJfn = f("ProtectConfigurationId", &i7RpJ, nil, nil, ks, &eyJfn)
+var skuFn = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ekuFn)
+var skEpK = f("AccountDefault", &pPrimitiveBoolean, nil, nil, kz, &ekEpK)
+var sY5qm = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &eY5qm)
+var s0KUm = s(&i0KUm, &m0KUm, nil, kT, &e0KUm)
+var sFoqH = f("RcsAgentId", &ieavE, nil, nil, ks, &eFoqH)
+var s6i9J = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &e6i9J)
+var sgfdk = f("OptOutListName", &iexHf, nil, nil, ks, &egfdk)
+var s4xW2 = f("SelfManagedOptOutsEnabled", &pBoolean, nil, nil, kz, &e4xW2)
+var sxqJS = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &exqJS)
+var sNTGB = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &eNTGB)
+var s1de4 = f("TwoWayEnabled", &pBoolean, nil, nil, kz, &e1de4)
+var sWdZX = f("TwoWayMediaS3BucketName", &iZ1OL, nil, nil, ks, &eWdZX)
+var sHmuc = f("TwoWayMediaS3KeyPrefix", &iWqUh, nil, nil, ks, &eHmuc)
+var s6aOK = f("TwoWayMediaS3Role", &iPUeY, nil, nil, ks, &e6aOK)
+var snKBX = f("TwoWayRcsEventsEnabled", &ig5X9, &mg5X9, nil, kL, &enKBX)
+var sGfdJ = s(&iGfdJ, &mGfdJ, nil, kT, &eGfdJ)
+var s5Ffm = f("RcsAgentArn", &pString, nil, nil, ks, &e5Ffm)
+var skde0 = f("RcsAgentId", &pString, nil, nil, ks, &ekde0)
+var s7Kmy = f("Status", &iVg3J, nil, nil, ks, &e7Kmy)
+var skxlS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ekxlS)
+var s2zad = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &e2zad)
+var sbylv = f("OptOutListName", &ihSpl, nil, nil, ks, &ebylv)
+var sc1ei = f("SelfManagedOptOutsEnabled", &pPrimitiveBoolean, nil, nil, kz, &ec1ei)
+var sNZ7S = f("TwoWayChannelArn", &iFjQp, nil, nil, ks, &eNZ7S)
+var sjJMu = f("TwoWayChannelRole", &iXW48, nil, nil, ks, &ejJMu)
+var sZcQH = f("TwoWayEnabled", &pPrimitiveBoolean, nil, nil, kz, &eZcQH)
+var sWdJk = f("TwoWayMediaS3BucketName", &icsaa, nil, nil, ks, &eWdJk)
+var sc2Wm = f("TwoWayMediaS3KeyPrefix", &iWqUh, nil, nil, ks, &ec2Wm)
+var sYPJT = f("TwoWayMediaS3Role", &iXW48, nil, nil, ks, &eYPJT)
+var sk4EQ = f("TwoWayRcsEventsEnabled", &ig5X9, &mg5X9, nil, kL, &ek4EQ)
+var sC1zz = s(&iC1zz, &mC1zz, nil, kT, &eC1zz)
+var sDEIx = f("SenderId", &iPsDo, nil, nil, ks, &eDEIx)
+var s6iAu = f("IsoCountryCode", &i5sVj, nil, nil, ks, &e6iAu)
+var ssbXM = f("DeletionProtectionEnabled", &pBoolean, nil, nil, kz, &esbXM)
+var s0d6B = s(&i0d6B, &m0d6B, nil, kT, &e0d6B)
+var sTFFw = f("SenderIdArn", &pString, nil, nil, ks, &eTFFw)
+var sg2rf = f("SenderId", &i9qjv, nil, nil, ks, &eg2rf)
+var sk3Kg = f("IsoCountryCode", &i5sVj, nil, nil, ks, &ek3Kg)
+var sFQkO = f("MessageTypes", &i778y, &m778y, nil, kL, &eFQkO)
+var sLPsw = f("MonthlyLeasingPrice", &pString, nil, nil, ks, &eLPsw)
+var scGYC = f("DeletionProtectionEnabled", &pPrimitiveBoolean, nil, nil, kz, &ecGYC)
+var sZMzq = f("Registered", &pPrimitiveBoolean, nil, nil, kz, &eZMzq)
+var sahrC = f("RegistrationId", &pString, nil, nil, ks, &eahrC)
+var s6a8T = s(&i6a8T, &m6a8T, nil, kT, &e6a8T)
+var sPb13 = f("VerifiedDestinationNumberId", &iq6Vb, nil, nil, ks, &ePb13)
+var sjpuo = f("VerificationCode", &inhvv, nil, nil, ks, &ejpuo)
+var sm8xa = s(&im8xa, &mm8xa, nil, kT, &em8xa)
+var s6gLl = f("VerifiedDestinationNumberArn", &pString, nil, nil, ks, &e6gLl)
+var s80m8 = f("VerifiedDestinationNumberId", &pString, nil, nil, ks, &e80m8)
+var sI4Hg = f("DestinationPhoneNumber", &iKrWq, nil, nil, ks, &eI4Hg)
+var s6dp3 = f("Status", &iSIMo, nil, nil, ks, &e6dp3)
+var s9Pqw = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e9Pqw)
+
+var AssociateOriginationIdentity = &sYBlC
+
+var AssociateProtectConfiguration = &sgaoJ
+
+var CarrierLookup = &svx2D
+
+var CreateConfigurationSet = &s7FNA
+
+var CreateEventDestination = &szliH
+
+var CreateNotifyConfiguration = &szKUX
+
+var CreateOptOutList = &s3KrP
+
+var CreatePool = &sttrI
+
+var CreateProtectConfiguration = &sotUR
+
+var CreateRcsAgent = &sNOO8
+
+var CreateRegistration = &s3sls
+
+var CreateRegistrationAssociation = &sNQ55
+
+var CreateRegistrationAttachment = &sf9nD
+
+var CreateRegistrationVersion = &ssuLs
+
+var CreateVerifiedDestinationNumber = &s4Q0u
+
+var DeleteAccountDefaultProtectConfiguration = &sPaWN
+
+var DeleteConfigurationSet = &sn5re
+
+var DeleteDefaultMessageType = &s3YKq
+
+var DeleteDefaultSenderId = &s77yq
+
+var DeleteEventDestination = &sCcU4
+
+var DeleteKeyword = &s5xJA
+
+var DeleteMediaMessageSpendLimitOverride = &sTlEl
+
+var DeleteNotifyConfiguration = &sPjBw
+
+var DeleteNotifyMessageSpendLimitOverride = &syjC8
+
+var DeleteOptedOutNumber = &sw6TK
+
+var DeleteOptOutList = &su85J
+
+var DeletePool = &s72cB
+
+var DeleteProtectConfiguration = &sLCtm
+
+var DeleteProtectConfigurationRuleSetNumberOverride = &sKEWr
+
+var DeleteRcsAgent = &s2hWr
+
+var DeleteRcsMessageSpendLimitOverride = &sg15r
+
+var DeleteRegistration = &s5m5t
+
+var DeleteRegistrationAttachment = &sfHEM
+
+var DeleteRegistrationFieldValue = &sM0GS
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteTextMessageSpendLimitOverride = &sbgSN
+
+var DeleteVerifiedDestinationNumber = &szuDf
+
+var DeleteVoiceMessageSpendLimitOverride = &sf7pT
+
+var DescribeAccountAttributes = &sKtYk
+
+var DescribeAccountLimits = &sEVej
+
+var DescribeConfigurationSets = &sBDXA
+
+var DescribeKeywords = &sb9Ix
+
+var DescribeNotifyConfigurations = &s1KiA
+
+var DescribeNotifyTemplates = &sstIt
+
+var DescribeOptedOutNumbers = &sdJBh
+
+var DescribeOptOutLists = &snRAD
+
+var DescribePhoneNumbers = &s6CW8
+
+var DescribePools = &sT0Sk
+
+var DescribeProtectConfigurations = &sAGtk
+
+var DescribeRcsAgentCountryLaunchStatus = &sQzi5
+
+var DescribeRcsAgents = &s2lW3
+
+var DescribeRegistrationAttachments = &szJej
+
+var DescribeRegistrationFieldDefinitions = &s409o
+
+var DescribeRegistrationFieldValues = &sQRhz
+
+var DescribeRegistrations = &sE0LE
+
+var DescribeRegistrationSectionDefinitions = &shOF9
+
+var DescribeRegistrationTypeDefinitions = &szCQA
+
+var DescribeRegistrationVersions = &sJcuY
+
+var DescribeSenderIds = &slv3T
+
+var DescribeSpendLimits = &srKM1
+
+var DescribeVerifiedDestinationNumbers = &sR622
+
+var DisassociateOriginationIdentity = &s0cMn
+
+var DisassociateProtectConfiguration = &sfsh6
+
+var DiscardRegistrationVersion = &s3sqV
+
+var GetProtectConfigurationCountryRuleSet = &snqjq
+
+var GetResourcePolicy = &sbnaL
+
+var ListAvailablePhoneNumbers = &s4Pq3
+
+var ListNotifyCountries = &szjn1
+
+var ListPoolOriginationIdentities = &sQrSv
+
+var ListProtectConfigurationRuleSetNumberOverrides = &s74Cq
+
+var ListRegistrationAssociations = &s8t5l
+
+var ListTagsForResource = &sM9Sf
+
+var PutKeyword = &sUKrt
+
+var PutMessageFeedback = &s1HVv
+
+var PutOptedOutNumber = &s0OGh
+
+var PutProtectConfigurationRuleSetNumberOverride = &s3J1y
+
+var PutRegistrationFieldValue = &snleO
+
+var PutResourcePolicy = &soTjO
+
+var ReleasePhoneNumber = &sRKc9
+
+var ReleaseSenderId = &s67Df
+
+var RequestPhoneNumber = &siaxh
+
+var RequestSenderId = &sFtJX
+
+var SendDestinationNumberVerificationCode = &suTOG
+
+var SendMediaMessage = &sMeil
+
+var SendNotifyTextMessage = &sk6Va
+
+var SendNotifyVoiceMessage = &sE8yZ
+
+var SendRcsMessage = &sRryA
+
+var SendTextMessage = &svoNf
+
+var SendVoiceMessage = &sILTl
+
+var SetAccountDefaultProtectConfiguration = &sWTK4
+
+var SetDefaultMessageFeedbackEnabled = &sL1Fg
+
+var SetDefaultMessageType = &sH0Fc
+
+var SetDefaultSenderId = &s8aes
+
+var SetMediaMessageSpendLimitOverride = &s3bUT
+
+var SetNotifyMessageSpendLimitOverride = &sRQ0s
+
+var SetRcsMessageSpendLimitOverride = &sjYNs
+
+var SetTextMessageSpendLimitOverride = &sOGQZ
+
+var SetVoiceMessageSpendLimitOverride = &seFgz
+
+var SubmitRegistrationVersion = &s4Iv9
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEventDestination = &sVBw1
+
+var UpdateNotifyConfiguration = &sii9s
+
+var UpdatePhoneNumber = &sEKYz
+
+var UpdatePool = &slSBa
+
+var UpdateProtectConfiguration = &sQGRk
+
+var UpdateProtectConfigurationCountryRuleSet = &sUy8Z
+
+var UpdateRcsAgent = &sa9Hr
+
+var UpdateSenderId = &smMjf
+
+var VerifyDestinationNumber = &sIqen
+
+var _PinpointSMSVoiceV2 = &spmV1
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_Reason = &sSATV
+
+var _AccessDeniedExceptionReason = &sBzHt
+
+var AccountAttribute = &s5hKu
+var AccountAttribute_Name = &sdyzc
+var AccountAttribute_Value = &s9Yks
+
+var _AccountAttributeList = &skUPA
+var _AccountAttributeList_member = &sGbT4
+
+var _AccountAttributeName = &sztIA
+
+var AccountLimit = &sMhXI
+var AccountLimit_Name = &sir1Y
+var AccountLimit_Used = &s26wI
+var AccountLimit_Max = &s2oGH
+
+var _AccountLimitList = &so5MM
+var _AccountLimitList_member = &sJnih
+
+var _AccountLimitName = &sD9KH
+
+var _AmazonResourceName = &s5dau
+
+var _AttachmentBody = &sFxoi
+
+var _AttachmentStatus = &sNPn5
+
+var _AttachmentUploadErrorReason = &sBf6U
+
+var _AttachmentUrl = &sP5ra
+
+var _AvailablePhoneNumberList = &sWaAR
+var _AvailablePhoneNumberList_member = &swAAp
+
+var _CarrierLookupInputPhoneNumberType = &s2OW1
+
+var _CarrierStatus = &s5CPq
+
+var CarrierStatusInformation = &suAIM
+var CarrierStatusInformation_CarrierName = &spRfb
+var CarrierStatusInformation_Status = &svvtp
+
+var _CarrierStatusInformationList = &sJLT4
+var _CarrierStatusInformationList_member = &sRtpW
+
+var _ClientToken = &sMQq9
+
+var CloudWatchLogsDestination = &sbqg9
+var CloudWatchLogsDestination_IamRoleArn = &sY8tp
+var CloudWatchLogsDestination_LogGroupArn = &shAlW
+
+var ConditionalBehavior = &s2tsv
+var ConditionalBehavior_Rules = &stTKw
+var ConditionalBehavior_DefaultBehavior = &spHOV
+
+var _ConditionalFieldBehavior = &sbzGB
+
+var ConditionalRule = &shbBk
+var ConditionalRule_Conditions = &sCD0k
+var ConditionalRule_RuleBehavior = &sJIob
+var ConditionalRule_ConditionalValidation = &sCZMp
+
+var _ConditionalRuleList = &sz79O
+var _ConditionalRuleList_member = &sI2d2
+
+var ConditionalValidation = &sPTjU
+var ConditionalValidation_MinLength = &sHFvn
+var ConditionalValidation_MaxLength = &sXTy8
+var ConditionalValidation_Pattern = &s4F8Z
+var ConditionalValidation_AllowedValues = &sgzDU
+
+var _ConditionOperator = &sNz3L
+
+var _ConditionValue = &svFwt
+
+var _ConditionValueList = &sTXTq
+var _ConditionValueList_member = &szqHT
+
+var ConfigurationSetFilter = &sTd1d
+var ConfigurationSetFilter_Name = &spSUf
+var ConfigurationSetFilter_Values = &seizQ
+
+var _ConfigurationSetFilterList = &sdZj8
+var _ConfigurationSetFilterList_member = &s95Ze
+
+var _ConfigurationSetFilterName = &svY4H
+
+var ConfigurationSetInformation = &sGHQP
+var ConfigurationSetInformation_ConfigurationSetArn = &s5swr
+var ConfigurationSetInformation_ConfigurationSetName = &snPle
+var ConfigurationSetInformation_EventDestinations = &slZ8j
+var ConfigurationSetInformation_DefaultMessageType = &sMx63
+var ConfigurationSetInformation_DefaultSenderId = &sH2UO
+var ConfigurationSetInformation_DefaultMessageFeedbackEnabled = &swEVC
+var ConfigurationSetInformation_CreatedTimestamp = &s59h5
+var ConfigurationSetInformation_ProtectConfigurationId = &sDzg7
+
+var _ConfigurationSetInformationList = &sbGb3
+var _ConfigurationSetInformationList_member = &sleI7
+
+var _ConfigurationSetName = &smrqU
+
+var _ConfigurationSetNameList = &s04S3
+var _ConfigurationSetNameList_member = &sngUv
+
+var _ConfigurationSetNameOrArn = &sHD1o
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_Reason = &sQodh
+var ConflictException_ResourceType = &sYDjQ
+var ConflictException_ResourceId = &sq6sr
+
+var _ConflictExceptionReason = &sc6YZ
+
+var _ContextKey = &saoOx
+
+var _ContextMap = &sWcAG
+var _ContextMap_key = &sV9sS
+var _ContextMap_value = &sQxpY
+
+var _ContextValue = &sIH7y
+
+var _CountryLaunchStatus = &sWUZq
+
+var CountryLaunchStatusFilter = &sa8h0
+var CountryLaunchStatusFilter_Name = &sIeiH
+var CountryLaunchStatusFilter_Values = &srmY4
+
+var _CountryLaunchStatusFilterList = &sTzlm
+var _CountryLaunchStatusFilterList_member = &sHwKH
+
+var _CountryLaunchStatusFilterName = &sXKqY
+
+var CountryLaunchStatusInformation = &sh83B
+var CountryLaunchStatusInformation_IsoCountryCode = &solon
+var CountryLaunchStatusInformation_Status = &sWZII
+var CountryLaunchStatusInformation_RcsPlatformId = &svk1G
+var CountryLaunchStatusInformation_RegistrationId = &sN0Xz
+var CountryLaunchStatusInformation_CarrierStatus = &sRqZk
+
+var _CountryLaunchStatusInformationList = &sgNfW
+var _CountryLaunchStatusInformationList_member = &sXiFZ
+
+var _DeliveryStreamArn = &sparQ
+
+var _DestinationCountryParameterKey = &s6eOx
+
+var _DestinationCountryParameters = &sJfke
+var _DestinationCountryParameters_key = &sF4Nq
+var _DestinationCountryParameters_value = &sg4dg
+
+var _DestinationCountryParameterValue = &sA59D
+
+var _DestinationPhoneNumberList = &sV6IT
+var _DestinationPhoneNumberList_member = &sUYGP
+
+var _DialingCountryCodeType = &sN2Fp
+
+var _E164PhoneNumberType = &sfi67
+
+var EventDestination = &sYKp9
+var EventDestination_EventDestinationName = &seRu6
+var EventDestination_Enabled = &s2SwQ
+var EventDestination_MatchingEventTypes = &sW5bT
+var EventDestination_CloudWatchLogsDestination = &sXTUR
+var EventDestination_KinesisFirehoseDestination = &szlTO
+var EventDestination_SnsDestination = &sKGc9
+
+var _EventDestinationList = &s7XUi
+var _EventDestinationList_member = &sZR0j
+
+var _EventDestinationName = &s4TDP
+
+var _EventType = &sCB9J
+
+var _EventTypeList = &sRZSi
+var _EventTypeList_member = &svZoK
+
+var FieldCondition = &sq4Bx
+var FieldCondition_DependsOnFieldPath = &s0sHu
+var FieldCondition_Operator = &sxImp
+var FieldCondition_Values = &sCC0x
+
+var _FieldConditionList = &sA6YU
+var _FieldConditionList_member = &s60o7
+
+var _FieldPath = &sK3xR
+
+var _FieldPathList = &stqA5
+var _FieldPathList_member = &scQua
+
+var _FieldRequirement = &sf4PL
+
+var _FieldType = &sif2j
+
+var _FilterValue = &sRotc
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
+
+var _IamRoleArn = &sXW48
+
+var _IamRoleArnOrUnset = &sPUeY
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RequestId = &sOfCY
+
+var _IsoCountryCode = &s5sVj
+
+var _IsoCountryCodeList = &sb9fv
+var _IsoCountryCodeList_member = &sLGOH
+
+var _Keyword = &s9TWb
+
+var _KeywordAction = &sbiIy
+
+var KeywordFilter = &sjcVX
+var KeywordFilter_Name = &ssANn
+var KeywordFilter_Values = &sDHPo
+
+var _KeywordFilterList = &sB0hx
+var _KeywordFilterList_member = &soa6Z
+
+var _KeywordFilterName = &sCDpm
+
+var KeywordInformation = &s2Bhq
+var KeywordInformation_Keyword = &sl4ov
+var KeywordInformation_KeywordMessage = &seM1O
+var KeywordInformation_KeywordAction = &sCQ91
+
+var _KeywordInformationList = &spAvk
+var _KeywordInformationList_member = &s9TFo
+
+var _KeywordList = &sCia0
+var _KeywordList_member = &sOZvd
+
+var _KeywordMessage = &skJ7E
+
+var KinesisFirehoseDestination = &snxab
+var KinesisFirehoseDestination_IamRoleArn = &smSLD
+var KinesisFirehoseDestination_DeliveryStreamArn = &sKuOG
+
+var _LanguageCode = &svN3g
+
+var _ListAvailablePhoneNumbersMaxResults = &sj6x9
+
+var _ListProtectConfigurationRuleSetNumberOverrideFilter = &sXT7W
+var _ListProtectConfigurationRuleSetNumberOverrideFilter_member = &souK5
+
+var _LogGroupArn = &s99Z9
+
+var _LongMap = &saEYW
+var _LongMap_key = &szgTm
+var _LongMap_value = &s8Hq6
+
+var _MaxPrice = &sPh18
+
+var _MaxResults = &sXYwW
+
+var _MCCType = &s0E53
+
+var _MediaMessageOriginationIdentity = &sZCkn
+
+var _MediaUrlList = &sN79H
+var _MediaUrlList_member = &sl0If
+
+var _MediaUrlValue = &sA3US
+
+var _MessageFeedbackStatus = &sdCbh
+
+var _MessageId = &s52jg
+
+var _MessageType = &sWcDz
+
+var _MessageTypeList = &s778y
+var _MessageTypeList_member = &svagU
+
+var MessagingLimits = &s4SAp
+var MessagingLimits_RateLimits = &sV4me
+var MessagingLimits_DailyMessageCaps = &scFc0
+
+var _MNCType = &s6gTN
+
+var _MonthlyLimit = &sNKFJ
+
+var _NextToken = &sEW8R
+
+var _NonEmptyTagList = &sgHNk
+var _NonEmptyTagList_member = &szPWs
+
+var _NotifyConfigurationArn = &s54sx
+
+var _NotifyConfigurationDisplayName = &suC2W
+
+var NotifyConfigurationFilter = &scTa1
+var NotifyConfigurationFilter_Name = &so2NU
+var NotifyConfigurationFilter_Values = &sGX5T
+
+var _NotifyConfigurationFilterList = &sSNCu
+var _NotifyConfigurationFilterList_member = &stonJ
+
+var _NotifyConfigurationFilterName = &szx2A
+
+var _NotifyConfigurationId = &sho7q
+
+var _NotifyConfigurationIdList = &s5rKW
+var _NotifyConfigurationIdList_member = &sL9ky
+
+var _NotifyConfigurationIdOrArn = &szHNy
+
+var NotifyConfigurationInformation = &sWDSk
+var NotifyConfigurationInformation_NotifyConfigurationArn = &sBKCo
+var NotifyConfigurationInformation_NotifyConfigurationId = &s5WJ0
+var NotifyConfigurationInformation_DisplayName = &scF1a
+var NotifyConfigurationInformation_UseCase = &sPjrT
+var NotifyConfigurationInformation_DefaultTemplateId = &saGIC
+var NotifyConfigurationInformation_PoolId = &sDG8y
+var NotifyConfigurationInformation_EnabledCountries = &sSppi
+var NotifyConfigurationInformation_EnabledChannels = &sKJFf
+var NotifyConfigurationInformation_Tier = &smKBL
+var NotifyConfigurationInformation_TierUpgradeStatus = &sg0JD
+var NotifyConfigurationInformation_Status = &sRHZU
+var NotifyConfigurationInformation_RejectionReason = &s4xil
+var NotifyConfigurationInformation_DeletionProtectionEnabled = &szMbT
+var NotifyConfigurationInformation_CreatedTimestamp = &sd5H5
+
+var _NotifyConfigurationInformationList = &s6rN9
+var _NotifyConfigurationInformationList_member = &sg3zx
+
+var _NotifyConfigurationStatus = &sPOnM
+
+var _NotifyConfigurationTier = &sgjfD
+
+var _NotifyConfigurationTierList = &sUpPe
+var _NotifyConfigurationTierList_member = &szhKV
+
+var _NotifyConfigurationUseCase = &sM1QR
+
+var NotifyCountryInformation = &s3PKO
+var NotifyCountryInformation_IsoCountryCode = &sbp4q
+var NotifyCountryInformation_CountryName = &s7MM2
+var NotifyCountryInformation_SupportedChannels = &s3blz
+var NotifyCountryInformation_SupportedUseCases = &seLTX
+var NotifyCountryInformation_SupportedTiers = &scgaP
+var NotifyCountryInformation_CustomerOwnedIdentityRequired = &s0lpO
+
+var _NotifyCountryInformationList = &ssajJ
+var _NotifyCountryInformationList_member = &sGX5m
+
+var _NotifyEnabledChannelsList = &sAZbl
+var _NotifyEnabledChannelsList_member = &smxAz
+
+var _NotifyLanguageCode = &sC7Z5
+
+var _NotifyPoolIdOrUnset = &sp0AA
+
+var NotifyTemplateFilter = &sMsxO
+var NotifyTemplateFilter_Name = &sI0UD
+var NotifyTemplateFilter_Values = &s5B1N
+
+var _NotifyTemplateFilterList = &sDPrZ
+var _NotifyTemplateFilterList_member = &sowod
+
+var _NotifyTemplateFilterName = &spFir
+
+var _NotifyTemplateId = &sLZLr
+
+var _NotifyTemplateIdList = &sxowx
+var _NotifyTemplateIdList_member = &sv3bP
+
+var NotifyTemplateInformation = &sq0KB
+var NotifyTemplateInformation_TemplateId = &suxGG
+var NotifyTemplateInformation_Version = &stt6g
+var NotifyTemplateInformation_TemplateType = &sFWtk
+var NotifyTemplateInformation_Channels = &sNFZa
+var NotifyTemplateInformation_TierAccess = &sBdKo
+var NotifyTemplateInformation_Status = &sezGp
+var NotifyTemplateInformation_SupportedCountries = &soUvs
+var NotifyTemplateInformation_LanguageCode = &sskzq
+var NotifyTemplateInformation_Content = &sky1H
+var NotifyTemplateInformation_Variables = &sieVk
+var NotifyTemplateInformation_SupportedVoiceIds = &sjkiT
+var NotifyTemplateInformation_CreatedTimestamp = &sTyHB
+
+var _NotifyTemplateInformationList = &sSC7X
+var _NotifyTemplateInformationList_member = &sElpm
+
+var _NotifyTemplateStatus = &se69J
+
+var _NotifyTemplateType = &s9FsG
+
+var _NotifyTemplateVersion = &shrRS
+
+var _NotifyTierList = &sDKhW
+var _NotifyTierList_member = &sYYUV
+
+var _NotifyUseCaseList = &srgyx
+var _NotifyUseCaseList_member = &sTF7r
+
+var _NumberCapability = &sOtCK
+
+var _NumberCapabilityList = &sYYaA
+var _NumberCapabilityList_member = &snmvo
+
+var _NumberFilterList = &sNp2v
+var _NumberFilterList_member = &skVsE
+
+var _NumberFilterValue = &s9SgN
+
+var NumberPreferenceItem = &sQPQL
+var NumberPreferenceItem_PreferenceType = &smJGa
+var NumberPreferenceItem_Filter = &ssnB2
+
+var _NumberPreferenceList = &ssMPM
+var _NumberPreferenceList_member = &sWbtV
+
+var _NumberStatus = &spmoB
+
+var _NumberType = &s05sj
+
+var OptedOutFilter = &snJr6
+var OptedOutFilter_Name = &sqyn4
+var OptedOutFilter_Values = &sNcWA
+
+var _OptedOutFilterList = &s0QMH
+var _OptedOutFilterList_member = &s85wt
+
+var _OptedOutFilterName = &sHUGo
+
+var OptedOutNumberInformation = &su5nX
+var OptedOutNumberInformation_OptedOutNumber = &s0Pw2
+var OptedOutNumberInformation_OptedOutTimestamp = &sNeRL
+var OptedOutNumberInformation_EndUserOptedOut = &sgBLj
+
+var _OptedOutNumberInformationList = &s1dZD
+var _OptedOutNumberInformationList_member = &sSDWe
+
+var _OptedOutNumberList = &slhGD
+var _OptedOutNumberList_member = &sf8OI
+
+var OptOutListInformation = &sq6B6
+var OptOutListInformation_OptOutListArn = &sAhE8
+var OptOutListInformation_OptOutListName = &swFoN
+var OptOutListInformation_CreatedTimestamp = &sXD09
+
+var _OptOutListInformationList = &sofqM
+var _OptOutListInformationList_member = &so3qx
+
+var _OptOutListName = &shSpl
+
+var _OptOutListNameList = &sSoKD
+var _OptOutListNameList_member = &sK7gW
+
+var _OptOutListNameOrArn = &sexHf
+
+var OriginationIdentityMetadata = &sKaER
+var OriginationIdentityMetadata_OriginationIdentityArn = &s6Gm6
+var OriginationIdentityMetadata_OriginationIdentity = &svS7s
+var OriginationIdentityMetadata_IsoCountryCode = &s1ghS
+var OriginationIdentityMetadata_NumberCapabilities = &sXQkH
+var OriginationIdentityMetadata_PhoneNumber = &sysMb
+
+var _OriginationIdentityMetadataList = &swCwV
+var _OriginationIdentityMetadataList_member = &sWMxJ
+
+var _Owner = &s4STZ
+
+var _PhoneNumber = &sKrWq
+
+var PhoneNumberFilter = &seHDT
+var PhoneNumberFilter_Name = &sUHvu
+var PhoneNumberFilter_Values = &sVguE
+
+var _PhoneNumberFilterList = &scxHE
+var _PhoneNumberFilterList_member = &shxdE
+
+var _PhoneNumberFilterName = &sSgjJ
+
+var _PhoneNumberIdList = &syYMB
+var _PhoneNumberIdList_member = &s2ZKG
+
+var _PhoneNumberIdOrArn = &sdKyw
+
+var PhoneNumberInformation = &sOlZl
+var PhoneNumberInformation_PhoneNumberArn = &sZxui
+var PhoneNumberInformation_PhoneNumberId = &scWfb
+var PhoneNumberInformation_PhoneNumber = &slC1K
+var PhoneNumberInformation_Status = &sDOqD
+var PhoneNumberInformation_IsoCountryCode = &sb0Ip
+var PhoneNumberInformation_MessageType = &sYiTG
+var PhoneNumberInformation_NumberCapabilities = &sGNVy
+var PhoneNumberInformation_NumberType = &shEdq
+var PhoneNumberInformation_MonthlyLeasingPrice = &sgjQ9
+var PhoneNumberInformation_TwoWayEnabled = &sRxxD
+var PhoneNumberInformation_TwoWayChannelArn = &sS1w8
+var PhoneNumberInformation_TwoWayChannelRole = &sRAGk
+var PhoneNumberInformation_SelfManagedOptOutsEnabled = &sans9
+var PhoneNumberInformation_OptOutListName = &s3GiA
+var PhoneNumberInformation_InternationalSendingEnabled = &snUB9
+var PhoneNumberInformation_DeletionProtectionEnabled = &saUKE
+var PhoneNumberInformation_PoolId = &sEv0W
+var PhoneNumberInformation_RegistrationId = &sijpc
+var PhoneNumberInformation_MessagingLimits = &sg1Yh
+var PhoneNumberInformation_PricingTier = &s3yRW
+var PhoneNumberInformation_CreatedTimestamp = &sLz4H
+
+var _PhoneNumberInformationList = &s6wdO
+var _PhoneNumberInformationList_member = &sftXu
+
+var _PhoneNumberType = &sd4Oi
+
+var _PhoneOrPoolIdOrArn = &sWt9q
+
+var _PhoneOrSenderIdOrArn = &sDwbR
+
+var PoolFilter = &sBpY5
+var PoolFilter_Name = &sftfr
+var PoolFilter_Values = &sMdT1
+
+var _PoolFilterList = &syzDP
+var _PoolFilterList_member = &sdnTP
+
+var _PoolFilterName = &shs8H
+
+var _PoolIdList = &saqwi
+var _PoolIdList_member = &sm5C3
+
+var _PoolIdOrArn = &s3le4
+
+var PoolInformation = &sP3nb
+var PoolInformation_PoolArn = &s6dEz
+var PoolInformation_PoolId = &sJvbm
+var PoolInformation_Status = &soe7M
+var PoolInformation_MessageType = &s0ib3
+var PoolInformation_TwoWayEnabled = &sMR6V
+var PoolInformation_TwoWayChannelArn = &syqXa
+var PoolInformation_TwoWayChannelRole = &sz01r
+var PoolInformation_SelfManagedOptOutsEnabled = &sw7hd
+var PoolInformation_OptOutListName = &sb6Gh
+var PoolInformation_SharedRoutesEnabled = &sQ1wJ
+var PoolInformation_DeletionProtectionEnabled = &shs9g
+var PoolInformation_CreatedTimestamp = &stqmG
+
+var _PoolInformationList = &sYen5
+var _PoolInformationList_member = &swOPG
+
+var PoolOriginationIdentitiesFilter = &s2E91
+var PoolOriginationIdentitiesFilter_Name = &syQwD
+var PoolOriginationIdentitiesFilter_Values = &saHdX
+
+var _PoolOriginationIdentitiesFilterList = &sEx6e
+var _PoolOriginationIdentitiesFilterList_member = &spkWk
+
+var _PoolOriginationIdentitiesFilterName = &sokKG
+
+var _PoolStatus = &sOqUk
+
+var _PreferenceType = &swSrD
+
+var _PreferenceTypeList = &s1cLG
+var _PreferenceTypeList_member = &sqrmx
+
+var _ProtectConfigurationArn = &se6EV
+
+var _ProtectConfigurationCountryRuleSet = &sRAz1
+var _ProtectConfigurationCountryRuleSet_key = &siRLe
+var _ProtectConfigurationCountryRuleSet_value = &snsKs
+
+var ProtectConfigurationCountryRuleSetInformation = &senKP
+var ProtectConfigurationCountryRuleSetInformation_ProtectStatus = &s03XH
+
+var ProtectConfigurationFilter = &skgyJ
+var ProtectConfigurationFilter_Name = &sxJZq
+var ProtectConfigurationFilter_Values = &sBpG3
+
+var _ProtectConfigurationFilterList = &sEzSi
+var _ProtectConfigurationFilterList_member = &sXfDJ
+
+var _ProtectConfigurationFilterName = &syWfr
+
+var _ProtectConfigurationId = &s7RpJ
+
+var _ProtectConfigurationIdList = &s4ctk
+var _ProtectConfigurationIdList_member = &sm1Fe
+
+var _ProtectConfigurationIdOrArn = &sYN2U
+
+var ProtectConfigurationInformation = &satap
+var ProtectConfigurationInformation_ProtectConfigurationArn = &s3KQQ
+var ProtectConfigurationInformation_ProtectConfigurationId = &spOIN
+var ProtectConfigurationInformation_CreatedTimestamp = &sOfH0
+var ProtectConfigurationInformation_AccountDefault = &sJILx
+var ProtectConfigurationInformation_DeletionProtectionEnabled = &scKIG
+
+var _ProtectConfigurationInformationList = &sowxm
+var _ProtectConfigurationInformationList_member = &sRBAR
+
+var _ProtectConfigurationRuleOverrideAction = &sF0Mf
+
+var ProtectConfigurationRuleSetNumberOverride = &sC2qU
+var ProtectConfigurationRuleSetNumberOverride_DestinationPhoneNumber = &s0GVa
+var ProtectConfigurationRuleSetNumberOverride_CreatedTimestamp = &sg6Za
+var ProtectConfigurationRuleSetNumberOverride_Action = &sHF11
+var ProtectConfigurationRuleSetNumberOverride_IsoCountryCode = &sJiLH
+var ProtectConfigurationRuleSetNumberOverride_ExpirationTimestamp = &s60mJ
+
+var ProtectConfigurationRuleSetNumberOverrideFilterItem = &sfA2P
+var ProtectConfigurationRuleSetNumberOverrideFilterItem_Name = &shfEN
+var ProtectConfigurationRuleSetNumberOverrideFilterItem_Values = &sBcWc
+
+var _ProtectConfigurationRuleSetNumberOverrideFilterName = &sURJP
+
+var _ProtectConfigurationRuleSetNumberOverrideList = &sP9nN
+var _ProtectConfigurationRuleSetNumberOverrideList_member = &sIID5
+
+var _ProtectStatus = &srJZg
+
+var RcsAgentFilter = &sBASC
+var RcsAgentFilter_Name = &sPn4O
+var RcsAgentFilter_Values = &sIhTZ
+
+var _RcsAgentFilterList = &swCCn
+var _RcsAgentFilterList_member = &sZsug
+
+var _RcsAgentFilterName = &s4MDe
+
+var _RcsAgentIdList = &sTzCe
+var _RcsAgentIdList_member = &sVd9K
+
+var _RcsAgentIdOrArn = &seavE
+
+var RcsAgentInformation = &sC4dX
+var RcsAgentInformation_RcsAgentArn = &s34TV
+var RcsAgentInformation_RcsAgentId = &sostY
+var RcsAgentInformation_Status = &sjV6F
+var RcsAgentInformation_CreatedTimestamp = &sLqo0
+var RcsAgentInformation_DeletionProtectionEnabled = &sN29j
+var RcsAgentInformation_OptOutListName = &sSz0i
+var RcsAgentInformation_SelfManagedOptOutsEnabled = &sPgX8
+var RcsAgentInformation_TwoWayChannelArn = &sKfeF
+var RcsAgentInformation_TwoWayChannelRole = &sb0Y0
+var RcsAgentInformation_TwoWayEnabled = &sTJqb
+var RcsAgentInformation_PoolId = &sC5ME
+var RcsAgentInformation_TwoWayMediaS3BucketName = &s0d8u
+var RcsAgentInformation_TwoWayMediaS3KeyPrefix = &sDUbp
+var RcsAgentInformation_TwoWayMediaS3Role = &sUTcB
+var RcsAgentInformation_TwoWayRcsEventsEnabled = &sPM7G
+var RcsAgentInformation_TestingAgent = &sdCG5
+var RcsAgentInformation_MessagingLimits = &sxdjJ
+
+var _RcsAgentInformationList = &swNu6
+var _RcsAgentInformationList_member = &swhIv
+
+var _RcsAgentStatus = &sVg3J
+
+var _RcsCalendarEventDescription = &sugC4
+
+var _RcsCalendarEventTitle = &sTbYW
+
+var RcsCardContent = &s6OpP
+var RcsCardContent_Title = &sCuHb
+var RcsCardContent_Description = &slKTE
+var RcsCardContent_Media = &s2rT3
+var RcsCardContent_Suggestions = &sFRBR
+
+var _RcsCardDescription = &s4x8y
+
+var RcsCardMedia = &sVjsI
+var RcsCardMedia_FileUrl = &sw8rw
+var RcsCardMedia_ThumbnailUrl = &sq2kD
+var RcsCardMedia_Height = &sFn9l
+
+var _RcsCardSuggestedActionList = &slzb0
+var _RcsCardSuggestedActionList_member = &srSK7
+
+var _RcsCardTitle = &sZPOb
+
+var RcsCarousel = &sNym0
+var RcsCarousel_CardWidth = &sY5eV
+var RcsCarousel_CardContents = &ssr3K
+
+var RcsCarouselCardContent = &syvWo
+var RcsCarouselCardContent_Title = &swzSU
+var RcsCarouselCardContent_Description = &sFHvJ
+var RcsCarouselCardContent_Media = &sZ9Be
+var RcsCarouselCardContent_Suggestions = &sW6Bt
+
+var _RcsCarouselCardContentList = &slcYl
+var _RcsCarouselCardContentList_member = &smtSV
+
+var RcsCarouselCardMedia = &sX583
+var RcsCarouselCardMedia_FileUrl = &sTT2t
+var RcsCarouselCardMedia_ThumbnailUrl = &s5PwV
+var RcsCarouselCardMedia_Height = &s0GkZ
+
+var RcsContent = &s2dqY
+var RcsContent_TextMessage = &sqaDc
+var RcsContent_FileMessage = &s4RMY
+var RcsContent_RichCard = &sCjGS
+var RcsContent_Carousel = &shd42
+
+var RcsCreateCalendarEventAction = &sUzHn
+var RcsCreateCalendarEventAction_Text = &s76ta
+var RcsCreateCalendarEventAction_PostbackData = &sw5eK
+var RcsCreateCalendarEventAction_Title = &sUNO6
+var RcsCreateCalendarEventAction_StartTime = &sz7yi
+var RcsCreateCalendarEventAction_EndTime = &ssHIO
+var RcsCreateCalendarEventAction_Description = &s5nVc
+
+var RcsDialPhoneAction = &sJ1NG
+var RcsDialPhoneAction_Text = &scfql
+var RcsDialPhoneAction_PostbackData = &slltZ
+var RcsDialPhoneAction_PhoneNumber = &sgH5z
+
+var _RcsEventType = &sCyYf
+
+var _RcsEventTypeList = &sg5X9
+var _RcsEventTypeList_member = &sXFF0
+
+var _RcsFallbackChannel = &syIQm
+
+var RcsFallbackConfiguration = &svi3y
+var RcsFallbackConfiguration_Channel = &spolU
+var RcsFallbackConfiguration_MessageBody = &smwLq
+var RcsFallbackConfiguration_MediaUrls = &s2lEL
+var RcsFallbackConfiguration_OriginationIdentity = &sk5XY
+
+var _RcsFallbackMessageBody = &sm37i
+
+var _RcsFallbackOriginationIdentity = &sRG6j
+
+var RcsFileMessage = &sCV3x
+var RcsFileMessage_FileUrl = &sQZh5
+var RcsFileMessage_ThumbnailUrl = &slMMF
+
+var _RcsLocationLabel = &sDVdS
+
+var _RcsMediaUrl = &s4tRs
+
+var RcsMessageContent = &sSYLq
+var RcsMessageContent_Content = &sF5tG
+var RcsMessageContent_Suggestions = &se1CI
+
+var _RcsMessageOriginationIdentity = &svLQQ
+
+var _RcsMessageTrafficType = &sMmM5
+
+var RcsOpenUrlAction = &sQX3D
+var RcsOpenUrlAction_Text = &sFpqP
+var RcsOpenUrlAction_PostbackData = &svxio
+var RcsOpenUrlAction_Url = &syLNS
+var RcsOpenUrlAction_Application = &skZEH
+var RcsOpenUrlAction_WebviewViewMode = &s2Dk5
+
+var _RcsOpenUrlValue = &srAN2
+
+var _RcsPostbackData = &smxgq
+
+var RcsReplyAction = &sd3Lk
+var RcsReplyAction_Text = &spzpp
+var RcsReplyAction_PostbackData = &sEpM5
+
+var RcsRequestLocationAction = &s02f6
+var RcsRequestLocationAction_Text = &sYrEQ
+var RcsRequestLocationAction_PostbackData = &s8pFL
+
+var RcsShowLocationAction = &sBFmp
+var RcsShowLocationAction_Text = &s9mj8
+var RcsShowLocationAction_PostbackData = &shGTJ
+var RcsShowLocationAction_Latitude = &spXCA
+var RcsShowLocationAction_Longitude = &sfJmZ
+var RcsShowLocationAction_Label = &sNMt5
+
+var RcsStandaloneCard = &s3CQq
+var RcsStandaloneCard_CardOrientation = &s46IC
+var RcsStandaloneCard_ThumbnailImageAlignment = &szdWh
+var RcsStandaloneCard_CardContent = &sXw9S
+
+var RcsSuggestedAction = &sJl0V
+var RcsSuggestedAction_Reply = &sWnP4
+var RcsSuggestedAction_OpenUrl = &sAEUB
+var RcsSuggestedAction_DialPhone = &sR9TN
+var RcsSuggestedAction_ShowLocation = &stflG
+var RcsSuggestedAction_RequestLocation = &svJxX
+var RcsSuggestedAction_CreateCalendarEvent = &sqtiD
+
+var _RcsSuggestedActionList = &s97ng
+var _RcsSuggestedActionList_member = &sa0Ey
+
+var _RcsSuggestedActionText = &spXwX
+
+var _RcsTextBody = &suw5p
+
+var RcsTextMessage = &s77dO
+var RcsTextMessage_Body = &surnp
+
+var _RcsTimeToLive = &sjLMz
+
+var _RegistrationAssociationBehavior = &sjpWd
+
+var RegistrationAssociationFilter = &skASI
+var RegistrationAssociationFilter_Name = &sbxbw
+var RegistrationAssociationFilter_Values = &sgWpW
+
+var _RegistrationAssociationFilterList = &sWdo4
+var _RegistrationAssociationFilterList_member = &sFMKV
+
+var _RegistrationAssociationFilterName = &smAaW
+
+var RegistrationAssociationMetadata = &sgxbl
+var RegistrationAssociationMetadata_ResourceArn = &svcCw
+var RegistrationAssociationMetadata_ResourceId = &sWB2L
+var RegistrationAssociationMetadata_ResourceType = &sJXhT
+var RegistrationAssociationMetadata_IsoCountryCode = &sJZCe
+var RegistrationAssociationMetadata_PhoneNumber = &sO2Hu
+
+var _RegistrationAssociationMetadataList = &sthdA
+var _RegistrationAssociationMetadataList_member = &sLYJY
+
+var RegistrationAttachmentFilter = &s8JqK
+var RegistrationAttachmentFilter_Name = &sJvME
+var RegistrationAttachmentFilter_Values = &s6iJB
+
+var _RegistrationAttachmentFilterList = &sscUF
+var _RegistrationAttachmentFilterList_member = &sGyuH
+
+var _RegistrationAttachmentFilterName = &sQWki
+
+var _RegistrationAttachmentIdList = &ssaIu
+var _RegistrationAttachmentIdList_member = &s2DOw
+
+var _RegistrationAttachmentIdOrArn = &smamM
+
+var RegistrationAttachmentsInformation = &svfl4
+var RegistrationAttachmentsInformation_RegistrationAttachmentArn = &spbnY
+var RegistrationAttachmentsInformation_RegistrationAttachmentId = &sC4bL
+var RegistrationAttachmentsInformation_AttachmentStatus = &s1Z9q
+var RegistrationAttachmentsInformation_AttachmentUploadErrorReason = &savX2
+var RegistrationAttachmentsInformation_CreatedTimestamp = &sfIpR
+var RegistrationAttachmentsInformation_AttachmentUrl = &shkQY
+
+var _RegistrationAttachmentsInformationList = &sqd8V
+var _RegistrationAttachmentsInformationList_member = &saYy3
+
+var RegistrationDeniedReasonInformation = &smYG3
+var RegistrationDeniedReasonInformation_Reason = &sIHUl
+var RegistrationDeniedReasonInformation_ShortDescription = &sAkjg
+var RegistrationDeniedReasonInformation_LongDescription = &sjrzn
+var RegistrationDeniedReasonInformation_DocumentationTitle = &shnjz
+var RegistrationDeniedReasonInformation_DocumentationLink = &si1bR
+
+var _RegistrationDeniedReasonInformationList = &s59vt
+var _RegistrationDeniedReasonInformationList_member = &sdTAn
+
+var _RegistrationDisassociationBehavior = &sXcmR
+
+var RegistrationFieldDefinition = &sqN8f
+var RegistrationFieldDefinition_SectionPath = &sd6Y6
+var RegistrationFieldDefinition_FieldPath = &sLnfO
+var RegistrationFieldDefinition_FieldType = &sopC9
+var RegistrationFieldDefinition_FieldRequirement = &sagKR
+var RegistrationFieldDefinition_SelectValidation = &sSIaL
+var RegistrationFieldDefinition_TextValidation = &sXfYX
+var RegistrationFieldDefinition_DisplayHints = &sGehW
+var RegistrationFieldDefinition_ConditionalBehavior = &sC9sk
+
+var _RegistrationFieldDefinitionList = &sQM5o
+var _RegistrationFieldDefinitionList_member = &sRkAg
+
+var RegistrationFieldDisplayHints = &sEjxI
+var RegistrationFieldDisplayHints_Title = &swRYi
+var RegistrationFieldDisplayHints_ShortDescription = &sFVs6
+var RegistrationFieldDisplayHints_LongDescription = &slioW
+var RegistrationFieldDisplayHints_DocumentationTitle = &sqcUw
+var RegistrationFieldDisplayHints_DocumentationLink = &siX43
+var RegistrationFieldDisplayHints_SelectOptionDescriptions = &soCkE
+var RegistrationFieldDisplayHints_TextValidationDescription = &sx1yn
+var RegistrationFieldDisplayHints_ExampleTextValue = &se5mz
+
+var RegistrationFieldValueInformation = &slQiN
+var RegistrationFieldValueInformation_FieldPath = &s2D3f
+var RegistrationFieldValueInformation_SelectChoices = &syZTL
+var RegistrationFieldValueInformation_TextValue = &sBEC9
+var RegistrationFieldValueInformation_RegistrationAttachmentId = &sxP2E
+var RegistrationFieldValueInformation_DeniedReason = &shykW
+var RegistrationFieldValueInformation_Feedback = &s5ClS
+
+var _RegistrationFieldValueInformationList = &sxBzc
+var _RegistrationFieldValueInformationList_member = &sL7bS
+
+var RegistrationFilter = &sJrLe
+var RegistrationFilter_Name = &sTa0f
+var RegistrationFilter_Values = &swr2h
+
+var _RegistrationFilterList = &syPqy
+var _RegistrationFilterList_member = &sL8ix
+
+var _RegistrationFilterName = &sdmj3
+
+var _RegistrationIdList = &sKcXo
+var _RegistrationIdList_member = &smRjd
+
+var _RegistrationIdOrArn = &s0Cdq
+
+var RegistrationInformation = &sFbX9
+var RegistrationInformation_RegistrationArn = &sDtlP
+var RegistrationInformation_RegistrationId = &sjyyd
+var RegistrationInformation_RegistrationType = &sYqZP
+var RegistrationInformation_RegistrationStatus = &sIMq9
+var RegistrationInformation_CurrentVersionNumber = &s9DUU
+var RegistrationInformation_ApprovedVersionNumber = &shzMX
+var RegistrationInformation_LatestDeniedVersionNumber = &sMaWP
+var RegistrationInformation_AdditionalAttributes = &scnS4
+var RegistrationInformation_CreatedTimestamp = &sJvzf
+
+var _RegistrationInformationList = &sski3
+var _RegistrationInformationList_member = &sbPkl
+
+var RegistrationSectionDefinition = &szBL2
+var RegistrationSectionDefinition_SectionPath = &sdI5e
+var RegistrationSectionDefinition_DisplayHints = &sQmsY
+
+var _RegistrationSectionDefinitionList = &siAZh
+var _RegistrationSectionDefinitionList_member = &sJxco
+
+var RegistrationSectionDisplayHints = &sV9Ip
+var RegistrationSectionDisplayHints_Title = &swjcd
+var RegistrationSectionDisplayHints_ShortDescription = &skP3c
+var RegistrationSectionDisplayHints_LongDescription = &srHFP
+var RegistrationSectionDisplayHints_DocumentationTitle = &sDqKn
+var RegistrationSectionDisplayHints_DocumentationLink = &sJ3Kz
+
+var _RegistrationStatus = &sPvwu
+
+var _RegistrationType = &sX0Kk
+
+var RegistrationTypeDefinition = &sPYO1
+var RegistrationTypeDefinition_RegistrationType = &s4EVV
+var RegistrationTypeDefinition_SupportedAssociations = &s1Fsx
+var RegistrationTypeDefinition_DisplayHints = &sgdcF
+
+var _RegistrationTypeDefinitionList = &s5can
+var _RegistrationTypeDefinitionList_member = &swCdN
+
+var RegistrationTypeDisplayHints = &sXyII
+var RegistrationTypeDisplayHints_Title = &sfoQn
+var RegistrationTypeDisplayHints_ShortDescription = &sm99x
+var RegistrationTypeDisplayHints_LongDescription = &sLZrw
+var RegistrationTypeDisplayHints_DocumentationTitle = &sS6Fw
+var RegistrationTypeDisplayHints_DocumentationLink = &ssG78
+
+var RegistrationTypeFilter = &sQCYN
+var RegistrationTypeFilter_Name = &seflN
+var RegistrationTypeFilter_Values = &sGPEL
+
+var _RegistrationTypeFilterList = &sfxNo
+var _RegistrationTypeFilterList_member = &s3IMo
+
+var _RegistrationTypeFilterName = &sT8Xy
+
+var _RegistrationTypeList = &skCFx
+var _RegistrationTypeList_member = &s63Cj
+
+var RegistrationVersionFilter = &sXqRf
+var RegistrationVersionFilter_Name = &sJxJj
+var RegistrationVersionFilter_Values = &sGnxe
+
+var _RegistrationVersionFilterList = &sk67o
+var _RegistrationVersionFilterList_member = &sGqfY
+
+var _RegistrationVersionFilterName = &sJt0b
+
+var RegistrationVersionInformation = &shOUU
+var RegistrationVersionInformation_VersionNumber = &sLlpJ
+var RegistrationVersionInformation_RegistrationVersionStatus = &sQsgA
+var RegistrationVersionInformation_RegistrationVersionStatusHistory = &sazb5
+var RegistrationVersionInformation_DeniedReasons = &sSJWy
+var RegistrationVersionInformation_Feedback = &sT9K4
+
+var _RegistrationVersionInformationList = &sEAt2
+var _RegistrationVersionInformationList_member = &sni7p
+
+var _RegistrationVersionNumber = &szWZ8
+
+var _RegistrationVersionNumberList = &sX5ad
+var _RegistrationVersionNumberList_member = &sTokM
+
+var _RegistrationVersionStatus = &sNAQ7
+
+var RegistrationVersionStatusHistory = &sM1HZ
+var RegistrationVersionStatusHistory_DraftTimestamp = &sVhGa
+var RegistrationVersionStatusHistory_SubmittedTimestamp = &sz3h2
+var RegistrationVersionStatusHistory_AwsReviewingTimestamp = &sd2Jd
+var RegistrationVersionStatusHistory_ReviewingTimestamp = &s2msg
+var RegistrationVersionStatusHistory_RequiresAuthenticationTimestamp = &shv5Z
+var RegistrationVersionStatusHistory_ApprovedTimestamp = &s2bbS
+var RegistrationVersionStatusHistory_DiscardedTimestamp = &sPPgq
+var RegistrationVersionStatusHistory_DeniedTimestamp = &sJWoL
+var RegistrationVersionStatusHistory_RevokedTimestamp = &snqOj
+var RegistrationVersionStatusHistory_ArchivedTimestamp = &sROlK
+
+var _RequestableNumberType = &solzw
+
+var _ResourceIdOrArn = &s5NcX
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ResourceId = &sPVt0
+
+var _ResourcePolicy = &sWtiW
+
+var _ResourceType = &sgfo9
+
+var _SearchableNumberType = &sYhvA
+
+var _SectionPath = &s52MA
+
+var _SectionPathList = &s2CRi
+var _SectionPathList_member = &s9T8H
+
+var _SelectChoice = &sD4Zw
+
+var _SelectChoiceList = &s6kPL
+var _SelectChoiceList_member = &s8jrR
+
+var SelectOptionDescription = &sYbL3
+var SelectOptionDescription_Option = &sBDMx
+var SelectOptionDescription_Title = &sbznu
+var SelectOptionDescription_Description = &sJ8uK
+
+var _SelectOptionDescriptionsList = &sne5o
+var _SelectOptionDescriptionsList_member = &seMDw
+
+var SelectValidation = &suRWe
+var SelectValidation_MinChoices = &sNJwV
+var SelectValidation_MaxChoices = &sMBY4
+var SelectValidation_Options = &smESk
+
+var _SenderId = &s9qjv
+
+var SenderIdAndCountry = &sIbAw
+var SenderIdAndCountry_SenderId = &sqpn2
+var SenderIdAndCountry_IsoCountryCode = &s1yyt
+
+var SenderIdFilter = &s7Nz3
+var SenderIdFilter_Name = &soCJG
+var SenderIdFilter_Values = &sKbij
+
+var _SenderIdFilterList = &sxp9Z
+var _SenderIdFilterList_member = &sUTWI
+
+var _SenderIdFilterName = &sT6di
+
+var SenderIdInformation = &sMSeA
+var SenderIdInformation_SenderIdArn = &swP4q
+var SenderIdInformation_SenderId = &sSSgX
+var SenderIdInformation_IsoCountryCode = &sLSAx
+var SenderIdInformation_MessageTypes = &sGZ3u
+var SenderIdInformation_MonthlyLeasingPrice = &sQoku
+var SenderIdInformation_DeletionProtectionEnabled = &sZunP
+var SenderIdInformation_Registered = &s5IGd
+var SenderIdInformation_RegistrationId = &sfbEm
+var SenderIdInformation_MessagingLimits = &sHgWb
+var SenderIdInformation_PricingTier = &sxRMP
+
+var _SenderIdInformationList = &siZAY
+var _SenderIdInformationList_member = &sE2of
+
+var _SenderIdList = &sXMuF
+var _SenderIdList_member = &sGYSZ
+
+var _SenderIdOrArn = &sPsDo
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Reason = &sgyed
+
+var _ServiceQuotaExceededExceptionReason = &sUSGT
+
+var SnsDestination = &szEZe
+var SnsDestination_TopicArn = &sjTxm
+
+var _SnsTopicArn = &sCCH1
+
+var SpendLimit = &sYQKY
+var SpendLimit_Name = &sKPyt
+var SpendLimit_EnforcedLimit = &sr2We
+var SpendLimit_MaxLimit = &sGYTC
+var SpendLimit_Overridden = &sD86I
+
+var _SpendLimitList = &sxJBd
+var _SpendLimitList_member = &svyGl
+
+var _SpendLimitName = &sOeOW
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var SupportedAssociation = &sHIGK
+var SupportedAssociation_ResourceType = &sqY8c
+var SupportedAssociation_IsoCountryCode = &sAtDH
+var SupportedAssociation_AssociationBehavior = &s5t0q
+var SupportedAssociation_DisassociationBehavior = &s8q0Y
+
+var _SupportedAssociationList = &sFoHw
+var _SupportedAssociationList_member = &sL1R9
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TemplateContent = &sVX4w
+
+var TemplateVariableMetadata = &sai2q
+var TemplateVariableMetadata_Type = &sHptE
+var TemplateVariableMetadata_Required = &sK0wg
+var TemplateVariableMetadata_Description = &sUzeV
+var TemplateVariableMetadata_MaxLength = &sgiOP
+var TemplateVariableMetadata_MinValue = &scRiJ
+var TemplateVariableMetadata_MaxValue = &sgNDt
+var TemplateVariableMetadata_DefaultValue = &sELaK
+var TemplateVariableMetadata_Pattern = &s7bmP
+var TemplateVariableMetadata_Sample = &smE22
+var TemplateVariableMetadata_Source = &sZH7o
+
+var _TemplateVariableName = &sTLwf
+
+var _TemplateVariablesMap = &skwji
+var _TemplateVariablesMap_key = &svaXk
+var _TemplateVariablesMap_value = &sJ4jk
+
+var _TemplateVariableSource = &s7epz
+
+var _TemplateVariableSubstitutionMap = &szerf
+var _TemplateVariableSubstitutionMap_key = &sO36j
+var _TemplateVariableSubstitutionMap_value = &sezsg
+
+var _TemplateVariableType = &sc1eE
+
+var _TemplateVariableValue = &syc3F
+
+var TestingAgentInformation = &ssDom
+var TestingAgentInformation_Status = &sMSDL
+var TestingAgentInformation_TestingAgentId = &sTjjU
+var TestingAgentInformation_RegistrationId = &sMdqT
+
+var _TestingAgentStatus = &sYDek
+
+var _TextMessageBody = &sKPNi
+
+var _TextMessageOriginationIdentity = &sLKez
+
+var TextValidation = &sXm6n
+var TextValidation_MinLength = &sSpp7
+var TextValidation_MaxLength = &s2AUy
+var TextValidation_Pattern = &s2TWo
+
+var _TextValue = &sivkq
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TierUpgradeStatus = &sibp4
+
+var _TimeToLive = &s1yfl
+
+var _TwoWayChannelArn = &sFjQp
+
+var _TwoWayMediaS3BucketName = &scsaa
+
+var _TwoWayMediaS3BucketNameOrUnset = &sZ1OL
+
+var _TwoWayMediaS3KeyPrefix = &sWqUh
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _VerificationChannel = &sdE6h
+
+var _VerificationCode = &snhvv
+
+var _VerificationMessageOriginationIdentity = &sAbFA
+
+var _VerificationStatus = &sSIMo
+
+var VerifiedDestinationNumberFilter = &sRffN
+var VerifiedDestinationNumberFilter_Name = &szhAZ
+var VerifiedDestinationNumberFilter_Values = &sb5dL
+
+var _VerifiedDestinationNumberFilterList = &s8Mo8
+var _VerifiedDestinationNumberFilterList_member = &sp4wZ
+
+var _VerifiedDestinationNumberFilterName = &scxT6
+
+var _VerifiedDestinationNumberIdList = &spxVV
+var _VerifiedDestinationNumberIdList_member = &sDEc9
+
+var _VerifiedDestinationNumberIdOrArn = &sq6Vb
+
+var VerifiedDestinationNumberInformation = &sVLT3
+var VerifiedDestinationNumberInformation_VerifiedDestinationNumberArn = &szP50
+var VerifiedDestinationNumberInformation_VerifiedDestinationNumberId = &sM04y
+var VerifiedDestinationNumberInformation_DestinationPhoneNumber = &sTrIp
+var VerifiedDestinationNumberInformation_Status = &soPWc
+var VerifiedDestinationNumberInformation_RcsAgentId = &sVZeZ
+var VerifiedDestinationNumberInformation_CreatedTimestamp = &se6sh
+
+var _VerifiedDestinationNumberInformationList = &swGSz
+var _VerifiedDestinationNumberInformationList_member = &sckhy
+
+var _VoiceId = &sm5uy
+
+var _VoiceIdList = &sUa28
+var _VoiceIdList_member = &sG7k2
+
+var _VoiceMessageBody = &sQDd5
+
+var _VoiceMessageBodyTextType = &sAHDd
+
+var _VoiceMessageOriginationIdentity = &sUIPL
+
+var AssociateOriginationIdentityRequest = &sSKUx
+var AssociateOriginationIdentityRequest_PoolId = &s7yIt
+var AssociateOriginationIdentityRequest_OriginationIdentity = &sXapV
+var AssociateOriginationIdentityRequest_IsoCountryCode = &sSSGf
+var AssociateOriginationIdentityRequest_ClientToken = &sbfS3
+
+var AssociateOriginationIdentityResult = &ssIjh
+var AssociateOriginationIdentityResult_PoolArn = &sfYuv
+var AssociateOriginationIdentityResult_PoolId = &soViL
+var AssociateOriginationIdentityResult_OriginationIdentityArn = &sjVoy
+var AssociateOriginationIdentityResult_OriginationIdentity = &scGpD
+var AssociateOriginationIdentityResult_IsoCountryCode = &s9uKv
+
+var AssociateProtectConfigurationRequest = &swIrm
+var AssociateProtectConfigurationRequest_ProtectConfigurationId = &sXUhJ
+var AssociateProtectConfigurationRequest_ConfigurationSetName = &sq3xD
+
+var AssociateProtectConfigurationResult = &sJQf0
+var AssociateProtectConfigurationResult_ConfigurationSetArn = &seLhv
+var AssociateProtectConfigurationResult_ConfigurationSetName = &sgsNP
+var AssociateProtectConfigurationResult_ProtectConfigurationArn = &sZaaH
+var AssociateProtectConfigurationResult_ProtectConfigurationId = &sKUT3
+
+var CarrierLookupRequest = &szZFY
+var CarrierLookupRequest_PhoneNumber = &sXHv5
+var CarrierLookupRequest_EnableCleansing = &s7a7s
+
+var CarrierLookupResult = &sw7St
+var CarrierLookupResult_E164PhoneNumber = &sS5O7
+var CarrierLookupResult_DialingCountryCode = &sibD1
+var CarrierLookupResult_IsoCountryCode = &swWOO
+var CarrierLookupResult_Country = &sP3Zq
+var CarrierLookupResult_MCC = &skkTq
+var CarrierLookupResult_MNC = &sVnum
+var CarrierLookupResult_Carrier = &saTjE
+var CarrierLookupResult_PhoneNumberType = &sEMNs
+var CarrierLookupResult_OriginalPhoneNumber = &sEbRh
+
+var CreateConfigurationSetRequest = &sQKa5
+var CreateConfigurationSetRequest_ConfigurationSetName = &shsEr
+var CreateConfigurationSetRequest_Tags = &sBlVa
+var CreateConfigurationSetRequest_ClientToken = &sjenc
+
+var CreateConfigurationSetResult = &sitzh
+var CreateConfigurationSetResult_ConfigurationSetArn = &sf8B0
+var CreateConfigurationSetResult_ConfigurationSetName = &sGbz8
+var CreateConfigurationSetResult_Tags = &sDhbW
+var CreateConfigurationSetResult_CreatedTimestamp = &sZaFg
+
+var CreateEventDestinationRequest = &sU0Ph
+var CreateEventDestinationRequest_ConfigurationSetName = &sYtgQ
+var CreateEventDestinationRequest_EventDestinationName = &shUzI
+var CreateEventDestinationRequest_MatchingEventTypes = &sToOj
+var CreateEventDestinationRequest_CloudWatchLogsDestination = &s5nkY
+var CreateEventDestinationRequest_KinesisFirehoseDestination = &sE1sr
+var CreateEventDestinationRequest_SnsDestination = &spvZ4
+var CreateEventDestinationRequest_ClientToken = &sYYkM
+
+var CreateEventDestinationResult = &srznB
+var CreateEventDestinationResult_ConfigurationSetArn = &s0Zr6
+var CreateEventDestinationResult_ConfigurationSetName = &sonvU
+var CreateEventDestinationResult_EventDestination = &saNqc
+
+var CreateNotifyConfigurationRequest = &svvU4
+var CreateNotifyConfigurationRequest_DisplayName = &sxQoa
+var CreateNotifyConfigurationRequest_UseCase = &sGDzH
+var CreateNotifyConfigurationRequest_DefaultTemplateId = &s3Oxt
+var CreateNotifyConfigurationRequest_PoolId = &slt14
+var CreateNotifyConfigurationRequest_EnabledCountries = &sZnPN
+var CreateNotifyConfigurationRequest_EnabledChannels = &sJhRx
+var CreateNotifyConfigurationRequest_DeletionProtectionEnabled = &suvgW
+var CreateNotifyConfigurationRequest_ClientToken = &sRYuT
+var CreateNotifyConfigurationRequest_Tags = &sumR1
+
+var CreateNotifyConfigurationResult = &sX167
+var CreateNotifyConfigurationResult_NotifyConfigurationArn = &suKYN
+var CreateNotifyConfigurationResult_NotifyConfigurationId = &s198m
+var CreateNotifyConfigurationResult_DisplayName = &sb0Gf
+var CreateNotifyConfigurationResult_UseCase = &sERO0
+var CreateNotifyConfigurationResult_DefaultTemplateId = &s1V8e
+var CreateNotifyConfigurationResult_PoolId = &sWkzV
+var CreateNotifyConfigurationResult_EnabledCountries = &sTrBj
+var CreateNotifyConfigurationResult_EnabledChannels = &sRyOL
+var CreateNotifyConfigurationResult_Tier = &stNPU
+var CreateNotifyConfigurationResult_TierUpgradeStatus = &sAIKT
+var CreateNotifyConfigurationResult_Status = &sOhJV
+var CreateNotifyConfigurationResult_RejectionReason = &scHRb
+var CreateNotifyConfigurationResult_DeletionProtectionEnabled = &svt0a
+var CreateNotifyConfigurationResult_Tags = &sx65R
+var CreateNotifyConfigurationResult_CreatedTimestamp = &sNtk6
+
+var CreateOptOutListRequest = &siuog
+var CreateOptOutListRequest_OptOutListName = &sAehx
+var CreateOptOutListRequest_Tags = &sRRrg
+var CreateOptOutListRequest_ClientToken = &sjtZF
+
+var CreateOptOutListResult = &sHP1B
+var CreateOptOutListResult_OptOutListArn = &szRLF
+var CreateOptOutListResult_OptOutListName = &sRADm
+var CreateOptOutListResult_Tags = &s1qbh
+var CreateOptOutListResult_CreatedTimestamp = &sZbzN
+
+var CreatePoolRequest = &sxq6v
+var CreatePoolRequest_OriginationIdentity = &sY2d9
+var CreatePoolRequest_IsoCountryCode = &scfAh
+var CreatePoolRequest_MessageType = &s3XJe
+var CreatePoolRequest_DeletionProtectionEnabled = &sTEQo
+var CreatePoolRequest_Tags = &sZ2T1
+var CreatePoolRequest_ClientToken = &s5wqu
+
+var CreatePoolResult = &sZ95E
+var CreatePoolResult_PoolArn = &sC0Vj
+var CreatePoolResult_PoolId = &sEDu6
+var CreatePoolResult_Status = &saNGD
+var CreatePoolResult_MessageType = &stSAJ
+var CreatePoolResult_TwoWayEnabled = &sR5eU
+var CreatePoolResult_TwoWayChannelArn = &sgsj1
+var CreatePoolResult_TwoWayChannelRole = &sdh1n
+var CreatePoolResult_SelfManagedOptOutsEnabled = &sdazs
+var CreatePoolResult_OptOutListName = &siFVA
+var CreatePoolResult_SharedRoutesEnabled = &sYLiV
+var CreatePoolResult_DeletionProtectionEnabled = &s8fwk
+var CreatePoolResult_Tags = &skm0H
+var CreatePoolResult_CreatedTimestamp = &sFpGt
+
+var CreateProtectConfigurationRequest = &suGCx
+var CreateProtectConfigurationRequest_ClientToken = &sCay1
+var CreateProtectConfigurationRequest_DeletionProtectionEnabled = &s7OQi
+var CreateProtectConfigurationRequest_Tags = &smA4k
+
+var CreateProtectConfigurationResult = &skvyZ
+var CreateProtectConfigurationResult_ProtectConfigurationArn = &sDCBe
+var CreateProtectConfigurationResult_ProtectConfigurationId = &sGr4t
+var CreateProtectConfigurationResult_CreatedTimestamp = &sOYYF
+var CreateProtectConfigurationResult_AccountDefault = &sxPph
+var CreateProtectConfigurationResult_DeletionProtectionEnabled = &sck2P
+var CreateProtectConfigurationResult_Tags = &smpWs
+
+var CreateRcsAgentRequest = &s7oqe
+var CreateRcsAgentRequest_DeletionProtectionEnabled = &sMyom
+var CreateRcsAgentRequest_OptOutListName = &sCHpu
+var CreateRcsAgentRequest_Tags = &smcRy
+var CreateRcsAgentRequest_ClientToken = &sDF9I
+
+var CreateRcsAgentResult = &sOdaG
+var CreateRcsAgentResult_RcsAgentArn = &sSCbQ
+var CreateRcsAgentResult_RcsAgentId = &sKfCc
+var CreateRcsAgentResult_Status = &snkgR
+var CreateRcsAgentResult_DeletionProtectionEnabled = &sSEAE
+var CreateRcsAgentResult_OptOutListName = &s6ZJX
+var CreateRcsAgentResult_CreatedTimestamp = &sBmBD
+var CreateRcsAgentResult_SelfManagedOptOutsEnabled = &sXMCO
+var CreateRcsAgentResult_TwoWayChannelArn = &sYR18
+var CreateRcsAgentResult_TwoWayChannelRole = &s1PEa
+var CreateRcsAgentResult_TwoWayEnabled = &s5H3X
+var CreateRcsAgentResult_TwoWayMediaS3BucketName = &sK0bH
+var CreateRcsAgentResult_TwoWayMediaS3KeyPrefix = &sbkPQ
+var CreateRcsAgentResult_TwoWayMediaS3Role = &sQot4
+var CreateRcsAgentResult_TwoWayRcsEventsEnabled = &seX8m
+var CreateRcsAgentResult_Tags = &s1nsk
+
+var CreateRegistrationAssociationRequest = &soBZt
+var CreateRegistrationAssociationRequest_RegistrationId = &sFPj3
+var CreateRegistrationAssociationRequest_ResourceId = &sR03i
+
+var CreateRegistrationAssociationResult = &sW2lg
+var CreateRegistrationAssociationResult_RegistrationArn = &sDWNA
+var CreateRegistrationAssociationResult_RegistrationId = &sK1Iv
+var CreateRegistrationAssociationResult_RegistrationType = &sHiW4
+var CreateRegistrationAssociationResult_ResourceArn = &s0clm
+var CreateRegistrationAssociationResult_ResourceId = &sqzg6
+var CreateRegistrationAssociationResult_ResourceType = &sssgA
+var CreateRegistrationAssociationResult_IsoCountryCode = &sQgPd
+var CreateRegistrationAssociationResult_PhoneNumber = &sHvIV
+
+var CreateRegistrationAttachmentRequest = &sFNsz
+var CreateRegistrationAttachmentRequest_AttachmentBody = &spYqW
+var CreateRegistrationAttachmentRequest_AttachmentUrl = &sBtPE
+var CreateRegistrationAttachmentRequest_Tags = &sXkZV
+var CreateRegistrationAttachmentRequest_ClientToken = &s4QCu
+
+var CreateRegistrationAttachmentResult = &smE1z
+var CreateRegistrationAttachmentResult_RegistrationAttachmentArn = &s3Y7A
+var CreateRegistrationAttachmentResult_RegistrationAttachmentId = &s6zDJ
+var CreateRegistrationAttachmentResult_AttachmentStatus = &stfYm
+var CreateRegistrationAttachmentResult_Tags = &stFg7
+var CreateRegistrationAttachmentResult_CreatedTimestamp = &sb3xl
+
+var CreateRegistrationRequest = &seGTI
+var CreateRegistrationRequest_RegistrationType = &sULqW
+var CreateRegistrationRequest_Tags = &sEcYe
+var CreateRegistrationRequest_ClientToken = &sCF7X
+
+var CreateRegistrationResult = &sChTS
+var CreateRegistrationResult_RegistrationArn = &spxmb
+var CreateRegistrationResult_RegistrationId = &s266z
+var CreateRegistrationResult_RegistrationType = &sNDVo
+var CreateRegistrationResult_RegistrationStatus = &sawxL
+var CreateRegistrationResult_CurrentVersionNumber = &sJLi6
+var CreateRegistrationResult_AdditionalAttributes = &sg1OW
+var CreateRegistrationResult_Tags = &sBiqw
+var CreateRegistrationResult_CreatedTimestamp = &swVV4
+
+var CreateRegistrationVersionRequest = &sVQcC
+var CreateRegistrationVersionRequest_RegistrationId = &sZ1af
+
+var CreateRegistrationVersionResult = &sWPe6
+var CreateRegistrationVersionResult_RegistrationArn = &s6ZXW
+var CreateRegistrationVersionResult_RegistrationId = &sPpeF
+var CreateRegistrationVersionResult_VersionNumber = &sm9tH
+var CreateRegistrationVersionResult_RegistrationVersionStatus = &sLoaQ
+var CreateRegistrationVersionResult_RegistrationVersionStatusHistory = &szFum
+
+var CreateVerifiedDestinationNumberRequest = &skkeJ
+var CreateVerifiedDestinationNumberRequest_DestinationPhoneNumber = &sG7UW
+var CreateVerifiedDestinationNumberRequest_RcsAgentId = &s5ZJ2
+var CreateVerifiedDestinationNumberRequest_Tags = &s4lma
+var CreateVerifiedDestinationNumberRequest_ClientToken = &sgvBX
+
+var CreateVerifiedDestinationNumberResult = &sgebX
+var CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberArn = &sSBO4
+var CreateVerifiedDestinationNumberResult_VerifiedDestinationNumberId = &sxX4j
+var CreateVerifiedDestinationNumberResult_DestinationPhoneNumber = &sOdCq
+var CreateVerifiedDestinationNumberResult_Status = &sHy3e
+var CreateVerifiedDestinationNumberResult_RcsAgentId = &sXbkr
+var CreateVerifiedDestinationNumberResult_Tags = &sCiZj
+var CreateVerifiedDestinationNumberResult_CreatedTimestamp = &sWr9Z
+
+var DeleteAccountDefaultProtectConfigurationRequest = &sIzrc
+
+var DeleteAccountDefaultProtectConfigurationResult = &sYsMO
+var DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn = &sruZT
+var DeleteAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId = &sZZfu
+
+var DeleteConfigurationSetRequest = &sjooB
+var DeleteConfigurationSetRequest_ConfigurationSetName = &sRmcm
+
+var DeleteConfigurationSetResult = &sdgib
+var DeleteConfigurationSetResult_ConfigurationSetArn = &sTRxL
+var DeleteConfigurationSetResult_ConfigurationSetName = &sGKUP
+var DeleteConfigurationSetResult_EventDestinations = &sOsrh
+var DeleteConfigurationSetResult_DefaultMessageType = &sI7OD
+var DeleteConfigurationSetResult_DefaultSenderId = &sifSw
+var DeleteConfigurationSetResult_DefaultMessageFeedbackEnabled = &s2B0B
+var DeleteConfigurationSetResult_CreatedTimestamp = &slZsJ
+
+var DeleteDefaultMessageTypeRequest = &snutu
+var DeleteDefaultMessageTypeRequest_ConfigurationSetName = &sZHue
+
+var DeleteDefaultMessageTypeResult = &s86n0
+var DeleteDefaultMessageTypeResult_ConfigurationSetArn = &sLXpF
+var DeleteDefaultMessageTypeResult_ConfigurationSetName = &swgxn
+var DeleteDefaultMessageTypeResult_MessageType = &spau1
+
+var DeleteDefaultSenderIdRequest = &shhSo
+var DeleteDefaultSenderIdRequest_ConfigurationSetName = &sjyBJ
+
+var DeleteDefaultSenderIdResult = &sEIBn
+var DeleteDefaultSenderIdResult_ConfigurationSetArn = &sxfe3
+var DeleteDefaultSenderIdResult_ConfigurationSetName = &sxhBX
+var DeleteDefaultSenderIdResult_SenderId = &s8jVf
+
+var DeleteEventDestinationRequest = &swlUT
+var DeleteEventDestinationRequest_ConfigurationSetName = &sJ6l3
+var DeleteEventDestinationRequest_EventDestinationName = &sJzPM
+
+var DeleteEventDestinationResult = &sF1pC
+var DeleteEventDestinationResult_ConfigurationSetArn = &skME3
+var DeleteEventDestinationResult_ConfigurationSetName = &sWv1X
+var DeleteEventDestinationResult_EventDestination = &sFrYs
+
+var DeleteKeywordRequest = &srPZB
+var DeleteKeywordRequest_OriginationIdentity = &s4Xbh
+var DeleteKeywordRequest_Keyword = &siWal
+
+var DeleteKeywordResult = &sj4kK
+var DeleteKeywordResult_OriginationIdentityArn = &sEmSc
+var DeleteKeywordResult_OriginationIdentity = &sMj4o
+var DeleteKeywordResult_Keyword = &shmux
+var DeleteKeywordResult_KeywordMessage = &sx9kp
+var DeleteKeywordResult_KeywordAction = &sTct8
+
+var DeleteMediaMessageSpendLimitOverrideRequest = &sMsiz
+
+var DeleteMediaMessageSpendLimitOverrideResult = &spSOa
+var DeleteMediaMessageSpendLimitOverrideResult_MonthlyLimit = &skHCb
+
+var DeleteNotifyConfigurationRequest = &s4PRT
+var DeleteNotifyConfigurationRequest_NotifyConfigurationId = &sw7bu
+
+var DeleteNotifyConfigurationResult = &sUfZ6
+var DeleteNotifyConfigurationResult_NotifyConfigurationArn = &sAxye
+var DeleteNotifyConfigurationResult_NotifyConfigurationId = &sC1gX
+var DeleteNotifyConfigurationResult_DisplayName = &sE6KO
+var DeleteNotifyConfigurationResult_UseCase = &sicp4
+var DeleteNotifyConfigurationResult_DefaultTemplateId = &scptN
+var DeleteNotifyConfigurationResult_PoolId = &sXNIm
+var DeleteNotifyConfigurationResult_EnabledCountries = &s8LqK
+var DeleteNotifyConfigurationResult_EnabledChannels = &slKWs
+var DeleteNotifyConfigurationResult_Tier = &siVYi
+var DeleteNotifyConfigurationResult_TierUpgradeStatus = &sS3se
+var DeleteNotifyConfigurationResult_Status = &s5vwd
+var DeleteNotifyConfigurationResult_RejectionReason = &sfI3c
+var DeleteNotifyConfigurationResult_DeletionProtectionEnabled = &sUgr3
+var DeleteNotifyConfigurationResult_CreatedTimestamp = &sJjIO
+
+var DeleteNotifyMessageSpendLimitOverrideRequest = &ssHRF
+
+var DeleteNotifyMessageSpendLimitOverrideResult = &s7rmW
+var DeleteNotifyMessageSpendLimitOverrideResult_MonthlyLimit = &str87
+
+var DeleteOptedOutNumberRequest = &sFMQN
+var DeleteOptedOutNumberRequest_OptOutListName = &smJrW
+var DeleteOptedOutNumberRequest_OptedOutNumber = &sEYC5
+
+var DeleteOptedOutNumberResult = &slbbq
+var DeleteOptedOutNumberResult_OptOutListArn = &sMftX
+var DeleteOptedOutNumberResult_OptOutListName = &sLnZX
+var DeleteOptedOutNumberResult_OptedOutNumber = &sHOZp
+var DeleteOptedOutNumberResult_OptedOutTimestamp = &sbM1f
+var DeleteOptedOutNumberResult_EndUserOptedOut = &sHtwR
+
+var DeleteOptOutListRequest = &shZU2
+var DeleteOptOutListRequest_OptOutListName = &s9PyO
+
+var DeleteOptOutListResult = &sW0wo
+var DeleteOptOutListResult_OptOutListArn = &stBLZ
+var DeleteOptOutListResult_OptOutListName = &sJa8k
+var DeleteOptOutListResult_CreatedTimestamp = &sCRUP
+
+var DeletePoolRequest = &sKxFh
+var DeletePoolRequest_PoolId = &ssOUZ
+
+var DeletePoolResult = &sjUfn
+var DeletePoolResult_PoolArn = &sUUIL
+var DeletePoolResult_PoolId = &swsjj
+var DeletePoolResult_Status = &sqFKQ
+var DeletePoolResult_MessageType = &sMhXr
+var DeletePoolResult_TwoWayEnabled = &skq9t
+var DeletePoolResult_TwoWayChannelArn = &sz6Bb
+var DeletePoolResult_TwoWayChannelRole = &sSI0o
+var DeletePoolResult_SelfManagedOptOutsEnabled = &sRyFo
+var DeletePoolResult_OptOutListName = &swXQ7
+var DeletePoolResult_SharedRoutesEnabled = &sXsfy
+var DeletePoolResult_CreatedTimestamp = &s2eYD
+
+var DeleteProtectConfigurationRequest = &s8nHK
+var DeleteProtectConfigurationRequest_ProtectConfigurationId = &sCm9n
+
+var DeleteProtectConfigurationResult = &scHu9
+var DeleteProtectConfigurationResult_ProtectConfigurationArn = &sfXCK
+var DeleteProtectConfigurationResult_ProtectConfigurationId = &sgPo7
+var DeleteProtectConfigurationResult_CreatedTimestamp = &sHdAX
+var DeleteProtectConfigurationResult_AccountDefault = &swgRT
+var DeleteProtectConfigurationResult_DeletionProtectionEnabled = &sPJKT
+
+var DeleteProtectConfigurationRuleSetNumberOverrideRequest = &s6UMW
+var DeleteProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId = &shXiq
+var DeleteProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber = &sC0eD
+
+var DeleteProtectConfigurationRuleSetNumberOverrideResult = &sbPmT
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn = &sgfOS
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId = &sZFHg
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber = &sA78w
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp = &st7Be
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_Action = &swz6d
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode = &sZJEY
+var DeleteProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp = &sax4D
+
+var DeleteRcsAgentRequest = &sWon8
+var DeleteRcsAgentRequest_RcsAgentId = &s3ZDb
+
+var DeleteRcsAgentResult = &sBEfQ
+var DeleteRcsAgentResult_RcsAgentArn = &s9SFZ
+var DeleteRcsAgentResult_RcsAgentId = &sXJJs
+var DeleteRcsAgentResult_Status = &sdBk3
+var DeleteRcsAgentResult_CreatedTimestamp = &soCjZ
+var DeleteRcsAgentResult_DeletionProtectionEnabled = &sK6pm
+var DeleteRcsAgentResult_OptOutListName = &suAFL
+var DeleteRcsAgentResult_SelfManagedOptOutsEnabled = &scMDT
+var DeleteRcsAgentResult_TwoWayChannelArn = &sANPB
+var DeleteRcsAgentResult_TwoWayChannelRole = &suoDL
+var DeleteRcsAgentResult_TwoWayEnabled = &sGeUn
+var DeleteRcsAgentResult_TwoWayRcsEventsEnabled = &sae9T
+
+var DeleteRcsMessageSpendLimitOverrideRequest = &sYUF7
+
+var DeleteRcsMessageSpendLimitOverrideResult = &sKV47
+var DeleteRcsMessageSpendLimitOverrideResult_MonthlyLimit = &s7lqv
+
+var DeleteRegistrationAttachmentRequest = &sVynE
+var DeleteRegistrationAttachmentRequest_RegistrationAttachmentId = &suJWk
+
+var DeleteRegistrationAttachmentResult = &s0IKU
+var DeleteRegistrationAttachmentResult_RegistrationAttachmentArn = &s99JS
+var DeleteRegistrationAttachmentResult_RegistrationAttachmentId = &sU1Uh
+var DeleteRegistrationAttachmentResult_AttachmentStatus = &sRUK1
+var DeleteRegistrationAttachmentResult_AttachmentUploadErrorReason = &sa84H
+var DeleteRegistrationAttachmentResult_CreatedTimestamp = &skHOS
+
+var DeleteRegistrationFieldValueRequest = &sENzC
+var DeleteRegistrationFieldValueRequest_RegistrationId = &suE44
+var DeleteRegistrationFieldValueRequest_FieldPath = &sql2Z
+
+var DeleteRegistrationFieldValueResult = &sDzn7
+var DeleteRegistrationFieldValueResult_RegistrationArn = &sYyKd
+var DeleteRegistrationFieldValueResult_RegistrationId = &sE3Kc
+var DeleteRegistrationFieldValueResult_VersionNumber = &sErZN
+var DeleteRegistrationFieldValueResult_FieldPath = &s7zKA
+var DeleteRegistrationFieldValueResult_SelectChoices = &sXjJB
+var DeleteRegistrationFieldValueResult_TextValue = &sSZWx
+var DeleteRegistrationFieldValueResult_RegistrationAttachmentId = &sEJn0
+
+var DeleteRegistrationRequest = &s4jaZ
+var DeleteRegistrationRequest_RegistrationId = &s5lHN
+
+var DeleteRegistrationResult = &sFS2j
+var DeleteRegistrationResult_RegistrationArn = &swox6
+var DeleteRegistrationResult_RegistrationId = &sj9Hg
+var DeleteRegistrationResult_RegistrationType = &sIRDe
+var DeleteRegistrationResult_RegistrationStatus = &sh8A6
+var DeleteRegistrationResult_CurrentVersionNumber = &sPgMu
+var DeleteRegistrationResult_ApprovedVersionNumber = &shv0v
+var DeleteRegistrationResult_LatestDeniedVersionNumber = &scmQH
+var DeleteRegistrationResult_AdditionalAttributes = &sP8wM
+var DeleteRegistrationResult_CreatedTimestamp = &s86yE
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+
+var DeleteResourcePolicyResult = &sU06f
+var DeleteResourcePolicyResult_ResourceArn = &spv4a
+var DeleteResourcePolicyResult_Policy = &sTU0z
+var DeleteResourcePolicyResult_CreatedTimestamp = &sKwpM
+
+var DeleteTextMessageSpendLimitOverrideRequest = &s3xci
+
+var DeleteTextMessageSpendLimitOverrideResult = &sSMUQ
+var DeleteTextMessageSpendLimitOverrideResult_MonthlyLimit = &s9SkJ
+
+var DeleteVerifiedDestinationNumberRequest = &s8AI2
+var DeleteVerifiedDestinationNumberRequest_VerifiedDestinationNumberId = &skH41
+
+var DeleteVerifiedDestinationNumberResult = &sgHQ8
+var DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberArn = &sBqxu
+var DeleteVerifiedDestinationNumberResult_VerifiedDestinationNumberId = &s2Chh
+var DeleteVerifiedDestinationNumberResult_DestinationPhoneNumber = &spIeT
+var DeleteVerifiedDestinationNumberResult_CreatedTimestamp = &sM1E0
+
+var DeleteVoiceMessageSpendLimitOverrideRequest = &sduVE
+
+var DeleteVoiceMessageSpendLimitOverrideResult = &s5yQ1
+var DeleteVoiceMessageSpendLimitOverrideResult_MonthlyLimit = &sjEaa
+
+var DescribeAccountAttributesRequest = &snStW
+var DescribeAccountAttributesRequest_NextToken = &sqxv4
+var DescribeAccountAttributesRequest_MaxResults = &sEsV0
+
+var DescribeAccountAttributesResult = &sApxJ
+var DescribeAccountAttributesResult_AccountAttributes = &sznR2
+var DescribeAccountAttributesResult_NextToken = &s7cTW
+
+var DescribeAccountLimitsRequest = &sjDqJ
+var DescribeAccountLimitsRequest_NextToken = &shDrj
+var DescribeAccountLimitsRequest_MaxResults = &sYeZt
+
+var DescribeAccountLimitsResult = &sfvE9
+var DescribeAccountLimitsResult_AccountLimits = &sXlbS
+var DescribeAccountLimitsResult_NextToken = &sQGtQ
+
+var DescribeConfigurationSetsRequest = &svRXD
+var DescribeConfigurationSetsRequest_ConfigurationSetNames = &sBBcX
+var DescribeConfigurationSetsRequest_Filters = &sZhYk
+var DescribeConfigurationSetsRequest_NextToken = &sos80
+var DescribeConfigurationSetsRequest_MaxResults = &sbfPY
+
+var DescribeConfigurationSetsResult = &sbKie
+var DescribeConfigurationSetsResult_ConfigurationSets = &spaqz
+var DescribeConfigurationSetsResult_NextToken = &sSt4N
+
+var DescribeKeywordsRequest = &sV7wp
+var DescribeKeywordsRequest_OriginationIdentity = &sEJJs
+var DescribeKeywordsRequest_Keywords = &smISw
+var DescribeKeywordsRequest_Filters = &snjp7
+var DescribeKeywordsRequest_NextToken = &sigYg
+var DescribeKeywordsRequest_MaxResults = &sqUp5
+
+var DescribeKeywordsResult = &sMNJs
+var DescribeKeywordsResult_OriginationIdentityArn = &sKf5d
+var DescribeKeywordsResult_OriginationIdentity = &sG8R2
+var DescribeKeywordsResult_Keywords = &smsFI
+var DescribeKeywordsResult_NextToken = &syxnr
+
+var DescribeNotifyConfigurationsRequest = &s8ajk
+var DescribeNotifyConfigurationsRequest_NotifyConfigurationIds = &ssiRq
+var DescribeNotifyConfigurationsRequest_Filters = &sSfHV
+var DescribeNotifyConfigurationsRequest_NextToken = &sHfrg
+var DescribeNotifyConfigurationsRequest_MaxResults = &sl8dV
+
+var DescribeNotifyConfigurationsResult = &sXUts
+var DescribeNotifyConfigurationsResult_NotifyConfigurations = &sFzDe
+var DescribeNotifyConfigurationsResult_NextToken = &sD5gE
+
+var DescribeNotifyTemplatesRequest = &s4T6v
+var DescribeNotifyTemplatesRequest_TemplateIds = &sDgPQ
+var DescribeNotifyTemplatesRequest_Filters = &sARkL
+var DescribeNotifyTemplatesRequest_NextToken = &s71k5
+var DescribeNotifyTemplatesRequest_MaxResults = &sbwU0
+
+var DescribeNotifyTemplatesResult = &s17v7
+var DescribeNotifyTemplatesResult_NotifyTemplates = &s0P0W
+var DescribeNotifyTemplatesResult_NextToken = &svFTt
+
+var DescribeOptedOutNumbersRequest = &sgbH0
+var DescribeOptedOutNumbersRequest_OptOutListName = &sL7fc
+var DescribeOptedOutNumbersRequest_OptedOutNumbers = &sEg9v
+var DescribeOptedOutNumbersRequest_Filters = &st6mJ
+var DescribeOptedOutNumbersRequest_NextToken = &sYT0l
+var DescribeOptedOutNumbersRequest_MaxResults = &sNq7Z
+
+var DescribeOptedOutNumbersResult = &sOFVG
+var DescribeOptedOutNumbersResult_OptOutListArn = &s9R2w
+var DescribeOptedOutNumbersResult_OptOutListName = &sLZdo
+var DescribeOptedOutNumbersResult_OptedOutNumbers = &sZS6i
+var DescribeOptedOutNumbersResult_NextToken = &sMNAM
+
+var DescribeOptOutListsRequest = &sWzOu
+var DescribeOptOutListsRequest_OptOutListNames = &sO9zP
+var DescribeOptOutListsRequest_NextToken = &smrlw
+var DescribeOptOutListsRequest_MaxResults = &sEnvl
+var DescribeOptOutListsRequest_Owner = &s0daZ
+
+var DescribeOptOutListsResult = &ssIAj
+var DescribeOptOutListsResult_OptOutLists = &sS1fQ
+var DescribeOptOutListsResult_NextToken = &sVk4Z
+
+var DescribePhoneNumbersRequest = &sMKLA
+var DescribePhoneNumbersRequest_PhoneNumberIds = &sPC5I
+var DescribePhoneNumbersRequest_Filters = &sJ2qi
+var DescribePhoneNumbersRequest_NextToken = &sWLoy
+var DescribePhoneNumbersRequest_MaxResults = &sTOHz
+var DescribePhoneNumbersRequest_Owner = &ssIqK
+
+var DescribePhoneNumbersResult = &sM5gS
+var DescribePhoneNumbersResult_PhoneNumbers = &sE2RM
+var DescribePhoneNumbersResult_NextToken = &soSxs
+
+var DescribePoolsRequest = &saHEg
+var DescribePoolsRequest_PoolIds = &sSJEi
+var DescribePoolsRequest_Filters = &soJHp
+var DescribePoolsRequest_NextToken = &swMZN
+var DescribePoolsRequest_MaxResults = &s4PZf
+var DescribePoolsRequest_Owner = &sYKH1
+
+var DescribePoolsResult = &s5XRF
+var DescribePoolsResult_Pools = &so6jV
+var DescribePoolsResult_NextToken = &sucp5
+
+var DescribeProtectConfigurationsRequest = &scvCw
+var DescribeProtectConfigurationsRequest_ProtectConfigurationIds = &snQu2
+var DescribeProtectConfigurationsRequest_Filters = &s6JUW
+var DescribeProtectConfigurationsRequest_NextToken = &scD0q
+var DescribeProtectConfigurationsRequest_MaxResults = &s4Oe0
+
+var DescribeProtectConfigurationsResult = &sb8gp
+var DescribeProtectConfigurationsResult_ProtectConfigurations = &s8Xzc
+var DescribeProtectConfigurationsResult_NextToken = &s65w0
+
+var DescribeRcsAgentCountryLaunchStatusRequest = &smCG8
+var DescribeRcsAgentCountryLaunchStatusRequest_RcsAgentId = &sTc1U
+var DescribeRcsAgentCountryLaunchStatusRequest_IsoCountryCodes = &sXOoq
+var DescribeRcsAgentCountryLaunchStatusRequest_Filters = &sCVd6
+var DescribeRcsAgentCountryLaunchStatusRequest_MaxResults = &st6Lm
+var DescribeRcsAgentCountryLaunchStatusRequest_NextToken = &sofYT
+
+var DescribeRcsAgentCountryLaunchStatusResult = &ss4SA
+var DescribeRcsAgentCountryLaunchStatusResult_RcsAgentId = &s84lz
+var DescribeRcsAgentCountryLaunchStatusResult_RcsAgentArn = &s9ZrM
+var DescribeRcsAgentCountryLaunchStatusResult_CountryLaunchStatus = &s58iU
+var DescribeRcsAgentCountryLaunchStatusResult_NextToken = &sMINj
+
+var DescribeRcsAgentsRequest = &siQev
+var DescribeRcsAgentsRequest_RcsAgentIds = &sgHjL
+var DescribeRcsAgentsRequest_Owner = &sVrsV
+var DescribeRcsAgentsRequest_Filters = &sluys
+var DescribeRcsAgentsRequest_NextToken = &sWukw
+var DescribeRcsAgentsRequest_MaxResults = &sEcBK
+
+var DescribeRcsAgentsResult = &sPcQM
+var DescribeRcsAgentsResult_RcsAgents = &sNnht
+var DescribeRcsAgentsResult_NextToken = &sSrb7
+
+var DescribeRegistrationAttachmentsRequest = &soMIc
+var DescribeRegistrationAttachmentsRequest_RegistrationAttachmentIds = &sx8CA
+var DescribeRegistrationAttachmentsRequest_Filters = &sKbw4
+var DescribeRegistrationAttachmentsRequest_NextToken = &si4J8
+var DescribeRegistrationAttachmentsRequest_MaxResults = &s0wt0
+
+var DescribeRegistrationAttachmentsResult = &sxjhO
+var DescribeRegistrationAttachmentsResult_RegistrationAttachments = &sG9Nz
+var DescribeRegistrationAttachmentsResult_NextToken = &s7Gb3
+
+var DescribeRegistrationFieldDefinitionsRequest = &szQv7
+var DescribeRegistrationFieldDefinitionsRequest_RegistrationType = &s4Y7O
+var DescribeRegistrationFieldDefinitionsRequest_SectionPath = &spP9N
+var DescribeRegistrationFieldDefinitionsRequest_FieldPaths = &sXZRO
+var DescribeRegistrationFieldDefinitionsRequest_NextToken = &stOL3
+var DescribeRegistrationFieldDefinitionsRequest_MaxResults = &s0SS2
+
+var DescribeRegistrationFieldDefinitionsResult = &shUlw
+var DescribeRegistrationFieldDefinitionsResult_RegistrationType = &sj77K
+var DescribeRegistrationFieldDefinitionsResult_RegistrationFieldDefinitions = &sGKim
+var DescribeRegistrationFieldDefinitionsResult_NextToken = &srmVY
+
+var DescribeRegistrationFieldValuesRequest = &s7qdl
+var DescribeRegistrationFieldValuesRequest_RegistrationId = &sMQ07
+var DescribeRegistrationFieldValuesRequest_VersionNumber = &sUG1d
+var DescribeRegistrationFieldValuesRequest_SectionPath = &sRtfD
+var DescribeRegistrationFieldValuesRequest_FieldPaths = &sTPVZ
+var DescribeRegistrationFieldValuesRequest_NextToken = &stfRe
+var DescribeRegistrationFieldValuesRequest_MaxResults = &saVc3
+
+var DescribeRegistrationFieldValuesResult = &sLSBK
+var DescribeRegistrationFieldValuesResult_RegistrationArn = &sPU7T
+var DescribeRegistrationFieldValuesResult_RegistrationId = &s2KGv
+var DescribeRegistrationFieldValuesResult_VersionNumber = &sB1Pg
+var DescribeRegistrationFieldValuesResult_RegistrationFieldValues = &snHN0
+var DescribeRegistrationFieldValuesResult_NextToken = &sB499
+
+var DescribeRegistrationSectionDefinitionsRequest = &sGyWW
+var DescribeRegistrationSectionDefinitionsRequest_RegistrationType = &sCfHz
+var DescribeRegistrationSectionDefinitionsRequest_SectionPaths = &s72lS
+var DescribeRegistrationSectionDefinitionsRequest_NextToken = &szLxJ
+var DescribeRegistrationSectionDefinitionsRequest_MaxResults = &sL8Sm
+
+var DescribeRegistrationSectionDefinitionsResult = &sETSN
+var DescribeRegistrationSectionDefinitionsResult_RegistrationType = &szzSA
+var DescribeRegistrationSectionDefinitionsResult_RegistrationSectionDefinitions = &s0uP3
+var DescribeRegistrationSectionDefinitionsResult_NextToken = &s7jAA
+
+var DescribeRegistrationsRequest = &stDIe
+var DescribeRegistrationsRequest_RegistrationIds = &s3xOi
+var DescribeRegistrationsRequest_Filters = &sT6X0
+var DescribeRegistrationsRequest_NextToken = &sCChW
+var DescribeRegistrationsRequest_MaxResults = &sxFmL
+
+var DescribeRegistrationsResult = &s71Uj
+var DescribeRegistrationsResult_Registrations = &s8kvc
+var DescribeRegistrationsResult_NextToken = &siMBp
+
+var DescribeRegistrationTypeDefinitionsRequest = &s0Bd1
+var DescribeRegistrationTypeDefinitionsRequest_RegistrationTypes = &slUGb
+var DescribeRegistrationTypeDefinitionsRequest_Filters = &suVMU
+var DescribeRegistrationTypeDefinitionsRequest_NextToken = &snWD1
+var DescribeRegistrationTypeDefinitionsRequest_MaxResults = &s0RvC
+
+var DescribeRegistrationTypeDefinitionsResult = &sWv83
+var DescribeRegistrationTypeDefinitionsResult_RegistrationTypeDefinitions = &sH9v1
+var DescribeRegistrationTypeDefinitionsResult_NextToken = &svsB7
+
+var DescribeRegistrationVersionsRequest = &sUdLs
+var DescribeRegistrationVersionsRequest_RegistrationId = &sIM3e
+var DescribeRegistrationVersionsRequest_VersionNumbers = &s2jRA
+var DescribeRegistrationVersionsRequest_Filters = &s6WlD
+var DescribeRegistrationVersionsRequest_NextToken = &sWoTB
+var DescribeRegistrationVersionsRequest_MaxResults = &s2iJc
+
+var DescribeRegistrationVersionsResult = &sROzl
+var DescribeRegistrationVersionsResult_RegistrationArn = &stNeJ
+var DescribeRegistrationVersionsResult_RegistrationId = &sIxWz
+var DescribeRegistrationVersionsResult_RegistrationVersions = &s3Ndf
+var DescribeRegistrationVersionsResult_NextToken = &swvAD
+
+var DescribeSenderIdsRequest = &snFHn
+var DescribeSenderIdsRequest_SenderIds = &s8bn3
+var DescribeSenderIdsRequest_Filters = &sRHl1
+var DescribeSenderIdsRequest_NextToken = &sA1d5
+var DescribeSenderIdsRequest_MaxResults = &sZdwP
+var DescribeSenderIdsRequest_Owner = &sxW8x
+
+var DescribeSenderIdsResult = &sCr5z
+var DescribeSenderIdsResult_SenderIds = &sP62Z
+var DescribeSenderIdsResult_NextToken = &snR7L
+
+var DescribeSpendLimitsRequest = &sCBiG
+var DescribeSpendLimitsRequest_NextToken = &sPVeU
+var DescribeSpendLimitsRequest_MaxResults = &sofW4
+
+var DescribeSpendLimitsResult = &sTi9s
+var DescribeSpendLimitsResult_SpendLimits = &sftkk
+var DescribeSpendLimitsResult_NextToken = &sRDoj
+
+var DescribeVerifiedDestinationNumbersRequest = &snCQb
+var DescribeVerifiedDestinationNumbersRequest_VerifiedDestinationNumberIds = &sqqfE
+var DescribeVerifiedDestinationNumbersRequest_DestinationPhoneNumbers = &sl7Y9
+var DescribeVerifiedDestinationNumbersRequest_Filters = &sI8Kw
+var DescribeVerifiedDestinationNumbersRequest_NextToken = &sMoFZ
+var DescribeVerifiedDestinationNumbersRequest_MaxResults = &shn92
+
+var DescribeVerifiedDestinationNumbersResult = &ssDUd
+var DescribeVerifiedDestinationNumbersResult_VerifiedDestinationNumbers = &sgkJe
+var DescribeVerifiedDestinationNumbersResult_NextToken = &sV53p
+
+var DisassociateOriginationIdentityRequest = &snQOk
+var DisassociateOriginationIdentityRequest_PoolId = &shv38
+var DisassociateOriginationIdentityRequest_OriginationIdentity = &sinwN
+var DisassociateOriginationIdentityRequest_IsoCountryCode = &sUOXa
+var DisassociateOriginationIdentityRequest_ClientToken = &sE94U
+
+var DisassociateOriginationIdentityResult = &s2Mtd
+var DisassociateOriginationIdentityResult_PoolArn = &s3FZ9
+var DisassociateOriginationIdentityResult_PoolId = &sH24d
+var DisassociateOriginationIdentityResult_OriginationIdentityArn = &sscFo
+var DisassociateOriginationIdentityResult_OriginationIdentity = &s5Gpc
+var DisassociateOriginationIdentityResult_IsoCountryCode = &sSFzh
+
+var DisassociateProtectConfigurationRequest = &ssp4g
+var DisassociateProtectConfigurationRequest_ProtectConfigurationId = &sdpH2
+var DisassociateProtectConfigurationRequest_ConfigurationSetName = &s79RD
+
+var DisassociateProtectConfigurationResult = &sNLnr
+var DisassociateProtectConfigurationResult_ConfigurationSetArn = &s9JEs
+var DisassociateProtectConfigurationResult_ConfigurationSetName = &sfCdw
+var DisassociateProtectConfigurationResult_ProtectConfigurationArn = &s9n3W
+var DisassociateProtectConfigurationResult_ProtectConfigurationId = &soFFg
+
+var DiscardRegistrationVersionRequest = &sgCvh
+var DiscardRegistrationVersionRequest_RegistrationId = &s2mRL
+
+var DiscardRegistrationVersionResult = &sM9xD
+var DiscardRegistrationVersionResult_RegistrationArn = &sHECg
+var DiscardRegistrationVersionResult_RegistrationId = &sND6K
+var DiscardRegistrationVersionResult_VersionNumber = &sp0Ik
+var DiscardRegistrationVersionResult_RegistrationVersionStatus = &siSQ8
+var DiscardRegistrationVersionResult_RegistrationVersionStatusHistory = &sbFZW
+
+var GetProtectConfigurationCountryRuleSetRequest = &sMGl2
+var GetProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId = &sxufo
+var GetProtectConfigurationCountryRuleSetRequest_NumberCapability = &sM4ll
+
+var GetProtectConfigurationCountryRuleSetResult = &sg1kQ
+var GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn = &sCgdT
+var GetProtectConfigurationCountryRuleSetResult_ProtectConfigurationId = &s2djm
+var GetProtectConfigurationCountryRuleSetResult_NumberCapability = &sfokw
+var GetProtectConfigurationCountryRuleSetResult_CountryRuleSet = &sIoBm
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+
+var GetResourcePolicyResult = &sZsVd
+var GetResourcePolicyResult_ResourceArn = &sUOMG
+var GetResourcePolicyResult_Policy = &sWyIm
+var GetResourcePolicyResult_CreatedTimestamp = &s9fHM
+
+var ListAvailablePhoneNumbersRequest = &sLUhM
+var ListAvailablePhoneNumbersRequest_IsoCountryCode = &s0Lkt
+var ListAvailablePhoneNumbersRequest_NumberCapabilities = &s0L5S
+var ListAvailablePhoneNumbersRequest_NumberType = &s9tum
+var ListAvailablePhoneNumbersRequest_RegistrationId = &snhvJ
+var ListAvailablePhoneNumbersRequest_NumberPreference = &snlNZ
+var ListAvailablePhoneNumbersRequest_NextToken = &ssPWO
+var ListAvailablePhoneNumbersRequest_MaxResults = &siJBZ
+
+var ListAvailablePhoneNumbersResult = &sehHu
+var ListAvailablePhoneNumbersResult_AvailablePhoneNumbers = &spzPf
+var ListAvailablePhoneNumbersResult_NextToken = &spENV
+
+var ListNotifyCountriesRequest = &sMtFv
+var ListNotifyCountriesRequest_Channels = &sSZ4n
+var ListNotifyCountriesRequest_UseCases = &siWss
+var ListNotifyCountriesRequest_Tier = &sk32i
+var ListNotifyCountriesRequest_NextToken = &sXdWg
+var ListNotifyCountriesRequest_MaxResults = &se0cc
+
+var ListNotifyCountriesResult = &sWGyt
+var ListNotifyCountriesResult_NotifyCountries = &swWnq
+var ListNotifyCountriesResult_NextToken = &ssA8P
+
+var ListPoolOriginationIdentitiesRequest = &sRFXv
+var ListPoolOriginationIdentitiesRequest_PoolId = &srWUO
+var ListPoolOriginationIdentitiesRequest_Filters = &sD1lU
+var ListPoolOriginationIdentitiesRequest_NextToken = &sCvtY
+var ListPoolOriginationIdentitiesRequest_MaxResults = &svI2r
+
+var ListPoolOriginationIdentitiesResult = &sDya4
+var ListPoolOriginationIdentitiesResult_PoolArn = &sB9CX
+var ListPoolOriginationIdentitiesResult_PoolId = &sn1Yv
+var ListPoolOriginationIdentitiesResult_OriginationIdentities = &sB4w9
+var ListPoolOriginationIdentitiesResult_NextToken = &sSVNy
+
+var ListProtectConfigurationRuleSetNumberOverridesRequest = &ssV1d
+var ListProtectConfigurationRuleSetNumberOverridesRequest_ProtectConfigurationId = &sN8it
+var ListProtectConfigurationRuleSetNumberOverridesRequest_Filters = &slWam
+var ListProtectConfigurationRuleSetNumberOverridesRequest_NextToken = &seBKJ
+var ListProtectConfigurationRuleSetNumberOverridesRequest_MaxResults = &sUEK6
+
+var ListProtectConfigurationRuleSetNumberOverridesResult = &szdtO
+var ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationArn = &sGt0j
+var ListProtectConfigurationRuleSetNumberOverridesResult_ProtectConfigurationId = &szTwP
+var ListProtectConfigurationRuleSetNumberOverridesResult_RuleSetNumberOverrides = &sKFGO
+var ListProtectConfigurationRuleSetNumberOverridesResult_NextToken = &s5pP9
+
+var ListRegistrationAssociationsRequest = &shdjQ
+var ListRegistrationAssociationsRequest_RegistrationId = &sTXID
+var ListRegistrationAssociationsRequest_Filters = &sLwzb
+var ListRegistrationAssociationsRequest_NextToken = &sudbl
+var ListRegistrationAssociationsRequest_MaxResults = &sHAmT
+
+var ListRegistrationAssociationsResult = &sU4tk
+var ListRegistrationAssociationsResult_RegistrationArn = &sdxe1
+var ListRegistrationAssociationsResult_RegistrationId = &swqok
+var ListRegistrationAssociationsResult_RegistrationType = &snt7q
+var ListRegistrationAssociationsResult_RegistrationAssociations = &sPMWL
+var ListRegistrationAssociationsResult_NextToken = &sY9wc
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_ResourceArn = &sCKkS
+var ListTagsForResourceResult_Tags = &sKHuR
+
+var PutKeywordRequest = &saop1
+var PutKeywordRequest_OriginationIdentity = &sM8Fu
+var PutKeywordRequest_Keyword = &suWax
+var PutKeywordRequest_KeywordMessage = &sgcej
+var PutKeywordRequest_KeywordAction = &sZd9B
+
+var PutKeywordResult = &scisA
+var PutKeywordResult_OriginationIdentityArn = &s1RGT
+var PutKeywordResult_OriginationIdentity = &shCRG
+var PutKeywordResult_Keyword = &sdidy
+var PutKeywordResult_KeywordMessage = &soZMJ
+var PutKeywordResult_KeywordAction = &sN3j6
+
+var PutMessageFeedbackRequest = &scUGw
+var PutMessageFeedbackRequest_MessageId = &sNTtp
+var PutMessageFeedbackRequest_MessageFeedbackStatus = &s0KYV
+
+var PutMessageFeedbackResult = &s5CTE
+var PutMessageFeedbackResult_MessageId = &s6sq9
+var PutMessageFeedbackResult_MessageFeedbackStatus = &sPjqZ
+
+var PutOptedOutNumberRequest = &sFnX5
+var PutOptedOutNumberRequest_OptOutListName = &sZnVD
+var PutOptedOutNumberRequest_OptedOutNumber = &sbPDD
+
+var PutOptedOutNumberResult = &syILL
+var PutOptedOutNumberResult_OptOutListArn = &s5cbd
+var PutOptedOutNumberResult_OptOutListName = &shaPN
+var PutOptedOutNumberResult_OptedOutNumber = &sl4FD
+var PutOptedOutNumberResult_OptedOutTimestamp = &sueEQ
+var PutOptedOutNumberResult_EndUserOptedOut = &sMzfL
+
+var PutProtectConfigurationRuleSetNumberOverrideRequest = &soDle
+var PutProtectConfigurationRuleSetNumberOverrideRequest_ClientToken = &s7QVC
+var PutProtectConfigurationRuleSetNumberOverrideRequest_ProtectConfigurationId = &sT3VC
+var PutProtectConfigurationRuleSetNumberOverrideRequest_DestinationPhoneNumber = &sLXu8
+var PutProtectConfigurationRuleSetNumberOverrideRequest_Action = &stP8t
+var PutProtectConfigurationRuleSetNumberOverrideRequest_ExpirationTimestamp = &szIUI
+
+var PutProtectConfigurationRuleSetNumberOverrideResult = &sL4HL
+var PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationArn = &smuy2
+var PutProtectConfigurationRuleSetNumberOverrideResult_ProtectConfigurationId = &sPazZ
+var PutProtectConfigurationRuleSetNumberOverrideResult_DestinationPhoneNumber = &sTELZ
+var PutProtectConfigurationRuleSetNumberOverrideResult_CreatedTimestamp = &sPO4f
+var PutProtectConfigurationRuleSetNumberOverrideResult_Action = &sFaU6
+var PutProtectConfigurationRuleSetNumberOverrideResult_IsoCountryCode = &sKuv0
+var PutProtectConfigurationRuleSetNumberOverrideResult_ExpirationTimestamp = &sAOs2
+
+var PutRegistrationFieldValueRequest = &sUseI
+var PutRegistrationFieldValueRequest_RegistrationId = &s2StZ
+var PutRegistrationFieldValueRequest_FieldPath = &shjfB
+var PutRegistrationFieldValueRequest_SelectChoices = &sJig6
+var PutRegistrationFieldValueRequest_TextValue = &sOwP1
+var PutRegistrationFieldValueRequest_RegistrationAttachmentId = &s5Sgt
+
+var PutRegistrationFieldValueResult = &speTS
+var PutRegistrationFieldValueResult_RegistrationArn = &s1Jb4
+var PutRegistrationFieldValueResult_RegistrationId = &sjsVP
+var PutRegistrationFieldValueResult_VersionNumber = &sKYc0
+var PutRegistrationFieldValueResult_FieldPath = &s5I1R
+var PutRegistrationFieldValueResult_SelectChoices = &sOs4G
+var PutRegistrationFieldValueResult_TextValue = &sRYpm
+var PutRegistrationFieldValueResult_RegistrationAttachmentId = &s9835
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_Policy = &sIJpK
+
+var PutResourcePolicyResult = &sFn6n
+var PutResourcePolicyResult_ResourceArn = &sjydU
+var PutResourcePolicyResult_Policy = &sl532
+var PutResourcePolicyResult_CreatedTimestamp = &s3fLs
+
+var ReleasePhoneNumberRequest = &srkoP
+var ReleasePhoneNumberRequest_PhoneNumberId = &sndSj
+
+var ReleasePhoneNumberResult = &sSzhe
+var ReleasePhoneNumberResult_PhoneNumberArn = &s1NRc
+var ReleasePhoneNumberResult_PhoneNumberId = &st54h
+var ReleasePhoneNumberResult_PhoneNumber = &s7Aqj
+var ReleasePhoneNumberResult_Status = &sGHPR
+var ReleasePhoneNumberResult_IsoCountryCode = &s0Mpl
+var ReleasePhoneNumberResult_MessageType = &sqjp6
+var ReleasePhoneNumberResult_NumberCapabilities = &sSjDM
+var ReleasePhoneNumberResult_NumberType = &sTd56
+var ReleasePhoneNumberResult_MonthlyLeasingPrice = &sEcTL
+var ReleasePhoneNumberResult_TwoWayEnabled = &sdCVA
+var ReleasePhoneNumberResult_TwoWayChannelArn = &s6GrX
+var ReleasePhoneNumberResult_TwoWayChannelRole = &s2VbS
+var ReleasePhoneNumberResult_SelfManagedOptOutsEnabled = &sCSct
+var ReleasePhoneNumberResult_OptOutListName = &syUye
+var ReleasePhoneNumberResult_RegistrationId = &sD7CU
+var ReleasePhoneNumberResult_CreatedTimestamp = &s00OT
+
+var ReleaseSenderIdRequest = &s3d78
+var ReleaseSenderIdRequest_SenderId = &sNFbD
+var ReleaseSenderIdRequest_IsoCountryCode = &sBQ0i
+
+var ReleaseSenderIdResult = &s9Dzm
+var ReleaseSenderIdResult_SenderIdArn = &sJYWd
+var ReleaseSenderIdResult_SenderId = &sdkgi
+var ReleaseSenderIdResult_IsoCountryCode = &seXZ8
+var ReleaseSenderIdResult_MessageTypes = &sDURj
+var ReleaseSenderIdResult_MonthlyLeasingPrice = &sZIE7
+var ReleaseSenderIdResult_Registered = &sAZMa
+var ReleaseSenderIdResult_RegistrationId = &saxhg
+
+var RequestPhoneNumberRequest = &suinN
+var RequestPhoneNumberRequest_IsoCountryCode = &sZn60
+var RequestPhoneNumberRequest_MessageType = &s2kzv
+var RequestPhoneNumberRequest_NumberCapabilities = &sl1zT
+var RequestPhoneNumberRequest_NumberType = &soz9i
+var RequestPhoneNumberRequest_OptOutListName = &s8ZeK
+var RequestPhoneNumberRequest_PoolId = &sW2Ru
+var RequestPhoneNumberRequest_RegistrationId = &s8OpQ
+var RequestPhoneNumberRequest_NumberPreference = &sSKsF
+var RequestPhoneNumberRequest_InternationalSendingEnabled = &s7lDD
+var RequestPhoneNumberRequest_DeletionProtectionEnabled = &sODas
+var RequestPhoneNumberRequest_Tags = &s3ULt
+var RequestPhoneNumberRequest_ClientToken = &sFOC6
+
+var RequestPhoneNumberResult = &sV3xK
+var RequestPhoneNumberResult_PhoneNumberArn = &sGsZm
+var RequestPhoneNumberResult_PhoneNumberId = &sieG1
+var RequestPhoneNumberResult_PhoneNumber = &sC4db
+var RequestPhoneNumberResult_Status = &sqaji
+var RequestPhoneNumberResult_IsoCountryCode = &sk37u
+var RequestPhoneNumberResult_MessageType = &sgI9i
+var RequestPhoneNumberResult_NumberCapabilities = &s9LCk
+var RequestPhoneNumberResult_NumberType = &sbtpR
+var RequestPhoneNumberResult_MonthlyLeasingPrice = &sUmiA
+var RequestPhoneNumberResult_TwoWayEnabled = &sGMGL
+var RequestPhoneNumberResult_TwoWayChannelArn = &s70Yv
+var RequestPhoneNumberResult_TwoWayChannelRole = &sOPIx
+var RequestPhoneNumberResult_SelfManagedOptOutsEnabled = &s5evI
+var RequestPhoneNumberResult_OptOutListName = &sLHnO
+var RequestPhoneNumberResult_InternationalSendingEnabled = &sUUEP
+var RequestPhoneNumberResult_DeletionProtectionEnabled = &snUET
+var RequestPhoneNumberResult_PoolId = &sF5iV
+var RequestPhoneNumberResult_RegistrationId = &sgJ2i
+var RequestPhoneNumberResult_Tags = &sKKMa
+var RequestPhoneNumberResult_CreatedTimestamp = &sLWAH
+
+var RequestSenderIdRequest = &sZcTR
+var RequestSenderIdRequest_SenderId = &sk9yf
+var RequestSenderIdRequest_IsoCountryCode = &sFh2w
+var RequestSenderIdRequest_MessageTypes = &s9Wct
+var RequestSenderIdRequest_DeletionProtectionEnabled = &svN2x
+var RequestSenderIdRequest_Tags = &seljf
+var RequestSenderIdRequest_ClientToken = &sW7LY
+
+var RequestSenderIdResult = &shziH
+var RequestSenderIdResult_SenderIdArn = &sEg4t
+var RequestSenderIdResult_SenderId = &sFgCk
+var RequestSenderIdResult_IsoCountryCode = &szzSQ
+var RequestSenderIdResult_MessageTypes = &sH2B8
+var RequestSenderIdResult_MonthlyLeasingPrice = &sBMyX
+var RequestSenderIdResult_DeletionProtectionEnabled = &sNmx4
+var RequestSenderIdResult_Registered = &sRgP0
+var RequestSenderIdResult_Tags = &shyNG
+
+var SendDestinationNumberVerificationCodeRequest = &s7FHd
+var SendDestinationNumberVerificationCodeRequest_VerifiedDestinationNumberId = &skJik
+var SendDestinationNumberVerificationCodeRequest_VerificationChannel = &sOhA6
+var SendDestinationNumberVerificationCodeRequest_LanguageCode = &seafI
+var SendDestinationNumberVerificationCodeRequest_OriginationIdentity = &snuA5
+var SendDestinationNumberVerificationCodeRequest_ConfigurationSetName = &soDHL
+var SendDestinationNumberVerificationCodeRequest_Context = &syGoT
+var SendDestinationNumberVerificationCodeRequest_DestinationCountryParameters = &szflI
+
+var SendDestinationNumberVerificationCodeResult = &slJiO
+var SendDestinationNumberVerificationCodeResult_MessageId = &sN2SM
+
+var SendMediaMessageRequest = &suLFl
+var SendMediaMessageRequest_DestinationPhoneNumber = &sIcxp
+var SendMediaMessageRequest_OriginationIdentity = &sleJ6
+var SendMediaMessageRequest_MessageBody = &s2rB2
+var SendMediaMessageRequest_MediaUrls = &sOIji
+var SendMediaMessageRequest_ConfigurationSetName = &sL5iS
+var SendMediaMessageRequest_MaxPrice = &s4R1N
+var SendMediaMessageRequest_TimeToLive = &sBZ2i
+var SendMediaMessageRequest_Context = &sUppm
+var SendMediaMessageRequest_DryRun = &sKyAH
+var SendMediaMessageRequest_ProtectConfigurationId = &si6SI
+var SendMediaMessageRequest_MessageFeedbackEnabled = &sIygS
+
+var SendMediaMessageResult = &s52QG
+var SendMediaMessageResult_MessageId = &sjkja
+
+var SendNotifyTextMessageRequest = &sPefZ
+var SendNotifyTextMessageRequest_NotifyConfigurationId = &sfN3k
+var SendNotifyTextMessageRequest_DestinationPhoneNumber = &scrUj
+var SendNotifyTextMessageRequest_TemplateId = &sHSZa
+var SendNotifyTextMessageRequest_TemplateVariables = &sortf
+var SendNotifyTextMessageRequest_TimeToLive = &sYExf
+var SendNotifyTextMessageRequest_Context = &scfsh
+var SendNotifyTextMessageRequest_ConfigurationSetName = &sMr3R
+var SendNotifyTextMessageRequest_DryRun = &sFydh
+var SendNotifyTextMessageRequest_MessageFeedbackEnabled = &sEH7H
+
+var SendNotifyTextMessageResult = &sQasT
+var SendNotifyTextMessageResult_MessageId = &su8zu
+var SendNotifyTextMessageResult_TemplateId = &sB4Qm
+var SendNotifyTextMessageResult_ResolvedMessageBody = &sqvlw
+
+var SendNotifyVoiceMessageRequest = &sKmZg
+var SendNotifyVoiceMessageRequest_NotifyConfigurationId = &sYvqu
+var SendNotifyVoiceMessageRequest_DestinationPhoneNumber = &sfsbI
+var SendNotifyVoiceMessageRequest_TemplateId = &s0uVc
+var SendNotifyVoiceMessageRequest_TemplateVariables = &shrLS
+var SendNotifyVoiceMessageRequest_VoiceId = &sltZf
+var SendNotifyVoiceMessageRequest_TimeToLive = &skpDq
+var SendNotifyVoiceMessageRequest_Context = &sVGKr
+var SendNotifyVoiceMessageRequest_ConfigurationSetName = &sTrLO
+var SendNotifyVoiceMessageRequest_DryRun = &s8tL3
+var SendNotifyVoiceMessageRequest_MessageFeedbackEnabled = &sDO14
+
+var SendNotifyVoiceMessageResult = &sRNPP
+var SendNotifyVoiceMessageResult_MessageId = &ssuZA
+var SendNotifyVoiceMessageResult_TemplateId = &snYep
+var SendNotifyVoiceMessageResult_ResolvedMessageBody = &sbcGg
+
+var SendRcsMessageRequest = &spRj5
+var SendRcsMessageRequest_DestinationPhoneNumber = &s0Zcz
+var SendRcsMessageRequest_OriginationIdentity = &sWwBa
+var SendRcsMessageRequest_RcsMessageContent = &sX3aT
+var SendRcsMessageRequest_TimeToLive = &svgvF
+var SendRcsMessageRequest_MessageTrafficType = &sairU
+var SendRcsMessageRequest_FallbackConfiguration = &sYEv5
+var SendRcsMessageRequest_ProtectConfigurationId = &seAkt
+var SendRcsMessageRequest_ConfigurationSetName = &sbAEV
+var SendRcsMessageRequest_MaxPrice = &sGlXU
+var SendRcsMessageRequest_DryRun = &shZ1V
+var SendRcsMessageRequest_Context = &snXhD
+var SendRcsMessageRequest_MessageFeedbackEnabled = &smPNI
+
+var SendRcsMessageResult = &sYUS8
+var SendRcsMessageResult_MessageId = &sb5Pf
+
+var SendTextMessageRequest = &s9cN2
+var SendTextMessageRequest_DestinationPhoneNumber = &sDnDD
+var SendTextMessageRequest_OriginationIdentity = &sj1hG
+var SendTextMessageRequest_MessageBody = &srDie
+var SendTextMessageRequest_MessageType = &sT0pl
+var SendTextMessageRequest_Keyword = &s2l81
+var SendTextMessageRequest_ConfigurationSetName = &sCILi
+var SendTextMessageRequest_MaxPrice = &s4J2x
+var SendTextMessageRequest_TimeToLive = &sso4Q
+var SendTextMessageRequest_Context = &s5nk4
+var SendTextMessageRequest_DestinationCountryParameters = &s1GEa
+var SendTextMessageRequest_DryRun = &sP97x
+var SendTextMessageRequest_ProtectConfigurationId = &swpaW
+var SendTextMessageRequest_MessageFeedbackEnabled = &sBB7k
+
+var SendTextMessageResult = &sy7yh
+var SendTextMessageResult_MessageId = &sURSc
+
+var SendVoiceMessageRequest = &szo99
+var SendVoiceMessageRequest_DestinationPhoneNumber = &srwVC
+var SendVoiceMessageRequest_OriginationIdentity = &sGMrL
+var SendVoiceMessageRequest_MessageBody = &se2W4
+var SendVoiceMessageRequest_MessageBodyTextType = &sIOuU
+var SendVoiceMessageRequest_VoiceId = &s9ErJ
+var SendVoiceMessageRequest_ConfigurationSetName = &sun4l
+var SendVoiceMessageRequest_MaxPricePerMinute = &sZZOf
+var SendVoiceMessageRequest_TimeToLive = &sG8h1
+var SendVoiceMessageRequest_Context = &sEjNo
+var SendVoiceMessageRequest_DryRun = &saP2H
+var SendVoiceMessageRequest_ProtectConfigurationId = &sgptv
+var SendVoiceMessageRequest_MessageFeedbackEnabled = &sgFvC
+
+var SendVoiceMessageResult = &s14W1
+var SendVoiceMessageResult_MessageId = &s2646
+
+var SetAccountDefaultProtectConfigurationRequest = &sKuMF
+var SetAccountDefaultProtectConfigurationRequest_ProtectConfigurationId = &sDRWq
+
+var SetAccountDefaultProtectConfigurationResult = &spTqj
+var SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationArn = &sphGG
+var SetAccountDefaultProtectConfigurationResult_DefaultProtectConfigurationId = &szE9W
+
+var SetDefaultMessageFeedbackEnabledRequest = &sv4nt
+var SetDefaultMessageFeedbackEnabledRequest_ConfigurationSetName = &s82in
+var SetDefaultMessageFeedbackEnabledRequest_MessageFeedbackEnabled = &sypBC
+
+var SetDefaultMessageFeedbackEnabledResult = &sAUN3
+var SetDefaultMessageFeedbackEnabledResult_ConfigurationSetArn = &s5B8B
+var SetDefaultMessageFeedbackEnabledResult_ConfigurationSetName = &siUvQ
+var SetDefaultMessageFeedbackEnabledResult_MessageFeedbackEnabled = &sNcMN
+
+var SetDefaultMessageTypeRequest = &s3Onr
+var SetDefaultMessageTypeRequest_ConfigurationSetName = &sESIu
+var SetDefaultMessageTypeRequest_MessageType = &sbr41
+
+var SetDefaultMessageTypeResult = &smSMU
+var SetDefaultMessageTypeResult_ConfigurationSetArn = &sgMGZ
+var SetDefaultMessageTypeResult_ConfigurationSetName = &sUmCb
+var SetDefaultMessageTypeResult_MessageType = &sPPeO
+
+var SetDefaultSenderIdRequest = &sbuX3
+var SetDefaultSenderIdRequest_ConfigurationSetName = &sS4ow
+var SetDefaultSenderIdRequest_SenderId = &sjjct
+
+var SetDefaultSenderIdResult = &spEHU
+var SetDefaultSenderIdResult_ConfigurationSetArn = &sGpRT
+var SetDefaultSenderIdResult_ConfigurationSetName = &sXEHV
+var SetDefaultSenderIdResult_SenderId = &sMaVM
+
+var SetMediaMessageSpendLimitOverrideRequest = &sRlpI
+var SetMediaMessageSpendLimitOverrideRequest_MonthlyLimit = &sY6QZ
+
+var SetMediaMessageSpendLimitOverrideResult = &sh17f
+var SetMediaMessageSpendLimitOverrideResult_MonthlyLimit = &sffnY
+
+var SetNotifyMessageSpendLimitOverrideRequest = &sgDs2
+var SetNotifyMessageSpendLimitOverrideRequest_MonthlyLimit = &sIXmV
+
+var SetNotifyMessageSpendLimitOverrideResult = &sm7PE
+var SetNotifyMessageSpendLimitOverrideResult_MonthlyLimit = &suew4
+
+var SetRcsMessageSpendLimitOverrideRequest = &sSJ17
+var SetRcsMessageSpendLimitOverrideRequest_MonthlyLimit = &sOscJ
+
+var SetRcsMessageSpendLimitOverrideResult = &sKmBd
+var SetRcsMessageSpendLimitOverrideResult_MonthlyLimit = &sENDl
+
+var SetTextMessageSpendLimitOverrideRequest = &snSxv
+var SetTextMessageSpendLimitOverrideRequest_MonthlyLimit = &sB0nq
+
+var SetTextMessageSpendLimitOverrideResult = &s2ayR
+var SetTextMessageSpendLimitOverrideResult_MonthlyLimit = &sc9Sn
+
+var SetVoiceMessageSpendLimitOverrideRequest = &so9r5
+var SetVoiceMessageSpendLimitOverrideRequest_MonthlyLimit = &seaXU
+
+var SetVoiceMessageSpendLimitOverrideResult = &sKOGP
+var SetVoiceMessageSpendLimitOverrideResult_MonthlyLimit = &sWEqC
+
+var SubmitRegistrationVersionRequest = &sy53i
+var SubmitRegistrationVersionRequest_RegistrationId = &sqPkG
+var SubmitRegistrationVersionRequest_AwsReview = &sOqLF
+
+var SubmitRegistrationVersionResult = &sgxTR
+var SubmitRegistrationVersionResult_RegistrationArn = &s2PrH
+var SubmitRegistrationVersionResult_RegistrationId = &si4Sr
+var SubmitRegistrationVersionResult_VersionNumber = &s1COi
+var SubmitRegistrationVersionResult_RegistrationVersionStatus = &sNCQm
+var SubmitRegistrationVersionResult_RegistrationVersionStatusHistory = &sZ42w
+var SubmitRegistrationVersionResult_AwsReview = &soThk
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResult = &sejn4
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResult = &spciD
+
+var UpdateEventDestinationRequest = &sJniy
+var UpdateEventDestinationRequest_ConfigurationSetName = &sozd6
+var UpdateEventDestinationRequest_EventDestinationName = &sonvl
+var UpdateEventDestinationRequest_Enabled = &s9NnT
+var UpdateEventDestinationRequest_MatchingEventTypes = &sNQ4n
+var UpdateEventDestinationRequest_CloudWatchLogsDestination = &schBP
+var UpdateEventDestinationRequest_KinesisFirehoseDestination = &sQrAo
+var UpdateEventDestinationRequest_SnsDestination = &sdaC5
+
+var UpdateEventDestinationResult = &sPmKM
+var UpdateEventDestinationResult_ConfigurationSetArn = &s9bRZ
+var UpdateEventDestinationResult_ConfigurationSetName = &sAgV7
+var UpdateEventDestinationResult_EventDestination = &sSdcO
+
+var UpdateNotifyConfigurationRequest = &sEjcM
+var UpdateNotifyConfigurationRequest_NotifyConfigurationId = &s01vx
+var UpdateNotifyConfigurationRequest_DefaultTemplateId = &s9uEf
+var UpdateNotifyConfigurationRequest_PoolId = &srgWA
+var UpdateNotifyConfigurationRequest_EnabledCountries = &smgR7
+var UpdateNotifyConfigurationRequest_EnabledChannels = &safUh
+var UpdateNotifyConfigurationRequest_DeletionProtectionEnabled = &sdZvX
+
+var UpdateNotifyConfigurationResult = &s0IwM
+var UpdateNotifyConfigurationResult_NotifyConfigurationArn = &sX88P
+var UpdateNotifyConfigurationResult_NotifyConfigurationId = &sytYf
+var UpdateNotifyConfigurationResult_DisplayName = &sh0QR
+var UpdateNotifyConfigurationResult_UseCase = &sdm5a
+var UpdateNotifyConfigurationResult_DefaultTemplateId = &sNlgL
+var UpdateNotifyConfigurationResult_PoolId = &sFKE5
+var UpdateNotifyConfigurationResult_EnabledCountries = &sUEG7
+var UpdateNotifyConfigurationResult_EnabledChannels = &sss9H
+var UpdateNotifyConfigurationResult_Tier = &s5szt
+var UpdateNotifyConfigurationResult_TierUpgradeStatus = &s1L9V
+var UpdateNotifyConfigurationResult_Status = &sv9Xv
+var UpdateNotifyConfigurationResult_RejectionReason = &sWXdh
+var UpdateNotifyConfigurationResult_DeletionProtectionEnabled = &s2bkk
+var UpdateNotifyConfigurationResult_CreatedTimestamp = &sZg4z
+
+var UpdatePhoneNumberRequest = &sGUDL
+var UpdatePhoneNumberRequest_PhoneNumberId = &s7kl5
+var UpdatePhoneNumberRequest_TwoWayEnabled = &sSSna
+var UpdatePhoneNumberRequest_TwoWayChannelArn = &s6fqB
+var UpdatePhoneNumberRequest_TwoWayChannelRole = &sdWSk
+var UpdatePhoneNumberRequest_SelfManagedOptOutsEnabled = &sMosY
+var UpdatePhoneNumberRequest_OptOutListName = &sYGRT
+var UpdatePhoneNumberRequest_InternationalSendingEnabled = &sy9Wf
+var UpdatePhoneNumberRequest_DeletionProtectionEnabled = &sZeee
+
+var UpdatePhoneNumberResult = &sCg8f
+var UpdatePhoneNumberResult_PhoneNumberArn = &sV89c
+var UpdatePhoneNumberResult_PhoneNumberId = &sweDn
+var UpdatePhoneNumberResult_PhoneNumber = &sqHM0
+var UpdatePhoneNumberResult_Status = &sGCnL
+var UpdatePhoneNumberResult_IsoCountryCode = &sydG4
+var UpdatePhoneNumberResult_MessageType = &s6ZmR
+var UpdatePhoneNumberResult_NumberCapabilities = &sLZ0d
+var UpdatePhoneNumberResult_NumberType = &sN4DM
+var UpdatePhoneNumberResult_MonthlyLeasingPrice = &stTuT
+var UpdatePhoneNumberResult_TwoWayEnabled = &sucJU
+var UpdatePhoneNumberResult_TwoWayChannelArn = &svge5
+var UpdatePhoneNumberResult_TwoWayChannelRole = &syGw8
+var UpdatePhoneNumberResult_SelfManagedOptOutsEnabled = &scxAi
+var UpdatePhoneNumberResult_OptOutListName = &shM8p
+var UpdatePhoneNumberResult_InternationalSendingEnabled = &s6pH7
+var UpdatePhoneNumberResult_DeletionProtectionEnabled = &sD9m3
+var UpdatePhoneNumberResult_RegistrationId = &slFFD
+var UpdatePhoneNumberResult_CreatedTimestamp = &s5un3
+
+var UpdatePoolRequest = &sdVBw
+var UpdatePoolRequest_PoolId = &sibR0
+var UpdatePoolRequest_TwoWayEnabled = &s1ZBm
+var UpdatePoolRequest_TwoWayChannelArn = &sVksS
+var UpdatePoolRequest_TwoWayChannelRole = &sykVp
+var UpdatePoolRequest_SelfManagedOptOutsEnabled = &s5z3W
+var UpdatePoolRequest_OptOutListName = &s2CC0
+var UpdatePoolRequest_SharedRoutesEnabled = &s50uY
+var UpdatePoolRequest_DeletionProtectionEnabled = &sVMMN
+
+var UpdatePoolResult = &sBiHe
+var UpdatePoolResult_PoolArn = &sN3QG
+var UpdatePoolResult_PoolId = &sjJTc
+var UpdatePoolResult_Status = &sUpGX
+var UpdatePoolResult_MessageType = &sINVY
+var UpdatePoolResult_TwoWayEnabled = &stjaA
+var UpdatePoolResult_TwoWayChannelArn = &sKnLX
+var UpdatePoolResult_TwoWayChannelRole = &s4mks
+var UpdatePoolResult_SelfManagedOptOutsEnabled = &s1wyR
+var UpdatePoolResult_OptOutListName = &snYuW
+var UpdatePoolResult_SharedRoutesEnabled = &szrhN
+var UpdatePoolResult_DeletionProtectionEnabled = &sdLJ8
+var UpdatePoolResult_CreatedTimestamp = &se9hz
+
+var UpdateProtectConfigurationCountryRuleSetRequest = &sXBgd
+var UpdateProtectConfigurationCountryRuleSetRequest_ProtectConfigurationId = &sLUB2
+var UpdateProtectConfigurationCountryRuleSetRequest_NumberCapability = &siP5S
+var UpdateProtectConfigurationCountryRuleSetRequest_CountryRuleSetUpdates = &scVHA
+
+var UpdateProtectConfigurationCountryRuleSetResult = &sON33
+var UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationArn = &sQC52
+var UpdateProtectConfigurationCountryRuleSetResult_ProtectConfigurationId = &sR5aN
+var UpdateProtectConfigurationCountryRuleSetResult_NumberCapability = &sdwh9
+var UpdateProtectConfigurationCountryRuleSetResult_CountryRuleSet = &scAXe
+
+var UpdateProtectConfigurationRequest = &sKfTZ
+var UpdateProtectConfigurationRequest_ProtectConfigurationId = &swAL5
+var UpdateProtectConfigurationRequest_DeletionProtectionEnabled = &sTWMc
+
+var UpdateProtectConfigurationResult = &somul
+var UpdateProtectConfigurationResult_ProtectConfigurationArn = &sewhs
+var UpdateProtectConfigurationResult_ProtectConfigurationId = &syJfn
+var UpdateProtectConfigurationResult_CreatedTimestamp = &skuFn
+var UpdateProtectConfigurationResult_AccountDefault = &skEpK
+var UpdateProtectConfigurationResult_DeletionProtectionEnabled = &sY5qm
+
+var UpdateRcsAgentRequest = &s0KUm
+var UpdateRcsAgentRequest_RcsAgentId = &sFoqH
+var UpdateRcsAgentRequest_DeletionProtectionEnabled = &s6i9J
+var UpdateRcsAgentRequest_OptOutListName = &sgfdk
+var UpdateRcsAgentRequest_SelfManagedOptOutsEnabled = &s4xW2
+var UpdateRcsAgentRequest_TwoWayChannelArn = &sxqJS
+var UpdateRcsAgentRequest_TwoWayChannelRole = &sNTGB
+var UpdateRcsAgentRequest_TwoWayEnabled = &s1de4
+var UpdateRcsAgentRequest_TwoWayMediaS3BucketName = &sWdZX
+var UpdateRcsAgentRequest_TwoWayMediaS3KeyPrefix = &sHmuc
+var UpdateRcsAgentRequest_TwoWayMediaS3Role = &s6aOK
+var UpdateRcsAgentRequest_TwoWayRcsEventsEnabled = &snKBX
+
+var UpdateRcsAgentResult = &sGfdJ
+var UpdateRcsAgentResult_RcsAgentArn = &s5Ffm
+var UpdateRcsAgentResult_RcsAgentId = &skde0
+var UpdateRcsAgentResult_Status = &s7Kmy
+var UpdateRcsAgentResult_CreatedTimestamp = &skxlS
+var UpdateRcsAgentResult_DeletionProtectionEnabled = &s2zad
+var UpdateRcsAgentResult_OptOutListName = &sbylv
+var UpdateRcsAgentResult_SelfManagedOptOutsEnabled = &sc1ei
+var UpdateRcsAgentResult_TwoWayChannelArn = &sNZ7S
+var UpdateRcsAgentResult_TwoWayChannelRole = &sjJMu
+var UpdateRcsAgentResult_TwoWayEnabled = &sZcQH
+var UpdateRcsAgentResult_TwoWayMediaS3BucketName = &sWdJk
+var UpdateRcsAgentResult_TwoWayMediaS3KeyPrefix = &sc2Wm
+var UpdateRcsAgentResult_TwoWayMediaS3Role = &sYPJT
+var UpdateRcsAgentResult_TwoWayRcsEventsEnabled = &sk4EQ
+
+var UpdateSenderIdRequest = &sC1zz
+var UpdateSenderIdRequest_SenderId = &sDEIx
+var UpdateSenderIdRequest_IsoCountryCode = &s6iAu
+var UpdateSenderIdRequest_DeletionProtectionEnabled = &ssbXM
+
+var UpdateSenderIdResult = &s0d6B
+var UpdateSenderIdResult_SenderIdArn = &sTFFw
+var UpdateSenderIdResult_SenderId = &sg2rf
+var UpdateSenderIdResult_IsoCountryCode = &sk3Kg
+var UpdateSenderIdResult_MessageTypes = &sFQkO
+var UpdateSenderIdResult_MonthlyLeasingPrice = &sLPsw
+var UpdateSenderIdResult_DeletionProtectionEnabled = &scGYC
+var UpdateSenderIdResult_Registered = &sZMzq
+var UpdateSenderIdResult_RegistrationId = &sahrC
+
+var VerifyDestinationNumberRequest = &s6a8T
+var VerifyDestinationNumberRequest_VerifiedDestinationNumberId = &sPb13
+var VerifyDestinationNumberRequest_VerificationCode = &sjpuo
+
+var VerifyDestinationNumberResult = &sm8xa
+var VerifyDestinationNumberResult_VerifiedDestinationNumberArn = &s6gLl
+var VerifyDestinationNumberResult_VerifiedDestinationNumberId = &s80m8
+var VerifyDestinationNumberResult_DestinationPhoneNumber = &sI4Hg
+var VerifyDestinationNumberResult_Status = &s6dp3
+var VerifyDestinationNumberResult_CreatedTimestamp = &s9Pqw
+
+var PinpointSMSVoiceV2 = &smithy.ServiceSchema{Schema: &spmV1, Version: "2022-03-31"}

@@ -4,11 +4,14 @@ package iam
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iam/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates an IAM role from the specified role template. The new role takes its
+// Acquires an IAM role from the specified role template, creating the role if it
+// does not already exist in the account. The role takes its
 // configuration—including its name, path, trust policy, inline and managed
 // policies, permissions boundary, tags, and maximum session duration—from the role
 // template version that you specify. For more information about roles, see [IAM roles]in the
@@ -57,9 +60,28 @@ type AcquireRoleInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcquireRoleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcquireRoleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcquireRoleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplacementValues != nil {
+		serializemapStringReplacementValueEntry(s, schemas.AcquireRoleRequest_ReplacementValues, v.ReplacementValues)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.AcquireRoleRequest_TemplateArn, *v.TemplateArn)
+	}
+	if v.TemplateMinorVersion != nil {
+		s.WriteInt32(schemas.AcquireRoleRequest_TemplateMinorVersion, *v.TemplateMinorVersion)
+	}
+}
+
 type AcquireRoleOutput struct {
 
-	// A structure that contains details about the IAM role that was created.
+	// A structure that contains details about the IAM role that AcquireRole created
+	// or returned.
 	//
 	// This member is required.
 	Role *types.Role
@@ -70,13 +92,34 @@ type AcquireRoleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AcquireRoleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcquireRoleResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcquireRoleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Role != nil {
+		s.WriteStruct(schemas.AcquireRoleResponse_Role)
+		v.Role.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AcquireRoleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcquireRoleResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcquireRoleResponse_Role:
+			v.Role = &types.Role{}
+			return v.Role.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAcquireRoleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpAcquireRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcquireRole, schemas.AcquireRoleRequest, schemas.AcquireRoleResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpAcquireRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AcquireRole, schemas.AcquireRoleRequest, schemas.AcquireRoleResponse), output: &AcquireRoleOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

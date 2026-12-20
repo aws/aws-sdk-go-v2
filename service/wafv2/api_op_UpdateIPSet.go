@@ -124,7 +124,8 @@ type UpdateIPSetInput struct {
 	Name *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -150,7 +151,9 @@ func (v *UpdateIPSetInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateIPSetInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIPAddresses(s, schemas.UpdateIPSetRequest_Addresses, v.Addresses)
+	if v.Addresses != nil {
+		serializeIPAddresses(s, schemas.UpdateIPSetRequest_Addresses, v.Addresses)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.UpdateIPSetRequest_Description, *v.Description)
 	}

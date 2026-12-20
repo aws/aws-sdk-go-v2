@@ -232,6 +232,14 @@ type CreateUserPoolClientInput struct {
 	//
 	//   - ALLOW_REFRESH_TOKEN_AUTH : Enable authflow to refresh tokens.
 	//
+	//   - ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request
+	//   GetDerivedToken token exchanges without an ActorToken . The issued token
+	//   represents the subject user directly.
+	//
+	//   - ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken
+	//   token exchanges that include an ActorToken . The issued token carries an act
+	//   claim that identifies the intermediary acting on the behalf of the subject.
+	//
 	// In some environments, you will see the values ADMIN_NO_SRP_AUTH ,
 	// CUSTOM_AUTH_FLOW_ONLY , or USER_PASSWORD_AUTH . You can't assign these legacy
 	// ExplicitAuthFlows values to user pool clients at the same time as values that
@@ -285,6 +293,21 @@ type CreateUserPoolClientInput struct {
 	//
 	// Defaults to LEGACY .
 	PreventUserExistenceErrors types.PreventUserExistenceErrorTypes
+
+	// Specifies whether Amazon Cognito stores and manages this app client's secret in [Amazon Web Services Secrets Manager]
+	// instead of returning the plaintext value. Applies only when GenerateSecret is
+	// true . When you set this parameter to true , the response returns
+	// ClientSecretArn instead of ClientSecret . Amazon Cognito starts the first
+	// rotation of the secret right away, and then rotates the secret every 7 days by
+	// default. You can change the rotation schedule in Secrets Manager.
+	//
+	// Defaults to false . If you don't set this parameter, Amazon Cognito doesn't
+	// manage the secret in Secrets Manager and returns the plaintext ClientSecret
+	// value. The Amazon Cognito console turns on this option by default when it
+	// creates an app client with a generated client secret.
+	//
+	// [Amazon Web Services Secrets Manager]: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+	PublishSecretsInAWSSecretsManager *bool
 
 	// The list of user attributes that you want your app client to have read access
 	// to. After your user authenticates in your app, their access token authorizes
@@ -375,11 +398,15 @@ func (v *CreateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessTokenValidity != nil {
 		s.WriteInt32(schemas.CreateUserPoolClientRequest_AccessTokenValidity, *v.AccessTokenValidity)
 	}
-	serializeOAuthFlowsType(s, schemas.CreateUserPoolClientRequest_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	if v.AllowedOAuthFlows != nil {
+		serializeOAuthFlowsType(s, schemas.CreateUserPoolClientRequest_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	}
 	if v.AllowedOAuthFlowsUserPoolClient != false {
 		s.WriteBool(schemas.CreateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient, v.AllowedOAuthFlowsUserPoolClient)
 	}
-	serializeScopeListType(s, schemas.CreateUserPoolClientRequest_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	if v.AllowedOAuthScopes != nil {
+		serializeScopeListType(s, schemas.CreateUserPoolClientRequest_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	}
 	if v.AnalyticsConfiguration != nil {
 		s.WriteStruct(schemas.CreateUserPoolClientRequest_AnalyticsConfiguration)
 		v.AnalyticsConfiguration.SerializeMembers(s)
@@ -388,7 +415,9 @@ func (v *CreateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AuthSessionValidity != nil {
 		s.WriteInt32(schemas.CreateUserPoolClientRequest_AuthSessionValidity, *v.AuthSessionValidity)
 	}
-	serializeCallbackURLsListType(s, schemas.CreateUserPoolClientRequest_CallbackURLs, v.CallbackURLs)
+	if v.CallbackURLs != nil {
+		serializeCallbackURLsListType(s, schemas.CreateUserPoolClientRequest_CallbackURLs, v.CallbackURLs)
+	}
 	if v.ClientName != nil {
 		s.WriteString(schemas.CreateUserPoolClientRequest_ClientName, *v.ClientName)
 	}
@@ -404,18 +433,27 @@ func (v *CreateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableTokenRevocation != nil {
 		s.WriteBool(schemas.CreateUserPoolClientRequest_EnableTokenRevocation, *v.EnableTokenRevocation)
 	}
-	serializeExplicitAuthFlowsListType(s, schemas.CreateUserPoolClientRequest_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	if v.ExplicitAuthFlows != nil {
+		serializeExplicitAuthFlowsListType(s, schemas.CreateUserPoolClientRequest_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	}
 	if v.GenerateSecret != false {
 		s.WriteBool(schemas.CreateUserPoolClientRequest_GenerateSecret, v.GenerateSecret)
 	}
 	if v.IdTokenValidity != nil {
 		s.WriteInt32(schemas.CreateUserPoolClientRequest_IdTokenValidity, *v.IdTokenValidity)
 	}
-	serializeLogoutURLsListType(s, schemas.CreateUserPoolClientRequest_LogoutURLs, v.LogoutURLs)
+	if v.LogoutURLs != nil {
+		serializeLogoutURLsListType(s, schemas.CreateUserPoolClientRequest_LogoutURLs, v.LogoutURLs)
+	}
 	if v.PreventUserExistenceErrors != "" {
 		s.WriteString(schemas.CreateUserPoolClientRequest_PreventUserExistenceErrors, string(v.PreventUserExistenceErrors))
 	}
-	serializeClientPermissionListType(s, schemas.CreateUserPoolClientRequest_ReadAttributes, v.ReadAttributes)
+	if v.PublishSecretsInAWSSecretsManager != nil {
+		s.WriteBool(schemas.CreateUserPoolClientRequest_PublishSecretsInAWSSecretsManager, *v.PublishSecretsInAWSSecretsManager)
+	}
+	if v.ReadAttributes != nil {
+		serializeClientPermissionListType(s, schemas.CreateUserPoolClientRequest_ReadAttributes, v.ReadAttributes)
+	}
 	if v.RefreshTokenRotation != nil {
 		s.WriteStruct(schemas.CreateUserPoolClientRequest_RefreshTokenRotation)
 		v.RefreshTokenRotation.SerializeMembers(s)
@@ -424,7 +462,9 @@ func (v *CreateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RefreshTokenValidity != 0 {
 		s.WriteInt32(schemas.CreateUserPoolClientRequest_RefreshTokenValidity, v.RefreshTokenValidity)
 	}
-	serializeSupportedIdentityProvidersListType(s, schemas.CreateUserPoolClientRequest_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	if v.SupportedIdentityProviders != nil {
+		serializeSupportedIdentityProvidersListType(s, schemas.CreateUserPoolClientRequest_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	}
 	if v.TokenValidityUnits != nil {
 		s.WriteStruct(schemas.CreateUserPoolClientRequest_TokenValidityUnits)
 		v.TokenValidityUnits.SerializeMembers(s)
@@ -433,7 +473,9 @@ func (v *CreateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.CreateUserPoolClientRequest_UserPoolId, *v.UserPoolId)
 	}
-	serializeClientPermissionListType(s, schemas.CreateUserPoolClientRequest_WriteAttributes, v.WriteAttributes)
+	if v.WriteAttributes != nil {
+		serializeClientPermissionListType(s, schemas.CreateUserPoolClientRequest_WriteAttributes, v.WriteAttributes)
+	}
 }
 
 // Represents the response from the server to create a user pool client.

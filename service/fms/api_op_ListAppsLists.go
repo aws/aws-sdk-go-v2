@@ -94,7 +94,9 @@ func (v *ListAppsListsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListAppsListsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAppsListsData(s, schemas.ListAppsListsResponse_AppsLists, v.AppsLists)
+	if v.AppsLists != nil {
+		serializeAppsListsData(s, schemas.ListAppsListsResponse_AppsLists, v.AppsLists)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAppsListsResponse_NextToken, *v.NextToken)
 	}
@@ -126,6 +128,9 @@ func (c *Client) addOperationListAppsListsMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

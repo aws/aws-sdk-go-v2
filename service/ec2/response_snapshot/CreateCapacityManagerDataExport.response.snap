@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateCapacityManagerDataExportResponse><capacityManagerDataExportId>__CapacityManagerDataExportId__</capacityManagerDataExportId></CreateCapacityManagerDataExportResponse>

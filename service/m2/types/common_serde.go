@@ -370,9 +370,6 @@ func deserializeStorageConfiguration(d smithy.ShapeDeserializer, s *smithy.Schem
 }
 
 func serializeAlternateKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AlternateKey) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -383,9 +380,6 @@ func serializeAlternateKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeApplicationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ApplicationSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -396,9 +390,6 @@ func serializeApplicationSummaryList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeApplicationVersionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ApplicationVersionSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -409,9 +400,6 @@ func serializeApplicationVersionSummaryList(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -420,9 +408,6 @@ func serializeArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []strin
 }
 
 func serializeBatchJobDefinitions(s smithy.ShapeSerializer, schema *smithy.Schema, v []BatchJobDefinition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		serializeBatchJobDefinition(s, schema.ListMember(), vv)
@@ -431,9 +416,6 @@ func serializeBatchJobDefinitions(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeBatchJobExecutionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BatchJobExecutionSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -444,9 +426,6 @@ func serializeBatchJobExecutionSummaryList(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeBatchJobStepList(s smithy.ShapeSerializer, schema *smithy.Schema, v []JobStep) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -457,9 +436,6 @@ func serializeBatchJobStepList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeDataSetExportList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataSetExportItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -470,9 +446,6 @@ func serializeDataSetExportList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeDataSetExportTaskList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataSetExportTask) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -483,9 +456,6 @@ func serializeDataSetExportTaskList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeDataSetImportList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataSetImportItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -496,9 +466,6 @@ func serializeDataSetImportList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeDataSetImportTaskList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataSetImportTask) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -509,9 +476,6 @@ func serializeDataSetImportTaskList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeDataSetsSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataSetSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -522,9 +486,6 @@ func serializeDataSetsSummaryList(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeDeploymentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DeploymentSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -535,9 +496,6 @@ func serializeDeploymentList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeEngineVersionsSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []EngineVersionsSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -548,9 +506,6 @@ func serializeEngineVersionsSummaryList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeEntityNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -559,9 +514,6 @@ func serializeEntityNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeEnvironmentSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []EnvironmentSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -572,9 +524,6 @@ func serializeEnvironmentSummaryList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeIdentifierList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -583,9 +532,6 @@ func serializeIdentifierList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeLogGroupSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []LogGroupSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -596,9 +542,6 @@ func serializeLogGroupSummaries(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializePortList(s smithy.ShapeSerializer, schema *smithy.Schema, v []int32) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteInt32(schema.ListMember(), int32(vv))
@@ -607,9 +550,6 @@ func serializePortList(s smithy.ShapeSerializer, schema *smithy.Schema, v []int3
 }
 
 func serializeStorageConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []StorageConfiguration) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		serializeStorageConfiguration(s, schema.ListMember(), vv)
@@ -618,9 +558,6 @@ func serializeStorageConfigurationList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeString20List(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -629,9 +566,6 @@ func serializeString20List(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeString50List(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -640,9 +574,6 @@ func serializeString50List(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -651,9 +582,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -667,6 +595,14 @@ func deserializeAlternateKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]AlternateKey, 0)
 	var vv AlternateKey
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AlternateKey
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AlternateKey{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -681,6 +617,14 @@ func deserializeApplicationSummaryList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]ApplicationSummary, 0)
 	var vv ApplicationSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ApplicationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ApplicationSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -695,6 +639,14 @@ func deserializeApplicationVersionSummaryList(d smithy.ShapeDeserializer, s *smi
 	*v = make([]ApplicationVersionSummary, 0)
 	var vv ApplicationVersionSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ApplicationVersionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ApplicationVersionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -709,6 +661,13 @@ func deserializeArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -723,6 +682,13 @@ func deserializeBatchJobDefinitions(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]BatchJobDefinition, 0)
 	var vv BatchJobDefinition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BatchJobDefinition
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := deserializeBatchJobDefinition(d, s.ListMember(), &vv); err != nil {
 			return err
@@ -737,6 +703,14 @@ func deserializeBatchJobExecutionSummaryList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]BatchJobExecutionSummary, 0)
 	var vv BatchJobExecutionSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BatchJobExecutionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BatchJobExecutionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -751,6 +725,14 @@ func deserializeBatchJobStepList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]JobStep, 0)
 	var vv JobStep
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero JobStep
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = JobStep{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -765,6 +747,14 @@ func deserializeDataSetExportList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]DataSetExportItem, 0)
 	var vv DataSetExportItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataSetExportItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DataSetExportItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -779,6 +769,14 @@ func deserializeDataSetExportTaskList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]DataSetExportTask, 0)
 	var vv DataSetExportTask
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataSetExportTask
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DataSetExportTask{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -793,6 +791,14 @@ func deserializeDataSetImportList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]DataSetImportItem, 0)
 	var vv DataSetImportItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataSetImportItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DataSetImportItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -807,6 +813,14 @@ func deserializeDataSetImportTaskList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]DataSetImportTask, 0)
 	var vv DataSetImportTask
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataSetImportTask
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DataSetImportTask{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -821,6 +835,14 @@ func deserializeDataSetsSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]DataSetSummary, 0)
 	var vv DataSetSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataSetSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DataSetSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -835,6 +857,14 @@ func deserializeDeploymentList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]DeploymentSummary, 0)
 	var vv DeploymentSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DeploymentSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DeploymentSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -849,6 +879,14 @@ func deserializeEngineVersionsSummaryList(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]EngineVersionsSummary, 0)
 	var vv EngineVersionsSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero EngineVersionsSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = EngineVersionsSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -863,6 +901,13 @@ func deserializeEntityNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -877,6 +922,14 @@ func deserializeEnvironmentSummaryList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]EnvironmentSummary, 0)
 	var vv EnvironmentSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero EnvironmentSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = EnvironmentSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -891,6 +944,13 @@ func deserializeIdentifierList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -905,6 +965,14 @@ func deserializeLogGroupSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]LogGroupSummary, 0)
 	var vv LogGroupSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero LogGroupSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = LogGroupSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -919,6 +987,13 @@ func deserializePortList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]int3
 	*v = make([]int32, 0)
 	var vv int32
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero int32
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadInt32(s.ListMember(), &vv); err != nil {
 			return err
@@ -933,6 +1008,13 @@ func deserializeStorageConfigurationList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]StorageConfiguration, 0)
 	var vv StorageConfiguration
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero StorageConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := deserializeStorageConfiguration(d, s.ListMember(), &vv); err != nil {
 			return err
@@ -947,6 +1029,13 @@ func deserializeString20List(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -961,6 +1050,13 @@ func deserializeString50List(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -975,6 +1071,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -989,6 +1092,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]ValidationExceptionField, 0)
 	var vv ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1000,9 +1111,6 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 }
 
 func serializeBatchJobParametersMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1012,9 +1120,6 @@ func serializeBatchJobParametersMap(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1027,6 +1132,13 @@ func deserializeBatchJobParametersMap(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1041,6 +1153,13 @@ func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[stri
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateRouteServerEndpointResponse><routeServerEndpoint><eniAddress>__EniAddress__</eniAddress><eniId>__EniId__</eniId><failureReason>__FailureReason__</failureReason><routeServerEndpointId>__RouteServerEndpointId__</routeServerEndpointId><routeServerId>__RouteServerId__</routeServerId><state>pending</state><subnetId>__SubnetId__</subnetId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><vpcId>__VpcId__</vpcId></routeServerEndpoint></CreateRouteServerEndpointResponse>

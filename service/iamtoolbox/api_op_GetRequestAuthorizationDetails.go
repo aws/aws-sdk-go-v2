@@ -20,6 +20,12 @@ import (
 // include an authorization ID in the access denied error message. Pass that ID to
 // this operation to retrieve the details.
 //
+// To retrieve the content for a policy in the policies list, call
+// GetRequestAuthorizationPolicy .
+//
+// To test how the request would evaluate with one or more replacement policy
+// documents, call TestRequestAuthorizationPolicies .
+//
 // Authorization details are available for at least 24 hours after the denial.
 //
 // To use this operation, you must have the iam:GetRequestAuthorizationDetails
@@ -106,12 +112,18 @@ func (v *GetRequestAuthorizationDetailsOutput) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *GetRequestAuthorizationDetailsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEvaluations(s, schemas.GetRequestAuthorizationDetailsOutput_evaluations, v.Evaluations)
+	if v.Evaluations != nil {
+		serializeEvaluations(s, schemas.GetRequestAuthorizationDetailsOutput_evaluations, v.Evaluations)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetRequestAuthorizationDetailsOutput_nextToken, *v.NextToken)
 	}
-	serializePolicyInfoList(s, schemas.GetRequestAuthorizationDetailsOutput_policies, v.Policies)
-	serializeAuthorizationContext(s, schemas.GetRequestAuthorizationDetailsOutput_requestContext, v.RequestContext)
+	if v.Policies != nil {
+		serializePolicyInfoList(s, schemas.GetRequestAuthorizationDetailsOutput_policies, v.Policies)
+	}
+	if v.RequestContext != nil {
+		serializeAuthorizationContext(s, schemas.GetRequestAuthorizationDetailsOutput_requestContext, v.RequestContext)
+	}
 }
 func (v *GetRequestAuthorizationDetailsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetRequestAuthorizationDetailsOutput, func(s *smithy.Schema) error {

@@ -5,7 +5,9 @@ package bedrockagentcorecontrol
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -29,13 +31,6 @@ func (c *Client) CreatePaymentConnector(ctx context.Context, params *CreatePayme
 }
 
 type CreatePaymentConnectorInput struct {
-
-	// The credential provider configurations for the payment connector. These
-	// configurations specify how the connector authenticates with the payment
-	// provider.
-	//
-	// This member is required.
-	CredentialProviderConfigurations []types.CredentialsProviderConfiguration
 
 	// The name of the payment connector.
 	//
@@ -61,6 +56,16 @@ type CreatePaymentConnectorInput struct {
 	// [Ensuring idempotency]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html
 	ClientToken *string
 
+	// The credential provider configurations for the payment connector. These
+	// configurations specify how the connector authenticates with the payment
+	// provider.
+	//
+	// For an AwsBilling payment connector, omit this parameter or specify an empty
+	// list. The service uses the Amazon Web Services Marketplace service-linked role
+	// in your account, which must exist before you create the connector, and you must
+	// have permission to call iam:GetRole on it.
+	CredentialProviderConfigurations []types.CredentialsProviderConfiguration
+
 	// A description of the payment connector.
 	Description *string
 
@@ -74,6 +79,36 @@ type CreatePaymentConnectorInput struct {
 	ProvisionMode types.PaymentConnectorProvisionMode
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreatePaymentConnectorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePaymentConnectorRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePaymentConnectorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_clientToken, *v.ClientToken)
+	}
+	if v.CredentialProviderConfigurations != nil {
+		serializeCredentialsProviderConfigurations(s, schemas.CreatePaymentConnectorRequest_credentialProviderConfigurations, v.CredentialProviderConfigurations)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_name, *v.Name)
+	}
+	if v.PaymentManagerId != nil {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_paymentManagerId, *v.PaymentManagerId)
+	}
+	if v.ProvisionMode != "" {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_provisionMode, string(v.ProvisionMode))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreatePaymentConnectorRequest_type, string(v.Type))
+	}
 }
 
 type CreatePaymentConnectorOutput struct {
@@ -124,13 +159,81 @@ type CreatePaymentConnectorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePaymentConnectorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePaymentConnectorResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePaymentConnectorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizationUrl != nil {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_authorizationUrl, *v.AuthorizationUrl)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreatePaymentConnectorResponse_createdAt, *v.CreatedAt)
+	}
+	if v.CredentialProviderConfigurations != nil {
+		serializeCredentialsProviderConfigurations(s, schemas.CreatePaymentConnectorResponse_credentialProviderConfigurations, v.CredentialProviderConfigurations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_name, *v.Name)
+	}
+	if v.PaymentConnectorId != nil {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_paymentConnectorId, *v.PaymentConnectorId)
+	}
+	if v.PaymentManagerId != nil {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_paymentManagerId, *v.PaymentManagerId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreatePaymentConnectorResponse_type, string(v.Type))
+	}
+}
+func (v *CreatePaymentConnectorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePaymentConnectorResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePaymentConnectorResponse_authorizationUrl:
+			v.AuthorizationUrl = new(string)
+			return d.ReadString(schemas.CreatePaymentConnectorResponse_authorizationUrl, v.AuthorizationUrl)
+		case schemas.CreatePaymentConnectorResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreatePaymentConnectorResponse_createdAt, v.CreatedAt)
+		case schemas.CreatePaymentConnectorResponse_credentialProviderConfigurations:
+			return deserializeCredentialsProviderConfigurations(d, schemas.CreatePaymentConnectorResponse_credentialProviderConfigurations, &v.CredentialProviderConfigurations)
+		case schemas.CreatePaymentConnectorResponse_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreatePaymentConnectorResponse_name, v.Name)
+		case schemas.CreatePaymentConnectorResponse_paymentConnectorId:
+			v.PaymentConnectorId = new(string)
+			return d.ReadString(schemas.CreatePaymentConnectorResponse_paymentConnectorId, v.PaymentConnectorId)
+		case schemas.CreatePaymentConnectorResponse_paymentManagerId:
+			v.PaymentManagerId = new(string)
+			return d.ReadString(schemas.CreatePaymentConnectorResponse_paymentManagerId, v.PaymentManagerId)
+		case schemas.CreatePaymentConnectorResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.CreatePaymentConnectorResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.PaymentConnectorStatus(ev)
+			return nil
+		case schemas.CreatePaymentConnectorResponse_type:
+			var ev string
+			if err := d.ReadString(schemas.CreatePaymentConnectorResponse_type, &ev); err != nil {
+				return err
+			}
+			v.Type = types.PaymentConnectorType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePaymentConnectorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreatePaymentConnector{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePaymentConnector, schemas.CreatePaymentConnectorRequest, schemas.CreatePaymentConnectorResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreatePaymentConnector{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePaymentConnector, schemas.CreatePaymentConnectorRequest, schemas.CreatePaymentConnectorResponse), output: &CreatePaymentConnectorOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

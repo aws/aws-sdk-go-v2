@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.UpdateLinkedAccount
+
+{"ClientToken":"__ClientToken__","DisplayName":"__DisplayName__","LinkedAccountArn":"__LinkedAccountArn__"}

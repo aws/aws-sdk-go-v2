@@ -256,6 +256,26 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -294,14 +314,20 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 
 func TestCheckRequestSnapshot_CreateComputeNodeGroup(t *testing.T) {
 	input := &CreateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:           ptr.String("__SshKeyName__"),
 		ClusterIdentifier:    ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupName: ptr.String("__ComputeNodeGroupName__"),
-		AmiId:                ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
-		PurchaseOption: types.PurchaseOption("ONDEMAND"),
+		PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -407,6 +433,18 @@ func TestCheckRequestSnapshot_CreateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.InstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 		Tags: map[string]string{
@@ -895,6 +933,26 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.UpdateAccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -932,13 +990,19 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 
 func TestCheckRequestSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 	input := &UpdateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:                 ptr.String("__SshKeyName__"),
 		ClusterIdentifier:          ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupIdentifier: ptr.String("__ComputeNodeGroupIdentifier__"),
-		AmiId:                      ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -1037,6 +1101,18 @@ func TestCheckRequestSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.UpdateInstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}
@@ -1162,6 +1238,26 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -1200,14 +1296,20 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 
 func TestUpdateRequestSnapshot_CreateComputeNodeGroup(t *testing.T) {
 	input := &CreateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:           ptr.String("__SshKeyName__"),
 		ClusterIdentifier:    ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupName: ptr.String("__ComputeNodeGroupName__"),
-		AmiId:                ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
-		PurchaseOption: types.PurchaseOption("ONDEMAND"),
+		PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -1313,6 +1415,18 @@ func TestUpdateRequestSnapshot_CreateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.InstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 		Tags: map[string]string{
@@ -1801,6 +1915,26 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.UpdateAccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -1838,13 +1972,19 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 
 func TestUpdateRequestSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 	input := &UpdateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:                 ptr.String("__SshKeyName__"),
 		ClusterIdentifier:          ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupIdentifier: ptr.String("__ComputeNodeGroupIdentifier__"),
-		AmiId:                      ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -1943,6 +2083,18 @@ func TestUpdateRequestSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.UpdateInstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}

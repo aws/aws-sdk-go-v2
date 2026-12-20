@@ -14,6 +14,9 @@ import (
 // consisting of a user-defined key and value. Tags can help you manage, identify,
 // organize, search for, and filter resources. You can assign up to 50 tags to a
 // Kinesis resource.
+//
+// The Kinesis resource can be a data stream, a queue, or an enhanced fan-out
+// consumer.
 func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optFns ...func(*Options)) (*TagResourceOutput, error) {
 	if params == nil {
 		params = &TagResourceInput{}
@@ -64,7 +67,9 @@ func (v *TagResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StreamId != nil {
 		s.WriteString(schemas.TagResourceInput_StreamId, *v.StreamId)
 	}
-	serializeTagMap(s, schemas.TagResourceInput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.TagResourceInput_Tags, v.Tags)
+	}
 }
 func (in *TagResourceInput) bindEndpointParams(p *EndpointParameters) {
 

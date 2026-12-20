@@ -36,6 +36,21 @@ type CreateBillingViewInput struct {
 	Name *string
 
 	// A list of billing views used as the data source for the custom billing view.
+	// Source views can be of the following types:
+	//
+	//   - PRIMARY - The billing view that contains all cost management data associated
+	//   with an account.
+	//
+	//   - CUSTOM - A billing view that a customer creates from one or more source
+	//   views.
+	//
+	//   - BILLING_GROUP - The billing view for an Billing Conductor billing group.
+	//
+	//   - BILLING_TRANSFER - The billing view for the billing data that a bill
+	//   transfer account is financially responsible for.
+	//
+	//   - BILLING_TRANSFER_SHOWBACK - The billing view for billing data configured for
+	//   showback or chargeback purposes.
 	//
 	// This member is required.
 	SourceViews []string
@@ -83,8 +98,12 @@ func (v *CreateBillingViewInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateBillingViewRequest_name, *v.Name)
 	}
-	serializeResourceTagList(s, schemas.CreateBillingViewRequest_resourceTags, v.ResourceTags)
-	serializeBillingViewSourceViewsList(s, schemas.CreateBillingViewRequest_sourceViews, v.SourceViews)
+	if v.ResourceTags != nil {
+		serializeResourceTagList(s, schemas.CreateBillingViewRequest_resourceTags, v.ResourceTags)
+	}
+	if v.SourceViews != nil {
+		serializeBillingViewSourceViewsList(s, schemas.CreateBillingViewRequest_sourceViews, v.SourceViews)
+	}
 }
 
 type CreateBillingViewOutput struct {

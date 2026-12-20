@@ -4,6534 +4,5034 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelFlowExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CancelFlowExecutions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cancel-flow-executions",
-	Code: 200})
-
-var CreateConnectorProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateConnectorProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-connector-profile",
-	Code: 200})
-
-var CreateFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-flow",
-	Code: 200})
-
-var DeleteConnectorProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteConnectorProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-connector-profile",
-	Code: 200})
-
-var DeleteFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-flow",
-	Code: 200})
-
-var DescribeConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-connector",
-	Code: 200})
-
-var DescribeConnectorEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-connector-entity",
-	Code: 200})
-
-var DescribeConnectorProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-connector-profiles",
-	Code: 200})
-
-var DescribeConnectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-connectors",
-	Code: 200})
-
-var DescribeFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-flow",
-	Code: 200})
-
-var DescribeFlowExecutionRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlowExecutionRecords",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-flow-execution-records",
-	Code: 200})
-
-var ListConnectorEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectorEntities",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-connector-entities",
-	Code: 200})
-
-var ListConnectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-connectors",
-	Code: 200})
-
-var ListFlows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListFlows",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-flows",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var RegisterConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegisterConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/register-connector",
-	Code: 200})
-
-var ResetConnectorMetadataCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ResetConnectorMetadataCache",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reset-connector-metadata-cache",
-	Code: 200})
-
-var StartFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StartFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-flow",
-	Code: 200})
-
-var StopFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StopFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/stop-flow",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UnregisterConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UnregisterConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/unregister-connector",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateConnectorProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-connector-profile",
-	Code: 200})
-
-var UpdateConnectorRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorRegistration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-connector-registration",
-	Code: 200})
-
-var UpdateFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-flow",
-	Code: 200})
-
-var _SandstoneConfigurationServiceLambda = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SandstoneConfigurationServiceLambda",
-}, smithy.ShapeTypeService, 0)
-
-var SandstoneConfigurationServiceLambda = smithy.NewServiceSchema(_SandstoneConfigurationServiceLambda, "2020-08-23")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccessKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AccessKeyId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AccessToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AccessToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AccountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AccountName",
-}, smithy.ShapeTypeString, 0)
-
-var AggregationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AggregationConfig",
-}, smithy.ShapeTypeStructure, 2)
-var AggregationConfig_aggregationType *smithy.Schema
-
-var AggregationConfig_targetFileSize *smithy.Schema
-
-var AggregationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AggregationType",
-}, smithy.ShapeTypeEnum, 2)
-var AggregationType_NONE *smithy.Schema
-
-var AggregationType_SINGLE_FILE *smithy.Schema
-
-var AmplitudeConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AmplitudeConnectorOperator",
-}, smithy.ShapeTypeEnum, 1)
-var AmplitudeConnectorOperator_BETWEEN *smithy.Schema
-
-var AmplitudeConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AmplitudeConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var AmplitudeConnectorProfileCredentials_apiKey *smithy.Schema
-
-var AmplitudeConnectorProfileCredentials_secretKey *smithy.Schema
-
-var AmplitudeConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AmplitudeConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var AmplitudeMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AmplitudeMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var AmplitudeSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AmplitudeSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var AmplitudeSourceProperties_object *smithy.Schema
-
-var _ApiKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApiKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ApiKeyCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApiKeyCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var ApiKeyCredentials_apiKey *smithy.Schema
-
-var ApiKeyCredentials_apiSecretKey *smithy.Schema
-
-var _ApiSecretKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApiSecretKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ApiToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApiToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ApiVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApiVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationHostUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApplicationHostUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApplicationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationServicePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApplicationServicePath",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ApplicationType",
-}, smithy.ShapeTypeString, 0)
-
-var _ARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ARN",
-}, smithy.ShapeTypeString, 0)
-
-var _AuthCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthCode",
-}, smithy.ShapeTypeString, 0)
-
-var _AuthCodeUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthCodeUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _AuthCodeUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthCodeUrlList",
-}, smithy.ShapeTypeList, 1)
-var _AuthCodeUrlList_member *smithy.Schema
-
-var AuthenticationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthenticationConfig",
-}, smithy.ShapeTypeStructure, 6)
-var AuthenticationConfig_isBasicAuthSupported *smithy.Schema
-
-var AuthenticationConfig_isApiKeyAuthSupported *smithy.Schema
-
-var AuthenticationConfig_isOAuth2Supported *smithy.Schema
-
-var AuthenticationConfig_isCustomAuthSupported *smithy.Schema
-
-var AuthenticationConfig_oAuth2Defaults *smithy.Schema
-
-var AuthenticationConfig_customAuthConfigs *smithy.Schema
-
-var AuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthenticationType",
-}, smithy.ShapeTypeEnum, 4)
-var AuthenticationType_OAUTH2 *smithy.Schema
-
-var AuthenticationType_APIKEY *smithy.Schema
-
-var AuthenticationType_BASIC *smithy.Schema
-
-var AuthenticationType_CUSTOM *smithy.Schema
-
-var AuthParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthParameter",
-}, smithy.ShapeTypeStructure, 6)
-var AuthParameter_key *smithy.Schema
-
-var AuthParameter_isRequired *smithy.Schema
-
-var AuthParameter_label *smithy.Schema
-
-var AuthParameter_description *smithy.Schema
-
-var AuthParameter_isSensitiveField *smithy.Schema
-
-var AuthParameter_connectorSuppliedValues *smithy.Schema
-
-var _AuthParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "AuthParameterList",
-}, smithy.ShapeTypeList, 1)
-var _AuthParameterList_member *smithy.Schema
-
-var BasicAuthCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "BasicAuthCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var BasicAuthCredentials_username *smithy.Schema
-
-var BasicAuthCredentials_password *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _BucketPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "BucketPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _BusinessUnitId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "BusinessUnitId",
-}, smithy.ShapeTypeString, 0)
-
-var CatalogType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CatalogType",
-}, smithy.ShapeTypeEnum, 1)
-var CatalogType_GLUE *smithy.Schema
-
-var _ClientCredentialsArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClientCredentialsArn",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ClientId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClientId",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClientNumber",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClientSecret",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ClusterIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _CodeVerifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CodeVerifier",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConnectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectionMode",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionMode_PUBLIC *smithy.Schema
-
-var ConnectionMode_PRIVATE *smithy.Schema
-
-var ConnectorAuthenticationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorAuthenticationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401})
-var ConnectorAuthenticationException_message *smithy.Schema
-
-var ConnectorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorConfiguration",
-}, smithy.ShapeTypeStructure, 28)
-var ConnectorConfiguration_canUseAsSource *smithy.Schema
-
-var ConnectorConfiguration_canUseAsDestination *smithy.Schema
-
-var ConnectorConfiguration_supportedDestinationConnectors *smithy.Schema
-
-var ConnectorConfiguration_supportedSchedulingFrequencies *smithy.Schema
-
-var ConnectorConfiguration_isPrivateLinkEnabled *smithy.Schema
-
-var ConnectorConfiguration_isPrivateLinkEndpointUrlRequired *smithy.Schema
-
-var ConnectorConfiguration_supportedTriggerTypes *smithy.Schema
-
-var ConnectorConfiguration_connectorMetadata *smithy.Schema
-
-var ConnectorConfiguration_connectorType *smithy.Schema
-
-var ConnectorConfiguration_connectorLabel *smithy.Schema
-
-var ConnectorConfiguration_connectorDescription *smithy.Schema
-
-var ConnectorConfiguration_connectorOwner *smithy.Schema
-
-var ConnectorConfiguration_connectorName *smithy.Schema
-
-var ConnectorConfiguration_connectorVersion *smithy.Schema
-
-var ConnectorConfiguration_connectorArn *smithy.Schema
-
-var ConnectorConfiguration_connectorModes *smithy.Schema
-
-var ConnectorConfiguration_authenticationConfig *smithy.Schema
-
-var ConnectorConfiguration_connectorRuntimeSettings *smithy.Schema
-
-var ConnectorConfiguration_supportedApiVersions *smithy.Schema
-
-var ConnectorConfiguration_supportedOperators *smithy.Schema
-
-var ConnectorConfiguration_supportedWriteOperations *smithy.Schema
-
-var ConnectorConfiguration_connectorProvisioningType *smithy.Schema
-
-var ConnectorConfiguration_connectorProvisioningConfig *smithy.Schema
-
-var ConnectorConfiguration_logoURL *smithy.Schema
-
-var ConnectorConfiguration_registeredAt *smithy.Schema
-
-var ConnectorConfiguration_registeredBy *smithy.Schema
-
-var ConnectorConfiguration_supportedDataTransferTypes *smithy.Schema
-
-var ConnectorConfiguration_supportedDataTransferApis *smithy.Schema
-
-var _ConnectorConfigurationsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorConfigurationsMap",
-}, smithy.ShapeTypeMap, 2)
-var _ConnectorConfigurationsMap_key *smithy.Schema
-
-var _ConnectorConfigurationsMap_value *smithy.Schema
-
-var _ConnectorDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorDetail",
-}, smithy.ShapeTypeStructure, 12)
-var ConnectorDetail_connectorDescription *smithy.Schema
-
-var ConnectorDetail_connectorName *smithy.Schema
-
-var ConnectorDetail_connectorOwner *smithy.Schema
-
-var ConnectorDetail_connectorVersion *smithy.Schema
-
-var ConnectorDetail_applicationType *smithy.Schema
-
-var ConnectorDetail_connectorType *smithy.Schema
-
-var ConnectorDetail_connectorLabel *smithy.Schema
-
-var ConnectorDetail_registeredAt *smithy.Schema
-
-var ConnectorDetail_registeredBy *smithy.Schema
-
-var ConnectorDetail_connectorProvisioningType *smithy.Schema
-
-var ConnectorDetail_connectorModes *smithy.Schema
-
-var ConnectorDetail_supportedDataTransferTypes *smithy.Schema
-
-var ConnectorEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorEntity",
-}, smithy.ShapeTypeStructure, 3)
-var ConnectorEntity_name *smithy.Schema
-
-var ConnectorEntity_label *smithy.Schema
-
-var ConnectorEntity_hasNestedEntities *smithy.Schema
-
-var ConnectorEntityField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorEntityField",
-}, smithy.ShapeTypeStructure, 11)
-var ConnectorEntityField_identifier *smithy.Schema
-
-var ConnectorEntityField_parentIdentifier *smithy.Schema
-
-var ConnectorEntityField_label *smithy.Schema
-
-var ConnectorEntityField_isPrimaryKey *smithy.Schema
-
-var ConnectorEntityField_defaultValue *smithy.Schema
-
-var ConnectorEntityField_isDeprecated *smithy.Schema
-
-var ConnectorEntityField_supportedFieldTypeDetails *smithy.Schema
-
-var ConnectorEntityField_description *smithy.Schema
-
-var ConnectorEntityField_sourceProperties *smithy.Schema
-
-var ConnectorEntityField_destinationProperties *smithy.Schema
-
-var ConnectorEntityField_customProperties *smithy.Schema
-
-var _ConnectorEntityFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorEntityFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorEntityFieldList_member *smithy.Schema
-
-var _ConnectorEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorEntityList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorEntityList_member *smithy.Schema
-
-var _ConnectorEntityMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorEntityMap",
-}, smithy.ShapeTypeMap, 2)
-var _ConnectorEntityMap_key *smithy.Schema
-
-var _ConnectorEntityMap_value *smithy.Schema
-
-var _ConnectorLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorList_member *smithy.Schema
-
-var ConnectorMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorMetadata",
-}, smithy.ShapeTypeStructure, 22)
-var ConnectorMetadata_Amplitude *smithy.Schema
-
-var ConnectorMetadata_Datadog *smithy.Schema
-
-var ConnectorMetadata_Dynatrace *smithy.Schema
-
-var ConnectorMetadata_GoogleAnalytics *smithy.Schema
-
-var ConnectorMetadata_InforNexus *smithy.Schema
-
-var ConnectorMetadata_Marketo *smithy.Schema
-
-var ConnectorMetadata_Redshift *smithy.Schema
-
-var ConnectorMetadata_S3 *smithy.Schema
-
-var ConnectorMetadata_Salesforce *smithy.Schema
-
-var ConnectorMetadata_ServiceNow *smithy.Schema
-
-var ConnectorMetadata_Singular *smithy.Schema
-
-var ConnectorMetadata_Slack *smithy.Schema
-
-var ConnectorMetadata_Snowflake *smithy.Schema
-
-var ConnectorMetadata_Trendmicro *smithy.Schema
-
-var ConnectorMetadata_Veeva *smithy.Schema
-
-var ConnectorMetadata_Zendesk *smithy.Schema
-
-var ConnectorMetadata_EventBridge *smithy.Schema
-
-var ConnectorMetadata_Upsolver *smithy.Schema
-
-var ConnectorMetadata_CustomerProfiles *smithy.Schema
-
-var ConnectorMetadata_Honeycode *smithy.Schema
-
-var ConnectorMetadata_SAPOData *smithy.Schema
-
-var ConnectorMetadata_Pardot *smithy.Schema
-
-var _ConnectorMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorMode",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorModeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorModeList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorModeList_member *smithy.Schema
-
-var _ConnectorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorName",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorOAuthRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorOAuthRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ConnectorOAuthRequest_authCode *smithy.Schema
-
-var ConnectorOAuthRequest_redirectUri *smithy.Schema
-
-var ConnectorOAuthRequest_codeVerifier *smithy.Schema
-
-var ConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorOperator",
-}, smithy.ShapeTypeStructure, 17)
-var ConnectorOperator_Amplitude *smithy.Schema
-
-var ConnectorOperator_Datadog *smithy.Schema
-
-var ConnectorOperator_Dynatrace *smithy.Schema
-
-var ConnectorOperator_GoogleAnalytics *smithy.Schema
-
-var ConnectorOperator_InforNexus *smithy.Schema
-
-var ConnectorOperator_Marketo *smithy.Schema
-
-var ConnectorOperator_S3 *smithy.Schema
-
-var ConnectorOperator_Salesforce *smithy.Schema
-
-var ConnectorOperator_ServiceNow *smithy.Schema
-
-var ConnectorOperator_Singular *smithy.Schema
-
-var ConnectorOperator_Slack *smithy.Schema
-
-var ConnectorOperator_Trendmicro *smithy.Schema
-
-var ConnectorOperator_Veeva *smithy.Schema
-
-var ConnectorOperator_Zendesk *smithy.Schema
-
-var ConnectorOperator_SAPOData *smithy.Schema
-
-var ConnectorOperator_CustomConnector *smithy.Schema
-
-var ConnectorOperator_Pardot *smithy.Schema
-
-var _ConnectorOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorOwner",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfile",
-}, smithy.ShapeTypeStructure, 10)
-var ConnectorProfile_connectorProfileArn *smithy.Schema
-
-var ConnectorProfile_connectorProfileName *smithy.Schema
-
-var ConnectorProfile_connectorType *smithy.Schema
-
-var ConnectorProfile_connectorLabel *smithy.Schema
-
-var ConnectorProfile_connectionMode *smithy.Schema
-
-var ConnectorProfile_credentialsArn *smithy.Schema
-
-var ConnectorProfile_connectorProfileProperties *smithy.Schema
-
-var ConnectorProfile_createdAt *smithy.Schema
-
-var ConnectorProfile_lastUpdatedAt *smithy.Schema
-
-var ConnectorProfile_privateConnectionProvisioningState *smithy.Schema
-
-var _ConnectorProfileArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorProfileConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileConfig",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectorProfileConfig_connectorProfileProperties *smithy.Schema
-
-var ConnectorProfileConfig_connectorProfileCredentials *smithy.Schema
-
-var ConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 19)
-var ConnectorProfileCredentials_Amplitude *smithy.Schema
-
-var ConnectorProfileCredentials_Datadog *smithy.Schema
-
-var ConnectorProfileCredentials_Dynatrace *smithy.Schema
-
-var ConnectorProfileCredentials_GoogleAnalytics *smithy.Schema
-
-var ConnectorProfileCredentials_Honeycode *smithy.Schema
-
-var ConnectorProfileCredentials_InforNexus *smithy.Schema
-
-var ConnectorProfileCredentials_Marketo *smithy.Schema
-
-var ConnectorProfileCredentials_Redshift *smithy.Schema
-
-var ConnectorProfileCredentials_Salesforce *smithy.Schema
-
-var ConnectorProfileCredentials_ServiceNow *smithy.Schema
-
-var ConnectorProfileCredentials_Singular *smithy.Schema
-
-var ConnectorProfileCredentials_Slack *smithy.Schema
-
-var ConnectorProfileCredentials_Snowflake *smithy.Schema
-
-var ConnectorProfileCredentials_Trendmicro *smithy.Schema
-
-var ConnectorProfileCredentials_Veeva *smithy.Schema
-
-var ConnectorProfileCredentials_Zendesk *smithy.Schema
-
-var ConnectorProfileCredentials_SAPOData *smithy.Schema
-
-var ConnectorProfileCredentials_CustomConnector *smithy.Schema
-
-var ConnectorProfileCredentials_Pardot *smithy.Schema
-
-var _ConnectorProfileDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileDetailList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorProfileDetailList_member *smithy.Schema
-
-var _ConnectorProfileName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileName",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorProfileNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileNameList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorProfileNameList_member *smithy.Schema
-
-var ConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 19)
-var ConnectorProfileProperties_Amplitude *smithy.Schema
-
-var ConnectorProfileProperties_Datadog *smithy.Schema
-
-var ConnectorProfileProperties_Dynatrace *smithy.Schema
-
-var ConnectorProfileProperties_GoogleAnalytics *smithy.Schema
-
-var ConnectorProfileProperties_Honeycode *smithy.Schema
-
-var ConnectorProfileProperties_InforNexus *smithy.Schema
-
-var ConnectorProfileProperties_Marketo *smithy.Schema
-
-var ConnectorProfileProperties_Redshift *smithy.Schema
-
-var ConnectorProfileProperties_Salesforce *smithy.Schema
-
-var ConnectorProfileProperties_ServiceNow *smithy.Schema
-
-var ConnectorProfileProperties_Singular *smithy.Schema
-
-var ConnectorProfileProperties_Slack *smithy.Schema
-
-var ConnectorProfileProperties_Snowflake *smithy.Schema
-
-var ConnectorProfileProperties_Trendmicro *smithy.Schema
-
-var ConnectorProfileProperties_Veeva *smithy.Schema
-
-var ConnectorProfileProperties_Zendesk *smithy.Schema
-
-var ConnectorProfileProperties_SAPOData *smithy.Schema
-
-var ConnectorProfileProperties_CustomConnector *smithy.Schema
-
-var ConnectorProfileProperties_Pardot *smithy.Schema
-
-var ConnectorProvisioningConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProvisioningConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectorProvisioningConfig_lambda *smithy.Schema
-
-var ConnectorProvisioningType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorProvisioningType",
-}, smithy.ShapeTypeEnum, 1)
-var ConnectorProvisioningType_LAMBDA *smithy.Schema
-
-var ConnectorRuntimeSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorRuntimeSetting",
-}, smithy.ShapeTypeStructure, 7)
-var ConnectorRuntimeSetting_key *smithy.Schema
-
-var ConnectorRuntimeSetting_dataType *smithy.Schema
-
-var ConnectorRuntimeSetting_isRequired *smithy.Schema
-
-var ConnectorRuntimeSetting_label *smithy.Schema
-
-var ConnectorRuntimeSetting_description *smithy.Schema
-
-var ConnectorRuntimeSetting_scope *smithy.Schema
-
-var ConnectorRuntimeSetting_connectorSuppliedValueOptions *smithy.Schema
-
-var _ConnectorRuntimeSettingDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorRuntimeSettingDataType",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorRuntimeSettingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorRuntimeSettingList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorRuntimeSettingList_member *smithy.Schema
-
-var _ConnectorRuntimeSettingScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorRuntimeSettingScope",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ConnectorServerException_message *smithy.Schema
-
-var _ConnectorSuppliedValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorSuppliedValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorSuppliedValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorSuppliedValueList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorSuppliedValueList_member *smithy.Schema
-
-var _ConnectorSuppliedValueOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorSuppliedValueOptionList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorSuppliedValueOptionList_member *smithy.Schema
-
-var ConnectorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorType",
-}, smithy.ShapeTypeEnum, 24)
-var ConnectorType_SALESFORCE *smithy.Schema
-
-var ConnectorType_SINGULAR *smithy.Schema
-
-var ConnectorType_SLACK *smithy.Schema
-
-var ConnectorType_REDSHIFT *smithy.Schema
-
-var ConnectorType_S3 *smithy.Schema
-
-var ConnectorType_MARKETO *smithy.Schema
-
-var ConnectorType_GOOGLEANALYTICS *smithy.Schema
-
-var ConnectorType_ZENDESK *smithy.Schema
-
-var ConnectorType_SERVICENOW *smithy.Schema
-
-var ConnectorType_DATADOG *smithy.Schema
-
-var ConnectorType_TRENDMICRO *smithy.Schema
-
-var ConnectorType_SNOWFLAKE *smithy.Schema
-
-var ConnectorType_DYNATRACE *smithy.Schema
-
-var ConnectorType_INFORNEXUS *smithy.Schema
-
-var ConnectorType_AMPLITUDE *smithy.Schema
-
-var ConnectorType_VEEVA *smithy.Schema
-
-var ConnectorType_EVENTBRIDGE *smithy.Schema
-
-var ConnectorType_LOOKOUTMETRICS *smithy.Schema
-
-var ConnectorType_UPSOLVER *smithy.Schema
-
-var ConnectorType_HONEYCODE *smithy.Schema
-
-var ConnectorType_CUSTOMERPROFILES *smithy.Schema
-
-var ConnectorType_SAPODATA *smithy.Schema
-
-var ConnectorType_CUSTOMCONNECTOR *smithy.Schema
-
-var ConnectorType_PARDOT *smithy.Schema
-
-var _ConnectorTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorTypeList_member *smithy.Schema
-
-var _ConnectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ConnectorVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _CreatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreatedBy",
-}, smithy.ShapeTypeString, 0)
-
-var _CredentialsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CredentialsMap",
-}, smithy.ShapeTypeMap, 2)
-var _CredentialsMap_key *smithy.Schema
-
-var _CredentialsMap_value *smithy.Schema
-
-var _CredentialsMapKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CredentialsMapKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CredentialsMapValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CredentialsMapValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CustomAuthConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomAuthConfig",
-}, smithy.ShapeTypeStructure, 2)
-var CustomAuthConfig_customAuthenticationType *smithy.Schema
-
-var CustomAuthConfig_authParameters *smithy.Schema
-
-var _CustomAuthConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomAuthConfigList",
-}, smithy.ShapeTypeList, 1)
-var _CustomAuthConfigList_member *smithy.Schema
-
-var CustomAuthCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomAuthCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var CustomAuthCredentials_customAuthenticationType *smithy.Schema
-
-var CustomAuthCredentials_credentialsMap *smithy.Schema
-
-var _CustomAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomAuthenticationType",
-}, smithy.ShapeTypeString, 0)
-
-var CustomConnectorDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomConnectorDestinationProperties",
-}, smithy.ShapeTypeStructure, 5)
-var CustomConnectorDestinationProperties_entityName *smithy.Schema
-
-var CustomConnectorDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var CustomConnectorDestinationProperties_writeOperationType *smithy.Schema
-
-var CustomConnectorDestinationProperties_idFieldNames *smithy.Schema
-
-var CustomConnectorDestinationProperties_customProperties *smithy.Schema
-
-var CustomConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 5)
-var CustomConnectorProfileCredentials_authenticationType *smithy.Schema
-
-var CustomConnectorProfileCredentials_basic *smithy.Schema
-
-var CustomConnectorProfileCredentials_oauth2 *smithy.Schema
-
-var CustomConnectorProfileCredentials_apiKey *smithy.Schema
-
-var CustomConnectorProfileCredentials_custom *smithy.Schema
-
-var CustomConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 2)
-var CustomConnectorProfileProperties_profileProperties *smithy.Schema
-
-var CustomConnectorProfileProperties_oAuth2Properties *smithy.Schema
-
-var CustomConnectorSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomConnectorSourceProperties",
-}, smithy.ShapeTypeStructure, 3)
-var CustomConnectorSourceProperties_entityName *smithy.Schema
-
-var CustomConnectorSourceProperties_customProperties *smithy.Schema
-
-var CustomConnectorSourceProperties_dataTransferApi *smithy.Schema
-
-var CustomerProfilesDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomerProfilesDestinationProperties",
-}, smithy.ShapeTypeStructure, 2)
-var CustomerProfilesDestinationProperties_domainName *smithy.Schema
-
-var CustomerProfilesDestinationProperties_objectTypeName *smithy.Schema
-
-var CustomerProfilesMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomerProfilesMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var _CustomProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomProperties",
-}, smithy.ShapeTypeMap, 2)
-var _CustomProperties_key *smithy.Schema
-
-var _CustomProperties_value *smithy.Schema
-
-var _CustomPropertyKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomPropertyKey",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomPropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CustomPropertyValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DataApiRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DataApiRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _DatabaseUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatabaseUrl",
-}, smithy.ShapeTypeString, 0)
-
-var DatadogConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatadogConnectorOperator",
-}, smithy.ShapeTypeEnum, 15)
-var DatadogConnectorOperator_PROJECTION *smithy.Schema
-
-var DatadogConnectorOperator_BETWEEN *smithy.Schema
-
-var DatadogConnectorOperator_EQUAL_TO *smithy.Schema
-
-var DatadogConnectorOperator_ADDITION *smithy.Schema
-
-var DatadogConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var DatadogConnectorOperator_DIVISION *smithy.Schema
-
-var DatadogConnectorOperator_SUBTRACTION *smithy.Schema
-
-var DatadogConnectorOperator_MASK_ALL *smithy.Schema
-
-var DatadogConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var DatadogConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var DatadogConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var DatadogConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var DatadogConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var DatadogConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var DatadogConnectorOperator_NO_OP *smithy.Schema
-
-var DatadogConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatadogConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var DatadogConnectorProfileCredentials_apiKey *smithy.Schema
-
-var DatadogConnectorProfileCredentials_applicationKey *smithy.Schema
-
-var DatadogConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatadogConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var DatadogConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var DatadogMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatadogMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var DatadogSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatadogSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var DatadogSourceProperties_object *smithy.Schema
-
-var DataPullMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DataPullMode",
-}, smithy.ShapeTypeEnum, 2)
-var DataPullMode_INCREMENTAL *smithy.Schema
-
-var DataPullMode_COMPLETE *smithy.Schema
-
-var DataTransferApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DataTransferApi",
-}, smithy.ShapeTypeStructure, 2)
-var DataTransferApi_Name *smithy.Schema
-
-var DataTransferApi_Type *smithy.Schema
-
-var DataTransferApiType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DataTransferApiType",
-}, smithy.ShapeTypeEnum, 3)
-var DataTransferApiType_SYNC *smithy.Schema
-
-var DataTransferApiType_ASYNC *smithy.Schema
-
-var DataTransferApiType_AUTOMATIC *smithy.Schema
-
-var _DataTransferApiTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DataTransferApiTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DatetimeTypeFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DatetimeTypeFieldName",
-}, smithy.ShapeTypeString, 0)
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DestinationConnectorProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DestinationConnectorProperties",
-}, smithy.ShapeTypeStructure, 13)
-var DestinationConnectorProperties_Redshift *smithy.Schema
-
-var DestinationConnectorProperties_S3 *smithy.Schema
-
-var DestinationConnectorProperties_Salesforce *smithy.Schema
-
-var DestinationConnectorProperties_Snowflake *smithy.Schema
-
-var DestinationConnectorProperties_EventBridge *smithy.Schema
-
-var DestinationConnectorProperties_LookoutMetrics *smithy.Schema
-
-var DestinationConnectorProperties_Upsolver *smithy.Schema
-
-var DestinationConnectorProperties_Honeycode *smithy.Schema
-
-var DestinationConnectorProperties_CustomerProfiles *smithy.Schema
-
-var DestinationConnectorProperties_Zendesk *smithy.Schema
-
-var DestinationConnectorProperties_Marketo *smithy.Schema
-
-var DestinationConnectorProperties_CustomConnector *smithy.Schema
-
-var DestinationConnectorProperties_SAPOData *smithy.Schema
-
-var _DestinationField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DestinationField",
-}, smithy.ShapeTypeString, 0)
-
-var DestinationFieldProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DestinationFieldProperties",
-}, smithy.ShapeTypeStructure, 6)
-var DestinationFieldProperties_isCreatable *smithy.Schema
-
-var DestinationFieldProperties_isNullable *smithy.Schema
-
-var DestinationFieldProperties_isUpsertable *smithy.Schema
-
-var DestinationFieldProperties_isUpdatable *smithy.Schema
-
-var DestinationFieldProperties_isDefaultedOnCreate *smithy.Schema
-
-var DestinationFieldProperties_supportedWriteOperations *smithy.Schema
-
-var DestinationFlowConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DestinationFlowConfig",
-}, smithy.ShapeTypeStructure, 4)
-var DestinationFlowConfig_connectorType *smithy.Schema
-
-var DestinationFlowConfig_apiVersion *smithy.Schema
-
-var DestinationFlowConfig_connectorProfileName *smithy.Schema
-
-var DestinationFlowConfig_destinationConnectorProperties *smithy.Schema
-
-var _DestinationFlowConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DestinationFlowConfigList",
-}, smithy.ShapeTypeList, 1)
-var _DestinationFlowConfigList_member *smithy.Schema
-
-var _DocumentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DocumentType",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0)
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var DynatraceConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DynatraceConnectorOperator",
-}, smithy.ShapeTypeEnum, 15)
-var DynatraceConnectorOperator_PROJECTION *smithy.Schema
-
-var DynatraceConnectorOperator_BETWEEN *smithy.Schema
-
-var DynatraceConnectorOperator_EQUAL_TO *smithy.Schema
-
-var DynatraceConnectorOperator_ADDITION *smithy.Schema
-
-var DynatraceConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var DynatraceConnectorOperator_DIVISION *smithy.Schema
-
-var DynatraceConnectorOperator_SUBTRACTION *smithy.Schema
-
-var DynatraceConnectorOperator_MASK_ALL *smithy.Schema
-
-var DynatraceConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var DynatraceConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var DynatraceConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var DynatraceConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var DynatraceConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var DynatraceConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var DynatraceConnectorOperator_NO_OP *smithy.Schema
-
-var DynatraceConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DynatraceConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 1)
-var DynatraceConnectorProfileCredentials_apiToken *smithy.Schema
-
-var DynatraceConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DynatraceConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var DynatraceConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var DynatraceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DynatraceMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var DynatraceSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DynatraceSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var DynatraceSourceProperties_object *smithy.Schema
-
-var _EntitiesPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "EntitiesPath",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "EntityName",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorHandlingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ErrorHandlingConfig",
-}, smithy.ShapeTypeStructure, 3)
-var ErrorHandlingConfig_failOnFirstDestinationError *smithy.Schema
-
-var ErrorHandlingConfig_bucketPrefix *smithy.Schema
-
-var ErrorHandlingConfig_bucketName *smithy.Schema
-
-var ErrorInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ErrorInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorInfo_putFailuresCount *smithy.Schema
-
-var ErrorInfo_executionMessage *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EventBridgeDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "EventBridgeDestinationProperties",
-}, smithy.ShapeTypeStructure, 2)
-var EventBridgeDestinationProperties_object *smithy.Schema
-
-var EventBridgeDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var EventBridgeMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "EventBridgeMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var ExecutionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ExecutionDetails_mostRecentExecutionMessage *smithy.Schema
-
-var ExecutionDetails_mostRecentExecutionTime *smithy.Schema
-
-var ExecutionDetails_mostRecentExecutionStatus *smithy.Schema
-
-var _ExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExecutionIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionIds",
-}, smithy.ShapeTypeList, 1)
-var _ExecutionIds_member *smithy.Schema
-
-var _ExecutionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionRecord",
-}, smithy.ShapeTypeStructure, 8)
-var ExecutionRecord_executionId *smithy.Schema
-
-var ExecutionRecord_executionStatus *smithy.Schema
-
-var ExecutionRecord_executionResult *smithy.Schema
-
-var ExecutionRecord_startedAt *smithy.Schema
-
-var ExecutionRecord_lastUpdatedAt *smithy.Schema
-
-var ExecutionRecord_dataPullStartTime *smithy.Schema
-
-var ExecutionRecord_dataPullEndTime *smithy.Schema
-
-var ExecutionRecord_metadataCatalogDetails *smithy.Schema
-
-var ExecutionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionResult",
-}, smithy.ShapeTypeStructure, 6)
-var ExecutionResult_errorInfo *smithy.Schema
-
-var ExecutionResult_bytesProcessed *smithy.Schema
-
-var ExecutionResult_bytesWritten *smithy.Schema
-
-var ExecutionResult_recordsProcessed *smithy.Schema
-
-var ExecutionResult_numParallelProcesses *smithy.Schema
-
-var ExecutionResult_maxPageSize *smithy.Schema
-
-var ExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ExecutionStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ExecutionStatus_INPROGRESS *smithy.Schema
-
-var ExecutionStatus_SUCCESSFUL *smithy.Schema
-
-var ExecutionStatus_ERROR *smithy.Schema
-
-var ExecutionStatus_CANCELSTARTED *smithy.Schema
-
-var ExecutionStatus_CANCELED *smithy.Schema
-
-var _FieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FieldType",
-}, smithy.ShapeTypeString, 0)
-
-var FieldTypeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FieldTypeDetails",
-}, smithy.ShapeTypeStructure, 7)
-var FieldTypeDetails_fieldType *smithy.Schema
-
-var FieldTypeDetails_filterOperators *smithy.Schema
-
-var FieldTypeDetails_supportedValues *smithy.Schema
-
-var FieldTypeDetails_valueRegexPattern *smithy.Schema
-
-var FieldTypeDetails_supportedDateFormat *smithy.Schema
-
-var FieldTypeDetails_fieldValueRange *smithy.Schema
-
-var FieldTypeDetails_fieldLengthRange *smithy.Schema
-
-var FileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FileType",
-}, smithy.ShapeTypeEnum, 3)
-var FileType_CSV *smithy.Schema
-
-var FileType_JSON *smithy.Schema
-
-var FileType_PARQUET *smithy.Schema
-
-var _FilterOperatorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FilterOperatorList",
-}, smithy.ShapeTypeList, 1)
-var _FilterOperatorList_member *smithy.Schema
-
-var _FlowArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowArn",
-}, smithy.ShapeTypeString, 0)
-
-var FlowDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowDefinition",
-}, smithy.ShapeTypeStructure, 15)
-var FlowDefinition_flowArn *smithy.Schema
-
-var FlowDefinition_description *smithy.Schema
-
-var FlowDefinition_flowName *smithy.Schema
-
-var FlowDefinition_flowStatus *smithy.Schema
-
-var FlowDefinition_sourceConnectorType *smithy.Schema
-
-var FlowDefinition_sourceConnectorLabel *smithy.Schema
-
-var FlowDefinition_destinationConnectorType *smithy.Schema
-
-var FlowDefinition_destinationConnectorLabel *smithy.Schema
-
-var FlowDefinition_triggerType *smithy.Schema
-
-var FlowDefinition_createdAt *smithy.Schema
-
-var FlowDefinition_lastUpdatedAt *smithy.Schema
-
-var FlowDefinition_createdBy *smithy.Schema
-
-var FlowDefinition_lastUpdatedBy *smithy.Schema
-
-var FlowDefinition_tags *smithy.Schema
-
-var FlowDefinition_lastRunExecutionDetails *smithy.Schema
-
-var _FlowDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _FlowErrorDeactivationThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowErrorDeactivationThreshold",
-}, smithy.ShapeTypeInteger, 0)
-
-var _FlowExecutionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowExecutionList",
-}, smithy.ShapeTypeList, 1)
-var _FlowExecutionList_member *smithy.Schema
-
-var _FlowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowList",
-}, smithy.ShapeTypeList, 1)
-var _FlowList_member *smithy.Schema
-
-var _FlowName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowName",
-}, smithy.ShapeTypeString, 0)
-
-var FlowStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowStatus",
-}, smithy.ShapeTypeEnum, 6)
-var FlowStatus_ACTIVE *smithy.Schema
-
-var FlowStatus_DEPRECATED *smithy.Schema
-
-var FlowStatus_DELETED *smithy.Schema
-
-var FlowStatus_DRAFT *smithy.Schema
-
-var FlowStatus_ERRORED *smithy.Schema
-
-var FlowStatus_SUSPENDED *smithy.Schema
-
-var _FlowStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "FlowStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var GlueDataCatalogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GlueDataCatalogConfig",
-}, smithy.ShapeTypeStructure, 3)
-var GlueDataCatalogConfig_roleArn *smithy.Schema
-
-var GlueDataCatalogConfig_databaseName *smithy.Schema
-
-var GlueDataCatalogConfig_tablePrefix *smithy.Schema
-
-var _GlueDataCatalogDatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GlueDataCatalogDatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _GlueDataCatalogIAMRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GlueDataCatalogIAMRole",
-}, smithy.ShapeTypeString, 0)
-
-var _GlueDataCatalogTablePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GlueDataCatalogTablePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var GoogleAnalyticsConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GoogleAnalyticsConnectorOperator",
-}, smithy.ShapeTypeEnum, 2)
-var GoogleAnalyticsConnectorOperator_PROJECTION *smithy.Schema
-
-var GoogleAnalyticsConnectorOperator_BETWEEN *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GoogleAnalyticsConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 5)
-var GoogleAnalyticsConnectorProfileCredentials_clientId *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileCredentials_clientSecret *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileCredentials_accessToken *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileCredentials_refreshToken *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var GoogleAnalyticsConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GoogleAnalyticsConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var GoogleAnalyticsMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GoogleAnalyticsMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var GoogleAnalyticsMetadata_oAuthScopes *smithy.Schema
-
-var GoogleAnalyticsSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "GoogleAnalyticsSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var GoogleAnalyticsSourceProperties_object *smithy.Schema
-
-var _Group = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Group",
-}, smithy.ShapeTypeString, 0)
-
-var HoneycodeConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "HoneycodeConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 3)
-var HoneycodeConnectorProfileCredentials_accessToken *smithy.Schema
-
-var HoneycodeConnectorProfileCredentials_refreshToken *smithy.Schema
-
-var HoneycodeConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var HoneycodeConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "HoneycodeConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var HoneycodeDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "HoneycodeDestinationProperties",
-}, smithy.ShapeTypeStructure, 2)
-var HoneycodeDestinationProperties_object *smithy.Schema
-
-var HoneycodeDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var HoneycodeMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "HoneycodeMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var HoneycodeMetadata_oAuthScopes *smithy.Schema
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var _IdFieldNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "IdFieldNameList",
-}, smithy.ShapeTypeList, 1)
-var _IdFieldNameList_member *smithy.Schema
-
-var IncrementalPullConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "IncrementalPullConfig",
-}, smithy.ShapeTypeStructure, 1)
-var IncrementalPullConfig_datetimeTypeFieldName *smithy.Schema
-
-var InforNexusConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InforNexusConnectorOperator",
-}, smithy.ShapeTypeEnum, 15)
-var InforNexusConnectorOperator_PROJECTION *smithy.Schema
-
-var InforNexusConnectorOperator_BETWEEN *smithy.Schema
-
-var InforNexusConnectorOperator_EQUAL_TO *smithy.Schema
-
-var InforNexusConnectorOperator_ADDITION *smithy.Schema
-
-var InforNexusConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var InforNexusConnectorOperator_DIVISION *smithy.Schema
-
-var InforNexusConnectorOperator_SUBTRACTION *smithy.Schema
-
-var InforNexusConnectorOperator_MASK_ALL *smithy.Schema
-
-var InforNexusConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var InforNexusConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var InforNexusConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var InforNexusConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var InforNexusConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var InforNexusConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var InforNexusConnectorOperator_NO_OP *smithy.Schema
-
-var InforNexusConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InforNexusConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 4)
-var InforNexusConnectorProfileCredentials_accessKeyId *smithy.Schema
-
-var InforNexusConnectorProfileCredentials_userId *smithy.Schema
-
-var InforNexusConnectorProfileCredentials_secretAccessKey *smithy.Schema
-
-var InforNexusConnectorProfileCredentials_datakey *smithy.Schema
-
-var InforNexusConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InforNexusConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var InforNexusConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var InforNexusMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InforNexusMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var InforNexusSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InforNexusSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var InforNexusSourceProperties_object *smithy.Schema
-
-var _InstanceUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InstanceUrl",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _JavaBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "JavaBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _JwtToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "JwtToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Key",
-}, smithy.ShapeTypeString, 0)
-
-var _KMSArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "KMSArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Label = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Label",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaConnectorProvisioningConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "LambdaConnectorProvisioningConfig",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaConnectorProvisioningConfig_lambdaArn *smithy.Schema
-
-var _ListEntitiesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListEntitiesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LogonLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "LogonLanguage",
-}, smithy.ShapeTypeString, 0)
-
-var _LogoURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "LogoURL",
-}, smithy.ShapeTypeString, 0)
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var LookoutMetricsDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "LookoutMetricsDestinationProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var MarketoConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoConnectorOperator",
-}, smithy.ShapeTypeEnum, 16)
-var MarketoConnectorOperator_PROJECTION *smithy.Schema
-
-var MarketoConnectorOperator_LESS_THAN *smithy.Schema
-
-var MarketoConnectorOperator_GREATER_THAN *smithy.Schema
-
-var MarketoConnectorOperator_BETWEEN *smithy.Schema
-
-var MarketoConnectorOperator_ADDITION *smithy.Schema
-
-var MarketoConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var MarketoConnectorOperator_DIVISION *smithy.Schema
-
-var MarketoConnectorOperator_SUBTRACTION *smithy.Schema
-
-var MarketoConnectorOperator_MASK_ALL *smithy.Schema
-
-var MarketoConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var MarketoConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var MarketoConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var MarketoConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var MarketoConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var MarketoConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var MarketoConnectorOperator_NO_OP *smithy.Schema
-
-var MarketoConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 4)
-var MarketoConnectorProfileCredentials_clientId *smithy.Schema
-
-var MarketoConnectorProfileCredentials_clientSecret *smithy.Schema
-
-var MarketoConnectorProfileCredentials_accessToken *smithy.Schema
-
-var MarketoConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var MarketoConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var MarketoConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var MarketoDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoDestinationProperties",
-}, smithy.ShapeTypeStructure, 2)
-var MarketoDestinationProperties_object *smithy.Schema
-
-var MarketoDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var MarketoMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var MarketoSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MarketoSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var MarketoSourceProperties_object *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetadataCatalogConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MetadataCatalogConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MetadataCatalogConfig_glueDataCatalog *smithy.Schema
-
-var MetadataCatalogDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MetadataCatalogDetail",
-}, smithy.ShapeTypeStructure, 4)
-var MetadataCatalogDetail_catalogType *smithy.Schema
-
-var MetadataCatalogDetail_tableName *smithy.Schema
-
-var MetadataCatalogDetail_tableRegistrationOutput *smithy.Schema
-
-var MetadataCatalogDetail_partitionRegistrationOutput *smithy.Schema
-
-var _MetadataCatalogDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MetadataCatalogDetails",
-}, smithy.ShapeTypeList, 1)
-var _MetadataCatalogDetails_member *smithy.Schema
-
-var _MostRecentExecutionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "MostRecentExecutionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var OAuth2Credentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2Credentials",
-}, smithy.ShapeTypeStructure, 5)
-var OAuth2Credentials_clientId *smithy.Schema
-
-var OAuth2Credentials_clientSecret *smithy.Schema
-
-var OAuth2Credentials_accessToken *smithy.Schema
-
-var OAuth2Credentials_refreshToken *smithy.Schema
-
-var OAuth2Credentials_oAuthRequest *smithy.Schema
-
-var OAuth2CustomParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2CustomParameter",
-}, smithy.ShapeTypeStructure, 7)
-var OAuth2CustomParameter_key *smithy.Schema
-
-var OAuth2CustomParameter_isRequired *smithy.Schema
-
-var OAuth2CustomParameter_label *smithy.Schema
-
-var OAuth2CustomParameter_description *smithy.Schema
-
-var OAuth2CustomParameter_isSensitiveField *smithy.Schema
-
-var OAuth2CustomParameter_connectorSuppliedValues *smithy.Schema
-
-var OAuth2CustomParameter_type *smithy.Schema
-
-var _OAuth2CustomPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2CustomPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _OAuth2CustomPropertiesList_member *smithy.Schema
-
-var OAuth2CustomPropType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2CustomPropType",
-}, smithy.ShapeTypeEnum, 2)
-var OAuth2CustomPropType_TOKEN_URL *smithy.Schema
-
-var OAuth2CustomPropType_AUTH_URL *smithy.Schema
-
-var OAuth2Defaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2Defaults",
-}, smithy.ShapeTypeStructure, 5)
-var OAuth2Defaults_oauthScopes *smithy.Schema
-
-var OAuth2Defaults_tokenUrls *smithy.Schema
-
-var OAuth2Defaults_authCodeUrls *smithy.Schema
-
-var OAuth2Defaults_oauth2GrantTypesSupported *smithy.Schema
-
-var OAuth2Defaults_oauth2CustomProperties *smithy.Schema
-
-var OAuth2GrantType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2GrantType",
-}, smithy.ShapeTypeEnum, 3)
-var OAuth2GrantType_CLIENT_CREDENTIALS *smithy.Schema
-
-var OAuth2GrantType_AUTHORIZATION_CODE *smithy.Schema
-
-var OAuth2GrantType_JWT_BEARER *smithy.Schema
-
-var _OAuth2GrantTypeSupportedList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2GrantTypeSupportedList",
-}, smithy.ShapeTypeList, 1)
-var _OAuth2GrantTypeSupportedList_member *smithy.Schema
-
-var OAuth2Properties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuth2Properties",
-}, smithy.ShapeTypeStructure, 3)
-var OAuth2Properties_tokenUrl *smithy.Schema
-
-var OAuth2Properties_oAuth2GrantType *smithy.Schema
-
-var OAuth2Properties_tokenUrlCustomProperties *smithy.Schema
-
-var OAuthCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuthCredentials",
-}, smithy.ShapeTypeStructure, 5)
-var OAuthCredentials_clientId *smithy.Schema
-
-var OAuthCredentials_clientSecret *smithy.Schema
-
-var OAuthCredentials_accessToken *smithy.Schema
-
-var OAuthCredentials_refreshToken *smithy.Schema
-
-var OAuthCredentials_oAuthRequest *smithy.Schema
-
-var OAuthProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuthProperties",
-}, smithy.ShapeTypeStructure, 3)
-var OAuthProperties_tokenUrl *smithy.Schema
-
-var OAuthProperties_authCodeUrl *smithy.Schema
-
-var OAuthProperties_oAuthScopes *smithy.Schema
-
-var _OAuthScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuthScope",
-}, smithy.ShapeTypeString, 0)
-
-var _OAuthScopeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OAuthScopeList",
-}, smithy.ShapeTypeList, 1)
-var _OAuthScopeList_member *smithy.Schema
-
-var _Object = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Object",
-}, smithy.ShapeTypeString, 0)
-
-var _ObjectTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ObjectTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var Operator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Operator",
-}, smithy.ShapeTypeEnum, 21)
-var Operator_PROJECTION *smithy.Schema
-
-var Operator_LESS_THAN *smithy.Schema
-
-var Operator_GREATER_THAN *smithy.Schema
-
-var Operator_CONTAINS *smithy.Schema
-
-var Operator_BETWEEN *smithy.Schema
-
-var Operator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var Operator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var Operator_EQUAL_TO *smithy.Schema
-
-var Operator_NOT_EQUAL_TO *smithy.Schema
-
-var Operator_ADDITION *smithy.Schema
-
-var Operator_MULTIPLICATION *smithy.Schema
-
-var Operator_DIVISION *smithy.Schema
-
-var Operator_SUBTRACTION *smithy.Schema
-
-var Operator_MASK_ALL *smithy.Schema
-
-var Operator_MASK_FIRST_N *smithy.Schema
-
-var Operator_MASK_LAST_N *smithy.Schema
-
-var Operator_VALIDATE_NON_NULL *smithy.Schema
-
-var Operator_VALIDATE_NON_ZERO *smithy.Schema
-
-var Operator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var Operator_VALIDATE_NUMERIC *smithy.Schema
-
-var Operator_NO_OP *smithy.Schema
-
-var OperatorPropertiesKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "OperatorPropertiesKeys",
-}, smithy.ShapeTypeEnum, 17)
-var OperatorPropertiesKeys_VALUE *smithy.Schema
-
-var OperatorPropertiesKeys_VALUES *smithy.Schema
-
-var OperatorPropertiesKeys_DATA_TYPE *smithy.Schema
-
-var OperatorPropertiesKeys_UPPER_BOUND *smithy.Schema
-
-var OperatorPropertiesKeys_LOWER_BOUND *smithy.Schema
-
-var OperatorPropertiesKeys_SOURCE_DATA_TYPE *smithy.Schema
-
-var OperatorPropertiesKeys_DESTINATION_DATA_TYPE *smithy.Schema
-
-var OperatorPropertiesKeys_VALIDATION_ACTION *smithy.Schema
-
-var OperatorPropertiesKeys_MASK_VALUE *smithy.Schema
-
-var OperatorPropertiesKeys_MASK_LENGTH *smithy.Schema
-
-var OperatorPropertiesKeys_TRUNCATE_LENGTH *smithy.Schema
-
-var OperatorPropertiesKeys_MATH_OPERATION_FIELDS_ORDER *smithy.Schema
-
-var OperatorPropertiesKeys_CONCAT_FORMAT *smithy.Schema
-
-var OperatorPropertiesKeys_SUBFIELD_CATEGORY_MAP *smithy.Schema
-
-var OperatorPropertiesKeys_EXCLUDE_SOURCE_FIELDS_LIST *smithy.Schema
-
-var OperatorPropertiesKeys_INCLUDE_NEW_FIELDS *smithy.Schema
-
-var OperatorPropertiesKeys_ORDERED_PARTITION_KEYS_LIST *smithy.Schema
-
-var Operators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Operators",
-}, smithy.ShapeTypeEnum, 21)
-var Operators_PROJECTION *smithy.Schema
-
-var Operators_LESS_THAN *smithy.Schema
-
-var Operators_GREATER_THAN *smithy.Schema
-
-var Operators_CONTAINS *smithy.Schema
-
-var Operators_BETWEEN *smithy.Schema
-
-var Operators_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var Operators_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var Operators_EQUAL_TO *smithy.Schema
-
-var Operators_NOT_EQUAL_TO *smithy.Schema
-
-var Operators_ADDITION *smithy.Schema
-
-var Operators_MULTIPLICATION *smithy.Schema
-
-var Operators_DIVISION *smithy.Schema
-
-var Operators_SUBTRACTION *smithy.Schema
-
-var Operators_MASK_ALL *smithy.Schema
-
-var Operators_MASK_FIRST_N *smithy.Schema
-
-var Operators_MASK_LAST_N *smithy.Schema
-
-var Operators_VALIDATE_NON_NULL *smithy.Schema
-
-var Operators_VALIDATE_NON_ZERO *smithy.Schema
-
-var Operators_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var Operators_VALIDATE_NUMERIC *smithy.Schema
-
-var Operators_NO_OP *smithy.Schema
-
-var PardotConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PardotConnectorOperator",
-}, smithy.ShapeTypeEnum, 14)
-var PardotConnectorOperator_PROJECTION *smithy.Schema
-
-var PardotConnectorOperator_EQUAL_TO *smithy.Schema
-
-var PardotConnectorOperator_NO_OP *smithy.Schema
-
-var PardotConnectorOperator_ADDITION *smithy.Schema
-
-var PardotConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var PardotConnectorOperator_DIVISION *smithy.Schema
-
-var PardotConnectorOperator_SUBTRACTION *smithy.Schema
-
-var PardotConnectorOperator_MASK_ALL *smithy.Schema
-
-var PardotConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var PardotConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var PardotConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var PardotConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var PardotConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var PardotConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var PardotConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PardotConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 4)
-var PardotConnectorProfileCredentials_accessToken *smithy.Schema
-
-var PardotConnectorProfileCredentials_refreshToken *smithy.Schema
-
-var PardotConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var PardotConnectorProfileCredentials_clientCredentialsArn *smithy.Schema
-
-var PardotConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PardotConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 3)
-var PardotConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var PardotConnectorProfileProperties_isSandboxEnvironment *smithy.Schema
-
-var PardotConnectorProfileProperties_businessUnitId *smithy.Schema
-
-var PardotMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PardotMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var PardotSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PardotSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var PardotSourceProperties_object *smithy.Schema
-
-var _Password = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Password",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PathPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PathPrefix",
-}, smithy.ShapeTypeEnum, 2)
-var PathPrefix_EXECUTION_ID *smithy.Schema
-
-var PathPrefix_SCHEMA_VERSION *smithy.Schema
-
-var _PathPrefixHierarchy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PathPrefixHierarchy",
-}, smithy.ShapeTypeList, 1)
-var _PathPrefixHierarchy_member *smithy.Schema
-
-var _PortNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PortNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var PrefixConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrefixConfig",
-}, smithy.ShapeTypeStructure, 3)
-var PrefixConfig_prefixType *smithy.Schema
-
-var PrefixConfig_prefixFormat *smithy.Schema
-
-var PrefixConfig_pathPrefixHierarchy *smithy.Schema
-
-var PrefixFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrefixFormat",
-}, smithy.ShapeTypeEnum, 5)
-var PrefixFormat_YEAR *smithy.Schema
-
-var PrefixFormat_MONTH *smithy.Schema
-
-var PrefixFormat_DAY *smithy.Schema
-
-var PrefixFormat_HOUR *smithy.Schema
-
-var PrefixFormat_MINUTE *smithy.Schema
-
-var PrefixType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrefixType",
-}, smithy.ShapeTypeEnum, 3)
-var PrefixType_FILENAME *smithy.Schema
-
-var PrefixType_PATH *smithy.Schema
-
-var PrefixType_PATH_AND_FILENAME *smithy.Schema
-
-var PrivateConnectionProvisioningFailureCause = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateConnectionProvisioningFailureCause",
-}, smithy.ShapeTypeEnum, 5)
-var PrivateConnectionProvisioningFailureCause_CONNECTOR_AUTHENTICATION *smithy.Schema
-
-var PrivateConnectionProvisioningFailureCause_CONNECTOR_SERVER *smithy.Schema
-
-var PrivateConnectionProvisioningFailureCause_INTERNAL_SERVER *smithy.Schema
-
-var PrivateConnectionProvisioningFailureCause_ACCESS_DENIED *smithy.Schema
-
-var PrivateConnectionProvisioningFailureCause_VALIDATION *smithy.Schema
-
-var _PrivateConnectionProvisioningFailureMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateConnectionProvisioningFailureMessage",
-}, smithy.ShapeTypeString, 0)
-
-var PrivateConnectionProvisioningState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateConnectionProvisioningState",
-}, smithy.ShapeTypeStructure, 3)
-var PrivateConnectionProvisioningState_status *smithy.Schema
-
-var PrivateConnectionProvisioningState_failureMessage *smithy.Schema
-
-var PrivateConnectionProvisioningState_failureCause *smithy.Schema
-
-var PrivateConnectionProvisioningStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateConnectionProvisioningStatus",
-}, smithy.ShapeTypeEnum, 3)
-var PrivateConnectionProvisioningStatus_FAILED *smithy.Schema
-
-var PrivateConnectionProvisioningStatus_PENDING *smithy.Schema
-
-var PrivateConnectionProvisioningStatus_CREATED *smithy.Schema
-
-var _PrivateKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PrivateLinkServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "PrivateLinkServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfilePropertiesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ProfilePropertiesMap",
-}, smithy.ShapeTypeMap, 2)
-var _ProfilePropertiesMap_key *smithy.Schema
-
-var _ProfilePropertiesMap_value *smithy.Schema
-
-var _ProfilePropertyKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ProfilePropertyKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfilePropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ProfilePropertyValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Property = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Property",
-}, smithy.ShapeTypeString, 0)
-
-var Range = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Range",
-}, smithy.ShapeTypeStructure, 2)
-var Range_maximum *smithy.Schema
-
-var Range_minimum *smithy.Schema
-
-var _RedirectUri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RedirectUri",
-}, smithy.ShapeTypeString, 0)
-
-var RedshiftConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RedshiftConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var RedshiftConnectorProfileCredentials_username *smithy.Schema
-
-var RedshiftConnectorProfileCredentials_password *smithy.Schema
-
-var RedshiftConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RedshiftConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 9)
-var RedshiftConnectorProfileProperties_databaseUrl *smithy.Schema
-
-var RedshiftConnectorProfileProperties_bucketName *smithy.Schema
-
-var RedshiftConnectorProfileProperties_bucketPrefix *smithy.Schema
-
-var RedshiftConnectorProfileProperties_roleArn *smithy.Schema
-
-var RedshiftConnectorProfileProperties_dataApiRoleArn *smithy.Schema
-
-var RedshiftConnectorProfileProperties_isRedshiftServerless *smithy.Schema
-
-var RedshiftConnectorProfileProperties_clusterIdentifier *smithy.Schema
-
-var RedshiftConnectorProfileProperties_workgroupName *smithy.Schema
-
-var RedshiftConnectorProfileProperties_databaseName *smithy.Schema
-
-var RedshiftDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RedshiftDestinationProperties",
-}, smithy.ShapeTypeStructure, 4)
-var RedshiftDestinationProperties_object *smithy.Schema
-
-var RedshiftDestinationProperties_intermediateBucketName *smithy.Schema
-
-var RedshiftDestinationProperties_bucketPrefix *smithy.Schema
-
-var RedshiftDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var RedshiftMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RedshiftMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var _RefreshToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RefreshToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegionList",
-}, smithy.ShapeTypeList, 1)
-var _RegionList_member *smithy.Schema
-
-var _RegisteredBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegisteredBy",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegistrationOutput",
-}, smithy.ShapeTypeStructure, 3)
-var RegistrationOutput_message *smithy.Schema
-
-var RegistrationOutput_result *smithy.Schema
-
-var RegistrationOutput_status *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3ConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3ConnectorOperator",
-}, smithy.ShapeTypeEnum, 20)
-var S3ConnectorOperator_PROJECTION *smithy.Schema
-
-var S3ConnectorOperator_LESS_THAN *smithy.Schema
-
-var S3ConnectorOperator_GREATER_THAN *smithy.Schema
-
-var S3ConnectorOperator_BETWEEN *smithy.Schema
-
-var S3ConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var S3ConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var S3ConnectorOperator_EQUAL_TO *smithy.Schema
-
-var S3ConnectorOperator_NOT_EQUAL_TO *smithy.Schema
-
-var S3ConnectorOperator_ADDITION *smithy.Schema
-
-var S3ConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var S3ConnectorOperator_DIVISION *smithy.Schema
-
-var S3ConnectorOperator_SUBTRACTION *smithy.Schema
-
-var S3ConnectorOperator_MASK_ALL *smithy.Schema
-
-var S3ConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var S3ConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var S3ConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var S3ConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var S3ConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var S3ConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var S3ConnectorOperator_NO_OP *smithy.Schema
-
-var S3DestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3DestinationProperties",
-}, smithy.ShapeTypeStructure, 3)
-var S3DestinationProperties_bucketName *smithy.Schema
-
-var S3DestinationProperties_bucketPrefix *smithy.Schema
-
-var S3DestinationProperties_s3OutputFormatConfig *smithy.Schema
-
-var S3InputFileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3InputFileType",
-}, smithy.ShapeTypeEnum, 2)
-var S3InputFileType_CSV *smithy.Schema
-
-var S3InputFileType_JSON *smithy.Schema
-
-var S3InputFormatConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3InputFormatConfig",
-}, smithy.ShapeTypeStructure, 1)
-var S3InputFormatConfig_s3InputFileType *smithy.Schema
-
-var S3Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3Metadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var S3OutputFormatConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3OutputFormatConfig",
-}, smithy.ShapeTypeStructure, 4)
-var S3OutputFormatConfig_fileType *smithy.Schema
-
-var S3OutputFormatConfig_prefixConfig *smithy.Schema
-
-var S3OutputFormatConfig_aggregationConfig *smithy.Schema
-
-var S3OutputFormatConfig_preserveSourceDataTyping *smithy.Schema
-
-var S3SourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "S3SourceProperties",
-}, smithy.ShapeTypeStructure, 3)
-var S3SourceProperties_bucketName *smithy.Schema
-
-var S3SourceProperties_bucketPrefix *smithy.Schema
-
-var S3SourceProperties_s3InputFormatConfig *smithy.Schema
-
-var SalesforceConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceConnectorOperator",
-}, smithy.ShapeTypeEnum, 21)
-var SalesforceConnectorOperator_PROJECTION *smithy.Schema
-
-var SalesforceConnectorOperator_LESS_THAN *smithy.Schema
-
-var SalesforceConnectorOperator_CONTAINS *smithy.Schema
-
-var SalesforceConnectorOperator_GREATER_THAN *smithy.Schema
-
-var SalesforceConnectorOperator_BETWEEN *smithy.Schema
-
-var SalesforceConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SalesforceConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SalesforceConnectorOperator_EQUAL_TO *smithy.Schema
-
-var SalesforceConnectorOperator_NOT_EQUAL_TO *smithy.Schema
-
-var SalesforceConnectorOperator_ADDITION *smithy.Schema
-
-var SalesforceConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var SalesforceConnectorOperator_DIVISION *smithy.Schema
-
-var SalesforceConnectorOperator_SUBTRACTION *smithy.Schema
-
-var SalesforceConnectorOperator_MASK_ALL *smithy.Schema
-
-var SalesforceConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var SalesforceConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var SalesforceConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var SalesforceConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var SalesforceConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var SalesforceConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var SalesforceConnectorOperator_NO_OP *smithy.Schema
-
-var SalesforceConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 6)
-var SalesforceConnectorProfileCredentials_accessToken *smithy.Schema
-
-var SalesforceConnectorProfileCredentials_refreshToken *smithy.Schema
-
-var SalesforceConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var SalesforceConnectorProfileCredentials_clientCredentialsArn *smithy.Schema
-
-var SalesforceConnectorProfileCredentials_oAuth2GrantType *smithy.Schema
-
-var SalesforceConnectorProfileCredentials_jwtToken *smithy.Schema
-
-var SalesforceConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 3)
-var SalesforceConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var SalesforceConnectorProfileProperties_isSandboxEnvironment *smithy.Schema
-
-var SalesforceConnectorProfileProperties_usePrivateLinkForMetadataAndAuthorization *smithy.Schema
-
-var SalesforceDataTransferApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceDataTransferApi",
-}, smithy.ShapeTypeEnum, 3)
-var SalesforceDataTransferApi_AUTOMATIC *smithy.Schema
-
-var SalesforceDataTransferApi_BULKV2 *smithy.Schema
-
-var SalesforceDataTransferApi_REST_SYNC *smithy.Schema
-
-var _SalesforceDataTransferApiList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceDataTransferApiList",
-}, smithy.ShapeTypeList, 1)
-var _SalesforceDataTransferApiList_member *smithy.Schema
-
-var SalesforceDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceDestinationProperties",
-}, smithy.ShapeTypeStructure, 5)
-var SalesforceDestinationProperties_object *smithy.Schema
-
-var SalesforceDestinationProperties_idFieldNames *smithy.Schema
-
-var SalesforceDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var SalesforceDestinationProperties_writeOperationType *smithy.Schema
-
-var SalesforceDestinationProperties_dataTransferApi *smithy.Schema
-
-var SalesforceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var SalesforceMetadata_oAuthScopes *smithy.Schema
-
-var SalesforceMetadata_dataTransferApis *smithy.Schema
-
-var SalesforceMetadata_oauth2GrantTypesSupported *smithy.Schema
-
-var SalesforceSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SalesforceSourceProperties",
-}, smithy.ShapeTypeStructure, 4)
-var SalesforceSourceProperties_object *smithy.Schema
-
-var SalesforceSourceProperties_enableDynamicFieldUpdate *smithy.Schema
-
-var SalesforceSourceProperties_includeDeletedRecords *smithy.Schema
-
-var SalesforceSourceProperties_dataTransferApi *smithy.Schema
-
-var SAPODataConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataConnectorOperator",
-}, smithy.ShapeTypeEnum, 21)
-var SAPODataConnectorOperator_PROJECTION *smithy.Schema
-
-var SAPODataConnectorOperator_LESS_THAN *smithy.Schema
-
-var SAPODataConnectorOperator_CONTAINS *smithy.Schema
-
-var SAPODataConnectorOperator_GREATER_THAN *smithy.Schema
-
-var SAPODataConnectorOperator_BETWEEN *smithy.Schema
-
-var SAPODataConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SAPODataConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SAPODataConnectorOperator_EQUAL_TO *smithy.Schema
-
-var SAPODataConnectorOperator_NOT_EQUAL_TO *smithy.Schema
-
-var SAPODataConnectorOperator_ADDITION *smithy.Schema
-
-var SAPODataConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var SAPODataConnectorOperator_DIVISION *smithy.Schema
-
-var SAPODataConnectorOperator_SUBTRACTION *smithy.Schema
-
-var SAPODataConnectorOperator_MASK_ALL *smithy.Schema
-
-var SAPODataConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var SAPODataConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var SAPODataConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var SAPODataConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var SAPODataConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var SAPODataConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var SAPODataConnectorOperator_NO_OP *smithy.Schema
-
-var SAPODataConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var SAPODataConnectorProfileCredentials_basicAuthCredentials *smithy.Schema
-
-var SAPODataConnectorProfileCredentials_oAuthCredentials *smithy.Schema
-
-var SAPODataConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 8)
-var SAPODataConnectorProfileProperties_applicationHostUrl *smithy.Schema
-
-var SAPODataConnectorProfileProperties_applicationServicePath *smithy.Schema
-
-var SAPODataConnectorProfileProperties_portNumber *smithy.Schema
-
-var SAPODataConnectorProfileProperties_clientNumber *smithy.Schema
-
-var SAPODataConnectorProfileProperties_logonLanguage *smithy.Schema
-
-var SAPODataConnectorProfileProperties_privateLinkServiceName *smithy.Schema
-
-var SAPODataConnectorProfileProperties_oAuthProperties *smithy.Schema
-
-var SAPODataConnectorProfileProperties_disableSSO *smithy.Schema
-
-var SAPODataDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataDestinationProperties",
-}, smithy.ShapeTypeStructure, 5)
-var SAPODataDestinationProperties_objectPath *smithy.Schema
-
-var SAPODataDestinationProperties_successResponseHandlingConfig *smithy.Schema
-
-var SAPODataDestinationProperties_idFieldNames *smithy.Schema
-
-var SAPODataDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var SAPODataDestinationProperties_writeOperationType *smithy.Schema
-
-var _SAPODataMaxPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataMaxPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SAPODataMaxParallelism = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataMaxParallelism",
-}, smithy.ShapeTypeInteger, 0)
-
-var SAPODataMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var SAPODataPaginationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataPaginationConfig",
-}, smithy.ShapeTypeStructure, 1)
-var SAPODataPaginationConfig_maxPageSize *smithy.Schema
-
-var SAPODataParallelismConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataParallelismConfig",
-}, smithy.ShapeTypeStructure, 1)
-var SAPODataParallelismConfig_maxParallelism *smithy.Schema
-
-var SAPODataSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SAPODataSourceProperties",
-}, smithy.ShapeTypeStructure, 3)
-var SAPODataSourceProperties_objectPath *smithy.Schema
-
-var SAPODataSourceProperties_parallelismConfig *smithy.Schema
-
-var SAPODataSourceProperties_paginationConfig *smithy.Schema
-
-var ScheduledTriggerProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ScheduledTriggerProperties",
-}, smithy.ShapeTypeStructure, 8)
-var ScheduledTriggerProperties_scheduleExpression *smithy.Schema
-
-var ScheduledTriggerProperties_dataPullMode *smithy.Schema
-
-var ScheduledTriggerProperties_scheduleStartTime *smithy.Schema
-
-var ScheduledTriggerProperties_scheduleEndTime *smithy.Schema
-
-var ScheduledTriggerProperties_timezone *smithy.Schema
-
-var ScheduledTriggerProperties_scheduleOffset *smithy.Schema
-
-var ScheduledTriggerProperties_firstExecutionFrom *smithy.Schema
-
-var ScheduledTriggerProperties_flowErrorDeactivationThreshold *smithy.Schema
-
-var _ScheduleExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ScheduleExpression",
-}, smithy.ShapeTypeString, 0)
-
-var ScheduleFrequencyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ScheduleFrequencyType",
-}, smithy.ShapeTypeEnum, 6)
-var ScheduleFrequencyType_BYMINUTE *smithy.Schema
-
-var ScheduleFrequencyType_HOURLY *smithy.Schema
-
-var ScheduleFrequencyType_DAILY *smithy.Schema
-
-var ScheduleFrequencyType_WEEKLY *smithy.Schema
-
-var ScheduleFrequencyType_MONTHLY *smithy.Schema
-
-var ScheduleFrequencyType_ONCE *smithy.Schema
-
-var _ScheduleOffset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ScheduleOffset",
-}, smithy.ShapeTypeLong, 0)
-
-var _SchedulingFrequencyTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SchedulingFrequencyTypeList",
-}, smithy.ShapeTypeList, 1)
-var _SchedulingFrequencyTypeList_member *smithy.Schema
-
-var _SecretKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SecretKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceNowConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceNowConnectorOperator",
-}, smithy.ShapeTypeEnum, 21)
-var ServiceNowConnectorOperator_PROJECTION *smithy.Schema
-
-var ServiceNowConnectorOperator_CONTAINS *smithy.Schema
-
-var ServiceNowConnectorOperator_LESS_THAN *smithy.Schema
-
-var ServiceNowConnectorOperator_GREATER_THAN *smithy.Schema
-
-var ServiceNowConnectorOperator_BETWEEN *smithy.Schema
-
-var ServiceNowConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var ServiceNowConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var ServiceNowConnectorOperator_EQUAL_TO *smithy.Schema
-
-var ServiceNowConnectorOperator_NOT_EQUAL_TO *smithy.Schema
-
-var ServiceNowConnectorOperator_ADDITION *smithy.Schema
-
-var ServiceNowConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var ServiceNowConnectorOperator_DIVISION *smithy.Schema
-
-var ServiceNowConnectorOperator_SUBTRACTION *smithy.Schema
-
-var ServiceNowConnectorOperator_MASK_ALL *smithy.Schema
-
-var ServiceNowConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var ServiceNowConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var ServiceNowConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var ServiceNowConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var ServiceNowConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var ServiceNowConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var ServiceNowConnectorOperator_NO_OP *smithy.Schema
-
-var ServiceNowConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceNowConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceNowConnectorProfileCredentials_username *smithy.Schema
-
-var ServiceNowConnectorProfileCredentials_password *smithy.Schema
-
-var ServiceNowConnectorProfileCredentials_oAuth2Credentials *smithy.Schema
-
-var ServiceNowConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceNowConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceNowConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var ServiceNowMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceNowMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var ServiceNowSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceNowSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceNowSourceProperties_object *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var SingularConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SingularConnectorOperator",
-}, smithy.ShapeTypeEnum, 14)
-var SingularConnectorOperator_PROJECTION *smithy.Schema
-
-var SingularConnectorOperator_EQUAL_TO *smithy.Schema
-
-var SingularConnectorOperator_ADDITION *smithy.Schema
-
-var SingularConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var SingularConnectorOperator_DIVISION *smithy.Schema
-
-var SingularConnectorOperator_SUBTRACTION *smithy.Schema
-
-var SingularConnectorOperator_MASK_ALL *smithy.Schema
-
-var SingularConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var SingularConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var SingularConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var SingularConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var SingularConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var SingularConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var SingularConnectorOperator_NO_OP *smithy.Schema
-
-var SingularConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SingularConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 1)
-var SingularConnectorProfileCredentials_apiKey *smithy.Schema
-
-var SingularConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SingularConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var SingularMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SingularMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var SingularSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SingularSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var SingularSourceProperties_object *smithy.Schema
-
-var SlackConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SlackConnectorOperator",
-}, smithy.ShapeTypeEnum, 19)
-var SlackConnectorOperator_PROJECTION *smithy.Schema
-
-var SlackConnectorOperator_LESS_THAN *smithy.Schema
-
-var SlackConnectorOperator_GREATER_THAN *smithy.Schema
-
-var SlackConnectorOperator_BETWEEN *smithy.Schema
-
-var SlackConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SlackConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var SlackConnectorOperator_EQUAL_TO *smithy.Schema
-
-var SlackConnectorOperator_ADDITION *smithy.Schema
-
-var SlackConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var SlackConnectorOperator_DIVISION *smithy.Schema
-
-var SlackConnectorOperator_SUBTRACTION *smithy.Schema
-
-var SlackConnectorOperator_MASK_ALL *smithy.Schema
-
-var SlackConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var SlackConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var SlackConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var SlackConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var SlackConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var SlackConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var SlackConnectorOperator_NO_OP *smithy.Schema
-
-var SlackConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SlackConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 4)
-var SlackConnectorProfileCredentials_clientId *smithy.Schema
-
-var SlackConnectorProfileCredentials_clientSecret *smithy.Schema
-
-var SlackConnectorProfileCredentials_accessToken *smithy.Schema
-
-var SlackConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var SlackConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SlackConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var SlackConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var SlackMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SlackMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var SlackMetadata_oAuthScopes *smithy.Schema
-
-var SlackSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SlackSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var SlackSourceProperties_object *smithy.Schema
-
-var SnowflakeConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SnowflakeConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 3)
-var SnowflakeConnectorProfileCredentials_username *smithy.Schema
-
-var SnowflakeConnectorProfileCredentials_password *smithy.Schema
-
-var SnowflakeConnectorProfileCredentials_privateKey *smithy.Schema
-
-var SnowflakeConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SnowflakeConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 7)
-var SnowflakeConnectorProfileProperties_warehouse *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_stage *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_bucketName *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_bucketPrefix *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_privateLinkServiceName *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_accountName *smithy.Schema
-
-var SnowflakeConnectorProfileProperties_region *smithy.Schema
-
-var SnowflakeDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SnowflakeDestinationProperties",
-}, smithy.ShapeTypeStructure, 4)
-var SnowflakeDestinationProperties_object *smithy.Schema
-
-var SnowflakeDestinationProperties_intermediateBucketName *smithy.Schema
-
-var SnowflakeDestinationProperties_bucketPrefix *smithy.Schema
-
-var SnowflakeDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var SnowflakeMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SnowflakeMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var SnowflakeMetadata_supportedRegions *smithy.Schema
-
-var SourceConnectorProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SourceConnectorProperties",
-}, smithy.ShapeTypeStructure, 17)
-var SourceConnectorProperties_Amplitude *smithy.Schema
-
-var SourceConnectorProperties_Datadog *smithy.Schema
-
-var SourceConnectorProperties_Dynatrace *smithy.Schema
-
-var SourceConnectorProperties_GoogleAnalytics *smithy.Schema
-
-var SourceConnectorProperties_InforNexus *smithy.Schema
-
-var SourceConnectorProperties_Marketo *smithy.Schema
-
-var SourceConnectorProperties_S3 *smithy.Schema
-
-var SourceConnectorProperties_Salesforce *smithy.Schema
-
-var SourceConnectorProperties_ServiceNow *smithy.Schema
-
-var SourceConnectorProperties_Singular *smithy.Schema
-
-var SourceConnectorProperties_Slack *smithy.Schema
-
-var SourceConnectorProperties_Trendmicro *smithy.Schema
-
-var SourceConnectorProperties_Veeva *smithy.Schema
-
-var SourceConnectorProperties_Zendesk *smithy.Schema
-
-var SourceConnectorProperties_SAPOData *smithy.Schema
-
-var SourceConnectorProperties_CustomConnector *smithy.Schema
-
-var SourceConnectorProperties_Pardot *smithy.Schema
-
-var SourceFieldProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SourceFieldProperties",
-}, smithy.ShapeTypeStructure, 3)
-var SourceFieldProperties_isRetrievable *smithy.Schema
-
-var SourceFieldProperties_isQueryable *smithy.Schema
-
-var SourceFieldProperties_isTimestampFieldForIncrementalQueries *smithy.Schema
-
-var _SourceFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SourceFields",
-}, smithy.ShapeTypeList, 1)
-var _SourceFields_member *smithy.Schema
-
-var SourceFlowConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SourceFlowConfig",
-}, smithy.ShapeTypeStructure, 5)
-var SourceFlowConfig_connectorType *smithy.Schema
-
-var SourceFlowConfig_apiVersion *smithy.Schema
-
-var SourceFlowConfig_connectorProfileName *smithy.Schema
-
-var SourceFlowConfig_sourceConnectorProperties *smithy.Schema
-
-var SourceFlowConfig_incrementalPullConfig *smithy.Schema
-
-var _Stage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Stage",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var SuccessResponseHandlingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SuccessResponseHandlingConfig",
-}, smithy.ShapeTypeStructure, 2)
-var SuccessResponseHandlingConfig_bucketPrefix *smithy.Schema
-
-var SuccessResponseHandlingConfig_bucketName *smithy.Schema
-
-var _SupportedApiVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedApiVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _SupportedApiVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedApiVersionList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedApiVersionList_member *smithy.Schema
-
-var _SupportedDataTransferApis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedDataTransferApis",
-}, smithy.ShapeTypeList, 1)
-var _SupportedDataTransferApis_member *smithy.Schema
-
-var SupportedDataTransferType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedDataTransferType",
-}, smithy.ShapeTypeEnum, 2)
-var SupportedDataTransferType_RECORD *smithy.Schema
-
-var SupportedDataTransferType_FILE *smithy.Schema
-
-var _SupportedDataTransferTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedDataTransferTypeList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedDataTransferTypeList_member *smithy.Schema
-
-var SupportedFieldTypeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedFieldTypeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var SupportedFieldTypeDetails_v1 *smithy.Schema
-
-var _SupportedOperatorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedOperatorList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedOperatorList_member *smithy.Schema
-
-var _SupportedValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedValueList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedValueList_member *smithy.Schema
-
-var _SupportedWriteOperationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "SupportedWriteOperationList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedWriteOperationList_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var Task = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Task",
-}, smithy.ShapeTypeStructure, 5)
-var Task_sourceFields *smithy.Schema
-
-var Task_connectorOperator *smithy.Schema
-
-var Task_destinationField *smithy.Schema
-
-var Task_taskType *smithy.Schema
-
-var Task_taskProperties *smithy.Schema
-
-var _TaskPropertiesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TaskPropertiesMap",
-}, smithy.ShapeTypeMap, 2)
-var _TaskPropertiesMap_key *smithy.Schema
-
-var _TaskPropertiesMap_value *smithy.Schema
-
-var _Tasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Tasks",
-}, smithy.ShapeTypeList, 1)
-var _Tasks_member *smithy.Schema
-
-var TaskType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TaskType",
-}, smithy.ShapeTypeEnum, 10)
-var TaskType_ARITHMETIC *smithy.Schema
-
-var TaskType_FILTER *smithy.Schema
-
-var TaskType_MAP *smithy.Schema
-
-var TaskType_MAP_ALL *smithy.Schema
-
-var TaskType_MASK *smithy.Schema
-
-var TaskType_MERGE *smithy.Schema
-
-var TaskType_PASSTHROUGH *smithy.Schema
-
-var TaskType_TRUNCATE *smithy.Schema
-
-var TaskType_VALIDATE *smithy.Schema
-
-var TaskType_PARTITION *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _Timezone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Timezone",
-}, smithy.ShapeTypeString, 0)
-
-var _TokenUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TokenUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _TokenUrlCustomProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TokenUrlCustomProperties",
-}, smithy.ShapeTypeMap, 2)
-var _TokenUrlCustomProperties_key *smithy.Schema
-
-var _TokenUrlCustomProperties_value *smithy.Schema
-
-var _TokenUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TokenUrlList",
-}, smithy.ShapeTypeList, 1)
-var _TokenUrlList_member *smithy.Schema
-
-var TrendmicroConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TrendmicroConnectorOperator",
-}, smithy.ShapeTypeEnum, 14)
-var TrendmicroConnectorOperator_PROJECTION *smithy.Schema
-
-var TrendmicroConnectorOperator_EQUAL_TO *smithy.Schema
-
-var TrendmicroConnectorOperator_ADDITION *smithy.Schema
-
-var TrendmicroConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var TrendmicroConnectorOperator_DIVISION *smithy.Schema
-
-var TrendmicroConnectorOperator_SUBTRACTION *smithy.Schema
-
-var TrendmicroConnectorOperator_MASK_ALL *smithy.Schema
-
-var TrendmicroConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var TrendmicroConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var TrendmicroConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var TrendmicroConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var TrendmicroConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var TrendmicroConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var TrendmicroConnectorOperator_NO_OP *smithy.Schema
-
-var TrendmicroConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TrendmicroConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 1)
-var TrendmicroConnectorProfileCredentials_apiSecretKey *smithy.Schema
-
-var TrendmicroConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TrendmicroConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 0)
-
-var TrendmicroMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TrendmicroMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var TrendmicroSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TrendmicroSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var TrendmicroSourceProperties_object *smithy.Schema
-
-var TriggerConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TriggerConfig",
-}, smithy.ShapeTypeStructure, 2)
-var TriggerConfig_triggerType *smithy.Schema
-
-var TriggerConfig_triggerProperties *smithy.Schema
-
-var TriggerProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TriggerProperties",
-}, smithy.ShapeTypeStructure, 1)
-var TriggerProperties_Scheduled *smithy.Schema
-
-var TriggerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TriggerType",
-}, smithy.ShapeTypeEnum, 3)
-var TriggerType_SCHEDULED *smithy.Schema
-
-var TriggerType_EVENT *smithy.Schema
-
-var TriggerType_ONDEMAND *smithy.Schema
-
-var _TriggerTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TriggerTypeList",
-}, smithy.ShapeTypeList, 1)
-var _TriggerTypeList_member *smithy.Schema
-
-var UnsupportedOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UnsupportedOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedOperationException_message *smithy.Schema
-
-var _UpdatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdatedBy",
-}, smithy.ShapeTypeString, 0)
-
-var _UpsolverBucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpsolverBucketName",
-}, smithy.ShapeTypeString, 0)
-
-var UpsolverDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpsolverDestinationProperties",
-}, smithy.ShapeTypeStructure, 3)
-var UpsolverDestinationProperties_bucketName *smithy.Schema
-
-var UpsolverDestinationProperties_bucketPrefix *smithy.Schema
-
-var UpsolverDestinationProperties_s3OutputFormatConfig *smithy.Schema
-
-var UpsolverMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpsolverMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpsolverS3OutputFormatConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpsolverS3OutputFormatConfig",
-}, smithy.ShapeTypeStructure, 3)
-var UpsolverS3OutputFormatConfig_fileType *smithy.Schema
-
-var UpsolverS3OutputFormatConfig_prefixConfig *smithy.Schema
-
-var UpsolverS3OutputFormatConfig_aggregationConfig *smithy.Schema
-
-var _Username = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Username",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var VeevaConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "VeevaConnectorOperator",
-}, smithy.ShapeTypeEnum, 21)
-var VeevaConnectorOperator_PROJECTION *smithy.Schema
-
-var VeevaConnectorOperator_LESS_THAN *smithy.Schema
-
-var VeevaConnectorOperator_GREATER_THAN *smithy.Schema
-
-var VeevaConnectorOperator_CONTAINS *smithy.Schema
-
-var VeevaConnectorOperator_BETWEEN *smithy.Schema
-
-var VeevaConnectorOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var VeevaConnectorOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var VeevaConnectorOperator_EQUAL_TO *smithy.Schema
-
-var VeevaConnectorOperator_NOT_EQUAL_TO *smithy.Schema
-
-var VeevaConnectorOperator_ADDITION *smithy.Schema
-
-var VeevaConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var VeevaConnectorOperator_DIVISION *smithy.Schema
-
-var VeevaConnectorOperator_SUBTRACTION *smithy.Schema
-
-var VeevaConnectorOperator_MASK_ALL *smithy.Schema
-
-var VeevaConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var VeevaConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var VeevaConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var VeevaConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var VeevaConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var VeevaConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var VeevaConnectorOperator_NO_OP *smithy.Schema
-
-var VeevaConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "VeevaConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var VeevaConnectorProfileCredentials_username *smithy.Schema
-
-var VeevaConnectorProfileCredentials_password *smithy.Schema
-
-var VeevaConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "VeevaConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var VeevaConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var VeevaMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "VeevaMetadata",
-}, smithy.ShapeTypeStructure, 0)
-
-var VeevaSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "VeevaSourceProperties",
-}, smithy.ShapeTypeStructure, 5)
-var VeevaSourceProperties_object *smithy.Schema
-
-var VeevaSourceProperties_documentType *smithy.Schema
-
-var VeevaSourceProperties_includeSourceFiles *smithy.Schema
-
-var VeevaSourceProperties_includeRenditions *smithy.Schema
-
-var VeevaSourceProperties_includeAllVersions *smithy.Schema
-
-var _Warehouse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "Warehouse",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkgroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "WorkgroupName",
-}, smithy.ShapeTypeString, 0)
-
-var WriteOperationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "WriteOperationType",
-}, smithy.ShapeTypeEnum, 4)
-var WriteOperationType_INSERT *smithy.Schema
-
-var WriteOperationType_UPSERT *smithy.Schema
-
-var WriteOperationType_UPDATE *smithy.Schema
-
-var WriteOperationType_DELETE *smithy.Schema
-
-var ZendeskConnectorOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskConnectorOperator",
-}, smithy.ShapeTypeEnum, 14)
-var ZendeskConnectorOperator_PROJECTION *smithy.Schema
-
-var ZendeskConnectorOperator_GREATER_THAN *smithy.Schema
-
-var ZendeskConnectorOperator_ADDITION *smithy.Schema
-
-var ZendeskConnectorOperator_MULTIPLICATION *smithy.Schema
-
-var ZendeskConnectorOperator_DIVISION *smithy.Schema
-
-var ZendeskConnectorOperator_SUBTRACTION *smithy.Schema
-
-var ZendeskConnectorOperator_MASK_ALL *smithy.Schema
-
-var ZendeskConnectorOperator_MASK_FIRST_N *smithy.Schema
-
-var ZendeskConnectorOperator_MASK_LAST_N *smithy.Schema
-
-var ZendeskConnectorOperator_VALIDATE_NON_NULL *smithy.Schema
-
-var ZendeskConnectorOperator_VALIDATE_NON_ZERO *smithy.Schema
-
-var ZendeskConnectorOperator_VALIDATE_NON_NEGATIVE *smithy.Schema
-
-var ZendeskConnectorOperator_VALIDATE_NUMERIC *smithy.Schema
-
-var ZendeskConnectorOperator_NO_OP *smithy.Schema
-
-var ZendeskConnectorProfileCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskConnectorProfileCredentials",
-}, smithy.ShapeTypeStructure, 4)
-var ZendeskConnectorProfileCredentials_clientId *smithy.Schema
-
-var ZendeskConnectorProfileCredentials_clientSecret *smithy.Schema
-
-var ZendeskConnectorProfileCredentials_accessToken *smithy.Schema
-
-var ZendeskConnectorProfileCredentials_oAuthRequest *smithy.Schema
-
-var ZendeskConnectorProfileProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskConnectorProfileProperties",
-}, smithy.ShapeTypeStructure, 1)
-var ZendeskConnectorProfileProperties_instanceUrl *smithy.Schema
-
-var ZendeskDestinationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskDestinationProperties",
-}, smithy.ShapeTypeStructure, 4)
-var ZendeskDestinationProperties_object *smithy.Schema
-
-var ZendeskDestinationProperties_idFieldNames *smithy.Schema
-
-var ZendeskDestinationProperties_errorHandlingConfig *smithy.Schema
-
-var ZendeskDestinationProperties_writeOperationType *smithy.Schema
-
-var ZendeskMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var ZendeskMetadata_oAuthScopes *smithy.Schema
-
-var ZendeskSourceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ZendeskSourceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var ZendeskSourceProperties_object *smithy.Schema
-
-var CancelFlowExecutionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CancelFlowExecutionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CancelFlowExecutionsRequest_flowName *smithy.Schema
-
-var CancelFlowExecutionsRequest_executionIds *smithy.Schema
-
-var CancelFlowExecutionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CancelFlowExecutionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CancelFlowExecutionsResponse_invalidExecutions *smithy.Schema
-
-var CreateConnectorProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateConnectorProfileRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateConnectorProfileRequest_connectorProfileName *smithy.Schema
-
-var CreateConnectorProfileRequest_kmsArn *smithy.Schema
-
-var CreateConnectorProfileRequest_connectorType *smithy.Schema
-
-var CreateConnectorProfileRequest_connectorLabel *smithy.Schema
-
-var CreateConnectorProfileRequest_connectionMode *smithy.Schema
-
-var CreateConnectorProfileRequest_connectorProfileConfig *smithy.Schema
-
-var CreateConnectorProfileRequest_clientToken *smithy.Schema
-
-var CreateConnectorProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateConnectorProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConnectorProfileResponse_connectorProfileArn *smithy.Schema
-
-var CreateFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateFlowRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateFlowRequest_flowName *smithy.Schema
-
-var CreateFlowRequest_description *smithy.Schema
-
-var CreateFlowRequest_kmsArn *smithy.Schema
-
-var CreateFlowRequest_triggerConfig *smithy.Schema
-
-var CreateFlowRequest_sourceFlowConfig *smithy.Schema
-
-var CreateFlowRequest_destinationFlowConfigList *smithy.Schema
-
-var CreateFlowRequest_tasks *smithy.Schema
-
-var CreateFlowRequest_tags *smithy.Schema
-
-var CreateFlowRequest_metadataCatalogConfig *smithy.Schema
-
-var CreateFlowRequest_clientToken *smithy.Schema
-
-var CreateFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "CreateFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFlowResponse_flowArn *smithy.Schema
-
-var CreateFlowResponse_flowStatus *smithy.Schema
-
-var DeleteConnectorProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteConnectorProfileRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConnectorProfileRequest_connectorProfileName *smithy.Schema
-
-var DeleteConnectorProfileRequest_forceDelete *smithy.Schema
-
-var DeleteConnectorProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteConnectorProfileResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteFlowRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFlowRequest_flowName *smithy.Schema
-
-var DeleteFlowRequest_forceDelete *smithy.Schema
-
-var DeleteFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DeleteFlowResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeConnectorEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorEntityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeConnectorEntityRequest_connectorEntityName *smithy.Schema
-
-var DescribeConnectorEntityRequest_connectorType *smithy.Schema
-
-var DescribeConnectorEntityRequest_connectorProfileName *smithy.Schema
-
-var DescribeConnectorEntityRequest_apiVersion *smithy.Schema
-
-var DescribeConnectorEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorEntityResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConnectorEntityResponse_connectorEntityFields *smithy.Schema
-
-var DescribeConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeConnectorRequest_connectorType *smithy.Schema
-
-var DescribeConnectorRequest_connectorLabel *smithy.Schema
-
-var DescribeConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConnectorResponse_connectorConfiguration *smithy.Schema
-
-var DescribeConnectorProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorProfilesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeConnectorProfilesRequest_connectorProfileNames *smithy.Schema
-
-var DescribeConnectorProfilesRequest_connectorType *smithy.Schema
-
-var DescribeConnectorProfilesRequest_connectorLabel *smithy.Schema
-
-var DescribeConnectorProfilesRequest_maxResults *smithy.Schema
-
-var DescribeConnectorProfilesRequest_nextToken *smithy.Schema
-
-var DescribeConnectorProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeConnectorProfilesResponse_connectorProfileDetails *smithy.Schema
-
-var DescribeConnectorProfilesResponse_nextToken *smithy.Schema
-
-var DescribeConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeConnectorsRequest_connectorTypes *smithy.Schema
-
-var DescribeConnectorsRequest_maxResults *smithy.Schema
-
-var DescribeConnectorsRequest_nextToken *smithy.Schema
-
-var DescribeConnectorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeConnectorsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeConnectorsResponse_connectorConfigurations *smithy.Schema
-
-var DescribeConnectorsResponse_connectors *smithy.Schema
-
-var DescribeConnectorsResponse_nextToken *smithy.Schema
-
-var DescribeFlowExecutionRecordsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlowExecutionRecordsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeFlowExecutionRecordsRequest_flowName *smithy.Schema
-
-var DescribeFlowExecutionRecordsRequest_maxResults *smithy.Schema
-
-var DescribeFlowExecutionRecordsRequest_nextToken *smithy.Schema
-
-var DescribeFlowExecutionRecordsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlowExecutionRecordsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFlowExecutionRecordsResponse_flowExecutions *smithy.Schema
-
-var DescribeFlowExecutionRecordsResponse_nextToken *smithy.Schema
-
-var DescribeFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlowRequest_flowName *smithy.Schema
-
-var DescribeFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "DescribeFlowResponse",
-}, smithy.ShapeTypeStructure, 19)
-var DescribeFlowResponse_flowArn *smithy.Schema
-
-var DescribeFlowResponse_description *smithy.Schema
-
-var DescribeFlowResponse_flowName *smithy.Schema
-
-var DescribeFlowResponse_kmsArn *smithy.Schema
-
-var DescribeFlowResponse_flowStatus *smithy.Schema
-
-var DescribeFlowResponse_flowStatusMessage *smithy.Schema
-
-var DescribeFlowResponse_sourceFlowConfig *smithy.Schema
-
-var DescribeFlowResponse_destinationFlowConfigList *smithy.Schema
-
-var DescribeFlowResponse_lastRunExecutionDetails *smithy.Schema
-
-var DescribeFlowResponse_triggerConfig *smithy.Schema
-
-var DescribeFlowResponse_tasks *smithy.Schema
-
-var DescribeFlowResponse_createdAt *smithy.Schema
-
-var DescribeFlowResponse_lastUpdatedAt *smithy.Schema
-
-var DescribeFlowResponse_createdBy *smithy.Schema
-
-var DescribeFlowResponse_lastUpdatedBy *smithy.Schema
-
-var DescribeFlowResponse_tags *smithy.Schema
-
-var DescribeFlowResponse_metadataCatalogConfig *smithy.Schema
-
-var DescribeFlowResponse_lastRunMetadataCatalogDetails *smithy.Schema
-
-var DescribeFlowResponse_schemaVersion *smithy.Schema
-
-var ListConnectorEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectorEntitiesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListConnectorEntitiesRequest_connectorProfileName *smithy.Schema
-
-var ListConnectorEntitiesRequest_connectorType *smithy.Schema
-
-var ListConnectorEntitiesRequest_entitiesPath *smithy.Schema
-
-var ListConnectorEntitiesRequest_apiVersion *smithy.Schema
-
-var ListConnectorEntitiesRequest_maxResults *smithy.Schema
-
-var ListConnectorEntitiesRequest_nextToken *smithy.Schema
-
-var ListConnectorEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectorEntitiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorEntitiesResponse_connectorEntityMap *smithy.Schema
-
-var ListConnectorEntitiesResponse_nextToken *smithy.Schema
-
-var ListConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorsRequest_maxResults *smithy.Schema
-
-var ListConnectorsRequest_nextToken *smithy.Schema
-
-var ListConnectorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListConnectorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorsResponse_connectors *smithy.Schema
-
-var ListConnectorsResponse_nextToken *smithy.Schema
-
-var ListFlowsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListFlowsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowsRequest_maxResults *smithy.Schema
-
-var ListFlowsRequest_nextToken *smithy.Schema
-
-var ListFlowsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListFlowsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlowsResponse_flows *smithy.Schema
-
-var ListFlowsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var RegisterConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegisterConnectorRequest",
-}, smithy.ShapeTypeStructure, 5)
-var RegisterConnectorRequest_connectorLabel *smithy.Schema
-
-var RegisterConnectorRequest_description *smithy.Schema
-
-var RegisterConnectorRequest_connectorProvisioningType *smithy.Schema
-
-var RegisterConnectorRequest_connectorProvisioningConfig *smithy.Schema
-
-var RegisterConnectorRequest_clientToken *smithy.Schema
-
-var RegisterConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "RegisterConnectorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterConnectorResponse_connectorArn *smithy.Schema
-
-var ResetConnectorMetadataCacheRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ResetConnectorMetadataCacheRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ResetConnectorMetadataCacheRequest_connectorProfileName *smithy.Schema
-
-var ResetConnectorMetadataCacheRequest_connectorType *smithy.Schema
-
-var ResetConnectorMetadataCacheRequest_connectorEntityName *smithy.Schema
-
-var ResetConnectorMetadataCacheRequest_entitiesPath *smithy.Schema
-
-var ResetConnectorMetadataCacheRequest_apiVersion *smithy.Schema
-
-var ResetConnectorMetadataCacheResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "ResetConnectorMetadataCacheResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StartFlowRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartFlowRequest_flowName *smithy.Schema
-
-var StartFlowRequest_clientToken *smithy.Schema
-
-var StartFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StartFlowResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartFlowResponse_flowArn *smithy.Schema
-
-var StartFlowResponse_flowStatus *smithy.Schema
-
-var StartFlowResponse_executionId *smithy.Schema
-
-var StopFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StopFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopFlowRequest_flowName *smithy.Schema
-
-var StopFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "StopFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopFlowResponse_flowArn *smithy.Schema
-
-var StopFlowResponse_flowStatus *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UnregisterConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UnregisterConnectorRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UnregisterConnectorRequest_connectorLabel *smithy.Schema
-
-var UnregisterConnectorRequest_forceDelete *smithy.Schema
-
-var UnregisterConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UnregisterConnectorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateConnectorProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorProfileRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConnectorProfileRequest_connectorProfileName *smithy.Schema
-
-var UpdateConnectorProfileRequest_connectionMode *smithy.Schema
-
-var UpdateConnectorProfileRequest_connectorProfileConfig *smithy.Schema
-
-var UpdateConnectorProfileRequest_clientToken *smithy.Schema
-
-var UpdateConnectorProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConnectorProfileResponse_connectorProfileArn *smithy.Schema
-
-var UpdateConnectorRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorRegistrationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConnectorRegistrationRequest_connectorLabel *smithy.Schema
-
-var UpdateConnectorRegistrationRequest_description *smithy.Schema
-
-var UpdateConnectorRegistrationRequest_connectorProvisioningConfig *smithy.Schema
-
-var UpdateConnectorRegistrationRequest_clientToken *smithy.Schema
-
-var UpdateConnectorRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateConnectorRegistrationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConnectorRegistrationResponse_connectorArn *smithy.Schema
-
-var UpdateFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateFlowRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateFlowRequest_flowName *smithy.Schema
-
-var UpdateFlowRequest_description *smithy.Schema
-
-var UpdateFlowRequest_triggerConfig *smithy.Schema
-
-var UpdateFlowRequest_sourceFlowConfig *smithy.Schema
-
-var UpdateFlowRequest_destinationFlowConfigList *smithy.Schema
-
-var UpdateFlowRequest_tasks *smithy.Schema
-
-var UpdateFlowRequest_metadataCatalogConfig *smithy.Schema
-
-var UpdateFlowRequest_clientToken *smithy.Schema
-
-var UpdateFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appflow",
-	Name:      "UpdateFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFlowResponse_flowStatus *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	AggregationType_NONE = AggregationType.AddMember("NONE", smithyprelude.Unit)
-
-	AggregationType_SINGLE_FILE = AggregationType.AddMember("SINGLE_FILE", smithyprelude.Unit)
-
-	AggregationConfig_aggregationType = AggregationConfig.AddMember("aggregationType", AggregationType)
-
-	AggregationConfig_targetFileSize = AggregationConfig.AddMember("targetFileSize", _Long)
-
-	AmplitudeConnectorOperator_BETWEEN = AmplitudeConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	AmplitudeConnectorProfileCredentials_apiKey = AmplitudeConnectorProfileCredentials.AddMember("apiKey", _ApiKey)
-
-	AmplitudeConnectorProfileCredentials_secretKey = AmplitudeConnectorProfileCredentials.AddMember("secretKey", _SecretKey)
-
-	AmplitudeSourceProperties_object = AmplitudeSourceProperties.AddMember("object", _Object)
-
-	ApiKeyCredentials_apiKey = ApiKeyCredentials.AddMember("apiKey", _ApiKey)
-
-	ApiKeyCredentials_apiSecretKey = ApiKeyCredentials.AddMember("apiSecretKey", _ApiSecretKey)
-
-	_AuthCodeUrlList_member = _AuthCodeUrlList.AddMember("member", _AuthCodeUrl)
-
-	_OAuthScopeList_member = _OAuthScopeList.AddMember("member", _OAuthScope)
-
-	_TokenUrlList_member = _TokenUrlList.AddMember("member", _TokenUrl)
-
-	OAuth2GrantType_CLIENT_CREDENTIALS = OAuth2GrantType.AddMember("CLIENT_CREDENTIALS", smithyprelude.Unit)
-
-	OAuth2GrantType_AUTHORIZATION_CODE = OAuth2GrantType.AddMember("AUTHORIZATION_CODE", smithyprelude.Unit)
-
-	OAuth2GrantType_JWT_BEARER = OAuth2GrantType.AddMember("JWT_BEARER", smithyprelude.Unit)
-
-	_OAuth2GrantTypeSupportedList_member = _OAuth2GrantTypeSupportedList.AddMember("member", OAuth2GrantType)
-
-	_ConnectorSuppliedValueList_member = _ConnectorSuppliedValueList.AddMember("member", _ConnectorSuppliedValue)
-
-	OAuth2CustomPropType_TOKEN_URL = OAuth2CustomPropType.AddMember("TOKEN_URL", smithyprelude.Unit)
-
-	OAuth2CustomPropType_AUTH_URL = OAuth2CustomPropType.AddMember("AUTH_URL", smithyprelude.Unit)
-
-	OAuth2CustomParameter_key = OAuth2CustomParameter.AddMember("key", _Key)
-
-	OAuth2CustomParameter_isRequired = OAuth2CustomParameter.AddMember("isRequired", _Boolean)
-
-	OAuth2CustomParameter_label = OAuth2CustomParameter.AddMember("label", _Label)
-
-	OAuth2CustomParameter_description = OAuth2CustomParameter.AddMember("description", _Description)
-
-	OAuth2CustomParameter_isSensitiveField = OAuth2CustomParameter.AddMember("isSensitiveField", _Boolean)
-
-	OAuth2CustomParameter_connectorSuppliedValues = OAuth2CustomParameter.AddMember("connectorSuppliedValues", _ConnectorSuppliedValueList)
-
-	OAuth2CustomParameter_type = OAuth2CustomParameter.AddMember("type", OAuth2CustomPropType)
-
-	_OAuth2CustomPropertiesList_member = _OAuth2CustomPropertiesList.AddMember("member", OAuth2CustomParameter)
-
-	OAuth2Defaults_oauthScopes = OAuth2Defaults.AddMember("oauthScopes", _OAuthScopeList)
-
-	OAuth2Defaults_tokenUrls = OAuth2Defaults.AddMember("tokenUrls", _TokenUrlList)
-
-	OAuth2Defaults_authCodeUrls = OAuth2Defaults.AddMember("authCodeUrls", _AuthCodeUrlList)
-
-	OAuth2Defaults_oauth2GrantTypesSupported = OAuth2Defaults.AddMember("oauth2GrantTypesSupported", _OAuth2GrantTypeSupportedList)
-
-	OAuth2Defaults_oauth2CustomProperties = OAuth2Defaults.AddMember("oauth2CustomProperties", _OAuth2CustomPropertiesList)
-
-	AuthParameter_key = AuthParameter.AddMember("key", _Key)
-
-	AuthParameter_isRequired = AuthParameter.AddMember("isRequired", _Boolean)
-
-	AuthParameter_label = AuthParameter.AddMember("label", _Label)
-
-	AuthParameter_description = AuthParameter.AddMember("description", _Description)
-
-	AuthParameter_isSensitiveField = AuthParameter.AddMember("isSensitiveField", _Boolean)
-
-	AuthParameter_connectorSuppliedValues = AuthParameter.AddMember("connectorSuppliedValues", _ConnectorSuppliedValueList)
-
-	_AuthParameterList_member = _AuthParameterList.AddMember("member", AuthParameter)
-
-	CustomAuthConfig_customAuthenticationType = CustomAuthConfig.AddMember("customAuthenticationType", _CustomAuthenticationType)
-
-	CustomAuthConfig_authParameters = CustomAuthConfig.AddMember("authParameters", _AuthParameterList)
-
-	_CustomAuthConfigList_member = _CustomAuthConfigList.AddMember("member", CustomAuthConfig)
-
-	AuthenticationConfig_isBasicAuthSupported = AuthenticationConfig.AddMember("isBasicAuthSupported", _Boolean)
-
-	AuthenticationConfig_isApiKeyAuthSupported = AuthenticationConfig.AddMember("isApiKeyAuthSupported", _Boolean)
-
-	AuthenticationConfig_isOAuth2Supported = AuthenticationConfig.AddMember("isOAuth2Supported", _Boolean)
-
-	AuthenticationConfig_isCustomAuthSupported = AuthenticationConfig.AddMember("isCustomAuthSupported", _Boolean)
-
-	AuthenticationConfig_oAuth2Defaults = AuthenticationConfig.AddMember("oAuth2Defaults", OAuth2Defaults)
-
-	AuthenticationConfig_customAuthConfigs = AuthenticationConfig.AddMember("customAuthConfigs", _CustomAuthConfigList)
-
-	AuthenticationType_OAUTH2 = AuthenticationType.AddMember("OAUTH2", smithyprelude.Unit)
-
-	AuthenticationType_APIKEY = AuthenticationType.AddMember("APIKEY", smithyprelude.Unit)
-
-	AuthenticationType_BASIC = AuthenticationType.AddMember("BASIC", smithyprelude.Unit)
-
-	AuthenticationType_CUSTOM = AuthenticationType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	BasicAuthCredentials_username = BasicAuthCredentials.AddMember("username", _Username)
-
-	BasicAuthCredentials_password = BasicAuthCredentials.AddMember("password", _Password)
-
-	CatalogType_GLUE = CatalogType.AddMember("GLUE", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	ConnectionMode_PUBLIC = ConnectionMode.AddMember("PUBLIC", smithyprelude.Unit)
-
-	ConnectionMode_PRIVATE = ConnectionMode.AddMember("PRIVATE", smithyprelude.Unit)
-
-	ConnectorAuthenticationException_message = ConnectorAuthenticationException.AddMember("message", _ErrorMessage)
-
-	ConnectorType_SALESFORCE = ConnectorType.AddMember("SALESFORCE", smithyprelude.Unit)
-
-	ConnectorType_SINGULAR = ConnectorType.AddMember("SINGULAR", smithyprelude.Unit)
-
-	ConnectorType_SLACK = ConnectorType.AddMember("SLACK", smithyprelude.Unit)
-
-	ConnectorType_REDSHIFT = ConnectorType.AddMember("REDSHIFT", smithyprelude.Unit)
-
-	ConnectorType_S3 = ConnectorType.AddMember("S3", smithyprelude.Unit)
-
-	ConnectorType_MARKETO = ConnectorType.AddMember("MARKETO", smithyprelude.Unit)
-
-	ConnectorType_GOOGLEANALYTICS = ConnectorType.AddMember("GOOGLEANALYTICS", smithyprelude.Unit)
-
-	ConnectorType_ZENDESK = ConnectorType.AddMember("ZENDESK", smithyprelude.Unit)
-
-	ConnectorType_SERVICENOW = ConnectorType.AddMember("SERVICENOW", smithyprelude.Unit)
-
-	ConnectorType_DATADOG = ConnectorType.AddMember("DATADOG", smithyprelude.Unit)
-
-	ConnectorType_TRENDMICRO = ConnectorType.AddMember("TRENDMICRO", smithyprelude.Unit)
-
-	ConnectorType_SNOWFLAKE = ConnectorType.AddMember("SNOWFLAKE", smithyprelude.Unit)
-
-	ConnectorType_DYNATRACE = ConnectorType.AddMember("DYNATRACE", smithyprelude.Unit)
-
-	ConnectorType_INFORNEXUS = ConnectorType.AddMember("INFORNEXUS", smithyprelude.Unit)
-
-	ConnectorType_AMPLITUDE = ConnectorType.AddMember("AMPLITUDE", smithyprelude.Unit)
-
-	ConnectorType_VEEVA = ConnectorType.AddMember("VEEVA", smithyprelude.Unit)
-
-	ConnectorType_EVENTBRIDGE = ConnectorType.AddMember("EVENTBRIDGE", smithyprelude.Unit)
-
-	ConnectorType_LOOKOUTMETRICS = ConnectorType.AddMember("LOOKOUTMETRICS", smithyprelude.Unit)
-
-	ConnectorType_UPSOLVER = ConnectorType.AddMember("UPSOLVER", smithyprelude.Unit)
-
-	ConnectorType_HONEYCODE = ConnectorType.AddMember("HONEYCODE", smithyprelude.Unit)
-
-	ConnectorType_CUSTOMERPROFILES = ConnectorType.AddMember("CUSTOMERPROFILES", smithyprelude.Unit)
-
-	ConnectorType_SAPODATA = ConnectorType.AddMember("SAPODATA", smithyprelude.Unit)
-
-	ConnectorType_CUSTOMCONNECTOR = ConnectorType.AddMember("CUSTOMCONNECTOR", smithyprelude.Unit)
-
-	ConnectorType_PARDOT = ConnectorType.AddMember("PARDOT", smithyprelude.Unit)
-
-	_ConnectorTypeList_member = _ConnectorTypeList.AddMember("member", ConnectorType)
-
-	ScheduleFrequencyType_BYMINUTE = ScheduleFrequencyType.AddMember("BYMINUTE", smithyprelude.Unit)
-
-	ScheduleFrequencyType_HOURLY = ScheduleFrequencyType.AddMember("HOURLY", smithyprelude.Unit)
-
-	ScheduleFrequencyType_DAILY = ScheduleFrequencyType.AddMember("DAILY", smithyprelude.Unit)
-
-	ScheduleFrequencyType_WEEKLY = ScheduleFrequencyType.AddMember("WEEKLY", smithyprelude.Unit)
-
-	ScheduleFrequencyType_MONTHLY = ScheduleFrequencyType.AddMember("MONTHLY", smithyprelude.Unit)
-
-	ScheduleFrequencyType_ONCE = ScheduleFrequencyType.AddMember("ONCE", smithyprelude.Unit)
-
-	_SchedulingFrequencyTypeList_member = _SchedulingFrequencyTypeList.AddMember("member", ScheduleFrequencyType)
-
-	TriggerType_SCHEDULED = TriggerType.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	TriggerType_EVENT = TriggerType.AddMember("EVENT", smithyprelude.Unit)
-
-	TriggerType_ONDEMAND = TriggerType.AddMember("ONDEMAND", smithyprelude.Unit)
-
-	_TriggerTypeList_member = _TriggerTypeList.AddMember("member", TriggerType)
-
-	GoogleAnalyticsMetadata_oAuthScopes = GoogleAnalyticsMetadata.AddMember("oAuthScopes", _OAuthScopeList)
-
-	SalesforceDataTransferApi_AUTOMATIC = SalesforceDataTransferApi.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	SalesforceDataTransferApi_BULKV2 = SalesforceDataTransferApi.AddMember("BULKV2", smithyprelude.Unit)
-
-	SalesforceDataTransferApi_REST_SYNC = SalesforceDataTransferApi.AddMember("REST_SYNC", smithyprelude.Unit)
-
-	_SalesforceDataTransferApiList_member = _SalesforceDataTransferApiList.AddMember("member", SalesforceDataTransferApi)
-
-	SalesforceMetadata_oAuthScopes = SalesforceMetadata.AddMember("oAuthScopes", _OAuthScopeList)
-
-	SalesforceMetadata_dataTransferApis = SalesforceMetadata.AddMember("dataTransferApis", _SalesforceDataTransferApiList)
-
-	SalesforceMetadata_oauth2GrantTypesSupported = SalesforceMetadata.AddMember("oauth2GrantTypesSupported", _OAuth2GrantTypeSupportedList)
-
-	SlackMetadata_oAuthScopes = SlackMetadata.AddMember("oAuthScopes", _OAuthScopeList)
-
-	_RegionList_member = _RegionList.AddMember("member", _Region)
-
-	SnowflakeMetadata_supportedRegions = SnowflakeMetadata.AddMember("supportedRegions", _RegionList)
-
-	ZendeskMetadata_oAuthScopes = ZendeskMetadata.AddMember("oAuthScopes", _OAuthScopeList)
-
-	HoneycodeMetadata_oAuthScopes = HoneycodeMetadata.AddMember("oAuthScopes", _OAuthScopeList)
-
-	ConnectorMetadata_Amplitude = ConnectorMetadata.AddMember("Amplitude", AmplitudeMetadata)
-
-	ConnectorMetadata_Datadog = ConnectorMetadata.AddMember("Datadog", DatadogMetadata)
-
-	ConnectorMetadata_Dynatrace = ConnectorMetadata.AddMember("Dynatrace", DynatraceMetadata)
-
-	ConnectorMetadata_GoogleAnalytics = ConnectorMetadata.AddMember("GoogleAnalytics", GoogleAnalyticsMetadata)
-
-	ConnectorMetadata_InforNexus = ConnectorMetadata.AddMember("InforNexus", InforNexusMetadata)
-
-	ConnectorMetadata_Marketo = ConnectorMetadata.AddMember("Marketo", MarketoMetadata)
-
-	ConnectorMetadata_Redshift = ConnectorMetadata.AddMember("Redshift", RedshiftMetadata)
-
-	ConnectorMetadata_S3 = ConnectorMetadata.AddMember("S3", S3Metadata)
-
-	ConnectorMetadata_Salesforce = ConnectorMetadata.AddMember("Salesforce", SalesforceMetadata)
-
-	ConnectorMetadata_ServiceNow = ConnectorMetadata.AddMember("ServiceNow", ServiceNowMetadata)
-
-	ConnectorMetadata_Singular = ConnectorMetadata.AddMember("Singular", SingularMetadata)
-
-	ConnectorMetadata_Slack = ConnectorMetadata.AddMember("Slack", SlackMetadata)
-
-	ConnectorMetadata_Snowflake = ConnectorMetadata.AddMember("Snowflake", SnowflakeMetadata)
-
-	ConnectorMetadata_Trendmicro = ConnectorMetadata.AddMember("Trendmicro", TrendmicroMetadata)
-
-	ConnectorMetadata_Veeva = ConnectorMetadata.AddMember("Veeva", VeevaMetadata)
-
-	ConnectorMetadata_Zendesk = ConnectorMetadata.AddMember("Zendesk", ZendeskMetadata)
-
-	ConnectorMetadata_EventBridge = ConnectorMetadata.AddMember("EventBridge", EventBridgeMetadata)
-
-	ConnectorMetadata_Upsolver = ConnectorMetadata.AddMember("Upsolver", UpsolverMetadata)
-
-	ConnectorMetadata_CustomerProfiles = ConnectorMetadata.AddMember("CustomerProfiles", CustomerProfilesMetadata)
-
-	ConnectorMetadata_Honeycode = ConnectorMetadata.AddMember("Honeycode", HoneycodeMetadata)
-
-	ConnectorMetadata_SAPOData = ConnectorMetadata.AddMember("SAPOData", SAPODataMetadata)
-
-	ConnectorMetadata_Pardot = ConnectorMetadata.AddMember("Pardot", PardotMetadata)
-
-	_ConnectorModeList_member = _ConnectorModeList.AddMember("member", _ConnectorMode)
-
-	_ConnectorSuppliedValueOptionList_member = _ConnectorSuppliedValueOptionList.AddMember("member", _ConnectorSuppliedValue)
-
-	ConnectorRuntimeSetting_key = ConnectorRuntimeSetting.AddMember("key", _Key)
-
-	ConnectorRuntimeSetting_dataType = ConnectorRuntimeSetting.AddMember("dataType", _ConnectorRuntimeSettingDataType)
-
-	ConnectorRuntimeSetting_isRequired = ConnectorRuntimeSetting.AddMember("isRequired", _Boolean)
-
-	ConnectorRuntimeSetting_label = ConnectorRuntimeSetting.AddMember("label", _Label)
-
-	ConnectorRuntimeSetting_description = ConnectorRuntimeSetting.AddMember("description", _Description)
-
-	ConnectorRuntimeSetting_scope = ConnectorRuntimeSetting.AddMember("scope", _ConnectorRuntimeSettingScope)
-
-	ConnectorRuntimeSetting_connectorSuppliedValueOptions = ConnectorRuntimeSetting.AddMember("connectorSuppliedValueOptions", _ConnectorSuppliedValueOptionList)
-
-	_ConnectorRuntimeSettingList_member = _ConnectorRuntimeSettingList.AddMember("member", ConnectorRuntimeSetting)
-
-	_SupportedApiVersionList_member = _SupportedApiVersionList.AddMember("member", _SupportedApiVersion)
-
-	Operators_PROJECTION = Operators.AddMember("PROJECTION", smithyprelude.Unit)
-
-	Operators_LESS_THAN = Operators.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	Operators_GREATER_THAN = Operators.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	Operators_CONTAINS = Operators.AddMember("CONTAINS", smithyprelude.Unit)
-
-	Operators_BETWEEN = Operators.AddMember("BETWEEN", smithyprelude.Unit)
-
-	Operators_LESS_THAN_OR_EQUAL_TO = Operators.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	Operators_GREATER_THAN_OR_EQUAL_TO = Operators.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	Operators_EQUAL_TO = Operators.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	Operators_NOT_EQUAL_TO = Operators.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	Operators_ADDITION = Operators.AddMember("ADDITION", smithyprelude.Unit)
-
-	Operators_MULTIPLICATION = Operators.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	Operators_DIVISION = Operators.AddMember("DIVISION", smithyprelude.Unit)
-
-	Operators_SUBTRACTION = Operators.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	Operators_MASK_ALL = Operators.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	Operators_MASK_FIRST_N = Operators.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	Operators_MASK_LAST_N = Operators.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	Operators_VALIDATE_NON_NULL = Operators.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	Operators_VALIDATE_NON_ZERO = Operators.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	Operators_VALIDATE_NON_NEGATIVE = Operators.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	Operators_VALIDATE_NUMERIC = Operators.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	Operators_NO_OP = Operators.AddMember("NO_OP", smithyprelude.Unit)
-
-	_SupportedOperatorList_member = _SupportedOperatorList.AddMember("member", Operators)
-
-	WriteOperationType_INSERT = WriteOperationType.AddMember("INSERT", smithyprelude.Unit)
-
-	WriteOperationType_UPSERT = WriteOperationType.AddMember("UPSERT", smithyprelude.Unit)
-
-	WriteOperationType_UPDATE = WriteOperationType.AddMember("UPDATE", smithyprelude.Unit)
-
-	WriteOperationType_DELETE = WriteOperationType.AddMember("DELETE", smithyprelude.Unit)
-
-	_SupportedWriteOperationList_member = _SupportedWriteOperationList.AddMember("member", WriteOperationType)
-
-	ConnectorProvisioningType_LAMBDA = ConnectorProvisioningType.AddMember("LAMBDA", smithyprelude.Unit)
-
-	LambdaConnectorProvisioningConfig_lambdaArn = LambdaConnectorProvisioningConfig.AddMember("lambdaArn", _ARN)
-
-	ConnectorProvisioningConfig_lambda = ConnectorProvisioningConfig.AddMember("lambda", LambdaConnectorProvisioningConfig)
-
-	SupportedDataTransferType_RECORD = SupportedDataTransferType.AddMember("RECORD", smithyprelude.Unit)
-
-	SupportedDataTransferType_FILE = SupportedDataTransferType.AddMember("FILE", smithyprelude.Unit)
-
-	_SupportedDataTransferTypeList_member = _SupportedDataTransferTypeList.AddMember("member", SupportedDataTransferType)
-
-	DataTransferApiType_SYNC = DataTransferApiType.AddMember("SYNC", smithyprelude.Unit)
-
-	DataTransferApiType_ASYNC = DataTransferApiType.AddMember("ASYNC", smithyprelude.Unit)
-
-	DataTransferApiType_AUTOMATIC = DataTransferApiType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	DataTransferApi_Name = DataTransferApi.AddMember("Name", _DataTransferApiTypeName)
-
-	DataTransferApi_Type = DataTransferApi.AddMember("Type", DataTransferApiType)
-
-	_SupportedDataTransferApis_member = _SupportedDataTransferApis.AddMember("member", DataTransferApi)
-
-	ConnectorConfiguration_canUseAsSource = ConnectorConfiguration.AddMember("canUseAsSource", _Boolean)
-
-	ConnectorConfiguration_canUseAsDestination = ConnectorConfiguration.AddMember("canUseAsDestination", _Boolean)
-
-	ConnectorConfiguration_supportedDestinationConnectors = ConnectorConfiguration.AddMember("supportedDestinationConnectors", _ConnectorTypeList)
-
-	ConnectorConfiguration_supportedSchedulingFrequencies = ConnectorConfiguration.AddMember("supportedSchedulingFrequencies", _SchedulingFrequencyTypeList)
-
-	ConnectorConfiguration_isPrivateLinkEnabled = ConnectorConfiguration.AddMember("isPrivateLinkEnabled", _Boolean)
-
-	ConnectorConfiguration_isPrivateLinkEndpointUrlRequired = ConnectorConfiguration.AddMember("isPrivateLinkEndpointUrlRequired", _Boolean)
-
-	ConnectorConfiguration_supportedTriggerTypes = ConnectorConfiguration.AddMember("supportedTriggerTypes", _TriggerTypeList)
-
-	ConnectorConfiguration_connectorMetadata = ConnectorConfiguration.AddMember("connectorMetadata", ConnectorMetadata)
-
-	ConnectorConfiguration_connectorType = ConnectorConfiguration.AddMember("connectorType", ConnectorType)
-
-	ConnectorConfiguration_connectorLabel = ConnectorConfiguration.AddMember("connectorLabel", _ConnectorLabel)
-
-	ConnectorConfiguration_connectorDescription = ConnectorConfiguration.AddMember("connectorDescription", _ConnectorDescription)
-
-	ConnectorConfiguration_connectorOwner = ConnectorConfiguration.AddMember("connectorOwner", _ConnectorOwner)
-
-	ConnectorConfiguration_connectorName = ConnectorConfiguration.AddMember("connectorName", _ConnectorName)
-
-	ConnectorConfiguration_connectorVersion = ConnectorConfiguration.AddMember("connectorVersion", _ConnectorVersion)
-
-	ConnectorConfiguration_connectorArn = ConnectorConfiguration.AddMember("connectorArn", _ARN)
-
-	ConnectorConfiguration_connectorModes = ConnectorConfiguration.AddMember("connectorModes", _ConnectorModeList)
-
-	ConnectorConfiguration_authenticationConfig = ConnectorConfiguration.AddMember("authenticationConfig", AuthenticationConfig)
-
-	ConnectorConfiguration_connectorRuntimeSettings = ConnectorConfiguration.AddMember("connectorRuntimeSettings", _ConnectorRuntimeSettingList)
-
-	ConnectorConfiguration_supportedApiVersions = ConnectorConfiguration.AddMember("supportedApiVersions", _SupportedApiVersionList)
-
-	ConnectorConfiguration_supportedOperators = ConnectorConfiguration.AddMember("supportedOperators", _SupportedOperatorList)
-
-	ConnectorConfiguration_supportedWriteOperations = ConnectorConfiguration.AddMember("supportedWriteOperations", _SupportedWriteOperationList)
-
-	ConnectorConfiguration_connectorProvisioningType = ConnectorConfiguration.AddMember("connectorProvisioningType", ConnectorProvisioningType)
-
-	ConnectorConfiguration_connectorProvisioningConfig = ConnectorConfiguration.AddMember("connectorProvisioningConfig", ConnectorProvisioningConfig)
-
-	ConnectorConfiguration_logoURL = ConnectorConfiguration.AddMember("logoURL", _LogoURL)
-
-	ConnectorConfiguration_registeredAt = ConnectorConfiguration.AddMember("registeredAt", _Date)
-
-	ConnectorConfiguration_registeredBy = ConnectorConfiguration.AddMember("registeredBy", _RegisteredBy)
-
-	ConnectorConfiguration_supportedDataTransferTypes = ConnectorConfiguration.AddMember("supportedDataTransferTypes", _SupportedDataTransferTypeList)
-
-	ConnectorConfiguration_supportedDataTransferApis = ConnectorConfiguration.AddMember("supportedDataTransferApis", _SupportedDataTransferApis)
-
-	_ConnectorConfigurationsMap_key = _ConnectorConfigurationsMap.AddMember("key", ConnectorType)
-
-	_ConnectorConfigurationsMap_value = _ConnectorConfigurationsMap.AddMember("value", ConnectorConfiguration)
-
-	ConnectorDetail_connectorDescription = ConnectorDetail.AddMember("connectorDescription", _ConnectorDescription)
-
-	ConnectorDetail_connectorName = ConnectorDetail.AddMember("connectorName", _ConnectorName)
-
-	ConnectorDetail_connectorOwner = ConnectorDetail.AddMember("connectorOwner", _ConnectorOwner)
-
-	ConnectorDetail_connectorVersion = ConnectorDetail.AddMember("connectorVersion", _ConnectorVersion)
-
-	ConnectorDetail_applicationType = ConnectorDetail.AddMember("applicationType", _ApplicationType)
-
-	ConnectorDetail_connectorType = ConnectorDetail.AddMember("connectorType", ConnectorType)
-
-	ConnectorDetail_connectorLabel = ConnectorDetail.AddMember("connectorLabel", _ConnectorLabel)
-
-	ConnectorDetail_registeredAt = ConnectorDetail.AddMember("registeredAt", _Date)
-
-	ConnectorDetail_registeredBy = ConnectorDetail.AddMember("registeredBy", _RegisteredBy)
-
-	ConnectorDetail_connectorProvisioningType = ConnectorDetail.AddMember("connectorProvisioningType", ConnectorProvisioningType)
-
-	ConnectorDetail_connectorModes = ConnectorDetail.AddMember("connectorModes", _ConnectorModeList)
-
-	ConnectorDetail_supportedDataTransferTypes = ConnectorDetail.AddMember("supportedDataTransferTypes", _SupportedDataTransferTypeList)
-
-	ConnectorEntity_name = ConnectorEntity.AddMember("name", _Name)
-
-	ConnectorEntity_label = ConnectorEntity.AddMember("label", _Label)
-
-	ConnectorEntity_hasNestedEntities = ConnectorEntity.AddMember("hasNestedEntities", _Boolean)
-
-	Operator_PROJECTION = Operator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	Operator_LESS_THAN = Operator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	Operator_GREATER_THAN = Operator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	Operator_CONTAINS = Operator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	Operator_BETWEEN = Operator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	Operator_LESS_THAN_OR_EQUAL_TO = Operator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	Operator_GREATER_THAN_OR_EQUAL_TO = Operator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	Operator_EQUAL_TO = Operator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	Operator_NOT_EQUAL_TO = Operator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	Operator_ADDITION = Operator.AddMember("ADDITION", smithyprelude.Unit)
-
-	Operator_MULTIPLICATION = Operator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	Operator_DIVISION = Operator.AddMember("DIVISION", smithyprelude.Unit)
-
-	Operator_SUBTRACTION = Operator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	Operator_MASK_ALL = Operator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	Operator_MASK_FIRST_N = Operator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	Operator_MASK_LAST_N = Operator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	Operator_VALIDATE_NON_NULL = Operator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	Operator_VALIDATE_NON_ZERO = Operator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	Operator_VALIDATE_NON_NEGATIVE = Operator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	Operator_VALIDATE_NUMERIC = Operator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	Operator_NO_OP = Operator.AddMember("NO_OP", smithyprelude.Unit)
-
-	_FilterOperatorList_member = _FilterOperatorList.AddMember("member", Operator)
-
-	_SupportedValueList_member = _SupportedValueList.AddMember("member", _Value)
-
-	Range_maximum = Range.AddMember("maximum", _Double)
-
-	Range_minimum = Range.AddMember("minimum", _Double)
-
-	FieldTypeDetails_fieldType = FieldTypeDetails.AddMember("fieldType", _FieldType)
-
-	FieldTypeDetails_filterOperators = FieldTypeDetails.AddMember("filterOperators", _FilterOperatorList)
-
-	FieldTypeDetails_supportedValues = FieldTypeDetails.AddMember("supportedValues", _SupportedValueList)
-
-	FieldTypeDetails_valueRegexPattern = FieldTypeDetails.AddMember("valueRegexPattern", _String)
-
-	FieldTypeDetails_supportedDateFormat = FieldTypeDetails.AddMember("supportedDateFormat", _String)
-
-	FieldTypeDetails_fieldValueRange = FieldTypeDetails.AddMember("fieldValueRange", Range)
-
-	FieldTypeDetails_fieldLengthRange = FieldTypeDetails.AddMember("fieldLengthRange", Range)
-
-	SupportedFieldTypeDetails_v1 = SupportedFieldTypeDetails.AddMember("v1", FieldTypeDetails)
-
-	SourceFieldProperties_isRetrievable = SourceFieldProperties.AddMember("isRetrievable", _Boolean)
-
-	SourceFieldProperties_isQueryable = SourceFieldProperties.AddMember("isQueryable", _Boolean)
-
-	SourceFieldProperties_isTimestampFieldForIncrementalQueries = SourceFieldProperties.AddMember("isTimestampFieldForIncrementalQueries", _Boolean)
-
-	DestinationFieldProperties_isCreatable = DestinationFieldProperties.AddMember("isCreatable", _Boolean)
-
-	DestinationFieldProperties_isNullable = DestinationFieldProperties.AddMember("isNullable", _Boolean)
-
-	DestinationFieldProperties_isUpsertable = DestinationFieldProperties.AddMember("isUpsertable", _Boolean)
-
-	DestinationFieldProperties_isUpdatable = DestinationFieldProperties.AddMember("isUpdatable", _Boolean)
-
-	DestinationFieldProperties_isDefaultedOnCreate = DestinationFieldProperties.AddMember("isDefaultedOnCreate", _Boolean)
-
-	DestinationFieldProperties_supportedWriteOperations = DestinationFieldProperties.AddMember("supportedWriteOperations", _SupportedWriteOperationList)
-
-	_CustomProperties_key = _CustomProperties.AddMember("key", _CustomPropertyKey)
-
-	_CustomProperties_value = _CustomProperties.AddMember("value", _CustomPropertyValue)
-
-	ConnectorEntityField_identifier = ConnectorEntityField.AddMember("identifier", _Identifier)
-
-	ConnectorEntityField_parentIdentifier = ConnectorEntityField.AddMember("parentIdentifier", _Identifier)
-
-	ConnectorEntityField_label = ConnectorEntityField.AddMember("label", _Label)
-
-	ConnectorEntityField_isPrimaryKey = ConnectorEntityField.AddMember("isPrimaryKey", _Boolean)
-
-	ConnectorEntityField_defaultValue = ConnectorEntityField.AddMember("defaultValue", _String)
-
-	ConnectorEntityField_isDeprecated = ConnectorEntityField.AddMember("isDeprecated", _Boolean)
-
-	ConnectorEntityField_supportedFieldTypeDetails = ConnectorEntityField.AddMember("supportedFieldTypeDetails", SupportedFieldTypeDetails)
-
-	ConnectorEntityField_description = ConnectorEntityField.AddMember("description", _Description)
-
-	ConnectorEntityField_sourceProperties = ConnectorEntityField.AddMember("sourceProperties", SourceFieldProperties)
-
-	ConnectorEntityField_destinationProperties = ConnectorEntityField.AddMember("destinationProperties", DestinationFieldProperties)
-
-	ConnectorEntityField_customProperties = ConnectorEntityField.AddMember("customProperties", _CustomProperties)
-
-	_ConnectorEntityFieldList_member = _ConnectorEntityFieldList.AddMember("member", ConnectorEntityField)
-
-	_ConnectorEntityList_member = _ConnectorEntityList.AddMember("member", ConnectorEntity)
-
-	_ConnectorEntityMap_key = _ConnectorEntityMap.AddMember("key", _Group)
-
-	_ConnectorEntityMap_value = _ConnectorEntityMap.AddMember("value", _ConnectorEntityList)
-
-	_ConnectorList_member = _ConnectorList.AddMember("member", ConnectorDetail)
-
-	ConnectorOAuthRequest_authCode = ConnectorOAuthRequest.AddMember("authCode", _AuthCode)
-
-	ConnectorOAuthRequest_redirectUri = ConnectorOAuthRequest.AddMember("redirectUri", _RedirectUri)
-
-	ConnectorOAuthRequest_codeVerifier = ConnectorOAuthRequest.AddMember("codeVerifier", _CodeVerifier)
-
-	DatadogConnectorOperator_PROJECTION = DatadogConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	DatadogConnectorOperator_BETWEEN = DatadogConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	DatadogConnectorOperator_EQUAL_TO = DatadogConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	DatadogConnectorOperator_ADDITION = DatadogConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	DatadogConnectorOperator_MULTIPLICATION = DatadogConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	DatadogConnectorOperator_DIVISION = DatadogConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	DatadogConnectorOperator_SUBTRACTION = DatadogConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	DatadogConnectorOperator_MASK_ALL = DatadogConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	DatadogConnectorOperator_MASK_FIRST_N = DatadogConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	DatadogConnectorOperator_MASK_LAST_N = DatadogConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	DatadogConnectorOperator_VALIDATE_NON_NULL = DatadogConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	DatadogConnectorOperator_VALIDATE_NON_ZERO = DatadogConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	DatadogConnectorOperator_VALIDATE_NON_NEGATIVE = DatadogConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	DatadogConnectorOperator_VALIDATE_NUMERIC = DatadogConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	DatadogConnectorOperator_NO_OP = DatadogConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_PROJECTION = DynatraceConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_BETWEEN = DynatraceConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_EQUAL_TO = DynatraceConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_ADDITION = DynatraceConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_MULTIPLICATION = DynatraceConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_DIVISION = DynatraceConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_SUBTRACTION = DynatraceConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_MASK_ALL = DynatraceConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_MASK_FIRST_N = DynatraceConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_MASK_LAST_N = DynatraceConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_VALIDATE_NON_NULL = DynatraceConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_VALIDATE_NON_ZERO = DynatraceConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_VALIDATE_NON_NEGATIVE = DynatraceConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_VALIDATE_NUMERIC = DynatraceConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	DynatraceConnectorOperator_NO_OP = DynatraceConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	GoogleAnalyticsConnectorOperator_PROJECTION = GoogleAnalyticsConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	GoogleAnalyticsConnectorOperator_BETWEEN = GoogleAnalyticsConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_PROJECTION = InforNexusConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_BETWEEN = InforNexusConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_EQUAL_TO = InforNexusConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_ADDITION = InforNexusConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_MULTIPLICATION = InforNexusConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_DIVISION = InforNexusConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_SUBTRACTION = InforNexusConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_MASK_ALL = InforNexusConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_MASK_FIRST_N = InforNexusConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_MASK_LAST_N = InforNexusConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_VALIDATE_NON_NULL = InforNexusConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_VALIDATE_NON_ZERO = InforNexusConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_VALIDATE_NON_NEGATIVE = InforNexusConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_VALIDATE_NUMERIC = InforNexusConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	InforNexusConnectorOperator_NO_OP = InforNexusConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	MarketoConnectorOperator_PROJECTION = MarketoConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	MarketoConnectorOperator_LESS_THAN = MarketoConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	MarketoConnectorOperator_GREATER_THAN = MarketoConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	MarketoConnectorOperator_BETWEEN = MarketoConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	MarketoConnectorOperator_ADDITION = MarketoConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	MarketoConnectorOperator_MULTIPLICATION = MarketoConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	MarketoConnectorOperator_DIVISION = MarketoConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	MarketoConnectorOperator_SUBTRACTION = MarketoConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	MarketoConnectorOperator_MASK_ALL = MarketoConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	MarketoConnectorOperator_MASK_FIRST_N = MarketoConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	MarketoConnectorOperator_MASK_LAST_N = MarketoConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	MarketoConnectorOperator_VALIDATE_NON_NULL = MarketoConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	MarketoConnectorOperator_VALIDATE_NON_ZERO = MarketoConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	MarketoConnectorOperator_VALIDATE_NON_NEGATIVE = MarketoConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	MarketoConnectorOperator_VALIDATE_NUMERIC = MarketoConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	MarketoConnectorOperator_NO_OP = MarketoConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	S3ConnectorOperator_PROJECTION = S3ConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	S3ConnectorOperator_LESS_THAN = S3ConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	S3ConnectorOperator_GREATER_THAN = S3ConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	S3ConnectorOperator_BETWEEN = S3ConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	S3ConnectorOperator_LESS_THAN_OR_EQUAL_TO = S3ConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	S3ConnectorOperator_GREATER_THAN_OR_EQUAL_TO = S3ConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	S3ConnectorOperator_EQUAL_TO = S3ConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	S3ConnectorOperator_NOT_EQUAL_TO = S3ConnectorOperator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	S3ConnectorOperator_ADDITION = S3ConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	S3ConnectorOperator_MULTIPLICATION = S3ConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	S3ConnectorOperator_DIVISION = S3ConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	S3ConnectorOperator_SUBTRACTION = S3ConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	S3ConnectorOperator_MASK_ALL = S3ConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	S3ConnectorOperator_MASK_FIRST_N = S3ConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	S3ConnectorOperator_MASK_LAST_N = S3ConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	S3ConnectorOperator_VALIDATE_NON_NULL = S3ConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	S3ConnectorOperator_VALIDATE_NON_ZERO = S3ConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	S3ConnectorOperator_VALIDATE_NON_NEGATIVE = S3ConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	S3ConnectorOperator_VALIDATE_NUMERIC = S3ConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	S3ConnectorOperator_NO_OP = S3ConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_PROJECTION = SalesforceConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_LESS_THAN = SalesforceConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_CONTAINS = SalesforceConnectorOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_GREATER_THAN = SalesforceConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_BETWEEN = SalesforceConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_LESS_THAN_OR_EQUAL_TO = SalesforceConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_GREATER_THAN_OR_EQUAL_TO = SalesforceConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_EQUAL_TO = SalesforceConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_NOT_EQUAL_TO = SalesforceConnectorOperator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_ADDITION = SalesforceConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_MULTIPLICATION = SalesforceConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_DIVISION = SalesforceConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_SUBTRACTION = SalesforceConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_MASK_ALL = SalesforceConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_MASK_FIRST_N = SalesforceConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_MASK_LAST_N = SalesforceConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_VALIDATE_NON_NULL = SalesforceConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_VALIDATE_NON_ZERO = SalesforceConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_VALIDATE_NON_NEGATIVE = SalesforceConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_VALIDATE_NUMERIC = SalesforceConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	SalesforceConnectorOperator_NO_OP = SalesforceConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_PROJECTION = ServiceNowConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_CONTAINS = ServiceNowConnectorOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_LESS_THAN = ServiceNowConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_GREATER_THAN = ServiceNowConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_BETWEEN = ServiceNowConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_LESS_THAN_OR_EQUAL_TO = ServiceNowConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_GREATER_THAN_OR_EQUAL_TO = ServiceNowConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_EQUAL_TO = ServiceNowConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_NOT_EQUAL_TO = ServiceNowConnectorOperator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_ADDITION = ServiceNowConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_MULTIPLICATION = ServiceNowConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_DIVISION = ServiceNowConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_SUBTRACTION = ServiceNowConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_MASK_ALL = ServiceNowConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_MASK_FIRST_N = ServiceNowConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_MASK_LAST_N = ServiceNowConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_VALIDATE_NON_NULL = ServiceNowConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_VALIDATE_NON_ZERO = ServiceNowConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_VALIDATE_NON_NEGATIVE = ServiceNowConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_VALIDATE_NUMERIC = ServiceNowConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	ServiceNowConnectorOperator_NO_OP = ServiceNowConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	SingularConnectorOperator_PROJECTION = SingularConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	SingularConnectorOperator_EQUAL_TO = SingularConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	SingularConnectorOperator_ADDITION = SingularConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	SingularConnectorOperator_MULTIPLICATION = SingularConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	SingularConnectorOperator_DIVISION = SingularConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	SingularConnectorOperator_SUBTRACTION = SingularConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	SingularConnectorOperator_MASK_ALL = SingularConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	SingularConnectorOperator_MASK_FIRST_N = SingularConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	SingularConnectorOperator_MASK_LAST_N = SingularConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	SingularConnectorOperator_VALIDATE_NON_NULL = SingularConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	SingularConnectorOperator_VALIDATE_NON_ZERO = SingularConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	SingularConnectorOperator_VALIDATE_NON_NEGATIVE = SingularConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	SingularConnectorOperator_VALIDATE_NUMERIC = SingularConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	SingularConnectorOperator_NO_OP = SingularConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	SlackConnectorOperator_PROJECTION = SlackConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	SlackConnectorOperator_LESS_THAN = SlackConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	SlackConnectorOperator_GREATER_THAN = SlackConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	SlackConnectorOperator_BETWEEN = SlackConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	SlackConnectorOperator_LESS_THAN_OR_EQUAL_TO = SlackConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SlackConnectorOperator_GREATER_THAN_OR_EQUAL_TO = SlackConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SlackConnectorOperator_EQUAL_TO = SlackConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	SlackConnectorOperator_ADDITION = SlackConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	SlackConnectorOperator_MULTIPLICATION = SlackConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	SlackConnectorOperator_DIVISION = SlackConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	SlackConnectorOperator_SUBTRACTION = SlackConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	SlackConnectorOperator_MASK_ALL = SlackConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	SlackConnectorOperator_MASK_FIRST_N = SlackConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	SlackConnectorOperator_MASK_LAST_N = SlackConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	SlackConnectorOperator_VALIDATE_NON_NULL = SlackConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	SlackConnectorOperator_VALIDATE_NON_ZERO = SlackConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	SlackConnectorOperator_VALIDATE_NON_NEGATIVE = SlackConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	SlackConnectorOperator_VALIDATE_NUMERIC = SlackConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	SlackConnectorOperator_NO_OP = SlackConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_PROJECTION = TrendmicroConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_EQUAL_TO = TrendmicroConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_ADDITION = TrendmicroConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_MULTIPLICATION = TrendmicroConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_DIVISION = TrendmicroConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_SUBTRACTION = TrendmicroConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_MASK_ALL = TrendmicroConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_MASK_FIRST_N = TrendmicroConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_MASK_LAST_N = TrendmicroConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_VALIDATE_NON_NULL = TrendmicroConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_VALIDATE_NON_ZERO = TrendmicroConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_VALIDATE_NON_NEGATIVE = TrendmicroConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_VALIDATE_NUMERIC = TrendmicroConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	TrendmicroConnectorOperator_NO_OP = TrendmicroConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	VeevaConnectorOperator_PROJECTION = VeevaConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	VeevaConnectorOperator_LESS_THAN = VeevaConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	VeevaConnectorOperator_GREATER_THAN = VeevaConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	VeevaConnectorOperator_CONTAINS = VeevaConnectorOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	VeevaConnectorOperator_BETWEEN = VeevaConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	VeevaConnectorOperator_LESS_THAN_OR_EQUAL_TO = VeevaConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	VeevaConnectorOperator_GREATER_THAN_OR_EQUAL_TO = VeevaConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	VeevaConnectorOperator_EQUAL_TO = VeevaConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	VeevaConnectorOperator_NOT_EQUAL_TO = VeevaConnectorOperator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	VeevaConnectorOperator_ADDITION = VeevaConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	VeevaConnectorOperator_MULTIPLICATION = VeevaConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	VeevaConnectorOperator_DIVISION = VeevaConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	VeevaConnectorOperator_SUBTRACTION = VeevaConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	VeevaConnectorOperator_MASK_ALL = VeevaConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	VeevaConnectorOperator_MASK_FIRST_N = VeevaConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	VeevaConnectorOperator_MASK_LAST_N = VeevaConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	VeevaConnectorOperator_VALIDATE_NON_NULL = VeevaConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	VeevaConnectorOperator_VALIDATE_NON_ZERO = VeevaConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	VeevaConnectorOperator_VALIDATE_NON_NEGATIVE = VeevaConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	VeevaConnectorOperator_VALIDATE_NUMERIC = VeevaConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	VeevaConnectorOperator_NO_OP = VeevaConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_PROJECTION = ZendeskConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_GREATER_THAN = ZendeskConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_ADDITION = ZendeskConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_MULTIPLICATION = ZendeskConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_DIVISION = ZendeskConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_SUBTRACTION = ZendeskConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_MASK_ALL = ZendeskConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_MASK_FIRST_N = ZendeskConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_MASK_LAST_N = ZendeskConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_VALIDATE_NON_NULL = ZendeskConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_VALIDATE_NON_ZERO = ZendeskConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_VALIDATE_NON_NEGATIVE = ZendeskConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_VALIDATE_NUMERIC = ZendeskConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	ZendeskConnectorOperator_NO_OP = ZendeskConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_PROJECTION = SAPODataConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_LESS_THAN = SAPODataConnectorOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_CONTAINS = SAPODataConnectorOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_GREATER_THAN = SAPODataConnectorOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_BETWEEN = SAPODataConnectorOperator.AddMember("BETWEEN", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_LESS_THAN_OR_EQUAL_TO = SAPODataConnectorOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_GREATER_THAN_OR_EQUAL_TO = SAPODataConnectorOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_EQUAL_TO = SAPODataConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_NOT_EQUAL_TO = SAPODataConnectorOperator.AddMember("NOT_EQUAL_TO", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_ADDITION = SAPODataConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_MULTIPLICATION = SAPODataConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_DIVISION = SAPODataConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_SUBTRACTION = SAPODataConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_MASK_ALL = SAPODataConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_MASK_FIRST_N = SAPODataConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_MASK_LAST_N = SAPODataConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_VALIDATE_NON_NULL = SAPODataConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_VALIDATE_NON_ZERO = SAPODataConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_VALIDATE_NON_NEGATIVE = SAPODataConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_VALIDATE_NUMERIC = SAPODataConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	SAPODataConnectorOperator_NO_OP = SAPODataConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	PardotConnectorOperator_PROJECTION = PardotConnectorOperator.AddMember("PROJECTION", smithyprelude.Unit)
-
-	PardotConnectorOperator_EQUAL_TO = PardotConnectorOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	PardotConnectorOperator_NO_OP = PardotConnectorOperator.AddMember("NO_OP", smithyprelude.Unit)
-
-	PardotConnectorOperator_ADDITION = PardotConnectorOperator.AddMember("ADDITION", smithyprelude.Unit)
-
-	PardotConnectorOperator_MULTIPLICATION = PardotConnectorOperator.AddMember("MULTIPLICATION", smithyprelude.Unit)
-
-	PardotConnectorOperator_DIVISION = PardotConnectorOperator.AddMember("DIVISION", smithyprelude.Unit)
-
-	PardotConnectorOperator_SUBTRACTION = PardotConnectorOperator.AddMember("SUBTRACTION", smithyprelude.Unit)
-
-	PardotConnectorOperator_MASK_ALL = PardotConnectorOperator.AddMember("MASK_ALL", smithyprelude.Unit)
-
-	PardotConnectorOperator_MASK_FIRST_N = PardotConnectorOperator.AddMember("MASK_FIRST_N", smithyprelude.Unit)
-
-	PardotConnectorOperator_MASK_LAST_N = PardotConnectorOperator.AddMember("MASK_LAST_N", smithyprelude.Unit)
-
-	PardotConnectorOperator_VALIDATE_NON_NULL = PardotConnectorOperator.AddMember("VALIDATE_NON_NULL", smithyprelude.Unit)
-
-	PardotConnectorOperator_VALIDATE_NON_ZERO = PardotConnectorOperator.AddMember("VALIDATE_NON_ZERO", smithyprelude.Unit)
-
-	PardotConnectorOperator_VALIDATE_NON_NEGATIVE = PardotConnectorOperator.AddMember("VALIDATE_NON_NEGATIVE", smithyprelude.Unit)
-
-	PardotConnectorOperator_VALIDATE_NUMERIC = PardotConnectorOperator.AddMember("VALIDATE_NUMERIC", smithyprelude.Unit)
-
-	ConnectorOperator_Amplitude = ConnectorOperator.AddMember("Amplitude", AmplitudeConnectorOperator)
-
-	ConnectorOperator_Datadog = ConnectorOperator.AddMember("Datadog", DatadogConnectorOperator)
-
-	ConnectorOperator_Dynatrace = ConnectorOperator.AddMember("Dynatrace", DynatraceConnectorOperator)
-
-	ConnectorOperator_GoogleAnalytics = ConnectorOperator.AddMember("GoogleAnalytics", GoogleAnalyticsConnectorOperator)
-
-	ConnectorOperator_InforNexus = ConnectorOperator.AddMember("InforNexus", InforNexusConnectorOperator)
-
-	ConnectorOperator_Marketo = ConnectorOperator.AddMember("Marketo", MarketoConnectorOperator)
-
-	ConnectorOperator_S3 = ConnectorOperator.AddMember("S3", S3ConnectorOperator)
-
-	ConnectorOperator_Salesforce = ConnectorOperator.AddMember("Salesforce", SalesforceConnectorOperator)
-
-	ConnectorOperator_ServiceNow = ConnectorOperator.AddMember("ServiceNow", ServiceNowConnectorOperator)
-
-	ConnectorOperator_Singular = ConnectorOperator.AddMember("Singular", SingularConnectorOperator)
-
-	ConnectorOperator_Slack = ConnectorOperator.AddMember("Slack", SlackConnectorOperator)
-
-	ConnectorOperator_Trendmicro = ConnectorOperator.AddMember("Trendmicro", TrendmicroConnectorOperator)
-
-	ConnectorOperator_Veeva = ConnectorOperator.AddMember("Veeva", VeevaConnectorOperator)
-
-	ConnectorOperator_Zendesk = ConnectorOperator.AddMember("Zendesk", ZendeskConnectorOperator)
-
-	ConnectorOperator_SAPOData = ConnectorOperator.AddMember("SAPOData", SAPODataConnectorOperator)
-
-	ConnectorOperator_CustomConnector = ConnectorOperator.AddMember("CustomConnector", Operator)
-
-	ConnectorOperator_Pardot = ConnectorOperator.AddMember("Pardot", PardotConnectorOperator)
-
-	DatadogConnectorProfileProperties_instanceUrl = DatadogConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	DynatraceConnectorProfileProperties_instanceUrl = DynatraceConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	InforNexusConnectorProfileProperties_instanceUrl = InforNexusConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	MarketoConnectorProfileProperties_instanceUrl = MarketoConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	RedshiftConnectorProfileProperties_databaseUrl = RedshiftConnectorProfileProperties.AddMember("databaseUrl", _DatabaseUrl)
-
-	RedshiftConnectorProfileProperties_bucketName = RedshiftConnectorProfileProperties.AddMember("bucketName", _BucketName)
-
-	RedshiftConnectorProfileProperties_bucketPrefix = RedshiftConnectorProfileProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	RedshiftConnectorProfileProperties_roleArn = RedshiftConnectorProfileProperties.AddMember("roleArn", _RoleArn)
-
-	RedshiftConnectorProfileProperties_dataApiRoleArn = RedshiftConnectorProfileProperties.AddMember("dataApiRoleArn", _DataApiRoleArn)
-
-	RedshiftConnectorProfileProperties_isRedshiftServerless = RedshiftConnectorProfileProperties.AddMember("isRedshiftServerless", _Boolean)
-
-	RedshiftConnectorProfileProperties_clusterIdentifier = RedshiftConnectorProfileProperties.AddMember("clusterIdentifier", _ClusterIdentifier)
-
-	RedshiftConnectorProfileProperties_workgroupName = RedshiftConnectorProfileProperties.AddMember("workgroupName", _WorkgroupName)
-
-	RedshiftConnectorProfileProperties_databaseName = RedshiftConnectorProfileProperties.AddMember("databaseName", _DatabaseName)
-
-	SalesforceConnectorProfileProperties_instanceUrl = SalesforceConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	SalesforceConnectorProfileProperties_isSandboxEnvironment = SalesforceConnectorProfileProperties.AddMember("isSandboxEnvironment", _Boolean)
-
-	SalesforceConnectorProfileProperties_usePrivateLinkForMetadataAndAuthorization = SalesforceConnectorProfileProperties.AddMember("usePrivateLinkForMetadataAndAuthorization", _Boolean)
-
-	ServiceNowConnectorProfileProperties_instanceUrl = ServiceNowConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	SlackConnectorProfileProperties_instanceUrl = SlackConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	SnowflakeConnectorProfileProperties_warehouse = SnowflakeConnectorProfileProperties.AddMember("warehouse", _Warehouse)
-
-	SnowflakeConnectorProfileProperties_stage = SnowflakeConnectorProfileProperties.AddMember("stage", _Stage)
-
-	SnowflakeConnectorProfileProperties_bucketName = SnowflakeConnectorProfileProperties.AddMember("bucketName", _BucketName)
-
-	SnowflakeConnectorProfileProperties_bucketPrefix = SnowflakeConnectorProfileProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	SnowflakeConnectorProfileProperties_privateLinkServiceName = SnowflakeConnectorProfileProperties.AddMember("privateLinkServiceName", _PrivateLinkServiceName)
-
-	SnowflakeConnectorProfileProperties_accountName = SnowflakeConnectorProfileProperties.AddMember("accountName", _AccountName)
-
-	SnowflakeConnectorProfileProperties_region = SnowflakeConnectorProfileProperties.AddMember("region", _Region)
-
-	VeevaConnectorProfileProperties_instanceUrl = VeevaConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	ZendeskConnectorProfileProperties_instanceUrl = ZendeskConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	OAuthProperties_tokenUrl = OAuthProperties.AddMember("tokenUrl", _TokenUrl)
-
-	OAuthProperties_authCodeUrl = OAuthProperties.AddMember("authCodeUrl", _AuthCodeUrl)
-
-	OAuthProperties_oAuthScopes = OAuthProperties.AddMember("oAuthScopes", _OAuthScopeList)
-
-	SAPODataConnectorProfileProperties_applicationHostUrl = SAPODataConnectorProfileProperties.AddMember("applicationHostUrl", _ApplicationHostUrl)
-
-	SAPODataConnectorProfileProperties_applicationServicePath = SAPODataConnectorProfileProperties.AddMember("applicationServicePath", _ApplicationServicePath)
-
-	SAPODataConnectorProfileProperties_portNumber = SAPODataConnectorProfileProperties.AddMember("portNumber", _PortNumber)
-
-	SAPODataConnectorProfileProperties_clientNumber = SAPODataConnectorProfileProperties.AddMember("clientNumber", _ClientNumber)
-
-	SAPODataConnectorProfileProperties_logonLanguage = SAPODataConnectorProfileProperties.AddMember("logonLanguage", _LogonLanguage)
-
-	SAPODataConnectorProfileProperties_privateLinkServiceName = SAPODataConnectorProfileProperties.AddMember("privateLinkServiceName", _PrivateLinkServiceName)
-
-	SAPODataConnectorProfileProperties_oAuthProperties = SAPODataConnectorProfileProperties.AddMember("oAuthProperties", OAuthProperties)
-
-	SAPODataConnectorProfileProperties_disableSSO = SAPODataConnectorProfileProperties.AddMember("disableSSO", _Boolean)
-
-	_ProfilePropertiesMap_key = _ProfilePropertiesMap.AddMember("key", _ProfilePropertyKey)
-
-	_ProfilePropertiesMap_value = _ProfilePropertiesMap.AddMember("value", _ProfilePropertyValue)
-
-	_TokenUrlCustomProperties_key = _TokenUrlCustomProperties.AddMember("key", _CustomPropertyKey)
-
-	_TokenUrlCustomProperties_value = _TokenUrlCustomProperties.AddMember("value", _CustomPropertyValue)
-
-	OAuth2Properties_tokenUrl = OAuth2Properties.AddMember("tokenUrl", _TokenUrl)
-
-	OAuth2Properties_oAuth2GrantType = OAuth2Properties.AddMember("oAuth2GrantType", OAuth2GrantType)
-
-	OAuth2Properties_tokenUrlCustomProperties = OAuth2Properties.AddMember("tokenUrlCustomProperties", _TokenUrlCustomProperties)
-
-	CustomConnectorProfileProperties_profileProperties = CustomConnectorProfileProperties.AddMember("profileProperties", _ProfilePropertiesMap)
-
-	CustomConnectorProfileProperties_oAuth2Properties = CustomConnectorProfileProperties.AddMember("oAuth2Properties", OAuth2Properties)
-
-	PardotConnectorProfileProperties_instanceUrl = PardotConnectorProfileProperties.AddMember("instanceUrl", _InstanceUrl)
-
-	PardotConnectorProfileProperties_isSandboxEnvironment = PardotConnectorProfileProperties.AddMember("isSandboxEnvironment", _Boolean)
-
-	PardotConnectorProfileProperties_businessUnitId = PardotConnectorProfileProperties.AddMember("businessUnitId", _BusinessUnitId)
-
-	ConnectorProfileProperties_Amplitude = ConnectorProfileProperties.AddMember("Amplitude", AmplitudeConnectorProfileProperties)
-
-	ConnectorProfileProperties_Datadog = ConnectorProfileProperties.AddMember("Datadog", DatadogConnectorProfileProperties)
-
-	ConnectorProfileProperties_Dynatrace = ConnectorProfileProperties.AddMember("Dynatrace", DynatraceConnectorProfileProperties)
-
-	ConnectorProfileProperties_GoogleAnalytics = ConnectorProfileProperties.AddMember("GoogleAnalytics", GoogleAnalyticsConnectorProfileProperties)
-
-	ConnectorProfileProperties_Honeycode = ConnectorProfileProperties.AddMember("Honeycode", HoneycodeConnectorProfileProperties)
-
-	ConnectorProfileProperties_InforNexus = ConnectorProfileProperties.AddMember("InforNexus", InforNexusConnectorProfileProperties)
-
-	ConnectorProfileProperties_Marketo = ConnectorProfileProperties.AddMember("Marketo", MarketoConnectorProfileProperties)
-
-	ConnectorProfileProperties_Redshift = ConnectorProfileProperties.AddMember("Redshift", RedshiftConnectorProfileProperties)
-
-	ConnectorProfileProperties_Salesforce = ConnectorProfileProperties.AddMember("Salesforce", SalesforceConnectorProfileProperties)
-
-	ConnectorProfileProperties_ServiceNow = ConnectorProfileProperties.AddMember("ServiceNow", ServiceNowConnectorProfileProperties)
-
-	ConnectorProfileProperties_Singular = ConnectorProfileProperties.AddMember("Singular", SingularConnectorProfileProperties)
-
-	ConnectorProfileProperties_Slack = ConnectorProfileProperties.AddMember("Slack", SlackConnectorProfileProperties)
-
-	ConnectorProfileProperties_Snowflake = ConnectorProfileProperties.AddMember("Snowflake", SnowflakeConnectorProfileProperties)
-
-	ConnectorProfileProperties_Trendmicro = ConnectorProfileProperties.AddMember("Trendmicro", TrendmicroConnectorProfileProperties)
-
-	ConnectorProfileProperties_Veeva = ConnectorProfileProperties.AddMember("Veeva", VeevaConnectorProfileProperties)
-
-	ConnectorProfileProperties_Zendesk = ConnectorProfileProperties.AddMember("Zendesk", ZendeskConnectorProfileProperties)
-
-	ConnectorProfileProperties_SAPOData = ConnectorProfileProperties.AddMember("SAPOData", SAPODataConnectorProfileProperties)
-
-	ConnectorProfileProperties_CustomConnector = ConnectorProfileProperties.AddMember("CustomConnector", CustomConnectorProfileProperties)
-
-	ConnectorProfileProperties_Pardot = ConnectorProfileProperties.AddMember("Pardot", PardotConnectorProfileProperties)
-
-	PrivateConnectionProvisioningStatus_FAILED = PrivateConnectionProvisioningStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningStatus_PENDING = PrivateConnectionProvisioningStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningStatus_CREATED = PrivateConnectionProvisioningStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningFailureCause_CONNECTOR_AUTHENTICATION = PrivateConnectionProvisioningFailureCause.AddMember("CONNECTOR_AUTHENTICATION", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningFailureCause_CONNECTOR_SERVER = PrivateConnectionProvisioningFailureCause.AddMember("CONNECTOR_SERVER", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningFailureCause_INTERNAL_SERVER = PrivateConnectionProvisioningFailureCause.AddMember("INTERNAL_SERVER", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningFailureCause_ACCESS_DENIED = PrivateConnectionProvisioningFailureCause.AddMember("ACCESS_DENIED", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningFailureCause_VALIDATION = PrivateConnectionProvisioningFailureCause.AddMember("VALIDATION", smithyprelude.Unit)
-
-	PrivateConnectionProvisioningState_status = PrivateConnectionProvisioningState.AddMember("status", PrivateConnectionProvisioningStatus)
-
-	PrivateConnectionProvisioningState_failureMessage = PrivateConnectionProvisioningState.AddMember("failureMessage", _PrivateConnectionProvisioningFailureMessage)
-
-	PrivateConnectionProvisioningState_failureCause = PrivateConnectionProvisioningState.AddMember("failureCause", PrivateConnectionProvisioningFailureCause)
-
-	ConnectorProfile_connectorProfileArn = ConnectorProfile.AddMember("connectorProfileArn", _ConnectorProfileArn)
-
-	ConnectorProfile_connectorProfileName = ConnectorProfile.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	ConnectorProfile_connectorType = ConnectorProfile.AddMember("connectorType", ConnectorType)
-
-	ConnectorProfile_connectorLabel = ConnectorProfile.AddMember("connectorLabel", _ConnectorLabel)
-
-	ConnectorProfile_connectionMode = ConnectorProfile.AddMember("connectionMode", ConnectionMode)
-
-	ConnectorProfile_credentialsArn = ConnectorProfile.AddMember("credentialsArn", _ARN)
-
-	ConnectorProfile_connectorProfileProperties = ConnectorProfile.AddMember("connectorProfileProperties", ConnectorProfileProperties)
-
-	ConnectorProfile_createdAt = ConnectorProfile.AddMember("createdAt", _Date)
-
-	ConnectorProfile_lastUpdatedAt = ConnectorProfile.AddMember("lastUpdatedAt", _Date)
-
-	ConnectorProfile_privateConnectionProvisioningState = ConnectorProfile.AddMember("privateConnectionProvisioningState", PrivateConnectionProvisioningState)
-
-	DatadogConnectorProfileCredentials_apiKey = DatadogConnectorProfileCredentials.AddMember("apiKey", _ApiKey)
-
-	DatadogConnectorProfileCredentials_applicationKey = DatadogConnectorProfileCredentials.AddMember("applicationKey", _ApplicationKey)
-
-	DynatraceConnectorProfileCredentials_apiToken = DynatraceConnectorProfileCredentials.AddMember("apiToken", _ApiToken)
-
-	GoogleAnalyticsConnectorProfileCredentials_clientId = GoogleAnalyticsConnectorProfileCredentials.AddMember("clientId", _ClientId)
-
-	GoogleAnalyticsConnectorProfileCredentials_clientSecret = GoogleAnalyticsConnectorProfileCredentials.AddMember("clientSecret", _ClientSecret)
-
-	GoogleAnalyticsConnectorProfileCredentials_accessToken = GoogleAnalyticsConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	GoogleAnalyticsConnectorProfileCredentials_refreshToken = GoogleAnalyticsConnectorProfileCredentials.AddMember("refreshToken", _RefreshToken)
-
-	GoogleAnalyticsConnectorProfileCredentials_oAuthRequest = GoogleAnalyticsConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	HoneycodeConnectorProfileCredentials_accessToken = HoneycodeConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	HoneycodeConnectorProfileCredentials_refreshToken = HoneycodeConnectorProfileCredentials.AddMember("refreshToken", _RefreshToken)
-
-	HoneycodeConnectorProfileCredentials_oAuthRequest = HoneycodeConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	InforNexusConnectorProfileCredentials_accessKeyId = InforNexusConnectorProfileCredentials.AddMember("accessKeyId", _AccessKeyId)
-
-	InforNexusConnectorProfileCredentials_userId = InforNexusConnectorProfileCredentials.AddMember("userId", _Username)
-
-	InforNexusConnectorProfileCredentials_secretAccessKey = InforNexusConnectorProfileCredentials.AddMember("secretAccessKey", _Key)
-
-	InforNexusConnectorProfileCredentials_datakey = InforNexusConnectorProfileCredentials.AddMember("datakey", _Key)
-
-	MarketoConnectorProfileCredentials_clientId = MarketoConnectorProfileCredentials.AddMember("clientId", _ClientId)
-
-	MarketoConnectorProfileCredentials_clientSecret = MarketoConnectorProfileCredentials.AddMember("clientSecret", _ClientSecret)
-
-	MarketoConnectorProfileCredentials_accessToken = MarketoConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	MarketoConnectorProfileCredentials_oAuthRequest = MarketoConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	RedshiftConnectorProfileCredentials_username = RedshiftConnectorProfileCredentials.AddMember("username", _String)
-
-	RedshiftConnectorProfileCredentials_password = RedshiftConnectorProfileCredentials.AddMember("password", _Password)
-
-	SalesforceConnectorProfileCredentials_accessToken = SalesforceConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	SalesforceConnectorProfileCredentials_refreshToken = SalesforceConnectorProfileCredentials.AddMember("refreshToken", _RefreshToken)
-
-	SalesforceConnectorProfileCredentials_oAuthRequest = SalesforceConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	SalesforceConnectorProfileCredentials_clientCredentialsArn = SalesforceConnectorProfileCredentials.AddMember("clientCredentialsArn", _ClientCredentialsArn)
-
-	SalesforceConnectorProfileCredentials_oAuth2GrantType = SalesforceConnectorProfileCredentials.AddMember("oAuth2GrantType", OAuth2GrantType)
-
-	SalesforceConnectorProfileCredentials_jwtToken = SalesforceConnectorProfileCredentials.AddMember("jwtToken", _JwtToken)
-
-	OAuth2Credentials_clientId = OAuth2Credentials.AddMember("clientId", _ClientId)
-
-	OAuth2Credentials_clientSecret = OAuth2Credentials.AddMember("clientSecret", _ClientSecret)
-
-	OAuth2Credentials_accessToken = OAuth2Credentials.AddMember("accessToken", _AccessToken)
-
-	OAuth2Credentials_refreshToken = OAuth2Credentials.AddMember("refreshToken", _RefreshToken)
-
-	OAuth2Credentials_oAuthRequest = OAuth2Credentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	ServiceNowConnectorProfileCredentials_username = ServiceNowConnectorProfileCredentials.AddMember("username", _Username)
-
-	ServiceNowConnectorProfileCredentials_password = ServiceNowConnectorProfileCredentials.AddMember("password", _Password)
-
-	ServiceNowConnectorProfileCredentials_oAuth2Credentials = ServiceNowConnectorProfileCredentials.AddMember("oAuth2Credentials", OAuth2Credentials)
-
-	SingularConnectorProfileCredentials_apiKey = SingularConnectorProfileCredentials.AddMember("apiKey", _ApiKey)
-
-	SlackConnectorProfileCredentials_clientId = SlackConnectorProfileCredentials.AddMember("clientId", _ClientId)
-
-	SlackConnectorProfileCredentials_clientSecret = SlackConnectorProfileCredentials.AddMember("clientSecret", _ClientSecret)
-
-	SlackConnectorProfileCredentials_accessToken = SlackConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	SlackConnectorProfileCredentials_oAuthRequest = SlackConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	SnowflakeConnectorProfileCredentials_username = SnowflakeConnectorProfileCredentials.AddMember("username", _Username)
-
-	SnowflakeConnectorProfileCredentials_password = SnowflakeConnectorProfileCredentials.AddMember("password", _Password)
-
-	SnowflakeConnectorProfileCredentials_privateKey = SnowflakeConnectorProfileCredentials.AddMember("privateKey", _PrivateKey)
-
-	TrendmicroConnectorProfileCredentials_apiSecretKey = TrendmicroConnectorProfileCredentials.AddMember("apiSecretKey", _ApiSecretKey)
-
-	VeevaConnectorProfileCredentials_username = VeevaConnectorProfileCredentials.AddMember("username", _Username)
-
-	VeevaConnectorProfileCredentials_password = VeevaConnectorProfileCredentials.AddMember("password", _Password)
-
-	ZendeskConnectorProfileCredentials_clientId = ZendeskConnectorProfileCredentials.AddMember("clientId", _ClientId)
-
-	ZendeskConnectorProfileCredentials_clientSecret = ZendeskConnectorProfileCredentials.AddMember("clientSecret", _ClientSecret)
-
-	ZendeskConnectorProfileCredentials_accessToken = ZendeskConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	ZendeskConnectorProfileCredentials_oAuthRequest = ZendeskConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	OAuthCredentials_clientId = OAuthCredentials.AddMember("clientId", _ClientId)
-
-	OAuthCredentials_clientSecret = OAuthCredentials.AddMember("clientSecret", _ClientSecret)
-
-	OAuthCredentials_accessToken = OAuthCredentials.AddMember("accessToken", _AccessToken)
-
-	OAuthCredentials_refreshToken = OAuthCredentials.AddMember("refreshToken", _RefreshToken)
-
-	OAuthCredentials_oAuthRequest = OAuthCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	SAPODataConnectorProfileCredentials_basicAuthCredentials = SAPODataConnectorProfileCredentials.AddMember("basicAuthCredentials", BasicAuthCredentials)
-
-	SAPODataConnectorProfileCredentials_oAuthCredentials = SAPODataConnectorProfileCredentials.AddMember("oAuthCredentials", OAuthCredentials)
-
-	_CredentialsMap_key = _CredentialsMap.AddMember("key", _CredentialsMapKey)
-
-	_CredentialsMap_value = _CredentialsMap.AddMember("value", _CredentialsMapValue)
-
-	CustomAuthCredentials_customAuthenticationType = CustomAuthCredentials.AddMember("customAuthenticationType", _CustomAuthenticationType)
-
-	CustomAuthCredentials_credentialsMap = CustomAuthCredentials.AddMember("credentialsMap", _CredentialsMap)
-
-	CustomConnectorProfileCredentials_authenticationType = CustomConnectorProfileCredentials.AddMember("authenticationType", AuthenticationType)
-
-	CustomConnectorProfileCredentials_basic = CustomConnectorProfileCredentials.AddMember("basic", BasicAuthCredentials)
-
-	CustomConnectorProfileCredentials_oauth2 = CustomConnectorProfileCredentials.AddMember("oauth2", OAuth2Credentials)
-
-	CustomConnectorProfileCredentials_apiKey = CustomConnectorProfileCredentials.AddMember("apiKey", ApiKeyCredentials)
-
-	CustomConnectorProfileCredentials_custom = CustomConnectorProfileCredentials.AddMember("custom", CustomAuthCredentials)
-
-	PardotConnectorProfileCredentials_accessToken = PardotConnectorProfileCredentials.AddMember("accessToken", _AccessToken)
-
-	PardotConnectorProfileCredentials_refreshToken = PardotConnectorProfileCredentials.AddMember("refreshToken", _RefreshToken)
-
-	PardotConnectorProfileCredentials_oAuthRequest = PardotConnectorProfileCredentials.AddMember("oAuthRequest", ConnectorOAuthRequest)
-
-	PardotConnectorProfileCredentials_clientCredentialsArn = PardotConnectorProfileCredentials.AddMember("clientCredentialsArn", _ClientCredentialsArn)
-
-	ConnectorProfileCredentials_Amplitude = ConnectorProfileCredentials.AddMember("Amplitude", AmplitudeConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Datadog = ConnectorProfileCredentials.AddMember("Datadog", DatadogConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Dynatrace = ConnectorProfileCredentials.AddMember("Dynatrace", DynatraceConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_GoogleAnalytics = ConnectorProfileCredentials.AddMember("GoogleAnalytics", GoogleAnalyticsConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Honeycode = ConnectorProfileCredentials.AddMember("Honeycode", HoneycodeConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_InforNexus = ConnectorProfileCredentials.AddMember("InforNexus", InforNexusConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Marketo = ConnectorProfileCredentials.AddMember("Marketo", MarketoConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Redshift = ConnectorProfileCredentials.AddMember("Redshift", RedshiftConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Salesforce = ConnectorProfileCredentials.AddMember("Salesforce", SalesforceConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_ServiceNow = ConnectorProfileCredentials.AddMember("ServiceNow", ServiceNowConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Singular = ConnectorProfileCredentials.AddMember("Singular", SingularConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Slack = ConnectorProfileCredentials.AddMember("Slack", SlackConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Snowflake = ConnectorProfileCredentials.AddMember("Snowflake", SnowflakeConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Trendmicro = ConnectorProfileCredentials.AddMember("Trendmicro", TrendmicroConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Veeva = ConnectorProfileCredentials.AddMember("Veeva", VeevaConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Zendesk = ConnectorProfileCredentials.AddMember("Zendesk", ZendeskConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_SAPOData = ConnectorProfileCredentials.AddMember("SAPOData", SAPODataConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_CustomConnector = ConnectorProfileCredentials.AddMember("CustomConnector", CustomConnectorProfileCredentials)
-
-	ConnectorProfileCredentials_Pardot = ConnectorProfileCredentials.AddMember("Pardot", PardotConnectorProfileCredentials)
-
-	ConnectorProfileConfig_connectorProfileProperties = ConnectorProfileConfig.AddMember("connectorProfileProperties", ConnectorProfileProperties)
-
-	ConnectorProfileConfig_connectorProfileCredentials = ConnectorProfileConfig.AddMember("connectorProfileCredentials", ConnectorProfileCredentials)
-
-	_ConnectorProfileDetailList_member = _ConnectorProfileDetailList.AddMember("member", ConnectorProfile)
-
-	_ConnectorProfileNameList_member = _ConnectorProfileNameList.AddMember("member", _ConnectorProfileName)
-
-	ConnectorServerException_message = ConnectorServerException.AddMember("message", _ErrorMessage)
-
-	ErrorHandlingConfig_failOnFirstDestinationError = ErrorHandlingConfig.AddMember("failOnFirstDestinationError", _Boolean)
-
-	ErrorHandlingConfig_bucketPrefix = ErrorHandlingConfig.AddMember("bucketPrefix", _BucketPrefix)
-
-	ErrorHandlingConfig_bucketName = ErrorHandlingConfig.AddMember("bucketName", _BucketName)
-
-	_IdFieldNameList_member = _IdFieldNameList.AddMember("member", _Name)
-
-	CustomConnectorDestinationProperties_entityName = CustomConnectorDestinationProperties.AddMember("entityName", _EntityName)
-
-	CustomConnectorDestinationProperties_errorHandlingConfig = CustomConnectorDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	CustomConnectorDestinationProperties_writeOperationType = CustomConnectorDestinationProperties.AddMember("writeOperationType", WriteOperationType)
-
-	CustomConnectorDestinationProperties_idFieldNames = CustomConnectorDestinationProperties.AddMember("idFieldNames", _IdFieldNameList)
-
-	CustomConnectorDestinationProperties_customProperties = CustomConnectorDestinationProperties.AddMember("customProperties", _CustomProperties)
-
-	CustomConnectorSourceProperties_entityName = CustomConnectorSourceProperties.AddMember("entityName", _EntityName)
-
-	CustomConnectorSourceProperties_customProperties = CustomConnectorSourceProperties.AddMember("customProperties", _CustomProperties)
-
-	CustomConnectorSourceProperties_dataTransferApi = CustomConnectorSourceProperties.AddMember("dataTransferApi", DataTransferApi)
-
-	CustomerProfilesDestinationProperties_domainName = CustomerProfilesDestinationProperties.AddMember("domainName", _DomainName)
-
-	CustomerProfilesDestinationProperties_objectTypeName = CustomerProfilesDestinationProperties.AddMember("objectTypeName", _ObjectTypeName)
-
-	DatadogSourceProperties_object = DatadogSourceProperties.AddMember("object", _Object)
-
-	DataPullMode_INCREMENTAL = DataPullMode.AddMember("INCREMENTAL", smithyprelude.Unit)
-
-	DataPullMode_COMPLETE = DataPullMode.AddMember("COMPLETE", smithyprelude.Unit)
-
-	RedshiftDestinationProperties_object = RedshiftDestinationProperties.AddMember("object", _Object)
-
-	RedshiftDestinationProperties_intermediateBucketName = RedshiftDestinationProperties.AddMember("intermediateBucketName", _BucketName)
-
-	RedshiftDestinationProperties_bucketPrefix = RedshiftDestinationProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	RedshiftDestinationProperties_errorHandlingConfig = RedshiftDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	FileType_CSV = FileType.AddMember("CSV", smithyprelude.Unit)
-
-	FileType_JSON = FileType.AddMember("JSON", smithyprelude.Unit)
-
-	FileType_PARQUET = FileType.AddMember("PARQUET", smithyprelude.Unit)
-
-	PrefixType_FILENAME = PrefixType.AddMember("FILENAME", smithyprelude.Unit)
-
-	PrefixType_PATH = PrefixType.AddMember("PATH", smithyprelude.Unit)
-
-	PrefixType_PATH_AND_FILENAME = PrefixType.AddMember("PATH_AND_FILENAME", smithyprelude.Unit)
-
-	PrefixFormat_YEAR = PrefixFormat.AddMember("YEAR", smithyprelude.Unit)
-
-	PrefixFormat_MONTH = PrefixFormat.AddMember("MONTH", smithyprelude.Unit)
-
-	PrefixFormat_DAY = PrefixFormat.AddMember("DAY", smithyprelude.Unit)
-
-	PrefixFormat_HOUR = PrefixFormat.AddMember("HOUR", smithyprelude.Unit)
-
-	PrefixFormat_MINUTE = PrefixFormat.AddMember("MINUTE", smithyprelude.Unit)
-
-	PathPrefix_EXECUTION_ID = PathPrefix.AddMember("EXECUTION_ID", smithyprelude.Unit)
-
-	PathPrefix_SCHEMA_VERSION = PathPrefix.AddMember("SCHEMA_VERSION", smithyprelude.Unit)
-
-	_PathPrefixHierarchy_member = _PathPrefixHierarchy.AddMember("member", PathPrefix)
-
-	PrefixConfig_prefixType = PrefixConfig.AddMember("prefixType", PrefixType)
-
-	PrefixConfig_prefixFormat = PrefixConfig.AddMember("prefixFormat", PrefixFormat)
-
-	PrefixConfig_pathPrefixHierarchy = PrefixConfig.AddMember("pathPrefixHierarchy", _PathPrefixHierarchy)
-
-	S3OutputFormatConfig_fileType = S3OutputFormatConfig.AddMember("fileType", FileType)
-
-	S3OutputFormatConfig_prefixConfig = S3OutputFormatConfig.AddMember("prefixConfig", PrefixConfig)
-
-	S3OutputFormatConfig_aggregationConfig = S3OutputFormatConfig.AddMember("aggregationConfig", AggregationConfig)
-
-	S3OutputFormatConfig_preserveSourceDataTyping = S3OutputFormatConfig.AddMember("preserveSourceDataTyping", _JavaBoolean)
-
-	S3DestinationProperties_bucketName = S3DestinationProperties.AddMember("bucketName", _BucketName)
-
-	S3DestinationProperties_bucketPrefix = S3DestinationProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	S3DestinationProperties_s3OutputFormatConfig = S3DestinationProperties.AddMember("s3OutputFormatConfig", S3OutputFormatConfig)
-
-	SalesforceDestinationProperties_object = SalesforceDestinationProperties.AddMember("object", _Object)
-
-	SalesforceDestinationProperties_idFieldNames = SalesforceDestinationProperties.AddMember("idFieldNames", _IdFieldNameList)
-
-	SalesforceDestinationProperties_errorHandlingConfig = SalesforceDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	SalesforceDestinationProperties_writeOperationType = SalesforceDestinationProperties.AddMember("writeOperationType", WriteOperationType)
-
-	SalesforceDestinationProperties_dataTransferApi = SalesforceDestinationProperties.AddMember("dataTransferApi", SalesforceDataTransferApi)
-
-	SnowflakeDestinationProperties_object = SnowflakeDestinationProperties.AddMember("object", _Object)
-
-	SnowflakeDestinationProperties_intermediateBucketName = SnowflakeDestinationProperties.AddMember("intermediateBucketName", _BucketName)
-
-	SnowflakeDestinationProperties_bucketPrefix = SnowflakeDestinationProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	SnowflakeDestinationProperties_errorHandlingConfig = SnowflakeDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	EventBridgeDestinationProperties_object = EventBridgeDestinationProperties.AddMember("object", _Object)
-
-	EventBridgeDestinationProperties_errorHandlingConfig = EventBridgeDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	UpsolverS3OutputFormatConfig_fileType = UpsolverS3OutputFormatConfig.AddMember("fileType", FileType)
-
-	UpsolverS3OutputFormatConfig_prefixConfig = UpsolverS3OutputFormatConfig.AddMember("prefixConfig", PrefixConfig)
-
-	UpsolverS3OutputFormatConfig_aggregationConfig = UpsolverS3OutputFormatConfig.AddMember("aggregationConfig", AggregationConfig)
-
-	UpsolverDestinationProperties_bucketName = UpsolverDestinationProperties.AddMember("bucketName", _UpsolverBucketName)
-
-	UpsolverDestinationProperties_bucketPrefix = UpsolverDestinationProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	UpsolverDestinationProperties_s3OutputFormatConfig = UpsolverDestinationProperties.AddMember("s3OutputFormatConfig", UpsolverS3OutputFormatConfig)
-
-	HoneycodeDestinationProperties_object = HoneycodeDestinationProperties.AddMember("object", _Object)
-
-	HoneycodeDestinationProperties_errorHandlingConfig = HoneycodeDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	ZendeskDestinationProperties_object = ZendeskDestinationProperties.AddMember("object", _Object)
-
-	ZendeskDestinationProperties_idFieldNames = ZendeskDestinationProperties.AddMember("idFieldNames", _IdFieldNameList)
-
-	ZendeskDestinationProperties_errorHandlingConfig = ZendeskDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	ZendeskDestinationProperties_writeOperationType = ZendeskDestinationProperties.AddMember("writeOperationType", WriteOperationType)
-
-	MarketoDestinationProperties_object = MarketoDestinationProperties.AddMember("object", _Object)
-
-	MarketoDestinationProperties_errorHandlingConfig = MarketoDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	SuccessResponseHandlingConfig_bucketPrefix = SuccessResponseHandlingConfig.AddMember("bucketPrefix", _BucketPrefix)
-
-	SuccessResponseHandlingConfig_bucketName = SuccessResponseHandlingConfig.AddMember("bucketName", _BucketName)
-
-	SAPODataDestinationProperties_objectPath = SAPODataDestinationProperties.AddMember("objectPath", _Object)
-
-	SAPODataDestinationProperties_successResponseHandlingConfig = SAPODataDestinationProperties.AddMember("successResponseHandlingConfig", SuccessResponseHandlingConfig)
-
-	SAPODataDestinationProperties_idFieldNames = SAPODataDestinationProperties.AddMember("idFieldNames", _IdFieldNameList)
-
-	SAPODataDestinationProperties_errorHandlingConfig = SAPODataDestinationProperties.AddMember("errorHandlingConfig", ErrorHandlingConfig)
-
-	SAPODataDestinationProperties_writeOperationType = SAPODataDestinationProperties.AddMember("writeOperationType", WriteOperationType)
-
-	DestinationConnectorProperties_Redshift = DestinationConnectorProperties.AddMember("Redshift", RedshiftDestinationProperties)
-
-	DestinationConnectorProperties_S3 = DestinationConnectorProperties.AddMember("S3", S3DestinationProperties)
-
-	DestinationConnectorProperties_Salesforce = DestinationConnectorProperties.AddMember("Salesforce", SalesforceDestinationProperties)
-
-	DestinationConnectorProperties_Snowflake = DestinationConnectorProperties.AddMember("Snowflake", SnowflakeDestinationProperties)
-
-	DestinationConnectorProperties_EventBridge = DestinationConnectorProperties.AddMember("EventBridge", EventBridgeDestinationProperties)
-
-	DestinationConnectorProperties_LookoutMetrics = DestinationConnectorProperties.AddMember("LookoutMetrics", LookoutMetricsDestinationProperties)
-
-	DestinationConnectorProperties_Upsolver = DestinationConnectorProperties.AddMember("Upsolver", UpsolverDestinationProperties)
-
-	DestinationConnectorProperties_Honeycode = DestinationConnectorProperties.AddMember("Honeycode", HoneycodeDestinationProperties)
-
-	DestinationConnectorProperties_CustomerProfiles = DestinationConnectorProperties.AddMember("CustomerProfiles", CustomerProfilesDestinationProperties)
-
-	DestinationConnectorProperties_Zendesk = DestinationConnectorProperties.AddMember("Zendesk", ZendeskDestinationProperties)
-
-	DestinationConnectorProperties_Marketo = DestinationConnectorProperties.AddMember("Marketo", MarketoDestinationProperties)
-
-	DestinationConnectorProperties_CustomConnector = DestinationConnectorProperties.AddMember("CustomConnector", CustomConnectorDestinationProperties)
-
-	DestinationConnectorProperties_SAPOData = DestinationConnectorProperties.AddMember("SAPOData", SAPODataDestinationProperties)
-
-	DestinationFlowConfig_connectorType = DestinationFlowConfig.AddMember("connectorType", ConnectorType)
-
-	DestinationFlowConfig_apiVersion = DestinationFlowConfig.AddMember("apiVersion", _ApiVersion)
-
-	DestinationFlowConfig_connectorProfileName = DestinationFlowConfig.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	DestinationFlowConfig_destinationConnectorProperties = DestinationFlowConfig.AddMember("destinationConnectorProperties", DestinationConnectorProperties)
-
-	_DestinationFlowConfigList_member = _DestinationFlowConfigList.AddMember("member", DestinationFlowConfig)
-
-	DynatraceSourceProperties_object = DynatraceSourceProperties.AddMember("object", _Object)
-
-	ErrorInfo_putFailuresCount = ErrorInfo.AddMember("putFailuresCount", _Long)
-
-	ErrorInfo_executionMessage = ErrorInfo.AddMember("executionMessage", _ExecutionMessage)
-
-	ExecutionStatus_INPROGRESS = ExecutionStatus.AddMember("INPROGRESS", smithyprelude.Unit)
-
-	ExecutionStatus_SUCCESSFUL = ExecutionStatus.AddMember("SUCCESSFUL", smithyprelude.Unit)
-
-	ExecutionStatus_ERROR = ExecutionStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	ExecutionStatus_CANCELSTARTED = ExecutionStatus.AddMember("CANCELSTARTED", smithyprelude.Unit)
-
-	ExecutionStatus_CANCELED = ExecutionStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	ExecutionDetails_mostRecentExecutionMessage = ExecutionDetails.AddMember("mostRecentExecutionMessage", _MostRecentExecutionMessage)
-
-	ExecutionDetails_mostRecentExecutionTime = ExecutionDetails.AddMember("mostRecentExecutionTime", _Date)
-
-	ExecutionDetails_mostRecentExecutionStatus = ExecutionDetails.AddMember("mostRecentExecutionStatus", ExecutionStatus)
-
-	_ExecutionIds_member = _ExecutionIds.AddMember("member", _ExecutionId)
-
-	ExecutionResult_errorInfo = ExecutionResult.AddMember("errorInfo", ErrorInfo)
-
-	ExecutionResult_bytesProcessed = ExecutionResult.AddMember("bytesProcessed", _Long)
-
-	ExecutionResult_bytesWritten = ExecutionResult.AddMember("bytesWritten", _Long)
-
-	ExecutionResult_recordsProcessed = ExecutionResult.AddMember("recordsProcessed", _Long)
-
-	ExecutionResult_numParallelProcesses = ExecutionResult.AddMember("numParallelProcesses", _Long)
-
-	ExecutionResult_maxPageSize = ExecutionResult.AddMember("maxPageSize", _Long)
-
-	RegistrationOutput_message = RegistrationOutput.AddMember("message", _String)
-
-	RegistrationOutput_result = RegistrationOutput.AddMember("result", _String)
-
-	RegistrationOutput_status = RegistrationOutput.AddMember("status", ExecutionStatus)
-
-	MetadataCatalogDetail_catalogType = MetadataCatalogDetail.AddMember("catalogType", CatalogType)
-
-	MetadataCatalogDetail_tableName = MetadataCatalogDetail.AddMember("tableName", _String)
-
-	MetadataCatalogDetail_tableRegistrationOutput = MetadataCatalogDetail.AddMember("tableRegistrationOutput", RegistrationOutput)
-
-	MetadataCatalogDetail_partitionRegistrationOutput = MetadataCatalogDetail.AddMember("partitionRegistrationOutput", RegistrationOutput)
-
-	_MetadataCatalogDetails_member = _MetadataCatalogDetails.AddMember("member", MetadataCatalogDetail)
-
-	ExecutionRecord_executionId = ExecutionRecord.AddMember("executionId", _ExecutionId)
-
-	ExecutionRecord_executionStatus = ExecutionRecord.AddMember("executionStatus", ExecutionStatus)
-
-	ExecutionRecord_executionResult = ExecutionRecord.AddMember("executionResult", ExecutionResult)
-
-	ExecutionRecord_startedAt = ExecutionRecord.AddMember("startedAt", _Date)
-
-	ExecutionRecord_lastUpdatedAt = ExecutionRecord.AddMember("lastUpdatedAt", _Date)
-
-	ExecutionRecord_dataPullStartTime = ExecutionRecord.AddMember("dataPullStartTime", _Date)
-
-	ExecutionRecord_dataPullEndTime = ExecutionRecord.AddMember("dataPullEndTime", _Date)
-
-	ExecutionRecord_metadataCatalogDetails = ExecutionRecord.AddMember("metadataCatalogDetails", _MetadataCatalogDetails)
-
-	FlowStatus_ACTIVE = FlowStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FlowStatus_DEPRECATED = FlowStatus.AddMember("DEPRECATED", smithyprelude.Unit)
-
-	FlowStatus_DELETED = FlowStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	FlowStatus_DRAFT = FlowStatus.AddMember("DRAFT", smithyprelude.Unit)
-
-	FlowStatus_ERRORED = FlowStatus.AddMember("ERRORED", smithyprelude.Unit)
-
-	FlowStatus_SUSPENDED = FlowStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	FlowDefinition_flowArn = FlowDefinition.AddMember("flowArn", _FlowArn)
-
-	FlowDefinition_description = FlowDefinition.AddMember("description", _FlowDescription)
-
-	FlowDefinition_flowName = FlowDefinition.AddMember("flowName", _FlowName)
-
-	FlowDefinition_flowStatus = FlowDefinition.AddMember("flowStatus", FlowStatus)
-
-	FlowDefinition_sourceConnectorType = FlowDefinition.AddMember("sourceConnectorType", ConnectorType)
-
-	FlowDefinition_sourceConnectorLabel = FlowDefinition.AddMember("sourceConnectorLabel", _ConnectorLabel)
-
-	FlowDefinition_destinationConnectorType = FlowDefinition.AddMember("destinationConnectorType", ConnectorType)
-
-	FlowDefinition_destinationConnectorLabel = FlowDefinition.AddMember("destinationConnectorLabel", _ConnectorLabel)
-
-	FlowDefinition_triggerType = FlowDefinition.AddMember("triggerType", TriggerType)
-
-	FlowDefinition_createdAt = FlowDefinition.AddMember("createdAt", _Date)
-
-	FlowDefinition_lastUpdatedAt = FlowDefinition.AddMember("lastUpdatedAt", _Date)
-
-	FlowDefinition_createdBy = FlowDefinition.AddMember("createdBy", _CreatedBy)
-
-	FlowDefinition_lastUpdatedBy = FlowDefinition.AddMember("lastUpdatedBy", _UpdatedBy)
-
-	FlowDefinition_tags = FlowDefinition.AddMember("tags", _TagMap)
-
-	FlowDefinition_lastRunExecutionDetails = FlowDefinition.AddMember("lastRunExecutionDetails", ExecutionDetails)
-
-	_FlowExecutionList_member = _FlowExecutionList.AddMember("member", ExecutionRecord)
-
-	_FlowList_member = _FlowList.AddMember("member", FlowDefinition)
-
-	GlueDataCatalogConfig_roleArn = GlueDataCatalogConfig.AddMember("roleArn", _GlueDataCatalogIAMRole)
-
-	GlueDataCatalogConfig_databaseName = GlueDataCatalogConfig.AddMember("databaseName", _GlueDataCatalogDatabaseName)
-
-	GlueDataCatalogConfig_tablePrefix = GlueDataCatalogConfig.AddMember("tablePrefix", _GlueDataCatalogTablePrefix)
-
-	GoogleAnalyticsSourceProperties_object = GoogleAnalyticsSourceProperties.AddMember("object", _Object)
-
-	IncrementalPullConfig_datetimeTypeFieldName = IncrementalPullConfig.AddMember("datetimeTypeFieldName", _DatetimeTypeFieldName)
-
-	InforNexusSourceProperties_object = InforNexusSourceProperties.AddMember("object", _Object)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ErrorMessage)
-
-	MarketoSourceProperties_object = MarketoSourceProperties.AddMember("object", _Object)
-
-	MetadataCatalogConfig_glueDataCatalog = MetadataCatalogConfig.AddMember("glueDataCatalog", GlueDataCatalogConfig)
-
-	OperatorPropertiesKeys_VALUE = OperatorPropertiesKeys.AddMember("VALUE", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_VALUES = OperatorPropertiesKeys.AddMember("VALUES", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_DATA_TYPE = OperatorPropertiesKeys.AddMember("DATA_TYPE", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_UPPER_BOUND = OperatorPropertiesKeys.AddMember("UPPER_BOUND", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_LOWER_BOUND = OperatorPropertiesKeys.AddMember("LOWER_BOUND", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_SOURCE_DATA_TYPE = OperatorPropertiesKeys.AddMember("SOURCE_DATA_TYPE", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_DESTINATION_DATA_TYPE = OperatorPropertiesKeys.AddMember("DESTINATION_DATA_TYPE", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_VALIDATION_ACTION = OperatorPropertiesKeys.AddMember("VALIDATION_ACTION", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_MASK_VALUE = OperatorPropertiesKeys.AddMember("MASK_VALUE", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_MASK_LENGTH = OperatorPropertiesKeys.AddMember("MASK_LENGTH", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_TRUNCATE_LENGTH = OperatorPropertiesKeys.AddMember("TRUNCATE_LENGTH", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_MATH_OPERATION_FIELDS_ORDER = OperatorPropertiesKeys.AddMember("MATH_OPERATION_FIELDS_ORDER", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_CONCAT_FORMAT = OperatorPropertiesKeys.AddMember("CONCAT_FORMAT", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_SUBFIELD_CATEGORY_MAP = OperatorPropertiesKeys.AddMember("SUBFIELD_CATEGORY_MAP", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_EXCLUDE_SOURCE_FIELDS_LIST = OperatorPropertiesKeys.AddMember("EXCLUDE_SOURCE_FIELDS_LIST", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_INCLUDE_NEW_FIELDS = OperatorPropertiesKeys.AddMember("INCLUDE_NEW_FIELDS", smithyprelude.Unit)
-
-	OperatorPropertiesKeys_ORDERED_PARTITION_KEYS_LIST = OperatorPropertiesKeys.AddMember("ORDERED_PARTITION_KEYS_LIST", smithyprelude.Unit)
-
-	PardotSourceProperties_object = PardotSourceProperties.AddMember("object", _Object)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	S3InputFileType_CSV = S3InputFileType.AddMember("CSV", smithyprelude.Unit)
-
-	S3InputFileType_JSON = S3InputFileType.AddMember("JSON", smithyprelude.Unit)
-
-	S3InputFormatConfig_s3InputFileType = S3InputFormatConfig.AddMember("s3InputFileType", S3InputFileType)
-
-	S3SourceProperties_bucketName = S3SourceProperties.AddMember("bucketName", _BucketName)
-
-	S3SourceProperties_bucketPrefix = S3SourceProperties.AddMember("bucketPrefix", _BucketPrefix)
-
-	S3SourceProperties_s3InputFormatConfig = S3SourceProperties.AddMember("s3InputFormatConfig", S3InputFormatConfig)
-
-	SalesforceSourceProperties_object = SalesforceSourceProperties.AddMember("object", _Object)
-
-	SalesforceSourceProperties_enableDynamicFieldUpdate = SalesforceSourceProperties.AddMember("enableDynamicFieldUpdate", _Boolean)
-
-	SalesforceSourceProperties_includeDeletedRecords = SalesforceSourceProperties.AddMember("includeDeletedRecords", _Boolean)
-
-	SalesforceSourceProperties_dataTransferApi = SalesforceSourceProperties.AddMember("dataTransferApi", SalesforceDataTransferApi)
-
-	SAPODataPaginationConfig_maxPageSize = SAPODataPaginationConfig.AddMember("maxPageSize", _SAPODataMaxPageSize)
-
-	SAPODataParallelismConfig_maxParallelism = SAPODataParallelismConfig.AddMember("maxParallelism", _SAPODataMaxParallelism)
-
-	SAPODataSourceProperties_objectPath = SAPODataSourceProperties.AddMember("objectPath", _Object)
-
-	SAPODataSourceProperties_parallelismConfig = SAPODataSourceProperties.AddMember("parallelismConfig", SAPODataParallelismConfig)
-
-	SAPODataSourceProperties_paginationConfig = SAPODataSourceProperties.AddMember("paginationConfig", SAPODataPaginationConfig)
-
-	ScheduledTriggerProperties_scheduleExpression = ScheduledTriggerProperties.AddMember("scheduleExpression", _ScheduleExpression)
-
-	ScheduledTriggerProperties_dataPullMode = ScheduledTriggerProperties.AddMember("dataPullMode", DataPullMode)
-
-	ScheduledTriggerProperties_scheduleStartTime = ScheduledTriggerProperties.AddMember("scheduleStartTime", _Date)
-
-	ScheduledTriggerProperties_scheduleEndTime = ScheduledTriggerProperties.AddMember("scheduleEndTime", _Date)
-
-	ScheduledTriggerProperties_timezone = ScheduledTriggerProperties.AddMember("timezone", _Timezone)
-
-	ScheduledTriggerProperties_scheduleOffset = ScheduledTriggerProperties.AddMember("scheduleOffset", _ScheduleOffset)
-
-	ScheduledTriggerProperties_firstExecutionFrom = ScheduledTriggerProperties.AddMember("firstExecutionFrom", _Date)
-
-	ScheduledTriggerProperties_flowErrorDeactivationThreshold = ScheduledTriggerProperties.AddMember("flowErrorDeactivationThreshold", _FlowErrorDeactivationThreshold)
-
-	ServiceNowSourceProperties_object = ServiceNowSourceProperties.AddMember("object", _Object)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	SingularSourceProperties_object = SingularSourceProperties.AddMember("object", _Object)
-
-	SlackSourceProperties_object = SlackSourceProperties.AddMember("object", _Object)
-
-	TrendmicroSourceProperties_object = TrendmicroSourceProperties.AddMember("object", _Object)
-
-	VeevaSourceProperties_object = VeevaSourceProperties.AddMember("object", _Object)
-
-	VeevaSourceProperties_documentType = VeevaSourceProperties.AddMember("documentType", _DocumentType)
-
-	VeevaSourceProperties_includeSourceFiles = VeevaSourceProperties.AddMember("includeSourceFiles", _Boolean)
-
-	VeevaSourceProperties_includeRenditions = VeevaSourceProperties.AddMember("includeRenditions", _Boolean)
-
-	VeevaSourceProperties_includeAllVersions = VeevaSourceProperties.AddMember("includeAllVersions", _Boolean)
-
-	ZendeskSourceProperties_object = ZendeskSourceProperties.AddMember("object", _Object)
-
-	SourceConnectorProperties_Amplitude = SourceConnectorProperties.AddMember("Amplitude", AmplitudeSourceProperties)
-
-	SourceConnectorProperties_Datadog = SourceConnectorProperties.AddMember("Datadog", DatadogSourceProperties)
-
-	SourceConnectorProperties_Dynatrace = SourceConnectorProperties.AddMember("Dynatrace", DynatraceSourceProperties)
-
-	SourceConnectorProperties_GoogleAnalytics = SourceConnectorProperties.AddMember("GoogleAnalytics", GoogleAnalyticsSourceProperties)
-
-	SourceConnectorProperties_InforNexus = SourceConnectorProperties.AddMember("InforNexus", InforNexusSourceProperties)
-
-	SourceConnectorProperties_Marketo = SourceConnectorProperties.AddMember("Marketo", MarketoSourceProperties)
-
-	SourceConnectorProperties_S3 = SourceConnectorProperties.AddMember("S3", S3SourceProperties)
-
-	SourceConnectorProperties_Salesforce = SourceConnectorProperties.AddMember("Salesforce", SalesforceSourceProperties)
-
-	SourceConnectorProperties_ServiceNow = SourceConnectorProperties.AddMember("ServiceNow", ServiceNowSourceProperties)
-
-	SourceConnectorProperties_Singular = SourceConnectorProperties.AddMember("Singular", SingularSourceProperties)
-
-	SourceConnectorProperties_Slack = SourceConnectorProperties.AddMember("Slack", SlackSourceProperties)
-
-	SourceConnectorProperties_Trendmicro = SourceConnectorProperties.AddMember("Trendmicro", TrendmicroSourceProperties)
-
-	SourceConnectorProperties_Veeva = SourceConnectorProperties.AddMember("Veeva", VeevaSourceProperties)
-
-	SourceConnectorProperties_Zendesk = SourceConnectorProperties.AddMember("Zendesk", ZendeskSourceProperties)
-
-	SourceConnectorProperties_SAPOData = SourceConnectorProperties.AddMember("SAPOData", SAPODataSourceProperties)
-
-	SourceConnectorProperties_CustomConnector = SourceConnectorProperties.AddMember("CustomConnector", CustomConnectorSourceProperties)
-
-	SourceConnectorProperties_Pardot = SourceConnectorProperties.AddMember("Pardot", PardotSourceProperties)
-
-	_SourceFields_member = _SourceFields.AddMember("member", _String)
-
-	SourceFlowConfig_connectorType = SourceFlowConfig.AddMember("connectorType", ConnectorType)
-
-	SourceFlowConfig_apiVersion = SourceFlowConfig.AddMember("apiVersion", _ApiVersion)
-
-	SourceFlowConfig_connectorProfileName = SourceFlowConfig.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	SourceFlowConfig_sourceConnectorProperties = SourceFlowConfig.AddMember("sourceConnectorProperties", SourceConnectorProperties)
-
-	SourceFlowConfig_incrementalPullConfig = SourceFlowConfig.AddMember("incrementalPullConfig", IncrementalPullConfig)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TaskType_ARITHMETIC = TaskType.AddMember("ARITHMETIC", smithyprelude.Unit)
-
-	TaskType_FILTER = TaskType.AddMember("FILTER", smithyprelude.Unit)
-
-	TaskType_MAP = TaskType.AddMember("MAP", smithyprelude.Unit)
-
-	TaskType_MAP_ALL = TaskType.AddMember("MAP_ALL", smithyprelude.Unit)
-
-	TaskType_MASK = TaskType.AddMember("MASK", smithyprelude.Unit)
-
-	TaskType_MERGE = TaskType.AddMember("MERGE", smithyprelude.Unit)
-
-	TaskType_PASSTHROUGH = TaskType.AddMember("PASSTHROUGH", smithyprelude.Unit)
-
-	TaskType_TRUNCATE = TaskType.AddMember("TRUNCATE", smithyprelude.Unit)
-
-	TaskType_VALIDATE = TaskType.AddMember("VALIDATE", smithyprelude.Unit)
-
-	TaskType_PARTITION = TaskType.AddMember("PARTITION", smithyprelude.Unit)
-
-	_TaskPropertiesMap_key = _TaskPropertiesMap.AddMember("key", OperatorPropertiesKeys)
-
-	_TaskPropertiesMap_value = _TaskPropertiesMap.AddMember("value", _Property)
-
-	Task_sourceFields = Task.AddMember("sourceFields", _SourceFields)
-
-	Task_connectorOperator = Task.AddMember("connectorOperator", ConnectorOperator)
-
-	Task_destinationField = Task.AddMember("destinationField", _DestinationField)
-
-	Task_taskType = Task.AddMember("taskType", TaskType)
-
-	Task_taskProperties = Task.AddMember("taskProperties", _TaskPropertiesMap)
-
-	_Tasks_member = _Tasks.AddMember("member", Task)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	TriggerProperties_Scheduled = TriggerProperties.AddMember("Scheduled", ScheduledTriggerProperties)
-
-	TriggerConfig_triggerType = TriggerConfig.AddMember("triggerType", TriggerType)
-
-	TriggerConfig_triggerProperties = TriggerConfig.AddMember("triggerProperties", TriggerProperties)
-
-	UnsupportedOperationException_message = UnsupportedOperationException.AddMember("message", _ErrorMessage)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	CancelFlowExecutionsRequest_flowName = CancelFlowExecutionsRequest.AddMember("flowName", _FlowName)
-
-	CancelFlowExecutionsRequest_executionIds = CancelFlowExecutionsRequest.AddMember("executionIds", _ExecutionIds)
-
-	CancelFlowExecutionsResponse_invalidExecutions = CancelFlowExecutionsResponse.AddMember("invalidExecutions", _ExecutionIds)
-
-	CreateConnectorProfileRequest_connectorProfileName = CreateConnectorProfileRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	CreateConnectorProfileRequest_kmsArn = CreateConnectorProfileRequest.AddMember("kmsArn", _KMSArn)
-
-	CreateConnectorProfileRequest_connectorType = CreateConnectorProfileRequest.AddMember("connectorType", ConnectorType)
-
-	CreateConnectorProfileRequest_connectorLabel = CreateConnectorProfileRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	CreateConnectorProfileRequest_connectionMode = CreateConnectorProfileRequest.AddMember("connectionMode", ConnectionMode)
-
-	CreateConnectorProfileRequest_connectorProfileConfig = CreateConnectorProfileRequest.AddMember("connectorProfileConfig", ConnectorProfileConfig)
-
-	CreateConnectorProfileRequest_clientToken = CreateConnectorProfileRequest.AddMember("clientToken", _ClientToken)
-
-	CreateConnectorProfileResponse_connectorProfileArn = CreateConnectorProfileResponse.AddMember("connectorProfileArn", _ConnectorProfileArn)
-
-	CreateFlowRequest_flowName = CreateFlowRequest.AddMember("flowName", _FlowName)
-
-	CreateFlowRequest_description = CreateFlowRequest.AddMember("description", _FlowDescription)
-
-	CreateFlowRequest_kmsArn = CreateFlowRequest.AddMember("kmsArn", _KMSArn)
-
-	CreateFlowRequest_triggerConfig = CreateFlowRequest.AddMember("triggerConfig", TriggerConfig)
-
-	CreateFlowRequest_sourceFlowConfig = CreateFlowRequest.AddMember("sourceFlowConfig", SourceFlowConfig)
-
-	CreateFlowRequest_destinationFlowConfigList = CreateFlowRequest.AddMember("destinationFlowConfigList", _DestinationFlowConfigList)
-
-	CreateFlowRequest_tasks = CreateFlowRequest.AddMember("tasks", _Tasks)
-
-	CreateFlowRequest_tags = CreateFlowRequest.AddMember("tags", _TagMap)
-
-	CreateFlowRequest_metadataCatalogConfig = CreateFlowRequest.AddMember("metadataCatalogConfig", MetadataCatalogConfig)
-
-	CreateFlowRequest_clientToken = CreateFlowRequest.AddMember("clientToken", _ClientToken)
-
-	CreateFlowResponse_flowArn = CreateFlowResponse.AddMember("flowArn", _FlowArn)
-
-	CreateFlowResponse_flowStatus = CreateFlowResponse.AddMember("flowStatus", FlowStatus)
-
-	DeleteConnectorProfileRequest_connectorProfileName = DeleteConnectorProfileRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	DeleteConnectorProfileRequest_forceDelete = DeleteConnectorProfileRequest.AddMember("forceDelete", _Boolean)
-
-	DeleteFlowRequest_flowName = DeleteFlowRequest.AddMember("flowName", _FlowName)
-
-	DeleteFlowRequest_forceDelete = DeleteFlowRequest.AddMember("forceDelete", _Boolean)
-
-	DescribeConnectorEntityRequest_connectorEntityName = DescribeConnectorEntityRequest.AddMember("connectorEntityName", _EntityName)
-
-	DescribeConnectorEntityRequest_connectorType = DescribeConnectorEntityRequest.AddMember("connectorType", ConnectorType)
-
-	DescribeConnectorEntityRequest_connectorProfileName = DescribeConnectorEntityRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	DescribeConnectorEntityRequest_apiVersion = DescribeConnectorEntityRequest.AddMember("apiVersion", _ApiVersion)
-
-	DescribeConnectorEntityResponse_connectorEntityFields = DescribeConnectorEntityResponse.AddMember("connectorEntityFields", _ConnectorEntityFieldList)
-
-	DescribeConnectorRequest_connectorType = DescribeConnectorRequest.AddMember("connectorType", ConnectorType)
-
-	DescribeConnectorRequest_connectorLabel = DescribeConnectorRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	DescribeConnectorResponse_connectorConfiguration = DescribeConnectorResponse.AddMember("connectorConfiguration", ConnectorConfiguration)
-
-	DescribeConnectorProfilesRequest_connectorProfileNames = DescribeConnectorProfilesRequest.AddMember("connectorProfileNames", _ConnectorProfileNameList)
-
-	DescribeConnectorProfilesRequest_connectorType = DescribeConnectorProfilesRequest.AddMember("connectorType", ConnectorType)
-
-	DescribeConnectorProfilesRequest_connectorLabel = DescribeConnectorProfilesRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	DescribeConnectorProfilesRequest_maxResults = DescribeConnectorProfilesRequest.AddMember("maxResults", _MaxResults)
-
-	DescribeConnectorProfilesRequest_nextToken = DescribeConnectorProfilesRequest.AddMember("nextToken", _NextToken)
-
-	DescribeConnectorProfilesResponse_connectorProfileDetails = DescribeConnectorProfilesResponse.AddMember("connectorProfileDetails", _ConnectorProfileDetailList)
-
-	DescribeConnectorProfilesResponse_nextToken = DescribeConnectorProfilesResponse.AddMember("nextToken", _NextToken)
-
-	DescribeConnectorsRequest_connectorTypes = DescribeConnectorsRequest.AddMember("connectorTypes", _ConnectorTypeList)
-
-	DescribeConnectorsRequest_maxResults = DescribeConnectorsRequest.AddMember("maxResults", _MaxResults)
-
-	DescribeConnectorsRequest_nextToken = DescribeConnectorsRequest.AddMember("nextToken", _NextToken)
-
-	DescribeConnectorsResponse_connectorConfigurations = DescribeConnectorsResponse.AddMember("connectorConfigurations", _ConnectorConfigurationsMap)
-
-	DescribeConnectorsResponse_connectors = DescribeConnectorsResponse.AddMember("connectors", _ConnectorList)
-
-	DescribeConnectorsResponse_nextToken = DescribeConnectorsResponse.AddMember("nextToken", _NextToken)
-
-	DescribeFlowExecutionRecordsRequest_flowName = DescribeFlowExecutionRecordsRequest.AddMember("flowName", _FlowName)
-
-	DescribeFlowExecutionRecordsRequest_maxResults = DescribeFlowExecutionRecordsRequest.AddMember("maxResults", _MaxResults)
-
-	DescribeFlowExecutionRecordsRequest_nextToken = DescribeFlowExecutionRecordsRequest.AddMember("nextToken", _NextToken)
-
-	DescribeFlowExecutionRecordsResponse_flowExecutions = DescribeFlowExecutionRecordsResponse.AddMember("flowExecutions", _FlowExecutionList)
-
-	DescribeFlowExecutionRecordsResponse_nextToken = DescribeFlowExecutionRecordsResponse.AddMember("nextToken", _NextToken)
-
-	DescribeFlowRequest_flowName = DescribeFlowRequest.AddMember("flowName", _FlowName)
-
-	DescribeFlowResponse_flowArn = DescribeFlowResponse.AddMember("flowArn", _FlowArn)
-
-	DescribeFlowResponse_description = DescribeFlowResponse.AddMember("description", _FlowDescription)
-
-	DescribeFlowResponse_flowName = DescribeFlowResponse.AddMember("flowName", _FlowName)
-
-	DescribeFlowResponse_kmsArn = DescribeFlowResponse.AddMember("kmsArn", _KMSArn)
-
-	DescribeFlowResponse_flowStatus = DescribeFlowResponse.AddMember("flowStatus", FlowStatus)
-
-	DescribeFlowResponse_flowStatusMessage = DescribeFlowResponse.AddMember("flowStatusMessage", _FlowStatusMessage)
-
-	DescribeFlowResponse_sourceFlowConfig = DescribeFlowResponse.AddMember("sourceFlowConfig", SourceFlowConfig)
-
-	DescribeFlowResponse_destinationFlowConfigList = DescribeFlowResponse.AddMember("destinationFlowConfigList", _DestinationFlowConfigList)
-
-	DescribeFlowResponse_lastRunExecutionDetails = DescribeFlowResponse.AddMember("lastRunExecutionDetails", ExecutionDetails)
-
-	DescribeFlowResponse_triggerConfig = DescribeFlowResponse.AddMember("triggerConfig", TriggerConfig)
-
-	DescribeFlowResponse_tasks = DescribeFlowResponse.AddMember("tasks", _Tasks)
-
-	DescribeFlowResponse_createdAt = DescribeFlowResponse.AddMember("createdAt", _Date)
-
-	DescribeFlowResponse_lastUpdatedAt = DescribeFlowResponse.AddMember("lastUpdatedAt", _Date)
-
-	DescribeFlowResponse_createdBy = DescribeFlowResponse.AddMember("createdBy", _CreatedBy)
-
-	DescribeFlowResponse_lastUpdatedBy = DescribeFlowResponse.AddMember("lastUpdatedBy", _UpdatedBy)
-
-	DescribeFlowResponse_tags = DescribeFlowResponse.AddMember("tags", _TagMap)
-
-	DescribeFlowResponse_metadataCatalogConfig = DescribeFlowResponse.AddMember("metadataCatalogConfig", MetadataCatalogConfig)
-
-	DescribeFlowResponse_lastRunMetadataCatalogDetails = DescribeFlowResponse.AddMember("lastRunMetadataCatalogDetails", _MetadataCatalogDetails)
-
-	DescribeFlowResponse_schemaVersion = DescribeFlowResponse.AddMember("schemaVersion", _Long)
-
-	ListConnectorEntitiesRequest_connectorProfileName = ListConnectorEntitiesRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	ListConnectorEntitiesRequest_connectorType = ListConnectorEntitiesRequest.AddMember("connectorType", ConnectorType)
-
-	ListConnectorEntitiesRequest_entitiesPath = ListConnectorEntitiesRequest.AddMember("entitiesPath", _EntitiesPath)
-
-	ListConnectorEntitiesRequest_apiVersion = ListConnectorEntitiesRequest.AddMember("apiVersion", _ApiVersion)
-
-	ListConnectorEntitiesRequest_maxResults = ListConnectorEntitiesRequest.AddMember("maxResults", _ListEntitiesMaxResults)
-
-	ListConnectorEntitiesRequest_nextToken = ListConnectorEntitiesRequest.AddMember("nextToken", _NextToken)
-
-	ListConnectorEntitiesResponse_connectorEntityMap = ListConnectorEntitiesResponse.AddMember("connectorEntityMap", _ConnectorEntityMap)
-
-	ListConnectorEntitiesResponse_nextToken = ListConnectorEntitiesResponse.AddMember("nextToken", _NextToken)
-
-	ListConnectorsRequest_maxResults = ListConnectorsRequest.AddMember("maxResults", _MaxResults)
-
-	ListConnectorsRequest_nextToken = ListConnectorsRequest.AddMember("nextToken", _NextToken)
-
-	ListConnectorsResponse_connectors = ListConnectorsResponse.AddMember("connectors", _ConnectorList)
-
-	ListConnectorsResponse_nextToken = ListConnectorsResponse.AddMember("nextToken", _NextToken)
-
-	ListFlowsRequest_maxResults = ListFlowsRequest.AddMember("maxResults", _MaxResults)
-
-	ListFlowsRequest_nextToken = ListFlowsRequest.AddMember("nextToken", _NextToken)
-
-	ListFlowsResponse_flows = ListFlowsResponse.AddMember("flows", _FlowList)
-
-	ListFlowsResponse_nextToken = ListFlowsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	RegisterConnectorRequest_connectorLabel = RegisterConnectorRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	RegisterConnectorRequest_description = RegisterConnectorRequest.AddMember("description", _Description)
-
-	RegisterConnectorRequest_connectorProvisioningType = RegisterConnectorRequest.AddMember("connectorProvisioningType", ConnectorProvisioningType)
-
-	RegisterConnectorRequest_connectorProvisioningConfig = RegisterConnectorRequest.AddMember("connectorProvisioningConfig", ConnectorProvisioningConfig)
-
-	RegisterConnectorRequest_clientToken = RegisterConnectorRequest.AddMember("clientToken", _ClientToken)
-
-	RegisterConnectorResponse_connectorArn = RegisterConnectorResponse.AddMember("connectorArn", _ARN)
-
-	ResetConnectorMetadataCacheRequest_connectorProfileName = ResetConnectorMetadataCacheRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	ResetConnectorMetadataCacheRequest_connectorType = ResetConnectorMetadataCacheRequest.AddMember("connectorType", ConnectorType)
-
-	ResetConnectorMetadataCacheRequest_connectorEntityName = ResetConnectorMetadataCacheRequest.AddMember("connectorEntityName", _EntityName)
-
-	ResetConnectorMetadataCacheRequest_entitiesPath = ResetConnectorMetadataCacheRequest.AddMember("entitiesPath", _EntitiesPath)
-
-	ResetConnectorMetadataCacheRequest_apiVersion = ResetConnectorMetadataCacheRequest.AddMember("apiVersion", _ApiVersion)
-
-	StartFlowRequest_flowName = StartFlowRequest.AddMember("flowName", _FlowName)
-
-	StartFlowRequest_clientToken = StartFlowRequest.AddMember("clientToken", _ClientToken)
-
-	StartFlowResponse_flowArn = StartFlowResponse.AddMember("flowArn", _FlowArn)
-
-	StartFlowResponse_flowStatus = StartFlowResponse.AddMember("flowStatus", FlowStatus)
-
-	StartFlowResponse_executionId = StartFlowResponse.AddMember("executionId", _ExecutionId)
-
-	StopFlowRequest_flowName = StopFlowRequest.AddMember("flowName", _FlowName)
-
-	StopFlowResponse_flowArn = StopFlowResponse.AddMember("flowArn", _FlowArn)
-
-	StopFlowResponse_flowStatus = StopFlowResponse.AddMember("flowStatus", FlowStatus)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UnregisterConnectorRequest_connectorLabel = UnregisterConnectorRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	UnregisterConnectorRequest_forceDelete = UnregisterConnectorRequest.AddMember("forceDelete", _Boolean)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateConnectorProfileRequest_connectorProfileName = UpdateConnectorProfileRequest.AddMember("connectorProfileName", _ConnectorProfileName)
-
-	UpdateConnectorProfileRequest_connectionMode = UpdateConnectorProfileRequest.AddMember("connectionMode", ConnectionMode)
-
-	UpdateConnectorProfileRequest_connectorProfileConfig = UpdateConnectorProfileRequest.AddMember("connectorProfileConfig", ConnectorProfileConfig)
-
-	UpdateConnectorProfileRequest_clientToken = UpdateConnectorProfileRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateConnectorProfileResponse_connectorProfileArn = UpdateConnectorProfileResponse.AddMember("connectorProfileArn", _ConnectorProfileArn)
-
-	UpdateConnectorRegistrationRequest_connectorLabel = UpdateConnectorRegistrationRequest.AddMember("connectorLabel", _ConnectorLabel)
-
-	UpdateConnectorRegistrationRequest_description = UpdateConnectorRegistrationRequest.AddMember("description", _Description)
-
-	UpdateConnectorRegistrationRequest_connectorProvisioningConfig = UpdateConnectorRegistrationRequest.AddMember("connectorProvisioningConfig", ConnectorProvisioningConfig)
-
-	UpdateConnectorRegistrationRequest_clientToken = UpdateConnectorRegistrationRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateConnectorRegistrationResponse_connectorArn = UpdateConnectorRegistrationResponse.AddMember("connectorArn", _ARN)
-
-	UpdateFlowRequest_flowName = UpdateFlowRequest.AddMember("flowName", _FlowName)
-
-	UpdateFlowRequest_description = UpdateFlowRequest.AddMember("description", _FlowDescription)
-
-	UpdateFlowRequest_triggerConfig = UpdateFlowRequest.AddMember("triggerConfig", TriggerConfig)
-
-	UpdateFlowRequest_sourceFlowConfig = UpdateFlowRequest.AddMember("sourceFlowConfig", SourceFlowConfig)
-
-	UpdateFlowRequest_destinationFlowConfigList = UpdateFlowRequest.AddMember("destinationFlowConfigList", _DestinationFlowConfigList)
-
-	UpdateFlowRequest_tasks = UpdateFlowRequest.AddMember("tasks", _Tasks)
-
-	UpdateFlowRequest_metadataCatalogConfig = UpdateFlowRequest.AddMember("metadataCatalogConfig", MetadataCatalogConfig)
-
-	UpdateFlowRequest_clientToken = UpdateFlowRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateFlowResponse_flowStatus = UpdateFlowResponse.AddMember("flowStatus", FlowStatus)
-
+const ns = "com.amazonaws.appflow"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e55ka,
+	ePQcF,
+	eIGnA,
+	eyxeb,
+	eFZbA,
+	eYxIM,
+	ezf2a,
+	etD2Z,
+	ekIuS,
+	eQ0Wc,
+	e3SYW,
+	eV8A1,
+	eNE4n,
+	eaeQD,
+	eM9Sf,
+	en1Dq,
+	e0WIi,
+	eYPRu,
+	eMCcy,
+	eTF9d,
+	eXgvh,
+	edZFM,
+	eaLU0,
+	eZpiH,
+	eYjLi,
+	eEsur,
+	erhKV, eeVOu,
+	eQHAT,
+	eRyem,
+	ejeT1,
+	e8ciJ, ezLDS, eOV2i,
+	ezrjg, eROom, emhtO,
+	ejdSc, eHIj2,
+	ebZl5, eXUM1, eC0Cw,
+	eFvjf,
+	eIEAE,
+	e3JpR, eEQVu,
+	efvLd,
+	exl9I, eLfjC, eEF35,
+	epg6u,
+	ew7SU,
+	eeWcr,
+	eoZ6l,
+	ekZBw,
+	e5dm6,
+	eTHwp,
+	ev8pW,
+	eyV7K,
+	exKNE,
+	ewg3q, euFx2,
+	eTcSd, eBdy1, eDvI1, erFwx, eBbPt, eY7l1, e5z7z,
+	eqSaN, eKbvO, eITSA, e43cd, eoxON,
+	eVtKx, eDNBS, e7L1c, eNymB, eCssS, ewDUM, eWViM,
+	ehalB, eMXxt,
+	eK8bG, er0Q6, erA3Z,
+	eQ92R,
+	eaVgw,
+	exd5s,
+	egswC,
+	eIT3n, ep5sg,
+	eQ2fI,
+	eMLTc,
+	e4BxV,
+	eZJia,
+	eMQq9,
+	ekioQ,
+	eiIa1,
+	erXRE, eXdI4,
+	ejwQK, etmaN, e4GoP,
+	eBYsH, eRIQv,
+	eVV6F, eb5IA, eN63C, eNeT8, eZ4hA, eX9AG, ePABS, euvG8, e3tZY, ecqvq, ea3S8, epzml, eDE3u, ebX0k, evi6j, ez7V9, eWbGJ, esC5l, e9M1m, ekMoD, eXwU3, egQIH, eSGwX, ewjBS, emc4U, eEnzb, e79i8, e4jfM, ev7Co,
+	e2XmA, eSMWf, e7ndj,
+	emVoC,
+	e2Wkj, erwnD, eD9Wr, ehfOY, ej6OU, e3fRv, ej1Rz, eMPzR, e4paQ, e4X8u, ee7Vv, ePEy8, eDnY2,
+	eV0qC, e9FHj, e2ZOp, etyj8,
+	e1SI3, e8d31, eOhwh, ec4DS, ecaSw, ekDNB, e1nBy, eGMSB, eoLuC, eDnqQ, eBCLn, eYppN,
+	eNzBm, eksn4,
+	eWBtu, eCUNK,
+	eMkdc, e8D9L, e2Kn7,
+	eyUiK,
+	e7G5D, etxuD,
+	eD13w, eR8S8, ekDab, eQeFT, eaiwx, eYsGr, ep0lb, eL0iP, eB613, eFt6A, eAlDw, eaaDj, eoTkK, eYOah, eK501, ePByz, eZhLz, egKJe, eJCOA, eag7o, eVUD2, eAUOQ, ezO9H,
+	ejcpU,
+	eRWQO, elxcc,
+	ehVhZ,
+	eLLs6, e5O17, eRS80, ee4Ve,
+	eO8Q3, eWsGo, eAF7k, eB4HN, eDZa2, ejC8J, esyOG, eCUnU, e0Xi2, eGdxD, eXgLI, eVhx2, eWCPX, eukVH, e5ni5, ead6q, egTlD, encYh,
+	engI9,
+	egFve, eS958, eVD2f, eVA49, eNhNd, eNSfo, er6HN, eH581, e1i0c, eo5Gw, eQKvw,
+	ecFaN,
+	eKnGe, eZi7V, eOKOT,
+	eF38k, e8H7M, eeVs5, ePnQr, emBml, eCgEJ, e4ECr, eGGqI, ewgZh, e5TcJ, eoVJD, e5Rjj, ej6Gy, etkUL, ePfuE, ekMal, eNkfE, eHOiJ, e4WTb, eynAT,
+	eBKyk, ectrj,
+	eqtwz,
+	eKPgT, ev46S,
+	eceOW, eAclL, eewSs, e38wl, eIIwJ, eQSzL, eNWco, e3NoR, eIpIf, eqcRZ, esTwv, evOTO, eAVtC, e8xcC, eBA3d, eYnaU, eyeu3, emCm1, eqnhm, eVeRb,
+	esVuY, egLuI,
+	eD7KW, exx9z,
+	eliED, eEaTX, e4Q4W, eBqEm, ekH89, edQDV, e9bda, e0DyJ,
+	eE9jQ,
+	eKGDl, eLclD,
+	e2d1Z,
+	eaYzo, esYJv,
+	e9HIB,
+	eoIBm, eB3Y8,
+	eQoyu, es5lX,
+	e0aLJ, eKQdN, eZe3E, exjia, eWC9P, e1pov, ezQGt, eSgNK, eX5rj, eapdn, eEITT, ebYZQ, eL732, e2MGE, eItf8, eXU4d, eOxKa, eQW7r, eOJPz, efMrK, et6dr, e0LQW, eF9RT, e56vZ, eO9wI,
+	e5ABk, ekFoO,
+	eaVCb,
+	ewEVg,
+	eD0SX, ehFK9, eSvGC,
+	eCySG,
+	el1cw,
+	eGrVu, ebsPd, eGETj,
+	effrK, ez9zS,
+	esu1w, eGQis, eMyo6,
+	esJFS,
+	e88LR, e9W6J, enlQo, eYAZb, eN4s2, ew0gd,
+	e4beI, eFtUp, enV0S, eRMc0, eTg3F, eF5Ub,
+	e9VGp, e3dVD, eQgDt,
+	er7kz, efATE, enfDR, ex2fq,
+	efpae, eHfMS, eHcGx,
+	esKZP,
+	eW47f, emvA3, eBbEp,
+	eReJ7,
+	eDlnc,
+	eDOzs,
+	eGBuJ,
+	e5XQN,
+	ehMCO, eoGCF, eDA7N, eGI8z, edMr7, eUCgW, eEKgT, epXAg, eFfyj, eZ0OT, e5DyQ, ehYnM, eZ2Tm, eUy3s, eQ0rm, e23Rs,
+	ew2ru, euRLK, eSq7c,
+	eEC0M, ebX88,
+	eJzVi,
+	eKqvl, erJhF,
+	e9jMB, emJxL, ejN0c,
+	eDaAi, eE2oZ, emlKx,
+	eczdH, eyTlp, eikad, eqfFK,
+	epwRT,
+	eLagr,
+	eWDBn,
+	eaKgY,
+	ettR3, eFmc4, eddJQ, eBZDl, eAPoR, ex9C3, eqiuf, eK8k5, eOndF, eOF7P, engKP, eqFsu, eaG3u, e1GwX,
+	eKhm8,
+	e0cyz, emO9l, etCfg, eVRSd, e5aet, e0FNh, ecDYX,
+	ezV19, eViUS, eem31, eteKv, eddVR,
+	eBw7w, eRJ1K,
+	eTETI,
+	evlIr,
+	ey7ad,
+	e7PHr, ebBDz, ed3R6, eI8ay, e5PzU, ebzVz, eBfrL, egomQ, eu9kz, evjxY, elVL0, eUN8t, e2jxF, eMBr6, eurfl, e71fa,
+	eyGiA, efwMK,
+	eRz5X, e2Dp9,
+	eKqak,
+	eOlKB, esJeO,
+	eVUDq,
+	eZYsv,
+	e5eSd, eD6bv, ePBfE, etloI,
+	eRlQU, eqibB, eDbbF,
+	euPT3,
+	eYTte, eROBW, eCRun,
+	eik3U,
+	eePic, eygfI, eB1Eb, eDLuT,
+	eB34E,
+	eub60, ej39g,
+	eVxXu,
+	eZrqn, e0QHR, eTbjY, eti1k, ejHSc, ezKU6, eXqYU, eVdRC, e7YJK,
+	eQ9Sb, eHZZ9, eorgP, eiZ3L, eqDBz, eMz6v, eLqp9,
+	e8877, e2gD4, efEC0, eYYSh, egQUs, eEv2v,
+	eif2j,
+	exBH8, ennGP, e3Hpp, eRIxh, esqPJ, eDPQ2, e9L3D, eA4ot,
+	eZFQz, e6Rvx, eIZxc, eRz7k,
+	esZBI, exWbp,
+	eWfx9,
+	er86g, eEd2e, e8Osx, eoMia, e5FNL, ewUel, eWbvo, e5ldF, esyd1, eX9cV, eIb8k, e52w6, ee1LG, ePLsn, eofOg, eY4nS,
+	ezmcd,
+	e0CWu,
+	evjuT, e9dmq,
+	ewZRi, et0bn,
+	eMowq,
+	ezX6r, eQ53Z, eJTru, eHsop, egFCC, eCvil, e71Av,
+	etizW,
+	eW7bs, epH97, eawB3, e8hOd,
+	eeMEw,
+	er2Xv,
+	ex6FN,
+	efGeF, eLm2n, e7lcO,
+	eWa7G, eQjM0, e9HoT, eKRBT, eaFiW, el7Jt,
+	eWNFX,
+	exvXR, eTHl4,
+	e1a5e, e8Uvm,
+	eYQps,
+	eDxvV, eH1sc, evtzd, eMB5o,
+	eLE3t,
+	e4wvR, ejGli, e19QT,
+	ehWHa, exDhq,
+	egsCd,
+	ePhLN, erIce,
+	eZbOT, eNz3d,
+	eO9vA, e6qVp, eNbOj, eU9fs, eYO7d, eTZm8, etcCH, e9moo, eolf3, e8Sdv, eiHsN, exHml, eeqQi, eLrSq, eUW4t, efZbe,
+	eT3vK, eEQwr, endUr, eaHh7, eLNTh,
+	e1Ad7, ej4Yt,
+	eyi9G,
+	eW8dU, eY9X8,
+	eIxYi,
+	ew1MU, eFXmQ,
+	epGHC,
+	eNVP7,
+	easQ8,
+	e7DIL,
+	eWKnc,
+	eXV7o, eIIRc,
+	eaQMs,
+	eJyxi,
+	eHQ4A,
+	ehAv0,
+	epdNv,
+	e7P3t, eWyrr, eexyt, eOoGa, eSCcy, exgWD, eAjo9, e7vhL, e5XYe, eK70M, eTqCA, e4tK6, eVn3F, ea1gD, eDVrC, e0l58, eqkm5,
+	ehAb8, e3efE, eCABI, eW850, eEMxi,
+	etLpm, eGs98,
+	eAL7T, eM1Lr, eFcco,
+	ePcJd,
+	eq0Ta, egpn2,
+	eXYwW,
+	ehb8p, ehebD,
+	eyxle, enV25, ekdk3, eXRuC, e9gcP,
+	eVWSZ, exf0b,
+	eMnQg,
+	eLDAO,
+	eEW8R,
+	ei7Nh, eSHyG, eu9nC, euHVF, e273D, edfLZ,
+	edBQa, esvCN, e51s1, euauO, ejFxH, epl3s, eYYyV, eSlcr,
+	eCL11, e8eNh,
+	eBAgj, ezPia, ei5dR,
+	e3Vnl, e8Kwu, ehKf8, eHjWx, eXgUI, egm94,
+	eKG22, eXgA5, e9Y17, en1Ts,
+	er57Q, eSJoE,
+	eYowH, esnke, eXEI7, e4b8j,
+	eWXKX, ecdZl, eEKrE, ea7Mn, eY2YS, eMNpd,
+	ewqtZ, eC6HQ, ebNJ7, eDVaH,
+	eQDRT,
+	ezunH, em49G,
+	eMdj3,
+	eBzAR,
+	eTQcV, e0Z2f, e4wKz, eXGy6, eiLB9, extWX, ejm2U, eR9JR, eYuTA, emnwB, eM6mD, eJtBs, emdjj, ed5dx, epZ85, ewZ4D, efkYd, eIyNe, esz36, ex5xZ, ebwkv, emTWr,
+	eIgmY, ebWmm, eOooM, e72na, eCVlw, eXeNe, ekD7d, ej7oz, eUWZ5, etAlU, e3Yxc, evD8E, eHSOs, eCcuy, eLXFP, eKYIh, ezFMK, eXFJk,
+	ewx2S, evFd4, elQRO, eehqg, einOh, e1oCH, eXhys, eNdC7, eEZpV, eG97U, eitLW, eLqFo, eGnfl, eF7Cz, eyY5f, eLunr, ejCDC, eENPZ, evwte, e0JXo, eTCSw, e70IP,
+	ejm5m, e2yNr, eO2c4, e2PZj, ehM9b, eZuM0, ePlPT, ei1Yn, eAWob, eYNFw, e3yrm, eQZ9c, e2zZ1, ePQqH, eSgj2,
+	eGOBV, ePZcg, eweae, eSGXE, eIp66,
+	exOen, erVYP, eOSE4, ex6lr,
+	e9sxM,
+	eRfhM, e5PFR,
+	ek0cx,
+	eClWZ, erf57, eTK3j,
+	ebIEf, eiwA8,
+	e6r39,
+	eoiqf, ehucw, eBheT, erZNF,
+	eiDmC, ebfBN, eRlKn, eQfHL, eVwfS, erPfs,
+	eCM8D, ew0MZ, e4Z8J, eHN2F,
+	eGZhL, emHPS, eVlr5, eOroa, eiI18, eAhBW,
+	enPJQ,
+	eMnYN, e36MY, eU5W7, eEFqb,
+	e22H1, eU0D8, e8SJY, eSsN4,
+	esOeM,
+	e0DCL,
+	eXAl9, eFeEa, eWjf2,
+	ec6LL,
+	e72O2,
+	eRFxE,
+	eFH08, eicZI, eMzSf,
+	eUZnu,
+	ePZBg, eb7Ce, eE6fg,
+	ebdLt, eFL3k, ed5t9, erkkG, eXkz5, e8ltk, e6ND7, eOz3W, eQZwR, egSfR,
+	eHkaP, eTMQA, eqYzC, edfpQ, e6gYe,
+	e6ujG,
+	e2u7f,
+	esvEb,
+	esdQy, eUvp0,
+	egSdQ,
+	eiviC, egEB6, ezl99, e5vJ9,
+	evunP, ezfzD,
+	eRsV6,
+	e7qBA, eEchp, ejNIi, eGPp9, eo30i, evAxR, e672h, eFeKa, elnMB, eGdVw, eCp4w, ep3Uf, e4gVD, e7fOL, ep8rO, esQSC, eF8vd, ecZfr, evaC9, echrP, eq7wl,
+	eoVkC, eRGaH, eaV7y, eqO0W,
+	e4D7Y, eoJ44, eiHr6,
+	el9z5, eLD5g,
+	evU8j,
+	eB3yo, e11P8, ePec7, e6niw, eRi4p,
+	eMhIV, eEbCM, ePRYt, eX6W0,
+	eD4s8, e2IdN, eCdzs, e622t, eDn1u, eT4Gg, eWtpI, eyJnT, em8n4, e0me1, eiOmu, efPAV, ehpDq, eX5kc, ebR8J, eNUo3, eITOO, ennWb, eQ1Wm, eRu9d, epXar, eS9X8,
+	eZt8T, enZEE, ema4v, e0euZ, e8Was, eOVbh, ewjVP,
+	epb2o, eMuOd, eczLH, ezbDO,
+	ezYMA, e0fVo, eOsYT, eOMMB,
+	eB8QQ, ehkgq,
+	ekXBV, eKZmX, eEiKE, eNM0q, e2VfF, eynQj,
+	edOzD, eGwaA, exOJf, elcWo,
+	e3gMV, eyeUR, eZ0TC, eWoiz, euN4u,
+	eBn7U, elAjw, eTMGd, eKUIN, edDwk, e2rh3, eUt5Y, eWJv3, eRjxr, edgB1, eFAyB, ex6iW, eG3QH, eh4yY, esGyW, eFVJ5, eCwWF, eijzU, eoTMd, eL9jX, e1d0x, eMuU0,
+	ePBaQ, e7NPJ, eJgyd,
+	eogxQ, efx34, ey5MB, eZIpn, e2im0, ebf5y, ewTgP, eyFso, eVbdN,
+	e9y87, envqd, e0HR8, ePQrM, eWLA3, ePqBZ,
+	ewbCk,
+	eZPjs,
+	eZ5FV,
+	eo7Jr, ef4kH,
+	eccHs, eh1Ic,
+	ep3ht, eCftu, ekmeU, elIii,
+	enuUz, eKcUh, eD473, eRHYL, e3nlq, eDKBO, e1Juh, eOccy, efaYm,
+	ePG9s,
+	exCN8, eXzqL, eMiTF, etXxe, eIS6J, eHXM4, eTDcz,
+	eui97,
+	eOCTX, eY5Ra,
+	eIzjq,
+	e1cSd, e1IN7, eeinn, eFdob, e5V48, ejeeZ, eJ011, eSmhA, eLF2w, eLGFO, ewKsy, e4sAr, ezUP4, eW14U, eHg76, ePLac, eHoQ5, e4JHJ, eS9bv, exrX9, eXfrt, eI1c3,
+	e02ag, ehbdY, elDPQ, e685W,
+	ei96K, e0QJr,
+	eWeIY,
+	eec2i, eDZfs,
+	e0a0b, eqpX5,
+	eYSkD, eBD0C, edC3m, eqnTd, ejNvG, ec7lC, eW2w3, ezkNH, e7bPj, ejfJF, eKA6U, eGzL5, e9ssa, ehccq, eoe4y,
+	ecB2N, eBWH2,
+	e21vh,
+	eKRAF,
+	eMugU, ehN2d,
+	eGjEb, ecAPx, eZssQ, eH3e1, eDzLe, exwVt, eIHRD, euQQb, eq5q0, etPLg, eQCzW, ek17S, eBe5L, eZ9RB, eOYYe, eEcdt, eWEf4, e5aQu, eYm9I, eHprC,
+	eeUhr, eaWTq, enpK7, esjC9, eH9gm,
+	e6POA, eRSrL,
+	eCsP5, ec9S6,
+	exO3y, eVwh9,
+	efZMK, etfEM, ewVnK, eUxhp,
+	eZV3S, et4eO, ettoB, eXRTA, ekLCu, ePKoC, eRdSx, eX0iV,
+	eyDeM, eXd7t, eA2c1, eAN43, ezzdf,
+	eiEFI, e6ZaW,
+	eJTXc, ec0Rb, e4rAG, eI0ff, eOrly, eUvc8, eSFGG, enC3e, eKgft, eR4Me, ev6O4, eyuLj, eCVTr, eJwx6, esZ5s, eZnPk, eXN4p, eXCYM,
+	eEtxz, enX0C, ewqUc, eiJp2,
+	ekWJ1, epA6r,
+	ecfn3, eVDtK, eUrX2, efcVK, eTtdk, eiavf,
+	eKX3I,
+	eLdlk,
+	e972L, eK8iL, e8F6m,
+	ebkuD,
+	ee5np, eDTqV,
+	eN1GF, e9HvB,
+	eTKTM, eQXM6, e0dQX,
+	e4xW2, eV8V5,
+	eWkgf, evIay,
+	e6M2o, epyct,
+	e0k7O, eBVrP,
+	eO98N, ef9A7,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	e9SJv, eahi8, eALUV, eiTkf, eSjqW, evoNl,
+	eqYdq, eUg5v, elxrg,
+	eJdjD, eRQw7,
+	eIuGm, eHkwj, eIQP8, e7E8R, eyySO, eRK3W, eQj84, eeUr2, ecagx, efdut, eH8dR,
+	eOkKV, eJb8b,
+	eYBYL,
+	eC3nH,
+	etMza, eJSOj, eBj2Q,
+	epGOu, em7Sr,
+	e1Oh3, eL2Va, edxDB, eeBlb, eXCAy, ehI14, eFSDQ, esR53, ewWbs, ekIg7, ezAjD, eFB1q, er5sA, eaHYt, eUycO,
+	eSGls, eGyO7,
+	e5bSQ,
+	eqnNG,
+	eQPbU, e68MY,
+	eAube, ePOuB, evjDf,
+	eQv4d, eEdPY,
+	esamO, epNAc, eVazy, eZABW,
+	eDuBX, e3ScP,
+	e1xfn, eCawu,
+	exlrl,
+	eXisK,
+	ewHQZ, eAC0w, eAkdb, eWkR8,
+	eESas,
+	eQXtE, e76Hl, eXjqh, e6h9z,
+	eDHqJ,
+	eOfYK, eCVAt,
+	e6R8s,
+	exWGQ, eb5sk, eTWKy, e6qb1, e80fP, e7CYl, e7xpX, eDQgg, edBun, eKW7P, e9gwt, eJuBU, exL70, eZZqe, eYm2g, exZ91, e8ZLz, e8941, emnVO, eHVlx, eNVhl, egAYN,
+	ehGdi, eXHm4, eOBxQ,
+	eEhD0, eKS6d,
+	eadDG,
+	elXFJ, eYokj, eT5Rf, ekDOk, eAd9B, eCurj,
+	ec7Lb,
+	eEAhB,
+	eSeTs, exWTg, e57d3, eOtnH, eArS6,
+	eiX4I, eQfZJ, e9cLn, eXg9u, eHCao, eUiZX, eZLVZ, e5hD9, eU9SP, erkIS, ebrHs, eL59l, eAmoI, enhAK, empFV,
+	engxF, ezPUu, eEmF2, e8zRM, eGueA,
+	eMEFI, erwhi,
+	eZX2V, eKFtD, eWJO6, eePdB, eNfXa,
+	enFD5, eM4Ao,
+	eHmpm, eFtg0,
+	enQvW, ennzD, edFzw,
+	eCkGj, enlGt,
+	eNReR, eHDBp, ecXtl, embRQ, eROIP, ezmPZ, e1l1R, exxNp,
+	e41rV, e8A76,
+	e1Ulm, eiM5R, eHB8a, eEb2K, eUKfO, e5FBB, emrXB, eWNcm, eqrQA, etA5Z, eQ5qF,
+	eqJO2, ejk5a, eHMe9,
+	ejWFJ, eHm6s, elfzC,
+	eb5QK,
+	efEQW, eso6n, e5rJG,
+	eTTMl,
+	e8Clr, eQw4u, ez03B, e4za3, eSZwP,
+	etiSY, eCamW,
+	eW6aD, e3Kms, ew0MN,
+	ezSB4, eb1rZ,
+	eEg8N, eYwDr, eonXs, egoeP, eM2aE, eb0Me,
+	eEHov, e8L6r, ePgga,
+	eIJtb, ejLnL, e2fZi, e4fFK,
+	eEara, elY0S, eXGRy, eCADY,
+	elqBi, eWghB, eRgXx, eKRMT,
+	e25dT, ebJZC, eppgf,
+	edcdR, ehEM2,
+	e7Za7, eb3og, e4EJK, eMRnc, eC35l, eiBW2, e8RxZ, e2pFY, ethkg, e4rJl, efaf6, eaX64, e3Qgo, eYGHV, eKJcN, e7vNf, eWGFe, exeN4, efa3J, ec238,
+	eApLe, e7okh, eIqSD, eXQ1C, eg0av, e0lst, ech4P,
+	eaDu6, eHDef, eQALz,
+	eCuN3, ed5zQ, ePIuY,
+	eK2ce, eciN2, ezsYw,
+	eq4hX, eSxdP, eGARM,
+	eFtyE, esCZi, e0sZZ,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e6UTY, eLeZ2, epN02, ewT8a, eIkl7, eU7ju,
+	euN1g, e1hZQ,
+	eIh9k, ey4PB, eifk8, eJTYQ, eDbFe, eYWIF,
+	ex7UH,
+	eQEKp, eQeLo, eiize,
+	eEt0Z, eowwh, ePLOE, eKyt8,
+	ejMrK, epDLX,
+	er0nY, e871U, etQlB,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eCTHB, eSD14, e0SZp,
+	evWma,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eHL4Q, elzAV, eS6js, efnto, ekjz4,
+	edVAd, elFjM,
+	eX5rK, eKsIx, eiaXJ, eRyde, eb60Z,
+	e78Uc, epLp3,
+	eZ7HY, eHirA, eM8v9, eveGz, e0Jwf, el1mG, eYhH2, eX9WV, eyKvA,
+	ei8Ai, ecRsg smithy.SchemaExtensions
+
+var i55ka = n("CancelFlowExecutions")
+var iPQcF = n("CreateConnectorProfile")
+var iIGnA = n("CreateFlow")
+var iyxeb = n("DeleteConnectorProfile")
+var iFZbA = n("DeleteFlow")
+var iYxIM = n("DescribeConnector")
+var izf2a = n("DescribeConnectorEntity")
+var itD2Z = n("DescribeConnectorProfiles")
+var ikIuS = n("DescribeConnectors")
+var iQ0Wc = n("DescribeFlow")
+var i3SYW = n("DescribeFlowExecutionRecords")
+var iV8A1 = n("ListConnectorEntities")
+var iNE4n = n("ListConnectors")
+var iaeQD = n("ListFlows")
+var iM9Sf = n("ListTagsForResource")
+var in1Dq = n("RegisterConnector")
+var i0WIi = n("ResetConnectorMetadataCache")
+var iYPRu = n("StartFlow")
+var iMCcy = n("StopFlow")
+var iTF9d = n("TagResource")
+var iXgvh = n("UnregisterConnector")
+var idZFM = n("UntagResource")
+var iaLU0 = n("UpdateConnectorProfile")
+var iZpiH = n("UpdateConnectorRegistration")
+var iYjLi = n("UpdateFlow")
+var iEsur = n("SandstoneConfigurationServiceLambda")
+var irhKV = n("AccessDeniedException")
+var iQHAT = n("AccessKeyId")
+var iRyem = n("AccessToken")
+var ijeT1 = n("AccountName")
+var i8ciJ = n("AggregationConfig")
+var izrjg = n("AggregationType")
+var ijdSc = n("AmplitudeConnectorOperator")
+var ibZl5 = n("AmplitudeConnectorProfileCredentials")
+var iFvjf = n("AmplitudeConnectorProfileProperties")
+var iIEAE = n("AmplitudeMetadata")
+var i3JpR = n("AmplitudeSourceProperties")
+var ifvLd = n("ApiKey")
+var ixl9I = n("ApiKeyCredentials")
+var ipg6u = n("ApiSecretKey")
+var iw7SU = n("ApiToken")
+var ieWcr = n("ApiVersion")
+var ioZ6l = n("ApplicationHostUrl")
+var ikZBw = n("ApplicationKey")
+var i5dm6 = n("ApplicationServicePath")
+var iTHwp = n("ApplicationType")
+var iv8pW = n("ARN")
+var iyV7K = n("AuthCode")
+var ixKNE = n("AuthCodeUrl")
+var iwg3q = n("AuthCodeUrlList")
+var iTcSd = n("AuthenticationConfig")
+var iqSaN = n("AuthenticationType")
+var iVtKx = n("AuthParameter")
+var ihalB = n("AuthParameterList")
+var iK8bG = n("BasicAuthCredentials")
+var iQ92R = n("Boolean")
+var iaVgw = n("BucketName")
+var ixd5s = n("BucketPrefix")
+var igswC = n("BusinessUnitId")
+var iIT3n = n("CatalogType")
+var iQ2fI = n("ClientCredentialsArn")
+var iMLTc = n("ClientId")
+var i4BxV = n("ClientNumber")
+var iZJia = n("ClientSecret")
+var iMQq9 = n("ClientToken")
+var ikioQ = n("ClusterIdentifier")
+var iiIa1 = n("CodeVerifier")
+var irXRE = n("ConflictException")
+var ijwQK = n("ConnectionMode")
+var iBYsH = n("ConnectorAuthenticationException")
+var iVV6F = n("ConnectorConfiguration")
+var i2XmA = n("ConnectorConfigurationsMap")
+var imVoC = n("ConnectorDescription")
+var i2Wkj = n("ConnectorDetail")
+var iV0qC = n("ConnectorEntity")
+var i1SI3 = n("ConnectorEntityField")
+var iNzBm = n("ConnectorEntityFieldList")
+var iWBtu = n("ConnectorEntityList")
+var iMkdc = n("ConnectorEntityMap")
+var iyUiK = n("ConnectorLabel")
+var i7G5D = n("ConnectorList")
+var iD13w = n("ConnectorMetadata")
+var ijcpU = n("ConnectorMode")
+var iRWQO = n("ConnectorModeList")
+var ihVhZ = n("ConnectorName")
+var iLLs6 = n("ConnectorOAuthRequest")
+var iO8Q3 = n("ConnectorOperator")
+var ingI9 = n("ConnectorOwner")
+var igFve = n("ConnectorProfile")
+var icFaN = n("ConnectorProfileArn")
+var iKnGe = n("ConnectorProfileConfig")
+var iF38k = n("ConnectorProfileCredentials")
+var iBKyk = n("ConnectorProfileDetailList")
+var iqtwz = n("ConnectorProfileName")
+var iKPgT = n("ConnectorProfileNameList")
+var iceOW = n("ConnectorProfileProperties")
+var isVuY = n("ConnectorProvisioningConfig")
+var iD7KW = n("ConnectorProvisioningType")
+var iliED = n("ConnectorRuntimeSetting")
+var iE9jQ = n("ConnectorRuntimeSettingDataType")
+var iKGDl = n("ConnectorRuntimeSettingList")
+var i2d1Z = n("ConnectorRuntimeSettingScope")
+var iaYzo = n("ConnectorServerException")
+var i9HIB = n("ConnectorSuppliedValue")
+var ioIBm = n("ConnectorSuppliedValueList")
+var iQoyu = n("ConnectorSuppliedValueOptionList")
+var i0aLJ = n("ConnectorType")
+var i5ABk = n("ConnectorTypeList")
+var iaVCb = n("ConnectorVersion")
+var iwEVg = n("CreatedBy")
+var iD0SX = n("CredentialsMap")
+var iCySG = n("CredentialsMapKey")
+var il1cw = n("CredentialsMapValue")
+var iGrVu = n("CustomAuthConfig")
+var iffrK = n("CustomAuthConfigList")
+var isu1w = n("CustomAuthCredentials")
+var isJFS = n("CustomAuthenticationType")
+var i88LR = n("CustomConnectorDestinationProperties")
+var i4beI = n("CustomConnectorProfileCredentials")
+var i9VGp = n("CustomConnectorProfileProperties")
+var ir7kz = n("CustomConnectorSourceProperties")
+var ifpae = n("CustomerProfilesDestinationProperties")
+var isKZP = n("CustomerProfilesMetadata")
+var iW47f = n("CustomProperties")
+var iReJ7 = n("CustomPropertyKey")
+var iDlnc = n("CustomPropertyValue")
+var iDOzs = n("DataApiRoleArn")
+var iGBuJ = n("DatabaseName")
+var i5XQN = n("DatabaseUrl")
+var ihMCO = n("DatadogConnectorOperator")
+var iw2ru = n("DatadogConnectorProfileCredentials")
+var iEC0M = n("DatadogConnectorProfileProperties")
+var iJzVi = n("DatadogMetadata")
+var iKqvl = n("DatadogSourceProperties")
+var i9jMB = n("DataPullMode")
+var iDaAi = n("DataTransferApi")
+var iczdH = n("DataTransferApiType")
+var ipwRT = n("DataTransferApiTypeName")
+var iLagr = n("Date")
+var iWDBn = n("DatetimeTypeFieldName")
+var iaKgY = n("Description")
+var ittR3 = n("DestinationConnectorProperties")
+var iKhm8 = n("DestinationField")
+var i0cyz = n("DestinationFieldProperties")
+var izV19 = n("DestinationFlowConfig")
+var iBw7w = n("DestinationFlowConfigList")
+var iTETI = n("DocumentType")
+var ivlIr = n("DomainName")
+var iy7ad = n("Double")
+var i7PHr = n("DynatraceConnectorOperator")
+var iyGiA = n("DynatraceConnectorProfileCredentials")
+var iRz5X = n("DynatraceConnectorProfileProperties")
+var iKqak = n("DynatraceMetadata")
+var iOlKB = n("DynatraceSourceProperties")
+var iVUDq = n("EntitiesPath")
+var iZYsv = n("EntityName")
+var i5eSd = n("ErrorHandlingConfig")
+var iRlQU = n("ErrorInfo")
+var iuPT3 = n("ErrorMessage")
+var iYTte = n("EventBridgeDestinationProperties")
+var iik3U = n("EventBridgeMetadata")
+var iePic = n("ExecutionDetails")
+var iB34E = n("ExecutionId")
+var iub60 = n("ExecutionIds")
+var iVxXu = n("ExecutionMessage")
+var iZrqn = n("ExecutionRecord")
+var iQ9Sb = n("ExecutionResult")
+var i8877 = n("ExecutionStatus")
+var iif2j = n("FieldType")
+var ixBH8 = n("FieldTypeDetails")
+var iZFQz = n("FileType")
+var isZBI = n("FilterOperatorList")
+var iWfx9 = n("FlowArn")
+var ir86g = n("FlowDefinition")
+var izmcd = n("FlowDescription")
+var i0CWu = n("FlowErrorDeactivationThreshold")
+var ivjuT = n("FlowExecutionList")
+var iwZRi = n("FlowList")
+var iMowq = n("FlowName")
+var izX6r = n("FlowStatus")
+var itizW = n("FlowStatusMessage")
+var iW7bs = n("GlueDataCatalogConfig")
+var ieMEw = n("GlueDataCatalogDatabaseName")
+var ir2Xv = n("GlueDataCatalogIAMRole")
+var ix6FN = n("GlueDataCatalogTablePrefix")
+var ifGeF = n("GoogleAnalyticsConnectorOperator")
+var iWa7G = n("GoogleAnalyticsConnectorProfileCredentials")
+var iWNFX = n("GoogleAnalyticsConnectorProfileProperties")
+var ixvXR = n("GoogleAnalyticsMetadata")
+var i1a5e = n("GoogleAnalyticsSourceProperties")
+var iYQps = n("Group")
+var iDxvV = n("HoneycodeConnectorProfileCredentials")
+var iLE3t = n("HoneycodeConnectorProfileProperties")
+var i4wvR = n("HoneycodeDestinationProperties")
+var ihWHa = n("HoneycodeMetadata")
+var igsCd = n("Identifier")
+var iPhLN = n("IdFieldNameList")
+var iZbOT = n("IncrementalPullConfig")
+var iO9vA = n("InforNexusConnectorOperator")
+var iT3vK = n("InforNexusConnectorProfileCredentials")
+var i1Ad7 = n("InforNexusConnectorProfileProperties")
+var iyi9G = n("InforNexusMetadata")
+var iW8dU = n("InforNexusSourceProperties")
+var iIxYi = n("InstanceUrl")
+var iw1MU = n("InternalServerException")
+var ipGHC = n("JavaBoolean")
+var iNVP7 = n("JwtToken")
+var iasQ8 = n("Key")
+var i7DIL = n("KMSArn")
+var iWKnc = n("Label")
+var iXV7o = n("LambdaConnectorProvisioningConfig")
+var iaQMs = n("ListEntitiesMaxResults")
+var iJyxi = n("LogonLanguage")
+var iHQ4A = n("LogoURL")
+var ihAv0 = n("Long")
+var ipdNv = n("LookoutMetricsDestinationProperties")
+var i7P3t = n("MarketoConnectorOperator")
+var ihAb8 = n("MarketoConnectorProfileCredentials")
+var itLpm = n("MarketoConnectorProfileProperties")
+var iAL7T = n("MarketoDestinationProperties")
+var iPcJd = n("MarketoMetadata")
+var iq0Ta = n("MarketoSourceProperties")
+var iXYwW = n("MaxResults")
+var ihb8p = n("MetadataCatalogConfig")
+var iyxle = n("MetadataCatalogDetail")
+var iVWSZ = n("MetadataCatalogDetails")
+var iMnQg = n("MostRecentExecutionMessage")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ii7Nh = n("OAuth2Credentials")
+var idBQa = n("OAuth2CustomParameter")
+var iCL11 = n("OAuth2CustomPropertiesList")
+var iBAgj = n("OAuth2CustomPropType")
+var i3Vnl = n("OAuth2Defaults")
+var iKG22 = n("OAuth2GrantType")
+var ir57Q = n("OAuth2GrantTypeSupportedList")
+var iYowH = n("OAuth2Properties")
+var iWXKX = n("OAuthCredentials")
+var iwqtZ = n("OAuthProperties")
+var iQDRT = n("OAuthScope")
+var izunH = n("OAuthScopeList")
+var iMdj3 = n("Object")
+var iBzAR = n("ObjectTypeName")
+var iTQcV = n("Operator")
+var iIgmY = n("OperatorPropertiesKeys")
+var iwx2S = n("Operators")
+var ijm5m = n("PardotConnectorOperator")
+var iGOBV = n("PardotConnectorProfileCredentials")
+var ixOen = n("PardotConnectorProfileProperties")
+var i9sxM = n("PardotMetadata")
+var iRfhM = n("PardotSourceProperties")
+var ik0cx = n("Password")
+var iClWZ = n("PathPrefix")
+var ibIEf = n("PathPrefixHierarchy")
+var i6r39 = n("PortNumber")
+var ioiqf = n("PrefixConfig")
+var iiDmC = n("PrefixFormat")
+var iCM8D = n("PrefixType")
+var iGZhL = n("PrivateConnectionProvisioningFailureCause")
+var inPJQ = n("PrivateConnectionProvisioningFailureMessage")
+var iMnYN = n("PrivateConnectionProvisioningState")
+var i22H1 = n("PrivateConnectionProvisioningStatus")
+var isOeM = n("PrivateKey")
+var i0DCL = n("PrivateLinkServiceName")
+var iXAl9 = n("ProfilePropertiesMap")
+var ic6LL = n("ProfilePropertyKey")
+var i72O2 = n("ProfilePropertyValue")
+var iRFxE = n("Property")
+var iFH08 = n("Range")
+var iUZnu = n("RedirectUri")
+var iPZBg = n("RedshiftConnectorProfileCredentials")
+var ibdLt = n("RedshiftConnectorProfileProperties")
+var iHkaP = n("RedshiftDestinationProperties")
+var i6ujG = n("RedshiftMetadata")
+var i2u7f = n("RefreshToken")
+var isvEb = n("Region")
+var isdQy = n("RegionList")
+var igSdQ = n("RegisteredBy")
+var iiviC = n("RegistrationOutput")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var i7qBA = n("S3ConnectorOperator")
+var ioVkC = n("S3DestinationProperties")
+var i4D7Y = n("S3InputFileType")
+var il9z5 = n("S3InputFormatConfig")
+var ivU8j = n("S3Metadata")
+var iB3yo = n("S3OutputFormatConfig")
+var iMhIV = n("S3SourceProperties")
+var iD4s8 = n("SalesforceConnectorOperator")
+var iZt8T = n("SalesforceConnectorProfileCredentials")
+var ipb2o = n("SalesforceConnectorProfileProperties")
+var izYMA = n("SalesforceDataTransferApi")
+var iB8QQ = n("SalesforceDataTransferApiList")
+var ikXBV = n("SalesforceDestinationProperties")
+var idOzD = n("SalesforceMetadata")
+var i3gMV = n("SalesforceSourceProperties")
+var iBn7U = n("SAPODataConnectorOperator")
+var iPBaQ = n("SAPODataConnectorProfileCredentials")
+var iogxQ = n("SAPODataConnectorProfileProperties")
+var i9y87 = n("SAPODataDestinationProperties")
+var iwbCk = n("SAPODataMaxPageSize")
+var iZPjs = n("SAPODataMaxParallelism")
+var iZ5FV = n("SAPODataMetadata")
+var io7Jr = n("SAPODataPaginationConfig")
+var iccHs = n("SAPODataParallelismConfig")
+var ip3ht = n("SAPODataSourceProperties")
+var inuUz = n("ScheduledTriggerProperties")
+var iPG9s = n("ScheduleExpression")
+var ixCN8 = n("ScheduleFrequencyType")
+var iui97 = n("ScheduleOffset")
+var iOCTX = n("SchedulingFrequencyTypeList")
+var iIzjq = n("SecretKey")
+var i1cSd = n("ServiceNowConnectorOperator")
+var i02ag = n("ServiceNowConnectorProfileCredentials")
+var ii96K = n("ServiceNowConnectorProfileProperties")
+var iWeIY = n("ServiceNowMetadata")
+var iec2i = n("ServiceNowSourceProperties")
+var i0a0b = n("ServiceQuotaExceededException")
+var iYSkD = n("SingularConnectorOperator")
+var icB2N = n("SingularConnectorProfileCredentials")
+var i21vh = n("SingularConnectorProfileProperties")
+var iKRAF = n("SingularMetadata")
+var iMugU = n("SingularSourceProperties")
+var iGjEb = n("SlackConnectorOperator")
+var ieUhr = n("SlackConnectorProfileCredentials")
+var i6POA = n("SlackConnectorProfileProperties")
+var iCsP5 = n("SlackMetadata")
+var ixO3y = n("SlackSourceProperties")
+var ifZMK = n("SnowflakeConnectorProfileCredentials")
+var iZV3S = n("SnowflakeConnectorProfileProperties")
+var iyDeM = n("SnowflakeDestinationProperties")
+var iiEFI = n("SnowflakeMetadata")
+var iJTXc = n("SourceConnectorProperties")
+var iEtxz = n("SourceFieldProperties")
+var ikWJ1 = n("SourceFields")
+var icfn3 = n("SourceFlowConfig")
+var iKX3I = n("Stage")
+var iLdlk = n("String")
+var i972L = n("SuccessResponseHandlingConfig")
+var ibkuD = n("SupportedApiVersion")
+var ie5np = n("SupportedApiVersionList")
+var iN1GF = n("SupportedDataTransferApis")
+var iTKTM = n("SupportedDataTransferType")
+var i4xW2 = n("SupportedDataTransferTypeList")
+var iWkgf = n("SupportedFieldTypeDetails")
+var i6M2o = n("SupportedOperatorList")
+var i0k7O = n("SupportedValueList")
+var iO98N = n("SupportedWriteOperationList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var i9SJv = n("Task")
+var iqYdq = n("TaskPropertiesMap")
+var iJdjD = n("Tasks")
+var iIuGm = n("TaskType")
+var iOkKV = n("ThrottlingException")
+var iYBYL = n("Timezone")
+var iC3nH = n("TokenUrl")
+var itMza = n("TokenUrlCustomProperties")
+var ipGOu = n("TokenUrlList")
+var i1Oh3 = n("TrendmicroConnectorOperator")
+var iSGls = n("TrendmicroConnectorProfileCredentials")
+var i5bSQ = n("TrendmicroConnectorProfileProperties")
+var iqnNG = n("TrendmicroMetadata")
+var iQPbU = n("TrendmicroSourceProperties")
+var iAube = n("TriggerConfig")
+var iQv4d = n("TriggerProperties")
+var isamO = n("TriggerType")
+var iDuBX = n("TriggerTypeList")
+var i1xfn = n("UnsupportedOperationException")
+var ixlrl = n("UpdatedBy")
+var iXisK = n("UpsolverBucketName")
+var iwHQZ = n("UpsolverDestinationProperties")
+var iESas = n("UpsolverMetadata")
+var iQXtE = n("UpsolverS3OutputFormatConfig")
+var iDHqJ = n("Username")
+var iOfYK = n("ValidationException")
+var i6R8s = n("Value")
+var ixWGQ = n("VeevaConnectorOperator")
+var ihGdi = n("VeevaConnectorProfileCredentials")
+var iEhD0 = n("VeevaConnectorProfileProperties")
+var iadDG = n("VeevaMetadata")
+var ilXFJ = n("VeevaSourceProperties")
+var ic7Lb = n("Warehouse")
+var iEAhB = n("WorkgroupName")
+var iSeTs = n("WriteOperationType")
+var iiX4I = n("ZendeskConnectorOperator")
+var ingxF = n("ZendeskConnectorProfileCredentials")
+var iMEFI = n("ZendeskConnectorProfileProperties")
+var iZX2V = n("ZendeskDestinationProperties")
+var inFD5 = n("ZendeskMetadata")
+var iHmpm = n("ZendeskSourceProperties")
+var inQvW = n("CancelFlowExecutionsRequest")
+var iCkGj = n("CancelFlowExecutionsResponse")
+var iNReR = n("CreateConnectorProfileRequest")
+var i41rV = n("CreateConnectorProfileResponse")
+var i1Ulm = n("CreateFlowRequest")
+var iqJO2 = n("CreateFlowResponse")
+var ijWFJ = n("DeleteConnectorProfileRequest")
+var ib5QK = n("DeleteConnectorProfileResponse")
+var ifEQW = n("DeleteFlowRequest")
+var iTTMl = n("DeleteFlowResponse")
+var i8Clr = n("DescribeConnectorEntityRequest")
+var itiSY = n("DescribeConnectorEntityResponse")
+var iW6aD = n("DescribeConnectorRequest")
+var izSB4 = n("DescribeConnectorResponse")
+var iEg8N = n("DescribeConnectorProfilesRequest")
+var iEHov = n("DescribeConnectorProfilesResponse")
+var iIJtb = n("DescribeConnectorsRequest")
+var iEara = n("DescribeConnectorsResponse")
+var ilqBi = n("DescribeFlowExecutionRecordsRequest")
+var i25dT = n("DescribeFlowExecutionRecordsResponse")
+var idcdR = n("DescribeFlowRequest")
+var i7Za7 = n("DescribeFlowResponse")
+var iApLe = n("ListConnectorEntitiesRequest")
+var iaDu6 = n("ListConnectorEntitiesResponse")
+var iCuN3 = n("ListConnectorsRequest")
+var iK2ce = n("ListConnectorsResponse")
+var iq4hX = n("ListFlowsRequest")
+var iFtyE = n("ListFlowsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i6UTY = n("RegisterConnectorRequest")
+var iuN1g = n("RegisterConnectorResponse")
+var iIh9k = n("ResetConnectorMetadataCacheRequest")
+var ix7UH = n("ResetConnectorMetadataCacheResponse")
+var iQEKp = n("StartFlowRequest")
+var iEt0Z = n("StartFlowResponse")
+var ijMrK = n("StopFlowRequest")
+var ir0nY = n("StopFlowResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iCTHB = n("UnregisterConnectorRequest")
+var ivWma = n("UnregisterConnectorResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iHL4Q = n("UpdateConnectorProfileRequest")
+var idVAd = n("UpdateConnectorProfileResponse")
+var iX5rK = n("UpdateConnectorRegistrationRequest")
+var i78Uc = n("UpdateConnectorRegistrationResponse")
+var iZ7HY = n("UpdateFlowRequest")
+var ii8Ai = n("UpdateFlowResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cancel-flow-executions",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-connector-profile",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-connector-profile",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-connector",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-connector-entity",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-connector-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-flow-execution-records",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-connector-entities",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-flows",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/register-connector",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/reset-connector-metadata-cache",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/stop-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/unregister-connector",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-connector-profile",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-connector-registration",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var m8ciJ = l(&szLDS, &sOV2i)
+var mzrjg = l(&sROom, &smhtO)
+var mjdSc = l(&sHIj2)
+var mbZl5 = l(&sXUM1, &sC0Cw)
+var m3JpR = l(&sEQVu)
+var mxl9I = l(&sLfjC, &sEF35)
+var mwg3q = l(&suFx2)
+var mTcSd = l(&sBdy1, &sDvI1, &srFwx, &sBbPt, &sY7l1, &s5z7z)
+var mqSaN = l(&sKbvO, &sITSA, &s43cd, &soxON)
+var mVtKx = l(&sDNBS, &s7L1c, &sNymB, &sCssS, &swDUM, &sWViM)
+var mhalB = l(&sMXxt)
+var mK8bG = l(&sr0Q6, &srA3Z)
+var mIT3n = l(&sp5sg)
+var mrXRE = l(&sXdI4)
+var mjwQK = l(&stmaN, &s4GoP)
+var mBYsH = l(&sRIQv)
+var mVV6F = lh(&hVV6F, &sb5IA, &sN63C, &sNeT8, &sZ4hA, &sX9AG, &sPABS, &suvG8, &s3tZY, &scqvq, &sa3S8, &spzml, &sDE3u, &sbX0k, &svi6j, &sz7V9, &sWbGJ, &ssC5l, &s9M1m, &skMoD, &sXwU3, &sgQIH, &sSGwX, &swjBS, &smc4U, &sEnzb, &s79i8, &s4jfM, &sv7Co)
+var m2XmA = l(&sSMWf, &s7ndj)
+var m2Wkj = lh(&h2Wkj, &srwnD, &sD9Wr, &shfOY, &sj6OU, &s3fRv, &sj1Rz, &sMPzR, &s4paQ, &s4X8u, &se7Vv, &sPEy8, &sDnY2)
+var mV0qC = l(&s9FHj, &s2ZOp, &styj8)
+var m1SI3 = lh(&h1SI3, &s8d31, &sOhwh, &sc4DS, &scaSw, &skDNB, &s1nBy, &sGMSB, &soLuC, &sDnqQ, &sBCLn, &sYppN)
+var mNzBm = l(&sksn4)
+var mWBtu = l(&sCUNK)
+var mMkdc = l(&s8D9L, &s2Kn7)
+var m7G5D = l(&stxuD)
+var mD13w = lh(&hD13w, &sR8S8, &skDab, &sQeFT, &saiwx, &sYsGr, &sp0lb, &sL0iP, &sB613, &sFt6A, &sAlDw, &saaDj, &soTkK, &sYOah, &sK501, &sPByz, &sZhLz, &sgKJe, &sJCOA, &sag7o, &sVUD2, &sAUOQ, &szO9H)
+var mRWQO = l(&slxcc)
+var mLLs6 = l(&s5O17, &sRS80, &se4Ve)
+var mO8Q3 = lh(&hO8Q3, &sWsGo, &sAF7k, &sB4HN, &sDZa2, &sjC8J, &ssyOG, &sCUnU, &s0Xi2, &sGdxD, &sXgLI, &sVhx2, &sWCPX, &sukVH, &s5ni5, &sad6q, &sgTlD, &sncYh)
+var mgFve = lh(&hgFve, &sS958, &sVD2f, &sVA49, &sNhNd, &sNSfo, &sr6HN, &sH581, &s1i0c, &so5Gw, &sQKvw)
+var mKnGe = l(&sZi7V, &sOKOT)
+var mF38k = lh(&hF38k, &s8H7M, &seVs5, &sPnQr, &smBml, &sCgEJ, &s4ECr, &sGGqI, &swgZh, &s5TcJ, &soVJD, &s5Rjj, &sj6Gy, &stkUL, &sPfuE, &skMal, &sNkfE, &sHOiJ, &s4WTb, &synAT)
+var mBKyk = l(&sctrj)
+var mKPgT = l(&sv46S)
+var mceOW = lh(&hceOW, &sAclL, &sewSs, &s38wl, &sIIwJ, &sQSzL, &sNWco, &s3NoR, &sIpIf, &sqcRZ, &ssTwv, &svOTO, &sAVtC, &s8xcC, &sBA3d, &sYnaU, &syeu3, &smCm1, &sqnhm, &sVeRb)
+var msVuY = l(&sgLuI)
+var mD7KW = l(&sxx9z)
+var mliED = l(&sEaTX, &s4Q4W, &sBqEm, &skH89, &sdQDV, &s9bda, &s0DyJ)
+var mKGDl = l(&sLclD)
+var maYzo = l(&ssYJv)
+var moIBm = l(&sB3Y8)
+var mQoyu = l(&ss5lX)
+var m0aLJ = lh(&h0aLJ, &sKQdN, &sZe3E, &sxjia, &sWC9P, &s1pov, &szQGt, &sSgNK, &sX5rj, &sapdn, &sEITT, &sbYZQ, &sL732, &s2MGE, &sItf8, &sXU4d, &sOxKa, &sQW7r, &sOJPz, &sfMrK, &st6dr, &s0LQW, &sF9RT, &s56vZ, &sO9wI)
+var m5ABk = l(&skFoO)
+var mD0SX = l(&shFK9, &sSvGC)
+var mGrVu = l(&sbsPd, &sGETj)
+var mffrK = l(&sz9zS)
+var msu1w = l(&sGQis, &sMyo6)
+var m88LR = l(&s9W6J, &snlQo, &sYAZb, &sN4s2, &sw0gd)
+var m4beI = l(&sFtUp, &snV0S, &sRMc0, &sTg3F, &sF5Ub)
+var m9VGp = l(&s3dVD, &sQgDt)
+var mr7kz = l(&sfATE, &snfDR, &sx2fq)
+var mfpae = l(&sHfMS, &sHcGx)
+var mW47f = l(&smvA3, &sBbEp)
+var mhMCO = lh(&hhMCO, &soGCF, &sDA7N, &sGI8z, &sdMr7, &sUCgW, &sEKgT, &spXAg, &sFfyj, &sZ0OT, &s5DyQ, &shYnM, &sZ2Tm, &sUy3s, &sQ0rm, &s23Rs)
+var mw2ru = l(&suRLK, &sSq7c)
+var mEC0M = l(&sbX88)
+var mKqvl = l(&srJhF)
+var m9jMB = l(&smJxL, &sjN0c)
+var mDaAi = l(&sE2oZ, &smlKx)
+var mczdH = l(&syTlp, &sikad, &sqfFK)
+var mttR3 = lh(&httR3, &sFmc4, &sddJQ, &sBZDl, &sAPoR, &sx9C3, &sqiuf, &sK8k5, &sOndF, &sOF7P, &sngKP, &sqFsu, &saG3u, &s1GwX)
+var m0cyz = l(&smO9l, &stCfg, &sVRSd, &s5aet, &s0FNh, &scDYX)
+var mzV19 = l(&sViUS, &sem31, &steKv, &sddVR)
+var mBw7w = l(&sRJ1K)
+var m7PHr = lh(&h7PHr, &sbBDz, &sd3R6, &sI8ay, &s5PzU, &sbzVz, &sBfrL, &sgomQ, &su9kz, &svjxY, &slVL0, &sUN8t, &s2jxF, &sMBr6, &surfl, &s71fa)
+var myGiA = l(&sfwMK)
+var mRz5X = l(&s2Dp9)
+var mOlKB = l(&ssJeO)
+var m5eSd = l(&sD6bv, &sPBfE, &stloI)
+var mRlQU = l(&sqibB, &sDbbF)
+var mYTte = l(&sROBW, &sCRun)
+var mePic = l(&sygfI, &sB1Eb, &sDLuT)
+var mub60 = l(&sj39g)
+var mZrqn = l(&s0QHR, &sTbjY, &sti1k, &sjHSc, &szKU6, &sXqYU, &sVdRC, &s7YJK)
+var mQ9Sb = l(&sHZZ9, &sorgP, &siZ3L, &sqDBz, &sMz6v, &sLqp9)
+var m8877 = l(&s2gD4, &sfEC0, &sYYSh, &sgQUs, &sEv2v)
+var mxBH8 = l(&snnGP, &s3Hpp, &sRIxh, &ssqPJ, &sDPQ2, &s9L3D, &sA4ot)
+var mZFQz = l(&s6Rvx, &sIZxc, &sRz7k)
+var msZBI = l(&sxWbp)
+var mr86g = lh(&hr86g, &sEd2e, &s8Osx, &soMia, &s5FNL, &swUel, &sWbvo, &s5ldF, &ssyd1, &sX9cV, &sIb8k, &s52w6, &se1LG, &sPLsn, &sofOg, &sY4nS)
+var mvjuT = l(&s9dmq)
+var mwZRi = l(&st0bn)
+var mzX6r = l(&sQ53Z, &sJTru, &sHsop, &sgFCC, &sCvil, &s71Av)
+var mW7bs = l(&spH97, &sawB3, &s8hOd)
+var mfGeF = l(&sLm2n, &s7lcO)
+var mWa7G = l(&sQjM0, &s9HoT, &sKRBT, &saFiW, &sl7Jt)
+var mxvXR = l(&sTHl4)
+var m1a5e = l(&s8Uvm)
+var mDxvV = l(&sH1sc, &svtzd, &sMB5o)
+var m4wvR = l(&sjGli, &s19QT)
+var mhWHa = l(&sxDhq)
+var mPhLN = l(&srIce)
+var mZbOT = l(&sNz3d)
+var mO9vA = lh(&hO9vA, &s6qVp, &sNbOj, &sU9fs, &sYO7d, &sTZm8, &stcCH, &s9moo, &solf3, &s8Sdv, &siHsN, &sxHml, &seqQi, &sLrSq, &sUW4t, &sfZbe)
+var mT3vK = l(&sEQwr, &sndUr, &saHh7, &sLNTh)
+var m1Ad7 = l(&sj4Yt)
+var mW8dU = l(&sY9X8)
+var mw1MU = l(&sFXmQ)
+var mXV7o = l(&sIIRc)
+var m7P3t = lh(&h7P3t, &sWyrr, &sexyt, &sOoGa, &sSCcy, &sxgWD, &sAjo9, &s7vhL, &s5XYe, &sK70M, &sTqCA, &s4tK6, &sVn3F, &sa1gD, &sDVrC, &s0l58, &sqkm5)
+var mhAb8 = l(&s3efE, &sCABI, &sW850, &sEMxi)
+var mtLpm = l(&sGs98)
+var mAL7T = l(&sM1Lr, &sFcco)
+var mq0Ta = l(&sgpn2)
+var mhb8p = l(&shebD)
+var myxle = l(&snV25, &skdk3, &sXRuC, &s9gcP)
+var mVWSZ = l(&sxf0b)
+var mi7Nh = l(&sSHyG, &su9nC, &suHVF, &s273D, &sdfLZ)
+var mdBQa = l(&ssvCN, &s51s1, &suauO, &sjFxH, &spl3s, &sYYyV, &sSlcr)
+var mCL11 = l(&s8eNh)
+var mBAgj = l(&szPia, &si5dR)
+var m3Vnl = l(&s8Kwu, &shKf8, &sHjWx, &sXgUI, &sgm94)
+var mKG22 = l(&sXgA5, &s9Y17, &sn1Ts)
+var mr57Q = l(&sSJoE)
+var mYowH = l(&ssnke, &sXEI7, &s4b8j)
+var mWXKX = l(&scdZl, &sEKrE, &sa7Mn, &sY2YS, &sMNpd)
+var mwqtZ = l(&sC6HQ, &sbNJ7, &sDVaH)
+var mzunH = l(&sm49G)
+var mTQcV = lh(&hTQcV, &s0Z2f, &s4wKz, &sXGy6, &siLB9, &sxtWX, &sjm2U, &sR9JR, &sYuTA, &smnwB, &sM6mD, &sJtBs, &smdjj, &sd5dx, &spZ85, &swZ4D, &sfkYd, &sIyNe, &ssz36, &sx5xZ, &sbwkv, &smTWr)
+var mIgmY = lh(&hIgmY, &sbWmm, &sOooM, &s72na, &sCVlw, &sXeNe, &skD7d, &sj7oz, &sUWZ5, &stAlU, &s3Yxc, &svD8E, &sHSOs, &sCcuy, &sLXFP, &sKYIh, &szFMK, &sXFJk)
+var mwx2S = lh(&hwx2S, &svFd4, &slQRO, &sehqg, &sinOh, &s1oCH, &sXhys, &sNdC7, &sEZpV, &sG97U, &sitLW, &sLqFo, &sGnfl, &sF7Cz, &syY5f, &sLunr, &sjCDC, &sENPZ, &svwte, &s0JXo, &sTCSw, &s70IP)
+var mjm5m = lh(&hjm5m, &s2yNr, &sO2c4, &s2PZj, &shM9b, &sZuM0, &sPlPT, &si1Yn, &sAWob, &sYNFw, &s3yrm, &sQZ9c, &s2zZ1, &sPQqH, &sSgj2)
+var mGOBV = l(&sPZcg, &sweae, &sSGXE, &sIp66)
+var mxOen = l(&srVYP, &sOSE4, &sx6lr)
+var mRfhM = l(&s5PFR)
+var mClWZ = l(&srf57, &sTK3j)
+var mbIEf = l(&siwA8)
+var moiqf = l(&shucw, &sBheT, &srZNF)
+var miDmC = l(&sbfBN, &sRlKn, &sQfHL, &sVwfS, &srPfs)
+var mCM8D = l(&sw0MZ, &s4Z8J, &sHN2F)
+var mGZhL = l(&smHPS, &sVlr5, &sOroa, &siI18, &sAhBW)
+var mMnYN = l(&s36MY, &sU5W7, &sEFqb)
+var m22H1 = l(&sU0D8, &s8SJY, &sSsN4)
+var mXAl9 = l(&sFeEa, &sWjf2)
+var mFH08 = l(&sicZI, &sMzSf)
+var mPZBg = l(&sb7Ce, &sE6fg)
+var mbdLt = lh(&hbdLt, &sFL3k, &sd5t9, &srkkG, &sXkz5, &s8ltk, &s6ND7, &sOz3W, &sQZwR, &sgSfR)
+var mHkaP = l(&sTMQA, &sqYzC, &sdfpQ, &s6gYe)
+var msdQy = l(&sUvp0)
+var miviC = l(&sgEB6, &szl99, &s5vJ9)
+var mvunP = l(&szfzD)
+var m7qBA = lh(&h7qBA, &sEchp, &sjNIi, &sGPp9, &so30i, &svAxR, &s672h, &sFeKa, &slnMB, &sGdVw, &sCp4w, &sp3Uf, &s4gVD, &s7fOL, &sp8rO, &ssQSC, &sF8vd, &scZfr, &svaC9, &schrP, &sq7wl)
+var moVkC = l(&sRGaH, &saV7y, &sqO0W)
+var m4D7Y = l(&soJ44, &siHr6)
+var ml9z5 = l(&sLD5g)
+var mB3yo = l(&s11P8, &sPec7, &s6niw, &sRi4p)
+var mMhIV = l(&sEbCM, &sPRYt, &sX6W0)
+var mD4s8 = lh(&hD4s8, &s2IdN, &sCdzs, &s622t, &sDn1u, &sT4Gg, &sWtpI, &syJnT, &sm8n4, &s0me1, &siOmu, &sfPAV, &shpDq, &sX5kc, &sbR8J, &sNUo3, &sITOO, &snnWb, &sQ1Wm, &sRu9d, &spXar, &sS9X8)
+var mZt8T = l(&snZEE, &sma4v, &s0euZ, &s8Was, &sOVbh, &swjVP)
+var mpb2o = l(&sMuOd, &sczLH, &szbDO)
+var mzYMA = l(&s0fVo, &sOsYT, &sOMMB)
+var mB8QQ = l(&shkgq)
+var mkXBV = l(&sKZmX, &sEiKE, &sNM0q, &s2VfF, &synQj)
+var mdOzD = l(&sGwaA, &sxOJf, &slcWo)
+var m3gMV = l(&syeUR, &sZ0TC, &sWoiz, &suN4u)
+var mBn7U = lh(&hBn7U, &slAjw, &sTMGd, &sKUIN, &sdDwk, &s2rh3, &sUt5Y, &sWJv3, &sRjxr, &sdgB1, &sFAyB, &sx6iW, &sG3QH, &sh4yY, &ssGyW, &sFVJ5, &sCwWF, &sijzU, &soTMd, &sL9jX, &s1d0x, &sMuU0)
+var mPBaQ = l(&s7NPJ, &sJgyd)
+var mogxQ = l(&sfx34, &sy5MB, &sZIpn, &s2im0, &sbf5y, &swTgP, &syFso, &sVbdN)
+var m9y87 = l(&snvqd, &s0HR8, &sPQrM, &sWLA3, &sPqBZ)
+var mo7Jr = l(&sf4kH)
+var mccHs = l(&sh1Ic)
+var mp3ht = l(&sCftu, &skmeU, &slIii)
+var mnuUz = l(&sKcUh, &sD473, &sRHYL, &s3nlq, &sDKBO, &s1Juh, &sOccy, &sfaYm)
+var mxCN8 = l(&sXzqL, &sMiTF, &stXxe, &sIS6J, &sHXM4, &sTDcz)
+var mOCTX = l(&sY5Ra)
+var m1cSd = lh(&h1cSd, &s1IN7, &seinn, &sFdob, &s5V48, &sjeeZ, &sJ011, &sSmhA, &sLF2w, &sLGFO, &swKsy, &s4sAr, &szUP4, &sW14U, &sHg76, &sPLac, &sHoQ5, &s4JHJ, &sS9bv, &sxrX9, &sXfrt, &sI1c3)
+var m02ag = l(&shbdY, &slDPQ, &s685W)
+var mi96K = l(&s0QJr)
+var mec2i = l(&sDZfs)
+var m0a0b = l(&sqpX5)
+var mYSkD = lh(&hYSkD, &sBD0C, &sdC3m, &sqnTd, &sjNvG, &sc7lC, &sW2w3, &szkNH, &s7bPj, &sjfJF, &sKA6U, &sGzL5, &s9ssa, &shccq, &soe4y)
+var mcB2N = l(&sBWH2)
+var mMugU = l(&shN2d)
+var mGjEb = lh(&hGjEb, &scAPx, &sZssQ, &sH3e1, &sDzLe, &sxwVt, &sIHRD, &suQQb, &sq5q0, &stPLg, &sQCzW, &sk17S, &sBe5L, &sZ9RB, &sOYYe, &sEcdt, &sWEf4, &s5aQu, &sYm9I, &sHprC)
+var meUhr = l(&saWTq, &snpK7, &ssjC9, &sH9gm)
+var m6POA = l(&sRSrL)
+var mCsP5 = l(&sc9S6)
+var mxO3y = l(&sVwh9)
+var mfZMK = l(&stfEM, &swVnK, &sUxhp)
+var mZV3S = l(&st4eO, &sttoB, &sXRTA, &skLCu, &sPKoC, &sRdSx, &sX0iV)
+var myDeM = l(&sXd7t, &sA2c1, &sAN43, &szzdf)
+var miEFI = l(&s6ZaW)
+var mJTXc = lh(&hJTXc, &sc0Rb, &s4rAG, &sI0ff, &sOrly, &sUvc8, &sSFGG, &snC3e, &sKgft, &sR4Me, &sv6O4, &syuLj, &sCVTr, &sJwx6, &ssZ5s, &sZnPk, &sXN4p, &sXCYM)
+var mEtxz = l(&snX0C, &swqUc, &siJp2)
+var mkWJ1 = l(&spA6r)
+var mcfn3 = l(&sVDtK, &sUrX2, &sfcVK, &sTtdk, &siavf)
+var m972L = l(&sK8iL, &s8F6m)
+var me5np = l(&sDTqV)
+var mN1GF = l(&s9HvB)
+var mTKTM = l(&sQXM6, &s0dQX)
+var m4xW2 = l(&sV8V5)
+var mWkgf = l(&svIay)
+var m6M2o = l(&spyct)
+var m0k7O = l(&sBVrP)
+var mO98N = l(&sf9A7)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var m9SJv = l(&sahi8, &sALUV, &siTkf, &sSjqW, &svoNl)
+var mqYdq = l(&sUg5v, &slxrg)
+var mJdjD = l(&sRQw7)
+var mIuGm = lh(&hIuGm, &sHkwj, &sIQP8, &s7E8R, &syySO, &sRK3W, &sQj84, &seUr2, &scagx, &sfdut, &sH8dR)
+var mOkKV = l(&sJb8b)
+var mtMza = l(&sJSOj, &sBj2Q)
+var mpGOu = l(&sm7Sr)
+var m1Oh3 = lh(&h1Oh3, &sL2Va, &sdxDB, &seBlb, &sXCAy, &shI14, &sFSDQ, &ssR53, &swWbs, &skIg7, &szAjD, &sFB1q, &sr5sA, &saHYt, &sUycO)
+var mSGls = l(&sGyO7)
+var mQPbU = l(&s68MY)
+var mAube = l(&sPOuB, &svjDf)
+var mQv4d = l(&sEdPY)
+var msamO = l(&spNAc, &sVazy, &sZABW)
+var mDuBX = l(&s3ScP)
+var m1xfn = l(&sCawu)
+var mwHQZ = l(&sAC0w, &sAkdb, &sWkR8)
+var mQXtE = l(&s76Hl, &sXjqh, &s6h9z)
+var mOfYK = l(&sCVAt)
+var mxWGQ = lh(&hxWGQ, &sb5sk, &sTWKy, &s6qb1, &s80fP, &s7CYl, &s7xpX, &sDQgg, &sdBun, &sKW7P, &s9gwt, &sJuBU, &sxL70, &sZZqe, &sYm2g, &sxZ91, &s8ZLz, &s8941, &smnVO, &sHVlx, &sNVhl, &sgAYN)
+var mhGdi = l(&sXHm4, &sOBxQ)
+var mEhD0 = l(&sKS6d)
+var mlXFJ = l(&sYokj, &sT5Rf, &skDOk, &sAd9B, &sCurj)
+var mSeTs = l(&sxWTg, &s57d3, &sOtnH, &sArS6)
+var miX4I = lh(&hiX4I, &sQfZJ, &s9cLn, &sXg9u, &sHCao, &sUiZX, &sZLVZ, &s5hD9, &sU9SP, &srkIS, &sbrHs, &sL59l, &sAmoI, &snhAK, &smpFV)
+var mngxF = l(&szPUu, &sEmF2, &s8zRM, &sGueA)
+var mMEFI = l(&srwhi)
+var mZX2V = l(&sKFtD, &sWJO6, &sePdB, &sNfXa)
+var mnFD5 = l(&sM4Ao)
+var mHmpm = l(&sFtg0)
+var mnQvW = l(&snnzD, &sdFzw)
+var mCkGj = l(&snlGt)
+var mNReR = l(&sHDBp, &scXtl, &smbRQ, &sROIP, &szmPZ, &s1l1R, &sxxNp)
+var m41rV = l(&s8A76)
+var m1Ulm = lh(&h1Ulm, &siM5R, &sHB8a, &sEb2K, &sUKfO, &s5FBB, &smrXB, &sWNcm, &sqrQA, &stA5Z, &sQ5qF)
+var mqJO2 = l(&sjk5a, &sHMe9)
+var mjWFJ = l(&sHm6s, &slfzC)
+var mfEQW = l(&sso6n, &s5rJG)
+var m8Clr = l(&sQw4u, &sz03B, &s4za3, &sSZwP)
+var mtiSY = l(&sCamW)
+var mW6aD = l(&s3Kms, &sw0MN)
+var mzSB4 = l(&sb1rZ)
+var mEg8N = l(&sYwDr, &sonXs, &sgoeP, &sM2aE, &sb0Me)
+var mEHov = l(&s8L6r, &sPgga)
+var mIJtb = l(&sjLnL, &s2fZi, &s4fFK)
+var mEara = l(&slY0S, &sXGRy, &sCADY)
+var mlqBi = l(&sWghB, &sRgXx, &sKRMT)
+var m25dT = l(&sbJZC, &sppgf)
+var mdcdR = l(&shEM2)
+var m7Za7 = lh(&h7Za7, &sb3og, &s4EJK, &sMRnc, &sC35l, &siBW2, &s8RxZ, &s2pFY, &sthkg, &s4rJl, &sfaf6, &saX64, &s3Qgo, &sYGHV, &sKJcN, &s7vNf, &sWGFe, &sxeN4, &sfa3J, &sc238)
+var mApLe = l(&s7okh, &sIqSD, &sXQ1C, &sg0av, &s0lst, &sch4P)
+var maDu6 = l(&sHDef, &sQALz)
+var mCuN3 = l(&sd5zQ, &sPIuY)
+var mK2ce = l(&sciN2, &szsYw)
+var mq4hX = l(&sSxdP, &sGARM)
+var mFtyE = l(&ssCZi, &s0sZZ)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m6UTY = l(&sLeZ2, &spN02, &swT8a, &sIkl7, &sU7ju)
+var muN1g = l(&s1hZQ)
+var mIh9k = l(&sy4PB, &sifk8, &sJTYQ, &sDbFe, &sYWIF)
+var mQEKp = l(&sQeLo, &siize)
+var mEt0Z = l(&sowwh, &sPLOE, &sKyt8)
+var mjMrK = l(&spDLX)
+var mr0nY = l(&s871U, &stQlB)
+var mHpCO = l(&syYnI, &sTwZT)
+var mCTHB = l(&sSD14, &s0SZp)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mHL4Q = l(&slzAV, &sS6js, &sfnto, &skjz4)
+var mdVAd = l(&slFjM)
+var mX5rK = l(&sKsIx, &siaXJ, &sRyde, &sb60Z)
+var m78Uc = l(&spLp3)
+var mZ7HY = l(&sHirA, &sM8v9, &sveGz, &s0Jwf, &sl1mG, &sYhH2, &sX9WV, &syKvA)
+var mi8Ai = l(&scRsg)
+
+var hVV6F = smithy.MemberHash{Seed: 1786, Slots: []uint16{
+	4, 11, 0, 0, 0, 5, 0, 0, 8, 0, 27, 12, 15, 23, 0, 0, 2, 0, 0, 20, 0, 0, 13, 1,
+	0, 0, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 10, 0, 0, 9, 0, 24, 7, 0, 0, 28, 17, 0,
+	25, 26, 21, 0, 14, 0, 0, 0, 0, 0, 22, 0, 16, 6, 3, 18,
+}}
+var h2Wkj = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 6, 4,
+	8, 9, 0, 11, 12, 0, 1, 5,
+}}
+var h1SI3 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 0, 0, 11, 0, 1, 0, 0, 0, 4, 5, 7, 9, 0,
+	8, 0, 0, 3, 0, 6, 0, 0,
+}}
+var hD13w = smithy.MemberHash{Seed: 72, Slots: []uint16{
+	0, 0, 0, 9, 0, 4, 8, 3, 0, 0, 12, 5, 0, 20, 1, 0, 14, 18, 0, 0, 0, 0, 0, 17,
+	0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 7, 21, 0, 0, 0, 6, 13, 0,
+	19, 0, 22, 0, 0, 0, 16, 0, 0, 0, 0, 15, 11, 0, 0, 0,
+}}
+var hO8Q3 = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 15, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 7, 0, 6, 0, 0, 0, 0, 0, 17, 13, 0, 0,
+	12, 14, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 3, 0, 0, 0,
+	10, 5, 2, 0, 0, 0, 0, 0, 0, 0, 8, 9, 0, 0, 0, 0,
+}}
+var hgFve = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 8, 0, 2, 0, 0, 0, 0, 9, 0, 6, 0, 0, 10, 7, 0, 0, 0, 0, 0, 0, 5,
+	3, 0, 0, 0, 0, 4, 1, 0,
+}}
+var hF38k = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 17, 0, 0, 0, 0, 0, 8, 18, 0, 0, 0, 5, 0, 7, 0, 0, 0, 0, 0, 19, 15, 0, 0,
+	14, 16, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 3, 0, 0, 0,
+	11, 6, 2, 0, 13, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 0,
+}}
+var hceOW = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 17, 0, 0, 0, 0, 0, 8, 18, 0, 0, 0, 5, 0, 7, 0, 0, 0, 0, 0, 19, 15, 0, 0,
+	14, 16, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 3, 0, 0, 0,
+	11, 6, 2, 0, 13, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 0,
+}}
+var h0aLJ = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	20, 0, 0, 0, 3, 0, 0, 0, 21, 0, 0, 10, 0, 14, 0, 0, 0, 0, 0, 17, 0, 0, 13, 0,
+	0, 22, 1, 0, 0, 0, 24, 8, 0, 0, 9, 0, 19, 0, 0, 0, 0, 4, 11, 0, 0, 16, 5, 12,
+	0, 0, 0, 2, 0, 23, 0, 0, 0, 15, 0, 0, 18, 7, 0, 6,
+}}
+var hhMCO = smithy.MemberHash{Seed: 88, Slots: []uint16{
+	0, 0, 7, 0, 0, 6, 5, 9, 1, 0, 2, 0, 0, 15, 0, 0, 4, 10, 0, 14, 0, 0, 0, 13,
+	0, 8, 12, 0, 0, 11, 3, 0,
+}}
+var httR3 = smithy.MemberHash{Seed: 51, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 6, 0, 11, 0, 0, 0, 2, 13, 0, 0, 1, 4, 0, 5, 10, 0, 8, 12,
+	0, 3, 9, 0, 0, 0, 0, 0,
+}}
+var h7PHr = smithy.MemberHash{Seed: 88, Slots: []uint16{
+	0, 0, 7, 0, 0, 6, 5, 9, 1, 0, 2, 0, 0, 15, 0, 0, 4, 10, 0, 14, 0, 0, 0, 13,
+	0, 8, 12, 0, 0, 11, 3, 0,
+}}
+var hr86g = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	10, 0, 0, 0, 0, 0, 4, 14, 13, 0, 7, 15, 0, 5, 0, 2, 0, 0, 12, 1, 0, 0, 0, 0,
+	8, 11, 0, 3, 0, 9, 0, 6,
+}}
+var hO9vA = smithy.MemberHash{Seed: 88, Slots: []uint16{
+	0, 0, 7, 0, 0, 6, 5, 9, 1, 0, 2, 0, 0, 15, 0, 0, 4, 10, 0, 14, 0, 0, 0, 13,
+	0, 8, 12, 0, 0, 11, 3, 0,
+}}
+var h7P3t = smithy.MemberHash{Seed: 88, Slots: []uint16{
+	0, 0, 8, 3, 0, 7, 6, 10, 1, 0, 4, 0, 0, 16, 0, 0, 5, 11, 0, 15, 0, 0, 0, 14,
+	0, 9, 13, 0, 0, 12, 0, 2,
+}}
+var hTQcV = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 3, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var hIgmY = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	5, 2, 0, 3, 0, 11, 0, 0, 0, 0, 12, 17, 0, 16, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0,
+	0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 15, 0, 0, 14, 0, 0, 0, 0, 0, 10, 0, 0, 0, 9,
+	0, 0, 0, 0, 0, 0, 13, 0, 7, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hwx2S = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 3, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var hjm5m = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	1, 9, 0, 8, 14, 0, 4, 0, 0, 0, 6, 0, 13, 0, 0, 12, 0, 10, 0, 0, 2, 0, 7, 3,
+	0, 0, 0, 0, 0, 0, 5, 11,
+}}
+var hbdLt = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 1, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
+	0, 9, 0, 8, 2, 0, 3, 0,
+}}
+var h7qBA = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 11, 0, 0, 0, 0, 0, 12, 0, 4, 0, 8, 0, 0, 0, 6, 0, 5, 0, 20, 0, 0, 14,
+	3, 0, 0, 0, 0, 0, 13, 7, 16, 0, 0, 0, 0, 0, 0, 0, 9, 15, 19, 1, 0, 0, 0, 17,
+	0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 18, 10, 0,
+}}
+var hD4s8 = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 4, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var hBn7U = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 4, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var h1cSd = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 4, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 3, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var hYSkD = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	1, 8, 0, 7, 13, 0, 3, 0, 0, 0, 5, 0, 12, 0, 0, 11, 0, 9, 0, 0, 2, 0, 6, 14,
+	0, 0, 0, 0, 0, 0, 4, 10,
+}}
+var hGjEb = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 10, 0, 0, 0, 0, 0, 11, 0, 4, 0, 0, 0, 0, 0, 6, 0, 5, 0, 19, 0, 0, 13,
+	3, 0, 0, 0, 0, 0, 12, 7, 15, 0, 0, 0, 0, 0, 0, 0, 8, 14, 18, 1, 0, 0, 0, 16,
+	0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 17, 9, 0,
+}}
+var hJTXc = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 15, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 7, 0, 6, 0, 0, 0, 0, 0, 17, 13, 0, 0,
+	12, 14, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 3, 0, 0, 0,
+	10, 5, 2, 0, 0, 0, 0, 0, 0, 0, 8, 9, 0, 0, 0, 0,
+}}
+var hIuGm = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 8, 0, 0, 4, 0, 10, 5, 3, 1,
+	0, 0, 0, 9, 0, 0, 7, 0,
+}}
+var h1Oh3 = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	1, 8, 0, 7, 13, 0, 3, 0, 0, 0, 5, 0, 12, 0, 0, 11, 0, 9, 0, 0, 2, 0, 6, 14,
+	0, 0, 0, 0, 0, 0, 4, 10,
+}}
+var hxWGQ = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 5, 0, 12, 20, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 17, 9, 0, 0, 0, 13, 0, 6, 3, 8, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0,
+	0, 0, 21, 14, 10, 0, 16, 0, 0, 0, 0, 19, 0, 0, 11, 0,
+}}
+var hiX4I = smithy.MemberHash{Seed: 61, Slots: []uint16{
+	0, 2, 0, 0, 0, 8, 3, 0, 0, 13, 4, 0, 7, 0, 14, 5, 12, 0, 1, 11, 0, 6, 0, 0,
+	10, 9, 0, 0, 0, 0, 0, 0,
+}}
+var h1Ulm = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 9, 10, 4, 0, 0, 0, 0, 0, 0, 0, 3, 5, 2, 6, 0, 0, 0, 0, 0, 0, 0, 8, 0,
+	1, 0, 0, 0, 7, 0, 0, 0,
+}}
+var h7Za7 = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	17, 11, 0, 0, 0, 0, 0, 8, 0, 0, 4, 9, 0, 0, 0, 2, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 0, 0, 0, 12, 6, 0, 0, 0, 0, 5, 16, 15, 0, 10, 18, 0, 0, 0, 0,
+	0, 0, 14, 1, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 19, 0,
+}}
+
+var s55ka = s(&i55ka, nil, &t1, kO, &e55ka)
+var sPQcF = s(&iPQcF, nil, &t2, kO, &ePQcF)
+var sIGnA = s(&iIGnA, nil, &t3, kO, &eIGnA)
+var syxeb = s(&iyxeb, nil, &t4, kO, &eyxeb)
+var sFZbA = s(&iFZbA, nil, &t5, kO, &eFZbA)
+var sYxIM = s(&iYxIM, nil, &t6, kO, &eYxIM)
+var szf2a = s(&izf2a, nil, &t7, kO, &ezf2a)
+var stD2Z = s(&itD2Z, nil, &t8, kO, &etD2Z)
+var skIuS = s(&ikIuS, nil, &t9, kO, &ekIuS)
+var sQ0Wc = s(&iQ0Wc, nil, &t10, kO, &eQ0Wc)
+var s3SYW = s(&i3SYW, nil, &t11, kO, &e3SYW)
+var sV8A1 = s(&iV8A1, nil, &t12, kO, &eV8A1)
+var sNE4n = s(&iNE4n, nil, &t13, kO, &eNE4n)
+var saeQD = s(&iaeQD, nil, &t14, kO, &eaeQD)
+var sM9Sf = s(&iM9Sf, nil, &t15, kO, &eM9Sf)
+var sn1Dq = s(&in1Dq, nil, &t16, kO, &en1Dq)
+var s0WIi = s(&i0WIi, nil, &t17, kO, &e0WIi)
+var sYPRu = s(&iYPRu, nil, &t18, kO, &eYPRu)
+var sMCcy = s(&iMCcy, nil, &t19, kO, &eMCcy)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sXgvh = s(&iXgvh, nil, &t21, kO, &eXgvh)
+var sdZFM = s(&idZFM, nil, &t22, kO, &edZFM)
+var saLU0 = s(&iaLU0, nil, &t23, kO, &eaLU0)
+var sZpiH = s(&iZpiH, nil, &t24, kO, &eZpiH)
+var sYjLi = s(&iYjLi, nil, &t25, kO, &eYjLi)
+var sEsur = s(&iEsur, nil, nil, kV, &eEsur)
+var srhKV = s(&irhKV, &mrhKV, &t26, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sQHAT = s(&iQHAT, nil, &t27, ks, &eQHAT)
+var sRyem = s(&iRyem, nil, &t27, ks, &eRyem)
+var sjeT1 = s(&ijeT1, nil, nil, ks, &ejeT1)
+var s8ciJ = s(&i8ciJ, &m8ciJ, nil, kT, &e8ciJ)
+var szLDS = f("aggregationType", &izrjg, &mzrjg, nil, ke, &ezLDS)
+var sOV2i = f("targetFileSize", &ihAv0, nil, nil, kl, &eOV2i)
+var szrjg = s(&izrjg, &mzrjg, nil, ke, &ezrjg)
+var sROom = f("NONE", &pUnit, nil, nil, kT, &eROom)
+var smhtO = f("SINGLE_FILE", &pUnit, nil, nil, kT, &emhtO)
+var sjdSc = s(&ijdSc, &mjdSc, nil, ke, &ejdSc)
+var sHIj2 = f("BETWEEN", &pUnit, nil, nil, kT, &eHIj2)
+var sbZl5 = s(&ibZl5, &mbZl5, nil, kT, &ebZl5)
+var sXUM1 = f("apiKey", &ifvLd, nil, &t28, ks, &eXUM1)
+var sC0Cw = f("secretKey", &iIzjq, nil, &t28, ks, &eC0Cw)
+var sFvjf = s(&iFvjf, nil, nil, kT, &eFvjf)
+var sIEAE = s(&iIEAE, nil, nil, kT, &eIEAE)
+var s3JpR = s(&i3JpR, &m3JpR, nil, kT, &e3JpR)
+var sEQVu = f("object", &iMdj3, nil, nil, ks, &eEQVu)
+var sfvLd = s(&ifvLd, nil, &t27, ks, &efvLd)
+var sxl9I = s(&ixl9I, &mxl9I, nil, kT, &exl9I)
+var sLfjC = f("apiKey", &ifvLd, nil, &t28, ks, &eLfjC)
+var sEF35 = f("apiSecretKey", &ipg6u, nil, &t28, ks, &eEF35)
+var spg6u = s(&ipg6u, nil, &t27, ks, &epg6u)
+var sw7SU = s(&iw7SU, nil, nil, ks, &ew7SU)
+var seWcr = s(&ieWcr, nil, nil, ks, &eeWcr)
+var soZ6l = s(&ioZ6l, nil, nil, ks, &eoZ6l)
+var skZBw = s(&ikZBw, nil, nil, ks, &ekZBw)
+var s5dm6 = s(&i5dm6, nil, nil, ks, &e5dm6)
+var sTHwp = s(&iTHwp, nil, nil, ks, &eTHwp)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var syV7K = s(&iyV7K, nil, nil, ks, &eyV7K)
+var sxKNE = s(&ixKNE, nil, nil, ks, &exKNE)
+var swg3q = s(&iwg3q, &mwg3q, nil, kL, &ewg3q)
+var suFx2 = f("member", &ixKNE, nil, nil, ks, &euFx2)
+var sTcSd = s(&iTcSd, &mTcSd, nil, kT, &eTcSd)
+var sBdy1 = f("isBasicAuthSupported", &iQ92R, nil, nil, kz, &eBdy1)
+var sDvI1 = f("isApiKeyAuthSupported", &iQ92R, nil, nil, kz, &eDvI1)
+var srFwx = f("isOAuth2Supported", &iQ92R, nil, nil, kz, &erFwx)
+var sBbPt = f("isCustomAuthSupported", &iQ92R, nil, nil, kz, &eBbPt)
+var sY7l1 = f("oAuth2Defaults", &i3Vnl, &m3Vnl, nil, kT, &eY7l1)
+var s5z7z = f("customAuthConfigs", &iffrK, &mffrK, nil, kL, &e5z7z)
+var sqSaN = s(&iqSaN, &mqSaN, nil, ke, &eqSaN)
+var sKbvO = f("OAUTH2", &pUnit, nil, nil, kT, &eKbvO)
+var sITSA = f("APIKEY", &pUnit, nil, nil, kT, &eITSA)
+var s43cd = f("BASIC", &pUnit, nil, nil, kT, &e43cd)
+var soxON = f("CUSTOM", &pUnit, nil, nil, kT, &eoxON)
+var sVtKx = s(&iVtKx, &mVtKx, nil, kT, &eVtKx)
+var sDNBS = f("key", &iasQ8, nil, nil, ks, &eDNBS)
+var s7L1c = f("isRequired", &iQ92R, nil, nil, kz, &e7L1c)
+var sNymB = f("label", &iWKnc, nil, nil, ks, &eNymB)
+var sCssS = f("description", &iaKgY, nil, nil, ks, &eCssS)
+var swDUM = f("isSensitiveField", &iQ92R, nil, nil, kz, &ewDUM)
+var sWViM = f("connectorSuppliedValues", &ioIBm, &moIBm, nil, kL, &eWViM)
+var shalB = s(&ihalB, &mhalB, nil, kL, &ehalB)
+var sMXxt = f("member", &iVtKx, &mVtKx, nil, kT, &eMXxt)
+var sK8bG = s(&iK8bG, &mK8bG, nil, kT, &eK8bG)
+var sr0Q6 = f("username", &iDHqJ, nil, nil, ks, &er0Q6)
+var srA3Z = f("password", &ik0cx, nil, &t28, ks, &erA3Z)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var sxd5s = s(&ixd5s, nil, nil, ks, &exd5s)
+var sgswC = s(&igswC, nil, nil, ks, &egswC)
+var sIT3n = s(&iIT3n, &mIT3n, nil, ke, &eIT3n)
+var sp5sg = f("GLUE", &pUnit, nil, nil, kT, &ep5sg)
+var sQ2fI = s(&iQ2fI, nil, &t27, ks, &eQ2fI)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var s4BxV = s(&i4BxV, nil, nil, ks, &e4BxV)
+var sZJia = s(&iZJia, nil, &t27, ks, &eZJia)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var skioQ = s(&ikioQ, nil, nil, ks, &ekioQ)
+var siIa1 = s(&iiIa1, nil, &t27, ks, &eiIa1)
+var srXRE = s(&irXRE, &mrXRE, &t29, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var sjwQK = s(&ijwQK, &mjwQK, nil, ke, &ejwQK)
+var stmaN = f("PUBLIC", &pUnit, nil, nil, kT, &etmaN)
+var s4GoP = f("PRIVATE", &pUnit, nil, nil, kT, &e4GoP)
+var sBYsH = s(&iBYsH, &mBYsH, &t30, kT, &eBYsH)
+var sRIQv = f("message", &iuPT3, nil, nil, ks, &eRIQv)
+var sVV6F = s(&iVV6F, &mVV6F, nil, kT, &eVV6F)
+var sb5IA = f("canUseAsSource", &iQ92R, nil, nil, kz, &eb5IA)
+var sN63C = f("canUseAsDestination", &iQ92R, nil, nil, kz, &eN63C)
+var sNeT8 = f("supportedDestinationConnectors", &i5ABk, &m5ABk, nil, kL, &eNeT8)
+var sZ4hA = f("supportedSchedulingFrequencies", &iOCTX, &mOCTX, nil, kL, &eZ4hA)
+var sX9AG = f("isPrivateLinkEnabled", &iQ92R, nil, nil, kz, &eX9AG)
+var sPABS = f("isPrivateLinkEndpointUrlRequired", &iQ92R, nil, nil, kz, &ePABS)
+var suvG8 = f("supportedTriggerTypes", &iDuBX, &mDuBX, nil, kL, &euvG8)
+var s3tZY = f("connectorMetadata", &iD13w, &mD13w, nil, kT, &e3tZY)
+var scqvq = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &ecqvq)
+var sa3S8 = f("connectorLabel", &iyUiK, nil, nil, ks, &ea3S8)
+var spzml = f("connectorDescription", &imVoC, nil, nil, ks, &epzml)
+var sDE3u = f("connectorOwner", &ingI9, nil, nil, ks, &eDE3u)
+var sbX0k = f("connectorName", &ihVhZ, nil, nil, ks, &ebX0k)
+var svi6j = f("connectorVersion", &iaVCb, nil, nil, ks, &evi6j)
+var sz7V9 = f("connectorArn", &iv8pW, nil, nil, ks, &ez7V9)
+var sWbGJ = f("connectorModes", &iRWQO, &mRWQO, nil, kL, &eWbGJ)
+var ssC5l = f("authenticationConfig", &iTcSd, &mTcSd, nil, kT, &esC5l)
+var s9M1m = f("connectorRuntimeSettings", &iKGDl, &mKGDl, nil, kL, &e9M1m)
+var skMoD = f("supportedApiVersions", &ie5np, &me5np, nil, kL, &ekMoD)
+var sXwU3 = f("supportedOperators", &i6M2o, &m6M2o, nil, kL, &eXwU3)
+var sgQIH = f("supportedWriteOperations", &iO98N, &mO98N, nil, kL, &egQIH)
+var sSGwX = f("connectorProvisioningType", &iD7KW, &mD7KW, nil, ke, &eSGwX)
+var swjBS = f("connectorProvisioningConfig", &isVuY, &msVuY, nil, kT, &ewjBS)
+var smc4U = f("logoURL", &iHQ4A, nil, nil, ks, &emc4U)
+var sEnzb = f("registeredAt", &iLagr, nil, nil, kt, &eEnzb)
+var s79i8 = f("registeredBy", &igSdQ, nil, nil, ks, &e79i8)
+var s4jfM = f("supportedDataTransferTypes", &i4xW2, &m4xW2, nil, kL, &e4jfM)
+var sv7Co = f("supportedDataTransferApis", &iN1GF, &mN1GF, nil, kL, &ev7Co)
+var s2XmA = s(&i2XmA, &m2XmA, nil, kM, &e2XmA)
+var sSMWf = f("key", &i0aLJ, &m0aLJ, nil, ke, &eSMWf)
+var s7ndj = f("value", &iVV6F, &mVV6F, nil, kT, &e7ndj)
+var smVoC = s(&imVoC, nil, nil, ks, &emVoC)
+var s2Wkj = s(&i2Wkj, &m2Wkj, nil, kT, &e2Wkj)
+var srwnD = f("connectorDescription", &imVoC, nil, nil, ks, &erwnD)
+var sD9Wr = f("connectorName", &ihVhZ, nil, nil, ks, &eD9Wr)
+var shfOY = f("connectorOwner", &ingI9, nil, nil, ks, &ehfOY)
+var sj6OU = f("connectorVersion", &iaVCb, nil, nil, ks, &ej6OU)
+var s3fRv = f("applicationType", &iTHwp, nil, nil, ks, &e3fRv)
+var sj1Rz = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &ej1Rz)
+var sMPzR = f("connectorLabel", &iyUiK, nil, nil, ks, &eMPzR)
+var s4paQ = f("registeredAt", &iLagr, nil, nil, kt, &e4paQ)
+var s4X8u = f("registeredBy", &igSdQ, nil, nil, ks, &e4X8u)
+var se7Vv = f("connectorProvisioningType", &iD7KW, &mD7KW, nil, ke, &ee7Vv)
+var sPEy8 = f("connectorModes", &iRWQO, &mRWQO, nil, kL, &ePEy8)
+var sDnY2 = f("supportedDataTransferTypes", &i4xW2, &m4xW2, nil, kL, &eDnY2)
+var sV0qC = s(&iV0qC, &mV0qC, nil, kT, &eV0qC)
+var s9FHj = f("name", &iLDAO, nil, nil, ks, &e9FHj)
+var s2ZOp = f("label", &iWKnc, nil, nil, ks, &e2ZOp)
+var styj8 = f("hasNestedEntities", &iQ92R, nil, nil, kz, &etyj8)
+var s1SI3 = s(&i1SI3, &m1SI3, nil, kT, &e1SI3)
+var s8d31 = f("identifier", &igsCd, nil, nil, ks, &e8d31)
+var sOhwh = f("parentIdentifier", &igsCd, nil, nil, ks, &eOhwh)
+var sc4DS = f("label", &iWKnc, nil, nil, ks, &ec4DS)
+var scaSw = f("isPrimaryKey", &iQ92R, nil, nil, kz, &ecaSw)
+var skDNB = f("defaultValue", &iLdlk, nil, nil, ks, &ekDNB)
+var s1nBy = f("isDeprecated", &iQ92R, nil, nil, kz, &e1nBy)
+var sGMSB = f("supportedFieldTypeDetails", &iWkgf, &mWkgf, nil, kT, &eGMSB)
+var soLuC = f("description", &iaKgY, nil, nil, ks, &eoLuC)
+var sDnqQ = f("sourceProperties", &iEtxz, &mEtxz, nil, kT, &eDnqQ)
+var sBCLn = f("destinationProperties", &i0cyz, &m0cyz, nil, kT, &eBCLn)
+var sYppN = f("customProperties", &iW47f, &mW47f, nil, kM, &eYppN)
+var sNzBm = s(&iNzBm, &mNzBm, nil, kL, &eNzBm)
+var sksn4 = f("member", &i1SI3, &m1SI3, nil, kT, &eksn4)
+var sWBtu = s(&iWBtu, &mWBtu, nil, kL, &eWBtu)
+var sCUNK = f("member", &iV0qC, &mV0qC, nil, kT, &eCUNK)
+var sMkdc = s(&iMkdc, &mMkdc, nil, kM, &eMkdc)
+var s8D9L = f("key", &iYQps, nil, nil, ks, &e8D9L)
+var s2Kn7 = f("value", &iWBtu, &mWBtu, nil, kL, &e2Kn7)
+var syUiK = s(&iyUiK, nil, nil, ks, &eyUiK)
+var s7G5D = s(&i7G5D, &m7G5D, nil, kL, &e7G5D)
+var stxuD = f("member", &i2Wkj, &m2Wkj, nil, kT, &etxuD)
+var sD13w = s(&iD13w, &mD13w, nil, kT, &eD13w)
+var sR8S8 = f("Amplitude", &iIEAE, nil, nil, kT, &eR8S8)
+var skDab = f("Datadog", &iJzVi, nil, nil, kT, &ekDab)
+var sQeFT = f("Dynatrace", &iKqak, nil, nil, kT, &eQeFT)
+var saiwx = f("GoogleAnalytics", &ixvXR, &mxvXR, nil, kT, &eaiwx)
+var sYsGr = f("InforNexus", &iyi9G, nil, nil, kT, &eYsGr)
+var sp0lb = f("Marketo", &iPcJd, nil, nil, kT, &ep0lb)
+var sL0iP = f("Redshift", &i6ujG, nil, nil, kT, &eL0iP)
+var sB613 = f("S3", &ivU8j, nil, nil, kT, &eB613)
+var sFt6A = f("Salesforce", &idOzD, &mdOzD, nil, kT, &eFt6A)
+var sAlDw = f("ServiceNow", &iWeIY, nil, nil, kT, &eAlDw)
+var saaDj = f("Singular", &iKRAF, nil, nil, kT, &eaaDj)
+var soTkK = f("Slack", &iCsP5, &mCsP5, nil, kT, &eoTkK)
+var sYOah = f("Snowflake", &iiEFI, &miEFI, nil, kT, &eYOah)
+var sK501 = f("Trendmicro", &iqnNG, nil, nil, kT, &eK501)
+var sPByz = f("Veeva", &iadDG, nil, nil, kT, &ePByz)
+var sZhLz = f("Zendesk", &inFD5, &mnFD5, nil, kT, &eZhLz)
+var sgKJe = f("EventBridge", &iik3U, nil, nil, kT, &egKJe)
+var sJCOA = f("Upsolver", &iESas, nil, nil, kT, &eJCOA)
+var sag7o = f("CustomerProfiles", &isKZP, nil, nil, kT, &eag7o)
+var sVUD2 = f("Honeycode", &ihWHa, &mhWHa, nil, kT, &eVUD2)
+var sAUOQ = f("SAPOData", &iZ5FV, nil, nil, kT, &eAUOQ)
+var szO9H = f("Pardot", &i9sxM, nil, nil, kT, &ezO9H)
+var sjcpU = s(&ijcpU, nil, nil, ks, &ejcpU)
+var sRWQO = s(&iRWQO, &mRWQO, nil, kL, &eRWQO)
+var slxcc = f("member", &ijcpU, nil, nil, ks, &elxcc)
+var shVhZ = s(&ihVhZ, nil, nil, ks, &ehVhZ)
+var sLLs6 = s(&iLLs6, &mLLs6, nil, kT, &eLLs6)
+var s5O17 = f("authCode", &iyV7K, nil, nil, ks, &e5O17)
+var sRS80 = f("redirectUri", &iUZnu, nil, nil, ks, &eRS80)
+var se4Ve = f("codeVerifier", &iiIa1, nil, &t28, ks, &ee4Ve)
+var sO8Q3 = s(&iO8Q3, &mO8Q3, nil, kT, &eO8Q3)
+var sWsGo = f("Amplitude", &ijdSc, &mjdSc, nil, ke, &eWsGo)
+var sAF7k = f("Datadog", &ihMCO, &mhMCO, nil, ke, &eAF7k)
+var sB4HN = f("Dynatrace", &i7PHr, &m7PHr, nil, ke, &eB4HN)
+var sDZa2 = f("GoogleAnalytics", &ifGeF, &mfGeF, nil, ke, &eDZa2)
+var sjC8J = f("InforNexus", &iO9vA, &mO9vA, nil, ke, &ejC8J)
+var ssyOG = f("Marketo", &i7P3t, &m7P3t, nil, ke, &esyOG)
+var sCUnU = f("S3", &i7qBA, &m7qBA, nil, ke, &eCUnU)
+var s0Xi2 = f("Salesforce", &iD4s8, &mD4s8, nil, ke, &e0Xi2)
+var sGdxD = f("ServiceNow", &i1cSd, &m1cSd, nil, ke, &eGdxD)
+var sXgLI = f("Singular", &iYSkD, &mYSkD, nil, ke, &eXgLI)
+var sVhx2 = f("Slack", &iGjEb, &mGjEb, nil, ke, &eVhx2)
+var sWCPX = f("Trendmicro", &i1Oh3, &m1Oh3, nil, ke, &eWCPX)
+var sukVH = f("Veeva", &ixWGQ, &mxWGQ, nil, ke, &eukVH)
+var s5ni5 = f("Zendesk", &iiX4I, &miX4I, nil, ke, &e5ni5)
+var sad6q = f("SAPOData", &iBn7U, &mBn7U, nil, ke, &ead6q)
+var sgTlD = f("CustomConnector", &iTQcV, &mTQcV, nil, ke, &egTlD)
+var sncYh = f("Pardot", &ijm5m, &mjm5m, nil, ke, &encYh)
+var sngI9 = s(&ingI9, nil, nil, ks, &engI9)
+var sgFve = s(&igFve, &mgFve, nil, kT, &egFve)
+var sS958 = f("connectorProfileArn", &icFaN, nil, nil, ks, &eS958)
+var sVD2f = f("connectorProfileName", &iqtwz, nil, nil, ks, &eVD2f)
+var sVA49 = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eVA49)
+var sNhNd = f("connectorLabel", &iyUiK, nil, nil, ks, &eNhNd)
+var sNSfo = f("connectionMode", &ijwQK, &mjwQK, nil, ke, &eNSfo)
+var sr6HN = f("credentialsArn", &iv8pW, nil, nil, ks, &er6HN)
+var sH581 = f("connectorProfileProperties", &iceOW, &mceOW, nil, kT, &eH581)
+var s1i0c = f("createdAt", &iLagr, nil, nil, kt, &e1i0c)
+var so5Gw = f("lastUpdatedAt", &iLagr, nil, nil, kt, &eo5Gw)
+var sQKvw = f("privateConnectionProvisioningState", &iMnYN, &mMnYN, nil, kT, &eQKvw)
+var scFaN = s(&icFaN, nil, nil, ks, &ecFaN)
+var sKnGe = s(&iKnGe, &mKnGe, nil, kT, &eKnGe)
+var sZi7V = f("connectorProfileProperties", &iceOW, &mceOW, nil, kT, &eZi7V)
+var sOKOT = f("connectorProfileCredentials", &iF38k, &mF38k, nil, kT, &eOKOT)
+var sF38k = s(&iF38k, &mF38k, nil, kT, &eF38k)
+var s8H7M = f("Amplitude", &ibZl5, &mbZl5, nil, kT, &e8H7M)
+var seVs5 = f("Datadog", &iw2ru, &mw2ru, nil, kT, &eeVs5)
+var sPnQr = f("Dynatrace", &iyGiA, &myGiA, nil, kT, &ePnQr)
+var smBml = f("GoogleAnalytics", &iWa7G, &mWa7G, nil, kT, &emBml)
+var sCgEJ = f("Honeycode", &iDxvV, &mDxvV, nil, kT, &eCgEJ)
+var s4ECr = f("InforNexus", &iT3vK, &mT3vK, nil, kT, &e4ECr)
+var sGGqI = f("Marketo", &ihAb8, &mhAb8, nil, kT, &eGGqI)
+var swgZh = f("Redshift", &iPZBg, &mPZBg, nil, kT, &ewgZh)
+var s5TcJ = f("Salesforce", &iZt8T, &mZt8T, nil, kT, &e5TcJ)
+var soVJD = f("ServiceNow", &i02ag, &m02ag, nil, kT, &eoVJD)
+var s5Rjj = f("Singular", &icB2N, &mcB2N, nil, kT, &e5Rjj)
+var sj6Gy = f("Slack", &ieUhr, &meUhr, nil, kT, &ej6Gy)
+var stkUL = f("Snowflake", &ifZMK, &mfZMK, nil, kT, &etkUL)
+var sPfuE = f("Trendmicro", &iSGls, &mSGls, nil, kT, &ePfuE)
+var skMal = f("Veeva", &ihGdi, &mhGdi, nil, kT, &ekMal)
+var sNkfE = f("Zendesk", &ingxF, &mngxF, nil, kT, &eNkfE)
+var sHOiJ = f("SAPOData", &iPBaQ, &mPBaQ, nil, kT, &eHOiJ)
+var s4WTb = f("CustomConnector", &i4beI, &m4beI, nil, kT, &e4WTb)
+var synAT = f("Pardot", &iGOBV, &mGOBV, nil, kT, &eynAT)
+var sBKyk = s(&iBKyk, &mBKyk, nil, kL, &eBKyk)
+var sctrj = f("member", &igFve, &mgFve, nil, kT, &ectrj)
+var sqtwz = s(&iqtwz, nil, nil, ks, &eqtwz)
+var sKPgT = s(&iKPgT, &mKPgT, nil, kL, &eKPgT)
+var sv46S = f("member", &iqtwz, nil, nil, ks, &ev46S)
+var sceOW = s(&iceOW, &mceOW, nil, kT, &eceOW)
+var sAclL = f("Amplitude", &iFvjf, nil, nil, kT, &eAclL)
+var sewSs = f("Datadog", &iEC0M, &mEC0M, nil, kT, &eewSs)
+var s38wl = f("Dynatrace", &iRz5X, &mRz5X, nil, kT, &e38wl)
+var sIIwJ = f("GoogleAnalytics", &iWNFX, nil, nil, kT, &eIIwJ)
+var sQSzL = f("Honeycode", &iLE3t, nil, nil, kT, &eQSzL)
+var sNWco = f("InforNexus", &i1Ad7, &m1Ad7, nil, kT, &eNWco)
+var s3NoR = f("Marketo", &itLpm, &mtLpm, nil, kT, &e3NoR)
+var sIpIf = f("Redshift", &ibdLt, &mbdLt, nil, kT, &eIpIf)
+var sqcRZ = f("Salesforce", &ipb2o, &mpb2o, nil, kT, &eqcRZ)
+var ssTwv = f("ServiceNow", &ii96K, &mi96K, nil, kT, &esTwv)
+var svOTO = f("Singular", &i21vh, nil, nil, kT, &evOTO)
+var sAVtC = f("Slack", &i6POA, &m6POA, nil, kT, &eAVtC)
+var s8xcC = f("Snowflake", &iZV3S, &mZV3S, nil, kT, &e8xcC)
+var sBA3d = f("Trendmicro", &i5bSQ, nil, nil, kT, &eBA3d)
+var sYnaU = f("Veeva", &iEhD0, &mEhD0, nil, kT, &eYnaU)
+var syeu3 = f("Zendesk", &iMEFI, &mMEFI, nil, kT, &eyeu3)
+var smCm1 = f("SAPOData", &iogxQ, &mogxQ, nil, kT, &emCm1)
+var sqnhm = f("CustomConnector", &i9VGp, &m9VGp, nil, kT, &eqnhm)
+var sVeRb = f("Pardot", &ixOen, &mxOen, nil, kT, &eVeRb)
+var ssVuY = s(&isVuY, &msVuY, nil, kT, &esVuY)
+var sgLuI = f("lambda", &iXV7o, &mXV7o, nil, kT, &egLuI)
+var sD7KW = s(&iD7KW, &mD7KW, nil, ke, &eD7KW)
+var sxx9z = f("LAMBDA", &pUnit, nil, nil, kT, &exx9z)
+var sliED = s(&iliED, &mliED, nil, kT, &eliED)
+var sEaTX = f("key", &iasQ8, nil, nil, ks, &eEaTX)
+var s4Q4W = f("dataType", &iE9jQ, nil, nil, ks, &e4Q4W)
+var sBqEm = f("isRequired", &iQ92R, nil, nil, kz, &eBqEm)
+var skH89 = f("label", &iWKnc, nil, nil, ks, &ekH89)
+var sdQDV = f("description", &iaKgY, nil, nil, ks, &edQDV)
+var s9bda = f("scope", &i2d1Z, nil, nil, ks, &e9bda)
+var s0DyJ = f("connectorSuppliedValueOptions", &iQoyu, &mQoyu, nil, kL, &e0DyJ)
+var sE9jQ = s(&iE9jQ, nil, nil, ks, &eE9jQ)
+var sKGDl = s(&iKGDl, &mKGDl, nil, kL, &eKGDl)
+var sLclD = f("member", &iliED, &mliED, nil, kT, &eLclD)
+var s2d1Z = s(&i2d1Z, nil, nil, ks, &e2d1Z)
+var saYzo = s(&iaYzo, &maYzo, &t31, kT, &eaYzo)
+var ssYJv = f("message", &iuPT3, nil, nil, ks, &esYJv)
+var s9HIB = s(&i9HIB, nil, nil, ks, &e9HIB)
+var soIBm = s(&ioIBm, &moIBm, nil, kL, &eoIBm)
+var sB3Y8 = f("member", &i9HIB, nil, nil, ks, &eB3Y8)
+var sQoyu = s(&iQoyu, &mQoyu, nil, kL, &eQoyu)
+var ss5lX = f("member", &i9HIB, nil, nil, ks, &es5lX)
+var s0aLJ = s(&i0aLJ, &m0aLJ, nil, ke, &e0aLJ)
+var sKQdN = f("SALESFORCE", &pUnit, nil, nil, kT, &eKQdN)
+var sZe3E = f("SINGULAR", &pUnit, nil, nil, kT, &eZe3E)
+var sxjia = f("SLACK", &pUnit, nil, nil, kT, &exjia)
+var sWC9P = f("REDSHIFT", &pUnit, nil, nil, kT, &eWC9P)
+var s1pov = f("S3", &pUnit, nil, nil, kT, &e1pov)
+var szQGt = f("MARKETO", &pUnit, nil, nil, kT, &ezQGt)
+var sSgNK = f("GOOGLEANALYTICS", &pUnit, nil, nil, kT, &eSgNK)
+var sX5rj = f("ZENDESK", &pUnit, nil, nil, kT, &eX5rj)
+var sapdn = f("SERVICENOW", &pUnit, nil, nil, kT, &eapdn)
+var sEITT = f("DATADOG", &pUnit, nil, nil, kT, &eEITT)
+var sbYZQ = f("TRENDMICRO", &pUnit, nil, nil, kT, &ebYZQ)
+var sL732 = f("SNOWFLAKE", &pUnit, nil, nil, kT, &eL732)
+var s2MGE = f("DYNATRACE", &pUnit, nil, nil, kT, &e2MGE)
+var sItf8 = f("INFORNEXUS", &pUnit, nil, nil, kT, &eItf8)
+var sXU4d = f("AMPLITUDE", &pUnit, nil, nil, kT, &eXU4d)
+var sOxKa = f("VEEVA", &pUnit, nil, nil, kT, &eOxKa)
+var sQW7r = f("EVENTBRIDGE", &pUnit, nil, nil, kT, &eQW7r)
+var sOJPz = f("LOOKOUTMETRICS", &pUnit, nil, nil, kT, &eOJPz)
+var sfMrK = f("UPSOLVER", &pUnit, nil, nil, kT, &efMrK)
+var st6dr = f("HONEYCODE", &pUnit, nil, nil, kT, &et6dr)
+var s0LQW = f("CUSTOMERPROFILES", &pUnit, nil, nil, kT, &e0LQW)
+var sF9RT = f("SAPODATA", &pUnit, nil, nil, kT, &eF9RT)
+var s56vZ = f("CUSTOMCONNECTOR", &pUnit, nil, nil, kT, &e56vZ)
+var sO9wI = f("PARDOT", &pUnit, nil, nil, kT, &eO9wI)
+var s5ABk = s(&i5ABk, &m5ABk, nil, kL, &e5ABk)
+var skFoO = f("member", &i0aLJ, &m0aLJ, nil, ke, &ekFoO)
+var saVCb = s(&iaVCb, nil, nil, ks, &eaVCb)
+var swEVg = s(&iwEVg, nil, nil, ks, &ewEVg)
+var sD0SX = s(&iD0SX, &mD0SX, nil, kM, &eD0SX)
+var shFK9 = f("key", &iCySG, nil, &t28, ks, &ehFK9)
+var sSvGC = f("value", &il1cw, nil, &t28, ks, &eSvGC)
+var sCySG = s(&iCySG, nil, &t27, ks, &eCySG)
+var sl1cw = s(&il1cw, nil, &t27, ks, &el1cw)
+var sGrVu = s(&iGrVu, &mGrVu, nil, kT, &eGrVu)
+var sbsPd = f("customAuthenticationType", &isJFS, nil, nil, ks, &ebsPd)
+var sGETj = f("authParameters", &ihalB, &mhalB, nil, kL, &eGETj)
+var sffrK = s(&iffrK, &mffrK, nil, kL, &effrK)
+var sz9zS = f("member", &iGrVu, &mGrVu, nil, kT, &ez9zS)
+var ssu1w = s(&isu1w, &msu1w, nil, kT, &esu1w)
+var sGQis = f("customAuthenticationType", &isJFS, nil, nil, ks, &eGQis)
+var sMyo6 = f("credentialsMap", &iD0SX, &mD0SX, nil, kM, &eMyo6)
+var ssJFS = s(&isJFS, nil, nil, ks, &esJFS)
+var s88LR = s(&i88LR, &m88LR, nil, kT, &e88LR)
+var s9W6J = f("entityName", &iZYsv, nil, nil, ks, &e9W6J)
+var snlQo = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &enlQo)
+var sYAZb = f("writeOperationType", &iSeTs, &mSeTs, nil, ke, &eYAZb)
+var sN4s2 = f("idFieldNames", &iPhLN, &mPhLN, nil, kL, &eN4s2)
+var sw0gd = f("customProperties", &iW47f, &mW47f, nil, kM, &ew0gd)
+var s4beI = s(&i4beI, &m4beI, nil, kT, &e4beI)
+var sFtUp = f("authenticationType", &iqSaN, &mqSaN, nil, ke, &eFtUp)
+var snV0S = f("basic", &iK8bG, &mK8bG, nil, kT, &enV0S)
+var sRMc0 = f("oauth2", &ii7Nh, &mi7Nh, nil, kT, &eRMc0)
+var sTg3F = f("apiKey", &ixl9I, &mxl9I, nil, kT, &eTg3F)
+var sF5Ub = f("custom", &isu1w, &msu1w, nil, kT, &eF5Ub)
+var s9VGp = s(&i9VGp, &m9VGp, nil, kT, &e9VGp)
+var s3dVD = f("profileProperties", &iXAl9, &mXAl9, nil, kM, &e3dVD)
+var sQgDt = f("oAuth2Properties", &iYowH, &mYowH, nil, kT, &eQgDt)
+var sr7kz = s(&ir7kz, &mr7kz, nil, kT, &er7kz)
+var sfATE = f("entityName", &iZYsv, nil, nil, ks, &efATE)
+var snfDR = f("customProperties", &iW47f, &mW47f, nil, kM, &enfDR)
+var sx2fq = f("dataTransferApi", &iDaAi, &mDaAi, nil, kT, &ex2fq)
+var sfpae = s(&ifpae, &mfpae, nil, kT, &efpae)
+var sHfMS = f("domainName", &ivlIr, nil, nil, ks, &eHfMS)
+var sHcGx = f("objectTypeName", &iBzAR, nil, nil, ks, &eHcGx)
+var ssKZP = s(&isKZP, nil, nil, kT, &esKZP)
+var sW47f = s(&iW47f, &mW47f, nil, kM, &eW47f)
+var smvA3 = f("key", &iReJ7, nil, nil, ks, &emvA3)
+var sBbEp = f("value", &iDlnc, nil, nil, ks, &eBbEp)
+var sReJ7 = s(&iReJ7, nil, nil, ks, &eReJ7)
+var sDlnc = s(&iDlnc, nil, nil, ks, &eDlnc)
+var sDOzs = s(&iDOzs, nil, nil, ks, &eDOzs)
+var sGBuJ = s(&iGBuJ, nil, nil, ks, &eGBuJ)
+var s5XQN = s(&i5XQN, nil, nil, ks, &e5XQN)
+var shMCO = s(&ihMCO, &mhMCO, nil, ke, &ehMCO)
+var soGCF = f("PROJECTION", &pUnit, nil, nil, kT, &eoGCF)
+var sDA7N = f("BETWEEN", &pUnit, nil, nil, kT, &eDA7N)
+var sGI8z = f("EQUAL_TO", &pUnit, nil, nil, kT, &eGI8z)
+var sdMr7 = f("ADDITION", &pUnit, nil, nil, kT, &edMr7)
+var sUCgW = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eUCgW)
+var sEKgT = f("DIVISION", &pUnit, nil, nil, kT, &eEKgT)
+var spXAg = f("SUBTRACTION", &pUnit, nil, nil, kT, &epXAg)
+var sFfyj = f("MASK_ALL", &pUnit, nil, nil, kT, &eFfyj)
+var sZ0OT = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eZ0OT)
+var s5DyQ = f("MASK_LAST_N", &pUnit, nil, nil, kT, &e5DyQ)
+var shYnM = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &ehYnM)
+var sZ2Tm = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eZ2Tm)
+var sUy3s = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eUy3s)
+var sQ0rm = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eQ0rm)
+var s23Rs = f("NO_OP", &pUnit, nil, nil, kT, &e23Rs)
+var sw2ru = s(&iw2ru, &mw2ru, nil, kT, &ew2ru)
+var suRLK = f("apiKey", &ifvLd, nil, &t28, ks, &euRLK)
+var sSq7c = f("applicationKey", &ikZBw, nil, nil, ks, &eSq7c)
+var sEC0M = s(&iEC0M, &mEC0M, nil, kT, &eEC0M)
+var sbX88 = f("instanceUrl", &iIxYi, nil, nil, ks, &ebX88)
+var sJzVi = s(&iJzVi, nil, nil, kT, &eJzVi)
+var sKqvl = s(&iKqvl, &mKqvl, nil, kT, &eKqvl)
+var srJhF = f("object", &iMdj3, nil, nil, ks, &erJhF)
+var s9jMB = s(&i9jMB, &m9jMB, nil, ke, &e9jMB)
+var smJxL = f("INCREMENTAL", &pUnit, nil, nil, kT, &emJxL)
+var sjN0c = f("COMPLETE", &pUnit, nil, nil, kT, &ejN0c)
+var sDaAi = s(&iDaAi, &mDaAi, nil, kT, &eDaAi)
+var sE2oZ = f("Name", &ipwRT, nil, nil, ks, &eE2oZ)
+var smlKx = f("Type", &iczdH, &mczdH, nil, ke, &emlKx)
+var sczdH = s(&iczdH, &mczdH, nil, ke, &eczdH)
+var syTlp = f("SYNC", &pUnit, nil, nil, kT, &eyTlp)
+var sikad = f("ASYNC", &pUnit, nil, nil, kT, &eikad)
+var sqfFK = f("AUTOMATIC", &pUnit, nil, nil, kT, &eqfFK)
+var spwRT = s(&ipwRT, nil, nil, ks, &epwRT)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sWDBn = s(&iWDBn, nil, nil, ks, &eWDBn)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sttR3 = s(&ittR3, &mttR3, nil, kT, &ettR3)
+var sFmc4 = f("Redshift", &iHkaP, &mHkaP, nil, kT, &eFmc4)
+var sddJQ = f("S3", &ioVkC, &moVkC, nil, kT, &eddJQ)
+var sBZDl = f("Salesforce", &ikXBV, &mkXBV, nil, kT, &eBZDl)
+var sAPoR = f("Snowflake", &iyDeM, &myDeM, nil, kT, &eAPoR)
+var sx9C3 = f("EventBridge", &iYTte, &mYTte, nil, kT, &ex9C3)
+var sqiuf = f("LookoutMetrics", &ipdNv, nil, nil, kT, &eqiuf)
+var sK8k5 = f("Upsolver", &iwHQZ, &mwHQZ, nil, kT, &eK8k5)
+var sOndF = f("Honeycode", &i4wvR, &m4wvR, nil, kT, &eOndF)
+var sOF7P = f("CustomerProfiles", &ifpae, &mfpae, nil, kT, &eOF7P)
+var sngKP = f("Zendesk", &iZX2V, &mZX2V, nil, kT, &engKP)
+var sqFsu = f("Marketo", &iAL7T, &mAL7T, nil, kT, &eqFsu)
+var saG3u = f("CustomConnector", &i88LR, &m88LR, nil, kT, &eaG3u)
+var s1GwX = f("SAPOData", &i9y87, &m9y87, nil, kT, &e1GwX)
+var sKhm8 = s(&iKhm8, nil, nil, ks, &eKhm8)
+var s0cyz = s(&i0cyz, &m0cyz, nil, kT, &e0cyz)
+var smO9l = f("isCreatable", &iQ92R, nil, nil, kz, &emO9l)
+var stCfg = f("isNullable", &iQ92R, nil, nil, kz, &etCfg)
+var sVRSd = f("isUpsertable", &iQ92R, nil, nil, kz, &eVRSd)
+var s5aet = f("isUpdatable", &iQ92R, nil, nil, kz, &e5aet)
+var s0FNh = f("isDefaultedOnCreate", &iQ92R, nil, nil, kz, &e0FNh)
+var scDYX = f("supportedWriteOperations", &iO98N, &mO98N, nil, kL, &ecDYX)
+var szV19 = s(&izV19, &mzV19, nil, kT, &ezV19)
+var sViUS = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eViUS)
+var sem31 = f("apiVersion", &ieWcr, nil, nil, ks, &eem31)
+var steKv = f("connectorProfileName", &iqtwz, nil, nil, ks, &eteKv)
+var sddVR = f("destinationConnectorProperties", &ittR3, &mttR3, nil, kT, &eddVR)
+var sBw7w = s(&iBw7w, &mBw7w, nil, kL, &eBw7w)
+var sRJ1K = f("member", &izV19, &mzV19, nil, kT, &eRJ1K)
+var sTETI = s(&iTETI, nil, nil, ks, &eTETI)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s7PHr = s(&i7PHr, &m7PHr, nil, ke, &e7PHr)
+var sbBDz = f("PROJECTION", &pUnit, nil, nil, kT, &ebBDz)
+var sd3R6 = f("BETWEEN", &pUnit, nil, nil, kT, &ed3R6)
+var sI8ay = f("EQUAL_TO", &pUnit, nil, nil, kT, &eI8ay)
+var s5PzU = f("ADDITION", &pUnit, nil, nil, kT, &e5PzU)
+var sbzVz = f("MULTIPLICATION", &pUnit, nil, nil, kT, &ebzVz)
+var sBfrL = f("DIVISION", &pUnit, nil, nil, kT, &eBfrL)
+var sgomQ = f("SUBTRACTION", &pUnit, nil, nil, kT, &egomQ)
+var su9kz = f("MASK_ALL", &pUnit, nil, nil, kT, &eu9kz)
+var svjxY = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &evjxY)
+var slVL0 = f("MASK_LAST_N", &pUnit, nil, nil, kT, &elVL0)
+var sUN8t = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eUN8t)
+var s2jxF = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &e2jxF)
+var sMBr6 = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eMBr6)
+var surfl = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eurfl)
+var s71fa = f("NO_OP", &pUnit, nil, nil, kT, &e71fa)
+var syGiA = s(&iyGiA, &myGiA, nil, kT, &eyGiA)
+var sfwMK = f("apiToken", &iw7SU, nil, nil, ks, &efwMK)
+var sRz5X = s(&iRz5X, &mRz5X, nil, kT, &eRz5X)
+var s2Dp9 = f("instanceUrl", &iIxYi, nil, nil, ks, &e2Dp9)
+var sKqak = s(&iKqak, nil, nil, kT, &eKqak)
+var sOlKB = s(&iOlKB, &mOlKB, nil, kT, &eOlKB)
+var ssJeO = f("object", &iMdj3, nil, nil, ks, &esJeO)
+var sVUDq = s(&iVUDq, nil, nil, ks, &eVUDq)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var s5eSd = s(&i5eSd, &m5eSd, nil, kT, &e5eSd)
+var sD6bv = f("failOnFirstDestinationError", &iQ92R, nil, nil, kz, &eD6bv)
+var sPBfE = f("bucketPrefix", &ixd5s, nil, nil, ks, &ePBfE)
+var stloI = f("bucketName", &iaVgw, nil, nil, ks, &etloI)
+var sRlQU = s(&iRlQU, &mRlQU, nil, kT, &eRlQU)
+var sqibB = f("putFailuresCount", &ihAv0, nil, nil, kl, &eqibB)
+var sDbbF = f("executionMessage", &iVxXu, nil, nil, ks, &eDbbF)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sYTte = s(&iYTte, &mYTte, nil, kT, &eYTte)
+var sROBW = f("object", &iMdj3, nil, nil, ks, &eROBW)
+var sCRun = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &eCRun)
+var sik3U = s(&iik3U, nil, nil, kT, &eik3U)
+var sePic = s(&iePic, &mePic, nil, kT, &eePic)
+var sygfI = f("mostRecentExecutionMessage", &iMnQg, nil, nil, ks, &eygfI)
+var sB1Eb = f("mostRecentExecutionTime", &iLagr, nil, nil, kt, &eB1Eb)
+var sDLuT = f("mostRecentExecutionStatus", &i8877, &m8877, nil, ke, &eDLuT)
+var sB34E = s(&iB34E, nil, nil, ks, &eB34E)
+var sub60 = s(&iub60, &mub60, nil, kL, &eub60)
+var sj39g = f("member", &iB34E, nil, nil, ks, &ej39g)
+var sVxXu = s(&iVxXu, nil, nil, ks, &eVxXu)
+var sZrqn = s(&iZrqn, &mZrqn, nil, kT, &eZrqn)
+var s0QHR = f("executionId", &iB34E, nil, nil, ks, &e0QHR)
+var sTbjY = f("executionStatus", &i8877, &m8877, nil, ke, &eTbjY)
+var sti1k = f("executionResult", &iQ9Sb, &mQ9Sb, nil, kT, &eti1k)
+var sjHSc = f("startedAt", &iLagr, nil, nil, kt, &ejHSc)
+var szKU6 = f("lastUpdatedAt", &iLagr, nil, nil, kt, &ezKU6)
+var sXqYU = f("dataPullStartTime", &iLagr, nil, nil, kt, &eXqYU)
+var sVdRC = f("dataPullEndTime", &iLagr, nil, nil, kt, &eVdRC)
+var s7YJK = f("metadataCatalogDetails", &iVWSZ, &mVWSZ, nil, kL, &e7YJK)
+var sQ9Sb = s(&iQ9Sb, &mQ9Sb, nil, kT, &eQ9Sb)
+var sHZZ9 = f("errorInfo", &iRlQU, &mRlQU, nil, kT, &eHZZ9)
+var sorgP = f("bytesProcessed", &ihAv0, nil, nil, kl, &eorgP)
+var siZ3L = f("bytesWritten", &ihAv0, nil, nil, kl, &eiZ3L)
+var sqDBz = f("recordsProcessed", &ihAv0, nil, nil, kl, &eqDBz)
+var sMz6v = f("numParallelProcesses", &ihAv0, nil, nil, kl, &eMz6v)
+var sLqp9 = f("maxPageSize", &ihAv0, nil, nil, kl, &eLqp9)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var s2gD4 = f("INPROGRESS", &pUnit, nil, nil, kT, &e2gD4)
+var sfEC0 = f("SUCCESSFUL", &pUnit, nil, nil, kT, &efEC0)
+var sYYSh = f("ERROR", &pUnit, nil, nil, kT, &eYYSh)
+var sgQUs = f("CANCELSTARTED", &pUnit, nil, nil, kT, &egQUs)
+var sEv2v = f("CANCELED", &pUnit, nil, nil, kT, &eEv2v)
+var sif2j = s(&iif2j, nil, nil, ks, &eif2j)
+var sxBH8 = s(&ixBH8, &mxBH8, nil, kT, &exBH8)
+var snnGP = f("fieldType", &iif2j, nil, nil, ks, &ennGP)
+var s3Hpp = f("filterOperators", &isZBI, &msZBI, nil, kL, &e3Hpp)
+var sRIxh = f("supportedValues", &i0k7O, &m0k7O, nil, kL, &eRIxh)
+var ssqPJ = f("valueRegexPattern", &iLdlk, nil, nil, ks, &esqPJ)
+var sDPQ2 = f("supportedDateFormat", &iLdlk, nil, nil, ks, &eDPQ2)
+var s9L3D = f("fieldValueRange", &iFH08, &mFH08, nil, kT, &e9L3D)
+var sA4ot = f("fieldLengthRange", &iFH08, &mFH08, nil, kT, &eA4ot)
+var sZFQz = s(&iZFQz, &mZFQz, nil, ke, &eZFQz)
+var s6Rvx = f("CSV", &pUnit, nil, nil, kT, &e6Rvx)
+var sIZxc = f("JSON", &pUnit, nil, nil, kT, &eIZxc)
+var sRz7k = f("PARQUET", &pUnit, nil, nil, kT, &eRz7k)
+var ssZBI = s(&isZBI, &msZBI, nil, kL, &esZBI)
+var sxWbp = f("member", &iTQcV, &mTQcV, nil, ke, &exWbp)
+var sWfx9 = s(&iWfx9, nil, nil, ks, &eWfx9)
+var sr86g = s(&ir86g, &mr86g, nil, kT, &er86g)
+var sEd2e = f("flowArn", &iWfx9, nil, nil, ks, &eEd2e)
+var s8Osx = f("description", &izmcd, nil, nil, ks, &e8Osx)
+var soMia = f("flowName", &iMowq, nil, nil, ks, &eoMia)
+var s5FNL = f("flowStatus", &izX6r, &mzX6r, nil, ke, &e5FNL)
+var swUel = f("sourceConnectorType", &i0aLJ, &m0aLJ, nil, ke, &ewUel)
+var sWbvo = f("sourceConnectorLabel", &iyUiK, nil, nil, ks, &eWbvo)
+var s5ldF = f("destinationConnectorType", &i0aLJ, &m0aLJ, nil, ke, &e5ldF)
+var ssyd1 = f("destinationConnectorLabel", &iyUiK, nil, nil, ks, &esyd1)
+var sX9cV = f("triggerType", &isamO, &msamO, nil, ke, &eX9cV)
+var sIb8k = f("createdAt", &iLagr, nil, nil, kt, &eIb8k)
+var s52w6 = f("lastUpdatedAt", &iLagr, nil, nil, kt, &e52w6)
+var se1LG = f("createdBy", &iwEVg, nil, nil, ks, &ee1LG)
+var sPLsn = f("lastUpdatedBy", &ixlrl, nil, nil, ks, &ePLsn)
+var sofOg = f("tags", &i3suJ, &m3suJ, nil, kM, &eofOg)
+var sY4nS = f("lastRunExecutionDetails", &iePic, &mePic, nil, kT, &eY4nS)
+var szmcd = s(&izmcd, nil, nil, ks, &ezmcd)
+var s0CWu = s(&i0CWu, nil, nil, ki, &e0CWu)
+var svjuT = s(&ivjuT, &mvjuT, nil, kL, &evjuT)
+var s9dmq = f("member", &iZrqn, &mZrqn, nil, kT, &e9dmq)
+var swZRi = s(&iwZRi, &mwZRi, nil, kL, &ewZRi)
+var st0bn = f("member", &ir86g, &mr86g, nil, kT, &et0bn)
+var sMowq = s(&iMowq, nil, nil, ks, &eMowq)
+var szX6r = s(&izX6r, &mzX6r, nil, ke, &ezX6r)
+var sQ53Z = f("ACTIVE", &pUnit, nil, nil, kT, &eQ53Z)
+var sJTru = f("DEPRECATED", &pUnit, nil, nil, kT, &eJTru)
+var sHsop = f("DELETED", &pUnit, nil, nil, kT, &eHsop)
+var sgFCC = f("DRAFT", &pUnit, nil, nil, kT, &egFCC)
+var sCvil = f("ERRORED", &pUnit, nil, nil, kT, &eCvil)
+var s71Av = f("SUSPENDED", &pUnit, nil, nil, kT, &e71Av)
+var stizW = s(&itizW, nil, nil, ks, &etizW)
+var sW7bs = s(&iW7bs, &mW7bs, nil, kT, &eW7bs)
+var spH97 = f("roleArn", &ir2Xv, nil, nil, ks, &epH97)
+var sawB3 = f("databaseName", &ieMEw, nil, nil, ks, &eawB3)
+var s8hOd = f("tablePrefix", &ix6FN, nil, nil, ks, &e8hOd)
+var seMEw = s(&ieMEw, nil, nil, ks, &eeMEw)
+var sr2Xv = s(&ir2Xv, nil, nil, ks, &er2Xv)
+var sx6FN = s(&ix6FN, nil, nil, ks, &ex6FN)
+var sfGeF = s(&ifGeF, &mfGeF, nil, ke, &efGeF)
+var sLm2n = f("PROJECTION", &pUnit, nil, nil, kT, &eLm2n)
+var s7lcO = f("BETWEEN", &pUnit, nil, nil, kT, &e7lcO)
+var sWa7G = s(&iWa7G, &mWa7G, nil, kT, &eWa7G)
+var sQjM0 = f("clientId", &iMLTc, nil, nil, ks, &eQjM0)
+var s9HoT = f("clientSecret", &iZJia, nil, &t28, ks, &e9HoT)
+var sKRBT = f("accessToken", &iRyem, nil, &t28, ks, &eKRBT)
+var saFiW = f("refreshToken", &i2u7f, nil, nil, ks, &eaFiW)
+var sl7Jt = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &el7Jt)
+var sWNFX = s(&iWNFX, nil, nil, kT, &eWNFX)
+var sxvXR = s(&ixvXR, &mxvXR, nil, kT, &exvXR)
+var sTHl4 = f("oAuthScopes", &izunH, &mzunH, nil, kL, &eTHl4)
+var s1a5e = s(&i1a5e, &m1a5e, nil, kT, &e1a5e)
+var s8Uvm = f("object", &iMdj3, nil, nil, ks, &e8Uvm)
+var sYQps = s(&iYQps, nil, nil, ks, &eYQps)
+var sDxvV = s(&iDxvV, &mDxvV, nil, kT, &eDxvV)
+var sH1sc = f("accessToken", &iRyem, nil, &t28, ks, &eH1sc)
+var svtzd = f("refreshToken", &i2u7f, nil, nil, ks, &evtzd)
+var sMB5o = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eMB5o)
+var sLE3t = s(&iLE3t, nil, nil, kT, &eLE3t)
+var s4wvR = s(&i4wvR, &m4wvR, nil, kT, &e4wvR)
+var sjGli = f("object", &iMdj3, nil, nil, ks, &ejGli)
+var s19QT = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &e19QT)
+var shWHa = s(&ihWHa, &mhWHa, nil, kT, &ehWHa)
+var sxDhq = f("oAuthScopes", &izunH, &mzunH, nil, kL, &exDhq)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var sPhLN = s(&iPhLN, &mPhLN, nil, kL, &ePhLN)
+var srIce = f("member", &iLDAO, nil, nil, ks, &erIce)
+var sZbOT = s(&iZbOT, &mZbOT, nil, kT, &eZbOT)
+var sNz3d = f("datetimeTypeFieldName", &iWDBn, nil, nil, ks, &eNz3d)
+var sO9vA = s(&iO9vA, &mO9vA, nil, ke, &eO9vA)
+var s6qVp = f("PROJECTION", &pUnit, nil, nil, kT, &e6qVp)
+var sNbOj = f("BETWEEN", &pUnit, nil, nil, kT, &eNbOj)
+var sU9fs = f("EQUAL_TO", &pUnit, nil, nil, kT, &eU9fs)
+var sYO7d = f("ADDITION", &pUnit, nil, nil, kT, &eYO7d)
+var sTZm8 = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eTZm8)
+var stcCH = f("DIVISION", &pUnit, nil, nil, kT, &etcCH)
+var s9moo = f("SUBTRACTION", &pUnit, nil, nil, kT, &e9moo)
+var solf3 = f("MASK_ALL", &pUnit, nil, nil, kT, &eolf3)
+var s8Sdv = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &e8Sdv)
+var siHsN = f("MASK_LAST_N", &pUnit, nil, nil, kT, &eiHsN)
+var sxHml = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &exHml)
+var seqQi = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eeqQi)
+var sLrSq = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eLrSq)
+var sUW4t = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eUW4t)
+var sfZbe = f("NO_OP", &pUnit, nil, nil, kT, &efZbe)
+var sT3vK = s(&iT3vK, &mT3vK, nil, kT, &eT3vK)
+var sEQwr = f("accessKeyId", &iQHAT, nil, &t28, ks, &eEQwr)
+var sndUr = f("userId", &iDHqJ, nil, nil, ks, &endUr)
+var saHh7 = f("secretAccessKey", &iasQ8, nil, nil, ks, &eaHh7)
+var sLNTh = f("datakey", &iasQ8, nil, nil, ks, &eLNTh)
+var s1Ad7 = s(&i1Ad7, &m1Ad7, nil, kT, &e1Ad7)
+var sj4Yt = f("instanceUrl", &iIxYi, nil, nil, ks, &ej4Yt)
+var syi9G = s(&iyi9G, nil, nil, kT, &eyi9G)
+var sW8dU = s(&iW8dU, &mW8dU, nil, kT, &eW8dU)
+var sY9X8 = f("object", &iMdj3, nil, nil, ks, &eY9X8)
+var sIxYi = s(&iIxYi, nil, nil, ks, &eIxYi)
+var sw1MU = s(&iw1MU, &mw1MU, &t32, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var spGHC = s(&ipGHC, nil, nil, kz, &epGHC)
+var sNVP7 = s(&iNVP7, nil, &t27, ks, &eNVP7)
+var sasQ8 = s(&iasQ8, nil, nil, ks, &easQ8)
+var s7DIL = s(&i7DIL, nil, nil, ks, &e7DIL)
+var sWKnc = s(&iWKnc, nil, nil, ks, &eWKnc)
+var sXV7o = s(&iXV7o, &mXV7o, nil, kT, &eXV7o)
+var sIIRc = f("lambdaArn", &iv8pW, nil, nil, ks, &eIIRc)
+var saQMs = s(&iaQMs, nil, nil, ki, &eaQMs)
+var sJyxi = s(&iJyxi, nil, nil, ks, &eJyxi)
+var sHQ4A = s(&iHQ4A, nil, nil, ks, &eHQ4A)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var spdNv = s(&ipdNv, nil, nil, kT, &epdNv)
+var s7P3t = s(&i7P3t, &m7P3t, nil, ke, &e7P3t)
+var sWyrr = f("PROJECTION", &pUnit, nil, nil, kT, &eWyrr)
+var sexyt = f("LESS_THAN", &pUnit, nil, nil, kT, &eexyt)
+var sOoGa = f("GREATER_THAN", &pUnit, nil, nil, kT, &eOoGa)
+var sSCcy = f("BETWEEN", &pUnit, nil, nil, kT, &eSCcy)
+var sxgWD = f("ADDITION", &pUnit, nil, nil, kT, &exgWD)
+var sAjo9 = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eAjo9)
+var s7vhL = f("DIVISION", &pUnit, nil, nil, kT, &e7vhL)
+var s5XYe = f("SUBTRACTION", &pUnit, nil, nil, kT, &e5XYe)
+var sK70M = f("MASK_ALL", &pUnit, nil, nil, kT, &eK70M)
+var sTqCA = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eTqCA)
+var s4tK6 = f("MASK_LAST_N", &pUnit, nil, nil, kT, &e4tK6)
+var sVn3F = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eVn3F)
+var sa1gD = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &ea1gD)
+var sDVrC = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eDVrC)
+var s0l58 = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &e0l58)
+var sqkm5 = f("NO_OP", &pUnit, nil, nil, kT, &eqkm5)
+var shAb8 = s(&ihAb8, &mhAb8, nil, kT, &ehAb8)
+var s3efE = f("clientId", &iMLTc, nil, nil, ks, &e3efE)
+var sCABI = f("clientSecret", &iZJia, nil, &t28, ks, &eCABI)
+var sW850 = f("accessToken", &iRyem, nil, &t28, ks, &eW850)
+var sEMxi = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eEMxi)
+var stLpm = s(&itLpm, &mtLpm, nil, kT, &etLpm)
+var sGs98 = f("instanceUrl", &iIxYi, nil, nil, ks, &eGs98)
+var sAL7T = s(&iAL7T, &mAL7T, nil, kT, &eAL7T)
+var sM1Lr = f("object", &iMdj3, nil, nil, ks, &eM1Lr)
+var sFcco = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &eFcco)
+var sPcJd = s(&iPcJd, nil, nil, kT, &ePcJd)
+var sq0Ta = s(&iq0Ta, &mq0Ta, nil, kT, &eq0Ta)
+var sgpn2 = f("object", &iMdj3, nil, nil, ks, &egpn2)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var shb8p = s(&ihb8p, &mhb8p, nil, kT, &ehb8p)
+var shebD = f("glueDataCatalog", &iW7bs, &mW7bs, nil, kT, &ehebD)
+var syxle = s(&iyxle, &myxle, nil, kT, &eyxle)
+var snV25 = f("catalogType", &iIT3n, &mIT3n, nil, ke, &enV25)
+var skdk3 = f("tableName", &iLdlk, nil, nil, ks, &ekdk3)
+var sXRuC = f("tableRegistrationOutput", &iiviC, &miviC, nil, kT, &eXRuC)
+var s9gcP = f("partitionRegistrationOutput", &iiviC, &miviC, nil, kT, &e9gcP)
+var sVWSZ = s(&iVWSZ, &mVWSZ, nil, kL, &eVWSZ)
+var sxf0b = f("member", &iyxle, &myxle, nil, kT, &exf0b)
+var sMnQg = s(&iMnQg, nil, nil, ks, &eMnQg)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var si7Nh = s(&ii7Nh, &mi7Nh, nil, kT, &ei7Nh)
+var sSHyG = f("clientId", &iMLTc, nil, nil, ks, &eSHyG)
+var su9nC = f("clientSecret", &iZJia, nil, &t28, ks, &eu9nC)
+var suHVF = f("accessToken", &iRyem, nil, &t28, ks, &euHVF)
+var s273D = f("refreshToken", &i2u7f, nil, nil, ks, &e273D)
+var sdfLZ = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &edfLZ)
+var sdBQa = s(&idBQa, &mdBQa, nil, kT, &edBQa)
+var ssvCN = f("key", &iasQ8, nil, nil, ks, &esvCN)
+var s51s1 = f("isRequired", &iQ92R, nil, nil, kz, &e51s1)
+var suauO = f("label", &iWKnc, nil, nil, ks, &euauO)
+var sjFxH = f("description", &iaKgY, nil, nil, ks, &ejFxH)
+var spl3s = f("isSensitiveField", &iQ92R, nil, nil, kz, &epl3s)
+var sYYyV = f("connectorSuppliedValues", &ioIBm, &moIBm, nil, kL, &eYYyV)
+var sSlcr = f("type", &iBAgj, &mBAgj, nil, ke, &eSlcr)
+var sCL11 = s(&iCL11, &mCL11, nil, kL, &eCL11)
+var s8eNh = f("member", &idBQa, &mdBQa, nil, kT, &e8eNh)
+var sBAgj = s(&iBAgj, &mBAgj, nil, ke, &eBAgj)
+var szPia = f("TOKEN_URL", &pUnit, nil, nil, kT, &ezPia)
+var si5dR = f("AUTH_URL", &pUnit, nil, nil, kT, &ei5dR)
+var s3Vnl = s(&i3Vnl, &m3Vnl, nil, kT, &e3Vnl)
+var s8Kwu = f("oauthScopes", &izunH, &mzunH, nil, kL, &e8Kwu)
+var shKf8 = f("tokenUrls", &ipGOu, &mpGOu, nil, kL, &ehKf8)
+var sHjWx = f("authCodeUrls", &iwg3q, &mwg3q, nil, kL, &eHjWx)
+var sXgUI = f("oauth2GrantTypesSupported", &ir57Q, &mr57Q, nil, kL, &eXgUI)
+var sgm94 = f("oauth2CustomProperties", &iCL11, &mCL11, nil, kL, &egm94)
+var sKG22 = s(&iKG22, &mKG22, nil, ke, &eKG22)
+var sXgA5 = f("CLIENT_CREDENTIALS", &pUnit, nil, nil, kT, &eXgA5)
+var s9Y17 = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &e9Y17)
+var sn1Ts = f("JWT_BEARER", &pUnit, nil, nil, kT, &en1Ts)
+var sr57Q = s(&ir57Q, &mr57Q, nil, kL, &er57Q)
+var sSJoE = f("member", &iKG22, &mKG22, nil, ke, &eSJoE)
+var sYowH = s(&iYowH, &mYowH, nil, kT, &eYowH)
+var ssnke = f("tokenUrl", &iC3nH, nil, nil, ks, &esnke)
+var sXEI7 = f("oAuth2GrantType", &iKG22, &mKG22, nil, ke, &eXEI7)
+var s4b8j = f("tokenUrlCustomProperties", &itMza, &mtMza, nil, kM, &e4b8j)
+var sWXKX = s(&iWXKX, &mWXKX, nil, kT, &eWXKX)
+var scdZl = f("clientId", &iMLTc, nil, nil, ks, &ecdZl)
+var sEKrE = f("clientSecret", &iZJia, nil, &t28, ks, &eEKrE)
+var sa7Mn = f("accessToken", &iRyem, nil, &t28, ks, &ea7Mn)
+var sY2YS = f("refreshToken", &i2u7f, nil, nil, ks, &eY2YS)
+var sMNpd = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eMNpd)
+var swqtZ = s(&iwqtZ, &mwqtZ, nil, kT, &ewqtZ)
+var sC6HQ = f("tokenUrl", &iC3nH, nil, nil, ks, &eC6HQ)
+var sbNJ7 = f("authCodeUrl", &ixKNE, nil, nil, ks, &ebNJ7)
+var sDVaH = f("oAuthScopes", &izunH, &mzunH, nil, kL, &eDVaH)
+var sQDRT = s(&iQDRT, nil, nil, ks, &eQDRT)
+var szunH = s(&izunH, &mzunH, nil, kL, &ezunH)
+var sm49G = f("member", &iQDRT, nil, nil, ks, &em49G)
+var sMdj3 = s(&iMdj3, nil, nil, ks, &eMdj3)
+var sBzAR = s(&iBzAR, nil, nil, ks, &eBzAR)
+var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
+var s0Z2f = f("PROJECTION", &pUnit, nil, nil, kT, &e0Z2f)
+var s4wKz = f("LESS_THAN", &pUnit, nil, nil, kT, &e4wKz)
+var sXGy6 = f("GREATER_THAN", &pUnit, nil, nil, kT, &eXGy6)
+var siLB9 = f("CONTAINS", &pUnit, nil, nil, kT, &eiLB9)
+var sxtWX = f("BETWEEN", &pUnit, nil, nil, kT, &extWX)
+var sjm2U = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &ejm2U)
+var sR9JR = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eR9JR)
+var sYuTA = f("EQUAL_TO", &pUnit, nil, nil, kT, &eYuTA)
+var smnwB = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &emnwB)
+var sM6mD = f("ADDITION", &pUnit, nil, nil, kT, &eM6mD)
+var sJtBs = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eJtBs)
+var smdjj = f("DIVISION", &pUnit, nil, nil, kT, &emdjj)
+var sd5dx = f("SUBTRACTION", &pUnit, nil, nil, kT, &ed5dx)
+var spZ85 = f("MASK_ALL", &pUnit, nil, nil, kT, &epZ85)
+var swZ4D = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &ewZ4D)
+var sfkYd = f("MASK_LAST_N", &pUnit, nil, nil, kT, &efkYd)
+var sIyNe = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eIyNe)
+var ssz36 = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &esz36)
+var sx5xZ = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &ex5xZ)
+var sbwkv = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &ebwkv)
+var smTWr = f("NO_OP", &pUnit, nil, nil, kT, &emTWr)
+var sIgmY = s(&iIgmY, &mIgmY, nil, ke, &eIgmY)
+var sbWmm = f("VALUE", &pUnit, nil, nil, kT, &ebWmm)
+var sOooM = f("VALUES", &pUnit, nil, nil, kT, &eOooM)
+var s72na = f("DATA_TYPE", &pUnit, nil, nil, kT, &e72na)
+var sCVlw = f("UPPER_BOUND", &pUnit, nil, nil, kT, &eCVlw)
+var sXeNe = f("LOWER_BOUND", &pUnit, nil, nil, kT, &eXeNe)
+var skD7d = f("SOURCE_DATA_TYPE", &pUnit, nil, nil, kT, &ekD7d)
+var sj7oz = f("DESTINATION_DATA_TYPE", &pUnit, nil, nil, kT, &ej7oz)
+var sUWZ5 = f("VALIDATION_ACTION", &pUnit, nil, nil, kT, &eUWZ5)
+var stAlU = f("MASK_VALUE", &pUnit, nil, nil, kT, &etAlU)
+var s3Yxc = f("MASK_LENGTH", &pUnit, nil, nil, kT, &e3Yxc)
+var svD8E = f("TRUNCATE_LENGTH", &pUnit, nil, nil, kT, &evD8E)
+var sHSOs = f("MATH_OPERATION_FIELDS_ORDER", &pUnit, nil, nil, kT, &eHSOs)
+var sCcuy = f("CONCAT_FORMAT", &pUnit, nil, nil, kT, &eCcuy)
+var sLXFP = f("SUBFIELD_CATEGORY_MAP", &pUnit, nil, nil, kT, &eLXFP)
+var sKYIh = f("EXCLUDE_SOURCE_FIELDS_LIST", &pUnit, nil, nil, kT, &eKYIh)
+var szFMK = f("INCLUDE_NEW_FIELDS", &pUnit, nil, nil, kT, &ezFMK)
+var sXFJk = f("ORDERED_PARTITION_KEYS_LIST", &pUnit, nil, nil, kT, &eXFJk)
+var swx2S = s(&iwx2S, &mwx2S, nil, ke, &ewx2S)
+var svFd4 = f("PROJECTION", &pUnit, nil, nil, kT, &evFd4)
+var slQRO = f("LESS_THAN", &pUnit, nil, nil, kT, &elQRO)
+var sehqg = f("GREATER_THAN", &pUnit, nil, nil, kT, &eehqg)
+var sinOh = f("CONTAINS", &pUnit, nil, nil, kT, &einOh)
+var s1oCH = f("BETWEEN", &pUnit, nil, nil, kT, &e1oCH)
+var sXhys = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eXhys)
+var sNdC7 = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eNdC7)
+var sEZpV = f("EQUAL_TO", &pUnit, nil, nil, kT, &eEZpV)
+var sG97U = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &eG97U)
+var sitLW = f("ADDITION", &pUnit, nil, nil, kT, &eitLW)
+var sLqFo = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eLqFo)
+var sGnfl = f("DIVISION", &pUnit, nil, nil, kT, &eGnfl)
+var sF7Cz = f("SUBTRACTION", &pUnit, nil, nil, kT, &eF7Cz)
+var syY5f = f("MASK_ALL", &pUnit, nil, nil, kT, &eyY5f)
+var sLunr = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eLunr)
+var sjCDC = f("MASK_LAST_N", &pUnit, nil, nil, kT, &ejCDC)
+var sENPZ = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eENPZ)
+var svwte = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &evwte)
+var s0JXo = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &e0JXo)
+var sTCSw = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eTCSw)
+var s70IP = f("NO_OP", &pUnit, nil, nil, kT, &e70IP)
+var sjm5m = s(&ijm5m, &mjm5m, nil, ke, &ejm5m)
+var s2yNr = f("PROJECTION", &pUnit, nil, nil, kT, &e2yNr)
+var sO2c4 = f("EQUAL_TO", &pUnit, nil, nil, kT, &eO2c4)
+var s2PZj = f("NO_OP", &pUnit, nil, nil, kT, &e2PZj)
+var shM9b = f("ADDITION", &pUnit, nil, nil, kT, &ehM9b)
+var sZuM0 = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eZuM0)
+var sPlPT = f("DIVISION", &pUnit, nil, nil, kT, &ePlPT)
+var si1Yn = f("SUBTRACTION", &pUnit, nil, nil, kT, &ei1Yn)
+var sAWob = f("MASK_ALL", &pUnit, nil, nil, kT, &eAWob)
+var sYNFw = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eYNFw)
+var s3yrm = f("MASK_LAST_N", &pUnit, nil, nil, kT, &e3yrm)
+var sQZ9c = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eQZ9c)
+var s2zZ1 = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &e2zZ1)
+var sPQqH = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &ePQqH)
+var sSgj2 = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eSgj2)
+var sGOBV = s(&iGOBV, &mGOBV, nil, kT, &eGOBV)
+var sPZcg = f("accessToken", &iRyem, nil, &t28, ks, &ePZcg)
+var sweae = f("refreshToken", &i2u7f, nil, nil, ks, &eweae)
+var sSGXE = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eSGXE)
+var sIp66 = f("clientCredentialsArn", &iQ2fI, nil, &t28, ks, &eIp66)
+var sxOen = s(&ixOen, &mxOen, nil, kT, &exOen)
+var srVYP = f("instanceUrl", &iIxYi, nil, nil, ks, &erVYP)
+var sOSE4 = f("isSandboxEnvironment", &iQ92R, nil, nil, kz, &eOSE4)
+var sx6lr = f("businessUnitId", &igswC, nil, nil, ks, &ex6lr)
+var s9sxM = s(&i9sxM, nil, nil, kT, &e9sxM)
+var sRfhM = s(&iRfhM, &mRfhM, nil, kT, &eRfhM)
+var s5PFR = f("object", &iMdj3, nil, nil, ks, &e5PFR)
+var sk0cx = s(&ik0cx, nil, &t27, ks, &ek0cx)
+var sClWZ = s(&iClWZ, &mClWZ, nil, ke, &eClWZ)
+var srf57 = f("EXECUTION_ID", &pUnit, nil, nil, kT, &erf57)
+var sTK3j = f("SCHEMA_VERSION", &pUnit, nil, nil, kT, &eTK3j)
+var sbIEf = s(&ibIEf, &mbIEf, nil, kL, &ebIEf)
+var siwA8 = f("member", &iClWZ, &mClWZ, nil, ke, &eiwA8)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var soiqf = s(&ioiqf, &moiqf, nil, kT, &eoiqf)
+var shucw = f("prefixType", &iCM8D, &mCM8D, nil, ke, &ehucw)
+var sBheT = f("prefixFormat", &iiDmC, &miDmC, nil, ke, &eBheT)
+var srZNF = f("pathPrefixHierarchy", &ibIEf, &mbIEf, nil, kL, &erZNF)
+var siDmC = s(&iiDmC, &miDmC, nil, ke, &eiDmC)
+var sbfBN = f("YEAR", &pUnit, nil, nil, kT, &ebfBN)
+var sRlKn = f("MONTH", &pUnit, nil, nil, kT, &eRlKn)
+var sQfHL = f("DAY", &pUnit, nil, nil, kT, &eQfHL)
+var sVwfS = f("HOUR", &pUnit, nil, nil, kT, &eVwfS)
+var srPfs = f("MINUTE", &pUnit, nil, nil, kT, &erPfs)
+var sCM8D = s(&iCM8D, &mCM8D, nil, ke, &eCM8D)
+var sw0MZ = f("FILENAME", &pUnit, nil, nil, kT, &ew0MZ)
+var s4Z8J = f("PATH", &pUnit, nil, nil, kT, &e4Z8J)
+var sHN2F = f("PATH_AND_FILENAME", &pUnit, nil, nil, kT, &eHN2F)
+var sGZhL = s(&iGZhL, &mGZhL, nil, ke, &eGZhL)
+var smHPS = f("CONNECTOR_AUTHENTICATION", &pUnit, nil, nil, kT, &emHPS)
+var sVlr5 = f("CONNECTOR_SERVER", &pUnit, nil, nil, kT, &eVlr5)
+var sOroa = f("INTERNAL_SERVER", &pUnit, nil, nil, kT, &eOroa)
+var siI18 = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eiI18)
+var sAhBW = f("VALIDATION", &pUnit, nil, nil, kT, &eAhBW)
+var snPJQ = s(&inPJQ, nil, nil, ks, &enPJQ)
+var sMnYN = s(&iMnYN, &mMnYN, nil, kT, &eMnYN)
+var s36MY = f("status", &i22H1, &m22H1, nil, ke, &e36MY)
+var sU5W7 = f("failureMessage", &inPJQ, nil, nil, ks, &eU5W7)
+var sEFqb = f("failureCause", &iGZhL, &mGZhL, nil, ke, &eEFqb)
+var s22H1 = s(&i22H1, &m22H1, nil, ke, &e22H1)
+var sU0D8 = f("FAILED", &pUnit, nil, nil, kT, &eU0D8)
+var s8SJY = f("PENDING", &pUnit, nil, nil, kT, &e8SJY)
+var sSsN4 = f("CREATED", &pUnit, nil, nil, kT, &eSsN4)
+var ssOeM = s(&isOeM, nil, &t27, ks, &esOeM)
+var s0DCL = s(&i0DCL, nil, nil, ks, &e0DCL)
+var sXAl9 = s(&iXAl9, &mXAl9, nil, kM, &eXAl9)
+var sFeEa = f("key", &ic6LL, nil, nil, ks, &eFeEa)
+var sWjf2 = f("value", &i72O2, nil, nil, ks, &eWjf2)
+var sc6LL = s(&ic6LL, nil, nil, ks, &ec6LL)
+var s72O2 = s(&i72O2, nil, nil, ks, &e72O2)
+var sRFxE = s(&iRFxE, nil, nil, ks, &eRFxE)
+var sFH08 = s(&iFH08, &mFH08, nil, kT, &eFH08)
+var sicZI = f("maximum", &iy7ad, nil, nil, kx, &eicZI)
+var sMzSf = f("minimum", &iy7ad, nil, nil, kx, &eMzSf)
+var sUZnu = s(&iUZnu, nil, nil, ks, &eUZnu)
+var sPZBg = s(&iPZBg, &mPZBg, nil, kT, &ePZBg)
+var sb7Ce = f("username", &iLdlk, nil, nil, ks, &eb7Ce)
+var sE6fg = f("password", &ik0cx, nil, &t28, ks, &eE6fg)
+var sbdLt = s(&ibdLt, &mbdLt, nil, kT, &ebdLt)
+var sFL3k = f("databaseUrl", &i5XQN, nil, nil, ks, &eFL3k)
+var sd5t9 = f("bucketName", &iaVgw, nil, nil, ks, &ed5t9)
+var srkkG = f("bucketPrefix", &ixd5s, nil, nil, ks, &erkkG)
+var sXkz5 = f("roleArn", &iRsV6, nil, nil, ks, &eXkz5)
+var s8ltk = f("dataApiRoleArn", &iDOzs, nil, nil, ks, &e8ltk)
+var s6ND7 = f("isRedshiftServerless", &iQ92R, nil, nil, kz, &e6ND7)
+var sOz3W = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eOz3W)
+var sQZwR = f("workgroupName", &iEAhB, nil, nil, ks, &eQZwR)
+var sgSfR = f("databaseName", &iGBuJ, nil, nil, ks, &egSfR)
+var sHkaP = s(&iHkaP, &mHkaP, nil, kT, &eHkaP)
+var sTMQA = f("object", &iMdj3, nil, nil, ks, &eTMQA)
+var sqYzC = f("intermediateBucketName", &iaVgw, nil, nil, ks, &eqYzC)
+var sdfpQ = f("bucketPrefix", &ixd5s, nil, nil, ks, &edfpQ)
+var s6gYe = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &e6gYe)
+var s6ujG = s(&i6ujG, nil, nil, kT, &e6ujG)
+var s2u7f = s(&i2u7f, nil, nil, ks, &e2u7f)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &isvEb, nil, nil, ks, &eUvp0)
+var sgSdQ = s(&igSdQ, nil, nil, ks, &egSdQ)
+var siviC = s(&iiviC, &miviC, nil, kT, &eiviC)
+var sgEB6 = f("message", &iLdlk, nil, nil, ks, &egEB6)
+var szl99 = f("result", &iLdlk, nil, nil, ks, &ezl99)
+var s5vJ9 = f("status", &i8877, &m8877, nil, ke, &e5vJ9)
+var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s7qBA = s(&i7qBA, &m7qBA, nil, ke, &e7qBA)
+var sEchp = f("PROJECTION", &pUnit, nil, nil, kT, &eEchp)
+var sjNIi = f("LESS_THAN", &pUnit, nil, nil, kT, &ejNIi)
+var sGPp9 = f("GREATER_THAN", &pUnit, nil, nil, kT, &eGPp9)
+var so30i = f("BETWEEN", &pUnit, nil, nil, kT, &eo30i)
+var svAxR = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &evAxR)
+var s672h = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &e672h)
+var sFeKa = f("EQUAL_TO", &pUnit, nil, nil, kT, &eFeKa)
+var slnMB = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &elnMB)
+var sGdVw = f("ADDITION", &pUnit, nil, nil, kT, &eGdVw)
+var sCp4w = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eCp4w)
+var sp3Uf = f("DIVISION", &pUnit, nil, nil, kT, &ep3Uf)
+var s4gVD = f("SUBTRACTION", &pUnit, nil, nil, kT, &e4gVD)
+var s7fOL = f("MASK_ALL", &pUnit, nil, nil, kT, &e7fOL)
+var sp8rO = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &ep8rO)
+var ssQSC = f("MASK_LAST_N", &pUnit, nil, nil, kT, &esQSC)
+var sF8vd = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eF8vd)
+var scZfr = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &ecZfr)
+var svaC9 = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &evaC9)
+var schrP = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &echrP)
+var sq7wl = f("NO_OP", &pUnit, nil, nil, kT, &eq7wl)
+var soVkC = s(&ioVkC, &moVkC, nil, kT, &eoVkC)
+var sRGaH = f("bucketName", &iaVgw, nil, nil, ks, &eRGaH)
+var saV7y = f("bucketPrefix", &ixd5s, nil, nil, ks, &eaV7y)
+var sqO0W = f("s3OutputFormatConfig", &iB3yo, &mB3yo, nil, kT, &eqO0W)
+var s4D7Y = s(&i4D7Y, &m4D7Y, nil, ke, &e4D7Y)
+var soJ44 = f("CSV", &pUnit, nil, nil, kT, &eoJ44)
+var siHr6 = f("JSON", &pUnit, nil, nil, kT, &eiHr6)
+var sl9z5 = s(&il9z5, &ml9z5, nil, kT, &el9z5)
+var sLD5g = f("s3InputFileType", &i4D7Y, &m4D7Y, nil, ke, &eLD5g)
+var svU8j = s(&ivU8j, nil, nil, kT, &evU8j)
+var sB3yo = s(&iB3yo, &mB3yo, nil, kT, &eB3yo)
+var s11P8 = f("fileType", &iZFQz, &mZFQz, nil, ke, &e11P8)
+var sPec7 = f("prefixConfig", &ioiqf, &moiqf, nil, kT, &ePec7)
+var s6niw = f("aggregationConfig", &i8ciJ, &m8ciJ, nil, kT, &e6niw)
+var sRi4p = f("preserveSourceDataTyping", &ipGHC, nil, nil, kz, &eRi4p)
+var sMhIV = s(&iMhIV, &mMhIV, nil, kT, &eMhIV)
+var sEbCM = f("bucketName", &iaVgw, nil, nil, ks, &eEbCM)
+var sPRYt = f("bucketPrefix", &ixd5s, nil, nil, ks, &ePRYt)
+var sX6W0 = f("s3InputFormatConfig", &il9z5, &ml9z5, nil, kT, &eX6W0)
+var sD4s8 = s(&iD4s8, &mD4s8, nil, ke, &eD4s8)
+var s2IdN = f("PROJECTION", &pUnit, nil, nil, kT, &e2IdN)
+var sCdzs = f("LESS_THAN", &pUnit, nil, nil, kT, &eCdzs)
+var s622t = f("CONTAINS", &pUnit, nil, nil, kT, &e622t)
+var sDn1u = f("GREATER_THAN", &pUnit, nil, nil, kT, &eDn1u)
+var sT4Gg = f("BETWEEN", &pUnit, nil, nil, kT, &eT4Gg)
+var sWtpI = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eWtpI)
+var syJnT = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eyJnT)
+var sm8n4 = f("EQUAL_TO", &pUnit, nil, nil, kT, &em8n4)
+var s0me1 = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &e0me1)
+var siOmu = f("ADDITION", &pUnit, nil, nil, kT, &eiOmu)
+var sfPAV = f("MULTIPLICATION", &pUnit, nil, nil, kT, &efPAV)
+var shpDq = f("DIVISION", &pUnit, nil, nil, kT, &ehpDq)
+var sX5kc = f("SUBTRACTION", &pUnit, nil, nil, kT, &eX5kc)
+var sbR8J = f("MASK_ALL", &pUnit, nil, nil, kT, &ebR8J)
+var sNUo3 = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eNUo3)
+var sITOO = f("MASK_LAST_N", &pUnit, nil, nil, kT, &eITOO)
+var snnWb = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &ennWb)
+var sQ1Wm = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eQ1Wm)
+var sRu9d = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eRu9d)
+var spXar = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &epXar)
+var sS9X8 = f("NO_OP", &pUnit, nil, nil, kT, &eS9X8)
+var sZt8T = s(&iZt8T, &mZt8T, nil, kT, &eZt8T)
+var snZEE = f("accessToken", &iRyem, nil, &t28, ks, &enZEE)
+var sma4v = f("refreshToken", &i2u7f, nil, nil, ks, &ema4v)
+var s0euZ = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &e0euZ)
+var s8Was = f("clientCredentialsArn", &iQ2fI, nil, &t28, ks, &e8Was)
+var sOVbh = f("oAuth2GrantType", &iKG22, &mKG22, nil, ke, &eOVbh)
+var swjVP = f("jwtToken", &iNVP7, nil, &t28, ks, &ewjVP)
+var spb2o = s(&ipb2o, &mpb2o, nil, kT, &epb2o)
+var sMuOd = f("instanceUrl", &iIxYi, nil, nil, ks, &eMuOd)
+var sczLH = f("isSandboxEnvironment", &iQ92R, nil, nil, kz, &eczLH)
+var szbDO = f("usePrivateLinkForMetadataAndAuthorization", &iQ92R, nil, nil, kz, &ezbDO)
+var szYMA = s(&izYMA, &mzYMA, nil, ke, &ezYMA)
+var s0fVo = f("AUTOMATIC", &pUnit, nil, nil, kT, &e0fVo)
+var sOsYT = f("BULKV2", &pUnit, nil, nil, kT, &eOsYT)
+var sOMMB = f("REST_SYNC", &pUnit, nil, nil, kT, &eOMMB)
+var sB8QQ = s(&iB8QQ, &mB8QQ, nil, kL, &eB8QQ)
+var shkgq = f("member", &izYMA, &mzYMA, nil, ke, &ehkgq)
+var skXBV = s(&ikXBV, &mkXBV, nil, kT, &ekXBV)
+var sKZmX = f("object", &iMdj3, nil, nil, ks, &eKZmX)
+var sEiKE = f("idFieldNames", &iPhLN, &mPhLN, nil, kL, &eEiKE)
+var sNM0q = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &eNM0q)
+var s2VfF = f("writeOperationType", &iSeTs, &mSeTs, nil, ke, &e2VfF)
+var synQj = f("dataTransferApi", &izYMA, &mzYMA, nil, ke, &eynQj)
+var sdOzD = s(&idOzD, &mdOzD, nil, kT, &edOzD)
+var sGwaA = f("oAuthScopes", &izunH, &mzunH, nil, kL, &eGwaA)
+var sxOJf = f("dataTransferApis", &iB8QQ, &mB8QQ, nil, kL, &exOJf)
+var slcWo = f("oauth2GrantTypesSupported", &ir57Q, &mr57Q, nil, kL, &elcWo)
+var s3gMV = s(&i3gMV, &m3gMV, nil, kT, &e3gMV)
+var syeUR = f("object", &iMdj3, nil, nil, ks, &eyeUR)
+var sZ0TC = f("enableDynamicFieldUpdate", &iQ92R, nil, nil, kz, &eZ0TC)
+var sWoiz = f("includeDeletedRecords", &iQ92R, nil, nil, kz, &eWoiz)
+var suN4u = f("dataTransferApi", &izYMA, &mzYMA, nil, ke, &euN4u)
+var sBn7U = s(&iBn7U, &mBn7U, nil, ke, &eBn7U)
+var slAjw = f("PROJECTION", &pUnit, nil, nil, kT, &elAjw)
+var sTMGd = f("LESS_THAN", &pUnit, nil, nil, kT, &eTMGd)
+var sKUIN = f("CONTAINS", &pUnit, nil, nil, kT, &eKUIN)
+var sdDwk = f("GREATER_THAN", &pUnit, nil, nil, kT, &edDwk)
+var s2rh3 = f("BETWEEN", &pUnit, nil, nil, kT, &e2rh3)
+var sUt5Y = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eUt5Y)
+var sWJv3 = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eWJv3)
+var sRjxr = f("EQUAL_TO", &pUnit, nil, nil, kT, &eRjxr)
+var sdgB1 = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &edgB1)
+var sFAyB = f("ADDITION", &pUnit, nil, nil, kT, &eFAyB)
+var sx6iW = f("MULTIPLICATION", &pUnit, nil, nil, kT, &ex6iW)
+var sG3QH = f("DIVISION", &pUnit, nil, nil, kT, &eG3QH)
+var sh4yY = f("SUBTRACTION", &pUnit, nil, nil, kT, &eh4yY)
+var ssGyW = f("MASK_ALL", &pUnit, nil, nil, kT, &esGyW)
+var sFVJ5 = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eFVJ5)
+var sCwWF = f("MASK_LAST_N", &pUnit, nil, nil, kT, &eCwWF)
+var sijzU = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eijzU)
+var soTMd = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eoTMd)
+var sL9jX = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eL9jX)
+var s1d0x = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &e1d0x)
+var sMuU0 = f("NO_OP", &pUnit, nil, nil, kT, &eMuU0)
+var sPBaQ = s(&iPBaQ, &mPBaQ, nil, kT, &ePBaQ)
+var s7NPJ = f("basicAuthCredentials", &iK8bG, &mK8bG, nil, kT, &e7NPJ)
+var sJgyd = f("oAuthCredentials", &iWXKX, &mWXKX, nil, kT, &eJgyd)
+var sogxQ = s(&iogxQ, &mogxQ, nil, kT, &eogxQ)
+var sfx34 = f("applicationHostUrl", &ioZ6l, nil, nil, ks, &efx34)
+var sy5MB = f("applicationServicePath", &i5dm6, nil, nil, ks, &ey5MB)
+var sZIpn = f("portNumber", &i6r39, nil, nil, ki, &eZIpn)
+var s2im0 = f("clientNumber", &i4BxV, nil, nil, ks, &e2im0)
+var sbf5y = f("logonLanguage", &iJyxi, nil, nil, ks, &ebf5y)
+var swTgP = f("privateLinkServiceName", &i0DCL, nil, nil, ks, &ewTgP)
+var syFso = f("oAuthProperties", &iwqtZ, &mwqtZ, nil, kT, &eyFso)
+var sVbdN = f("disableSSO", &iQ92R, nil, nil, kz, &eVbdN)
+var s9y87 = s(&i9y87, &m9y87, nil, kT, &e9y87)
+var snvqd = f("objectPath", &iMdj3, nil, nil, ks, &envqd)
+var s0HR8 = f("successResponseHandlingConfig", &i972L, &m972L, nil, kT, &e0HR8)
+var sPQrM = f("idFieldNames", &iPhLN, &mPhLN, nil, kL, &ePQrM)
+var sWLA3 = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &eWLA3)
+var sPqBZ = f("writeOperationType", &iSeTs, &mSeTs, nil, ke, &ePqBZ)
+var swbCk = s(&iwbCk, nil, nil, ki, &ewbCk)
+var sZPjs = s(&iZPjs, nil, nil, ki, &eZPjs)
+var sZ5FV = s(&iZ5FV, nil, nil, kT, &eZ5FV)
+var so7Jr = s(&io7Jr, &mo7Jr, nil, kT, &eo7Jr)
+var sf4kH = f("maxPageSize", &iwbCk, nil, nil, ki, &ef4kH)
+var sccHs = s(&iccHs, &mccHs, nil, kT, &eccHs)
+var sh1Ic = f("maxParallelism", &iZPjs, nil, nil, ki, &eh1Ic)
+var sp3ht = s(&ip3ht, &mp3ht, nil, kT, &ep3ht)
+var sCftu = f("objectPath", &iMdj3, nil, nil, ks, &eCftu)
+var skmeU = f("parallelismConfig", &iccHs, &mccHs, nil, kT, &ekmeU)
+var slIii = f("paginationConfig", &io7Jr, &mo7Jr, nil, kT, &elIii)
+var snuUz = s(&inuUz, &mnuUz, nil, kT, &enuUz)
+var sKcUh = f("scheduleExpression", &iPG9s, nil, nil, ks, &eKcUh)
+var sD473 = f("dataPullMode", &i9jMB, &m9jMB, nil, ke, &eD473)
+var sRHYL = f("scheduleStartTime", &iLagr, nil, nil, kt, &eRHYL)
+var s3nlq = f("scheduleEndTime", &iLagr, nil, nil, kt, &e3nlq)
+var sDKBO = f("timezone", &iYBYL, nil, nil, ks, &eDKBO)
+var s1Juh = f("scheduleOffset", &iui97, nil, nil, kl, &e1Juh)
+var sOccy = f("firstExecutionFrom", &iLagr, nil, nil, kt, &eOccy)
+var sfaYm = f("flowErrorDeactivationThreshold", &i0CWu, nil, nil, ki, &efaYm)
+var sPG9s = s(&iPG9s, nil, nil, ks, &ePG9s)
+var sxCN8 = s(&ixCN8, &mxCN8, nil, ke, &exCN8)
+var sXzqL = f("BYMINUTE", &pUnit, nil, nil, kT, &eXzqL)
+var sMiTF = f("HOURLY", &pUnit, nil, nil, kT, &eMiTF)
+var stXxe = f("DAILY", &pUnit, nil, nil, kT, &etXxe)
+var sIS6J = f("WEEKLY", &pUnit, nil, nil, kT, &eIS6J)
+var sHXM4 = f("MONTHLY", &pUnit, nil, nil, kT, &eHXM4)
+var sTDcz = f("ONCE", &pUnit, nil, nil, kT, &eTDcz)
+var sui97 = s(&iui97, nil, nil, kl, &eui97)
+var sOCTX = s(&iOCTX, &mOCTX, nil, kL, &eOCTX)
+var sY5Ra = f("member", &ixCN8, &mxCN8, nil, ke, &eY5Ra)
+var sIzjq = s(&iIzjq, nil, &t27, ks, &eIzjq)
+var s1cSd = s(&i1cSd, &m1cSd, nil, ke, &e1cSd)
+var s1IN7 = f("PROJECTION", &pUnit, nil, nil, kT, &e1IN7)
+var seinn = f("CONTAINS", &pUnit, nil, nil, kT, &eeinn)
+var sFdob = f("LESS_THAN", &pUnit, nil, nil, kT, &eFdob)
+var s5V48 = f("GREATER_THAN", &pUnit, nil, nil, kT, &e5V48)
+var sjeeZ = f("BETWEEN", &pUnit, nil, nil, kT, &ejeeZ)
+var sJ011 = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eJ011)
+var sSmhA = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eSmhA)
+var sLF2w = f("EQUAL_TO", &pUnit, nil, nil, kT, &eLF2w)
+var sLGFO = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &eLGFO)
+var swKsy = f("ADDITION", &pUnit, nil, nil, kT, &ewKsy)
+var s4sAr = f("MULTIPLICATION", &pUnit, nil, nil, kT, &e4sAr)
+var szUP4 = f("DIVISION", &pUnit, nil, nil, kT, &ezUP4)
+var sW14U = f("SUBTRACTION", &pUnit, nil, nil, kT, &eW14U)
+var sHg76 = f("MASK_ALL", &pUnit, nil, nil, kT, &eHg76)
+var sPLac = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &ePLac)
+var sHoQ5 = f("MASK_LAST_N", &pUnit, nil, nil, kT, &eHoQ5)
+var s4JHJ = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &e4JHJ)
+var sS9bv = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eS9bv)
+var sxrX9 = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &exrX9)
+var sXfrt = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eXfrt)
+var sI1c3 = f("NO_OP", &pUnit, nil, nil, kT, &eI1c3)
+var s02ag = s(&i02ag, &m02ag, nil, kT, &e02ag)
+var shbdY = f("username", &iDHqJ, nil, nil, ks, &ehbdY)
+var slDPQ = f("password", &ik0cx, nil, &t28, ks, &elDPQ)
+var s685W = f("oAuth2Credentials", &ii7Nh, &mi7Nh, nil, kT, &e685W)
+var si96K = s(&ii96K, &mi96K, nil, kT, &ei96K)
+var s0QJr = f("instanceUrl", &iIxYi, nil, nil, ks, &e0QJr)
+var sWeIY = s(&iWeIY, nil, nil, kT, &eWeIY)
+var sec2i = s(&iec2i, &mec2i, nil, kT, &eec2i)
+var sDZfs = f("object", &iMdj3, nil, nil, ks, &eDZfs)
+var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sYSkD = s(&iYSkD, &mYSkD, nil, ke, &eYSkD)
+var sBD0C = f("PROJECTION", &pUnit, nil, nil, kT, &eBD0C)
+var sdC3m = f("EQUAL_TO", &pUnit, nil, nil, kT, &edC3m)
+var sqnTd = f("ADDITION", &pUnit, nil, nil, kT, &eqnTd)
+var sjNvG = f("MULTIPLICATION", &pUnit, nil, nil, kT, &ejNvG)
+var sc7lC = f("DIVISION", &pUnit, nil, nil, kT, &ec7lC)
+var sW2w3 = f("SUBTRACTION", &pUnit, nil, nil, kT, &eW2w3)
+var szkNH = f("MASK_ALL", &pUnit, nil, nil, kT, &ezkNH)
+var s7bPj = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &e7bPj)
+var sjfJF = f("MASK_LAST_N", &pUnit, nil, nil, kT, &ejfJF)
+var sKA6U = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eKA6U)
+var sGzL5 = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eGzL5)
+var s9ssa = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &e9ssa)
+var shccq = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &ehccq)
+var soe4y = f("NO_OP", &pUnit, nil, nil, kT, &eoe4y)
+var scB2N = s(&icB2N, &mcB2N, nil, kT, &ecB2N)
+var sBWH2 = f("apiKey", &ifvLd, nil, &t28, ks, &eBWH2)
+var s21vh = s(&i21vh, nil, nil, kT, &e21vh)
+var sKRAF = s(&iKRAF, nil, nil, kT, &eKRAF)
+var sMugU = s(&iMugU, &mMugU, nil, kT, &eMugU)
+var shN2d = f("object", &iMdj3, nil, nil, ks, &ehN2d)
+var sGjEb = s(&iGjEb, &mGjEb, nil, ke, &eGjEb)
+var scAPx = f("PROJECTION", &pUnit, nil, nil, kT, &ecAPx)
+var sZssQ = f("LESS_THAN", &pUnit, nil, nil, kT, &eZssQ)
+var sH3e1 = f("GREATER_THAN", &pUnit, nil, nil, kT, &eH3e1)
+var sDzLe = f("BETWEEN", &pUnit, nil, nil, kT, &eDzLe)
+var sxwVt = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &exwVt)
+var sIHRD = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eIHRD)
+var suQQb = f("EQUAL_TO", &pUnit, nil, nil, kT, &euQQb)
+var sq5q0 = f("ADDITION", &pUnit, nil, nil, kT, &eq5q0)
+var stPLg = f("MULTIPLICATION", &pUnit, nil, nil, kT, &etPLg)
+var sQCzW = f("DIVISION", &pUnit, nil, nil, kT, &eQCzW)
+var sk17S = f("SUBTRACTION", &pUnit, nil, nil, kT, &ek17S)
+var sBe5L = f("MASK_ALL", &pUnit, nil, nil, kT, &eBe5L)
+var sZ9RB = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eZ9RB)
+var sOYYe = f("MASK_LAST_N", &pUnit, nil, nil, kT, &eOYYe)
+var sEcdt = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &eEcdt)
+var sWEf4 = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eWEf4)
+var s5aQu = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &e5aQu)
+var sYm9I = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eYm9I)
+var sHprC = f("NO_OP", &pUnit, nil, nil, kT, &eHprC)
+var seUhr = s(&ieUhr, &meUhr, nil, kT, &eeUhr)
+var saWTq = f("clientId", &iMLTc, nil, nil, ks, &eaWTq)
+var snpK7 = f("clientSecret", &iZJia, nil, &t28, ks, &enpK7)
+var ssjC9 = f("accessToken", &iRyem, nil, &t28, ks, &esjC9)
+var sH9gm = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eH9gm)
+var s6POA = s(&i6POA, &m6POA, nil, kT, &e6POA)
+var sRSrL = f("instanceUrl", &iIxYi, nil, nil, ks, &eRSrL)
+var sCsP5 = s(&iCsP5, &mCsP5, nil, kT, &eCsP5)
+var sc9S6 = f("oAuthScopes", &izunH, &mzunH, nil, kL, &ec9S6)
+var sxO3y = s(&ixO3y, &mxO3y, nil, kT, &exO3y)
+var sVwh9 = f("object", &iMdj3, nil, nil, ks, &eVwh9)
+var sfZMK = s(&ifZMK, &mfZMK, nil, kT, &efZMK)
+var stfEM = f("username", &iDHqJ, nil, nil, ks, &etfEM)
+var swVnK = f("password", &ik0cx, nil, &t28, ks, &ewVnK)
+var sUxhp = f("privateKey", &isOeM, nil, &t28, ks, &eUxhp)
+var sZV3S = s(&iZV3S, &mZV3S, nil, kT, &eZV3S)
+var st4eO = f("warehouse", &ic7Lb, nil, nil, ks, &et4eO)
+var sttoB = f("stage", &iKX3I, nil, nil, ks, &ettoB)
+var sXRTA = f("bucketName", &iaVgw, nil, nil, ks, &eXRTA)
+var skLCu = f("bucketPrefix", &ixd5s, nil, nil, ks, &ekLCu)
+var sPKoC = f("privateLinkServiceName", &i0DCL, nil, nil, ks, &ePKoC)
+var sRdSx = f("accountName", &ijeT1, nil, nil, ks, &eRdSx)
+var sX0iV = f("region", &isvEb, nil, nil, ks, &eX0iV)
+var syDeM = s(&iyDeM, &myDeM, nil, kT, &eyDeM)
+var sXd7t = f("object", &iMdj3, nil, nil, ks, &eXd7t)
+var sA2c1 = f("intermediateBucketName", &iaVgw, nil, nil, ks, &eA2c1)
+var sAN43 = f("bucketPrefix", &ixd5s, nil, nil, ks, &eAN43)
+var szzdf = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &ezzdf)
+var siEFI = s(&iiEFI, &miEFI, nil, kT, &eiEFI)
+var s6ZaW = f("supportedRegions", &isdQy, &msdQy, nil, kL, &e6ZaW)
+var sJTXc = s(&iJTXc, &mJTXc, nil, kT, &eJTXc)
+var sc0Rb = f("Amplitude", &i3JpR, &m3JpR, nil, kT, &ec0Rb)
+var s4rAG = f("Datadog", &iKqvl, &mKqvl, nil, kT, &e4rAG)
+var sI0ff = f("Dynatrace", &iOlKB, &mOlKB, nil, kT, &eI0ff)
+var sOrly = f("GoogleAnalytics", &i1a5e, &m1a5e, nil, kT, &eOrly)
+var sUvc8 = f("InforNexus", &iW8dU, &mW8dU, nil, kT, &eUvc8)
+var sSFGG = f("Marketo", &iq0Ta, &mq0Ta, nil, kT, &eSFGG)
+var snC3e = f("S3", &iMhIV, &mMhIV, nil, kT, &enC3e)
+var sKgft = f("Salesforce", &i3gMV, &m3gMV, nil, kT, &eKgft)
+var sR4Me = f("ServiceNow", &iec2i, &mec2i, nil, kT, &eR4Me)
+var sv6O4 = f("Singular", &iMugU, &mMugU, nil, kT, &ev6O4)
+var syuLj = f("Slack", &ixO3y, &mxO3y, nil, kT, &eyuLj)
+var sCVTr = f("Trendmicro", &iQPbU, &mQPbU, nil, kT, &eCVTr)
+var sJwx6 = f("Veeva", &ilXFJ, &mlXFJ, nil, kT, &eJwx6)
+var ssZ5s = f("Zendesk", &iHmpm, &mHmpm, nil, kT, &esZ5s)
+var sZnPk = f("SAPOData", &ip3ht, &mp3ht, nil, kT, &eZnPk)
+var sXN4p = f("CustomConnector", &ir7kz, &mr7kz, nil, kT, &eXN4p)
+var sXCYM = f("Pardot", &iRfhM, &mRfhM, nil, kT, &eXCYM)
+var sEtxz = s(&iEtxz, &mEtxz, nil, kT, &eEtxz)
+var snX0C = f("isRetrievable", &iQ92R, nil, nil, kz, &enX0C)
+var swqUc = f("isQueryable", &iQ92R, nil, nil, kz, &ewqUc)
+var siJp2 = f("isTimestampFieldForIncrementalQueries", &iQ92R, nil, nil, kz, &eiJp2)
+var skWJ1 = s(&ikWJ1, &mkWJ1, nil, kL, &ekWJ1)
+var spA6r = f("member", &iLdlk, nil, nil, ks, &epA6r)
+var scfn3 = s(&icfn3, &mcfn3, nil, kT, &ecfn3)
+var sVDtK = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eVDtK)
+var sUrX2 = f("apiVersion", &ieWcr, nil, nil, ks, &eUrX2)
+var sfcVK = f("connectorProfileName", &iqtwz, nil, nil, ks, &efcVK)
+var sTtdk = f("sourceConnectorProperties", &iJTXc, &mJTXc, nil, kT, &eTtdk)
+var siavf = f("incrementalPullConfig", &iZbOT, &mZbOT, nil, kT, &eiavf)
+var sKX3I = s(&iKX3I, nil, nil, ks, &eKX3I)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s972L = s(&i972L, &m972L, nil, kT, &e972L)
+var sK8iL = f("bucketPrefix", &ixd5s, nil, nil, ks, &eK8iL)
+var s8F6m = f("bucketName", &iaVgw, nil, nil, ks, &e8F6m)
+var sbkuD = s(&ibkuD, nil, nil, ks, &ebkuD)
+var se5np = s(&ie5np, &me5np, nil, kL, &ee5np)
+var sDTqV = f("member", &ibkuD, nil, nil, ks, &eDTqV)
+var sN1GF = s(&iN1GF, &mN1GF, nil, kL, &eN1GF)
+var s9HvB = f("member", &iDaAi, &mDaAi, nil, kT, &e9HvB)
+var sTKTM = s(&iTKTM, &mTKTM, nil, ke, &eTKTM)
+var sQXM6 = f("RECORD", &pUnit, nil, nil, kT, &eQXM6)
+var s0dQX = f("FILE", &pUnit, nil, nil, kT, &e0dQX)
+var s4xW2 = s(&i4xW2, &m4xW2, nil, kL, &e4xW2)
+var sV8V5 = f("member", &iTKTM, &mTKTM, nil, ke, &eV8V5)
+var sWkgf = s(&iWkgf, &mWkgf, nil, kT, &eWkgf)
+var svIay = f("v1", &ixBH8, &mxBH8, nil, kT, &evIay)
+var s6M2o = s(&i6M2o, &m6M2o, nil, kL, &e6M2o)
+var spyct = f("member", &iwx2S, &mwx2S, nil, ke, &epyct)
+var s0k7O = s(&i0k7O, &m0k7O, nil, kL, &e0k7O)
+var sBVrP = f("member", &i6R8s, nil, nil, ks, &eBVrP)
+var sO98N = s(&iO98N, &mO98N, nil, kL, &eO98N)
+var sf9A7 = f("member", &iSeTs, &mSeTs, nil, ke, &ef9A7)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s9SJv = s(&i9SJv, &m9SJv, nil, kT, &e9SJv)
+var sahi8 = f("sourceFields", &ikWJ1, &mkWJ1, nil, kL, &eahi8)
+var sALUV = f("connectorOperator", &iO8Q3, &mO8Q3, nil, kT, &eALUV)
+var siTkf = f("destinationField", &iKhm8, nil, nil, ks, &eiTkf)
+var sSjqW = f("taskType", &iIuGm, &mIuGm, nil, ke, &eSjqW)
+var svoNl = f("taskProperties", &iqYdq, &mqYdq, nil, kM, &evoNl)
+var sqYdq = s(&iqYdq, &mqYdq, nil, kM, &eqYdq)
+var sUg5v = f("key", &iIgmY, &mIgmY, nil, ke, &eUg5v)
+var slxrg = f("value", &iRFxE, nil, nil, ks, &elxrg)
+var sJdjD = s(&iJdjD, &mJdjD, nil, kL, &eJdjD)
+var sRQw7 = f("member", &i9SJv, &m9SJv, nil, kT, &eRQw7)
+var sIuGm = s(&iIuGm, &mIuGm, nil, ke, &eIuGm)
+var sHkwj = f("ARITHMETIC", &pUnit, nil, nil, kT, &eHkwj)
+var sIQP8 = f("FILTER", &pUnit, nil, nil, kT, &eIQP8)
+var s7E8R = f("MAP", &pUnit, nil, nil, kT, &e7E8R)
+var syySO = f("MAP_ALL", &pUnit, nil, nil, kT, &eyySO)
+var sRK3W = f("MASK", &pUnit, nil, nil, kT, &eRK3W)
+var sQj84 = f("MERGE", &pUnit, nil, nil, kT, &eQj84)
+var seUr2 = f("PASSTHROUGH", &pUnit, nil, nil, kT, &eeUr2)
+var scagx = f("TRUNCATE", &pUnit, nil, nil, kT, &ecagx)
+var sfdut = f("VALIDATE", &pUnit, nil, nil, kT, &efdut)
+var sH8dR = f("PARTITION", &pUnit, nil, nil, kT, &eH8dR)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var sYBYL = s(&iYBYL, nil, nil, ks, &eYBYL)
+var sC3nH = s(&iC3nH, nil, nil, ks, &eC3nH)
+var stMza = s(&itMza, &mtMza, nil, kM, &etMza)
+var sJSOj = f("key", &iReJ7, nil, nil, ks, &eJSOj)
+var sBj2Q = f("value", &iDlnc, nil, nil, ks, &eBj2Q)
+var spGOu = s(&ipGOu, &mpGOu, nil, kL, &epGOu)
+var sm7Sr = f("member", &iC3nH, nil, nil, ks, &em7Sr)
+var s1Oh3 = s(&i1Oh3, &m1Oh3, nil, ke, &e1Oh3)
+var sL2Va = f("PROJECTION", &pUnit, nil, nil, kT, &eL2Va)
+var sdxDB = f("EQUAL_TO", &pUnit, nil, nil, kT, &edxDB)
+var seBlb = f("ADDITION", &pUnit, nil, nil, kT, &eeBlb)
+var sXCAy = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eXCAy)
+var shI14 = f("DIVISION", &pUnit, nil, nil, kT, &ehI14)
+var sFSDQ = f("SUBTRACTION", &pUnit, nil, nil, kT, &eFSDQ)
+var ssR53 = f("MASK_ALL", &pUnit, nil, nil, kT, &esR53)
+var swWbs = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &ewWbs)
+var skIg7 = f("MASK_LAST_N", &pUnit, nil, nil, kT, &ekIg7)
+var szAjD = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &ezAjD)
+var sFB1q = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eFB1q)
+var sr5sA = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &er5sA)
+var saHYt = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eaHYt)
+var sUycO = f("NO_OP", &pUnit, nil, nil, kT, &eUycO)
+var sSGls = s(&iSGls, &mSGls, nil, kT, &eSGls)
+var sGyO7 = f("apiSecretKey", &ipg6u, nil, &t28, ks, &eGyO7)
+var s5bSQ = s(&i5bSQ, nil, nil, kT, &e5bSQ)
+var sqnNG = s(&iqnNG, nil, nil, kT, &eqnNG)
+var sQPbU = s(&iQPbU, &mQPbU, nil, kT, &eQPbU)
+var s68MY = f("object", &iMdj3, nil, nil, ks, &e68MY)
+var sAube = s(&iAube, &mAube, nil, kT, &eAube)
+var sPOuB = f("triggerType", &isamO, &msamO, nil, ke, &ePOuB)
+var svjDf = f("triggerProperties", &iQv4d, &mQv4d, nil, kT, &evjDf)
+var sQv4d = s(&iQv4d, &mQv4d, nil, kT, &eQv4d)
+var sEdPY = f("Scheduled", &inuUz, &mnuUz, nil, kT, &eEdPY)
+var ssamO = s(&isamO, &msamO, nil, ke, &esamO)
+var spNAc = f("SCHEDULED", &pUnit, nil, nil, kT, &epNAc)
+var sVazy = f("EVENT", &pUnit, nil, nil, kT, &eVazy)
+var sZABW = f("ONDEMAND", &pUnit, nil, nil, kT, &eZABW)
+var sDuBX = s(&iDuBX, &mDuBX, nil, kL, &eDuBX)
+var s3ScP = f("member", &isamO, &msamO, nil, ke, &e3ScP)
+var s1xfn = s(&i1xfn, &m1xfn, &t31, kT, &e1xfn)
+var sCawu = f("message", &iuPT3, nil, nil, ks, &eCawu)
+var sxlrl = s(&ixlrl, nil, nil, ks, &exlrl)
+var sXisK = s(&iXisK, nil, nil, ks, &eXisK)
+var swHQZ = s(&iwHQZ, &mwHQZ, nil, kT, &ewHQZ)
+var sAC0w = f("bucketName", &iXisK, nil, nil, ks, &eAC0w)
+var sAkdb = f("bucketPrefix", &ixd5s, nil, nil, ks, &eAkdb)
+var sWkR8 = f("s3OutputFormatConfig", &iQXtE, &mQXtE, nil, kT, &eWkR8)
+var sESas = s(&iESas, nil, nil, kT, &eESas)
+var sQXtE = s(&iQXtE, &mQXtE, nil, kT, &eQXtE)
+var s76Hl = f("fileType", &iZFQz, &mZFQz, nil, ke, &e76Hl)
+var sXjqh = f("prefixConfig", &ioiqf, &moiqf, nil, kT, &eXjqh)
+var s6h9z = f("aggregationConfig", &i8ciJ, &m8ciJ, nil, kT, &e6h9z)
+var sDHqJ = s(&iDHqJ, nil, nil, ks, &eDHqJ)
+var sOfYK = s(&iOfYK, &mOfYK, &t31, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sxWGQ = s(&ixWGQ, &mxWGQ, nil, ke, &exWGQ)
+var sb5sk = f("PROJECTION", &pUnit, nil, nil, kT, &eb5sk)
+var sTWKy = f("LESS_THAN", &pUnit, nil, nil, kT, &eTWKy)
+var s6qb1 = f("GREATER_THAN", &pUnit, nil, nil, kT, &e6qb1)
+var s80fP = f("CONTAINS", &pUnit, nil, nil, kT, &e80fP)
+var s7CYl = f("BETWEEN", &pUnit, nil, nil, kT, &e7CYl)
+var s7xpX = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &e7xpX)
+var sDQgg = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eDQgg)
+var sdBun = f("EQUAL_TO", &pUnit, nil, nil, kT, &edBun)
+var sKW7P = f("NOT_EQUAL_TO", &pUnit, nil, nil, kT, &eKW7P)
+var s9gwt = f("ADDITION", &pUnit, nil, nil, kT, &e9gwt)
+var sJuBU = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eJuBU)
+var sxL70 = f("DIVISION", &pUnit, nil, nil, kT, &exL70)
+var sZZqe = f("SUBTRACTION", &pUnit, nil, nil, kT, &eZZqe)
+var sYm2g = f("MASK_ALL", &pUnit, nil, nil, kT, &eYm2g)
+var sxZ91 = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &exZ91)
+var s8ZLz = f("MASK_LAST_N", &pUnit, nil, nil, kT, &e8ZLz)
+var s8941 = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &e8941)
+var smnVO = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &emnVO)
+var sHVlx = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eHVlx)
+var sNVhl = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &eNVhl)
+var sgAYN = f("NO_OP", &pUnit, nil, nil, kT, &egAYN)
+var shGdi = s(&ihGdi, &mhGdi, nil, kT, &ehGdi)
+var sXHm4 = f("username", &iDHqJ, nil, nil, ks, &eXHm4)
+var sOBxQ = f("password", &ik0cx, nil, &t28, ks, &eOBxQ)
+var sEhD0 = s(&iEhD0, &mEhD0, nil, kT, &eEhD0)
+var sKS6d = f("instanceUrl", &iIxYi, nil, nil, ks, &eKS6d)
+var sadDG = s(&iadDG, nil, nil, kT, &eadDG)
+var slXFJ = s(&ilXFJ, &mlXFJ, nil, kT, &elXFJ)
+var sYokj = f("object", &iMdj3, nil, nil, ks, &eYokj)
+var sT5Rf = f("documentType", &iTETI, nil, nil, ks, &eT5Rf)
+var skDOk = f("includeSourceFiles", &iQ92R, nil, nil, kz, &ekDOk)
+var sAd9B = f("includeRenditions", &iQ92R, nil, nil, kz, &eAd9B)
+var sCurj = f("includeAllVersions", &iQ92R, nil, nil, kz, &eCurj)
+var sc7Lb = s(&ic7Lb, nil, nil, ks, &ec7Lb)
+var sEAhB = s(&iEAhB, nil, nil, ks, &eEAhB)
+var sSeTs = s(&iSeTs, &mSeTs, nil, ke, &eSeTs)
+var sxWTg = f("INSERT", &pUnit, nil, nil, kT, &exWTg)
+var s57d3 = f("UPSERT", &pUnit, nil, nil, kT, &e57d3)
+var sOtnH = f("UPDATE", &pUnit, nil, nil, kT, &eOtnH)
+var sArS6 = f("DELETE", &pUnit, nil, nil, kT, &eArS6)
+var siX4I = s(&iiX4I, &miX4I, nil, ke, &eiX4I)
+var sQfZJ = f("PROJECTION", &pUnit, nil, nil, kT, &eQfZJ)
+var s9cLn = f("GREATER_THAN", &pUnit, nil, nil, kT, &e9cLn)
+var sXg9u = f("ADDITION", &pUnit, nil, nil, kT, &eXg9u)
+var sHCao = f("MULTIPLICATION", &pUnit, nil, nil, kT, &eHCao)
+var sUiZX = f("DIVISION", &pUnit, nil, nil, kT, &eUiZX)
+var sZLVZ = f("SUBTRACTION", &pUnit, nil, nil, kT, &eZLVZ)
+var s5hD9 = f("MASK_ALL", &pUnit, nil, nil, kT, &e5hD9)
+var sU9SP = f("MASK_FIRST_N", &pUnit, nil, nil, kT, &eU9SP)
+var srkIS = f("MASK_LAST_N", &pUnit, nil, nil, kT, &erkIS)
+var sbrHs = f("VALIDATE_NON_NULL", &pUnit, nil, nil, kT, &ebrHs)
+var sL59l = f("VALIDATE_NON_ZERO", &pUnit, nil, nil, kT, &eL59l)
+var sAmoI = f("VALIDATE_NON_NEGATIVE", &pUnit, nil, nil, kT, &eAmoI)
+var snhAK = f("VALIDATE_NUMERIC", &pUnit, nil, nil, kT, &enhAK)
+var smpFV = f("NO_OP", &pUnit, nil, nil, kT, &empFV)
+var sngxF = s(&ingxF, &mngxF, nil, kT, &engxF)
+var szPUu = f("clientId", &iMLTc, nil, nil, ks, &ezPUu)
+var sEmF2 = f("clientSecret", &iZJia, nil, &t28, ks, &eEmF2)
+var s8zRM = f("accessToken", &iRyem, nil, &t28, ks, &e8zRM)
+var sGueA = f("oAuthRequest", &iLLs6, &mLLs6, nil, kT, &eGueA)
+var sMEFI = s(&iMEFI, &mMEFI, nil, kT, &eMEFI)
+var srwhi = f("instanceUrl", &iIxYi, nil, nil, ks, &erwhi)
+var sZX2V = s(&iZX2V, &mZX2V, nil, kT, &eZX2V)
+var sKFtD = f("object", &iMdj3, nil, nil, ks, &eKFtD)
+var sWJO6 = f("idFieldNames", &iPhLN, &mPhLN, nil, kL, &eWJO6)
+var sePdB = f("errorHandlingConfig", &i5eSd, &m5eSd, nil, kT, &eePdB)
+var sNfXa = f("writeOperationType", &iSeTs, &mSeTs, nil, ke, &eNfXa)
+var snFD5 = s(&inFD5, &mnFD5, nil, kT, &enFD5)
+var sM4Ao = f("oAuthScopes", &izunH, &mzunH, nil, kL, &eM4Ao)
+var sHmpm = s(&iHmpm, &mHmpm, nil, kT, &eHmpm)
+var sFtg0 = f("object", &iMdj3, nil, nil, ks, &eFtg0)
+var snQvW = s(&inQvW, &mnQvW, nil, kT, &enQvW)
+var snnzD = f("flowName", &iMowq, nil, nil, ks, &ennzD)
+var sdFzw = f("executionIds", &iub60, &mub60, nil, kL, &edFzw)
+var sCkGj = s(&iCkGj, &mCkGj, nil, kT, &eCkGj)
+var snlGt = f("invalidExecutions", &iub60, &mub60, nil, kL, &enlGt)
+var sNReR = s(&iNReR, &mNReR, nil, kT, &eNReR)
+var sHDBp = f("connectorProfileName", &iqtwz, nil, nil, ks, &eHDBp)
+var scXtl = f("kmsArn", &i7DIL, nil, nil, ks, &ecXtl)
+var smbRQ = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &embRQ)
+var sROIP = f("connectorLabel", &iyUiK, nil, nil, ks, &eROIP)
+var szmPZ = f("connectionMode", &ijwQK, &mjwQK, nil, ke, &ezmPZ)
+var s1l1R = f("connectorProfileConfig", &iKnGe, &mKnGe, nil, kT, &e1l1R)
+var sxxNp = f("clientToken", &iMQq9, nil, nil, ks, &exxNp)
+var s41rV = s(&i41rV, &m41rV, nil, kT, &e41rV)
+var s8A76 = f("connectorProfileArn", &icFaN, nil, nil, ks, &e8A76)
+var s1Ulm = s(&i1Ulm, &m1Ulm, nil, kT, &e1Ulm)
+var siM5R = f("flowName", &iMowq, nil, nil, ks, &eiM5R)
+var sHB8a = f("description", &izmcd, nil, nil, ks, &eHB8a)
+var sEb2K = f("kmsArn", &i7DIL, nil, nil, ks, &eEb2K)
+var sUKfO = f("triggerConfig", &iAube, &mAube, nil, kT, &eUKfO)
+var s5FBB = f("sourceFlowConfig", &icfn3, &mcfn3, nil, kT, &e5FBB)
+var smrXB = f("destinationFlowConfigList", &iBw7w, &mBw7w, nil, kL, &emrXB)
+var sWNcm = f("tasks", &iJdjD, &mJdjD, nil, kL, &eWNcm)
+var sqrQA = f("tags", &i3suJ, &m3suJ, nil, kM, &eqrQA)
+var stA5Z = f("metadataCatalogConfig", &ihb8p, &mhb8p, nil, kT, &etA5Z)
+var sQ5qF = f("clientToken", &iMQq9, nil, nil, ks, &eQ5qF)
+var sqJO2 = s(&iqJO2, &mqJO2, nil, kT, &eqJO2)
+var sjk5a = f("flowArn", &iWfx9, nil, nil, ks, &ejk5a)
+var sHMe9 = f("flowStatus", &izX6r, &mzX6r, nil, ke, &eHMe9)
+var sjWFJ = s(&ijWFJ, &mjWFJ, nil, kT, &ejWFJ)
+var sHm6s = f("connectorProfileName", &iqtwz, nil, nil, ks, &eHm6s)
+var slfzC = f("forceDelete", &iQ92R, nil, nil, kz, &elfzC)
+var sb5QK = s(&ib5QK, nil, nil, kT, &eb5QK)
+var sfEQW = s(&ifEQW, &mfEQW, nil, kT, &efEQW)
+var sso6n = f("flowName", &iMowq, nil, nil, ks, &eso6n)
+var s5rJG = f("forceDelete", &iQ92R, nil, nil, kz, &e5rJG)
+var sTTMl = s(&iTTMl, nil, nil, kT, &eTTMl)
+var s8Clr = s(&i8Clr, &m8Clr, nil, kT, &e8Clr)
+var sQw4u = f("connectorEntityName", &iZYsv, nil, nil, ks, &eQw4u)
+var sz03B = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &ez03B)
+var s4za3 = f("connectorProfileName", &iqtwz, nil, nil, ks, &e4za3)
+var sSZwP = f("apiVersion", &ieWcr, nil, nil, ks, &eSZwP)
+var stiSY = s(&itiSY, &mtiSY, nil, kT, &etiSY)
+var sCamW = f("connectorEntityFields", &iNzBm, &mNzBm, nil, kL, &eCamW)
+var sW6aD = s(&iW6aD, &mW6aD, nil, kT, &eW6aD)
+var s3Kms = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &e3Kms)
+var sw0MN = f("connectorLabel", &iyUiK, nil, nil, ks, &ew0MN)
+var szSB4 = s(&izSB4, &mzSB4, nil, kT, &ezSB4)
+var sb1rZ = f("connectorConfiguration", &iVV6F, &mVV6F, nil, kT, &eb1rZ)
+var sEg8N = s(&iEg8N, &mEg8N, nil, kT, &eEg8N)
+var sYwDr = f("connectorProfileNames", &iKPgT, &mKPgT, nil, kL, &eYwDr)
+var sonXs = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eonXs)
+var sgoeP = f("connectorLabel", &iyUiK, nil, nil, ks, &egoeP)
+var sM2aE = f("maxResults", &iXYwW, nil, nil, ki, &eM2aE)
+var sb0Me = f("nextToken", &iEW8R, nil, nil, ks, &eb0Me)
+var sEHov = s(&iEHov, &mEHov, nil, kT, &eEHov)
+var s8L6r = f("connectorProfileDetails", &iBKyk, &mBKyk, nil, kL, &e8L6r)
+var sPgga = f("nextToken", &iEW8R, nil, nil, ks, &ePgga)
+var sIJtb = s(&iIJtb, &mIJtb, nil, kT, &eIJtb)
+var sjLnL = f("connectorTypes", &i5ABk, &m5ABk, nil, kL, &ejLnL)
+var s2fZi = f("maxResults", &iXYwW, nil, nil, ki, &e2fZi)
+var s4fFK = f("nextToken", &iEW8R, nil, nil, ks, &e4fFK)
+var sEara = s(&iEara, &mEara, nil, kT, &eEara)
+var slY0S = f("connectorConfigurations", &i2XmA, &m2XmA, nil, kM, &elY0S)
+var sXGRy = f("connectors", &i7G5D, &m7G5D, nil, kL, &eXGRy)
+var sCADY = f("nextToken", &iEW8R, nil, nil, ks, &eCADY)
+var slqBi = s(&ilqBi, &mlqBi, nil, kT, &elqBi)
+var sWghB = f("flowName", &iMowq, nil, nil, ks, &eWghB)
+var sRgXx = f("maxResults", &iXYwW, nil, nil, ki, &eRgXx)
+var sKRMT = f("nextToken", &iEW8R, nil, nil, ks, &eKRMT)
+var s25dT = s(&i25dT, &m25dT, nil, kT, &e25dT)
+var sbJZC = f("flowExecutions", &ivjuT, &mvjuT, nil, kL, &ebJZC)
+var sppgf = f("nextToken", &iEW8R, nil, nil, ks, &eppgf)
+var sdcdR = s(&idcdR, &mdcdR, nil, kT, &edcdR)
+var shEM2 = f("flowName", &iMowq, nil, nil, ks, &ehEM2)
+var s7Za7 = s(&i7Za7, &m7Za7, nil, kT, &e7Za7)
+var sb3og = f("flowArn", &iWfx9, nil, nil, ks, &eb3og)
+var s4EJK = f("description", &izmcd, nil, nil, ks, &e4EJK)
+var sMRnc = f("flowName", &iMowq, nil, nil, ks, &eMRnc)
+var sC35l = f("kmsArn", &i7DIL, nil, nil, ks, &eC35l)
+var siBW2 = f("flowStatus", &izX6r, &mzX6r, nil, ke, &eiBW2)
+var s8RxZ = f("flowStatusMessage", &itizW, nil, nil, ks, &e8RxZ)
+var s2pFY = f("sourceFlowConfig", &icfn3, &mcfn3, nil, kT, &e2pFY)
+var sthkg = f("destinationFlowConfigList", &iBw7w, &mBw7w, nil, kL, &ethkg)
+var s4rJl = f("lastRunExecutionDetails", &iePic, &mePic, nil, kT, &e4rJl)
+var sfaf6 = f("triggerConfig", &iAube, &mAube, nil, kT, &efaf6)
+var saX64 = f("tasks", &iJdjD, &mJdjD, nil, kL, &eaX64)
+var s3Qgo = f("createdAt", &iLagr, nil, nil, kt, &e3Qgo)
+var sYGHV = f("lastUpdatedAt", &iLagr, nil, nil, kt, &eYGHV)
+var sKJcN = f("createdBy", &iwEVg, nil, nil, ks, &eKJcN)
+var s7vNf = f("lastUpdatedBy", &ixlrl, nil, nil, ks, &e7vNf)
+var sWGFe = f("tags", &i3suJ, &m3suJ, nil, kM, &eWGFe)
+var sxeN4 = f("metadataCatalogConfig", &ihb8p, &mhb8p, nil, kT, &exeN4)
+var sfa3J = f("lastRunMetadataCatalogDetails", &iVWSZ, &mVWSZ, nil, kL, &efa3J)
+var sc238 = f("schemaVersion", &ihAv0, nil, nil, kl, &ec238)
+var sApLe = s(&iApLe, &mApLe, nil, kT, &eApLe)
+var s7okh = f("connectorProfileName", &iqtwz, nil, nil, ks, &e7okh)
+var sIqSD = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eIqSD)
+var sXQ1C = f("entitiesPath", &iVUDq, nil, nil, ks, &eXQ1C)
+var sg0av = f("apiVersion", &ieWcr, nil, nil, ks, &eg0av)
+var s0lst = f("maxResults", &iaQMs, nil, nil, ki, &e0lst)
+var sch4P = f("nextToken", &iEW8R, nil, nil, ks, &ech4P)
+var saDu6 = s(&iaDu6, &maDu6, nil, kT, &eaDu6)
+var sHDef = f("connectorEntityMap", &iMkdc, &mMkdc, nil, kM, &eHDef)
+var sQALz = f("nextToken", &iEW8R, nil, nil, ks, &eQALz)
+var sCuN3 = s(&iCuN3, &mCuN3, nil, kT, &eCuN3)
+var sd5zQ = f("maxResults", &iXYwW, nil, nil, ki, &ed5zQ)
+var sPIuY = f("nextToken", &iEW8R, nil, nil, ks, &ePIuY)
+var sK2ce = s(&iK2ce, &mK2ce, nil, kT, &eK2ce)
+var sciN2 = f("connectors", &i7G5D, &m7G5D, nil, kL, &eciN2)
+var szsYw = f("nextToken", &iEW8R, nil, nil, ks, &ezsYw)
+var sq4hX = s(&iq4hX, &mq4hX, nil, kT, &eq4hX)
+var sSxdP = f("maxResults", &iXYwW, nil, nil, ki, &eSxdP)
+var sGARM = f("nextToken", &iEW8R, nil, nil, ks, &eGARM)
+var sFtyE = s(&iFtyE, &mFtyE, nil, kT, &eFtyE)
+var ssCZi = f("flows", &iwZRi, &mwZRi, nil, kL, &esCZi)
+var s0sZZ = f("nextToken", &iEW8R, nil, nil, ks, &e0sZZ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iv8pW, nil, &t36, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s6UTY = s(&i6UTY, &m6UTY, nil, kT, &e6UTY)
+var sLeZ2 = f("connectorLabel", &iyUiK, nil, nil, ks, &eLeZ2)
+var spN02 = f("description", &iaKgY, nil, nil, ks, &epN02)
+var swT8a = f("connectorProvisioningType", &iD7KW, &mD7KW, nil, ke, &ewT8a)
+var sIkl7 = f("connectorProvisioningConfig", &isVuY, &msVuY, nil, kT, &eIkl7)
+var sU7ju = f("clientToken", &iMQq9, nil, nil, ks, &eU7ju)
+var suN1g = s(&iuN1g, &muN1g, nil, kT, &euN1g)
+var s1hZQ = f("connectorArn", &iv8pW, nil, nil, ks, &e1hZQ)
+var sIh9k = s(&iIh9k, &mIh9k, nil, kT, &eIh9k)
+var sy4PB = f("connectorProfileName", &iqtwz, nil, nil, ks, &ey4PB)
+var sifk8 = f("connectorType", &i0aLJ, &m0aLJ, nil, ke, &eifk8)
+var sJTYQ = f("connectorEntityName", &iZYsv, nil, nil, ks, &eJTYQ)
+var sDbFe = f("entitiesPath", &iVUDq, nil, nil, ks, &eDbFe)
+var sYWIF = f("apiVersion", &ieWcr, nil, nil, ks, &eYWIF)
+var sx7UH = s(&ix7UH, nil, nil, kT, &ex7UH)
+var sQEKp = s(&iQEKp, &mQEKp, nil, kT, &eQEKp)
+var sQeLo = f("flowName", &iMowq, nil, nil, ks, &eQeLo)
+var siize = f("clientToken", &iMQq9, nil, nil, ks, &eiize)
+var sEt0Z = s(&iEt0Z, &mEt0Z, nil, kT, &eEt0Z)
+var sowwh = f("flowArn", &iWfx9, nil, nil, ks, &eowwh)
+var sPLOE = f("flowStatus", &izX6r, &mzX6r, nil, ke, &ePLOE)
+var sKyt8 = f("executionId", &iB34E, nil, nil, ks, &eKyt8)
+var sjMrK = s(&ijMrK, &mjMrK, nil, kT, &ejMrK)
+var spDLX = f("flowName", &iMowq, nil, nil, ks, &epDLX)
+var sr0nY = s(&ir0nY, &mr0nY, nil, kT, &er0nY)
+var s871U = f("flowArn", &iWfx9, nil, nil, ks, &e871U)
+var stQlB = f("flowStatus", &izX6r, &mzX6r, nil, ke, &etQlB)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iv8pW, nil, &t36, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sCTHB = s(&iCTHB, &mCTHB, nil, kT, &eCTHB)
+var sSD14 = f("connectorLabel", &iyUiK, nil, nil, ks, &eSD14)
+var s0SZp = f("forceDelete", &iQ92R, nil, nil, kz, &e0SZp)
+var svWma = s(&ivWma, nil, nil, kT, &evWma)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iv8pW, nil, &t36, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t37, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sHL4Q = s(&iHL4Q, &mHL4Q, nil, kT, &eHL4Q)
+var slzAV = f("connectorProfileName", &iqtwz, nil, nil, ks, &elzAV)
+var sS6js = f("connectionMode", &ijwQK, &mjwQK, nil, ke, &eS6js)
+var sfnto = f("connectorProfileConfig", &iKnGe, &mKnGe, nil, kT, &efnto)
+var skjz4 = f("clientToken", &iMQq9, nil, nil, ks, &ekjz4)
+var sdVAd = s(&idVAd, &mdVAd, nil, kT, &edVAd)
+var slFjM = f("connectorProfileArn", &icFaN, nil, nil, ks, &elFjM)
+var sX5rK = s(&iX5rK, &mX5rK, nil, kT, &eX5rK)
+var sKsIx = f("connectorLabel", &iyUiK, nil, nil, ks, &eKsIx)
+var siaXJ = f("description", &iaKgY, nil, nil, ks, &eiaXJ)
+var sRyde = f("connectorProvisioningConfig", &isVuY, &msVuY, nil, kT, &eRyde)
+var sb60Z = f("clientToken", &iMQq9, nil, nil, ks, &eb60Z)
+var s78Uc = s(&i78Uc, &m78Uc, nil, kT, &e78Uc)
+var spLp3 = f("connectorArn", &iv8pW, nil, nil, ks, &epLp3)
+var sZ7HY = s(&iZ7HY, &mZ7HY, nil, kT, &eZ7HY)
+var sHirA = f("flowName", &iMowq, nil, nil, ks, &eHirA)
+var sM8v9 = f("description", &izmcd, nil, nil, ks, &eM8v9)
+var sveGz = f("triggerConfig", &iAube, &mAube, nil, kT, &eveGz)
+var s0Jwf = f("sourceFlowConfig", &icfn3, &mcfn3, nil, kT, &e0Jwf)
+var sl1mG = f("destinationFlowConfigList", &iBw7w, &mBw7w, nil, kL, &el1mG)
+var sYhH2 = f("tasks", &iJdjD, &mJdjD, nil, kL, &eYhH2)
+var sX9WV = f("metadataCatalogConfig", &ihb8p, &mhb8p, nil, kT, &eX9WV)
+var syKvA = f("clientToken", &iMQq9, nil, nil, ks, &eyKvA)
+var si8Ai = s(&ii8Ai, &mi8Ai, nil, kT, &ei8Ai)
+var scRsg = f("flowStatus", &izX6r, &mzX6r, nil, ke, &ecRsg)
+
+var CancelFlowExecutions = &s55ka
+
+var CreateConnectorProfile = &sPQcF
+
+var CreateFlow = &sIGnA
+
+var DeleteConnectorProfile = &syxeb
+
+var DeleteFlow = &sFZbA
+
+var DescribeConnector = &sYxIM
+
+var DescribeConnectorEntity = &szf2a
+
+var DescribeConnectorProfiles = &stD2Z
+
+var DescribeConnectors = &skIuS
+
+var DescribeFlow = &sQ0Wc
+
+var DescribeFlowExecutionRecords = &s3SYW
+
+var ListConnectorEntities = &sV8A1
+
+var ListConnectors = &sNE4n
+
+var ListFlows = &saeQD
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterConnector = &sn1Dq
+
+var ResetConnectorMetadataCache = &s0WIi
+
+var StartFlow = &sYPRu
+
+var StopFlow = &sMCcy
+
+var TagResource = &sTF9d
+
+var UnregisterConnector = &sXgvh
+
+var UntagResource = &sdZFM
+
+var UpdateConnectorProfile = &saLU0
+
+var UpdateConnectorRegistration = &sZpiH
+
+var UpdateFlow = &sYjLi
+
+var _SandstoneConfigurationServiceLambda = &sEsur
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccessKeyId = &sQHAT
+
+var _AccessToken = &sRyem
+
+var _AccountName = &sjeT1
+
+var AggregationConfig = &s8ciJ
+var AggregationConfig_aggregationType = &szLDS
+var AggregationConfig_targetFileSize = &sOV2i
+
+var AggregationType = &szrjg
+var AggregationType_NONE = &sROom
+var AggregationType_SINGLE_FILE = &smhtO
+
+var AmplitudeConnectorOperator = &sjdSc
+var AmplitudeConnectorOperator_BETWEEN = &sHIj2
+
+var AmplitudeConnectorProfileCredentials = &sbZl5
+var AmplitudeConnectorProfileCredentials_apiKey = &sXUM1
+var AmplitudeConnectorProfileCredentials_secretKey = &sC0Cw
+
+var AmplitudeConnectorProfileProperties = &sFvjf
+
+var AmplitudeMetadata = &sIEAE
+
+var AmplitudeSourceProperties = &s3JpR
+var AmplitudeSourceProperties_object = &sEQVu
+
+var _ApiKey = &sfvLd
+
+var ApiKeyCredentials = &sxl9I
+var ApiKeyCredentials_apiKey = &sLfjC
+var ApiKeyCredentials_apiSecretKey = &sEF35
+
+var _ApiSecretKey = &spg6u
+
+var _ApiToken = &sw7SU
+
+var _ApiVersion = &seWcr
+
+var _ApplicationHostUrl = &soZ6l
+
+var _ApplicationKey = &skZBw
+
+var _ApplicationServicePath = &s5dm6
+
+var _ApplicationType = &sTHwp
+
+var _ARN = &sv8pW
+
+var _AuthCode = &syV7K
+
+var _AuthCodeUrl = &sxKNE
+
+var _AuthCodeUrlList = &swg3q
+var _AuthCodeUrlList_member = &suFx2
+
+var AuthenticationConfig = &sTcSd
+var AuthenticationConfig_isBasicAuthSupported = &sBdy1
+var AuthenticationConfig_isApiKeyAuthSupported = &sDvI1
+var AuthenticationConfig_isOAuth2Supported = &srFwx
+var AuthenticationConfig_isCustomAuthSupported = &sBbPt
+var AuthenticationConfig_oAuth2Defaults = &sY7l1
+var AuthenticationConfig_customAuthConfigs = &s5z7z
+
+var AuthenticationType = &sqSaN
+var AuthenticationType_OAUTH2 = &sKbvO
+var AuthenticationType_APIKEY = &sITSA
+var AuthenticationType_BASIC = &s43cd
+var AuthenticationType_CUSTOM = &soxON
+
+var AuthParameter = &sVtKx
+var AuthParameter_key = &sDNBS
+var AuthParameter_isRequired = &s7L1c
+var AuthParameter_label = &sNymB
+var AuthParameter_description = &sCssS
+var AuthParameter_isSensitiveField = &swDUM
+var AuthParameter_connectorSuppliedValues = &sWViM
+
+var _AuthParameterList = &shalB
+var _AuthParameterList_member = &sMXxt
+
+var BasicAuthCredentials = &sK8bG
+var BasicAuthCredentials_username = &sr0Q6
+var BasicAuthCredentials_password = &srA3Z
+
+var _Boolean = &sQ92R
+
+var _BucketName = &saVgw
+
+var _BucketPrefix = &sxd5s
+
+var _BusinessUnitId = &sgswC
+
+var CatalogType = &sIT3n
+var CatalogType_GLUE = &sp5sg
+
+var _ClientCredentialsArn = &sQ2fI
+
+var _ClientId = &sMLTc
+
+var _ClientNumber = &s4BxV
+
+var _ClientSecret = &sZJia
+
+var _ClientToken = &sMQq9
+
+var _ClusterIdentifier = &skioQ
+
+var _CodeVerifier = &siIa1
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConnectionMode = &sjwQK
+var ConnectionMode_PUBLIC = &stmaN
+var ConnectionMode_PRIVATE = &s4GoP
+
+var ConnectorAuthenticationException = &sBYsH
+var ConnectorAuthenticationException_message = &sRIQv
+
+var ConnectorConfiguration = &sVV6F
+var ConnectorConfiguration_canUseAsSource = &sb5IA
+var ConnectorConfiguration_canUseAsDestination = &sN63C
+var ConnectorConfiguration_supportedDestinationConnectors = &sNeT8
+var ConnectorConfiguration_supportedSchedulingFrequencies = &sZ4hA
+var ConnectorConfiguration_isPrivateLinkEnabled = &sX9AG
+var ConnectorConfiguration_isPrivateLinkEndpointUrlRequired = &sPABS
+var ConnectorConfiguration_supportedTriggerTypes = &suvG8
+var ConnectorConfiguration_connectorMetadata = &s3tZY
+var ConnectorConfiguration_connectorType = &scqvq
+var ConnectorConfiguration_connectorLabel = &sa3S8
+var ConnectorConfiguration_connectorDescription = &spzml
+var ConnectorConfiguration_connectorOwner = &sDE3u
+var ConnectorConfiguration_connectorName = &sbX0k
+var ConnectorConfiguration_connectorVersion = &svi6j
+var ConnectorConfiguration_connectorArn = &sz7V9
+var ConnectorConfiguration_connectorModes = &sWbGJ
+var ConnectorConfiguration_authenticationConfig = &ssC5l
+var ConnectorConfiguration_connectorRuntimeSettings = &s9M1m
+var ConnectorConfiguration_supportedApiVersions = &skMoD
+var ConnectorConfiguration_supportedOperators = &sXwU3
+var ConnectorConfiguration_supportedWriteOperations = &sgQIH
+var ConnectorConfiguration_connectorProvisioningType = &sSGwX
+var ConnectorConfiguration_connectorProvisioningConfig = &swjBS
+var ConnectorConfiguration_logoURL = &smc4U
+var ConnectorConfiguration_registeredAt = &sEnzb
+var ConnectorConfiguration_registeredBy = &s79i8
+var ConnectorConfiguration_supportedDataTransferTypes = &s4jfM
+var ConnectorConfiguration_supportedDataTransferApis = &sv7Co
+
+var _ConnectorConfigurationsMap = &s2XmA
+var _ConnectorConfigurationsMap_key = &sSMWf
+var _ConnectorConfigurationsMap_value = &s7ndj
+
+var _ConnectorDescription = &smVoC
+
+var ConnectorDetail = &s2Wkj
+var ConnectorDetail_connectorDescription = &srwnD
+var ConnectorDetail_connectorName = &sD9Wr
+var ConnectorDetail_connectorOwner = &shfOY
+var ConnectorDetail_connectorVersion = &sj6OU
+var ConnectorDetail_applicationType = &s3fRv
+var ConnectorDetail_connectorType = &sj1Rz
+var ConnectorDetail_connectorLabel = &sMPzR
+var ConnectorDetail_registeredAt = &s4paQ
+var ConnectorDetail_registeredBy = &s4X8u
+var ConnectorDetail_connectorProvisioningType = &se7Vv
+var ConnectorDetail_connectorModes = &sPEy8
+var ConnectorDetail_supportedDataTransferTypes = &sDnY2
+
+var ConnectorEntity = &sV0qC
+var ConnectorEntity_name = &s9FHj
+var ConnectorEntity_label = &s2ZOp
+var ConnectorEntity_hasNestedEntities = &styj8
+
+var ConnectorEntityField = &s1SI3
+var ConnectorEntityField_identifier = &s8d31
+var ConnectorEntityField_parentIdentifier = &sOhwh
+var ConnectorEntityField_label = &sc4DS
+var ConnectorEntityField_isPrimaryKey = &scaSw
+var ConnectorEntityField_defaultValue = &skDNB
+var ConnectorEntityField_isDeprecated = &s1nBy
+var ConnectorEntityField_supportedFieldTypeDetails = &sGMSB
+var ConnectorEntityField_description = &soLuC
+var ConnectorEntityField_sourceProperties = &sDnqQ
+var ConnectorEntityField_destinationProperties = &sBCLn
+var ConnectorEntityField_customProperties = &sYppN
+
+var _ConnectorEntityFieldList = &sNzBm
+var _ConnectorEntityFieldList_member = &sksn4
+
+var _ConnectorEntityList = &sWBtu
+var _ConnectorEntityList_member = &sCUNK
+
+var _ConnectorEntityMap = &sMkdc
+var _ConnectorEntityMap_key = &s8D9L
+var _ConnectorEntityMap_value = &s2Kn7
+
+var _ConnectorLabel = &syUiK
+
+var _ConnectorList = &s7G5D
+var _ConnectorList_member = &stxuD
+
+var ConnectorMetadata = &sD13w
+var ConnectorMetadata_Amplitude = &sR8S8
+var ConnectorMetadata_Datadog = &skDab
+var ConnectorMetadata_Dynatrace = &sQeFT
+var ConnectorMetadata_GoogleAnalytics = &saiwx
+var ConnectorMetadata_InforNexus = &sYsGr
+var ConnectorMetadata_Marketo = &sp0lb
+var ConnectorMetadata_Redshift = &sL0iP
+var ConnectorMetadata_S3 = &sB613
+var ConnectorMetadata_Salesforce = &sFt6A
+var ConnectorMetadata_ServiceNow = &sAlDw
+var ConnectorMetadata_Singular = &saaDj
+var ConnectorMetadata_Slack = &soTkK
+var ConnectorMetadata_Snowflake = &sYOah
+var ConnectorMetadata_Trendmicro = &sK501
+var ConnectorMetadata_Veeva = &sPByz
+var ConnectorMetadata_Zendesk = &sZhLz
+var ConnectorMetadata_EventBridge = &sgKJe
+var ConnectorMetadata_Upsolver = &sJCOA
+var ConnectorMetadata_CustomerProfiles = &sag7o
+var ConnectorMetadata_Honeycode = &sVUD2
+var ConnectorMetadata_SAPOData = &sAUOQ
+var ConnectorMetadata_Pardot = &szO9H
+
+var _ConnectorMode = &sjcpU
+
+var _ConnectorModeList = &sRWQO
+var _ConnectorModeList_member = &slxcc
+
+var _ConnectorName = &shVhZ
+
+var ConnectorOAuthRequest = &sLLs6
+var ConnectorOAuthRequest_authCode = &s5O17
+var ConnectorOAuthRequest_redirectUri = &sRS80
+var ConnectorOAuthRequest_codeVerifier = &se4Ve
+
+var ConnectorOperator = &sO8Q3
+var ConnectorOperator_Amplitude = &sWsGo
+var ConnectorOperator_Datadog = &sAF7k
+var ConnectorOperator_Dynatrace = &sB4HN
+var ConnectorOperator_GoogleAnalytics = &sDZa2
+var ConnectorOperator_InforNexus = &sjC8J
+var ConnectorOperator_Marketo = &ssyOG
+var ConnectorOperator_S3 = &sCUnU
+var ConnectorOperator_Salesforce = &s0Xi2
+var ConnectorOperator_ServiceNow = &sGdxD
+var ConnectorOperator_Singular = &sXgLI
+var ConnectorOperator_Slack = &sVhx2
+var ConnectorOperator_Trendmicro = &sWCPX
+var ConnectorOperator_Veeva = &sukVH
+var ConnectorOperator_Zendesk = &s5ni5
+var ConnectorOperator_SAPOData = &sad6q
+var ConnectorOperator_CustomConnector = &sgTlD
+var ConnectorOperator_Pardot = &sncYh
+
+var _ConnectorOwner = &sngI9
+
+var ConnectorProfile = &sgFve
+var ConnectorProfile_connectorProfileArn = &sS958
+var ConnectorProfile_connectorProfileName = &sVD2f
+var ConnectorProfile_connectorType = &sVA49
+var ConnectorProfile_connectorLabel = &sNhNd
+var ConnectorProfile_connectionMode = &sNSfo
+var ConnectorProfile_credentialsArn = &sr6HN
+var ConnectorProfile_connectorProfileProperties = &sH581
+var ConnectorProfile_createdAt = &s1i0c
+var ConnectorProfile_lastUpdatedAt = &so5Gw
+var ConnectorProfile_privateConnectionProvisioningState = &sQKvw
+
+var _ConnectorProfileArn = &scFaN
+
+var ConnectorProfileConfig = &sKnGe
+var ConnectorProfileConfig_connectorProfileProperties = &sZi7V
+var ConnectorProfileConfig_connectorProfileCredentials = &sOKOT
+
+var ConnectorProfileCredentials = &sF38k
+var ConnectorProfileCredentials_Amplitude = &s8H7M
+var ConnectorProfileCredentials_Datadog = &seVs5
+var ConnectorProfileCredentials_Dynatrace = &sPnQr
+var ConnectorProfileCredentials_GoogleAnalytics = &smBml
+var ConnectorProfileCredentials_Honeycode = &sCgEJ
+var ConnectorProfileCredentials_InforNexus = &s4ECr
+var ConnectorProfileCredentials_Marketo = &sGGqI
+var ConnectorProfileCredentials_Redshift = &swgZh
+var ConnectorProfileCredentials_Salesforce = &s5TcJ
+var ConnectorProfileCredentials_ServiceNow = &soVJD
+var ConnectorProfileCredentials_Singular = &s5Rjj
+var ConnectorProfileCredentials_Slack = &sj6Gy
+var ConnectorProfileCredentials_Snowflake = &stkUL
+var ConnectorProfileCredentials_Trendmicro = &sPfuE
+var ConnectorProfileCredentials_Veeva = &skMal
+var ConnectorProfileCredentials_Zendesk = &sNkfE
+var ConnectorProfileCredentials_SAPOData = &sHOiJ
+var ConnectorProfileCredentials_CustomConnector = &s4WTb
+var ConnectorProfileCredentials_Pardot = &synAT
+
+var _ConnectorProfileDetailList = &sBKyk
+var _ConnectorProfileDetailList_member = &sctrj
+
+var _ConnectorProfileName = &sqtwz
+
+var _ConnectorProfileNameList = &sKPgT
+var _ConnectorProfileNameList_member = &sv46S
+
+var ConnectorProfileProperties = &sceOW
+var ConnectorProfileProperties_Amplitude = &sAclL
+var ConnectorProfileProperties_Datadog = &sewSs
+var ConnectorProfileProperties_Dynatrace = &s38wl
+var ConnectorProfileProperties_GoogleAnalytics = &sIIwJ
+var ConnectorProfileProperties_Honeycode = &sQSzL
+var ConnectorProfileProperties_InforNexus = &sNWco
+var ConnectorProfileProperties_Marketo = &s3NoR
+var ConnectorProfileProperties_Redshift = &sIpIf
+var ConnectorProfileProperties_Salesforce = &sqcRZ
+var ConnectorProfileProperties_ServiceNow = &ssTwv
+var ConnectorProfileProperties_Singular = &svOTO
+var ConnectorProfileProperties_Slack = &sAVtC
+var ConnectorProfileProperties_Snowflake = &s8xcC
+var ConnectorProfileProperties_Trendmicro = &sBA3d
+var ConnectorProfileProperties_Veeva = &sYnaU
+var ConnectorProfileProperties_Zendesk = &syeu3
+var ConnectorProfileProperties_SAPOData = &smCm1
+var ConnectorProfileProperties_CustomConnector = &sqnhm
+var ConnectorProfileProperties_Pardot = &sVeRb
+
+var ConnectorProvisioningConfig = &ssVuY
+var ConnectorProvisioningConfig_lambda = &sgLuI
+
+var ConnectorProvisioningType = &sD7KW
+var ConnectorProvisioningType_LAMBDA = &sxx9z
+
+var ConnectorRuntimeSetting = &sliED
+var ConnectorRuntimeSetting_key = &sEaTX
+var ConnectorRuntimeSetting_dataType = &s4Q4W
+var ConnectorRuntimeSetting_isRequired = &sBqEm
+var ConnectorRuntimeSetting_label = &skH89
+var ConnectorRuntimeSetting_description = &sdQDV
+var ConnectorRuntimeSetting_scope = &s9bda
+var ConnectorRuntimeSetting_connectorSuppliedValueOptions = &s0DyJ
+
+var _ConnectorRuntimeSettingDataType = &sE9jQ
+
+var _ConnectorRuntimeSettingList = &sKGDl
+var _ConnectorRuntimeSettingList_member = &sLclD
+
+var _ConnectorRuntimeSettingScope = &s2d1Z
+
+var ConnectorServerException = &saYzo
+var ConnectorServerException_message = &ssYJv
+
+var _ConnectorSuppliedValue = &s9HIB
+
+var _ConnectorSuppliedValueList = &soIBm
+var _ConnectorSuppliedValueList_member = &sB3Y8
+
+var _ConnectorSuppliedValueOptionList = &sQoyu
+var _ConnectorSuppliedValueOptionList_member = &ss5lX
+
+var ConnectorType = &s0aLJ
+var ConnectorType_SALESFORCE = &sKQdN
+var ConnectorType_SINGULAR = &sZe3E
+var ConnectorType_SLACK = &sxjia
+var ConnectorType_REDSHIFT = &sWC9P
+var ConnectorType_S3 = &s1pov
+var ConnectorType_MARKETO = &szQGt
+var ConnectorType_GOOGLEANALYTICS = &sSgNK
+var ConnectorType_ZENDESK = &sX5rj
+var ConnectorType_SERVICENOW = &sapdn
+var ConnectorType_DATADOG = &sEITT
+var ConnectorType_TRENDMICRO = &sbYZQ
+var ConnectorType_SNOWFLAKE = &sL732
+var ConnectorType_DYNATRACE = &s2MGE
+var ConnectorType_INFORNEXUS = &sItf8
+var ConnectorType_AMPLITUDE = &sXU4d
+var ConnectorType_VEEVA = &sOxKa
+var ConnectorType_EVENTBRIDGE = &sQW7r
+var ConnectorType_LOOKOUTMETRICS = &sOJPz
+var ConnectorType_UPSOLVER = &sfMrK
+var ConnectorType_HONEYCODE = &st6dr
+var ConnectorType_CUSTOMERPROFILES = &s0LQW
+var ConnectorType_SAPODATA = &sF9RT
+var ConnectorType_CUSTOMCONNECTOR = &s56vZ
+var ConnectorType_PARDOT = &sO9wI
+
+var _ConnectorTypeList = &s5ABk
+var _ConnectorTypeList_member = &skFoO
+
+var _ConnectorVersion = &saVCb
+
+var _CreatedBy = &swEVg
+
+var _CredentialsMap = &sD0SX
+var _CredentialsMap_key = &shFK9
+var _CredentialsMap_value = &sSvGC
+
+var _CredentialsMapKey = &sCySG
+
+var _CredentialsMapValue = &sl1cw
+
+var CustomAuthConfig = &sGrVu
+var CustomAuthConfig_customAuthenticationType = &sbsPd
+var CustomAuthConfig_authParameters = &sGETj
+
+var _CustomAuthConfigList = &sffrK
+var _CustomAuthConfigList_member = &sz9zS
+
+var CustomAuthCredentials = &ssu1w
+var CustomAuthCredentials_customAuthenticationType = &sGQis
+var CustomAuthCredentials_credentialsMap = &sMyo6
+
+var _CustomAuthenticationType = &ssJFS
+
+var CustomConnectorDestinationProperties = &s88LR
+var CustomConnectorDestinationProperties_entityName = &s9W6J
+var CustomConnectorDestinationProperties_errorHandlingConfig = &snlQo
+var CustomConnectorDestinationProperties_writeOperationType = &sYAZb
+var CustomConnectorDestinationProperties_idFieldNames = &sN4s2
+var CustomConnectorDestinationProperties_customProperties = &sw0gd
+
+var CustomConnectorProfileCredentials = &s4beI
+var CustomConnectorProfileCredentials_authenticationType = &sFtUp
+var CustomConnectorProfileCredentials_basic = &snV0S
+var CustomConnectorProfileCredentials_oauth2 = &sRMc0
+var CustomConnectorProfileCredentials_apiKey = &sTg3F
+var CustomConnectorProfileCredentials_custom = &sF5Ub
+
+var CustomConnectorProfileProperties = &s9VGp
+var CustomConnectorProfileProperties_profileProperties = &s3dVD
+var CustomConnectorProfileProperties_oAuth2Properties = &sQgDt
+
+var CustomConnectorSourceProperties = &sr7kz
+var CustomConnectorSourceProperties_entityName = &sfATE
+var CustomConnectorSourceProperties_customProperties = &snfDR
+var CustomConnectorSourceProperties_dataTransferApi = &sx2fq
+
+var CustomerProfilesDestinationProperties = &sfpae
+var CustomerProfilesDestinationProperties_domainName = &sHfMS
+var CustomerProfilesDestinationProperties_objectTypeName = &sHcGx
+
+var CustomerProfilesMetadata = &ssKZP
+
+var _CustomProperties = &sW47f
+var _CustomProperties_key = &smvA3
+var _CustomProperties_value = &sBbEp
+
+var _CustomPropertyKey = &sReJ7
+
+var _CustomPropertyValue = &sDlnc
+
+var _DataApiRoleArn = &sDOzs
+
+var _DatabaseName = &sGBuJ
+
+var _DatabaseUrl = &s5XQN
+
+var DatadogConnectorOperator = &shMCO
+var DatadogConnectorOperator_PROJECTION = &soGCF
+var DatadogConnectorOperator_BETWEEN = &sDA7N
+var DatadogConnectorOperator_EQUAL_TO = &sGI8z
+var DatadogConnectorOperator_ADDITION = &sdMr7
+var DatadogConnectorOperator_MULTIPLICATION = &sUCgW
+var DatadogConnectorOperator_DIVISION = &sEKgT
+var DatadogConnectorOperator_SUBTRACTION = &spXAg
+var DatadogConnectorOperator_MASK_ALL = &sFfyj
+var DatadogConnectorOperator_MASK_FIRST_N = &sZ0OT
+var DatadogConnectorOperator_MASK_LAST_N = &s5DyQ
+var DatadogConnectorOperator_VALIDATE_NON_NULL = &shYnM
+var DatadogConnectorOperator_VALIDATE_NON_ZERO = &sZ2Tm
+var DatadogConnectorOperator_VALIDATE_NON_NEGATIVE = &sUy3s
+var DatadogConnectorOperator_VALIDATE_NUMERIC = &sQ0rm
+var DatadogConnectorOperator_NO_OP = &s23Rs
+
+var DatadogConnectorProfileCredentials = &sw2ru
+var DatadogConnectorProfileCredentials_apiKey = &suRLK
+var DatadogConnectorProfileCredentials_applicationKey = &sSq7c
+
+var DatadogConnectorProfileProperties = &sEC0M
+var DatadogConnectorProfileProperties_instanceUrl = &sbX88
+
+var DatadogMetadata = &sJzVi
+
+var DatadogSourceProperties = &sKqvl
+var DatadogSourceProperties_object = &srJhF
+
+var DataPullMode = &s9jMB
+var DataPullMode_INCREMENTAL = &smJxL
+var DataPullMode_COMPLETE = &sjN0c
+
+var DataTransferApi = &sDaAi
+var DataTransferApi_Name = &sE2oZ
+var DataTransferApi_Type = &smlKx
+
+var DataTransferApiType = &sczdH
+var DataTransferApiType_SYNC = &syTlp
+var DataTransferApiType_ASYNC = &sikad
+var DataTransferApiType_AUTOMATIC = &sqfFK
+
+var _DataTransferApiTypeName = &spwRT
+
+var _Date = &sLagr
+
+var _DatetimeTypeFieldName = &sWDBn
+
+var _Description = &saKgY
+
+var DestinationConnectorProperties = &sttR3
+var DestinationConnectorProperties_Redshift = &sFmc4
+var DestinationConnectorProperties_S3 = &sddJQ
+var DestinationConnectorProperties_Salesforce = &sBZDl
+var DestinationConnectorProperties_Snowflake = &sAPoR
+var DestinationConnectorProperties_EventBridge = &sx9C3
+var DestinationConnectorProperties_LookoutMetrics = &sqiuf
+var DestinationConnectorProperties_Upsolver = &sK8k5
+var DestinationConnectorProperties_Honeycode = &sOndF
+var DestinationConnectorProperties_CustomerProfiles = &sOF7P
+var DestinationConnectorProperties_Zendesk = &sngKP
+var DestinationConnectorProperties_Marketo = &sqFsu
+var DestinationConnectorProperties_CustomConnector = &saG3u
+var DestinationConnectorProperties_SAPOData = &s1GwX
+
+var _DestinationField = &sKhm8
+
+var DestinationFieldProperties = &s0cyz
+var DestinationFieldProperties_isCreatable = &smO9l
+var DestinationFieldProperties_isNullable = &stCfg
+var DestinationFieldProperties_isUpsertable = &sVRSd
+var DestinationFieldProperties_isUpdatable = &s5aet
+var DestinationFieldProperties_isDefaultedOnCreate = &s0FNh
+var DestinationFieldProperties_supportedWriteOperations = &scDYX
+
+var DestinationFlowConfig = &szV19
+var DestinationFlowConfig_connectorType = &sViUS
+var DestinationFlowConfig_apiVersion = &sem31
+var DestinationFlowConfig_connectorProfileName = &steKv
+var DestinationFlowConfig_destinationConnectorProperties = &sddVR
+
+var _DestinationFlowConfigList = &sBw7w
+var _DestinationFlowConfigList_member = &sRJ1K
+
+var _DocumentType = &sTETI
+
+var _DomainName = &svlIr
+
+var _Double = &sy7ad
+
+var DynatraceConnectorOperator = &s7PHr
+var DynatraceConnectorOperator_PROJECTION = &sbBDz
+var DynatraceConnectorOperator_BETWEEN = &sd3R6
+var DynatraceConnectorOperator_EQUAL_TO = &sI8ay
+var DynatraceConnectorOperator_ADDITION = &s5PzU
+var DynatraceConnectorOperator_MULTIPLICATION = &sbzVz
+var DynatraceConnectorOperator_DIVISION = &sBfrL
+var DynatraceConnectorOperator_SUBTRACTION = &sgomQ
+var DynatraceConnectorOperator_MASK_ALL = &su9kz
+var DynatraceConnectorOperator_MASK_FIRST_N = &svjxY
+var DynatraceConnectorOperator_MASK_LAST_N = &slVL0
+var DynatraceConnectorOperator_VALIDATE_NON_NULL = &sUN8t
+var DynatraceConnectorOperator_VALIDATE_NON_ZERO = &s2jxF
+var DynatraceConnectorOperator_VALIDATE_NON_NEGATIVE = &sMBr6
+var DynatraceConnectorOperator_VALIDATE_NUMERIC = &surfl
+var DynatraceConnectorOperator_NO_OP = &s71fa
+
+var DynatraceConnectorProfileCredentials = &syGiA
+var DynatraceConnectorProfileCredentials_apiToken = &sfwMK
+
+var DynatraceConnectorProfileProperties = &sRz5X
+var DynatraceConnectorProfileProperties_instanceUrl = &s2Dp9
+
+var DynatraceMetadata = &sKqak
+
+var DynatraceSourceProperties = &sOlKB
+var DynatraceSourceProperties_object = &ssJeO
+
+var _EntitiesPath = &sVUDq
+
+var _EntityName = &sZYsv
+
+var ErrorHandlingConfig = &s5eSd
+var ErrorHandlingConfig_failOnFirstDestinationError = &sD6bv
+var ErrorHandlingConfig_bucketPrefix = &sPBfE
+var ErrorHandlingConfig_bucketName = &stloI
+
+var ErrorInfo = &sRlQU
+var ErrorInfo_putFailuresCount = &sqibB
+var ErrorInfo_executionMessage = &sDbbF
+
+var _ErrorMessage = &suPT3
+
+var EventBridgeDestinationProperties = &sYTte
+var EventBridgeDestinationProperties_object = &sROBW
+var EventBridgeDestinationProperties_errorHandlingConfig = &sCRun
+
+var EventBridgeMetadata = &sik3U
+
+var ExecutionDetails = &sePic
+var ExecutionDetails_mostRecentExecutionMessage = &sygfI
+var ExecutionDetails_mostRecentExecutionTime = &sB1Eb
+var ExecutionDetails_mostRecentExecutionStatus = &sDLuT
+
+var _ExecutionId = &sB34E
+
+var _ExecutionIds = &sub60
+var _ExecutionIds_member = &sj39g
+
+var _ExecutionMessage = &sVxXu
+
+var ExecutionRecord = &sZrqn
+var ExecutionRecord_executionId = &s0QHR
+var ExecutionRecord_executionStatus = &sTbjY
+var ExecutionRecord_executionResult = &sti1k
+var ExecutionRecord_startedAt = &sjHSc
+var ExecutionRecord_lastUpdatedAt = &szKU6
+var ExecutionRecord_dataPullStartTime = &sXqYU
+var ExecutionRecord_dataPullEndTime = &sVdRC
+var ExecutionRecord_metadataCatalogDetails = &s7YJK
+
+var ExecutionResult = &sQ9Sb
+var ExecutionResult_errorInfo = &sHZZ9
+var ExecutionResult_bytesProcessed = &sorgP
+var ExecutionResult_bytesWritten = &siZ3L
+var ExecutionResult_recordsProcessed = &sqDBz
+var ExecutionResult_numParallelProcesses = &sMz6v
+var ExecutionResult_maxPageSize = &sLqp9
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_INPROGRESS = &s2gD4
+var ExecutionStatus_SUCCESSFUL = &sfEC0
+var ExecutionStatus_ERROR = &sYYSh
+var ExecutionStatus_CANCELSTARTED = &sgQUs
+var ExecutionStatus_CANCELED = &sEv2v
+
+var _FieldType = &sif2j
+
+var FieldTypeDetails = &sxBH8
+var FieldTypeDetails_fieldType = &snnGP
+var FieldTypeDetails_filterOperators = &s3Hpp
+var FieldTypeDetails_supportedValues = &sRIxh
+var FieldTypeDetails_valueRegexPattern = &ssqPJ
+var FieldTypeDetails_supportedDateFormat = &sDPQ2
+var FieldTypeDetails_fieldValueRange = &s9L3D
+var FieldTypeDetails_fieldLengthRange = &sA4ot
+
+var FileType = &sZFQz
+var FileType_CSV = &s6Rvx
+var FileType_JSON = &sIZxc
+var FileType_PARQUET = &sRz7k
+
+var _FilterOperatorList = &ssZBI
+var _FilterOperatorList_member = &sxWbp
+
+var _FlowArn = &sWfx9
+
+var FlowDefinition = &sr86g
+var FlowDefinition_flowArn = &sEd2e
+var FlowDefinition_description = &s8Osx
+var FlowDefinition_flowName = &soMia
+var FlowDefinition_flowStatus = &s5FNL
+var FlowDefinition_sourceConnectorType = &swUel
+var FlowDefinition_sourceConnectorLabel = &sWbvo
+var FlowDefinition_destinationConnectorType = &s5ldF
+var FlowDefinition_destinationConnectorLabel = &ssyd1
+var FlowDefinition_triggerType = &sX9cV
+var FlowDefinition_createdAt = &sIb8k
+var FlowDefinition_lastUpdatedAt = &s52w6
+var FlowDefinition_createdBy = &se1LG
+var FlowDefinition_lastUpdatedBy = &sPLsn
+var FlowDefinition_tags = &sofOg
+var FlowDefinition_lastRunExecutionDetails = &sY4nS
+
+var _FlowDescription = &szmcd
+
+var _FlowErrorDeactivationThreshold = &s0CWu
+
+var _FlowExecutionList = &svjuT
+var _FlowExecutionList_member = &s9dmq
+
+var _FlowList = &swZRi
+var _FlowList_member = &st0bn
+
+var _FlowName = &sMowq
+
+var FlowStatus = &szX6r
+var FlowStatus_ACTIVE = &sQ53Z
+var FlowStatus_DEPRECATED = &sJTru
+var FlowStatus_DELETED = &sHsop
+var FlowStatus_DRAFT = &sgFCC
+var FlowStatus_ERRORED = &sCvil
+var FlowStatus_SUSPENDED = &s71Av
+
+var _FlowStatusMessage = &stizW
+
+var GlueDataCatalogConfig = &sW7bs
+var GlueDataCatalogConfig_roleArn = &spH97
+var GlueDataCatalogConfig_databaseName = &sawB3
+var GlueDataCatalogConfig_tablePrefix = &s8hOd
+
+var _GlueDataCatalogDatabaseName = &seMEw
+
+var _GlueDataCatalogIAMRole = &sr2Xv
+
+var _GlueDataCatalogTablePrefix = &sx6FN
+
+var GoogleAnalyticsConnectorOperator = &sfGeF
+var GoogleAnalyticsConnectorOperator_PROJECTION = &sLm2n
+var GoogleAnalyticsConnectorOperator_BETWEEN = &s7lcO
+
+var GoogleAnalyticsConnectorProfileCredentials = &sWa7G
+var GoogleAnalyticsConnectorProfileCredentials_clientId = &sQjM0
+var GoogleAnalyticsConnectorProfileCredentials_clientSecret = &s9HoT
+var GoogleAnalyticsConnectorProfileCredentials_accessToken = &sKRBT
+var GoogleAnalyticsConnectorProfileCredentials_refreshToken = &saFiW
+var GoogleAnalyticsConnectorProfileCredentials_oAuthRequest = &sl7Jt
+
+var GoogleAnalyticsConnectorProfileProperties = &sWNFX
+
+var GoogleAnalyticsMetadata = &sxvXR
+var GoogleAnalyticsMetadata_oAuthScopes = &sTHl4
+
+var GoogleAnalyticsSourceProperties = &s1a5e
+var GoogleAnalyticsSourceProperties_object = &s8Uvm
+
+var _Group = &sYQps
+
+var HoneycodeConnectorProfileCredentials = &sDxvV
+var HoneycodeConnectorProfileCredentials_accessToken = &sH1sc
+var HoneycodeConnectorProfileCredentials_refreshToken = &svtzd
+var HoneycodeConnectorProfileCredentials_oAuthRequest = &sMB5o
+
+var HoneycodeConnectorProfileProperties = &sLE3t
+
+var HoneycodeDestinationProperties = &s4wvR
+var HoneycodeDestinationProperties_object = &sjGli
+var HoneycodeDestinationProperties_errorHandlingConfig = &s19QT
+
+var HoneycodeMetadata = &shWHa
+var HoneycodeMetadata_oAuthScopes = &sxDhq
+
+var _Identifier = &sgsCd
+
+var _IdFieldNameList = &sPhLN
+var _IdFieldNameList_member = &srIce
+
+var IncrementalPullConfig = &sZbOT
+var IncrementalPullConfig_datetimeTypeFieldName = &sNz3d
+
+var InforNexusConnectorOperator = &sO9vA
+var InforNexusConnectorOperator_PROJECTION = &s6qVp
+var InforNexusConnectorOperator_BETWEEN = &sNbOj
+var InforNexusConnectorOperator_EQUAL_TO = &sU9fs
+var InforNexusConnectorOperator_ADDITION = &sYO7d
+var InforNexusConnectorOperator_MULTIPLICATION = &sTZm8
+var InforNexusConnectorOperator_DIVISION = &stcCH
+var InforNexusConnectorOperator_SUBTRACTION = &s9moo
+var InforNexusConnectorOperator_MASK_ALL = &solf3
+var InforNexusConnectorOperator_MASK_FIRST_N = &s8Sdv
+var InforNexusConnectorOperator_MASK_LAST_N = &siHsN
+var InforNexusConnectorOperator_VALIDATE_NON_NULL = &sxHml
+var InforNexusConnectorOperator_VALIDATE_NON_ZERO = &seqQi
+var InforNexusConnectorOperator_VALIDATE_NON_NEGATIVE = &sLrSq
+var InforNexusConnectorOperator_VALIDATE_NUMERIC = &sUW4t
+var InforNexusConnectorOperator_NO_OP = &sfZbe
+
+var InforNexusConnectorProfileCredentials = &sT3vK
+var InforNexusConnectorProfileCredentials_accessKeyId = &sEQwr
+var InforNexusConnectorProfileCredentials_userId = &sndUr
+var InforNexusConnectorProfileCredentials_secretAccessKey = &saHh7
+var InforNexusConnectorProfileCredentials_datakey = &sLNTh
+
+var InforNexusConnectorProfileProperties = &s1Ad7
+var InforNexusConnectorProfileProperties_instanceUrl = &sj4Yt
+
+var InforNexusMetadata = &syi9G
+
+var InforNexusSourceProperties = &sW8dU
+var InforNexusSourceProperties_object = &sY9X8
+
+var _InstanceUrl = &sIxYi
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JavaBoolean = &spGHC
+
+var _JwtToken = &sNVP7
+
+var _Key = &sasQ8
+
+var _KMSArn = &s7DIL
+
+var _Label = &sWKnc
+
+var LambdaConnectorProvisioningConfig = &sXV7o
+var LambdaConnectorProvisioningConfig_lambdaArn = &sIIRc
+
+var _ListEntitiesMaxResults = &saQMs
+
+var _LogonLanguage = &sJyxi
+
+var _LogoURL = &sHQ4A
+
+var _Long = &shAv0
+
+var LookoutMetricsDestinationProperties = &spdNv
+
+var MarketoConnectorOperator = &s7P3t
+var MarketoConnectorOperator_PROJECTION = &sWyrr
+var MarketoConnectorOperator_LESS_THAN = &sexyt
+var MarketoConnectorOperator_GREATER_THAN = &sOoGa
+var MarketoConnectorOperator_BETWEEN = &sSCcy
+var MarketoConnectorOperator_ADDITION = &sxgWD
+var MarketoConnectorOperator_MULTIPLICATION = &sAjo9
+var MarketoConnectorOperator_DIVISION = &s7vhL
+var MarketoConnectorOperator_SUBTRACTION = &s5XYe
+var MarketoConnectorOperator_MASK_ALL = &sK70M
+var MarketoConnectorOperator_MASK_FIRST_N = &sTqCA
+var MarketoConnectorOperator_MASK_LAST_N = &s4tK6
+var MarketoConnectorOperator_VALIDATE_NON_NULL = &sVn3F
+var MarketoConnectorOperator_VALIDATE_NON_ZERO = &sa1gD
+var MarketoConnectorOperator_VALIDATE_NON_NEGATIVE = &sDVrC
+var MarketoConnectorOperator_VALIDATE_NUMERIC = &s0l58
+var MarketoConnectorOperator_NO_OP = &sqkm5
+
+var MarketoConnectorProfileCredentials = &shAb8
+var MarketoConnectorProfileCredentials_clientId = &s3efE
+var MarketoConnectorProfileCredentials_clientSecret = &sCABI
+var MarketoConnectorProfileCredentials_accessToken = &sW850
+var MarketoConnectorProfileCredentials_oAuthRequest = &sEMxi
+
+var MarketoConnectorProfileProperties = &stLpm
+var MarketoConnectorProfileProperties_instanceUrl = &sGs98
+
+var MarketoDestinationProperties = &sAL7T
+var MarketoDestinationProperties_object = &sM1Lr
+var MarketoDestinationProperties_errorHandlingConfig = &sFcco
+
+var MarketoMetadata = &sPcJd
+
+var MarketoSourceProperties = &sq0Ta
+var MarketoSourceProperties_object = &sgpn2
+
+var _MaxResults = &sXYwW
+
+var MetadataCatalogConfig = &shb8p
+var MetadataCatalogConfig_glueDataCatalog = &shebD
+
+var MetadataCatalogDetail = &syxle
+var MetadataCatalogDetail_catalogType = &snV25
+var MetadataCatalogDetail_tableName = &skdk3
+var MetadataCatalogDetail_tableRegistrationOutput = &sXRuC
+var MetadataCatalogDetail_partitionRegistrationOutput = &s9gcP
+
+var _MetadataCatalogDetails = &sVWSZ
+var _MetadataCatalogDetails_member = &sxf0b
+
+var _MostRecentExecutionMessage = &sMnQg
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var OAuth2Credentials = &si7Nh
+var OAuth2Credentials_clientId = &sSHyG
+var OAuth2Credentials_clientSecret = &su9nC
+var OAuth2Credentials_accessToken = &suHVF
+var OAuth2Credentials_refreshToken = &s273D
+var OAuth2Credentials_oAuthRequest = &sdfLZ
+
+var OAuth2CustomParameter = &sdBQa
+var OAuth2CustomParameter_key = &ssvCN
+var OAuth2CustomParameter_isRequired = &s51s1
+var OAuth2CustomParameter_label = &suauO
+var OAuth2CustomParameter_description = &sjFxH
+var OAuth2CustomParameter_isSensitiveField = &spl3s
+var OAuth2CustomParameter_connectorSuppliedValues = &sYYyV
+var OAuth2CustomParameter_type = &sSlcr
+
+var _OAuth2CustomPropertiesList = &sCL11
+var _OAuth2CustomPropertiesList_member = &s8eNh
+
+var OAuth2CustomPropType = &sBAgj
+var OAuth2CustomPropType_TOKEN_URL = &szPia
+var OAuth2CustomPropType_AUTH_URL = &si5dR
+
+var OAuth2Defaults = &s3Vnl
+var OAuth2Defaults_oauthScopes = &s8Kwu
+var OAuth2Defaults_tokenUrls = &shKf8
+var OAuth2Defaults_authCodeUrls = &sHjWx
+var OAuth2Defaults_oauth2GrantTypesSupported = &sXgUI
+var OAuth2Defaults_oauth2CustomProperties = &sgm94
+
+var OAuth2GrantType = &sKG22
+var OAuth2GrantType_CLIENT_CREDENTIALS = &sXgA5
+var OAuth2GrantType_AUTHORIZATION_CODE = &s9Y17
+var OAuth2GrantType_JWT_BEARER = &sn1Ts
+
+var _OAuth2GrantTypeSupportedList = &sr57Q
+var _OAuth2GrantTypeSupportedList_member = &sSJoE
+
+var OAuth2Properties = &sYowH
+var OAuth2Properties_tokenUrl = &ssnke
+var OAuth2Properties_oAuth2GrantType = &sXEI7
+var OAuth2Properties_tokenUrlCustomProperties = &s4b8j
+
+var OAuthCredentials = &sWXKX
+var OAuthCredentials_clientId = &scdZl
+var OAuthCredentials_clientSecret = &sEKrE
+var OAuthCredentials_accessToken = &sa7Mn
+var OAuthCredentials_refreshToken = &sY2YS
+var OAuthCredentials_oAuthRequest = &sMNpd
+
+var OAuthProperties = &swqtZ
+var OAuthProperties_tokenUrl = &sC6HQ
+var OAuthProperties_authCodeUrl = &sbNJ7
+var OAuthProperties_oAuthScopes = &sDVaH
+
+var _OAuthScope = &sQDRT
+
+var _OAuthScopeList = &szunH
+var _OAuthScopeList_member = &sm49G
+
+var _Object = &sMdj3
+
+var _ObjectTypeName = &sBzAR
+
+var Operator = &sTQcV
+var Operator_PROJECTION = &s0Z2f
+var Operator_LESS_THAN = &s4wKz
+var Operator_GREATER_THAN = &sXGy6
+var Operator_CONTAINS = &siLB9
+var Operator_BETWEEN = &sxtWX
+var Operator_LESS_THAN_OR_EQUAL_TO = &sjm2U
+var Operator_GREATER_THAN_OR_EQUAL_TO = &sR9JR
+var Operator_EQUAL_TO = &sYuTA
+var Operator_NOT_EQUAL_TO = &smnwB
+var Operator_ADDITION = &sM6mD
+var Operator_MULTIPLICATION = &sJtBs
+var Operator_DIVISION = &smdjj
+var Operator_SUBTRACTION = &sd5dx
+var Operator_MASK_ALL = &spZ85
+var Operator_MASK_FIRST_N = &swZ4D
+var Operator_MASK_LAST_N = &sfkYd
+var Operator_VALIDATE_NON_NULL = &sIyNe
+var Operator_VALIDATE_NON_ZERO = &ssz36
+var Operator_VALIDATE_NON_NEGATIVE = &sx5xZ
+var Operator_VALIDATE_NUMERIC = &sbwkv
+var Operator_NO_OP = &smTWr
+
+var OperatorPropertiesKeys = &sIgmY
+var OperatorPropertiesKeys_VALUE = &sbWmm
+var OperatorPropertiesKeys_VALUES = &sOooM
+var OperatorPropertiesKeys_DATA_TYPE = &s72na
+var OperatorPropertiesKeys_UPPER_BOUND = &sCVlw
+var OperatorPropertiesKeys_LOWER_BOUND = &sXeNe
+var OperatorPropertiesKeys_SOURCE_DATA_TYPE = &skD7d
+var OperatorPropertiesKeys_DESTINATION_DATA_TYPE = &sj7oz
+var OperatorPropertiesKeys_VALIDATION_ACTION = &sUWZ5
+var OperatorPropertiesKeys_MASK_VALUE = &stAlU
+var OperatorPropertiesKeys_MASK_LENGTH = &s3Yxc
+var OperatorPropertiesKeys_TRUNCATE_LENGTH = &svD8E
+var OperatorPropertiesKeys_MATH_OPERATION_FIELDS_ORDER = &sHSOs
+var OperatorPropertiesKeys_CONCAT_FORMAT = &sCcuy
+var OperatorPropertiesKeys_SUBFIELD_CATEGORY_MAP = &sLXFP
+var OperatorPropertiesKeys_EXCLUDE_SOURCE_FIELDS_LIST = &sKYIh
+var OperatorPropertiesKeys_INCLUDE_NEW_FIELDS = &szFMK
+var OperatorPropertiesKeys_ORDERED_PARTITION_KEYS_LIST = &sXFJk
+
+var Operators = &swx2S
+var Operators_PROJECTION = &svFd4
+var Operators_LESS_THAN = &slQRO
+var Operators_GREATER_THAN = &sehqg
+var Operators_CONTAINS = &sinOh
+var Operators_BETWEEN = &s1oCH
+var Operators_LESS_THAN_OR_EQUAL_TO = &sXhys
+var Operators_GREATER_THAN_OR_EQUAL_TO = &sNdC7
+var Operators_EQUAL_TO = &sEZpV
+var Operators_NOT_EQUAL_TO = &sG97U
+var Operators_ADDITION = &sitLW
+var Operators_MULTIPLICATION = &sLqFo
+var Operators_DIVISION = &sGnfl
+var Operators_SUBTRACTION = &sF7Cz
+var Operators_MASK_ALL = &syY5f
+var Operators_MASK_FIRST_N = &sLunr
+var Operators_MASK_LAST_N = &sjCDC
+var Operators_VALIDATE_NON_NULL = &sENPZ
+var Operators_VALIDATE_NON_ZERO = &svwte
+var Operators_VALIDATE_NON_NEGATIVE = &s0JXo
+var Operators_VALIDATE_NUMERIC = &sTCSw
+var Operators_NO_OP = &s70IP
+
+var PardotConnectorOperator = &sjm5m
+var PardotConnectorOperator_PROJECTION = &s2yNr
+var PardotConnectorOperator_EQUAL_TO = &sO2c4
+var PardotConnectorOperator_NO_OP = &s2PZj
+var PardotConnectorOperator_ADDITION = &shM9b
+var PardotConnectorOperator_MULTIPLICATION = &sZuM0
+var PardotConnectorOperator_DIVISION = &sPlPT
+var PardotConnectorOperator_SUBTRACTION = &si1Yn
+var PardotConnectorOperator_MASK_ALL = &sAWob
+var PardotConnectorOperator_MASK_FIRST_N = &sYNFw
+var PardotConnectorOperator_MASK_LAST_N = &s3yrm
+var PardotConnectorOperator_VALIDATE_NON_NULL = &sQZ9c
+var PardotConnectorOperator_VALIDATE_NON_ZERO = &s2zZ1
+var PardotConnectorOperator_VALIDATE_NON_NEGATIVE = &sPQqH
+var PardotConnectorOperator_VALIDATE_NUMERIC = &sSgj2
+
+var PardotConnectorProfileCredentials = &sGOBV
+var PardotConnectorProfileCredentials_accessToken = &sPZcg
+var PardotConnectorProfileCredentials_refreshToken = &sweae
+var PardotConnectorProfileCredentials_oAuthRequest = &sSGXE
+var PardotConnectorProfileCredentials_clientCredentialsArn = &sIp66
+
+var PardotConnectorProfileProperties = &sxOen
+var PardotConnectorProfileProperties_instanceUrl = &srVYP
+var PardotConnectorProfileProperties_isSandboxEnvironment = &sOSE4
+var PardotConnectorProfileProperties_businessUnitId = &sx6lr
+
+var PardotMetadata = &s9sxM
+
+var PardotSourceProperties = &sRfhM
+var PardotSourceProperties_object = &s5PFR
+
+var _Password = &sk0cx
+
+var PathPrefix = &sClWZ
+var PathPrefix_EXECUTION_ID = &srf57
+var PathPrefix_SCHEMA_VERSION = &sTK3j
+
+var _PathPrefixHierarchy = &sbIEf
+var _PathPrefixHierarchy_member = &siwA8
+
+var _PortNumber = &s6r39
+
+var PrefixConfig = &soiqf
+var PrefixConfig_prefixType = &shucw
+var PrefixConfig_prefixFormat = &sBheT
+var PrefixConfig_pathPrefixHierarchy = &srZNF
+
+var PrefixFormat = &siDmC
+var PrefixFormat_YEAR = &sbfBN
+var PrefixFormat_MONTH = &sRlKn
+var PrefixFormat_DAY = &sQfHL
+var PrefixFormat_HOUR = &sVwfS
+var PrefixFormat_MINUTE = &srPfs
+
+var PrefixType = &sCM8D
+var PrefixType_FILENAME = &sw0MZ
+var PrefixType_PATH = &s4Z8J
+var PrefixType_PATH_AND_FILENAME = &sHN2F
+
+var PrivateConnectionProvisioningFailureCause = &sGZhL
+var PrivateConnectionProvisioningFailureCause_CONNECTOR_AUTHENTICATION = &smHPS
+var PrivateConnectionProvisioningFailureCause_CONNECTOR_SERVER = &sVlr5
+var PrivateConnectionProvisioningFailureCause_INTERNAL_SERVER = &sOroa
+var PrivateConnectionProvisioningFailureCause_ACCESS_DENIED = &siI18
+var PrivateConnectionProvisioningFailureCause_VALIDATION = &sAhBW
+
+var _PrivateConnectionProvisioningFailureMessage = &snPJQ
+
+var PrivateConnectionProvisioningState = &sMnYN
+var PrivateConnectionProvisioningState_status = &s36MY
+var PrivateConnectionProvisioningState_failureMessage = &sU5W7
+var PrivateConnectionProvisioningState_failureCause = &sEFqb
+
+var PrivateConnectionProvisioningStatus = &s22H1
+var PrivateConnectionProvisioningStatus_FAILED = &sU0D8
+var PrivateConnectionProvisioningStatus_PENDING = &s8SJY
+var PrivateConnectionProvisioningStatus_CREATED = &sSsN4
+
+var _PrivateKey = &ssOeM
+
+var _PrivateLinkServiceName = &s0DCL
+
+var _ProfilePropertiesMap = &sXAl9
+var _ProfilePropertiesMap_key = &sFeEa
+var _ProfilePropertiesMap_value = &sWjf2
+
+var _ProfilePropertyKey = &sc6LL
+
+var _ProfilePropertyValue = &s72O2
+
+var _Property = &sRFxE
+
+var Range = &sFH08
+var Range_maximum = &sicZI
+var Range_minimum = &sMzSf
+
+var _RedirectUri = &sUZnu
+
+var RedshiftConnectorProfileCredentials = &sPZBg
+var RedshiftConnectorProfileCredentials_username = &sb7Ce
+var RedshiftConnectorProfileCredentials_password = &sE6fg
+
+var RedshiftConnectorProfileProperties = &sbdLt
+var RedshiftConnectorProfileProperties_databaseUrl = &sFL3k
+var RedshiftConnectorProfileProperties_bucketName = &sd5t9
+var RedshiftConnectorProfileProperties_bucketPrefix = &srkkG
+var RedshiftConnectorProfileProperties_roleArn = &sXkz5
+var RedshiftConnectorProfileProperties_dataApiRoleArn = &s8ltk
+var RedshiftConnectorProfileProperties_isRedshiftServerless = &s6ND7
+var RedshiftConnectorProfileProperties_clusterIdentifier = &sOz3W
+var RedshiftConnectorProfileProperties_workgroupName = &sQZwR
+var RedshiftConnectorProfileProperties_databaseName = &sgSfR
+
+var RedshiftDestinationProperties = &sHkaP
+var RedshiftDestinationProperties_object = &sTMQA
+var RedshiftDestinationProperties_intermediateBucketName = &sqYzC
+var RedshiftDestinationProperties_bucketPrefix = &sdfpQ
+var RedshiftDestinationProperties_errorHandlingConfig = &s6gYe
+
+var RedshiftMetadata = &s6ujG
+
+var _RefreshToken = &s2u7f
+
+var _Region = &ssvEb
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var _RegisteredBy = &sgSdQ
+
+var RegistrationOutput = &siviC
+var RegistrationOutput_message = &sgEB6
+var RegistrationOutput_result = &szl99
+var RegistrationOutput_status = &s5vJ9
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var S3ConnectorOperator = &s7qBA
+var S3ConnectorOperator_PROJECTION = &sEchp
+var S3ConnectorOperator_LESS_THAN = &sjNIi
+var S3ConnectorOperator_GREATER_THAN = &sGPp9
+var S3ConnectorOperator_BETWEEN = &so30i
+var S3ConnectorOperator_LESS_THAN_OR_EQUAL_TO = &svAxR
+var S3ConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &s672h
+var S3ConnectorOperator_EQUAL_TO = &sFeKa
+var S3ConnectorOperator_NOT_EQUAL_TO = &slnMB
+var S3ConnectorOperator_ADDITION = &sGdVw
+var S3ConnectorOperator_MULTIPLICATION = &sCp4w
+var S3ConnectorOperator_DIVISION = &sp3Uf
+var S3ConnectorOperator_SUBTRACTION = &s4gVD
+var S3ConnectorOperator_MASK_ALL = &s7fOL
+var S3ConnectorOperator_MASK_FIRST_N = &sp8rO
+var S3ConnectorOperator_MASK_LAST_N = &ssQSC
+var S3ConnectorOperator_VALIDATE_NON_NULL = &sF8vd
+var S3ConnectorOperator_VALIDATE_NON_ZERO = &scZfr
+var S3ConnectorOperator_VALIDATE_NON_NEGATIVE = &svaC9
+var S3ConnectorOperator_VALIDATE_NUMERIC = &schrP
+var S3ConnectorOperator_NO_OP = &sq7wl
+
+var S3DestinationProperties = &soVkC
+var S3DestinationProperties_bucketName = &sRGaH
+var S3DestinationProperties_bucketPrefix = &saV7y
+var S3DestinationProperties_s3OutputFormatConfig = &sqO0W
+
+var S3InputFileType = &s4D7Y
+var S3InputFileType_CSV = &soJ44
+var S3InputFileType_JSON = &siHr6
+
+var S3InputFormatConfig = &sl9z5
+var S3InputFormatConfig_s3InputFileType = &sLD5g
+
+var S3Metadata = &svU8j
+
+var S3OutputFormatConfig = &sB3yo
+var S3OutputFormatConfig_fileType = &s11P8
+var S3OutputFormatConfig_prefixConfig = &sPec7
+var S3OutputFormatConfig_aggregationConfig = &s6niw
+var S3OutputFormatConfig_preserveSourceDataTyping = &sRi4p
+
+var S3SourceProperties = &sMhIV
+var S3SourceProperties_bucketName = &sEbCM
+var S3SourceProperties_bucketPrefix = &sPRYt
+var S3SourceProperties_s3InputFormatConfig = &sX6W0
+
+var SalesforceConnectorOperator = &sD4s8
+var SalesforceConnectorOperator_PROJECTION = &s2IdN
+var SalesforceConnectorOperator_LESS_THAN = &sCdzs
+var SalesforceConnectorOperator_CONTAINS = &s622t
+var SalesforceConnectorOperator_GREATER_THAN = &sDn1u
+var SalesforceConnectorOperator_BETWEEN = &sT4Gg
+var SalesforceConnectorOperator_LESS_THAN_OR_EQUAL_TO = &sWtpI
+var SalesforceConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &syJnT
+var SalesforceConnectorOperator_EQUAL_TO = &sm8n4
+var SalesforceConnectorOperator_NOT_EQUAL_TO = &s0me1
+var SalesforceConnectorOperator_ADDITION = &siOmu
+var SalesforceConnectorOperator_MULTIPLICATION = &sfPAV
+var SalesforceConnectorOperator_DIVISION = &shpDq
+var SalesforceConnectorOperator_SUBTRACTION = &sX5kc
+var SalesforceConnectorOperator_MASK_ALL = &sbR8J
+var SalesforceConnectorOperator_MASK_FIRST_N = &sNUo3
+var SalesforceConnectorOperator_MASK_LAST_N = &sITOO
+var SalesforceConnectorOperator_VALIDATE_NON_NULL = &snnWb
+var SalesforceConnectorOperator_VALIDATE_NON_ZERO = &sQ1Wm
+var SalesforceConnectorOperator_VALIDATE_NON_NEGATIVE = &sRu9d
+var SalesforceConnectorOperator_VALIDATE_NUMERIC = &spXar
+var SalesforceConnectorOperator_NO_OP = &sS9X8
+
+var SalesforceConnectorProfileCredentials = &sZt8T
+var SalesforceConnectorProfileCredentials_accessToken = &snZEE
+var SalesforceConnectorProfileCredentials_refreshToken = &sma4v
+var SalesforceConnectorProfileCredentials_oAuthRequest = &s0euZ
+var SalesforceConnectorProfileCredentials_clientCredentialsArn = &s8Was
+var SalesforceConnectorProfileCredentials_oAuth2GrantType = &sOVbh
+var SalesforceConnectorProfileCredentials_jwtToken = &swjVP
+
+var SalesforceConnectorProfileProperties = &spb2o
+var SalesforceConnectorProfileProperties_instanceUrl = &sMuOd
+var SalesforceConnectorProfileProperties_isSandboxEnvironment = &sczLH
+var SalesforceConnectorProfileProperties_usePrivateLinkForMetadataAndAuthorization = &szbDO
+
+var SalesforceDataTransferApi = &szYMA
+var SalesforceDataTransferApi_AUTOMATIC = &s0fVo
+var SalesforceDataTransferApi_BULKV2 = &sOsYT
+var SalesforceDataTransferApi_REST_SYNC = &sOMMB
+
+var _SalesforceDataTransferApiList = &sB8QQ
+var _SalesforceDataTransferApiList_member = &shkgq
+
+var SalesforceDestinationProperties = &skXBV
+var SalesforceDestinationProperties_object = &sKZmX
+var SalesforceDestinationProperties_idFieldNames = &sEiKE
+var SalesforceDestinationProperties_errorHandlingConfig = &sNM0q
+var SalesforceDestinationProperties_writeOperationType = &s2VfF
+var SalesforceDestinationProperties_dataTransferApi = &synQj
+
+var SalesforceMetadata = &sdOzD
+var SalesforceMetadata_oAuthScopes = &sGwaA
+var SalesforceMetadata_dataTransferApis = &sxOJf
+var SalesforceMetadata_oauth2GrantTypesSupported = &slcWo
+
+var SalesforceSourceProperties = &s3gMV
+var SalesforceSourceProperties_object = &syeUR
+var SalesforceSourceProperties_enableDynamicFieldUpdate = &sZ0TC
+var SalesforceSourceProperties_includeDeletedRecords = &sWoiz
+var SalesforceSourceProperties_dataTransferApi = &suN4u
+
+var SAPODataConnectorOperator = &sBn7U
+var SAPODataConnectorOperator_PROJECTION = &slAjw
+var SAPODataConnectorOperator_LESS_THAN = &sTMGd
+var SAPODataConnectorOperator_CONTAINS = &sKUIN
+var SAPODataConnectorOperator_GREATER_THAN = &sdDwk
+var SAPODataConnectorOperator_BETWEEN = &s2rh3
+var SAPODataConnectorOperator_LESS_THAN_OR_EQUAL_TO = &sUt5Y
+var SAPODataConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &sWJv3
+var SAPODataConnectorOperator_EQUAL_TO = &sRjxr
+var SAPODataConnectorOperator_NOT_EQUAL_TO = &sdgB1
+var SAPODataConnectorOperator_ADDITION = &sFAyB
+var SAPODataConnectorOperator_MULTIPLICATION = &sx6iW
+var SAPODataConnectorOperator_DIVISION = &sG3QH
+var SAPODataConnectorOperator_SUBTRACTION = &sh4yY
+var SAPODataConnectorOperator_MASK_ALL = &ssGyW
+var SAPODataConnectorOperator_MASK_FIRST_N = &sFVJ5
+var SAPODataConnectorOperator_MASK_LAST_N = &sCwWF
+var SAPODataConnectorOperator_VALIDATE_NON_NULL = &sijzU
+var SAPODataConnectorOperator_VALIDATE_NON_ZERO = &soTMd
+var SAPODataConnectorOperator_VALIDATE_NON_NEGATIVE = &sL9jX
+var SAPODataConnectorOperator_VALIDATE_NUMERIC = &s1d0x
+var SAPODataConnectorOperator_NO_OP = &sMuU0
+
+var SAPODataConnectorProfileCredentials = &sPBaQ
+var SAPODataConnectorProfileCredentials_basicAuthCredentials = &s7NPJ
+var SAPODataConnectorProfileCredentials_oAuthCredentials = &sJgyd
+
+var SAPODataConnectorProfileProperties = &sogxQ
+var SAPODataConnectorProfileProperties_applicationHostUrl = &sfx34
+var SAPODataConnectorProfileProperties_applicationServicePath = &sy5MB
+var SAPODataConnectorProfileProperties_portNumber = &sZIpn
+var SAPODataConnectorProfileProperties_clientNumber = &s2im0
+var SAPODataConnectorProfileProperties_logonLanguage = &sbf5y
+var SAPODataConnectorProfileProperties_privateLinkServiceName = &swTgP
+var SAPODataConnectorProfileProperties_oAuthProperties = &syFso
+var SAPODataConnectorProfileProperties_disableSSO = &sVbdN
+
+var SAPODataDestinationProperties = &s9y87
+var SAPODataDestinationProperties_objectPath = &snvqd
+var SAPODataDestinationProperties_successResponseHandlingConfig = &s0HR8
+var SAPODataDestinationProperties_idFieldNames = &sPQrM
+var SAPODataDestinationProperties_errorHandlingConfig = &sWLA3
+var SAPODataDestinationProperties_writeOperationType = &sPqBZ
+
+var _SAPODataMaxPageSize = &swbCk
+
+var _SAPODataMaxParallelism = &sZPjs
+
+var SAPODataMetadata = &sZ5FV
+
+var SAPODataPaginationConfig = &so7Jr
+var SAPODataPaginationConfig_maxPageSize = &sf4kH
+
+var SAPODataParallelismConfig = &sccHs
+var SAPODataParallelismConfig_maxParallelism = &sh1Ic
+
+var SAPODataSourceProperties = &sp3ht
+var SAPODataSourceProperties_objectPath = &sCftu
+var SAPODataSourceProperties_parallelismConfig = &skmeU
+var SAPODataSourceProperties_paginationConfig = &slIii
+
+var ScheduledTriggerProperties = &snuUz
+var ScheduledTriggerProperties_scheduleExpression = &sKcUh
+var ScheduledTriggerProperties_dataPullMode = &sD473
+var ScheduledTriggerProperties_scheduleStartTime = &sRHYL
+var ScheduledTriggerProperties_scheduleEndTime = &s3nlq
+var ScheduledTriggerProperties_timezone = &sDKBO
+var ScheduledTriggerProperties_scheduleOffset = &s1Juh
+var ScheduledTriggerProperties_firstExecutionFrom = &sOccy
+var ScheduledTriggerProperties_flowErrorDeactivationThreshold = &sfaYm
+
+var _ScheduleExpression = &sPG9s
+
+var ScheduleFrequencyType = &sxCN8
+var ScheduleFrequencyType_BYMINUTE = &sXzqL
+var ScheduleFrequencyType_HOURLY = &sMiTF
+var ScheduleFrequencyType_DAILY = &stXxe
+var ScheduleFrequencyType_WEEKLY = &sIS6J
+var ScheduleFrequencyType_MONTHLY = &sHXM4
+var ScheduleFrequencyType_ONCE = &sTDcz
+
+var _ScheduleOffset = &sui97
+
+var _SchedulingFrequencyTypeList = &sOCTX
+var _SchedulingFrequencyTypeList_member = &sY5Ra
+
+var _SecretKey = &sIzjq
+
+var ServiceNowConnectorOperator = &s1cSd
+var ServiceNowConnectorOperator_PROJECTION = &s1IN7
+var ServiceNowConnectorOperator_CONTAINS = &seinn
+var ServiceNowConnectorOperator_LESS_THAN = &sFdob
+var ServiceNowConnectorOperator_GREATER_THAN = &s5V48
+var ServiceNowConnectorOperator_BETWEEN = &sjeeZ
+var ServiceNowConnectorOperator_LESS_THAN_OR_EQUAL_TO = &sJ011
+var ServiceNowConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &sSmhA
+var ServiceNowConnectorOperator_EQUAL_TO = &sLF2w
+var ServiceNowConnectorOperator_NOT_EQUAL_TO = &sLGFO
+var ServiceNowConnectorOperator_ADDITION = &swKsy
+var ServiceNowConnectorOperator_MULTIPLICATION = &s4sAr
+var ServiceNowConnectorOperator_DIVISION = &szUP4
+var ServiceNowConnectorOperator_SUBTRACTION = &sW14U
+var ServiceNowConnectorOperator_MASK_ALL = &sHg76
+var ServiceNowConnectorOperator_MASK_FIRST_N = &sPLac
+var ServiceNowConnectorOperator_MASK_LAST_N = &sHoQ5
+var ServiceNowConnectorOperator_VALIDATE_NON_NULL = &s4JHJ
+var ServiceNowConnectorOperator_VALIDATE_NON_ZERO = &sS9bv
+var ServiceNowConnectorOperator_VALIDATE_NON_NEGATIVE = &sxrX9
+var ServiceNowConnectorOperator_VALIDATE_NUMERIC = &sXfrt
+var ServiceNowConnectorOperator_NO_OP = &sI1c3
+
+var ServiceNowConnectorProfileCredentials = &s02ag
+var ServiceNowConnectorProfileCredentials_username = &shbdY
+var ServiceNowConnectorProfileCredentials_password = &slDPQ
+var ServiceNowConnectorProfileCredentials_oAuth2Credentials = &s685W
+
+var ServiceNowConnectorProfileProperties = &si96K
+var ServiceNowConnectorProfileProperties_instanceUrl = &s0QJr
+
+var ServiceNowMetadata = &sWeIY
+
+var ServiceNowSourceProperties = &sec2i
+var ServiceNowSourceProperties_object = &sDZfs
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var SingularConnectorOperator = &sYSkD
+var SingularConnectorOperator_PROJECTION = &sBD0C
+var SingularConnectorOperator_EQUAL_TO = &sdC3m
+var SingularConnectorOperator_ADDITION = &sqnTd
+var SingularConnectorOperator_MULTIPLICATION = &sjNvG
+var SingularConnectorOperator_DIVISION = &sc7lC
+var SingularConnectorOperator_SUBTRACTION = &sW2w3
+var SingularConnectorOperator_MASK_ALL = &szkNH
+var SingularConnectorOperator_MASK_FIRST_N = &s7bPj
+var SingularConnectorOperator_MASK_LAST_N = &sjfJF
+var SingularConnectorOperator_VALIDATE_NON_NULL = &sKA6U
+var SingularConnectorOperator_VALIDATE_NON_ZERO = &sGzL5
+var SingularConnectorOperator_VALIDATE_NON_NEGATIVE = &s9ssa
+var SingularConnectorOperator_VALIDATE_NUMERIC = &shccq
+var SingularConnectorOperator_NO_OP = &soe4y
+
+var SingularConnectorProfileCredentials = &scB2N
+var SingularConnectorProfileCredentials_apiKey = &sBWH2
+
+var SingularConnectorProfileProperties = &s21vh
+
+var SingularMetadata = &sKRAF
+
+var SingularSourceProperties = &sMugU
+var SingularSourceProperties_object = &shN2d
+
+var SlackConnectorOperator = &sGjEb
+var SlackConnectorOperator_PROJECTION = &scAPx
+var SlackConnectorOperator_LESS_THAN = &sZssQ
+var SlackConnectorOperator_GREATER_THAN = &sH3e1
+var SlackConnectorOperator_BETWEEN = &sDzLe
+var SlackConnectorOperator_LESS_THAN_OR_EQUAL_TO = &sxwVt
+var SlackConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &sIHRD
+var SlackConnectorOperator_EQUAL_TO = &suQQb
+var SlackConnectorOperator_ADDITION = &sq5q0
+var SlackConnectorOperator_MULTIPLICATION = &stPLg
+var SlackConnectorOperator_DIVISION = &sQCzW
+var SlackConnectorOperator_SUBTRACTION = &sk17S
+var SlackConnectorOperator_MASK_ALL = &sBe5L
+var SlackConnectorOperator_MASK_FIRST_N = &sZ9RB
+var SlackConnectorOperator_MASK_LAST_N = &sOYYe
+var SlackConnectorOperator_VALIDATE_NON_NULL = &sEcdt
+var SlackConnectorOperator_VALIDATE_NON_ZERO = &sWEf4
+var SlackConnectorOperator_VALIDATE_NON_NEGATIVE = &s5aQu
+var SlackConnectorOperator_VALIDATE_NUMERIC = &sYm9I
+var SlackConnectorOperator_NO_OP = &sHprC
+
+var SlackConnectorProfileCredentials = &seUhr
+var SlackConnectorProfileCredentials_clientId = &saWTq
+var SlackConnectorProfileCredentials_clientSecret = &snpK7
+var SlackConnectorProfileCredentials_accessToken = &ssjC9
+var SlackConnectorProfileCredentials_oAuthRequest = &sH9gm
+
+var SlackConnectorProfileProperties = &s6POA
+var SlackConnectorProfileProperties_instanceUrl = &sRSrL
+
+var SlackMetadata = &sCsP5
+var SlackMetadata_oAuthScopes = &sc9S6
+
+var SlackSourceProperties = &sxO3y
+var SlackSourceProperties_object = &sVwh9
+
+var SnowflakeConnectorProfileCredentials = &sfZMK
+var SnowflakeConnectorProfileCredentials_username = &stfEM
+var SnowflakeConnectorProfileCredentials_password = &swVnK
+var SnowflakeConnectorProfileCredentials_privateKey = &sUxhp
+
+var SnowflakeConnectorProfileProperties = &sZV3S
+var SnowflakeConnectorProfileProperties_warehouse = &st4eO
+var SnowflakeConnectorProfileProperties_stage = &sttoB
+var SnowflakeConnectorProfileProperties_bucketName = &sXRTA
+var SnowflakeConnectorProfileProperties_bucketPrefix = &skLCu
+var SnowflakeConnectorProfileProperties_privateLinkServiceName = &sPKoC
+var SnowflakeConnectorProfileProperties_accountName = &sRdSx
+var SnowflakeConnectorProfileProperties_region = &sX0iV
+
+var SnowflakeDestinationProperties = &syDeM
+var SnowflakeDestinationProperties_object = &sXd7t
+var SnowflakeDestinationProperties_intermediateBucketName = &sA2c1
+var SnowflakeDestinationProperties_bucketPrefix = &sAN43
+var SnowflakeDestinationProperties_errorHandlingConfig = &szzdf
+
+var SnowflakeMetadata = &siEFI
+var SnowflakeMetadata_supportedRegions = &s6ZaW
+
+var SourceConnectorProperties = &sJTXc
+var SourceConnectorProperties_Amplitude = &sc0Rb
+var SourceConnectorProperties_Datadog = &s4rAG
+var SourceConnectorProperties_Dynatrace = &sI0ff
+var SourceConnectorProperties_GoogleAnalytics = &sOrly
+var SourceConnectorProperties_InforNexus = &sUvc8
+var SourceConnectorProperties_Marketo = &sSFGG
+var SourceConnectorProperties_S3 = &snC3e
+var SourceConnectorProperties_Salesforce = &sKgft
+var SourceConnectorProperties_ServiceNow = &sR4Me
+var SourceConnectorProperties_Singular = &sv6O4
+var SourceConnectorProperties_Slack = &syuLj
+var SourceConnectorProperties_Trendmicro = &sCVTr
+var SourceConnectorProperties_Veeva = &sJwx6
+var SourceConnectorProperties_Zendesk = &ssZ5s
+var SourceConnectorProperties_SAPOData = &sZnPk
+var SourceConnectorProperties_CustomConnector = &sXN4p
+var SourceConnectorProperties_Pardot = &sXCYM
+
+var SourceFieldProperties = &sEtxz
+var SourceFieldProperties_isRetrievable = &snX0C
+var SourceFieldProperties_isQueryable = &swqUc
+var SourceFieldProperties_isTimestampFieldForIncrementalQueries = &siJp2
+
+var _SourceFields = &skWJ1
+var _SourceFields_member = &spA6r
+
+var SourceFlowConfig = &scfn3
+var SourceFlowConfig_connectorType = &sVDtK
+var SourceFlowConfig_apiVersion = &sUrX2
+var SourceFlowConfig_connectorProfileName = &sfcVK
+var SourceFlowConfig_sourceConnectorProperties = &sTtdk
+var SourceFlowConfig_incrementalPullConfig = &siavf
+
+var _Stage = &sKX3I
+
+var _String = &sLdlk
+
+var SuccessResponseHandlingConfig = &s972L
+var SuccessResponseHandlingConfig_bucketPrefix = &sK8iL
+var SuccessResponseHandlingConfig_bucketName = &s8F6m
+
+var _SupportedApiVersion = &sbkuD
+
+var _SupportedApiVersionList = &se5np
+var _SupportedApiVersionList_member = &sDTqV
+
+var _SupportedDataTransferApis = &sN1GF
+var _SupportedDataTransferApis_member = &s9HvB
+
+var SupportedDataTransferType = &sTKTM
+var SupportedDataTransferType_RECORD = &sQXM6
+var SupportedDataTransferType_FILE = &s0dQX
+
+var _SupportedDataTransferTypeList = &s4xW2
+var _SupportedDataTransferTypeList_member = &sV8V5
+
+var SupportedFieldTypeDetails = &sWkgf
+var SupportedFieldTypeDetails_v1 = &svIay
+
+var _SupportedOperatorList = &s6M2o
+var _SupportedOperatorList_member = &spyct
+
+var _SupportedValueList = &s0k7O
+var _SupportedValueList_member = &sBVrP
+
+var _SupportedWriteOperationList = &sO98N
+var _SupportedWriteOperationList_member = &sf9A7
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var Task = &s9SJv
+var Task_sourceFields = &sahi8
+var Task_connectorOperator = &sALUV
+var Task_destinationField = &siTkf
+var Task_taskType = &sSjqW
+var Task_taskProperties = &svoNl
+
+var _TaskPropertiesMap = &sqYdq
+var _TaskPropertiesMap_key = &sUg5v
+var _TaskPropertiesMap_value = &slxrg
+
+var _Tasks = &sJdjD
+var _Tasks_member = &sRQw7
+
+var TaskType = &sIuGm
+var TaskType_ARITHMETIC = &sHkwj
+var TaskType_FILTER = &sIQP8
+var TaskType_MAP = &s7E8R
+var TaskType_MAP_ALL = &syySO
+var TaskType_MASK = &sRK3W
+var TaskType_MERGE = &sQj84
+var TaskType_PASSTHROUGH = &seUr2
+var TaskType_TRUNCATE = &scagx
+var TaskType_VALIDATE = &sfdut
+var TaskType_PARTITION = &sH8dR
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timezone = &sYBYL
+
+var _TokenUrl = &sC3nH
+
+var _TokenUrlCustomProperties = &stMza
+var _TokenUrlCustomProperties_key = &sJSOj
+var _TokenUrlCustomProperties_value = &sBj2Q
+
+var _TokenUrlList = &spGOu
+var _TokenUrlList_member = &sm7Sr
+
+var TrendmicroConnectorOperator = &s1Oh3
+var TrendmicroConnectorOperator_PROJECTION = &sL2Va
+var TrendmicroConnectorOperator_EQUAL_TO = &sdxDB
+var TrendmicroConnectorOperator_ADDITION = &seBlb
+var TrendmicroConnectorOperator_MULTIPLICATION = &sXCAy
+var TrendmicroConnectorOperator_DIVISION = &shI14
+var TrendmicroConnectorOperator_SUBTRACTION = &sFSDQ
+var TrendmicroConnectorOperator_MASK_ALL = &ssR53
+var TrendmicroConnectorOperator_MASK_FIRST_N = &swWbs
+var TrendmicroConnectorOperator_MASK_LAST_N = &skIg7
+var TrendmicroConnectorOperator_VALIDATE_NON_NULL = &szAjD
+var TrendmicroConnectorOperator_VALIDATE_NON_ZERO = &sFB1q
+var TrendmicroConnectorOperator_VALIDATE_NON_NEGATIVE = &sr5sA
+var TrendmicroConnectorOperator_VALIDATE_NUMERIC = &saHYt
+var TrendmicroConnectorOperator_NO_OP = &sUycO
+
+var TrendmicroConnectorProfileCredentials = &sSGls
+var TrendmicroConnectorProfileCredentials_apiSecretKey = &sGyO7
+
+var TrendmicroConnectorProfileProperties = &s5bSQ
+
+var TrendmicroMetadata = &sqnNG
+
+var TrendmicroSourceProperties = &sQPbU
+var TrendmicroSourceProperties_object = &s68MY
+
+var TriggerConfig = &sAube
+var TriggerConfig_triggerType = &sPOuB
+var TriggerConfig_triggerProperties = &svjDf
+
+var TriggerProperties = &sQv4d
+var TriggerProperties_Scheduled = &sEdPY
+
+var TriggerType = &ssamO
+var TriggerType_SCHEDULED = &spNAc
+var TriggerType_EVENT = &sVazy
+var TriggerType_ONDEMAND = &sZABW
+
+var _TriggerTypeList = &sDuBX
+var _TriggerTypeList_member = &s3ScP
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_message = &sCawu
+
+var _UpdatedBy = &sxlrl
+
+var _UpsolverBucketName = &sXisK
+
+var UpsolverDestinationProperties = &swHQZ
+var UpsolverDestinationProperties_bucketName = &sAC0w
+var UpsolverDestinationProperties_bucketPrefix = &sAkdb
+var UpsolverDestinationProperties_s3OutputFormatConfig = &sWkR8
+
+var UpsolverMetadata = &sESas
+
+var UpsolverS3OutputFormatConfig = &sQXtE
+var UpsolverS3OutputFormatConfig_fileType = &s76Hl
+var UpsolverS3OutputFormatConfig_prefixConfig = &sXjqh
+var UpsolverS3OutputFormatConfig_aggregationConfig = &s6h9z
+
+var _Username = &sDHqJ
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Value = &s6R8s
+
+var VeevaConnectorOperator = &sxWGQ
+var VeevaConnectorOperator_PROJECTION = &sb5sk
+var VeevaConnectorOperator_LESS_THAN = &sTWKy
+var VeevaConnectorOperator_GREATER_THAN = &s6qb1
+var VeevaConnectorOperator_CONTAINS = &s80fP
+var VeevaConnectorOperator_BETWEEN = &s7CYl
+var VeevaConnectorOperator_LESS_THAN_OR_EQUAL_TO = &s7xpX
+var VeevaConnectorOperator_GREATER_THAN_OR_EQUAL_TO = &sDQgg
+var VeevaConnectorOperator_EQUAL_TO = &sdBun
+var VeevaConnectorOperator_NOT_EQUAL_TO = &sKW7P
+var VeevaConnectorOperator_ADDITION = &s9gwt
+var VeevaConnectorOperator_MULTIPLICATION = &sJuBU
+var VeevaConnectorOperator_DIVISION = &sxL70
+var VeevaConnectorOperator_SUBTRACTION = &sZZqe
+var VeevaConnectorOperator_MASK_ALL = &sYm2g
+var VeevaConnectorOperator_MASK_FIRST_N = &sxZ91
+var VeevaConnectorOperator_MASK_LAST_N = &s8ZLz
+var VeevaConnectorOperator_VALIDATE_NON_NULL = &s8941
+var VeevaConnectorOperator_VALIDATE_NON_ZERO = &smnVO
+var VeevaConnectorOperator_VALIDATE_NON_NEGATIVE = &sHVlx
+var VeevaConnectorOperator_VALIDATE_NUMERIC = &sNVhl
+var VeevaConnectorOperator_NO_OP = &sgAYN
+
+var VeevaConnectorProfileCredentials = &shGdi
+var VeevaConnectorProfileCredentials_username = &sXHm4
+var VeevaConnectorProfileCredentials_password = &sOBxQ
+
+var VeevaConnectorProfileProperties = &sEhD0
+var VeevaConnectorProfileProperties_instanceUrl = &sKS6d
+
+var VeevaMetadata = &sadDG
+
+var VeevaSourceProperties = &slXFJ
+var VeevaSourceProperties_object = &sYokj
+var VeevaSourceProperties_documentType = &sT5Rf
+var VeevaSourceProperties_includeSourceFiles = &skDOk
+var VeevaSourceProperties_includeRenditions = &sAd9B
+var VeevaSourceProperties_includeAllVersions = &sCurj
+
+var _Warehouse = &sc7Lb
+
+var _WorkgroupName = &sEAhB
+
+var WriteOperationType = &sSeTs
+var WriteOperationType_INSERT = &sxWTg
+var WriteOperationType_UPSERT = &s57d3
+var WriteOperationType_UPDATE = &sOtnH
+var WriteOperationType_DELETE = &sArS6
+
+var ZendeskConnectorOperator = &siX4I
+var ZendeskConnectorOperator_PROJECTION = &sQfZJ
+var ZendeskConnectorOperator_GREATER_THAN = &s9cLn
+var ZendeskConnectorOperator_ADDITION = &sXg9u
+var ZendeskConnectorOperator_MULTIPLICATION = &sHCao
+var ZendeskConnectorOperator_DIVISION = &sUiZX
+var ZendeskConnectorOperator_SUBTRACTION = &sZLVZ
+var ZendeskConnectorOperator_MASK_ALL = &s5hD9
+var ZendeskConnectorOperator_MASK_FIRST_N = &sU9SP
+var ZendeskConnectorOperator_MASK_LAST_N = &srkIS
+var ZendeskConnectorOperator_VALIDATE_NON_NULL = &sbrHs
+var ZendeskConnectorOperator_VALIDATE_NON_ZERO = &sL59l
+var ZendeskConnectorOperator_VALIDATE_NON_NEGATIVE = &sAmoI
+var ZendeskConnectorOperator_VALIDATE_NUMERIC = &snhAK
+var ZendeskConnectorOperator_NO_OP = &smpFV
+
+var ZendeskConnectorProfileCredentials = &sngxF
+var ZendeskConnectorProfileCredentials_clientId = &szPUu
+var ZendeskConnectorProfileCredentials_clientSecret = &sEmF2
+var ZendeskConnectorProfileCredentials_accessToken = &s8zRM
+var ZendeskConnectorProfileCredentials_oAuthRequest = &sGueA
+
+var ZendeskConnectorProfileProperties = &sMEFI
+var ZendeskConnectorProfileProperties_instanceUrl = &srwhi
+
+var ZendeskDestinationProperties = &sZX2V
+var ZendeskDestinationProperties_object = &sKFtD
+var ZendeskDestinationProperties_idFieldNames = &sWJO6
+var ZendeskDestinationProperties_errorHandlingConfig = &sePdB
+var ZendeskDestinationProperties_writeOperationType = &sNfXa
+
+var ZendeskMetadata = &snFD5
+var ZendeskMetadata_oAuthScopes = &sM4Ao
+
+var ZendeskSourceProperties = &sHmpm
+var ZendeskSourceProperties_object = &sFtg0
+
+var CancelFlowExecutionsRequest = &snQvW
+var CancelFlowExecutionsRequest_flowName = &snnzD
+var CancelFlowExecutionsRequest_executionIds = &sdFzw
+
+var CancelFlowExecutionsResponse = &sCkGj
+var CancelFlowExecutionsResponse_invalidExecutions = &snlGt
+
+var CreateConnectorProfileRequest = &sNReR
+var CreateConnectorProfileRequest_connectorProfileName = &sHDBp
+var CreateConnectorProfileRequest_kmsArn = &scXtl
+var CreateConnectorProfileRequest_connectorType = &smbRQ
+var CreateConnectorProfileRequest_connectorLabel = &sROIP
+var CreateConnectorProfileRequest_connectionMode = &szmPZ
+var CreateConnectorProfileRequest_connectorProfileConfig = &s1l1R
+var CreateConnectorProfileRequest_clientToken = &sxxNp
+
+var CreateConnectorProfileResponse = &s41rV
+var CreateConnectorProfileResponse_connectorProfileArn = &s8A76
+
+var CreateFlowRequest = &s1Ulm
+var CreateFlowRequest_flowName = &siM5R
+var CreateFlowRequest_description = &sHB8a
+var CreateFlowRequest_kmsArn = &sEb2K
+var CreateFlowRequest_triggerConfig = &sUKfO
+var CreateFlowRequest_sourceFlowConfig = &s5FBB
+var CreateFlowRequest_destinationFlowConfigList = &smrXB
+var CreateFlowRequest_tasks = &sWNcm
+var CreateFlowRequest_tags = &sqrQA
+var CreateFlowRequest_metadataCatalogConfig = &stA5Z
+var CreateFlowRequest_clientToken = &sQ5qF
+
+var CreateFlowResponse = &sqJO2
+var CreateFlowResponse_flowArn = &sjk5a
+var CreateFlowResponse_flowStatus = &sHMe9
+
+var DeleteConnectorProfileRequest = &sjWFJ
+var DeleteConnectorProfileRequest_connectorProfileName = &sHm6s
+var DeleteConnectorProfileRequest_forceDelete = &slfzC
+
+var DeleteConnectorProfileResponse = &sb5QK
+
+var DeleteFlowRequest = &sfEQW
+var DeleteFlowRequest_flowName = &sso6n
+var DeleteFlowRequest_forceDelete = &s5rJG
+
+var DeleteFlowResponse = &sTTMl
+
+var DescribeConnectorEntityRequest = &s8Clr
+var DescribeConnectorEntityRequest_connectorEntityName = &sQw4u
+var DescribeConnectorEntityRequest_connectorType = &sz03B
+var DescribeConnectorEntityRequest_connectorProfileName = &s4za3
+var DescribeConnectorEntityRequest_apiVersion = &sSZwP
+
+var DescribeConnectorEntityResponse = &stiSY
+var DescribeConnectorEntityResponse_connectorEntityFields = &sCamW
+
+var DescribeConnectorRequest = &sW6aD
+var DescribeConnectorRequest_connectorType = &s3Kms
+var DescribeConnectorRequest_connectorLabel = &sw0MN
+
+var DescribeConnectorResponse = &szSB4
+var DescribeConnectorResponse_connectorConfiguration = &sb1rZ
+
+var DescribeConnectorProfilesRequest = &sEg8N
+var DescribeConnectorProfilesRequest_connectorProfileNames = &sYwDr
+var DescribeConnectorProfilesRequest_connectorType = &sonXs
+var DescribeConnectorProfilesRequest_connectorLabel = &sgoeP
+var DescribeConnectorProfilesRequest_maxResults = &sM2aE
+var DescribeConnectorProfilesRequest_nextToken = &sb0Me
+
+var DescribeConnectorProfilesResponse = &sEHov
+var DescribeConnectorProfilesResponse_connectorProfileDetails = &s8L6r
+var DescribeConnectorProfilesResponse_nextToken = &sPgga
+
+var DescribeConnectorsRequest = &sIJtb
+var DescribeConnectorsRequest_connectorTypes = &sjLnL
+var DescribeConnectorsRequest_maxResults = &s2fZi
+var DescribeConnectorsRequest_nextToken = &s4fFK
+
+var DescribeConnectorsResponse = &sEara
+var DescribeConnectorsResponse_connectorConfigurations = &slY0S
+var DescribeConnectorsResponse_connectors = &sXGRy
+var DescribeConnectorsResponse_nextToken = &sCADY
+
+var DescribeFlowExecutionRecordsRequest = &slqBi
+var DescribeFlowExecutionRecordsRequest_flowName = &sWghB
+var DescribeFlowExecutionRecordsRequest_maxResults = &sRgXx
+var DescribeFlowExecutionRecordsRequest_nextToken = &sKRMT
+
+var DescribeFlowExecutionRecordsResponse = &s25dT
+var DescribeFlowExecutionRecordsResponse_flowExecutions = &sbJZC
+var DescribeFlowExecutionRecordsResponse_nextToken = &sppgf
+
+var DescribeFlowRequest = &sdcdR
+var DescribeFlowRequest_flowName = &shEM2
+
+var DescribeFlowResponse = &s7Za7
+var DescribeFlowResponse_flowArn = &sb3og
+var DescribeFlowResponse_description = &s4EJK
+var DescribeFlowResponse_flowName = &sMRnc
+var DescribeFlowResponse_kmsArn = &sC35l
+var DescribeFlowResponse_flowStatus = &siBW2
+var DescribeFlowResponse_flowStatusMessage = &s8RxZ
+var DescribeFlowResponse_sourceFlowConfig = &s2pFY
+var DescribeFlowResponse_destinationFlowConfigList = &sthkg
+var DescribeFlowResponse_lastRunExecutionDetails = &s4rJl
+var DescribeFlowResponse_triggerConfig = &sfaf6
+var DescribeFlowResponse_tasks = &saX64
+var DescribeFlowResponse_createdAt = &s3Qgo
+var DescribeFlowResponse_lastUpdatedAt = &sYGHV
+var DescribeFlowResponse_createdBy = &sKJcN
+var DescribeFlowResponse_lastUpdatedBy = &s7vNf
+var DescribeFlowResponse_tags = &sWGFe
+var DescribeFlowResponse_metadataCatalogConfig = &sxeN4
+var DescribeFlowResponse_lastRunMetadataCatalogDetails = &sfa3J
+var DescribeFlowResponse_schemaVersion = &sc238
+
+var ListConnectorEntitiesRequest = &sApLe
+var ListConnectorEntitiesRequest_connectorProfileName = &s7okh
+var ListConnectorEntitiesRequest_connectorType = &sIqSD
+var ListConnectorEntitiesRequest_entitiesPath = &sXQ1C
+var ListConnectorEntitiesRequest_apiVersion = &sg0av
+var ListConnectorEntitiesRequest_maxResults = &s0lst
+var ListConnectorEntitiesRequest_nextToken = &sch4P
+
+var ListConnectorEntitiesResponse = &saDu6
+var ListConnectorEntitiesResponse_connectorEntityMap = &sHDef
+var ListConnectorEntitiesResponse_nextToken = &sQALz
+
+var ListConnectorsRequest = &sCuN3
+var ListConnectorsRequest_maxResults = &sd5zQ
+var ListConnectorsRequest_nextToken = &sPIuY
+
+var ListConnectorsResponse = &sK2ce
+var ListConnectorsResponse_connectors = &sciN2
+var ListConnectorsResponse_nextToken = &szsYw
+
+var ListFlowsRequest = &sq4hX
+var ListFlowsRequest_maxResults = &sSxdP
+var ListFlowsRequest_nextToken = &sGARM
+
+var ListFlowsResponse = &sFtyE
+var ListFlowsResponse_flows = &ssCZi
+var ListFlowsResponse_nextToken = &s0sZZ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterConnectorRequest = &s6UTY
+var RegisterConnectorRequest_connectorLabel = &sLeZ2
+var RegisterConnectorRequest_description = &spN02
+var RegisterConnectorRequest_connectorProvisioningType = &swT8a
+var RegisterConnectorRequest_connectorProvisioningConfig = &sIkl7
+var RegisterConnectorRequest_clientToken = &sU7ju
+
+var RegisterConnectorResponse = &suN1g
+var RegisterConnectorResponse_connectorArn = &s1hZQ
+
+var ResetConnectorMetadataCacheRequest = &sIh9k
+var ResetConnectorMetadataCacheRequest_connectorProfileName = &sy4PB
+var ResetConnectorMetadataCacheRequest_connectorType = &sifk8
+var ResetConnectorMetadataCacheRequest_connectorEntityName = &sJTYQ
+var ResetConnectorMetadataCacheRequest_entitiesPath = &sDbFe
+var ResetConnectorMetadataCacheRequest_apiVersion = &sYWIF
+
+var ResetConnectorMetadataCacheResponse = &sx7UH
+
+var StartFlowRequest = &sQEKp
+var StartFlowRequest_flowName = &sQeLo
+var StartFlowRequest_clientToken = &siize
+
+var StartFlowResponse = &sEt0Z
+var StartFlowResponse_flowArn = &sowwh
+var StartFlowResponse_flowStatus = &sPLOE
+var StartFlowResponse_executionId = &sKyt8
+
+var StopFlowRequest = &sjMrK
+var StopFlowRequest_flowName = &spDLX
+
+var StopFlowResponse = &sr0nY
+var StopFlowResponse_flowArn = &s871U
+var StopFlowResponse_flowStatus = &stQlB
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UnregisterConnectorRequest = &sCTHB
+var UnregisterConnectorRequest_connectorLabel = &sSD14
+var UnregisterConnectorRequest_forceDelete = &s0SZp
+
+var UnregisterConnectorResponse = &svWma
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateConnectorProfileRequest = &sHL4Q
+var UpdateConnectorProfileRequest_connectorProfileName = &slzAV
+var UpdateConnectorProfileRequest_connectionMode = &sS6js
+var UpdateConnectorProfileRequest_connectorProfileConfig = &sfnto
+var UpdateConnectorProfileRequest_clientToken = &skjz4
+
+var UpdateConnectorProfileResponse = &sdVAd
+var UpdateConnectorProfileResponse_connectorProfileArn = &slFjM
+
+var UpdateConnectorRegistrationRequest = &sX5rK
+var UpdateConnectorRegistrationRequest_connectorLabel = &sKsIx
+var UpdateConnectorRegistrationRequest_description = &siaXJ
+var UpdateConnectorRegistrationRequest_connectorProvisioningConfig = &sRyde
+var UpdateConnectorRegistrationRequest_clientToken = &sb60Z
+
+var UpdateConnectorRegistrationResponse = &s78Uc
+var UpdateConnectorRegistrationResponse_connectorArn = &spLp3
+
+var UpdateFlowRequest = &sZ7HY
+var UpdateFlowRequest_flowName = &sHirA
+var UpdateFlowRequest_description = &sM8v9
+var UpdateFlowRequest_triggerConfig = &sveGz
+var UpdateFlowRequest_sourceFlowConfig = &s0Jwf
+var UpdateFlowRequest_destinationFlowConfigList = &sl1mG
+var UpdateFlowRequest_tasks = &sYhH2
+var UpdateFlowRequest_metadataCatalogConfig = &sX9WV
+var UpdateFlowRequest_clientToken = &syKvA
+
+var UpdateFlowResponse = &si8Ai
+var UpdateFlowResponse_flowStatus = &scRsg
+
+var SandstoneConfigurationServiceLambda = &smithy.ServiceSchema{Schema: &sEsur, Version: "2020-08-23"}

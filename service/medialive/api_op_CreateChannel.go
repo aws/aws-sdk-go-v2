@@ -64,6 +64,14 @@ type CreateChannelInput struct {
 	// Specification of network and file inputs for this channel
 	InputSpecification *types.InputSpecification
 
+	// Specification of the JPEG XS (TR-07) input for this channel. Set this field
+	// instead of inputSpecification when the channel ingests JPEG XS video in an
+	// MPEG-2 transport stream. Every input attached to the channel must be a
+	// MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together
+	// with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere
+	// channel, or on a channel that has a multiplex output destination.
+	JpegXsInputSpecification *types.JpegXsInputSpecification
+
 	// The linked channel settings for the channel.
 	LinkedChannelSettings *types.LinkedChannelSettings
 
@@ -123,8 +131,12 @@ func (v *CreateChannelInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ChannelEngineVersion.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOf__string(s, schemas.CreateChannelRequest_ChannelSecurityGroups, v.ChannelSecurityGroups)
-	serialize__listOfOutputDestination(s, schemas.CreateChannelRequest_Destinations, v.Destinations)
+	if v.ChannelSecurityGroups != nil {
+		serialize__listOf__string(s, schemas.CreateChannelRequest_ChannelSecurityGroups, v.ChannelSecurityGroups)
+	}
+	if v.Destinations != nil {
+		serialize__listOfOutputDestination(s, schemas.CreateChannelRequest_Destinations, v.Destinations)
+	}
 	if v.DryRun != nil {
 		s.WriteBool(schemas.CreateChannelRequest_DryRun, *v.DryRun)
 	}
@@ -138,10 +150,17 @@ func (v *CreateChannelInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.InferenceSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfInputAttachment(s, schemas.CreateChannelRequest_InputAttachments, v.InputAttachments)
+	if v.InputAttachments != nil {
+		serialize__listOfInputAttachment(s, schemas.CreateChannelRequest_InputAttachments, v.InputAttachments)
+	}
 	if v.InputSpecification != nil {
 		s.WriteStruct(schemas.CreateChannelRequest_InputSpecification)
 		v.InputSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JpegXsInputSpecification != nil {
+		s.WriteStruct(schemas.CreateChannelRequest_JpegXsInputSpecification)
+		v.JpegXsInputSpecification.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.LinkedChannelSettings != nil {
@@ -169,7 +188,9 @@ func (v *CreateChannelInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.CreateChannelRequest_RoleArn, *v.RoleArn)
 	}
-	serializeTags(s, schemas.CreateChannelRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateChannelRequest_Tags, v.Tags)
+	}
 	if v.Vpc != nil {
 		s.WriteStruct(schemas.CreateChannelRequest_Vpc)
 		v.Vpc.SerializeMembers(s)

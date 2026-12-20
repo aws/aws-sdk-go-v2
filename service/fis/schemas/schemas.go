@@ -4,3041 +4,2631 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateExperimentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/experimentTemplates",
-	Code: 200})
-
-var CreateTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateTargetAccountConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
-	Code: 200})
-
-var DeleteExperimentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteExperimentTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/experimentTemplates/{id}",
-	Code: 200})
-
-var DeleteTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteTargetAccountConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
-	Code: 200})
-
-var GetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetAction",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions/{id}",
-	Code: 200})
-
-var GetExperiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperiment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experiments/{id}",
-	Code: 200})
-
-var GetExperimentTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTargetAccountConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experiments/{experimentId}/targetAccountConfigurations/{accountId}",
-	Code: 200})
-
-var GetExperimentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experimentTemplates/{id}",
-	Code: 200})
-
-var GetSafetyLever = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetSafetyLever",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/safetyLevers/{id}",
-	Code: 200})
-
-var GetTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetAccountConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
-	Code: 200})
-
-var GetTargetResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetResourceType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/targetResourceTypes/{resourceType}",
-	Code: 200})
-
-var ListActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListActions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/actions",
-	Code: 200})
-
-var ListExperimentResolvedTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentResolvedTargets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experiments/{experimentId}/resolvedTargets",
-	Code: 200})
-
-var ListExperiments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperiments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experiments",
-	Code: 200})
-
-var ListExperimentTargetAccountConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTargetAccountConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experiments/{experimentId}/targetAccountConfigurations",
-	Code: 200})
-
-var ListExperimentTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experimentTemplates",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListTargetAccountConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetAccountConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations",
-	Code: 200})
-
-var ListTargetResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetResourceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/targetResourceTypes",
-	Code: 200})
-
-var StartExperiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StartExperiment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/experiments",
-	Code: 200})
-
-var StopExperiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StopExperiment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/experiments/{id}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateExperimentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/experimentTemplates/{id}",
-	Code: 200})
-
-var UpdateSafetyLeverState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateSafetyLeverState",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/safetyLevers/{id}/state",
-	Code: 200})
-
-var UpdateTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateTargetAccountConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
-	Code: 200})
-
-var _FaultInjectionSimulator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "FaultInjectionSimulator",
-}, smithy.ShapeTypeService, 0)
-
-var FaultInjectionSimulator = smithy.NewServiceSchema(_FaultInjectionSimulator, "2020-12-01")
-
-var AccountTargeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "AccountTargeting",
-}, smithy.ShapeTypeEnum, 2)
-var AccountTargeting_SINGLE_ACCOUNT *smithy.Schema
-
-var AccountTargeting_MULTI_ACCOUNT *smithy.Schema
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "Action",
-}, smithy.ShapeTypeStructure, 6)
-var Action_id *smithy.Schema
-
-var Action_arn *smithy.Schema
-
-var Action_description *smithy.Schema
-
-var Action_parameters *smithy.Schema
-
-var Action_targets *smithy.Schema
-
-var Action_tags *smithy.Schema
-
-var _ActionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionId",
-}, smithy.ShapeTypeString, 0)
-
-var ActionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionParameter",
-}, smithy.ShapeTypeStructure, 2)
-var ActionParameter_description *smithy.Schema
-
-var ActionParameter_required *smithy.Schema
-
-var _ActionParameterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionParameterDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ActionParameterMap_key *smithy.Schema
-
-var _ActionParameterMap_value *smithy.Schema
-
-var _ActionParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionParameterRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionParameterRequired",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ActionsMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionsMode",
-}, smithy.ShapeTypeEnum, 2)
-var ActionsMode_SKIP_ALL *smithy.Schema
-
-var ActionsMode_RUN_ALL *smithy.Schema
-
-var ActionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ActionSummary_id *smithy.Schema
-
-var ActionSummary_arn *smithy.Schema
-
-var ActionSummary_description *smithy.Schema
-
-var ActionSummary_targets *smithy.Schema
-
-var ActionSummary_tags *smithy.Schema
-
-var _ActionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ActionSummaryList_member *smithy.Schema
-
-var ActionTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionTarget",
-}, smithy.ShapeTypeStructure, 1)
-var ActionTarget_resourceType *smithy.Schema
-
-var _ActionTargetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionTargetMap",
-}, smithy.ShapeTypeMap, 2)
-var _ActionTargetMap_key *smithy.Schema
-
-var _ActionTargetMap_value *smithy.Schema
-
-var _ActionTargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ActionTargetName",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var _CloudWatchLogGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CloudWatchLogGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ConflictException",
-		StatusCode: 409})
-var ConflictException_message *smithy.Schema
-
-var CreateExperimentTemplateActionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateActionInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateExperimentTemplateActionInput_actionId *smithy.Schema
-
-var CreateExperimentTemplateActionInput_description *smithy.Schema
-
-var CreateExperimentTemplateActionInput_parameters *smithy.Schema
-
-var CreateExperimentTemplateActionInput_targets *smithy.Schema
-
-var CreateExperimentTemplateActionInput_startAfter *smithy.Schema
-
-var _CreateExperimentTemplateActionInputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateActionInputMap",
-}, smithy.ShapeTypeMap, 2)
-var _CreateExperimentTemplateActionInputMap_key *smithy.Schema
-
-var _CreateExperimentTemplateActionInputMap_value *smithy.Schema
-
-var CreateExperimentTemplateExperimentOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateExperimentOptionsInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateExperimentTemplateExperimentOptionsInput_accountTargeting *smithy.Schema
-
-var CreateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode *smithy.Schema
-
-var CreateExperimentTemplateLogConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateLogConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration *smithy.Schema
-
-var CreateExperimentTemplateLogConfigurationInput_s3Configuration *smithy.Schema
-
-var CreateExperimentTemplateLogConfigurationInput_logSchemaVersion *smithy.Schema
-
-var CreateExperimentTemplateReportConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateReportConfigurationInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateExperimentTemplateReportConfigurationInput_outputs *smithy.Schema
-
-var CreateExperimentTemplateReportConfigurationInput_dataSources *smithy.Schema
-
-var CreateExperimentTemplateReportConfigurationInput_preExperimentDuration *smithy.Schema
-
-var CreateExperimentTemplateReportConfigurationInput_postExperimentDuration *smithy.Schema
-
-var CreateExperimentTemplateStopConditionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateStopConditionInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateExperimentTemplateStopConditionInput_source *smithy.Schema
-
-var CreateExperimentTemplateStopConditionInput_value *smithy.Schema
-
-var _CreateExperimentTemplateStopConditionInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateStopConditionInputList",
-}, smithy.ShapeTypeList, 1)
-var _CreateExperimentTemplateStopConditionInputList_member *smithy.Schema
-
-var CreateExperimentTemplateTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateTargetInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateExperimentTemplateTargetInput_resourceType *smithy.Schema
-
-var CreateExperimentTemplateTargetInput_resourceArns *smithy.Schema
-
-var CreateExperimentTemplateTargetInput_resourceTags *smithy.Schema
-
-var CreateExperimentTemplateTargetInput_filters *smithy.Schema
-
-var CreateExperimentTemplateTargetInput_selectionMode *smithy.Schema
-
-var CreateExperimentTemplateTargetInput_parameters *smithy.Schema
-
-var _CreateExperimentTemplateTargetInputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateTargetInputMap",
-}, smithy.ShapeTypeMap, 2)
-var _CreateExperimentTemplateTargetInputMap_key *smithy.Schema
-
-var _CreateExperimentTemplateTargetInputMap_value *smithy.Schema
-
-var _CreationTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreationTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var EmptyTargetResolutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "EmptyTargetResolutionMode",
-}, smithy.ShapeTypeEnum, 2)
-var EmptyTargetResolutionMode_FAIL *smithy.Schema
-
-var EmptyTargetResolutionMode_SKIP *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Experiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "Experiment",
-}, smithy.ShapeTypeStructure, 17)
-var Experiment_id *smithy.Schema
-
-var Experiment_arn *smithy.Schema
-
-var Experiment_experimentTemplateId *smithy.Schema
-
-var Experiment_roleArn *smithy.Schema
-
-var Experiment_state *smithy.Schema
-
-var Experiment_targets *smithy.Schema
-
-var Experiment_actions *smithy.Schema
-
-var Experiment_stopConditions *smithy.Schema
-
-var Experiment_creationTime *smithy.Schema
-
-var Experiment_startTime *smithy.Schema
-
-var Experiment_endTime *smithy.Schema
-
-var Experiment_tags *smithy.Schema
-
-var Experiment_logConfiguration *smithy.Schema
-
-var Experiment_experimentOptions *smithy.Schema
-
-var Experiment_targetAccountConfigurationsCount *smithy.Schema
-
-var Experiment_experimentReportConfiguration *smithy.Schema
-
-var Experiment_experimentReport *smithy.Schema
-
-var ExperimentAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentAction",
-}, smithy.ShapeTypeStructure, 8)
-var ExperimentAction_actionId *smithy.Schema
-
-var ExperimentAction_description *smithy.Schema
-
-var ExperimentAction_parameters *smithy.Schema
-
-var ExperimentAction_targets *smithy.Schema
-
-var ExperimentAction_startAfter *smithy.Schema
-
-var ExperimentAction_state *smithy.Schema
-
-var ExperimentAction_startTime *smithy.Schema
-
-var ExperimentAction_endTime *smithy.Schema
-
-var _ExperimentActionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionEndTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionEndTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ExperimentActionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentActionMap_key *smithy.Schema
-
-var _ExperimentActionMap_value *smithy.Schema
-
-var _ExperimentActionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionParameter",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentActionParameterMap_key *smithy.Schema
-
-var _ExperimentActionParameterMap_value *smithy.Schema
-
-var _ExperimentActionParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionStartAfter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionStartAfter",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionStartAfterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionStartAfterList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentActionStartAfterList_member *smithy.Schema
-
-var _ExperimentActionStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionStartTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var ExperimentActionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionState",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentActionState_status *smithy.Schema
-
-var ExperimentActionState_reason *smithy.Schema
-
-var ExperimentActionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionStatus",
-}, smithy.ShapeTypeEnum, 9)
-var ExperimentActionStatus_pending *smithy.Schema
-
-var ExperimentActionStatus_initiating *smithy.Schema
-
-var ExperimentActionStatus_running *smithy.Schema
-
-var ExperimentActionStatus_completed *smithy.Schema
-
-var ExperimentActionStatus_cancelled *smithy.Schema
-
-var ExperimentActionStatus_stopping *smithy.Schema
-
-var ExperimentActionStatus_stopped *smithy.Schema
-
-var ExperimentActionStatus_failed *smithy.Schema
-
-var ExperimentActionStatus_skipped *smithy.Schema
-
-var _ExperimentActionStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentActionTargetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionTargetMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentActionTargetMap_key *smithy.Schema
-
-var _ExperimentActionTargetMap_value *smithy.Schema
-
-var _ExperimentActionTargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentActionTargetName",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentCloudWatchLogsLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentCloudWatchLogsLogConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentCloudWatchLogsLogConfiguration_logGroupArn *smithy.Schema
-
-var _ExperimentEndTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentEndTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var ExperimentError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentError",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentError_accountId *smithy.Schema
-
-var ExperimentError_code *smithy.Schema
-
-var ExperimentError_location *smithy.Schema
-
-var _ExperimentErrorAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentErrorAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentErrorLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentErrorLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentId",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentLogConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentLogConfiguration_cloudWatchLogsConfiguration *smithy.Schema
-
-var ExperimentLogConfiguration_s3Configuration *smithy.Schema
-
-var ExperimentLogConfiguration_logSchemaVersion *smithy.Schema
-
-var ExperimentOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentOptions",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentOptions_accountTargeting *smithy.Schema
-
-var ExperimentOptions_emptyTargetResolutionMode *smithy.Schema
-
-var ExperimentOptions_actionsMode *smithy.Schema
-
-var ExperimentReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReport",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentReport_state *smithy.Schema
-
-var ExperimentReport_s3Reports *smithy.Schema
-
-var ExperimentReportConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ExperimentReportConfiguration_outputs *smithy.Schema
-
-var ExperimentReportConfiguration_dataSources *smithy.Schema
-
-var ExperimentReportConfiguration_preExperimentDuration *smithy.Schema
-
-var ExperimentReportConfiguration_postExperimentDuration *smithy.Schema
-
-var ExperimentReportConfigurationCloudWatchDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfigurationCloudWatchDashboard",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentReportConfigurationCloudWatchDashboard_dashboardIdentifier *smithy.Schema
-
-var _ExperimentReportConfigurationCloudWatchDashboardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfigurationCloudWatchDashboardList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentReportConfigurationCloudWatchDashboardList_member *smithy.Schema
-
-var ExperimentReportConfigurationDataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfigurationDataSources",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentReportConfigurationDataSources_cloudWatchDashboards *smithy.Schema
-
-var ExperimentReportConfigurationOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfigurationOutputs",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentReportConfigurationOutputs_s3Configuration *smithy.Schema
-
-var ExperimentReportConfigurationOutputsS3Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportConfigurationOutputsS3Configuration",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentReportConfigurationOutputsS3Configuration_bucketName *smithy.Schema
-
-var ExperimentReportConfigurationOutputsS3Configuration_prefix *smithy.Schema
-
-var ExperimentReportError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportError",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentReportError_code *smithy.Schema
-
-var _ExperimentReportErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentReportReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportReason",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentReportS3Report = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportS3Report",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentReportS3Report_arn *smithy.Schema
-
-var ExperimentReportS3Report_reportType *smithy.Schema
-
-var _ExperimentReportS3ReportArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportS3ReportArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentReportS3ReportList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportS3ReportList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentReportS3ReportList_member *smithy.Schema
-
-var _ExperimentReportS3ReportType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportS3ReportType",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentReportState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportState",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentReportState_status *smithy.Schema
-
-var ExperimentReportState_reason *smithy.Schema
-
-var ExperimentReportState_error *smithy.Schema
-
-var ExperimentReportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentReportStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ExperimentReportStatus_pending *smithy.Schema
-
-var ExperimentReportStatus_running *smithy.Schema
-
-var ExperimentReportStatus_completed *smithy.Schema
-
-var ExperimentReportStatus_cancelled *smithy.Schema
-
-var ExperimentReportStatus_failed *smithy.Schema
-
-var ExperimentS3LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentS3LogConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentS3LogConfiguration_bucketName *smithy.Schema
-
-var ExperimentS3LogConfiguration_prefix *smithy.Schema
-
-var _ExperimentStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentStartTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var ExperimentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentState",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentState_status *smithy.Schema
-
-var ExperimentState_reason *smithy.Schema
-
-var ExperimentState_error *smithy.Schema
-
-var ExperimentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ExperimentStatus_pending *smithy.Schema
-
-var ExperimentStatus_initiating *smithy.Schema
-
-var ExperimentStatus_running *smithy.Schema
-
-var ExperimentStatus_completed *smithy.Schema
-
-var ExperimentStatus_stopping *smithy.Schema
-
-var ExperimentStatus_stopped *smithy.Schema
-
-var ExperimentStatus_failed *smithy.Schema
-
-var ExperimentStatus_cancelled *smithy.Schema
-
-var _ExperimentStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentStopCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentStopCondition",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentStopCondition_source *smithy.Schema
-
-var ExperimentStopCondition_value *smithy.Schema
-
-var _ExperimentStopConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentStopConditionList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentStopConditionList_member *smithy.Schema
-
-var ExperimentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ExperimentSummary_id *smithy.Schema
-
-var ExperimentSummary_arn *smithy.Schema
-
-var ExperimentSummary_experimentTemplateId *smithy.Schema
-
-var ExperimentSummary_state *smithy.Schema
-
-var ExperimentSummary_creationTime *smithy.Schema
-
-var ExperimentSummary_tags *smithy.Schema
-
-var ExperimentSummary_experimentOptions *smithy.Schema
-
-var _ExperimentSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentSummaryList_member *smithy.Schema
-
-var ExperimentTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTarget",
-}, smithy.ShapeTypeStructure, 6)
-var ExperimentTarget_resourceType *smithy.Schema
-
-var ExperimentTarget_resourceArns *smithy.Schema
-
-var ExperimentTarget_resourceTags *smithy.Schema
-
-var ExperimentTarget_filters *smithy.Schema
-
-var ExperimentTarget_selectionMode *smithy.Schema
-
-var ExperimentTarget_parameters *smithy.Schema
-
-var ExperimentTargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetAccountConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentTargetAccountConfiguration_roleArn *smithy.Schema
-
-var ExperimentTargetAccountConfiguration_accountId *smithy.Schema
-
-var ExperimentTargetAccountConfiguration_description *smithy.Schema
-
-var _ExperimentTargetAccountConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetAccountConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTargetAccountConfigurationList_member *smithy.Schema
-
-var ExperimentTargetAccountConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetAccountConfigurationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentTargetAccountConfigurationSummary_roleArn *smithy.Schema
-
-var ExperimentTargetAccountConfigurationSummary_accountId *smithy.Schema
-
-var ExperimentTargetAccountConfigurationSummary_description *smithy.Schema
-
-var ExperimentTargetFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTargetFilter_path *smithy.Schema
-
-var ExperimentTargetFilter_values *smithy.Schema
-
-var _ExperimentTargetFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTargetFilterList_member *smithy.Schema
-
-var _ExperimentTargetFilterPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetFilterPath",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTargetFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTargetFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTargetFilterValues_member *smithy.Schema
-
-var _ExperimentTargetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTargetMap_key *smithy.Schema
-
-var _ExperimentTargetMap_value *smithy.Schema
-
-var _ExperimentTargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTargetParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTargetParameterMap_key *smithy.Schema
-
-var _ExperimentTargetParameterMap_value *smithy.Schema
-
-var _ExperimentTargetParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTargetParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTargetSelectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTargetSelectionMode",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplate",
-}, smithy.ShapeTypeStructure, 14)
-var ExperimentTemplate_id *smithy.Schema
-
-var ExperimentTemplate_arn *smithy.Schema
-
-var ExperimentTemplate_description *smithy.Schema
-
-var ExperimentTemplate_targets *smithy.Schema
-
-var ExperimentTemplate_actions *smithy.Schema
-
-var ExperimentTemplate_stopConditions *smithy.Schema
-
-var ExperimentTemplate_creationTime *smithy.Schema
-
-var ExperimentTemplate_lastUpdateTime *smithy.Schema
-
-var ExperimentTemplate_roleArn *smithy.Schema
-
-var ExperimentTemplate_tags *smithy.Schema
-
-var ExperimentTemplate_logConfiguration *smithy.Schema
-
-var ExperimentTemplate_experimentOptions *smithy.Schema
-
-var ExperimentTemplate_targetAccountConfigurationsCount *smithy.Schema
-
-var ExperimentTemplate_experimentReportConfiguration *smithy.Schema
-
-var ExperimentTemplateAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateAction",
-}, smithy.ShapeTypeStructure, 5)
-var ExperimentTemplateAction_actionId *smithy.Schema
-
-var ExperimentTemplateAction_description *smithy.Schema
-
-var ExperimentTemplateAction_parameters *smithy.Schema
-
-var ExperimentTemplateAction_targets *smithy.Schema
-
-var ExperimentTemplateAction_startAfter *smithy.Schema
-
-var _ExperimentTemplateActionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateActionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTemplateActionMap_key *smithy.Schema
-
-var _ExperimentTemplateActionMap_value *smithy.Schema
-
-var _ExperimentTemplateActionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateActionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionParameter",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateActionParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTemplateActionParameterMap_key *smithy.Schema
-
-var _ExperimentTemplateActionParameterMap_value *smithy.Schema
-
-var _ExperimentTemplateActionParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateActionStartAfter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionStartAfter",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateActionStartAfterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionStartAfterList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateActionStartAfterList_member *smithy.Schema
-
-var _ExperimentTemplateActionTargetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionTargetMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTemplateActionTargetMap_key *smithy.Schema
-
-var _ExperimentTemplateActionTargetMap_value *smithy.Schema
-
-var _ExperimentTemplateActionTargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateActionTargetName",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentTemplateCloudWatchLogsLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateCloudWatchLogsLogConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateCloudWatchLogsLogConfiguration_logGroupArn *smithy.Schema
-
-var ExperimentTemplateCloudWatchLogsLogConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateCloudWatchLogsLogConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateCloudWatchLogsLogConfigurationInput_logGroupArn *smithy.Schema
-
-var _ExperimentTemplateDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentTemplateExperimentOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateExperimentOptions",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateExperimentOptions_accountTargeting *smithy.Schema
-
-var ExperimentTemplateExperimentOptions_emptyTargetResolutionMode *smithy.Schema
-
-var _ExperimentTemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var ExperimentTemplateLogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateLogConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentTemplateLogConfiguration_cloudWatchLogsConfiguration *smithy.Schema
-
-var ExperimentTemplateLogConfiguration_s3Configuration *smithy.Schema
-
-var ExperimentTemplateLogConfiguration_logSchemaVersion *smithy.Schema
-
-var ExperimentTemplateReportConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ExperimentTemplateReportConfiguration_outputs *smithy.Schema
-
-var ExperimentTemplateReportConfiguration_dataSources *smithy.Schema
-
-var ExperimentTemplateReportConfiguration_preExperimentDuration *smithy.Schema
-
-var ExperimentTemplateReportConfiguration_postExperimentDuration *smithy.Schema
-
-var ExperimentTemplateReportConfigurationCloudWatchDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationCloudWatchDashboard",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateReportConfigurationCloudWatchDashboard_dashboardIdentifier *smithy.Schema
-
-var _ExperimentTemplateReportConfigurationCloudWatchDashboardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationCloudWatchDashboardList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateReportConfigurationCloudWatchDashboardList_member *smithy.Schema
-
-var ExperimentTemplateReportConfigurationDataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationDataSources",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateReportConfigurationDataSources_cloudWatchDashboards *smithy.Schema
-
-var ExperimentTemplateReportConfigurationDataSourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationDataSourcesInput",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateReportConfigurationDataSourcesInput_cloudWatchDashboards *smithy.Schema
-
-var ExperimentTemplateReportConfigurationOutputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationOutputs",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateReportConfigurationOutputs_s3Configuration *smithy.Schema
-
-var ExperimentTemplateReportConfigurationOutputsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateReportConfigurationOutputsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ExperimentTemplateReportConfigurationOutputsInput_s3Configuration *smithy.Schema
-
-var ExperimentTemplateS3LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateS3LogConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateS3LogConfiguration_bucketName *smithy.Schema
-
-var ExperimentTemplateS3LogConfiguration_prefix *smithy.Schema
-
-var ExperimentTemplateS3LogConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateS3LogConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateS3LogConfigurationInput_bucketName *smithy.Schema
-
-var ExperimentTemplateS3LogConfigurationInput_prefix *smithy.Schema
-
-var ExperimentTemplateStopCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateStopCondition",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateStopCondition_source *smithy.Schema
-
-var ExperimentTemplateStopCondition_value *smithy.Schema
-
-var _ExperimentTemplateStopConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateStopConditionList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateStopConditionList_member *smithy.Schema
-
-var ExperimentTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ExperimentTemplateSummary_id *smithy.Schema
-
-var ExperimentTemplateSummary_arn *smithy.Schema
-
-var ExperimentTemplateSummary_description *smithy.Schema
-
-var ExperimentTemplateSummary_creationTime *smithy.Schema
-
-var ExperimentTemplateSummary_lastUpdateTime *smithy.Schema
-
-var ExperimentTemplateSummary_tags *smithy.Schema
-
-var _ExperimentTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateSummaryList_member *smithy.Schema
-
-var ExperimentTemplateTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTarget",
-}, smithy.ShapeTypeStructure, 6)
-var ExperimentTemplateTarget_resourceType *smithy.Schema
-
-var ExperimentTemplateTarget_resourceArns *smithy.Schema
-
-var ExperimentTemplateTarget_resourceTags *smithy.Schema
-
-var ExperimentTemplateTarget_filters *smithy.Schema
-
-var ExperimentTemplateTarget_selectionMode *smithy.Schema
-
-var ExperimentTemplateTarget_parameters *smithy.Schema
-
-var ExperimentTemplateTargetFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateTargetFilter_path *smithy.Schema
-
-var ExperimentTemplateTargetFilter_values *smithy.Schema
-
-var _ExperimentTemplateTargetFilterInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilterInputList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateTargetFilterInputList_member *smithy.Schema
-
-var _ExperimentTemplateTargetFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateTargetFilterList_member *smithy.Schema
-
-var _ExperimentTemplateTargetFilterPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilterPath",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateTargetFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateTargetFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentTemplateTargetFilterValues_member *smithy.Schema
-
-var ExperimentTemplateTargetInputFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetInputFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentTemplateTargetInputFilter_path *smithy.Schema
-
-var ExperimentTemplateTargetInputFilter_values *smithy.Schema
-
-var _ExperimentTemplateTargetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTemplateTargetMap_key *smithy.Schema
-
-var _ExperimentTemplateTargetMap_value *smithy.Schema
-
-var _ExperimentTemplateTargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateTargetParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExperimentTemplateTargetParameterMap_key *smithy.Schema
-
-var _ExperimentTemplateTargetParameterMap_value *smithy.Schema
-
-var _ExperimentTemplateTargetParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateTargetParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperimentTemplateTargetSelectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ExperimentTemplateTargetSelectionMode",
-}, smithy.ShapeTypeString, 0)
-
-var _LastUpdateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "LastUpdateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ListActionsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListActionsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListExperimentResolvedTargetsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentResolvedTargetsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListExperimentsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListExperimentTemplatesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTemplatesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListTargetAccountConfigurationsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetAccountConfigurationsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListTargetResourceTypesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetResourceTypesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LogSchemaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "LogSchemaVersion",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportConfigurationCloudWatchDashboardIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationCloudWatchDashboardIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ReportConfigurationCloudWatchDashboardInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationCloudWatchDashboardInput",
-}, smithy.ShapeTypeStructure, 1)
-var ReportConfigurationCloudWatchDashboardInput_dashboardIdentifier *smithy.Schema
-
-var _ReportConfigurationCloudWatchDashboardInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationCloudWatchDashboardInputList",
-}, smithy.ShapeTypeList, 1)
-var _ReportConfigurationCloudWatchDashboardInputList_member *smithy.Schema
-
-var _ReportConfigurationDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationDuration",
-}, smithy.ShapeTypeString, 0)
-
-var ReportConfigurationS3Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationS3Output",
-}, smithy.ShapeTypeStructure, 2)
-var ReportConfigurationS3Output_bucketName *smithy.Schema
-
-var ReportConfigurationS3Output_prefix *smithy.Schema
-
-var ReportConfigurationS3OutputInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationS3OutputInput",
-}, smithy.ShapeTypeStructure, 2)
-var ReportConfigurationS3OutputInput_bucketName *smithy.Schema
-
-var ReportConfigurationS3OutputInput_prefix *smithy.Schema
-
-var _ReportConfigurationS3OutputPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ReportConfigurationS3OutputPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var ResolvedTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ResolvedTarget",
-}, smithy.ShapeTypeStructure, 3)
-var ResolvedTarget_resourceType *smithy.Schema
-
-var ResolvedTarget_targetName *smithy.Schema
-
-var ResolvedTarget_targetInformation *smithy.Schema
-
-var _ResolvedTargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ResolvedTargetList",
-}, smithy.ShapeTypeList, 1)
-var _ResolvedTargetList_member *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArnList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
-		StatusCode: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3ObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "S3ObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var SafetyLever = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLever",
-}, smithy.ShapeTypeStructure, 3)
-var SafetyLever_id *smithy.Schema
-
-var SafetyLever_arn *smithy.Schema
-
-var SafetyLever_state *smithy.Schema
-
-var _SafetyLeverId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLeverId",
-}, smithy.ShapeTypeString, 0)
-
-var SafetyLeverState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLeverState",
-}, smithy.ShapeTypeStructure, 2)
-var SafetyLeverState_status *smithy.Schema
-
-var SafetyLeverState_reason *smithy.Schema
-
-var SafetyLeverStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLeverStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SafetyLeverStatus_DISENGAGED *smithy.Schema
-
-var SafetyLeverStatus_ENGAGED *smithy.Schema
-
-var SafetyLeverStatus_ENGAGING *smithy.Schema
-
-var SafetyLeverStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLeverStatusInput",
-}, smithy.ShapeTypeEnum, 2)
-var SafetyLeverStatusInput_DISENGAGED *smithy.Schema
-
-var SafetyLeverStatusInput_ENGAGED *smithy.Schema
-
-var _SafetyLeverStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "SafetyLeverStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
-		StatusCode: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var StartExperimentExperimentOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StartExperimentExperimentOptionsInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartExperimentExperimentOptionsInput_actionsMode *smithy.Schema
-
-var _StopConditionSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StopConditionSource",
-}, smithy.ShapeTypeString, 0)
-
-var _StopConditionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StopConditionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var TargetAccountConfiguration_roleArn *smithy.Schema
-
-var TargetAccountConfiguration_accountId *smithy.Schema
-
-var TargetAccountConfiguration_description *smithy.Schema
-
-var _TargetAccountConfigurationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountConfigurationDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetAccountConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _TargetAccountConfigurationList_member *smithy.Schema
-
-var _TargetAccountConfigurationsCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountConfigurationsCount",
-}, smithy.ShapeTypeLong, 0)
-
-var TargetAccountConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountConfigurationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var TargetAccountConfigurationSummary_roleArn *smithy.Schema
-
-var TargetAccountConfigurationSummary_accountId *smithy.Schema
-
-var TargetAccountConfigurationSummary_description *smithy.Schema
-
-var _TargetAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetInformationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetInformationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetInformationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetInformationMap",
-}, smithy.ShapeTypeMap, 2)
-var _TargetInformationMap_key *smithy.Schema
-
-var _TargetInformationMap_value *smithy.Schema
-
-var _TargetInformationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetInformationValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetName",
-}, smithy.ShapeTypeString, 0)
-
-var TargetResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceType",
-}, smithy.ShapeTypeStructure, 3)
-var TargetResourceType_resourceType *smithy.Schema
-
-var TargetResourceType_description *smithy.Schema
-
-var TargetResourceType_parameters *smithy.Schema
-
-var _TargetResourceTypeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetResourceTypeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeId",
-}, smithy.ShapeTypeString, 0)
-
-var TargetResourceTypeParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeParameter",
-}, smithy.ShapeTypeStructure, 2)
-var TargetResourceTypeParameter_description *smithy.Schema
-
-var TargetResourceTypeParameter_required *smithy.Schema
-
-var _TargetResourceTypeParameterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeParameterDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetResourceTypeParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _TargetResourceTypeParameterMap_key *smithy.Schema
-
-var _TargetResourceTypeParameterMap_value *smithy.Schema
-
-var _TargetResourceTypeParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetResourceTypeParameterRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeParameterRequired",
-}, smithy.ShapeTypeBoolean, 0)
-
-var TargetResourceTypeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeSummary",
-}, smithy.ShapeTypeStructure, 2)
-var TargetResourceTypeSummary_resourceType *smithy.Schema
-
-var TargetResourceTypeSummary_description *smithy.Schema
-
-var _TargetResourceTypeSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TargetResourceTypeSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _TargetResourceTypeSummaryList_member *smithy.Schema
-
-var UpdateExperimentTemplateActionInputItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateActionInputItem",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateExperimentTemplateActionInputItem_actionId *smithy.Schema
-
-var UpdateExperimentTemplateActionInputItem_description *smithy.Schema
-
-var UpdateExperimentTemplateActionInputItem_parameters *smithy.Schema
-
-var UpdateExperimentTemplateActionInputItem_targets *smithy.Schema
-
-var UpdateExperimentTemplateActionInputItem_startAfter *smithy.Schema
-
-var _UpdateExperimentTemplateActionInputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateActionInputMap",
-}, smithy.ShapeTypeMap, 2)
-var _UpdateExperimentTemplateActionInputMap_key *smithy.Schema
-
-var _UpdateExperimentTemplateActionInputMap_value *smithy.Schema
-
-var UpdateExperimentTemplateExperimentOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateExperimentOptionsInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode *smithy.Schema
-
-var UpdateExperimentTemplateLogConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateLogConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration *smithy.Schema
-
-var UpdateExperimentTemplateLogConfigurationInput_s3Configuration *smithy.Schema
-
-var UpdateExperimentTemplateLogConfigurationInput_logSchemaVersion *smithy.Schema
-
-var UpdateExperimentTemplateReportConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateReportConfigurationInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateExperimentTemplateReportConfigurationInput_outputs *smithy.Schema
-
-var UpdateExperimentTemplateReportConfigurationInput_dataSources *smithy.Schema
-
-var UpdateExperimentTemplateReportConfigurationInput_preExperimentDuration *smithy.Schema
-
-var UpdateExperimentTemplateReportConfigurationInput_postExperimentDuration *smithy.Schema
-
-var UpdateExperimentTemplateStopConditionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateStopConditionInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateExperimentTemplateStopConditionInput_source *smithy.Schema
-
-var UpdateExperimentTemplateStopConditionInput_value *smithy.Schema
-
-var _UpdateExperimentTemplateStopConditionInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateStopConditionInputList",
-}, smithy.ShapeTypeList, 1)
-var _UpdateExperimentTemplateStopConditionInputList_member *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateTargetInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateExperimentTemplateTargetInput_resourceType *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput_resourceArns *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput_resourceTags *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput_filters *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput_selectionMode *smithy.Schema
-
-var UpdateExperimentTemplateTargetInput_parameters *smithy.Schema
-
-var _UpdateExperimentTemplateTargetInputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateTargetInputMap",
-}, smithy.ShapeTypeMap, 2)
-var _UpdateExperimentTemplateTargetInputMap_key *smithy.Schema
-
-var _UpdateExperimentTemplateTargetInputMap_value *smithy.Schema
-
-var UpdateSafetyLeverStateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateSafetyLeverStateInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSafetyLeverStateInput_status *smithy.Schema
-
-var UpdateSafetyLeverStateInput_reason *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ValidationException",
-		StatusCode: 400})
-var ValidationException_message *smithy.Schema
-
-var CreateExperimentTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateExperimentTemplateRequest_clientToken *smithy.Schema
-
-var CreateExperimentTemplateRequest_description *smithy.Schema
-
-var CreateExperimentTemplateRequest_stopConditions *smithy.Schema
-
-var CreateExperimentTemplateRequest_targets *smithy.Schema
-
-var CreateExperimentTemplateRequest_actions *smithy.Schema
-
-var CreateExperimentTemplateRequest_roleArn *smithy.Schema
-
-var CreateExperimentTemplateRequest_tags *smithy.Schema
-
-var CreateExperimentTemplateRequest_logConfiguration *smithy.Schema
-
-var CreateExperimentTemplateRequest_experimentOptions *smithy.Schema
-
-var CreateExperimentTemplateRequest_experimentReportConfiguration *smithy.Schema
-
-var CreateExperimentTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateExperimentTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateExperimentTemplateResponse_experimentTemplate *smithy.Schema
-
-var CreateTargetAccountConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateTargetAccountConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateTargetAccountConfigurationRequest_clientToken *smithy.Schema
-
-var CreateTargetAccountConfigurationRequest_experimentTemplateId *smithy.Schema
-
-var CreateTargetAccountConfigurationRequest_accountId *smithy.Schema
-
-var CreateTargetAccountConfigurationRequest_roleArn *smithy.Schema
-
-var CreateTargetAccountConfigurationRequest_description *smithy.Schema
-
-var CreateTargetAccountConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "CreateTargetAccountConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTargetAccountConfigurationResponse_targetAccountConfiguration *smithy.Schema
-
-var DeleteExperimentTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteExperimentTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExperimentTemplateRequest_id *smithy.Schema
-
-var DeleteExperimentTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteExperimentTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExperimentTemplateResponse_experimentTemplate *smithy.Schema
-
-var DeleteTargetAccountConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteTargetAccountConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteTargetAccountConfigurationRequest_experimentTemplateId *smithy.Schema
-
-var DeleteTargetAccountConfigurationRequest_accountId *smithy.Schema
-
-var DeleteTargetAccountConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "DeleteTargetAccountConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTargetAccountConfigurationResponse_targetAccountConfiguration *smithy.Schema
-
-var GetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetActionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetActionRequest_id *smithy.Schema
-
-var GetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetActionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetActionResponse_action *smithy.Schema
-
-var GetExperimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetExperimentRequest_id *smithy.Schema
-
-var GetExperimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetExperimentResponse_experiment *smithy.Schema
-
-var GetExperimentTargetAccountConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTargetAccountConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetExperimentTargetAccountConfigurationRequest_experimentId *smithy.Schema
-
-var GetExperimentTargetAccountConfigurationRequest_accountId *smithy.Schema
-
-var GetExperimentTargetAccountConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTargetAccountConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetExperimentTargetAccountConfigurationResponse_targetAccountConfiguration *smithy.Schema
-
-var GetExperimentTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetExperimentTemplateRequest_id *smithy.Schema
-
-var GetExperimentTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetExperimentTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetExperimentTemplateResponse_experimentTemplate *smithy.Schema
-
-var GetSafetyLeverRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetSafetyLeverRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSafetyLeverRequest_id *smithy.Schema
-
-var GetSafetyLeverResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetSafetyLeverResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSafetyLeverResponse_safetyLever *smithy.Schema
-
-var GetTargetAccountConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetAccountConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetTargetAccountConfigurationRequest_experimentTemplateId *smithy.Schema
-
-var GetTargetAccountConfigurationRequest_accountId *smithy.Schema
-
-var GetTargetAccountConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetAccountConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTargetAccountConfigurationResponse_targetAccountConfiguration *smithy.Schema
-
-var GetTargetResourceTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetResourceTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTargetResourceTypeRequest_resourceType *smithy.Schema
-
-var GetTargetResourceTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "GetTargetResourceTypeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTargetResourceTypeResponse_targetResourceType *smithy.Schema
-
-var ListActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListActionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListActionsRequest_maxResults *smithy.Schema
-
-var ListActionsRequest_nextToken *smithy.Schema
-
-var ListActionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListActionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListActionsResponse_actions *smithy.Schema
-
-var ListActionsResponse_nextToken *smithy.Schema
-
-var ListExperimentResolvedTargetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentResolvedTargetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListExperimentResolvedTargetsRequest_experimentId *smithy.Schema
-
-var ListExperimentResolvedTargetsRequest_maxResults *smithy.Schema
-
-var ListExperimentResolvedTargetsRequest_nextToken *smithy.Schema
-
-var ListExperimentResolvedTargetsRequest_targetName *smithy.Schema
-
-var ListExperimentResolvedTargetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentResolvedTargetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentResolvedTargetsResponse_resolvedTargets *smithy.Schema
-
-var ListExperimentResolvedTargetsResponse_nextToken *smithy.Schema
-
-var ListExperimentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExperimentsRequest_maxResults *smithy.Schema
-
-var ListExperimentsRequest_nextToken *smithy.Schema
-
-var ListExperimentsRequest_experimentTemplateId *smithy.Schema
-
-var ListExperimentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentsResponse_experiments *smithy.Schema
-
-var ListExperimentsResponse_nextToken *smithy.Schema
-
-var ListExperimentTargetAccountConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTargetAccountConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentTargetAccountConfigurationsRequest_experimentId *smithy.Schema
-
-var ListExperimentTargetAccountConfigurationsRequest_nextToken *smithy.Schema
-
-var ListExperimentTargetAccountConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTargetAccountConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentTargetAccountConfigurationsResponse_targetAccountConfigurations *smithy.Schema
-
-var ListExperimentTargetAccountConfigurationsResponse_nextToken *smithy.Schema
-
-var ListExperimentTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTemplatesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentTemplatesRequest_maxResults *smithy.Schema
-
-var ListExperimentTemplatesRequest_nextToken *smithy.Schema
-
-var ListExperimentTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListExperimentTemplatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperimentTemplatesResponse_experimentTemplates *smithy.Schema
-
-var ListExperimentTemplatesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListTargetAccountConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetAccountConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTargetAccountConfigurationsRequest_experimentTemplateId *smithy.Schema
-
-var ListTargetAccountConfigurationsRequest_maxResults *smithy.Schema
-
-var ListTargetAccountConfigurationsRequest_nextToken *smithy.Schema
-
-var ListTargetAccountConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetAccountConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTargetAccountConfigurationsResponse_targetAccountConfigurations *smithy.Schema
-
-var ListTargetAccountConfigurationsResponse_nextToken *smithy.Schema
-
-var ListTargetResourceTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetResourceTypesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTargetResourceTypesRequest_maxResults *smithy.Schema
-
-var ListTargetResourceTypesRequest_nextToken *smithy.Schema
-
-var ListTargetResourceTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "ListTargetResourceTypesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTargetResourceTypesResponse_targetResourceTypes *smithy.Schema
-
-var ListTargetResourceTypesResponse_nextToken *smithy.Schema
-
-var StartExperimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StartExperimentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartExperimentRequest_clientToken *smithy.Schema
-
-var StartExperimentRequest_experimentTemplateId *smithy.Schema
-
-var StartExperimentRequest_experimentOptions *smithy.Schema
-
-var StartExperimentRequest_tags *smithy.Schema
-
-var StartExperimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StartExperimentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartExperimentResponse_experiment *smithy.Schema
-
-var StopExperimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StopExperimentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopExperimentRequest_id *smithy.Schema
-
-var StopExperimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "StopExperimentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopExperimentResponse_experiment *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateExperimentTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateExperimentTemplateRequest_id *smithy.Schema
-
-var UpdateExperimentTemplateRequest_description *smithy.Schema
-
-var UpdateExperimentTemplateRequest_stopConditions *smithy.Schema
-
-var UpdateExperimentTemplateRequest_targets *smithy.Schema
-
-var UpdateExperimentTemplateRequest_actions *smithy.Schema
-
-var UpdateExperimentTemplateRequest_roleArn *smithy.Schema
-
-var UpdateExperimentTemplateRequest_logConfiguration *smithy.Schema
-
-var UpdateExperimentTemplateRequest_experimentOptions *smithy.Schema
-
-var UpdateExperimentTemplateRequest_experimentReportConfiguration *smithy.Schema
-
-var UpdateExperimentTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateExperimentTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateExperimentTemplateResponse_experimentTemplate *smithy.Schema
-
-var UpdateSafetyLeverStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateSafetyLeverStateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSafetyLeverStateRequest_id *smithy.Schema
-
-var UpdateSafetyLeverStateRequest_state *smithy.Schema
-
-var UpdateSafetyLeverStateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateSafetyLeverStateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSafetyLeverStateResponse_safetyLever *smithy.Schema
-
-var UpdateTargetAccountConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateTargetAccountConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateTargetAccountConfigurationRequest_experimentTemplateId *smithy.Schema
-
-var UpdateTargetAccountConfigurationRequest_accountId *smithy.Schema
-
-var UpdateTargetAccountConfigurationRequest_roleArn *smithy.Schema
-
-var UpdateTargetAccountConfigurationRequest_description *smithy.Schema
-
-var UpdateTargetAccountConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.fis",
-	Name:      "UpdateTargetAccountConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateTargetAccountConfigurationResponse_targetAccountConfiguration *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccountTargeting_SINGLE_ACCOUNT = AccountTargeting.AddMember("SINGLE_ACCOUNT", smithyprelude.Unit)
-
-	AccountTargeting_MULTI_ACCOUNT = AccountTargeting.AddMember("MULTI_ACCOUNT", smithyprelude.Unit)
-
-	ActionParameter_description = ActionParameter.AddMember("description", _ActionParameterDescription)
-
-	ActionParameter_required = ActionParameter.AddMember("required", _ActionParameterRequired)
-
-	_ActionParameterMap_key = _ActionParameterMap.AddMember("key", _ActionParameterName)
-
-	_ActionParameterMap_value = _ActionParameterMap.AddMember("value", ActionParameter)
-
-	ActionTarget_resourceType = ActionTarget.AddMember("resourceType", _TargetResourceTypeId)
-
-	_ActionTargetMap_key = _ActionTargetMap.AddMember("key", _ActionTargetName)
-
-	_ActionTargetMap_value = _ActionTargetMap.AddMember("value", ActionTarget)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	Action_id = Action.AddMember("id", _ActionId)
-
-	Action_arn = Action.AddMember("arn", _ResourceArn)
-
-	Action_description = Action.AddMember("description", _ActionDescription)
-
-	Action_parameters = Action.AddMember("parameters", _ActionParameterMap)
-
-	Action_targets = Action.AddMember("targets", _ActionTargetMap)
-
-	Action_tags = Action.AddMember("tags", _TagMap)
-
-	ActionsMode_SKIP_ALL = ActionsMode.AddMember("SKIP_ALL", smithyprelude.Unit)
-
-	ActionsMode_RUN_ALL = ActionsMode.AddMember("RUN_ALL", smithyprelude.Unit)
-
-	ActionSummary_id = ActionSummary.AddMember("id", _ActionId)
-
-	ActionSummary_arn = ActionSummary.AddMember("arn", _ResourceArn)
-
-	ActionSummary_description = ActionSummary.AddMember("description", _ActionDescription)
-
-	ActionSummary_targets = ActionSummary.AddMember("targets", _ActionTargetMap)
-
-	ActionSummary_tags = ActionSummary.AddMember("tags", _TagMap)
-
-	_ActionSummaryList_member = _ActionSummaryList.AddMember("member", ActionSummary)
-
-	ConflictException_message = ConflictException.AddMember("message", _ExceptionMessage)
-
-	_ExperimentTemplateActionParameterMap_key = _ExperimentTemplateActionParameterMap.AddMember("key", _ExperimentTemplateActionParameterName)
-
-	_ExperimentTemplateActionParameterMap_value = _ExperimentTemplateActionParameterMap.AddMember("value", _ExperimentTemplateActionParameter)
-
-	_ExperimentTemplateActionTargetMap_key = _ExperimentTemplateActionTargetMap.AddMember("key", _ExperimentTemplateActionTargetName)
-
-	_ExperimentTemplateActionTargetMap_value = _ExperimentTemplateActionTargetMap.AddMember("value", _ExperimentTemplateTargetName)
-
-	_ExperimentTemplateActionStartAfterList_member = _ExperimentTemplateActionStartAfterList.AddMember("member", _ExperimentTemplateActionStartAfter)
-
-	CreateExperimentTemplateActionInput_actionId = CreateExperimentTemplateActionInput.AddMember("actionId", _ActionId)
-
-	CreateExperimentTemplateActionInput_description = CreateExperimentTemplateActionInput.AddMember("description", _ExperimentTemplateActionDescription)
-
-	CreateExperimentTemplateActionInput_parameters = CreateExperimentTemplateActionInput.AddMember("parameters", _ExperimentTemplateActionParameterMap)
-
-	CreateExperimentTemplateActionInput_targets = CreateExperimentTemplateActionInput.AddMember("targets", _ExperimentTemplateActionTargetMap)
-
-	CreateExperimentTemplateActionInput_startAfter = CreateExperimentTemplateActionInput.AddMember("startAfter", _ExperimentTemplateActionStartAfterList)
-
-	_CreateExperimentTemplateActionInputMap_key = _CreateExperimentTemplateActionInputMap.AddMember("key", _ExperimentTemplateActionName)
-
-	_CreateExperimentTemplateActionInputMap_value = _CreateExperimentTemplateActionInputMap.AddMember("value", CreateExperimentTemplateActionInput)
-
-	EmptyTargetResolutionMode_FAIL = EmptyTargetResolutionMode.AddMember("FAIL", smithyprelude.Unit)
-
-	EmptyTargetResolutionMode_SKIP = EmptyTargetResolutionMode.AddMember("SKIP", smithyprelude.Unit)
-
-	CreateExperimentTemplateExperimentOptionsInput_accountTargeting = CreateExperimentTemplateExperimentOptionsInput.AddMember("accountTargeting", AccountTargeting)
-
-	CreateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode = CreateExperimentTemplateExperimentOptionsInput.AddMember("emptyTargetResolutionMode", EmptyTargetResolutionMode)
-
-	ExperimentTemplateCloudWatchLogsLogConfigurationInput_logGroupArn = ExperimentTemplateCloudWatchLogsLogConfigurationInput.AddMember("logGroupArn", _CloudWatchLogGroupArn)
-
-	ExperimentTemplateS3LogConfigurationInput_bucketName = ExperimentTemplateS3LogConfigurationInput.AddMember("bucketName", _S3BucketName)
-
-	ExperimentTemplateS3LogConfigurationInput_prefix = ExperimentTemplateS3LogConfigurationInput.AddMember("prefix", _S3ObjectKey)
-
-	CreateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration = CreateExperimentTemplateLogConfigurationInput.AddMember("cloudWatchLogsConfiguration", ExperimentTemplateCloudWatchLogsLogConfigurationInput)
-
-	CreateExperimentTemplateLogConfigurationInput_s3Configuration = CreateExperimentTemplateLogConfigurationInput.AddMember("s3Configuration", ExperimentTemplateS3LogConfigurationInput)
-
-	CreateExperimentTemplateLogConfigurationInput_logSchemaVersion = CreateExperimentTemplateLogConfigurationInput.AddMember("logSchemaVersion", _LogSchemaVersion)
-
-	ReportConfigurationS3OutputInput_bucketName = ReportConfigurationS3OutputInput.AddMember("bucketName", _S3BucketName)
-
-	ReportConfigurationS3OutputInput_prefix = ReportConfigurationS3OutputInput.AddMember("prefix", _ReportConfigurationS3OutputPrefix)
-
-	ExperimentTemplateReportConfigurationOutputsInput_s3Configuration = ExperimentTemplateReportConfigurationOutputsInput.AddMember("s3Configuration", ReportConfigurationS3OutputInput)
-
-	ReportConfigurationCloudWatchDashboardInput_dashboardIdentifier = ReportConfigurationCloudWatchDashboardInput.AddMember("dashboardIdentifier", _ReportConfigurationCloudWatchDashboardIdentifier)
-
-	_ReportConfigurationCloudWatchDashboardInputList_member = _ReportConfigurationCloudWatchDashboardInputList.AddMember("member", ReportConfigurationCloudWatchDashboardInput)
-
-	ExperimentTemplateReportConfigurationDataSourcesInput_cloudWatchDashboards = ExperimentTemplateReportConfigurationDataSourcesInput.AddMember("cloudWatchDashboards", _ReportConfigurationCloudWatchDashboardInputList)
-
-	CreateExperimentTemplateReportConfigurationInput_outputs = CreateExperimentTemplateReportConfigurationInput.AddMember("outputs", ExperimentTemplateReportConfigurationOutputsInput)
-
-	CreateExperimentTemplateReportConfigurationInput_dataSources = CreateExperimentTemplateReportConfigurationInput.AddMember("dataSources", ExperimentTemplateReportConfigurationDataSourcesInput)
-
-	CreateExperimentTemplateReportConfigurationInput_preExperimentDuration = CreateExperimentTemplateReportConfigurationInput.AddMember("preExperimentDuration", _ReportConfigurationDuration)
-
-	CreateExperimentTemplateReportConfigurationInput_postExperimentDuration = CreateExperimentTemplateReportConfigurationInput.AddMember("postExperimentDuration", _ReportConfigurationDuration)
-
-	CreateExperimentTemplateStopConditionInput_source = CreateExperimentTemplateStopConditionInput.AddMember("source", _StopConditionSource)
-
-	CreateExperimentTemplateStopConditionInput_value = CreateExperimentTemplateStopConditionInput.AddMember("value", _StopConditionValue)
-
-	_CreateExperimentTemplateStopConditionInputList_member = _CreateExperimentTemplateStopConditionInputList.AddMember("member", CreateExperimentTemplateStopConditionInput)
-
-	_ResourceArnList_member = _ResourceArnList.AddMember("member", _ResourceArn)
-
-	_ExperimentTemplateTargetFilterValues_member = _ExperimentTemplateTargetFilterValues.AddMember("member", _ExperimentTemplateTargetFilterValue)
-
-	ExperimentTemplateTargetInputFilter_path = ExperimentTemplateTargetInputFilter.AddMember("path", _ExperimentTemplateTargetFilterPath)
-
-	ExperimentTemplateTargetInputFilter_values = ExperimentTemplateTargetInputFilter.AddMember("values", _ExperimentTemplateTargetFilterValues)
-
-	_ExperimentTemplateTargetFilterInputList_member = _ExperimentTemplateTargetFilterInputList.AddMember("member", ExperimentTemplateTargetInputFilter)
-
-	_ExperimentTemplateTargetParameterMap_key = _ExperimentTemplateTargetParameterMap.AddMember("key", _ExperimentTemplateTargetParameterName)
-
-	_ExperimentTemplateTargetParameterMap_value = _ExperimentTemplateTargetParameterMap.AddMember("value", _ExperimentTemplateTargetParameterValue)
-
-	CreateExperimentTemplateTargetInput_resourceType = CreateExperimentTemplateTargetInput.AddMember("resourceType", _TargetResourceTypeId)
-
-	CreateExperimentTemplateTargetInput_resourceArns = CreateExperimentTemplateTargetInput.AddMember("resourceArns", _ResourceArnList)
-
-	CreateExperimentTemplateTargetInput_resourceTags = CreateExperimentTemplateTargetInput.AddMember("resourceTags", _TagMap)
-
-	CreateExperimentTemplateTargetInput_filters = CreateExperimentTemplateTargetInput.AddMember("filters", _ExperimentTemplateTargetFilterInputList)
-
-	CreateExperimentTemplateTargetInput_selectionMode = CreateExperimentTemplateTargetInput.AddMember("selectionMode", _ExperimentTemplateTargetSelectionMode)
-
-	CreateExperimentTemplateTargetInput_parameters = CreateExperimentTemplateTargetInput.AddMember("parameters", _ExperimentTemplateTargetParameterMap)
-
-	_CreateExperimentTemplateTargetInputMap_key = _CreateExperimentTemplateTargetInputMap.AddMember("key", _ExperimentTemplateTargetName)
-
-	_CreateExperimentTemplateTargetInputMap_value = _CreateExperimentTemplateTargetInputMap.AddMember("value", CreateExperimentTemplateTargetInput)
-
-	ExperimentStatus_pending = ExperimentStatus.AddMember("pending", smithyprelude.Unit)
-
-	ExperimentStatus_initiating = ExperimentStatus.AddMember("initiating", smithyprelude.Unit)
-
-	ExperimentStatus_running = ExperimentStatus.AddMember("running", smithyprelude.Unit)
-
-	ExperimentStatus_completed = ExperimentStatus.AddMember("completed", smithyprelude.Unit)
-
-	ExperimentStatus_stopping = ExperimentStatus.AddMember("stopping", smithyprelude.Unit)
-
-	ExperimentStatus_stopped = ExperimentStatus.AddMember("stopped", smithyprelude.Unit)
-
-	ExperimentStatus_failed = ExperimentStatus.AddMember("failed", smithyprelude.Unit)
-
-	ExperimentStatus_cancelled = ExperimentStatus.AddMember("cancelled", smithyprelude.Unit)
-
-	ExperimentError_accountId = ExperimentError.AddMember("accountId", _ExperimentErrorAccountId)
-
-	ExperimentError_code = ExperimentError.AddMember("code", _ExperimentErrorCode)
-
-	ExperimentError_location = ExperimentError.AddMember("location", _ExperimentErrorLocation)
-
-	ExperimentState_status = ExperimentState.AddMember("status", ExperimentStatus)
-
-	ExperimentState_reason = ExperimentState.AddMember("reason", _ExperimentStatusReason)
-
-	ExperimentState_error = ExperimentState.AddMember("error", ExperimentError)
-
-	_ExperimentTargetFilterValues_member = _ExperimentTargetFilterValues.AddMember("member", _ExperimentTargetFilterValue)
-
-	ExperimentTargetFilter_path = ExperimentTargetFilter.AddMember("path", _ExperimentTargetFilterPath)
-
-	ExperimentTargetFilter_values = ExperimentTargetFilter.AddMember("values", _ExperimentTargetFilterValues)
-
-	_ExperimentTargetFilterList_member = _ExperimentTargetFilterList.AddMember("member", ExperimentTargetFilter)
-
-	_ExperimentTargetParameterMap_key = _ExperimentTargetParameterMap.AddMember("key", _ExperimentTargetParameterName)
-
-	_ExperimentTargetParameterMap_value = _ExperimentTargetParameterMap.AddMember("value", _ExperimentTargetParameterValue)
-
-	ExperimentTarget_resourceType = ExperimentTarget.AddMember("resourceType", _TargetResourceTypeId)
-
-	ExperimentTarget_resourceArns = ExperimentTarget.AddMember("resourceArns", _ResourceArnList)
-
-	ExperimentTarget_resourceTags = ExperimentTarget.AddMember("resourceTags", _TagMap)
-
-	ExperimentTarget_filters = ExperimentTarget.AddMember("filters", _ExperimentTargetFilterList)
-
-	ExperimentTarget_selectionMode = ExperimentTarget.AddMember("selectionMode", _ExperimentTargetSelectionMode)
-
-	ExperimentTarget_parameters = ExperimentTarget.AddMember("parameters", _ExperimentTargetParameterMap)
-
-	_ExperimentTargetMap_key = _ExperimentTargetMap.AddMember("key", _ExperimentTargetName)
-
-	_ExperimentTargetMap_value = _ExperimentTargetMap.AddMember("value", ExperimentTarget)
-
-	_ExperimentActionParameterMap_key = _ExperimentActionParameterMap.AddMember("key", _ExperimentActionParameterName)
-
-	_ExperimentActionParameterMap_value = _ExperimentActionParameterMap.AddMember("value", _ExperimentActionParameter)
-
-	_ExperimentActionTargetMap_key = _ExperimentActionTargetMap.AddMember("key", _ExperimentActionTargetName)
-
-	_ExperimentActionTargetMap_value = _ExperimentActionTargetMap.AddMember("value", _ExperimentTargetName)
-
-	_ExperimentActionStartAfterList_member = _ExperimentActionStartAfterList.AddMember("member", _ExperimentActionStartAfter)
-
-	ExperimentActionStatus_pending = ExperimentActionStatus.AddMember("pending", smithyprelude.Unit)
-
-	ExperimentActionStatus_initiating = ExperimentActionStatus.AddMember("initiating", smithyprelude.Unit)
-
-	ExperimentActionStatus_running = ExperimentActionStatus.AddMember("running", smithyprelude.Unit)
-
-	ExperimentActionStatus_completed = ExperimentActionStatus.AddMember("completed", smithyprelude.Unit)
-
-	ExperimentActionStatus_cancelled = ExperimentActionStatus.AddMember("cancelled", smithyprelude.Unit)
-
-	ExperimentActionStatus_stopping = ExperimentActionStatus.AddMember("stopping", smithyprelude.Unit)
-
-	ExperimentActionStatus_stopped = ExperimentActionStatus.AddMember("stopped", smithyprelude.Unit)
-
-	ExperimentActionStatus_failed = ExperimentActionStatus.AddMember("failed", smithyprelude.Unit)
-
-	ExperimentActionStatus_skipped = ExperimentActionStatus.AddMember("skipped", smithyprelude.Unit)
-
-	ExperimentActionState_status = ExperimentActionState.AddMember("status", ExperimentActionStatus)
-
-	ExperimentActionState_reason = ExperimentActionState.AddMember("reason", _ExperimentActionStatusReason)
-
-	ExperimentAction_actionId = ExperimentAction.AddMember("actionId", _ActionId)
-
-	ExperimentAction_description = ExperimentAction.AddMember("description", _ExperimentActionDescription)
-
-	ExperimentAction_parameters = ExperimentAction.AddMember("parameters", _ExperimentActionParameterMap)
-
-	ExperimentAction_targets = ExperimentAction.AddMember("targets", _ExperimentActionTargetMap)
-
-	ExperimentAction_startAfter = ExperimentAction.AddMember("startAfter", _ExperimentActionStartAfterList)
-
-	ExperimentAction_state = ExperimentAction.AddMember("state", ExperimentActionState)
-
-	ExperimentAction_startTime = ExperimentAction.AddMember("startTime", _ExperimentActionStartTime)
-
-	ExperimentAction_endTime = ExperimentAction.AddMember("endTime", _ExperimentActionEndTime)
-
-	_ExperimentActionMap_key = _ExperimentActionMap.AddMember("key", _ExperimentActionName)
-
-	_ExperimentActionMap_value = _ExperimentActionMap.AddMember("value", ExperimentAction)
-
-	ExperimentStopCondition_source = ExperimentStopCondition.AddMember("source", _StopConditionSource)
-
-	ExperimentStopCondition_value = ExperimentStopCondition.AddMember("value", _StopConditionValue)
-
-	_ExperimentStopConditionList_member = _ExperimentStopConditionList.AddMember("member", ExperimentStopCondition)
-
-	ExperimentCloudWatchLogsLogConfiguration_logGroupArn = ExperimentCloudWatchLogsLogConfiguration.AddMember("logGroupArn", _CloudWatchLogGroupArn)
-
-	ExperimentS3LogConfiguration_bucketName = ExperimentS3LogConfiguration.AddMember("bucketName", _S3BucketName)
-
-	ExperimentS3LogConfiguration_prefix = ExperimentS3LogConfiguration.AddMember("prefix", _S3ObjectKey)
-
-	ExperimentLogConfiguration_cloudWatchLogsConfiguration = ExperimentLogConfiguration.AddMember("cloudWatchLogsConfiguration", ExperimentCloudWatchLogsLogConfiguration)
-
-	ExperimentLogConfiguration_s3Configuration = ExperimentLogConfiguration.AddMember("s3Configuration", ExperimentS3LogConfiguration)
-
-	ExperimentLogConfiguration_logSchemaVersion = ExperimentLogConfiguration.AddMember("logSchemaVersion", _LogSchemaVersion)
-
-	ExperimentOptions_accountTargeting = ExperimentOptions.AddMember("accountTargeting", AccountTargeting)
-
-	ExperimentOptions_emptyTargetResolutionMode = ExperimentOptions.AddMember("emptyTargetResolutionMode", EmptyTargetResolutionMode)
-
-	ExperimentOptions_actionsMode = ExperimentOptions.AddMember("actionsMode", ActionsMode)
-
-	ExperimentReportConfigurationOutputsS3Configuration_bucketName = ExperimentReportConfigurationOutputsS3Configuration.AddMember("bucketName", _S3BucketName)
-
-	ExperimentReportConfigurationOutputsS3Configuration_prefix = ExperimentReportConfigurationOutputsS3Configuration.AddMember("prefix", _ReportConfigurationS3OutputPrefix)
-
-	ExperimentReportConfigurationOutputs_s3Configuration = ExperimentReportConfigurationOutputs.AddMember("s3Configuration", ExperimentReportConfigurationOutputsS3Configuration)
-
-	ExperimentReportConfigurationCloudWatchDashboard_dashboardIdentifier = ExperimentReportConfigurationCloudWatchDashboard.AddMember("dashboardIdentifier", _ReportConfigurationCloudWatchDashboardIdentifier)
-
-	_ExperimentReportConfigurationCloudWatchDashboardList_member = _ExperimentReportConfigurationCloudWatchDashboardList.AddMember("member", ExperimentReportConfigurationCloudWatchDashboard)
-
-	ExperimentReportConfigurationDataSources_cloudWatchDashboards = ExperimentReportConfigurationDataSources.AddMember("cloudWatchDashboards", _ExperimentReportConfigurationCloudWatchDashboardList)
-
-	ExperimentReportConfiguration_outputs = ExperimentReportConfiguration.AddMember("outputs", ExperimentReportConfigurationOutputs)
-
-	ExperimentReportConfiguration_dataSources = ExperimentReportConfiguration.AddMember("dataSources", ExperimentReportConfigurationDataSources)
-
-	ExperimentReportConfiguration_preExperimentDuration = ExperimentReportConfiguration.AddMember("preExperimentDuration", _ReportConfigurationDuration)
-
-	ExperimentReportConfiguration_postExperimentDuration = ExperimentReportConfiguration.AddMember("postExperimentDuration", _ReportConfigurationDuration)
-
-	ExperimentReportStatus_pending = ExperimentReportStatus.AddMember("pending", smithyprelude.Unit)
-
-	ExperimentReportStatus_running = ExperimentReportStatus.AddMember("running", smithyprelude.Unit)
-
-	ExperimentReportStatus_completed = ExperimentReportStatus.AddMember("completed", smithyprelude.Unit)
-
-	ExperimentReportStatus_cancelled = ExperimentReportStatus.AddMember("cancelled", smithyprelude.Unit)
-
-	ExperimentReportStatus_failed = ExperimentReportStatus.AddMember("failed", smithyprelude.Unit)
-
-	ExperimentReportError_code = ExperimentReportError.AddMember("code", _ExperimentReportErrorCode)
-
-	ExperimentReportState_status = ExperimentReportState.AddMember("status", ExperimentReportStatus)
-
-	ExperimentReportState_reason = ExperimentReportState.AddMember("reason", _ExperimentReportReason)
-
-	ExperimentReportState_error = ExperimentReportState.AddMember("error", ExperimentReportError)
-
-	ExperimentReportS3Report_arn = ExperimentReportS3Report.AddMember("arn", _ExperimentReportS3ReportArn)
-
-	ExperimentReportS3Report_reportType = ExperimentReportS3Report.AddMember("reportType", _ExperimentReportS3ReportType)
-
-	_ExperimentReportS3ReportList_member = _ExperimentReportS3ReportList.AddMember("member", ExperimentReportS3Report)
-
-	ExperimentReport_state = ExperimentReport.AddMember("state", ExperimentReportState)
-
-	ExperimentReport_s3Reports = ExperimentReport.AddMember("s3Reports", _ExperimentReportS3ReportList)
-
-	Experiment_id = Experiment.AddMember("id", _ExperimentId)
-
-	Experiment_arn = Experiment.AddMember("arn", _ResourceArn)
-
-	Experiment_experimentTemplateId = Experiment.AddMember("experimentTemplateId", _ExperimentTemplateId)
-
-	Experiment_roleArn = Experiment.AddMember("roleArn", _RoleArn)
-
-	Experiment_state = Experiment.AddMember("state", ExperimentState)
-
-	Experiment_targets = Experiment.AddMember("targets", _ExperimentTargetMap)
-
-	Experiment_actions = Experiment.AddMember("actions", _ExperimentActionMap)
-
-	Experiment_stopConditions = Experiment.AddMember("stopConditions", _ExperimentStopConditionList)
-
-	Experiment_creationTime = Experiment.AddMember("creationTime", _CreationTime)
-
-	Experiment_startTime = Experiment.AddMember("startTime", _ExperimentStartTime)
-
-	Experiment_endTime = Experiment.AddMember("endTime", _ExperimentEndTime)
-
-	Experiment_tags = Experiment.AddMember("tags", _TagMap)
-
-	Experiment_logConfiguration = Experiment.AddMember("logConfiguration", ExperimentLogConfiguration)
-
-	Experiment_experimentOptions = Experiment.AddMember("experimentOptions", ExperimentOptions)
-
-	Experiment_targetAccountConfigurationsCount = Experiment.AddMember("targetAccountConfigurationsCount", _TargetAccountConfigurationsCount)
-
-	Experiment_experimentReportConfiguration = Experiment.AddMember("experimentReportConfiguration", ExperimentReportConfiguration)
-
-	Experiment_experimentReport = Experiment.AddMember("experimentReport", ExperimentReport)
-
-	ExperimentSummary_id = ExperimentSummary.AddMember("id", _ExperimentId)
-
-	ExperimentSummary_arn = ExperimentSummary.AddMember("arn", _ResourceArn)
-
-	ExperimentSummary_experimentTemplateId = ExperimentSummary.AddMember("experimentTemplateId", _ExperimentTemplateId)
-
-	ExperimentSummary_state = ExperimentSummary.AddMember("state", ExperimentState)
-
-	ExperimentSummary_creationTime = ExperimentSummary.AddMember("creationTime", _CreationTime)
-
-	ExperimentSummary_tags = ExperimentSummary.AddMember("tags", _TagMap)
-
-	ExperimentSummary_experimentOptions = ExperimentSummary.AddMember("experimentOptions", ExperimentOptions)
-
-	_ExperimentSummaryList_member = _ExperimentSummaryList.AddMember("member", ExperimentSummary)
-
-	ExperimentTargetAccountConfiguration_roleArn = ExperimentTargetAccountConfiguration.AddMember("roleArn", _RoleArn)
-
-	ExperimentTargetAccountConfiguration_accountId = ExperimentTargetAccountConfiguration.AddMember("accountId", _TargetAccountId)
-
-	ExperimentTargetAccountConfiguration_description = ExperimentTargetAccountConfiguration.AddMember("description", _TargetAccountConfigurationDescription)
-
-	ExperimentTargetAccountConfigurationSummary_roleArn = ExperimentTargetAccountConfigurationSummary.AddMember("roleArn", _RoleArn)
-
-	ExperimentTargetAccountConfigurationSummary_accountId = ExperimentTargetAccountConfigurationSummary.AddMember("accountId", _TargetAccountId)
-
-	ExperimentTargetAccountConfigurationSummary_description = ExperimentTargetAccountConfigurationSummary.AddMember("description", _TargetAccountConfigurationDescription)
-
-	_ExperimentTargetAccountConfigurationList_member = _ExperimentTargetAccountConfigurationList.AddMember("member", ExperimentTargetAccountConfigurationSummary)
-
-	ExperimentTemplateTargetFilter_path = ExperimentTemplateTargetFilter.AddMember("path", _ExperimentTemplateTargetFilterPath)
-
-	ExperimentTemplateTargetFilter_values = ExperimentTemplateTargetFilter.AddMember("values", _ExperimentTemplateTargetFilterValues)
-
-	_ExperimentTemplateTargetFilterList_member = _ExperimentTemplateTargetFilterList.AddMember("member", ExperimentTemplateTargetFilter)
-
-	ExperimentTemplateTarget_resourceType = ExperimentTemplateTarget.AddMember("resourceType", _TargetResourceTypeId)
-
-	ExperimentTemplateTarget_resourceArns = ExperimentTemplateTarget.AddMember("resourceArns", _ResourceArnList)
-
-	ExperimentTemplateTarget_resourceTags = ExperimentTemplateTarget.AddMember("resourceTags", _TagMap)
-
-	ExperimentTemplateTarget_filters = ExperimentTemplateTarget.AddMember("filters", _ExperimentTemplateTargetFilterList)
-
-	ExperimentTemplateTarget_selectionMode = ExperimentTemplateTarget.AddMember("selectionMode", _ExperimentTemplateTargetSelectionMode)
-
-	ExperimentTemplateTarget_parameters = ExperimentTemplateTarget.AddMember("parameters", _ExperimentTemplateTargetParameterMap)
-
-	_ExperimentTemplateTargetMap_key = _ExperimentTemplateTargetMap.AddMember("key", _ExperimentTemplateTargetName)
-
-	_ExperimentTemplateTargetMap_value = _ExperimentTemplateTargetMap.AddMember("value", ExperimentTemplateTarget)
-
-	ExperimentTemplateAction_actionId = ExperimentTemplateAction.AddMember("actionId", _ActionId)
-
-	ExperimentTemplateAction_description = ExperimentTemplateAction.AddMember("description", _ExperimentTemplateActionDescription)
-
-	ExperimentTemplateAction_parameters = ExperimentTemplateAction.AddMember("parameters", _ExperimentTemplateActionParameterMap)
-
-	ExperimentTemplateAction_targets = ExperimentTemplateAction.AddMember("targets", _ExperimentTemplateActionTargetMap)
-
-	ExperimentTemplateAction_startAfter = ExperimentTemplateAction.AddMember("startAfter", _ExperimentTemplateActionStartAfterList)
-
-	_ExperimentTemplateActionMap_key = _ExperimentTemplateActionMap.AddMember("key", _ExperimentTemplateActionName)
-
-	_ExperimentTemplateActionMap_value = _ExperimentTemplateActionMap.AddMember("value", ExperimentTemplateAction)
-
-	ExperimentTemplateStopCondition_source = ExperimentTemplateStopCondition.AddMember("source", _StopConditionSource)
-
-	ExperimentTemplateStopCondition_value = ExperimentTemplateStopCondition.AddMember("value", _StopConditionValue)
-
-	_ExperimentTemplateStopConditionList_member = _ExperimentTemplateStopConditionList.AddMember("member", ExperimentTemplateStopCondition)
-
-	ExperimentTemplateCloudWatchLogsLogConfiguration_logGroupArn = ExperimentTemplateCloudWatchLogsLogConfiguration.AddMember("logGroupArn", _CloudWatchLogGroupArn)
-
-	ExperimentTemplateS3LogConfiguration_bucketName = ExperimentTemplateS3LogConfiguration.AddMember("bucketName", _S3BucketName)
-
-	ExperimentTemplateS3LogConfiguration_prefix = ExperimentTemplateS3LogConfiguration.AddMember("prefix", _S3ObjectKey)
-
-	ExperimentTemplateLogConfiguration_cloudWatchLogsConfiguration = ExperimentTemplateLogConfiguration.AddMember("cloudWatchLogsConfiguration", ExperimentTemplateCloudWatchLogsLogConfiguration)
-
-	ExperimentTemplateLogConfiguration_s3Configuration = ExperimentTemplateLogConfiguration.AddMember("s3Configuration", ExperimentTemplateS3LogConfiguration)
-
-	ExperimentTemplateLogConfiguration_logSchemaVersion = ExperimentTemplateLogConfiguration.AddMember("logSchemaVersion", _LogSchemaVersion)
-
-	ExperimentTemplateExperimentOptions_accountTargeting = ExperimentTemplateExperimentOptions.AddMember("accountTargeting", AccountTargeting)
-
-	ExperimentTemplateExperimentOptions_emptyTargetResolutionMode = ExperimentTemplateExperimentOptions.AddMember("emptyTargetResolutionMode", EmptyTargetResolutionMode)
-
-	ReportConfigurationS3Output_bucketName = ReportConfigurationS3Output.AddMember("bucketName", _S3BucketName)
-
-	ReportConfigurationS3Output_prefix = ReportConfigurationS3Output.AddMember("prefix", _ReportConfigurationS3OutputPrefix)
-
-	ExperimentTemplateReportConfigurationOutputs_s3Configuration = ExperimentTemplateReportConfigurationOutputs.AddMember("s3Configuration", ReportConfigurationS3Output)
-
-	ExperimentTemplateReportConfigurationCloudWatchDashboard_dashboardIdentifier = ExperimentTemplateReportConfigurationCloudWatchDashboard.AddMember("dashboardIdentifier", _ReportConfigurationCloudWatchDashboardIdentifier)
-
-	_ExperimentTemplateReportConfigurationCloudWatchDashboardList_member = _ExperimentTemplateReportConfigurationCloudWatchDashboardList.AddMember("member", ExperimentTemplateReportConfigurationCloudWatchDashboard)
-
-	ExperimentTemplateReportConfigurationDataSources_cloudWatchDashboards = ExperimentTemplateReportConfigurationDataSources.AddMember("cloudWatchDashboards", _ExperimentTemplateReportConfigurationCloudWatchDashboardList)
-
-	ExperimentTemplateReportConfiguration_outputs = ExperimentTemplateReportConfiguration.AddMember("outputs", ExperimentTemplateReportConfigurationOutputs)
-
-	ExperimentTemplateReportConfiguration_dataSources = ExperimentTemplateReportConfiguration.AddMember("dataSources", ExperimentTemplateReportConfigurationDataSources)
-
-	ExperimentTemplateReportConfiguration_preExperimentDuration = ExperimentTemplateReportConfiguration.AddMember("preExperimentDuration", _ReportConfigurationDuration)
-
-	ExperimentTemplateReportConfiguration_postExperimentDuration = ExperimentTemplateReportConfiguration.AddMember("postExperimentDuration", _ReportConfigurationDuration)
-
-	ExperimentTemplate_id = ExperimentTemplate.AddMember("id", _ExperimentTemplateId)
-
-	ExperimentTemplate_arn = ExperimentTemplate.AddMember("arn", _ResourceArn)
-
-	ExperimentTemplate_description = ExperimentTemplate.AddMember("description", _ExperimentTemplateDescription)
-
-	ExperimentTemplate_targets = ExperimentTemplate.AddMember("targets", _ExperimentTemplateTargetMap)
-
-	ExperimentTemplate_actions = ExperimentTemplate.AddMember("actions", _ExperimentTemplateActionMap)
-
-	ExperimentTemplate_stopConditions = ExperimentTemplate.AddMember("stopConditions", _ExperimentTemplateStopConditionList)
-
-	ExperimentTemplate_creationTime = ExperimentTemplate.AddMember("creationTime", _CreationTime)
-
-	ExperimentTemplate_lastUpdateTime = ExperimentTemplate.AddMember("lastUpdateTime", _LastUpdateTime)
-
-	ExperimentTemplate_roleArn = ExperimentTemplate.AddMember("roleArn", _RoleArn)
-
-	ExperimentTemplate_tags = ExperimentTemplate.AddMember("tags", _TagMap)
-
-	ExperimentTemplate_logConfiguration = ExperimentTemplate.AddMember("logConfiguration", ExperimentTemplateLogConfiguration)
-
-	ExperimentTemplate_experimentOptions = ExperimentTemplate.AddMember("experimentOptions", ExperimentTemplateExperimentOptions)
-
-	ExperimentTemplate_targetAccountConfigurationsCount = ExperimentTemplate.AddMember("targetAccountConfigurationsCount", _TargetAccountConfigurationsCount)
-
-	ExperimentTemplate_experimentReportConfiguration = ExperimentTemplate.AddMember("experimentReportConfiguration", ExperimentTemplateReportConfiguration)
-
-	ExperimentTemplateSummary_id = ExperimentTemplateSummary.AddMember("id", _ExperimentTemplateId)
-
-	ExperimentTemplateSummary_arn = ExperimentTemplateSummary.AddMember("arn", _ResourceArn)
-
-	ExperimentTemplateSummary_description = ExperimentTemplateSummary.AddMember("description", _ExperimentTemplateDescription)
-
-	ExperimentTemplateSummary_creationTime = ExperimentTemplateSummary.AddMember("creationTime", _CreationTime)
-
-	ExperimentTemplateSummary_lastUpdateTime = ExperimentTemplateSummary.AddMember("lastUpdateTime", _LastUpdateTime)
-
-	ExperimentTemplateSummary_tags = ExperimentTemplateSummary.AddMember("tags", _TagMap)
-
-	_ExperimentTemplateSummaryList_member = _ExperimentTemplateSummaryList.AddMember("member", ExperimentTemplateSummary)
-
-	_TargetInformationMap_key = _TargetInformationMap.AddMember("key", _TargetInformationKey)
-
-	_TargetInformationMap_value = _TargetInformationMap.AddMember("value", _TargetInformationValue)
-
-	ResolvedTarget_resourceType = ResolvedTarget.AddMember("resourceType", _TargetResourceTypeId)
-
-	ResolvedTarget_targetName = ResolvedTarget.AddMember("targetName", _TargetName)
-
-	ResolvedTarget_targetInformation = ResolvedTarget.AddMember("targetInformation", _TargetInformationMap)
-
-	_ResolvedTargetList_member = _ResolvedTargetList.AddMember("member", ResolvedTarget)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ExceptionMessage)
-
-	SafetyLeverStatus_DISENGAGED = SafetyLeverStatus.AddMember("DISENGAGED", smithyprelude.Unit)
-
-	SafetyLeverStatus_ENGAGED = SafetyLeverStatus.AddMember("ENGAGED", smithyprelude.Unit)
-
-	SafetyLeverStatus_ENGAGING = SafetyLeverStatus.AddMember("ENGAGING", smithyprelude.Unit)
-
-	SafetyLeverState_status = SafetyLeverState.AddMember("status", SafetyLeverStatus)
-
-	SafetyLeverState_reason = SafetyLeverState.AddMember("reason", _SafetyLeverStatusReason)
-
-	SafetyLever_id = SafetyLever.AddMember("id", _SafetyLeverId)
-
-	SafetyLever_arn = SafetyLever.AddMember("arn", _ResourceArn)
-
-	SafetyLever_state = SafetyLever.AddMember("state", SafetyLeverState)
-
-	SafetyLeverStatusInput_DISENGAGED = SafetyLeverStatusInput.AddMember("DISENGAGED", smithyprelude.Unit)
-
-	SafetyLeverStatusInput_ENGAGED = SafetyLeverStatusInput.AddMember("ENGAGED", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ExceptionMessage)
-
-	StartExperimentExperimentOptionsInput_actionsMode = StartExperimentExperimentOptionsInput.AddMember("actionsMode", ActionsMode)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TargetAccountConfiguration_roleArn = TargetAccountConfiguration.AddMember("roleArn", _RoleArn)
-
-	TargetAccountConfiguration_accountId = TargetAccountConfiguration.AddMember("accountId", _TargetAccountId)
-
-	TargetAccountConfiguration_description = TargetAccountConfiguration.AddMember("description", _TargetAccountConfigurationDescription)
-
-	TargetAccountConfigurationSummary_roleArn = TargetAccountConfigurationSummary.AddMember("roleArn", _RoleArn)
-
-	TargetAccountConfigurationSummary_accountId = TargetAccountConfigurationSummary.AddMember("accountId", _TargetAccountId)
-
-	TargetAccountConfigurationSummary_description = TargetAccountConfigurationSummary.AddMember("description", _TargetAccountConfigurationDescription)
-
-	_TargetAccountConfigurationList_member = _TargetAccountConfigurationList.AddMember("member", TargetAccountConfigurationSummary)
-
-	TargetResourceTypeParameter_description = TargetResourceTypeParameter.AddMember("description", _TargetResourceTypeParameterDescription)
-
-	TargetResourceTypeParameter_required = TargetResourceTypeParameter.AddMember("required", _TargetResourceTypeParameterRequired)
-
-	_TargetResourceTypeParameterMap_key = _TargetResourceTypeParameterMap.AddMember("key", _TargetResourceTypeParameterName)
-
-	_TargetResourceTypeParameterMap_value = _TargetResourceTypeParameterMap.AddMember("value", TargetResourceTypeParameter)
-
-	TargetResourceType_resourceType = TargetResourceType.AddMember("resourceType", _TargetResourceTypeId)
-
-	TargetResourceType_description = TargetResourceType.AddMember("description", _TargetResourceTypeDescription)
-
-	TargetResourceType_parameters = TargetResourceType.AddMember("parameters", _TargetResourceTypeParameterMap)
-
-	TargetResourceTypeSummary_resourceType = TargetResourceTypeSummary.AddMember("resourceType", _TargetResourceTypeId)
-
-	TargetResourceTypeSummary_description = TargetResourceTypeSummary.AddMember("description", _TargetResourceTypeDescription)
-
-	_TargetResourceTypeSummaryList_member = _TargetResourceTypeSummaryList.AddMember("member", TargetResourceTypeSummary)
-
-	UpdateExperimentTemplateActionInputItem_actionId = UpdateExperimentTemplateActionInputItem.AddMember("actionId", _ActionId)
-
-	UpdateExperimentTemplateActionInputItem_description = UpdateExperimentTemplateActionInputItem.AddMember("description", _ExperimentTemplateActionDescription)
-
-	UpdateExperimentTemplateActionInputItem_parameters = UpdateExperimentTemplateActionInputItem.AddMember("parameters", _ExperimentTemplateActionParameterMap)
-
-	UpdateExperimentTemplateActionInputItem_targets = UpdateExperimentTemplateActionInputItem.AddMember("targets", _ExperimentTemplateActionTargetMap)
-
-	UpdateExperimentTemplateActionInputItem_startAfter = UpdateExperimentTemplateActionInputItem.AddMember("startAfter", _ExperimentTemplateActionStartAfterList)
-
-	_UpdateExperimentTemplateActionInputMap_key = _UpdateExperimentTemplateActionInputMap.AddMember("key", _ExperimentTemplateActionName)
-
-	_UpdateExperimentTemplateActionInputMap_value = _UpdateExperimentTemplateActionInputMap.AddMember("value", UpdateExperimentTemplateActionInputItem)
-
-	UpdateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode = UpdateExperimentTemplateExperimentOptionsInput.AddMember("emptyTargetResolutionMode", EmptyTargetResolutionMode)
-
-	UpdateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration = UpdateExperimentTemplateLogConfigurationInput.AddMember("cloudWatchLogsConfiguration", ExperimentTemplateCloudWatchLogsLogConfigurationInput)
-
-	UpdateExperimentTemplateLogConfigurationInput_s3Configuration = UpdateExperimentTemplateLogConfigurationInput.AddMember("s3Configuration", ExperimentTemplateS3LogConfigurationInput)
-
-	UpdateExperimentTemplateLogConfigurationInput_logSchemaVersion = UpdateExperimentTemplateLogConfigurationInput.AddMember("logSchemaVersion", _LogSchemaVersion)
-
-	UpdateExperimentTemplateReportConfigurationInput_outputs = UpdateExperimentTemplateReportConfigurationInput.AddMember("outputs", ExperimentTemplateReportConfigurationOutputsInput)
-
-	UpdateExperimentTemplateReportConfigurationInput_dataSources = UpdateExperimentTemplateReportConfigurationInput.AddMember("dataSources", ExperimentTemplateReportConfigurationDataSourcesInput)
-
-	UpdateExperimentTemplateReportConfigurationInput_preExperimentDuration = UpdateExperimentTemplateReportConfigurationInput.AddMember("preExperimentDuration", _ReportConfigurationDuration)
-
-	UpdateExperimentTemplateReportConfigurationInput_postExperimentDuration = UpdateExperimentTemplateReportConfigurationInput.AddMember("postExperimentDuration", _ReportConfigurationDuration)
-
-	UpdateExperimentTemplateStopConditionInput_source = UpdateExperimentTemplateStopConditionInput.AddMember("source", _StopConditionSource)
-
-	UpdateExperimentTemplateStopConditionInput_value = UpdateExperimentTemplateStopConditionInput.AddMember("value", _StopConditionValue)
-
-	_UpdateExperimentTemplateStopConditionInputList_member = _UpdateExperimentTemplateStopConditionInputList.AddMember("member", UpdateExperimentTemplateStopConditionInput)
-
-	UpdateExperimentTemplateTargetInput_resourceType = UpdateExperimentTemplateTargetInput.AddMember("resourceType", _TargetResourceTypeId)
-
-	UpdateExperimentTemplateTargetInput_resourceArns = UpdateExperimentTemplateTargetInput.AddMember("resourceArns", _ResourceArnList)
-
-	UpdateExperimentTemplateTargetInput_resourceTags = UpdateExperimentTemplateTargetInput.AddMember("resourceTags", _TagMap)
-
-	UpdateExperimentTemplateTargetInput_filters = UpdateExperimentTemplateTargetInput.AddMember("filters", _ExperimentTemplateTargetFilterInputList)
-
-	UpdateExperimentTemplateTargetInput_selectionMode = UpdateExperimentTemplateTargetInput.AddMember("selectionMode", _ExperimentTemplateTargetSelectionMode)
-
-	UpdateExperimentTemplateTargetInput_parameters = UpdateExperimentTemplateTargetInput.AddMember("parameters", _ExperimentTemplateTargetParameterMap)
-
-	_UpdateExperimentTemplateTargetInputMap_key = _UpdateExperimentTemplateTargetInputMap.AddMember("key", _ExperimentTemplateTargetName)
-
-	_UpdateExperimentTemplateTargetInputMap_value = _UpdateExperimentTemplateTargetInputMap.AddMember("value", UpdateExperimentTemplateTargetInput)
-
-	UpdateSafetyLeverStateInput_status = UpdateSafetyLeverStateInput.AddMember("status", SafetyLeverStatusInput)
-
-	UpdateSafetyLeverStateInput_reason = UpdateSafetyLeverStateInput.AddMember("reason", _SafetyLeverStatusReason)
-
-	ValidationException_message = ValidationException.AddMember("message", _ExceptionMessage)
-
-	CreateExperimentTemplateRequest_clientToken = CreateExperimentTemplateRequest.AddMember("clientToken", _ClientToken)
-
-	CreateExperimentTemplateRequest_description = CreateExperimentTemplateRequest.AddMember("description", _ExperimentTemplateDescription)
-
-	CreateExperimentTemplateRequest_stopConditions = CreateExperimentTemplateRequest.AddMember("stopConditions", _CreateExperimentTemplateStopConditionInputList)
-
-	CreateExperimentTemplateRequest_targets = CreateExperimentTemplateRequest.AddMember("targets", _CreateExperimentTemplateTargetInputMap)
-
-	CreateExperimentTemplateRequest_actions = CreateExperimentTemplateRequest.AddMember("actions", _CreateExperimentTemplateActionInputMap)
-
-	CreateExperimentTemplateRequest_roleArn = CreateExperimentTemplateRequest.AddMember("roleArn", _RoleArn)
-
-	CreateExperimentTemplateRequest_tags = CreateExperimentTemplateRequest.AddMember("tags", _TagMap)
-
-	CreateExperimentTemplateRequest_logConfiguration = CreateExperimentTemplateRequest.AddMember("logConfiguration", CreateExperimentTemplateLogConfigurationInput)
-
-	CreateExperimentTemplateRequest_experimentOptions = CreateExperimentTemplateRequest.AddMember("experimentOptions", CreateExperimentTemplateExperimentOptionsInput)
-
-	CreateExperimentTemplateRequest_experimentReportConfiguration = CreateExperimentTemplateRequest.AddMember("experimentReportConfiguration", CreateExperimentTemplateReportConfigurationInput)
-
-	CreateExperimentTemplateResponse_experimentTemplate = CreateExperimentTemplateResponse.AddMember("experimentTemplate", ExperimentTemplate)
-
-	CreateTargetAccountConfigurationRequest_clientToken = CreateTargetAccountConfigurationRequest.AddMember("clientToken", _ClientToken)
-
-	CreateTargetAccountConfigurationRequest_experimentTemplateId = CreateTargetAccountConfigurationRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	CreateTargetAccountConfigurationRequest_accountId = CreateTargetAccountConfigurationRequest.AddMember("accountId", _TargetAccountId, &smithytraits.HTTPLabel{})
-
-	CreateTargetAccountConfigurationRequest_roleArn = CreateTargetAccountConfigurationRequest.AddMember("roleArn", _RoleArn)
-
-	CreateTargetAccountConfigurationRequest_description = CreateTargetAccountConfigurationRequest.AddMember("description", _TargetAccountConfigurationDescription)
-
-	CreateTargetAccountConfigurationResponse_targetAccountConfiguration = CreateTargetAccountConfigurationResponse.AddMember("targetAccountConfiguration", TargetAccountConfiguration)
-
-	DeleteExperimentTemplateRequest_id = DeleteExperimentTemplateRequest.AddMember("id", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	DeleteExperimentTemplateResponse_experimentTemplate = DeleteExperimentTemplateResponse.AddMember("experimentTemplate", ExperimentTemplate)
-
-	DeleteTargetAccountConfigurationRequest_experimentTemplateId = DeleteTargetAccountConfigurationRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	DeleteTargetAccountConfigurationRequest_accountId = DeleteTargetAccountConfigurationRequest.AddMember("accountId", _TargetAccountId, &smithytraits.HTTPLabel{})
-
-	DeleteTargetAccountConfigurationResponse_targetAccountConfiguration = DeleteTargetAccountConfigurationResponse.AddMember("targetAccountConfiguration", TargetAccountConfiguration)
-
-	GetActionRequest_id = GetActionRequest.AddMember("id", _ActionId, &smithytraits.HTTPLabel{})
-
-	GetActionResponse_action = GetActionResponse.AddMember("action", Action)
-
-	GetExperimentRequest_id = GetExperimentRequest.AddMember("id", _ExperimentId, &smithytraits.HTTPLabel{})
-
-	GetExperimentResponse_experiment = GetExperimentResponse.AddMember("experiment", Experiment)
-
-	GetExperimentTargetAccountConfigurationRequest_experimentId = GetExperimentTargetAccountConfigurationRequest.AddMember("experimentId", _ExperimentId, &smithytraits.HTTPLabel{})
-
-	GetExperimentTargetAccountConfigurationRequest_accountId = GetExperimentTargetAccountConfigurationRequest.AddMember("accountId", _TargetAccountId, &smithytraits.HTTPLabel{})
-
-	GetExperimentTargetAccountConfigurationResponse_targetAccountConfiguration = GetExperimentTargetAccountConfigurationResponse.AddMember("targetAccountConfiguration", ExperimentTargetAccountConfiguration)
-
-	GetExperimentTemplateRequest_id = GetExperimentTemplateRequest.AddMember("id", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	GetExperimentTemplateResponse_experimentTemplate = GetExperimentTemplateResponse.AddMember("experimentTemplate", ExperimentTemplate)
-
-	GetSafetyLeverRequest_id = GetSafetyLeverRequest.AddMember("id", _SafetyLeverId, &smithytraits.HTTPLabel{})
-
-	GetSafetyLeverResponse_safetyLever = GetSafetyLeverResponse.AddMember("safetyLever", SafetyLever)
-
-	GetTargetAccountConfigurationRequest_experimentTemplateId = GetTargetAccountConfigurationRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	GetTargetAccountConfigurationRequest_accountId = GetTargetAccountConfigurationRequest.AddMember("accountId", _TargetAccountId, &smithytraits.HTTPLabel{})
-
-	GetTargetAccountConfigurationResponse_targetAccountConfiguration = GetTargetAccountConfigurationResponse.AddMember("targetAccountConfiguration", TargetAccountConfiguration)
-
-	GetTargetResourceTypeRequest_resourceType = GetTargetResourceTypeRequest.AddMember("resourceType", _TargetResourceTypeId, &smithytraits.HTTPLabel{})
-
-	GetTargetResourceTypeResponse_targetResourceType = GetTargetResourceTypeResponse.AddMember("targetResourceType", TargetResourceType)
-
-	ListActionsRequest_maxResults = ListActionsRequest.AddMember("maxResults", _ListActionsMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListActionsRequest_nextToken = ListActionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListActionsResponse_actions = ListActionsResponse.AddMember("actions", _ActionSummaryList)
-
-	ListActionsResponse_nextToken = ListActionsResponse.AddMember("nextToken", _NextToken)
-
-	ListExperimentResolvedTargetsRequest_experimentId = ListExperimentResolvedTargetsRequest.AddMember("experimentId", _ExperimentId, &smithytraits.HTTPLabel{})
-
-	ListExperimentResolvedTargetsRequest_maxResults = ListExperimentResolvedTargetsRequest.AddMember("maxResults", _ListExperimentResolvedTargetsMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExperimentResolvedTargetsRequest_nextToken = ListExperimentResolvedTargetsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExperimentResolvedTargetsRequest_targetName = ListExperimentResolvedTargetsRequest.AddMember("targetName", _TargetName, &smithytraits.HTTPQuery{Name: "targetName"})
-
-	ListExperimentResolvedTargetsResponse_resolvedTargets = ListExperimentResolvedTargetsResponse.AddMember("resolvedTargets", _ResolvedTargetList)
-
-	ListExperimentResolvedTargetsResponse_nextToken = ListExperimentResolvedTargetsResponse.AddMember("nextToken", _NextToken)
-
-	ListExperimentsRequest_maxResults = ListExperimentsRequest.AddMember("maxResults", _ListExperimentsMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExperimentsRequest_nextToken = ListExperimentsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExperimentsRequest_experimentTemplateId = ListExperimentsRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPQuery{Name: "experimentTemplateId"})
-
-	ListExperimentsResponse_experiments = ListExperimentsResponse.AddMember("experiments", _ExperimentSummaryList)
-
-	ListExperimentsResponse_nextToken = ListExperimentsResponse.AddMember("nextToken", _NextToken)
-
-	ListExperimentTargetAccountConfigurationsRequest_experimentId = ListExperimentTargetAccountConfigurationsRequest.AddMember("experimentId", _ExperimentId, &smithytraits.HTTPLabel{})
-
-	ListExperimentTargetAccountConfigurationsRequest_nextToken = ListExperimentTargetAccountConfigurationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExperimentTargetAccountConfigurationsResponse_targetAccountConfigurations = ListExperimentTargetAccountConfigurationsResponse.AddMember("targetAccountConfigurations", _ExperimentTargetAccountConfigurationList)
-
-	ListExperimentTargetAccountConfigurationsResponse_nextToken = ListExperimentTargetAccountConfigurationsResponse.AddMember("nextToken", _NextToken)
-
-	ListExperimentTemplatesRequest_maxResults = ListExperimentTemplatesRequest.AddMember("maxResults", _ListExperimentTemplatesMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExperimentTemplatesRequest_nextToken = ListExperimentTemplatesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExperimentTemplatesResponse_experimentTemplates = ListExperimentTemplatesResponse.AddMember("experimentTemplates", _ExperimentTemplateSummaryList)
-
-	ListExperimentTemplatesResponse_nextToken = ListExperimentTemplatesResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	ListTargetAccountConfigurationsRequest_experimentTemplateId = ListTargetAccountConfigurationsRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	ListTargetAccountConfigurationsRequest_maxResults = ListTargetAccountConfigurationsRequest.AddMember("maxResults", _ListTargetAccountConfigurationsMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTargetAccountConfigurationsRequest_nextToken = ListTargetAccountConfigurationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTargetAccountConfigurationsResponse_targetAccountConfigurations = ListTargetAccountConfigurationsResponse.AddMember("targetAccountConfigurations", _TargetAccountConfigurationList)
-
-	ListTargetAccountConfigurationsResponse_nextToken = ListTargetAccountConfigurationsResponse.AddMember("nextToken", _NextToken)
-
-	ListTargetResourceTypesRequest_maxResults = ListTargetResourceTypesRequest.AddMember("maxResults", _ListTargetResourceTypesMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTargetResourceTypesRequest_nextToken = ListTargetResourceTypesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTargetResourceTypesResponse_targetResourceTypes = ListTargetResourceTypesResponse.AddMember("targetResourceTypes", _TargetResourceTypeSummaryList)
-
-	ListTargetResourceTypesResponse_nextToken = ListTargetResourceTypesResponse.AddMember("nextToken", _NextToken)
-
-	StartExperimentRequest_clientToken = StartExperimentRequest.AddMember("clientToken", _ClientToken)
-
-	StartExperimentRequest_experimentTemplateId = StartExperimentRequest.AddMember("experimentTemplateId", _ExperimentTemplateId)
-
-	StartExperimentRequest_experimentOptions = StartExperimentRequest.AddMember("experimentOptions", StartExperimentExperimentOptionsInput)
-
-	StartExperimentRequest_tags = StartExperimentRequest.AddMember("tags", _TagMap)
-
-	StartExperimentResponse_experiment = StartExperimentResponse.AddMember("experiment", Experiment)
-
-	StopExperimentRequest_id = StopExperimentRequest.AddMember("id", _ExperimentId, &smithytraits.HTTPLabel{})
-
-	StopExperimentResponse_experiment = StopExperimentResponse.AddMember("experiment", Experiment)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateExperimentTemplateRequest_id = UpdateExperimentTemplateRequest.AddMember("id", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentTemplateRequest_description = UpdateExperimentTemplateRequest.AddMember("description", _ExperimentTemplateDescription)
-
-	UpdateExperimentTemplateRequest_stopConditions = UpdateExperimentTemplateRequest.AddMember("stopConditions", _UpdateExperimentTemplateStopConditionInputList)
-
-	UpdateExperimentTemplateRequest_targets = UpdateExperimentTemplateRequest.AddMember("targets", _UpdateExperimentTemplateTargetInputMap)
-
-	UpdateExperimentTemplateRequest_actions = UpdateExperimentTemplateRequest.AddMember("actions", _UpdateExperimentTemplateActionInputMap)
-
-	UpdateExperimentTemplateRequest_roleArn = UpdateExperimentTemplateRequest.AddMember("roleArn", _RoleArn)
-
-	UpdateExperimentTemplateRequest_logConfiguration = UpdateExperimentTemplateRequest.AddMember("logConfiguration", UpdateExperimentTemplateLogConfigurationInput)
-
-	UpdateExperimentTemplateRequest_experimentOptions = UpdateExperimentTemplateRequest.AddMember("experimentOptions", UpdateExperimentTemplateExperimentOptionsInput)
-
-	UpdateExperimentTemplateRequest_experimentReportConfiguration = UpdateExperimentTemplateRequest.AddMember("experimentReportConfiguration", UpdateExperimentTemplateReportConfigurationInput)
-
-	UpdateExperimentTemplateResponse_experimentTemplate = UpdateExperimentTemplateResponse.AddMember("experimentTemplate", ExperimentTemplate)
-
-	UpdateSafetyLeverStateRequest_id = UpdateSafetyLeverStateRequest.AddMember("id", _SafetyLeverId, &smithytraits.HTTPLabel{})
-
-	UpdateSafetyLeverStateRequest_state = UpdateSafetyLeverStateRequest.AddMember("state", UpdateSafetyLeverStateInput)
-
-	UpdateSafetyLeverStateResponse_safetyLever = UpdateSafetyLeverStateResponse.AddMember("safetyLever", SafetyLever)
-
-	UpdateTargetAccountConfigurationRequest_experimentTemplateId = UpdateTargetAccountConfigurationRequest.AddMember("experimentTemplateId", _ExperimentTemplateId, &smithytraits.HTTPLabel{})
-
-	UpdateTargetAccountConfigurationRequest_accountId = UpdateTargetAccountConfigurationRequest.AddMember("accountId", _TargetAccountId, &smithytraits.HTTPLabel{})
-
-	UpdateTargetAccountConfigurationRequest_roleArn = UpdateTargetAccountConfigurationRequest.AddMember("roleArn", _RoleArn)
-
-	UpdateTargetAccountConfigurationRequest_description = UpdateTargetAccountConfigurationRequest.AddMember("description", _TargetAccountConfigurationDescription)
-
-	UpdateTargetAccountConfigurationResponse_targetAccountConfiguration = UpdateTargetAccountConfigurationResponse.AddMember("targetAccountConfiguration", TargetAccountConfiguration)
-
+const ns = "com.amazonaws.fis"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eyOXo,
+	eP5FG,
+	evmIk,
+	e0U2o,
+	e2J0a,
+	eWqU3,
+	eZWAs,
+	eNrEB,
+	e6Hy0,
+	etQod,
+	eDHLg,
+	eYcsb,
+	egFsx,
+	eWuTG,
+	e1EJ6,
+	ePmv2,
+	eM9Sf,
+	ebRYd,
+	e2ZEV,
+	ePf0V,
+	eD1lu,
+	eTF9d,
+	edZFM,
+	ebOP5,
+	egE0m,
+	enStt,
+	en1Pk,
+	etLTC, efqUr, eVfhp,
+	ewjkT, eUUnN, ecPpp, epJNJ, e9cAB, emoN9, edtXD,
+	eIdra,
+	eGcjd,
+	e9juE, eDjnT, e3wlm,
+	ekKJj,
+	eD3Fd, etrDy, eNXfZ,
+	ee2O6,
+	e0xWh,
+	eECy5, eZKdO, egVVq,
+	edD25, eXiGM, enWKj, eWbjl, ej9XH, ej6I6,
+	ezonT, ena6q,
+	e8tcO, eEO2C,
+	ePPWs, e6qxZ, ev6zL,
+	eiGPj,
+	eMQq9,
+	enC7q,
+	erXRE, eXdI4,
+	e1CGR, eVNi5, eAKUI, elShs, eU5vG, eRs8V,
+	eeGuG, e3Wxc, eW6f5,
+	eKtMw, eqXDq, eVOZ0,
+	eW5MS, eUTDH, eSUfV, ew8a5,
+	evDVk, ee6Rc, eLhQU, eH8hP, eMgVP,
+	eKGqL, ek8xz, eXY5E,
+	edRug, etkcp,
+	ekQJs, ejVlN, eLKBq, enzRk, e4XqF, eIxjO, e3Xkk,
+	e5ZcL, el7xA, efXFG,
+	ekn8Z,
+	eosMf, eTg6p, eoAK2,
+	e9iqi,
+	ecJ6d, eyItZ, eCQOo, eGddV, evLxn, eMHQD, eLeae, ehesc, eHyTb, esEFA, epm41, eLQ7D, epj2W, eCe68, enPus, esCE4, eZUF8, eoVqo,
+	eaV8g, eJZEX, e4LjO, eT51n, eLVjV, eabGU, eJy9w, ekyK1, e4SmF,
+	e0OCK,
+	eAIZA,
+	espA2, eReC9, e7Pko,
+	eqtxB,
+	efoqZ,
+	eBuuH, ecX4f, ecuJd,
+	eGVYy,
+	eEdS7,
+	eWGMh, eEvAU,
+	elj4Y,
+	ehfxF, eRupt, euVDS,
+	e4Zzp, eJuQg, exhqz, eB7PD, eim96, emn2v, eBZun, eWoaR, eP7fP, eLAyb,
+	elhBb,
+	eRzRQ, eM3uA, eIh1u,
+	eHMPt,
+	eDXEx, e2XeB,
+	eYPcY,
+	eAO61, eP5gJ, euVCk, ecRAa,
+	e3F1M,
+	eEmy1,
+	eqk4x,
+	eoV6S,
+	eRuSl, ejlex, enIyE, eM95H,
+	e58T6, eYg92, e2TIL, eeZOa,
+	e82GQ, edvN4, e9bQ9,
+	e0Izc, eCeJc, eOZk4, eZYY5, e9uLP,
+	ehKcn, ebf7z,
+	ewiLu, eLFMP,
+	egkvb, e7DiD,
+	e1x7b, eTRwu,
+	efXms, eaSDi, emSl1,
+	eMCHR, eovwi,
+	eDqlG,
+	epRtz,
+	epEtv, eMsF6, e9OLs,
+	eqf0k,
+	eXETS, ez3za,
+	epSMl,
+	eDPTj, eRNRg, eVCPr, eu1Yk,
+	eqTAp, e24Ql, e1iW3, e8oKE, ebH3K, eDsfV,
+	eutRN, eL4Rn, eEK4l,
+	elrJZ,
+	esLbE, ezMAN, eRWgc, ejvuT,
+	eX0aa, eoyZc, eqnox, eArZs, eEHLi, eVlKZ, eJwEB, eXXmH, eTQvr,
+	e45AO,
+	eCKSW, eFIL3, evdQt,
+	ecQKb, e5ZaO,
+	eYQXy, eMKyq, eD258, eJG9t, eJT0r, e9NXj, eeFgW, eoHpB,
+	eYRVU, e7U9P,
+	e3ETK, e9Uoe, eCHBM, eQ2jv, eSXY8, ePTg3, eS199,
+	etKS9, evGmi, ecPVj, e2AjX,
+	e3VR9, eecmK,
+	ejBXU, eE0uH, eSW02, er9gv,
+	esmOA, epHC5, ejwBa,
+	etIT4, e2RcP,
+	eHms7,
+	e4At7,
+	egfy0, e22Mi,
+	eSjiN, efJ3L, eHRsm,
+	eXCYu,
+	eNWjD, eAQz4, e2JxH,
+	enH3p,
+	e2iTz,
+	e4FuX,
+	ez9RK, e9ZlU, eB4hh, eRls4, ey6Xs, eG6Ci, eByG4, eBdFQ, ewV65, evK2k, exjgr, eqICY, e0qaD, eJ82j, e8BN5,
+	e2d3J, euWqg, eI5NE, ejJKP, eHbGV, e5sGa,
+	ezXtx,
+	eXeTZ, eLzVJ, eCJqs,
+	eMqVa,
+	eUSZn,
+	eFKd1, eyoio, e5kQV,
+	eLimn,
+	ekEjg,
+	e58Xy, exL7d,
+	ewRLT, eNF4p, eDEWA,
+	exGCf,
+	e0xFR, egQNL,
+	eoKNz, eUd2f,
+	e3Foj,
+	e7ii2, ea1Zf, e7Ceh,
+	epaJU,
+	e6mUz, eVY9b, eL44t, eHS3F,
+	eXqvJ, eNBwD, eLoLk, eBiqy, e31sN,
+	e5dM2, erwSF,
+	eaOTk, eI18v,
+	erFov, eBeNf,
+	eopCL, e7UPY,
+	eH9UI, eBh6Y,
+	e2Uz1, emeOC,
+	e0KiI, eeqPw, enLI8,
+	eLS1b, eS2pS, ePnN0,
+	eQhzG, eCZe0, eoYQx,
+	emEjL, ev2QN,
+	ew5cV, eIHSW, eNJFD, eyt1m, eLjDJ, elTLI, e03x2,
+	eTT7G, e1lZB,
+	e5v2X, eSd9m, eXVLc, ejTrd, eyIgX, eZcCa, efpu1,
+	eTeHw, e7sxj, eZFku,
+	eN1nX, eFcg7,
+	eoUB7, elQjf,
+	eha29,
+	eGYjb,
+	eUUA7, eAZVQ,
+	eyXSp, etTu5, ecGZA,
+	e3lJI, eH6db, eZIk8,
+	edPeF,
+	exA2D, eLvi6, emHX1,
+	eLfQh,
+	eX8Ii,
+	eC00B,
+	eDRzQ,
+	esZjc,
+	e2rV7,
+	eggjF,
+	eGOnz,
+	ezW62,
+	eB8Qh,
+	e9NZX,
+	eEW8R,
+	eM5ZS,
+	eqUUp, eZUK1,
+	eNbsw, ehr5j,
+	e8mPt,
+	ee6bL, eEced, ejZfd,
+	e0cod, eL0xN, eJEwC,
+	ecYgl,
+	eU3tD, eelRd, eCaAJ, e6ya0,
+	eX1m8, eZf6o,
+	eL3Ec,
+	e2wrj, el0QT,
+	evunP, ezfzD,
+	eRsV6,
+	eoY9E,
+	eTKO7,
+	eOUaQ, esdhF, el5mS, ePrYP,
+	e7bw3,
+	e1BZe, ereuM, e8Z8x,
+	ec2v0, encFD, eVBvL, eWY7v,
+	eiVpe, ei8dF, enLDc,
+	enu0O,
+	e0a0b, eqpX5,
+	e0tDR, eMF70,
+	ewWIU,
+	e9Jyf,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	ejKGO, eY04u, exdFg, eJe5L,
+	eSh2p,
+	eX5k4, eySEE,
+	eR8C7,
+	ex76t, eD5fL, ea6BA, eXJZv,
+	eJdUm,
+	eK7FQ,
+	eP5V6, em9f0, eefJh,
+	eWMAx,
+	eIqqO,
+	e5fKd, erdOu, erIcL, evqSw,
+	ekmed,
+	e5ywL,
+	eGBGf, edkFa, ehIoz,
+	edEll,
+	eDwSi, edOTJ, eV7gX,
+	eviwm,
+	eMG1X,
+	eFJl0, e1YL7, eNoZU,
+	ey2WV, e1tXd,
+	eO6ag, eiAXM, er4zv, e9whx, eAS8k, ei2HY,
+	ecYDx, e4WhP, eBLJd,
+	eMHOt, ek1Ks,
+	e8piK, ewtTi, ejJQY, emvvc,
+	eC69d, eRgcz, enP4r, e1U8f, e4bsp,
+	ePZgL, eFkIR, e9Edc,
+	eCsOV, eRq49,
+	eKKwD, er4an, eLoNX, erY2U, eP8Gv, efJTZ, e57oO,
+	e38IU, ePsjr, ekbu8,
+	eQiwG, ehhOl, e3DHn,
+	eOfYK, eCVAt,
+	eH4Cl, eZdXM, eG4WA, eonIt, ehj3C, ex3f6, egw0Z, ejdlY, er0vs, eplK4, eLmwI,
+	et7Ra, ekv9m,
+	ebIjj, eFHvC, eZ4Rj, eiQ4e, eAAN4, ej6oh,
+	eCUVD, eojRk,
+	eIxBx, eDqaf,
+	ePP4B, e1oNC,
+	e2ijv, epUYY, esCEb,
+	emFc4, elkW5,
+	eKTKs, eOce3,
+	eAiuX, egfe4,
+	eXhpI, ehuBJ,
+	eteQC, eT6ZW,
+	eN5mb, eQvXH, exs2d,
+	eg7sS, e1ZxK,
+	ex0hF, esaOW,
+	eatjY, et2hn,
+	ee9ou, eRFiM,
+	eY1uu, ehOQJ,
+	e90Zk, emSMl, ekD0m,
+	edU8f, eH6w9,
+	ew5X4, e2sKw,
+	eOmzx, eekBD,
+	eXtMB, eejS0, e1K53,
+	eB8Q6, emyQF, e7bik,
+	eOxBp, eOGIU, eQzP8, eEq0f, ezzjd,
+	ej0Ym, e1Eja, eP624,
+	eugQX, eWVtf, evrp9, eva8F,
+	ezI5p, eqfqM, eNZqi,
+	ecjxF, eNlrt, e2VaW,
+	eVmkD, ePaF7, e15s5,
+	eOHSu, eiRWX, e2tGH,
+	e9BFY, ebItX, eASci,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eQpR8, epZlM, e09Mu, e1MTM,
+	eyehZ, e4T6K, emrZB,
+	eB9hm, e9zms, eGLd6,
+	elXAH, eJO0p, eG8BH,
+	erVQ4, e4xLO, eYiIz, ekSZ7, eZWPM,
+	eX8wS, eRIPU,
+	eI3GM, ef1li,
+	eCQBt, eUSWW,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	ekgTb, eQnDz, ekAB4, eCLUi, eNt5C, e8EMi, eEoAY, eLMhX, e31bj, eWblv,
+	eyrPJ, eDkhE,
+	eRz2f, eMWrT, e1VA5,
+	e5DkC, eox5I,
+	efrdu, ew9Vb, eSGv2, e203L, eDnkU,
+	eAc6C, e56j7 smithy.SchemaExtensions
+
+var iyOXo = n("CreateExperimentTemplate")
+var iP5FG = n("CreateTargetAccountConfiguration")
+var ivmIk = n("DeleteExperimentTemplate")
+var i0U2o = n("DeleteTargetAccountConfiguration")
+var i2J0a = n("GetAction")
+var iWqU3 = n("GetExperiment")
+var iZWAs = n("GetExperimentTargetAccountConfiguration")
+var iNrEB = n("GetExperimentTemplate")
+var i6Hy0 = n("GetSafetyLever")
+var itQod = n("GetTargetAccountConfiguration")
+var iDHLg = n("GetTargetResourceType")
+var iYcsb = n("ListActions")
+var igFsx = n("ListExperimentResolvedTargets")
+var iWuTG = n("ListExperiments")
+var i1EJ6 = n("ListExperimentTargetAccountConfigurations")
+var iPmv2 = n("ListExperimentTemplates")
+var iM9Sf = n("ListTagsForResource")
+var ibRYd = n("ListTargetAccountConfigurations")
+var i2ZEV = n("ListTargetResourceTypes")
+var iPf0V = n("StartExperiment")
+var iD1lu = n("StopExperiment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ibOP5 = n("UpdateExperimentTemplate")
+var igE0m = n("UpdateSafetyLeverState")
+var inStt = n("UpdateTargetAccountConfiguration")
+var in1Pk = n("FaultInjectionSimulator")
+var itLTC = n("AccountTargeting")
+var iwjkT = n("Action")
+var iIdra = n("ActionDescription")
+var iGcjd = n("ActionId")
+var i9juE = n("ActionParameter")
+var ikKJj = n("ActionParameterDescription")
+var iD3Fd = n("ActionParameterMap")
+var ie2O6 = n("ActionParameterName")
+var i0xWh = n("ActionParameterRequired")
+var iECy5 = n("ActionsMode")
+var idD25 = n("ActionSummary")
+var izonT = n("ActionSummaryList")
+var i8tcO = n("ActionTarget")
+var iPPWs = n("ActionTargetMap")
+var iiGPj = n("ActionTargetName")
+var iMQq9 = n("ClientToken")
+var inC7q = n("CloudWatchLogGroupArn")
+var irXRE = n("ConflictException")
+var i1CGR = n("CreateExperimentTemplateActionInput")
+var ieGuG = n("CreateExperimentTemplateActionInputMap")
+var iKtMw = n("CreateExperimentTemplateExperimentOptionsInput")
+var iW5MS = n("CreateExperimentTemplateLogConfigurationInput")
+var ivDVk = n("CreateExperimentTemplateReportConfigurationInput")
+var iKGqL = n("CreateExperimentTemplateStopConditionInput")
+var idRug = n("CreateExperimentTemplateStopConditionInputList")
+var ikQJs = n("CreateExperimentTemplateTargetInput")
+var i5ZcL = n("CreateExperimentTemplateTargetInputMap")
+var ikn8Z = n("CreationTime")
+var iosMf = n("EmptyTargetResolutionMode")
+var i9iqi = n("ExceptionMessage")
+var icJ6d = n("Experiment")
+var iaV8g = n("ExperimentAction")
+var i0OCK = n("ExperimentActionDescription")
+var iAIZA = n("ExperimentActionEndTime")
+var ispA2 = n("ExperimentActionMap")
+var iqtxB = n("ExperimentActionName")
+var ifoqZ = n("ExperimentActionParameter")
+var iBuuH = n("ExperimentActionParameterMap")
+var iGVYy = n("ExperimentActionParameterName")
+var iEdS7 = n("ExperimentActionStartAfter")
+var iWGMh = n("ExperimentActionStartAfterList")
+var ilj4Y = n("ExperimentActionStartTime")
+var ihfxF = n("ExperimentActionState")
+var i4Zzp = n("ExperimentActionStatus")
+var ilhBb = n("ExperimentActionStatusReason")
+var iRzRQ = n("ExperimentActionTargetMap")
+var iHMPt = n("ExperimentActionTargetName")
+var iDXEx = n("ExperimentCloudWatchLogsLogConfiguration")
+var iYPcY = n("ExperimentEndTime")
+var iAO61 = n("ExperimentError")
+var i3F1M = n("ExperimentErrorAccountId")
+var iEmy1 = n("ExperimentErrorCode")
+var iqk4x = n("ExperimentErrorLocation")
+var ioV6S = n("ExperimentId")
+var iRuSl = n("ExperimentLogConfiguration")
+var i58T6 = n("ExperimentOptions")
+var i82GQ = n("ExperimentReport")
+var i0Izc = n("ExperimentReportConfiguration")
+var ihKcn = n("ExperimentReportConfigurationCloudWatchDashboard")
+var iwiLu = n("ExperimentReportConfigurationCloudWatchDashboardList")
+var igkvb = n("ExperimentReportConfigurationDataSources")
+var i1x7b = n("ExperimentReportConfigurationOutputs")
+var ifXms = n("ExperimentReportConfigurationOutputsS3Configuration")
+var iMCHR = n("ExperimentReportError")
+var iDqlG = n("ExperimentReportErrorCode")
+var ipRtz = n("ExperimentReportReason")
+var ipEtv = n("ExperimentReportS3Report")
+var iqf0k = n("ExperimentReportS3ReportArn")
+var iXETS = n("ExperimentReportS3ReportList")
+var ipSMl = n("ExperimentReportS3ReportType")
+var iDPTj = n("ExperimentReportState")
+var iqTAp = n("ExperimentReportStatus")
+var iutRN = n("ExperimentS3LogConfiguration")
+var ilrJZ = n("ExperimentStartTime")
+var isLbE = n("ExperimentState")
+var iX0aa = n("ExperimentStatus")
+var i45AO = n("ExperimentStatusReason")
+var iCKSW = n("ExperimentStopCondition")
+var icQKb = n("ExperimentStopConditionList")
+var iYQXy = n("ExperimentSummary")
+var iYRVU = n("ExperimentSummaryList")
+var i3ETK = n("ExperimentTarget")
+var itKS9 = n("ExperimentTargetAccountConfiguration")
+var i3VR9 = n("ExperimentTargetAccountConfigurationList")
+var ijBXU = n("ExperimentTargetAccountConfigurationSummary")
+var ismOA = n("ExperimentTargetFilter")
+var itIT4 = n("ExperimentTargetFilterList")
+var iHms7 = n("ExperimentTargetFilterPath")
+var i4At7 = n("ExperimentTargetFilterValue")
+var igfy0 = n("ExperimentTargetFilterValues")
+var iSjiN = n("ExperimentTargetMap")
+var iXCYu = n("ExperimentTargetName")
+var iNWjD = n("ExperimentTargetParameterMap")
+var inH3p = n("ExperimentTargetParameterName")
+var i2iTz = n("ExperimentTargetParameterValue")
+var i4FuX = n("ExperimentTargetSelectionMode")
+var iz9RK = n("ExperimentTemplate")
+var i2d3J = n("ExperimentTemplateAction")
+var izXtx = n("ExperimentTemplateActionDescription")
+var iXeTZ = n("ExperimentTemplateActionMap")
+var iMqVa = n("ExperimentTemplateActionName")
+var iUSZn = n("ExperimentTemplateActionParameter")
+var iFKd1 = n("ExperimentTemplateActionParameterMap")
+var iLimn = n("ExperimentTemplateActionParameterName")
+var ikEjg = n("ExperimentTemplateActionStartAfter")
+var i58Xy = n("ExperimentTemplateActionStartAfterList")
+var iwRLT = n("ExperimentTemplateActionTargetMap")
+var ixGCf = n("ExperimentTemplateActionTargetName")
+var i0xFR = n("ExperimentTemplateCloudWatchLogsLogConfiguration")
+var ioKNz = n("ExperimentTemplateCloudWatchLogsLogConfigurationInput")
+var i3Foj = n("ExperimentTemplateDescription")
+var i7ii2 = n("ExperimentTemplateExperimentOptions")
+var ipaJU = n("ExperimentTemplateId")
+var i6mUz = n("ExperimentTemplateLogConfiguration")
+var iXqvJ = n("ExperimentTemplateReportConfiguration")
+var i5dM2 = n("ExperimentTemplateReportConfigurationCloudWatchDashboard")
+var iaOTk = n("ExperimentTemplateReportConfigurationCloudWatchDashboardList")
+var irFov = n("ExperimentTemplateReportConfigurationDataSources")
+var iopCL = n("ExperimentTemplateReportConfigurationDataSourcesInput")
+var iH9UI = n("ExperimentTemplateReportConfigurationOutputs")
+var i2Uz1 = n("ExperimentTemplateReportConfigurationOutputsInput")
+var i0KiI = n("ExperimentTemplateS3LogConfiguration")
+var iLS1b = n("ExperimentTemplateS3LogConfigurationInput")
+var iQhzG = n("ExperimentTemplateStopCondition")
+var imEjL = n("ExperimentTemplateStopConditionList")
+var iw5cV = n("ExperimentTemplateSummary")
+var iTT7G = n("ExperimentTemplateSummaryList")
+var i5v2X = n("ExperimentTemplateTarget")
+var iTeHw = n("ExperimentTemplateTargetFilter")
+var iN1nX = n("ExperimentTemplateTargetFilterInputList")
+var ioUB7 = n("ExperimentTemplateTargetFilterList")
+var iha29 = n("ExperimentTemplateTargetFilterPath")
+var iGYjb = n("ExperimentTemplateTargetFilterValue")
+var iUUA7 = n("ExperimentTemplateTargetFilterValues")
+var iyXSp = n("ExperimentTemplateTargetInputFilter")
+var i3lJI = n("ExperimentTemplateTargetMap")
+var idPeF = n("ExperimentTemplateTargetName")
+var ixA2D = n("ExperimentTemplateTargetParameterMap")
+var iLfQh = n("ExperimentTemplateTargetParameterName")
+var iX8Ii = n("ExperimentTemplateTargetParameterValue")
+var iC00B = n("ExperimentTemplateTargetSelectionMode")
+var iDRzQ = n("LastUpdateTime")
+var isZjc = n("ListActionsMaxResults")
+var i2rV7 = n("ListExperimentResolvedTargetsMaxResults")
+var iggjF = n("ListExperimentsMaxResults")
+var iGOnz = n("ListExperimentTemplatesMaxResults")
+var izW62 = n("ListTargetAccountConfigurationsMaxResults")
+var iB8Qh = n("ListTargetResourceTypesMaxResults")
+var i9NZX = n("LogSchemaVersion")
+var iEW8R = n("NextToken")
+var iM5ZS = n("ReportConfigurationCloudWatchDashboardIdentifier")
+var iqUUp = n("ReportConfigurationCloudWatchDashboardInput")
+var iNbsw = n("ReportConfigurationCloudWatchDashboardInputList")
+var i8mPt = n("ReportConfigurationDuration")
+var ie6bL = n("ReportConfigurationS3Output")
+var i0cod = n("ReportConfigurationS3OutputInput")
+var icYgl = n("ReportConfigurationS3OutputPrefix")
+var iU3tD = n("ResolvedTarget")
+var iX1m8 = n("ResolvedTargetList")
+var iL3Ec = n("ResourceArn")
+var i2wrj = n("ResourceArnList")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ioY9E = n("S3BucketName")
+var iTKO7 = n("S3ObjectKey")
+var iOUaQ = n("SafetyLever")
+var i7bw3 = n("SafetyLeverId")
+var i1BZe = n("SafetyLeverState")
+var ic2v0 = n("SafetyLeverStatus")
+var iiVpe = n("SafetyLeverStatusInput")
+var inu0O = n("SafetyLeverStatusReason")
+var i0a0b = n("ServiceQuotaExceededException")
+var i0tDR = n("StartExperimentExperimentOptionsInput")
+var iwWIU = n("StopConditionSource")
+var i9Jyf = n("StopConditionValue")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ijKGO = n("TargetAccountConfiguration")
+var iSh2p = n("TargetAccountConfigurationDescription")
+var iX5k4 = n("TargetAccountConfigurationList")
+var iR8C7 = n("TargetAccountConfigurationsCount")
+var ix76t = n("TargetAccountConfigurationSummary")
+var iJdUm = n("TargetAccountId")
+var iK7FQ = n("TargetInformationKey")
+var iP5V6 = n("TargetInformationMap")
+var iWMAx = n("TargetInformationValue")
+var iIqqO = n("TargetName")
+var i5fKd = n("TargetResourceType")
+var ikmed = n("TargetResourceTypeDescription")
+var i5ywL = n("TargetResourceTypeId")
+var iGBGf = n("TargetResourceTypeParameter")
+var idEll = n("TargetResourceTypeParameterDescription")
+var iDwSi = n("TargetResourceTypeParameterMap")
+var iviwm = n("TargetResourceTypeParameterName")
+var iMG1X = n("TargetResourceTypeParameterRequired")
+var iFJl0 = n("TargetResourceTypeSummary")
+var iy2WV = n("TargetResourceTypeSummaryList")
+var iO6ag = n("UpdateExperimentTemplateActionInputItem")
+var icYDx = n("UpdateExperimentTemplateActionInputMap")
+var iMHOt = n("UpdateExperimentTemplateExperimentOptionsInput")
+var i8piK = n("UpdateExperimentTemplateLogConfigurationInput")
+var iC69d = n("UpdateExperimentTemplateReportConfigurationInput")
+var iPZgL = n("UpdateExperimentTemplateStopConditionInput")
+var iCsOV = n("UpdateExperimentTemplateStopConditionInputList")
+var iKKwD = n("UpdateExperimentTemplateTargetInput")
+var i38IU = n("UpdateExperimentTemplateTargetInputMap")
+var iQiwG = n("UpdateSafetyLeverStateInput")
+var iOfYK = n("ValidationException")
+var iH4Cl = n("CreateExperimentTemplateRequest")
+var it7Ra = n("CreateExperimentTemplateResponse")
+var ibIjj = n("CreateTargetAccountConfigurationRequest")
+var iCUVD = n("CreateTargetAccountConfigurationResponse")
+var iIxBx = n("DeleteExperimentTemplateRequest")
+var iPP4B = n("DeleteExperimentTemplateResponse")
+var i2ijv = n("DeleteTargetAccountConfigurationRequest")
+var imFc4 = n("DeleteTargetAccountConfigurationResponse")
+var iKTKs = n("GetActionRequest")
+var iAiuX = n("GetActionResponse")
+var iXhpI = n("GetExperimentRequest")
+var iteQC = n("GetExperimentResponse")
+var iN5mb = n("GetExperimentTargetAccountConfigurationRequest")
+var ig7sS = n("GetExperimentTargetAccountConfigurationResponse")
+var ix0hF = n("GetExperimentTemplateRequest")
+var iatjY = n("GetExperimentTemplateResponse")
+var ie9ou = n("GetSafetyLeverRequest")
+var iY1uu = n("GetSafetyLeverResponse")
+var i90Zk = n("GetTargetAccountConfigurationRequest")
+var idU8f = n("GetTargetAccountConfigurationResponse")
+var iw5X4 = n("GetTargetResourceTypeRequest")
+var iOmzx = n("GetTargetResourceTypeResponse")
+var iXtMB = n("ListActionsRequest")
+var iB8Q6 = n("ListActionsResponse")
+var iOxBp = n("ListExperimentResolvedTargetsRequest")
+var ij0Ym = n("ListExperimentResolvedTargetsResponse")
+var iugQX = n("ListExperimentsRequest")
+var izI5p = n("ListExperimentsResponse")
+var icjxF = n("ListExperimentTargetAccountConfigurationsRequest")
+var iVmkD = n("ListExperimentTargetAccountConfigurationsResponse")
+var iOHSu = n("ListExperimentTemplatesRequest")
+var i9BFY = n("ListExperimentTemplatesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iQpR8 = n("ListTargetAccountConfigurationsRequest")
+var iyehZ = n("ListTargetAccountConfigurationsResponse")
+var iB9hm = n("ListTargetResourceTypesRequest")
+var ilXAH = n("ListTargetResourceTypesResponse")
+var irVQ4 = n("StartExperimentRequest")
+var iX8wS = n("StartExperimentResponse")
+var iI3GM = n("StopExperimentRequest")
+var iCQBt = n("StopExperimentResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ikgTb = n("UpdateExperimentTemplateRequest")
+var iyrPJ = n("UpdateExperimentTemplateResponse")
+var iRz2f = n("UpdateSafetyLeverStateRequest")
+var i5DkC = n("UpdateSafetyLeverStateResponse")
+var ifrdu = n("UpdateTargetAccountConfigurationRequest")
+var iAc6C = n("UpdateTargetAccountConfigurationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/experimentTemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/experimentTemplates/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/actions/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experiments/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experiments/{experimentId}/targetAccountConfigurations/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experimentTemplates/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/safetyLevers/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/targetResourceTypes/{resourceType}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/actions",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experiments/{experimentId}/resolvedTargets",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experiments",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experiments/{experimentId}/targetAccountConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experimentTemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/targetResourceTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/experiments",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/experiments/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/experimentTemplates/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/safetyLevers/{id}/state",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
+	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "targetName"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "experimentTemplateId"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mtLTC = l(&sfqUr, &sVfhp)
+var mwjkT = l(&sUUnN, &scPpp, &spJNJ, &s9cAB, &smoN9, &sdtXD)
+var m9juE = l(&sDjnT, &s3wlm)
+var mD3Fd = l(&strDy, &sNXfZ)
+var mECy5 = l(&sZKdO, &sgVVq)
+var mdD25 = l(&sXiGM, &snWKj, &sWbjl, &sj9XH, &sj6I6)
+var mzonT = l(&sna6q)
+var m8tcO = l(&sEO2C)
+var mPPWs = l(&s6qxZ, &sv6zL)
+var mrXRE = l(&sXdI4)
+var m1CGR = l(&sVNi5, &sAKUI, &slShs, &sU5vG, &sRs8V)
+var meGuG = l(&s3Wxc, &sW6f5)
+var mKtMw = l(&sqXDq, &sVOZ0)
+var mW5MS = l(&sUTDH, &sSUfV, &sw8a5)
+var mvDVk = l(&se6Rc, &sLhQU, &sH8hP, &sMgVP)
+var mKGqL = l(&sk8xz, &sXY5E)
+var mdRug = l(&stkcp)
+var mkQJs = l(&sjVlN, &sLKBq, &snzRk, &s4XqF, &sIxjO, &s3Xkk)
+var m5ZcL = l(&sl7xA, &sfXFG)
+var mosMf = l(&sTg6p, &soAK2)
+var mcJ6d = lh(&hcJ6d, &syItZ, &sCQOo, &sGddV, &svLxn, &sMHQD, &sLeae, &shesc, &sHyTb, &ssEFA, &spm41, &sLQ7D, &spj2W, &sCe68, &snPus, &ssCE4, &sZUF8, &soVqo)
+var maV8g = l(&sJZEX, &s4LjO, &sT51n, &sLVjV, &sabGU, &sJy9w, &skyK1, &s4SmF)
+var mspA2 = l(&sReC9, &s7Pko)
+var mBuuH = l(&scX4f, &scuJd)
+var mWGMh = l(&sEvAU)
+var mhfxF = l(&sRupt, &suVDS)
+var m4Zzp = lh(&h4Zzp, &sJuQg, &sxhqz, &sB7PD, &sim96, &smn2v, &sBZun, &sWoaR, &sP7fP, &sLAyb)
+var mRzRQ = l(&sM3uA, &sIh1u)
+var mDXEx = l(&s2XeB)
+var mAO61 = l(&sP5gJ, &suVCk, &scRAa)
+var mRuSl = l(&sjlex, &snIyE, &sM95H)
+var m58T6 = l(&sYg92, &s2TIL, &seZOa)
+var m82GQ = l(&sdvN4, &s9bQ9)
+var m0Izc = l(&sCeJc, &sOZk4, &sZYY5, &s9uLP)
+var mhKcn = l(&sbf7z)
+var mwiLu = l(&sLFMP)
+var mgkvb = l(&s7DiD)
+var m1x7b = l(&sTRwu)
+var mfXms = l(&saSDi, &smSl1)
+var mMCHR = l(&sovwi)
+var mpEtv = l(&sMsF6, &s9OLs)
+var mXETS = l(&sz3za)
+var mDPTj = l(&sRNRg, &sVCPr, &su1Yk)
+var mqTAp = l(&s24Ql, &s1iW3, &s8oKE, &sbH3K, &sDsfV)
+var mutRN = l(&sL4Rn, &sEK4l)
+var msLbE = l(&szMAN, &sRWgc, &sjvuT)
+var mX0aa = l(&soyZc, &sqnox, &sArZs, &sEHLi, &sVlKZ, &sJwEB, &sXXmH, &sTQvr)
+var mCKSW = l(&sFIL3, &svdQt)
+var mcQKb = l(&s5ZaO)
+var mYQXy = l(&sMKyq, &sD258, &sJG9t, &sJT0r, &s9NXj, &seFgW, &soHpB)
+var mYRVU = l(&s7U9P)
+var m3ETK = l(&s9Uoe, &sCHBM, &sQ2jv, &sSXY8, &sPTg3, &sS199)
+var mtKS9 = l(&svGmi, &scPVj, &s2AjX)
+var m3VR9 = l(&secmK)
+var mjBXU = l(&sE0uH, &sSW02, &sr9gv)
+var msmOA = l(&spHC5, &sjwBa)
+var mtIT4 = l(&s2RcP)
+var mgfy0 = l(&s22Mi)
+var mSjiN = l(&sfJ3L, &sHRsm)
+var mNWjD = l(&sAQz4, &s2JxH)
+var mz9RK = lh(&hz9RK, &s9ZlU, &sB4hh, &sRls4, &sy6Xs, &sG6Ci, &sByG4, &sBdFQ, &swV65, &svK2k, &sxjgr, &sqICY, &s0qaD, &sJ82j, &s8BN5)
+var m2d3J = l(&suWqg, &sI5NE, &sjJKP, &sHbGV, &s5sGa)
+var mXeTZ = l(&sLzVJ, &sCJqs)
+var mFKd1 = l(&syoio, &s5kQV)
+var m58Xy = l(&sxL7d)
+var mwRLT = l(&sNF4p, &sDEWA)
+var m0xFR = l(&sgQNL)
+var moKNz = l(&sUd2f)
+var m7ii2 = l(&sa1Zf, &s7Ceh)
+var m6mUz = l(&sVY9b, &sL44t, &sHS3F)
+var mXqvJ = l(&sNBwD, &sLoLk, &sBiqy, &s31sN)
+var m5dM2 = l(&srwSF)
+var maOTk = l(&sI18v)
+var mrFov = l(&sBeNf)
+var mopCL = l(&s7UPY)
+var mH9UI = l(&sBh6Y)
+var m2Uz1 = l(&smeOC)
+var m0KiI = l(&seqPw, &snLI8)
+var mLS1b = l(&sS2pS, &sPnN0)
+var mQhzG = l(&sCZe0, &soYQx)
+var mmEjL = l(&sv2QN)
+var mw5cV = l(&sIHSW, &sNJFD, &syt1m, &sLjDJ, &slTLI, &s03x2)
+var mTT7G = l(&s1lZB)
+var m5v2X = l(&sSd9m, &sXVLc, &sjTrd, &syIgX, &sZcCa, &sfpu1)
+var mTeHw = l(&s7sxj, &sZFku)
+var mN1nX = l(&sFcg7)
+var moUB7 = l(&slQjf)
+var mUUA7 = l(&sAZVQ)
+var myXSp = l(&stTu5, &scGZA)
+var m3lJI = l(&sH6db, &sZIk8)
+var mxA2D = l(&sLvi6, &smHX1)
+var mqUUp = l(&sZUK1)
+var mNbsw = l(&shr5j)
+var me6bL = l(&sEced, &sjZfd)
+var m0cod = l(&sL0xN, &sJEwC)
+var mU3tD = l(&selRd, &sCaAJ, &s6ya0)
+var mX1m8 = l(&sZf6o)
+var m2wrj = l(&sl0QT)
+var mvunP = l(&szfzD)
+var mOUaQ = l(&ssdhF, &sl5mS, &sPrYP)
+var m1BZe = l(&sreuM, &s8Z8x)
+var mc2v0 = l(&sncFD, &sVBvL, &sWY7v)
+var miVpe = l(&si8dF, &snLDc)
+var m0a0b = l(&sqpX5)
+var m0tDR = l(&sMF70)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mjKGO = l(&sY04u, &sxdFg, &sJe5L)
+var mX5k4 = l(&sySEE)
+var mx76t = l(&sD5fL, &sa6BA, &sXJZv)
+var mP5V6 = l(&sm9f0, &sefJh)
+var m5fKd = l(&srdOu, &srIcL, &svqSw)
+var mGBGf = l(&sdkFa, &shIoz)
+var mDwSi = l(&sdOTJ, &sV7gX)
+var mFJl0 = l(&s1YL7, &sNoZU)
+var my2WV = l(&s1tXd)
+var mO6ag = l(&siAXM, &sr4zv, &s9whx, &sAS8k, &si2HY)
+var mcYDx = l(&s4WhP, &sBLJd)
+var mMHOt = l(&sk1Ks)
+var m8piK = l(&swtTi, &sjJQY, &smvvc)
+var mC69d = l(&sRgcz, &snP4r, &s1U8f, &s4bsp)
+var mPZgL = l(&sFkIR, &s9Edc)
+var mCsOV = l(&sRq49)
+var mKKwD = l(&sr4an, &sLoNX, &srY2U, &sP8Gv, &sfJTZ, &s57oO)
+var m38IU = l(&sPsjr, &skbu8)
+var mQiwG = l(&shhOl, &s3DHn)
+var mOfYK = l(&sCVAt)
+var mH4Cl = lh(&hH4Cl, &sZdXM, &sG4WA, &sonIt, &shj3C, &sx3f6, &sgw0Z, &sjdlY, &sr0vs, &splK4, &sLmwI)
+var mt7Ra = l(&skv9m)
+var mbIjj = l(&sFHvC, &sZ4Rj, &siQ4e, &sAAN4, &sj6oh)
+var mCUVD = l(&sojRk)
+var mIxBx = l(&sDqaf)
+var mPP4B = l(&s1oNC)
+var m2ijv = l(&spUYY, &ssCEb)
+var mmFc4 = l(&slkW5)
+var mKTKs = l(&sOce3)
+var mAiuX = l(&sgfe4)
+var mXhpI = l(&shuBJ)
+var mteQC = l(&sT6ZW)
+var mN5mb = l(&sQvXH, &sxs2d)
+var mg7sS = l(&s1ZxK)
+var mx0hF = l(&ssaOW)
+var matjY = l(&st2hn)
+var me9ou = l(&sRFiM)
+var mY1uu = l(&shOQJ)
+var m90Zk = l(&smSMl, &skD0m)
+var mdU8f = l(&sH6w9)
+var mw5X4 = l(&s2sKw)
+var mOmzx = l(&sekBD)
+var mXtMB = l(&sejS0, &s1K53)
+var mB8Q6 = l(&smyQF, &s7bik)
+var mOxBp = l(&sOGIU, &sQzP8, &sEq0f, &szzjd)
+var mj0Ym = l(&s1Eja, &sP624)
+var mugQX = l(&sWVtf, &svrp9, &sva8F)
+var mzI5p = l(&sqfqM, &sNZqi)
+var mcjxF = l(&sNlrt, &s2VaW)
+var mVmkD = l(&sPaF7, &s15s5)
+var mOHSu = l(&siRWX, &s2tGH)
+var m9BFY = l(&sbItX, &sASci)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mQpR8 = l(&spZlM, &s09Mu, &s1MTM)
+var myehZ = l(&s4T6K, &smrZB)
+var mB9hm = l(&s9zms, &sGLd6)
+var mlXAH = l(&sJO0p, &sG8BH)
+var mrVQ4 = l(&s4xLO, &sYiIz, &skSZ7, &sZWPM)
+var mX8wS = l(&sRIPU)
+var mI3GM = l(&sf1li)
+var mCQBt = l(&sUSWW)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mkgTb = lh(&hkgTb, &sQnDz, &skAB4, &sCLUi, &sNt5C, &s8EMi, &sEoAY, &sLMhX, &s31bj, &sWblv)
+var myrPJ = l(&sDkhE)
+var mRz2f = l(&sMWrT, &s1VA5)
+var m5DkC = l(&sox5I)
+var mfrdu = l(&sw9Vb, &sSGv2, &s203L, &sDnkU)
+var mAc6C = l(&s56j7)
+
+var hcJ6d = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	13, 2, 0, 0, 0, 6, 9, 0, 0, 7, 0, 0, 0, 16, 14, 0, 12, 0, 0, 0, 1, 0, 0, 0,
+	0, 0, 0, 5, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 10, 0, 15, 17, 4, 0,
+}}
+var h4Zzp = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 9, 0, 4, 0, 0, 6, 0, 0, 0, 0, 5, 1, 0, 0, 0, 8, 0, 0,
+	0, 7, 0, 0, 3, 0, 0, 0,
+}}
+var hz9RK = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 1, 5, 13, 10, 0, 14, 0, 0, 0, 0, 0, 7, 0, 0, 12, 0, 4, 0, 0, 0, 0, 6, 0,
+	3, 0, 8, 9, 11, 0, 0, 0,
+}}
+var hH4Cl = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 5, 0, 7, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 4, 0, 0, 0, 0, 3, 0,
+	2, 0, 0, 6, 8, 0, 0, 0,
+}}
+var hkgTb = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 5, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 4, 0, 0, 0, 0, 3, 0,
+	2, 0, 0, 6, 7, 0, 0, 0,
+}}
+
+var syOXo = s(&iyOXo, nil, &t1, kO, &eyOXo)
+var sP5FG = s(&iP5FG, nil, &t2, kO, &eP5FG)
+var svmIk = s(&ivmIk, nil, &t3, kO, &evmIk)
+var s0U2o = s(&i0U2o, nil, &t4, kO, &e0U2o)
+var s2J0a = s(&i2J0a, nil, &t5, kO, &e2J0a)
+var sWqU3 = s(&iWqU3, nil, &t6, kO, &eWqU3)
+var sZWAs = s(&iZWAs, nil, &t7, kO, &eZWAs)
+var sNrEB = s(&iNrEB, nil, &t8, kO, &eNrEB)
+var s6Hy0 = s(&i6Hy0, nil, &t9, kO, &e6Hy0)
+var stQod = s(&itQod, nil, &t10, kO, &etQod)
+var sDHLg = s(&iDHLg, nil, &t11, kO, &eDHLg)
+var sYcsb = s(&iYcsb, nil, &t12, kO, &eYcsb)
+var sgFsx = s(&igFsx, nil, &t13, kO, &egFsx)
+var sWuTG = s(&iWuTG, nil, &t14, kO, &eWuTG)
+var s1EJ6 = s(&i1EJ6, nil, &t15, kO, &e1EJ6)
+var sPmv2 = s(&iPmv2, nil, &t16, kO, &ePmv2)
+var sM9Sf = s(&iM9Sf, nil, &t17, kO, &eM9Sf)
+var sbRYd = s(&ibRYd, nil, &t18, kO, &ebRYd)
+var s2ZEV = s(&i2ZEV, nil, &t19, kO, &e2ZEV)
+var sPf0V = s(&iPf0V, nil, &t20, kO, &ePf0V)
+var sD1lu = s(&iD1lu, nil, &t21, kO, &eD1lu)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t23, kO, &edZFM)
+var sbOP5 = s(&ibOP5, nil, &t24, kO, &ebOP5)
+var sgE0m = s(&igE0m, nil, &t25, kO, &egE0m)
+var snStt = s(&inStt, nil, &t26, kO, &enStt)
+var sn1Pk = s(&in1Pk, nil, nil, kV, &en1Pk)
+var stLTC = s(&itLTC, &mtLTC, nil, ke, &etLTC)
+var sfqUr = f("SINGLE_ACCOUNT", &pUnit, nil, nil, kT, &efqUr)
+var sVfhp = f("MULTI_ACCOUNT", &pUnit, nil, nil, kT, &eVfhp)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var sUUnN = f("id", &iGcjd, nil, nil, ks, &eUUnN)
+var scPpp = f("arn", &iL3Ec, nil, nil, ks, &ecPpp)
+var spJNJ = f("description", &iIdra, nil, nil, ks, &epJNJ)
+var s9cAB = f("parameters", &iD3Fd, &mD3Fd, nil, kM, &e9cAB)
+var smoN9 = f("targets", &iPPWs, &mPPWs, nil, kM, &emoN9)
+var sdtXD = f("tags", &i3suJ, &m3suJ, nil, kM, &edtXD)
+var sIdra = s(&iIdra, nil, nil, ks, &eIdra)
+var sGcjd = s(&iGcjd, nil, nil, ks, &eGcjd)
+var s9juE = s(&i9juE, &m9juE, nil, kT, &e9juE)
+var sDjnT = f("description", &ikKJj, nil, nil, ks, &eDjnT)
+var s3wlm = f("required", &i0xWh, nil, nil, kz, &e3wlm)
+var skKJj = s(&ikKJj, nil, nil, ks, &ekKJj)
+var sD3Fd = s(&iD3Fd, &mD3Fd, nil, kM, &eD3Fd)
+var strDy = f("key", &ie2O6, nil, nil, ks, &etrDy)
+var sNXfZ = f("value", &i9juE, &m9juE, nil, kT, &eNXfZ)
+var se2O6 = s(&ie2O6, nil, nil, ks, &ee2O6)
+var s0xWh = s(&i0xWh, nil, nil, kz, &e0xWh)
+var sECy5 = s(&iECy5, &mECy5, nil, ke, &eECy5)
+var sZKdO = f("SKIP_ALL", &pUnit, nil, nil, kT, &eZKdO)
+var sgVVq = f("RUN_ALL", &pUnit, nil, nil, kT, &egVVq)
+var sdD25 = s(&idD25, &mdD25, nil, kT, &edD25)
+var sXiGM = f("id", &iGcjd, nil, nil, ks, &eXiGM)
+var snWKj = f("arn", &iL3Ec, nil, nil, ks, &enWKj)
+var sWbjl = f("description", &iIdra, nil, nil, ks, &eWbjl)
+var sj9XH = f("targets", &iPPWs, &mPPWs, nil, kM, &ej9XH)
+var sj6I6 = f("tags", &i3suJ, &m3suJ, nil, kM, &ej6I6)
+var szonT = s(&izonT, &mzonT, nil, kL, &ezonT)
+var sna6q = f("member", &idD25, &mdD25, nil, kT, &ena6q)
+var s8tcO = s(&i8tcO, &m8tcO, nil, kT, &e8tcO)
+var sEO2C = f("resourceType", &i5ywL, nil, nil, ks, &eEO2C)
+var sPPWs = s(&iPPWs, &mPPWs, nil, kM, &ePPWs)
+var s6qxZ = f("key", &iiGPj, nil, nil, ks, &e6qxZ)
+var sv6zL = f("value", &i8tcO, &m8tcO, nil, kT, &ev6zL)
+var siGPj = s(&iiGPj, nil, nil, ks, &eiGPj)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var snC7q = s(&inC7q, nil, nil, ks, &enC7q)
+var srXRE = s(&irXRE, &mrXRE, &t27, kT, &erXRE)
+var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
+var s1CGR = s(&i1CGR, &m1CGR, nil, kT, &e1CGR)
+var sVNi5 = f("actionId", &iGcjd, nil, nil, ks, &eVNi5)
+var sAKUI = f("description", &izXtx, nil, nil, ks, &eAKUI)
+var slShs = f("parameters", &iFKd1, &mFKd1, nil, kM, &elShs)
+var sU5vG = f("targets", &iwRLT, &mwRLT, nil, kM, &eU5vG)
+var sRs8V = f("startAfter", &i58Xy, &m58Xy, nil, kL, &eRs8V)
+var seGuG = s(&ieGuG, &meGuG, nil, kM, &eeGuG)
+var s3Wxc = f("key", &iMqVa, nil, nil, ks, &e3Wxc)
+var sW6f5 = f("value", &i1CGR, &m1CGR, nil, kT, &eW6f5)
+var sKtMw = s(&iKtMw, &mKtMw, nil, kT, &eKtMw)
+var sqXDq = f("accountTargeting", &itLTC, &mtLTC, nil, ke, &eqXDq)
+var sVOZ0 = f("emptyTargetResolutionMode", &iosMf, &mosMf, nil, ke, &eVOZ0)
+var sW5MS = s(&iW5MS, &mW5MS, nil, kT, &eW5MS)
+var sUTDH = f("cloudWatchLogsConfiguration", &ioKNz, &moKNz, nil, kT, &eUTDH)
+var sSUfV = f("s3Configuration", &iLS1b, &mLS1b, nil, kT, &eSUfV)
+var sw8a5 = f("logSchemaVersion", &i9NZX, nil, nil, ki, &ew8a5)
+var svDVk = s(&ivDVk, &mvDVk, nil, kT, &evDVk)
+var se6Rc = f("outputs", &i2Uz1, &m2Uz1, nil, kT, &ee6Rc)
+var sLhQU = f("dataSources", &iopCL, &mopCL, nil, kT, &eLhQU)
+var sH8hP = f("preExperimentDuration", &i8mPt, nil, nil, ks, &eH8hP)
+var sMgVP = f("postExperimentDuration", &i8mPt, nil, nil, ks, &eMgVP)
+var sKGqL = s(&iKGqL, &mKGqL, nil, kT, &eKGqL)
+var sk8xz = f("source", &iwWIU, nil, nil, ks, &ek8xz)
+var sXY5E = f("value", &i9Jyf, nil, nil, ks, &eXY5E)
+var sdRug = s(&idRug, &mdRug, nil, kL, &edRug)
+var stkcp = f("member", &iKGqL, &mKGqL, nil, kT, &etkcp)
+var skQJs = s(&ikQJs, &mkQJs, nil, kT, &ekQJs)
+var sjVlN = f("resourceType", &i5ywL, nil, nil, ks, &ejVlN)
+var sLKBq = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eLKBq)
+var snzRk = f("resourceTags", &i3suJ, &m3suJ, nil, kM, &enzRk)
+var s4XqF = f("filters", &iN1nX, &mN1nX, nil, kL, &e4XqF)
+var sIxjO = f("selectionMode", &iC00B, nil, nil, ks, &eIxjO)
+var s3Xkk = f("parameters", &ixA2D, &mxA2D, nil, kM, &e3Xkk)
+var s5ZcL = s(&i5ZcL, &m5ZcL, nil, kM, &e5ZcL)
+var sl7xA = f("key", &idPeF, nil, nil, ks, &el7xA)
+var sfXFG = f("value", &ikQJs, &mkQJs, nil, kT, &efXFG)
+var skn8Z = s(&ikn8Z, nil, nil, kt, &ekn8Z)
+var sosMf = s(&iosMf, &mosMf, nil, ke, &eosMf)
+var sTg6p = f("FAIL", &pUnit, nil, nil, kT, &eTg6p)
+var soAK2 = f("SKIP", &pUnit, nil, nil, kT, &eoAK2)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var scJ6d = s(&icJ6d, &mcJ6d, nil, kT, &ecJ6d)
+var syItZ = f("id", &ioV6S, nil, nil, ks, &eyItZ)
+var sCQOo = f("arn", &iL3Ec, nil, nil, ks, &eCQOo)
+var sGddV = f("experimentTemplateId", &ipaJU, nil, nil, ks, &eGddV)
+var svLxn = f("roleArn", &iRsV6, nil, nil, ks, &evLxn)
+var sMHQD = f("state", &isLbE, &msLbE, nil, kT, &eMHQD)
+var sLeae = f("targets", &iSjiN, &mSjiN, nil, kM, &eLeae)
+var shesc = f("actions", &ispA2, &mspA2, nil, kM, &ehesc)
+var sHyTb = f("stopConditions", &icQKb, &mcQKb, nil, kL, &eHyTb)
+var ssEFA = f("creationTime", &ikn8Z, nil, nil, kt, &esEFA)
+var spm41 = f("startTime", &ilrJZ, nil, nil, kt, &epm41)
+var sLQ7D = f("endTime", &iYPcY, nil, nil, kt, &eLQ7D)
+var spj2W = f("tags", &i3suJ, &m3suJ, nil, kM, &epj2W)
+var sCe68 = f("logConfiguration", &iRuSl, &mRuSl, nil, kT, &eCe68)
+var snPus = f("experimentOptions", &i58T6, &m58T6, nil, kT, &enPus)
+var ssCE4 = f("targetAccountConfigurationsCount", &iR8C7, nil, nil, kl, &esCE4)
+var sZUF8 = f("experimentReportConfiguration", &i0Izc, &m0Izc, nil, kT, &eZUF8)
+var soVqo = f("experimentReport", &i82GQ, &m82GQ, nil, kT, &eoVqo)
+var saV8g = s(&iaV8g, &maV8g, nil, kT, &eaV8g)
+var sJZEX = f("actionId", &iGcjd, nil, nil, ks, &eJZEX)
+var s4LjO = f("description", &i0OCK, nil, nil, ks, &e4LjO)
+var sT51n = f("parameters", &iBuuH, &mBuuH, nil, kM, &eT51n)
+var sLVjV = f("targets", &iRzRQ, &mRzRQ, nil, kM, &eLVjV)
+var sabGU = f("startAfter", &iWGMh, &mWGMh, nil, kL, &eabGU)
+var sJy9w = f("state", &ihfxF, &mhfxF, nil, kT, &eJy9w)
+var skyK1 = f("startTime", &ilj4Y, nil, nil, kt, &ekyK1)
+var s4SmF = f("endTime", &iAIZA, nil, nil, kt, &e4SmF)
+var s0OCK = s(&i0OCK, nil, nil, ks, &e0OCK)
+var sAIZA = s(&iAIZA, nil, nil, kt, &eAIZA)
+var sspA2 = s(&ispA2, &mspA2, nil, kM, &espA2)
+var sReC9 = f("key", &iqtxB, nil, nil, ks, &eReC9)
+var s7Pko = f("value", &iaV8g, &maV8g, nil, kT, &e7Pko)
+var sqtxB = s(&iqtxB, nil, nil, ks, &eqtxB)
+var sfoqZ = s(&ifoqZ, nil, nil, ks, &efoqZ)
+var sBuuH = s(&iBuuH, &mBuuH, nil, kM, &eBuuH)
+var scX4f = f("key", &iGVYy, nil, nil, ks, &ecX4f)
+var scuJd = f("value", &ifoqZ, nil, nil, ks, &ecuJd)
+var sGVYy = s(&iGVYy, nil, nil, ks, &eGVYy)
+var sEdS7 = s(&iEdS7, nil, nil, ks, &eEdS7)
+var sWGMh = s(&iWGMh, &mWGMh, nil, kL, &eWGMh)
+var sEvAU = f("member", &iEdS7, nil, nil, ks, &eEvAU)
+var slj4Y = s(&ilj4Y, nil, nil, kt, &elj4Y)
+var shfxF = s(&ihfxF, &mhfxF, nil, kT, &ehfxF)
+var sRupt = f("status", &i4Zzp, &m4Zzp, nil, ke, &eRupt)
+var suVDS = f("reason", &ilhBb, nil, nil, ks, &euVDS)
+var s4Zzp = s(&i4Zzp, &m4Zzp, nil, ke, &e4Zzp)
+var sJuQg = f("pending", &pUnit, nil, nil, kT, &eJuQg)
+var sxhqz = f("initiating", &pUnit, nil, nil, kT, &exhqz)
+var sB7PD = f("running", &pUnit, nil, nil, kT, &eB7PD)
+var sim96 = f("completed", &pUnit, nil, nil, kT, &eim96)
+var smn2v = f("cancelled", &pUnit, nil, nil, kT, &emn2v)
+var sBZun = f("stopping", &pUnit, nil, nil, kT, &eBZun)
+var sWoaR = f("stopped", &pUnit, nil, nil, kT, &eWoaR)
+var sP7fP = f("failed", &pUnit, nil, nil, kT, &eP7fP)
+var sLAyb = f("skipped", &pUnit, nil, nil, kT, &eLAyb)
+var slhBb = s(&ilhBb, nil, nil, ks, &elhBb)
+var sRzRQ = s(&iRzRQ, &mRzRQ, nil, kM, &eRzRQ)
+var sM3uA = f("key", &iHMPt, nil, nil, ks, &eM3uA)
+var sIh1u = f("value", &iXCYu, nil, nil, ks, &eIh1u)
+var sHMPt = s(&iHMPt, nil, nil, ks, &eHMPt)
+var sDXEx = s(&iDXEx, &mDXEx, nil, kT, &eDXEx)
+var s2XeB = f("logGroupArn", &inC7q, nil, nil, ks, &e2XeB)
+var sYPcY = s(&iYPcY, nil, nil, kt, &eYPcY)
+var sAO61 = s(&iAO61, &mAO61, nil, kT, &eAO61)
+var sP5gJ = f("accountId", &i3F1M, nil, nil, ks, &eP5gJ)
+var suVCk = f("code", &iEmy1, nil, nil, ks, &euVCk)
+var scRAa = f("location", &iqk4x, nil, nil, ks, &ecRAa)
+var s3F1M = s(&i3F1M, nil, nil, ks, &e3F1M)
+var sEmy1 = s(&iEmy1, nil, nil, ks, &eEmy1)
+var sqk4x = s(&iqk4x, nil, nil, ks, &eqk4x)
+var soV6S = s(&ioV6S, nil, nil, ks, &eoV6S)
+var sRuSl = s(&iRuSl, &mRuSl, nil, kT, &eRuSl)
+var sjlex = f("cloudWatchLogsConfiguration", &iDXEx, &mDXEx, nil, kT, &ejlex)
+var snIyE = f("s3Configuration", &iutRN, &mutRN, nil, kT, &enIyE)
+var sM95H = f("logSchemaVersion", &i9NZX, nil, nil, ki, &eM95H)
+var s58T6 = s(&i58T6, &m58T6, nil, kT, &e58T6)
+var sYg92 = f("accountTargeting", &itLTC, &mtLTC, nil, ke, &eYg92)
+var s2TIL = f("emptyTargetResolutionMode", &iosMf, &mosMf, nil, ke, &e2TIL)
+var seZOa = f("actionsMode", &iECy5, &mECy5, nil, ke, &eeZOa)
+var s82GQ = s(&i82GQ, &m82GQ, nil, kT, &e82GQ)
+var sdvN4 = f("state", &iDPTj, &mDPTj, nil, kT, &edvN4)
+var s9bQ9 = f("s3Reports", &iXETS, &mXETS, nil, kL, &e9bQ9)
+var s0Izc = s(&i0Izc, &m0Izc, nil, kT, &e0Izc)
+var sCeJc = f("outputs", &i1x7b, &m1x7b, nil, kT, &eCeJc)
+var sOZk4 = f("dataSources", &igkvb, &mgkvb, nil, kT, &eOZk4)
+var sZYY5 = f("preExperimentDuration", &i8mPt, nil, nil, ks, &eZYY5)
+var s9uLP = f("postExperimentDuration", &i8mPt, nil, nil, ks, &e9uLP)
+var shKcn = s(&ihKcn, &mhKcn, nil, kT, &ehKcn)
+var sbf7z = f("dashboardIdentifier", &iM5ZS, nil, nil, ks, &ebf7z)
+var swiLu = s(&iwiLu, &mwiLu, nil, kL, &ewiLu)
+var sLFMP = f("member", &ihKcn, &mhKcn, nil, kT, &eLFMP)
+var sgkvb = s(&igkvb, &mgkvb, nil, kT, &egkvb)
+var s7DiD = f("cloudWatchDashboards", &iwiLu, &mwiLu, nil, kL, &e7DiD)
+var s1x7b = s(&i1x7b, &m1x7b, nil, kT, &e1x7b)
+var sTRwu = f("s3Configuration", &ifXms, &mfXms, nil, kT, &eTRwu)
+var sfXms = s(&ifXms, &mfXms, nil, kT, &efXms)
+var saSDi = f("bucketName", &ioY9E, nil, nil, ks, &eaSDi)
+var smSl1 = f("prefix", &icYgl, nil, nil, ks, &emSl1)
+var sMCHR = s(&iMCHR, &mMCHR, nil, kT, &eMCHR)
+var sovwi = f("code", &iDqlG, nil, nil, ks, &eovwi)
+var sDqlG = s(&iDqlG, nil, nil, ks, &eDqlG)
+var spRtz = s(&ipRtz, nil, nil, ks, &epRtz)
+var spEtv = s(&ipEtv, &mpEtv, nil, kT, &epEtv)
+var sMsF6 = f("arn", &iqf0k, nil, nil, ks, &eMsF6)
+var s9OLs = f("reportType", &ipSMl, nil, nil, ks, &e9OLs)
+var sqf0k = s(&iqf0k, nil, nil, ks, &eqf0k)
+var sXETS = s(&iXETS, &mXETS, nil, kL, &eXETS)
+var sz3za = f("member", &ipEtv, &mpEtv, nil, kT, &ez3za)
+var spSMl = s(&ipSMl, nil, nil, ks, &epSMl)
+var sDPTj = s(&iDPTj, &mDPTj, nil, kT, &eDPTj)
+var sRNRg = f("status", &iqTAp, &mqTAp, nil, ke, &eRNRg)
+var sVCPr = f("reason", &ipRtz, nil, nil, ks, &eVCPr)
+var su1Yk = f("error", &iMCHR, &mMCHR, nil, kT, &eu1Yk)
+var sqTAp = s(&iqTAp, &mqTAp, nil, ke, &eqTAp)
+var s24Ql = f("pending", &pUnit, nil, nil, kT, &e24Ql)
+var s1iW3 = f("running", &pUnit, nil, nil, kT, &e1iW3)
+var s8oKE = f("completed", &pUnit, nil, nil, kT, &e8oKE)
+var sbH3K = f("cancelled", &pUnit, nil, nil, kT, &ebH3K)
+var sDsfV = f("failed", &pUnit, nil, nil, kT, &eDsfV)
+var sutRN = s(&iutRN, &mutRN, nil, kT, &eutRN)
+var sL4Rn = f("bucketName", &ioY9E, nil, nil, ks, &eL4Rn)
+var sEK4l = f("prefix", &iTKO7, nil, nil, ks, &eEK4l)
+var slrJZ = s(&ilrJZ, nil, nil, kt, &elrJZ)
+var ssLbE = s(&isLbE, &msLbE, nil, kT, &esLbE)
+var szMAN = f("status", &iX0aa, &mX0aa, nil, ke, &ezMAN)
+var sRWgc = f("reason", &i45AO, nil, nil, ks, &eRWgc)
+var sjvuT = f("error", &iAO61, &mAO61, nil, kT, &ejvuT)
+var sX0aa = s(&iX0aa, &mX0aa, nil, ke, &eX0aa)
+var soyZc = f("pending", &pUnit, nil, nil, kT, &eoyZc)
+var sqnox = f("initiating", &pUnit, nil, nil, kT, &eqnox)
+var sArZs = f("running", &pUnit, nil, nil, kT, &eArZs)
+var sEHLi = f("completed", &pUnit, nil, nil, kT, &eEHLi)
+var sVlKZ = f("stopping", &pUnit, nil, nil, kT, &eVlKZ)
+var sJwEB = f("stopped", &pUnit, nil, nil, kT, &eJwEB)
+var sXXmH = f("failed", &pUnit, nil, nil, kT, &eXXmH)
+var sTQvr = f("cancelled", &pUnit, nil, nil, kT, &eTQvr)
+var s45AO = s(&i45AO, nil, nil, ks, &e45AO)
+var sCKSW = s(&iCKSW, &mCKSW, nil, kT, &eCKSW)
+var sFIL3 = f("source", &iwWIU, nil, nil, ks, &eFIL3)
+var svdQt = f("value", &i9Jyf, nil, nil, ks, &evdQt)
+var scQKb = s(&icQKb, &mcQKb, nil, kL, &ecQKb)
+var s5ZaO = f("member", &iCKSW, &mCKSW, nil, kT, &e5ZaO)
+var sYQXy = s(&iYQXy, &mYQXy, nil, kT, &eYQXy)
+var sMKyq = f("id", &ioV6S, nil, nil, ks, &eMKyq)
+var sD258 = f("arn", &iL3Ec, nil, nil, ks, &eD258)
+var sJG9t = f("experimentTemplateId", &ipaJU, nil, nil, ks, &eJG9t)
+var sJT0r = f("state", &isLbE, &msLbE, nil, kT, &eJT0r)
+var s9NXj = f("creationTime", &ikn8Z, nil, nil, kt, &e9NXj)
+var seFgW = f("tags", &i3suJ, &m3suJ, nil, kM, &eeFgW)
+var soHpB = f("experimentOptions", &i58T6, &m58T6, nil, kT, &eoHpB)
+var sYRVU = s(&iYRVU, &mYRVU, nil, kL, &eYRVU)
+var s7U9P = f("member", &iYQXy, &mYQXy, nil, kT, &e7U9P)
+var s3ETK = s(&i3ETK, &m3ETK, nil, kT, &e3ETK)
+var s9Uoe = f("resourceType", &i5ywL, nil, nil, ks, &e9Uoe)
+var sCHBM = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eCHBM)
+var sQ2jv = f("resourceTags", &i3suJ, &m3suJ, nil, kM, &eQ2jv)
+var sSXY8 = f("filters", &itIT4, &mtIT4, nil, kL, &eSXY8)
+var sPTg3 = f("selectionMode", &i4FuX, nil, nil, ks, &ePTg3)
+var sS199 = f("parameters", &iNWjD, &mNWjD, nil, kM, &eS199)
+var stKS9 = s(&itKS9, &mtKS9, nil, kT, &etKS9)
+var svGmi = f("roleArn", &iRsV6, nil, nil, ks, &evGmi)
+var scPVj = f("accountId", &iJdUm, nil, nil, ks, &ecPVj)
+var s2AjX = f("description", &iSh2p, nil, nil, ks, &e2AjX)
+var s3VR9 = s(&i3VR9, &m3VR9, nil, kL, &e3VR9)
+var secmK = f("member", &ijBXU, &mjBXU, nil, kT, &eecmK)
+var sjBXU = s(&ijBXU, &mjBXU, nil, kT, &ejBXU)
+var sE0uH = f("roleArn", &iRsV6, nil, nil, ks, &eE0uH)
+var sSW02 = f("accountId", &iJdUm, nil, nil, ks, &eSW02)
+var sr9gv = f("description", &iSh2p, nil, nil, ks, &er9gv)
+var ssmOA = s(&ismOA, &msmOA, nil, kT, &esmOA)
+var spHC5 = f("path", &iHms7, nil, nil, ks, &epHC5)
+var sjwBa = f("values", &igfy0, &mgfy0, nil, kL, &ejwBa)
+var stIT4 = s(&itIT4, &mtIT4, nil, kL, &etIT4)
+var s2RcP = f("member", &ismOA, &msmOA, nil, kT, &e2RcP)
+var sHms7 = s(&iHms7, nil, nil, ks, &eHms7)
+var s4At7 = s(&i4At7, nil, nil, ks, &e4At7)
+var sgfy0 = s(&igfy0, &mgfy0, nil, kL, &egfy0)
+var s22Mi = f("member", &i4At7, nil, nil, ks, &e22Mi)
+var sSjiN = s(&iSjiN, &mSjiN, nil, kM, &eSjiN)
+var sfJ3L = f("key", &iXCYu, nil, nil, ks, &efJ3L)
+var sHRsm = f("value", &i3ETK, &m3ETK, nil, kT, &eHRsm)
+var sXCYu = s(&iXCYu, nil, nil, ks, &eXCYu)
+var sNWjD = s(&iNWjD, &mNWjD, nil, kM, &eNWjD)
+var sAQz4 = f("key", &inH3p, nil, nil, ks, &eAQz4)
+var s2JxH = f("value", &i2iTz, nil, nil, ks, &e2JxH)
+var snH3p = s(&inH3p, nil, nil, ks, &enH3p)
+var s2iTz = s(&i2iTz, nil, nil, ks, &e2iTz)
+var s4FuX = s(&i4FuX, nil, nil, ks, &e4FuX)
+var sz9RK = s(&iz9RK, &mz9RK, nil, kT, &ez9RK)
+var s9ZlU = f("id", &ipaJU, nil, nil, ks, &e9ZlU)
+var sB4hh = f("arn", &iL3Ec, nil, nil, ks, &eB4hh)
+var sRls4 = f("description", &i3Foj, nil, nil, ks, &eRls4)
+var sy6Xs = f("targets", &i3lJI, &m3lJI, nil, kM, &ey6Xs)
+var sG6Ci = f("actions", &iXeTZ, &mXeTZ, nil, kM, &eG6Ci)
+var sByG4 = f("stopConditions", &imEjL, &mmEjL, nil, kL, &eByG4)
+var sBdFQ = f("creationTime", &ikn8Z, nil, nil, kt, &eBdFQ)
+var swV65 = f("lastUpdateTime", &iDRzQ, nil, nil, kt, &ewV65)
+var svK2k = f("roleArn", &iRsV6, nil, nil, ks, &evK2k)
+var sxjgr = f("tags", &i3suJ, &m3suJ, nil, kM, &exjgr)
+var sqICY = f("logConfiguration", &i6mUz, &m6mUz, nil, kT, &eqICY)
+var s0qaD = f("experimentOptions", &i7ii2, &m7ii2, nil, kT, &e0qaD)
+var sJ82j = f("targetAccountConfigurationsCount", &iR8C7, nil, nil, kl, &eJ82j)
+var s8BN5 = f("experimentReportConfiguration", &iXqvJ, &mXqvJ, nil, kT, &e8BN5)
+var s2d3J = s(&i2d3J, &m2d3J, nil, kT, &e2d3J)
+var suWqg = f("actionId", &iGcjd, nil, nil, ks, &euWqg)
+var sI5NE = f("description", &izXtx, nil, nil, ks, &eI5NE)
+var sjJKP = f("parameters", &iFKd1, &mFKd1, nil, kM, &ejJKP)
+var sHbGV = f("targets", &iwRLT, &mwRLT, nil, kM, &eHbGV)
+var s5sGa = f("startAfter", &i58Xy, &m58Xy, nil, kL, &e5sGa)
+var szXtx = s(&izXtx, nil, nil, ks, &ezXtx)
+var sXeTZ = s(&iXeTZ, &mXeTZ, nil, kM, &eXeTZ)
+var sLzVJ = f("key", &iMqVa, nil, nil, ks, &eLzVJ)
+var sCJqs = f("value", &i2d3J, &m2d3J, nil, kT, &eCJqs)
+var sMqVa = s(&iMqVa, nil, nil, ks, &eMqVa)
+var sUSZn = s(&iUSZn, nil, nil, ks, &eUSZn)
+var sFKd1 = s(&iFKd1, &mFKd1, nil, kM, &eFKd1)
+var syoio = f("key", &iLimn, nil, nil, ks, &eyoio)
+var s5kQV = f("value", &iUSZn, nil, nil, ks, &e5kQV)
+var sLimn = s(&iLimn, nil, nil, ks, &eLimn)
+var skEjg = s(&ikEjg, nil, nil, ks, &ekEjg)
+var s58Xy = s(&i58Xy, &m58Xy, nil, kL, &e58Xy)
+var sxL7d = f("member", &ikEjg, nil, nil, ks, &exL7d)
+var swRLT = s(&iwRLT, &mwRLT, nil, kM, &ewRLT)
+var sNF4p = f("key", &ixGCf, nil, nil, ks, &eNF4p)
+var sDEWA = f("value", &idPeF, nil, nil, ks, &eDEWA)
+var sxGCf = s(&ixGCf, nil, nil, ks, &exGCf)
+var s0xFR = s(&i0xFR, &m0xFR, nil, kT, &e0xFR)
+var sgQNL = f("logGroupArn", &inC7q, nil, nil, ks, &egQNL)
+var soKNz = s(&ioKNz, &moKNz, nil, kT, &eoKNz)
+var sUd2f = f("logGroupArn", &inC7q, nil, nil, ks, &eUd2f)
+var s3Foj = s(&i3Foj, nil, nil, ks, &e3Foj)
+var s7ii2 = s(&i7ii2, &m7ii2, nil, kT, &e7ii2)
+var sa1Zf = f("accountTargeting", &itLTC, &mtLTC, nil, ke, &ea1Zf)
+var s7Ceh = f("emptyTargetResolutionMode", &iosMf, &mosMf, nil, ke, &e7Ceh)
+var spaJU = s(&ipaJU, nil, nil, ks, &epaJU)
+var s6mUz = s(&i6mUz, &m6mUz, nil, kT, &e6mUz)
+var sVY9b = f("cloudWatchLogsConfiguration", &i0xFR, &m0xFR, nil, kT, &eVY9b)
+var sL44t = f("s3Configuration", &i0KiI, &m0KiI, nil, kT, &eL44t)
+var sHS3F = f("logSchemaVersion", &i9NZX, nil, nil, ki, &eHS3F)
+var sXqvJ = s(&iXqvJ, &mXqvJ, nil, kT, &eXqvJ)
+var sNBwD = f("outputs", &iH9UI, &mH9UI, nil, kT, &eNBwD)
+var sLoLk = f("dataSources", &irFov, &mrFov, nil, kT, &eLoLk)
+var sBiqy = f("preExperimentDuration", &i8mPt, nil, nil, ks, &eBiqy)
+var s31sN = f("postExperimentDuration", &i8mPt, nil, nil, ks, &e31sN)
+var s5dM2 = s(&i5dM2, &m5dM2, nil, kT, &e5dM2)
+var srwSF = f("dashboardIdentifier", &iM5ZS, nil, nil, ks, &erwSF)
+var saOTk = s(&iaOTk, &maOTk, nil, kL, &eaOTk)
+var sI18v = f("member", &i5dM2, &m5dM2, nil, kT, &eI18v)
+var srFov = s(&irFov, &mrFov, nil, kT, &erFov)
+var sBeNf = f("cloudWatchDashboards", &iaOTk, &maOTk, nil, kL, &eBeNf)
+var sopCL = s(&iopCL, &mopCL, nil, kT, &eopCL)
+var s7UPY = f("cloudWatchDashboards", &iNbsw, &mNbsw, nil, kL, &e7UPY)
+var sH9UI = s(&iH9UI, &mH9UI, nil, kT, &eH9UI)
+var sBh6Y = f("s3Configuration", &ie6bL, &me6bL, nil, kT, &eBh6Y)
+var s2Uz1 = s(&i2Uz1, &m2Uz1, nil, kT, &e2Uz1)
+var smeOC = f("s3Configuration", &i0cod, &m0cod, nil, kT, &emeOC)
+var s0KiI = s(&i0KiI, &m0KiI, nil, kT, &e0KiI)
+var seqPw = f("bucketName", &ioY9E, nil, nil, ks, &eeqPw)
+var snLI8 = f("prefix", &iTKO7, nil, nil, ks, &enLI8)
+var sLS1b = s(&iLS1b, &mLS1b, nil, kT, &eLS1b)
+var sS2pS = f("bucketName", &ioY9E, nil, nil, ks, &eS2pS)
+var sPnN0 = f("prefix", &iTKO7, nil, nil, ks, &ePnN0)
+var sQhzG = s(&iQhzG, &mQhzG, nil, kT, &eQhzG)
+var sCZe0 = f("source", &iwWIU, nil, nil, ks, &eCZe0)
+var soYQx = f("value", &i9Jyf, nil, nil, ks, &eoYQx)
+var smEjL = s(&imEjL, &mmEjL, nil, kL, &emEjL)
+var sv2QN = f("member", &iQhzG, &mQhzG, nil, kT, &ev2QN)
+var sw5cV = s(&iw5cV, &mw5cV, nil, kT, &ew5cV)
+var sIHSW = f("id", &ipaJU, nil, nil, ks, &eIHSW)
+var sNJFD = f("arn", &iL3Ec, nil, nil, ks, &eNJFD)
+var syt1m = f("description", &i3Foj, nil, nil, ks, &eyt1m)
+var sLjDJ = f("creationTime", &ikn8Z, nil, nil, kt, &eLjDJ)
+var slTLI = f("lastUpdateTime", &iDRzQ, nil, nil, kt, &elTLI)
+var s03x2 = f("tags", &i3suJ, &m3suJ, nil, kM, &e03x2)
+var sTT7G = s(&iTT7G, &mTT7G, nil, kL, &eTT7G)
+var s1lZB = f("member", &iw5cV, &mw5cV, nil, kT, &e1lZB)
+var s5v2X = s(&i5v2X, &m5v2X, nil, kT, &e5v2X)
+var sSd9m = f("resourceType", &i5ywL, nil, nil, ks, &eSd9m)
+var sXVLc = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eXVLc)
+var sjTrd = f("resourceTags", &i3suJ, &m3suJ, nil, kM, &ejTrd)
+var syIgX = f("filters", &ioUB7, &moUB7, nil, kL, &eyIgX)
+var sZcCa = f("selectionMode", &iC00B, nil, nil, ks, &eZcCa)
+var sfpu1 = f("parameters", &ixA2D, &mxA2D, nil, kM, &efpu1)
+var sTeHw = s(&iTeHw, &mTeHw, nil, kT, &eTeHw)
+var s7sxj = f("path", &iha29, nil, nil, ks, &e7sxj)
+var sZFku = f("values", &iUUA7, &mUUA7, nil, kL, &eZFku)
+var sN1nX = s(&iN1nX, &mN1nX, nil, kL, &eN1nX)
+var sFcg7 = f("member", &iyXSp, &myXSp, nil, kT, &eFcg7)
+var soUB7 = s(&ioUB7, &moUB7, nil, kL, &eoUB7)
+var slQjf = f("member", &iTeHw, &mTeHw, nil, kT, &elQjf)
+var sha29 = s(&iha29, nil, nil, ks, &eha29)
+var sGYjb = s(&iGYjb, nil, nil, ks, &eGYjb)
+var sUUA7 = s(&iUUA7, &mUUA7, nil, kL, &eUUA7)
+var sAZVQ = f("member", &iGYjb, nil, nil, ks, &eAZVQ)
+var syXSp = s(&iyXSp, &myXSp, nil, kT, &eyXSp)
+var stTu5 = f("path", &iha29, nil, nil, ks, &etTu5)
+var scGZA = f("values", &iUUA7, &mUUA7, nil, kL, &ecGZA)
+var s3lJI = s(&i3lJI, &m3lJI, nil, kM, &e3lJI)
+var sH6db = f("key", &idPeF, nil, nil, ks, &eH6db)
+var sZIk8 = f("value", &i5v2X, &m5v2X, nil, kT, &eZIk8)
+var sdPeF = s(&idPeF, nil, nil, ks, &edPeF)
+var sxA2D = s(&ixA2D, &mxA2D, nil, kM, &exA2D)
+var sLvi6 = f("key", &iLfQh, nil, nil, ks, &eLvi6)
+var smHX1 = f("value", &iX8Ii, nil, nil, ks, &emHX1)
+var sLfQh = s(&iLfQh, nil, nil, ks, &eLfQh)
+var sX8Ii = s(&iX8Ii, nil, nil, ks, &eX8Ii)
+var sC00B = s(&iC00B, nil, nil, ks, &eC00B)
+var sDRzQ = s(&iDRzQ, nil, nil, kt, &eDRzQ)
+var ssZjc = s(&isZjc, nil, nil, ki, &esZjc)
+var s2rV7 = s(&i2rV7, nil, nil, ki, &e2rV7)
+var sggjF = s(&iggjF, nil, nil, ki, &eggjF)
+var sGOnz = s(&iGOnz, nil, nil, ki, &eGOnz)
+var szW62 = s(&izW62, nil, nil, ki, &ezW62)
+var sB8Qh = s(&iB8Qh, nil, nil, ki, &eB8Qh)
+var s9NZX = s(&i9NZX, nil, nil, ki, &e9NZX)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sM5ZS = s(&iM5ZS, nil, nil, ks, &eM5ZS)
+var sqUUp = s(&iqUUp, &mqUUp, nil, kT, &eqUUp)
+var sZUK1 = f("dashboardIdentifier", &iM5ZS, nil, nil, ks, &eZUK1)
+var sNbsw = s(&iNbsw, &mNbsw, nil, kL, &eNbsw)
+var shr5j = f("member", &iqUUp, &mqUUp, nil, kT, &ehr5j)
+var s8mPt = s(&i8mPt, nil, nil, ks, &e8mPt)
+var se6bL = s(&ie6bL, &me6bL, nil, kT, &ee6bL)
+var sEced = f("bucketName", &ioY9E, nil, nil, ks, &eEced)
+var sjZfd = f("prefix", &icYgl, nil, nil, ks, &ejZfd)
+var s0cod = s(&i0cod, &m0cod, nil, kT, &e0cod)
+var sL0xN = f("bucketName", &ioY9E, nil, nil, ks, &eL0xN)
+var sJEwC = f("prefix", &icYgl, nil, nil, ks, &eJEwC)
+var scYgl = s(&icYgl, nil, nil, ks, &ecYgl)
+var sU3tD = s(&iU3tD, &mU3tD, nil, kT, &eU3tD)
+var selRd = f("resourceType", &i5ywL, nil, nil, ks, &eelRd)
+var sCaAJ = f("targetName", &iIqqO, nil, nil, ks, &eCaAJ)
+var s6ya0 = f("targetInformation", &iP5V6, &mP5V6, nil, kM, &e6ya0)
+var sX1m8 = s(&iX1m8, &mX1m8, nil, kL, &eX1m8)
+var sZf6o = f("member", &iU3tD, &mU3tD, nil, kT, &eZf6o)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iL3Ec, nil, nil, ks, &el0QT)
+var svunP = s(&ivunP, &mvunP, &t28, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var sOUaQ = s(&iOUaQ, &mOUaQ, nil, kT, &eOUaQ)
+var ssdhF = f("id", &i7bw3, nil, nil, ks, &esdhF)
+var sl5mS = f("arn", &iL3Ec, nil, nil, ks, &el5mS)
+var sPrYP = f("state", &i1BZe, &m1BZe, nil, kT, &ePrYP)
+var s7bw3 = s(&i7bw3, nil, nil, ks, &e7bw3)
+var s1BZe = s(&i1BZe, &m1BZe, nil, kT, &e1BZe)
+var sreuM = f("status", &ic2v0, &mc2v0, nil, ke, &ereuM)
+var s8Z8x = f("reason", &inu0O, nil, nil, ks, &e8Z8x)
+var sc2v0 = s(&ic2v0, &mc2v0, nil, ke, &ec2v0)
+var sncFD = f("DISENGAGED", &pUnit, nil, nil, kT, &encFD)
+var sVBvL = f("ENGAGED", &pUnit, nil, nil, kT, &eVBvL)
+var sWY7v = f("ENGAGING", &pUnit, nil, nil, kT, &eWY7v)
+var siVpe = s(&iiVpe, &miVpe, nil, ke, &eiVpe)
+var si8dF = f("DISENGAGED", &pUnit, nil, nil, kT, &ei8dF)
+var snLDc = f("ENGAGED", &pUnit, nil, nil, kT, &enLDc)
+var snu0O = s(&inu0O, nil, nil, ks, &enu0O)
+var s0a0b = s(&i0a0b, &m0a0b, &t29, kT, &e0a0b)
+var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
+var s0tDR = s(&i0tDR, &m0tDR, nil, kT, &e0tDR)
+var sMF70 = f("actionsMode", &iECy5, &mECy5, nil, ke, &eMF70)
+var swWIU = s(&iwWIU, nil, nil, ks, &ewWIU)
+var s9Jyf = s(&i9Jyf, nil, nil, ks, &e9Jyf)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sjKGO = s(&ijKGO, &mjKGO, nil, kT, &ejKGO)
+var sY04u = f("roleArn", &iRsV6, nil, nil, ks, &eY04u)
+var sxdFg = f("accountId", &iJdUm, nil, nil, ks, &exdFg)
+var sJe5L = f("description", &iSh2p, nil, nil, ks, &eJe5L)
+var sSh2p = s(&iSh2p, nil, nil, ks, &eSh2p)
+var sX5k4 = s(&iX5k4, &mX5k4, nil, kL, &eX5k4)
+var sySEE = f("member", &ix76t, &mx76t, nil, kT, &eySEE)
+var sR8C7 = s(&iR8C7, nil, nil, kl, &eR8C7)
+var sx76t = s(&ix76t, &mx76t, nil, kT, &ex76t)
+var sD5fL = f("roleArn", &iRsV6, nil, nil, ks, &eD5fL)
+var sa6BA = f("accountId", &iJdUm, nil, nil, ks, &ea6BA)
+var sXJZv = f("description", &iSh2p, nil, nil, ks, &eXJZv)
+var sJdUm = s(&iJdUm, nil, nil, ks, &eJdUm)
+var sK7FQ = s(&iK7FQ, nil, nil, ks, &eK7FQ)
+var sP5V6 = s(&iP5V6, &mP5V6, nil, kM, &eP5V6)
+var sm9f0 = f("key", &iK7FQ, nil, nil, ks, &em9f0)
+var sefJh = f("value", &iWMAx, nil, nil, ks, &eefJh)
+var sWMAx = s(&iWMAx, nil, nil, ks, &eWMAx)
+var sIqqO = s(&iIqqO, nil, nil, ks, &eIqqO)
+var s5fKd = s(&i5fKd, &m5fKd, nil, kT, &e5fKd)
+var srdOu = f("resourceType", &i5ywL, nil, nil, ks, &erdOu)
+var srIcL = f("description", &ikmed, nil, nil, ks, &erIcL)
+var svqSw = f("parameters", &iDwSi, &mDwSi, nil, kM, &evqSw)
+var skmed = s(&ikmed, nil, nil, ks, &ekmed)
+var s5ywL = s(&i5ywL, nil, nil, ks, &e5ywL)
+var sGBGf = s(&iGBGf, &mGBGf, nil, kT, &eGBGf)
+var sdkFa = f("description", &idEll, nil, nil, ks, &edkFa)
+var shIoz = f("required", &iMG1X, nil, nil, kz, &ehIoz)
+var sdEll = s(&idEll, nil, nil, ks, &edEll)
+var sDwSi = s(&iDwSi, &mDwSi, nil, kM, &eDwSi)
+var sdOTJ = f("key", &iviwm, nil, nil, ks, &edOTJ)
+var sV7gX = f("value", &iGBGf, &mGBGf, nil, kT, &eV7gX)
+var sviwm = s(&iviwm, nil, nil, ks, &eviwm)
+var sMG1X = s(&iMG1X, nil, nil, kz, &eMG1X)
+var sFJl0 = s(&iFJl0, &mFJl0, nil, kT, &eFJl0)
+var s1YL7 = f("resourceType", &i5ywL, nil, nil, ks, &e1YL7)
+var sNoZU = f("description", &ikmed, nil, nil, ks, &eNoZU)
+var sy2WV = s(&iy2WV, &my2WV, nil, kL, &ey2WV)
+var s1tXd = f("member", &iFJl0, &mFJl0, nil, kT, &e1tXd)
+var sO6ag = s(&iO6ag, &mO6ag, nil, kT, &eO6ag)
+var siAXM = f("actionId", &iGcjd, nil, nil, ks, &eiAXM)
+var sr4zv = f("description", &izXtx, nil, nil, ks, &er4zv)
+var s9whx = f("parameters", &iFKd1, &mFKd1, nil, kM, &e9whx)
+var sAS8k = f("targets", &iwRLT, &mwRLT, nil, kM, &eAS8k)
+var si2HY = f("startAfter", &i58Xy, &m58Xy, nil, kL, &ei2HY)
+var scYDx = s(&icYDx, &mcYDx, nil, kM, &ecYDx)
+var s4WhP = f("key", &iMqVa, nil, nil, ks, &e4WhP)
+var sBLJd = f("value", &iO6ag, &mO6ag, nil, kT, &eBLJd)
+var sMHOt = s(&iMHOt, &mMHOt, nil, kT, &eMHOt)
+var sk1Ks = f("emptyTargetResolutionMode", &iosMf, &mosMf, nil, ke, &ek1Ks)
+var s8piK = s(&i8piK, &m8piK, nil, kT, &e8piK)
+var swtTi = f("cloudWatchLogsConfiguration", &ioKNz, &moKNz, nil, kT, &ewtTi)
+var sjJQY = f("s3Configuration", &iLS1b, &mLS1b, nil, kT, &ejJQY)
+var smvvc = f("logSchemaVersion", &i9NZX, nil, nil, ki, &emvvc)
+var sC69d = s(&iC69d, &mC69d, nil, kT, &eC69d)
+var sRgcz = f("outputs", &i2Uz1, &m2Uz1, nil, kT, &eRgcz)
+var snP4r = f("dataSources", &iopCL, &mopCL, nil, kT, &enP4r)
+var s1U8f = f("preExperimentDuration", &i8mPt, nil, nil, ks, &e1U8f)
+var s4bsp = f("postExperimentDuration", &i8mPt, nil, nil, ks, &e4bsp)
+var sPZgL = s(&iPZgL, &mPZgL, nil, kT, &ePZgL)
+var sFkIR = f("source", &iwWIU, nil, nil, ks, &eFkIR)
+var s9Edc = f("value", &i9Jyf, nil, nil, ks, &e9Edc)
+var sCsOV = s(&iCsOV, &mCsOV, nil, kL, &eCsOV)
+var sRq49 = f("member", &iPZgL, &mPZgL, nil, kT, &eRq49)
+var sKKwD = s(&iKKwD, &mKKwD, nil, kT, &eKKwD)
+var sr4an = f("resourceType", &i5ywL, nil, nil, ks, &er4an)
+var sLoNX = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eLoNX)
+var srY2U = f("resourceTags", &i3suJ, &m3suJ, nil, kM, &erY2U)
+var sP8Gv = f("filters", &iN1nX, &mN1nX, nil, kL, &eP8Gv)
+var sfJTZ = f("selectionMode", &iC00B, nil, nil, ks, &efJTZ)
+var s57oO = f("parameters", &ixA2D, &mxA2D, nil, kM, &e57oO)
+var s38IU = s(&i38IU, &m38IU, nil, kM, &e38IU)
+var sPsjr = f("key", &idPeF, nil, nil, ks, &ePsjr)
+var skbu8 = f("value", &iKKwD, &mKKwD, nil, kT, &ekbu8)
+var sQiwG = s(&iQiwG, &mQiwG, nil, kT, &eQiwG)
+var shhOl = f("status", &iiVpe, &miVpe, nil, ke, &ehhOl)
+var s3DHn = f("reason", &inu0O, nil, nil, ks, &e3DHn)
+var sOfYK = s(&iOfYK, &mOfYK, &t30, kT, &eOfYK)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var sH4Cl = s(&iH4Cl, &mH4Cl, nil, kT, &eH4Cl)
+var sZdXM = f("clientToken", &iMQq9, nil, nil, ks, &eZdXM)
+var sG4WA = f("description", &i3Foj, nil, nil, ks, &eG4WA)
+var sonIt = f("stopConditions", &idRug, &mdRug, nil, kL, &eonIt)
+var shj3C = f("targets", &i5ZcL, &m5ZcL, nil, kM, &ehj3C)
+var sx3f6 = f("actions", &ieGuG, &meGuG, nil, kM, &ex3f6)
+var sgw0Z = f("roleArn", &iRsV6, nil, nil, ks, &egw0Z)
+var sjdlY = f("tags", &i3suJ, &m3suJ, nil, kM, &ejdlY)
+var sr0vs = f("logConfiguration", &iW5MS, &mW5MS, nil, kT, &er0vs)
+var splK4 = f("experimentOptions", &iKtMw, &mKtMw, nil, kT, &eplK4)
+var sLmwI = f("experimentReportConfiguration", &ivDVk, &mvDVk, nil, kT, &eLmwI)
+var st7Ra = s(&it7Ra, &mt7Ra, nil, kT, &et7Ra)
+var skv9m = f("experimentTemplate", &iz9RK, &mz9RK, nil, kT, &ekv9m)
+var sbIjj = s(&ibIjj, &mbIjj, nil, kT, &ebIjj)
+var sFHvC = f("clientToken", &iMQq9, nil, nil, ks, &eFHvC)
+var sZ4Rj = f("experimentTemplateId", &ipaJU, nil, &t31, ks, &eZ4Rj)
+var siQ4e = f("accountId", &iJdUm, nil, &t31, ks, &eiQ4e)
+var sAAN4 = f("roleArn", &iRsV6, nil, nil, ks, &eAAN4)
+var sj6oh = f("description", &iSh2p, nil, nil, ks, &ej6oh)
+var sCUVD = s(&iCUVD, &mCUVD, nil, kT, &eCUVD)
+var sojRk = f("targetAccountConfiguration", &ijKGO, &mjKGO, nil, kT, &eojRk)
+var sIxBx = s(&iIxBx, &mIxBx, nil, kT, &eIxBx)
+var sDqaf = f("id", &ipaJU, nil, &t31, ks, &eDqaf)
+var sPP4B = s(&iPP4B, &mPP4B, nil, kT, &ePP4B)
+var s1oNC = f("experimentTemplate", &iz9RK, &mz9RK, nil, kT, &e1oNC)
+var s2ijv = s(&i2ijv, &m2ijv, nil, kT, &e2ijv)
+var spUYY = f("experimentTemplateId", &ipaJU, nil, &t31, ks, &epUYY)
+var ssCEb = f("accountId", &iJdUm, nil, &t31, ks, &esCEb)
+var smFc4 = s(&imFc4, &mmFc4, nil, kT, &emFc4)
+var slkW5 = f("targetAccountConfiguration", &ijKGO, &mjKGO, nil, kT, &elkW5)
+var sKTKs = s(&iKTKs, &mKTKs, nil, kT, &eKTKs)
+var sOce3 = f("id", &iGcjd, nil, &t31, ks, &eOce3)
+var sAiuX = s(&iAiuX, &mAiuX, nil, kT, &eAiuX)
+var sgfe4 = f("action", &iwjkT, &mwjkT, nil, kT, &egfe4)
+var sXhpI = s(&iXhpI, &mXhpI, nil, kT, &eXhpI)
+var shuBJ = f("id", &ioV6S, nil, &t31, ks, &ehuBJ)
+var steQC = s(&iteQC, &mteQC, nil, kT, &eteQC)
+var sT6ZW = f("experiment", &icJ6d, &mcJ6d, nil, kT, &eT6ZW)
+var sN5mb = s(&iN5mb, &mN5mb, nil, kT, &eN5mb)
+var sQvXH = f("experimentId", &ioV6S, nil, &t31, ks, &eQvXH)
+var sxs2d = f("accountId", &iJdUm, nil, &t31, ks, &exs2d)
+var sg7sS = s(&ig7sS, &mg7sS, nil, kT, &eg7sS)
+var s1ZxK = f("targetAccountConfiguration", &itKS9, &mtKS9, nil, kT, &e1ZxK)
+var sx0hF = s(&ix0hF, &mx0hF, nil, kT, &ex0hF)
+var ssaOW = f("id", &ipaJU, nil, &t31, ks, &esaOW)
+var satjY = s(&iatjY, &matjY, nil, kT, &eatjY)
+var st2hn = f("experimentTemplate", &iz9RK, &mz9RK, nil, kT, &et2hn)
+var se9ou = s(&ie9ou, &me9ou, nil, kT, &ee9ou)
+var sRFiM = f("id", &i7bw3, nil, &t31, ks, &eRFiM)
+var sY1uu = s(&iY1uu, &mY1uu, nil, kT, &eY1uu)
+var shOQJ = f("safetyLever", &iOUaQ, &mOUaQ, nil, kT, &ehOQJ)
+var s90Zk = s(&i90Zk, &m90Zk, nil, kT, &e90Zk)
+var smSMl = f("experimentTemplateId", &ipaJU, nil, &t31, ks, &emSMl)
+var skD0m = f("accountId", &iJdUm, nil, &t31, ks, &ekD0m)
+var sdU8f = s(&idU8f, &mdU8f, nil, kT, &edU8f)
+var sH6w9 = f("targetAccountConfiguration", &ijKGO, &mjKGO, nil, kT, &eH6w9)
+var sw5X4 = s(&iw5X4, &mw5X4, nil, kT, &ew5X4)
+var s2sKw = f("resourceType", &i5ywL, nil, &t31, ks, &e2sKw)
+var sOmzx = s(&iOmzx, &mOmzx, nil, kT, &eOmzx)
+var sekBD = f("targetResourceType", &i5fKd, &m5fKd, nil, kT, &eekBD)
+var sXtMB = s(&iXtMB, &mXtMB, nil, kT, &eXtMB)
+var sejS0 = f("maxResults", &isZjc, nil, &t32, ki, &eejS0)
+var s1K53 = f("nextToken", &iEW8R, nil, &t33, ks, &e1K53)
+var sB8Q6 = s(&iB8Q6, &mB8Q6, nil, kT, &eB8Q6)
+var smyQF = f("actions", &izonT, &mzonT, nil, kL, &emyQF)
+var s7bik = f("nextToken", &iEW8R, nil, nil, ks, &e7bik)
+var sOxBp = s(&iOxBp, &mOxBp, nil, kT, &eOxBp)
+var sOGIU = f("experimentId", &ioV6S, nil, &t31, ks, &eOGIU)
+var sQzP8 = f("maxResults", &i2rV7, nil, &t32, ki, &eQzP8)
+var sEq0f = f("nextToken", &iEW8R, nil, &t33, ks, &eEq0f)
+var szzjd = f("targetName", &iIqqO, nil, &t34, ks, &ezzjd)
+var sj0Ym = s(&ij0Ym, &mj0Ym, nil, kT, &ej0Ym)
+var s1Eja = f("resolvedTargets", &iX1m8, &mX1m8, nil, kL, &e1Eja)
+var sP624 = f("nextToken", &iEW8R, nil, nil, ks, &eP624)
+var sugQX = s(&iugQX, &mugQX, nil, kT, &eugQX)
+var sWVtf = f("maxResults", &iggjF, nil, &t32, ki, &eWVtf)
+var svrp9 = f("nextToken", &iEW8R, nil, &t33, ks, &evrp9)
+var sva8F = f("experimentTemplateId", &ipaJU, nil, &t35, ks, &eva8F)
+var szI5p = s(&izI5p, &mzI5p, nil, kT, &ezI5p)
+var sqfqM = f("experiments", &iYRVU, &mYRVU, nil, kL, &eqfqM)
+var sNZqi = f("nextToken", &iEW8R, nil, nil, ks, &eNZqi)
+var scjxF = s(&icjxF, &mcjxF, nil, kT, &ecjxF)
+var sNlrt = f("experimentId", &ioV6S, nil, &t31, ks, &eNlrt)
+var s2VaW = f("nextToken", &iEW8R, nil, &t33, ks, &e2VaW)
+var sVmkD = s(&iVmkD, &mVmkD, nil, kT, &eVmkD)
+var sPaF7 = f("targetAccountConfigurations", &i3VR9, &m3VR9, nil, kL, &ePaF7)
+var s15s5 = f("nextToken", &iEW8R, nil, nil, ks, &e15s5)
+var sOHSu = s(&iOHSu, &mOHSu, nil, kT, &eOHSu)
+var siRWX = f("maxResults", &iGOnz, nil, &t32, ki, &eiRWX)
+var s2tGH = f("nextToken", &iEW8R, nil, &t33, ks, &e2tGH)
+var s9BFY = s(&i9BFY, &m9BFY, nil, kT, &e9BFY)
+var sbItX = f("experimentTemplates", &iTT7G, &mTT7G, nil, kL, &ebItX)
+var sASci = f("nextToken", &iEW8R, nil, nil, ks, &eASci)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t31, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sQpR8 = s(&iQpR8, &mQpR8, nil, kT, &eQpR8)
+var spZlM = f("experimentTemplateId", &ipaJU, nil, &t31, ks, &epZlM)
+var s09Mu = f("maxResults", &izW62, nil, &t32, ki, &e09Mu)
+var s1MTM = f("nextToken", &iEW8R, nil, &t33, ks, &e1MTM)
+var syehZ = s(&iyehZ, &myehZ, nil, kT, &eyehZ)
+var s4T6K = f("targetAccountConfigurations", &iX5k4, &mX5k4, nil, kL, &e4T6K)
+var smrZB = f("nextToken", &iEW8R, nil, nil, ks, &emrZB)
+var sB9hm = s(&iB9hm, &mB9hm, nil, kT, &eB9hm)
+var s9zms = f("maxResults", &iB8Qh, nil, &t32, ki, &e9zms)
+var sGLd6 = f("nextToken", &iEW8R, nil, &t33, ks, &eGLd6)
+var slXAH = s(&ilXAH, &mlXAH, nil, kT, &elXAH)
+var sJO0p = f("targetResourceTypes", &iy2WV, &my2WV, nil, kL, &eJO0p)
+var sG8BH = f("nextToken", &iEW8R, nil, nil, ks, &eG8BH)
+var srVQ4 = s(&irVQ4, &mrVQ4, nil, kT, &erVQ4)
+var s4xLO = f("clientToken", &iMQq9, nil, nil, ks, &e4xLO)
+var sYiIz = f("experimentTemplateId", &ipaJU, nil, nil, ks, &eYiIz)
+var skSZ7 = f("experimentOptions", &i0tDR, &m0tDR, nil, kT, &ekSZ7)
+var sZWPM = f("tags", &i3suJ, &m3suJ, nil, kM, &eZWPM)
+var sX8wS = s(&iX8wS, &mX8wS, nil, kT, &eX8wS)
+var sRIPU = f("experiment", &icJ6d, &mcJ6d, nil, kT, &eRIPU)
+var sI3GM = s(&iI3GM, &mI3GM, nil, kT, &eI3GM)
+var sf1li = f("id", &ioV6S, nil, &t31, ks, &ef1li)
+var sCQBt = s(&iCQBt, &mCQBt, nil, kT, &eCQBt)
+var sUSWW = f("experiment", &icJ6d, &mcJ6d, nil, kT, &eUSWW)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t31, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t31, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t36, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var skgTb = s(&ikgTb, &mkgTb, nil, kT, &ekgTb)
+var sQnDz = f("id", &ipaJU, nil, &t31, ks, &eQnDz)
+var skAB4 = f("description", &i3Foj, nil, nil, ks, &ekAB4)
+var sCLUi = f("stopConditions", &iCsOV, &mCsOV, nil, kL, &eCLUi)
+var sNt5C = f("targets", &i38IU, &m38IU, nil, kM, &eNt5C)
+var s8EMi = f("actions", &icYDx, &mcYDx, nil, kM, &e8EMi)
+var sEoAY = f("roleArn", &iRsV6, nil, nil, ks, &eEoAY)
+var sLMhX = f("logConfiguration", &i8piK, &m8piK, nil, kT, &eLMhX)
+var s31bj = f("experimentOptions", &iMHOt, &mMHOt, nil, kT, &e31bj)
+var sWblv = f("experimentReportConfiguration", &iC69d, &mC69d, nil, kT, &eWblv)
+var syrPJ = s(&iyrPJ, &myrPJ, nil, kT, &eyrPJ)
+var sDkhE = f("experimentTemplate", &iz9RK, &mz9RK, nil, kT, &eDkhE)
+var sRz2f = s(&iRz2f, &mRz2f, nil, kT, &eRz2f)
+var sMWrT = f("id", &i7bw3, nil, &t31, ks, &eMWrT)
+var s1VA5 = f("state", &iQiwG, &mQiwG, nil, kT, &e1VA5)
+var s5DkC = s(&i5DkC, &m5DkC, nil, kT, &e5DkC)
+var sox5I = f("safetyLever", &iOUaQ, &mOUaQ, nil, kT, &eox5I)
+var sfrdu = s(&ifrdu, &mfrdu, nil, kT, &efrdu)
+var sw9Vb = f("experimentTemplateId", &ipaJU, nil, &t31, ks, &ew9Vb)
+var sSGv2 = f("accountId", &iJdUm, nil, &t31, ks, &eSGv2)
+var s203L = f("roleArn", &iRsV6, nil, nil, ks, &e203L)
+var sDnkU = f("description", &iSh2p, nil, nil, ks, &eDnkU)
+var sAc6C = s(&iAc6C, &mAc6C, nil, kT, &eAc6C)
+var s56j7 = f("targetAccountConfiguration", &ijKGO, &mjKGO, nil, kT, &e56j7)
+
+var CreateExperimentTemplate = &syOXo
+
+var CreateTargetAccountConfiguration = &sP5FG
+
+var DeleteExperimentTemplate = &svmIk
+
+var DeleteTargetAccountConfiguration = &s0U2o
+
+var GetAction = &s2J0a
+
+var GetExperiment = &sWqU3
+
+var GetExperimentTargetAccountConfiguration = &sZWAs
+
+var GetExperimentTemplate = &sNrEB
+
+var GetSafetyLever = &s6Hy0
+
+var GetTargetAccountConfiguration = &stQod
+
+var GetTargetResourceType = &sDHLg
+
+var ListActions = &sYcsb
+
+var ListExperimentResolvedTargets = &sgFsx
+
+var ListExperiments = &sWuTG
+
+var ListExperimentTargetAccountConfigurations = &s1EJ6
+
+var ListExperimentTemplates = &sPmv2
+
+var ListTagsForResource = &sM9Sf
+
+var ListTargetAccountConfigurations = &sbRYd
+
+var ListTargetResourceTypes = &s2ZEV
+
+var StartExperiment = &sPf0V
+
+var StopExperiment = &sD1lu
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateExperimentTemplate = &sbOP5
+
+var UpdateSafetyLeverState = &sgE0m
+
+var UpdateTargetAccountConfiguration = &snStt
+
+var _FaultInjectionSimulator = &sn1Pk
+
+var AccountTargeting = &stLTC
+var AccountTargeting_SINGLE_ACCOUNT = &sfqUr
+var AccountTargeting_MULTI_ACCOUNT = &sVfhp
+
+var Action = &swjkT
+var Action_id = &sUUnN
+var Action_arn = &scPpp
+var Action_description = &spJNJ
+var Action_parameters = &s9cAB
+var Action_targets = &smoN9
+var Action_tags = &sdtXD
+
+var _ActionDescription = &sIdra
+
+var _ActionId = &sGcjd
+
+var ActionParameter = &s9juE
+var ActionParameter_description = &sDjnT
+var ActionParameter_required = &s3wlm
+
+var _ActionParameterDescription = &skKJj
+
+var _ActionParameterMap = &sD3Fd
+var _ActionParameterMap_key = &strDy
+var _ActionParameterMap_value = &sNXfZ
+
+var _ActionParameterName = &se2O6
+
+var _ActionParameterRequired = &s0xWh
+
+var ActionsMode = &sECy5
+var ActionsMode_SKIP_ALL = &sZKdO
+var ActionsMode_RUN_ALL = &sgVVq
+
+var ActionSummary = &sdD25
+var ActionSummary_id = &sXiGM
+var ActionSummary_arn = &snWKj
+var ActionSummary_description = &sWbjl
+var ActionSummary_targets = &sj9XH
+var ActionSummary_tags = &sj6I6
+
+var _ActionSummaryList = &szonT
+var _ActionSummaryList_member = &sna6q
+
+var ActionTarget = &s8tcO
+var ActionTarget_resourceType = &sEO2C
+
+var _ActionTargetMap = &sPPWs
+var _ActionTargetMap_key = &s6qxZ
+var _ActionTargetMap_value = &sv6zL
+
+var _ActionTargetName = &siGPj
+
+var _ClientToken = &sMQq9
+
+var _CloudWatchLogGroupArn = &snC7q
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateExperimentTemplateActionInput = &s1CGR
+var CreateExperimentTemplateActionInput_actionId = &sVNi5
+var CreateExperimentTemplateActionInput_description = &sAKUI
+var CreateExperimentTemplateActionInput_parameters = &slShs
+var CreateExperimentTemplateActionInput_targets = &sU5vG
+var CreateExperimentTemplateActionInput_startAfter = &sRs8V
+
+var _CreateExperimentTemplateActionInputMap = &seGuG
+var _CreateExperimentTemplateActionInputMap_key = &s3Wxc
+var _CreateExperimentTemplateActionInputMap_value = &sW6f5
+
+var CreateExperimentTemplateExperimentOptionsInput = &sKtMw
+var CreateExperimentTemplateExperimentOptionsInput_accountTargeting = &sqXDq
+var CreateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode = &sVOZ0
+
+var CreateExperimentTemplateLogConfigurationInput = &sW5MS
+var CreateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration = &sUTDH
+var CreateExperimentTemplateLogConfigurationInput_s3Configuration = &sSUfV
+var CreateExperimentTemplateLogConfigurationInput_logSchemaVersion = &sw8a5
+
+var CreateExperimentTemplateReportConfigurationInput = &svDVk
+var CreateExperimentTemplateReportConfigurationInput_outputs = &se6Rc
+var CreateExperimentTemplateReportConfigurationInput_dataSources = &sLhQU
+var CreateExperimentTemplateReportConfigurationInput_preExperimentDuration = &sH8hP
+var CreateExperimentTemplateReportConfigurationInput_postExperimentDuration = &sMgVP
+
+var CreateExperimentTemplateStopConditionInput = &sKGqL
+var CreateExperimentTemplateStopConditionInput_source = &sk8xz
+var CreateExperimentTemplateStopConditionInput_value = &sXY5E
+
+var _CreateExperimentTemplateStopConditionInputList = &sdRug
+var _CreateExperimentTemplateStopConditionInputList_member = &stkcp
+
+var CreateExperimentTemplateTargetInput = &skQJs
+var CreateExperimentTemplateTargetInput_resourceType = &sjVlN
+var CreateExperimentTemplateTargetInput_resourceArns = &sLKBq
+var CreateExperimentTemplateTargetInput_resourceTags = &snzRk
+var CreateExperimentTemplateTargetInput_filters = &s4XqF
+var CreateExperimentTemplateTargetInput_selectionMode = &sIxjO
+var CreateExperimentTemplateTargetInput_parameters = &s3Xkk
+
+var _CreateExperimentTemplateTargetInputMap = &s5ZcL
+var _CreateExperimentTemplateTargetInputMap_key = &sl7xA
+var _CreateExperimentTemplateTargetInputMap_value = &sfXFG
+
+var _CreationTime = &skn8Z
+
+var EmptyTargetResolutionMode = &sosMf
+var EmptyTargetResolutionMode_FAIL = &sTg6p
+var EmptyTargetResolutionMode_SKIP = &soAK2
+
+var _ExceptionMessage = &s9iqi
+
+var Experiment = &scJ6d
+var Experiment_id = &syItZ
+var Experiment_arn = &sCQOo
+var Experiment_experimentTemplateId = &sGddV
+var Experiment_roleArn = &svLxn
+var Experiment_state = &sMHQD
+var Experiment_targets = &sLeae
+var Experiment_actions = &shesc
+var Experiment_stopConditions = &sHyTb
+var Experiment_creationTime = &ssEFA
+var Experiment_startTime = &spm41
+var Experiment_endTime = &sLQ7D
+var Experiment_tags = &spj2W
+var Experiment_logConfiguration = &sCe68
+var Experiment_experimentOptions = &snPus
+var Experiment_targetAccountConfigurationsCount = &ssCE4
+var Experiment_experimentReportConfiguration = &sZUF8
+var Experiment_experimentReport = &soVqo
+
+var ExperimentAction = &saV8g
+var ExperimentAction_actionId = &sJZEX
+var ExperimentAction_description = &s4LjO
+var ExperimentAction_parameters = &sT51n
+var ExperimentAction_targets = &sLVjV
+var ExperimentAction_startAfter = &sabGU
+var ExperimentAction_state = &sJy9w
+var ExperimentAction_startTime = &skyK1
+var ExperimentAction_endTime = &s4SmF
+
+var _ExperimentActionDescription = &s0OCK
+
+var _ExperimentActionEndTime = &sAIZA
+
+var _ExperimentActionMap = &sspA2
+var _ExperimentActionMap_key = &sReC9
+var _ExperimentActionMap_value = &s7Pko
+
+var _ExperimentActionName = &sqtxB
+
+var _ExperimentActionParameter = &sfoqZ
+
+var _ExperimentActionParameterMap = &sBuuH
+var _ExperimentActionParameterMap_key = &scX4f
+var _ExperimentActionParameterMap_value = &scuJd
+
+var _ExperimentActionParameterName = &sGVYy
+
+var _ExperimentActionStartAfter = &sEdS7
+
+var _ExperimentActionStartAfterList = &sWGMh
+var _ExperimentActionStartAfterList_member = &sEvAU
+
+var _ExperimentActionStartTime = &slj4Y
+
+var ExperimentActionState = &shfxF
+var ExperimentActionState_status = &sRupt
+var ExperimentActionState_reason = &suVDS
+
+var ExperimentActionStatus = &s4Zzp
+var ExperimentActionStatus_pending = &sJuQg
+var ExperimentActionStatus_initiating = &sxhqz
+var ExperimentActionStatus_running = &sB7PD
+var ExperimentActionStatus_completed = &sim96
+var ExperimentActionStatus_cancelled = &smn2v
+var ExperimentActionStatus_stopping = &sBZun
+var ExperimentActionStatus_stopped = &sWoaR
+var ExperimentActionStatus_failed = &sP7fP
+var ExperimentActionStatus_skipped = &sLAyb
+
+var _ExperimentActionStatusReason = &slhBb
+
+var _ExperimentActionTargetMap = &sRzRQ
+var _ExperimentActionTargetMap_key = &sM3uA
+var _ExperimentActionTargetMap_value = &sIh1u
+
+var _ExperimentActionTargetName = &sHMPt
+
+var ExperimentCloudWatchLogsLogConfiguration = &sDXEx
+var ExperimentCloudWatchLogsLogConfiguration_logGroupArn = &s2XeB
+
+var _ExperimentEndTime = &sYPcY
+
+var ExperimentError = &sAO61
+var ExperimentError_accountId = &sP5gJ
+var ExperimentError_code = &suVCk
+var ExperimentError_location = &scRAa
+
+var _ExperimentErrorAccountId = &s3F1M
+
+var _ExperimentErrorCode = &sEmy1
+
+var _ExperimentErrorLocation = &sqk4x
+
+var _ExperimentId = &soV6S
+
+var ExperimentLogConfiguration = &sRuSl
+var ExperimentLogConfiguration_cloudWatchLogsConfiguration = &sjlex
+var ExperimentLogConfiguration_s3Configuration = &snIyE
+var ExperimentLogConfiguration_logSchemaVersion = &sM95H
+
+var ExperimentOptions = &s58T6
+var ExperimentOptions_accountTargeting = &sYg92
+var ExperimentOptions_emptyTargetResolutionMode = &s2TIL
+var ExperimentOptions_actionsMode = &seZOa
+
+var ExperimentReport = &s82GQ
+var ExperimentReport_state = &sdvN4
+var ExperimentReport_s3Reports = &s9bQ9
+
+var ExperimentReportConfiguration = &s0Izc
+var ExperimentReportConfiguration_outputs = &sCeJc
+var ExperimentReportConfiguration_dataSources = &sOZk4
+var ExperimentReportConfiguration_preExperimentDuration = &sZYY5
+var ExperimentReportConfiguration_postExperimentDuration = &s9uLP
+
+var ExperimentReportConfigurationCloudWatchDashboard = &shKcn
+var ExperimentReportConfigurationCloudWatchDashboard_dashboardIdentifier = &sbf7z
+
+var _ExperimentReportConfigurationCloudWatchDashboardList = &swiLu
+var _ExperimentReportConfigurationCloudWatchDashboardList_member = &sLFMP
+
+var ExperimentReportConfigurationDataSources = &sgkvb
+var ExperimentReportConfigurationDataSources_cloudWatchDashboards = &s7DiD
+
+var ExperimentReportConfigurationOutputs = &s1x7b
+var ExperimentReportConfigurationOutputs_s3Configuration = &sTRwu
+
+var ExperimentReportConfigurationOutputsS3Configuration = &sfXms
+var ExperimentReportConfigurationOutputsS3Configuration_bucketName = &saSDi
+var ExperimentReportConfigurationOutputsS3Configuration_prefix = &smSl1
+
+var ExperimentReportError = &sMCHR
+var ExperimentReportError_code = &sovwi
+
+var _ExperimentReportErrorCode = &sDqlG
+
+var _ExperimentReportReason = &spRtz
+
+var ExperimentReportS3Report = &spEtv
+var ExperimentReportS3Report_arn = &sMsF6
+var ExperimentReportS3Report_reportType = &s9OLs
+
+var _ExperimentReportS3ReportArn = &sqf0k
+
+var _ExperimentReportS3ReportList = &sXETS
+var _ExperimentReportS3ReportList_member = &sz3za
+
+var _ExperimentReportS3ReportType = &spSMl
+
+var ExperimentReportState = &sDPTj
+var ExperimentReportState_status = &sRNRg
+var ExperimentReportState_reason = &sVCPr
+var ExperimentReportState_error = &su1Yk
+
+var ExperimentReportStatus = &sqTAp
+var ExperimentReportStatus_pending = &s24Ql
+var ExperimentReportStatus_running = &s1iW3
+var ExperimentReportStatus_completed = &s8oKE
+var ExperimentReportStatus_cancelled = &sbH3K
+var ExperimentReportStatus_failed = &sDsfV
+
+var ExperimentS3LogConfiguration = &sutRN
+var ExperimentS3LogConfiguration_bucketName = &sL4Rn
+var ExperimentS3LogConfiguration_prefix = &sEK4l
+
+var _ExperimentStartTime = &slrJZ
+
+var ExperimentState = &ssLbE
+var ExperimentState_status = &szMAN
+var ExperimentState_reason = &sRWgc
+var ExperimentState_error = &sjvuT
+
+var ExperimentStatus = &sX0aa
+var ExperimentStatus_pending = &soyZc
+var ExperimentStatus_initiating = &sqnox
+var ExperimentStatus_running = &sArZs
+var ExperimentStatus_completed = &sEHLi
+var ExperimentStatus_stopping = &sVlKZ
+var ExperimentStatus_stopped = &sJwEB
+var ExperimentStatus_failed = &sXXmH
+var ExperimentStatus_cancelled = &sTQvr
+
+var _ExperimentStatusReason = &s45AO
+
+var ExperimentStopCondition = &sCKSW
+var ExperimentStopCondition_source = &sFIL3
+var ExperimentStopCondition_value = &svdQt
+
+var _ExperimentStopConditionList = &scQKb
+var _ExperimentStopConditionList_member = &s5ZaO
+
+var ExperimentSummary = &sYQXy
+var ExperimentSummary_id = &sMKyq
+var ExperimentSummary_arn = &sD258
+var ExperimentSummary_experimentTemplateId = &sJG9t
+var ExperimentSummary_state = &sJT0r
+var ExperimentSummary_creationTime = &s9NXj
+var ExperimentSummary_tags = &seFgW
+var ExperimentSummary_experimentOptions = &soHpB
+
+var _ExperimentSummaryList = &sYRVU
+var _ExperimentSummaryList_member = &s7U9P
+
+var ExperimentTarget = &s3ETK
+var ExperimentTarget_resourceType = &s9Uoe
+var ExperimentTarget_resourceArns = &sCHBM
+var ExperimentTarget_resourceTags = &sQ2jv
+var ExperimentTarget_filters = &sSXY8
+var ExperimentTarget_selectionMode = &sPTg3
+var ExperimentTarget_parameters = &sS199
+
+var ExperimentTargetAccountConfiguration = &stKS9
+var ExperimentTargetAccountConfiguration_roleArn = &svGmi
+var ExperimentTargetAccountConfiguration_accountId = &scPVj
+var ExperimentTargetAccountConfiguration_description = &s2AjX
+
+var _ExperimentTargetAccountConfigurationList = &s3VR9
+var _ExperimentTargetAccountConfigurationList_member = &secmK
+
+var ExperimentTargetAccountConfigurationSummary = &sjBXU
+var ExperimentTargetAccountConfigurationSummary_roleArn = &sE0uH
+var ExperimentTargetAccountConfigurationSummary_accountId = &sSW02
+var ExperimentTargetAccountConfigurationSummary_description = &sr9gv
+
+var ExperimentTargetFilter = &ssmOA
+var ExperimentTargetFilter_path = &spHC5
+var ExperimentTargetFilter_values = &sjwBa
+
+var _ExperimentTargetFilterList = &stIT4
+var _ExperimentTargetFilterList_member = &s2RcP
+
+var _ExperimentTargetFilterPath = &sHms7
+
+var _ExperimentTargetFilterValue = &s4At7
+
+var _ExperimentTargetFilterValues = &sgfy0
+var _ExperimentTargetFilterValues_member = &s22Mi
+
+var _ExperimentTargetMap = &sSjiN
+var _ExperimentTargetMap_key = &sfJ3L
+var _ExperimentTargetMap_value = &sHRsm
+
+var _ExperimentTargetName = &sXCYu
+
+var _ExperimentTargetParameterMap = &sNWjD
+var _ExperimentTargetParameterMap_key = &sAQz4
+var _ExperimentTargetParameterMap_value = &s2JxH
+
+var _ExperimentTargetParameterName = &snH3p
+
+var _ExperimentTargetParameterValue = &s2iTz
+
+var _ExperimentTargetSelectionMode = &s4FuX
+
+var ExperimentTemplate = &sz9RK
+var ExperimentTemplate_id = &s9ZlU
+var ExperimentTemplate_arn = &sB4hh
+var ExperimentTemplate_description = &sRls4
+var ExperimentTemplate_targets = &sy6Xs
+var ExperimentTemplate_actions = &sG6Ci
+var ExperimentTemplate_stopConditions = &sByG4
+var ExperimentTemplate_creationTime = &sBdFQ
+var ExperimentTemplate_lastUpdateTime = &swV65
+var ExperimentTemplate_roleArn = &svK2k
+var ExperimentTemplate_tags = &sxjgr
+var ExperimentTemplate_logConfiguration = &sqICY
+var ExperimentTemplate_experimentOptions = &s0qaD
+var ExperimentTemplate_targetAccountConfigurationsCount = &sJ82j
+var ExperimentTemplate_experimentReportConfiguration = &s8BN5
+
+var ExperimentTemplateAction = &s2d3J
+var ExperimentTemplateAction_actionId = &suWqg
+var ExperimentTemplateAction_description = &sI5NE
+var ExperimentTemplateAction_parameters = &sjJKP
+var ExperimentTemplateAction_targets = &sHbGV
+var ExperimentTemplateAction_startAfter = &s5sGa
+
+var _ExperimentTemplateActionDescription = &szXtx
+
+var _ExperimentTemplateActionMap = &sXeTZ
+var _ExperimentTemplateActionMap_key = &sLzVJ
+var _ExperimentTemplateActionMap_value = &sCJqs
+
+var _ExperimentTemplateActionName = &sMqVa
+
+var _ExperimentTemplateActionParameter = &sUSZn
+
+var _ExperimentTemplateActionParameterMap = &sFKd1
+var _ExperimentTemplateActionParameterMap_key = &syoio
+var _ExperimentTemplateActionParameterMap_value = &s5kQV
+
+var _ExperimentTemplateActionParameterName = &sLimn
+
+var _ExperimentTemplateActionStartAfter = &skEjg
+
+var _ExperimentTemplateActionStartAfterList = &s58Xy
+var _ExperimentTemplateActionStartAfterList_member = &sxL7d
+
+var _ExperimentTemplateActionTargetMap = &swRLT
+var _ExperimentTemplateActionTargetMap_key = &sNF4p
+var _ExperimentTemplateActionTargetMap_value = &sDEWA
+
+var _ExperimentTemplateActionTargetName = &sxGCf
+
+var ExperimentTemplateCloudWatchLogsLogConfiguration = &s0xFR
+var ExperimentTemplateCloudWatchLogsLogConfiguration_logGroupArn = &sgQNL
+
+var ExperimentTemplateCloudWatchLogsLogConfigurationInput = &soKNz
+var ExperimentTemplateCloudWatchLogsLogConfigurationInput_logGroupArn = &sUd2f
+
+var _ExperimentTemplateDescription = &s3Foj
+
+var ExperimentTemplateExperimentOptions = &s7ii2
+var ExperimentTemplateExperimentOptions_accountTargeting = &sa1Zf
+var ExperimentTemplateExperimentOptions_emptyTargetResolutionMode = &s7Ceh
+
+var _ExperimentTemplateId = &spaJU
+
+var ExperimentTemplateLogConfiguration = &s6mUz
+var ExperimentTemplateLogConfiguration_cloudWatchLogsConfiguration = &sVY9b
+var ExperimentTemplateLogConfiguration_s3Configuration = &sL44t
+var ExperimentTemplateLogConfiguration_logSchemaVersion = &sHS3F
+
+var ExperimentTemplateReportConfiguration = &sXqvJ
+var ExperimentTemplateReportConfiguration_outputs = &sNBwD
+var ExperimentTemplateReportConfiguration_dataSources = &sLoLk
+var ExperimentTemplateReportConfiguration_preExperimentDuration = &sBiqy
+var ExperimentTemplateReportConfiguration_postExperimentDuration = &s31sN
+
+var ExperimentTemplateReportConfigurationCloudWatchDashboard = &s5dM2
+var ExperimentTemplateReportConfigurationCloudWatchDashboard_dashboardIdentifier = &srwSF
+
+var _ExperimentTemplateReportConfigurationCloudWatchDashboardList = &saOTk
+var _ExperimentTemplateReportConfigurationCloudWatchDashboardList_member = &sI18v
+
+var ExperimentTemplateReportConfigurationDataSources = &srFov
+var ExperimentTemplateReportConfigurationDataSources_cloudWatchDashboards = &sBeNf
+
+var ExperimentTemplateReportConfigurationDataSourcesInput = &sopCL
+var ExperimentTemplateReportConfigurationDataSourcesInput_cloudWatchDashboards = &s7UPY
+
+var ExperimentTemplateReportConfigurationOutputs = &sH9UI
+var ExperimentTemplateReportConfigurationOutputs_s3Configuration = &sBh6Y
+
+var ExperimentTemplateReportConfigurationOutputsInput = &s2Uz1
+var ExperimentTemplateReportConfigurationOutputsInput_s3Configuration = &smeOC
+
+var ExperimentTemplateS3LogConfiguration = &s0KiI
+var ExperimentTemplateS3LogConfiguration_bucketName = &seqPw
+var ExperimentTemplateS3LogConfiguration_prefix = &snLI8
+
+var ExperimentTemplateS3LogConfigurationInput = &sLS1b
+var ExperimentTemplateS3LogConfigurationInput_bucketName = &sS2pS
+var ExperimentTemplateS3LogConfigurationInput_prefix = &sPnN0
+
+var ExperimentTemplateStopCondition = &sQhzG
+var ExperimentTemplateStopCondition_source = &sCZe0
+var ExperimentTemplateStopCondition_value = &soYQx
+
+var _ExperimentTemplateStopConditionList = &smEjL
+var _ExperimentTemplateStopConditionList_member = &sv2QN
+
+var ExperimentTemplateSummary = &sw5cV
+var ExperimentTemplateSummary_id = &sIHSW
+var ExperimentTemplateSummary_arn = &sNJFD
+var ExperimentTemplateSummary_description = &syt1m
+var ExperimentTemplateSummary_creationTime = &sLjDJ
+var ExperimentTemplateSummary_lastUpdateTime = &slTLI
+var ExperimentTemplateSummary_tags = &s03x2
+
+var _ExperimentTemplateSummaryList = &sTT7G
+var _ExperimentTemplateSummaryList_member = &s1lZB
+
+var ExperimentTemplateTarget = &s5v2X
+var ExperimentTemplateTarget_resourceType = &sSd9m
+var ExperimentTemplateTarget_resourceArns = &sXVLc
+var ExperimentTemplateTarget_resourceTags = &sjTrd
+var ExperimentTemplateTarget_filters = &syIgX
+var ExperimentTemplateTarget_selectionMode = &sZcCa
+var ExperimentTemplateTarget_parameters = &sfpu1
+
+var ExperimentTemplateTargetFilter = &sTeHw
+var ExperimentTemplateTargetFilter_path = &s7sxj
+var ExperimentTemplateTargetFilter_values = &sZFku
+
+var _ExperimentTemplateTargetFilterInputList = &sN1nX
+var _ExperimentTemplateTargetFilterInputList_member = &sFcg7
+
+var _ExperimentTemplateTargetFilterList = &soUB7
+var _ExperimentTemplateTargetFilterList_member = &slQjf
+
+var _ExperimentTemplateTargetFilterPath = &sha29
+
+var _ExperimentTemplateTargetFilterValue = &sGYjb
+
+var _ExperimentTemplateTargetFilterValues = &sUUA7
+var _ExperimentTemplateTargetFilterValues_member = &sAZVQ
+
+var ExperimentTemplateTargetInputFilter = &syXSp
+var ExperimentTemplateTargetInputFilter_path = &stTu5
+var ExperimentTemplateTargetInputFilter_values = &scGZA
+
+var _ExperimentTemplateTargetMap = &s3lJI
+var _ExperimentTemplateTargetMap_key = &sH6db
+var _ExperimentTemplateTargetMap_value = &sZIk8
+
+var _ExperimentTemplateTargetName = &sdPeF
+
+var _ExperimentTemplateTargetParameterMap = &sxA2D
+var _ExperimentTemplateTargetParameterMap_key = &sLvi6
+var _ExperimentTemplateTargetParameterMap_value = &smHX1
+
+var _ExperimentTemplateTargetParameterName = &sLfQh
+
+var _ExperimentTemplateTargetParameterValue = &sX8Ii
+
+var _ExperimentTemplateTargetSelectionMode = &sC00B
+
+var _LastUpdateTime = &sDRzQ
+
+var _ListActionsMaxResults = &ssZjc
+
+var _ListExperimentResolvedTargetsMaxResults = &s2rV7
+
+var _ListExperimentsMaxResults = &sggjF
+
+var _ListExperimentTemplatesMaxResults = &sGOnz
+
+var _ListTargetAccountConfigurationsMaxResults = &szW62
+
+var _ListTargetResourceTypesMaxResults = &sB8Qh
+
+var _LogSchemaVersion = &s9NZX
+
+var _NextToken = &sEW8R
+
+var _ReportConfigurationCloudWatchDashboardIdentifier = &sM5ZS
+
+var ReportConfigurationCloudWatchDashboardInput = &sqUUp
+var ReportConfigurationCloudWatchDashboardInput_dashboardIdentifier = &sZUK1
+
+var _ReportConfigurationCloudWatchDashboardInputList = &sNbsw
+var _ReportConfigurationCloudWatchDashboardInputList_member = &shr5j
+
+var _ReportConfigurationDuration = &s8mPt
+
+var ReportConfigurationS3Output = &se6bL
+var ReportConfigurationS3Output_bucketName = &sEced
+var ReportConfigurationS3Output_prefix = &sjZfd
+
+var ReportConfigurationS3OutputInput = &s0cod
+var ReportConfigurationS3OutputInput_bucketName = &sL0xN
+var ReportConfigurationS3OutputInput_prefix = &sJEwC
+
+var _ReportConfigurationS3OutputPrefix = &scYgl
+
+var ResolvedTarget = &sU3tD
+var ResolvedTarget_resourceType = &selRd
+var ResolvedTarget_targetName = &sCaAJ
+var ResolvedTarget_targetInformation = &s6ya0
+
+var _ResolvedTargetList = &sX1m8
+var _ResolvedTargetList_member = &sZf6o
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _S3BucketName = &soY9E
+
+var _S3ObjectKey = &sTKO7
+
+var SafetyLever = &sOUaQ
+var SafetyLever_id = &ssdhF
+var SafetyLever_arn = &sl5mS
+var SafetyLever_state = &sPrYP
+
+var _SafetyLeverId = &s7bw3
+
+var SafetyLeverState = &s1BZe
+var SafetyLeverState_status = &sreuM
+var SafetyLeverState_reason = &s8Z8x
+
+var SafetyLeverStatus = &sc2v0
+var SafetyLeverStatus_DISENGAGED = &sncFD
+var SafetyLeverStatus_ENGAGED = &sVBvL
+var SafetyLeverStatus_ENGAGING = &sWY7v
+
+var SafetyLeverStatusInput = &siVpe
+var SafetyLeverStatusInput_DISENGAGED = &si8dF
+var SafetyLeverStatusInput_ENGAGED = &snLDc
+
+var _SafetyLeverStatusReason = &snu0O
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var StartExperimentExperimentOptionsInput = &s0tDR
+var StartExperimentExperimentOptionsInput_actionsMode = &sMF70
+
+var _StopConditionSource = &swWIU
+
+var _StopConditionValue = &s9Jyf
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TargetAccountConfiguration = &sjKGO
+var TargetAccountConfiguration_roleArn = &sY04u
+var TargetAccountConfiguration_accountId = &sxdFg
+var TargetAccountConfiguration_description = &sJe5L
+
+var _TargetAccountConfigurationDescription = &sSh2p
+
+var _TargetAccountConfigurationList = &sX5k4
+var _TargetAccountConfigurationList_member = &sySEE
+
+var _TargetAccountConfigurationsCount = &sR8C7
+
+var TargetAccountConfigurationSummary = &sx76t
+var TargetAccountConfigurationSummary_roleArn = &sD5fL
+var TargetAccountConfigurationSummary_accountId = &sa6BA
+var TargetAccountConfigurationSummary_description = &sXJZv
+
+var _TargetAccountId = &sJdUm
+
+var _TargetInformationKey = &sK7FQ
+
+var _TargetInformationMap = &sP5V6
+var _TargetInformationMap_key = &sm9f0
+var _TargetInformationMap_value = &sefJh
+
+var _TargetInformationValue = &sWMAx
+
+var _TargetName = &sIqqO
+
+var TargetResourceType = &s5fKd
+var TargetResourceType_resourceType = &srdOu
+var TargetResourceType_description = &srIcL
+var TargetResourceType_parameters = &svqSw
+
+var _TargetResourceTypeDescription = &skmed
+
+var _TargetResourceTypeId = &s5ywL
+
+var TargetResourceTypeParameter = &sGBGf
+var TargetResourceTypeParameter_description = &sdkFa
+var TargetResourceTypeParameter_required = &shIoz
+
+var _TargetResourceTypeParameterDescription = &sdEll
+
+var _TargetResourceTypeParameterMap = &sDwSi
+var _TargetResourceTypeParameterMap_key = &sdOTJ
+var _TargetResourceTypeParameterMap_value = &sV7gX
+
+var _TargetResourceTypeParameterName = &sviwm
+
+var _TargetResourceTypeParameterRequired = &sMG1X
+
+var TargetResourceTypeSummary = &sFJl0
+var TargetResourceTypeSummary_resourceType = &s1YL7
+var TargetResourceTypeSummary_description = &sNoZU
+
+var _TargetResourceTypeSummaryList = &sy2WV
+var _TargetResourceTypeSummaryList_member = &s1tXd
+
+var UpdateExperimentTemplateActionInputItem = &sO6ag
+var UpdateExperimentTemplateActionInputItem_actionId = &siAXM
+var UpdateExperimentTemplateActionInputItem_description = &sr4zv
+var UpdateExperimentTemplateActionInputItem_parameters = &s9whx
+var UpdateExperimentTemplateActionInputItem_targets = &sAS8k
+var UpdateExperimentTemplateActionInputItem_startAfter = &si2HY
+
+var _UpdateExperimentTemplateActionInputMap = &scYDx
+var _UpdateExperimentTemplateActionInputMap_key = &s4WhP
+var _UpdateExperimentTemplateActionInputMap_value = &sBLJd
+
+var UpdateExperimentTemplateExperimentOptionsInput = &sMHOt
+var UpdateExperimentTemplateExperimentOptionsInput_emptyTargetResolutionMode = &sk1Ks
+
+var UpdateExperimentTemplateLogConfigurationInput = &s8piK
+var UpdateExperimentTemplateLogConfigurationInput_cloudWatchLogsConfiguration = &swtTi
+var UpdateExperimentTemplateLogConfigurationInput_s3Configuration = &sjJQY
+var UpdateExperimentTemplateLogConfigurationInput_logSchemaVersion = &smvvc
+
+var UpdateExperimentTemplateReportConfigurationInput = &sC69d
+var UpdateExperimentTemplateReportConfigurationInput_outputs = &sRgcz
+var UpdateExperimentTemplateReportConfigurationInput_dataSources = &snP4r
+var UpdateExperimentTemplateReportConfigurationInput_preExperimentDuration = &s1U8f
+var UpdateExperimentTemplateReportConfigurationInput_postExperimentDuration = &s4bsp
+
+var UpdateExperimentTemplateStopConditionInput = &sPZgL
+var UpdateExperimentTemplateStopConditionInput_source = &sFkIR
+var UpdateExperimentTemplateStopConditionInput_value = &s9Edc
+
+var _UpdateExperimentTemplateStopConditionInputList = &sCsOV
+var _UpdateExperimentTemplateStopConditionInputList_member = &sRq49
+
+var UpdateExperimentTemplateTargetInput = &sKKwD
+var UpdateExperimentTemplateTargetInput_resourceType = &sr4an
+var UpdateExperimentTemplateTargetInput_resourceArns = &sLoNX
+var UpdateExperimentTemplateTargetInput_resourceTags = &srY2U
+var UpdateExperimentTemplateTargetInput_filters = &sP8Gv
+var UpdateExperimentTemplateTargetInput_selectionMode = &sfJTZ
+var UpdateExperimentTemplateTargetInput_parameters = &s57oO
+
+var _UpdateExperimentTemplateTargetInputMap = &s38IU
+var _UpdateExperimentTemplateTargetInputMap_key = &sPsjr
+var _UpdateExperimentTemplateTargetInputMap_value = &skbu8
+
+var UpdateSafetyLeverStateInput = &sQiwG
+var UpdateSafetyLeverStateInput_status = &shhOl
+var UpdateSafetyLeverStateInput_reason = &s3DHn
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateExperimentTemplateRequest = &sH4Cl
+var CreateExperimentTemplateRequest_clientToken = &sZdXM
+var CreateExperimentTemplateRequest_description = &sG4WA
+var CreateExperimentTemplateRequest_stopConditions = &sonIt
+var CreateExperimentTemplateRequest_targets = &shj3C
+var CreateExperimentTemplateRequest_actions = &sx3f6
+var CreateExperimentTemplateRequest_roleArn = &sgw0Z
+var CreateExperimentTemplateRequest_tags = &sjdlY
+var CreateExperimentTemplateRequest_logConfiguration = &sr0vs
+var CreateExperimentTemplateRequest_experimentOptions = &splK4
+var CreateExperimentTemplateRequest_experimentReportConfiguration = &sLmwI
+
+var CreateExperimentTemplateResponse = &st7Ra
+var CreateExperimentTemplateResponse_experimentTemplate = &skv9m
+
+var CreateTargetAccountConfigurationRequest = &sbIjj
+var CreateTargetAccountConfigurationRequest_clientToken = &sFHvC
+var CreateTargetAccountConfigurationRequest_experimentTemplateId = &sZ4Rj
+var CreateTargetAccountConfigurationRequest_accountId = &siQ4e
+var CreateTargetAccountConfigurationRequest_roleArn = &sAAN4
+var CreateTargetAccountConfigurationRequest_description = &sj6oh
+
+var CreateTargetAccountConfigurationResponse = &sCUVD
+var CreateTargetAccountConfigurationResponse_targetAccountConfiguration = &sojRk
+
+var DeleteExperimentTemplateRequest = &sIxBx
+var DeleteExperimentTemplateRequest_id = &sDqaf
+
+var DeleteExperimentTemplateResponse = &sPP4B
+var DeleteExperimentTemplateResponse_experimentTemplate = &s1oNC
+
+var DeleteTargetAccountConfigurationRequest = &s2ijv
+var DeleteTargetAccountConfigurationRequest_experimentTemplateId = &spUYY
+var DeleteTargetAccountConfigurationRequest_accountId = &ssCEb
+
+var DeleteTargetAccountConfigurationResponse = &smFc4
+var DeleteTargetAccountConfigurationResponse_targetAccountConfiguration = &slkW5
+
+var GetActionRequest = &sKTKs
+var GetActionRequest_id = &sOce3
+
+var GetActionResponse = &sAiuX
+var GetActionResponse_action = &sgfe4
+
+var GetExperimentRequest = &sXhpI
+var GetExperimentRequest_id = &shuBJ
+
+var GetExperimentResponse = &steQC
+var GetExperimentResponse_experiment = &sT6ZW
+
+var GetExperimentTargetAccountConfigurationRequest = &sN5mb
+var GetExperimentTargetAccountConfigurationRequest_experimentId = &sQvXH
+var GetExperimentTargetAccountConfigurationRequest_accountId = &sxs2d
+
+var GetExperimentTargetAccountConfigurationResponse = &sg7sS
+var GetExperimentTargetAccountConfigurationResponse_targetAccountConfiguration = &s1ZxK
+
+var GetExperimentTemplateRequest = &sx0hF
+var GetExperimentTemplateRequest_id = &ssaOW
+
+var GetExperimentTemplateResponse = &satjY
+var GetExperimentTemplateResponse_experimentTemplate = &st2hn
+
+var GetSafetyLeverRequest = &se9ou
+var GetSafetyLeverRequest_id = &sRFiM
+
+var GetSafetyLeverResponse = &sY1uu
+var GetSafetyLeverResponse_safetyLever = &shOQJ
+
+var GetTargetAccountConfigurationRequest = &s90Zk
+var GetTargetAccountConfigurationRequest_experimentTemplateId = &smSMl
+var GetTargetAccountConfigurationRequest_accountId = &skD0m
+
+var GetTargetAccountConfigurationResponse = &sdU8f
+var GetTargetAccountConfigurationResponse_targetAccountConfiguration = &sH6w9
+
+var GetTargetResourceTypeRequest = &sw5X4
+var GetTargetResourceTypeRequest_resourceType = &s2sKw
+
+var GetTargetResourceTypeResponse = &sOmzx
+var GetTargetResourceTypeResponse_targetResourceType = &sekBD
+
+var ListActionsRequest = &sXtMB
+var ListActionsRequest_maxResults = &sejS0
+var ListActionsRequest_nextToken = &s1K53
+
+var ListActionsResponse = &sB8Q6
+var ListActionsResponse_actions = &smyQF
+var ListActionsResponse_nextToken = &s7bik
+
+var ListExperimentResolvedTargetsRequest = &sOxBp
+var ListExperimentResolvedTargetsRequest_experimentId = &sOGIU
+var ListExperimentResolvedTargetsRequest_maxResults = &sQzP8
+var ListExperimentResolvedTargetsRequest_nextToken = &sEq0f
+var ListExperimentResolvedTargetsRequest_targetName = &szzjd
+
+var ListExperimentResolvedTargetsResponse = &sj0Ym
+var ListExperimentResolvedTargetsResponse_resolvedTargets = &s1Eja
+var ListExperimentResolvedTargetsResponse_nextToken = &sP624
+
+var ListExperimentsRequest = &sugQX
+var ListExperimentsRequest_maxResults = &sWVtf
+var ListExperimentsRequest_nextToken = &svrp9
+var ListExperimentsRequest_experimentTemplateId = &sva8F
+
+var ListExperimentsResponse = &szI5p
+var ListExperimentsResponse_experiments = &sqfqM
+var ListExperimentsResponse_nextToken = &sNZqi
+
+var ListExperimentTargetAccountConfigurationsRequest = &scjxF
+var ListExperimentTargetAccountConfigurationsRequest_experimentId = &sNlrt
+var ListExperimentTargetAccountConfigurationsRequest_nextToken = &s2VaW
+
+var ListExperimentTargetAccountConfigurationsResponse = &sVmkD
+var ListExperimentTargetAccountConfigurationsResponse_targetAccountConfigurations = &sPaF7
+var ListExperimentTargetAccountConfigurationsResponse_nextToken = &s15s5
+
+var ListExperimentTemplatesRequest = &sOHSu
+var ListExperimentTemplatesRequest_maxResults = &siRWX
+var ListExperimentTemplatesRequest_nextToken = &s2tGH
+
+var ListExperimentTemplatesResponse = &s9BFY
+var ListExperimentTemplatesResponse_experimentTemplates = &sbItX
+var ListExperimentTemplatesResponse_nextToken = &sASci
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTargetAccountConfigurationsRequest = &sQpR8
+var ListTargetAccountConfigurationsRequest_experimentTemplateId = &spZlM
+var ListTargetAccountConfigurationsRequest_maxResults = &s09Mu
+var ListTargetAccountConfigurationsRequest_nextToken = &s1MTM
+
+var ListTargetAccountConfigurationsResponse = &syehZ
+var ListTargetAccountConfigurationsResponse_targetAccountConfigurations = &s4T6K
+var ListTargetAccountConfigurationsResponse_nextToken = &smrZB
+
+var ListTargetResourceTypesRequest = &sB9hm
+var ListTargetResourceTypesRequest_maxResults = &s9zms
+var ListTargetResourceTypesRequest_nextToken = &sGLd6
+
+var ListTargetResourceTypesResponse = &slXAH
+var ListTargetResourceTypesResponse_targetResourceTypes = &sJO0p
+var ListTargetResourceTypesResponse_nextToken = &sG8BH
+
+var StartExperimentRequest = &srVQ4
+var StartExperimentRequest_clientToken = &s4xLO
+var StartExperimentRequest_experimentTemplateId = &sYiIz
+var StartExperimentRequest_experimentOptions = &skSZ7
+var StartExperimentRequest_tags = &sZWPM
+
+var StartExperimentResponse = &sX8wS
+var StartExperimentResponse_experiment = &sRIPU
+
+var StopExperimentRequest = &sI3GM
+var StopExperimentRequest_id = &sf1li
+
+var StopExperimentResponse = &sCQBt
+var StopExperimentResponse_experiment = &sUSWW
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateExperimentTemplateRequest = &skgTb
+var UpdateExperimentTemplateRequest_id = &sQnDz
+var UpdateExperimentTemplateRequest_description = &skAB4
+var UpdateExperimentTemplateRequest_stopConditions = &sCLUi
+var UpdateExperimentTemplateRequest_targets = &sNt5C
+var UpdateExperimentTemplateRequest_actions = &s8EMi
+var UpdateExperimentTemplateRequest_roleArn = &sEoAY
+var UpdateExperimentTemplateRequest_logConfiguration = &sLMhX
+var UpdateExperimentTemplateRequest_experimentOptions = &s31bj
+var UpdateExperimentTemplateRequest_experimentReportConfiguration = &sWblv
+
+var UpdateExperimentTemplateResponse = &syrPJ
+var UpdateExperimentTemplateResponse_experimentTemplate = &sDkhE
+
+var UpdateSafetyLeverStateRequest = &sRz2f
+var UpdateSafetyLeverStateRequest_id = &sMWrT
+var UpdateSafetyLeverStateRequest_state = &s1VA5
+
+var UpdateSafetyLeverStateResponse = &s5DkC
+var UpdateSafetyLeverStateResponse_safetyLever = &sox5I
+
+var UpdateTargetAccountConfigurationRequest = &sfrdu
+var UpdateTargetAccountConfigurationRequest_experimentTemplateId = &sw9Vb
+var UpdateTargetAccountConfigurationRequest_accountId = &sSGv2
+var UpdateTargetAccountConfigurationRequest_roleArn = &s203L
+var UpdateTargetAccountConfigurationRequest_description = &sDnkU
+
+var UpdateTargetAccountConfigurationResponse = &sAc6C
+var UpdateTargetAccountConfigurationResponse_targetAccountConfiguration = &s56j7
+
+var FaultInjectionSimulator = &smithy.ServiceSchema{Schema: &sn1Pk, Version: "2020-12-01"}

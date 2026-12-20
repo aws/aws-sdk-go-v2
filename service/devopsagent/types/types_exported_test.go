@@ -12,6 +12,9 @@ func ExampleAdditionalServiceDetails_outputUsage() {
 	var union types.AdditionalServiceDetails
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.AdditionalServiceDetailsMemberAgentspace:
+		_ = v.Value // Value is types.RegisteredAgentSpaceServiceDetails
+
 	case *types.AdditionalServiceDetailsMemberAzuredevops:
 		_ = v.Value // Value is types.RegisteredAzureDevOpsServiceDetails
 
@@ -69,6 +72,7 @@ func ExampleAdditionalServiceDetails_outputUsage() {
 var _ *types.RegisteredRemoteAgentDetails
 var _ *types.RegisteredNewRelicDetails
 var _ *types.RegisteredGithubServiceDetails
+var _ *types.RegisteredAgentSpaceServiceDetails
 var _ *types.RegisteredGitLabServiceDetails
 var _ *types.RegisteredMCPServerDetails
 var _ *types.RegisteredRemoteAgentSigV4Details
@@ -217,6 +221,9 @@ func ExampleMCPServerAuthorizationConfig_outputUsage() {
 	case *types.MCPServerAuthorizationConfigMemberBearerToken:
 		_ = v.Value // Value is types.MCPServerBearerTokenConfig
 
+	case *types.MCPServerAuthorizationConfigMemberCustomHeaders:
+		_ = v.Value // Value is types.MCPServerCustomHeadersConfig
+
 	case *types.MCPServerAuthorizationConfigMemberOAuth3LO:
 		_ = v.Value // Value is types.MCPServerOAuth3LOConfig
 
@@ -234,6 +241,7 @@ func ExampleMCPServerAuthorizationConfig_outputUsage() {
 
 var _ *types.MCPServerAPIKeyConfig
 var _ *types.MCPServerOAuth3LOConfig
+var _ *types.MCPServerCustomHeadersConfig
 var _ *types.MCPServerOAuthClientCredentialsConfig
 var _ *types.MCPServerAuthorizationDiscoveryConfig
 var _ *types.MCPServerBearerTokenConfig
@@ -259,6 +267,24 @@ func ExampleMessage_outputUsage() {
 
 var _ []types.AssistantMessageBlock
 var _ []types.UserMessageBlock
+
+func ExampleNetworkAccessConfiguration_outputUsage() {
+	var union types.NetworkAccessConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.NetworkAccessConfigurationMemberPrivateAccess:
+		_ = v.Value // Value is types.PrivateNetworkAccess
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PrivateNetworkAccess
 
 func ExampleNewRelicServiceAuthorizationConfig_outputUsage() {
 	var union types.NewRelicServiceAuthorizationConfig
@@ -318,6 +344,32 @@ func ExamplePrivateConnectionMode_outputUsage() {
 var _ *types.SelfManagedInput
 var _ *types.ServiceManagedInput
 
+func ExampleRecurrence_outputUsage() {
+	var union types.Recurrence
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RecurrenceMemberDaily:
+		_ = v.Value // Value is types.DailyRecurrence
+
+	case *types.RecurrenceMemberMonthly:
+		_ = v.Value // Value is types.MonthlyRecurrence
+
+	case *types.RecurrenceMemberWeekly:
+		_ = v.Value // Value is types.WeeklyRecurrence
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.MonthlyRecurrence
+var _ *types.DailyRecurrence
+var _ *types.WeeklyRecurrence
+
 func ExampleRemoteAgentAuthorizationConfig_outputUsage() {
 	var union types.RemoteAgentAuthorizationConfig
 	// type switches can be used to check the union value
@@ -343,6 +395,28 @@ func ExampleRemoteAgentAuthorizationConfig_outputUsage() {
 var _ *types.RemoteAgentAPIKeyConfig
 var _ *types.RemoteAgentBearerTokenConfig
 var _ *types.RemoteAgentOAuthClientCredentialsConfig
+
+func ExampleScheduleSpec_outputUsage() {
+	var union types.ScheduleSpec
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ScheduleSpecMemberCron:
+		_ = v.Value // Value is types.CronSchedule
+
+	case *types.ScheduleSpecMemberTimeRange:
+		_ = v.Value // Value is types.TimeRangeSchedule
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.TimeRangeSchedule
+var _ *types.CronSchedule
 
 func ExampleSendMessageContentBlockDelta_outputUsage() {
 	var union types.SendMessageContentBlockDelta
@@ -420,6 +494,9 @@ func ExampleServiceConfiguration_outputUsage() {
 	var union types.ServiceConfiguration
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.ServiceConfigurationMemberAgentspace:
+		_ = v.Value // Value is types.AgentSpaceConfiguration
+
 	case *types.ServiceConfigurationMemberAws:
 		_ = v.Value // Value is types.AWSConfiguration
 
@@ -459,8 +536,14 @@ func ExampleServiceConfiguration_outputUsage() {
 	case *types.ServiceConfigurationMemberMcpserversplunk:
 		_ = v.Value // Value is types.MCPServerSplunkConfiguration
 
+	case *types.ServiceConfigurationMemberMsteams:
+		_ = v.Value // Value is types.MSTeamsConfiguration
+
 	case *types.ServiceConfigurationMemberPagerduty:
 		_ = v.Value // Value is types.PagerDutyConfiguration
+
+	case *types.ServiceConfigurationMemberReleaseManagement:
+		_ = v.Value // Value is types.ReleaseManagementConfiguration
 
 	case *types.ServiceConfigurationMemberRemoteagent:
 		_ = v.Value // Value is types.RemoteAgentConfiguration
@@ -476,6 +559,9 @@ func ExampleServiceConfiguration_outputUsage() {
 
 	case *types.ServiceConfigurationMemberSourceAws:
 		_ = v.Value // Value is types.SourceAwsConfiguration
+
+	case *types.ServiceConfigurationMemberSourceAwsOrg:
+		_ = v.Value // Value is types.SourceAwsOrgConfiguration
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -497,19 +583,26 @@ var _ *types.MCPServerSigV4Configuration
 var _ *types.EventChannelConfiguration
 var _ *types.GitLabConfiguration
 var _ *types.MCPServerConfiguration
+var _ *types.MSTeamsConfiguration
 var _ *types.AzureConfiguration
+var _ *types.AgentSpaceConfiguration
 var _ *types.SlackConfiguration
 var _ *types.MCPServerDatadogConfiguration
 var _ *types.RemoteAgentConfiguration
 var _ *types.MCPServerGrafanaConfiguration
 var _ *types.SourceAwsConfiguration
 var _ *types.AWSConfiguration
+var _ *types.ReleaseManagementConfiguration
 var _ *types.GitHubConfiguration
+var _ *types.SourceAwsOrgConfiguration
 
 func ExampleServiceDetails_outputUsage() {
 	var union types.ServiceDetails
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.ServiceDetailsMemberAgentspace:
+		_ = v.Value // Value is types.AgentSpaceServiceDetails
+
 	case *types.ServiceDetailsMemberAzureidentity:
 		_ = v.Value // Value is types.RegisteredAzureIdentityDetails
 
@@ -563,6 +656,7 @@ func ExampleServiceDetails_outputUsage() {
 
 var _ *types.GrafanaServiceDetails
 var _ *types.MCPServerSigV4ServiceDetails
+var _ *types.AgentSpaceServiceDetails
 var _ *types.DynatraceServiceDetails
 var _ *types.ServiceNowServiceDetails
 var _ *types.RemoteAgentServiceDetails

@@ -1965,7 +1965,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Cancels up to 50 jobs in an Batch job queue. This is a bulk version of <a>CancelJob</a>. Jobs that are in a\n        <code>SUBMITTED</code>, <code>PENDING</code>, or <code>RUNNABLE</code> state are cancelled\n      and the job status is updated to <code>FAILED</code>.</p>\n         <note>\n            <p>A <code>PENDING</code> job is cancelled after all dependency jobs are completed.\n        Therefore, it might take longer than expected to cancel a job in <code>PENDING</code>\n        status.</p>\n            <p>When you try to cancel an array parent job in <code>PENDING</code>, Batch attempts to\n        cancel all child jobs. The array parent job is cancelled when all child jobs are\n        completed.</p>\n         </note>\n         <p>Jobs that progressed to the <code>STARTING</code> or <code>RUNNING</code> state aren't\n      cancelled. These jobs must be terminated with the <a>TerminateJob</a> or\n        <a>TerminateJobs</a> operation.</p>\n         <p>Batch reports the result for each job individually in the response. Jobs that\n      were processed successfully are reported in the <code>successful</code> list. Jobs that\n      encountered errors are reported in the <code>errors</code> list. The response returns an\n      HTTP status code of <code>200</code> even when some jobs encountered errors, so check the\n      <code>errors</code> list. Jobs that can't be found are treated as successfully\n      processed.</p>",
+                "smithy.api#documentation": "<p>Cancels up to 50 jobs in an Batch job queue. This is a bulk version of <a>CancelJob</a>. Jobs that are in a\n        <code>SUBMITTED</code>, <code>PENDING</code>, or <code>RUNNABLE</code> state are cancelled\n      and the job status is updated to <code>FAILED</code>.</p>\n         <note>\n            <p>A <code>PENDING</code> job is cancelled after all dependency jobs are completed.\n        Therefore, it might take longer than expected to cancel a job in <code>PENDING</code>\n        status.</p>\n            <p>When you try to cancel an array parent job in <code>PENDING</code>, Batch attempts to\n        cancel all child jobs. The array parent job is cancelled when all child jobs are\n        completed.</p>\n         </note>\n         <p>Jobs that progressed to the <code>STARTING</code> or <code>RUNNING</code> state aren't\n      cancelled. These jobs must be terminated with the <a>TerminateJob</a> or\n        <a>TerminateJobs</a> operation.</p>\n         <p>Batch reports the result for each job individually in the response. Jobs that\n      were processed successfully are reported in the <code>successful</code> list. Jobs that\n      encountered errors are reported in the <code>errors</code> list. The response returns an\n      HTTP status code of <code>200</code> even when some jobs encountered errors, so check the\n      <code>errors</code> list. Jobs that can't be found are treated as successfully\n      processed.</p>\n         <important>\n            <p>This operation requires <code>batch:CancelJob</code> permission for each job in the\n        request. There is no separate <code>batch:CancelJobs</code> IAM action. If a caller's IAM\n        policy grants <code>batch:CancelJob</code>, they can use both the singular\n        <a>CancelJob</a> and bulk <code>CancelJobs</code> operations.</p>\n         </important>",
                 "smithy.api#examples": [
                     {
                         "title": "To cancel multiple jobs",
@@ -3383,7 +3383,7 @@
                 "eksConfiguration": {
                     "target": "com.amazonaws.batch#EksConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The details for the Amazon EKS cluster that supports the compute environment.</p>\n         <note>\n            <p>To create a compute environment that uses EKS resources, the caller must have\n        permissions to call <code>eks:DescribeCluster</code>.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>The details for the Amazon EKS cluster that supports the compute environment.</p>\n         <note>\n            <p>To create a compute environment that uses EKS resources, the caller must have\n        permissions to call <code>eks:DescribeCluster</code>. Additional Amazon EKS permissions are\n        required for Batch to manage an access entry on the cluster; see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html\">Amazon EKS access entry\n        authentication</a> in the <i>Batch User Guide</i>.</p>\n         </note>"
                     }
                 },
                 "context": {
@@ -5859,6 +5859,74 @@
                 "smithy.api#documentation": "<p>The properties for a task definition that describes the container and volume definitions of\n   an Amazon ECS task. You can specify which Docker images to use, the required resources, and other\n   configurations related to launching the task definition through an Amazon ECS service or task.</p>"
             }
         },
+        "com.amazonaws.batch#EksAccessEntry": {
+            "type": "structure",
+            "members": {
+                "desiredState": {
+                    "target": "com.amazonaws.batch#EksAccessEntryDesiredState",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The desired access entry state for the compute environment. Valid values:</p>\n         <dl>\n            <dt>ENABLED</dt>\n            <dd>\n               <p>Batch manages an access entry on the cluster for the compute environment.</p>\n            </dd>\n            <dt>DISABLED</dt>\n            <dd>\n               <p>Batch deletes the Batch-managed access entry for the cluster. This value is rejected if the cluster's\n       <code>authenticationMode</code> is <code>API</code>, because such a cluster doesn't support\n      the <code>aws-auth</code> ConfigMap.</p>\n            </dd>\n            <dt>INHERIT_FROM_CLUSTER</dt>\n            <dd>\n               <p>Batch defers to the cluster's current access entry <code>status</code>. On a cluster whose\n      authentication mode is <code>API</code>, Batch creates and manages an access entry. On a\n      cluster whose authentication mode is <code>API_AND_CONFIG_MAP</code> or\n       <code>CONFIG_MAP</code>, Batch neither adds nor removes an access entry.</p>\n            </dd>\n         </dl>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.batch#EksAccessEntryStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The observed state of the access entry on the cluster. <code>ACTIVE</code> means that an\n   access entry for the compute environment exists on the cluster and takes\n   precedence over the <code>aws-auth</code> ConfigMap. <code>INACTIVE</code> means that no\n   Batch-managed access entry is present. This is a read-only field returned by\n    <code>DescribeComputeEnvironments</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configures whether Batch manages an Amazon EKS access entry on the cluster for the compute\n   environment. For information on how the fields interact with the cluster's\n    <code>authenticationMode</code> and with other compute environments that share the cluster,\n   see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html\">Amazon EKS access entry\n    authentication</a> in the <i>Batch User Guide</i>.</p>\n         <note>\n            <p>Setting <code>desiredState=ENABLED</code> on a single compute environment does not guarantee that Batch creates an access\n    entry, and setting <code>desiredState=DISABLED</code> on a single compute environment does not guarantee that Batch deletes\n    one. Batch compares the <code>desiredState</code> across all compute environments that\n    target the same cluster. The Batch-managed access entry is created only when all compute environments have\n     <code>desiredState=ENABLED</code>, and deleted only when all have\n     <code>desiredState=DISABLED</code>. If you have multiple compute environments on the same\n    cluster, set <code>desiredState</code> consistently across all of them to avoid uncertainty.\n    For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html#eks-access-entries-reconciliation\">Reconciling\n     desiredState across compute environments</a> in the\n     <i>Batch User Guide</i>.</p>\n         </note>"
+            }
+        },
+        "com.amazonaws.batch#EksAccessEntryDesiredState": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "INHERIT_FROM_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INHERIT_FROM_CLUSTER"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The desired state for the Batch-managed Amazon EKS access entry on a compute environment.</p>"
+            }
+        },
+        "com.amazonaws.batch#EksAccessEntryStatus": {
+            "type": "enum",
+            "members": {
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "INACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INACTIVE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The observed state of the Batch-managed Amazon EKS access entry on a compute environment.</p>"
+            }
+        },
         "com.amazonaws.batch#EksAnnotationsMap": {
             "type": "map",
             "key": {
@@ -5992,10 +6060,30 @@
                         "smithy.api#documentation": "<p>The namespace of the Amazon EKS cluster. Batch manages pods in this namespace. The value\n   can't left empty or null. It must be fewer than 64 characters long, can't be set to\n    <code>default</code>, can't start with \"<code>kube-</code>,\" and must match this regular\n   expression: <code>^[a-z0-9]([-a-z0-9]*[a-z0-9])?$</code>. For more information, see <a href=\"https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/\">Namespaces</a> in the Kubernetes documentation.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "accessEntry": {
+                    "target": "com.amazonaws.batch#EksAccessEntry",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Batch-managed Amazon EKS access entry for the compute environment. Set\n    <code>desiredState</code> to declare whether Batch manages an access entry on the cluster. In\n   a <code>DescribeComputeEnvironments</code> response, <code>desiredState</code> is the value that\n   Batch recorded for the compute environment and <code>status</code> is the observed state of\n   the access entry on the cluster. To change the access entry on an existing compute environment,\n   use <a href=\"https://docs.aws.amazon.com/batch/latest/APIReference/API_EksConfigurationUpdate.html#Batch-Type-EksConfigurationUpdate-accessEntry\">\n               <code>EksConfigurationUpdate.accessEntry</code>\n            </a>.</p>\n         <p>Whether the entry is provisioned on the cluster depends on the cluster's\n    <code>authenticationMode</code> and the <code>desiredState</code> recorded for each Batch compute\n   environment targeting the cluster. For more information,\n   see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html\">Amazon EKS access entry\n    authentication</a> in the <i>Batch User Guide</i>.</p>\n         <p>If you don't specify this field, Batch doesn't record a <code>desiredState</code> for the\n   compute environment and <code>DescribeComputeEnvironments</code> doesn't return one. For the\n   purpose of provisioning the access entry, Batch behaves as it does for\n    <code>INHERIT_FROM_CLUSTER</code>.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration for the Amazon EKS cluster that supports the Batch compute environment. The\n   cluster must exist before the compute environment can be created.</p>"
+            }
+        },
+        "com.amazonaws.batch#EksConfigurationUpdate": {
+            "type": "structure",
+            "members": {
+                "accessEntry": {
+                    "target": "com.amazonaws.batch#EksAccessEntry",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated access entry configuration for the compute environment. Set\n    <code>desiredState</code> to declare whether Batch will manage an access entry on the cluster.\n   For the accepted values, see <a href=\"https://docs.aws.amazon.com/batch/latest/APIReference/API_EksAccessEntry.html\">\n               <code>EksAccessEntry</code>\n            </a>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An object that represents the attributes of an Batch compute environment's Amazon EKS\n   configuration that can be updated. Currently <code>accessEntry</code> is the only attribute that you can\n   change after the compute environment is created. For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html\">Amazon EKS access entry\n    authentication</a> in the <i>Batch User Guide</i>.</p>"
             }
         },
         "com.amazonaws.batch#EksContainer": {
@@ -6170,6 +6258,47 @@
                 "target": "com.amazonaws.batch#EksContainerEnvironmentVariable"
             }
         },
+        "com.amazonaws.batch#EksContainerLinuxCapabilities": {
+            "type": "structure",
+            "members": {
+                "add": {
+                    "target": "com.amazonaws.batch#EksContainerLinuxCapabilityList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Linux capabilities to add to the default capability set for the container. This\n   parameter contains up to 64 values. Specify capability names without the <code>CAP_</code>\n   prefix.</p>"
+                    }
+                },
+                "drop": {
+                    "target": "com.amazonaws.batch#EksContainerLinuxCapabilityList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Linux capabilities to remove from the default capability set for the container. This\n   parameter contains up to 64 values. Specify capability names without the <code>CAP_</code>\n   prefix.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Linux capabilities for the container. For more information, see <a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-capabilities-for-a-container\">Set capabilities for a container</a> in the <i>Kubernetes\n   documentation</i>.</p>"
+            }
+        },
+        "com.amazonaws.batch#EksContainerLinuxCapability": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.batch#EksContainerLinuxCapabilityList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.batch#EksContainerLinuxCapability"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 64
+                }
+            }
+        },
         "com.amazonaws.batch#EksContainerOverride": {
             "type": "structure",
             "members": {
@@ -6246,13 +6375,13 @@
                 "runAsUser": {
                     "target": "com.amazonaws.batch#Long",
                     "traits": {
-                        "smithy.api#documentation": "<p>When this parameter is specified, the container is run as the specified user ID\n    (<code>uid</code>). If this parameter isn't specified, the default is the user that's specified\n   in the image metadata. This parameter maps to <code>RunAsUser</code> and <code>MustRanAs</code>\n   policy in the <a href=\"https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups\">Users\n    and groups pod security policies</a> in the <i>Kubernetes\n   documentation</i>.</p>"
+                        "smithy.api#documentation": "<p>When this parameter is specified, the container is run as the specified user ID\n    (<code>uid</code>). If this parameter isn't specified, the default is the user that's specified\n   in the image metadata. The supported value range is <code>0</code> through\n    <code>2147483647</code>. This parameter maps to <code>RunAsUser</code> and\n    <code>MustRunAs</code> policy in the <a href=\"https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups\">Users\n    and groups pod security policies</a> in the <i>Kubernetes\n   documentation</i>.</p>"
                     }
                 },
                 "runAsGroup": {
                     "target": "com.amazonaws.batch#Long",
                     "traits": {
-                        "smithy.api#documentation": "<p>When this parameter is specified, the container is run as the specified group ID\n    (<code>gid</code>). If this parameter isn't specified, the default is the group that's specified\n   in the image metadata. This parameter maps to <code>RunAsGroup</code> and <code>MustRunAs</code>\n   policy in the <a href=\"https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups\">Users\n    and groups pod security policies</a> in the <i>Kubernetes\n   documentation</i>.</p>"
+                        "smithy.api#documentation": "<p>When this parameter is specified, the container is run as the specified group ID\n    (<code>gid</code>). If this parameter isn't specified, the default is the group that's specified\n   in the image metadata. The supported value range is <code>0</code> through\n    <code>2147483647</code>. This parameter maps to <code>RunAsGroup</code> and\n    <code>MustRunAs</code> policy in the <a href=\"https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups\">Users\n    and groups pod security policies</a> in the <i>Kubernetes\n   documentation</i>.</p>"
                     }
                 },
                 "privileged": {
@@ -6277,6 +6406,18 @@
                     "target": "com.amazonaws.batch#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p>When this parameter is specified, the container is run as a user with a <code>uid</code>\n   other than 0. If this parameter isn't specified, so such rule is enforced. This parameter maps to\n    <code>RunAsUser</code> and <code>MustRunAsNonRoot</code> policy in the <a href=\"https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups\">Users\n    and groups pod security policies</a> in the <i>Kubernetes\n   documentation</i>.</p>"
+                    }
+                },
+                "capabilities": {
+                    "target": "com.amazonaws.batch#EksContainerLinuxCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Adds or removes Linux capabilities from the container's default capability set.\n   With Linux capabilities, you can grant specific privileges without granting full root\n   permissions.</p>"
+                    }
+                },
+                "seccompProfile": {
+                    "target": "com.amazonaws.batch#EksSeccompProfile",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The seccomp profile for the container. A container-level seccomp profile overrides the\n   profile in the pod security context, which defines security settings that apply to all\n   containers in the pod unless a container overrides them. If this parameter isn't specified,\n   the container uses the pod security context's seccomp profile when one is specified.</p>"
                     }
                 }
             },
@@ -6484,6 +6625,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates if the processes in a container are shared, or visible, to other containers in the\n   same pod. For more information, see <a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/\">Share\n    Process Namespace between Containers in a Pod</a>.</p>"
                     }
+                },
+                "securityContext": {
+                    "target": "com.amazonaws.batch#EksPodSecurityContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The security context to apply to the pod. The settings apply to all containers in the\n   pod unless an individual container specifies an overriding value.</p>"
+                    }
                 }
             },
             "traits": {
@@ -6558,6 +6705,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates if the processes in a container are shared, or visible, to other containers in the\n   same pod. For more information, see <a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/\">Share\n    Process Namespace between Containers in a Pod</a>.</p>"
                     }
+                },
+                "securityContext": {
+                    "target": "com.amazonaws.batch#EksPodSecurityContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The security context applied to the pod. The settings apply to all containers in the\n   pod unless an individual container specifies an overriding value.</p>"
+                    }
                 }
             },
             "traits": {
@@ -6588,6 +6741,44 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>An object that contains overrides for the Kubernetes pod properties of a job.</p>"
+            }
+        },
+        "com.amazonaws.batch#EksPodSecurityContext": {
+            "type": "structure",
+            "members": {
+                "runAsUser": {
+                    "target": "com.amazonaws.batch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user ID that runs containers in the pod when a container does not specify its own\n   user ID. The supported value range is <code>0</code> through\n    <code>2147483647</code>.</p>"
+                    }
+                },
+                "runAsGroup": {
+                    "target": "com.amazonaws.batch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The primary group ID that runs containers in the pod when a container does not specify\n   its own group ID. The supported value range is <code>0</code> through\n    <code>2147483647</code>.</p>"
+                    }
+                },
+                "runAsNonRoot": {
+                    "target": "com.amazonaws.batch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Kubernetes validates that containers in the pod don't run as the root user\n   unless a container specifies an overriding value.</p>"
+                    }
+                },
+                "seccompProfile": {
+                    "target": "com.amazonaws.batch#EksSeccompProfile",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default seccomp profile for containers in the pod. A container-level seccomp profile\n   overrides this value.</p>"
+                    }
+                },
+                "fsGroup": {
+                    "target": "com.amazonaws.batch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A special supplemental group that is applied to all containers in the pod. Some volume\n   types allow Kubernetes to change the ownership and permissions of the volume contents to this group\n   when the volume is mounted. The supported value range is <code>0</code> through\n    <code>2147483647</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The security context for the pod. The settings apply to all containers in the pod when\n   the container does not specify an overriding value. For more information, see <a href=\"https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod\">Set the security context for a Pod</a> in the <i>Kubernetes\n   documentation</i>.</p>"
             }
         },
         "com.amazonaws.batch#EksProperties": {
@@ -6639,6 +6830,60 @@
             },
             "value": {
                 "target": "com.amazonaws.batch#Quantity"
+            }
+        },
+        "com.amazonaws.batch#EksSeccompLocalhostProfile": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 4095
+                }
+            }
+        },
+        "com.amazonaws.batch#EksSeccompProfile": {
+            "type": "structure",
+            "members": {
+                "type": {
+                    "target": "com.amazonaws.batch#EksSeccompProfileType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The seccomp profile type can be one of the following values:</p>\n         <dl>\n            <dt>RuntimeDefault</dt>\n            <dd>\n               <p>The <code>RuntimeDefault</code> value uses the container runtime's default seccomp\n      profile.</p>\n            </dd>\n            <dt>Unconfined</dt>\n            <dd>\n               <p>The <code>Unconfined</code> value doesn't filter the container with seccomp.</p>\n            </dd>\n            <dt>Localhost</dt>\n            <dd>\n               <p>The <code>Localhost</code> value uses a custom profile at the path specified by\n       <code>localhostProfile</code>.</p>\n            </dd>\n         </dl>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "localhostProfile": {
+                    "target": "com.amazonaws.batch#EksSeccompLocalhostProfile",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The path of the profile on the node, relative to the configured seccomp profile location.\n   You must specify this parameter when <code>type</code> is <code>Localhost</code>. Don't set this\n   parameter for any other type. You are responsible for ensuring that the profile exists on every\n   eligible worker node. For information about providing files to Amazon EKS nodes, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-launch-templates.html\">Use a launch template with\n    Batch on Amazon EKS</a> in the <i>Batch User Guide</i>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Linux seccomp profile for a pod or container. For more information, see <a href=\"https://kubernetes.io/docs/tutorials/security/seccomp/\">Restrict a Container's\n    Syscalls with seccomp</a> in the <i>Kubernetes documentation</i>.</p>"
+            }
+        },
+        "com.amazonaws.batch#EksSeccompProfileType": {
+            "type": "enum",
+            "members": {
+                "RUNTIME_DEFAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RuntimeDefault"
+                    }
+                },
+                "LOCALHOST": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Localhost"
+                    }
+                },
+                "UNCONFINED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Unconfined"
+                    }
+                }
             }
         },
         "com.amazonaws.batch#EksSecret": {
@@ -7473,7 +7718,7 @@
                 "nodeProperties": {
                     "target": "com.amazonaws.batch#NodeProperties",
                     "traits": {
-                        "smithy.api#documentation": "<p>An object with properties that are specific to multi-node parallel jobs. When\n    <code>nodeProperties</code> is used in the job definition, it can't be used in addition to\n    <code>containerProperties</code>, <code>ecsProperties</code>, or\n   <code>eksProperties</code>.</p>\n         <note>\n            <p>If the job runs on Fargate resources, don't specify <code>nodeProperties</code>. Use\n     <code>containerProperties</code> instead.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>An object with properties that are specific to multi-node parallel jobs. When\n    <code>nodeProperties</code> is used in the job definition, it can't be used in addition to\n    <code>containerProperties</code>, <code>ecsProperties</code>, or\n   <code>eksProperties</code>.</p>\n         <note>\n            <p>If the job runs on Fargate resources, don't specify <code>nodeProperties</code>. We\n    recommend <code>ecsProperties</code>, which supports both single-container and multi-container\n    jobs. <code>containerProperties</code> is also supported for single-container jobs.</p>\n         </note>"
                     }
                 },
                 "tags": {
@@ -10381,13 +10626,13 @@
                 "containerProperties": {
                     "target": "com.amazonaws.batch#ContainerProperties",
                     "traits": {
-                        "smithy.api#documentation": "<p>An object with properties specific to Amazon ECS-based single-node container-based jobs. If the\n      job definition's <code>type</code> parameter is <code>container</code>, then you must specify\n      either <code>containerProperties</code> or <code>nodeProperties</code>. This must not be\n      specified for Amazon EKS-based job definitions.</p>\n         <note>\n            <p>If the job runs on Fargate resources, then you must not specify\n          <code>nodeProperties</code>; use only <code>containerProperties</code>.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>An object with properties specific to Amazon ECS-based single-node container-based jobs. If the\n      job definition's <code>type</code> parameter is <code>container</code>, then you must specify\n      either <code>containerProperties</code> or <code>nodeProperties</code>. This must not be\n      specified for Amazon EKS-based job definitions.</p>\n         <note>\n            <p>If the job runs on Fargate resources, then you must not specify\n          <code>nodeProperties</code>. We recommend <code>ecsProperties</code>, which supports both\n          single-container and multi-container jobs. <code>containerProperties</code> is also\n          supported for single-container jobs. For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/multi-container-jobs.html\">Multi-container jobs</a> in the\n            <i>Batch User Guide</i>.</p>\n         </note>"
                     }
                 },
                 "nodeProperties": {
                     "target": "com.amazonaws.batch#NodeProperties",
                     "traits": {
-                        "smithy.api#documentation": "<p>An object with properties specific to multi-node parallel jobs. If you specify node\n      properties for a job, it becomes a multi-node parallel job. For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/multi-node-parallel-jobs.html\">Multi-node Parallel\n        Jobs</a> in the <i>Batch User Guide</i>.</p>\n         <note>\n            <p>If the job runs on Fargate resources, then you must not specify\n          <code>nodeProperties</code>; use <code>containerProperties</code> instead.</p>\n         </note>\n         <note>\n            <p>If the job runs on Amazon EKS resources, then you must not specify\n          <code>nodeProperties</code>.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>An object with properties specific to multi-node parallel jobs. If you specify node\n      properties for a job, it becomes a multi-node parallel job. For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/multi-node-parallel-jobs.html\">Multi-node Parallel\n        Jobs</a> in the <i>Batch User Guide</i>.</p>\n         <note>\n            <p>If the job runs on Fargate resources, then you must not specify\n          <code>nodeProperties</code>. We recommend <code>ecsProperties</code>, which supports both\n          single-container and multi-container jobs. <code>containerProperties</code> is also\n          supported for single-container jobs.</p>\n         </note>\n         <note>\n            <p>If the job runs on Amazon EKS resources, then you must not specify\n          <code>nodeProperties</code>.</p>\n         </note>"
                     }
                 },
                 "retryStrategy": {
@@ -12144,7 +12389,7 @@
                 "resourceRequirements": {
                     "target": "com.amazonaws.batch#ResourceRequirements",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type and amount of a resource to assign to a container. The only supported resource is a\n   GPU.</p>"
+                        "smithy.api#documentation": "<p>The type and amount of a resource to assign to a container. The supported resources include\n   <code>GPU</code>, <code>MEMORY</code>, and <code>VCPU</code>.</p>"
                     }
                 },
                 "secrets": {
@@ -12281,7 +12526,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Terminates up to 50 jobs in a job queue. This is a bulk version of <a>TerminateJob</a>. Jobs that are in the <code>STARTING</code> or\n        <code>RUNNING</code> state are terminated, which causes them to transition to\n        <code>FAILED</code>. Jobs that have not progressed to the <code>STARTING</code> state are\n      cancelled.</p>\n         <p>Batch reports the result for each job individually in the response. Jobs that\n      were processed successfully are reported in the <code>successful</code> list. Jobs that\n      encountered errors are reported in the <code>errors</code> list. The response returns an\n      HTTP status code of <code>200</code> even when some jobs encountered errors, so check the\n      <code>errors</code> list. Jobs that can't be found are treated as successfully\n      processed.</p>",
+                "smithy.api#documentation": "<p>Terminates up to 50 jobs in a job queue. This is a bulk version of <a>TerminateJob</a>. Jobs that are in the <code>STARTING</code> or\n        <code>RUNNING</code> state are terminated, which causes them to transition to\n        <code>FAILED</code>. Jobs that have not progressed to the <code>STARTING</code> state are\n      cancelled.</p>\n         <p>Batch reports the result for each job individually in the response. Jobs that\n      were processed successfully are reported in the <code>successful</code> list. Jobs that\n      encountered errors are reported in the <code>errors</code> list. The response returns an\n      HTTP status code of <code>200</code> even when some jobs encountered errors, so check the\n      <code>errors</code> list. Jobs that can't be found are treated as successfully\n      processed.</p>\n         <important>\n            <p>This operation requires <code>batch:TerminateJob</code> permission for each job in the\n        request. There is no separate <code>batch:TerminateJobs</code> IAM action. If a caller's IAM\n        policy grants <code>batch:TerminateJob</code>, they can use both the singular\n        <a>TerminateJob</a> and bulk <code>TerminateJobs</code> operations.</p>\n         </important>",
                 "smithy.api#examples": [
                     {
                         "title": "To terminate multiple jobs",
@@ -12475,7 +12720,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Terminates up to 50 service jobs in a job queue. This is a bulk version of <a>TerminateServiceJob</a>.</p>\n         <p>Batch reports the result for each service job individually in the response. Service jobs that were processed successfully are reported in the <code>successful</code> list. Service jobs that encountered errors are reported in the <code>errors</code> list. The response returns an HTTP status code of <code>200</code> even when some service jobs encountered errors, so check the <code>errors</code> list. Service jobs that can't be found are treated as successfully processed.</p>",
+                "smithy.api#documentation": "<p>Terminates up to 50 service jobs in a job queue. This is a bulk version of <a>TerminateServiceJob</a>.</p>\n         <p>Batch reports the result for each service job individually in the response. Service jobs that were processed successfully are reported in the <code>successful</code> list. Service jobs that encountered errors are reported in the <code>errors</code> list. The response returns an HTTP status code of <code>200</code> even when some service jobs encountered errors, so check the <code>errors</code> list. Service jobs that can't be found are treated as successfully processed.</p>\n         <important>\n            <p>This operation requires <code>batch:TerminateServiceJob</code> permission for each service job in the\n            request. There is no separate <code>batch:TerminateServiceJobs</code> IAM action. If a caller's IAM\n            policy grants <code>batch:TerminateServiceJob</code>, they can use both the singular\n            <code>TerminateServiceJob</code> and bulk <code>TerminateServiceJobs</code> operations.</p>\n         </important>",
                 "smithy.api#examples": [
                     {
                         "title": "To terminate multiple service jobs",
@@ -12831,6 +13076,12 @@
                     "target": "com.amazonaws.batch#EcsSettings",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon ECS settings for the compute environment. These settings control CloudWatch\n      Container Insights collection for the compute environment.</p>"
+                    }
+                },
+                "eksConfiguration": {
+                    "target": "com.amazonaws.batch#EksConfigurationUpdate",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Updates the Amazon EKS configuration for the compute environment. Only specify this\n      parameter if the compute environment's <code>containerOrchestrationType</code> is\n      <code>EKS</code>. Currently, the <code>accessEntry</code> setting is the only Amazon EKS configuration that\n      you can change after the compute environment is created. For more information, see <a href=\"https://docs.aws.amazon.com/batch/latest/userguide/eks-access-entries.html\">Amazon EKS access entry\n      authentication</a> in the <i>Batch User Guide</i>.</p>"
                     }
                 }
             },

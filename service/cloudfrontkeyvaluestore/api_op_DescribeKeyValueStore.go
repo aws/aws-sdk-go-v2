@@ -4,11 +4,13 @@ package cloudfrontkeyvaluestore
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfrontkeyvaluestore/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
 
-// Returns metadata information about Key Value Store.
+// Returns metadata information about the key value store.
 func (c *Client) DescribeKeyValueStore(ctx context.Context, params *DescribeKeyValueStoreInput, optFns ...func(*Options)) (*DescribeKeyValueStoreOutput, error) {
 	if params == nil {
 		params = &DescribeKeyValueStoreInput{}
@@ -26,7 +28,7 @@ func (c *Client) DescribeKeyValueStore(ctx context.Context, params *DescribeKeyV
 
 type DescribeKeyValueStoreInput struct {
 
-	// The Amazon Resource Name (ARN) of the Key Value Store.
+	// The Amazon Resource Name (ARN) of the key value store.
 	//
 	// This member is required.
 	KvsARN *string
@@ -34,47 +36,58 @@ type DescribeKeyValueStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeKeyValueStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeKeyValueStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeKeyValueStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KvsARN != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreRequest_KvsARN, *v.KvsARN)
+	}
+}
 func (in *DescribeKeyValueStoreInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.KvsARN = in.KvsARN
 
 }
 
-// Metadata information about a Key Value Store.
+// Metadata information about a key value store.
 type DescribeKeyValueStoreOutput struct {
 
-	// Date and time when the Key Value Store was created.
+	// Date and time when the key value store was created.
 	//
 	// This member is required.
 	Created *time.Time
 
-	// The version identifier for the current version of the Key Value Store.
+	// The version identifier for the current version of the key value store.
 	//
 	// This member is required.
 	ETag *string
 
-	// Number of key value pairs in the Key Value Store.
+	// Number of key-value pairs in the key value store.
 	//
 	// This member is required.
 	ItemCount *int32
 
-	// The Amazon Resource Name (ARN) of the Key Value Store.
+	// The Amazon Resource Name (ARN) of the key value store.
 	//
 	// This member is required.
 	KvsARN *string
 
-	// Total size of the Key Value Store in bytes.
+	// Total size of the key value store in bytes.
 	//
 	// This member is required.
 	TotalSizeInBytes *int64
 
-	// The reason for Key Value Store creation failure.
+	// The reason why the key value store wasn't created.
 	FailureReason *string
 
-	// Date and time when the key value pairs in the Key Value Store was last modified.
+	// Date and time when the key-value pairs in the key value store was last modified.
 	LastModified *time.Time
 
-	// The current status of the Key Value Store.
+	// The current status of the key value store.
 	Status *string
 
 	// Metadata pertaining to the operation's result.
@@ -83,13 +96,74 @@ type DescribeKeyValueStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeKeyValueStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeKeyValueStoreResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeKeyValueStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Created != nil {
+		s.WriteTime(schemas.DescribeKeyValueStoreResponse_Created, *v.Created)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreResponse_ETag, *v.ETag)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreResponse_FailureReason, *v.FailureReason)
+	}
+	if v.ItemCount != nil {
+		s.WriteInt32(schemas.DescribeKeyValueStoreResponse_ItemCount, *v.ItemCount)
+	}
+	if v.KvsARN != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreResponse_KvsARN, *v.KvsARN)
+	}
+	if v.LastModified != nil {
+		s.WriteTime(schemas.DescribeKeyValueStoreResponse_LastModified, *v.LastModified)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DescribeKeyValueStoreResponse_Status, *v.Status)
+	}
+	if v.TotalSizeInBytes != nil {
+		s.WriteInt64(schemas.DescribeKeyValueStoreResponse_TotalSizeInBytes, *v.TotalSizeInBytes)
+	}
+}
+func (v *DescribeKeyValueStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeKeyValueStoreResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeKeyValueStoreResponse_Created:
+			v.Created = new(time.Time)
+			return d.ReadTime(schemas.DescribeKeyValueStoreResponse_Created, v.Created)
+		case schemas.DescribeKeyValueStoreResponse_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DescribeKeyValueStoreResponse_ETag, v.ETag)
+		case schemas.DescribeKeyValueStoreResponse_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.DescribeKeyValueStoreResponse_FailureReason, v.FailureReason)
+		case schemas.DescribeKeyValueStoreResponse_ItemCount:
+			v.ItemCount = new(int32)
+			return d.ReadInt32(schemas.DescribeKeyValueStoreResponse_ItemCount, v.ItemCount)
+		case schemas.DescribeKeyValueStoreResponse_KvsARN:
+			v.KvsARN = new(string)
+			return d.ReadString(schemas.DescribeKeyValueStoreResponse_KvsARN, v.KvsARN)
+		case schemas.DescribeKeyValueStoreResponse_LastModified:
+			v.LastModified = new(time.Time)
+			return d.ReadTime(schemas.DescribeKeyValueStoreResponse_LastModified, v.LastModified)
+		case schemas.DescribeKeyValueStoreResponse_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DescribeKeyValueStoreResponse_Status, v.Status)
+		case schemas.DescribeKeyValueStoreResponse_TotalSizeInBytes:
+			v.TotalSizeInBytes = new(int64)
+			return d.ReadInt64(schemas.DescribeKeyValueStoreResponse_TotalSizeInBytes, v.TotalSizeInBytes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeKeyValueStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDescribeKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeKeyValueStore, schemas.DescribeKeyValueStoreRequest, schemas.DescribeKeyValueStoreResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDescribeKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeKeyValueStore, schemas.DescribeKeyValueStoreRequest, schemas.DescribeKeyValueStoreResponse), output: &DescribeKeyValueStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

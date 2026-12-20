@@ -120,8 +120,11 @@ func TestCheckResponseSnapshot_ScanSbom(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ScanSbom(context.Background(), &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -144,8 +147,11 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.ScanSbom(context.Background(), &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -174,8 +180,11 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.ScanSbom(context.Background(), &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -203,8 +212,11 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.ScanSbom(context.Background(), &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -242,8 +254,11 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.ScanSbom(context.Background(), &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

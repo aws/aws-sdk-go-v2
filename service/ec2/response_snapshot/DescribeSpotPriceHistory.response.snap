@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSpotPriceHistoryResponse><nextToken>__NextToken__</nextToken><spotPriceHistorySet><item><availabilityZone>__AvailabilityZone__</availabilityZone><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><instanceType>a1.medium</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>__SpotPrice__</spotPrice><timestamp>2000-01-01T00:00:00Z</timestamp></item><item><availabilityZone>__AvailabilityZone__</availabilityZone><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><instanceType>a1.medium</instanceType><productDescription>Linux/UNIX</productDescription><spotPrice>__SpotPrice__</spotPrice><timestamp>2000-01-01T00:00:00Z</timestamp></item></spotPriceHistorySet></DescribeSpotPriceHistoryResponse>

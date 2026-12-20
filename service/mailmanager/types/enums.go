@@ -104,6 +104,10 @@ const (
 	ArchiveStringEmailAttributeFrom         ArchiveStringEmailAttribute = "FROM"
 	ArchiveStringEmailAttributeCc           ArchiveStringEmailAttribute = "CC"
 	ArchiveStringEmailAttributeSubject      ArchiveStringEmailAttribute = "SUBJECT"
+	ArchiveStringEmailAttributeMessageId    ArchiveStringEmailAttribute = "MESSAGE_ID"
+	ArchiveStringEmailAttributeInReplyTo    ArchiveStringEmailAttribute = "IN_REPLY_TO"
+	ArchiveStringEmailAttributeReferences   ArchiveStringEmailAttribute = "REFERENCES"
+	ArchiveStringEmailAttributeReplyTo      ArchiveStringEmailAttribute = "REPLY_TO"
 	ArchiveStringEmailAttributeEnvelopeTo   ArchiveStringEmailAttribute = "ENVELOPE_TO"
 	ArchiveStringEmailAttributeEnvelopeFrom ArchiveStringEmailAttribute = "ENVELOPE_FROM"
 )
@@ -118,6 +122,10 @@ func (ArchiveStringEmailAttribute) Values() []ArchiveStringEmailAttribute {
 		"FROM",
 		"CC",
 		"SUBJECT",
+		"MESSAGE_ID",
+		"IN_REPLY_TO",
+		"REFERENCES",
+		"REPLY_TO",
 		"ENVELOPE_TO",
 		"ENVELOPE_FROM",
 	}
@@ -137,6 +145,56 @@ const (
 func (ArchiveStringOperator) Values() []ArchiveStringOperator {
 	return []ArchiveStringOperator{
 		"CONTAINS",
+	}
+}
+
+type ArchiveThreadLinkState string
+
+// Enum values for ArchiveThreadLinkState
+const (
+	// The entry has no parent.
+	ArchiveThreadLinkStateRoot ArchiveThreadLinkState = "ROOT"
+	// Exactly one entry of the thread is the parent.
+	ArchiveThreadLinkStateLinked ArchiveThreadLinkState = "LINKED"
+	// The entry has a parent, and no entry of the thread is that parent.
+	ArchiveThreadLinkStateUnlinked ArchiveThreadLinkState = "UNLINKED"
+	// The entry has a parent, and more than one entry of the thread matches it.
+	ArchiveThreadLinkStateConflict ArchiveThreadLinkState = "CONFLICT"
+)
+
+// Values returns all known values for ArchiveThreadLinkState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ArchiveThreadLinkState) Values() []ArchiveThreadLinkState {
+	return []ArchiveThreadLinkState{
+		"ROOT",
+		"LINKED",
+		"UNLINKED",
+		"CONFLICT",
+	}
+}
+
+type ArchiveThreadStatus string
+
+// Enum values for ArchiveThreadStatus
+const (
+	// Messages holds every archived message of the conversation.
+	ArchiveThreadStatusComplete ArchiveThreadStatus = "COMPLETE"
+	// The conversation has more archived messages than Messages holds. Messages holds
+	// the entries around the requested message, or the newest entries when the
+	// requested message has no entry. Maps from the internal PARTIAL value.
+	ArchiveThreadStatusTruncated ArchiveThreadStatus = "TRUNCATED"
+)
+
+// Values returns all known values for ArchiveThreadStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ArchiveThreadStatus) Values() []ArchiveThreadStatus {
+	return []ArchiveThreadStatus{
+		"COMPLETE",
+		"TRUNCATED",
 	}
 }
 
@@ -791,6 +849,23 @@ func (RuleNumberOperator) Values() []RuleNumberOperator {
 	}
 }
 
+type RuleSetFilterKey string
+
+// Enum values for RuleSetFilterKey
+const (
+	RuleSetFilterKeyContainsActionType RuleSetFilterKey = "CONTAINS_ACTION_TYPE"
+)
+
+// Values returns all known values for RuleSetFilterKey. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuleSetFilterKey) Values() []RuleSetFilterKey {
+	return []RuleSetFilterKey{
+		"CONTAINS_ACTION_TYPE",
+	}
+}
+
 type RuleStringEmailAttribute string
 
 // Enum values for RuleStringEmailAttribute
@@ -1008,5 +1083,28 @@ func (TrustStoreResponseOption) Values() []TrustStoreResponseOption {
 	return []TrustStoreResponseOption{
 		"EXCLUDE",
 		"INCLUDE",
+	}
+}
+
+type ValidationExceptionReason string
+
+// Enum values for ValidationExceptionReason
+const (
+	ValidationExceptionReasonSecretNotFound           ValidationExceptionReason = "SECRET_NOT_FOUND"
+	ValidationExceptionReasonCannotAccessSecret       ValidationExceptionReason = "CANNOT_ACCESS_SECRET"
+	ValidationExceptionReasonCannotDecryptSecret      ValidationExceptionReason = "CANNOT_DECRYPT_SECRET"
+	ValidationExceptionReasonSecretHasIncorrectFormat ValidationExceptionReason = "SECRET_HAS_INCORRECT_FORMAT"
+)
+
+// Values returns all known values for ValidationExceptionReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationExceptionReason) Values() []ValidationExceptionReason {
+	return []ValidationExceptionReason{
+		"SECRET_NOT_FOUND",
+		"CANNOT_ACCESS_SECRET",
+		"CANNOT_DECRYPT_SECRET",
+		"SECRET_HAS_INCORRECT_FORMAT",
 	}
 }

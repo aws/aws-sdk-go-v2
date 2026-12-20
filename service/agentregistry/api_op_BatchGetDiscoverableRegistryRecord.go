@@ -13,7 +13,11 @@ import (
 //	Retrieves multiple discoverable registry records by ID from a single registry.
 //
 // Records that cannot be retrieved are reported individually in the errors list
-// rather than failing the entire request.
+// rather than failing the entire request. For each skill record that has a skill
+// package, the operation also returns artifact . It contains a short-lived
+// download URL and a SHA-256 checksum for the package of the record's latest
+// approved revision. If the registry can't create a download URL for a package,
+// the whole request fails.
 func (c *Client) BatchGetDiscoverableRegistryRecord(ctx context.Context, params *BatchGetDiscoverableRegistryRecordInput, optFns ...func(*Options)) (*BatchGetDiscoverableRegistryRecordOutput, error) {
 	if params == nil {
 		params = &BatchGetDiscoverableRegistryRecordInput{}
@@ -47,7 +51,9 @@ func (v *BatchGetDiscoverableRegistryRecordInput) Serialize(s smithy.ShapeSerial
 }
 
 func (v *BatchGetDiscoverableRegistryRecordInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRegistryRecordsEntryList(s, schemas.BatchGetDiscoverableRegistryRecordRequest_entries, v.Entries)
+	if v.Entries != nil {
+		serializeRegistryRecordsEntryList(s, schemas.BatchGetDiscoverableRegistryRecordRequest_entries, v.Entries)
+	}
 }
 
 type BatchGetDiscoverableRegistryRecordOutput struct {
@@ -77,8 +83,12 @@ func (v *BatchGetDiscoverableRegistryRecordOutput) Serialize(s smithy.ShapeSeria
 }
 
 func (v *BatchGetDiscoverableRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBatchGetDiscoverableRegistryRecordErrorList(s, schemas.BatchGetDiscoverableRegistryRecordResponse_errors, v.Errors)
-	serializeRegistryRecordSummaryList(s, schemas.BatchGetDiscoverableRegistryRecordResponse_registryRecords, v.RegistryRecords)
+	if v.Errors != nil {
+		serializeBatchGetDiscoverableRegistryRecordErrorList(s, schemas.BatchGetDiscoverableRegistryRecordResponse_errors, v.Errors)
+	}
+	if v.RegistryRecords != nil {
+		serializeRegistryRecordSummaryList(s, schemas.BatchGetDiscoverableRegistryRecordResponse_registryRecords, v.RegistryRecords)
+	}
 }
 func (v *BatchGetDiscoverableRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BatchGetDiscoverableRegistryRecordResponse, func(s *smithy.Schema) error {

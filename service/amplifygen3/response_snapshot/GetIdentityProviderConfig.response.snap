@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AppName":"__AppName__","CreatedAt":946684800,"IdentityProviderConfig":{"Oidc":{"AuthorizationEndpoint":"__AuthorizationEndpoint__","AuthorizeRequestParams":{"key0":"__Value__"},"ClientId":"__ClientId__","GrantType":"CODE","IssuerUrl":"__IssuerUrl__","RefreshTokenStrategy":"OFFLINE_ACCESS_SCOPE","TokenEndpoint":"__TokenEndpoint__","TokenRequestParams":{"key0":"__Value__"},"TokenType":"ID","TokenValidations":["__Member__","__Member__"]}},"IdentityProviderName":"__IdentityProviderName__","Status":"ACTIVE","StatusReason":"__StatusReason__","UpdatedAt":946684800}

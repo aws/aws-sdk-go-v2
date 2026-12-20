@@ -61,7 +61,7 @@ type UpdateLanguageModelInput struct {
 
 	// Specifies the new encryption configuration for your custom language model. The
 	// model artifacts are re-encrypted in place using the specified KMS key or with an
-	// AWS-owned key if a key is not supplied.
+	// Amazon Web Services owned key if a key is not supplied.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	noSmithyDocumentSerde
@@ -156,6 +156,9 @@ func (c *Client) addOperationUpdateLanguageModelMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

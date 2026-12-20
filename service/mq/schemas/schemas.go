@@ -4,2251 +4,1898 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brokers",
-	Code: 200})
-
-var CreateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/configurations",
-	Code: 200})
-
-var CreateTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 204})
-
-var CreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
-	Code: 200})
-
-var DeleteBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brokers/{BrokerId}",
-	Code: 200})
-
-var DeleteConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/configurations/{ConfigurationId}",
-	Code: 200})
-
-var DeleteTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 204})
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
-	Code: 200})
-
-var DescribeBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brokers/{BrokerId}",
-	Code: 200})
-
-var DescribeBrokerEngineTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerEngineTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/broker-engine-types",
-	Code: 200})
-
-var DescribeBrokerInstanceOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerInstanceOptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/broker-instance-options",
-	Code: 200})
-
-var DescribeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{ConfigurationId}",
-	Code: 200})
-
-var DescribeConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfigurationRevision",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{ConfigurationId}/revisions/{ConfigurationRevision}",
-	Code: 200})
-
-var DescribeSharedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeSharedResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brokers/{BrokerId}/shared-resources",
-	Code: 200})
-
-var DescribeUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
-	Code: 200})
-
-var ListBrokers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListBrokers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brokers",
-	Code: 200})
-
-var ListConfigurationRevisions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurationRevisions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{ConfigurationId}/revisions",
-	Code: 200})
-
-var ListConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations",
-	Code: 200})
-
-var ListTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 200})
-
-var ListUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListUsers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brokers/{BrokerId}/users",
-	Code: 200})
-
-var Promote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "Promote",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brokers/{BrokerId}/promote",
-	Code: 200})
-
-var RebootBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "RebootBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brokers/{BrokerId}/reboot",
-	Code: 200})
-
-var UpdateBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/brokers/{BrokerId}",
-	Code: 200})
-
-var UpdateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/configurations/{ConfigurationId}",
-	Code: 200})
-
-var UpdateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
-	Code: 200})
-
-var _mq = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "mq",
-}, smithy.ShapeTypeService, 0)
-
-var Mq = smithy.NewServiceSchema(_mq, "2017-11-27")
-
-var ___boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ___integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___integerMin5Max100 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__integerMin5Max100",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___listOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOf__string",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__string_member *smithy.Schema
-
-var ___listOfActionRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfActionRequired",
-}, smithy.ShapeTypeList, 1)
-var ___listOfActionRequired_member *smithy.Schema
-
-var ___listOfAvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfAvailabilityZone",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAvailabilityZone_member *smithy.Schema
-
-var ___listOfBrokerEngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfBrokerEngineType",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBrokerEngineType_member *smithy.Schema
-
-var ___listOfBrokerInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfBrokerInstance",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBrokerInstance_member *smithy.Schema
-
-var ___listOfBrokerInstanceOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfBrokerInstanceOption",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBrokerInstanceOption_member *smithy.Schema
-
-var ___listOfBrokerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfBrokerSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBrokerSummary_member *smithy.Schema
-
-var ___listOfConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConfiguration_member *smithy.Schema
-
-var ___listOfConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfConfigurationId",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConfigurationId_member *smithy.Schema
-
-var ___listOfConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfConfigurationRevision",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConfigurationRevision_member *smithy.Schema
-
-var ___listOfDeploymentMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfDeploymentMode",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDeploymentMode_member *smithy.Schema
-
-var ___listOfEngineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfEngineVersion",
-}, smithy.ShapeTypeList, 1)
-var ___listOfEngineVersion_member *smithy.Schema
-
-var ___listOfResourceShareError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfResourceShareError",
-}, smithy.ShapeTypeList, 1)
-var ___listOfResourceShareError_member *smithy.Schema
-
-var ___listOfSanitizationWarning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfSanitizationWarning",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSanitizationWarning_member *smithy.Schema
-
-var ___listOfSharedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfSharedResource",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSharedResource_member *smithy.Schema
-
-var ___listOfUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfUser",
-}, smithy.ShapeTypeList, 1)
-var ___listOfUser_member *smithy.Schema
-
-var ___listOfUserSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__listOfUserSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfUserSummary_member *smithy.Schema
-
-var ___mapOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__mapOf__string",
-}, smithy.ShapeTypeMap, 2)
-var ___mapOf__string_key *smithy.Schema
-
-var ___mapOf__string_value *smithy.Schema
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var ___timestampIso8601 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "__timestampIso8601",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var ActionRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ActionRequired",
-}, smithy.ShapeTypeStructure, 2)
-var ActionRequired_ActionRequiredCode *smithy.Schema
-
-var ActionRequired_ActionRequiredInfo *smithy.Schema
-
-var AuthenticationStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "AuthenticationStrategy",
-}, smithy.ShapeTypeEnum, 3)
-var AuthenticationStrategy_SIMPLE *smithy.Schema
-
-var AuthenticationStrategy_LDAP *smithy.Schema
-
-var AuthenticationStrategy_CONFIG_MANAGED *smithy.Schema
-
-var AvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "AvailabilityZone",
-}, smithy.ShapeTypeStructure, 1)
-var AvailabilityZone_Name *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_ErrorAttribute *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BadRequestException_ResourceShareErrors *smithy.Schema
-
-var BrokerEngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerEngineType",
-}, smithy.ShapeTypeStructure, 2)
-var BrokerEngineType_EngineType *smithy.Schema
-
-var BrokerEngineType_EngineVersions *smithy.Schema
-
-var BrokerInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerInstance",
-}, smithy.ShapeTypeStructure, 3)
-var BrokerInstance_ConsoleURL *smithy.Schema
-
-var BrokerInstance_Endpoints *smithy.Schema
-
-var BrokerInstance_IpAddress *smithy.Schema
-
-var BrokerInstanceOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerInstanceOption",
-}, smithy.ShapeTypeStructure, 6)
-var BrokerInstanceOption_AvailabilityZones *smithy.Schema
-
-var BrokerInstanceOption_EngineType *smithy.Schema
-
-var BrokerInstanceOption_HostInstanceType *smithy.Schema
-
-var BrokerInstanceOption_StorageType *smithy.Schema
-
-var BrokerInstanceOption_SupportedDeploymentModes *smithy.Schema
-
-var BrokerInstanceOption_SupportedEngineVersions *smithy.Schema
-
-var BrokerState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerState",
-}, smithy.ShapeTypeEnum, 7)
-var BrokerState_CREATION_IN_PROGRESS *smithy.Schema
-
-var BrokerState_CREATION_FAILED *smithy.Schema
-
-var BrokerState_DELETION_IN_PROGRESS *smithy.Schema
-
-var BrokerState_RUNNING *smithy.Schema
-
-var BrokerState_REBOOT_IN_PROGRESS *smithy.Schema
-
-var BrokerState_CRITICAL_ACTION_REQUIRED *smithy.Schema
-
-var BrokerState_REPLICA *smithy.Schema
-
-var BrokerStorageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerStorageType",
-}, smithy.ShapeTypeEnum, 2)
-var BrokerStorageType_EBS *smithy.Schema
-
-var BrokerStorageType_EFS *smithy.Schema
-
-var BrokerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "BrokerSummary",
-}, smithy.ShapeTypeStructure, 8)
-var BrokerSummary_BrokerArn *smithy.Schema
-
-var BrokerSummary_BrokerId *smithy.Schema
-
-var BrokerSummary_BrokerName *smithy.Schema
-
-var BrokerSummary_BrokerState *smithy.Schema
-
-var BrokerSummary_Created *smithy.Schema
-
-var BrokerSummary_DeploymentMode *smithy.Schema
-
-var BrokerSummary_EngineType *smithy.Schema
-
-var BrokerSummary_HostInstanceType *smithy.Schema
-
-var ChangeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ChangeType",
-}, smithy.ShapeTypeEnum, 3)
-var ChangeType_CREATE *smithy.Schema
-
-var ChangeType_UPDATE *smithy.Schema
-
-var ChangeType_DELETE *smithy.Schema
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 10)
-var Configuration_Arn *smithy.Schema
-
-var Configuration_AuthenticationStrategy *smithy.Schema
-
-var Configuration_Created *smithy.Schema
-
-var Configuration_Description *smithy.Schema
-
-var Configuration_EngineType *smithy.Schema
-
-var Configuration_EngineVersion *smithy.Schema
-
-var Configuration_Id *smithy.Schema
-
-var Configuration_LatestRevision *smithy.Schema
-
-var Configuration_Name *smithy.Schema
-
-var Configuration_Tags *smithy.Schema
-
-var ConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ConfigurationId",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurationId_Id *smithy.Schema
-
-var ConfigurationId_Revision *smithy.Schema
-
-var ConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ConfigurationRevision",
-}, smithy.ShapeTypeStructure, 3)
-var ConfigurationRevision_Created *smithy.Schema
-
-var ConfigurationRevision_Description *smithy.Schema
-
-var ConfigurationRevision_Revision *smithy.Schema
-
-var Configurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "Configurations",
-}, smithy.ShapeTypeStructure, 3)
-var Configurations_Current *smithy.Schema
-
-var Configurations_History *smithy.Schema
-
-var Configurations_Pending *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_ErrorAttribute *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceShareErrors *smithy.Schema
-
-var DataReplicationCounterpart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DataReplicationCounterpart",
-}, smithy.ShapeTypeStructure, 2)
-var DataReplicationCounterpart_BrokerId *smithy.Schema
-
-var DataReplicationCounterpart_Region *smithy.Schema
-
-var DataReplicationMetadataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DataReplicationMetadataOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DataReplicationMetadataOutput_DataReplicationCounterpart *smithy.Schema
-
-var DataReplicationMetadataOutput_DataReplicationRole *smithy.Schema
-
-var DataReplicationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DataReplicationMode",
-}, smithy.ShapeTypeEnum, 2)
-var DataReplicationMode_NONE *smithy.Schema
-
-var DataReplicationMode_CRDR *smithy.Schema
-
-var DayOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DayOfWeek",
-}, smithy.ShapeTypeEnum, 7)
-var DayOfWeek_MONDAY *smithy.Schema
-
-var DayOfWeek_TUESDAY *smithy.Schema
-
-var DayOfWeek_WEDNESDAY *smithy.Schema
-
-var DayOfWeek_THURSDAY *smithy.Schema
-
-var DayOfWeek_FRIDAY *smithy.Schema
-
-var DayOfWeek_SATURDAY *smithy.Schema
-
-var DayOfWeek_SUNDAY *smithy.Schema
-
-var DeploymentMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeploymentMode",
-}, smithy.ShapeTypeEnum, 3)
-var DeploymentMode_SINGLE_INSTANCE *smithy.Schema
-
-var DeploymentMode_ACTIVE_STANDBY_MULTI_AZ *smithy.Schema
-
-var DeploymentMode_CLUSTER_MULTI_AZ *smithy.Schema
-
-var EncryptionOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "EncryptionOptions",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionOptions_KmsKeyId *smithy.Schema
-
-var EncryptionOptions_UseAwsOwnedKey *smithy.Schema
-
-var EngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "EngineType",
-}, smithy.ShapeTypeEnum, 2)
-var EngineType_ACTIVEMQ *smithy.Schema
-
-var EngineType_RABBITMQ *smithy.Schema
-
-var EngineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "EngineVersion",
-}, smithy.ShapeTypeStructure, 1)
-var EngineVersion_Name *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_ErrorAttribute *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var ForbiddenException_ResourceShareErrors *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_ErrorAttribute *smithy.Schema
-
-var InternalServerErrorException_Message *smithy.Schema
-
-var InternalServerErrorException_ResourceShareErrors *smithy.Schema
-
-var LdapServerMetadataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "LdapServerMetadataInput",
-}, smithy.ShapeTypeStructure, 11)
-var LdapServerMetadataInput_Hosts *smithy.Schema
-
-var LdapServerMetadataInput_RoleBase *smithy.Schema
-
-var LdapServerMetadataInput_RoleName *smithy.Schema
-
-var LdapServerMetadataInput_RoleSearchMatching *smithy.Schema
-
-var LdapServerMetadataInput_RoleSearchSubtree *smithy.Schema
-
-var LdapServerMetadataInput_ServiceAccountPassword *smithy.Schema
-
-var LdapServerMetadataInput_ServiceAccountUsername *smithy.Schema
-
-var LdapServerMetadataInput_UserBase *smithy.Schema
-
-var LdapServerMetadataInput_UserRoleName *smithy.Schema
-
-var LdapServerMetadataInput_UserSearchMatching *smithy.Schema
-
-var LdapServerMetadataInput_UserSearchSubtree *smithy.Schema
-
-var LdapServerMetadataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "LdapServerMetadataOutput",
-}, smithy.ShapeTypeStructure, 10)
-var LdapServerMetadataOutput_Hosts *smithy.Schema
-
-var LdapServerMetadataOutput_RoleBase *smithy.Schema
-
-var LdapServerMetadataOutput_RoleName *smithy.Schema
-
-var LdapServerMetadataOutput_RoleSearchMatching *smithy.Schema
-
-var LdapServerMetadataOutput_RoleSearchSubtree *smithy.Schema
-
-var LdapServerMetadataOutput_ServiceAccountUsername *smithy.Schema
-
-var LdapServerMetadataOutput_UserBase *smithy.Schema
-
-var LdapServerMetadataOutput_UserRoleName *smithy.Schema
-
-var LdapServerMetadataOutput_UserSearchMatching *smithy.Schema
-
-var LdapServerMetadataOutput_UserSearchSubtree *smithy.Schema
-
-var Logs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "Logs",
-}, smithy.ShapeTypeStructure, 2)
-var Logs_Audit *smithy.Schema
-
-var Logs_General *smithy.Schema
-
-var LogsSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "LogsSummary",
-}, smithy.ShapeTypeStructure, 5)
-var LogsSummary_Audit *smithy.Schema
-
-var LogsSummary_AuditLogGroup *smithy.Schema
-
-var LogsSummary_General *smithy.Schema
-
-var LogsSummary_GeneralLogGroup *smithy.Schema
-
-var LogsSummary_Pending *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_ErrorAttribute *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var NotFoundException_ResourceShareErrors *smithy.Schema
-
-var PendingLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "PendingLogs",
-}, smithy.ShapeTypeStructure, 2)
-var PendingLogs_Audit *smithy.Schema
-
-var PendingLogs_General *smithy.Schema
-
-var PromoteMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "PromoteMode",
-}, smithy.ShapeTypeEnum, 2)
-var PromoteMode_SWITCHOVER *smithy.Schema
-
-var PromoteMode_FAILOVER *smithy.Schema
-
-var ResourceShareError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ResourceShareError",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceShareError_ErrorCode *smithy.Schema
-
-var ResourceShareError_ResourceShareArn *smithy.Schema
-
-var ResourceShareError_Status *smithy.Schema
-
-var SanitizationWarning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SanitizationWarning",
-}, smithy.ShapeTypeStructure, 3)
-var SanitizationWarning_AttributeName *smithy.Schema
-
-var SanitizationWarning_ElementName *smithy.Schema
-
-var SanitizationWarning_Reason *smithy.Schema
-
-var SanitizationWarningReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SanitizationWarningReason",
-}, smithy.ShapeTypeEnum, 3)
-var SanitizationWarningReason_DISALLOWED_ELEMENT_REMOVED *smithy.Schema
-
-var SanitizationWarningReason_DISALLOWED_ATTRIBUTE_REMOVED *smithy.Schema
-
-var SanitizationWarningReason_INVALID_ATTRIBUTE_VALUE_REMOVED *smithy.Schema
-
-var SharedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SharedResource",
-}, smithy.ShapeTypeStructure, 6)
-var SharedResource_DnsNames *smithy.Schema
-
-var SharedResource_Error *smithy.Schema
-
-var SharedResource_ResourceArn *smithy.Schema
-
-var SharedResource_ResourceShareArns *smithy.Schema
-
-var SharedResource_Status *smithy.Schema
-
-var SharedResource_Type *smithy.Schema
-
-var SharedResourceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SharedResourceError",
-}, smithy.ShapeTypeStructure, 2)
-var SharedResourceError_Code *smithy.Schema
-
-var SharedResourceError_Message *smithy.Schema
-
-var SharedResourceErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SharedResourceErrorCode",
-}, smithy.ShapeTypeEnum, 7)
-var SharedResourceErrorCode_QUOTA_EXCEEDED *smithy.Schema
-
-var SharedResourceErrorCode_SHARE_NOT_FOUND *smithy.Schema
-
-var SharedResourceErrorCode_INVITE_FAILED *smithy.Schema
-
-var SharedResourceErrorCode_SETUP_INCOMPLETE *smithy.Schema
-
-var SharedResourceErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var SharedResourceErrorCode_AZ_MISMATCH *smithy.Schema
-
-var SharedResourceErrorCode_RESOURCE_CONFIGURATION_NOT_FOUND *smithy.Schema
-
-var SharedResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SharedResourceStatus",
-}, smithy.ShapeTypeEnum, 6)
-var SharedResourceStatus_AVAILABLE *smithy.Schema
-
-var SharedResourceStatus_SETUP_IN_PROGRESS *smithy.Schema
-
-var SharedResourceStatus_DELETION_IN_PROGRESS *smithy.Schema
-
-var SharedResourceStatus_PENDING_CREATE *smithy.Schema
-
-var SharedResourceStatus_PENDING_DELETE *smithy.Schema
-
-var SharedResourceStatus_ERROR *smithy.Schema
-
-var SharedResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "SharedResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var SharedResourceType_RESOURCE_SHARE *smithy.Schema
-
-var SharedResourceType_RESOURCE *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_ErrorAttribute *smithy.Schema
-
-var UnauthorizedException_Message *smithy.Schema
-
-var UnauthorizedException_ResourceShareErrors *smithy.Schema
-
-var User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "User",
-}, smithy.ShapeTypeStructure, 5)
-var User_ConsoleAccess *smithy.Schema
-
-var User_Groups *smithy.Schema
-
-var User_Password *smithy.Schema
-
-var User_Username *smithy.Schema
-
-var User_ReplicationUser *smithy.Schema
-
-var UserPendingChanges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UserPendingChanges",
-}, smithy.ShapeTypeStructure, 3)
-var UserPendingChanges_ConsoleAccess *smithy.Schema
-
-var UserPendingChanges_Groups *smithy.Schema
-
-var UserPendingChanges_PendingChange *smithy.Schema
-
-var UserSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UserSummary",
-}, smithy.ShapeTypeStructure, 2)
-var UserSummary_PendingChange *smithy.Schema
-
-var UserSummary_Username *smithy.Schema
-
-var WeeklyStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "WeeklyStartTime",
-}, smithy.ShapeTypeStructure, 3)
-var WeeklyStartTime_DayOfWeek *smithy.Schema
-
-var WeeklyStartTime_TimeOfDay *smithy.Schema
-
-var WeeklyStartTime_TimeZone *smithy.Schema
-
-var CreateBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateBrokerRequest",
-}, smithy.ShapeTypeStructure, 22)
-var CreateBrokerRequest_AuthenticationStrategy *smithy.Schema
-
-var CreateBrokerRequest_AutoMinorVersionUpgrade *smithy.Schema
-
-var CreateBrokerRequest_BrokerName *smithy.Schema
-
-var CreateBrokerRequest_Configuration *smithy.Schema
-
-var CreateBrokerRequest_CreatorRequestId *smithy.Schema
-
-var CreateBrokerRequest_DeploymentMode *smithy.Schema
-
-var CreateBrokerRequest_EncryptionOptions *smithy.Schema
-
-var CreateBrokerRequest_EngineType *smithy.Schema
-
-var CreateBrokerRequest_EngineVersion *smithy.Schema
-
-var CreateBrokerRequest_HostInstanceType *smithy.Schema
-
-var CreateBrokerRequest_LdapServerMetadata *smithy.Schema
-
-var CreateBrokerRequest_Logs *smithy.Schema
-
-var CreateBrokerRequest_MaintenanceWindowStartTime *smithy.Schema
-
-var CreateBrokerRequest_PubliclyAccessible *smithy.Schema
-
-var CreateBrokerRequest_SecurityGroups *smithy.Schema
-
-var CreateBrokerRequest_StorageSize *smithy.Schema
-
-var CreateBrokerRequest_StorageType *smithy.Schema
-
-var CreateBrokerRequest_SubnetIds *smithy.Schema
-
-var CreateBrokerRequest_Tags *smithy.Schema
-
-var CreateBrokerRequest_Users *smithy.Schema
-
-var CreateBrokerRequest_DataReplicationMode *smithy.Schema
-
-var CreateBrokerRequest_DataReplicationPrimaryBrokerArn *smithy.Schema
-
-var CreateBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateBrokerResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateBrokerResponse_BrokerArn *smithy.Schema
-
-var CreateBrokerResponse_BrokerId *smithy.Schema
-
-var CreateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateConfigurationRequest_AuthenticationStrategy *smithy.Schema
-
-var CreateConfigurationRequest_EngineType *smithy.Schema
-
-var CreateConfigurationRequest_EngineVersion *smithy.Schema
-
-var CreateConfigurationRequest_Name *smithy.Schema
-
-var CreateConfigurationRequest_Tags *smithy.Schema
-
-var CreateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var CreateConfigurationResponse_Arn *smithy.Schema
-
-var CreateConfigurationResponse_AuthenticationStrategy *smithy.Schema
-
-var CreateConfigurationResponse_Created *smithy.Schema
-
-var CreateConfigurationResponse_Id *smithy.Schema
-
-var CreateConfigurationResponse_LatestRevision *smithy.Schema
-
-var CreateConfigurationResponse_Name *smithy.Schema
-
-var CreateTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateTagsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTagsRequest_ResourceArn *smithy.Schema
-
-var CreateTagsRequest_Tags *smithy.Schema
-
-var CreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateUserRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateUserRequest_BrokerId *smithy.Schema
-
-var CreateUserRequest_ConsoleAccess *smithy.Schema
-
-var CreateUserRequest_Groups *smithy.Schema
-
-var CreateUserRequest_Password *smithy.Schema
-
-var CreateUserRequest_Username *smithy.Schema
-
-var CreateUserRequest_ReplicationUser *smithy.Schema
-
-var CreateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "CreateUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteBrokerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBrokerRequest_BrokerId *smithy.Schema
-
-var DeleteBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteBrokerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBrokerResponse_BrokerId *smithy.Schema
-
-var DeleteConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfigurationRequest_ConfigurationId *smithy.Schema
-
-var DeleteConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfigurationResponse_ConfigurationId *smithy.Schema
-
-var DeleteTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteTagsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteTagsRequest_ResourceArn *smithy.Schema
-
-var DeleteTagsRequest_TagKeys *smithy.Schema
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserRequest_BrokerId *smithy.Schema
-
-var DeleteUserRequest_Username *smithy.Schema
-
-var DeleteUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DeleteUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeBrokerEngineTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerEngineTypesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBrokerEngineTypesRequest_EngineType *smithy.Schema
-
-var DescribeBrokerEngineTypesRequest_MaxResults *smithy.Schema
-
-var DescribeBrokerEngineTypesRequest_NextToken *smithy.Schema
-
-var DescribeBrokerEngineTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerEngineTypesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBrokerEngineTypesResponse_BrokerEngineTypes *smithy.Schema
-
-var DescribeBrokerEngineTypesResponse_MaxResults *smithy.Schema
-
-var DescribeBrokerEngineTypesResponse_NextToken *smithy.Schema
-
-var DescribeBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBrokerRequest_BrokerId *smithy.Schema
-
-var DescribeBrokerInstanceOptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerInstanceOptionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeBrokerInstanceOptionsRequest_EngineType *smithy.Schema
-
-var DescribeBrokerInstanceOptionsRequest_HostInstanceType *smithy.Schema
-
-var DescribeBrokerInstanceOptionsRequest_MaxResults *smithy.Schema
-
-var DescribeBrokerInstanceOptionsRequest_NextToken *smithy.Schema
-
-var DescribeBrokerInstanceOptionsRequest_StorageType *smithy.Schema
-
-var DescribeBrokerInstanceOptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerInstanceOptionsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBrokerInstanceOptionsResponse_BrokerInstanceOptions *smithy.Schema
-
-var DescribeBrokerInstanceOptionsResponse_MaxResults *smithy.Schema
-
-var DescribeBrokerInstanceOptionsResponse_NextToken *smithy.Schema
-
-var DescribeBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeBrokerResponse",
-}, smithy.ShapeTypeStructure, 35)
-var DescribeBrokerResponse_ActionsRequired *smithy.Schema
-
-var DescribeBrokerResponse_AuthenticationStrategy *smithy.Schema
-
-var DescribeBrokerResponse_AutoMinorVersionUpgrade *smithy.Schema
-
-var DescribeBrokerResponse_BrokerArn *smithy.Schema
-
-var DescribeBrokerResponse_BrokerId *smithy.Schema
-
-var DescribeBrokerResponse_BrokerInstances *smithy.Schema
-
-var DescribeBrokerResponse_BrokerName *smithy.Schema
-
-var DescribeBrokerResponse_BrokerState *smithy.Schema
-
-var DescribeBrokerResponse_Configurations *smithy.Schema
-
-var DescribeBrokerResponse_Created *smithy.Schema
-
-var DescribeBrokerResponse_DeploymentMode *smithy.Schema
-
-var DescribeBrokerResponse_EncryptionOptions *smithy.Schema
-
-var DescribeBrokerResponse_EngineType *smithy.Schema
-
-var DescribeBrokerResponse_EngineVersion *smithy.Schema
-
-var DescribeBrokerResponse_HostInstanceType *smithy.Schema
-
-var DescribeBrokerResponse_LdapServerMetadata *smithy.Schema
-
-var DescribeBrokerResponse_Logs *smithy.Schema
-
-var DescribeBrokerResponse_MaintenanceWindowStartTime *smithy.Schema
-
-var DescribeBrokerResponse_PendingAuthenticationStrategy *smithy.Schema
-
-var DescribeBrokerResponse_PendingEngineVersion *smithy.Schema
-
-var DescribeBrokerResponse_PendingHostInstanceType *smithy.Schema
-
-var DescribeBrokerResponse_PendingLdapServerMetadata *smithy.Schema
-
-var DescribeBrokerResponse_PendingSecurityGroups *smithy.Schema
-
-var DescribeBrokerResponse_PendingStorageSize *smithy.Schema
-
-var DescribeBrokerResponse_PubliclyAccessible *smithy.Schema
-
-var DescribeBrokerResponse_SecurityGroups *smithy.Schema
-
-var DescribeBrokerResponse_StorageSize *smithy.Schema
-
-var DescribeBrokerResponse_StorageType *smithy.Schema
-
-var DescribeBrokerResponse_SubnetIds *smithy.Schema
-
-var DescribeBrokerResponse_Tags *smithy.Schema
-
-var DescribeBrokerResponse_Users *smithy.Schema
-
-var DescribeBrokerResponse_DataReplicationMetadata *smithy.Schema
-
-var DescribeBrokerResponse_DataReplicationMode *smithy.Schema
-
-var DescribeBrokerResponse_PendingDataReplicationMetadata *smithy.Schema
-
-var DescribeBrokerResponse_PendingDataReplicationMode *smithy.Schema
-
-var DescribeConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConfigurationRequest_ConfigurationId *smithy.Schema
-
-var DescribeConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfigurationResponse",
-}, smithy.ShapeTypeStructure, 10)
-var DescribeConfigurationResponse_Arn *smithy.Schema
-
-var DescribeConfigurationResponse_AuthenticationStrategy *smithy.Schema
-
-var DescribeConfigurationResponse_Created *smithy.Schema
-
-var DescribeConfigurationResponse_Description *smithy.Schema
-
-var DescribeConfigurationResponse_EngineType *smithy.Schema
-
-var DescribeConfigurationResponse_EngineVersion *smithy.Schema
-
-var DescribeConfigurationResponse_Id *smithy.Schema
-
-var DescribeConfigurationResponse_LatestRevision *smithy.Schema
-
-var DescribeConfigurationResponse_Name *smithy.Schema
-
-var DescribeConfigurationResponse_Tags *smithy.Schema
-
-var DescribeConfigurationRevisionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfigurationRevisionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeConfigurationRevisionRequest_ConfigurationId *smithy.Schema
-
-var DescribeConfigurationRevisionRequest_ConfigurationRevision *smithy.Schema
-
-var DescribeConfigurationRevisionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeConfigurationRevisionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeConfigurationRevisionResponse_ConfigurationId *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_Created *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_Data *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_Description *smithy.Schema
-
-var DescribeSharedResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeSharedResourcesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeSharedResourcesRequest_BrokerId *smithy.Schema
-
-var DescribeSharedResourcesRequest_MaxResults *smithy.Schema
-
-var DescribeSharedResourcesRequest_NextToken *smithy.Schema
-
-var DescribeSharedResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeSharedResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSharedResourcesResponse_NextToken *smithy.Schema
-
-var DescribeSharedResourcesResponse_SharedResources *smithy.Schema
-
-var DescribeUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserRequest_BrokerId *smithy.Schema
-
-var DescribeUserRequest_Username *smithy.Schema
-
-var DescribeUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "DescribeUserResponse",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeUserResponse_BrokerId *smithy.Schema
-
-var DescribeUserResponse_ConsoleAccess *smithy.Schema
-
-var DescribeUserResponse_Groups *smithy.Schema
-
-var DescribeUserResponse_Pending *smithy.Schema
-
-var DescribeUserResponse_Username *smithy.Schema
-
-var DescribeUserResponse_ReplicationUser *smithy.Schema
-
-var ListBrokersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListBrokersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListBrokersRequest_MaxResults *smithy.Schema
-
-var ListBrokersRequest_NextToken *smithy.Schema
-
-var ListBrokersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListBrokersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBrokersResponse_BrokerSummaries *smithy.Schema
-
-var ListBrokersResponse_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurationRevisionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfigurationRevisionsRequest_ConfigurationId *smithy.Schema
-
-var ListConfigurationRevisionsRequest_MaxResults *smithy.Schema
-
-var ListConfigurationRevisionsRequest_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurationRevisionsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListConfigurationRevisionsResponse_ConfigurationId *smithy.Schema
-
-var ListConfigurationRevisionsResponse_MaxResults *smithy.Schema
-
-var ListConfigurationRevisionsResponse_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsResponse_Revisions *smithy.Schema
-
-var ListConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListConfigurationsRequest_NextToken *smithy.Schema
-
-var ListConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfigurationsResponse_Configurations *smithy.Schema
-
-var ListConfigurationsResponse_MaxResults *smithy.Schema
-
-var ListConfigurationsResponse_NextToken *smithy.Schema
-
-var ListTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListTagsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsRequest_ResourceArn *smithy.Schema
-
-var ListTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListTagsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsResponse_Tags *smithy.Schema
-
-var ListUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListUsersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUsersRequest_BrokerId *smithy.Schema
-
-var ListUsersRequest_MaxResults *smithy.Schema
-
-var ListUsersRequest_NextToken *smithy.Schema
-
-var ListUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "ListUsersResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListUsersResponse_BrokerId *smithy.Schema
-
-var ListUsersResponse_MaxResults *smithy.Schema
-
-var ListUsersResponse_NextToken *smithy.Schema
-
-var ListUsersResponse_Users *smithy.Schema
-
-var PromoteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "PromoteRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PromoteRequest_BrokerId *smithy.Schema
-
-var PromoteRequest_Mode *smithy.Schema
-
-var PromoteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "PromoteResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PromoteResponse_BrokerId *smithy.Schema
-
-var RebootBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "RebootBrokerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RebootBrokerRequest_BrokerId *smithy.Schema
-
-var RebootBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "RebootBrokerResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateBrokerRequest",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateBrokerRequest_AuthenticationStrategy *smithy.Schema
-
-var UpdateBrokerRequest_AutoMinorVersionUpgrade *smithy.Schema
-
-var UpdateBrokerRequest_BrokerId *smithy.Schema
-
-var UpdateBrokerRequest_Configuration *smithy.Schema
-
-var UpdateBrokerRequest_EngineVersion *smithy.Schema
-
-var UpdateBrokerRequest_HostInstanceType *smithy.Schema
-
-var UpdateBrokerRequest_LdapServerMetadata *smithy.Schema
-
-var UpdateBrokerRequest_Logs *smithy.Schema
-
-var UpdateBrokerRequest_MaintenanceWindowStartTime *smithy.Schema
-
-var UpdateBrokerRequest_ResourceShareArns *smithy.Schema
-
-var UpdateBrokerRequest_SecurityGroups *smithy.Schema
-
-var UpdateBrokerRequest_StorageSize *smithy.Schema
-
-var UpdateBrokerRequest_DataReplicationMode *smithy.Schema
-
-var UpdateBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateBrokerResponse",
-}, smithy.ShapeTypeStructure, 16)
-var UpdateBrokerResponse_AuthenticationStrategy *smithy.Schema
-
-var UpdateBrokerResponse_AutoMinorVersionUpgrade *smithy.Schema
-
-var UpdateBrokerResponse_BrokerId *smithy.Schema
-
-var UpdateBrokerResponse_Configuration *smithy.Schema
-
-var UpdateBrokerResponse_EngineVersion *smithy.Schema
-
-var UpdateBrokerResponse_HostInstanceType *smithy.Schema
-
-var UpdateBrokerResponse_LdapServerMetadata *smithy.Schema
-
-var UpdateBrokerResponse_Logs *smithy.Schema
-
-var UpdateBrokerResponse_MaintenanceWindowStartTime *smithy.Schema
-
-var UpdateBrokerResponse_ResourceShareArns *smithy.Schema
-
-var UpdateBrokerResponse_SecurityGroups *smithy.Schema
-
-var UpdateBrokerResponse_DataReplicationMetadata *smithy.Schema
-
-var UpdateBrokerResponse_DataReplicationMode *smithy.Schema
-
-var UpdateBrokerResponse_PendingDataReplicationMetadata *smithy.Schema
-
-var UpdateBrokerResponse_PendingDataReplicationMode *smithy.Schema
-
-var UpdateBrokerResponse_StorageSize *smithy.Schema
-
-var UpdateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateConfigurationRequest_ConfigurationId *smithy.Schema
-
-var UpdateConfigurationRequest_Data *smithy.Schema
-
-var UpdateConfigurationRequest_Description *smithy.Schema
-
-var UpdateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateConfigurationResponse_Arn *smithy.Schema
-
-var UpdateConfigurationResponse_Created *smithy.Schema
-
-var UpdateConfigurationResponse_Id *smithy.Schema
-
-var UpdateConfigurationResponse_LatestRevision *smithy.Schema
-
-var UpdateConfigurationResponse_Name *smithy.Schema
-
-var UpdateConfigurationResponse_Warnings *smithy.Schema
-
-var UpdateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateUserRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateUserRequest_BrokerId *smithy.Schema
-
-var UpdateUserRequest_ConsoleAccess *smithy.Schema
-
-var UpdateUserRequest_Groups *smithy.Schema
-
-var UpdateUserRequest_Password *smithy.Schema
-
-var UpdateUserRequest_Username *smithy.Schema
-
-var UpdateUserRequest_ReplicationUser *smithy.Schema
-
-var UpdateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mq",
-	Name:      "UpdateUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	___listOf__string_member = ___listOf__string.AddMember("member", ___string)
-
-	ActionRequired_ActionRequiredCode = ActionRequired.AddMember("ActionRequiredCode", ___string, &smithytraits.JSONName{Name: "actionRequiredCode"})
-
-	ActionRequired_ActionRequiredInfo = ActionRequired.AddMember("ActionRequiredInfo", ___string, &smithytraits.JSONName{Name: "actionRequiredInfo"})
-
-	___listOfActionRequired_member = ___listOfActionRequired.AddMember("member", ActionRequired)
-
-	AvailabilityZone_Name = AvailabilityZone.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	___listOfAvailabilityZone_member = ___listOfAvailabilityZone.AddMember("member", AvailabilityZone)
-
-	EngineType_ACTIVEMQ = EngineType.AddMember("ACTIVEMQ", smithyprelude.Unit)
-
-	EngineType_RABBITMQ = EngineType.AddMember("RABBITMQ", smithyprelude.Unit)
-
-	EngineVersion_Name = EngineVersion.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	___listOfEngineVersion_member = ___listOfEngineVersion.AddMember("member", EngineVersion)
-
-	BrokerEngineType_EngineType = BrokerEngineType.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	BrokerEngineType_EngineVersions = BrokerEngineType.AddMember("EngineVersions", ___listOfEngineVersion, &smithytraits.JSONName{Name: "engineVersions"})
-
-	___listOfBrokerEngineType_member = ___listOfBrokerEngineType.AddMember("member", BrokerEngineType)
-
-	BrokerInstance_ConsoleURL = BrokerInstance.AddMember("ConsoleURL", ___string, &smithytraits.JSONName{Name: "consoleURL"})
-
-	BrokerInstance_Endpoints = BrokerInstance.AddMember("Endpoints", ___listOf__string, &smithytraits.JSONName{Name: "endpoints"})
-
-	BrokerInstance_IpAddress = BrokerInstance.AddMember("IpAddress", ___string, &smithytraits.JSONName{Name: "ipAddress"})
-
-	___listOfBrokerInstance_member = ___listOfBrokerInstance.AddMember("member", BrokerInstance)
-
-	BrokerStorageType_EBS = BrokerStorageType.AddMember("EBS", smithyprelude.Unit)
-
-	BrokerStorageType_EFS = BrokerStorageType.AddMember("EFS", smithyprelude.Unit)
-
-	DeploymentMode_SINGLE_INSTANCE = DeploymentMode.AddMember("SINGLE_INSTANCE", smithyprelude.Unit)
-
-	DeploymentMode_ACTIVE_STANDBY_MULTI_AZ = DeploymentMode.AddMember("ACTIVE_STANDBY_MULTI_AZ", smithyprelude.Unit)
-
-	DeploymentMode_CLUSTER_MULTI_AZ = DeploymentMode.AddMember("CLUSTER_MULTI_AZ", smithyprelude.Unit)
-
-	___listOfDeploymentMode_member = ___listOfDeploymentMode.AddMember("member", DeploymentMode)
-
-	BrokerInstanceOption_AvailabilityZones = BrokerInstanceOption.AddMember("AvailabilityZones", ___listOfAvailabilityZone, &smithytraits.JSONName{Name: "availabilityZones"})
-
-	BrokerInstanceOption_EngineType = BrokerInstanceOption.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	BrokerInstanceOption_HostInstanceType = BrokerInstanceOption.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	BrokerInstanceOption_StorageType = BrokerInstanceOption.AddMember("StorageType", BrokerStorageType, &smithytraits.JSONName{Name: "storageType"})
-
-	BrokerInstanceOption_SupportedDeploymentModes = BrokerInstanceOption.AddMember("SupportedDeploymentModes", ___listOfDeploymentMode, &smithytraits.JSONName{Name: "supportedDeploymentModes"})
-
-	BrokerInstanceOption_SupportedEngineVersions = BrokerInstanceOption.AddMember("SupportedEngineVersions", ___listOf__string, &smithytraits.JSONName{Name: "supportedEngineVersions"})
-
-	___listOfBrokerInstanceOption_member = ___listOfBrokerInstanceOption.AddMember("member", BrokerInstanceOption)
-
-	BrokerState_CREATION_IN_PROGRESS = BrokerState.AddMember("CREATION_IN_PROGRESS", smithyprelude.Unit)
-
-	BrokerState_CREATION_FAILED = BrokerState.AddMember("CREATION_FAILED", smithyprelude.Unit)
-
-	BrokerState_DELETION_IN_PROGRESS = BrokerState.AddMember("DELETION_IN_PROGRESS", smithyprelude.Unit)
-
-	BrokerState_RUNNING = BrokerState.AddMember("RUNNING", smithyprelude.Unit)
-
-	BrokerState_REBOOT_IN_PROGRESS = BrokerState.AddMember("REBOOT_IN_PROGRESS", smithyprelude.Unit)
-
-	BrokerState_CRITICAL_ACTION_REQUIRED = BrokerState.AddMember("CRITICAL_ACTION_REQUIRED", smithyprelude.Unit)
-
-	BrokerState_REPLICA = BrokerState.AddMember("REPLICA", smithyprelude.Unit)
-
-	BrokerSummary_BrokerArn = BrokerSummary.AddMember("BrokerArn", ___string, &smithytraits.JSONName{Name: "brokerArn"})
-
-	BrokerSummary_BrokerId = BrokerSummary.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	BrokerSummary_BrokerName = BrokerSummary.AddMember("BrokerName", ___string, &smithytraits.JSONName{Name: "brokerName"})
-
-	BrokerSummary_BrokerState = BrokerSummary.AddMember("BrokerState", BrokerState, &smithytraits.JSONName{Name: "brokerState"})
-
-	BrokerSummary_Created = BrokerSummary.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	BrokerSummary_DeploymentMode = BrokerSummary.AddMember("DeploymentMode", DeploymentMode, &smithytraits.JSONName{Name: "deploymentMode"})
-
-	BrokerSummary_EngineType = BrokerSummary.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	BrokerSummary_HostInstanceType = BrokerSummary.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	___listOfBrokerSummary_member = ___listOfBrokerSummary.AddMember("member", BrokerSummary)
-
-	AuthenticationStrategy_SIMPLE = AuthenticationStrategy.AddMember("SIMPLE", smithyprelude.Unit)
-
-	AuthenticationStrategy_LDAP = AuthenticationStrategy.AddMember("LDAP", smithyprelude.Unit)
-
-	AuthenticationStrategy_CONFIG_MANAGED = AuthenticationStrategy.AddMember("CONFIG_MANAGED", smithyprelude.Unit)
-
-	ConfigurationRevision_Created = ConfigurationRevision.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	ConfigurationRevision_Description = ConfigurationRevision.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	ConfigurationRevision_Revision = ConfigurationRevision.AddMember("Revision", ___integer, &smithytraits.JSONName{Name: "revision"})
-
-	___mapOf__string_key = ___mapOf__string.AddMember("key", ___string)
-
-	___mapOf__string_value = ___mapOf__string.AddMember("value", ___string)
-
-	Configuration_Arn = Configuration.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	Configuration_AuthenticationStrategy = Configuration.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	Configuration_Created = Configuration.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	Configuration_Description = Configuration.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	Configuration_EngineType = Configuration.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	Configuration_EngineVersion = Configuration.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	Configuration_Id = Configuration.AddMember("Id", ___string, &smithytraits.JSONName{Name: "id"})
-
-	Configuration_LatestRevision = Configuration.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	Configuration_Name = Configuration.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	Configuration_Tags = Configuration.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfConfiguration_member = ___listOfConfiguration.AddMember("member", Configuration)
-
-	ConfigurationId_Id = ConfigurationId.AddMember("Id", ___string, &smithytraits.JSONName{Name: "id"})
-
-	ConfigurationId_Revision = ConfigurationId.AddMember("Revision", ___integer, &smithytraits.JSONName{Name: "revision"})
-
-	___listOfConfigurationId_member = ___listOfConfigurationId.AddMember("member", ConfigurationId)
-
-	___listOfConfigurationRevision_member = ___listOfConfigurationRevision.AddMember("member", ConfigurationRevision)
-
-	ResourceShareError_ErrorCode = ResourceShareError.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	ResourceShareError_ResourceShareArn = ResourceShareError.AddMember("ResourceShareArn", ___string, &smithytraits.JSONName{Name: "resourceShareArn"})
-
-	ResourceShareError_Status = ResourceShareError.AddMember("Status", ___string, &smithytraits.JSONName{Name: "status"})
-
-	___listOfResourceShareError_member = ___listOfResourceShareError.AddMember("member", ResourceShareError)
-
-	SanitizationWarningReason_DISALLOWED_ELEMENT_REMOVED = SanitizationWarningReason.AddMember("DISALLOWED_ELEMENT_REMOVED", smithyprelude.Unit)
-
-	SanitizationWarningReason_DISALLOWED_ATTRIBUTE_REMOVED = SanitizationWarningReason.AddMember("DISALLOWED_ATTRIBUTE_REMOVED", smithyprelude.Unit)
-
-	SanitizationWarningReason_INVALID_ATTRIBUTE_VALUE_REMOVED = SanitizationWarningReason.AddMember("INVALID_ATTRIBUTE_VALUE_REMOVED", smithyprelude.Unit)
-
-	SanitizationWarning_AttributeName = SanitizationWarning.AddMember("AttributeName", ___string, &smithytraits.JSONName{Name: "attributeName"})
-
-	SanitizationWarning_ElementName = SanitizationWarning.AddMember("ElementName", ___string, &smithytraits.JSONName{Name: "elementName"})
-
-	SanitizationWarning_Reason = SanitizationWarning.AddMember("Reason", SanitizationWarningReason, &smithytraits.JSONName{Name: "reason"})
-
-	___listOfSanitizationWarning_member = ___listOfSanitizationWarning.AddMember("member", SanitizationWarning)
-
-	SharedResourceErrorCode_QUOTA_EXCEEDED = SharedResourceErrorCode.AddMember("QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	SharedResourceErrorCode_SHARE_NOT_FOUND = SharedResourceErrorCode.AddMember("SHARE_NOT_FOUND", smithyprelude.Unit)
-
-	SharedResourceErrorCode_INVITE_FAILED = SharedResourceErrorCode.AddMember("INVITE_FAILED", smithyprelude.Unit)
-
-	SharedResourceErrorCode_SETUP_INCOMPLETE = SharedResourceErrorCode.AddMember("SETUP_INCOMPLETE", smithyprelude.Unit)
-
-	SharedResourceErrorCode_INTERNAL_ERROR = SharedResourceErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	SharedResourceErrorCode_AZ_MISMATCH = SharedResourceErrorCode.AddMember("AZ_MISMATCH", smithyprelude.Unit)
-
-	SharedResourceErrorCode_RESOURCE_CONFIGURATION_NOT_FOUND = SharedResourceErrorCode.AddMember("RESOURCE_CONFIGURATION_NOT_FOUND", smithyprelude.Unit)
-
-	SharedResourceError_Code = SharedResourceError.AddMember("Code", SharedResourceErrorCode, &smithytraits.JSONName{Name: "code"})
-
-	SharedResourceError_Message = SharedResourceError.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	SharedResourceStatus_AVAILABLE = SharedResourceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	SharedResourceStatus_SETUP_IN_PROGRESS = SharedResourceStatus.AddMember("SETUP_IN_PROGRESS", smithyprelude.Unit)
-
-	SharedResourceStatus_DELETION_IN_PROGRESS = SharedResourceStatus.AddMember("DELETION_IN_PROGRESS", smithyprelude.Unit)
-
-	SharedResourceStatus_PENDING_CREATE = SharedResourceStatus.AddMember("PENDING_CREATE", smithyprelude.Unit)
-
-	SharedResourceStatus_PENDING_DELETE = SharedResourceStatus.AddMember("PENDING_DELETE", smithyprelude.Unit)
-
-	SharedResourceStatus_ERROR = SharedResourceStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	SharedResourceType_RESOURCE_SHARE = SharedResourceType.AddMember("RESOURCE_SHARE", smithyprelude.Unit)
-
-	SharedResourceType_RESOURCE = SharedResourceType.AddMember("RESOURCE", smithyprelude.Unit)
-
-	SharedResource_DnsNames = SharedResource.AddMember("DnsNames", ___listOf__string, &smithytraits.JSONName{Name: "dnsNames"})
-
-	SharedResource_Error = SharedResource.AddMember("Error", SharedResourceError, &smithytraits.JSONName{Name: "error"})
-
-	SharedResource_ResourceArn = SharedResource.AddMember("ResourceArn", ___string, &smithytraits.JSONName{Name: "resourceArn"})
-
-	SharedResource_ResourceShareArns = SharedResource.AddMember("ResourceShareArns", ___listOf__string, &smithytraits.JSONName{Name: "resourceShareArns"})
-
-	SharedResource_Status = SharedResource.AddMember("Status", SharedResourceStatus, &smithytraits.JSONName{Name: "status"})
-
-	SharedResource_Type = SharedResource.AddMember("Type", SharedResourceType, &smithytraits.JSONName{Name: "type"})
-
-	___listOfSharedResource_member = ___listOfSharedResource.AddMember("member", SharedResource)
-
-	User_ConsoleAccess = User.AddMember("ConsoleAccess", ___boolean, &smithytraits.JSONName{Name: "consoleAccess"})
-
-	User_Groups = User.AddMember("Groups", ___listOf__string, &smithytraits.JSONName{Name: "groups"})
-
-	User_Password = User.AddMember("Password", ___string, &smithytraits.JSONName{Name: "password"})
-
-	User_Username = User.AddMember("Username", ___string, &smithytraits.JSONName{Name: "username"})
-
-	User_ReplicationUser = User.AddMember("ReplicationUser", ___boolean, &smithytraits.JSONName{Name: "replicationUser"})
-
-	___listOfUser_member = ___listOfUser.AddMember("member", User)
-
-	ChangeType_CREATE = ChangeType.AddMember("CREATE", smithyprelude.Unit)
-
-	ChangeType_UPDATE = ChangeType.AddMember("UPDATE", smithyprelude.Unit)
-
-	ChangeType_DELETE = ChangeType.AddMember("DELETE", smithyprelude.Unit)
-
-	UserSummary_PendingChange = UserSummary.AddMember("PendingChange", ChangeType, &smithytraits.JSONName{Name: "pendingChange"})
-
-	UserSummary_Username = UserSummary.AddMember("Username", ___string, &smithytraits.JSONName{Name: "username"})
-
-	___listOfUserSummary_member = ___listOfUserSummary.AddMember("member", UserSummary)
-
-	BadRequestException_ErrorAttribute = BadRequestException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	BadRequestException_ResourceShareErrors = BadRequestException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	Configurations_Current = Configurations.AddMember("Current", ConfigurationId, &smithytraits.JSONName{Name: "current"})
-
-	Configurations_History = Configurations.AddMember("History", ___listOfConfigurationId, &smithytraits.JSONName{Name: "history"})
-
-	Configurations_Pending = Configurations.AddMember("Pending", ConfigurationId, &smithytraits.JSONName{Name: "pending"})
-
-	ConflictException_ErrorAttribute = ConflictException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	ConflictException_Message = ConflictException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ConflictException_ResourceShareErrors = ConflictException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	DataReplicationCounterpart_BrokerId = DataReplicationCounterpart.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	DataReplicationCounterpart_Region = DataReplicationCounterpart.AddMember("Region", ___string, &smithytraits.JSONName{Name: "region"})
-
-	DataReplicationMetadataOutput_DataReplicationCounterpart = DataReplicationMetadataOutput.AddMember("DataReplicationCounterpart", DataReplicationCounterpart, &smithytraits.JSONName{Name: "dataReplicationCounterpart"})
-
-	DataReplicationMetadataOutput_DataReplicationRole = DataReplicationMetadataOutput.AddMember("DataReplicationRole", ___string, &smithytraits.JSONName{Name: "dataReplicationRole"})
-
-	DataReplicationMode_NONE = DataReplicationMode.AddMember("NONE", smithyprelude.Unit)
-
-	DataReplicationMode_CRDR = DataReplicationMode.AddMember("CRDR", smithyprelude.Unit)
-
-	DayOfWeek_MONDAY = DayOfWeek.AddMember("MONDAY", smithyprelude.Unit)
-
-	DayOfWeek_TUESDAY = DayOfWeek.AddMember("TUESDAY", smithyprelude.Unit)
-
-	DayOfWeek_WEDNESDAY = DayOfWeek.AddMember("WEDNESDAY", smithyprelude.Unit)
-
-	DayOfWeek_THURSDAY = DayOfWeek.AddMember("THURSDAY", smithyprelude.Unit)
-
-	DayOfWeek_FRIDAY = DayOfWeek.AddMember("FRIDAY", smithyprelude.Unit)
-
-	DayOfWeek_SATURDAY = DayOfWeek.AddMember("SATURDAY", smithyprelude.Unit)
-
-	DayOfWeek_SUNDAY = DayOfWeek.AddMember("SUNDAY", smithyprelude.Unit)
-
-	EncryptionOptions_KmsKeyId = EncryptionOptions.AddMember("KmsKeyId", ___string, &smithytraits.JSONName{Name: "kmsKeyId"})
-
-	EncryptionOptions_UseAwsOwnedKey = EncryptionOptions.AddMember("UseAwsOwnedKey", ___boolean, &smithytraits.JSONName{Name: "useAwsOwnedKey"})
-
-	ForbiddenException_ErrorAttribute = ForbiddenException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ForbiddenException_ResourceShareErrors = ForbiddenException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	InternalServerErrorException_ErrorAttribute = InternalServerErrorException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	InternalServerErrorException_ResourceShareErrors = InternalServerErrorException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	LdapServerMetadataInput_Hosts = LdapServerMetadataInput.AddMember("Hosts", ___listOf__string, &smithytraits.JSONName{Name: "hosts"})
-
-	LdapServerMetadataInput_RoleBase = LdapServerMetadataInput.AddMember("RoleBase", ___string, &smithytraits.JSONName{Name: "roleBase"})
-
-	LdapServerMetadataInput_RoleName = LdapServerMetadataInput.AddMember("RoleName", ___string, &smithytraits.JSONName{Name: "roleName"})
-
-	LdapServerMetadataInput_RoleSearchMatching = LdapServerMetadataInput.AddMember("RoleSearchMatching", ___string, &smithytraits.JSONName{Name: "roleSearchMatching"})
-
-	LdapServerMetadataInput_RoleSearchSubtree = LdapServerMetadataInput.AddMember("RoleSearchSubtree", ___boolean, &smithytraits.JSONName{Name: "roleSearchSubtree"})
-
-	LdapServerMetadataInput_ServiceAccountPassword = LdapServerMetadataInput.AddMember("ServiceAccountPassword", ___string, &smithytraits.JSONName{Name: "serviceAccountPassword"})
-
-	LdapServerMetadataInput_ServiceAccountUsername = LdapServerMetadataInput.AddMember("ServiceAccountUsername", ___string, &smithytraits.JSONName{Name: "serviceAccountUsername"})
-
-	LdapServerMetadataInput_UserBase = LdapServerMetadataInput.AddMember("UserBase", ___string, &smithytraits.JSONName{Name: "userBase"})
-
-	LdapServerMetadataInput_UserRoleName = LdapServerMetadataInput.AddMember("UserRoleName", ___string, &smithytraits.JSONName{Name: "userRoleName"})
-
-	LdapServerMetadataInput_UserSearchMatching = LdapServerMetadataInput.AddMember("UserSearchMatching", ___string, &smithytraits.JSONName{Name: "userSearchMatching"})
-
-	LdapServerMetadataInput_UserSearchSubtree = LdapServerMetadataInput.AddMember("UserSearchSubtree", ___boolean, &smithytraits.JSONName{Name: "userSearchSubtree"})
-
-	LdapServerMetadataOutput_Hosts = LdapServerMetadataOutput.AddMember("Hosts", ___listOf__string, &smithytraits.JSONName{Name: "hosts"})
-
-	LdapServerMetadataOutput_RoleBase = LdapServerMetadataOutput.AddMember("RoleBase", ___string, &smithytraits.JSONName{Name: "roleBase"})
-
-	LdapServerMetadataOutput_RoleName = LdapServerMetadataOutput.AddMember("RoleName", ___string, &smithytraits.JSONName{Name: "roleName"})
-
-	LdapServerMetadataOutput_RoleSearchMatching = LdapServerMetadataOutput.AddMember("RoleSearchMatching", ___string, &smithytraits.JSONName{Name: "roleSearchMatching"})
-
-	LdapServerMetadataOutput_RoleSearchSubtree = LdapServerMetadataOutput.AddMember("RoleSearchSubtree", ___boolean, &smithytraits.JSONName{Name: "roleSearchSubtree"})
-
-	LdapServerMetadataOutput_ServiceAccountUsername = LdapServerMetadataOutput.AddMember("ServiceAccountUsername", ___string, &smithytraits.JSONName{Name: "serviceAccountUsername"})
-
-	LdapServerMetadataOutput_UserBase = LdapServerMetadataOutput.AddMember("UserBase", ___string, &smithytraits.JSONName{Name: "userBase"})
-
-	LdapServerMetadataOutput_UserRoleName = LdapServerMetadataOutput.AddMember("UserRoleName", ___string, &smithytraits.JSONName{Name: "userRoleName"})
-
-	LdapServerMetadataOutput_UserSearchMatching = LdapServerMetadataOutput.AddMember("UserSearchMatching", ___string, &smithytraits.JSONName{Name: "userSearchMatching"})
-
-	LdapServerMetadataOutput_UserSearchSubtree = LdapServerMetadataOutput.AddMember("UserSearchSubtree", ___boolean, &smithytraits.JSONName{Name: "userSearchSubtree"})
-
-	Logs_Audit = Logs.AddMember("Audit", ___boolean, &smithytraits.JSONName{Name: "audit"})
-
-	Logs_General = Logs.AddMember("General", ___boolean, &smithytraits.JSONName{Name: "general"})
-
-	PendingLogs_Audit = PendingLogs.AddMember("Audit", ___boolean, &smithytraits.JSONName{Name: "audit"})
-
-	PendingLogs_General = PendingLogs.AddMember("General", ___boolean, &smithytraits.JSONName{Name: "general"})
-
-	LogsSummary_Audit = LogsSummary.AddMember("Audit", ___boolean, &smithytraits.JSONName{Name: "audit"})
-
-	LogsSummary_AuditLogGroup = LogsSummary.AddMember("AuditLogGroup", ___string, &smithytraits.JSONName{Name: "auditLogGroup"})
-
-	LogsSummary_General = LogsSummary.AddMember("General", ___boolean, &smithytraits.JSONName{Name: "general"})
-
-	LogsSummary_GeneralLogGroup = LogsSummary.AddMember("GeneralLogGroup", ___string, &smithytraits.JSONName{Name: "generalLogGroup"})
-
-	LogsSummary_Pending = LogsSummary.AddMember("Pending", PendingLogs, &smithytraits.JSONName{Name: "pending"})
-
-	NotFoundException_ErrorAttribute = NotFoundException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	NotFoundException_ResourceShareErrors = NotFoundException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	PromoteMode_SWITCHOVER = PromoteMode.AddMember("SWITCHOVER", smithyprelude.Unit)
-
-	PromoteMode_FAILOVER = PromoteMode.AddMember("FAILOVER", smithyprelude.Unit)
-
-	UnauthorizedException_ErrorAttribute = UnauthorizedException.AddMember("ErrorAttribute", ___string, &smithytraits.JSONName{Name: "errorAttribute"})
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	UnauthorizedException_ResourceShareErrors = UnauthorizedException.AddMember("ResourceShareErrors", ___listOfResourceShareError, &smithytraits.JSONName{Name: "resourceShareErrors"})
-
-	UserPendingChanges_ConsoleAccess = UserPendingChanges.AddMember("ConsoleAccess", ___boolean, &smithytraits.JSONName{Name: "consoleAccess"})
-
-	UserPendingChanges_Groups = UserPendingChanges.AddMember("Groups", ___listOf__string, &smithytraits.JSONName{Name: "groups"})
-
-	UserPendingChanges_PendingChange = UserPendingChanges.AddMember("PendingChange", ChangeType, &smithytraits.JSONName{Name: "pendingChange"})
-
-	WeeklyStartTime_DayOfWeek = WeeklyStartTime.AddMember("DayOfWeek", DayOfWeek, &smithytraits.JSONName{Name: "dayOfWeek"})
-
-	WeeklyStartTime_TimeOfDay = WeeklyStartTime.AddMember("TimeOfDay", ___string, &smithytraits.JSONName{Name: "timeOfDay"})
-
-	WeeklyStartTime_TimeZone = WeeklyStartTime.AddMember("TimeZone", ___string, &smithytraits.JSONName{Name: "timeZone"})
-
-	CreateBrokerRequest_AuthenticationStrategy = CreateBrokerRequest.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	CreateBrokerRequest_AutoMinorVersionUpgrade = CreateBrokerRequest.AddMember("AutoMinorVersionUpgrade", ___boolean, &smithytraits.JSONName{Name: "autoMinorVersionUpgrade"})
-
-	CreateBrokerRequest_BrokerName = CreateBrokerRequest.AddMember("BrokerName", ___string, &smithytraits.JSONName{Name: "brokerName"})
-
-	CreateBrokerRequest_Configuration = CreateBrokerRequest.AddMember("Configuration", ConfigurationId, &smithytraits.JSONName{Name: "configuration"})
-
-	CreateBrokerRequest_CreatorRequestId = CreateBrokerRequest.AddMember("CreatorRequestId", ___string, &smithytraits.JSONName{Name: "creatorRequestId"})
-
-	CreateBrokerRequest_DeploymentMode = CreateBrokerRequest.AddMember("DeploymentMode", DeploymentMode, &smithytraits.JSONName{Name: "deploymentMode"})
-
-	CreateBrokerRequest_EncryptionOptions = CreateBrokerRequest.AddMember("EncryptionOptions", EncryptionOptions, &smithytraits.JSONName{Name: "encryptionOptions"})
-
-	CreateBrokerRequest_EngineType = CreateBrokerRequest.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	CreateBrokerRequest_EngineVersion = CreateBrokerRequest.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	CreateBrokerRequest_HostInstanceType = CreateBrokerRequest.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	CreateBrokerRequest_LdapServerMetadata = CreateBrokerRequest.AddMember("LdapServerMetadata", LdapServerMetadataInput, &smithytraits.JSONName{Name: "ldapServerMetadata"})
-
-	CreateBrokerRequest_Logs = CreateBrokerRequest.AddMember("Logs", Logs, &smithytraits.JSONName{Name: "logs"})
-
-	CreateBrokerRequest_MaintenanceWindowStartTime = CreateBrokerRequest.AddMember("MaintenanceWindowStartTime", WeeklyStartTime, &smithytraits.JSONName{Name: "maintenanceWindowStartTime"})
-
-	CreateBrokerRequest_PubliclyAccessible = CreateBrokerRequest.AddMember("PubliclyAccessible", ___boolean, &smithytraits.JSONName{Name: "publiclyAccessible"})
-
-	CreateBrokerRequest_SecurityGroups = CreateBrokerRequest.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	CreateBrokerRequest_StorageSize = CreateBrokerRequest.AddMember("StorageSize", ___integer, &smithytraits.JSONName{Name: "storageSize"})
-
-	CreateBrokerRequest_StorageType = CreateBrokerRequest.AddMember("StorageType", BrokerStorageType, &smithytraits.JSONName{Name: "storageType"})
-
-	CreateBrokerRequest_SubnetIds = CreateBrokerRequest.AddMember("SubnetIds", ___listOf__string, &smithytraits.JSONName{Name: "subnetIds"})
-
-	CreateBrokerRequest_Tags = CreateBrokerRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateBrokerRequest_Users = CreateBrokerRequest.AddMember("Users", ___listOfUser, &smithytraits.JSONName{Name: "users"})
-
-	CreateBrokerRequest_DataReplicationMode = CreateBrokerRequest.AddMember("DataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "dataReplicationMode"})
-
-	CreateBrokerRequest_DataReplicationPrimaryBrokerArn = CreateBrokerRequest.AddMember("DataReplicationPrimaryBrokerArn", ___string, &smithytraits.JSONName{Name: "dataReplicationPrimaryBrokerArn"})
-
-	CreateBrokerResponse_BrokerArn = CreateBrokerResponse.AddMember("BrokerArn", ___string, &smithytraits.JSONName{Name: "brokerArn"})
-
-	CreateBrokerResponse_BrokerId = CreateBrokerResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	CreateConfigurationRequest_AuthenticationStrategy = CreateConfigurationRequest.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	CreateConfigurationRequest_EngineType = CreateConfigurationRequest.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	CreateConfigurationRequest_EngineVersion = CreateConfigurationRequest.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	CreateConfigurationRequest_Name = CreateConfigurationRequest.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateConfigurationRequest_Tags = CreateConfigurationRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateConfigurationResponse_Arn = CreateConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	CreateConfigurationResponse_AuthenticationStrategy = CreateConfigurationResponse.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	CreateConfigurationResponse_Created = CreateConfigurationResponse.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	CreateConfigurationResponse_Id = CreateConfigurationResponse.AddMember("Id", ___string, &smithytraits.JSONName{Name: "id"})
-
-	CreateConfigurationResponse_LatestRevision = CreateConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	CreateConfigurationResponse_Name = CreateConfigurationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateTagsRequest_ResourceArn = CreateTagsRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	CreateTagsRequest_Tags = CreateTagsRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateUserRequest_BrokerId = CreateUserRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateUserRequest_ConsoleAccess = CreateUserRequest.AddMember("ConsoleAccess", ___boolean, &smithytraits.JSONName{Name: "consoleAccess"})
-
-	CreateUserRequest_Groups = CreateUserRequest.AddMember("Groups", ___listOf__string, &smithytraits.JSONName{Name: "groups"})
-
-	CreateUserRequest_Password = CreateUserRequest.AddMember("Password", ___string, &smithytraits.JSONName{Name: "password"})
-
-	CreateUserRequest_Username = CreateUserRequest.AddMember("Username", ___string, &smithytraits.HTTPLabel{})
-
-	CreateUserRequest_ReplicationUser = CreateUserRequest.AddMember("ReplicationUser", ___boolean, &smithytraits.JSONName{Name: "replicationUser"})
-
-	DeleteBrokerRequest_BrokerId = DeleteBrokerRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteBrokerResponse_BrokerId = DeleteBrokerResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	DeleteConfigurationRequest_ConfigurationId = DeleteConfigurationRequest.AddMember("ConfigurationId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationResponse_ConfigurationId = DeleteConfigurationResponse.AddMember("ConfigurationId", ___string, &smithytraits.JSONName{Name: "configurationId"})
-
-	DeleteTagsRequest_ResourceArn = DeleteTagsRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteTagsRequest_TagKeys = DeleteTagsRequest.AddMember("TagKeys", ___listOf__string, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	DeleteUserRequest_BrokerId = DeleteUserRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteUserRequest_Username = DeleteUserRequest.AddMember("Username", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeBrokerEngineTypesRequest_EngineType = DescribeBrokerEngineTypesRequest.AddMember("EngineType", ___string, &smithytraits.HTTPQuery{Name: "engineType"})
-
-	DescribeBrokerEngineTypesRequest_MaxResults = DescribeBrokerEngineTypesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeBrokerEngineTypesRequest_NextToken = DescribeBrokerEngineTypesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeBrokerEngineTypesResponse_BrokerEngineTypes = DescribeBrokerEngineTypesResponse.AddMember("BrokerEngineTypes", ___listOfBrokerEngineType, &smithytraits.JSONName{Name: "brokerEngineTypes"})
-
-	DescribeBrokerEngineTypesResponse_MaxResults = DescribeBrokerEngineTypesResponse.AddMember("MaxResults", ___integerMin5Max100, &smithytraits.JSONName{Name: "maxResults"})
-
-	DescribeBrokerEngineTypesResponse_NextToken = DescribeBrokerEngineTypesResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	DescribeBrokerRequest_BrokerId = DescribeBrokerRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeBrokerInstanceOptionsRequest_EngineType = DescribeBrokerInstanceOptionsRequest.AddMember("EngineType", ___string, &smithytraits.HTTPQuery{Name: "engineType"})
-
-	DescribeBrokerInstanceOptionsRequest_HostInstanceType = DescribeBrokerInstanceOptionsRequest.AddMember("HostInstanceType", ___string, &smithytraits.HTTPQuery{Name: "hostInstanceType"})
-
-	DescribeBrokerInstanceOptionsRequest_MaxResults = DescribeBrokerInstanceOptionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeBrokerInstanceOptionsRequest_NextToken = DescribeBrokerInstanceOptionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeBrokerInstanceOptionsRequest_StorageType = DescribeBrokerInstanceOptionsRequest.AddMember("StorageType", ___string, &smithytraits.HTTPQuery{Name: "storageType"})
-
-	DescribeBrokerInstanceOptionsResponse_BrokerInstanceOptions = DescribeBrokerInstanceOptionsResponse.AddMember("BrokerInstanceOptions", ___listOfBrokerInstanceOption, &smithytraits.JSONName{Name: "brokerInstanceOptions"})
-
-	DescribeBrokerInstanceOptionsResponse_MaxResults = DescribeBrokerInstanceOptionsResponse.AddMember("MaxResults", ___integerMin5Max100, &smithytraits.JSONName{Name: "maxResults"})
-
-	DescribeBrokerInstanceOptionsResponse_NextToken = DescribeBrokerInstanceOptionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	DescribeBrokerResponse_ActionsRequired = DescribeBrokerResponse.AddMember("ActionsRequired", ___listOfActionRequired, &smithytraits.JSONName{Name: "actionsRequired"})
-
-	DescribeBrokerResponse_AuthenticationStrategy = DescribeBrokerResponse.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	DescribeBrokerResponse_AutoMinorVersionUpgrade = DescribeBrokerResponse.AddMember("AutoMinorVersionUpgrade", ___boolean, &smithytraits.JSONName{Name: "autoMinorVersionUpgrade"})
-
-	DescribeBrokerResponse_BrokerArn = DescribeBrokerResponse.AddMember("BrokerArn", ___string, &smithytraits.JSONName{Name: "brokerArn"})
-
-	DescribeBrokerResponse_BrokerId = DescribeBrokerResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	DescribeBrokerResponse_BrokerInstances = DescribeBrokerResponse.AddMember("BrokerInstances", ___listOfBrokerInstance, &smithytraits.JSONName{Name: "brokerInstances"})
-
-	DescribeBrokerResponse_BrokerName = DescribeBrokerResponse.AddMember("BrokerName", ___string, &smithytraits.JSONName{Name: "brokerName"})
-
-	DescribeBrokerResponse_BrokerState = DescribeBrokerResponse.AddMember("BrokerState", BrokerState, &smithytraits.JSONName{Name: "brokerState"})
-
-	DescribeBrokerResponse_Configurations = DescribeBrokerResponse.AddMember("Configurations", Configurations, &smithytraits.JSONName{Name: "configurations"})
-
-	DescribeBrokerResponse_Created = DescribeBrokerResponse.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	DescribeBrokerResponse_DeploymentMode = DescribeBrokerResponse.AddMember("DeploymentMode", DeploymentMode, &smithytraits.JSONName{Name: "deploymentMode"})
-
-	DescribeBrokerResponse_EncryptionOptions = DescribeBrokerResponse.AddMember("EncryptionOptions", EncryptionOptions, &smithytraits.JSONName{Name: "encryptionOptions"})
-
-	DescribeBrokerResponse_EngineType = DescribeBrokerResponse.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	DescribeBrokerResponse_EngineVersion = DescribeBrokerResponse.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	DescribeBrokerResponse_HostInstanceType = DescribeBrokerResponse.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	DescribeBrokerResponse_LdapServerMetadata = DescribeBrokerResponse.AddMember("LdapServerMetadata", LdapServerMetadataOutput, &smithytraits.JSONName{Name: "ldapServerMetadata"})
-
-	DescribeBrokerResponse_Logs = DescribeBrokerResponse.AddMember("Logs", LogsSummary, &smithytraits.JSONName{Name: "logs"})
-
-	DescribeBrokerResponse_MaintenanceWindowStartTime = DescribeBrokerResponse.AddMember("MaintenanceWindowStartTime", WeeklyStartTime, &smithytraits.JSONName{Name: "maintenanceWindowStartTime"})
-
-	DescribeBrokerResponse_PendingAuthenticationStrategy = DescribeBrokerResponse.AddMember("PendingAuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "pendingAuthenticationStrategy"})
-
-	DescribeBrokerResponse_PendingEngineVersion = DescribeBrokerResponse.AddMember("PendingEngineVersion", ___string, &smithytraits.JSONName{Name: "pendingEngineVersion"})
-
-	DescribeBrokerResponse_PendingHostInstanceType = DescribeBrokerResponse.AddMember("PendingHostInstanceType", ___string, &smithytraits.JSONName{Name: "pendingHostInstanceType"})
-
-	DescribeBrokerResponse_PendingLdapServerMetadata = DescribeBrokerResponse.AddMember("PendingLdapServerMetadata", LdapServerMetadataOutput, &smithytraits.JSONName{Name: "pendingLdapServerMetadata"})
-
-	DescribeBrokerResponse_PendingSecurityGroups = DescribeBrokerResponse.AddMember("PendingSecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "pendingSecurityGroups"})
-
-	DescribeBrokerResponse_PendingStorageSize = DescribeBrokerResponse.AddMember("PendingStorageSize", ___integer, &smithytraits.JSONName{Name: "pendingStorageSize"})
-
-	DescribeBrokerResponse_PubliclyAccessible = DescribeBrokerResponse.AddMember("PubliclyAccessible", ___boolean, &smithytraits.JSONName{Name: "publiclyAccessible"})
-
-	DescribeBrokerResponse_SecurityGroups = DescribeBrokerResponse.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	DescribeBrokerResponse_StorageSize = DescribeBrokerResponse.AddMember("StorageSize", ___integer, &smithytraits.JSONName{Name: "storageSize"})
-
-	DescribeBrokerResponse_StorageType = DescribeBrokerResponse.AddMember("StorageType", BrokerStorageType, &smithytraits.JSONName{Name: "storageType"})
-
-	DescribeBrokerResponse_SubnetIds = DescribeBrokerResponse.AddMember("SubnetIds", ___listOf__string, &smithytraits.JSONName{Name: "subnetIds"})
-
-	DescribeBrokerResponse_Tags = DescribeBrokerResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	DescribeBrokerResponse_Users = DescribeBrokerResponse.AddMember("Users", ___listOfUserSummary, &smithytraits.JSONName{Name: "users"})
-
-	DescribeBrokerResponse_DataReplicationMetadata = DescribeBrokerResponse.AddMember("DataReplicationMetadata", DataReplicationMetadataOutput, &smithytraits.JSONName{Name: "dataReplicationMetadata"})
-
-	DescribeBrokerResponse_DataReplicationMode = DescribeBrokerResponse.AddMember("DataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "dataReplicationMode"})
-
-	DescribeBrokerResponse_PendingDataReplicationMetadata = DescribeBrokerResponse.AddMember("PendingDataReplicationMetadata", DataReplicationMetadataOutput, &smithytraits.JSONName{Name: "pendingDataReplicationMetadata"})
-
-	DescribeBrokerResponse_PendingDataReplicationMode = DescribeBrokerResponse.AddMember("PendingDataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "pendingDataReplicationMode"})
-
-	DescribeConfigurationRequest_ConfigurationId = DescribeConfigurationRequest.AddMember("ConfigurationId", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationResponse_Arn = DescribeConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	DescribeConfigurationResponse_AuthenticationStrategy = DescribeConfigurationResponse.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	DescribeConfigurationResponse_Created = DescribeConfigurationResponse.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	DescribeConfigurationResponse_Description = DescribeConfigurationResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	DescribeConfigurationResponse_EngineType = DescribeConfigurationResponse.AddMember("EngineType", EngineType, &smithytraits.JSONName{Name: "engineType"})
-
-	DescribeConfigurationResponse_EngineVersion = DescribeConfigurationResponse.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	DescribeConfigurationResponse_Id = DescribeConfigurationResponse.AddMember("Id", ___string, &smithytraits.JSONName{Name: "id"})
-
-	DescribeConfigurationResponse_LatestRevision = DescribeConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	DescribeConfigurationResponse_Name = DescribeConfigurationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	DescribeConfigurationResponse_Tags = DescribeConfigurationResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	DescribeConfigurationRevisionRequest_ConfigurationId = DescribeConfigurationRevisionRequest.AddMember("ConfigurationId", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationRevisionRequest_ConfigurationRevision = DescribeConfigurationRevisionRequest.AddMember("ConfigurationRevision", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationRevisionResponse_ConfigurationId = DescribeConfigurationRevisionResponse.AddMember("ConfigurationId", ___string, &smithytraits.JSONName{Name: "configurationId"})
-
-	DescribeConfigurationRevisionResponse_Created = DescribeConfigurationRevisionResponse.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	DescribeConfigurationRevisionResponse_Data = DescribeConfigurationRevisionResponse.AddMember("Data", ___string, &smithytraits.JSONName{Name: "data"})
-
-	DescribeConfigurationRevisionResponse_Description = DescribeConfigurationRevisionResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	DescribeSharedResourcesRequest_BrokerId = DescribeSharedResourcesRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeSharedResourcesRequest_MaxResults = DescribeSharedResourcesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeSharedResourcesRequest_NextToken = DescribeSharedResourcesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeSharedResourcesResponse_NextToken = DescribeSharedResourcesResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	DescribeSharedResourcesResponse_SharedResources = DescribeSharedResourcesResponse.AddMember("SharedResources", ___listOfSharedResource, &smithytraits.JSONName{Name: "sharedResources"})
-
-	DescribeUserRequest_BrokerId = DescribeUserRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeUserRequest_Username = DescribeUserRequest.AddMember("Username", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeUserResponse_BrokerId = DescribeUserResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	DescribeUserResponse_ConsoleAccess = DescribeUserResponse.AddMember("ConsoleAccess", ___boolean, &smithytraits.JSONName{Name: "consoleAccess"})
-
-	DescribeUserResponse_Groups = DescribeUserResponse.AddMember("Groups", ___listOf__string, &smithytraits.JSONName{Name: "groups"})
-
-	DescribeUserResponse_Pending = DescribeUserResponse.AddMember("Pending", UserPendingChanges, &smithytraits.JSONName{Name: "pending"})
-
-	DescribeUserResponse_Username = DescribeUserResponse.AddMember("Username", ___string, &smithytraits.JSONName{Name: "username"})
-
-	DescribeUserResponse_ReplicationUser = DescribeUserResponse.AddMember("ReplicationUser", ___boolean, &smithytraits.JSONName{Name: "replicationUser"})
-
-	ListBrokersRequest_MaxResults = ListBrokersRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBrokersRequest_NextToken = ListBrokersRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBrokersResponse_BrokerSummaries = ListBrokersResponse.AddMember("BrokerSummaries", ___listOfBrokerSummary, &smithytraits.JSONName{Name: "brokerSummaries"})
-
-	ListBrokersResponse_NextToken = ListBrokersResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListConfigurationRevisionsRequest_ConfigurationId = ListConfigurationRevisionsRequest.AddMember("ConfigurationId", ___string, &smithytraits.HTTPLabel{})
-
-	ListConfigurationRevisionsRequest_MaxResults = ListConfigurationRevisionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfigurationRevisionsRequest_NextToken = ListConfigurationRevisionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfigurationRevisionsResponse_ConfigurationId = ListConfigurationRevisionsResponse.AddMember("ConfigurationId", ___string, &smithytraits.JSONName{Name: "configurationId"})
-
-	ListConfigurationRevisionsResponse_MaxResults = ListConfigurationRevisionsResponse.AddMember("MaxResults", ___integer, &smithytraits.JSONName{Name: "maxResults"})
-
-	ListConfigurationRevisionsResponse_NextToken = ListConfigurationRevisionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListConfigurationRevisionsResponse_Revisions = ListConfigurationRevisionsResponse.AddMember("Revisions", ___listOfConfigurationRevision, &smithytraits.JSONName{Name: "revisions"})
-
-	ListConfigurationsRequest_MaxResults = ListConfigurationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfigurationsRequest_NextToken = ListConfigurationsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfigurationsResponse_Configurations = ListConfigurationsResponse.AddMember("Configurations", ___listOfConfiguration, &smithytraits.JSONName{Name: "configurations"})
-
-	ListConfigurationsResponse_MaxResults = ListConfigurationsResponse.AddMember("MaxResults", ___integer, &smithytraits.JSONName{Name: "maxResults"})
-
-	ListConfigurationsResponse_NextToken = ListConfigurationsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListTagsRequest_ResourceArn = ListTagsRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListTagsResponse_Tags = ListTagsResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	ListUsersRequest_BrokerId = ListUsersRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	ListUsersRequest_MaxResults = ListUsersRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListUsersRequest_NextToken = ListUsersRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListUsersResponse_BrokerId = ListUsersResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	ListUsersResponse_MaxResults = ListUsersResponse.AddMember("MaxResults", ___integerMin5Max100, &smithytraits.JSONName{Name: "maxResults"})
-
-	ListUsersResponse_NextToken = ListUsersResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListUsersResponse_Users = ListUsersResponse.AddMember("Users", ___listOfUserSummary, &smithytraits.JSONName{Name: "users"})
-
-	PromoteRequest_BrokerId = PromoteRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	PromoteRequest_Mode = PromoteRequest.AddMember("Mode", PromoteMode, &smithytraits.JSONName{Name: "mode"})
-
-	PromoteResponse_BrokerId = PromoteResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	RebootBrokerRequest_BrokerId = RebootBrokerRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateBrokerRequest_AuthenticationStrategy = UpdateBrokerRequest.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	UpdateBrokerRequest_AutoMinorVersionUpgrade = UpdateBrokerRequest.AddMember("AutoMinorVersionUpgrade", ___boolean, &smithytraits.JSONName{Name: "autoMinorVersionUpgrade"})
-
-	UpdateBrokerRequest_BrokerId = UpdateBrokerRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateBrokerRequest_Configuration = UpdateBrokerRequest.AddMember("Configuration", ConfigurationId, &smithytraits.JSONName{Name: "configuration"})
-
-	UpdateBrokerRequest_EngineVersion = UpdateBrokerRequest.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	UpdateBrokerRequest_HostInstanceType = UpdateBrokerRequest.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	UpdateBrokerRequest_LdapServerMetadata = UpdateBrokerRequest.AddMember("LdapServerMetadata", LdapServerMetadataInput, &smithytraits.JSONName{Name: "ldapServerMetadata"})
-
-	UpdateBrokerRequest_Logs = UpdateBrokerRequest.AddMember("Logs", Logs, &smithytraits.JSONName{Name: "logs"})
-
-	UpdateBrokerRequest_MaintenanceWindowStartTime = UpdateBrokerRequest.AddMember("MaintenanceWindowStartTime", WeeklyStartTime, &smithytraits.JSONName{Name: "maintenanceWindowStartTime"})
-
-	UpdateBrokerRequest_ResourceShareArns = UpdateBrokerRequest.AddMember("ResourceShareArns", ___listOf__string, &smithytraits.JSONName{Name: "resourceShareArns"})
-
-	UpdateBrokerRequest_SecurityGroups = UpdateBrokerRequest.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	UpdateBrokerRequest_StorageSize = UpdateBrokerRequest.AddMember("StorageSize", ___integer, &smithytraits.JSONName{Name: "storageSize"})
-
-	UpdateBrokerRequest_DataReplicationMode = UpdateBrokerRequest.AddMember("DataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "dataReplicationMode"})
-
-	UpdateBrokerResponse_AuthenticationStrategy = UpdateBrokerResponse.AddMember("AuthenticationStrategy", AuthenticationStrategy, &smithytraits.JSONName{Name: "authenticationStrategy"})
-
-	UpdateBrokerResponse_AutoMinorVersionUpgrade = UpdateBrokerResponse.AddMember("AutoMinorVersionUpgrade", ___boolean, &smithytraits.JSONName{Name: "autoMinorVersionUpgrade"})
-
-	UpdateBrokerResponse_BrokerId = UpdateBrokerResponse.AddMember("BrokerId", ___string, &smithytraits.JSONName{Name: "brokerId"})
-
-	UpdateBrokerResponse_Configuration = UpdateBrokerResponse.AddMember("Configuration", ConfigurationId, &smithytraits.JSONName{Name: "configuration"})
-
-	UpdateBrokerResponse_EngineVersion = UpdateBrokerResponse.AddMember("EngineVersion", ___string, &smithytraits.JSONName{Name: "engineVersion"})
-
-	UpdateBrokerResponse_HostInstanceType = UpdateBrokerResponse.AddMember("HostInstanceType", ___string, &smithytraits.JSONName{Name: "hostInstanceType"})
-
-	UpdateBrokerResponse_LdapServerMetadata = UpdateBrokerResponse.AddMember("LdapServerMetadata", LdapServerMetadataOutput, &smithytraits.JSONName{Name: "ldapServerMetadata"})
-
-	UpdateBrokerResponse_Logs = UpdateBrokerResponse.AddMember("Logs", Logs, &smithytraits.JSONName{Name: "logs"})
-
-	UpdateBrokerResponse_MaintenanceWindowStartTime = UpdateBrokerResponse.AddMember("MaintenanceWindowStartTime", WeeklyStartTime, &smithytraits.JSONName{Name: "maintenanceWindowStartTime"})
-
-	UpdateBrokerResponse_ResourceShareArns = UpdateBrokerResponse.AddMember("ResourceShareArns", ___listOf__string, &smithytraits.JSONName{Name: "resourceShareArns"})
-
-	UpdateBrokerResponse_SecurityGroups = UpdateBrokerResponse.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	UpdateBrokerResponse_DataReplicationMetadata = UpdateBrokerResponse.AddMember("DataReplicationMetadata", DataReplicationMetadataOutput, &smithytraits.JSONName{Name: "dataReplicationMetadata"})
-
-	UpdateBrokerResponse_DataReplicationMode = UpdateBrokerResponse.AddMember("DataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "dataReplicationMode"})
-
-	UpdateBrokerResponse_PendingDataReplicationMetadata = UpdateBrokerResponse.AddMember("PendingDataReplicationMetadata", DataReplicationMetadataOutput, &smithytraits.JSONName{Name: "pendingDataReplicationMetadata"})
-
-	UpdateBrokerResponse_PendingDataReplicationMode = UpdateBrokerResponse.AddMember("PendingDataReplicationMode", DataReplicationMode, &smithytraits.JSONName{Name: "pendingDataReplicationMode"})
-
-	UpdateBrokerResponse_StorageSize = UpdateBrokerResponse.AddMember("StorageSize", ___integer, &smithytraits.JSONName{Name: "storageSize"})
-
-	UpdateConfigurationRequest_ConfigurationId = UpdateConfigurationRequest.AddMember("ConfigurationId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationRequest_Data = UpdateConfigurationRequest.AddMember("Data", ___string, &smithytraits.JSONName{Name: "data"})
-
-	UpdateConfigurationRequest_Description = UpdateConfigurationRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	UpdateConfigurationResponse_Arn = UpdateConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	UpdateConfigurationResponse_Created = UpdateConfigurationResponse.AddMember("Created", ___timestampIso8601, &smithytraits.JSONName{Name: "created"})
-
-	UpdateConfigurationResponse_Id = UpdateConfigurationResponse.AddMember("Id", ___string, &smithytraits.JSONName{Name: "id"})
-
-	UpdateConfigurationResponse_LatestRevision = UpdateConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	UpdateConfigurationResponse_Name = UpdateConfigurationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	UpdateConfigurationResponse_Warnings = UpdateConfigurationResponse.AddMember("Warnings", ___listOfSanitizationWarning, &smithytraits.JSONName{Name: "warnings"})
-
-	UpdateUserRequest_BrokerId = UpdateUserRequest.AddMember("BrokerId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateUserRequest_ConsoleAccess = UpdateUserRequest.AddMember("ConsoleAccess", ___boolean, &smithytraits.JSONName{Name: "consoleAccess"})
-
-	UpdateUserRequest_Groups = UpdateUserRequest.AddMember("Groups", ___listOf__string, &smithytraits.JSONName{Name: "groups"})
-
-	UpdateUserRequest_Password = UpdateUserRequest.AddMember("Password", ___string, &smithytraits.JSONName{Name: "password"})
-
-	UpdateUserRequest_Username = UpdateUserRequest.AddMember("Username", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateUserRequest_ReplicationUser = UpdateUserRequest.AddMember("ReplicationUser", ___boolean, &smithytraits.JSONName{Name: "replicationUser"})
-
+const ns = "com.amazonaws.mq"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eL2WG,
+	eMiIY,
+	eLMWJ,
+	easjA,
+	edFhB,
+	eAQwN,
+	e2q4S,
+	eP3Ut,
+	eVrQM,
+	e1qFI,
+	efhW4,
+	eg2lu,
+	eVWaj,
+	eu8s2,
+	ewxcZ,
+	eSjPo,
+	ep22j,
+	euclN,
+	eBNHD,
+	eTUME,
+	eTIMp,
+	eaSAh,
+	eqe4z,
+	e0Nju,
+	eI4rJ,
+	e8B0f,
+	ezBjx,
+	eJ8LX,
+	ejgVc,
+	eBfkx, e9UHn,
+	enjf2, eaIzb,
+	edWGh, enpi2,
+	eUYiP, epNSA,
+	e8ezy, ebH3P,
+	eer62, eeRvw,
+	eAFht, eEIOW,
+	e7z1q, ewMVf,
+	esnWc, eKDXJ,
+	eZw7a, eG6NF,
+	efyCX, e81hw,
+	enVVZ, ey8b3,
+	eALq9, eBaz1,
+	eNFlA, ellKt,
+	eZabS, emCCI,
+	egzUr, efE2y,
+	eAla6, eZ3Zh,
+	eV5ao, egqVe, ebR6w,
+	eoC68,
+	eHB7o,
+	ePED5, eskx1, eNChB,
+	eyYzI, esx4t, eEvO2, eDf4F,
+	eOryw, e4dxD,
+	efMKj, eBtaN, eAEtf, epLSb,
+	eXKWk, eliSo, eqRFB,
+	ekMRT, eVvMB, eyFBc, e28sl,
+	eCj8o, ewpeB, eyOpB, ezigz, eSGhb, eF9B3, ejan0,
+	eNBd9, eLMDc, eDGWY, eGFmB, eLjYG, ercTm, eOD8O, edqmL,
+	eWO8w, eL5lu, eaFN8,
+	ej47t, emZxz, eONsc, e63Nj, edHKz, eAkO5, eapru, eS5mH, eub3q,
+	eZe3p, eJRTh, ewFaf, eJtwS,
+	e50Se, eScZF, eiVSE, eMux8, e7F2F, ed7lh, ea4zA, epmHI, e9AzM, eGp8V, eSDLL,
+	e2upv, eMrda, e6S3V,
+	e7J7t, e1Wsd, e1Sye, e3yWV,
+	eTtNe, eThPY, eYIqp, edcd7,
+	erXRE, eTNjI, eNc7w, er4iA,
+	egDfv, eoAKQ, ey6NB,
+	ePhVt, eMPHa, eDvO9,
+	eKnLI, eHIx5, eYFVn,
+	em5JB, efB2T, eOkN5, eiGe0, eVcLM, eeg2Y, eNM6q, exloF,
+	ebwHp, eZkUx, eUM1I, eaqF9,
+	eG3Kw, eszNW, eJrVO,
+	e52ON, eVnzG, envX6,
+	ei3Qv, eRLjQ,
+	ejwP3, ek09q, eoMT2, eavVR,
+	eZcOk, eFjQ5, eBb3j, e9EoK,
+	erBDO, eayrQ, eKt5K, emqRa, e709g, eMImO, eczxq, e3Sv7, ee9O6, eHPV7, eLLBZ, eVoKf,
+	eGqz8, e7q4y, eXmaO, e80SN, eI7im, ersgB, e3OuP, ei1YK, evYfC, egdkn, eorEb,
+	enI78, exNQ2, enPzR,
+	eO0aI, eaDHk, eBgWa, eqw3l, eiCxO, ePw0v,
+	eXYwW,
+	eoXX2, eMDvH, eXmQ2, eryVe,
+	eAXAI, ex5Oy, eynZA,
+	eXZaz, eCEJu, eCBwe,
+	ebNXp, eNtOX, eCJXw, ePFt1,
+	ezmTU, euwKF, e8IEx, eRee7,
+	eYcPy, eW6Gh, eHkHs, e3r4k,
+	e11xV, evL0v, eBuKR, eO3pO, eQ9Bc, eaKXT, erKEa,
+	eBS74, eJbDE, eYVQX,
+	emRrU, eEK7A, eEIBa, ebSoc, e3scK, eZRXM, e4qBC, eUEIA,
+	eBYD3, ehyyF, e2CVh, efXoj, eL6jl, enGez, eM0jL,
+	eh1eT, e27Lk, e4mHh,
+	eZNCy, eMmYr, ePGSX, eSJRM,
+	ev4Z4, eFXT0, eRg18, eMwX2, eS9Ew, emuir,
+	eARM1, e3Q6u, eBtpn, eIOv9,
+	eZY7H, e7clo, eli1i,
+	eHIu9, edr20, eKVIv, eisws,
+	eCxPy, e9uta, eIBXn, erKzc, e5wcS, eSUQ1, ecs66, eZzRl, eJnfq, evypy, ec8LU, eDPGR, eGmDs, eYe9X, ewVLO, e82Yb, efIKv, eVeIt, ePu8p, eZPb7, erORM, eO0aP, eAO6F,
+	eAM2B, eySV7, eNpsX,
+	eQNnh, eaOoT, ep9WP, eIB0Z, edZQV, eoLFF,
+	eYGcd, evXww, epdYl, eqRNE, e6PAP, eWGfg, eksOl,
+	enbQN, ezPkm, ejxzj,
+	e76RU, efeat, elW4j, e0PlH, eS1WW, eJ5rR, eMiKw,
+	exypG,
+	eHk82, e9rQF,
+	ePXLo, eLTeH,
+	eAKNi, e1WGK,
+	eBIrk, eKqP3,
+	eR1JI, esbu7, er2VS,
+	eVr6d, eOcgi, eJZ0q,
+	eA8bG,
+	eZDvO, ekAH1, e3xHz, ei5m4,
+	ecvGm, ejCSy, eBoAl, e3Cun,
+	e7XWz, e3XI2,
+	eqtf7, ecDL3, e15o6, eRMSC, eA84T, enC30,
+	eKfmf, epUp3, eiNy5, edF1m,
+	eZcuX, esYZe, e9Ooj, epXnu, e8V7Y, erg3O, eDKB4, eO3Pd, e2ZWq, eZRhI, egGZJ, epNWU, eB26W, eJj5O, e0jv8, e3Gip, e87Me, eygI1, ern5A, eAgBt, elXTD, ee3BN, ekd4E, eqGvY, etKsZ, eTNBK, eFh9M, enpXE, eRWtO, eWqOv, eAnKO, emJkB, e0dQb, eYMRe, eFpCn, egzHM,
+	eXCTk, eLpdS,
+	efDtv, eMRWg, eNfxY, emte5, eIovC, ezwj2, eWyz2, eerzm, eY5Dq, ePtCV, eBM3N,
+	etrIi, ewp2v, epIwa,
+	eK5J0, eGt49, eWzRK, eQlcm, eaYb1,
+	euUFv, eTTxr, eGNeM, e2e7T,
+	eZnSf, eGGiq, eg4Mt,
+	efXMS, exe7u, eQbne,
+	eSh2r, eFmz4, ekBuU, ellZu, ejNnV, eJ8ZH, eEkpQ,
+	errYN, eCBrO, eXdXH,
+	eiyRo, euIeb, e2KAF,
+	eCOXx, eDefF, eZbDy, eg4po,
+	eenGq, eKapy, eOKyz, ekanC, egbUK,
+	egWPQ, eKDU9, eZZ61,
+	ewcWY, eSPxJ, evaMN, ecWPc,
+	epODk, ezEI7,
+	exbUj, eAtX6,
+	eSB9s, e7wAW, eCXLK, eajtk,
+	e8GFG, eeHNl, eBful, ef8JU, eXsaM,
+	ez2xY, ehnbL, eSHB0,
+	eqJ6d, en5QO,
+	e8oSL, eT6K5,
+	e0l2p,
+	e3KwG, enYLK, e0dej, e5FvV, eZBDk, euuUY, eSs0T, e9MC1, eBQjs, eWRMh, escoL, egtgG, e1MSf, e0HDz,
+	eNFbY, eXOpm, eb1Xb, efuyh, exe6W, et7bJ, eoixp, etV3C, eA0cw, eDzmS, egiJG, e9hUQ, efN7i, eFksu, eS0vf, ebq10, exgQw,
+	eiLXw, es1hW, eUhgw, eyh5W,
+	ehx1H, eayZK, eBXHm, eWp9J, eaPQo, eSNoz, eNI3d,
+	e5WOX, ePo5q, e9Wz0, etNtB, eP9DI, eoKRg, ehOtV,
+	efKX3 smithy.SchemaExtensions
+
+var iL2WG = n("CreateBroker")
+var iMiIY = n("CreateConfiguration")
+var iLMWJ = n("CreateTags")
+var iasjA = n("CreateUser")
+var idFhB = n("DeleteBroker")
+var iAQwN = n("DeleteConfiguration")
+var i2q4S = n("DeleteTags")
+var iP3Ut = n("DeleteUser")
+var iVrQM = n("DescribeBroker")
+var i1qFI = n("DescribeBrokerEngineTypes")
+var ifhW4 = n("DescribeBrokerInstanceOptions")
+var ig2lu = n("DescribeConfiguration")
+var iVWaj = n("DescribeConfigurationRevision")
+var iu8s2 = n("DescribeSharedResources")
+var iwxcZ = n("DescribeUser")
+var iSjPo = n("ListBrokers")
+var ip22j = n("ListConfigurationRevisions")
+var iuclN = n("ListConfigurations")
+var iBNHD = n("ListTags")
+var iTUME = n("ListUsers")
+var iTIMp = n("Promote")
+var iaSAh = n("RebootBroker")
+var iqe4z = n("UpdateBroker")
+var i0Nju = n("UpdateConfiguration")
+var iI4rJ = n("UpdateUser")
+var i8B0f = n("mq")
+var izBjx = n("__boolean")
+var iJ8LX = n("__integer")
+var ijgVc = n("__integerMin5Max100")
+var iBfkx = n("__listOf__string")
+var injf2 = n("__listOfActionRequired")
+var idWGh = n("__listOfAvailabilityZone")
+var iUYiP = n("__listOfBrokerEngineType")
+var i8ezy = n("__listOfBrokerInstance")
+var ier62 = n("__listOfBrokerInstanceOption")
+var iAFht = n("__listOfBrokerSummary")
+var i7z1q = n("__listOfConfiguration")
+var isnWc = n("__listOfConfigurationId")
+var iZw7a = n("__listOfConfigurationRevision")
+var ifyCX = n("__listOfDeploymentMode")
+var inVVZ = n("__listOfEngineVersion")
+var iALq9 = n("__listOfResourceShareError")
+var iNFlA = n("__listOfSanitizationWarning")
+var iZabS = n("__listOfSharedResource")
+var igzUr = n("__listOfUser")
+var iAla6 = n("__listOfUserSummary")
+var iV5ao = n("__mapOf__string")
+var ioC68 = n("__string")
+var iHB7o = n("__timestampIso8601")
+var iPED5 = n("ActionRequired")
+var iyYzI = n("AuthenticationStrategy")
+var iOryw = n("AvailabilityZone")
+var ifMKj = n("BadRequestException")
+var iXKWk = n("BrokerEngineType")
+var ikMRT = n("BrokerInstance")
+var iCj8o = n("BrokerInstanceOption")
+var iNBd9 = n("BrokerState")
+var iWO8w = n("BrokerStorageType")
+var ij47t = n("BrokerSummary")
+var iZe3p = n("ChangeType")
+var i50Se = n("Configuration")
+var i2upv = n("ConfigurationId")
+var i7J7t = n("ConfigurationRevision")
+var iTtNe = n("Configurations")
+var irXRE = n("ConflictException")
+var igDfv = n("DataReplicationCounterpart")
+var iPhVt = n("DataReplicationMetadataOutput")
+var iKnLI = n("DataReplicationMode")
+var im5JB = n("DayOfWeek")
+var ibwHp = n("DeploymentMode")
+var iG3Kw = n("EncryptionOptions")
+var i52ON = n("EngineType")
+var ii3Qv = n("EngineVersion")
+var ijwP3 = n("ForbiddenException")
+var iZcOk = n("InternalServerErrorException")
+var irBDO = n("LdapServerMetadataInput")
+var iGqz8 = n("LdapServerMetadataOutput")
+var inI78 = n("Logs")
+var iO0aI = n("LogsSummary")
+var iXYwW = n("MaxResults")
+var ioXX2 = n("NotFoundException")
+var iAXAI = n("PendingLogs")
+var iXZaz = n("PromoteMode")
+var ibNXp = n("ResourceShareError")
+var izmTU = n("SanitizationWarning")
+var iYcPy = n("SanitizationWarningReason")
+var i11xV = n("SharedResource")
+var iBS74 = n("SharedResourceError")
+var imRrU = n("SharedResourceErrorCode")
+var iBYD3 = n("SharedResourceStatus")
+var ih1eT = n("SharedResourceType")
+var iZNCy = n("UnauthorizedException")
+var iv4Z4 = n("User")
+var iARM1 = n("UserPendingChanges")
+var iZY7H = n("UserSummary")
+var iHIu9 = n("WeeklyStartTime")
+var iCxPy = n("CreateBrokerRequest")
+var iAM2B = n("CreateBrokerResponse")
+var iQNnh = n("CreateConfigurationRequest")
+var iYGcd = n("CreateConfigurationResponse")
+var inbQN = n("CreateTagsRequest")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var iHk82 = n("DeleteBrokerRequest")
+var iPXLo = n("DeleteBrokerResponse")
+var iAKNi = n("DeleteConfigurationRequest")
+var iBIrk = n("DeleteConfigurationResponse")
+var iR1JI = n("DeleteTagsRequest")
+var iVr6d = n("DeleteUserRequest")
+var iA8bG = n("DeleteUserResponse")
+var iZDvO = n("DescribeBrokerEngineTypesRequest")
+var icvGm = n("DescribeBrokerEngineTypesResponse")
+var i7XWz = n("DescribeBrokerRequest")
+var iqtf7 = n("DescribeBrokerInstanceOptionsRequest")
+var iKfmf = n("DescribeBrokerInstanceOptionsResponse")
+var iZcuX = n("DescribeBrokerResponse")
+var iXCTk = n("DescribeConfigurationRequest")
+var ifDtv = n("DescribeConfigurationResponse")
+var itrIi = n("DescribeConfigurationRevisionRequest")
+var iK5J0 = n("DescribeConfigurationRevisionResponse")
+var iuUFv = n("DescribeSharedResourcesRequest")
+var iZnSf = n("DescribeSharedResourcesResponse")
+var ifXMS = n("DescribeUserRequest")
+var iSh2r = n("DescribeUserResponse")
+var irrYN = n("ListBrokersRequest")
+var iiyRo = n("ListBrokersResponse")
+var iCOXx = n("ListConfigurationRevisionsRequest")
+var ienGq = n("ListConfigurationRevisionsResponse")
+var igWPQ = n("ListConfigurationsRequest")
+var iwcWY = n("ListConfigurationsResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var iz2xY = n("PromoteRequest")
+var iqJ6d = n("PromoteResponse")
+var i8oSL = n("RebootBrokerRequest")
+var i0l2p = n("RebootBrokerResponse")
+var i3KwG = n("UpdateBrokerRequest")
+var iNFbY = n("UpdateBrokerResponse")
+var iiLXw = n("UpdateConfigurationRequest")
+var ihx1H = n("UpdateConfigurationResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brokers",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/brokers/{BrokerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/configurations/{ConfigurationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brokers/{BrokerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/broker-engine-types",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/broker-instance-options",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{ConfigurationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{ConfigurationId}/revisions/{ConfigurationRevision}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brokers/{BrokerId}/shared-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brokers",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{ConfigurationId}/revisions",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brokers/{BrokerId}/users",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brokers/{BrokerId}/promote",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brokers/{BrokerId}/reboot",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brokers/{BrokerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/configurations/{ConfigurationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brokers/{BrokerId}/users/{Username}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "actionRequiredCode"}}, DirectMask: 0x1}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "actionRequiredInfo"}}, DirectMask: 0x1}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorAttribute"}}, DirectMask: 0x1}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareErrors"}}, DirectMask: 0x1}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "engineType"}}, DirectMask: 0x1}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "engineVersions"}}, DirectMask: 0x1}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consoleURL"}}, DirectMask: 0x1}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpoints"}}, DirectMask: 0x1}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ipAddress"}}, DirectMask: 0x1}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "availabilityZones"}}, DirectMask: 0x1}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hostInstanceType"}}, DirectMask: 0x1}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storageType"}}, DirectMask: 0x1}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "supportedDeploymentModes"}}, DirectMask: 0x1}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "supportedEngineVersions"}}, DirectMask: 0x1}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerArn"}}, DirectMask: 0x1}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerId"}}, DirectMask: 0x1}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerName"}}, DirectMask: 0x1}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerState"}}, DirectMask: 0x1}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "created"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deploymentMode"}}, DirectMask: 0x1}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authenticationStrategy"}}, DirectMask: 0x1}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "engineVersion"}}, DirectMask: 0x1}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "id"}}, DirectMask: 0x1}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "latestRevision"}}, DirectMask: 0x1}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "revision"}}, DirectMask: 0x1}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "current"}}, DirectMask: 0x1}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "history"}}, DirectMask: 0x1}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pending"}}, DirectMask: 0x1}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "region"}}, DirectMask: 0x1}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataReplicationCounterpart"}}, DirectMask: 0x1}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataReplicationRole"}}, DirectMask: 0x1}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kmsKeyId"}}, DirectMask: 0x1}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "useAwsOwnedKey"}}, DirectMask: 0x1}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hosts"}}, DirectMask: 0x1}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "roleBase"}}, DirectMask: 0x1}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "roleName"}}, DirectMask: 0x1}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "roleSearchMatching"}}, DirectMask: 0x1}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "roleSearchSubtree"}}, DirectMask: 0x1}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serviceAccountPassword"}}, DirectMask: 0x1}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serviceAccountUsername"}}, DirectMask: 0x1}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userBase"}}, DirectMask: 0x1}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userRoleName"}}, DirectMask: 0x1}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userSearchMatching"}}, DirectMask: 0x1}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userSearchSubtree"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "audit"}}, DirectMask: 0x1}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "general"}}, DirectMask: 0x1}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "auditLogGroup"}}, DirectMask: 0x1}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "generalLogGroup"}}, DirectMask: 0x1}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorCode"}}, DirectMask: 0x1}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareArn"}}, DirectMask: 0x1}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "attributeName"}}, DirectMask: 0x1}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "elementName"}}, DirectMask: 0x1}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dnsNames"}}, DirectMask: 0x1}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "error"}}, DirectMask: 0x1}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceArn"}}, DirectMask: 0x1}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceShareArns"}}, DirectMask: 0x1}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "type"}}, DirectMask: 0x1}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "code"}}, DirectMask: 0x1}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consoleAccess"}}, DirectMask: 0x1}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "groups"}}, DirectMask: 0x1}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "password"}}, DirectMask: 0x1}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "username"}}, DirectMask: 0x1}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicationUser"}}, DirectMask: 0x1}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingChange"}}, DirectMask: 0x1}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dayOfWeek"}}, DirectMask: 0x1}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "timeOfDay"}}, DirectMask: 0x1}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "timeZone"}}, DirectMask: 0x1}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "autoMinorVersionUpgrade"}}, DirectMask: 0x1}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configuration"}}, DirectMask: 0x1}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "creatorRequestId"}}, DirectMask: 0x1}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionOptions"}}, DirectMask: 0x1}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ldapServerMetadata"}}, DirectMask: 0x1}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "logs"}}, DirectMask: 0x1}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maintenanceWindowStartTime"}}, DirectMask: 0x1}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "publiclyAccessible"}}, DirectMask: 0x1}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityGroups"}}, DirectMask: 0x1}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storageSize"}}, DirectMask: 0x1}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subnetIds"}}, DirectMask: 0x1}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "users"}}, DirectMask: 0x1}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataReplicationMode"}}, DirectMask: 0x1}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataReplicationPrimaryBrokerArn"}}, DirectMask: 0x1}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurationId"}}, DirectMask: 0x1}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "engineType"}}, DirectMask: 0x10}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerEngineTypes"}}, DirectMask: 0x1}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxResults"}}, DirectMask: 0x1}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "hostInstanceType"}}, DirectMask: 0x10}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "storageType"}}, DirectMask: 0x10}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerInstanceOptions"}}, DirectMask: 0x1}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "actionsRequired"}}, DirectMask: 0x1}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerInstances"}}, DirectMask: 0x1}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurations"}}, DirectMask: 0x1}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingAuthenticationStrategy"}}, DirectMask: 0x1}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingEngineVersion"}}, DirectMask: 0x1}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingHostInstanceType"}}, DirectMask: 0x1}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingLdapServerMetadata"}}, DirectMask: 0x1}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingSecurityGroups"}}, DirectMask: 0x1}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingStorageSize"}}, DirectMask: 0x1}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataReplicationMetadata"}}, DirectMask: 0x1}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingDataReplicationMetadata"}}, DirectMask: 0x1}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pendingDataReplicationMode"}}, DirectMask: 0x1}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "data"}}, DirectMask: 0x1}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sharedResources"}}, DirectMask: 0x1}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerSummaries"}}, DirectMask: 0x1}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "revisions"}}, DirectMask: 0x1}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mode"}}, DirectMask: 0x1}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "warnings"}}, DirectMask: 0x1}
+
+var mBfkx = l(&s9UHn)
+var mnjf2 = l(&saIzb)
+var mdWGh = l(&snpi2)
+var mUYiP = l(&spNSA)
+var m8ezy = l(&sbH3P)
+var mer62 = l(&seRvw)
+var mAFht = l(&sEIOW)
+var m7z1q = l(&swMVf)
+var msnWc = l(&sKDXJ)
+var mZw7a = l(&sG6NF)
+var mfyCX = l(&s81hw)
+var mnVVZ = l(&sy8b3)
+var mALq9 = l(&sBaz1)
+var mNFlA = l(&sllKt)
+var mZabS = l(&smCCI)
+var mgzUr = l(&sfE2y)
+var mAla6 = l(&sZ3Zh)
+var mV5ao = l(&sgqVe, &sbR6w)
+var mPED5 = l(&sskx1, &sNChB)
+var myYzI = l(&ssx4t, &sEvO2, &sDf4F)
+var mOryw = l(&s4dxD)
+var mfMKj = l(&sBtaN, &sAEtf, &spLSb)
+var mXKWk = l(&sliSo, &sqRFB)
+var mkMRT = l(&sVvMB, &syFBc, &s28sl)
+var mCj8o = l(&swpeB, &syOpB, &szigz, &sSGhb, &sF9B3, &sjan0)
+var mNBd9 = l(&sLMDc, &sDGWY, &sGFmB, &sLjYG, &srcTm, &sOD8O, &sdqmL)
+var mWO8w = l(&sL5lu, &saFN8)
+var mj47t = l(&smZxz, &sONsc, &s63Nj, &sdHKz, &sAkO5, &sapru, &sS5mH, &sub3q)
+var mZe3p = l(&sJRTh, &swFaf, &sJtwS)
+var m50Se = lh(&h50Se, &sScZF, &siVSE, &sMux8, &s7F2F, &sd7lh, &sa4zA, &spmHI, &s9AzM, &sGp8V, &sSDLL)
+var m2upv = l(&sMrda, &s6S3V)
+var m7J7t = l(&s1Wsd, &s1Sye, &s3yWV)
+var mTtNe = l(&sThPY, &sYIqp, &sdcd7)
+var mrXRE = l(&sTNjI, &sNc7w, &sr4iA)
+var mgDfv = l(&soAKQ, &sy6NB)
+var mPhVt = l(&sMPHa, &sDvO9)
+var mKnLI = l(&sHIx5, &sYFVn)
+var mm5JB = l(&sfB2T, &sOkN5, &siGe0, &sVcLM, &seg2Y, &sNM6q, &sxloF)
+var mbwHp = l(&sZkUx, &sUM1I, &saqF9)
+var mG3Kw = l(&sszNW, &sJrVO)
+var m52ON = l(&sVnzG, &snvX6)
+var mi3Qv = l(&sRLjQ)
+var mjwP3 = l(&sk09q, &soMT2, &savVR)
+var mZcOk = l(&sFjQ5, &sBb3j, &s9EoK)
+var mrBDO = lh(&hrBDO, &sayrQ, &sKt5K, &smqRa, &s709g, &sMImO, &sczxq, &s3Sv7, &se9O6, &sHPV7, &sLLBZ, &sVoKf)
+var mGqz8 = lh(&hGqz8, &s7q4y, &sXmaO, &s80SN, &sI7im, &srsgB, &s3OuP, &si1YK, &svYfC, &sgdkn, &sorEb)
+var mnI78 = l(&sxNQ2, &snPzR)
+var mO0aI = l(&saDHk, &sBgWa, &sqw3l, &siCxO, &sPw0v)
+var moXX2 = l(&sMDvH, &sXmQ2, &sryVe)
+var mAXAI = l(&sx5Oy, &synZA)
+var mXZaz = l(&sCEJu, &sCBwe)
+var mbNXp = l(&sNtOX, &sCJXw, &sPFt1)
+var mzmTU = l(&suwKF, &s8IEx, &sRee7)
+var mYcPy = l(&sW6Gh, &sHkHs, &s3r4k)
+var m11xV = l(&svL0v, &sBuKR, &sO3pO, &sQ9Bc, &saKXT, &srKEa)
+var mBS74 = l(&sJbDE, &sYVQX)
+var mmRrU = l(&sEK7A, &sEIBa, &sbSoc, &s3scK, &sZRXM, &s4qBC, &sUEIA)
+var mBYD3 = l(&shyyF, &s2CVh, &sfXoj, &sL6jl, &snGez, &sM0jL)
+var mh1eT = l(&s27Lk, &s4mHh)
+var mZNCy = l(&sMmYr, &sPGSX, &sSJRM)
+var mv4Z4 = l(&sFXT0, &sRg18, &sMwX2, &sS9Ew, &smuir)
+var mARM1 = l(&s3Q6u, &sBtpn, &sIOv9)
+var mZY7H = l(&s7clo, &sli1i)
+var mHIu9 = l(&sdr20, &sKVIv, &sisws)
+var mCxPy = lh(&hCxPy, &s9uta, &sIBXn, &srKzc, &s5wcS, &sSUQ1, &scs66, &sZzRl, &sJnfq, &svypy, &sc8LU, &sDPGR, &sGmDs, &sYe9X, &swVLO, &s82Yb, &sfIKv, &sVeIt, &sPu8p, &sZPb7, &srORM, &sO0aP, &sAO6F)
+var mAM2B = l(&sySV7, &sNpsX)
+var mQNnh = l(&saOoT, &sp9WP, &sIB0Z, &sdZQV, &soLFF)
+var mYGcd = l(&svXww, &spdYl, &sqRNE, &s6PAP, &sWGfg, &sksOl)
+var mnbQN = l(&szPkm, &sjxzj)
+var m76RU = l(&sfeat, &slW4j, &s0PlH, &sS1WW, &sJ5rR, &sMiKw)
+var mHk82 = l(&s9rQF)
+var mPXLo = l(&sLTeH)
+var mAKNi = l(&s1WGK)
+var mBIrk = l(&sKqP3)
+var mR1JI = l(&ssbu7, &sr2VS)
+var mVr6d = l(&sOcgi, &sJZ0q)
+var mZDvO = l(&skAH1, &s3xHz, &si5m4)
+var mcvGm = l(&sjCSy, &sBoAl, &s3Cun)
+var m7XWz = l(&s3XI2)
+var mqtf7 = l(&scDL3, &s15o6, &sRMSC, &sA84T, &snC30)
+var mKfmf = l(&spUp3, &siNy5, &sdF1m)
+var mZcuX = lh(&hZcuX, &ssYZe, &s9Ooj, &spXnu, &s8V7Y, &srg3O, &sDKB4, &sO3Pd, &s2ZWq, &sZRhI, &sgGZJ, &spNWU, &sB26W, &sJj5O, &s0jv8, &s3Gip, &s87Me, &sygI1, &srn5A, &sAgBt, &slXTD, &se3BN, &skd4E, &sqGvY, &stKsZ, &sTNBK, &sFh9M, &snpXE, &sRWtO, &sWqOv, &sAnKO, &smJkB, &s0dQb, &sYMRe, &sFpCn, &sgzHM)
+var mXCTk = l(&sLpdS)
+var mfDtv = lh(&hfDtv, &sMRWg, &sNfxY, &smte5, &sIovC, &szwj2, &sWyz2, &serzm, &sY5Dq, &sPtCV, &sBM3N)
+var mtrIi = l(&swp2v, &spIwa)
+var mK5J0 = l(&sGt49, &sWzRK, &sQlcm, &saYb1)
+var muUFv = l(&sTTxr, &sGNeM, &s2e7T)
+var mZnSf = l(&sGGiq, &sg4Mt)
+var mfXMS = l(&sxe7u, &sQbne)
+var mSh2r = l(&sFmz4, &skBuU, &sllZu, &sjNnV, &sJ8ZH, &sEkpQ)
+var mrrYN = l(&sCBrO, &sXdXH)
+var miyRo = l(&suIeb, &s2KAF)
+var mCOXx = l(&sDefF, &sZbDy, &sg4po)
+var menGq = l(&sKapy, &sOKyz, &skanC, &sgbUK)
+var mgWPQ = l(&sKDU9, &sZZ61)
+var mwcWY = l(&sSPxJ, &svaMN, &scWPc)
+var mpODk = l(&szEI7)
+var mxbUj = l(&sAtX6)
+var mSB9s = l(&s7wAW, &sCXLK, &sajtk)
+var m8GFG = l(&seHNl, &sBful, &sf8JU, &sXsaM)
+var mz2xY = l(&shnbL, &sSHB0)
+var mqJ6d = l(&sn5QO)
+var m8oSL = l(&sT6K5)
+var m3KwG = lh(&h3KwG, &snYLK, &s0dej, &s5FvV, &sZBDk, &suuUY, &sSs0T, &s9MC1, &sBQjs, &sWRMh, &sscoL, &sgtgG, &s1MSf, &s0HDz)
+var mNFbY = lh(&hNFbY, &sXOpm, &sb1Xb, &sfuyh, &sxe6W, &st7bJ, &soixp, &stV3C, &sA0cw, &sDzmS, &sgiJG, &s9hUQ, &sfN7i, &sFksu, &sS0vf, &sbq10, &sxgQw)
+var miLXw = l(&ss1hW, &sUhgw, &syh5W)
+var mhx1H = l(&sayZK, &sBXHm, &sWp9J, &saPQo, &sSNoz, &sNI3d)
+var m5WOX = l(&sPo5q, &s9Wz0, &stNtB, &sP9DI, &soKRg, &shOtV)
+
+var h50Se = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 0, 9, 0, 2, 6, 8, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 4, 1, 0, 0,
+	0, 0, 0, 0, 3, 0, 0, 5,
+}}
+var hrBDO = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 3, 0, 0, 2, 0, 10, 0, 0, 9, 0, 0, 7, 0, 11, 8, 0, 0, 0, 6, 0,
+	1, 0, 0, 0, 0, 0, 4, 5,
+}}
+var hGqz8 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 3, 0, 0, 2, 0, 9, 0, 0, 8, 0, 0, 6, 0, 10, 7, 0, 0, 0, 0, 0,
+	1, 0, 0, 0, 0, 0, 4, 5,
+}}
+var hCxPy = smithy.MemberHash{Seed: 90, Slots: []uint16{
+	0, 21, 7, 0, 0, 16, 0, 0, 0, 0, 0, 2, 0, 18, 0, 6, 0, 0, 9, 20, 0, 12, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 10, 0, 14, 17, 0, 0, 0, 11, 19, 0, 0, 0,
+	0, 0, 0, 0, 0, 4, 0, 22, 5, 1, 0, 0, 0, 3, 15, 8,
+}}
+var hZcuX = smithy.MemberHash{Seed: 729, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 19, 9, 0, 0, 0, 23, 0, 0, 22, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 28, 8, 30, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 16,
+	0, 0, 0, 0, 13, 0, 29, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 17, 0, 5, 0, 0, 0, 11,
+	0, 0, 4, 0, 1, 12, 0, 0, 0, 0, 2, 0, 0, 0, 0, 14, 10, 0, 0, 0, 35, 0, 0, 0,
+	0, 0, 32, 0, 0, 0, 24, 0, 0, 0, 33, 26, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 18, 0,
+	3, 0, 0, 27, 0, 20, 0, 0,
+}}
+var hfDtv = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 0, 9, 0, 2, 6, 8, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 4, 1, 0, 0,
+	0, 0, 0, 0, 3, 0, 0, 5,
+}}
+var h3KwG = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 12, 0, 0, 3, 0, 8, 0, 0, 2, 9, 1, 0, 0, 0, 10, 11, 13, 0, 0, 0, 0, 0, 6,
+	0, 5, 7, 0, 0, 4, 0, 0,
+}}
+var hNFbY = smithy.MemberHash{Seed: 55, Slots: []uint16{
+	0, 11, 2, 0, 0, 8, 3, 0, 0, 0, 7, 10, 15, 12, 0, 16, 5, 0, 1, 0, 0, 14, 0, 13,
+	0, 0, 4, 0, 6, 0, 9, 0,
+}}
+
+var sL2WG = s(&iL2WG, nil, &t1, kO, &eL2WG)
+var sMiIY = s(&iMiIY, nil, &t2, kO, &eMiIY)
+var sLMWJ = s(&iLMWJ, nil, &t3, kO, &eLMWJ)
+var sasjA = s(&iasjA, nil, &t4, kO, &easjA)
+var sdFhB = s(&idFhB, nil, &t5, kO, &edFhB)
+var sAQwN = s(&iAQwN, nil, &t6, kO, &eAQwN)
+var s2q4S = s(&i2q4S, nil, &t7, kO, &e2q4S)
+var sP3Ut = s(&iP3Ut, nil, &t8, kO, &eP3Ut)
+var sVrQM = s(&iVrQM, nil, &t9, kO, &eVrQM)
+var s1qFI = s(&i1qFI, nil, &t10, kO, &e1qFI)
+var sfhW4 = s(&ifhW4, nil, &t11, kO, &efhW4)
+var sg2lu = s(&ig2lu, nil, &t12, kO, &eg2lu)
+var sVWaj = s(&iVWaj, nil, &t13, kO, &eVWaj)
+var su8s2 = s(&iu8s2, nil, &t14, kO, &eu8s2)
+var swxcZ = s(&iwxcZ, nil, &t15, kO, &ewxcZ)
+var sSjPo = s(&iSjPo, nil, &t16, kO, &eSjPo)
+var sp22j = s(&ip22j, nil, &t17, kO, &ep22j)
+var suclN = s(&iuclN, nil, &t18, kO, &euclN)
+var sBNHD = s(&iBNHD, nil, &t19, kO, &eBNHD)
+var sTUME = s(&iTUME, nil, &t20, kO, &eTUME)
+var sTIMp = s(&iTIMp, nil, &t21, kO, &eTIMp)
+var saSAh = s(&iaSAh, nil, &t22, kO, &eaSAh)
+var sqe4z = s(&iqe4z, nil, &t23, kO, &eqe4z)
+var s0Nju = s(&i0Nju, nil, &t24, kO, &e0Nju)
+var sI4rJ = s(&iI4rJ, nil, &t25, kO, &eI4rJ)
+var s8B0f = s(&i8B0f, nil, nil, kV, &e8B0f)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sjgVc = s(&ijgVc, nil, nil, ki, &ejgVc)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var snjf2 = s(&injf2, &mnjf2, nil, kL, &enjf2)
+var saIzb = f("member", &iPED5, &mPED5, nil, kT, &eaIzb)
+var sdWGh = s(&idWGh, &mdWGh, nil, kL, &edWGh)
+var snpi2 = f("member", &iOryw, &mOryw, nil, kT, &enpi2)
+var sUYiP = s(&iUYiP, &mUYiP, nil, kL, &eUYiP)
+var spNSA = f("member", &iXKWk, &mXKWk, nil, kT, &epNSA)
+var s8ezy = s(&i8ezy, &m8ezy, nil, kL, &e8ezy)
+var sbH3P = f("member", &ikMRT, &mkMRT, nil, kT, &ebH3P)
+var ser62 = s(&ier62, &mer62, nil, kL, &eer62)
+var seRvw = f("member", &iCj8o, &mCj8o, nil, kT, &eeRvw)
+var sAFht = s(&iAFht, &mAFht, nil, kL, &eAFht)
+var sEIOW = f("member", &ij47t, &mj47t, nil, kT, &eEIOW)
+var s7z1q = s(&i7z1q, &m7z1q, nil, kL, &e7z1q)
+var swMVf = f("member", &i50Se, &m50Se, nil, kT, &ewMVf)
+var ssnWc = s(&isnWc, &msnWc, nil, kL, &esnWc)
+var sKDXJ = f("member", &i2upv, &m2upv, nil, kT, &eKDXJ)
+var sZw7a = s(&iZw7a, &mZw7a, nil, kL, &eZw7a)
+var sG6NF = f("member", &i7J7t, &m7J7t, nil, kT, &eG6NF)
+var sfyCX = s(&ifyCX, &mfyCX, nil, kL, &efyCX)
+var s81hw = f("member", &ibwHp, &mbwHp, nil, ke, &e81hw)
+var snVVZ = s(&inVVZ, &mnVVZ, nil, kL, &enVVZ)
+var sy8b3 = f("member", &ii3Qv, &mi3Qv, nil, kT, &ey8b3)
+var sALq9 = s(&iALq9, &mALq9, nil, kL, &eALq9)
+var sBaz1 = f("member", &ibNXp, &mbNXp, nil, kT, &eBaz1)
+var sNFlA = s(&iNFlA, &mNFlA, nil, kL, &eNFlA)
+var sllKt = f("member", &izmTU, &mzmTU, nil, kT, &ellKt)
+var sZabS = s(&iZabS, &mZabS, nil, kL, &eZabS)
+var smCCI = f("member", &i11xV, &m11xV, nil, kT, &emCCI)
+var sgzUr = s(&igzUr, &mgzUr, nil, kL, &egzUr)
+var sfE2y = f("member", &iv4Z4, &mv4Z4, nil, kT, &efE2y)
+var sAla6 = s(&iAla6, &mAla6, nil, kL, &eAla6)
+var sZ3Zh = f("member", &iZY7H, &mZY7H, nil, kT, &eZ3Zh)
+var sV5ao = s(&iV5ao, &mV5ao, nil, kM, &eV5ao)
+var sgqVe = f("key", &ioC68, nil, nil, ks, &egqVe)
+var sbR6w = f("value", &ioC68, nil, nil, ks, &ebR6w)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sHB7o = s(&iHB7o, nil, &t26, kt, &eHB7o)
+var sPED5 = s(&iPED5, &mPED5, nil, kT, &ePED5)
+var sskx1 = f("ActionRequiredCode", &ioC68, nil, &t27, ks, &eskx1)
+var sNChB = f("ActionRequiredInfo", &ioC68, nil, &t28, ks, &eNChB)
+var syYzI = s(&iyYzI, &myYzI, nil, ke, &eyYzI)
+var ssx4t = f("SIMPLE", &pUnit, nil, nil, kT, &esx4t)
+var sEvO2 = f("LDAP", &pUnit, nil, nil, kT, &eEvO2)
+var sDf4F = f("CONFIG_MANAGED", &pUnit, nil, nil, kT, &eDf4F)
+var sOryw = s(&iOryw, &mOryw, nil, kT, &eOryw)
+var s4dxD = f("Name", &ioC68, nil, &t29, ks, &e4dxD)
+var sfMKj = s(&ifMKj, &mfMKj, &t30, kT, &efMKj)
+var sBtaN = f("ErrorAttribute", &ioC68, nil, &t31, ks, &eBtaN)
+var sAEtf = f("Message", &ioC68, nil, &t32, ks, &eAEtf)
+var spLSb = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &epLSb)
+var sXKWk = s(&iXKWk, &mXKWk, nil, kT, &eXKWk)
+var sliSo = f("EngineType", &i52ON, &m52ON, &t34, ke, &eliSo)
+var sqRFB = f("EngineVersions", &inVVZ, &mnVVZ, &t35, kL, &eqRFB)
+var skMRT = s(&ikMRT, &mkMRT, nil, kT, &ekMRT)
+var sVvMB = f("ConsoleURL", &ioC68, nil, &t36, ks, &eVvMB)
+var syFBc = f("Endpoints", &iBfkx, &mBfkx, &t37, kL, &eyFBc)
+var s28sl = f("IpAddress", &ioC68, nil, &t38, ks, &e28sl)
+var sCj8o = s(&iCj8o, &mCj8o, nil, kT, &eCj8o)
+var swpeB = f("AvailabilityZones", &idWGh, &mdWGh, &t39, kL, &ewpeB)
+var syOpB = f("EngineType", &i52ON, &m52ON, &t34, ke, &eyOpB)
+var szigz = f("HostInstanceType", &ioC68, nil, &t40, ks, &ezigz)
+var sSGhb = f("StorageType", &iWO8w, &mWO8w, &t41, ke, &eSGhb)
+var sF9B3 = f("SupportedDeploymentModes", &ifyCX, &mfyCX, &t42, kL, &eF9B3)
+var sjan0 = f("SupportedEngineVersions", &iBfkx, &mBfkx, &t43, kL, &ejan0)
+var sNBd9 = s(&iNBd9, &mNBd9, nil, ke, &eNBd9)
+var sLMDc = f("CREATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eLMDc)
+var sDGWY = f("CREATION_FAILED", &pUnit, nil, nil, kT, &eDGWY)
+var sGFmB = f("DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &eGFmB)
+var sLjYG = f("RUNNING", &pUnit, nil, nil, kT, &eLjYG)
+var srcTm = f("REBOOT_IN_PROGRESS", &pUnit, nil, nil, kT, &ercTm)
+var sOD8O = f("CRITICAL_ACTION_REQUIRED", &pUnit, nil, nil, kT, &eOD8O)
+var sdqmL = f("REPLICA", &pUnit, nil, nil, kT, &edqmL)
+var sWO8w = s(&iWO8w, &mWO8w, nil, ke, &eWO8w)
+var sL5lu = f("EBS", &pUnit, nil, nil, kT, &eL5lu)
+var saFN8 = f("EFS", &pUnit, nil, nil, kT, &eaFN8)
+var sj47t = s(&ij47t, &mj47t, nil, kT, &ej47t)
+var smZxz = f("BrokerArn", &ioC68, nil, &t44, ks, &emZxz)
+var sONsc = f("BrokerId", &ioC68, nil, &t45, ks, &eONsc)
+var s63Nj = f("BrokerName", &ioC68, nil, &t46, ks, &e63Nj)
+var sdHKz = f("BrokerState", &iNBd9, &mNBd9, &t47, ke, &edHKz)
+var sAkO5 = f("Created", &iHB7o, nil, &t48, kt, &eAkO5)
+var sapru = f("DeploymentMode", &ibwHp, &mbwHp, &t49, ke, &eapru)
+var sS5mH = f("EngineType", &i52ON, &m52ON, &t34, ke, &eS5mH)
+var sub3q = f("HostInstanceType", &ioC68, nil, &t40, ks, &eub3q)
+var sZe3p = s(&iZe3p, &mZe3p, nil, ke, &eZe3p)
+var sJRTh = f("CREATE", &pUnit, nil, nil, kT, &eJRTh)
+var swFaf = f("UPDATE", &pUnit, nil, nil, kT, &ewFaf)
+var sJtwS = f("DELETE", &pUnit, nil, nil, kT, &eJtwS)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var sScZF = f("Arn", &ioC68, nil, &t50, ks, &eScZF)
+var siVSE = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &eiVSE)
+var sMux8 = f("Created", &iHB7o, nil, &t48, kt, &eMux8)
+var s7F2F = f("Description", &ioC68, nil, &t52, ks, &e7F2F)
+var sd7lh = f("EngineType", &i52ON, &m52ON, &t34, ke, &ed7lh)
+var sa4zA = f("EngineVersion", &ioC68, nil, &t53, ks, &ea4zA)
+var spmHI = f("Id", &ioC68, nil, &t54, ks, &epmHI)
+var s9AzM = f("LatestRevision", &i7J7t, &m7J7t, &t55, kT, &e9AzM)
+var sGp8V = f("Name", &ioC68, nil, &t29, ks, &eGp8V)
+var sSDLL = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eSDLL)
+var s2upv = s(&i2upv, &m2upv, nil, kT, &e2upv)
+var sMrda = f("Id", &ioC68, nil, &t54, ks, &eMrda)
+var s6S3V = f("Revision", &iJ8LX, nil, &t57, ki, &e6S3V)
+var s7J7t = s(&i7J7t, &m7J7t, nil, kT, &e7J7t)
+var s1Wsd = f("Created", &iHB7o, nil, &t48, kt, &e1Wsd)
+var s1Sye = f("Description", &ioC68, nil, &t52, ks, &e1Sye)
+var s3yWV = f("Revision", &iJ8LX, nil, &t57, ki, &e3yWV)
+var sTtNe = s(&iTtNe, &mTtNe, nil, kT, &eTtNe)
+var sThPY = f("Current", &i2upv, &m2upv, &t58, kT, &eThPY)
+var sYIqp = f("History", &isnWc, &msnWc, &t59, kL, &eYIqp)
+var sdcd7 = f("Pending", &i2upv, &m2upv, &t60, kT, &edcd7)
+var srXRE = s(&irXRE, &mrXRE, &t61, kT, &erXRE)
+var sTNjI = f("ErrorAttribute", &ioC68, nil, &t31, ks, &eTNjI)
+var sNc7w = f("Message", &ioC68, nil, &t32, ks, &eNc7w)
+var sr4iA = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &er4iA)
+var sgDfv = s(&igDfv, &mgDfv, nil, kT, &egDfv)
+var soAKQ = f("BrokerId", &ioC68, nil, &t45, ks, &eoAKQ)
+var sy6NB = f("Region", &ioC68, nil, &t62, ks, &ey6NB)
+var sPhVt = s(&iPhVt, &mPhVt, nil, kT, &ePhVt)
+var sMPHa = f("DataReplicationCounterpart", &igDfv, &mgDfv, &t63, kT, &eMPHa)
+var sDvO9 = f("DataReplicationRole", &ioC68, nil, &t64, ks, &eDvO9)
+var sKnLI = s(&iKnLI, &mKnLI, nil, ke, &eKnLI)
+var sHIx5 = f("NONE", &pUnit, nil, nil, kT, &eHIx5)
+var sYFVn = f("CRDR", &pUnit, nil, nil, kT, &eYFVn)
+var sm5JB = s(&im5JB, &mm5JB, nil, ke, &em5JB)
+var sfB2T = f("MONDAY", &pUnit, nil, nil, kT, &efB2T)
+var sOkN5 = f("TUESDAY", &pUnit, nil, nil, kT, &eOkN5)
+var siGe0 = f("WEDNESDAY", &pUnit, nil, nil, kT, &eiGe0)
+var sVcLM = f("THURSDAY", &pUnit, nil, nil, kT, &eVcLM)
+var seg2Y = f("FRIDAY", &pUnit, nil, nil, kT, &eeg2Y)
+var sNM6q = f("SATURDAY", &pUnit, nil, nil, kT, &eNM6q)
+var sxloF = f("SUNDAY", &pUnit, nil, nil, kT, &exloF)
+var sbwHp = s(&ibwHp, &mbwHp, nil, ke, &ebwHp)
+var sZkUx = f("SINGLE_INSTANCE", &pUnit, nil, nil, kT, &eZkUx)
+var sUM1I = f("ACTIVE_STANDBY_MULTI_AZ", &pUnit, nil, nil, kT, &eUM1I)
+var saqF9 = f("CLUSTER_MULTI_AZ", &pUnit, nil, nil, kT, &eaqF9)
+var sG3Kw = s(&iG3Kw, &mG3Kw, nil, kT, &eG3Kw)
+var sszNW = f("KmsKeyId", &ioC68, nil, &t65, ks, &eszNW)
+var sJrVO = f("UseAwsOwnedKey", &izBjx, nil, &t66, kz, &eJrVO)
+var s52ON = s(&i52ON, &m52ON, nil, ke, &e52ON)
+var sVnzG = f("ACTIVEMQ", &pUnit, nil, nil, kT, &eVnzG)
+var snvX6 = f("RABBITMQ", &pUnit, nil, nil, kT, &envX6)
+var si3Qv = s(&ii3Qv, &mi3Qv, nil, kT, &ei3Qv)
+var sRLjQ = f("Name", &ioC68, nil, &t29, ks, &eRLjQ)
+var sjwP3 = s(&ijwP3, &mjwP3, &t67, kT, &ejwP3)
+var sk09q = f("ErrorAttribute", &ioC68, nil, &t31, ks, &ek09q)
+var soMT2 = f("Message", &ioC68, nil, &t32, ks, &eoMT2)
+var savVR = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &eavVR)
+var sZcOk = s(&iZcOk, &mZcOk, &t68, kT, &eZcOk)
+var sFjQ5 = f("ErrorAttribute", &ioC68, nil, &t31, ks, &eFjQ5)
+var sBb3j = f("Message", &ioC68, nil, &t32, ks, &eBb3j)
+var s9EoK = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &e9EoK)
+var srBDO = s(&irBDO, &mrBDO, nil, kT, &erBDO)
+var sayrQ = f("Hosts", &iBfkx, &mBfkx, &t69, kL, &eayrQ)
+var sKt5K = f("RoleBase", &ioC68, nil, &t70, ks, &eKt5K)
+var smqRa = f("RoleName", &ioC68, nil, &t71, ks, &emqRa)
+var s709g = f("RoleSearchMatching", &ioC68, nil, &t72, ks, &e709g)
+var sMImO = f("RoleSearchSubtree", &izBjx, nil, &t73, kz, &eMImO)
+var sczxq = f("ServiceAccountPassword", &ioC68, nil, &t74, ks, &eczxq)
+var s3Sv7 = f("ServiceAccountUsername", &ioC68, nil, &t75, ks, &e3Sv7)
+var se9O6 = f("UserBase", &ioC68, nil, &t76, ks, &ee9O6)
+var sHPV7 = f("UserRoleName", &ioC68, nil, &t77, ks, &eHPV7)
+var sLLBZ = f("UserSearchMatching", &ioC68, nil, &t78, ks, &eLLBZ)
+var sVoKf = f("UserSearchSubtree", &izBjx, nil, &t79, kz, &eVoKf)
+var sGqz8 = s(&iGqz8, &mGqz8, nil, kT, &eGqz8)
+var s7q4y = f("Hosts", &iBfkx, &mBfkx, &t69, kL, &e7q4y)
+var sXmaO = f("RoleBase", &ioC68, nil, &t70, ks, &eXmaO)
+var s80SN = f("RoleName", &ioC68, nil, &t71, ks, &e80SN)
+var sI7im = f("RoleSearchMatching", &ioC68, nil, &t72, ks, &eI7im)
+var srsgB = f("RoleSearchSubtree", &izBjx, nil, &t73, kz, &ersgB)
+var s3OuP = f("ServiceAccountUsername", &ioC68, nil, &t75, ks, &e3OuP)
+var si1YK = f("UserBase", &ioC68, nil, &t76, ks, &ei1YK)
+var svYfC = f("UserRoleName", &ioC68, nil, &t77, ks, &evYfC)
+var sgdkn = f("UserSearchMatching", &ioC68, nil, &t78, ks, &egdkn)
+var sorEb = f("UserSearchSubtree", &izBjx, nil, &t79, kz, &eorEb)
+var snI78 = s(&inI78, &mnI78, nil, kT, &enI78)
+var sxNQ2 = f("Audit", &izBjx, nil, &t80, kz, &exNQ2)
+var snPzR = f("General", &izBjx, nil, &t81, kz, &enPzR)
+var sO0aI = s(&iO0aI, &mO0aI, nil, kT, &eO0aI)
+var saDHk = f("Audit", &izBjx, nil, &t80, kz, &eaDHk)
+var sBgWa = f("AuditLogGroup", &ioC68, nil, &t82, ks, &eBgWa)
+var sqw3l = f("General", &izBjx, nil, &t81, kz, &eqw3l)
+var siCxO = f("GeneralLogGroup", &ioC68, nil, &t83, ks, &eiCxO)
+var sPw0v = f("Pending", &iAXAI, &mAXAI, &t60, kT, &ePw0v)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var soXX2 = s(&ioXX2, &moXX2, &t84, kT, &eoXX2)
+var sMDvH = f("ErrorAttribute", &ioC68, nil, &t31, ks, &eMDvH)
+var sXmQ2 = f("Message", &ioC68, nil, &t32, ks, &eXmQ2)
+var sryVe = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &eryVe)
+var sAXAI = s(&iAXAI, &mAXAI, nil, kT, &eAXAI)
+var sx5Oy = f("Audit", &izBjx, nil, &t80, kz, &ex5Oy)
+var synZA = f("General", &izBjx, nil, &t81, kz, &eynZA)
+var sXZaz = s(&iXZaz, &mXZaz, nil, ke, &eXZaz)
+var sCEJu = f("SWITCHOVER", &pUnit, nil, nil, kT, &eCEJu)
+var sCBwe = f("FAILOVER", &pUnit, nil, nil, kT, &eCBwe)
+var sbNXp = s(&ibNXp, &mbNXp, nil, kT, &ebNXp)
+var sNtOX = f("ErrorCode", &ioC68, nil, &t85, ks, &eNtOX)
+var sCJXw = f("ResourceShareArn", &ioC68, nil, &t86, ks, &eCJXw)
+var sPFt1 = f("Status", &ioC68, nil, &t87, ks, &ePFt1)
+var szmTU = s(&izmTU, &mzmTU, nil, kT, &ezmTU)
+var suwKF = f("AttributeName", &ioC68, nil, &t88, ks, &euwKF)
+var s8IEx = f("ElementName", &ioC68, nil, &t89, ks, &e8IEx)
+var sRee7 = f("Reason", &iYcPy, &mYcPy, &t90, ke, &eRee7)
+var sYcPy = s(&iYcPy, &mYcPy, nil, ke, &eYcPy)
+var sW6Gh = f("DISALLOWED_ELEMENT_REMOVED", &pUnit, nil, nil, kT, &eW6Gh)
+var sHkHs = f("DISALLOWED_ATTRIBUTE_REMOVED", &pUnit, nil, nil, kT, &eHkHs)
+var s3r4k = f("INVALID_ATTRIBUTE_VALUE_REMOVED", &pUnit, nil, nil, kT, &e3r4k)
+var s11xV = s(&i11xV, &m11xV, nil, kT, &e11xV)
+var svL0v = f("DnsNames", &iBfkx, &mBfkx, &t91, kL, &evL0v)
+var sBuKR = f("Error", &iBS74, &mBS74, &t92, kT, &eBuKR)
+var sO3pO = f("ResourceArn", &ioC68, nil, &t93, ks, &eO3pO)
+var sQ9Bc = f("ResourceShareArns", &iBfkx, &mBfkx, &t94, kL, &eQ9Bc)
+var saKXT = f("Status", &iBYD3, &mBYD3, &t87, ke, &eaKXT)
+var srKEa = f("Type", &ih1eT, &mh1eT, &t95, ke, &erKEa)
+var sBS74 = s(&iBS74, &mBS74, nil, kT, &eBS74)
+var sJbDE = f("Code", &imRrU, &mmRrU, &t96, ke, &eJbDE)
+var sYVQX = f("Message", &ioC68, nil, &t32, ks, &eYVQX)
+var smRrU = s(&imRrU, &mmRrU, nil, ke, &emRrU)
+var sEK7A = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &eEK7A)
+var sEIBa = f("SHARE_NOT_FOUND", &pUnit, nil, nil, kT, &eEIBa)
+var sbSoc = f("INVITE_FAILED", &pUnit, nil, nil, kT, &ebSoc)
+var s3scK = f("SETUP_INCOMPLETE", &pUnit, nil, nil, kT, &e3scK)
+var sZRXM = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eZRXM)
+var s4qBC = f("AZ_MISMATCH", &pUnit, nil, nil, kT, &e4qBC)
+var sUEIA = f("RESOURCE_CONFIGURATION_NOT_FOUND", &pUnit, nil, nil, kT, &eUEIA)
+var sBYD3 = s(&iBYD3, &mBYD3, nil, ke, &eBYD3)
+var shyyF = f("AVAILABLE", &pUnit, nil, nil, kT, &ehyyF)
+var s2CVh = f("SETUP_IN_PROGRESS", &pUnit, nil, nil, kT, &e2CVh)
+var sfXoj = f("DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &efXoj)
+var sL6jl = f("PENDING_CREATE", &pUnit, nil, nil, kT, &eL6jl)
+var snGez = f("PENDING_DELETE", &pUnit, nil, nil, kT, &enGez)
+var sM0jL = f("ERROR", &pUnit, nil, nil, kT, &eM0jL)
+var sh1eT = s(&ih1eT, &mh1eT, nil, ke, &eh1eT)
+var s27Lk = f("RESOURCE_SHARE", &pUnit, nil, nil, kT, &e27Lk)
+var s4mHh = f("RESOURCE", &pUnit, nil, nil, kT, &e4mHh)
+var sZNCy = s(&iZNCy, &mZNCy, &t97, kT, &eZNCy)
+var sMmYr = f("ErrorAttribute", &ioC68, nil, &t31, ks, &eMmYr)
+var sPGSX = f("Message", &ioC68, nil, &t32, ks, &ePGSX)
+var sSJRM = f("ResourceShareErrors", &iALq9, &mALq9, &t33, kL, &eSJRM)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sFXT0 = f("ConsoleAccess", &izBjx, nil, &t98, kz, &eFXT0)
+var sRg18 = f("Groups", &iBfkx, &mBfkx, &t99, kL, &eRg18)
+var sMwX2 = f("Password", &ioC68, nil, &t100, ks, &eMwX2)
+var sS9Ew = f("Username", &ioC68, nil, &t101, ks, &eS9Ew)
+var smuir = f("ReplicationUser", &izBjx, nil, &t102, kz, &emuir)
+var sARM1 = s(&iARM1, &mARM1, nil, kT, &eARM1)
+var s3Q6u = f("ConsoleAccess", &izBjx, nil, &t98, kz, &e3Q6u)
+var sBtpn = f("Groups", &iBfkx, &mBfkx, &t99, kL, &eBtpn)
+var sIOv9 = f("PendingChange", &iZe3p, &mZe3p, &t103, ke, &eIOv9)
+var sZY7H = s(&iZY7H, &mZY7H, nil, kT, &eZY7H)
+var s7clo = f("PendingChange", &iZe3p, &mZe3p, &t103, ke, &e7clo)
+var sli1i = f("Username", &ioC68, nil, &t101, ks, &eli1i)
+var sHIu9 = s(&iHIu9, &mHIu9, nil, kT, &eHIu9)
+var sdr20 = f("DayOfWeek", &im5JB, &mm5JB, &t104, ke, &edr20)
+var sKVIv = f("TimeOfDay", &ioC68, nil, &t105, ks, &eKVIv)
+var sisws = f("TimeZone", &ioC68, nil, &t106, ks, &eisws)
+var sCxPy = s(&iCxPy, &mCxPy, nil, kT, &eCxPy)
+var s9uta = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &e9uta)
+var sIBXn = f("AutoMinorVersionUpgrade", &izBjx, nil, &t107, kz, &eIBXn)
+var srKzc = f("BrokerName", &ioC68, nil, &t46, ks, &erKzc)
+var s5wcS = f("Configuration", &i2upv, &m2upv, &t108, kT, &e5wcS)
+var sSUQ1 = f("CreatorRequestId", &ioC68, nil, &t109, ks, &eSUQ1)
+var scs66 = f("DeploymentMode", &ibwHp, &mbwHp, &t49, ke, &ecs66)
+var sZzRl = f("EncryptionOptions", &iG3Kw, &mG3Kw, &t110, kT, &eZzRl)
+var sJnfq = f("EngineType", &i52ON, &m52ON, &t34, ke, &eJnfq)
+var svypy = f("EngineVersion", &ioC68, nil, &t53, ks, &evypy)
+var sc8LU = f("HostInstanceType", &ioC68, nil, &t40, ks, &ec8LU)
+var sDPGR = f("LdapServerMetadata", &irBDO, &mrBDO, &t111, kT, &eDPGR)
+var sGmDs = f("Logs", &inI78, &mnI78, &t112, kT, &eGmDs)
+var sYe9X = f("MaintenanceWindowStartTime", &iHIu9, &mHIu9, &t113, kT, &eYe9X)
+var swVLO = f("PubliclyAccessible", &izBjx, nil, &t114, kz, &ewVLO)
+var s82Yb = f("SecurityGroups", &iBfkx, &mBfkx, &t115, kL, &e82Yb)
+var sfIKv = f("StorageSize", &iJ8LX, nil, &t116, ki, &efIKv)
+var sVeIt = f("StorageType", &iWO8w, &mWO8w, &t41, ke, &eVeIt)
+var sPu8p = f("SubnetIds", &iBfkx, &mBfkx, &t117, kL, &ePu8p)
+var sZPb7 = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eZPb7)
+var srORM = f("Users", &igzUr, &mgzUr, &t118, kL, &erORM)
+var sO0aP = f("DataReplicationMode", &iKnLI, &mKnLI, &t119, ke, &eO0aP)
+var sAO6F = f("DataReplicationPrimaryBrokerArn", &ioC68, nil, &t120, ks, &eAO6F)
+var sAM2B = s(&iAM2B, &mAM2B, nil, kT, &eAM2B)
+var sySV7 = f("BrokerArn", &ioC68, nil, &t44, ks, &eySV7)
+var sNpsX = f("BrokerId", &ioC68, nil, &t45, ks, &eNpsX)
+var sQNnh = s(&iQNnh, &mQNnh, nil, kT, &eQNnh)
+var saOoT = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &eaOoT)
+var sp9WP = f("EngineType", &i52ON, &m52ON, &t34, ke, &ep9WP)
+var sIB0Z = f("EngineVersion", &ioC68, nil, &t53, ks, &eIB0Z)
+var sdZQV = f("Name", &ioC68, nil, &t29, ks, &edZQV)
+var soLFF = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eoLFF)
+var sYGcd = s(&iYGcd, &mYGcd, nil, kT, &eYGcd)
+var svXww = f("Arn", &ioC68, nil, &t50, ks, &evXww)
+var spdYl = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &epdYl)
+var sqRNE = f("Created", &iHB7o, nil, &t48, kt, &eqRNE)
+var s6PAP = f("Id", &ioC68, nil, &t54, ks, &e6PAP)
+var sWGfg = f("LatestRevision", &i7J7t, &m7J7t, &t55, kT, &eWGfg)
+var sksOl = f("Name", &ioC68, nil, &t29, ks, &eksOl)
+var snbQN = s(&inbQN, &mnbQN, nil, kT, &enbQN)
+var szPkm = f("ResourceArn", &ioC68, nil, &t121, ks, &ezPkm)
+var sjxzj = f("Tags", &iV5ao, &mV5ao, &t56, kM, &ejxzj)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sfeat = f("BrokerId", &ioC68, nil, &t121, ks, &efeat)
+var slW4j = f("ConsoleAccess", &izBjx, nil, &t98, kz, &elW4j)
+var s0PlH = f("Groups", &iBfkx, &mBfkx, &t99, kL, &e0PlH)
+var sS1WW = f("Password", &ioC68, nil, &t100, ks, &eS1WW)
+var sJ5rR = f("Username", &ioC68, nil, &t121, ks, &eJ5rR)
+var sMiKw = f("ReplicationUser", &izBjx, nil, &t102, kz, &eMiKw)
+var sxypG = s(&ixypG, nil, nil, kT, &exypG)
+var sHk82 = s(&iHk82, &mHk82, nil, kT, &eHk82)
+var s9rQF = f("BrokerId", &ioC68, nil, &t121, ks, &e9rQF)
+var sPXLo = s(&iPXLo, &mPXLo, nil, kT, &ePXLo)
+var sLTeH = f("BrokerId", &ioC68, nil, &t45, ks, &eLTeH)
+var sAKNi = s(&iAKNi, &mAKNi, nil, kT, &eAKNi)
+var s1WGK = f("ConfigurationId", &ioC68, nil, &t121, ks, &e1WGK)
+var sBIrk = s(&iBIrk, &mBIrk, nil, kT, &eBIrk)
+var sKqP3 = f("ConfigurationId", &ioC68, nil, &t122, ks, &eKqP3)
+var sR1JI = s(&iR1JI, &mR1JI, nil, kT, &eR1JI)
+var ssbu7 = f("ResourceArn", &ioC68, nil, &t121, ks, &esbu7)
+var sr2VS = f("TagKeys", &iBfkx, &mBfkx, &t123, kL, &er2VS)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var sOcgi = f("BrokerId", &ioC68, nil, &t121, ks, &eOcgi)
+var sJZ0q = f("Username", &ioC68, nil, &t121, ks, &eJZ0q)
+var sA8bG = s(&iA8bG, nil, nil, kT, &eA8bG)
+var sZDvO = s(&iZDvO, &mZDvO, nil, kT, &eZDvO)
+var skAH1 = f("EngineType", &ioC68, nil, &t124, ks, &ekAH1)
+var s3xHz = f("MaxResults", &iXYwW, nil, &t125, ki, &e3xHz)
+var si5m4 = f("NextToken", &ioC68, nil, &t126, ks, &ei5m4)
+var scvGm = s(&icvGm, &mcvGm, nil, kT, &ecvGm)
+var sjCSy = f("BrokerEngineTypes", &iUYiP, &mUYiP, &t127, kL, &ejCSy)
+var sBoAl = f("MaxResults", &ijgVc, nil, &t128, ki, &eBoAl)
+var s3Cun = f("NextToken", &ioC68, nil, &t129, ks, &e3Cun)
+var s7XWz = s(&i7XWz, &m7XWz, nil, kT, &e7XWz)
+var s3XI2 = f("BrokerId", &ioC68, nil, &t121, ks, &e3XI2)
+var sqtf7 = s(&iqtf7, &mqtf7, nil, kT, &eqtf7)
+var scDL3 = f("EngineType", &ioC68, nil, &t124, ks, &ecDL3)
+var s15o6 = f("HostInstanceType", &ioC68, nil, &t130, ks, &e15o6)
+var sRMSC = f("MaxResults", &iXYwW, nil, &t125, ki, &eRMSC)
+var sA84T = f("NextToken", &ioC68, nil, &t126, ks, &eA84T)
+var snC30 = f("StorageType", &ioC68, nil, &t131, ks, &enC30)
+var sKfmf = s(&iKfmf, &mKfmf, nil, kT, &eKfmf)
+var spUp3 = f("BrokerInstanceOptions", &ier62, &mer62, &t132, kL, &epUp3)
+var siNy5 = f("MaxResults", &ijgVc, nil, &t128, ki, &eiNy5)
+var sdF1m = f("NextToken", &ioC68, nil, &t129, ks, &edF1m)
+var sZcuX = s(&iZcuX, &mZcuX, nil, kT, &eZcuX)
+var ssYZe = f("ActionsRequired", &injf2, &mnjf2, &t133, kL, &esYZe)
+var s9Ooj = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &e9Ooj)
+var spXnu = f("AutoMinorVersionUpgrade", &izBjx, nil, &t107, kz, &epXnu)
+var s8V7Y = f("BrokerArn", &ioC68, nil, &t44, ks, &e8V7Y)
+var srg3O = f("BrokerId", &ioC68, nil, &t45, ks, &erg3O)
+var sDKB4 = f("BrokerInstances", &i8ezy, &m8ezy, &t134, kL, &eDKB4)
+var sO3Pd = f("BrokerName", &ioC68, nil, &t46, ks, &eO3Pd)
+var s2ZWq = f("BrokerState", &iNBd9, &mNBd9, &t47, ke, &e2ZWq)
+var sZRhI = f("Configurations", &iTtNe, &mTtNe, &t135, kT, &eZRhI)
+var sgGZJ = f("Created", &iHB7o, nil, &t48, kt, &egGZJ)
+var spNWU = f("DeploymentMode", &ibwHp, &mbwHp, &t49, ke, &epNWU)
+var sB26W = f("EncryptionOptions", &iG3Kw, &mG3Kw, &t110, kT, &eB26W)
+var sJj5O = f("EngineType", &i52ON, &m52ON, &t34, ke, &eJj5O)
+var s0jv8 = f("EngineVersion", &ioC68, nil, &t53, ks, &e0jv8)
+var s3Gip = f("HostInstanceType", &ioC68, nil, &t40, ks, &e3Gip)
+var s87Me = f("LdapServerMetadata", &iGqz8, &mGqz8, &t111, kT, &e87Me)
+var sygI1 = f("Logs", &iO0aI, &mO0aI, &t112, kT, &eygI1)
+var srn5A = f("MaintenanceWindowStartTime", &iHIu9, &mHIu9, &t113, kT, &ern5A)
+var sAgBt = f("PendingAuthenticationStrategy", &iyYzI, &myYzI, &t136, ke, &eAgBt)
+var slXTD = f("PendingEngineVersion", &ioC68, nil, &t137, ks, &elXTD)
+var se3BN = f("PendingHostInstanceType", &ioC68, nil, &t138, ks, &ee3BN)
+var skd4E = f("PendingLdapServerMetadata", &iGqz8, &mGqz8, &t139, kT, &ekd4E)
+var sqGvY = f("PendingSecurityGroups", &iBfkx, &mBfkx, &t140, kL, &eqGvY)
+var stKsZ = f("PendingStorageSize", &iJ8LX, nil, &t141, ki, &etKsZ)
+var sTNBK = f("PubliclyAccessible", &izBjx, nil, &t114, kz, &eTNBK)
+var sFh9M = f("SecurityGroups", &iBfkx, &mBfkx, &t115, kL, &eFh9M)
+var snpXE = f("StorageSize", &iJ8LX, nil, &t116, ki, &enpXE)
+var sRWtO = f("StorageType", &iWO8w, &mWO8w, &t41, ke, &eRWtO)
+var sWqOv = f("SubnetIds", &iBfkx, &mBfkx, &t117, kL, &eWqOv)
+var sAnKO = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eAnKO)
+var smJkB = f("Users", &iAla6, &mAla6, &t118, kL, &emJkB)
+var s0dQb = f("DataReplicationMetadata", &iPhVt, &mPhVt, &t142, kT, &e0dQb)
+var sYMRe = f("DataReplicationMode", &iKnLI, &mKnLI, &t119, ke, &eYMRe)
+var sFpCn = f("PendingDataReplicationMetadata", &iPhVt, &mPhVt, &t143, kT, &eFpCn)
+var sgzHM = f("PendingDataReplicationMode", &iKnLI, &mKnLI, &t144, ke, &egzHM)
+var sXCTk = s(&iXCTk, &mXCTk, nil, kT, &eXCTk)
+var sLpdS = f("ConfigurationId", &ioC68, nil, &t121, ks, &eLpdS)
+var sfDtv = s(&ifDtv, &mfDtv, nil, kT, &efDtv)
+var sMRWg = f("Arn", &ioC68, nil, &t50, ks, &eMRWg)
+var sNfxY = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &eNfxY)
+var smte5 = f("Created", &iHB7o, nil, &t48, kt, &emte5)
+var sIovC = f("Description", &ioC68, nil, &t52, ks, &eIovC)
+var szwj2 = f("EngineType", &i52ON, &m52ON, &t34, ke, &ezwj2)
+var sWyz2 = f("EngineVersion", &ioC68, nil, &t53, ks, &eWyz2)
+var serzm = f("Id", &ioC68, nil, &t54, ks, &eerzm)
+var sY5Dq = f("LatestRevision", &i7J7t, &m7J7t, &t55, kT, &eY5Dq)
+var sPtCV = f("Name", &ioC68, nil, &t29, ks, &ePtCV)
+var sBM3N = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eBM3N)
+var strIi = s(&itrIi, &mtrIi, nil, kT, &etrIi)
+var swp2v = f("ConfigurationId", &ioC68, nil, &t121, ks, &ewp2v)
+var spIwa = f("ConfigurationRevision", &ioC68, nil, &t121, ks, &epIwa)
+var sK5J0 = s(&iK5J0, &mK5J0, nil, kT, &eK5J0)
+var sGt49 = f("ConfigurationId", &ioC68, nil, &t122, ks, &eGt49)
+var sWzRK = f("Created", &iHB7o, nil, &t48, kt, &eWzRK)
+var sQlcm = f("Data", &ioC68, nil, &t145, ks, &eQlcm)
+var saYb1 = f("Description", &ioC68, nil, &t52, ks, &eaYb1)
+var suUFv = s(&iuUFv, &muUFv, nil, kT, &euUFv)
+var sTTxr = f("BrokerId", &ioC68, nil, &t121, ks, &eTTxr)
+var sGNeM = f("MaxResults", &iXYwW, nil, &t125, ki, &eGNeM)
+var s2e7T = f("NextToken", &ioC68, nil, &t126, ks, &e2e7T)
+var sZnSf = s(&iZnSf, &mZnSf, nil, kT, &eZnSf)
+var sGGiq = f("NextToken", &ioC68, nil, &t129, ks, &eGGiq)
+var sg4Mt = f("SharedResources", &iZabS, &mZabS, &t146, kL, &eg4Mt)
+var sfXMS = s(&ifXMS, &mfXMS, nil, kT, &efXMS)
+var sxe7u = f("BrokerId", &ioC68, nil, &t121, ks, &exe7u)
+var sQbne = f("Username", &ioC68, nil, &t121, ks, &eQbne)
+var sSh2r = s(&iSh2r, &mSh2r, nil, kT, &eSh2r)
+var sFmz4 = f("BrokerId", &ioC68, nil, &t45, ks, &eFmz4)
+var skBuU = f("ConsoleAccess", &izBjx, nil, &t98, kz, &ekBuU)
+var sllZu = f("Groups", &iBfkx, &mBfkx, &t99, kL, &ellZu)
+var sjNnV = f("Pending", &iARM1, &mARM1, &t60, kT, &ejNnV)
+var sJ8ZH = f("Username", &ioC68, nil, &t101, ks, &eJ8ZH)
+var sEkpQ = f("ReplicationUser", &izBjx, nil, &t102, kz, &eEkpQ)
+var srrYN = s(&irrYN, &mrrYN, nil, kT, &errYN)
+var sCBrO = f("MaxResults", &iXYwW, nil, &t125, ki, &eCBrO)
+var sXdXH = f("NextToken", &ioC68, nil, &t126, ks, &eXdXH)
+var siyRo = s(&iiyRo, &miyRo, nil, kT, &eiyRo)
+var suIeb = f("BrokerSummaries", &iAFht, &mAFht, &t147, kL, &euIeb)
+var s2KAF = f("NextToken", &ioC68, nil, &t129, ks, &e2KAF)
+var sCOXx = s(&iCOXx, &mCOXx, nil, kT, &eCOXx)
+var sDefF = f("ConfigurationId", &ioC68, nil, &t121, ks, &eDefF)
+var sZbDy = f("MaxResults", &iXYwW, nil, &t125, ki, &eZbDy)
+var sg4po = f("NextToken", &ioC68, nil, &t126, ks, &eg4po)
+var senGq = s(&ienGq, &menGq, nil, kT, &eenGq)
+var sKapy = f("ConfigurationId", &ioC68, nil, &t122, ks, &eKapy)
+var sOKyz = f("MaxResults", &iJ8LX, nil, &t128, ki, &eOKyz)
+var skanC = f("NextToken", &ioC68, nil, &t129, ks, &ekanC)
+var sgbUK = f("Revisions", &iZw7a, &mZw7a, &t148, kL, &egbUK)
+var sgWPQ = s(&igWPQ, &mgWPQ, nil, kT, &egWPQ)
+var sKDU9 = f("MaxResults", &iXYwW, nil, &t125, ki, &eKDU9)
+var sZZ61 = f("NextToken", &ioC68, nil, &t126, ks, &eZZ61)
+var swcWY = s(&iwcWY, &mwcWY, nil, kT, &ewcWY)
+var sSPxJ = f("Configurations", &i7z1q, &m7z1q, &t135, kL, &eSPxJ)
+var svaMN = f("MaxResults", &iJ8LX, nil, &t128, ki, &evaMN)
+var scWPc = f("NextToken", &ioC68, nil, &t129, ks, &ecWPc)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var szEI7 = f("ResourceArn", &ioC68, nil, &t121, ks, &ezEI7)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sAtX6 = f("Tags", &iV5ao, &mV5ao, &t56, kM, &eAtX6)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var s7wAW = f("BrokerId", &ioC68, nil, &t121, ks, &e7wAW)
+var sCXLK = f("MaxResults", &iXYwW, nil, &t125, ki, &eCXLK)
+var sajtk = f("NextToken", &ioC68, nil, &t126, ks, &eajtk)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var seHNl = f("BrokerId", &ioC68, nil, &t45, ks, &eeHNl)
+var sBful = f("MaxResults", &ijgVc, nil, &t128, ki, &eBful)
+var sf8JU = f("NextToken", &ioC68, nil, &t129, ks, &ef8JU)
+var sXsaM = f("Users", &iAla6, &mAla6, &t118, kL, &eXsaM)
+var sz2xY = s(&iz2xY, &mz2xY, nil, kT, &ez2xY)
+var shnbL = f("BrokerId", &ioC68, nil, &t121, ks, &ehnbL)
+var sSHB0 = f("Mode", &iXZaz, &mXZaz, &t149, ke, &eSHB0)
+var sqJ6d = s(&iqJ6d, &mqJ6d, nil, kT, &eqJ6d)
+var sn5QO = f("BrokerId", &ioC68, nil, &t45, ks, &en5QO)
+var s8oSL = s(&i8oSL, &m8oSL, nil, kT, &e8oSL)
+var sT6K5 = f("BrokerId", &ioC68, nil, &t121, ks, &eT6K5)
+var s0l2p = s(&i0l2p, nil, nil, kT, &e0l2p)
+var s3KwG = s(&i3KwG, &m3KwG, nil, kT, &e3KwG)
+var snYLK = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &enYLK)
+var s0dej = f("AutoMinorVersionUpgrade", &izBjx, nil, &t107, kz, &e0dej)
+var s5FvV = f("BrokerId", &ioC68, nil, &t121, ks, &e5FvV)
+var sZBDk = f("Configuration", &i2upv, &m2upv, &t108, kT, &eZBDk)
+var suuUY = f("EngineVersion", &ioC68, nil, &t53, ks, &euuUY)
+var sSs0T = f("HostInstanceType", &ioC68, nil, &t40, ks, &eSs0T)
+var s9MC1 = f("LdapServerMetadata", &irBDO, &mrBDO, &t111, kT, &e9MC1)
+var sBQjs = f("Logs", &inI78, &mnI78, &t112, kT, &eBQjs)
+var sWRMh = f("MaintenanceWindowStartTime", &iHIu9, &mHIu9, &t113, kT, &eWRMh)
+var sscoL = f("ResourceShareArns", &iBfkx, &mBfkx, &t94, kL, &escoL)
+var sgtgG = f("SecurityGroups", &iBfkx, &mBfkx, &t115, kL, &egtgG)
+var s1MSf = f("StorageSize", &iJ8LX, nil, &t116, ki, &e1MSf)
+var s0HDz = f("DataReplicationMode", &iKnLI, &mKnLI, &t119, ke, &e0HDz)
+var sNFbY = s(&iNFbY, &mNFbY, nil, kT, &eNFbY)
+var sXOpm = f("AuthenticationStrategy", &iyYzI, &myYzI, &t51, ke, &eXOpm)
+var sb1Xb = f("AutoMinorVersionUpgrade", &izBjx, nil, &t107, kz, &eb1Xb)
+var sfuyh = f("BrokerId", &ioC68, nil, &t45, ks, &efuyh)
+var sxe6W = f("Configuration", &i2upv, &m2upv, &t108, kT, &exe6W)
+var st7bJ = f("EngineVersion", &ioC68, nil, &t53, ks, &et7bJ)
+var soixp = f("HostInstanceType", &ioC68, nil, &t40, ks, &eoixp)
+var stV3C = f("LdapServerMetadata", &iGqz8, &mGqz8, &t111, kT, &etV3C)
+var sA0cw = f("Logs", &inI78, &mnI78, &t112, kT, &eA0cw)
+var sDzmS = f("MaintenanceWindowStartTime", &iHIu9, &mHIu9, &t113, kT, &eDzmS)
+var sgiJG = f("ResourceShareArns", &iBfkx, &mBfkx, &t94, kL, &egiJG)
+var s9hUQ = f("SecurityGroups", &iBfkx, &mBfkx, &t115, kL, &e9hUQ)
+var sfN7i = f("DataReplicationMetadata", &iPhVt, &mPhVt, &t142, kT, &efN7i)
+var sFksu = f("DataReplicationMode", &iKnLI, &mKnLI, &t119, ke, &eFksu)
+var sS0vf = f("PendingDataReplicationMetadata", &iPhVt, &mPhVt, &t143, kT, &eS0vf)
+var sbq10 = f("PendingDataReplicationMode", &iKnLI, &mKnLI, &t144, ke, &ebq10)
+var sxgQw = f("StorageSize", &iJ8LX, nil, &t116, ki, &exgQw)
+var siLXw = s(&iiLXw, &miLXw, nil, kT, &eiLXw)
+var ss1hW = f("ConfigurationId", &ioC68, nil, &t121, ks, &es1hW)
+var sUhgw = f("Data", &ioC68, nil, &t145, ks, &eUhgw)
+var syh5W = f("Description", &ioC68, nil, &t52, ks, &eyh5W)
+var shx1H = s(&ihx1H, &mhx1H, nil, kT, &ehx1H)
+var sayZK = f("Arn", &ioC68, nil, &t50, ks, &eayZK)
+var sBXHm = f("Created", &iHB7o, nil, &t48, kt, &eBXHm)
+var sWp9J = f("Id", &ioC68, nil, &t54, ks, &eWp9J)
+var saPQo = f("LatestRevision", &i7J7t, &m7J7t, &t55, kT, &eaPQo)
+var sSNoz = f("Name", &ioC68, nil, &t29, ks, &eSNoz)
+var sNI3d = f("Warnings", &iNFlA, &mNFlA, &t150, kL, &eNI3d)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var sPo5q = f("BrokerId", &ioC68, nil, &t121, ks, &ePo5q)
+var s9Wz0 = f("ConsoleAccess", &izBjx, nil, &t98, kz, &e9Wz0)
+var stNtB = f("Groups", &iBfkx, &mBfkx, &t99, kL, &etNtB)
+var sP9DI = f("Password", &ioC68, nil, &t100, ks, &eP9DI)
+var soKRg = f("Username", &ioC68, nil, &t121, ks, &eoKRg)
+var shOtV = f("ReplicationUser", &izBjx, nil, &t102, kz, &ehOtV)
+var sfKX3 = s(&ifKX3, nil, nil, kT, &efKX3)
+
+var CreateBroker = &sL2WG
+
+var CreateConfiguration = &sMiIY
+
+var CreateTags = &sLMWJ
+
+var CreateUser = &sasjA
+
+var DeleteBroker = &sdFhB
+
+var DeleteConfiguration = &sAQwN
+
+var DeleteTags = &s2q4S
+
+var DeleteUser = &sP3Ut
+
+var DescribeBroker = &sVrQM
+
+var DescribeBrokerEngineTypes = &s1qFI
+
+var DescribeBrokerInstanceOptions = &sfhW4
+
+var DescribeConfiguration = &sg2lu
+
+var DescribeConfigurationRevision = &sVWaj
+
+var DescribeSharedResources = &su8s2
+
+var DescribeUser = &swxcZ
+
+var ListBrokers = &sSjPo
+
+var ListConfigurationRevisions = &sp22j
+
+var ListConfigurations = &suclN
+
+var ListTags = &sBNHD
+
+var ListUsers = &sTUME
+
+var Promote = &sTIMp
+
+var RebootBroker = &saSAh
+
+var UpdateBroker = &sqe4z
+
+var UpdateConfiguration = &s0Nju
+
+var UpdateUser = &sI4rJ
+
+var _mq = &s8B0f
+
+var ___boolean = &szBjx
+
+var ___integer = &sJ8LX
+
+var ___integerMin5Max100 = &sjgVc
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOfActionRequired = &snjf2
+var ___listOfActionRequired_member = &saIzb
+
+var ___listOfAvailabilityZone = &sdWGh
+var ___listOfAvailabilityZone_member = &snpi2
+
+var ___listOfBrokerEngineType = &sUYiP
+var ___listOfBrokerEngineType_member = &spNSA
+
+var ___listOfBrokerInstance = &s8ezy
+var ___listOfBrokerInstance_member = &sbH3P
+
+var ___listOfBrokerInstanceOption = &ser62
+var ___listOfBrokerInstanceOption_member = &seRvw
+
+var ___listOfBrokerSummary = &sAFht
+var ___listOfBrokerSummary_member = &sEIOW
+
+var ___listOfConfiguration = &s7z1q
+var ___listOfConfiguration_member = &swMVf
+
+var ___listOfConfigurationId = &ssnWc
+var ___listOfConfigurationId_member = &sKDXJ
+
+var ___listOfConfigurationRevision = &sZw7a
+var ___listOfConfigurationRevision_member = &sG6NF
+
+var ___listOfDeploymentMode = &sfyCX
+var ___listOfDeploymentMode_member = &s81hw
+
+var ___listOfEngineVersion = &snVVZ
+var ___listOfEngineVersion_member = &sy8b3
+
+var ___listOfResourceShareError = &sALq9
+var ___listOfResourceShareError_member = &sBaz1
+
+var ___listOfSanitizationWarning = &sNFlA
+var ___listOfSanitizationWarning_member = &sllKt
+
+var ___listOfSharedResource = &sZabS
+var ___listOfSharedResource_member = &smCCI
+
+var ___listOfUser = &sgzUr
+var ___listOfUser_member = &sfE2y
+
+var ___listOfUserSummary = &sAla6
+var ___listOfUserSummary_member = &sZ3Zh
+
+var ___mapOf__string = &sV5ao
+var ___mapOf__string_key = &sgqVe
+var ___mapOf__string_value = &sbR6w
+
+var ___string = &soC68
+
+var ___timestampIso8601 = &sHB7o
+
+var ActionRequired = &sPED5
+var ActionRequired_ActionRequiredCode = &sskx1
+var ActionRequired_ActionRequiredInfo = &sNChB
+
+var AuthenticationStrategy = &syYzI
+var AuthenticationStrategy_SIMPLE = &ssx4t
+var AuthenticationStrategy_LDAP = &sEvO2
+var AuthenticationStrategy_CONFIG_MANAGED = &sDf4F
+
+var AvailabilityZone = &sOryw
+var AvailabilityZone_Name = &s4dxD
+
+var BadRequestException = &sfMKj
+var BadRequestException_ErrorAttribute = &sBtaN
+var BadRequestException_Message = &sAEtf
+var BadRequestException_ResourceShareErrors = &spLSb
+
+var BrokerEngineType = &sXKWk
+var BrokerEngineType_EngineType = &sliSo
+var BrokerEngineType_EngineVersions = &sqRFB
+
+var BrokerInstance = &skMRT
+var BrokerInstance_ConsoleURL = &sVvMB
+var BrokerInstance_Endpoints = &syFBc
+var BrokerInstance_IpAddress = &s28sl
+
+var BrokerInstanceOption = &sCj8o
+var BrokerInstanceOption_AvailabilityZones = &swpeB
+var BrokerInstanceOption_EngineType = &syOpB
+var BrokerInstanceOption_HostInstanceType = &szigz
+var BrokerInstanceOption_StorageType = &sSGhb
+var BrokerInstanceOption_SupportedDeploymentModes = &sF9B3
+var BrokerInstanceOption_SupportedEngineVersions = &sjan0
+
+var BrokerState = &sNBd9
+var BrokerState_CREATION_IN_PROGRESS = &sLMDc
+var BrokerState_CREATION_FAILED = &sDGWY
+var BrokerState_DELETION_IN_PROGRESS = &sGFmB
+var BrokerState_RUNNING = &sLjYG
+var BrokerState_REBOOT_IN_PROGRESS = &srcTm
+var BrokerState_CRITICAL_ACTION_REQUIRED = &sOD8O
+var BrokerState_REPLICA = &sdqmL
+
+var BrokerStorageType = &sWO8w
+var BrokerStorageType_EBS = &sL5lu
+var BrokerStorageType_EFS = &saFN8
+
+var BrokerSummary = &sj47t
+var BrokerSummary_BrokerArn = &smZxz
+var BrokerSummary_BrokerId = &sONsc
+var BrokerSummary_BrokerName = &s63Nj
+var BrokerSummary_BrokerState = &sdHKz
+var BrokerSummary_Created = &sAkO5
+var BrokerSummary_DeploymentMode = &sapru
+var BrokerSummary_EngineType = &sS5mH
+var BrokerSummary_HostInstanceType = &sub3q
+
+var ChangeType = &sZe3p
+var ChangeType_CREATE = &sJRTh
+var ChangeType_UPDATE = &swFaf
+var ChangeType_DELETE = &sJtwS
+
+var Configuration = &s50Se
+var Configuration_Arn = &sScZF
+var Configuration_AuthenticationStrategy = &siVSE
+var Configuration_Created = &sMux8
+var Configuration_Description = &s7F2F
+var Configuration_EngineType = &sd7lh
+var Configuration_EngineVersion = &sa4zA
+var Configuration_Id = &spmHI
+var Configuration_LatestRevision = &s9AzM
+var Configuration_Name = &sGp8V
+var Configuration_Tags = &sSDLL
+
+var ConfigurationId = &s2upv
+var ConfigurationId_Id = &sMrda
+var ConfigurationId_Revision = &s6S3V
+
+var ConfigurationRevision = &s7J7t
+var ConfigurationRevision_Created = &s1Wsd
+var ConfigurationRevision_Description = &s1Sye
+var ConfigurationRevision_Revision = &s3yWV
+
+var Configurations = &sTtNe
+var Configurations_Current = &sThPY
+var Configurations_History = &sYIqp
+var Configurations_Pending = &sdcd7
+
+var ConflictException = &srXRE
+var ConflictException_ErrorAttribute = &sTNjI
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceShareErrors = &sr4iA
+
+var DataReplicationCounterpart = &sgDfv
+var DataReplicationCounterpart_BrokerId = &soAKQ
+var DataReplicationCounterpart_Region = &sy6NB
+
+var DataReplicationMetadataOutput = &sPhVt
+var DataReplicationMetadataOutput_DataReplicationCounterpart = &sMPHa
+var DataReplicationMetadataOutput_DataReplicationRole = &sDvO9
+
+var DataReplicationMode = &sKnLI
+var DataReplicationMode_NONE = &sHIx5
+var DataReplicationMode_CRDR = &sYFVn
+
+var DayOfWeek = &sm5JB
+var DayOfWeek_MONDAY = &sfB2T
+var DayOfWeek_TUESDAY = &sOkN5
+var DayOfWeek_WEDNESDAY = &siGe0
+var DayOfWeek_THURSDAY = &sVcLM
+var DayOfWeek_FRIDAY = &seg2Y
+var DayOfWeek_SATURDAY = &sNM6q
+var DayOfWeek_SUNDAY = &sxloF
+
+var DeploymentMode = &sbwHp
+var DeploymentMode_SINGLE_INSTANCE = &sZkUx
+var DeploymentMode_ACTIVE_STANDBY_MULTI_AZ = &sUM1I
+var DeploymentMode_CLUSTER_MULTI_AZ = &saqF9
+
+var EncryptionOptions = &sG3Kw
+var EncryptionOptions_KmsKeyId = &sszNW
+var EncryptionOptions_UseAwsOwnedKey = &sJrVO
+
+var EngineType = &s52ON
+var EngineType_ACTIVEMQ = &sVnzG
+var EngineType_RABBITMQ = &snvX6
+
+var EngineVersion = &si3Qv
+var EngineVersion_Name = &sRLjQ
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_ErrorAttribute = &sk09q
+var ForbiddenException_Message = &soMT2
+var ForbiddenException_ResourceShareErrors = &savVR
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_ErrorAttribute = &sFjQ5
+var InternalServerErrorException_Message = &sBb3j
+var InternalServerErrorException_ResourceShareErrors = &s9EoK
+
+var LdapServerMetadataInput = &srBDO
+var LdapServerMetadataInput_Hosts = &sayrQ
+var LdapServerMetadataInput_RoleBase = &sKt5K
+var LdapServerMetadataInput_RoleName = &smqRa
+var LdapServerMetadataInput_RoleSearchMatching = &s709g
+var LdapServerMetadataInput_RoleSearchSubtree = &sMImO
+var LdapServerMetadataInput_ServiceAccountPassword = &sczxq
+var LdapServerMetadataInput_ServiceAccountUsername = &s3Sv7
+var LdapServerMetadataInput_UserBase = &se9O6
+var LdapServerMetadataInput_UserRoleName = &sHPV7
+var LdapServerMetadataInput_UserSearchMatching = &sLLBZ
+var LdapServerMetadataInput_UserSearchSubtree = &sVoKf
+
+var LdapServerMetadataOutput = &sGqz8
+var LdapServerMetadataOutput_Hosts = &s7q4y
+var LdapServerMetadataOutput_RoleBase = &sXmaO
+var LdapServerMetadataOutput_RoleName = &s80SN
+var LdapServerMetadataOutput_RoleSearchMatching = &sI7im
+var LdapServerMetadataOutput_RoleSearchSubtree = &srsgB
+var LdapServerMetadataOutput_ServiceAccountUsername = &s3OuP
+var LdapServerMetadataOutput_UserBase = &si1YK
+var LdapServerMetadataOutput_UserRoleName = &svYfC
+var LdapServerMetadataOutput_UserSearchMatching = &sgdkn
+var LdapServerMetadataOutput_UserSearchSubtree = &sorEb
+
+var Logs = &snI78
+var Logs_Audit = &sxNQ2
+var Logs_General = &snPzR
+
+var LogsSummary = &sO0aI
+var LogsSummary_Audit = &saDHk
+var LogsSummary_AuditLogGroup = &sBgWa
+var LogsSummary_General = &sqw3l
+var LogsSummary_GeneralLogGroup = &siCxO
+var LogsSummary_Pending = &sPw0v
+
+var _MaxResults = &sXYwW
+
+var NotFoundException = &soXX2
+var NotFoundException_ErrorAttribute = &sMDvH
+var NotFoundException_Message = &sXmQ2
+var NotFoundException_ResourceShareErrors = &sryVe
+
+var PendingLogs = &sAXAI
+var PendingLogs_Audit = &sx5Oy
+var PendingLogs_General = &synZA
+
+var PromoteMode = &sXZaz
+var PromoteMode_SWITCHOVER = &sCEJu
+var PromoteMode_FAILOVER = &sCBwe
+
+var ResourceShareError = &sbNXp
+var ResourceShareError_ErrorCode = &sNtOX
+var ResourceShareError_ResourceShareArn = &sCJXw
+var ResourceShareError_Status = &sPFt1
+
+var SanitizationWarning = &szmTU
+var SanitizationWarning_AttributeName = &suwKF
+var SanitizationWarning_ElementName = &s8IEx
+var SanitizationWarning_Reason = &sRee7
+
+var SanitizationWarningReason = &sYcPy
+var SanitizationWarningReason_DISALLOWED_ELEMENT_REMOVED = &sW6Gh
+var SanitizationWarningReason_DISALLOWED_ATTRIBUTE_REMOVED = &sHkHs
+var SanitizationWarningReason_INVALID_ATTRIBUTE_VALUE_REMOVED = &s3r4k
+
+var SharedResource = &s11xV
+var SharedResource_DnsNames = &svL0v
+var SharedResource_Error = &sBuKR
+var SharedResource_ResourceArn = &sO3pO
+var SharedResource_ResourceShareArns = &sQ9Bc
+var SharedResource_Status = &saKXT
+var SharedResource_Type = &srKEa
+
+var SharedResourceError = &sBS74
+var SharedResourceError_Code = &sJbDE
+var SharedResourceError_Message = &sYVQX
+
+var SharedResourceErrorCode = &smRrU
+var SharedResourceErrorCode_QUOTA_EXCEEDED = &sEK7A
+var SharedResourceErrorCode_SHARE_NOT_FOUND = &sEIBa
+var SharedResourceErrorCode_INVITE_FAILED = &sbSoc
+var SharedResourceErrorCode_SETUP_INCOMPLETE = &s3scK
+var SharedResourceErrorCode_INTERNAL_ERROR = &sZRXM
+var SharedResourceErrorCode_AZ_MISMATCH = &s4qBC
+var SharedResourceErrorCode_RESOURCE_CONFIGURATION_NOT_FOUND = &sUEIA
+
+var SharedResourceStatus = &sBYD3
+var SharedResourceStatus_AVAILABLE = &shyyF
+var SharedResourceStatus_SETUP_IN_PROGRESS = &s2CVh
+var SharedResourceStatus_DELETION_IN_PROGRESS = &sfXoj
+var SharedResourceStatus_PENDING_CREATE = &sL6jl
+var SharedResourceStatus_PENDING_DELETE = &snGez
+var SharedResourceStatus_ERROR = &sM0jL
+
+var SharedResourceType = &sh1eT
+var SharedResourceType_RESOURCE_SHARE = &s27Lk
+var SharedResourceType_RESOURCE = &s4mHh
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_ErrorAttribute = &sMmYr
+var UnauthorizedException_Message = &sPGSX
+var UnauthorizedException_ResourceShareErrors = &sSJRM
+
+var User = &sv4Z4
+var User_ConsoleAccess = &sFXT0
+var User_Groups = &sRg18
+var User_Password = &sMwX2
+var User_Username = &sS9Ew
+var User_ReplicationUser = &smuir
+
+var UserPendingChanges = &sARM1
+var UserPendingChanges_ConsoleAccess = &s3Q6u
+var UserPendingChanges_Groups = &sBtpn
+var UserPendingChanges_PendingChange = &sIOv9
+
+var UserSummary = &sZY7H
+var UserSummary_PendingChange = &s7clo
+var UserSummary_Username = &sli1i
+
+var WeeklyStartTime = &sHIu9
+var WeeklyStartTime_DayOfWeek = &sdr20
+var WeeklyStartTime_TimeOfDay = &sKVIv
+var WeeklyStartTime_TimeZone = &sisws
+
+var CreateBrokerRequest = &sCxPy
+var CreateBrokerRequest_AuthenticationStrategy = &s9uta
+var CreateBrokerRequest_AutoMinorVersionUpgrade = &sIBXn
+var CreateBrokerRequest_BrokerName = &srKzc
+var CreateBrokerRequest_Configuration = &s5wcS
+var CreateBrokerRequest_CreatorRequestId = &sSUQ1
+var CreateBrokerRequest_DeploymentMode = &scs66
+var CreateBrokerRequest_EncryptionOptions = &sZzRl
+var CreateBrokerRequest_EngineType = &sJnfq
+var CreateBrokerRequest_EngineVersion = &svypy
+var CreateBrokerRequest_HostInstanceType = &sc8LU
+var CreateBrokerRequest_LdapServerMetadata = &sDPGR
+var CreateBrokerRequest_Logs = &sGmDs
+var CreateBrokerRequest_MaintenanceWindowStartTime = &sYe9X
+var CreateBrokerRequest_PubliclyAccessible = &swVLO
+var CreateBrokerRequest_SecurityGroups = &s82Yb
+var CreateBrokerRequest_StorageSize = &sfIKv
+var CreateBrokerRequest_StorageType = &sVeIt
+var CreateBrokerRequest_SubnetIds = &sPu8p
+var CreateBrokerRequest_Tags = &sZPb7
+var CreateBrokerRequest_Users = &srORM
+var CreateBrokerRequest_DataReplicationMode = &sO0aP
+var CreateBrokerRequest_DataReplicationPrimaryBrokerArn = &sAO6F
+
+var CreateBrokerResponse = &sAM2B
+var CreateBrokerResponse_BrokerArn = &sySV7
+var CreateBrokerResponse_BrokerId = &sNpsX
+
+var CreateConfigurationRequest = &sQNnh
+var CreateConfigurationRequest_AuthenticationStrategy = &saOoT
+var CreateConfigurationRequest_EngineType = &sp9WP
+var CreateConfigurationRequest_EngineVersion = &sIB0Z
+var CreateConfigurationRequest_Name = &sdZQV
+var CreateConfigurationRequest_Tags = &soLFF
+
+var CreateConfigurationResponse = &sYGcd
+var CreateConfigurationResponse_Arn = &svXww
+var CreateConfigurationResponse_AuthenticationStrategy = &spdYl
+var CreateConfigurationResponse_Created = &sqRNE
+var CreateConfigurationResponse_Id = &s6PAP
+var CreateConfigurationResponse_LatestRevision = &sWGfg
+var CreateConfigurationResponse_Name = &sksOl
+
+var CreateTagsRequest = &snbQN
+var CreateTagsRequest_ResourceArn = &szPkm
+var CreateTagsRequest_Tags = &sjxzj
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_BrokerId = &sfeat
+var CreateUserRequest_ConsoleAccess = &slW4j
+var CreateUserRequest_Groups = &s0PlH
+var CreateUserRequest_Password = &sS1WW
+var CreateUserRequest_Username = &sJ5rR
+var CreateUserRequest_ReplicationUser = &sMiKw
+
+var CreateUserResponse = &sxypG
+
+var DeleteBrokerRequest = &sHk82
+var DeleteBrokerRequest_BrokerId = &s9rQF
+
+var DeleteBrokerResponse = &sPXLo
+var DeleteBrokerResponse_BrokerId = &sLTeH
+
+var DeleteConfigurationRequest = &sAKNi
+var DeleteConfigurationRequest_ConfigurationId = &s1WGK
+
+var DeleteConfigurationResponse = &sBIrk
+var DeleteConfigurationResponse_ConfigurationId = &sKqP3
+
+var DeleteTagsRequest = &sR1JI
+var DeleteTagsRequest_ResourceArn = &ssbu7
+var DeleteTagsRequest_TagKeys = &sr2VS
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_BrokerId = &sOcgi
+var DeleteUserRequest_Username = &sJZ0q
+
+var DeleteUserResponse = &sA8bG
+
+var DescribeBrokerEngineTypesRequest = &sZDvO
+var DescribeBrokerEngineTypesRequest_EngineType = &skAH1
+var DescribeBrokerEngineTypesRequest_MaxResults = &s3xHz
+var DescribeBrokerEngineTypesRequest_NextToken = &si5m4
+
+var DescribeBrokerEngineTypesResponse = &scvGm
+var DescribeBrokerEngineTypesResponse_BrokerEngineTypes = &sjCSy
+var DescribeBrokerEngineTypesResponse_MaxResults = &sBoAl
+var DescribeBrokerEngineTypesResponse_NextToken = &s3Cun
+
+var DescribeBrokerRequest = &s7XWz
+var DescribeBrokerRequest_BrokerId = &s3XI2
+
+var DescribeBrokerInstanceOptionsRequest = &sqtf7
+var DescribeBrokerInstanceOptionsRequest_EngineType = &scDL3
+var DescribeBrokerInstanceOptionsRequest_HostInstanceType = &s15o6
+var DescribeBrokerInstanceOptionsRequest_MaxResults = &sRMSC
+var DescribeBrokerInstanceOptionsRequest_NextToken = &sA84T
+var DescribeBrokerInstanceOptionsRequest_StorageType = &snC30
+
+var DescribeBrokerInstanceOptionsResponse = &sKfmf
+var DescribeBrokerInstanceOptionsResponse_BrokerInstanceOptions = &spUp3
+var DescribeBrokerInstanceOptionsResponse_MaxResults = &siNy5
+var DescribeBrokerInstanceOptionsResponse_NextToken = &sdF1m
+
+var DescribeBrokerResponse = &sZcuX
+var DescribeBrokerResponse_ActionsRequired = &ssYZe
+var DescribeBrokerResponse_AuthenticationStrategy = &s9Ooj
+var DescribeBrokerResponse_AutoMinorVersionUpgrade = &spXnu
+var DescribeBrokerResponse_BrokerArn = &s8V7Y
+var DescribeBrokerResponse_BrokerId = &srg3O
+var DescribeBrokerResponse_BrokerInstances = &sDKB4
+var DescribeBrokerResponse_BrokerName = &sO3Pd
+var DescribeBrokerResponse_BrokerState = &s2ZWq
+var DescribeBrokerResponse_Configurations = &sZRhI
+var DescribeBrokerResponse_Created = &sgGZJ
+var DescribeBrokerResponse_DeploymentMode = &spNWU
+var DescribeBrokerResponse_EncryptionOptions = &sB26W
+var DescribeBrokerResponse_EngineType = &sJj5O
+var DescribeBrokerResponse_EngineVersion = &s0jv8
+var DescribeBrokerResponse_HostInstanceType = &s3Gip
+var DescribeBrokerResponse_LdapServerMetadata = &s87Me
+var DescribeBrokerResponse_Logs = &sygI1
+var DescribeBrokerResponse_MaintenanceWindowStartTime = &srn5A
+var DescribeBrokerResponse_PendingAuthenticationStrategy = &sAgBt
+var DescribeBrokerResponse_PendingEngineVersion = &slXTD
+var DescribeBrokerResponse_PendingHostInstanceType = &se3BN
+var DescribeBrokerResponse_PendingLdapServerMetadata = &skd4E
+var DescribeBrokerResponse_PendingSecurityGroups = &sqGvY
+var DescribeBrokerResponse_PendingStorageSize = &stKsZ
+var DescribeBrokerResponse_PubliclyAccessible = &sTNBK
+var DescribeBrokerResponse_SecurityGroups = &sFh9M
+var DescribeBrokerResponse_StorageSize = &snpXE
+var DescribeBrokerResponse_StorageType = &sRWtO
+var DescribeBrokerResponse_SubnetIds = &sWqOv
+var DescribeBrokerResponse_Tags = &sAnKO
+var DescribeBrokerResponse_Users = &smJkB
+var DescribeBrokerResponse_DataReplicationMetadata = &s0dQb
+var DescribeBrokerResponse_DataReplicationMode = &sYMRe
+var DescribeBrokerResponse_PendingDataReplicationMetadata = &sFpCn
+var DescribeBrokerResponse_PendingDataReplicationMode = &sgzHM
+
+var DescribeConfigurationRequest = &sXCTk
+var DescribeConfigurationRequest_ConfigurationId = &sLpdS
+
+var DescribeConfigurationResponse = &sfDtv
+var DescribeConfigurationResponse_Arn = &sMRWg
+var DescribeConfigurationResponse_AuthenticationStrategy = &sNfxY
+var DescribeConfigurationResponse_Created = &smte5
+var DescribeConfigurationResponse_Description = &sIovC
+var DescribeConfigurationResponse_EngineType = &szwj2
+var DescribeConfigurationResponse_EngineVersion = &sWyz2
+var DescribeConfigurationResponse_Id = &serzm
+var DescribeConfigurationResponse_LatestRevision = &sY5Dq
+var DescribeConfigurationResponse_Name = &sPtCV
+var DescribeConfigurationResponse_Tags = &sBM3N
+
+var DescribeConfigurationRevisionRequest = &strIi
+var DescribeConfigurationRevisionRequest_ConfigurationId = &swp2v
+var DescribeConfigurationRevisionRequest_ConfigurationRevision = &spIwa
+
+var DescribeConfigurationRevisionResponse = &sK5J0
+var DescribeConfigurationRevisionResponse_ConfigurationId = &sGt49
+var DescribeConfigurationRevisionResponse_Created = &sWzRK
+var DescribeConfigurationRevisionResponse_Data = &sQlcm
+var DescribeConfigurationRevisionResponse_Description = &saYb1
+
+var DescribeSharedResourcesRequest = &suUFv
+var DescribeSharedResourcesRequest_BrokerId = &sTTxr
+var DescribeSharedResourcesRequest_MaxResults = &sGNeM
+var DescribeSharedResourcesRequest_NextToken = &s2e7T
+
+var DescribeSharedResourcesResponse = &sZnSf
+var DescribeSharedResourcesResponse_NextToken = &sGGiq
+var DescribeSharedResourcesResponse_SharedResources = &sg4Mt
+
+var DescribeUserRequest = &sfXMS
+var DescribeUserRequest_BrokerId = &sxe7u
+var DescribeUserRequest_Username = &sQbne
+
+var DescribeUserResponse = &sSh2r
+var DescribeUserResponse_BrokerId = &sFmz4
+var DescribeUserResponse_ConsoleAccess = &skBuU
+var DescribeUserResponse_Groups = &sllZu
+var DescribeUserResponse_Pending = &sjNnV
+var DescribeUserResponse_Username = &sJ8ZH
+var DescribeUserResponse_ReplicationUser = &sEkpQ
+
+var ListBrokersRequest = &srrYN
+var ListBrokersRequest_MaxResults = &sCBrO
+var ListBrokersRequest_NextToken = &sXdXH
+
+var ListBrokersResponse = &siyRo
+var ListBrokersResponse_BrokerSummaries = &suIeb
+var ListBrokersResponse_NextToken = &s2KAF
+
+var ListConfigurationRevisionsRequest = &sCOXx
+var ListConfigurationRevisionsRequest_ConfigurationId = &sDefF
+var ListConfigurationRevisionsRequest_MaxResults = &sZbDy
+var ListConfigurationRevisionsRequest_NextToken = &sg4po
+
+var ListConfigurationRevisionsResponse = &senGq
+var ListConfigurationRevisionsResponse_ConfigurationId = &sKapy
+var ListConfigurationRevisionsResponse_MaxResults = &sOKyz
+var ListConfigurationRevisionsResponse_NextToken = &skanC
+var ListConfigurationRevisionsResponse_Revisions = &sgbUK
+
+var ListConfigurationsRequest = &sgWPQ
+var ListConfigurationsRequest_MaxResults = &sKDU9
+var ListConfigurationsRequest_NextToken = &sZZ61
+
+var ListConfigurationsResponse = &swcWY
+var ListConfigurationsResponse_Configurations = &sSPxJ
+var ListConfigurationsResponse_MaxResults = &svaMN
+var ListConfigurationsResponse_NextToken = &scWPc
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ResourceArn = &szEI7
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_Tags = &sAtX6
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_BrokerId = &s7wAW
+var ListUsersRequest_MaxResults = &sCXLK
+var ListUsersRequest_NextToken = &sajtk
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_BrokerId = &seHNl
+var ListUsersResponse_MaxResults = &sBful
+var ListUsersResponse_NextToken = &sf8JU
+var ListUsersResponse_Users = &sXsaM
+
+var PromoteRequest = &sz2xY
+var PromoteRequest_BrokerId = &shnbL
+var PromoteRequest_Mode = &sSHB0
+
+var PromoteResponse = &sqJ6d
+var PromoteResponse_BrokerId = &sn5QO
+
+var RebootBrokerRequest = &s8oSL
+var RebootBrokerRequest_BrokerId = &sT6K5
+
+var RebootBrokerResponse = &s0l2p
+
+var UpdateBrokerRequest = &s3KwG
+var UpdateBrokerRequest_AuthenticationStrategy = &snYLK
+var UpdateBrokerRequest_AutoMinorVersionUpgrade = &s0dej
+var UpdateBrokerRequest_BrokerId = &s5FvV
+var UpdateBrokerRequest_Configuration = &sZBDk
+var UpdateBrokerRequest_EngineVersion = &suuUY
+var UpdateBrokerRequest_HostInstanceType = &sSs0T
+var UpdateBrokerRequest_LdapServerMetadata = &s9MC1
+var UpdateBrokerRequest_Logs = &sBQjs
+var UpdateBrokerRequest_MaintenanceWindowStartTime = &sWRMh
+var UpdateBrokerRequest_ResourceShareArns = &sscoL
+var UpdateBrokerRequest_SecurityGroups = &sgtgG
+var UpdateBrokerRequest_StorageSize = &s1MSf
+var UpdateBrokerRequest_DataReplicationMode = &s0HDz
+
+var UpdateBrokerResponse = &sNFbY
+var UpdateBrokerResponse_AuthenticationStrategy = &sXOpm
+var UpdateBrokerResponse_AutoMinorVersionUpgrade = &sb1Xb
+var UpdateBrokerResponse_BrokerId = &sfuyh
+var UpdateBrokerResponse_Configuration = &sxe6W
+var UpdateBrokerResponse_EngineVersion = &st7bJ
+var UpdateBrokerResponse_HostInstanceType = &soixp
+var UpdateBrokerResponse_LdapServerMetadata = &stV3C
+var UpdateBrokerResponse_Logs = &sA0cw
+var UpdateBrokerResponse_MaintenanceWindowStartTime = &sDzmS
+var UpdateBrokerResponse_ResourceShareArns = &sgiJG
+var UpdateBrokerResponse_SecurityGroups = &s9hUQ
+var UpdateBrokerResponse_DataReplicationMetadata = &sfN7i
+var UpdateBrokerResponse_DataReplicationMode = &sFksu
+var UpdateBrokerResponse_PendingDataReplicationMetadata = &sS0vf
+var UpdateBrokerResponse_PendingDataReplicationMode = &sbq10
+var UpdateBrokerResponse_StorageSize = &sxgQw
+
+var UpdateConfigurationRequest = &siLXw
+var UpdateConfigurationRequest_ConfigurationId = &ss1hW
+var UpdateConfigurationRequest_Data = &sUhgw
+var UpdateConfigurationRequest_Description = &syh5W
+
+var UpdateConfigurationResponse = &shx1H
+var UpdateConfigurationResponse_Arn = &sayZK
+var UpdateConfigurationResponse_Created = &sBXHm
+var UpdateConfigurationResponse_Id = &sWp9J
+var UpdateConfigurationResponse_LatestRevision = &saPQo
+var UpdateConfigurationResponse_Name = &sSNoz
+var UpdateConfigurationResponse_Warnings = &sNI3d
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_BrokerId = &sPo5q
+var UpdateUserRequest_ConsoleAccess = &s9Wz0
+var UpdateUserRequest_Groups = &stNtB
+var UpdateUserRequest_Password = &sP9DI
+var UpdateUserRequest_Username = &soKRg
+var UpdateUserRequest_ReplicationUser = &shOtV
+
+var UpdateUserResponse = &sfKX3
+
+var Mq = &smithy.ServiceSchema{Schema: &s8B0f, Version: "2017-11-27"}

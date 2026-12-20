@@ -5,13 +5,15 @@ package marketplacediscovery
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns available facet values for filtering listings, such as categories,
-// pricing models, fulfillment option types, publishers, and customer ratings. Each
-// facet value includes a count of matching listings.
+// Retrieves the available facet values for filtering listings, such as
+// categories, pricing models, fulfillment option types, publishers, and customer
+// ratings. Each facet value includes a count of matching listings.
 func (c *Client) SearchFacets(ctx context.Context, params *SearchFacetsInput, optFns ...func(*Options)) (*SearchFacetsOutput, error) {
 	if params == nil {
 		params = &SearchFacetsInput{}
@@ -29,28 +31,90 @@ func (c *Client) SearchFacets(ctx context.Context, params *SearchFacetsInput, op
 
 type SearchFacetsInput struct {
 
-	// A list of specific facet types to retrieve. If empty or null, all available
-	// facets are returned.
+	// The facet types to retrieve. If you omit this field or leave it empty, the
+	// service returns all available facets. The values for each facet type are as
+	// follows:
+	//
+	// AVERAGE_CUSTOMER_RATING Average customer ratings. To filter by rating, use
+	// MIN_AVERAGE_CUSTOMER_RATING and MAX_AVERAGE_CUSTOMER_RATING .
+	//
+	// CATEGORY Category identifiers.
+	//
+	// CERTIFICATES Certification identifiers, such as ISO_27001 or SOC2_TYPE_2 .
+	//
+	// DEPLOYED_ON_AWS The single value DEPLOYED_ON_AWS , for listings whose products
+	// are deployed on AWS infrastructure.
+	//
+	// FULFILLMENT_OPTION_TYPE Fulfillment option types, such as SAAS ,
+	// AMAZON_MACHINE_IMAGE , or CONTAINER .
+	//
+	// NUMBER_OF_PRODUCTS SINGLE_PRODUCT for single-product listings and MULTI_PRODUCT
+	// for multi-product solutions.
+	//
+	// PAYMENT_PROTOCOL PaymentProtocolType values, such as X402 .
+	//
+	// PRICING_MODEL Pricing models, such as BYOL or USAGE .
+	//
+	// PRICING_UNIT Pricing units, such as USERS , HOSTS , or REQUESTS .
+	//
+	// PUBLISHER Publisher identifiers.
+	//
+	// SELLER_ENGAGEMENT SellerEngagementType values, such as BUY_NOW or
+	// REQUEST_FOR_DEMO .
+	//
+	// SPECIALIZATION Specialization identifiers.
+	//
+	// SPECIALIZATION_CATEGORY Specialization category identifiers.
+	//
+	// TRUST_CENTER The single value HAS_TRUST_CENTER , for listings that have a trust
+	// center.
 	FacetTypes []types.SearchFacetType
 
-	// Filters to apply before retrieving facets. Multiple filters are combined with
-	// AND logic. Multiple values within the same filter are combined with OR logic.
+	// Filters to apply before retrieving facets. A result must match every filter.
+	// Within one filter, a result matches if it has any of the values.
 	Filters []types.SearchFilter
 
-	// A BCP 47 language tag or comma-separated priority list specifying the preferred
-	// locale for response content. See Locale for supported values, constraints,
-	// fallback behavior, and the default locale. If omitted, the service returns
-	// content in the default locale.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
 	Locale *string
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// The search query text to filter listings before retrieving facets.
 	SearchText *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SearchFacetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchFacetsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchFacetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FacetTypes != nil {
+		serializeFacetTypeList(s, schemas.SearchFacetsInput_facetTypes, v.FacetTypes)
+	}
+	if v.Filters != nil {
+		serializeSearchFilterList(s, schemas.SearchFacetsInput_filters, v.Filters)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.SearchFacetsInput_locale, *v.Locale)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchFacetsInput_nextToken, *v.NextToken)
+	}
+	if v.SearchText != nil {
+		s.WriteString(schemas.SearchFacetsInput_searchText, *v.SearchText)
+	}
 }
 
 type SearchFacetsOutput struct {
@@ -66,8 +130,11 @@ type SearchFacetsOutput struct {
 	// This member is required.
 	TotalResults *int64
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -76,13 +143,43 @@ type SearchFacetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchFacetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchFacetsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchFacetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ListingFacets != nil {
+		serializeTypeToFacetMap(s, schemas.SearchFacetsOutput_listingFacets, v.ListingFacets)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchFacetsOutput_nextToken, *v.NextToken)
+	}
+	if v.TotalResults != nil {
+		s.WriteInt64(schemas.SearchFacetsOutput_totalResults, *v.TotalResults)
+	}
+}
+func (v *SearchFacetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchFacetsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchFacetsOutput_listingFacets:
+			return deserializeTypeToFacetMap(d, schemas.SearchFacetsOutput_listingFacets, &v.ListingFacets)
+		case schemas.SearchFacetsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.SearchFacetsOutput_nextToken, v.NextToken)
+		case schemas.SearchFacetsOutput_totalResults:
+			v.TotalResults = new(int64)
+			return d.ReadInt64(schemas.SearchFacetsOutput_totalResults, v.TotalResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchFacetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSearchFacets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchFacets, schemas.SearchFacetsInput, schemas.SearchFacetsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSearchFacets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchFacets, schemas.SearchFacetsInput, schemas.SearchFacetsOutput), output: &SearchFacetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

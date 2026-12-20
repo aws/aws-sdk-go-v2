@@ -8,6 +8,7 @@ type AccessDeniedExceptionReason string
 const (
 	AccessDeniedExceptionReasonAccessDenied                       AccessDeniedExceptionReason = "ACCESS_DENIED"
 	AccessDeniedExceptionReasonIncompatibleBenefitAwsPartnerState AccessDeniedExceptionReason = "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"
+	AccessDeniedExceptionReasonIncompatiblePartnerState           AccessDeniedExceptionReason = "INCOMPATIBLE_PARTNER_STATE"
 )
 
 // Values returns all known values for AccessDeniedExceptionReason. Note that this
@@ -18,6 +19,7 @@ func (AccessDeniedExceptionReason) Values() []AccessDeniedExceptionReason {
 	return []AccessDeniedExceptionReason{
 		"ACCESS_DENIED",
 		"INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE",
+		"INCOMPATIBLE_PARTNER_STATE",
 	}
 }
 
@@ -42,6 +44,813 @@ func (AccessType) Values() []AccessType {
 	}
 }
 
+type AttachmentSource string
+
+// Enum values for AttachmentSource
+const (
+	AttachmentSourceAws     AttachmentSource = "AWS"
+	AttachmentSourcePartner AttachmentSource = "PARTNER"
+)
+
+// Values returns all known values for AttachmentSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AttachmentSource) Values() []AttachmentSource {
+	return []AttachmentSource{
+		"AWS",
+		"PARTNER",
+	}
+}
+
+type AwsEngagement string
+
+// Enum values for AwsEngagement
+const (
+	AwsEngagementEnabled  AwsEngagement = "ENABLED"
+	AwsEngagementDisabled AwsEngagement = "DISABLED"
+)
+
+// Values returns all known values for AwsEngagement. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AwsEngagement) Values() []AwsEngagement {
+	return []AwsEngagement{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type BusinessPlanAttachmentImportTaskStatus string
+
+// Enum values for BusinessPlanAttachmentImportTaskStatus
+const (
+	BusinessPlanAttachmentImportTaskStatusInProgress BusinessPlanAttachmentImportTaskStatus = "IN_PROGRESS"
+	BusinessPlanAttachmentImportTaskStatusSucceeded  BusinessPlanAttachmentImportTaskStatus = "SUCCEEDED"
+	BusinessPlanAttachmentImportTaskStatusFailed     BusinessPlanAttachmentImportTaskStatus = "FAILED"
+	BusinessPlanAttachmentImportTaskStatusCanceled   BusinessPlanAttachmentImportTaskStatus = "CANCELED"
+)
+
+// Values returns all known values for BusinessPlanAttachmentImportTaskStatus.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanAttachmentImportTaskStatus) Values() []BusinessPlanAttachmentImportTaskStatus {
+	return []BusinessPlanAttachmentImportTaskStatus{
+		"IN_PROGRESS",
+		"SUCCEEDED",
+		"FAILED",
+		"CANCELED",
+	}
+}
+
+type BusinessPlanHistoryAction string
+
+// Enum values for BusinessPlanHistoryAction
+const (
+	BusinessPlanHistoryActionCreate BusinessPlanHistoryAction = "CREATE"
+	BusinessPlanHistoryActionUpdate BusinessPlanHistoryAction = "UPDATE"
+	BusinessPlanHistoryActionDelete BusinessPlanHistoryAction = "DELETE"
+)
+
+// Values returns all known values for BusinessPlanHistoryAction. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanHistoryAction) Values() []BusinessPlanHistoryAction {
+	return []BusinessPlanHistoryAction{
+		"CREATE",
+		"UPDATE",
+		"DELETE",
+	}
+}
+
+type BusinessPlanHistoryChangeActor string
+
+// Enum values for BusinessPlanHistoryChangeActor
+const (
+	BusinessPlanHistoryChangeActorPartner BusinessPlanHistoryChangeActor = "PARTNER"
+	BusinessPlanHistoryChangeActorAws     BusinessPlanHistoryChangeActor = "AWS"
+)
+
+// Values returns all known values for BusinessPlanHistoryChangeActor. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanHistoryChangeActor) Values() []BusinessPlanHistoryChangeActor {
+	return []BusinessPlanHistoryChangeActor{
+		"PARTNER",
+		"AWS",
+	}
+}
+
+type BusinessPlanHistoryScope string
+
+// Enum values for BusinessPlanHistoryScope
+const (
+	BusinessPlanHistoryScopePlan BusinessPlanHistoryScope = "PLAN"
+	BusinessPlanHistoryScopeItem BusinessPlanHistoryScope = "ITEM"
+)
+
+// Values returns all known values for BusinessPlanHistoryScope. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanHistoryScope) Values() []BusinessPlanHistoryScope {
+	return []BusinessPlanHistoryScope{
+		"PLAN",
+		"ITEM",
+	}
+}
+
+type BusinessPlanItemStage string
+
+// Enum values for BusinessPlanItemStage
+const (
+	BusinessPlanItemStageBuild   BusinessPlanItemStage = "BUILD"
+	BusinessPlanItemStageMarket  BusinessPlanItemStage = "MARKET"
+	BusinessPlanItemStageSell    BusinessPlanItemStage = "SELL"
+	BusinessPlanItemStageOnboard BusinessPlanItemStage = "ONBOARD"
+)
+
+// Values returns all known values for BusinessPlanItemStage. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanItemStage) Values() []BusinessPlanItemStage {
+	return []BusinessPlanItemStage{
+		"BUILD",
+		"MARKET",
+		"SELL",
+		"ONBOARD",
+	}
+}
+
+type BusinessPlanItemStatus string
+
+// Enum values for BusinessPlanItemStatus
+const (
+	BusinessPlanItemStatusNotStarted  BusinessPlanItemStatus = "NOT_STARTED"
+	BusinessPlanItemStatusOnTrack     BusinessPlanItemStatus = "ON_TRACK"
+	BusinessPlanItemStatusAtRisk      BusinessPlanItemStatus = "AT_RISK"
+	BusinessPlanItemStatusDropped     BusinessPlanItemStatus = "DROPPED"
+	BusinessPlanItemStatusCompleted   BusinessPlanItemStatus = "COMPLETED"
+	BusinessPlanItemStatusMissed      BusinessPlanItemStatus = "MISSED"
+	BusinessPlanItemStatusNotComplete BusinessPlanItemStatus = "NOT_COMPLETE"
+)
+
+// Values returns all known values for BusinessPlanItemStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanItemStatus) Values() []BusinessPlanItemStatus {
+	return []BusinessPlanItemStatus{
+		"NOT_STARTED",
+		"ON_TRACK",
+		"AT_RISK",
+		"DROPPED",
+		"COMPLETED",
+		"MISSED",
+		"NOT_COMPLETE",
+	}
+}
+
+type BusinessPlanItemType string
+
+// Enum values for BusinessPlanItemType
+const (
+	BusinessPlanItemTypeGoal            BusinessPlanItemType = "GOAL"
+	BusinessPlanItemTypeKpi             BusinessPlanItemType = "KPI"
+	BusinessPlanItemTypeInitiative      BusinessPlanItemType = "INITIATIVE"
+	BusinessPlanItemTypeActivity        BusinessPlanItemType = "ACTIVITY"
+	BusinessPlanItemTypePartnershipGoal BusinessPlanItemType = "PARTNERSHIP_GOAL"
+	BusinessPlanItemTypeStrategicGoal   BusinessPlanItemType = "STRATEGIC_GOAL"
+)
+
+// Values returns all known values for BusinessPlanItemType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanItemType) Values() []BusinessPlanItemType {
+	return []BusinessPlanItemType{
+		"GOAL",
+		"KPI",
+		"INITIATIVE",
+		"ACTIVITY",
+		"PARTNERSHIP_GOAL",
+		"STRATEGIC_GOAL",
+	}
+}
+
+type BusinessPlanLocation string
+
+// Enum values for BusinessPlanLocation
+const (
+	BusinessPlanLocationGlobal                         BusinessPlanLocation = "GLOBAL"
+	BusinessPlanLocationAsiaPacificAndJapan            BusinessPlanLocation = "ASIA_PACIFIC_AND_JAPAN"
+	BusinessPlanLocationEuropeMiddleEastAndAfrica      BusinessPlanLocation = "EUROPE_MIDDLE_EAST_AND_AFRICA"
+	BusinessPlanLocationGreaterChina                   BusinessPlanLocation = "GREATER_CHINA"
+	BusinessPlanLocationLatinAmerica                   BusinessPlanLocation = "LATIN_AMERICA"
+	BusinessPlanLocationNorthAmerica                   BusinessPlanLocation = "NORTH_AMERICA"
+	BusinessPlanLocationAustraliaAndNewZealand         BusinessPlanLocation = "AUSTRALIA_AND_NEW_ZEALAND"
+	BusinessPlanLocationBrazilSubRegion                BusinessPlanLocation = "BRAZIL_SUB_REGION"
+	BusinessPlanLocationCanadaSubRegion                BusinessPlanLocation = "CANADA_SUB_REGION"
+	BusinessPlanLocationChinaMainlandAndHongKong       BusinessPlanLocation = "CHINA_MAINLAND_AND_HONG_KONG"
+	BusinessPlanLocationEuropeCentral                  BusinessPlanLocation = "EUROPE_CENTRAL"
+	BusinessPlanLocationEuropeNorth                    BusinessPlanLocation = "EUROPE_NORTH"
+	BusinessPlanLocationEuropeSouth                    BusinessPlanLocation = "EUROPE_SOUTH"
+	BusinessPlanLocationFranceSubRegion                BusinessPlanLocation = "FRANCE_SUB_REGION"
+	BusinessPlanLocationGermanySubRegion               BusinessPlanLocation = "GERMANY_SUB_REGION"
+	BusinessPlanLocationIndiaSubRegion                 BusinessPlanLocation = "INDIA_SUB_REGION"
+	BusinessPlanLocationIsraelSubRegion                BusinessPlanLocation = "ISRAEL_SUB_REGION"
+	BusinessPlanLocationJapanSubRegion                 BusinessPlanLocation = "JAPAN_SUB_REGION"
+	BusinessPlanLocationKoreaSubRegion                 BusinessPlanLocation = "KOREA_SUB_REGION"
+	BusinessPlanLocationMexicoSubRegion                BusinessPlanLocation = "MEXICO_SUB_REGION"
+	BusinessPlanLocationMiddleEastNorthAfricaAndTurkey BusinessPlanLocation = "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY"
+	BusinessPlanLocationNorthernLatinAmerica           BusinessPlanLocation = "NORTHERN_LATIN_AMERICA"
+	BusinessPlanLocationSoutheastAsia                  BusinessPlanLocation = "SOUTHEAST_ASIA"
+	BusinessPlanLocationSouthernLatinAmerica           BusinessPlanLocation = "SOUTHERN_LATIN_AMERICA"
+	BusinessPlanLocationSubSaharanAfrica               BusinessPlanLocation = "SUB_SAHARAN_AFRICA"
+	BusinessPlanLocationTaiwanSubRegion                BusinessPlanLocation = "TAIWAN_SUB_REGION"
+	BusinessPlanLocationUnitedKingdomAndIreland        BusinessPlanLocation = "UNITED_KINGDOM_AND_IRELAND"
+	BusinessPlanLocationUnitedStatesSubRegion          BusinessPlanLocation = "UNITED_STATES_SUB_REGION"
+	BusinessPlanLocationAd                             BusinessPlanLocation = "AD"
+	BusinessPlanLocationAe                             BusinessPlanLocation = "AE"
+	BusinessPlanLocationAf                             BusinessPlanLocation = "AF"
+	BusinessPlanLocationAg                             BusinessPlanLocation = "AG"
+	BusinessPlanLocationAi                             BusinessPlanLocation = "AI"
+	BusinessPlanLocationAl                             BusinessPlanLocation = "AL"
+	BusinessPlanLocationAm                             BusinessPlanLocation = "AM"
+	BusinessPlanLocationAo                             BusinessPlanLocation = "AO"
+	BusinessPlanLocationAq                             BusinessPlanLocation = "AQ"
+	BusinessPlanLocationAr                             BusinessPlanLocation = "AR"
+	BusinessPlanLocationAs                             BusinessPlanLocation = "AS"
+	BusinessPlanLocationAt                             BusinessPlanLocation = "AT"
+	BusinessPlanLocationAu                             BusinessPlanLocation = "AU"
+	BusinessPlanLocationAw                             BusinessPlanLocation = "AW"
+	BusinessPlanLocationAx                             BusinessPlanLocation = "AX"
+	BusinessPlanLocationAz                             BusinessPlanLocation = "AZ"
+	BusinessPlanLocationBa                             BusinessPlanLocation = "BA"
+	BusinessPlanLocationBb                             BusinessPlanLocation = "BB"
+	BusinessPlanLocationBd                             BusinessPlanLocation = "BD"
+	BusinessPlanLocationBe                             BusinessPlanLocation = "BE"
+	BusinessPlanLocationBf                             BusinessPlanLocation = "BF"
+	BusinessPlanLocationBg                             BusinessPlanLocation = "BG"
+	BusinessPlanLocationBh                             BusinessPlanLocation = "BH"
+	BusinessPlanLocationBi                             BusinessPlanLocation = "BI"
+	BusinessPlanLocationBj                             BusinessPlanLocation = "BJ"
+	BusinessPlanLocationBl                             BusinessPlanLocation = "BL"
+	BusinessPlanLocationBm                             BusinessPlanLocation = "BM"
+	BusinessPlanLocationBn                             BusinessPlanLocation = "BN"
+	BusinessPlanLocationBo                             BusinessPlanLocation = "BO"
+	BusinessPlanLocationBq                             BusinessPlanLocation = "BQ"
+	BusinessPlanLocationBr                             BusinessPlanLocation = "BR"
+	BusinessPlanLocationBs                             BusinessPlanLocation = "BS"
+	BusinessPlanLocationBt                             BusinessPlanLocation = "BT"
+	BusinessPlanLocationBv                             BusinessPlanLocation = "BV"
+	BusinessPlanLocationBw                             BusinessPlanLocation = "BW"
+	BusinessPlanLocationBy                             BusinessPlanLocation = "BY"
+	BusinessPlanLocationBz                             BusinessPlanLocation = "BZ"
+	BusinessPlanLocationCa                             BusinessPlanLocation = "CA"
+	BusinessPlanLocationCd                             BusinessPlanLocation = "CD"
+	BusinessPlanLocationCf                             BusinessPlanLocation = "CF"
+	BusinessPlanLocationCg                             BusinessPlanLocation = "CG"
+	BusinessPlanLocationCh                             BusinessPlanLocation = "CH"
+	BusinessPlanLocationCi                             BusinessPlanLocation = "CI"
+	BusinessPlanLocationCl                             BusinessPlanLocation = "CL"
+	BusinessPlanLocationCm                             BusinessPlanLocation = "CM"
+	BusinessPlanLocationCn                             BusinessPlanLocation = "CN"
+	BusinessPlanLocationCo                             BusinessPlanLocation = "CO"
+	BusinessPlanLocationCr                             BusinessPlanLocation = "CR"
+	BusinessPlanLocationCu                             BusinessPlanLocation = "CU"
+	BusinessPlanLocationCv                             BusinessPlanLocation = "CV"
+	BusinessPlanLocationCw                             BusinessPlanLocation = "CW"
+	BusinessPlanLocationCy                             BusinessPlanLocation = "CY"
+	BusinessPlanLocationCz                             BusinessPlanLocation = "CZ"
+	BusinessPlanLocationDe                             BusinessPlanLocation = "DE"
+	BusinessPlanLocationDj                             BusinessPlanLocation = "DJ"
+	BusinessPlanLocationDk                             BusinessPlanLocation = "DK"
+	BusinessPlanLocationDm                             BusinessPlanLocation = "DM"
+	BusinessPlanLocationDo                             BusinessPlanLocation = "DO"
+	BusinessPlanLocationDz                             BusinessPlanLocation = "DZ"
+	BusinessPlanLocationEc                             BusinessPlanLocation = "EC"
+	BusinessPlanLocationEe                             BusinessPlanLocation = "EE"
+	BusinessPlanLocationEg                             BusinessPlanLocation = "EG"
+	BusinessPlanLocationEh                             BusinessPlanLocation = "EH"
+	BusinessPlanLocationEr                             BusinessPlanLocation = "ER"
+	BusinessPlanLocationEs                             BusinessPlanLocation = "ES"
+	BusinessPlanLocationEt                             BusinessPlanLocation = "ET"
+	BusinessPlanLocationFi                             BusinessPlanLocation = "FI"
+	BusinessPlanLocationFj                             BusinessPlanLocation = "FJ"
+	BusinessPlanLocationFk                             BusinessPlanLocation = "FK"
+	BusinessPlanLocationFm                             BusinessPlanLocation = "FM"
+	BusinessPlanLocationFo                             BusinessPlanLocation = "FO"
+	BusinessPlanLocationFr                             BusinessPlanLocation = "FR"
+	BusinessPlanLocationGa                             BusinessPlanLocation = "GA"
+	BusinessPlanLocationGb                             BusinessPlanLocation = "GB"
+	BusinessPlanLocationGd                             BusinessPlanLocation = "GD"
+	BusinessPlanLocationGe                             BusinessPlanLocation = "GE"
+	BusinessPlanLocationGf                             BusinessPlanLocation = "GF"
+	BusinessPlanLocationGg                             BusinessPlanLocation = "GG"
+	BusinessPlanLocationGh                             BusinessPlanLocation = "GH"
+	BusinessPlanLocationGi                             BusinessPlanLocation = "GI"
+	BusinessPlanLocationGl                             BusinessPlanLocation = "GL"
+	BusinessPlanLocationGm                             BusinessPlanLocation = "GM"
+	BusinessPlanLocationGn                             BusinessPlanLocation = "GN"
+	BusinessPlanLocationGp                             BusinessPlanLocation = "GP"
+	BusinessPlanLocationGq                             BusinessPlanLocation = "GQ"
+	BusinessPlanLocationGr                             BusinessPlanLocation = "GR"
+	BusinessPlanLocationGs                             BusinessPlanLocation = "GS"
+	BusinessPlanLocationGt                             BusinessPlanLocation = "GT"
+	BusinessPlanLocationGu                             BusinessPlanLocation = "GU"
+	BusinessPlanLocationGw                             BusinessPlanLocation = "GW"
+	BusinessPlanLocationGy                             BusinessPlanLocation = "GY"
+	BusinessPlanLocationHk                             BusinessPlanLocation = "HK"
+	BusinessPlanLocationHn                             BusinessPlanLocation = "HN"
+	BusinessPlanLocationHr                             BusinessPlanLocation = "HR"
+	BusinessPlanLocationHt                             BusinessPlanLocation = "HT"
+	BusinessPlanLocationHu                             BusinessPlanLocation = "HU"
+	BusinessPlanLocationId                             BusinessPlanLocation = "ID"
+	BusinessPlanLocationIe                             BusinessPlanLocation = "IE"
+	BusinessPlanLocationIl                             BusinessPlanLocation = "IL"
+	BusinessPlanLocationIm                             BusinessPlanLocation = "IM"
+	BusinessPlanLocationIn                             BusinessPlanLocation = "IN"
+	BusinessPlanLocationIo                             BusinessPlanLocation = "IO"
+	BusinessPlanLocationIq                             BusinessPlanLocation = "IQ"
+	BusinessPlanLocationIr                             BusinessPlanLocation = "IR"
+	BusinessPlanLocationIs                             BusinessPlanLocation = "IS"
+	BusinessPlanLocationIt                             BusinessPlanLocation = "IT"
+	BusinessPlanLocationJe                             BusinessPlanLocation = "JE"
+	BusinessPlanLocationJm                             BusinessPlanLocation = "JM"
+	BusinessPlanLocationJo                             BusinessPlanLocation = "JO"
+	BusinessPlanLocationJp                             BusinessPlanLocation = "JP"
+	BusinessPlanLocationKe                             BusinessPlanLocation = "KE"
+	BusinessPlanLocationKg                             BusinessPlanLocation = "KG"
+	BusinessPlanLocationKh                             BusinessPlanLocation = "KH"
+	BusinessPlanLocationKi                             BusinessPlanLocation = "KI"
+	BusinessPlanLocationKm                             BusinessPlanLocation = "KM"
+	BusinessPlanLocationKn                             BusinessPlanLocation = "KN"
+	BusinessPlanLocationKr                             BusinessPlanLocation = "KR"
+	BusinessPlanLocationKw                             BusinessPlanLocation = "KW"
+	BusinessPlanLocationKy                             BusinessPlanLocation = "KY"
+	BusinessPlanLocationKz                             BusinessPlanLocation = "KZ"
+	BusinessPlanLocationLa                             BusinessPlanLocation = "LA"
+	BusinessPlanLocationLb                             BusinessPlanLocation = "LB"
+	BusinessPlanLocationLc                             BusinessPlanLocation = "LC"
+	BusinessPlanLocationLi                             BusinessPlanLocation = "LI"
+	BusinessPlanLocationLk                             BusinessPlanLocation = "LK"
+	BusinessPlanLocationLr                             BusinessPlanLocation = "LR"
+	BusinessPlanLocationLs                             BusinessPlanLocation = "LS"
+	BusinessPlanLocationLt                             BusinessPlanLocation = "LT"
+	BusinessPlanLocationLu                             BusinessPlanLocation = "LU"
+	BusinessPlanLocationLv                             BusinessPlanLocation = "LV"
+	BusinessPlanLocationLy                             BusinessPlanLocation = "LY"
+	BusinessPlanLocationMa                             BusinessPlanLocation = "MA"
+	BusinessPlanLocationMc                             BusinessPlanLocation = "MC"
+	BusinessPlanLocationMd                             BusinessPlanLocation = "MD"
+	BusinessPlanLocationMe                             BusinessPlanLocation = "ME"
+	BusinessPlanLocationMf                             BusinessPlanLocation = "MF"
+	BusinessPlanLocationMg                             BusinessPlanLocation = "MG"
+	BusinessPlanLocationMh                             BusinessPlanLocation = "MH"
+	BusinessPlanLocationMk                             BusinessPlanLocation = "MK"
+	BusinessPlanLocationMl                             BusinessPlanLocation = "ML"
+	BusinessPlanLocationMm                             BusinessPlanLocation = "MM"
+	BusinessPlanLocationMn                             BusinessPlanLocation = "MN"
+	BusinessPlanLocationMo                             BusinessPlanLocation = "MO"
+	BusinessPlanLocationMp                             BusinessPlanLocation = "MP"
+	BusinessPlanLocationMq                             BusinessPlanLocation = "MQ"
+	BusinessPlanLocationMr                             BusinessPlanLocation = "MR"
+	BusinessPlanLocationMs                             BusinessPlanLocation = "MS"
+	BusinessPlanLocationMt                             BusinessPlanLocation = "MT"
+	BusinessPlanLocationMu                             BusinessPlanLocation = "MU"
+	BusinessPlanLocationMv                             BusinessPlanLocation = "MV"
+	BusinessPlanLocationMw                             BusinessPlanLocation = "MW"
+	BusinessPlanLocationMx                             BusinessPlanLocation = "MX"
+	BusinessPlanLocationMy                             BusinessPlanLocation = "MY"
+	BusinessPlanLocationMz                             BusinessPlanLocation = "MZ"
+	BusinessPlanLocationNa                             BusinessPlanLocation = "NA"
+	BusinessPlanLocationNc                             BusinessPlanLocation = "NC"
+	BusinessPlanLocationNe                             BusinessPlanLocation = "NE"
+	BusinessPlanLocationNf                             BusinessPlanLocation = "NF"
+	BusinessPlanLocationNg                             BusinessPlanLocation = "NG"
+	BusinessPlanLocationNi                             BusinessPlanLocation = "NI"
+	BusinessPlanLocationNl                             BusinessPlanLocation = "NL"
+	BusinessPlanLocationNo                             BusinessPlanLocation = "NO"
+	BusinessPlanLocationNp                             BusinessPlanLocation = "NP"
+	BusinessPlanLocationNr                             BusinessPlanLocation = "NR"
+	BusinessPlanLocationNu                             BusinessPlanLocation = "NU"
+	BusinessPlanLocationNz                             BusinessPlanLocation = "NZ"
+	BusinessPlanLocationOm                             BusinessPlanLocation = "OM"
+	BusinessPlanLocationPa                             BusinessPlanLocation = "PA"
+	BusinessPlanLocationPe                             BusinessPlanLocation = "PE"
+	BusinessPlanLocationPf                             BusinessPlanLocation = "PF"
+	BusinessPlanLocationPg                             BusinessPlanLocation = "PG"
+	BusinessPlanLocationPh                             BusinessPlanLocation = "PH"
+	BusinessPlanLocationPk                             BusinessPlanLocation = "PK"
+	BusinessPlanLocationPl                             BusinessPlanLocation = "PL"
+	BusinessPlanLocationPm                             BusinessPlanLocation = "PM"
+	BusinessPlanLocationPn                             BusinessPlanLocation = "PN"
+	BusinessPlanLocationPr                             BusinessPlanLocation = "PR"
+	BusinessPlanLocationPs                             BusinessPlanLocation = "PS"
+	BusinessPlanLocationPt                             BusinessPlanLocation = "PT"
+	BusinessPlanLocationPw                             BusinessPlanLocation = "PW"
+	BusinessPlanLocationPy                             BusinessPlanLocation = "PY"
+	BusinessPlanLocationQa                             BusinessPlanLocation = "QA"
+	BusinessPlanLocationRe                             BusinessPlanLocation = "RE"
+	BusinessPlanLocationRo                             BusinessPlanLocation = "RO"
+	BusinessPlanLocationRs                             BusinessPlanLocation = "RS"
+	BusinessPlanLocationRu                             BusinessPlanLocation = "RU"
+	BusinessPlanLocationRw                             BusinessPlanLocation = "RW"
+	BusinessPlanLocationSa                             BusinessPlanLocation = "SA"
+	BusinessPlanLocationSb                             BusinessPlanLocation = "SB"
+	BusinessPlanLocationSc                             BusinessPlanLocation = "SC"
+	BusinessPlanLocationSd                             BusinessPlanLocation = "SD"
+	BusinessPlanLocationSe                             BusinessPlanLocation = "SE"
+	BusinessPlanLocationSg                             BusinessPlanLocation = "SG"
+	BusinessPlanLocationSh                             BusinessPlanLocation = "SH"
+	BusinessPlanLocationSi                             BusinessPlanLocation = "SI"
+	BusinessPlanLocationSk                             BusinessPlanLocation = "SK"
+	BusinessPlanLocationSl                             BusinessPlanLocation = "SL"
+	BusinessPlanLocationSm                             BusinessPlanLocation = "SM"
+	BusinessPlanLocationSn                             BusinessPlanLocation = "SN"
+	BusinessPlanLocationSo                             BusinessPlanLocation = "SO"
+	BusinessPlanLocationSr                             BusinessPlanLocation = "SR"
+	BusinessPlanLocationSs                             BusinessPlanLocation = "SS"
+	BusinessPlanLocationSt                             BusinessPlanLocation = "ST"
+	BusinessPlanLocationSv                             BusinessPlanLocation = "SV"
+	BusinessPlanLocationSx                             BusinessPlanLocation = "SX"
+	BusinessPlanLocationSy                             BusinessPlanLocation = "SY"
+	BusinessPlanLocationSz                             BusinessPlanLocation = "SZ"
+	BusinessPlanLocationTc                             BusinessPlanLocation = "TC"
+	BusinessPlanLocationTd                             BusinessPlanLocation = "TD"
+	BusinessPlanLocationTf                             BusinessPlanLocation = "TF"
+	BusinessPlanLocationTg                             BusinessPlanLocation = "TG"
+	BusinessPlanLocationTh                             BusinessPlanLocation = "TH"
+	BusinessPlanLocationTj                             BusinessPlanLocation = "TJ"
+	BusinessPlanLocationTk                             BusinessPlanLocation = "TK"
+	BusinessPlanLocationTl                             BusinessPlanLocation = "TL"
+	BusinessPlanLocationTm                             BusinessPlanLocation = "TM"
+	BusinessPlanLocationTn                             BusinessPlanLocation = "TN"
+	BusinessPlanLocationTo                             BusinessPlanLocation = "TO"
+	BusinessPlanLocationTr                             BusinessPlanLocation = "TR"
+	BusinessPlanLocationTt                             BusinessPlanLocation = "TT"
+	BusinessPlanLocationTv                             BusinessPlanLocation = "TV"
+	BusinessPlanLocationTw                             BusinessPlanLocation = "TW"
+	BusinessPlanLocationTz                             BusinessPlanLocation = "TZ"
+	BusinessPlanLocationUa                             BusinessPlanLocation = "UA"
+	BusinessPlanLocationUg                             BusinessPlanLocation = "UG"
+	BusinessPlanLocationUm                             BusinessPlanLocation = "UM"
+	BusinessPlanLocationUs                             BusinessPlanLocation = "US"
+	BusinessPlanLocationUy                             BusinessPlanLocation = "UY"
+	BusinessPlanLocationUz                             BusinessPlanLocation = "UZ"
+	BusinessPlanLocationVa                             BusinessPlanLocation = "VA"
+	BusinessPlanLocationVc                             BusinessPlanLocation = "VC"
+	BusinessPlanLocationVe                             BusinessPlanLocation = "VE"
+	BusinessPlanLocationVg                             BusinessPlanLocation = "VG"
+	BusinessPlanLocationVi                             BusinessPlanLocation = "VI"
+	BusinessPlanLocationVn                             BusinessPlanLocation = "VN"
+	BusinessPlanLocationVu                             BusinessPlanLocation = "VU"
+	BusinessPlanLocationWf                             BusinessPlanLocation = "WF"
+	BusinessPlanLocationXk                             BusinessPlanLocation = "XK"
+	BusinessPlanLocationYe                             BusinessPlanLocation = "YE"
+	BusinessPlanLocationYt                             BusinessPlanLocation = "YT"
+	BusinessPlanLocationZa                             BusinessPlanLocation = "ZA"
+	BusinessPlanLocationZm                             BusinessPlanLocation = "ZM"
+	BusinessPlanLocationZw                             BusinessPlanLocation = "ZW"
+)
+
+// Values returns all known values for BusinessPlanLocation. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanLocation) Values() []BusinessPlanLocation {
+	return []BusinessPlanLocation{
+		"GLOBAL",
+		"ASIA_PACIFIC_AND_JAPAN",
+		"EUROPE_MIDDLE_EAST_AND_AFRICA",
+		"GREATER_CHINA",
+		"LATIN_AMERICA",
+		"NORTH_AMERICA",
+		"AUSTRALIA_AND_NEW_ZEALAND",
+		"BRAZIL_SUB_REGION",
+		"CANADA_SUB_REGION",
+		"CHINA_MAINLAND_AND_HONG_KONG",
+		"EUROPE_CENTRAL",
+		"EUROPE_NORTH",
+		"EUROPE_SOUTH",
+		"FRANCE_SUB_REGION",
+		"GERMANY_SUB_REGION",
+		"INDIA_SUB_REGION",
+		"ISRAEL_SUB_REGION",
+		"JAPAN_SUB_REGION",
+		"KOREA_SUB_REGION",
+		"MEXICO_SUB_REGION",
+		"MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY",
+		"NORTHERN_LATIN_AMERICA",
+		"SOUTHEAST_ASIA",
+		"SOUTHERN_LATIN_AMERICA",
+		"SUB_SAHARAN_AFRICA",
+		"TAIWAN_SUB_REGION",
+		"UNITED_KINGDOM_AND_IRELAND",
+		"UNITED_STATES_SUB_REGION",
+		"AD",
+		"AE",
+		"AF",
+		"AG",
+		"AI",
+		"AL",
+		"AM",
+		"AO",
+		"AQ",
+		"AR",
+		"AS",
+		"AT",
+		"AU",
+		"AW",
+		"AX",
+		"AZ",
+		"BA",
+		"BB",
+		"BD",
+		"BE",
+		"BF",
+		"BG",
+		"BH",
+		"BI",
+		"BJ",
+		"BL",
+		"BM",
+		"BN",
+		"BO",
+		"BQ",
+		"BR",
+		"BS",
+		"BT",
+		"BV",
+		"BW",
+		"BY",
+		"BZ",
+		"CA",
+		"CD",
+		"CF",
+		"CG",
+		"CH",
+		"CI",
+		"CL",
+		"CM",
+		"CN",
+		"CO",
+		"CR",
+		"CU",
+		"CV",
+		"CW",
+		"CY",
+		"CZ",
+		"DE",
+		"DJ",
+		"DK",
+		"DM",
+		"DO",
+		"DZ",
+		"EC",
+		"EE",
+		"EG",
+		"EH",
+		"ER",
+		"ES",
+		"ET",
+		"FI",
+		"FJ",
+		"FK",
+		"FM",
+		"FO",
+		"FR",
+		"GA",
+		"GB",
+		"GD",
+		"GE",
+		"GF",
+		"GG",
+		"GH",
+		"GI",
+		"GL",
+		"GM",
+		"GN",
+		"GP",
+		"GQ",
+		"GR",
+		"GS",
+		"GT",
+		"GU",
+		"GW",
+		"GY",
+		"HK",
+		"HN",
+		"HR",
+		"HT",
+		"HU",
+		"ID",
+		"IE",
+		"IL",
+		"IM",
+		"IN",
+		"IO",
+		"IQ",
+		"IR",
+		"IS",
+		"IT",
+		"JE",
+		"JM",
+		"JO",
+		"JP",
+		"KE",
+		"KG",
+		"KH",
+		"KI",
+		"KM",
+		"KN",
+		"KR",
+		"KW",
+		"KY",
+		"KZ",
+		"LA",
+		"LB",
+		"LC",
+		"LI",
+		"LK",
+		"LR",
+		"LS",
+		"LT",
+		"LU",
+		"LV",
+		"LY",
+		"MA",
+		"MC",
+		"MD",
+		"ME",
+		"MF",
+		"MG",
+		"MH",
+		"MK",
+		"ML",
+		"MM",
+		"MN",
+		"MO",
+		"MP",
+		"MQ",
+		"MR",
+		"MS",
+		"MT",
+		"MU",
+		"MV",
+		"MW",
+		"MX",
+		"MY",
+		"MZ",
+		"NA",
+		"NC",
+		"NE",
+		"NF",
+		"NG",
+		"NI",
+		"NL",
+		"NO",
+		"NP",
+		"NR",
+		"NU",
+		"NZ",
+		"OM",
+		"PA",
+		"PE",
+		"PF",
+		"PG",
+		"PH",
+		"PK",
+		"PL",
+		"PM",
+		"PN",
+		"PR",
+		"PS",
+		"PT",
+		"PW",
+		"PY",
+		"QA",
+		"RE",
+		"RO",
+		"RS",
+		"RU",
+		"RW",
+		"SA",
+		"SB",
+		"SC",
+		"SD",
+		"SE",
+		"SG",
+		"SH",
+		"SI",
+		"SK",
+		"SL",
+		"SM",
+		"SN",
+		"SO",
+		"SR",
+		"SS",
+		"ST",
+		"SV",
+		"SX",
+		"SY",
+		"SZ",
+		"TC",
+		"TD",
+		"TF",
+		"TG",
+		"TH",
+		"TJ",
+		"TK",
+		"TL",
+		"TM",
+		"TN",
+		"TO",
+		"TR",
+		"TT",
+		"TV",
+		"TW",
+		"TZ",
+		"UA",
+		"UG",
+		"UM",
+		"US",
+		"UY",
+		"UZ",
+		"VA",
+		"VC",
+		"VE",
+		"VG",
+		"VI",
+		"VN",
+		"VU",
+		"WF",
+		"XK",
+		"YE",
+		"YT",
+		"ZA",
+		"ZM",
+		"ZW",
+	}
+}
+
+type BusinessPlanStatus string
+
+// Enum values for BusinessPlanStatus
+const (
+	BusinessPlanStatusDraft     BusinessPlanStatus = "DRAFT"
+	BusinessPlanStatusActive    BusinessPlanStatus = "ACTIVE"
+	BusinessPlanStatusCanceled  BusinessPlanStatus = "CANCELED"
+	BusinessPlanStatusCompleted BusinessPlanStatus = "COMPLETED"
+	BusinessPlanStatusInReview  BusinessPlanStatus = "IN_REVIEW"
+)
+
+// Values returns all known values for BusinessPlanStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanStatus) Values() []BusinessPlanStatus {
+	return []BusinessPlanStatus{
+		"DRAFT",
+		"ACTIVE",
+		"CANCELED",
+		"COMPLETED",
+		"IN_REVIEW",
+	}
+}
+
+type BusinessPlanSubmissionTaskStatus string
+
+// Enum values for BusinessPlanSubmissionTaskStatus
+const (
+	BusinessPlanSubmissionTaskStatusInProgress BusinessPlanSubmissionTaskStatus = "IN_PROGRESS"
+	BusinessPlanSubmissionTaskStatusSucceeded  BusinessPlanSubmissionTaskStatus = "SUCCEEDED"
+	BusinessPlanSubmissionTaskStatusFailed     BusinessPlanSubmissionTaskStatus = "FAILED"
+	BusinessPlanSubmissionTaskStatusCanceled   BusinessPlanSubmissionTaskStatus = "CANCELED"
+)
+
+// Values returns all known values for BusinessPlanSubmissionTaskStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BusinessPlanSubmissionTaskStatus) Values() []BusinessPlanSubmissionTaskStatus {
+	return []BusinessPlanSubmissionTaskStatus{
+		"IN_PROGRESS",
+		"SUCCEEDED",
+		"FAILED",
+		"CANCELED",
+	}
+}
+
 type BusinessValidationCode string
 
 // Enum values for BusinessValidationCode
@@ -60,6 +869,19 @@ const (
 	BusinessValidationCodeQualificationsAssociationLimitExceeded  BusinessValidationCode = "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED"
 	BusinessValidationCodeQualificationsAssociationNotFound       BusinessValidationCode = "QUALIFICATIONS_ASSOCIATION_NOT_FOUND"
 	BusinessValidationCodeQualificationsAssociationExists         BusinessValidationCode = "QUALIFICATIONS_ASSOCIATION_EXISTS"
+	BusinessValidationCodeIncompatibleSubsidiaryAuthorization     BusinessValidationCode = "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION"
+	BusinessValidationCodeIncompatibleBusinessPlanDate            BusinessValidationCode = "INCOMPATIBLE_BUSINESS_PLAN_DATE"
+	BusinessValidationCodeInvalidValue                            BusinessValidationCode = "INVALID_VALUE"
+	BusinessValidationCodeIncompatibleCatalog                     BusinessValidationCode = "INCOMPATIBLE_CATALOG"
+	BusinessValidationCodeIncompatibleLocation                    BusinessValidationCode = "INCOMPATIBLE_LOCATION"
+	BusinessValidationCodeIncompatibleBusinessPlanParentItem      BusinessValidationCode = "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM"
+	BusinessValidationCodeIncompatibleBusinessPlanLinkedItem      BusinessValidationCode = "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"
+	BusinessValidationCodeIncompatibleBusinessPlanItem            BusinessValidationCode = "INCOMPATIBLE_BUSINESS_PLAN_ITEM"
+	BusinessValidationCodeIncompatibleAssociationResource         BusinessValidationCode = "INCOMPATIBLE_ASSOCIATION_RESOURCE"
+	BusinessValidationCodeIncompatibleAnalysisDocument            BusinessValidationCode = "INCOMPATIBLE_ANALYSIS_DOCUMENT"
+	BusinessValidationCodeIncompatibleBusinessPlanAssociation     BusinessValidationCode = "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION"
+	BusinessValidationCodeInternalProcessingError                 BusinessValidationCode = "INTERNAL_PROCESSING_ERROR"
+	BusinessValidationCodeReworkNeeded                            BusinessValidationCode = "REWORK_NEEDED"
 )
 
 // Values returns all known values for BusinessValidationCode. Note that this can
@@ -82,6 +904,38 @@ func (BusinessValidationCode) Values() []BusinessValidationCode {
 		"QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED",
 		"QUALIFICATIONS_ASSOCIATION_NOT_FOUND",
 		"QUALIFICATIONS_ASSOCIATION_EXISTS",
+		"INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION",
+		"INCOMPATIBLE_BUSINESS_PLAN_DATE",
+		"INVALID_VALUE",
+		"INCOMPATIBLE_CATALOG",
+		"INCOMPATIBLE_LOCATION",
+		"INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM",
+		"INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+		"INCOMPATIBLE_BUSINESS_PLAN_ITEM",
+		"INCOMPATIBLE_ASSOCIATION_RESOURCE",
+		"INCOMPATIBLE_ANALYSIS_DOCUMENT",
+		"INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION",
+		"INTERNAL_PROCESSING_ERROR",
+		"REWORK_NEEDED",
+	}
+}
+
+type CompletionStatus string
+
+// Enum values for CompletionStatus
+const (
+	CompletionStatusCompleted  CompletionStatus = "COMPLETED"
+	CompletionStatusDidNotMeet CompletionStatus = "DID_NOT_MEET"
+)
+
+// Values returns all known values for CompletionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompletionStatus) Values() []CompletionStatus {
+	return []CompletionStatus{
+		"COMPLETED",
+		"DID_NOT_MEET",
 	}
 }
 
@@ -102,6 +956,11 @@ const (
 	ConflictExceptionReasonAccountAlreadyVerified                         ConflictExceptionReason = "ACCOUNT_ALREADY_VERIFIED"
 	ConflictExceptionReasonVerificationAlreadyInProgress                  ConflictExceptionReason = "VERIFICATION_ALREADY_IN_PROGRESS"
 	ConflictExceptionReasonIncompatibleQualificationsAssociationTaskState ConflictExceptionReason = "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE"
+	ConflictExceptionReasonDuplicateMetricName                            ConflictExceptionReason = "DUPLICATE_METRIC_NAME"
+	ConflictExceptionReasonIncompatibleTaskState                          ConflictExceptionReason = "INCOMPATIBLE_TASK_STATE"
+	ConflictExceptionReasonDuplicateBusinessPlanName                      ConflictExceptionReason = "DUPLICATE_BUSINESS_PLAN_NAME"
+	ConflictExceptionReasonIncompatibleBusinessPlanState                  ConflictExceptionReason = "INCOMPATIBLE_BUSINESS_PLAN_STATE"
+	ConflictExceptionReasonIncompatibleBusinessPlanLinkedItem             ConflictExceptionReason = "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"
 )
 
 // Values returns all known values for ConflictExceptionReason. Note that this can
@@ -123,6 +982,11 @@ func (ConflictExceptionReason) Values() []ConflictExceptionReason {
 		"ACCOUNT_ALREADY_VERIFIED",
 		"VERIFICATION_ALREADY_IN_PROGRESS",
 		"INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE",
+		"DUPLICATE_METRIC_NAME",
+		"INCOMPATIBLE_TASK_STATE",
+		"DUPLICATE_BUSINESS_PLAN_NAME",
+		"INCOMPATIBLE_BUSINESS_PLAN_STATE",
+		"INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
 	}
 }
 
@@ -175,6 +1039,7 @@ const (
 	FieldValidationCodeTooManyValues        FieldValidationCode = "TOO_MANY_VALUES"
 	FieldValidationCodeActionNotPermitted   FieldValidationCode = "ACTION_NOT_PERMITTED"
 	FieldValidationCodeInvalidEnumValue     FieldValidationCode = "INVALID_ENUM_VALUE"
+	FieldValidationCodeInvalidDateRange     FieldValidationCode = "INVALID_DATE_RANGE"
 )
 
 // Values returns all known values for FieldValidationCode. Note that this can be
@@ -190,6 +1055,7 @@ func (FieldValidationCode) Values() []FieldValidationCode {
 		"TOO_MANY_VALUES",
 		"ACTION_NOT_PERMITTED",
 		"INVALID_ENUM_VALUE",
+		"INVALID_DATE_RANGE",
 	}
 }
 
@@ -504,6 +1370,11 @@ const (
 	ResourceNotFoundExceptionReasonVerificationNotFound                     ResourceNotFoundExceptionReason = "VERIFICATION_NOT_FOUND"
 	ResourceNotFoundExceptionReasonQualificationsAssociationTaskNotFound    ResourceNotFoundExceptionReason = "QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND"
 	ResourceNotFoundExceptionReasonQualificationsDisassociationTaskNotFound ResourceNotFoundExceptionReason = "QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND"
+	ResourceNotFoundExceptionReasonBusinessPlanNotFound                     ResourceNotFoundExceptionReason = "BUSINESS_PLAN_NOT_FOUND"
+	ResourceNotFoundExceptionReasonBusinessPlanItemNotFound                 ResourceNotFoundExceptionReason = "BUSINESS_PLAN_ITEM_NOT_FOUND"
+	ResourceNotFoundExceptionReasonBusinessPlanAttachmentNotFound           ResourceNotFoundExceptionReason = "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND"
+	ResourceNotFoundExceptionReasonBusinessPlanSubmissionTaskNotFound       ResourceNotFoundExceptionReason = "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND"
+	ResourceNotFoundExceptionReasonBusinessPlanAttachmentImportTaskNotFound ResourceNotFoundExceptionReason = "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND"
 )
 
 // Values returns all known values for ResourceNotFoundExceptionReason. Note that
@@ -524,6 +1395,11 @@ func (ResourceNotFoundExceptionReason) Values() []ResourceNotFoundExceptionReaso
 		"VERIFICATION_NOT_FOUND",
 		"QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND",
 		"QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND",
+		"BUSINESS_PLAN_NOT_FOUND",
+		"BUSINESS_PLAN_ITEM_NOT_FOUND",
+		"BUSINESS_PLAN_ATTACHMENT_NOT_FOUND",
+		"BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND",
+		"BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND",
 	}
 }
 
@@ -538,6 +1414,9 @@ const (
 	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfOpenConnectionInvitation      ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION"
 	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfProfileUpdatePerDay           ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY"
 	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfProfileVisibilityUpdatePerDay ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY"
+	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfItemPerBusinessPlan           ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN"
+	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfAttachmentPerBusinessPlan     ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN"
+	ServiceQuotaExceededExceptionReasonLimitExceededNumberOfBusinessPlanPerYear           ServiceQuotaExceededExceptionReason = "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR"
 )
 
 // Values returns all known values for ServiceQuotaExceededExceptionReason. Note
@@ -554,6 +1433,9 @@ func (ServiceQuotaExceededExceptionReason) Values() []ServiceQuotaExceededExcept
 		"LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION",
 		"LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY",
 		"LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY",
+		"LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN",
+		"LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN",
+		"LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR",
 	}
 }
 

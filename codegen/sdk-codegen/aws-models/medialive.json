@@ -300,10 +300,10 @@
             "type": "structure",
             "members": {
                 "EmbeddingFrequency": {
-                    "target": "com.amazonaws.medialive#__doubleMin250Max5000",
+                    "target": "com.amazonaws.medialive#__double",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "The frequency with which watermarks will be embedded, in milliseconds.",
+                        "smithy.api#documentation": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP.",
                         "smithy.api#jsonName": "embeddingFrequency",
                         "smithy.api#required": {}
                     }
@@ -312,7 +312,7 @@
                     "target": "com.amazonaws.medialive#__doubleMinNegative1Max5",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "The number of frames after scene-cut to embed the watermark.",
+                        "smithy.api#documentation": "The number of frames after scene-cut to embed the watermark.\nSet to -1 to disable watermarking by scene-cut detection.",
                         "smithy.api#jsonName": "sceneCut",
                         "smithy.api#required": {}
                     }
@@ -325,10 +325,56 @@
                         "smithy.api#jsonName": "targetPsnr",
                         "smithy.api#required": {}
                     }
+                },
+                "FrequencyMode": {
+                    "target": "com.amazonaws.medialive#AbWatermarkingFrequencyMode",
+                    "traits": {
+                        "smithy.api#documentation": "The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.\n'none' - Periodic watermarking is disabled\n'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked\n'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.\n'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.",
+                        "smithy.api#jsonName": "frequencyMode"
+                    }
+                },
+                "InitialOffset": {
+                    "target": "com.amazonaws.medialive#__integerMinNegative1",
+                    "traits": {
+                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences.",
+                        "smithy.api#jsonName": "initialOffset"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The vendor-specified custom profile options"
+                "smithy.api#documentation": "Choose this profile when watermark robustness and detectability are your top priority. Provides direct control over embedding strength (PSNR) and frequency."
+            }
+        },
+        "com.amazonaws.medialive#AbWatermarkingFrequencyMode": {
+            "type": "enum",
+            "members": {
+                "FRAMES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FRAMES"
+                    }
+                },
+                "MILLISECONDS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MILLISECONDS"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NONE"
+                    }
+                },
+                "PERIODICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PERIODICAL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The frequency mode for watermark embedding.\nControls how embedding_frequency and initial_offset parameters are interpreted."
             }
         },
         "com.amazonaws.medialive#AbWatermarkingProfile": {
@@ -369,10 +415,118 @@
                     "traits": {
                         "smithy.api#enumValue": "ROBUST"
                     }
+                },
+                "VMASK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VMASK"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "Ab Watermarking Profile"
+            }
+        },
+        "com.amazonaws.medialive#AbWatermarkingVmaskPreset": {
+            "type": "enum",
+            "members": {
+                "CUSTOM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CUSTOM"
+                    }
+                },
+                "LIGHT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LIGHT"
+                    }
+                },
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "STRONG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRONG"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Preset for the visibility mask mode."
+            }
+        },
+        "com.amazonaws.medialive#AbWatermarkingVmaskProfile": {
+            "type": "structure",
+            "members": {
+                "EmbeddingFrequency": {
+                    "target": "com.amazonaws.medialive#__double",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP.",
+                        "smithy.api#jsonName": "embeddingFrequency",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FrequencyMode": {
+                    "target": "com.amazonaws.medialive#AbWatermarkingFrequencyMode",
+                    "traits": {
+                        "smithy.api#documentation": "The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.\n'none' - Periodic watermarking is disabled\n'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked\n'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.\n'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.",
+                        "smithy.api#jsonName": "frequencyMode"
+                    }
+                },
+                "InitialOffset": {
+                    "target": "com.amazonaws.medialive#__integerMinNegative1",
+                    "traits": {
+                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences.",
+                        "smithy.api#jsonName": "initialOffset"
+                    }
+                },
+                "Preset": {
+                    "target": "com.amazonaws.medialive#AbWatermarkingVmaskPreset",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The visibility mask preset. When set to \"custom\", the psnrLf, psnrHf, and strength\nvalues are used directly. Other presets use predefined PSNR and strength values.",
+                        "smithy.api#jsonName": "preset",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PsnrHf": {
+                    "target": "com.amazonaws.medialive#__doubleMin34Max40",
+                    "traits": {
+                        "smithy.api#documentation": "The base PSNR value for high-frequency embedding.\nControls watermark strength in textured/detailed areas of the frame.\nThis value is required when preset is set to \"custom\"",
+                        "smithy.api#jsonName": "psnrHf"
+                    }
+                },
+                "PsnrLf": {
+                    "target": "com.amazonaws.medialive#__doubleMin40Max48",
+                    "traits": {
+                        "smithy.api#documentation": "The base PSNR value for low-frequency embedding.\nControls watermark strength in smooth/flat areas of the frame.\nThis value is required when preset is set to \"custom\"",
+                        "smithy.api#jsonName": "psnrLf"
+                    }
+                },
+                "SceneCut": {
+                    "target": "com.amazonaws.medialive#__doubleMinNegative1Max5",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The number of frames after scene-cut to embed the watermark.\nSet to -1 to disable watermarking by scene-cut detection.",
+                        "smithy.api#jsonName": "sceneCut",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Strength": {
+                    "target": "com.amazonaws.medialive#__doubleMin1Max10",
+                    "traits": {
+                        "smithy.api#documentation": "The visibility mask strength.\nHigher values provide stronger masking of the watermark in visually sensitive regions.\nThis value is required when preset is set to \"custom\"",
+                        "smithy.api#jsonName": "strength"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility."
             }
         },
         "com.amazonaws.medialive#Ac3AttenuationControl": {
@@ -1769,6 +1923,13 @@
                 "smithy.api#documentation": "Authentication Scheme"
             }
         },
+        "com.amazonaws.medialive#AutoFilterSettings": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "System-managed filter selection. Resolves to the perceptual filter at strength 1 where the codec\nis eligible (AV1 and H.265 unconditionally; H.264 only at enhanced_quality), and to no filter\notherwise. An empty / undefined filter_settings_choice is treated as \"auto\".\n\nCarries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the\nColorSpacePassthroughSettings empty-settings pattern."
+            }
+        },
         "com.amazonaws.medialive#AutomaticInputFailoverSettings": {
             "type": "structure",
             "members": {
@@ -1863,6 +2024,32 @@
             },
             "traits": {
                 "smithy.api#documentation": "Av1 Color Space Settings"
+            }
+        },
+        "com.amazonaws.medialive#Av1FilterSettings": {
+            "type": "structure",
+            "members": {
+                "AutoFilterSettings": {
+                    "target": "com.amazonaws.medialive#AutoFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "autoFilterSettings"
+                    }
+                },
+                "NoneFilterSettings": {
+                    "target": "com.amazonaws.medialive#NoneFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "noneFilterSettings"
+                    }
+                },
+                "PerceptualFilterSettings": {
+                    "target": "com.amazonaws.medialive#PerceptualFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "perceptualFilterSettings"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Av1 Filter Settings"
             }
         },
         "com.amazonaws.medialive#Av1GopSizeUnits": {
@@ -2222,6 +2409,13 @@
                     "traits": {
                         "smithy.api#documentation": "Specifies the bit depth for the output encode. Choose a value. Or leave the field empty to use the default, which is 8 bit.",
                         "smithy.api#jsonName": "bitDepth"
+                    }
+                },
+                "FilterSettings": {
+                    "target": "com.amazonaws.medialive#Av1FilterSettings",
+                    "traits": {
+                        "smithy.api#documentation": "Optional filters that you can apply to an encode.",
+                        "smithy.api#jsonName": "filterSettings"
                     }
                 }
             },
@@ -3828,6 +4022,12 @@
                     "traits": {
                         "smithy.api#jsonName": "smartSubtitleSourceSettings"
                     }
+                },
+                "WebvttSourceSettings": {
+                    "target": "com.amazonaws.medialive#WebvttSourceSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "webvttSourceSettings"
+                    }
                 }
             },
             "traits": {
@@ -4061,6 +4261,13 @@
                     "traits": {
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -4516,6 +4723,13 @@
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
                     }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
+                    }
                 }
             },
             "traits": {
@@ -4932,6 +5146,12 @@
                     "traits": {
                         "smithy.api#enumValue": "MEDIATAILOR_PLAYBACK_CONFIGURATION"
                     }
+                },
+                "ELEMENTAL_INFERENCE_FEED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ELEMENTAL_INFERENCE_FEED"
+                    }
                 }
             },
             "traits": {
@@ -5261,6 +5481,13 @@
                     "traits": {
                         "smithy.api#documentation": "The number of bits that compose the watermarking identifier to be embedded.",
                         "smithy.api#jsonName": "watermarkIdLength"
+                    }
+                },
+                "VmaskProfile": {
+                    "target": "com.amazonaws.medialive#AbWatermarkingVmaskProfile",
+                    "traits": {
+                        "smithy.api#documentation": "The vendor-provided visibility mask profile values. Used when profile is set to \"vmask\".\nVmask provides content-adaptive embedding that masks out frame areas where the watermark\nmay become visible.",
+                        "smithy.api#jsonName": "vmaskProfile"
                     }
                 }
             },
@@ -6033,6 +6260,13 @@
                     "traits": {
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -8780,6 +9014,13 @@
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
                     }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
+                    }
                 }
             },
             "traits": {
@@ -9817,7 +10058,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "Delete an expired reservation.",
+                "smithy.api#documentation": "Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.",
                 "smithy.api#http": {
                     "method": "DELETE",
                     "uri": "/prod/reservations/{ReservationId}",
@@ -10978,6 +11219,13 @@
                     "traits": {
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -13696,6 +13944,13 @@
                 "smithy.api#documentation": "Dolby Vision81 Settings"
             }
         },
+        "com.amazonaws.medialive#DolbyVision84Settings": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.\nTwo signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings."
+            }
+        },
         "com.amazonaws.medialive#DvbDashAccessibility": {
             "type": "enum",
             "members": {
@@ -15110,6 +15365,20 @@
                         "smithy.api#documentation": "Controls the source of position and style information for the output captions.\n\n- \"passthrough\": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.\n- \"manual\": Applies the specified styling and positioning. All other styling and positioning is given default values.",
                         "smithy.api#jsonName": "styleControl"
                     }
+                },
+                "CaptionServiceChannel": {
+                    "target": "com.amazonaws.medialive#__integerMin1Max63",
+                    "traits": {
+                        "smithy.api#documentation": "CC Channel / Service number for 608/708 encode mode. Serves as both the 608 CC channel\nand the 708 service number (e.g., 1 = CC1 + Service 1). Only takes effect when the source\nis non-embedded (teletext, smart captions, etc.) — ignored in passthrough mode.\n\nRange 1-4: valid for embedded608Only, embedded708Only, or embedded608And708.\nRange 5-63: valid for embedded708Only.",
+                        "smithy.api#jsonName": "captionServiceChannel"
+                    }
+                },
+                "EmbeddedMode": {
+                    "target": "com.amazonaws.medialive#EmbeddedModeType",
+                    "traits": {
+                        "smithy.api#documentation": "Controls what the encoder generates when in encode mode (non-embedded source → embedded destination).\nIgnored in passthrough mode (embedded source → embedded destination).\n\n- \"embedded608Only\": Generate CEA-608 CC pairs only (channel must be 1-4)\n- \"embedded708Only\": Generate CEA-708 service blocks only (channel 1-63)\n- \"embedded608And708\": Generate both 608 CC pairs and 708 service blocks (channel 1-4 gets both, 5-63 gets 708 only)",
+                        "smithy.api#jsonName": "embeddedMode"
+                    }
                 }
             },
             "traits": {
@@ -15134,6 +15403,32 @@
             },
             "traits": {
                 "smithy.api#documentation": "Controls the source of position and style information for embedded outputs.\n- \"passthrough\": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.\n- \"manual\": Use the position specified in the destination's position field."
+            }
+        },
+        "com.amazonaws.medialive#EmbeddedModeType": {
+            "type": "enum",
+            "members": {
+                "EMBEDDED_608_AND_708": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMBEDDED_608_AND_708"
+                    }
+                },
+                "EMBEDDED_608_ONLY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMBEDDED_608_ONLY"
+                    }
+                },
+                "EMBEDDED_708_ONLY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMBEDDED_708_ONLY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Controls what the embedded encoder generates.\n- \"embedded_608_only\": CEA-608 CC pairs only\n- \"embedded_708_only\": CEA-708 service blocks only\n- \"embedded_608_and_708\": Both 608 and 708"
             }
         },
         "com.amazonaws.medialive#EmbeddedPlusScte20DestinationSettings": {
@@ -17276,6 +17571,26 @@
                 "smithy.api#documentation": "H264 Adaptive Quantization"
             }
         },
+        "com.amazonaws.medialive#H264AllowExplicitWeightedPrediction": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "H264 Allow Explicit Weighted Prediction"
+            }
+        },
         "com.amazonaws.medialive#H264ColorMetadata": {
             "type": "enum",
             "members": {
@@ -17355,6 +17670,24 @@
                     "target": "com.amazonaws.medialive#BandwidthReductionFilterSettings",
                     "traits": {
                         "smithy.api#jsonName": "bandwidthReductionFilterSettings"
+                    }
+                },
+                "AutoFilterSettings": {
+                    "target": "com.amazonaws.medialive#AutoFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "autoFilterSettings"
+                    }
+                },
+                "NoneFilterSettings": {
+                    "target": "com.amazonaws.medialive#NoneFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "noneFilterSettings"
+                    }
+                },
+                "PerceptualFilterSettings": {
+                    "target": "com.amazonaws.medialive#PerceptualFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "perceptualFilterSettings"
                     }
                 }
             },
@@ -18064,6 +18397,13 @@
                         "smithy.api#documentation": "Used for QVBR rate control mode only.\nOptional.\nEnter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.",
                         "smithy.api#jsonName": "minBitrate"
                     }
+                },
+                "AllowExplicitWeightedPrediction": {
+                    "target": "com.amazonaws.medialive#H264AllowExplicitWeightedPrediction",
+                    "traits": {
+                        "smithy.api#documentation": "Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.",
+                        "smithy.api#jsonName": "allowExplicitWeightedPrediction"
+                    }
                 }
             },
             "traits": {
@@ -18298,6 +18638,12 @@
                     "traits": {
                         "smithy.api#jsonName": "hlg2020Settings"
                     }
+                },
+                "DolbyVision84Settings": {
+                    "target": "com.amazonaws.medialive#DolbyVision84Settings",
+                    "traits": {
+                        "smithy.api#jsonName": "dolbyVision84Settings"
+                    }
                 }
             },
             "traits": {
@@ -18337,6 +18683,24 @@
                     "target": "com.amazonaws.medialive#BandwidthReductionFilterSettings",
                     "traits": {
                         "smithy.api#jsonName": "bandwidthReductionFilterSettings"
+                    }
+                },
+                "AutoFilterSettings": {
+                    "target": "com.amazonaws.medialive#AutoFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "autoFilterSettings"
+                    }
+                },
+                "NoneFilterSettings": {
+                    "target": "com.amazonaws.medialive#NoneFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "noneFilterSettings"
+                    }
+                },
+                "PerceptualFilterSettings": {
+                    "target": "com.amazonaws.medialive#PerceptualFilterSettings",
+                    "traits": {
+                        "smithy.api#jsonName": "perceptualFilterSettings"
                     }
                 }
             },
@@ -18668,7 +19032,7 @@
                 "AlternativeTransferFunction": {
                     "target": "com.amazonaws.medialive#H265AlternativeTransferFunction",
                     "traits": {
-                        "smithy.api#documentation": "Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.",
+                        "smithy.api#documentation": "When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.\n- 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.\n- 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.\nFor Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)",
                         "smithy.api#jsonName": "alternativeTransferFunction"
                     }
                 },
@@ -20798,6 +21162,12 @@
                     "traits": {
                         "smithy.api#enumValue": "HEVC"
                     }
+                },
+                "JPEGXS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JPEGXS"
+                    }
                 }
             },
             "traits": {
@@ -22908,6 +23278,63 @@
             },
             "traits": {
                 "smithy.api#documentation": "Used in UpdateNetworkRequest."
+            }
+        },
+        "com.amazonaws.medialive#JpegXsInputMaximumBitrate": {
+            "type": "enum",
+            "members": {
+                "MAX_500_MBPS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MAX_500_MBPS"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The maximum bitrate of a JPEG XS input, in megabits per second. MAX_500_MBPS is 500 Mbps."
+            }
+        },
+        "com.amazonaws.medialive#JpegXsInputResolution": {
+            "type": "enum",
+            "members": {
+                "HD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HD"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The maximum resolution of a JPEG XS input. HD is 720 to 1080 lines of vertical resolution."
+            }
+        },
+        "com.amazonaws.medialive#JpegXsInputSpecification": {
+            "type": "structure",
+            "members": {
+                "Codec": {
+                    "target": "com.amazonaws.medialive#InputCodec",
+                    "traits": {
+                        "smithy.api#documentation": "The input codec. The only valid value is JPEGXS.",
+                        "smithy.api#jsonName": "codec"
+                    }
+                },
+                "MaximumBitrate": {
+                    "target": "com.amazonaws.medialive#JpegXsInputMaximumBitrate",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum input bitrate. The only valid value is MAX_500_MBPS.",
+                        "smithy.api#jsonName": "maximumBitrate"
+                    }
+                },
+                "Resolution": {
+                    "target": "com.amazonaws.medialive#JpegXsInputResolution",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum input resolution. The only valid value is HD.",
+                        "smithy.api#jsonName": "resolution"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead of InputSpecification for a channel that ingests JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required, and each field has one valid value."
             }
         },
         "com.amazonaws.medialive#KeyProviderSettings": {
@@ -28194,10 +28621,37 @@
                         "smithy.api#documentation": "The number of bits that compose the watermarking identifier to be embedded.",
                         "smithy.api#jsonName": "watermarkIdLength"
                     }
+                },
+                "VmaskProfile": {
+                    "target": "com.amazonaws.medialive#AbWatermarkingVmaskProfile",
+                    "traits": {
+                        "smithy.api#documentation": "The vendor-provided visibility mask profile values. Used when profile is set to \"vmask\".\nVmask provides content-adaptive embedding that masks out frame areas where the watermark\nmay become visible.",
+                        "smithy.api#jsonName": "vmaskProfile"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "A/B Watermarker settings for MediaPackage V2 output groups."
+            }
+        },
+        "com.amazonaws.medialive#MediaPackageV2CaptionLanguageSetting": {
+            "type": "enum",
+            "members": {
+                "AUTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NONE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Media Package V2 Caption Language Setting"
             }
         },
         "com.amazonaws.medialive#MediaPackageV2DestinationSettings": {
@@ -28328,6 +28782,13 @@
                     "traits": {
                         "smithy.api#documentation": "Specifies the type of watermarking technology to use.",
                         "smithy.api#jsonName": "watermarkingSettings"
+                    }
+                },
+                "CaptionLanguageSetting": {
+                    "target": "com.amazonaws.medialive#MediaPackageV2CaptionLanguageSetting",
+                    "traits": {
+                        "smithy.api#documentation": "Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.\nauto: The default. If captionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If captionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.\nnone: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions, so they stop offering a CC track. The API rejects none combined with a non-empty captionLanguageMappings.",
+                        "smithy.api#jsonName": "captionLanguageSetting"
                     }
                 }
             },
@@ -28472,6 +28933,13 @@
                         "smithy.api#documentation": "Documentation update needed",
                         "smithy.api#jsonName": "username"
                     }
+                },
+                "Overlays": {
+                    "target": "com.amazonaws.medialive#__listOfMotionGraphicsOverlayActivateSettings",
+                    "traits": {
+                        "smithy.api#documentation": "Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.",
+                        "smithy.api#jsonName": "overlays"
+                    }
                 }
             },
             "traits": {
@@ -28494,6 +28962,13 @@
                         "smithy.api#documentation": "Motion Graphics Settings",
                         "smithy.api#jsonName": "motionGraphicsSettings",
                         "smithy.api#required": {}
+                    }
+                },
+                "MotionGraphicsOverlays": {
+                    "target": "com.amazonaws.medialive#__listOfMotionGraphicsOverlay",
+                    "traits": {
+                        "smithy.api#documentation": "Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each\noverlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame\noverlay.",
+                        "smithy.api#jsonName": "motionGraphicsOverlays"
                     }
                 }
             },
@@ -28526,6 +29001,72 @@
             },
             "traits": {
                 "smithy.api#documentation": "Motion Graphics Insertion"
+            }
+        },
+        "com.amazonaws.medialive#MotionGraphicsOverlay": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.medialive#__stringMin1Max64",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "A name for this overlay, unique within motionGraphicsOverlays. Schedule action overlays reference it by name.",
+                        "smithy.api#jsonName": "name",
+                        "smithy.api#required": {}
+                    }
+                },
+                "VideoDescriptionNames": {
+                    "target": "com.amazonaws.medialive#__listOf__string",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The names of the video descriptions this overlay is composited onto.",
+                        "smithy.api#jsonName": "videoDescriptionNames",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A named motion graphics overlay composited onto one or more named video descriptions (for example a Starfish\nsmart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a\ndeactivate action clears every overlay."
+            }
+        },
+        "com.amazonaws.medialive#MotionGraphicsOverlayActivateSettings": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.medialive#__stringMin1Max64",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel.",
+                        "smithy.api#jsonName": "name",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PasswordParam": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "Key used to extract the password from EC2 Parameter store",
+                        "smithy.api#jsonName": "passwordParam"
+                    }
+                },
+                "Url": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "URI of the HTML5 content to be rendered into this overlay.",
+                        "smithy.api#jsonName": "url",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Username": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "Documentation update needed",
+                        "smithy.api#jsonName": "username"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Settings to specify the content to render into one named motion graphics overlay."
             }
         },
         "com.amazonaws.medialive#MotionGraphicsSettings": {
@@ -29174,6 +29715,20 @@
                         "smithy.api#jsonName": "url",
                         "smithy.api#required": {}
                     }
+                },
+                "SecondarySourceIp": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the ip address of the device sending the secondary multicast stream.",
+                        "smithy.api#jsonName": "secondarySourceIp"
+                    }
+                },
+                "SecondaryUrl": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
+                        "smithy.api#jsonName": "secondaryUrl"
+                    }
                 }
             },
             "traits": {
@@ -29198,6 +29753,20 @@
                         "smithy.api#jsonName": "url",
                         "smithy.api#required": {}
                     }
+                },
+                "SecondarySourceIp": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the ip address of the device sending the secondary multicast stream.",
+                        "smithy.api#jsonName": "secondarySourceIp"
+                    }
+                },
+                "SecondaryUrl": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
+                        "smithy.api#jsonName": "secondaryUrl"
+                    }
                 }
             },
             "traits": {
@@ -29221,6 +29790,20 @@
                         "smithy.api#documentation": "This represents the customer's source URL where multicast stream is pulled from.",
                         "smithy.api#jsonName": "url",
                         "smithy.api#required": {}
+                    }
+                },
+                "SecondarySourceIp": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the ip address of the device sending the secondary multicast stream.",
+                        "smithy.api#jsonName": "secondarySourceIp"
+                    }
+                },
+                "SecondaryUrl": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
+                        "smithy.api#jsonName": "secondaryUrl"
                     }
                 }
             },
@@ -30699,6 +31282,13 @@
                 "smithy.api#documentation": "Used in DescribeNodeSummary."
             }
         },
+        "com.amazonaws.medialive#NoneFilterSettings": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "Explicitly disables the video filter. This is the customer opt-out: a video description set to\n\"none\" never has a filter applied and is never overridden by the system-managed \"auto\" default.\n\nCarries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the\nColorSpacePassthroughSettings empty-settings pattern."
+            }
+        },
         "com.amazonaws.medialive#NotFoundException": {
             "type": "structure",
             "members": {
@@ -31238,6 +31828,43 @@
             },
             "traits": {
                 "smithy.api#documentation": "Settings for the action to set pause state of a channel."
+            }
+        },
+        "com.amazonaws.medialive#PerceptualFilterSettings": {
+            "type": "structure",
+            "members": {
+                "Strength": {
+                    "target": "com.amazonaws.medialive#PerceptualFilterStrength",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "Selects the perceptual noise filter strength. Strength 1 (perceptual lite) is the recommended default and adds\napproximately 30% of an AVC encode of compute on the highest rendition. Strength 2 adds approximately 60% of an\nAVC encode of compute and can introduce slight softening on noisy content.",
+                        "smithy.api#jsonName": "strength",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Perceptual Filter Settings"
+            }
+        },
+        "com.amazonaws.medialive#PerceptualFilterStrength": {
+            "type": "enum",
+            "members": {
+                "STRENGTH_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRENGTH_1"
+                    }
+                },
+                "STRENGTH_2": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STRENGTH_2"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Perceptual Filter Strength"
             }
         },
         "com.amazonaws.medialive#PipelineDetail": {
@@ -31982,6 +32609,12 @@
                     "traits": {
                         "smithy.api#enumValue": "AV1"
                     }
+                },
+                "JPEGXS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JPEGXS"
+                    }
                 }
             },
             "traits": {
@@ -32007,6 +32640,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "MAX_50_MBPS"
+                    }
+                },
+                "MAX_500_MBPS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MAX_500_MBPS"
                     }
                 }
             },
@@ -32486,6 +33125,13 @@
                     "traits": {
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -35183,6 +35829,13 @@
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
                     }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
+                    }
                 }
             },
             "traits": {
@@ -36526,6 +37179,13 @@
                     "traits": {
                         "smithy.api#documentation": "Include this setting to include Elemental Inference features in this channel.",
                         "smithy.api#jsonName": "inferenceSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -38110,6 +38770,13 @@
                     "traits": {
                         "smithy.api#documentation": "When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output\nis created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This\nsetting object can only by used by that service.",
                         "smithy.api#jsonName": "specialRouterSettings"
+                    }
+                },
+                "JpegXsInputSpecification": {
+                    "target": "com.amazonaws.medialive#JpegXsInputSpecification",
+                    "traits": {
+                        "smithy.api#documentation": "Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.",
+                        "smithy.api#jsonName": "jpegXsInputSpecification"
                     }
                 }
             },
@@ -40772,7 +41439,7 @@
                 "StyleControl": {
                     "target": "com.amazonaws.medialive#WebvttDestinationStyleControl",
                     "traits": {
-                        "smithy.api#documentation": "Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED, TELETEXT, or SMART SUBTITLES.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.",
+                        "smithy.api#documentation": "Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED, TELETEXT, SMART SUBTITLES, or WEBVTT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.",
                         "smithy.api#jsonName": "styleControl"
                     }
                 },
@@ -40812,6 +41479,28 @@
             },
             "traits": {
                 "smithy.api#documentation": "Webvtt Destination Style Control"
+            }
+        },
+        "com.amazonaws.medialive#WebvttSourceSettings": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.medialive#__stringMin1",
+                    "traits": {
+                        "smithy.api#documentation": "Optional. The \"GROUP-ID\" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it\ntogether with name; the pair must exactly match one rendition, otherwise this caption selector produces no\ncaptions. If neither groupId nor name is specified, MediaLive selects the rendition whose LANGUAGE matches the\ncaption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle\nrendition listed in the master playlist.",
+                        "smithy.api#jsonName": "groupId"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.medialive#__stringMin1",
+                    "traits": {
+                        "smithy.api#documentation": "Optional. The \"NAME\" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it\ntogether with groupId; the pair must exactly match one rendition, otherwise this caption selector produces no\ncaptions. If neither groupId nor name is specified, MediaLive selects the rendition whose LANGUAGE matches the\ncaption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle\nrendition listed in the master playlist.",
+                        "smithy.api#jsonName": "name"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Webvtt Source Settings"
             }
         },
         "com.amazonaws.medialive#__boolean": {
@@ -40856,22 +41545,34 @@
                 "smithy.api#documentation": "Placeholder documentation for __doubleMin1"
             }
         },
+        "com.amazonaws.medialive#__doubleMin1Max10": {
+            "type": "double",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __doubleMin1Max10"
+            }
+        },
         "com.amazonaws.medialive#__doubleMin1Max65535": {
             "type": "double",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __doubleMin1Max65535"
             }
         },
-        "com.amazonaws.medialive#__doubleMin250Max5000": {
-            "type": "double",
-            "traits": {
-                "smithy.api#documentation": "Placeholder documentation for __doubleMin250Max5000"
-            }
-        },
         "com.amazonaws.medialive#__doubleMin32Max46": {
             "type": "double",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __doubleMin32Max46"
+            }
+        },
+        "com.amazonaws.medialive#__doubleMin34Max40": {
+            "type": "double",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __doubleMin34Max40"
+            }
+        },
+        "com.amazonaws.medialive#__doubleMin40Max48": {
+            "type": "double",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __doubleMin40Max48"
             }
         },
         "com.amazonaws.medialive#__doubleMinNegative1Max5": {
@@ -41198,6 +41899,12 @@
                 "smithy.api#documentation": "Placeholder documentation for __integerMin1Max6"
             }
         },
+        "com.amazonaws.medialive#__integerMin1Max63": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __integerMin1Max63"
+            }
+        },
         "com.amazonaws.medialive#__integerMin1Max65535": {
             "type": "integer",
             "traits": {
@@ -41304,6 +42011,12 @@
             "type": "integer",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __integerMin96Max600"
+            }
+        },
+        "com.amazonaws.medialive#__integerMinNegative1": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __integerMinNegative1"
             }
         },
         "com.amazonaws.medialive#__integerMinNegative1000Max1000": {
@@ -41906,6 +42619,24 @@
                 "smithy.api#documentation": "Placeholder documentation for __listOfMediaResourceNeighbor"
             }
         },
+        "com.amazonaws.medialive#__listOfMotionGraphicsOverlay": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.medialive#MotionGraphicsOverlay"
+            },
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __listOfMotionGraphicsOverlay"
+            }
+        },
+        "com.amazonaws.medialive#__listOfMotionGraphicsOverlayActivateSettings": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.medialive#MotionGraphicsOverlayActivateSettings"
+            },
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __listOfMotionGraphicsOverlayActivateSettings"
+            }
+        },
         "com.amazonaws.medialive#__listOfMulticastSource": {
             "type": "list",
             "member": {
@@ -42423,6 +43154,12 @@
             "type": "string",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __stringMin1Max35"
+            }
+        },
+        "com.amazonaws.medialive#__stringMin1Max64": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __stringMin1Max64"
             }
         },
         "com.amazonaws.medialive#__stringMin1Max7": {

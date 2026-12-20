@@ -562,6 +562,10 @@ func TestCheckResponseSnapshot_BatchGetJobEntity(t *testing.T) {
 						},
 					},
 					SchemaVersion: ptr.String("__SchemaVersion__"),
+					Extensions: []string{
+						"__Member__",
+						"__Member__",
+					},
 					PathMappingRules: []types.PathMappingRule{
 						{
 							SourcePathFormat: types.PathFormat("windows"),
@@ -602,6 +606,10 @@ func TestCheckResponseSnapshot_BatchGetJobEntity(t *testing.T) {
 						},
 					},
 					SchemaVersion: ptr.String("__SchemaVersion__"),
+					Extensions: []string{
+						"__Member__",
+						"__Member__",
+					},
 					PathMappingRules: []types.PathMappingRule{
 						{
 							SourcePathFormat: types.PathFormat("windows"),
@@ -707,6 +715,7 @@ func TestCheckResponseSnapshot_BatchGetSession(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				WorkerLog: &types.LogConfiguration{
 					LogDriver: ptr.String("__LogDriver__"),
@@ -756,6 +765,7 @@ func TestCheckResponseSnapshot_BatchGetSession(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				WorkerLog: &types.LogConfiguration{
 					LogDriver: ptr.String("__LogDriver__"),
@@ -1314,6 +1324,7 @@ func TestCheckResponseSnapshot_BatchGetWorker(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -1349,6 +1360,7 @@ func TestCheckResponseSnapshot_BatchGetWorker(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -1937,6 +1949,20 @@ func TestCheckResponseSnapshot_CreateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{
@@ -2977,6 +3003,20 @@ func TestCheckResponseSnapshot_GetQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		RequiredFileSystemLocationNames: []string{
@@ -3152,6 +3192,7 @@ func TestCheckResponseSnapshot_GetSession(t *testing.T) {
 			HostName:        ptr.String("__HostName__"),
 			Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 			Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+			Region:          ptr.String("__Region__"),
 		},
 		WorkerLog: &types.LogConfiguration{
 			LogDriver: ptr.String("__LogDriver__"),
@@ -3272,6 +3313,7 @@ func TestCheckResponseSnapshot_GetSessionsStatisticsAggregation(t *testing.T) {
 				},
 				AggregationStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AggregationEndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Region:               ptr.String("__Region__"),
 			},
 			{
 				QueueId:        ptr.String("__QueueId__"),
@@ -3297,6 +3339,7 @@ func TestCheckResponseSnapshot_GetSessionsStatisticsAggregation(t *testing.T) {
 				},
 				AggregationStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AggregationEndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Region:               ptr.String("__Region__"),
 			},
 		},
 		Status:        types.SessionsStatisticsAggregationStatus("IN_PROGRESS"),
@@ -3616,6 +3659,7 @@ func TestCheckResponseSnapshot_GetWorker(t *testing.T) {
 			HostName:        ptr.String("__HostName__"),
 			Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 			Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+			Region:          ptr.String("__Region__"),
 		},
 		Status: types.WorkerStatus("CREATED"),
 		Log: &types.LogConfiguration{
@@ -4313,6 +4357,57 @@ func TestCheckResponseSnapshot_ListLimits(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListLimits.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListMemberships(t *testing.T) {
+	want := &ListMembershipsOutput{
+		Memberships: []types.MembershipSummary{
+			&types.MembershipSummaryMemberFarm{
+				Value: types.FarmMember{
+					FarmId:          ptr.String("__FarmId__"),
+					PrincipalId:     ptr.String("__PrincipalId__"),
+					PrincipalType:   types.DeadlinePrincipalType("USER"),
+					IdentityStoreId: ptr.String("__IdentityStoreId__"),
+					MembershipLevel: types.MembershipLevel("VIEWER"),
+				},
+			},
+			&types.MembershipSummaryMemberFarm{
+				Value: types.FarmMember{
+					FarmId:          ptr.String("__FarmId__"),
+					PrincipalId:     ptr.String("__PrincipalId__"),
+					PrincipalType:   types.DeadlinePrincipalType("USER"),
+					IdentityStoreId: ptr.String("__IdentityStoreId__"),
+					MembershipLevel: types.MembershipLevel("VIEWER"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListMemberships.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListMemberships(context.Background(), &ListMembershipsInput{
+		NextToken:            ptr.String("__NextToken__"),
+		MaxResults:           ptr.Int32(1),
+		PrincipalId:          ptr.String("__PrincipalId__"),
+		IdentityStoreId:      ptr.String("__IdentityStoreId__"),
+		IdentityCenterRegion: ptr.String("__IdentityCenterRegion__"),
+		ResourceTypes: []types.MembershipResourceType{
+			types.MembershipResourceType("FARM"),
+			types.MembershipResourceType("FARM"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListMemberships.response", err)
 	}
 }
 
@@ -5199,6 +5294,7 @@ func TestCheckResponseSnapshot_ListWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -5234,6 +5330,7 @@ func TestCheckResponseSnapshot_ListWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				Status: types.WorkerStatus("CREATED"),
 				Log: &types.LogConfiguration{
@@ -5692,6 +5789,7 @@ func TestCheckResponseSnapshot_SearchWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				CreatedBy: ptr.String("__CreatedBy__"),
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -5716,6 +5814,7 @@ func TestCheckResponseSnapshot_SearchWorkers(t *testing.T) {
 					HostName:        ptr.String("__HostName__"),
 					Ec2InstanceArn:  ptr.String("__Ec2InstanceArn__"),
 					Ec2InstanceType: ptr.String("__Ec2InstanceType__"),
+					Region:          ptr.String("__Region__"),
 				},
 				CreatedBy: ptr.String("__CreatedBy__"),
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -6172,6 +6271,20 @@ func TestCheckResponseSnapshot_UpdateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{
@@ -6529,6 +6642,9 @@ func TestCheckResponseSnapshot_UpdateWorkerSchedule(t *testing.T) {
 						"key0": "__Value__",
 					},
 					Error: ptr.String("__Error__"),
+				},
+				Metadata: map[string]string{
+					"key0": "__Value__",
 				},
 			},
 		},

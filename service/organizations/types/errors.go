@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/organizations/schemas"
 	smithy "github.com/aws/smithy-go"
+	"time"
 )
 
 // You don't have permissions to perform the requested operation. The user or role
@@ -709,6 +710,10 @@ func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
 //	does not support cards issued by financial institutions in Russia or Belarus.
 //	For more information, see [Managing your Amazon Web Services payments].
 //
+//	- INVALID_RESOURCE_STATE: The resource isn't in a valid state for this
+//	request. For example, you can't request a one-time passcode for a handshake that
+//	isn't in the OPEN state.
+//
 //	- MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in
 //	this organization, you first must migrate the organization's management account
 //	to the marketplace that corresponds to the management account's address. All
@@ -750,6 +755,28 @@ func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
 //	- MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy
 //	from an entity that would cause the entity to have fewer than the minimum number
 //	of policies of a certain type required.
+//
+//	- ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode
+//	attempts. Request a new passcode with ResendOneTimePasscode , and then try
+//	again.
+//
+//	- ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is
+//	valid for 15 minutes. Request a new passcode with ResendOneTimePasscode , and
+//	then try again.
+//
+//	- ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the
+//	passcode in the most recent email, and then try again.
+//
+//	- ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this
+//	resource.
+//
+//	- ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In
+//	the OneTimePasscode parameter, specify the passcode that we sent to the
+//	primary email address of the account.
+//
+//	- ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number
+//	of new one-time passcodes for this resource. For next steps, see the
+//	Organizations User Guide.
 //
 //	- ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an
 //	operation that requires the organization to be configured to support all
@@ -1916,6 +1943,64 @@ func (v *MasterCannotLeaveOrganizationException) Deserialize(d smithy.ShapeDeser
 		case schemas.MasterCannotLeaveOrganizationException_Message:
 			v.Message = new(string)
 			return d.ReadString(schemas.MasterCannotLeaveOrganizationException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// You just requested a one-time passcode. You can request a new one after the
+// time shown in NextPasscodeAvailableAt .
+type OneTimePasscodeResendCooldownException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	NextPasscodeAvailableAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (e *OneTimePasscodeResendCooldownException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *OneTimePasscodeResendCooldownException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *OneTimePasscodeResendCooldownException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "OneTimePasscodeResendCooldownException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *OneTimePasscodeResendCooldownException) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *OneTimePasscodeResendCooldownException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OneTimePasscodeResendCooldownException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OneTimePasscodeResendCooldownException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OneTimePasscodeResendCooldownException_Message, *v.Message)
+	}
+	if v.NextPasscodeAvailableAt != nil {
+		s.WriteTime(schemas.OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt, *v.NextPasscodeAvailableAt)
+	}
+}
+func (v *OneTimePasscodeResendCooldownException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OneTimePasscodeResendCooldownException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OneTimePasscodeResendCooldownException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OneTimePasscodeResendCooldownException_Message, v.Message)
+		case schemas.OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt:
+			v.NextPasscodeAvailableAt = new(time.Time)
+			return d.ReadTime(schemas.OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt, v.NextPasscodeAvailableAt)
 		}
 		return nil
 	})

@@ -4,7 +4,9 @@ package rds
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/rds/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rds/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -15,6 +17,10 @@ import (
 //
 // If you're deleting a Multi-AZ DB cluster with read replicas, all cluster
 // members are terminated and read replicas are promoted to standalone instances.
+//
+// To delete an Amazon Aurora DB cluster and all of its DB instances in a single
+// call, set DeleteDBInstances to true . Otherwise, delete each DB instance in the
+// DB cluster before you delete the DB cluster.
 //
 // For more information on Amazon Aurora, see [What is Amazon Aurora?] in the Amazon Aurora User Guide.
 //
@@ -55,6 +61,45 @@ type DeleteDBClusterInput struct {
 	// Web Services Backup policy specifies a point-in-time restore rule.
 	DeleteAutomatedBackups *bool
 
+	// Specifies whether to delete all DB instances in the DB cluster together with
+	// the DB cluster. If you set this value to true , RDS deletes every DB instance in
+	// the DB cluster and then deletes the DB cluster. You don't need to call
+	// DeleteDBInstance for each DB instance first. If you set this value to false or
+	// don't specify it, RDS deletes the DB cluster only after you delete each of its
+	// DB instances.
+	//
+	// You must have permission to call DeleteDBInstance on every DB instance in the
+	// DB cluster. If RDS can't delete a DB instance in the DB cluster, the request
+	// fails and RDS doesn't delete the DB cluster or any of its DB instances.
+	//
+	// Constraints:
+	//
+	//   - You can't specify this parameter for a DB cluster that is a member of an
+	//   Aurora global database. Remove the DB cluster from the global database first.
+	//
+	//   - You can't specify this parameter for an Aurora Limitless Database DB
+	//   cluster.
+	//
+	//   - Deletion protection must be turned off for the DB cluster.
+	//
+	//   - No DB instance in the DB cluster can be in the deleting state or be
+	//   switching over, be the blue DB instance of an active blue/green deployment, or
+	//   have an active zero-ETL integration.
+	//
+	//   - No DB instance in the DB cluster can be the source of an Aurora read
+	//   replica DB cluster, or have a read replica that is being created or a
+	//   cross-Region read replica that is being restored.
+	//
+	//   - The DB cluster can't be in the stopping state.
+	//
+	// If the DB cluster doesn't contain any DB instances, RDS deletes the DB cluster
+	// the same way as when you don't specify this parameter.
+	//
+	// Default: false
+	//
+	// Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters only
+	DeleteDBInstances *bool
+
 	// The DB cluster snapshot identifier of the new DB cluster snapshot created when
 	// SkipFinalSnapshot is disabled.
 	//
@@ -81,6 +126,30 @@ type DeleteDBClusterInput struct {
 	SkipFinalSnapshot *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *DeleteDBClusterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteDBClusterMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteDBClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DeleteDBClusterMessage_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DeleteAutomatedBackups != nil {
+		s.WriteBool(schemas.DeleteDBClusterMessage_DeleteAutomatedBackups, *v.DeleteAutomatedBackups)
+	}
+	if v.DeleteDBInstances != nil {
+		s.WriteBool(schemas.DeleteDBClusterMessage_DeleteDBInstances, *v.DeleteDBInstances)
+	}
+	if v.FinalDBSnapshotIdentifier != nil {
+		s.WriteString(schemas.DeleteDBClusterMessage_FinalDBSnapshotIdentifier, *v.FinalDBSnapshotIdentifier)
+	}
+	if v.SkipFinalSnapshot != nil {
+		s.WriteBool(schemas.DeleteDBClusterMessage_SkipFinalSnapshot, *v.SkipFinalSnapshot)
+	}
 }
 
 type DeleteDBClusterOutput struct {
@@ -114,13 +183,34 @@ type DeleteDBClusterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteDBClusterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteDBClusterResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteDBClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBCluster != nil {
+		s.WriteStruct(schemas.DeleteDBClusterResult_DBCluster)
+		v.DBCluster.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeleteDBClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteDBClusterResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteDBClusterResult_DBCluster:
+			v.DBCluster = &types.DBCluster{}
+			return v.DBCluster.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteDBClusterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpDeleteDBCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteDBCluster, schemas.DeleteDBClusterMessage, schemas.DeleteDBClusterResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpDeleteDBCluster{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteDBCluster, schemas.DeleteDBClusterMessage, schemas.DeleteDBClusterResult), output: &DeleteDBClusterOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

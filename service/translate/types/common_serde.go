@@ -7,9 +7,6 @@ import (
 )
 
 func serializeAppliedTerminologyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AppliedTerminology) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeAppliedTerminologyList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeLanguageCodeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -31,9 +25,6 @@ func serializeLanguageCodeStringList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeLanguagesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Language) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -44,9 +35,6 @@ func serializeLanguagesList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeParallelDataPropertiesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ParallelDataProperties) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -57,9 +45,6 @@ func serializeParallelDataPropertiesList(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeResourceNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -68,9 +53,6 @@ func serializeResourceNameList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -79,9 +61,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -92,9 +71,6 @@ func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) 
 }
 
 func serializeTargetLanguageCodeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -103,9 +79,6 @@ func serializeTargetLanguageCodeStringList(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeTerminologyPropertiesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TerminologyProperties) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -116,9 +89,6 @@ func serializeTerminologyPropertiesList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeTermList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Term) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -129,9 +99,6 @@ func serializeTermList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Term
 }
 
 func serializeTextTranslationJobPropertiesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TextTranslationJobProperties) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -145,6 +112,14 @@ func deserializeAppliedTerminologyList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]AppliedTerminology, 0)
 	var vv AppliedTerminology
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AppliedTerminology
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AppliedTerminology{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -159,6 +134,13 @@ func deserializeLanguageCodeStringList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -173,6 +155,14 @@ func deserializeLanguagesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]Language, 0)
 	var vv Language
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Language
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Language{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -187,6 +177,14 @@ func deserializeParallelDataPropertiesList(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]ParallelDataProperties, 0)
 	var vv ParallelDataProperties
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ParallelDataProperties
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ParallelDataProperties{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -201,6 +199,13 @@ func deserializeResourceNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -215,6 +220,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -229,6 +241,14 @@ func deserializeTagList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Tag) 
 	*v = make([]Tag, 0)
 	var vv Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -243,6 +263,13 @@ func deserializeTargetLanguageCodeStringList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -257,6 +284,14 @@ func deserializeTerminologyPropertiesList(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]TerminologyProperties, 0)
 	var vv TerminologyProperties
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TerminologyProperties
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TerminologyProperties{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -271,6 +306,14 @@ func deserializeTermList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Term
 	*v = make([]Term, 0)
 	var vv Term
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Term
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Term{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -285,6 +328,14 @@ func deserializeTextTranslationJobPropertiesList(d smithy.ShapeDeserializer, s *
 	*v = make([]TextTranslationJobProperties, 0)
 	var vv TextTranslationJobProperties
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TextTranslationJobProperties
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TextTranslationJobProperties{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

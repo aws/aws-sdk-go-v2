@@ -20,6 +20,11 @@ import (
 // encountered errors are reported in the errors list. The response returns an
 // HTTP status code of 200 even when some jobs encountered errors, so check the
 // errors list. Jobs that can't be found are treated as successfully processed.
+//
+// This operation requires batch:TerminateJob permission for each job in the
+// request. There is no separate batch:TerminateJobs IAM action. If a caller's IAM
+// policy grants batch:TerminateJob , they can use both the singular TerminateJob and bulk
+// TerminateJobs operations.
 func (c *Client) TerminateJobs(ctx context.Context, params *TerminateJobsInput, optFns ...func(*Options)) (*TerminateJobsOutput, error) {
 	if params == nil {
 		params = &TerminateJobsInput{}
@@ -62,7 +67,9 @@ func (v *TerminateJobsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TerminateJobsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.TerminateJobsRequest_jobs, v.Jobs)
+	if v.Jobs != nil {
+		serializeStringList(s, schemas.TerminateJobsRequest_jobs, v.Jobs)
+	}
 	if v.Reason != nil {
 		s.WriteString(schemas.TerminateJobsRequest_reason, *v.Reason)
 	}
@@ -97,8 +104,12 @@ func (v *TerminateJobsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TerminateJobsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTerminateJobsErrorDetailList(s, schemas.TerminateJobsResponse_errors, v.Errors)
-	serializeStringList(s, schemas.TerminateJobsResponse_successful, v.Successful)
+	if v.Errors != nil {
+		serializeTerminateJobsErrorDetailList(s, schemas.TerminateJobsResponse_errors, v.Errors)
+	}
+	if v.Successful != nil {
+		serializeStringList(s, schemas.TerminateJobsResponse_successful, v.Successful)
+	}
 }
 func (v *TerminateJobsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TerminateJobsResponse, func(s *smithy.Schema) error {

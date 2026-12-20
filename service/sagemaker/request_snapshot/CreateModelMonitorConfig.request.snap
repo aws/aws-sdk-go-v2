@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.CreateModelMonitorConfig
+
+{"ClientToken":"__ClientToken__","EvaluationConfig":{"EvalCriteria":{"EvalCriteriaArn":"__EvalCriteriaArn__","EvalCriteriaVersion":"__EvalCriteriaVersion__","Sampling":{"MaxRecords":1,"SamplingPercentage":1}}},"ModelMonitorConfigName":"__ModelMonitorConfigName__","MonitoringSource":{"SageMakerEndpoint":{"EndpointName":"__EndpointName__","VariantName":"__VariantName__"}},"RoleArn":"__RoleArn__","ScheduleConfig":{"ScheduleExpression":"__ScheduleExpression__"},"Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

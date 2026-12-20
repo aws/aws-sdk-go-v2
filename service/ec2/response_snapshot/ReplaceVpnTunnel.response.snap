@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ReplaceVpnTunnelResponse><return>true</return></ReplaceVpnTunnelResponse>

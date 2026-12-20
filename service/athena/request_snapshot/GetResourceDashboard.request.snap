@@ -1,6 +1,3 @@
-POST /
+GET /resource-dashboard/__ResourceARN__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetResourceDashboard
 
-{"ResourceARN":"__ResourceARN__"}

@@ -4,7 +4,9 @@ package elasticloadbalancingv2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -67,7 +69,7 @@ type ModifyListenerInput struct {
 	// The actions for the default rule.
 	DefaultActions []types.Action
 
-	// [HTTPS listeners] The mutual authentication configuration information.
+	// [HTTPS and TLS listeners] The mutual authentication configuration information.
 	MutualAuthentication *types.MutualAuthenticationAttributes
 
 	// The port for connections from clients to the load balancer. You can't specify a
@@ -84,13 +86,59 @@ type ModifyListenerInput struct {
 	// [HTTPS and TLS listeners] The security policy that defines which protocols and
 	// ciphers are supported.
 	//
+	// We recommend ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 , which supports TLS 1.3
+	// and TLS 1.2 and offers hybrid post-quantum key exchange. For more information
+	// about post-quantum cryptography, see [Migrating to quantum-resistant cryptography]on the Amazon Web Services website.
+	//
+	//   - If you need a FIPS security policy, we recommend
+	//   ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09 .
+	//
+	//   - [Application Load Balancers] If you need a CNSA 2.0 security policy, we
+	//   recommend ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07 .
+	//
 	// For more information, see [Security policies] in the Application Load Balancers Guide or [Security policies] in the
 	// Network Load Balancers Guide.
 	//
+	// [Migrating to quantum-resistant cryptography]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
 	// [Security policies]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
 	SslPolicy *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyListenerInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyListenerInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyListenerInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlpnPolicy != nil {
+		serializeAlpnPolicyName(s, schemas.ModifyListenerInput_AlpnPolicy, v.AlpnPolicy)
+	}
+	if v.Certificates != nil {
+		serializeCertificateList(s, schemas.ModifyListenerInput_Certificates, v.Certificates)
+	}
+	if v.DefaultActions != nil {
+		serializeActions(s, schemas.ModifyListenerInput_DefaultActions, v.DefaultActions)
+	}
+	if v.ListenerArn != nil {
+		s.WriteString(schemas.ModifyListenerInput_ListenerArn, *v.ListenerArn)
+	}
+	if v.MutualAuthentication != nil {
+		s.WriteStruct(schemas.ModifyListenerInput_MutualAuthentication)
+		v.MutualAuthentication.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.ModifyListenerInput_Port, *v.Port)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.ModifyListenerInput_Protocol, string(v.Protocol))
+	}
+	if v.SslPolicy != nil {
+		s.WriteString(schemas.ModifyListenerInput_SslPolicy, *v.SslPolicy)
+	}
 }
 
 type ModifyListenerOutput struct {
@@ -104,13 +152,31 @@ type ModifyListenerOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyListenerOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyListenerOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyListenerOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Listeners != nil {
+		serializeListeners(s, schemas.ModifyListenerOutput_Listeners, v.Listeners)
+	}
+}
+func (v *ModifyListenerOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyListenerOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyListenerOutput_Listeners:
+			return deserializeListeners(d, schemas.ModifyListenerOutput_Listeners, &v.Listeners)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyListenerMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpModifyListener{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyListener, schemas.ModifyListenerInput, schemas.ModifyListenerOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpModifyListener{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyListener, schemas.ModifyListenerInput, schemas.ModifyListenerOutput), output: &ModifyListenerOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

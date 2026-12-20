@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetSerialConsoleAccessStatusResponse><managedBy>account</managedBy><serialConsoleAccessEnabled>true</serialConsoleAccessEnabled></GetSerialConsoleAccessStatusResponse>

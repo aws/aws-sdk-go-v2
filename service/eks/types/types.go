@@ -121,14 +121,18 @@ func (v *AccessEntry) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.AccessEntry_createdAt, *v.CreatedAt)
 	}
-	serializeStringList(s, schemas.AccessEntry_kubernetesGroups, v.KubernetesGroups)
+	if v.KubernetesGroups != nil {
+		serializeStringList(s, schemas.AccessEntry_kubernetesGroups, v.KubernetesGroups)
+	}
 	if v.ModifiedAt != nil {
 		s.WriteTime(schemas.AccessEntry_modifiedAt, *v.ModifiedAt)
 	}
 	if v.PrincipalArn != nil {
 		s.WriteString(schemas.AccessEntry_principalArn, *v.PrincipalArn)
 	}
-	serializeTagMap(s, schemas.AccessEntry_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.AccessEntry_tags, v.Tags)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.AccessEntry_type, *v.Type)
 	}
@@ -239,7 +243,9 @@ func (v *AccessScope) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AccessScope) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AccessScope_namespaces, v.Namespaces)
+	if v.Namespaces != nil {
+		serializeStringList(s, schemas.AccessScope_namespaces, v.Namespaces)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.AccessScope_type, string(v.Type))
 	}
@@ -256,6 +262,106 @@ func (v *AccessScope) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Type = AccessScopeType(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration settings for an ACK (Amazon Web Services Controllers for
+// Kubernetes) capability. This includes whether controllers can resolve
+// cross-namespace resource references and which ACK service controllers are
+// disabled.
+type AckConfigRequest struct {
+
+	// A list of ACK service names whose controllers are turned off for this
+	// capability, for example s3 , ec2 , and iam . Resources of a disabled service
+	// aren't reconciled until you re-enable the service. To keep all services enabled,
+	// omit this field or specify an empty list. An unrecognized service name is
+	// accepted and stored but turns nothing off, and DescribeCapability returns the
+	// list exactly as you supplied it. For more information, see [ACK capability configuration options]in the Amazon EKS
+	// User Guide.
+	//
+	// [ACK capability configuration options]: https://docs.aws.amazon.com/eks/latest/userguide/create-ack-capability.html#ack-configuration-options
+	DisabledServices []string
+
+	// Specifies whether ACK controllers resolve resource references to resources in a
+	// different Kubernetes namespace. Set this value to true to allow references to
+	// resolve to resources in another namespace. If you don't specify this value, or
+	// you omit the ack configuration entirely, the capability is created with this
+	// value set to false and references must remain within the same namespace.
+	EnableCrossNamespace *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *AckConfigRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AckConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AckConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisabledServices != nil {
+		serializeAckDisabledServicesList(s, schemas.AckConfigRequest_disabledServices, v.DisabledServices)
+	}
+	if v.EnableCrossNamespace != nil {
+		s.WriteBool(schemas.AckConfigRequest_enableCrossNamespace, *v.EnableCrossNamespace)
+	}
+}
+func (v *AckConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AckConfigRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AckConfigRequest_disabledServices:
+			return deserializeAckDisabledServicesList(d, schemas.AckConfigRequest_disabledServices, &v.DisabledServices)
+		case schemas.AckConfigRequest_enableCrossNamespace:
+			v.EnableCrossNamespace = new(bool)
+			return d.ReadBool(schemas.AckConfigRequest_enableCrossNamespace, v.EnableCrossNamespace)
+		}
+		return nil
+	})
+}
+
+// The response object containing configuration details for an ACK (Amazon Web
+// Services Controllers for Kubernetes) capability.
+type AckConfigResponse struct {
+
+	// The list of ACK service names whose controllers are turned off for this
+	// capability. Existing custom resource definitions remain installed, and resources
+	// of a disabled service aren't reconciled until the service is re-enabled.
+	DisabledServices []string
+
+	// Indicates whether ACK controllers resolve resource references to resources in a
+	// different Kubernetes namespace. This value reflects the setting that's in
+	// effect, and is false if you never specified a value. Capabilities that were
+	// using cross-namespace references before this setting became available have this
+	// value set to true , so their behavior is unchanged.
+	EnableCrossNamespace *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *AckConfigResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AckConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AckConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisabledServices != nil {
+		serializeAckDisabledServicesList(s, schemas.AckConfigResponse_disabledServices, v.DisabledServices)
+	}
+	if v.EnableCrossNamespace != nil {
+		s.WriteBool(schemas.AckConfigResponse_enableCrossNamespace, *v.EnableCrossNamespace)
+	}
+}
+func (v *AckConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AckConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AckConfigResponse_disabledServices:
+			return deserializeAckDisabledServicesList(d, schemas.AckConfigResponse_disabledServices, &v.DisabledServices)
+		case schemas.AckConfigResponse_enableCrossNamespace:
+			v.EnableCrossNamespace = new(bool)
+			return d.ReadBool(schemas.AckConfigResponse_enableCrossNamespace, v.EnableCrossNamespace)
 		}
 		return nil
 	})
@@ -419,7 +525,9 @@ func (v *Addon) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Owner != nil {
 		s.WriteString(schemas.Addon_owner, *v.Owner)
 	}
-	serializeStringList(s, schemas.Addon_podIdentityAssociations, v.PodIdentityAssociations)
+	if v.PodIdentityAssociations != nil {
+		serializeStringList(s, schemas.Addon_podIdentityAssociations, v.PodIdentityAssociations)
+	}
 	if v.Publisher != nil {
 		s.WriteString(schemas.Addon_publisher, *v.Publisher)
 	}
@@ -429,7 +537,9 @@ func (v *Addon) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.Addon_status, string(v.Status))
 	}
-	serializeTagMap(s, schemas.Addon_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Addon_tags, v.Tags)
+	}
 }
 func (v *Addon) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Addon, func(s *smithy.Schema) error {
@@ -510,7 +620,9 @@ func (v *AddonCompatibilityDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AddonCompatibilityDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AddonCompatibilityDetail_compatibleVersions, v.CompatibleVersions)
+	if v.CompatibleVersions != nil {
+		serializeStringList(s, schemas.AddonCompatibilityDetail_compatibleVersions, v.CompatibleVersions)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AddonCompatibilityDetail_name, *v.Name)
 	}
@@ -544,7 +656,9 @@ func (v *AddonHealth) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AddonHealth) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAddonIssueList(s, schemas.AddonHealth_issues, v.Issues)
+	if v.Issues != nil {
+		serializeAddonIssueList(s, schemas.AddonHealth_issues, v.Issues)
+	}
 }
 func (v *AddonHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AddonHealth, func(s *smithy.Schema) error {
@@ -595,7 +709,9 @@ func (v *AddonInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AddonName != nil {
 		s.WriteString(schemas.AddonInfo_addonName, *v.AddonName)
 	}
-	serializeAddonVersionInfoList(s, schemas.AddonInfo_addonVersions, v.AddonVersions)
+	if v.AddonVersions != nil {
+		serializeAddonVersionInfoList(s, schemas.AddonInfo_addonVersions, v.AddonVersions)
+	}
 	if v.DefaultNamespace != nil {
 		s.WriteString(schemas.AddonInfo_defaultNamespace, *v.DefaultNamespace)
 	}
@@ -670,7 +786,9 @@ func (v *AddonIssue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.AddonIssue_message, *v.Message)
 	}
-	serializeStringList(s, schemas.AddonIssue_resourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeStringList(s, schemas.AddonIssue_resourceIds, v.ResourceIds)
+	}
 }
 func (v *AddonIssue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AddonIssue, func(s *smithy.Schema) error {
@@ -826,7 +944,9 @@ func (v *AddonPodIdentityConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AddonPodIdentityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AddonPodIdentityConfiguration_recommendedManagedPolicies, v.RecommendedManagedPolicies)
+	if v.RecommendedManagedPolicies != nil {
+		serializeStringList(s, schemas.AddonPodIdentityConfiguration_recommendedManagedPolicies, v.RecommendedManagedPolicies)
+	}
 	if v.ServiceAccount != nil {
 		s.WriteString(schemas.AddonPodIdentityConfiguration_serviceAccount, *v.ServiceAccount)
 	}
@@ -879,9 +999,15 @@ func (v *AddonVersionInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AddonVersion != nil {
 		s.WriteString(schemas.AddonVersionInfo_addonVersion, *v.AddonVersion)
 	}
-	serializeStringList(s, schemas.AddonVersionInfo_architecture, v.Architecture)
-	serializeCompatibilities(s, schemas.AddonVersionInfo_compatibilities, v.Compatibilities)
-	serializeStringList(s, schemas.AddonVersionInfo_computeTypes, v.ComputeTypes)
+	if v.Architecture != nil {
+		serializeStringList(s, schemas.AddonVersionInfo_architecture, v.Architecture)
+	}
+	if v.Compatibilities != nil {
+		serializeCompatibilities(s, schemas.AddonVersionInfo_compatibilities, v.Compatibilities)
+	}
+	if v.ComputeTypes != nil {
+		serializeStringList(s, schemas.AddonVersionInfo_computeTypes, v.ComputeTypes)
+	}
 	if v.RequiresConfiguration != false {
 		s.WriteBool(schemas.AddonVersionInfo_requiresConfiguration, v.RequiresConfiguration)
 	}
@@ -926,7 +1052,9 @@ func (v *AllowedValuesConstraint) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AllowedValuesConstraint) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAllowedValuesList(s, schemas.AllowedValuesConstraint_allowedValues, v.AllowedValues)
+	if v.AllowedValues != nil {
+		serializeAllowedValuesList(s, schemas.AllowedValuesConstraint_allowedValues, v.AllowedValues)
+	}
 }
 func (v *AllowedValuesConstraint) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AllowedValuesConstraint, func(s *smithy.Schema) error {
@@ -1099,7 +1227,9 @@ func (v *ArgoCdConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NetworkAccess.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeArgoCdRoleMappingList(s, schemas.ArgoCdConfigRequest_rbacRoleMappings, v.RbacRoleMappings)
+	if v.RbacRoleMappings != nil {
+		serializeArgoCdRoleMappingList(s, schemas.ArgoCdConfigRequest_rbacRoleMappings, v.RbacRoleMappings)
+	}
 }
 func (v *ArgoCdConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ArgoCdConfigRequest, func(s *smithy.Schema) error {
@@ -1177,7 +1307,9 @@ func (v *ArgoCdConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NetworkAccess.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeArgoCdRoleMappingList(s, schemas.ArgoCdConfigResponse_rbacRoleMappings, v.RbacRoleMappings)
+	if v.RbacRoleMappings != nil {
+		serializeArgoCdRoleMappingList(s, schemas.ArgoCdConfigResponse_rbacRoleMappings, v.RbacRoleMappings)
+	}
 	if v.ServerUrl != nil {
 		s.WriteString(schemas.ArgoCdConfigResponse_serverUrl, *v.ServerUrl)
 	}
@@ -1228,7 +1360,9 @@ func (v *ArgoCdNetworkAccessConfigRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ArgoCdNetworkAccessConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.ArgoCdNetworkAccessConfigRequest_vpceIds, v.VpceIds)
+	if v.VpceIds != nil {
+		serializeStringList(s, schemas.ArgoCdNetworkAccessConfigRequest_vpceIds, v.VpceIds)
+	}
 }
 func (v *ArgoCdNetworkAccessConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ArgoCdNetworkAccessConfigRequest, func(s *smithy.Schema) error {
@@ -1261,7 +1395,9 @@ func (v *ArgoCdNetworkAccessConfigResponse) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *ArgoCdNetworkAccessConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.ArgoCdNetworkAccessConfigResponse_vpceIds, v.VpceIds)
+	if v.VpceIds != nil {
+		serializeStringList(s, schemas.ArgoCdNetworkAccessConfigResponse_vpceIds, v.VpceIds)
+	}
 }
 func (v *ArgoCdNetworkAccessConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ArgoCdNetworkAccessConfigResponse, func(s *smithy.Schema) error {
@@ -1305,7 +1441,9 @@ func (v *ArgoCdRoleMapping) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ArgoCdRoleMapping) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSsoIdentityList(s, schemas.ArgoCdRoleMapping_identities, v.Identities)
+	if v.Identities != nil {
+		serializeSsoIdentityList(s, schemas.ArgoCdRoleMapping_identities, v.Identities)
+	}
 	if v.Role != "" {
 		s.WriteString(schemas.ArgoCdRoleMapping_role, string(v.Role))
 	}
@@ -1633,7 +1771,9 @@ func (v *Capability) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.Capability_status, string(v.Status))
 	}
-	serializeTagMap(s, schemas.Capability_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Capability_tags, v.Tags)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.Capability_type, string(v.Type))
 	}
@@ -1703,6 +1843,11 @@ func (v *Capability) Deserialize(d smithy.ShapeDeserializer) error {
 // depending on the capability type.
 type CapabilityConfigurationRequest struct {
 
+	// Configuration settings specific to ACK (Amazon Web Services Controllers for
+	// Kubernetes) capabilities. This field is only used when creating or updating an
+	// ACK capability.
+	Ack *AckConfigRequest
+
 	// Configuration settings specific to Argo CD capabilities. This field is only
 	// used when creating or updating an Argo CD capability.
 	ArgoCd *ArgoCdConfigRequest
@@ -1717,6 +1862,11 @@ func (v *CapabilityConfigurationRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CapabilityConfigurationRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ack != nil {
+		s.WriteStruct(schemas.CapabilityConfigurationRequest_ack)
+		v.Ack.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ArgoCd != nil {
 		s.WriteStruct(schemas.CapabilityConfigurationRequest_argoCd)
 		v.ArgoCd.SerializeMembers(s)
@@ -1726,6 +1876,9 @@ func (v *CapabilityConfigurationRequest) SerializeMembers(s smithy.ShapeSerializ
 func (v *CapabilityConfigurationRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CapabilityConfigurationRequest, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.CapabilityConfigurationRequest_ack:
+			v.Ack = &AckConfigRequest{}
+			return v.Ack.Deserialize(d)
 		case schemas.CapabilityConfigurationRequest_argoCd:
 			v.ArgoCd = &ArgoCdConfigRequest{}
 			return v.ArgoCd.Deserialize(d)
@@ -1736,6 +1889,11 @@ func (v *CapabilityConfigurationRequest) Deserialize(d smithy.ShapeDeserializer)
 
 // The response object containing capability configuration details.
 type CapabilityConfigurationResponse struct {
+
+	// Configuration settings for an ACK (Amazon Web Services Controllers for
+	// Kubernetes) capability, including the cross-namespace reference setting and the
+	// list of disabled services.
+	Ack *AckConfigResponse
 
 	// Configuration settings for an Argo CD capability, including the server URL and
 	// other Argo CD-specific settings.
@@ -1751,6 +1909,11 @@ func (v *CapabilityConfigurationResponse) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CapabilityConfigurationResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ack != nil {
+		s.WriteStruct(schemas.CapabilityConfigurationResponse_ack)
+		v.Ack.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ArgoCd != nil {
 		s.WriteStruct(schemas.CapabilityConfigurationResponse_argoCd)
 		v.ArgoCd.SerializeMembers(s)
@@ -1760,6 +1923,9 @@ func (v *CapabilityConfigurationResponse) SerializeMembers(s smithy.ShapeSeriali
 func (v *CapabilityConfigurationResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CapabilityConfigurationResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.CapabilityConfigurationResponse_ack:
+			v.Ack = &AckConfigResponse{}
+			return v.Ack.Deserialize(d)
 		case schemas.CapabilityConfigurationResponse_argoCd:
 			v.ArgoCd = &ArgoCdConfigResponse{}
 			return v.ArgoCd.Deserialize(d)
@@ -1786,7 +1952,9 @@ func (v *CapabilityHealth) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CapabilityHealth) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCapabilityIssueList(s, schemas.CapabilityHealth_issues, v.Issues)
+	if v.Issues != nil {
+		serializeCapabilityIssueList(s, schemas.CapabilityHealth_issues, v.Issues)
+	}
 }
 func (v *CapabilityHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CapabilityHealth, func(s *smithy.Schema) error {
@@ -2569,7 +2737,9 @@ func (v *Cluster) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtection != nil {
 		s.WriteBool(schemas.Cluster_deletionProtection, *v.DeletionProtection)
 	}
-	serializeEncryptionConfigList(s, schemas.Cluster_encryptionConfig, v.EncryptionConfig)
+	if v.EncryptionConfig != nil {
+		serializeEncryptionConfigList(s, schemas.Cluster_encryptionConfig, v.EncryptionConfig)
+	}
 	if v.Endpoint != nil {
 		s.WriteString(schemas.Cluster_endpoint, *v.Endpoint)
 	}
@@ -2643,7 +2813,9 @@ func (v *Cluster) SerializeMembers(s smithy.ShapeSerializer) {
 		v.StorageConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagMap(s, schemas.Cluster_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Cluster_tags, v.Tags)
+	}
 	if v.UpgradePolicy != nil {
 		s.WriteStruct(schemas.Cluster_upgradePolicy)
 		v.UpgradePolicy.SerializeMembers(s)
@@ -2777,7 +2949,9 @@ func (v *ClusterHealth) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterHealth) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterIssueList(s, schemas.ClusterHealth_issues, v.Issues)
+	if v.Issues != nil {
+		serializeClusterIssueList(s, schemas.ClusterHealth_issues, v.Issues)
+	}
 }
 func (v *ClusterHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterHealth, func(s *smithy.Schema) error {
@@ -2817,7 +2991,9 @@ func (v *ClusterIssue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.ClusterIssue_message, *v.Message)
 	}
-	serializeStringList(s, schemas.ClusterIssue_resourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeStringList(s, schemas.ClusterIssue_resourceIds, v.ResourceIds)
+	}
 }
 func (v *ClusterIssue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterIssue, func(s *smithy.Schema) error {
@@ -2904,7 +3080,9 @@ func (v *ClusterVersionInformation) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ControlPlaneComponentConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeControlPlaneScalingTierList(s, schemas.ClusterVersionInformation_controlPlaneScalingTiers, v.ControlPlaneScalingTiers)
+	if v.ControlPlaneScalingTiers != nil {
+		serializeControlPlaneScalingTierList(s, schemas.ClusterVersionInformation_controlPlaneScalingTiers, v.ControlPlaneScalingTiers)
+	}
 	if v.DefaultPlatformVersion != nil {
 		s.WriteString(schemas.ClusterVersionInformation_defaultPlatformVersion, *v.DefaultPlatformVersion)
 	}
@@ -3008,7 +3186,9 @@ func (v *Compatibility) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultVersion != false {
 		s.WriteBool(schemas.Compatibility_defaultVersion, v.DefaultVersion)
 	}
-	serializeStringList(s, schemas.Compatibility_platformVersions, v.PlatformVersions)
+	if v.PlatformVersions != nil {
+		serializeStringList(s, schemas.Compatibility_platformVersions, v.PlatformVersions)
+	}
 }
 func (v *Compatibility) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Compatibility, func(s *smithy.Schema) error {
@@ -3059,7 +3239,9 @@ func (v *ComputeConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != nil {
 		s.WriteBool(schemas.ComputeConfigRequest_enabled, *v.Enabled)
 	}
-	serializeStringList(s, schemas.ComputeConfigRequest_nodePools, v.NodePools)
+	if v.NodePools != nil {
+		serializeStringList(s, schemas.ComputeConfigRequest_nodePools, v.NodePools)
+	}
 	if v.NodeRoleArn != nil {
 		s.WriteString(schemas.ComputeConfigRequest_nodeRoleArn, *v.NodeRoleArn)
 	}
@@ -3111,7 +3293,9 @@ func (v *ComputeConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != nil {
 		s.WriteBool(schemas.ComputeConfigResponse_enabled, *v.Enabled)
 	}
-	serializeStringList(s, schemas.ComputeConfigResponse_nodePools, v.NodePools)
+	if v.NodePools != nil {
+		serializeStringList(s, schemas.ComputeConfigResponse_nodePools, v.NodePools)
+	}
 	if v.NodeRoleArn != nil {
 		s.WriteString(schemas.ComputeConfigResponse_nodeRoleArn, *v.NodeRoleArn)
 	}
@@ -3513,6 +3697,42 @@ func (v *ControlPlaneScalingTierInfo) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Indicates the current configuration of Gateway API custom resource definition
+// (CRD) management on your EKS Auto Mode cluster. For example, if CRD management
+// is enabled or disabled. For more information, see EKS Auto Mode load balancing
+// capability in the Amazon EKS User Guide.
+type CrdManagementConfiguration struct {
+
+	// Indicates if Gateway API CRD management is enabled on your EKS Auto Mode
+	// cluster. If CRD management is enabled, EKS Auto Mode will create and update the
+	// Gateway API CRDs in your EKS Auto Mode cluster.
+	Managed *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *CrdManagementConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CrdManagementConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CrdManagementConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Managed != nil {
+		s.WriteBool(schemas.CrdManagementConfiguration_managed, *v.Managed)
+	}
+}
+func (v *CrdManagementConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CrdManagementConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CrdManagementConfiguration_managed:
+			v.Managed = new(bool)
+			return d.ReadBool(schemas.CrdManagementConfiguration_managed, v.Managed)
+		}
+		return nil
+	})
+}
+
 // The access configuration information for the cluster.
 type CreateAccessConfigRequest struct {
 
@@ -3592,7 +3812,9 @@ func (v *DeprecationDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeprecationDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClientStats(s, schemas.DeprecationDetail_clientStats, v.ClientStats)
+	if v.ClientStats != nil {
+		serializeClientStats(s, schemas.DeprecationDetail_clientStats, v.ClientStats)
+	}
 	if v.ReplacedWith != nil {
 		s.WriteString(schemas.DeprecationDetail_replacedWith, *v.ReplacedWith)
 	}
@@ -3789,18 +4011,24 @@ func (v *EksAnywhereSubscription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.EksAnywhereSubscription_id, *v.Id)
 	}
-	serializeStringList(s, schemas.EksAnywhereSubscription_licenseArns, v.LicenseArns)
+	if v.LicenseArns != nil {
+		serializeStringList(s, schemas.EksAnywhereSubscription_licenseArns, v.LicenseArns)
+	}
 	if v.LicenseQuantity != 0 {
 		s.WriteInt32(schemas.EksAnywhereSubscription_licenseQuantity, v.LicenseQuantity)
 	}
 	if v.LicenseType != "" {
 		s.WriteString(schemas.EksAnywhereSubscription_licenseType, string(v.LicenseType))
 	}
-	serializeLicenseList(s, schemas.EksAnywhereSubscription_licenses, v.Licenses)
+	if v.Licenses != nil {
+		serializeLicenseList(s, schemas.EksAnywhereSubscription_licenses, v.Licenses)
+	}
 	if v.Status != nil {
 		s.WriteString(schemas.EksAnywhereSubscription_status, *v.Status)
 	}
-	serializeTagMap(s, schemas.EksAnywhereSubscription_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.EksAnywhereSubscription_tags, v.Tags)
+	}
 	if v.Term != nil {
 		s.WriteStruct(schemas.EksAnywhereSubscription_term)
 		v.Term.SerializeMembers(s)
@@ -3911,6 +4139,11 @@ type ElasticLoadBalancing struct {
 	// and delete load balancers in your Amazon Web Services account.
 	Enabled *bool
 
+	// Indicates the current configuration of the Kubernetes Gateway API for the load
+	// balancing capability on your EKS Auto Mode cluster. For more information, see
+	// EKS Auto Mode load balancing capability in the Amazon EKS User Guide.
+	GatewayApi *GatewayApiConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -3924,6 +4157,11 @@ func (v *ElasticLoadBalancing) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != nil {
 		s.WriteBool(schemas.ElasticLoadBalancing_enabled, *v.Enabled)
 	}
+	if v.GatewayApi != nil {
+		s.WriteStruct(schemas.ElasticLoadBalancing_gatewayApi)
+		v.GatewayApi.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *ElasticLoadBalancing) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ElasticLoadBalancing, func(s *smithy.Schema) error {
@@ -3931,6 +4169,9 @@ func (v *ElasticLoadBalancing) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ElasticLoadBalancing_enabled:
 			v.Enabled = new(bool)
 			return d.ReadBool(schemas.ElasticLoadBalancing_enabled, v.Enabled)
+		case schemas.ElasticLoadBalancing_gatewayApi:
+			v.GatewayApi = &GatewayApiConfiguration{}
+			return v.GatewayApi.Deserialize(d)
 		}
 		return nil
 	})
@@ -3967,7 +4208,9 @@ func (v *EncryptionConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Provider.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.EncryptionConfig_resources, v.Resources)
+	if v.Resources != nil {
+		serializeStringList(s, schemas.EncryptionConfig_resources, v.Resources)
+	}
 }
 func (v *EncryptionConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EncryptionConfig, func(s *smithy.Schema) error {
@@ -4029,7 +4272,9 @@ func (v *ErrorDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.ErrorDetail_errorMessage, *v.ErrorMessage)
 	}
-	serializeStringList(s, schemas.ErrorDetail_resourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeStringList(s, schemas.ErrorDetail_resourceIds, v.ResourceIds)
+	}
 }
 func (v *ErrorDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ErrorDetail, func(s *smithy.Schema) error {
@@ -4202,12 +4447,18 @@ func (v *FargateProfile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PodExecutionRoleArn != nil {
 		s.WriteString(schemas.FargateProfile_podExecutionRoleArn, *v.PodExecutionRoleArn)
 	}
-	serializeFargateProfileSelectors(s, schemas.FargateProfile_selectors, v.Selectors)
+	if v.Selectors != nil {
+		serializeFargateProfileSelectors(s, schemas.FargateProfile_selectors, v.Selectors)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.FargateProfile_status, string(v.Status))
 	}
-	serializeStringList(s, schemas.FargateProfile_subnets, v.Subnets)
-	serializeTagMap(s, schemas.FargateProfile_tags, v.Tags)
+	if v.Subnets != nil {
+		serializeStringList(s, schemas.FargateProfile_subnets, v.Subnets)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.FargateProfile_tags, v.Tags)
+	}
 }
 func (v *FargateProfile) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FargateProfile, func(s *smithy.Schema) error {
@@ -4265,7 +4516,9 @@ func (v *FargateProfileHealth) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FargateProfileHealth) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFargateProfileIssueList(s, schemas.FargateProfileHealth_issues, v.Issues)
+	if v.Issues != nil {
+		serializeFargateProfileIssueList(s, schemas.FargateProfileHealth_issues, v.Issues)
+	}
 }
 func (v *FargateProfileHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FargateProfileHealth, func(s *smithy.Schema) error {
@@ -4305,7 +4558,9 @@ func (v *FargateProfileIssue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.FargateProfileIssue_message, *v.Message)
 	}
-	serializeStringList(s, schemas.FargateProfileIssue_resourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeStringList(s, schemas.FargateProfileIssue_resourceIds, v.ResourceIds)
+	}
 }
 func (v *FargateProfileIssue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FargateProfileIssue, func(s *smithy.Schema) error {
@@ -4347,7 +4602,9 @@ func (v *FargateProfileSelector) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FargateProfileSelector) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFargateProfileLabel(s, schemas.FargateProfileSelector_labels, v.Labels)
+	if v.Labels != nil {
+		serializeFargateProfileLabel(s, schemas.FargateProfileSelector_labels, v.Labels)
+	}
 	if v.Namespace != nil {
 		s.WriteString(schemas.FargateProfileSelector_namespace, *v.Namespace)
 	}
@@ -4360,6 +4617,43 @@ func (v *FargateProfileSelector) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FargateProfileSelector_namespace:
 			v.Namespace = new(string)
 			return d.ReadString(schemas.FargateProfileSelector_namespace, v.Namespace)
+		}
+		return nil
+	})
+}
+
+// Indicates the current configuration of the Kubernetes Gateway API for the load
+// balancing capability on your EKS Auto Mode cluster. For more information, see
+// EKS Auto Mode load balancing capability in the Amazon EKS User Guide.
+type GatewayApiConfiguration struct {
+
+	// Indicates the current configuration of Gateway API custom resource definition
+	// (CRD) management on your EKS Auto Mode cluster. For example, if CRD management
+	// is enabled or disabled.
+	Crds *CrdManagementConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *GatewayApiConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GatewayApiConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GatewayApiConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Crds != nil {
+		s.WriteStruct(schemas.GatewayApiConfiguration_crds)
+		v.Crds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GatewayApiConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GatewayApiConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GatewayApiConfiguration_crds:
+			v.Crds = &CrdManagementConfiguration{}
+			return v.Crds.Deserialize(d)
 		}
 		return nil
 	})
@@ -4629,7 +4923,9 @@ func (v *Insight) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Insight) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalInfoMap(s, schemas.Insight_additionalInfo, v.AdditionalInfo)
+	if v.AdditionalInfo != nil {
+		serializeAdditionalInfoMap(s, schemas.Insight_additionalInfo, v.AdditionalInfo)
+	}
 	if v.Category != "" {
 		s.WriteString(schemas.Insight_category, string(v.Category))
 	}
@@ -4664,7 +4960,9 @@ func (v *Insight) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Recommendation != nil {
 		s.WriteString(schemas.Insight_recommendation, *v.Recommendation)
 	}
-	serializeInsightResourceDetails(s, schemas.Insight_resources, v.Resources)
+	if v.Resources != nil {
+		serializeInsightResourceDetails(s, schemas.Insight_resources, v.Resources)
+	}
 }
 func (v *Insight) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Insight, func(s *smithy.Schema) error {
@@ -4733,8 +5031,12 @@ func (v *InsightCategorySpecificSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InsightCategorySpecificSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAddonCompatibilityDetails(s, schemas.InsightCategorySpecificSummary_addonCompatibilityDetails, v.AddonCompatibilityDetails)
-	serializeDeprecationDetails(s, schemas.InsightCategorySpecificSummary_deprecationDetails, v.DeprecationDetails)
+	if v.AddonCompatibilityDetails != nil {
+		serializeAddonCompatibilityDetails(s, schemas.InsightCategorySpecificSummary_addonCompatibilityDetails, v.AddonCompatibilityDetails)
+	}
+	if v.DeprecationDetails != nil {
+		serializeDeprecationDetails(s, schemas.InsightCategorySpecificSummary_deprecationDetails, v.DeprecationDetails)
+	}
 }
 func (v *InsightCategorySpecificSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InsightCategorySpecificSummary, func(s *smithy.Schema) error {
@@ -4812,6 +5114,10 @@ type InsightsFilter struct {
 	//   - MISCONFIGURATION : Amazon EKS identifies misconfiguration in your EKS Hybrid
 	//   Nodes setup that could impair functionality of your cluster or workloads. These
 	//   are called configuration insights.
+	//
+	//   - CA_ROTATION : Amazon EKS identifies issues that could impact your ability to
+	//   complete a cluster certificate authority (CA) rotation. These are called CA
+	//   rotation insights.
 	Categories []Category
 
 	// The Kubernetes versions to use to filter the insights.
@@ -4830,9 +5136,15 @@ func (v *InsightsFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InsightsFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCategoryList(s, schemas.InsightsFilter_categories, v.Categories)
-	serializeStringList(s, schemas.InsightsFilter_kubernetesVersions, v.KubernetesVersions)
-	serializeInsightStatusValueList(s, schemas.InsightsFilter_statuses, v.Statuses)
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.InsightsFilter_categories, v.Categories)
+	}
+	if v.KubernetesVersions != nil {
+		serializeStringList(s, schemas.InsightsFilter_kubernetesVersions, v.KubernetesVersions)
+	}
+	if v.Statuses != nil {
+		serializeInsightStatusValueList(s, schemas.InsightsFilter_statuses, v.Statuses)
+	}
 }
 func (v *InsightsFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InsightsFilter, func(s *smithy.Schema) error {
@@ -5209,7 +5521,9 @@ func (v *Issue) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.Issue_message, *v.Message)
 	}
-	serializeStringList(s, schemas.Issue_resourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeStringList(s, schemas.Issue_resourceIds, v.ResourceIds)
+	}
 }
 func (v *Issue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Issue, func(s *smithy.Schema) error {
@@ -5894,7 +6208,9 @@ func (v *Logging) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Logging) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLogSetups(s, schemas.Logging_clusterLogging, v.ClusterLogging)
+	if v.ClusterLogging != nil {
+		serializeLogSetups(s, schemas.Logging_clusterLogging, v.ClusterLogging)
+	}
 }
 func (v *Logging) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Logging, func(s *smithy.Schema) error {
@@ -5932,7 +6248,9 @@ func (v *LogSetup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != nil {
 		s.WriteBool(schemas.LogSetup_enabled, *v.Enabled)
 	}
-	serializeLogTypes(s, schemas.LogSetup_types, v.Types)
+	if v.Types != nil {
+		serializeLogTypes(s, schemas.LogSetup_types, v.Types)
+	}
 }
 func (v *LogSetup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LogSetup, func(s *smithy.Schema) error {
@@ -6127,8 +6445,12 @@ func (v *Nodegroup) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Health.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.Nodegroup_instanceTypes, v.InstanceTypes)
-	serializelabelsMap(s, schemas.Nodegroup_labels, v.Labels)
+	if v.InstanceTypes != nil {
+		serializeStringList(s, schemas.Nodegroup_instanceTypes, v.InstanceTypes)
+	}
+	if v.Labels != nil {
+		serializelabelsMap(s, schemas.Nodegroup_labels, v.Labels)
+	}
 	if v.LaunchTemplate != nil {
 		s.WriteStruct(schemas.Nodegroup_launchTemplate)
 		v.LaunchTemplate.SerializeMembers(s)
@@ -6172,9 +6494,15 @@ func (v *Nodegroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.Nodegroup_status, string(v.Status))
 	}
-	serializeStringList(s, schemas.Nodegroup_subnets, v.Subnets)
-	serializeTagMap(s, schemas.Nodegroup_tags, v.Tags)
-	serializetaintsList(s, schemas.Nodegroup_taints, v.Taints)
+	if v.Subnets != nil {
+		serializeStringList(s, schemas.Nodegroup_subnets, v.Subnets)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Nodegroup_tags, v.Tags)
+	}
+	if v.Taints != nil {
+		serializetaintsList(s, schemas.Nodegroup_taints, v.Taints)
+	}
 	if v.UpdateConfig != nil {
 		s.WriteStruct(schemas.Nodegroup_updateConfig)
 		v.UpdateConfig.SerializeMembers(s)
@@ -6295,7 +6623,9 @@ func (v *NodegroupHealth) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NodegroupHealth) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIssueList(s, schemas.NodegroupHealth_issues, v.Issues)
+	if v.Issues != nil {
+		serializeIssueList(s, schemas.NodegroupHealth_issues, v.Issues)
+	}
 }
 func (v *NodegroupHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NodegroupHealth, func(s *smithy.Schema) error {
@@ -6328,7 +6658,9 @@ func (v *NodegroupResources) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NodegroupResources) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoScalingGroupList(s, schemas.NodegroupResources_autoScalingGroups, v.AutoScalingGroups)
+	if v.AutoScalingGroups != nil {
+		serializeAutoScalingGroupList(s, schemas.NodegroupResources_autoScalingGroups, v.AutoScalingGroups)
+	}
 	if v.RemoteAccessSecurityGroup != nil {
 		s.WriteString(schemas.NodegroupResources_remoteAccessSecurityGroup, *v.RemoteAccessSecurityGroup)
 	}
@@ -6556,7 +6888,9 @@ func (v *NodeRepairConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MaxUnhealthyNodeThresholdPercentage != nil {
 		s.WriteInt32(schemas.NodeRepairConfig_maxUnhealthyNodeThresholdPercentage, *v.MaxUnhealthyNodeThresholdPercentage)
 	}
-	serializeNodeRepairConfigOverridesList(s, schemas.NodeRepairConfig_nodeRepairConfigOverrides, v.NodeRepairConfigOverrides)
+	if v.NodeRepairConfigOverrides != nil {
+		serializeNodeRepairConfigOverridesList(s, schemas.NodeRepairConfig_nodeRepairConfigOverrides, v.NodeRepairConfigOverrides)
+	}
 }
 func (v *NodeRepairConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NodeRepairConfig, func(s *smithy.Schema) error {
@@ -6830,11 +7164,15 @@ func (v *OidcIdentityProviderConfig) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.IssuerUrl != nil {
 		s.WriteString(schemas.OidcIdentityProviderConfig_issuerUrl, *v.IssuerUrl)
 	}
-	serializerequiredClaimsMap(s, schemas.OidcIdentityProviderConfig_requiredClaims, v.RequiredClaims)
+	if v.RequiredClaims != nil {
+		serializerequiredClaimsMap(s, schemas.OidcIdentityProviderConfig_requiredClaims, v.RequiredClaims)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.OidcIdentityProviderConfig_status, string(v.Status))
 	}
-	serializeTagMap(s, schemas.OidcIdentityProviderConfig_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.OidcIdentityProviderConfig_tags, v.Tags)
+	}
 	if v.UsernameClaim != nil {
 		s.WriteString(schemas.OidcIdentityProviderConfig_usernameClaim, *v.UsernameClaim)
 	}
@@ -6972,7 +7310,9 @@ func (v *OidcIdentityProviderConfigRequest) SerializeMembers(s smithy.ShapeSeria
 	if v.IssuerUrl != nil {
 		s.WriteString(schemas.OidcIdentityProviderConfigRequest_issuerUrl, *v.IssuerUrl)
 	}
-	serializerequiredClaimsMap(s, schemas.OidcIdentityProviderConfigRequest_requiredClaims, v.RequiredClaims)
+	if v.RequiredClaims != nil {
+		serializerequiredClaimsMap(s, schemas.OidcIdentityProviderConfigRequest_requiredClaims, v.RequiredClaims)
+	}
 	if v.UsernameClaim != nil {
 		s.WriteString(schemas.OidcIdentityProviderConfigRequest_usernameClaim, *v.UsernameClaim)
 	}
@@ -7082,7 +7422,9 @@ func (v *OutpostConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
 		v.EtcdPlacement.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.OutpostConfigRequest_outpostArns, v.OutpostArns)
+	if v.OutpostArns != nil {
+		serializeStringList(s, schemas.OutpostConfigRequest_outpostArns, v.OutpostArns)
+	}
 }
 func (v *OutpostConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OutpostConfigRequest, func(s *smithy.Schema) error {
@@ -7169,7 +7511,9 @@ func (v *OutpostConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.EtcdPlacement.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.OutpostConfigResponse_outpostArns, v.OutpostArns)
+	if v.OutpostArns != nil {
+		serializeStringList(s, schemas.OutpostConfigResponse_outpostArns, v.OutpostArns)
+	}
 }
 func (v *OutpostConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OutpostConfigResponse, func(s *smithy.Schema) error {
@@ -7396,6 +7740,12 @@ type PodIdentityAssociation struct {
 	// role, then the credentials for this role are injected into the Pod.
 	TargetRoleArn *string
 
+	// The workload identity configuration of the association. This object is absent
+	// if workload identity was never configured for the association. It shows the
+	// stored configuration. After a change, workloads that are already running might
+	// use the previous configuration until their current session expires.
+	WorkloadIdentityConfig *WorkloadIdentityConfigResponse
+
 	noSmithyDocumentSerde
 }
 
@@ -7442,9 +7792,16 @@ func (v *PodIdentityAssociation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceAccount != nil {
 		s.WriteString(schemas.PodIdentityAssociation_serviceAccount, *v.ServiceAccount)
 	}
-	serializeTagMap(s, schemas.PodIdentityAssociation_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.PodIdentityAssociation_tags, v.Tags)
+	}
 	if v.TargetRoleArn != nil {
 		s.WriteString(schemas.PodIdentityAssociation_targetRoleArn, *v.TargetRoleArn)
+	}
+	if v.WorkloadIdentityConfig != nil {
+		s.WriteStruct(schemas.PodIdentityAssociation_workloadIdentityConfig)
+		v.WorkloadIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 }
 func (v *PodIdentityAssociation) Deserialize(d smithy.ShapeDeserializer) error {
@@ -7491,6 +7848,9 @@ func (v *PodIdentityAssociation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PodIdentityAssociation_targetRoleArn:
 			v.TargetRoleArn = new(string)
 			return d.ReadString(schemas.PodIdentityAssociation_targetRoleArn, v.TargetRoleArn)
+		case schemas.PodIdentityAssociation_workloadIdentityConfig:
+			v.WorkloadIdentityConfig = &WorkloadIdentityConfigResponse{}
+			return v.WorkloadIdentityConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -7749,7 +8109,9 @@ func (v *RemoteAccessConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Ec2SshKey != nil {
 		s.WriteString(schemas.RemoteAccessConfig_ec2SshKey, *v.Ec2SshKey)
 	}
-	serializeStringList(s, schemas.RemoteAccessConfig_sourceSecurityGroups, v.SourceSecurityGroups)
+	if v.SourceSecurityGroups != nil {
+		serializeStringList(s, schemas.RemoteAccessConfig_sourceSecurityGroups, v.SourceSecurityGroups)
+	}
 }
 func (v *RemoteAccessConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RemoteAccessConfig, func(s *smithy.Schema) error {
@@ -7831,8 +8193,12 @@ func (v *RemoteNetworkConfigRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RemoteNetworkConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRemoteNodeNetworkList(s, schemas.RemoteNetworkConfigRequest_remoteNodeNetworks, v.RemoteNodeNetworks)
-	serializeRemotePodNetworkList(s, schemas.RemoteNetworkConfigRequest_remotePodNetworks, v.RemotePodNetworks)
+	if v.RemoteNodeNetworks != nil {
+		serializeRemoteNodeNetworkList(s, schemas.RemoteNetworkConfigRequest_remoteNodeNetworks, v.RemoteNodeNetworks)
+	}
+	if v.RemotePodNetworks != nil {
+		serializeRemotePodNetworkList(s, schemas.RemoteNetworkConfigRequest_remotePodNetworks, v.RemotePodNetworks)
+	}
 }
 func (v *RemoteNetworkConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RemoteNetworkConfigRequest, func(s *smithy.Schema) error {
@@ -7867,8 +8233,12 @@ func (v *RemoteNetworkConfigResponse) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RemoteNetworkConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRemoteNodeNetworkList(s, schemas.RemoteNetworkConfigResponse_remoteNodeNetworks, v.RemoteNodeNetworks)
-	serializeRemotePodNetworkList(s, schemas.RemoteNetworkConfigResponse_remotePodNetworks, v.RemotePodNetworks)
+	if v.RemoteNodeNetworks != nil {
+		serializeRemoteNodeNetworkList(s, schemas.RemoteNetworkConfigResponse_remoteNodeNetworks, v.RemoteNodeNetworks)
+	}
+	if v.RemotePodNetworks != nil {
+		serializeRemotePodNetworkList(s, schemas.RemoteNetworkConfigResponse_remotePodNetworks, v.RemotePodNetworks)
+	}
 }
 func (v *RemoteNetworkConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RemoteNetworkConfigResponse, func(s *smithy.Schema) error {
@@ -7956,7 +8326,9 @@ func (v *RemoteNodeNetwork) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RemoteNodeNetwork) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.RemoteNodeNetwork_cidrs, v.Cidrs)
+	if v.Cidrs != nil {
+		serializeStringList(s, schemas.RemoteNodeNetwork_cidrs, v.Cidrs)
+	}
 }
 func (v *RemoteNodeNetwork) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RemoteNodeNetwork, func(s *smithy.Schema) error {
@@ -8020,7 +8392,9 @@ func (v *RemotePodNetwork) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RemotePodNetwork) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.RemotePodNetwork_cidrs, v.Cidrs)
+	if v.Cidrs != nil {
+		serializeStringList(s, schemas.RemotePodNetwork_cidrs, v.Cidrs)
+	}
 }
 func (v *RemotePodNetwork) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RemotePodNetwork, func(s *smithy.Schema) error {
@@ -8169,7 +8543,9 @@ func (v *ScoringStrategy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ScoringStrategy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourceWeightList(s, schemas.ScoringStrategy_resources, v.Resources)
+	if v.Resources != nil {
+		serializeResourceWeightList(s, schemas.ScoringStrategy_resources, v.Resources)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.ScoringStrategy_type, string(v.Type))
 	}
@@ -8516,6 +8892,12 @@ type Update struct {
 	Status UpdateStatus
 
 	// The type of the update.
+	//
+	// A PlatformVersionUpdate is an update that Amazon EKS applies to the platform
+	// version of your cluster. Amazon EKS starts these updates; you don't request
+	// them. The update parameters contain the Kubernetes version of the cluster (
+	// Version ), the new platform version ( PlatformVersion ), and the platform
+	// version before the update ( PreviousPlatformVersion ).
 	Type UpdateType
 
 	noSmithyDocumentSerde
@@ -8536,11 +8918,15 @@ func (v *Update) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.Update_createdAt, *v.CreatedAt)
 	}
-	serializeErrorDetails(s, schemas.Update_errors, v.Errors)
+	if v.Errors != nil {
+		serializeErrorDetails(s, schemas.Update_errors, v.Errors)
+	}
 	if v.Id != nil {
 		s.WriteString(schemas.Update_id, *v.Id)
 	}
-	serializeUpdateParams(s, schemas.Update_params, v.Params)
+	if v.Params != nil {
+		serializeUpdateParams(s, schemas.Update_params, v.Params)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.Update_status, string(v.Status))
 	}
@@ -8618,6 +9004,54 @@ func (v *UpdateAccessConfigRequest) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// Configuration updates for an ACK (Amazon Web Services Controllers for
+// Kubernetes) capability. You only need to specify the fields that you want to
+// update.
+type UpdateAckConfig struct {
+
+	// An updated list of ACK service names whose controllers are turned off for this
+	// capability. This list replaces the previous list instead of merging with it, so
+	// specify the complete set of services that you want turned off. If you omit this
+	// field, the previous list is unchanged. To turn all services back on, specify an
+	// empty list.
+	DisabledServices []string
+
+	// Specifies whether ACK controllers resolve resource references to resources in a
+	// different Kubernetes namespace. Set this value to false to require references
+	// to remain within the same namespace, or true to allow cross-namespace
+	// references. If you omit this field, the current value is unchanged.
+	EnableCrossNamespace *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdateAckConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateAckConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateAckConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisabledServices != nil {
+		serializeAckDisabledServicesList(s, schemas.UpdateAckConfig_disabledServices, v.DisabledServices)
+	}
+	if v.EnableCrossNamespace != nil {
+		s.WriteBool(schemas.UpdateAckConfig_enableCrossNamespace, *v.EnableCrossNamespace)
+	}
+}
+func (v *UpdateAckConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateAckConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateAckConfig_disabledServices:
+			return deserializeAckDisabledServicesList(d, schemas.UpdateAckConfig_disabledServices, &v.DisabledServices)
+		case schemas.UpdateAckConfig_enableCrossNamespace:
+			v.EnableCrossNamespace = new(bool)
+			return d.ReadBool(schemas.UpdateAckConfig_enableCrossNamespace, v.EnableCrossNamespace)
+		}
+		return nil
+	})
+}
+
 // Configuration updates for an Argo CD capability. You only need to specify the
 // fields you want to update.
 type UpdateArgoCdConfig struct {
@@ -8670,6 +9104,10 @@ func (v *UpdateArgoCdConfig) Deserialize(d smithy.ShapeDeserializer) error {
 // capability type.
 type UpdateCapabilityConfiguration struct {
 
+	// Configuration updates specific to ACK (Amazon Web Services Controllers for
+	// Kubernetes) capabilities.
+	Ack *UpdateAckConfig
+
 	// Configuration updates specific to Argo CD capabilities.
 	ArgoCd *UpdateArgoCdConfig
 
@@ -8683,6 +9121,11 @@ func (v *UpdateCapabilityConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateCapabilityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ack != nil {
+		s.WriteStruct(schemas.UpdateCapabilityConfiguration_ack)
+		v.Ack.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ArgoCd != nil {
 		s.WriteStruct(schemas.UpdateCapabilityConfiguration_argoCd)
 		v.ArgoCd.SerializeMembers(s)
@@ -8692,6 +9135,9 @@ func (v *UpdateCapabilityConfiguration) SerializeMembers(s smithy.ShapeSerialize
 func (v *UpdateCapabilityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateCapabilityConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.UpdateCapabilityConfiguration_ack:
+			v.Ack = &UpdateAckConfig{}
+			return v.Ack.Deserialize(d)
 		case schemas.UpdateCapabilityConfiguration_argoCd:
 			v.ArgoCd = &UpdateArgoCdConfig{}
 			return v.ArgoCd.Deserialize(d)
@@ -8719,8 +9165,12 @@ func (v *UpdateLabelsPayload) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateLabelsPayload) SerializeMembers(s smithy.ShapeSerializer) {
-	serializelabelsMap(s, schemas.UpdateLabelsPayload_addOrUpdateLabels, v.AddOrUpdateLabels)
-	serializelabelsKeyList(s, schemas.UpdateLabelsPayload_removeLabels, v.RemoveLabels)
+	if v.AddOrUpdateLabels != nil {
+		serializelabelsMap(s, schemas.UpdateLabelsPayload_addOrUpdateLabels, v.AddOrUpdateLabels)
+	}
+	if v.RemoveLabels != nil {
+		serializelabelsKeyList(s, schemas.UpdateLabelsPayload_removeLabels, v.RemoveLabels)
+	}
 }
 func (v *UpdateLabelsPayload) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateLabelsPayload, func(s *smithy.Schema) error {
@@ -8738,6 +9188,9 @@ func (v *UpdateLabelsPayload) Deserialize(d smithy.ShapeDeserializer) error {
 type UpdateParam struct {
 
 	// The keys associated with an update request.
+	//
+	// For a PlatformVersionUpdate , PreviousPlatformVersion is the platform version
+	// of the cluster before the update.
 	Type UpdateParamType
 
 	// The value of the keys submitted as part of an update request.
@@ -8802,8 +9255,12 @@ func (v *UpdateRoleMappings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateRoleMappings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeArgoCdRoleMappingList(s, schemas.UpdateRoleMappings_addOrUpdateRoleMappings, v.AddOrUpdateRoleMappings)
-	serializeArgoCdRoleMappingList(s, schemas.UpdateRoleMappings_removeRoleMappings, v.RemoveRoleMappings)
+	if v.AddOrUpdateRoleMappings != nil {
+		serializeArgoCdRoleMappingList(s, schemas.UpdateRoleMappings_addOrUpdateRoleMappings, v.AddOrUpdateRoleMappings)
+	}
+	if v.RemoveRoleMappings != nil {
+		serializeArgoCdRoleMappingList(s, schemas.UpdateRoleMappings_removeRoleMappings, v.RemoveRoleMappings)
+	}
 }
 func (v *UpdateRoleMappings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateRoleMappings, func(s *smithy.Schema) error {
@@ -8839,8 +9296,12 @@ func (v *UpdateTaintsPayload) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateTaintsPayload) SerializeMembers(s smithy.ShapeSerializer) {
-	serializetaintsList(s, schemas.UpdateTaintsPayload_addOrUpdateTaints, v.AddOrUpdateTaints)
-	serializetaintsList(s, schemas.UpdateTaintsPayload_removeTaints, v.RemoveTaints)
+	if v.AddOrUpdateTaints != nil {
+		serializetaintsList(s, schemas.UpdateTaintsPayload_addOrUpdateTaints, v.AddOrUpdateTaints)
+	}
+	if v.RemoveTaints != nil {
+		serializetaintsList(s, schemas.UpdateTaintsPayload_removeTaints, v.RemoveTaints)
+	}
 }
 func (v *UpdateTaintsPayload) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateTaintsPayload, func(s *smithy.Schema) error {
@@ -9037,9 +9498,15 @@ func (v *VpcConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndpointPublicAccess != nil {
 		s.WriteBool(schemas.VpcConfigRequest_endpointPublicAccess, *v.EndpointPublicAccess)
 	}
-	serializeStringList(s, schemas.VpcConfigRequest_publicAccessCidrs, v.PublicAccessCidrs)
-	serializeStringList(s, schemas.VpcConfigRequest_securityGroupIds, v.SecurityGroupIds)
-	serializeStringList(s, schemas.VpcConfigRequest_subnetIds, v.SubnetIds)
+	if v.PublicAccessCidrs != nil {
+		serializeStringList(s, schemas.VpcConfigRequest_publicAccessCidrs, v.PublicAccessCidrs)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeStringList(s, schemas.VpcConfigRequest_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.VpcConfigRequest_subnetIds, v.SubnetIds)
+	}
 }
 func (v *VpcConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VpcConfigRequest, func(s *smithy.Schema) error {
@@ -9148,9 +9615,15 @@ func (v *VpcConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndpointPublicAccess != false {
 		s.WriteBool(schemas.VpcConfigResponse_endpointPublicAccess, v.EndpointPublicAccess)
 	}
-	serializeStringList(s, schemas.VpcConfigResponse_publicAccessCidrs, v.PublicAccessCidrs)
-	serializeStringList(s, schemas.VpcConfigResponse_securityGroupIds, v.SecurityGroupIds)
-	serializeStringList(s, schemas.VpcConfigResponse_subnetIds, v.SubnetIds)
+	if v.PublicAccessCidrs != nil {
+		serializeStringList(s, schemas.VpcConfigResponse_publicAccessCidrs, v.PublicAccessCidrs)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeStringList(s, schemas.VpcConfigResponse_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.VpcConfigResponse_subnetIds, v.SubnetIds)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.VpcConfigResponse_vpcId, *v.VpcId)
 	}
@@ -9268,6 +9741,121 @@ func (v *WarmPoolConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.WarmPoolConfig_reuseOnScaleIn:
 			v.ReuseOnScaleIn = new(bool)
 			return d.ReadBool(schemas.WarmPoolConfig_reuseOnScaleIn, v.ReuseOnScaleIn)
+		}
+		return nil
+	})
+}
+
+// The workload identity configuration for an EKS Pod Identity association.
+type WorkloadIdentityConfigRequest struct {
+
+	// Whether workload identity is enabled for the association. This value is
+	// required when you include workloadIdentityConfig in a create request. When you
+	// update an association, omit this value to keep the current value.
+	Enabled *bool
+
+	// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for
+	// the association. The provider is the authority that issues the workload's
+	// identity context. It can be in the same Amazon Web Services account as the
+	// cluster, or it can be an organization-level provider. Provide providerArn and
+	// templateArn together.
+	ProviderArn *string
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template to use for
+	// the association. The template defines how attested facts about the workload,
+	// such as its Kubernetes namespace, service account, and Pod, are rendered into
+	// the workload's SPIFFE ID. The template's policy defines the attestation that a
+	// Pod must satisfy to receive a workload identity.
+	//
+	// The template must be in the same Amazon Web Services account as the cluster.
+	// Provide templateArn and providerArn together.
+	TemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityConfigRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WorkloadIdentityConfigRequest_enabled, *v.Enabled)
+	}
+	if v.ProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigRequest_providerArn, *v.ProviderArn)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigRequest_templateArn, *v.TemplateArn)
+	}
+}
+func (v *WorkloadIdentityConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityConfigRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityConfigRequest_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WorkloadIdentityConfigRequest_enabled, v.Enabled)
+		case schemas.WorkloadIdentityConfigRequest_providerArn:
+			v.ProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigRequest_providerArn, v.ProviderArn)
+		case schemas.WorkloadIdentityConfigRequest_templateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigRequest_templateArn, v.TemplateArn)
+		}
+		return nil
+	})
+}
+
+// The workload identity configuration that's stored on an EKS Pod Identity
+// association.
+type WorkloadIdentityConfigResponse struct {
+
+	// Whether workload identity is enabled for the association. When this value is
+	// false , the templateArn and providerArn values, if present, aren't in effect.
+	Enabled *bool
+
+	// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's
+	// stored on the association.
+	ProviderArn *string
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template that's
+	// stored on the association.
+	TemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityConfigResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WorkloadIdentityConfigResponse_enabled, *v.Enabled)
+	}
+	if v.ProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigResponse_providerArn, *v.ProviderArn)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigResponse_templateArn, *v.TemplateArn)
+	}
+}
+func (v *WorkloadIdentityConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityConfigResponse_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WorkloadIdentityConfigResponse_enabled, v.Enabled)
+		case schemas.WorkloadIdentityConfigResponse_providerArn:
+			v.ProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigResponse_providerArn, v.ProviderArn)
+		case schemas.WorkloadIdentityConfigResponse_templateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigResponse_templateArn, v.TemplateArn)
 		}
 		return nil
 	})

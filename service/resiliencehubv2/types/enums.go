@@ -321,6 +321,97 @@ func (DependencyInsightsStatus) Values() []DependencyInsightsStatus {
 	}
 }
 
+type DevOpsAgentConfidence string
+
+// Enum values for DevOpsAgentConfidence
+const (
+	DevOpsAgentConfidenceHigh   DevOpsAgentConfidence = "HIGH"
+	DevOpsAgentConfidenceMedium DevOpsAgentConfidence = "MEDIUM"
+	DevOpsAgentConfidenceLow    DevOpsAgentConfidence = "LOW"
+)
+
+// Values returns all known values for DevOpsAgentConfidence. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DevOpsAgentConfidence) Values() []DevOpsAgentConfidence {
+	return []DevOpsAgentConfidence{
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+	}
+}
+
+type DevOpsAgentConnectionStatus string
+
+// Enum values for DevOpsAgentConnectionStatus
+const (
+	DevOpsAgentConnectionStatusConnecting   DevOpsAgentConnectionStatus = "CONNECTING"
+	DevOpsAgentConnectionStatusConnected    DevOpsAgentConnectionStatus = "CONNECTED"
+	DevOpsAgentConnectionStatusDisconnected DevOpsAgentConnectionStatus = "DISCONNECTED"
+	DevOpsAgentConnectionStatusFailed       DevOpsAgentConnectionStatus = "FAILED"
+)
+
+// Values returns all known values for DevOpsAgentConnectionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DevOpsAgentConnectionStatus) Values() []DevOpsAgentConnectionStatus {
+	return []DevOpsAgentConnectionStatus{
+		"CONNECTING",
+		"CONNECTED",
+		"DISCONNECTED",
+		"FAILED",
+	}
+}
+
+type DevOpsAgentInvestigationStatus string
+
+// Enum values for DevOpsAgentInvestigationStatus
+const (
+	DevOpsAgentInvestigationStatusPending    DevOpsAgentInvestigationStatus = "PENDING"
+	DevOpsAgentInvestigationStatusInProgress DevOpsAgentInvestigationStatus = "IN_PROGRESS"
+	DevOpsAgentInvestigationStatusCompleted  DevOpsAgentInvestigationStatus = "COMPLETED"
+	DevOpsAgentInvestigationStatusFailed     DevOpsAgentInvestigationStatus = "FAILED"
+	DevOpsAgentInvestigationStatusTimedOut   DevOpsAgentInvestigationStatus = "TIMED_OUT"
+	DevOpsAgentInvestigationStatusCanceled   DevOpsAgentInvestigationStatus = "CANCELED"
+)
+
+// Values returns all known values for DevOpsAgentInvestigationStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DevOpsAgentInvestigationStatus) Values() []DevOpsAgentInvestigationStatus {
+	return []DevOpsAgentInvestigationStatus{
+		"PENDING",
+		"IN_PROGRESS",
+		"COMPLETED",
+		"FAILED",
+		"TIMED_OUT",
+		"CANCELED",
+	}
+}
+
+type DevOpsAgentVerdict string
+
+// Enum values for DevOpsAgentVerdict
+const (
+	DevOpsAgentVerdictPass DevOpsAgentVerdict = "PASS"
+	DevOpsAgentVerdictFail DevOpsAgentVerdict = "FAIL"
+)
+
+// Values returns all known values for DevOpsAgentVerdict. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DevOpsAgentVerdict) Values() []DevOpsAgentVerdict {
+	return []DevOpsAgentVerdict{
+		"PASS",
+		"FAIL",
+	}
+}
+
 type EksLabelSelectorOperator string
 
 // Enum values for EksLabelSelectorOperator
@@ -341,6 +432,25 @@ func (EksLabelSelectorOperator) Values() []EksLabelSelectorOperator {
 		"NOT_IN",
 		"EXISTS",
 		"DOES_NOT_EXIST",
+	}
+}
+
+type EnablementStatus string
+
+// Enum values for EnablementStatus
+const (
+	EnablementStatusEnabled  EnablementStatus = "ENABLED"
+	EnablementStatusDisabled EnablementStatus = "DISABLED"
+)
+
+// Values returns all known values for EnablementStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnablementStatus) Values() []EnablementStatus {
+	return []EnablementStatus{
+		"ENABLED",
+		"DISABLED",
 	}
 }
 
@@ -756,6 +866,109 @@ func (ResourceDiscoveryRunStatus) Values() []ResourceDiscoveryRunStatus {
 	}
 }
 
+type ScoreBand string
+
+// Enum values for ScoreBand
+const (
+	ScoreBandGood           ScoreBand = "GOOD"
+	ScoreBandFair           ScoreBand = "FAIR"
+	ScoreBandNeedsAttention ScoreBand = "NEEDS_ATTENTION"
+)
+
+// Values returns all known values for ScoreBand. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoreBand) Values() []ScoreBand {
+	return []ScoreBand{
+		"GOOD",
+		"FAIR",
+		"NEEDS_ATTENTION",
+	}
+}
+
+type ScoreSignalName string
+
+// Enum values for ScoreSignalName
+const (
+	ScoreSignalNameFailureModeFindingSeverity       ScoreSignalName = "FAILURE_MODE_FINDING_SEVERITY"
+	ScoreSignalNameFailureModeFindingResolutionRate ScoreSignalName = "FAILURE_MODE_FINDING_RESOLUTION_RATE"
+	ScoreSignalNamePolicyAchievability              ScoreSignalName = "POLICY_ACHIEVABILITY"
+	ScoreSignalNameFailureModeAssessmentRecency     ScoreSignalName = "FAILURE_MODE_ASSESSMENT_RECENCY"
+	ScoreSignalNameTestRunSuccessRate               ScoreSignalName = "TEST_RUN_SUCCESS_RATE"
+)
+
+// Values returns all known values for ScoreSignalName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoreSignalName) Values() []ScoreSignalName {
+	return []ScoreSignalName{
+		"FAILURE_MODE_FINDING_SEVERITY",
+		"FAILURE_MODE_FINDING_RESOLUTION_RATE",
+		"POLICY_ACHIEVABILITY",
+		"FAILURE_MODE_ASSESSMENT_RECENCY",
+		"TEST_RUN_SUCCESS_RATE",
+	}
+}
+
+type ScoreSignalStatus string
+
+// Enum values for ScoreSignalStatus
+const (
+	ScoreSignalStatusScored           ScoreSignalStatus = "SCORED"
+	ScoreSignalStatusInsufficientData ScoreSignalStatus = "INSUFFICIENT_DATA"
+)
+
+// Values returns all known values for ScoreSignalStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoreSignalStatus) Values() []ScoreSignalStatus {
+	return []ScoreSignalStatus{
+		"SCORED",
+		"INSUFFICIENT_DATA",
+	}
+}
+
+type ScoringConfigurationScope string
+
+// Enum values for ScoringConfigurationScope
+const (
+	ScoringConfigurationScopeAccount     ScoringConfigurationScope = "ACCOUNT"
+	ScoringConfigurationScopeOrgStandard ScoringConfigurationScope = "ORG_STANDARD"
+)
+
+// Values returns all known values for ScoringConfigurationScope. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoringConfigurationScope) Values() []ScoringConfigurationScope {
+	return []ScoringConfigurationScope{
+		"ACCOUNT",
+		"ORG_STANDARD",
+	}
+}
+
+type ScoringConfigurationSource string
+
+// Enum values for ScoringConfigurationSource
+const (
+	ScoringConfigurationSourceSelf ScoringConfigurationSource = "SELF"
+	ScoringConfigurationSourceOrg  ScoringConfigurationSource = "ORG"
+)
+
+// Values returns all known values for ScoringConfigurationSource. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoringConfigurationSource) Values() []ScoringConfigurationSource {
+	return []ScoringConfigurationSource{
+		"SELF",
+		"ORG",
+	}
+}
+
 type ServiceEventType string
 
 // Enum values for ServiceEventType
@@ -847,6 +1060,31 @@ func (ServiceFunctionSource) Values() []ServiceFunctionSource {
 	}
 }
 
+type ServiceScoreEventType string
+
+// Enum values for ServiceScoreEventType
+const (
+	ServiceScoreEventTypeFailureModeAssessmentCompleted               ServiceScoreEventType = "FAILURE_MODE_ASSESSMENT_COMPLETED"
+	ServiceScoreEventTypeFailureModeFindingChanged                    ServiceScoreEventType = "FAILURE_MODE_FINDING_CHANGED"
+	ServiceScoreEventTypeTestRunCompleted                             ServiceScoreEventType = "TEST_RUN_COMPLETED"
+	ServiceScoreEventTypeFailureModeAssessmentRecencyThresholdCrossed ServiceScoreEventType = "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED"
+	ServiceScoreEventTypeScoringConfigurationChanged                  ServiceScoreEventType = "SCORING_CONFIGURATION_CHANGED"
+)
+
+// Values returns all known values for ServiceScoreEventType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ServiceScoreEventType) Values() []ServiceScoreEventType {
+	return []ServiceScoreEventType{
+		"FAILURE_MODE_ASSESSMENT_COMPLETED",
+		"FAILURE_MODE_FINDING_CHANGED",
+		"TEST_RUN_COMPLETED",
+		"FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED",
+		"SCORING_CONFIGURATION_CHANGED",
+	}
+}
+
 type SortOrder string
 
 // Enum values for SortOrder
@@ -918,6 +1156,46 @@ func (SystemEventType) Values() []SystemEventType {
 	}
 }
 
+type TestBoundary string
+
+// Enum values for TestBoundary
+const (
+	TestBoundaryMultiRegion      TestBoundary = "MULTI_REGION"
+	TestBoundaryAvailabilityZone TestBoundary = "AVAILABILITY_ZONE"
+	TestBoundaryRegion           TestBoundary = "REGION"
+)
+
+// Values returns all known values for TestBoundary. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestBoundary) Values() []TestBoundary {
+	return []TestBoundary{
+		"MULTI_REGION",
+		"AVAILABILITY_ZONE",
+		"REGION",
+	}
+}
+
+type TestEvaluationCriteria string
+
+// Enum values for TestEvaluationCriteria
+const (
+	TestEvaluationCriteriaRto             TestEvaluationCriteria = "RTO"
+	TestEvaluationCriteriaSustainedHealth TestEvaluationCriteria = "SUSTAINED_HEALTH"
+)
+
+// Values returns all known values for TestEvaluationCriteria. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestEvaluationCriteria) Values() []TestEvaluationCriteria {
+	return []TestEvaluationCriteria{
+		"RTO",
+		"SUSTAINED_HEALTH",
+	}
+}
+
 type TestRunDependencySource string
 
 // Enum values for TestRunDependencySource
@@ -934,6 +1212,41 @@ func (TestRunDependencySource) Values() []TestRunDependencySource {
 	return []TestRunDependencySource{
 		"DISCOVERED",
 		"MANUAL",
+	}
+}
+
+type TestRunReasonCode string
+
+// Enum values for TestRunReasonCode
+const (
+	TestRunReasonCodeSuccessCriteriaNotMet TestRunReasonCode = "SUCCESS_CRITERIA_NOT_MET"
+	TestRunReasonCodePermissionDenied      TestRunReasonCode = "PERMISSION_DENIED"
+	TestRunReasonCodeInvalidConfiguration  TestRunReasonCode = "INVALID_CONFIGURATION"
+	TestRunReasonCodeStopConditionNotOk    TestRunReasonCode = "STOP_CONDITION_NOT_OK"
+	TestRunReasonCodeTargetNotFound        TestRunReasonCode = "TARGET_NOT_FOUND"
+	TestRunReasonCodeQuotaExceeded         TestRunReasonCode = "QUOTA_EXCEEDED"
+	TestRunReasonCodePolicyNotConfigured   TestRunReasonCode = "POLICY_NOT_CONFIGURED"
+	TestRunReasonCodePolicyRtoMismatch     TestRunReasonCode = "POLICY_RTO_MISMATCH"
+	TestRunReasonCodeTimeout               TestRunReasonCode = "TIMEOUT"
+	TestRunReasonCodeInternalError         TestRunReasonCode = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for TestRunReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestRunReasonCode) Values() []TestRunReasonCode {
+	return []TestRunReasonCode{
+		"SUCCESS_CRITERIA_NOT_MET",
+		"PERMISSION_DENIED",
+		"INVALID_CONFIGURATION",
+		"STOP_CONDITION_NOT_OK",
+		"TARGET_NOT_FOUND",
+		"QUOTA_EXCEEDED",
+		"POLICY_NOT_CONFIGURED",
+		"POLICY_RTO_MISMATCH",
+		"TIMEOUT",
+		"INTERNAL_ERROR",
 	}
 }
 
@@ -996,13 +1309,14 @@ type TestRunStatus string
 
 // Enum values for TestRunStatus
 const (
-	TestRunStatusInitializing TestRunStatus = "INITIALIZING"
-	TestRunStatusRunning      TestRunStatus = "RUNNING"
-	TestRunStatusStopping     TestRunStatus = "STOPPING"
-	TestRunStatusPassed       TestRunStatus = "PASSED"
-	TestRunStatusFailed       TestRunStatus = "FAILED"
-	TestRunStatusStopped      TestRunStatus = "STOPPED"
-	TestRunStatusError        TestRunStatus = "ERROR"
+	TestRunStatusInitializing     TestRunStatus = "INITIALIZING"
+	TestRunStatusRunning          TestRunStatus = "RUNNING"
+	TestRunStatusStopping         TestRunStatus = "STOPPING"
+	TestRunStatusPassed           TestRunStatus = "PASSED"
+	TestRunStatusFailed           TestRunStatus = "FAILED"
+	TestRunStatusStopped          TestRunStatus = "STOPPED"
+	TestRunStatusError            TestRunStatus = "ERROR"
+	TestRunStatusFailedToComplete TestRunStatus = "FAILED_TO_COMPLETE"
 )
 
 // Values returns all known values for TestRunStatus. Note that this can be
@@ -1018,6 +1332,7 @@ func (TestRunStatus) Values() []TestRunStatus {
 		"FAILED",
 		"STOPPED",
 		"ERROR",
+		"FAILED_TO_COMPLETE",
 	}
 }
 
@@ -1058,6 +1373,68 @@ func (TestSourceType) Values() []TestSourceType {
 	return []TestSourceType{
 		"SUCCESS_CRITERIA",
 		"OBSERVABILITY",
+	}
+}
+
+type TestTemplateEvaluationCriteria string
+
+// Enum values for TestTemplateEvaluationCriteria
+const (
+	TestTemplateEvaluationCriteriaRto             TestTemplateEvaluationCriteria = "RTO"
+	TestTemplateEvaluationCriteriaSustainedHealth TestTemplateEvaluationCriteria = "SUSTAINED_HEALTH"
+)
+
+// Values returns all known values for TestTemplateEvaluationCriteria. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateEvaluationCriteria) Values() []TestTemplateEvaluationCriteria {
+	return []TestTemplateEvaluationCriteria{
+		"RTO",
+		"SUSTAINED_HEALTH",
+	}
+}
+
+type TestTemplateSource string
+
+// Enum values for TestTemplateSource
+const (
+	TestTemplateSourceAws          TestTemplateSource = "AWS"
+	TestTemplateSourceSelf         TestTemplateSource = "SELF"
+	TestTemplateSourceCrossAccount TestTemplateSource = "CROSS_ACCOUNT"
+)
+
+// Values returns all known values for TestTemplateSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateSource) Values() []TestTemplateSource {
+	return []TestTemplateSource{
+		"AWS",
+		"SELF",
+		"CROSS_ACCOUNT",
+	}
+}
+
+type TestTemplateTestBoundary string
+
+// Enum values for TestTemplateTestBoundary
+const (
+	TestTemplateTestBoundaryMultiRegion      TestTemplateTestBoundary = "MULTI_REGION"
+	TestTemplateTestBoundaryAvailabilityZone TestTemplateTestBoundary = "AVAILABILITY_ZONE"
+	TestTemplateTestBoundaryRegion           TestTemplateTestBoundary = "REGION"
+)
+
+// Values returns all known values for TestTemplateTestBoundary. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateTestBoundary) Values() []TestTemplateTestBoundary {
+	return []TestTemplateTestBoundary{
+		"MULTI_REGION",
+		"AVAILABILITY_ZONE",
+		"REGION",
 	}
 }
 

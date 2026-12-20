@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.ListBusinessPlanItems
+
+{"Catalog":"__Catalog__","ContributionByItemId":"__ContributionByItemId__","ContributionToItemId":"__ContributionToItemId__","Location":"GLOBAL","MaxResults":1,"NextToken":"__NextToken__","ParentItemId":"__ParentItemId__","PlanIdentifier":"__PlanIdentifier__","Status":"NOT_STARTED","Type":"GOAL"}

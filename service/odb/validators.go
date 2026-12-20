@@ -50,6 +50,26 @@ func (m *validateOpAssociateIamRoleToResource) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateVirtualMachinesToCloudVmCluster struct {
+}
+
+func (*validateOpAssociateVirtualMachinesToCloudVmCluster) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateVirtualMachinesToCloudVmCluster) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateVirtualMachinesToCloudVmClusterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateVirtualMachinesToCloudVmClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssociateVirtualMachinesToExadbVmCluster struct {
 }
 
@@ -470,6 +490,26 @@ func (m *validateOpDisassociateIamRoleFromResource) HandleInitialize(ctx context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateVirtualMachinesFromCloudVmCluster struct {
+}
+
+func (*validateOpDisassociateVirtualMachinesFromCloudVmCluster) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateVirtualMachinesFromCloudVmCluster) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateVirtualMachinesFromCloudVmClusterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateVirtualMachinesFromCloudVmClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDisassociateVirtualMachinesFromExadbVmCluster struct {
 }
 
@@ -830,6 +870,26 @@ func (m *validateOpListAutonomousDatabasePeers) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListAutonomousDatabaseRefreshableClones struct {
+}
+
+func (*validateOpListAutonomousDatabaseRefreshableClones) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListAutonomousDatabaseRefreshableClones) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListAutonomousDatabaseRefreshableClonesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListAutonomousDatabaseRefreshableClonesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListAutonomousVirtualMachines struct {
 }
 
@@ -1030,6 +1090,26 @@ func (m *validateOpStartAutonomousDatabase) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartAutonomousDatabaseRefresh struct {
+}
+
+func (*validateOpStartAutonomousDatabaseRefresh) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartAutonomousDatabaseRefresh) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartAutonomousDatabaseRefreshInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartAutonomousDatabaseRefreshInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartDbNode struct {
 }
 
@@ -1190,6 +1270,26 @@ func (m *validateOpUpdateAutonomousDatabase) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateCloudAutonomousVmCluster struct {
+}
+
+func (*validateOpUpdateCloudAutonomousVmCluster) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateCloudAutonomousVmCluster) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateCloudAutonomousVmClusterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateCloudAutonomousVmClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateCloudExadataInfrastructure struct {
 }
 
@@ -1210,6 +1310,46 @@ func (m *validateOpUpdateCloudExadataInfrastructure) HandleInitialize(ctx contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateCloudExadataInfrastructureStorageCapacity struct {
+}
+
+func (*validateOpUpdateCloudExadataInfrastructureStorageCapacity) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateCloudExadataInfrastructureStorageCapacity) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateCloudExadataInfrastructureStorageCapacityInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateCloudExadataInfrastructureStorageCapacityInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateCloudVmCluster struct {
+}
+
+func (*validateOpUpdateCloudVmCluster) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateCloudVmCluster) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateCloudVmClusterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateCloudVmClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateExadbVmCluster struct {
 }
 
@@ -1225,6 +1365,26 @@ func (m *validateOpUpdateExadbVmCluster) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateExadbVmClusterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateExascaleCloudExadataInfrastructure struct {
+}
+
+func (*validateOpUpdateExascaleCloudExadataInfrastructure) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateExascaleCloudExadataInfrastructure) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateExascaleCloudExadataInfrastructureInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateExascaleCloudExadataInfrastructureInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1296,6 +1456,10 @@ func addOpAcceptMarketplaceRegistrationValidationMiddleware(stack *middleware.St
 
 func addOpAssociateIamRoleToResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateIamRoleToResource{}, middleware.After)
+}
+
+func addOpAssociateVirtualMachinesToCloudVmClusterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateVirtualMachinesToCloudVmCluster{}, middleware.After)
 }
 
 func addOpAssociateVirtualMachinesToExadbVmClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -1382,6 +1546,10 @@ func addOpDisassociateIamRoleFromResourceValidationMiddleware(stack *middleware.
 	return stack.Initialize.Add(&validateOpDisassociateIamRoleFromResource{}, middleware.After)
 }
 
+func addOpDisassociateVirtualMachinesFromCloudVmClusterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateVirtualMachinesFromCloudVmCluster{}, middleware.After)
+}
+
 func addOpDisassociateVirtualMachinesFromExadbVmClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateVirtualMachinesFromExadbVmCluster{}, middleware.After)
 }
@@ -1454,6 +1622,10 @@ func addOpListAutonomousDatabasePeersValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpListAutonomousDatabasePeers{}, middleware.After)
 }
 
+func addOpListAutonomousDatabaseRefreshableClonesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListAutonomousDatabaseRefreshableClones{}, middleware.After)
+}
+
 func addOpListAutonomousVirtualMachinesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAutonomousVirtualMachines{}, middleware.After)
 }
@@ -1494,6 +1666,10 @@ func addOpStartAutonomousDatabaseValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpStartAutonomousDatabase{}, middleware.After)
 }
 
+func addOpStartAutonomousDatabaseRefreshValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartAutonomousDatabaseRefresh{}, middleware.After)
+}
+
 func addOpStartDbNodeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartDbNode{}, middleware.After)
 }
@@ -1526,12 +1702,28 @@ func addOpUpdateAutonomousDatabaseValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpUpdateAutonomousDatabase{}, middleware.After)
 }
 
+func addOpUpdateCloudAutonomousVmClusterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateCloudAutonomousVmCluster{}, middleware.After)
+}
+
 func addOpUpdateCloudExadataInfrastructureValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateCloudExadataInfrastructure{}, middleware.After)
 }
 
+func addOpUpdateCloudExadataInfrastructureStorageCapacityValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateCloudExadataInfrastructureStorageCapacity{}, middleware.After)
+}
+
+func addOpUpdateCloudVmClusterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateCloudVmCluster{}, middleware.After)
+}
+
 func addOpUpdateExadbVmClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateExadbVmCluster{}, middleware.After)
+}
+
+func addOpUpdateExascaleCloudExadataInfrastructureValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateExascaleCloudExadataInfrastructure{}, middleware.After)
 }
 
 func addOpUpdateExascaleDbStorageVaultValidationMiddleware(stack *middleware.Stack) error {
@@ -1752,6 +1944,24 @@ func validateOpAssociateIamRoleToResourceInput(v *AssociateIamRoleToResourceInpu
 	}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateVirtualMachinesToCloudVmClusterInput(v *AssociateVirtualMachinesToCloudVmClusterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateVirtualMachinesToCloudVmClusterInput"}
+	if v.CloudVmClusterId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudVmClusterId"))
+	}
+	if v.DbServers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DbServers"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2178,6 +2388,24 @@ func validateOpDisassociateIamRoleFromResourceInput(v *DisassociateIamRoleFromRe
 	}
 }
 
+func validateOpDisassociateVirtualMachinesFromCloudVmClusterInput(v *DisassociateVirtualMachinesFromCloudVmClusterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateVirtualMachinesFromCloudVmClusterInput"}
+	if v.CloudVmClusterId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudVmClusterId"))
+	}
+	if v.DbServers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DbServers"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDisassociateVirtualMachinesFromExadbVmClusterInput(v *DisassociateVirtualMachinesFromExadbVmClusterInput) error {
 	if v == nil {
 		return nil
@@ -2454,6 +2682,21 @@ func validateOpListAutonomousDatabasePeersInput(v *ListAutonomousDatabasePeersIn
 	}
 }
 
+func validateOpListAutonomousDatabaseRefreshableClonesInput(v *ListAutonomousDatabaseRefreshableClonesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListAutonomousDatabaseRefreshableClonesInput"}
+	if v.AutonomousDatabaseId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AutonomousDatabaseId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListAutonomousVirtualMachinesInput(v *ListAutonomousVirtualMachinesInput) error {
 	if v == nil {
 		return nil
@@ -2610,6 +2853,21 @@ func validateOpStartAutonomousDatabaseInput(v *StartAutonomousDatabaseInput) err
 	}
 }
 
+func validateOpStartAutonomousDatabaseRefreshInput(v *StartAutonomousDatabaseRefreshInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartAutonomousDatabaseRefreshInput"}
+	if v.AutonomousDatabaseId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AutonomousDatabaseId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStartDbNodeInput(v *StartDbNodeInput) error {
 	if v == nil {
 		return nil
@@ -2741,6 +2999,21 @@ func validateOpUpdateAutonomousDatabaseInput(v *UpdateAutonomousDatabaseInput) e
 	}
 }
 
+func validateOpUpdateCloudAutonomousVmClusterInput(v *UpdateCloudAutonomousVmClusterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateCloudAutonomousVmClusterInput"}
+	if v.CloudAutonomousVmClusterId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudAutonomousVmClusterId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateCloudExadataInfrastructureInput(v *UpdateCloudExadataInfrastructureInput) error {
 	if v == nil {
 		return nil
@@ -2756,6 +3029,36 @@ func validateOpUpdateCloudExadataInfrastructureInput(v *UpdateCloudExadataInfras
 	}
 }
 
+func validateOpUpdateCloudExadataInfrastructureStorageCapacityInput(v *UpdateCloudExadataInfrastructureStorageCapacityInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateCloudExadataInfrastructureStorageCapacityInput"}
+	if v.CloudExadataInfrastructureId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudExadataInfrastructureId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateCloudVmClusterInput(v *UpdateCloudVmClusterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateCloudVmClusterInput"}
+	if v.CloudVmClusterId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudVmClusterId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateExadbVmClusterInput(v *UpdateExadbVmClusterInput) error {
 	if v == nil {
 		return nil
@@ -2763,6 +3066,24 @@ func validateOpUpdateExadbVmClusterInput(v *UpdateExadbVmClusterInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateExadbVmClusterInput"}
 	if v.ExadbVmClusterId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ExadbVmClusterId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateExascaleCloudExadataInfrastructureInput(v *UpdateExascaleCloudExadataInfrastructureInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateExascaleCloudExadataInfrastructureInput"}
+	if v.CloudExadataInfrastructureId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CloudExadataInfrastructureId"))
+	}
+	if v.TotalStorageSizeInGBs == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TotalStorageSizeInGBs"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

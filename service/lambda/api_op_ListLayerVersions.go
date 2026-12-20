@@ -35,7 +35,8 @@ func (c *Client) ListLayerVersions(ctx context.Context, params *ListLayerVersion
 
 type ListLayerVersionsInput struct {
 
-	// The name or Amazon Resource Name (ARN) of the layer.
+	// The name or Amazon Resource Name (ARN) of the layer. If you specify only the
+	// layer name, it is limited to 140 characters in length.
 	//
 	// This member is required.
 	LayerName *string
@@ -109,7 +110,9 @@ func (v *ListLayerVersionsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListLayerVersionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLayerVersionsList(s, schemas.ListLayerVersionsResponse_LayerVersions, v.LayerVersions)
+	if v.LayerVersions != nil {
+		serializeLayerVersionsList(s, schemas.ListLayerVersionsResponse_LayerVersions, v.LayerVersions)
+	}
 	if v.NextMarker != nil {
 		s.WriteString(schemas.ListLayerVersionsResponse_NextMarker, *v.NextMarker)
 	}

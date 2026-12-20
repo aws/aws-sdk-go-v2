@@ -4,7 +4,9 @@ package rolesanywhere
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -33,10 +35,48 @@ func (c *Client) UpdateTrustAnchor(ctx context.Context, params *UpdateTrustAncho
 
 type UpdateTrustAnchorInput struct {
 
-	// The unique identifier of the trust anchor.
+	// The trust anchor to act on. You can specify one of the following:
+	//
+	//   - The trust anchor ID.
+	//
+	//   - The trust anchor ARN.
+	//
+	//   - The alias ARN of the trust anchor.
+	//
+	// An ARN must be for a trust anchor in your account and Region.
 	//
 	// This member is required.
 	TrustAnchorId *string
+
+	// The alias for the trust anchor.
+	//
+	// You can use this parameter in the following ways:
+	//
+	//   - To set or change the alias, specify the new alias name. After the change,
+	//   the previous alias ARN no longer identifies the resource. You can then assign
+	//   the previous alias to another resource of the same type. A change can take a
+	//   short time to take effect for requests that use an alias ARN.
+	//
+	//   - To remove the alias, specify an empty string.
+	//
+	//   - To keep the current alias, omit this parameter.
+	//
+	// An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or
+	// a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_),
+	// hyphens (-), and forward slashes (/). A forward slash can appear only between
+	// two other characters, so an alias name can't end with a forward slash or contain
+	// two in a row. Alias names that begin with aws/ , in any combination of uppercase
+	// and lowercase letters, are reserved. Alias names are case sensitive.
+	//
+	// The alias name must be unique among resources of the same type in your account
+	// and Region. If another resource of the same type already has the alias, the
+	// request fails with a ValidationException . An invalid or reserved alias name
+	// also causes a ValidationException .
+	AliasName *string
+
+	// Specifies whether the trust anchor checks certificate revocation status against
+	// CRL distribution points.
+	CrlDpRevocationEnabled *bool
 
 	// The name of the trust anchor.
 	Name *string
@@ -45,6 +85,54 @@ type UpdateTrustAnchorInput struct {
 	Source *types.Source
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateTrustAnchorInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrustAnchorRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrustAnchorInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AliasName != nil {
+		s.WriteString(schemas.UpdateTrustAnchorRequest_aliasName, *v.AliasName)
+	}
+	if v.CrlDpRevocationEnabled != nil {
+		s.WriteBool(schemas.UpdateTrustAnchorRequest_crlDpRevocationEnabled, *v.CrlDpRevocationEnabled)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.UpdateTrustAnchorRequest_name, *v.Name)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.UpdateTrustAnchorRequest_source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrustAnchorId != nil {
+		s.WriteString(schemas.UpdateTrustAnchorRequest_trustAnchorId, *v.TrustAnchorId)
+	}
+}
+func (v *UpdateTrustAnchorInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateTrustAnchorRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateTrustAnchorRequest_aliasName:
+			v.AliasName = new(string)
+			return d.ReadString(schemas.UpdateTrustAnchorRequest_aliasName, v.AliasName)
+		case schemas.UpdateTrustAnchorRequest_crlDpRevocationEnabled:
+			v.CrlDpRevocationEnabled = new(bool)
+			return d.ReadBool(schemas.UpdateTrustAnchorRequest_crlDpRevocationEnabled, v.CrlDpRevocationEnabled)
+		case schemas.UpdateTrustAnchorRequest_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.UpdateTrustAnchorRequest_name, v.Name)
+		case schemas.UpdateTrustAnchorRequest_source:
+			v.Source = &types.Source{}
+			return v.Source.Deserialize(d)
+		case schemas.UpdateTrustAnchorRequest_trustAnchorId:
+			v.TrustAnchorId = new(string)
+			return d.ReadString(schemas.UpdateTrustAnchorRequest_trustAnchorId, v.TrustAnchorId)
+		}
+		return nil
+	})
 }
 
 type UpdateTrustAnchorOutput struct {
@@ -60,13 +148,34 @@ type UpdateTrustAnchorOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrustAnchorOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustAnchorDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrustAnchorOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrustAnchor != nil {
+		s.WriteStruct(schemas.TrustAnchorDetailResponse_trustAnchor)
+		v.TrustAnchor.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateTrustAnchorOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustAnchorDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustAnchorDetailResponse_trustAnchor:
+			v.TrustAnchor = &types.TrustAnchorDetail{}
+			return v.TrustAnchor.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateTrustAnchorMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateTrustAnchor{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrustAnchor, schemas.UpdateTrustAnchorRequest, schemas.TrustAnchorDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateTrustAnchor{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrustAnchor, schemas.UpdateTrustAnchorRequest, schemas.TrustAnchorDetailResponse), output: &UpdateTrustAnchorOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

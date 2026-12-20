@@ -4,7 +4,9 @@ package marketplacediscovery
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -32,13 +34,28 @@ type GetListingInput struct {
 	// This member is required.
 	ListingId *string
 
-	// A BCP 47 language tag or comma-separated priority list specifying the preferred
-	// locale for response content. See Locale for supported values, constraints,
-	// fallback behavior, and the default locale. If omitted, the service returns
-	// content in the default locale.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
 	Locale *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetListingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetListingInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetListingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ListingId != nil {
+		s.WriteString(schemas.GetListingInput_listingId, *v.ListingId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetListingInput_locale, *v.Locale)
+	}
 }
 
 type GetListingOutput struct {
@@ -60,13 +77,14 @@ type GetListingOutput struct {
 	// This member is required.
 	Catalog *string
 
-	// The categories used to classify this listing into logical groups.
+	// The categories that classify this listing into logical groups.
 	//
 	// This member is required.
 	Categories []types.Category
 
 	// A summary of fulfillment options available for deploying or accessing the
-	// listing, such as AMI, SaaS, or Container.
+	// listing, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or
+	// Container.
 	//
 	// This member is required.
 	FulfillmentOptionSummaries []types.FulfillmentOptionSummary
@@ -97,7 +115,7 @@ type GetListingOutput struct {
 	LongDescription *string
 
 	// The pricing models for offers associated with this listing, such as
-	// usage-based, contract, BYOL, or free.
+	// usage-based, contract, Bring Your Own License (BYOL), or free.
 	//
 	// This member is required.
 	PricingModels []types.PricingModel
@@ -119,6 +137,13 @@ type GetListingOutput struct {
 	// This member is required.
 	Publisher *types.SellerInformation
 
+	// Indicators describing purchase characteristics of this listing, such as whether
+	// you can subscribe to it or use it without a subscription. The list is empty when
+	// no special purchase conditions apply.
+	//
+	// This member is required.
+	PurchaseIndicators []types.PurchaseIndicator
+
 	// Resources that provide further information about using the product or
 	// requesting support, such as documentation links, support contacts, and usage
 	// instructions.
@@ -126,8 +151,8 @@ type GetListingOutput struct {
 	// This member is required.
 	Resources []types.Resource
 
-	// Engagement options available to potential buyers, such as requesting a private
-	// offer or requesting a demo.
+	// The engagement options available to you, such as buying now, requesting a
+	// private offer, or requesting a demo.
 	//
 	// This member is required.
 	SellerEngagements []types.SellerEngagement
@@ -137,8 +162,8 @@ type GetListingOutput struct {
 	// This member is required.
 	ShortDescription *string
 
-	// Use cases associated with the listing, describing scenarios where the product
-	// can be applied.
+	// Use cases associated with the listing, describing scenarios where you can apply
+	// the product.
 	//
 	// This member is required.
 	UseCases []types.UseCaseEntry
@@ -147,9 +172,9 @@ type GetListingOutput struct {
 	// how to integrate with a multi-product listing.
 	IntegrationGuide *string
 
-	// The locale of the returned content. Indicates whether the response contains
-	// content in the requested locale, or fell back to the default locale. See Locale
-	// for details.
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
 	Locale *string
 
 	// A summary of customer reviews available for the listing, including average
@@ -162,13 +187,150 @@ type GetListingOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetListingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetListingOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetListingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedEntities != nil {
+		serializeListingAssociatedEntityList(s, schemas.GetListingOutput_associatedEntities, v.AssociatedEntities)
+	}
+	if v.Badges != nil {
+		serializeListingBadgeList(s, schemas.GetListingOutput_badges, v.Badges)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.GetListingOutput_catalog, *v.Catalog)
+	}
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.GetListingOutput_categories, v.Categories)
+	}
+	if v.FulfillmentOptionSummaries != nil {
+		serializeFulfillmentOptionSummaryList(s, schemas.GetListingOutput_fulfillmentOptionSummaries, v.FulfillmentOptionSummaries)
+	}
+	if v.Highlights != nil {
+		serializeHighlightList(s, schemas.GetListingOutput_highlights, v.Highlights)
+	}
+	if v.IntegrationGuide != nil {
+		s.WriteString(schemas.GetListingOutput_integrationGuide, *v.IntegrationGuide)
+	}
+	if v.ListingId != nil {
+		s.WriteString(schemas.GetListingOutput_listingId, *v.ListingId)
+	}
+	if v.ListingName != nil {
+		s.WriteString(schemas.GetListingOutput_listingName, *v.ListingName)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetListingOutput_locale, *v.Locale)
+	}
+	if v.LogoThumbnailUrl != nil {
+		s.WriteString(schemas.GetListingOutput_logoThumbnailUrl, *v.LogoThumbnailUrl)
+	}
+	if v.LongDescription != nil {
+		s.WriteString(schemas.GetListingOutput_longDescription, *v.LongDescription)
+	}
+	if v.PricingModels != nil {
+		serializePricingModelList(s, schemas.GetListingOutput_pricingModels, v.PricingModels)
+	}
+	if v.PricingUnits != nil {
+		serializePricingUnitList(s, schemas.GetListingOutput_pricingUnits, v.PricingUnits)
+	}
+	if v.PromotionalMedia != nil {
+		serializePromotionalMediaList(s, schemas.GetListingOutput_promotionalMedia, v.PromotionalMedia)
+	}
+	if v.Publisher != nil {
+		s.WriteStruct(schemas.GetListingOutput_publisher)
+		v.Publisher.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PurchaseIndicators != nil {
+		serializePurchaseIndicatorList(s, schemas.GetListingOutput_purchaseIndicators, v.PurchaseIndicators)
+	}
+	if v.Resources != nil {
+		serializeResourceList(s, schemas.GetListingOutput_resources, v.Resources)
+	}
+	if v.ReviewSummary != nil {
+		s.WriteStruct(schemas.GetListingOutput_reviewSummary)
+		v.ReviewSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SellerEngagements != nil {
+		serializeSellerEngagementList(s, schemas.GetListingOutput_sellerEngagements, v.SellerEngagements)
+	}
+	if v.ShortDescription != nil {
+		s.WriteString(schemas.GetListingOutput_shortDescription, *v.ShortDescription)
+	}
+	if v.UseCases != nil {
+		serializeUseCaseList(s, schemas.GetListingOutput_useCases, v.UseCases)
+	}
+}
+func (v *GetListingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetListingOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetListingOutput_associatedEntities:
+			return deserializeListingAssociatedEntityList(d, schemas.GetListingOutput_associatedEntities, &v.AssociatedEntities)
+		case schemas.GetListingOutput_badges:
+			return deserializeListingBadgeList(d, schemas.GetListingOutput_badges, &v.Badges)
+		case schemas.GetListingOutput_catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.GetListingOutput_catalog, v.Catalog)
+		case schemas.GetListingOutput_categories:
+			return deserializeCategoryList(d, schemas.GetListingOutput_categories, &v.Categories)
+		case schemas.GetListingOutput_fulfillmentOptionSummaries:
+			return deserializeFulfillmentOptionSummaryList(d, schemas.GetListingOutput_fulfillmentOptionSummaries, &v.FulfillmentOptionSummaries)
+		case schemas.GetListingOutput_highlights:
+			return deserializeHighlightList(d, schemas.GetListingOutput_highlights, &v.Highlights)
+		case schemas.GetListingOutput_integrationGuide:
+			v.IntegrationGuide = new(string)
+			return d.ReadString(schemas.GetListingOutput_integrationGuide, v.IntegrationGuide)
+		case schemas.GetListingOutput_listingId:
+			v.ListingId = new(string)
+			return d.ReadString(schemas.GetListingOutput_listingId, v.ListingId)
+		case schemas.GetListingOutput_listingName:
+			v.ListingName = new(string)
+			return d.ReadString(schemas.GetListingOutput_listingName, v.ListingName)
+		case schemas.GetListingOutput_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetListingOutput_locale, v.Locale)
+		case schemas.GetListingOutput_logoThumbnailUrl:
+			v.LogoThumbnailUrl = new(string)
+			return d.ReadString(schemas.GetListingOutput_logoThumbnailUrl, v.LogoThumbnailUrl)
+		case schemas.GetListingOutput_longDescription:
+			v.LongDescription = new(string)
+			return d.ReadString(schemas.GetListingOutput_longDescription, v.LongDescription)
+		case schemas.GetListingOutput_pricingModels:
+			return deserializePricingModelList(d, schemas.GetListingOutput_pricingModels, &v.PricingModels)
+		case schemas.GetListingOutput_pricingUnits:
+			return deserializePricingUnitList(d, schemas.GetListingOutput_pricingUnits, &v.PricingUnits)
+		case schemas.GetListingOutput_promotionalMedia:
+			return deserializePromotionalMediaList(d, schemas.GetListingOutput_promotionalMedia, &v.PromotionalMedia)
+		case schemas.GetListingOutput_publisher:
+			v.Publisher = &types.SellerInformation{}
+			return v.Publisher.Deserialize(d)
+		case schemas.GetListingOutput_purchaseIndicators:
+			return deserializePurchaseIndicatorList(d, schemas.GetListingOutput_purchaseIndicators, &v.PurchaseIndicators)
+		case schemas.GetListingOutput_resources:
+			return deserializeResourceList(d, schemas.GetListingOutput_resources, &v.Resources)
+		case schemas.GetListingOutput_reviewSummary:
+			v.ReviewSummary = &types.ReviewSummary{}
+			return v.ReviewSummary.Deserialize(d)
+		case schemas.GetListingOutput_sellerEngagements:
+			return deserializeSellerEngagementList(d, schemas.GetListingOutput_sellerEngagements, &v.SellerEngagements)
+		case schemas.GetListingOutput_shortDescription:
+			v.ShortDescription = new(string)
+			return d.ReadString(schemas.GetListingOutput_shortDescription, v.ShortDescription)
+		case schemas.GetListingOutput_useCases:
+			return deserializeUseCaseList(d, schemas.GetListingOutput_useCases, &v.UseCases)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetListingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetListing{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetListing, schemas.GetListingInput, schemas.GetListingOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetListing{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetListing, schemas.GetListingInput, schemas.GetListingOutput), output: &GetListingOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

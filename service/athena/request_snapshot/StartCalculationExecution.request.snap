@@ -1,6 +1,5 @@
-POST /
+POST /sessions/__SessionId__/calculations
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.StartCalculationExecution
+Content-Type: application/json
 
-{"CalculationConfiguration":{"CodeBlock":"__CodeBlock__"},"ClientRequestToken":"__ClientRequestToken__","CodeBlock":"__CodeBlock__","Description":"__Description__","SessionId":"__SessionId__"}
+{"CalculationConfiguration":{"CodeBlock":"__CodeBlock__"},"ClientRequestToken":"__ClientRequestToken__","CodeBlock":"__CodeBlock__","Description":"__Description__"}

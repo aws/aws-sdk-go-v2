@@ -4,6957 +4,5531 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchDetectDominantLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectDominantLanguage",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDetectEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDetectKeyPhrases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectKeyPhrases",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDetectSentiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSentiment",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDetectSyntax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSyntax",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDetectTargetedSentiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectTargetedSentiment",
-}, smithy.ShapeTypeOperation, 0)
-
-var ClassifyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClassifyDocument",
-}, smithy.ShapeTypeOperation, 0)
-
-var ContainsPiiEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ContainsPiiEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDataset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDataset",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDocumentClassifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDocumentClassifier",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEntityRecognizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEntityRecognizer",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFlywheel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateFlywheel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDocumentClassifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteDocumentClassifier",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEntityRecognizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEntityRecognizer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFlywheel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteFlywheel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDataset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDataset",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDocumentClassificationJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassificationJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDocumentClassifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassifier",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDominantLanguageDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDominantLanguageDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEntityRecognizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntityRecognizer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEventsDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEventsDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFlywheel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFlywheelIteration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheelIteration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeKeyPhrasesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeKeyPhrasesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePiiEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribePiiEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeTargetedSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTargetedSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeTopicsDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTopicsDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectDominantLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectDominantLanguage",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectKeyPhrases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectKeyPhrases",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectPiiEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectPiiEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectSentiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSentiment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectSyntax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSyntax",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectTargetedSentiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectTargetedSentiment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectToxicContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectToxicContent",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ImportModel",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDatasets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDatasets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDocumentClassificationJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassificationJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDocumentClassifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifiers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDocumentClassifierSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifierSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDominantLanguageDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDominantLanguageDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntitiesDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntitiesDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntityRecognizers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntityRecognizerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizerSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEventsDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEventsDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFlywheelIterationHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheelIterationHistory",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFlywheels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheels",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListKeyPhrasesDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListKeyPhrasesDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPiiEntitiesDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListPiiEntitiesDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSentimentDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListSentimentDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTargetedSentimentDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTargetedSentimentDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTopicsDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTopicsDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDocumentClassificationJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDocumentClassificationJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDominantLanguageDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDominantLanguageDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartEventsDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEventsDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartFlywheelIteration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartFlywheelIteration",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartKeyPhrasesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartKeyPhrasesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartPiiEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartPiiEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartTargetedSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTargetedSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartTopicsDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTopicsDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopDominantLanguageDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopDominantLanguageDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopEventsDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEventsDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopKeyPhrasesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopKeyPhrasesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopPiiEntitiesDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopPiiEntitiesDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopTargetedSentimentDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTargetedSentimentDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopTrainingDocumentClassifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingDocumentClassifier",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopTrainingEntityRecognizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingEntityRecognizer",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFlywheel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateFlywheel",
-}, smithy.ShapeTypeOperation, 0)
-
-var _Comprehend_20171127 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Comprehend_20171127",
-}, smithy.ShapeTypeService, 0)
-
-var Comprehend_20171127 = smithy.NewServiceSchema(_Comprehend_20171127, "2017-11-27")
-
-var _AnyLengthString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "AnyLengthString",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeNamesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "AttributeNamesList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeNamesList_member *smithy.Schema
-
-var _AttributeNamesListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "AttributeNamesListItem",
-}, smithy.ShapeTypeString, 0)
-
-var AugmentedManifestsDocumentTypeFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "AugmentedManifestsDocumentTypeFormat",
-}, smithy.ShapeTypeEnum, 2)
-var AugmentedManifestsDocumentTypeFormat_PLAIN_TEXT_DOCUMENT *smithy.Schema
-
-var AugmentedManifestsDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT *smithy.Schema
-
-var AugmentedManifestsListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "AugmentedManifestsListItem",
-}, smithy.ShapeTypeStructure, 6)
-var AugmentedManifestsListItem_S3Uri *smithy.Schema
-
-var AugmentedManifestsListItem_Split *smithy.Schema
-
-var AugmentedManifestsListItem_AttributeNames *smithy.Schema
-
-var AugmentedManifestsListItem_AnnotationDataS3Uri *smithy.Schema
-
-var AugmentedManifestsListItem_SourceDocumentsS3Uri *smithy.Schema
-
-var AugmentedManifestsListItem_DocumentType *smithy.Schema
-
-var BatchDetectDominantLanguageItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectDominantLanguageItemResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectDominantLanguageItemResult_Index *smithy.Schema
-
-var BatchDetectDominantLanguageItemResult_Languages *smithy.Schema
-
-var BatchDetectEntitiesItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectEntitiesItemResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectEntitiesItemResult_Index *smithy.Schema
-
-var BatchDetectEntitiesItemResult_Entities *smithy.Schema
-
-var BatchDetectKeyPhrasesItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectKeyPhrasesItemResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectKeyPhrasesItemResult_Index *smithy.Schema
-
-var BatchDetectKeyPhrasesItemResult_KeyPhrases *smithy.Schema
-
-var BatchDetectSentimentItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSentimentItemResult",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDetectSentimentItemResult_Index *smithy.Schema
-
-var BatchDetectSentimentItemResult_Sentiment *smithy.Schema
-
-var BatchDetectSentimentItemResult_SentimentScore *smithy.Schema
-
-var BatchDetectSyntaxItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSyntaxItemResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectSyntaxItemResult_Index *smithy.Schema
-
-var BatchDetectSyntaxItemResult_SyntaxTokens *smithy.Schema
-
-var BatchDetectTargetedSentimentItemResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectTargetedSentimentItemResult",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectTargetedSentimentItemResult_Index *smithy.Schema
-
-var BatchDetectTargetedSentimentItemResult_Entities *smithy.Schema
-
-var BatchItemError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchItemError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchItemError_Index *smithy.Schema
-
-var BatchItemError_ErrorCode *smithy.Schema
-
-var BatchItemError_ErrorMessage *smithy.Schema
-
-var _BatchItemErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchItemErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchItemErrorList_member *smithy.Schema
-
-var BatchSizeLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchSizeLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BatchSizeLimitExceededException_Message *smithy.Schema
-
-var Block = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Block",
-}, smithy.ShapeTypeStructure, 6)
-var Block_Id *smithy.Schema
-
-var Block_BlockType *smithy.Schema
-
-var Block_Text *smithy.Schema
-
-var Block_Page *smithy.Schema
-
-var Block_Geometry *smithy.Schema
-
-var Block_Relationships *smithy.Schema
-
-var BlockReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BlockReference",
-}, smithy.ShapeTypeStructure, 4)
-var BlockReference_BlockId *smithy.Schema
-
-var BlockReference_BeginOffset *smithy.Schema
-
-var BlockReference_EndOffset *smithy.Schema
-
-var BlockReference_ChildBlocks *smithy.Schema
-
-var BlockType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BlockType",
-}, smithy.ShapeTypeEnum, 2)
-var BlockType_LINE *smithy.Schema
-
-var BlockType_WORD *smithy.Schema
-
-var BoundingBox = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BoundingBox",
-}, smithy.ShapeTypeStructure, 4)
-var BoundingBox_Height *smithy.Schema
-
-var BoundingBox_Left *smithy.Schema
-
-var BoundingBox_Top *smithy.Schema
-
-var BoundingBox_Width *smithy.Schema
-
-var ChildBlock = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ChildBlock",
-}, smithy.ShapeTypeStructure, 3)
-var ChildBlock_ChildBlockId *smithy.Schema
-
-var ChildBlock_BeginOffset *smithy.Schema
-
-var ChildBlock_EndOffset *smithy.Schema
-
-var ClassifierEvaluationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClassifierEvaluationMetrics",
-}, smithy.ShapeTypeStructure, 8)
-var ClassifierEvaluationMetrics_Accuracy *smithy.Schema
-
-var ClassifierEvaluationMetrics_Precision *smithy.Schema
-
-var ClassifierEvaluationMetrics_Recall *smithy.Schema
-
-var ClassifierEvaluationMetrics_F1Score *smithy.Schema
-
-var ClassifierEvaluationMetrics_MicroPrecision *smithy.Schema
-
-var ClassifierEvaluationMetrics_MicroRecall *smithy.Schema
-
-var ClassifierEvaluationMetrics_MicroF1Score *smithy.Schema
-
-var ClassifierEvaluationMetrics_HammingLoss *smithy.Schema
-
-var ClassifierMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClassifierMetadata",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var ClassifierMetadata_NumberOfLabels *smithy.Schema
-
-var ClassifierMetadata_NumberOfTrainedDocuments *smithy.Schema
-
-var ClassifierMetadata_NumberOfTestDocuments *smithy.Schema
-
-var ClassifierMetadata_EvaluationMetrics *smithy.Schema
-
-var _ClientRequestTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClientRequestTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendArnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendArnName",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendDatasetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendDatasetArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendEndpointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendEndpointArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendEndpointName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendEndpointName",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendFlywheelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendFlywheelArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ComprehendModelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ComprehendModelArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ConcurrentModificationException_Message *smithy.Schema
-
-var _CustomerInputString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CustomerInputString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CustomerInputStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CustomerInputStringList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _CustomerInputStringList_member *smithy.Schema
-
-var DataSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DataSecurityConfig",
-}, smithy.ShapeTypeStructure, 4)
-var DataSecurityConfig_ModelKmsKeyId *smithy.Schema
-
-var DataSecurityConfig_VolumeKmsKeyId *smithy.Schema
-
-var DataSecurityConfig_DataLakeKmsKeyId *smithy.Schema
-
-var DataSecurityConfig_VpcConfig *smithy.Schema
-
-var _DatasetAugmentedManifestsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetAugmentedManifestsList",
-}, smithy.ShapeTypeList, 1)
-var _DatasetAugmentedManifestsList_member *smithy.Schema
-
-var DatasetAugmentedManifestsListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetAugmentedManifestsListItem",
-}, smithy.ShapeTypeStructure, 5)
-var DatasetAugmentedManifestsListItem_AttributeNames *smithy.Schema
-
-var DatasetAugmentedManifestsListItem_S3Uri *smithy.Schema
-
-var DatasetAugmentedManifestsListItem_AnnotationDataS3Uri *smithy.Schema
-
-var DatasetAugmentedManifestsListItem_SourceDocumentsS3Uri *smithy.Schema
-
-var DatasetAugmentedManifestsListItem_DocumentType *smithy.Schema
-
-var DatasetDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetDataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var DatasetDataFormat_COMPREHEND_CSV *smithy.Schema
-
-var DatasetDataFormat_AUGMENTED_MANIFEST *smithy.Schema
-
-var DatasetDocumentClassifierInputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetDocumentClassifierInputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DatasetDocumentClassifierInputDataConfig_S3Uri *smithy.Schema
-
-var DatasetDocumentClassifierInputDataConfig_LabelDelimiter *smithy.Schema
-
-var DatasetEntityRecognizerAnnotations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetEntityRecognizerAnnotations",
-}, smithy.ShapeTypeStructure, 1)
-var DatasetEntityRecognizerAnnotations_S3Uri *smithy.Schema
-
-var DatasetEntityRecognizerDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetEntityRecognizerDocuments",
-}, smithy.ShapeTypeStructure, 2)
-var DatasetEntityRecognizerDocuments_S3Uri *smithy.Schema
-
-var DatasetEntityRecognizerDocuments_InputFormat *smithy.Schema
-
-var DatasetEntityRecognizerEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetEntityRecognizerEntityList",
-}, smithy.ShapeTypeStructure, 1)
-var DatasetEntityRecognizerEntityList_S3Uri *smithy.Schema
-
-var DatasetEntityRecognizerInputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetEntityRecognizerInputDataConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DatasetEntityRecognizerInputDataConfig_Annotations *smithy.Schema
-
-var DatasetEntityRecognizerInputDataConfig_Documents *smithy.Schema
-
-var DatasetEntityRecognizerInputDataConfig_EntityList *smithy.Schema
-
-var DatasetFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetFilter",
-}, smithy.ShapeTypeStructure, 4)
-var DatasetFilter_Status *smithy.Schema
-
-var DatasetFilter_DatasetType *smithy.Schema
-
-var DatasetFilter_CreationTimeAfter *smithy.Schema
-
-var DatasetFilter_CreationTimeBefore *smithy.Schema
-
-var DatasetInputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetInputDataConfig",
-}, smithy.ShapeTypeStructure, 4)
-var DatasetInputDataConfig_AugmentedManifests *smithy.Schema
-
-var DatasetInputDataConfig_DataFormat *smithy.Schema
-
-var DatasetInputDataConfig_DocumentClassifierInputDataConfig *smithy.Schema
-
-var DatasetInputDataConfig_EntityRecognizerInputDataConfig *smithy.Schema
-
-var DatasetProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetProperties",
-}, smithy.ShapeTypeStructure, 10)
-var DatasetProperties_DatasetArn *smithy.Schema
-
-var DatasetProperties_DatasetName *smithy.Schema
-
-var DatasetProperties_DatasetType *smithy.Schema
-
-var DatasetProperties_DatasetS3Uri *smithy.Schema
-
-var DatasetProperties_Description *smithy.Schema
-
-var DatasetProperties_Status *smithy.Schema
-
-var DatasetProperties_Message *smithy.Schema
-
-var DatasetProperties_NumberOfDocuments *smithy.Schema
-
-var DatasetProperties_CreationTime *smithy.Schema
-
-var DatasetProperties_EndTime *smithy.Schema
-
-var _DatasetPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _DatasetPropertiesList_member *smithy.Schema
-
-var DatasetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DatasetStatus_CREATING *smithy.Schema
-
-var DatasetStatus_COMPLETED *smithy.Schema
-
-var DatasetStatus_FAILED *smithy.Schema
-
-var DatasetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DatasetType",
-}, smithy.ShapeTypeEnum, 2)
-var DatasetType_TRAIN *smithy.Schema
-
-var DatasetType_TEST *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClass",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentClass_Name *smithy.Schema
-
-var DocumentClass_Score *smithy.Schema
-
-var DocumentClass_Page *smithy.Schema
-
-var DocumentClassificationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassificationConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentClassificationConfig_Mode *smithy.Schema
-
-var DocumentClassificationConfig_Labels *smithy.Schema
-
-var DocumentClassificationJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassificationJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var DocumentClassificationJobFilter_JobName *smithy.Schema
-
-var DocumentClassificationJobFilter_JobStatus *smithy.Schema
-
-var DocumentClassificationJobFilter_SubmitTimeBefore *smithy.Schema
-
-var DocumentClassificationJobFilter_SubmitTimeAfter *smithy.Schema
-
-var DocumentClassificationJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassificationJobProperties",
-}, smithy.ShapeTypeStructure, 14)
-var DocumentClassificationJobProperties_JobId *smithy.Schema
-
-var DocumentClassificationJobProperties_JobArn *smithy.Schema
-
-var DocumentClassificationJobProperties_JobName *smithy.Schema
-
-var DocumentClassificationJobProperties_JobStatus *smithy.Schema
-
-var DocumentClassificationJobProperties_Message *smithy.Schema
-
-var DocumentClassificationJobProperties_SubmitTime *smithy.Schema
-
-var DocumentClassificationJobProperties_EndTime *smithy.Schema
-
-var DocumentClassificationJobProperties_DocumentClassifierArn *smithy.Schema
-
-var DocumentClassificationJobProperties_InputDataConfig *smithy.Schema
-
-var DocumentClassificationJobProperties_OutputDataConfig *smithy.Schema
-
-var DocumentClassificationJobProperties_DataAccessRoleArn *smithy.Schema
-
-var DocumentClassificationJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var DocumentClassificationJobProperties_VpcConfig *smithy.Schema
-
-var DocumentClassificationJobProperties_FlywheelArn *smithy.Schema
-
-var _DocumentClassificationJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassificationJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentClassificationJobPropertiesList_member *smithy.Schema
-
-var _DocumentClassifierArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentClassifierAugmentedManifestsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierAugmentedManifestsList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentClassifierAugmentedManifestsList_member *smithy.Schema
-
-var DocumentClassifierDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierDataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentClassifierDataFormat_COMPREHEND_CSV *smithy.Schema
-
-var DocumentClassifierDataFormat_AUGMENTED_MANIFEST *smithy.Schema
-
-var DocumentClassifierDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierDocuments",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentClassifierDocuments_S3Uri *smithy.Schema
-
-var DocumentClassifierDocuments_TestS3Uri *smithy.Schema
-
-var DocumentClassifierDocumentTypeFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierDocumentTypeFormat",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentClassifierDocumentTypeFormat_PLAIN_TEXT_DOCUMENT *smithy.Schema
-
-var DocumentClassifierDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT *smithy.Schema
-
-var _DocumentClassifierEndpointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierEndpointArn",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentClassifierFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierFilter",
-}, smithy.ShapeTypeStructure, 4)
-var DocumentClassifierFilter_Status *smithy.Schema
-
-var DocumentClassifierFilter_DocumentClassifierName *smithy.Schema
-
-var DocumentClassifierFilter_SubmitTimeBefore *smithy.Schema
-
-var DocumentClassifierFilter_SubmitTimeAfter *smithy.Schema
-
-var DocumentClassifierInputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierInputDataConfig",
-}, smithy.ShapeTypeStructure, 8)
-var DocumentClassifierInputDataConfig_DataFormat *smithy.Schema
-
-var DocumentClassifierInputDataConfig_S3Uri *smithy.Schema
-
-var DocumentClassifierInputDataConfig_TestS3Uri *smithy.Schema
-
-var DocumentClassifierInputDataConfig_LabelDelimiter *smithy.Schema
-
-var DocumentClassifierInputDataConfig_AugmentedManifests *smithy.Schema
-
-var DocumentClassifierInputDataConfig_DocumentType *smithy.Schema
-
-var DocumentClassifierInputDataConfig_Documents *smithy.Schema
-
-var DocumentClassifierInputDataConfig_DocumentReaderConfig *smithy.Schema
-
-var DocumentClassifierMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierMode",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentClassifierMode_MULTI_CLASS *smithy.Schema
-
-var DocumentClassifierMode_MULTI_LABEL *smithy.Schema
-
-var DocumentClassifierOutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierOutputDataConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentClassifierOutputDataConfig_S3Uri *smithy.Schema
-
-var DocumentClassifierOutputDataConfig_KmsKeyId *smithy.Schema
-
-var DocumentClassifierOutputDataConfig_FlywheelStatsS3Prefix *smithy.Schema
-
-var DocumentClassifierProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierProperties",
-}, smithy.ShapeTypeStructure, 19)
-var DocumentClassifierProperties_DocumentClassifierArn *smithy.Schema
-
-var DocumentClassifierProperties_LanguageCode *smithy.Schema
-
-var DocumentClassifierProperties_Status *smithy.Schema
-
-var DocumentClassifierProperties_Message *smithy.Schema
-
-var DocumentClassifierProperties_SubmitTime *smithy.Schema
-
-var DocumentClassifierProperties_EndTime *smithy.Schema
-
-var DocumentClassifierProperties_TrainingStartTime *smithy.Schema
-
-var DocumentClassifierProperties_TrainingEndTime *smithy.Schema
-
-var DocumentClassifierProperties_InputDataConfig *smithy.Schema
-
-var DocumentClassifierProperties_OutputDataConfig *smithy.Schema
-
-var DocumentClassifierProperties_ClassifierMetadata *smithy.Schema
-
-var DocumentClassifierProperties_DataAccessRoleArn *smithy.Schema
-
-var DocumentClassifierProperties_VolumeKmsKeyId *smithy.Schema
-
-var DocumentClassifierProperties_VpcConfig *smithy.Schema
-
-var DocumentClassifierProperties_Mode *smithy.Schema
-
-var DocumentClassifierProperties_ModelKmsKeyId *smithy.Schema
-
-var DocumentClassifierProperties_VersionName *smithy.Schema
-
-var DocumentClassifierProperties_SourceModelArn *smithy.Schema
-
-var DocumentClassifierProperties_FlywheelArn *smithy.Schema
-
-var _DocumentClassifierPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentClassifierPropertiesList_member *smithy.Schema
-
-var _DocumentClassifierSummariesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierSummariesList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentClassifierSummariesList_member *smithy.Schema
-
-var DocumentClassifierSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentClassifierSummary",
-}, smithy.ShapeTypeStructure, 5)
-var DocumentClassifierSummary_DocumentClassifierName *smithy.Schema
-
-var DocumentClassifierSummary_NumberOfVersions *smithy.Schema
-
-var DocumentClassifierSummary_LatestVersionCreatedAt *smithy.Schema
-
-var DocumentClassifierSummary_LatestVersionName *smithy.Schema
-
-var DocumentClassifierSummary_LatestVersionStatus *smithy.Schema
-
-var DocumentLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentLabel",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentLabel_Name *smithy.Schema
-
-var DocumentLabel_Score *smithy.Schema
-
-var DocumentLabel_Page *smithy.Schema
-
-var DocumentMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentMetadata_Pages *smithy.Schema
-
-var DocumentMetadata_ExtractedCharacters *smithy.Schema
-
-var DocumentReadAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentReadAction",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentReadAction_TEXTRACT_DETECT_DOCUMENT_TEXT *smithy.Schema
-
-var DocumentReadAction_TEXTRACT_ANALYZE_DOCUMENT *smithy.Schema
-
-var DocumentReaderConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentReaderConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentReaderConfig_DocumentReadAction *smithy.Schema
-
-var DocumentReaderConfig_DocumentReadMode *smithy.Schema
-
-var DocumentReaderConfig_FeatureTypes *smithy.Schema
-
-var DocumentReadFeatureTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentReadFeatureTypes",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentReadFeatureTypes_TABLES *smithy.Schema
-
-var DocumentReadFeatureTypes_FORMS *smithy.Schema
-
-var DocumentReadMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentReadMode",
-}, smithy.ShapeTypeEnum, 2)
-var DocumentReadMode_SERVICE_DEFAULT *smithy.Schema
-
-var DocumentReadMode_FORCE_DOCUMENT_READ_ACTION *smithy.Schema
-
-var DocumentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentType",
-}, smithy.ShapeTypeEnum, 7)
-var DocumentType_NATIVE_PDF *smithy.Schema
-
-var DocumentType_SCANNED_PDF *smithy.Schema
-
-var DocumentType_MS_WORD *smithy.Schema
-
-var DocumentType_IMAGE *smithy.Schema
-
-var DocumentType_PLAIN_TEXT *smithy.Schema
-
-var DocumentType_TEXTRACT_DETECT_DOCUMENT_TEXT_JSON *smithy.Schema
-
-var DocumentType_TEXTRACT_ANALYZE_DOCUMENT_JSON *smithy.Schema
-
-var DocumentTypeListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DocumentTypeListItem",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentTypeListItem_Page *smithy.Schema
-
-var DocumentTypeListItem_Type *smithy.Schema
-
-var DominantLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DominantLanguage",
-}, smithy.ShapeTypeStructure, 2)
-var DominantLanguage_LanguageCode *smithy.Schema
-
-var DominantLanguage_Score *smithy.Schema
-
-var DominantLanguageDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DominantLanguageDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var DominantLanguageDetectionJobFilter_JobName *smithy.Schema
-
-var DominantLanguageDetectionJobFilter_JobStatus *smithy.Schema
-
-var DominantLanguageDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var DominantLanguageDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var DominantLanguageDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DominantLanguageDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 12)
-var DominantLanguageDetectionJobProperties_JobId *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_JobArn *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_JobName *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_JobStatus *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_Message *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_SubmitTime *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_EndTime *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var DominantLanguageDetectionJobProperties_VpcConfig *smithy.Schema
-
-var _DominantLanguageDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DominantLanguageDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _DominantLanguageDetectionJobPropertiesList_member *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var EndpointFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EndpointFilter",
-}, smithy.ShapeTypeStructure, 4)
-var EndpointFilter_ModelArn *smithy.Schema
-
-var EndpointFilter_Status *smithy.Schema
-
-var EndpointFilter_CreationTimeBefore *smithy.Schema
-
-var EndpointFilter_CreationTimeAfter *smithy.Schema
-
-var EndpointProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EndpointProperties",
-}, smithy.ShapeTypeStructure, 12)
-var EndpointProperties_EndpointArn *smithy.Schema
-
-var EndpointProperties_Status *smithy.Schema
-
-var EndpointProperties_Message *smithy.Schema
-
-var EndpointProperties_ModelArn *smithy.Schema
-
-var EndpointProperties_DesiredModelArn *smithy.Schema
-
-var EndpointProperties_DesiredInferenceUnits *smithy.Schema
-
-var EndpointProperties_CurrentInferenceUnits *smithy.Schema
-
-var EndpointProperties_CreationTime *smithy.Schema
-
-var EndpointProperties_LastModifiedTime *smithy.Schema
-
-var EndpointProperties_DataAccessRoleArn *smithy.Schema
-
-var EndpointProperties_DesiredDataAccessRoleArn *smithy.Schema
-
-var EndpointProperties_FlywheelArn *smithy.Schema
-
-var _EndpointPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EndpointPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _EndpointPropertiesList_member *smithy.Schema
-
-var EndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EndpointStatus",
-}, smithy.ShapeTypeEnum, 5)
-var EndpointStatus_CREATING *smithy.Schema
-
-var EndpointStatus_DELETING *smithy.Schema
-
-var EndpointStatus_FAILED *smithy.Schema
-
-var EndpointStatus_IN_SERVICE *smithy.Schema
-
-var EndpointStatus_UPDATING *smithy.Schema
-
-var EntitiesDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntitiesDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var EntitiesDetectionJobFilter_JobName *smithy.Schema
-
-var EntitiesDetectionJobFilter_JobStatus *smithy.Schema
-
-var EntitiesDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var EntitiesDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var EntitiesDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntitiesDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 15)
-var EntitiesDetectionJobProperties_JobId *smithy.Schema
-
-var EntitiesDetectionJobProperties_JobArn *smithy.Schema
-
-var EntitiesDetectionJobProperties_JobName *smithy.Schema
-
-var EntitiesDetectionJobProperties_JobStatus *smithy.Schema
-
-var EntitiesDetectionJobProperties_Message *smithy.Schema
-
-var EntitiesDetectionJobProperties_SubmitTime *smithy.Schema
-
-var EntitiesDetectionJobProperties_EndTime *smithy.Schema
-
-var EntitiesDetectionJobProperties_EntityRecognizerArn *smithy.Schema
-
-var EntitiesDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var EntitiesDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var EntitiesDetectionJobProperties_LanguageCode *smithy.Schema
-
-var EntitiesDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var EntitiesDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var EntitiesDetectionJobProperties_VpcConfig *smithy.Schema
-
-var EntitiesDetectionJobProperties_FlywheelArn *smithy.Schema
-
-var _EntitiesDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntitiesDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _EntitiesDetectionJobPropertiesList_member *smithy.Schema
-
-var Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Entity",
-}, smithy.ShapeTypeStructure, 6)
-var Entity_Score *smithy.Schema
-
-var Entity_Type *smithy.Schema
-
-var Entity_Text *smithy.Schema
-
-var Entity_BeginOffset *smithy.Schema
-
-var Entity_EndOffset *smithy.Schema
-
-var Entity_BlockReferences *smithy.Schema
-
-var EntityLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityLabel",
-}, smithy.ShapeTypeStructure, 2)
-var EntityLabel_Name *smithy.Schema
-
-var EntityLabel_Score *smithy.Schema
-
-var EntityRecognitionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognitionConfig",
-}, smithy.ShapeTypeStructure, 1)
-var EntityRecognitionConfig_EntityTypes *smithy.Schema
-
-var EntityRecognizerAnnotations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerAnnotations",
-}, smithy.ShapeTypeStructure, 2)
-var EntityRecognizerAnnotations_S3Uri *smithy.Schema
-
-var EntityRecognizerAnnotations_TestS3Uri *smithy.Schema
-
-var _EntityRecognizerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityRecognizerAugmentedManifestsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerAugmentedManifestsList",
-}, smithy.ShapeTypeList, 1)
-var _EntityRecognizerAugmentedManifestsList_member *smithy.Schema
-
-var EntityRecognizerDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerDataFormat",
-}, smithy.ShapeTypeEnum, 2)
-var EntityRecognizerDataFormat_COMPREHEND_CSV *smithy.Schema
-
-var EntityRecognizerDataFormat_AUGMENTED_MANIFEST *smithy.Schema
-
-var EntityRecognizerDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerDocuments",
-}, smithy.ShapeTypeStructure, 3)
-var EntityRecognizerDocuments_S3Uri *smithy.Schema
-
-var EntityRecognizerDocuments_TestS3Uri *smithy.Schema
-
-var EntityRecognizerDocuments_InputFormat *smithy.Schema
-
-var _EntityRecognizerEndpointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerEndpointArn",
-}, smithy.ShapeTypeString, 0)
-
-var EntityRecognizerEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerEntityList",
-}, smithy.ShapeTypeStructure, 1)
-var EntityRecognizerEntityList_S3Uri *smithy.Schema
-
-var EntityRecognizerEvaluationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerEvaluationMetrics",
-}, smithy.ShapeTypeStructure, 3)
-var EntityRecognizerEvaluationMetrics_Precision *smithy.Schema
-
-var EntityRecognizerEvaluationMetrics_Recall *smithy.Schema
-
-var EntityRecognizerEvaluationMetrics_F1Score *smithy.Schema
-
-var EntityRecognizerFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerFilter",
-}, smithy.ShapeTypeStructure, 4)
-var EntityRecognizerFilter_Status *smithy.Schema
-
-var EntityRecognizerFilter_RecognizerName *smithy.Schema
-
-var EntityRecognizerFilter_SubmitTimeBefore *smithy.Schema
-
-var EntityRecognizerFilter_SubmitTimeAfter *smithy.Schema
-
-var EntityRecognizerInputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerInputDataConfig",
-}, smithy.ShapeTypeStructure, 6)
-var EntityRecognizerInputDataConfig_DataFormat *smithy.Schema
-
-var EntityRecognizerInputDataConfig_EntityTypes *smithy.Schema
-
-var EntityRecognizerInputDataConfig_Documents *smithy.Schema
-
-var EntityRecognizerInputDataConfig_Annotations *smithy.Schema
-
-var EntityRecognizerInputDataConfig_EntityList *smithy.Schema
-
-var EntityRecognizerInputDataConfig_AugmentedManifests *smithy.Schema
-
-var EntityRecognizerMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerMetadata",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var EntityRecognizerMetadata_NumberOfTrainedDocuments *smithy.Schema
-
-var EntityRecognizerMetadata_NumberOfTestDocuments *smithy.Schema
-
-var EntityRecognizerMetadata_EvaluationMetrics *smithy.Schema
-
-var EntityRecognizerMetadata_EntityTypes *smithy.Schema
-
-var _EntityRecognizerMetadataEntityTypesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerMetadataEntityTypesList",
-}, smithy.ShapeTypeList, 1)
-var _EntityRecognizerMetadataEntityTypesList_member *smithy.Schema
-
-var EntityRecognizerMetadataEntityTypesListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerMetadataEntityTypesListItem",
-}, smithy.ShapeTypeStructure, 3)
-var EntityRecognizerMetadataEntityTypesListItem_Type *smithy.Schema
-
-var EntityRecognizerMetadataEntityTypesListItem_EvaluationMetrics *smithy.Schema
-
-var EntityRecognizerMetadataEntityTypesListItem_NumberOfTrainMentions *smithy.Schema
-
-var EntityRecognizerOutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerOutputDataConfig",
-}, smithy.ShapeTypeStructure, 1)
-var EntityRecognizerOutputDataConfig_FlywheelStatsS3Prefix *smithy.Schema
-
-var EntityRecognizerProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerProperties",
-}, smithy.ShapeTypeStructure, 18)
-var EntityRecognizerProperties_EntityRecognizerArn *smithy.Schema
-
-var EntityRecognizerProperties_LanguageCode *smithy.Schema
-
-var EntityRecognizerProperties_Status *smithy.Schema
-
-var EntityRecognizerProperties_Message *smithy.Schema
-
-var EntityRecognizerProperties_SubmitTime *smithy.Schema
-
-var EntityRecognizerProperties_EndTime *smithy.Schema
-
-var EntityRecognizerProperties_TrainingStartTime *smithy.Schema
-
-var EntityRecognizerProperties_TrainingEndTime *smithy.Schema
-
-var EntityRecognizerProperties_InputDataConfig *smithy.Schema
-
-var EntityRecognizerProperties_RecognizerMetadata *smithy.Schema
-
-var EntityRecognizerProperties_DataAccessRoleArn *smithy.Schema
-
-var EntityRecognizerProperties_VolumeKmsKeyId *smithy.Schema
-
-var EntityRecognizerProperties_VpcConfig *smithy.Schema
-
-var EntityRecognizerProperties_ModelKmsKeyId *smithy.Schema
-
-var EntityRecognizerProperties_VersionName *smithy.Schema
-
-var EntityRecognizerProperties_SourceModelArn *smithy.Schema
-
-var EntityRecognizerProperties_FlywheelArn *smithy.Schema
-
-var EntityRecognizerProperties_OutputDataConfig *smithy.Schema
-
-var _EntityRecognizerPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _EntityRecognizerPropertiesList_member *smithy.Schema
-
-var _EntityRecognizerSummariesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerSummariesList",
-}, smithy.ShapeTypeList, 1)
-var _EntityRecognizerSummariesList_member *smithy.Schema
-
-var EntityRecognizerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityRecognizerSummary",
-}, smithy.ShapeTypeStructure, 5)
-var EntityRecognizerSummary_RecognizerName *smithy.Schema
-
-var EntityRecognizerSummary_NumberOfVersions *smithy.Schema
-
-var EntityRecognizerSummary_LatestVersionCreatedAt *smithy.Schema
-
-var EntityRecognizerSummary_LatestVersionName *smithy.Schema
-
-var EntityRecognizerSummary_LatestVersionStatus *smithy.Schema
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityType",
-}, smithy.ShapeTypeEnum, 9)
-var EntityType_PERSON *smithy.Schema
-
-var EntityType_LOCATION *smithy.Schema
-
-var EntityType_ORGANIZATION *smithy.Schema
-
-var EntityType_COMMERCIAL_ITEM *smithy.Schema
-
-var EntityType_EVENT *smithy.Schema
-
-var EntityType_DATE *smithy.Schema
-
-var EntityType_QUANTITY *smithy.Schema
-
-var EntityType_TITLE *smithy.Schema
-
-var EntityType_OTHER *smithy.Schema
-
-var _EntityTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var EntityTypesEvaluationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityTypesEvaluationMetrics",
-}, smithy.ShapeTypeStructure, 3)
-var EntityTypesEvaluationMetrics_Precision *smithy.Schema
-
-var EntityTypesEvaluationMetrics_Recall *smithy.Schema
-
-var EntityTypesEvaluationMetrics_F1Score *smithy.Schema
-
-var _EntityTypesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityTypesList",
-}, smithy.ShapeTypeList, 1)
-var _EntityTypesList_member *smithy.Schema
-
-var EntityTypesListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EntityTypesListItem",
-}, smithy.ShapeTypeStructure, 1)
-var EntityTypesListItem_Type *smithy.Schema
-
-var ErrorsListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ErrorsListItem",
-}, smithy.ShapeTypeStructure, 3)
-var ErrorsListItem_Page *smithy.Schema
-
-var ErrorsListItem_ErrorCode *smithy.Schema
-
-var ErrorsListItem_ErrorMessage *smithy.Schema
-
-var EventsDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EventsDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var EventsDetectionJobFilter_JobName *smithy.Schema
-
-var EventsDetectionJobFilter_JobStatus *smithy.Schema
-
-var EventsDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var EventsDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var EventsDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EventsDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 12)
-var EventsDetectionJobProperties_JobId *smithy.Schema
-
-var EventsDetectionJobProperties_JobArn *smithy.Schema
-
-var EventsDetectionJobProperties_JobName *smithy.Schema
-
-var EventsDetectionJobProperties_JobStatus *smithy.Schema
-
-var EventsDetectionJobProperties_Message *smithy.Schema
-
-var EventsDetectionJobProperties_SubmitTime *smithy.Schema
-
-var EventsDetectionJobProperties_EndTime *smithy.Schema
-
-var EventsDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var EventsDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var EventsDetectionJobProperties_LanguageCode *smithy.Schema
-
-var EventsDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var EventsDetectionJobProperties_TargetEventTypes *smithy.Schema
-
-var _EventsDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EventsDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _EventsDetectionJobPropertiesList_member *smithy.Schema
-
-var _EventTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "EventTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var ExtractedCharactersListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ExtractedCharactersListItem",
-}, smithy.ShapeTypeStructure, 2)
-var ExtractedCharactersListItem_Page *smithy.Schema
-
-var ExtractedCharactersListItem_Count *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var FlywheelFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelFilter",
-}, smithy.ShapeTypeStructure, 3)
-var FlywheelFilter_Status *smithy.Schema
-
-var FlywheelFilter_CreationTimeAfter *smithy.Schema
-
-var FlywheelFilter_CreationTimeBefore *smithy.Schema
-
-var FlywheelIterationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelIterationFilter",
-}, smithy.ShapeTypeStructure, 2)
-var FlywheelIterationFilter_CreationTimeAfter *smithy.Schema
-
-var FlywheelIterationFilter_CreationTimeBefore *smithy.Schema
-
-var _FlywheelIterationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelIterationId",
-}, smithy.ShapeTypeString, 0)
-
-var FlywheelIterationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelIterationProperties",
-}, smithy.ShapeTypeStructure, 11)
-var FlywheelIterationProperties_FlywheelArn *smithy.Schema
-
-var FlywheelIterationProperties_FlywheelIterationId *smithy.Schema
-
-var FlywheelIterationProperties_CreationTime *smithy.Schema
-
-var FlywheelIterationProperties_EndTime *smithy.Schema
-
-var FlywheelIterationProperties_Status *smithy.Schema
-
-var FlywheelIterationProperties_Message *smithy.Schema
-
-var FlywheelIterationProperties_EvaluatedModelArn *smithy.Schema
-
-var FlywheelIterationProperties_EvaluatedModelMetrics *smithy.Schema
-
-var FlywheelIterationProperties_TrainedModelArn *smithy.Schema
-
-var FlywheelIterationProperties_TrainedModelMetrics *smithy.Schema
-
-var FlywheelIterationProperties_EvaluationManifestS3Prefix *smithy.Schema
-
-var _FlywheelIterationPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelIterationPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _FlywheelIterationPropertiesList_member *smithy.Schema
-
-var FlywheelIterationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelIterationStatus",
-}, smithy.ShapeTypeEnum, 6)
-var FlywheelIterationStatus_TRAINING *smithy.Schema
-
-var FlywheelIterationStatus_EVALUATING *smithy.Schema
-
-var FlywheelIterationStatus_COMPLETED *smithy.Schema
-
-var FlywheelIterationStatus_FAILED *smithy.Schema
-
-var FlywheelIterationStatus_STOP_REQUESTED *smithy.Schema
-
-var FlywheelIterationStatus_STOPPED *smithy.Schema
-
-var FlywheelModelEvaluationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelModelEvaluationMetrics",
-}, smithy.ShapeTypeStructure, 4)
-var FlywheelModelEvaluationMetrics_AverageF1Score *smithy.Schema
-
-var FlywheelModelEvaluationMetrics_AveragePrecision *smithy.Schema
-
-var FlywheelModelEvaluationMetrics_AverageRecall *smithy.Schema
-
-var FlywheelModelEvaluationMetrics_AverageAccuracy *smithy.Schema
-
-var FlywheelProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelProperties",
-}, smithy.ShapeTypeStructure, 12)
-var FlywheelProperties_FlywheelArn *smithy.Schema
-
-var FlywheelProperties_ActiveModelArn *smithy.Schema
-
-var FlywheelProperties_DataAccessRoleArn *smithy.Schema
-
-var FlywheelProperties_TaskConfig *smithy.Schema
-
-var FlywheelProperties_DataLakeS3Uri *smithy.Schema
-
-var FlywheelProperties_DataSecurityConfig *smithy.Schema
-
-var FlywheelProperties_Status *smithy.Schema
-
-var FlywheelProperties_ModelType *smithy.Schema
-
-var FlywheelProperties_Message *smithy.Schema
-
-var FlywheelProperties_CreationTime *smithy.Schema
-
-var FlywheelProperties_LastModifiedTime *smithy.Schema
-
-var FlywheelProperties_LatestFlywheelIteration *smithy.Schema
-
-var _FlywheelS3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelS3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var FlywheelStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelStatus",
-}, smithy.ShapeTypeEnum, 5)
-var FlywheelStatus_CREATING *smithy.Schema
-
-var FlywheelStatus_ACTIVE *smithy.Schema
-
-var FlywheelStatus_UPDATING *smithy.Schema
-
-var FlywheelStatus_DELETING *smithy.Schema
-
-var FlywheelStatus_FAILED *smithy.Schema
-
-var FlywheelSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelSummary",
-}, smithy.ShapeTypeStructure, 9)
-var FlywheelSummary_FlywheelArn *smithy.Schema
-
-var FlywheelSummary_ActiveModelArn *smithy.Schema
-
-var FlywheelSummary_DataLakeS3Uri *smithy.Schema
-
-var FlywheelSummary_Status *smithy.Schema
-
-var FlywheelSummary_ModelType *smithy.Schema
-
-var FlywheelSummary_Message *smithy.Schema
-
-var FlywheelSummary_CreationTime *smithy.Schema
-
-var FlywheelSummary_LastModifiedTime *smithy.Schema
-
-var FlywheelSummary_LatestFlywheelIteration *smithy.Schema
-
-var _FlywheelSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "FlywheelSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _FlywheelSummaryList_member *smithy.Schema
-
-var Geometry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Geometry",
-}, smithy.ShapeTypeStructure, 2)
-var Geometry_BoundingBox *smithy.Schema
-
-var Geometry_Polygon *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InferenceUnitsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InferenceUnitsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var InputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InputDataConfig",
-}, smithy.ShapeTypeStructure, 3)
-var InputDataConfig_S3Uri *smithy.Schema
-
-var InputDataConfig_InputFormat *smithy.Schema
-
-var InputDataConfig_DocumentReaderConfig *smithy.Schema
-
-var InputFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InputFormat",
-}, smithy.ShapeTypeEnum, 2)
-var InputFormat_ONE_DOC_PER_FILE *smithy.Schema
-
-var InputFormat_ONE_DOC_PER_LINE *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InvalidFilterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InvalidFilterException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidFilterException_Message *smithy.Schema
-
-var InvalidRequestDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InvalidRequestDetail",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRequestDetail_Reason *smithy.Schema
-
-var InvalidRequestDetailReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InvalidRequestDetailReason",
-}, smithy.ShapeTypeEnum, 4)
-var InvalidRequestDetailReason_DOCUMENT_SIZE_EXCEEDED *smithy.Schema
-
-var InvalidRequestDetailReason_UNSUPPORTED_DOC_TYPE *smithy.Schema
-
-var InvalidRequestDetailReason_PAGE_LIMIT_EXCEEDED *smithy.Schema
-
-var InvalidRequestDetailReason_TEXTRACT_ACCESS_DENIED *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var InvalidRequestException_Reason *smithy.Schema
-
-var InvalidRequestException_Detail *smithy.Schema
-
-var InvalidRequestReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "InvalidRequestReason",
-}, smithy.ShapeTypeEnum, 1)
-var InvalidRequestReason_INVALID_DOCUMENT *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "JobName",
-}, smithy.ShapeTypeString, 0)
-
-var JobNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "JobNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var JobNotFoundException_Message *smithy.Schema
-
-var JobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "JobStatus",
-}, smithy.ShapeTypeEnum, 6)
-var JobStatus_SUBMITTED *smithy.Schema
-
-var JobStatus_IN_PROGRESS *smithy.Schema
-
-var JobStatus_COMPLETED *smithy.Schema
-
-var JobStatus_FAILED *smithy.Schema
-
-var JobStatus_STOP_REQUESTED *smithy.Schema
-
-var JobStatus_STOPPED *smithy.Schema
-
-var KeyPhrase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KeyPhrase",
-}, smithy.ShapeTypeStructure, 4)
-var KeyPhrase_Score *smithy.Schema
-
-var KeyPhrase_Text *smithy.Schema
-
-var KeyPhrase_BeginOffset *smithy.Schema
-
-var KeyPhrase_EndOffset *smithy.Schema
-
-var KeyPhrasesDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KeyPhrasesDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var KeyPhrasesDetectionJobFilter_JobName *smithy.Schema
-
-var KeyPhrasesDetectionJobFilter_JobStatus *smithy.Schema
-
-var KeyPhrasesDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var KeyPhrasesDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KeyPhrasesDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 13)
-var KeyPhrasesDetectionJobProperties_JobId *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_JobArn *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_JobName *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_JobStatus *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_Message *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_SubmitTime *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_EndTime *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_LanguageCode *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var KeyPhrasesDetectionJobProperties_VpcConfig *smithy.Schema
-
-var _KeyPhrasesDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KeyPhrasesDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _KeyPhrasesDetectionJobPropertiesList_member *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var KmsKeyValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "KmsKeyValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var KmsKeyValidationException_Message *smithy.Schema
-
-var _LabelDelimiter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "LabelDelimiter",
-}, smithy.ShapeTypeString, 0)
-
-var _LabelListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "LabelListItem",
-}, smithy.ShapeTypeString, 0)
-
-var _LabelsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "LabelsList",
-}, smithy.ShapeTypeList, 1)
-var _LabelsList_member *smithy.Schema
-
-var LanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "LanguageCode",
-}, smithy.ShapeTypeEnum, 12)
-var LanguageCode_EN *smithy.Schema
-
-var LanguageCode_ES *smithy.Schema
-
-var LanguageCode_FR *smithy.Schema
-
-var LanguageCode_DE *smithy.Schema
-
-var LanguageCode_IT *smithy.Schema
-
-var LanguageCode_PT *smithy.Schema
-
-var LanguageCode_AR *smithy.Schema
-
-var LanguageCode_HI *smithy.Schema
-
-var LanguageCode_JA *smithy.Schema
-
-var LanguageCode_KO *smithy.Schema
-
-var LanguageCode_ZH *smithy.Schema
-
-var LanguageCode_ZH_TW *smithy.Schema
-
-var _ListOfBlockReferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfBlockReferences",
-}, smithy.ShapeTypeList, 1)
-var _ListOfBlockReferences_member *smithy.Schema
-
-var _ListOfBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfBlocks",
-}, smithy.ShapeTypeList, 1)
-var _ListOfBlocks_member *smithy.Schema
-
-var _ListOfChildBlocks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfChildBlocks",
-}, smithy.ShapeTypeList, 1)
-var _ListOfChildBlocks_member *smithy.Schema
-
-var _ListOfClasses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfClasses",
-}, smithy.ShapeTypeList, 1)
-var _ListOfClasses_member *smithy.Schema
-
-var _ListOfDescriptiveMentionIndices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDescriptiveMentionIndices",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDescriptiveMentionIndices_member *smithy.Schema
-
-var _ListOfDetectDominantLanguageResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectDominantLanguageResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectDominantLanguageResult_member *smithy.Schema
-
-var _ListOfDetectEntitiesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectEntitiesResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectEntitiesResult_member *smithy.Schema
-
-var _ListOfDetectKeyPhrasesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectKeyPhrasesResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectKeyPhrasesResult_member *smithy.Schema
-
-var _ListOfDetectSentimentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectSentimentResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectSentimentResult_member *smithy.Schema
-
-var _ListOfDetectSyntaxResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectSyntaxResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectSyntaxResult_member *smithy.Schema
-
-var _ListOfDetectTargetedSentimentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDetectTargetedSentimentResult",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDetectTargetedSentimentResult_member *smithy.Schema
-
-var _ListOfDocumentReadFeatureTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDocumentReadFeatureTypes",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDocumentReadFeatureTypes_member *smithy.Schema
-
-var _ListOfDocumentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDocumentType",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDocumentType_member *smithy.Schema
-
-var _ListOfDominantLanguages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfDominantLanguages",
-}, smithy.ShapeTypeList, 1)
-var _ListOfDominantLanguages_member *smithy.Schema
-
-var _ListOfEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfEntities",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEntities_member *smithy.Schema
-
-var _ListOfEntityLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfEntityLabels",
-}, smithy.ShapeTypeList, 1)
-var _ListOfEntityLabels_member *smithy.Schema
-
-var _ListOfErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfErrors",
-}, smithy.ShapeTypeList, 1)
-var _ListOfErrors_member *smithy.Schema
-
-var _ListOfExtractedCharacters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfExtractedCharacters",
-}, smithy.ShapeTypeList, 1)
-var _ListOfExtractedCharacters_member *smithy.Schema
-
-var _ListOfKeyPhrases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfKeyPhrases",
-}, smithy.ShapeTypeList, 1)
-var _ListOfKeyPhrases_member *smithy.Schema
-
-var _ListOfLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfLabels",
-}, smithy.ShapeTypeList, 1)
-var _ListOfLabels_member *smithy.Schema
-
-var _ListOfMentions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfMentions",
-}, smithy.ShapeTypeList, 1)
-var _ListOfMentions_member *smithy.Schema
-
-var _ListOfPiiEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfPiiEntities",
-}, smithy.ShapeTypeList, 1)
-var _ListOfPiiEntities_member *smithy.Schema
-
-var _ListOfPiiEntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfPiiEntityTypes",
-}, smithy.ShapeTypeList, 1)
-var _ListOfPiiEntityTypes_member *smithy.Schema
-
-var _ListOfRelationships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfRelationships",
-}, smithy.ShapeTypeList, 1)
-var _ListOfRelationships_member *smithy.Schema
-
-var _ListOfSyntaxTokens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfSyntaxTokens",
-}, smithy.ShapeTypeList, 1)
-var _ListOfSyntaxTokens_member *smithy.Schema
-
-var _ListOfTargetedSentimentEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfTargetedSentimentEntities",
-}, smithy.ShapeTypeList, 1)
-var _ListOfTargetedSentimentEntities_member *smithy.Schema
-
-var _ListOfTextSegments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfTextSegments",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _ListOfTextSegments_member *smithy.Schema
-
-var _ListOfToxicContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfToxicContent",
-}, smithy.ShapeTypeList, 1)
-var _ListOfToxicContent_member *smithy.Schema
-
-var _ListOfToxicLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfToxicLabels",
-}, smithy.ShapeTypeList, 1)
-var _ListOfToxicLabels_member *smithy.Schema
-
-var _ListOfWarnings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListOfWarnings",
-}, smithy.ShapeTypeList, 1)
-var _ListOfWarnings_member *smithy.Schema
-
-var _MaskCharacter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "MaskCharacter",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "MaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var MentionSentiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "MentionSentiment",
-}, smithy.ShapeTypeStructure, 2)
-var MentionSentiment_Sentiment *smithy.Schema
-
-var MentionSentiment_SentimentScore *smithy.Schema
-
-var ModelStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ModelStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ModelStatus_SUBMITTED *smithy.Schema
-
-var ModelStatus_TRAINING *smithy.Schema
-
-var ModelStatus_DELETING *smithy.Schema
-
-var ModelStatus_STOP_REQUESTED *smithy.Schema
-
-var ModelStatus_STOPPED *smithy.Schema
-
-var ModelStatus_IN_ERROR *smithy.Schema
-
-var ModelStatus_TRAINED *smithy.Schema
-
-var ModelStatus_TRAINED_WITH_WARNING *smithy.Schema
-
-var ModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ModelType",
-}, smithy.ShapeTypeEnum, 2)
-var ModelType_DOCUMENT_CLASSIFIER *smithy.Schema
-
-var ModelType_ENTITY_RECOGNIZER *smithy.Schema
-
-var _NumberOfDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "NumberOfDocuments",
-}, smithy.ShapeTypeLong, 0)
-
-var _NumberOfTopicsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "NumberOfTopicsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var OutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "OutputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var OutputDataConfig_S3Uri *smithy.Schema
-
-var OutputDataConfig_KmsKeyId *smithy.Schema
-
-var PageBasedErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PageBasedErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var PageBasedErrorCode_TEXTRACT_BAD_PAGE *smithy.Schema
-
-var PageBasedErrorCode_TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED *smithy.Schema
-
-var PageBasedErrorCode_PAGE_CHARACTERS_EXCEEDED *smithy.Schema
-
-var PageBasedErrorCode_PAGE_SIZE_EXCEEDED *smithy.Schema
-
-var PageBasedErrorCode_INTERNAL_SERVER_ERROR *smithy.Schema
-
-var PageBasedWarningCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PageBasedWarningCode",
-}, smithy.ShapeTypeEnum, 2)
-var PageBasedWarningCode_INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL *smithy.Schema
-
-var PageBasedWarningCode_INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL *smithy.Schema
-
-var PartOfSpeechTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PartOfSpeechTag",
-}, smithy.ShapeTypeStructure, 2)
-var PartOfSpeechTag_Tag *smithy.Schema
-
-var PartOfSpeechTag_Score *smithy.Schema
-
-var PartOfSpeechTagType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PartOfSpeechTagType",
-}, smithy.ShapeTypeEnum, 18)
-var PartOfSpeechTagType_ADJ *smithy.Schema
-
-var PartOfSpeechTagType_ADP *smithy.Schema
-
-var PartOfSpeechTagType_ADV *smithy.Schema
-
-var PartOfSpeechTagType_AUX *smithy.Schema
-
-var PartOfSpeechTagType_CONJ *smithy.Schema
-
-var PartOfSpeechTagType_CCONJ *smithy.Schema
-
-var PartOfSpeechTagType_DET *smithy.Schema
-
-var PartOfSpeechTagType_INTJ *smithy.Schema
-
-var PartOfSpeechTagType_NOUN *smithy.Schema
-
-var PartOfSpeechTagType_NUM *smithy.Schema
-
-var PartOfSpeechTagType_O *smithy.Schema
-
-var PartOfSpeechTagType_PART *smithy.Schema
-
-var PartOfSpeechTagType_PRON *smithy.Schema
-
-var PartOfSpeechTagType_PROPN *smithy.Schema
-
-var PartOfSpeechTagType_PUNCT *smithy.Schema
-
-var PartOfSpeechTagType_SCONJ *smithy.Schema
-
-var PartOfSpeechTagType_SYM *smithy.Schema
-
-var PartOfSpeechTagType_VERB *smithy.Schema
-
-var PiiEntitiesDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntitiesDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var PiiEntitiesDetectionJobFilter_JobName *smithy.Schema
-
-var PiiEntitiesDetectionJobFilter_JobStatus *smithy.Schema
-
-var PiiEntitiesDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var PiiEntitiesDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntitiesDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 13)
-var PiiEntitiesDetectionJobProperties_JobId *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_JobArn *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_JobName *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_JobStatus *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_Message *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_SubmitTime *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_EndTime *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_RedactionConfig *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_LanguageCode *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var PiiEntitiesDetectionJobProperties_Mode *smithy.Schema
-
-var _PiiEntitiesDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntitiesDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _PiiEntitiesDetectionJobPropertiesList_member *smithy.Schema
-
-var PiiEntitiesDetectionMaskMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntitiesDetectionMaskMode",
-}, smithy.ShapeTypeEnum, 2)
-var PiiEntitiesDetectionMaskMode_MASK *smithy.Schema
-
-var PiiEntitiesDetectionMaskMode_REPLACE_WITH_PII_ENTITY_TYPE *smithy.Schema
-
-var PiiEntitiesDetectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntitiesDetectionMode",
-}, smithy.ShapeTypeEnum, 2)
-var PiiEntitiesDetectionMode_ONLY_REDACTION *smithy.Schema
-
-var PiiEntitiesDetectionMode_ONLY_OFFSETS *smithy.Schema
-
-var PiiEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntity",
-}, smithy.ShapeTypeStructure, 4)
-var PiiEntity_Score *smithy.Schema
-
-var PiiEntity_Type *smithy.Schema
-
-var PiiEntity_BeginOffset *smithy.Schema
-
-var PiiEntity_EndOffset *smithy.Schema
-
-var PiiEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiEntityType",
-}, smithy.ShapeTypeEnum, 37)
-var PiiEntityType_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var PiiEntityType_BANK_ROUTING *smithy.Schema
-
-var PiiEntityType_CREDIT_DEBIT_NUMBER *smithy.Schema
-
-var PiiEntityType_CREDIT_DEBIT_CVV *smithy.Schema
-
-var PiiEntityType_CREDIT_DEBIT_EXPIRY *smithy.Schema
-
-var PiiEntityType_PIN *smithy.Schema
-
-var PiiEntityType_EMAIL *smithy.Schema
-
-var PiiEntityType_ADDRESS *smithy.Schema
-
-var PiiEntityType_NAME *smithy.Schema
-
-var PiiEntityType_PHONE *smithy.Schema
-
-var PiiEntityType_SSN *smithy.Schema
-
-var PiiEntityType_DATE_TIME *smithy.Schema
-
-var PiiEntityType_PASSPORT_NUMBER *smithy.Schema
-
-var PiiEntityType_DRIVER_ID *smithy.Schema
-
-var PiiEntityType_URL *smithy.Schema
-
-var PiiEntityType_AGE *smithy.Schema
-
-var PiiEntityType_USERNAME *smithy.Schema
-
-var PiiEntityType_PASSWORD *smithy.Schema
-
-var PiiEntityType_AWS_ACCESS_KEY *smithy.Schema
-
-var PiiEntityType_AWS_SECRET_KEY *smithy.Schema
-
-var PiiEntityType_IP_ADDRESS *smithy.Schema
-
-var PiiEntityType_MAC_ADDRESS *smithy.Schema
-
-var PiiEntityType_ALL *smithy.Schema
-
-var PiiEntityType_LICENSE_PLATE *smithy.Schema
-
-var PiiEntityType_VEHICLE_IDENTIFICATION_NUMBER *smithy.Schema
-
-var PiiEntityType_UK_NATIONAL_INSURANCE_NUMBER *smithy.Schema
-
-var PiiEntityType_CA_SOCIAL_INSURANCE_NUMBER *smithy.Schema
-
-var PiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER *smithy.Schema
-
-var PiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER *smithy.Schema
-
-var PiiEntityType_IN_PERMANENT_ACCOUNT_NUMBER *smithy.Schema
-
-var PiiEntityType_IN_NREGA *smithy.Schema
-
-var PiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var PiiEntityType_SWIFT_CODE *smithy.Schema
-
-var PiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER *smithy.Schema
-
-var PiiEntityType_CA_HEALTH_NUMBER *smithy.Schema
-
-var PiiEntityType_IN_AADHAAR *smithy.Schema
-
-var PiiEntityType_IN_VOTER_NUMBER *smithy.Schema
-
-var PiiOutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PiiOutputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var PiiOutputDataConfig_S3Uri *smithy.Schema
-
-var PiiOutputDataConfig_KmsKeyId *smithy.Schema
-
-var Point = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Point",
-}, smithy.ShapeTypeStructure, 2)
-var Point_X *smithy.Schema
-
-var Point_Y *smithy.Schema
-
-var _Policy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Policy",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyRevisionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PolicyRevisionId",
-}, smithy.ShapeTypeString, 0)
-
-var _Polygon = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Polygon",
-}, smithy.ShapeTypeList, 1)
-var _Polygon_member *smithy.Schema
-
-var RedactionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "RedactionConfig",
-}, smithy.ShapeTypeStructure, 3)
-var RedactionConfig_PiiEntityTypes *smithy.Schema
-
-var RedactionConfig_MaskMode *smithy.Schema
-
-var RedactionConfig_MaskCharacter *smithy.Schema
-
-var RelationshipsListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "RelationshipsListItem",
-}, smithy.ShapeTypeStructure, 2)
-var RelationshipsListItem_Ids *smithy.Schema
-
-var RelationshipsListItem_Type *smithy.Schema
-
-var RelationshipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "RelationshipType",
-}, smithy.ShapeTypeEnum, 1)
-var RelationshipType_CHILD *smithy.Schema
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceInUseException_Message *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceUnavailableException_Message *smithy.Schema
-
-var _S3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "S3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _SemiStructuredDocumentBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SemiStructuredDocumentBlob",
-}, smithy.ShapeTypeBlob, 0)
-
-var SentimentDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SentimentDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var SentimentDetectionJobFilter_JobName *smithy.Schema
-
-var SentimentDetectionJobFilter_JobStatus *smithy.Schema
-
-var SentimentDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var SentimentDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var SentimentDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SentimentDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 13)
-var SentimentDetectionJobProperties_JobId *smithy.Schema
-
-var SentimentDetectionJobProperties_JobArn *smithy.Schema
-
-var SentimentDetectionJobProperties_JobName *smithy.Schema
-
-var SentimentDetectionJobProperties_JobStatus *smithy.Schema
-
-var SentimentDetectionJobProperties_Message *smithy.Schema
-
-var SentimentDetectionJobProperties_SubmitTime *smithy.Schema
-
-var SentimentDetectionJobProperties_EndTime *smithy.Schema
-
-var SentimentDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var SentimentDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var SentimentDetectionJobProperties_LanguageCode *smithy.Schema
-
-var SentimentDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var SentimentDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var SentimentDetectionJobProperties_VpcConfig *smithy.Schema
-
-var _SentimentDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SentimentDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _SentimentDetectionJobPropertiesList_member *smithy.Schema
-
-var SentimentScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SentimentScore",
-}, smithy.ShapeTypeStructure, 4)
-var SentimentScore_Positive *smithy.Schema
-
-var SentimentScore_Negative *smithy.Schema
-
-var SentimentScore_Neutral *smithy.Schema
-
-var SentimentScore_Mixed *smithy.Schema
-
-var SentimentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SentimentType",
-}, smithy.ShapeTypeEnum, 4)
-var SentimentType_POSITIVE *smithy.Schema
-
-var SentimentType_NEGATIVE *smithy.Schema
-
-var SentimentType_NEUTRAL *smithy.Schema
-
-var SentimentType_MIXED *smithy.Schema
-
-var Split = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Split",
-}, smithy.ShapeTypeEnum, 2)
-var Split_TRAIN *smithy.Schema
-
-var Split_TEST *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _Subnets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Subnets",
-}, smithy.ShapeTypeList, 1)
-var _Subnets_member *smithy.Schema
-
-var SyntaxLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SyntaxLanguageCode",
-}, smithy.ShapeTypeEnum, 6)
-var SyntaxLanguageCode_EN *smithy.Schema
-
-var SyntaxLanguageCode_ES *smithy.Schema
-
-var SyntaxLanguageCode_FR *smithy.Schema
-
-var SyntaxLanguageCode_DE *smithy.Schema
-
-var SyntaxLanguageCode_IT *smithy.Schema
-
-var SyntaxLanguageCode_PT *smithy.Schema
-
-var SyntaxToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "SyntaxToken",
-}, smithy.ShapeTypeStructure, 5)
-var SyntaxToken_TokenId *smithy.Schema
-
-var SyntaxToken_Text *smithy.Schema
-
-var SyntaxToken_BeginOffset *smithy.Schema
-
-var SyntaxToken_EndOffset *smithy.Schema
-
-var SyntaxToken_PartOfSpeech *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetedSentimentDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var TargetedSentimentDetectionJobFilter_JobName *smithy.Schema
-
-var TargetedSentimentDetectionJobFilter_JobStatus *smithy.Schema
-
-var TargetedSentimentDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var TargetedSentimentDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 13)
-var TargetedSentimentDetectionJobProperties_JobId *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_JobArn *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_JobName *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_JobStatus *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_Message *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_SubmitTime *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_EndTime *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_LanguageCode *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var TargetedSentimentDetectionJobProperties_VpcConfig *smithy.Schema
-
-var _TargetedSentimentDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _TargetedSentimentDetectionJobPropertiesList_member *smithy.Schema
-
-var TargetedSentimentEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentEntity",
-}, smithy.ShapeTypeStructure, 2)
-var TargetedSentimentEntity_DescriptiveMentionIndex *smithy.Schema
-
-var TargetedSentimentEntity_Mentions *smithy.Schema
-
-var TargetedSentimentEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentEntityType",
-}, smithy.ShapeTypeEnum, 17)
-var TargetedSentimentEntityType_PERSON *smithy.Schema
-
-var TargetedSentimentEntityType_LOCATION *smithy.Schema
-
-var TargetedSentimentEntityType_ORGANIZATION *smithy.Schema
-
-var TargetedSentimentEntityType_FACILITY *smithy.Schema
-
-var TargetedSentimentEntityType_BRAND *smithy.Schema
-
-var TargetedSentimentEntityType_COMMERCIAL_ITEM *smithy.Schema
-
-var TargetedSentimentEntityType_MOVIE *smithy.Schema
-
-var TargetedSentimentEntityType_MUSIC *smithy.Schema
-
-var TargetedSentimentEntityType_BOOK *smithy.Schema
-
-var TargetedSentimentEntityType_SOFTWARE *smithy.Schema
-
-var TargetedSentimentEntityType_GAME *smithy.Schema
-
-var TargetedSentimentEntityType_PERSONAL_TITLE *smithy.Schema
-
-var TargetedSentimentEntityType_EVENT *smithy.Schema
-
-var TargetedSentimentEntityType_DATE *smithy.Schema
-
-var TargetedSentimentEntityType_QUANTITY *smithy.Schema
-
-var TargetedSentimentEntityType_ATTRIBUTE *smithy.Schema
-
-var TargetedSentimentEntityType_OTHER *smithy.Schema
-
-var TargetedSentimentMention = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetedSentimentMention",
-}, smithy.ShapeTypeStructure, 7)
-var TargetedSentimentMention_Score *smithy.Schema
-
-var TargetedSentimentMention_GroupScore *smithy.Schema
-
-var TargetedSentimentMention_Text *smithy.Schema
-
-var TargetedSentimentMention_Type *smithy.Schema
-
-var TargetedSentimentMention_MentionSentiment *smithy.Schema
-
-var TargetedSentimentMention_BeginOffset *smithy.Schema
-
-var TargetedSentimentMention_EndOffset *smithy.Schema
-
-var _TargetEventTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TargetEventTypes",
-}, smithy.ShapeTypeList, 1)
-var _TargetEventTypes_member *smithy.Schema
-
-var TaskConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TaskConfig",
-}, smithy.ShapeTypeStructure, 3)
-var TaskConfig_LanguageCode *smithy.Schema
-
-var TaskConfig_DocumentClassificationConfig *smithy.Schema
-
-var TaskConfig_EntityRecognitionConfig *smithy.Schema
-
-var TextSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TextSegment",
-}, smithy.ShapeTypeStructure, 1)
-var TextSegment_Text *smithy.Schema
-
-var TextSizeLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TextSizeLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TextSizeLimitExceededException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var TooManyTagKeysException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TooManyTagKeysException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyTagKeysException_Message *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_Message *smithy.Schema
-
-var TopicsDetectionJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TopicsDetectionJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var TopicsDetectionJobFilter_JobName *smithy.Schema
-
-var TopicsDetectionJobFilter_JobStatus *smithy.Schema
-
-var TopicsDetectionJobFilter_SubmitTimeBefore *smithy.Schema
-
-var TopicsDetectionJobFilter_SubmitTimeAfter *smithy.Schema
-
-var TopicsDetectionJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TopicsDetectionJobProperties",
-}, smithy.ShapeTypeStructure, 13)
-var TopicsDetectionJobProperties_JobId *smithy.Schema
-
-var TopicsDetectionJobProperties_JobArn *smithy.Schema
-
-var TopicsDetectionJobProperties_JobName *smithy.Schema
-
-var TopicsDetectionJobProperties_JobStatus *smithy.Schema
-
-var TopicsDetectionJobProperties_Message *smithy.Schema
-
-var TopicsDetectionJobProperties_SubmitTime *smithy.Schema
-
-var TopicsDetectionJobProperties_EndTime *smithy.Schema
-
-var TopicsDetectionJobProperties_InputDataConfig *smithy.Schema
-
-var TopicsDetectionJobProperties_OutputDataConfig *smithy.Schema
-
-var TopicsDetectionJobProperties_NumberOfTopics *smithy.Schema
-
-var TopicsDetectionJobProperties_DataAccessRoleArn *smithy.Schema
-
-var TopicsDetectionJobProperties_VolumeKmsKeyId *smithy.Schema
-
-var TopicsDetectionJobProperties_VpcConfig *smithy.Schema
-
-var _TopicsDetectionJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TopicsDetectionJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _TopicsDetectionJobPropertiesList_member *smithy.Schema
-
-var ToxicContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ToxicContent",
-}, smithy.ShapeTypeStructure, 2)
-var ToxicContent_Name *smithy.Schema
-
-var ToxicContent_Score *smithy.Schema
-
-var ToxicContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ToxicContentType",
-}, smithy.ShapeTypeEnum, 7)
-var ToxicContentType_GRAPHIC *smithy.Schema
-
-var ToxicContentType_HARASSMENT_OR_ABUSE *smithy.Schema
-
-var ToxicContentType_HATE_SPEECH *smithy.Schema
-
-var ToxicContentType_INSULT *smithy.Schema
-
-var ToxicContentType_PROFANITY *smithy.Schema
-
-var ToxicContentType_SEXUAL *smithy.Schema
-
-var ToxicContentType_VIOLENCE_OR_THREAT *smithy.Schema
-
-var ToxicLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ToxicLabels",
-}, smithy.ShapeTypeStructure, 2)
-var ToxicLabels_Labels *smithy.Schema
-
-var ToxicLabels_Toxicity *smithy.Schema
-
-var UnsupportedLanguageException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UnsupportedLanguageException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedLanguageException_Message *smithy.Schema
-
-var UpdateDataSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateDataSecurityConfig",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDataSecurityConfig_ModelKmsKeyId *smithy.Schema
-
-var UpdateDataSecurityConfig_VolumeKmsKeyId *smithy.Schema
-
-var UpdateDataSecurityConfig_VpcConfig *smithy.Schema
-
-var _VersionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "VersionName",
-}, smithy.ShapeTypeString, 0)
-
-var VpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "VpcConfig",
-}, smithy.ShapeTypeStructure, 2)
-var VpcConfig_SecurityGroupIds *smithy.Schema
-
-var VpcConfig_Subnets *smithy.Schema
-
-var WarningsListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "WarningsListItem",
-}, smithy.ShapeTypeStructure, 3)
-var WarningsListItem_Page *smithy.Schema
-
-var WarningsListItem_WarnCode *smithy.Schema
-
-var WarningsListItem_WarnMessage *smithy.Schema
-
-var BatchDetectDominantLanguageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectDominantLanguageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDetectDominantLanguageRequest_TextList *smithy.Schema
-
-var BatchDetectDominantLanguageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectDominantLanguageResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectDominantLanguageResponse_ResultList *smithy.Schema
-
-var BatchDetectDominantLanguageResponse_ErrorList *smithy.Schema
-
-var BatchDetectEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectEntitiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectEntitiesRequest_TextList *smithy.Schema
-
-var BatchDetectEntitiesRequest_LanguageCode *smithy.Schema
-
-var BatchDetectEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectEntitiesResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectEntitiesResponse_ResultList *smithy.Schema
-
-var BatchDetectEntitiesResponse_ErrorList *smithy.Schema
-
-var BatchDetectKeyPhrasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectKeyPhrasesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectKeyPhrasesRequest_TextList *smithy.Schema
-
-var BatchDetectKeyPhrasesRequest_LanguageCode *smithy.Schema
-
-var BatchDetectKeyPhrasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectKeyPhrasesResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectKeyPhrasesResponse_ResultList *smithy.Schema
-
-var BatchDetectKeyPhrasesResponse_ErrorList *smithy.Schema
-
-var BatchDetectSentimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSentimentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectSentimentRequest_TextList *smithy.Schema
-
-var BatchDetectSentimentRequest_LanguageCode *smithy.Schema
-
-var BatchDetectSentimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSentimentResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectSentimentResponse_ResultList *smithy.Schema
-
-var BatchDetectSentimentResponse_ErrorList *smithy.Schema
-
-var BatchDetectSyntaxRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSyntaxRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectSyntaxRequest_TextList *smithy.Schema
-
-var BatchDetectSyntaxRequest_LanguageCode *smithy.Schema
-
-var BatchDetectSyntaxResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectSyntaxResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectSyntaxResponse_ResultList *smithy.Schema
-
-var BatchDetectSyntaxResponse_ErrorList *smithy.Schema
-
-var BatchDetectTargetedSentimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectTargetedSentimentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDetectTargetedSentimentRequest_TextList *smithy.Schema
-
-var BatchDetectTargetedSentimentRequest_LanguageCode *smithy.Schema
-
-var BatchDetectTargetedSentimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "BatchDetectTargetedSentimentResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var BatchDetectTargetedSentimentResponse_ResultList *smithy.Schema
-
-var BatchDetectTargetedSentimentResponse_ErrorList *smithy.Schema
-
-var ClassifyDocumentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClassifyDocumentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ClassifyDocumentRequest_Text *smithy.Schema
-
-var ClassifyDocumentRequest_EndpointArn *smithy.Schema
-
-var ClassifyDocumentRequest_Bytes *smithy.Schema
-
-var ClassifyDocumentRequest_DocumentReaderConfig *smithy.Schema
-
-var ClassifyDocumentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ClassifyDocumentResponse",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var ClassifyDocumentResponse_Classes *smithy.Schema
-
-var ClassifyDocumentResponse_Labels *smithy.Schema
-
-var ClassifyDocumentResponse_DocumentMetadata *smithy.Schema
-
-var ClassifyDocumentResponse_DocumentType *smithy.Schema
-
-var ClassifyDocumentResponse_Errors *smithy.Schema
-
-var ClassifyDocumentResponse_Warnings *smithy.Schema
-
-var ContainsPiiEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ContainsPiiEntitiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ContainsPiiEntitiesRequest_Text *smithy.Schema
-
-var ContainsPiiEntitiesRequest_LanguageCode *smithy.Schema
-
-var ContainsPiiEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ContainsPiiEntitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ContainsPiiEntitiesResponse_Labels *smithy.Schema
-
-var CreateDatasetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDatasetRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDatasetRequest_FlywheelArn *smithy.Schema
-
-var CreateDatasetRequest_DatasetName *smithy.Schema
-
-var CreateDatasetRequest_DatasetType *smithy.Schema
-
-var CreateDatasetRequest_Description *smithy.Schema
-
-var CreateDatasetRequest_InputDataConfig *smithy.Schema
-
-var CreateDatasetRequest_ClientRequestToken *smithy.Schema
-
-var CreateDatasetRequest_Tags *smithy.Schema
-
-var CreateDatasetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDatasetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDatasetResponse_DatasetArn *smithy.Schema
-
-var CreateDocumentClassifierRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDocumentClassifierRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateDocumentClassifierRequest_DocumentClassifierName *smithy.Schema
-
-var CreateDocumentClassifierRequest_VersionName *smithy.Schema
-
-var CreateDocumentClassifierRequest_DataAccessRoleArn *smithy.Schema
-
-var CreateDocumentClassifierRequest_Tags *smithy.Schema
-
-var CreateDocumentClassifierRequest_InputDataConfig *smithy.Schema
-
-var CreateDocumentClassifierRequest_OutputDataConfig *smithy.Schema
-
-var CreateDocumentClassifierRequest_ClientRequestToken *smithy.Schema
-
-var CreateDocumentClassifierRequest_LanguageCode *smithy.Schema
-
-var CreateDocumentClassifierRequest_VolumeKmsKeyId *smithy.Schema
-
-var CreateDocumentClassifierRequest_VpcConfig *smithy.Schema
-
-var CreateDocumentClassifierRequest_Mode *smithy.Schema
-
-var CreateDocumentClassifierRequest_ModelKmsKeyId *smithy.Schema
-
-var CreateDocumentClassifierRequest_ModelPolicy *smithy.Schema
-
-var CreateDocumentClassifierResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateDocumentClassifierResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDocumentClassifierResponse_DocumentClassifierArn *smithy.Schema
-
-var CreateEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEndpointRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateEndpointRequest_EndpointName *smithy.Schema
-
-var CreateEndpointRequest_ModelArn *smithy.Schema
-
-var CreateEndpointRequest_DesiredInferenceUnits *smithy.Schema
-
-var CreateEndpointRequest_ClientRequestToken *smithy.Schema
-
-var CreateEndpointRequest_Tags *smithy.Schema
-
-var CreateEndpointRequest_DataAccessRoleArn *smithy.Schema
-
-var CreateEndpointRequest_FlywheelArn *smithy.Schema
-
-var CreateEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEndpointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateEndpointResponse_EndpointArn *smithy.Schema
-
-var CreateEndpointResponse_ModelArn *smithy.Schema
-
-var CreateEntityRecognizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEntityRecognizerRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateEntityRecognizerRequest_RecognizerName *smithy.Schema
-
-var CreateEntityRecognizerRequest_VersionName *smithy.Schema
-
-var CreateEntityRecognizerRequest_DataAccessRoleArn *smithy.Schema
-
-var CreateEntityRecognizerRequest_Tags *smithy.Schema
-
-var CreateEntityRecognizerRequest_InputDataConfig *smithy.Schema
-
-var CreateEntityRecognizerRequest_ClientRequestToken *smithy.Schema
-
-var CreateEntityRecognizerRequest_LanguageCode *smithy.Schema
-
-var CreateEntityRecognizerRequest_VolumeKmsKeyId *smithy.Schema
-
-var CreateEntityRecognizerRequest_VpcConfig *smithy.Schema
-
-var CreateEntityRecognizerRequest_ModelKmsKeyId *smithy.Schema
-
-var CreateEntityRecognizerRequest_ModelPolicy *smithy.Schema
-
-var CreateEntityRecognizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateEntityRecognizerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEntityRecognizerResponse_EntityRecognizerArn *smithy.Schema
-
-var CreateFlywheelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateFlywheelRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateFlywheelRequest_FlywheelName *smithy.Schema
-
-var CreateFlywheelRequest_ActiveModelArn *smithy.Schema
-
-var CreateFlywheelRequest_DataAccessRoleArn *smithy.Schema
-
-var CreateFlywheelRequest_TaskConfig *smithy.Schema
-
-var CreateFlywheelRequest_ModelType *smithy.Schema
-
-var CreateFlywheelRequest_DataLakeS3Uri *smithy.Schema
-
-var CreateFlywheelRequest_DataSecurityConfig *smithy.Schema
-
-var CreateFlywheelRequest_ClientRequestToken *smithy.Schema
-
-var CreateFlywheelRequest_Tags *smithy.Schema
-
-var CreateFlywheelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "CreateFlywheelResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFlywheelResponse_FlywheelArn *smithy.Schema
-
-var CreateFlywheelResponse_ActiveModelArn *smithy.Schema
-
-var DeleteDocumentClassifierRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteDocumentClassifierRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDocumentClassifierRequest_DocumentClassifierArn *smithy.Schema
-
-var DeleteDocumentClassifierResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteDocumentClassifierResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEndpointRequest_EndpointArn *smithy.Schema
-
-var DeleteEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEndpointResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEntityRecognizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEntityRecognizerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEntityRecognizerRequest_EntityRecognizerArn *smithy.Schema
-
-var DeleteEntityRecognizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteEntityRecognizerResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFlywheelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteFlywheelRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFlywheelRequest_FlywheelArn *smithy.Schema
-
-var DeleteFlywheelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteFlywheelResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var DeleteResourcePolicyRequest_PolicyRevisionId *smithy.Schema
-
-var DeleteResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DeleteResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeDatasetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDatasetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDatasetRequest_DatasetArn *smithy.Schema
-
-var DescribeDatasetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDatasetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDatasetResponse_DatasetProperties *smithy.Schema
-
-var DescribeDocumentClassificationJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassificationJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDocumentClassificationJobRequest_JobId *smithy.Schema
-
-var DescribeDocumentClassificationJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassificationJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDocumentClassificationJobResponse_DocumentClassificationJobProperties *smithy.Schema
-
-var DescribeDocumentClassifierRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassifierRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDocumentClassifierRequest_DocumentClassifierArn *smithy.Schema
-
-var DescribeDocumentClassifierResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDocumentClassifierResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDocumentClassifierResponse_DocumentClassifierProperties *smithy.Schema
-
-var DescribeDominantLanguageDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDominantLanguageDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDominantLanguageDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeDominantLanguageDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeDominantLanguageDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDominantLanguageDetectionJobResponse_DominantLanguageDetectionJobProperties *smithy.Schema
-
-var DescribeEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEndpointRequest_EndpointArn *smithy.Schema
-
-var DescribeEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEndpointResponse_EndpointProperties *smithy.Schema
-
-var DescribeEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntitiesDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntitiesDetectionJobResponse_EntitiesDetectionJobProperties *smithy.Schema
-
-var DescribeEntityRecognizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntityRecognizerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntityRecognizerRequest_EntityRecognizerArn *smithy.Schema
-
-var DescribeEntityRecognizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEntityRecognizerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntityRecognizerResponse_EntityRecognizerProperties *smithy.Schema
-
-var DescribeEventsDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEventsDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEventsDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeEventsDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeEventsDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEventsDetectionJobResponse_EventsDetectionJobProperties *smithy.Schema
-
-var DescribeFlywheelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheelRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlywheelRequest_FlywheelArn *smithy.Schema
-
-var DescribeFlywheelIterationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheelIterationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFlywheelIterationRequest_FlywheelArn *smithy.Schema
-
-var DescribeFlywheelIterationRequest_FlywheelIterationId *smithy.Schema
-
-var DescribeFlywheelIterationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheelIterationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlywheelIterationResponse_FlywheelIterationProperties *smithy.Schema
-
-var DescribeFlywheelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeFlywheelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFlywheelResponse_FlywheelProperties *smithy.Schema
-
-var DescribeKeyPhrasesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeKeyPhrasesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeKeyPhrasesDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeKeyPhrasesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeKeyPhrasesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeKeyPhrasesDetectionJobResponse_KeyPhrasesDetectionJobProperties *smithy.Schema
-
-var DescribePiiEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribePiiEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePiiEntitiesDetectionJobRequest_JobId *smithy.Schema
-
-var DescribePiiEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribePiiEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePiiEntitiesDetectionJobResponse_PiiEntitiesDetectionJobProperties *smithy.Schema
-
-var DescribeResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var DescribeResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeResourcePolicyResponse_ResourcePolicy *smithy.Schema
-
-var DescribeResourcePolicyResponse_CreationTime *smithy.Schema
-
-var DescribeResourcePolicyResponse_LastModifiedTime *smithy.Schema
-
-var DescribeResourcePolicyResponse_PolicyRevisionId *smithy.Schema
-
-var DescribeSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSentimentDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSentimentDetectionJobResponse_SentimentDetectionJobProperties *smithy.Schema
-
-var DescribeTargetedSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTargetedSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTargetedSentimentDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeTargetedSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTargetedSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTargetedSentimentDetectionJobResponse_TargetedSentimentDetectionJobProperties *smithy.Schema
-
-var DescribeTopicsDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTopicsDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTopicsDetectionJobRequest_JobId *smithy.Schema
-
-var DescribeTopicsDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DescribeTopicsDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeTopicsDetectionJobResponse_TopicsDetectionJobProperties *smithy.Schema
-
-var DetectDominantLanguageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectDominantLanguageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DetectDominantLanguageRequest_Text *smithy.Schema
-
-var DetectDominantLanguageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectDominantLanguageResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var DetectDominantLanguageResponse_Languages *smithy.Schema
-
-var DetectEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectEntitiesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DetectEntitiesRequest_Text *smithy.Schema
-
-var DetectEntitiesRequest_LanguageCode *smithy.Schema
-
-var DetectEntitiesRequest_EndpointArn *smithy.Schema
-
-var DetectEntitiesRequest_Bytes *smithy.Schema
-
-var DetectEntitiesRequest_DocumentReaderConfig *smithy.Schema
-
-var DetectEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectEntitiesResponse",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var DetectEntitiesResponse_Entities *smithy.Schema
-
-var DetectEntitiesResponse_DocumentMetadata *smithy.Schema
-
-var DetectEntitiesResponse_DocumentType *smithy.Schema
-
-var DetectEntitiesResponse_Blocks *smithy.Schema
-
-var DetectEntitiesResponse_Errors *smithy.Schema
-
-var DetectKeyPhrasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectKeyPhrasesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectKeyPhrasesRequest_Text *smithy.Schema
-
-var DetectKeyPhrasesRequest_LanguageCode *smithy.Schema
-
-var DetectKeyPhrasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectKeyPhrasesResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var DetectKeyPhrasesResponse_KeyPhrases *smithy.Schema
-
-var DetectPiiEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectPiiEntitiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectPiiEntitiesRequest_Text *smithy.Schema
-
-var DetectPiiEntitiesRequest_LanguageCode *smithy.Schema
-
-var DetectPiiEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectPiiEntitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DetectPiiEntitiesResponse_Entities *smithy.Schema
-
-var DetectSentimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSentimentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectSentimentRequest_Text *smithy.Schema
-
-var DetectSentimentRequest_LanguageCode *smithy.Schema
-
-var DetectSentimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSentimentResponse",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var DetectSentimentResponse_Sentiment *smithy.Schema
-
-var DetectSentimentResponse_SentimentScore *smithy.Schema
-
-var DetectSyntaxRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSyntaxRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectSyntaxRequest_Text *smithy.Schema
-
-var DetectSyntaxRequest_LanguageCode *smithy.Schema
-
-var DetectSyntaxResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectSyntaxResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var DetectSyntaxResponse_SyntaxTokens *smithy.Schema
-
-var DetectTargetedSentimentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectTargetedSentimentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectTargetedSentimentRequest_Text *smithy.Schema
-
-var DetectTargetedSentimentRequest_LanguageCode *smithy.Schema
-
-var DetectTargetedSentimentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectTargetedSentimentResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var DetectTargetedSentimentResponse_Entities *smithy.Schema
-
-var DetectToxicContentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectToxicContentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetectToxicContentRequest_TextSegments *smithy.Schema
-
-var DetectToxicContentRequest_LanguageCode *smithy.Schema
-
-var DetectToxicContentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "DetectToxicContentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DetectToxicContentResponse_ResultList *smithy.Schema
-
-var ImportModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ImportModelRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ImportModelRequest_SourceModelArn *smithy.Schema
-
-var ImportModelRequest_ModelName *smithy.Schema
-
-var ImportModelRequest_VersionName *smithy.Schema
-
-var ImportModelRequest_ModelKmsKeyId *smithy.Schema
-
-var ImportModelRequest_DataAccessRoleArn *smithy.Schema
-
-var ImportModelRequest_Tags *smithy.Schema
-
-var ImportModelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ImportModelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ImportModelResponse_ModelArn *smithy.Schema
-
-var ListDatasetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDatasetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListDatasetsRequest_FlywheelArn *smithy.Schema
-
-var ListDatasetsRequest_Filter *smithy.Schema
-
-var ListDatasetsRequest_NextToken *smithy.Schema
-
-var ListDatasetsRequest_MaxResults *smithy.Schema
-
-var ListDatasetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDatasetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDatasetsResponse_DatasetPropertiesList *smithy.Schema
-
-var ListDatasetsResponse_NextToken *smithy.Schema
-
-var ListDocumentClassificationJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassificationJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDocumentClassificationJobsRequest_Filter *smithy.Schema
-
-var ListDocumentClassificationJobsRequest_NextToken *smithy.Schema
-
-var ListDocumentClassificationJobsRequest_MaxResults *smithy.Schema
-
-var ListDocumentClassificationJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassificationJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDocumentClassificationJobsResponse_DocumentClassificationJobPropertiesList *smithy.Schema
-
-var ListDocumentClassificationJobsResponse_NextToken *smithy.Schema
-
-var ListDocumentClassifiersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifiersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDocumentClassifiersRequest_Filter *smithy.Schema
-
-var ListDocumentClassifiersRequest_NextToken *smithy.Schema
-
-var ListDocumentClassifiersRequest_MaxResults *smithy.Schema
-
-var ListDocumentClassifiersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifiersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDocumentClassifiersResponse_DocumentClassifierPropertiesList *smithy.Schema
-
-var ListDocumentClassifiersResponse_NextToken *smithy.Schema
-
-var ListDocumentClassifierSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifierSummariesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDocumentClassifierSummariesRequest_NextToken *smithy.Schema
-
-var ListDocumentClassifierSummariesRequest_MaxResults *smithy.Schema
-
-var ListDocumentClassifierSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDocumentClassifierSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDocumentClassifierSummariesResponse_DocumentClassifierSummariesList *smithy.Schema
-
-var ListDocumentClassifierSummariesResponse_NextToken *smithy.Schema
-
-var ListDominantLanguageDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDominantLanguageDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDominantLanguageDetectionJobsRequest_Filter *smithy.Schema
-
-var ListDominantLanguageDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListDominantLanguageDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListDominantLanguageDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListDominantLanguageDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDominantLanguageDetectionJobsResponse_DominantLanguageDetectionJobPropertiesList *smithy.Schema
-
-var ListDominantLanguageDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEndpointsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEndpointsRequest_Filter *smithy.Schema
-
-var ListEndpointsRequest_NextToken *smithy.Schema
-
-var ListEndpointsRequest_MaxResults *smithy.Schema
-
-var ListEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEndpointsResponse_EndpointPropertiesList *smithy.Schema
-
-var ListEndpointsResponse_NextToken *smithy.Schema
-
-var ListEntitiesDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntitiesDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEntitiesDetectionJobsRequest_Filter *smithy.Schema
-
-var ListEntitiesDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListEntitiesDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListEntitiesDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntitiesDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitiesDetectionJobsResponse_EntitiesDetectionJobPropertiesList *smithy.Schema
-
-var ListEntitiesDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListEntityRecognizersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEntityRecognizersRequest_Filter *smithy.Schema
-
-var ListEntityRecognizersRequest_NextToken *smithy.Schema
-
-var ListEntityRecognizersRequest_MaxResults *smithy.Schema
-
-var ListEntityRecognizersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntityRecognizersResponse_EntityRecognizerPropertiesList *smithy.Schema
-
-var ListEntityRecognizersResponse_NextToken *smithy.Schema
-
-var ListEntityRecognizerSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizerSummariesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntityRecognizerSummariesRequest_NextToken *smithy.Schema
-
-var ListEntityRecognizerSummariesRequest_MaxResults *smithy.Schema
-
-var ListEntityRecognizerSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEntityRecognizerSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntityRecognizerSummariesResponse_EntityRecognizerSummariesList *smithy.Schema
-
-var ListEntityRecognizerSummariesResponse_NextToken *smithy.Schema
-
-var ListEventsDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEventsDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEventsDetectionJobsRequest_Filter *smithy.Schema
-
-var ListEventsDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListEventsDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListEventsDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListEventsDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEventsDetectionJobsResponse_EventsDetectionJobPropertiesList *smithy.Schema
-
-var ListEventsDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListFlywheelIterationHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheelIterationHistoryRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFlywheelIterationHistoryRequest_FlywheelArn *smithy.Schema
-
-var ListFlywheelIterationHistoryRequest_Filter *smithy.Schema
-
-var ListFlywheelIterationHistoryRequest_NextToken *smithy.Schema
-
-var ListFlywheelIterationHistoryRequest_MaxResults *smithy.Schema
-
-var ListFlywheelIterationHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheelIterationHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlywheelIterationHistoryResponse_FlywheelIterationPropertiesList *smithy.Schema
-
-var ListFlywheelIterationHistoryResponse_NextToken *smithy.Schema
-
-var ListFlywheelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheelsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFlywheelsRequest_Filter *smithy.Schema
-
-var ListFlywheelsRequest_NextToken *smithy.Schema
-
-var ListFlywheelsRequest_MaxResults *smithy.Schema
-
-var ListFlywheelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListFlywheelsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlywheelsResponse_FlywheelSummaryList *smithy.Schema
-
-var ListFlywheelsResponse_NextToken *smithy.Schema
-
-var ListKeyPhrasesDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListKeyPhrasesDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListKeyPhrasesDetectionJobsRequest_Filter *smithy.Schema
-
-var ListKeyPhrasesDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListKeyPhrasesDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListKeyPhrasesDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListKeyPhrasesDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListKeyPhrasesDetectionJobsResponse_KeyPhrasesDetectionJobPropertiesList *smithy.Schema
-
-var ListKeyPhrasesDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListPiiEntitiesDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListPiiEntitiesDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPiiEntitiesDetectionJobsRequest_Filter *smithy.Schema
-
-var ListPiiEntitiesDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListPiiEntitiesDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListPiiEntitiesDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListPiiEntitiesDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPiiEntitiesDetectionJobsResponse_PiiEntitiesDetectionJobPropertiesList *smithy.Schema
-
-var ListPiiEntitiesDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListSentimentDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListSentimentDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSentimentDetectionJobsRequest_Filter *smithy.Schema
-
-var ListSentimentDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListSentimentDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListSentimentDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListSentimentDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSentimentDetectionJobsResponse_SentimentDetectionJobPropertiesList *smithy.Schema
-
-var ListSentimentDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResponse_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTargetedSentimentDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTargetedSentimentDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTargetedSentimentDetectionJobsRequest_Filter *smithy.Schema
-
-var ListTargetedSentimentDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListTargetedSentimentDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListTargetedSentimentDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTargetedSentimentDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTargetedSentimentDetectionJobsResponse_TargetedSentimentDetectionJobPropertiesList *smithy.Schema
-
-var ListTargetedSentimentDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListTopicsDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTopicsDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTopicsDetectionJobsRequest_Filter *smithy.Schema
-
-var ListTopicsDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListTopicsDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListTopicsDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "ListTopicsDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTopicsDetectionJobsResponse_TopicsDetectionJobPropertiesList *smithy.Schema
-
-var ListTopicsDetectionJobsResponse_NextToken *smithy.Schema
-
-var PutResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PutResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutResourcePolicyRequest_ResourceArn *smithy.Schema
-
-var PutResourcePolicyRequest_ResourcePolicy *smithy.Schema
-
-var PutResourcePolicyRequest_PolicyRevisionId *smithy.Schema
-
-var PutResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "PutResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutResourcePolicyResponse_PolicyRevisionId *smithy.Schema
-
-var StartDocumentClassificationJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDocumentClassificationJobRequest",
-}, smithy.ShapeTypeStructure, 10)
-var StartDocumentClassificationJobRequest_JobName *smithy.Schema
-
-var StartDocumentClassificationJobRequest_DocumentClassifierArn *smithy.Schema
-
-var StartDocumentClassificationJobRequest_InputDataConfig *smithy.Schema
-
-var StartDocumentClassificationJobRequest_OutputDataConfig *smithy.Schema
-
-var StartDocumentClassificationJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartDocumentClassificationJobRequest_ClientRequestToken *smithy.Schema
-
-var StartDocumentClassificationJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartDocumentClassificationJobRequest_VpcConfig *smithy.Schema
-
-var StartDocumentClassificationJobRequest_Tags *smithy.Schema
-
-var StartDocumentClassificationJobRequest_FlywheelArn *smithy.Schema
-
-var StartDocumentClassificationJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDocumentClassificationJobResponse",
-}, smithy.ShapeTypeStructure, 4)
-var StartDocumentClassificationJobResponse_JobId *smithy.Schema
-
-var StartDocumentClassificationJobResponse_JobArn *smithy.Schema
-
-var StartDocumentClassificationJobResponse_JobStatus *smithy.Schema
-
-var StartDocumentClassificationJobResponse_DocumentClassifierArn *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDominantLanguageDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 8)
-var StartDominantLanguageDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_JobName *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartDominantLanguageDetectionJobRequest_Tags *smithy.Schema
-
-var StartDominantLanguageDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartDominantLanguageDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartDominantLanguageDetectionJobResponse_JobId *smithy.Schema
-
-var StartDominantLanguageDetectionJobResponse_JobArn *smithy.Schema
-
-var StartDominantLanguageDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 11)
-var StartEntitiesDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_JobName *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_EntityRecognizerArn *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_Tags *smithy.Schema
-
-var StartEntitiesDetectionJobRequest_FlywheelArn *smithy.Schema
-
-var StartEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 4)
-var StartEntitiesDetectionJobResponse_JobId *smithy.Schema
-
-var StartEntitiesDetectionJobResponse_JobArn *smithy.Schema
-
-var StartEntitiesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartEntitiesDetectionJobResponse_EntityRecognizerArn *smithy.Schema
-
-var StartEventsDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEventsDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 8)
-var StartEventsDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartEventsDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartEventsDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartEventsDetectionJobRequest_JobName *smithy.Schema
-
-var StartEventsDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartEventsDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartEventsDetectionJobRequest_TargetEventTypes *smithy.Schema
-
-var StartEventsDetectionJobRequest_Tags *smithy.Schema
-
-var StartEventsDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartEventsDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartEventsDetectionJobResponse_JobId *smithy.Schema
-
-var StartEventsDetectionJobResponse_JobArn *smithy.Schema
-
-var StartEventsDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartFlywheelIterationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartFlywheelIterationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartFlywheelIterationRequest_FlywheelArn *smithy.Schema
-
-var StartFlywheelIterationRequest_ClientRequestToken *smithy.Schema
-
-var StartFlywheelIterationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartFlywheelIterationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartFlywheelIterationResponse_FlywheelArn *smithy.Schema
-
-var StartFlywheelIterationResponse_FlywheelIterationId *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartKeyPhrasesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartKeyPhrasesDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_JobName *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartKeyPhrasesDetectionJobRequest_Tags *smithy.Schema
-
-var StartKeyPhrasesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartKeyPhrasesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartKeyPhrasesDetectionJobResponse_JobId *smithy.Schema
-
-var StartKeyPhrasesDetectionJobResponse_JobArn *smithy.Schema
-
-var StartKeyPhrasesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartPiiEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartPiiEntitiesDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_Mode *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_RedactionConfig *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_JobName *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartPiiEntitiesDetectionJobRequest_Tags *smithy.Schema
-
-var StartPiiEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartPiiEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartPiiEntitiesDetectionJobResponse_JobId *smithy.Schema
-
-var StartPiiEntitiesDetectionJobResponse_JobArn *smithy.Schema
-
-var StartPiiEntitiesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartSentimentDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartSentimentDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartSentimentDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartSentimentDetectionJobRequest_JobName *smithy.Schema
-
-var StartSentimentDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartSentimentDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartSentimentDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartSentimentDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartSentimentDetectionJobRequest_Tags *smithy.Schema
-
-var StartSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartSentimentDetectionJobResponse_JobId *smithy.Schema
-
-var StartSentimentDetectionJobResponse_JobArn *smithy.Schema
-
-var StartSentimentDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTargetedSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartTargetedSentimentDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_JobName *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartTargetedSentimentDetectionJobRequest_Tags *smithy.Schema
-
-var StartTargetedSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTargetedSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartTargetedSentimentDetectionJobResponse_JobId *smithy.Schema
-
-var StartTargetedSentimentDetectionJobResponse_JobArn *smithy.Schema
-
-var StartTargetedSentimentDetectionJobResponse_JobStatus *smithy.Schema
-
-var StartTopicsDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTopicsDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartTopicsDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartTopicsDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartTopicsDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartTopicsDetectionJobRequest_JobName *smithy.Schema
-
-var StartTopicsDetectionJobRequest_NumberOfTopics *smithy.Schema
-
-var StartTopicsDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartTopicsDetectionJobRequest_VolumeKmsKeyId *smithy.Schema
-
-var StartTopicsDetectionJobRequest_VpcConfig *smithy.Schema
-
-var StartTopicsDetectionJobRequest_Tags *smithy.Schema
-
-var StartTopicsDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StartTopicsDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartTopicsDetectionJobResponse_JobId *smithy.Schema
-
-var StartTopicsDetectionJobResponse_JobArn *smithy.Schema
-
-var StartTopicsDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopDominantLanguageDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopDominantLanguageDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopDominantLanguageDetectionJobRequest_JobId *smithy.Schema
-
-var StopDominantLanguageDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopDominantLanguageDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopDominantLanguageDetectionJobResponse_JobId *smithy.Schema
-
-var StopDominantLanguageDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopEntitiesDetectionJobRequest_JobId *smithy.Schema
-
-var StopEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopEntitiesDetectionJobResponse_JobId *smithy.Schema
-
-var StopEntitiesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopEventsDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEventsDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopEventsDetectionJobRequest_JobId *smithy.Schema
-
-var StopEventsDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopEventsDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopEventsDetectionJobResponse_JobId *smithy.Schema
-
-var StopEventsDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopKeyPhrasesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopKeyPhrasesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopKeyPhrasesDetectionJobRequest_JobId *smithy.Schema
-
-var StopKeyPhrasesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopKeyPhrasesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopKeyPhrasesDetectionJobResponse_JobId *smithy.Schema
-
-var StopKeyPhrasesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopPiiEntitiesDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopPiiEntitiesDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopPiiEntitiesDetectionJobRequest_JobId *smithy.Schema
-
-var StopPiiEntitiesDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopPiiEntitiesDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopPiiEntitiesDetectionJobResponse_JobId *smithy.Schema
-
-var StopPiiEntitiesDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopSentimentDetectionJobRequest_JobId *smithy.Schema
-
-var StopSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopSentimentDetectionJobResponse_JobId *smithy.Schema
-
-var StopSentimentDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopTargetedSentimentDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTargetedSentimentDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopTargetedSentimentDetectionJobRequest_JobId *smithy.Schema
-
-var StopTargetedSentimentDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTargetedSentimentDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StopTargetedSentimentDetectionJobResponse_JobId *smithy.Schema
-
-var StopTargetedSentimentDetectionJobResponse_JobStatus *smithy.Schema
-
-var StopTrainingDocumentClassifierRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingDocumentClassifierRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopTrainingDocumentClassifierRequest_DocumentClassifierArn *smithy.Schema
-
-var StopTrainingDocumentClassifierResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingDocumentClassifierResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopTrainingEntityRecognizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingEntityRecognizerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopTrainingEntityRecognizerRequest_EntityRecognizerArn *smithy.Schema
-
-var StopTrainingEntityRecognizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "StopTrainingEntityRecognizerResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateEndpointRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateEndpointRequest_EndpointArn *smithy.Schema
-
-var UpdateEndpointRequest_DesiredModelArn *smithy.Schema
-
-var UpdateEndpointRequest_DesiredInferenceUnits *smithy.Schema
-
-var UpdateEndpointRequest_DesiredDataAccessRoleArn *smithy.Schema
-
-var UpdateEndpointRequest_FlywheelArn *smithy.Schema
-
-var UpdateEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateEndpointResponse_DesiredModelArn *smithy.Schema
-
-var UpdateFlywheelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateFlywheelRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFlywheelRequest_FlywheelArn *smithy.Schema
-
-var UpdateFlywheelRequest_ActiveModelArn *smithy.Schema
-
-var UpdateFlywheelRequest_DataAccessRoleArn *smithy.Schema
-
-var UpdateFlywheelRequest_DataSecurityConfig *smithy.Schema
-
-var UpdateFlywheelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehend",
-	Name:      "UpdateFlywheelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFlywheelResponse_FlywheelProperties *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_AttributeNamesList_member = _AttributeNamesList.AddMember("member", _AttributeNamesListItem)
-
-	AugmentedManifestsDocumentTypeFormat_PLAIN_TEXT_DOCUMENT = AugmentedManifestsDocumentTypeFormat.AddMember("PLAIN_TEXT_DOCUMENT", smithyprelude.Unit)
-
-	AugmentedManifestsDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT = AugmentedManifestsDocumentTypeFormat.AddMember("SEMI_STRUCTURED_DOCUMENT", smithyprelude.Unit)
-
-	Split_TRAIN = Split.AddMember("TRAIN", smithyprelude.Unit)
-
-	Split_TEST = Split.AddMember("TEST", smithyprelude.Unit)
-
-	AugmentedManifestsListItem_S3Uri = AugmentedManifestsListItem.AddMember("S3Uri", _S3Uri)
-
-	AugmentedManifestsListItem_Split = AugmentedManifestsListItem.AddMember("Split", Split)
-
-	AugmentedManifestsListItem_AttributeNames = AugmentedManifestsListItem.AddMember("AttributeNames", _AttributeNamesList)
-
-	AugmentedManifestsListItem_AnnotationDataS3Uri = AugmentedManifestsListItem.AddMember("AnnotationDataS3Uri", _S3Uri)
-
-	AugmentedManifestsListItem_SourceDocumentsS3Uri = AugmentedManifestsListItem.AddMember("SourceDocumentsS3Uri", _S3Uri)
-
-	AugmentedManifestsListItem_DocumentType = AugmentedManifestsListItem.AddMember("DocumentType", AugmentedManifestsDocumentTypeFormat)
-
-	DominantLanguage_LanguageCode = DominantLanguage.AddMember("LanguageCode", _String)
-
-	DominantLanguage_Score = DominantLanguage.AddMember("Score", _Float)
-
-	_ListOfDominantLanguages_member = _ListOfDominantLanguages.AddMember("member", DominantLanguage)
-
-	BatchDetectDominantLanguageItemResult_Index = BatchDetectDominantLanguageItemResult.AddMember("Index", _Integer)
-
-	BatchDetectDominantLanguageItemResult_Languages = BatchDetectDominantLanguageItemResult.AddMember("Languages", _ListOfDominantLanguages)
-
-	EntityType_PERSON = EntityType.AddMember("PERSON", smithyprelude.Unit)
-
-	EntityType_LOCATION = EntityType.AddMember("LOCATION", smithyprelude.Unit)
-
-	EntityType_ORGANIZATION = EntityType.AddMember("ORGANIZATION", smithyprelude.Unit)
-
-	EntityType_COMMERCIAL_ITEM = EntityType.AddMember("COMMERCIAL_ITEM", smithyprelude.Unit)
-
-	EntityType_EVENT = EntityType.AddMember("EVENT", smithyprelude.Unit)
-
-	EntityType_DATE = EntityType.AddMember("DATE", smithyprelude.Unit)
-
-	EntityType_QUANTITY = EntityType.AddMember("QUANTITY", smithyprelude.Unit)
-
-	EntityType_TITLE = EntityType.AddMember("TITLE", smithyprelude.Unit)
-
-	EntityType_OTHER = EntityType.AddMember("OTHER", smithyprelude.Unit)
-
-	ChildBlock_ChildBlockId = ChildBlock.AddMember("ChildBlockId", _String)
-
-	ChildBlock_BeginOffset = ChildBlock.AddMember("BeginOffset", _Integer)
-
-	ChildBlock_EndOffset = ChildBlock.AddMember("EndOffset", _Integer)
-
-	_ListOfChildBlocks_member = _ListOfChildBlocks.AddMember("member", ChildBlock)
-
-	BlockReference_BlockId = BlockReference.AddMember("BlockId", _String)
-
-	BlockReference_BeginOffset = BlockReference.AddMember("BeginOffset", _Integer)
-
-	BlockReference_EndOffset = BlockReference.AddMember("EndOffset", _Integer)
-
-	BlockReference_ChildBlocks = BlockReference.AddMember("ChildBlocks", _ListOfChildBlocks)
-
-	_ListOfBlockReferences_member = _ListOfBlockReferences.AddMember("member", BlockReference)
-
-	Entity_Score = Entity.AddMember("Score", _Float)
-
-	Entity_Type = Entity.AddMember("Type", EntityType)
-
-	Entity_Text = Entity.AddMember("Text", _String)
-
-	Entity_BeginOffset = Entity.AddMember("BeginOffset", _Integer)
-
-	Entity_EndOffset = Entity.AddMember("EndOffset", _Integer)
-
-	Entity_BlockReferences = Entity.AddMember("BlockReferences", _ListOfBlockReferences)
-
-	_ListOfEntities_member = _ListOfEntities.AddMember("member", Entity)
-
-	BatchDetectEntitiesItemResult_Index = BatchDetectEntitiesItemResult.AddMember("Index", _Integer)
-
-	BatchDetectEntitiesItemResult_Entities = BatchDetectEntitiesItemResult.AddMember("Entities", _ListOfEntities)
-
-	KeyPhrase_Score = KeyPhrase.AddMember("Score", _Float)
-
-	KeyPhrase_Text = KeyPhrase.AddMember("Text", _String)
-
-	KeyPhrase_BeginOffset = KeyPhrase.AddMember("BeginOffset", _Integer)
-
-	KeyPhrase_EndOffset = KeyPhrase.AddMember("EndOffset", _Integer)
-
-	_ListOfKeyPhrases_member = _ListOfKeyPhrases.AddMember("member", KeyPhrase)
-
-	BatchDetectKeyPhrasesItemResult_Index = BatchDetectKeyPhrasesItemResult.AddMember("Index", _Integer)
-
-	BatchDetectKeyPhrasesItemResult_KeyPhrases = BatchDetectKeyPhrasesItemResult.AddMember("KeyPhrases", _ListOfKeyPhrases)
-
-	SentimentType_POSITIVE = SentimentType.AddMember("POSITIVE", smithyprelude.Unit)
-
-	SentimentType_NEGATIVE = SentimentType.AddMember("NEGATIVE", smithyprelude.Unit)
-
-	SentimentType_NEUTRAL = SentimentType.AddMember("NEUTRAL", smithyprelude.Unit)
-
-	SentimentType_MIXED = SentimentType.AddMember("MIXED", smithyprelude.Unit)
-
-	SentimentScore_Positive = SentimentScore.AddMember("Positive", _Float)
-
-	SentimentScore_Negative = SentimentScore.AddMember("Negative", _Float)
-
-	SentimentScore_Neutral = SentimentScore.AddMember("Neutral", _Float)
-
-	SentimentScore_Mixed = SentimentScore.AddMember("Mixed", _Float)
-
-	BatchDetectSentimentItemResult_Index = BatchDetectSentimentItemResult.AddMember("Index", _Integer)
-
-	BatchDetectSentimentItemResult_Sentiment = BatchDetectSentimentItemResult.AddMember("Sentiment", SentimentType)
-
-	BatchDetectSentimentItemResult_SentimentScore = BatchDetectSentimentItemResult.AddMember("SentimentScore", SentimentScore)
-
-	PartOfSpeechTagType_ADJ = PartOfSpeechTagType.AddMember("ADJ", smithyprelude.Unit)
-
-	PartOfSpeechTagType_ADP = PartOfSpeechTagType.AddMember("ADP", smithyprelude.Unit)
-
-	PartOfSpeechTagType_ADV = PartOfSpeechTagType.AddMember("ADV", smithyprelude.Unit)
-
-	PartOfSpeechTagType_AUX = PartOfSpeechTagType.AddMember("AUX", smithyprelude.Unit)
-
-	PartOfSpeechTagType_CONJ = PartOfSpeechTagType.AddMember("CONJ", smithyprelude.Unit)
-
-	PartOfSpeechTagType_CCONJ = PartOfSpeechTagType.AddMember("CCONJ", smithyprelude.Unit)
-
-	PartOfSpeechTagType_DET = PartOfSpeechTagType.AddMember("DET", smithyprelude.Unit)
-
-	PartOfSpeechTagType_INTJ = PartOfSpeechTagType.AddMember("INTJ", smithyprelude.Unit)
-
-	PartOfSpeechTagType_NOUN = PartOfSpeechTagType.AddMember("NOUN", smithyprelude.Unit)
-
-	PartOfSpeechTagType_NUM = PartOfSpeechTagType.AddMember("NUM", smithyprelude.Unit)
-
-	PartOfSpeechTagType_O = PartOfSpeechTagType.AddMember("O", smithyprelude.Unit)
-
-	PartOfSpeechTagType_PART = PartOfSpeechTagType.AddMember("PART", smithyprelude.Unit)
-
-	PartOfSpeechTagType_PRON = PartOfSpeechTagType.AddMember("PRON", smithyprelude.Unit)
-
-	PartOfSpeechTagType_PROPN = PartOfSpeechTagType.AddMember("PROPN", smithyprelude.Unit)
-
-	PartOfSpeechTagType_PUNCT = PartOfSpeechTagType.AddMember("PUNCT", smithyprelude.Unit)
-
-	PartOfSpeechTagType_SCONJ = PartOfSpeechTagType.AddMember("SCONJ", smithyprelude.Unit)
-
-	PartOfSpeechTagType_SYM = PartOfSpeechTagType.AddMember("SYM", smithyprelude.Unit)
-
-	PartOfSpeechTagType_VERB = PartOfSpeechTagType.AddMember("VERB", smithyprelude.Unit)
-
-	PartOfSpeechTag_Tag = PartOfSpeechTag.AddMember("Tag", PartOfSpeechTagType)
-
-	PartOfSpeechTag_Score = PartOfSpeechTag.AddMember("Score", _Float)
-
-	SyntaxToken_TokenId = SyntaxToken.AddMember("TokenId", _Integer)
-
-	SyntaxToken_Text = SyntaxToken.AddMember("Text", _String)
-
-	SyntaxToken_BeginOffset = SyntaxToken.AddMember("BeginOffset", _Integer)
-
-	SyntaxToken_EndOffset = SyntaxToken.AddMember("EndOffset", _Integer)
-
-	SyntaxToken_PartOfSpeech = SyntaxToken.AddMember("PartOfSpeech", PartOfSpeechTag)
-
-	_ListOfSyntaxTokens_member = _ListOfSyntaxTokens.AddMember("member", SyntaxToken)
-
-	BatchDetectSyntaxItemResult_Index = BatchDetectSyntaxItemResult.AddMember("Index", _Integer)
-
-	BatchDetectSyntaxItemResult_SyntaxTokens = BatchDetectSyntaxItemResult.AddMember("SyntaxTokens", _ListOfSyntaxTokens)
-
-	_ListOfDescriptiveMentionIndices_member = _ListOfDescriptiveMentionIndices.AddMember("member", _Integer)
-
-	TargetedSentimentEntityType_PERSON = TargetedSentimentEntityType.AddMember("PERSON", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_LOCATION = TargetedSentimentEntityType.AddMember("LOCATION", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_ORGANIZATION = TargetedSentimentEntityType.AddMember("ORGANIZATION", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_FACILITY = TargetedSentimentEntityType.AddMember("FACILITY", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_BRAND = TargetedSentimentEntityType.AddMember("BRAND", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_COMMERCIAL_ITEM = TargetedSentimentEntityType.AddMember("COMMERCIAL_ITEM", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_MOVIE = TargetedSentimentEntityType.AddMember("MOVIE", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_MUSIC = TargetedSentimentEntityType.AddMember("MUSIC", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_BOOK = TargetedSentimentEntityType.AddMember("BOOK", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_SOFTWARE = TargetedSentimentEntityType.AddMember("SOFTWARE", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_GAME = TargetedSentimentEntityType.AddMember("GAME", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_PERSONAL_TITLE = TargetedSentimentEntityType.AddMember("PERSONAL_TITLE", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_EVENT = TargetedSentimentEntityType.AddMember("EVENT", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_DATE = TargetedSentimentEntityType.AddMember("DATE", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_QUANTITY = TargetedSentimentEntityType.AddMember("QUANTITY", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_ATTRIBUTE = TargetedSentimentEntityType.AddMember("ATTRIBUTE", smithyprelude.Unit)
-
-	TargetedSentimentEntityType_OTHER = TargetedSentimentEntityType.AddMember("OTHER", smithyprelude.Unit)
-
-	MentionSentiment_Sentiment = MentionSentiment.AddMember("Sentiment", SentimentType)
-
-	MentionSentiment_SentimentScore = MentionSentiment.AddMember("SentimentScore", SentimentScore)
-
-	TargetedSentimentMention_Score = TargetedSentimentMention.AddMember("Score", _Float)
-
-	TargetedSentimentMention_GroupScore = TargetedSentimentMention.AddMember("GroupScore", _Float)
-
-	TargetedSentimentMention_Text = TargetedSentimentMention.AddMember("Text", _String)
-
-	TargetedSentimentMention_Type = TargetedSentimentMention.AddMember("Type", TargetedSentimentEntityType)
-
-	TargetedSentimentMention_MentionSentiment = TargetedSentimentMention.AddMember("MentionSentiment", MentionSentiment)
-
-	TargetedSentimentMention_BeginOffset = TargetedSentimentMention.AddMember("BeginOffset", _Integer)
-
-	TargetedSentimentMention_EndOffset = TargetedSentimentMention.AddMember("EndOffset", _Integer)
-
-	_ListOfMentions_member = _ListOfMentions.AddMember("member", TargetedSentimentMention)
-
-	TargetedSentimentEntity_DescriptiveMentionIndex = TargetedSentimentEntity.AddMember("DescriptiveMentionIndex", _ListOfDescriptiveMentionIndices)
-
-	TargetedSentimentEntity_Mentions = TargetedSentimentEntity.AddMember("Mentions", _ListOfMentions)
-
-	_ListOfTargetedSentimentEntities_member = _ListOfTargetedSentimentEntities.AddMember("member", TargetedSentimentEntity)
-
-	BatchDetectTargetedSentimentItemResult_Index = BatchDetectTargetedSentimentItemResult.AddMember("Index", _Integer)
-
-	BatchDetectTargetedSentimentItemResult_Entities = BatchDetectTargetedSentimentItemResult.AddMember("Entities", _ListOfTargetedSentimentEntities)
-
-	BatchItemError_Index = BatchItemError.AddMember("Index", _Integer)
-
-	BatchItemError_ErrorCode = BatchItemError.AddMember("ErrorCode", _String)
-
-	BatchItemError_ErrorMessage = BatchItemError.AddMember("ErrorMessage", _String)
-
-	_BatchItemErrorList_member = _BatchItemErrorList.AddMember("member", BatchItemError)
-
-	BatchSizeLimitExceededException_Message = BatchSizeLimitExceededException.AddMember("Message", _String)
-
-	BlockType_LINE = BlockType.AddMember("LINE", smithyprelude.Unit)
-
-	BlockType_WORD = BlockType.AddMember("WORD", smithyprelude.Unit)
-
-	BoundingBox_Height = BoundingBox.AddMember("Height", _Float)
-
-	BoundingBox_Left = BoundingBox.AddMember("Left", _Float)
-
-	BoundingBox_Top = BoundingBox.AddMember("Top", _Float)
-
-	BoundingBox_Width = BoundingBox.AddMember("Width", _Float)
-
-	Point_X = Point.AddMember("X", _Float)
-
-	Point_Y = Point.AddMember("Y", _Float)
-
-	_Polygon_member = _Polygon.AddMember("member", Point)
-
-	Geometry_BoundingBox = Geometry.AddMember("BoundingBox", BoundingBox)
-
-	Geometry_Polygon = Geometry.AddMember("Polygon", _Polygon)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	RelationshipType_CHILD = RelationshipType.AddMember("CHILD", smithyprelude.Unit)
-
-	RelationshipsListItem_Ids = RelationshipsListItem.AddMember("Ids", _StringList)
-
-	RelationshipsListItem_Type = RelationshipsListItem.AddMember("Type", RelationshipType)
-
-	_ListOfRelationships_member = _ListOfRelationships.AddMember("member", RelationshipsListItem)
-
-	Block_Id = Block.AddMember("Id", _String)
-
-	Block_BlockType = Block.AddMember("BlockType", BlockType)
-
-	Block_Text = Block.AddMember("Text", _String)
-
-	Block_Page = Block.AddMember("Page", _Integer)
-
-	Block_Geometry = Block.AddMember("Geometry", Geometry)
-
-	Block_Relationships = Block.AddMember("Relationships", _ListOfRelationships)
-
-	ClassifierEvaluationMetrics_Accuracy = ClassifierEvaluationMetrics.AddMember("Accuracy", _Double)
-
-	ClassifierEvaluationMetrics_Precision = ClassifierEvaluationMetrics.AddMember("Precision", _Double)
-
-	ClassifierEvaluationMetrics_Recall = ClassifierEvaluationMetrics.AddMember("Recall", _Double)
-
-	ClassifierEvaluationMetrics_F1Score = ClassifierEvaluationMetrics.AddMember("F1Score", _Double)
-
-	ClassifierEvaluationMetrics_MicroPrecision = ClassifierEvaluationMetrics.AddMember("MicroPrecision", _Double)
-
-	ClassifierEvaluationMetrics_MicroRecall = ClassifierEvaluationMetrics.AddMember("MicroRecall", _Double)
-
-	ClassifierEvaluationMetrics_MicroF1Score = ClassifierEvaluationMetrics.AddMember("MicroF1Score", _Double)
-
-	ClassifierEvaluationMetrics_HammingLoss = ClassifierEvaluationMetrics.AddMember("HammingLoss", _Double)
-
-	ClassifierMetadata_NumberOfLabels = ClassifierMetadata.AddMember("NumberOfLabels", _Integer)
-
-	ClassifierMetadata_NumberOfTrainedDocuments = ClassifierMetadata.AddMember("NumberOfTrainedDocuments", _Integer)
-
-	ClassifierMetadata_NumberOfTestDocuments = ClassifierMetadata.AddMember("NumberOfTestDocuments", _Integer)
-
-	ClassifierMetadata_EvaluationMetrics = ClassifierMetadata.AddMember("EvaluationMetrics", ClassifierEvaluationMetrics)
-
-	ConcurrentModificationException_Message = ConcurrentModificationException.AddMember("Message", _String)
-
-	_CustomerInputStringList_member = _CustomerInputStringList.AddMember("member", _CustomerInputString)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	_Subnets_member = _Subnets.AddMember("member", _SubnetId)
-
-	VpcConfig_SecurityGroupIds = VpcConfig.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	VpcConfig_Subnets = VpcConfig.AddMember("Subnets", _Subnets)
-
-	DataSecurityConfig_ModelKmsKeyId = DataSecurityConfig.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	DataSecurityConfig_VolumeKmsKeyId = DataSecurityConfig.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	DataSecurityConfig_DataLakeKmsKeyId = DataSecurityConfig.AddMember("DataLakeKmsKeyId", _KmsKeyId)
-
-	DataSecurityConfig_VpcConfig = DataSecurityConfig.AddMember("VpcConfig", VpcConfig)
-
-	DatasetAugmentedManifestsListItem_AttributeNames = DatasetAugmentedManifestsListItem.AddMember("AttributeNames", _AttributeNamesList)
-
-	DatasetAugmentedManifestsListItem_S3Uri = DatasetAugmentedManifestsListItem.AddMember("S3Uri", _S3Uri)
-
-	DatasetAugmentedManifestsListItem_AnnotationDataS3Uri = DatasetAugmentedManifestsListItem.AddMember("AnnotationDataS3Uri", _S3Uri)
-
-	DatasetAugmentedManifestsListItem_SourceDocumentsS3Uri = DatasetAugmentedManifestsListItem.AddMember("SourceDocumentsS3Uri", _S3Uri)
-
-	DatasetAugmentedManifestsListItem_DocumentType = DatasetAugmentedManifestsListItem.AddMember("DocumentType", AugmentedManifestsDocumentTypeFormat)
-
-	_DatasetAugmentedManifestsList_member = _DatasetAugmentedManifestsList.AddMember("member", DatasetAugmentedManifestsListItem)
-
-	DatasetDataFormat_COMPREHEND_CSV = DatasetDataFormat.AddMember("COMPREHEND_CSV", smithyprelude.Unit)
-
-	DatasetDataFormat_AUGMENTED_MANIFEST = DatasetDataFormat.AddMember("AUGMENTED_MANIFEST", smithyprelude.Unit)
-
-	DatasetDocumentClassifierInputDataConfig_S3Uri = DatasetDocumentClassifierInputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	DatasetDocumentClassifierInputDataConfig_LabelDelimiter = DatasetDocumentClassifierInputDataConfig.AddMember("LabelDelimiter", _LabelDelimiter)
-
-	DatasetEntityRecognizerAnnotations_S3Uri = DatasetEntityRecognizerAnnotations.AddMember("S3Uri", _S3Uri)
-
-	InputFormat_ONE_DOC_PER_FILE = InputFormat.AddMember("ONE_DOC_PER_FILE", smithyprelude.Unit)
-
-	InputFormat_ONE_DOC_PER_LINE = InputFormat.AddMember("ONE_DOC_PER_LINE", smithyprelude.Unit)
-
-	DatasetEntityRecognizerDocuments_S3Uri = DatasetEntityRecognizerDocuments.AddMember("S3Uri", _S3Uri)
-
-	DatasetEntityRecognizerDocuments_InputFormat = DatasetEntityRecognizerDocuments.AddMember("InputFormat", InputFormat)
-
-	DatasetEntityRecognizerEntityList_S3Uri = DatasetEntityRecognizerEntityList.AddMember("S3Uri", _S3Uri)
-
-	DatasetEntityRecognizerInputDataConfig_Annotations = DatasetEntityRecognizerInputDataConfig.AddMember("Annotations", DatasetEntityRecognizerAnnotations)
-
-	DatasetEntityRecognizerInputDataConfig_Documents = DatasetEntityRecognizerInputDataConfig.AddMember("Documents", DatasetEntityRecognizerDocuments)
-
-	DatasetEntityRecognizerInputDataConfig_EntityList = DatasetEntityRecognizerInputDataConfig.AddMember("EntityList", DatasetEntityRecognizerEntityList)
-
-	DatasetStatus_CREATING = DatasetStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	DatasetStatus_COMPLETED = DatasetStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	DatasetStatus_FAILED = DatasetStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DatasetType_TRAIN = DatasetType.AddMember("TRAIN", smithyprelude.Unit)
-
-	DatasetType_TEST = DatasetType.AddMember("TEST", smithyprelude.Unit)
-
-	DatasetFilter_Status = DatasetFilter.AddMember("Status", DatasetStatus)
-
-	DatasetFilter_DatasetType = DatasetFilter.AddMember("DatasetType", DatasetType)
-
-	DatasetFilter_CreationTimeAfter = DatasetFilter.AddMember("CreationTimeAfter", _Timestamp)
-
-	DatasetFilter_CreationTimeBefore = DatasetFilter.AddMember("CreationTimeBefore", _Timestamp)
-
-	DatasetInputDataConfig_AugmentedManifests = DatasetInputDataConfig.AddMember("AugmentedManifests", _DatasetAugmentedManifestsList)
-
-	DatasetInputDataConfig_DataFormat = DatasetInputDataConfig.AddMember("DataFormat", DatasetDataFormat)
-
-	DatasetInputDataConfig_DocumentClassifierInputDataConfig = DatasetInputDataConfig.AddMember("DocumentClassifierInputDataConfig", DatasetDocumentClassifierInputDataConfig)
-
-	DatasetInputDataConfig_EntityRecognizerInputDataConfig = DatasetInputDataConfig.AddMember("EntityRecognizerInputDataConfig", DatasetEntityRecognizerInputDataConfig)
-
-	DatasetProperties_DatasetArn = DatasetProperties.AddMember("DatasetArn", _ComprehendDatasetArn)
-
-	DatasetProperties_DatasetName = DatasetProperties.AddMember("DatasetName", _ComprehendArnName)
-
-	DatasetProperties_DatasetType = DatasetProperties.AddMember("DatasetType", DatasetType)
-
-	DatasetProperties_DatasetS3Uri = DatasetProperties.AddMember("DatasetS3Uri", _S3Uri)
-
-	DatasetProperties_Description = DatasetProperties.AddMember("Description", _Description)
-
-	DatasetProperties_Status = DatasetProperties.AddMember("Status", DatasetStatus)
-
-	DatasetProperties_Message = DatasetProperties.AddMember("Message", _AnyLengthString)
-
-	DatasetProperties_NumberOfDocuments = DatasetProperties.AddMember("NumberOfDocuments", _NumberOfDocuments)
-
-	DatasetProperties_CreationTime = DatasetProperties.AddMember("CreationTime", _Timestamp)
-
-	DatasetProperties_EndTime = DatasetProperties.AddMember("EndTime", _Timestamp)
-
-	_DatasetPropertiesList_member = _DatasetPropertiesList.AddMember("member", DatasetProperties)
-
-	DocumentClass_Name = DocumentClass.AddMember("Name", _String)
-
-	DocumentClass_Score = DocumentClass.AddMember("Score", _Float)
-
-	DocumentClass_Page = DocumentClass.AddMember("Page", _Integer)
-
-	DocumentClassifierMode_MULTI_CLASS = DocumentClassifierMode.AddMember("MULTI_CLASS", smithyprelude.Unit)
-
-	DocumentClassifierMode_MULTI_LABEL = DocumentClassifierMode.AddMember("MULTI_LABEL", smithyprelude.Unit)
-
-	_LabelsList_member = _LabelsList.AddMember("member", _LabelListItem)
-
-	DocumentClassificationConfig_Mode = DocumentClassificationConfig.AddMember("Mode", DocumentClassifierMode)
-
-	DocumentClassificationConfig_Labels = DocumentClassificationConfig.AddMember("Labels", _LabelsList)
-
-	JobStatus_SUBMITTED = JobStatus.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	JobStatus_IN_PROGRESS = JobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	JobStatus_COMPLETED = JobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	JobStatus_FAILED = JobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	JobStatus_STOP_REQUESTED = JobStatus.AddMember("STOP_REQUESTED", smithyprelude.Unit)
-
-	JobStatus_STOPPED = JobStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	DocumentClassificationJobFilter_JobName = DocumentClassificationJobFilter.AddMember("JobName", _JobName)
-
-	DocumentClassificationJobFilter_JobStatus = DocumentClassificationJobFilter.AddMember("JobStatus", JobStatus)
-
-	DocumentClassificationJobFilter_SubmitTimeBefore = DocumentClassificationJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	DocumentClassificationJobFilter_SubmitTimeAfter = DocumentClassificationJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	DocumentReadAction_TEXTRACT_DETECT_DOCUMENT_TEXT = DocumentReadAction.AddMember("TEXTRACT_DETECT_DOCUMENT_TEXT", smithyprelude.Unit)
-
-	DocumentReadAction_TEXTRACT_ANALYZE_DOCUMENT = DocumentReadAction.AddMember("TEXTRACT_ANALYZE_DOCUMENT", smithyprelude.Unit)
-
-	DocumentReadMode_SERVICE_DEFAULT = DocumentReadMode.AddMember("SERVICE_DEFAULT", smithyprelude.Unit)
-
-	DocumentReadMode_FORCE_DOCUMENT_READ_ACTION = DocumentReadMode.AddMember("FORCE_DOCUMENT_READ_ACTION", smithyprelude.Unit)
-
-	DocumentReadFeatureTypes_TABLES = DocumentReadFeatureTypes.AddMember("TABLES", smithyprelude.Unit)
-
-	DocumentReadFeatureTypes_FORMS = DocumentReadFeatureTypes.AddMember("FORMS", smithyprelude.Unit)
-
-	_ListOfDocumentReadFeatureTypes_member = _ListOfDocumentReadFeatureTypes.AddMember("member", DocumentReadFeatureTypes)
-
-	DocumentReaderConfig_DocumentReadAction = DocumentReaderConfig.AddMember("DocumentReadAction", DocumentReadAction)
-
-	DocumentReaderConfig_DocumentReadMode = DocumentReaderConfig.AddMember("DocumentReadMode", DocumentReadMode)
-
-	DocumentReaderConfig_FeatureTypes = DocumentReaderConfig.AddMember("FeatureTypes", _ListOfDocumentReadFeatureTypes)
-
-	InputDataConfig_S3Uri = InputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	InputDataConfig_InputFormat = InputDataConfig.AddMember("InputFormat", InputFormat)
-
-	InputDataConfig_DocumentReaderConfig = InputDataConfig.AddMember("DocumentReaderConfig", DocumentReaderConfig)
-
-	OutputDataConfig_S3Uri = OutputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	OutputDataConfig_KmsKeyId = OutputDataConfig.AddMember("KmsKeyId", _KmsKeyId)
-
-	DocumentClassificationJobProperties_JobId = DocumentClassificationJobProperties.AddMember("JobId", _JobId)
-
-	DocumentClassificationJobProperties_JobArn = DocumentClassificationJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	DocumentClassificationJobProperties_JobName = DocumentClassificationJobProperties.AddMember("JobName", _JobName)
-
-	DocumentClassificationJobProperties_JobStatus = DocumentClassificationJobProperties.AddMember("JobStatus", JobStatus)
-
-	DocumentClassificationJobProperties_Message = DocumentClassificationJobProperties.AddMember("Message", _AnyLengthString)
-
-	DocumentClassificationJobProperties_SubmitTime = DocumentClassificationJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	DocumentClassificationJobProperties_EndTime = DocumentClassificationJobProperties.AddMember("EndTime", _Timestamp)
-
-	DocumentClassificationJobProperties_DocumentClassifierArn = DocumentClassificationJobProperties.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	DocumentClassificationJobProperties_InputDataConfig = DocumentClassificationJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	DocumentClassificationJobProperties_OutputDataConfig = DocumentClassificationJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	DocumentClassificationJobProperties_DataAccessRoleArn = DocumentClassificationJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	DocumentClassificationJobProperties_VolumeKmsKeyId = DocumentClassificationJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	DocumentClassificationJobProperties_VpcConfig = DocumentClassificationJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	DocumentClassificationJobProperties_FlywheelArn = DocumentClassificationJobProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	_DocumentClassificationJobPropertiesList_member = _DocumentClassificationJobPropertiesList.AddMember("member", DocumentClassificationJobProperties)
-
-	_DocumentClassifierAugmentedManifestsList_member = _DocumentClassifierAugmentedManifestsList.AddMember("member", AugmentedManifestsListItem)
-
-	DocumentClassifierDataFormat_COMPREHEND_CSV = DocumentClassifierDataFormat.AddMember("COMPREHEND_CSV", smithyprelude.Unit)
-
-	DocumentClassifierDataFormat_AUGMENTED_MANIFEST = DocumentClassifierDataFormat.AddMember("AUGMENTED_MANIFEST", smithyprelude.Unit)
-
-	DocumentClassifierDocuments_S3Uri = DocumentClassifierDocuments.AddMember("S3Uri", _S3Uri)
-
-	DocumentClassifierDocuments_TestS3Uri = DocumentClassifierDocuments.AddMember("TestS3Uri", _S3Uri)
-
-	DocumentClassifierDocumentTypeFormat_PLAIN_TEXT_DOCUMENT = DocumentClassifierDocumentTypeFormat.AddMember("PLAIN_TEXT_DOCUMENT", smithyprelude.Unit)
-
-	DocumentClassifierDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT = DocumentClassifierDocumentTypeFormat.AddMember("SEMI_STRUCTURED_DOCUMENT", smithyprelude.Unit)
-
-	ModelStatus_SUBMITTED = ModelStatus.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	ModelStatus_TRAINING = ModelStatus.AddMember("TRAINING", smithyprelude.Unit)
-
-	ModelStatus_DELETING = ModelStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ModelStatus_STOP_REQUESTED = ModelStatus.AddMember("STOP_REQUESTED", smithyprelude.Unit)
-
-	ModelStatus_STOPPED = ModelStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	ModelStatus_IN_ERROR = ModelStatus.AddMember("IN_ERROR", smithyprelude.Unit)
-
-	ModelStatus_TRAINED = ModelStatus.AddMember("TRAINED", smithyprelude.Unit)
-
-	ModelStatus_TRAINED_WITH_WARNING = ModelStatus.AddMember("TRAINED_WITH_WARNING", smithyprelude.Unit)
-
-	DocumentClassifierFilter_Status = DocumentClassifierFilter.AddMember("Status", ModelStatus)
-
-	DocumentClassifierFilter_DocumentClassifierName = DocumentClassifierFilter.AddMember("DocumentClassifierName", _ComprehendArnName)
-
-	DocumentClassifierFilter_SubmitTimeBefore = DocumentClassifierFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	DocumentClassifierFilter_SubmitTimeAfter = DocumentClassifierFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	DocumentClassifierInputDataConfig_DataFormat = DocumentClassifierInputDataConfig.AddMember("DataFormat", DocumentClassifierDataFormat)
-
-	DocumentClassifierInputDataConfig_S3Uri = DocumentClassifierInputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	DocumentClassifierInputDataConfig_TestS3Uri = DocumentClassifierInputDataConfig.AddMember("TestS3Uri", _S3Uri)
-
-	DocumentClassifierInputDataConfig_LabelDelimiter = DocumentClassifierInputDataConfig.AddMember("LabelDelimiter", _LabelDelimiter)
-
-	DocumentClassifierInputDataConfig_AugmentedManifests = DocumentClassifierInputDataConfig.AddMember("AugmentedManifests", _DocumentClassifierAugmentedManifestsList)
-
-	DocumentClassifierInputDataConfig_DocumentType = DocumentClassifierInputDataConfig.AddMember("DocumentType", DocumentClassifierDocumentTypeFormat)
-
-	DocumentClassifierInputDataConfig_Documents = DocumentClassifierInputDataConfig.AddMember("Documents", DocumentClassifierDocuments)
-
-	DocumentClassifierInputDataConfig_DocumentReaderConfig = DocumentClassifierInputDataConfig.AddMember("DocumentReaderConfig", DocumentReaderConfig)
-
-	DocumentClassifierOutputDataConfig_S3Uri = DocumentClassifierOutputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	DocumentClassifierOutputDataConfig_KmsKeyId = DocumentClassifierOutputDataConfig.AddMember("KmsKeyId", _KmsKeyId)
-
-	DocumentClassifierOutputDataConfig_FlywheelStatsS3Prefix = DocumentClassifierOutputDataConfig.AddMember("FlywheelStatsS3Prefix", _S3Uri)
-
-	LanguageCode_EN = LanguageCode.AddMember("EN", smithyprelude.Unit)
-
-	LanguageCode_ES = LanguageCode.AddMember("ES", smithyprelude.Unit)
-
-	LanguageCode_FR = LanguageCode.AddMember("FR", smithyprelude.Unit)
-
-	LanguageCode_DE = LanguageCode.AddMember("DE", smithyprelude.Unit)
-
-	LanguageCode_IT = LanguageCode.AddMember("IT", smithyprelude.Unit)
-
-	LanguageCode_PT = LanguageCode.AddMember("PT", smithyprelude.Unit)
-
-	LanguageCode_AR = LanguageCode.AddMember("AR", smithyprelude.Unit)
-
-	LanguageCode_HI = LanguageCode.AddMember("HI", smithyprelude.Unit)
-
-	LanguageCode_JA = LanguageCode.AddMember("JA", smithyprelude.Unit)
-
-	LanguageCode_KO = LanguageCode.AddMember("KO", smithyprelude.Unit)
-
-	LanguageCode_ZH = LanguageCode.AddMember("ZH", smithyprelude.Unit)
-
-	LanguageCode_ZH_TW = LanguageCode.AddMember("ZH_TW", smithyprelude.Unit)
-
-	DocumentClassifierProperties_DocumentClassifierArn = DocumentClassifierProperties.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	DocumentClassifierProperties_LanguageCode = DocumentClassifierProperties.AddMember("LanguageCode", LanguageCode)
-
-	DocumentClassifierProperties_Status = DocumentClassifierProperties.AddMember("Status", ModelStatus)
-
-	DocumentClassifierProperties_Message = DocumentClassifierProperties.AddMember("Message", _AnyLengthString)
-
-	DocumentClassifierProperties_SubmitTime = DocumentClassifierProperties.AddMember("SubmitTime", _Timestamp)
-
-	DocumentClassifierProperties_EndTime = DocumentClassifierProperties.AddMember("EndTime", _Timestamp)
-
-	DocumentClassifierProperties_TrainingStartTime = DocumentClassifierProperties.AddMember("TrainingStartTime", _Timestamp)
-
-	DocumentClassifierProperties_TrainingEndTime = DocumentClassifierProperties.AddMember("TrainingEndTime", _Timestamp)
-
-	DocumentClassifierProperties_InputDataConfig = DocumentClassifierProperties.AddMember("InputDataConfig", DocumentClassifierInputDataConfig)
-
-	DocumentClassifierProperties_OutputDataConfig = DocumentClassifierProperties.AddMember("OutputDataConfig", DocumentClassifierOutputDataConfig)
-
-	DocumentClassifierProperties_ClassifierMetadata = DocumentClassifierProperties.AddMember("ClassifierMetadata", ClassifierMetadata)
-
-	DocumentClassifierProperties_DataAccessRoleArn = DocumentClassifierProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	DocumentClassifierProperties_VolumeKmsKeyId = DocumentClassifierProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	DocumentClassifierProperties_VpcConfig = DocumentClassifierProperties.AddMember("VpcConfig", VpcConfig)
-
-	DocumentClassifierProperties_Mode = DocumentClassifierProperties.AddMember("Mode", DocumentClassifierMode)
-
-	DocumentClassifierProperties_ModelKmsKeyId = DocumentClassifierProperties.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	DocumentClassifierProperties_VersionName = DocumentClassifierProperties.AddMember("VersionName", _VersionName)
-
-	DocumentClassifierProperties_SourceModelArn = DocumentClassifierProperties.AddMember("SourceModelArn", _DocumentClassifierArn)
-
-	DocumentClassifierProperties_FlywheelArn = DocumentClassifierProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	_DocumentClassifierPropertiesList_member = _DocumentClassifierPropertiesList.AddMember("member", DocumentClassifierProperties)
-
-	DocumentClassifierSummary_DocumentClassifierName = DocumentClassifierSummary.AddMember("DocumentClassifierName", _ComprehendArnName)
-
-	DocumentClassifierSummary_NumberOfVersions = DocumentClassifierSummary.AddMember("NumberOfVersions", _Integer)
-
-	DocumentClassifierSummary_LatestVersionCreatedAt = DocumentClassifierSummary.AddMember("LatestVersionCreatedAt", _Timestamp)
-
-	DocumentClassifierSummary_LatestVersionName = DocumentClassifierSummary.AddMember("LatestVersionName", _VersionName)
-
-	DocumentClassifierSummary_LatestVersionStatus = DocumentClassifierSummary.AddMember("LatestVersionStatus", ModelStatus)
-
-	_DocumentClassifierSummariesList_member = _DocumentClassifierSummariesList.AddMember("member", DocumentClassifierSummary)
-
-	DocumentLabel_Name = DocumentLabel.AddMember("Name", _String)
-
-	DocumentLabel_Score = DocumentLabel.AddMember("Score", _Float)
-
-	DocumentLabel_Page = DocumentLabel.AddMember("Page", _Integer)
-
-	ExtractedCharactersListItem_Page = ExtractedCharactersListItem.AddMember("Page", _Integer)
-
-	ExtractedCharactersListItem_Count = ExtractedCharactersListItem.AddMember("Count", _Integer)
-
-	_ListOfExtractedCharacters_member = _ListOfExtractedCharacters.AddMember("member", ExtractedCharactersListItem)
-
-	DocumentMetadata_Pages = DocumentMetadata.AddMember("Pages", _Integer)
-
-	DocumentMetadata_ExtractedCharacters = DocumentMetadata.AddMember("ExtractedCharacters", _ListOfExtractedCharacters)
-
-	DocumentType_NATIVE_PDF = DocumentType.AddMember("NATIVE_PDF", smithyprelude.Unit)
-
-	DocumentType_SCANNED_PDF = DocumentType.AddMember("SCANNED_PDF", smithyprelude.Unit)
-
-	DocumentType_MS_WORD = DocumentType.AddMember("MS_WORD", smithyprelude.Unit)
-
-	DocumentType_IMAGE = DocumentType.AddMember("IMAGE", smithyprelude.Unit)
-
-	DocumentType_PLAIN_TEXT = DocumentType.AddMember("PLAIN_TEXT", smithyprelude.Unit)
-
-	DocumentType_TEXTRACT_DETECT_DOCUMENT_TEXT_JSON = DocumentType.AddMember("TEXTRACT_DETECT_DOCUMENT_TEXT_JSON", smithyprelude.Unit)
-
-	DocumentType_TEXTRACT_ANALYZE_DOCUMENT_JSON = DocumentType.AddMember("TEXTRACT_ANALYZE_DOCUMENT_JSON", smithyprelude.Unit)
-
-	DocumentTypeListItem_Page = DocumentTypeListItem.AddMember("Page", _Integer)
-
-	DocumentTypeListItem_Type = DocumentTypeListItem.AddMember("Type", DocumentType)
-
-	DominantLanguageDetectionJobFilter_JobName = DominantLanguageDetectionJobFilter.AddMember("JobName", _JobName)
-
-	DominantLanguageDetectionJobFilter_JobStatus = DominantLanguageDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	DominantLanguageDetectionJobFilter_SubmitTimeBefore = DominantLanguageDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	DominantLanguageDetectionJobFilter_SubmitTimeAfter = DominantLanguageDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	DominantLanguageDetectionJobProperties_JobId = DominantLanguageDetectionJobProperties.AddMember("JobId", _JobId)
-
-	DominantLanguageDetectionJobProperties_JobArn = DominantLanguageDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	DominantLanguageDetectionJobProperties_JobName = DominantLanguageDetectionJobProperties.AddMember("JobName", _JobName)
-
-	DominantLanguageDetectionJobProperties_JobStatus = DominantLanguageDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	DominantLanguageDetectionJobProperties_Message = DominantLanguageDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	DominantLanguageDetectionJobProperties_SubmitTime = DominantLanguageDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	DominantLanguageDetectionJobProperties_EndTime = DominantLanguageDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	DominantLanguageDetectionJobProperties_InputDataConfig = DominantLanguageDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	DominantLanguageDetectionJobProperties_OutputDataConfig = DominantLanguageDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	DominantLanguageDetectionJobProperties_DataAccessRoleArn = DominantLanguageDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	DominantLanguageDetectionJobProperties_VolumeKmsKeyId = DominantLanguageDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	DominantLanguageDetectionJobProperties_VpcConfig = DominantLanguageDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	_DominantLanguageDetectionJobPropertiesList_member = _DominantLanguageDetectionJobPropertiesList.AddMember("member", DominantLanguageDetectionJobProperties)
-
-	EndpointStatus_CREATING = EndpointStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	EndpointStatus_DELETING = EndpointStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	EndpointStatus_FAILED = EndpointStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	EndpointStatus_IN_SERVICE = EndpointStatus.AddMember("IN_SERVICE", smithyprelude.Unit)
-
-	EndpointStatus_UPDATING = EndpointStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	EndpointFilter_ModelArn = EndpointFilter.AddMember("ModelArn", _ComprehendModelArn)
-
-	EndpointFilter_Status = EndpointFilter.AddMember("Status", EndpointStatus)
-
-	EndpointFilter_CreationTimeBefore = EndpointFilter.AddMember("CreationTimeBefore", _Timestamp)
-
-	EndpointFilter_CreationTimeAfter = EndpointFilter.AddMember("CreationTimeAfter", _Timestamp)
-
-	EndpointProperties_EndpointArn = EndpointProperties.AddMember("EndpointArn", _ComprehendEndpointArn)
-
-	EndpointProperties_Status = EndpointProperties.AddMember("Status", EndpointStatus)
-
-	EndpointProperties_Message = EndpointProperties.AddMember("Message", _AnyLengthString)
-
-	EndpointProperties_ModelArn = EndpointProperties.AddMember("ModelArn", _ComprehendModelArn)
-
-	EndpointProperties_DesiredModelArn = EndpointProperties.AddMember("DesiredModelArn", _ComprehendModelArn)
-
-	EndpointProperties_DesiredInferenceUnits = EndpointProperties.AddMember("DesiredInferenceUnits", _InferenceUnitsInteger)
-
-	EndpointProperties_CurrentInferenceUnits = EndpointProperties.AddMember("CurrentInferenceUnits", _InferenceUnitsInteger)
-
-	EndpointProperties_CreationTime = EndpointProperties.AddMember("CreationTime", _Timestamp)
-
-	EndpointProperties_LastModifiedTime = EndpointProperties.AddMember("LastModifiedTime", _Timestamp)
-
-	EndpointProperties_DataAccessRoleArn = EndpointProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	EndpointProperties_DesiredDataAccessRoleArn = EndpointProperties.AddMember("DesiredDataAccessRoleArn", _IamRoleArn)
-
-	EndpointProperties_FlywheelArn = EndpointProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	_EndpointPropertiesList_member = _EndpointPropertiesList.AddMember("member", EndpointProperties)
-
-	EntitiesDetectionJobFilter_JobName = EntitiesDetectionJobFilter.AddMember("JobName", _JobName)
-
-	EntitiesDetectionJobFilter_JobStatus = EntitiesDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	EntitiesDetectionJobFilter_SubmitTimeBefore = EntitiesDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	EntitiesDetectionJobFilter_SubmitTimeAfter = EntitiesDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	EntitiesDetectionJobProperties_JobId = EntitiesDetectionJobProperties.AddMember("JobId", _JobId)
-
-	EntitiesDetectionJobProperties_JobArn = EntitiesDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	EntitiesDetectionJobProperties_JobName = EntitiesDetectionJobProperties.AddMember("JobName", _JobName)
-
-	EntitiesDetectionJobProperties_JobStatus = EntitiesDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	EntitiesDetectionJobProperties_Message = EntitiesDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	EntitiesDetectionJobProperties_SubmitTime = EntitiesDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	EntitiesDetectionJobProperties_EndTime = EntitiesDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	EntitiesDetectionJobProperties_EntityRecognizerArn = EntitiesDetectionJobProperties.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	EntitiesDetectionJobProperties_InputDataConfig = EntitiesDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	EntitiesDetectionJobProperties_OutputDataConfig = EntitiesDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	EntitiesDetectionJobProperties_LanguageCode = EntitiesDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	EntitiesDetectionJobProperties_DataAccessRoleArn = EntitiesDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	EntitiesDetectionJobProperties_VolumeKmsKeyId = EntitiesDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	EntitiesDetectionJobProperties_VpcConfig = EntitiesDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	EntitiesDetectionJobProperties_FlywheelArn = EntitiesDetectionJobProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	_EntitiesDetectionJobPropertiesList_member = _EntitiesDetectionJobPropertiesList.AddMember("member", EntitiesDetectionJobProperties)
-
-	PiiEntityType_BANK_ACCOUNT_NUMBER = PiiEntityType.AddMember("BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_BANK_ROUTING = PiiEntityType.AddMember("BANK_ROUTING", smithyprelude.Unit)
-
-	PiiEntityType_CREDIT_DEBIT_NUMBER = PiiEntityType.AddMember("CREDIT_DEBIT_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_CREDIT_DEBIT_CVV = PiiEntityType.AddMember("CREDIT_DEBIT_CVV", smithyprelude.Unit)
-
-	PiiEntityType_CREDIT_DEBIT_EXPIRY = PiiEntityType.AddMember("CREDIT_DEBIT_EXPIRY", smithyprelude.Unit)
-
-	PiiEntityType_PIN = PiiEntityType.AddMember("PIN", smithyprelude.Unit)
-
-	PiiEntityType_EMAIL = PiiEntityType.AddMember("EMAIL", smithyprelude.Unit)
-
-	PiiEntityType_ADDRESS = PiiEntityType.AddMember("ADDRESS", smithyprelude.Unit)
-
-	PiiEntityType_NAME = PiiEntityType.AddMember("NAME", smithyprelude.Unit)
-
-	PiiEntityType_PHONE = PiiEntityType.AddMember("PHONE", smithyprelude.Unit)
-
-	PiiEntityType_SSN = PiiEntityType.AddMember("SSN", smithyprelude.Unit)
-
-	PiiEntityType_DATE_TIME = PiiEntityType.AddMember("DATE_TIME", smithyprelude.Unit)
-
-	PiiEntityType_PASSPORT_NUMBER = PiiEntityType.AddMember("PASSPORT_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_DRIVER_ID = PiiEntityType.AddMember("DRIVER_ID", smithyprelude.Unit)
-
-	PiiEntityType_URL = PiiEntityType.AddMember("URL", smithyprelude.Unit)
-
-	PiiEntityType_AGE = PiiEntityType.AddMember("AGE", smithyprelude.Unit)
-
-	PiiEntityType_USERNAME = PiiEntityType.AddMember("USERNAME", smithyprelude.Unit)
-
-	PiiEntityType_PASSWORD = PiiEntityType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	PiiEntityType_AWS_ACCESS_KEY = PiiEntityType.AddMember("AWS_ACCESS_KEY", smithyprelude.Unit)
-
-	PiiEntityType_AWS_SECRET_KEY = PiiEntityType.AddMember("AWS_SECRET_KEY", smithyprelude.Unit)
-
-	PiiEntityType_IP_ADDRESS = PiiEntityType.AddMember("IP_ADDRESS", smithyprelude.Unit)
-
-	PiiEntityType_MAC_ADDRESS = PiiEntityType.AddMember("MAC_ADDRESS", smithyprelude.Unit)
-
-	PiiEntityType_ALL = PiiEntityType.AddMember("ALL", smithyprelude.Unit)
-
-	PiiEntityType_LICENSE_PLATE = PiiEntityType.AddMember("LICENSE_PLATE", smithyprelude.Unit)
-
-	PiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = PiiEntityType.AddMember("VEHICLE_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = PiiEntityType.AddMember("UK_NATIONAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = PiiEntityType.AddMember("CA_SOCIAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = PiiEntityType.AddMember("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = PiiEntityType.AddMember("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_IN_PERMANENT_ACCOUNT_NUMBER = PiiEntityType.AddMember("IN_PERMANENT_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_IN_NREGA = PiiEntityType.AddMember("IN_NREGA", smithyprelude.Unit)
-
-	PiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = PiiEntityType.AddMember("INTERNATIONAL_BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_SWIFT_CODE = PiiEntityType.AddMember("SWIFT_CODE", smithyprelude.Unit)
-
-	PiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = PiiEntityType.AddMember("UK_NATIONAL_HEALTH_SERVICE_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_CA_HEALTH_NUMBER = PiiEntityType.AddMember("CA_HEALTH_NUMBER", smithyprelude.Unit)
-
-	PiiEntityType_IN_AADHAAR = PiiEntityType.AddMember("IN_AADHAAR", smithyprelude.Unit)
-
-	PiiEntityType_IN_VOTER_NUMBER = PiiEntityType.AddMember("IN_VOTER_NUMBER", smithyprelude.Unit)
-
-	EntityLabel_Name = EntityLabel.AddMember("Name", PiiEntityType)
-
-	EntityLabel_Score = EntityLabel.AddMember("Score", _Float)
-
-	EntityTypesListItem_Type = EntityTypesListItem.AddMember("Type", _EntityTypeName)
-
-	_EntityTypesList_member = _EntityTypesList.AddMember("member", EntityTypesListItem)
-
-	EntityRecognitionConfig_EntityTypes = EntityRecognitionConfig.AddMember("EntityTypes", _EntityTypesList)
-
-	EntityRecognizerAnnotations_S3Uri = EntityRecognizerAnnotations.AddMember("S3Uri", _S3Uri)
-
-	EntityRecognizerAnnotations_TestS3Uri = EntityRecognizerAnnotations.AddMember("TestS3Uri", _S3Uri)
-
-	_EntityRecognizerAugmentedManifestsList_member = _EntityRecognizerAugmentedManifestsList.AddMember("member", AugmentedManifestsListItem)
-
-	EntityRecognizerDataFormat_COMPREHEND_CSV = EntityRecognizerDataFormat.AddMember("COMPREHEND_CSV", smithyprelude.Unit)
-
-	EntityRecognizerDataFormat_AUGMENTED_MANIFEST = EntityRecognizerDataFormat.AddMember("AUGMENTED_MANIFEST", smithyprelude.Unit)
-
-	EntityRecognizerDocuments_S3Uri = EntityRecognizerDocuments.AddMember("S3Uri", _S3Uri)
-
-	EntityRecognizerDocuments_TestS3Uri = EntityRecognizerDocuments.AddMember("TestS3Uri", _S3Uri)
-
-	EntityRecognizerDocuments_InputFormat = EntityRecognizerDocuments.AddMember("InputFormat", InputFormat)
-
-	EntityRecognizerEntityList_S3Uri = EntityRecognizerEntityList.AddMember("S3Uri", _S3Uri)
-
-	EntityRecognizerEvaluationMetrics_Precision = EntityRecognizerEvaluationMetrics.AddMember("Precision", _Double)
-
-	EntityRecognizerEvaluationMetrics_Recall = EntityRecognizerEvaluationMetrics.AddMember("Recall", _Double)
-
-	EntityRecognizerEvaluationMetrics_F1Score = EntityRecognizerEvaluationMetrics.AddMember("F1Score", _Double)
-
-	EntityRecognizerFilter_Status = EntityRecognizerFilter.AddMember("Status", ModelStatus)
-
-	EntityRecognizerFilter_RecognizerName = EntityRecognizerFilter.AddMember("RecognizerName", _ComprehendArnName)
-
-	EntityRecognizerFilter_SubmitTimeBefore = EntityRecognizerFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	EntityRecognizerFilter_SubmitTimeAfter = EntityRecognizerFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	EntityRecognizerInputDataConfig_DataFormat = EntityRecognizerInputDataConfig.AddMember("DataFormat", EntityRecognizerDataFormat)
-
-	EntityRecognizerInputDataConfig_EntityTypes = EntityRecognizerInputDataConfig.AddMember("EntityTypes", _EntityTypesList)
-
-	EntityRecognizerInputDataConfig_Documents = EntityRecognizerInputDataConfig.AddMember("Documents", EntityRecognizerDocuments)
-
-	EntityRecognizerInputDataConfig_Annotations = EntityRecognizerInputDataConfig.AddMember("Annotations", EntityRecognizerAnnotations)
-
-	EntityRecognizerInputDataConfig_EntityList = EntityRecognizerInputDataConfig.AddMember("EntityList", EntityRecognizerEntityList)
-
-	EntityRecognizerInputDataConfig_AugmentedManifests = EntityRecognizerInputDataConfig.AddMember("AugmentedManifests", _EntityRecognizerAugmentedManifestsList)
-
-	EntityTypesEvaluationMetrics_Precision = EntityTypesEvaluationMetrics.AddMember("Precision", _Double)
-
-	EntityTypesEvaluationMetrics_Recall = EntityTypesEvaluationMetrics.AddMember("Recall", _Double)
-
-	EntityTypesEvaluationMetrics_F1Score = EntityTypesEvaluationMetrics.AddMember("F1Score", _Double)
-
-	EntityRecognizerMetadataEntityTypesListItem_Type = EntityRecognizerMetadataEntityTypesListItem.AddMember("Type", _AnyLengthString)
-
-	EntityRecognizerMetadataEntityTypesListItem_EvaluationMetrics = EntityRecognizerMetadataEntityTypesListItem.AddMember("EvaluationMetrics", EntityTypesEvaluationMetrics)
-
-	EntityRecognizerMetadataEntityTypesListItem_NumberOfTrainMentions = EntityRecognizerMetadataEntityTypesListItem.AddMember("NumberOfTrainMentions", _Integer)
-
-	_EntityRecognizerMetadataEntityTypesList_member = _EntityRecognizerMetadataEntityTypesList.AddMember("member", EntityRecognizerMetadataEntityTypesListItem)
-
-	EntityRecognizerMetadata_NumberOfTrainedDocuments = EntityRecognizerMetadata.AddMember("NumberOfTrainedDocuments", _Integer)
-
-	EntityRecognizerMetadata_NumberOfTestDocuments = EntityRecognizerMetadata.AddMember("NumberOfTestDocuments", _Integer)
-
-	EntityRecognizerMetadata_EvaluationMetrics = EntityRecognizerMetadata.AddMember("EvaluationMetrics", EntityRecognizerEvaluationMetrics)
-
-	EntityRecognizerMetadata_EntityTypes = EntityRecognizerMetadata.AddMember("EntityTypes", _EntityRecognizerMetadataEntityTypesList)
-
-	EntityRecognizerOutputDataConfig_FlywheelStatsS3Prefix = EntityRecognizerOutputDataConfig.AddMember("FlywheelStatsS3Prefix", _S3Uri)
-
-	EntityRecognizerProperties_EntityRecognizerArn = EntityRecognizerProperties.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	EntityRecognizerProperties_LanguageCode = EntityRecognizerProperties.AddMember("LanguageCode", LanguageCode)
-
-	EntityRecognizerProperties_Status = EntityRecognizerProperties.AddMember("Status", ModelStatus)
-
-	EntityRecognizerProperties_Message = EntityRecognizerProperties.AddMember("Message", _AnyLengthString)
-
-	EntityRecognizerProperties_SubmitTime = EntityRecognizerProperties.AddMember("SubmitTime", _Timestamp)
-
-	EntityRecognizerProperties_EndTime = EntityRecognizerProperties.AddMember("EndTime", _Timestamp)
-
-	EntityRecognizerProperties_TrainingStartTime = EntityRecognizerProperties.AddMember("TrainingStartTime", _Timestamp)
-
-	EntityRecognizerProperties_TrainingEndTime = EntityRecognizerProperties.AddMember("TrainingEndTime", _Timestamp)
-
-	EntityRecognizerProperties_InputDataConfig = EntityRecognizerProperties.AddMember("InputDataConfig", EntityRecognizerInputDataConfig)
-
-	EntityRecognizerProperties_RecognizerMetadata = EntityRecognizerProperties.AddMember("RecognizerMetadata", EntityRecognizerMetadata)
-
-	EntityRecognizerProperties_DataAccessRoleArn = EntityRecognizerProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	EntityRecognizerProperties_VolumeKmsKeyId = EntityRecognizerProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	EntityRecognizerProperties_VpcConfig = EntityRecognizerProperties.AddMember("VpcConfig", VpcConfig)
-
-	EntityRecognizerProperties_ModelKmsKeyId = EntityRecognizerProperties.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	EntityRecognizerProperties_VersionName = EntityRecognizerProperties.AddMember("VersionName", _VersionName)
-
-	EntityRecognizerProperties_SourceModelArn = EntityRecognizerProperties.AddMember("SourceModelArn", _EntityRecognizerArn)
-
-	EntityRecognizerProperties_FlywheelArn = EntityRecognizerProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	EntityRecognizerProperties_OutputDataConfig = EntityRecognizerProperties.AddMember("OutputDataConfig", EntityRecognizerOutputDataConfig)
-
-	_EntityRecognizerPropertiesList_member = _EntityRecognizerPropertiesList.AddMember("member", EntityRecognizerProperties)
-
-	EntityRecognizerSummary_RecognizerName = EntityRecognizerSummary.AddMember("RecognizerName", _ComprehendArnName)
-
-	EntityRecognizerSummary_NumberOfVersions = EntityRecognizerSummary.AddMember("NumberOfVersions", _Integer)
-
-	EntityRecognizerSummary_LatestVersionCreatedAt = EntityRecognizerSummary.AddMember("LatestVersionCreatedAt", _Timestamp)
-
-	EntityRecognizerSummary_LatestVersionName = EntityRecognizerSummary.AddMember("LatestVersionName", _VersionName)
-
-	EntityRecognizerSummary_LatestVersionStatus = EntityRecognizerSummary.AddMember("LatestVersionStatus", ModelStatus)
-
-	_EntityRecognizerSummariesList_member = _EntityRecognizerSummariesList.AddMember("member", EntityRecognizerSummary)
-
-	PageBasedErrorCode_TEXTRACT_BAD_PAGE = PageBasedErrorCode.AddMember("TEXTRACT_BAD_PAGE", smithyprelude.Unit)
-
-	PageBasedErrorCode_TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED = PageBasedErrorCode.AddMember("TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED", smithyprelude.Unit)
-
-	PageBasedErrorCode_PAGE_CHARACTERS_EXCEEDED = PageBasedErrorCode.AddMember("PAGE_CHARACTERS_EXCEEDED", smithyprelude.Unit)
-
-	PageBasedErrorCode_PAGE_SIZE_EXCEEDED = PageBasedErrorCode.AddMember("PAGE_SIZE_EXCEEDED", smithyprelude.Unit)
-
-	PageBasedErrorCode_INTERNAL_SERVER_ERROR = PageBasedErrorCode.AddMember("INTERNAL_SERVER_ERROR", smithyprelude.Unit)
-
-	ErrorsListItem_Page = ErrorsListItem.AddMember("Page", _Integer)
-
-	ErrorsListItem_ErrorCode = ErrorsListItem.AddMember("ErrorCode", PageBasedErrorCode)
-
-	ErrorsListItem_ErrorMessage = ErrorsListItem.AddMember("ErrorMessage", _String)
-
-	EventsDetectionJobFilter_JobName = EventsDetectionJobFilter.AddMember("JobName", _JobName)
-
-	EventsDetectionJobFilter_JobStatus = EventsDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	EventsDetectionJobFilter_SubmitTimeBefore = EventsDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	EventsDetectionJobFilter_SubmitTimeAfter = EventsDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	_TargetEventTypes_member = _TargetEventTypes.AddMember("member", _EventTypeString)
-
-	EventsDetectionJobProperties_JobId = EventsDetectionJobProperties.AddMember("JobId", _JobId)
-
-	EventsDetectionJobProperties_JobArn = EventsDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	EventsDetectionJobProperties_JobName = EventsDetectionJobProperties.AddMember("JobName", _JobName)
-
-	EventsDetectionJobProperties_JobStatus = EventsDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	EventsDetectionJobProperties_Message = EventsDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	EventsDetectionJobProperties_SubmitTime = EventsDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	EventsDetectionJobProperties_EndTime = EventsDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	EventsDetectionJobProperties_InputDataConfig = EventsDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	EventsDetectionJobProperties_OutputDataConfig = EventsDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	EventsDetectionJobProperties_LanguageCode = EventsDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	EventsDetectionJobProperties_DataAccessRoleArn = EventsDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	EventsDetectionJobProperties_TargetEventTypes = EventsDetectionJobProperties.AddMember("TargetEventTypes", _TargetEventTypes)
-
-	_EventsDetectionJobPropertiesList_member = _EventsDetectionJobPropertiesList.AddMember("member", EventsDetectionJobProperties)
-
-	FlywheelStatus_CREATING = FlywheelStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	FlywheelStatus_ACTIVE = FlywheelStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FlywheelStatus_UPDATING = FlywheelStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	FlywheelStatus_DELETING = FlywheelStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FlywheelStatus_FAILED = FlywheelStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	FlywheelFilter_Status = FlywheelFilter.AddMember("Status", FlywheelStatus)
-
-	FlywheelFilter_CreationTimeAfter = FlywheelFilter.AddMember("CreationTimeAfter", _Timestamp)
-
-	FlywheelFilter_CreationTimeBefore = FlywheelFilter.AddMember("CreationTimeBefore", _Timestamp)
-
-	FlywheelIterationFilter_CreationTimeAfter = FlywheelIterationFilter.AddMember("CreationTimeAfter", _Timestamp)
-
-	FlywheelIterationFilter_CreationTimeBefore = FlywheelIterationFilter.AddMember("CreationTimeBefore", _Timestamp)
-
-	FlywheelIterationStatus_TRAINING = FlywheelIterationStatus.AddMember("TRAINING", smithyprelude.Unit)
-
-	FlywheelIterationStatus_EVALUATING = FlywheelIterationStatus.AddMember("EVALUATING", smithyprelude.Unit)
-
-	FlywheelIterationStatus_COMPLETED = FlywheelIterationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	FlywheelIterationStatus_FAILED = FlywheelIterationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	FlywheelIterationStatus_STOP_REQUESTED = FlywheelIterationStatus.AddMember("STOP_REQUESTED", smithyprelude.Unit)
-
-	FlywheelIterationStatus_STOPPED = FlywheelIterationStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	FlywheelModelEvaluationMetrics_AverageF1Score = FlywheelModelEvaluationMetrics.AddMember("AverageF1Score", _Double)
-
-	FlywheelModelEvaluationMetrics_AveragePrecision = FlywheelModelEvaluationMetrics.AddMember("AveragePrecision", _Double)
-
-	FlywheelModelEvaluationMetrics_AverageRecall = FlywheelModelEvaluationMetrics.AddMember("AverageRecall", _Double)
-
-	FlywheelModelEvaluationMetrics_AverageAccuracy = FlywheelModelEvaluationMetrics.AddMember("AverageAccuracy", _Double)
-
-	FlywheelIterationProperties_FlywheelArn = FlywheelIterationProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	FlywheelIterationProperties_FlywheelIterationId = FlywheelIterationProperties.AddMember("FlywheelIterationId", _FlywheelIterationId)
-
-	FlywheelIterationProperties_CreationTime = FlywheelIterationProperties.AddMember("CreationTime", _Timestamp)
-
-	FlywheelIterationProperties_EndTime = FlywheelIterationProperties.AddMember("EndTime", _Timestamp)
-
-	FlywheelIterationProperties_Status = FlywheelIterationProperties.AddMember("Status", FlywheelIterationStatus)
-
-	FlywheelIterationProperties_Message = FlywheelIterationProperties.AddMember("Message", _AnyLengthString)
-
-	FlywheelIterationProperties_EvaluatedModelArn = FlywheelIterationProperties.AddMember("EvaluatedModelArn", _ComprehendModelArn)
-
-	FlywheelIterationProperties_EvaluatedModelMetrics = FlywheelIterationProperties.AddMember("EvaluatedModelMetrics", FlywheelModelEvaluationMetrics)
-
-	FlywheelIterationProperties_TrainedModelArn = FlywheelIterationProperties.AddMember("TrainedModelArn", _ComprehendModelArn)
-
-	FlywheelIterationProperties_TrainedModelMetrics = FlywheelIterationProperties.AddMember("TrainedModelMetrics", FlywheelModelEvaluationMetrics)
-
-	FlywheelIterationProperties_EvaluationManifestS3Prefix = FlywheelIterationProperties.AddMember("EvaluationManifestS3Prefix", _S3Uri)
-
-	_FlywheelIterationPropertiesList_member = _FlywheelIterationPropertiesList.AddMember("member", FlywheelIterationProperties)
-
-	TaskConfig_LanguageCode = TaskConfig.AddMember("LanguageCode", LanguageCode)
-
-	TaskConfig_DocumentClassificationConfig = TaskConfig.AddMember("DocumentClassificationConfig", DocumentClassificationConfig)
-
-	TaskConfig_EntityRecognitionConfig = TaskConfig.AddMember("EntityRecognitionConfig", EntityRecognitionConfig)
-
-	ModelType_DOCUMENT_CLASSIFIER = ModelType.AddMember("DOCUMENT_CLASSIFIER", smithyprelude.Unit)
-
-	ModelType_ENTITY_RECOGNIZER = ModelType.AddMember("ENTITY_RECOGNIZER", smithyprelude.Unit)
-
-	FlywheelProperties_FlywheelArn = FlywheelProperties.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	FlywheelProperties_ActiveModelArn = FlywheelProperties.AddMember("ActiveModelArn", _ComprehendModelArn)
-
-	FlywheelProperties_DataAccessRoleArn = FlywheelProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	FlywheelProperties_TaskConfig = FlywheelProperties.AddMember("TaskConfig", TaskConfig)
-
-	FlywheelProperties_DataLakeS3Uri = FlywheelProperties.AddMember("DataLakeS3Uri", _S3Uri)
-
-	FlywheelProperties_DataSecurityConfig = FlywheelProperties.AddMember("DataSecurityConfig", DataSecurityConfig)
-
-	FlywheelProperties_Status = FlywheelProperties.AddMember("Status", FlywheelStatus)
-
-	FlywheelProperties_ModelType = FlywheelProperties.AddMember("ModelType", ModelType)
-
-	FlywheelProperties_Message = FlywheelProperties.AddMember("Message", _AnyLengthString)
-
-	FlywheelProperties_CreationTime = FlywheelProperties.AddMember("CreationTime", _Timestamp)
-
-	FlywheelProperties_LastModifiedTime = FlywheelProperties.AddMember("LastModifiedTime", _Timestamp)
-
-	FlywheelProperties_LatestFlywheelIteration = FlywheelProperties.AddMember("LatestFlywheelIteration", _FlywheelIterationId)
-
-	FlywheelSummary_FlywheelArn = FlywheelSummary.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	FlywheelSummary_ActiveModelArn = FlywheelSummary.AddMember("ActiveModelArn", _ComprehendModelArn)
-
-	FlywheelSummary_DataLakeS3Uri = FlywheelSummary.AddMember("DataLakeS3Uri", _S3Uri)
-
-	FlywheelSummary_Status = FlywheelSummary.AddMember("Status", FlywheelStatus)
-
-	FlywheelSummary_ModelType = FlywheelSummary.AddMember("ModelType", ModelType)
-
-	FlywheelSummary_Message = FlywheelSummary.AddMember("Message", _AnyLengthString)
-
-	FlywheelSummary_CreationTime = FlywheelSummary.AddMember("CreationTime", _Timestamp)
-
-	FlywheelSummary_LastModifiedTime = FlywheelSummary.AddMember("LastModifiedTime", _Timestamp)
-
-	FlywheelSummary_LatestFlywheelIteration = FlywheelSummary.AddMember("LatestFlywheelIteration", _FlywheelIterationId)
-
-	_FlywheelSummaryList_member = _FlywheelSummaryList.AddMember("member", FlywheelSummary)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	InvalidFilterException_Message = InvalidFilterException.AddMember("Message", _String)
-
-	InvalidRequestDetailReason_DOCUMENT_SIZE_EXCEEDED = InvalidRequestDetailReason.AddMember("DOCUMENT_SIZE_EXCEEDED", smithyprelude.Unit)
-
-	InvalidRequestDetailReason_UNSUPPORTED_DOC_TYPE = InvalidRequestDetailReason.AddMember("UNSUPPORTED_DOC_TYPE", smithyprelude.Unit)
-
-	InvalidRequestDetailReason_PAGE_LIMIT_EXCEEDED = InvalidRequestDetailReason.AddMember("PAGE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	InvalidRequestDetailReason_TEXTRACT_ACCESS_DENIED = InvalidRequestDetailReason.AddMember("TEXTRACT_ACCESS_DENIED", smithyprelude.Unit)
-
-	InvalidRequestDetail_Reason = InvalidRequestDetail.AddMember("Reason", InvalidRequestDetailReason)
-
-	InvalidRequestReason_INVALID_DOCUMENT = InvalidRequestReason.AddMember("INVALID_DOCUMENT", smithyprelude.Unit)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _String)
-
-	InvalidRequestException_Reason = InvalidRequestException.AddMember("Reason", InvalidRequestReason)
-
-	InvalidRequestException_Detail = InvalidRequestException.AddMember("Detail", InvalidRequestDetail)
-
-	JobNotFoundException_Message = JobNotFoundException.AddMember("Message", _String)
-
-	KeyPhrasesDetectionJobFilter_JobName = KeyPhrasesDetectionJobFilter.AddMember("JobName", _JobName)
-
-	KeyPhrasesDetectionJobFilter_JobStatus = KeyPhrasesDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	KeyPhrasesDetectionJobFilter_SubmitTimeBefore = KeyPhrasesDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	KeyPhrasesDetectionJobFilter_SubmitTimeAfter = KeyPhrasesDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	KeyPhrasesDetectionJobProperties_JobId = KeyPhrasesDetectionJobProperties.AddMember("JobId", _JobId)
-
-	KeyPhrasesDetectionJobProperties_JobArn = KeyPhrasesDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	KeyPhrasesDetectionJobProperties_JobName = KeyPhrasesDetectionJobProperties.AddMember("JobName", _JobName)
-
-	KeyPhrasesDetectionJobProperties_JobStatus = KeyPhrasesDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	KeyPhrasesDetectionJobProperties_Message = KeyPhrasesDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	KeyPhrasesDetectionJobProperties_SubmitTime = KeyPhrasesDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	KeyPhrasesDetectionJobProperties_EndTime = KeyPhrasesDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	KeyPhrasesDetectionJobProperties_InputDataConfig = KeyPhrasesDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	KeyPhrasesDetectionJobProperties_OutputDataConfig = KeyPhrasesDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	KeyPhrasesDetectionJobProperties_LanguageCode = KeyPhrasesDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	KeyPhrasesDetectionJobProperties_DataAccessRoleArn = KeyPhrasesDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	KeyPhrasesDetectionJobProperties_VolumeKmsKeyId = KeyPhrasesDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	KeyPhrasesDetectionJobProperties_VpcConfig = KeyPhrasesDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	_KeyPhrasesDetectionJobPropertiesList_member = _KeyPhrasesDetectionJobPropertiesList.AddMember("member", KeyPhrasesDetectionJobProperties)
-
-	KmsKeyValidationException_Message = KmsKeyValidationException.AddMember("Message", _String)
-
-	_ListOfBlocks_member = _ListOfBlocks.AddMember("member", Block)
-
-	_ListOfClasses_member = _ListOfClasses.AddMember("member", DocumentClass)
-
-	_ListOfDetectDominantLanguageResult_member = _ListOfDetectDominantLanguageResult.AddMember("member", BatchDetectDominantLanguageItemResult)
-
-	_ListOfDetectEntitiesResult_member = _ListOfDetectEntitiesResult.AddMember("member", BatchDetectEntitiesItemResult)
-
-	_ListOfDetectKeyPhrasesResult_member = _ListOfDetectKeyPhrasesResult.AddMember("member", BatchDetectKeyPhrasesItemResult)
-
-	_ListOfDetectSentimentResult_member = _ListOfDetectSentimentResult.AddMember("member", BatchDetectSentimentItemResult)
-
-	_ListOfDetectSyntaxResult_member = _ListOfDetectSyntaxResult.AddMember("member", BatchDetectSyntaxItemResult)
-
-	_ListOfDetectTargetedSentimentResult_member = _ListOfDetectTargetedSentimentResult.AddMember("member", BatchDetectTargetedSentimentItemResult)
-
-	_ListOfDocumentType_member = _ListOfDocumentType.AddMember("member", DocumentTypeListItem)
-
-	_ListOfEntityLabels_member = _ListOfEntityLabels.AddMember("member", EntityLabel)
-
-	_ListOfErrors_member = _ListOfErrors.AddMember("member", ErrorsListItem)
-
-	_ListOfLabels_member = _ListOfLabels.AddMember("member", DocumentLabel)
-
-	PiiEntity_Score = PiiEntity.AddMember("Score", _Float)
-
-	PiiEntity_Type = PiiEntity.AddMember("Type", PiiEntityType)
-
-	PiiEntity_BeginOffset = PiiEntity.AddMember("BeginOffset", _Integer)
-
-	PiiEntity_EndOffset = PiiEntity.AddMember("EndOffset", _Integer)
-
-	_ListOfPiiEntities_member = _ListOfPiiEntities.AddMember("member", PiiEntity)
-
-	_ListOfPiiEntityTypes_member = _ListOfPiiEntityTypes.AddMember("member", PiiEntityType)
-
-	TextSegment_Text = TextSegment.AddMember("Text", _CustomerInputString)
-
-	_ListOfTextSegments_member = _ListOfTextSegments.AddMember("member", TextSegment)
-
-	ToxicContentType_GRAPHIC = ToxicContentType.AddMember("GRAPHIC", smithyprelude.Unit)
-
-	ToxicContentType_HARASSMENT_OR_ABUSE = ToxicContentType.AddMember("HARASSMENT_OR_ABUSE", smithyprelude.Unit)
-
-	ToxicContentType_HATE_SPEECH = ToxicContentType.AddMember("HATE_SPEECH", smithyprelude.Unit)
-
-	ToxicContentType_INSULT = ToxicContentType.AddMember("INSULT", smithyprelude.Unit)
-
-	ToxicContentType_PROFANITY = ToxicContentType.AddMember("PROFANITY", smithyprelude.Unit)
-
-	ToxicContentType_SEXUAL = ToxicContentType.AddMember("SEXUAL", smithyprelude.Unit)
-
-	ToxicContentType_VIOLENCE_OR_THREAT = ToxicContentType.AddMember("VIOLENCE_OR_THREAT", smithyprelude.Unit)
-
-	ToxicContent_Name = ToxicContent.AddMember("Name", ToxicContentType)
-
-	ToxicContent_Score = ToxicContent.AddMember("Score", _Float)
-
-	_ListOfToxicContent_member = _ListOfToxicContent.AddMember("member", ToxicContent)
-
-	ToxicLabels_Labels = ToxicLabels.AddMember("Labels", _ListOfToxicContent)
-
-	ToxicLabels_Toxicity = ToxicLabels.AddMember("Toxicity", _Float)
-
-	_ListOfToxicLabels_member = _ListOfToxicLabels.AddMember("member", ToxicLabels)
-
-	PageBasedWarningCode_INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL = PageBasedWarningCode.AddMember("INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL", smithyprelude.Unit)
-
-	PageBasedWarningCode_INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL = PageBasedWarningCode.AddMember("INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL", smithyprelude.Unit)
-
-	WarningsListItem_Page = WarningsListItem.AddMember("Page", _Integer)
-
-	WarningsListItem_WarnCode = WarningsListItem.AddMember("WarnCode", PageBasedWarningCode)
-
-	WarningsListItem_WarnMessage = WarningsListItem.AddMember("WarnMessage", _String)
-
-	_ListOfWarnings_member = _ListOfWarnings.AddMember("member", WarningsListItem)
-
-	PiiEntitiesDetectionJobFilter_JobName = PiiEntitiesDetectionJobFilter.AddMember("JobName", _JobName)
-
-	PiiEntitiesDetectionJobFilter_JobStatus = PiiEntitiesDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	PiiEntitiesDetectionJobFilter_SubmitTimeBefore = PiiEntitiesDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	PiiEntitiesDetectionJobFilter_SubmitTimeAfter = PiiEntitiesDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	PiiOutputDataConfig_S3Uri = PiiOutputDataConfig.AddMember("S3Uri", _S3Uri)
-
-	PiiOutputDataConfig_KmsKeyId = PiiOutputDataConfig.AddMember("KmsKeyId", _KmsKeyId)
-
-	PiiEntitiesDetectionMaskMode_MASK = PiiEntitiesDetectionMaskMode.AddMember("MASK", smithyprelude.Unit)
-
-	PiiEntitiesDetectionMaskMode_REPLACE_WITH_PII_ENTITY_TYPE = PiiEntitiesDetectionMaskMode.AddMember("REPLACE_WITH_PII_ENTITY_TYPE", smithyprelude.Unit)
-
-	RedactionConfig_PiiEntityTypes = RedactionConfig.AddMember("PiiEntityTypes", _ListOfPiiEntityTypes)
-
-	RedactionConfig_MaskMode = RedactionConfig.AddMember("MaskMode", PiiEntitiesDetectionMaskMode)
-
-	RedactionConfig_MaskCharacter = RedactionConfig.AddMember("MaskCharacter", _MaskCharacter)
-
-	PiiEntitiesDetectionMode_ONLY_REDACTION = PiiEntitiesDetectionMode.AddMember("ONLY_REDACTION", smithyprelude.Unit)
-
-	PiiEntitiesDetectionMode_ONLY_OFFSETS = PiiEntitiesDetectionMode.AddMember("ONLY_OFFSETS", smithyprelude.Unit)
-
-	PiiEntitiesDetectionJobProperties_JobId = PiiEntitiesDetectionJobProperties.AddMember("JobId", _JobId)
-
-	PiiEntitiesDetectionJobProperties_JobArn = PiiEntitiesDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	PiiEntitiesDetectionJobProperties_JobName = PiiEntitiesDetectionJobProperties.AddMember("JobName", _JobName)
-
-	PiiEntitiesDetectionJobProperties_JobStatus = PiiEntitiesDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	PiiEntitiesDetectionJobProperties_Message = PiiEntitiesDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	PiiEntitiesDetectionJobProperties_SubmitTime = PiiEntitiesDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	PiiEntitiesDetectionJobProperties_EndTime = PiiEntitiesDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	PiiEntitiesDetectionJobProperties_InputDataConfig = PiiEntitiesDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	PiiEntitiesDetectionJobProperties_OutputDataConfig = PiiEntitiesDetectionJobProperties.AddMember("OutputDataConfig", PiiOutputDataConfig)
-
-	PiiEntitiesDetectionJobProperties_RedactionConfig = PiiEntitiesDetectionJobProperties.AddMember("RedactionConfig", RedactionConfig)
-
-	PiiEntitiesDetectionJobProperties_LanguageCode = PiiEntitiesDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	PiiEntitiesDetectionJobProperties_DataAccessRoleArn = PiiEntitiesDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	PiiEntitiesDetectionJobProperties_Mode = PiiEntitiesDetectionJobProperties.AddMember("Mode", PiiEntitiesDetectionMode)
-
-	_PiiEntitiesDetectionJobPropertiesList_member = _PiiEntitiesDetectionJobPropertiesList.AddMember("member", PiiEntitiesDetectionJobProperties)
-
-	ResourceInUseException_Message = ResourceInUseException.AddMember("Message", _String)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceUnavailableException_Message = ResourceUnavailableException.AddMember("Message", _String)
-
-	SentimentDetectionJobFilter_JobName = SentimentDetectionJobFilter.AddMember("JobName", _JobName)
-
-	SentimentDetectionJobFilter_JobStatus = SentimentDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	SentimentDetectionJobFilter_SubmitTimeBefore = SentimentDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	SentimentDetectionJobFilter_SubmitTimeAfter = SentimentDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	SentimentDetectionJobProperties_JobId = SentimentDetectionJobProperties.AddMember("JobId", _JobId)
-
-	SentimentDetectionJobProperties_JobArn = SentimentDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	SentimentDetectionJobProperties_JobName = SentimentDetectionJobProperties.AddMember("JobName", _JobName)
-
-	SentimentDetectionJobProperties_JobStatus = SentimentDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	SentimentDetectionJobProperties_Message = SentimentDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	SentimentDetectionJobProperties_SubmitTime = SentimentDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	SentimentDetectionJobProperties_EndTime = SentimentDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	SentimentDetectionJobProperties_InputDataConfig = SentimentDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	SentimentDetectionJobProperties_OutputDataConfig = SentimentDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	SentimentDetectionJobProperties_LanguageCode = SentimentDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	SentimentDetectionJobProperties_DataAccessRoleArn = SentimentDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	SentimentDetectionJobProperties_VolumeKmsKeyId = SentimentDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	SentimentDetectionJobProperties_VpcConfig = SentimentDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	_SentimentDetectionJobPropertiesList_member = _SentimentDetectionJobPropertiesList.AddMember("member", SentimentDetectionJobProperties)
-
-	SyntaxLanguageCode_EN = SyntaxLanguageCode.AddMember("EN", smithyprelude.Unit)
-
-	SyntaxLanguageCode_ES = SyntaxLanguageCode.AddMember("ES", smithyprelude.Unit)
-
-	SyntaxLanguageCode_FR = SyntaxLanguageCode.AddMember("FR", smithyprelude.Unit)
-
-	SyntaxLanguageCode_DE = SyntaxLanguageCode.AddMember("DE", smithyprelude.Unit)
-
-	SyntaxLanguageCode_IT = SyntaxLanguageCode.AddMember("IT", smithyprelude.Unit)
-
-	SyntaxLanguageCode_PT = SyntaxLanguageCode.AddMember("PT", smithyprelude.Unit)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TargetedSentimentDetectionJobFilter_JobName = TargetedSentimentDetectionJobFilter.AddMember("JobName", _JobName)
-
-	TargetedSentimentDetectionJobFilter_JobStatus = TargetedSentimentDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	TargetedSentimentDetectionJobFilter_SubmitTimeBefore = TargetedSentimentDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	TargetedSentimentDetectionJobFilter_SubmitTimeAfter = TargetedSentimentDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	TargetedSentimentDetectionJobProperties_JobId = TargetedSentimentDetectionJobProperties.AddMember("JobId", _JobId)
-
-	TargetedSentimentDetectionJobProperties_JobArn = TargetedSentimentDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	TargetedSentimentDetectionJobProperties_JobName = TargetedSentimentDetectionJobProperties.AddMember("JobName", _JobName)
-
-	TargetedSentimentDetectionJobProperties_JobStatus = TargetedSentimentDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	TargetedSentimentDetectionJobProperties_Message = TargetedSentimentDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	TargetedSentimentDetectionJobProperties_SubmitTime = TargetedSentimentDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	TargetedSentimentDetectionJobProperties_EndTime = TargetedSentimentDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	TargetedSentimentDetectionJobProperties_InputDataConfig = TargetedSentimentDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	TargetedSentimentDetectionJobProperties_OutputDataConfig = TargetedSentimentDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	TargetedSentimentDetectionJobProperties_LanguageCode = TargetedSentimentDetectionJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	TargetedSentimentDetectionJobProperties_DataAccessRoleArn = TargetedSentimentDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	TargetedSentimentDetectionJobProperties_VolumeKmsKeyId = TargetedSentimentDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	TargetedSentimentDetectionJobProperties_VpcConfig = TargetedSentimentDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	_TargetedSentimentDetectionJobPropertiesList_member = _TargetedSentimentDetectionJobPropertiesList.AddMember("member", TargetedSentimentDetectionJobProperties)
-
-	TextSizeLimitExceededException_Message = TextSizeLimitExceededException.AddMember("Message", _String)
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", _String)
-
-	TooManyTagKeysException_Message = TooManyTagKeysException.AddMember("Message", _String)
-
-	TooManyTagsException_Message = TooManyTagsException.AddMember("Message", _String)
-
-	TopicsDetectionJobFilter_JobName = TopicsDetectionJobFilter.AddMember("JobName", _JobName)
-
-	TopicsDetectionJobFilter_JobStatus = TopicsDetectionJobFilter.AddMember("JobStatus", JobStatus)
-
-	TopicsDetectionJobFilter_SubmitTimeBefore = TopicsDetectionJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	TopicsDetectionJobFilter_SubmitTimeAfter = TopicsDetectionJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	TopicsDetectionJobProperties_JobId = TopicsDetectionJobProperties.AddMember("JobId", _JobId)
-
-	TopicsDetectionJobProperties_JobArn = TopicsDetectionJobProperties.AddMember("JobArn", _ComprehendArn)
-
-	TopicsDetectionJobProperties_JobName = TopicsDetectionJobProperties.AddMember("JobName", _JobName)
-
-	TopicsDetectionJobProperties_JobStatus = TopicsDetectionJobProperties.AddMember("JobStatus", JobStatus)
-
-	TopicsDetectionJobProperties_Message = TopicsDetectionJobProperties.AddMember("Message", _AnyLengthString)
-
-	TopicsDetectionJobProperties_SubmitTime = TopicsDetectionJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	TopicsDetectionJobProperties_EndTime = TopicsDetectionJobProperties.AddMember("EndTime", _Timestamp)
-
-	TopicsDetectionJobProperties_InputDataConfig = TopicsDetectionJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	TopicsDetectionJobProperties_OutputDataConfig = TopicsDetectionJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	TopicsDetectionJobProperties_NumberOfTopics = TopicsDetectionJobProperties.AddMember("NumberOfTopics", _Integer)
-
-	TopicsDetectionJobProperties_DataAccessRoleArn = TopicsDetectionJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	TopicsDetectionJobProperties_VolumeKmsKeyId = TopicsDetectionJobProperties.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	TopicsDetectionJobProperties_VpcConfig = TopicsDetectionJobProperties.AddMember("VpcConfig", VpcConfig)
-
-	_TopicsDetectionJobPropertiesList_member = _TopicsDetectionJobPropertiesList.AddMember("member", TopicsDetectionJobProperties)
-
-	UnsupportedLanguageException_Message = UnsupportedLanguageException.AddMember("Message", _String)
-
-	UpdateDataSecurityConfig_ModelKmsKeyId = UpdateDataSecurityConfig.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	UpdateDataSecurityConfig_VolumeKmsKeyId = UpdateDataSecurityConfig.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	UpdateDataSecurityConfig_VpcConfig = UpdateDataSecurityConfig.AddMember("VpcConfig", VpcConfig)
-
-	BatchDetectDominantLanguageRequest_TextList = BatchDetectDominantLanguageRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectDominantLanguageResponse_ResultList = BatchDetectDominantLanguageResponse.AddMember("ResultList", _ListOfDetectDominantLanguageResult)
-
-	BatchDetectDominantLanguageResponse_ErrorList = BatchDetectDominantLanguageResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	BatchDetectEntitiesRequest_TextList = BatchDetectEntitiesRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectEntitiesRequest_LanguageCode = BatchDetectEntitiesRequest.AddMember("LanguageCode", LanguageCode)
-
-	BatchDetectEntitiesResponse_ResultList = BatchDetectEntitiesResponse.AddMember("ResultList", _ListOfDetectEntitiesResult)
-
-	BatchDetectEntitiesResponse_ErrorList = BatchDetectEntitiesResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	BatchDetectKeyPhrasesRequest_TextList = BatchDetectKeyPhrasesRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectKeyPhrasesRequest_LanguageCode = BatchDetectKeyPhrasesRequest.AddMember("LanguageCode", LanguageCode)
-
-	BatchDetectKeyPhrasesResponse_ResultList = BatchDetectKeyPhrasesResponse.AddMember("ResultList", _ListOfDetectKeyPhrasesResult)
-
-	BatchDetectKeyPhrasesResponse_ErrorList = BatchDetectKeyPhrasesResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	BatchDetectSentimentRequest_TextList = BatchDetectSentimentRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectSentimentRequest_LanguageCode = BatchDetectSentimentRequest.AddMember("LanguageCode", LanguageCode)
-
-	BatchDetectSentimentResponse_ResultList = BatchDetectSentimentResponse.AddMember("ResultList", _ListOfDetectSentimentResult)
-
-	BatchDetectSentimentResponse_ErrorList = BatchDetectSentimentResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	BatchDetectSyntaxRequest_TextList = BatchDetectSyntaxRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectSyntaxRequest_LanguageCode = BatchDetectSyntaxRequest.AddMember("LanguageCode", SyntaxLanguageCode)
-
-	BatchDetectSyntaxResponse_ResultList = BatchDetectSyntaxResponse.AddMember("ResultList", _ListOfDetectSyntaxResult)
-
-	BatchDetectSyntaxResponse_ErrorList = BatchDetectSyntaxResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	BatchDetectTargetedSentimentRequest_TextList = BatchDetectTargetedSentimentRequest.AddMember("TextList", _CustomerInputStringList)
-
-	BatchDetectTargetedSentimentRequest_LanguageCode = BatchDetectTargetedSentimentRequest.AddMember("LanguageCode", LanguageCode)
-
-	BatchDetectTargetedSentimentResponse_ResultList = BatchDetectTargetedSentimentResponse.AddMember("ResultList", _ListOfDetectTargetedSentimentResult)
-
-	BatchDetectTargetedSentimentResponse_ErrorList = BatchDetectTargetedSentimentResponse.AddMember("ErrorList", _BatchItemErrorList)
-
-	ClassifyDocumentRequest_Text = ClassifyDocumentRequest.AddMember("Text", _CustomerInputString)
-
-	ClassifyDocumentRequest_EndpointArn = ClassifyDocumentRequest.AddMember("EndpointArn", _DocumentClassifierEndpointArn)
-
-	ClassifyDocumentRequest_Bytes = ClassifyDocumentRequest.AddMember("Bytes", _SemiStructuredDocumentBlob)
-
-	ClassifyDocumentRequest_DocumentReaderConfig = ClassifyDocumentRequest.AddMember("DocumentReaderConfig", DocumentReaderConfig)
-
-	ClassifyDocumentResponse_Classes = ClassifyDocumentResponse.AddMember("Classes", _ListOfClasses)
-
-	ClassifyDocumentResponse_Labels = ClassifyDocumentResponse.AddMember("Labels", _ListOfLabels)
-
-	ClassifyDocumentResponse_DocumentMetadata = ClassifyDocumentResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	ClassifyDocumentResponse_DocumentType = ClassifyDocumentResponse.AddMember("DocumentType", _ListOfDocumentType)
-
-	ClassifyDocumentResponse_Errors = ClassifyDocumentResponse.AddMember("Errors", _ListOfErrors)
-
-	ClassifyDocumentResponse_Warnings = ClassifyDocumentResponse.AddMember("Warnings", _ListOfWarnings)
-
-	ContainsPiiEntitiesRequest_Text = ContainsPiiEntitiesRequest.AddMember("Text", _String)
-
-	ContainsPiiEntitiesRequest_LanguageCode = ContainsPiiEntitiesRequest.AddMember("LanguageCode", LanguageCode)
-
-	ContainsPiiEntitiesResponse_Labels = ContainsPiiEntitiesResponse.AddMember("Labels", _ListOfEntityLabels)
-
-	CreateDatasetRequest_FlywheelArn = CreateDatasetRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	CreateDatasetRequest_DatasetName = CreateDatasetRequest.AddMember("DatasetName", _ComprehendArnName)
-
-	CreateDatasetRequest_DatasetType = CreateDatasetRequest.AddMember("DatasetType", DatasetType)
-
-	CreateDatasetRequest_Description = CreateDatasetRequest.AddMember("Description", _Description)
-
-	CreateDatasetRequest_InputDataConfig = CreateDatasetRequest.AddMember("InputDataConfig", DatasetInputDataConfig)
-
-	CreateDatasetRequest_ClientRequestToken = CreateDatasetRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateDatasetRequest_Tags = CreateDatasetRequest.AddMember("Tags", _TagList)
-
-	CreateDatasetResponse_DatasetArn = CreateDatasetResponse.AddMember("DatasetArn", _ComprehendDatasetArn)
-
-	CreateDocumentClassifierRequest_DocumentClassifierName = CreateDocumentClassifierRequest.AddMember("DocumentClassifierName", _ComprehendArnName)
-
-	CreateDocumentClassifierRequest_VersionName = CreateDocumentClassifierRequest.AddMember("VersionName", _VersionName)
-
-	CreateDocumentClassifierRequest_DataAccessRoleArn = CreateDocumentClassifierRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	CreateDocumentClassifierRequest_Tags = CreateDocumentClassifierRequest.AddMember("Tags", _TagList)
-
-	CreateDocumentClassifierRequest_InputDataConfig = CreateDocumentClassifierRequest.AddMember("InputDataConfig", DocumentClassifierInputDataConfig)
-
-	CreateDocumentClassifierRequest_OutputDataConfig = CreateDocumentClassifierRequest.AddMember("OutputDataConfig", DocumentClassifierOutputDataConfig)
-
-	CreateDocumentClassifierRequest_ClientRequestToken = CreateDocumentClassifierRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateDocumentClassifierRequest_LanguageCode = CreateDocumentClassifierRequest.AddMember("LanguageCode", LanguageCode)
-
-	CreateDocumentClassifierRequest_VolumeKmsKeyId = CreateDocumentClassifierRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	CreateDocumentClassifierRequest_VpcConfig = CreateDocumentClassifierRequest.AddMember("VpcConfig", VpcConfig)
-
-	CreateDocumentClassifierRequest_Mode = CreateDocumentClassifierRequest.AddMember("Mode", DocumentClassifierMode)
-
-	CreateDocumentClassifierRequest_ModelKmsKeyId = CreateDocumentClassifierRequest.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	CreateDocumentClassifierRequest_ModelPolicy = CreateDocumentClassifierRequest.AddMember("ModelPolicy", _Policy)
-
-	CreateDocumentClassifierResponse_DocumentClassifierArn = CreateDocumentClassifierResponse.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	CreateEndpointRequest_EndpointName = CreateEndpointRequest.AddMember("EndpointName", _ComprehendEndpointName)
-
-	CreateEndpointRequest_ModelArn = CreateEndpointRequest.AddMember("ModelArn", _ComprehendModelArn)
-
-	CreateEndpointRequest_DesiredInferenceUnits = CreateEndpointRequest.AddMember("DesiredInferenceUnits", _InferenceUnitsInteger)
-
-	CreateEndpointRequest_ClientRequestToken = CreateEndpointRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateEndpointRequest_Tags = CreateEndpointRequest.AddMember("Tags", _TagList)
-
-	CreateEndpointRequest_DataAccessRoleArn = CreateEndpointRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	CreateEndpointRequest_FlywheelArn = CreateEndpointRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	CreateEndpointResponse_EndpointArn = CreateEndpointResponse.AddMember("EndpointArn", _ComprehendEndpointArn)
-
-	CreateEndpointResponse_ModelArn = CreateEndpointResponse.AddMember("ModelArn", _ComprehendModelArn)
-
-	CreateEntityRecognizerRequest_RecognizerName = CreateEntityRecognizerRequest.AddMember("RecognizerName", _ComprehendArnName)
-
-	CreateEntityRecognizerRequest_VersionName = CreateEntityRecognizerRequest.AddMember("VersionName", _VersionName)
-
-	CreateEntityRecognizerRequest_DataAccessRoleArn = CreateEntityRecognizerRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	CreateEntityRecognizerRequest_Tags = CreateEntityRecognizerRequest.AddMember("Tags", _TagList)
-
-	CreateEntityRecognizerRequest_InputDataConfig = CreateEntityRecognizerRequest.AddMember("InputDataConfig", EntityRecognizerInputDataConfig)
-
-	CreateEntityRecognizerRequest_ClientRequestToken = CreateEntityRecognizerRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateEntityRecognizerRequest_LanguageCode = CreateEntityRecognizerRequest.AddMember("LanguageCode", LanguageCode)
-
-	CreateEntityRecognizerRequest_VolumeKmsKeyId = CreateEntityRecognizerRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	CreateEntityRecognizerRequest_VpcConfig = CreateEntityRecognizerRequest.AddMember("VpcConfig", VpcConfig)
-
-	CreateEntityRecognizerRequest_ModelKmsKeyId = CreateEntityRecognizerRequest.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	CreateEntityRecognizerRequest_ModelPolicy = CreateEntityRecognizerRequest.AddMember("ModelPolicy", _Policy)
-
-	CreateEntityRecognizerResponse_EntityRecognizerArn = CreateEntityRecognizerResponse.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	CreateFlywheelRequest_FlywheelName = CreateFlywheelRequest.AddMember("FlywheelName", _ComprehendArnName)
-
-	CreateFlywheelRequest_ActiveModelArn = CreateFlywheelRequest.AddMember("ActiveModelArn", _ComprehendModelArn)
-
-	CreateFlywheelRequest_DataAccessRoleArn = CreateFlywheelRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	CreateFlywheelRequest_TaskConfig = CreateFlywheelRequest.AddMember("TaskConfig", TaskConfig)
-
-	CreateFlywheelRequest_ModelType = CreateFlywheelRequest.AddMember("ModelType", ModelType)
-
-	CreateFlywheelRequest_DataLakeS3Uri = CreateFlywheelRequest.AddMember("DataLakeS3Uri", _FlywheelS3Uri)
-
-	CreateFlywheelRequest_DataSecurityConfig = CreateFlywheelRequest.AddMember("DataSecurityConfig", DataSecurityConfig)
-
-	CreateFlywheelRequest_ClientRequestToken = CreateFlywheelRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateFlywheelRequest_Tags = CreateFlywheelRequest.AddMember("Tags", _TagList)
-
-	CreateFlywheelResponse_FlywheelArn = CreateFlywheelResponse.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	CreateFlywheelResponse_ActiveModelArn = CreateFlywheelResponse.AddMember("ActiveModelArn", _ComprehendModelArn)
-
-	DeleteDocumentClassifierRequest_DocumentClassifierArn = DeleteDocumentClassifierRequest.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	DeleteEndpointRequest_EndpointArn = DeleteEndpointRequest.AddMember("EndpointArn", _ComprehendEndpointArn)
-
-	DeleteEntityRecognizerRequest_EntityRecognizerArn = DeleteEntityRecognizerRequest.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	DeleteFlywheelRequest_FlywheelArn = DeleteFlywheelRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	DeleteResourcePolicyRequest_ResourceArn = DeleteResourcePolicyRequest.AddMember("ResourceArn", _ComprehendModelArn)
-
-	DeleteResourcePolicyRequest_PolicyRevisionId = DeleteResourcePolicyRequest.AddMember("PolicyRevisionId", _PolicyRevisionId)
-
-	DescribeDatasetRequest_DatasetArn = DescribeDatasetRequest.AddMember("DatasetArn", _ComprehendDatasetArn)
-
-	DescribeDatasetResponse_DatasetProperties = DescribeDatasetResponse.AddMember("DatasetProperties", DatasetProperties)
-
-	DescribeDocumentClassificationJobRequest_JobId = DescribeDocumentClassificationJobRequest.AddMember("JobId", _JobId)
-
-	DescribeDocumentClassificationJobResponse_DocumentClassificationJobProperties = DescribeDocumentClassificationJobResponse.AddMember("DocumentClassificationJobProperties", DocumentClassificationJobProperties)
-
-	DescribeDocumentClassifierRequest_DocumentClassifierArn = DescribeDocumentClassifierRequest.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	DescribeDocumentClassifierResponse_DocumentClassifierProperties = DescribeDocumentClassifierResponse.AddMember("DocumentClassifierProperties", DocumentClassifierProperties)
-
-	DescribeDominantLanguageDetectionJobRequest_JobId = DescribeDominantLanguageDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeDominantLanguageDetectionJobResponse_DominantLanguageDetectionJobProperties = DescribeDominantLanguageDetectionJobResponse.AddMember("DominantLanguageDetectionJobProperties", DominantLanguageDetectionJobProperties)
-
-	DescribeEndpointRequest_EndpointArn = DescribeEndpointRequest.AddMember("EndpointArn", _ComprehendEndpointArn)
-
-	DescribeEndpointResponse_EndpointProperties = DescribeEndpointResponse.AddMember("EndpointProperties", EndpointProperties)
-
-	DescribeEntitiesDetectionJobRequest_JobId = DescribeEntitiesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeEntitiesDetectionJobResponse_EntitiesDetectionJobProperties = DescribeEntitiesDetectionJobResponse.AddMember("EntitiesDetectionJobProperties", EntitiesDetectionJobProperties)
-
-	DescribeEntityRecognizerRequest_EntityRecognizerArn = DescribeEntityRecognizerRequest.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	DescribeEntityRecognizerResponse_EntityRecognizerProperties = DescribeEntityRecognizerResponse.AddMember("EntityRecognizerProperties", EntityRecognizerProperties)
-
-	DescribeEventsDetectionJobRequest_JobId = DescribeEventsDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeEventsDetectionJobResponse_EventsDetectionJobProperties = DescribeEventsDetectionJobResponse.AddMember("EventsDetectionJobProperties", EventsDetectionJobProperties)
-
-	DescribeFlywheelRequest_FlywheelArn = DescribeFlywheelRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	DescribeFlywheelIterationRequest_FlywheelArn = DescribeFlywheelIterationRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	DescribeFlywheelIterationRequest_FlywheelIterationId = DescribeFlywheelIterationRequest.AddMember("FlywheelIterationId", _FlywheelIterationId)
-
-	DescribeFlywheelIterationResponse_FlywheelIterationProperties = DescribeFlywheelIterationResponse.AddMember("FlywheelIterationProperties", FlywheelIterationProperties)
-
-	DescribeFlywheelResponse_FlywheelProperties = DescribeFlywheelResponse.AddMember("FlywheelProperties", FlywheelProperties)
-
-	DescribeKeyPhrasesDetectionJobRequest_JobId = DescribeKeyPhrasesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeKeyPhrasesDetectionJobResponse_KeyPhrasesDetectionJobProperties = DescribeKeyPhrasesDetectionJobResponse.AddMember("KeyPhrasesDetectionJobProperties", KeyPhrasesDetectionJobProperties)
-
-	DescribePiiEntitiesDetectionJobRequest_JobId = DescribePiiEntitiesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribePiiEntitiesDetectionJobResponse_PiiEntitiesDetectionJobProperties = DescribePiiEntitiesDetectionJobResponse.AddMember("PiiEntitiesDetectionJobProperties", PiiEntitiesDetectionJobProperties)
-
-	DescribeResourcePolicyRequest_ResourceArn = DescribeResourcePolicyRequest.AddMember("ResourceArn", _ComprehendModelArn)
-
-	DescribeResourcePolicyResponse_ResourcePolicy = DescribeResourcePolicyResponse.AddMember("ResourcePolicy", _Policy)
-
-	DescribeResourcePolicyResponse_CreationTime = DescribeResourcePolicyResponse.AddMember("CreationTime", _Timestamp)
-
-	DescribeResourcePolicyResponse_LastModifiedTime = DescribeResourcePolicyResponse.AddMember("LastModifiedTime", _Timestamp)
-
-	DescribeResourcePolicyResponse_PolicyRevisionId = DescribeResourcePolicyResponse.AddMember("PolicyRevisionId", _PolicyRevisionId)
-
-	DescribeSentimentDetectionJobRequest_JobId = DescribeSentimentDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeSentimentDetectionJobResponse_SentimentDetectionJobProperties = DescribeSentimentDetectionJobResponse.AddMember("SentimentDetectionJobProperties", SentimentDetectionJobProperties)
-
-	DescribeTargetedSentimentDetectionJobRequest_JobId = DescribeTargetedSentimentDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeTargetedSentimentDetectionJobResponse_TargetedSentimentDetectionJobProperties = DescribeTargetedSentimentDetectionJobResponse.AddMember("TargetedSentimentDetectionJobProperties", TargetedSentimentDetectionJobProperties)
-
-	DescribeTopicsDetectionJobRequest_JobId = DescribeTopicsDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribeTopicsDetectionJobResponse_TopicsDetectionJobProperties = DescribeTopicsDetectionJobResponse.AddMember("TopicsDetectionJobProperties", TopicsDetectionJobProperties)
-
-	DetectDominantLanguageRequest_Text = DetectDominantLanguageRequest.AddMember("Text", _CustomerInputString)
-
-	DetectDominantLanguageResponse_Languages = DetectDominantLanguageResponse.AddMember("Languages", _ListOfDominantLanguages)
-
-	DetectEntitiesRequest_Text = DetectEntitiesRequest.AddMember("Text", _CustomerInputString)
-
-	DetectEntitiesRequest_LanguageCode = DetectEntitiesRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectEntitiesRequest_EndpointArn = DetectEntitiesRequest.AddMember("EndpointArn", _EntityRecognizerEndpointArn)
-
-	DetectEntitiesRequest_Bytes = DetectEntitiesRequest.AddMember("Bytes", _SemiStructuredDocumentBlob)
-
-	DetectEntitiesRequest_DocumentReaderConfig = DetectEntitiesRequest.AddMember("DocumentReaderConfig", DocumentReaderConfig)
-
-	DetectEntitiesResponse_Entities = DetectEntitiesResponse.AddMember("Entities", _ListOfEntities)
-
-	DetectEntitiesResponse_DocumentMetadata = DetectEntitiesResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	DetectEntitiesResponse_DocumentType = DetectEntitiesResponse.AddMember("DocumentType", _ListOfDocumentType)
-
-	DetectEntitiesResponse_Blocks = DetectEntitiesResponse.AddMember("Blocks", _ListOfBlocks)
-
-	DetectEntitiesResponse_Errors = DetectEntitiesResponse.AddMember("Errors", _ListOfErrors)
-
-	DetectKeyPhrasesRequest_Text = DetectKeyPhrasesRequest.AddMember("Text", _CustomerInputString)
-
-	DetectKeyPhrasesRequest_LanguageCode = DetectKeyPhrasesRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectKeyPhrasesResponse_KeyPhrases = DetectKeyPhrasesResponse.AddMember("KeyPhrases", _ListOfKeyPhrases)
-
-	DetectPiiEntitiesRequest_Text = DetectPiiEntitiesRequest.AddMember("Text", _String)
-
-	DetectPiiEntitiesRequest_LanguageCode = DetectPiiEntitiesRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectPiiEntitiesResponse_Entities = DetectPiiEntitiesResponse.AddMember("Entities", _ListOfPiiEntities)
-
-	DetectSentimentRequest_Text = DetectSentimentRequest.AddMember("Text", _CustomerInputString)
-
-	DetectSentimentRequest_LanguageCode = DetectSentimentRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectSentimentResponse_Sentiment = DetectSentimentResponse.AddMember("Sentiment", SentimentType)
-
-	DetectSentimentResponse_SentimentScore = DetectSentimentResponse.AddMember("SentimentScore", SentimentScore)
-
-	DetectSyntaxRequest_Text = DetectSyntaxRequest.AddMember("Text", _CustomerInputString)
-
-	DetectSyntaxRequest_LanguageCode = DetectSyntaxRequest.AddMember("LanguageCode", SyntaxLanguageCode)
-
-	DetectSyntaxResponse_SyntaxTokens = DetectSyntaxResponse.AddMember("SyntaxTokens", _ListOfSyntaxTokens)
-
-	DetectTargetedSentimentRequest_Text = DetectTargetedSentimentRequest.AddMember("Text", _CustomerInputString)
-
-	DetectTargetedSentimentRequest_LanguageCode = DetectTargetedSentimentRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectTargetedSentimentResponse_Entities = DetectTargetedSentimentResponse.AddMember("Entities", _ListOfTargetedSentimentEntities)
-
-	DetectToxicContentRequest_TextSegments = DetectToxicContentRequest.AddMember("TextSegments", _ListOfTextSegments)
-
-	DetectToxicContentRequest_LanguageCode = DetectToxicContentRequest.AddMember("LanguageCode", LanguageCode)
-
-	DetectToxicContentResponse_ResultList = DetectToxicContentResponse.AddMember("ResultList", _ListOfToxicLabels)
-
-	ImportModelRequest_SourceModelArn = ImportModelRequest.AddMember("SourceModelArn", _ComprehendModelArn)
-
-	ImportModelRequest_ModelName = ImportModelRequest.AddMember("ModelName", _ComprehendArnName)
-
-	ImportModelRequest_VersionName = ImportModelRequest.AddMember("VersionName", _VersionName)
-
-	ImportModelRequest_ModelKmsKeyId = ImportModelRequest.AddMember("ModelKmsKeyId", _KmsKeyId)
-
-	ImportModelRequest_DataAccessRoleArn = ImportModelRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	ImportModelRequest_Tags = ImportModelRequest.AddMember("Tags", _TagList)
-
-	ImportModelResponse_ModelArn = ImportModelResponse.AddMember("ModelArn", _ComprehendModelArn)
-
-	ListDatasetsRequest_FlywheelArn = ListDatasetsRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	ListDatasetsRequest_Filter = ListDatasetsRequest.AddMember("Filter", DatasetFilter)
-
-	ListDatasetsRequest_NextToken = ListDatasetsRequest.AddMember("NextToken", _String)
-
-	ListDatasetsRequest_MaxResults = ListDatasetsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListDatasetsResponse_DatasetPropertiesList = ListDatasetsResponse.AddMember("DatasetPropertiesList", _DatasetPropertiesList)
-
-	ListDatasetsResponse_NextToken = ListDatasetsResponse.AddMember("NextToken", _String)
-
-	ListDocumentClassificationJobsRequest_Filter = ListDocumentClassificationJobsRequest.AddMember("Filter", DocumentClassificationJobFilter)
-
-	ListDocumentClassificationJobsRequest_NextToken = ListDocumentClassificationJobsRequest.AddMember("NextToken", _String)
-
-	ListDocumentClassificationJobsRequest_MaxResults = ListDocumentClassificationJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListDocumentClassificationJobsResponse_DocumentClassificationJobPropertiesList = ListDocumentClassificationJobsResponse.AddMember("DocumentClassificationJobPropertiesList", _DocumentClassificationJobPropertiesList)
-
-	ListDocumentClassificationJobsResponse_NextToken = ListDocumentClassificationJobsResponse.AddMember("NextToken", _String)
-
-	ListDocumentClassifiersRequest_Filter = ListDocumentClassifiersRequest.AddMember("Filter", DocumentClassifierFilter)
-
-	ListDocumentClassifiersRequest_NextToken = ListDocumentClassifiersRequest.AddMember("NextToken", _String)
-
-	ListDocumentClassifiersRequest_MaxResults = ListDocumentClassifiersRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListDocumentClassifiersResponse_DocumentClassifierPropertiesList = ListDocumentClassifiersResponse.AddMember("DocumentClassifierPropertiesList", _DocumentClassifierPropertiesList)
-
-	ListDocumentClassifiersResponse_NextToken = ListDocumentClassifiersResponse.AddMember("NextToken", _String)
-
-	ListDocumentClassifierSummariesRequest_NextToken = ListDocumentClassifierSummariesRequest.AddMember("NextToken", _String)
-
-	ListDocumentClassifierSummariesRequest_MaxResults = ListDocumentClassifierSummariesRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListDocumentClassifierSummariesResponse_DocumentClassifierSummariesList = ListDocumentClassifierSummariesResponse.AddMember("DocumentClassifierSummariesList", _DocumentClassifierSummariesList)
-
-	ListDocumentClassifierSummariesResponse_NextToken = ListDocumentClassifierSummariesResponse.AddMember("NextToken", _String)
-
-	ListDominantLanguageDetectionJobsRequest_Filter = ListDominantLanguageDetectionJobsRequest.AddMember("Filter", DominantLanguageDetectionJobFilter)
-
-	ListDominantLanguageDetectionJobsRequest_NextToken = ListDominantLanguageDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListDominantLanguageDetectionJobsRequest_MaxResults = ListDominantLanguageDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListDominantLanguageDetectionJobsResponse_DominantLanguageDetectionJobPropertiesList = ListDominantLanguageDetectionJobsResponse.AddMember("DominantLanguageDetectionJobPropertiesList", _DominantLanguageDetectionJobPropertiesList)
-
-	ListDominantLanguageDetectionJobsResponse_NextToken = ListDominantLanguageDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListEndpointsRequest_Filter = ListEndpointsRequest.AddMember("Filter", EndpointFilter)
-
-	ListEndpointsRequest_NextToken = ListEndpointsRequest.AddMember("NextToken", _String)
-
-	ListEndpointsRequest_MaxResults = ListEndpointsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEndpointsResponse_EndpointPropertiesList = ListEndpointsResponse.AddMember("EndpointPropertiesList", _EndpointPropertiesList)
-
-	ListEndpointsResponse_NextToken = ListEndpointsResponse.AddMember("NextToken", _String)
-
-	ListEntitiesDetectionJobsRequest_Filter = ListEntitiesDetectionJobsRequest.AddMember("Filter", EntitiesDetectionJobFilter)
-
-	ListEntitiesDetectionJobsRequest_NextToken = ListEntitiesDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListEntitiesDetectionJobsRequest_MaxResults = ListEntitiesDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEntitiesDetectionJobsResponse_EntitiesDetectionJobPropertiesList = ListEntitiesDetectionJobsResponse.AddMember("EntitiesDetectionJobPropertiesList", _EntitiesDetectionJobPropertiesList)
-
-	ListEntitiesDetectionJobsResponse_NextToken = ListEntitiesDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListEntityRecognizersRequest_Filter = ListEntityRecognizersRequest.AddMember("Filter", EntityRecognizerFilter)
-
-	ListEntityRecognizersRequest_NextToken = ListEntityRecognizersRequest.AddMember("NextToken", _String)
-
-	ListEntityRecognizersRequest_MaxResults = ListEntityRecognizersRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEntityRecognizersResponse_EntityRecognizerPropertiesList = ListEntityRecognizersResponse.AddMember("EntityRecognizerPropertiesList", _EntityRecognizerPropertiesList)
-
-	ListEntityRecognizersResponse_NextToken = ListEntityRecognizersResponse.AddMember("NextToken", _String)
-
-	ListEntityRecognizerSummariesRequest_NextToken = ListEntityRecognizerSummariesRequest.AddMember("NextToken", _String)
-
-	ListEntityRecognizerSummariesRequest_MaxResults = ListEntityRecognizerSummariesRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEntityRecognizerSummariesResponse_EntityRecognizerSummariesList = ListEntityRecognizerSummariesResponse.AddMember("EntityRecognizerSummariesList", _EntityRecognizerSummariesList)
-
-	ListEntityRecognizerSummariesResponse_NextToken = ListEntityRecognizerSummariesResponse.AddMember("NextToken", _String)
-
-	ListEventsDetectionJobsRequest_Filter = ListEventsDetectionJobsRequest.AddMember("Filter", EventsDetectionJobFilter)
-
-	ListEventsDetectionJobsRequest_NextToken = ListEventsDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListEventsDetectionJobsRequest_MaxResults = ListEventsDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEventsDetectionJobsResponse_EventsDetectionJobPropertiesList = ListEventsDetectionJobsResponse.AddMember("EventsDetectionJobPropertiesList", _EventsDetectionJobPropertiesList)
-
-	ListEventsDetectionJobsResponse_NextToken = ListEventsDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListFlywheelIterationHistoryRequest_FlywheelArn = ListFlywheelIterationHistoryRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	ListFlywheelIterationHistoryRequest_Filter = ListFlywheelIterationHistoryRequest.AddMember("Filter", FlywheelIterationFilter)
-
-	ListFlywheelIterationHistoryRequest_NextToken = ListFlywheelIterationHistoryRequest.AddMember("NextToken", _String)
-
-	ListFlywheelIterationHistoryRequest_MaxResults = ListFlywheelIterationHistoryRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListFlywheelIterationHistoryResponse_FlywheelIterationPropertiesList = ListFlywheelIterationHistoryResponse.AddMember("FlywheelIterationPropertiesList", _FlywheelIterationPropertiesList)
-
-	ListFlywheelIterationHistoryResponse_NextToken = ListFlywheelIterationHistoryResponse.AddMember("NextToken", _String)
-
-	ListFlywheelsRequest_Filter = ListFlywheelsRequest.AddMember("Filter", FlywheelFilter)
-
-	ListFlywheelsRequest_NextToken = ListFlywheelsRequest.AddMember("NextToken", _String)
-
-	ListFlywheelsRequest_MaxResults = ListFlywheelsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListFlywheelsResponse_FlywheelSummaryList = ListFlywheelsResponse.AddMember("FlywheelSummaryList", _FlywheelSummaryList)
-
-	ListFlywheelsResponse_NextToken = ListFlywheelsResponse.AddMember("NextToken", _String)
-
-	ListKeyPhrasesDetectionJobsRequest_Filter = ListKeyPhrasesDetectionJobsRequest.AddMember("Filter", KeyPhrasesDetectionJobFilter)
-
-	ListKeyPhrasesDetectionJobsRequest_NextToken = ListKeyPhrasesDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListKeyPhrasesDetectionJobsRequest_MaxResults = ListKeyPhrasesDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListKeyPhrasesDetectionJobsResponse_KeyPhrasesDetectionJobPropertiesList = ListKeyPhrasesDetectionJobsResponse.AddMember("KeyPhrasesDetectionJobPropertiesList", _KeyPhrasesDetectionJobPropertiesList)
-
-	ListKeyPhrasesDetectionJobsResponse_NextToken = ListKeyPhrasesDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListPiiEntitiesDetectionJobsRequest_Filter = ListPiiEntitiesDetectionJobsRequest.AddMember("Filter", PiiEntitiesDetectionJobFilter)
-
-	ListPiiEntitiesDetectionJobsRequest_NextToken = ListPiiEntitiesDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListPiiEntitiesDetectionJobsRequest_MaxResults = ListPiiEntitiesDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListPiiEntitiesDetectionJobsResponse_PiiEntitiesDetectionJobPropertiesList = ListPiiEntitiesDetectionJobsResponse.AddMember("PiiEntitiesDetectionJobPropertiesList", _PiiEntitiesDetectionJobPropertiesList)
-
-	ListPiiEntitiesDetectionJobsResponse_NextToken = ListPiiEntitiesDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListSentimentDetectionJobsRequest_Filter = ListSentimentDetectionJobsRequest.AddMember("Filter", SentimentDetectionJobFilter)
-
-	ListSentimentDetectionJobsRequest_NextToken = ListSentimentDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListSentimentDetectionJobsRequest_MaxResults = ListSentimentDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListSentimentDetectionJobsResponse_SentimentDetectionJobPropertiesList = ListSentimentDetectionJobsResponse.AddMember("SentimentDetectionJobPropertiesList", _SentimentDetectionJobPropertiesList)
-
-	ListSentimentDetectionJobsResponse_NextToken = ListSentimentDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ComprehendArn)
-
-	ListTagsForResourceResponse_ResourceArn = ListTagsForResourceResponse.AddMember("ResourceArn", _ComprehendArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTargetedSentimentDetectionJobsRequest_Filter = ListTargetedSentimentDetectionJobsRequest.AddMember("Filter", TargetedSentimentDetectionJobFilter)
-
-	ListTargetedSentimentDetectionJobsRequest_NextToken = ListTargetedSentimentDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListTargetedSentimentDetectionJobsRequest_MaxResults = ListTargetedSentimentDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListTargetedSentimentDetectionJobsResponse_TargetedSentimentDetectionJobPropertiesList = ListTargetedSentimentDetectionJobsResponse.AddMember("TargetedSentimentDetectionJobPropertiesList", _TargetedSentimentDetectionJobPropertiesList)
-
-	ListTargetedSentimentDetectionJobsResponse_NextToken = ListTargetedSentimentDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListTopicsDetectionJobsRequest_Filter = ListTopicsDetectionJobsRequest.AddMember("Filter", TopicsDetectionJobFilter)
-
-	ListTopicsDetectionJobsRequest_NextToken = ListTopicsDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListTopicsDetectionJobsRequest_MaxResults = ListTopicsDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListTopicsDetectionJobsResponse_TopicsDetectionJobPropertiesList = ListTopicsDetectionJobsResponse.AddMember("TopicsDetectionJobPropertiesList", _TopicsDetectionJobPropertiesList)
-
-	ListTopicsDetectionJobsResponse_NextToken = ListTopicsDetectionJobsResponse.AddMember("NextToken", _String)
-
-	PutResourcePolicyRequest_ResourceArn = PutResourcePolicyRequest.AddMember("ResourceArn", _ComprehendModelArn)
-
-	PutResourcePolicyRequest_ResourcePolicy = PutResourcePolicyRequest.AddMember("ResourcePolicy", _Policy)
-
-	PutResourcePolicyRequest_PolicyRevisionId = PutResourcePolicyRequest.AddMember("PolicyRevisionId", _PolicyRevisionId)
-
-	PutResourcePolicyResponse_PolicyRevisionId = PutResourcePolicyResponse.AddMember("PolicyRevisionId", _PolicyRevisionId)
-
-	StartDocumentClassificationJobRequest_JobName = StartDocumentClassificationJobRequest.AddMember("JobName", _JobName)
-
-	StartDocumentClassificationJobRequest_DocumentClassifierArn = StartDocumentClassificationJobRequest.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	StartDocumentClassificationJobRequest_InputDataConfig = StartDocumentClassificationJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartDocumentClassificationJobRequest_OutputDataConfig = StartDocumentClassificationJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartDocumentClassificationJobRequest_DataAccessRoleArn = StartDocumentClassificationJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartDocumentClassificationJobRequest_ClientRequestToken = StartDocumentClassificationJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartDocumentClassificationJobRequest_VolumeKmsKeyId = StartDocumentClassificationJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartDocumentClassificationJobRequest_VpcConfig = StartDocumentClassificationJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartDocumentClassificationJobRequest_Tags = StartDocumentClassificationJobRequest.AddMember("Tags", _TagList)
-
-	StartDocumentClassificationJobRequest_FlywheelArn = StartDocumentClassificationJobRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	StartDocumentClassificationJobResponse_JobId = StartDocumentClassificationJobResponse.AddMember("JobId", _JobId)
-
-	StartDocumentClassificationJobResponse_JobArn = StartDocumentClassificationJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartDocumentClassificationJobResponse_JobStatus = StartDocumentClassificationJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartDocumentClassificationJobResponse_DocumentClassifierArn = StartDocumentClassificationJobResponse.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	StartDominantLanguageDetectionJobRequest_InputDataConfig = StartDominantLanguageDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartDominantLanguageDetectionJobRequest_OutputDataConfig = StartDominantLanguageDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartDominantLanguageDetectionJobRequest_DataAccessRoleArn = StartDominantLanguageDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartDominantLanguageDetectionJobRequest_JobName = StartDominantLanguageDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartDominantLanguageDetectionJobRequest_ClientRequestToken = StartDominantLanguageDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartDominantLanguageDetectionJobRequest_VolumeKmsKeyId = StartDominantLanguageDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartDominantLanguageDetectionJobRequest_VpcConfig = StartDominantLanguageDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartDominantLanguageDetectionJobRequest_Tags = StartDominantLanguageDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartDominantLanguageDetectionJobResponse_JobId = StartDominantLanguageDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartDominantLanguageDetectionJobResponse_JobArn = StartDominantLanguageDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartDominantLanguageDetectionJobResponse_JobStatus = StartDominantLanguageDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartEntitiesDetectionJobRequest_InputDataConfig = StartEntitiesDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartEntitiesDetectionJobRequest_OutputDataConfig = StartEntitiesDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartEntitiesDetectionJobRequest_DataAccessRoleArn = StartEntitiesDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartEntitiesDetectionJobRequest_JobName = StartEntitiesDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartEntitiesDetectionJobRequest_EntityRecognizerArn = StartEntitiesDetectionJobRequest.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	StartEntitiesDetectionJobRequest_LanguageCode = StartEntitiesDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartEntitiesDetectionJobRequest_ClientRequestToken = StartEntitiesDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartEntitiesDetectionJobRequest_VolumeKmsKeyId = StartEntitiesDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartEntitiesDetectionJobRequest_VpcConfig = StartEntitiesDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartEntitiesDetectionJobRequest_Tags = StartEntitiesDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartEntitiesDetectionJobRequest_FlywheelArn = StartEntitiesDetectionJobRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	StartEntitiesDetectionJobResponse_JobId = StartEntitiesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartEntitiesDetectionJobResponse_JobArn = StartEntitiesDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartEntitiesDetectionJobResponse_JobStatus = StartEntitiesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartEntitiesDetectionJobResponse_EntityRecognizerArn = StartEntitiesDetectionJobResponse.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	StartEventsDetectionJobRequest_InputDataConfig = StartEventsDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartEventsDetectionJobRequest_OutputDataConfig = StartEventsDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartEventsDetectionJobRequest_DataAccessRoleArn = StartEventsDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartEventsDetectionJobRequest_JobName = StartEventsDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartEventsDetectionJobRequest_LanguageCode = StartEventsDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartEventsDetectionJobRequest_ClientRequestToken = StartEventsDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartEventsDetectionJobRequest_TargetEventTypes = StartEventsDetectionJobRequest.AddMember("TargetEventTypes", _TargetEventTypes)
-
-	StartEventsDetectionJobRequest_Tags = StartEventsDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartEventsDetectionJobResponse_JobId = StartEventsDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartEventsDetectionJobResponse_JobArn = StartEventsDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartEventsDetectionJobResponse_JobStatus = StartEventsDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartFlywheelIterationRequest_FlywheelArn = StartFlywheelIterationRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	StartFlywheelIterationRequest_ClientRequestToken = StartFlywheelIterationRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartFlywheelIterationResponse_FlywheelArn = StartFlywheelIterationResponse.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	StartFlywheelIterationResponse_FlywheelIterationId = StartFlywheelIterationResponse.AddMember("FlywheelIterationId", _FlywheelIterationId)
-
-	StartKeyPhrasesDetectionJobRequest_InputDataConfig = StartKeyPhrasesDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartKeyPhrasesDetectionJobRequest_OutputDataConfig = StartKeyPhrasesDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartKeyPhrasesDetectionJobRequest_DataAccessRoleArn = StartKeyPhrasesDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartKeyPhrasesDetectionJobRequest_JobName = StartKeyPhrasesDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartKeyPhrasesDetectionJobRequest_LanguageCode = StartKeyPhrasesDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartKeyPhrasesDetectionJobRequest_ClientRequestToken = StartKeyPhrasesDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartKeyPhrasesDetectionJobRequest_VolumeKmsKeyId = StartKeyPhrasesDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartKeyPhrasesDetectionJobRequest_VpcConfig = StartKeyPhrasesDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartKeyPhrasesDetectionJobRequest_Tags = StartKeyPhrasesDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartKeyPhrasesDetectionJobResponse_JobId = StartKeyPhrasesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartKeyPhrasesDetectionJobResponse_JobArn = StartKeyPhrasesDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartKeyPhrasesDetectionJobResponse_JobStatus = StartKeyPhrasesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartPiiEntitiesDetectionJobRequest_InputDataConfig = StartPiiEntitiesDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartPiiEntitiesDetectionJobRequest_OutputDataConfig = StartPiiEntitiesDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartPiiEntitiesDetectionJobRequest_Mode = StartPiiEntitiesDetectionJobRequest.AddMember("Mode", PiiEntitiesDetectionMode)
-
-	StartPiiEntitiesDetectionJobRequest_RedactionConfig = StartPiiEntitiesDetectionJobRequest.AddMember("RedactionConfig", RedactionConfig)
-
-	StartPiiEntitiesDetectionJobRequest_DataAccessRoleArn = StartPiiEntitiesDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartPiiEntitiesDetectionJobRequest_JobName = StartPiiEntitiesDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartPiiEntitiesDetectionJobRequest_LanguageCode = StartPiiEntitiesDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartPiiEntitiesDetectionJobRequest_ClientRequestToken = StartPiiEntitiesDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartPiiEntitiesDetectionJobRequest_Tags = StartPiiEntitiesDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartPiiEntitiesDetectionJobResponse_JobId = StartPiiEntitiesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartPiiEntitiesDetectionJobResponse_JobArn = StartPiiEntitiesDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartPiiEntitiesDetectionJobResponse_JobStatus = StartPiiEntitiesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartSentimentDetectionJobRequest_InputDataConfig = StartSentimentDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartSentimentDetectionJobRequest_OutputDataConfig = StartSentimentDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartSentimentDetectionJobRequest_DataAccessRoleArn = StartSentimentDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartSentimentDetectionJobRequest_JobName = StartSentimentDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartSentimentDetectionJobRequest_LanguageCode = StartSentimentDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartSentimentDetectionJobRequest_ClientRequestToken = StartSentimentDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartSentimentDetectionJobRequest_VolumeKmsKeyId = StartSentimentDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartSentimentDetectionJobRequest_VpcConfig = StartSentimentDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartSentimentDetectionJobRequest_Tags = StartSentimentDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartSentimentDetectionJobResponse_JobId = StartSentimentDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartSentimentDetectionJobResponse_JobArn = StartSentimentDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartSentimentDetectionJobResponse_JobStatus = StartSentimentDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartTargetedSentimentDetectionJobRequest_InputDataConfig = StartTargetedSentimentDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartTargetedSentimentDetectionJobRequest_OutputDataConfig = StartTargetedSentimentDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartTargetedSentimentDetectionJobRequest_DataAccessRoleArn = StartTargetedSentimentDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartTargetedSentimentDetectionJobRequest_JobName = StartTargetedSentimentDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartTargetedSentimentDetectionJobRequest_LanguageCode = StartTargetedSentimentDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartTargetedSentimentDetectionJobRequest_ClientRequestToken = StartTargetedSentimentDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartTargetedSentimentDetectionJobRequest_VolumeKmsKeyId = StartTargetedSentimentDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartTargetedSentimentDetectionJobRequest_VpcConfig = StartTargetedSentimentDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartTargetedSentimentDetectionJobRequest_Tags = StartTargetedSentimentDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartTargetedSentimentDetectionJobResponse_JobId = StartTargetedSentimentDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartTargetedSentimentDetectionJobResponse_JobArn = StartTargetedSentimentDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartTargetedSentimentDetectionJobResponse_JobStatus = StartTargetedSentimentDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StartTopicsDetectionJobRequest_InputDataConfig = StartTopicsDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartTopicsDetectionJobRequest_OutputDataConfig = StartTopicsDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartTopicsDetectionJobRequest_DataAccessRoleArn = StartTopicsDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartTopicsDetectionJobRequest_JobName = StartTopicsDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartTopicsDetectionJobRequest_NumberOfTopics = StartTopicsDetectionJobRequest.AddMember("NumberOfTopics", _NumberOfTopicsInteger)
-
-	StartTopicsDetectionJobRequest_ClientRequestToken = StartTopicsDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartTopicsDetectionJobRequest_VolumeKmsKeyId = StartTopicsDetectionJobRequest.AddMember("VolumeKmsKeyId", _KmsKeyId)
-
-	StartTopicsDetectionJobRequest_VpcConfig = StartTopicsDetectionJobRequest.AddMember("VpcConfig", VpcConfig)
-
-	StartTopicsDetectionJobRequest_Tags = StartTopicsDetectionJobRequest.AddMember("Tags", _TagList)
-
-	StartTopicsDetectionJobResponse_JobId = StartTopicsDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartTopicsDetectionJobResponse_JobArn = StartTopicsDetectionJobResponse.AddMember("JobArn", _ComprehendArn)
-
-	StartTopicsDetectionJobResponse_JobStatus = StartTopicsDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopDominantLanguageDetectionJobRequest_JobId = StopDominantLanguageDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopDominantLanguageDetectionJobResponse_JobId = StopDominantLanguageDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopDominantLanguageDetectionJobResponse_JobStatus = StopDominantLanguageDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopEntitiesDetectionJobRequest_JobId = StopEntitiesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopEntitiesDetectionJobResponse_JobId = StopEntitiesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopEntitiesDetectionJobResponse_JobStatus = StopEntitiesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopEventsDetectionJobRequest_JobId = StopEventsDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopEventsDetectionJobResponse_JobId = StopEventsDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopEventsDetectionJobResponse_JobStatus = StopEventsDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopKeyPhrasesDetectionJobRequest_JobId = StopKeyPhrasesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopKeyPhrasesDetectionJobResponse_JobId = StopKeyPhrasesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopKeyPhrasesDetectionJobResponse_JobStatus = StopKeyPhrasesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopPiiEntitiesDetectionJobRequest_JobId = StopPiiEntitiesDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopPiiEntitiesDetectionJobResponse_JobId = StopPiiEntitiesDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopPiiEntitiesDetectionJobResponse_JobStatus = StopPiiEntitiesDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopSentimentDetectionJobRequest_JobId = StopSentimentDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopSentimentDetectionJobResponse_JobId = StopSentimentDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopSentimentDetectionJobResponse_JobStatus = StopSentimentDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopTargetedSentimentDetectionJobRequest_JobId = StopTargetedSentimentDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopTargetedSentimentDetectionJobResponse_JobId = StopTargetedSentimentDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopTargetedSentimentDetectionJobResponse_JobStatus = StopTargetedSentimentDetectionJobResponse.AddMember("JobStatus", JobStatus)
-
-	StopTrainingDocumentClassifierRequest_DocumentClassifierArn = StopTrainingDocumentClassifierRequest.AddMember("DocumentClassifierArn", _DocumentClassifierArn)
-
-	StopTrainingEntityRecognizerRequest_EntityRecognizerArn = StopTrainingEntityRecognizerRequest.AddMember("EntityRecognizerArn", _EntityRecognizerArn)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ComprehendArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ComprehendArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateEndpointRequest_EndpointArn = UpdateEndpointRequest.AddMember("EndpointArn", _ComprehendEndpointArn)
-
-	UpdateEndpointRequest_DesiredModelArn = UpdateEndpointRequest.AddMember("DesiredModelArn", _ComprehendModelArn)
-
-	UpdateEndpointRequest_DesiredInferenceUnits = UpdateEndpointRequest.AddMember("DesiredInferenceUnits", _InferenceUnitsInteger)
-
-	UpdateEndpointRequest_DesiredDataAccessRoleArn = UpdateEndpointRequest.AddMember("DesiredDataAccessRoleArn", _IamRoleArn)
-
-	UpdateEndpointRequest_FlywheelArn = UpdateEndpointRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	UpdateEndpointResponse_DesiredModelArn = UpdateEndpointResponse.AddMember("DesiredModelArn", _ComprehendModelArn)
-
-	UpdateFlywheelRequest_FlywheelArn = UpdateFlywheelRequest.AddMember("FlywheelArn", _ComprehendFlywheelArn)
-
-	UpdateFlywheelRequest_ActiveModelArn = UpdateFlywheelRequest.AddMember("ActiveModelArn", _ComprehendModelArn)
-
-	UpdateFlywheelRequest_DataAccessRoleArn = UpdateFlywheelRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	UpdateFlywheelRequest_DataSecurityConfig = UpdateFlywheelRequest.AddMember("DataSecurityConfig", UpdateDataSecurityConfig)
-
-	UpdateFlywheelResponse_FlywheelProperties = UpdateFlywheelResponse.AddMember("FlywheelProperties", FlywheelProperties)
-
+const ns = "com.amazonaws.comprehend"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eBqaL,
+	eOflK,
+	eDczt,
+	eKI6k,
+	en1kE,
+	eVFPK,
+	ecoo2,
+	exoHG,
+	eFAbL,
+	e3bxI,
+	ePCsy,
+	euizL,
+	eKQ6Q,
+	eq5kx,
+	eoTLZ,
+	epYAJ,
+	eF6k4,
+	e3kzo,
+	eaShK,
+	eNRxI,
+	ex9ss,
+	eM6yb,
+	eJAK0,
+	eSr1j,
+	eQcMP,
+	ezvzS,
+	e7dTS,
+	eeyef,
+	eM9bE,
+	e8ulN,
+	eThXo,
+	eRev3,
+	eb6Zt,
+	eWf82,
+	eo3qa,
+	eTKdM,
+	eC7PU,
+	eP7ul,
+	ese4f,
+	eIJuT,
+	exUiy,
+	eXEkr,
+	eWinR,
+	eVarM,
+	egPCx,
+	eRyHb,
+	egIZ7,
+	eQyEV,
+	eJVoT,
+	eB1Cc,
+	eHBJh,
+	eh6xo,
+	eX0uZ,
+	eifh2,
+	emcdG,
+	ey0nl,
+	eMtLE,
+	erZQq,
+	eM9Sf,
+	eJdlo,
+	epOVj,
+	eoTjO,
+	eT4mO,
+	ers3B,
+	e6vWA,
+	eLdr9,
+	eGDdJ,
+	eIo2Q,
+	evcE2,
+	eGtrM,
+	e4Shm,
+	eJdeE,
+	eelfZ,
+	exnxB,
+	e1UJA,
+	eAYUa,
+	esdmT,
+	eB5lo,
+	eiKlB,
+	ecqTX,
+	eFgzp,
+	eTF9d,
+	edZFM,
+	ekBcY,
+	ecxrE,
+	emzMy,
+	enFxj,
+	evaI7, eFeyk,
+	eg8Da,
+	eJTjl, ezNqw, efCRq,
+	evfJn, e6A9I, elDcY, enIMq, eRzNg, eD1cG, e2Pb5,
+	eBZ17, eJCB3, e2fsu,
+	e63dl, ekwxK, eFvmz,
+	eRNmV, eOtSR, eRaNS,
+	em3Bv, exekO, euwzS, eJMET,
+	es8kL, ej1s4, ebJ1W,
+	eqYUE, eK8SU, eZszT,
+	ewI3R, e76i5, eyUXe, eOsgb,
+	eii2X, e2Izt,
+	eAH72, eIORE,
+	e8Qbo, eWfss, e4Kxs, eUBSd, e0YuP, eGCSq, e3dBW,
+	eeNyn, eAIDe, eRsz1, eXx5G, ewAGc,
+	ehhjw, eOJ6A, e9RCm,
+	eEhbg, eWjky, ezAwF, ehc0q, ela9n,
+	eYwZP, eNDCB, eB9nx, evChu,
+	eGEeT, e2yZq, eBRRt, e8T9b, e2ti8, e9pf7, e2JWT, e4CHm, evG5C,
+	eOdA9, eU56G, e9vOH, eSrF3, eL7b1,
+	eogNV,
+	e8pYP,
+	e8P3T,
+	eV01J,
+	emFUS,
+	eojUE,
+	eq8wE,
+	eVTU1,
+	eXhbY, eBycr,
+	ebAYP,
+	eNeXx, ecUHw,
+	eD4YH, ewoye, eDBnH, eHPYE, eaXqC,
+	eYGEH, eE6wf,
+	e5UXN, eZuFF, e3WXK, e4eQt, ewgzL, e9I1W,
+	e0qWL, eeLug, eRVMU,
+	eCzrh, eauA6, egD6w,
+	eztOc, eQEiP,
+	e55GN, emE6z, e0je1,
+	eNcRF, eOalh,
+	elwP5, e55tq, eBXdL, etcpt,
+	euUN1, eia0O, ejmkN, ecc5w, eU8PG,
+	egHcy, eyHNw, eBwb3, eQTh8, eg4YR,
+	eNao7, ecRdH, eGN7k, epvDr, e4JJ7, elokY, e2ewU, eUIag, e5Cg8, e2zZz, eY7NB,
+	eDqXP, eoDWI,
+	eTdsX, eMwUp, eB1xL, ex9Nu,
+	ezaRl, ew8UU, eQRTE,
+	eaKgY,
+	edrcc, esab9, evwkh, e0y0a,
+	eUE8A, e0OC9, ehZQr,
+	er53q, eXGRy, ePjmr, eoN16, eoxwh,
+	e7YQd, eWFnH, eGOdp, eeHM8, eg8aP, etiff, elOty, eFDdl, eUx6U, egPGz, etfqY, eWlH4, e32Gn, efD67, ehMwt,
+	eDWH9, e3t4l,
+	eAv3Q,
+	eJ3vh, e92nl,
+	evEvw, exxNj, elj79,
+	eMA91, eiVTo, eMDpt,
+	ermpd, ejWXk, eKM0h,
+	efSjW,
+	emvTw, eBYzr, eV3jM, e1C7g, exskR,
+	eISC1, ey7KW, edvAn, eu1C4, e8dJm, eU2id, e0SRY, eE1BQ, eTTBb,
+	e5ddS, evKry, e9Kyb,
+	ecS8C, ejS2f, et210, eO5Tx,
+	eGeKK, eh5On, eCNFu, eOx0a, eOQRD, e1OVr, e0X9Q, eWUcy, eF2MQ, evL9O, e7ZFI, eFvWz, eK2NX, ee00P, eT112, exuT3, eWT5O, eE8TT, egL0A, e0GWZ,
+	e3NWC, e6cZ0,
+	eCopo, ezEm5,
+	ePk1e, eO4Si, ebhKY, eRDDd, ei1B5, eengA,
+	ecUBI, esdDN, eufeb, edUk6,
+	e7dfg, e1lc2, eCNnq,
+	euIYh, egd3k, eCR3j,
+	e9XMO, eWSWG, eisRP, ebOmJ,
+	emO1W, erAUa, eO5Mr,
+	egjXJ, ef4Ms, empmV,
+	eLFD1, e0Vdx, ezbn9, eWk6D, esV5F, e1Sph, ewkCd, esQpS,
+	eSGr0, eSxrm, e1uQf,
+	e087X, eq0em, eOYhi,
+	ej4jK, eXhD8, eN0Pw, esABa, e1Ojn,
+	e2BaQ, ez4qG, erqBR, euDAC, edZsG, eQKLO, eIslJ, eJrrY, e4TgX, e7aRg, eASe2, e24My, eZ481,
+	eivQf, ePKQy,
+	ey7ad,
+	ei0WT, e5tFp, e6LdH, epac0, eulUq,
+	easl8, eN6HW, eqZhP, eNcLR, eQ63y, eVqVT, ehPv8, eIrAB, ej6HW, eA2bR, elOgc, eFQtY, esrJD,
+	eO6kA, eL3VD,
+	eReaJ, e21S6, eGrY2, euaIN, esO1U, eJAT0,
+	ekafw, eSKdI, ebuj6, eSGSa, eKuW9,
+	eFHwG, emVXM, eLHt9, ezgbR, eGBYx, eLZRZ, eosdA, eaXdD, eDjrB, eaWWw, e6cNW, eNZpa, e5Mz6, eSJis, e4Rix, eklsh,
+	eNGBF, e7tud,
+	eanCn, eu1DZ, emtoz, eqIxh, e1RSR, eXppG, eyNkx,
+	esYyp, e2WDk, e6m9Y,
+	eJP0E, exXax,
+	eJVwY, eGLMH, eTfuR,
+	es7iS,
+	eblFA, ezO5O,
+	e3rWs, ect9b, eyNmM,
+	eetpk, eqsXU, eiy7g, e6ED9,
+	exJnw,
+	eHeKL, ekxT4,
+	ebkaB, eJrPZ, ePsmL, e0r3Z,
+	e2UYD, etnrx, eW8nV, erEKB, egMIe,
+	eqLNn, e1JLW, eDSyx, eWoDT, e4rTR, e59zf, eL7c6,
+	eAvpm, ez3ME, eQS2z, etfLU, eYFft,
+	eZKK1, ep5Fi,
+	e2zD8, exswf, eZoBN, ewJUH,
+	e5J23, eZBOs,
+	ecE7Q, eSAtp, euamP, eZ5S7, e9uIe, eYt1R, eE29g, eYLsx, eBlWo, eMriZ, esVmx, eocDC, eVMHU, eKNaa, eLQDy, e6ntu, eWE3A, errzT, eFbIk,
+	eUzNK, e9Qkl,
+	eSS4P, eEDFG,
+	ev4n7, epaHj, enCSi, eWmso, e29lM, eVCpL,
+	eKOhj, eJHNt, eK2QJ, emSxY, ejs2q, eGTq4, eA8HS, eyYzQ, etGXb, eCfGW,
+	e3CHR,
+	eVsEm, eH3WP, eOgxx, ePuqf,
+	ePj9R, euXCG,
+	ew36K, eMU52,
+	es8As, e7VqU, eOtOC, erThR,
+	eV7RO, eX9rp, ejN68, exjBC, eyKn2,
+	eUStf, ejv2H, euciq, ejraw, eos0z, epjma, eWuC9, epQvQ, ehib0, eN4jr, e6RCr, eEs8A, eNszs,
+	eizQC, e4V4W,
+	enSd0,
+	e9Y6z, eVD6v, epC63,
+	eCA4B,
+	eAwWG, eXqXf, e8KRi, ez1ai,
+	ej9PX, e24tR, eQKKv,
+	eXh34,
+	eA5SE, ewtwR, epAZX, eqLId, eWvXE, e22PV, edWq6, eyidZ, eA2TJ, eaCqu, eMHS9, eqiEH,
+	eFTnP, eRJlK,
+	eIGsg, enUkz, emex6, eTNgG, eepnn, eBHHe, eshAc,
+	exsjf, eVoIa, eLvNA, eegyb, ewgBH,
+	etWCu, evDy5, e0b79, eVCbk, egZli, ewn31, elAWN, e3I2u, e9FSw, efR3Q, epO8Y, eNQnK, eO6CE,
+	e1za6,
+	egYJ2, ew3of, enl04, eGqXJ, eaSHv, ez8Y0,
+	ewOTO, eGjpq, er5BA, e3LTO, eBeUM, emz9A, eBOKo, egGDO, eg8HA, eBttf,
+	e2FvG, eUtJN,
+	eIHXP, eEZsw, eAjQH,
+	eXW48,
+	ewAi3,
+	eb6mr, eoHTJ, e2JNx, evbZD,
+	erWOD, e2pOY, eq9VL,
+	eaffA,
+	ew1MU, evx6u,
+	erJu9, eKiHn,
+	eR9Ra, egxYV,
+	eYxEw, e9Jfg, eomt1, e33QX, e8VnS,
+	eZR0K, eiqIo, e5h1i, ehlX5,
+	eUax5, ecAxJ,
+	e00Ac,
+	ez9PM,
+	e2UIR, ewTcs,
+	euDlJ, euHLS, ezV1b, ex2aP, eVHJ7, eW4Ga, eb8qm,
+	eoqWK, eUios, eFJZh, eOZFr, eCzDl,
+	esGeA, e2QuQ, e5J7w, ectbb, eGgEt,
+	enq5x, ej0zS, eSlMY, e43ya, eKUUh, ezkKh, e5cRE, eTou5, eWFxX, etnRU, evBLa, eF5Yi, eefbN, eSYNa,
+	eRrNg, efQiM,
+	eKbe2,
+	ewhmo, eK6BO,
+	eoAOP,
+	erJHp,
+	epas0, ehWml,
+	eKspc, eFegL, eX1qi, eLPHA, eE8o8, evB77, eoBKq, e49YJ, eoSy7, eT5XQ, eWXn1, eIlBR, eZX3H,
+	eX8mP, erUGb,
+	eSfS0, eCYcG,
+	e4CHf, eTRHr,
+	ej8k6, eNegs,
+	eEFHl, e7f3p,
+	eX2EJ, eFxtK,
+	e2JSR, e0UiI,
+	eyonn, ewiPq,
+	eaFme, erh1v,
+	e3GYg, eOoom,
+	e4Srd, eELee,
+	eltDr, e575m,
+	e9RQD, e0lKR,
+	epliy, eIdDd,
+	eh5Mp, eE3vI,
+	e5PM9, eBd02,
+	eBXgp, eaXm7,
+	eVt9f, eXbAf,
+	e8IKk, eGA13,
+	eWjSO, eFo9v,
+	edsMA, ekOF9,
+	er1Lu, eH6TG,
+	eMXIc, es6bP,
+	eFc2w, eUduD,
+	e9Zv7, eRiEn,
+	e0GpF, el9KG,
+	eZsjk, ez4RT,
+	exmVE, eGH5n,
+	eadmZ, eobTs,
+	euXGq, elKLI,
+	e6kX6,
+	edmBR,
+	eF7i5, eNvsG, eoxfy,
+	eqCM2, el6Kp, eqsGP, eaT2w, e9d07, eIv72, eX5f0, e1Ib3, eBqeO,
+	eB9v2, e6LQ1, eQN0Y,
+	ewZzO,
+	e8w9k,
+	esBLF, eyk3X, ezxil,
+	ePY78, ekMvF, eBtOP, eJNGm, enlx1, e47mI,
+	eaKxE, eaQFj, eQW7n,
+	elmrc, evcL0, ekbvr,
+	equYg, ex2Ww, ex6Z2, elWTx, eBls1, evKrQ, ezhMl, eluU6, eVJBk, eBiQg, e0Xp7, eq6RF, eooyP, ep16H, eE673, eju0D, eKwLi, eSqQt, ezUng,
+	emB4Z, e8KEt, e7Zr7, eQSy4, e5SJd,
+	eQR4w, e6WFF, eFu03, epMxD, ep2af, eI8gM, eaCoD, elquW, eiKoB, et3K9, efPfJ, ekr0k, en2vB, e9TQY,
+	e6mwh, e4cul,
+	eOqDF, ewdAJ, eiJrN,
+	e4tp7, eyCeY, ez3US,
+	ejbll, eB9a5, eGfbb, eZbAN, e3dSn,
+	ehver, eoC9e, ePLEW, eDyp5, e1U3D, eVOWu, enNwV, eXMBG, eG74U, eZxod, eLxDI, eUw22, ecSol, eqFbI, eHaaN, eJCp6, eSHEF, eek1P, eL89g, eIGGG, e86ps, eTk5n, eacxW, eOaag, egZeT, e1zfC, er0jl, eY1QT, e9t6i, eOTdU, eCB3G, eRn77, eBho4, e7kMV, e8NUP, eWmu9, eE5Gd, ejrdw,
+	euP8T, esRba, eXHOF,
+	e2HD8, eYQxU, edP8R,
+	eSqGL,
+	evNMf,
+	e2cjt, eHblw,
+	efNZf, ed3li, ebMD0, e4YYo,
+	ejenp, eoe34, e8uS5,
+	ecKJ4, eoTcO,
+	eLBAp, eZKgt,
+	ervnm, eEM4s,
+	evunP, eYgrR,
+	eZr70, ei6KE,
+	eo8vO,
+	eGTa8,
+	eP7pJ, e0WCH,
+	e2tTD,
+	enFzO, eNp7a, eHhpi, e6C4m, eDN2N,
+	ezHaE, etJR7, eqzQ1, e0vd3, egyYp, em9CD, evMeZ, eNDh9, eu8pM, eQzbA, epkQd, eQPqJ, eNl3W, ejI6H,
+	euNcl, egBG7,
+	eX01c, eem89, eo5p7, eVyFS, eIe0r,
+	eYVjv, eOPg4, eoMkY, eyIB9, e1jSb,
+	exlMA, ezOYg, eKgMy,
+	eLdlk,
+	e8AwC, eC1Gl,
+	epeDF,
+	eqL0A, eF8Yu,
+	eXQxJ, ebUiW, eZ04S, e3lP7, eIYD1, e9Wpb, eaTfI,
+	ebVoj, eddTA, eNiaX, eJGnl, e3SY6, eiCid,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	e1XdY, eqMvB, ebAti, eetc1, esbxG,
+	eLyVM, eZ2R5, ee8GQ, erAFF, ecwt4, ePCnV, e5SIc, eB405, eE7qJ, eCo9q, e4jpI, e2UQG, e2Ftm, eHVVs,
+	e6q6Z, eIInd,
+	eCpfd, eF7qs, eEE83,
+	ePN2L, epVxj, ejBr0, eYEKr, ekolR, eaXbS, ejMiq, eMpK4, eetax, ejU0A, ep6mq, ejCVU, ewbWP, eRfjU, e1pXP, eeSVg, ejonn, efwKz,
+	epfV4, eJit9, egXmk, eVpbI, eCS4m, eKjM4, eiodq, eYP8E,
+	edKJO, epRkd,
+	eUkkH, eKokp, ehBVh, eMlPu,
+	eCJv5, ek7As,
+	eikxL, ekM8I,
+	enIVj,
+	erBxz, euCcj,
+	eFXa7, eOxY3,
+	eMPOC, e6tpU,
+	eX8WO, eicKe, eUCQ4, eYcK1, e8cCa,
+	enAiD, ePs8i, eF8q4, eT0CI, eBsvI, eKOYu, efBgS, eXbr9, enEgd, e2wWO, e2T0v, efEgq, eJ68t, esGFk,
+	eInmH, eBMqN,
+	esf6a, eQWcr, ebz2Q,
+	eIopv, eUD36, evsdm, epHD4, ezYb6, ewNm6, eBBJB, efsz0,
+	ec6fU, eFUSR, ehGJJ,
+	eZvwT, eRD2i,
+	eukeS, eaVP6, exJl1, escMv,
+	eGr1e,
+	eCMDq, eotHN, eOJnT,
+	evzzi, e2nBu, eqCZp, eBMrv,
+	eaDDA, e5ZSp,
+	eq2nt, ePwDj, eRnX1,
+	eE3YB, eocmG, eArqd,
+	es0Sf, eGk7E, eVUoG,
+	evZrW, eGXgg, elcqX,
+	emrgT, eSogF, eXD5P,
+	eZA0E, etW4l, ezhRJ,
+	eL2p3, eAQYD, eLSLD,
+	eJksz, eWotZ, e9lXn,
+	ebxnk, eIH8j, exNsr,
+	e77wj, eFxtN, ep1UF,
+	eNVuu, eeypj, elyqn,
+	eOXdu, elxtI, eU4Us, eMsII, eiSEr,
+	eTtV5, e9Rlo, em19d, eC0HK, eGdmb, evqJd, eOBmL,
+	eaiC1, eg53G, eePwz,
+	eXCeb, e4xB8,
+	etErr, ethWr, eis8S, el2c7, eWp7P, e1kwR, e3Zxc, e0gu4,
+	eeqKe, eX1s9,
+	ejbQP, eYQRO, eD2bk, eWIhO, efkaw, eDF7n, e79y3, eNi6Z, eDzNF, e8it6, eaSBq, eQvkO, e8qJ2, e0a65,
+	eTAxU, es6XJ,
+	eHeBK, eHvRh, efRSc, ed0cz, ezHAR, e166O, eFxyv, ejca2,
+	eKH0I, ebJXz, enEDn,
+	eV0aF, eeWuf, efuXR, eoY91, e0i3d, eO7Bn, eNAOw, eh28P, eZTM7, e1fPM, eG8jZ, e5J1T,
+	eR6Yn, eOA6m,
+	ew6hw, eSfsa, eoEQq, e44Mi, eWk4W, eD6ib, eGvPq, eQGaC, e5UKG, ezrNA,
+	e3rXU, ebAGQ, ep9di,
+	eWteD, eLCxj,
+	e4KIe,
+	eVnmj, evudN,
+	eT834,
+	eJ3xr, e1VRd,
+	em0rj,
+	eYCsp, ejt9f,
+	eN4Z8,
+	egsIJ, ehmXI, eHdGX,
+	egnOp,
+	eahkt, ewOk1,
+	e9Ofd, etuo9,
+	eKcB3, eFvxa,
+	e9bzK, eYLKt,
+	exqpO, e7HWa,
+	ebj4Z, eQi3U,
+	eZBTK, eqFkt,
+	eN6Vg, eRFIZ,
+	e9Z3k, eUQH2,
+	eTlkP, eL4rP,
+	epqPW, eUCv1,
+	eVfwG, etRHW,
+	eT5xJ, eq4ug,
+	et27w, eEb5A,
+	e3SX7, e1ZAB,
+	eO6xP, eUsfL,
+	eKvEI, etBrb,
+	erX0z, eaYLV, eBSkb,
+	epZGT, eO6DH,
+	eHC2L, eEzFH,
+	eYUOY, eimsC,
+	e5POr, e8qPT,
+	eHbQQ, e4NS9,
+	eeK2V, e4vNf,
+	e9o0J, eDH7S,
+	eZtWV, eCjmX, egrg7, enaiu, ez0US,
+	epStE, eN3KQ,
+	ePh9x, eE6vj,
+	eNLfI, eU9SI,
+	egRGi, edbFn,
+	e0omH, eB2vm,
+	eIriS, eg1uM,
+	eCU7q, eLcpg,
+	eXMmh, ehi6U,
+	ezBde, ee2kk, eU95h, eJkfX, ebdeP, eCajg,
+	ezsHY, eEITS, e8jia, e9CGH, eYvxS, eG97X,
+	erbvt, eVDjN, eOc6G,
+	e619y, eir9a,
+	edXtF, eD0Zx, eJFBy,
+	es6rD, eEbIg,
+	e2RAI, ecPaj, e8zv7,
+	eb5ly, ez9L3, eGzym,
+	eEUsa, eRAyO, e1TsB,
+	ek8C4, eJdY8,
+	ectFm, e1qhz, eu4qz,
+	em26M, e9tHR,
+	e9MuN, e7xQz, eYpMt,
+	e7hj2, ez38W,
+	ebd8C, ezyrl, e5SB8, epO8v, eacC9, eI2NI, eAtJs,
+	e1HyM, esZtd,
+	eZ32p, e2Akq, edx34, eTSf2, ew2SY,
+	eZljo, evVwU, eenpG,
+	eAqkZ, e7npd, e0RHY, eSXpc,
+	etgNz, eT3Tv, eXYqz,
+	e8Tty, eUCsJ, eBqXG, euSxo,
+	eE7rQ, e346i, e8gye,
+	eTnwx, em6oD, ek91T,
+	ewKcw, eYpN6, ee9EG,
+	eQNKi, eT6BU, eXl9Z, eiCut,
+	e7WQv, ePSHM, eRrRc,
+	eJWdM, eG5Xr, ehZSf, e4oA9,
+	eOlNI, ecoL5, eo8yA,
+	eedcU, eumwB, ehWEb, eyH8F,
+	eSXum, etxRN, er2hU,
+	ei4mD, esU4w, eiWWL, eBRSf,
+	eMUNz, eydCc, eEgnQ,
+	e6T6a, eKMRt, ebZbv,
+	e84QS, ezJTq, eVzuh,
+	euTDJ, eqKj1, eWB6j, eGe2t,
+	ecGwE, eaBfN, e1VB2,
+	exXjV, eRL9C, eOORU, ecoNJ, e1tNK,
+	ef0lB, eJk93, eg638,
+	eqeVf, eBqwn, ekZtR, e93OH,
+	e3hEA, e5VMx, eSPvn,
+	ecgJM, eUis2, elJVt, et0Yr,
+	el8Z6, ePOpm, e5Udz,
+	eWiuo, eGXn9, eyfgC, eDKEB,
+	e1ti0, ebBDr, eeJgg,
+	e7jp9, e4dw5, eYMzu, eDTy9,
+	esB03, eGa2a, evHAs,
+	ehTxW, ecWhG,
+	eafXZ, eghIT, eXaSM,
+	eEjFk, eNVUW, ewHyO, eiUYL,
+	ePE2Q, eqQP1, exiiq,
+	eX7pg, e5dzo, eRiTG, erina,
+	ehBg3, eaq4A, eOzpd,
+	ehSGw, eInC0, e8w9t, e5wSH,
+	eV188, eYstL,
+	eeBgt, eDlLk, eGMuX, eqlqk, e2kqN, ez9oP, et4TK, ePMaC, ewwWd, eNbPz, eM01I,
+	ejJ6o, e2w8t, eFPfO, eDqIV, ej4el,
+	epvhB, eDqAq, eX0L2, eM9F1, eKssU, eIYdn, eDv2N, eboTH, eL3Pb,
+	eksNE, e4eeH, ee2KY, eWtoa,
+	e2Bhh, edbOM, eGRB9, eibfX, ezPVM, egEhR, eEh7t, erfEv, eXutG, e2U7P, eRlQI, ewsQ3,
+	eWRoE, ej9Nv, ebgIq, ewvBo, eRfVA,
+	e0oNQ, eqraR, etEqS, eh863, ehWhO, eFoHO, eKvDM, eSSJf, eoaeX,
+	eHL3h, eM1Sm, eYMrh, e2UPz,
+	e5IM7, e94TY, ePrEb,
+	eYekJ, e5vnF, e6DvJ,
+	exvWp, ejDw8, eOtdm, eYPld, epIbU, eJlcN, eP5J1, eL3tg, eBkYn, eXuQe,
+	erWm4, ePBZa, ev5Tk, eiHtV,
+	eh1tx, ewXBC, eteR5, eHP2l, e9TQ3, eqFkj, eAo6u, eIcNq, eJ76O, ePSqv,
+	enMor, e5TO8, ehHpm, e95eb,
+	eRr5y, ezz3A, ePULv, ermmV, enV6G, eGbAn, e1YlG, elsoO, eU2sU, eMFvJ,
+	eGsSM, eAwLU, eAfpH, ey7CC,
+	evO4a, e44Q9, eWYa0, eMm1b, eEdug, e6uLx, eC6P1, eYgMS, eb1JY, eAaR6,
+	eylns, emKDD, enDJG, e0U63,
+	eUVHW, eLETi, eduPU, e1iwF, eX5wZ, ezDXw, eGeY9, eDkzV, ewnnE, eAubK,
+	eYgxi, eY71P, e7TPu, eOvcN,
+	eJQtr, ehOFh,
+	ejfcb, ebNom, eH7Zm,
+	eXuhm, e9zjc,
+	eyF7Q, emus8, e3w1I,
+	eWL8D, eoqxl,
+	emN6r, eAMvP, e0t1b,
+	ePVGC, eBR55,
+	eis8h, epDr3, emo0N,
+	eYSaw, eLuI0,
+	eMBAd, etLYM, e8XRp,
+	e1Rju, eomd1,
+	ei3sJ, egNA5, ewOtE,
+	e8HP2, ezEk6,
+	eVwod, eNRBA, eO6tf,
+	eOgVd, eVswQ,
+	eAVHN,
+	eQQcY, evUXL,
+	ew9by,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	ecbim, eLojC, ey7U8, e9e0t, eQrvG, eQqRw,
+	eLgfa, eys2f,
+	eBzTN, eLddY, e9wLh, e9AQD, exmhL,
+	eRyjP, ea2Is smithy.SchemaExtensions
+
+var iBqaL = n("BatchDetectDominantLanguage")
+var iOflK = n("BatchDetectEntities")
+var iDczt = n("BatchDetectKeyPhrases")
+var iKI6k = n("BatchDetectSentiment")
+var in1kE = n("BatchDetectSyntax")
+var iVFPK = n("BatchDetectTargetedSentiment")
+var icoo2 = n("ClassifyDocument")
+var ixoHG = n("ContainsPiiEntities")
+var iFAbL = n("CreateDataset")
+var i3bxI = n("CreateDocumentClassifier")
+var iPCsy = n("CreateEndpoint")
+var iuizL = n("CreateEntityRecognizer")
+var iKQ6Q = n("CreateFlywheel")
+var iq5kx = n("DeleteDocumentClassifier")
+var ioTLZ = n("DeleteEndpoint")
+var ipYAJ = n("DeleteEntityRecognizer")
+var iF6k4 = n("DeleteFlywheel")
+var i3kzo = n("DeleteResourcePolicy")
+var iaShK = n("DescribeDataset")
+var iNRxI = n("DescribeDocumentClassificationJob")
+var ix9ss = n("DescribeDocumentClassifier")
+var iM6yb = n("DescribeDominantLanguageDetectionJob")
+var iJAK0 = n("DescribeEndpoint")
+var iSr1j = n("DescribeEntitiesDetectionJob")
+var iQcMP = n("DescribeEntityRecognizer")
+var izvzS = n("DescribeEventsDetectionJob")
+var i7dTS = n("DescribeFlywheel")
+var ieyef = n("DescribeFlywheelIteration")
+var iM9bE = n("DescribeKeyPhrasesDetectionJob")
+var i8ulN = n("DescribePiiEntitiesDetectionJob")
+var iThXo = n("DescribeResourcePolicy")
+var iRev3 = n("DescribeSentimentDetectionJob")
+var ib6Zt = n("DescribeTargetedSentimentDetectionJob")
+var iWf82 = n("DescribeTopicsDetectionJob")
+var io3qa = n("DetectDominantLanguage")
+var iTKdM = n("DetectEntities")
+var iC7PU = n("DetectKeyPhrases")
+var iP7ul = n("DetectPiiEntities")
+var ise4f = n("DetectSentiment")
+var iIJuT = n("DetectSyntax")
+var ixUiy = n("DetectTargetedSentiment")
+var iXEkr = n("DetectToxicContent")
+var iWinR = n("ImportModel")
+var iVarM = n("ListDatasets")
+var igPCx = n("ListDocumentClassificationJobs")
+var iRyHb = n("ListDocumentClassifiers")
+var igIZ7 = n("ListDocumentClassifierSummaries")
+var iQyEV = n("ListDominantLanguageDetectionJobs")
+var iJVoT = n("ListEndpoints")
+var iB1Cc = n("ListEntitiesDetectionJobs")
+var iHBJh = n("ListEntityRecognizers")
+var ih6xo = n("ListEntityRecognizerSummaries")
+var iX0uZ = n("ListEventsDetectionJobs")
+var iifh2 = n("ListFlywheelIterationHistory")
+var imcdG = n("ListFlywheels")
+var iy0nl = n("ListKeyPhrasesDetectionJobs")
+var iMtLE = n("ListPiiEntitiesDetectionJobs")
+var irZQq = n("ListSentimentDetectionJobs")
+var iM9Sf = n("ListTagsForResource")
+var iJdlo = n("ListTargetedSentimentDetectionJobs")
+var ipOVj = n("ListTopicsDetectionJobs")
+var ioTjO = n("PutResourcePolicy")
+var iT4mO = n("StartDocumentClassificationJob")
+var irs3B = n("StartDominantLanguageDetectionJob")
+var i6vWA = n("StartEntitiesDetectionJob")
+var iLdr9 = n("StartEventsDetectionJob")
+var iGDdJ = n("StartFlywheelIteration")
+var iIo2Q = n("StartKeyPhrasesDetectionJob")
+var ivcE2 = n("StartPiiEntitiesDetectionJob")
+var iGtrM = n("StartSentimentDetectionJob")
+var i4Shm = n("StartTargetedSentimentDetectionJob")
+var iJdeE = n("StartTopicsDetectionJob")
+var ielfZ = n("StopDominantLanguageDetectionJob")
+var ixnxB = n("StopEntitiesDetectionJob")
+var i1UJA = n("StopEventsDetectionJob")
+var iAYUa = n("StopKeyPhrasesDetectionJob")
+var isdmT = n("StopPiiEntitiesDetectionJob")
+var iB5lo = n("StopSentimentDetectionJob")
+var iiKlB = n("StopTargetedSentimentDetectionJob")
+var icqTX = n("StopTrainingDocumentClassifier")
+var iFgzp = n("StopTrainingEntityRecognizer")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ikBcY = n("UpdateEndpoint")
+var icxrE = n("UpdateFlywheel")
+var imzMy = n("Comprehend_20171127")
+var inFxj = n("AnyLengthString")
+var ivaI7 = n("AttributeNamesList")
+var ig8Da = n("AttributeNamesListItem")
+var iJTjl = n("AugmentedManifestsDocumentTypeFormat")
+var ivfJn = n("AugmentedManifestsListItem")
+var iBZ17 = n("BatchDetectDominantLanguageItemResult")
+var i63dl = n("BatchDetectEntitiesItemResult")
+var iRNmV = n("BatchDetectKeyPhrasesItemResult")
+var im3Bv = n("BatchDetectSentimentItemResult")
+var is8kL = n("BatchDetectSyntaxItemResult")
+var iqYUE = n("BatchDetectTargetedSentimentItemResult")
+var iwI3R = n("BatchItemError")
+var iii2X = n("BatchItemErrorList")
+var iAH72 = n("BatchSizeLimitExceededException")
+var i8Qbo = n("Block")
+var ieNyn = n("BlockReference")
+var ihhjw = n("BlockType")
+var iEhbg = n("BoundingBox")
+var iYwZP = n("ChildBlock")
+var iGEeT = n("ClassifierEvaluationMetrics")
+var iOdA9 = n("ClassifierMetadata")
+var iogNV = n("ClientRequestTokenString")
+var i8pYP = n("ComprehendArn")
+var i8P3T = n("ComprehendArnName")
+var iV01J = n("ComprehendDatasetArn")
+var imFUS = n("ComprehendEndpointArn")
+var iojUE = n("ComprehendEndpointName")
+var iq8wE = n("ComprehendFlywheelArn")
+var iVTU1 = n("ComprehendModelArn")
+var iXhbY = n("ConcurrentModificationException")
+var ibAYP = n("CustomerInputString")
+var iNeXx = n("CustomerInputStringList")
+var iD4YH = n("DataSecurityConfig")
+var iYGEH = n("DatasetAugmentedManifestsList")
+var i5UXN = n("DatasetAugmentedManifestsListItem")
+var i0qWL = n("DatasetDataFormat")
+var iCzrh = n("DatasetDocumentClassifierInputDataConfig")
+var iztOc = n("DatasetEntityRecognizerAnnotations")
+var i55GN = n("DatasetEntityRecognizerDocuments")
+var iNcRF = n("DatasetEntityRecognizerEntityList")
+var ilwP5 = n("DatasetEntityRecognizerInputDataConfig")
+var iuUN1 = n("DatasetFilter")
+var igHcy = n("DatasetInputDataConfig")
+var iNao7 = n("DatasetProperties")
+var iDqXP = n("DatasetPropertiesList")
+var iTdsX = n("DatasetStatus")
+var izaRl = n("DatasetType")
+var iaKgY = n("Description")
+var idrcc = n("DocumentClass")
+var iUE8A = n("DocumentClassificationConfig")
+var ir53q = n("DocumentClassificationJobFilter")
+var i7YQd = n("DocumentClassificationJobProperties")
+var iDWH9 = n("DocumentClassificationJobPropertiesList")
+var iAv3Q = n("DocumentClassifierArn")
+var iJ3vh = n("DocumentClassifierAugmentedManifestsList")
+var ivEvw = n("DocumentClassifierDataFormat")
+var iMA91 = n("DocumentClassifierDocuments")
+var irmpd = n("DocumentClassifierDocumentTypeFormat")
+var ifSjW = n("DocumentClassifierEndpointArn")
+var imvTw = n("DocumentClassifierFilter")
+var iISC1 = n("DocumentClassifierInputDataConfig")
+var i5ddS = n("DocumentClassifierMode")
+var icS8C = n("DocumentClassifierOutputDataConfig")
+var iGeKK = n("DocumentClassifierProperties")
+var i3NWC = n("DocumentClassifierPropertiesList")
+var iCopo = n("DocumentClassifierSummariesList")
+var iPk1e = n("DocumentClassifierSummary")
+var icUBI = n("DocumentLabel")
+var i7dfg = n("DocumentMetadata")
+var iuIYh = n("DocumentReadAction")
+var i9XMO = n("DocumentReaderConfig")
+var imO1W = n("DocumentReadFeatureTypes")
+var igjXJ = n("DocumentReadMode")
+var iLFD1 = n("DocumentType")
+var iSGr0 = n("DocumentTypeListItem")
+var i087X = n("DominantLanguage")
+var ij4jK = n("DominantLanguageDetectionJobFilter")
+var i2BaQ = n("DominantLanguageDetectionJobProperties")
+var iivQf = n("DominantLanguageDetectionJobPropertiesList")
+var iy7ad = n("Double")
+var ii0WT = n("EndpointFilter")
+var iasl8 = n("EndpointProperties")
+var iO6kA = n("EndpointPropertiesList")
+var iReaJ = n("EndpointStatus")
+var ikafw = n("EntitiesDetectionJobFilter")
+var iFHwG = n("EntitiesDetectionJobProperties")
+var iNGBF = n("EntitiesDetectionJobPropertiesList")
+var ianCn = n("Entity")
+var isYyp = n("EntityLabel")
+var iJP0E = n("EntityRecognitionConfig")
+var iJVwY = n("EntityRecognizerAnnotations")
+var is7iS = n("EntityRecognizerArn")
+var iblFA = n("EntityRecognizerAugmentedManifestsList")
+var i3rWs = n("EntityRecognizerDataFormat")
+var ietpk = n("EntityRecognizerDocuments")
+var ixJnw = n("EntityRecognizerEndpointArn")
+var iHeKL = n("EntityRecognizerEntityList")
+var ibkaB = n("EntityRecognizerEvaluationMetrics")
+var i2UYD = n("EntityRecognizerFilter")
+var iqLNn = n("EntityRecognizerInputDataConfig")
+var iAvpm = n("EntityRecognizerMetadata")
+var iZKK1 = n("EntityRecognizerMetadataEntityTypesList")
+var i2zD8 = n("EntityRecognizerMetadataEntityTypesListItem")
+var i5J23 = n("EntityRecognizerOutputDataConfig")
+var icE7Q = n("EntityRecognizerProperties")
+var iUzNK = n("EntityRecognizerPropertiesList")
+var iSS4P = n("EntityRecognizerSummariesList")
+var iv4n7 = n("EntityRecognizerSummary")
+var iKOhj = n("EntityType")
+var i3CHR = n("EntityTypeName")
+var iVsEm = n("EntityTypesEvaluationMetrics")
+var iPj9R = n("EntityTypesList")
+var iw36K = n("EntityTypesListItem")
+var is8As = n("ErrorsListItem")
+var iV7RO = n("EventsDetectionJobFilter")
+var iUStf = n("EventsDetectionJobProperties")
+var iizQC = n("EventsDetectionJobPropertiesList")
+var inSd0 = n("EventTypeString")
+var i9Y6z = n("ExtractedCharactersListItem")
+var iCA4B = n("Float")
+var iAwWG = n("FlywheelFilter")
+var ij9PX = n("FlywheelIterationFilter")
+var iXh34 = n("FlywheelIterationId")
+var iA5SE = n("FlywheelIterationProperties")
+var iFTnP = n("FlywheelIterationPropertiesList")
+var iIGsg = n("FlywheelIterationStatus")
+var ixsjf = n("FlywheelModelEvaluationMetrics")
+var itWCu = n("FlywheelProperties")
+var i1za6 = n("FlywheelS3Uri")
+var igYJ2 = n("FlywheelStatus")
+var iwOTO = n("FlywheelSummary")
+var i2FvG = n("FlywheelSummaryList")
+var iIHXP = n("Geometry")
+var iXW48 = n("IamRoleArn")
+var iwAi3 = n("InferenceUnitsInteger")
+var ib6mr = n("InputDataConfig")
+var irWOD = n("InputFormat")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var irJu9 = n("InvalidFilterException")
+var iR9Ra = n("InvalidRequestDetail")
+var iYxEw = n("InvalidRequestDetailReason")
+var iZR0K = n("InvalidRequestException")
+var iUax5 = n("InvalidRequestReason")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var i2UIR = n("JobNotFoundException")
+var iuDlJ = n("JobStatus")
+var ioqWK = n("KeyPhrase")
+var isGeA = n("KeyPhrasesDetectionJobFilter")
+var inq5x = n("KeyPhrasesDetectionJobProperties")
+var iRrNg = n("KeyPhrasesDetectionJobPropertiesList")
+var iKbe2 = n("KmsKeyId")
+var iwhmo = n("KmsKeyValidationException")
+var ioAOP = n("LabelDelimiter")
+var irJHp = n("LabelListItem")
+var ipas0 = n("LabelsList")
+var iKspc = n("LanguageCode")
+var iX8mP = n("ListOfBlockReferences")
+var iSfS0 = n("ListOfBlocks")
+var i4CHf = n("ListOfChildBlocks")
+var ij8k6 = n("ListOfClasses")
+var iEFHl = n("ListOfDescriptiveMentionIndices")
+var iX2EJ = n("ListOfDetectDominantLanguageResult")
+var i2JSR = n("ListOfDetectEntitiesResult")
+var iyonn = n("ListOfDetectKeyPhrasesResult")
+var iaFme = n("ListOfDetectSentimentResult")
+var i3GYg = n("ListOfDetectSyntaxResult")
+var i4Srd = n("ListOfDetectTargetedSentimentResult")
+var iltDr = n("ListOfDocumentReadFeatureTypes")
+var i9RQD = n("ListOfDocumentType")
+var ipliy = n("ListOfDominantLanguages")
+var ih5Mp = n("ListOfEntities")
+var i5PM9 = n("ListOfEntityLabels")
+var iBXgp = n("ListOfErrors")
+var iVt9f = n("ListOfExtractedCharacters")
+var i8IKk = n("ListOfKeyPhrases")
+var iWjSO = n("ListOfLabels")
+var idsMA = n("ListOfMentions")
+var ir1Lu = n("ListOfPiiEntities")
+var iMXIc = n("ListOfPiiEntityTypes")
+var iFc2w = n("ListOfRelationships")
+var i9Zv7 = n("ListOfSyntaxTokens")
+var i0GpF = n("ListOfTargetedSentimentEntities")
+var iZsjk = n("ListOfTextSegments")
+var ixmVE = n("ListOfToxicContent")
+var iadmZ = n("ListOfToxicLabels")
+var iuXGq = n("ListOfWarnings")
+var i6kX6 = n("MaskCharacter")
+var idmBR = n("MaxResultsInteger")
+var iF7i5 = n("MentionSentiment")
+var iqCM2 = n("ModelStatus")
+var iB9v2 = n("ModelType")
+var iwZzO = n("NumberOfDocuments")
+var i8w9k = n("NumberOfTopicsInteger")
+var isBLF = n("OutputDataConfig")
+var iPY78 = n("PageBasedErrorCode")
+var iaKxE = n("PageBasedWarningCode")
+var ilmrc = n("PartOfSpeechTag")
+var iquYg = n("PartOfSpeechTagType")
+var imB4Z = n("PiiEntitiesDetectionJobFilter")
+var iQR4w = n("PiiEntitiesDetectionJobProperties")
+var i6mwh = n("PiiEntitiesDetectionJobPropertiesList")
+var iOqDF = n("PiiEntitiesDetectionMaskMode")
+var i4tp7 = n("PiiEntitiesDetectionMode")
+var ijbll = n("PiiEntity")
+var ihver = n("PiiEntityType")
+var iuP8T = n("PiiOutputDataConfig")
+var i2HD8 = n("Point")
+var iSqGL = n("Policy")
+var ivNMf = n("PolicyRevisionId")
+var i2cjt = n("Polygon")
+var ifNZf = n("RedactionConfig")
+var ijenp = n("RelationshipsListItem")
+var icKJ4 = n("RelationshipType")
+var iLBAp = n("ResourceInUseException")
+var irvnm = n("ResourceLimitExceededException")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var io8vO = n("S3Uri")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var i2tTD = n("SemiStructuredDocumentBlob")
+var inFzO = n("SentimentDetectionJobFilter")
+var izHaE = n("SentimentDetectionJobProperties")
+var iuNcl = n("SentimentDetectionJobPropertiesList")
+var iX01c = n("SentimentScore")
+var iYVjv = n("SentimentType")
+var ixlMA = n("Split")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var ipeDF = n("SubnetId")
+var iqL0A = n("Subnets")
+var iXQxJ = n("SyntaxLanguageCode")
+var ibVoj = n("SyntaxToken")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var i1XdY = n("TargetedSentimentDetectionJobFilter")
+var iLyVM = n("TargetedSentimentDetectionJobProperties")
+var i6q6Z = n("TargetedSentimentDetectionJobPropertiesList")
+var iCpfd = n("TargetedSentimentEntity")
+var iPN2L = n("TargetedSentimentEntityType")
+var ipfV4 = n("TargetedSentimentMention")
+var idKJO = n("TargetEventTypes")
+var iUkkH = n("TaskConfig")
+var iCJv5 = n("TextSegment")
+var iikxL = n("TextSizeLimitExceededException")
+var inIVj = n("Timestamp")
+var irBxz = n("TooManyRequestsException")
+var iFXa7 = n("TooManyTagKeysException")
+var iMPOC = n("TooManyTagsException")
+var iX8WO = n("TopicsDetectionJobFilter")
+var inAiD = n("TopicsDetectionJobProperties")
+var iInmH = n("TopicsDetectionJobPropertiesList")
+var isf6a = n("ToxicContent")
+var iIopv = n("ToxicContentType")
+var ic6fU = n("ToxicLabels")
+var iZvwT = n("UnsupportedLanguageException")
+var iukeS = n("UpdateDataSecurityConfig")
+var iGr1e = n("VersionName")
+var iCMDq = n("VpcConfig")
+var ivzzi = n("WarningsListItem")
+var iaDDA = n("BatchDetectDominantLanguageRequest")
+var iq2nt = n("BatchDetectDominantLanguageResponse")
+var iE3YB = n("BatchDetectEntitiesRequest")
+var is0Sf = n("BatchDetectEntitiesResponse")
+var ivZrW = n("BatchDetectKeyPhrasesRequest")
+var imrgT = n("BatchDetectKeyPhrasesResponse")
+var iZA0E = n("BatchDetectSentimentRequest")
+var iL2p3 = n("BatchDetectSentimentResponse")
+var iJksz = n("BatchDetectSyntaxRequest")
+var ibxnk = n("BatchDetectSyntaxResponse")
+var i77wj = n("BatchDetectTargetedSentimentRequest")
+var iNVuu = n("BatchDetectTargetedSentimentResponse")
+var iOXdu = n("ClassifyDocumentRequest")
+var iTtV5 = n("ClassifyDocumentResponse")
+var iaiC1 = n("ContainsPiiEntitiesRequest")
+var iXCeb = n("ContainsPiiEntitiesResponse")
+var itErr = n("CreateDatasetRequest")
+var ieqKe = n("CreateDatasetResponse")
+var ijbQP = n("CreateDocumentClassifierRequest")
+var iTAxU = n("CreateDocumentClassifierResponse")
+var iHeBK = n("CreateEndpointRequest")
+var iKH0I = n("CreateEndpointResponse")
+var iV0aF = n("CreateEntityRecognizerRequest")
+var iR6Yn = n("CreateEntityRecognizerResponse")
+var iw6hw = n("CreateFlywheelRequest")
+var i3rXU = n("CreateFlywheelResponse")
+var iWteD = n("DeleteDocumentClassifierRequest")
+var i4KIe = n("DeleteDocumentClassifierResponse")
+var iVnmj = n("DeleteEndpointRequest")
+var iT834 = n("DeleteEndpointResponse")
+var iJ3xr = n("DeleteEntityRecognizerRequest")
+var im0rj = n("DeleteEntityRecognizerResponse")
+var iYCsp = n("DeleteFlywheelRequest")
+var iN4Z8 = n("DeleteFlywheelResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var iahkt = n("DescribeDatasetRequest")
+var i9Ofd = n("DescribeDatasetResponse")
+var iKcB3 = n("DescribeDocumentClassificationJobRequest")
+var i9bzK = n("DescribeDocumentClassificationJobResponse")
+var ixqpO = n("DescribeDocumentClassifierRequest")
+var ibj4Z = n("DescribeDocumentClassifierResponse")
+var iZBTK = n("DescribeDominantLanguageDetectionJobRequest")
+var iN6Vg = n("DescribeDominantLanguageDetectionJobResponse")
+var i9Z3k = n("DescribeEndpointRequest")
+var iTlkP = n("DescribeEndpointResponse")
+var ipqPW = n("DescribeEntitiesDetectionJobRequest")
+var iVfwG = n("DescribeEntitiesDetectionJobResponse")
+var iT5xJ = n("DescribeEntityRecognizerRequest")
+var it27w = n("DescribeEntityRecognizerResponse")
+var i3SX7 = n("DescribeEventsDetectionJobRequest")
+var iO6xP = n("DescribeEventsDetectionJobResponse")
+var iKvEI = n("DescribeFlywheelRequest")
+var irX0z = n("DescribeFlywheelIterationRequest")
+var ipZGT = n("DescribeFlywheelIterationResponse")
+var iHC2L = n("DescribeFlywheelResponse")
+var iYUOY = n("DescribeKeyPhrasesDetectionJobRequest")
+var i5POr = n("DescribeKeyPhrasesDetectionJobResponse")
+var iHbQQ = n("DescribePiiEntitiesDetectionJobRequest")
+var ieK2V = n("DescribePiiEntitiesDetectionJobResponse")
+var i9o0J = n("DescribeResourcePolicyRequest")
+var iZtWV = n("DescribeResourcePolicyResponse")
+var ipStE = n("DescribeSentimentDetectionJobRequest")
+var iPh9x = n("DescribeSentimentDetectionJobResponse")
+var iNLfI = n("DescribeTargetedSentimentDetectionJobRequest")
+var igRGi = n("DescribeTargetedSentimentDetectionJobResponse")
+var i0omH = n("DescribeTopicsDetectionJobRequest")
+var iIriS = n("DescribeTopicsDetectionJobResponse")
+var iCU7q = n("DetectDominantLanguageRequest")
+var iXMmh = n("DetectDominantLanguageResponse")
+var izBde = n("DetectEntitiesRequest")
+var izsHY = n("DetectEntitiesResponse")
+var irbvt = n("DetectKeyPhrasesRequest")
+var i619y = n("DetectKeyPhrasesResponse")
+var idXtF = n("DetectPiiEntitiesRequest")
+var is6rD = n("DetectPiiEntitiesResponse")
+var i2RAI = n("DetectSentimentRequest")
+var ib5ly = n("DetectSentimentResponse")
+var iEUsa = n("DetectSyntaxRequest")
+var ik8C4 = n("DetectSyntaxResponse")
+var ictFm = n("DetectTargetedSentimentRequest")
+var im26M = n("DetectTargetedSentimentResponse")
+var i9MuN = n("DetectToxicContentRequest")
+var i7hj2 = n("DetectToxicContentResponse")
+var ibd8C = n("ImportModelRequest")
+var i1HyM = n("ImportModelResponse")
+var iZ32p = n("ListDatasetsRequest")
+var iZljo = n("ListDatasetsResponse")
+var iAqkZ = n("ListDocumentClassificationJobsRequest")
+var itgNz = n("ListDocumentClassificationJobsResponse")
+var i8Tty = n("ListDocumentClassifiersRequest")
+var iE7rQ = n("ListDocumentClassifiersResponse")
+var iTnwx = n("ListDocumentClassifierSummariesRequest")
+var iwKcw = n("ListDocumentClassifierSummariesResponse")
+var iQNKi = n("ListDominantLanguageDetectionJobsRequest")
+var i7WQv = n("ListDominantLanguageDetectionJobsResponse")
+var iJWdM = n("ListEndpointsRequest")
+var iOlNI = n("ListEndpointsResponse")
+var iedcU = n("ListEntitiesDetectionJobsRequest")
+var iSXum = n("ListEntitiesDetectionJobsResponse")
+var ii4mD = n("ListEntityRecognizersRequest")
+var iMUNz = n("ListEntityRecognizersResponse")
+var i6T6a = n("ListEntityRecognizerSummariesRequest")
+var i84QS = n("ListEntityRecognizerSummariesResponse")
+var iuTDJ = n("ListEventsDetectionJobsRequest")
+var icGwE = n("ListEventsDetectionJobsResponse")
+var ixXjV = n("ListFlywheelIterationHistoryRequest")
+var if0lB = n("ListFlywheelIterationHistoryResponse")
+var iqeVf = n("ListFlywheelsRequest")
+var i3hEA = n("ListFlywheelsResponse")
+var icgJM = n("ListKeyPhrasesDetectionJobsRequest")
+var il8Z6 = n("ListKeyPhrasesDetectionJobsResponse")
+var iWiuo = n("ListPiiEntitiesDetectionJobsRequest")
+var i1ti0 = n("ListPiiEntitiesDetectionJobsResponse")
+var i7jp9 = n("ListSentimentDetectionJobsRequest")
+var isB03 = n("ListSentimentDetectionJobsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iEjFk = n("ListTargetedSentimentDetectionJobsRequest")
+var iPE2Q = n("ListTargetedSentimentDetectionJobsResponse")
+var iX7pg = n("ListTopicsDetectionJobsRequest")
+var ihBg3 = n("ListTopicsDetectionJobsResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var ieBgt = n("StartDocumentClassificationJobRequest")
+var ijJ6o = n("StartDocumentClassificationJobResponse")
+var ipvhB = n("StartDominantLanguageDetectionJobRequest")
+var iksNE = n("StartDominantLanguageDetectionJobResponse")
+var i2Bhh = n("StartEntitiesDetectionJobRequest")
+var iWRoE = n("StartEntitiesDetectionJobResponse")
+var i0oNQ = n("StartEventsDetectionJobRequest")
+var iHL3h = n("StartEventsDetectionJobResponse")
+var i5IM7 = n("StartFlywheelIterationRequest")
+var iYekJ = n("StartFlywheelIterationResponse")
+var ixvWp = n("StartKeyPhrasesDetectionJobRequest")
+var irWm4 = n("StartKeyPhrasesDetectionJobResponse")
+var ih1tx = n("StartPiiEntitiesDetectionJobRequest")
+var inMor = n("StartPiiEntitiesDetectionJobResponse")
+var iRr5y = n("StartSentimentDetectionJobRequest")
+var iGsSM = n("StartSentimentDetectionJobResponse")
+var ivO4a = n("StartTargetedSentimentDetectionJobRequest")
+var iylns = n("StartTargetedSentimentDetectionJobResponse")
+var iUVHW = n("StartTopicsDetectionJobRequest")
+var iYgxi = n("StartTopicsDetectionJobResponse")
+var iJQtr = n("StopDominantLanguageDetectionJobRequest")
+var ijfcb = n("StopDominantLanguageDetectionJobResponse")
+var iXuhm = n("StopEntitiesDetectionJobRequest")
+var iyF7Q = n("StopEntitiesDetectionJobResponse")
+var iWL8D = n("StopEventsDetectionJobRequest")
+var imN6r = n("StopEventsDetectionJobResponse")
+var iPVGC = n("StopKeyPhrasesDetectionJobRequest")
+var iis8h = n("StopKeyPhrasesDetectionJobResponse")
+var iYSaw = n("StopPiiEntitiesDetectionJobRequest")
+var iMBAd = n("StopPiiEntitiesDetectionJobResponse")
+var i1Rju = n("StopSentimentDetectionJobRequest")
+var ii3sJ = n("StopSentimentDetectionJobResponse")
+var i8HP2 = n("StopTargetedSentimentDetectionJobRequest")
+var iVwod = n("StopTargetedSentimentDetectionJobResponse")
+var iOgVd = n("StopTrainingDocumentClassifierRequest")
+var iAVHN = n("StopTrainingDocumentClassifierResponse")
+var iQQcY = n("StopTrainingEntityRecognizerRequest")
+var iw9by = n("StopTrainingEntityRecognizerResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var icbim = n("UpdateEndpointRequest")
+var iLgfa = n("UpdateEndpointResponse")
+var iBzTN = n("UpdateFlywheelRequest")
+var iRyjP = n("UpdateFlywheelResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mvaI7 = l(&sFeyk)
+var mJTjl = l(&szNqw, &sfCRq)
+var mvfJn = l(&s6A9I, &slDcY, &snIMq, &sRzNg, &sD1cG, &s2Pb5)
+var mBZ17 = l(&sJCB3, &s2fsu)
+var m63dl = l(&skwxK, &sFvmz)
+var mRNmV = l(&sOtSR, &sRaNS)
+var mm3Bv = l(&sxekO, &suwzS, &sJMET)
+var ms8kL = l(&sj1s4, &sbJ1W)
+var mqYUE = l(&sK8SU, &sZszT)
+var mwI3R = l(&s76i5, &syUXe, &sOsgb)
+var mii2X = l(&s2Izt)
+var mAH72 = l(&sIORE)
+var m8Qbo = l(&sWfss, &s4Kxs, &sUBSd, &s0YuP, &sGCSq, &s3dBW)
+var meNyn = l(&sAIDe, &sRsz1, &sXx5G, &swAGc)
+var mhhjw = l(&sOJ6A, &s9RCm)
+var mEhbg = l(&sWjky, &szAwF, &shc0q, &sla9n)
+var mYwZP = l(&sNDCB, &sB9nx, &svChu)
+var mGEeT = l(&s2yZq, &sBRRt, &s8T9b, &s2ti8, &s9pf7, &s2JWT, &s4CHm, &svG5C)
+var mOdA9 = l(&sU56G, &s9vOH, &sSrF3, &sL7b1)
+var mXhbY = l(&sBycr)
+var mNeXx = l(&scUHw)
+var mD4YH = l(&swoye, &sDBnH, &sHPYE, &saXqC)
+var mYGEH = l(&sE6wf)
+var m5UXN = l(&sZuFF, &s3WXK, &s4eQt, &swgzL, &s9I1W)
+var m0qWL = l(&seLug, &sRVMU)
+var mCzrh = l(&sauA6, &sgD6w)
+var mztOc = l(&sQEiP)
+var m55GN = l(&smE6z, &s0je1)
+var mNcRF = l(&sOalh)
+var mlwP5 = l(&s55tq, &sBXdL, &stcpt)
+var muUN1 = l(&sia0O, &sjmkN, &scc5w, &sU8PG)
+var mgHcy = l(&syHNw, &sBwb3, &sQTh8, &sg4YR)
+var mNao7 = lh(&hNao7, &scRdH, &sGN7k, &spvDr, &s4JJ7, &slokY, &s2ewU, &sUIag, &s5Cg8, &s2zZz, &sY7NB)
+var mDqXP = l(&soDWI)
+var mTdsX = l(&sMwUp, &sB1xL, &sx9Nu)
+var mzaRl = l(&sw8UU, &sQRTE)
+var mdrcc = l(&ssab9, &svwkh, &s0y0a)
+var mUE8A = l(&s0OC9, &shZQr)
+var mr53q = l(&sXGRy, &sPjmr, &soN16, &soxwh)
+var m7YQd = lh(&h7YQd, &sWFnH, &sGOdp, &seHM8, &sg8aP, &stiff, &slOty, &sFDdl, &sUx6U, &sgPGz, &stfqY, &sWlH4, &s32Gn, &sfD67, &shMwt)
+var mDWH9 = l(&s3t4l)
+var mJ3vh = l(&s92nl)
+var mvEvw = l(&sxxNj, &slj79)
+var mMA91 = l(&siVTo, &sMDpt)
+var mrmpd = l(&sjWXk, &sKM0h)
+var mmvTw = l(&sBYzr, &sV3jM, &s1C7g, &sxskR)
+var mISC1 = l(&sy7KW, &sdvAn, &su1C4, &s8dJm, &sU2id, &s0SRY, &sE1BQ, &sTTBb)
+var m5ddS = l(&svKry, &s9Kyb)
+var mcS8C = l(&sjS2f, &st210, &sO5Tx)
+var mGeKK = lh(&hGeKK, &sh5On, &sCNFu, &sOx0a, &sOQRD, &s1OVr, &s0X9Q, &sWUcy, &sF2MQ, &svL9O, &s7ZFI, &sFvWz, &sK2NX, &se00P, &sT112, &sxuT3, &sWT5O, &sE8TT, &sgL0A, &s0GWZ)
+var m3NWC = l(&s6cZ0)
+var mCopo = l(&szEm5)
+var mPk1e = l(&sO4Si, &sbhKY, &sRDDd, &si1B5, &sengA)
+var mcUBI = l(&ssdDN, &sufeb, &sdUk6)
+var m7dfg = l(&s1lc2, &sCNnq)
+var muIYh = l(&sgd3k, &sCR3j)
+var m9XMO = l(&sWSWG, &sisRP, &sbOmJ)
+var mmO1W = l(&srAUa, &sO5Mr)
+var mgjXJ = l(&sf4Ms, &smpmV)
+var mLFD1 = l(&s0Vdx, &szbn9, &sWk6D, &ssV5F, &s1Sph, &swkCd, &ssQpS)
+var mSGr0 = l(&sSxrm, &s1uQf)
+var m087X = l(&sq0em, &sOYhi)
+var mj4jK = l(&sXhD8, &sN0Pw, &ssABa, &s1Ojn)
+var m2BaQ = lh(&h2BaQ, &sz4qG, &srqBR, &suDAC, &sdZsG, &sQKLO, &sIslJ, &sJrrY, &s4TgX, &s7aRg, &sASe2, &s24My, &sZ481)
+var mivQf = l(&sPKQy)
+var mi0WT = l(&s5tFp, &s6LdH, &spac0, &sulUq)
+var masl8 = lh(&hasl8, &sN6HW, &sqZhP, &sNcLR, &sQ63y, &sVqVT, &shPv8, &sIrAB, &sj6HW, &sA2bR, &slOgc, &sFQtY, &ssrJD)
+var mO6kA = l(&sL3VD)
+var mReaJ = l(&s21S6, &sGrY2, &suaIN, &ssO1U, &sJAT0)
+var mkafw = l(&sSKdI, &sbuj6, &sSGSa, &sKuW9)
+var mFHwG = lh(&hFHwG, &smVXM, &sLHt9, &szgbR, &sGBYx, &sLZRZ, &sosdA, &saXdD, &sDjrB, &saWWw, &s6cNW, &sNZpa, &s5Mz6, &sSJis, &s4Rix, &sklsh)
+var mNGBF = l(&s7tud)
+var manCn = l(&su1DZ, &smtoz, &sqIxh, &s1RSR, &sXppG, &syNkx)
+var msYyp = l(&s2WDk, &s6m9Y)
+var mJP0E = l(&sxXax)
+var mJVwY = l(&sGLMH, &sTfuR)
+var mblFA = l(&szO5O)
+var m3rWs = l(&sct9b, &syNmM)
+var metpk = l(&sqsXU, &siy7g, &s6ED9)
+var mHeKL = l(&skxT4)
+var mbkaB = l(&sJrPZ, &sPsmL, &s0r3Z)
+var m2UYD = l(&stnrx, &sW8nV, &srEKB, &sgMIe)
+var mqLNn = l(&s1JLW, &sDSyx, &sWoDT, &s4rTR, &s59zf, &sL7c6)
+var mAvpm = l(&sz3ME, &sQS2z, &stfLU, &sYFft)
+var mZKK1 = l(&sp5Fi)
+var m2zD8 = l(&sxswf, &sZoBN, &swJUH)
+var m5J23 = l(&sZBOs)
+var mcE7Q = lh(&hcE7Q, &sSAtp, &suamP, &sZ5S7, &s9uIe, &sYt1R, &sE29g, &sYLsx, &sBlWo, &sMriZ, &ssVmx, &socDC, &sVMHU, &sKNaa, &sLQDy, &s6ntu, &sWE3A, &srrzT, &sFbIk)
+var mUzNK = l(&s9Qkl)
+var mSS4P = l(&sEDFG)
+var mv4n7 = l(&spaHj, &snCSi, &sWmso, &s29lM, &sVCpL)
+var mKOhj = lh(&hKOhj, &sJHNt, &sK2QJ, &smSxY, &sjs2q, &sGTq4, &sA8HS, &syYzQ, &stGXb, &sCfGW)
+var mVsEm = l(&sH3WP, &sOgxx, &sPuqf)
+var mPj9R = l(&suXCG)
+var mw36K = l(&sMU52)
+var ms8As = l(&s7VqU, &sOtOC, &srThR)
+var mV7RO = l(&sX9rp, &sjN68, &sxjBC, &syKn2)
+var mUStf = lh(&hUStf, &sjv2H, &suciq, &sjraw, &sos0z, &spjma, &sWuC9, &spQvQ, &shib0, &sN4jr, &s6RCr, &sEs8A, &sNszs)
+var mizQC = l(&s4V4W)
+var m9Y6z = l(&sVD6v, &spC63)
+var mAwWG = l(&sXqXf, &s8KRi, &sz1ai)
+var mj9PX = l(&s24tR, &sQKKv)
+var mA5SE = lh(&hA5SE, &swtwR, &spAZX, &sqLId, &sWvXE, &s22PV, &sdWq6, &syidZ, &sA2TJ, &saCqu, &sMHS9, &sqiEH)
+var mFTnP = l(&sRJlK)
+var mIGsg = l(&snUkz, &smex6, &sTNgG, &sepnn, &sBHHe, &sshAc)
+var mxsjf = l(&sVoIa, &sLvNA, &segyb, &swgBH)
+var mtWCu = lh(&htWCu, &svDy5, &s0b79, &sVCbk, &sgZli, &swn31, &slAWN, &s3I2u, &s9FSw, &sfR3Q, &spO8Y, &sNQnK, &sO6CE)
+var mgYJ2 = l(&sw3of, &snl04, &sGqXJ, &saSHv, &sz8Y0)
+var mwOTO = lh(&hwOTO, &sGjpq, &sr5BA, &s3LTO, &sBeUM, &smz9A, &sBOKo, &sgGDO, &sg8HA, &sBttf)
+var m2FvG = l(&sUtJN)
+var mIHXP = l(&sEZsw, &sAjQH)
+var mb6mr = l(&soHTJ, &s2JNx, &svbZD)
+var mrWOD = l(&s2pOY, &sq9VL)
+var mw1MU = l(&svx6u)
+var mrJu9 = l(&sKiHn)
+var mR9Ra = l(&sgxYV)
+var mYxEw = l(&s9Jfg, &somt1, &s33QX, &s8VnS)
+var mZR0K = l(&siqIo, &s5h1i, &shlX5)
+var mUax5 = l(&scAxJ)
+var m2UIR = l(&swTcs)
+var muDlJ = l(&suHLS, &szV1b, &sx2aP, &sVHJ7, &sW4Ga, &sb8qm)
+var moqWK = l(&sUios, &sFJZh, &sOZFr, &sCzDl)
+var msGeA = l(&s2QuQ, &s5J7w, &sctbb, &sGgEt)
+var mnq5x = lh(&hnq5x, &sj0zS, &sSlMY, &s43ya, &sKUUh, &szkKh, &s5cRE, &sTou5, &sWFxX, &stnRU, &svBLa, &sF5Yi, &sefbN, &sSYNa)
+var mRrNg = l(&sfQiM)
+var mwhmo = l(&sK6BO)
+var mpas0 = l(&shWml)
+var mKspc = lh(&hKspc, &sFegL, &sX1qi, &sLPHA, &sE8o8, &svB77, &soBKq, &s49YJ, &soSy7, &sT5XQ, &sWXn1, &sIlBR, &sZX3H)
+var mX8mP = l(&srUGb)
+var mSfS0 = l(&sCYcG)
+var m4CHf = l(&sTRHr)
+var mj8k6 = l(&sNegs)
+var mEFHl = l(&s7f3p)
+var mX2EJ = l(&sFxtK)
+var m2JSR = l(&s0UiI)
+var myonn = l(&swiPq)
+var maFme = l(&srh1v)
+var m3GYg = l(&sOoom)
+var m4Srd = l(&sELee)
+var mltDr = l(&s575m)
+var m9RQD = l(&s0lKR)
+var mpliy = l(&sIdDd)
+var mh5Mp = l(&sE3vI)
+var m5PM9 = l(&sBd02)
+var mBXgp = l(&saXm7)
+var mVt9f = l(&sXbAf)
+var m8IKk = l(&sGA13)
+var mWjSO = l(&sFo9v)
+var mdsMA = l(&skOF9)
+var mr1Lu = l(&sH6TG)
+var mMXIc = l(&ss6bP)
+var mFc2w = l(&sUduD)
+var m9Zv7 = l(&sRiEn)
+var m0GpF = l(&sl9KG)
+var mZsjk = l(&sz4RT)
+var mxmVE = l(&sGH5n)
+var madmZ = l(&sobTs)
+var muXGq = l(&slKLI)
+var mF7i5 = l(&sNvsG, &soxfy)
+var mqCM2 = l(&sl6Kp, &sqsGP, &saT2w, &s9d07, &sIv72, &sX5f0, &s1Ib3, &sBqeO)
+var mB9v2 = l(&s6LQ1, &sQN0Y)
+var msBLF = l(&syk3X, &szxil)
+var mPY78 = l(&skMvF, &sBtOP, &sJNGm, &snlx1, &s47mI)
+var maKxE = l(&saQFj, &sQW7n)
+var mlmrc = l(&svcL0, &skbvr)
+var mquYg = lh(&hquYg, &sx2Ww, &sx6Z2, &slWTx, &sBls1, &svKrQ, &szhMl, &sluU6, &sVJBk, &sBiQg, &s0Xp7, &sq6RF, &sooyP, &sp16H, &sE673, &sju0D, &sKwLi, &sSqQt, &szUng)
+var mmB4Z = l(&s8KEt, &s7Zr7, &sQSy4, &s5SJd)
+var mQR4w = lh(&hQR4w, &s6WFF, &sFu03, &spMxD, &sp2af, &sI8gM, &saCoD, &slquW, &siKoB, &st3K9, &sfPfJ, &skr0k, &sn2vB, &s9TQY)
+var m6mwh = l(&s4cul)
+var mOqDF = l(&swdAJ, &siJrN)
+var m4tp7 = l(&syCeY, &sz3US)
+var mjbll = l(&sB9a5, &sGfbb, &sZbAN, &s3dSn)
+var mhver = lh(&hhver, &soC9e, &sPLEW, &sDyp5, &s1U3D, &sVOWu, &snNwV, &sXMBG, &sG74U, &sZxod, &sLxDI, &sUw22, &scSol, &sqFbI, &sHaaN, &sJCp6, &sSHEF, &sek1P, &sL89g, &sIGGG, &s86ps, &sTk5n, &sacxW, &sOaag, &sgZeT, &s1zfC, &sr0jl, &sY1QT, &s9t6i, &sOTdU, &sCB3G, &sRn77, &sBho4, &s7kMV, &s8NUP, &sWmu9, &sE5Gd, &sjrdw)
+var muP8T = l(&ssRba, &sXHOF)
+var m2HD8 = l(&sYQxU, &sdP8R)
+var m2cjt = l(&sHblw)
+var mfNZf = l(&sd3li, &sbMD0, &s4YYo)
+var mjenp = l(&soe34, &s8uS5)
+var mcKJ4 = l(&soTcO)
+var mLBAp = l(&sZKgt)
+var mrvnm = l(&sEM4s)
+var mvunP = l(&sYgrR)
+var mZr70 = l(&si6KE)
+var mP7pJ = l(&s0WCH)
+var mnFzO = l(&sNp7a, &sHhpi, &s6C4m, &sDN2N)
+var mzHaE = lh(&hzHaE, &stJR7, &sqzQ1, &s0vd3, &sgyYp, &sm9CD, &svMeZ, &sNDh9, &su8pM, &sQzbA, &spkQd, &sQPqJ, &sNl3W, &sjI6H)
+var muNcl = l(&sgBG7)
+var mX01c = l(&sem89, &so5p7, &sVyFS, &sIe0r)
+var mYVjv = l(&sOPg4, &soMkY, &syIB9, &s1jSb)
+var mxlMA = l(&szOYg, &sKgMy)
+var m8AwC = l(&sC1Gl)
+var mqL0A = l(&sF8Yu)
+var mXQxJ = l(&sbUiW, &sZ04S, &s3lP7, &sIYD1, &s9Wpb, &saTfI)
+var mbVoj = l(&sddTA, &sNiaX, &sJGnl, &s3SY6, &siCid)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m1XdY = l(&sqMvB, &sbAti, &setc1, &ssbxG)
+var mLyVM = lh(&hLyVM, &sZ2R5, &se8GQ, &srAFF, &scwt4, &sPCnV, &s5SIc, &sB405, &sE7qJ, &sCo9q, &s4jpI, &s2UQG, &s2Ftm, &sHVVs)
+var m6q6Z = l(&sIInd)
+var mCpfd = l(&sF7qs, &sEE83)
+var mPN2L = lh(&hPN2L, &spVxj, &sjBr0, &sYEKr, &skolR, &saXbS, &sjMiq, &sMpK4, &setax, &sjU0A, &sp6mq, &sjCVU, &swbWP, &sRfjU, &s1pXP, &seSVg, &sjonn, &sfwKz)
+var mpfV4 = l(&sJit9, &sgXmk, &sVpbI, &sCS4m, &sKjM4, &siodq, &sYP8E)
+var mdKJO = l(&spRkd)
+var mUkkH = l(&sKokp, &shBVh, &sMlPu)
+var mCJv5 = l(&sk7As)
+var mikxL = l(&skM8I)
+var mrBxz = l(&suCcj)
+var mFXa7 = l(&sOxY3)
+var mMPOC = l(&s6tpU)
+var mX8WO = l(&sicKe, &sUCQ4, &sYcK1, &s8cCa)
+var mnAiD = lh(&hnAiD, &sPs8i, &sF8q4, &sT0CI, &sBsvI, &sKOYu, &sfBgS, &sXbr9, &snEgd, &s2wWO, &s2T0v, &sfEgq, &sJ68t, &ssGFk)
+var mInmH = l(&sBMqN)
+var msf6a = l(&sQWcr, &sbz2Q)
+var mIopv = l(&sUD36, &svsdm, &spHD4, &szYb6, &swNm6, &sBBJB, &sfsz0)
+var mc6fU = l(&sFUSR, &shGJJ)
+var mZvwT = l(&sRD2i)
+var mukeS = l(&saVP6, &sxJl1, &sscMv)
+var mCMDq = l(&sotHN, &sOJnT)
+var mvzzi = l(&s2nBu, &sqCZp, &sBMrv)
+var maDDA = l(&s5ZSp)
+var mq2nt = l(&sPwDj, &sRnX1)
+var mE3YB = l(&socmG, &sArqd)
+var ms0Sf = l(&sGk7E, &sVUoG)
+var mvZrW = l(&sGXgg, &slcqX)
+var mmrgT = l(&sSogF, &sXD5P)
+var mZA0E = l(&stW4l, &szhRJ)
+var mL2p3 = l(&sAQYD, &sLSLD)
+var mJksz = l(&sWotZ, &s9lXn)
+var mbxnk = l(&sIH8j, &sxNsr)
+var m77wj = l(&sFxtN, &sp1UF)
+var mNVuu = l(&seypj, &slyqn)
+var mOXdu = l(&slxtI, &sU4Us, &sMsII, &siSEr)
+var mTtV5 = l(&s9Rlo, &sm19d, &sC0HK, &sGdmb, &svqJd, &sOBmL)
+var maiC1 = l(&sg53G, &sePwz)
+var mXCeb = l(&s4xB8)
+var mtErr = l(&sthWr, &sis8S, &sl2c7, &sWp7P, &s1kwR, &s3Zxc, &s0gu4)
+var meqKe = l(&sX1s9)
+var mjbQP = lh(&hjbQP, &sYQRO, &sD2bk, &sWIhO, &sfkaw, &sDF7n, &s79y3, &sNi6Z, &sDzNF, &s8it6, &saSBq, &sQvkO, &s8qJ2, &s0a65)
+var mTAxU = l(&ss6XJ)
+var mHeBK = l(&sHvRh, &sfRSc, &sd0cz, &szHAR, &s166O, &sFxyv, &sjca2)
+var mKH0I = l(&sbJXz, &snEDn)
+var mV0aF = lh(&hV0aF, &seWuf, &sfuXR, &soY91, &s0i3d, &sO7Bn, &sNAOw, &sh28P, &sZTM7, &s1fPM, &sG8jZ, &s5J1T)
+var mR6Yn = l(&sOA6m)
+var mw6hw = lh(&hw6hw, &sSfsa, &soEQq, &s44Mi, &sWk4W, &sD6ib, &sGvPq, &sQGaC, &s5UKG, &szrNA)
+var m3rXU = l(&sbAGQ, &sp9di)
+var mWteD = l(&sLCxj)
+var mVnmj = l(&svudN)
+var mJ3xr = l(&s1VRd)
+var mYCsp = l(&sjt9f)
+var mgsIJ = l(&shmXI, &sHdGX)
+var mahkt = l(&swOk1)
+var m9Ofd = l(&stuo9)
+var mKcB3 = l(&sFvxa)
+var m9bzK = l(&sYLKt)
+var mxqpO = l(&s7HWa)
+var mbj4Z = l(&sQi3U)
+var mZBTK = l(&sqFkt)
+var mN6Vg = l(&sRFIZ)
+var m9Z3k = l(&sUQH2)
+var mTlkP = l(&sL4rP)
+var mpqPW = l(&sUCv1)
+var mVfwG = l(&stRHW)
+var mT5xJ = l(&sq4ug)
+var mt27w = l(&sEb5A)
+var m3SX7 = l(&s1ZAB)
+var mO6xP = l(&sUsfL)
+var mKvEI = l(&stBrb)
+var mrX0z = l(&saYLV, &sBSkb)
+var mpZGT = l(&sO6DH)
+var mHC2L = l(&sEzFH)
+var mYUOY = l(&simsC)
+var m5POr = l(&s8qPT)
+var mHbQQ = l(&s4NS9)
+var meK2V = l(&s4vNf)
+var m9o0J = l(&sDH7S)
+var mZtWV = l(&sCjmX, &sgrg7, &snaiu, &sz0US)
+var mpStE = l(&sN3KQ)
+var mPh9x = l(&sE6vj)
+var mNLfI = l(&sU9SI)
+var mgRGi = l(&sdbFn)
+var m0omH = l(&sB2vm)
+var mIriS = l(&sg1uM)
+var mCU7q = l(&sLcpg)
+var mXMmh = l(&shi6U)
+var mzBde = l(&se2kk, &sU95h, &sJkfX, &sbdeP, &sCajg)
+var mzsHY = l(&sEITS, &s8jia, &s9CGH, &sYvxS, &sG97X)
+var mrbvt = l(&sVDjN, &sOc6G)
+var m619y = l(&sir9a)
+var mdXtF = l(&sD0Zx, &sJFBy)
+var ms6rD = l(&sEbIg)
+var m2RAI = l(&scPaj, &s8zv7)
+var mb5ly = l(&sz9L3, &sGzym)
+var mEUsa = l(&sRAyO, &s1TsB)
+var mk8C4 = l(&sJdY8)
+var mctFm = l(&s1qhz, &su4qz)
+var mm26M = l(&s9tHR)
+var m9MuN = l(&s7xQz, &sYpMt)
+var m7hj2 = l(&sz38W)
+var mbd8C = l(&szyrl, &s5SB8, &spO8v, &sacC9, &sI2NI, &sAtJs)
+var m1HyM = l(&ssZtd)
+var mZ32p = l(&s2Akq, &sdx34, &sTSf2, &sw2SY)
+var mZljo = l(&svVwU, &senpG)
+var mAqkZ = l(&s7npd, &s0RHY, &sSXpc)
+var mtgNz = l(&sT3Tv, &sXYqz)
+var m8Tty = l(&sUCsJ, &sBqXG, &suSxo)
+var mE7rQ = l(&s346i, &s8gye)
+var mTnwx = l(&sm6oD, &sk91T)
+var mwKcw = l(&sYpN6, &se9EG)
+var mQNKi = l(&sT6BU, &sXl9Z, &siCut)
+var m7WQv = l(&sPSHM, &sRrRc)
+var mJWdM = l(&sG5Xr, &shZSf, &s4oA9)
+var mOlNI = l(&scoL5, &so8yA)
+var medcU = l(&sumwB, &shWEb, &syH8F)
+var mSXum = l(&stxRN, &sr2hU)
+var mi4mD = l(&ssU4w, &siWWL, &sBRSf)
+var mMUNz = l(&sydCc, &sEgnQ)
+var m6T6a = l(&sKMRt, &sbZbv)
+var m84QS = l(&szJTq, &sVzuh)
+var muTDJ = l(&sqKj1, &sWB6j, &sGe2t)
+var mcGwE = l(&saBfN, &s1VB2)
+var mxXjV = l(&sRL9C, &sOORU, &scoNJ, &s1tNK)
+var mf0lB = l(&sJk93, &sg638)
+var mqeVf = l(&sBqwn, &skZtR, &s93OH)
+var m3hEA = l(&s5VMx, &sSPvn)
+var mcgJM = l(&sUis2, &slJVt, &st0Yr)
+var ml8Z6 = l(&sPOpm, &s5Udz)
+var mWiuo = l(&sGXn9, &syfgC, &sDKEB)
+var m1ti0 = l(&sbBDr, &seJgg)
+var m7jp9 = l(&s4dw5, &sYMzu, &sDTy9)
+var msB03 = l(&sGa2a, &svHAs)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sghIT, &sXaSM)
+var mEjFk = l(&sNVUW, &swHyO, &siUYL)
+var mPE2Q = l(&sqQP1, &sxiiq)
+var mX7pg = l(&s5dzo, &sRiTG, &srina)
+var mhBg3 = l(&saq4A, &sOzpd)
+var mhSGw = l(&sInC0, &s8w9t, &s5wSH)
+var mV188 = l(&sYstL)
+var meBgt = lh(&heBgt, &sDlLk, &sGMuX, &sqlqk, &s2kqN, &sz9oP, &st4TK, &sPMaC, &swwWd, &sNbPz, &sM01I)
+var mjJ6o = l(&s2w8t, &sFPfO, &sDqIV, &sj4el)
+var mpvhB = l(&sDqAq, &sX0L2, &sM9F1, &sKssU, &sIYdn, &sDv2N, &sboTH, &sL3Pb)
+var mksNE = l(&s4eeH, &se2KY, &sWtoa)
+var m2Bhh = lh(&h2Bhh, &sdbOM, &sGRB9, &sibfX, &szPVM, &sgEhR, &sEh7t, &srfEv, &sXutG, &s2U7P, &sRlQI, &swsQ3)
+var mWRoE = l(&sj9Nv, &sbgIq, &swvBo, &sRfVA)
+var m0oNQ = l(&sqraR, &stEqS, &sh863, &shWhO, &sFoHO, &sKvDM, &sSSJf, &soaeX)
+var mHL3h = l(&sM1Sm, &sYMrh, &s2UPz)
+var m5IM7 = l(&s94TY, &sPrEb)
+var mYekJ = l(&s5vnF, &s6DvJ)
+var mxvWp = lh(&hxvWp, &sjDw8, &sOtdm, &sYPld, &spIbU, &sJlcN, &sP5J1, &sL3tg, &sBkYn, &sXuQe)
+var mrWm4 = l(&sPBZa, &sv5Tk, &siHtV)
+var mh1tx = lh(&hh1tx, &swXBC, &steR5, &sHP2l, &s9TQ3, &sqFkj, &sAo6u, &sIcNq, &sJ76O, &sPSqv)
+var mnMor = l(&s5TO8, &shHpm, &s95eb)
+var mRr5y = lh(&hRr5y, &szz3A, &sPULv, &srmmV, &snV6G, &sGbAn, &s1YlG, &slsoO, &sU2sU, &sMFvJ)
+var mGsSM = l(&sAwLU, &sAfpH, &sy7CC)
+var mvO4a = lh(&hvO4a, &s44Q9, &sWYa0, &sMm1b, &sEdug, &s6uLx, &sC6P1, &sYgMS, &sb1JY, &sAaR6)
+var mylns = l(&smKDD, &snDJG, &s0U63)
+var mUVHW = lh(&hUVHW, &sLETi, &sduPU, &s1iwF, &sX5wZ, &szDXw, &sGeY9, &sDkzV, &swnnE, &sAubK)
+var mYgxi = l(&sY71P, &s7TPu, &sOvcN)
+var mJQtr = l(&shOFh)
+var mjfcb = l(&sbNom, &sH7Zm)
+var mXuhm = l(&s9zjc)
+var myF7Q = l(&smus8, &s3w1I)
+var mWL8D = l(&soqxl)
+var mmN6r = l(&sAMvP, &s0t1b)
+var mPVGC = l(&sBR55)
+var mis8h = l(&spDr3, &smo0N)
+var mYSaw = l(&sLuI0)
+var mMBAd = l(&stLYM, &s8XRp)
+var m1Rju = l(&somd1)
+var mi3sJ = l(&sgNA5, &swOtE)
+var m8HP2 = l(&szEk6)
+var mVwod = l(&sNRBA, &sO6tf)
+var mOgVd = l(&sVswQ)
+var mQQcY = l(&svUXL)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mcbim = l(&sLojC, &sy7U8, &s9e0t, &sQrvG, &sQqRw)
+var mLgfa = l(&sys2f)
+var mBzTN = l(&sLddY, &s9wLh, &s9AQD, &sxmhL)
+var mRyjP = l(&sa2Is)
+
+var hNao7 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 5, 0, 2, 0, 0, 0, 0, 0, 0, 0, 10, 8, 7, 0, 0, 0, 3, 4,
+	6, 0, 1, 9, 0, 0, 0, 0,
+}}
+var h7YQd = smithy.MemberHash{Seed: 39, Slots: []uint16{
+	0, 4, 0, 0, 0, 0, 14, 1, 2, 0, 10, 5, 13, 8, 11, 0, 0, 0, 0, 7, 0, 0, 3, 9,
+	0, 0, 0, 0, 6, 0, 0, 12,
+}}
+var hGeKK = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 2, 0, 0, 11, 0, 0, 13, 18, 0, 0, 8, 0, 0, 0, 5, 0, 0, 0, 9, 10, 17, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 19, 0,
+	0, 0, 0, 0, 0, 12, 0, 15, 0, 0, 0, 1, 16, 0, 6, 0,
+}}
+var h2BaQ = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 4, 2, 0, 0, 10, 1, 8, 5, 0, 0, 0, 0, 9, 0, 6, 12, 0, 11, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 3, 7, 0,
+}}
+var hasl8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 11, 7, 0, 0, 0, 6, 0, 0, 12, 0, 0, 0, 1, 0, 4, 9, 5, 3, 0, 0, 0, 0, 0,
+	2, 0, 0, 8, 10, 0, 0, 0,
+}}
+var hFHwG = smithy.MemberHash{Seed: 112, Slots: []uint16{
+	0, 0, 5, 0, 11, 3, 14, 10, 0, 4, 15, 0, 0, 12, 0, 0, 0, 0, 2, 0, 13, 0, 0, 0,
+	6, 1, 0, 0, 7, 8, 0, 9,
+}}
+var hcE7Q = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 12, 16, 0, 0, 8, 0, 10, 0, 5, 0, 0, 0, 9, 18, 15, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 7, 17, 0,
+	0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 14, 0, 6, 0,
+}}
+var hKOhj = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	8, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0,
+	6, 4, 0, 7, 0, 0, 5, 0,
+}}
+var hUStf = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	10, 0, 0, 0, 9, 8, 0, 12, 0, 0, 0, 0, 0, 2, 3, 0, 0, 6, 1, 4, 0, 0, 0, 5,
+	0, 11, 0, 0, 0, 0, 0, 7,
+}}
+var hA5SE = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 9, 0, 0, 0, 0, 11, 0, 5, 0, 3, 0, 10, 0, 6,
+	0, 0, 0, 0, 7, 0, 8, 4,
+}}
+var htWCu = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 12, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 6, 0, 11, 0, 9, 0, 0, 0, 4, 5,
+	7, 8, 0, 10, 3, 0, 0, 0,
+}}
+var hwOTO = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 9, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 8, 0, 6, 0, 0, 0, 0, 3,
+	4, 5, 0, 7, 0, 0, 0, 0,
+}}
+var hnq5x = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 4, 2, 0, 0, 11, 1, 8, 5, 0, 0, 0, 0, 9, 0, 6, 13, 0, 12, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 10, 3, 7, 0,
+}}
+var hKspc = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 10, 7, 8, 11, 12, 0, 5, 0, 0, 0, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 3, 4, 2,
+	0, 0, 0, 0, 0, 0, 0, 9,
+}}
+var hquYg = smithy.MemberHash{Seed: 50, Slots: []uint16{
+	15, 0, 3, 0, 17, 10, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 14, 6, 8, 16,
+	0, 0, 5, 0, 0, 0, 0, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7,
+	0, 0, 0, 0, 0, 0, 12, 1, 0, 9, 13, 0, 0, 11, 0, 0,
+}}
+var hQR4w = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 7, 0, 5, 0, 0, 6, 0, 10,
+	3, 4, 11, 1, 12, 0, 8, 13,
+}}
+var hhver = smithy.MemberHash{Seed: 65, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 10, 0, 0, 12, 0, 0, 0, 0,
+	0, 0, 11, 0, 4, 16, 0, 0, 0, 0, 25, 0, 22, 0, 0, 0, 28, 20, 37, 0, 0, 0, 0, 7,
+	0, 0, 21, 0, 0, 13, 0, 0, 32, 0, 8, 0, 0, 33, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0,
+	0, 0, 23, 0, 0, 6, 0, 0, 0, 35, 0, 26, 36, 0, 14, 0, 0, 0, 0, 19, 0, 0, 29, 15,
+	0, 0, 0, 18, 0, 0, 0, 0, 0, 34, 27, 0, 0, 17, 9, 30, 0, 0, 0, 2, 0, 0, 5, 24,
+	0, 0, 0, 1, 0, 0, 0, 0,
+}}
+var hzHaE = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 4, 2, 0, 0, 11, 1, 8, 5, 0, 0, 0, 0, 9, 0, 6, 13, 0, 12, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 10, 3, 7, 0,
+}}
+var hLyVM = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 4, 2, 0, 0, 11, 1, 8, 5, 0, 0, 0, 0, 9, 0, 6, 13, 0, 12, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 10, 3, 7, 0,
+}}
+var hPN2L = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 17, 13, 0, 0, 0, 0, 16, 7, 0, 0, 0, 14, 0, 0, 0, 0, 12, 0, 11, 0, 0, 0, 8,
+	4, 0, 0, 0, 0, 10, 0, 1, 9, 0, 0, 0, 0, 5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 2, 0, 0, 0, 3, 0,
+}}
+var hnAiD = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	10, 4, 2, 0, 0, 11, 1, 8, 5, 0, 0, 0, 0, 9, 0, 6, 13, 0, 12, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 3, 7, 0,
+}}
+var hjbQP = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 12, 0, 0, 1, 0, 11, 4, 0, 0, 6, 10, 9, 3, 7, 0, 5, 8, 0, 0, 0, 0, 0,
+	0, 13, 0, 0, 0, 0, 0, 2,
+}}
+var hV0aF = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 6, 2, 10, 0, 1, 3, 0, 0, 0, 0, 4, 0, 5, 0, 0, 0, 7, 0, 0, 0, 0, 0,
+	0, 0, 11, 0, 9, 8, 0, 0,
+}}
+var hw6hw = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 0, 0, 4, 1, 8, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0,
+	0, 3, 5, 0, 0, 7, 0, 0,
+}}
+var heBgt = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 0, 4, 3, 0, 6, 0, 0, 2, 0, 7, 0, 1, 0, 0, 0, 10, 8, 0, 0, 0, 0,
+	0, 5, 0, 0, 0, 0, 0, 0,
+}}
+var h2Bhh = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 2, 0, 0, 0, 0, 11, 0, 0, 0, 10, 0, 0, 0, 0, 5, 0, 0, 8, 9, 7,
+	4, 0, 6, 0, 3, 0, 1, 0,
+}}
+var hxvWp = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 9, 0, 0, 2, 1, 0, 6, 0, 0, 0, 0, 7, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 0, 0, 0,
+}}
+var hh1tx = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 9, 0, 0, 2, 1, 0, 8, 0, 4, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+	0, 5, 0, 0, 0, 0, 0, 0,
+}}
+var hRr5y = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 9, 0, 0, 2, 1, 0, 6, 0, 0, 0, 0, 7, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 0, 0, 0,
+}}
+var hvO4a = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 9, 0, 0, 2, 1, 0, 6, 0, 0, 0, 0, 7, 0, 4, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 0, 0, 0,
+}}
+var hUVHW = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 5, 3, 0, 0, 2, 0, 9, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 4, 0, 0, 8, 7, 0, 0,
+}}
+
+var sBqaL = s(&iBqaL, nil, nil, kO, &eBqaL)
+var sOflK = s(&iOflK, nil, nil, kO, &eOflK)
+var sDczt = s(&iDczt, nil, nil, kO, &eDczt)
+var sKI6k = s(&iKI6k, nil, nil, kO, &eKI6k)
+var sn1kE = s(&in1kE, nil, nil, kO, &en1kE)
+var sVFPK = s(&iVFPK, nil, nil, kO, &eVFPK)
+var scoo2 = s(&icoo2, nil, nil, kO, &ecoo2)
+var sxoHG = s(&ixoHG, nil, nil, kO, &exoHG)
+var sFAbL = s(&iFAbL, nil, nil, kO, &eFAbL)
+var s3bxI = s(&i3bxI, nil, nil, kO, &e3bxI)
+var sPCsy = s(&iPCsy, nil, nil, kO, &ePCsy)
+var suizL = s(&iuizL, nil, nil, kO, &euizL)
+var sKQ6Q = s(&iKQ6Q, nil, nil, kO, &eKQ6Q)
+var sq5kx = s(&iq5kx, nil, nil, kO, &eq5kx)
+var soTLZ = s(&ioTLZ, nil, nil, kO, &eoTLZ)
+var spYAJ = s(&ipYAJ, nil, nil, kO, &epYAJ)
+var sF6k4 = s(&iF6k4, nil, nil, kO, &eF6k4)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var saShK = s(&iaShK, nil, nil, kO, &eaShK)
+var sNRxI = s(&iNRxI, nil, nil, kO, &eNRxI)
+var sx9ss = s(&ix9ss, nil, nil, kO, &ex9ss)
+var sM6yb = s(&iM6yb, nil, nil, kO, &eM6yb)
+var sJAK0 = s(&iJAK0, nil, nil, kO, &eJAK0)
+var sSr1j = s(&iSr1j, nil, nil, kO, &eSr1j)
+var sQcMP = s(&iQcMP, nil, nil, kO, &eQcMP)
+var szvzS = s(&izvzS, nil, nil, kO, &ezvzS)
+var s7dTS = s(&i7dTS, nil, nil, kO, &e7dTS)
+var seyef = s(&ieyef, nil, nil, kO, &eeyef)
+var sM9bE = s(&iM9bE, nil, nil, kO, &eM9bE)
+var s8ulN = s(&i8ulN, nil, nil, kO, &e8ulN)
+var sThXo = s(&iThXo, nil, nil, kO, &eThXo)
+var sRev3 = s(&iRev3, nil, nil, kO, &eRev3)
+var sb6Zt = s(&ib6Zt, nil, nil, kO, &eb6Zt)
+var sWf82 = s(&iWf82, nil, nil, kO, &eWf82)
+var so3qa = s(&io3qa, nil, nil, kO, &eo3qa)
+var sTKdM = s(&iTKdM, nil, nil, kO, &eTKdM)
+var sC7PU = s(&iC7PU, nil, nil, kO, &eC7PU)
+var sP7ul = s(&iP7ul, nil, nil, kO, &eP7ul)
+var sse4f = s(&ise4f, nil, nil, kO, &ese4f)
+var sIJuT = s(&iIJuT, nil, nil, kO, &eIJuT)
+var sxUiy = s(&ixUiy, nil, nil, kO, &exUiy)
+var sXEkr = s(&iXEkr, nil, nil, kO, &eXEkr)
+var sWinR = s(&iWinR, nil, nil, kO, &eWinR)
+var sVarM = s(&iVarM, nil, nil, kO, &eVarM)
+var sgPCx = s(&igPCx, nil, nil, kO, &egPCx)
+var sRyHb = s(&iRyHb, nil, nil, kO, &eRyHb)
+var sgIZ7 = s(&igIZ7, nil, nil, kO, &egIZ7)
+var sQyEV = s(&iQyEV, nil, nil, kO, &eQyEV)
+var sJVoT = s(&iJVoT, nil, nil, kO, &eJVoT)
+var sB1Cc = s(&iB1Cc, nil, nil, kO, &eB1Cc)
+var sHBJh = s(&iHBJh, nil, nil, kO, &eHBJh)
+var sh6xo = s(&ih6xo, nil, nil, kO, &eh6xo)
+var sX0uZ = s(&iX0uZ, nil, nil, kO, &eX0uZ)
+var sifh2 = s(&iifh2, nil, nil, kO, &eifh2)
+var smcdG = s(&imcdG, nil, nil, kO, &emcdG)
+var sy0nl = s(&iy0nl, nil, nil, kO, &ey0nl)
+var sMtLE = s(&iMtLE, nil, nil, kO, &eMtLE)
+var srZQq = s(&irZQq, nil, nil, kO, &erZQq)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sJdlo = s(&iJdlo, nil, nil, kO, &eJdlo)
+var spOVj = s(&ipOVj, nil, nil, kO, &epOVj)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sT4mO = s(&iT4mO, nil, nil, kO, &eT4mO)
+var srs3B = s(&irs3B, nil, nil, kO, &ers3B)
+var s6vWA = s(&i6vWA, nil, nil, kO, &e6vWA)
+var sLdr9 = s(&iLdr9, nil, nil, kO, &eLdr9)
+var sGDdJ = s(&iGDdJ, nil, nil, kO, &eGDdJ)
+var sIo2Q = s(&iIo2Q, nil, nil, kO, &eIo2Q)
+var svcE2 = s(&ivcE2, nil, nil, kO, &evcE2)
+var sGtrM = s(&iGtrM, nil, nil, kO, &eGtrM)
+var s4Shm = s(&i4Shm, nil, nil, kO, &e4Shm)
+var sJdeE = s(&iJdeE, nil, nil, kO, &eJdeE)
+var selfZ = s(&ielfZ, nil, nil, kO, &eelfZ)
+var sxnxB = s(&ixnxB, nil, nil, kO, &exnxB)
+var s1UJA = s(&i1UJA, nil, nil, kO, &e1UJA)
+var sAYUa = s(&iAYUa, nil, nil, kO, &eAYUa)
+var ssdmT = s(&isdmT, nil, nil, kO, &esdmT)
+var sB5lo = s(&iB5lo, nil, nil, kO, &eB5lo)
+var siKlB = s(&iiKlB, nil, nil, kO, &eiKlB)
+var scqTX = s(&icqTX, nil, nil, kO, &ecqTX)
+var sFgzp = s(&iFgzp, nil, nil, kO, &eFgzp)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var skBcY = s(&ikBcY, nil, nil, kO, &ekBcY)
+var scxrE = s(&icxrE, nil, nil, kO, &ecxrE)
+var smzMy = s(&imzMy, nil, nil, kV, &emzMy)
+var snFxj = s(&inFxj, nil, nil, ks, &enFxj)
+var svaI7 = s(&ivaI7, &mvaI7, nil, kL, &evaI7)
+var sFeyk = f("member", &ig8Da, nil, nil, ks, &eFeyk)
+var sg8Da = s(&ig8Da, nil, nil, ks, &eg8Da)
+var sJTjl = s(&iJTjl, &mJTjl, nil, ke, &eJTjl)
+var szNqw = f("PLAIN_TEXT_DOCUMENT", &pUnit, nil, nil, kT, &ezNqw)
+var sfCRq = f("SEMI_STRUCTURED_DOCUMENT", &pUnit, nil, nil, kT, &efCRq)
+var svfJn = s(&ivfJn, &mvfJn, nil, kT, &evfJn)
+var s6A9I = f("S3Uri", &io8vO, nil, nil, ks, &e6A9I)
+var slDcY = f("Split", &ixlMA, &mxlMA, nil, ke, &elDcY)
+var snIMq = f("AttributeNames", &ivaI7, &mvaI7, nil, kL, &enIMq)
+var sRzNg = f("AnnotationDataS3Uri", &io8vO, nil, nil, ks, &eRzNg)
+var sD1cG = f("SourceDocumentsS3Uri", &io8vO, nil, nil, ks, &eD1cG)
+var s2Pb5 = f("DocumentType", &iJTjl, &mJTjl, nil, ke, &e2Pb5)
+var sBZ17 = s(&iBZ17, &mBZ17, nil, kT, &eBZ17)
+var sJCB3 = f("Index", &iaffA, nil, nil, ki, &eJCB3)
+var s2fsu = f("Languages", &ipliy, &mpliy, nil, kL, &e2fsu)
+var s63dl = s(&i63dl, &m63dl, nil, kT, &e63dl)
+var skwxK = f("Index", &iaffA, nil, nil, ki, &ekwxK)
+var sFvmz = f("Entities", &ih5Mp, &mh5Mp, nil, kL, &eFvmz)
+var sRNmV = s(&iRNmV, &mRNmV, nil, kT, &eRNmV)
+var sOtSR = f("Index", &iaffA, nil, nil, ki, &eOtSR)
+var sRaNS = f("KeyPhrases", &i8IKk, &m8IKk, nil, kL, &eRaNS)
+var sm3Bv = s(&im3Bv, &mm3Bv, nil, kT, &em3Bv)
+var sxekO = f("Index", &iaffA, nil, nil, ki, &exekO)
+var suwzS = f("Sentiment", &iYVjv, &mYVjv, nil, ke, &euwzS)
+var sJMET = f("SentimentScore", &iX01c, &mX01c, nil, kT, &eJMET)
+var ss8kL = s(&is8kL, &ms8kL, nil, kT, &es8kL)
+var sj1s4 = f("Index", &iaffA, nil, nil, ki, &ej1s4)
+var sbJ1W = f("SyntaxTokens", &i9Zv7, &m9Zv7, nil, kL, &ebJ1W)
+var sqYUE = s(&iqYUE, &mqYUE, nil, kT, &eqYUE)
+var sK8SU = f("Index", &iaffA, nil, nil, ki, &eK8SU)
+var sZszT = f("Entities", &i0GpF, &m0GpF, nil, kL, &eZszT)
+var swI3R = s(&iwI3R, &mwI3R, nil, kT, &ewI3R)
+var s76i5 = f("Index", &iaffA, nil, nil, ki, &e76i5)
+var syUXe = f("ErrorCode", &iLdlk, nil, nil, ks, &eyUXe)
+var sOsgb = f("ErrorMessage", &iLdlk, nil, nil, ks, &eOsgb)
+var sii2X = s(&iii2X, &mii2X, nil, kL, &eii2X)
+var s2Izt = f("member", &iwI3R, &mwI3R, nil, kT, &e2Izt)
+var sAH72 = s(&iAH72, &mAH72, &t1, kT, &eAH72)
+var sIORE = f("Message", &iLdlk, nil, nil, ks, &eIORE)
+var s8Qbo = s(&i8Qbo, &m8Qbo, nil, kT, &e8Qbo)
+var sWfss = f("Id", &iLdlk, nil, nil, ks, &eWfss)
+var s4Kxs = f("BlockType", &ihhjw, &mhhjw, nil, ke, &e4Kxs)
+var sUBSd = f("Text", &iLdlk, nil, nil, ks, &eUBSd)
+var s0YuP = f("Page", &iaffA, nil, nil, ki, &e0YuP)
+var sGCSq = f("Geometry", &iIHXP, &mIHXP, nil, kT, &eGCSq)
+var s3dBW = f("Relationships", &iFc2w, &mFc2w, nil, kL, &e3dBW)
+var seNyn = s(&ieNyn, &meNyn, nil, kT, &eeNyn)
+var sAIDe = f("BlockId", &iLdlk, nil, nil, ks, &eAIDe)
+var sRsz1 = f("BeginOffset", &iaffA, nil, nil, ki, &eRsz1)
+var sXx5G = f("EndOffset", &iaffA, nil, nil, ki, &eXx5G)
+var swAGc = f("ChildBlocks", &i4CHf, &m4CHf, nil, kL, &ewAGc)
+var shhjw = s(&ihhjw, &mhhjw, nil, ke, &ehhjw)
+var sOJ6A = f("LINE", &pUnit, nil, nil, kT, &eOJ6A)
+var s9RCm = f("WORD", &pUnit, nil, nil, kT, &e9RCm)
+var sEhbg = s(&iEhbg, &mEhbg, nil, kT, &eEhbg)
+var sWjky = f("Height", &iCA4B, nil, nil, kf, &eWjky)
+var szAwF = f("Left", &iCA4B, nil, nil, kf, &ezAwF)
+var shc0q = f("Top", &iCA4B, nil, nil, kf, &ehc0q)
+var sla9n = f("Width", &iCA4B, nil, nil, kf, &ela9n)
+var sYwZP = s(&iYwZP, &mYwZP, nil, kT, &eYwZP)
+var sNDCB = f("ChildBlockId", &iLdlk, nil, nil, ks, &eNDCB)
+var sB9nx = f("BeginOffset", &iaffA, nil, nil, ki, &eB9nx)
+var svChu = f("EndOffset", &iaffA, nil, nil, ki, &evChu)
+var sGEeT = s(&iGEeT, &mGEeT, nil, kT, &eGEeT)
+var s2yZq = f("Accuracy", &iy7ad, nil, nil, kx, &e2yZq)
+var sBRRt = f("Precision", &iy7ad, nil, nil, kx, &eBRRt)
+var s8T9b = f("Recall", &iy7ad, nil, nil, kx, &e8T9b)
+var s2ti8 = f("F1Score", &iy7ad, nil, nil, kx, &e2ti8)
+var s9pf7 = f("MicroPrecision", &iy7ad, nil, nil, kx, &e9pf7)
+var s2JWT = f("MicroRecall", &iy7ad, nil, nil, kx, &e2JWT)
+var s4CHm = f("MicroF1Score", &iy7ad, nil, nil, kx, &e4CHm)
+var svG5C = f("HammingLoss", &iy7ad, nil, nil, kx, &evG5C)
+var sOdA9 = s(&iOdA9, &mOdA9, &t2, kT, &eOdA9)
+var sU56G = f("NumberOfLabels", &iaffA, nil, nil, ki, &eU56G)
+var s9vOH = f("NumberOfTrainedDocuments", &iaffA, nil, nil, ki, &e9vOH)
+var sSrF3 = f("NumberOfTestDocuments", &iaffA, nil, nil, ki, &eSrF3)
+var sL7b1 = f("EvaluationMetrics", &iGEeT, &mGEeT, nil, kT, &eL7b1)
+var sogNV = s(&iogNV, nil, nil, ks, &eogNV)
+var s8pYP = s(&i8pYP, nil, nil, ks, &e8pYP)
+var s8P3T = s(&i8P3T, nil, nil, ks, &e8P3T)
+var sV01J = s(&iV01J, nil, nil, ks, &eV01J)
+var smFUS = s(&imFUS, nil, nil, ks, &emFUS)
+var sojUE = s(&iojUE, nil, nil, ks, &eojUE)
+var sq8wE = s(&iq8wE, nil, nil, ks, &eq8wE)
+var sVTU1 = s(&iVTU1, nil, nil, ks, &eVTU1)
+var sXhbY = s(&iXhbY, &mXhbY, &t1, kT, &eXhbY)
+var sBycr = f("Message", &iLdlk, nil, nil, ks, &eBycr)
+var sbAYP = s(&ibAYP, nil, &t2, ks, &ebAYP)
+var sNeXx = s(&iNeXx, &mNeXx, &t2, kL, &eNeXx)
+var scUHw = f("member", &ibAYP, nil, &t3, ks, &ecUHw)
+var sD4YH = s(&iD4YH, &mD4YH, nil, kT, &eD4YH)
+var swoye = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &ewoye)
+var sDBnH = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eDBnH)
+var sHPYE = f("DataLakeKmsKeyId", &iKbe2, nil, nil, ks, &eHPYE)
+var saXqC = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eaXqC)
+var sYGEH = s(&iYGEH, &mYGEH, nil, kL, &eYGEH)
+var sE6wf = f("member", &i5UXN, &m5UXN, nil, kT, &eE6wf)
+var s5UXN = s(&i5UXN, &m5UXN, nil, kT, &e5UXN)
+var sZuFF = f("AttributeNames", &ivaI7, &mvaI7, nil, kL, &eZuFF)
+var s3WXK = f("S3Uri", &io8vO, nil, nil, ks, &e3WXK)
+var s4eQt = f("AnnotationDataS3Uri", &io8vO, nil, nil, ks, &e4eQt)
+var swgzL = f("SourceDocumentsS3Uri", &io8vO, nil, nil, ks, &ewgzL)
+var s9I1W = f("DocumentType", &iJTjl, &mJTjl, nil, ke, &e9I1W)
+var s0qWL = s(&i0qWL, &m0qWL, nil, ke, &e0qWL)
+var seLug = f("COMPREHEND_CSV", &pUnit, nil, nil, kT, &eeLug)
+var sRVMU = f("AUGMENTED_MANIFEST", &pUnit, nil, nil, kT, &eRVMU)
+var sCzrh = s(&iCzrh, &mCzrh, nil, kT, &eCzrh)
+var sauA6 = f("S3Uri", &io8vO, nil, nil, ks, &eauA6)
+var sgD6w = f("LabelDelimiter", &ioAOP, nil, nil, ks, &egD6w)
+var sztOc = s(&iztOc, &mztOc, nil, kT, &eztOc)
+var sQEiP = f("S3Uri", &io8vO, nil, nil, ks, &eQEiP)
+var s55GN = s(&i55GN, &m55GN, nil, kT, &e55GN)
+var smE6z = f("S3Uri", &io8vO, nil, nil, ks, &emE6z)
+var s0je1 = f("InputFormat", &irWOD, &mrWOD, nil, ke, &e0je1)
+var sNcRF = s(&iNcRF, &mNcRF, nil, kT, &eNcRF)
+var sOalh = f("S3Uri", &io8vO, nil, nil, ks, &eOalh)
+var slwP5 = s(&ilwP5, &mlwP5, nil, kT, &elwP5)
+var s55tq = f("Annotations", &iztOc, &mztOc, nil, kT, &e55tq)
+var sBXdL = f("Documents", &i55GN, &m55GN, nil, kT, &eBXdL)
+var stcpt = f("EntityList", &iNcRF, &mNcRF, nil, kT, &etcpt)
+var suUN1 = s(&iuUN1, &muUN1, nil, kT, &euUN1)
+var sia0O = f("Status", &iTdsX, &mTdsX, nil, ke, &eia0O)
+var sjmkN = f("DatasetType", &izaRl, &mzaRl, nil, ke, &ejmkN)
+var scc5w = f("CreationTimeAfter", &inIVj, nil, nil, kt, &ecc5w)
+var sU8PG = f("CreationTimeBefore", &inIVj, nil, nil, kt, &eU8PG)
+var sgHcy = s(&igHcy, &mgHcy, nil, kT, &egHcy)
+var syHNw = f("AugmentedManifests", &iYGEH, &mYGEH, nil, kL, &eyHNw)
+var sBwb3 = f("DataFormat", &i0qWL, &m0qWL, nil, ke, &eBwb3)
+var sQTh8 = f("DocumentClassifierInputDataConfig", &iCzrh, &mCzrh, nil, kT, &eQTh8)
+var sg4YR = f("EntityRecognizerInputDataConfig", &ilwP5, &mlwP5, nil, kT, &eg4YR)
+var sNao7 = s(&iNao7, &mNao7, nil, kT, &eNao7)
+var scRdH = f("DatasetArn", &iV01J, nil, nil, ks, &ecRdH)
+var sGN7k = f("DatasetName", &i8P3T, nil, nil, ks, &eGN7k)
+var spvDr = f("DatasetType", &izaRl, &mzaRl, nil, ke, &epvDr)
+var s4JJ7 = f("DatasetS3Uri", &io8vO, nil, nil, ks, &e4JJ7)
+var slokY = f("Description", &iaKgY, nil, nil, ks, &elokY)
+var s2ewU = f("Status", &iTdsX, &mTdsX, nil, ke, &e2ewU)
+var sUIag = f("Message", &inFxj, nil, nil, ks, &eUIag)
+var s5Cg8 = f("NumberOfDocuments", &iwZzO, nil, nil, kl, &e5Cg8)
+var s2zZz = f("CreationTime", &inIVj, nil, nil, kt, &e2zZz)
+var sY7NB = f("EndTime", &inIVj, nil, nil, kt, &eY7NB)
+var sDqXP = s(&iDqXP, &mDqXP, nil, kL, &eDqXP)
+var soDWI = f("member", &iNao7, &mNao7, nil, kT, &eoDWI)
+var sTdsX = s(&iTdsX, &mTdsX, nil, ke, &eTdsX)
+var sMwUp = f("CREATING", &pUnit, nil, nil, kT, &eMwUp)
+var sB1xL = f("COMPLETED", &pUnit, nil, nil, kT, &eB1xL)
+var sx9Nu = f("FAILED", &pUnit, nil, nil, kT, &ex9Nu)
+var szaRl = s(&izaRl, &mzaRl, nil, ke, &ezaRl)
+var sw8UU = f("TRAIN", &pUnit, nil, nil, kT, &ew8UU)
+var sQRTE = f("TEST", &pUnit, nil, nil, kT, &eQRTE)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sdrcc = s(&idrcc, &mdrcc, nil, kT, &edrcc)
+var ssab9 = f("Name", &iLdlk, nil, nil, ks, &esab9)
+var svwkh = f("Score", &iCA4B, nil, nil, kf, &evwkh)
+var s0y0a = f("Page", &iaffA, nil, nil, ki, &e0y0a)
+var sUE8A = s(&iUE8A, &mUE8A, nil, kT, &eUE8A)
+var s0OC9 = f("Mode", &i5ddS, &m5ddS, nil, ke, &e0OC9)
+var shZQr = f("Labels", &ipas0, &mpas0, nil, kL, &ehZQr)
+var sr53q = s(&ir53q, &mr53q, nil, kT, &er53q)
+var sXGRy = f("JobName", &iz9PM, nil, nil, ks, &eXGRy)
+var sPjmr = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ePjmr)
+var soN16 = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &eoN16)
+var soxwh = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eoxwh)
+var s7YQd = s(&i7YQd, &m7YQd, nil, kT, &e7YQd)
+var sWFnH = f("JobId", &i00Ac, nil, nil, ks, &eWFnH)
+var sGOdp = f("JobArn", &i8pYP, nil, nil, ks, &eGOdp)
+var seHM8 = f("JobName", &iz9PM, nil, nil, ks, &eeHM8)
+var sg8aP = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eg8aP)
+var stiff = f("Message", &inFxj, nil, nil, ks, &etiff)
+var slOty = f("SubmitTime", &inIVj, nil, nil, kt, &elOty)
+var sFDdl = f("EndTime", &inIVj, nil, nil, kt, &eFDdl)
+var sUx6U = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &eUx6U)
+var sgPGz = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &egPGz)
+var stfqY = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &etfqY)
+var sWlH4 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eWlH4)
+var s32Gn = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &e32Gn)
+var sfD67 = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &efD67)
+var shMwt = f("FlywheelArn", &iq8wE, nil, nil, ks, &ehMwt)
+var sDWH9 = s(&iDWH9, &mDWH9, nil, kL, &eDWH9)
+var s3t4l = f("member", &i7YQd, &m7YQd, nil, kT, &e3t4l)
+var sAv3Q = s(&iAv3Q, nil, nil, ks, &eAv3Q)
+var sJ3vh = s(&iJ3vh, &mJ3vh, nil, kL, &eJ3vh)
+var s92nl = f("member", &ivfJn, &mvfJn, nil, kT, &e92nl)
+var svEvw = s(&ivEvw, &mvEvw, nil, ke, &evEvw)
+var sxxNj = f("COMPREHEND_CSV", &pUnit, nil, nil, kT, &exxNj)
+var slj79 = f("AUGMENTED_MANIFEST", &pUnit, nil, nil, kT, &elj79)
+var sMA91 = s(&iMA91, &mMA91, nil, kT, &eMA91)
+var siVTo = f("S3Uri", &io8vO, nil, nil, ks, &eiVTo)
+var sMDpt = f("TestS3Uri", &io8vO, nil, nil, ks, &eMDpt)
+var srmpd = s(&irmpd, &mrmpd, nil, ke, &ermpd)
+var sjWXk = f("PLAIN_TEXT_DOCUMENT", &pUnit, nil, nil, kT, &ejWXk)
+var sKM0h = f("SEMI_STRUCTURED_DOCUMENT", &pUnit, nil, nil, kT, &eKM0h)
+var sfSjW = s(&ifSjW, nil, nil, ks, &efSjW)
+var smvTw = s(&imvTw, &mmvTw, nil, kT, &emvTw)
+var sBYzr = f("Status", &iqCM2, &mqCM2, nil, ke, &eBYzr)
+var sV3jM = f("DocumentClassifierName", &i8P3T, nil, nil, ks, &eV3jM)
+var s1C7g = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &e1C7g)
+var sxskR = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &exskR)
+var sISC1 = s(&iISC1, &mISC1, nil, kT, &eISC1)
+var sy7KW = f("DataFormat", &ivEvw, &mvEvw, nil, ke, &ey7KW)
+var sdvAn = f("S3Uri", &io8vO, nil, nil, ks, &edvAn)
+var su1C4 = f("TestS3Uri", &io8vO, nil, nil, ks, &eu1C4)
+var s8dJm = f("LabelDelimiter", &ioAOP, nil, nil, ks, &e8dJm)
+var sU2id = f("AugmentedManifests", &iJ3vh, &mJ3vh, nil, kL, &eU2id)
+var s0SRY = f("DocumentType", &irmpd, &mrmpd, nil, ke, &e0SRY)
+var sE1BQ = f("Documents", &iMA91, &mMA91, nil, kT, &eE1BQ)
+var sTTBb = f("DocumentReaderConfig", &i9XMO, &m9XMO, nil, kT, &eTTBb)
+var s5ddS = s(&i5ddS, &m5ddS, nil, ke, &e5ddS)
+var svKry = f("MULTI_CLASS", &pUnit, nil, nil, kT, &evKry)
+var s9Kyb = f("MULTI_LABEL", &pUnit, nil, nil, kT, &e9Kyb)
+var scS8C = s(&icS8C, &mcS8C, nil, kT, &ecS8C)
+var sjS2f = f("S3Uri", &io8vO, nil, nil, ks, &ejS2f)
+var st210 = f("KmsKeyId", &iKbe2, nil, nil, ks, &et210)
+var sO5Tx = f("FlywheelStatsS3Prefix", &io8vO, nil, nil, ks, &eO5Tx)
+var sGeKK = s(&iGeKK, &mGeKK, nil, kT, &eGeKK)
+var sh5On = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &eh5On)
+var sCNFu = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eCNFu)
+var sOx0a = f("Status", &iqCM2, &mqCM2, nil, ke, &eOx0a)
+var sOQRD = f("Message", &inFxj, nil, nil, ks, &eOQRD)
+var s1OVr = f("SubmitTime", &inIVj, nil, nil, kt, &e1OVr)
+var s0X9Q = f("EndTime", &inIVj, nil, nil, kt, &e0X9Q)
+var sWUcy = f("TrainingStartTime", &inIVj, nil, nil, kt, &eWUcy)
+var sF2MQ = f("TrainingEndTime", &inIVj, nil, nil, kt, &eF2MQ)
+var svL9O = f("InputDataConfig", &iISC1, &mISC1, nil, kT, &evL9O)
+var s7ZFI = f("OutputDataConfig", &icS8C, &mcS8C, nil, kT, &e7ZFI)
+var sFvWz = f("ClassifierMetadata", &iOdA9, &mOdA9, &t3, kT, &eFvWz)
+var sK2NX = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eK2NX)
+var se00P = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &ee00P)
+var sT112 = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eT112)
+var sxuT3 = f("Mode", &i5ddS, &m5ddS, nil, ke, &exuT3)
+var sWT5O = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &eWT5O)
+var sE8TT = f("VersionName", &iGr1e, nil, nil, ks, &eE8TT)
+var sgL0A = f("SourceModelArn", &iAv3Q, nil, nil, ks, &egL0A)
+var s0GWZ = f("FlywheelArn", &iq8wE, nil, nil, ks, &e0GWZ)
+var s3NWC = s(&i3NWC, &m3NWC, nil, kL, &e3NWC)
+var s6cZ0 = f("member", &iGeKK, &mGeKK, nil, kT, &e6cZ0)
+var sCopo = s(&iCopo, &mCopo, nil, kL, &eCopo)
+var szEm5 = f("member", &iPk1e, &mPk1e, nil, kT, &ezEm5)
+var sPk1e = s(&iPk1e, &mPk1e, nil, kT, &ePk1e)
+var sO4Si = f("DocumentClassifierName", &i8P3T, nil, nil, ks, &eO4Si)
+var sbhKY = f("NumberOfVersions", &iaffA, nil, nil, ki, &ebhKY)
+var sRDDd = f("LatestVersionCreatedAt", &inIVj, nil, nil, kt, &eRDDd)
+var si1B5 = f("LatestVersionName", &iGr1e, nil, nil, ks, &ei1B5)
+var sengA = f("LatestVersionStatus", &iqCM2, &mqCM2, nil, ke, &eengA)
+var scUBI = s(&icUBI, &mcUBI, nil, kT, &ecUBI)
+var ssdDN = f("Name", &iLdlk, nil, nil, ks, &esdDN)
+var sufeb = f("Score", &iCA4B, nil, nil, kf, &eufeb)
+var sdUk6 = f("Page", &iaffA, nil, nil, ki, &edUk6)
+var s7dfg = s(&i7dfg, &m7dfg, nil, kT, &e7dfg)
+var s1lc2 = f("Pages", &iaffA, nil, nil, ki, &e1lc2)
+var sCNnq = f("ExtractedCharacters", &iVt9f, &mVt9f, nil, kL, &eCNnq)
+var suIYh = s(&iuIYh, &muIYh, nil, ke, &euIYh)
+var sgd3k = f("TEXTRACT_DETECT_DOCUMENT_TEXT", &pUnit, nil, nil, kT, &egd3k)
+var sCR3j = f("TEXTRACT_ANALYZE_DOCUMENT", &pUnit, nil, nil, kT, &eCR3j)
+var s9XMO = s(&i9XMO, &m9XMO, nil, kT, &e9XMO)
+var sWSWG = f("DocumentReadAction", &iuIYh, &muIYh, nil, ke, &eWSWG)
+var sisRP = f("DocumentReadMode", &igjXJ, &mgjXJ, nil, ke, &eisRP)
+var sbOmJ = f("FeatureTypes", &iltDr, &mltDr, nil, kL, &ebOmJ)
+var smO1W = s(&imO1W, &mmO1W, nil, ke, &emO1W)
+var srAUa = f("TABLES", &pUnit, nil, nil, kT, &erAUa)
+var sO5Mr = f("FORMS", &pUnit, nil, nil, kT, &eO5Mr)
+var sgjXJ = s(&igjXJ, &mgjXJ, nil, ke, &egjXJ)
+var sf4Ms = f("SERVICE_DEFAULT", &pUnit, nil, nil, kT, &ef4Ms)
+var smpmV = f("FORCE_DOCUMENT_READ_ACTION", &pUnit, nil, nil, kT, &empmV)
+var sLFD1 = s(&iLFD1, &mLFD1, nil, ke, &eLFD1)
+var s0Vdx = f("NATIVE_PDF", &pUnit, nil, nil, kT, &e0Vdx)
+var szbn9 = f("SCANNED_PDF", &pUnit, nil, nil, kT, &ezbn9)
+var sWk6D = f("MS_WORD", &pUnit, nil, nil, kT, &eWk6D)
+var ssV5F = f("IMAGE", &pUnit, nil, nil, kT, &esV5F)
+var s1Sph = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &e1Sph)
+var swkCd = f("TEXTRACT_DETECT_DOCUMENT_TEXT_JSON", &pUnit, nil, nil, kT, &ewkCd)
+var ssQpS = f("TEXTRACT_ANALYZE_DOCUMENT_JSON", &pUnit, nil, nil, kT, &esQpS)
+var sSGr0 = s(&iSGr0, &mSGr0, nil, kT, &eSGr0)
+var sSxrm = f("Page", &iaffA, nil, nil, ki, &eSxrm)
+var s1uQf = f("Type", &iLFD1, &mLFD1, nil, ke, &e1uQf)
+var s087X = s(&i087X, &m087X, nil, kT, &e087X)
+var sq0em = f("LanguageCode", &iLdlk, nil, nil, ks, &eq0em)
+var sOYhi = f("Score", &iCA4B, nil, nil, kf, &eOYhi)
+var sj4jK = s(&ij4jK, &mj4jK, nil, kT, &ej4jK)
+var sXhD8 = f("JobName", &iz9PM, nil, nil, ks, &eXhD8)
+var sN0Pw = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eN0Pw)
+var ssABa = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &esABa)
+var s1Ojn = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &e1Ojn)
+var s2BaQ = s(&i2BaQ, &m2BaQ, nil, kT, &e2BaQ)
+var sz4qG = f("JobId", &i00Ac, nil, nil, ks, &ez4qG)
+var srqBR = f("JobArn", &i8pYP, nil, nil, ks, &erqBR)
+var suDAC = f("JobName", &iz9PM, nil, nil, ks, &euDAC)
+var sdZsG = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &edZsG)
+var sQKLO = f("Message", &inFxj, nil, nil, ks, &eQKLO)
+var sIslJ = f("SubmitTime", &inIVj, nil, nil, kt, &eIslJ)
+var sJrrY = f("EndTime", &inIVj, nil, nil, kt, &eJrrY)
+var s4TgX = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &e4TgX)
+var s7aRg = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e7aRg)
+var sASe2 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eASe2)
+var s24My = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &e24My)
+var sZ481 = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eZ481)
+var sivQf = s(&iivQf, &mivQf, nil, kL, &eivQf)
+var sPKQy = f("member", &i2BaQ, &m2BaQ, nil, kT, &ePKQy)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var si0WT = s(&ii0WT, &mi0WT, nil, kT, &ei0WT)
+var s5tFp = f("ModelArn", &iVTU1, nil, nil, ks, &e5tFp)
+var s6LdH = f("Status", &iReaJ, &mReaJ, nil, ke, &e6LdH)
+var spac0 = f("CreationTimeBefore", &inIVj, nil, nil, kt, &epac0)
+var sulUq = f("CreationTimeAfter", &inIVj, nil, nil, kt, &eulUq)
+var sasl8 = s(&iasl8, &masl8, nil, kT, &easl8)
+var sN6HW = f("EndpointArn", &imFUS, nil, nil, ks, &eN6HW)
+var sqZhP = f("Status", &iReaJ, &mReaJ, nil, ke, &eqZhP)
+var sNcLR = f("Message", &inFxj, nil, nil, ks, &eNcLR)
+var sQ63y = f("ModelArn", &iVTU1, nil, nil, ks, &eQ63y)
+var sVqVT = f("DesiredModelArn", &iVTU1, nil, nil, ks, &eVqVT)
+var shPv8 = f("DesiredInferenceUnits", &iwAi3, nil, nil, ki, &ehPv8)
+var sIrAB = f("CurrentInferenceUnits", &iwAi3, nil, nil, ki, &eIrAB)
+var sj6HW = f("CreationTime", &inIVj, nil, nil, kt, &ej6HW)
+var sA2bR = f("LastModifiedTime", &inIVj, nil, nil, kt, &eA2bR)
+var slOgc = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &elOgc)
+var sFQtY = f("DesiredDataAccessRoleArn", &iXW48, nil, nil, ks, &eFQtY)
+var ssrJD = f("FlywheelArn", &iq8wE, nil, nil, ks, &esrJD)
+var sO6kA = s(&iO6kA, &mO6kA, nil, kL, &eO6kA)
+var sL3VD = f("member", &iasl8, &masl8, nil, kT, &eL3VD)
+var sReaJ = s(&iReaJ, &mReaJ, nil, ke, &eReaJ)
+var s21S6 = f("CREATING", &pUnit, nil, nil, kT, &e21S6)
+var sGrY2 = f("DELETING", &pUnit, nil, nil, kT, &eGrY2)
+var suaIN = f("FAILED", &pUnit, nil, nil, kT, &euaIN)
+var ssO1U = f("IN_SERVICE", &pUnit, nil, nil, kT, &esO1U)
+var sJAT0 = f("UPDATING", &pUnit, nil, nil, kT, &eJAT0)
+var skafw = s(&ikafw, &mkafw, nil, kT, &ekafw)
+var sSKdI = f("JobName", &iz9PM, nil, nil, ks, &eSKdI)
+var sbuj6 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ebuj6)
+var sSGSa = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &eSGSa)
+var sKuW9 = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eKuW9)
+var sFHwG = s(&iFHwG, &mFHwG, nil, kT, &eFHwG)
+var smVXM = f("JobId", &i00Ac, nil, nil, ks, &emVXM)
+var sLHt9 = f("JobArn", &i8pYP, nil, nil, ks, &eLHt9)
+var szgbR = f("JobName", &iz9PM, nil, nil, ks, &ezgbR)
+var sGBYx = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eGBYx)
+var sLZRZ = f("Message", &inFxj, nil, nil, ks, &eLZRZ)
+var sosdA = f("SubmitTime", &inIVj, nil, nil, kt, &eosdA)
+var saXdD = f("EndTime", &inIVj, nil, nil, kt, &eaXdD)
+var sDjrB = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &eDjrB)
+var saWWw = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eaWWw)
+var s6cNW = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e6cNW)
+var sNZpa = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eNZpa)
+var s5Mz6 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e5Mz6)
+var sSJis = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eSJis)
+var s4Rix = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &e4Rix)
+var sklsh = f("FlywheelArn", &iq8wE, nil, nil, ks, &eklsh)
+var sNGBF = s(&iNGBF, &mNGBF, nil, kL, &eNGBF)
+var s7tud = f("member", &iFHwG, &mFHwG, nil, kT, &e7tud)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var su1DZ = f("Score", &iCA4B, nil, nil, kf, &eu1DZ)
+var smtoz = f("Type", &iKOhj, &mKOhj, nil, ke, &emtoz)
+var sqIxh = f("Text", &iLdlk, nil, nil, ks, &eqIxh)
+var s1RSR = f("BeginOffset", &iaffA, nil, nil, ki, &e1RSR)
+var sXppG = f("EndOffset", &iaffA, nil, nil, ki, &eXppG)
+var syNkx = f("BlockReferences", &iX8mP, &mX8mP, nil, kL, &eyNkx)
+var ssYyp = s(&isYyp, &msYyp, nil, kT, &esYyp)
+var s2WDk = f("Name", &ihver, &mhver, nil, ke, &e2WDk)
+var s6m9Y = f("Score", &iCA4B, nil, nil, kf, &e6m9Y)
+var sJP0E = s(&iJP0E, &mJP0E, nil, kT, &eJP0E)
+var sxXax = f("EntityTypes", &iPj9R, &mPj9R, nil, kL, &exXax)
+var sJVwY = s(&iJVwY, &mJVwY, nil, kT, &eJVwY)
+var sGLMH = f("S3Uri", &io8vO, nil, nil, ks, &eGLMH)
+var sTfuR = f("TestS3Uri", &io8vO, nil, nil, ks, &eTfuR)
+var ss7iS = s(&is7iS, nil, nil, ks, &es7iS)
+var sblFA = s(&iblFA, &mblFA, nil, kL, &eblFA)
+var szO5O = f("member", &ivfJn, &mvfJn, nil, kT, &ezO5O)
+var s3rWs = s(&i3rWs, &m3rWs, nil, ke, &e3rWs)
+var sct9b = f("COMPREHEND_CSV", &pUnit, nil, nil, kT, &ect9b)
+var syNmM = f("AUGMENTED_MANIFEST", &pUnit, nil, nil, kT, &eyNmM)
+var setpk = s(&ietpk, &metpk, nil, kT, &eetpk)
+var sqsXU = f("S3Uri", &io8vO, nil, nil, ks, &eqsXU)
+var siy7g = f("TestS3Uri", &io8vO, nil, nil, ks, &eiy7g)
+var s6ED9 = f("InputFormat", &irWOD, &mrWOD, nil, ke, &e6ED9)
+var sxJnw = s(&ixJnw, nil, nil, ks, &exJnw)
+var sHeKL = s(&iHeKL, &mHeKL, nil, kT, &eHeKL)
+var skxT4 = f("S3Uri", &io8vO, nil, nil, ks, &ekxT4)
+var sbkaB = s(&ibkaB, &mbkaB, nil, kT, &ebkaB)
+var sJrPZ = f("Precision", &iy7ad, nil, nil, kx, &eJrPZ)
+var sPsmL = f("Recall", &iy7ad, nil, nil, kx, &ePsmL)
+var s0r3Z = f("F1Score", &iy7ad, nil, nil, kx, &e0r3Z)
+var s2UYD = s(&i2UYD, &m2UYD, nil, kT, &e2UYD)
+var stnrx = f("Status", &iqCM2, &mqCM2, nil, ke, &etnrx)
+var sW8nV = f("RecognizerName", &i8P3T, nil, nil, ks, &eW8nV)
+var srEKB = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &erEKB)
+var sgMIe = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &egMIe)
+var sqLNn = s(&iqLNn, &mqLNn, nil, kT, &eqLNn)
+var s1JLW = f("DataFormat", &i3rWs, &m3rWs, nil, ke, &e1JLW)
+var sDSyx = f("EntityTypes", &iPj9R, &mPj9R, nil, kL, &eDSyx)
+var sWoDT = f("Documents", &ietpk, &metpk, nil, kT, &eWoDT)
+var s4rTR = f("Annotations", &iJVwY, &mJVwY, nil, kT, &e4rTR)
+var s59zf = f("EntityList", &iHeKL, &mHeKL, nil, kT, &e59zf)
+var sL7c6 = f("AugmentedManifests", &iblFA, &mblFA, nil, kL, &eL7c6)
+var sAvpm = s(&iAvpm, &mAvpm, &t2, kT, &eAvpm)
+var sz3ME = f("NumberOfTrainedDocuments", &iaffA, nil, nil, ki, &ez3ME)
+var sQS2z = f("NumberOfTestDocuments", &iaffA, nil, nil, ki, &eQS2z)
+var stfLU = f("EvaluationMetrics", &ibkaB, &mbkaB, nil, kT, &etfLU)
+var sYFft = f("EntityTypes", &iZKK1, &mZKK1, nil, kL, &eYFft)
+var sZKK1 = s(&iZKK1, &mZKK1, nil, kL, &eZKK1)
+var sp5Fi = f("member", &i2zD8, &m2zD8, nil, kT, &ep5Fi)
+var s2zD8 = s(&i2zD8, &m2zD8, nil, kT, &e2zD8)
+var sxswf = f("Type", &inFxj, nil, nil, ks, &exswf)
+var sZoBN = f("EvaluationMetrics", &iVsEm, &mVsEm, nil, kT, &eZoBN)
+var swJUH = f("NumberOfTrainMentions", &iaffA, nil, nil, ki, &ewJUH)
+var s5J23 = s(&i5J23, &m5J23, nil, kT, &e5J23)
+var sZBOs = f("FlywheelStatsS3Prefix", &io8vO, nil, nil, ks, &eZBOs)
+var scE7Q = s(&icE7Q, &mcE7Q, nil, kT, &ecE7Q)
+var sSAtp = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &eSAtp)
+var suamP = f("LanguageCode", &iKspc, &mKspc, nil, ke, &euamP)
+var sZ5S7 = f("Status", &iqCM2, &mqCM2, nil, ke, &eZ5S7)
+var s9uIe = f("Message", &inFxj, nil, nil, ks, &e9uIe)
+var sYt1R = f("SubmitTime", &inIVj, nil, nil, kt, &eYt1R)
+var sE29g = f("EndTime", &inIVj, nil, nil, kt, &eE29g)
+var sYLsx = f("TrainingStartTime", &inIVj, nil, nil, kt, &eYLsx)
+var sBlWo = f("TrainingEndTime", &inIVj, nil, nil, kt, &eBlWo)
+var sMriZ = f("InputDataConfig", &iqLNn, &mqLNn, nil, kT, &eMriZ)
+var ssVmx = f("RecognizerMetadata", &iAvpm, &mAvpm, &t3, kT, &esVmx)
+var socDC = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eocDC)
+var sVMHU = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eVMHU)
+var sKNaa = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eKNaa)
+var sLQDy = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &eLQDy)
+var s6ntu = f("VersionName", &iGr1e, nil, nil, ks, &e6ntu)
+var sWE3A = f("SourceModelArn", &is7iS, nil, nil, ks, &eWE3A)
+var srrzT = f("FlywheelArn", &iq8wE, nil, nil, ks, &errzT)
+var sFbIk = f("OutputDataConfig", &i5J23, &m5J23, nil, kT, &eFbIk)
+var sUzNK = s(&iUzNK, &mUzNK, nil, kL, &eUzNK)
+var s9Qkl = f("member", &icE7Q, &mcE7Q, nil, kT, &e9Qkl)
+var sSS4P = s(&iSS4P, &mSS4P, nil, kL, &eSS4P)
+var sEDFG = f("member", &iv4n7, &mv4n7, nil, kT, &eEDFG)
+var sv4n7 = s(&iv4n7, &mv4n7, nil, kT, &ev4n7)
+var spaHj = f("RecognizerName", &i8P3T, nil, nil, ks, &epaHj)
+var snCSi = f("NumberOfVersions", &iaffA, nil, nil, ki, &enCSi)
+var sWmso = f("LatestVersionCreatedAt", &inIVj, nil, nil, kt, &eWmso)
+var s29lM = f("LatestVersionName", &iGr1e, nil, nil, ks, &e29lM)
+var sVCpL = f("LatestVersionStatus", &iqCM2, &mqCM2, nil, ke, &eVCpL)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var sJHNt = f("PERSON", &pUnit, nil, nil, kT, &eJHNt)
+var sK2QJ = f("LOCATION", &pUnit, nil, nil, kT, &eK2QJ)
+var smSxY = f("ORGANIZATION", &pUnit, nil, nil, kT, &emSxY)
+var sjs2q = f("COMMERCIAL_ITEM", &pUnit, nil, nil, kT, &ejs2q)
+var sGTq4 = f("EVENT", &pUnit, nil, nil, kT, &eGTq4)
+var sA8HS = f("DATE", &pUnit, nil, nil, kT, &eA8HS)
+var syYzQ = f("QUANTITY", &pUnit, nil, nil, kT, &eyYzQ)
+var stGXb = f("TITLE", &pUnit, nil, nil, kT, &etGXb)
+var sCfGW = f("OTHER", &pUnit, nil, nil, kT, &eCfGW)
+var s3CHR = s(&i3CHR, nil, nil, ks, &e3CHR)
+var sVsEm = s(&iVsEm, &mVsEm, nil, kT, &eVsEm)
+var sH3WP = f("Precision", &iy7ad, nil, nil, kx, &eH3WP)
+var sOgxx = f("Recall", &iy7ad, nil, nil, kx, &eOgxx)
+var sPuqf = f("F1Score", &iy7ad, nil, nil, kx, &ePuqf)
+var sPj9R = s(&iPj9R, &mPj9R, nil, kL, &ePj9R)
+var suXCG = f("member", &iw36K, &mw36K, nil, kT, &euXCG)
+var sw36K = s(&iw36K, &mw36K, nil, kT, &ew36K)
+var sMU52 = f("Type", &i3CHR, nil, nil, ks, &eMU52)
+var ss8As = s(&is8As, &ms8As, nil, kT, &es8As)
+var s7VqU = f("Page", &iaffA, nil, nil, ki, &e7VqU)
+var sOtOC = f("ErrorCode", &iPY78, &mPY78, nil, ke, &eOtOC)
+var srThR = f("ErrorMessage", &iLdlk, nil, nil, ks, &erThR)
+var sV7RO = s(&iV7RO, &mV7RO, nil, kT, &eV7RO)
+var sX9rp = f("JobName", &iz9PM, nil, nil, ks, &eX9rp)
+var sjN68 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ejN68)
+var sxjBC = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &exjBC)
+var syKn2 = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eyKn2)
+var sUStf = s(&iUStf, &mUStf, nil, kT, &eUStf)
+var sjv2H = f("JobId", &i00Ac, nil, nil, ks, &ejv2H)
+var suciq = f("JobArn", &i8pYP, nil, nil, ks, &euciq)
+var sjraw = f("JobName", &iz9PM, nil, nil, ks, &ejraw)
+var sos0z = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eos0z)
+var spjma = f("Message", &inFxj, nil, nil, ks, &epjma)
+var sWuC9 = f("SubmitTime", &inIVj, nil, nil, kt, &eWuC9)
+var spQvQ = f("EndTime", &inIVj, nil, nil, kt, &epQvQ)
+var shib0 = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ehib0)
+var sN4jr = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eN4jr)
+var s6RCr = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e6RCr)
+var sEs8A = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eEs8A)
+var sNszs = f("TargetEventTypes", &idKJO, &mdKJO, nil, kL, &eNszs)
+var sizQC = s(&iizQC, &mizQC, nil, kL, &eizQC)
+var s4V4W = f("member", &iUStf, &mUStf, nil, kT, &e4V4W)
+var snSd0 = s(&inSd0, nil, nil, ks, &enSd0)
+var s9Y6z = s(&i9Y6z, &m9Y6z, nil, kT, &e9Y6z)
+var sVD6v = f("Page", &iaffA, nil, nil, ki, &eVD6v)
+var spC63 = f("Count", &iaffA, nil, nil, ki, &epC63)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var sAwWG = s(&iAwWG, &mAwWG, nil, kT, &eAwWG)
+var sXqXf = f("Status", &igYJ2, &mgYJ2, nil, ke, &eXqXf)
+var s8KRi = f("CreationTimeAfter", &inIVj, nil, nil, kt, &e8KRi)
+var sz1ai = f("CreationTimeBefore", &inIVj, nil, nil, kt, &ez1ai)
+var sj9PX = s(&ij9PX, &mj9PX, nil, kT, &ej9PX)
+var s24tR = f("CreationTimeAfter", &inIVj, nil, nil, kt, &e24tR)
+var sQKKv = f("CreationTimeBefore", &inIVj, nil, nil, kt, &eQKKv)
+var sXh34 = s(&iXh34, nil, nil, ks, &eXh34)
+var sA5SE = s(&iA5SE, &mA5SE, nil, kT, &eA5SE)
+var swtwR = f("FlywheelArn", &iq8wE, nil, nil, ks, &ewtwR)
+var spAZX = f("FlywheelIterationId", &iXh34, nil, nil, ks, &epAZX)
+var sqLId = f("CreationTime", &inIVj, nil, nil, kt, &eqLId)
+var sWvXE = f("EndTime", &inIVj, nil, nil, kt, &eWvXE)
+var s22PV = f("Status", &iIGsg, &mIGsg, nil, ke, &e22PV)
+var sdWq6 = f("Message", &inFxj, nil, nil, ks, &edWq6)
+var syidZ = f("EvaluatedModelArn", &iVTU1, nil, nil, ks, &eyidZ)
+var sA2TJ = f("EvaluatedModelMetrics", &ixsjf, &mxsjf, nil, kT, &eA2TJ)
+var saCqu = f("TrainedModelArn", &iVTU1, nil, nil, ks, &eaCqu)
+var sMHS9 = f("TrainedModelMetrics", &ixsjf, &mxsjf, nil, kT, &eMHS9)
+var sqiEH = f("EvaluationManifestS3Prefix", &io8vO, nil, nil, ks, &eqiEH)
+var sFTnP = s(&iFTnP, &mFTnP, nil, kL, &eFTnP)
+var sRJlK = f("member", &iA5SE, &mA5SE, nil, kT, &eRJlK)
+var sIGsg = s(&iIGsg, &mIGsg, nil, ke, &eIGsg)
+var snUkz = f("TRAINING", &pUnit, nil, nil, kT, &enUkz)
+var smex6 = f("EVALUATING", &pUnit, nil, nil, kT, &emex6)
+var sTNgG = f("COMPLETED", &pUnit, nil, nil, kT, &eTNgG)
+var sepnn = f("FAILED", &pUnit, nil, nil, kT, &eepnn)
+var sBHHe = f("STOP_REQUESTED", &pUnit, nil, nil, kT, &eBHHe)
+var sshAc = f("STOPPED", &pUnit, nil, nil, kT, &eshAc)
+var sxsjf = s(&ixsjf, &mxsjf, nil, kT, &exsjf)
+var sVoIa = f("AverageF1Score", &iy7ad, nil, nil, kx, &eVoIa)
+var sLvNA = f("AveragePrecision", &iy7ad, nil, nil, kx, &eLvNA)
+var segyb = f("AverageRecall", &iy7ad, nil, nil, kx, &eegyb)
+var swgBH = f("AverageAccuracy", &iy7ad, nil, nil, kx, &ewgBH)
+var stWCu = s(&itWCu, &mtWCu, nil, kT, &etWCu)
+var svDy5 = f("FlywheelArn", &iq8wE, nil, nil, ks, &evDy5)
+var s0b79 = f("ActiveModelArn", &iVTU1, nil, nil, ks, &e0b79)
+var sVCbk = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eVCbk)
+var sgZli = f("TaskConfig", &iUkkH, &mUkkH, nil, kT, &egZli)
+var swn31 = f("DataLakeS3Uri", &io8vO, nil, nil, ks, &ewn31)
+var slAWN = f("DataSecurityConfig", &iD4YH, &mD4YH, nil, kT, &elAWN)
+var s3I2u = f("Status", &igYJ2, &mgYJ2, nil, ke, &e3I2u)
+var s9FSw = f("ModelType", &iB9v2, &mB9v2, nil, ke, &e9FSw)
+var sfR3Q = f("Message", &inFxj, nil, nil, ks, &efR3Q)
+var spO8Y = f("CreationTime", &inIVj, nil, nil, kt, &epO8Y)
+var sNQnK = f("LastModifiedTime", &inIVj, nil, nil, kt, &eNQnK)
+var sO6CE = f("LatestFlywheelIteration", &iXh34, nil, nil, ks, &eO6CE)
+var s1za6 = s(&i1za6, nil, nil, ks, &e1za6)
+var sgYJ2 = s(&igYJ2, &mgYJ2, nil, ke, &egYJ2)
+var sw3of = f("CREATING", &pUnit, nil, nil, kT, &ew3of)
+var snl04 = f("ACTIVE", &pUnit, nil, nil, kT, &enl04)
+var sGqXJ = f("UPDATING", &pUnit, nil, nil, kT, &eGqXJ)
+var saSHv = f("DELETING", &pUnit, nil, nil, kT, &eaSHv)
+var sz8Y0 = f("FAILED", &pUnit, nil, nil, kT, &ez8Y0)
+var swOTO = s(&iwOTO, &mwOTO, nil, kT, &ewOTO)
+var sGjpq = f("FlywheelArn", &iq8wE, nil, nil, ks, &eGjpq)
+var sr5BA = f("ActiveModelArn", &iVTU1, nil, nil, ks, &er5BA)
+var s3LTO = f("DataLakeS3Uri", &io8vO, nil, nil, ks, &e3LTO)
+var sBeUM = f("Status", &igYJ2, &mgYJ2, nil, ke, &eBeUM)
+var smz9A = f("ModelType", &iB9v2, &mB9v2, nil, ke, &emz9A)
+var sBOKo = f("Message", &inFxj, nil, nil, ks, &eBOKo)
+var sgGDO = f("CreationTime", &inIVj, nil, nil, kt, &egGDO)
+var sg8HA = f("LastModifiedTime", &inIVj, nil, nil, kt, &eg8HA)
+var sBttf = f("LatestFlywheelIteration", &iXh34, nil, nil, ks, &eBttf)
+var s2FvG = s(&i2FvG, &m2FvG, nil, kL, &e2FvG)
+var sUtJN = f("member", &iwOTO, &mwOTO, nil, kT, &eUtJN)
+var sIHXP = s(&iIHXP, &mIHXP, nil, kT, &eIHXP)
+var sEZsw = f("BoundingBox", &iEhbg, &mEhbg, nil, kT, &eEZsw)
+var sAjQH = f("Polygon", &i2cjt, &m2cjt, nil, kL, &eAjQH)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var swAi3 = s(&iwAi3, nil, nil, ki, &ewAi3)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var soHTJ = f("S3Uri", &io8vO, nil, nil, ks, &eoHTJ)
+var s2JNx = f("InputFormat", &irWOD, &mrWOD, nil, ke, &e2JNx)
+var svbZD = f("DocumentReaderConfig", &i9XMO, &m9XMO, nil, kT, &evbZD)
+var srWOD = s(&irWOD, &mrWOD, nil, ke, &erWOD)
+var s2pOY = f("ONE_DOC_PER_FILE", &pUnit, nil, nil, kT, &e2pOY)
+var sq9VL = f("ONE_DOC_PER_LINE", &pUnit, nil, nil, kT, &eq9VL)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var srJu9 = s(&irJu9, &mrJu9, &t1, kT, &erJu9)
+var sKiHn = f("Message", &iLdlk, nil, nil, ks, &eKiHn)
+var sR9Ra = s(&iR9Ra, &mR9Ra, nil, kT, &eR9Ra)
+var sgxYV = f("Reason", &iYxEw, &mYxEw, nil, ke, &egxYV)
+var sYxEw = s(&iYxEw, &mYxEw, nil, ke, &eYxEw)
+var s9Jfg = f("DOCUMENT_SIZE_EXCEEDED", &pUnit, nil, nil, kT, &e9Jfg)
+var somt1 = f("UNSUPPORTED_DOC_TYPE", &pUnit, nil, nil, kT, &eomt1)
+var s33QX = f("PAGE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e33QX)
+var s8VnS = f("TEXTRACT_ACCESS_DENIED", &pUnit, nil, nil, kT, &e8VnS)
+var sZR0K = s(&iZR0K, &mZR0K, &t1, kT, &eZR0K)
+var siqIo = f("Message", &iLdlk, nil, nil, ks, &eiqIo)
+var s5h1i = f("Reason", &iUax5, &mUax5, nil, ke, &e5h1i)
+var shlX5 = f("Detail", &iR9Ra, &mR9Ra, nil, kT, &ehlX5)
+var sUax5 = s(&iUax5, &mUax5, nil, ke, &eUax5)
+var scAxJ = f("INVALID_DOCUMENT", &pUnit, nil, nil, kT, &ecAxJ)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var s2UIR = s(&i2UIR, &m2UIR, &t5, kT, &e2UIR)
+var swTcs = f("Message", &iLdlk, nil, nil, ks, &ewTcs)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sx2aP = f("COMPLETED", &pUnit, nil, nil, kT, &ex2aP)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sW4Ga = f("STOP_REQUESTED", &pUnit, nil, nil, kT, &eW4Ga)
+var sb8qm = f("STOPPED", &pUnit, nil, nil, kT, &eb8qm)
+var soqWK = s(&ioqWK, &moqWK, nil, kT, &eoqWK)
+var sUios = f("Score", &iCA4B, nil, nil, kf, &eUios)
+var sFJZh = f("Text", &iLdlk, nil, nil, ks, &eFJZh)
+var sOZFr = f("BeginOffset", &iaffA, nil, nil, ki, &eOZFr)
+var sCzDl = f("EndOffset", &iaffA, nil, nil, ki, &eCzDl)
+var ssGeA = s(&isGeA, &msGeA, nil, kT, &esGeA)
+var s2QuQ = f("JobName", &iz9PM, nil, nil, ks, &e2QuQ)
+var s5J7w = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e5J7w)
+var sctbb = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &ectbb)
+var sGgEt = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eGgEt)
+var snq5x = s(&inq5x, &mnq5x, nil, kT, &enq5x)
+var sj0zS = f("JobId", &i00Ac, nil, nil, ks, &ej0zS)
+var sSlMY = f("JobArn", &i8pYP, nil, nil, ks, &eSlMY)
+var s43ya = f("JobName", &iz9PM, nil, nil, ks, &e43ya)
+var sKUUh = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eKUUh)
+var szkKh = f("Message", &inFxj, nil, nil, ks, &ezkKh)
+var s5cRE = f("SubmitTime", &inIVj, nil, nil, kt, &e5cRE)
+var sTou5 = f("EndTime", &inIVj, nil, nil, kt, &eTou5)
+var sWFxX = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eWFxX)
+var stnRU = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &etnRU)
+var svBLa = f("LanguageCode", &iKspc, &mKspc, nil, ke, &evBLa)
+var sF5Yi = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eF5Yi)
+var sefbN = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eefbN)
+var sSYNa = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eSYNa)
+var sRrNg = s(&iRrNg, &mRrNg, nil, kL, &eRrNg)
+var sfQiM = f("member", &inq5x, &mnq5x, nil, kT, &efQiM)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var swhmo = s(&iwhmo, &mwhmo, &t1, kT, &ewhmo)
+var sK6BO = f("Message", &iLdlk, nil, nil, ks, &eK6BO)
+var soAOP = s(&ioAOP, nil, nil, ks, &eoAOP)
+var srJHp = s(&irJHp, nil, nil, ks, &erJHp)
+var spas0 = s(&ipas0, &mpas0, nil, kL, &epas0)
+var shWml = f("member", &irJHp, nil, nil, ks, &ehWml)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var sFegL = f("EN", &pUnit, nil, nil, kT, &eFegL)
+var sX1qi = f("ES", &pUnit, nil, nil, kT, &eX1qi)
+var sLPHA = f("FR", &pUnit, nil, nil, kT, &eLPHA)
+var sE8o8 = f("DE", &pUnit, nil, nil, kT, &eE8o8)
+var svB77 = f("IT", &pUnit, nil, nil, kT, &evB77)
+var soBKq = f("PT", &pUnit, nil, nil, kT, &eoBKq)
+var s49YJ = f("AR", &pUnit, nil, nil, kT, &e49YJ)
+var soSy7 = f("HI", &pUnit, nil, nil, kT, &eoSy7)
+var sT5XQ = f("JA", &pUnit, nil, nil, kT, &eT5XQ)
+var sWXn1 = f("KO", &pUnit, nil, nil, kT, &eWXn1)
+var sIlBR = f("ZH", &pUnit, nil, nil, kT, &eIlBR)
+var sZX3H = f("ZH_TW", &pUnit, nil, nil, kT, &eZX3H)
+var sX8mP = s(&iX8mP, &mX8mP, nil, kL, &eX8mP)
+var srUGb = f("member", &ieNyn, &meNyn, nil, kT, &erUGb)
+var sSfS0 = s(&iSfS0, &mSfS0, nil, kL, &eSfS0)
+var sCYcG = f("member", &i8Qbo, &m8Qbo, nil, kT, &eCYcG)
+var s4CHf = s(&i4CHf, &m4CHf, nil, kL, &e4CHf)
+var sTRHr = f("member", &iYwZP, &mYwZP, nil, kT, &eTRHr)
+var sj8k6 = s(&ij8k6, &mj8k6, nil, kL, &ej8k6)
+var sNegs = f("member", &idrcc, &mdrcc, nil, kT, &eNegs)
+var sEFHl = s(&iEFHl, &mEFHl, nil, kL, &eEFHl)
+var s7f3p = f("member", &iaffA, nil, nil, ki, &e7f3p)
+var sX2EJ = s(&iX2EJ, &mX2EJ, nil, kL, &eX2EJ)
+var sFxtK = f("member", &iBZ17, &mBZ17, nil, kT, &eFxtK)
+var s2JSR = s(&i2JSR, &m2JSR, nil, kL, &e2JSR)
+var s0UiI = f("member", &i63dl, &m63dl, nil, kT, &e0UiI)
+var syonn = s(&iyonn, &myonn, nil, kL, &eyonn)
+var swiPq = f("member", &iRNmV, &mRNmV, nil, kT, &ewiPq)
+var saFme = s(&iaFme, &maFme, nil, kL, &eaFme)
+var srh1v = f("member", &im3Bv, &mm3Bv, nil, kT, &erh1v)
+var s3GYg = s(&i3GYg, &m3GYg, nil, kL, &e3GYg)
+var sOoom = f("member", &is8kL, &ms8kL, nil, kT, &eOoom)
+var s4Srd = s(&i4Srd, &m4Srd, nil, kL, &e4Srd)
+var sELee = f("member", &iqYUE, &mqYUE, nil, kT, &eELee)
+var sltDr = s(&iltDr, &mltDr, nil, kL, &eltDr)
+var s575m = f("member", &imO1W, &mmO1W, nil, ke, &e575m)
+var s9RQD = s(&i9RQD, &m9RQD, nil, kL, &e9RQD)
+var s0lKR = f("member", &iSGr0, &mSGr0, nil, kT, &e0lKR)
+var spliy = s(&ipliy, &mpliy, nil, kL, &epliy)
+var sIdDd = f("member", &i087X, &m087X, nil, kT, &eIdDd)
+var sh5Mp = s(&ih5Mp, &mh5Mp, nil, kL, &eh5Mp)
+var sE3vI = f("member", &ianCn, &manCn, nil, kT, &eE3vI)
+var s5PM9 = s(&i5PM9, &m5PM9, nil, kL, &e5PM9)
+var sBd02 = f("member", &isYyp, &msYyp, nil, kT, &eBd02)
+var sBXgp = s(&iBXgp, &mBXgp, nil, kL, &eBXgp)
+var saXm7 = f("member", &is8As, &ms8As, nil, kT, &eaXm7)
+var sVt9f = s(&iVt9f, &mVt9f, nil, kL, &eVt9f)
+var sXbAf = f("member", &i9Y6z, &m9Y6z, nil, kT, &eXbAf)
+var s8IKk = s(&i8IKk, &m8IKk, nil, kL, &e8IKk)
+var sGA13 = f("member", &ioqWK, &moqWK, nil, kT, &eGA13)
+var sWjSO = s(&iWjSO, &mWjSO, nil, kL, &eWjSO)
+var sFo9v = f("member", &icUBI, &mcUBI, nil, kT, &eFo9v)
+var sdsMA = s(&idsMA, &mdsMA, nil, kL, &edsMA)
+var skOF9 = f("member", &ipfV4, &mpfV4, nil, kT, &ekOF9)
+var sr1Lu = s(&ir1Lu, &mr1Lu, nil, kL, &er1Lu)
+var sH6TG = f("member", &ijbll, &mjbll, nil, kT, &eH6TG)
+var sMXIc = s(&iMXIc, &mMXIc, nil, kL, &eMXIc)
+var ss6bP = f("member", &ihver, &mhver, nil, ke, &es6bP)
+var sFc2w = s(&iFc2w, &mFc2w, nil, kL, &eFc2w)
+var sUduD = f("member", &ijenp, &mjenp, nil, kT, &eUduD)
+var s9Zv7 = s(&i9Zv7, &m9Zv7, nil, kL, &e9Zv7)
+var sRiEn = f("member", &ibVoj, &mbVoj, nil, kT, &eRiEn)
+var s0GpF = s(&i0GpF, &m0GpF, nil, kL, &e0GpF)
+var sl9KG = f("member", &iCpfd, &mCpfd, nil, kT, &el9KG)
+var sZsjk = s(&iZsjk, &mZsjk, &t2, kL, &eZsjk)
+var sz4RT = f("member", &iCJv5, &mCJv5, nil, kT, &ez4RT)
+var sxmVE = s(&ixmVE, &mxmVE, nil, kL, &exmVE)
+var sGH5n = f("member", &isf6a, &msf6a, nil, kT, &eGH5n)
+var sadmZ = s(&iadmZ, &madmZ, nil, kL, &eadmZ)
+var sobTs = f("member", &ic6fU, &mc6fU, nil, kT, &eobTs)
+var suXGq = s(&iuXGq, &muXGq, nil, kL, &euXGq)
+var slKLI = f("member", &ivzzi, &mvzzi, nil, kT, &elKLI)
+var s6kX6 = s(&i6kX6, nil, nil, ks, &e6kX6)
+var sdmBR = s(&idmBR, nil, nil, ki, &edmBR)
+var sF7i5 = s(&iF7i5, &mF7i5, nil, kT, &eF7i5)
+var sNvsG = f("Sentiment", &iYVjv, &mYVjv, nil, ke, &eNvsG)
+var soxfy = f("SentimentScore", &iX01c, &mX01c, nil, kT, &eoxfy)
+var sqCM2 = s(&iqCM2, &mqCM2, nil, ke, &eqCM2)
+var sl6Kp = f("SUBMITTED", &pUnit, nil, nil, kT, &el6Kp)
+var sqsGP = f("TRAINING", &pUnit, nil, nil, kT, &eqsGP)
+var saT2w = f("DELETING", &pUnit, nil, nil, kT, &eaT2w)
+var s9d07 = f("STOP_REQUESTED", &pUnit, nil, nil, kT, &e9d07)
+var sIv72 = f("STOPPED", &pUnit, nil, nil, kT, &eIv72)
+var sX5f0 = f("IN_ERROR", &pUnit, nil, nil, kT, &eX5f0)
+var s1Ib3 = f("TRAINED", &pUnit, nil, nil, kT, &e1Ib3)
+var sBqeO = f("TRAINED_WITH_WARNING", &pUnit, nil, nil, kT, &eBqeO)
+var sB9v2 = s(&iB9v2, &mB9v2, nil, ke, &eB9v2)
+var s6LQ1 = f("DOCUMENT_CLASSIFIER", &pUnit, nil, nil, kT, &e6LQ1)
+var sQN0Y = f("ENTITY_RECOGNIZER", &pUnit, nil, nil, kT, &eQN0Y)
+var swZzO = s(&iwZzO, nil, nil, kl, &ewZzO)
+var s8w9k = s(&i8w9k, nil, nil, ki, &e8w9k)
+var ssBLF = s(&isBLF, &msBLF, nil, kT, &esBLF)
+var syk3X = f("S3Uri", &io8vO, nil, nil, ks, &eyk3X)
+var szxil = f("KmsKeyId", &iKbe2, nil, nil, ks, &ezxil)
+var sPY78 = s(&iPY78, &mPY78, nil, ke, &ePY78)
+var skMvF = f("TEXTRACT_BAD_PAGE", &pUnit, nil, nil, kT, &ekMvF)
+var sBtOP = f("TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED", &pUnit, nil, nil, kT, &eBtOP)
+var sJNGm = f("PAGE_CHARACTERS_EXCEEDED", &pUnit, nil, nil, kT, &eJNGm)
+var snlx1 = f("PAGE_SIZE_EXCEEDED", &pUnit, nil, nil, kT, &enlx1)
+var s47mI = f("INTERNAL_SERVER_ERROR", &pUnit, nil, nil, kT, &e47mI)
+var saKxE = s(&iaKxE, &maKxE, nil, ke, &eaKxE)
+var saQFj = f("INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL", &pUnit, nil, nil, kT, &eaQFj)
+var sQW7n = f("INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL", &pUnit, nil, nil, kT, &eQW7n)
+var slmrc = s(&ilmrc, &mlmrc, nil, kT, &elmrc)
+var svcL0 = f("Tag", &iquYg, &mquYg, nil, ke, &evcL0)
+var skbvr = f("Score", &iCA4B, nil, nil, kf, &ekbvr)
+var squYg = s(&iquYg, &mquYg, nil, ke, &equYg)
+var sx2Ww = f("ADJ", &pUnit, nil, nil, kT, &ex2Ww)
+var sx6Z2 = f("ADP", &pUnit, nil, nil, kT, &ex6Z2)
+var slWTx = f("ADV", &pUnit, nil, nil, kT, &elWTx)
+var sBls1 = f("AUX", &pUnit, nil, nil, kT, &eBls1)
+var svKrQ = f("CONJ", &pUnit, nil, nil, kT, &evKrQ)
+var szhMl = f("CCONJ", &pUnit, nil, nil, kT, &ezhMl)
+var sluU6 = f("DET", &pUnit, nil, nil, kT, &eluU6)
+var sVJBk = f("INTJ", &pUnit, nil, nil, kT, &eVJBk)
+var sBiQg = f("NOUN", &pUnit, nil, nil, kT, &eBiQg)
+var s0Xp7 = f("NUM", &pUnit, nil, nil, kT, &e0Xp7)
+var sq6RF = f("O", &pUnit, nil, nil, kT, &eq6RF)
+var sooyP = f("PART", &pUnit, nil, nil, kT, &eooyP)
+var sp16H = f("PRON", &pUnit, nil, nil, kT, &ep16H)
+var sE673 = f("PROPN", &pUnit, nil, nil, kT, &eE673)
+var sju0D = f("PUNCT", &pUnit, nil, nil, kT, &eju0D)
+var sKwLi = f("SCONJ", &pUnit, nil, nil, kT, &eKwLi)
+var sSqQt = f("SYM", &pUnit, nil, nil, kT, &eSqQt)
+var szUng = f("VERB", &pUnit, nil, nil, kT, &ezUng)
+var smB4Z = s(&imB4Z, &mmB4Z, nil, kT, &emB4Z)
+var s8KEt = f("JobName", &iz9PM, nil, nil, ks, &e8KEt)
+var s7Zr7 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e7Zr7)
+var sQSy4 = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &eQSy4)
+var s5SJd = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &e5SJd)
+var sQR4w = s(&iQR4w, &mQR4w, nil, kT, &eQR4w)
+var s6WFF = f("JobId", &i00Ac, nil, nil, ks, &e6WFF)
+var sFu03 = f("JobArn", &i8pYP, nil, nil, ks, &eFu03)
+var spMxD = f("JobName", &iz9PM, nil, nil, ks, &epMxD)
+var sp2af = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ep2af)
+var sI8gM = f("Message", &inFxj, nil, nil, ks, &eI8gM)
+var saCoD = f("SubmitTime", &inIVj, nil, nil, kt, &eaCoD)
+var slquW = f("EndTime", &inIVj, nil, nil, kt, &elquW)
+var siKoB = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eiKoB)
+var st3K9 = f("OutputDataConfig", &iuP8T, &muP8T, nil, kT, &et3K9)
+var sfPfJ = f("RedactionConfig", &ifNZf, &mfNZf, nil, kT, &efPfJ)
+var skr0k = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ekr0k)
+var sn2vB = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &en2vB)
+var s9TQY = f("Mode", &i4tp7, &m4tp7, nil, ke, &e9TQY)
+var s6mwh = s(&i6mwh, &m6mwh, nil, kL, &e6mwh)
+var s4cul = f("member", &iQR4w, &mQR4w, nil, kT, &e4cul)
+var sOqDF = s(&iOqDF, &mOqDF, nil, ke, &eOqDF)
+var swdAJ = f("MASK", &pUnit, nil, nil, kT, &ewdAJ)
+var siJrN = f("REPLACE_WITH_PII_ENTITY_TYPE", &pUnit, nil, nil, kT, &eiJrN)
+var s4tp7 = s(&i4tp7, &m4tp7, nil, ke, &e4tp7)
+var syCeY = f("ONLY_REDACTION", &pUnit, nil, nil, kT, &eyCeY)
+var sz3US = f("ONLY_OFFSETS", &pUnit, nil, nil, kT, &ez3US)
+var sjbll = s(&ijbll, &mjbll, nil, kT, &ejbll)
+var sB9a5 = f("Score", &iCA4B, nil, nil, kf, &eB9a5)
+var sGfbb = f("Type", &ihver, &mhver, nil, ke, &eGfbb)
+var sZbAN = f("BeginOffset", &iaffA, nil, nil, ki, &eZbAN)
+var s3dSn = f("EndOffset", &iaffA, nil, nil, ki, &e3dSn)
+var shver = s(&ihver, &mhver, nil, ke, &ehver)
+var soC9e = f("BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eoC9e)
+var sPLEW = f("BANK_ROUTING", &pUnit, nil, nil, kT, &ePLEW)
+var sDyp5 = f("CREDIT_DEBIT_NUMBER", &pUnit, nil, nil, kT, &eDyp5)
+var s1U3D = f("CREDIT_DEBIT_CVV", &pUnit, nil, nil, kT, &e1U3D)
+var sVOWu = f("CREDIT_DEBIT_EXPIRY", &pUnit, nil, nil, kT, &eVOWu)
+var snNwV = f("PIN", &pUnit, nil, nil, kT, &enNwV)
+var sXMBG = f("EMAIL", &pUnit, nil, nil, kT, &eXMBG)
+var sG74U = f("ADDRESS", &pUnit, nil, nil, kT, &eG74U)
+var sZxod = f("NAME", &pUnit, nil, nil, kT, &eZxod)
+var sLxDI = f("PHONE", &pUnit, nil, nil, kT, &eLxDI)
+var sUw22 = f("SSN", &pUnit, nil, nil, kT, &eUw22)
+var scSol = f("DATE_TIME", &pUnit, nil, nil, kT, &ecSol)
+var sqFbI = f("PASSPORT_NUMBER", &pUnit, nil, nil, kT, &eqFbI)
+var sHaaN = f("DRIVER_ID", &pUnit, nil, nil, kT, &eHaaN)
+var sJCp6 = f("URL", &pUnit, nil, nil, kT, &eJCp6)
+var sSHEF = f("AGE", &pUnit, nil, nil, kT, &eSHEF)
+var sek1P = f("USERNAME", &pUnit, nil, nil, kT, &eek1P)
+var sL89g = f("PASSWORD", &pUnit, nil, nil, kT, &eL89g)
+var sIGGG = f("AWS_ACCESS_KEY", &pUnit, nil, nil, kT, &eIGGG)
+var s86ps = f("AWS_SECRET_KEY", &pUnit, nil, nil, kT, &e86ps)
+var sTk5n = f("IP_ADDRESS", &pUnit, nil, nil, kT, &eTk5n)
+var sacxW = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &eacxW)
+var sOaag = f("ALL", &pUnit, nil, nil, kT, &eOaag)
+var sgZeT = f("LICENSE_PLATE", &pUnit, nil, nil, kT, &egZeT)
+var s1zfC = f("VEHICLE_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &e1zfC)
+var sr0jl = f("UK_NATIONAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &er0jl)
+var sY1QT = f("CA_SOCIAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eY1QT)
+var s9t6i = f("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &e9t6i)
+var sOTdU = f("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", &pUnit, nil, nil, kT, &eOTdU)
+var sCB3G = f("IN_PERMANENT_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eCB3G)
+var sRn77 = f("IN_NREGA", &pUnit, nil, nil, kT, &eRn77)
+var sBho4 = f("INTERNATIONAL_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eBho4)
+var s7kMV = f("SWIFT_CODE", &pUnit, nil, nil, kT, &e7kMV)
+var s8NUP = f("UK_NATIONAL_HEALTH_SERVICE_NUMBER", &pUnit, nil, nil, kT, &e8NUP)
+var sWmu9 = f("CA_HEALTH_NUMBER", &pUnit, nil, nil, kT, &eWmu9)
+var sE5Gd = f("IN_AADHAAR", &pUnit, nil, nil, kT, &eE5Gd)
+var sjrdw = f("IN_VOTER_NUMBER", &pUnit, nil, nil, kT, &ejrdw)
+var suP8T = s(&iuP8T, &muP8T, nil, kT, &euP8T)
+var ssRba = f("S3Uri", &io8vO, nil, nil, ks, &esRba)
+var sXHOF = f("KmsKeyId", &iKbe2, nil, nil, ks, &eXHOF)
+var s2HD8 = s(&i2HD8, &m2HD8, nil, kT, &e2HD8)
+var sYQxU = f("X", &iCA4B, nil, nil, kf, &eYQxU)
+var sdP8R = f("Y", &iCA4B, nil, nil, kf, &edP8R)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var svNMf = s(&ivNMf, nil, nil, ks, &evNMf)
+var s2cjt = s(&i2cjt, &m2cjt, nil, kL, &e2cjt)
+var sHblw = f("member", &i2HD8, &m2HD8, nil, kT, &eHblw)
+var sfNZf = s(&ifNZf, &mfNZf, nil, kT, &efNZf)
+var sd3li = f("PiiEntityTypes", &iMXIc, &mMXIc, nil, kL, &ed3li)
+var sbMD0 = f("MaskMode", &iOqDF, &mOqDF, nil, ke, &ebMD0)
+var s4YYo = f("MaskCharacter", &i6kX6, nil, nil, ks, &e4YYo)
+var sjenp = s(&ijenp, &mjenp, nil, kT, &ejenp)
+var soe34 = f("Ids", &i8AwC, &m8AwC, nil, kL, &eoe34)
+var s8uS5 = f("Type", &icKJ4, &mcKJ4, nil, ke, &e8uS5)
+var scKJ4 = s(&icKJ4, &mcKJ4, nil, ke, &ecKJ4)
+var soTcO = f("CHILD", &pUnit, nil, nil, kT, &eoTcO)
+var sLBAp = s(&iLBAp, &mLBAp, &t1, kT, &eLBAp)
+var sZKgt = f("Message", &iLdlk, nil, nil, ks, &eZKgt)
+var srvnm = s(&irvnm, &mrvnm, &t1, kT, &ervnm)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sZr70 = s(&iZr70, &mZr70, &t5, kT, &eZr70)
+var si6KE = f("Message", &iLdlk, nil, nil, ks, &ei6KE)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var s2tTD = s(&i2tTD, nil, nil, kb, &e2tTD)
+var snFzO = s(&inFzO, &mnFzO, nil, kT, &enFzO)
+var sNp7a = f("JobName", &iz9PM, nil, nil, ks, &eNp7a)
+var sHhpi = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eHhpi)
+var s6C4m = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &e6C4m)
+var sDN2N = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eDN2N)
+var szHaE = s(&izHaE, &mzHaE, nil, kT, &ezHaE)
+var stJR7 = f("JobId", &i00Ac, nil, nil, ks, &etJR7)
+var sqzQ1 = f("JobArn", &i8pYP, nil, nil, ks, &eqzQ1)
+var s0vd3 = f("JobName", &iz9PM, nil, nil, ks, &e0vd3)
+var sgyYp = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &egyYp)
+var sm9CD = f("Message", &inFxj, nil, nil, ks, &em9CD)
+var svMeZ = f("SubmitTime", &inIVj, nil, nil, kt, &evMeZ)
+var sNDh9 = f("EndTime", &inIVj, nil, nil, kt, &eNDh9)
+var su8pM = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eu8pM)
+var sQzbA = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eQzbA)
+var spkQd = f("LanguageCode", &iKspc, &mKspc, nil, ke, &epkQd)
+var sQPqJ = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eQPqJ)
+var sNl3W = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eNl3W)
+var sjI6H = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &ejI6H)
+var suNcl = s(&iuNcl, &muNcl, nil, kL, &euNcl)
+var sgBG7 = f("member", &izHaE, &mzHaE, nil, kT, &egBG7)
+var sX01c = s(&iX01c, &mX01c, nil, kT, &eX01c)
+var sem89 = f("Positive", &iCA4B, nil, nil, kf, &eem89)
+var so5p7 = f("Negative", &iCA4B, nil, nil, kf, &eo5p7)
+var sVyFS = f("Neutral", &iCA4B, nil, nil, kf, &eVyFS)
+var sIe0r = f("Mixed", &iCA4B, nil, nil, kf, &eIe0r)
+var sYVjv = s(&iYVjv, &mYVjv, nil, ke, &eYVjv)
+var sOPg4 = f("POSITIVE", &pUnit, nil, nil, kT, &eOPg4)
+var soMkY = f("NEGATIVE", &pUnit, nil, nil, kT, &eoMkY)
+var syIB9 = f("NEUTRAL", &pUnit, nil, nil, kT, &eyIB9)
+var s1jSb = f("MIXED", &pUnit, nil, nil, kT, &e1jSb)
+var sxlMA = s(&ixlMA, &mxlMA, nil, ke, &exlMA)
+var szOYg = f("TRAIN", &pUnit, nil, nil, kT, &ezOYg)
+var sKgMy = f("TEST", &pUnit, nil, nil, kT, &eKgMy)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &ipeDF, nil, nil, ks, &eF8Yu)
+var sXQxJ = s(&iXQxJ, &mXQxJ, nil, ke, &eXQxJ)
+var sbUiW = f("EN", &pUnit, nil, nil, kT, &ebUiW)
+var sZ04S = f("ES", &pUnit, nil, nil, kT, &eZ04S)
+var s3lP7 = f("FR", &pUnit, nil, nil, kT, &e3lP7)
+var sIYD1 = f("DE", &pUnit, nil, nil, kT, &eIYD1)
+var s9Wpb = f("IT", &pUnit, nil, nil, kT, &e9Wpb)
+var saTfI = f("PT", &pUnit, nil, nil, kT, &eaTfI)
+var sbVoj = s(&ibVoj, &mbVoj, nil, kT, &ebVoj)
+var sddTA = f("TokenId", &iaffA, nil, nil, ki, &eddTA)
+var sNiaX = f("Text", &iLdlk, nil, nil, ks, &eNiaX)
+var sJGnl = f("BeginOffset", &iaffA, nil, nil, ki, &eJGnl)
+var s3SY6 = f("EndOffset", &iaffA, nil, nil, ki, &e3SY6)
+var siCid = f("PartOfSpeech", &ilmrc, &mlmrc, nil, kT, &eiCid)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s1XdY = s(&i1XdY, &m1XdY, nil, kT, &e1XdY)
+var sqMvB = f("JobName", &iz9PM, nil, nil, ks, &eqMvB)
+var sbAti = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ebAti)
+var setc1 = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &eetc1)
+var ssbxG = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &esbxG)
+var sLyVM = s(&iLyVM, &mLyVM, nil, kT, &eLyVM)
+var sZ2R5 = f("JobId", &i00Ac, nil, nil, ks, &eZ2R5)
+var se8GQ = f("JobArn", &i8pYP, nil, nil, ks, &ee8GQ)
+var srAFF = f("JobName", &iz9PM, nil, nil, ks, &erAFF)
+var scwt4 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ecwt4)
+var sPCnV = f("Message", &inFxj, nil, nil, ks, &ePCnV)
+var s5SIc = f("SubmitTime", &inIVj, nil, nil, kt, &e5SIc)
+var sB405 = f("EndTime", &inIVj, nil, nil, kt, &eB405)
+var sE7qJ = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eE7qJ)
+var sCo9q = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eCo9q)
+var s4jpI = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e4jpI)
+var s2UQG = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e2UQG)
+var s2Ftm = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &e2Ftm)
+var sHVVs = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eHVVs)
+var s6q6Z = s(&i6q6Z, &m6q6Z, nil, kL, &e6q6Z)
+var sIInd = f("member", &iLyVM, &mLyVM, nil, kT, &eIInd)
+var sCpfd = s(&iCpfd, &mCpfd, nil, kT, &eCpfd)
+var sF7qs = f("DescriptiveMentionIndex", &iEFHl, &mEFHl, nil, kL, &eF7qs)
+var sEE83 = f("Mentions", &idsMA, &mdsMA, nil, kL, &eEE83)
+var sPN2L = s(&iPN2L, &mPN2L, nil, ke, &ePN2L)
+var spVxj = f("PERSON", &pUnit, nil, nil, kT, &epVxj)
+var sjBr0 = f("LOCATION", &pUnit, nil, nil, kT, &ejBr0)
+var sYEKr = f("ORGANIZATION", &pUnit, nil, nil, kT, &eYEKr)
+var skolR = f("FACILITY", &pUnit, nil, nil, kT, &ekolR)
+var saXbS = f("BRAND", &pUnit, nil, nil, kT, &eaXbS)
+var sjMiq = f("COMMERCIAL_ITEM", &pUnit, nil, nil, kT, &ejMiq)
+var sMpK4 = f("MOVIE", &pUnit, nil, nil, kT, &eMpK4)
+var setax = f("MUSIC", &pUnit, nil, nil, kT, &eetax)
+var sjU0A = f("BOOK", &pUnit, nil, nil, kT, &ejU0A)
+var sp6mq = f("SOFTWARE", &pUnit, nil, nil, kT, &ep6mq)
+var sjCVU = f("GAME", &pUnit, nil, nil, kT, &ejCVU)
+var swbWP = f("PERSONAL_TITLE", &pUnit, nil, nil, kT, &ewbWP)
+var sRfjU = f("EVENT", &pUnit, nil, nil, kT, &eRfjU)
+var s1pXP = f("DATE", &pUnit, nil, nil, kT, &e1pXP)
+var seSVg = f("QUANTITY", &pUnit, nil, nil, kT, &eeSVg)
+var sjonn = f("ATTRIBUTE", &pUnit, nil, nil, kT, &ejonn)
+var sfwKz = f("OTHER", &pUnit, nil, nil, kT, &efwKz)
+var spfV4 = s(&ipfV4, &mpfV4, nil, kT, &epfV4)
+var sJit9 = f("Score", &iCA4B, nil, nil, kf, &eJit9)
+var sgXmk = f("GroupScore", &iCA4B, nil, nil, kf, &egXmk)
+var sVpbI = f("Text", &iLdlk, nil, nil, ks, &eVpbI)
+var sCS4m = f("Type", &iPN2L, &mPN2L, nil, ke, &eCS4m)
+var sKjM4 = f("MentionSentiment", &iF7i5, &mF7i5, nil, kT, &eKjM4)
+var siodq = f("BeginOffset", &iaffA, nil, nil, ki, &eiodq)
+var sYP8E = f("EndOffset", &iaffA, nil, nil, ki, &eYP8E)
+var sdKJO = s(&idKJO, &mdKJO, nil, kL, &edKJO)
+var spRkd = f("member", &inSd0, nil, nil, ks, &epRkd)
+var sUkkH = s(&iUkkH, &mUkkH, nil, kT, &eUkkH)
+var sKokp = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eKokp)
+var shBVh = f("DocumentClassificationConfig", &iUE8A, &mUE8A, nil, kT, &ehBVh)
+var sMlPu = f("EntityRecognitionConfig", &iJP0E, &mJP0E, nil, kT, &eMlPu)
+var sCJv5 = s(&iCJv5, &mCJv5, nil, kT, &eCJv5)
+var sk7As = f("Text", &ibAYP, nil, &t3, ks, &ek7As)
+var sikxL = s(&iikxL, &mikxL, &t1, kT, &eikxL)
+var skM8I = f("Message", &iLdlk, nil, nil, ks, &ekM8I)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var srBxz = s(&irBxz, &mrBxz, &t6, kT, &erBxz)
+var suCcj = f("Message", &iLdlk, nil, nil, ks, &euCcj)
+var sFXa7 = s(&iFXa7, &mFXa7, &t1, kT, &eFXa7)
+var sOxY3 = f("Message", &iLdlk, nil, nil, ks, &eOxY3)
+var sMPOC = s(&iMPOC, &mMPOC, &t1, kT, &eMPOC)
+var s6tpU = f("Message", &iLdlk, nil, nil, ks, &e6tpU)
+var sX8WO = s(&iX8WO, &mX8WO, nil, kT, &eX8WO)
+var sicKe = f("JobName", &iz9PM, nil, nil, ks, &eicKe)
+var sUCQ4 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eUCQ4)
+var sYcK1 = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &eYcK1)
+var s8cCa = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &e8cCa)
+var snAiD = s(&inAiD, &mnAiD, nil, kT, &enAiD)
+var sPs8i = f("JobId", &i00Ac, nil, nil, ks, &ePs8i)
+var sF8q4 = f("JobArn", &i8pYP, nil, nil, ks, &eF8q4)
+var sT0CI = f("JobName", &iz9PM, nil, nil, ks, &eT0CI)
+var sBsvI = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eBsvI)
+var sKOYu = f("Message", &inFxj, nil, nil, ks, &eKOYu)
+var sfBgS = f("SubmitTime", &inIVj, nil, nil, kt, &efBgS)
+var sXbr9 = f("EndTime", &inIVj, nil, nil, kt, &eXbr9)
+var snEgd = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &enEgd)
+var s2wWO = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e2wWO)
+var s2T0v = f("NumberOfTopics", &iaffA, nil, nil, ki, &e2T0v)
+var sfEgq = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &efEgq)
+var sJ68t = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eJ68t)
+var ssGFk = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &esGFk)
+var sInmH = s(&iInmH, &mInmH, nil, kL, &eInmH)
+var sBMqN = f("member", &inAiD, &mnAiD, nil, kT, &eBMqN)
+var ssf6a = s(&isf6a, &msf6a, nil, kT, &esf6a)
+var sQWcr = f("Name", &iIopv, &mIopv, nil, ke, &eQWcr)
+var sbz2Q = f("Score", &iCA4B, nil, nil, kf, &ebz2Q)
+var sIopv = s(&iIopv, &mIopv, nil, ke, &eIopv)
+var sUD36 = f("GRAPHIC", &pUnit, nil, nil, kT, &eUD36)
+var svsdm = f("HARASSMENT_OR_ABUSE", &pUnit, nil, nil, kT, &evsdm)
+var spHD4 = f("HATE_SPEECH", &pUnit, nil, nil, kT, &epHD4)
+var szYb6 = f("INSULT", &pUnit, nil, nil, kT, &ezYb6)
+var swNm6 = f("PROFANITY", &pUnit, nil, nil, kT, &ewNm6)
+var sBBJB = f("SEXUAL", &pUnit, nil, nil, kT, &eBBJB)
+var sfsz0 = f("VIOLENCE_OR_THREAT", &pUnit, nil, nil, kT, &efsz0)
+var sc6fU = s(&ic6fU, &mc6fU, nil, kT, &ec6fU)
+var sFUSR = f("Labels", &ixmVE, &mxmVE, nil, kL, &eFUSR)
+var shGJJ = f("Toxicity", &iCA4B, nil, nil, kf, &ehGJJ)
+var sZvwT = s(&iZvwT, &mZvwT, &t1, kT, &eZvwT)
+var sRD2i = f("Message", &iLdlk, nil, nil, ks, &eRD2i)
+var sukeS = s(&iukeS, &mukeS, nil, kT, &eukeS)
+var saVP6 = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &eaVP6)
+var sxJl1 = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &exJl1)
+var sscMv = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &escMv)
+var sGr1e = s(&iGr1e, nil, nil, ks, &eGr1e)
+var sCMDq = s(&iCMDq, &mCMDq, nil, kT, &eCMDq)
+var sotHN = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eotHN)
+var sOJnT = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eOJnT)
+var svzzi = s(&ivzzi, &mvzzi, nil, kT, &evzzi)
+var s2nBu = f("Page", &iaffA, nil, nil, ki, &e2nBu)
+var sqCZp = f("WarnCode", &iaKxE, &maKxE, nil, ke, &eqCZp)
+var sBMrv = f("WarnMessage", &iLdlk, nil, nil, ks, &eBMrv)
+var saDDA = s(&iaDDA, &maDDA, nil, kT, &eaDDA)
+var s5ZSp = f("TextList", &iNeXx, &mNeXx, &t3, kL, &e5ZSp)
+var sq2nt = s(&iq2nt, &mq2nt, &t2, kT, &eq2nt)
+var sPwDj = f("ResultList", &iX2EJ, &mX2EJ, nil, kL, &ePwDj)
+var sRnX1 = f("ErrorList", &iii2X, &mii2X, nil, kL, &eRnX1)
+var sE3YB = s(&iE3YB, &mE3YB, nil, kT, &eE3YB)
+var socmG = f("TextList", &iNeXx, &mNeXx, &t3, kL, &eocmG)
+var sArqd = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eArqd)
+var ss0Sf = s(&is0Sf, &ms0Sf, &t2, kT, &es0Sf)
+var sGk7E = f("ResultList", &i2JSR, &m2JSR, nil, kL, &eGk7E)
+var sVUoG = f("ErrorList", &iii2X, &mii2X, nil, kL, &eVUoG)
+var svZrW = s(&ivZrW, &mvZrW, nil, kT, &evZrW)
+var sGXgg = f("TextList", &iNeXx, &mNeXx, &t3, kL, &eGXgg)
+var slcqX = f("LanguageCode", &iKspc, &mKspc, nil, ke, &elcqX)
+var smrgT = s(&imrgT, &mmrgT, &t2, kT, &emrgT)
+var sSogF = f("ResultList", &iyonn, &myonn, nil, kL, &eSogF)
+var sXD5P = f("ErrorList", &iii2X, &mii2X, nil, kL, &eXD5P)
+var sZA0E = s(&iZA0E, &mZA0E, nil, kT, &eZA0E)
+var stW4l = f("TextList", &iNeXx, &mNeXx, &t3, kL, &etW4l)
+var szhRJ = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ezhRJ)
+var sL2p3 = s(&iL2p3, &mL2p3, &t2, kT, &eL2p3)
+var sAQYD = f("ResultList", &iaFme, &maFme, nil, kL, &eAQYD)
+var sLSLD = f("ErrorList", &iii2X, &mii2X, nil, kL, &eLSLD)
+var sJksz = s(&iJksz, &mJksz, nil, kT, &eJksz)
+var sWotZ = f("TextList", &iNeXx, &mNeXx, &t3, kL, &eWotZ)
+var s9lXn = f("LanguageCode", &iXQxJ, &mXQxJ, nil, ke, &e9lXn)
+var sbxnk = s(&ibxnk, &mbxnk, &t2, kT, &ebxnk)
+var sIH8j = f("ResultList", &i3GYg, &m3GYg, nil, kL, &eIH8j)
+var sxNsr = f("ErrorList", &iii2X, &mii2X, nil, kL, &exNsr)
+var s77wj = s(&i77wj, &m77wj, nil, kT, &e77wj)
+var sFxtN = f("TextList", &iNeXx, &mNeXx, &t3, kL, &eFxtN)
+var sp1UF = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ep1UF)
+var sNVuu = s(&iNVuu, &mNVuu, &t2, kT, &eNVuu)
+var seypj = f("ResultList", &i4Srd, &m4Srd, nil, kL, &eeypj)
+var slyqn = f("ErrorList", &iii2X, &mii2X, nil, kL, &elyqn)
+var sOXdu = s(&iOXdu, &mOXdu, nil, kT, &eOXdu)
+var slxtI = f("Text", &ibAYP, nil, &t3, ks, &elxtI)
+var sU4Us = f("EndpointArn", &ifSjW, nil, nil, ks, &eU4Us)
+var sMsII = f("Bytes", &i2tTD, nil, nil, kb, &eMsII)
+var siSEr = f("DocumentReaderConfig", &i9XMO, &m9XMO, nil, kT, &eiSEr)
+var sTtV5 = s(&iTtV5, &mTtV5, &t2, kT, &eTtV5)
+var s9Rlo = f("Classes", &ij8k6, &mj8k6, nil, kL, &e9Rlo)
+var sm19d = f("Labels", &iWjSO, &mWjSO, nil, kL, &em19d)
+var sC0HK = f("DocumentMetadata", &i7dfg, &m7dfg, nil, kT, &eC0HK)
+var sGdmb = f("DocumentType", &i9RQD, &m9RQD, nil, kL, &eGdmb)
+var svqJd = f("Errors", &iBXgp, &mBXgp, nil, kL, &evqJd)
+var sOBmL = f("Warnings", &iuXGq, &muXGq, nil, kL, &eOBmL)
+var saiC1 = s(&iaiC1, &maiC1, nil, kT, &eaiC1)
+var sg53G = f("Text", &iLdlk, nil, nil, ks, &eg53G)
+var sePwz = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eePwz)
+var sXCeb = s(&iXCeb, &mXCeb, nil, kT, &eXCeb)
+var s4xB8 = f("Labels", &i5PM9, &m5PM9, nil, kL, &e4xB8)
+var stErr = s(&itErr, &mtErr, nil, kT, &etErr)
+var sthWr = f("FlywheelArn", &iq8wE, nil, nil, ks, &ethWr)
+var sis8S = f("DatasetName", &i8P3T, nil, nil, ks, &eis8S)
+var sl2c7 = f("DatasetType", &izaRl, &mzaRl, nil, ke, &el2c7)
+var sWp7P = f("Description", &iaKgY, nil, nil, ks, &eWp7P)
+var s1kwR = f("InputDataConfig", &igHcy, &mgHcy, nil, kT, &e1kwR)
+var s3Zxc = f("ClientRequestToken", &iogNV, nil, nil, ks, &e3Zxc)
+var s0gu4 = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0gu4)
+var seqKe = s(&ieqKe, &meqKe, nil, kT, &eeqKe)
+var sX1s9 = f("DatasetArn", &iV01J, nil, nil, ks, &eX1s9)
+var sjbQP = s(&ijbQP, &mjbQP, nil, kT, &ejbQP)
+var sYQRO = f("DocumentClassifierName", &i8P3T, nil, nil, ks, &eYQRO)
+var sD2bk = f("VersionName", &iGr1e, nil, nil, ks, &eD2bk)
+var sWIhO = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eWIhO)
+var sfkaw = f("Tags", &ivT8A, &mvT8A, nil, kL, &efkaw)
+var sDF7n = f("InputDataConfig", &iISC1, &mISC1, nil, kT, &eDF7n)
+var s79y3 = f("OutputDataConfig", &icS8C, &mcS8C, nil, kT, &e79y3)
+var sNi6Z = f("ClientRequestToken", &iogNV, nil, nil, ks, &eNi6Z)
+var sDzNF = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eDzNF)
+var s8it6 = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &e8it6)
+var saSBq = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eaSBq)
+var sQvkO = f("Mode", &i5ddS, &m5ddS, nil, ke, &eQvkO)
+var s8qJ2 = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &e8qJ2)
+var s0a65 = f("ModelPolicy", &iSqGL, nil, nil, ks, &e0a65)
+var sTAxU = s(&iTAxU, &mTAxU, nil, kT, &eTAxU)
+var ss6XJ = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &es6XJ)
+var sHeBK = s(&iHeBK, &mHeBK, nil, kT, &eHeBK)
+var sHvRh = f("EndpointName", &iojUE, nil, nil, ks, &eHvRh)
+var sfRSc = f("ModelArn", &iVTU1, nil, nil, ks, &efRSc)
+var sd0cz = f("DesiredInferenceUnits", &iwAi3, nil, nil, ki, &ed0cz)
+var szHAR = f("ClientRequestToken", &iogNV, nil, nil, ks, &ezHAR)
+var s166O = f("Tags", &ivT8A, &mvT8A, nil, kL, &e166O)
+var sFxyv = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eFxyv)
+var sjca2 = f("FlywheelArn", &iq8wE, nil, nil, ks, &ejca2)
+var sKH0I = s(&iKH0I, &mKH0I, nil, kT, &eKH0I)
+var sbJXz = f("EndpointArn", &imFUS, nil, nil, ks, &ebJXz)
+var snEDn = f("ModelArn", &iVTU1, nil, nil, ks, &enEDn)
+var sV0aF = s(&iV0aF, &mV0aF, nil, kT, &eV0aF)
+var seWuf = f("RecognizerName", &i8P3T, nil, nil, ks, &eeWuf)
+var sfuXR = f("VersionName", &iGr1e, nil, nil, ks, &efuXR)
+var soY91 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eoY91)
+var s0i3d = f("Tags", &ivT8A, &mvT8A, nil, kL, &e0i3d)
+var sO7Bn = f("InputDataConfig", &iqLNn, &mqLNn, nil, kT, &eO7Bn)
+var sNAOw = f("ClientRequestToken", &iogNV, nil, nil, ks, &eNAOw)
+var sh28P = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eh28P)
+var sZTM7 = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eZTM7)
+var s1fPM = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &e1fPM)
+var sG8jZ = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &eG8jZ)
+var s5J1T = f("ModelPolicy", &iSqGL, nil, nil, ks, &e5J1T)
+var sR6Yn = s(&iR6Yn, &mR6Yn, nil, kT, &eR6Yn)
+var sOA6m = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &eOA6m)
+var sw6hw = s(&iw6hw, &mw6hw, nil, kT, &ew6hw)
+var sSfsa = f("FlywheelName", &i8P3T, nil, nil, ks, &eSfsa)
+var soEQq = f("ActiveModelArn", &iVTU1, nil, nil, ks, &eoEQq)
+var s44Mi = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e44Mi)
+var sWk4W = f("TaskConfig", &iUkkH, &mUkkH, nil, kT, &eWk4W)
+var sD6ib = f("ModelType", &iB9v2, &mB9v2, nil, ke, &eD6ib)
+var sGvPq = f("DataLakeS3Uri", &i1za6, nil, nil, ks, &eGvPq)
+var sQGaC = f("DataSecurityConfig", &iD4YH, &mD4YH, nil, kT, &eQGaC)
+var s5UKG = f("ClientRequestToken", &iogNV, nil, nil, ks, &e5UKG)
+var szrNA = f("Tags", &ivT8A, &mvT8A, nil, kL, &ezrNA)
+var s3rXU = s(&i3rXU, &m3rXU, nil, kT, &e3rXU)
+var sbAGQ = f("FlywheelArn", &iq8wE, nil, nil, ks, &ebAGQ)
+var sp9di = f("ActiveModelArn", &iVTU1, nil, nil, ks, &ep9di)
+var sWteD = s(&iWteD, &mWteD, nil, kT, &eWteD)
+var sLCxj = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &eLCxj)
+var s4KIe = s(&i4KIe, nil, nil, kT, &e4KIe)
+var sVnmj = s(&iVnmj, &mVnmj, nil, kT, &eVnmj)
+var svudN = f("EndpointArn", &imFUS, nil, nil, ks, &evudN)
+var sT834 = s(&iT834, nil, nil, kT, &eT834)
+var sJ3xr = s(&iJ3xr, &mJ3xr, nil, kT, &eJ3xr)
+var s1VRd = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &e1VRd)
+var sm0rj = s(&im0rj, nil, nil, kT, &em0rj)
+var sYCsp = s(&iYCsp, &mYCsp, nil, kT, &eYCsp)
+var sjt9f = f("FlywheelArn", &iq8wE, nil, nil, ks, &ejt9f)
+var sN4Z8 = s(&iN4Z8, nil, nil, kT, &eN4Z8)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var shmXI = f("ResourceArn", &iVTU1, nil, nil, ks, &ehmXI)
+var sHdGX = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &eHdGX)
+var sgnOp = s(&ignOp, nil, nil, kT, &egnOp)
+var sahkt = s(&iahkt, &mahkt, nil, kT, &eahkt)
+var swOk1 = f("DatasetArn", &iV01J, nil, nil, ks, &ewOk1)
+var s9Ofd = s(&i9Ofd, &m9Ofd, nil, kT, &e9Ofd)
+var stuo9 = f("DatasetProperties", &iNao7, &mNao7, nil, kT, &etuo9)
+var sKcB3 = s(&iKcB3, &mKcB3, nil, kT, &eKcB3)
+var sFvxa = f("JobId", &i00Ac, nil, nil, ks, &eFvxa)
+var s9bzK = s(&i9bzK, &m9bzK, nil, kT, &e9bzK)
+var sYLKt = f("DocumentClassificationJobProperties", &i7YQd, &m7YQd, nil, kT, &eYLKt)
+var sxqpO = s(&ixqpO, &mxqpO, nil, kT, &exqpO)
+var s7HWa = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &e7HWa)
+var sbj4Z = s(&ibj4Z, &mbj4Z, nil, kT, &ebj4Z)
+var sQi3U = f("DocumentClassifierProperties", &iGeKK, &mGeKK, nil, kT, &eQi3U)
+var sZBTK = s(&iZBTK, &mZBTK, nil, kT, &eZBTK)
+var sqFkt = f("JobId", &i00Ac, nil, nil, ks, &eqFkt)
+var sN6Vg = s(&iN6Vg, &mN6Vg, nil, kT, &eN6Vg)
+var sRFIZ = f("DominantLanguageDetectionJobProperties", &i2BaQ, &m2BaQ, nil, kT, &eRFIZ)
+var s9Z3k = s(&i9Z3k, &m9Z3k, nil, kT, &e9Z3k)
+var sUQH2 = f("EndpointArn", &imFUS, nil, nil, ks, &eUQH2)
+var sTlkP = s(&iTlkP, &mTlkP, nil, kT, &eTlkP)
+var sL4rP = f("EndpointProperties", &iasl8, &masl8, nil, kT, &eL4rP)
+var spqPW = s(&ipqPW, &mpqPW, nil, kT, &epqPW)
+var sUCv1 = f("JobId", &i00Ac, nil, nil, ks, &eUCv1)
+var sVfwG = s(&iVfwG, &mVfwG, nil, kT, &eVfwG)
+var stRHW = f("EntitiesDetectionJobProperties", &iFHwG, &mFHwG, nil, kT, &etRHW)
+var sT5xJ = s(&iT5xJ, &mT5xJ, nil, kT, &eT5xJ)
+var sq4ug = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &eq4ug)
+var st27w = s(&it27w, &mt27w, nil, kT, &et27w)
+var sEb5A = f("EntityRecognizerProperties", &icE7Q, &mcE7Q, nil, kT, &eEb5A)
+var s3SX7 = s(&i3SX7, &m3SX7, nil, kT, &e3SX7)
+var s1ZAB = f("JobId", &i00Ac, nil, nil, ks, &e1ZAB)
+var sO6xP = s(&iO6xP, &mO6xP, nil, kT, &eO6xP)
+var sUsfL = f("EventsDetectionJobProperties", &iUStf, &mUStf, nil, kT, &eUsfL)
+var sKvEI = s(&iKvEI, &mKvEI, nil, kT, &eKvEI)
+var stBrb = f("FlywheelArn", &iq8wE, nil, nil, ks, &etBrb)
+var srX0z = s(&irX0z, &mrX0z, nil, kT, &erX0z)
+var saYLV = f("FlywheelArn", &iq8wE, nil, nil, ks, &eaYLV)
+var sBSkb = f("FlywheelIterationId", &iXh34, nil, nil, ks, &eBSkb)
+var spZGT = s(&ipZGT, &mpZGT, nil, kT, &epZGT)
+var sO6DH = f("FlywheelIterationProperties", &iA5SE, &mA5SE, nil, kT, &eO6DH)
+var sHC2L = s(&iHC2L, &mHC2L, nil, kT, &eHC2L)
+var sEzFH = f("FlywheelProperties", &itWCu, &mtWCu, nil, kT, &eEzFH)
+var sYUOY = s(&iYUOY, &mYUOY, nil, kT, &eYUOY)
+var simsC = f("JobId", &i00Ac, nil, nil, ks, &eimsC)
+var s5POr = s(&i5POr, &m5POr, nil, kT, &e5POr)
+var s8qPT = f("KeyPhrasesDetectionJobProperties", &inq5x, &mnq5x, nil, kT, &e8qPT)
+var sHbQQ = s(&iHbQQ, &mHbQQ, nil, kT, &eHbQQ)
+var s4NS9 = f("JobId", &i00Ac, nil, nil, ks, &e4NS9)
+var seK2V = s(&ieK2V, &meK2V, nil, kT, &eeK2V)
+var s4vNf = f("PiiEntitiesDetectionJobProperties", &iQR4w, &mQR4w, nil, kT, &e4vNf)
+var s9o0J = s(&i9o0J, &m9o0J, nil, kT, &e9o0J)
+var sDH7S = f("ResourceArn", &iVTU1, nil, nil, ks, &eDH7S)
+var sZtWV = s(&iZtWV, &mZtWV, nil, kT, &eZtWV)
+var sCjmX = f("ResourcePolicy", &iSqGL, nil, nil, ks, &eCjmX)
+var sgrg7 = f("CreationTime", &inIVj, nil, nil, kt, &egrg7)
+var snaiu = f("LastModifiedTime", &inIVj, nil, nil, kt, &enaiu)
+var sz0US = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &ez0US)
+var spStE = s(&ipStE, &mpStE, nil, kT, &epStE)
+var sN3KQ = f("JobId", &i00Ac, nil, nil, ks, &eN3KQ)
+var sPh9x = s(&iPh9x, &mPh9x, nil, kT, &ePh9x)
+var sE6vj = f("SentimentDetectionJobProperties", &izHaE, &mzHaE, nil, kT, &eE6vj)
+var sNLfI = s(&iNLfI, &mNLfI, nil, kT, &eNLfI)
+var sU9SI = f("JobId", &i00Ac, nil, nil, ks, &eU9SI)
+var sgRGi = s(&igRGi, &mgRGi, nil, kT, &egRGi)
+var sdbFn = f("TargetedSentimentDetectionJobProperties", &iLyVM, &mLyVM, nil, kT, &edbFn)
+var s0omH = s(&i0omH, &m0omH, nil, kT, &e0omH)
+var sB2vm = f("JobId", &i00Ac, nil, nil, ks, &eB2vm)
+var sIriS = s(&iIriS, &mIriS, nil, kT, &eIriS)
+var sg1uM = f("TopicsDetectionJobProperties", &inAiD, &mnAiD, nil, kT, &eg1uM)
+var sCU7q = s(&iCU7q, &mCU7q, nil, kT, &eCU7q)
+var sLcpg = f("Text", &ibAYP, nil, &t3, ks, &eLcpg)
+var sXMmh = s(&iXMmh, &mXMmh, &t2, kT, &eXMmh)
+var shi6U = f("Languages", &ipliy, &mpliy, nil, kL, &ehi6U)
+var szBde = s(&izBde, &mzBde, nil, kT, &ezBde)
+var se2kk = f("Text", &ibAYP, nil, &t3, ks, &ee2kk)
+var sU95h = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eU95h)
+var sJkfX = f("EndpointArn", &ixJnw, nil, nil, ks, &eJkfX)
+var sbdeP = f("Bytes", &i2tTD, nil, nil, kb, &ebdeP)
+var sCajg = f("DocumentReaderConfig", &i9XMO, &m9XMO, nil, kT, &eCajg)
+var szsHY = s(&izsHY, &mzsHY, &t2, kT, &ezsHY)
+var sEITS = f("Entities", &ih5Mp, &mh5Mp, nil, kL, &eEITS)
+var s8jia = f("DocumentMetadata", &i7dfg, &m7dfg, nil, kT, &e8jia)
+var s9CGH = f("DocumentType", &i9RQD, &m9RQD, nil, kL, &e9CGH)
+var sYvxS = f("Blocks", &iSfS0, &mSfS0, nil, kL, &eYvxS)
+var sG97X = f("Errors", &iBXgp, &mBXgp, nil, kL, &eG97X)
+var srbvt = s(&irbvt, &mrbvt, nil, kT, &erbvt)
+var sVDjN = f("Text", &ibAYP, nil, &t3, ks, &eVDjN)
+var sOc6G = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eOc6G)
+var s619y = s(&i619y, &m619y, &t2, kT, &e619y)
+var sir9a = f("KeyPhrases", &i8IKk, &m8IKk, nil, kL, &eir9a)
+var sdXtF = s(&idXtF, &mdXtF, nil, kT, &edXtF)
+var sD0Zx = f("Text", &iLdlk, nil, nil, ks, &eD0Zx)
+var sJFBy = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eJFBy)
+var ss6rD = s(&is6rD, &ms6rD, nil, kT, &es6rD)
+var sEbIg = f("Entities", &ir1Lu, &mr1Lu, nil, kL, &eEbIg)
+var s2RAI = s(&i2RAI, &m2RAI, nil, kT, &e2RAI)
+var scPaj = f("Text", &ibAYP, nil, &t3, ks, &ecPaj)
+var s8zv7 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e8zv7)
+var sb5ly = s(&ib5ly, &mb5ly, &t2, kT, &eb5ly)
+var sz9L3 = f("Sentiment", &iYVjv, &mYVjv, nil, ke, &ez9L3)
+var sGzym = f("SentimentScore", &iX01c, &mX01c, nil, kT, &eGzym)
+var sEUsa = s(&iEUsa, &mEUsa, nil, kT, &eEUsa)
+var sRAyO = f("Text", &ibAYP, nil, &t3, ks, &eRAyO)
+var s1TsB = f("LanguageCode", &iXQxJ, &mXQxJ, nil, ke, &e1TsB)
+var sk8C4 = s(&ik8C4, &mk8C4, &t2, kT, &ek8C4)
+var sJdY8 = f("SyntaxTokens", &i9Zv7, &m9Zv7, nil, kL, &eJdY8)
+var sctFm = s(&ictFm, &mctFm, nil, kT, &ectFm)
+var s1qhz = f("Text", &ibAYP, nil, &t3, ks, &e1qhz)
+var su4qz = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eu4qz)
+var sm26M = s(&im26M, &mm26M, &t2, kT, &em26M)
+var s9tHR = f("Entities", &i0GpF, &m0GpF, nil, kL, &e9tHR)
+var s9MuN = s(&i9MuN, &m9MuN, nil, kT, &e9MuN)
+var s7xQz = f("TextSegments", &iZsjk, &mZsjk, &t3, kL, &e7xQz)
+var sYpMt = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eYpMt)
+var s7hj2 = s(&i7hj2, &m7hj2, nil, kT, &e7hj2)
+var sz38W = f("ResultList", &iadmZ, &madmZ, nil, kL, &ez38W)
+var sbd8C = s(&ibd8C, &mbd8C, nil, kT, &ebd8C)
+var szyrl = f("SourceModelArn", &iVTU1, nil, nil, ks, &ezyrl)
+var s5SB8 = f("ModelName", &i8P3T, nil, nil, ks, &e5SB8)
+var spO8v = f("VersionName", &iGr1e, nil, nil, ks, &epO8v)
+var sacC9 = f("ModelKmsKeyId", &iKbe2, nil, nil, ks, &eacC9)
+var sI2NI = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eI2NI)
+var sAtJs = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAtJs)
+var s1HyM = s(&i1HyM, &m1HyM, nil, kT, &e1HyM)
+var ssZtd = f("ModelArn", &iVTU1, nil, nil, ks, &esZtd)
+var sZ32p = s(&iZ32p, &mZ32p, nil, kT, &eZ32p)
+var s2Akq = f("FlywheelArn", &iq8wE, nil, nil, ks, &e2Akq)
+var sdx34 = f("Filter", &iuUN1, &muUN1, nil, kT, &edx34)
+var sTSf2 = f("NextToken", &iLdlk, nil, nil, ks, &eTSf2)
+var sw2SY = f("MaxResults", &idmBR, nil, nil, ki, &ew2SY)
+var sZljo = s(&iZljo, &mZljo, nil, kT, &eZljo)
+var svVwU = f("DatasetPropertiesList", &iDqXP, &mDqXP, nil, kL, &evVwU)
+var senpG = f("NextToken", &iLdlk, nil, nil, ks, &eenpG)
+var sAqkZ = s(&iAqkZ, &mAqkZ, nil, kT, &eAqkZ)
+var s7npd = f("Filter", &ir53q, &mr53q, nil, kT, &e7npd)
+var s0RHY = f("NextToken", &iLdlk, nil, nil, ks, &e0RHY)
+var sSXpc = f("MaxResults", &idmBR, nil, nil, ki, &eSXpc)
+var stgNz = s(&itgNz, &mtgNz, nil, kT, &etgNz)
+var sT3Tv = f("DocumentClassificationJobPropertiesList", &iDWH9, &mDWH9, nil, kL, &eT3Tv)
+var sXYqz = f("NextToken", &iLdlk, nil, nil, ks, &eXYqz)
+var s8Tty = s(&i8Tty, &m8Tty, nil, kT, &e8Tty)
+var sUCsJ = f("Filter", &imvTw, &mmvTw, nil, kT, &eUCsJ)
+var sBqXG = f("NextToken", &iLdlk, nil, nil, ks, &eBqXG)
+var suSxo = f("MaxResults", &idmBR, nil, nil, ki, &euSxo)
+var sE7rQ = s(&iE7rQ, &mE7rQ, nil, kT, &eE7rQ)
+var s346i = f("DocumentClassifierPropertiesList", &i3NWC, &m3NWC, nil, kL, &e346i)
+var s8gye = f("NextToken", &iLdlk, nil, nil, ks, &e8gye)
+var sTnwx = s(&iTnwx, &mTnwx, nil, kT, &eTnwx)
+var sm6oD = f("NextToken", &iLdlk, nil, nil, ks, &em6oD)
+var sk91T = f("MaxResults", &idmBR, nil, nil, ki, &ek91T)
+var swKcw = s(&iwKcw, &mwKcw, nil, kT, &ewKcw)
+var sYpN6 = f("DocumentClassifierSummariesList", &iCopo, &mCopo, nil, kL, &eYpN6)
+var se9EG = f("NextToken", &iLdlk, nil, nil, ks, &ee9EG)
+var sQNKi = s(&iQNKi, &mQNKi, nil, kT, &eQNKi)
+var sT6BU = f("Filter", &ij4jK, &mj4jK, nil, kT, &eT6BU)
+var sXl9Z = f("NextToken", &iLdlk, nil, nil, ks, &eXl9Z)
+var siCut = f("MaxResults", &idmBR, nil, nil, ki, &eiCut)
+var s7WQv = s(&i7WQv, &m7WQv, nil, kT, &e7WQv)
+var sPSHM = f("DominantLanguageDetectionJobPropertiesList", &iivQf, &mivQf, nil, kL, &ePSHM)
+var sRrRc = f("NextToken", &iLdlk, nil, nil, ks, &eRrRc)
+var sJWdM = s(&iJWdM, &mJWdM, nil, kT, &eJWdM)
+var sG5Xr = f("Filter", &ii0WT, &mi0WT, nil, kT, &eG5Xr)
+var shZSf = f("NextToken", &iLdlk, nil, nil, ks, &ehZSf)
+var s4oA9 = f("MaxResults", &idmBR, nil, nil, ki, &e4oA9)
+var sOlNI = s(&iOlNI, &mOlNI, nil, kT, &eOlNI)
+var scoL5 = f("EndpointPropertiesList", &iO6kA, &mO6kA, nil, kL, &ecoL5)
+var so8yA = f("NextToken", &iLdlk, nil, nil, ks, &eo8yA)
+var sedcU = s(&iedcU, &medcU, nil, kT, &eedcU)
+var sumwB = f("Filter", &ikafw, &mkafw, nil, kT, &eumwB)
+var shWEb = f("NextToken", &iLdlk, nil, nil, ks, &ehWEb)
+var syH8F = f("MaxResults", &idmBR, nil, nil, ki, &eyH8F)
+var sSXum = s(&iSXum, &mSXum, nil, kT, &eSXum)
+var stxRN = f("EntitiesDetectionJobPropertiesList", &iNGBF, &mNGBF, nil, kL, &etxRN)
+var sr2hU = f("NextToken", &iLdlk, nil, nil, ks, &er2hU)
+var si4mD = s(&ii4mD, &mi4mD, nil, kT, &ei4mD)
+var ssU4w = f("Filter", &i2UYD, &m2UYD, nil, kT, &esU4w)
+var siWWL = f("NextToken", &iLdlk, nil, nil, ks, &eiWWL)
+var sBRSf = f("MaxResults", &idmBR, nil, nil, ki, &eBRSf)
+var sMUNz = s(&iMUNz, &mMUNz, nil, kT, &eMUNz)
+var sydCc = f("EntityRecognizerPropertiesList", &iUzNK, &mUzNK, nil, kL, &eydCc)
+var sEgnQ = f("NextToken", &iLdlk, nil, nil, ks, &eEgnQ)
+var s6T6a = s(&i6T6a, &m6T6a, nil, kT, &e6T6a)
+var sKMRt = f("NextToken", &iLdlk, nil, nil, ks, &eKMRt)
+var sbZbv = f("MaxResults", &idmBR, nil, nil, ki, &ebZbv)
+var s84QS = s(&i84QS, &m84QS, nil, kT, &e84QS)
+var szJTq = f("EntityRecognizerSummariesList", &iSS4P, &mSS4P, nil, kL, &ezJTq)
+var sVzuh = f("NextToken", &iLdlk, nil, nil, ks, &eVzuh)
+var suTDJ = s(&iuTDJ, &muTDJ, nil, kT, &euTDJ)
+var sqKj1 = f("Filter", &iV7RO, &mV7RO, nil, kT, &eqKj1)
+var sWB6j = f("NextToken", &iLdlk, nil, nil, ks, &eWB6j)
+var sGe2t = f("MaxResults", &idmBR, nil, nil, ki, &eGe2t)
+var scGwE = s(&icGwE, &mcGwE, nil, kT, &ecGwE)
+var saBfN = f("EventsDetectionJobPropertiesList", &iizQC, &mizQC, nil, kL, &eaBfN)
+var s1VB2 = f("NextToken", &iLdlk, nil, nil, ks, &e1VB2)
+var sxXjV = s(&ixXjV, &mxXjV, nil, kT, &exXjV)
+var sRL9C = f("FlywheelArn", &iq8wE, nil, nil, ks, &eRL9C)
+var sOORU = f("Filter", &ij9PX, &mj9PX, nil, kT, &eOORU)
+var scoNJ = f("NextToken", &iLdlk, nil, nil, ks, &ecoNJ)
+var s1tNK = f("MaxResults", &idmBR, nil, nil, ki, &e1tNK)
+var sf0lB = s(&if0lB, &mf0lB, nil, kT, &ef0lB)
+var sJk93 = f("FlywheelIterationPropertiesList", &iFTnP, &mFTnP, nil, kL, &eJk93)
+var sg638 = f("NextToken", &iLdlk, nil, nil, ks, &eg638)
+var sqeVf = s(&iqeVf, &mqeVf, nil, kT, &eqeVf)
+var sBqwn = f("Filter", &iAwWG, &mAwWG, nil, kT, &eBqwn)
+var skZtR = f("NextToken", &iLdlk, nil, nil, ks, &ekZtR)
+var s93OH = f("MaxResults", &idmBR, nil, nil, ki, &e93OH)
+var s3hEA = s(&i3hEA, &m3hEA, nil, kT, &e3hEA)
+var s5VMx = f("FlywheelSummaryList", &i2FvG, &m2FvG, nil, kL, &e5VMx)
+var sSPvn = f("NextToken", &iLdlk, nil, nil, ks, &eSPvn)
+var scgJM = s(&icgJM, &mcgJM, nil, kT, &ecgJM)
+var sUis2 = f("Filter", &isGeA, &msGeA, nil, kT, &eUis2)
+var slJVt = f("NextToken", &iLdlk, nil, nil, ks, &elJVt)
+var st0Yr = f("MaxResults", &idmBR, nil, nil, ki, &et0Yr)
+var sl8Z6 = s(&il8Z6, &ml8Z6, nil, kT, &el8Z6)
+var sPOpm = f("KeyPhrasesDetectionJobPropertiesList", &iRrNg, &mRrNg, nil, kL, &ePOpm)
+var s5Udz = f("NextToken", &iLdlk, nil, nil, ks, &e5Udz)
+var sWiuo = s(&iWiuo, &mWiuo, nil, kT, &eWiuo)
+var sGXn9 = f("Filter", &imB4Z, &mmB4Z, nil, kT, &eGXn9)
+var syfgC = f("NextToken", &iLdlk, nil, nil, ks, &eyfgC)
+var sDKEB = f("MaxResults", &idmBR, nil, nil, ki, &eDKEB)
+var s1ti0 = s(&i1ti0, &m1ti0, nil, kT, &e1ti0)
+var sbBDr = f("PiiEntitiesDetectionJobPropertiesList", &i6mwh, &m6mwh, nil, kL, &ebBDr)
+var seJgg = f("NextToken", &iLdlk, nil, nil, ks, &eeJgg)
+var s7jp9 = s(&i7jp9, &m7jp9, nil, kT, &e7jp9)
+var s4dw5 = f("Filter", &inFzO, &mnFzO, nil, kT, &e4dw5)
+var sYMzu = f("NextToken", &iLdlk, nil, nil, ks, &eYMzu)
+var sDTy9 = f("MaxResults", &idmBR, nil, nil, ki, &eDTy9)
+var ssB03 = s(&isB03, &msB03, nil, kT, &esB03)
+var sGa2a = f("SentimentDetectionJobPropertiesList", &iuNcl, &muNcl, nil, kL, &eGa2a)
+var svHAs = f("NextToken", &iLdlk, nil, nil, ks, &evHAs)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i8pYP, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sghIT = f("ResourceArn", &i8pYP, nil, nil, ks, &eghIT)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sEjFk = s(&iEjFk, &mEjFk, nil, kT, &eEjFk)
+var sNVUW = f("Filter", &i1XdY, &m1XdY, nil, kT, &eNVUW)
+var swHyO = f("NextToken", &iLdlk, nil, nil, ks, &ewHyO)
+var siUYL = f("MaxResults", &idmBR, nil, nil, ki, &eiUYL)
+var sPE2Q = s(&iPE2Q, &mPE2Q, nil, kT, &ePE2Q)
+var sqQP1 = f("TargetedSentimentDetectionJobPropertiesList", &i6q6Z, &m6q6Z, nil, kL, &eqQP1)
+var sxiiq = f("NextToken", &iLdlk, nil, nil, ks, &exiiq)
+var sX7pg = s(&iX7pg, &mX7pg, nil, kT, &eX7pg)
+var s5dzo = f("Filter", &iX8WO, &mX8WO, nil, kT, &e5dzo)
+var sRiTG = f("NextToken", &iLdlk, nil, nil, ks, &eRiTG)
+var srina = f("MaxResults", &idmBR, nil, nil, ki, &erina)
+var shBg3 = s(&ihBg3, &mhBg3, nil, kT, &ehBg3)
+var saq4A = f("TopicsDetectionJobPropertiesList", &iInmH, &mInmH, nil, kL, &eaq4A)
+var sOzpd = f("NextToken", &iLdlk, nil, nil, ks, &eOzpd)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &iVTU1, nil, nil, ks, &eInC0)
+var s8w9t = f("ResourcePolicy", &iSqGL, nil, nil, ks, &e8w9t)
+var s5wSH = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &e5wSH)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sYstL = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &eYstL)
+var seBgt = s(&ieBgt, &meBgt, nil, kT, &eeBgt)
+var sDlLk = f("JobName", &iz9PM, nil, nil, ks, &eDlLk)
+var sGMuX = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &eGMuX)
+var sqlqk = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eqlqk)
+var s2kqN = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e2kqN)
+var sz9oP = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &ez9oP)
+var st4TK = f("ClientRequestToken", &iogNV, nil, nil, ks, &et4TK)
+var sPMaC = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &ePMaC)
+var swwWd = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &ewwWd)
+var sNbPz = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNbPz)
+var sM01I = f("FlywheelArn", &iq8wE, nil, nil, ks, &eM01I)
+var sjJ6o = s(&ijJ6o, &mjJ6o, nil, kT, &ejJ6o)
+var s2w8t = f("JobId", &i00Ac, nil, nil, ks, &e2w8t)
+var sFPfO = f("JobArn", &i8pYP, nil, nil, ks, &eFPfO)
+var sDqIV = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eDqIV)
+var sj4el = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &ej4el)
+var spvhB = s(&ipvhB, &mpvhB, nil, kT, &epvhB)
+var sDqAq = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eDqAq)
+var sX0L2 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eX0L2)
+var sM9F1 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eM9F1)
+var sKssU = f("JobName", &iz9PM, nil, nil, ks, &eKssU)
+var sIYdn = f("ClientRequestToken", &iogNV, nil, nil, ks, &eIYdn)
+var sDv2N = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eDv2N)
+var sboTH = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eboTH)
+var sL3Pb = f("Tags", &ivT8A, &mvT8A, nil, kL, &eL3Pb)
+var sksNE = s(&iksNE, &mksNE, nil, kT, &eksNE)
+var s4eeH = f("JobId", &i00Ac, nil, nil, ks, &e4eeH)
+var se2KY = f("JobArn", &i8pYP, nil, nil, ks, &ee2KY)
+var sWtoa = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eWtoa)
+var s2Bhh = s(&i2Bhh, &m2Bhh, nil, kT, &e2Bhh)
+var sdbOM = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &edbOM)
+var sGRB9 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eGRB9)
+var sibfX = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eibfX)
+var szPVM = f("JobName", &iz9PM, nil, nil, ks, &ezPVM)
+var sgEhR = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &egEhR)
+var sEh7t = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eEh7t)
+var srfEv = f("ClientRequestToken", &iogNV, nil, nil, ks, &erfEv)
+var sXutG = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eXutG)
+var s2U7P = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &e2U7P)
+var sRlQI = f("Tags", &ivT8A, &mvT8A, nil, kL, &eRlQI)
+var swsQ3 = f("FlywheelArn", &iq8wE, nil, nil, ks, &ewsQ3)
+var sWRoE = s(&iWRoE, &mWRoE, nil, kT, &eWRoE)
+var sj9Nv = f("JobId", &i00Ac, nil, nil, ks, &ej9Nv)
+var sbgIq = f("JobArn", &i8pYP, nil, nil, ks, &ebgIq)
+var swvBo = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ewvBo)
+var sRfVA = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &eRfVA)
+var s0oNQ = s(&i0oNQ, &m0oNQ, nil, kT, &e0oNQ)
+var sqraR = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eqraR)
+var stEqS = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &etEqS)
+var sh863 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eh863)
+var shWhO = f("JobName", &iz9PM, nil, nil, ks, &ehWhO)
+var sFoHO = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eFoHO)
+var sKvDM = f("ClientRequestToken", &iogNV, nil, nil, ks, &eKvDM)
+var sSSJf = f("TargetEventTypes", &idKJO, &mdKJO, nil, kL, &eSSJf)
+var soaeX = f("Tags", &ivT8A, &mvT8A, nil, kL, &eoaeX)
+var sHL3h = s(&iHL3h, &mHL3h, nil, kT, &eHL3h)
+var sM1Sm = f("JobId", &i00Ac, nil, nil, ks, &eM1Sm)
+var sYMrh = f("JobArn", &i8pYP, nil, nil, ks, &eYMrh)
+var s2UPz = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e2UPz)
+var s5IM7 = s(&i5IM7, &m5IM7, nil, kT, &e5IM7)
+var s94TY = f("FlywheelArn", &iq8wE, nil, nil, ks, &e94TY)
+var sPrEb = f("ClientRequestToken", &iogNV, nil, nil, ks, &ePrEb)
+var sYekJ = s(&iYekJ, &mYekJ, nil, kT, &eYekJ)
+var s5vnF = f("FlywheelArn", &iq8wE, nil, nil, ks, &e5vnF)
+var s6DvJ = f("FlywheelIterationId", &iXh34, nil, nil, ks, &e6DvJ)
+var sxvWp = s(&ixvWp, &mxvWp, nil, kT, &exvWp)
+var sjDw8 = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ejDw8)
+var sOtdm = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eOtdm)
+var sYPld = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eYPld)
+var spIbU = f("JobName", &iz9PM, nil, nil, ks, &epIbU)
+var sJlcN = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eJlcN)
+var sP5J1 = f("ClientRequestToken", &iogNV, nil, nil, ks, &eP5J1)
+var sL3tg = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eL3tg)
+var sBkYn = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eBkYn)
+var sXuQe = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXuQe)
+var srWm4 = s(&irWm4, &mrWm4, nil, kT, &erWm4)
+var sPBZa = f("JobId", &i00Ac, nil, nil, ks, &ePBZa)
+var sv5Tk = f("JobArn", &i8pYP, nil, nil, ks, &ev5Tk)
+var siHtV = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eiHtV)
+var sh1tx = s(&ih1tx, &mh1tx, nil, kT, &eh1tx)
+var swXBC = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ewXBC)
+var steR5 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eteR5)
+var sHP2l = f("Mode", &i4tp7, &m4tp7, nil, ke, &eHP2l)
+var s9TQ3 = f("RedactionConfig", &ifNZf, &mfNZf, nil, kT, &e9TQ3)
+var sqFkj = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eqFkj)
+var sAo6u = f("JobName", &iz9PM, nil, nil, ks, &eAo6u)
+var sIcNq = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eIcNq)
+var sJ76O = f("ClientRequestToken", &iogNV, nil, nil, ks, &eJ76O)
+var sPSqv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePSqv)
+var snMor = s(&inMor, &mnMor, nil, kT, &enMor)
+var s5TO8 = f("JobId", &i00Ac, nil, nil, ks, &e5TO8)
+var shHpm = f("JobArn", &i8pYP, nil, nil, ks, &ehHpm)
+var s95eb = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e95eb)
+var sRr5y = s(&iRr5y, &mRr5y, nil, kT, &eRr5y)
+var szz3A = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ezz3A)
+var sPULv = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &ePULv)
+var srmmV = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &ermmV)
+var snV6G = f("JobName", &iz9PM, nil, nil, ks, &enV6G)
+var sGbAn = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eGbAn)
+var s1YlG = f("ClientRequestToken", &iogNV, nil, nil, ks, &e1YlG)
+var slsoO = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &elsoO)
+var sU2sU = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eU2sU)
+var sMFvJ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eMFvJ)
+var sGsSM = s(&iGsSM, &mGsSM, nil, kT, &eGsSM)
+var sAwLU = f("JobId", &i00Ac, nil, nil, ks, &eAwLU)
+var sAfpH = f("JobArn", &i8pYP, nil, nil, ks, &eAfpH)
+var sy7CC = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ey7CC)
+var svO4a = s(&ivO4a, &mvO4a, nil, kT, &evO4a)
+var s44Q9 = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &e44Q9)
+var sWYa0 = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eWYa0)
+var sMm1b = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eMm1b)
+var sEdug = f("JobName", &iz9PM, nil, nil, ks, &eEdug)
+var s6uLx = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e6uLx)
+var sC6P1 = f("ClientRequestToken", &iogNV, nil, nil, ks, &eC6P1)
+var sYgMS = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eYgMS)
+var sb1JY = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eb1JY)
+var sAaR6 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAaR6)
+var sylns = s(&iylns, &mylns, nil, kT, &eylns)
+var smKDD = f("JobId", &i00Ac, nil, nil, ks, &emKDD)
+var snDJG = f("JobArn", &i8pYP, nil, nil, ks, &enDJG)
+var s0U63 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e0U63)
+var sUVHW = s(&iUVHW, &mUVHW, nil, kT, &eUVHW)
+var sLETi = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eLETi)
+var sduPU = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eduPU)
+var s1iwF = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e1iwF)
+var sX5wZ = f("JobName", &iz9PM, nil, nil, ks, &eX5wZ)
+var szDXw = f("NumberOfTopics", &i8w9k, nil, nil, ki, &ezDXw)
+var sGeY9 = f("ClientRequestToken", &iogNV, nil, nil, ks, &eGeY9)
+var sDkzV = f("VolumeKmsKeyId", &iKbe2, nil, nil, ks, &eDkzV)
+var swnnE = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &ewnnE)
+var sAubK = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAubK)
+var sYgxi = s(&iYgxi, &mYgxi, nil, kT, &eYgxi)
+var sY71P = f("JobId", &i00Ac, nil, nil, ks, &eY71P)
+var s7TPu = f("JobArn", &i8pYP, nil, nil, ks, &e7TPu)
+var sOvcN = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eOvcN)
+var sJQtr = s(&iJQtr, &mJQtr, nil, kT, &eJQtr)
+var shOFh = f("JobId", &i00Ac, nil, nil, ks, &ehOFh)
+var sjfcb = s(&ijfcb, &mjfcb, nil, kT, &ejfcb)
+var sbNom = f("JobId", &i00Ac, nil, nil, ks, &ebNom)
+var sH7Zm = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eH7Zm)
+var sXuhm = s(&iXuhm, &mXuhm, nil, kT, &eXuhm)
+var s9zjc = f("JobId", &i00Ac, nil, nil, ks, &e9zjc)
+var syF7Q = s(&iyF7Q, &myF7Q, nil, kT, &eyF7Q)
+var smus8 = f("JobId", &i00Ac, nil, nil, ks, &emus8)
+var s3w1I = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e3w1I)
+var sWL8D = s(&iWL8D, &mWL8D, nil, kT, &eWL8D)
+var soqxl = f("JobId", &i00Ac, nil, nil, ks, &eoqxl)
+var smN6r = s(&imN6r, &mmN6r, nil, kT, &emN6r)
+var sAMvP = f("JobId", &i00Ac, nil, nil, ks, &eAMvP)
+var s0t1b = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e0t1b)
+var sPVGC = s(&iPVGC, &mPVGC, nil, kT, &ePVGC)
+var sBR55 = f("JobId", &i00Ac, nil, nil, ks, &eBR55)
+var sis8h = s(&iis8h, &mis8h, nil, kT, &eis8h)
+var spDr3 = f("JobId", &i00Ac, nil, nil, ks, &epDr3)
+var smo0N = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &emo0N)
+var sYSaw = s(&iYSaw, &mYSaw, nil, kT, &eYSaw)
+var sLuI0 = f("JobId", &i00Ac, nil, nil, ks, &eLuI0)
+var sMBAd = s(&iMBAd, &mMBAd, nil, kT, &eMBAd)
+var stLYM = f("JobId", &i00Ac, nil, nil, ks, &etLYM)
+var s8XRp = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e8XRp)
+var s1Rju = s(&i1Rju, &m1Rju, nil, kT, &e1Rju)
+var somd1 = f("JobId", &i00Ac, nil, nil, ks, &eomd1)
+var si3sJ = s(&ii3sJ, &mi3sJ, nil, kT, &ei3sJ)
+var sgNA5 = f("JobId", &i00Ac, nil, nil, ks, &egNA5)
+var swOtE = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &ewOtE)
+var s8HP2 = s(&i8HP2, &m8HP2, nil, kT, &e8HP2)
+var szEk6 = f("JobId", &i00Ac, nil, nil, ks, &ezEk6)
+var sVwod = s(&iVwod, &mVwod, nil, kT, &eVwod)
+var sNRBA = f("JobId", &i00Ac, nil, nil, ks, &eNRBA)
+var sO6tf = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &eO6tf)
+var sOgVd = s(&iOgVd, &mOgVd, nil, kT, &eOgVd)
+var sVswQ = f("DocumentClassifierArn", &iAv3Q, nil, nil, ks, &eVswQ)
+var sAVHN = s(&iAVHN, nil, nil, kT, &eAVHN)
+var sQQcY = s(&iQQcY, &mQQcY, nil, kT, &eQQcY)
+var svUXL = f("EntityRecognizerArn", &is7iS, nil, nil, ks, &evUXL)
+var sw9by = s(&iw9by, nil, nil, kT, &ew9by)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i8pYP, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i8pYP, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var scbim = s(&icbim, &mcbim, nil, kT, &ecbim)
+var sLojC = f("EndpointArn", &imFUS, nil, nil, ks, &eLojC)
+var sy7U8 = f("DesiredModelArn", &iVTU1, nil, nil, ks, &ey7U8)
+var s9e0t = f("DesiredInferenceUnits", &iwAi3, nil, nil, ki, &e9e0t)
+var sQrvG = f("DesiredDataAccessRoleArn", &iXW48, nil, nil, ks, &eQrvG)
+var sQqRw = f("FlywheelArn", &iq8wE, nil, nil, ks, &eQqRw)
+var sLgfa = s(&iLgfa, &mLgfa, nil, kT, &eLgfa)
+var sys2f = f("DesiredModelArn", &iVTU1, nil, nil, ks, &eys2f)
+var sBzTN = s(&iBzTN, &mBzTN, nil, kT, &eBzTN)
+var sLddY = f("FlywheelArn", &iq8wE, nil, nil, ks, &eLddY)
+var s9wLh = f("ActiveModelArn", &iVTU1, nil, nil, ks, &e9wLh)
+var s9AQD = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &e9AQD)
+var sxmhL = f("DataSecurityConfig", &iukeS, &mukeS, nil, kT, &exmhL)
+var sRyjP = s(&iRyjP, &mRyjP, nil, kT, &eRyjP)
+var sa2Is = f("FlywheelProperties", &itWCu, &mtWCu, nil, kT, &ea2Is)
+
+var BatchDetectDominantLanguage = &sBqaL
+
+var BatchDetectEntities = &sOflK
+
+var BatchDetectKeyPhrases = &sDczt
+
+var BatchDetectSentiment = &sKI6k
+
+var BatchDetectSyntax = &sn1kE
+
+var BatchDetectTargetedSentiment = &sVFPK
+
+var ClassifyDocument = &scoo2
+
+var ContainsPiiEntities = &sxoHG
+
+var CreateDataset = &sFAbL
+
+var CreateDocumentClassifier = &s3bxI
+
+var CreateEndpoint = &sPCsy
+
+var CreateEntityRecognizer = &suizL
+
+var CreateFlywheel = &sKQ6Q
+
+var DeleteDocumentClassifier = &sq5kx
+
+var DeleteEndpoint = &soTLZ
+
+var DeleteEntityRecognizer = &spYAJ
+
+var DeleteFlywheel = &sF6k4
+
+var DeleteResourcePolicy = &s3kzo
+
+var DescribeDataset = &saShK
+
+var DescribeDocumentClassificationJob = &sNRxI
+
+var DescribeDocumentClassifier = &sx9ss
+
+var DescribeDominantLanguageDetectionJob = &sM6yb
+
+var DescribeEndpoint = &sJAK0
+
+var DescribeEntitiesDetectionJob = &sSr1j
+
+var DescribeEntityRecognizer = &sQcMP
+
+var DescribeEventsDetectionJob = &szvzS
+
+var DescribeFlywheel = &s7dTS
+
+var DescribeFlywheelIteration = &seyef
+
+var DescribeKeyPhrasesDetectionJob = &sM9bE
+
+var DescribePiiEntitiesDetectionJob = &s8ulN
+
+var DescribeResourcePolicy = &sThXo
+
+var DescribeSentimentDetectionJob = &sRev3
+
+var DescribeTargetedSentimentDetectionJob = &sb6Zt
+
+var DescribeTopicsDetectionJob = &sWf82
+
+var DetectDominantLanguage = &so3qa
+
+var DetectEntities = &sTKdM
+
+var DetectKeyPhrases = &sC7PU
+
+var DetectPiiEntities = &sP7ul
+
+var DetectSentiment = &sse4f
+
+var DetectSyntax = &sIJuT
+
+var DetectTargetedSentiment = &sxUiy
+
+var DetectToxicContent = &sXEkr
+
+var ImportModel = &sWinR
+
+var ListDatasets = &sVarM
+
+var ListDocumentClassificationJobs = &sgPCx
+
+var ListDocumentClassifiers = &sRyHb
+
+var ListDocumentClassifierSummaries = &sgIZ7
+
+var ListDominantLanguageDetectionJobs = &sQyEV
+
+var ListEndpoints = &sJVoT
+
+var ListEntitiesDetectionJobs = &sB1Cc
+
+var ListEntityRecognizers = &sHBJh
+
+var ListEntityRecognizerSummaries = &sh6xo
+
+var ListEventsDetectionJobs = &sX0uZ
+
+var ListFlywheelIterationHistory = &sifh2
+
+var ListFlywheels = &smcdG
+
+var ListKeyPhrasesDetectionJobs = &sy0nl
+
+var ListPiiEntitiesDetectionJobs = &sMtLE
+
+var ListSentimentDetectionJobs = &srZQq
+
+var ListTagsForResource = &sM9Sf
+
+var ListTargetedSentimentDetectionJobs = &sJdlo
+
+var ListTopicsDetectionJobs = &spOVj
+
+var PutResourcePolicy = &soTjO
+
+var StartDocumentClassificationJob = &sT4mO
+
+var StartDominantLanguageDetectionJob = &srs3B
+
+var StartEntitiesDetectionJob = &s6vWA
+
+var StartEventsDetectionJob = &sLdr9
+
+var StartFlywheelIteration = &sGDdJ
+
+var StartKeyPhrasesDetectionJob = &sIo2Q
+
+var StartPiiEntitiesDetectionJob = &svcE2
+
+var StartSentimentDetectionJob = &sGtrM
+
+var StartTargetedSentimentDetectionJob = &s4Shm
+
+var StartTopicsDetectionJob = &sJdeE
+
+var StopDominantLanguageDetectionJob = &selfZ
+
+var StopEntitiesDetectionJob = &sxnxB
+
+var StopEventsDetectionJob = &s1UJA
+
+var StopKeyPhrasesDetectionJob = &sAYUa
+
+var StopPiiEntitiesDetectionJob = &ssdmT
+
+var StopSentimentDetectionJob = &sB5lo
+
+var StopTargetedSentimentDetectionJob = &siKlB
+
+var StopTrainingDocumentClassifier = &scqTX
+
+var StopTrainingEntityRecognizer = &sFgzp
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEndpoint = &skBcY
+
+var UpdateFlywheel = &scxrE
+
+var _Comprehend_20171127 = &smzMy
+
+var _AnyLengthString = &snFxj
+
+var _AttributeNamesList = &svaI7
+var _AttributeNamesList_member = &sFeyk
+
+var _AttributeNamesListItem = &sg8Da
+
+var AugmentedManifestsDocumentTypeFormat = &sJTjl
+var AugmentedManifestsDocumentTypeFormat_PLAIN_TEXT_DOCUMENT = &szNqw
+var AugmentedManifestsDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT = &sfCRq
+
+var AugmentedManifestsListItem = &svfJn
+var AugmentedManifestsListItem_S3Uri = &s6A9I
+var AugmentedManifestsListItem_Split = &slDcY
+var AugmentedManifestsListItem_AttributeNames = &snIMq
+var AugmentedManifestsListItem_AnnotationDataS3Uri = &sRzNg
+var AugmentedManifestsListItem_SourceDocumentsS3Uri = &sD1cG
+var AugmentedManifestsListItem_DocumentType = &s2Pb5
+
+var BatchDetectDominantLanguageItemResult = &sBZ17
+var BatchDetectDominantLanguageItemResult_Index = &sJCB3
+var BatchDetectDominantLanguageItemResult_Languages = &s2fsu
+
+var BatchDetectEntitiesItemResult = &s63dl
+var BatchDetectEntitiesItemResult_Index = &skwxK
+var BatchDetectEntitiesItemResult_Entities = &sFvmz
+
+var BatchDetectKeyPhrasesItemResult = &sRNmV
+var BatchDetectKeyPhrasesItemResult_Index = &sOtSR
+var BatchDetectKeyPhrasesItemResult_KeyPhrases = &sRaNS
+
+var BatchDetectSentimentItemResult = &sm3Bv
+var BatchDetectSentimentItemResult_Index = &sxekO
+var BatchDetectSentimentItemResult_Sentiment = &suwzS
+var BatchDetectSentimentItemResult_SentimentScore = &sJMET
+
+var BatchDetectSyntaxItemResult = &ss8kL
+var BatchDetectSyntaxItemResult_Index = &sj1s4
+var BatchDetectSyntaxItemResult_SyntaxTokens = &sbJ1W
+
+var BatchDetectTargetedSentimentItemResult = &sqYUE
+var BatchDetectTargetedSentimentItemResult_Index = &sK8SU
+var BatchDetectTargetedSentimentItemResult_Entities = &sZszT
+
+var BatchItemError = &swI3R
+var BatchItemError_Index = &s76i5
+var BatchItemError_ErrorCode = &syUXe
+var BatchItemError_ErrorMessage = &sOsgb
+
+var _BatchItemErrorList = &sii2X
+var _BatchItemErrorList_member = &s2Izt
+
+var BatchSizeLimitExceededException = &sAH72
+var BatchSizeLimitExceededException_Message = &sIORE
+
+var Block = &s8Qbo
+var Block_Id = &sWfss
+var Block_BlockType = &s4Kxs
+var Block_Text = &sUBSd
+var Block_Page = &s0YuP
+var Block_Geometry = &sGCSq
+var Block_Relationships = &s3dBW
+
+var BlockReference = &seNyn
+var BlockReference_BlockId = &sAIDe
+var BlockReference_BeginOffset = &sRsz1
+var BlockReference_EndOffset = &sXx5G
+var BlockReference_ChildBlocks = &swAGc
+
+var BlockType = &shhjw
+var BlockType_LINE = &sOJ6A
+var BlockType_WORD = &s9RCm
+
+var BoundingBox = &sEhbg
+var BoundingBox_Height = &sWjky
+var BoundingBox_Left = &szAwF
+var BoundingBox_Top = &shc0q
+var BoundingBox_Width = &sla9n
+
+var ChildBlock = &sYwZP
+var ChildBlock_ChildBlockId = &sNDCB
+var ChildBlock_BeginOffset = &sB9nx
+var ChildBlock_EndOffset = &svChu
+
+var ClassifierEvaluationMetrics = &sGEeT
+var ClassifierEvaluationMetrics_Accuracy = &s2yZq
+var ClassifierEvaluationMetrics_Precision = &sBRRt
+var ClassifierEvaluationMetrics_Recall = &s8T9b
+var ClassifierEvaluationMetrics_F1Score = &s2ti8
+var ClassifierEvaluationMetrics_MicroPrecision = &s9pf7
+var ClassifierEvaluationMetrics_MicroRecall = &s2JWT
+var ClassifierEvaluationMetrics_MicroF1Score = &s4CHm
+var ClassifierEvaluationMetrics_HammingLoss = &svG5C
+
+var ClassifierMetadata = &sOdA9
+var ClassifierMetadata_NumberOfLabels = &sU56G
+var ClassifierMetadata_NumberOfTrainedDocuments = &s9vOH
+var ClassifierMetadata_NumberOfTestDocuments = &sSrF3
+var ClassifierMetadata_EvaluationMetrics = &sL7b1
+
+var _ClientRequestTokenString = &sogNV
+
+var _ComprehendArn = &s8pYP
+
+var _ComprehendArnName = &s8P3T
+
+var _ComprehendDatasetArn = &sV01J
+
+var _ComprehendEndpointArn = &smFUS
+
+var _ComprehendEndpointName = &sojUE
+
+var _ComprehendFlywheelArn = &sq8wE
+
+var _ComprehendModelArn = &sVTU1
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var _CustomerInputString = &sbAYP
+
+var _CustomerInputStringList = &sNeXx
+var _CustomerInputStringList_member = &scUHw
+
+var DataSecurityConfig = &sD4YH
+var DataSecurityConfig_ModelKmsKeyId = &swoye
+var DataSecurityConfig_VolumeKmsKeyId = &sDBnH
+var DataSecurityConfig_DataLakeKmsKeyId = &sHPYE
+var DataSecurityConfig_VpcConfig = &saXqC
+
+var _DatasetAugmentedManifestsList = &sYGEH
+var _DatasetAugmentedManifestsList_member = &sE6wf
+
+var DatasetAugmentedManifestsListItem = &s5UXN
+var DatasetAugmentedManifestsListItem_AttributeNames = &sZuFF
+var DatasetAugmentedManifestsListItem_S3Uri = &s3WXK
+var DatasetAugmentedManifestsListItem_AnnotationDataS3Uri = &s4eQt
+var DatasetAugmentedManifestsListItem_SourceDocumentsS3Uri = &swgzL
+var DatasetAugmentedManifestsListItem_DocumentType = &s9I1W
+
+var DatasetDataFormat = &s0qWL
+var DatasetDataFormat_COMPREHEND_CSV = &seLug
+var DatasetDataFormat_AUGMENTED_MANIFEST = &sRVMU
+
+var DatasetDocumentClassifierInputDataConfig = &sCzrh
+var DatasetDocumentClassifierInputDataConfig_S3Uri = &sauA6
+var DatasetDocumentClassifierInputDataConfig_LabelDelimiter = &sgD6w
+
+var DatasetEntityRecognizerAnnotations = &sztOc
+var DatasetEntityRecognizerAnnotations_S3Uri = &sQEiP
+
+var DatasetEntityRecognizerDocuments = &s55GN
+var DatasetEntityRecognizerDocuments_S3Uri = &smE6z
+var DatasetEntityRecognizerDocuments_InputFormat = &s0je1
+
+var DatasetEntityRecognizerEntityList = &sNcRF
+var DatasetEntityRecognizerEntityList_S3Uri = &sOalh
+
+var DatasetEntityRecognizerInputDataConfig = &slwP5
+var DatasetEntityRecognizerInputDataConfig_Annotations = &s55tq
+var DatasetEntityRecognizerInputDataConfig_Documents = &sBXdL
+var DatasetEntityRecognizerInputDataConfig_EntityList = &stcpt
+
+var DatasetFilter = &suUN1
+var DatasetFilter_Status = &sia0O
+var DatasetFilter_DatasetType = &sjmkN
+var DatasetFilter_CreationTimeAfter = &scc5w
+var DatasetFilter_CreationTimeBefore = &sU8PG
+
+var DatasetInputDataConfig = &sgHcy
+var DatasetInputDataConfig_AugmentedManifests = &syHNw
+var DatasetInputDataConfig_DataFormat = &sBwb3
+var DatasetInputDataConfig_DocumentClassifierInputDataConfig = &sQTh8
+var DatasetInputDataConfig_EntityRecognizerInputDataConfig = &sg4YR
+
+var DatasetProperties = &sNao7
+var DatasetProperties_DatasetArn = &scRdH
+var DatasetProperties_DatasetName = &sGN7k
+var DatasetProperties_DatasetType = &spvDr
+var DatasetProperties_DatasetS3Uri = &s4JJ7
+var DatasetProperties_Description = &slokY
+var DatasetProperties_Status = &s2ewU
+var DatasetProperties_Message = &sUIag
+var DatasetProperties_NumberOfDocuments = &s5Cg8
+var DatasetProperties_CreationTime = &s2zZz
+var DatasetProperties_EndTime = &sY7NB
+
+var _DatasetPropertiesList = &sDqXP
+var _DatasetPropertiesList_member = &soDWI
+
+var DatasetStatus = &sTdsX
+var DatasetStatus_CREATING = &sMwUp
+var DatasetStatus_COMPLETED = &sB1xL
+var DatasetStatus_FAILED = &sx9Nu
+
+var DatasetType = &szaRl
+var DatasetType_TRAIN = &sw8UU
+var DatasetType_TEST = &sQRTE
+
+var _Description = &saKgY
+
+var DocumentClass = &sdrcc
+var DocumentClass_Name = &ssab9
+var DocumentClass_Score = &svwkh
+var DocumentClass_Page = &s0y0a
+
+var DocumentClassificationConfig = &sUE8A
+var DocumentClassificationConfig_Mode = &s0OC9
+var DocumentClassificationConfig_Labels = &shZQr
+
+var DocumentClassificationJobFilter = &sr53q
+var DocumentClassificationJobFilter_JobName = &sXGRy
+var DocumentClassificationJobFilter_JobStatus = &sPjmr
+var DocumentClassificationJobFilter_SubmitTimeBefore = &soN16
+var DocumentClassificationJobFilter_SubmitTimeAfter = &soxwh
+
+var DocumentClassificationJobProperties = &s7YQd
+var DocumentClassificationJobProperties_JobId = &sWFnH
+var DocumentClassificationJobProperties_JobArn = &sGOdp
+var DocumentClassificationJobProperties_JobName = &seHM8
+var DocumentClassificationJobProperties_JobStatus = &sg8aP
+var DocumentClassificationJobProperties_Message = &stiff
+var DocumentClassificationJobProperties_SubmitTime = &slOty
+var DocumentClassificationJobProperties_EndTime = &sFDdl
+var DocumentClassificationJobProperties_DocumentClassifierArn = &sUx6U
+var DocumentClassificationJobProperties_InputDataConfig = &sgPGz
+var DocumentClassificationJobProperties_OutputDataConfig = &stfqY
+var DocumentClassificationJobProperties_DataAccessRoleArn = &sWlH4
+var DocumentClassificationJobProperties_VolumeKmsKeyId = &s32Gn
+var DocumentClassificationJobProperties_VpcConfig = &sfD67
+var DocumentClassificationJobProperties_FlywheelArn = &shMwt
+
+var _DocumentClassificationJobPropertiesList = &sDWH9
+var _DocumentClassificationJobPropertiesList_member = &s3t4l
+
+var _DocumentClassifierArn = &sAv3Q
+
+var _DocumentClassifierAugmentedManifestsList = &sJ3vh
+var _DocumentClassifierAugmentedManifestsList_member = &s92nl
+
+var DocumentClassifierDataFormat = &svEvw
+var DocumentClassifierDataFormat_COMPREHEND_CSV = &sxxNj
+var DocumentClassifierDataFormat_AUGMENTED_MANIFEST = &slj79
+
+var DocumentClassifierDocuments = &sMA91
+var DocumentClassifierDocuments_S3Uri = &siVTo
+var DocumentClassifierDocuments_TestS3Uri = &sMDpt
+
+var DocumentClassifierDocumentTypeFormat = &srmpd
+var DocumentClassifierDocumentTypeFormat_PLAIN_TEXT_DOCUMENT = &sjWXk
+var DocumentClassifierDocumentTypeFormat_SEMI_STRUCTURED_DOCUMENT = &sKM0h
+
+var _DocumentClassifierEndpointArn = &sfSjW
+
+var DocumentClassifierFilter = &smvTw
+var DocumentClassifierFilter_Status = &sBYzr
+var DocumentClassifierFilter_DocumentClassifierName = &sV3jM
+var DocumentClassifierFilter_SubmitTimeBefore = &s1C7g
+var DocumentClassifierFilter_SubmitTimeAfter = &sxskR
+
+var DocumentClassifierInputDataConfig = &sISC1
+var DocumentClassifierInputDataConfig_DataFormat = &sy7KW
+var DocumentClassifierInputDataConfig_S3Uri = &sdvAn
+var DocumentClassifierInputDataConfig_TestS3Uri = &su1C4
+var DocumentClassifierInputDataConfig_LabelDelimiter = &s8dJm
+var DocumentClassifierInputDataConfig_AugmentedManifests = &sU2id
+var DocumentClassifierInputDataConfig_DocumentType = &s0SRY
+var DocumentClassifierInputDataConfig_Documents = &sE1BQ
+var DocumentClassifierInputDataConfig_DocumentReaderConfig = &sTTBb
+
+var DocumentClassifierMode = &s5ddS
+var DocumentClassifierMode_MULTI_CLASS = &svKry
+var DocumentClassifierMode_MULTI_LABEL = &s9Kyb
+
+var DocumentClassifierOutputDataConfig = &scS8C
+var DocumentClassifierOutputDataConfig_S3Uri = &sjS2f
+var DocumentClassifierOutputDataConfig_KmsKeyId = &st210
+var DocumentClassifierOutputDataConfig_FlywheelStatsS3Prefix = &sO5Tx
+
+var DocumentClassifierProperties = &sGeKK
+var DocumentClassifierProperties_DocumentClassifierArn = &sh5On
+var DocumentClassifierProperties_LanguageCode = &sCNFu
+var DocumentClassifierProperties_Status = &sOx0a
+var DocumentClassifierProperties_Message = &sOQRD
+var DocumentClassifierProperties_SubmitTime = &s1OVr
+var DocumentClassifierProperties_EndTime = &s0X9Q
+var DocumentClassifierProperties_TrainingStartTime = &sWUcy
+var DocumentClassifierProperties_TrainingEndTime = &sF2MQ
+var DocumentClassifierProperties_InputDataConfig = &svL9O
+var DocumentClassifierProperties_OutputDataConfig = &s7ZFI
+var DocumentClassifierProperties_ClassifierMetadata = &sFvWz
+var DocumentClassifierProperties_DataAccessRoleArn = &sK2NX
+var DocumentClassifierProperties_VolumeKmsKeyId = &se00P
+var DocumentClassifierProperties_VpcConfig = &sT112
+var DocumentClassifierProperties_Mode = &sxuT3
+var DocumentClassifierProperties_ModelKmsKeyId = &sWT5O
+var DocumentClassifierProperties_VersionName = &sE8TT
+var DocumentClassifierProperties_SourceModelArn = &sgL0A
+var DocumentClassifierProperties_FlywheelArn = &s0GWZ
+
+var _DocumentClassifierPropertiesList = &s3NWC
+var _DocumentClassifierPropertiesList_member = &s6cZ0
+
+var _DocumentClassifierSummariesList = &sCopo
+var _DocumentClassifierSummariesList_member = &szEm5
+
+var DocumentClassifierSummary = &sPk1e
+var DocumentClassifierSummary_DocumentClassifierName = &sO4Si
+var DocumentClassifierSummary_NumberOfVersions = &sbhKY
+var DocumentClassifierSummary_LatestVersionCreatedAt = &sRDDd
+var DocumentClassifierSummary_LatestVersionName = &si1B5
+var DocumentClassifierSummary_LatestVersionStatus = &sengA
+
+var DocumentLabel = &scUBI
+var DocumentLabel_Name = &ssdDN
+var DocumentLabel_Score = &sufeb
+var DocumentLabel_Page = &sdUk6
+
+var DocumentMetadata = &s7dfg
+var DocumentMetadata_Pages = &s1lc2
+var DocumentMetadata_ExtractedCharacters = &sCNnq
+
+var DocumentReadAction = &suIYh
+var DocumentReadAction_TEXTRACT_DETECT_DOCUMENT_TEXT = &sgd3k
+var DocumentReadAction_TEXTRACT_ANALYZE_DOCUMENT = &sCR3j
+
+var DocumentReaderConfig = &s9XMO
+var DocumentReaderConfig_DocumentReadAction = &sWSWG
+var DocumentReaderConfig_DocumentReadMode = &sisRP
+var DocumentReaderConfig_FeatureTypes = &sbOmJ
+
+var DocumentReadFeatureTypes = &smO1W
+var DocumentReadFeatureTypes_TABLES = &srAUa
+var DocumentReadFeatureTypes_FORMS = &sO5Mr
+
+var DocumentReadMode = &sgjXJ
+var DocumentReadMode_SERVICE_DEFAULT = &sf4Ms
+var DocumentReadMode_FORCE_DOCUMENT_READ_ACTION = &smpmV
+
+var DocumentType = &sLFD1
+var DocumentType_NATIVE_PDF = &s0Vdx
+var DocumentType_SCANNED_PDF = &szbn9
+var DocumentType_MS_WORD = &sWk6D
+var DocumentType_IMAGE = &ssV5F
+var DocumentType_PLAIN_TEXT = &s1Sph
+var DocumentType_TEXTRACT_DETECT_DOCUMENT_TEXT_JSON = &swkCd
+var DocumentType_TEXTRACT_ANALYZE_DOCUMENT_JSON = &ssQpS
+
+var DocumentTypeListItem = &sSGr0
+var DocumentTypeListItem_Page = &sSxrm
+var DocumentTypeListItem_Type = &s1uQf
+
+var DominantLanguage = &s087X
+var DominantLanguage_LanguageCode = &sq0em
+var DominantLanguage_Score = &sOYhi
+
+var DominantLanguageDetectionJobFilter = &sj4jK
+var DominantLanguageDetectionJobFilter_JobName = &sXhD8
+var DominantLanguageDetectionJobFilter_JobStatus = &sN0Pw
+var DominantLanguageDetectionJobFilter_SubmitTimeBefore = &ssABa
+var DominantLanguageDetectionJobFilter_SubmitTimeAfter = &s1Ojn
+
+var DominantLanguageDetectionJobProperties = &s2BaQ
+var DominantLanguageDetectionJobProperties_JobId = &sz4qG
+var DominantLanguageDetectionJobProperties_JobArn = &srqBR
+var DominantLanguageDetectionJobProperties_JobName = &suDAC
+var DominantLanguageDetectionJobProperties_JobStatus = &sdZsG
+var DominantLanguageDetectionJobProperties_Message = &sQKLO
+var DominantLanguageDetectionJobProperties_SubmitTime = &sIslJ
+var DominantLanguageDetectionJobProperties_EndTime = &sJrrY
+var DominantLanguageDetectionJobProperties_InputDataConfig = &s4TgX
+var DominantLanguageDetectionJobProperties_OutputDataConfig = &s7aRg
+var DominantLanguageDetectionJobProperties_DataAccessRoleArn = &sASe2
+var DominantLanguageDetectionJobProperties_VolumeKmsKeyId = &s24My
+var DominantLanguageDetectionJobProperties_VpcConfig = &sZ481
+
+var _DominantLanguageDetectionJobPropertiesList = &sivQf
+var _DominantLanguageDetectionJobPropertiesList_member = &sPKQy
+
+var _Double = &sy7ad
+
+var EndpointFilter = &si0WT
+var EndpointFilter_ModelArn = &s5tFp
+var EndpointFilter_Status = &s6LdH
+var EndpointFilter_CreationTimeBefore = &spac0
+var EndpointFilter_CreationTimeAfter = &sulUq
+
+var EndpointProperties = &sasl8
+var EndpointProperties_EndpointArn = &sN6HW
+var EndpointProperties_Status = &sqZhP
+var EndpointProperties_Message = &sNcLR
+var EndpointProperties_ModelArn = &sQ63y
+var EndpointProperties_DesiredModelArn = &sVqVT
+var EndpointProperties_DesiredInferenceUnits = &shPv8
+var EndpointProperties_CurrentInferenceUnits = &sIrAB
+var EndpointProperties_CreationTime = &sj6HW
+var EndpointProperties_LastModifiedTime = &sA2bR
+var EndpointProperties_DataAccessRoleArn = &slOgc
+var EndpointProperties_DesiredDataAccessRoleArn = &sFQtY
+var EndpointProperties_FlywheelArn = &ssrJD
+
+var _EndpointPropertiesList = &sO6kA
+var _EndpointPropertiesList_member = &sL3VD
+
+var EndpointStatus = &sReaJ
+var EndpointStatus_CREATING = &s21S6
+var EndpointStatus_DELETING = &sGrY2
+var EndpointStatus_FAILED = &suaIN
+var EndpointStatus_IN_SERVICE = &ssO1U
+var EndpointStatus_UPDATING = &sJAT0
+
+var EntitiesDetectionJobFilter = &skafw
+var EntitiesDetectionJobFilter_JobName = &sSKdI
+var EntitiesDetectionJobFilter_JobStatus = &sbuj6
+var EntitiesDetectionJobFilter_SubmitTimeBefore = &sSGSa
+var EntitiesDetectionJobFilter_SubmitTimeAfter = &sKuW9
+
+var EntitiesDetectionJobProperties = &sFHwG
+var EntitiesDetectionJobProperties_JobId = &smVXM
+var EntitiesDetectionJobProperties_JobArn = &sLHt9
+var EntitiesDetectionJobProperties_JobName = &szgbR
+var EntitiesDetectionJobProperties_JobStatus = &sGBYx
+var EntitiesDetectionJobProperties_Message = &sLZRZ
+var EntitiesDetectionJobProperties_SubmitTime = &sosdA
+var EntitiesDetectionJobProperties_EndTime = &saXdD
+var EntitiesDetectionJobProperties_EntityRecognizerArn = &sDjrB
+var EntitiesDetectionJobProperties_InputDataConfig = &saWWw
+var EntitiesDetectionJobProperties_OutputDataConfig = &s6cNW
+var EntitiesDetectionJobProperties_LanguageCode = &sNZpa
+var EntitiesDetectionJobProperties_DataAccessRoleArn = &s5Mz6
+var EntitiesDetectionJobProperties_VolumeKmsKeyId = &sSJis
+var EntitiesDetectionJobProperties_VpcConfig = &s4Rix
+var EntitiesDetectionJobProperties_FlywheelArn = &sklsh
+
+var _EntitiesDetectionJobPropertiesList = &sNGBF
+var _EntitiesDetectionJobPropertiesList_member = &s7tud
+
+var Entity = &sanCn
+var Entity_Score = &su1DZ
+var Entity_Type = &smtoz
+var Entity_Text = &sqIxh
+var Entity_BeginOffset = &s1RSR
+var Entity_EndOffset = &sXppG
+var Entity_BlockReferences = &syNkx
+
+var EntityLabel = &ssYyp
+var EntityLabel_Name = &s2WDk
+var EntityLabel_Score = &s6m9Y
+
+var EntityRecognitionConfig = &sJP0E
+var EntityRecognitionConfig_EntityTypes = &sxXax
+
+var EntityRecognizerAnnotations = &sJVwY
+var EntityRecognizerAnnotations_S3Uri = &sGLMH
+var EntityRecognizerAnnotations_TestS3Uri = &sTfuR
+
+var _EntityRecognizerArn = &ss7iS
+
+var _EntityRecognizerAugmentedManifestsList = &sblFA
+var _EntityRecognizerAugmentedManifestsList_member = &szO5O
+
+var EntityRecognizerDataFormat = &s3rWs
+var EntityRecognizerDataFormat_COMPREHEND_CSV = &sct9b
+var EntityRecognizerDataFormat_AUGMENTED_MANIFEST = &syNmM
+
+var EntityRecognizerDocuments = &setpk
+var EntityRecognizerDocuments_S3Uri = &sqsXU
+var EntityRecognizerDocuments_TestS3Uri = &siy7g
+var EntityRecognizerDocuments_InputFormat = &s6ED9
+
+var _EntityRecognizerEndpointArn = &sxJnw
+
+var EntityRecognizerEntityList = &sHeKL
+var EntityRecognizerEntityList_S3Uri = &skxT4
+
+var EntityRecognizerEvaluationMetrics = &sbkaB
+var EntityRecognizerEvaluationMetrics_Precision = &sJrPZ
+var EntityRecognizerEvaluationMetrics_Recall = &sPsmL
+var EntityRecognizerEvaluationMetrics_F1Score = &s0r3Z
+
+var EntityRecognizerFilter = &s2UYD
+var EntityRecognizerFilter_Status = &stnrx
+var EntityRecognizerFilter_RecognizerName = &sW8nV
+var EntityRecognizerFilter_SubmitTimeBefore = &srEKB
+var EntityRecognizerFilter_SubmitTimeAfter = &sgMIe
+
+var EntityRecognizerInputDataConfig = &sqLNn
+var EntityRecognizerInputDataConfig_DataFormat = &s1JLW
+var EntityRecognizerInputDataConfig_EntityTypes = &sDSyx
+var EntityRecognizerInputDataConfig_Documents = &sWoDT
+var EntityRecognizerInputDataConfig_Annotations = &s4rTR
+var EntityRecognizerInputDataConfig_EntityList = &s59zf
+var EntityRecognizerInputDataConfig_AugmentedManifests = &sL7c6
+
+var EntityRecognizerMetadata = &sAvpm
+var EntityRecognizerMetadata_NumberOfTrainedDocuments = &sz3ME
+var EntityRecognizerMetadata_NumberOfTestDocuments = &sQS2z
+var EntityRecognizerMetadata_EvaluationMetrics = &stfLU
+var EntityRecognizerMetadata_EntityTypes = &sYFft
+
+var _EntityRecognizerMetadataEntityTypesList = &sZKK1
+var _EntityRecognizerMetadataEntityTypesList_member = &sp5Fi
+
+var EntityRecognizerMetadataEntityTypesListItem = &s2zD8
+var EntityRecognizerMetadataEntityTypesListItem_Type = &sxswf
+var EntityRecognizerMetadataEntityTypesListItem_EvaluationMetrics = &sZoBN
+var EntityRecognizerMetadataEntityTypesListItem_NumberOfTrainMentions = &swJUH
+
+var EntityRecognizerOutputDataConfig = &s5J23
+var EntityRecognizerOutputDataConfig_FlywheelStatsS3Prefix = &sZBOs
+
+var EntityRecognizerProperties = &scE7Q
+var EntityRecognizerProperties_EntityRecognizerArn = &sSAtp
+var EntityRecognizerProperties_LanguageCode = &suamP
+var EntityRecognizerProperties_Status = &sZ5S7
+var EntityRecognizerProperties_Message = &s9uIe
+var EntityRecognizerProperties_SubmitTime = &sYt1R
+var EntityRecognizerProperties_EndTime = &sE29g
+var EntityRecognizerProperties_TrainingStartTime = &sYLsx
+var EntityRecognizerProperties_TrainingEndTime = &sBlWo
+var EntityRecognizerProperties_InputDataConfig = &sMriZ
+var EntityRecognizerProperties_RecognizerMetadata = &ssVmx
+var EntityRecognizerProperties_DataAccessRoleArn = &socDC
+var EntityRecognizerProperties_VolumeKmsKeyId = &sVMHU
+var EntityRecognizerProperties_VpcConfig = &sKNaa
+var EntityRecognizerProperties_ModelKmsKeyId = &sLQDy
+var EntityRecognizerProperties_VersionName = &s6ntu
+var EntityRecognizerProperties_SourceModelArn = &sWE3A
+var EntityRecognizerProperties_FlywheelArn = &srrzT
+var EntityRecognizerProperties_OutputDataConfig = &sFbIk
+
+var _EntityRecognizerPropertiesList = &sUzNK
+var _EntityRecognizerPropertiesList_member = &s9Qkl
+
+var _EntityRecognizerSummariesList = &sSS4P
+var _EntityRecognizerSummariesList_member = &sEDFG
+
+var EntityRecognizerSummary = &sv4n7
+var EntityRecognizerSummary_RecognizerName = &spaHj
+var EntityRecognizerSummary_NumberOfVersions = &snCSi
+var EntityRecognizerSummary_LatestVersionCreatedAt = &sWmso
+var EntityRecognizerSummary_LatestVersionName = &s29lM
+var EntityRecognizerSummary_LatestVersionStatus = &sVCpL
+
+var EntityType = &sKOhj
+var EntityType_PERSON = &sJHNt
+var EntityType_LOCATION = &sK2QJ
+var EntityType_ORGANIZATION = &smSxY
+var EntityType_COMMERCIAL_ITEM = &sjs2q
+var EntityType_EVENT = &sGTq4
+var EntityType_DATE = &sA8HS
+var EntityType_QUANTITY = &syYzQ
+var EntityType_TITLE = &stGXb
+var EntityType_OTHER = &sCfGW
+
+var _EntityTypeName = &s3CHR
+
+var EntityTypesEvaluationMetrics = &sVsEm
+var EntityTypesEvaluationMetrics_Precision = &sH3WP
+var EntityTypesEvaluationMetrics_Recall = &sOgxx
+var EntityTypesEvaluationMetrics_F1Score = &sPuqf
+
+var _EntityTypesList = &sPj9R
+var _EntityTypesList_member = &suXCG
+
+var EntityTypesListItem = &sw36K
+var EntityTypesListItem_Type = &sMU52
+
+var ErrorsListItem = &ss8As
+var ErrorsListItem_Page = &s7VqU
+var ErrorsListItem_ErrorCode = &sOtOC
+var ErrorsListItem_ErrorMessage = &srThR
+
+var EventsDetectionJobFilter = &sV7RO
+var EventsDetectionJobFilter_JobName = &sX9rp
+var EventsDetectionJobFilter_JobStatus = &sjN68
+var EventsDetectionJobFilter_SubmitTimeBefore = &sxjBC
+var EventsDetectionJobFilter_SubmitTimeAfter = &syKn2
+
+var EventsDetectionJobProperties = &sUStf
+var EventsDetectionJobProperties_JobId = &sjv2H
+var EventsDetectionJobProperties_JobArn = &suciq
+var EventsDetectionJobProperties_JobName = &sjraw
+var EventsDetectionJobProperties_JobStatus = &sos0z
+var EventsDetectionJobProperties_Message = &spjma
+var EventsDetectionJobProperties_SubmitTime = &sWuC9
+var EventsDetectionJobProperties_EndTime = &spQvQ
+var EventsDetectionJobProperties_InputDataConfig = &shib0
+var EventsDetectionJobProperties_OutputDataConfig = &sN4jr
+var EventsDetectionJobProperties_LanguageCode = &s6RCr
+var EventsDetectionJobProperties_DataAccessRoleArn = &sEs8A
+var EventsDetectionJobProperties_TargetEventTypes = &sNszs
+
+var _EventsDetectionJobPropertiesList = &sizQC
+var _EventsDetectionJobPropertiesList_member = &s4V4W
+
+var _EventTypeString = &snSd0
+
+var ExtractedCharactersListItem = &s9Y6z
+var ExtractedCharactersListItem_Page = &sVD6v
+var ExtractedCharactersListItem_Count = &spC63
+
+var _Float = &sCA4B
+
+var FlywheelFilter = &sAwWG
+var FlywheelFilter_Status = &sXqXf
+var FlywheelFilter_CreationTimeAfter = &s8KRi
+var FlywheelFilter_CreationTimeBefore = &sz1ai
+
+var FlywheelIterationFilter = &sj9PX
+var FlywheelIterationFilter_CreationTimeAfter = &s24tR
+var FlywheelIterationFilter_CreationTimeBefore = &sQKKv
+
+var _FlywheelIterationId = &sXh34
+
+var FlywheelIterationProperties = &sA5SE
+var FlywheelIterationProperties_FlywheelArn = &swtwR
+var FlywheelIterationProperties_FlywheelIterationId = &spAZX
+var FlywheelIterationProperties_CreationTime = &sqLId
+var FlywheelIterationProperties_EndTime = &sWvXE
+var FlywheelIterationProperties_Status = &s22PV
+var FlywheelIterationProperties_Message = &sdWq6
+var FlywheelIterationProperties_EvaluatedModelArn = &syidZ
+var FlywheelIterationProperties_EvaluatedModelMetrics = &sA2TJ
+var FlywheelIterationProperties_TrainedModelArn = &saCqu
+var FlywheelIterationProperties_TrainedModelMetrics = &sMHS9
+var FlywheelIterationProperties_EvaluationManifestS3Prefix = &sqiEH
+
+var _FlywheelIterationPropertiesList = &sFTnP
+var _FlywheelIterationPropertiesList_member = &sRJlK
+
+var FlywheelIterationStatus = &sIGsg
+var FlywheelIterationStatus_TRAINING = &snUkz
+var FlywheelIterationStatus_EVALUATING = &smex6
+var FlywheelIterationStatus_COMPLETED = &sTNgG
+var FlywheelIterationStatus_FAILED = &sepnn
+var FlywheelIterationStatus_STOP_REQUESTED = &sBHHe
+var FlywheelIterationStatus_STOPPED = &sshAc
+
+var FlywheelModelEvaluationMetrics = &sxsjf
+var FlywheelModelEvaluationMetrics_AverageF1Score = &sVoIa
+var FlywheelModelEvaluationMetrics_AveragePrecision = &sLvNA
+var FlywheelModelEvaluationMetrics_AverageRecall = &segyb
+var FlywheelModelEvaluationMetrics_AverageAccuracy = &swgBH
+
+var FlywheelProperties = &stWCu
+var FlywheelProperties_FlywheelArn = &svDy5
+var FlywheelProperties_ActiveModelArn = &s0b79
+var FlywheelProperties_DataAccessRoleArn = &sVCbk
+var FlywheelProperties_TaskConfig = &sgZli
+var FlywheelProperties_DataLakeS3Uri = &swn31
+var FlywheelProperties_DataSecurityConfig = &slAWN
+var FlywheelProperties_Status = &s3I2u
+var FlywheelProperties_ModelType = &s9FSw
+var FlywheelProperties_Message = &sfR3Q
+var FlywheelProperties_CreationTime = &spO8Y
+var FlywheelProperties_LastModifiedTime = &sNQnK
+var FlywheelProperties_LatestFlywheelIteration = &sO6CE
+
+var _FlywheelS3Uri = &s1za6
+
+var FlywheelStatus = &sgYJ2
+var FlywheelStatus_CREATING = &sw3of
+var FlywheelStatus_ACTIVE = &snl04
+var FlywheelStatus_UPDATING = &sGqXJ
+var FlywheelStatus_DELETING = &saSHv
+var FlywheelStatus_FAILED = &sz8Y0
+
+var FlywheelSummary = &swOTO
+var FlywheelSummary_FlywheelArn = &sGjpq
+var FlywheelSummary_ActiveModelArn = &sr5BA
+var FlywheelSummary_DataLakeS3Uri = &s3LTO
+var FlywheelSummary_Status = &sBeUM
+var FlywheelSummary_ModelType = &smz9A
+var FlywheelSummary_Message = &sBOKo
+var FlywheelSummary_CreationTime = &sgGDO
+var FlywheelSummary_LastModifiedTime = &sg8HA
+var FlywheelSummary_LatestFlywheelIteration = &sBttf
+
+var _FlywheelSummaryList = &s2FvG
+var _FlywheelSummaryList_member = &sUtJN
+
+var Geometry = &sIHXP
+var Geometry_BoundingBox = &sEZsw
+var Geometry_Polygon = &sAjQH
+
+var _IamRoleArn = &sXW48
+
+var _InferenceUnitsInteger = &swAi3
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Uri = &soHTJ
+var InputDataConfig_InputFormat = &s2JNx
+var InputDataConfig_DocumentReaderConfig = &svbZD
+
+var InputFormat = &srWOD
+var InputFormat_ONE_DOC_PER_FILE = &s2pOY
+var InputFormat_ONE_DOC_PER_LINE = &sq9VL
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidFilterException = &srJu9
+var InvalidFilterException_Message = &sKiHn
+
+var InvalidRequestDetail = &sR9Ra
+var InvalidRequestDetail_Reason = &sgxYV
+
+var InvalidRequestDetailReason = &sYxEw
+var InvalidRequestDetailReason_DOCUMENT_SIZE_EXCEEDED = &s9Jfg
+var InvalidRequestDetailReason_UNSUPPORTED_DOC_TYPE = &somt1
+var InvalidRequestDetailReason_PAGE_LIMIT_EXCEEDED = &s33QX
+var InvalidRequestDetailReason_TEXTRACT_ACCESS_DENIED = &s8VnS
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+var InvalidRequestException_Reason = &s5h1i
+var InvalidRequestException_Detail = &shlX5
+
+var InvalidRequestReason = &sUax5
+var InvalidRequestReason_INVALID_DOCUMENT = &scAxJ
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobNotFoundException = &s2UIR
+var JobNotFoundException_Message = &swTcs
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETED = &sx2aP
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_STOP_REQUESTED = &sW4Ga
+var JobStatus_STOPPED = &sb8qm
+
+var KeyPhrase = &soqWK
+var KeyPhrase_Score = &sUios
+var KeyPhrase_Text = &sFJZh
+var KeyPhrase_BeginOffset = &sOZFr
+var KeyPhrase_EndOffset = &sCzDl
+
+var KeyPhrasesDetectionJobFilter = &ssGeA
+var KeyPhrasesDetectionJobFilter_JobName = &s2QuQ
+var KeyPhrasesDetectionJobFilter_JobStatus = &s5J7w
+var KeyPhrasesDetectionJobFilter_SubmitTimeBefore = &sctbb
+var KeyPhrasesDetectionJobFilter_SubmitTimeAfter = &sGgEt
+
+var KeyPhrasesDetectionJobProperties = &snq5x
+var KeyPhrasesDetectionJobProperties_JobId = &sj0zS
+var KeyPhrasesDetectionJobProperties_JobArn = &sSlMY
+var KeyPhrasesDetectionJobProperties_JobName = &s43ya
+var KeyPhrasesDetectionJobProperties_JobStatus = &sKUUh
+var KeyPhrasesDetectionJobProperties_Message = &szkKh
+var KeyPhrasesDetectionJobProperties_SubmitTime = &s5cRE
+var KeyPhrasesDetectionJobProperties_EndTime = &sTou5
+var KeyPhrasesDetectionJobProperties_InputDataConfig = &sWFxX
+var KeyPhrasesDetectionJobProperties_OutputDataConfig = &stnRU
+var KeyPhrasesDetectionJobProperties_LanguageCode = &svBLa
+var KeyPhrasesDetectionJobProperties_DataAccessRoleArn = &sF5Yi
+var KeyPhrasesDetectionJobProperties_VolumeKmsKeyId = &sefbN
+var KeyPhrasesDetectionJobProperties_VpcConfig = &sSYNa
+
+var _KeyPhrasesDetectionJobPropertiesList = &sRrNg
+var _KeyPhrasesDetectionJobPropertiesList_member = &sfQiM
+
+var _KmsKeyId = &sKbe2
+
+var KmsKeyValidationException = &swhmo
+var KmsKeyValidationException_Message = &sK6BO
+
+var _LabelDelimiter = &soAOP
+
+var _LabelListItem = &srJHp
+
+var _LabelsList = &spas0
+var _LabelsList_member = &shWml
+
+var LanguageCode = &sKspc
+var LanguageCode_EN = &sFegL
+var LanguageCode_ES = &sX1qi
+var LanguageCode_FR = &sLPHA
+var LanguageCode_DE = &sE8o8
+var LanguageCode_IT = &svB77
+var LanguageCode_PT = &soBKq
+var LanguageCode_AR = &s49YJ
+var LanguageCode_HI = &soSy7
+var LanguageCode_JA = &sT5XQ
+var LanguageCode_KO = &sWXn1
+var LanguageCode_ZH = &sIlBR
+var LanguageCode_ZH_TW = &sZX3H
+
+var _ListOfBlockReferences = &sX8mP
+var _ListOfBlockReferences_member = &srUGb
+
+var _ListOfBlocks = &sSfS0
+var _ListOfBlocks_member = &sCYcG
+
+var _ListOfChildBlocks = &s4CHf
+var _ListOfChildBlocks_member = &sTRHr
+
+var _ListOfClasses = &sj8k6
+var _ListOfClasses_member = &sNegs
+
+var _ListOfDescriptiveMentionIndices = &sEFHl
+var _ListOfDescriptiveMentionIndices_member = &s7f3p
+
+var _ListOfDetectDominantLanguageResult = &sX2EJ
+var _ListOfDetectDominantLanguageResult_member = &sFxtK
+
+var _ListOfDetectEntitiesResult = &s2JSR
+var _ListOfDetectEntitiesResult_member = &s0UiI
+
+var _ListOfDetectKeyPhrasesResult = &syonn
+var _ListOfDetectKeyPhrasesResult_member = &swiPq
+
+var _ListOfDetectSentimentResult = &saFme
+var _ListOfDetectSentimentResult_member = &srh1v
+
+var _ListOfDetectSyntaxResult = &s3GYg
+var _ListOfDetectSyntaxResult_member = &sOoom
+
+var _ListOfDetectTargetedSentimentResult = &s4Srd
+var _ListOfDetectTargetedSentimentResult_member = &sELee
+
+var _ListOfDocumentReadFeatureTypes = &sltDr
+var _ListOfDocumentReadFeatureTypes_member = &s575m
+
+var _ListOfDocumentType = &s9RQD
+var _ListOfDocumentType_member = &s0lKR
+
+var _ListOfDominantLanguages = &spliy
+var _ListOfDominantLanguages_member = &sIdDd
+
+var _ListOfEntities = &sh5Mp
+var _ListOfEntities_member = &sE3vI
+
+var _ListOfEntityLabels = &s5PM9
+var _ListOfEntityLabels_member = &sBd02
+
+var _ListOfErrors = &sBXgp
+var _ListOfErrors_member = &saXm7
+
+var _ListOfExtractedCharacters = &sVt9f
+var _ListOfExtractedCharacters_member = &sXbAf
+
+var _ListOfKeyPhrases = &s8IKk
+var _ListOfKeyPhrases_member = &sGA13
+
+var _ListOfLabels = &sWjSO
+var _ListOfLabels_member = &sFo9v
+
+var _ListOfMentions = &sdsMA
+var _ListOfMentions_member = &skOF9
+
+var _ListOfPiiEntities = &sr1Lu
+var _ListOfPiiEntities_member = &sH6TG
+
+var _ListOfPiiEntityTypes = &sMXIc
+var _ListOfPiiEntityTypes_member = &ss6bP
+
+var _ListOfRelationships = &sFc2w
+var _ListOfRelationships_member = &sUduD
+
+var _ListOfSyntaxTokens = &s9Zv7
+var _ListOfSyntaxTokens_member = &sRiEn
+
+var _ListOfTargetedSentimentEntities = &s0GpF
+var _ListOfTargetedSentimentEntities_member = &sl9KG
+
+var _ListOfTextSegments = &sZsjk
+var _ListOfTextSegments_member = &sz4RT
+
+var _ListOfToxicContent = &sxmVE
+var _ListOfToxicContent_member = &sGH5n
+
+var _ListOfToxicLabels = &sadmZ
+var _ListOfToxicLabels_member = &sobTs
+
+var _ListOfWarnings = &suXGq
+var _ListOfWarnings_member = &slKLI
+
+var _MaskCharacter = &s6kX6
+
+var _MaxResultsInteger = &sdmBR
+
+var MentionSentiment = &sF7i5
+var MentionSentiment_Sentiment = &sNvsG
+var MentionSentiment_SentimentScore = &soxfy
+
+var ModelStatus = &sqCM2
+var ModelStatus_SUBMITTED = &sl6Kp
+var ModelStatus_TRAINING = &sqsGP
+var ModelStatus_DELETING = &saT2w
+var ModelStatus_STOP_REQUESTED = &s9d07
+var ModelStatus_STOPPED = &sIv72
+var ModelStatus_IN_ERROR = &sX5f0
+var ModelStatus_TRAINED = &s1Ib3
+var ModelStatus_TRAINED_WITH_WARNING = &sBqeO
+
+var ModelType = &sB9v2
+var ModelType_DOCUMENT_CLASSIFIER = &s6LQ1
+var ModelType_ENTITY_RECOGNIZER = &sQN0Y
+
+var _NumberOfDocuments = &swZzO
+
+var _NumberOfTopicsInteger = &s8w9k
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_S3Uri = &syk3X
+var OutputDataConfig_KmsKeyId = &szxil
+
+var PageBasedErrorCode = &sPY78
+var PageBasedErrorCode_TEXTRACT_BAD_PAGE = &skMvF
+var PageBasedErrorCode_TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED = &sBtOP
+var PageBasedErrorCode_PAGE_CHARACTERS_EXCEEDED = &sJNGm
+var PageBasedErrorCode_PAGE_SIZE_EXCEEDED = &snlx1
+var PageBasedErrorCode_INTERNAL_SERVER_ERROR = &s47mI
+
+var PageBasedWarningCode = &saKxE
+var PageBasedWarningCode_INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL = &saQFj
+var PageBasedWarningCode_INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL = &sQW7n
+
+var PartOfSpeechTag = &slmrc
+var PartOfSpeechTag_Tag = &svcL0
+var PartOfSpeechTag_Score = &skbvr
+
+var PartOfSpeechTagType = &squYg
+var PartOfSpeechTagType_ADJ = &sx2Ww
+var PartOfSpeechTagType_ADP = &sx6Z2
+var PartOfSpeechTagType_ADV = &slWTx
+var PartOfSpeechTagType_AUX = &sBls1
+var PartOfSpeechTagType_CONJ = &svKrQ
+var PartOfSpeechTagType_CCONJ = &szhMl
+var PartOfSpeechTagType_DET = &sluU6
+var PartOfSpeechTagType_INTJ = &sVJBk
+var PartOfSpeechTagType_NOUN = &sBiQg
+var PartOfSpeechTagType_NUM = &s0Xp7
+var PartOfSpeechTagType_O = &sq6RF
+var PartOfSpeechTagType_PART = &sooyP
+var PartOfSpeechTagType_PRON = &sp16H
+var PartOfSpeechTagType_PROPN = &sE673
+var PartOfSpeechTagType_PUNCT = &sju0D
+var PartOfSpeechTagType_SCONJ = &sKwLi
+var PartOfSpeechTagType_SYM = &sSqQt
+var PartOfSpeechTagType_VERB = &szUng
+
+var PiiEntitiesDetectionJobFilter = &smB4Z
+var PiiEntitiesDetectionJobFilter_JobName = &s8KEt
+var PiiEntitiesDetectionJobFilter_JobStatus = &s7Zr7
+var PiiEntitiesDetectionJobFilter_SubmitTimeBefore = &sQSy4
+var PiiEntitiesDetectionJobFilter_SubmitTimeAfter = &s5SJd
+
+var PiiEntitiesDetectionJobProperties = &sQR4w
+var PiiEntitiesDetectionJobProperties_JobId = &s6WFF
+var PiiEntitiesDetectionJobProperties_JobArn = &sFu03
+var PiiEntitiesDetectionJobProperties_JobName = &spMxD
+var PiiEntitiesDetectionJobProperties_JobStatus = &sp2af
+var PiiEntitiesDetectionJobProperties_Message = &sI8gM
+var PiiEntitiesDetectionJobProperties_SubmitTime = &saCoD
+var PiiEntitiesDetectionJobProperties_EndTime = &slquW
+var PiiEntitiesDetectionJobProperties_InputDataConfig = &siKoB
+var PiiEntitiesDetectionJobProperties_OutputDataConfig = &st3K9
+var PiiEntitiesDetectionJobProperties_RedactionConfig = &sfPfJ
+var PiiEntitiesDetectionJobProperties_LanguageCode = &skr0k
+var PiiEntitiesDetectionJobProperties_DataAccessRoleArn = &sn2vB
+var PiiEntitiesDetectionJobProperties_Mode = &s9TQY
+
+var _PiiEntitiesDetectionJobPropertiesList = &s6mwh
+var _PiiEntitiesDetectionJobPropertiesList_member = &s4cul
+
+var PiiEntitiesDetectionMaskMode = &sOqDF
+var PiiEntitiesDetectionMaskMode_MASK = &swdAJ
+var PiiEntitiesDetectionMaskMode_REPLACE_WITH_PII_ENTITY_TYPE = &siJrN
+
+var PiiEntitiesDetectionMode = &s4tp7
+var PiiEntitiesDetectionMode_ONLY_REDACTION = &syCeY
+var PiiEntitiesDetectionMode_ONLY_OFFSETS = &sz3US
+
+var PiiEntity = &sjbll
+var PiiEntity_Score = &sB9a5
+var PiiEntity_Type = &sGfbb
+var PiiEntity_BeginOffset = &sZbAN
+var PiiEntity_EndOffset = &s3dSn
+
+var PiiEntityType = &shver
+var PiiEntityType_BANK_ACCOUNT_NUMBER = &soC9e
+var PiiEntityType_BANK_ROUTING = &sPLEW
+var PiiEntityType_CREDIT_DEBIT_NUMBER = &sDyp5
+var PiiEntityType_CREDIT_DEBIT_CVV = &s1U3D
+var PiiEntityType_CREDIT_DEBIT_EXPIRY = &sVOWu
+var PiiEntityType_PIN = &snNwV
+var PiiEntityType_EMAIL = &sXMBG
+var PiiEntityType_ADDRESS = &sG74U
+var PiiEntityType_NAME = &sZxod
+var PiiEntityType_PHONE = &sLxDI
+var PiiEntityType_SSN = &sUw22
+var PiiEntityType_DATE_TIME = &scSol
+var PiiEntityType_PASSPORT_NUMBER = &sqFbI
+var PiiEntityType_DRIVER_ID = &sHaaN
+var PiiEntityType_URL = &sJCp6
+var PiiEntityType_AGE = &sSHEF
+var PiiEntityType_USERNAME = &sek1P
+var PiiEntityType_PASSWORD = &sL89g
+var PiiEntityType_AWS_ACCESS_KEY = &sIGGG
+var PiiEntityType_AWS_SECRET_KEY = &s86ps
+var PiiEntityType_IP_ADDRESS = &sTk5n
+var PiiEntityType_MAC_ADDRESS = &sacxW
+var PiiEntityType_ALL = &sOaag
+var PiiEntityType_LICENSE_PLATE = &sgZeT
+var PiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &s1zfC
+var PiiEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sr0jl
+var PiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sY1QT
+var PiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &s9t6i
+var PiiEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &sOTdU
+var PiiEntityType_IN_PERMANENT_ACCOUNT_NUMBER = &sCB3G
+var PiiEntityType_IN_NREGA = &sRn77
+var PiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sBho4
+var PiiEntityType_SWIFT_CODE = &s7kMV
+var PiiEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &s8NUP
+var PiiEntityType_CA_HEALTH_NUMBER = &sWmu9
+var PiiEntityType_IN_AADHAAR = &sE5Gd
+var PiiEntityType_IN_VOTER_NUMBER = &sjrdw
+
+var PiiOutputDataConfig = &suP8T
+var PiiOutputDataConfig_S3Uri = &ssRba
+var PiiOutputDataConfig_KmsKeyId = &sXHOF
+
+var Point = &s2HD8
+var Point_X = &sYQxU
+var Point_Y = &sdP8R
+
+var _Policy = &sSqGL
+
+var _PolicyRevisionId = &svNMf
+
+var _Polygon = &s2cjt
+var _Polygon_member = &sHblw
+
+var RedactionConfig = &sfNZf
+var RedactionConfig_PiiEntityTypes = &sd3li
+var RedactionConfig_MaskMode = &sbMD0
+var RedactionConfig_MaskCharacter = &s4YYo
+
+var RelationshipsListItem = &sjenp
+var RelationshipsListItem_Ids = &soe34
+var RelationshipsListItem_Type = &s8uS5
+
+var RelationshipType = &scKJ4
+var RelationshipType_CHILD = &soTcO
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Message = &sEM4s
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_Message = &si6KE
+
+var _S3Uri = &so8vO
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SemiStructuredDocumentBlob = &s2tTD
+
+var SentimentDetectionJobFilter = &snFzO
+var SentimentDetectionJobFilter_JobName = &sNp7a
+var SentimentDetectionJobFilter_JobStatus = &sHhpi
+var SentimentDetectionJobFilter_SubmitTimeBefore = &s6C4m
+var SentimentDetectionJobFilter_SubmitTimeAfter = &sDN2N
+
+var SentimentDetectionJobProperties = &szHaE
+var SentimentDetectionJobProperties_JobId = &stJR7
+var SentimentDetectionJobProperties_JobArn = &sqzQ1
+var SentimentDetectionJobProperties_JobName = &s0vd3
+var SentimentDetectionJobProperties_JobStatus = &sgyYp
+var SentimentDetectionJobProperties_Message = &sm9CD
+var SentimentDetectionJobProperties_SubmitTime = &svMeZ
+var SentimentDetectionJobProperties_EndTime = &sNDh9
+var SentimentDetectionJobProperties_InputDataConfig = &su8pM
+var SentimentDetectionJobProperties_OutputDataConfig = &sQzbA
+var SentimentDetectionJobProperties_LanguageCode = &spkQd
+var SentimentDetectionJobProperties_DataAccessRoleArn = &sQPqJ
+var SentimentDetectionJobProperties_VolumeKmsKeyId = &sNl3W
+var SentimentDetectionJobProperties_VpcConfig = &sjI6H
+
+var _SentimentDetectionJobPropertiesList = &suNcl
+var _SentimentDetectionJobPropertiesList_member = &sgBG7
+
+var SentimentScore = &sX01c
+var SentimentScore_Positive = &sem89
+var SentimentScore_Negative = &so5p7
+var SentimentScore_Neutral = &sVyFS
+var SentimentScore_Mixed = &sIe0r
+
+var SentimentType = &sYVjv
+var SentimentType_POSITIVE = &sOPg4
+var SentimentType_NEGATIVE = &soMkY
+var SentimentType_NEUTRAL = &syIB9
+var SentimentType_MIXED = &s1jSb
+
+var Split = &sxlMA
+var Split_TRAIN = &szOYg
+var Split_TEST = &sKgMy
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SubnetId = &speDF
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var SyntaxLanguageCode = &sXQxJ
+var SyntaxLanguageCode_EN = &sbUiW
+var SyntaxLanguageCode_ES = &sZ04S
+var SyntaxLanguageCode_FR = &s3lP7
+var SyntaxLanguageCode_DE = &sIYD1
+var SyntaxLanguageCode_IT = &s9Wpb
+var SyntaxLanguageCode_PT = &saTfI
+
+var SyntaxToken = &sbVoj
+var SyntaxToken_TokenId = &sddTA
+var SyntaxToken_Text = &sNiaX
+var SyntaxToken_BeginOffset = &sJGnl
+var SyntaxToken_EndOffset = &s3SY6
+var SyntaxToken_PartOfSpeech = &siCid
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetedSentimentDetectionJobFilter = &s1XdY
+var TargetedSentimentDetectionJobFilter_JobName = &sqMvB
+var TargetedSentimentDetectionJobFilter_JobStatus = &sbAti
+var TargetedSentimentDetectionJobFilter_SubmitTimeBefore = &setc1
+var TargetedSentimentDetectionJobFilter_SubmitTimeAfter = &ssbxG
+
+var TargetedSentimentDetectionJobProperties = &sLyVM
+var TargetedSentimentDetectionJobProperties_JobId = &sZ2R5
+var TargetedSentimentDetectionJobProperties_JobArn = &se8GQ
+var TargetedSentimentDetectionJobProperties_JobName = &srAFF
+var TargetedSentimentDetectionJobProperties_JobStatus = &scwt4
+var TargetedSentimentDetectionJobProperties_Message = &sPCnV
+var TargetedSentimentDetectionJobProperties_SubmitTime = &s5SIc
+var TargetedSentimentDetectionJobProperties_EndTime = &sB405
+var TargetedSentimentDetectionJobProperties_InputDataConfig = &sE7qJ
+var TargetedSentimentDetectionJobProperties_OutputDataConfig = &sCo9q
+var TargetedSentimentDetectionJobProperties_LanguageCode = &s4jpI
+var TargetedSentimentDetectionJobProperties_DataAccessRoleArn = &s2UQG
+var TargetedSentimentDetectionJobProperties_VolumeKmsKeyId = &s2Ftm
+var TargetedSentimentDetectionJobProperties_VpcConfig = &sHVVs
+
+var _TargetedSentimentDetectionJobPropertiesList = &s6q6Z
+var _TargetedSentimentDetectionJobPropertiesList_member = &sIInd
+
+var TargetedSentimentEntity = &sCpfd
+var TargetedSentimentEntity_DescriptiveMentionIndex = &sF7qs
+var TargetedSentimentEntity_Mentions = &sEE83
+
+var TargetedSentimentEntityType = &sPN2L
+var TargetedSentimentEntityType_PERSON = &spVxj
+var TargetedSentimentEntityType_LOCATION = &sjBr0
+var TargetedSentimentEntityType_ORGANIZATION = &sYEKr
+var TargetedSentimentEntityType_FACILITY = &skolR
+var TargetedSentimentEntityType_BRAND = &saXbS
+var TargetedSentimentEntityType_COMMERCIAL_ITEM = &sjMiq
+var TargetedSentimentEntityType_MOVIE = &sMpK4
+var TargetedSentimentEntityType_MUSIC = &setax
+var TargetedSentimentEntityType_BOOK = &sjU0A
+var TargetedSentimentEntityType_SOFTWARE = &sp6mq
+var TargetedSentimentEntityType_GAME = &sjCVU
+var TargetedSentimentEntityType_PERSONAL_TITLE = &swbWP
+var TargetedSentimentEntityType_EVENT = &sRfjU
+var TargetedSentimentEntityType_DATE = &s1pXP
+var TargetedSentimentEntityType_QUANTITY = &seSVg
+var TargetedSentimentEntityType_ATTRIBUTE = &sjonn
+var TargetedSentimentEntityType_OTHER = &sfwKz
+
+var TargetedSentimentMention = &spfV4
+var TargetedSentimentMention_Score = &sJit9
+var TargetedSentimentMention_GroupScore = &sgXmk
+var TargetedSentimentMention_Text = &sVpbI
+var TargetedSentimentMention_Type = &sCS4m
+var TargetedSentimentMention_MentionSentiment = &sKjM4
+var TargetedSentimentMention_BeginOffset = &siodq
+var TargetedSentimentMention_EndOffset = &sYP8E
+
+var _TargetEventTypes = &sdKJO
+var _TargetEventTypes_member = &spRkd
+
+var TaskConfig = &sUkkH
+var TaskConfig_LanguageCode = &sKokp
+var TaskConfig_DocumentClassificationConfig = &shBVh
+var TaskConfig_EntityRecognitionConfig = &sMlPu
+
+var TextSegment = &sCJv5
+var TextSegment_Text = &sk7As
+
+var TextSizeLimitExceededException = &sikxL
+var TextSizeLimitExceededException_Message = &skM8I
+
+var _Timestamp = &snIVj
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var TooManyTagKeysException = &sFXa7
+var TooManyTagKeysException_Message = &sOxY3
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+
+var TopicsDetectionJobFilter = &sX8WO
+var TopicsDetectionJobFilter_JobName = &sicKe
+var TopicsDetectionJobFilter_JobStatus = &sUCQ4
+var TopicsDetectionJobFilter_SubmitTimeBefore = &sYcK1
+var TopicsDetectionJobFilter_SubmitTimeAfter = &s8cCa
+
+var TopicsDetectionJobProperties = &snAiD
+var TopicsDetectionJobProperties_JobId = &sPs8i
+var TopicsDetectionJobProperties_JobArn = &sF8q4
+var TopicsDetectionJobProperties_JobName = &sT0CI
+var TopicsDetectionJobProperties_JobStatus = &sBsvI
+var TopicsDetectionJobProperties_Message = &sKOYu
+var TopicsDetectionJobProperties_SubmitTime = &sfBgS
+var TopicsDetectionJobProperties_EndTime = &sXbr9
+var TopicsDetectionJobProperties_InputDataConfig = &snEgd
+var TopicsDetectionJobProperties_OutputDataConfig = &s2wWO
+var TopicsDetectionJobProperties_NumberOfTopics = &s2T0v
+var TopicsDetectionJobProperties_DataAccessRoleArn = &sfEgq
+var TopicsDetectionJobProperties_VolumeKmsKeyId = &sJ68t
+var TopicsDetectionJobProperties_VpcConfig = &ssGFk
+
+var _TopicsDetectionJobPropertiesList = &sInmH
+var _TopicsDetectionJobPropertiesList_member = &sBMqN
+
+var ToxicContent = &ssf6a
+var ToxicContent_Name = &sQWcr
+var ToxicContent_Score = &sbz2Q
+
+var ToxicContentType = &sIopv
+var ToxicContentType_GRAPHIC = &sUD36
+var ToxicContentType_HARASSMENT_OR_ABUSE = &svsdm
+var ToxicContentType_HATE_SPEECH = &spHD4
+var ToxicContentType_INSULT = &szYb6
+var ToxicContentType_PROFANITY = &swNm6
+var ToxicContentType_SEXUAL = &sBBJB
+var ToxicContentType_VIOLENCE_OR_THREAT = &sfsz0
+
+var ToxicLabels = &sc6fU
+var ToxicLabels_Labels = &sFUSR
+var ToxicLabels_Toxicity = &shGJJ
+
+var UnsupportedLanguageException = &sZvwT
+var UnsupportedLanguageException_Message = &sRD2i
+
+var UpdateDataSecurityConfig = &sukeS
+var UpdateDataSecurityConfig_ModelKmsKeyId = &saVP6
+var UpdateDataSecurityConfig_VolumeKmsKeyId = &sxJl1
+var UpdateDataSecurityConfig_VpcConfig = &sscMv
+
+var _VersionName = &sGr1e
+
+var VpcConfig = &sCMDq
+var VpcConfig_SecurityGroupIds = &sotHN
+var VpcConfig_Subnets = &sOJnT
+
+var WarningsListItem = &svzzi
+var WarningsListItem_Page = &s2nBu
+var WarningsListItem_WarnCode = &sqCZp
+var WarningsListItem_WarnMessage = &sBMrv
+
+var BatchDetectDominantLanguageRequest = &saDDA
+var BatchDetectDominantLanguageRequest_TextList = &s5ZSp
+
+var BatchDetectDominantLanguageResponse = &sq2nt
+var BatchDetectDominantLanguageResponse_ResultList = &sPwDj
+var BatchDetectDominantLanguageResponse_ErrorList = &sRnX1
+
+var BatchDetectEntitiesRequest = &sE3YB
+var BatchDetectEntitiesRequest_TextList = &socmG
+var BatchDetectEntitiesRequest_LanguageCode = &sArqd
+
+var BatchDetectEntitiesResponse = &ss0Sf
+var BatchDetectEntitiesResponse_ResultList = &sGk7E
+var BatchDetectEntitiesResponse_ErrorList = &sVUoG
+
+var BatchDetectKeyPhrasesRequest = &svZrW
+var BatchDetectKeyPhrasesRequest_TextList = &sGXgg
+var BatchDetectKeyPhrasesRequest_LanguageCode = &slcqX
+
+var BatchDetectKeyPhrasesResponse = &smrgT
+var BatchDetectKeyPhrasesResponse_ResultList = &sSogF
+var BatchDetectKeyPhrasesResponse_ErrorList = &sXD5P
+
+var BatchDetectSentimentRequest = &sZA0E
+var BatchDetectSentimentRequest_TextList = &stW4l
+var BatchDetectSentimentRequest_LanguageCode = &szhRJ
+
+var BatchDetectSentimentResponse = &sL2p3
+var BatchDetectSentimentResponse_ResultList = &sAQYD
+var BatchDetectSentimentResponse_ErrorList = &sLSLD
+
+var BatchDetectSyntaxRequest = &sJksz
+var BatchDetectSyntaxRequest_TextList = &sWotZ
+var BatchDetectSyntaxRequest_LanguageCode = &s9lXn
+
+var BatchDetectSyntaxResponse = &sbxnk
+var BatchDetectSyntaxResponse_ResultList = &sIH8j
+var BatchDetectSyntaxResponse_ErrorList = &sxNsr
+
+var BatchDetectTargetedSentimentRequest = &s77wj
+var BatchDetectTargetedSentimentRequest_TextList = &sFxtN
+var BatchDetectTargetedSentimentRequest_LanguageCode = &sp1UF
+
+var BatchDetectTargetedSentimentResponse = &sNVuu
+var BatchDetectTargetedSentimentResponse_ResultList = &seypj
+var BatchDetectTargetedSentimentResponse_ErrorList = &slyqn
+
+var ClassifyDocumentRequest = &sOXdu
+var ClassifyDocumentRequest_Text = &slxtI
+var ClassifyDocumentRequest_EndpointArn = &sU4Us
+var ClassifyDocumentRequest_Bytes = &sMsII
+var ClassifyDocumentRequest_DocumentReaderConfig = &siSEr
+
+var ClassifyDocumentResponse = &sTtV5
+var ClassifyDocumentResponse_Classes = &s9Rlo
+var ClassifyDocumentResponse_Labels = &sm19d
+var ClassifyDocumentResponse_DocumentMetadata = &sC0HK
+var ClassifyDocumentResponse_DocumentType = &sGdmb
+var ClassifyDocumentResponse_Errors = &svqJd
+var ClassifyDocumentResponse_Warnings = &sOBmL
+
+var ContainsPiiEntitiesRequest = &saiC1
+var ContainsPiiEntitiesRequest_Text = &sg53G
+var ContainsPiiEntitiesRequest_LanguageCode = &sePwz
+
+var ContainsPiiEntitiesResponse = &sXCeb
+var ContainsPiiEntitiesResponse_Labels = &s4xB8
+
+var CreateDatasetRequest = &stErr
+var CreateDatasetRequest_FlywheelArn = &sthWr
+var CreateDatasetRequest_DatasetName = &sis8S
+var CreateDatasetRequest_DatasetType = &sl2c7
+var CreateDatasetRequest_Description = &sWp7P
+var CreateDatasetRequest_InputDataConfig = &s1kwR
+var CreateDatasetRequest_ClientRequestToken = &s3Zxc
+var CreateDatasetRequest_Tags = &s0gu4
+
+var CreateDatasetResponse = &seqKe
+var CreateDatasetResponse_DatasetArn = &sX1s9
+
+var CreateDocumentClassifierRequest = &sjbQP
+var CreateDocumentClassifierRequest_DocumentClassifierName = &sYQRO
+var CreateDocumentClassifierRequest_VersionName = &sD2bk
+var CreateDocumentClassifierRequest_DataAccessRoleArn = &sWIhO
+var CreateDocumentClassifierRequest_Tags = &sfkaw
+var CreateDocumentClassifierRequest_InputDataConfig = &sDF7n
+var CreateDocumentClassifierRequest_OutputDataConfig = &s79y3
+var CreateDocumentClassifierRequest_ClientRequestToken = &sNi6Z
+var CreateDocumentClassifierRequest_LanguageCode = &sDzNF
+var CreateDocumentClassifierRequest_VolumeKmsKeyId = &s8it6
+var CreateDocumentClassifierRequest_VpcConfig = &saSBq
+var CreateDocumentClassifierRequest_Mode = &sQvkO
+var CreateDocumentClassifierRequest_ModelKmsKeyId = &s8qJ2
+var CreateDocumentClassifierRequest_ModelPolicy = &s0a65
+
+var CreateDocumentClassifierResponse = &sTAxU
+var CreateDocumentClassifierResponse_DocumentClassifierArn = &ss6XJ
+
+var CreateEndpointRequest = &sHeBK
+var CreateEndpointRequest_EndpointName = &sHvRh
+var CreateEndpointRequest_ModelArn = &sfRSc
+var CreateEndpointRequest_DesiredInferenceUnits = &sd0cz
+var CreateEndpointRequest_ClientRequestToken = &szHAR
+var CreateEndpointRequest_Tags = &s166O
+var CreateEndpointRequest_DataAccessRoleArn = &sFxyv
+var CreateEndpointRequest_FlywheelArn = &sjca2
+
+var CreateEndpointResponse = &sKH0I
+var CreateEndpointResponse_EndpointArn = &sbJXz
+var CreateEndpointResponse_ModelArn = &snEDn
+
+var CreateEntityRecognizerRequest = &sV0aF
+var CreateEntityRecognizerRequest_RecognizerName = &seWuf
+var CreateEntityRecognizerRequest_VersionName = &sfuXR
+var CreateEntityRecognizerRequest_DataAccessRoleArn = &soY91
+var CreateEntityRecognizerRequest_Tags = &s0i3d
+var CreateEntityRecognizerRequest_InputDataConfig = &sO7Bn
+var CreateEntityRecognizerRequest_ClientRequestToken = &sNAOw
+var CreateEntityRecognizerRequest_LanguageCode = &sh28P
+var CreateEntityRecognizerRequest_VolumeKmsKeyId = &sZTM7
+var CreateEntityRecognizerRequest_VpcConfig = &s1fPM
+var CreateEntityRecognizerRequest_ModelKmsKeyId = &sG8jZ
+var CreateEntityRecognizerRequest_ModelPolicy = &s5J1T
+
+var CreateEntityRecognizerResponse = &sR6Yn
+var CreateEntityRecognizerResponse_EntityRecognizerArn = &sOA6m
+
+var CreateFlywheelRequest = &sw6hw
+var CreateFlywheelRequest_FlywheelName = &sSfsa
+var CreateFlywheelRequest_ActiveModelArn = &soEQq
+var CreateFlywheelRequest_DataAccessRoleArn = &s44Mi
+var CreateFlywheelRequest_TaskConfig = &sWk4W
+var CreateFlywheelRequest_ModelType = &sD6ib
+var CreateFlywheelRequest_DataLakeS3Uri = &sGvPq
+var CreateFlywheelRequest_DataSecurityConfig = &sQGaC
+var CreateFlywheelRequest_ClientRequestToken = &s5UKG
+var CreateFlywheelRequest_Tags = &szrNA
+
+var CreateFlywheelResponse = &s3rXU
+var CreateFlywheelResponse_FlywheelArn = &sbAGQ
+var CreateFlywheelResponse_ActiveModelArn = &sp9di
+
+var DeleteDocumentClassifierRequest = &sWteD
+var DeleteDocumentClassifierRequest_DocumentClassifierArn = &sLCxj
+
+var DeleteDocumentClassifierResponse = &s4KIe
+
+var DeleteEndpointRequest = &sVnmj
+var DeleteEndpointRequest_EndpointArn = &svudN
+
+var DeleteEndpointResponse = &sT834
+
+var DeleteEntityRecognizerRequest = &sJ3xr
+var DeleteEntityRecognizerRequest_EntityRecognizerArn = &s1VRd
+
+var DeleteEntityRecognizerResponse = &sm0rj
+
+var DeleteFlywheelRequest = &sYCsp
+var DeleteFlywheelRequest_FlywheelArn = &sjt9f
+
+var DeleteFlywheelResponse = &sN4Z8
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_ResourceArn = &shmXI
+var DeleteResourcePolicyRequest_PolicyRevisionId = &sHdGX
+
+var DeleteResourcePolicyResponse = &sgnOp
+
+var DescribeDatasetRequest = &sahkt
+var DescribeDatasetRequest_DatasetArn = &swOk1
+
+var DescribeDatasetResponse = &s9Ofd
+var DescribeDatasetResponse_DatasetProperties = &stuo9
+
+var DescribeDocumentClassificationJobRequest = &sKcB3
+var DescribeDocumentClassificationJobRequest_JobId = &sFvxa
+
+var DescribeDocumentClassificationJobResponse = &s9bzK
+var DescribeDocumentClassificationJobResponse_DocumentClassificationJobProperties = &sYLKt
+
+var DescribeDocumentClassifierRequest = &sxqpO
+var DescribeDocumentClassifierRequest_DocumentClassifierArn = &s7HWa
+
+var DescribeDocumentClassifierResponse = &sbj4Z
+var DescribeDocumentClassifierResponse_DocumentClassifierProperties = &sQi3U
+
+var DescribeDominantLanguageDetectionJobRequest = &sZBTK
+var DescribeDominantLanguageDetectionJobRequest_JobId = &sqFkt
+
+var DescribeDominantLanguageDetectionJobResponse = &sN6Vg
+var DescribeDominantLanguageDetectionJobResponse_DominantLanguageDetectionJobProperties = &sRFIZ
+
+var DescribeEndpointRequest = &s9Z3k
+var DescribeEndpointRequest_EndpointArn = &sUQH2
+
+var DescribeEndpointResponse = &sTlkP
+var DescribeEndpointResponse_EndpointProperties = &sL4rP
+
+var DescribeEntitiesDetectionJobRequest = &spqPW
+var DescribeEntitiesDetectionJobRequest_JobId = &sUCv1
+
+var DescribeEntitiesDetectionJobResponse = &sVfwG
+var DescribeEntitiesDetectionJobResponse_EntitiesDetectionJobProperties = &stRHW
+
+var DescribeEntityRecognizerRequest = &sT5xJ
+var DescribeEntityRecognizerRequest_EntityRecognizerArn = &sq4ug
+
+var DescribeEntityRecognizerResponse = &st27w
+var DescribeEntityRecognizerResponse_EntityRecognizerProperties = &sEb5A
+
+var DescribeEventsDetectionJobRequest = &s3SX7
+var DescribeEventsDetectionJobRequest_JobId = &s1ZAB
+
+var DescribeEventsDetectionJobResponse = &sO6xP
+var DescribeEventsDetectionJobResponse_EventsDetectionJobProperties = &sUsfL
+
+var DescribeFlywheelRequest = &sKvEI
+var DescribeFlywheelRequest_FlywheelArn = &stBrb
+
+var DescribeFlywheelIterationRequest = &srX0z
+var DescribeFlywheelIterationRequest_FlywheelArn = &saYLV
+var DescribeFlywheelIterationRequest_FlywheelIterationId = &sBSkb
+
+var DescribeFlywheelIterationResponse = &spZGT
+var DescribeFlywheelIterationResponse_FlywheelIterationProperties = &sO6DH
+
+var DescribeFlywheelResponse = &sHC2L
+var DescribeFlywheelResponse_FlywheelProperties = &sEzFH
+
+var DescribeKeyPhrasesDetectionJobRequest = &sYUOY
+var DescribeKeyPhrasesDetectionJobRequest_JobId = &simsC
+
+var DescribeKeyPhrasesDetectionJobResponse = &s5POr
+var DescribeKeyPhrasesDetectionJobResponse_KeyPhrasesDetectionJobProperties = &s8qPT
+
+var DescribePiiEntitiesDetectionJobRequest = &sHbQQ
+var DescribePiiEntitiesDetectionJobRequest_JobId = &s4NS9
+
+var DescribePiiEntitiesDetectionJobResponse = &seK2V
+var DescribePiiEntitiesDetectionJobResponse_PiiEntitiesDetectionJobProperties = &s4vNf
+
+var DescribeResourcePolicyRequest = &s9o0J
+var DescribeResourcePolicyRequest_ResourceArn = &sDH7S
+
+var DescribeResourcePolicyResponse = &sZtWV
+var DescribeResourcePolicyResponse_ResourcePolicy = &sCjmX
+var DescribeResourcePolicyResponse_CreationTime = &sgrg7
+var DescribeResourcePolicyResponse_LastModifiedTime = &snaiu
+var DescribeResourcePolicyResponse_PolicyRevisionId = &sz0US
+
+var DescribeSentimentDetectionJobRequest = &spStE
+var DescribeSentimentDetectionJobRequest_JobId = &sN3KQ
+
+var DescribeSentimentDetectionJobResponse = &sPh9x
+var DescribeSentimentDetectionJobResponse_SentimentDetectionJobProperties = &sE6vj
+
+var DescribeTargetedSentimentDetectionJobRequest = &sNLfI
+var DescribeTargetedSentimentDetectionJobRequest_JobId = &sU9SI
+
+var DescribeTargetedSentimentDetectionJobResponse = &sgRGi
+var DescribeTargetedSentimentDetectionJobResponse_TargetedSentimentDetectionJobProperties = &sdbFn
+
+var DescribeTopicsDetectionJobRequest = &s0omH
+var DescribeTopicsDetectionJobRequest_JobId = &sB2vm
+
+var DescribeTopicsDetectionJobResponse = &sIriS
+var DescribeTopicsDetectionJobResponse_TopicsDetectionJobProperties = &sg1uM
+
+var DetectDominantLanguageRequest = &sCU7q
+var DetectDominantLanguageRequest_Text = &sLcpg
+
+var DetectDominantLanguageResponse = &sXMmh
+var DetectDominantLanguageResponse_Languages = &shi6U
+
+var DetectEntitiesRequest = &szBde
+var DetectEntitiesRequest_Text = &se2kk
+var DetectEntitiesRequest_LanguageCode = &sU95h
+var DetectEntitiesRequest_EndpointArn = &sJkfX
+var DetectEntitiesRequest_Bytes = &sbdeP
+var DetectEntitiesRequest_DocumentReaderConfig = &sCajg
+
+var DetectEntitiesResponse = &szsHY
+var DetectEntitiesResponse_Entities = &sEITS
+var DetectEntitiesResponse_DocumentMetadata = &s8jia
+var DetectEntitiesResponse_DocumentType = &s9CGH
+var DetectEntitiesResponse_Blocks = &sYvxS
+var DetectEntitiesResponse_Errors = &sG97X
+
+var DetectKeyPhrasesRequest = &srbvt
+var DetectKeyPhrasesRequest_Text = &sVDjN
+var DetectKeyPhrasesRequest_LanguageCode = &sOc6G
+
+var DetectKeyPhrasesResponse = &s619y
+var DetectKeyPhrasesResponse_KeyPhrases = &sir9a
+
+var DetectPiiEntitiesRequest = &sdXtF
+var DetectPiiEntitiesRequest_Text = &sD0Zx
+var DetectPiiEntitiesRequest_LanguageCode = &sJFBy
+
+var DetectPiiEntitiesResponse = &ss6rD
+var DetectPiiEntitiesResponse_Entities = &sEbIg
+
+var DetectSentimentRequest = &s2RAI
+var DetectSentimentRequest_Text = &scPaj
+var DetectSentimentRequest_LanguageCode = &s8zv7
+
+var DetectSentimentResponse = &sb5ly
+var DetectSentimentResponse_Sentiment = &sz9L3
+var DetectSentimentResponse_SentimentScore = &sGzym
+
+var DetectSyntaxRequest = &sEUsa
+var DetectSyntaxRequest_Text = &sRAyO
+var DetectSyntaxRequest_LanguageCode = &s1TsB
+
+var DetectSyntaxResponse = &sk8C4
+var DetectSyntaxResponse_SyntaxTokens = &sJdY8
+
+var DetectTargetedSentimentRequest = &sctFm
+var DetectTargetedSentimentRequest_Text = &s1qhz
+var DetectTargetedSentimentRequest_LanguageCode = &su4qz
+
+var DetectTargetedSentimentResponse = &sm26M
+var DetectTargetedSentimentResponse_Entities = &s9tHR
+
+var DetectToxicContentRequest = &s9MuN
+var DetectToxicContentRequest_TextSegments = &s7xQz
+var DetectToxicContentRequest_LanguageCode = &sYpMt
+
+var DetectToxicContentResponse = &s7hj2
+var DetectToxicContentResponse_ResultList = &sz38W
+
+var ImportModelRequest = &sbd8C
+var ImportModelRequest_SourceModelArn = &szyrl
+var ImportModelRequest_ModelName = &s5SB8
+var ImportModelRequest_VersionName = &spO8v
+var ImportModelRequest_ModelKmsKeyId = &sacC9
+var ImportModelRequest_DataAccessRoleArn = &sI2NI
+var ImportModelRequest_Tags = &sAtJs
+
+var ImportModelResponse = &s1HyM
+var ImportModelResponse_ModelArn = &ssZtd
+
+var ListDatasetsRequest = &sZ32p
+var ListDatasetsRequest_FlywheelArn = &s2Akq
+var ListDatasetsRequest_Filter = &sdx34
+var ListDatasetsRequest_NextToken = &sTSf2
+var ListDatasetsRequest_MaxResults = &sw2SY
+
+var ListDatasetsResponse = &sZljo
+var ListDatasetsResponse_DatasetPropertiesList = &svVwU
+var ListDatasetsResponse_NextToken = &senpG
+
+var ListDocumentClassificationJobsRequest = &sAqkZ
+var ListDocumentClassificationJobsRequest_Filter = &s7npd
+var ListDocumentClassificationJobsRequest_NextToken = &s0RHY
+var ListDocumentClassificationJobsRequest_MaxResults = &sSXpc
+
+var ListDocumentClassificationJobsResponse = &stgNz
+var ListDocumentClassificationJobsResponse_DocumentClassificationJobPropertiesList = &sT3Tv
+var ListDocumentClassificationJobsResponse_NextToken = &sXYqz
+
+var ListDocumentClassifiersRequest = &s8Tty
+var ListDocumentClassifiersRequest_Filter = &sUCsJ
+var ListDocumentClassifiersRequest_NextToken = &sBqXG
+var ListDocumentClassifiersRequest_MaxResults = &suSxo
+
+var ListDocumentClassifiersResponse = &sE7rQ
+var ListDocumentClassifiersResponse_DocumentClassifierPropertiesList = &s346i
+var ListDocumentClassifiersResponse_NextToken = &s8gye
+
+var ListDocumentClassifierSummariesRequest = &sTnwx
+var ListDocumentClassifierSummariesRequest_NextToken = &sm6oD
+var ListDocumentClassifierSummariesRequest_MaxResults = &sk91T
+
+var ListDocumentClassifierSummariesResponse = &swKcw
+var ListDocumentClassifierSummariesResponse_DocumentClassifierSummariesList = &sYpN6
+var ListDocumentClassifierSummariesResponse_NextToken = &se9EG
+
+var ListDominantLanguageDetectionJobsRequest = &sQNKi
+var ListDominantLanguageDetectionJobsRequest_Filter = &sT6BU
+var ListDominantLanguageDetectionJobsRequest_NextToken = &sXl9Z
+var ListDominantLanguageDetectionJobsRequest_MaxResults = &siCut
+
+var ListDominantLanguageDetectionJobsResponse = &s7WQv
+var ListDominantLanguageDetectionJobsResponse_DominantLanguageDetectionJobPropertiesList = &sPSHM
+var ListDominantLanguageDetectionJobsResponse_NextToken = &sRrRc
+
+var ListEndpointsRequest = &sJWdM
+var ListEndpointsRequest_Filter = &sG5Xr
+var ListEndpointsRequest_NextToken = &shZSf
+var ListEndpointsRequest_MaxResults = &s4oA9
+
+var ListEndpointsResponse = &sOlNI
+var ListEndpointsResponse_EndpointPropertiesList = &scoL5
+var ListEndpointsResponse_NextToken = &so8yA
+
+var ListEntitiesDetectionJobsRequest = &sedcU
+var ListEntitiesDetectionJobsRequest_Filter = &sumwB
+var ListEntitiesDetectionJobsRequest_NextToken = &shWEb
+var ListEntitiesDetectionJobsRequest_MaxResults = &syH8F
+
+var ListEntitiesDetectionJobsResponse = &sSXum
+var ListEntitiesDetectionJobsResponse_EntitiesDetectionJobPropertiesList = &stxRN
+var ListEntitiesDetectionJobsResponse_NextToken = &sr2hU
+
+var ListEntityRecognizersRequest = &si4mD
+var ListEntityRecognizersRequest_Filter = &ssU4w
+var ListEntityRecognizersRequest_NextToken = &siWWL
+var ListEntityRecognizersRequest_MaxResults = &sBRSf
+
+var ListEntityRecognizersResponse = &sMUNz
+var ListEntityRecognizersResponse_EntityRecognizerPropertiesList = &sydCc
+var ListEntityRecognizersResponse_NextToken = &sEgnQ
+
+var ListEntityRecognizerSummariesRequest = &s6T6a
+var ListEntityRecognizerSummariesRequest_NextToken = &sKMRt
+var ListEntityRecognizerSummariesRequest_MaxResults = &sbZbv
+
+var ListEntityRecognizerSummariesResponse = &s84QS
+var ListEntityRecognizerSummariesResponse_EntityRecognizerSummariesList = &szJTq
+var ListEntityRecognizerSummariesResponse_NextToken = &sVzuh
+
+var ListEventsDetectionJobsRequest = &suTDJ
+var ListEventsDetectionJobsRequest_Filter = &sqKj1
+var ListEventsDetectionJobsRequest_NextToken = &sWB6j
+var ListEventsDetectionJobsRequest_MaxResults = &sGe2t
+
+var ListEventsDetectionJobsResponse = &scGwE
+var ListEventsDetectionJobsResponse_EventsDetectionJobPropertiesList = &saBfN
+var ListEventsDetectionJobsResponse_NextToken = &s1VB2
+
+var ListFlywheelIterationHistoryRequest = &sxXjV
+var ListFlywheelIterationHistoryRequest_FlywheelArn = &sRL9C
+var ListFlywheelIterationHistoryRequest_Filter = &sOORU
+var ListFlywheelIterationHistoryRequest_NextToken = &scoNJ
+var ListFlywheelIterationHistoryRequest_MaxResults = &s1tNK
+
+var ListFlywheelIterationHistoryResponse = &sf0lB
+var ListFlywheelIterationHistoryResponse_FlywheelIterationPropertiesList = &sJk93
+var ListFlywheelIterationHistoryResponse_NextToken = &sg638
+
+var ListFlywheelsRequest = &sqeVf
+var ListFlywheelsRequest_Filter = &sBqwn
+var ListFlywheelsRequest_NextToken = &skZtR
+var ListFlywheelsRequest_MaxResults = &s93OH
+
+var ListFlywheelsResponse = &s3hEA
+var ListFlywheelsResponse_FlywheelSummaryList = &s5VMx
+var ListFlywheelsResponse_NextToken = &sSPvn
+
+var ListKeyPhrasesDetectionJobsRequest = &scgJM
+var ListKeyPhrasesDetectionJobsRequest_Filter = &sUis2
+var ListKeyPhrasesDetectionJobsRequest_NextToken = &slJVt
+var ListKeyPhrasesDetectionJobsRequest_MaxResults = &st0Yr
+
+var ListKeyPhrasesDetectionJobsResponse = &sl8Z6
+var ListKeyPhrasesDetectionJobsResponse_KeyPhrasesDetectionJobPropertiesList = &sPOpm
+var ListKeyPhrasesDetectionJobsResponse_NextToken = &s5Udz
+
+var ListPiiEntitiesDetectionJobsRequest = &sWiuo
+var ListPiiEntitiesDetectionJobsRequest_Filter = &sGXn9
+var ListPiiEntitiesDetectionJobsRequest_NextToken = &syfgC
+var ListPiiEntitiesDetectionJobsRequest_MaxResults = &sDKEB
+
+var ListPiiEntitiesDetectionJobsResponse = &s1ti0
+var ListPiiEntitiesDetectionJobsResponse_PiiEntitiesDetectionJobPropertiesList = &sbBDr
+var ListPiiEntitiesDetectionJobsResponse_NextToken = &seJgg
+
+var ListSentimentDetectionJobsRequest = &s7jp9
+var ListSentimentDetectionJobsRequest_Filter = &s4dw5
+var ListSentimentDetectionJobsRequest_NextToken = &sYMzu
+var ListSentimentDetectionJobsRequest_MaxResults = &sDTy9
+
+var ListSentimentDetectionJobsResponse = &ssB03
+var ListSentimentDetectionJobsResponse_SentimentDetectionJobPropertiesList = &sGa2a
+var ListSentimentDetectionJobsResponse_NextToken = &svHAs
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_ResourceArn = &sghIT
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTargetedSentimentDetectionJobsRequest = &sEjFk
+var ListTargetedSentimentDetectionJobsRequest_Filter = &sNVUW
+var ListTargetedSentimentDetectionJobsRequest_NextToken = &swHyO
+var ListTargetedSentimentDetectionJobsRequest_MaxResults = &siUYL
+
+var ListTargetedSentimentDetectionJobsResponse = &sPE2Q
+var ListTargetedSentimentDetectionJobsResponse_TargetedSentimentDetectionJobPropertiesList = &sqQP1
+var ListTargetedSentimentDetectionJobsResponse_NextToken = &sxiiq
+
+var ListTopicsDetectionJobsRequest = &sX7pg
+var ListTopicsDetectionJobsRequest_Filter = &s5dzo
+var ListTopicsDetectionJobsRequest_NextToken = &sRiTG
+var ListTopicsDetectionJobsRequest_MaxResults = &srina
+
+var ListTopicsDetectionJobsResponse = &shBg3
+var ListTopicsDetectionJobsResponse_TopicsDetectionJobPropertiesList = &saq4A
+var ListTopicsDetectionJobsResponse_NextToken = &sOzpd
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_ResourcePolicy = &s8w9t
+var PutResourcePolicyRequest_PolicyRevisionId = &s5wSH
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_PolicyRevisionId = &sYstL
+
+var StartDocumentClassificationJobRequest = &seBgt
+var StartDocumentClassificationJobRequest_JobName = &sDlLk
+var StartDocumentClassificationJobRequest_DocumentClassifierArn = &sGMuX
+var StartDocumentClassificationJobRequest_InputDataConfig = &sqlqk
+var StartDocumentClassificationJobRequest_OutputDataConfig = &s2kqN
+var StartDocumentClassificationJobRequest_DataAccessRoleArn = &sz9oP
+var StartDocumentClassificationJobRequest_ClientRequestToken = &st4TK
+var StartDocumentClassificationJobRequest_VolumeKmsKeyId = &sPMaC
+var StartDocumentClassificationJobRequest_VpcConfig = &swwWd
+var StartDocumentClassificationJobRequest_Tags = &sNbPz
+var StartDocumentClassificationJobRequest_FlywheelArn = &sM01I
+
+var StartDocumentClassificationJobResponse = &sjJ6o
+var StartDocumentClassificationJobResponse_JobId = &s2w8t
+var StartDocumentClassificationJobResponse_JobArn = &sFPfO
+var StartDocumentClassificationJobResponse_JobStatus = &sDqIV
+var StartDocumentClassificationJobResponse_DocumentClassifierArn = &sj4el
+
+var StartDominantLanguageDetectionJobRequest = &spvhB
+var StartDominantLanguageDetectionJobRequest_InputDataConfig = &sDqAq
+var StartDominantLanguageDetectionJobRequest_OutputDataConfig = &sX0L2
+var StartDominantLanguageDetectionJobRequest_DataAccessRoleArn = &sM9F1
+var StartDominantLanguageDetectionJobRequest_JobName = &sKssU
+var StartDominantLanguageDetectionJobRequest_ClientRequestToken = &sIYdn
+var StartDominantLanguageDetectionJobRequest_VolumeKmsKeyId = &sDv2N
+var StartDominantLanguageDetectionJobRequest_VpcConfig = &sboTH
+var StartDominantLanguageDetectionJobRequest_Tags = &sL3Pb
+
+var StartDominantLanguageDetectionJobResponse = &sksNE
+var StartDominantLanguageDetectionJobResponse_JobId = &s4eeH
+var StartDominantLanguageDetectionJobResponse_JobArn = &se2KY
+var StartDominantLanguageDetectionJobResponse_JobStatus = &sWtoa
+
+var StartEntitiesDetectionJobRequest = &s2Bhh
+var StartEntitiesDetectionJobRequest_InputDataConfig = &sdbOM
+var StartEntitiesDetectionJobRequest_OutputDataConfig = &sGRB9
+var StartEntitiesDetectionJobRequest_DataAccessRoleArn = &sibfX
+var StartEntitiesDetectionJobRequest_JobName = &szPVM
+var StartEntitiesDetectionJobRequest_EntityRecognizerArn = &sgEhR
+var StartEntitiesDetectionJobRequest_LanguageCode = &sEh7t
+var StartEntitiesDetectionJobRequest_ClientRequestToken = &srfEv
+var StartEntitiesDetectionJobRequest_VolumeKmsKeyId = &sXutG
+var StartEntitiesDetectionJobRequest_VpcConfig = &s2U7P
+var StartEntitiesDetectionJobRequest_Tags = &sRlQI
+var StartEntitiesDetectionJobRequest_FlywheelArn = &swsQ3
+
+var StartEntitiesDetectionJobResponse = &sWRoE
+var StartEntitiesDetectionJobResponse_JobId = &sj9Nv
+var StartEntitiesDetectionJobResponse_JobArn = &sbgIq
+var StartEntitiesDetectionJobResponse_JobStatus = &swvBo
+var StartEntitiesDetectionJobResponse_EntityRecognizerArn = &sRfVA
+
+var StartEventsDetectionJobRequest = &s0oNQ
+var StartEventsDetectionJobRequest_InputDataConfig = &sqraR
+var StartEventsDetectionJobRequest_OutputDataConfig = &stEqS
+var StartEventsDetectionJobRequest_DataAccessRoleArn = &sh863
+var StartEventsDetectionJobRequest_JobName = &shWhO
+var StartEventsDetectionJobRequest_LanguageCode = &sFoHO
+var StartEventsDetectionJobRequest_ClientRequestToken = &sKvDM
+var StartEventsDetectionJobRequest_TargetEventTypes = &sSSJf
+var StartEventsDetectionJobRequest_Tags = &soaeX
+
+var StartEventsDetectionJobResponse = &sHL3h
+var StartEventsDetectionJobResponse_JobId = &sM1Sm
+var StartEventsDetectionJobResponse_JobArn = &sYMrh
+var StartEventsDetectionJobResponse_JobStatus = &s2UPz
+
+var StartFlywheelIterationRequest = &s5IM7
+var StartFlywheelIterationRequest_FlywheelArn = &s94TY
+var StartFlywheelIterationRequest_ClientRequestToken = &sPrEb
+
+var StartFlywheelIterationResponse = &sYekJ
+var StartFlywheelIterationResponse_FlywheelArn = &s5vnF
+var StartFlywheelIterationResponse_FlywheelIterationId = &s6DvJ
+
+var StartKeyPhrasesDetectionJobRequest = &sxvWp
+var StartKeyPhrasesDetectionJobRequest_InputDataConfig = &sjDw8
+var StartKeyPhrasesDetectionJobRequest_OutputDataConfig = &sOtdm
+var StartKeyPhrasesDetectionJobRequest_DataAccessRoleArn = &sYPld
+var StartKeyPhrasesDetectionJobRequest_JobName = &spIbU
+var StartKeyPhrasesDetectionJobRequest_LanguageCode = &sJlcN
+var StartKeyPhrasesDetectionJobRequest_ClientRequestToken = &sP5J1
+var StartKeyPhrasesDetectionJobRequest_VolumeKmsKeyId = &sL3tg
+var StartKeyPhrasesDetectionJobRequest_VpcConfig = &sBkYn
+var StartKeyPhrasesDetectionJobRequest_Tags = &sXuQe
+
+var StartKeyPhrasesDetectionJobResponse = &srWm4
+var StartKeyPhrasesDetectionJobResponse_JobId = &sPBZa
+var StartKeyPhrasesDetectionJobResponse_JobArn = &sv5Tk
+var StartKeyPhrasesDetectionJobResponse_JobStatus = &siHtV
+
+var StartPiiEntitiesDetectionJobRequest = &sh1tx
+var StartPiiEntitiesDetectionJobRequest_InputDataConfig = &swXBC
+var StartPiiEntitiesDetectionJobRequest_OutputDataConfig = &steR5
+var StartPiiEntitiesDetectionJobRequest_Mode = &sHP2l
+var StartPiiEntitiesDetectionJobRequest_RedactionConfig = &s9TQ3
+var StartPiiEntitiesDetectionJobRequest_DataAccessRoleArn = &sqFkj
+var StartPiiEntitiesDetectionJobRequest_JobName = &sAo6u
+var StartPiiEntitiesDetectionJobRequest_LanguageCode = &sIcNq
+var StartPiiEntitiesDetectionJobRequest_ClientRequestToken = &sJ76O
+var StartPiiEntitiesDetectionJobRequest_Tags = &sPSqv
+
+var StartPiiEntitiesDetectionJobResponse = &snMor
+var StartPiiEntitiesDetectionJobResponse_JobId = &s5TO8
+var StartPiiEntitiesDetectionJobResponse_JobArn = &shHpm
+var StartPiiEntitiesDetectionJobResponse_JobStatus = &s95eb
+
+var StartSentimentDetectionJobRequest = &sRr5y
+var StartSentimentDetectionJobRequest_InputDataConfig = &szz3A
+var StartSentimentDetectionJobRequest_OutputDataConfig = &sPULv
+var StartSentimentDetectionJobRequest_DataAccessRoleArn = &srmmV
+var StartSentimentDetectionJobRequest_JobName = &snV6G
+var StartSentimentDetectionJobRequest_LanguageCode = &sGbAn
+var StartSentimentDetectionJobRequest_ClientRequestToken = &s1YlG
+var StartSentimentDetectionJobRequest_VolumeKmsKeyId = &slsoO
+var StartSentimentDetectionJobRequest_VpcConfig = &sU2sU
+var StartSentimentDetectionJobRequest_Tags = &sMFvJ
+
+var StartSentimentDetectionJobResponse = &sGsSM
+var StartSentimentDetectionJobResponse_JobId = &sAwLU
+var StartSentimentDetectionJobResponse_JobArn = &sAfpH
+var StartSentimentDetectionJobResponse_JobStatus = &sy7CC
+
+var StartTargetedSentimentDetectionJobRequest = &svO4a
+var StartTargetedSentimentDetectionJobRequest_InputDataConfig = &s44Q9
+var StartTargetedSentimentDetectionJobRequest_OutputDataConfig = &sWYa0
+var StartTargetedSentimentDetectionJobRequest_DataAccessRoleArn = &sMm1b
+var StartTargetedSentimentDetectionJobRequest_JobName = &sEdug
+var StartTargetedSentimentDetectionJobRequest_LanguageCode = &s6uLx
+var StartTargetedSentimentDetectionJobRequest_ClientRequestToken = &sC6P1
+var StartTargetedSentimentDetectionJobRequest_VolumeKmsKeyId = &sYgMS
+var StartTargetedSentimentDetectionJobRequest_VpcConfig = &sb1JY
+var StartTargetedSentimentDetectionJobRequest_Tags = &sAaR6
+
+var StartTargetedSentimentDetectionJobResponse = &sylns
+var StartTargetedSentimentDetectionJobResponse_JobId = &smKDD
+var StartTargetedSentimentDetectionJobResponse_JobArn = &snDJG
+var StartTargetedSentimentDetectionJobResponse_JobStatus = &s0U63
+
+var StartTopicsDetectionJobRequest = &sUVHW
+var StartTopicsDetectionJobRequest_InputDataConfig = &sLETi
+var StartTopicsDetectionJobRequest_OutputDataConfig = &sduPU
+var StartTopicsDetectionJobRequest_DataAccessRoleArn = &s1iwF
+var StartTopicsDetectionJobRequest_JobName = &sX5wZ
+var StartTopicsDetectionJobRequest_NumberOfTopics = &szDXw
+var StartTopicsDetectionJobRequest_ClientRequestToken = &sGeY9
+var StartTopicsDetectionJobRequest_VolumeKmsKeyId = &sDkzV
+var StartTopicsDetectionJobRequest_VpcConfig = &swnnE
+var StartTopicsDetectionJobRequest_Tags = &sAubK
+
+var StartTopicsDetectionJobResponse = &sYgxi
+var StartTopicsDetectionJobResponse_JobId = &sY71P
+var StartTopicsDetectionJobResponse_JobArn = &s7TPu
+var StartTopicsDetectionJobResponse_JobStatus = &sOvcN
+
+var StopDominantLanguageDetectionJobRequest = &sJQtr
+var StopDominantLanguageDetectionJobRequest_JobId = &shOFh
+
+var StopDominantLanguageDetectionJobResponse = &sjfcb
+var StopDominantLanguageDetectionJobResponse_JobId = &sbNom
+var StopDominantLanguageDetectionJobResponse_JobStatus = &sH7Zm
+
+var StopEntitiesDetectionJobRequest = &sXuhm
+var StopEntitiesDetectionJobRequest_JobId = &s9zjc
+
+var StopEntitiesDetectionJobResponse = &syF7Q
+var StopEntitiesDetectionJobResponse_JobId = &smus8
+var StopEntitiesDetectionJobResponse_JobStatus = &s3w1I
+
+var StopEventsDetectionJobRequest = &sWL8D
+var StopEventsDetectionJobRequest_JobId = &soqxl
+
+var StopEventsDetectionJobResponse = &smN6r
+var StopEventsDetectionJobResponse_JobId = &sAMvP
+var StopEventsDetectionJobResponse_JobStatus = &s0t1b
+
+var StopKeyPhrasesDetectionJobRequest = &sPVGC
+var StopKeyPhrasesDetectionJobRequest_JobId = &sBR55
+
+var StopKeyPhrasesDetectionJobResponse = &sis8h
+var StopKeyPhrasesDetectionJobResponse_JobId = &spDr3
+var StopKeyPhrasesDetectionJobResponse_JobStatus = &smo0N
+
+var StopPiiEntitiesDetectionJobRequest = &sYSaw
+var StopPiiEntitiesDetectionJobRequest_JobId = &sLuI0
+
+var StopPiiEntitiesDetectionJobResponse = &sMBAd
+var StopPiiEntitiesDetectionJobResponse_JobId = &stLYM
+var StopPiiEntitiesDetectionJobResponse_JobStatus = &s8XRp
+
+var StopSentimentDetectionJobRequest = &s1Rju
+var StopSentimentDetectionJobRequest_JobId = &somd1
+
+var StopSentimentDetectionJobResponse = &si3sJ
+var StopSentimentDetectionJobResponse_JobId = &sgNA5
+var StopSentimentDetectionJobResponse_JobStatus = &swOtE
+
+var StopTargetedSentimentDetectionJobRequest = &s8HP2
+var StopTargetedSentimentDetectionJobRequest_JobId = &szEk6
+
+var StopTargetedSentimentDetectionJobResponse = &sVwod
+var StopTargetedSentimentDetectionJobResponse_JobId = &sNRBA
+var StopTargetedSentimentDetectionJobResponse_JobStatus = &sO6tf
+
+var StopTrainingDocumentClassifierRequest = &sOgVd
+var StopTrainingDocumentClassifierRequest_DocumentClassifierArn = &sVswQ
+
+var StopTrainingDocumentClassifierResponse = &sAVHN
+
+var StopTrainingEntityRecognizerRequest = &sQQcY
+var StopTrainingEntityRecognizerRequest_EntityRecognizerArn = &svUXL
+
+var StopTrainingEntityRecognizerResponse = &sw9by
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateEndpointRequest = &scbim
+var UpdateEndpointRequest_EndpointArn = &sLojC
+var UpdateEndpointRequest_DesiredModelArn = &sy7U8
+var UpdateEndpointRequest_DesiredInferenceUnits = &s9e0t
+var UpdateEndpointRequest_DesiredDataAccessRoleArn = &sQrvG
+var UpdateEndpointRequest_FlywheelArn = &sQqRw
+
+var UpdateEndpointResponse = &sLgfa
+var UpdateEndpointResponse_DesiredModelArn = &sys2f
+
+var UpdateFlywheelRequest = &sBzTN
+var UpdateFlywheelRequest_FlywheelArn = &sLddY
+var UpdateFlywheelRequest_ActiveModelArn = &s9wLh
+var UpdateFlywheelRequest_DataAccessRoleArn = &s9AQD
+var UpdateFlywheelRequest_DataSecurityConfig = &sxmhL
+
+var UpdateFlywheelResponse = &sRyjP
+var UpdateFlywheelResponse_FlywheelProperties = &sa2Is
+
+var Comprehend_20171127 = &smithy.ServiceSchema{Schema: &smzMy, Version: "2017-11-27"}

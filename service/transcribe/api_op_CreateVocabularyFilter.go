@@ -87,7 +87,7 @@ type CreateVocabularyFilterInput struct {
 
 	// Specifies the encryption configuration for your custom vocabulary filter. Your
 	// vocabulary filter artifacts are encrypted with the specified KMS key or with an
-	// AWS-owned key if a key is not supplied.
+	// Amazon Web Services owned key if a key is not supplied.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	// Adds one or more custom tags, each in the form of a key:value pair, to a new
@@ -145,14 +145,18 @@ func (v *CreateVocabularyFilterInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.LanguageCode != "" {
 		s.WriteString(schemas.CreateVocabularyFilterRequest_LanguageCode, string(v.LanguageCode))
 	}
-	serializeTagList(s, schemas.CreateVocabularyFilterRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateVocabularyFilterRequest_Tags, v.Tags)
+	}
 	if v.VocabularyFilterFileUri != nil {
 		s.WriteString(schemas.CreateVocabularyFilterRequest_VocabularyFilterFileUri, *v.VocabularyFilterFileUri)
 	}
 	if v.VocabularyFilterName != nil {
 		s.WriteString(schemas.CreateVocabularyFilterRequest_VocabularyFilterName, *v.VocabularyFilterName)
 	}
-	serializeWords(s, schemas.CreateVocabularyFilterRequest_Words, v.Words)
+	if v.Words != nil {
+		serializeWords(s, schemas.CreateVocabularyFilterRequest_Words, v.Words)
+	}
 }
 
 type CreateVocabularyFilterOutput struct {
@@ -227,6 +231,9 @@ func (c *Client) addOperationCreateVocabularyFilterMiddlewares(stack *middleware
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

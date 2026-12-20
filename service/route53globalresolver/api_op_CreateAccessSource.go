@@ -5,7 +5,9 @@ package route53globalresolver
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53globalresolver/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -36,12 +38,6 @@ func (c *Client) CreateAccessSource(ctx context.Context, params *CreateAccessSou
 
 type CreateAccessSourceInput struct {
 
-	// The IP address or CIDR range that is allowed to send DNS queries to the Route
-	// 53 Global Resolver.
-	//
-	// This member is required.
-	Cidr *string
-
 	// The ID of the DNS view to associate with this access source.
 	//
 	// This member is required.
@@ -53,20 +49,67 @@ type CreateAccessSourceInput struct {
 	// This member is required.
 	Protocol types.DnsProtocol
 
+	// The IP address or CIDR range that is allowed to send DNS queries to the Route
+	// 53 Global Resolver.
+	Cidr *string
+
 	// A unique string that identifies the request and ensures idempotency.
 	ClientToken *string
 
-	// The IP address type for this access source. Valid values are IPv4 and IPv6 (if
-	// the Route 53 Global Resolver supports dual-stack).
+	// The ID of the core network endpoint to associate with this access source.
+	CoreNetworkEndpointId *string
+
+	// The IP address type for this access source. Valid values are IPV4, IPV6, and
+	// NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults
+	// to NONE.
 	IpAddressType types.IpAddressType
 
 	// A descriptive name for the access source.
 	Name *string
 
+	// The name of the segment to associate with this access source.
+	Segment *string
+
 	// Tags to associate with the access source.
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateAccessSourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccessSourceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccessSourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cidr != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_cidr, *v.Cidr)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_clientToken, *v.ClientToken)
+	}
+	if v.CoreNetworkEndpointId != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_coreNetworkEndpointId, *v.CoreNetworkEndpointId)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_dnsViewId, *v.DnsViewId)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateAccessSourceInput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateAccessSourceInput_protocol, string(v.Protocol))
+	}
+	if v.Segment != nil {
+		s.WriteString(schemas.CreateAccessSourceInput_segment, *v.Segment)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateAccessSourceInput_tags, v.Tags)
+	}
 }
 
 type CreateAccessSourceOutput struct {
@@ -75,12 +118,6 @@ type CreateAccessSourceOutput struct {
 	//
 	// This member is required.
 	Arn *string
-
-	// The IP address or CIDR range that is allowed to send DNS queries to the Route
-	// 53 Global Resolver.
-	//
-	// This member is required.
-	Cidr *string
 
 	// The date and time when the access source was created.
 	//
@@ -97,11 +134,6 @@ type CreateAccessSourceOutput struct {
 	// This member is required.
 	Id *string
 
-	// The IP address type for this access source (IPv4 or IPv6).
-	//
-	// This member is required.
-	IpAddressType types.IpAddressType
-
 	// The DNS protocol that is permitted for this access source (Do53, DoT, or DoH).
 	//
 	// This member is required.
@@ -117,8 +149,22 @@ type CreateAccessSourceOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The IP address or CIDR range that is allowed to send DNS queries to the Route
+	// 53 Global Resolver.
+	Cidr *string
+
+	// The ID of the core network endpoint associated with this access source.
+	CoreNetworkEndpointId *string
+
+	// The IP address type for this access source. Valid values are IPV4, IPV6, and
+	// NONE.
+	IpAddressType types.IpAddressType
+
 	// The descriptive name of the access source.
 	Name *string
+
+	// The name of the segment associated with this access source.
+	Segment *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -126,13 +172,110 @@ type CreateAccessSourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAccessSourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccessSourceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccessSourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_arn, *v.Arn)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_cidr, *v.Cidr)
+	}
+	if v.CoreNetworkEndpointId != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_coreNetworkEndpointId, *v.CoreNetworkEndpointId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.CreateAccessSourceOutput_createdAt, *v.CreatedAt)
+	}
+	if v.DnsViewId != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_dnsViewId, *v.DnsViewId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CreateAccessSourceOutput_ipAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_name, *v.Name)
+	}
+	if v.Protocol != "" {
+		s.WriteString(schemas.CreateAccessSourceOutput_protocol, string(v.Protocol))
+	}
+	if v.Segment != nil {
+		s.WriteString(schemas.CreateAccessSourceOutput_segment, *v.Segment)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CreateAccessSourceOutput_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.CreateAccessSourceOutput_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *CreateAccessSourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAccessSourceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAccessSourceOutput_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_arn, v.Arn)
+		case schemas.CreateAccessSourceOutput_cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_cidr, v.Cidr)
+		case schemas.CreateAccessSourceOutput_coreNetworkEndpointId:
+			v.CoreNetworkEndpointId = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_coreNetworkEndpointId, v.CoreNetworkEndpointId)
+		case schemas.CreateAccessSourceOutput_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAccessSourceOutput_createdAt, v.CreatedAt)
+		case schemas.CreateAccessSourceOutput_dnsViewId:
+			v.DnsViewId = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_dnsViewId, v.DnsViewId)
+		case schemas.CreateAccessSourceOutput_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_id, v.Id)
+		case schemas.CreateAccessSourceOutput_ipAddressType:
+			var ev string
+			if err := d.ReadString(schemas.CreateAccessSourceOutput_ipAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = types.IpAddressType(ev)
+			return nil
+		case schemas.CreateAccessSourceOutput_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_name, v.Name)
+		case schemas.CreateAccessSourceOutput_protocol:
+			var ev string
+			if err := d.ReadString(schemas.CreateAccessSourceOutput_protocol, &ev); err != nil {
+				return err
+			}
+			v.Protocol = types.DnsProtocol(ev)
+			return nil
+		case schemas.CreateAccessSourceOutput_segment:
+			v.Segment = new(string)
+			return d.ReadString(schemas.CreateAccessSourceOutput_segment, v.Segment)
+		case schemas.CreateAccessSourceOutput_status:
+			var ev string
+			if err := d.ReadString(schemas.CreateAccessSourceOutput_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.CRResourceStatus(ev)
+			return nil
+		case schemas.CreateAccessSourceOutput_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CreateAccessSourceOutput_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAccessSourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateAccessSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccessSource, schemas.CreateAccessSourceInput, schemas.CreateAccessSourceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateAccessSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccessSource, schemas.CreateAccessSourceInput, schemas.CreateAccessSourceOutput), output: &CreateAccessSourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

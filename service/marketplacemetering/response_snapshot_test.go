@@ -116,9 +116,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 					CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 					Dimension:          ptr.String("__Dimension__"),
 					Quantity:           ptr.Int32(1),
+					QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 					UsageAllocations: []types.UsageAllocation{
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -131,7 +133,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 							},
 						},
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -156,9 +159,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 					CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 					Dimension:          ptr.String("__Dimension__"),
 					Quantity:           ptr.Int32(1),
+					QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 					UsageAllocations: []types.UsageAllocation{
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -171,7 +176,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 							},
 						},
 						{
-							AllocatedUsageQuantity: ptr.Int32(1),
+							AllocatedUsageQuantity:          ptr.Int32(1),
+							AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 							Tags: []types.Tag{
 								{
 									Key:   ptr.String("__Key__"),
@@ -197,9 +203,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -212,7 +220,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -233,9 +242,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -248,7 +259,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -281,9 +293,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -296,7 +310,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -317,9 +332,11 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -332,7 +349,8 @@ func TestCheckResponseSnapshot_BatchMeterUsage(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -372,14 +390,16 @@ func TestCheckResponseSnapshot_MeterUsage(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.MeterUsage(context.Background(), &MeterUsageInput{
-		ProductCode:    ptr.String("__ProductCode__"),
-		Timestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UsageDimension: ptr.String("__UsageDimension__"),
-		UsageQuantity:  ptr.Int32(1),
-		DryRun:         ptr.Bool(true),
+		ProductCode:            ptr.String("__ProductCode__"),
+		Timestamp:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UsageDimension:         ptr.String("__UsageDimension__"),
+		UsageQuantity:          ptr.Int32(1),
+		UsageQuantityAsDecimal: ptr.String("__UsageQuantityAsDecimal__"),
+		DryRun:                 ptr.Bool(true),
 		UsageAllocations: []types.UsageAllocation{
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -392,7 +412,8 @@ func TestCheckResponseSnapshot_MeterUsage(t *testing.T) {
 				},
 			},
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -447,6 +468,9 @@ func TestCheckResponseSnapshot_ResolveCustomer(t *testing.T) {
 		ProductCode:          ptr.String("__ProductCode__"),
 		CustomerAWSAccountId: ptr.String("__CustomerAWSAccountId__"),
 		LicenseArn:           ptr.String("__LicenseArn__"),
+		Metadata: &types.Metadata{
+			AgreementId: ptr.String("__AgreementId__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ResolveCustomer.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -480,14 +504,16 @@ func TestCheckResponseSnapshot_Error_CustomerNotEntitledException(t *testing.T) 
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.MeterUsage(context.Background(), &MeterUsageInput{
-		ProductCode:    ptr.String("__ProductCode__"),
-		Timestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UsageDimension: ptr.String("__UsageDimension__"),
-		UsageQuantity:  ptr.Int32(1),
-		DryRun:         ptr.Bool(true),
+		ProductCode:            ptr.String("__ProductCode__"),
+		Timestamp:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UsageDimension:         ptr.String("__UsageDimension__"),
+		UsageQuantity:          ptr.Int32(1),
+		UsageQuantityAsDecimal: ptr.String("__UsageQuantityAsDecimal__"),
+		DryRun:                 ptr.Bool(true),
 		UsageAllocations: []types.UsageAllocation{
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -500,7 +526,8 @@ func TestCheckResponseSnapshot_Error_CustomerNotEntitledException(t *testing.T) 
 				},
 			},
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -546,9 +573,11 @@ func TestCheckResponseSnapshot_Error_DisabledApiException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -561,7 +590,8 @@ func TestCheckResponseSnapshot_Error_DisabledApiException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -582,9 +612,11 @@ func TestCheckResponseSnapshot_Error_DisabledApiException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -597,7 +629,8 @@ func TestCheckResponseSnapshot_Error_DisabledApiException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -641,14 +674,16 @@ func TestCheckResponseSnapshot_Error_DuplicateRequestException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.MeterUsage(context.Background(), &MeterUsageInput{
-		ProductCode:    ptr.String("__ProductCode__"),
-		Timestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UsageDimension: ptr.String("__UsageDimension__"),
-		UsageQuantity:  ptr.Int32(1),
-		DryRun:         ptr.Bool(true),
+		ProductCode:            ptr.String("__ProductCode__"),
+		Timestamp:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UsageDimension:         ptr.String("__UsageDimension__"),
+		UsageQuantity:          ptr.Int32(1),
+		UsageQuantityAsDecimal: ptr.String("__UsageQuantityAsDecimal__"),
+		DryRun:                 ptr.Bool(true),
 		UsageAllocations: []types.UsageAllocation{
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -661,7 +696,8 @@ func TestCheckResponseSnapshot_Error_DuplicateRequestException(t *testing.T) {
 				},
 			},
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -728,14 +764,16 @@ func TestCheckResponseSnapshot_Error_IdempotencyConflictException(t *testing.T) 
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.MeterUsage(context.Background(), &MeterUsageInput{
-		ProductCode:    ptr.String("__ProductCode__"),
-		Timestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UsageDimension: ptr.String("__UsageDimension__"),
-		UsageQuantity:  ptr.Int32(1),
-		DryRun:         ptr.Bool(true),
+		ProductCode:            ptr.String("__ProductCode__"),
+		Timestamp:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UsageDimension:         ptr.String("__UsageDimension__"),
+		UsageQuantity:          ptr.Int32(1),
+		UsageQuantityAsDecimal: ptr.String("__UsageQuantityAsDecimal__"),
+		DryRun:                 ptr.Bool(true),
 		UsageAllocations: []types.UsageAllocation{
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -748,7 +786,8 @@ func TestCheckResponseSnapshot_Error_IdempotencyConflictException(t *testing.T) 
 				},
 			},
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -794,9 +833,11 @@ func TestCheckResponseSnapshot_Error_InternalServiceErrorException(t *testing.T)
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -809,7 +850,8 @@ func TestCheckResponseSnapshot_Error_InternalServiceErrorException(t *testing.T)
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -830,9 +872,11 @@ func TestCheckResponseSnapshot_Error_InternalServiceErrorException(t *testing.T)
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -845,7 +889,8 @@ func TestCheckResponseSnapshot_Error_InternalServiceErrorException(t *testing.T)
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -895,9 +940,11 @@ func TestCheckResponseSnapshot_Error_InvalidCustomerIdentifierException(t *testi
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -910,7 +957,8 @@ func TestCheckResponseSnapshot_Error_InvalidCustomerIdentifierException(t *testi
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -931,9 +979,11 @@ func TestCheckResponseSnapshot_Error_InvalidCustomerIdentifierException(t *testi
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -946,7 +996,8 @@ func TestCheckResponseSnapshot_Error_InvalidCustomerIdentifierException(t *testi
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -990,14 +1041,16 @@ func TestCheckResponseSnapshot_Error_InvalidEndpointRegionException(t *testing.T
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.MeterUsage(context.Background(), &MeterUsageInput{
-		ProductCode:    ptr.String("__ProductCode__"),
-		Timestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UsageDimension: ptr.String("__UsageDimension__"),
-		UsageQuantity:  ptr.Int32(1),
-		DryRun:         ptr.Bool(true),
+		ProductCode:            ptr.String("__ProductCode__"),
+		Timestamp:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UsageDimension:         ptr.String("__UsageDimension__"),
+		UsageQuantity:          ptr.Int32(1),
+		UsageQuantityAsDecimal: ptr.String("__UsageQuantityAsDecimal__"),
+		DryRun:                 ptr.Bool(true),
 		UsageAllocations: []types.UsageAllocation{
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -1010,7 +1063,8 @@ func TestCheckResponseSnapshot_Error_InvalidEndpointRegionException(t *testing.T
 				},
 			},
 			{
-				AllocatedUsageQuantity: ptr.Int32(1),
+				AllocatedUsageQuantity:          ptr.Int32(1),
+				AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -1056,9 +1110,11 @@ func TestCheckResponseSnapshot_Error_InvalidLicenseException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1071,7 +1127,8 @@ func TestCheckResponseSnapshot_Error_InvalidLicenseException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1092,9 +1149,11 @@ func TestCheckResponseSnapshot_Error_InvalidLicenseException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1107,7 +1166,8 @@ func TestCheckResponseSnapshot_Error_InvalidLicenseException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1157,9 +1217,11 @@ func TestCheckResponseSnapshot_Error_InvalidProductCodeException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1172,7 +1234,8 @@ func TestCheckResponseSnapshot_Error_InvalidProductCodeException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1193,9 +1256,11 @@ func TestCheckResponseSnapshot_Error_InvalidProductCodeException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1208,7 +1273,8 @@ func TestCheckResponseSnapshot_Error_InvalidProductCodeException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1316,9 +1382,11 @@ func TestCheckResponseSnapshot_Error_InvalidTagException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1331,7 +1399,8 @@ func TestCheckResponseSnapshot_Error_InvalidTagException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1352,9 +1421,11 @@ func TestCheckResponseSnapshot_Error_InvalidTagException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1367,7 +1438,8 @@ func TestCheckResponseSnapshot_Error_InvalidTagException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1444,9 +1516,11 @@ func TestCheckResponseSnapshot_Error_InvalidUsageAllocationsException(t *testing
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1459,7 +1533,8 @@ func TestCheckResponseSnapshot_Error_InvalidUsageAllocationsException(t *testing
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1480,9 +1555,11 @@ func TestCheckResponseSnapshot_Error_InvalidUsageAllocationsException(t *testing
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1495,7 +1572,8 @@ func TestCheckResponseSnapshot_Error_InvalidUsageAllocationsException(t *testing
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1545,9 +1623,11 @@ func TestCheckResponseSnapshot_Error_InvalidUsageDimensionException(t *testing.T
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1560,7 +1640,8 @@ func TestCheckResponseSnapshot_Error_InvalidUsageDimensionException(t *testing.T
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1581,9 +1662,11 @@ func TestCheckResponseSnapshot_Error_InvalidUsageDimensionException(t *testing.T
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1596,7 +1679,8 @@ func TestCheckResponseSnapshot_Error_InvalidUsageDimensionException(t *testing.T
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1675,9 +1759,11 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1690,7 +1776,8 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1711,9 +1798,11 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1726,7 +1815,8 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1776,9 +1866,11 @@ func TestCheckResponseSnapshot_Error_TimestampOutOfBoundsException(t *testing.T)
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1791,7 +1883,8 @@ func TestCheckResponseSnapshot_Error_TimestampOutOfBoundsException(t *testing.T)
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1812,9 +1905,11 @@ func TestCheckResponseSnapshot_Error_TimestampOutOfBoundsException(t *testing.T)
 				CustomerIdentifier: ptr.String("__CustomerIdentifier__"),
 				Dimension:          ptr.String("__Dimension__"),
 				Quantity:           ptr.Int32(1),
+				QuantityAsDecimal:  ptr.String("__QuantityAsDecimal__"),
 				UsageAllocations: []types.UsageAllocation{
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),
@@ -1827,7 +1922,8 @@ func TestCheckResponseSnapshot_Error_TimestampOutOfBoundsException(t *testing.T)
 						},
 					},
 					{
-						AllocatedUsageQuantity: ptr.Int32(1),
+						AllocatedUsageQuantity:          ptr.Int32(1),
+						AllocatedUsageQuantityAsDecimal: ptr.String("__AllocatedUsageQuantityAsDecimal__"),
 						Tags: []types.Tag{
 							{
 								Key:   ptr.String("__Key__"),

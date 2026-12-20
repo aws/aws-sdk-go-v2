@@ -11,8 +11,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists all of the environments that can produce connections that will land in
-// the called AWS region.
+// Provides the list of all Environment objects known to the service.
+//
+// When creating a Connection, the selected Environment is used to determine the partner and location
+// the resulting connectivity provides access to.
 func (c *Client) ListEnvironments(ctx context.Context, params *ListEnvironmentsInput, optFns ...func(*Options)) (*ListEnvironmentsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentsInput{}
@@ -63,7 +65,9 @@ func (v *ListEnvironmentsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEnvironmentsRequest_nextToken, *v.NextToken)
 	}
-	serializeProvider(s, schemas.ListEnvironmentsRequest_provider, v.Provider)
+	if v.Provider != nil {
+		serializeProvider(s, schemas.ListEnvironmentsRequest_provider, v.Provider)
+	}
 }
 
 type ListEnvironmentsOutput struct {
@@ -90,7 +94,9 @@ func (v *ListEnvironmentsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListEnvironmentsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEnvironmentList(s, schemas.ListEnvironmentsResponse_environments, v.Environments)
+	if v.Environments != nil {
+		serializeEnvironmentList(s, schemas.ListEnvironmentsResponse_environments, v.Environments)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEnvironmentsResponse_nextToken, *v.NextToken)
 	}

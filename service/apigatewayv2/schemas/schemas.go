@@ -4,7395 +4,5914 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis",
-	Code: 201})
-
-var CreateApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApiMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/domainnames/{DomainName}/apimappings",
-	Code: 201})
-
-var CreateAuthorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateAuthorizer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/authorizers",
-	Code: 201})
-
-var CreateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/deployments",
-	Code: 201})
-
-var CreateDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDomainName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/domainnames",
-	Code: 201})
-
-var CreateIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/integrations",
-	Code: 201})
-
-var CreateIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegrationResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses",
-	Code: 201})
-
-var CreateModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateModel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/models",
-	Code: 201})
-
-var CreatePortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portals",
-	Code: 201})
-
-var CreatePortalProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortalProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portalproducts",
-	Code: 201})
-
-var CreateProductPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portalproducts/{PortalProductId}/productpages",
-	Code: 201})
-
-var CreateProductRestEndpointPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductRestEndpointPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages",
-	Code: 201})
-
-var CreateRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/routes",
-	Code: 201})
-
-var CreateRouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRouteResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses",
-	Code: 201})
-
-var CreateRoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRoutingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/domainnames/{DomainName}/routingrules",
-	Code: 201})
-
-var CreateStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/apis/{ApiId}/stages",
-	Code: 201})
-
-var CreateVpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateVpcLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/vpclinks",
-	Code: 201})
-
-var DeleteAccessLogSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteAccessLogSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}/accesslogsettings",
-	Code: 204})
-
-var DeleteApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}",
-	Code: 204})
-
-var DeleteApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteApiMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
-	Code: 204})
-
-var DeleteAuthorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteAuthorizer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
-	Code: 204})
-
-var DeleteCorsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteCorsConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/cors",
-	Code: 204})
-
-var DeleteDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
-	Code: 204})
-
-var DeleteDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteDomainName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/domainnames/{DomainName}",
-	Code: 204})
-
-var DeleteIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
-	Code: 204})
-
-var DeleteIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteIntegrationResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
-	Code: 204})
-
-var DeleteModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteModel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
-	Code: 204})
-
-var DeletePortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portals/{PortalId}",
-	Code: 204})
-
-var DeletePortalProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortalProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portalproducts/{PortalProductId}",
-	Code: 204})
-
-var DeletePortalProductSharingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortalProductSharingPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
-	Code: 204})
-
-var DeleteProductPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteProductPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
-	Code: 204})
-
-var DeleteProductRestEndpointPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteProductRestEndpointPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
-	Code: 204})
-
-var DeleteRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
-	Code: 204})
-
-var DeleteRouteRequestParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteRequestParameter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/requestparameters/{RequestParameterKey}",
-	Code: 204})
-
-var DeleteRouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
-	Code: 204})
-
-var DeleteRouteSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}/routesettings/{RouteKey}",
-	Code: 204})
-
-var DeleteRoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRoutingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
-	Code: 204})
-
-var DeleteStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
-	Code: 204})
-
-var DeleteVpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteVpcLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/vpclinks/{VpcLinkId}",
-	Code: 202})
-
-var DisablePortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DisablePortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/portals/{PortalId}/publish",
-	Code: 204})
-
-var ExportApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ExportApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/exports/{Specification}",
-	Code: 200})
-
-var GetApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}",
-	Code: 200})
-
-var GetApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
-	Code: 200})
-
-var GetApiMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMappings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames/{DomainName}/apimappings",
-	Code: 200})
-
-var GetApis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApis",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis",
-	Code: 200})
-
-var GetAuthorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
-	Code: 200})
-
-var GetAuthorizers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/authorizers",
-	Code: 200})
-
-var GetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
-	Code: 200})
-
-var GetDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/deployments",
-	Code: 200})
-
-var GetDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames/{DomainName}",
-	Code: 200})
-
-var GetDomainNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainNames",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames",
-	Code: 200})
-
-var GetIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
-	Code: 200})
-
-var GetIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
-	Code: 200})
-
-var GetIntegrationResponses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses",
-	Code: 200})
-
-var GetIntegrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/integrations",
-	Code: 200})
-
-var GetModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
-	Code: 200})
-
-var GetModels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/models",
-	Code: 200})
-
-var GetModelTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/models/{ModelId}/template",
-	Code: 200})
-
-var GetPortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portals/{PortalId}",
-	Code: 200})
-
-var GetPortalProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}",
-	Code: 200})
-
-var GetPortalProductSharingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProductSharingPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
-	Code: 200})
-
-var GetProductPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
-	Code: 200})
-
-var GetProductRestEndpointPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductRestEndpointPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
-	Code: 200})
-
-var GetRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
-	Code: 200})
-
-var GetRouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
-	Code: 200})
-
-var GetRouteResponses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses",
-	Code: 200})
-
-var GetRoutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/routes",
-	Code: 200})
-
-var GetRoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
-	Code: 200})
-
-var GetStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
-	Code: 200})
-
-var GetStages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/apis/{ApiId}/stages",
-	Code: 200})
-
-var GetTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/tags/{ResourceArn}",
-	Code: 200})
-
-var GetVpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/vpclinks/{VpcLinkId}",
-	Code: 200})
-
-var GetVpcLinks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLinks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/vpclinks",
-	Code: 200})
-
-var ImportApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ImportApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/apis",
-	Code: 201})
-
-var ListPortalProducts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortalProducts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts",
-	Code: 200})
-
-var ListPortals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortals",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portals",
-	Code: 200})
-
-var ListProductPages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductPages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}/productpages",
-	Code: 200})
-
-var ListProductRestEndpointPages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductRestEndpointPages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages",
-	Code: 200})
-
-var ListRoutingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListRoutingRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/domainnames/{DomainName}/routingrules",
-	Code: 200})
-
-var PreviewPortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PreviewPortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portals/{PortalId}/preview",
-	Code: 202})
-
-var PublishPortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PublishPortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/portals/{PortalId}/publish",
-	Code: 202})
-
-var PutPortalProductSharingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutPortalProductSharingPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
-	Code: 200})
-
-var PutRoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutRoutingRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
-	Code: 200})
-
-var ReimportApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ReimportApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v2/apis/{ApiId}",
-	Code: 201})
-
-var ResetAuthorizersCache = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ResetAuthorizersCache",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}/cache/authorizers",
-	Code: 204})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/tags/{ResourceArn}",
-	Code: 201})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApi",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}",
-	Code: 200})
-
-var UpdateApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApiMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
-	Code: 200})
-
-var UpdateAuthorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateAuthorizer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
-	Code: 200})
-
-var UpdateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
-	Code: 200})
-
-var UpdateDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDomainName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/domainnames/{DomainName}",
-	Code: 200})
-
-var UpdateIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
-	Code: 200})
-
-var UpdateIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegrationResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
-	Code: 200})
-
-var UpdateModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateModel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
-	Code: 200})
-
-var UpdatePortal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/portals/{PortalId}",
-	Code: 200})
-
-var UpdatePortalProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortalProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/portalproducts/{PortalProductId}",
-	Code: 200})
-
-var UpdateProductPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
-	Code: 200})
-
-var UpdateProductRestEndpointPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductRestEndpointPage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
-	Code: 200})
-
-var UpdateRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
-	Code: 200})
-
-var UpdateRouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRouteResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
-	Code: 200})
-
-var UpdateStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
-	Code: 200})
-
-var UpdateVpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateVpcLink",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v2/vpclinks/{VpcLinkId}",
-	Code: 200})
-
-var _ApiGatewayV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ApiGatewayV2",
-}, smithy.ShapeTypeService, 0)
-
-var ApiGatewayV2 = smithy.NewServiceSchema(_ApiGatewayV2, "2018-11-29")
-
-var ___boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ___double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__double",
-}, smithy.ShapeTypeDouble, 0)
-
-var ___integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___listOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOf__string",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__string_member *smithy.Schema
-
-var ___listOf__stringMin20Max2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOf__stringMin20Max2048",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__stringMin20Max2048_member *smithy.Schema
-
-var ___listOfApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfApi",
-}, smithy.ShapeTypeList, 1)
-var ___listOfApi_member *smithy.Schema
-
-var ___listOfApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfApiMapping",
-}, smithy.ShapeTypeList, 1)
-var ___listOfApiMapping_member *smithy.Schema
-
-var ___listOfAuthorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfAuthorizer",
-}, smithy.ShapeTypeList, 1)
-var ___listOfAuthorizer_member *smithy.Schema
-
-var ___listOfDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfDeployment",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDeployment_member *smithy.Schema
-
-var ___listOfDomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfDomainName",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDomainName_member *smithy.Schema
-
-var ___listOfIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfIntegration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfIntegration_member *smithy.Schema
-
-var ___listOfIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfIntegrationResponse",
-}, smithy.ShapeTypeList, 1)
-var ___listOfIntegrationResponse_member *smithy.Schema
-
-var ___listOfModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfModel",
-}, smithy.ShapeTypeList, 1)
-var ___listOfModel_member *smithy.Schema
-
-var ___listOfPortalProductSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfPortalProductSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfPortalProductSummary_member *smithy.Schema
-
-var ___listOfPortalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfPortalSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfPortalSummary_member *smithy.Schema
-
-var ___listOfProductPageSummaryNoBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfProductPageSummaryNoBody",
-}, smithy.ShapeTypeList, 1)
-var ___listOfProductPageSummaryNoBody_member *smithy.Schema
-
-var ___listOfProductRestEndpointPageSummaryNoBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfProductRestEndpointPageSummaryNoBody",
-}, smithy.ShapeTypeList, 1)
-var ___listOfProductRestEndpointPageSummaryNoBody_member *smithy.Schema
-
-var ___listOfRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRoute",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRoute_member *smithy.Schema
-
-var ___listOfRouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRouteResponse",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRouteResponse_member *smithy.Schema
-
-var ___listOfRoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRoutingRule",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRoutingRule_member *smithy.Schema
-
-var ___listOfRoutingRuleAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRoutingRuleAction",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRoutingRuleAction_member *smithy.Schema
-
-var ___listOfRoutingRuleCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRoutingRuleCondition",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRoutingRuleCondition_member *smithy.Schema
-
-var ___listOfRoutingRuleMatchHeaderValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfRoutingRuleMatchHeaderValue",
-}, smithy.ShapeTypeList, 1)
-var ___listOfRoutingRuleMatchHeaderValue_member *smithy.Schema
-
-var ___listOfSection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfSection",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSection_member *smithy.Schema
-
-var ___listOfSelectionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfSelectionKey",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSelectionKey_member *smithy.Schema
-
-var ___listOfStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfStage",
-}, smithy.ShapeTypeList, 1)
-var ___listOfStage_member *smithy.Schema
-
-var ___listOfVpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__listOfVpcLink",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVpcLink_member *smithy.Schema
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin0Max1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin0Max1024",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin0Max1092 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin0Max1092",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin0Max255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin0Max255",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin10Max2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin10Max2048",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin10Max30PatternAZ09 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin10Max30PatternAZ09",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max1024",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max128 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max128",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max16 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max16",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max20 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max20",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max2048",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max255",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max256",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max307200 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max307200",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max32768 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max32768",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max4096 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max4096",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max50 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max50",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max64 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin1Max64",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin20Max2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin20Max2048",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin3Max255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin3Max255",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin3Max256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__stringMin3Max256",
-}, smithy.ShapeTypeString, 0)
-
-var ___timestampIso8601 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "__timestampIso8601",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessLogSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "AccessLogSettings",
-}, smithy.ShapeTypeStructure, 2)
-var AccessLogSettings_DestinationArn *smithy.Schema
-
-var AccessLogSettings_Format *smithy.Schema
-
-var ACMManaged = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ACMManaged",
-}, smithy.ShapeTypeStructure, 2)
-var ACMManaged_CertificateArn *smithy.Schema
-
-var ACMManaged_DomainName *smithy.Schema
-
-var Api = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Api",
-}, smithy.ShapeTypeStructure, 17)
-var Api_ApiEndpoint *smithy.Schema
-
-var Api_ApiGatewayManaged *smithy.Schema
-
-var Api_ApiId *smithy.Schema
-
-var Api_ApiKeySelectionExpression *smithy.Schema
-
-var Api_CorsConfiguration *smithy.Schema
-
-var Api_CreatedDate *smithy.Schema
-
-var Api_Description *smithy.Schema
-
-var Api_DisableSchemaValidation *smithy.Schema
-
-var Api_DisableExecuteApiEndpoint *smithy.Schema
-
-var Api_ImportInfo *smithy.Schema
-
-var Api_IpAddressType *smithy.Schema
-
-var Api_Name *smithy.Schema
-
-var Api_ProtocolType *smithy.Schema
-
-var Api_RouteSelectionExpression *smithy.Schema
-
-var Api_Tags *smithy.Schema
-
-var Api_Version *smithy.Schema
-
-var Api_Warnings *smithy.Schema
-
-var ApiMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ApiMapping",
-}, smithy.ShapeTypeStructure, 4)
-var ApiMapping_ApiId *smithy.Schema
-
-var ApiMapping_ApiMappingId *smithy.Schema
-
-var ApiMapping_ApiMappingKey *smithy.Schema
-
-var ApiMapping_Stage *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var Authorization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Authorization",
-}, smithy.ShapeTypeStructure, 2)
-var Authorization_CognitoConfig *smithy.Schema
-
-var Authorization_None *smithy.Schema
-
-var _AuthorizationScopes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "AuthorizationScopes",
-}, smithy.ShapeTypeList, 1)
-var _AuthorizationScopes_member *smithy.Schema
-
-var AuthorizationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "AuthorizationType",
-}, smithy.ShapeTypeEnum, 4)
-var AuthorizationType_NONE *smithy.Schema
-
-var AuthorizationType_AWS_IAM *smithy.Schema
-
-var AuthorizationType_CUSTOM *smithy.Schema
-
-var AuthorizationType_JWT *smithy.Schema
-
-var Authorizer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Authorizer",
-}, smithy.ShapeTypeStructure, 11)
-var Authorizer_AuthorizerCredentialsArn *smithy.Schema
-
-var Authorizer_AuthorizerId *smithy.Schema
-
-var Authorizer_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var Authorizer_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var Authorizer_AuthorizerType *smithy.Schema
-
-var Authorizer_AuthorizerUri *smithy.Schema
-
-var Authorizer_EnableSimpleResponses *smithy.Schema
-
-var Authorizer_IdentitySource *smithy.Schema
-
-var Authorizer_IdentityValidationExpression *smithy.Schema
-
-var Authorizer_JwtConfiguration *smithy.Schema
-
-var Authorizer_Name *smithy.Schema
-
-var AuthorizerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "AuthorizerType",
-}, smithy.ShapeTypeEnum, 2)
-var AuthorizerType_REQUEST *smithy.Schema
-
-var AuthorizerType_JWT *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Message *smithy.Schema
-
-var CognitoConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CognitoConfig",
-}, smithy.ShapeTypeStructure, 3)
-var CognitoConfig_AppClientId *smithy.Schema
-
-var CognitoConfig_UserPoolArn *smithy.Schema
-
-var CognitoConfig_UserPoolDomain *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConnectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ConnectionType",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionType_INTERNET *smithy.Schema
-
-var ConnectionType_VPC_LINK *smithy.Schema
-
-var ContentHandlingStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ContentHandlingStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var ContentHandlingStrategy_CONVERT_TO_BINARY *smithy.Schema
-
-var ContentHandlingStrategy_CONVERT_TO_TEXT *smithy.Schema
-
-var Cors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Cors",
-}, smithy.ShapeTypeStructure, 6)
-var Cors_AllowCredentials *smithy.Schema
-
-var Cors_AllowHeaders *smithy.Schema
-
-var Cors_AllowMethods *smithy.Schema
-
-var Cors_AllowOrigins *smithy.Schema
-
-var Cors_ExposeHeaders *smithy.Schema
-
-var Cors_MaxAge *smithy.Schema
-
-var _CorsHeaderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CorsHeaderList",
-}, smithy.ShapeTypeList, 1)
-var _CorsHeaderList_member *smithy.Schema
-
-var _CorsMethodList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CorsMethodList",
-}, smithy.ShapeTypeList, 1)
-var _CorsMethodList_member *smithy.Schema
-
-var _CorsOriginList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CorsOriginList",
-}, smithy.ShapeTypeList, 1)
-var _CorsOriginList_member *smithy.Schema
-
-var CustomColors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CustomColors",
-}, smithy.ShapeTypeStructure, 6)
-var CustomColors_AccentColor *smithy.Schema
-
-var CustomColors_BackgroundColor *smithy.Schema
-
-var CustomColors_ErrorValidationColor *smithy.Schema
-
-var CustomColors_HeaderColor *smithy.Schema
-
-var CustomColors_NavigationColor *smithy.Schema
-
-var CustomColors_TextColor *smithy.Schema
-
-var Deployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Deployment",
-}, smithy.ShapeTypeStructure, 6)
-var Deployment_AutoDeployed *smithy.Schema
-
-var Deployment_CreatedDate *smithy.Schema
-
-var Deployment_DeploymentId *smithy.Schema
-
-var Deployment_DeploymentStatus *smithy.Schema
-
-var Deployment_DeploymentStatusMessage *smithy.Schema
-
-var Deployment_Description *smithy.Schema
-
-var DeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeploymentStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DeploymentStatus_PENDING *smithy.Schema
-
-var DeploymentStatus_FAILED *smithy.Schema
-
-var DeploymentStatus_DEPLOYED *smithy.Schema
-
-var DisplayContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DisplayContent",
-}, smithy.ShapeTypeStructure, 2)
-var DisplayContent_Body *smithy.Schema
-
-var DisplayContent_Title *smithy.Schema
-
-var DisplayContentOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DisplayContentOverrides",
-}, smithy.ShapeTypeStructure, 3)
-var DisplayContentOverrides_Body *smithy.Schema
-
-var DisplayContentOverrides_Endpoint *smithy.Schema
-
-var DisplayContentOverrides_OperationName *smithy.Schema
-
-var DisplayOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DisplayOrder",
-}, smithy.ShapeTypeStructure, 3)
-var DisplayOrder_Contents *smithy.Schema
-
-var DisplayOrder_OverviewPageArn *smithy.Schema
-
-var DisplayOrder_ProductPageArns *smithy.Schema
-
-var DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DomainName",
-}, smithy.ShapeTypeStructure, 7)
-var DomainName_ApiMappingSelectionExpression *smithy.Schema
-
-var DomainName_DomainName *smithy.Schema
-
-var DomainName_DomainNameArn *smithy.Schema
-
-var DomainName_DomainNameConfigurations *smithy.Schema
-
-var DomainName_MutualTlsAuthentication *smithy.Schema
-
-var DomainName_RoutingMode *smithy.Schema
-
-var DomainName_Tags *smithy.Schema
-
-var DomainNameConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DomainNameConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var DomainNameConfiguration_ApiGatewayDomainName *smithy.Schema
-
-var DomainNameConfiguration_CertificateArn *smithy.Schema
-
-var DomainNameConfiguration_CertificateName *smithy.Schema
-
-var DomainNameConfiguration_CertificateUploadDate *smithy.Schema
-
-var DomainNameConfiguration_DomainNameStatus *smithy.Schema
-
-var DomainNameConfiguration_DomainNameStatusMessage *smithy.Schema
-
-var DomainNameConfiguration_EndpointType *smithy.Schema
-
-var DomainNameConfiguration_HostedZoneId *smithy.Schema
-
-var DomainNameConfiguration_IpAddressType *smithy.Schema
-
-var DomainNameConfiguration_SecurityPolicy *smithy.Schema
-
-var DomainNameConfiguration_OwnershipVerificationCertificateArn *smithy.Schema
-
-var _DomainNameConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DomainNameConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _DomainNameConfigurations_member *smithy.Schema
-
-var DomainNameStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DomainNameStatus",
-}, smithy.ShapeTypeEnum, 4)
-var DomainNameStatus_AVAILABLE *smithy.Schema
-
-var DomainNameStatus_UPDATING *smithy.Schema
-
-var DomainNameStatus_PENDING_CERTIFICATE_REIMPORT *smithy.Schema
-
-var DomainNameStatus_PENDING_OWNERSHIP_VERIFICATION *smithy.Schema
-
-var EndpointConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "EndpointConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var EndpointConfigurationRequest_AcmManaged *smithy.Schema
-
-var EndpointConfigurationRequest_None *smithy.Schema
-
-var EndpointConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "EndpointConfigurationResponse",
-}, smithy.ShapeTypeStructure, 4)
-var EndpointConfigurationResponse_CertificateArn *smithy.Schema
-
-var EndpointConfigurationResponse_DomainName *smithy.Schema
-
-var EndpointConfigurationResponse_PortalDefaultDomainName *smithy.Schema
-
-var EndpointConfigurationResponse_PortalDomainHostedZoneId *smithy.Schema
-
-var EndpointDisplayContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "EndpointDisplayContent",
-}, smithy.ShapeTypeStructure, 2)
-var EndpointDisplayContent_None *smithy.Schema
-
-var EndpointDisplayContent_Overrides *smithy.Schema
-
-var EndpointDisplayContentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "EndpointDisplayContentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var EndpointDisplayContentResponse_Body *smithy.Schema
-
-var EndpointDisplayContentResponse_Endpoint *smithy.Schema
-
-var EndpointDisplayContentResponse_OperationName *smithy.Schema
-
-var EndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "EndpointType",
-}, smithy.ShapeTypeEnum, 2)
-var EndpointType_REGIONAL *smithy.Schema
-
-var EndpointType_EDGE *smithy.Schema
-
-var _ExportedApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ExportedApi",
-}, smithy.ShapeTypeBlob, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var IdentifierParts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IdentifierParts",
-}, smithy.ShapeTypeStructure, 4)
-var IdentifierParts_Method *smithy.Schema
-
-var IdentifierParts_Path *smithy.Schema
-
-var IdentifierParts_RestApiId *smithy.Schema
-
-var IdentifierParts_Stage *smithy.Schema
-
-var _IdentitySourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IdentitySourceList",
-}, smithy.ShapeTypeList, 1)
-var _IdentitySourceList_member *smithy.Schema
-
-var _IntegerWithLengthBetween0And3600 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegerWithLengthBetween0And3600",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerWithLengthBetween50And30000 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegerWithLengthBetween50And30000",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerWithLengthBetweenMinus1And86400 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegerWithLengthBetweenMinus1And86400",
-}, smithy.ShapeTypeInteger, 0)
-
-var Integration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Integration",
-}, smithy.ShapeTypeStructure, 20)
-var Integration_ApiGatewayManaged *smithy.Schema
-
-var Integration_ConnectionId *smithy.Schema
-
-var Integration_ConnectionType *smithy.Schema
-
-var Integration_ContentHandlingStrategy *smithy.Schema
-
-var Integration_CredentialsArn *smithy.Schema
-
-var Integration_Description *smithy.Schema
-
-var Integration_IntegrationId *smithy.Schema
-
-var Integration_IntegrationMethod *smithy.Schema
-
-var Integration_IntegrationResponseSelectionExpression *smithy.Schema
-
-var Integration_IntegrationSubtype *smithy.Schema
-
-var Integration_IntegrationType *smithy.Schema
-
-var Integration_IntegrationUri *smithy.Schema
-
-var Integration_PassthroughBehavior *smithy.Schema
-
-var Integration_PayloadFormatVersion *smithy.Schema
-
-var Integration_RequestParameters *smithy.Schema
-
-var Integration_RequestTemplates *smithy.Schema
-
-var Integration_ResponseParameters *smithy.Schema
-
-var Integration_TemplateSelectionExpression *smithy.Schema
-
-var Integration_TimeoutInMillis *smithy.Schema
-
-var Integration_TlsConfig *smithy.Schema
-
-var _IntegrationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegrationParameters",
-}, smithy.ShapeTypeMap, 2)
-var _IntegrationParameters_key *smithy.Schema
-
-var _IntegrationParameters_value *smithy.Schema
-
-var IntegrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegrationResponse",
-}, smithy.ShapeTypeStructure, 6)
-var IntegrationResponse_ContentHandlingStrategy *smithy.Schema
-
-var IntegrationResponse_IntegrationResponseId *smithy.Schema
-
-var IntegrationResponse_IntegrationResponseKey *smithy.Schema
-
-var IntegrationResponse_ResponseParameters *smithy.Schema
-
-var IntegrationResponse_ResponseTemplates *smithy.Schema
-
-var IntegrationResponse_TemplateSelectionExpression *smithy.Schema
-
-var IntegrationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IntegrationType",
-}, smithy.ShapeTypeEnum, 5)
-var IntegrationType_AWS *smithy.Schema
-
-var IntegrationType_HTTP *smithy.Schema
-
-var IntegrationType_MOCK *smithy.Schema
-
-var IntegrationType_HTTP_PROXY *smithy.Schema
-
-var IntegrationType_AWS_PROXY *smithy.Schema
-
-var IpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "IpAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var IpAddressType_ipv4 *smithy.Schema
-
-var IpAddressType_dualstack *smithy.Schema
-
-var JWTConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "JWTConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var JWTConfiguration_Audience *smithy.Schema
-
-var JWTConfiguration_Issuer *smithy.Schema
-
-var LoggingLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "LoggingLevel",
-}, smithy.ShapeTypeEnum, 3)
-var LoggingLevel_ERROR *smithy.Schema
-
-var LoggingLevel_INFO *smithy.Schema
-
-var LoggingLevel_OFF *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var Model = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Model",
-}, smithy.ShapeTypeStructure, 5)
-var Model_ContentType *smithy.Schema
-
-var Model_Description *smithy.Schema
-
-var Model_ModelId *smithy.Schema
-
-var Model_Name *smithy.Schema
-
-var Model_Schema *smithy.Schema
-
-var MutualTlsAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "MutualTlsAuthentication",
-}, smithy.ShapeTypeStructure, 3)
-var MutualTlsAuthentication_TruststoreUri *smithy.Schema
-
-var MutualTlsAuthentication_TruststoreVersion *smithy.Schema
-
-var MutualTlsAuthentication_TruststoreWarnings *smithy.Schema
-
-var MutualTlsAuthenticationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "MutualTlsAuthenticationInput",
-}, smithy.ShapeTypeStructure, 2)
-var MutualTlsAuthenticationInput_TruststoreUri *smithy.Schema
-
-var MutualTlsAuthenticationInput_TruststoreVersion *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var None = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "None",
-}, smithy.ShapeTypeStructure, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var NotFoundException_ResourceType *smithy.Schema
-
-var ParameterConstraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ParameterConstraints",
-}, smithy.ShapeTypeStructure, 1)
-var ParameterConstraints_Required *smithy.Schema
-
-var PassthroughBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PassthroughBehavior",
-}, smithy.ShapeTypeEnum, 3)
-var PassthroughBehavior_WHEN_NO_MATCH *smithy.Schema
-
-var PassthroughBehavior_NEVER *smithy.Schema
-
-var PassthroughBehavior_WHEN_NO_TEMPLATES *smithy.Schema
-
-var PortalContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PortalContent",
-}, smithy.ShapeTypeStructure, 3)
-var PortalContent_Description *smithy.Schema
-
-var PortalContent_DisplayName *smithy.Schema
-
-var PortalContent_Theme *smithy.Schema
-
-var PortalProductSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PortalProductSummary",
-}, smithy.ShapeTypeStructure, 6)
-var PortalProductSummary_Description *smithy.Schema
-
-var PortalProductSummary_DisplayName *smithy.Schema
-
-var PortalProductSummary_LastModified *smithy.Schema
-
-var PortalProductSummary_PortalProductArn *smithy.Schema
-
-var PortalProductSummary_PortalProductId *smithy.Schema
-
-var PortalProductSummary_Tags *smithy.Schema
-
-var PortalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PortalSummary",
-}, smithy.ShapeTypeStructure, 14)
-var PortalSummary_Authorization *smithy.Schema
-
-var PortalSummary_EndpointConfiguration *smithy.Schema
-
-var PortalSummary_IncludedPortalProductArns *smithy.Schema
-
-var PortalSummary_LastModified *smithy.Schema
-
-var PortalSummary_LastPublished *smithy.Schema
-
-var PortalSummary_LastPublishedDescription *smithy.Schema
-
-var PortalSummary_PortalArn *smithy.Schema
-
-var PortalSummary_PortalContent *smithy.Schema
-
-var PortalSummary_PortalId *smithy.Schema
-
-var PortalSummary_Preview *smithy.Schema
-
-var PortalSummary_PublishStatus *smithy.Schema
-
-var PortalSummary_RumAppMonitorName *smithy.Schema
-
-var PortalSummary_StatusException *smithy.Schema
-
-var PortalSummary_Tags *smithy.Schema
-
-var PortalTheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PortalTheme",
-}, smithy.ShapeTypeStructure, 2)
-var PortalTheme_CustomColors *smithy.Schema
-
-var PortalTheme_LogoLastUploaded *smithy.Schema
-
-var Preview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Preview",
-}, smithy.ShapeTypeStructure, 3)
-var Preview_PreviewStatus *smithy.Schema
-
-var Preview_PreviewUrl *smithy.Schema
-
-var Preview_StatusException *smithy.Schema
-
-var PreviewStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PreviewStatus",
-}, smithy.ShapeTypeEnum, 3)
-var PreviewStatus_PREVIEW_IN_PROGRESS *smithy.Schema
-
-var PreviewStatus_PREVIEW_FAILED *smithy.Schema
-
-var PreviewStatus_PREVIEW_READY *smithy.Schema
-
-var ProductPageSummaryNoBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ProductPageSummaryNoBody",
-}, smithy.ShapeTypeStructure, 4)
-var ProductPageSummaryNoBody_LastModified *smithy.Schema
-
-var ProductPageSummaryNoBody_PageTitle *smithy.Schema
-
-var ProductPageSummaryNoBody_ProductPageArn *smithy.Schema
-
-var ProductPageSummaryNoBody_ProductPageId *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ProductRestEndpointPageSummaryNoBody",
-}, smithy.ShapeTypeStructure, 9)
-var ProductRestEndpointPageSummaryNoBody_Endpoint *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_LastModified *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_OperationName *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageArn *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageId *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_RestEndpointIdentifier *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_Status *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_StatusException *smithy.Schema
-
-var ProductRestEndpointPageSummaryNoBody_TryItState *smithy.Schema
-
-var ProtocolType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ProtocolType",
-}, smithy.ShapeTypeEnum, 2)
-var ProtocolType_WEBSOCKET *smithy.Schema
-
-var ProtocolType_HTTP *smithy.Schema
-
-var PublishStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PublishStatus",
-}, smithy.ShapeTypeEnum, 6)
-var PublishStatus_PUBLISHED *smithy.Schema
-
-var PublishStatus_PUBLISH_IN_PROGRESS *smithy.Schema
-
-var PublishStatus_PUBLISH_FAILED *smithy.Schema
-
-var PublishStatus_DISABLE_IN_PROGRESS *smithy.Schema
-
-var PublishStatus_DISABLE_FAILED *smithy.Schema
-
-var PublishStatus_DISABLED *smithy.Schema
-
-var _ResponseParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ResponseParameters",
-}, smithy.ShapeTypeMap, 2)
-var _ResponseParameters_key *smithy.Schema
-
-var _ResponseParameters_value *smithy.Schema
-
-var RestEndpointIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RestEndpointIdentifier",
-}, smithy.ShapeTypeStructure, 1)
-var RestEndpointIdentifier_IdentifierParts *smithy.Schema
-
-var Route = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Route",
-}, smithy.ShapeTypeStructure, 13)
-var Route_ApiGatewayManaged *smithy.Schema
-
-var Route_ApiKeyRequired *smithy.Schema
-
-var Route_AuthorizationScopes *smithy.Schema
-
-var Route_AuthorizationType *smithy.Schema
-
-var Route_AuthorizerId *smithy.Schema
-
-var Route_ModelSelectionExpression *smithy.Schema
-
-var Route_OperationName *smithy.Schema
-
-var Route_RequestModels *smithy.Schema
-
-var Route_RequestParameters *smithy.Schema
-
-var Route_RouteId *smithy.Schema
-
-var Route_RouteKey *smithy.Schema
-
-var Route_RouteResponseSelectionExpression *smithy.Schema
-
-var Route_Target *smithy.Schema
-
-var _RouteModels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RouteModels",
-}, smithy.ShapeTypeMap, 2)
-var _RouteModels_key *smithy.Schema
-
-var _RouteModels_value *smithy.Schema
-
-var _RouteParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RouteParameters",
-}, smithy.ShapeTypeMap, 2)
-var _RouteParameters_key *smithy.Schema
-
-var _RouteParameters_value *smithy.Schema
-
-var RouteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RouteResponse",
-}, smithy.ShapeTypeStructure, 5)
-var RouteResponse_ModelSelectionExpression *smithy.Schema
-
-var RouteResponse_ResponseModels *smithy.Schema
-
-var RouteResponse_ResponseParameters *smithy.Schema
-
-var RouteResponse_RouteResponseId *smithy.Schema
-
-var RouteResponse_RouteResponseKey *smithy.Schema
-
-var RouteSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RouteSettings",
-}, smithy.ShapeTypeStructure, 5)
-var RouteSettings_DataTraceEnabled *smithy.Schema
-
-var RouteSettings_DetailedMetricsEnabled *smithy.Schema
-
-var RouteSettings_LoggingLevel *smithy.Schema
-
-var RouteSettings_ThrottlingBurstLimit *smithy.Schema
-
-var RouteSettings_ThrottlingRateLimit *smithy.Schema
-
-var _RouteSettingsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RouteSettingsMap",
-}, smithy.ShapeTypeMap, 2)
-var _RouteSettingsMap_key *smithy.Schema
-
-var _RouteSettingsMap_value *smithy.Schema
-
-var RoutingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingMode",
-}, smithy.ShapeTypeEnum, 3)
-var RoutingMode_API_MAPPING_ONLY *smithy.Schema
-
-var RoutingMode_ROUTING_RULE_ONLY *smithy.Schema
-
-var RoutingMode_ROUTING_RULE_THEN_API_MAPPING *smithy.Schema
-
-var RoutingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRule",
-}, smithy.ShapeTypeStructure, 5)
-var RoutingRule_Actions *smithy.Schema
-
-var RoutingRule_Conditions *smithy.Schema
-
-var RoutingRule_Priority *smithy.Schema
-
-var RoutingRule_RoutingRuleArn *smithy.Schema
-
-var RoutingRule_RoutingRuleId *smithy.Schema
-
-var RoutingRuleAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleAction",
-}, smithy.ShapeTypeStructure, 1)
-var RoutingRuleAction_InvokeApi *smithy.Schema
-
-var RoutingRuleActionInvokeApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleActionInvokeApi",
-}, smithy.ShapeTypeStructure, 3)
-var RoutingRuleActionInvokeApi_ApiId *smithy.Schema
-
-var RoutingRuleActionInvokeApi_Stage *smithy.Schema
-
-var RoutingRuleActionInvokeApi_StripBasePath *smithy.Schema
-
-var RoutingRuleCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleCondition",
-}, smithy.ShapeTypeStructure, 2)
-var RoutingRuleCondition_MatchBasePaths *smithy.Schema
-
-var RoutingRuleCondition_MatchHeaders *smithy.Schema
-
-var RoutingRuleMatchBasePaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleMatchBasePaths",
-}, smithy.ShapeTypeStructure, 1)
-var RoutingRuleMatchBasePaths_AnyOf *smithy.Schema
-
-var RoutingRuleMatchHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleMatchHeaders",
-}, smithy.ShapeTypeStructure, 1)
-var RoutingRuleMatchHeaders_AnyOf *smithy.Schema
-
-var RoutingRuleMatchHeaderValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRuleMatchHeaderValue",
-}, smithy.ShapeTypeStructure, 2)
-var RoutingRuleMatchHeaderValue_Header *smithy.Schema
-
-var RoutingRuleMatchHeaderValue_ValueGlob *smithy.Schema
-
-var _RoutingRulePriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "RoutingRulePriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var Section = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Section",
-}, smithy.ShapeTypeStructure, 2)
-var Section_ProductRestEndpointPageArns *smithy.Schema
-
-var Section_SectionName *smithy.Schema
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var SecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "SecurityPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var SecurityPolicy_TLS_1_0 *smithy.Schema
-
-var SecurityPolicy_TLS_1_2 *smithy.Schema
-
-var _SelectionExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "SelectionExpression",
-}, smithy.ShapeTypeString, 0)
-
-var _SelectionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "SelectionKey",
-}, smithy.ShapeTypeString, 0)
-
-var Stage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Stage",
-}, smithy.ShapeTypeStructure, 14)
-var Stage_AccessLogSettings *smithy.Schema
-
-var Stage_ApiGatewayManaged *smithy.Schema
-
-var Stage_AutoDeploy *smithy.Schema
-
-var Stage_ClientCertificateId *smithy.Schema
-
-var Stage_CreatedDate *smithy.Schema
-
-var Stage_DefaultRouteSettings *smithy.Schema
-
-var Stage_DeploymentId *smithy.Schema
-
-var Stage_Description *smithy.Schema
-
-var Stage_LastDeploymentStatusMessage *smithy.Schema
-
-var Stage_LastUpdatedDate *smithy.Schema
-
-var Stage_RouteSettings *smithy.Schema
-
-var Stage_StageName *smithy.Schema
-
-var Stage_StageVariables *smithy.Schema
-
-var Stage_Tags *smithy.Schema
-
-var _StageVariablesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StageVariablesMap",
-}, smithy.ShapeTypeMap, 2)
-var _StageVariablesMap_key *smithy.Schema
-
-var _StageVariablesMap_value *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 3)
-var Status_AVAILABLE *smithy.Schema
-
-var Status_IN_PROGRESS *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var StatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StatusException",
-}, smithy.ShapeTypeStructure, 2)
-var StatusException_Exception *smithy.Schema
-
-var StatusException_Message *smithy.Schema
-
-var _StringWithLengthBetween0And1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween0And1024",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween0And2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween0And2048",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween0And32K = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween0And32K",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And1024",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And128 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And128",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And1600 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And1600",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And256",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And512 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And512",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And64 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "StringWithLengthBetween1And64",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "SubnetIdList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdList_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TemplateMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TemplateMap",
-}, smithy.ShapeTypeMap, 2)
-var _TemplateMap_key *smithy.Schema
-
-var _TemplateMap_value *smithy.Schema
-
-var TlsConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TlsConfig",
-}, smithy.ShapeTypeStructure, 1)
-var TlsConfig_ServerNameToVerify *smithy.Schema
-
-var TlsConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TlsConfigInput",
-}, smithy.ShapeTypeStructure, 1)
-var TlsConfigInput_ServerNameToVerify *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_LimitType *smithy.Schema
-
-var TooManyRequestsException_Message *smithy.Schema
-
-var TryItState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TryItState",
-}, smithy.ShapeTypeEnum, 2)
-var TryItState_ENABLED *smithy.Schema
-
-var TryItState_DISABLED *smithy.Schema
-
-var _UriWithLengthBetween1And2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UriWithLengthBetween1And2048",
-}, smithy.ShapeTypeString, 0)
-
-var VpcLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "VpcLink",
-}, smithy.ShapeTypeStructure, 9)
-var VpcLink_CreatedDate *smithy.Schema
-
-var VpcLink_Name *smithy.Schema
-
-var VpcLink_SecurityGroupIds *smithy.Schema
-
-var VpcLink_SubnetIds *smithy.Schema
-
-var VpcLink_Tags *smithy.Schema
-
-var VpcLink_VpcLinkId *smithy.Schema
-
-var VpcLink_VpcLinkStatus *smithy.Schema
-
-var VpcLink_VpcLinkStatusMessage *smithy.Schema
-
-var VpcLink_VpcLinkVersion *smithy.Schema
-
-var VpcLinkStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "VpcLinkStatus",
-}, smithy.ShapeTypeEnum, 5)
-var VpcLinkStatus_PENDING *smithy.Schema
-
-var VpcLinkStatus_AVAILABLE *smithy.Schema
-
-var VpcLinkStatus_DELETING *smithy.Schema
-
-var VpcLinkStatus_FAILED *smithy.Schema
-
-var VpcLinkStatus_INACTIVE *smithy.Schema
-
-var VpcLinkVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "VpcLinkVersion",
-}, smithy.ShapeTypeEnum, 1)
-var VpcLinkVersion_V2 *smithy.Schema
-
-var CreateApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApiRequest",
-}, smithy.ShapeTypeStructure, 14)
-var CreateApiRequest_ApiKeySelectionExpression *smithy.Schema
-
-var CreateApiRequest_CorsConfiguration *smithy.Schema
-
-var CreateApiRequest_CredentialsArn *smithy.Schema
-
-var CreateApiRequest_Description *smithy.Schema
-
-var CreateApiRequest_DisableSchemaValidation *smithy.Schema
-
-var CreateApiRequest_DisableExecuteApiEndpoint *smithy.Schema
-
-var CreateApiRequest_IpAddressType *smithy.Schema
-
-var CreateApiRequest_Name *smithy.Schema
-
-var CreateApiRequest_ProtocolType *smithy.Schema
-
-var CreateApiRequest_RouteKey *smithy.Schema
-
-var CreateApiRequest_RouteSelectionExpression *smithy.Schema
-
-var CreateApiRequest_Tags *smithy.Schema
-
-var CreateApiRequest_Target *smithy.Schema
-
-var CreateApiRequest_Version *smithy.Schema
-
-var CreateApiMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApiMappingRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateApiMappingRequest_ApiId *smithy.Schema
-
-var CreateApiMappingRequest_ApiMappingKey *smithy.Schema
-
-var CreateApiMappingRequest_DomainName *smithy.Schema
-
-var CreateApiMappingRequest_Stage *smithy.Schema
-
-var CreateApiMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApiMappingResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateApiMappingResponse_ApiId *smithy.Schema
-
-var CreateApiMappingResponse_ApiMappingId *smithy.Schema
-
-var CreateApiMappingResponse_ApiMappingKey *smithy.Schema
-
-var CreateApiMappingResponse_Stage *smithy.Schema
-
-var CreateApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateApiResponse",
-}, smithy.ShapeTypeStructure, 17)
-var CreateApiResponse_ApiEndpoint *smithy.Schema
-
-var CreateApiResponse_ApiGatewayManaged *smithy.Schema
-
-var CreateApiResponse_ApiId *smithy.Schema
-
-var CreateApiResponse_ApiKeySelectionExpression *smithy.Schema
-
-var CreateApiResponse_CorsConfiguration *smithy.Schema
-
-var CreateApiResponse_CreatedDate *smithy.Schema
-
-var CreateApiResponse_Description *smithy.Schema
-
-var CreateApiResponse_DisableSchemaValidation *smithy.Schema
-
-var CreateApiResponse_DisableExecuteApiEndpoint *smithy.Schema
-
-var CreateApiResponse_ImportInfo *smithy.Schema
-
-var CreateApiResponse_IpAddressType *smithy.Schema
-
-var CreateApiResponse_Name *smithy.Schema
-
-var CreateApiResponse_ProtocolType *smithy.Schema
-
-var CreateApiResponse_RouteSelectionExpression *smithy.Schema
-
-var CreateApiResponse_Tags *smithy.Schema
-
-var CreateApiResponse_Version *smithy.Schema
-
-var CreateApiResponse_Warnings *smithy.Schema
-
-var CreateAuthorizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateAuthorizerRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateAuthorizerRequest_ApiId *smithy.Schema
-
-var CreateAuthorizerRequest_AuthorizerCredentialsArn *smithy.Schema
-
-var CreateAuthorizerRequest_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var CreateAuthorizerRequest_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var CreateAuthorizerRequest_AuthorizerType *smithy.Schema
-
-var CreateAuthorizerRequest_AuthorizerUri *smithy.Schema
-
-var CreateAuthorizerRequest_EnableSimpleResponses *smithy.Schema
-
-var CreateAuthorizerRequest_IdentitySource *smithy.Schema
-
-var CreateAuthorizerRequest_IdentityValidationExpression *smithy.Schema
-
-var CreateAuthorizerRequest_JwtConfiguration *smithy.Schema
-
-var CreateAuthorizerRequest_Name *smithy.Schema
-
-var CreateAuthorizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateAuthorizerResponse",
-}, smithy.ShapeTypeStructure, 11)
-var CreateAuthorizerResponse_AuthorizerCredentialsArn *smithy.Schema
-
-var CreateAuthorizerResponse_AuthorizerId *smithy.Schema
-
-var CreateAuthorizerResponse_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var CreateAuthorizerResponse_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var CreateAuthorizerResponse_AuthorizerType *smithy.Schema
-
-var CreateAuthorizerResponse_AuthorizerUri *smithy.Schema
-
-var CreateAuthorizerResponse_EnableSimpleResponses *smithy.Schema
-
-var CreateAuthorizerResponse_IdentitySource *smithy.Schema
-
-var CreateAuthorizerResponse_IdentityValidationExpression *smithy.Schema
-
-var CreateAuthorizerResponse_JwtConfiguration *smithy.Schema
-
-var CreateAuthorizerResponse_Name *smithy.Schema
-
-var CreateDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDeploymentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateDeploymentRequest_ApiId *smithy.Schema
-
-var CreateDeploymentRequest_Description *smithy.Schema
-
-var CreateDeploymentRequest_StageName *smithy.Schema
-
-var CreateDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDeploymentResponse",
-}, smithy.ShapeTypeStructure, 6)
-var CreateDeploymentResponse_AutoDeployed *smithy.Schema
-
-var CreateDeploymentResponse_CreatedDate *smithy.Schema
-
-var CreateDeploymentResponse_DeploymentId *smithy.Schema
-
-var CreateDeploymentResponse_DeploymentStatus *smithy.Schema
-
-var CreateDeploymentResponse_DeploymentStatusMessage *smithy.Schema
-
-var CreateDeploymentResponse_Description *smithy.Schema
-
-var CreateDomainNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDomainNameRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateDomainNameRequest_DomainName *smithy.Schema
-
-var CreateDomainNameRequest_DomainNameConfigurations *smithy.Schema
-
-var CreateDomainNameRequest_MutualTlsAuthentication *smithy.Schema
-
-var CreateDomainNameRequest_RoutingMode *smithy.Schema
-
-var CreateDomainNameRequest_Tags *smithy.Schema
-
-var CreateDomainNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateDomainNameResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDomainNameResponse_ApiMappingSelectionExpression *smithy.Schema
-
-var CreateDomainNameResponse_DomainName *smithy.Schema
-
-var CreateDomainNameResponse_DomainNameArn *smithy.Schema
-
-var CreateDomainNameResponse_DomainNameConfigurations *smithy.Schema
-
-var CreateDomainNameResponse_MutualTlsAuthentication *smithy.Schema
-
-var CreateDomainNameResponse_RoutingMode *smithy.Schema
-
-var CreateDomainNameResponse_Tags *smithy.Schema
-
-var CreateIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegrationRequest",
-}, smithy.ShapeTypeStructure, 18)
-var CreateIntegrationRequest_ApiId *smithy.Schema
-
-var CreateIntegrationRequest_ConnectionId *smithy.Schema
-
-var CreateIntegrationRequest_ConnectionType *smithy.Schema
-
-var CreateIntegrationRequest_ContentHandlingStrategy *smithy.Schema
-
-var CreateIntegrationRequest_CredentialsArn *smithy.Schema
-
-var CreateIntegrationRequest_Description *smithy.Schema
-
-var CreateIntegrationRequest_IntegrationMethod *smithy.Schema
-
-var CreateIntegrationRequest_IntegrationSubtype *smithy.Schema
-
-var CreateIntegrationRequest_IntegrationType *smithy.Schema
-
-var CreateIntegrationRequest_IntegrationUri *smithy.Schema
-
-var CreateIntegrationRequest_PassthroughBehavior *smithy.Schema
-
-var CreateIntegrationRequest_PayloadFormatVersion *smithy.Schema
-
-var CreateIntegrationRequest_RequestParameters *smithy.Schema
-
-var CreateIntegrationRequest_RequestTemplates *smithy.Schema
-
-var CreateIntegrationRequest_ResponseParameters *smithy.Schema
-
-var CreateIntegrationRequest_TemplateSelectionExpression *smithy.Schema
-
-var CreateIntegrationRequest_TimeoutInMillis *smithy.Schema
-
-var CreateIntegrationRequest_TlsConfig *smithy.Schema
-
-var CreateIntegrationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegrationResult",
-}, smithy.ShapeTypeStructure, 20)
-var CreateIntegrationResult_ApiGatewayManaged *smithy.Schema
-
-var CreateIntegrationResult_ConnectionId *smithy.Schema
-
-var CreateIntegrationResult_ConnectionType *smithy.Schema
-
-var CreateIntegrationResult_ContentHandlingStrategy *smithy.Schema
-
-var CreateIntegrationResult_CredentialsArn *smithy.Schema
-
-var CreateIntegrationResult_Description *smithy.Schema
-
-var CreateIntegrationResult_IntegrationId *smithy.Schema
-
-var CreateIntegrationResult_IntegrationMethod *smithy.Schema
-
-var CreateIntegrationResult_IntegrationResponseSelectionExpression *smithy.Schema
-
-var CreateIntegrationResult_IntegrationSubtype *smithy.Schema
-
-var CreateIntegrationResult_IntegrationType *smithy.Schema
-
-var CreateIntegrationResult_IntegrationUri *smithy.Schema
-
-var CreateIntegrationResult_PassthroughBehavior *smithy.Schema
-
-var CreateIntegrationResult_PayloadFormatVersion *smithy.Schema
-
-var CreateIntegrationResult_RequestParameters *smithy.Schema
-
-var CreateIntegrationResult_RequestTemplates *smithy.Schema
-
-var CreateIntegrationResult_ResponseParameters *smithy.Schema
-
-var CreateIntegrationResult_TemplateSelectionExpression *smithy.Schema
-
-var CreateIntegrationResult_TimeoutInMillis *smithy.Schema
-
-var CreateIntegrationResult_TlsConfig *smithy.Schema
-
-var CreateIntegrationResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegrationResponseRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateIntegrationResponseRequest_ApiId *smithy.Schema
-
-var CreateIntegrationResponseRequest_ContentHandlingStrategy *smithy.Schema
-
-var CreateIntegrationResponseRequest_IntegrationId *smithy.Schema
-
-var CreateIntegrationResponseRequest_IntegrationResponseKey *smithy.Schema
-
-var CreateIntegrationResponseRequest_ResponseParameters *smithy.Schema
-
-var CreateIntegrationResponseRequest_ResponseTemplates *smithy.Schema
-
-var CreateIntegrationResponseRequest_TemplateSelectionExpression *smithy.Schema
-
-var CreateIntegrationResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateIntegrationResponseResponse",
-}, smithy.ShapeTypeStructure, 6)
-var CreateIntegrationResponseResponse_ContentHandlingStrategy *smithy.Schema
-
-var CreateIntegrationResponseResponse_IntegrationResponseId *smithy.Schema
-
-var CreateIntegrationResponseResponse_IntegrationResponseKey *smithy.Schema
-
-var CreateIntegrationResponseResponse_ResponseParameters *smithy.Schema
-
-var CreateIntegrationResponseResponse_ResponseTemplates *smithy.Schema
-
-var CreateIntegrationResponseResponse_TemplateSelectionExpression *smithy.Schema
-
-var CreateModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateModelRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateModelRequest_ApiId *smithy.Schema
-
-var CreateModelRequest_ContentType *smithy.Schema
-
-var CreateModelRequest_Description *smithy.Schema
-
-var CreateModelRequest_Name *smithy.Schema
-
-var CreateModelRequest_Schema *smithy.Schema
-
-var CreateModelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateModelResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CreateModelResponse_ContentType *smithy.Schema
-
-var CreateModelResponse_Description *smithy.Schema
-
-var CreateModelResponse_ModelId *smithy.Schema
-
-var CreateModelResponse_Name *smithy.Schema
-
-var CreateModelResponse_Schema *smithy.Schema
-
-var CreatePortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortalRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreatePortalRequest_Authorization *smithy.Schema
-
-var CreatePortalRequest_EndpointConfiguration *smithy.Schema
-
-var CreatePortalRequest_IncludedPortalProductArns *smithy.Schema
-
-var CreatePortalRequest_LogoUri *smithy.Schema
-
-var CreatePortalRequest_PortalContent *smithy.Schema
-
-var CreatePortalRequest_RumAppMonitorName *smithy.Schema
-
-var CreatePortalRequest_Tags *smithy.Schema
-
-var CreatePortalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortalResponse",
-}, smithy.ShapeTypeStructure, 13)
-var CreatePortalResponse_Authorization *smithy.Schema
-
-var CreatePortalResponse_EndpointConfiguration *smithy.Schema
-
-var CreatePortalResponse_IncludedPortalProductArns *smithy.Schema
-
-var CreatePortalResponse_LastModified *smithy.Schema
-
-var CreatePortalResponse_LastPublished *smithy.Schema
-
-var CreatePortalResponse_LastPublishedDescription *smithy.Schema
-
-var CreatePortalResponse_PortalArn *smithy.Schema
-
-var CreatePortalResponse_PortalContent *smithy.Schema
-
-var CreatePortalResponse_PortalId *smithy.Schema
-
-var CreatePortalResponse_PublishStatus *smithy.Schema
-
-var CreatePortalResponse_RumAppMonitorName *smithy.Schema
-
-var CreatePortalResponse_StatusException *smithy.Schema
-
-var CreatePortalResponse_Tags *smithy.Schema
-
-var CreatePortalProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortalProductRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreatePortalProductRequest_Description *smithy.Schema
-
-var CreatePortalProductRequest_DisplayName *smithy.Schema
-
-var CreatePortalProductRequest_Tags *smithy.Schema
-
-var CreatePortalProductResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreatePortalProductResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreatePortalProductResponse_Description *smithy.Schema
-
-var CreatePortalProductResponse_DisplayName *smithy.Schema
-
-var CreatePortalProductResponse_DisplayOrder *smithy.Schema
-
-var CreatePortalProductResponse_LastModified *smithy.Schema
-
-var CreatePortalProductResponse_PortalProductArn *smithy.Schema
-
-var CreatePortalProductResponse_PortalProductId *smithy.Schema
-
-var CreatePortalProductResponse_Tags *smithy.Schema
-
-var CreateProductPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductPageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateProductPageRequest_DisplayContent *smithy.Schema
-
-var CreateProductPageRequest_PortalProductId *smithy.Schema
-
-var CreateProductPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductPageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateProductPageResponse_DisplayContent *smithy.Schema
-
-var CreateProductPageResponse_LastModified *smithy.Schema
-
-var CreateProductPageResponse_ProductPageArn *smithy.Schema
-
-var CreateProductPageResponse_ProductPageId *smithy.Schema
-
-var CreateProductRestEndpointPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductRestEndpointPageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateProductRestEndpointPageRequest_DisplayContent *smithy.Schema
-
-var CreateProductRestEndpointPageRequest_PortalProductId *smithy.Schema
-
-var CreateProductRestEndpointPageRequest_RestEndpointIdentifier *smithy.Schema
-
-var CreateProductRestEndpointPageRequest_TryItState *smithy.Schema
-
-var CreateProductRestEndpointPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateProductRestEndpointPageResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateProductRestEndpointPageResponse_DisplayContent *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_LastModified *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_ProductRestEndpointPageArn *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_ProductRestEndpointPageId *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_RestEndpointIdentifier *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_Status *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_StatusException *smithy.Schema
-
-var CreateProductRestEndpointPageResponse_TryItState *smithy.Schema
-
-var CreateRouteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRouteRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateRouteRequest_ApiId *smithy.Schema
-
-var CreateRouteRequest_ApiKeyRequired *smithy.Schema
-
-var CreateRouteRequest_AuthorizationScopes *smithy.Schema
-
-var CreateRouteRequest_AuthorizationType *smithy.Schema
-
-var CreateRouteRequest_AuthorizerId *smithy.Schema
-
-var CreateRouteRequest_ModelSelectionExpression *smithy.Schema
-
-var CreateRouteRequest_OperationName *smithy.Schema
-
-var CreateRouteRequest_RequestModels *smithy.Schema
-
-var CreateRouteRequest_RequestParameters *smithy.Schema
-
-var CreateRouteRequest_RouteKey *smithy.Schema
-
-var CreateRouteRequest_RouteResponseSelectionExpression *smithy.Schema
-
-var CreateRouteRequest_Target *smithy.Schema
-
-var CreateRouteResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRouteResult",
-}, smithy.ShapeTypeStructure, 13)
-var CreateRouteResult_ApiGatewayManaged *smithy.Schema
-
-var CreateRouteResult_ApiKeyRequired *smithy.Schema
-
-var CreateRouteResult_AuthorizationScopes *smithy.Schema
-
-var CreateRouteResult_AuthorizationType *smithy.Schema
-
-var CreateRouteResult_AuthorizerId *smithy.Schema
-
-var CreateRouteResult_ModelSelectionExpression *smithy.Schema
-
-var CreateRouteResult_OperationName *smithy.Schema
-
-var CreateRouteResult_RequestModels *smithy.Schema
-
-var CreateRouteResult_RequestParameters *smithy.Schema
-
-var CreateRouteResult_RouteId *smithy.Schema
-
-var CreateRouteResult_RouteKey *smithy.Schema
-
-var CreateRouteResult_RouteResponseSelectionExpression *smithy.Schema
-
-var CreateRouteResult_Target *smithy.Schema
-
-var CreateRouteResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRouteResponseRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateRouteResponseRequest_ApiId *smithy.Schema
-
-var CreateRouteResponseRequest_ModelSelectionExpression *smithy.Schema
-
-var CreateRouteResponseRequest_ResponseModels *smithy.Schema
-
-var CreateRouteResponseRequest_ResponseParameters *smithy.Schema
-
-var CreateRouteResponseRequest_RouteId *smithy.Schema
-
-var CreateRouteResponseRequest_RouteResponseKey *smithy.Schema
-
-var CreateRouteResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRouteResponseResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRouteResponseResponse_ModelSelectionExpression *smithy.Schema
-
-var CreateRouteResponseResponse_ResponseModels *smithy.Schema
-
-var CreateRouteResponseResponse_ResponseParameters *smithy.Schema
-
-var CreateRouteResponseResponse_RouteResponseId *smithy.Schema
-
-var CreateRouteResponseResponse_RouteResponseKey *smithy.Schema
-
-var CreateRoutingRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRoutingRuleRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRoutingRuleRequest_Actions *smithy.Schema
-
-var CreateRoutingRuleRequest_Conditions *smithy.Schema
-
-var CreateRoutingRuleRequest_DomainName *smithy.Schema
-
-var CreateRoutingRuleRequest_DomainNameId *smithy.Schema
-
-var CreateRoutingRuleRequest_Priority *smithy.Schema
-
-var CreateRoutingRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateRoutingRuleResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRoutingRuleResponse_Actions *smithy.Schema
-
-var CreateRoutingRuleResponse_Conditions *smithy.Schema
-
-var CreateRoutingRuleResponse_Priority *smithy.Schema
-
-var CreateRoutingRuleResponse_RoutingRuleArn *smithy.Schema
-
-var CreateRoutingRuleResponse_RoutingRuleId *smithy.Schema
-
-var CreateStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateStageRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateStageRequest_AccessLogSettings *smithy.Schema
-
-var CreateStageRequest_ApiId *smithy.Schema
-
-var CreateStageRequest_AutoDeploy *smithy.Schema
-
-var CreateStageRequest_ClientCertificateId *smithy.Schema
-
-var CreateStageRequest_DefaultRouteSettings *smithy.Schema
-
-var CreateStageRequest_DeploymentId *smithy.Schema
-
-var CreateStageRequest_Description *smithy.Schema
-
-var CreateStageRequest_RouteSettings *smithy.Schema
-
-var CreateStageRequest_StageName *smithy.Schema
-
-var CreateStageRequest_StageVariables *smithy.Schema
-
-var CreateStageRequest_Tags *smithy.Schema
-
-var CreateStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateStageResponse",
-}, smithy.ShapeTypeStructure, 14)
-var CreateStageResponse_AccessLogSettings *smithy.Schema
-
-var CreateStageResponse_ApiGatewayManaged *smithy.Schema
-
-var CreateStageResponse_AutoDeploy *smithy.Schema
-
-var CreateStageResponse_ClientCertificateId *smithy.Schema
-
-var CreateStageResponse_CreatedDate *smithy.Schema
-
-var CreateStageResponse_DefaultRouteSettings *smithy.Schema
-
-var CreateStageResponse_DeploymentId *smithy.Schema
-
-var CreateStageResponse_Description *smithy.Schema
-
-var CreateStageResponse_LastDeploymentStatusMessage *smithy.Schema
-
-var CreateStageResponse_LastUpdatedDate *smithy.Schema
-
-var CreateStageResponse_RouteSettings *smithy.Schema
-
-var CreateStageResponse_StageName *smithy.Schema
-
-var CreateStageResponse_StageVariables *smithy.Schema
-
-var CreateStageResponse_Tags *smithy.Schema
-
-var CreateVpcLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateVpcLinkRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateVpcLinkRequest_Name *smithy.Schema
-
-var CreateVpcLinkRequest_SecurityGroupIds *smithy.Schema
-
-var CreateVpcLinkRequest_SubnetIds *smithy.Schema
-
-var CreateVpcLinkRequest_Tags *smithy.Schema
-
-var CreateVpcLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "CreateVpcLinkResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateVpcLinkResponse_CreatedDate *smithy.Schema
-
-var CreateVpcLinkResponse_Name *smithy.Schema
-
-var CreateVpcLinkResponse_SecurityGroupIds *smithy.Schema
-
-var CreateVpcLinkResponse_SubnetIds *smithy.Schema
-
-var CreateVpcLinkResponse_Tags *smithy.Schema
-
-var CreateVpcLinkResponse_VpcLinkId *smithy.Schema
-
-var CreateVpcLinkResponse_VpcLinkStatus *smithy.Schema
-
-var CreateVpcLinkResponse_VpcLinkStatusMessage *smithy.Schema
-
-var CreateVpcLinkResponse_VpcLinkVersion *smithy.Schema
-
-var DeleteAccessLogSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteAccessLogSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAccessLogSettingsRequest_ApiId *smithy.Schema
-
-var DeleteAccessLogSettingsRequest_StageName *smithy.Schema
-
-var DeleteApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteApiRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApiRequest_ApiId *smithy.Schema
-
-var DeleteApiMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteApiMappingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteApiMappingRequest_ApiMappingId *smithy.Schema
-
-var DeleteApiMappingRequest_DomainName *smithy.Schema
-
-var DeleteAuthorizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteAuthorizerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAuthorizerRequest_ApiId *smithy.Schema
-
-var DeleteAuthorizerRequest_AuthorizerId *smithy.Schema
-
-var DeleteCorsConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteCorsConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCorsConfigurationRequest_ApiId *smithy.Schema
-
-var DeleteDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteDeploymentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDeploymentRequest_ApiId *smithy.Schema
-
-var DeleteDeploymentRequest_DeploymentId *smithy.Schema
-
-var DeleteDomainNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteDomainNameRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDomainNameRequest_DomainName *smithy.Schema
-
-var DeleteIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteIntegrationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIntegrationRequest_ApiId *smithy.Schema
-
-var DeleteIntegrationRequest_IntegrationId *smithy.Schema
-
-var DeleteIntegrationResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteIntegrationResponseRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteIntegrationResponseRequest_ApiId *smithy.Schema
-
-var DeleteIntegrationResponseRequest_IntegrationId *smithy.Schema
-
-var DeleteIntegrationResponseRequest_IntegrationResponseId *smithy.Schema
-
-var DeleteModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteModelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteModelRequest_ApiId *smithy.Schema
-
-var DeleteModelRequest_ModelId *smithy.Schema
-
-var DeletePortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortalRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePortalRequest_PortalId *smithy.Schema
-
-var DeletePortalProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortalProductRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePortalProductRequest_PortalProductId *smithy.Schema
-
-var DeletePortalProductSharingPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeletePortalProductSharingPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePortalProductSharingPolicyRequest_PortalProductId *smithy.Schema
-
-var DeleteProductPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteProductPageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteProductPageRequest_PortalProductId *smithy.Schema
-
-var DeleteProductPageRequest_ProductPageId *smithy.Schema
-
-var DeleteProductRestEndpointPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteProductRestEndpointPageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteProductRestEndpointPageRequest_PortalProductId *smithy.Schema
-
-var DeleteProductRestEndpointPageRequest_ProductRestEndpointPageId *smithy.Schema
-
-var DeleteRouteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRouteRequest_ApiId *smithy.Schema
-
-var DeleteRouteRequest_RouteId *smithy.Schema
-
-var DeleteRouteRequestParameterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteRequestParameterRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouteRequestParameterRequest_ApiId *smithy.Schema
-
-var DeleteRouteRequestParameterRequest_RequestParameterKey *smithy.Schema
-
-var DeleteRouteRequestParameterRequest_RouteId *smithy.Schema
-
-var DeleteRouteResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteResponseRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouteResponseRequest_ApiId *smithy.Schema
-
-var DeleteRouteResponseRequest_RouteId *smithy.Schema
-
-var DeleteRouteResponseRequest_RouteResponseId *smithy.Schema
-
-var DeleteRouteSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRouteSettingsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRouteSettingsRequest_ApiId *smithy.Schema
-
-var DeleteRouteSettingsRequest_RouteKey *smithy.Schema
-
-var DeleteRouteSettingsRequest_StageName *smithy.Schema
-
-var DeleteRoutingRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteRoutingRuleRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRoutingRuleRequest_DomainName *smithy.Schema
-
-var DeleteRoutingRuleRequest_DomainNameId *smithy.Schema
-
-var DeleteRoutingRuleRequest_RoutingRuleId *smithy.Schema
-
-var DeleteStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteStageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteStageRequest_ApiId *smithy.Schema
-
-var DeleteStageRequest_StageName *smithy.Schema
-
-var DeleteVpcLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteVpcLinkRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVpcLinkRequest_VpcLinkId *smithy.Schema
-
-var DeleteVpcLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DeleteVpcLinkResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisablePortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "DisablePortalRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DisablePortalRequest_PortalId *smithy.Schema
-
-var ExportApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ExportApiRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ExportApiRequest_ApiId *smithy.Schema
-
-var ExportApiRequest_ExportVersion *smithy.Schema
-
-var ExportApiRequest_IncludeExtensions *smithy.Schema
-
-var ExportApiRequest_OutputType *smithy.Schema
-
-var ExportApiRequest_Specification *smithy.Schema
-
-var ExportApiRequest_StageName *smithy.Schema
-
-var ExportApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ExportApiResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ExportApiResponse_body *smithy.Schema
-
-var GetApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetApiRequest_ApiId *smithy.Schema
-
-var GetApiMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMappingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetApiMappingRequest_ApiMappingId *smithy.Schema
-
-var GetApiMappingRequest_DomainName *smithy.Schema
-
-var GetApiMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMappingResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetApiMappingResponse_ApiId *smithy.Schema
-
-var GetApiMappingResponse_ApiMappingId *smithy.Schema
-
-var GetApiMappingResponse_ApiMappingKey *smithy.Schema
-
-var GetApiMappingResponse_Stage *smithy.Schema
-
-var GetApiMappingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMappingsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetApiMappingsRequest_DomainName *smithy.Schema
-
-var GetApiMappingsRequest_MaxResults *smithy.Schema
-
-var GetApiMappingsRequest_NextToken *smithy.Schema
-
-var GetApiMappingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiMappingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetApiMappingsResponse_Items *smithy.Schema
-
-var GetApiMappingsResponse_NextToken *smithy.Schema
-
-var GetApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApiResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetApiResponse_ApiEndpoint *smithy.Schema
-
-var GetApiResponse_ApiGatewayManaged *smithy.Schema
-
-var GetApiResponse_ApiId *smithy.Schema
-
-var GetApiResponse_ApiKeySelectionExpression *smithy.Schema
-
-var GetApiResponse_CorsConfiguration *smithy.Schema
-
-var GetApiResponse_CreatedDate *smithy.Schema
-
-var GetApiResponse_Description *smithy.Schema
-
-var GetApiResponse_DisableSchemaValidation *smithy.Schema
-
-var GetApiResponse_DisableExecuteApiEndpoint *smithy.Schema
-
-var GetApiResponse_ImportInfo *smithy.Schema
-
-var GetApiResponse_IpAddressType *smithy.Schema
-
-var GetApiResponse_Name *smithy.Schema
-
-var GetApiResponse_ProtocolType *smithy.Schema
-
-var GetApiResponse_RouteSelectionExpression *smithy.Schema
-
-var GetApiResponse_Tags *smithy.Schema
-
-var GetApiResponse_Version *smithy.Schema
-
-var GetApiResponse_Warnings *smithy.Schema
-
-var GetApisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApisRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetApisRequest_MaxResults *smithy.Schema
-
-var GetApisRequest_NextToken *smithy.Schema
-
-var GetApisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetApisResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetApisResponse_Items *smithy.Schema
-
-var GetApisResponse_NextToken *smithy.Schema
-
-var GetAuthorizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAuthorizerRequest_ApiId *smithy.Schema
-
-var GetAuthorizerRequest_AuthorizerId *smithy.Schema
-
-var GetAuthorizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizerResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetAuthorizerResponse_AuthorizerCredentialsArn *smithy.Schema
-
-var GetAuthorizerResponse_AuthorizerId *smithy.Schema
-
-var GetAuthorizerResponse_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var GetAuthorizerResponse_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var GetAuthorizerResponse_AuthorizerType *smithy.Schema
-
-var GetAuthorizerResponse_AuthorizerUri *smithy.Schema
-
-var GetAuthorizerResponse_EnableSimpleResponses *smithy.Schema
-
-var GetAuthorizerResponse_IdentitySource *smithy.Schema
-
-var GetAuthorizerResponse_IdentityValidationExpression *smithy.Schema
-
-var GetAuthorizerResponse_JwtConfiguration *smithy.Schema
-
-var GetAuthorizerResponse_Name *smithy.Schema
-
-var GetAuthorizersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetAuthorizersRequest_ApiId *smithy.Schema
-
-var GetAuthorizersRequest_MaxResults *smithy.Schema
-
-var GetAuthorizersRequest_NextToken *smithy.Schema
-
-var GetAuthorizersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetAuthorizersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAuthorizersResponse_Items *smithy.Schema
-
-var GetAuthorizersResponse_NextToken *smithy.Schema
-
-var GetDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeploymentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentRequest_ApiId *smithy.Schema
-
-var GetDeploymentRequest_DeploymentId *smithy.Schema
-
-var GetDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeploymentResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDeploymentResponse_AutoDeployed *smithy.Schema
-
-var GetDeploymentResponse_CreatedDate *smithy.Schema
-
-var GetDeploymentResponse_DeploymentId *smithy.Schema
-
-var GetDeploymentResponse_DeploymentStatus *smithy.Schema
-
-var GetDeploymentResponse_DeploymentStatusMessage *smithy.Schema
-
-var GetDeploymentResponse_Description *smithy.Schema
-
-var GetDeploymentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeploymentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDeploymentsRequest_ApiId *smithy.Schema
-
-var GetDeploymentsRequest_MaxResults *smithy.Schema
-
-var GetDeploymentsRequest_NextToken *smithy.Schema
-
-var GetDeploymentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDeploymentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentsResponse_Items *smithy.Schema
-
-var GetDeploymentsResponse_NextToken *smithy.Schema
-
-var GetDomainNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainNameRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDomainNameRequest_DomainName *smithy.Schema
-
-var GetDomainNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainNameResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetDomainNameResponse_ApiMappingSelectionExpression *smithy.Schema
-
-var GetDomainNameResponse_DomainName *smithy.Schema
-
-var GetDomainNameResponse_DomainNameArn *smithy.Schema
-
-var GetDomainNameResponse_DomainNameConfigurations *smithy.Schema
-
-var GetDomainNameResponse_MutualTlsAuthentication *smithy.Schema
-
-var GetDomainNameResponse_RoutingMode *smithy.Schema
-
-var GetDomainNameResponse_Tags *smithy.Schema
-
-var GetDomainNamesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainNamesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDomainNamesRequest_MaxResults *smithy.Schema
-
-var GetDomainNamesRequest_NextToken *smithy.Schema
-
-var GetDomainNamesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetDomainNamesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetDomainNamesResponse_Items *smithy.Schema
-
-var GetDomainNamesResponse_NextToken *smithy.Schema
-
-var GetIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetIntegrationRequest_ApiId *smithy.Schema
-
-var GetIntegrationRequest_IntegrationId *smithy.Schema
-
-var GetIntegrationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResult",
-}, smithy.ShapeTypeStructure, 20)
-var GetIntegrationResult_ApiGatewayManaged *smithy.Schema
-
-var GetIntegrationResult_ConnectionId *smithy.Schema
-
-var GetIntegrationResult_ConnectionType *smithy.Schema
-
-var GetIntegrationResult_ContentHandlingStrategy *smithy.Schema
-
-var GetIntegrationResult_CredentialsArn *smithy.Schema
-
-var GetIntegrationResult_Description *smithy.Schema
-
-var GetIntegrationResult_IntegrationId *smithy.Schema
-
-var GetIntegrationResult_IntegrationMethod *smithy.Schema
-
-var GetIntegrationResult_IntegrationResponseSelectionExpression *smithy.Schema
-
-var GetIntegrationResult_IntegrationSubtype *smithy.Schema
-
-var GetIntegrationResult_IntegrationType *smithy.Schema
-
-var GetIntegrationResult_IntegrationUri *smithy.Schema
-
-var GetIntegrationResult_PassthroughBehavior *smithy.Schema
-
-var GetIntegrationResult_PayloadFormatVersion *smithy.Schema
-
-var GetIntegrationResult_RequestParameters *smithy.Schema
-
-var GetIntegrationResult_RequestTemplates *smithy.Schema
-
-var GetIntegrationResult_ResponseParameters *smithy.Schema
-
-var GetIntegrationResult_TemplateSelectionExpression *smithy.Schema
-
-var GetIntegrationResult_TimeoutInMillis *smithy.Schema
-
-var GetIntegrationResult_TlsConfig *smithy.Schema
-
-var GetIntegrationResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponseRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetIntegrationResponseRequest_ApiId *smithy.Schema
-
-var GetIntegrationResponseRequest_IntegrationId *smithy.Schema
-
-var GetIntegrationResponseRequest_IntegrationResponseId *smithy.Schema
-
-var GetIntegrationResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponseResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetIntegrationResponseResponse_ContentHandlingStrategy *smithy.Schema
-
-var GetIntegrationResponseResponse_IntegrationResponseId *smithy.Schema
-
-var GetIntegrationResponseResponse_IntegrationResponseKey *smithy.Schema
-
-var GetIntegrationResponseResponse_ResponseParameters *smithy.Schema
-
-var GetIntegrationResponseResponse_ResponseTemplates *smithy.Schema
-
-var GetIntegrationResponseResponse_TemplateSelectionExpression *smithy.Schema
-
-var GetIntegrationResponsesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponsesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetIntegrationResponsesRequest_ApiId *smithy.Schema
-
-var GetIntegrationResponsesRequest_IntegrationId *smithy.Schema
-
-var GetIntegrationResponsesRequest_MaxResults *smithy.Schema
-
-var GetIntegrationResponsesRequest_NextToken *smithy.Schema
-
-var GetIntegrationResponsesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationResponsesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetIntegrationResponsesResponse_Items *smithy.Schema
-
-var GetIntegrationResponsesResponse_NextToken *smithy.Schema
-
-var GetIntegrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetIntegrationsRequest_ApiId *smithy.Schema
-
-var GetIntegrationsRequest_MaxResults *smithy.Schema
-
-var GetIntegrationsRequest_NextToken *smithy.Schema
-
-var GetIntegrationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetIntegrationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetIntegrationsResponse_Items *smithy.Schema
-
-var GetIntegrationsResponse_NextToken *smithy.Schema
-
-var GetModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetModelRequest_ApiId *smithy.Schema
-
-var GetModelRequest_ModelId *smithy.Schema
-
-var GetModelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetModelResponse_ContentType *smithy.Schema
-
-var GetModelResponse_Description *smithy.Schema
-
-var GetModelResponse_ModelId *smithy.Schema
-
-var GetModelResponse_Name *smithy.Schema
-
-var GetModelResponse_Schema *smithy.Schema
-
-var GetModelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetModelsRequest_ApiId *smithy.Schema
-
-var GetModelsRequest_MaxResults *smithy.Schema
-
-var GetModelsRequest_NextToken *smithy.Schema
-
-var GetModelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetModelsResponse_Items *smithy.Schema
-
-var GetModelsResponse_NextToken *smithy.Schema
-
-var GetModelTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetModelTemplateRequest_ApiId *smithy.Schema
-
-var GetModelTemplateRequest_ModelId *smithy.Schema
-
-var GetModelTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetModelTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetModelTemplateResponse_Value *smithy.Schema
-
-var GetPortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPortalRequest_PortalId *smithy.Schema
-
-var GetPortalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetPortalResponse_Authorization *smithy.Schema
-
-var GetPortalResponse_EndpointConfiguration *smithy.Schema
-
-var GetPortalResponse_IncludedPortalProductArns *smithy.Schema
-
-var GetPortalResponse_LastModified *smithy.Schema
-
-var GetPortalResponse_LastPublished *smithy.Schema
-
-var GetPortalResponse_LastPublishedDescription *smithy.Schema
-
-var GetPortalResponse_PortalArn *smithy.Schema
-
-var GetPortalResponse_PortalContent *smithy.Schema
-
-var GetPortalResponse_PortalId *smithy.Schema
-
-var GetPortalResponse_Preview *smithy.Schema
-
-var GetPortalResponse_PublishStatus *smithy.Schema
-
-var GetPortalResponse_RumAppMonitorName *smithy.Schema
-
-var GetPortalResponse_StatusException *smithy.Schema
-
-var GetPortalResponse_Tags *smithy.Schema
-
-var GetPortalProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProductRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetPortalProductRequest_PortalProductId *smithy.Schema
-
-var GetPortalProductRequest_ResourceOwnerAccountId *smithy.Schema
-
-var GetPortalProductResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProductResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetPortalProductResponse_Description *smithy.Schema
-
-var GetPortalProductResponse_DisplayName *smithy.Schema
-
-var GetPortalProductResponse_DisplayOrder *smithy.Schema
-
-var GetPortalProductResponse_LastModified *smithy.Schema
-
-var GetPortalProductResponse_PortalProductArn *smithy.Schema
-
-var GetPortalProductResponse_PortalProductId *smithy.Schema
-
-var GetPortalProductResponse_Tags *smithy.Schema
-
-var GetPortalProductSharingPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProductSharingPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPortalProductSharingPolicyRequest_PortalProductId *smithy.Schema
-
-var GetPortalProductSharingPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetPortalProductSharingPolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetPortalProductSharingPolicyResponse_PolicyDocument *smithy.Schema
-
-var GetPortalProductSharingPolicyResponse_PortalProductId *smithy.Schema
-
-var GetProductPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductPageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetProductPageRequest_PortalProductId *smithy.Schema
-
-var GetProductPageRequest_ProductPageId *smithy.Schema
-
-var GetProductPageRequest_ResourceOwnerAccountId *smithy.Schema
-
-var GetProductPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductPageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetProductPageResponse_DisplayContent *smithy.Schema
-
-var GetProductPageResponse_LastModified *smithy.Schema
-
-var GetProductPageResponse_ProductPageArn *smithy.Schema
-
-var GetProductPageResponse_ProductPageId *smithy.Schema
-
-var GetProductRestEndpointPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductRestEndpointPageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetProductRestEndpointPageRequest_IncludeRawDisplayContent *smithy.Schema
-
-var GetProductRestEndpointPageRequest_PortalProductId *smithy.Schema
-
-var GetProductRestEndpointPageRequest_ProductRestEndpointPageId *smithy.Schema
-
-var GetProductRestEndpointPageRequest_ResourceOwnerAccountId *smithy.Schema
-
-var GetProductRestEndpointPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetProductRestEndpointPageResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetProductRestEndpointPageResponse_DisplayContent *smithy.Schema
-
-var GetProductRestEndpointPageResponse_LastModified *smithy.Schema
-
-var GetProductRestEndpointPageResponse_ProductRestEndpointPageArn *smithy.Schema
-
-var GetProductRestEndpointPageResponse_ProductRestEndpointPageId *smithy.Schema
-
-var GetProductRestEndpointPageResponse_RawDisplayContent *smithy.Schema
-
-var GetProductRestEndpointPageResponse_RestEndpointIdentifier *smithy.Schema
-
-var GetProductRestEndpointPageResponse_Status *smithy.Schema
-
-var GetProductRestEndpointPageResponse_StatusException *smithy.Schema
-
-var GetProductRestEndpointPageResponse_TryItState *smithy.Schema
-
-var GetRouteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetRouteRequest_ApiId *smithy.Schema
-
-var GetRouteRequest_RouteId *smithy.Schema
-
-var GetRouteResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResult",
-}, smithy.ShapeTypeStructure, 13)
-var GetRouteResult_ApiGatewayManaged *smithy.Schema
-
-var GetRouteResult_ApiKeyRequired *smithy.Schema
-
-var GetRouteResult_AuthorizationScopes *smithy.Schema
-
-var GetRouteResult_AuthorizationType *smithy.Schema
-
-var GetRouteResult_AuthorizerId *smithy.Schema
-
-var GetRouteResult_ModelSelectionExpression *smithy.Schema
-
-var GetRouteResult_OperationName *smithy.Schema
-
-var GetRouteResult_RequestModels *smithy.Schema
-
-var GetRouteResult_RequestParameters *smithy.Schema
-
-var GetRouteResult_RouteId *smithy.Schema
-
-var GetRouteResult_RouteKey *smithy.Schema
-
-var GetRouteResult_RouteResponseSelectionExpression *smithy.Schema
-
-var GetRouteResult_Target *smithy.Schema
-
-var GetRouteResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponseRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetRouteResponseRequest_ApiId *smithy.Schema
-
-var GetRouteResponseRequest_RouteId *smithy.Schema
-
-var GetRouteResponseRequest_RouteResponseId *smithy.Schema
-
-var GetRouteResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponseResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetRouteResponseResponse_ModelSelectionExpression *smithy.Schema
-
-var GetRouteResponseResponse_ResponseModels *smithy.Schema
-
-var GetRouteResponseResponse_ResponseParameters *smithy.Schema
-
-var GetRouteResponseResponse_RouteResponseId *smithy.Schema
-
-var GetRouteResponseResponse_RouteResponseKey *smithy.Schema
-
-var GetRouteResponsesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponsesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetRouteResponsesRequest_ApiId *smithy.Schema
-
-var GetRouteResponsesRequest_MaxResults *smithy.Schema
-
-var GetRouteResponsesRequest_NextToken *smithy.Schema
-
-var GetRouteResponsesRequest_RouteId *smithy.Schema
-
-var GetRouteResponsesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRouteResponsesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRouteResponsesResponse_Items *smithy.Schema
-
-var GetRouteResponsesResponse_NextToken *smithy.Schema
-
-var GetRoutesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetRoutesRequest_ApiId *smithy.Schema
-
-var GetRoutesRequest_MaxResults *smithy.Schema
-
-var GetRoutesRequest_NextToken *smithy.Schema
-
-var GetRoutesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRoutesResponse_Items *smithy.Schema
-
-var GetRoutesResponse_NextToken *smithy.Schema
-
-var GetRoutingRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutingRuleRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetRoutingRuleRequest_DomainName *smithy.Schema
-
-var GetRoutingRuleRequest_DomainNameId *smithy.Schema
-
-var GetRoutingRuleRequest_RoutingRuleId *smithy.Schema
-
-var GetRoutingRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetRoutingRuleResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetRoutingRuleResponse_Actions *smithy.Schema
-
-var GetRoutingRuleResponse_Conditions *smithy.Schema
-
-var GetRoutingRuleResponse_Priority *smithy.Schema
-
-var GetRoutingRuleResponse_RoutingRuleArn *smithy.Schema
-
-var GetRoutingRuleResponse_RoutingRuleId *smithy.Schema
-
-var GetStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetStageRequest_ApiId *smithy.Schema
-
-var GetStageRequest_StageName *smithy.Schema
-
-var GetStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStageResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetStageResponse_AccessLogSettings *smithy.Schema
-
-var GetStageResponse_ApiGatewayManaged *smithy.Schema
-
-var GetStageResponse_AutoDeploy *smithy.Schema
-
-var GetStageResponse_ClientCertificateId *smithy.Schema
-
-var GetStageResponse_CreatedDate *smithy.Schema
-
-var GetStageResponse_DefaultRouteSettings *smithy.Schema
-
-var GetStageResponse_DeploymentId *smithy.Schema
-
-var GetStageResponse_Description *smithy.Schema
-
-var GetStageResponse_LastDeploymentStatusMessage *smithy.Schema
-
-var GetStageResponse_LastUpdatedDate *smithy.Schema
-
-var GetStageResponse_RouteSettings *smithy.Schema
-
-var GetStageResponse_StageName *smithy.Schema
-
-var GetStageResponse_StageVariables *smithy.Schema
-
-var GetStageResponse_Tags *smithy.Schema
-
-var GetStagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStagesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetStagesRequest_ApiId *smithy.Schema
-
-var GetStagesRequest_MaxResults *smithy.Schema
-
-var GetStagesRequest_NextToken *smithy.Schema
-
-var GetStagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetStagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetStagesResponse_Items *smithy.Schema
-
-var GetStagesResponse_NextToken *smithy.Schema
-
-var GetTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetTagsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTagsRequest_ResourceArn *smithy.Schema
-
-var GetTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetTagsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetTagsResponse_Tags *smithy.Schema
-
-var GetVpcLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLinkRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetVpcLinkRequest_VpcLinkId *smithy.Schema
-
-var GetVpcLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLinkResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetVpcLinkResponse_CreatedDate *smithy.Schema
-
-var GetVpcLinkResponse_Name *smithy.Schema
-
-var GetVpcLinkResponse_SecurityGroupIds *smithy.Schema
-
-var GetVpcLinkResponse_SubnetIds *smithy.Schema
-
-var GetVpcLinkResponse_Tags *smithy.Schema
-
-var GetVpcLinkResponse_VpcLinkId *smithy.Schema
-
-var GetVpcLinkResponse_VpcLinkStatus *smithy.Schema
-
-var GetVpcLinkResponse_VpcLinkStatusMessage *smithy.Schema
-
-var GetVpcLinkResponse_VpcLinkVersion *smithy.Schema
-
-var GetVpcLinksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLinksRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetVpcLinksRequest_MaxResults *smithy.Schema
-
-var GetVpcLinksRequest_NextToken *smithy.Schema
-
-var GetVpcLinksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "GetVpcLinksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetVpcLinksResponse_Items *smithy.Schema
-
-var GetVpcLinksResponse_NextToken *smithy.Schema
-
-var ImportApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ImportApiRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ImportApiRequest_Basepath *smithy.Schema
-
-var ImportApiRequest_Body *smithy.Schema
-
-var ImportApiRequest_FailOnWarnings *smithy.Schema
-
-var ImportApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ImportApiResponse",
-}, smithy.ShapeTypeStructure, 17)
-var ImportApiResponse_ApiEndpoint *smithy.Schema
-
-var ImportApiResponse_ApiGatewayManaged *smithy.Schema
-
-var ImportApiResponse_ApiId *smithy.Schema
-
-var ImportApiResponse_ApiKeySelectionExpression *smithy.Schema
-
-var ImportApiResponse_CorsConfiguration *smithy.Schema
-
-var ImportApiResponse_CreatedDate *smithy.Schema
-
-var ImportApiResponse_Description *smithy.Schema
-
-var ImportApiResponse_DisableSchemaValidation *smithy.Schema
-
-var ImportApiResponse_DisableExecuteApiEndpoint *smithy.Schema
-
-var ImportApiResponse_ImportInfo *smithy.Schema
-
-var ImportApiResponse_IpAddressType *smithy.Schema
-
-var ImportApiResponse_Name *smithy.Schema
-
-var ImportApiResponse_ProtocolType *smithy.Schema
-
-var ImportApiResponse_RouteSelectionExpression *smithy.Schema
-
-var ImportApiResponse_Tags *smithy.Schema
-
-var ImportApiResponse_Version *smithy.Schema
-
-var ImportApiResponse_Warnings *smithy.Schema
-
-var ListPortalProductsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortalProductsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPortalProductsRequest_MaxResults *smithy.Schema
-
-var ListPortalProductsRequest_NextToken *smithy.Schema
-
-var ListPortalProductsRequest_ResourceOwner *smithy.Schema
-
-var ListPortalProductsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortalProductsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPortalProductsResponse_Items *smithy.Schema
-
-var ListPortalProductsResponse_NextToken *smithy.Schema
-
-var ListPortalsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortalsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListPortalsRequest_MaxResults *smithy.Schema
-
-var ListPortalsRequest_NextToken *smithy.Schema
-
-var ListPortalsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListPortalsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPortalsResponse_Items *smithy.Schema
-
-var ListPortalsResponse_NextToken *smithy.Schema
-
-var ListProductPagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductPagesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListProductPagesRequest_MaxResults *smithy.Schema
-
-var ListProductPagesRequest_NextToken *smithy.Schema
-
-var ListProductPagesRequest_PortalProductId *smithy.Schema
-
-var ListProductPagesRequest_ResourceOwnerAccountId *smithy.Schema
-
-var ListProductPagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductPagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListProductPagesResponse_Items *smithy.Schema
-
-var ListProductPagesResponse_NextToken *smithy.Schema
-
-var ListProductRestEndpointPagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductRestEndpointPagesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListProductRestEndpointPagesRequest_MaxResults *smithy.Schema
-
-var ListProductRestEndpointPagesRequest_NextToken *smithy.Schema
-
-var ListProductRestEndpointPagesRequest_PortalProductId *smithy.Schema
-
-var ListProductRestEndpointPagesRequest_ResourceOwnerAccountId *smithy.Schema
-
-var ListProductRestEndpointPagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListProductRestEndpointPagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListProductRestEndpointPagesResponse_Items *smithy.Schema
-
-var ListProductRestEndpointPagesResponse_NextToken *smithy.Schema
-
-var ListRoutingRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListRoutingRulesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListRoutingRulesRequest_DomainName *smithy.Schema
-
-var ListRoutingRulesRequest_DomainNameId *smithy.Schema
-
-var ListRoutingRulesRequest_MaxResults *smithy.Schema
-
-var ListRoutingRulesRequest_NextToken *smithy.Schema
-
-var ListRoutingRulesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ListRoutingRulesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRoutingRulesResponse_NextToken *smithy.Schema
-
-var ListRoutingRulesResponse_RoutingRules *smithy.Schema
-
-var PreviewPortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PreviewPortalRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PreviewPortalRequest_PortalId *smithy.Schema
-
-var PreviewPortalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PreviewPortalResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var PublishPortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PublishPortalRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PublishPortalRequest_Description *smithy.Schema
-
-var PublishPortalRequest_PortalId *smithy.Schema
-
-var PublishPortalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PublishPortalResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutPortalProductSharingPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutPortalProductSharingPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutPortalProductSharingPolicyRequest_PolicyDocument *smithy.Schema
-
-var PutPortalProductSharingPolicyRequest_PortalProductId *smithy.Schema
-
-var PutPortalProductSharingPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutPortalProductSharingPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutRoutingRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutRoutingRuleRequest",
-}, smithy.ShapeTypeStructure, 6)
-var PutRoutingRuleRequest_Actions *smithy.Schema
-
-var PutRoutingRuleRequest_Conditions *smithy.Schema
-
-var PutRoutingRuleRequest_DomainName *smithy.Schema
-
-var PutRoutingRuleRequest_DomainNameId *smithy.Schema
-
-var PutRoutingRuleRequest_Priority *smithy.Schema
-
-var PutRoutingRuleRequest_RoutingRuleId *smithy.Schema
-
-var PutRoutingRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "PutRoutingRuleResponse",
-}, smithy.ShapeTypeStructure, 5)
-var PutRoutingRuleResponse_Actions *smithy.Schema
-
-var PutRoutingRuleResponse_Conditions *smithy.Schema
-
-var PutRoutingRuleResponse_Priority *smithy.Schema
-
-var PutRoutingRuleResponse_RoutingRuleArn *smithy.Schema
-
-var PutRoutingRuleResponse_RoutingRuleId *smithy.Schema
-
-var ReimportApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ReimportApiRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ReimportApiRequest_ApiId *smithy.Schema
-
-var ReimportApiRequest_Basepath *smithy.Schema
-
-var ReimportApiRequest_Body *smithy.Schema
-
-var ReimportApiRequest_FailOnWarnings *smithy.Schema
-
-var ReimportApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ReimportApiResponse",
-}, smithy.ShapeTypeStructure, 17)
-var ReimportApiResponse_ApiEndpoint *smithy.Schema
-
-var ReimportApiResponse_ApiGatewayManaged *smithy.Schema
-
-var ReimportApiResponse_ApiId *smithy.Schema
-
-var ReimportApiResponse_ApiKeySelectionExpression *smithy.Schema
-
-var ReimportApiResponse_CorsConfiguration *smithy.Schema
-
-var ReimportApiResponse_CreatedDate *smithy.Schema
-
-var ReimportApiResponse_Description *smithy.Schema
-
-var ReimportApiResponse_DisableSchemaValidation *smithy.Schema
-
-var ReimportApiResponse_DisableExecuteApiEndpoint *smithy.Schema
-
-var ReimportApiResponse_ImportInfo *smithy.Schema
-
-var ReimportApiResponse_IpAddressType *smithy.Schema
-
-var ReimportApiResponse_Name *smithy.Schema
-
-var ReimportApiResponse_ProtocolType *smithy.Schema
-
-var ReimportApiResponse_RouteSelectionExpression *smithy.Schema
-
-var ReimportApiResponse_Tags *smithy.Schema
-
-var ReimportApiResponse_Version *smithy.Schema
-
-var ReimportApiResponse_Warnings *smithy.Schema
-
-var ResetAuthorizersCacheRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "ResetAuthorizersCacheRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ResetAuthorizersCacheRequest_ApiId *smithy.Schema
-
-var ResetAuthorizersCacheRequest_StageName *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateApiRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApiRequest",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateApiRequest_ApiId *smithy.Schema
-
-var UpdateApiRequest_ApiKeySelectionExpression *smithy.Schema
-
-var UpdateApiRequest_CorsConfiguration *smithy.Schema
-
-var UpdateApiRequest_CredentialsArn *smithy.Schema
-
-var UpdateApiRequest_Description *smithy.Schema
-
-var UpdateApiRequest_DisableSchemaValidation *smithy.Schema
-
-var UpdateApiRequest_DisableExecuteApiEndpoint *smithy.Schema
-
-var UpdateApiRequest_IpAddressType *smithy.Schema
-
-var UpdateApiRequest_Name *smithy.Schema
-
-var UpdateApiRequest_RouteKey *smithy.Schema
-
-var UpdateApiRequest_RouteSelectionExpression *smithy.Schema
-
-var UpdateApiRequest_Target *smithy.Schema
-
-var UpdateApiRequest_Version *smithy.Schema
-
-var UpdateApiMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApiMappingRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateApiMappingRequest_ApiId *smithy.Schema
-
-var UpdateApiMappingRequest_ApiMappingId *smithy.Schema
-
-var UpdateApiMappingRequest_ApiMappingKey *smithy.Schema
-
-var UpdateApiMappingRequest_DomainName *smithy.Schema
-
-var UpdateApiMappingRequest_Stage *smithy.Schema
-
-var UpdateApiMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApiMappingResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateApiMappingResponse_ApiId *smithy.Schema
-
-var UpdateApiMappingResponse_ApiMappingId *smithy.Schema
-
-var UpdateApiMappingResponse_ApiMappingKey *smithy.Schema
-
-var UpdateApiMappingResponse_Stage *smithy.Schema
-
-var UpdateApiResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateApiResponse",
-}, smithy.ShapeTypeStructure, 17)
-var UpdateApiResponse_ApiEndpoint *smithy.Schema
-
-var UpdateApiResponse_ApiGatewayManaged *smithy.Schema
-
-var UpdateApiResponse_ApiId *smithy.Schema
-
-var UpdateApiResponse_ApiKeySelectionExpression *smithy.Schema
-
-var UpdateApiResponse_CorsConfiguration *smithy.Schema
-
-var UpdateApiResponse_CreatedDate *smithy.Schema
-
-var UpdateApiResponse_Description *smithy.Schema
-
-var UpdateApiResponse_DisableSchemaValidation *smithy.Schema
-
-var UpdateApiResponse_DisableExecuteApiEndpoint *smithy.Schema
-
-var UpdateApiResponse_ImportInfo *smithy.Schema
-
-var UpdateApiResponse_IpAddressType *smithy.Schema
-
-var UpdateApiResponse_Name *smithy.Schema
-
-var UpdateApiResponse_ProtocolType *smithy.Schema
-
-var UpdateApiResponse_RouteSelectionExpression *smithy.Schema
-
-var UpdateApiResponse_Tags *smithy.Schema
-
-var UpdateApiResponse_Version *smithy.Schema
-
-var UpdateApiResponse_Warnings *smithy.Schema
-
-var UpdateAuthorizerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateAuthorizerRequest",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateAuthorizerRequest_ApiId *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerCredentialsArn *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerId *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerType *smithy.Schema
-
-var UpdateAuthorizerRequest_AuthorizerUri *smithy.Schema
-
-var UpdateAuthorizerRequest_EnableSimpleResponses *smithy.Schema
-
-var UpdateAuthorizerRequest_IdentitySource *smithy.Schema
-
-var UpdateAuthorizerRequest_IdentityValidationExpression *smithy.Schema
-
-var UpdateAuthorizerRequest_JwtConfiguration *smithy.Schema
-
-var UpdateAuthorizerRequest_Name *smithy.Schema
-
-var UpdateAuthorizerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateAuthorizerResponse",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateAuthorizerResponse_AuthorizerCredentialsArn *smithy.Schema
-
-var UpdateAuthorizerResponse_AuthorizerId *smithy.Schema
-
-var UpdateAuthorizerResponse_AuthorizerPayloadFormatVersion *smithy.Schema
-
-var UpdateAuthorizerResponse_AuthorizerResultTtlInSeconds *smithy.Schema
-
-var UpdateAuthorizerResponse_AuthorizerType *smithy.Schema
-
-var UpdateAuthorizerResponse_AuthorizerUri *smithy.Schema
-
-var UpdateAuthorizerResponse_EnableSimpleResponses *smithy.Schema
-
-var UpdateAuthorizerResponse_IdentitySource *smithy.Schema
-
-var UpdateAuthorizerResponse_IdentityValidationExpression *smithy.Schema
-
-var UpdateAuthorizerResponse_JwtConfiguration *smithy.Schema
-
-var UpdateAuthorizerResponse_Name *smithy.Schema
-
-var UpdateDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDeploymentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDeploymentRequest_ApiId *smithy.Schema
-
-var UpdateDeploymentRequest_DeploymentId *smithy.Schema
-
-var UpdateDeploymentRequest_Description *smithy.Schema
-
-var UpdateDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDeploymentResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateDeploymentResponse_AutoDeployed *smithy.Schema
-
-var UpdateDeploymentResponse_CreatedDate *smithy.Schema
-
-var UpdateDeploymentResponse_DeploymentId *smithy.Schema
-
-var UpdateDeploymentResponse_DeploymentStatus *smithy.Schema
-
-var UpdateDeploymentResponse_DeploymentStatusMessage *smithy.Schema
-
-var UpdateDeploymentResponse_Description *smithy.Schema
-
-var UpdateDomainNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDomainNameRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDomainNameRequest_DomainName *smithy.Schema
-
-var UpdateDomainNameRequest_DomainNameConfigurations *smithy.Schema
-
-var UpdateDomainNameRequest_MutualTlsAuthentication *smithy.Schema
-
-var UpdateDomainNameRequest_RoutingMode *smithy.Schema
-
-var UpdateDomainNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateDomainNameResponse",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateDomainNameResponse_ApiMappingSelectionExpression *smithy.Schema
-
-var UpdateDomainNameResponse_DomainName *smithy.Schema
-
-var UpdateDomainNameResponse_DomainNameArn *smithy.Schema
-
-var UpdateDomainNameResponse_DomainNameConfigurations *smithy.Schema
-
-var UpdateDomainNameResponse_MutualTlsAuthentication *smithy.Schema
-
-var UpdateDomainNameResponse_RoutingMode *smithy.Schema
-
-var UpdateDomainNameResponse_Tags *smithy.Schema
-
-var UpdateIntegrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegrationRequest",
-}, smithy.ShapeTypeStructure, 19)
-var UpdateIntegrationRequest_ApiId *smithy.Schema
-
-var UpdateIntegrationRequest_ConnectionId *smithy.Schema
-
-var UpdateIntegrationRequest_ConnectionType *smithy.Schema
-
-var UpdateIntegrationRequest_ContentHandlingStrategy *smithy.Schema
-
-var UpdateIntegrationRequest_CredentialsArn *smithy.Schema
-
-var UpdateIntegrationRequest_Description *smithy.Schema
-
-var UpdateIntegrationRequest_IntegrationId *smithy.Schema
-
-var UpdateIntegrationRequest_IntegrationMethod *smithy.Schema
-
-var UpdateIntegrationRequest_IntegrationSubtype *smithy.Schema
-
-var UpdateIntegrationRequest_IntegrationType *smithy.Schema
-
-var UpdateIntegrationRequest_IntegrationUri *smithy.Schema
-
-var UpdateIntegrationRequest_PassthroughBehavior *smithy.Schema
-
-var UpdateIntegrationRequest_PayloadFormatVersion *smithy.Schema
-
-var UpdateIntegrationRequest_RequestParameters *smithy.Schema
-
-var UpdateIntegrationRequest_RequestTemplates *smithy.Schema
-
-var UpdateIntegrationRequest_ResponseParameters *smithy.Schema
-
-var UpdateIntegrationRequest_TemplateSelectionExpression *smithy.Schema
-
-var UpdateIntegrationRequest_TimeoutInMillis *smithy.Schema
-
-var UpdateIntegrationRequest_TlsConfig *smithy.Schema
-
-var UpdateIntegrationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegrationResult",
-}, smithy.ShapeTypeStructure, 20)
-var UpdateIntegrationResult_ApiGatewayManaged *smithy.Schema
-
-var UpdateIntegrationResult_ConnectionId *smithy.Schema
-
-var UpdateIntegrationResult_ConnectionType *smithy.Schema
-
-var UpdateIntegrationResult_ContentHandlingStrategy *smithy.Schema
-
-var UpdateIntegrationResult_CredentialsArn *smithy.Schema
-
-var UpdateIntegrationResult_Description *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationId *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationMethod *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationResponseSelectionExpression *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationSubtype *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationType *smithy.Schema
-
-var UpdateIntegrationResult_IntegrationUri *smithy.Schema
-
-var UpdateIntegrationResult_PassthroughBehavior *smithy.Schema
-
-var UpdateIntegrationResult_PayloadFormatVersion *smithy.Schema
-
-var UpdateIntegrationResult_RequestParameters *smithy.Schema
-
-var UpdateIntegrationResult_RequestTemplates *smithy.Schema
-
-var UpdateIntegrationResult_ResponseParameters *smithy.Schema
-
-var UpdateIntegrationResult_TemplateSelectionExpression *smithy.Schema
-
-var UpdateIntegrationResult_TimeoutInMillis *smithy.Schema
-
-var UpdateIntegrationResult_TlsConfig *smithy.Schema
-
-var UpdateIntegrationResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegrationResponseRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateIntegrationResponseRequest_ApiId *smithy.Schema
-
-var UpdateIntegrationResponseRequest_ContentHandlingStrategy *smithy.Schema
-
-var UpdateIntegrationResponseRequest_IntegrationId *smithy.Schema
-
-var UpdateIntegrationResponseRequest_IntegrationResponseId *smithy.Schema
-
-var UpdateIntegrationResponseRequest_IntegrationResponseKey *smithy.Schema
-
-var UpdateIntegrationResponseRequest_ResponseParameters *smithy.Schema
-
-var UpdateIntegrationResponseRequest_ResponseTemplates *smithy.Schema
-
-var UpdateIntegrationResponseRequest_TemplateSelectionExpression *smithy.Schema
-
-var UpdateIntegrationResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateIntegrationResponseResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateIntegrationResponseResponse_ContentHandlingStrategy *smithy.Schema
-
-var UpdateIntegrationResponseResponse_IntegrationResponseId *smithy.Schema
-
-var UpdateIntegrationResponseResponse_IntegrationResponseKey *smithy.Schema
-
-var UpdateIntegrationResponseResponse_ResponseParameters *smithy.Schema
-
-var UpdateIntegrationResponseResponse_ResponseTemplates *smithy.Schema
-
-var UpdateIntegrationResponseResponse_TemplateSelectionExpression *smithy.Schema
-
-var UpdateModelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateModelRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateModelRequest_ApiId *smithy.Schema
-
-var UpdateModelRequest_ContentType *smithy.Schema
-
-var UpdateModelRequest_Description *smithy.Schema
-
-var UpdateModelRequest_ModelId *smithy.Schema
-
-var UpdateModelRequest_Name *smithy.Schema
-
-var UpdateModelRequest_Schema *smithy.Schema
-
-var UpdateModelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateModelResponse",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateModelResponse_ContentType *smithy.Schema
-
-var UpdateModelResponse_Description *smithy.Schema
-
-var UpdateModelResponse_ModelId *smithy.Schema
-
-var UpdateModelResponse_Name *smithy.Schema
-
-var UpdateModelResponse_Schema *smithy.Schema
-
-var UpdatePortalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortalRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdatePortalRequest_Authorization *smithy.Schema
-
-var UpdatePortalRequest_EndpointConfiguration *smithy.Schema
-
-var UpdatePortalRequest_IncludedPortalProductArns *smithy.Schema
-
-var UpdatePortalRequest_LogoUri *smithy.Schema
-
-var UpdatePortalRequest_PortalContent *smithy.Schema
-
-var UpdatePortalRequest_PortalId *smithy.Schema
-
-var UpdatePortalRequest_RumAppMonitorName *smithy.Schema
-
-var UpdatePortalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortalResponse",
-}, smithy.ShapeTypeStructure, 14)
-var UpdatePortalResponse_Authorization *smithy.Schema
-
-var UpdatePortalResponse_EndpointConfiguration *smithy.Schema
-
-var UpdatePortalResponse_IncludedPortalProductArns *smithy.Schema
-
-var UpdatePortalResponse_LastModified *smithy.Schema
-
-var UpdatePortalResponse_LastPublished *smithy.Schema
-
-var UpdatePortalResponse_LastPublishedDescription *smithy.Schema
-
-var UpdatePortalResponse_PortalArn *smithy.Schema
-
-var UpdatePortalResponse_PortalContent *smithy.Schema
-
-var UpdatePortalResponse_PortalId *smithy.Schema
-
-var UpdatePortalResponse_Preview *smithy.Schema
-
-var UpdatePortalResponse_PublishStatus *smithy.Schema
-
-var UpdatePortalResponse_RumAppMonitorName *smithy.Schema
-
-var UpdatePortalResponse_StatusException *smithy.Schema
-
-var UpdatePortalResponse_Tags *smithy.Schema
-
-var UpdatePortalProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortalProductRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdatePortalProductRequest_Description *smithy.Schema
-
-var UpdatePortalProductRequest_DisplayName *smithy.Schema
-
-var UpdatePortalProductRequest_DisplayOrder *smithy.Schema
-
-var UpdatePortalProductRequest_PortalProductId *smithy.Schema
-
-var UpdatePortalProductResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdatePortalProductResponse",
-}, smithy.ShapeTypeStructure, 7)
-var UpdatePortalProductResponse_Description *smithy.Schema
-
-var UpdatePortalProductResponse_DisplayName *smithy.Schema
-
-var UpdatePortalProductResponse_DisplayOrder *smithy.Schema
-
-var UpdatePortalProductResponse_LastModified *smithy.Schema
-
-var UpdatePortalProductResponse_PortalProductArn *smithy.Schema
-
-var UpdatePortalProductResponse_PortalProductId *smithy.Schema
-
-var UpdatePortalProductResponse_Tags *smithy.Schema
-
-var UpdateProductPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductPageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateProductPageRequest_DisplayContent *smithy.Schema
-
-var UpdateProductPageRequest_PortalProductId *smithy.Schema
-
-var UpdateProductPageRequest_ProductPageId *smithy.Schema
-
-var UpdateProductPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductPageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateProductPageResponse_DisplayContent *smithy.Schema
-
-var UpdateProductPageResponse_LastModified *smithy.Schema
-
-var UpdateProductPageResponse_ProductPageArn *smithy.Schema
-
-var UpdateProductPageResponse_ProductPageId *smithy.Schema
-
-var UpdateProductRestEndpointPageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductRestEndpointPageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateProductRestEndpointPageRequest_DisplayContent *smithy.Schema
-
-var UpdateProductRestEndpointPageRequest_PortalProductId *smithy.Schema
-
-var UpdateProductRestEndpointPageRequest_ProductRestEndpointPageId *smithy.Schema
-
-var UpdateProductRestEndpointPageRequest_TryItState *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateProductRestEndpointPageResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateProductRestEndpointPageResponse_DisplayContent *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_LastModified *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_ProductRestEndpointPageArn *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_ProductRestEndpointPageId *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_RestEndpointIdentifier *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_Status *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_StatusException *smithy.Schema
-
-var UpdateProductRestEndpointPageResponse_TryItState *smithy.Schema
-
-var UpdateRouteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRouteRequest",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateRouteRequest_ApiId *smithy.Schema
-
-var UpdateRouteRequest_ApiKeyRequired *smithy.Schema
-
-var UpdateRouteRequest_AuthorizationScopes *smithy.Schema
-
-var UpdateRouteRequest_AuthorizationType *smithy.Schema
-
-var UpdateRouteRequest_AuthorizerId *smithy.Schema
-
-var UpdateRouteRequest_ModelSelectionExpression *smithy.Schema
-
-var UpdateRouteRequest_OperationName *smithy.Schema
-
-var UpdateRouteRequest_RequestModels *smithy.Schema
-
-var UpdateRouteRequest_RequestParameters *smithy.Schema
-
-var UpdateRouteRequest_RouteId *smithy.Schema
-
-var UpdateRouteRequest_RouteKey *smithy.Schema
-
-var UpdateRouteRequest_RouteResponseSelectionExpression *smithy.Schema
-
-var UpdateRouteRequest_Target *smithy.Schema
-
-var UpdateRouteResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRouteResult",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateRouteResult_ApiGatewayManaged *smithy.Schema
-
-var UpdateRouteResult_ApiKeyRequired *smithy.Schema
-
-var UpdateRouteResult_AuthorizationScopes *smithy.Schema
-
-var UpdateRouteResult_AuthorizationType *smithy.Schema
-
-var UpdateRouteResult_AuthorizerId *smithy.Schema
-
-var UpdateRouteResult_ModelSelectionExpression *smithy.Schema
-
-var UpdateRouteResult_OperationName *smithy.Schema
-
-var UpdateRouteResult_RequestModels *smithy.Schema
-
-var UpdateRouteResult_RequestParameters *smithy.Schema
-
-var UpdateRouteResult_RouteId *smithy.Schema
-
-var UpdateRouteResult_RouteKey *smithy.Schema
-
-var UpdateRouteResult_RouteResponseSelectionExpression *smithy.Schema
-
-var UpdateRouteResult_Target *smithy.Schema
-
-var UpdateRouteResponseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRouteResponseRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateRouteResponseRequest_ApiId *smithy.Schema
-
-var UpdateRouteResponseRequest_ModelSelectionExpression *smithy.Schema
-
-var UpdateRouteResponseRequest_ResponseModels *smithy.Schema
-
-var UpdateRouteResponseRequest_ResponseParameters *smithy.Schema
-
-var UpdateRouteResponseRequest_RouteId *smithy.Schema
-
-var UpdateRouteResponseRequest_RouteResponseId *smithy.Schema
-
-var UpdateRouteResponseRequest_RouteResponseKey *smithy.Schema
-
-var UpdateRouteResponseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateRouteResponseResponse",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRouteResponseResponse_ModelSelectionExpression *smithy.Schema
-
-var UpdateRouteResponseResponse_ResponseModels *smithy.Schema
-
-var UpdateRouteResponseResponse_ResponseParameters *smithy.Schema
-
-var UpdateRouteResponseResponse_RouteResponseId *smithy.Schema
-
-var UpdateRouteResponseResponse_RouteResponseKey *smithy.Schema
-
-var UpdateStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateStageRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateStageRequest_AccessLogSettings *smithy.Schema
-
-var UpdateStageRequest_ApiId *smithy.Schema
-
-var UpdateStageRequest_AutoDeploy *smithy.Schema
-
-var UpdateStageRequest_ClientCertificateId *smithy.Schema
-
-var UpdateStageRequest_DefaultRouteSettings *smithy.Schema
-
-var UpdateStageRequest_DeploymentId *smithy.Schema
-
-var UpdateStageRequest_Description *smithy.Schema
-
-var UpdateStageRequest_RouteSettings *smithy.Schema
-
-var UpdateStageRequest_StageName *smithy.Schema
-
-var UpdateStageRequest_StageVariables *smithy.Schema
-
-var UpdateStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateStageResponse",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateStageResponse_AccessLogSettings *smithy.Schema
-
-var UpdateStageResponse_ApiGatewayManaged *smithy.Schema
-
-var UpdateStageResponse_AutoDeploy *smithy.Schema
-
-var UpdateStageResponse_ClientCertificateId *smithy.Schema
-
-var UpdateStageResponse_CreatedDate *smithy.Schema
-
-var UpdateStageResponse_DefaultRouteSettings *smithy.Schema
-
-var UpdateStageResponse_DeploymentId *smithy.Schema
-
-var UpdateStageResponse_Description *smithy.Schema
-
-var UpdateStageResponse_LastDeploymentStatusMessage *smithy.Schema
-
-var UpdateStageResponse_LastUpdatedDate *smithy.Schema
-
-var UpdateStageResponse_RouteSettings *smithy.Schema
-
-var UpdateStageResponse_StageName *smithy.Schema
-
-var UpdateStageResponse_StageVariables *smithy.Schema
-
-var UpdateStageResponse_Tags *smithy.Schema
-
-var UpdateVpcLinkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateVpcLinkRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateVpcLinkRequest_Name *smithy.Schema
-
-var UpdateVpcLinkRequest_VpcLinkId *smithy.Schema
-
-var UpdateVpcLinkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewayv2",
-	Name:      "UpdateVpcLinkResponse",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateVpcLinkResponse_CreatedDate *smithy.Schema
-
-var UpdateVpcLinkResponse_Name *smithy.Schema
-
-var UpdateVpcLinkResponse_SecurityGroupIds *smithy.Schema
-
-var UpdateVpcLinkResponse_SubnetIds *smithy.Schema
-
-var UpdateVpcLinkResponse_Tags *smithy.Schema
-
-var UpdateVpcLinkResponse_VpcLinkId *smithy.Schema
-
-var UpdateVpcLinkResponse_VpcLinkStatus *smithy.Schema
-
-var UpdateVpcLinkResponse_VpcLinkStatusMessage *smithy.Schema
-
-var UpdateVpcLinkResponse_VpcLinkVersion *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	___listOf__string_member = ___listOf__string.AddMember("member", ___string)
-
-	___listOf__stringMin20Max2048_member = ___listOf__stringMin20Max2048.AddMember("member", ___stringMin20Max2048)
-
-	_CorsHeaderList_member = _CorsHeaderList.AddMember("member", ___string)
-
-	_CorsMethodList_member = _CorsMethodList.AddMember("member", _StringWithLengthBetween1And64)
-
-	_CorsOriginList_member = _CorsOriginList.AddMember("member", ___string)
-
-	Cors_AllowCredentials = Cors.AddMember("AllowCredentials", ___boolean, &smithytraits.JSONName{Name: "allowCredentials"})
-
-	Cors_AllowHeaders = Cors.AddMember("AllowHeaders", _CorsHeaderList, &smithytraits.JSONName{Name: "allowHeaders"})
-
-	Cors_AllowMethods = Cors.AddMember("AllowMethods", _CorsMethodList, &smithytraits.JSONName{Name: "allowMethods"})
-
-	Cors_AllowOrigins = Cors.AddMember("AllowOrigins", _CorsOriginList, &smithytraits.JSONName{Name: "allowOrigins"})
-
-	Cors_ExposeHeaders = Cors.AddMember("ExposeHeaders", _CorsHeaderList, &smithytraits.JSONName{Name: "exposeHeaders"})
-
-	Cors_MaxAge = Cors.AddMember("MaxAge", _IntegerWithLengthBetweenMinus1And86400, &smithytraits.JSONName{Name: "maxAge"})
-
-	IpAddressType_ipv4 = IpAddressType.AddMember("ipv4", smithyprelude.Unit)
-
-	IpAddressType_dualstack = IpAddressType.AddMember("dualstack", smithyprelude.Unit)
-
-	ProtocolType_WEBSOCKET = ProtocolType.AddMember("WEBSOCKET", smithyprelude.Unit)
-
-	ProtocolType_HTTP = ProtocolType.AddMember("HTTP", smithyprelude.Unit)
-
-	_Tags_key = _Tags.AddMember("key", ___string)
-
-	_Tags_value = _Tags.AddMember("value", _StringWithLengthBetween1And1600)
-
-	Api_ApiEndpoint = Api.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	Api_ApiGatewayManaged = Api.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	Api_ApiId = Api.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	Api_ApiKeySelectionExpression = Api.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	Api_CorsConfiguration = Api.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	Api_CreatedDate = Api.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	Api_Description = Api.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	Api_DisableSchemaValidation = Api.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	Api_DisableExecuteApiEndpoint = Api.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	Api_ImportInfo = Api.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	Api_IpAddressType = Api.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	Api_Name = Api.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	Api_ProtocolType = Api.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	Api_RouteSelectionExpression = Api.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	Api_Tags = Api.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	Api_Version = Api.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	Api_Warnings = Api.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	___listOfApi_member = ___listOfApi.AddMember("member", Api)
-
-	ApiMapping_ApiId = ApiMapping.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	ApiMapping_ApiMappingId = ApiMapping.AddMember("ApiMappingId", _Id, &smithytraits.JSONName{Name: "apiMappingId"})
-
-	ApiMapping_ApiMappingKey = ApiMapping.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	ApiMapping_Stage = ApiMapping.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	___listOfApiMapping_member = ___listOfApiMapping.AddMember("member", ApiMapping)
-
-	AuthorizerType_REQUEST = AuthorizerType.AddMember("REQUEST", smithyprelude.Unit)
-
-	AuthorizerType_JWT = AuthorizerType.AddMember("JWT", smithyprelude.Unit)
-
-	_IdentitySourceList_member = _IdentitySourceList.AddMember("member", ___string)
-
-	JWTConfiguration_Audience = JWTConfiguration.AddMember("Audience", ___listOf__string, &smithytraits.JSONName{Name: "audience"})
-
-	JWTConfiguration_Issuer = JWTConfiguration.AddMember("Issuer", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "issuer"})
-
-	Authorizer_AuthorizerCredentialsArn = Authorizer.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	Authorizer_AuthorizerId = Authorizer.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	Authorizer_AuthorizerPayloadFormatVersion = Authorizer.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	Authorizer_AuthorizerResultTtlInSeconds = Authorizer.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	Authorizer_AuthorizerType = Authorizer.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	Authorizer_AuthorizerUri = Authorizer.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	Authorizer_EnableSimpleResponses = Authorizer.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	Authorizer_IdentitySource = Authorizer.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	Authorizer_IdentityValidationExpression = Authorizer.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	Authorizer_JwtConfiguration = Authorizer.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	Authorizer_Name = Authorizer.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	___listOfAuthorizer_member = ___listOfAuthorizer.AddMember("member", Authorizer)
-
-	DeploymentStatus_PENDING = DeploymentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	DeploymentStatus_FAILED = DeploymentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DeploymentStatus_DEPLOYED = DeploymentStatus.AddMember("DEPLOYED", smithyprelude.Unit)
-
-	Deployment_AutoDeployed = Deployment.AddMember("AutoDeployed", ___boolean, &smithytraits.JSONName{Name: "autoDeployed"})
-
-	Deployment_CreatedDate = Deployment.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	Deployment_DeploymentId = Deployment.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	Deployment_DeploymentStatus = Deployment.AddMember("DeploymentStatus", DeploymentStatus, &smithytraits.JSONName{Name: "deploymentStatus"})
-
-	Deployment_DeploymentStatusMessage = Deployment.AddMember("DeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "deploymentStatusMessage"})
-
-	Deployment_Description = Deployment.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	___listOfDeployment_member = ___listOfDeployment.AddMember("member", Deployment)
-
-	DomainNameStatus_AVAILABLE = DomainNameStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DomainNameStatus_UPDATING = DomainNameStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	DomainNameStatus_PENDING_CERTIFICATE_REIMPORT = DomainNameStatus.AddMember("PENDING_CERTIFICATE_REIMPORT", smithyprelude.Unit)
-
-	DomainNameStatus_PENDING_OWNERSHIP_VERIFICATION = DomainNameStatus.AddMember("PENDING_OWNERSHIP_VERIFICATION", smithyprelude.Unit)
-
-	EndpointType_REGIONAL = EndpointType.AddMember("REGIONAL", smithyprelude.Unit)
-
-	EndpointType_EDGE = EndpointType.AddMember("EDGE", smithyprelude.Unit)
-
-	SecurityPolicy_TLS_1_0 = SecurityPolicy.AddMember("TLS_1_0", smithyprelude.Unit)
-
-	SecurityPolicy_TLS_1_2 = SecurityPolicy.AddMember("TLS_1_2", smithyprelude.Unit)
-
-	DomainNameConfiguration_ApiGatewayDomainName = DomainNameConfiguration.AddMember("ApiGatewayDomainName", ___string, &smithytraits.JSONName{Name: "apiGatewayDomainName"})
-
-	DomainNameConfiguration_CertificateArn = DomainNameConfiguration.AddMember("CertificateArn", _Arn, &smithytraits.JSONName{Name: "certificateArn"})
-
-	DomainNameConfiguration_CertificateName = DomainNameConfiguration.AddMember("CertificateName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "certificateName"})
-
-	DomainNameConfiguration_CertificateUploadDate = DomainNameConfiguration.AddMember("CertificateUploadDate", ___timestampIso8601, &smithytraits.JSONName{Name: "certificateUploadDate"})
-
-	DomainNameConfiguration_DomainNameStatus = DomainNameConfiguration.AddMember("DomainNameStatus", DomainNameStatus, &smithytraits.JSONName{Name: "domainNameStatus"})
-
-	DomainNameConfiguration_DomainNameStatusMessage = DomainNameConfiguration.AddMember("DomainNameStatusMessage", ___string, &smithytraits.JSONName{Name: "domainNameStatusMessage"})
-
-	DomainNameConfiguration_EndpointType = DomainNameConfiguration.AddMember("EndpointType", EndpointType, &smithytraits.JSONName{Name: "endpointType"})
-
-	DomainNameConfiguration_HostedZoneId = DomainNameConfiguration.AddMember("HostedZoneId", ___string, &smithytraits.JSONName{Name: "hostedZoneId"})
-
-	DomainNameConfiguration_IpAddressType = DomainNameConfiguration.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	DomainNameConfiguration_SecurityPolicy = DomainNameConfiguration.AddMember("SecurityPolicy", SecurityPolicy, &smithytraits.JSONName{Name: "securityPolicy"})
-
-	DomainNameConfiguration_OwnershipVerificationCertificateArn = DomainNameConfiguration.AddMember("OwnershipVerificationCertificateArn", _Arn, &smithytraits.JSONName{Name: "ownershipVerificationCertificateArn"})
-
-	_DomainNameConfigurations_member = _DomainNameConfigurations.AddMember("member", DomainNameConfiguration)
-
-	MutualTlsAuthentication_TruststoreUri = MutualTlsAuthentication.AddMember("TruststoreUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "truststoreUri"})
-
-	MutualTlsAuthentication_TruststoreVersion = MutualTlsAuthentication.AddMember("TruststoreVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "truststoreVersion"})
-
-	MutualTlsAuthentication_TruststoreWarnings = MutualTlsAuthentication.AddMember("TruststoreWarnings", ___listOf__string, &smithytraits.JSONName{Name: "truststoreWarnings"})
-
-	RoutingMode_API_MAPPING_ONLY = RoutingMode.AddMember("API_MAPPING_ONLY", smithyprelude.Unit)
-
-	RoutingMode_ROUTING_RULE_ONLY = RoutingMode.AddMember("ROUTING_RULE_ONLY", smithyprelude.Unit)
-
-	RoutingMode_ROUTING_RULE_THEN_API_MAPPING = RoutingMode.AddMember("ROUTING_RULE_THEN_API_MAPPING", smithyprelude.Unit)
-
-	DomainName_ApiMappingSelectionExpression = DomainName.AddMember("ApiMappingSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiMappingSelectionExpression"})
-
-	DomainName_DomainName = DomainName.AddMember("DomainName", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "domainName"})
-
-	DomainName_DomainNameArn = DomainName.AddMember("DomainNameArn", _Arn, &smithytraits.JSONName{Name: "domainNameArn"})
-
-	DomainName_DomainNameConfigurations = DomainName.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	DomainName_MutualTlsAuthentication = DomainName.AddMember("MutualTlsAuthentication", MutualTlsAuthentication, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	DomainName_RoutingMode = DomainName.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	DomainName_Tags = DomainName.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfDomainName_member = ___listOfDomainName.AddMember("member", DomainName)
-
-	ConnectionType_INTERNET = ConnectionType.AddMember("INTERNET", smithyprelude.Unit)
-
-	ConnectionType_VPC_LINK = ConnectionType.AddMember("VPC_LINK", smithyprelude.Unit)
-
-	ContentHandlingStrategy_CONVERT_TO_BINARY = ContentHandlingStrategy.AddMember("CONVERT_TO_BINARY", smithyprelude.Unit)
-
-	ContentHandlingStrategy_CONVERT_TO_TEXT = ContentHandlingStrategy.AddMember("CONVERT_TO_TEXT", smithyprelude.Unit)
-
-	IntegrationType_AWS = IntegrationType.AddMember("AWS", smithyprelude.Unit)
-
-	IntegrationType_HTTP = IntegrationType.AddMember("HTTP", smithyprelude.Unit)
-
-	IntegrationType_MOCK = IntegrationType.AddMember("MOCK", smithyprelude.Unit)
-
-	IntegrationType_HTTP_PROXY = IntegrationType.AddMember("HTTP_PROXY", smithyprelude.Unit)
-
-	IntegrationType_AWS_PROXY = IntegrationType.AddMember("AWS_PROXY", smithyprelude.Unit)
-
-	PassthroughBehavior_WHEN_NO_MATCH = PassthroughBehavior.AddMember("WHEN_NO_MATCH", smithyprelude.Unit)
-
-	PassthroughBehavior_NEVER = PassthroughBehavior.AddMember("NEVER", smithyprelude.Unit)
-
-	PassthroughBehavior_WHEN_NO_TEMPLATES = PassthroughBehavior.AddMember("WHEN_NO_TEMPLATES", smithyprelude.Unit)
-
-	_IntegrationParameters_key = _IntegrationParameters.AddMember("key", ___string)
-
-	_IntegrationParameters_value = _IntegrationParameters.AddMember("value", _StringWithLengthBetween1And512)
-
-	_TemplateMap_key = _TemplateMap.AddMember("key", ___string)
-
-	_TemplateMap_value = _TemplateMap.AddMember("value", _StringWithLengthBetween0And32K)
-
-	_ResponseParameters_key = _ResponseParameters.AddMember("key", ___string)
-
-	_ResponseParameters_value = _ResponseParameters.AddMember("value", _IntegrationParameters)
-
-	TlsConfig_ServerNameToVerify = TlsConfig.AddMember("ServerNameToVerify", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "serverNameToVerify"})
-
-	Integration_ApiGatewayManaged = Integration.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	Integration_ConnectionId = Integration.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	Integration_ConnectionType = Integration.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	Integration_ContentHandlingStrategy = Integration.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	Integration_CredentialsArn = Integration.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	Integration_Description = Integration.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	Integration_IntegrationId = Integration.AddMember("IntegrationId", _Id, &smithytraits.JSONName{Name: "integrationId"})
-
-	Integration_IntegrationMethod = Integration.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	Integration_IntegrationResponseSelectionExpression = Integration.AddMember("IntegrationResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "integrationResponseSelectionExpression"})
-
-	Integration_IntegrationSubtype = Integration.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	Integration_IntegrationType = Integration.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	Integration_IntegrationUri = Integration.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	Integration_PassthroughBehavior = Integration.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	Integration_PayloadFormatVersion = Integration.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	Integration_RequestParameters = Integration.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	Integration_RequestTemplates = Integration.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	Integration_ResponseParameters = Integration.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	Integration_TemplateSelectionExpression = Integration.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	Integration_TimeoutInMillis = Integration.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	Integration_TlsConfig = Integration.AddMember("TlsConfig", TlsConfig, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	___listOfIntegration_member = ___listOfIntegration.AddMember("member", Integration)
-
-	IntegrationResponse_ContentHandlingStrategy = IntegrationResponse.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	IntegrationResponse_IntegrationResponseId = IntegrationResponse.AddMember("IntegrationResponseId", _Id, &smithytraits.JSONName{Name: "integrationResponseId"})
-
-	IntegrationResponse_IntegrationResponseKey = IntegrationResponse.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	IntegrationResponse_ResponseParameters = IntegrationResponse.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	IntegrationResponse_ResponseTemplates = IntegrationResponse.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	IntegrationResponse_TemplateSelectionExpression = IntegrationResponse.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	___listOfIntegrationResponse_member = ___listOfIntegrationResponse.AddMember("member", IntegrationResponse)
-
-	Model_ContentType = Model.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	Model_Description = Model.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	Model_ModelId = Model.AddMember("ModelId", _Id, &smithytraits.JSONName{Name: "modelId"})
-
-	Model_Name = Model.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	Model_Schema = Model.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	___listOfModel_member = ___listOfModel.AddMember("member", Model)
-
-	PortalProductSummary_Description = PortalProductSummary.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	PortalProductSummary_DisplayName = PortalProductSummary.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	PortalProductSummary_LastModified = PortalProductSummary.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	PortalProductSummary_PortalProductArn = PortalProductSummary.AddMember("PortalProductArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalProductArn"})
-
-	PortalProductSummary_PortalProductId = PortalProductSummary.AddMember("PortalProductId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalProductId"})
-
-	PortalProductSummary_Tags = PortalProductSummary.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfPortalProductSummary_member = ___listOfPortalProductSummary.AddMember("member", PortalProductSummary)
-
-	CognitoConfig_AppClientId = CognitoConfig.AddMember("AppClientId", ___stringMin1Max256, &smithytraits.JSONName{Name: "appClientId"})
-
-	CognitoConfig_UserPoolArn = CognitoConfig.AddMember("UserPoolArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "userPoolArn"})
-
-	CognitoConfig_UserPoolDomain = CognitoConfig.AddMember("UserPoolDomain", ___stringMin20Max2048, &smithytraits.JSONName{Name: "userPoolDomain"})
-
-	Authorization_CognitoConfig = Authorization.AddMember("CognitoConfig", CognitoConfig, &smithytraits.JSONName{Name: "cognitoConfig"})
-
-	Authorization_None = Authorization.AddMember("None", None, &smithytraits.JSONName{Name: "none"})
-
-	EndpointConfigurationResponse_CertificateArn = EndpointConfigurationResponse.AddMember("CertificateArn", ___stringMin10Max2048, &smithytraits.JSONName{Name: "certificateArn"})
-
-	EndpointConfigurationResponse_DomainName = EndpointConfigurationResponse.AddMember("DomainName", ___stringMin3Max256, &smithytraits.JSONName{Name: "domainName"})
-
-	EndpointConfigurationResponse_PortalDefaultDomainName = EndpointConfigurationResponse.AddMember("PortalDefaultDomainName", ___stringMin3Max256, &smithytraits.JSONName{Name: "portalDefaultDomainName"})
-
-	EndpointConfigurationResponse_PortalDomainHostedZoneId = EndpointConfigurationResponse.AddMember("PortalDomainHostedZoneId", ___stringMin1Max64, &smithytraits.JSONName{Name: "portalDomainHostedZoneId"})
-
-	CustomColors_AccentColor = CustomColors.AddMember("AccentColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "accentColor"})
-
-	CustomColors_BackgroundColor = CustomColors.AddMember("BackgroundColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "backgroundColor"})
-
-	CustomColors_ErrorValidationColor = CustomColors.AddMember("ErrorValidationColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "errorValidationColor"})
-
-	CustomColors_HeaderColor = CustomColors.AddMember("HeaderColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "headerColor"})
-
-	CustomColors_NavigationColor = CustomColors.AddMember("NavigationColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "navigationColor"})
-
-	CustomColors_TextColor = CustomColors.AddMember("TextColor", ___stringMin1Max16, &smithytraits.JSONName{Name: "textColor"})
-
-	PortalTheme_CustomColors = PortalTheme.AddMember("CustomColors", CustomColors, &smithytraits.JSONName{Name: "customColors"})
-
-	PortalTheme_LogoLastUploaded = PortalTheme.AddMember("LogoLastUploaded", ___timestampIso8601, &smithytraits.JSONName{Name: "logoLastUploaded"})
-
-	PortalContent_Description = PortalContent.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	PortalContent_DisplayName = PortalContent.AddMember("DisplayName", ___stringMin3Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	PortalContent_Theme = PortalContent.AddMember("Theme", PortalTheme, &smithytraits.JSONName{Name: "theme"})
-
-	PreviewStatus_PREVIEW_IN_PROGRESS = PreviewStatus.AddMember("PREVIEW_IN_PROGRESS", smithyprelude.Unit)
-
-	PreviewStatus_PREVIEW_FAILED = PreviewStatus.AddMember("PREVIEW_FAILED", smithyprelude.Unit)
-
-	PreviewStatus_PREVIEW_READY = PreviewStatus.AddMember("PREVIEW_READY", smithyprelude.Unit)
-
-	StatusException_Exception = StatusException.AddMember("Exception", ___stringMin1Max256, &smithytraits.JSONName{Name: "exception"})
-
-	StatusException_Message = StatusException.AddMember("Message", ___stringMin1Max2048, &smithytraits.JSONName{Name: "message"})
-
-	Preview_PreviewStatus = Preview.AddMember("PreviewStatus", PreviewStatus, &smithytraits.JSONName{Name: "previewStatus"})
-
-	Preview_PreviewUrl = Preview.AddMember("PreviewUrl", ___string, &smithytraits.JSONName{Name: "previewUrl"})
-
-	Preview_StatusException = Preview.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	PublishStatus_PUBLISHED = PublishStatus.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	PublishStatus_PUBLISH_IN_PROGRESS = PublishStatus.AddMember("PUBLISH_IN_PROGRESS", smithyprelude.Unit)
-
-	PublishStatus_PUBLISH_FAILED = PublishStatus.AddMember("PUBLISH_FAILED", smithyprelude.Unit)
-
-	PublishStatus_DISABLE_IN_PROGRESS = PublishStatus.AddMember("DISABLE_IN_PROGRESS", smithyprelude.Unit)
-
-	PublishStatus_DISABLE_FAILED = PublishStatus.AddMember("DISABLE_FAILED", smithyprelude.Unit)
-
-	PublishStatus_DISABLED = PublishStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	PortalSummary_Authorization = PortalSummary.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	PortalSummary_EndpointConfiguration = PortalSummary.AddMember("EndpointConfiguration", EndpointConfigurationResponse, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	PortalSummary_IncludedPortalProductArns = PortalSummary.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	PortalSummary_LastModified = PortalSummary.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	PortalSummary_LastPublished = PortalSummary.AddMember("LastPublished", ___timestampIso8601, &smithytraits.JSONName{Name: "lastPublished"})
-
-	PortalSummary_LastPublishedDescription = PortalSummary.AddMember("LastPublishedDescription", ___stringMin0Max1024, &smithytraits.JSONName{Name: "lastPublishedDescription"})
-
-	PortalSummary_PortalArn = PortalSummary.AddMember("PortalArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalArn"})
-
-	PortalSummary_PortalContent = PortalSummary.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	PortalSummary_PortalId = PortalSummary.AddMember("PortalId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalId"})
-
-	PortalSummary_Preview = PortalSummary.AddMember("Preview", Preview, &smithytraits.JSONName{Name: "preview"})
-
-	PortalSummary_PublishStatus = PortalSummary.AddMember("PublishStatus", PublishStatus, &smithytraits.JSONName{Name: "publishStatus"})
-
-	PortalSummary_RumAppMonitorName = PortalSummary.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	PortalSummary_StatusException = PortalSummary.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	PortalSummary_Tags = PortalSummary.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfPortalSummary_member = ___listOfPortalSummary.AddMember("member", PortalSummary)
-
-	ProductPageSummaryNoBody_LastModified = ProductPageSummaryNoBody.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	ProductPageSummaryNoBody_PageTitle = ProductPageSummaryNoBody.AddMember("PageTitle", ___stringMin1Max255, &smithytraits.JSONName{Name: "pageTitle"})
-
-	ProductPageSummaryNoBody_ProductPageArn = ProductPageSummaryNoBody.AddMember("ProductPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productPageArn"})
-
-	ProductPageSummaryNoBody_ProductPageId = ProductPageSummaryNoBody.AddMember("ProductPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productPageId"})
-
-	___listOfProductPageSummaryNoBody_member = ___listOfProductPageSummaryNoBody.AddMember("member", ProductPageSummaryNoBody)
-
-	IdentifierParts_Method = IdentifierParts.AddMember("Method", ___stringMin1Max20, &smithytraits.JSONName{Name: "method"})
-
-	IdentifierParts_Path = IdentifierParts.AddMember("Path", ___stringMin1Max4096, &smithytraits.JSONName{Name: "path"})
-
-	IdentifierParts_RestApiId = IdentifierParts.AddMember("RestApiId", ___stringMin1Max50, &smithytraits.JSONName{Name: "restApiId"})
-
-	IdentifierParts_Stage = IdentifierParts.AddMember("Stage", ___stringMin1Max128, &smithytraits.JSONName{Name: "stage"})
-
-	RestEndpointIdentifier_IdentifierParts = RestEndpointIdentifier.AddMember("IdentifierParts", IdentifierParts, &smithytraits.JSONName{Name: "identifierParts"})
-
-	Status_AVAILABLE = Status.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	Status_IN_PROGRESS = Status.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	TryItState_ENABLED = TryItState.AddMember("ENABLED", smithyprelude.Unit)
-
-	TryItState_DISABLED = TryItState.AddMember("DISABLED", smithyprelude.Unit)
-
-	ProductRestEndpointPageSummaryNoBody_Endpoint = ProductRestEndpointPageSummaryNoBody.AddMember("Endpoint", ___stringMin1Max1024, &smithytraits.JSONName{Name: "endpoint"})
-
-	ProductRestEndpointPageSummaryNoBody_LastModified = ProductRestEndpointPageSummaryNoBody.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	ProductRestEndpointPageSummaryNoBody_OperationName = ProductRestEndpointPageSummaryNoBody.AddMember("OperationName", ___stringMin1Max255, &smithytraits.JSONName{Name: "operationName"})
-
-	ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageArn = ProductRestEndpointPageSummaryNoBody.AddMember("ProductRestEndpointPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productRestEndpointPageArn"})
-
-	ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageId = ProductRestEndpointPageSummaryNoBody.AddMember("ProductRestEndpointPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productRestEndpointPageId"})
-
-	ProductRestEndpointPageSummaryNoBody_RestEndpointIdentifier = ProductRestEndpointPageSummaryNoBody.AddMember("RestEndpointIdentifier", RestEndpointIdentifier, &smithytraits.JSONName{Name: "restEndpointIdentifier"})
-
-	ProductRestEndpointPageSummaryNoBody_Status = ProductRestEndpointPageSummaryNoBody.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	ProductRestEndpointPageSummaryNoBody_StatusException = ProductRestEndpointPageSummaryNoBody.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	ProductRestEndpointPageSummaryNoBody_TryItState = ProductRestEndpointPageSummaryNoBody.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	___listOfProductRestEndpointPageSummaryNoBody_member = ___listOfProductRestEndpointPageSummaryNoBody.AddMember("member", ProductRestEndpointPageSummaryNoBody)
-
-	_AuthorizationScopes_member = _AuthorizationScopes.AddMember("member", _StringWithLengthBetween1And64)
-
-	AuthorizationType_NONE = AuthorizationType.AddMember("NONE", smithyprelude.Unit)
-
-	AuthorizationType_AWS_IAM = AuthorizationType.AddMember("AWS_IAM", smithyprelude.Unit)
-
-	AuthorizationType_CUSTOM = AuthorizationType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	AuthorizationType_JWT = AuthorizationType.AddMember("JWT", smithyprelude.Unit)
-
-	_RouteModels_key = _RouteModels.AddMember("key", ___string)
-
-	_RouteModels_value = _RouteModels.AddMember("value", _StringWithLengthBetween1And128)
-
-	ParameterConstraints_Required = ParameterConstraints.AddMember("Required", ___boolean, &smithytraits.JSONName{Name: "required"})
-
-	_RouteParameters_key = _RouteParameters.AddMember("key", ___string)
-
-	_RouteParameters_value = _RouteParameters.AddMember("value", ParameterConstraints)
-
-	Route_ApiGatewayManaged = Route.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	Route_ApiKeyRequired = Route.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	Route_AuthorizationScopes = Route.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	Route_AuthorizationType = Route.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	Route_AuthorizerId = Route.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	Route_ModelSelectionExpression = Route.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	Route_OperationName = Route.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	Route_RequestModels = Route.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	Route_RequestParameters = Route.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	Route_RouteId = Route.AddMember("RouteId", _Id, &smithytraits.JSONName{Name: "routeId"})
-
-	Route_RouteKey = Route.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	Route_RouteResponseSelectionExpression = Route.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	Route_Target = Route.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	___listOfRoute_member = ___listOfRoute.AddMember("member", Route)
-
-	RouteResponse_ModelSelectionExpression = RouteResponse.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	RouteResponse_ResponseModels = RouteResponse.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	RouteResponse_ResponseParameters = RouteResponse.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	RouteResponse_RouteResponseId = RouteResponse.AddMember("RouteResponseId", _Id, &smithytraits.JSONName{Name: "routeResponseId"})
-
-	RouteResponse_RouteResponseKey = RouteResponse.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	___listOfRouteResponse_member = ___listOfRouteResponse.AddMember("member", RouteResponse)
-
-	RoutingRuleActionInvokeApi_ApiId = RoutingRuleActionInvokeApi.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	RoutingRuleActionInvokeApi_Stage = RoutingRuleActionInvokeApi.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	RoutingRuleActionInvokeApi_StripBasePath = RoutingRuleActionInvokeApi.AddMember("StripBasePath", ___boolean, &smithytraits.JSONName{Name: "stripBasePath"})
-
-	RoutingRuleAction_InvokeApi = RoutingRuleAction.AddMember("InvokeApi", RoutingRuleActionInvokeApi, &smithytraits.JSONName{Name: "invokeApi"})
-
-	___listOfRoutingRuleAction_member = ___listOfRoutingRuleAction.AddMember("member", RoutingRuleAction)
-
-	___listOfSelectionKey_member = ___listOfSelectionKey.AddMember("member", _SelectionKey)
-
-	RoutingRuleMatchBasePaths_AnyOf = RoutingRuleMatchBasePaths.AddMember("AnyOf", ___listOfSelectionKey, &smithytraits.JSONName{Name: "anyOf"})
-
-	RoutingRuleMatchHeaderValue_Header = RoutingRuleMatchHeaderValue.AddMember("Header", _SelectionKey, &smithytraits.JSONName{Name: "header"})
-
-	RoutingRuleMatchHeaderValue_ValueGlob = RoutingRuleMatchHeaderValue.AddMember("ValueGlob", _SelectionExpression, &smithytraits.JSONName{Name: "valueGlob"})
-
-	___listOfRoutingRuleMatchHeaderValue_member = ___listOfRoutingRuleMatchHeaderValue.AddMember("member", RoutingRuleMatchHeaderValue)
-
-	RoutingRuleMatchHeaders_AnyOf = RoutingRuleMatchHeaders.AddMember("AnyOf", ___listOfRoutingRuleMatchHeaderValue, &smithytraits.JSONName{Name: "anyOf"})
-
-	RoutingRuleCondition_MatchBasePaths = RoutingRuleCondition.AddMember("MatchBasePaths", RoutingRuleMatchBasePaths, &smithytraits.JSONName{Name: "matchBasePaths"})
-
-	RoutingRuleCondition_MatchHeaders = RoutingRuleCondition.AddMember("MatchHeaders", RoutingRuleMatchHeaders, &smithytraits.JSONName{Name: "matchHeaders"})
-
-	___listOfRoutingRuleCondition_member = ___listOfRoutingRuleCondition.AddMember("member", RoutingRuleCondition)
-
-	RoutingRule_Actions = RoutingRule.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	RoutingRule_Conditions = RoutingRule.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	RoutingRule_Priority = RoutingRule.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	RoutingRule_RoutingRuleArn = RoutingRule.AddMember("RoutingRuleArn", _Arn, &smithytraits.JSONName{Name: "routingRuleArn"})
-
-	RoutingRule_RoutingRuleId = RoutingRule.AddMember("RoutingRuleId", _Id, &smithytraits.JSONName{Name: "routingRuleId"})
-
-	___listOfRoutingRule_member = ___listOfRoutingRule.AddMember("member", RoutingRule)
-
-	Section_ProductRestEndpointPageArns = Section.AddMember("ProductRestEndpointPageArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "productRestEndpointPageArns"})
-
-	Section_SectionName = Section.AddMember("SectionName", ___string, &smithytraits.JSONName{Name: "sectionName"})
-
-	___listOfSection_member = ___listOfSection.AddMember("member", Section)
-
-	AccessLogSettings_DestinationArn = AccessLogSettings.AddMember("DestinationArn", _Arn, &smithytraits.JSONName{Name: "destinationArn"})
-
-	AccessLogSettings_Format = AccessLogSettings.AddMember("Format", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "format"})
-
-	LoggingLevel_ERROR = LoggingLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	LoggingLevel_INFO = LoggingLevel.AddMember("INFO", smithyprelude.Unit)
-
-	LoggingLevel_OFF = LoggingLevel.AddMember("OFF", smithyprelude.Unit)
-
-	RouteSettings_DataTraceEnabled = RouteSettings.AddMember("DataTraceEnabled", ___boolean, &smithytraits.JSONName{Name: "dataTraceEnabled"})
-
-	RouteSettings_DetailedMetricsEnabled = RouteSettings.AddMember("DetailedMetricsEnabled", ___boolean, &smithytraits.JSONName{Name: "detailedMetricsEnabled"})
-
-	RouteSettings_LoggingLevel = RouteSettings.AddMember("LoggingLevel", LoggingLevel, &smithytraits.JSONName{Name: "loggingLevel"})
-
-	RouteSettings_ThrottlingBurstLimit = RouteSettings.AddMember("ThrottlingBurstLimit", ___integer, &smithytraits.JSONName{Name: "throttlingBurstLimit"})
-
-	RouteSettings_ThrottlingRateLimit = RouteSettings.AddMember("ThrottlingRateLimit", ___double, &smithytraits.JSONName{Name: "throttlingRateLimit"})
-
-	_RouteSettingsMap_key = _RouteSettingsMap.AddMember("key", ___string)
-
-	_RouteSettingsMap_value = _RouteSettingsMap.AddMember("value", RouteSettings)
-
-	_StageVariablesMap_key = _StageVariablesMap.AddMember("key", ___string)
-
-	_StageVariablesMap_value = _StageVariablesMap.AddMember("value", _StringWithLengthBetween0And2048)
-
-	Stage_AccessLogSettings = Stage.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	Stage_ApiGatewayManaged = Stage.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	Stage_AutoDeploy = Stage.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	Stage_ClientCertificateId = Stage.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	Stage_CreatedDate = Stage.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	Stage_DefaultRouteSettings = Stage.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	Stage_DeploymentId = Stage.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	Stage_Description = Stage.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	Stage_LastDeploymentStatusMessage = Stage.AddMember("LastDeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "lastDeploymentStatusMessage"})
-
-	Stage_LastUpdatedDate = Stage.AddMember("LastUpdatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "lastUpdatedDate"})
-
-	Stage_RouteSettings = Stage.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	Stage_StageName = Stage.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	Stage_StageVariables = Stage.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	Stage_Tags = Stage.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfStage_member = ___listOfStage.AddMember("member", Stage)
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", ___string)
-
-	_SubnetIdList_member = _SubnetIdList.AddMember("member", ___string)
-
-	VpcLinkStatus_PENDING = VpcLinkStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	VpcLinkStatus_AVAILABLE = VpcLinkStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	VpcLinkStatus_DELETING = VpcLinkStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	VpcLinkStatus_FAILED = VpcLinkStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	VpcLinkStatus_INACTIVE = VpcLinkStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	VpcLinkVersion_V2 = VpcLinkVersion.AddMember("V2", smithyprelude.Unit)
-
-	VpcLink_CreatedDate = VpcLink.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	VpcLink_Name = VpcLink.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	VpcLink_SecurityGroupIds = VpcLink.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	VpcLink_SubnetIds = VpcLink.AddMember("SubnetIds", _SubnetIdList, &smithytraits.JSONName{Name: "subnetIds"})
-
-	VpcLink_Tags = VpcLink.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	VpcLink_VpcLinkId = VpcLink.AddMember("VpcLinkId", _Id, &smithytraits.JSONName{Name: "vpcLinkId"})
-
-	VpcLink_VpcLinkStatus = VpcLink.AddMember("VpcLinkStatus", VpcLinkStatus, &smithytraits.JSONName{Name: "vpcLinkStatus"})
-
-	VpcLink_VpcLinkStatusMessage = VpcLink.AddMember("VpcLinkStatusMessage", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "vpcLinkStatusMessage"})
-
-	VpcLink_VpcLinkVersion = VpcLink.AddMember("VpcLinkVersion", VpcLinkVersion, &smithytraits.JSONName{Name: "vpcLinkVersion"})
-
-	___listOfVpcLink_member = ___listOfVpcLink.AddMember("member", VpcLink)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ACMManaged_CertificateArn = ACMManaged.AddMember("CertificateArn", ___stringMin10Max2048, &smithytraits.JSONName{Name: "certificateArn"})
-
-	ACMManaged_DomainName = ACMManaged.AddMember("DomainName", ___stringMin3Max256, &smithytraits.JSONName{Name: "domainName"})
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ConflictException_Message = ConflictException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	DisplayContent_Body = DisplayContent.AddMember("Body", ___stringMin1Max32768, &smithytraits.JSONName{Name: "body"})
-
-	DisplayContent_Title = DisplayContent.AddMember("Title", ___stringMin1Max255, &smithytraits.JSONName{Name: "title"})
-
-	DisplayContentOverrides_Body = DisplayContentOverrides.AddMember("Body", ___stringMin1Max32768, &smithytraits.JSONName{Name: "body"})
-
-	DisplayContentOverrides_Endpoint = DisplayContentOverrides.AddMember("Endpoint", ___stringMin1Max1024, &smithytraits.JSONName{Name: "endpoint"})
-
-	DisplayContentOverrides_OperationName = DisplayContentOverrides.AddMember("OperationName", ___stringMin1Max255, &smithytraits.JSONName{Name: "operationName"})
-
-	DisplayOrder_Contents = DisplayOrder.AddMember("Contents", ___listOfSection, &smithytraits.JSONName{Name: "contents"})
-
-	DisplayOrder_OverviewPageArn = DisplayOrder.AddMember("OverviewPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "overviewPageArn"})
-
-	DisplayOrder_ProductPageArns = DisplayOrder.AddMember("ProductPageArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "productPageArns"})
-
-	EndpointConfigurationRequest_AcmManaged = EndpointConfigurationRequest.AddMember("AcmManaged", ACMManaged, &smithytraits.JSONName{Name: "acmManaged"})
-
-	EndpointConfigurationRequest_None = EndpointConfigurationRequest.AddMember("None", None, &smithytraits.JSONName{Name: "none"})
-
-	EndpointDisplayContent_None = EndpointDisplayContent.AddMember("None", None, &smithytraits.JSONName{Name: "none"})
-
-	EndpointDisplayContent_Overrides = EndpointDisplayContent.AddMember("Overrides", DisplayContentOverrides, &smithytraits.JSONName{Name: "overrides"})
-
-	EndpointDisplayContentResponse_Body = EndpointDisplayContentResponse.AddMember("Body", ___stringMin1Max32768, &smithytraits.JSONName{Name: "body"})
-
-	EndpointDisplayContentResponse_Endpoint = EndpointDisplayContentResponse.AddMember("Endpoint", ___stringMin1Max1024, &smithytraits.JSONName{Name: "endpoint"})
-
-	EndpointDisplayContentResponse_OperationName = EndpointDisplayContentResponse.AddMember("OperationName", ___stringMin1Max255, &smithytraits.JSONName{Name: "operationName"})
-
-	MutualTlsAuthenticationInput_TruststoreUri = MutualTlsAuthenticationInput.AddMember("TruststoreUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "truststoreUri"})
-
-	MutualTlsAuthenticationInput_TruststoreVersion = MutualTlsAuthenticationInput.AddMember("TruststoreVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "truststoreVersion"})
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	NotFoundException_ResourceType = NotFoundException.AddMember("ResourceType", ___string, &smithytraits.JSONName{Name: "resourceType"})
-
-	TlsConfigInput_ServerNameToVerify = TlsConfigInput.AddMember("ServerNameToVerify", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "serverNameToVerify"})
-
-	TooManyRequestsException_LimitType = TooManyRequestsException.AddMember("LimitType", ___string, &smithytraits.JSONName{Name: "limitType"})
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	CreateApiRequest_ApiKeySelectionExpression = CreateApiRequest.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	CreateApiRequest_CorsConfiguration = CreateApiRequest.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	CreateApiRequest_CredentialsArn = CreateApiRequest.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	CreateApiRequest_Description = CreateApiRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateApiRequest_DisableSchemaValidation = CreateApiRequest.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	CreateApiRequest_DisableExecuteApiEndpoint = CreateApiRequest.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	CreateApiRequest_IpAddressType = CreateApiRequest.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	CreateApiRequest_Name = CreateApiRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateApiRequest_ProtocolType = CreateApiRequest.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	CreateApiRequest_RouteKey = CreateApiRequest.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	CreateApiRequest_RouteSelectionExpression = CreateApiRequest.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	CreateApiRequest_Tags = CreateApiRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateApiRequest_Target = CreateApiRequest.AddMember("Target", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "target"})
-
-	CreateApiRequest_Version = CreateApiRequest.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	CreateApiMappingRequest_ApiId = CreateApiMappingRequest.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	CreateApiMappingRequest_ApiMappingKey = CreateApiMappingRequest.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	CreateApiMappingRequest_DomainName = CreateApiMappingRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	CreateApiMappingRequest_Stage = CreateApiMappingRequest.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	CreateApiMappingResponse_ApiId = CreateApiMappingResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	CreateApiMappingResponse_ApiMappingId = CreateApiMappingResponse.AddMember("ApiMappingId", _Id, &smithytraits.JSONName{Name: "apiMappingId"})
-
-	CreateApiMappingResponse_ApiMappingKey = CreateApiMappingResponse.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	CreateApiMappingResponse_Stage = CreateApiMappingResponse.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	CreateApiResponse_ApiEndpoint = CreateApiResponse.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	CreateApiResponse_ApiGatewayManaged = CreateApiResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	CreateApiResponse_ApiId = CreateApiResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	CreateApiResponse_ApiKeySelectionExpression = CreateApiResponse.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	CreateApiResponse_CorsConfiguration = CreateApiResponse.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	CreateApiResponse_CreatedDate = CreateApiResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	CreateApiResponse_Description = CreateApiResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateApiResponse_DisableSchemaValidation = CreateApiResponse.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	CreateApiResponse_DisableExecuteApiEndpoint = CreateApiResponse.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	CreateApiResponse_ImportInfo = CreateApiResponse.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	CreateApiResponse_IpAddressType = CreateApiResponse.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	CreateApiResponse_Name = CreateApiResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateApiResponse_ProtocolType = CreateApiResponse.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	CreateApiResponse_RouteSelectionExpression = CreateApiResponse.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	CreateApiResponse_Tags = CreateApiResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateApiResponse_Version = CreateApiResponse.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	CreateApiResponse_Warnings = CreateApiResponse.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	CreateAuthorizerRequest_ApiId = CreateAuthorizerRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateAuthorizerRequest_AuthorizerCredentialsArn = CreateAuthorizerRequest.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	CreateAuthorizerRequest_AuthorizerPayloadFormatVersion = CreateAuthorizerRequest.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	CreateAuthorizerRequest_AuthorizerResultTtlInSeconds = CreateAuthorizerRequest.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	CreateAuthorizerRequest_AuthorizerType = CreateAuthorizerRequest.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	CreateAuthorizerRequest_AuthorizerUri = CreateAuthorizerRequest.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	CreateAuthorizerRequest_EnableSimpleResponses = CreateAuthorizerRequest.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	CreateAuthorizerRequest_IdentitySource = CreateAuthorizerRequest.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	CreateAuthorizerRequest_IdentityValidationExpression = CreateAuthorizerRequest.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	CreateAuthorizerRequest_JwtConfiguration = CreateAuthorizerRequest.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	CreateAuthorizerRequest_Name = CreateAuthorizerRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateAuthorizerResponse_AuthorizerCredentialsArn = CreateAuthorizerResponse.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	CreateAuthorizerResponse_AuthorizerId = CreateAuthorizerResponse.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	CreateAuthorizerResponse_AuthorizerPayloadFormatVersion = CreateAuthorizerResponse.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	CreateAuthorizerResponse_AuthorizerResultTtlInSeconds = CreateAuthorizerResponse.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	CreateAuthorizerResponse_AuthorizerType = CreateAuthorizerResponse.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	CreateAuthorizerResponse_AuthorizerUri = CreateAuthorizerResponse.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	CreateAuthorizerResponse_EnableSimpleResponses = CreateAuthorizerResponse.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	CreateAuthorizerResponse_IdentitySource = CreateAuthorizerResponse.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	CreateAuthorizerResponse_IdentityValidationExpression = CreateAuthorizerResponse.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	CreateAuthorizerResponse_JwtConfiguration = CreateAuthorizerResponse.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	CreateAuthorizerResponse_Name = CreateAuthorizerResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateDeploymentRequest_ApiId = CreateDeploymentRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateDeploymentRequest_Description = CreateDeploymentRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateDeploymentRequest_StageName = CreateDeploymentRequest.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	CreateDeploymentResponse_AutoDeployed = CreateDeploymentResponse.AddMember("AutoDeployed", ___boolean, &smithytraits.JSONName{Name: "autoDeployed"})
-
-	CreateDeploymentResponse_CreatedDate = CreateDeploymentResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	CreateDeploymentResponse_DeploymentId = CreateDeploymentResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	CreateDeploymentResponse_DeploymentStatus = CreateDeploymentResponse.AddMember("DeploymentStatus", DeploymentStatus, &smithytraits.JSONName{Name: "deploymentStatus"})
-
-	CreateDeploymentResponse_DeploymentStatusMessage = CreateDeploymentResponse.AddMember("DeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "deploymentStatusMessage"})
-
-	CreateDeploymentResponse_Description = CreateDeploymentResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateDomainNameRequest_DomainName = CreateDomainNameRequest.AddMember("DomainName", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "domainName"})
-
-	CreateDomainNameRequest_DomainNameConfigurations = CreateDomainNameRequest.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	CreateDomainNameRequest_MutualTlsAuthentication = CreateDomainNameRequest.AddMember("MutualTlsAuthentication", MutualTlsAuthenticationInput, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	CreateDomainNameRequest_RoutingMode = CreateDomainNameRequest.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	CreateDomainNameRequest_Tags = CreateDomainNameRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateDomainNameResponse_ApiMappingSelectionExpression = CreateDomainNameResponse.AddMember("ApiMappingSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiMappingSelectionExpression"})
-
-	CreateDomainNameResponse_DomainName = CreateDomainNameResponse.AddMember("DomainName", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "domainName"})
-
-	CreateDomainNameResponse_DomainNameArn = CreateDomainNameResponse.AddMember("DomainNameArn", _Arn, &smithytraits.JSONName{Name: "domainNameArn"})
-
-	CreateDomainNameResponse_DomainNameConfigurations = CreateDomainNameResponse.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	CreateDomainNameResponse_MutualTlsAuthentication = CreateDomainNameResponse.AddMember("MutualTlsAuthentication", MutualTlsAuthentication, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	CreateDomainNameResponse_RoutingMode = CreateDomainNameResponse.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	CreateDomainNameResponse_Tags = CreateDomainNameResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateIntegrationRequest_ApiId = CreateIntegrationRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateIntegrationRequest_ConnectionId = CreateIntegrationRequest.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	CreateIntegrationRequest_ConnectionType = CreateIntegrationRequest.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	CreateIntegrationRequest_ContentHandlingStrategy = CreateIntegrationRequest.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	CreateIntegrationRequest_CredentialsArn = CreateIntegrationRequest.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	CreateIntegrationRequest_Description = CreateIntegrationRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateIntegrationRequest_IntegrationMethod = CreateIntegrationRequest.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	CreateIntegrationRequest_IntegrationSubtype = CreateIntegrationRequest.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	CreateIntegrationRequest_IntegrationType = CreateIntegrationRequest.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	CreateIntegrationRequest_IntegrationUri = CreateIntegrationRequest.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	CreateIntegrationRequest_PassthroughBehavior = CreateIntegrationRequest.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	CreateIntegrationRequest_PayloadFormatVersion = CreateIntegrationRequest.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	CreateIntegrationRequest_RequestParameters = CreateIntegrationRequest.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	CreateIntegrationRequest_RequestTemplates = CreateIntegrationRequest.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	CreateIntegrationRequest_ResponseParameters = CreateIntegrationRequest.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateIntegrationRequest_TemplateSelectionExpression = CreateIntegrationRequest.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	CreateIntegrationRequest_TimeoutInMillis = CreateIntegrationRequest.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	CreateIntegrationRequest_TlsConfig = CreateIntegrationRequest.AddMember("TlsConfig", TlsConfigInput, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	CreateIntegrationResult_ApiGatewayManaged = CreateIntegrationResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	CreateIntegrationResult_ConnectionId = CreateIntegrationResult.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	CreateIntegrationResult_ConnectionType = CreateIntegrationResult.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	CreateIntegrationResult_ContentHandlingStrategy = CreateIntegrationResult.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	CreateIntegrationResult_CredentialsArn = CreateIntegrationResult.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	CreateIntegrationResult_Description = CreateIntegrationResult.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateIntegrationResult_IntegrationId = CreateIntegrationResult.AddMember("IntegrationId", _Id, &smithytraits.JSONName{Name: "integrationId"})
-
-	CreateIntegrationResult_IntegrationMethod = CreateIntegrationResult.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	CreateIntegrationResult_IntegrationResponseSelectionExpression = CreateIntegrationResult.AddMember("IntegrationResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "integrationResponseSelectionExpression"})
-
-	CreateIntegrationResult_IntegrationSubtype = CreateIntegrationResult.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	CreateIntegrationResult_IntegrationType = CreateIntegrationResult.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	CreateIntegrationResult_IntegrationUri = CreateIntegrationResult.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	CreateIntegrationResult_PassthroughBehavior = CreateIntegrationResult.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	CreateIntegrationResult_PayloadFormatVersion = CreateIntegrationResult.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	CreateIntegrationResult_RequestParameters = CreateIntegrationResult.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	CreateIntegrationResult_RequestTemplates = CreateIntegrationResult.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	CreateIntegrationResult_ResponseParameters = CreateIntegrationResult.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateIntegrationResult_TemplateSelectionExpression = CreateIntegrationResult.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	CreateIntegrationResult_TimeoutInMillis = CreateIntegrationResult.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	CreateIntegrationResult_TlsConfig = CreateIntegrationResult.AddMember("TlsConfig", TlsConfig, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	CreateIntegrationResponseRequest_ApiId = CreateIntegrationResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateIntegrationResponseRequest_ContentHandlingStrategy = CreateIntegrationResponseRequest.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	CreateIntegrationResponseRequest_IntegrationId = CreateIntegrationResponseRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateIntegrationResponseRequest_IntegrationResponseKey = CreateIntegrationResponseRequest.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	CreateIntegrationResponseRequest_ResponseParameters = CreateIntegrationResponseRequest.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateIntegrationResponseRequest_ResponseTemplates = CreateIntegrationResponseRequest.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	CreateIntegrationResponseRequest_TemplateSelectionExpression = CreateIntegrationResponseRequest.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	CreateIntegrationResponseResponse_ContentHandlingStrategy = CreateIntegrationResponseResponse.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	CreateIntegrationResponseResponse_IntegrationResponseId = CreateIntegrationResponseResponse.AddMember("IntegrationResponseId", _Id, &smithytraits.JSONName{Name: "integrationResponseId"})
-
-	CreateIntegrationResponseResponse_IntegrationResponseKey = CreateIntegrationResponseResponse.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	CreateIntegrationResponseResponse_ResponseParameters = CreateIntegrationResponseResponse.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateIntegrationResponseResponse_ResponseTemplates = CreateIntegrationResponseResponse.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	CreateIntegrationResponseResponse_TemplateSelectionExpression = CreateIntegrationResponseResponse.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	CreateModelRequest_ApiId = CreateModelRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateModelRequest_ContentType = CreateModelRequest.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	CreateModelRequest_Description = CreateModelRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateModelRequest_Name = CreateModelRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateModelRequest_Schema = CreateModelRequest.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	CreateModelResponse_ContentType = CreateModelResponse.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	CreateModelResponse_Description = CreateModelResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateModelResponse_ModelId = CreateModelResponse.AddMember("ModelId", _Id, &smithytraits.JSONName{Name: "modelId"})
-
-	CreateModelResponse_Name = CreateModelResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateModelResponse_Schema = CreateModelResponse.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	CreatePortalRequest_Authorization = CreatePortalRequest.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	CreatePortalRequest_EndpointConfiguration = CreatePortalRequest.AddMember("EndpointConfiguration", EndpointConfigurationRequest, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	CreatePortalRequest_IncludedPortalProductArns = CreatePortalRequest.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	CreatePortalRequest_LogoUri = CreatePortalRequest.AddMember("LogoUri", ___stringMin0Max1092, &smithytraits.JSONName{Name: "logoUri"})
-
-	CreatePortalRequest_PortalContent = CreatePortalRequest.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	CreatePortalRequest_RumAppMonitorName = CreatePortalRequest.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	CreatePortalRequest_Tags = CreatePortalRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreatePortalResponse_Authorization = CreatePortalResponse.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	CreatePortalResponse_EndpointConfiguration = CreatePortalResponse.AddMember("EndpointConfiguration", EndpointConfigurationResponse, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	CreatePortalResponse_IncludedPortalProductArns = CreatePortalResponse.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	CreatePortalResponse_LastModified = CreatePortalResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	CreatePortalResponse_LastPublished = CreatePortalResponse.AddMember("LastPublished", ___timestampIso8601, &smithytraits.JSONName{Name: "lastPublished"})
-
-	CreatePortalResponse_LastPublishedDescription = CreatePortalResponse.AddMember("LastPublishedDescription", ___stringMin0Max1024, &smithytraits.JSONName{Name: "lastPublishedDescription"})
-
-	CreatePortalResponse_PortalArn = CreatePortalResponse.AddMember("PortalArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalArn"})
-
-	CreatePortalResponse_PortalContent = CreatePortalResponse.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	CreatePortalResponse_PortalId = CreatePortalResponse.AddMember("PortalId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalId"})
-
-	CreatePortalResponse_PublishStatus = CreatePortalResponse.AddMember("PublishStatus", PublishStatus, &smithytraits.JSONName{Name: "publishStatus"})
-
-	CreatePortalResponse_RumAppMonitorName = CreatePortalResponse.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	CreatePortalResponse_StatusException = CreatePortalResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	CreatePortalResponse_Tags = CreatePortalResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreatePortalProductRequest_Description = CreatePortalProductRequest.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	CreatePortalProductRequest_DisplayName = CreatePortalProductRequest.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	CreatePortalProductRequest_Tags = CreatePortalProductRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreatePortalProductResponse_Description = CreatePortalProductResponse.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	CreatePortalProductResponse_DisplayName = CreatePortalProductResponse.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	CreatePortalProductResponse_DisplayOrder = CreatePortalProductResponse.AddMember("DisplayOrder", DisplayOrder, &smithytraits.JSONName{Name: "displayOrder"})
-
-	CreatePortalProductResponse_LastModified = CreatePortalProductResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	CreatePortalProductResponse_PortalProductArn = CreatePortalProductResponse.AddMember("PortalProductArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalProductArn"})
-
-	CreatePortalProductResponse_PortalProductId = CreatePortalProductResponse.AddMember("PortalProductId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalProductId"})
-
-	CreatePortalProductResponse_Tags = CreatePortalProductResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateProductPageRequest_DisplayContent = CreateProductPageRequest.AddMember("DisplayContent", DisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	CreateProductPageRequest_PortalProductId = CreateProductPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateProductPageResponse_DisplayContent = CreateProductPageResponse.AddMember("DisplayContent", DisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	CreateProductPageResponse_LastModified = CreateProductPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	CreateProductPageResponse_ProductPageArn = CreateProductPageResponse.AddMember("ProductPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productPageArn"})
-
-	CreateProductPageResponse_ProductPageId = CreateProductPageResponse.AddMember("ProductPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productPageId"})
-
-	CreateProductRestEndpointPageRequest_DisplayContent = CreateProductRestEndpointPageRequest.AddMember("DisplayContent", EndpointDisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	CreateProductRestEndpointPageRequest_PortalProductId = CreateProductRestEndpointPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateProductRestEndpointPageRequest_RestEndpointIdentifier = CreateProductRestEndpointPageRequest.AddMember("RestEndpointIdentifier", RestEndpointIdentifier, &smithytraits.JSONName{Name: "restEndpointIdentifier"})
-
-	CreateProductRestEndpointPageRequest_TryItState = CreateProductRestEndpointPageRequest.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	CreateProductRestEndpointPageResponse_DisplayContent = CreateProductRestEndpointPageResponse.AddMember("DisplayContent", EndpointDisplayContentResponse, &smithytraits.JSONName{Name: "displayContent"})
-
-	CreateProductRestEndpointPageResponse_LastModified = CreateProductRestEndpointPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	CreateProductRestEndpointPageResponse_ProductRestEndpointPageArn = CreateProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productRestEndpointPageArn"})
-
-	CreateProductRestEndpointPageResponse_ProductRestEndpointPageId = CreateProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productRestEndpointPageId"})
-
-	CreateProductRestEndpointPageResponse_RestEndpointIdentifier = CreateProductRestEndpointPageResponse.AddMember("RestEndpointIdentifier", RestEndpointIdentifier, &smithytraits.JSONName{Name: "restEndpointIdentifier"})
-
-	CreateProductRestEndpointPageResponse_Status = CreateProductRestEndpointPageResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	CreateProductRestEndpointPageResponse_StatusException = CreateProductRestEndpointPageResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	CreateProductRestEndpointPageResponse_TryItState = CreateProductRestEndpointPageResponse.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	CreateRouteRequest_ApiId = CreateRouteRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateRouteRequest_ApiKeyRequired = CreateRouteRequest.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	CreateRouteRequest_AuthorizationScopes = CreateRouteRequest.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	CreateRouteRequest_AuthorizationType = CreateRouteRequest.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	CreateRouteRequest_AuthorizerId = CreateRouteRequest.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	CreateRouteRequest_ModelSelectionExpression = CreateRouteRequest.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	CreateRouteRequest_OperationName = CreateRouteRequest.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	CreateRouteRequest_RequestModels = CreateRouteRequest.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	CreateRouteRequest_RequestParameters = CreateRouteRequest.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	CreateRouteRequest_RouteKey = CreateRouteRequest.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	CreateRouteRequest_RouteResponseSelectionExpression = CreateRouteRequest.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	CreateRouteRequest_Target = CreateRouteRequest.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	CreateRouteResult_ApiGatewayManaged = CreateRouteResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	CreateRouteResult_ApiKeyRequired = CreateRouteResult.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	CreateRouteResult_AuthorizationScopes = CreateRouteResult.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	CreateRouteResult_AuthorizationType = CreateRouteResult.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	CreateRouteResult_AuthorizerId = CreateRouteResult.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	CreateRouteResult_ModelSelectionExpression = CreateRouteResult.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	CreateRouteResult_OperationName = CreateRouteResult.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	CreateRouteResult_RequestModels = CreateRouteResult.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	CreateRouteResult_RequestParameters = CreateRouteResult.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	CreateRouteResult_RouteId = CreateRouteResult.AddMember("RouteId", _Id, &smithytraits.JSONName{Name: "routeId"})
-
-	CreateRouteResult_RouteKey = CreateRouteResult.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	CreateRouteResult_RouteResponseSelectionExpression = CreateRouteResult.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	CreateRouteResult_Target = CreateRouteResult.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	CreateRouteResponseRequest_ApiId = CreateRouteResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateRouteResponseRequest_ModelSelectionExpression = CreateRouteResponseRequest.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	CreateRouteResponseRequest_ResponseModels = CreateRouteResponseRequest.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	CreateRouteResponseRequest_ResponseParameters = CreateRouteResponseRequest.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateRouteResponseRequest_RouteId = CreateRouteResponseRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateRouteResponseRequest_RouteResponseKey = CreateRouteResponseRequest.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	CreateRouteResponseResponse_ModelSelectionExpression = CreateRouteResponseResponse.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	CreateRouteResponseResponse_ResponseModels = CreateRouteResponseResponse.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	CreateRouteResponseResponse_ResponseParameters = CreateRouteResponseResponse.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	CreateRouteResponseResponse_RouteResponseId = CreateRouteResponseResponse.AddMember("RouteResponseId", _Id, &smithytraits.JSONName{Name: "routeResponseId"})
-
-	CreateRouteResponseResponse_RouteResponseKey = CreateRouteResponseResponse.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	CreateRoutingRuleRequest_Actions = CreateRoutingRuleRequest.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	CreateRoutingRuleRequest_Conditions = CreateRoutingRuleRequest.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	CreateRoutingRuleRequest_DomainName = CreateRoutingRuleRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	CreateRoutingRuleRequest_DomainNameId = CreateRoutingRuleRequest.AddMember("DomainNameId", ___string, &smithytraits.HTTPQuery{Name: "domainNameId"})
-
-	CreateRoutingRuleRequest_Priority = CreateRoutingRuleRequest.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	CreateRoutingRuleResponse_Actions = CreateRoutingRuleResponse.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	CreateRoutingRuleResponse_Conditions = CreateRoutingRuleResponse.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	CreateRoutingRuleResponse_Priority = CreateRoutingRuleResponse.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	CreateRoutingRuleResponse_RoutingRuleArn = CreateRoutingRuleResponse.AddMember("RoutingRuleArn", _Arn, &smithytraits.JSONName{Name: "routingRuleArn"})
-
-	CreateRoutingRuleResponse_RoutingRuleId = CreateRoutingRuleResponse.AddMember("RoutingRuleId", _Id, &smithytraits.JSONName{Name: "routingRuleId"})
-
-	CreateStageRequest_AccessLogSettings = CreateStageRequest.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	CreateStageRequest_ApiId = CreateStageRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateStageRequest_AutoDeploy = CreateStageRequest.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	CreateStageRequest_ClientCertificateId = CreateStageRequest.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	CreateStageRequest_DefaultRouteSettings = CreateStageRequest.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	CreateStageRequest_DeploymentId = CreateStageRequest.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	CreateStageRequest_Description = CreateStageRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateStageRequest_RouteSettings = CreateStageRequest.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	CreateStageRequest_StageName = CreateStageRequest.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	CreateStageRequest_StageVariables = CreateStageRequest.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	CreateStageRequest_Tags = CreateStageRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateStageResponse_AccessLogSettings = CreateStageResponse.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	CreateStageResponse_ApiGatewayManaged = CreateStageResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	CreateStageResponse_AutoDeploy = CreateStageResponse.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	CreateStageResponse_ClientCertificateId = CreateStageResponse.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	CreateStageResponse_CreatedDate = CreateStageResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	CreateStageResponse_DefaultRouteSettings = CreateStageResponse.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	CreateStageResponse_DeploymentId = CreateStageResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	CreateStageResponse_Description = CreateStageResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateStageResponse_LastDeploymentStatusMessage = CreateStageResponse.AddMember("LastDeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "lastDeploymentStatusMessage"})
-
-	CreateStageResponse_LastUpdatedDate = CreateStageResponse.AddMember("LastUpdatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "lastUpdatedDate"})
-
-	CreateStageResponse_RouteSettings = CreateStageResponse.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	CreateStageResponse_StageName = CreateStageResponse.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	CreateStageResponse_StageVariables = CreateStageResponse.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	CreateStageResponse_Tags = CreateStageResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateVpcLinkRequest_Name = CreateVpcLinkRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateVpcLinkRequest_SecurityGroupIds = CreateVpcLinkRequest.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	CreateVpcLinkRequest_SubnetIds = CreateVpcLinkRequest.AddMember("SubnetIds", _SubnetIdList, &smithytraits.JSONName{Name: "subnetIds"})
-
-	CreateVpcLinkRequest_Tags = CreateVpcLinkRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateVpcLinkResponse_CreatedDate = CreateVpcLinkResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	CreateVpcLinkResponse_Name = CreateVpcLinkResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	CreateVpcLinkResponse_SecurityGroupIds = CreateVpcLinkResponse.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	CreateVpcLinkResponse_SubnetIds = CreateVpcLinkResponse.AddMember("SubnetIds", _SubnetIdList, &smithytraits.JSONName{Name: "subnetIds"})
-
-	CreateVpcLinkResponse_Tags = CreateVpcLinkResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	CreateVpcLinkResponse_VpcLinkId = CreateVpcLinkResponse.AddMember("VpcLinkId", _Id, &smithytraits.JSONName{Name: "vpcLinkId"})
-
-	CreateVpcLinkResponse_VpcLinkStatus = CreateVpcLinkResponse.AddMember("VpcLinkStatus", VpcLinkStatus, &smithytraits.JSONName{Name: "vpcLinkStatus"})
-
-	CreateVpcLinkResponse_VpcLinkStatusMessage = CreateVpcLinkResponse.AddMember("VpcLinkStatusMessage", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "vpcLinkStatusMessage"})
-
-	CreateVpcLinkResponse_VpcLinkVersion = CreateVpcLinkResponse.AddMember("VpcLinkVersion", VpcLinkVersion, &smithytraits.JSONName{Name: "vpcLinkVersion"})
-
-	DeleteAccessLogSettingsRequest_ApiId = DeleteAccessLogSettingsRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteAccessLogSettingsRequest_StageName = DeleteAccessLogSettingsRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteApiRequest_ApiId = DeleteApiRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteApiMappingRequest_ApiMappingId = DeleteApiMappingRequest.AddMember("ApiMappingId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteApiMappingRequest_DomainName = DeleteApiMappingRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteAuthorizerRequest_ApiId = DeleteAuthorizerRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteAuthorizerRequest_AuthorizerId = DeleteAuthorizerRequest.AddMember("AuthorizerId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteCorsConfigurationRequest_ApiId = DeleteCorsConfigurationRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteDeploymentRequest_ApiId = DeleteDeploymentRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteDeploymentRequest_DeploymentId = DeleteDeploymentRequest.AddMember("DeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteDomainNameRequest_DomainName = DeleteDomainNameRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteIntegrationRequest_ApiId = DeleteIntegrationRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteIntegrationRequest_IntegrationId = DeleteIntegrationRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteIntegrationResponseRequest_ApiId = DeleteIntegrationResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteIntegrationResponseRequest_IntegrationId = DeleteIntegrationResponseRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteIntegrationResponseRequest_IntegrationResponseId = DeleteIntegrationResponseRequest.AddMember("IntegrationResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteModelRequest_ApiId = DeleteModelRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteModelRequest_ModelId = DeleteModelRequest.AddMember("ModelId", ___string, &smithytraits.HTTPLabel{})
-
-	DeletePortalRequest_PortalId = DeletePortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	DeletePortalProductRequest_PortalProductId = DeletePortalProductRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	DeletePortalProductSharingPolicyRequest_PortalProductId = DeletePortalProductSharingPolicyRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteProductPageRequest_PortalProductId = DeleteProductPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteProductPageRequest_ProductPageId = DeleteProductPageRequest.AddMember("ProductPageId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteProductRestEndpointPageRequest_PortalProductId = DeleteProductRestEndpointPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteProductRestEndpointPageRequest_ProductRestEndpointPageId = DeleteProductRestEndpointPageRequest.AddMember("ProductRestEndpointPageId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteRequest_ApiId = DeleteRouteRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteRequest_RouteId = DeleteRouteRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteRequestParameterRequest_ApiId = DeleteRouteRequestParameterRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteRequestParameterRequest_RequestParameterKey = DeleteRouteRequestParameterRequest.AddMember("RequestParameterKey", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteRequestParameterRequest_RouteId = DeleteRouteRequestParameterRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteResponseRequest_ApiId = DeleteRouteResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteResponseRequest_RouteId = DeleteRouteResponseRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteResponseRequest_RouteResponseId = DeleteRouteResponseRequest.AddMember("RouteResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteSettingsRequest_ApiId = DeleteRouteSettingsRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteSettingsRequest_RouteKey = DeleteRouteSettingsRequest.AddMember("RouteKey", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRouteSettingsRequest_StageName = DeleteRouteSettingsRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRoutingRuleRequest_DomainName = DeleteRoutingRuleRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteRoutingRuleRequest_DomainNameId = DeleteRoutingRuleRequest.AddMember("DomainNameId", ___string, &smithytraits.HTTPQuery{Name: "domainNameId"})
-
-	DeleteRoutingRuleRequest_RoutingRuleId = DeleteRoutingRuleRequest.AddMember("RoutingRuleId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteStageRequest_ApiId = DeleteStageRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteStageRequest_StageName = DeleteStageRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteVpcLinkRequest_VpcLinkId = DeleteVpcLinkRequest.AddMember("VpcLinkId", ___string, &smithytraits.HTTPLabel{})
-
-	DisablePortalRequest_PortalId = DisablePortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	ExportApiRequest_ApiId = ExportApiRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	ExportApiRequest_ExportVersion = ExportApiRequest.AddMember("ExportVersion", ___string, &smithytraits.HTTPQuery{Name: "exportVersion"})
-
-	ExportApiRequest_IncludeExtensions = ExportApiRequest.AddMember("IncludeExtensions", ___boolean, &smithytraits.HTTPQuery{Name: "includeExtensions"})
-
-	ExportApiRequest_OutputType = ExportApiRequest.AddMember("OutputType", ___string, &smithytraits.HTTPQuery{Name: "outputType"})
-
-	ExportApiRequest_Specification = ExportApiRequest.AddMember("Specification", ___string, &smithytraits.HTTPLabel{})
-
-	ExportApiRequest_StageName = ExportApiRequest.AddMember("StageName", ___string, &smithytraits.HTTPQuery{Name: "stageName"})
-
-	ExportApiResponse_body = ExportApiResponse.AddMember("body", _ExportedApi, &smithytraits.HTTPPayload{})
-
-	GetApiRequest_ApiId = GetApiRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetApiMappingRequest_ApiMappingId = GetApiMappingRequest.AddMember("ApiMappingId", ___string, &smithytraits.HTTPLabel{})
-
-	GetApiMappingRequest_DomainName = GetApiMappingRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	GetApiMappingResponse_ApiId = GetApiMappingResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	GetApiMappingResponse_ApiMappingId = GetApiMappingResponse.AddMember("ApiMappingId", _Id, &smithytraits.JSONName{Name: "apiMappingId"})
-
-	GetApiMappingResponse_ApiMappingKey = GetApiMappingResponse.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	GetApiMappingResponse_Stage = GetApiMappingResponse.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	GetApiMappingsRequest_DomainName = GetApiMappingsRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	GetApiMappingsRequest_MaxResults = GetApiMappingsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetApiMappingsRequest_NextToken = GetApiMappingsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetApiMappingsResponse_Items = GetApiMappingsResponse.AddMember("Items", ___listOfApiMapping, &smithytraits.JSONName{Name: "items"})
-
-	GetApiMappingsResponse_NextToken = GetApiMappingsResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetApiResponse_ApiEndpoint = GetApiResponse.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	GetApiResponse_ApiGatewayManaged = GetApiResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	GetApiResponse_ApiId = GetApiResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	GetApiResponse_ApiKeySelectionExpression = GetApiResponse.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	GetApiResponse_CorsConfiguration = GetApiResponse.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	GetApiResponse_CreatedDate = GetApiResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	GetApiResponse_Description = GetApiResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	GetApiResponse_DisableSchemaValidation = GetApiResponse.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	GetApiResponse_DisableExecuteApiEndpoint = GetApiResponse.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	GetApiResponse_ImportInfo = GetApiResponse.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	GetApiResponse_IpAddressType = GetApiResponse.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	GetApiResponse_Name = GetApiResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	GetApiResponse_ProtocolType = GetApiResponse.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	GetApiResponse_RouteSelectionExpression = GetApiResponse.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	GetApiResponse_Tags = GetApiResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetApiResponse_Version = GetApiResponse.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	GetApiResponse_Warnings = GetApiResponse.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	GetApisRequest_MaxResults = GetApisRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetApisRequest_NextToken = GetApisRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetApisResponse_Items = GetApisResponse.AddMember("Items", ___listOfApi, &smithytraits.JSONName{Name: "items"})
-
-	GetApisResponse_NextToken = GetApisResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetAuthorizerRequest_ApiId = GetAuthorizerRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetAuthorizerRequest_AuthorizerId = GetAuthorizerRequest.AddMember("AuthorizerId", ___string, &smithytraits.HTTPLabel{})
-
-	GetAuthorizerResponse_AuthorizerCredentialsArn = GetAuthorizerResponse.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	GetAuthorizerResponse_AuthorizerId = GetAuthorizerResponse.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	GetAuthorizerResponse_AuthorizerPayloadFormatVersion = GetAuthorizerResponse.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	GetAuthorizerResponse_AuthorizerResultTtlInSeconds = GetAuthorizerResponse.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	GetAuthorizerResponse_AuthorizerType = GetAuthorizerResponse.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	GetAuthorizerResponse_AuthorizerUri = GetAuthorizerResponse.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	GetAuthorizerResponse_EnableSimpleResponses = GetAuthorizerResponse.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	GetAuthorizerResponse_IdentitySource = GetAuthorizerResponse.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	GetAuthorizerResponse_IdentityValidationExpression = GetAuthorizerResponse.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	GetAuthorizerResponse_JwtConfiguration = GetAuthorizerResponse.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	GetAuthorizerResponse_Name = GetAuthorizerResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	GetAuthorizersRequest_ApiId = GetAuthorizersRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetAuthorizersRequest_MaxResults = GetAuthorizersRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetAuthorizersRequest_NextToken = GetAuthorizersRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetAuthorizersResponse_Items = GetAuthorizersResponse.AddMember("Items", ___listOfAuthorizer, &smithytraits.JSONName{Name: "items"})
-
-	GetAuthorizersResponse_NextToken = GetAuthorizersResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetDeploymentRequest_ApiId = GetDeploymentRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeploymentRequest_DeploymentId = GetDeploymentRequest.AddMember("DeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeploymentResponse_AutoDeployed = GetDeploymentResponse.AddMember("AutoDeployed", ___boolean, &smithytraits.JSONName{Name: "autoDeployed"})
-
-	GetDeploymentResponse_CreatedDate = GetDeploymentResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	GetDeploymentResponse_DeploymentId = GetDeploymentResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	GetDeploymentResponse_DeploymentStatus = GetDeploymentResponse.AddMember("DeploymentStatus", DeploymentStatus, &smithytraits.JSONName{Name: "deploymentStatus"})
-
-	GetDeploymentResponse_DeploymentStatusMessage = GetDeploymentResponse.AddMember("DeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "deploymentStatusMessage"})
-
-	GetDeploymentResponse_Description = GetDeploymentResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	GetDeploymentsRequest_ApiId = GetDeploymentsRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeploymentsRequest_MaxResults = GetDeploymentsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetDeploymentsRequest_NextToken = GetDeploymentsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetDeploymentsResponse_Items = GetDeploymentsResponse.AddMember("Items", ___listOfDeployment, &smithytraits.JSONName{Name: "items"})
-
-	GetDeploymentsResponse_NextToken = GetDeploymentsResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetDomainNameRequest_DomainName = GetDomainNameRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	GetDomainNameResponse_ApiMappingSelectionExpression = GetDomainNameResponse.AddMember("ApiMappingSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiMappingSelectionExpression"})
-
-	GetDomainNameResponse_DomainName = GetDomainNameResponse.AddMember("DomainName", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "domainName"})
-
-	GetDomainNameResponse_DomainNameArn = GetDomainNameResponse.AddMember("DomainNameArn", _Arn, &smithytraits.JSONName{Name: "domainNameArn"})
-
-	GetDomainNameResponse_DomainNameConfigurations = GetDomainNameResponse.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	GetDomainNameResponse_MutualTlsAuthentication = GetDomainNameResponse.AddMember("MutualTlsAuthentication", MutualTlsAuthentication, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	GetDomainNameResponse_RoutingMode = GetDomainNameResponse.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	GetDomainNameResponse_Tags = GetDomainNameResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetDomainNamesRequest_MaxResults = GetDomainNamesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetDomainNamesRequest_NextToken = GetDomainNamesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetDomainNamesResponse_Items = GetDomainNamesResponse.AddMember("Items", ___listOfDomainName, &smithytraits.JSONName{Name: "items"})
-
-	GetDomainNamesResponse_NextToken = GetDomainNamesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetIntegrationRequest_ApiId = GetIntegrationRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationRequest_IntegrationId = GetIntegrationRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResult_ApiGatewayManaged = GetIntegrationResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	GetIntegrationResult_ConnectionId = GetIntegrationResult.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	GetIntegrationResult_ConnectionType = GetIntegrationResult.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	GetIntegrationResult_ContentHandlingStrategy = GetIntegrationResult.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	GetIntegrationResult_CredentialsArn = GetIntegrationResult.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	GetIntegrationResult_Description = GetIntegrationResult.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	GetIntegrationResult_IntegrationId = GetIntegrationResult.AddMember("IntegrationId", _Id, &smithytraits.JSONName{Name: "integrationId"})
-
-	GetIntegrationResult_IntegrationMethod = GetIntegrationResult.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	GetIntegrationResult_IntegrationResponseSelectionExpression = GetIntegrationResult.AddMember("IntegrationResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "integrationResponseSelectionExpression"})
-
-	GetIntegrationResult_IntegrationSubtype = GetIntegrationResult.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	GetIntegrationResult_IntegrationType = GetIntegrationResult.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	GetIntegrationResult_IntegrationUri = GetIntegrationResult.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	GetIntegrationResult_PassthroughBehavior = GetIntegrationResult.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	GetIntegrationResult_PayloadFormatVersion = GetIntegrationResult.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	GetIntegrationResult_RequestParameters = GetIntegrationResult.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	GetIntegrationResult_RequestTemplates = GetIntegrationResult.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	GetIntegrationResult_ResponseParameters = GetIntegrationResult.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	GetIntegrationResult_TemplateSelectionExpression = GetIntegrationResult.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	GetIntegrationResult_TimeoutInMillis = GetIntegrationResult.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	GetIntegrationResult_TlsConfig = GetIntegrationResult.AddMember("TlsConfig", TlsConfig, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	GetIntegrationResponseRequest_ApiId = GetIntegrationResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResponseRequest_IntegrationId = GetIntegrationResponseRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResponseRequest_IntegrationResponseId = GetIntegrationResponseRequest.AddMember("IntegrationResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResponseResponse_ContentHandlingStrategy = GetIntegrationResponseResponse.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	GetIntegrationResponseResponse_IntegrationResponseId = GetIntegrationResponseResponse.AddMember("IntegrationResponseId", _Id, &smithytraits.JSONName{Name: "integrationResponseId"})
-
-	GetIntegrationResponseResponse_IntegrationResponseKey = GetIntegrationResponseResponse.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	GetIntegrationResponseResponse_ResponseParameters = GetIntegrationResponseResponse.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	GetIntegrationResponseResponse_ResponseTemplates = GetIntegrationResponseResponse.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	GetIntegrationResponseResponse_TemplateSelectionExpression = GetIntegrationResponseResponse.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	GetIntegrationResponsesRequest_ApiId = GetIntegrationResponsesRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResponsesRequest_IntegrationId = GetIntegrationResponsesRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationResponsesRequest_MaxResults = GetIntegrationResponsesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetIntegrationResponsesRequest_NextToken = GetIntegrationResponsesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetIntegrationResponsesResponse_Items = GetIntegrationResponsesResponse.AddMember("Items", ___listOfIntegrationResponse, &smithytraits.JSONName{Name: "items"})
-
-	GetIntegrationResponsesResponse_NextToken = GetIntegrationResponsesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetIntegrationsRequest_ApiId = GetIntegrationsRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetIntegrationsRequest_MaxResults = GetIntegrationsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetIntegrationsRequest_NextToken = GetIntegrationsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetIntegrationsResponse_Items = GetIntegrationsResponse.AddMember("Items", ___listOfIntegration, &smithytraits.JSONName{Name: "items"})
-
-	GetIntegrationsResponse_NextToken = GetIntegrationsResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetModelRequest_ApiId = GetModelRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetModelRequest_ModelId = GetModelRequest.AddMember("ModelId", ___string, &smithytraits.HTTPLabel{})
-
-	GetModelResponse_ContentType = GetModelResponse.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	GetModelResponse_Description = GetModelResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	GetModelResponse_ModelId = GetModelResponse.AddMember("ModelId", _Id, &smithytraits.JSONName{Name: "modelId"})
-
-	GetModelResponse_Name = GetModelResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	GetModelResponse_Schema = GetModelResponse.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	GetModelsRequest_ApiId = GetModelsRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetModelsRequest_MaxResults = GetModelsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetModelsRequest_NextToken = GetModelsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetModelsResponse_Items = GetModelsResponse.AddMember("Items", ___listOfModel, &smithytraits.JSONName{Name: "items"})
-
-	GetModelsResponse_NextToken = GetModelsResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetModelTemplateRequest_ApiId = GetModelTemplateRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetModelTemplateRequest_ModelId = GetModelTemplateRequest.AddMember("ModelId", ___string, &smithytraits.HTTPLabel{})
-
-	GetModelTemplateResponse_Value = GetModelTemplateResponse.AddMember("Value", ___string, &smithytraits.JSONName{Name: "value"})
-
-	GetPortalRequest_PortalId = GetPortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	GetPortalResponse_Authorization = GetPortalResponse.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	GetPortalResponse_EndpointConfiguration = GetPortalResponse.AddMember("EndpointConfiguration", EndpointConfigurationResponse, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	GetPortalResponse_IncludedPortalProductArns = GetPortalResponse.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	GetPortalResponse_LastModified = GetPortalResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	GetPortalResponse_LastPublished = GetPortalResponse.AddMember("LastPublished", ___timestampIso8601, &smithytraits.JSONName{Name: "lastPublished"})
-
-	GetPortalResponse_LastPublishedDescription = GetPortalResponse.AddMember("LastPublishedDescription", ___stringMin0Max1024, &smithytraits.JSONName{Name: "lastPublishedDescription"})
-
-	GetPortalResponse_PortalArn = GetPortalResponse.AddMember("PortalArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalArn"})
-
-	GetPortalResponse_PortalContent = GetPortalResponse.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	GetPortalResponse_PortalId = GetPortalResponse.AddMember("PortalId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalId"})
-
-	GetPortalResponse_Preview = GetPortalResponse.AddMember("Preview", Preview, &smithytraits.JSONName{Name: "preview"})
-
-	GetPortalResponse_PublishStatus = GetPortalResponse.AddMember("PublishStatus", PublishStatus, &smithytraits.JSONName{Name: "publishStatus"})
-
-	GetPortalResponse_RumAppMonitorName = GetPortalResponse.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	GetPortalResponse_StatusException = GetPortalResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	GetPortalResponse_Tags = GetPortalResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetPortalProductRequest_PortalProductId = GetPortalProductRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	GetPortalProductRequest_ResourceOwnerAccountId = GetPortalProductRequest.AddMember("ResourceOwnerAccountId", ___string, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"})
-
-	GetPortalProductResponse_Description = GetPortalProductResponse.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	GetPortalProductResponse_DisplayName = GetPortalProductResponse.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	GetPortalProductResponse_DisplayOrder = GetPortalProductResponse.AddMember("DisplayOrder", DisplayOrder, &smithytraits.JSONName{Name: "displayOrder"})
-
-	GetPortalProductResponse_LastModified = GetPortalProductResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	GetPortalProductResponse_PortalProductArn = GetPortalProductResponse.AddMember("PortalProductArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalProductArn"})
-
-	GetPortalProductResponse_PortalProductId = GetPortalProductResponse.AddMember("PortalProductId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalProductId"})
-
-	GetPortalProductResponse_Tags = GetPortalProductResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetPortalProductSharingPolicyRequest_PortalProductId = GetPortalProductSharingPolicyRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	GetPortalProductSharingPolicyResponse_PolicyDocument = GetPortalProductSharingPolicyResponse.AddMember("PolicyDocument", ___stringMin1Max307200, &smithytraits.JSONName{Name: "policyDocument"})
-
-	GetPortalProductSharingPolicyResponse_PortalProductId = GetPortalProductSharingPolicyResponse.AddMember("PortalProductId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalProductId"})
-
-	GetProductPageRequest_PortalProductId = GetProductPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	GetProductPageRequest_ProductPageId = GetProductPageRequest.AddMember("ProductPageId", ___string, &smithytraits.HTTPLabel{})
-
-	GetProductPageRequest_ResourceOwnerAccountId = GetProductPageRequest.AddMember("ResourceOwnerAccountId", ___string, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"})
-
-	GetProductPageResponse_DisplayContent = GetProductPageResponse.AddMember("DisplayContent", DisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	GetProductPageResponse_LastModified = GetProductPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	GetProductPageResponse_ProductPageArn = GetProductPageResponse.AddMember("ProductPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productPageArn"})
-
-	GetProductPageResponse_ProductPageId = GetProductPageResponse.AddMember("ProductPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productPageId"})
-
-	GetProductRestEndpointPageRequest_IncludeRawDisplayContent = GetProductRestEndpointPageRequest.AddMember("IncludeRawDisplayContent", ___string, &smithytraits.HTTPQuery{Name: "includeRawDisplayContent"})
-
-	GetProductRestEndpointPageRequest_PortalProductId = GetProductRestEndpointPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	GetProductRestEndpointPageRequest_ProductRestEndpointPageId = GetProductRestEndpointPageRequest.AddMember("ProductRestEndpointPageId", ___string, &smithytraits.HTTPLabel{})
-
-	GetProductRestEndpointPageRequest_ResourceOwnerAccountId = GetProductRestEndpointPageRequest.AddMember("ResourceOwnerAccountId", ___string, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"})
-
-	GetProductRestEndpointPageResponse_DisplayContent = GetProductRestEndpointPageResponse.AddMember("DisplayContent", EndpointDisplayContentResponse, &smithytraits.JSONName{Name: "displayContent"})
-
-	GetProductRestEndpointPageResponse_LastModified = GetProductRestEndpointPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	GetProductRestEndpointPageResponse_ProductRestEndpointPageArn = GetProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productRestEndpointPageArn"})
-
-	GetProductRestEndpointPageResponse_ProductRestEndpointPageId = GetProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productRestEndpointPageId"})
-
-	GetProductRestEndpointPageResponse_RawDisplayContent = GetProductRestEndpointPageResponse.AddMember("RawDisplayContent", ___string, &smithytraits.JSONName{Name: "rawDisplayContent"})
-
-	GetProductRestEndpointPageResponse_RestEndpointIdentifier = GetProductRestEndpointPageResponse.AddMember("RestEndpointIdentifier", RestEndpointIdentifier, &smithytraits.JSONName{Name: "restEndpointIdentifier"})
-
-	GetProductRestEndpointPageResponse_Status = GetProductRestEndpointPageResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	GetProductRestEndpointPageResponse_StatusException = GetProductRestEndpointPageResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	GetProductRestEndpointPageResponse_TryItState = GetProductRestEndpointPageResponse.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	GetRouteRequest_ApiId = GetRouteRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteRequest_RouteId = GetRouteRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResult_ApiGatewayManaged = GetRouteResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	GetRouteResult_ApiKeyRequired = GetRouteResult.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	GetRouteResult_AuthorizationScopes = GetRouteResult.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	GetRouteResult_AuthorizationType = GetRouteResult.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	GetRouteResult_AuthorizerId = GetRouteResult.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	GetRouteResult_ModelSelectionExpression = GetRouteResult.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	GetRouteResult_OperationName = GetRouteResult.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	GetRouteResult_RequestModels = GetRouteResult.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	GetRouteResult_RequestParameters = GetRouteResult.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	GetRouteResult_RouteId = GetRouteResult.AddMember("RouteId", _Id, &smithytraits.JSONName{Name: "routeId"})
-
-	GetRouteResult_RouteKey = GetRouteResult.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	GetRouteResult_RouteResponseSelectionExpression = GetRouteResult.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	GetRouteResult_Target = GetRouteResult.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	GetRouteResponseRequest_ApiId = GetRouteResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResponseRequest_RouteId = GetRouteResponseRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResponseRequest_RouteResponseId = GetRouteResponseRequest.AddMember("RouteResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResponseResponse_ModelSelectionExpression = GetRouteResponseResponse.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	GetRouteResponseResponse_ResponseModels = GetRouteResponseResponse.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	GetRouteResponseResponse_ResponseParameters = GetRouteResponseResponse.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	GetRouteResponseResponse_RouteResponseId = GetRouteResponseResponse.AddMember("RouteResponseId", _Id, &smithytraits.JSONName{Name: "routeResponseId"})
-
-	GetRouteResponseResponse_RouteResponseKey = GetRouteResponseResponse.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	GetRouteResponsesRequest_ApiId = GetRouteResponsesRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResponsesRequest_MaxResults = GetRouteResponsesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetRouteResponsesRequest_NextToken = GetRouteResponsesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetRouteResponsesRequest_RouteId = GetRouteResponsesRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRouteResponsesResponse_Items = GetRouteResponsesResponse.AddMember("Items", ___listOfRouteResponse, &smithytraits.JSONName{Name: "items"})
-
-	GetRouteResponsesResponse_NextToken = GetRouteResponsesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetRoutesRequest_ApiId = GetRoutesRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRoutesRequest_MaxResults = GetRoutesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetRoutesRequest_NextToken = GetRoutesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetRoutesResponse_Items = GetRoutesResponse.AddMember("Items", ___listOfRoute, &smithytraits.JSONName{Name: "items"})
-
-	GetRoutesResponse_NextToken = GetRoutesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetRoutingRuleRequest_DomainName = GetRoutingRuleRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	GetRoutingRuleRequest_DomainNameId = GetRoutingRuleRequest.AddMember("DomainNameId", ___string, &smithytraits.HTTPQuery{Name: "domainNameId"})
-
-	GetRoutingRuleRequest_RoutingRuleId = GetRoutingRuleRequest.AddMember("RoutingRuleId", ___string, &smithytraits.HTTPLabel{})
-
-	GetRoutingRuleResponse_Actions = GetRoutingRuleResponse.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	GetRoutingRuleResponse_Conditions = GetRoutingRuleResponse.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	GetRoutingRuleResponse_Priority = GetRoutingRuleResponse.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	GetRoutingRuleResponse_RoutingRuleArn = GetRoutingRuleResponse.AddMember("RoutingRuleArn", _Arn, &smithytraits.JSONName{Name: "routingRuleArn"})
-
-	GetRoutingRuleResponse_RoutingRuleId = GetRoutingRuleResponse.AddMember("RoutingRuleId", _Id, &smithytraits.JSONName{Name: "routingRuleId"})
-
-	GetStageRequest_ApiId = GetStageRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetStageRequest_StageName = GetStageRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	GetStageResponse_AccessLogSettings = GetStageResponse.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	GetStageResponse_ApiGatewayManaged = GetStageResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	GetStageResponse_AutoDeploy = GetStageResponse.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	GetStageResponse_ClientCertificateId = GetStageResponse.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	GetStageResponse_CreatedDate = GetStageResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	GetStageResponse_DefaultRouteSettings = GetStageResponse.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	GetStageResponse_DeploymentId = GetStageResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	GetStageResponse_Description = GetStageResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	GetStageResponse_LastDeploymentStatusMessage = GetStageResponse.AddMember("LastDeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "lastDeploymentStatusMessage"})
-
-	GetStageResponse_LastUpdatedDate = GetStageResponse.AddMember("LastUpdatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "lastUpdatedDate"})
-
-	GetStageResponse_RouteSettings = GetStageResponse.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	GetStageResponse_StageName = GetStageResponse.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	GetStageResponse_StageVariables = GetStageResponse.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	GetStageResponse_Tags = GetStageResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetStagesRequest_ApiId = GetStagesRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	GetStagesRequest_MaxResults = GetStagesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetStagesRequest_NextToken = GetStagesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetStagesResponse_Items = GetStagesResponse.AddMember("Items", ___listOfStage, &smithytraits.JSONName{Name: "items"})
-
-	GetStagesResponse_NextToken = GetStagesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	GetTagsRequest_ResourceArn = GetTagsRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	GetTagsResponse_Tags = GetTagsResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetVpcLinkRequest_VpcLinkId = GetVpcLinkRequest.AddMember("VpcLinkId", ___string, &smithytraits.HTTPLabel{})
-
-	GetVpcLinkResponse_CreatedDate = GetVpcLinkResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	GetVpcLinkResponse_Name = GetVpcLinkResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	GetVpcLinkResponse_SecurityGroupIds = GetVpcLinkResponse.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	GetVpcLinkResponse_SubnetIds = GetVpcLinkResponse.AddMember("SubnetIds", _SubnetIdList, &smithytraits.JSONName{Name: "subnetIds"})
-
-	GetVpcLinkResponse_Tags = GetVpcLinkResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	GetVpcLinkResponse_VpcLinkId = GetVpcLinkResponse.AddMember("VpcLinkId", _Id, &smithytraits.JSONName{Name: "vpcLinkId"})
-
-	GetVpcLinkResponse_VpcLinkStatus = GetVpcLinkResponse.AddMember("VpcLinkStatus", VpcLinkStatus, &smithytraits.JSONName{Name: "vpcLinkStatus"})
-
-	GetVpcLinkResponse_VpcLinkStatusMessage = GetVpcLinkResponse.AddMember("VpcLinkStatusMessage", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "vpcLinkStatusMessage"})
-
-	GetVpcLinkResponse_VpcLinkVersion = GetVpcLinkResponse.AddMember("VpcLinkVersion", VpcLinkVersion, &smithytraits.JSONName{Name: "vpcLinkVersion"})
-
-	GetVpcLinksRequest_MaxResults = GetVpcLinksRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetVpcLinksRequest_NextToken = GetVpcLinksRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetVpcLinksResponse_Items = GetVpcLinksResponse.AddMember("Items", ___listOfVpcLink, &smithytraits.JSONName{Name: "items"})
-
-	GetVpcLinksResponse_NextToken = GetVpcLinksResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	ImportApiRequest_Basepath = ImportApiRequest.AddMember("Basepath", ___string, &smithytraits.HTTPQuery{Name: "basepath"})
-
-	ImportApiRequest_Body = ImportApiRequest.AddMember("Body", ___string, &smithytraits.JSONName{Name: "body"})
-
-	ImportApiRequest_FailOnWarnings = ImportApiRequest.AddMember("FailOnWarnings", ___boolean, &smithytraits.HTTPQuery{Name: "failOnWarnings"})
-
-	ImportApiResponse_ApiEndpoint = ImportApiResponse.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	ImportApiResponse_ApiGatewayManaged = ImportApiResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	ImportApiResponse_ApiId = ImportApiResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	ImportApiResponse_ApiKeySelectionExpression = ImportApiResponse.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	ImportApiResponse_CorsConfiguration = ImportApiResponse.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	ImportApiResponse_CreatedDate = ImportApiResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	ImportApiResponse_Description = ImportApiResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	ImportApiResponse_DisableSchemaValidation = ImportApiResponse.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	ImportApiResponse_DisableExecuteApiEndpoint = ImportApiResponse.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	ImportApiResponse_ImportInfo = ImportApiResponse.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	ImportApiResponse_IpAddressType = ImportApiResponse.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	ImportApiResponse_Name = ImportApiResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	ImportApiResponse_ProtocolType = ImportApiResponse.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	ImportApiResponse_RouteSelectionExpression = ImportApiResponse.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	ImportApiResponse_Tags = ImportApiResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	ImportApiResponse_Version = ImportApiResponse.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	ImportApiResponse_Warnings = ImportApiResponse.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	ListPortalProductsRequest_MaxResults = ListPortalProductsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPortalProductsRequest_NextToken = ListPortalProductsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPortalProductsRequest_ResourceOwner = ListPortalProductsRequest.AddMember("ResourceOwner", ___string, &smithytraits.HTTPQuery{Name: "resourceOwner"})
-
-	ListPortalProductsResponse_Items = ListPortalProductsResponse.AddMember("Items", ___listOfPortalProductSummary, &smithytraits.JSONName{Name: "items"})
-
-	ListPortalProductsResponse_NextToken = ListPortalProductsResponse.AddMember("NextToken", ___stringMin1Max2048, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListPortalsRequest_MaxResults = ListPortalsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPortalsRequest_NextToken = ListPortalsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPortalsResponse_Items = ListPortalsResponse.AddMember("Items", ___listOfPortalSummary, &smithytraits.JSONName{Name: "items"})
-
-	ListPortalsResponse_NextToken = ListPortalsResponse.AddMember("NextToken", ___stringMin1Max2048, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListProductPagesRequest_MaxResults = ListProductPagesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProductPagesRequest_NextToken = ListProductPagesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProductPagesRequest_PortalProductId = ListProductPagesRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	ListProductPagesRequest_ResourceOwnerAccountId = ListProductPagesRequest.AddMember("ResourceOwnerAccountId", ___string, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"})
-
-	ListProductPagesResponse_Items = ListProductPagesResponse.AddMember("Items", ___listOfProductPageSummaryNoBody, &smithytraits.JSONName{Name: "items"})
-
-	ListProductPagesResponse_NextToken = ListProductPagesResponse.AddMember("NextToken", ___stringMin1Max2048, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListProductRestEndpointPagesRequest_MaxResults = ListProductRestEndpointPagesRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProductRestEndpointPagesRequest_NextToken = ListProductRestEndpointPagesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProductRestEndpointPagesRequest_PortalProductId = ListProductRestEndpointPagesRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	ListProductRestEndpointPagesRequest_ResourceOwnerAccountId = ListProductRestEndpointPagesRequest.AddMember("ResourceOwnerAccountId", ___string, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"})
-
-	ListProductRestEndpointPagesResponse_Items = ListProductRestEndpointPagesResponse.AddMember("Items", ___listOfProductRestEndpointPageSummaryNoBody, &smithytraits.JSONName{Name: "items"})
-
-	ListProductRestEndpointPagesResponse_NextToken = ListProductRestEndpointPagesResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListRoutingRulesRequest_DomainName = ListRoutingRulesRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	ListRoutingRulesRequest_DomainNameId = ListRoutingRulesRequest.AddMember("DomainNameId", ___string, &smithytraits.HTTPQuery{Name: "domainNameId"})
-
-	ListRoutingRulesRequest_MaxResults = ListRoutingRulesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRoutingRulesRequest_NextToken = ListRoutingRulesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRoutingRulesResponse_NextToken = ListRoutingRulesResponse.AddMember("NextToken", _NextToken, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListRoutingRulesResponse_RoutingRules = ListRoutingRulesResponse.AddMember("RoutingRules", ___listOfRoutingRule, &smithytraits.JSONName{Name: "routingRules"})
-
-	PreviewPortalRequest_PortalId = PreviewPortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	PublishPortalRequest_Description = PublishPortalRequest.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	PublishPortalRequest_PortalId = PublishPortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	PutPortalProductSharingPolicyRequest_PolicyDocument = PutPortalProductSharingPolicyRequest.AddMember("PolicyDocument", ___stringMin1Max307200, &smithytraits.JSONName{Name: "policyDocument"})
-
-	PutPortalProductSharingPolicyRequest_PortalProductId = PutPortalProductSharingPolicyRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	PutRoutingRuleRequest_Actions = PutRoutingRuleRequest.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	PutRoutingRuleRequest_Conditions = PutRoutingRuleRequest.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	PutRoutingRuleRequest_DomainName = PutRoutingRuleRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	PutRoutingRuleRequest_DomainNameId = PutRoutingRuleRequest.AddMember("DomainNameId", ___string, &smithytraits.HTTPQuery{Name: "domainNameId"})
-
-	PutRoutingRuleRequest_Priority = PutRoutingRuleRequest.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	PutRoutingRuleRequest_RoutingRuleId = PutRoutingRuleRequest.AddMember("RoutingRuleId", ___string, &smithytraits.HTTPLabel{})
-
-	PutRoutingRuleResponse_Actions = PutRoutingRuleResponse.AddMember("Actions", ___listOfRoutingRuleAction, &smithytraits.JSONName{Name: "actions"})
-
-	PutRoutingRuleResponse_Conditions = PutRoutingRuleResponse.AddMember("Conditions", ___listOfRoutingRuleCondition, &smithytraits.JSONName{Name: "conditions"})
-
-	PutRoutingRuleResponse_Priority = PutRoutingRuleResponse.AddMember("Priority", _RoutingRulePriority, &smithytraits.JSONName{Name: "priority"})
-
-	PutRoutingRuleResponse_RoutingRuleArn = PutRoutingRuleResponse.AddMember("RoutingRuleArn", _Arn, &smithytraits.JSONName{Name: "routingRuleArn"})
-
-	PutRoutingRuleResponse_RoutingRuleId = PutRoutingRuleResponse.AddMember("RoutingRuleId", _Id, &smithytraits.JSONName{Name: "routingRuleId"})
-
-	ReimportApiRequest_ApiId = ReimportApiRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	ReimportApiRequest_Basepath = ReimportApiRequest.AddMember("Basepath", ___string, &smithytraits.HTTPQuery{Name: "basepath"})
-
-	ReimportApiRequest_Body = ReimportApiRequest.AddMember("Body", ___string, &smithytraits.JSONName{Name: "body"})
-
-	ReimportApiRequest_FailOnWarnings = ReimportApiRequest.AddMember("FailOnWarnings", ___boolean, &smithytraits.HTTPQuery{Name: "failOnWarnings"})
-
-	ReimportApiResponse_ApiEndpoint = ReimportApiResponse.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	ReimportApiResponse_ApiGatewayManaged = ReimportApiResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	ReimportApiResponse_ApiId = ReimportApiResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	ReimportApiResponse_ApiKeySelectionExpression = ReimportApiResponse.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	ReimportApiResponse_CorsConfiguration = ReimportApiResponse.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	ReimportApiResponse_CreatedDate = ReimportApiResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	ReimportApiResponse_Description = ReimportApiResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	ReimportApiResponse_DisableSchemaValidation = ReimportApiResponse.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	ReimportApiResponse_DisableExecuteApiEndpoint = ReimportApiResponse.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	ReimportApiResponse_ImportInfo = ReimportApiResponse.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	ReimportApiResponse_IpAddressType = ReimportApiResponse.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	ReimportApiResponse_Name = ReimportApiResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	ReimportApiResponse_ProtocolType = ReimportApiResponse.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	ReimportApiResponse_RouteSelectionExpression = ReimportApiResponse.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	ReimportApiResponse_Tags = ReimportApiResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	ReimportApiResponse_Version = ReimportApiResponse.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	ReimportApiResponse_Warnings = ReimportApiResponse.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	ResetAuthorizersCacheRequest_ApiId = ResetAuthorizersCacheRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	ResetAuthorizersCacheRequest_StageName = ResetAuthorizersCacheRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", ___listOf__string, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateApiRequest_ApiId = UpdateApiRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateApiRequest_ApiKeySelectionExpression = UpdateApiRequest.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	UpdateApiRequest_CorsConfiguration = UpdateApiRequest.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	UpdateApiRequest_CredentialsArn = UpdateApiRequest.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	UpdateApiRequest_Description = UpdateApiRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateApiRequest_DisableSchemaValidation = UpdateApiRequest.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	UpdateApiRequest_DisableExecuteApiEndpoint = UpdateApiRequest.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	UpdateApiRequest_IpAddressType = UpdateApiRequest.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	UpdateApiRequest_Name = UpdateApiRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateApiRequest_RouteKey = UpdateApiRequest.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	UpdateApiRequest_RouteSelectionExpression = UpdateApiRequest.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	UpdateApiRequest_Target = UpdateApiRequest.AddMember("Target", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "target"})
-
-	UpdateApiRequest_Version = UpdateApiRequest.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	UpdateApiMappingRequest_ApiId = UpdateApiMappingRequest.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	UpdateApiMappingRequest_ApiMappingId = UpdateApiMappingRequest.AddMember("ApiMappingId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateApiMappingRequest_ApiMappingKey = UpdateApiMappingRequest.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	UpdateApiMappingRequest_DomainName = UpdateApiMappingRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateApiMappingRequest_Stage = UpdateApiMappingRequest.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	UpdateApiMappingResponse_ApiId = UpdateApiMappingResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	UpdateApiMappingResponse_ApiMappingId = UpdateApiMappingResponse.AddMember("ApiMappingId", _Id, &smithytraits.JSONName{Name: "apiMappingId"})
-
-	UpdateApiMappingResponse_ApiMappingKey = UpdateApiMappingResponse.AddMember("ApiMappingKey", _SelectionKey, &smithytraits.JSONName{Name: "apiMappingKey"})
-
-	UpdateApiMappingResponse_Stage = UpdateApiMappingResponse.AddMember("Stage", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stage"})
-
-	UpdateApiResponse_ApiEndpoint = UpdateApiResponse.AddMember("ApiEndpoint", ___string, &smithytraits.JSONName{Name: "apiEndpoint"})
-
-	UpdateApiResponse_ApiGatewayManaged = UpdateApiResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	UpdateApiResponse_ApiId = UpdateApiResponse.AddMember("ApiId", _Id, &smithytraits.JSONName{Name: "apiId"})
-
-	UpdateApiResponse_ApiKeySelectionExpression = UpdateApiResponse.AddMember("ApiKeySelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiKeySelectionExpression"})
-
-	UpdateApiResponse_CorsConfiguration = UpdateApiResponse.AddMember("CorsConfiguration", Cors, &smithytraits.JSONName{Name: "corsConfiguration"})
-
-	UpdateApiResponse_CreatedDate = UpdateApiResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	UpdateApiResponse_Description = UpdateApiResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateApiResponse_DisableSchemaValidation = UpdateApiResponse.AddMember("DisableSchemaValidation", ___boolean, &smithytraits.JSONName{Name: "disableSchemaValidation"})
-
-	UpdateApiResponse_DisableExecuteApiEndpoint = UpdateApiResponse.AddMember("DisableExecuteApiEndpoint", ___boolean, &smithytraits.JSONName{Name: "disableExecuteApiEndpoint"})
-
-	UpdateApiResponse_ImportInfo = UpdateApiResponse.AddMember("ImportInfo", ___listOf__string, &smithytraits.JSONName{Name: "importInfo"})
-
-	UpdateApiResponse_IpAddressType = UpdateApiResponse.AddMember("IpAddressType", IpAddressType, &smithytraits.JSONName{Name: "ipAddressType"})
-
-	UpdateApiResponse_Name = UpdateApiResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateApiResponse_ProtocolType = UpdateApiResponse.AddMember("ProtocolType", ProtocolType, &smithytraits.JSONName{Name: "protocolType"})
-
-	UpdateApiResponse_RouteSelectionExpression = UpdateApiResponse.AddMember("RouteSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeSelectionExpression"})
-
-	UpdateApiResponse_Tags = UpdateApiResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdateApiResponse_Version = UpdateApiResponse.AddMember("Version", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "version"})
-
-	UpdateApiResponse_Warnings = UpdateApiResponse.AddMember("Warnings", ___listOf__string, &smithytraits.JSONName{Name: "warnings"})
-
-	UpdateAuthorizerRequest_ApiId = UpdateAuthorizerRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateAuthorizerRequest_AuthorizerCredentialsArn = UpdateAuthorizerRequest.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	UpdateAuthorizerRequest_AuthorizerId = UpdateAuthorizerRequest.AddMember("AuthorizerId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateAuthorizerRequest_AuthorizerPayloadFormatVersion = UpdateAuthorizerRequest.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	UpdateAuthorizerRequest_AuthorizerResultTtlInSeconds = UpdateAuthorizerRequest.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	UpdateAuthorizerRequest_AuthorizerType = UpdateAuthorizerRequest.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	UpdateAuthorizerRequest_AuthorizerUri = UpdateAuthorizerRequest.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	UpdateAuthorizerRequest_EnableSimpleResponses = UpdateAuthorizerRequest.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	UpdateAuthorizerRequest_IdentitySource = UpdateAuthorizerRequest.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	UpdateAuthorizerRequest_IdentityValidationExpression = UpdateAuthorizerRequest.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	UpdateAuthorizerRequest_JwtConfiguration = UpdateAuthorizerRequest.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	UpdateAuthorizerRequest_Name = UpdateAuthorizerRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateAuthorizerResponse_AuthorizerCredentialsArn = UpdateAuthorizerResponse.AddMember("AuthorizerCredentialsArn", _Arn, &smithytraits.JSONName{Name: "authorizerCredentialsArn"})
-
-	UpdateAuthorizerResponse_AuthorizerId = UpdateAuthorizerResponse.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	UpdateAuthorizerResponse_AuthorizerPayloadFormatVersion = UpdateAuthorizerResponse.AddMember("AuthorizerPayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"})
-
-	UpdateAuthorizerResponse_AuthorizerResultTtlInSeconds = UpdateAuthorizerResponse.AddMember("AuthorizerResultTtlInSeconds", _IntegerWithLengthBetween0And3600, &smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"})
-
-	UpdateAuthorizerResponse_AuthorizerType = UpdateAuthorizerResponse.AddMember("AuthorizerType", AuthorizerType, &smithytraits.JSONName{Name: "authorizerType"})
-
-	UpdateAuthorizerResponse_AuthorizerUri = UpdateAuthorizerResponse.AddMember("AuthorizerUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "authorizerUri"})
-
-	UpdateAuthorizerResponse_EnableSimpleResponses = UpdateAuthorizerResponse.AddMember("EnableSimpleResponses", ___boolean, &smithytraits.JSONName{Name: "enableSimpleResponses"})
-
-	UpdateAuthorizerResponse_IdentitySource = UpdateAuthorizerResponse.AddMember("IdentitySource", _IdentitySourceList, &smithytraits.JSONName{Name: "identitySource"})
-
-	UpdateAuthorizerResponse_IdentityValidationExpression = UpdateAuthorizerResponse.AddMember("IdentityValidationExpression", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "identityValidationExpression"})
-
-	UpdateAuthorizerResponse_JwtConfiguration = UpdateAuthorizerResponse.AddMember("JwtConfiguration", JWTConfiguration, &smithytraits.JSONName{Name: "jwtConfiguration"})
-
-	UpdateAuthorizerResponse_Name = UpdateAuthorizerResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateDeploymentRequest_ApiId = UpdateDeploymentRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateDeploymentRequest_DeploymentId = UpdateDeploymentRequest.AddMember("DeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateDeploymentRequest_Description = UpdateDeploymentRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateDeploymentResponse_AutoDeployed = UpdateDeploymentResponse.AddMember("AutoDeployed", ___boolean, &smithytraits.JSONName{Name: "autoDeployed"})
-
-	UpdateDeploymentResponse_CreatedDate = UpdateDeploymentResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	UpdateDeploymentResponse_DeploymentId = UpdateDeploymentResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	UpdateDeploymentResponse_DeploymentStatus = UpdateDeploymentResponse.AddMember("DeploymentStatus", DeploymentStatus, &smithytraits.JSONName{Name: "deploymentStatus"})
-
-	UpdateDeploymentResponse_DeploymentStatusMessage = UpdateDeploymentResponse.AddMember("DeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "deploymentStatusMessage"})
-
-	UpdateDeploymentResponse_Description = UpdateDeploymentResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateDomainNameRequest_DomainName = UpdateDomainNameRequest.AddMember("DomainName", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateDomainNameRequest_DomainNameConfigurations = UpdateDomainNameRequest.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	UpdateDomainNameRequest_MutualTlsAuthentication = UpdateDomainNameRequest.AddMember("MutualTlsAuthentication", MutualTlsAuthenticationInput, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	UpdateDomainNameRequest_RoutingMode = UpdateDomainNameRequest.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	UpdateDomainNameResponse_ApiMappingSelectionExpression = UpdateDomainNameResponse.AddMember("ApiMappingSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "apiMappingSelectionExpression"})
-
-	UpdateDomainNameResponse_DomainName = UpdateDomainNameResponse.AddMember("DomainName", _StringWithLengthBetween1And512, &smithytraits.JSONName{Name: "domainName"})
-
-	UpdateDomainNameResponse_DomainNameArn = UpdateDomainNameResponse.AddMember("DomainNameArn", _Arn, &smithytraits.JSONName{Name: "domainNameArn"})
-
-	UpdateDomainNameResponse_DomainNameConfigurations = UpdateDomainNameResponse.AddMember("DomainNameConfigurations", _DomainNameConfigurations, &smithytraits.JSONName{Name: "domainNameConfigurations"})
-
-	UpdateDomainNameResponse_MutualTlsAuthentication = UpdateDomainNameResponse.AddMember("MutualTlsAuthentication", MutualTlsAuthentication, &smithytraits.JSONName{Name: "mutualTlsAuthentication"})
-
-	UpdateDomainNameResponse_RoutingMode = UpdateDomainNameResponse.AddMember("RoutingMode", RoutingMode, &smithytraits.JSONName{Name: "routingMode"})
-
-	UpdateDomainNameResponse_Tags = UpdateDomainNameResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdateIntegrationRequest_ApiId = UpdateIntegrationRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationRequest_ConnectionId = UpdateIntegrationRequest.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	UpdateIntegrationRequest_ConnectionType = UpdateIntegrationRequest.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	UpdateIntegrationRequest_ContentHandlingStrategy = UpdateIntegrationRequest.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	UpdateIntegrationRequest_CredentialsArn = UpdateIntegrationRequest.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	UpdateIntegrationRequest_Description = UpdateIntegrationRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateIntegrationRequest_IntegrationId = UpdateIntegrationRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationRequest_IntegrationMethod = UpdateIntegrationRequest.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	UpdateIntegrationRequest_IntegrationSubtype = UpdateIntegrationRequest.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	UpdateIntegrationRequest_IntegrationType = UpdateIntegrationRequest.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	UpdateIntegrationRequest_IntegrationUri = UpdateIntegrationRequest.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	UpdateIntegrationRequest_PassthroughBehavior = UpdateIntegrationRequest.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	UpdateIntegrationRequest_PayloadFormatVersion = UpdateIntegrationRequest.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	UpdateIntegrationRequest_RequestParameters = UpdateIntegrationRequest.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	UpdateIntegrationRequest_RequestTemplates = UpdateIntegrationRequest.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	UpdateIntegrationRequest_ResponseParameters = UpdateIntegrationRequest.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateIntegrationRequest_TemplateSelectionExpression = UpdateIntegrationRequest.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	UpdateIntegrationRequest_TimeoutInMillis = UpdateIntegrationRequest.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	UpdateIntegrationRequest_TlsConfig = UpdateIntegrationRequest.AddMember("TlsConfig", TlsConfigInput, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	UpdateIntegrationResult_ApiGatewayManaged = UpdateIntegrationResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	UpdateIntegrationResult_ConnectionId = UpdateIntegrationResult.AddMember("ConnectionId", _StringWithLengthBetween1And1024, &smithytraits.JSONName{Name: "connectionId"})
-
-	UpdateIntegrationResult_ConnectionType = UpdateIntegrationResult.AddMember("ConnectionType", ConnectionType, &smithytraits.JSONName{Name: "connectionType"})
-
-	UpdateIntegrationResult_ContentHandlingStrategy = UpdateIntegrationResult.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	UpdateIntegrationResult_CredentialsArn = UpdateIntegrationResult.AddMember("CredentialsArn", _Arn, &smithytraits.JSONName{Name: "credentialsArn"})
-
-	UpdateIntegrationResult_Description = UpdateIntegrationResult.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateIntegrationResult_IntegrationId = UpdateIntegrationResult.AddMember("IntegrationId", _Id, &smithytraits.JSONName{Name: "integrationId"})
-
-	UpdateIntegrationResult_IntegrationMethod = UpdateIntegrationResult.AddMember("IntegrationMethod", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "integrationMethod"})
-
-	UpdateIntegrationResult_IntegrationResponseSelectionExpression = UpdateIntegrationResult.AddMember("IntegrationResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "integrationResponseSelectionExpression"})
-
-	UpdateIntegrationResult_IntegrationSubtype = UpdateIntegrationResult.AddMember("IntegrationSubtype", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "integrationSubtype"})
-
-	UpdateIntegrationResult_IntegrationType = UpdateIntegrationResult.AddMember("IntegrationType", IntegrationType, &smithytraits.JSONName{Name: "integrationType"})
-
-	UpdateIntegrationResult_IntegrationUri = UpdateIntegrationResult.AddMember("IntegrationUri", _UriWithLengthBetween1And2048, &smithytraits.JSONName{Name: "integrationUri"})
-
-	UpdateIntegrationResult_PassthroughBehavior = UpdateIntegrationResult.AddMember("PassthroughBehavior", PassthroughBehavior, &smithytraits.JSONName{Name: "passthroughBehavior"})
-
-	UpdateIntegrationResult_PayloadFormatVersion = UpdateIntegrationResult.AddMember("PayloadFormatVersion", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "payloadFormatVersion"})
-
-	UpdateIntegrationResult_RequestParameters = UpdateIntegrationResult.AddMember("RequestParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	UpdateIntegrationResult_RequestTemplates = UpdateIntegrationResult.AddMember("RequestTemplates", _TemplateMap, &smithytraits.JSONName{Name: "requestTemplates"})
-
-	UpdateIntegrationResult_ResponseParameters = UpdateIntegrationResult.AddMember("ResponseParameters", _ResponseParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateIntegrationResult_TemplateSelectionExpression = UpdateIntegrationResult.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	UpdateIntegrationResult_TimeoutInMillis = UpdateIntegrationResult.AddMember("TimeoutInMillis", _IntegerWithLengthBetween50And30000, &smithytraits.JSONName{Name: "timeoutInMillis"})
-
-	UpdateIntegrationResult_TlsConfig = UpdateIntegrationResult.AddMember("TlsConfig", TlsConfig, &smithytraits.JSONName{Name: "tlsConfig"})
-
-	UpdateIntegrationResponseRequest_ApiId = UpdateIntegrationResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationResponseRequest_ContentHandlingStrategy = UpdateIntegrationResponseRequest.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	UpdateIntegrationResponseRequest_IntegrationId = UpdateIntegrationResponseRequest.AddMember("IntegrationId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationResponseRequest_IntegrationResponseId = UpdateIntegrationResponseRequest.AddMember("IntegrationResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationResponseRequest_IntegrationResponseKey = UpdateIntegrationResponseRequest.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	UpdateIntegrationResponseRequest_ResponseParameters = UpdateIntegrationResponseRequest.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateIntegrationResponseRequest_ResponseTemplates = UpdateIntegrationResponseRequest.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	UpdateIntegrationResponseRequest_TemplateSelectionExpression = UpdateIntegrationResponseRequest.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	UpdateIntegrationResponseResponse_ContentHandlingStrategy = UpdateIntegrationResponseResponse.AddMember("ContentHandlingStrategy", ContentHandlingStrategy, &smithytraits.JSONName{Name: "contentHandlingStrategy"})
-
-	UpdateIntegrationResponseResponse_IntegrationResponseId = UpdateIntegrationResponseResponse.AddMember("IntegrationResponseId", _Id, &smithytraits.JSONName{Name: "integrationResponseId"})
-
-	UpdateIntegrationResponseResponse_IntegrationResponseKey = UpdateIntegrationResponseResponse.AddMember("IntegrationResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "integrationResponseKey"})
-
-	UpdateIntegrationResponseResponse_ResponseParameters = UpdateIntegrationResponseResponse.AddMember("ResponseParameters", _IntegrationParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateIntegrationResponseResponse_ResponseTemplates = UpdateIntegrationResponseResponse.AddMember("ResponseTemplates", _TemplateMap, &smithytraits.JSONName{Name: "responseTemplates"})
-
-	UpdateIntegrationResponseResponse_TemplateSelectionExpression = UpdateIntegrationResponseResponse.AddMember("TemplateSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "templateSelectionExpression"})
-
-	UpdateModelRequest_ApiId = UpdateModelRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateModelRequest_ContentType = UpdateModelRequest.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	UpdateModelRequest_Description = UpdateModelRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateModelRequest_ModelId = UpdateModelRequest.AddMember("ModelId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateModelRequest_Name = UpdateModelRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateModelRequest_Schema = UpdateModelRequest.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	UpdateModelResponse_ContentType = UpdateModelResponse.AddMember("ContentType", _StringWithLengthBetween1And256, &smithytraits.JSONName{Name: "contentType"})
-
-	UpdateModelResponse_Description = UpdateModelResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateModelResponse_ModelId = UpdateModelResponse.AddMember("ModelId", _Id, &smithytraits.JSONName{Name: "modelId"})
-
-	UpdateModelResponse_Name = UpdateModelResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateModelResponse_Schema = UpdateModelResponse.AddMember("Schema", _StringWithLengthBetween0And32K, &smithytraits.JSONName{Name: "schema"})
-
-	UpdatePortalRequest_Authorization = UpdatePortalRequest.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	UpdatePortalRequest_EndpointConfiguration = UpdatePortalRequest.AddMember("EndpointConfiguration", EndpointConfigurationRequest, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	UpdatePortalRequest_IncludedPortalProductArns = UpdatePortalRequest.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	UpdatePortalRequest_LogoUri = UpdatePortalRequest.AddMember("LogoUri", ___stringMin0Max1092, &smithytraits.JSONName{Name: "logoUri"})
-
-	UpdatePortalRequest_PortalContent = UpdatePortalRequest.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	UpdatePortalRequest_PortalId = UpdatePortalRequest.AddMember("PortalId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdatePortalRequest_RumAppMonitorName = UpdatePortalRequest.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	UpdatePortalResponse_Authorization = UpdatePortalResponse.AddMember("Authorization", Authorization, &smithytraits.JSONName{Name: "authorization"})
-
-	UpdatePortalResponse_EndpointConfiguration = UpdatePortalResponse.AddMember("EndpointConfiguration", EndpointConfigurationResponse, &smithytraits.JSONName{Name: "endpointConfiguration"})
-
-	UpdatePortalResponse_IncludedPortalProductArns = UpdatePortalResponse.AddMember("IncludedPortalProductArns", ___listOf__stringMin20Max2048, &smithytraits.JSONName{Name: "includedPortalProductArns"})
-
-	UpdatePortalResponse_LastModified = UpdatePortalResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	UpdatePortalResponse_LastPublished = UpdatePortalResponse.AddMember("LastPublished", ___timestampIso8601, &smithytraits.JSONName{Name: "lastPublished"})
-
-	UpdatePortalResponse_LastPublishedDescription = UpdatePortalResponse.AddMember("LastPublishedDescription", ___stringMin0Max1024, &smithytraits.JSONName{Name: "lastPublishedDescription"})
-
-	UpdatePortalResponse_PortalArn = UpdatePortalResponse.AddMember("PortalArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalArn"})
-
-	UpdatePortalResponse_PortalContent = UpdatePortalResponse.AddMember("PortalContent", PortalContent, &smithytraits.JSONName{Name: "portalContent"})
-
-	UpdatePortalResponse_PortalId = UpdatePortalResponse.AddMember("PortalId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalId"})
-
-	UpdatePortalResponse_Preview = UpdatePortalResponse.AddMember("Preview", Preview, &smithytraits.JSONName{Name: "preview"})
-
-	UpdatePortalResponse_PublishStatus = UpdatePortalResponse.AddMember("PublishStatus", PublishStatus, &smithytraits.JSONName{Name: "publishStatus"})
-
-	UpdatePortalResponse_RumAppMonitorName = UpdatePortalResponse.AddMember("RumAppMonitorName", ___stringMin0Max255, &smithytraits.JSONName{Name: "rumAppMonitorName"})
-
-	UpdatePortalResponse_StatusException = UpdatePortalResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	UpdatePortalResponse_Tags = UpdatePortalResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdatePortalProductRequest_Description = UpdatePortalProductRequest.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdatePortalProductRequest_DisplayName = UpdatePortalProductRequest.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	UpdatePortalProductRequest_DisplayOrder = UpdatePortalProductRequest.AddMember("DisplayOrder", DisplayOrder, &smithytraits.JSONName{Name: "displayOrder"})
-
-	UpdatePortalProductRequest_PortalProductId = UpdatePortalProductRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdatePortalProductResponse_Description = UpdatePortalProductResponse.AddMember("Description", ___stringMin0Max1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdatePortalProductResponse_DisplayName = UpdatePortalProductResponse.AddMember("DisplayName", ___stringMin1Max255, &smithytraits.JSONName{Name: "displayName"})
-
-	UpdatePortalProductResponse_DisplayOrder = UpdatePortalProductResponse.AddMember("DisplayOrder", DisplayOrder, &smithytraits.JSONName{Name: "displayOrder"})
-
-	UpdatePortalProductResponse_LastModified = UpdatePortalProductResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	UpdatePortalProductResponse_PortalProductArn = UpdatePortalProductResponse.AddMember("PortalProductArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "portalProductArn"})
-
-	UpdatePortalProductResponse_PortalProductId = UpdatePortalProductResponse.AddMember("PortalProductId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "portalProductId"})
-
-	UpdatePortalProductResponse_Tags = UpdatePortalProductResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdateProductPageRequest_DisplayContent = UpdateProductPageRequest.AddMember("DisplayContent", DisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	UpdateProductPageRequest_PortalProductId = UpdateProductPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateProductPageRequest_ProductPageId = UpdateProductPageRequest.AddMember("ProductPageId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateProductPageResponse_DisplayContent = UpdateProductPageResponse.AddMember("DisplayContent", DisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	UpdateProductPageResponse_LastModified = UpdateProductPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	UpdateProductPageResponse_ProductPageArn = UpdateProductPageResponse.AddMember("ProductPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productPageArn"})
-
-	UpdateProductPageResponse_ProductPageId = UpdateProductPageResponse.AddMember("ProductPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productPageId"})
-
-	UpdateProductRestEndpointPageRequest_DisplayContent = UpdateProductRestEndpointPageRequest.AddMember("DisplayContent", EndpointDisplayContent, &smithytraits.JSONName{Name: "displayContent"})
-
-	UpdateProductRestEndpointPageRequest_PortalProductId = UpdateProductRestEndpointPageRequest.AddMember("PortalProductId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateProductRestEndpointPageRequest_ProductRestEndpointPageId = UpdateProductRestEndpointPageRequest.AddMember("ProductRestEndpointPageId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateProductRestEndpointPageRequest_TryItState = UpdateProductRestEndpointPageRequest.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	UpdateProductRestEndpointPageResponse_DisplayContent = UpdateProductRestEndpointPageResponse.AddMember("DisplayContent", EndpointDisplayContentResponse, &smithytraits.JSONName{Name: "displayContent"})
-
-	UpdateProductRestEndpointPageResponse_LastModified = UpdateProductRestEndpointPageResponse.AddMember("LastModified", ___timestampIso8601, &smithytraits.JSONName{Name: "lastModified"})
-
-	UpdateProductRestEndpointPageResponse_ProductRestEndpointPageArn = UpdateProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageArn", ___stringMin20Max2048, &smithytraits.JSONName{Name: "productRestEndpointPageArn"})
-
-	UpdateProductRestEndpointPageResponse_ProductRestEndpointPageId = UpdateProductRestEndpointPageResponse.AddMember("ProductRestEndpointPageId", ___stringMin10Max30PatternAZ09, &smithytraits.JSONName{Name: "productRestEndpointPageId"})
-
-	UpdateProductRestEndpointPageResponse_RestEndpointIdentifier = UpdateProductRestEndpointPageResponse.AddMember("RestEndpointIdentifier", RestEndpointIdentifier, &smithytraits.JSONName{Name: "restEndpointIdentifier"})
-
-	UpdateProductRestEndpointPageResponse_Status = UpdateProductRestEndpointPageResponse.AddMember("Status", Status, &smithytraits.JSONName{Name: "status"})
-
-	UpdateProductRestEndpointPageResponse_StatusException = UpdateProductRestEndpointPageResponse.AddMember("StatusException", StatusException, &smithytraits.JSONName{Name: "statusException"})
-
-	UpdateProductRestEndpointPageResponse_TryItState = UpdateProductRestEndpointPageResponse.AddMember("TryItState", TryItState, &smithytraits.JSONName{Name: "tryItState"})
-
-	UpdateRouteRequest_ApiId = UpdateRouteRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRouteRequest_ApiKeyRequired = UpdateRouteRequest.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	UpdateRouteRequest_AuthorizationScopes = UpdateRouteRequest.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	UpdateRouteRequest_AuthorizationType = UpdateRouteRequest.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	UpdateRouteRequest_AuthorizerId = UpdateRouteRequest.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	UpdateRouteRequest_ModelSelectionExpression = UpdateRouteRequest.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	UpdateRouteRequest_OperationName = UpdateRouteRequest.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	UpdateRouteRequest_RequestModels = UpdateRouteRequest.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	UpdateRouteRequest_RequestParameters = UpdateRouteRequest.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	UpdateRouteRequest_RouteId = UpdateRouteRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRouteRequest_RouteKey = UpdateRouteRequest.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	UpdateRouteRequest_RouteResponseSelectionExpression = UpdateRouteRequest.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	UpdateRouteRequest_Target = UpdateRouteRequest.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	UpdateRouteResult_ApiGatewayManaged = UpdateRouteResult.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	UpdateRouteResult_ApiKeyRequired = UpdateRouteResult.AddMember("ApiKeyRequired", ___boolean, &smithytraits.JSONName{Name: "apiKeyRequired"})
-
-	UpdateRouteResult_AuthorizationScopes = UpdateRouteResult.AddMember("AuthorizationScopes", _AuthorizationScopes, &smithytraits.JSONName{Name: "authorizationScopes"})
-
-	UpdateRouteResult_AuthorizationType = UpdateRouteResult.AddMember("AuthorizationType", AuthorizationType, &smithytraits.JSONName{Name: "authorizationType"})
-
-	UpdateRouteResult_AuthorizerId = UpdateRouteResult.AddMember("AuthorizerId", _Id, &smithytraits.JSONName{Name: "authorizerId"})
-
-	UpdateRouteResult_ModelSelectionExpression = UpdateRouteResult.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	UpdateRouteResult_OperationName = UpdateRouteResult.AddMember("OperationName", _StringWithLengthBetween1And64, &smithytraits.JSONName{Name: "operationName"})
-
-	UpdateRouteResult_RequestModels = UpdateRouteResult.AddMember("RequestModels", _RouteModels, &smithytraits.JSONName{Name: "requestModels"})
-
-	UpdateRouteResult_RequestParameters = UpdateRouteResult.AddMember("RequestParameters", _RouteParameters, &smithytraits.JSONName{Name: "requestParameters"})
-
-	UpdateRouteResult_RouteId = UpdateRouteResult.AddMember("RouteId", _Id, &smithytraits.JSONName{Name: "routeId"})
-
-	UpdateRouteResult_RouteKey = UpdateRouteResult.AddMember("RouteKey", _SelectionKey, &smithytraits.JSONName{Name: "routeKey"})
-
-	UpdateRouteResult_RouteResponseSelectionExpression = UpdateRouteResult.AddMember("RouteResponseSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "routeResponseSelectionExpression"})
-
-	UpdateRouteResult_Target = UpdateRouteResult.AddMember("Target", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "target"})
-
-	UpdateRouteResponseRequest_ApiId = UpdateRouteResponseRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRouteResponseRequest_ModelSelectionExpression = UpdateRouteResponseRequest.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	UpdateRouteResponseRequest_ResponseModels = UpdateRouteResponseRequest.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	UpdateRouteResponseRequest_ResponseParameters = UpdateRouteResponseRequest.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateRouteResponseRequest_RouteId = UpdateRouteResponseRequest.AddMember("RouteId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRouteResponseRequest_RouteResponseId = UpdateRouteResponseRequest.AddMember("RouteResponseId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRouteResponseRequest_RouteResponseKey = UpdateRouteResponseRequest.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	UpdateRouteResponseResponse_ModelSelectionExpression = UpdateRouteResponseResponse.AddMember("ModelSelectionExpression", _SelectionExpression, &smithytraits.JSONName{Name: "modelSelectionExpression"})
-
-	UpdateRouteResponseResponse_ResponseModels = UpdateRouteResponseResponse.AddMember("ResponseModels", _RouteModels, &smithytraits.JSONName{Name: "responseModels"})
-
-	UpdateRouteResponseResponse_ResponseParameters = UpdateRouteResponseResponse.AddMember("ResponseParameters", _RouteParameters, &smithytraits.JSONName{Name: "responseParameters"})
-
-	UpdateRouteResponseResponse_RouteResponseId = UpdateRouteResponseResponse.AddMember("RouteResponseId", _Id, &smithytraits.JSONName{Name: "routeResponseId"})
-
-	UpdateRouteResponseResponse_RouteResponseKey = UpdateRouteResponseResponse.AddMember("RouteResponseKey", _SelectionKey, &smithytraits.JSONName{Name: "routeResponseKey"})
-
-	UpdateStageRequest_AccessLogSettings = UpdateStageRequest.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	UpdateStageRequest_ApiId = UpdateStageRequest.AddMember("ApiId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateStageRequest_AutoDeploy = UpdateStageRequest.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	UpdateStageRequest_ClientCertificateId = UpdateStageRequest.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	UpdateStageRequest_DefaultRouteSettings = UpdateStageRequest.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	UpdateStageRequest_DeploymentId = UpdateStageRequest.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	UpdateStageRequest_Description = UpdateStageRequest.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateStageRequest_RouteSettings = UpdateStageRequest.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	UpdateStageRequest_StageName = UpdateStageRequest.AddMember("StageName", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateStageRequest_StageVariables = UpdateStageRequest.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	UpdateStageResponse_AccessLogSettings = UpdateStageResponse.AddMember("AccessLogSettings", AccessLogSettings, &smithytraits.JSONName{Name: "accessLogSettings"})
-
-	UpdateStageResponse_ApiGatewayManaged = UpdateStageResponse.AddMember("ApiGatewayManaged", ___boolean, &smithytraits.JSONName{Name: "apiGatewayManaged"})
-
-	UpdateStageResponse_AutoDeploy = UpdateStageResponse.AddMember("AutoDeploy", ___boolean, &smithytraits.JSONName{Name: "autoDeploy"})
-
-	UpdateStageResponse_ClientCertificateId = UpdateStageResponse.AddMember("ClientCertificateId", _Id, &smithytraits.JSONName{Name: "clientCertificateId"})
-
-	UpdateStageResponse_CreatedDate = UpdateStageResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	UpdateStageResponse_DefaultRouteSettings = UpdateStageResponse.AddMember("DefaultRouteSettings", RouteSettings, &smithytraits.JSONName{Name: "defaultRouteSettings"})
-
-	UpdateStageResponse_DeploymentId = UpdateStageResponse.AddMember("DeploymentId", _Id, &smithytraits.JSONName{Name: "deploymentId"})
-
-	UpdateStageResponse_Description = UpdateStageResponse.AddMember("Description", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "description"})
-
-	UpdateStageResponse_LastDeploymentStatusMessage = UpdateStageResponse.AddMember("LastDeploymentStatusMessage", ___string, &smithytraits.JSONName{Name: "lastDeploymentStatusMessage"})
-
-	UpdateStageResponse_LastUpdatedDate = UpdateStageResponse.AddMember("LastUpdatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "lastUpdatedDate"})
-
-	UpdateStageResponse_RouteSettings = UpdateStageResponse.AddMember("RouteSettings", _RouteSettingsMap, &smithytraits.JSONName{Name: "routeSettings"})
-
-	UpdateStageResponse_StageName = UpdateStageResponse.AddMember("StageName", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "stageName"})
-
-	UpdateStageResponse_StageVariables = UpdateStageResponse.AddMember("StageVariables", _StageVariablesMap, &smithytraits.JSONName{Name: "stageVariables"})
-
-	UpdateStageResponse_Tags = UpdateStageResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdateVpcLinkRequest_Name = UpdateVpcLinkRequest.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateVpcLinkRequest_VpcLinkId = UpdateVpcLinkRequest.AddMember("VpcLinkId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateVpcLinkResponse_CreatedDate = UpdateVpcLinkResponse.AddMember("CreatedDate", ___timestampIso8601, &smithytraits.JSONName{Name: "createdDate"})
-
-	UpdateVpcLinkResponse_Name = UpdateVpcLinkResponse.AddMember("Name", _StringWithLengthBetween1And128, &smithytraits.JSONName{Name: "name"})
-
-	UpdateVpcLinkResponse_SecurityGroupIds = UpdateVpcLinkResponse.AddMember("SecurityGroupIds", _SecurityGroupIdList, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	UpdateVpcLinkResponse_SubnetIds = UpdateVpcLinkResponse.AddMember("SubnetIds", _SubnetIdList, &smithytraits.JSONName{Name: "subnetIds"})
-
-	UpdateVpcLinkResponse_Tags = UpdateVpcLinkResponse.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	UpdateVpcLinkResponse_VpcLinkId = UpdateVpcLinkResponse.AddMember("VpcLinkId", _Id, &smithytraits.JSONName{Name: "vpcLinkId"})
-
-	UpdateVpcLinkResponse_VpcLinkStatus = UpdateVpcLinkResponse.AddMember("VpcLinkStatus", VpcLinkStatus, &smithytraits.JSONName{Name: "vpcLinkStatus"})
-
-	UpdateVpcLinkResponse_VpcLinkStatusMessage = UpdateVpcLinkResponse.AddMember("VpcLinkStatusMessage", _StringWithLengthBetween0And1024, &smithytraits.JSONName{Name: "vpcLinkStatusMessage"})
-
-	UpdateVpcLinkResponse_VpcLinkVersion = UpdateVpcLinkResponse.AddMember("VpcLinkVersion", VpcLinkVersion, &smithytraits.JSONName{Name: "vpcLinkVersion"})
-
+const ns = "com.amazonaws.apigatewayv2"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3oFU,
+	eRj6d,
+	eYHBZ,
+	eDay4,
+	eux7q,
+	esuGd,
+	e6PA9,
+	eZ0ck,
+	ei7Bw,
+	efngz,
+	eBG0F,
+	eRX9m,
+	eUf6d,
+	eqHU8,
+	emBAZ,
+	euZG8,
+	ez3a5,
+	eVoYr,
+	e5IvB,
+	elYjR,
+	ef6kt,
+	eKDL6,
+	eocYy,
+	eCvH6,
+	eTmWI,
+	eT5jJ,
+	eGRMu,
+	eUEed,
+	eJgAa,
+	e6RbG,
+	eVXm6,
+	eW741,
+	endYC,
+	eqJIq,
+	eciz4,
+	eofvn,
+	eGesr,
+	eVAwX,
+	eRW0s,
+	eUbGK,
+	eisz3,
+	eMW5Z,
+	eQPvF,
+	ehU0Y,
+	e2cdt,
+	eDkWw,
+	e4pmn,
+	eE2Gq,
+	eSD2l,
+	ek4fD,
+	ef1o7,
+	eDp6c,
+	eCUOo,
+	edEbZ,
+	ezjif,
+	eoZaA,
+	eemfj,
+	e2xi4,
+	e15pv,
+	eGSjY,
+	eGEKz,
+	ekbNP,
+	ecGMK,
+	eIe4w,
+	eyj8F,
+	ecWu2,
+	egBvo,
+	evCU6,
+	eM3bT,
+	etHjW,
+	eXuvX,
+	e5FHD,
+	eMds8,
+	eRWvc,
+	emzXs,
+	e15vh,
+	ejW3i,
+	e7KLr,
+	eafCi,
+	ekatI,
+	eMNSy,
+	eZO2B,
+	edOdM,
+	eOEpv,
+	eCiIU,
+	eTF9d,
+	edZFM,
+	eF6sq,
+	efQMl,
+	eUzlN,
+	ezbpW,
+	evvnL,
+	eRArM,
+	et2Gu,
+	exTDo,
+	epjUi,
+	eBUGf,
+	e3RDR,
+	edAqq,
+	eHwXa,
+	eKHjh,
+	eS852,
+	ekucj,
+	edidY,
+	ezBjx,
+	eup66,
+	eJ8LX,
+	eBfkx, e9UHn,
+	ekKNO, ehLMp,
+	eqvS6, eLhlB,
+	eLgK6, eXcwz,
+	eGgn8, eNLFK,
+	eD2Hb, eCsgG,
+	eF8s5, epnmQ,
+	e3Tgd, eXz8C,
+	eJbVB, eSTuO,
+	emLVq, eXAaj,
+	exfAV, e2rgj,
+	elgPt, esuTj,
+	eNmUR, eHaZk,
+	eITEF, eniWc,
+	eAMYU, esosV,
+	eymYS, eopIE,
+	exqhC, eydpn,
+	eJiXv, e9r80,
+	e2PRm, efhKh,
+	e1ol4, eauxk,
+	en23e, ebAWc,
+	eS38g, eIj08,
+	eOarw, eIBsg,
+	e64QP, esSuE,
+	eoC68,
+	e8Ekg,
+	eZS51,
+	e5Id5,
+	ekYei,
+	eK4UE,
+	e1pB2,
+	ePQhA,
+	eyApR,
+	ehkXs,
+	eZam2,
+	eb6cD,
+	eQETB,
+	eDifg,
+	eB33W,
+	enU5u,
+	eVHdu,
+	eHaNk,
+	e8uKa,
+	eGuIf,
+	eQVsa,
+	eHB7o,
+	erhKV, exSnA,
+	eQjlv, eykS0, e5DPn,
+	ePHvn, efgdX, eohD2,
+	elt8y, ePiEe, ehXs2, eFUTZ, eluyK, e4V4n, exVIi, eR9YZ, egLJU, edUcX, ezmLI, eSDvb, e5Sox, eKZSb, eE96f, eAQJF, eBI9W, eH6vM,
+	ek5Oo, eLpWr, eTt0r, e6CYF, eoICi,
+	ec9eP,
+	eKS8S, e1chu, eH0P0,
+	eXx2u, e5jIR,
+	eWz64, egO9J, efJUl, eb3Q9, eEzXZ,
+	eG2Kl, eHKJ0, ecrLc, elI8E, ezyp7, etyP7, e7ycH, eIwXQ, eLXaI, eTJpk, e8xhk, eklQC,
+	e2Lxi, eNrM1, eq5Tv,
+	efMKj, eAEtf,
+	e57pF, etQbj, eaeoN, eFK26,
+	erXRE, eNc7w,
+	eaPAp, eLo7d, eXTW0,
+	eXqFo, emoKm, e2xVB,
+	evTm9, eJ7LU, epU50, eAKy8, elKyN, e74m7, eh8FD,
+	e39u7, eMiSK,
+	eZxyB, e3zHF,
+	eqvOj, ekK3V,
+	eDA9T, epZTI, eubFA, exhms, e0pjN, esuvd, e5zou,
+	eIRM9, ev3x9, eTsHP, eYXpi, eJm04, eq9Tk, eFEOA,
+	ePj2I, e3Fpr, epfWX, eoINB,
+	eMCkO, eC1MJ, e2fa4,
+	eRQM4, eQRBE, e7sto, ex4gO,
+	e621C, eYtl5, e9ozM, eygCR,
+	eWE5a, exsis, ex3Zz, eh9fG, eotos, eAsjX, eK5rs, eZ8sh,
+	ewfpg, eax7L, eHbn6, eDeKF, ecg9O, ebduW, eDzEa, eBglN, eqgMZ, e7IC8, eux94, ehQLR,
+	eoxN6, eIMgE,
+	eQENj, eTVmD, eU0YL, eL8mF, e8jbB,
+	eXkwa, efdjo, e8oKn,
+	evasm, ennoK, eKvMK, enE3c, eFFMT,
+	eH7nr, eWXFf, eoIZJ,
+	eorF8, ebGhS, eYYox, eZPah,
+	eRWh6, eHqFK, e2S5x,
+	e6lzv,
+	etlYD,
+	e7v5V, eEKby, ebETr, e0dxz, eVEZk,
+	eqPzJ, eXhd4,
+	eYwz6,
+	ePRaR,
+	ezTGa,
+	eIbdj, eB3YM, ehjpw, eEeA8, ec9uz, eB8gr, elZNT, ejndM, evfuf, ef9Xo, eOsxw, egW0Y, evEUg, eh34x, eniO5, eFEa1, ef95K, exGqn, eEzKQ, e1AJu, eYPuc,
+	ekd8e, eq0wO, eYRhx,
+	eRj6Q, e73Wz, epS2M, egMiy, esods, eR7GY, eMjvE,
+	esLIZ, edYAx, eQPi8, exGkM, eW6Iq, eAzmp,
+	e13cx, eBav8, eCJCI,
+	eevIs, eKhFE, ejgyI,
+	e7T9e, eYPPO, eTLoN, eHQjc,
+	eXYwW,
+	el9pL, eHb4l, eoru4, em463, eahka, etmEO,
+	eA1hl, exNPT, eNBQw, eDHOL,
+	eUk4Q, eKdBk, ebbav,
+	eEW8R,
+	eZDOl,
+	eoXX2, eXmQ2, eJNVh,
+	eDuZY, erEt6,
+	e5nkj, e7OvQ, erkWH, ermWX,
+	euv5u, e3OoO, ef9pg, eEgKy,
+	eb1Vm, eOgc1, eNsK6, e4sBl, ecMar, eXics, ezdNy,
+	e8MdE, eqPRU, etSmQ, eSzEO, encxG, eBeZi, eCYXz, eDeIL, eIqnT, enFiW, eXKFM, efmT8, eFRHi, ehXU7, eMZuF,
+	esYjC, e9WIx, eIfxm,
+	eCahs, eYEPl, elUYr, e8NAo,
+	eiRaX, e99sb, e2c4K, eU2b2,
+	en9xR, eBDP4, ePMZk, em30a, ewPQt,
+	eS3tj, elo4M, eVgYV, etKhT, et946, e6ZCa, eRUmT, ei8b7, eNfx3, evxgr,
+	eJ6dN, ep6Ne, eyUau,
+	eURui, eB6Z7, eQC6Q, e0Tr2, emNJD, eaT3B, egIsp,
+	eA33d, eJqUr, ecR7o,
+	eA5xa, eu4CO,
+	eecrv, eLuDV, edZhH, esFnO, eMXtc, eU99a, eb8B2, eIMUk, eQSyG, eA3AY, ee8mg, eFjmj, eYxiq, eKqeX,
+	eq61P, ehjwH, eyUAj,
+	epWPa, e4nt5, ercCg,
+	e9m2r, ebVGF, eznms, e8R2v, ehpA5, ehQTD,
+	e8NpR, eojIq, ewyRh, ewl5C, eO7HM, eR8xc,
+	ewBc7, ezB78, eDRz2,
+	eD1BD, eCneQ, eSqvZ, elzRg,
+	emymi, ekpGh, eKYOv, eKN3K, e9HR5, eycVy,
+	eps6N, efw8T,
+	eYjTO, eCWuV, eDrbw, eNeMD,
+	eCMQA, eLKCk, enZKn,
+	ebDMU, eeaw2,
+	e5wHx, exySh,
+	e4xVT, eB0sj, e5YwF,
+	e7uEy,
+	erZoS, ej4k6, eRc7w,
+	eUtfC, eLJFp,
+	eANy8, evy6P, eRaEj,
+	eIKtV,
+	eqGMt,
+	ewlS6, eW69a, eJNDT, e6F8z, e8Zsd, ekC7Q, ega0U, efiVu, e8ImE, e6Bid, e1oJI, eddWw, e793G, eooCJ, eok3P,
+	eQxUK, euAZV, ecFQM,
+	ec8Ol, ecMQE, eXDQA, efTdt,
+	eGL9c, equfZ, eaw05,
+	eXZRi,
+	eygea,
+	eLmto,
+	e7Z8O,
+	e543E,
+	eYAKx,
+	ekGFB,
+	eiCKm,
+	e4jkk,
+	ebXvG, exg2m,
+	eoKcR, eprvF, edVqP,
+	egOcs, eFfOa, e5c1C,
+	eYt1Y, erDqH,
+	exIIy, eZ3hc,
+	erBxz, elThh, euCcj,
+	eMp4h, e2e2T, etOen,
+	eWP4A,
+	ewtpB, eVLFD, eZOxK, eK7FQ, ecAl2, efBPj, eotWp, eKGr4, eR0lA, eLJR7,
+	e49vj, eybtp, eDmAo, ez4J4, eHUd2, eCxPr,
+	erTEt, ecEli,
+	eciPc, e6HD4, eCncz, ehTIZ, eNlDr, ev8MQ, e9Q7j, edvTT, eTrFy, e6SZH, ebv2b, e2AM3, ewyYZ, ejRiK, eDmga,
+	elE7M, evhXl, eoM4a, eaUdL, eZjE5,
+	e4P9Z, eUUIv, e7UOJ, eaGAC, eYTWZ,
+	eoqyW, eyZSZ, edsbY, eFefa, eIfMH, eHQ7r, eF3dv, evwpN, ecudt, eSQq9, ekAgW, e0bMH, eavGE, e8ar2, eo8Nl, eXzP4, eoDGn, eyyAb,
+	eefFn, e0JON, edzFR, eSfSB, eJZnu, ehDMV, etSoe, eWGuB, eVI8h, eeSpX, eiiai, e0Xn5,
+	eh8Ni, eCv6K, eNt2q, eV5xT, eslTI, eF0VB, elYYK, ef0ie, e4TSo, eZ8Cl, e6y8S, eeet0,
+	eyzqx, ef8Wh, e8rhY, eokdR,
+	e91e5, ezib4, ei7b0, eLuqL, eZaOM, e2O8k, eMWoC,
+	el5wM, ePH10, eLw5Z, eNjKW, e8WiD, eC5A1,
+	eVfTj, eOw9K, eRGwk, e01R6, eHGZ4, eoO4h, ec0Q4, eZmtt,
+	eV1dz, er4CV, eFRRx, eiFq7, eRpel, ehfl9, ezZNt, eFeAa, eLaLd, eGXkn, euhis, er2qH, eKL5n, e1zUg, e0H3j, enkIF, eMcnl, eM4ag, eDRwx,
+	eiW6l, egDyK, e7oKx, e5ZAH, emRFg, eDPjm, ekqzW, eUyyN, eLcjD, eIu3h, ePhLM, eIk8N, eHIe6, eSaVs, eatKR, eNWsI, emwgj, eSFSo, eVgv5, emD5t, e007h,
+	eURcZ, epd6d, ezr0k, e1UfN, eCl2Z, ez4AN, e5ePK, eW0JA,
+	efrRw, eTFIG, eQqsG, ebVZz, eyMXI, en8tM, eukWd,
+	ewMMi, exx7y, ehSMv, edkCe, eGp2o, eUQnY,
+	ex7Xx, ednE4, e2WLU, e55Km, eB4Vr, eSqE4,
+	eMZv8, e6ebP, e0O4p, eUgft, evWDT, emlD7, eFMXZ, eQnu3,
+	efQzy, eOxtD, egkr5, e8Gq1, eqb7j, egU9n, eGC5m, evRUq, eQPLX, eg2Dq, e4NCb, eag5u, evajq, eprXB,
+	ehKyq, eebtt, eF9RW, eyjld,
+	eRKrn, eaGlj, e3LcG, eIgHo, e8Cpu, e69pY, eaVcE, e79bz,
+	eDm1y, efstL, e7dFy,
+	ef3C2, e3zf7, ensy9, eg6z5, eoHVd,
+	eZ11c, eCLz2, elFSf, eqhWC, e44ue,
+	e5oOE, ecw8D, eNErK, eoEEr, eH2u7, eSTPB, ecd48, e8NY7, eEOAb,
+	evJmY, eHC77, eygHk, esaTA, e9x1u, eI3Y0, ehC5o, eI3Kg, ebSl7, eTXGq, e6hzS, e1qkp, e6UVA,
+	eEO80, eUhR9, ebBYY, eh5Sf, eDoik, e2zAZ, ePgEc, e5VtF, e7Uco, eE96I, ef3rv, em7ke, eJOy7, eflle,
+	eMXGZ, eT0tY, eXM9x, eV3cA, eopI5, et9jF, eDcLa,
+	edbMw, eTD10, enr4S, eRLCC, efMgS, evnAN,
+	eL10J, e3mwV, eUfVJ, eL8aN, eNwWF, eOI3R,
+	eIs0C, eD3TD, eYS8N, ebbGh, evoeB, efUhl,
+	eavZA, eHQ4f, eNEVO, eHEaj, ehOMn, euRCU, eJCrC, elnpr, ebDmb, eSSgO, eshZk, e0oH0,
+	eZxmk, eTRBJ, eCg3Q, ew9PM, eC9SG, eWDE1, eR617, e5M6i, eWjpl, eFlwD, esUWI, eQMTk, e5i9W, ero38, e2JDX,
+	ehuAt, eu2nY, e99jM, eVp1l, e4Ug3,
+	eHEDO, eJ92L, eNG6p, eBmyt, ehOO8, eXVuJ, ef6VX, ehg2m, eyp1G, eUajQ,
+	e7qyL, ekFgd, eE7br,
+	eO9fz, erfAn,
+	epm9U, eR64P, e1R6n,
+	eIEfU, efB3J, e7f8S,
+	e1TA0, eqQk2,
+	evXbj, eNTMY, eStHb,
+	eEx1I, ee1OT,
+	ej8Ij, eqb2Q, eIKY4,
+	ej6m0, erT6y, edGZy, eYJ1O,
+	eGeyo, eLWfr, eSuYQ,
+	eHh7w, e6YZy,
+	eNL9y, eoWwB,
+	ei5Kj, eiqUx,
+	ePRGP, e8Q7W, eOTvg,
+	eGuvD, evOBI, ebegm,
+	eSHhr, evCJD, ex2cz,
+	e0qXM, e9i6Z, eQiFz, euyNX,
+	eoLuU, eWQf1, eU5QH, edkYg,
+	eP317, eIop6, ejAvn, eAG5D,
+	e6W37, e6S2I, ee23K, eArQ8,
+	eZdmA, e830W, eRVb1,
+	ellhb, eMbpL,
+	eBsho,
+	esobq, euFCP,
+	eEOzf, eI8B6, eYFAK, eYCzk, er13O, eTevq, epD11,
+	eBNWY, eg9ue,
+	eHul6, eMl0l,
+	e0kxV, eB4kb, elgWm,
+	e8uir, e2Dns, ei9Oj, ei0th, eRxCL,
+	eyEQh, eqYmz, eCKB0, eVXBM,
+	e2usx, eKFMG, ev7tE,
+	erFs2, eg8fT, eDE70, eBB2b, ebAwL, efZGb, eskQy, e0arE, e378R, eXppk, eldvd, e4pzR, eGuBE, eYz6O, eXoQV, eq3u9, eaoQ6, eXNLA,
+	eGP4Q, ektxP, eaUtR,
+	e02Az, ety7d, eCefw,
+	ezOrJ, eH0aP, eqmem,
+	eoK9I, e1wTP, ejeVr, ewwB0, eyVyr, ec4xs, e22X4, et7Pc, erjJM, eUpOf, e863u, eGUhd,
+	eJzuk, eeB8S, eurjf, ekAVA,
+	efRxD, eOlFn, eWz8u,
+	edSZ5, eQlT3, eWWGY,
+	eDJwN, erCYj, eWRsR, ezbIa, eIWSB, efWAP, eFAXt,
+	eVpQg, eEvlR, erxiG, ec8jc,
+	eARZG, ecwZi, eGwgs,
+	efXiX, eiimD,
+	eZbAI, e48B0, eVpks, es6vi, ewGvU, eheg7, e3q3m, epoM1,
+	emQ7Q, eD0Bg, ehfFH,
+	eskmW, eSWQf, emCK3,
+	enzNx, eddIV, eECOb,
+	e1UAG, ebjWI, eXVQm, e5niC, eHWEK, eq6Vt, elewB, eFXJH, enRTd, eA6HS, e10Om, esPZT, eTskT, e8LQ5, eP4Kq, efFfw, exz3n, eULm1, eUIOt, eksrm, egDty,
+	esPRy, exGGn, eYgu0, eAsRj,
+	enVUy, eric7, eoS5a, ewuDY, e28Vl, eSHmE, emJrU,
+	eJ0ER, ec0AX, euF4x, eWlm7, eWaql,
+	ej1H2, erIoD, eKzPo,
+	eC9zu, eJ2jq, eOqXq, en8QW,
+	eCjc2, eGoih, eZJ0V,
+	eYM97, eCMef, ebEke,
+	ef9Jq, enmok, emoud, e3F8n, e0aI3, e6LYX,
+	ef3rf, eKigy, e9jIz, eiXOe,
+	eJb0d, efUf6, ePyHz,
+	eSMXy, e18ju, eO7Fk,
+	e9A8b, ejTqm,
+	e9mlX, eGcYR,
+	eLJdY, eus1H, e4F2C, eEC1C, extpU, ectlh, e1FSG, ejgF7, eaDov, es8LV, exeKT, evo2r, e1v7n, eYsKg, es8dI,
+	ephAf, eJutd, ePBQd,
+	eXZqE, ekjtN, eWbdQ, evZpb, eBm1q, e2wX7, ebCyf, eKuXT,
+	ewzE5, edx1U,
+	eGN0Y, eD5Y5, eY5Pj,
+	ebM3L, eEwGd, eE9NO, exBtn,
+	elhQu, eN6Sc, e2eGu, e9MBe, eE49V,
+	erWTC, ekW0e, e42bL, eEmgV, eEzGY,
+	et2Q4, enIt8, e19og, eaZmH, ekm4b, eqV19, e4bea, e0tSR, eq7Qg, efpTV,
+	ejGTH, eUGVx, eTjXz,
+	eZ0M1, epHr8, ebimh, eiOiX, eBfGb, eIYT4, ef8Bx, ehcIg, exG7i, eHMa9, egavG, eRU7p, ed1VO, eUq7Y,
+	eqxzz, eyImq, eeFKm, eQ1Hi,
+	e28SH, emWEh, e1TkU, eGVbz, ePcEP, eNyW5,
+	eWhXJ, evXW7, eeecD, ekdYh, e0AL3,
+	ekKDl, eDv8y, e5NqB,
+	e4GHJ, ecb9V, eJ5La, eiA1L,
+	e3Pss, ei96d, evqn5,
+	eZd11, ecXST, esrCH, e7oYA,
+	ecRm5, eO1dI, euMxZ, eSrdn, ePH87, eEjFS,
+	ehUF1, eEs8d, efulV,
+	eRCFY, elzwU, ezaeN, ezLXx, eDIhY, ejyHk, eg5cv, e7xnD, epKcg, eJhcV, ei2Y9, eWYBK, esRmq, eL0tu, eF4hL,
+	e4VVn, eht4n, eV3gi, eZ9d9,
+	eV8bV, eR2iR, ehaQw,
+	eKJfY, epCfk,
+	eR4P5, eOsq5,
+	e29Ej, e9pzJ,
+	e9U9S, eF2aj, eYLF2, eHlPn, eZXSM, eHe85, eu4tx, eifD1, emn6C, e8Rzu,
+	eEZim, eYWwc, eUaTB,
+	ed1Sv, eLxRs, eR654,
+	e0fQT, eYutB, e50X0, e55OP,
+	eOHDy, ehIML, eldDv, e1OIj, eIthn, eu3BN, eP0D6, eCOEW, envyx, epLYS, eGb66, ehTb0, eRldA, e1ijp, edAao, eWVKb, eFHuo, eLHOP,
+	eA4Vo, exqAq, ecU2I, eq33Z,
+	eI3oE, eTZpE, eNYCn,
+	eVBkS, e0b9M, e7ak9,
+	esPVc, eirSE, eAZyd,
+	eL6PS, eQaNP, eCBOJ, e78f8, eQnCt,
+	ejhkp, enINf, e4cOf,
+	e7OOV, euP2b, eDgGb, eo4J5, eDvDt,
+	ee3Bb, eDHjf, eOqjZ,
+	eGKbi, eTPGk, emaxP, eoU6P, expKX,
+	eccLS, e8bAk, eZp8C,
+	ejV4i, e2iFO,
+	eZRBF,
+	esHYZ, eTlNz, e2CqD,
+	epFP7,
+	ePWkc, eEAF4, eaQqB,
+	ewnos,
+	eY9bz, eSh12, eupCp, ewbQ7, eAHHd, eyBFQ, eiAFp,
+	eNxVd, eU7Pg, eHVSk, eDsET, eVfrm, eAR1g,
+	eZISR, ed1re, eqNIO, ez1n2, eMkxY,
+	eQ3bk, eDDXp, eN8j4, exruM, e2cHY, eCsbZ, eY0iB, eC6lb, eh7nQ, eQILU, eAOF8, eZLSF, e78wb, eZGWP, ey0aN, ePTX9, eSO5Q, eM010,
+	esf2i, evtXf, eWEAE,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	etTMi, eZor6, eOCPE, eruPF, e0pIs, eUnwC, ekAbk, ezOJJ, eU8ho, ewhpZ, er8T3, e6I71, eESVM, ebCKP,
+	eGBay, eWL5T, erx1S, expC8, e2Fc6, ezLLP,
+	ejDfI, eIqXL, eETjM, eFMzC, ehtTL,
+	ehOTp, eBpKH, eVpT6, eG2bl, ekAel, eSw60, eN8Qz, e0VPa, er00K, edYMc, efGZg, eW54G, eLUQ9, eg2fN, e1ERT, ej5CO, ebzSw, ea31I,
+	ebxuy, eNWdU, eJZ1i, eIIAv, ecXjK, e2qD4, ei1Zt, e7sYh, eoDA4, eqHON, eMFVq, ezapI, e5M1i,
+	eavCl, eIukH, eZmoa, edO2H, e0Dy2, etkgL, eB0tK, e5bJZ, e8R4f, eQMFi, eovZy, erahX,
+	efXRr, eAZyx, eJ7Dg, eOhUj,
+	eb3M8, eEg05, e1Sem, e4Rwc, e5dVZ, eBRQQ, ez5nP,
+	eoAFA, e0uTw, ebPlG, ei5s0, eiMtJ,
+	eb2WP, e8gX1, eZ4U2, eO5vG, eVF13, eFxL7, ejeIf, edz0k,
+	eqr9M, enY4H, eGo8n, eN9wi, e3wpJ, eMnPi, eBvel, e32LY, eNAl7, eCD76, eGAzN, ewH6o, e7GLl, eJGJn, eKCo1, eqsM5, exV6u, eVQlh, e3mPa, ewBQC,
+	eZGtQ, e5xlu, em1rx, euIvV, e7dVB, eS78y, eqZig, eUYDp, eABDd, egrmz, e4xX6, eZnGm, e7FAq, esJKT, e69N1, eVRcj, ePzmj, eeg44, ePZxp, eP9gc, erqdw,
+	eCAXt, eSNPo, e4UaM, eOuDl, emx5d, e723r, esjki, eS6Qk, eErbm,
+	eHckM, eSqFA, eTncy, eSvQC, eWeie, eRDyL, eQNe1,
+	ecFzG, eIuFk, eoCJV, eXUYx, e3tbM, etHnN, ehrCG,
+	eJyfA, e5Dsf, epj2X, eTfMf, eq3uo, ePiPF,
+	e9rgS, ecyVG, e17WG, ec4fK, ehXRo, eE6lH, e06H0, e1tZu,
+	e3GQM, e0uZr, ewdwA, ecCfL, ejvoi, euOXr, ee1NP, ewMzE, eSDnS, eRHKY, eIbiD, euXS6, eXUif, eh1xc, eDNwr,
+	e3k9f, eAFCD, e69Ti, eRFAt, erQpE,
+	eJNIB, eKCCa, eEGwH, eGYPX, elDzP, eLGfQ, enJPH, eejhg,
+	eyHlX, e6P4O, eS6Rd, eFLGA,
+	efm4E, eZW4d, eRwez, eyIfk, erxwO,
+	epg73, ewMhQ, epqKw, ei4yN, euDds,
+	e1OQl, eR7UK, eQHEY, e3JH3, eO3Sk, e14lT, eXVOK, eWmar, epbjy,
+	eCvPj, eQZ8m, eILLz, exjk7, ec84f, eDEPb, edBRa, eorn3, eb7DQ, e2Jdg, eMPdQ, e3A0A, elC5q, e35j1,
+	eeQS9, en2M1, eCHRh, epktZ, ehsEl, eLtpe, ezG9d, ePcrm, e1lPu, eVIkU, evTJa, eCaqA, eNp9j, eEVcl,
+	esrTW, eMA0c, eFuBp, eirDM, eLCyA, ecbkc, evtk3, ejMEG,
+	euoHz, ezRzV, e2peF, eFBGj, eGPP3, e63v9,
+	eIwtP, er29Y, eYoBV, e2Ec6, eAGfP, ehhWk, efIJz, eVoO0, epaA4, eqZsQ, edBvS,
+	eSQlM, eHcwY, eS5wI, evhoU, e5qwI, edpbb, eZIKM, efyHO, eLKfM, eFhlz, eGZkU, e0RSC, eTvcO, eGj2l, eOr2p,
+	eqnJC, eWR3L, eBeaj,
+	ei3Fg, eW3o0, e8maT, e5zH2, eq9DZ, eAst4, e6uX6, e0WKX, e0XyM, e5ivq smithy.SchemaExtensions
+
+var i3oFU = n("CreateApi")
+var iRj6d = n("CreateApiMapping")
+var iYHBZ = n("CreateAuthorizer")
+var iDay4 = n("CreateDeployment")
+var iux7q = n("CreateDomainName")
+var isuGd = n("CreateIntegration")
+var i6PA9 = n("CreateIntegrationResponse")
+var iZ0ck = n("CreateModel")
+var ii7Bw = n("CreatePortal")
+var ifngz = n("CreatePortalProduct")
+var iBG0F = n("CreateProductPage")
+var iRX9m = n("CreateProductRestEndpointPage")
+var iUf6d = n("CreateRoute")
+var iqHU8 = n("CreateRouteResponse")
+var imBAZ = n("CreateRoutingRule")
+var iuZG8 = n("CreateStage")
+var iz3a5 = n("CreateVpcLink")
+var iVoYr = n("DeleteAccessLogSettings")
+var i5IvB = n("DeleteApi")
+var ilYjR = n("DeleteApiMapping")
+var if6kt = n("DeleteAuthorizer")
+var iKDL6 = n("DeleteCorsConfiguration")
+var iocYy = n("DeleteDeployment")
+var iCvH6 = n("DeleteDomainName")
+var iTmWI = n("DeleteIntegration")
+var iT5jJ = n("DeleteIntegrationResponse")
+var iGRMu = n("DeleteModel")
+var iUEed = n("DeletePortal")
+var iJgAa = n("DeletePortalProduct")
+var i6RbG = n("DeletePortalProductSharingPolicy")
+var iVXm6 = n("DeleteProductPage")
+var iW741 = n("DeleteProductRestEndpointPage")
+var indYC = n("DeleteRoute")
+var iqJIq = n("DeleteRouteRequestParameter")
+var iciz4 = n("DeleteRouteResponse")
+var iofvn = n("DeleteRouteSettings")
+var iGesr = n("DeleteRoutingRule")
+var iVAwX = n("DeleteStage")
+var iRW0s = n("DeleteVpcLink")
+var iUbGK = n("DisablePortal")
+var iisz3 = n("ExportApi")
+var iMW5Z = n("GetApi")
+var iQPvF = n("GetApiMapping")
+var ihU0Y = n("GetApiMappings")
+var i2cdt = n("GetApis")
+var iDkWw = n("GetAuthorizer")
+var i4pmn = n("GetAuthorizers")
+var iE2Gq = n("GetDeployment")
+var iSD2l = n("GetDeployments")
+var ik4fD = n("GetDomainName")
+var if1o7 = n("GetDomainNames")
+var iDp6c = n("GetIntegration")
+var iCUOo = n("GetIntegrationResponse")
+var idEbZ = n("GetIntegrationResponses")
+var izjif = n("GetIntegrations")
+var ioZaA = n("GetModel")
+var iemfj = n("GetModels")
+var i2xi4 = n("GetModelTemplate")
+var i15pv = n("GetPortal")
+var iGSjY = n("GetPortalProduct")
+var iGEKz = n("GetPortalProductSharingPolicy")
+var ikbNP = n("GetProductPage")
+var icGMK = n("GetProductRestEndpointPage")
+var iIe4w = n("GetRoute")
+var iyj8F = n("GetRouteResponse")
+var icWu2 = n("GetRouteResponses")
+var igBvo = n("GetRoutes")
+var ivCU6 = n("GetRoutingRule")
+var iM3bT = n("GetStage")
+var itHjW = n("GetStages")
+var iXuvX = n("GetTags")
+var i5FHD = n("GetVpcLink")
+var iMds8 = n("GetVpcLinks")
+var iRWvc = n("ImportApi")
+var imzXs = n("ListPortalProducts")
+var i15vh = n("ListPortals")
+var ijW3i = n("ListProductPages")
+var i7KLr = n("ListProductRestEndpointPages")
+var iafCi = n("ListRoutingRules")
+var ikatI = n("PreviewPortal")
+var iMNSy = n("PublishPortal")
+var iZO2B = n("PutPortalProductSharingPolicy")
+var idOdM = n("PutRoutingRule")
+var iOEpv = n("ReimportApi")
+var iCiIU = n("ResetAuthorizersCache")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iF6sq = n("UpdateApi")
+var ifQMl = n("UpdateApiMapping")
+var iUzlN = n("UpdateAuthorizer")
+var izbpW = n("UpdateDeployment")
+var ivvnL = n("UpdateDomainName")
+var iRArM = n("UpdateIntegration")
+var it2Gu = n("UpdateIntegrationResponse")
+var ixTDo = n("UpdateModel")
+var ipjUi = n("UpdatePortal")
+var iBUGf = n("UpdatePortalProduct")
+var i3RDR = n("UpdateProductPage")
+var idAqq = n("UpdateProductRestEndpointPage")
+var iHwXa = n("UpdateRoute")
+var iKHjh = n("UpdateRouteResponse")
+var iS852 = n("UpdateStage")
+var ikucj = n("UpdateVpcLink")
+var ididY = n("ApiGatewayV2")
+var izBjx = n("__boolean")
+var iup66 = n("__double")
+var iJ8LX = n("__integer")
+var iBfkx = n("__listOf__string")
+var ikKNO = n("__listOf__stringMin20Max2048")
+var iqvS6 = n("__listOfApi")
+var iLgK6 = n("__listOfApiMapping")
+var iGgn8 = n("__listOfAuthorizer")
+var iD2Hb = n("__listOfDeployment")
+var iF8s5 = n("__listOfDomainName")
+var i3Tgd = n("__listOfIntegration")
+var iJbVB = n("__listOfIntegrationResponse")
+var imLVq = n("__listOfModel")
+var ixfAV = n("__listOfPortalProductSummary")
+var ilgPt = n("__listOfPortalSummary")
+var iNmUR = n("__listOfProductPageSummaryNoBody")
+var iITEF = n("__listOfProductRestEndpointPageSummaryNoBody")
+var iAMYU = n("__listOfRoute")
+var iymYS = n("__listOfRouteResponse")
+var ixqhC = n("__listOfRoutingRule")
+var iJiXv = n("__listOfRoutingRuleAction")
+var i2PRm = n("__listOfRoutingRuleCondition")
+var i1ol4 = n("__listOfRoutingRuleMatchHeaderValue")
+var in23e = n("__listOfSection")
+var iS38g = n("__listOfSelectionKey")
+var iOarw = n("__listOfStage")
+var i64QP = n("__listOfVpcLink")
+var ioC68 = n("__string")
+var i8Ekg = n("__stringMin0Max1024")
+var iZS51 = n("__stringMin0Max1092")
+var i5Id5 = n("__stringMin0Max255")
+var ikYei = n("__stringMin10Max2048")
+var iK4UE = n("__stringMin10Max30PatternAZ09")
+var i1pB2 = n("__stringMin1Max1024")
+var iPQhA = n("__stringMin1Max128")
+var iyApR = n("__stringMin1Max16")
+var ihkXs = n("__stringMin1Max20")
+var iZam2 = n("__stringMin1Max2048")
+var ib6cD = n("__stringMin1Max255")
+var iQETB = n("__stringMin1Max256")
+var iDifg = n("__stringMin1Max307200")
+var iB33W = n("__stringMin1Max32768")
+var inU5u = n("__stringMin1Max4096")
+var iVHdu = n("__stringMin1Max50")
+var iHaNk = n("__stringMin1Max64")
+var i8uKa = n("__stringMin20Max2048")
+var iGuIf = n("__stringMin3Max255")
+var iQVsa = n("__stringMin3Max256")
+var iHB7o = n("__timestampIso8601")
+var irhKV = n("AccessDeniedException")
+var iQjlv = n("AccessLogSettings")
+var iPHvn = n("ACMManaged")
+var ilt8y = n("Api")
+var ik5Oo = n("ApiMapping")
+var ic9eP = n("Arn")
+var iKS8S = n("Authorization")
+var iXx2u = n("AuthorizationScopes")
+var iWz64 = n("AuthorizationType")
+var iG2Kl = n("Authorizer")
+var i2Lxi = n("AuthorizerType")
+var ifMKj = n("BadRequestException")
+var i57pF = n("CognitoConfig")
+var irXRE = n("ConflictException")
+var iaPAp = n("ConnectionType")
+var iXqFo = n("ContentHandlingStrategy")
+var ivTm9 = n("Cors")
+var i39u7 = n("CorsHeaderList")
+var iZxyB = n("CorsMethodList")
+var iqvOj = n("CorsOriginList")
+var iDA9T = n("CustomColors")
+var iIRM9 = n("Deployment")
+var iPj2I = n("DeploymentStatus")
+var iMCkO = n("DisplayContent")
+var iRQM4 = n("DisplayContentOverrides")
+var i621C = n("DisplayOrder")
+var iWE5a = n("DomainName")
+var iwfpg = n("DomainNameConfiguration")
+var ioxN6 = n("DomainNameConfigurations")
+var iQENj = n("DomainNameStatus")
+var iXkwa = n("EndpointConfigurationRequest")
+var ivasm = n("EndpointConfigurationResponse")
+var iH7nr = n("EndpointDisplayContent")
+var iorF8 = n("EndpointDisplayContentResponse")
+var iRWh6 = n("EndpointType")
+var i6lzv = n("ExportedApi")
+var itlYD = n("Id")
+var i7v5V = n("IdentifierParts")
+var iqPzJ = n("IdentitySourceList")
+var iYwz6 = n("IntegerWithLengthBetween0And3600")
+var iPRaR = n("IntegerWithLengthBetween50And30000")
+var izTGa = n("IntegerWithLengthBetweenMinus1And86400")
+var iIbdj = n("Integration")
+var ikd8e = n("IntegrationParameters")
+var iRj6Q = n("IntegrationResponse")
+var isLIZ = n("IntegrationType")
+var i13cx = n("IpAddressType")
+var ievIs = n("JWTConfiguration")
+var i7T9e = n("LoggingLevel")
+var iXYwW = n("MaxResults")
+var il9pL = n("Model")
+var iA1hl = n("MutualTlsAuthentication")
+var iUk4Q = n("MutualTlsAuthenticationInput")
+var iEW8R = n("NextToken")
+var iZDOl = n("None")
+var ioXX2 = n("NotFoundException")
+var iDuZY = n("ParameterConstraints")
+var i5nkj = n("PassthroughBehavior")
+var iuv5u = n("PortalContent")
+var ib1Vm = n("PortalProductSummary")
+var i8MdE = n("PortalSummary")
+var isYjC = n("PortalTheme")
+var iCahs = n("Preview")
+var iiRaX = n("PreviewStatus")
+var in9xR = n("ProductPageSummaryNoBody")
+var iS3tj = n("ProductRestEndpointPageSummaryNoBody")
+var iJ6dN = n("ProtocolType")
+var iURui = n("PublishStatus")
+var iA33d = n("ResponseParameters")
+var iA5xa = n("RestEndpointIdentifier")
+var iecrv = n("Route")
+var iq61P = n("RouteModels")
+var ipWPa = n("RouteParameters")
+var i9m2r = n("RouteResponse")
+var i8NpR = n("RouteSettings")
+var iwBc7 = n("RouteSettingsMap")
+var iD1BD = n("RoutingMode")
+var imymi = n("RoutingRule")
+var ips6N = n("RoutingRuleAction")
+var iYjTO = n("RoutingRuleActionInvokeApi")
+var iCMQA = n("RoutingRuleCondition")
+var ibDMU = n("RoutingRuleMatchBasePaths")
+var i5wHx = n("RoutingRuleMatchHeaders")
+var i4xVT = n("RoutingRuleMatchHeaderValue")
+var i7uEy = n("RoutingRulePriority")
+var irZoS = n("Section")
+var iUtfC = n("SecurityGroupIdList")
+var iANy8 = n("SecurityPolicy")
+var iIKtV = n("SelectionExpression")
+var iqGMt = n("SelectionKey")
+var iwlS6 = n("Stage")
+var iQxUK = n("StageVariablesMap")
+var ic8Ol = n("Status")
+var iGL9c = n("StatusException")
+var iXZRi = n("StringWithLengthBetween0And1024")
+var iygea = n("StringWithLengthBetween0And2048")
+var iLmto = n("StringWithLengthBetween0And32K")
+var i7Z8O = n("StringWithLengthBetween1And1024")
+var i543E = n("StringWithLengthBetween1And128")
+var iYAKx = n("StringWithLengthBetween1And1600")
+var ikGFB = n("StringWithLengthBetween1And256")
+var iiCKm = n("StringWithLengthBetween1And512")
+var i4jkk = n("StringWithLengthBetween1And64")
+var ibXvG = n("SubnetIdList")
+var ioKcR = n("Tags")
+var igOcs = n("TemplateMap")
+var iYt1Y = n("TlsConfig")
+var ixIIy = n("TlsConfigInput")
+var irBxz = n("TooManyRequestsException")
+var iMp4h = n("TryItState")
+var iWP4A = n("UriWithLengthBetween1And2048")
+var iwtpB = n("VpcLink")
+var i49vj = n("VpcLinkStatus")
+var irTEt = n("VpcLinkVersion")
+var iciPc = n("CreateApiRequest")
+var ilE7M = n("CreateApiMappingRequest")
+var i4P9Z = n("CreateApiMappingResponse")
+var ioqyW = n("CreateApiResponse")
+var iefFn = n("CreateAuthorizerRequest")
+var ih8Ni = n("CreateAuthorizerResponse")
+var iyzqx = n("CreateDeploymentRequest")
+var i91e5 = n("CreateDeploymentResponse")
+var il5wM = n("CreateDomainNameRequest")
+var iVfTj = n("CreateDomainNameResponse")
+var iV1dz = n("CreateIntegrationRequest")
+var iiW6l = n("CreateIntegrationResult")
+var iURcZ = n("CreateIntegrationResponseRequest")
+var ifrRw = n("CreateIntegrationResponseResponse")
+var iwMMi = n("CreateModelRequest")
+var ix7Xx = n("CreateModelResponse")
+var iMZv8 = n("CreatePortalRequest")
+var ifQzy = n("CreatePortalResponse")
+var ihKyq = n("CreatePortalProductRequest")
+var iRKrn = n("CreatePortalProductResponse")
+var iDm1y = n("CreateProductPageRequest")
+var if3C2 = n("CreateProductPageResponse")
+var iZ11c = n("CreateProductRestEndpointPageRequest")
+var i5oOE = n("CreateProductRestEndpointPageResponse")
+var ivJmY = n("CreateRouteRequest")
+var iEO80 = n("CreateRouteResult")
+var iMXGZ = n("CreateRouteResponseRequest")
+var idbMw = n("CreateRouteResponseResponse")
+var iL10J = n("CreateRoutingRuleRequest")
+var iIs0C = n("CreateRoutingRuleResponse")
+var iavZA = n("CreateStageRequest")
+var iZxmk = n("CreateStageResponse")
+var ihuAt = n("CreateVpcLinkRequest")
+var iHEDO = n("CreateVpcLinkResponse")
+var i7qyL = n("DeleteAccessLogSettingsRequest")
+var iO9fz = n("DeleteApiRequest")
+var ipm9U = n("DeleteApiMappingRequest")
+var iIEfU = n("DeleteAuthorizerRequest")
+var i1TA0 = n("DeleteCorsConfigurationRequest")
+var ivXbj = n("DeleteDeploymentRequest")
+var iEx1I = n("DeleteDomainNameRequest")
+var ij8Ij = n("DeleteIntegrationRequest")
+var ij6m0 = n("DeleteIntegrationResponseRequest")
+var iGeyo = n("DeleteModelRequest")
+var iHh7w = n("DeletePortalRequest")
+var iNL9y = n("DeletePortalProductRequest")
+var ii5Kj = n("DeletePortalProductSharingPolicyRequest")
+var iPRGP = n("DeleteProductPageRequest")
+var iGuvD = n("DeleteProductRestEndpointPageRequest")
+var iSHhr = n("DeleteRouteRequest")
+var i0qXM = n("DeleteRouteRequestParameterRequest")
+var ioLuU = n("DeleteRouteResponseRequest")
+var iP317 = n("DeleteRouteSettingsRequest")
+var i6W37 = n("DeleteRoutingRuleRequest")
+var iZdmA = n("DeleteStageRequest")
+var illhb = n("DeleteVpcLinkRequest")
+var iBsho = n("DeleteVpcLinkResponse")
+var isobq = n("DisablePortalRequest")
+var iEOzf = n("ExportApiRequest")
+var iBNWY = n("ExportApiResponse")
+var iHul6 = n("GetApiRequest")
+var i0kxV = n("GetApiMappingRequest")
+var i8uir = n("GetApiMappingResponse")
+var iyEQh = n("GetApiMappingsRequest")
+var i2usx = n("GetApiMappingsResponse")
+var irFs2 = n("GetApiResponse")
+var iGP4Q = n("GetApisRequest")
+var i02Az = n("GetApisResponse")
+var izOrJ = n("GetAuthorizerRequest")
+var ioK9I = n("GetAuthorizerResponse")
+var iJzuk = n("GetAuthorizersRequest")
+var ifRxD = n("GetAuthorizersResponse")
+var idSZ5 = n("GetDeploymentRequest")
+var iDJwN = n("GetDeploymentResponse")
+var iVpQg = n("GetDeploymentsRequest")
+var iARZG = n("GetDeploymentsResponse")
+var ifXiX = n("GetDomainNameRequest")
+var iZbAI = n("GetDomainNameResponse")
+var imQ7Q = n("GetDomainNamesRequest")
+var iskmW = n("GetDomainNamesResponse")
+var inzNx = n("GetIntegrationRequest")
+var i1UAG = n("GetIntegrationResult")
+var isPRy = n("GetIntegrationResponseRequest")
+var inVUy = n("GetIntegrationResponseResponse")
+var iJ0ER = n("GetIntegrationResponsesRequest")
+var ij1H2 = n("GetIntegrationResponsesResponse")
+var iC9zu = n("GetIntegrationsRequest")
+var iCjc2 = n("GetIntegrationsResponse")
+var iYM97 = n("GetModelRequest")
+var if9Jq = n("GetModelResponse")
+var if3rf = n("GetModelsRequest")
+var iJb0d = n("GetModelsResponse")
+var iSMXy = n("GetModelTemplateRequest")
+var i9A8b = n("GetModelTemplateResponse")
+var i9mlX = n("GetPortalRequest")
+var iLJdY = n("GetPortalResponse")
+var iphAf = n("GetPortalProductRequest")
+var iXZqE = n("GetPortalProductResponse")
+var iwzE5 = n("GetPortalProductSharingPolicyRequest")
+var iGN0Y = n("GetPortalProductSharingPolicyResponse")
+var ibM3L = n("GetProductPageRequest")
+var ilhQu = n("GetProductPageResponse")
+var irWTC = n("GetProductRestEndpointPageRequest")
+var it2Q4 = n("GetProductRestEndpointPageResponse")
+var ijGTH = n("GetRouteRequest")
+var iZ0M1 = n("GetRouteResult")
+var iqxzz = n("GetRouteResponseRequest")
+var i28SH = n("GetRouteResponseResponse")
+var iWhXJ = n("GetRouteResponsesRequest")
+var ikKDl = n("GetRouteResponsesResponse")
+var i4GHJ = n("GetRoutesRequest")
+var i3Pss = n("GetRoutesResponse")
+var iZd11 = n("GetRoutingRuleRequest")
+var icRm5 = n("GetRoutingRuleResponse")
+var ihUF1 = n("GetStageRequest")
+var iRCFY = n("GetStageResponse")
+var i4VVn = n("GetStagesRequest")
+var iV8bV = n("GetStagesResponse")
+var iKJfY = n("GetTagsRequest")
+var iR4P5 = n("GetTagsResponse")
+var i29Ej = n("GetVpcLinkRequest")
+var i9U9S = n("GetVpcLinkResponse")
+var iEZim = n("GetVpcLinksRequest")
+var id1Sv = n("GetVpcLinksResponse")
+var i0fQT = n("ImportApiRequest")
+var iOHDy = n("ImportApiResponse")
+var iA4Vo = n("ListPortalProductsRequest")
+var iI3oE = n("ListPortalProductsResponse")
+var iVBkS = n("ListPortalsRequest")
+var isPVc = n("ListPortalsResponse")
+var iL6PS = n("ListProductPagesRequest")
+var ijhkp = n("ListProductPagesResponse")
+var i7OOV = n("ListProductRestEndpointPagesRequest")
+var ie3Bb = n("ListProductRestEndpointPagesResponse")
+var iGKbi = n("ListRoutingRulesRequest")
+var iccLS = n("ListRoutingRulesResponse")
+var ijV4i = n("PreviewPortalRequest")
+var iZRBF = n("PreviewPortalResponse")
+var isHYZ = n("PublishPortalRequest")
+var ipFP7 = n("PublishPortalResponse")
+var iPWkc = n("PutPortalProductSharingPolicyRequest")
+var iwnos = n("PutPortalProductSharingPolicyResponse")
+var iY9bz = n("PutRoutingRuleRequest")
+var iNxVd = n("PutRoutingRuleResponse")
+var iZISR = n("ReimportApiRequest")
+var iQ3bk = n("ReimportApiResponse")
+var isf2i = n("ResetAuthorizersCacheRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var itTMi = n("UpdateApiRequest")
+var iGBay = n("UpdateApiMappingRequest")
+var ijDfI = n("UpdateApiMappingResponse")
+var ihOTp = n("UpdateApiResponse")
+var ibxuy = n("UpdateAuthorizerRequest")
+var iavCl = n("UpdateAuthorizerResponse")
+var ifXRr = n("UpdateDeploymentRequest")
+var ib3M8 = n("UpdateDeploymentResponse")
+var ioAFA = n("UpdateDomainNameRequest")
+var ib2WP = n("UpdateDomainNameResponse")
+var iqr9M = n("UpdateIntegrationRequest")
+var iZGtQ = n("UpdateIntegrationResult")
+var iCAXt = n("UpdateIntegrationResponseRequest")
+var iHckM = n("UpdateIntegrationResponseResponse")
+var icFzG = n("UpdateModelRequest")
+var iJyfA = n("UpdateModelResponse")
+var i9rgS = n("UpdatePortalRequest")
+var i3GQM = n("UpdatePortalResponse")
+var i3k9f = n("UpdatePortalProductRequest")
+var iJNIB = n("UpdatePortalProductResponse")
+var iyHlX = n("UpdateProductPageRequest")
+var ifm4E = n("UpdateProductPageResponse")
+var ipg73 = n("UpdateProductRestEndpointPageRequest")
+var i1OQl = n("UpdateProductRestEndpointPageResponse")
+var iCvPj = n("UpdateRouteRequest")
+var ieQS9 = n("UpdateRouteResult")
+var isrTW = n("UpdateRouteResponseRequest")
+var iuoHz = n("UpdateRouteResponseResponse")
+var iIwtP = n("UpdateStageRequest")
+var iSQlM = n("UpdateStageResponse")
+var iqnJC = n("UpdateVpcLinkRequest")
+var ii3Fg = n("UpdateVpcLinkResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/domainnames/{DomainName}/apimappings",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/authorizers",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/deployments",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/domainnames",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/integrations",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/models",
+	Code: 201}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portals",
+	Code: 201}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portalproducts",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portalproducts/{PortalProductId}/productpages",
+	Code: 201}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages",
+	Code: 201}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/routes",
+	Code: 201}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses",
+	Code: 201}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/domainnames/{DomainName}/routingrules",
+	Code: 201}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/apis/{ApiId}/stages",
+	Code: 201}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/vpclinks",
+	Code: 201}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}/accesslogsettings",
+	Code: 204}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}",
+	Code: 204}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
+	Code: 204}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
+	Code: 204}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/cors",
+	Code: 204}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/domainnames/{DomainName}",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portals/{PortalId}",
+	Code: 204}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portalproducts/{PortalProductId}",
+	Code: 204}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
+	Code: 204}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
+	Code: 204}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
+	Code: 204}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
+	Code: 204}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/requestparameters/{RequestParameterKey}",
+	Code: 204}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
+	Code: 204}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}/routesettings/{RouteKey}",
+	Code: 204}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
+	Code: 204}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
+	Code: 204}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/vpclinks/{VpcLinkId}",
+	Code: 202}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/portals/{PortalId}/publish",
+	Code: 204}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/exports/{Specification}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames/{DomainName}/apimappings",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/authorizers",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/integrations",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/models",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/models/{ModelId}/template",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portals/{PortalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/routes",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/apis/{ApiId}/stages",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/vpclinks/{VpcLinkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/vpclinks",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/apis",
+	Code: 201}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portals",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}/productpages",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/domainnames/{DomainName}/routingrules",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portals/{PortalId}/preview",
+	Code: 202}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/portals/{PortalId}/publish",
+	Code: 202}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/portalproducts/{PortalProductId}/sharingpolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/domainnames/{DomainName}/routingrules/{RoutingRuleId}",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v2/apis/{ApiId}",
+	Code: 201}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}/cache/authorizers",
+	Code: 204}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/tags/{ResourceArn}",
+	Code: 201}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/domainnames/{DomainName}/apimappings/{ApiMappingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/authorizers/{AuthorizerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/deployments/{DeploymentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/domainnames/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/integrations/{IntegrationId}/integrationresponses/{IntegrationResponseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/models/{ModelId}",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/portals/{PortalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/portalproducts/{PortalProductId}",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/portalproducts/{PortalProductId}/productpages/{ProductPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/portalproducts/{PortalProductId}/productrestendpointpages/{ProductRestEndpointPageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/routes/{RouteId}/routeresponses/{RouteResponseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/apis/{ApiId}/stages/{StageName}",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v2/vpclinks/{VpcLinkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationArn"}}, DirectMask: 0x1}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "format"}}, DirectMask: 0x1}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "certificateArn"}}, DirectMask: 0x1}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainName"}}, DirectMask: 0x1}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiEndpoint"}}, DirectMask: 0x1}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiGatewayManaged"}}, DirectMask: 0x1}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiId"}}, DirectMask: 0x1}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiKeySelectionExpression"}}, DirectMask: 0x1}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "corsConfiguration"}}, DirectMask: 0x1}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "createdDate"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "disableSchemaValidation"}}, DirectMask: 0x1}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "disableExecuteApiEndpoint"}}, DirectMask: 0x1}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "importInfo"}}, DirectMask: 0x1}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ipAddressType"}}, DirectMask: 0x1}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "protocolType"}}, DirectMask: 0x1}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeSelectionExpression"}}, DirectMask: 0x1}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "version"}}, DirectMask: 0x1}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "warnings"}}, DirectMask: 0x1}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiMappingId"}}, DirectMask: 0x1}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiMappingKey"}}, DirectMask: 0x1}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stage"}}, DirectMask: 0x1}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cognitoConfig"}}, DirectMask: 0x1}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "none"}}, DirectMask: 0x1}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerCredentialsArn"}}, DirectMask: 0x1}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerId"}}, DirectMask: 0x1}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerPayloadFormatVersion"}}, DirectMask: 0x1}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerResultTtlInSeconds"}}, DirectMask: 0x1}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerType"}}, DirectMask: 0x1}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerUri"}}, DirectMask: 0x1}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enableSimpleResponses"}}, DirectMask: 0x1}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identitySource"}}, DirectMask: 0x1}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identityValidationExpression"}}, DirectMask: 0x1}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jwtConfiguration"}}, DirectMask: 0x1}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appClientId"}}, DirectMask: 0x1}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolArn"}}, DirectMask: 0x1}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userPoolDomain"}}, DirectMask: 0x1}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowCredentials"}}, DirectMask: 0x1}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowHeaders"}}, DirectMask: 0x1}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowMethods"}}, DirectMask: 0x1}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "allowOrigins"}}, DirectMask: 0x1}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "exposeHeaders"}}, DirectMask: 0x1}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "maxAge"}}, DirectMask: 0x1}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "accentColor"}}, DirectMask: 0x1}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "backgroundColor"}}, DirectMask: 0x1}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorValidationColor"}}, DirectMask: 0x1}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "headerColor"}}, DirectMask: 0x1}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "navigationColor"}}, DirectMask: 0x1}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "textColor"}}, DirectMask: 0x1}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "autoDeployed"}}, DirectMask: 0x1}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deploymentId"}}, DirectMask: 0x1}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deploymentStatus"}}, DirectMask: 0x1}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deploymentStatusMessage"}}, DirectMask: 0x1}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "body"}}, DirectMask: 0x1}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "title"}}, DirectMask: 0x1}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpoint"}}, DirectMask: 0x1}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operationName"}}, DirectMask: 0x1}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contents"}}, DirectMask: 0x1}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "overviewPageArn"}}, DirectMask: 0x1}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productPageArns"}}, DirectMask: 0x1}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiMappingSelectionExpression"}}, DirectMask: 0x1}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainNameArn"}}, DirectMask: 0x1}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainNameConfigurations"}}, DirectMask: 0x1}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mutualTlsAuthentication"}}, DirectMask: 0x1}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingMode"}}, DirectMask: 0x1}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiGatewayDomainName"}}, DirectMask: 0x1}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "certificateName"}}, DirectMask: 0x1}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "certificateUploadDate"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainNameStatus"}}, DirectMask: 0x1}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "domainNameStatusMessage"}}, DirectMask: 0x1}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpointType"}}, DirectMask: 0x1}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hostedZoneId"}}, DirectMask: 0x1}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityPolicy"}}, DirectMask: 0x1}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ownershipVerificationCertificateArn"}}, DirectMask: 0x1}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "acmManaged"}}, DirectMask: 0x1}
+var t186 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalDefaultDomainName"}}, DirectMask: 0x1}
+var t187 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalDomainHostedZoneId"}}, DirectMask: 0x1}
+var t188 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "overrides"}}, DirectMask: 0x1}
+var t189 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "method"}}, DirectMask: 0x1}
+var t190 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "path"}}, DirectMask: 0x1}
+var t191 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "restApiId"}}, DirectMask: 0x1}
+var t192 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectionId"}}, DirectMask: 0x1}
+var t193 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectionType"}}, DirectMask: 0x1}
+var t194 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentHandlingStrategy"}}, DirectMask: 0x1}
+var t195 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "credentialsArn"}}, DirectMask: 0x1}
+var t196 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationId"}}, DirectMask: 0x1}
+var t197 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationMethod"}}, DirectMask: 0x1}
+var t198 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationResponseSelectionExpression"}}, DirectMask: 0x1}
+var t199 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationSubtype"}}, DirectMask: 0x1}
+var t200 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationType"}}, DirectMask: 0x1}
+var t201 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationUri"}}, DirectMask: 0x1}
+var t202 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "passthroughBehavior"}}, DirectMask: 0x1}
+var t203 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "payloadFormatVersion"}}, DirectMask: 0x1}
+var t204 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requestParameters"}}, DirectMask: 0x1}
+var t205 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requestTemplates"}}, DirectMask: 0x1}
+var t206 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "responseParameters"}}, DirectMask: 0x1}
+var t207 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "templateSelectionExpression"}}, DirectMask: 0x1}
+var t208 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "timeoutInMillis"}}, DirectMask: 0x1}
+var t209 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tlsConfig"}}, DirectMask: 0x1}
+var t210 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationResponseId"}}, DirectMask: 0x1}
+var t211 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "integrationResponseKey"}}, DirectMask: 0x1}
+var t212 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "responseTemplates"}}, DirectMask: 0x1}
+var t213 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "audience"}}, DirectMask: 0x1}
+var t214 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "issuer"}}, DirectMask: 0x1}
+var t215 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "contentType"}}, DirectMask: 0x1}
+var t216 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "modelId"}}, DirectMask: 0x1}
+var t217 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "schema"}}, DirectMask: 0x1}
+var t218 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "truststoreUri"}}, DirectMask: 0x1}
+var t219 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "truststoreVersion"}}, DirectMask: 0x1}
+var t220 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "truststoreWarnings"}}, DirectMask: 0x1}
+var t221 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t222 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resourceType"}}, DirectMask: 0x1}
+var t223 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "required"}}, DirectMask: 0x1}
+var t224 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "displayName"}}, DirectMask: 0x1}
+var t225 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "theme"}}, DirectMask: 0x1}
+var t226 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastModified"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t227 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalProductArn"}}, DirectMask: 0x1}
+var t228 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalProductId"}}, DirectMask: 0x1}
+var t229 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorization"}}, DirectMask: 0x1}
+var t230 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpointConfiguration"}}, DirectMask: 0x1}
+var t231 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "includedPortalProductArns"}}, DirectMask: 0x1}
+var t232 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastPublished"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t233 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastPublishedDescription"}}, DirectMask: 0x1}
+var t234 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalArn"}}, DirectMask: 0x1}
+var t235 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalContent"}}, DirectMask: 0x1}
+var t236 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "portalId"}}, DirectMask: 0x1}
+var t237 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "preview"}}, DirectMask: 0x1}
+var t238 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "publishStatus"}}, DirectMask: 0x1}
+var t239 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rumAppMonitorName"}}, DirectMask: 0x1}
+var t240 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "statusException"}}, DirectMask: 0x1}
+var t241 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "customColors"}}, DirectMask: 0x1}
+var t242 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "logoLastUploaded"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t243 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "previewStatus"}}, DirectMask: 0x1}
+var t244 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "previewUrl"}}, DirectMask: 0x1}
+var t245 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "pageTitle"}}, DirectMask: 0x1}
+var t246 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productPageArn"}}, DirectMask: 0x1}
+var t247 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productPageId"}}, DirectMask: 0x1}
+var t248 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productRestEndpointPageArn"}}, DirectMask: 0x1}
+var t249 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productRestEndpointPageId"}}, DirectMask: 0x1}
+var t250 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "restEndpointIdentifier"}}, DirectMask: 0x1}
+var t251 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t252 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tryItState"}}, DirectMask: 0x1}
+var t253 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identifierParts"}}, DirectMask: 0x1}
+var t254 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apiKeyRequired"}}, DirectMask: 0x1}
+var t255 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizationScopes"}}, DirectMask: 0x1}
+var t256 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizationType"}}, DirectMask: 0x1}
+var t257 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "modelSelectionExpression"}}, DirectMask: 0x1}
+var t258 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "requestModels"}}, DirectMask: 0x1}
+var t259 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeId"}}, DirectMask: 0x1}
+var t260 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeKey"}}, DirectMask: 0x1}
+var t261 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeResponseSelectionExpression"}}, DirectMask: 0x1}
+var t262 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "target"}}, DirectMask: 0x1}
+var t263 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "responseModels"}}, DirectMask: 0x1}
+var t264 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeResponseId"}}, DirectMask: 0x1}
+var t265 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeResponseKey"}}, DirectMask: 0x1}
+var t266 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataTraceEnabled"}}, DirectMask: 0x1}
+var t267 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "detailedMetricsEnabled"}}, DirectMask: 0x1}
+var t268 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "loggingLevel"}}, DirectMask: 0x1}
+var t269 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "throttlingBurstLimit"}}, DirectMask: 0x1}
+var t270 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "throttlingRateLimit"}}, DirectMask: 0x1}
+var t271 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "actions"}}, DirectMask: 0x1}
+var t272 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "conditions"}}, DirectMask: 0x1}
+var t273 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "priority"}}, DirectMask: 0x1}
+var t274 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingRuleArn"}}, DirectMask: 0x1}
+var t275 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingRuleId"}}, DirectMask: 0x1}
+var t276 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "invokeApi"}}, DirectMask: 0x1}
+var t277 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stripBasePath"}}, DirectMask: 0x1}
+var t278 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "matchBasePaths"}}, DirectMask: 0x1}
+var t279 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "matchHeaders"}}, DirectMask: 0x1}
+var t280 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "anyOf"}}, DirectMask: 0x1}
+var t281 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "header"}}, DirectMask: 0x1}
+var t282 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "valueGlob"}}, DirectMask: 0x1}
+var t283 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "productRestEndpointPageArns"}}, DirectMask: 0x1}
+var t284 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sectionName"}}, DirectMask: 0x1}
+var t285 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "accessLogSettings"}}, DirectMask: 0x1}
+var t286 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "autoDeploy"}}, DirectMask: 0x1}
+var t287 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientCertificateId"}}, DirectMask: 0x1}
+var t288 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "defaultRouteSettings"}}, DirectMask: 0x1}
+var t289 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastDeploymentStatusMessage"}}, DirectMask: 0x1}
+var t290 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastUpdatedDate"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t291 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routeSettings"}}, DirectMask: 0x1}
+var t292 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stageName"}}, DirectMask: 0x1}
+var t293 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stageVariables"}}, DirectMask: 0x1}
+var t294 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "exception"}}, DirectMask: 0x1}
+var t295 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serverNameToVerify"}}, DirectMask: 0x1}
+var t296 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t297 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "limitType"}}, DirectMask: 0x1}
+var t298 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityGroupIds"}}, DirectMask: 0x1}
+var t299 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subnetIds"}}, DirectMask: 0x1}
+var t300 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcLinkId"}}, DirectMask: 0x1}
+var t301 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcLinkStatus"}}, DirectMask: 0x1}
+var t302 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcLinkStatusMessage"}}, DirectMask: 0x1}
+var t303 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcLinkVersion"}}, DirectMask: 0x1}
+var t304 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t305 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "logoUri"}}, DirectMask: 0x1}
+var t306 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "displayOrder"}}, DirectMask: 0x1}
+var t307 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "displayContent"}}, DirectMask: 0x1}
+var t308 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domainNameId"}}, DirectMask: 0x10}
+var t309 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exportVersion"}}, DirectMask: 0x10}
+var t310 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeExtensions"}}, DirectMask: 0x10}
+var t311 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "outputType"}}, DirectMask: 0x10}
+var t312 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "stageName"}}, DirectMask: 0x10}
+var t313 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t314 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t315 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t316 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "items"}}, DirectMask: 0x1}
+var t317 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t318 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "value"}}, DirectMask: 0x1}
+var t319 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
+var t320 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "policyDocument"}}, DirectMask: 0x1}
+var t321 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeRawDisplayContent"}}, DirectMask: 0x10}
+var t322 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rawDisplayContent"}}, DirectMask: 0x1}
+var t323 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "basepath"}}, DirectMask: 0x10}
+var t324 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "failOnWarnings"}}, DirectMask: 0x10}
+var t325 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwner"}}, DirectMask: 0x10}
+var t326 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "routingRules"}}, DirectMask: 0x1}
+var t327 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mBfkx = l(&s9UHn)
+var mkKNO = l(&shLMp)
+var mqvS6 = l(&sLhlB)
+var mLgK6 = l(&sXcwz)
+var mGgn8 = l(&sNLFK)
+var mD2Hb = l(&sCsgG)
+var mF8s5 = l(&spnmQ)
+var m3Tgd = l(&sXz8C)
+var mJbVB = l(&sSTuO)
+var mmLVq = l(&sXAaj)
+var mxfAV = l(&s2rgj)
+var mlgPt = l(&ssuTj)
+var mNmUR = l(&sHaZk)
+var mITEF = l(&sniWc)
+var mAMYU = l(&ssosV)
+var mymYS = l(&sopIE)
+var mxqhC = l(&sydpn)
+var mJiXv = l(&s9r80)
+var m2PRm = l(&sfhKh)
+var m1ol4 = l(&sauxk)
+var mn23e = l(&sbAWc)
+var mS38g = l(&sIj08)
+var mOarw = l(&sIBsg)
+var m64QP = l(&ssSuE)
+var mrhKV = l(&sxSnA)
+var mQjlv = l(&sykS0, &s5DPn)
+var mPHvn = l(&sfgdX, &sohD2)
+var mlt8y = lh(&hlt8y, &sPiEe, &shXs2, &sFUTZ, &sluyK, &s4V4n, &sxVIi, &sR9YZ, &sgLJU, &sdUcX, &szmLI, &sSDvb, &s5Sox, &sKZSb, &sE96f, &sAQJF, &sBI9W, &sH6vM)
+var mk5Oo = l(&sLpWr, &sTt0r, &s6CYF, &soICi)
+var mKS8S = l(&s1chu, &sH0P0)
+var mXx2u = l(&s5jIR)
+var mWz64 = l(&sgO9J, &sfJUl, &sb3Q9, &sEzXZ)
+var mG2Kl = lh(&hG2Kl, &sHKJ0, &scrLc, &slI8E, &szyp7, &styP7, &s7ycH, &sIwXQ, &sLXaI, &sTJpk, &s8xhk, &sklQC)
+var m2Lxi = l(&sNrM1, &sq5Tv)
+var mfMKj = l(&sAEtf)
+var m57pF = l(&stQbj, &saeoN, &sFK26)
+var mrXRE = l(&sNc7w)
+var maPAp = l(&sLo7d, &sXTW0)
+var mXqFo = l(&smoKm, &s2xVB)
+var mvTm9 = l(&sJ7LU, &spU50, &sAKy8, &slKyN, &s74m7, &sh8FD)
+var m39u7 = l(&sMiSK)
+var mZxyB = l(&s3zHF)
+var mqvOj = l(&skK3V)
+var mDA9T = l(&spZTI, &subFA, &sxhms, &s0pjN, &ssuvd, &s5zou)
+var mIRM9 = l(&sv3x9, &sTsHP, &sYXpi, &sJm04, &sq9Tk, &sFEOA)
+var mPj2I = l(&s3Fpr, &spfWX, &soINB)
+var mMCkO = l(&sC1MJ, &s2fa4)
+var mRQM4 = l(&sQRBE, &s7sto, &sx4gO)
+var m621C = l(&sYtl5, &s9ozM, &sygCR)
+var mWE5a = l(&sxsis, &sx3Zz, &sh9fG, &sotos, &sAsjX, &sK5rs, &sZ8sh)
+var mwfpg = lh(&hwfpg, &sax7L, &sHbn6, &sDeKF, &scg9O, &sbduW, &sDzEa, &sBglN, &sqgMZ, &s7IC8, &sux94, &shQLR)
+var moxN6 = l(&sIMgE)
+var mQENj = l(&sTVmD, &sU0YL, &sL8mF, &s8jbB)
+var mXkwa = l(&sfdjo, &s8oKn)
+var mvasm = l(&snnoK, &sKvMK, &snE3c, &sFFMT)
+var mH7nr = l(&sWXFf, &soIZJ)
+var morF8 = l(&sbGhS, &sYYox, &sZPah)
+var mRWh6 = l(&sHqFK, &s2S5x)
+var m7v5V = l(&sEKby, &sbETr, &s0dxz, &sVEZk)
+var mqPzJ = l(&sXhd4)
+var mIbdj = lh(&hIbdj, &sB3YM, &shjpw, &sEeA8, &sc9uz, &sB8gr, &slZNT, &sjndM, &svfuf, &sf9Xo, &sOsxw, &sgW0Y, &svEUg, &sh34x, &sniO5, &sFEa1, &sf95K, &sxGqn, &sEzKQ, &s1AJu, &sYPuc)
+var mkd8e = l(&sq0wO, &sYRhx)
+var mRj6Q = l(&s73Wz, &spS2M, &sgMiy, &ssods, &sR7GY, &sMjvE)
+var msLIZ = l(&sdYAx, &sQPi8, &sxGkM, &sW6Iq, &sAzmp)
+var m13cx = l(&sBav8, &sCJCI)
+var mevIs = l(&sKhFE, &sjgyI)
+var m7T9e = l(&sYPPO, &sTLoN, &sHQjc)
+var ml9pL = l(&sHb4l, &soru4, &sm463, &sahka, &stmEO)
+var mA1hl = l(&sxNPT, &sNBQw, &sDHOL)
+var mUk4Q = l(&sKdBk, &sbbav)
+var moXX2 = l(&sXmQ2, &sJNVh)
+var mDuZY = l(&srEt6)
+var m5nkj = l(&s7OvQ, &srkWH, &srmWX)
+var muv5u = l(&s3OoO, &sf9pg, &sEgKy)
+var mb1Vm = l(&sOgc1, &sNsK6, &s4sBl, &scMar, &sXics, &szdNy)
+var m8MdE = lh(&h8MdE, &sqPRU, &stSmQ, &sSzEO, &sncxG, &sBeZi, &sCYXz, &sDeIL, &sIqnT, &snFiW, &sXKFM, &sfmT8, &sFRHi, &shXU7, &sMZuF)
+var msYjC = l(&s9WIx, &sIfxm)
+var mCahs = l(&sYEPl, &slUYr, &s8NAo)
+var miRaX = l(&s99sb, &s2c4K, &sU2b2)
+var mn9xR = l(&sBDP4, &sPMZk, &sm30a, &swPQt)
+var mS3tj = lh(&hS3tj, &slo4M, &sVgYV, &stKhT, &st946, &s6ZCa, &sRUmT, &si8b7, &sNfx3, &svxgr)
+var mJ6dN = l(&sp6Ne, &syUau)
+var mURui = l(&sB6Z7, &sQC6Q, &s0Tr2, &smNJD, &saT3B, &sgIsp)
+var mA33d = l(&sJqUr, &scR7o)
+var mA5xa = l(&su4CO)
+var mecrv = lh(&hecrv, &sLuDV, &sdZhH, &ssFnO, &sMXtc, &sU99a, &sb8B2, &sIMUk, &sQSyG, &sA3AY, &se8mg, &sFjmj, &sYxiq, &sKqeX)
+var mq61P = l(&shjwH, &syUAj)
+var mpWPa = l(&s4nt5, &srcCg)
+var m9m2r = l(&sbVGF, &sznms, &s8R2v, &shpA5, &shQTD)
+var m8NpR = l(&sojIq, &swyRh, &swl5C, &sO7HM, &sR8xc)
+var mwBc7 = l(&szB78, &sDRz2)
+var mD1BD = l(&sCneQ, &sSqvZ, &slzRg)
+var mmymi = l(&skpGh, &sKYOv, &sKN3K, &s9HR5, &sycVy)
+var mps6N = l(&sfw8T)
+var mYjTO = l(&sCWuV, &sDrbw, &sNeMD)
+var mCMQA = l(&sLKCk, &snZKn)
+var mbDMU = l(&seaw2)
+var m5wHx = l(&sxySh)
+var m4xVT = l(&sB0sj, &s5YwF)
+var mrZoS = l(&sj4k6, &sRc7w)
+var mUtfC = l(&sLJFp)
+var mANy8 = l(&svy6P, &sRaEj)
+var mwlS6 = lh(&hwlS6, &sW69a, &sJNDT, &s6F8z, &s8Zsd, &skC7Q, &sga0U, &sfiVu, &s8ImE, &s6Bid, &s1oJI, &sddWw, &s793G, &sooCJ, &sok3P)
+var mQxUK = l(&suAZV, &scFQM)
+var mc8Ol = l(&scMQE, &sXDQA, &sfTdt)
+var mGL9c = l(&squfZ, &saw05)
+var mbXvG = l(&sxg2m)
+var moKcR = l(&sprvF, &sdVqP)
+var mgOcs = l(&sFfOa, &s5c1C)
+var mYt1Y = l(&srDqH)
+var mxIIy = l(&sZ3hc)
+var mrBxz = l(&slThh, &suCcj)
+var mMp4h = l(&s2e2T, &stOen)
+var mwtpB = lh(&hwtpB, &sVLFD, &sZOxK, &sK7FQ, &scAl2, &sfBPj, &sotWp, &sKGr4, &sR0lA, &sLJR7)
+var m49vj = l(&sybtp, &sDmAo, &sz4J4, &sHUd2, &sCxPr)
+var mrTEt = l(&scEli)
+var mciPc = lh(&hciPc, &s6HD4, &sCncz, &shTIZ, &sNlDr, &sv8MQ, &s9Q7j, &sdvTT, &sTrFy, &s6SZH, &sbv2b, &s2AM3, &swyYZ, &sjRiK, &sDmga)
+var mlE7M = l(&svhXl, &soM4a, &saUdL, &sZjE5)
+var m4P9Z = l(&sUUIv, &s7UOJ, &saGAC, &sYTWZ)
+var moqyW = lh(&hoqyW, &syZSZ, &sdsbY, &sFefa, &sIfMH, &sHQ7r, &sF3dv, &svwpN, &scudt, &sSQq9, &skAgW, &s0bMH, &savGE, &s8ar2, &so8Nl, &sXzP4, &soDGn, &syyAb)
+var mefFn = lh(&hefFn, &s0JON, &sdzFR, &sSfSB, &sJZnu, &shDMV, &stSoe, &sWGuB, &sVI8h, &seSpX, &siiai, &s0Xn5)
+var mh8Ni = lh(&hh8Ni, &sCv6K, &sNt2q, &sV5xT, &sslTI, &sF0VB, &slYYK, &sf0ie, &s4TSo, &sZ8Cl, &s6y8S, &seet0)
+var myzqx = l(&sf8Wh, &s8rhY, &sokdR)
+var m91e5 = l(&szib4, &si7b0, &sLuqL, &sZaOM, &s2O8k, &sMWoC)
+var ml5wM = l(&sPH10, &sLw5Z, &sNjKW, &s8WiD, &sC5A1)
+var mVfTj = l(&sOw9K, &sRGwk, &s01R6, &sHGZ4, &soO4h, &sc0Q4, &sZmtt)
+var mV1dz = lh(&hV1dz, &sr4CV, &sFRRx, &siFq7, &sRpel, &shfl9, &szZNt, &sFeAa, &sLaLd, &sGXkn, &suhis, &sr2qH, &sKL5n, &s1zUg, &s0H3j, &snkIF, &sMcnl, &sM4ag, &sDRwx)
+var miW6l = lh(&hiW6l, &sgDyK, &s7oKx, &s5ZAH, &smRFg, &sDPjm, &skqzW, &sUyyN, &sLcjD, &sIu3h, &sPhLM, &sIk8N, &sHIe6, &sSaVs, &satKR, &sNWsI, &smwgj, &sSFSo, &sVgv5, &smD5t, &s007h)
+var mURcZ = l(&spd6d, &szr0k, &s1UfN, &sCl2Z, &sz4AN, &s5ePK, &sW0JA)
+var mfrRw = l(&sTFIG, &sQqsG, &sbVZz, &syMXI, &sn8tM, &sukWd)
+var mwMMi = l(&sxx7y, &shSMv, &sdkCe, &sGp2o, &sUQnY)
+var mx7Xx = l(&sdnE4, &s2WLU, &s55Km, &sB4Vr, &sSqE4)
+var mMZv8 = l(&s6ebP, &s0O4p, &sUgft, &svWDT, &smlD7, &sFMXZ, &sQnu3)
+var mfQzy = lh(&hfQzy, &sOxtD, &sgkr5, &s8Gq1, &sqb7j, &sgU9n, &sGC5m, &svRUq, &sQPLX, &sg2Dq, &s4NCb, &sag5u, &svajq, &sprXB)
+var mhKyq = l(&sebtt, &sF9RW, &syjld)
+var mRKrn = l(&saGlj, &s3LcG, &sIgHo, &s8Cpu, &s69pY, &saVcE, &s79bz)
+var mDm1y = l(&sfstL, &s7dFy)
+var mf3C2 = l(&s3zf7, &snsy9, &sg6z5, &soHVd)
+var mZ11c = l(&sCLz2, &slFSf, &sqhWC, &s44ue)
+var m5oOE = l(&scw8D, &sNErK, &soEEr, &sH2u7, &sSTPB, &scd48, &s8NY7, &sEOAb)
+var mvJmY = lh(&hvJmY, &sHC77, &sygHk, &ssaTA, &s9x1u, &sI3Y0, &shC5o, &sI3Kg, &sbSl7, &sTXGq, &s6hzS, &s1qkp, &s6UVA)
+var mEO80 = lh(&hEO80, &sUhR9, &sbBYY, &sh5Sf, &sDoik, &s2zAZ, &sPgEc, &s5VtF, &s7Uco, &sE96I, &sf3rv, &sm7ke, &sJOy7, &sflle)
+var mMXGZ = l(&sT0tY, &sXM9x, &sV3cA, &sopI5, &st9jF, &sDcLa)
+var mdbMw = l(&sTD10, &snr4S, &sRLCC, &sfMgS, &svnAN)
+var mL10J = l(&s3mwV, &sUfVJ, &sL8aN, &sNwWF, &sOI3R)
+var mIs0C = l(&sD3TD, &sYS8N, &sbbGh, &svoeB, &sfUhl)
+var mavZA = lh(&havZA, &sHQ4f, &sNEVO, &sHEaj, &shOMn, &suRCU, &sJCrC, &slnpr, &sbDmb, &sSSgO, &sshZk, &s0oH0)
+var mZxmk = lh(&hZxmk, &sTRBJ, &sCg3Q, &sw9PM, &sC9SG, &sWDE1, &sR617, &s5M6i, &sWjpl, &sFlwD, &ssUWI, &sQMTk, &s5i9W, &sro38, &s2JDX)
+var mhuAt = l(&su2nY, &s99jM, &sVp1l, &s4Ug3)
+var mHEDO = lh(&hHEDO, &sJ92L, &sNG6p, &sBmyt, &shOO8, &sXVuJ, &sf6VX, &shg2m, &syp1G, &sUajQ)
+var m7qyL = l(&skFgd, &sE7br)
+var mO9fz = l(&srfAn)
+var mpm9U = l(&sR64P, &s1R6n)
+var mIEfU = l(&sfB3J, &s7f8S)
+var m1TA0 = l(&sqQk2)
+var mvXbj = l(&sNTMY, &sStHb)
+var mEx1I = l(&se1OT)
+var mj8Ij = l(&sqb2Q, &sIKY4)
+var mj6m0 = l(&srT6y, &sdGZy, &sYJ1O)
+var mGeyo = l(&sLWfr, &sSuYQ)
+var mHh7w = l(&s6YZy)
+var mNL9y = l(&soWwB)
+var mi5Kj = l(&siqUx)
+var mPRGP = l(&s8Q7W, &sOTvg)
+var mGuvD = l(&svOBI, &sbegm)
+var mSHhr = l(&svCJD, &sx2cz)
+var m0qXM = l(&s9i6Z, &sQiFz, &suyNX)
+var moLuU = l(&sWQf1, &sU5QH, &sdkYg)
+var mP317 = l(&sIop6, &sjAvn, &sAG5D)
+var m6W37 = l(&s6S2I, &se23K, &sArQ8)
+var mZdmA = l(&s830W, &sRVb1)
+var mllhb = l(&sMbpL)
+var msobq = l(&suFCP)
+var mEOzf = l(&sI8B6, &sYFAK, &sYCzk, &sr13O, &sTevq, &spD11)
+var mBNWY = l(&sg9ue)
+var mHul6 = l(&sMl0l)
+var m0kxV = l(&sB4kb, &slgWm)
+var m8uir = l(&s2Dns, &si9Oj, &si0th, &sRxCL)
+var myEQh = l(&sqYmz, &sCKB0, &sVXBM)
+var m2usx = l(&sKFMG, &sv7tE)
+var mrFs2 = lh(&hrFs2, &sg8fT, &sDE70, &sBB2b, &sbAwL, &sfZGb, &sskQy, &s0arE, &s378R, &sXppk, &sldvd, &s4pzR, &sGuBE, &sYz6O, &sXoQV, &sq3u9, &saoQ6, &sXNLA)
+var mGP4Q = l(&sktxP, &saUtR)
+var m02Az = l(&sty7d, &sCefw)
+var mzOrJ = l(&sH0aP, &sqmem)
+var moK9I = lh(&hoK9I, &s1wTP, &sjeVr, &swwB0, &syVyr, &sc4xs, &s22X4, &st7Pc, &srjJM, &sUpOf, &s863u, &sGUhd)
+var mJzuk = l(&seB8S, &surjf, &skAVA)
+var mfRxD = l(&sOlFn, &sWz8u)
+var mdSZ5 = l(&sQlT3, &sWWGY)
+var mDJwN = l(&srCYj, &sWRsR, &szbIa, &sIWSB, &sfWAP, &sFAXt)
+var mVpQg = l(&sEvlR, &srxiG, &sc8jc)
+var mARZG = l(&scwZi, &sGwgs)
+var mfXiX = l(&siimD)
+var mZbAI = l(&s48B0, &sVpks, &ss6vi, &swGvU, &sheg7, &s3q3m, &spoM1)
+var mmQ7Q = l(&sD0Bg, &shfFH)
+var mskmW = l(&sSWQf, &smCK3)
+var mnzNx = l(&sddIV, &sECOb)
+var m1UAG = lh(&h1UAG, &sbjWI, &sXVQm, &s5niC, &sHWEK, &sq6Vt, &slewB, &sFXJH, &snRTd, &sA6HS, &s10Om, &ssPZT, &sTskT, &s8LQ5, &sP4Kq, &sfFfw, &sxz3n, &sULm1, &sUIOt, &sksrm, &sgDty)
+var msPRy = l(&sxGGn, &sYgu0, &sAsRj)
+var mnVUy = l(&sric7, &soS5a, &swuDY, &s28Vl, &sSHmE, &smJrU)
+var mJ0ER = l(&sc0AX, &suF4x, &sWlm7, &sWaql)
+var mj1H2 = l(&srIoD, &sKzPo)
+var mC9zu = l(&sJ2jq, &sOqXq, &sn8QW)
+var mCjc2 = l(&sGoih, &sZJ0V)
+var mYM97 = l(&sCMef, &sbEke)
+var mf9Jq = l(&snmok, &smoud, &s3F8n, &s0aI3, &s6LYX)
+var mf3rf = l(&sKigy, &s9jIz, &siXOe)
+var mJb0d = l(&sfUf6, &sPyHz)
+var mSMXy = l(&s18ju, &sO7Fk)
+var m9A8b = l(&sjTqm)
+var m9mlX = l(&sGcYR)
+var mLJdY = lh(&hLJdY, &sus1H, &s4F2C, &sEC1C, &sxtpU, &sctlh, &s1FSG, &sjgF7, &saDov, &ss8LV, &sxeKT, &svo2r, &s1v7n, &sYsKg, &ss8dI)
+var mphAf = l(&sJutd, &sPBQd)
+var mXZqE = l(&skjtN, &sWbdQ, &svZpb, &sBm1q, &s2wX7, &sbCyf, &sKuXT)
+var mwzE5 = l(&sdx1U)
+var mGN0Y = l(&sD5Y5, &sY5Pj)
+var mbM3L = l(&sEwGd, &sE9NO, &sxBtn)
+var mlhQu = l(&sN6Sc, &s2eGu, &s9MBe, &sE49V)
+var mrWTC = l(&skW0e, &s42bL, &sEmgV, &sEzGY)
+var mt2Q4 = lh(&ht2Q4, &snIt8, &s19og, &saZmH, &skm4b, &sqV19, &s4bea, &s0tSR, &sq7Qg, &sfpTV)
+var mjGTH = l(&sUGVx, &sTjXz)
+var mZ0M1 = lh(&hZ0M1, &spHr8, &sbimh, &siOiX, &sBfGb, &sIYT4, &sf8Bx, &shcIg, &sxG7i, &sHMa9, &sgavG, &sRU7p, &sd1VO, &sUq7Y)
+var mqxzz = l(&syImq, &seFKm, &sQ1Hi)
+var m28SH = l(&smWEh, &s1TkU, &sGVbz, &sPcEP, &sNyW5)
+var mWhXJ = l(&svXW7, &seecD, &skdYh, &s0AL3)
+var mkKDl = l(&sDv8y, &s5NqB)
+var m4GHJ = l(&scb9V, &sJ5La, &siA1L)
+var m3Pss = l(&si96d, &svqn5)
+var mZd11 = l(&scXST, &ssrCH, &s7oYA)
+var mcRm5 = l(&sO1dI, &suMxZ, &sSrdn, &sPH87, &sEjFS)
+var mhUF1 = l(&sEs8d, &sfulV)
+var mRCFY = lh(&hRCFY, &slzwU, &szaeN, &szLXx, &sDIhY, &sjyHk, &sg5cv, &s7xnD, &spKcg, &sJhcV, &si2Y9, &sWYBK, &ssRmq, &sL0tu, &sF4hL)
+var m4VVn = l(&sht4n, &sV3gi, &sZ9d9)
+var mV8bV = l(&sR2iR, &shaQw)
+var mKJfY = l(&spCfk)
+var mR4P5 = l(&sOsq5)
+var m29Ej = l(&s9pzJ)
+var m9U9S = lh(&h9U9S, &sF2aj, &sYLF2, &sHlPn, &sZXSM, &sHe85, &su4tx, &sifD1, &smn6C, &s8Rzu)
+var mEZim = l(&sYWwc, &sUaTB)
+var md1Sv = l(&sLxRs, &sR654)
+var m0fQT = l(&sYutB, &s50X0, &s55OP)
+var mOHDy = lh(&hOHDy, &shIML, &sldDv, &s1OIj, &sIthn, &su3BN, &sP0D6, &sCOEW, &snvyx, &spLYS, &sGb66, &shTb0, &sRldA, &s1ijp, &sdAao, &sWVKb, &sFHuo, &sLHOP)
+var mA4Vo = l(&sxqAq, &scU2I, &sq33Z)
+var mI3oE = l(&sTZpE, &sNYCn)
+var mVBkS = l(&s0b9M, &s7ak9)
+var msPVc = l(&sirSE, &sAZyd)
+var mL6PS = l(&sQaNP, &sCBOJ, &s78f8, &sQnCt)
+var mjhkp = l(&snINf, &s4cOf)
+var m7OOV = l(&suP2b, &sDgGb, &so4J5, &sDvDt)
+var me3Bb = l(&sDHjf, &sOqjZ)
+var mGKbi = l(&sTPGk, &smaxP, &soU6P, &sxpKX)
+var mccLS = l(&s8bAk, &sZp8C)
+var mjV4i = l(&s2iFO)
+var msHYZ = l(&sTlNz, &s2CqD)
+var mPWkc = l(&sEAF4, &saQqB)
+var mY9bz = l(&sSh12, &supCp, &swbQ7, &sAHHd, &syBFQ, &siAFp)
+var mNxVd = l(&sU7Pg, &sHVSk, &sDsET, &sVfrm, &sAR1g)
+var mZISR = l(&sd1re, &sqNIO, &sz1n2, &sMkxY)
+var mQ3bk = lh(&hQ3bk, &sDDXp, &sN8j4, &sxruM, &s2cHY, &sCsbZ, &sY0iB, &sC6lb, &sh7nQ, &sQILU, &sAOF8, &sZLSF, &s78wb, &sZGWP, &sy0aN, &sPTX9, &sSO5Q, &sM010)
+var msf2i = l(&svtXf, &sWEAE)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mtTMi = lh(&htTMi, &sZor6, &sOCPE, &sruPF, &s0pIs, &sUnwC, &skAbk, &szOJJ, &sU8ho, &swhpZ, &sr8T3, &s6I71, &sESVM, &sbCKP)
+var mGBay = l(&sWL5T, &srx1S, &sxpC8, &s2Fc6, &szLLP)
+var mjDfI = l(&sIqXL, &sETjM, &sFMzC, &shtTL)
+var mhOTp = lh(&hhOTp, &sBpKH, &sVpT6, &sG2bl, &skAel, &sSw60, &sN8Qz, &s0VPa, &sr00K, &sdYMc, &sfGZg, &sW54G, &sLUQ9, &sg2fN, &s1ERT, &sj5CO, &sbzSw, &sa31I)
+var mbxuy = lh(&hbxuy, &sNWdU, &sJZ1i, &sIIAv, &scXjK, &s2qD4, &si1Zt, &s7sYh, &soDA4, &sqHON, &sMFVq, &szapI, &s5M1i)
+var mavCl = lh(&havCl, &sIukH, &sZmoa, &sdO2H, &s0Dy2, &stkgL, &sB0tK, &s5bJZ, &s8R4f, &sQMFi, &sovZy, &srahX)
+var mfXRr = l(&sAZyx, &sJ7Dg, &sOhUj)
+var mb3M8 = l(&sEg05, &s1Sem, &s4Rwc, &s5dVZ, &sBRQQ, &sz5nP)
+var moAFA = l(&s0uTw, &sbPlG, &si5s0, &siMtJ)
+var mb2WP = l(&s8gX1, &sZ4U2, &sO5vG, &sVF13, &sFxL7, &sjeIf, &sdz0k)
+var mqr9M = lh(&hqr9M, &snY4H, &sGo8n, &sN9wi, &s3wpJ, &sMnPi, &sBvel, &s32LY, &sNAl7, &sCD76, &sGAzN, &swH6o, &s7GLl, &sJGJn, &sKCo1, &sqsM5, &sxV6u, &sVQlh, &s3mPa, &swBQC)
+var mZGtQ = lh(&hZGtQ, &s5xlu, &sm1rx, &suIvV, &s7dVB, &sS78y, &sqZig, &sUYDp, &sABDd, &sgrmz, &s4xX6, &sZnGm, &s7FAq, &ssJKT, &s69N1, &sVRcj, &sPzmj, &seg44, &sPZxp, &sP9gc, &srqdw)
+var mCAXt = l(&sSNPo, &s4UaM, &sOuDl, &smx5d, &s723r, &ssjki, &sS6Qk, &sErbm)
+var mHckM = l(&sSqFA, &sTncy, &sSvQC, &sWeie, &sRDyL, &sQNe1)
+var mcFzG = l(&sIuFk, &soCJV, &sXUYx, &s3tbM, &stHnN, &shrCG)
+var mJyfA = l(&s5Dsf, &spj2X, &sTfMf, &sq3uo, &sPiPF)
+var m9rgS = l(&scyVG, &s17WG, &sc4fK, &shXRo, &sE6lH, &s06H0, &s1tZu)
+var m3GQM = lh(&h3GQM, &s0uZr, &swdwA, &scCfL, &sjvoi, &suOXr, &se1NP, &swMzE, &sSDnS, &sRHKY, &sIbiD, &suXS6, &sXUif, &sh1xc, &sDNwr)
+var m3k9f = l(&sAFCD, &s69Ti, &sRFAt, &srQpE)
+var mJNIB = l(&sKCCa, &sEGwH, &sGYPX, &slDzP, &sLGfQ, &snJPH, &sejhg)
+var myHlX = l(&s6P4O, &sS6Rd, &sFLGA)
+var mfm4E = l(&sZW4d, &sRwez, &syIfk, &srxwO)
+var mpg73 = l(&swMhQ, &spqKw, &si4yN, &suDds)
+var m1OQl = l(&sR7UK, &sQHEY, &s3JH3, &sO3Sk, &s14lT, &sXVOK, &sWmar, &spbjy)
+var mCvPj = lh(&hCvPj, &sQZ8m, &sILLz, &sxjk7, &sc84f, &sDEPb, &sdBRa, &sorn3, &sb7DQ, &s2Jdg, &sMPdQ, &s3A0A, &slC5q, &s35j1)
+var meQS9 = lh(&heQS9, &sn2M1, &sCHRh, &spktZ, &shsEl, &sLtpe, &szG9d, &sPcrm, &s1lPu, &sVIkU, &svTJa, &sCaqA, &sNp9j, &sEVcl)
+var msrTW = l(&sMA0c, &sFuBp, &sirDM, &sLCyA, &scbkc, &svtk3, &sjMEG)
+var muoHz = l(&szRzV, &s2peF, &sFBGj, &sGPP3, &s63v9)
+var mIwtP = lh(&hIwtP, &sr29Y, &sYoBV, &s2Ec6, &sAGfP, &shhWk, &sfIJz, &sVoO0, &spaA4, &sqZsQ, &sdBvS)
+var mSQlM = lh(&hSQlM, &sHcwY, &sS5wI, &svhoU, &s5qwI, &sdpbb, &sZIKM, &sfyHO, &sLKfM, &sFhlz, &sGZkU, &s0RSC, &sTvcO, &sGj2l, &sOr2p)
+var mqnJC = l(&sWR3L, &sBeaj)
+var mi3Fg = lh(&hi3Fg, &sW3o0, &s8maT, &s5zH2, &sq9DZ, &sAst4, &s6uX6, &s0WKX, &s0XyM, &s5ivq)
+
+var hlt8y = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hG2Kl = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0, 0, 11, 0, 6, 1, 5, 8, 0, 0, 2, 0,
+	0, 10, 0, 0, 0, 3, 0, 0,
+}}
+var hwfpg = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 11, 8, 0, 0, 0, 7, 0, 0, 0, 0, 2, 0, 0, 3, 0, 0, 0, 6,
+	0, 0, 1, 0, 4, 5, 10, 0,
+}}
+var hIbdj = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 6, 0, 11, 17, 0, 0, 0, 7, 0, 16, 0, 9, 12, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 14, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 13, 10, 20, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 19, 0, 18,
+}}
+var h8MdE = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	13, 0, 0, 0, 12, 5, 9, 0, 2, 0, 0, 1, 14, 6, 0, 11, 4, 7, 0, 0, 0, 0, 0, 0,
+	0, 10, 0, 3, 8, 0, 0, 0,
+}}
+var hS3tj = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 5, 7, 0, 4, 0, 2, 0, 0, 3, 0, 0,
+	8, 0, 0, 0, 1, 0, 0, 9,
+}}
+var hecrv = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 12, 1, 0, 2, 0, 0, 10, 0, 4, 13, 9, 0, 11, 0, 0, 0, 0, 7, 0, 0, 0, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var hwlS6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 1, 7, 0, 0, 0, 8, 13, 0, 9, 0, 6, 0, 14, 0, 3, 0, 10, 11, 12, 0, 0, 4, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var hwtpB = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 5, 9, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 0,
+}}
+var hciPc = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	8, 5, 0, 0, 0, 7, 13, 1, 0, 4, 2, 0, 6, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	12, 3, 11, 10, 0, 0, 9, 0,
+}}
+var hoqyW = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hefFn = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 7, 1, 0, 9, 4, 0, 0, 0, 0, 0, 11, 0, 6, 2, 5, 8, 0, 0, 0, 0,
+	0, 10, 0, 0, 0, 3, 0, 0,
+}}
+var hh8Ni = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0, 0, 11, 0, 6, 1, 5, 8, 0, 0, 2, 0,
+	0, 10, 0, 0, 0, 3, 0, 0,
+}}
+var hV1dz = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 6, 0, 9, 15, 0, 0, 0, 0, 0, 14, 0, 0, 10, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 12, 0, 0, 0, 0, 1, 0, 0, 0, 13, 0, 11, 8, 18, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 17, 0, 16,
+}}
+var hiW6l = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 6, 0, 11, 17, 0, 0, 0, 7, 0, 16, 0, 9, 12, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 14, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 13, 10, 20, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 19, 0, 18,
+}}
+var hfQzy = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	12, 0, 0, 0, 11, 5, 9, 0, 2, 0, 0, 1, 13, 6, 0, 10, 4, 7, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 8, 0, 0, 0,
+}}
+var hvJmY = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 11, 0, 0, 2, 0, 0, 0, 0, 4, 12, 9, 0, 10, 0, 0, 0, 0, 7, 0, 0, 1, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var hEO80 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 12, 1, 0, 2, 0, 0, 10, 0, 4, 13, 9, 0, 11, 0, 0, 0, 0, 7, 0, 0, 0, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var havZA = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 1, 6, 0, 0, 2, 7, 10, 0, 0, 0, 5, 0, 11, 0, 3, 0, 0, 8, 9, 0, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hZxmk = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 1, 7, 0, 0, 0, 8, 13, 0, 9, 0, 6, 0, 14, 0, 3, 0, 10, 11, 12, 0, 0, 4, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var hHEDO = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 5, 9, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 0,
+}}
+var hrFs2 = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hoK9I = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0, 0, 11, 0, 6, 1, 5, 8, 0, 0, 2, 0,
+	0, 10, 0, 0, 0, 3, 0, 0,
+}}
+var h1UAG = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 6, 0, 11, 17, 0, 0, 0, 7, 0, 16, 0, 9, 12, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 14, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 13, 10, 20, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 19, 0, 18,
+}}
+var hLJdY = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	13, 0, 0, 0, 12, 5, 9, 0, 2, 0, 0, 1, 14, 6, 0, 11, 4, 7, 0, 0, 0, 0, 0, 0,
+	0, 10, 0, 3, 8, 0, 0, 0,
+}}
+var ht2Q4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 5, 8, 0, 1, 3, 0, 0, 9, 0, 0, 0, 0, 0, 4, 0,
+	0, 0, 0, 0, 6, 7, 0, 0,
+}}
+var hZ0M1 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 12, 1, 0, 2, 0, 0, 10, 0, 4, 13, 9, 0, 11, 0, 0, 0, 0, 7, 0, 0, 0, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var hRCFY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 1, 7, 0, 0, 0, 8, 13, 0, 9, 0, 6, 0, 14, 0, 3, 0, 10, 11, 12, 0, 0, 4, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var h9U9S = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 5, 9, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 0,
+}}
+var hOHDy = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hQ3bk = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var htTMi = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	9, 6, 0, 0, 0, 8, 12, 2, 0, 5, 3, 0, 7, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 4, 11, 10, 0, 0, 0, 1,
+}}
+var hhOTp = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 10, 1, 11, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 0, 9, 0, 0, 0,
+	0, 13, 0, 8, 0, 0, 0, 0, 14, 0, 0, 7, 12, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 5, 17, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hbxuy = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 8, 1, 0, 10, 5, 0, 0, 0, 0, 0, 12, 0, 7, 2, 6, 9, 0, 0, 3, 0,
+	0, 11, 0, 0, 0, 4, 0, 0,
+}}
+var havCl = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0, 0, 11, 0, 6, 1, 5, 8, 0, 0, 2, 0,
+	0, 10, 0, 0, 0, 3, 0, 0,
+}}
+var hqr9M = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 6, 0, 10, 16, 0, 0, 0, 7, 0, 15, 0, 0, 11, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 13, 0, 0, 0, 0, 1, 0, 0, 0, 14, 0, 12, 9, 19, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 18, 0, 17,
+}}
+var hZGtQ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 6, 0, 11, 17, 0, 0, 0, 7, 0, 16, 0, 9, 12, 0, 0, 0, 4, 0,
+	0, 0, 3, 0, 0, 0, 0, 5, 14, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 13, 10, 20, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 19, 0, 18,
+}}
+var h3GQM = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	13, 0, 0, 0, 12, 5, 9, 0, 2, 0, 0, 1, 14, 6, 0, 11, 4, 7, 0, 0, 0, 0, 0, 0,
+	0, 10, 0, 3, 8, 0, 0, 0,
+}}
+var hCvPj = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 12, 0, 0, 2, 0, 0, 10, 0, 4, 13, 9, 0, 11, 0, 0, 0, 0, 7, 0, 0, 1, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var heQS9 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 12, 1, 0, 2, 0, 0, 10, 0, 4, 13, 9, 0, 11, 0, 0, 0, 0, 7, 0, 0, 0, 0,
+	0, 0, 6, 0, 0, 8, 3, 5,
+}}
+var hIwtP = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 1, 6, 0, 0, 2, 7, 10, 0, 0, 0, 5, 0, 0, 0, 3, 0, 0, 8, 9, 0, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hSQlM = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	5, 1, 7, 0, 0, 0, 8, 13, 0, 9, 0, 6, 0, 14, 0, 3, 0, 10, 11, 12, 0, 0, 4, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var hi3Fg = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 5, 9, 2, 0, 0, 1, 3, 0, 0, 0, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 0,
+}}
+
+var s3oFU = s(&i3oFU, nil, &t1, kO, &e3oFU)
+var sRj6d = s(&iRj6d, nil, &t2, kO, &eRj6d)
+var sYHBZ = s(&iYHBZ, nil, &t3, kO, &eYHBZ)
+var sDay4 = s(&iDay4, nil, &t4, kO, &eDay4)
+var sux7q = s(&iux7q, nil, &t5, kO, &eux7q)
+var ssuGd = s(&isuGd, nil, &t6, kO, &esuGd)
+var s6PA9 = s(&i6PA9, nil, &t7, kO, &e6PA9)
+var sZ0ck = s(&iZ0ck, nil, &t8, kO, &eZ0ck)
+var si7Bw = s(&ii7Bw, nil, &t9, kO, &ei7Bw)
+var sfngz = s(&ifngz, nil, &t10, kO, &efngz)
+var sBG0F = s(&iBG0F, nil, &t11, kO, &eBG0F)
+var sRX9m = s(&iRX9m, nil, &t12, kO, &eRX9m)
+var sUf6d = s(&iUf6d, nil, &t13, kO, &eUf6d)
+var sqHU8 = s(&iqHU8, nil, &t14, kO, &eqHU8)
+var smBAZ = s(&imBAZ, nil, &t15, kO, &emBAZ)
+var suZG8 = s(&iuZG8, nil, &t16, kO, &euZG8)
+var sz3a5 = s(&iz3a5, nil, &t17, kO, &ez3a5)
+var sVoYr = s(&iVoYr, nil, &t18, kO, &eVoYr)
+var s5IvB = s(&i5IvB, nil, &t19, kO, &e5IvB)
+var slYjR = s(&ilYjR, nil, &t20, kO, &elYjR)
+var sf6kt = s(&if6kt, nil, &t21, kO, &ef6kt)
+var sKDL6 = s(&iKDL6, nil, &t22, kO, &eKDL6)
+var socYy = s(&iocYy, nil, &t23, kO, &eocYy)
+var sCvH6 = s(&iCvH6, nil, &t24, kO, &eCvH6)
+var sTmWI = s(&iTmWI, nil, &t25, kO, &eTmWI)
+var sT5jJ = s(&iT5jJ, nil, &t26, kO, &eT5jJ)
+var sGRMu = s(&iGRMu, nil, &t27, kO, &eGRMu)
+var sUEed = s(&iUEed, nil, &t28, kO, &eUEed)
+var sJgAa = s(&iJgAa, nil, &t29, kO, &eJgAa)
+var s6RbG = s(&i6RbG, nil, &t30, kO, &e6RbG)
+var sVXm6 = s(&iVXm6, nil, &t31, kO, &eVXm6)
+var sW741 = s(&iW741, nil, &t32, kO, &eW741)
+var sndYC = s(&indYC, nil, &t33, kO, &endYC)
+var sqJIq = s(&iqJIq, nil, &t34, kO, &eqJIq)
+var sciz4 = s(&iciz4, nil, &t35, kO, &eciz4)
+var sofvn = s(&iofvn, nil, &t36, kO, &eofvn)
+var sGesr = s(&iGesr, nil, &t37, kO, &eGesr)
+var sVAwX = s(&iVAwX, nil, &t38, kO, &eVAwX)
+var sRW0s = s(&iRW0s, nil, &t39, kO, &eRW0s)
+var sUbGK = s(&iUbGK, nil, &t40, kO, &eUbGK)
+var sisz3 = s(&iisz3, nil, &t41, kO, &eisz3)
+var sMW5Z = s(&iMW5Z, nil, &t42, kO, &eMW5Z)
+var sQPvF = s(&iQPvF, nil, &t43, kO, &eQPvF)
+var shU0Y = s(&ihU0Y, nil, &t44, kO, &ehU0Y)
+var s2cdt = s(&i2cdt, nil, &t45, kO, &e2cdt)
+var sDkWw = s(&iDkWw, nil, &t46, kO, &eDkWw)
+var s4pmn = s(&i4pmn, nil, &t47, kO, &e4pmn)
+var sE2Gq = s(&iE2Gq, nil, &t48, kO, &eE2Gq)
+var sSD2l = s(&iSD2l, nil, &t49, kO, &eSD2l)
+var sk4fD = s(&ik4fD, nil, &t50, kO, &ek4fD)
+var sf1o7 = s(&if1o7, nil, &t51, kO, &ef1o7)
+var sDp6c = s(&iDp6c, nil, &t52, kO, &eDp6c)
+var sCUOo = s(&iCUOo, nil, &t53, kO, &eCUOo)
+var sdEbZ = s(&idEbZ, nil, &t54, kO, &edEbZ)
+var szjif = s(&izjif, nil, &t55, kO, &ezjif)
+var soZaA = s(&ioZaA, nil, &t56, kO, &eoZaA)
+var semfj = s(&iemfj, nil, &t57, kO, &eemfj)
+var s2xi4 = s(&i2xi4, nil, &t58, kO, &e2xi4)
+var s15pv = s(&i15pv, nil, &t59, kO, &e15pv)
+var sGSjY = s(&iGSjY, nil, &t60, kO, &eGSjY)
+var sGEKz = s(&iGEKz, nil, &t61, kO, &eGEKz)
+var skbNP = s(&ikbNP, nil, &t62, kO, &ekbNP)
+var scGMK = s(&icGMK, nil, &t63, kO, &ecGMK)
+var sIe4w = s(&iIe4w, nil, &t64, kO, &eIe4w)
+var syj8F = s(&iyj8F, nil, &t65, kO, &eyj8F)
+var scWu2 = s(&icWu2, nil, &t66, kO, &ecWu2)
+var sgBvo = s(&igBvo, nil, &t67, kO, &egBvo)
+var svCU6 = s(&ivCU6, nil, &t68, kO, &evCU6)
+var sM3bT = s(&iM3bT, nil, &t69, kO, &eM3bT)
+var stHjW = s(&itHjW, nil, &t70, kO, &etHjW)
+var sXuvX = s(&iXuvX, nil, &t71, kO, &eXuvX)
+var s5FHD = s(&i5FHD, nil, &t72, kO, &e5FHD)
+var sMds8 = s(&iMds8, nil, &t73, kO, &eMds8)
+var sRWvc = s(&iRWvc, nil, &t74, kO, &eRWvc)
+var smzXs = s(&imzXs, nil, &t75, kO, &emzXs)
+var s15vh = s(&i15vh, nil, &t76, kO, &e15vh)
+var sjW3i = s(&ijW3i, nil, &t77, kO, &ejW3i)
+var s7KLr = s(&i7KLr, nil, &t78, kO, &e7KLr)
+var safCi = s(&iafCi, nil, &t79, kO, &eafCi)
+var skatI = s(&ikatI, nil, &t80, kO, &ekatI)
+var sMNSy = s(&iMNSy, nil, &t81, kO, &eMNSy)
+var sZO2B = s(&iZO2B, nil, &t82, kO, &eZO2B)
+var sdOdM = s(&idOdM, nil, &t83, kO, &edOdM)
+var sOEpv = s(&iOEpv, nil, &t84, kO, &eOEpv)
+var sCiIU = s(&iCiIU, nil, &t85, kO, &eCiIU)
+var sTF9d = s(&iTF9d, nil, &t86, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t87, kO, &edZFM)
+var sF6sq = s(&iF6sq, nil, &t88, kO, &eF6sq)
+var sfQMl = s(&ifQMl, nil, &t89, kO, &efQMl)
+var sUzlN = s(&iUzlN, nil, &t90, kO, &eUzlN)
+var szbpW = s(&izbpW, nil, &t91, kO, &ezbpW)
+var svvnL = s(&ivvnL, nil, &t92, kO, &evvnL)
+var sRArM = s(&iRArM, nil, &t93, kO, &eRArM)
+var st2Gu = s(&it2Gu, nil, &t94, kO, &et2Gu)
+var sxTDo = s(&ixTDo, nil, &t95, kO, &exTDo)
+var spjUi = s(&ipjUi, nil, &t96, kO, &epjUi)
+var sBUGf = s(&iBUGf, nil, &t97, kO, &eBUGf)
+var s3RDR = s(&i3RDR, nil, &t98, kO, &e3RDR)
+var sdAqq = s(&idAqq, nil, &t99, kO, &edAqq)
+var sHwXa = s(&iHwXa, nil, &t100, kO, &eHwXa)
+var sKHjh = s(&iKHjh, nil, &t101, kO, &eKHjh)
+var sS852 = s(&iS852, nil, &t102, kO, &eS852)
+var skucj = s(&ikucj, nil, &t103, kO, &ekucj)
+var sdidY = s(&ididY, nil, nil, kV, &edidY)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sup66 = s(&iup66, nil, nil, kx, &eup66)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var skKNO = s(&ikKNO, &mkKNO, nil, kL, &ekKNO)
+var shLMp = f("member", &i8uKa, nil, nil, ks, &ehLMp)
+var sqvS6 = s(&iqvS6, &mqvS6, nil, kL, &eqvS6)
+var sLhlB = f("member", &ilt8y, &mlt8y, nil, kT, &eLhlB)
+var sLgK6 = s(&iLgK6, &mLgK6, nil, kL, &eLgK6)
+var sXcwz = f("member", &ik5Oo, &mk5Oo, nil, kT, &eXcwz)
+var sGgn8 = s(&iGgn8, &mGgn8, nil, kL, &eGgn8)
+var sNLFK = f("member", &iG2Kl, &mG2Kl, nil, kT, &eNLFK)
+var sD2Hb = s(&iD2Hb, &mD2Hb, nil, kL, &eD2Hb)
+var sCsgG = f("member", &iIRM9, &mIRM9, nil, kT, &eCsgG)
+var sF8s5 = s(&iF8s5, &mF8s5, nil, kL, &eF8s5)
+var spnmQ = f("member", &iWE5a, &mWE5a, nil, kT, &epnmQ)
+var s3Tgd = s(&i3Tgd, &m3Tgd, nil, kL, &e3Tgd)
+var sXz8C = f("member", &iIbdj, &mIbdj, nil, kT, &eXz8C)
+var sJbVB = s(&iJbVB, &mJbVB, nil, kL, &eJbVB)
+var sSTuO = f("member", &iRj6Q, &mRj6Q, nil, kT, &eSTuO)
+var smLVq = s(&imLVq, &mmLVq, nil, kL, &emLVq)
+var sXAaj = f("member", &il9pL, &ml9pL, nil, kT, &eXAaj)
+var sxfAV = s(&ixfAV, &mxfAV, nil, kL, &exfAV)
+var s2rgj = f("member", &ib1Vm, &mb1Vm, nil, kT, &e2rgj)
+var slgPt = s(&ilgPt, &mlgPt, nil, kL, &elgPt)
+var ssuTj = f("member", &i8MdE, &m8MdE, nil, kT, &esuTj)
+var sNmUR = s(&iNmUR, &mNmUR, nil, kL, &eNmUR)
+var sHaZk = f("member", &in9xR, &mn9xR, nil, kT, &eHaZk)
+var sITEF = s(&iITEF, &mITEF, nil, kL, &eITEF)
+var sniWc = f("member", &iS3tj, &mS3tj, nil, kT, &eniWc)
+var sAMYU = s(&iAMYU, &mAMYU, nil, kL, &eAMYU)
+var ssosV = f("member", &iecrv, &mecrv, nil, kT, &esosV)
+var symYS = s(&iymYS, &mymYS, nil, kL, &eymYS)
+var sopIE = f("member", &i9m2r, &m9m2r, nil, kT, &eopIE)
+var sxqhC = s(&ixqhC, &mxqhC, nil, kL, &exqhC)
+var sydpn = f("member", &imymi, &mmymi, nil, kT, &eydpn)
+var sJiXv = s(&iJiXv, &mJiXv, nil, kL, &eJiXv)
+var s9r80 = f("member", &ips6N, &mps6N, nil, kT, &e9r80)
+var s2PRm = s(&i2PRm, &m2PRm, nil, kL, &e2PRm)
+var sfhKh = f("member", &iCMQA, &mCMQA, nil, kT, &efhKh)
+var s1ol4 = s(&i1ol4, &m1ol4, nil, kL, &e1ol4)
+var sauxk = f("member", &i4xVT, &m4xVT, nil, kT, &eauxk)
+var sn23e = s(&in23e, &mn23e, nil, kL, &en23e)
+var sbAWc = f("member", &irZoS, &mrZoS, nil, kT, &ebAWc)
+var sS38g = s(&iS38g, &mS38g, nil, kL, &eS38g)
+var sIj08 = f("member", &iqGMt, nil, nil, ks, &eIj08)
+var sOarw = s(&iOarw, &mOarw, nil, kL, &eOarw)
+var sIBsg = f("member", &iwlS6, &mwlS6, nil, kT, &eIBsg)
+var s64QP = s(&i64QP, &m64QP, nil, kL, &e64QP)
+var ssSuE = f("member", &iwtpB, &mwtpB, nil, kT, &esSuE)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var s8Ekg = s(&i8Ekg, nil, nil, ks, &e8Ekg)
+var sZS51 = s(&iZS51, nil, nil, ks, &eZS51)
+var s5Id5 = s(&i5Id5, nil, nil, ks, &e5Id5)
+var skYei = s(&ikYei, nil, nil, ks, &ekYei)
+var sK4UE = s(&iK4UE, nil, nil, ks, &eK4UE)
+var s1pB2 = s(&i1pB2, nil, nil, ks, &e1pB2)
+var sPQhA = s(&iPQhA, nil, nil, ks, &ePQhA)
+var syApR = s(&iyApR, nil, nil, ks, &eyApR)
+var shkXs = s(&ihkXs, nil, nil, ks, &ehkXs)
+var sZam2 = s(&iZam2, nil, nil, ks, &eZam2)
+var sb6cD = s(&ib6cD, nil, nil, ks, &eb6cD)
+var sQETB = s(&iQETB, nil, nil, ks, &eQETB)
+var sDifg = s(&iDifg, nil, nil, ks, &eDifg)
+var sB33W = s(&iB33W, nil, nil, ks, &eB33W)
+var snU5u = s(&inU5u, nil, nil, ks, &enU5u)
+var sVHdu = s(&iVHdu, nil, nil, ks, &eVHdu)
+var sHaNk = s(&iHaNk, nil, nil, ks, &eHaNk)
+var s8uKa = s(&i8uKa, nil, nil, ks, &e8uKa)
+var sGuIf = s(&iGuIf, nil, nil, ks, &eGuIf)
+var sQVsa = s(&iQVsa, nil, nil, ks, &eQVsa)
+var sHB7o = s(&iHB7o, nil, &t104, kt, &eHB7o)
+var srhKV = s(&irhKV, &mrhKV, &t105, kT, &erhKV)
+var sxSnA = f("Message", &ioC68, nil, &t106, ks, &exSnA)
+var sQjlv = s(&iQjlv, &mQjlv, nil, kT, &eQjlv)
+var sykS0 = f("DestinationArn", &ic9eP, nil, &t107, ks, &eykS0)
+var s5DPn = f("Format", &i7Z8O, nil, &t108, ks, &e5DPn)
+var sPHvn = s(&iPHvn, &mPHvn, nil, kT, &ePHvn)
+var sfgdX = f("CertificateArn", &ikYei, nil, &t109, ks, &efgdX)
+var sohD2 = f("DomainName", &iQVsa, nil, &t110, ks, &eohD2)
+var slt8y = s(&ilt8y, &mlt8y, nil, kT, &elt8y)
+var sPiEe = f("ApiEndpoint", &ioC68, nil, &t111, ks, &ePiEe)
+var shXs2 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &ehXs2)
+var sFUTZ = f("ApiId", &itlYD, nil, &t113, ks, &eFUTZ)
+var sluyK = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &eluyK)
+var s4V4n = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &e4V4n)
+var sxVIi = f("CreatedDate", &iHB7o, nil, &t116, kt, &exVIi)
+var sR9YZ = f("Description", &iXZRi, nil, &t117, ks, &eR9YZ)
+var sgLJU = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &egLJU)
+var sdUcX = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &edUcX)
+var szmLI = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &ezmLI)
+var sSDvb = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &eSDvb)
+var s5Sox = f("Name", &i543E, nil, &t122, ks, &e5Sox)
+var sKZSb = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &eKZSb)
+var sE96f = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &eE96f)
+var sAQJF = f("Tags", &ioKcR, &moKcR, &t125, kM, &eAQJF)
+var sBI9W = f("Version", &i4jkk, nil, &t126, ks, &eBI9W)
+var sH6vM = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &eH6vM)
+var sk5Oo = s(&ik5Oo, &mk5Oo, nil, kT, &ek5Oo)
+var sLpWr = f("ApiId", &itlYD, nil, &t113, ks, &eLpWr)
+var sTt0r = f("ApiMappingId", &itlYD, nil, &t128, ks, &eTt0r)
+var s6CYF = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &e6CYF)
+var soICi = f("Stage", &i543E, nil, &t130, ks, &eoICi)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sKS8S = s(&iKS8S, &mKS8S, nil, kT, &eKS8S)
+var s1chu = f("CognitoConfig", &i57pF, &m57pF, &t131, kT, &e1chu)
+var sH0P0 = f("None", &iZDOl, nil, &t132, kT, &eH0P0)
+var sXx2u = s(&iXx2u, &mXx2u, nil, kL, &eXx2u)
+var s5jIR = f("member", &i4jkk, nil, nil, ks, &e5jIR)
+var sWz64 = s(&iWz64, &mWz64, nil, ke, &eWz64)
+var sgO9J = f("NONE", &pUnit, nil, nil, kT, &egO9J)
+var sfJUl = f("AWS_IAM", &pUnit, nil, nil, kT, &efJUl)
+var sb3Q9 = f("CUSTOM", &pUnit, nil, nil, kT, &eb3Q9)
+var sEzXZ = f("JWT", &pUnit, nil, nil, kT, &eEzXZ)
+var sG2Kl = s(&iG2Kl, &mG2Kl, nil, kT, &eG2Kl)
+var sHKJ0 = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &eHKJ0)
+var scrLc = f("AuthorizerId", &itlYD, nil, &t134, ks, &ecrLc)
+var slI8E = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &elI8E)
+var szyp7 = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &ezyp7)
+var styP7 = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &etyP7)
+var s7ycH = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &e7ycH)
+var sIwXQ = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &eIwXQ)
+var sLXaI = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &eLXaI)
+var sTJpk = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eTJpk)
+var s8xhk = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &e8xhk)
+var sklQC = f("Name", &i543E, nil, &t122, ks, &eklQC)
+var s2Lxi = s(&i2Lxi, &m2Lxi, nil, ke, &e2Lxi)
+var sNrM1 = f("REQUEST", &pUnit, nil, nil, kT, &eNrM1)
+var sq5Tv = f("JWT", &pUnit, nil, nil, kT, &eq5Tv)
+var sfMKj = s(&ifMKj, &mfMKj, &t143, kT, &efMKj)
+var sAEtf = f("Message", &ioC68, nil, &t106, ks, &eAEtf)
+var s57pF = s(&i57pF, &m57pF, nil, kT, &e57pF)
+var stQbj = f("AppClientId", &iQETB, nil, &t144, ks, &etQbj)
+var saeoN = f("UserPoolArn", &i8uKa, nil, &t145, ks, &eaeoN)
+var sFK26 = f("UserPoolDomain", &i8uKa, nil, &t146, ks, &eFK26)
+var srXRE = s(&irXRE, &mrXRE, &t147, kT, &erXRE)
+var sNc7w = f("Message", &ioC68, nil, &t106, ks, &eNc7w)
+var saPAp = s(&iaPAp, &maPAp, nil, ke, &eaPAp)
+var sLo7d = f("INTERNET", &pUnit, nil, nil, kT, &eLo7d)
+var sXTW0 = f("VPC_LINK", &pUnit, nil, nil, kT, &eXTW0)
+var sXqFo = s(&iXqFo, &mXqFo, nil, ke, &eXqFo)
+var smoKm = f("CONVERT_TO_BINARY", &pUnit, nil, nil, kT, &emoKm)
+var s2xVB = f("CONVERT_TO_TEXT", &pUnit, nil, nil, kT, &e2xVB)
+var svTm9 = s(&ivTm9, &mvTm9, nil, kT, &evTm9)
+var sJ7LU = f("AllowCredentials", &izBjx, nil, &t148, kz, &eJ7LU)
+var spU50 = f("AllowHeaders", &i39u7, &m39u7, &t149, kL, &epU50)
+var sAKy8 = f("AllowMethods", &iZxyB, &mZxyB, &t150, kL, &eAKy8)
+var slKyN = f("AllowOrigins", &iqvOj, &mqvOj, &t151, kL, &elKyN)
+var s74m7 = f("ExposeHeaders", &i39u7, &m39u7, &t152, kL, &e74m7)
+var sh8FD = f("MaxAge", &izTGa, nil, &t153, ki, &eh8FD)
+var s39u7 = s(&i39u7, &m39u7, nil, kL, &e39u7)
+var sMiSK = f("member", &ioC68, nil, nil, ks, &eMiSK)
+var sZxyB = s(&iZxyB, &mZxyB, nil, kL, &eZxyB)
+var s3zHF = f("member", &i4jkk, nil, nil, ks, &e3zHF)
+var sqvOj = s(&iqvOj, &mqvOj, nil, kL, &eqvOj)
+var skK3V = f("member", &ioC68, nil, nil, ks, &ekK3V)
+var sDA9T = s(&iDA9T, &mDA9T, nil, kT, &eDA9T)
+var spZTI = f("AccentColor", &iyApR, nil, &t154, ks, &epZTI)
+var subFA = f("BackgroundColor", &iyApR, nil, &t155, ks, &eubFA)
+var sxhms = f("ErrorValidationColor", &iyApR, nil, &t156, ks, &exhms)
+var s0pjN = f("HeaderColor", &iyApR, nil, &t157, ks, &e0pjN)
+var ssuvd = f("NavigationColor", &iyApR, nil, &t158, ks, &esuvd)
+var s5zou = f("TextColor", &iyApR, nil, &t159, ks, &e5zou)
+var sIRM9 = s(&iIRM9, &mIRM9, nil, kT, &eIRM9)
+var sv3x9 = f("AutoDeployed", &izBjx, nil, &t160, kz, &ev3x9)
+var sTsHP = f("CreatedDate", &iHB7o, nil, &t116, kt, &eTsHP)
+var sYXpi = f("DeploymentId", &itlYD, nil, &t161, ks, &eYXpi)
+var sJm04 = f("DeploymentStatus", &iPj2I, &mPj2I, &t162, ke, &eJm04)
+var sq9Tk = f("DeploymentStatusMessage", &ioC68, nil, &t163, ks, &eq9Tk)
+var sFEOA = f("Description", &iXZRi, nil, &t117, ks, &eFEOA)
+var sPj2I = s(&iPj2I, &mPj2I, nil, ke, &ePj2I)
+var s3Fpr = f("PENDING", &pUnit, nil, nil, kT, &e3Fpr)
+var spfWX = f("FAILED", &pUnit, nil, nil, kT, &epfWX)
+var soINB = f("DEPLOYED", &pUnit, nil, nil, kT, &eoINB)
+var sMCkO = s(&iMCkO, &mMCkO, nil, kT, &eMCkO)
+var sC1MJ = f("Body", &iB33W, nil, &t164, ks, &eC1MJ)
+var s2fa4 = f("Title", &ib6cD, nil, &t165, ks, &e2fa4)
+var sRQM4 = s(&iRQM4, &mRQM4, nil, kT, &eRQM4)
+var sQRBE = f("Body", &iB33W, nil, &t164, ks, &eQRBE)
+var s7sto = f("Endpoint", &i1pB2, nil, &t166, ks, &e7sto)
+var sx4gO = f("OperationName", &ib6cD, nil, &t167, ks, &ex4gO)
+var s621C = s(&i621C, &m621C, nil, kT, &e621C)
+var sYtl5 = f("Contents", &in23e, &mn23e, &t168, kL, &eYtl5)
+var s9ozM = f("OverviewPageArn", &i8uKa, nil, &t169, ks, &e9ozM)
+var sygCR = f("ProductPageArns", &ikKNO, &mkKNO, &t170, kL, &eygCR)
+var sWE5a = s(&iWE5a, &mWE5a, nil, kT, &eWE5a)
+var sxsis = f("ApiMappingSelectionExpression", &iIKtV, nil, &t171, ks, &exsis)
+var sx3Zz = f("DomainName", &iiCKm, nil, &t110, ks, &ex3Zz)
+var sh9fG = f("DomainNameArn", &ic9eP, nil, &t172, ks, &eh9fG)
+var sotos = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &eotos)
+var sAsjX = f("MutualTlsAuthentication", &iA1hl, &mA1hl, &t174, kT, &eAsjX)
+var sK5rs = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &eK5rs)
+var sZ8sh = f("Tags", &ioKcR, &moKcR, &t125, kM, &eZ8sh)
+var swfpg = s(&iwfpg, &mwfpg, nil, kT, &ewfpg)
+var sax7L = f("ApiGatewayDomainName", &ioC68, nil, &t176, ks, &eax7L)
+var sHbn6 = f("CertificateArn", &ic9eP, nil, &t109, ks, &eHbn6)
+var sDeKF = f("CertificateName", &i543E, nil, &t177, ks, &eDeKF)
+var scg9O = f("CertificateUploadDate", &iHB7o, nil, &t178, kt, &ecg9O)
+var sbduW = f("DomainNameStatus", &iQENj, &mQENj, &t179, ke, &ebduW)
+var sDzEa = f("DomainNameStatusMessage", &ioC68, nil, &t180, ks, &eDzEa)
+var sBglN = f("EndpointType", &iRWh6, &mRWh6, &t181, ke, &eBglN)
+var sqgMZ = f("HostedZoneId", &ioC68, nil, &t182, ks, &eqgMZ)
+var s7IC8 = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &e7IC8)
+var sux94 = f("SecurityPolicy", &iANy8, &mANy8, &t183, ke, &eux94)
+var shQLR = f("OwnershipVerificationCertificateArn", &ic9eP, nil, &t184, ks, &ehQLR)
+var soxN6 = s(&ioxN6, &moxN6, nil, kL, &eoxN6)
+var sIMgE = f("member", &iwfpg, &mwfpg, nil, kT, &eIMgE)
+var sQENj = s(&iQENj, &mQENj, nil, ke, &eQENj)
+var sTVmD = f("AVAILABLE", &pUnit, nil, nil, kT, &eTVmD)
+var sU0YL = f("UPDATING", &pUnit, nil, nil, kT, &eU0YL)
+var sL8mF = f("PENDING_CERTIFICATE_REIMPORT", &pUnit, nil, nil, kT, &eL8mF)
+var s8jbB = f("PENDING_OWNERSHIP_VERIFICATION", &pUnit, nil, nil, kT, &e8jbB)
+var sXkwa = s(&iXkwa, &mXkwa, nil, kT, &eXkwa)
+var sfdjo = f("AcmManaged", &iPHvn, &mPHvn, &t185, kT, &efdjo)
+var s8oKn = f("None", &iZDOl, nil, &t132, kT, &e8oKn)
+var svasm = s(&ivasm, &mvasm, nil, kT, &evasm)
+var snnoK = f("CertificateArn", &ikYei, nil, &t109, ks, &ennoK)
+var sKvMK = f("DomainName", &iQVsa, nil, &t110, ks, &eKvMK)
+var snE3c = f("PortalDefaultDomainName", &iQVsa, nil, &t186, ks, &enE3c)
+var sFFMT = f("PortalDomainHostedZoneId", &iHaNk, nil, &t187, ks, &eFFMT)
+var sH7nr = s(&iH7nr, &mH7nr, nil, kT, &eH7nr)
+var sWXFf = f("None", &iZDOl, nil, &t132, kT, &eWXFf)
+var soIZJ = f("Overrides", &iRQM4, &mRQM4, &t188, kT, &eoIZJ)
+var sorF8 = s(&iorF8, &morF8, nil, kT, &eorF8)
+var sbGhS = f("Body", &iB33W, nil, &t164, ks, &ebGhS)
+var sYYox = f("Endpoint", &i1pB2, nil, &t166, ks, &eYYox)
+var sZPah = f("OperationName", &ib6cD, nil, &t167, ks, &eZPah)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var sHqFK = f("REGIONAL", &pUnit, nil, nil, kT, &eHqFK)
+var s2S5x = f("EDGE", &pUnit, nil, nil, kT, &e2S5x)
+var s6lzv = s(&i6lzv, nil, nil, kb, &e6lzv)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var s7v5V = s(&i7v5V, &m7v5V, nil, kT, &e7v5V)
+var sEKby = f("Method", &ihkXs, nil, &t189, ks, &eEKby)
+var sbETr = f("Path", &inU5u, nil, &t190, ks, &ebETr)
+var s0dxz = f("RestApiId", &iVHdu, nil, &t191, ks, &e0dxz)
+var sVEZk = f("Stage", &iPQhA, nil, &t130, ks, &eVEZk)
+var sqPzJ = s(&iqPzJ, &mqPzJ, nil, kL, &eqPzJ)
+var sXhd4 = f("member", &ioC68, nil, nil, ks, &eXhd4)
+var sYwz6 = s(&iYwz6, nil, nil, ki, &eYwz6)
+var sPRaR = s(&iPRaR, nil, nil, ki, &ePRaR)
+var szTGa = s(&izTGa, nil, nil, ki, &ezTGa)
+var sIbdj = s(&iIbdj, &mIbdj, nil, kT, &eIbdj)
+var sB3YM = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eB3YM)
+var shjpw = f("ConnectionId", &i7Z8O, nil, &t192, ks, &ehjpw)
+var sEeA8 = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &eEeA8)
+var sc9uz = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &ec9uz)
+var sB8gr = f("CredentialsArn", &ic9eP, nil, &t195, ks, &eB8gr)
+var slZNT = f("Description", &iXZRi, nil, &t117, ks, &elZNT)
+var sjndM = f("IntegrationId", &itlYD, nil, &t196, ks, &ejndM)
+var svfuf = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &evfuf)
+var sf9Xo = f("IntegrationResponseSelectionExpression", &iIKtV, nil, &t198, ks, &ef9Xo)
+var sOsxw = f("IntegrationSubtype", &i543E, nil, &t199, ks, &eOsxw)
+var sgW0Y = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &egW0Y)
+var svEUg = f("IntegrationUri", &iWP4A, nil, &t201, ks, &evEUg)
+var sh34x = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &eh34x)
+var sniO5 = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &eniO5)
+var sFEa1 = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &eFEa1)
+var sf95K = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &ef95K)
+var sxGqn = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &exGqn)
+var sEzKQ = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eEzKQ)
+var s1AJu = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &e1AJu)
+var sYPuc = f("TlsConfig", &iYt1Y, &mYt1Y, &t209, kT, &eYPuc)
+var skd8e = s(&ikd8e, &mkd8e, nil, kM, &ekd8e)
+var sq0wO = f("key", &ioC68, nil, nil, ks, &eq0wO)
+var sYRhx = f("value", &iiCKm, nil, nil, ks, &eYRhx)
+var sRj6Q = s(&iRj6Q, &mRj6Q, nil, kT, &eRj6Q)
+var s73Wz = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &e73Wz)
+var spS2M = f("IntegrationResponseId", &itlYD, nil, &t210, ks, &epS2M)
+var sgMiy = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &egMiy)
+var ssods = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &esods)
+var sR7GY = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &eR7GY)
+var sMjvE = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eMjvE)
+var ssLIZ = s(&isLIZ, &msLIZ, nil, ke, &esLIZ)
+var sdYAx = f("AWS", &pUnit, nil, nil, kT, &edYAx)
+var sQPi8 = f("HTTP", &pUnit, nil, nil, kT, &eQPi8)
+var sxGkM = f("MOCK", &pUnit, nil, nil, kT, &exGkM)
+var sW6Iq = f("HTTP_PROXY", &pUnit, nil, nil, kT, &eW6Iq)
+var sAzmp = f("AWS_PROXY", &pUnit, nil, nil, kT, &eAzmp)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sBav8 = f("ipv4", &pUnit, nil, nil, kT, &eBav8)
+var sCJCI = f("dualstack", &pUnit, nil, nil, kT, &eCJCI)
+var sevIs = s(&ievIs, &mevIs, nil, kT, &eevIs)
+var sKhFE = f("Audience", &iBfkx, &mBfkx, &t213, kL, &eKhFE)
+var sjgyI = f("Issuer", &iWP4A, nil, &t214, ks, &ejgyI)
+var s7T9e = s(&i7T9e, &m7T9e, nil, ke, &e7T9e)
+var sYPPO = f("ERROR", &pUnit, nil, nil, kT, &eYPPO)
+var sTLoN = f("INFO", &pUnit, nil, nil, kT, &eTLoN)
+var sHQjc = f("OFF", &pUnit, nil, nil, kT, &eHQjc)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sl9pL = s(&il9pL, &ml9pL, nil, kT, &el9pL)
+var sHb4l = f("ContentType", &ikGFB, nil, &t215, ks, &eHb4l)
+var soru4 = f("Description", &iXZRi, nil, &t117, ks, &eoru4)
+var sm463 = f("ModelId", &itlYD, nil, &t216, ks, &em463)
+var sahka = f("Name", &i543E, nil, &t122, ks, &eahka)
+var stmEO = f("Schema", &iLmto, nil, &t217, ks, &etmEO)
+var sA1hl = s(&iA1hl, &mA1hl, nil, kT, &eA1hl)
+var sxNPT = f("TruststoreUri", &iWP4A, nil, &t218, ks, &exNPT)
+var sNBQw = f("TruststoreVersion", &i4jkk, nil, &t219, ks, &eNBQw)
+var sDHOL = f("TruststoreWarnings", &iBfkx, &mBfkx, &t220, kL, &eDHOL)
+var sUk4Q = s(&iUk4Q, &mUk4Q, nil, kT, &eUk4Q)
+var sKdBk = f("TruststoreUri", &iWP4A, nil, &t218, ks, &eKdBk)
+var sbbav = f("TruststoreVersion", &i4jkk, nil, &t219, ks, &ebbav)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZDOl = s(&iZDOl, nil, nil, kT, &eZDOl)
+var soXX2 = s(&ioXX2, &moXX2, &t221, kT, &eoXX2)
+var sXmQ2 = f("Message", &ioC68, nil, &t106, ks, &eXmQ2)
+var sJNVh = f("ResourceType", &ioC68, nil, &t222, ks, &eJNVh)
+var sDuZY = s(&iDuZY, &mDuZY, nil, kT, &eDuZY)
+var srEt6 = f("Required", &izBjx, nil, &t223, kz, &erEt6)
+var s5nkj = s(&i5nkj, &m5nkj, nil, ke, &e5nkj)
+var s7OvQ = f("WHEN_NO_MATCH", &pUnit, nil, nil, kT, &e7OvQ)
+var srkWH = f("NEVER", &pUnit, nil, nil, kT, &erkWH)
+var srmWX = f("WHEN_NO_TEMPLATES", &pUnit, nil, nil, kT, &ermWX)
+var suv5u = s(&iuv5u, &muv5u, nil, kT, &euv5u)
+var s3OoO = f("Description", &i8Ekg, nil, &t117, ks, &e3OoO)
+var sf9pg = f("DisplayName", &iGuIf, nil, &t224, ks, &ef9pg)
+var sEgKy = f("Theme", &isYjC, &msYjC, &t225, kT, &eEgKy)
+var sb1Vm = s(&ib1Vm, &mb1Vm, nil, kT, &eb1Vm)
+var sOgc1 = f("Description", &i8Ekg, nil, &t117, ks, &eOgc1)
+var sNsK6 = f("DisplayName", &ib6cD, nil, &t224, ks, &eNsK6)
+var s4sBl = f("LastModified", &iHB7o, nil, &t226, kt, &e4sBl)
+var scMar = f("PortalProductArn", &i8uKa, nil, &t227, ks, &ecMar)
+var sXics = f("PortalProductId", &iK4UE, nil, &t228, ks, &eXics)
+var szdNy = f("Tags", &ioKcR, &moKcR, &t125, kM, &ezdNy)
+var s8MdE = s(&i8MdE, &m8MdE, nil, kT, &e8MdE)
+var sqPRU = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &eqPRU)
+var stSmQ = f("EndpointConfiguration", &ivasm, &mvasm, &t230, kT, &etSmQ)
+var sSzEO = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &eSzEO)
+var sncxG = f("LastModified", &iHB7o, nil, &t226, kt, &encxG)
+var sBeZi = f("LastPublished", &iHB7o, nil, &t232, kt, &eBeZi)
+var sCYXz = f("LastPublishedDescription", &i8Ekg, nil, &t233, ks, &eCYXz)
+var sDeIL = f("PortalArn", &i8uKa, nil, &t234, ks, &eDeIL)
+var sIqnT = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &eIqnT)
+var snFiW = f("PortalId", &iK4UE, nil, &t236, ks, &enFiW)
+var sXKFM = f("Preview", &iCahs, &mCahs, &t237, kT, &eXKFM)
+var sfmT8 = f("PublishStatus", &iURui, &mURui, &t238, ke, &efmT8)
+var sFRHi = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &eFRHi)
+var shXU7 = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &ehXU7)
+var sMZuF = f("Tags", &ioKcR, &moKcR, &t125, kM, &eMZuF)
+var ssYjC = s(&isYjC, &msYjC, nil, kT, &esYjC)
+var s9WIx = f("CustomColors", &iDA9T, &mDA9T, &t241, kT, &e9WIx)
+var sIfxm = f("LogoLastUploaded", &iHB7o, nil, &t242, kt, &eIfxm)
+var sCahs = s(&iCahs, &mCahs, nil, kT, &eCahs)
+var sYEPl = f("PreviewStatus", &iiRaX, &miRaX, &t243, ke, &eYEPl)
+var slUYr = f("PreviewUrl", &ioC68, nil, &t244, ks, &elUYr)
+var s8NAo = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &e8NAo)
+var siRaX = s(&iiRaX, &miRaX, nil, ke, &eiRaX)
+var s99sb = f("PREVIEW_IN_PROGRESS", &pUnit, nil, nil, kT, &e99sb)
+var s2c4K = f("PREVIEW_FAILED", &pUnit, nil, nil, kT, &e2c4K)
+var sU2b2 = f("PREVIEW_READY", &pUnit, nil, nil, kT, &eU2b2)
+var sn9xR = s(&in9xR, &mn9xR, nil, kT, &en9xR)
+var sBDP4 = f("LastModified", &iHB7o, nil, &t226, kt, &eBDP4)
+var sPMZk = f("PageTitle", &ib6cD, nil, &t245, ks, &ePMZk)
+var sm30a = f("ProductPageArn", &i8uKa, nil, &t246, ks, &em30a)
+var swPQt = f("ProductPageId", &iK4UE, nil, &t247, ks, &ewPQt)
+var sS3tj = s(&iS3tj, &mS3tj, nil, kT, &eS3tj)
+var slo4M = f("Endpoint", &i1pB2, nil, &t166, ks, &elo4M)
+var sVgYV = f("LastModified", &iHB7o, nil, &t226, kt, &eVgYV)
+var stKhT = f("OperationName", &ib6cD, nil, &t167, ks, &etKhT)
+var st946 = f("ProductRestEndpointPageArn", &i8uKa, nil, &t248, ks, &et946)
+var s6ZCa = f("ProductRestEndpointPageId", &iK4UE, nil, &t249, ks, &e6ZCa)
+var sRUmT = f("RestEndpointIdentifier", &iA5xa, &mA5xa, &t250, kT, &eRUmT)
+var si8b7 = f("Status", &ic8Ol, &mc8Ol, &t251, ke, &ei8b7)
+var sNfx3 = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &eNfx3)
+var svxgr = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &evxgr)
+var sJ6dN = s(&iJ6dN, &mJ6dN, nil, ke, &eJ6dN)
+var sp6Ne = f("WEBSOCKET", &pUnit, nil, nil, kT, &ep6Ne)
+var syUau = f("HTTP", &pUnit, nil, nil, kT, &eyUau)
+var sURui = s(&iURui, &mURui, nil, ke, &eURui)
+var sB6Z7 = f("PUBLISHED", &pUnit, nil, nil, kT, &eB6Z7)
+var sQC6Q = f("PUBLISH_IN_PROGRESS", &pUnit, nil, nil, kT, &eQC6Q)
+var s0Tr2 = f("PUBLISH_FAILED", &pUnit, nil, nil, kT, &e0Tr2)
+var smNJD = f("DISABLE_IN_PROGRESS", &pUnit, nil, nil, kT, &emNJD)
+var saT3B = f("DISABLE_FAILED", &pUnit, nil, nil, kT, &eaT3B)
+var sgIsp = f("DISABLED", &pUnit, nil, nil, kT, &egIsp)
+var sA33d = s(&iA33d, &mA33d, nil, kM, &eA33d)
+var sJqUr = f("key", &ioC68, nil, nil, ks, &eJqUr)
+var scR7o = f("value", &ikd8e, &mkd8e, nil, kM, &ecR7o)
+var sA5xa = s(&iA5xa, &mA5xa, nil, kT, &eA5xa)
+var su4CO = f("IdentifierParts", &i7v5V, &m7v5V, &t253, kT, &eu4CO)
+var secrv = s(&iecrv, &mecrv, nil, kT, &eecrv)
+var sLuDV = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eLuDV)
+var sdZhH = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &edZhH)
+var ssFnO = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &esFnO)
+var sMXtc = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &eMXtc)
+var sU99a = f("AuthorizerId", &itlYD, nil, &t134, ks, &eU99a)
+var sb8B2 = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &eb8B2)
+var sIMUk = f("OperationName", &i4jkk, nil, &t167, ks, &eIMUk)
+var sQSyG = f("RequestModels", &iq61P, &mq61P, &t258, kM, &eQSyG)
+var sA3AY = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &eA3AY)
+var se8mg = f("RouteId", &itlYD, nil, &t259, ks, &ee8mg)
+var sFjmj = f("RouteKey", &iqGMt, nil, &t260, ks, &eFjmj)
+var sYxiq = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &eYxiq)
+var sKqeX = f("Target", &i543E, nil, &t262, ks, &eKqeX)
+var sq61P = s(&iq61P, &mq61P, nil, kM, &eq61P)
+var shjwH = f("key", &ioC68, nil, nil, ks, &ehjwH)
+var syUAj = f("value", &i543E, nil, nil, ks, &eyUAj)
+var spWPa = s(&ipWPa, &mpWPa, nil, kM, &epWPa)
+var s4nt5 = f("key", &ioC68, nil, nil, ks, &e4nt5)
+var srcCg = f("value", &iDuZY, &mDuZY, nil, kT, &ercCg)
+var s9m2r = s(&i9m2r, &m9m2r, nil, kT, &e9m2r)
+var sbVGF = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ebVGF)
+var sznms = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &eznms)
+var s8R2v = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &e8R2v)
+var shpA5 = f("RouteResponseId", &itlYD, nil, &t264, ks, &ehpA5)
+var shQTD = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &ehQTD)
+var s8NpR = s(&i8NpR, &m8NpR, nil, kT, &e8NpR)
+var sojIq = f("DataTraceEnabled", &izBjx, nil, &t266, kz, &eojIq)
+var swyRh = f("DetailedMetricsEnabled", &izBjx, nil, &t267, kz, &ewyRh)
+var swl5C = f("LoggingLevel", &i7T9e, &m7T9e, &t268, ke, &ewl5C)
+var sO7HM = f("ThrottlingBurstLimit", &iJ8LX, nil, &t269, ki, &eO7HM)
+var sR8xc = f("ThrottlingRateLimit", &iup66, nil, &t270, kx, &eR8xc)
+var swBc7 = s(&iwBc7, &mwBc7, nil, kM, &ewBc7)
+var szB78 = f("key", &ioC68, nil, nil, ks, &ezB78)
+var sDRz2 = f("value", &i8NpR, &m8NpR, nil, kT, &eDRz2)
+var sD1BD = s(&iD1BD, &mD1BD, nil, ke, &eD1BD)
+var sCneQ = f("API_MAPPING_ONLY", &pUnit, nil, nil, kT, &eCneQ)
+var sSqvZ = f("ROUTING_RULE_ONLY", &pUnit, nil, nil, kT, &eSqvZ)
+var slzRg = f("ROUTING_RULE_THEN_API_MAPPING", &pUnit, nil, nil, kT, &elzRg)
+var smymi = s(&imymi, &mmymi, nil, kT, &emymi)
+var skpGh = f("Actions", &iJiXv, &mJiXv, &t271, kL, &ekpGh)
+var sKYOv = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &eKYOv)
+var sKN3K = f("Priority", &i7uEy, nil, &t273, ki, &eKN3K)
+var s9HR5 = f("RoutingRuleArn", &ic9eP, nil, &t274, ks, &e9HR5)
+var sycVy = f("RoutingRuleId", &itlYD, nil, &t275, ks, &eycVy)
+var sps6N = s(&ips6N, &mps6N, nil, kT, &eps6N)
+var sfw8T = f("InvokeApi", &iYjTO, &mYjTO, &t276, kT, &efw8T)
+var sYjTO = s(&iYjTO, &mYjTO, nil, kT, &eYjTO)
+var sCWuV = f("ApiId", &itlYD, nil, &t113, ks, &eCWuV)
+var sDrbw = f("Stage", &i543E, nil, &t130, ks, &eDrbw)
+var sNeMD = f("StripBasePath", &izBjx, nil, &t277, kz, &eNeMD)
+var sCMQA = s(&iCMQA, &mCMQA, nil, kT, &eCMQA)
+var sLKCk = f("MatchBasePaths", &ibDMU, &mbDMU, &t278, kT, &eLKCk)
+var snZKn = f("MatchHeaders", &i5wHx, &m5wHx, &t279, kT, &enZKn)
+var sbDMU = s(&ibDMU, &mbDMU, nil, kT, &ebDMU)
+var seaw2 = f("AnyOf", &iS38g, &mS38g, &t280, kL, &eeaw2)
+var s5wHx = s(&i5wHx, &m5wHx, nil, kT, &e5wHx)
+var sxySh = f("AnyOf", &i1ol4, &m1ol4, &t280, kL, &exySh)
+var s4xVT = s(&i4xVT, &m4xVT, nil, kT, &e4xVT)
+var sB0sj = f("Header", &iqGMt, nil, &t281, ks, &eB0sj)
+var s5YwF = f("ValueGlob", &iIKtV, nil, &t282, ks, &e5YwF)
+var s7uEy = s(&i7uEy, nil, nil, ki, &e7uEy)
+var srZoS = s(&irZoS, &mrZoS, nil, kT, &erZoS)
+var sj4k6 = f("ProductRestEndpointPageArns", &ikKNO, &mkKNO, &t283, kL, &ej4k6)
+var sRc7w = f("SectionName", &ioC68, nil, &t284, ks, &eRc7w)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &ioC68, nil, nil, ks, &eLJFp)
+var sANy8 = s(&iANy8, &mANy8, nil, ke, &eANy8)
+var svy6P = f("TLS_1_0", &pUnit, nil, nil, kT, &evy6P)
+var sRaEj = f("TLS_1_2", &pUnit, nil, nil, kT, &eRaEj)
+var sIKtV = s(&iIKtV, nil, nil, ks, &eIKtV)
+var sqGMt = s(&iqGMt, nil, nil, ks, &eqGMt)
+var swlS6 = s(&iwlS6, &mwlS6, nil, kT, &ewlS6)
+var sW69a = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &eW69a)
+var sJNDT = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eJNDT)
+var s6F8z = f("AutoDeploy", &izBjx, nil, &t286, kz, &e6F8z)
+var s8Zsd = f("ClientCertificateId", &itlYD, nil, &t287, ks, &e8Zsd)
+var skC7Q = f("CreatedDate", &iHB7o, nil, &t116, kt, &ekC7Q)
+var sga0U = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &ega0U)
+var sfiVu = f("DeploymentId", &itlYD, nil, &t161, ks, &efiVu)
+var s8ImE = f("Description", &iXZRi, nil, &t117, ks, &e8ImE)
+var s6Bid = f("LastDeploymentStatusMessage", &ioC68, nil, &t289, ks, &e6Bid)
+var s1oJI = f("LastUpdatedDate", &iHB7o, nil, &t290, kt, &e1oJI)
+var sddWw = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &eddWw)
+var s793G = f("StageName", &i543E, nil, &t292, ks, &e793G)
+var sooCJ = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &eooCJ)
+var sok3P = f("Tags", &ioKcR, &moKcR, &t125, kM, &eok3P)
+var sQxUK = s(&iQxUK, &mQxUK, nil, kM, &eQxUK)
+var suAZV = f("key", &ioC68, nil, nil, ks, &euAZV)
+var scFQM = f("value", &iygea, nil, nil, ks, &ecFQM)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var scMQE = f("AVAILABLE", &pUnit, nil, nil, kT, &ecMQE)
+var sXDQA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXDQA)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sGL9c = s(&iGL9c, &mGL9c, nil, kT, &eGL9c)
+var squfZ = f("Exception", &iQETB, nil, &t294, ks, &equfZ)
+var saw05 = f("Message", &iZam2, nil, &t106, ks, &eaw05)
+var sXZRi = s(&iXZRi, nil, nil, ks, &eXZRi)
+var sygea = s(&iygea, nil, nil, ks, &eygea)
+var sLmto = s(&iLmto, nil, nil, ks, &eLmto)
+var s7Z8O = s(&i7Z8O, nil, nil, ks, &e7Z8O)
+var s543E = s(&i543E, nil, nil, ks, &e543E)
+var sYAKx = s(&iYAKx, nil, nil, ks, &eYAKx)
+var skGFB = s(&ikGFB, nil, nil, ks, &ekGFB)
+var siCKm = s(&iiCKm, nil, nil, ks, &eiCKm)
+var s4jkk = s(&i4jkk, nil, nil, ks, &e4jkk)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &ioC68, nil, nil, ks, &exg2m)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &ioC68, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iYAKx, nil, nil, ks, &edVqP)
+var sgOcs = s(&igOcs, &mgOcs, nil, kM, &egOcs)
+var sFfOa = f("key", &ioC68, nil, nil, ks, &eFfOa)
+var s5c1C = f("value", &iLmto, nil, nil, ks, &e5c1C)
+var sYt1Y = s(&iYt1Y, &mYt1Y, nil, kT, &eYt1Y)
+var srDqH = f("ServerNameToVerify", &iiCKm, nil, &t295, ks, &erDqH)
+var sxIIy = s(&ixIIy, &mxIIy, nil, kT, &exIIy)
+var sZ3hc = f("ServerNameToVerify", &iiCKm, nil, &t295, ks, &eZ3hc)
+var srBxz = s(&irBxz, &mrBxz, &t296, kT, &erBxz)
+var slThh = f("LimitType", &ioC68, nil, &t297, ks, &elThh)
+var suCcj = f("Message", &ioC68, nil, &t106, ks, &euCcj)
+var sMp4h = s(&iMp4h, &mMp4h, nil, ke, &eMp4h)
+var s2e2T = f("ENABLED", &pUnit, nil, nil, kT, &e2e2T)
+var stOen = f("DISABLED", &pUnit, nil, nil, kT, &etOen)
+var sWP4A = s(&iWP4A, nil, nil, ks, &eWP4A)
+var swtpB = s(&iwtpB, &mwtpB, nil, kT, &ewtpB)
+var sVLFD = f("CreatedDate", &iHB7o, nil, &t116, kt, &eVLFD)
+var sZOxK = f("Name", &i543E, nil, &t122, ks, &eZOxK)
+var sK7FQ = f("SecurityGroupIds", &iUtfC, &mUtfC, &t298, kL, &eK7FQ)
+var scAl2 = f("SubnetIds", &ibXvG, &mbXvG, &t299, kL, &ecAl2)
+var sfBPj = f("Tags", &ioKcR, &moKcR, &t125, kM, &efBPj)
+var sotWp = f("VpcLinkId", &itlYD, nil, &t300, ks, &eotWp)
+var sKGr4 = f("VpcLinkStatus", &i49vj, &m49vj, &t301, ke, &eKGr4)
+var sR0lA = f("VpcLinkStatusMessage", &iXZRi, nil, &t302, ks, &eR0lA)
+var sLJR7 = f("VpcLinkVersion", &irTEt, &mrTEt, &t303, ke, &eLJR7)
+var s49vj = s(&i49vj, &m49vj, nil, ke, &e49vj)
+var sybtp = f("PENDING", &pUnit, nil, nil, kT, &eybtp)
+var sDmAo = f("AVAILABLE", &pUnit, nil, nil, kT, &eDmAo)
+var sz4J4 = f("DELETING", &pUnit, nil, nil, kT, &ez4J4)
+var sHUd2 = f("FAILED", &pUnit, nil, nil, kT, &eHUd2)
+var sCxPr = f("INACTIVE", &pUnit, nil, nil, kT, &eCxPr)
+var srTEt = s(&irTEt, &mrTEt, nil, ke, &erTEt)
+var scEli = f("V2", &pUnit, nil, nil, kT, &ecEli)
+var sciPc = s(&iciPc, &mciPc, nil, kT, &eciPc)
+var s6HD4 = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &e6HD4)
+var sCncz = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eCncz)
+var shTIZ = f("CredentialsArn", &ic9eP, nil, &t195, ks, &ehTIZ)
+var sNlDr = f("Description", &iXZRi, nil, &t117, ks, &eNlDr)
+var sv8MQ = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &ev8MQ)
+var s9Q7j = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &e9Q7j)
+var sdvTT = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &edvTT)
+var sTrFy = f("Name", &i543E, nil, &t122, ks, &eTrFy)
+var s6SZH = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &e6SZH)
+var sbv2b = f("RouteKey", &iqGMt, nil, &t260, ks, &ebv2b)
+var s2AM3 = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &e2AM3)
+var swyYZ = f("Tags", &ioKcR, &moKcR, &t125, kM, &ewyYZ)
+var sjRiK = f("Target", &iWP4A, nil, &t262, ks, &ejRiK)
+var sDmga = f("Version", &i4jkk, nil, &t126, ks, &eDmga)
+var slE7M = s(&ilE7M, &mlE7M, nil, kT, &elE7M)
+var svhXl = f("ApiId", &itlYD, nil, &t113, ks, &evhXl)
+var soM4a = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &eoM4a)
+var saUdL = f("DomainName", &ioC68, nil, &t304, ks, &eaUdL)
+var sZjE5 = f("Stage", &i543E, nil, &t130, ks, &eZjE5)
+var s4P9Z = s(&i4P9Z, &m4P9Z, nil, kT, &e4P9Z)
+var sUUIv = f("ApiId", &itlYD, nil, &t113, ks, &eUUIv)
+var s7UOJ = f("ApiMappingId", &itlYD, nil, &t128, ks, &e7UOJ)
+var saGAC = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &eaGAC)
+var sYTWZ = f("Stage", &i543E, nil, &t130, ks, &eYTWZ)
+var soqyW = s(&ioqyW, &moqyW, nil, kT, &eoqyW)
+var syZSZ = f("ApiEndpoint", &ioC68, nil, &t111, ks, &eyZSZ)
+var sdsbY = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &edsbY)
+var sFefa = f("ApiId", &itlYD, nil, &t113, ks, &eFefa)
+var sIfMH = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &eIfMH)
+var sHQ7r = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eHQ7r)
+var sF3dv = f("CreatedDate", &iHB7o, nil, &t116, kt, &eF3dv)
+var svwpN = f("Description", &iXZRi, nil, &t117, ks, &evwpN)
+var scudt = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &ecudt)
+var sSQq9 = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &eSQq9)
+var skAgW = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &ekAgW)
+var s0bMH = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &e0bMH)
+var savGE = f("Name", &i543E, nil, &t122, ks, &eavGE)
+var s8ar2 = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &e8ar2)
+var so8Nl = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &eo8Nl)
+var sXzP4 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eXzP4)
+var soDGn = f("Version", &i4jkk, nil, &t126, ks, &eoDGn)
+var syyAb = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &eyyAb)
+var sefFn = s(&iefFn, &mefFn, nil, kT, &eefFn)
+var s0JON = f("ApiId", &ioC68, nil, &t304, ks, &e0JON)
+var sdzFR = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &edzFR)
+var sSfSB = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &eSfSB)
+var sJZnu = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &eJZnu)
+var shDMV = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &ehDMV)
+var stSoe = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &etSoe)
+var sWGuB = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &eWGuB)
+var sVI8h = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &eVI8h)
+var seSpX = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eeSpX)
+var siiai = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &eiiai)
+var s0Xn5 = f("Name", &i543E, nil, &t122, ks, &e0Xn5)
+var sh8Ni = s(&ih8Ni, &mh8Ni, nil, kT, &eh8Ni)
+var sCv6K = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &eCv6K)
+var sNt2q = f("AuthorizerId", &itlYD, nil, &t134, ks, &eNt2q)
+var sV5xT = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &eV5xT)
+var sslTI = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &eslTI)
+var sF0VB = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &eF0VB)
+var slYYK = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &elYYK)
+var sf0ie = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &ef0ie)
+var s4TSo = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &e4TSo)
+var sZ8Cl = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eZ8Cl)
+var s6y8S = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &e6y8S)
+var seet0 = f("Name", &i543E, nil, &t122, ks, &eeet0)
+var syzqx = s(&iyzqx, &myzqx, nil, kT, &eyzqx)
+var sf8Wh = f("ApiId", &ioC68, nil, &t304, ks, &ef8Wh)
+var s8rhY = f("Description", &iXZRi, nil, &t117, ks, &e8rhY)
+var sokdR = f("StageName", &i543E, nil, &t292, ks, &eokdR)
+var s91e5 = s(&i91e5, &m91e5, nil, kT, &e91e5)
+var szib4 = f("AutoDeployed", &izBjx, nil, &t160, kz, &ezib4)
+var si7b0 = f("CreatedDate", &iHB7o, nil, &t116, kt, &ei7b0)
+var sLuqL = f("DeploymentId", &itlYD, nil, &t161, ks, &eLuqL)
+var sZaOM = f("DeploymentStatus", &iPj2I, &mPj2I, &t162, ke, &eZaOM)
+var s2O8k = f("DeploymentStatusMessage", &ioC68, nil, &t163, ks, &e2O8k)
+var sMWoC = f("Description", &iXZRi, nil, &t117, ks, &eMWoC)
+var sl5wM = s(&il5wM, &ml5wM, nil, kT, &el5wM)
+var sPH10 = f("DomainName", &iiCKm, nil, &t110, ks, &ePH10)
+var sLw5Z = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &eLw5Z)
+var sNjKW = f("MutualTlsAuthentication", &iUk4Q, &mUk4Q, &t174, kT, &eNjKW)
+var s8WiD = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &e8WiD)
+var sC5A1 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eC5A1)
+var sVfTj = s(&iVfTj, &mVfTj, nil, kT, &eVfTj)
+var sOw9K = f("ApiMappingSelectionExpression", &iIKtV, nil, &t171, ks, &eOw9K)
+var sRGwk = f("DomainName", &iiCKm, nil, &t110, ks, &eRGwk)
+var s01R6 = f("DomainNameArn", &ic9eP, nil, &t172, ks, &e01R6)
+var sHGZ4 = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &eHGZ4)
+var soO4h = f("MutualTlsAuthentication", &iA1hl, &mA1hl, &t174, kT, &eoO4h)
+var sc0Q4 = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &ec0Q4)
+var sZmtt = f("Tags", &ioKcR, &moKcR, &t125, kM, &eZmtt)
+var sV1dz = s(&iV1dz, &mV1dz, nil, kT, &eV1dz)
+var sr4CV = f("ApiId", &ioC68, nil, &t304, ks, &er4CV)
+var sFRRx = f("ConnectionId", &i7Z8O, nil, &t192, ks, &eFRRx)
+var siFq7 = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &eiFq7)
+var sRpel = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &eRpel)
+var shfl9 = f("CredentialsArn", &ic9eP, nil, &t195, ks, &ehfl9)
+var szZNt = f("Description", &iXZRi, nil, &t117, ks, &ezZNt)
+var sFeAa = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &eFeAa)
+var sLaLd = f("IntegrationSubtype", &i543E, nil, &t199, ks, &eLaLd)
+var sGXkn = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &eGXkn)
+var suhis = f("IntegrationUri", &iWP4A, nil, &t201, ks, &euhis)
+var sr2qH = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &er2qH)
+var sKL5n = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &eKL5n)
+var s1zUg = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &e1zUg)
+var s0H3j = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &e0H3j)
+var snkIF = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &enkIF)
+var sMcnl = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eMcnl)
+var sM4ag = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &eM4ag)
+var sDRwx = f("TlsConfig", &ixIIy, &mxIIy, &t209, kT, &eDRwx)
+var siW6l = s(&iiW6l, &miW6l, nil, kT, &eiW6l)
+var sgDyK = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &egDyK)
+var s7oKx = f("ConnectionId", &i7Z8O, nil, &t192, ks, &e7oKx)
+var s5ZAH = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &e5ZAH)
+var smRFg = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &emRFg)
+var sDPjm = f("CredentialsArn", &ic9eP, nil, &t195, ks, &eDPjm)
+var skqzW = f("Description", &iXZRi, nil, &t117, ks, &ekqzW)
+var sUyyN = f("IntegrationId", &itlYD, nil, &t196, ks, &eUyyN)
+var sLcjD = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &eLcjD)
+var sIu3h = f("IntegrationResponseSelectionExpression", &iIKtV, nil, &t198, ks, &eIu3h)
+var sPhLM = f("IntegrationSubtype", &i543E, nil, &t199, ks, &ePhLM)
+var sIk8N = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &eIk8N)
+var sHIe6 = f("IntegrationUri", &iWP4A, nil, &t201, ks, &eHIe6)
+var sSaVs = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &eSaVs)
+var satKR = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &eatKR)
+var sNWsI = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &eNWsI)
+var smwgj = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &emwgj)
+var sSFSo = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &eSFSo)
+var sVgv5 = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eVgv5)
+var smD5t = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &emD5t)
+var s007h = f("TlsConfig", &iYt1Y, &mYt1Y, &t209, kT, &e007h)
+var sURcZ = s(&iURcZ, &mURcZ, nil, kT, &eURcZ)
+var spd6d = f("ApiId", &ioC68, nil, &t304, ks, &epd6d)
+var szr0k = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &ezr0k)
+var s1UfN = f("IntegrationId", &ioC68, nil, &t304, ks, &e1UfN)
+var sCl2Z = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &eCl2Z)
+var sz4AN = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &ez4AN)
+var s5ePK = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &e5ePK)
+var sW0JA = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eW0JA)
+var sfrRw = s(&ifrRw, &mfrRw, nil, kT, &efrRw)
+var sTFIG = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &eTFIG)
+var sQqsG = f("IntegrationResponseId", &itlYD, nil, &t210, ks, &eQqsG)
+var sbVZz = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &ebVZz)
+var syMXI = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &eyMXI)
+var sn8tM = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &en8tM)
+var sukWd = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eukWd)
+var swMMi = s(&iwMMi, &mwMMi, nil, kT, &ewMMi)
+var sxx7y = f("ApiId", &ioC68, nil, &t304, ks, &exx7y)
+var shSMv = f("ContentType", &ikGFB, nil, &t215, ks, &ehSMv)
+var sdkCe = f("Description", &iXZRi, nil, &t117, ks, &edkCe)
+var sGp2o = f("Name", &i543E, nil, &t122, ks, &eGp2o)
+var sUQnY = f("Schema", &iLmto, nil, &t217, ks, &eUQnY)
+var sx7Xx = s(&ix7Xx, &mx7Xx, nil, kT, &ex7Xx)
+var sdnE4 = f("ContentType", &ikGFB, nil, &t215, ks, &ednE4)
+var s2WLU = f("Description", &iXZRi, nil, &t117, ks, &e2WLU)
+var s55Km = f("ModelId", &itlYD, nil, &t216, ks, &e55Km)
+var sB4Vr = f("Name", &i543E, nil, &t122, ks, &eB4Vr)
+var sSqE4 = f("Schema", &iLmto, nil, &t217, ks, &eSqE4)
+var sMZv8 = s(&iMZv8, &mMZv8, nil, kT, &eMZv8)
+var s6ebP = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &e6ebP)
+var s0O4p = f("EndpointConfiguration", &iXkwa, &mXkwa, &t230, kT, &e0O4p)
+var sUgft = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &eUgft)
+var svWDT = f("LogoUri", &iZS51, nil, &t305, ks, &evWDT)
+var smlD7 = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &emlD7)
+var sFMXZ = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &eFMXZ)
+var sQnu3 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eQnu3)
+var sfQzy = s(&ifQzy, &mfQzy, nil, kT, &efQzy)
+var sOxtD = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &eOxtD)
+var sgkr5 = f("EndpointConfiguration", &ivasm, &mvasm, &t230, kT, &egkr5)
+var s8Gq1 = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &e8Gq1)
+var sqb7j = f("LastModified", &iHB7o, nil, &t226, kt, &eqb7j)
+var sgU9n = f("LastPublished", &iHB7o, nil, &t232, kt, &egU9n)
+var sGC5m = f("LastPublishedDescription", &i8Ekg, nil, &t233, ks, &eGC5m)
+var svRUq = f("PortalArn", &i8uKa, nil, &t234, ks, &evRUq)
+var sQPLX = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &eQPLX)
+var sg2Dq = f("PortalId", &iK4UE, nil, &t236, ks, &eg2Dq)
+var s4NCb = f("PublishStatus", &iURui, &mURui, &t238, ke, &e4NCb)
+var sag5u = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &eag5u)
+var svajq = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &evajq)
+var sprXB = f("Tags", &ioKcR, &moKcR, &t125, kM, &eprXB)
+var shKyq = s(&ihKyq, &mhKyq, nil, kT, &ehKyq)
+var sebtt = f("Description", &i8Ekg, nil, &t117, ks, &eebtt)
+var sF9RW = f("DisplayName", &ib6cD, nil, &t224, ks, &eF9RW)
+var syjld = f("Tags", &ioKcR, &moKcR, &t125, kM, &eyjld)
+var sRKrn = s(&iRKrn, &mRKrn, nil, kT, &eRKrn)
+var saGlj = f("Description", &i8Ekg, nil, &t117, ks, &eaGlj)
+var s3LcG = f("DisplayName", &ib6cD, nil, &t224, ks, &e3LcG)
+var sIgHo = f("DisplayOrder", &i621C, &m621C, &t306, kT, &eIgHo)
+var s8Cpu = f("LastModified", &iHB7o, nil, &t226, kt, &e8Cpu)
+var s69pY = f("PortalProductArn", &i8uKa, nil, &t227, ks, &e69pY)
+var saVcE = f("PortalProductId", &iK4UE, nil, &t228, ks, &eaVcE)
+var s79bz = f("Tags", &ioKcR, &moKcR, &t125, kM, &e79bz)
+var sDm1y = s(&iDm1y, &mDm1y, nil, kT, &eDm1y)
+var sfstL = f("DisplayContent", &iMCkO, &mMCkO, &t307, kT, &efstL)
+var s7dFy = f("PortalProductId", &ioC68, nil, &t304, ks, &e7dFy)
+var sf3C2 = s(&if3C2, &mf3C2, nil, kT, &ef3C2)
+var s3zf7 = f("DisplayContent", &iMCkO, &mMCkO, &t307, kT, &e3zf7)
+var snsy9 = f("LastModified", &iHB7o, nil, &t226, kt, &ensy9)
+var sg6z5 = f("ProductPageArn", &i8uKa, nil, &t246, ks, &eg6z5)
+var soHVd = f("ProductPageId", &iK4UE, nil, &t247, ks, &eoHVd)
+var sZ11c = s(&iZ11c, &mZ11c, nil, kT, &eZ11c)
+var sCLz2 = f("DisplayContent", &iH7nr, &mH7nr, &t307, kT, &eCLz2)
+var slFSf = f("PortalProductId", &ioC68, nil, &t304, ks, &elFSf)
+var sqhWC = f("RestEndpointIdentifier", &iA5xa, &mA5xa, &t250, kT, &eqhWC)
+var s44ue = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &e44ue)
+var s5oOE = s(&i5oOE, &m5oOE, nil, kT, &e5oOE)
+var scw8D = f("DisplayContent", &iorF8, &morF8, &t307, kT, &ecw8D)
+var sNErK = f("LastModified", &iHB7o, nil, &t226, kt, &eNErK)
+var soEEr = f("ProductRestEndpointPageArn", &i8uKa, nil, &t248, ks, &eoEEr)
+var sH2u7 = f("ProductRestEndpointPageId", &iK4UE, nil, &t249, ks, &eH2u7)
+var sSTPB = f("RestEndpointIdentifier", &iA5xa, &mA5xa, &t250, kT, &eSTPB)
+var scd48 = f("Status", &ic8Ol, &mc8Ol, &t251, ke, &ecd48)
+var s8NY7 = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &e8NY7)
+var sEOAb = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &eEOAb)
+var svJmY = s(&ivJmY, &mvJmY, nil, kT, &evJmY)
+var sHC77 = f("ApiId", &ioC68, nil, &t304, ks, &eHC77)
+var sygHk = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &eygHk)
+var ssaTA = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &esaTA)
+var s9x1u = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &e9x1u)
+var sI3Y0 = f("AuthorizerId", &itlYD, nil, &t134, ks, &eI3Y0)
+var shC5o = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ehC5o)
+var sI3Kg = f("OperationName", &i4jkk, nil, &t167, ks, &eI3Kg)
+var sbSl7 = f("RequestModels", &iq61P, &mq61P, &t258, kM, &ebSl7)
+var sTXGq = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &eTXGq)
+var s6hzS = f("RouteKey", &iqGMt, nil, &t260, ks, &e6hzS)
+var s1qkp = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &e1qkp)
+var s6UVA = f("Target", &i543E, nil, &t262, ks, &e6UVA)
+var sEO80 = s(&iEO80, &mEO80, nil, kT, &eEO80)
+var sUhR9 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eUhR9)
+var sbBYY = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &ebBYY)
+var sh5Sf = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &eh5Sf)
+var sDoik = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &eDoik)
+var s2zAZ = f("AuthorizerId", &itlYD, nil, &t134, ks, &e2zAZ)
+var sPgEc = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ePgEc)
+var s5VtF = f("OperationName", &i4jkk, nil, &t167, ks, &e5VtF)
+var s7Uco = f("RequestModels", &iq61P, &mq61P, &t258, kM, &e7Uco)
+var sE96I = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &eE96I)
+var sf3rv = f("RouteId", &itlYD, nil, &t259, ks, &ef3rv)
+var sm7ke = f("RouteKey", &iqGMt, nil, &t260, ks, &em7ke)
+var sJOy7 = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &eJOy7)
+var sflle = f("Target", &i543E, nil, &t262, ks, &eflle)
+var sMXGZ = s(&iMXGZ, &mMXGZ, nil, kT, &eMXGZ)
+var sT0tY = f("ApiId", &ioC68, nil, &t304, ks, &eT0tY)
+var sXM9x = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &eXM9x)
+var sV3cA = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &eV3cA)
+var sopI5 = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &eopI5)
+var st9jF = f("RouteId", &ioC68, nil, &t304, ks, &et9jF)
+var sDcLa = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &eDcLa)
+var sdbMw = s(&idbMw, &mdbMw, nil, kT, &edbMw)
+var sTD10 = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &eTD10)
+var snr4S = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &enr4S)
+var sRLCC = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &eRLCC)
+var sfMgS = f("RouteResponseId", &itlYD, nil, &t264, ks, &efMgS)
+var svnAN = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &evnAN)
+var sL10J = s(&iL10J, &mL10J, nil, kT, &eL10J)
+var s3mwV = f("Actions", &iJiXv, &mJiXv, &t271, kL, &e3mwV)
+var sUfVJ = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &eUfVJ)
+var sL8aN = f("DomainName", &ioC68, nil, &t304, ks, &eL8aN)
+var sNwWF = f("DomainNameId", &ioC68, nil, &t308, ks, &eNwWF)
+var sOI3R = f("Priority", &i7uEy, nil, &t273, ki, &eOI3R)
+var sIs0C = s(&iIs0C, &mIs0C, nil, kT, &eIs0C)
+var sD3TD = f("Actions", &iJiXv, &mJiXv, &t271, kL, &eD3TD)
+var sYS8N = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &eYS8N)
+var sbbGh = f("Priority", &i7uEy, nil, &t273, ki, &ebbGh)
+var svoeB = f("RoutingRuleArn", &ic9eP, nil, &t274, ks, &evoeB)
+var sfUhl = f("RoutingRuleId", &itlYD, nil, &t275, ks, &efUhl)
+var savZA = s(&iavZA, &mavZA, nil, kT, &eavZA)
+var sHQ4f = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &eHQ4f)
+var sNEVO = f("ApiId", &ioC68, nil, &t304, ks, &eNEVO)
+var sHEaj = f("AutoDeploy", &izBjx, nil, &t286, kz, &eHEaj)
+var shOMn = f("ClientCertificateId", &itlYD, nil, &t287, ks, &ehOMn)
+var suRCU = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &euRCU)
+var sJCrC = f("DeploymentId", &itlYD, nil, &t161, ks, &eJCrC)
+var slnpr = f("Description", &iXZRi, nil, &t117, ks, &elnpr)
+var sbDmb = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &ebDmb)
+var sSSgO = f("StageName", &i543E, nil, &t292, ks, &eSSgO)
+var sshZk = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &eshZk)
+var s0oH0 = f("Tags", &ioKcR, &moKcR, &t125, kM, &e0oH0)
+var sZxmk = s(&iZxmk, &mZxmk, nil, kT, &eZxmk)
+var sTRBJ = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &eTRBJ)
+var sCg3Q = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eCg3Q)
+var sw9PM = f("AutoDeploy", &izBjx, nil, &t286, kz, &ew9PM)
+var sC9SG = f("ClientCertificateId", &itlYD, nil, &t287, ks, &eC9SG)
+var sWDE1 = f("CreatedDate", &iHB7o, nil, &t116, kt, &eWDE1)
+var sR617 = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &eR617)
+var s5M6i = f("DeploymentId", &itlYD, nil, &t161, ks, &e5M6i)
+var sWjpl = f("Description", &iXZRi, nil, &t117, ks, &eWjpl)
+var sFlwD = f("LastDeploymentStatusMessage", &ioC68, nil, &t289, ks, &eFlwD)
+var ssUWI = f("LastUpdatedDate", &iHB7o, nil, &t290, kt, &esUWI)
+var sQMTk = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &eQMTk)
+var s5i9W = f("StageName", &i543E, nil, &t292, ks, &e5i9W)
+var sro38 = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &ero38)
+var s2JDX = f("Tags", &ioKcR, &moKcR, &t125, kM, &e2JDX)
+var shuAt = s(&ihuAt, &mhuAt, nil, kT, &ehuAt)
+var su2nY = f("Name", &i543E, nil, &t122, ks, &eu2nY)
+var s99jM = f("SecurityGroupIds", &iUtfC, &mUtfC, &t298, kL, &e99jM)
+var sVp1l = f("SubnetIds", &ibXvG, &mbXvG, &t299, kL, &eVp1l)
+var s4Ug3 = f("Tags", &ioKcR, &moKcR, &t125, kM, &e4Ug3)
+var sHEDO = s(&iHEDO, &mHEDO, nil, kT, &eHEDO)
+var sJ92L = f("CreatedDate", &iHB7o, nil, &t116, kt, &eJ92L)
+var sNG6p = f("Name", &i543E, nil, &t122, ks, &eNG6p)
+var sBmyt = f("SecurityGroupIds", &iUtfC, &mUtfC, &t298, kL, &eBmyt)
+var shOO8 = f("SubnetIds", &ibXvG, &mbXvG, &t299, kL, &ehOO8)
+var sXVuJ = f("Tags", &ioKcR, &moKcR, &t125, kM, &eXVuJ)
+var sf6VX = f("VpcLinkId", &itlYD, nil, &t300, ks, &ef6VX)
+var shg2m = f("VpcLinkStatus", &i49vj, &m49vj, &t301, ke, &ehg2m)
+var syp1G = f("VpcLinkStatusMessage", &iXZRi, nil, &t302, ks, &eyp1G)
+var sUajQ = f("VpcLinkVersion", &irTEt, &mrTEt, &t303, ke, &eUajQ)
+var s7qyL = s(&i7qyL, &m7qyL, nil, kT, &e7qyL)
+var skFgd = f("ApiId", &ioC68, nil, &t304, ks, &ekFgd)
+var sE7br = f("StageName", &ioC68, nil, &t304, ks, &eE7br)
+var sO9fz = s(&iO9fz, &mO9fz, nil, kT, &eO9fz)
+var srfAn = f("ApiId", &ioC68, nil, &t304, ks, &erfAn)
+var spm9U = s(&ipm9U, &mpm9U, nil, kT, &epm9U)
+var sR64P = f("ApiMappingId", &ioC68, nil, &t304, ks, &eR64P)
+var s1R6n = f("DomainName", &ioC68, nil, &t304, ks, &e1R6n)
+var sIEfU = s(&iIEfU, &mIEfU, nil, kT, &eIEfU)
+var sfB3J = f("ApiId", &ioC68, nil, &t304, ks, &efB3J)
+var s7f8S = f("AuthorizerId", &ioC68, nil, &t304, ks, &e7f8S)
+var s1TA0 = s(&i1TA0, &m1TA0, nil, kT, &e1TA0)
+var sqQk2 = f("ApiId", &ioC68, nil, &t304, ks, &eqQk2)
+var svXbj = s(&ivXbj, &mvXbj, nil, kT, &evXbj)
+var sNTMY = f("ApiId", &ioC68, nil, &t304, ks, &eNTMY)
+var sStHb = f("DeploymentId", &ioC68, nil, &t304, ks, &eStHb)
+var sEx1I = s(&iEx1I, &mEx1I, nil, kT, &eEx1I)
+var se1OT = f("DomainName", &ioC68, nil, &t304, ks, &ee1OT)
+var sj8Ij = s(&ij8Ij, &mj8Ij, nil, kT, &ej8Ij)
+var sqb2Q = f("ApiId", &ioC68, nil, &t304, ks, &eqb2Q)
+var sIKY4 = f("IntegrationId", &ioC68, nil, &t304, ks, &eIKY4)
+var sj6m0 = s(&ij6m0, &mj6m0, nil, kT, &ej6m0)
+var srT6y = f("ApiId", &ioC68, nil, &t304, ks, &erT6y)
+var sdGZy = f("IntegrationId", &ioC68, nil, &t304, ks, &edGZy)
+var sYJ1O = f("IntegrationResponseId", &ioC68, nil, &t304, ks, &eYJ1O)
+var sGeyo = s(&iGeyo, &mGeyo, nil, kT, &eGeyo)
+var sLWfr = f("ApiId", &ioC68, nil, &t304, ks, &eLWfr)
+var sSuYQ = f("ModelId", &ioC68, nil, &t304, ks, &eSuYQ)
+var sHh7w = s(&iHh7w, &mHh7w, nil, kT, &eHh7w)
+var s6YZy = f("PortalId", &ioC68, nil, &t304, ks, &e6YZy)
+var sNL9y = s(&iNL9y, &mNL9y, nil, kT, &eNL9y)
+var soWwB = f("PortalProductId", &ioC68, nil, &t304, ks, &eoWwB)
+var si5Kj = s(&ii5Kj, &mi5Kj, nil, kT, &ei5Kj)
+var siqUx = f("PortalProductId", &ioC68, nil, &t304, ks, &eiqUx)
+var sPRGP = s(&iPRGP, &mPRGP, nil, kT, &ePRGP)
+var s8Q7W = f("PortalProductId", &ioC68, nil, &t304, ks, &e8Q7W)
+var sOTvg = f("ProductPageId", &ioC68, nil, &t304, ks, &eOTvg)
+var sGuvD = s(&iGuvD, &mGuvD, nil, kT, &eGuvD)
+var svOBI = f("PortalProductId", &ioC68, nil, &t304, ks, &evOBI)
+var sbegm = f("ProductRestEndpointPageId", &ioC68, nil, &t304, ks, &ebegm)
+var sSHhr = s(&iSHhr, &mSHhr, nil, kT, &eSHhr)
+var svCJD = f("ApiId", &ioC68, nil, &t304, ks, &evCJD)
+var sx2cz = f("RouteId", &ioC68, nil, &t304, ks, &ex2cz)
+var s0qXM = s(&i0qXM, &m0qXM, nil, kT, &e0qXM)
+var s9i6Z = f("ApiId", &ioC68, nil, &t304, ks, &e9i6Z)
+var sQiFz = f("RequestParameterKey", &ioC68, nil, &t304, ks, &eQiFz)
+var suyNX = f("RouteId", &ioC68, nil, &t304, ks, &euyNX)
+var soLuU = s(&ioLuU, &moLuU, nil, kT, &eoLuU)
+var sWQf1 = f("ApiId", &ioC68, nil, &t304, ks, &eWQf1)
+var sU5QH = f("RouteId", &ioC68, nil, &t304, ks, &eU5QH)
+var sdkYg = f("RouteResponseId", &ioC68, nil, &t304, ks, &edkYg)
+var sP317 = s(&iP317, &mP317, nil, kT, &eP317)
+var sIop6 = f("ApiId", &ioC68, nil, &t304, ks, &eIop6)
+var sjAvn = f("RouteKey", &ioC68, nil, &t304, ks, &ejAvn)
+var sAG5D = f("StageName", &ioC68, nil, &t304, ks, &eAG5D)
+var s6W37 = s(&i6W37, &m6W37, nil, kT, &e6W37)
+var s6S2I = f("DomainName", &ioC68, nil, &t304, ks, &e6S2I)
+var se23K = f("DomainNameId", &ioC68, nil, &t308, ks, &ee23K)
+var sArQ8 = f("RoutingRuleId", &ioC68, nil, &t304, ks, &eArQ8)
+var sZdmA = s(&iZdmA, &mZdmA, nil, kT, &eZdmA)
+var s830W = f("ApiId", &ioC68, nil, &t304, ks, &e830W)
+var sRVb1 = f("StageName", &ioC68, nil, &t304, ks, &eRVb1)
+var sllhb = s(&illhb, &mllhb, nil, kT, &ellhb)
+var sMbpL = f("VpcLinkId", &ioC68, nil, &t304, ks, &eMbpL)
+var sBsho = s(&iBsho, nil, nil, kT, &eBsho)
+var ssobq = s(&isobq, &msobq, nil, kT, &esobq)
+var suFCP = f("PortalId", &ioC68, nil, &t304, ks, &euFCP)
+var sEOzf = s(&iEOzf, &mEOzf, nil, kT, &eEOzf)
+var sI8B6 = f("ApiId", &ioC68, nil, &t304, ks, &eI8B6)
+var sYFAK = f("ExportVersion", &ioC68, nil, &t309, ks, &eYFAK)
+var sYCzk = f("IncludeExtensions", &izBjx, nil, &t310, kz, &eYCzk)
+var sr13O = f("OutputType", &ioC68, nil, &t311, ks, &er13O)
+var sTevq = f("Specification", &ioC68, nil, &t304, ks, &eTevq)
+var spD11 = f("StageName", &ioC68, nil, &t312, ks, &epD11)
+var sBNWY = s(&iBNWY, &mBNWY, nil, kT, &eBNWY)
+var sg9ue = f("body", &i6lzv, nil, &t313, kb, &eg9ue)
+var sHul6 = s(&iHul6, &mHul6, nil, kT, &eHul6)
+var sMl0l = f("ApiId", &ioC68, nil, &t304, ks, &eMl0l)
+var s0kxV = s(&i0kxV, &m0kxV, nil, kT, &e0kxV)
+var sB4kb = f("ApiMappingId", &ioC68, nil, &t304, ks, &eB4kb)
+var slgWm = f("DomainName", &ioC68, nil, &t304, ks, &elgWm)
+var s8uir = s(&i8uir, &m8uir, nil, kT, &e8uir)
+var s2Dns = f("ApiId", &itlYD, nil, &t113, ks, &e2Dns)
+var si9Oj = f("ApiMappingId", &itlYD, nil, &t128, ks, &ei9Oj)
+var si0th = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &ei0th)
+var sRxCL = f("Stage", &i543E, nil, &t130, ks, &eRxCL)
+var syEQh = s(&iyEQh, &myEQh, nil, kT, &eyEQh)
+var sqYmz = f("DomainName", &ioC68, nil, &t304, ks, &eqYmz)
+var sCKB0 = f("MaxResults", &ioC68, nil, &t314, ks, &eCKB0)
+var sVXBM = f("NextToken", &ioC68, nil, &t315, ks, &eVXBM)
+var s2usx = s(&i2usx, &m2usx, nil, kT, &e2usx)
+var sKFMG = f("Items", &iLgK6, &mLgK6, &t316, kL, &eKFMG)
+var sv7tE = f("NextToken", &iEW8R, nil, &t317, ks, &ev7tE)
+var srFs2 = s(&irFs2, &mrFs2, nil, kT, &erFs2)
+var sg8fT = f("ApiEndpoint", &ioC68, nil, &t111, ks, &eg8fT)
+var sDE70 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eDE70)
+var sBB2b = f("ApiId", &itlYD, nil, &t113, ks, &eBB2b)
+var sbAwL = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &ebAwL)
+var sfZGb = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &efZGb)
+var sskQy = f("CreatedDate", &iHB7o, nil, &t116, kt, &eskQy)
+var s0arE = f("Description", &iXZRi, nil, &t117, ks, &e0arE)
+var s378R = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &e378R)
+var sXppk = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &eXppk)
+var sldvd = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &eldvd)
+var s4pzR = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &e4pzR)
+var sGuBE = f("Name", &i543E, nil, &t122, ks, &eGuBE)
+var sYz6O = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &eYz6O)
+var sXoQV = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &eXoQV)
+var sq3u9 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eq3u9)
+var saoQ6 = f("Version", &i4jkk, nil, &t126, ks, &eaoQ6)
+var sXNLA = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &eXNLA)
+var sGP4Q = s(&iGP4Q, &mGP4Q, nil, kT, &eGP4Q)
+var sktxP = f("MaxResults", &ioC68, nil, &t314, ks, &ektxP)
+var saUtR = f("NextToken", &ioC68, nil, &t315, ks, &eaUtR)
+var s02Az = s(&i02Az, &m02Az, nil, kT, &e02Az)
+var sty7d = f("Items", &iqvS6, &mqvS6, &t316, kL, &ety7d)
+var sCefw = f("NextToken", &iEW8R, nil, &t317, ks, &eCefw)
+var szOrJ = s(&izOrJ, &mzOrJ, nil, kT, &ezOrJ)
+var sH0aP = f("ApiId", &ioC68, nil, &t304, ks, &eH0aP)
+var sqmem = f("AuthorizerId", &ioC68, nil, &t304, ks, &eqmem)
+var soK9I = s(&ioK9I, &moK9I, nil, kT, &eoK9I)
+var s1wTP = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &e1wTP)
+var sjeVr = f("AuthorizerId", &itlYD, nil, &t134, ks, &ejeVr)
+var swwB0 = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &ewwB0)
+var syVyr = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &eyVyr)
+var sc4xs = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &ec4xs)
+var s22X4 = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &e22X4)
+var st7Pc = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &et7Pc)
+var srjJM = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &erjJM)
+var sUpOf = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eUpOf)
+var s863u = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &e863u)
+var sGUhd = f("Name", &i543E, nil, &t122, ks, &eGUhd)
+var sJzuk = s(&iJzuk, &mJzuk, nil, kT, &eJzuk)
+var seB8S = f("ApiId", &ioC68, nil, &t304, ks, &eeB8S)
+var surjf = f("MaxResults", &ioC68, nil, &t314, ks, &eurjf)
+var skAVA = f("NextToken", &ioC68, nil, &t315, ks, &ekAVA)
+var sfRxD = s(&ifRxD, &mfRxD, nil, kT, &efRxD)
+var sOlFn = f("Items", &iGgn8, &mGgn8, &t316, kL, &eOlFn)
+var sWz8u = f("NextToken", &iEW8R, nil, &t317, ks, &eWz8u)
+var sdSZ5 = s(&idSZ5, &mdSZ5, nil, kT, &edSZ5)
+var sQlT3 = f("ApiId", &ioC68, nil, &t304, ks, &eQlT3)
+var sWWGY = f("DeploymentId", &ioC68, nil, &t304, ks, &eWWGY)
+var sDJwN = s(&iDJwN, &mDJwN, nil, kT, &eDJwN)
+var srCYj = f("AutoDeployed", &izBjx, nil, &t160, kz, &erCYj)
+var sWRsR = f("CreatedDate", &iHB7o, nil, &t116, kt, &eWRsR)
+var szbIa = f("DeploymentId", &itlYD, nil, &t161, ks, &ezbIa)
+var sIWSB = f("DeploymentStatus", &iPj2I, &mPj2I, &t162, ke, &eIWSB)
+var sfWAP = f("DeploymentStatusMessage", &ioC68, nil, &t163, ks, &efWAP)
+var sFAXt = f("Description", &iXZRi, nil, &t117, ks, &eFAXt)
+var sVpQg = s(&iVpQg, &mVpQg, nil, kT, &eVpQg)
+var sEvlR = f("ApiId", &ioC68, nil, &t304, ks, &eEvlR)
+var srxiG = f("MaxResults", &ioC68, nil, &t314, ks, &erxiG)
+var sc8jc = f("NextToken", &ioC68, nil, &t315, ks, &ec8jc)
+var sARZG = s(&iARZG, &mARZG, nil, kT, &eARZG)
+var scwZi = f("Items", &iD2Hb, &mD2Hb, &t316, kL, &ecwZi)
+var sGwgs = f("NextToken", &iEW8R, nil, &t317, ks, &eGwgs)
+var sfXiX = s(&ifXiX, &mfXiX, nil, kT, &efXiX)
+var siimD = f("DomainName", &ioC68, nil, &t304, ks, &eiimD)
+var sZbAI = s(&iZbAI, &mZbAI, nil, kT, &eZbAI)
+var s48B0 = f("ApiMappingSelectionExpression", &iIKtV, nil, &t171, ks, &e48B0)
+var sVpks = f("DomainName", &iiCKm, nil, &t110, ks, &eVpks)
+var ss6vi = f("DomainNameArn", &ic9eP, nil, &t172, ks, &es6vi)
+var swGvU = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &ewGvU)
+var sheg7 = f("MutualTlsAuthentication", &iA1hl, &mA1hl, &t174, kT, &eheg7)
+var s3q3m = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &e3q3m)
+var spoM1 = f("Tags", &ioKcR, &moKcR, &t125, kM, &epoM1)
+var smQ7Q = s(&imQ7Q, &mmQ7Q, nil, kT, &emQ7Q)
+var sD0Bg = f("MaxResults", &ioC68, nil, &t314, ks, &eD0Bg)
+var shfFH = f("NextToken", &ioC68, nil, &t315, ks, &ehfFH)
+var sskmW = s(&iskmW, &mskmW, nil, kT, &eskmW)
+var sSWQf = f("Items", &iF8s5, &mF8s5, &t316, kL, &eSWQf)
+var smCK3 = f("NextToken", &iEW8R, nil, &t317, ks, &emCK3)
+var snzNx = s(&inzNx, &mnzNx, nil, kT, &enzNx)
+var sddIV = f("ApiId", &ioC68, nil, &t304, ks, &eddIV)
+var sECOb = f("IntegrationId", &ioC68, nil, &t304, ks, &eECOb)
+var s1UAG = s(&i1UAG, &m1UAG, nil, kT, &e1UAG)
+var sbjWI = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &ebjWI)
+var sXVQm = f("ConnectionId", &i7Z8O, nil, &t192, ks, &eXVQm)
+var s5niC = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &e5niC)
+var sHWEK = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &eHWEK)
+var sq6Vt = f("CredentialsArn", &ic9eP, nil, &t195, ks, &eq6Vt)
+var slewB = f("Description", &iXZRi, nil, &t117, ks, &elewB)
+var sFXJH = f("IntegrationId", &itlYD, nil, &t196, ks, &eFXJH)
+var snRTd = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &enRTd)
+var sA6HS = f("IntegrationResponseSelectionExpression", &iIKtV, nil, &t198, ks, &eA6HS)
+var s10Om = f("IntegrationSubtype", &i543E, nil, &t199, ks, &e10Om)
+var ssPZT = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &esPZT)
+var sTskT = f("IntegrationUri", &iWP4A, nil, &t201, ks, &eTskT)
+var s8LQ5 = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &e8LQ5)
+var sP4Kq = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &eP4Kq)
+var sfFfw = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &efFfw)
+var sxz3n = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &exz3n)
+var sULm1 = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &eULm1)
+var sUIOt = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eUIOt)
+var sksrm = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &eksrm)
+var sgDty = f("TlsConfig", &iYt1Y, &mYt1Y, &t209, kT, &egDty)
+var ssPRy = s(&isPRy, &msPRy, nil, kT, &esPRy)
+var sxGGn = f("ApiId", &ioC68, nil, &t304, ks, &exGGn)
+var sYgu0 = f("IntegrationId", &ioC68, nil, &t304, ks, &eYgu0)
+var sAsRj = f("IntegrationResponseId", &ioC68, nil, &t304, ks, &eAsRj)
+var snVUy = s(&inVUy, &mnVUy, nil, kT, &enVUy)
+var sric7 = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &eric7)
+var soS5a = f("IntegrationResponseId", &itlYD, nil, &t210, ks, &eoS5a)
+var swuDY = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &ewuDY)
+var s28Vl = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &e28Vl)
+var sSHmE = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &eSHmE)
+var smJrU = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &emJrU)
+var sJ0ER = s(&iJ0ER, &mJ0ER, nil, kT, &eJ0ER)
+var sc0AX = f("ApiId", &ioC68, nil, &t304, ks, &ec0AX)
+var suF4x = f("IntegrationId", &ioC68, nil, &t304, ks, &euF4x)
+var sWlm7 = f("MaxResults", &ioC68, nil, &t314, ks, &eWlm7)
+var sWaql = f("NextToken", &ioC68, nil, &t315, ks, &eWaql)
+var sj1H2 = s(&ij1H2, &mj1H2, nil, kT, &ej1H2)
+var srIoD = f("Items", &iJbVB, &mJbVB, &t316, kL, &erIoD)
+var sKzPo = f("NextToken", &iEW8R, nil, &t317, ks, &eKzPo)
+var sC9zu = s(&iC9zu, &mC9zu, nil, kT, &eC9zu)
+var sJ2jq = f("ApiId", &ioC68, nil, &t304, ks, &eJ2jq)
+var sOqXq = f("MaxResults", &ioC68, nil, &t314, ks, &eOqXq)
+var sn8QW = f("NextToken", &ioC68, nil, &t315, ks, &en8QW)
+var sCjc2 = s(&iCjc2, &mCjc2, nil, kT, &eCjc2)
+var sGoih = f("Items", &i3Tgd, &m3Tgd, &t316, kL, &eGoih)
+var sZJ0V = f("NextToken", &iEW8R, nil, &t317, ks, &eZJ0V)
+var sYM97 = s(&iYM97, &mYM97, nil, kT, &eYM97)
+var sCMef = f("ApiId", &ioC68, nil, &t304, ks, &eCMef)
+var sbEke = f("ModelId", &ioC68, nil, &t304, ks, &ebEke)
+var sf9Jq = s(&if9Jq, &mf9Jq, nil, kT, &ef9Jq)
+var snmok = f("ContentType", &ikGFB, nil, &t215, ks, &enmok)
+var smoud = f("Description", &iXZRi, nil, &t117, ks, &emoud)
+var s3F8n = f("ModelId", &itlYD, nil, &t216, ks, &e3F8n)
+var s0aI3 = f("Name", &i543E, nil, &t122, ks, &e0aI3)
+var s6LYX = f("Schema", &iLmto, nil, &t217, ks, &e6LYX)
+var sf3rf = s(&if3rf, &mf3rf, nil, kT, &ef3rf)
+var sKigy = f("ApiId", &ioC68, nil, &t304, ks, &eKigy)
+var s9jIz = f("MaxResults", &ioC68, nil, &t314, ks, &e9jIz)
+var siXOe = f("NextToken", &ioC68, nil, &t315, ks, &eiXOe)
+var sJb0d = s(&iJb0d, &mJb0d, nil, kT, &eJb0d)
+var sfUf6 = f("Items", &imLVq, &mmLVq, &t316, kL, &efUf6)
+var sPyHz = f("NextToken", &iEW8R, nil, &t317, ks, &ePyHz)
+var sSMXy = s(&iSMXy, &mSMXy, nil, kT, &eSMXy)
+var s18ju = f("ApiId", &ioC68, nil, &t304, ks, &e18ju)
+var sO7Fk = f("ModelId", &ioC68, nil, &t304, ks, &eO7Fk)
+var s9A8b = s(&i9A8b, &m9A8b, nil, kT, &e9A8b)
+var sjTqm = f("Value", &ioC68, nil, &t318, ks, &ejTqm)
+var s9mlX = s(&i9mlX, &m9mlX, nil, kT, &e9mlX)
+var sGcYR = f("PortalId", &ioC68, nil, &t304, ks, &eGcYR)
+var sLJdY = s(&iLJdY, &mLJdY, nil, kT, &eLJdY)
+var sus1H = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &eus1H)
+var s4F2C = f("EndpointConfiguration", &ivasm, &mvasm, &t230, kT, &e4F2C)
+var sEC1C = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &eEC1C)
+var sxtpU = f("LastModified", &iHB7o, nil, &t226, kt, &extpU)
+var sctlh = f("LastPublished", &iHB7o, nil, &t232, kt, &ectlh)
+var s1FSG = f("LastPublishedDescription", &i8Ekg, nil, &t233, ks, &e1FSG)
+var sjgF7 = f("PortalArn", &i8uKa, nil, &t234, ks, &ejgF7)
+var saDov = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &eaDov)
+var ss8LV = f("PortalId", &iK4UE, nil, &t236, ks, &es8LV)
+var sxeKT = f("Preview", &iCahs, &mCahs, &t237, kT, &exeKT)
+var svo2r = f("PublishStatus", &iURui, &mURui, &t238, ke, &evo2r)
+var s1v7n = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &e1v7n)
+var sYsKg = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &eYsKg)
+var ss8dI = f("Tags", &ioKcR, &moKcR, &t125, kM, &es8dI)
+var sphAf = s(&iphAf, &mphAf, nil, kT, &ephAf)
+var sJutd = f("PortalProductId", &ioC68, nil, &t304, ks, &eJutd)
+var sPBQd = f("ResourceOwnerAccountId", &ioC68, nil, &t319, ks, &ePBQd)
+var sXZqE = s(&iXZqE, &mXZqE, nil, kT, &eXZqE)
+var skjtN = f("Description", &i8Ekg, nil, &t117, ks, &ekjtN)
+var sWbdQ = f("DisplayName", &ib6cD, nil, &t224, ks, &eWbdQ)
+var svZpb = f("DisplayOrder", &i621C, &m621C, &t306, kT, &evZpb)
+var sBm1q = f("LastModified", &iHB7o, nil, &t226, kt, &eBm1q)
+var s2wX7 = f("PortalProductArn", &i8uKa, nil, &t227, ks, &e2wX7)
+var sbCyf = f("PortalProductId", &iK4UE, nil, &t228, ks, &ebCyf)
+var sKuXT = f("Tags", &ioKcR, &moKcR, &t125, kM, &eKuXT)
+var swzE5 = s(&iwzE5, &mwzE5, nil, kT, &ewzE5)
+var sdx1U = f("PortalProductId", &ioC68, nil, &t304, ks, &edx1U)
+var sGN0Y = s(&iGN0Y, &mGN0Y, nil, kT, &eGN0Y)
+var sD5Y5 = f("PolicyDocument", &iDifg, nil, &t320, ks, &eD5Y5)
+var sY5Pj = f("PortalProductId", &iK4UE, nil, &t228, ks, &eY5Pj)
+var sbM3L = s(&ibM3L, &mbM3L, nil, kT, &ebM3L)
+var sEwGd = f("PortalProductId", &ioC68, nil, &t304, ks, &eEwGd)
+var sE9NO = f("ProductPageId", &ioC68, nil, &t304, ks, &eE9NO)
+var sxBtn = f("ResourceOwnerAccountId", &ioC68, nil, &t319, ks, &exBtn)
+var slhQu = s(&ilhQu, &mlhQu, nil, kT, &elhQu)
+var sN6Sc = f("DisplayContent", &iMCkO, &mMCkO, &t307, kT, &eN6Sc)
+var s2eGu = f("LastModified", &iHB7o, nil, &t226, kt, &e2eGu)
+var s9MBe = f("ProductPageArn", &i8uKa, nil, &t246, ks, &e9MBe)
+var sE49V = f("ProductPageId", &iK4UE, nil, &t247, ks, &eE49V)
+var srWTC = s(&irWTC, &mrWTC, nil, kT, &erWTC)
+var skW0e = f("IncludeRawDisplayContent", &ioC68, nil, &t321, ks, &ekW0e)
+var s42bL = f("PortalProductId", &ioC68, nil, &t304, ks, &e42bL)
+var sEmgV = f("ProductRestEndpointPageId", &ioC68, nil, &t304, ks, &eEmgV)
+var sEzGY = f("ResourceOwnerAccountId", &ioC68, nil, &t319, ks, &eEzGY)
+var st2Q4 = s(&it2Q4, &mt2Q4, nil, kT, &et2Q4)
+var snIt8 = f("DisplayContent", &iorF8, &morF8, &t307, kT, &enIt8)
+var s19og = f("LastModified", &iHB7o, nil, &t226, kt, &e19og)
+var saZmH = f("ProductRestEndpointPageArn", &i8uKa, nil, &t248, ks, &eaZmH)
+var skm4b = f("ProductRestEndpointPageId", &iK4UE, nil, &t249, ks, &ekm4b)
+var sqV19 = f("RawDisplayContent", &ioC68, nil, &t322, ks, &eqV19)
+var s4bea = f("RestEndpointIdentifier", &iA5xa, &mA5xa, &t250, kT, &e4bea)
+var s0tSR = f("Status", &ic8Ol, &mc8Ol, &t251, ke, &e0tSR)
+var sq7Qg = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &eq7Qg)
+var sfpTV = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &efpTV)
+var sjGTH = s(&ijGTH, &mjGTH, nil, kT, &ejGTH)
+var sUGVx = f("ApiId", &ioC68, nil, &t304, ks, &eUGVx)
+var sTjXz = f("RouteId", &ioC68, nil, &t304, ks, &eTjXz)
+var sZ0M1 = s(&iZ0M1, &mZ0M1, nil, kT, &eZ0M1)
+var spHr8 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &epHr8)
+var sbimh = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &ebimh)
+var siOiX = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &eiOiX)
+var sBfGb = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &eBfGb)
+var sIYT4 = f("AuthorizerId", &itlYD, nil, &t134, ks, &eIYT4)
+var sf8Bx = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ef8Bx)
+var shcIg = f("OperationName", &i4jkk, nil, &t167, ks, &ehcIg)
+var sxG7i = f("RequestModels", &iq61P, &mq61P, &t258, kM, &exG7i)
+var sHMa9 = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &eHMa9)
+var sgavG = f("RouteId", &itlYD, nil, &t259, ks, &egavG)
+var sRU7p = f("RouteKey", &iqGMt, nil, &t260, ks, &eRU7p)
+var sd1VO = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &ed1VO)
+var sUq7Y = f("Target", &i543E, nil, &t262, ks, &eUq7Y)
+var sqxzz = s(&iqxzz, &mqxzz, nil, kT, &eqxzz)
+var syImq = f("ApiId", &ioC68, nil, &t304, ks, &eyImq)
+var seFKm = f("RouteId", &ioC68, nil, &t304, ks, &eeFKm)
+var sQ1Hi = f("RouteResponseId", &ioC68, nil, &t304, ks, &eQ1Hi)
+var s28SH = s(&i28SH, &m28SH, nil, kT, &e28SH)
+var smWEh = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &emWEh)
+var s1TkU = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &e1TkU)
+var sGVbz = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &eGVbz)
+var sPcEP = f("RouteResponseId", &itlYD, nil, &t264, ks, &ePcEP)
+var sNyW5 = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &eNyW5)
+var sWhXJ = s(&iWhXJ, &mWhXJ, nil, kT, &eWhXJ)
+var svXW7 = f("ApiId", &ioC68, nil, &t304, ks, &evXW7)
+var seecD = f("MaxResults", &ioC68, nil, &t314, ks, &eeecD)
+var skdYh = f("NextToken", &ioC68, nil, &t315, ks, &ekdYh)
+var s0AL3 = f("RouteId", &ioC68, nil, &t304, ks, &e0AL3)
+var skKDl = s(&ikKDl, &mkKDl, nil, kT, &ekKDl)
+var sDv8y = f("Items", &iymYS, &mymYS, &t316, kL, &eDv8y)
+var s5NqB = f("NextToken", &iEW8R, nil, &t317, ks, &e5NqB)
+var s4GHJ = s(&i4GHJ, &m4GHJ, nil, kT, &e4GHJ)
+var scb9V = f("ApiId", &ioC68, nil, &t304, ks, &ecb9V)
+var sJ5La = f("MaxResults", &ioC68, nil, &t314, ks, &eJ5La)
+var siA1L = f("NextToken", &ioC68, nil, &t315, ks, &eiA1L)
+var s3Pss = s(&i3Pss, &m3Pss, nil, kT, &e3Pss)
+var si96d = f("Items", &iAMYU, &mAMYU, &t316, kL, &ei96d)
+var svqn5 = f("NextToken", &iEW8R, nil, &t317, ks, &evqn5)
+var sZd11 = s(&iZd11, &mZd11, nil, kT, &eZd11)
+var scXST = f("DomainName", &ioC68, nil, &t304, ks, &ecXST)
+var ssrCH = f("DomainNameId", &ioC68, nil, &t308, ks, &esrCH)
+var s7oYA = f("RoutingRuleId", &ioC68, nil, &t304, ks, &e7oYA)
+var scRm5 = s(&icRm5, &mcRm5, nil, kT, &ecRm5)
+var sO1dI = f("Actions", &iJiXv, &mJiXv, &t271, kL, &eO1dI)
+var suMxZ = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &euMxZ)
+var sSrdn = f("Priority", &i7uEy, nil, &t273, ki, &eSrdn)
+var sPH87 = f("RoutingRuleArn", &ic9eP, nil, &t274, ks, &ePH87)
+var sEjFS = f("RoutingRuleId", &itlYD, nil, &t275, ks, &eEjFS)
+var shUF1 = s(&ihUF1, &mhUF1, nil, kT, &ehUF1)
+var sEs8d = f("ApiId", &ioC68, nil, &t304, ks, &eEs8d)
+var sfulV = f("StageName", &ioC68, nil, &t304, ks, &efulV)
+var sRCFY = s(&iRCFY, &mRCFY, nil, kT, &eRCFY)
+var slzwU = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &elzwU)
+var szaeN = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &ezaeN)
+var szLXx = f("AutoDeploy", &izBjx, nil, &t286, kz, &ezLXx)
+var sDIhY = f("ClientCertificateId", &itlYD, nil, &t287, ks, &eDIhY)
+var sjyHk = f("CreatedDate", &iHB7o, nil, &t116, kt, &ejyHk)
+var sg5cv = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &eg5cv)
+var s7xnD = f("DeploymentId", &itlYD, nil, &t161, ks, &e7xnD)
+var spKcg = f("Description", &iXZRi, nil, &t117, ks, &epKcg)
+var sJhcV = f("LastDeploymentStatusMessage", &ioC68, nil, &t289, ks, &eJhcV)
+var si2Y9 = f("LastUpdatedDate", &iHB7o, nil, &t290, kt, &ei2Y9)
+var sWYBK = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &eWYBK)
+var ssRmq = f("StageName", &i543E, nil, &t292, ks, &esRmq)
+var sL0tu = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &eL0tu)
+var sF4hL = f("Tags", &ioKcR, &moKcR, &t125, kM, &eF4hL)
+var s4VVn = s(&i4VVn, &m4VVn, nil, kT, &e4VVn)
+var sht4n = f("ApiId", &ioC68, nil, &t304, ks, &eht4n)
+var sV3gi = f("MaxResults", &ioC68, nil, &t314, ks, &eV3gi)
+var sZ9d9 = f("NextToken", &ioC68, nil, &t315, ks, &eZ9d9)
+var sV8bV = s(&iV8bV, &mV8bV, nil, kT, &eV8bV)
+var sR2iR = f("Items", &iOarw, &mOarw, &t316, kL, &eR2iR)
+var shaQw = f("NextToken", &iEW8R, nil, &t317, ks, &ehaQw)
+var sKJfY = s(&iKJfY, &mKJfY, nil, kT, &eKJfY)
+var spCfk = f("ResourceArn", &ioC68, nil, &t304, ks, &epCfk)
+var sR4P5 = s(&iR4P5, &mR4P5, nil, kT, &eR4P5)
+var sOsq5 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eOsq5)
+var s29Ej = s(&i29Ej, &m29Ej, nil, kT, &e29Ej)
+var s9pzJ = f("VpcLinkId", &ioC68, nil, &t304, ks, &e9pzJ)
+var s9U9S = s(&i9U9S, &m9U9S, nil, kT, &e9U9S)
+var sF2aj = f("CreatedDate", &iHB7o, nil, &t116, kt, &eF2aj)
+var sYLF2 = f("Name", &i543E, nil, &t122, ks, &eYLF2)
+var sHlPn = f("SecurityGroupIds", &iUtfC, &mUtfC, &t298, kL, &eHlPn)
+var sZXSM = f("SubnetIds", &ibXvG, &mbXvG, &t299, kL, &eZXSM)
+var sHe85 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eHe85)
+var su4tx = f("VpcLinkId", &itlYD, nil, &t300, ks, &eu4tx)
+var sifD1 = f("VpcLinkStatus", &i49vj, &m49vj, &t301, ke, &eifD1)
+var smn6C = f("VpcLinkStatusMessage", &iXZRi, nil, &t302, ks, &emn6C)
+var s8Rzu = f("VpcLinkVersion", &irTEt, &mrTEt, &t303, ke, &e8Rzu)
+var sEZim = s(&iEZim, &mEZim, nil, kT, &eEZim)
+var sYWwc = f("MaxResults", &ioC68, nil, &t314, ks, &eYWwc)
+var sUaTB = f("NextToken", &ioC68, nil, &t315, ks, &eUaTB)
+var sd1Sv = s(&id1Sv, &md1Sv, nil, kT, &ed1Sv)
+var sLxRs = f("Items", &i64QP, &m64QP, &t316, kL, &eLxRs)
+var sR654 = f("NextToken", &iEW8R, nil, &t317, ks, &eR654)
+var s0fQT = s(&i0fQT, &m0fQT, nil, kT, &e0fQT)
+var sYutB = f("Basepath", &ioC68, nil, &t323, ks, &eYutB)
+var s50X0 = f("Body", &ioC68, nil, &t164, ks, &e50X0)
+var s55OP = f("FailOnWarnings", &izBjx, nil, &t324, kz, &e55OP)
+var sOHDy = s(&iOHDy, &mOHDy, nil, kT, &eOHDy)
+var shIML = f("ApiEndpoint", &ioC68, nil, &t111, ks, &ehIML)
+var sldDv = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eldDv)
+var s1OIj = f("ApiId", &itlYD, nil, &t113, ks, &e1OIj)
+var sIthn = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &eIthn)
+var su3BN = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eu3BN)
+var sP0D6 = f("CreatedDate", &iHB7o, nil, &t116, kt, &eP0D6)
+var sCOEW = f("Description", &iXZRi, nil, &t117, ks, &eCOEW)
+var snvyx = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &envyx)
+var spLYS = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &epLYS)
+var sGb66 = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &eGb66)
+var shTb0 = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &ehTb0)
+var sRldA = f("Name", &i543E, nil, &t122, ks, &eRldA)
+var s1ijp = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &e1ijp)
+var sdAao = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &edAao)
+var sWVKb = f("Tags", &ioKcR, &moKcR, &t125, kM, &eWVKb)
+var sFHuo = f("Version", &i4jkk, nil, &t126, ks, &eFHuo)
+var sLHOP = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &eLHOP)
+var sA4Vo = s(&iA4Vo, &mA4Vo, nil, kT, &eA4Vo)
+var sxqAq = f("MaxResults", &ioC68, nil, &t314, ks, &exqAq)
+var scU2I = f("NextToken", &ioC68, nil, &t315, ks, &ecU2I)
+var sq33Z = f("ResourceOwner", &ioC68, nil, &t325, ks, &eq33Z)
+var sI3oE = s(&iI3oE, &mI3oE, nil, kT, &eI3oE)
+var sTZpE = f("Items", &ixfAV, &mxfAV, &t316, kL, &eTZpE)
+var sNYCn = f("NextToken", &iZam2, nil, &t317, ks, &eNYCn)
+var sVBkS = s(&iVBkS, &mVBkS, nil, kT, &eVBkS)
+var s0b9M = f("MaxResults", &ioC68, nil, &t314, ks, &e0b9M)
+var s7ak9 = f("NextToken", &ioC68, nil, &t315, ks, &e7ak9)
+var ssPVc = s(&isPVc, &msPVc, nil, kT, &esPVc)
+var sirSE = f("Items", &ilgPt, &mlgPt, &t316, kL, &eirSE)
+var sAZyd = f("NextToken", &iZam2, nil, &t317, ks, &eAZyd)
+var sL6PS = s(&iL6PS, &mL6PS, nil, kT, &eL6PS)
+var sQaNP = f("MaxResults", &ioC68, nil, &t314, ks, &eQaNP)
+var sCBOJ = f("NextToken", &ioC68, nil, &t315, ks, &eCBOJ)
+var s78f8 = f("PortalProductId", &ioC68, nil, &t304, ks, &e78f8)
+var sQnCt = f("ResourceOwnerAccountId", &ioC68, nil, &t319, ks, &eQnCt)
+var sjhkp = s(&ijhkp, &mjhkp, nil, kT, &ejhkp)
+var snINf = f("Items", &iNmUR, &mNmUR, &t316, kL, &enINf)
+var s4cOf = f("NextToken", &iZam2, nil, &t317, ks, &e4cOf)
+var s7OOV = s(&i7OOV, &m7OOV, nil, kT, &e7OOV)
+var suP2b = f("MaxResults", &ioC68, nil, &t314, ks, &euP2b)
+var sDgGb = f("NextToken", &ioC68, nil, &t315, ks, &eDgGb)
+var so4J5 = f("PortalProductId", &ioC68, nil, &t304, ks, &eo4J5)
+var sDvDt = f("ResourceOwnerAccountId", &ioC68, nil, &t319, ks, &eDvDt)
+var se3Bb = s(&ie3Bb, &me3Bb, nil, kT, &ee3Bb)
+var sDHjf = f("Items", &iITEF, &mITEF, &t316, kL, &eDHjf)
+var sOqjZ = f("NextToken", &ioC68, nil, &t317, ks, &eOqjZ)
+var sGKbi = s(&iGKbi, &mGKbi, nil, kT, &eGKbi)
+var sTPGk = f("DomainName", &ioC68, nil, &t304, ks, &eTPGk)
+var smaxP = f("DomainNameId", &ioC68, nil, &t308, ks, &emaxP)
+var soU6P = f("MaxResults", &iXYwW, nil, &t314, ki, &eoU6P)
+var sxpKX = f("NextToken", &ioC68, nil, &t315, ks, &expKX)
+var sccLS = s(&iccLS, &mccLS, nil, kT, &eccLS)
+var s8bAk = f("NextToken", &iEW8R, nil, &t317, ks, &e8bAk)
+var sZp8C = f("RoutingRules", &ixqhC, &mxqhC, &t326, kL, &eZp8C)
+var sjV4i = s(&ijV4i, &mjV4i, nil, kT, &ejV4i)
+var s2iFO = f("PortalId", &ioC68, nil, &t304, ks, &e2iFO)
+var sZRBF = s(&iZRBF, nil, nil, kT, &eZRBF)
+var ssHYZ = s(&isHYZ, &msHYZ, nil, kT, &esHYZ)
+var sTlNz = f("Description", &i8Ekg, nil, &t117, ks, &eTlNz)
+var s2CqD = f("PortalId", &ioC68, nil, &t304, ks, &e2CqD)
+var spFP7 = s(&ipFP7, nil, nil, kT, &epFP7)
+var sPWkc = s(&iPWkc, &mPWkc, nil, kT, &ePWkc)
+var sEAF4 = f("PolicyDocument", &iDifg, nil, &t320, ks, &eEAF4)
+var saQqB = f("PortalProductId", &ioC68, nil, &t304, ks, &eaQqB)
+var swnos = s(&iwnos, nil, nil, kT, &ewnos)
+var sY9bz = s(&iY9bz, &mY9bz, nil, kT, &eY9bz)
+var sSh12 = f("Actions", &iJiXv, &mJiXv, &t271, kL, &eSh12)
+var supCp = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &eupCp)
+var swbQ7 = f("DomainName", &ioC68, nil, &t304, ks, &ewbQ7)
+var sAHHd = f("DomainNameId", &ioC68, nil, &t308, ks, &eAHHd)
+var syBFQ = f("Priority", &i7uEy, nil, &t273, ki, &eyBFQ)
+var siAFp = f("RoutingRuleId", &ioC68, nil, &t304, ks, &eiAFp)
+var sNxVd = s(&iNxVd, &mNxVd, nil, kT, &eNxVd)
+var sU7Pg = f("Actions", &iJiXv, &mJiXv, &t271, kL, &eU7Pg)
+var sHVSk = f("Conditions", &i2PRm, &m2PRm, &t272, kL, &eHVSk)
+var sDsET = f("Priority", &i7uEy, nil, &t273, ki, &eDsET)
+var sVfrm = f("RoutingRuleArn", &ic9eP, nil, &t274, ks, &eVfrm)
+var sAR1g = f("RoutingRuleId", &itlYD, nil, &t275, ks, &eAR1g)
+var sZISR = s(&iZISR, &mZISR, nil, kT, &eZISR)
+var sd1re = f("ApiId", &ioC68, nil, &t304, ks, &ed1re)
+var sqNIO = f("Basepath", &ioC68, nil, &t323, ks, &eqNIO)
+var sz1n2 = f("Body", &ioC68, nil, &t164, ks, &ez1n2)
+var sMkxY = f("FailOnWarnings", &izBjx, nil, &t324, kz, &eMkxY)
+var sQ3bk = s(&iQ3bk, &mQ3bk, nil, kT, &eQ3bk)
+var sDDXp = f("ApiEndpoint", &ioC68, nil, &t111, ks, &eDDXp)
+var sN8j4 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eN8j4)
+var sxruM = f("ApiId", &itlYD, nil, &t113, ks, &exruM)
+var s2cHY = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &e2cHY)
+var sCsbZ = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eCsbZ)
+var sY0iB = f("CreatedDate", &iHB7o, nil, &t116, kt, &eY0iB)
+var sC6lb = f("Description", &iXZRi, nil, &t117, ks, &eC6lb)
+var sh7nQ = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &eh7nQ)
+var sQILU = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &eQILU)
+var sAOF8 = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &eAOF8)
+var sZLSF = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &eZLSF)
+var s78wb = f("Name", &i543E, nil, &t122, ks, &e78wb)
+var sZGWP = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &eZGWP)
+var sy0aN = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &ey0aN)
+var sPTX9 = f("Tags", &ioKcR, &moKcR, &t125, kM, &ePTX9)
+var sSO5Q = f("Version", &i4jkk, nil, &t126, ks, &eSO5Q)
+var sM010 = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &eM010)
+var ssf2i = s(&isf2i, &msf2i, nil, kT, &esf2i)
+var svtXf = f("ApiId", &ioC68, nil, &t304, ks, &evtXf)
+var sWEAE = f("StageName", &ioC68, nil, &t304, ks, &eWEAE)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t304, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, &t125, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t304, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iBfkx, &mBfkx, &t327, kL, &eK3Vp)
+var stTMi = s(&itTMi, &mtTMi, nil, kT, &etTMi)
+var sZor6 = f("ApiId", &ioC68, nil, &t304, ks, &eZor6)
+var sOCPE = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &eOCPE)
+var sruPF = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eruPF)
+var s0pIs = f("CredentialsArn", &ic9eP, nil, &t195, ks, &e0pIs)
+var sUnwC = f("Description", &iXZRi, nil, &t117, ks, &eUnwC)
+var skAbk = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &ekAbk)
+var szOJJ = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &ezOJJ)
+var sU8ho = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &eU8ho)
+var swhpZ = f("Name", &i543E, nil, &t122, ks, &ewhpZ)
+var sr8T3 = f("RouteKey", &iqGMt, nil, &t260, ks, &er8T3)
+var s6I71 = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &e6I71)
+var sESVM = f("Target", &iWP4A, nil, &t262, ks, &eESVM)
+var sbCKP = f("Version", &i4jkk, nil, &t126, ks, &ebCKP)
+var sGBay = s(&iGBay, &mGBay, nil, kT, &eGBay)
+var sWL5T = f("ApiId", &itlYD, nil, &t113, ks, &eWL5T)
+var srx1S = f("ApiMappingId", &ioC68, nil, &t304, ks, &erx1S)
+var sxpC8 = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &expC8)
+var s2Fc6 = f("DomainName", &ioC68, nil, &t304, ks, &e2Fc6)
+var szLLP = f("Stage", &i543E, nil, &t130, ks, &ezLLP)
+var sjDfI = s(&ijDfI, &mjDfI, nil, kT, &ejDfI)
+var sIqXL = f("ApiId", &itlYD, nil, &t113, ks, &eIqXL)
+var sETjM = f("ApiMappingId", &itlYD, nil, &t128, ks, &eETjM)
+var sFMzC = f("ApiMappingKey", &iqGMt, nil, &t129, ks, &eFMzC)
+var shtTL = f("Stage", &i543E, nil, &t130, ks, &ehtTL)
+var shOTp = s(&ihOTp, &mhOTp, nil, kT, &ehOTp)
+var sBpKH = f("ApiEndpoint", &ioC68, nil, &t111, ks, &eBpKH)
+var sVpT6 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eVpT6)
+var sG2bl = f("ApiId", &itlYD, nil, &t113, ks, &eG2bl)
+var skAel = f("ApiKeySelectionExpression", &iIKtV, nil, &t114, ks, &ekAel)
+var sSw60 = f("CorsConfiguration", &ivTm9, &mvTm9, &t115, kT, &eSw60)
+var sN8Qz = f("CreatedDate", &iHB7o, nil, &t116, kt, &eN8Qz)
+var s0VPa = f("Description", &iXZRi, nil, &t117, ks, &e0VPa)
+var sr00K = f("DisableSchemaValidation", &izBjx, nil, &t118, kz, &er00K)
+var sdYMc = f("DisableExecuteApiEndpoint", &izBjx, nil, &t119, kz, &edYMc)
+var sfGZg = f("ImportInfo", &iBfkx, &mBfkx, &t120, kL, &efGZg)
+var sW54G = f("IpAddressType", &i13cx, &m13cx, &t121, ke, &eW54G)
+var sLUQ9 = f("Name", &i543E, nil, &t122, ks, &eLUQ9)
+var sg2fN = f("ProtocolType", &iJ6dN, &mJ6dN, &t123, ke, &eg2fN)
+var s1ERT = f("RouteSelectionExpression", &iIKtV, nil, &t124, ks, &e1ERT)
+var sj5CO = f("Tags", &ioKcR, &moKcR, &t125, kM, &ej5CO)
+var sbzSw = f("Version", &i4jkk, nil, &t126, ks, &ebzSw)
+var sa31I = f("Warnings", &iBfkx, &mBfkx, &t127, kL, &ea31I)
+var sbxuy = s(&ibxuy, &mbxuy, nil, kT, &ebxuy)
+var sNWdU = f("ApiId", &ioC68, nil, &t304, ks, &eNWdU)
+var sJZ1i = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &eJZ1i)
+var sIIAv = f("AuthorizerId", &ioC68, nil, &t304, ks, &eIIAv)
+var scXjK = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &ecXjK)
+var s2qD4 = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &e2qD4)
+var si1Zt = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &ei1Zt)
+var s7sYh = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &e7sYh)
+var soDA4 = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &eoDA4)
+var sqHON = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &eqHON)
+var sMFVq = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eMFVq)
+var szapI = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &ezapI)
+var s5M1i = f("Name", &i543E, nil, &t122, ks, &e5M1i)
+var savCl = s(&iavCl, &mavCl, nil, kT, &eavCl)
+var sIukH = f("AuthorizerCredentialsArn", &ic9eP, nil, &t133, ks, &eIukH)
+var sZmoa = f("AuthorizerId", &itlYD, nil, &t134, ks, &eZmoa)
+var sdO2H = f("AuthorizerPayloadFormatVersion", &i4jkk, nil, &t135, ks, &edO2H)
+var s0Dy2 = f("AuthorizerResultTtlInSeconds", &iYwz6, nil, &t136, ki, &e0Dy2)
+var stkgL = f("AuthorizerType", &i2Lxi, &m2Lxi, &t137, ke, &etkgL)
+var sB0tK = f("AuthorizerUri", &iWP4A, nil, &t138, ks, &eB0tK)
+var s5bJZ = f("EnableSimpleResponses", &izBjx, nil, &t139, kz, &e5bJZ)
+var s8R4f = f("IdentitySource", &iqPzJ, &mqPzJ, &t140, kL, &e8R4f)
+var sQMFi = f("IdentityValidationExpression", &iXZRi, nil, &t141, ks, &eQMFi)
+var sovZy = f("JwtConfiguration", &ievIs, &mevIs, &t142, kT, &eovZy)
+var srahX = f("Name", &i543E, nil, &t122, ks, &erahX)
+var sfXRr = s(&ifXRr, &mfXRr, nil, kT, &efXRr)
+var sAZyx = f("ApiId", &ioC68, nil, &t304, ks, &eAZyx)
+var sJ7Dg = f("DeploymentId", &ioC68, nil, &t304, ks, &eJ7Dg)
+var sOhUj = f("Description", &iXZRi, nil, &t117, ks, &eOhUj)
+var sb3M8 = s(&ib3M8, &mb3M8, nil, kT, &eb3M8)
+var sEg05 = f("AutoDeployed", &izBjx, nil, &t160, kz, &eEg05)
+var s1Sem = f("CreatedDate", &iHB7o, nil, &t116, kt, &e1Sem)
+var s4Rwc = f("DeploymentId", &itlYD, nil, &t161, ks, &e4Rwc)
+var s5dVZ = f("DeploymentStatus", &iPj2I, &mPj2I, &t162, ke, &e5dVZ)
+var sBRQQ = f("DeploymentStatusMessage", &ioC68, nil, &t163, ks, &eBRQQ)
+var sz5nP = f("Description", &iXZRi, nil, &t117, ks, &ez5nP)
+var soAFA = s(&ioAFA, &moAFA, nil, kT, &eoAFA)
+var s0uTw = f("DomainName", &ioC68, nil, &t304, ks, &e0uTw)
+var sbPlG = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &ebPlG)
+var si5s0 = f("MutualTlsAuthentication", &iUk4Q, &mUk4Q, &t174, kT, &ei5s0)
+var siMtJ = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &eiMtJ)
+var sb2WP = s(&ib2WP, &mb2WP, nil, kT, &eb2WP)
+var s8gX1 = f("ApiMappingSelectionExpression", &iIKtV, nil, &t171, ks, &e8gX1)
+var sZ4U2 = f("DomainName", &iiCKm, nil, &t110, ks, &eZ4U2)
+var sO5vG = f("DomainNameArn", &ic9eP, nil, &t172, ks, &eO5vG)
+var sVF13 = f("DomainNameConfigurations", &ioxN6, &moxN6, &t173, kL, &eVF13)
+var sFxL7 = f("MutualTlsAuthentication", &iA1hl, &mA1hl, &t174, kT, &eFxL7)
+var sjeIf = f("RoutingMode", &iD1BD, &mD1BD, &t175, ke, &ejeIf)
+var sdz0k = f("Tags", &ioKcR, &moKcR, &t125, kM, &edz0k)
+var sqr9M = s(&iqr9M, &mqr9M, nil, kT, &eqr9M)
+var snY4H = f("ApiId", &ioC68, nil, &t304, ks, &enY4H)
+var sGo8n = f("ConnectionId", &i7Z8O, nil, &t192, ks, &eGo8n)
+var sN9wi = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &eN9wi)
+var s3wpJ = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &e3wpJ)
+var sMnPi = f("CredentialsArn", &ic9eP, nil, &t195, ks, &eMnPi)
+var sBvel = f("Description", &iXZRi, nil, &t117, ks, &eBvel)
+var s32LY = f("IntegrationId", &ioC68, nil, &t304, ks, &e32LY)
+var sNAl7 = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &eNAl7)
+var sCD76 = f("IntegrationSubtype", &i543E, nil, &t199, ks, &eCD76)
+var sGAzN = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &eGAzN)
+var swH6o = f("IntegrationUri", &iWP4A, nil, &t201, ks, &ewH6o)
+var s7GLl = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &e7GLl)
+var sJGJn = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &eJGJn)
+var sKCo1 = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &eKCo1)
+var sqsM5 = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &eqsM5)
+var sxV6u = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &exV6u)
+var sVQlh = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eVQlh)
+var s3mPa = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &e3mPa)
+var swBQC = f("TlsConfig", &ixIIy, &mxIIy, &t209, kT, &ewBQC)
+var sZGtQ = s(&iZGtQ, &mZGtQ, nil, kT, &eZGtQ)
+var s5xlu = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &e5xlu)
+var sm1rx = f("ConnectionId", &i7Z8O, nil, &t192, ks, &em1rx)
+var suIvV = f("ConnectionType", &iaPAp, &maPAp, &t193, ke, &euIvV)
+var s7dVB = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &e7dVB)
+var sS78y = f("CredentialsArn", &ic9eP, nil, &t195, ks, &eS78y)
+var sqZig = f("Description", &iXZRi, nil, &t117, ks, &eqZig)
+var sUYDp = f("IntegrationId", &itlYD, nil, &t196, ks, &eUYDp)
+var sABDd = f("IntegrationMethod", &i4jkk, nil, &t197, ks, &eABDd)
+var sgrmz = f("IntegrationResponseSelectionExpression", &iIKtV, nil, &t198, ks, &egrmz)
+var s4xX6 = f("IntegrationSubtype", &i543E, nil, &t199, ks, &e4xX6)
+var sZnGm = f("IntegrationType", &isLIZ, &msLIZ, &t200, ke, &eZnGm)
+var s7FAq = f("IntegrationUri", &iWP4A, nil, &t201, ks, &e7FAq)
+var ssJKT = f("PassthroughBehavior", &i5nkj, &m5nkj, &t202, ke, &esJKT)
+var s69N1 = f("PayloadFormatVersion", &i4jkk, nil, &t203, ks, &e69N1)
+var sVRcj = f("RequestParameters", &ikd8e, &mkd8e, &t204, kM, &eVRcj)
+var sPzmj = f("RequestTemplates", &igOcs, &mgOcs, &t205, kM, &ePzmj)
+var seg44 = f("ResponseParameters", &iA33d, &mA33d, &t206, kM, &eeg44)
+var sPZxp = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &ePZxp)
+var sP9gc = f("TimeoutInMillis", &iPRaR, nil, &t208, ki, &eP9gc)
+var srqdw = f("TlsConfig", &iYt1Y, &mYt1Y, &t209, kT, &erqdw)
+var sCAXt = s(&iCAXt, &mCAXt, nil, kT, &eCAXt)
+var sSNPo = f("ApiId", &ioC68, nil, &t304, ks, &eSNPo)
+var s4UaM = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &e4UaM)
+var sOuDl = f("IntegrationId", &ioC68, nil, &t304, ks, &eOuDl)
+var smx5d = f("IntegrationResponseId", &ioC68, nil, &t304, ks, &emx5d)
+var s723r = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &e723r)
+var ssjki = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &esjki)
+var sS6Qk = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &eS6Qk)
+var sErbm = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eErbm)
+var sHckM = s(&iHckM, &mHckM, nil, kT, &eHckM)
+var sSqFA = f("ContentHandlingStrategy", &iXqFo, &mXqFo, &t194, ke, &eSqFA)
+var sTncy = f("IntegrationResponseId", &itlYD, nil, &t210, ks, &eTncy)
+var sSvQC = f("IntegrationResponseKey", &iqGMt, nil, &t211, ks, &eSvQC)
+var sWeie = f("ResponseParameters", &ikd8e, &mkd8e, &t206, kM, &eWeie)
+var sRDyL = f("ResponseTemplates", &igOcs, &mgOcs, &t212, kM, &eRDyL)
+var sQNe1 = f("TemplateSelectionExpression", &iIKtV, nil, &t207, ks, &eQNe1)
+var scFzG = s(&icFzG, &mcFzG, nil, kT, &ecFzG)
+var sIuFk = f("ApiId", &ioC68, nil, &t304, ks, &eIuFk)
+var soCJV = f("ContentType", &ikGFB, nil, &t215, ks, &eoCJV)
+var sXUYx = f("Description", &iXZRi, nil, &t117, ks, &eXUYx)
+var s3tbM = f("ModelId", &ioC68, nil, &t304, ks, &e3tbM)
+var stHnN = f("Name", &i543E, nil, &t122, ks, &etHnN)
+var shrCG = f("Schema", &iLmto, nil, &t217, ks, &ehrCG)
+var sJyfA = s(&iJyfA, &mJyfA, nil, kT, &eJyfA)
+var s5Dsf = f("ContentType", &ikGFB, nil, &t215, ks, &e5Dsf)
+var spj2X = f("Description", &iXZRi, nil, &t117, ks, &epj2X)
+var sTfMf = f("ModelId", &itlYD, nil, &t216, ks, &eTfMf)
+var sq3uo = f("Name", &i543E, nil, &t122, ks, &eq3uo)
+var sPiPF = f("Schema", &iLmto, nil, &t217, ks, &ePiPF)
+var s9rgS = s(&i9rgS, &m9rgS, nil, kT, &e9rgS)
+var scyVG = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &ecyVG)
+var s17WG = f("EndpointConfiguration", &iXkwa, &mXkwa, &t230, kT, &e17WG)
+var sc4fK = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &ec4fK)
+var shXRo = f("LogoUri", &iZS51, nil, &t305, ks, &ehXRo)
+var sE6lH = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &eE6lH)
+var s06H0 = f("PortalId", &ioC68, nil, &t304, ks, &e06H0)
+var s1tZu = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &e1tZu)
+var s3GQM = s(&i3GQM, &m3GQM, nil, kT, &e3GQM)
+var s0uZr = f("Authorization", &iKS8S, &mKS8S, &t229, kT, &e0uZr)
+var swdwA = f("EndpointConfiguration", &ivasm, &mvasm, &t230, kT, &ewdwA)
+var scCfL = f("IncludedPortalProductArns", &ikKNO, &mkKNO, &t231, kL, &ecCfL)
+var sjvoi = f("LastModified", &iHB7o, nil, &t226, kt, &ejvoi)
+var suOXr = f("LastPublished", &iHB7o, nil, &t232, kt, &euOXr)
+var se1NP = f("LastPublishedDescription", &i8Ekg, nil, &t233, ks, &ee1NP)
+var swMzE = f("PortalArn", &i8uKa, nil, &t234, ks, &ewMzE)
+var sSDnS = f("PortalContent", &iuv5u, &muv5u, &t235, kT, &eSDnS)
+var sRHKY = f("PortalId", &iK4UE, nil, &t236, ks, &eRHKY)
+var sIbiD = f("Preview", &iCahs, &mCahs, &t237, kT, &eIbiD)
+var suXS6 = f("PublishStatus", &iURui, &mURui, &t238, ke, &euXS6)
+var sXUif = f("RumAppMonitorName", &i5Id5, nil, &t239, ks, &eXUif)
+var sh1xc = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &eh1xc)
+var sDNwr = f("Tags", &ioKcR, &moKcR, &t125, kM, &eDNwr)
+var s3k9f = s(&i3k9f, &m3k9f, nil, kT, &e3k9f)
+var sAFCD = f("Description", &i8Ekg, nil, &t117, ks, &eAFCD)
+var s69Ti = f("DisplayName", &ib6cD, nil, &t224, ks, &e69Ti)
+var sRFAt = f("DisplayOrder", &i621C, &m621C, &t306, kT, &eRFAt)
+var srQpE = f("PortalProductId", &ioC68, nil, &t304, ks, &erQpE)
+var sJNIB = s(&iJNIB, &mJNIB, nil, kT, &eJNIB)
+var sKCCa = f("Description", &i8Ekg, nil, &t117, ks, &eKCCa)
+var sEGwH = f("DisplayName", &ib6cD, nil, &t224, ks, &eEGwH)
+var sGYPX = f("DisplayOrder", &i621C, &m621C, &t306, kT, &eGYPX)
+var slDzP = f("LastModified", &iHB7o, nil, &t226, kt, &elDzP)
+var sLGfQ = f("PortalProductArn", &i8uKa, nil, &t227, ks, &eLGfQ)
+var snJPH = f("PortalProductId", &iK4UE, nil, &t228, ks, &enJPH)
+var sejhg = f("Tags", &ioKcR, &moKcR, &t125, kM, &eejhg)
+var syHlX = s(&iyHlX, &myHlX, nil, kT, &eyHlX)
+var s6P4O = f("DisplayContent", &iMCkO, &mMCkO, &t307, kT, &e6P4O)
+var sS6Rd = f("PortalProductId", &ioC68, nil, &t304, ks, &eS6Rd)
+var sFLGA = f("ProductPageId", &ioC68, nil, &t304, ks, &eFLGA)
+var sfm4E = s(&ifm4E, &mfm4E, nil, kT, &efm4E)
+var sZW4d = f("DisplayContent", &iMCkO, &mMCkO, &t307, kT, &eZW4d)
+var sRwez = f("LastModified", &iHB7o, nil, &t226, kt, &eRwez)
+var syIfk = f("ProductPageArn", &i8uKa, nil, &t246, ks, &eyIfk)
+var srxwO = f("ProductPageId", &iK4UE, nil, &t247, ks, &erxwO)
+var spg73 = s(&ipg73, &mpg73, nil, kT, &epg73)
+var swMhQ = f("DisplayContent", &iH7nr, &mH7nr, &t307, kT, &ewMhQ)
+var spqKw = f("PortalProductId", &ioC68, nil, &t304, ks, &epqKw)
+var si4yN = f("ProductRestEndpointPageId", &ioC68, nil, &t304, ks, &ei4yN)
+var suDds = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &euDds)
+var s1OQl = s(&i1OQl, &m1OQl, nil, kT, &e1OQl)
+var sR7UK = f("DisplayContent", &iorF8, &morF8, &t307, kT, &eR7UK)
+var sQHEY = f("LastModified", &iHB7o, nil, &t226, kt, &eQHEY)
+var s3JH3 = f("ProductRestEndpointPageArn", &i8uKa, nil, &t248, ks, &e3JH3)
+var sO3Sk = f("ProductRestEndpointPageId", &iK4UE, nil, &t249, ks, &eO3Sk)
+var s14lT = f("RestEndpointIdentifier", &iA5xa, &mA5xa, &t250, kT, &e14lT)
+var sXVOK = f("Status", &ic8Ol, &mc8Ol, &t251, ke, &eXVOK)
+var sWmar = f("StatusException", &iGL9c, &mGL9c, &t240, kT, &eWmar)
+var spbjy = f("TryItState", &iMp4h, &mMp4h, &t252, ke, &epbjy)
+var sCvPj = s(&iCvPj, &mCvPj, nil, kT, &eCvPj)
+var sQZ8m = f("ApiId", &ioC68, nil, &t304, ks, &eQZ8m)
+var sILLz = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &eILLz)
+var sxjk7 = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &exjk7)
+var sc84f = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &ec84f)
+var sDEPb = f("AuthorizerId", &itlYD, nil, &t134, ks, &eDEPb)
+var sdBRa = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &edBRa)
+var sorn3 = f("OperationName", &i4jkk, nil, &t167, ks, &eorn3)
+var sb7DQ = f("RequestModels", &iq61P, &mq61P, &t258, kM, &eb7DQ)
+var s2Jdg = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &e2Jdg)
+var sMPdQ = f("RouteId", &ioC68, nil, &t304, ks, &eMPdQ)
+var s3A0A = f("RouteKey", &iqGMt, nil, &t260, ks, &e3A0A)
+var slC5q = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &elC5q)
+var s35j1 = f("Target", &i543E, nil, &t262, ks, &e35j1)
+var seQS9 = s(&ieQS9, &meQS9, nil, kT, &eeQS9)
+var sn2M1 = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &en2M1)
+var sCHRh = f("ApiKeyRequired", &izBjx, nil, &t254, kz, &eCHRh)
+var spktZ = f("AuthorizationScopes", &iXx2u, &mXx2u, &t255, kL, &epktZ)
+var shsEl = f("AuthorizationType", &iWz64, &mWz64, &t256, ke, &ehsEl)
+var sLtpe = f("AuthorizerId", &itlYD, nil, &t134, ks, &eLtpe)
+var szG9d = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ezG9d)
+var sPcrm = f("OperationName", &i4jkk, nil, &t167, ks, &ePcrm)
+var s1lPu = f("RequestModels", &iq61P, &mq61P, &t258, kM, &e1lPu)
+var sVIkU = f("RequestParameters", &ipWPa, &mpWPa, &t204, kM, &eVIkU)
+var svTJa = f("RouteId", &itlYD, nil, &t259, ks, &evTJa)
+var sCaqA = f("RouteKey", &iqGMt, nil, &t260, ks, &eCaqA)
+var sNp9j = f("RouteResponseSelectionExpression", &iIKtV, nil, &t261, ks, &eNp9j)
+var sEVcl = f("Target", &i543E, nil, &t262, ks, &eEVcl)
+var ssrTW = s(&isrTW, &msrTW, nil, kT, &esrTW)
+var sMA0c = f("ApiId", &ioC68, nil, &t304, ks, &eMA0c)
+var sFuBp = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &eFuBp)
+var sirDM = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &eirDM)
+var sLCyA = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &eLCyA)
+var scbkc = f("RouteId", &ioC68, nil, &t304, ks, &ecbkc)
+var svtk3 = f("RouteResponseId", &ioC68, nil, &t304, ks, &evtk3)
+var sjMEG = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &ejMEG)
+var suoHz = s(&iuoHz, &muoHz, nil, kT, &euoHz)
+var szRzV = f("ModelSelectionExpression", &iIKtV, nil, &t257, ks, &ezRzV)
+var s2peF = f("ResponseModels", &iq61P, &mq61P, &t263, kM, &e2peF)
+var sFBGj = f("ResponseParameters", &ipWPa, &mpWPa, &t206, kM, &eFBGj)
+var sGPP3 = f("RouteResponseId", &itlYD, nil, &t264, ks, &eGPP3)
+var s63v9 = f("RouteResponseKey", &iqGMt, nil, &t265, ks, &e63v9)
+var sIwtP = s(&iIwtP, &mIwtP, nil, kT, &eIwtP)
+var sr29Y = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &er29Y)
+var sYoBV = f("ApiId", &ioC68, nil, &t304, ks, &eYoBV)
+var s2Ec6 = f("AutoDeploy", &izBjx, nil, &t286, kz, &e2Ec6)
+var sAGfP = f("ClientCertificateId", &itlYD, nil, &t287, ks, &eAGfP)
+var shhWk = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &ehhWk)
+var sfIJz = f("DeploymentId", &itlYD, nil, &t161, ks, &efIJz)
+var sVoO0 = f("Description", &iXZRi, nil, &t117, ks, &eVoO0)
+var spaA4 = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &epaA4)
+var sqZsQ = f("StageName", &ioC68, nil, &t304, ks, &eqZsQ)
+var sdBvS = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &edBvS)
+var sSQlM = s(&iSQlM, &mSQlM, nil, kT, &eSQlM)
+var sHcwY = f("AccessLogSettings", &iQjlv, &mQjlv, &t285, kT, &eHcwY)
+var sS5wI = f("ApiGatewayManaged", &izBjx, nil, &t112, kz, &eS5wI)
+var svhoU = f("AutoDeploy", &izBjx, nil, &t286, kz, &evhoU)
+var s5qwI = f("ClientCertificateId", &itlYD, nil, &t287, ks, &e5qwI)
+var sdpbb = f("CreatedDate", &iHB7o, nil, &t116, kt, &edpbb)
+var sZIKM = f("DefaultRouteSettings", &i8NpR, &m8NpR, &t288, kT, &eZIKM)
+var sfyHO = f("DeploymentId", &itlYD, nil, &t161, ks, &efyHO)
+var sLKfM = f("Description", &iXZRi, nil, &t117, ks, &eLKfM)
+var sFhlz = f("LastDeploymentStatusMessage", &ioC68, nil, &t289, ks, &eFhlz)
+var sGZkU = f("LastUpdatedDate", &iHB7o, nil, &t290, kt, &eGZkU)
+var s0RSC = f("RouteSettings", &iwBc7, &mwBc7, &t291, kM, &e0RSC)
+var sTvcO = f("StageName", &i543E, nil, &t292, ks, &eTvcO)
+var sGj2l = f("StageVariables", &iQxUK, &mQxUK, &t293, kM, &eGj2l)
+var sOr2p = f("Tags", &ioKcR, &moKcR, &t125, kM, &eOr2p)
+var sqnJC = s(&iqnJC, &mqnJC, nil, kT, &eqnJC)
+var sWR3L = f("Name", &i543E, nil, &t122, ks, &eWR3L)
+var sBeaj = f("VpcLinkId", &ioC68, nil, &t304, ks, &eBeaj)
+var si3Fg = s(&ii3Fg, &mi3Fg, nil, kT, &ei3Fg)
+var sW3o0 = f("CreatedDate", &iHB7o, nil, &t116, kt, &eW3o0)
+var s8maT = f("Name", &i543E, nil, &t122, ks, &e8maT)
+var s5zH2 = f("SecurityGroupIds", &iUtfC, &mUtfC, &t298, kL, &e5zH2)
+var sq9DZ = f("SubnetIds", &ibXvG, &mbXvG, &t299, kL, &eq9DZ)
+var sAst4 = f("Tags", &ioKcR, &moKcR, &t125, kM, &eAst4)
+var s6uX6 = f("VpcLinkId", &itlYD, nil, &t300, ks, &e6uX6)
+var s0WKX = f("VpcLinkStatus", &i49vj, &m49vj, &t301, ke, &e0WKX)
+var s0XyM = f("VpcLinkStatusMessage", &iXZRi, nil, &t302, ks, &e0XyM)
+var s5ivq = f("VpcLinkVersion", &irTEt, &mrTEt, &t303, ke, &e5ivq)
+
+var CreateApi = &s3oFU
+
+var CreateApiMapping = &sRj6d
+
+var CreateAuthorizer = &sYHBZ
+
+var CreateDeployment = &sDay4
+
+var CreateDomainName = &sux7q
+
+var CreateIntegration = &ssuGd
+
+var CreateIntegrationResponse = &s6PA9
+
+var CreateModel = &sZ0ck
+
+var CreatePortal = &si7Bw
+
+var CreatePortalProduct = &sfngz
+
+var CreateProductPage = &sBG0F
+
+var CreateProductRestEndpointPage = &sRX9m
+
+var CreateRoute = &sUf6d
+
+var CreateRouteResponse = &sqHU8
+
+var CreateRoutingRule = &smBAZ
+
+var CreateStage = &suZG8
+
+var CreateVpcLink = &sz3a5
+
+var DeleteAccessLogSettings = &sVoYr
+
+var DeleteApi = &s5IvB
+
+var DeleteApiMapping = &slYjR
+
+var DeleteAuthorizer = &sf6kt
+
+var DeleteCorsConfiguration = &sKDL6
+
+var DeleteDeployment = &socYy
+
+var DeleteDomainName = &sCvH6
+
+var DeleteIntegration = &sTmWI
+
+var DeleteIntegrationResponse = &sT5jJ
+
+var DeleteModel = &sGRMu
+
+var DeletePortal = &sUEed
+
+var DeletePortalProduct = &sJgAa
+
+var DeletePortalProductSharingPolicy = &s6RbG
+
+var DeleteProductPage = &sVXm6
+
+var DeleteProductRestEndpointPage = &sW741
+
+var DeleteRoute = &sndYC
+
+var DeleteRouteRequestParameter = &sqJIq
+
+var DeleteRouteResponse = &sciz4
+
+var DeleteRouteSettings = &sofvn
+
+var DeleteRoutingRule = &sGesr
+
+var DeleteStage = &sVAwX
+
+var DeleteVpcLink = &sRW0s
+
+var DisablePortal = &sUbGK
+
+var ExportApi = &sisz3
+
+var GetApi = &sMW5Z
+
+var GetApiMapping = &sQPvF
+
+var GetApiMappings = &shU0Y
+
+var GetApis = &s2cdt
+
+var GetAuthorizer = &sDkWw
+
+var GetAuthorizers = &s4pmn
+
+var GetDeployment = &sE2Gq
+
+var GetDeployments = &sSD2l
+
+var GetDomainName = &sk4fD
+
+var GetDomainNames = &sf1o7
+
+var GetIntegration = &sDp6c
+
+var GetIntegrationResponse = &sCUOo
+
+var GetIntegrationResponses = &sdEbZ
+
+var GetIntegrations = &szjif
+
+var GetModel = &soZaA
+
+var GetModels = &semfj
+
+var GetModelTemplate = &s2xi4
+
+var GetPortal = &s15pv
+
+var GetPortalProduct = &sGSjY
+
+var GetPortalProductSharingPolicy = &sGEKz
+
+var GetProductPage = &skbNP
+
+var GetProductRestEndpointPage = &scGMK
+
+var GetRoute = &sIe4w
+
+var GetRouteResponse = &syj8F
+
+var GetRouteResponses = &scWu2
+
+var GetRoutes = &sgBvo
+
+var GetRoutingRule = &svCU6
+
+var GetStage = &sM3bT
+
+var GetStages = &stHjW
+
+var GetTags = &sXuvX
+
+var GetVpcLink = &s5FHD
+
+var GetVpcLinks = &sMds8
+
+var ImportApi = &sRWvc
+
+var ListPortalProducts = &smzXs
+
+var ListPortals = &s15vh
+
+var ListProductPages = &sjW3i
+
+var ListProductRestEndpointPages = &s7KLr
+
+var ListRoutingRules = &safCi
+
+var PreviewPortal = &skatI
+
+var PublishPortal = &sMNSy
+
+var PutPortalProductSharingPolicy = &sZO2B
+
+var PutRoutingRule = &sdOdM
+
+var ReimportApi = &sOEpv
+
+var ResetAuthorizersCache = &sCiIU
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApi = &sF6sq
+
+var UpdateApiMapping = &sfQMl
+
+var UpdateAuthorizer = &sUzlN
+
+var UpdateDeployment = &szbpW
+
+var UpdateDomainName = &svvnL
+
+var UpdateIntegration = &sRArM
+
+var UpdateIntegrationResponse = &st2Gu
+
+var UpdateModel = &sxTDo
+
+var UpdatePortal = &spjUi
+
+var UpdatePortalProduct = &sBUGf
+
+var UpdateProductPage = &s3RDR
+
+var UpdateProductRestEndpointPage = &sdAqq
+
+var UpdateRoute = &sHwXa
+
+var UpdateRouteResponse = &sKHjh
+
+var UpdateStage = &sS852
+
+var UpdateVpcLink = &skucj
+
+var _ApiGatewayV2 = &sdidY
+
+var ___boolean = &szBjx
+
+var ___double = &sup66
+
+var ___integer = &sJ8LX
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOf__stringMin20Max2048 = &skKNO
+var ___listOf__stringMin20Max2048_member = &shLMp
+
+var ___listOfApi = &sqvS6
+var ___listOfApi_member = &sLhlB
+
+var ___listOfApiMapping = &sLgK6
+var ___listOfApiMapping_member = &sXcwz
+
+var ___listOfAuthorizer = &sGgn8
+var ___listOfAuthorizer_member = &sNLFK
+
+var ___listOfDeployment = &sD2Hb
+var ___listOfDeployment_member = &sCsgG
+
+var ___listOfDomainName = &sF8s5
+var ___listOfDomainName_member = &spnmQ
+
+var ___listOfIntegration = &s3Tgd
+var ___listOfIntegration_member = &sXz8C
+
+var ___listOfIntegrationResponse = &sJbVB
+var ___listOfIntegrationResponse_member = &sSTuO
+
+var ___listOfModel = &smLVq
+var ___listOfModel_member = &sXAaj
+
+var ___listOfPortalProductSummary = &sxfAV
+var ___listOfPortalProductSummary_member = &s2rgj
+
+var ___listOfPortalSummary = &slgPt
+var ___listOfPortalSummary_member = &ssuTj
+
+var ___listOfProductPageSummaryNoBody = &sNmUR
+var ___listOfProductPageSummaryNoBody_member = &sHaZk
+
+var ___listOfProductRestEndpointPageSummaryNoBody = &sITEF
+var ___listOfProductRestEndpointPageSummaryNoBody_member = &sniWc
+
+var ___listOfRoute = &sAMYU
+var ___listOfRoute_member = &ssosV
+
+var ___listOfRouteResponse = &symYS
+var ___listOfRouteResponse_member = &sopIE
+
+var ___listOfRoutingRule = &sxqhC
+var ___listOfRoutingRule_member = &sydpn
+
+var ___listOfRoutingRuleAction = &sJiXv
+var ___listOfRoutingRuleAction_member = &s9r80
+
+var ___listOfRoutingRuleCondition = &s2PRm
+var ___listOfRoutingRuleCondition_member = &sfhKh
+
+var ___listOfRoutingRuleMatchHeaderValue = &s1ol4
+var ___listOfRoutingRuleMatchHeaderValue_member = &sauxk
+
+var ___listOfSection = &sn23e
+var ___listOfSection_member = &sbAWc
+
+var ___listOfSelectionKey = &sS38g
+var ___listOfSelectionKey_member = &sIj08
+
+var ___listOfStage = &sOarw
+var ___listOfStage_member = &sIBsg
+
+var ___listOfVpcLink = &s64QP
+var ___listOfVpcLink_member = &ssSuE
+
+var ___string = &soC68
+
+var ___stringMin0Max1024 = &s8Ekg
+
+var ___stringMin0Max1092 = &sZS51
+
+var ___stringMin0Max255 = &s5Id5
+
+var ___stringMin10Max2048 = &skYei
+
+var ___stringMin10Max30PatternAZ09 = &sK4UE
+
+var ___stringMin1Max1024 = &s1pB2
+
+var ___stringMin1Max128 = &sPQhA
+
+var ___stringMin1Max16 = &syApR
+
+var ___stringMin1Max20 = &shkXs
+
+var ___stringMin1Max2048 = &sZam2
+
+var ___stringMin1Max255 = &sb6cD
+
+var ___stringMin1Max256 = &sQETB
+
+var ___stringMin1Max307200 = &sDifg
+
+var ___stringMin1Max32768 = &sB33W
+
+var ___stringMin1Max4096 = &snU5u
+
+var ___stringMin1Max50 = &sVHdu
+
+var ___stringMin1Max64 = &sHaNk
+
+var ___stringMin20Max2048 = &s8uKa
+
+var ___stringMin3Max255 = &sGuIf
+
+var ___stringMin3Max256 = &sQVsa
+
+var ___timestampIso8601 = &sHB7o
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccessLogSettings = &sQjlv
+var AccessLogSettings_DestinationArn = &sykS0
+var AccessLogSettings_Format = &s5DPn
+
+var ACMManaged = &sPHvn
+var ACMManaged_CertificateArn = &sfgdX
+var ACMManaged_DomainName = &sohD2
+
+var Api = &slt8y
+var Api_ApiEndpoint = &sPiEe
+var Api_ApiGatewayManaged = &shXs2
+var Api_ApiId = &sFUTZ
+var Api_ApiKeySelectionExpression = &sluyK
+var Api_CorsConfiguration = &s4V4n
+var Api_CreatedDate = &sxVIi
+var Api_Description = &sR9YZ
+var Api_DisableSchemaValidation = &sgLJU
+var Api_DisableExecuteApiEndpoint = &sdUcX
+var Api_ImportInfo = &szmLI
+var Api_IpAddressType = &sSDvb
+var Api_Name = &s5Sox
+var Api_ProtocolType = &sKZSb
+var Api_RouteSelectionExpression = &sE96f
+var Api_Tags = &sAQJF
+var Api_Version = &sBI9W
+var Api_Warnings = &sH6vM
+
+var ApiMapping = &sk5Oo
+var ApiMapping_ApiId = &sLpWr
+var ApiMapping_ApiMappingId = &sTt0r
+var ApiMapping_ApiMappingKey = &s6CYF
+var ApiMapping_Stage = &soICi
+
+var _Arn = &sc9eP
+
+var Authorization = &sKS8S
+var Authorization_CognitoConfig = &s1chu
+var Authorization_None = &sH0P0
+
+var _AuthorizationScopes = &sXx2u
+var _AuthorizationScopes_member = &s5jIR
+
+var AuthorizationType = &sWz64
+var AuthorizationType_NONE = &sgO9J
+var AuthorizationType_AWS_IAM = &sfJUl
+var AuthorizationType_CUSTOM = &sb3Q9
+var AuthorizationType_JWT = &sEzXZ
+
+var Authorizer = &sG2Kl
+var Authorizer_AuthorizerCredentialsArn = &sHKJ0
+var Authorizer_AuthorizerId = &scrLc
+var Authorizer_AuthorizerPayloadFormatVersion = &slI8E
+var Authorizer_AuthorizerResultTtlInSeconds = &szyp7
+var Authorizer_AuthorizerType = &styP7
+var Authorizer_AuthorizerUri = &s7ycH
+var Authorizer_EnableSimpleResponses = &sIwXQ
+var Authorizer_IdentitySource = &sLXaI
+var Authorizer_IdentityValidationExpression = &sTJpk
+var Authorizer_JwtConfiguration = &s8xhk
+var Authorizer_Name = &sklQC
+
+var AuthorizerType = &s2Lxi
+var AuthorizerType_REQUEST = &sNrM1
+var AuthorizerType_JWT = &sq5Tv
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+
+var CognitoConfig = &s57pF
+var CognitoConfig_AppClientId = &stQbj
+var CognitoConfig_UserPoolArn = &saeoN
+var CognitoConfig_UserPoolDomain = &sFK26
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectionType = &saPAp
+var ConnectionType_INTERNET = &sLo7d
+var ConnectionType_VPC_LINK = &sXTW0
+
+var ContentHandlingStrategy = &sXqFo
+var ContentHandlingStrategy_CONVERT_TO_BINARY = &smoKm
+var ContentHandlingStrategy_CONVERT_TO_TEXT = &s2xVB
+
+var Cors = &svTm9
+var Cors_AllowCredentials = &sJ7LU
+var Cors_AllowHeaders = &spU50
+var Cors_AllowMethods = &sAKy8
+var Cors_AllowOrigins = &slKyN
+var Cors_ExposeHeaders = &s74m7
+var Cors_MaxAge = &sh8FD
+
+var _CorsHeaderList = &s39u7
+var _CorsHeaderList_member = &sMiSK
+
+var _CorsMethodList = &sZxyB
+var _CorsMethodList_member = &s3zHF
+
+var _CorsOriginList = &sqvOj
+var _CorsOriginList_member = &skK3V
+
+var CustomColors = &sDA9T
+var CustomColors_AccentColor = &spZTI
+var CustomColors_BackgroundColor = &subFA
+var CustomColors_ErrorValidationColor = &sxhms
+var CustomColors_HeaderColor = &s0pjN
+var CustomColors_NavigationColor = &ssuvd
+var CustomColors_TextColor = &s5zou
+
+var Deployment = &sIRM9
+var Deployment_AutoDeployed = &sv3x9
+var Deployment_CreatedDate = &sTsHP
+var Deployment_DeploymentId = &sYXpi
+var Deployment_DeploymentStatus = &sJm04
+var Deployment_DeploymentStatusMessage = &sq9Tk
+var Deployment_Description = &sFEOA
+
+var DeploymentStatus = &sPj2I
+var DeploymentStatus_PENDING = &s3Fpr
+var DeploymentStatus_FAILED = &spfWX
+var DeploymentStatus_DEPLOYED = &soINB
+
+var DisplayContent = &sMCkO
+var DisplayContent_Body = &sC1MJ
+var DisplayContent_Title = &s2fa4
+
+var DisplayContentOverrides = &sRQM4
+var DisplayContentOverrides_Body = &sQRBE
+var DisplayContentOverrides_Endpoint = &s7sto
+var DisplayContentOverrides_OperationName = &sx4gO
+
+var DisplayOrder = &s621C
+var DisplayOrder_Contents = &sYtl5
+var DisplayOrder_OverviewPageArn = &s9ozM
+var DisplayOrder_ProductPageArns = &sygCR
+
+var DomainName = &sWE5a
+var DomainName_ApiMappingSelectionExpression = &sxsis
+var DomainName_DomainName = &sx3Zz
+var DomainName_DomainNameArn = &sh9fG
+var DomainName_DomainNameConfigurations = &sotos
+var DomainName_MutualTlsAuthentication = &sAsjX
+var DomainName_RoutingMode = &sK5rs
+var DomainName_Tags = &sZ8sh
+
+var DomainNameConfiguration = &swfpg
+var DomainNameConfiguration_ApiGatewayDomainName = &sax7L
+var DomainNameConfiguration_CertificateArn = &sHbn6
+var DomainNameConfiguration_CertificateName = &sDeKF
+var DomainNameConfiguration_CertificateUploadDate = &scg9O
+var DomainNameConfiguration_DomainNameStatus = &sbduW
+var DomainNameConfiguration_DomainNameStatusMessage = &sDzEa
+var DomainNameConfiguration_EndpointType = &sBglN
+var DomainNameConfiguration_HostedZoneId = &sqgMZ
+var DomainNameConfiguration_IpAddressType = &s7IC8
+var DomainNameConfiguration_SecurityPolicy = &sux94
+var DomainNameConfiguration_OwnershipVerificationCertificateArn = &shQLR
+
+var _DomainNameConfigurations = &soxN6
+var _DomainNameConfigurations_member = &sIMgE
+
+var DomainNameStatus = &sQENj
+var DomainNameStatus_AVAILABLE = &sTVmD
+var DomainNameStatus_UPDATING = &sU0YL
+var DomainNameStatus_PENDING_CERTIFICATE_REIMPORT = &sL8mF
+var DomainNameStatus_PENDING_OWNERSHIP_VERIFICATION = &s8jbB
+
+var EndpointConfigurationRequest = &sXkwa
+var EndpointConfigurationRequest_AcmManaged = &sfdjo
+var EndpointConfigurationRequest_None = &s8oKn
+
+var EndpointConfigurationResponse = &svasm
+var EndpointConfigurationResponse_CertificateArn = &snnoK
+var EndpointConfigurationResponse_DomainName = &sKvMK
+var EndpointConfigurationResponse_PortalDefaultDomainName = &snE3c
+var EndpointConfigurationResponse_PortalDomainHostedZoneId = &sFFMT
+
+var EndpointDisplayContent = &sH7nr
+var EndpointDisplayContent_None = &sWXFf
+var EndpointDisplayContent_Overrides = &soIZJ
+
+var EndpointDisplayContentResponse = &sorF8
+var EndpointDisplayContentResponse_Body = &sbGhS
+var EndpointDisplayContentResponse_Endpoint = &sYYox
+var EndpointDisplayContentResponse_OperationName = &sZPah
+
+var EndpointType = &sRWh6
+var EndpointType_REGIONAL = &sHqFK
+var EndpointType_EDGE = &s2S5x
+
+var _ExportedApi = &s6lzv
+
+var _Id = &stlYD
+
+var IdentifierParts = &s7v5V
+var IdentifierParts_Method = &sEKby
+var IdentifierParts_Path = &sbETr
+var IdentifierParts_RestApiId = &s0dxz
+var IdentifierParts_Stage = &sVEZk
+
+var _IdentitySourceList = &sqPzJ
+var _IdentitySourceList_member = &sXhd4
+
+var _IntegerWithLengthBetween0And3600 = &sYwz6
+
+var _IntegerWithLengthBetween50And30000 = &sPRaR
+
+var _IntegerWithLengthBetweenMinus1And86400 = &szTGa
+
+var Integration = &sIbdj
+var Integration_ApiGatewayManaged = &sB3YM
+var Integration_ConnectionId = &shjpw
+var Integration_ConnectionType = &sEeA8
+var Integration_ContentHandlingStrategy = &sc9uz
+var Integration_CredentialsArn = &sB8gr
+var Integration_Description = &slZNT
+var Integration_IntegrationId = &sjndM
+var Integration_IntegrationMethod = &svfuf
+var Integration_IntegrationResponseSelectionExpression = &sf9Xo
+var Integration_IntegrationSubtype = &sOsxw
+var Integration_IntegrationType = &sgW0Y
+var Integration_IntegrationUri = &svEUg
+var Integration_PassthroughBehavior = &sh34x
+var Integration_PayloadFormatVersion = &sniO5
+var Integration_RequestParameters = &sFEa1
+var Integration_RequestTemplates = &sf95K
+var Integration_ResponseParameters = &sxGqn
+var Integration_TemplateSelectionExpression = &sEzKQ
+var Integration_TimeoutInMillis = &s1AJu
+var Integration_TlsConfig = &sYPuc
+
+var _IntegrationParameters = &skd8e
+var _IntegrationParameters_key = &sq0wO
+var _IntegrationParameters_value = &sYRhx
+
+var IntegrationResponse = &sRj6Q
+var IntegrationResponse_ContentHandlingStrategy = &s73Wz
+var IntegrationResponse_IntegrationResponseId = &spS2M
+var IntegrationResponse_IntegrationResponseKey = &sgMiy
+var IntegrationResponse_ResponseParameters = &ssods
+var IntegrationResponse_ResponseTemplates = &sR7GY
+var IntegrationResponse_TemplateSelectionExpression = &sMjvE
+
+var IntegrationType = &ssLIZ
+var IntegrationType_AWS = &sdYAx
+var IntegrationType_HTTP = &sQPi8
+var IntegrationType_MOCK = &sxGkM
+var IntegrationType_HTTP_PROXY = &sW6Iq
+var IntegrationType_AWS_PROXY = &sAzmp
+
+var IpAddressType = &s13cx
+var IpAddressType_ipv4 = &sBav8
+var IpAddressType_dualstack = &sCJCI
+
+var JWTConfiguration = &sevIs
+var JWTConfiguration_Audience = &sKhFE
+var JWTConfiguration_Issuer = &sjgyI
+
+var LoggingLevel = &s7T9e
+var LoggingLevel_ERROR = &sYPPO
+var LoggingLevel_INFO = &sTLoN
+var LoggingLevel_OFF = &sHQjc
+
+var _MaxResults = &sXYwW
+
+var Model = &sl9pL
+var Model_ContentType = &sHb4l
+var Model_Description = &soru4
+var Model_ModelId = &sm463
+var Model_Name = &sahka
+var Model_Schema = &stmEO
+
+var MutualTlsAuthentication = &sA1hl
+var MutualTlsAuthentication_TruststoreUri = &sxNPT
+var MutualTlsAuthentication_TruststoreVersion = &sNBQw
+var MutualTlsAuthentication_TruststoreWarnings = &sDHOL
+
+var MutualTlsAuthenticationInput = &sUk4Q
+var MutualTlsAuthenticationInput_TruststoreUri = &sKdBk
+var MutualTlsAuthenticationInput_TruststoreVersion = &sbbav
+
+var _NextToken = &sEW8R
+
+var None = &sZDOl
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+var NotFoundException_ResourceType = &sJNVh
+
+var ParameterConstraints = &sDuZY
+var ParameterConstraints_Required = &srEt6
+
+var PassthroughBehavior = &s5nkj
+var PassthroughBehavior_WHEN_NO_MATCH = &s7OvQ
+var PassthroughBehavior_NEVER = &srkWH
+var PassthroughBehavior_WHEN_NO_TEMPLATES = &srmWX
+
+var PortalContent = &suv5u
+var PortalContent_Description = &s3OoO
+var PortalContent_DisplayName = &sf9pg
+var PortalContent_Theme = &sEgKy
+
+var PortalProductSummary = &sb1Vm
+var PortalProductSummary_Description = &sOgc1
+var PortalProductSummary_DisplayName = &sNsK6
+var PortalProductSummary_LastModified = &s4sBl
+var PortalProductSummary_PortalProductArn = &scMar
+var PortalProductSummary_PortalProductId = &sXics
+var PortalProductSummary_Tags = &szdNy
+
+var PortalSummary = &s8MdE
+var PortalSummary_Authorization = &sqPRU
+var PortalSummary_EndpointConfiguration = &stSmQ
+var PortalSummary_IncludedPortalProductArns = &sSzEO
+var PortalSummary_LastModified = &sncxG
+var PortalSummary_LastPublished = &sBeZi
+var PortalSummary_LastPublishedDescription = &sCYXz
+var PortalSummary_PortalArn = &sDeIL
+var PortalSummary_PortalContent = &sIqnT
+var PortalSummary_PortalId = &snFiW
+var PortalSummary_Preview = &sXKFM
+var PortalSummary_PublishStatus = &sfmT8
+var PortalSummary_RumAppMonitorName = &sFRHi
+var PortalSummary_StatusException = &shXU7
+var PortalSummary_Tags = &sMZuF
+
+var PortalTheme = &ssYjC
+var PortalTheme_CustomColors = &s9WIx
+var PortalTheme_LogoLastUploaded = &sIfxm
+
+var Preview = &sCahs
+var Preview_PreviewStatus = &sYEPl
+var Preview_PreviewUrl = &slUYr
+var Preview_StatusException = &s8NAo
+
+var PreviewStatus = &siRaX
+var PreviewStatus_PREVIEW_IN_PROGRESS = &s99sb
+var PreviewStatus_PREVIEW_FAILED = &s2c4K
+var PreviewStatus_PREVIEW_READY = &sU2b2
+
+var ProductPageSummaryNoBody = &sn9xR
+var ProductPageSummaryNoBody_LastModified = &sBDP4
+var ProductPageSummaryNoBody_PageTitle = &sPMZk
+var ProductPageSummaryNoBody_ProductPageArn = &sm30a
+var ProductPageSummaryNoBody_ProductPageId = &swPQt
+
+var ProductRestEndpointPageSummaryNoBody = &sS3tj
+var ProductRestEndpointPageSummaryNoBody_Endpoint = &slo4M
+var ProductRestEndpointPageSummaryNoBody_LastModified = &sVgYV
+var ProductRestEndpointPageSummaryNoBody_OperationName = &stKhT
+var ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageArn = &st946
+var ProductRestEndpointPageSummaryNoBody_ProductRestEndpointPageId = &s6ZCa
+var ProductRestEndpointPageSummaryNoBody_RestEndpointIdentifier = &sRUmT
+var ProductRestEndpointPageSummaryNoBody_Status = &si8b7
+var ProductRestEndpointPageSummaryNoBody_StatusException = &sNfx3
+var ProductRestEndpointPageSummaryNoBody_TryItState = &svxgr
+
+var ProtocolType = &sJ6dN
+var ProtocolType_WEBSOCKET = &sp6Ne
+var ProtocolType_HTTP = &syUau
+
+var PublishStatus = &sURui
+var PublishStatus_PUBLISHED = &sB6Z7
+var PublishStatus_PUBLISH_IN_PROGRESS = &sQC6Q
+var PublishStatus_PUBLISH_FAILED = &s0Tr2
+var PublishStatus_DISABLE_IN_PROGRESS = &smNJD
+var PublishStatus_DISABLE_FAILED = &saT3B
+var PublishStatus_DISABLED = &sgIsp
+
+var _ResponseParameters = &sA33d
+var _ResponseParameters_key = &sJqUr
+var _ResponseParameters_value = &scR7o
+
+var RestEndpointIdentifier = &sA5xa
+var RestEndpointIdentifier_IdentifierParts = &su4CO
+
+var Route = &secrv
+var Route_ApiGatewayManaged = &sLuDV
+var Route_ApiKeyRequired = &sdZhH
+var Route_AuthorizationScopes = &ssFnO
+var Route_AuthorizationType = &sMXtc
+var Route_AuthorizerId = &sU99a
+var Route_ModelSelectionExpression = &sb8B2
+var Route_OperationName = &sIMUk
+var Route_RequestModels = &sQSyG
+var Route_RequestParameters = &sA3AY
+var Route_RouteId = &se8mg
+var Route_RouteKey = &sFjmj
+var Route_RouteResponseSelectionExpression = &sYxiq
+var Route_Target = &sKqeX
+
+var _RouteModels = &sq61P
+var _RouteModels_key = &shjwH
+var _RouteModels_value = &syUAj
+
+var _RouteParameters = &spWPa
+var _RouteParameters_key = &s4nt5
+var _RouteParameters_value = &srcCg
+
+var RouteResponse = &s9m2r
+var RouteResponse_ModelSelectionExpression = &sbVGF
+var RouteResponse_ResponseModels = &sznms
+var RouteResponse_ResponseParameters = &s8R2v
+var RouteResponse_RouteResponseId = &shpA5
+var RouteResponse_RouteResponseKey = &shQTD
+
+var RouteSettings = &s8NpR
+var RouteSettings_DataTraceEnabled = &sojIq
+var RouteSettings_DetailedMetricsEnabled = &swyRh
+var RouteSettings_LoggingLevel = &swl5C
+var RouteSettings_ThrottlingBurstLimit = &sO7HM
+var RouteSettings_ThrottlingRateLimit = &sR8xc
+
+var _RouteSettingsMap = &swBc7
+var _RouteSettingsMap_key = &szB78
+var _RouteSettingsMap_value = &sDRz2
+
+var RoutingMode = &sD1BD
+var RoutingMode_API_MAPPING_ONLY = &sCneQ
+var RoutingMode_ROUTING_RULE_ONLY = &sSqvZ
+var RoutingMode_ROUTING_RULE_THEN_API_MAPPING = &slzRg
+
+var RoutingRule = &smymi
+var RoutingRule_Actions = &skpGh
+var RoutingRule_Conditions = &sKYOv
+var RoutingRule_Priority = &sKN3K
+var RoutingRule_RoutingRuleArn = &s9HR5
+var RoutingRule_RoutingRuleId = &sycVy
+
+var RoutingRuleAction = &sps6N
+var RoutingRuleAction_InvokeApi = &sfw8T
+
+var RoutingRuleActionInvokeApi = &sYjTO
+var RoutingRuleActionInvokeApi_ApiId = &sCWuV
+var RoutingRuleActionInvokeApi_Stage = &sDrbw
+var RoutingRuleActionInvokeApi_StripBasePath = &sNeMD
+
+var RoutingRuleCondition = &sCMQA
+var RoutingRuleCondition_MatchBasePaths = &sLKCk
+var RoutingRuleCondition_MatchHeaders = &snZKn
+
+var RoutingRuleMatchBasePaths = &sbDMU
+var RoutingRuleMatchBasePaths_AnyOf = &seaw2
+
+var RoutingRuleMatchHeaders = &s5wHx
+var RoutingRuleMatchHeaders_AnyOf = &sxySh
+
+var RoutingRuleMatchHeaderValue = &s4xVT
+var RoutingRuleMatchHeaderValue_Header = &sB0sj
+var RoutingRuleMatchHeaderValue_ValueGlob = &s5YwF
+
+var _RoutingRulePriority = &s7uEy
+
+var Section = &srZoS
+var Section_ProductRestEndpointPageArns = &sj4k6
+var Section_SectionName = &sRc7w
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var SecurityPolicy = &sANy8
+var SecurityPolicy_TLS_1_0 = &svy6P
+var SecurityPolicy_TLS_1_2 = &sRaEj
+
+var _SelectionExpression = &sIKtV
+
+var _SelectionKey = &sqGMt
+
+var Stage = &swlS6
+var Stage_AccessLogSettings = &sW69a
+var Stage_ApiGatewayManaged = &sJNDT
+var Stage_AutoDeploy = &s6F8z
+var Stage_ClientCertificateId = &s8Zsd
+var Stage_CreatedDate = &skC7Q
+var Stage_DefaultRouteSettings = &sga0U
+var Stage_DeploymentId = &sfiVu
+var Stage_Description = &s8ImE
+var Stage_LastDeploymentStatusMessage = &s6Bid
+var Stage_LastUpdatedDate = &s1oJI
+var Stage_RouteSettings = &sddWw
+var Stage_StageName = &s793G
+var Stage_StageVariables = &sooCJ
+var Stage_Tags = &sok3P
+
+var _StageVariablesMap = &sQxUK
+var _StageVariablesMap_key = &suAZV
+var _StageVariablesMap_value = &scFQM
+
+var Status = &sc8Ol
+var Status_AVAILABLE = &scMQE
+var Status_IN_PROGRESS = &sXDQA
+var Status_FAILED = &sfTdt
+
+var StatusException = &sGL9c
+var StatusException_Exception = &squfZ
+var StatusException_Message = &saw05
+
+var _StringWithLengthBetween0And1024 = &sXZRi
+
+var _StringWithLengthBetween0And2048 = &sygea
+
+var _StringWithLengthBetween0And32K = &sLmto
+
+var _StringWithLengthBetween1And1024 = &s7Z8O
+
+var _StringWithLengthBetween1And128 = &s543E
+
+var _StringWithLengthBetween1And1600 = &sYAKx
+
+var _StringWithLengthBetween1And256 = &skGFB
+
+var _StringWithLengthBetween1And512 = &siCKm
+
+var _StringWithLengthBetween1And64 = &s4jkk
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TemplateMap = &sgOcs
+var _TemplateMap_key = &sFfOa
+var _TemplateMap_value = &s5c1C
+
+var TlsConfig = &sYt1Y
+var TlsConfig_ServerNameToVerify = &srDqH
+
+var TlsConfigInput = &sxIIy
+var TlsConfigInput_ServerNameToVerify = &sZ3hc
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_LimitType = &slThh
+var TooManyRequestsException_Message = &suCcj
+
+var TryItState = &sMp4h
+var TryItState_ENABLED = &s2e2T
+var TryItState_DISABLED = &stOen
+
+var _UriWithLengthBetween1And2048 = &sWP4A
+
+var VpcLink = &swtpB
+var VpcLink_CreatedDate = &sVLFD
+var VpcLink_Name = &sZOxK
+var VpcLink_SecurityGroupIds = &sK7FQ
+var VpcLink_SubnetIds = &scAl2
+var VpcLink_Tags = &sfBPj
+var VpcLink_VpcLinkId = &sotWp
+var VpcLink_VpcLinkStatus = &sKGr4
+var VpcLink_VpcLinkStatusMessage = &sR0lA
+var VpcLink_VpcLinkVersion = &sLJR7
+
+var VpcLinkStatus = &s49vj
+var VpcLinkStatus_PENDING = &sybtp
+var VpcLinkStatus_AVAILABLE = &sDmAo
+var VpcLinkStatus_DELETING = &sz4J4
+var VpcLinkStatus_FAILED = &sHUd2
+var VpcLinkStatus_INACTIVE = &sCxPr
+
+var VpcLinkVersion = &srTEt
+var VpcLinkVersion_V2 = &scEli
+
+var CreateApiRequest = &sciPc
+var CreateApiRequest_ApiKeySelectionExpression = &s6HD4
+var CreateApiRequest_CorsConfiguration = &sCncz
+var CreateApiRequest_CredentialsArn = &shTIZ
+var CreateApiRequest_Description = &sNlDr
+var CreateApiRequest_DisableSchemaValidation = &sv8MQ
+var CreateApiRequest_DisableExecuteApiEndpoint = &s9Q7j
+var CreateApiRequest_IpAddressType = &sdvTT
+var CreateApiRequest_Name = &sTrFy
+var CreateApiRequest_ProtocolType = &s6SZH
+var CreateApiRequest_RouteKey = &sbv2b
+var CreateApiRequest_RouteSelectionExpression = &s2AM3
+var CreateApiRequest_Tags = &swyYZ
+var CreateApiRequest_Target = &sjRiK
+var CreateApiRequest_Version = &sDmga
+
+var CreateApiMappingRequest = &slE7M
+var CreateApiMappingRequest_ApiId = &svhXl
+var CreateApiMappingRequest_ApiMappingKey = &soM4a
+var CreateApiMappingRequest_DomainName = &saUdL
+var CreateApiMappingRequest_Stage = &sZjE5
+
+var CreateApiMappingResponse = &s4P9Z
+var CreateApiMappingResponse_ApiId = &sUUIv
+var CreateApiMappingResponse_ApiMappingId = &s7UOJ
+var CreateApiMappingResponse_ApiMappingKey = &saGAC
+var CreateApiMappingResponse_Stage = &sYTWZ
+
+var CreateApiResponse = &soqyW
+var CreateApiResponse_ApiEndpoint = &syZSZ
+var CreateApiResponse_ApiGatewayManaged = &sdsbY
+var CreateApiResponse_ApiId = &sFefa
+var CreateApiResponse_ApiKeySelectionExpression = &sIfMH
+var CreateApiResponse_CorsConfiguration = &sHQ7r
+var CreateApiResponse_CreatedDate = &sF3dv
+var CreateApiResponse_Description = &svwpN
+var CreateApiResponse_DisableSchemaValidation = &scudt
+var CreateApiResponse_DisableExecuteApiEndpoint = &sSQq9
+var CreateApiResponse_ImportInfo = &skAgW
+var CreateApiResponse_IpAddressType = &s0bMH
+var CreateApiResponse_Name = &savGE
+var CreateApiResponse_ProtocolType = &s8ar2
+var CreateApiResponse_RouteSelectionExpression = &so8Nl
+var CreateApiResponse_Tags = &sXzP4
+var CreateApiResponse_Version = &soDGn
+var CreateApiResponse_Warnings = &syyAb
+
+var CreateAuthorizerRequest = &sefFn
+var CreateAuthorizerRequest_ApiId = &s0JON
+var CreateAuthorizerRequest_AuthorizerCredentialsArn = &sdzFR
+var CreateAuthorizerRequest_AuthorizerPayloadFormatVersion = &sSfSB
+var CreateAuthorizerRequest_AuthorizerResultTtlInSeconds = &sJZnu
+var CreateAuthorizerRequest_AuthorizerType = &shDMV
+var CreateAuthorizerRequest_AuthorizerUri = &stSoe
+var CreateAuthorizerRequest_EnableSimpleResponses = &sWGuB
+var CreateAuthorizerRequest_IdentitySource = &sVI8h
+var CreateAuthorizerRequest_IdentityValidationExpression = &seSpX
+var CreateAuthorizerRequest_JwtConfiguration = &siiai
+var CreateAuthorizerRequest_Name = &s0Xn5
+
+var CreateAuthorizerResponse = &sh8Ni
+var CreateAuthorizerResponse_AuthorizerCredentialsArn = &sCv6K
+var CreateAuthorizerResponse_AuthorizerId = &sNt2q
+var CreateAuthorizerResponse_AuthorizerPayloadFormatVersion = &sV5xT
+var CreateAuthorizerResponse_AuthorizerResultTtlInSeconds = &sslTI
+var CreateAuthorizerResponse_AuthorizerType = &sF0VB
+var CreateAuthorizerResponse_AuthorizerUri = &slYYK
+var CreateAuthorizerResponse_EnableSimpleResponses = &sf0ie
+var CreateAuthorizerResponse_IdentitySource = &s4TSo
+var CreateAuthorizerResponse_IdentityValidationExpression = &sZ8Cl
+var CreateAuthorizerResponse_JwtConfiguration = &s6y8S
+var CreateAuthorizerResponse_Name = &seet0
+
+var CreateDeploymentRequest = &syzqx
+var CreateDeploymentRequest_ApiId = &sf8Wh
+var CreateDeploymentRequest_Description = &s8rhY
+var CreateDeploymentRequest_StageName = &sokdR
+
+var CreateDeploymentResponse = &s91e5
+var CreateDeploymentResponse_AutoDeployed = &szib4
+var CreateDeploymentResponse_CreatedDate = &si7b0
+var CreateDeploymentResponse_DeploymentId = &sLuqL
+var CreateDeploymentResponse_DeploymentStatus = &sZaOM
+var CreateDeploymentResponse_DeploymentStatusMessage = &s2O8k
+var CreateDeploymentResponse_Description = &sMWoC
+
+var CreateDomainNameRequest = &sl5wM
+var CreateDomainNameRequest_DomainName = &sPH10
+var CreateDomainNameRequest_DomainNameConfigurations = &sLw5Z
+var CreateDomainNameRequest_MutualTlsAuthentication = &sNjKW
+var CreateDomainNameRequest_RoutingMode = &s8WiD
+var CreateDomainNameRequest_Tags = &sC5A1
+
+var CreateDomainNameResponse = &sVfTj
+var CreateDomainNameResponse_ApiMappingSelectionExpression = &sOw9K
+var CreateDomainNameResponse_DomainName = &sRGwk
+var CreateDomainNameResponse_DomainNameArn = &s01R6
+var CreateDomainNameResponse_DomainNameConfigurations = &sHGZ4
+var CreateDomainNameResponse_MutualTlsAuthentication = &soO4h
+var CreateDomainNameResponse_RoutingMode = &sc0Q4
+var CreateDomainNameResponse_Tags = &sZmtt
+
+var CreateIntegrationRequest = &sV1dz
+var CreateIntegrationRequest_ApiId = &sr4CV
+var CreateIntegrationRequest_ConnectionId = &sFRRx
+var CreateIntegrationRequest_ConnectionType = &siFq7
+var CreateIntegrationRequest_ContentHandlingStrategy = &sRpel
+var CreateIntegrationRequest_CredentialsArn = &shfl9
+var CreateIntegrationRequest_Description = &szZNt
+var CreateIntegrationRequest_IntegrationMethod = &sFeAa
+var CreateIntegrationRequest_IntegrationSubtype = &sLaLd
+var CreateIntegrationRequest_IntegrationType = &sGXkn
+var CreateIntegrationRequest_IntegrationUri = &suhis
+var CreateIntegrationRequest_PassthroughBehavior = &sr2qH
+var CreateIntegrationRequest_PayloadFormatVersion = &sKL5n
+var CreateIntegrationRequest_RequestParameters = &s1zUg
+var CreateIntegrationRequest_RequestTemplates = &s0H3j
+var CreateIntegrationRequest_ResponseParameters = &snkIF
+var CreateIntegrationRequest_TemplateSelectionExpression = &sMcnl
+var CreateIntegrationRequest_TimeoutInMillis = &sM4ag
+var CreateIntegrationRequest_TlsConfig = &sDRwx
+
+var CreateIntegrationResult = &siW6l
+var CreateIntegrationResult_ApiGatewayManaged = &sgDyK
+var CreateIntegrationResult_ConnectionId = &s7oKx
+var CreateIntegrationResult_ConnectionType = &s5ZAH
+var CreateIntegrationResult_ContentHandlingStrategy = &smRFg
+var CreateIntegrationResult_CredentialsArn = &sDPjm
+var CreateIntegrationResult_Description = &skqzW
+var CreateIntegrationResult_IntegrationId = &sUyyN
+var CreateIntegrationResult_IntegrationMethod = &sLcjD
+var CreateIntegrationResult_IntegrationResponseSelectionExpression = &sIu3h
+var CreateIntegrationResult_IntegrationSubtype = &sPhLM
+var CreateIntegrationResult_IntegrationType = &sIk8N
+var CreateIntegrationResult_IntegrationUri = &sHIe6
+var CreateIntegrationResult_PassthroughBehavior = &sSaVs
+var CreateIntegrationResult_PayloadFormatVersion = &satKR
+var CreateIntegrationResult_RequestParameters = &sNWsI
+var CreateIntegrationResult_RequestTemplates = &smwgj
+var CreateIntegrationResult_ResponseParameters = &sSFSo
+var CreateIntegrationResult_TemplateSelectionExpression = &sVgv5
+var CreateIntegrationResult_TimeoutInMillis = &smD5t
+var CreateIntegrationResult_TlsConfig = &s007h
+
+var CreateIntegrationResponseRequest = &sURcZ
+var CreateIntegrationResponseRequest_ApiId = &spd6d
+var CreateIntegrationResponseRequest_ContentHandlingStrategy = &szr0k
+var CreateIntegrationResponseRequest_IntegrationId = &s1UfN
+var CreateIntegrationResponseRequest_IntegrationResponseKey = &sCl2Z
+var CreateIntegrationResponseRequest_ResponseParameters = &sz4AN
+var CreateIntegrationResponseRequest_ResponseTemplates = &s5ePK
+var CreateIntegrationResponseRequest_TemplateSelectionExpression = &sW0JA
+
+var CreateIntegrationResponseResponse = &sfrRw
+var CreateIntegrationResponseResponse_ContentHandlingStrategy = &sTFIG
+var CreateIntegrationResponseResponse_IntegrationResponseId = &sQqsG
+var CreateIntegrationResponseResponse_IntegrationResponseKey = &sbVZz
+var CreateIntegrationResponseResponse_ResponseParameters = &syMXI
+var CreateIntegrationResponseResponse_ResponseTemplates = &sn8tM
+var CreateIntegrationResponseResponse_TemplateSelectionExpression = &sukWd
+
+var CreateModelRequest = &swMMi
+var CreateModelRequest_ApiId = &sxx7y
+var CreateModelRequest_ContentType = &shSMv
+var CreateModelRequest_Description = &sdkCe
+var CreateModelRequest_Name = &sGp2o
+var CreateModelRequest_Schema = &sUQnY
+
+var CreateModelResponse = &sx7Xx
+var CreateModelResponse_ContentType = &sdnE4
+var CreateModelResponse_Description = &s2WLU
+var CreateModelResponse_ModelId = &s55Km
+var CreateModelResponse_Name = &sB4Vr
+var CreateModelResponse_Schema = &sSqE4
+
+var CreatePortalRequest = &sMZv8
+var CreatePortalRequest_Authorization = &s6ebP
+var CreatePortalRequest_EndpointConfiguration = &s0O4p
+var CreatePortalRequest_IncludedPortalProductArns = &sUgft
+var CreatePortalRequest_LogoUri = &svWDT
+var CreatePortalRequest_PortalContent = &smlD7
+var CreatePortalRequest_RumAppMonitorName = &sFMXZ
+var CreatePortalRequest_Tags = &sQnu3
+
+var CreatePortalResponse = &sfQzy
+var CreatePortalResponse_Authorization = &sOxtD
+var CreatePortalResponse_EndpointConfiguration = &sgkr5
+var CreatePortalResponse_IncludedPortalProductArns = &s8Gq1
+var CreatePortalResponse_LastModified = &sqb7j
+var CreatePortalResponse_LastPublished = &sgU9n
+var CreatePortalResponse_LastPublishedDescription = &sGC5m
+var CreatePortalResponse_PortalArn = &svRUq
+var CreatePortalResponse_PortalContent = &sQPLX
+var CreatePortalResponse_PortalId = &sg2Dq
+var CreatePortalResponse_PublishStatus = &s4NCb
+var CreatePortalResponse_RumAppMonitorName = &sag5u
+var CreatePortalResponse_StatusException = &svajq
+var CreatePortalResponse_Tags = &sprXB
+
+var CreatePortalProductRequest = &shKyq
+var CreatePortalProductRequest_Description = &sebtt
+var CreatePortalProductRequest_DisplayName = &sF9RW
+var CreatePortalProductRequest_Tags = &syjld
+
+var CreatePortalProductResponse = &sRKrn
+var CreatePortalProductResponse_Description = &saGlj
+var CreatePortalProductResponse_DisplayName = &s3LcG
+var CreatePortalProductResponse_DisplayOrder = &sIgHo
+var CreatePortalProductResponse_LastModified = &s8Cpu
+var CreatePortalProductResponse_PortalProductArn = &s69pY
+var CreatePortalProductResponse_PortalProductId = &saVcE
+var CreatePortalProductResponse_Tags = &s79bz
+
+var CreateProductPageRequest = &sDm1y
+var CreateProductPageRequest_DisplayContent = &sfstL
+var CreateProductPageRequest_PortalProductId = &s7dFy
+
+var CreateProductPageResponse = &sf3C2
+var CreateProductPageResponse_DisplayContent = &s3zf7
+var CreateProductPageResponse_LastModified = &snsy9
+var CreateProductPageResponse_ProductPageArn = &sg6z5
+var CreateProductPageResponse_ProductPageId = &soHVd
+
+var CreateProductRestEndpointPageRequest = &sZ11c
+var CreateProductRestEndpointPageRequest_DisplayContent = &sCLz2
+var CreateProductRestEndpointPageRequest_PortalProductId = &slFSf
+var CreateProductRestEndpointPageRequest_RestEndpointIdentifier = &sqhWC
+var CreateProductRestEndpointPageRequest_TryItState = &s44ue
+
+var CreateProductRestEndpointPageResponse = &s5oOE
+var CreateProductRestEndpointPageResponse_DisplayContent = &scw8D
+var CreateProductRestEndpointPageResponse_LastModified = &sNErK
+var CreateProductRestEndpointPageResponse_ProductRestEndpointPageArn = &soEEr
+var CreateProductRestEndpointPageResponse_ProductRestEndpointPageId = &sH2u7
+var CreateProductRestEndpointPageResponse_RestEndpointIdentifier = &sSTPB
+var CreateProductRestEndpointPageResponse_Status = &scd48
+var CreateProductRestEndpointPageResponse_StatusException = &s8NY7
+var CreateProductRestEndpointPageResponse_TryItState = &sEOAb
+
+var CreateRouteRequest = &svJmY
+var CreateRouteRequest_ApiId = &sHC77
+var CreateRouteRequest_ApiKeyRequired = &sygHk
+var CreateRouteRequest_AuthorizationScopes = &ssaTA
+var CreateRouteRequest_AuthorizationType = &s9x1u
+var CreateRouteRequest_AuthorizerId = &sI3Y0
+var CreateRouteRequest_ModelSelectionExpression = &shC5o
+var CreateRouteRequest_OperationName = &sI3Kg
+var CreateRouteRequest_RequestModels = &sbSl7
+var CreateRouteRequest_RequestParameters = &sTXGq
+var CreateRouteRequest_RouteKey = &s6hzS
+var CreateRouteRequest_RouteResponseSelectionExpression = &s1qkp
+var CreateRouteRequest_Target = &s6UVA
+
+var CreateRouteResult = &sEO80
+var CreateRouteResult_ApiGatewayManaged = &sUhR9
+var CreateRouteResult_ApiKeyRequired = &sbBYY
+var CreateRouteResult_AuthorizationScopes = &sh5Sf
+var CreateRouteResult_AuthorizationType = &sDoik
+var CreateRouteResult_AuthorizerId = &s2zAZ
+var CreateRouteResult_ModelSelectionExpression = &sPgEc
+var CreateRouteResult_OperationName = &s5VtF
+var CreateRouteResult_RequestModels = &s7Uco
+var CreateRouteResult_RequestParameters = &sE96I
+var CreateRouteResult_RouteId = &sf3rv
+var CreateRouteResult_RouteKey = &sm7ke
+var CreateRouteResult_RouteResponseSelectionExpression = &sJOy7
+var CreateRouteResult_Target = &sflle
+
+var CreateRouteResponseRequest = &sMXGZ
+var CreateRouteResponseRequest_ApiId = &sT0tY
+var CreateRouteResponseRequest_ModelSelectionExpression = &sXM9x
+var CreateRouteResponseRequest_ResponseModels = &sV3cA
+var CreateRouteResponseRequest_ResponseParameters = &sopI5
+var CreateRouteResponseRequest_RouteId = &st9jF
+var CreateRouteResponseRequest_RouteResponseKey = &sDcLa
+
+var CreateRouteResponseResponse = &sdbMw
+var CreateRouteResponseResponse_ModelSelectionExpression = &sTD10
+var CreateRouteResponseResponse_ResponseModels = &snr4S
+var CreateRouteResponseResponse_ResponseParameters = &sRLCC
+var CreateRouteResponseResponse_RouteResponseId = &sfMgS
+var CreateRouteResponseResponse_RouteResponseKey = &svnAN
+
+var CreateRoutingRuleRequest = &sL10J
+var CreateRoutingRuleRequest_Actions = &s3mwV
+var CreateRoutingRuleRequest_Conditions = &sUfVJ
+var CreateRoutingRuleRequest_DomainName = &sL8aN
+var CreateRoutingRuleRequest_DomainNameId = &sNwWF
+var CreateRoutingRuleRequest_Priority = &sOI3R
+
+var CreateRoutingRuleResponse = &sIs0C
+var CreateRoutingRuleResponse_Actions = &sD3TD
+var CreateRoutingRuleResponse_Conditions = &sYS8N
+var CreateRoutingRuleResponse_Priority = &sbbGh
+var CreateRoutingRuleResponse_RoutingRuleArn = &svoeB
+var CreateRoutingRuleResponse_RoutingRuleId = &sfUhl
+
+var CreateStageRequest = &savZA
+var CreateStageRequest_AccessLogSettings = &sHQ4f
+var CreateStageRequest_ApiId = &sNEVO
+var CreateStageRequest_AutoDeploy = &sHEaj
+var CreateStageRequest_ClientCertificateId = &shOMn
+var CreateStageRequest_DefaultRouteSettings = &suRCU
+var CreateStageRequest_DeploymentId = &sJCrC
+var CreateStageRequest_Description = &slnpr
+var CreateStageRequest_RouteSettings = &sbDmb
+var CreateStageRequest_StageName = &sSSgO
+var CreateStageRequest_StageVariables = &sshZk
+var CreateStageRequest_Tags = &s0oH0
+
+var CreateStageResponse = &sZxmk
+var CreateStageResponse_AccessLogSettings = &sTRBJ
+var CreateStageResponse_ApiGatewayManaged = &sCg3Q
+var CreateStageResponse_AutoDeploy = &sw9PM
+var CreateStageResponse_ClientCertificateId = &sC9SG
+var CreateStageResponse_CreatedDate = &sWDE1
+var CreateStageResponse_DefaultRouteSettings = &sR617
+var CreateStageResponse_DeploymentId = &s5M6i
+var CreateStageResponse_Description = &sWjpl
+var CreateStageResponse_LastDeploymentStatusMessage = &sFlwD
+var CreateStageResponse_LastUpdatedDate = &ssUWI
+var CreateStageResponse_RouteSettings = &sQMTk
+var CreateStageResponse_StageName = &s5i9W
+var CreateStageResponse_StageVariables = &sro38
+var CreateStageResponse_Tags = &s2JDX
+
+var CreateVpcLinkRequest = &shuAt
+var CreateVpcLinkRequest_Name = &su2nY
+var CreateVpcLinkRequest_SecurityGroupIds = &s99jM
+var CreateVpcLinkRequest_SubnetIds = &sVp1l
+var CreateVpcLinkRequest_Tags = &s4Ug3
+
+var CreateVpcLinkResponse = &sHEDO
+var CreateVpcLinkResponse_CreatedDate = &sJ92L
+var CreateVpcLinkResponse_Name = &sNG6p
+var CreateVpcLinkResponse_SecurityGroupIds = &sBmyt
+var CreateVpcLinkResponse_SubnetIds = &shOO8
+var CreateVpcLinkResponse_Tags = &sXVuJ
+var CreateVpcLinkResponse_VpcLinkId = &sf6VX
+var CreateVpcLinkResponse_VpcLinkStatus = &shg2m
+var CreateVpcLinkResponse_VpcLinkStatusMessage = &syp1G
+var CreateVpcLinkResponse_VpcLinkVersion = &sUajQ
+
+var DeleteAccessLogSettingsRequest = &s7qyL
+var DeleteAccessLogSettingsRequest_ApiId = &skFgd
+var DeleteAccessLogSettingsRequest_StageName = &sE7br
+
+var DeleteApiRequest = &sO9fz
+var DeleteApiRequest_ApiId = &srfAn
+
+var DeleteApiMappingRequest = &spm9U
+var DeleteApiMappingRequest_ApiMappingId = &sR64P
+var DeleteApiMappingRequest_DomainName = &s1R6n
+
+var DeleteAuthorizerRequest = &sIEfU
+var DeleteAuthorizerRequest_ApiId = &sfB3J
+var DeleteAuthorizerRequest_AuthorizerId = &s7f8S
+
+var DeleteCorsConfigurationRequest = &s1TA0
+var DeleteCorsConfigurationRequest_ApiId = &sqQk2
+
+var DeleteDeploymentRequest = &svXbj
+var DeleteDeploymentRequest_ApiId = &sNTMY
+var DeleteDeploymentRequest_DeploymentId = &sStHb
+
+var DeleteDomainNameRequest = &sEx1I
+var DeleteDomainNameRequest_DomainName = &se1OT
+
+var DeleteIntegrationRequest = &sj8Ij
+var DeleteIntegrationRequest_ApiId = &sqb2Q
+var DeleteIntegrationRequest_IntegrationId = &sIKY4
+
+var DeleteIntegrationResponseRequest = &sj6m0
+var DeleteIntegrationResponseRequest_ApiId = &srT6y
+var DeleteIntegrationResponseRequest_IntegrationId = &sdGZy
+var DeleteIntegrationResponseRequest_IntegrationResponseId = &sYJ1O
+
+var DeleteModelRequest = &sGeyo
+var DeleteModelRequest_ApiId = &sLWfr
+var DeleteModelRequest_ModelId = &sSuYQ
+
+var DeletePortalRequest = &sHh7w
+var DeletePortalRequest_PortalId = &s6YZy
+
+var DeletePortalProductRequest = &sNL9y
+var DeletePortalProductRequest_PortalProductId = &soWwB
+
+var DeletePortalProductSharingPolicyRequest = &si5Kj
+var DeletePortalProductSharingPolicyRequest_PortalProductId = &siqUx
+
+var DeleteProductPageRequest = &sPRGP
+var DeleteProductPageRequest_PortalProductId = &s8Q7W
+var DeleteProductPageRequest_ProductPageId = &sOTvg
+
+var DeleteProductRestEndpointPageRequest = &sGuvD
+var DeleteProductRestEndpointPageRequest_PortalProductId = &svOBI
+var DeleteProductRestEndpointPageRequest_ProductRestEndpointPageId = &sbegm
+
+var DeleteRouteRequest = &sSHhr
+var DeleteRouteRequest_ApiId = &svCJD
+var DeleteRouteRequest_RouteId = &sx2cz
+
+var DeleteRouteRequestParameterRequest = &s0qXM
+var DeleteRouteRequestParameterRequest_ApiId = &s9i6Z
+var DeleteRouteRequestParameterRequest_RequestParameterKey = &sQiFz
+var DeleteRouteRequestParameterRequest_RouteId = &suyNX
+
+var DeleteRouteResponseRequest = &soLuU
+var DeleteRouteResponseRequest_ApiId = &sWQf1
+var DeleteRouteResponseRequest_RouteId = &sU5QH
+var DeleteRouteResponseRequest_RouteResponseId = &sdkYg
+
+var DeleteRouteSettingsRequest = &sP317
+var DeleteRouteSettingsRequest_ApiId = &sIop6
+var DeleteRouteSettingsRequest_RouteKey = &sjAvn
+var DeleteRouteSettingsRequest_StageName = &sAG5D
+
+var DeleteRoutingRuleRequest = &s6W37
+var DeleteRoutingRuleRequest_DomainName = &s6S2I
+var DeleteRoutingRuleRequest_DomainNameId = &se23K
+var DeleteRoutingRuleRequest_RoutingRuleId = &sArQ8
+
+var DeleteStageRequest = &sZdmA
+var DeleteStageRequest_ApiId = &s830W
+var DeleteStageRequest_StageName = &sRVb1
+
+var DeleteVpcLinkRequest = &sllhb
+var DeleteVpcLinkRequest_VpcLinkId = &sMbpL
+
+var DeleteVpcLinkResponse = &sBsho
+
+var DisablePortalRequest = &ssobq
+var DisablePortalRequest_PortalId = &suFCP
+
+var ExportApiRequest = &sEOzf
+var ExportApiRequest_ApiId = &sI8B6
+var ExportApiRequest_ExportVersion = &sYFAK
+var ExportApiRequest_IncludeExtensions = &sYCzk
+var ExportApiRequest_OutputType = &sr13O
+var ExportApiRequest_Specification = &sTevq
+var ExportApiRequest_StageName = &spD11
+
+var ExportApiResponse = &sBNWY
+var ExportApiResponse_body = &sg9ue
+
+var GetApiRequest = &sHul6
+var GetApiRequest_ApiId = &sMl0l
+
+var GetApiMappingRequest = &s0kxV
+var GetApiMappingRequest_ApiMappingId = &sB4kb
+var GetApiMappingRequest_DomainName = &slgWm
+
+var GetApiMappingResponse = &s8uir
+var GetApiMappingResponse_ApiId = &s2Dns
+var GetApiMappingResponse_ApiMappingId = &si9Oj
+var GetApiMappingResponse_ApiMappingKey = &si0th
+var GetApiMappingResponse_Stage = &sRxCL
+
+var GetApiMappingsRequest = &syEQh
+var GetApiMappingsRequest_DomainName = &sqYmz
+var GetApiMappingsRequest_MaxResults = &sCKB0
+var GetApiMappingsRequest_NextToken = &sVXBM
+
+var GetApiMappingsResponse = &s2usx
+var GetApiMappingsResponse_Items = &sKFMG
+var GetApiMappingsResponse_NextToken = &sv7tE
+
+var GetApiResponse = &srFs2
+var GetApiResponse_ApiEndpoint = &sg8fT
+var GetApiResponse_ApiGatewayManaged = &sDE70
+var GetApiResponse_ApiId = &sBB2b
+var GetApiResponse_ApiKeySelectionExpression = &sbAwL
+var GetApiResponse_CorsConfiguration = &sfZGb
+var GetApiResponse_CreatedDate = &sskQy
+var GetApiResponse_Description = &s0arE
+var GetApiResponse_DisableSchemaValidation = &s378R
+var GetApiResponse_DisableExecuteApiEndpoint = &sXppk
+var GetApiResponse_ImportInfo = &sldvd
+var GetApiResponse_IpAddressType = &s4pzR
+var GetApiResponse_Name = &sGuBE
+var GetApiResponse_ProtocolType = &sYz6O
+var GetApiResponse_RouteSelectionExpression = &sXoQV
+var GetApiResponse_Tags = &sq3u9
+var GetApiResponse_Version = &saoQ6
+var GetApiResponse_Warnings = &sXNLA
+
+var GetApisRequest = &sGP4Q
+var GetApisRequest_MaxResults = &sktxP
+var GetApisRequest_NextToken = &saUtR
+
+var GetApisResponse = &s02Az
+var GetApisResponse_Items = &sty7d
+var GetApisResponse_NextToken = &sCefw
+
+var GetAuthorizerRequest = &szOrJ
+var GetAuthorizerRequest_ApiId = &sH0aP
+var GetAuthorizerRequest_AuthorizerId = &sqmem
+
+var GetAuthorizerResponse = &soK9I
+var GetAuthorizerResponse_AuthorizerCredentialsArn = &s1wTP
+var GetAuthorizerResponse_AuthorizerId = &sjeVr
+var GetAuthorizerResponse_AuthorizerPayloadFormatVersion = &swwB0
+var GetAuthorizerResponse_AuthorizerResultTtlInSeconds = &syVyr
+var GetAuthorizerResponse_AuthorizerType = &sc4xs
+var GetAuthorizerResponse_AuthorizerUri = &s22X4
+var GetAuthorizerResponse_EnableSimpleResponses = &st7Pc
+var GetAuthorizerResponse_IdentitySource = &srjJM
+var GetAuthorizerResponse_IdentityValidationExpression = &sUpOf
+var GetAuthorizerResponse_JwtConfiguration = &s863u
+var GetAuthorizerResponse_Name = &sGUhd
+
+var GetAuthorizersRequest = &sJzuk
+var GetAuthorizersRequest_ApiId = &seB8S
+var GetAuthorizersRequest_MaxResults = &surjf
+var GetAuthorizersRequest_NextToken = &skAVA
+
+var GetAuthorizersResponse = &sfRxD
+var GetAuthorizersResponse_Items = &sOlFn
+var GetAuthorizersResponse_NextToken = &sWz8u
+
+var GetDeploymentRequest = &sdSZ5
+var GetDeploymentRequest_ApiId = &sQlT3
+var GetDeploymentRequest_DeploymentId = &sWWGY
+
+var GetDeploymentResponse = &sDJwN
+var GetDeploymentResponse_AutoDeployed = &srCYj
+var GetDeploymentResponse_CreatedDate = &sWRsR
+var GetDeploymentResponse_DeploymentId = &szbIa
+var GetDeploymentResponse_DeploymentStatus = &sIWSB
+var GetDeploymentResponse_DeploymentStatusMessage = &sfWAP
+var GetDeploymentResponse_Description = &sFAXt
+
+var GetDeploymentsRequest = &sVpQg
+var GetDeploymentsRequest_ApiId = &sEvlR
+var GetDeploymentsRequest_MaxResults = &srxiG
+var GetDeploymentsRequest_NextToken = &sc8jc
+
+var GetDeploymentsResponse = &sARZG
+var GetDeploymentsResponse_Items = &scwZi
+var GetDeploymentsResponse_NextToken = &sGwgs
+
+var GetDomainNameRequest = &sfXiX
+var GetDomainNameRequest_DomainName = &siimD
+
+var GetDomainNameResponse = &sZbAI
+var GetDomainNameResponse_ApiMappingSelectionExpression = &s48B0
+var GetDomainNameResponse_DomainName = &sVpks
+var GetDomainNameResponse_DomainNameArn = &ss6vi
+var GetDomainNameResponse_DomainNameConfigurations = &swGvU
+var GetDomainNameResponse_MutualTlsAuthentication = &sheg7
+var GetDomainNameResponse_RoutingMode = &s3q3m
+var GetDomainNameResponse_Tags = &spoM1
+
+var GetDomainNamesRequest = &smQ7Q
+var GetDomainNamesRequest_MaxResults = &sD0Bg
+var GetDomainNamesRequest_NextToken = &shfFH
+
+var GetDomainNamesResponse = &sskmW
+var GetDomainNamesResponse_Items = &sSWQf
+var GetDomainNamesResponse_NextToken = &smCK3
+
+var GetIntegrationRequest = &snzNx
+var GetIntegrationRequest_ApiId = &sddIV
+var GetIntegrationRequest_IntegrationId = &sECOb
+
+var GetIntegrationResult = &s1UAG
+var GetIntegrationResult_ApiGatewayManaged = &sbjWI
+var GetIntegrationResult_ConnectionId = &sXVQm
+var GetIntegrationResult_ConnectionType = &s5niC
+var GetIntegrationResult_ContentHandlingStrategy = &sHWEK
+var GetIntegrationResult_CredentialsArn = &sq6Vt
+var GetIntegrationResult_Description = &slewB
+var GetIntegrationResult_IntegrationId = &sFXJH
+var GetIntegrationResult_IntegrationMethod = &snRTd
+var GetIntegrationResult_IntegrationResponseSelectionExpression = &sA6HS
+var GetIntegrationResult_IntegrationSubtype = &s10Om
+var GetIntegrationResult_IntegrationType = &ssPZT
+var GetIntegrationResult_IntegrationUri = &sTskT
+var GetIntegrationResult_PassthroughBehavior = &s8LQ5
+var GetIntegrationResult_PayloadFormatVersion = &sP4Kq
+var GetIntegrationResult_RequestParameters = &sfFfw
+var GetIntegrationResult_RequestTemplates = &sxz3n
+var GetIntegrationResult_ResponseParameters = &sULm1
+var GetIntegrationResult_TemplateSelectionExpression = &sUIOt
+var GetIntegrationResult_TimeoutInMillis = &sksrm
+var GetIntegrationResult_TlsConfig = &sgDty
+
+var GetIntegrationResponseRequest = &ssPRy
+var GetIntegrationResponseRequest_ApiId = &sxGGn
+var GetIntegrationResponseRequest_IntegrationId = &sYgu0
+var GetIntegrationResponseRequest_IntegrationResponseId = &sAsRj
+
+var GetIntegrationResponseResponse = &snVUy
+var GetIntegrationResponseResponse_ContentHandlingStrategy = &sric7
+var GetIntegrationResponseResponse_IntegrationResponseId = &soS5a
+var GetIntegrationResponseResponse_IntegrationResponseKey = &swuDY
+var GetIntegrationResponseResponse_ResponseParameters = &s28Vl
+var GetIntegrationResponseResponse_ResponseTemplates = &sSHmE
+var GetIntegrationResponseResponse_TemplateSelectionExpression = &smJrU
+
+var GetIntegrationResponsesRequest = &sJ0ER
+var GetIntegrationResponsesRequest_ApiId = &sc0AX
+var GetIntegrationResponsesRequest_IntegrationId = &suF4x
+var GetIntegrationResponsesRequest_MaxResults = &sWlm7
+var GetIntegrationResponsesRequest_NextToken = &sWaql
+
+var GetIntegrationResponsesResponse = &sj1H2
+var GetIntegrationResponsesResponse_Items = &srIoD
+var GetIntegrationResponsesResponse_NextToken = &sKzPo
+
+var GetIntegrationsRequest = &sC9zu
+var GetIntegrationsRequest_ApiId = &sJ2jq
+var GetIntegrationsRequest_MaxResults = &sOqXq
+var GetIntegrationsRequest_NextToken = &sn8QW
+
+var GetIntegrationsResponse = &sCjc2
+var GetIntegrationsResponse_Items = &sGoih
+var GetIntegrationsResponse_NextToken = &sZJ0V
+
+var GetModelRequest = &sYM97
+var GetModelRequest_ApiId = &sCMef
+var GetModelRequest_ModelId = &sbEke
+
+var GetModelResponse = &sf9Jq
+var GetModelResponse_ContentType = &snmok
+var GetModelResponse_Description = &smoud
+var GetModelResponse_ModelId = &s3F8n
+var GetModelResponse_Name = &s0aI3
+var GetModelResponse_Schema = &s6LYX
+
+var GetModelsRequest = &sf3rf
+var GetModelsRequest_ApiId = &sKigy
+var GetModelsRequest_MaxResults = &s9jIz
+var GetModelsRequest_NextToken = &siXOe
+
+var GetModelsResponse = &sJb0d
+var GetModelsResponse_Items = &sfUf6
+var GetModelsResponse_NextToken = &sPyHz
+
+var GetModelTemplateRequest = &sSMXy
+var GetModelTemplateRequest_ApiId = &s18ju
+var GetModelTemplateRequest_ModelId = &sO7Fk
+
+var GetModelTemplateResponse = &s9A8b
+var GetModelTemplateResponse_Value = &sjTqm
+
+var GetPortalRequest = &s9mlX
+var GetPortalRequest_PortalId = &sGcYR
+
+var GetPortalResponse = &sLJdY
+var GetPortalResponse_Authorization = &sus1H
+var GetPortalResponse_EndpointConfiguration = &s4F2C
+var GetPortalResponse_IncludedPortalProductArns = &sEC1C
+var GetPortalResponse_LastModified = &sxtpU
+var GetPortalResponse_LastPublished = &sctlh
+var GetPortalResponse_LastPublishedDescription = &s1FSG
+var GetPortalResponse_PortalArn = &sjgF7
+var GetPortalResponse_PortalContent = &saDov
+var GetPortalResponse_PortalId = &ss8LV
+var GetPortalResponse_Preview = &sxeKT
+var GetPortalResponse_PublishStatus = &svo2r
+var GetPortalResponse_RumAppMonitorName = &s1v7n
+var GetPortalResponse_StatusException = &sYsKg
+var GetPortalResponse_Tags = &ss8dI
+
+var GetPortalProductRequest = &sphAf
+var GetPortalProductRequest_PortalProductId = &sJutd
+var GetPortalProductRequest_ResourceOwnerAccountId = &sPBQd
+
+var GetPortalProductResponse = &sXZqE
+var GetPortalProductResponse_Description = &skjtN
+var GetPortalProductResponse_DisplayName = &sWbdQ
+var GetPortalProductResponse_DisplayOrder = &svZpb
+var GetPortalProductResponse_LastModified = &sBm1q
+var GetPortalProductResponse_PortalProductArn = &s2wX7
+var GetPortalProductResponse_PortalProductId = &sbCyf
+var GetPortalProductResponse_Tags = &sKuXT
+
+var GetPortalProductSharingPolicyRequest = &swzE5
+var GetPortalProductSharingPolicyRequest_PortalProductId = &sdx1U
+
+var GetPortalProductSharingPolicyResponse = &sGN0Y
+var GetPortalProductSharingPolicyResponse_PolicyDocument = &sD5Y5
+var GetPortalProductSharingPolicyResponse_PortalProductId = &sY5Pj
+
+var GetProductPageRequest = &sbM3L
+var GetProductPageRequest_PortalProductId = &sEwGd
+var GetProductPageRequest_ProductPageId = &sE9NO
+var GetProductPageRequest_ResourceOwnerAccountId = &sxBtn
+
+var GetProductPageResponse = &slhQu
+var GetProductPageResponse_DisplayContent = &sN6Sc
+var GetProductPageResponse_LastModified = &s2eGu
+var GetProductPageResponse_ProductPageArn = &s9MBe
+var GetProductPageResponse_ProductPageId = &sE49V
+
+var GetProductRestEndpointPageRequest = &srWTC
+var GetProductRestEndpointPageRequest_IncludeRawDisplayContent = &skW0e
+var GetProductRestEndpointPageRequest_PortalProductId = &s42bL
+var GetProductRestEndpointPageRequest_ProductRestEndpointPageId = &sEmgV
+var GetProductRestEndpointPageRequest_ResourceOwnerAccountId = &sEzGY
+
+var GetProductRestEndpointPageResponse = &st2Q4
+var GetProductRestEndpointPageResponse_DisplayContent = &snIt8
+var GetProductRestEndpointPageResponse_LastModified = &s19og
+var GetProductRestEndpointPageResponse_ProductRestEndpointPageArn = &saZmH
+var GetProductRestEndpointPageResponse_ProductRestEndpointPageId = &skm4b
+var GetProductRestEndpointPageResponse_RawDisplayContent = &sqV19
+var GetProductRestEndpointPageResponse_RestEndpointIdentifier = &s4bea
+var GetProductRestEndpointPageResponse_Status = &s0tSR
+var GetProductRestEndpointPageResponse_StatusException = &sq7Qg
+var GetProductRestEndpointPageResponse_TryItState = &sfpTV
+
+var GetRouteRequest = &sjGTH
+var GetRouteRequest_ApiId = &sUGVx
+var GetRouteRequest_RouteId = &sTjXz
+
+var GetRouteResult = &sZ0M1
+var GetRouteResult_ApiGatewayManaged = &spHr8
+var GetRouteResult_ApiKeyRequired = &sbimh
+var GetRouteResult_AuthorizationScopes = &siOiX
+var GetRouteResult_AuthorizationType = &sBfGb
+var GetRouteResult_AuthorizerId = &sIYT4
+var GetRouteResult_ModelSelectionExpression = &sf8Bx
+var GetRouteResult_OperationName = &shcIg
+var GetRouteResult_RequestModels = &sxG7i
+var GetRouteResult_RequestParameters = &sHMa9
+var GetRouteResult_RouteId = &sgavG
+var GetRouteResult_RouteKey = &sRU7p
+var GetRouteResult_RouteResponseSelectionExpression = &sd1VO
+var GetRouteResult_Target = &sUq7Y
+
+var GetRouteResponseRequest = &sqxzz
+var GetRouteResponseRequest_ApiId = &syImq
+var GetRouteResponseRequest_RouteId = &seFKm
+var GetRouteResponseRequest_RouteResponseId = &sQ1Hi
+
+var GetRouteResponseResponse = &s28SH
+var GetRouteResponseResponse_ModelSelectionExpression = &smWEh
+var GetRouteResponseResponse_ResponseModels = &s1TkU
+var GetRouteResponseResponse_ResponseParameters = &sGVbz
+var GetRouteResponseResponse_RouteResponseId = &sPcEP
+var GetRouteResponseResponse_RouteResponseKey = &sNyW5
+
+var GetRouteResponsesRequest = &sWhXJ
+var GetRouteResponsesRequest_ApiId = &svXW7
+var GetRouteResponsesRequest_MaxResults = &seecD
+var GetRouteResponsesRequest_NextToken = &skdYh
+var GetRouteResponsesRequest_RouteId = &s0AL3
+
+var GetRouteResponsesResponse = &skKDl
+var GetRouteResponsesResponse_Items = &sDv8y
+var GetRouteResponsesResponse_NextToken = &s5NqB
+
+var GetRoutesRequest = &s4GHJ
+var GetRoutesRequest_ApiId = &scb9V
+var GetRoutesRequest_MaxResults = &sJ5La
+var GetRoutesRequest_NextToken = &siA1L
+
+var GetRoutesResponse = &s3Pss
+var GetRoutesResponse_Items = &si96d
+var GetRoutesResponse_NextToken = &svqn5
+
+var GetRoutingRuleRequest = &sZd11
+var GetRoutingRuleRequest_DomainName = &scXST
+var GetRoutingRuleRequest_DomainNameId = &ssrCH
+var GetRoutingRuleRequest_RoutingRuleId = &s7oYA
+
+var GetRoutingRuleResponse = &scRm5
+var GetRoutingRuleResponse_Actions = &sO1dI
+var GetRoutingRuleResponse_Conditions = &suMxZ
+var GetRoutingRuleResponse_Priority = &sSrdn
+var GetRoutingRuleResponse_RoutingRuleArn = &sPH87
+var GetRoutingRuleResponse_RoutingRuleId = &sEjFS
+
+var GetStageRequest = &shUF1
+var GetStageRequest_ApiId = &sEs8d
+var GetStageRequest_StageName = &sfulV
+
+var GetStageResponse = &sRCFY
+var GetStageResponse_AccessLogSettings = &slzwU
+var GetStageResponse_ApiGatewayManaged = &szaeN
+var GetStageResponse_AutoDeploy = &szLXx
+var GetStageResponse_ClientCertificateId = &sDIhY
+var GetStageResponse_CreatedDate = &sjyHk
+var GetStageResponse_DefaultRouteSettings = &sg5cv
+var GetStageResponse_DeploymentId = &s7xnD
+var GetStageResponse_Description = &spKcg
+var GetStageResponse_LastDeploymentStatusMessage = &sJhcV
+var GetStageResponse_LastUpdatedDate = &si2Y9
+var GetStageResponse_RouteSettings = &sWYBK
+var GetStageResponse_StageName = &ssRmq
+var GetStageResponse_StageVariables = &sL0tu
+var GetStageResponse_Tags = &sF4hL
+
+var GetStagesRequest = &s4VVn
+var GetStagesRequest_ApiId = &sht4n
+var GetStagesRequest_MaxResults = &sV3gi
+var GetStagesRequest_NextToken = &sZ9d9
+
+var GetStagesResponse = &sV8bV
+var GetStagesResponse_Items = &sR2iR
+var GetStagesResponse_NextToken = &shaQw
+
+var GetTagsRequest = &sKJfY
+var GetTagsRequest_ResourceArn = &spCfk
+
+var GetTagsResponse = &sR4P5
+var GetTagsResponse_Tags = &sOsq5
+
+var GetVpcLinkRequest = &s29Ej
+var GetVpcLinkRequest_VpcLinkId = &s9pzJ
+
+var GetVpcLinkResponse = &s9U9S
+var GetVpcLinkResponse_CreatedDate = &sF2aj
+var GetVpcLinkResponse_Name = &sYLF2
+var GetVpcLinkResponse_SecurityGroupIds = &sHlPn
+var GetVpcLinkResponse_SubnetIds = &sZXSM
+var GetVpcLinkResponse_Tags = &sHe85
+var GetVpcLinkResponse_VpcLinkId = &su4tx
+var GetVpcLinkResponse_VpcLinkStatus = &sifD1
+var GetVpcLinkResponse_VpcLinkStatusMessage = &smn6C
+var GetVpcLinkResponse_VpcLinkVersion = &s8Rzu
+
+var GetVpcLinksRequest = &sEZim
+var GetVpcLinksRequest_MaxResults = &sYWwc
+var GetVpcLinksRequest_NextToken = &sUaTB
+
+var GetVpcLinksResponse = &sd1Sv
+var GetVpcLinksResponse_Items = &sLxRs
+var GetVpcLinksResponse_NextToken = &sR654
+
+var ImportApiRequest = &s0fQT
+var ImportApiRequest_Basepath = &sYutB
+var ImportApiRequest_Body = &s50X0
+var ImportApiRequest_FailOnWarnings = &s55OP
+
+var ImportApiResponse = &sOHDy
+var ImportApiResponse_ApiEndpoint = &shIML
+var ImportApiResponse_ApiGatewayManaged = &sldDv
+var ImportApiResponse_ApiId = &s1OIj
+var ImportApiResponse_ApiKeySelectionExpression = &sIthn
+var ImportApiResponse_CorsConfiguration = &su3BN
+var ImportApiResponse_CreatedDate = &sP0D6
+var ImportApiResponse_Description = &sCOEW
+var ImportApiResponse_DisableSchemaValidation = &snvyx
+var ImportApiResponse_DisableExecuteApiEndpoint = &spLYS
+var ImportApiResponse_ImportInfo = &sGb66
+var ImportApiResponse_IpAddressType = &shTb0
+var ImportApiResponse_Name = &sRldA
+var ImportApiResponse_ProtocolType = &s1ijp
+var ImportApiResponse_RouteSelectionExpression = &sdAao
+var ImportApiResponse_Tags = &sWVKb
+var ImportApiResponse_Version = &sFHuo
+var ImportApiResponse_Warnings = &sLHOP
+
+var ListPortalProductsRequest = &sA4Vo
+var ListPortalProductsRequest_MaxResults = &sxqAq
+var ListPortalProductsRequest_NextToken = &scU2I
+var ListPortalProductsRequest_ResourceOwner = &sq33Z
+
+var ListPortalProductsResponse = &sI3oE
+var ListPortalProductsResponse_Items = &sTZpE
+var ListPortalProductsResponse_NextToken = &sNYCn
+
+var ListPortalsRequest = &sVBkS
+var ListPortalsRequest_MaxResults = &s0b9M
+var ListPortalsRequest_NextToken = &s7ak9
+
+var ListPortalsResponse = &ssPVc
+var ListPortalsResponse_Items = &sirSE
+var ListPortalsResponse_NextToken = &sAZyd
+
+var ListProductPagesRequest = &sL6PS
+var ListProductPagesRequest_MaxResults = &sQaNP
+var ListProductPagesRequest_NextToken = &sCBOJ
+var ListProductPagesRequest_PortalProductId = &s78f8
+var ListProductPagesRequest_ResourceOwnerAccountId = &sQnCt
+
+var ListProductPagesResponse = &sjhkp
+var ListProductPagesResponse_Items = &snINf
+var ListProductPagesResponse_NextToken = &s4cOf
+
+var ListProductRestEndpointPagesRequest = &s7OOV
+var ListProductRestEndpointPagesRequest_MaxResults = &suP2b
+var ListProductRestEndpointPagesRequest_NextToken = &sDgGb
+var ListProductRestEndpointPagesRequest_PortalProductId = &so4J5
+var ListProductRestEndpointPagesRequest_ResourceOwnerAccountId = &sDvDt
+
+var ListProductRestEndpointPagesResponse = &se3Bb
+var ListProductRestEndpointPagesResponse_Items = &sDHjf
+var ListProductRestEndpointPagesResponse_NextToken = &sOqjZ
+
+var ListRoutingRulesRequest = &sGKbi
+var ListRoutingRulesRequest_DomainName = &sTPGk
+var ListRoutingRulesRequest_DomainNameId = &smaxP
+var ListRoutingRulesRequest_MaxResults = &soU6P
+var ListRoutingRulesRequest_NextToken = &sxpKX
+
+var ListRoutingRulesResponse = &sccLS
+var ListRoutingRulesResponse_NextToken = &s8bAk
+var ListRoutingRulesResponse_RoutingRules = &sZp8C
+
+var PreviewPortalRequest = &sjV4i
+var PreviewPortalRequest_PortalId = &s2iFO
+
+var PreviewPortalResponse = &sZRBF
+
+var PublishPortalRequest = &ssHYZ
+var PublishPortalRequest_Description = &sTlNz
+var PublishPortalRequest_PortalId = &s2CqD
+
+var PublishPortalResponse = &spFP7
+
+var PutPortalProductSharingPolicyRequest = &sPWkc
+var PutPortalProductSharingPolicyRequest_PolicyDocument = &sEAF4
+var PutPortalProductSharingPolicyRequest_PortalProductId = &saQqB
+
+var PutPortalProductSharingPolicyResponse = &swnos
+
+var PutRoutingRuleRequest = &sY9bz
+var PutRoutingRuleRequest_Actions = &sSh12
+var PutRoutingRuleRequest_Conditions = &supCp
+var PutRoutingRuleRequest_DomainName = &swbQ7
+var PutRoutingRuleRequest_DomainNameId = &sAHHd
+var PutRoutingRuleRequest_Priority = &syBFQ
+var PutRoutingRuleRequest_RoutingRuleId = &siAFp
+
+var PutRoutingRuleResponse = &sNxVd
+var PutRoutingRuleResponse_Actions = &sU7Pg
+var PutRoutingRuleResponse_Conditions = &sHVSk
+var PutRoutingRuleResponse_Priority = &sDsET
+var PutRoutingRuleResponse_RoutingRuleArn = &sVfrm
+var PutRoutingRuleResponse_RoutingRuleId = &sAR1g
+
+var ReimportApiRequest = &sZISR
+var ReimportApiRequest_ApiId = &sd1re
+var ReimportApiRequest_Basepath = &sqNIO
+var ReimportApiRequest_Body = &sz1n2
+var ReimportApiRequest_FailOnWarnings = &sMkxY
+
+var ReimportApiResponse = &sQ3bk
+var ReimportApiResponse_ApiEndpoint = &sDDXp
+var ReimportApiResponse_ApiGatewayManaged = &sN8j4
+var ReimportApiResponse_ApiId = &sxruM
+var ReimportApiResponse_ApiKeySelectionExpression = &s2cHY
+var ReimportApiResponse_CorsConfiguration = &sCsbZ
+var ReimportApiResponse_CreatedDate = &sY0iB
+var ReimportApiResponse_Description = &sC6lb
+var ReimportApiResponse_DisableSchemaValidation = &sh7nQ
+var ReimportApiResponse_DisableExecuteApiEndpoint = &sQILU
+var ReimportApiResponse_ImportInfo = &sAOF8
+var ReimportApiResponse_IpAddressType = &sZLSF
+var ReimportApiResponse_Name = &s78wb
+var ReimportApiResponse_ProtocolType = &sZGWP
+var ReimportApiResponse_RouteSelectionExpression = &sy0aN
+var ReimportApiResponse_Tags = &sPTX9
+var ReimportApiResponse_Version = &sSO5Q
+var ReimportApiResponse_Warnings = &sM010
+
+var ResetAuthorizersCacheRequest = &ssf2i
+var ResetAuthorizersCacheRequest_ApiId = &svtXf
+var ResetAuthorizersCacheRequest_StageName = &sWEAE
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateApiRequest = &stTMi
+var UpdateApiRequest_ApiId = &sZor6
+var UpdateApiRequest_ApiKeySelectionExpression = &sOCPE
+var UpdateApiRequest_CorsConfiguration = &sruPF
+var UpdateApiRequest_CredentialsArn = &s0pIs
+var UpdateApiRequest_Description = &sUnwC
+var UpdateApiRequest_DisableSchemaValidation = &skAbk
+var UpdateApiRequest_DisableExecuteApiEndpoint = &szOJJ
+var UpdateApiRequest_IpAddressType = &sU8ho
+var UpdateApiRequest_Name = &swhpZ
+var UpdateApiRequest_RouteKey = &sr8T3
+var UpdateApiRequest_RouteSelectionExpression = &s6I71
+var UpdateApiRequest_Target = &sESVM
+var UpdateApiRequest_Version = &sbCKP
+
+var UpdateApiMappingRequest = &sGBay
+var UpdateApiMappingRequest_ApiId = &sWL5T
+var UpdateApiMappingRequest_ApiMappingId = &srx1S
+var UpdateApiMappingRequest_ApiMappingKey = &sxpC8
+var UpdateApiMappingRequest_DomainName = &s2Fc6
+var UpdateApiMappingRequest_Stage = &szLLP
+
+var UpdateApiMappingResponse = &sjDfI
+var UpdateApiMappingResponse_ApiId = &sIqXL
+var UpdateApiMappingResponse_ApiMappingId = &sETjM
+var UpdateApiMappingResponse_ApiMappingKey = &sFMzC
+var UpdateApiMappingResponse_Stage = &shtTL
+
+var UpdateApiResponse = &shOTp
+var UpdateApiResponse_ApiEndpoint = &sBpKH
+var UpdateApiResponse_ApiGatewayManaged = &sVpT6
+var UpdateApiResponse_ApiId = &sG2bl
+var UpdateApiResponse_ApiKeySelectionExpression = &skAel
+var UpdateApiResponse_CorsConfiguration = &sSw60
+var UpdateApiResponse_CreatedDate = &sN8Qz
+var UpdateApiResponse_Description = &s0VPa
+var UpdateApiResponse_DisableSchemaValidation = &sr00K
+var UpdateApiResponse_DisableExecuteApiEndpoint = &sdYMc
+var UpdateApiResponse_ImportInfo = &sfGZg
+var UpdateApiResponse_IpAddressType = &sW54G
+var UpdateApiResponse_Name = &sLUQ9
+var UpdateApiResponse_ProtocolType = &sg2fN
+var UpdateApiResponse_RouteSelectionExpression = &s1ERT
+var UpdateApiResponse_Tags = &sj5CO
+var UpdateApiResponse_Version = &sbzSw
+var UpdateApiResponse_Warnings = &sa31I
+
+var UpdateAuthorizerRequest = &sbxuy
+var UpdateAuthorizerRequest_ApiId = &sNWdU
+var UpdateAuthorizerRequest_AuthorizerCredentialsArn = &sJZ1i
+var UpdateAuthorizerRequest_AuthorizerId = &sIIAv
+var UpdateAuthorizerRequest_AuthorizerPayloadFormatVersion = &scXjK
+var UpdateAuthorizerRequest_AuthorizerResultTtlInSeconds = &s2qD4
+var UpdateAuthorizerRequest_AuthorizerType = &si1Zt
+var UpdateAuthorizerRequest_AuthorizerUri = &s7sYh
+var UpdateAuthorizerRequest_EnableSimpleResponses = &soDA4
+var UpdateAuthorizerRequest_IdentitySource = &sqHON
+var UpdateAuthorizerRequest_IdentityValidationExpression = &sMFVq
+var UpdateAuthorizerRequest_JwtConfiguration = &szapI
+var UpdateAuthorizerRequest_Name = &s5M1i
+
+var UpdateAuthorizerResponse = &savCl
+var UpdateAuthorizerResponse_AuthorizerCredentialsArn = &sIukH
+var UpdateAuthorizerResponse_AuthorizerId = &sZmoa
+var UpdateAuthorizerResponse_AuthorizerPayloadFormatVersion = &sdO2H
+var UpdateAuthorizerResponse_AuthorizerResultTtlInSeconds = &s0Dy2
+var UpdateAuthorizerResponse_AuthorizerType = &stkgL
+var UpdateAuthorizerResponse_AuthorizerUri = &sB0tK
+var UpdateAuthorizerResponse_EnableSimpleResponses = &s5bJZ
+var UpdateAuthorizerResponse_IdentitySource = &s8R4f
+var UpdateAuthorizerResponse_IdentityValidationExpression = &sQMFi
+var UpdateAuthorizerResponse_JwtConfiguration = &sovZy
+var UpdateAuthorizerResponse_Name = &srahX
+
+var UpdateDeploymentRequest = &sfXRr
+var UpdateDeploymentRequest_ApiId = &sAZyx
+var UpdateDeploymentRequest_DeploymentId = &sJ7Dg
+var UpdateDeploymentRequest_Description = &sOhUj
+
+var UpdateDeploymentResponse = &sb3M8
+var UpdateDeploymentResponse_AutoDeployed = &sEg05
+var UpdateDeploymentResponse_CreatedDate = &s1Sem
+var UpdateDeploymentResponse_DeploymentId = &s4Rwc
+var UpdateDeploymentResponse_DeploymentStatus = &s5dVZ
+var UpdateDeploymentResponse_DeploymentStatusMessage = &sBRQQ
+var UpdateDeploymentResponse_Description = &sz5nP
+
+var UpdateDomainNameRequest = &soAFA
+var UpdateDomainNameRequest_DomainName = &s0uTw
+var UpdateDomainNameRequest_DomainNameConfigurations = &sbPlG
+var UpdateDomainNameRequest_MutualTlsAuthentication = &si5s0
+var UpdateDomainNameRequest_RoutingMode = &siMtJ
+
+var UpdateDomainNameResponse = &sb2WP
+var UpdateDomainNameResponse_ApiMappingSelectionExpression = &s8gX1
+var UpdateDomainNameResponse_DomainName = &sZ4U2
+var UpdateDomainNameResponse_DomainNameArn = &sO5vG
+var UpdateDomainNameResponse_DomainNameConfigurations = &sVF13
+var UpdateDomainNameResponse_MutualTlsAuthentication = &sFxL7
+var UpdateDomainNameResponse_RoutingMode = &sjeIf
+var UpdateDomainNameResponse_Tags = &sdz0k
+
+var UpdateIntegrationRequest = &sqr9M
+var UpdateIntegrationRequest_ApiId = &snY4H
+var UpdateIntegrationRequest_ConnectionId = &sGo8n
+var UpdateIntegrationRequest_ConnectionType = &sN9wi
+var UpdateIntegrationRequest_ContentHandlingStrategy = &s3wpJ
+var UpdateIntegrationRequest_CredentialsArn = &sMnPi
+var UpdateIntegrationRequest_Description = &sBvel
+var UpdateIntegrationRequest_IntegrationId = &s32LY
+var UpdateIntegrationRequest_IntegrationMethod = &sNAl7
+var UpdateIntegrationRequest_IntegrationSubtype = &sCD76
+var UpdateIntegrationRequest_IntegrationType = &sGAzN
+var UpdateIntegrationRequest_IntegrationUri = &swH6o
+var UpdateIntegrationRequest_PassthroughBehavior = &s7GLl
+var UpdateIntegrationRequest_PayloadFormatVersion = &sJGJn
+var UpdateIntegrationRequest_RequestParameters = &sKCo1
+var UpdateIntegrationRequest_RequestTemplates = &sqsM5
+var UpdateIntegrationRequest_ResponseParameters = &sxV6u
+var UpdateIntegrationRequest_TemplateSelectionExpression = &sVQlh
+var UpdateIntegrationRequest_TimeoutInMillis = &s3mPa
+var UpdateIntegrationRequest_TlsConfig = &swBQC
+
+var UpdateIntegrationResult = &sZGtQ
+var UpdateIntegrationResult_ApiGatewayManaged = &s5xlu
+var UpdateIntegrationResult_ConnectionId = &sm1rx
+var UpdateIntegrationResult_ConnectionType = &suIvV
+var UpdateIntegrationResult_ContentHandlingStrategy = &s7dVB
+var UpdateIntegrationResult_CredentialsArn = &sS78y
+var UpdateIntegrationResult_Description = &sqZig
+var UpdateIntegrationResult_IntegrationId = &sUYDp
+var UpdateIntegrationResult_IntegrationMethod = &sABDd
+var UpdateIntegrationResult_IntegrationResponseSelectionExpression = &sgrmz
+var UpdateIntegrationResult_IntegrationSubtype = &s4xX6
+var UpdateIntegrationResult_IntegrationType = &sZnGm
+var UpdateIntegrationResult_IntegrationUri = &s7FAq
+var UpdateIntegrationResult_PassthroughBehavior = &ssJKT
+var UpdateIntegrationResult_PayloadFormatVersion = &s69N1
+var UpdateIntegrationResult_RequestParameters = &sVRcj
+var UpdateIntegrationResult_RequestTemplates = &sPzmj
+var UpdateIntegrationResult_ResponseParameters = &seg44
+var UpdateIntegrationResult_TemplateSelectionExpression = &sPZxp
+var UpdateIntegrationResult_TimeoutInMillis = &sP9gc
+var UpdateIntegrationResult_TlsConfig = &srqdw
+
+var UpdateIntegrationResponseRequest = &sCAXt
+var UpdateIntegrationResponseRequest_ApiId = &sSNPo
+var UpdateIntegrationResponseRequest_ContentHandlingStrategy = &s4UaM
+var UpdateIntegrationResponseRequest_IntegrationId = &sOuDl
+var UpdateIntegrationResponseRequest_IntegrationResponseId = &smx5d
+var UpdateIntegrationResponseRequest_IntegrationResponseKey = &s723r
+var UpdateIntegrationResponseRequest_ResponseParameters = &ssjki
+var UpdateIntegrationResponseRequest_ResponseTemplates = &sS6Qk
+var UpdateIntegrationResponseRequest_TemplateSelectionExpression = &sErbm
+
+var UpdateIntegrationResponseResponse = &sHckM
+var UpdateIntegrationResponseResponse_ContentHandlingStrategy = &sSqFA
+var UpdateIntegrationResponseResponse_IntegrationResponseId = &sTncy
+var UpdateIntegrationResponseResponse_IntegrationResponseKey = &sSvQC
+var UpdateIntegrationResponseResponse_ResponseParameters = &sWeie
+var UpdateIntegrationResponseResponse_ResponseTemplates = &sRDyL
+var UpdateIntegrationResponseResponse_TemplateSelectionExpression = &sQNe1
+
+var UpdateModelRequest = &scFzG
+var UpdateModelRequest_ApiId = &sIuFk
+var UpdateModelRequest_ContentType = &soCJV
+var UpdateModelRequest_Description = &sXUYx
+var UpdateModelRequest_ModelId = &s3tbM
+var UpdateModelRequest_Name = &stHnN
+var UpdateModelRequest_Schema = &shrCG
+
+var UpdateModelResponse = &sJyfA
+var UpdateModelResponse_ContentType = &s5Dsf
+var UpdateModelResponse_Description = &spj2X
+var UpdateModelResponse_ModelId = &sTfMf
+var UpdateModelResponse_Name = &sq3uo
+var UpdateModelResponse_Schema = &sPiPF
+
+var UpdatePortalRequest = &s9rgS
+var UpdatePortalRequest_Authorization = &scyVG
+var UpdatePortalRequest_EndpointConfiguration = &s17WG
+var UpdatePortalRequest_IncludedPortalProductArns = &sc4fK
+var UpdatePortalRequest_LogoUri = &shXRo
+var UpdatePortalRequest_PortalContent = &sE6lH
+var UpdatePortalRequest_PortalId = &s06H0
+var UpdatePortalRequest_RumAppMonitorName = &s1tZu
+
+var UpdatePortalResponse = &s3GQM
+var UpdatePortalResponse_Authorization = &s0uZr
+var UpdatePortalResponse_EndpointConfiguration = &swdwA
+var UpdatePortalResponse_IncludedPortalProductArns = &scCfL
+var UpdatePortalResponse_LastModified = &sjvoi
+var UpdatePortalResponse_LastPublished = &suOXr
+var UpdatePortalResponse_LastPublishedDescription = &se1NP
+var UpdatePortalResponse_PortalArn = &swMzE
+var UpdatePortalResponse_PortalContent = &sSDnS
+var UpdatePortalResponse_PortalId = &sRHKY
+var UpdatePortalResponse_Preview = &sIbiD
+var UpdatePortalResponse_PublishStatus = &suXS6
+var UpdatePortalResponse_RumAppMonitorName = &sXUif
+var UpdatePortalResponse_StatusException = &sh1xc
+var UpdatePortalResponse_Tags = &sDNwr
+
+var UpdatePortalProductRequest = &s3k9f
+var UpdatePortalProductRequest_Description = &sAFCD
+var UpdatePortalProductRequest_DisplayName = &s69Ti
+var UpdatePortalProductRequest_DisplayOrder = &sRFAt
+var UpdatePortalProductRequest_PortalProductId = &srQpE
+
+var UpdatePortalProductResponse = &sJNIB
+var UpdatePortalProductResponse_Description = &sKCCa
+var UpdatePortalProductResponse_DisplayName = &sEGwH
+var UpdatePortalProductResponse_DisplayOrder = &sGYPX
+var UpdatePortalProductResponse_LastModified = &slDzP
+var UpdatePortalProductResponse_PortalProductArn = &sLGfQ
+var UpdatePortalProductResponse_PortalProductId = &snJPH
+var UpdatePortalProductResponse_Tags = &sejhg
+
+var UpdateProductPageRequest = &syHlX
+var UpdateProductPageRequest_DisplayContent = &s6P4O
+var UpdateProductPageRequest_PortalProductId = &sS6Rd
+var UpdateProductPageRequest_ProductPageId = &sFLGA
+
+var UpdateProductPageResponse = &sfm4E
+var UpdateProductPageResponse_DisplayContent = &sZW4d
+var UpdateProductPageResponse_LastModified = &sRwez
+var UpdateProductPageResponse_ProductPageArn = &syIfk
+var UpdateProductPageResponse_ProductPageId = &srxwO
+
+var UpdateProductRestEndpointPageRequest = &spg73
+var UpdateProductRestEndpointPageRequest_DisplayContent = &swMhQ
+var UpdateProductRestEndpointPageRequest_PortalProductId = &spqKw
+var UpdateProductRestEndpointPageRequest_ProductRestEndpointPageId = &si4yN
+var UpdateProductRestEndpointPageRequest_TryItState = &suDds
+
+var UpdateProductRestEndpointPageResponse = &s1OQl
+var UpdateProductRestEndpointPageResponse_DisplayContent = &sR7UK
+var UpdateProductRestEndpointPageResponse_LastModified = &sQHEY
+var UpdateProductRestEndpointPageResponse_ProductRestEndpointPageArn = &s3JH3
+var UpdateProductRestEndpointPageResponse_ProductRestEndpointPageId = &sO3Sk
+var UpdateProductRestEndpointPageResponse_RestEndpointIdentifier = &s14lT
+var UpdateProductRestEndpointPageResponse_Status = &sXVOK
+var UpdateProductRestEndpointPageResponse_StatusException = &sWmar
+var UpdateProductRestEndpointPageResponse_TryItState = &spbjy
+
+var UpdateRouteRequest = &sCvPj
+var UpdateRouteRequest_ApiId = &sQZ8m
+var UpdateRouteRequest_ApiKeyRequired = &sILLz
+var UpdateRouteRequest_AuthorizationScopes = &sxjk7
+var UpdateRouteRequest_AuthorizationType = &sc84f
+var UpdateRouteRequest_AuthorizerId = &sDEPb
+var UpdateRouteRequest_ModelSelectionExpression = &sdBRa
+var UpdateRouteRequest_OperationName = &sorn3
+var UpdateRouteRequest_RequestModels = &sb7DQ
+var UpdateRouteRequest_RequestParameters = &s2Jdg
+var UpdateRouteRequest_RouteId = &sMPdQ
+var UpdateRouteRequest_RouteKey = &s3A0A
+var UpdateRouteRequest_RouteResponseSelectionExpression = &slC5q
+var UpdateRouteRequest_Target = &s35j1
+
+var UpdateRouteResult = &seQS9
+var UpdateRouteResult_ApiGatewayManaged = &sn2M1
+var UpdateRouteResult_ApiKeyRequired = &sCHRh
+var UpdateRouteResult_AuthorizationScopes = &spktZ
+var UpdateRouteResult_AuthorizationType = &shsEl
+var UpdateRouteResult_AuthorizerId = &sLtpe
+var UpdateRouteResult_ModelSelectionExpression = &szG9d
+var UpdateRouteResult_OperationName = &sPcrm
+var UpdateRouteResult_RequestModels = &s1lPu
+var UpdateRouteResult_RequestParameters = &sVIkU
+var UpdateRouteResult_RouteId = &svTJa
+var UpdateRouteResult_RouteKey = &sCaqA
+var UpdateRouteResult_RouteResponseSelectionExpression = &sNp9j
+var UpdateRouteResult_Target = &sEVcl
+
+var UpdateRouteResponseRequest = &ssrTW
+var UpdateRouteResponseRequest_ApiId = &sMA0c
+var UpdateRouteResponseRequest_ModelSelectionExpression = &sFuBp
+var UpdateRouteResponseRequest_ResponseModels = &sirDM
+var UpdateRouteResponseRequest_ResponseParameters = &sLCyA
+var UpdateRouteResponseRequest_RouteId = &scbkc
+var UpdateRouteResponseRequest_RouteResponseId = &svtk3
+var UpdateRouteResponseRequest_RouteResponseKey = &sjMEG
+
+var UpdateRouteResponseResponse = &suoHz
+var UpdateRouteResponseResponse_ModelSelectionExpression = &szRzV
+var UpdateRouteResponseResponse_ResponseModels = &s2peF
+var UpdateRouteResponseResponse_ResponseParameters = &sFBGj
+var UpdateRouteResponseResponse_RouteResponseId = &sGPP3
+var UpdateRouteResponseResponse_RouteResponseKey = &s63v9
+
+var UpdateStageRequest = &sIwtP
+var UpdateStageRequest_AccessLogSettings = &sr29Y
+var UpdateStageRequest_ApiId = &sYoBV
+var UpdateStageRequest_AutoDeploy = &s2Ec6
+var UpdateStageRequest_ClientCertificateId = &sAGfP
+var UpdateStageRequest_DefaultRouteSettings = &shhWk
+var UpdateStageRequest_DeploymentId = &sfIJz
+var UpdateStageRequest_Description = &sVoO0
+var UpdateStageRequest_RouteSettings = &spaA4
+var UpdateStageRequest_StageName = &sqZsQ
+var UpdateStageRequest_StageVariables = &sdBvS
+
+var UpdateStageResponse = &sSQlM
+var UpdateStageResponse_AccessLogSettings = &sHcwY
+var UpdateStageResponse_ApiGatewayManaged = &sS5wI
+var UpdateStageResponse_AutoDeploy = &svhoU
+var UpdateStageResponse_ClientCertificateId = &s5qwI
+var UpdateStageResponse_CreatedDate = &sdpbb
+var UpdateStageResponse_DefaultRouteSettings = &sZIKM
+var UpdateStageResponse_DeploymentId = &sfyHO
+var UpdateStageResponse_Description = &sLKfM
+var UpdateStageResponse_LastDeploymentStatusMessage = &sFhlz
+var UpdateStageResponse_LastUpdatedDate = &sGZkU
+var UpdateStageResponse_RouteSettings = &s0RSC
+var UpdateStageResponse_StageName = &sTvcO
+var UpdateStageResponse_StageVariables = &sGj2l
+var UpdateStageResponse_Tags = &sOr2p
+
+var UpdateVpcLinkRequest = &sqnJC
+var UpdateVpcLinkRequest_Name = &sWR3L
+var UpdateVpcLinkRequest_VpcLinkId = &sBeaj
+
+var UpdateVpcLinkResponse = &si3Fg
+var UpdateVpcLinkResponse_CreatedDate = &sW3o0
+var UpdateVpcLinkResponse_Name = &s8maT
+var UpdateVpcLinkResponse_SecurityGroupIds = &s5zH2
+var UpdateVpcLinkResponse_SubnetIds = &sq9DZ
+var UpdateVpcLinkResponse_Tags = &sAst4
+var UpdateVpcLinkResponse_VpcLinkId = &s6uX6
+var UpdateVpcLinkResponse_VpcLinkStatus = &s0WKX
+var UpdateVpcLinkResponse_VpcLinkStatusMessage = &s0XyM
+var UpdateVpcLinkResponse_VpcLinkVersion = &s5ivq
+
+var ApiGatewayV2 = &smithy.ServiceSchema{Schema: &sdidY, Version: "2018-11-29"}

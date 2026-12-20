@@ -233,6 +233,7 @@ func TestCheckResponseSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 		ProcurementPortalName: types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 		BuyerDomain:           types.BuyerDomain("NetworkID"),
 		BuyerIdentifier:       ptr.String("__BuyerIdentifier__"),
+		EinvoiceDeliveryEmail: ptr.String("__EinvoiceDeliveryEmail__"),
 		SupplierDomain:        types.SupplierDomain("NetworkID"),
 		SupplierIdentifier:    ptr.String("__SupplierIdentifier__"),
 		Selector: &types.ProcurementPortalPreferenceSelector{
@@ -254,6 +255,7 @@ func TestCheckResponseSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -280,6 +282,10 @@ func TestCheckResponseSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -355,6 +361,32 @@ func TestCheckResponseSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteProcurementPortalPreference.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetEinvoiceDocument(t *testing.T) {
+	want := &GetEinvoiceDocumentOutput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+		Document:       ptr.String("__Document__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetEinvoiceDocument.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetEinvoiceDocument(context.Background(), &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetEinvoiceDocument.response", err)
 	}
 }
 
@@ -446,6 +478,7 @@ func TestCheckResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 			ProcurementPortalName:          types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 			BuyerDomain:                    types.BuyerDomain("NetworkID"),
 			BuyerIdentifier:                ptr.String("__BuyerIdentifier__"),
+			EinvoiceDeliveryEmail:          ptr.String("__EinvoiceDeliveryEmail__"),
 			SupplierDomain:                 types.SupplierDomain("NetworkID"),
 			SupplierIdentifier:             ptr.String("__SupplierIdentifier__"),
 			Selector: &types.ProcurementPortalPreferenceSelector{
@@ -469,6 +502,7 @@ func TestCheckResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 				ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 				ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
 				PurchaseOrderRetrievalEndpoint:    ptr.String("__PurchaseOrderRetrievalEndpoint__"),
+				EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 			},
 			EinvoiceDeliveryEnabled: ptr.Bool(true),
 			EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -495,6 +529,10 @@ func TestCheckResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 				EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+			MarketplacePunchOutEnabled:    ptr.Bool(true),
+			MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+				ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+			},
 			Contacts: []types.Contact{
 				{
 					Name:  ptr.String("__Name__"),
@@ -1083,6 +1121,7 @@ func TestCheckResponseSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 				},
 				EinvoiceDeliveryEnabled:                      ptr.Bool(true),
 				PurchaseOrderRetrievalEnabled:                ptr.Bool(true),
+				MarketplacePunchOutEnabled:                   ptr.Bool(true),
 				EinvoiceDeliveryPreferenceStatus:             types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
 				EinvoiceDeliveryPreferenceStatusReason:       ptr.String("__EinvoiceDeliveryPreferenceStatusReason__"),
 				PurchaseOrderRetrievalPreferenceStatus:       types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
@@ -1111,6 +1150,7 @@ func TestCheckResponseSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 				},
 				EinvoiceDeliveryEnabled:                      ptr.Bool(true),
 				PurchaseOrderRetrievalEnabled:                ptr.Bool(true),
+				MarketplacePunchOutEnabled:                   ptr.Bool(true),
 				EinvoiceDeliveryPreferenceStatus:             types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
 				EinvoiceDeliveryPreferenceStatusReason:       ptr.String("__EinvoiceDeliveryPreferenceStatusReason__"),
 				PurchaseOrderRetrievalPreferenceStatus:       types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
@@ -1306,6 +1346,7 @@ func TestCheckResponseSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -1332,6 +1373,10 @@ func TestCheckResponseSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -1570,6 +1615,7 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		ProcurementPortalName: types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 		BuyerDomain:           types.BuyerDomain("NetworkID"),
 		BuyerIdentifier:       ptr.String("__BuyerIdentifier__"),
+		EinvoiceDeliveryEmail: ptr.String("__EinvoiceDeliveryEmail__"),
 		SupplierDomain:        types.SupplierDomain("NetworkID"),
 		SupplierIdentifier:    ptr.String("__SupplierIdentifier__"),
 		Selector: &types.ProcurementPortalPreferenceSelector{
@@ -1591,6 +1637,7 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -1617,6 +1664,10 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -1729,6 +1780,7 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 		ProcurementPortalName: types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 		BuyerDomain:           types.BuyerDomain("NetworkID"),
 		BuyerIdentifier:       ptr.String("__BuyerIdentifier__"),
+		EinvoiceDeliveryEmail: ptr.String("__EinvoiceDeliveryEmail__"),
 		SupplierDomain:        types.SupplierDomain("NetworkID"),
 		SupplierIdentifier:    ptr.String("__SupplierIdentifier__"),
 		Selector: &types.ProcurementPortalPreferenceSelector{
@@ -1750,6 +1802,7 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -1776,6 +1829,10 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),

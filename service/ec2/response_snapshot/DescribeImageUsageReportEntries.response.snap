@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeImageUsageReportEntriesResponse><imageUsageReportEntrySet><item><accountId>__AccountId__</accountId><imageId>__ImageId__</imageId><reportCreationTime>2000-01-01T00:00:00Z</reportCreationTime><reportId>__ReportId__</reportId><resourceType>__ResourceType__</resourceType><usageCount>1</usageCount></item><item><accountId>__AccountId__</accountId><imageId>__ImageId__</imageId><reportCreationTime>2000-01-01T00:00:00Z</reportCreationTime><reportId>__ReportId__</reportId><resourceType>__ResourceType__</resourceType><usageCount>1</usageCount></item></imageUsageReportEntrySet><nextToken>__NextToken__</nextToken></DescribeImageUsageReportEntriesResponse>

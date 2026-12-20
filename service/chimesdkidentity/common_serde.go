@@ -8,9 +8,6 @@ import (
 )
 
 func serializeAppInstanceAdminList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AppInstanceAdminSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -21,9 +18,6 @@ func serializeAppInstanceAdminList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeAppInstanceBotList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AppInstanceBotSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -34,9 +28,6 @@ func serializeAppInstanceBotList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeAppInstanceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AppInstanceSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -47,9 +38,6 @@ func serializeAppInstanceList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeAppInstanceUserEndpointSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AppInstanceUserEndpointSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -60,9 +48,6 @@ func serializeAppInstanceUserEndpointSummaryList(s smithy.ShapeSerializer, schem
 }
 
 func serializeAppInstanceUserList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AppInstanceUserSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -73,9 +58,6 @@ func serializeAppInstanceUserList(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -84,9 +66,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -100,6 +79,14 @@ func deserializeAppInstanceAdminList(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]types.AppInstanceAdminSummary, 0)
 	var vv types.AppInstanceAdminSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AppInstanceAdminSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AppInstanceAdminSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -114,6 +101,14 @@ func deserializeAppInstanceBotList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]types.AppInstanceBotSummary, 0)
 	var vv types.AppInstanceBotSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AppInstanceBotSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AppInstanceBotSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -128,6 +123,14 @@ func deserializeAppInstanceList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]types.AppInstanceSummary, 0)
 	var vv types.AppInstanceSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AppInstanceSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AppInstanceSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -142,6 +145,14 @@ func deserializeAppInstanceUserEndpointSummaryList(d smithy.ShapeDeserializer, s
 	*v = make([]types.AppInstanceUserEndpointSummary, 0)
 	var vv types.AppInstanceUserEndpointSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AppInstanceUserEndpointSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AppInstanceUserEndpointSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -156,6 +167,14 @@ func deserializeAppInstanceUserList(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]types.AppInstanceUserSummary, 0)
 	var vv types.AppInstanceUserSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AppInstanceUserSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.AppInstanceUserSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -170,6 +189,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -184,6 +210,14 @@ func deserializeTagList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types
 	*v = make([]types.Tag, 0)
 	var vv types.Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

@@ -11,9 +11,29 @@ import (
 // TypeRegistry is the type registry for this service.
 var TypeRegistry = &smithy.TypeRegistry{
 	Entries: map[string]*smithy.TypeRegistryEntry{
+		"com.amazonaws.ecrpublic#AssociationAlreadyExistsException": {
+			Schema: schemas.AssociationAlreadyExistsException,
+			New:    func() any { return &types.AssociationAlreadyExistsException{} },
+		},
+		"com.amazonaws.ecrpublic#AssociationNotFoundException": {
+			Schema: schemas.AssociationNotFoundException,
+			New:    func() any { return &types.AssociationNotFoundException{} },
+		},
+		"com.amazonaws.ecrpublic#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
+		"com.amazonaws.ecrpublic#DeletionNotAllowedException": {
+			Schema: schemas.DeletionNotAllowedException,
+			New:    func() any { return &types.DeletionNotAllowedException{} },
+		},
 		"com.amazonaws.ecrpublic#EmptyUploadException": {
 			Schema: schemas.EmptyUploadException,
 			New:    func() any { return &types.EmptyUploadException{} },
+		},
+		"com.amazonaws.ecrpublic#EntitlementNotFoundException": {
+			Schema: schemas.EntitlementNotFoundException,
+			New:    func() any { return &types.EntitlementNotFoundException{} },
 		},
 		"com.amazonaws.ecrpublic#ImageAlreadyExistsException": {
 			Schema: schemas.ImageAlreadyExistsException,
@@ -63,6 +83,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.LimitExceededException,
 			New:    func() any { return &types.LimitExceededException{} },
 		},
+		"com.amazonaws.ecrpublic#PublisherReportNotFoundException": {
+			Schema: schemas.PublisherReportNotFoundException,
+			New:    func() any { return &types.PublisherReportNotFoundException{} },
+		},
 		"com.amazonaws.ecrpublic#ReferencedImagesNotFoundException": {
 			Schema: schemas.ReferencedImagesNotFoundException,
 			New:    func() any { return &types.ReferencedImagesNotFoundException{} },
@@ -91,6 +115,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.RepositoryPolicyNotFoundException,
 			New:    func() any { return &types.RepositoryPolicyNotFoundException{} },
 		},
+		"com.amazonaws.ecrpublic#ScanNotFoundException": {
+			Schema: schemas.ScanNotFoundException,
+			New:    func() any { return &types.ScanNotFoundException{} },
+		},
 		"com.amazonaws.ecrpublic#ServerException": {
 			Schema: schemas.ServerException,
 			New:    func() any { return &types.ServerException{} },
@@ -106,6 +134,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.ecrpublic#UploadNotFoundException": {
 			Schema: schemas.UploadNotFoundException,
 			New:    func() any { return &types.UploadNotFoundException{} },
+		},
+		"com.amazonaws.ecrpublic#ValidationException": {
+			Schema: schemas.ValidationException,
+			New:    func() any { return &types.ValidationException{} },
 		},
 	},
 }

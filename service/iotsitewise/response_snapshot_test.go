@@ -2649,6 +2649,7 @@ func TestCheckResponseSnapshot_CreateDatasetExportJob(t *testing.T) {
 				},
 			},
 		},
+		JobName: ptr.String("__JobName__"),
 		ErrorReportLocation: &types.ExportErrorReportLocation{
 			S3Uri: ptr.String("__S3Uri__"),
 		},
@@ -2771,6 +2772,9 @@ func TestCheckResponseSnapshot_CreatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{
@@ -3389,6 +3393,31 @@ func TestCheckResponseSnapshot_DeletePipeline(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeletePipeline.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	want := &DeletePipelineExecutionArtifactsOutput{
+		ArtifactsPersistenceStatus: types.ArtifactsPersistenceStatus("AVAILABLE"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeletePipelineExecutionArtifacts.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeletePipelineExecutionArtifacts(context.Background(), &DeletePipelineExecutionArtifactsInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeletePipelineExecutionArtifacts.response", err)
 	}
 }
 
@@ -5905,6 +5934,7 @@ func TestCheckResponseSnapshot_DescribeDatasetExportJob(t *testing.T) {
 	want := &DescribeDatasetExportJobOutput{
 		JobId:            ptr.String("__JobId__"),
 		WorkspaceName:    ptr.String("__WorkspaceName__"),
+		JobName:          ptr.String("__JobName__"),
 		Status:           types.DatasetExportJobStatus("SUBMITTED"),
 		StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -6209,6 +6239,9 @@ func TestCheckResponseSnapshot_DescribePipeline(t *testing.T) {
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
 		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
 		Computations: []types.ComputeNode{
 			{
 				ComputeNodeName: ptr.String("__ComputeNodeName__"),
@@ -6328,12 +6361,18 @@ func TestCheckResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 			},
 		},
 		ExecutionPriority: ptr.Int32(1),
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
+		ArtifactsPersistenceStatus:    types.ArtifactsPersistenceStatus("AVAILABLE"),
+		ArtifactsPersistenceExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		ComputeNodeExecutionDetails: []types.ComputeNodeExecutionDetails{
 			{
 				ComputeNodeName: ptr.String("__ComputeNodeName__"),
 				TaskName:        ptr.String("__TaskName__"),
 				TaskArn:         ptr.String("__TaskArn__"),
 				TaskVersion:     ptr.String("__TaskVersion__"),
+				AttemptNumber:   ptr.Int32(1),
 				DependsOn: []string{
 					"__Member__",
 					"__Member__",
@@ -6390,6 +6429,7 @@ func TestCheckResponseSnapshot_DescribePipelineExecution(t *testing.T) {
 				TaskName:        ptr.String("__TaskName__"),
 				TaskArn:         ptr.String("__TaskArn__"),
 				TaskVersion:     ptr.String("__TaskVersion__"),
+				AttemptNumber:   ptr.Int32(1),
 				DependsOn: []string{
 					"__Member__",
 					"__Member__",
@@ -8780,6 +8820,7 @@ func TestCheckResponseSnapshot_ListDatasetExportJobs(t *testing.T) {
 		Jobs: []types.ExportJobSummary{
 			{
 				JobId:            ptr.String("__JobId__"),
+				JobName:          ptr.String("__JobName__"),
 				Status:           types.DatasetExportJobStatus("SUBMITTED"),
 				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -8787,6 +8828,7 @@ func TestCheckResponseSnapshot_ListDatasetExportJobs(t *testing.T) {
 			},
 			{
 				JobId:            ptr.String("__JobId__"),
+				JobName:          ptr.String("__JobName__"),
 				Status:           types.DatasetExportJobStatus("SUBMITTED"),
 				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -9889,6 +9931,40 @@ func TestCheckResponseSnapshot_PutStorageConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_RedrivePipelineExecution(t *testing.T) {
+	want := &RedrivePipelineExecutionOutput{
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+		ComputeNodeNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RedrivePipelineExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RedrivePipelineExecution(context.Background(), &RedrivePipelineExecutionInput{
+		WorkspaceName:       ptr.String("__WorkspaceName__"),
+		PipelineName:        ptr.String("__PipelineName__"),
+		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
+		ComputeNodeNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RedrivePipelineExecution.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StartPipelineExecution(t *testing.T) {
 	want := &StartPipelineExecutionOutput{
 		PipelineExecutionId: ptr.String("__PipelineExecutionId__"),
@@ -9943,7 +10019,10 @@ func TestCheckResponseSnapshot_StartPipelineExecution(t *testing.T) {
 			},
 		},
 		ExecutionPriority: ptr.Int32(1),
-		ClientToken:       ptr.String("__ClientToken__"),
+		ExecutionArtifactsPersistenceConfigurationOverrides: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -11564,6 +11643,9 @@ func TestCheckResponseSnapshot_UpdatePipeline(t *testing.T) {
 		Description:   ptr.String("__Description__"),
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
+		},
+		ArtifactsPersistenceConfiguration: &types.ArtifactsPersistenceConfiguration{
+			FailedExecutionRetentionInHours: ptr.Int32(1),
 		},
 		Computations: []types.ComputeNode{
 			{

@@ -14,12 +14,12 @@ import (
 // Accepts a connection proposal which was generated at a supported partner's
 // portal.
 //
-// The proposal contains the Environment and bandwidth that were chosen on the
-// partner's portal and cannot be modified.
+// The proposal contains the Environment and bandwidth that were chosen on the partner's
+// portal and cannot be modified.
 //
-// Upon accepting the proposal a connection will be made between the AWS network
-// as accessed via the selected Attach Point and the network previously selected
-// network on the partner's portal.
+// Upon accepting the proposal a connection will be made between the Amazon Web
+// Services network as accessed via the selected AttachPointand the network previously
+// selected network on the partner's portal.
 func (c *Client) AcceptConnectionProposal(ctx context.Context, params *AcceptConnectionProposalInput, optFns ...func(*Options)) (*AcceptConnectionProposalOutput, error) {
 	if params == nil {
 		params = &AcceptConnectionProposalInput{}
@@ -45,7 +45,7 @@ type AcceptConnectionProposalInput struct {
 	// This member is required.
 	ActivationKey *string
 
-	// The Attach Point to which the connection should be associated.
+	// The AttachPoint to which the connection should be associated.
 	//
 	// This member is required.
 	AttachPoint types.AttachPoint
@@ -72,14 +72,18 @@ func (v *AcceptConnectionProposalInput) SerializeMembers(s smithy.ShapeSerialize
 	if v.ActivationKey != nil {
 		s.WriteString(schemas.AcceptConnectionProposalRequest_activationKey, *v.ActivationKey)
 	}
-	serializeAttachPoint(s, schemas.AcceptConnectionProposalRequest_attachPoint, v.AttachPoint)
+	if v.AttachPoint != nil {
+		serializeAttachPoint(s, schemas.AcceptConnectionProposalRequest_attachPoint, v.AttachPoint)
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.AcceptConnectionProposalRequest_clientToken, *v.ClientToken)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.AcceptConnectionProposalRequest_description, *v.Description)
 	}
-	serializeTagMap(s, schemas.AcceptConnectionProposalRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.AcceptConnectionProposalRequest_tags, v.Tags)
+	}
 }
 
 type AcceptConnectionProposalOutput struct {

@@ -26,6 +26,7 @@
         "api_op_GetBillEstimate.go",
         "api_op_GetBillScenario.go",
         "api_op_GetPreferences.go",
+        "api_op_GetUsageLinesEstimatedCost.go",
         "api_op_GetWorkloadEstimate.go",
         "api_op_ListBillEstimateCommitments.go",
         "api_op_ListBillEstimateInputCommitmentModifications.go",
@@ -68,7 +69,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/bcmpricingcalculator",
     "unstable": false
 }

@@ -810,6 +810,26 @@ func (m *validateOpPutManagedScalingPolicy) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutSystemTablesConfiguration struct {
+}
+
+func (*validateOpPutSystemTablesConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutSystemTablesConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutSystemTablesConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutSystemTablesConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRemoveAutoScalingPolicy struct {
 }
 
@@ -1288,6 +1308,10 @@ func addOpPutBlockPublicAccessConfigurationValidationMiddleware(stack *middlewar
 
 func addOpPutManagedScalingPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutManagedScalingPolicy{}, middleware.After)
+}
+
+func addOpPutSystemTablesConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutSystemTablesConfiguration{}, middleware.After)
 }
 
 func addOpRemoveAutoScalingPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -2125,6 +2149,60 @@ func validateStepConfigList(v []types.StepConfig) error {
 	}
 }
 
+func validateSystemTablesConfiguration(v *types.SystemTablesConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SystemTablesConfiguration"}
+	if len(v.Platform) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Platform"))
+	}
+	if v.SystemTables == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SystemTables"))
+	} else if v.SystemTables != nil {
+		if err := validateSystemTablesSelection(v.SystemTables); err != nil {
+			invalidParams.AddNested("SystemTables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSystemTablesConfigurationList(v []types.SystemTablesConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SystemTablesConfigurationList"}
+	for i := range v {
+		if err := validateSystemTablesConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSystemTablesSelection(v *types.SystemTablesSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SystemTablesSelection"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateVolumeSpecification(v *types.VolumeSpecification) error {
 	if v == nil {
 		return nil
@@ -2836,6 +2914,25 @@ func validateOpPutManagedScalingPolicyInput(v *PutManagedScalingPolicyInput) err
 	} else if v.ManagedScalingPolicy != nil {
 		if err := validateManagedScalingPolicy(v.ManagedScalingPolicy); err != nil {
 			invalidParams.AddNested("ManagedScalingPolicy", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutSystemTablesConfigurationInput(v *PutSystemTablesConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutSystemTablesConfigurationInput"}
+	if v.Platforms == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Platforms"))
+	} else if v.Platforms != nil {
+		if err := validateSystemTablesConfigurationList(v.Platforms); err != nil {
+			invalidParams.AddNested("Platforms", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

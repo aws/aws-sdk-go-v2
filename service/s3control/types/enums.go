@@ -259,6 +259,7 @@ const (
 	GranteeTypeDirectoryUser  GranteeType = "DIRECTORY_USER"
 	GranteeTypeDirectoryGroup GranteeType = "DIRECTORY_GROUP"
 	GranteeTypeIam            GranteeType = "IAM"
+	GranteeTypeAttribute      GranteeType = "ATTRIBUTE"
 )
 
 // Values returns all known values for GranteeType. Note that this can be expanded
@@ -270,6 +271,26 @@ func (GranteeType) Values() []GranteeType {
 		"DIRECTORY_USER",
 		"DIRECTORY_GROUP",
 		"IAM",
+		"ATTRIBUTE",
+	}
+}
+
+type InstanceScope string
+
+// Enum values for InstanceScope
+const (
+	InstanceScopeSelf InstanceScope = "SELF"
+	InstanceScopeAll  InstanceScope = "ALL"
+)
+
+// Values returns all known values for InstanceScope. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InstanceScope) Values() []InstanceScope {
+	return []InstanceScope{
+		"SELF",
+		"ALL",
 	}
 }
 

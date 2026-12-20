@@ -779,10 +779,10 @@ func TestUpdateResponseSnapshot_CreateFleet(t *testing.T) {
 				S3Key:    ptr.String("__S3Key__"),
 			},
 			MaxSessionsPerInstance: ptr.Int32(1),
+			DisableIMDSV1:          ptr.Bool(true),
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			DisableIMDSV1: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -871,8 +871,25 @@ func TestUpdateResponseSnapshot_CreateImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+				Settings: []types.AgentAccessSetting{
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+				},
+				S3BucketArn:              ptr.String("__S3BucketArn__"),
+				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1002,6 +1019,9 @@ func TestUpdateResponseSnapshot_CreateImportedImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1021,8 +1041,11 @@ func TestUpdateResponseSnapshot_CreateImportedImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
+			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
+				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
+			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1138,6 +1161,13 @@ func TestUpdateResponseSnapshot_CreateStack(t *testing.T) {
 					},
 				},
 			},
+			WebAuthnRedirection: &types.WebAuthnRedirection{
+				Enabled: ptr.Bool(true),
+				ProcessCompatibilityList: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			AgentAccessConfig: &types.AgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -1151,9 +1181,15 @@ func TestUpdateResponseSnapshot_CreateStack(t *testing.T) {
 				},
 				S3BucketArn:              ptr.String("__S3BucketArn__"),
 				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ReplaySessionEnabled:     ptr.Bool(true),
+				KmsKeyArn:                ptr.String("__KmsKeyArn__"),
 				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
 				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
 				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
+			StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+			NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+				Status: types.NetworkOptimizerStatus("ENABLED"),
 			},
 		},
 	}
@@ -1326,6 +1362,9 @@ func TestUpdateResponseSnapshot_CreateUpdatedImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1345,8 +1384,11 @@ func TestUpdateResponseSnapshot_CreateUpdatedImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
+			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
+				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
+			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 		CanUpdateImage: ptr.Bool(true),
 	}
@@ -1631,6 +1673,9 @@ func TestUpdateResponseSnapshot_DeleteImage(t *testing.T) {
 				AllowFleet:        ptr.Bool(true),
 				AllowImageBuilder: ptr.Bool(true),
 			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
 			ImageErrors: []types.ResourceError{
 				{
 					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -1650,8 +1695,11 @@ func TestUpdateResponseSnapshot_DeleteImage(t *testing.T) {
 			},
 			DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 			ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-			ManagedSoftwareIncluded:    ptr.Bool(true),
 			ImageType:                  types.ImageType("CUSTOM"),
+			ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
+				NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
+			},
+			ManagedSoftwareIncluded: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -1740,8 +1788,25 @@ func TestUpdateResponseSnapshot_DeleteImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+				Settings: []types.AgentAccessSetting{
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+				},
+				S3BucketArn:              ptr.String("__S3BucketArn__"),
+				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -2488,10 +2553,10 @@ func TestUpdateResponseSnapshot_DescribeFleets(t *testing.T) {
 					S3Key:    ptr.String("__S3Key__"),
 				},
 				MaxSessionsPerInstance: ptr.Int32(1),
+				DisableIMDSV1:          ptr.Bool(true),
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				DisableIMDSV1: ptr.Bool(true),
 			},
 			{
 				Arn:          ptr.String("__Arn__"),
@@ -2558,10 +2623,10 @@ func TestUpdateResponseSnapshot_DescribeFleets(t *testing.T) {
 					S3Key:    ptr.String("__S3Key__"),
 				},
 				MaxSessionsPerInstance: ptr.Int32(1),
+				DisableIMDSV1:          ptr.Bool(true),
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				DisableIMDSV1: ptr.Bool(true),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2653,8 +2718,25 @@ func TestUpdateResponseSnapshot_DescribeImageBuilders(t *testing.T) {
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				DisableIMDSV1:               ptr.Bool(true),
+				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+				AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+					Settings: []types.AgentAccessSetting{
+						{
+							AgentAction: types.AgentAction("COMPUTER_VISION"),
+							Permission:  types.Permission("ENABLED"),
+						},
+						{
+							AgentAction: types.AgentAction("COMPUTER_VISION"),
+							Permission:  types.Permission("ENABLED"),
+						},
+					},
+					S3BucketArn:              ptr.String("__S3BucketArn__"),
+					ScreenshotsUploadEnabled: ptr.Bool(true),
+					ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+					ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+				},
 			},
 			{
 				Name:        ptr.String("__Name__"),
@@ -2720,8 +2802,25 @@ func TestUpdateResponseSnapshot_DescribeImageBuilders(t *testing.T) {
 				RootVolumeConfig: &types.VolumeConfig{
 					VolumeSizeInGb: ptr.Int32(1),
 				},
-				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 				DisableIMDSV1:               ptr.Bool(true),
+				LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+				AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+					Settings: []types.AgentAccessSetting{
+						{
+							AgentAction: types.AgentAction("COMPUTER_VISION"),
+							Permission:  types.Permission("ENABLED"),
+						},
+						{
+							AgentAction: types.AgentAction("COMPUTER_VISION"),
+							Permission:  types.Permission("ENABLED"),
+						},
+					},
+					S3BucketArn:              ptr.String("__S3BucketArn__"),
+					ScreenshotsUploadEnabled: ptr.Bool(true),
+					ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+					ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2870,6 +2969,9 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 					AllowFleet:        ptr.Bool(true),
 					AllowImageBuilder: ptr.Bool(true),
 				},
+				RootVolumeConfig: &types.VolumeConfig{
+					VolumeSizeInGb: ptr.Int32(1),
+				},
 				ImageErrors: []types.ResourceError{
 					{
 						ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -2889,8 +2991,11 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				},
 				DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 				ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-				ManagedSoftwareIncluded:    ptr.Bool(true),
 				ImageType:                  types.ImageType("CUSTOM"),
+				ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
+					NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
+				},
+				ManagedSoftwareIncluded: ptr.Bool(true),
 			},
 			{
 				Name:                  ptr.String("__Name__"),
@@ -2972,6 +3077,9 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 					AllowFleet:        ptr.Bool(true),
 					AllowImageBuilder: ptr.Bool(true),
 				},
+				RootVolumeConfig: &types.VolumeConfig{
+					VolumeSizeInGb: ptr.Int32(1),
+				},
 				ImageErrors: []types.ResourceError{
 					{
 						ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
@@ -2991,8 +3099,11 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 				},
 				DynamicAppProvidersEnabled: types.DynamicAppProvidersEnabled("ENABLED"),
 				ImageSharedWithOthers:      types.ImageSharedWithOthers("TRUE"),
-				ManagedSoftwareIncluded:    ptr.Bool(true),
 				ImageType:                  types.ImageType("CUSTOM"),
+				ImageSoftwareMetadata: &types.ImageSoftwareMetadata{
+					NvidiaGridDriverVersion: ptr.String("__NvidiaGridDriverVersion__"),
+				},
+				ManagedSoftwareIncluded: ptr.Bool(true),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3234,6 +3345,13 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 						},
 					},
 				},
+				WebAuthnRedirection: &types.WebAuthnRedirection{
+					Enabled: ptr.Bool(true),
+					ProcessCompatibilityList: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				AgentAccessConfig: &types.AgentAccessConfig{
 					Settings: []types.AgentAccessSetting{
 						{
@@ -3247,9 +3365,15 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 					},
 					S3BucketArn:              ptr.String("__S3BucketArn__"),
 					ScreenshotsUploadEnabled: ptr.Bool(true),
+					ReplaySessionEnabled:     ptr.Bool(true),
+					KmsKeyArn:                ptr.String("__KmsKeyArn__"),
 					ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
 					ScreenImageFormat:        types.ScreenImageFormat("PNG"),
 					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+				},
+				StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+				NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+					Status: types.NetworkOptimizerStatus("ENABLED"),
 				},
 			},
 			{
@@ -3343,6 +3467,13 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 						},
 					},
 				},
+				WebAuthnRedirection: &types.WebAuthnRedirection{
+					Enabled: ptr.Bool(true),
+					ProcessCompatibilityList: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				AgentAccessConfig: &types.AgentAccessConfig{
 					Settings: []types.AgentAccessSetting{
 						{
@@ -3356,9 +3487,15 @@ func TestUpdateResponseSnapshot_DescribeStacks(t *testing.T) {
 					},
 					S3BucketArn:              ptr.String("__S3BucketArn__"),
 					ScreenshotsUploadEnabled: ptr.Bool(true),
+					ReplaySessionEnabled:     ptr.Bool(true),
+					KmsKeyArn:                ptr.String("__KmsKeyArn__"),
 					ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
 					ScreenImageFormat:        types.ScreenImageFormat("PNG"),
 					UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+				},
+				StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+				NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+					Status: types.NetworkOptimizerStatus("ENABLED"),
 				},
 			},
 		},
@@ -4153,8 +4290,25 @@ func TestUpdateResponseSnapshot_StartImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+				Settings: []types.AgentAccessSetting{
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+				},
+				S3BucketArn:              ptr.String("__S3BucketArn__"),
+				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -4359,8 +4513,25 @@ func TestUpdateResponseSnapshot_StopImageBuilder(t *testing.T) {
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
 			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+				Settings: []types.AgentAccessSetting{
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+				},
+				S3BucketArn:              ptr.String("__S3BucketArn__"),
+				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -4697,10 +4868,10 @@ func TestUpdateResponseSnapshot_UpdateFleet(t *testing.T) {
 				S3Key:    ptr.String("__S3Key__"),
 			},
 			MaxSessionsPerInstance: ptr.Int32(1),
+			DisableIMDSV1:          ptr.Bool(true),
 			RootVolumeConfig: &types.VolumeConfig{
 				VolumeSizeInGb: ptr.Int32(1),
 			},
-			DisableIMDSV1: ptr.Bool(true),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
@@ -4719,6 +4890,113 @@ func TestUpdateResponseSnapshot_UpdateFleet(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateFleet.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateImageBuilder(t *testing.T) {
+	want := &UpdateImageBuilderOutput{
+		ImageBuilder: &types.ImageBuilder{
+			Name:        ptr.String("__Name__"),
+			Arn:         ptr.String("__Arn__"),
+			ImageArn:    ptr.String("__ImageArn__"),
+			Description: ptr.String("__Description__"),
+			DisplayName: ptr.String("__DisplayName__"),
+			VpcConfig: &types.VpcConfig{
+				SubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				SecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			InstanceType: ptr.String("__InstanceType__"),
+			Platform:     types.PlatformType("WINDOWS"),
+			IamRoleArn:   ptr.String("__IamRoleArn__"),
+			State:        types.ImageBuilderState("PENDING"),
+			StateChangeReason: &types.ImageBuilderStateChangeReason{
+				Code:    types.ImageBuilderStateChangeReasonCode("INTERNAL_ERROR"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EnableDefaultInternetAccess: ptr.Bool(true),
+			DomainJoinInfo: &types.DomainJoinInfo{
+				DirectoryName:                       ptr.String("__DirectoryName__"),
+				OrganizationalUnitDistinguishedName: ptr.String("__OrganizationalUnitDistinguishedName__"),
+			},
+			NetworkAccessConfiguration: &types.NetworkAccessConfiguration{
+				EniPrivateIpAddress: ptr.String("__EniPrivateIpAddress__"),
+				EniIpv6Addresses: []string{
+					"__Member__",
+					"__Member__",
+				},
+				EniId: ptr.String("__EniId__"),
+			},
+			ImageBuilderErrors: []types.ResourceError{
+				{
+					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
+					ErrorMessage:   ptr.String("__ErrorMessage__"),
+					ErrorTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					ErrorCode:      types.FleetErrorCode("IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"),
+					ErrorMessage:   ptr.String("__ErrorMessage__"),
+					ErrorTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			AppstreamAgentVersion: ptr.String("__AppstreamAgentVersion__"),
+			AccessEndpoints: []types.AccessEndpoint{
+				{
+					EndpointType: types.AccessEndpointType("STREAMING"),
+					VpceId:       ptr.String("__VpceId__"),
+				},
+				{
+					EndpointType: types.AccessEndpointType("STREAMING"),
+					VpceId:       ptr.String("__VpceId__"),
+				},
+			},
+			RootVolumeConfig: &types.VolumeConfig{
+				VolumeSizeInGb: ptr.Int32(1),
+			},
+			DisableIMDSV1:               ptr.Bool(true),
+			LatestAppstreamAgentVersion: types.LatestAppstreamAgentVersion("TRUE"),
+			AgentAccessConfig: &types.ImageBuilderAgentAccessConfig{
+				Settings: []types.AgentAccessSetting{
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+					{
+						AgentAction: types.AgentAction("COMPUTER_VISION"),
+						Permission:  types.Permission("ENABLED"),
+					},
+				},
+				S3BucketArn:              ptr.String("__S3BucketArn__"),
+				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
+				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
+				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateImageBuilder, schemas.UpdateImageBuilderResult, schemas.UpdateImageBuilderResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateImageBuilder.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4838,6 +5116,13 @@ func TestUpdateResponseSnapshot_UpdateStack(t *testing.T) {
 					},
 				},
 			},
+			WebAuthnRedirection: &types.WebAuthnRedirection{
+				Enabled: ptr.Bool(true),
+				ProcessCompatibilityList: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			AgentAccessConfig: &types.AgentAccessConfig{
 				Settings: []types.AgentAccessSetting{
 					{
@@ -4851,9 +5136,15 @@ func TestUpdateResponseSnapshot_UpdateStack(t *testing.T) {
 				},
 				S3BucketArn:              ptr.String("__S3BucketArn__"),
 				ScreenshotsUploadEnabled: ptr.Bool(true),
+				ReplaySessionEnabled:     ptr.Bool(true),
+				KmsKeyArn:                ptr.String("__KmsKeyArn__"),
 				ScreenResolution:         types.ScreenResolution("W_1280xH_720"),
 				ScreenImageFormat:        types.ScreenImageFormat("PNG"),
 				UserControlMode:          types.UserControlMode("VIEW_ONLY"),
+			},
+			StorageConnectorAuthentication: types.StorageConnectorAuthentication("FORCE_REAUTHENTICATION"),
+			NetworkOptimizerConfiguration: &types.NetworkOptimizerConfiguration{
+				Status: types.NetworkOptimizerStatus("ENABLED"),
 			},
 		},
 	}
@@ -5174,7 +5465,7 @@ func TestUpdateResponseSnapshot_Error_RequestLimitExceededException(t *testing.T
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.PhotonAdminProxyService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateAppBlockBuilder, schemas.RequestLimitExceededException, schemas.RequestLimitExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.CopyImage, schemas.RequestLimitExceededException, schemas.RequestLimitExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

@@ -1739,7 +1739,7 @@
                 "registryMappings": {
                     "target": "com.amazonaws.omics#RegistryMappingsList",
                     "traits": {
-                        "smithy.api#documentation": "<p>Mapping that provides the ECR repository path where upstream container images are pulled and synchronized.</p>"
+                        "smithy.api#documentation": "<p>The mappings between upstream container registries and repository prefixes in your Amazon Elastic Container Registry (Amazon ECR) private registry. The list can include both pull through cache mappings and mappings for registries that Amazon Web Services HealthOmics copies images from.</p>"
                     }
                 },
                 "imageMappings": {
@@ -3841,19 +3841,25 @@
                 "sessionPolicy": {
                     "target": "com.amazonaws.omics#SessionPolicy",
                     "traits": {
-                        "smithy.api#documentation": "Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter."
+                        "smithy.api#documentation": "<p>Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter.</p>"
                     }
                 },
                 "engineSettings": {
                     "target": "com.amazonaws.omics#EngineSettings",
                     "traits": {
-                        "smithy.api#documentation": "<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).</p>"
+                        "smithy.api#documentation": "<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).</p>"
                     }
                 },
                 "scratchStorageMode": {
                     "target": "com.amazonaws.omics#ScratchStorageMode",
                     "traits": {
                         "smithy.api#documentation": "<p>Optional configuration for enabling scratch ephemeral storage mounted at /tmp. If not specified, this will default to SHARED. This configuration is applicable only for CPU tasks. For tasks using GPUs, scratch storage is always LOCAL.</p>"
+                    }
+                },
+                "requesterPaysEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether each workflow run in the batch can read inputs from Amazon Simple Storage Service (Amazon S3) buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is <code>false</code>.</p>"
                     }
                 }
             },
@@ -8755,7 +8761,25 @@
                 "sessionPolicy": {
                     "target": "com.amazonaws.omics#SessionPolicy",
                     "traits": {
-                        "smithy.api#documentation": "Inline policy json for scoping down permissions via a session policy on the IAM role."
+                        "smithy.api#documentation": "<p>Inline policy json for scoping down permissions via a session policy on the IAM role.</p>"
+                    }
+                },
+                "outputUriPrefixMode": {
+                    "target": "com.amazonaws.omics#RunOutputUriPrefixMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The service returns the value that the <code>StartRun</code> request specified for <code>outputUriPrefixMode</code>. The service returns <code>SERVICE_DEFINED</code> if the request did not specify a value.</p>"
+                    }
+                },
+                "requesterPaysEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether this workflow run can read inputs from Amazon S3 buckets that use Requester Pays, as set in the <code>StartRun</code> or <code>StartRunBatch</code> request.</p>"
+                    }
+                },
+                "parametersUri": {
+                    "target": "com.amazonaws.omics#RunParametersUriOrPresignedUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>For a run that you started with <code>parametersUri</code>, the service returns the location of the run parameters in this field instead of <code>parameters</code>. The value is one of the following values:</p> <ul> <li> <p>A presigned HTTPS URL for the copy of the parameters file that Amazon Web Services HealthOmics stores for the run</p> </li> <li> <p>The S3 URI that you submitted, if Amazon Web Services HealthOmics has not stored a copy of the file yet or the run failed validation</p> </li> </ul> <p>A presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential and do not share it. If the run failed because the parameters were not valid, check <code>failureReason</code> and <code>statusMessage</code>.</p>"
                     }
                 }
             },
@@ -9072,6 +9096,18 @@
                     "target": "com.amazonaws.omics#TaskUuid",
                     "traits": {
                         "smithy.api#documentation": "<p>The universally unique identifier (UUID) for the workflow task.</p>"
+                    }
+                },
+                "networkingMode": {
+                    "target": "com.amazonaws.omics#NetworkingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration for task networking behavior.</p>"
+                    }
+                },
+                "configuration": {
+                    "target": "com.amazonaws.omics#ConfigurationDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>"
                     }
                 }
             },
@@ -10893,7 +10929,7 @@
                 "engineSettings": {
                     "target": "com.amazonaws.omics#EngineSettings",
                     "traits": {
-                        "smithy.api#documentation": "<p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>"
+                        "smithy.api#documentation": "<p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>"
                     }
                 }
             },
@@ -13911,6 +13947,12 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.omics#ManifestLogStream": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$"
+            }
+        },
         "com.amazonaws.omics#Md5": {
             "type": "string",
             "traits": {
@@ -16434,13 +16476,17 @@
                 "upstreamRegistryUrl": {
                     "target": "com.amazonaws.omics#Uri",
                     "traits": {
-                        "smithy.api#documentation": "<p>The URI of the upstream registry.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The URI of the upstream registry.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "ecrRepositoryPrefix": {
                     "target": "com.amazonaws.omics#EcrRepositoryPrefix",
                     "traits": {
-                        "smithy.api#documentation": "<p>The repository prefix to use in the ECR private repository.</p>"
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The repository prefix to use in the ECR private repository.</p>",
+                        "smithy.api#required": {}
                     }
                 },
                 "upstreamRepositoryPrefix": {
@@ -16454,10 +16500,16 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Account ID of the account that owns the upstream container image.</p>"
                     }
+                },
+                "credentialArn": {
+                    "target": "com.amazonaws.omics#SecretArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the credentials for the upstream registry. You must specify this value when Amazon Elastic Container Registry (Amazon ECR) doesn't support pull through cache for the upstream registry. HealthOmics supports only some of these registries. The workflow role must have permission to call the <code>secretsmanager:GetSecretValue</code> operation on the secret. For more information about the supported registries, see <a href=\"https://docs.aws.amazon.com/omics/latest/dev/workflows-ecr.html\">Container images</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>If you are using the ECR pull through cache feature, the registry mapping maps between the ECR repository and the upstream registry where container images are pulled and synchronized.</p>"
+                "smithy.api#documentation": "<p>Maps an upstream container registry to a repository prefix in your Amazon Elastic Container Registry (Amazon ECR) private registry. For registries that Amazon ECR pull through cache supports, you create a pull through cache rule that synchronizes the upstream repositories with your private repositories. You can also use some registries that pull through cache doesn't support. For these registries, specify <code>credentialArn</code>, and Amazon Web Services HealthOmics copies each image into a private Amazon ECR repository the first time a task needs it.</p>"
             }
         },
         "com.amazonaws.omics#RegistryMappingsList": {
@@ -17212,10 +17264,16 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The log stream ARN for the run log.</p>"
                     }
+                },
+                "manifestLogStream": {
+                    "target": "com.amazonaws.omics#ManifestLogStream",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The log stream ARN for the run manifest. This value is usually available within seconds after <code>GetRun</code> returns <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code>, and almost always within 2 minutes. If you need the value, call <code>GetRun</code> again with backoff and a time limit, such as 5 minutes. A run might end without a value, for example, when its log level is <code>OFF</code>. Runs that ended before this field was available have no value.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The URI for the run log.</p>"
+                "smithy.api#documentation": "<p>The log stream Amazon Resource Names (ARNs) for the run.</p>"
             }
         },
         "com.amazonaws.omics#RunLogStream": {
@@ -17244,8 +17302,43 @@
                 "smithy.api#pattern": "^[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+$"
             }
         },
+        "com.amazonaws.omics#RunOutputUriPrefixMode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The mode controls the path prefixes that the service adds beneath <code>outputUri</code>. Valid values:</p> <ul> <li> <p> <code>SERVICE_DEFINED</code> – Adds a run-specific prefix</p> </li> <li> <p> <code>NONE_WITH_OVERWRITE</code> – Adds no prefix and overwrites existing objects at the run's output keys</p> </li> </ul>",
+                "smithy.api#enum": [
+                    {
+                        "name": "SERVICE_DEFINED",
+                        "value": "SERVICE_DEFINED"
+                    },
+                    {
+                        "name": "NONE_WITH_OVERWRITE",
+                        "value": "NONE_WITH_OVERWRITE"
+                    }
+                ]
+            }
+        },
         "com.amazonaws.omics#RunParameters": {
             "type": "document"
+        },
+        "com.amazonaws.omics#RunParametersUri": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1093
+                },
+                "smithy.api#pattern": "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$"
+            }
+        },
+        "com.amazonaws.omics#RunParametersUriOrPresignedUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8192
+                }
+            }
         },
         "com.amazonaws.omics#RunRequestId": {
             "type": "string",
@@ -17654,6 +17747,16 @@
                     "min": 1,
                     "max": 64
                 }
+            }
+        },
+        "com.amazonaws.omics#SecretArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws(-\\w+)*:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9\\/_+=.@-]+$"
             }
         },
         "com.amazonaws.omics#SecurityGroupId": {
@@ -18315,7 +18418,7 @@
                             "min": 20,
                             "max": 2048
                         },
-                        "smithy.api#pattern": "arn:([^:\n]*):([^:\n]*):([^:\n]*):([0-9]{12}):([^:\n]*)"
+                        "smithy.api#pattern": "arn:([^:\\n]*):([^:\\n]*):([^:\\n]*):([0-9]{12}):([^:\\n]*)"
                     }
                 }
             },
@@ -19303,7 +19406,7 @@
                 "parameters": {
                     "target": "com.amazonaws.omics#RunParameters",
                     "traits": {
-                        "smithy.api#documentation": "<p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation.</p>"
+                        "smithy.api#documentation": "<p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use <code>parametersUri</code>. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p>"
                     }
                 },
                 "storageCapacity": {
@@ -19388,13 +19491,31 @@
                 "sessionPolicy": {
                     "target": "com.amazonaws.omics#SessionPolicy",
                     "traits": {
-                        "smithy.api#documentation": "Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter."
+                        "smithy.api#documentation": "<p>Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter.</p>"
                     }
                 },
                 "engineSettings": {
                     "target": "com.amazonaws.omics#EngineSettings",
                     "traits": {
-                        "smithy.api#documentation": "<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).</p>"
+                        "smithy.api#documentation": "<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).</p>"
+                    }
+                },
+                "outputUriPrefixMode": {
+                    "target": "com.amazonaws.omics#RunOutputUriPrefixMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>You can control the path prefixes that the service adds beneath <code>outputUri</code>. If you don't specify a value, the service uses <code>SERVICE_DEFINED</code>, which adds a run-specific prefix.</p>"
+                    }
+                },
+                "requesterPaysEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is <code>false</code>.</p>"
+                    }
+                },
+                "parametersUri": {
+                    "target": "com.amazonaws.omics#RunParametersUri",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The S3 URI of a JSON file that contains the run parameters. Use this field instead of <code>parameters</code> when your parameters are too large for the request. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p> <p>Amazon Web Services HealthOmics validates the file after <code>StartRun</code> returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. For more information about permissions, limits, and other requirements, see <a href=\"https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html\">Amazon Web Services HealthOmics run inputs</a> and <a href=\"https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html\">Amazon Web Services HealthOmics service quotas</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>"
                     }
                 }
             },
@@ -21953,6 +22074,12 @@
                             "max": 16
                         }
                     }
+                },
+                "vpcOwnerAccountId": {
+                    "target": "com.amazonaws.omics#AwsAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the cross-account VPC owner for RAM-shared VPC configurations.</p>"
+                    }
                 }
             },
             "traits": {
@@ -21978,6 +22105,12 @@
                     "target": "com.amazonaws.omics#VpcId",
                     "traits": {
                         "smithy.api#documentation": "<p>VPC ID computed from the provided subnet IDs.</p>"
+                    }
+                },
+                "vpcOwnerAccountId": {
+                    "target": "com.amazonaws.omics#AwsAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the cross-account VPC owner for RAM-shared VPC configurations.</p>"
                     }
                 }
             },

@@ -350,6 +350,18 @@ func TestCheckSnapshot_GetSecurityGroup(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetServerlessDataRetentionResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetServerlessDataRetentionResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetServerlessDataRetentionResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetUser(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetUser(context.Background(), nil, func(o *Options) {
@@ -458,11 +470,35 @@ func TestCheckSnapshot_ListSecurityGroupUsers(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListUsers(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUsers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListUsers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutServerlessDataRetentionResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutServerlessDataRetentionResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutServerlessDataRetentionResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -499,6 +535,66 @@ func TestCheckSnapshot_RegisterOpentdfConfig(t *testing.T) {
 	_, err := svc.RegisterOpentdfConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RegisterOpentdfConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RegisterServerlessDataRetentionPortfolio(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RegisterServerlessDataRetentionPortfolio(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RegisterServerlessDataRetentionPortfolio")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartServerlessDataRetentionBotDevice(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartServerlessDataRetentionBotDevice(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartServerlessDataRetentionBotDevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StopDataRetentionBotDevice(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopDataRetentionBotDevice(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopDataRetentionBotDevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_TagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UntagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UntagResource")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -877,6 +973,18 @@ func TestUpdateSnapshot_GetSecurityGroup(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetServerlessDataRetentionResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetServerlessDataRetentionResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetServerlessDataRetentionResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetUser(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetUser(context.Background(), nil, func(o *Options) {
@@ -985,11 +1093,35 @@ func TestUpdateSnapshot_ListSecurityGroupUsers(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListUsers(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUsers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListUsers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutServerlessDataRetentionResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutServerlessDataRetentionResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutServerlessDataRetentionResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1026,6 +1158,66 @@ func TestUpdateSnapshot_RegisterOpentdfConfig(t *testing.T) {
 	_, err := svc.RegisterOpentdfConfig(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RegisterOpentdfConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RegisterServerlessDataRetentionPortfolio(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RegisterServerlessDataRetentionPortfolio(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RegisterServerlessDataRetentionPortfolio")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartServerlessDataRetentionBotDevice(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartServerlessDataRetentionBotDevice(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartServerlessDataRetentionBotDevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StopDataRetentionBotDevice(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopDataRetentionBotDevice(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopDataRetentionBotDevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_TagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UntagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UntagResource")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

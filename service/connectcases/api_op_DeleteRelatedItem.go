@@ -5,6 +5,7 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -14,7 +15,11 @@ import (
 // This API cannot be used on a FILE type related attachment. To delete this type
 // of file, use the [DeleteAttachedFile]API
 //
+// If the case is the secondary case of a merge that is running, the request fails
+// with a ConflictException . For more information, see [StartMergeCases].
+//
 // [DeleteAttachedFile]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAttachedFile.html
+// [StartMergeCases]: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html
 func (c *Client) DeleteRelatedItem(ctx context.Context, params *DeleteRelatedItemInput, optFns ...func(*Options)) (*DeleteRelatedItemOutput, error) {
 	if params == nil {
 		params = &DeleteRelatedItemInput{}
@@ -47,6 +52,10 @@ type DeleteRelatedItemInput struct {
 	// This member is required.
 	RelatedItemId *string
 
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -62,6 +71,9 @@ func (v *DeleteRelatedItemInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.DeleteRelatedItemRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteRelatedItemRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.RelatedItemId != nil {
 		s.WriteString(schemas.DeleteRelatedItemRequest_relatedItemId, *v.RelatedItemId)

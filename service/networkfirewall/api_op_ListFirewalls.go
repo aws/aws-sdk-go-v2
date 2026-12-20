@@ -33,6 +33,17 @@ func (c *Client) ListFirewalls(ctx context.Context, params *ListFirewallsInput, 
 
 type ListFirewallsInput struct {
 
+	// Specifies the firewall type to filter the results by. You can specify one of
+	// the following values:
+	//
+	//   - IGW_FIREWALL - Returns only internet gateway firewalls, which Amazon Web
+	//   Services Network Security Manager creates and manages for your VPCs.
+	//
+	//   - FIREWALL - Returns only standard Network Firewall firewalls.
+	//
+	// If you don't specify a type, the default is to return firewalls of both types.
+	FirewallType types.FirewallType
+
 	// The maximum number of objects that you want Network Firewall to return for this
 	// request. If more objects are available, in the response, Network Firewall
 	// provides a NextToken value that you can use in a subsequent call to get the
@@ -61,13 +72,18 @@ func (v *ListFirewallsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListFirewallsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FirewallType != "" {
+		s.WriteString(schemas.ListFirewallsRequest_FirewallType, string(v.FirewallType))
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.ListFirewallsRequest_MaxResults, *v.MaxResults)
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListFirewallsRequest_NextToken, *v.NextToken)
 	}
-	serializeVpcIds(s, schemas.ListFirewallsRequest_VpcIds, v.VpcIds)
+	if v.VpcIds != nil {
+		serializeVpcIds(s, schemas.ListFirewallsRequest_VpcIds, v.VpcIds)
+	}
 }
 
 type ListFirewallsOutput struct {
@@ -97,7 +113,9 @@ func (v *ListFirewallsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListFirewallsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFirewalls(s, schemas.ListFirewallsResponse_Firewalls, v.Firewalls)
+	if v.Firewalls != nil {
+		serializeFirewalls(s, schemas.ListFirewallsResponse_Firewalls, v.Firewalls)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListFirewallsResponse_NextToken, *v.NextToken)
 	}
@@ -129,6 +147,9 @@ func (c *Client) addOperationListFirewallsMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

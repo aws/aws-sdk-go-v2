@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement&DryRun=true&Ipv4CidrBlock=__Ipv4CidrBlock__&Ipv6CidrBlock=__Ipv6CidrBlock__&Version=2016-11-15&VirtualEdgeNetworkGatewayId=__VirtualEdgeNetworkGatewayId__

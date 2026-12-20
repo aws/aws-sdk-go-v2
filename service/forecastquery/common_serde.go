@@ -8,9 +8,6 @@ import (
 )
 
 func serializeTimeSeries(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DataPoint) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -24,6 +21,14 @@ func deserializeTimeSeries(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ty
 	*v = make([]types.DataPoint, 0)
 	var vv types.DataPoint
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DataPoint
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.DataPoint{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -35,9 +40,6 @@ func deserializeTimeSeries(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ty
 }
 
 func serializeFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -47,9 +49,6 @@ func serializeFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v map[str
 }
 
 func serializePredictions(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]types.DataPoint) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -62,6 +61,13 @@ func deserializeFilters(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[str
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -76,6 +82,14 @@ func deserializePredictions(d smithy.ShapeDeserializer, s *smithy.Schema, v *map
 	*v = make(map[string][]types.DataPoint)
 	var vv []types.DataPoint
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []types.DataPoint
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeTimeSeries(d, s.MapValue(), &vv); err != nil {
 			return err

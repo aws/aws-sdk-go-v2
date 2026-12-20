@@ -207,6 +207,38 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 	}
 	return v, true
 }
+func TestCheckRequestSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	input := &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AuthorizePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AuthorizePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	input := &BatchCreateMemoryRecordsInput{
 		MemoryId: ptr.String("__MemoryId__"),
@@ -247,6 +279,9 @@ func TestCheckRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -355,6 +390,9 @@ func TestCheckRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 				},
 			},
 		},
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -375,6 +413,72 @@ func TestCheckRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchUpdateMemoryRecords"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CancelPaymentIntent(t *testing.T) {
+	input := &CancelPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CapturePaymentIntent(t *testing.T) {
+	input := &CapturePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		CaptureAmount: &types.PaymentIntentAmount{
+			Value:    ptr.String("__Value__"),
+			Currency: types.PaymentIntentCurrency("USD"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CapturePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CapturePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -477,6 +581,38 @@ func TestCheckRequestSnapshot_CreateABTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateABTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	input := &CreateBuyerApprovalUrlInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ParentOrigin:      ptr.String("__ParentOrigin__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBuyerApprovalUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -596,6 +732,83 @@ func TestCheckRequestSnapshot_CreatePaymentInstrument(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreatePaymentIntent(t *testing.T) {
+	input := &CreatePaymentIntentInput{
+		UserId:             ptr.String("__UserId__"),
+		AgentName:          ptr.String("__AgentName__"),
+		PaymentManagerArn:  ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
+		CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+			LineItems: []types.PaymentLineItem{
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+			},
+			TotalAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+				Shipping: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Tax: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Discount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+			},
+			AmountMode:  types.AmountMode("EXACT"),
+			ReturnUrl:   ptr.String("__ReturnUrl__"),
+			ReferenceId: ptr.String("__ReferenceId__"),
+			Merchant: &types.Merchant{
+				Name:    ptr.String("__Name__"),
+				Website: ptr.String("__Website__"),
+			},
+		},
+		CaptureStrategy: types.CaptureStrategy("INSTANT"),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreatePaymentSession(t *testing.T) {
 	input := &CreatePaymentSessionInput{
 		UserId:            ptr.String("__UserId__"),
@@ -711,6 +924,34 @@ func TestCheckRequestSnapshot_DeleteCapacityProviderSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCapacityProviderSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteDatasetGeneration(t *testing.T) {
+	input := &DeleteDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1009,6 +1250,34 @@ func TestCheckRequestSnapshot_GetAgentCard(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetAgentInsight(t *testing.T) {
+	input := &GetAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAgentInsight(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAgentInsight"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetBatchEvaluation(t *testing.T) {
 	input := &GetBatchEvaluationInput{
 		BatchEvaluationId: ptr.String("__BatchEvaluationId__"),
@@ -1088,6 +1357,34 @@ func TestCheckRequestSnapshot_GetCodeInterpreterSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCodeInterpreterSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetDatasetGeneration(t *testing.T) {
+	input := &GetDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1211,6 +1508,36 @@ func TestCheckRequestSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentInstrumentBalance"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetPaymentIntent(t *testing.T) {
+	input := &GetPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1531,6 +1858,37 @@ func TestCheckRequestSnapshot_IngestData(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_InitiatePaymentIntent(t *testing.T) {
+	input := &InitiatePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InitiatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiatePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_InvokeAgentRuntime(t *testing.T) {
 	input := &InvokeAgentRuntimeInput{
 		ContentType:        ptr.String("__ContentType__"),
@@ -1609,6 +1967,54 @@ func TestCheckRequestSnapshot_InvokeBrowser(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_InvokeWebSearch(t *testing.T) {
+	input := &InvokeWebSearchInput{
+		WebSearchId: ptr.String("__WebSearchId__"),
+		SearchQuery: ptr.String("__SearchQuery__"),
+		MaxResults:  ptr.Int32(1),
+		Filters: &types.WebSearchFilters{
+			DomainFilter: &types.DomainFilter{
+				Include: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Exclude: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			PublishedDateFilter: &types.PublishedDateFilter{
+				PublishedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PublishedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		UserLocation: &types.WebSearchUserLocation{
+			Country: ptr.String("__Country__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InvokeWebSearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InvokeWebSearch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListABTests(t *testing.T) {
 	input := &ListABTestsInput{
 		MaxResults: ptr.Int32(1),
@@ -1662,6 +2068,37 @@ func TestCheckRequestSnapshot_ListActors(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListActors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListAgentInsights(t *testing.T) {
+	input := &ListAgentInsightsInput{
+		ApplicationName:   ptr.String("__ApplicationName__"),
+		BatchEvaluationId: ptr.String("__BatchEvaluationId__"),
+		ArchiveStatus:     types.AgentInsightArchiveStatus("ACTIVE"),
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAgentInsights(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAgentInsights"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1750,6 +2187,35 @@ func TestCheckRequestSnapshot_ListCodeInterpreterSessions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCodeInterpreterSessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListDatasetGenerations(t *testing.T) {
+	input := &ListDatasetGenerationsInput{
+		DatasetId:  ptr.String("__DatasetId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDatasetGenerations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDatasetGenerations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2362,6 +2828,18 @@ func TestCheckRequestSnapshot_StartBatchEvaluation(t *testing.T) {
 				ResultDestination: types.ResultDestination("DEDICATED_LOG_GROUP"),
 			},
 		},
+		DatasetExecutionConfig: &types.DatasetExecutionConfig{
+			Dataset: &types.DatasetSource{
+				DatasetId:      ptr.String("__DatasetId__"),
+				DatasetVersion: ptr.String("__DatasetVersion__"),
+			},
+			AgentInvocation: &types.AgentInvocationConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeInvocation{
+					AgentRuntimeEndpointArn: ptr.String("__AgentRuntimeEndpointArn__"),
+					RequestTemplate:         ptr.String("__RequestTemplate__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2599,6 +3077,148 @@ func TestCheckRequestSnapshot_StartCodeInterpreterSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartCodeInterpreterSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartDatasetGeneration(t *testing.T) {
+	input := &StartDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ScenarioType: types.ScenarioType("FIXED"),
+		Source: &types.GenerationSourceMemberTraceGeneration{
+			Value: types.TraceGenerationSource{
+				SourceConfig: &types.TraceSourceConfigMemberCloudWatchLogs{
+					Value: types.CloudWatchLogsSourceConfig{
+						LogGroupNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						LogGroupNamePrefixes: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ServiceNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				Selection: &types.GenerationSelectionMemberFilters{
+					Value: types.GenerationFilters{
+						AttributeFilters: []types.GenerationAttributeFilter{
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+						},
+						TurnCount: &types.TurnCountRange{
+							Min: ptr.Int32(1),
+							Max: ptr.Int32(1),
+						},
+						EvaluatorFilters: []types.EvaluatorFilter{
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+						},
+					},
+				},
+				Sampling: &types.GenerationSamplingConfig{
+					MaxScenarios: ptr.Int32(1),
+				},
+				GroundTruth: &types.GroundTruthConfig{
+					Fields: []types.GroundTruthField{
+						types.GroundTruthField("expected_response"),
+						types.GroundTruthField("expected_response"),
+					},
+					QualityFilters: []types.EvaluatorFilter{
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+					},
+				},
+				RedactionConfiguration: &types.RedactionConfiguration{
+					Identifiers: []types.RedactionIdentifier{
+						types.RedactionIdentifier("ADDRESS"),
+						types.RedactionIdentifier("ADDRESS"),
+					},
+					CustomDataIdentifiers: []types.CustomDataIdentifier{
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2879,6 +3499,35 @@ func TestCheckRequestSnapshot_UpdateABTest(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateAgentInsight(t *testing.T) {
+	input := &UpdateAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+		ArchiveStatus:   types.AgentInsightArchiveStatus("ACTIVE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAgentInsight(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAgentInsight"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateBrowserStream(t *testing.T) {
 	input := &UpdateBrowserStreamInput{
 		BrowserIdentifier: ptr.String("__BrowserIdentifier__"),
@@ -2912,6 +3561,38 @@ func TestCheckRequestSnapshot_UpdateBrowserStream(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	input := &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AuthorizePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AuthorizePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	input := &BatchCreateMemoryRecordsInput{
 		MemoryId: ptr.String("__MemoryId__"),
@@ -2952,6 +3633,9 @@ func TestUpdateRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3060,6 +3744,9 @@ func TestUpdateRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 				},
 			},
 		},
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3080,6 +3767,72 @@ func TestUpdateRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchUpdateMemoryRecords"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CancelPaymentIntent(t *testing.T) {
+	input := &CancelPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CapturePaymentIntent(t *testing.T) {
+	input := &CapturePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		CaptureAmount: &types.PaymentIntentAmount{
+			Value:    ptr.String("__Value__"),
+			Currency: types.PaymentIntentCurrency("USD"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CapturePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CapturePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3182,6 +3935,38 @@ func TestUpdateRequestSnapshot_CreateABTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateABTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	input := &CreateBuyerApprovalUrlInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ParentOrigin:      ptr.String("__ParentOrigin__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBuyerApprovalUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3301,6 +4086,83 @@ func TestUpdateRequestSnapshot_CreatePaymentInstrument(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreatePaymentIntent(t *testing.T) {
+	input := &CreatePaymentIntentInput{
+		UserId:             ptr.String("__UserId__"),
+		AgentName:          ptr.String("__AgentName__"),
+		PaymentManagerArn:  ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
+		CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+			LineItems: []types.PaymentLineItem{
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+			},
+			TotalAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+				Shipping: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Tax: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Discount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+			},
+			AmountMode:  types.AmountMode("EXACT"),
+			ReturnUrl:   ptr.String("__ReturnUrl__"),
+			ReferenceId: ptr.String("__ReferenceId__"),
+			Merchant: &types.Merchant{
+				Name:    ptr.String("__Name__"),
+				Website: ptr.String("__Website__"),
+			},
+		},
+		CaptureStrategy: types.CaptureStrategy("INSTANT"),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreatePaymentSession(t *testing.T) {
 	input := &CreatePaymentSessionInput{
 		UserId:            ptr.String("__UserId__"),
@@ -3416,6 +4278,34 @@ func TestUpdateRequestSnapshot_DeleteCapacityProviderSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCapacityProviderSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteDatasetGeneration(t *testing.T) {
+	input := &DeleteDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3714,6 +4604,34 @@ func TestUpdateRequestSnapshot_GetAgentCard(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetAgentInsight(t *testing.T) {
+	input := &GetAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAgentInsight(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAgentInsight"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetBatchEvaluation(t *testing.T) {
 	input := &GetBatchEvaluationInput{
 		BatchEvaluationId: ptr.String("__BatchEvaluationId__"),
@@ -3793,6 +4711,34 @@ func TestUpdateRequestSnapshot_GetCodeInterpreterSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCodeInterpreterSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetDatasetGeneration(t *testing.T) {
+	input := &GetDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3916,6 +4862,36 @@ func TestUpdateRequestSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentInstrumentBalance"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetPaymentIntent(t *testing.T) {
+	input := &GetPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4236,6 +5212,37 @@ func TestUpdateRequestSnapshot_IngestData(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_InitiatePaymentIntent(t *testing.T) {
+	input := &InitiatePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InitiatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiatePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_InvokeAgentRuntime(t *testing.T) {
 	input := &InvokeAgentRuntimeInput{
 		ContentType:        ptr.String("__ContentType__"),
@@ -4314,6 +5321,54 @@ func TestUpdateRequestSnapshot_InvokeBrowser(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_InvokeWebSearch(t *testing.T) {
+	input := &InvokeWebSearchInput{
+		WebSearchId: ptr.String("__WebSearchId__"),
+		SearchQuery: ptr.String("__SearchQuery__"),
+		MaxResults:  ptr.Int32(1),
+		Filters: &types.WebSearchFilters{
+			DomainFilter: &types.DomainFilter{
+				Include: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Exclude: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			PublishedDateFilter: &types.PublishedDateFilter{
+				PublishedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PublishedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		UserLocation: &types.WebSearchUserLocation{
+			Country: ptr.String("__Country__"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InvokeWebSearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InvokeWebSearch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListABTests(t *testing.T) {
 	input := &ListABTestsInput{
 		MaxResults: ptr.Int32(1),
@@ -4367,6 +5422,37 @@ func TestUpdateRequestSnapshot_ListActors(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListActors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListAgentInsights(t *testing.T) {
+	input := &ListAgentInsightsInput{
+		ApplicationName:   ptr.String("__ApplicationName__"),
+		BatchEvaluationId: ptr.String("__BatchEvaluationId__"),
+		ArchiveStatus:     types.AgentInsightArchiveStatus("ACTIVE"),
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAgentInsights(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAgentInsights"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4455,6 +5541,35 @@ func TestUpdateRequestSnapshot_ListCodeInterpreterSessions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCodeInterpreterSessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListDatasetGenerations(t *testing.T) {
+	input := &ListDatasetGenerationsInput{
+		DatasetId:  ptr.String("__DatasetId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDatasetGenerations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDatasetGenerations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5067,6 +6182,18 @@ func TestUpdateRequestSnapshot_StartBatchEvaluation(t *testing.T) {
 				ResultDestination: types.ResultDestination("DEDICATED_LOG_GROUP"),
 			},
 		},
+		DatasetExecutionConfig: &types.DatasetExecutionConfig{
+			Dataset: &types.DatasetSource{
+				DatasetId:      ptr.String("__DatasetId__"),
+				DatasetVersion: ptr.String("__DatasetVersion__"),
+			},
+			AgentInvocation: &types.AgentInvocationConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeInvocation{
+					AgentRuntimeEndpointArn: ptr.String("__AgentRuntimeEndpointArn__"),
+					RequestTemplate:         ptr.String("__RequestTemplate__"),
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5304,6 +6431,148 @@ func TestUpdateRequestSnapshot_StartCodeInterpreterSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartCodeInterpreterSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartDatasetGeneration(t *testing.T) {
+	input := &StartDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ScenarioType: types.ScenarioType("FIXED"),
+		Source: &types.GenerationSourceMemberTraceGeneration{
+			Value: types.TraceGenerationSource{
+				SourceConfig: &types.TraceSourceConfigMemberCloudWatchLogs{
+					Value: types.CloudWatchLogsSourceConfig{
+						LogGroupNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						LogGroupNamePrefixes: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ServiceNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				Selection: &types.GenerationSelectionMemberFilters{
+					Value: types.GenerationFilters{
+						AttributeFilters: []types.GenerationAttributeFilter{
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+						},
+						TurnCount: &types.TurnCountRange{
+							Min: ptr.Int32(1),
+							Max: ptr.Int32(1),
+						},
+						EvaluatorFilters: []types.EvaluatorFilter{
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+						},
+					},
+				},
+				Sampling: &types.GenerationSamplingConfig{
+					MaxScenarios: ptr.Int32(1),
+				},
+				GroundTruth: &types.GroundTruthConfig{
+					Fields: []types.GroundTruthField{
+						types.GroundTruthField("expected_response"),
+						types.GroundTruthField("expected_response"),
+					},
+					QualityFilters: []types.EvaluatorFilter{
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+					},
+				},
+				RedactionConfiguration: &types.RedactionConfiguration{
+					Identifiers: []types.RedactionIdentifier{
+						types.RedactionIdentifier("ADDRESS"),
+						types.RedactionIdentifier("ADDRESS"),
+					},
+					CustomDataIdentifiers: []types.CustomDataIdentifier{
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartDatasetGeneration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartDatasetGeneration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5580,6 +6849,35 @@ func TestUpdateRequestSnapshot_UpdateABTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateABTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAgentInsight(t *testing.T) {
+	input := &UpdateAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+		ArchiveStatus:   types.AgentInsightArchiveStatus("ACTIVE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAgentInsight(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAgentInsight"); err != nil {
 		t.Fatal(err)
 	}
 }

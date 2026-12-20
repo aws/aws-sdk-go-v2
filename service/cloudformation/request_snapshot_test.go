@@ -325,6 +325,7 @@ func TestCheckRequestSnapshot_ContinueUpdateRollback(t *testing.T) {
 			"__Member__",
 		},
 		ClientRequestToken: ptr.String("__ClientRequestToken__"),
+		ForceRollback:      ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -786,6 +787,9 @@ func TestCheckRequestSnapshot_CreateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1043,6 +1047,34 @@ func TestCheckRequestSnapshot_DeleteStackSet(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteStackSet"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteTypePolicy(t *testing.T) {
+	input := &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTypePolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1996,6 +2028,34 @@ func TestCheckRequestSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetTypePolicy(t *testing.T) {
+	input := &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ImportStacksToStackSet(t *testing.T) {
 	input := &ImportStacksToStackSetInput{
 		StackSetName: ptr.String("__StackSetName__"),
@@ -2131,11 +2191,12 @@ func TestCheckRequestSnapshot_ListGeneratedTemplates(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListHookResults(t *testing.T) {
 	input := &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2755,6 +2816,35 @@ func TestCheckRequestSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutTypePolicy(t *testing.T) {
+	input := &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RecordHandlerProgress(t *testing.T) {
 	input := &RecordHandlerProgressInput{
 		BearerToken:            ptr.String("__BearerToken__"),
@@ -2851,6 +2941,33 @@ func TestCheckRequestSnapshot_RegisterType(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RemoveAlias(t *testing.T) {
+	input := &RemoveAliasInput{
+		AliasName: ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveAlias"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RollbackStack(t *testing.T) {
 	input := &RollbackStackInput{
 		StackName:            ptr.String("__StackName__"),
@@ -2881,6 +2998,34 @@ func TestCheckRequestSnapshot_RollbackStack(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RollbackStack"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SetAlias(t *testing.T) {
+	input := &SetAliasInput{
+		StackName: ptr.String("__StackName__"),
+		AliasName: ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3409,6 +3554,10 @@ func TestCheckRequestSnapshot_UpdateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		UseAdminExecutionRole:     ptr.Bool(true),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3631,6 +3780,7 @@ func TestUpdateRequestSnapshot_ContinueUpdateRollback(t *testing.T) {
 			"__Member__",
 		},
 		ClientRequestToken: ptr.String("__ClientRequestToken__"),
+		ForceRollback:      ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4092,6 +4242,9 @@ func TestUpdateRequestSnapshot_CreateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4349,6 +4502,34 @@ func TestUpdateRequestSnapshot_DeleteStackSet(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteStackSet"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteTypePolicy(t *testing.T) {
+	input := &DeleteTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTypePolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5302,6 +5483,34 @@ func TestUpdateRequestSnapshot_GetTemplateSummary(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetTypePolicy(t *testing.T) {
+	input := &GetTypePolicyInput{
+		Type:     types.RegistryType("RESOURCE"),
+		TypeName: ptr.String("__TypeName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ImportStacksToStackSet(t *testing.T) {
 	input := &ImportStacksToStackSetInput{
 		StackSetName: ptr.String("__StackSetName__"),
@@ -5437,11 +5646,12 @@ func TestUpdateRequestSnapshot_ListGeneratedTemplates(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListHookResults(t *testing.T) {
 	input := &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6061,6 +6271,35 @@ func TestUpdateRequestSnapshot_PublishType(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutTypePolicy(t *testing.T) {
+	input := &PutTypePolicyInput{
+		Type:           types.RegistryType("RESOURCE"),
+		TypeName:       ptr.String("__TypeName__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutTypePolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutTypePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RecordHandlerProgress(t *testing.T) {
 	input := &RecordHandlerProgressInput{
 		BearerToken:            ptr.String("__BearerToken__"),
@@ -6157,6 +6396,33 @@ func TestUpdateRequestSnapshot_RegisterType(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RemoveAlias(t *testing.T) {
+	input := &RemoveAliasInput{
+		AliasName: ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveAlias"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RollbackStack(t *testing.T) {
 	input := &RollbackStackInput{
 		StackName:            ptr.String("__StackName__"),
@@ -6187,6 +6453,34 @@ func TestUpdateRequestSnapshot_RollbackStack(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RollbackStack"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SetAlias(t *testing.T) {
+	input := &SetAliasInput{
+		StackName: ptr.String("__StackName__"),
+		AliasName: ptr.String("__AliasName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetAlias(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetAlias"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6715,6 +7009,10 @@ func TestUpdateRequestSnapshot_UpdateStackSet(t *testing.T) {
 		ManagedExecution: &types.ManagedExecution{
 			Active: ptr.Bool(true),
 		},
+		ExecutionRoleTemplateBody: ptr.String("__ExecutionRoleTemplateBody__"),
+		ExecutionRoleTemplateUrl:  ptr.String("__ExecutionRoleTemplateUrl__"),
+		UseAdminExecutionRole:     ptr.Bool(true),
+		StackSetOutputBucket:      ptr.String("__StackSetOutputBucket__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

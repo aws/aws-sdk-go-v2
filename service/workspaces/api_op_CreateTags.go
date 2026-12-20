@@ -30,7 +30,9 @@ type CreateTagsInput struct {
 
 	// The identifier of the WorkSpaces resource. The supported resource types are
 	// WorkSpaces, registered directories, images, custom bundles, IP access control
-	// groups, and connection aliases.
+	// groups, connection aliases, agentic persona configurations, agentic contexts
+	// (Markdown content files for agents), WorkSpace-enforced policies, and
+	// agent-enforced policies.
 	//
 	// This member is required.
 	ResourceId *string
@@ -53,7 +55,9 @@ func (v *CreateTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceId != nil {
 		s.WriteString(schemas.CreateTagsRequest_ResourceId, *v.ResourceId)
 	}
-	serializeTagList(s, schemas.CreateTagsRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTagsRequest_Tags, v.Tags)
+	}
 }
 
 type CreateTagsOutput struct {
@@ -93,6 +97,9 @@ func (c *Client) addOperationCreateTagsMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

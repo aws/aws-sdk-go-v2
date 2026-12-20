@@ -1,0 +1,7 @@
+POST /service/Context/operation/RejectCurationProposal
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nagentContextIdr__AgentContextId__kclientTokeno__ClientToken__rcurationProposalIdv__CurationProposalId__jrevisionIdn__RevisionId__ÿ

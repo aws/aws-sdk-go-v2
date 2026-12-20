@@ -4,132 +4,144 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var SimpleScalarProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml.xmlns",
-	Name:      "SimpleScalarProperties",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/SimpleScalarProperties",
-	Code: 200})
+const ns = "aws.protocoltests.restxml.xmlns"
 
-var _RestXmlWithNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml.xmlns",
-	Name:      "RestXmlWithNamespace",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "https://example.com"})
+const (
+	kz = smithy.ShapeTypeBoolean
+	ky = smithy.ShapeTypeByte
+	kx = smithy.ShapeTypeDouble
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	kh = smithy.ShapeTypeShort
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
 
-var RestXmlWithNamespace = smithy.NewServiceSchema(_RestXmlWithNamespace, "2019-12-16")
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var NestedWithNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml.xmlns",
-	Name:      "NestedWithNamespace",
-}, smithy.ShapeTypeStructure, 1)
-var NestedWithNamespace_attrField *smithy.Schema
-
-var SimpleScalarPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml.xmlns",
-	Name:      "SimpleScalarPropertiesRequest",
-}, smithy.ShapeTypeStructure, 11)
-var SimpleScalarPropertiesRequest_foo *smithy.Schema
-
-var SimpleScalarPropertiesRequest_stringValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_trueBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_falseBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_byteValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_shortValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_integerValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_longValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_floatValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_Nested *smithy.Schema
-
-var SimpleScalarPropertiesRequest_doubleValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml.xmlns",
-	Name:      "SimpleScalarPropertiesResponse",
-}, smithy.ShapeTypeStructure, 11)
-var SimpleScalarPropertiesResponse_foo *smithy.Schema
-
-var SimpleScalarPropertiesResponse_stringValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_trueBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_falseBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_byteValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_shortValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_integerValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_longValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_floatValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_Nested *smithy.Schema
-
-var SimpleScalarPropertiesResponse_doubleValue *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	NestedWithNamespace_attrField = NestedWithNamespace.AddMember("attrField", smithyprelude.String, &smithytraits.XMLName{Name: "xsi:someName"},
-		&smithytraits.XMLAttribute{})
-
-	SimpleScalarPropertiesRequest_foo = SimpleScalarPropertiesRequest.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	SimpleScalarPropertiesRequest_stringValue = SimpleScalarPropertiesRequest.AddMember("stringValue", smithyprelude.String)
-
-	SimpleScalarPropertiesRequest_trueBooleanValue = SimpleScalarPropertiesRequest.AddMember("trueBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesRequest_falseBooleanValue = SimpleScalarPropertiesRequest.AddMember("falseBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesRequest_byteValue = SimpleScalarPropertiesRequest.AddMember("byteValue", smithyprelude.Byte)
-
-	SimpleScalarPropertiesRequest_shortValue = SimpleScalarPropertiesRequest.AddMember("shortValue", smithyprelude.Short)
-
-	SimpleScalarPropertiesRequest_integerValue = SimpleScalarPropertiesRequest.AddMember("integerValue", smithyprelude.Integer)
-
-	SimpleScalarPropertiesRequest_longValue = SimpleScalarPropertiesRequest.AddMember("longValue", smithyprelude.Long)
-
-	SimpleScalarPropertiesRequest_floatValue = SimpleScalarPropertiesRequest.AddMember("floatValue", smithyprelude.Float)
-
-	SimpleScalarPropertiesRequest_Nested = SimpleScalarPropertiesRequest.AddMember("Nested", NestedWithNamespace, &smithytraits.XMLNamespace{URI: "https://example.com",
-		Prefix: "xsi"})
-
-	SimpleScalarPropertiesRequest_doubleValue = SimpleScalarPropertiesRequest.AddMember("doubleValue", smithyprelude.Double, &smithytraits.XMLName{Name: "DoubleDribble"})
-
-	SimpleScalarPropertiesResponse_foo = SimpleScalarPropertiesResponse.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	SimpleScalarPropertiesResponse_stringValue = SimpleScalarPropertiesResponse.AddMember("stringValue", smithyprelude.String)
-
-	SimpleScalarPropertiesResponse_trueBooleanValue = SimpleScalarPropertiesResponse.AddMember("trueBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesResponse_falseBooleanValue = SimpleScalarPropertiesResponse.AddMember("falseBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesResponse_byteValue = SimpleScalarPropertiesResponse.AddMember("byteValue", smithyprelude.Byte)
-
-	SimpleScalarPropertiesResponse_shortValue = SimpleScalarPropertiesResponse.AddMember("shortValue", smithyprelude.Short)
-
-	SimpleScalarPropertiesResponse_integerValue = SimpleScalarPropertiesResponse.AddMember("integerValue", smithyprelude.Integer)
-
-	SimpleScalarPropertiesResponse_longValue = SimpleScalarPropertiesResponse.AddMember("longValue", smithyprelude.Long)
-
-	SimpleScalarPropertiesResponse_floatValue = SimpleScalarPropertiesResponse.AddMember("floatValue", smithyprelude.Float)
-
-	SimpleScalarPropertiesResponse_Nested = SimpleScalarPropertiesResponse.AddMember("Nested", NestedWithNamespace, &smithytraits.XMLNamespace{URI: "https://example.com",
-		Prefix: "xsi"})
-
-	SimpleScalarPropertiesResponse_doubleValue = SimpleScalarPropertiesResponse.AddMember("doubleValue", smithyprelude.Double, &smithytraits.XMLName{Name: "DoubleDribble"})
-
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e5Ejt,
+	ewbFt,
+	eBBn9, em0sa,
+	ePALi, e361A, eVhb9, e0WT9, eiSMw, eLe37, e14P2, ekQ8H, e5M2V, ebd3y, eQHuT, ew2wT,
+	e55oX, e7D67, eJ7Ng, eINkS, eSjZD, e9OYS, eUo9P, eiY5S, ekB6F, eiryu, eXXSr, eoj73 smithy.SchemaExtensions
+
+var i5Ejt = n("SimpleScalarProperties")
+var iwbFt = n("RestXmlWithNamespace")
+var iBBn9 = n("NestedWithNamespace")
+var iPALi = n("SimpleScalarPropertiesRequest")
+var i55oX = n("SimpleScalarPropertiesResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pByte = p("Byte")
+var pShort = p("Short")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/SimpleScalarProperties",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://example.com"}}, DirectMask: 0x8000}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "xsi:someName"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLAttribute{}}, DirectMask: 0x800008}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Foo"}}, DirectMask: 0x80}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://example.com",
+	Prefix: "xsi"}}, DirectMask: 0x8000}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "DoubleDribble"}}, DirectMask: 0x8}
+
+var mBBn9 = l(&sm0sa)
+var mPALi = lh(&hPALi, &s361A, &sVhb9, &s0WT9, &siSMw, &sLe37, &s14P2, &skQ8H, &s5M2V, &sbd3y, &sQHuT, &sw2wT)
+var m55oX = lh(&h55oX, &s7D67, &sJ7Ng, &sINkS, &sSjZD, &s9OYS, &sUo9P, &siY5S, &skB6F, &siryu, &sXXSr, &soj73)
+
+var hPALi = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 8, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 10, 1, 9, 0, 0, 0, 0, 11, 0, 0,
+	0, 0, 7, 6, 0, 0, 2, 0,
+}}
+var h55oX = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 8, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 10, 1, 9, 0, 0, 0, 0, 11, 0, 0,
+	0, 0, 7, 6, 0, 0, 2, 0,
+}}
+
+var s5Ejt = s(&i5Ejt, nil, &t1, kO, &e5Ejt)
+var swbFt = s(&iwbFt, nil, &t2, kV, &ewbFt)
+var sBBn9 = s(&iBBn9, &mBBn9, nil, kT, &eBBn9)
+var sm0sa = f("attrField", &pString, nil, &t3, ks, &em0sa)
+var sPALi = s(&iPALi, &mPALi, nil, kT, &ePALi)
+var s361A = f("foo", &pString, nil, &t4, ks, &e361A)
+var sVhb9 = f("stringValue", &pString, nil, nil, ks, &eVhb9)
+var s0WT9 = f("trueBooleanValue", &pBoolean, nil, nil, kz, &e0WT9)
+var siSMw = f("falseBooleanValue", &pBoolean, nil, nil, kz, &eiSMw)
+var sLe37 = f("byteValue", &pByte, nil, nil, ky, &eLe37)
+var s14P2 = f("shortValue", &pShort, nil, nil, kh, &e14P2)
+var skQ8H = f("integerValue", &pInteger, nil, nil, ki, &ekQ8H)
+var s5M2V = f("longValue", &pLong, nil, nil, kl, &e5M2V)
+var sbd3y = f("floatValue", &pFloat, nil, nil, kf, &ebd3y)
+var sQHuT = f("Nested", &iBBn9, &mBBn9, &t5, kT, &eQHuT)
+var sw2wT = f("doubleValue", &pDouble, nil, &t6, kx, &ew2wT)
+var s55oX = s(&i55oX, &m55oX, nil, kT, &e55oX)
+var s7D67 = f("foo", &pString, nil, &t4, ks, &e7D67)
+var sJ7Ng = f("stringValue", &pString, nil, nil, ks, &eJ7Ng)
+var sINkS = f("trueBooleanValue", &pBoolean, nil, nil, kz, &eINkS)
+var sSjZD = f("falseBooleanValue", &pBoolean, nil, nil, kz, &eSjZD)
+var s9OYS = f("byteValue", &pByte, nil, nil, ky, &e9OYS)
+var sUo9P = f("shortValue", &pShort, nil, nil, kh, &eUo9P)
+var siY5S = f("integerValue", &pInteger, nil, nil, ki, &eiY5S)
+var skB6F = f("longValue", &pLong, nil, nil, kl, &ekB6F)
+var siryu = f("floatValue", &pFloat, nil, nil, kf, &eiryu)
+var sXXSr = f("Nested", &iBBn9, &mBBn9, &t5, kT, &eXXSr)
+var soj73 = f("doubleValue", &pDouble, nil, &t6, kx, &eoj73)
+
+var SimpleScalarProperties = &s5Ejt
+
+var _RestXmlWithNamespace = &swbFt
+
+var NestedWithNamespace = &sBBn9
+var NestedWithNamespace_attrField = &sm0sa
+
+var SimpleScalarPropertiesRequest = &sPALi
+var SimpleScalarPropertiesRequest_foo = &s361A
+var SimpleScalarPropertiesRequest_stringValue = &sVhb9
+var SimpleScalarPropertiesRequest_trueBooleanValue = &s0WT9
+var SimpleScalarPropertiesRequest_falseBooleanValue = &siSMw
+var SimpleScalarPropertiesRequest_byteValue = &sLe37
+var SimpleScalarPropertiesRequest_shortValue = &s14P2
+var SimpleScalarPropertiesRequest_integerValue = &skQ8H
+var SimpleScalarPropertiesRequest_longValue = &s5M2V
+var SimpleScalarPropertiesRequest_floatValue = &sbd3y
+var SimpleScalarPropertiesRequest_Nested = &sQHuT
+var SimpleScalarPropertiesRequest_doubleValue = &sw2wT
+
+var SimpleScalarPropertiesResponse = &s55oX
+var SimpleScalarPropertiesResponse_foo = &s7D67
+var SimpleScalarPropertiesResponse_stringValue = &sJ7Ng
+var SimpleScalarPropertiesResponse_trueBooleanValue = &sINkS
+var SimpleScalarPropertiesResponse_falseBooleanValue = &sSjZD
+var SimpleScalarPropertiesResponse_byteValue = &s9OYS
+var SimpleScalarPropertiesResponse_shortValue = &sUo9P
+var SimpleScalarPropertiesResponse_integerValue = &siY5S
+var SimpleScalarPropertiesResponse_longValue = &skB6F
+var SimpleScalarPropertiesResponse_floatValue = &siryu
+var SimpleScalarPropertiesResponse_Nested = &sXXSr
+var SimpleScalarPropertiesResponse_doubleValue = &soj73
+
+var RestXmlWithNamespace = &smithy.ServiceSchema{Schema: &swbFt, Version: "2019-12-16"}

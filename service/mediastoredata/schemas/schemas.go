@@ -4,398 +4,393 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DeleteObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DeleteObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/{Path+}",
-	Code: 200})
-
-var DescribeObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DescribeObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "HEAD",
-	URI:  "/{Path+}",
-	Code: 200})
-
-var GetObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "GetObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{Path+}",
-	Code: 200})
-
-var ListItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ListItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/",
-	Code: 200})
-
-var PutObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PutObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/{Path+}",
-	Code: 200})
-
-var _MediaStoreObject_20170901 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "MediaStoreObject_20170901",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "https://object.mediastore.amazonaws.com/doc/2017-09-01"})
-
-var MediaStoreObject_20170901 = smithy.NewServiceSchema(_MediaStoreObject_20170901, "2017-09-01")
-
-var ContainerNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ContainerNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ContainerNotFoundException_Message *smithy.Schema
-
-var _ContentRangePattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ContentRangePattern",
-}, smithy.ShapeTypeString, 0)
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ETag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ETag",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerError_Message *smithy.Schema
-
-var Item = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "Item",
-}, smithy.ShapeTypeStructure, 6)
-var Item_Name *smithy.Schema
-
-var Item_Type *smithy.Schema
-
-var Item_ETag *smithy.Schema
-
-var Item_LastModified *smithy.Schema
-
-var Item_ContentType *smithy.Schema
-
-var Item_ContentLength *smithy.Schema
-
-var _ItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ItemList",
-}, smithy.ShapeTypeList, 1)
-var _ItemList_member *smithy.Schema
-
-var _ItemName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ItemName",
-}, smithy.ShapeTypeString, 0)
-
-var ItemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ItemType",
-}, smithy.ShapeTypeEnum, 2)
-var ItemType_OBJECT *smithy.Schema
-
-var ItemType_FOLDER *smithy.Schema
-
-var _ListLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ListLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListPathNaming = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ListPathNaming",
-}, smithy.ShapeTypeString, 0)
-
-var _NonNegativeLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "NonNegativeLong",
-}, smithy.ShapeTypeLong, 0)
-
-var ObjectNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ObjectNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ObjectNotFoundException_Message *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PathNaming = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PathNaming",
-}, smithy.ShapeTypeString, 0)
-
-var _PayloadBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PayloadBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Streaming{})
-
-var _RangePattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "RangePattern",
-}, smithy.ShapeTypeString, 0)
-
-var RequestedRangeNotSatisfiableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "RequestedRangeNotSatisfiableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 416})
-var RequestedRangeNotSatisfiableException_Message *smithy.Schema
-
-var _SHA256Hash = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "SHA256Hash",
-}, smithy.ShapeTypeString, 0)
-
-var _statusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "statusCode",
-}, smithy.ShapeTypeInteger, 0)
-
-var StorageClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "StorageClass",
-}, smithy.ShapeTypeEnum, 1)
-var StorageClass_TEMPORAL *smithy.Schema
-
-var _StringPrimitive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "StringPrimitive",
-}, smithy.ShapeTypeString, 0)
-
-var _TimeStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "TimeStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UploadAvailability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "UploadAvailability",
-}, smithy.ShapeTypeEnum, 2)
-var UploadAvailability_STANDARD *smithy.Schema
-
-var UploadAvailability_STREAMING *smithy.Schema
-
-var DeleteObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DeleteObjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteObjectRequest_Path *smithy.Schema
-
-var DeleteObjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DeleteObjectResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DescribeObjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeObjectRequest_Path *smithy.Schema
-
-var DescribeObjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "DescribeObjectResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeObjectResponse_ETag *smithy.Schema
-
-var DescribeObjectResponse_ContentType *smithy.Schema
-
-var DescribeObjectResponse_ContentLength *smithy.Schema
-
-var DescribeObjectResponse_CacheControl *smithy.Schema
-
-var DescribeObjectResponse_LastModified *smithy.Schema
-
-var GetObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "GetObjectRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetObjectRequest_Path *smithy.Schema
-
-var GetObjectRequest_Range *smithy.Schema
-
-var GetObjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "GetObjectResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetObjectResponse_Body *smithy.Schema
-
-var GetObjectResponse_CacheControl *smithy.Schema
-
-var GetObjectResponse_ContentRange *smithy.Schema
-
-var GetObjectResponse_ContentLength *smithy.Schema
-
-var GetObjectResponse_ContentType *smithy.Schema
-
-var GetObjectResponse_ETag *smithy.Schema
-
-var GetObjectResponse_LastModified *smithy.Schema
-
-var GetObjectResponse_StatusCode *smithy.Schema
-
-var ListItemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ListItemsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListItemsRequest_Path *smithy.Schema
-
-var ListItemsRequest_MaxResults *smithy.Schema
-
-var ListItemsRequest_NextToken *smithy.Schema
-
-var ListItemsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "ListItemsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListItemsResponse_Items *smithy.Schema
-
-var ListItemsResponse_NextToken *smithy.Schema
-
-var PutObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PutObjectRequest",
-}, smithy.ShapeTypeStructure, 6)
-var PutObjectRequest_Body *smithy.Schema
-
-var PutObjectRequest_Path *smithy.Schema
-
-var PutObjectRequest_ContentType *smithy.Schema
-
-var PutObjectRequest_CacheControl *smithy.Schema
-
-var PutObjectRequest_StorageClass *smithy.Schema
-
-var PutObjectRequest_UploadAvailability *smithy.Schema
-
-var PutObjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mediastoredata",
-	Name:      "PutObjectResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PutObjectResponse_ContentSHA256 *smithy.Schema
-
-var PutObjectResponse_ETag *smithy.Schema
-
-var PutObjectResponse_StorageClass *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ContainerNotFoundException_Message = ContainerNotFoundException.AddMember("Message", _ErrorMessage)
-
-	InternalServerError_Message = InternalServerError.AddMember("Message", _ErrorMessage)
-
-	ItemType_OBJECT = ItemType.AddMember("OBJECT", smithyprelude.Unit)
-
-	ItemType_FOLDER = ItemType.AddMember("FOLDER", smithyprelude.Unit)
-
-	Item_Name = Item.AddMember("Name", _ItemName)
-
-	Item_Type = Item.AddMember("Type", ItemType)
-
-	Item_ETag = Item.AddMember("ETag", _ETag)
-
-	Item_LastModified = Item.AddMember("LastModified", _TimeStamp)
-
-	Item_ContentType = Item.AddMember("ContentType", _ContentType)
-
-	Item_ContentLength = Item.AddMember("ContentLength", _NonNegativeLong)
-
-	_ItemList_member = _ItemList.AddMember("member", Item)
-
-	ObjectNotFoundException_Message = ObjectNotFoundException.AddMember("Message", _ErrorMessage)
-
-	RequestedRangeNotSatisfiableException_Message = RequestedRangeNotSatisfiableException.AddMember("Message", _ErrorMessage)
-
-	StorageClass_TEMPORAL = StorageClass.AddMember("TEMPORAL", smithyprelude.Unit)
-
-	UploadAvailability_STANDARD = UploadAvailability.AddMember("STANDARD", smithyprelude.Unit)
-
-	UploadAvailability_STREAMING = UploadAvailability.AddMember("STREAMING", smithyprelude.Unit)
-
-	DeleteObjectRequest_Path = DeleteObjectRequest.AddMember("Path", _PathNaming, &smithytraits.HTTPLabel{})
-
-	DescribeObjectRequest_Path = DescribeObjectRequest.AddMember("Path", _PathNaming, &smithytraits.HTTPLabel{})
-
-	DescribeObjectResponse_ETag = DescribeObjectResponse.AddMember("ETag", _ETag, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	DescribeObjectResponse_ContentType = DescribeObjectResponse.AddMember("ContentType", _ContentType, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	DescribeObjectResponse_ContentLength = DescribeObjectResponse.AddMember("ContentLength", _NonNegativeLong, &smithytraits.HTTPHeader{Name: "Content-Length"})
-
-	DescribeObjectResponse_CacheControl = DescribeObjectResponse.AddMember("CacheControl", _StringPrimitive, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	DescribeObjectResponse_LastModified = DescribeObjectResponse.AddMember("LastModified", _TimeStamp, &smithytraits.HTTPHeader{Name: "Last-Modified"})
-
-	GetObjectRequest_Path = GetObjectRequest.AddMember("Path", _PathNaming, &smithytraits.HTTPLabel{})
-
-	GetObjectRequest_Range = GetObjectRequest.AddMember("Range", _RangePattern, &smithytraits.HTTPHeader{Name: "Range"})
-
-	GetObjectResponse_Body = GetObjectResponse.AddMember("Body", _PayloadBlob, &smithytraits.HTTPPayload{})
-
-	GetObjectResponse_CacheControl = GetObjectResponse.AddMember("CacheControl", _StringPrimitive, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	GetObjectResponse_ContentRange = GetObjectResponse.AddMember("ContentRange", _ContentRangePattern, &smithytraits.HTTPHeader{Name: "Content-Range"})
-
-	GetObjectResponse_ContentLength = GetObjectResponse.AddMember("ContentLength", _NonNegativeLong, &smithytraits.HTTPHeader{Name: "Content-Length"})
-
-	GetObjectResponse_ContentType = GetObjectResponse.AddMember("ContentType", _ContentType, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	GetObjectResponse_ETag = GetObjectResponse.AddMember("ETag", _ETag, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	GetObjectResponse_LastModified = GetObjectResponse.AddMember("LastModified", _TimeStamp, &smithytraits.HTTPHeader{Name: "Last-Modified"})
-
-	GetObjectResponse_StatusCode = GetObjectResponse.AddMember("StatusCode", _statusCode, &smithytraits.HTTPResponseCode{})
-
-	ListItemsRequest_Path = ListItemsRequest.AddMember("Path", _ListPathNaming, &smithytraits.HTTPQuery{Name: "Path"})
-
-	ListItemsRequest_MaxResults = ListItemsRequest.AddMember("MaxResults", _ListLimit, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListItemsRequest_NextToken = ListItemsRequest.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListItemsResponse_Items = ListItemsResponse.AddMember("Items", _ItemList)
-
-	ListItemsResponse_NextToken = ListItemsResponse.AddMember("NextToken", _PaginationToken)
-
-	PutObjectRequest_Body = PutObjectRequest.AddMember("Body", _PayloadBlob, &smithytraits.HTTPPayload{})
-
-	PutObjectRequest_Path = PutObjectRequest.AddMember("Path", _PathNaming, &smithytraits.HTTPLabel{})
-
-	PutObjectRequest_ContentType = PutObjectRequest.AddMember("ContentType", _ContentType, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	PutObjectRequest_CacheControl = PutObjectRequest.AddMember("CacheControl", _StringPrimitive, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	PutObjectRequest_StorageClass = PutObjectRequest.AddMember("StorageClass", StorageClass, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"})
-
-	PutObjectRequest_UploadAvailability = PutObjectRequest.AddMember("UploadAvailability", UploadAvailability, &smithytraits.HTTPHeader{Name: "x-amz-upload-availability"})
-
-	PutObjectResponse_ContentSHA256 = PutObjectResponse.AddMember("ContentSHA256", _SHA256Hash)
-
-	PutObjectResponse_ETag = PutObjectResponse.AddMember("ETag", _ETag)
-
-	PutObjectResponse_StorageClass = PutObjectResponse.AddMember("StorageClass", StorageClass)
-
+const ns = "com.amazonaws.mediastoredata"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eVfba,
+	e5gce,
+	e3eNE,
+	eRbTq,
+	eZZCg,
+	e9MOS,
+	eoQal, e1uyA,
+	eXqLC,
+	euBZk,
+	euPT3,
+	e5YMn,
+	ez2Rg, emaMU,
+	er3CN, eQ7Nw, ezrvH, e2VmP, ebfyR, e0oqE, evIlE,
+	ec2F1, e6ORq,
+	elfm3,
+	exhO9, e69hE, epM6J,
+	eqKYG,
+	e6BV6,
+	eYB3y,
+	e7L2M, eRc8A,
+	eMfLZ,
+	eZmYc,
+	erRPK,
+	eJmuW,
+	egzIO, e7KHJ,
+	eKnjf,
+	e1WFJ,
+	eYOWC, eKILe,
+	eZpwV,
+	ePtMB,
+	eRns4, epkHQ, e5ERQ,
+	eGG4A, eo1oF,
+	e2oKf,
+	edE2Q, ePom9,
+	edG3o, eg2GK, e8kCi, eHNis, eceQe, ecHWb,
+	eei6I, eNpsG, eUGaP,
+	e5IQM, edDGG, eo4xy, eEBa0, elmpW, eOgLT, eAvcP, e5ktz, ehTaX,
+	eK91Z, e8010, eRxl9, enKTI,
+	eKSug, eGo7s, eWHcg,
+	ei8Qc, edXSd, eQ8Kr, eQQib, eHzTW, eVIqc, en95H,
+	ehLhr, eaEWl, eA3v8, eXyj3 smithy.SchemaExtensions
+
+var iVfba = n("DeleteObject")
+var i5gce = n("DescribeObject")
+var i3eNE = n("GetObject")
+var iRbTq = n("ListItems")
+var iZZCg = n("PutObject")
+var i9MOS = n("MediaStoreObject_20170901")
+var ioQal = n("ContainerNotFoundException")
+var iXqLC = n("ContentRangePattern")
+var iuBZk = n("ContentType")
+var iuPT3 = n("ErrorMessage")
+var i5YMn = n("ETag")
+var iz2Rg = n("InternalServerError")
+var ir3CN = n("Item")
+var ic2F1 = n("ItemList")
+var ilfm3 = n("ItemName")
+var ixhO9 = n("ItemType")
+var iqKYG = n("ListLimit")
+var i6BV6 = n("ListPathNaming")
+var iYB3y = n("NonNegativeLong")
+var i7L2M = n("ObjectNotFoundException")
+var iMfLZ = n("PaginationToken")
+var iZmYc = n("PathNaming")
+var irRPK = n("PayloadBlob")
+var iJmuW = n("RangePattern")
+var igzIO = n("RequestedRangeNotSatisfiableException")
+var iKnjf = n("SHA256Hash")
+var i1WFJ = n("statusCode")
+var iYOWC = n("StorageClass")
+var iZpwV = n("StringPrimitive")
+var iPtMB = n("TimeStamp")
+var iRns4 = n("UploadAvailability")
+var iGG4A = n("DeleteObjectRequest")
+var i2oKf = n("DeleteObjectResponse")
+var idE2Q = n("DescribeObjectRequest")
+var idG3o = n("DescribeObjectResponse")
+var iei6I = n("GetObjectRequest")
+var i5IQM = n("GetObjectResponse")
+var iK91Z = n("ListItemsRequest")
+var iKSug = n("ListItemsResponse")
+var ii8Qc = n("PutObjectRequest")
+var ihLhr = n("PutObjectResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/{Path+}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "HEAD",
+	URI:  "/{Path+}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/{Path+}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/{Path+}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://object.mediastore.amazonaws.com/doc/2017-09-01"}}, DirectMask: 0x8000}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 416}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Length"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Last-Modified"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Path"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-upload-availability"}}, DirectMask: 0x80}
+
+var moQal = l(&s1uyA)
+var mz2Rg = l(&smaMU)
+var mr3CN = l(&sQ7Nw, &szrvH, &s2VmP, &sbfyR, &s0oqE, &svIlE)
+var mc2F1 = l(&s6ORq)
+var mxhO9 = l(&s69hE, &spM6J)
+var m7L2M = l(&sRc8A)
+var mgzIO = l(&s7KHJ)
+var mYOWC = l(&sKILe)
+var mRns4 = l(&spkHQ, &s5ERQ)
+var mGG4A = l(&so1oF)
+var mdE2Q = l(&sPom9)
+var mdG3o = l(&sg2GK, &s8kCi, &sHNis, &sceQe, &scHWb)
+var mei6I = l(&sNpsG, &sUGaP)
+var m5IQM = l(&sdDGG, &so4xy, &sEBa0, &slmpW, &sOgLT, &sAvcP, &s5ktz, &shTaX)
+var mK91Z = l(&s8010, &sRxl9, &snKTI)
+var mKSug = l(&sGo7s, &sWHcg)
+var mi8Qc = l(&sdXSd, &sQ8Kr, &sQQib, &sHzTW, &sVIqc, &sn95H)
+var mhLhr = l(&saEWl, &sA3v8, &sXyj3)
+
+var sVfba = s(&iVfba, nil, &t1, kO, &eVfba)
+var s5gce = s(&i5gce, nil, &t2, kO, &e5gce)
+var s3eNE = s(&i3eNE, nil, &t3, kO, &e3eNE)
+var sRbTq = s(&iRbTq, nil, &t4, kO, &eRbTq)
+var sZZCg = s(&iZZCg, nil, &t5, kO, &eZZCg)
+var s9MOS = s(&i9MOS, nil, &t6, kV, &e9MOS)
+var soQal = s(&ioQal, &moQal, &t7, kT, &eoQal)
+var s1uyA = f("Message", &iuPT3, nil, nil, ks, &e1uyA)
+var sXqLC = s(&iXqLC, nil, nil, ks, &eXqLC)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5YMn = s(&i5YMn, nil, nil, ks, &e5YMn)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t8, kT, &ez2Rg)
+var smaMU = f("Message", &iuPT3, nil, nil, ks, &emaMU)
+var sr3CN = s(&ir3CN, &mr3CN, nil, kT, &er3CN)
+var sQ7Nw = f("Name", &ilfm3, nil, nil, ks, &eQ7Nw)
+var szrvH = f("Type", &ixhO9, &mxhO9, nil, ke, &ezrvH)
+var s2VmP = f("ETag", &i5YMn, nil, nil, ks, &e2VmP)
+var sbfyR = f("LastModified", &iPtMB, nil, nil, kt, &ebfyR)
+var s0oqE = f("ContentType", &iuBZk, nil, nil, ks, &e0oqE)
+var svIlE = f("ContentLength", &iYB3y, nil, nil, kl, &evIlE)
+var sc2F1 = s(&ic2F1, &mc2F1, nil, kL, &ec2F1)
+var s6ORq = f("member", &ir3CN, &mr3CN, nil, kT, &e6ORq)
+var slfm3 = s(&ilfm3, nil, nil, ks, &elfm3)
+var sxhO9 = s(&ixhO9, &mxhO9, nil, ke, &exhO9)
+var s69hE = f("OBJECT", &pUnit, nil, nil, kT, &e69hE)
+var spM6J = f("FOLDER", &pUnit, nil, nil, kT, &epM6J)
+var sqKYG = s(&iqKYG, nil, nil, ki, &eqKYG)
+var s6BV6 = s(&i6BV6, nil, nil, ks, &e6BV6)
+var sYB3y = s(&iYB3y, nil, nil, kl, &eYB3y)
+var s7L2M = s(&i7L2M, &m7L2M, &t7, kT, &e7L2M)
+var sRc8A = f("Message", &iuPT3, nil, nil, ks, &eRc8A)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sZmYc = s(&iZmYc, nil, nil, ks, &eZmYc)
+var srRPK = s(&irRPK, nil, &t9, kb, &erRPK)
+var sJmuW = s(&iJmuW, nil, nil, ks, &eJmuW)
+var sgzIO = s(&igzIO, &mgzIO, &t10, kT, &egzIO)
+var s7KHJ = f("Message", &iuPT3, nil, nil, ks, &e7KHJ)
+var sKnjf = s(&iKnjf, nil, nil, ks, &eKnjf)
+var s1WFJ = s(&i1WFJ, nil, nil, ki, &e1WFJ)
+var sYOWC = s(&iYOWC, &mYOWC, nil, ke, &eYOWC)
+var sKILe = f("TEMPORAL", &pUnit, nil, nil, kT, &eKILe)
+var sZpwV = s(&iZpwV, nil, nil, ks, &eZpwV)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var sRns4 = s(&iRns4, &mRns4, nil, ke, &eRns4)
+var spkHQ = f("STANDARD", &pUnit, nil, nil, kT, &epkHQ)
+var s5ERQ = f("STREAMING", &pUnit, nil, nil, kT, &e5ERQ)
+var sGG4A = s(&iGG4A, &mGG4A, nil, kT, &eGG4A)
+var so1oF = f("Path", &iZmYc, nil, &t11, ks, &eo1oF)
+var s2oKf = s(&i2oKf, nil, nil, kT, &e2oKf)
+var sdE2Q = s(&idE2Q, &mdE2Q, nil, kT, &edE2Q)
+var sPom9 = f("Path", &iZmYc, nil, &t11, ks, &ePom9)
+var sdG3o = s(&idG3o, &mdG3o, nil, kT, &edG3o)
+var sg2GK = f("ETag", &i5YMn, nil, &t12, ks, &eg2GK)
+var s8kCi = f("ContentType", &iuBZk, nil, &t13, ks, &e8kCi)
+var sHNis = f("ContentLength", &iYB3y, nil, &t14, kl, &eHNis)
+var sceQe = f("CacheControl", &iZpwV, nil, &t15, ks, &eceQe)
+var scHWb = f("LastModified", &iPtMB, nil, &t16, kt, &ecHWb)
+var sei6I = s(&iei6I, &mei6I, nil, kT, &eei6I)
+var sNpsG = f("Path", &iZmYc, nil, &t11, ks, &eNpsG)
+var sUGaP = f("Range", &iJmuW, nil, &t17, ks, &eUGaP)
+var s5IQM = s(&i5IQM, &m5IQM, nil, kT, &e5IQM)
+var sdDGG = f("Body", &irRPK, nil, &t18, kb, &edDGG)
+var so4xy = f("CacheControl", &iZpwV, nil, &t15, ks, &eo4xy)
+var sEBa0 = f("ContentRange", &iXqLC, nil, &t19, ks, &eEBa0)
+var slmpW = f("ContentLength", &iYB3y, nil, &t14, kl, &elmpW)
+var sOgLT = f("ContentType", &iuBZk, nil, &t13, ks, &eOgLT)
+var sAvcP = f("ETag", &i5YMn, nil, &t12, ks, &eAvcP)
+var s5ktz = f("LastModified", &iPtMB, nil, &t16, kt, &e5ktz)
+var shTaX = f("StatusCode", &i1WFJ, nil, &t20, ki, &ehTaX)
+var sK91Z = s(&iK91Z, &mK91Z, nil, kT, &eK91Z)
+var s8010 = f("Path", &i6BV6, nil, &t21, ks, &e8010)
+var sRxl9 = f("MaxResults", &iqKYG, nil, &t22, ki, &eRxl9)
+var snKTI = f("NextToken", &iMfLZ, nil, &t23, ks, &enKTI)
+var sKSug = s(&iKSug, &mKSug, nil, kT, &eKSug)
+var sGo7s = f("Items", &ic2F1, &mc2F1, nil, kL, &eGo7s)
+var sWHcg = f("NextToken", &iMfLZ, nil, nil, ks, &eWHcg)
+var si8Qc = s(&ii8Qc, &mi8Qc, nil, kT, &ei8Qc)
+var sdXSd = f("Body", &irRPK, nil, &t18, kb, &edXSd)
+var sQ8Kr = f("Path", &iZmYc, nil, &t11, ks, &eQ8Kr)
+var sQQib = f("ContentType", &iuBZk, nil, &t13, ks, &eQQib)
+var sHzTW = f("CacheControl", &iZpwV, nil, &t15, ks, &eHzTW)
+var sVIqc = f("StorageClass", &iYOWC, &mYOWC, &t24, ke, &eVIqc)
+var sn95H = f("UploadAvailability", &iRns4, &mRns4, &t25, ke, &en95H)
+var shLhr = s(&ihLhr, &mhLhr, nil, kT, &ehLhr)
+var saEWl = f("ContentSHA256", &iKnjf, nil, nil, ks, &eaEWl)
+var sA3v8 = f("ETag", &i5YMn, nil, nil, ks, &eA3v8)
+var sXyj3 = f("StorageClass", &iYOWC, &mYOWC, nil, ke, &eXyj3)
+
+var DeleteObject = &sVfba
+
+var DescribeObject = &s5gce
+
+var GetObject = &s3eNE
+
+var ListItems = &sRbTq
+
+var PutObject = &sZZCg
+
+var _MediaStoreObject_20170901 = &s9MOS
+
+var ContainerNotFoundException = &soQal
+var ContainerNotFoundException_Message = &s1uyA
+
+var _ContentRangePattern = &sXqLC
+
+var _ContentType = &suBZk
+
+var _ErrorMessage = &suPT3
+
+var _ETag = &s5YMn
+
+var InternalServerError = &sz2Rg
+var InternalServerError_Message = &smaMU
+
+var Item = &sr3CN
+var Item_Name = &sQ7Nw
+var Item_Type = &szrvH
+var Item_ETag = &s2VmP
+var Item_LastModified = &sbfyR
+var Item_ContentType = &s0oqE
+var Item_ContentLength = &svIlE
+
+var _ItemList = &sc2F1
+var _ItemList_member = &s6ORq
+
+var _ItemName = &slfm3
+
+var ItemType = &sxhO9
+var ItemType_OBJECT = &s69hE
+var ItemType_FOLDER = &spM6J
+
+var _ListLimit = &sqKYG
+
+var _ListPathNaming = &s6BV6
+
+var _NonNegativeLong = &sYB3y
+
+var ObjectNotFoundException = &s7L2M
+var ObjectNotFoundException_Message = &sRc8A
+
+var _PaginationToken = &sMfLZ
+
+var _PathNaming = &sZmYc
+
+var _PayloadBlob = &srRPK
+
+var _RangePattern = &sJmuW
+
+var RequestedRangeNotSatisfiableException = &sgzIO
+var RequestedRangeNotSatisfiableException_Message = &s7KHJ
+
+var _SHA256Hash = &sKnjf
+
+var _statusCode = &s1WFJ
+
+var StorageClass = &sYOWC
+var StorageClass_TEMPORAL = &sKILe
+
+var _StringPrimitive = &sZpwV
+
+var _TimeStamp = &sPtMB
+
+var UploadAvailability = &sRns4
+var UploadAvailability_STANDARD = &spkHQ
+var UploadAvailability_STREAMING = &s5ERQ
+
+var DeleteObjectRequest = &sGG4A
+var DeleteObjectRequest_Path = &so1oF
+
+var DeleteObjectResponse = &s2oKf
+
+var DescribeObjectRequest = &sdE2Q
+var DescribeObjectRequest_Path = &sPom9
+
+var DescribeObjectResponse = &sdG3o
+var DescribeObjectResponse_ETag = &sg2GK
+var DescribeObjectResponse_ContentType = &s8kCi
+var DescribeObjectResponse_ContentLength = &sHNis
+var DescribeObjectResponse_CacheControl = &sceQe
+var DescribeObjectResponse_LastModified = &scHWb
+
+var GetObjectRequest = &sei6I
+var GetObjectRequest_Path = &sNpsG
+var GetObjectRequest_Range = &sUGaP
+
+var GetObjectResponse = &s5IQM
+var GetObjectResponse_Body = &sdDGG
+var GetObjectResponse_CacheControl = &so4xy
+var GetObjectResponse_ContentRange = &sEBa0
+var GetObjectResponse_ContentLength = &slmpW
+var GetObjectResponse_ContentType = &sOgLT
+var GetObjectResponse_ETag = &sAvcP
+var GetObjectResponse_LastModified = &s5ktz
+var GetObjectResponse_StatusCode = &shTaX
+
+var ListItemsRequest = &sK91Z
+var ListItemsRequest_Path = &s8010
+var ListItemsRequest_MaxResults = &sRxl9
+var ListItemsRequest_NextToken = &snKTI
+
+var ListItemsResponse = &sKSug
+var ListItemsResponse_Items = &sGo7s
+var ListItemsResponse_NextToken = &sWHcg
+
+var PutObjectRequest = &si8Qc
+var PutObjectRequest_Body = &sdXSd
+var PutObjectRequest_Path = &sQ8Kr
+var PutObjectRequest_ContentType = &sQQib
+var PutObjectRequest_CacheControl = &sHzTW
+var PutObjectRequest_StorageClass = &sVIqc
+var PutObjectRequest_UploadAvailability = &sn95H
+
+var PutObjectResponse = &shLhr
+var PutObjectResponse_ContentSHA256 = &saEWl
+var PutObjectResponse_ETag = &sA3v8
+var PutObjectResponse_StorageClass = &sXyj3
+
+var MediaStoreObject_20170901 = &smithy.ServiceSchema{Schema: &s9MOS, Version: "2017-09-01"}

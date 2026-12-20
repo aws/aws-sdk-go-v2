@@ -86,6 +86,18 @@ func TestCheckSnapshot_AssociateIamRoleToResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateVirtualMachinesToCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateVirtualMachinesToCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateVirtualMachinesToCloudVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateVirtualMachinesToExadbVmCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateVirtualMachinesToExadbVmCluster(context.Background(), nil, func(o *Options) {
@@ -338,6 +350,18 @@ func TestCheckSnapshot_DisassociateIamRoleFromResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateVirtualMachinesFromCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateVirtualMachinesFromCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateVirtualMachinesFromCloudVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DisassociateVirtualMachinesFromExadbVmCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateVirtualMachinesFromExadbVmCluster(context.Background(), nil, func(o *Options) {
@@ -583,6 +607,18 @@ func TestCheckSnapshot_ListAutonomousDatabasePeers(t *testing.T) {
 	_, err := svc.ListAutonomousDatabasePeers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListAutonomousDatabasePeers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAutonomousDatabaseRefreshableClones(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAutonomousDatabaseRefreshableClones(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAutonomousDatabaseRefreshableClones")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -866,6 +902,18 @@ func TestCheckSnapshot_StartAutonomousDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartAutonomousDatabaseRefresh(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartAutonomousDatabaseRefresh(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartAutonomousDatabaseRefresh")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartDbNode(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartDbNode(context.Background(), nil, func(o *Options) {
@@ -962,6 +1010,18 @@ func TestCheckSnapshot_UpdateAutonomousDatabaseBackup(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateCloudAutonomousVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudAutonomousVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateCloudAutonomousVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateCloudExadataInfrastructure(context.Background(), nil, func(o *Options) {
@@ -974,11 +1034,47 @@ func TestCheckSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateCloudExadataInfrastructureStorageCapacity(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudExadataInfrastructureStorageCapacity(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateCloudExadataInfrastructureStorageCapacity")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateCloudVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateExadbVmCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateExadbVmCluster(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateExadbVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateExascaleCloudExadataInfrastructure(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExascaleCloudExadataInfrastructure(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateExascaleCloudExadataInfrastructure")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1038,6 +1134,18 @@ func TestUpdateSnapshot_AssociateIamRoleToResource(t *testing.T) {
 	_, err := svc.AssociateIamRoleToResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateIamRoleToResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateVirtualMachinesToCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateVirtualMachinesToCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateVirtualMachinesToCloudVmCluster")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1297,6 +1405,18 @@ func TestUpdateSnapshot_DisassociateIamRoleFromResource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateVirtualMachinesFromCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateVirtualMachinesFromCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateVirtualMachinesFromCloudVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DisassociateVirtualMachinesFromExadbVmCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DisassociateVirtualMachinesFromExadbVmCluster(context.Background(), nil, func(o *Options) {
@@ -1542,6 +1662,18 @@ func TestUpdateSnapshot_ListAutonomousDatabasePeers(t *testing.T) {
 	_, err := svc.ListAutonomousDatabasePeers(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListAutonomousDatabasePeers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAutonomousDatabaseRefreshableClones(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAutonomousDatabaseRefreshableClones(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAutonomousDatabaseRefreshableClones")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1825,6 +1957,18 @@ func TestUpdateSnapshot_StartAutonomousDatabase(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartAutonomousDatabaseRefresh(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartAutonomousDatabaseRefresh(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartAutonomousDatabaseRefresh")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartDbNode(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartDbNode(context.Background(), nil, func(o *Options) {
@@ -1921,6 +2065,18 @@ func TestUpdateSnapshot_UpdateAutonomousDatabaseBackup(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateCloudAutonomousVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudAutonomousVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateCloudAutonomousVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateCloudExadataInfrastructure(context.Background(), nil, func(o *Options) {
@@ -1933,11 +2089,47 @@ func TestUpdateSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateCloudExadataInfrastructureStorageCapacity(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudExadataInfrastructureStorageCapacity(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateCloudExadataInfrastructureStorageCapacity")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateCloudVmCluster(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateCloudVmCluster(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateCloudVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateExadbVmCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateExadbVmCluster(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateExadbVmCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateExascaleCloudExadataInfrastructure(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExascaleCloudExadataInfrastructure(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateExascaleCloudExadataInfrastructure")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

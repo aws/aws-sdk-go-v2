@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeAccountAttributesResponse><accountAttributeSet><item><attributeName>__AttributeName__</attributeName><attributeValueSet><item><attributeValue>__AttributeValue__</attributeValue></item><item><attributeValue>__AttributeValue__</attributeValue></item></attributeValueSet></item><item><attributeName>__AttributeName__</attributeName><attributeValueSet><item><attributeValue>__AttributeValue__</attributeValue></item><item><attributeValue>__AttributeValue__</attributeValue></item></attributeValueSet></item></accountAttributeSet></DescribeAccountAttributesResponse>

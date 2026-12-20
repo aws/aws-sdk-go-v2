@@ -5,7 +5,9 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,17 +58,21 @@ type CopyVolumesInput struct {
 	Encrypted *bool
 
 	// The number of I/O operations per second (IOPS) to provision for the volume
-	// copy. Required for io1 and io2 volumes. Optional for gp3 volumes. Omit for all
-	// other volume types. Full provisioned IOPS performance can be achieved only once
-	// the volume copy is fully initialized.
+	// copy. Required for io1 , io2 , and io2a volumes. Optional for gp3 and gp3a
+	// volumes. Omit for all other volume types. Full provisioned IOPS performance can
+	// be achieved only once the volume copy is fully initialized.
 	//
 	// Valid ranges:
 	//
 	//   - gp3: 3,000 (default) - 80,000 IOPS
 	//
+	//   - gp3a: 1,000 - 80,000 IOPS. Default: 3,000
+	//
 	//   - io1: 100 - 64,000 IOPS
 	//
 	//   - io2: 100 - 256,000 IOPS
+	//
+	//   - io2a: 100 - 256,000 IOPS
 	//
 	// [Instances built on the Nitro System]can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.
 	//
@@ -83,8 +89,8 @@ type CopyVolumesInput struct {
 
 	// Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you
 	// enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in
-	// the same Availability Zone simultaneously. Supported with io1 and io2 volumes
-	// only. For more information, see [Amazon EBS Multi-Attach].
+	// the same Availability Zone simultaneously. Supported with io1 , io2 , and io2a
+	// volumes only. For more information, see [Amazon EBS Multi-Attach].
 	//
 	// [Amazon EBS Multi-Attach]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
 	MultiAttachEnabled *bool
@@ -99,9 +105,13 @@ type CopyVolumesInput struct {
 	//
 	//   - gp3: 65,536 GiB
 	//
+	//   - gp3a: 65,536 GiB
+	//
 	//   - io1: 16,384 GiB
 	//
 	//   - io2: 65,536 GiB
+	//
+	//   - io2a: 65,536 GiB
 	//
 	//   - st1 and sc1: 16,384 GiB
 	//
@@ -112,8 +122,9 @@ type CopyVolumesInput struct {
 	TagSpecifications []types.TagSpecification
 
 	// The throughput to provision for the volume copy, in MiB/s. Supported for gp3
-	// volumes only. Omit for all other volume types. Full provisioned throughput
-	// performance can be achieved only once the volume copy is fully initialized.
+	// and gp3a volumes only. Omit for all other volume types. Full provisioned
+	// throughput performance can be achieved only once the volume copy is fully
+	// initialized.
 	//
 	// Valid Range: 125 - 2000 MiB/s
 	Throughput *int32
@@ -123,6 +134,48 @@ type CopyVolumesInput struct {
 	VolumeType types.VolumeType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CopyVolumesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyVolumesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyVolumesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CopyVolumesRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CopyVolumesRequest_DryRun, *v.DryRun)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.CopyVolumesRequest_Encrypted, *v.Encrypted)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.CopyVolumesRequest_Iops, *v.Iops)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CopyVolumesRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.MultiAttachEnabled != nil {
+		s.WriteBool(schemas.CopyVolumesRequest_MultiAttachEnabled, *v.MultiAttachEnabled)
+	}
+	if v.Size != nil {
+		s.WriteInt32(schemas.CopyVolumesRequest_Size, *v.Size)
+	}
+	if v.SourceVolumeId != nil {
+		s.WriteString(schemas.CopyVolumesRequest_SourceVolumeId, *v.SourceVolumeId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CopyVolumesRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Throughput != nil {
+		s.WriteInt32(schemas.CopyVolumesRequest_Throughput, *v.Throughput)
+	}
+	if v.VolumeType != "" {
+		s.WriteString(schemas.CopyVolumesRequest_VolumeType, string(v.VolumeType))
+	}
 }
 
 type CopyVolumesOutput struct {
@@ -136,13 +189,31 @@ type CopyVolumesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopyVolumesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyVolumesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyVolumesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Volumes != nil {
+		serializeVolumeList(s, schemas.CopyVolumesResult_Volumes, v.Volumes)
+	}
+}
+func (v *CopyVolumesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CopyVolumesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CopyVolumesResult_Volumes:
+			return deserializeVolumeList(d, schemas.CopyVolumesResult_Volumes, &v.Volumes)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCopyVolumesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCopyVolumes{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyVolumes, schemas.CopyVolumesRequest, schemas.CopyVolumesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCopyVolumes{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyVolumes, schemas.CopyVolumesRequest, schemas.CopyVolumesResult), output: &CopyVolumesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

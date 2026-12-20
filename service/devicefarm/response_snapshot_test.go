@@ -342,6 +342,7 @@ func TestCheckResponseSnapshot_CreateRemoteAccessSession(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -866,6 +867,7 @@ func TestCheckResponseSnapshot_GetDevice(t *testing.T) {
 			ModelId:      ptr.String("__ModelId__"),
 			FormFactor:   types.DeviceFormFactor("PHONE"),
 			Platform:     types.DevicePlatform("ANDROID"),
+			Type:         types.DeviceType("PHYSICAL"),
 			Os:           ptr.String("__Os__"),
 			Cpu: &types.CPU{
 				Frequency:    ptr.String("__Frequency__"),
@@ -1047,6 +1049,7 @@ func TestCheckResponseSnapshot_GetDevicePoolCompatibility(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -1133,6 +1136,7 @@ func TestCheckResponseSnapshot_GetDevicePoolCompatibility(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -1221,6 +1225,7 @@ func TestCheckResponseSnapshot_GetDevicePoolCompatibility(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -1307,6 +1312,7 @@ func TestCheckResponseSnapshot_GetDevicePoolCompatibility(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -1536,6 +1542,7 @@ func TestCheckResponseSnapshot_GetJob(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -1834,6 +1841,7 @@ func TestCheckResponseSnapshot_GetRemoteAccessSession(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -2031,9 +2039,10 @@ func TestCheckResponseSnapshot_GetRun(t *testing.T) {
 					"__Member__",
 				},
 			},
-			WebUrl:        ptr.String("__WebUrl__"),
-			SkipAppResign: ptr.Bool(true),
-			TestSpecArn:   ptr.String("__TestSpecArn__"),
+			WebUrl:         ptr.String("__WebUrl__"),
+			SkipAppResign:  ptr.Bool(true),
+			TestSpecArn:    ptr.String("__TestSpecArn__"),
+			TestPackageArn: ptr.String("__TestPackageArn__"),
 			DeviceSelectionResult: &types.DeviceSelectionResult{
 				Filters: []types.DeviceFilter{
 					{
@@ -2570,6 +2579,7 @@ func TestCheckResponseSnapshot_ListDevices(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -2643,6 +2653,7 @@ func TestCheckResponseSnapshot_ListDevices(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -2827,6 +2838,7 @@ func TestCheckResponseSnapshot_ListJobs(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -2946,6 +2958,7 @@ func TestCheckResponseSnapshot_ListJobs(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -3417,6 +3430,7 @@ func TestCheckResponseSnapshot_ListRemoteAccessSessions(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -3531,6 +3545,7 @@ func TestCheckResponseSnapshot_ListRemoteAccessSessions(t *testing.T) {
 					ModelId:      ptr.String("__ModelId__"),
 					FormFactor:   types.DeviceFormFactor("PHONE"),
 					Platform:     types.DevicePlatform("ANDROID"),
+					Type:         types.DeviceType("PHYSICAL"),
 					Os:           ptr.String("__Os__"),
 					Cpu: &types.CPU{
 						Frequency:    ptr.String("__Frequency__"),
@@ -3732,9 +3747,10 @@ func TestCheckResponseSnapshot_ListRuns(t *testing.T) {
 						"__Member__",
 					},
 				},
-				WebUrl:        ptr.String("__WebUrl__"),
-				SkipAppResign: ptr.Bool(true),
-				TestSpecArn:   ptr.String("__TestSpecArn__"),
+				WebUrl:         ptr.String("__WebUrl__"),
+				SkipAppResign:  ptr.Bool(true),
+				TestSpecArn:    ptr.String("__TestSpecArn__"),
+				TestPackageArn: ptr.String("__TestPackageArn__"),
 				DeviceSelectionResult: &types.DeviceSelectionResult{
 					Filters: []types.DeviceFilter{
 						{
@@ -3881,9 +3897,10 @@ func TestCheckResponseSnapshot_ListRuns(t *testing.T) {
 						"__Member__",
 					},
 				},
-				WebUrl:        ptr.String("__WebUrl__"),
-				SkipAppResign: ptr.Bool(true),
-				TestSpecArn:   ptr.String("__TestSpecArn__"),
+				WebUrl:         ptr.String("__WebUrl__"),
+				SkipAppResign:  ptr.Bool(true),
+				TestSpecArn:    ptr.String("__TestSpecArn__"),
+				TestPackageArn: ptr.String("__TestPackageArn__"),
 				DeviceSelectionResult: &types.DeviceSelectionResult{
 					Filters: []types.DeviceFilter{
 						{
@@ -4414,6 +4431,7 @@ func TestCheckResponseSnapshot_ListUniqueProblems(t *testing.T) {
 								ModelId:      ptr.String("__ModelId__"),
 								FormFactor:   types.DeviceFormFactor("PHONE"),
 								Platform:     types.DevicePlatform("ANDROID"),
+								Type:         types.DeviceType("PHYSICAL"),
 								Os:           ptr.String("__Os__"),
 								Cpu: &types.CPU{
 									Frequency:    ptr.String("__Frequency__"),
@@ -4507,6 +4525,7 @@ func TestCheckResponseSnapshot_ListUniqueProblems(t *testing.T) {
 								ModelId:      ptr.String("__ModelId__"),
 								FormFactor:   types.DeviceFormFactor("PHONE"),
 								Platform:     types.DevicePlatform("ANDROID"),
+								Type:         types.DeviceType("PHYSICAL"),
 								Os:           ptr.String("__Os__"),
 								Cpu: &types.CPU{
 									Frequency:    ptr.String("__Frequency__"),
@@ -4605,6 +4624,7 @@ func TestCheckResponseSnapshot_ListUniqueProblems(t *testing.T) {
 								ModelId:      ptr.String("__ModelId__"),
 								FormFactor:   types.DeviceFormFactor("PHONE"),
 								Platform:     types.DevicePlatform("ANDROID"),
+								Type:         types.DeviceType("PHYSICAL"),
 								Os:           ptr.String("__Os__"),
 								Cpu: &types.CPU{
 									Frequency:    ptr.String("__Frequency__"),
@@ -4698,6 +4718,7 @@ func TestCheckResponseSnapshot_ListUniqueProblems(t *testing.T) {
 								ModelId:      ptr.String("__ModelId__"),
 								FormFactor:   types.DeviceFormFactor("PHONE"),
 								Platform:     types.DevicePlatform("ANDROID"),
+								Type:         types.DeviceType("PHYSICAL"),
 								Os:           ptr.String("__Os__"),
 								Cpu: &types.CPU{
 									Frequency:    ptr.String("__Frequency__"),
@@ -5082,9 +5103,10 @@ func TestCheckResponseSnapshot_ScheduleRun(t *testing.T) {
 					"__Member__",
 				},
 			},
-			WebUrl:        ptr.String("__WebUrl__"),
-			SkipAppResign: ptr.Bool(true),
-			TestSpecArn:   ptr.String("__TestSpecArn__"),
+			WebUrl:         ptr.String("__WebUrl__"),
+			SkipAppResign:  ptr.Bool(true),
+			TestSpecArn:    ptr.String("__TestSpecArn__"),
+			TestPackageArn: ptr.String("__TestPackageArn__"),
 			DeviceSelectionResult: &types.DeviceSelectionResult{
 				Filters: []types.DeviceFilter{
 					{
@@ -5299,6 +5321,7 @@ func TestCheckResponseSnapshot_StopJob(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -5430,6 +5453,7 @@ func TestCheckResponseSnapshot_StopRemoteAccessSession(t *testing.T) {
 				ModelId:      ptr.String("__ModelId__"),
 				FormFactor:   types.DeviceFormFactor("PHONE"),
 				Platform:     types.DevicePlatform("ANDROID"),
+				Type:         types.DeviceType("PHYSICAL"),
 				Os:           ptr.String("__Os__"),
 				Cpu: &types.CPU{
 					Frequency:    ptr.String("__Frequency__"),
@@ -5627,9 +5651,10 @@ func TestCheckResponseSnapshot_StopRun(t *testing.T) {
 					"__Member__",
 				},
 			},
-			WebUrl:        ptr.String("__WebUrl__"),
-			SkipAppResign: ptr.Bool(true),
-			TestSpecArn:   ptr.String("__TestSpecArn__"),
+			WebUrl:         ptr.String("__WebUrl__"),
+			SkipAppResign:  ptr.Bool(true),
+			TestSpecArn:    ptr.String("__TestSpecArn__"),
+			TestPackageArn: ptr.String("__TestPackageArn__"),
 			DeviceSelectionResult: &types.DeviceSelectionResult{
 				Filters: []types.DeviceFilter{
 					{

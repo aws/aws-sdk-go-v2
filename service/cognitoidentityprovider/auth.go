@@ -239,6 +239,12 @@ var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyaut
 		}
 	},
 
+	"ListUserSessions": func(params *AuthResolverParameters) []*smithyauth.Option {
+		return []*smithyauth.Option{
+			{SchemeID: smithyauth.SchemeIDAnonymous},
+		}
+	},
+
 	"ListWebAuthnCredentials": func(params *AuthResolverParameters) []*smithyauth.Option {
 		return []*smithyauth.Option{
 			{SchemeID: smithyauth.SchemeIDAnonymous},
@@ -258,6 +264,12 @@ var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyaut
 	},
 
 	"RevokeToken": func(params *AuthResolverParameters) []*smithyauth.Option {
+		return []*smithyauth.Option{
+			{SchemeID: smithyauth.SchemeIDAnonymous},
+		}
+	},
+
+	"RevokeUserSession": func(params *AuthResolverParameters) []*smithyauth.Option {
 		return []*smithyauth.Option{
 			{SchemeID: smithyauth.SchemeIDAnonymous},
 		}
@@ -485,7 +497,11 @@ func (m *getIdentityMiddleware) HandleFinalize(ctx context.Context, in middlewar
 	ctx = setIdentity(ctx, identity)
 
 	span.End()
-	return next.HandleFinalize(ctx, in)
+	out, metadata, err = next.HandleFinalize(ctx, in)
+	if v, ok := resolver.(smithyauth.IdentityInvalidator); ok && err != nil {
+		v.InvalidateIdentity(ctx, identity, err)
+	}
+	return out, metadata, err
 }
 
 type identityKey struct{}

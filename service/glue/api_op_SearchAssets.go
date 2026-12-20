@@ -11,9 +11,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Searches for assets in Glue Data Catalog using full-text search, filters,
-// sorting, and aggregations. Returns matching assets with relevance-ranked
-// results.
+// Searches for assets in Glue Data Catalog using full-text search, filters, and
+// sorting. Returns matching assets with relevance-ranked results.
 func (c *Client) SearchAssets(ctx context.Context, params *SearchAssetsInput, optFns ...func(*Options)) (*SearchAssetsOutput, error) {
 	if params == nil {
 		params = &SearchAssetsInput{}
@@ -58,7 +57,9 @@ func (v *SearchAssetsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SearchAssetsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSearchFilterClause(s, schemas.SearchAssetsInput_FilterClause, v.FilterClause)
+	if v.FilterClause != nil {
+		serializeSearchFilterClause(s, schemas.SearchAssetsInput_FilterClause, v.FilterClause)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.SearchAssetsInput_MaxResults, *v.MaxResults)
 	}
@@ -97,7 +98,9 @@ func (v *SearchAssetsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SearchAssetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSearchResultItemList(s, schemas.SearchAssetsOutput_Items, v.Items)
+	if v.Items != nil {
+		serializeSearchResultItemList(s, schemas.SearchAssetsOutput_Items, v.Items)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.SearchAssetsOutput_NextToken, *v.NextToken)
 	}

@@ -29,7 +29,8 @@ func (c *Client) ListLoggingConfigurations(ctx context.Context, params *ListLogg
 type ListLoggingConfigurationsInput struct {
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -120,7 +121,9 @@ func (v *ListLoggingConfigurationsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListLoggingConfigurationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLoggingConfigurations(s, schemas.ListLoggingConfigurationsResponse_LoggingConfigurations, v.LoggingConfigurations)
+	if v.LoggingConfigurations != nil {
+		serializeLoggingConfigurations(s, schemas.ListLoggingConfigurationsResponse_LoggingConfigurations, v.LoggingConfigurations)
+	}
 	if v.NextMarker != nil {
 		s.WriteString(schemas.ListLoggingConfigurationsResponse_NextMarker, *v.NextMarker)
 	}

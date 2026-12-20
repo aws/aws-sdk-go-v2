@@ -212,6 +212,18 @@ func serializeEncryptionDecryptionAttributes(s smithy.ShapeSerializer, schema *s
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.EncryptionDecryptionAttributesMemberZkaDecrypt:
+		s.WriteUnion(schema, schemas.EncryptionDecryptionAttributes_ZkaDecrypt)
+		s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaDecrypt)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.EncryptionDecryptionAttributesMemberZkaEncrypt:
+		s.WriteUnion(schema, schemas.EncryptionDecryptionAttributes_ZkaEncrypt)
+		s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaEncrypt)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	}
 }
 
@@ -253,6 +265,18 @@ func serializeMacAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	case *types.MacAttributesMemberEmvMac:
 		s.WriteUnion(schema, schemas.MacAttributes_EmvMac)
 		s.WriteStruct(schemas.MacAttributes_EmvMac)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.MacAttributesMemberZkaGenerate:
+		s.WriteUnion(schema, schemas.MacAttributes_ZkaGenerate)
+		s.WriteStruct(schemas.MacAttributes_ZkaGenerate)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.MacAttributesMemberZkaVerify:
+		s.WriteUnion(schema, schemas.MacAttributes_ZkaVerify)
+		s.WriteStruct(schemas.MacAttributes_ZkaVerify)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -329,6 +353,12 @@ func serializePinVerificationAttributes(s smithy.ShapeSerializer, schema *smithy
 	case *types.PinVerificationAttributesMemberIbm3624Pin:
 		s.WriteUnion(schema, schemas.PinVerificationAttributes_Ibm3624Pin)
 		s.WriteStruct(schemas.PinVerificationAttributes_Ibm3624Pin)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.PinVerificationAttributesMemberStoredPinBlock:
+		s.WriteUnion(schema, schemas.PinVerificationAttributes_StoredPinBlock)
+		s.WriteStruct(schemas.PinVerificationAttributes_StoredPinBlock)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -635,6 +665,14 @@ func deserializeEncryptionDecryptionAttributes(d smithy.ShapeDeserializer, s *sm
 			vv := &types.EncryptionDecryptionAttributesMemberSymmetric{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.EncryptionDecryptionAttributes_ZkaDecrypt:
+			vv := &types.EncryptionDecryptionAttributesMemberZkaDecrypt{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.EncryptionDecryptionAttributes_ZkaEncrypt:
+			vv := &types.EncryptionDecryptionAttributesMemberZkaEncrypt{}
+			*v = vv
+			return vv.Deserialize(d)
 		}
 		return nil
 	})
@@ -673,6 +711,14 @@ func deserializeMacAttributes(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 			return vv.Deserialize(d)
 		case schemas.MacAttributes_EmvMac:
 			vv := &types.MacAttributesMemberEmvMac{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.MacAttributes_ZkaGenerate:
+			vv := &types.MacAttributesMemberZkaGenerate{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.MacAttributes_ZkaVerify:
+			vv := &types.MacAttributesMemberZkaVerify{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -745,6 +791,10 @@ func deserializePinVerificationAttributes(d smithy.ShapeDeserializer, s *smithy.
 		switch ms {
 		case schemas.PinVerificationAttributes_Ibm3624Pin:
 			vv := &types.PinVerificationAttributesMemberIbm3624Pin{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PinVerificationAttributes_StoredPinBlock:
+			vv := &types.PinVerificationAttributesMemberStoredPinBlock{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.PinVerificationAttributes_VisaPin:
@@ -869,9 +919,6 @@ func deserializeWrappedKeyMaterial(d smithy.ShapeDeserializer, s *smithy.Schema,
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -885,6 +932,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]types.ValidationExceptionField, 0)
 	var vv types.ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

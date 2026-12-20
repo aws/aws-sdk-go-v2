@@ -72,7 +72,9 @@ func (v *AlarmConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AlarmConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAlarmList(s, schemas.AlarmConfiguration_alarms, v.Alarms)
+	if v.Alarms != nil {
+		serializeAlarmList(s, schemas.AlarmConfiguration_alarms, v.Alarms)
+	}
 	if v.Enabled != false {
 		s.WriteBool(schemas.AlarmConfiguration_enabled, v.Enabled)
 	}
@@ -255,7 +257,9 @@ func (v *AutoRollbackConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != false {
 		s.WriteBool(schemas.AutoRollbackConfiguration_enabled, v.Enabled)
 	}
-	serializeAutoRollbackEventsList(s, schemas.AutoRollbackConfiguration_events, v.Events)
+	if v.Events != nil {
+		serializeAutoRollbackEventsList(s, schemas.AutoRollbackConfiguration_events, v.Events)
+	}
 }
 func (v *AutoRollbackConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutoRollbackConfiguration, func(s *smithy.Schema) error {
@@ -492,7 +496,9 @@ func (v *CloudFormationTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.CloudFormationTarget_lastUpdatedAt, *v.LastUpdatedAt)
 	}
-	serializeLifecycleEventList(s, schemas.CloudFormationTarget_lifecycleEvents, v.LifecycleEvents)
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.CloudFormationTarget_lifecycleEvents, v.LifecycleEvents)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.CloudFormationTarget_resourceType, *v.ResourceType)
 	}
@@ -664,9 +670,16 @@ type DeploymentGroupInfo struct {
 	// The deployment group name.
 	DeploymentGroupName *string
 
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *DeploymentQueue
+
 	// Information about the type of deployment, either in-place or blue/green, you
 	// want to run and whether to route deployment traffic behind a load balancer.
 	DeploymentStyle *DeploymentStyle
+
+	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups
+	// during a deployment.
+	Ec2DeploymentOptions *EC2DeploymentOptions
 
 	// The Amazon EC2 tags on which to filter. The deployment group includes EC2
 	// instances with any of the specified tags.
@@ -759,7 +772,9 @@ func (v *DeploymentGroupInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AutoRollbackConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAutoScalingGroupList(s, schemas.DeploymentGroupInfo_autoScalingGroups, v.AutoScalingGroups)
+	if v.AutoScalingGroups != nil {
+		serializeAutoScalingGroupList(s, schemas.DeploymentGroupInfo_autoScalingGroups, v.AutoScalingGroups)
+	}
 	if v.BlueGreenDeploymentConfiguration != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_blueGreenDeploymentConfiguration)
 		v.BlueGreenDeploymentConfiguration.SerializeMembers(s)
@@ -777,18 +792,32 @@ func (v *DeploymentGroupInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeploymentGroupName != nil {
 		s.WriteString(schemas.DeploymentGroupInfo_deploymentGroupName, *v.DeploymentGroupName)
 	}
+	if v.DeploymentQueue != nil {
+		s.WriteStruct(schemas.DeploymentGroupInfo_deploymentQueue)
+		v.DeploymentQueue.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.DeploymentStyle != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_deploymentStyle)
 		v.DeploymentStyle.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEC2TagFilterList(s, schemas.DeploymentGroupInfo_ec2TagFilters, v.Ec2TagFilters)
+	if v.Ec2DeploymentOptions != nil {
+		s.WriteStruct(schemas.DeploymentGroupInfo_ec2DeploymentOptions)
+		v.Ec2DeploymentOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Ec2TagFilters != nil {
+		serializeEC2TagFilterList(s, schemas.DeploymentGroupInfo_ec2TagFilters, v.Ec2TagFilters)
+	}
 	if v.Ec2TagSet != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_ec2TagSet)
 		v.Ec2TagSet.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeECSServiceList(s, schemas.DeploymentGroupInfo_ecsServices, v.EcsServices)
+	if v.EcsServices != nil {
+		serializeECSServiceList(s, schemas.DeploymentGroupInfo_ecsServices, v.EcsServices)
+	}
 	if v.LastAttemptedDeployment != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_lastAttemptedDeployment)
 		v.LastAttemptedDeployment.SerializeMembers(s)
@@ -804,7 +833,9 @@ func (v *DeploymentGroupInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LoadBalancerInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagFilterList(s, schemas.DeploymentGroupInfo_onPremisesInstanceTagFilters, v.OnPremisesInstanceTagFilters)
+	if v.OnPremisesInstanceTagFilters != nil {
+		serializeTagFilterList(s, schemas.DeploymentGroupInfo_onPremisesInstanceTagFilters, v.OnPremisesInstanceTagFilters)
+	}
 	if v.OnPremisesTagSet != nil {
 		s.WriteStruct(schemas.DeploymentGroupInfo_onPremisesTagSet)
 		v.OnPremisesTagSet.SerializeMembers(s)
@@ -824,7 +855,9 @@ func (v *DeploymentGroupInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TerminationHookEnabled != false {
 		s.WriteBool(schemas.DeploymentGroupInfo_terminationHookEnabled, v.TerminationHookEnabled)
 	}
-	serializeTriggerConfigList(s, schemas.DeploymentGroupInfo_triggerConfigurations, v.TriggerConfigurations)
+	if v.TriggerConfigurations != nil {
+		serializeTriggerConfigList(s, schemas.DeploymentGroupInfo_triggerConfigurations, v.TriggerConfigurations)
+	}
 }
 func (v *DeploymentGroupInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DeploymentGroupInfo, func(s *smithy.Schema) error {
@@ -859,9 +892,15 @@ func (v *DeploymentGroupInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentGroupInfo_deploymentGroupName:
 			v.DeploymentGroupName = new(string)
 			return d.ReadString(schemas.DeploymentGroupInfo_deploymentGroupName, v.DeploymentGroupName)
+		case schemas.DeploymentGroupInfo_deploymentQueue:
+			v.DeploymentQueue = &DeploymentQueue{}
+			return v.DeploymentQueue.Deserialize(d)
 		case schemas.DeploymentGroupInfo_deploymentStyle:
 			v.DeploymentStyle = &DeploymentStyle{}
 			return v.DeploymentStyle.Deserialize(d)
+		case schemas.DeploymentGroupInfo_ec2DeploymentOptions:
+			v.Ec2DeploymentOptions = &EC2DeploymentOptions{}
+			return v.Ec2DeploymentOptions.Deserialize(d)
 		case schemas.DeploymentGroupInfo_ec2TagFilters:
 			return deserializeEC2TagFilterList(d, schemas.DeploymentGroupInfo_ec2TagFilters, &v.Ec2TagFilters)
 		case schemas.DeploymentGroupInfo_ec2TagSet:
@@ -982,6 +1021,10 @@ type DeploymentInfo struct {
 	// A comment about the deployment.
 	Description *string
 
+	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups
+	// during a deployment.
+	Ec2DeploymentOptions *EC2DeploymentOptions
+
 	// Information about any error associated with this deployment.
 	ErrorInformation *ErrorInformation
 
@@ -1043,6 +1086,14 @@ type DeploymentInfo struct {
 	// group before the most recent successful deployment.
 	PreviousRevision *RevisionLocation
 
+	// The priority from the CreateDeployment request. Valid values are NORMAL and
+	// EXPEDITED . If the request didn't specify a priority, the value is NORMAL . This
+	// value isn't set for rollbacks, for 'auto-update outdated instances' deployments,
+	// for deployments that Amazon EC2 Auto Scaling creates, or for blue/green
+	// deployments that CloudFormation creates. It also isn't set for deployments that
+	// were created before CodeDeploy started recording the priority.
+	Priority DeploymentPriority
+
 	// Information about deployments related to the specified deployment.
 	RelatedDeployments *RelatedDeployments
 
@@ -1071,6 +1122,12 @@ type DeploymentInfo struct {
 	// Indicates whether only instances that are not running the latest application
 	// revision are to be deployed to.
 	UpdateOutdatedInstancesOnly bool
+
+	// Information about why the deployment has not started yet and which deployment
+	// it is waiting behind. Present only while the deployment's status is Queued and
+	// it is waiting to start. It can also be absent for a waiting deployment, when its
+	// wait details could not be read.
+	WaitInfo *DeploymentWaitInfo
 
 	noSmithyDocumentSerde
 }
@@ -1127,7 +1184,9 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DeploymentOverview.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDeploymentStatusMessageList(s, schemas.DeploymentInfo_deploymentStatusMessages, v.DeploymentStatusMessages)
+	if v.DeploymentStatusMessages != nil {
+		serializeDeploymentStatusMessageList(s, schemas.DeploymentInfo_deploymentStatusMessages, v.DeploymentStatusMessages)
+	}
 	if v.DeploymentStyle != nil {
 		s.WriteStruct(schemas.DeploymentInfo_deploymentStyle)
 		v.DeploymentStyle.SerializeMembers(s)
@@ -1135,6 +1194,11 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.DeploymentInfo_description, *v.Description)
+	}
+	if v.Ec2DeploymentOptions != nil {
+		s.WriteStruct(schemas.DeploymentInfo_ec2DeploymentOptions)
+		v.Ec2DeploymentOptions.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ErrorInformation != nil {
 		s.WriteStruct(schemas.DeploymentInfo_errorInformation)
@@ -1168,6 +1232,9 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PreviousRevision.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Priority != "" {
+		s.WriteString(schemas.DeploymentInfo_priority, string(v.Priority))
+	}
 	if v.RelatedDeployments != nil {
 		s.WriteStruct(schemas.DeploymentInfo_relatedDeployments)
 		v.RelatedDeployments.SerializeMembers(s)
@@ -1196,6 +1263,11 @@ func (v *DeploymentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UpdateOutdatedInstancesOnly != false {
 		s.WriteBool(schemas.DeploymentInfo_updateOutdatedInstancesOnly, v.UpdateOutdatedInstancesOnly)
+	}
+	if v.WaitInfo != nil {
+		s.WriteStruct(schemas.DeploymentInfo_waitInfo)
+		v.WaitInfo.SerializeMembers(s)
+		s.CloseStruct()
 	}
 }
 func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
@@ -1260,6 +1332,9 @@ func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentInfo_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.DeploymentInfo_description, v.Description)
+		case schemas.DeploymentInfo_ec2DeploymentOptions:
+			v.Ec2DeploymentOptions = &EC2DeploymentOptions{}
+			return v.Ec2DeploymentOptions.Deserialize(d)
 		case schemas.DeploymentInfo_errorInformation:
 			v.ErrorInformation = &ErrorInformation{}
 			return v.ErrorInformation.Deserialize(d)
@@ -1286,6 +1361,13 @@ func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeploymentInfo_previousRevision:
 			v.PreviousRevision = &RevisionLocation{}
 			return v.PreviousRevision.Deserialize(d)
+		case schemas.DeploymentInfo_priority:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentInfo_priority, &ev); err != nil {
+				return err
+			}
+			v.Priority = DeploymentPriority(ev)
+			return nil
 		case schemas.DeploymentInfo_relatedDeployments:
 			v.RelatedDeployments = &RelatedDeployments{}
 			return v.RelatedDeployments.Deserialize(d)
@@ -1310,6 +1392,9 @@ func (v *DeploymentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.TargetInstances.Deserialize(d)
 		case schemas.DeploymentInfo_updateOutdatedInstancesOnly:
 			return d.ReadBool(schemas.DeploymentInfo_updateOutdatedInstancesOnly, &v.UpdateOutdatedInstancesOnly)
+		case schemas.DeploymentInfo_waitInfo:
+			v.WaitInfo = &DeploymentWaitInfo{}
+			return v.WaitInfo.Deserialize(d)
 		}
 		return nil
 	})
@@ -1382,6 +1467,46 @@ func (v *DeploymentOverview) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadInt64(schemas.DeploymentOverview_Skipped, &v.Skipped)
 		case schemas.DeploymentOverview_Succeeded:
 			return d.ReadInt64(schemas.DeploymentOverview_Succeeded, &v.Succeeded)
+		}
+		return nil
+	})
+}
+
+// Information about deployment queuing for the deployment group.
+type DeploymentQueue struct {
+
+	// Indicates whether deployment queuing is turned on for the deployment group. If
+	// this option is set to ENABLED , a deployment created while another deployment is
+	// in progress waits with status Queued and starts when the deployment group is
+	// free. Only one such deployment can wait at a time. If this option is set to
+	// DISABLED or is unspecified, a deployment created while another deployment is in
+	// progress fails with DeploymentLimitExceededException .
+	Status DeploymentQueueStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentQueue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentQueue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentQueue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.DeploymentQueue_status, string(v.Status))
+	}
+}
+func (v *DeploymentQueue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentQueue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentQueue_status:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentQueue_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DeploymentQueueStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1577,6 +1702,65 @@ func (v *DeploymentTarget) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Information about a deployment that is waiting to start.
+type DeploymentWaitInfo struct {
+
+	// Why the deployment is waiting. The valid value is:
+	//
+	//   - TARGET_BUSY : Another deployment is running in the deployment group, or the
+	//   group is reserved for a rollback. The deployment starts when the group is free.
+	//   Rollbacks start before deployments that you create.
+	//
+	// A waiting deployment fails with error code TIMEOUT if it waits longer than the
+	// maximum wait time, measured from when it was created. The default is 48 hours.
+	// Your account can have a different limit, from 1 hour to 7 days. Rollbacks can
+	// wait up to 7 days.
+	//
+	// This member is required.
+	Reason DeploymentWaitReason
+
+	// The ID of the deployment that this deployment is waiting behind. It can be a
+	// deployment that CodeDeploy created in your account, such as a rollback or an
+	// update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts
+	// never block a waiting deployment, so they never appear here. Absent when no
+	// deployment is running in the deployment group.
+	WaitingBehindDeploymentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeploymentWaitInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeploymentWaitInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeploymentWaitInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != "" {
+		s.WriteString(schemas.DeploymentWaitInfo_reason, string(v.Reason))
+	}
+	if v.WaitingBehindDeploymentId != nil {
+		s.WriteString(schemas.DeploymentWaitInfo_waitingBehindDeploymentId, *v.WaitingBehindDeploymentId)
+	}
+}
+func (v *DeploymentWaitInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeploymentWaitInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeploymentWaitInfo_reason:
+			var ev string
+			if err := d.ReadString(schemas.DeploymentWaitInfo_reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = DeploymentWaitReason(ev)
+			return nil
+		case schemas.DeploymentWaitInfo_waitingBehindDeploymentId:
+			v.WaitingBehindDeploymentId = new(string)
+			return d.ReadString(schemas.DeploymentWaitInfo_waitingBehindDeploymentId, v.WaitingBehindDeploymentId)
+		}
+		return nil
+	})
+}
+
 // Diagnostic information about executable scripts that are part of a deployment.
 type Diagnostics struct {
 
@@ -1650,6 +1834,59 @@ func (v *Diagnostics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Diagnostics_scriptName:
 			v.ScriptName = new(string)
 			return d.ReadString(schemas.Diagnostics_scriptName, v.ScriptName)
+		}
+		return nil
+	})
+}
+
+// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups
+// during a deployment.
+type EC2DeploymentOptions struct {
+
+	// The Amazon EC2 Auto Scaling processes to suspend during the deployment.
+	// CodeDeploy suspends these processes before it deploys to instances in an Auto
+	// Scaling group, and resumes them when the deployment succeeds, fails, or is
+	// stopped. Valid values are Terminate , AZRebalance , InstanceRefresh , and
+	// ScheduledActions .
+	//
+	// This parameter applies only to in-place deployments on the EC2/On-premises
+	// compute platform. If the list is empty, or if the deployment does not target
+	// instances in an Auto Scaling group, no processes are suspended.
+	//
+	// The service role for the deployment group must have permission to call
+	// autoscaling:SuspendProcesses and autoscaling:ResumeProcesses on the target Auto
+	// Scaling groups. If the processes cannot be suspended, the deployment fails
+	// before any instance is updated.
+	//
+	// If you suspend ScheduledActions , scheduled actions with a start time during the
+	// deployment are skipped and do not run after the process resumes.
+	//
+	// If CodeDeploy cannot resume the processes, the deployment fails and the
+	// processes stay suspended until you resume them with the Auto Scaling
+	// ResumeProcesses action. While Terminate is suspended, Auto Scaling does not
+	// replace unhealthy instances. If you suspend Terminate , configure a trigger that
+	// notifies you when a deployment fails.
+	AutoScalingGroupProcessesToSuspend []AutoScalingGroupProcess
+
+	noSmithyDocumentSerde
+}
+
+func (v *EC2DeploymentOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EC2DeploymentOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EC2DeploymentOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoScalingGroupProcessesToSuspend != nil {
+		serializeAutoScalingGroupProcessesToSuspendList(s, schemas.EC2DeploymentOptions_autoScalingGroupProcessesToSuspend, v.AutoScalingGroupProcessesToSuspend)
+	}
+}
+func (v *EC2DeploymentOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EC2DeploymentOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EC2DeploymentOptions_autoScalingGroupProcessesToSuspend:
+			return deserializeAutoScalingGroupProcessesToSuspendList(d, schemas.EC2DeploymentOptions_autoScalingGroupProcessesToSuspend, &v.AutoScalingGroupProcessesToSuspend)
 		}
 		return nil
 	})
@@ -1732,7 +1969,9 @@ func (v *EC2TagSet) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EC2TagSet) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEC2TagSetList(s, schemas.EC2TagSet_ec2TagSetList, v.Ec2TagSetList)
+	if v.Ec2TagSetList != nil {
+		serializeEC2TagSetList(s, schemas.EC2TagSet_ec2TagSetList, v.Ec2TagSetList)
+	}
 }
 func (v *EC2TagSet) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EC2TagSet, func(s *smithy.Schema) error {
@@ -1827,7 +2066,9 @@ func (v *ECSTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.ECSTarget_lastUpdatedAt, *v.LastUpdatedAt)
 	}
-	serializeLifecycleEventList(s, schemas.ECSTarget_lifecycleEvents, v.LifecycleEvents)
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.ECSTarget_lifecycleEvents, v.LifecycleEvents)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.ECSTarget_status, string(v.Status))
 	}
@@ -1837,7 +2078,9 @@ func (v *ECSTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TargetId != nil {
 		s.WriteString(schemas.ECSTarget_targetId, *v.TargetId)
 	}
-	serializeECSTaskSetList(s, schemas.ECSTarget_taskSetsInfo, v.TaskSetsInfo)
+	if v.TaskSetsInfo != nil {
+		serializeECSTaskSetList(s, schemas.ECSTarget_taskSetsInfo, v.TaskSetsInfo)
+	}
 }
 func (v *ECSTarget) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ECSTarget, func(s *smithy.Schema) error {
@@ -2041,6 +2284,10 @@ type ErrorInformation struct {
 	//   is most likely raised if the deployment group is deleted after the deployment is
 	//   created, but before it is started.
 	//
+	//   - DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment
+	//   while it was waiting to start. The deployment ends with status Stopped . It
+	//   didn't change any targets, so no rollback is needed.
+	//
 	//   - HEALTH_CONSTRAINTS: The deployment failed on too many instances to be
 	//   successfully deployed within the instance health constraints specified.
 	//
@@ -2139,7 +2386,9 @@ func (v *GenericRevisionInfo) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GenericRevisionInfo) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDeploymentGroupsList(s, schemas.GenericRevisionInfo_deploymentGroups, v.DeploymentGroups)
+	if v.DeploymentGroups != nil {
+		serializeDeploymentGroupsList(s, schemas.GenericRevisionInfo_deploymentGroups, v.DeploymentGroups)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GenericRevisionInfo_description, *v.Description)
 	}
@@ -2314,7 +2563,9 @@ func (v *InstanceInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RegisterTime != nil {
 		s.WriteTime(schemas.InstanceInfo_registerTime, *v.RegisterTime)
 	}
-	serializeTagList(s, schemas.InstanceInfo_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.InstanceInfo_tags, v.Tags)
+	}
 }
 func (v *InstanceInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InstanceInfo, func(s *smithy.Schema) error {
@@ -2406,7 +2657,9 @@ func (v *InstanceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.InstanceSummary_lastUpdatedAt, *v.LastUpdatedAt)
 	}
-	serializeLifecycleEventList(s, schemas.InstanceSummary_lifecycleEvents, v.LifecycleEvents)
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.InstanceSummary_lifecycleEvents, v.LifecycleEvents)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.InstanceSummary_status, string(v.Status))
 	}
@@ -2490,7 +2743,9 @@ func (v *InstanceTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.InstanceTarget_lastUpdatedAt, *v.LastUpdatedAt)
 	}
-	serializeLifecycleEventList(s, schemas.InstanceTarget_lifecycleEvents, v.LifecycleEvents)
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.InstanceTarget_lifecycleEvents, v.LifecycleEvents)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.InstanceTarget_status, string(v.Status))
 	}
@@ -2653,7 +2908,9 @@ func (v *LambdaTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.LambdaTarget_lastUpdatedAt, *v.LastUpdatedAt)
 	}
-	serializeLifecycleEventList(s, schemas.LambdaTarget_lifecycleEvents, v.LifecycleEvents)
+	if v.LifecycleEvents != nil {
+		serializeLifecycleEventList(s, schemas.LambdaTarget_lifecycleEvents, v.LifecycleEvents)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.LambdaTarget_status, string(v.Status))
 	}
@@ -2890,9 +3147,15 @@ func (v *LoadBalancerInfo) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LoadBalancerInfo) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeELBInfoList(s, schemas.LoadBalancerInfo_elbInfoList, v.ElbInfoList)
-	serializeTargetGroupInfoList(s, schemas.LoadBalancerInfo_targetGroupInfoList, v.TargetGroupInfoList)
-	serializeTargetGroupPairInfoList(s, schemas.LoadBalancerInfo_targetGroupPairInfoList, v.TargetGroupPairInfoList)
+	if v.ElbInfoList != nil {
+		serializeELBInfoList(s, schemas.LoadBalancerInfo_elbInfoList, v.ElbInfoList)
+	}
+	if v.TargetGroupInfoList != nil {
+		serializeTargetGroupInfoList(s, schemas.LoadBalancerInfo_targetGroupInfoList, v.TargetGroupInfoList)
+	}
+	if v.TargetGroupPairInfoList != nil {
+		serializeTargetGroupPairInfoList(s, schemas.LoadBalancerInfo_targetGroupPairInfoList, v.TargetGroupPairInfoList)
+	}
 }
 func (v *LoadBalancerInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LoadBalancerInfo, func(s *smithy.Schema) error {
@@ -3038,7 +3301,9 @@ func (v *OnPremisesTagSet) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OnPremisesTagSet) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeOnPremisesTagSetList(s, schemas.OnPremisesTagSet_onPremisesTagSetList, v.OnPremisesTagSetList)
+	if v.OnPremisesTagSetList != nil {
+		serializeOnPremisesTagSetList(s, schemas.OnPremisesTagSet_onPremisesTagSetList, v.OnPremisesTagSetList)
+	}
 }
 func (v *OnPremisesTagSet) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OnPremisesTagSet, func(s *smithy.Schema) error {
@@ -3113,7 +3378,9 @@ func (v *RelatedDeployments) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RelatedDeployments) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDeploymentsList(s, schemas.RelatedDeployments_autoUpdateOutdatedInstancesDeploymentIds, v.AutoUpdateOutdatedInstancesDeploymentIds)
+	if v.AutoUpdateOutdatedInstancesDeploymentIds != nil {
+		serializeDeploymentsList(s, schemas.RelatedDeployments_autoUpdateOutdatedInstancesDeploymentIds, v.AutoUpdateOutdatedInstancesDeploymentIds)
+	}
 	if v.AutoUpdateOutdatedInstancesRootDeploymentId != nil {
 		s.WriteString(schemas.RelatedDeployments_autoUpdateOutdatedInstancesRootDeploymentId, *v.AutoUpdateOutdatedInstancesRootDeploymentId)
 	}
@@ -3584,7 +3851,9 @@ func (v *TargetGroupPairInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ProdTrafficRoute.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTargetGroupInfoList(s, schemas.TargetGroupPairInfo_targetGroups, v.TargetGroups)
+	if v.TargetGroups != nil {
+		serializeTargetGroupInfoList(s, schemas.TargetGroupPairInfo_targetGroups, v.TargetGroups)
+	}
 	if v.TestTrafficRoute != nil {
 		s.WriteStruct(schemas.TargetGroupPairInfo_testTrafficRoute)
 		v.TestTrafficRoute.SerializeMembers(s)
@@ -3635,13 +3904,17 @@ func (v *TargetInstances) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TargetInstances) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoScalingGroupNameList(s, schemas.TargetInstances_autoScalingGroups, v.AutoScalingGroups)
+	if v.AutoScalingGroups != nil {
+		serializeAutoScalingGroupNameList(s, schemas.TargetInstances_autoScalingGroups, v.AutoScalingGroups)
+	}
 	if v.Ec2TagSet != nil {
 		s.WriteStruct(schemas.TargetInstances_ec2TagSet)
 		v.Ec2TagSet.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEC2TagFilterList(s, schemas.TargetInstances_tagFilters, v.TagFilters)
+	if v.TagFilters != nil {
+		serializeEC2TagFilterList(s, schemas.TargetInstances_tagFilters, v.TagFilters)
+	}
 }
 func (v *TargetInstances) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TargetInstances, func(s *smithy.Schema) error {
@@ -3808,7 +4081,9 @@ func (v *TrafficRoute) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrafficRoute) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListenerArnList(s, schemas.TrafficRoute_listenerArns, v.ListenerArns)
+	if v.ListenerArns != nil {
+		serializeListenerArnList(s, schemas.TrafficRoute_listenerArns, v.ListenerArns)
+	}
 }
 func (v *TrafficRoute) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TrafficRoute, func(s *smithy.Schema) error {
@@ -3909,7 +4184,9 @@ func (v *TriggerConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TriggerConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTriggerEventTypeList(s, schemas.TriggerConfig_triggerEvents, v.TriggerEvents)
+	if v.TriggerEvents != nil {
+		serializeTriggerEventTypeList(s, schemas.TriggerConfig_triggerEvents, v.TriggerEvents)
+	}
 	if v.TriggerName != nil {
 		s.WriteString(schemas.TriggerConfig_triggerName, *v.TriggerName)
 	}

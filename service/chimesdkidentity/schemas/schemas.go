@@ -4,1682 +4,1486 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAppInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app-instances",
-	Code: 201})
-
-var CreateAppInstanceAdmin = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceAdmin",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app-instances/{AppInstanceArn}/admins",
-	Code: 201})
-
-var CreateAppInstanceBot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceBot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app-instance-bots",
-	Code: 201})
-
-var CreateAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app-instance-users",
-	Code: 201})
-
-var DeleteAppInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instances/{AppInstanceArn}",
-	Code: 204})
-
-var DeleteAppInstanceAdmin = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceAdmin",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}",
-	Code: 204})
-
-var DeleteAppInstanceBot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceBot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instance-bots/{AppInstanceBotArn}",
-	Code: 204})
-
-var DeleteAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instance-users/{AppInstanceUserArn}",
-	Code: 204})
-
-var DeregisterAppInstanceUserEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeregisterAppInstanceUserEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
-	Code: 204})
-
-var DescribeAppInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances/{AppInstanceArn}",
-	Code: 200})
-
-var DescribeAppInstanceAdmin = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceAdmin",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}",
-	Code: 200})
-
-var DescribeAppInstanceBot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceBot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-bots/{AppInstanceBotArn}",
-	Code: 200})
-
-var DescribeAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-users/{AppInstanceUserArn}",
-	Code: 200})
-
-var DescribeAppInstanceUserEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUserEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
-	Code: 200})
-
-var GetAppInstanceRetentionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "GetAppInstanceRetentionSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances/{AppInstanceArn}/retention-settings",
-	Code: 200})
-
-var ListAppInstanceAdmins = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceAdmins",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances/{AppInstanceArn}/admins",
-	Code: 200})
-
-var ListAppInstanceBots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceBots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-bots",
-	Code: 200})
-
-var ListAppInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances",
-	Code: 200})
-
-var ListAppInstanceUserEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUserEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints",
-	Code: 200})
-
-var ListAppInstanceUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUsers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instance-users",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var PutAppInstanceRetentionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceRetentionSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instances/{AppInstanceArn}/retention-settings",
-	Code: 200})
-
-var PutAppInstanceUserExpirationSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceUserExpirationSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/expiration-settings",
-	Code: 200})
-
-var RegisterAppInstanceUserEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "RegisterAppInstanceUserEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints",
-	Code: 201})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=tag-resource",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=untag-resource",
-	Code: 204})
-
-var UpdateAppInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instances/{AppInstanceArn}",
-	Code: 200})
-
-var UpdateAppInstanceBot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceBot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instance-bots/{AppInstanceBotArn}",
-	Code: 200})
-
-var UpdateAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instance-users/{AppInstanceUserArn}",
-	Code: 200})
-
-var UpdateAppInstanceUserEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUserEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
-	Code: 200})
-
-var _ChimeIdentityService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ChimeIdentityService",
-}, smithy.ShapeTypeService, 0)
-
-var ChimeIdentityService = smithy.NewServiceSchema(_ChimeIdentityService, "2021-04-20")
-
-var AllowMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AllowMessages",
-}, smithy.ShapeTypeEnum, 2)
-var AllowMessages_ALL *smithy.Schema
-
-var AllowMessages_NONE *smithy.Schema
-
-var AppInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstance",
-}, smithy.ShapeTypeStructure, 5)
-var AppInstance_AppInstanceArn *smithy.Schema
-
-var AppInstance_Name *smithy.Schema
-
-var AppInstance_CreatedTimestamp *smithy.Schema
-
-var AppInstance_LastUpdatedTimestamp *smithy.Schema
-
-var AppInstance_Metadata *smithy.Schema
-
-var AppInstanceAdmin = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceAdmin",
-}, smithy.ShapeTypeStructure, 3)
-var AppInstanceAdmin_Admin *smithy.Schema
-
-var AppInstanceAdmin_AppInstanceArn *smithy.Schema
-
-var AppInstanceAdmin_CreatedTimestamp *smithy.Schema
-
-var _AppInstanceAdminList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceAdminList",
-}, smithy.ShapeTypeList, 1)
-var _AppInstanceAdminList_member *smithy.Schema
-
-var AppInstanceAdminSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceAdminSummary",
-}, smithy.ShapeTypeStructure, 1)
-var AppInstanceAdminSummary_Admin *smithy.Schema
-
-var AppInstanceBot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceBot",
-}, smithy.ShapeTypeStructure, 6)
-var AppInstanceBot_AppInstanceBotArn *smithy.Schema
-
-var AppInstanceBot_Name *smithy.Schema
-
-var AppInstanceBot_Configuration *smithy.Schema
-
-var AppInstanceBot_CreatedTimestamp *smithy.Schema
-
-var AppInstanceBot_LastUpdatedTimestamp *smithy.Schema
-
-var AppInstanceBot_Metadata *smithy.Schema
-
-var _AppInstanceBotList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceBotList",
-}, smithy.ShapeTypeList, 1)
-var _AppInstanceBotList_member *smithy.Schema
-
-var AppInstanceBotSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceBotSummary",
-}, smithy.ShapeTypeStructure, 3)
-var AppInstanceBotSummary_AppInstanceBotArn *smithy.Schema
-
-var AppInstanceBotSummary_Name *smithy.Schema
-
-var AppInstanceBotSummary_Metadata *smithy.Schema
-
-var _AppInstanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceList",
-}, smithy.ShapeTypeList, 1)
-var _AppInstanceList_member *smithy.Schema
-
-var AppInstanceRetentionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceRetentionSettings",
-}, smithy.ShapeTypeStructure, 1)
-var AppInstanceRetentionSettings_ChannelRetentionSettings *smithy.Schema
-
-var AppInstanceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceSummary",
-}, smithy.ShapeTypeStructure, 3)
-var AppInstanceSummary_AppInstanceArn *smithy.Schema
-
-var AppInstanceSummary_Name *smithy.Schema
-
-var AppInstanceSummary_Metadata *smithy.Schema
-
-var AppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUser",
-}, smithy.ShapeTypeStructure, 6)
-var AppInstanceUser_AppInstanceUserArn *smithy.Schema
-
-var AppInstanceUser_Name *smithy.Schema
-
-var AppInstanceUser_Metadata *smithy.Schema
-
-var AppInstanceUser_CreatedTimestamp *smithy.Schema
-
-var AppInstanceUser_LastUpdatedTimestamp *smithy.Schema
-
-var AppInstanceUser_ExpirationSettings *smithy.Schema
-
-var AppInstanceUserEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserEndpoint",
-}, smithy.ShapeTypeStructure, 10)
-var AppInstanceUserEndpoint_AppInstanceUserArn *smithy.Schema
-
-var AppInstanceUserEndpoint_EndpointId *smithy.Schema
-
-var AppInstanceUserEndpoint_Name *smithy.Schema
-
-var AppInstanceUserEndpoint_Type *smithy.Schema
-
-var AppInstanceUserEndpoint_ResourceArn *smithy.Schema
-
-var AppInstanceUserEndpoint_EndpointAttributes *smithy.Schema
-
-var AppInstanceUserEndpoint_CreatedTimestamp *smithy.Schema
-
-var AppInstanceUserEndpoint_LastUpdatedTimestamp *smithy.Schema
-
-var AppInstanceUserEndpoint_AllowMessages *smithy.Schema
-
-var AppInstanceUserEndpoint_EndpointState *smithy.Schema
-
-var AppInstanceUserEndpointSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserEndpointSummary",
-}, smithy.ShapeTypeStructure, 6)
-var AppInstanceUserEndpointSummary_AppInstanceUserArn *smithy.Schema
-
-var AppInstanceUserEndpointSummary_EndpointId *smithy.Schema
-
-var AppInstanceUserEndpointSummary_Name *smithy.Schema
-
-var AppInstanceUserEndpointSummary_Type *smithy.Schema
-
-var AppInstanceUserEndpointSummary_AllowMessages *smithy.Schema
-
-var AppInstanceUserEndpointSummary_EndpointState *smithy.Schema
-
-var _AppInstanceUserEndpointSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserEndpointSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AppInstanceUserEndpointSummaryList_member *smithy.Schema
-
-var AppInstanceUserEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserEndpointType",
-}, smithy.ShapeTypeEnum, 3)
-var AppInstanceUserEndpointType_APNS *smithy.Schema
-
-var AppInstanceUserEndpointType_APNS_SANDBOX *smithy.Schema
-
-var AppInstanceUserEndpointType_GCM *smithy.Schema
-
-var _AppInstanceUserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserList",
-}, smithy.ShapeTypeList, 1)
-var _AppInstanceUserList_member *smithy.Schema
-
-var AppInstanceUserSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "AppInstanceUserSummary",
-}, smithy.ShapeTypeStructure, 3)
-var AppInstanceUserSummary_AppInstanceUserArn *smithy.Schema
-
-var AppInstanceUserSummary_Name *smithy.Schema
-
-var AppInstanceUserSummary_Metadata *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Code *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var ChannelRetentionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ChannelRetentionSettings",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelRetentionSettings_RetentionDays *smithy.Schema
-
-var _ChimeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ChimeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 1)
-var Configuration_Lex *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Code *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var EndpointAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "EndpointAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var EndpointAttributes_DeviceToken *smithy.Schema
-
-var EndpointAttributes_VoipDeviceToken *smithy.Schema
-
-var EndpointState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "EndpointState",
-}, smithy.ShapeTypeStructure, 2)
-var EndpointState_Status *smithy.Schema
-
-var EndpointState_StatusReason *smithy.Schema
-
-var EndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "EndpointStatus",
-}, smithy.ShapeTypeEnum, 2)
-var EndpointStatus_ACTIVE *smithy.Schema
-
-var EndpointStatus_INACTIVE *smithy.Schema
-
-var EndpointStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "EndpointStatusReason",
-}, smithy.ShapeTypeEnum, 2)
-var EndpointStatusReason_INVALID_DEVICE_TOKEN *smithy.Schema
-
-var EndpointStatusReason_INVALID_PINPOINT_ARN *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 15)
-var ErrorCode_BadRequest *smithy.Schema
-
-var ErrorCode_Conflict *smithy.Schema
-
-var ErrorCode_Forbidden *smithy.Schema
-
-var ErrorCode_NotFound *smithy.Schema
-
-var ErrorCode_PreconditionFailed *smithy.Schema
-
-var ErrorCode_ResourceLimitExceeded *smithy.Schema
-
-var ErrorCode_ServiceFailure *smithy.Schema
-
-var ErrorCode_AccessDenied *smithy.Schema
-
-var ErrorCode_ServiceUnavailable *smithy.Schema
-
-var ErrorCode_Throttled *smithy.Schema
-
-var ErrorCode_Throttling *smithy.Schema
-
-var ErrorCode_Unauthorized *smithy.Schema
-
-var ErrorCode_Unprocessable *smithy.Schema
-
-var ErrorCode_VoiceConnectorGroupAssociationsExist *smithy.Schema
-
-var ErrorCode_PhoneNumberAssociationsExist *smithy.Schema
-
-var ExpirationCriterion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ExpirationCriterion",
-}, smithy.ShapeTypeEnum, 1)
-var ExpirationCriterion_CREATED_TIMESTAMP *smithy.Schema
-
-var _ExpirationDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ExpirationDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var ExpirationSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ExpirationSettings",
-}, smithy.ShapeTypeStructure, 2)
-var ExpirationSettings_ExpirationDays *smithy.Schema
-
-var ExpirationSettings_ExpirationCriterion *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Code *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var Identity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "Identity",
-}, smithy.ShapeTypeStructure, 2)
-var Identity_Arn *smithy.Schema
-
-var Identity_Name *smithy.Schema
-
-var InvokedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "InvokedBy",
-}, smithy.ShapeTypeStructure, 2)
-var InvokedBy_StandardMessages *smithy.Schema
-
-var InvokedBy_TargetedMessages *smithy.Schema
-
-var _LexBotAliasArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "LexBotAliasArn",
-}, smithy.ShapeTypeString, 0)
-
-var LexConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "LexConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var LexConfiguration_RespondsTo *smithy.Schema
-
-var LexConfiguration_InvokedBy *smithy.Schema
-
-var LexConfiguration_LexBotAliasArn *smithy.Schema
-
-var LexConfiguration_LocaleId *smithy.Schema
-
-var LexConfiguration_WelcomeIntent *smithy.Schema
-
-var _LexIntentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "LexIntentName",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "Metadata",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NonEmptyResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "NonEmptyResourceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NonEmptySensitiveString1600 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "NonEmptySensitiveString1600",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Code *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ResourceLimitExceededException_Code *smithy.Schema
-
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var RespondsTo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "RespondsTo",
-}, smithy.ShapeTypeEnum, 1)
-var RespondsTo_STANDARD_MESSAGES *smithy.Schema
-
-var _RetentionDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "RetentionDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SensitiveChimeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "SensitiveChimeArn",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveString1600 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "SensitiveString1600",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ServiceFailureException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var ServiceFailureException_Code *smithy.Schema
-
-var ServiceFailureException_Message *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Code *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var StandardMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "StandardMessages",
-}, smithy.ShapeTypeEnum, 4)
-var StandardMessages_AUTO *smithy.Schema
-
-var StandardMessages_ALL *smithy.Schema
-
-var StandardMessages_MENTIONS *smithy.Schema
-
-var StandardMessages_NONE *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _String1600 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "String1600",
-}, smithy.ShapeTypeString, 0)
-
-var _String64 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "String64",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var TargetedMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TargetedMessages",
-}, smithy.ShapeTypeEnum, 2)
-var TargetedMessages_ALL *smithy.Schema
-
-var TargetedMessages_NONE *smithy.Schema
-
-var ThrottledClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ThrottledClientException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottledClientException_Code *smithy.Schema
-
-var ThrottledClientException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UnauthorizedClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UnauthorizedClientException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedClientException_Code *smithy.Schema
-
-var UnauthorizedClientException_Message *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _UserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UserName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CreateAppInstanceAdminRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceAdminRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAppInstanceAdminRequest_AppInstanceAdminArn *smithy.Schema
-
-var CreateAppInstanceAdminRequest_AppInstanceArn *smithy.Schema
-
-var CreateAppInstanceAdminResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceAdminResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAppInstanceAdminResponse_AppInstanceAdmin *smithy.Schema
-
-var CreateAppInstanceAdminResponse_AppInstanceArn *smithy.Schema
-
-var CreateAppInstanceBotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceBotRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAppInstanceBotRequest_AppInstanceArn *smithy.Schema
-
-var CreateAppInstanceBotRequest_Name *smithy.Schema
-
-var CreateAppInstanceBotRequest_Metadata *smithy.Schema
-
-var CreateAppInstanceBotRequest_ClientRequestToken *smithy.Schema
-
-var CreateAppInstanceBotRequest_Tags *smithy.Schema
-
-var CreateAppInstanceBotRequest_Configuration *smithy.Schema
-
-var CreateAppInstanceBotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceBotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppInstanceBotResponse_AppInstanceBotArn *smithy.Schema
-
-var CreateAppInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAppInstanceRequest_Name *smithy.Schema
-
-var CreateAppInstanceRequest_Metadata *smithy.Schema
-
-var CreateAppInstanceRequest_ClientRequestToken *smithy.Schema
-
-var CreateAppInstanceRequest_Tags *smithy.Schema
-
-var CreateAppInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppInstanceResponse_AppInstanceArn *smithy.Schema
-
-var CreateAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateAppInstanceUserRequest_AppInstanceArn *smithy.Schema
-
-var CreateAppInstanceUserRequest_AppInstanceUserId *smithy.Schema
-
-var CreateAppInstanceUserRequest_Name *smithy.Schema
-
-var CreateAppInstanceUserRequest_Metadata *smithy.Schema
-
-var CreateAppInstanceUserRequest_ClientRequestToken *smithy.Schema
-
-var CreateAppInstanceUserRequest_Tags *smithy.Schema
-
-var CreateAppInstanceUserRequest_ExpirationSettings *smithy.Schema
-
-var CreateAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "CreateAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppInstanceUserResponse_AppInstanceUserArn *smithy.Schema
-
-var DeleteAppInstanceAdminRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceAdminRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAppInstanceAdminRequest_AppInstanceAdminArn *smithy.Schema
-
-var DeleteAppInstanceAdminRequest_AppInstanceArn *smithy.Schema
-
-var DeleteAppInstanceBotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceBotRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppInstanceBotRequest_AppInstanceBotArn *smithy.Schema
-
-var DeleteAppInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppInstanceRequest_AppInstanceArn *smithy.Schema
-
-var DeleteAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeleteAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var DeregisterAppInstanceUserEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DeregisterAppInstanceUserEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterAppInstanceUserEndpointRequest_AppInstanceUserArn *smithy.Schema
-
-var DeregisterAppInstanceUserEndpointRequest_EndpointId *smithy.Schema
-
-var DescribeAppInstanceAdminRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceAdminRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppInstanceAdminRequest_AppInstanceAdminArn *smithy.Schema
-
-var DescribeAppInstanceAdminRequest_AppInstanceArn *smithy.Schema
-
-var DescribeAppInstanceAdminResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceAdminResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceAdminResponse_AppInstanceAdmin *smithy.Schema
-
-var DescribeAppInstanceBotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceBotRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceBotRequest_AppInstanceBotArn *smithy.Schema
-
-var DescribeAppInstanceBotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceBotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceBotResponse_AppInstanceBot *smithy.Schema
-
-var DescribeAppInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceRequest_AppInstanceArn *smithy.Schema
-
-var DescribeAppInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceResponse_AppInstance *smithy.Schema
-
-var DescribeAppInstanceUserEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUserEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppInstanceUserEndpointRequest_AppInstanceUserArn *smithy.Schema
-
-var DescribeAppInstanceUserEndpointRequest_EndpointId *smithy.Schema
-
-var DescribeAppInstanceUserEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUserEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceUserEndpointResponse_AppInstanceUserEndpoint *smithy.Schema
-
-var DescribeAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var DescribeAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "DescribeAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppInstanceUserResponse_AppInstanceUser *smithy.Schema
-
-var GetAppInstanceRetentionSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "GetAppInstanceRetentionSettingsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAppInstanceRetentionSettingsRequest_AppInstanceArn *smithy.Schema
-
-var GetAppInstanceRetentionSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "GetAppInstanceRetentionSettingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings *smithy.Schema
-
-var GetAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp *smithy.Schema
-
-var ListAppInstanceAdminsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceAdminsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceAdminsRequest_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceAdminsRequest_MaxResults *smithy.Schema
-
-var ListAppInstanceAdminsRequest_NextToken *smithy.Schema
-
-var ListAppInstanceAdminsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceAdminsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceAdminsResponse_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceAdminsResponse_AppInstanceAdmins *smithy.Schema
-
-var ListAppInstanceAdminsResponse_NextToken *smithy.Schema
-
-var ListAppInstanceBotsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceBotsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceBotsRequest_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceBotsRequest_MaxResults *smithy.Schema
-
-var ListAppInstanceBotsRequest_NextToken *smithy.Schema
-
-var ListAppInstanceBotsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceBotsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceBotsResponse_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceBotsResponse_AppInstanceBots *smithy.Schema
-
-var ListAppInstanceBotsResponse_NextToken *smithy.Schema
-
-var ListAppInstancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstancesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppInstancesRequest_MaxResults *smithy.Schema
-
-var ListAppInstancesRequest_NextToken *smithy.Schema
-
-var ListAppInstancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppInstancesResponse_AppInstances *smithy.Schema
-
-var ListAppInstancesResponse_NextToken *smithy.Schema
-
-var ListAppInstanceUserEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUserEndpointsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceUserEndpointsRequest_AppInstanceUserArn *smithy.Schema
-
-var ListAppInstanceUserEndpointsRequest_MaxResults *smithy.Schema
-
-var ListAppInstanceUserEndpointsRequest_NextToken *smithy.Schema
-
-var ListAppInstanceUserEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUserEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppInstanceUserEndpointsResponse_AppInstanceUserEndpoints *smithy.Schema
-
-var ListAppInstanceUserEndpointsResponse_NextToken *smithy.Schema
-
-var ListAppInstanceUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUsersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceUsersRequest_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceUsersRequest_MaxResults *smithy.Schema
-
-var ListAppInstanceUsersRequest_NextToken *smithy.Schema
-
-var ListAppInstanceUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListAppInstanceUsersResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppInstanceUsersResponse_AppInstanceArn *smithy.Schema
-
-var ListAppInstanceUsersResponse_AppInstanceUsers *smithy.Schema
-
-var ListAppInstanceUsersResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutAppInstanceRetentionSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceRetentionSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutAppInstanceRetentionSettingsRequest_AppInstanceArn *smithy.Schema
-
-var PutAppInstanceRetentionSettingsRequest_AppInstanceRetentionSettings *smithy.Schema
-
-var PutAppInstanceRetentionSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceRetentionSettingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings *smithy.Schema
-
-var PutAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp *smithy.Schema
-
-var PutAppInstanceUserExpirationSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceUserExpirationSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutAppInstanceUserExpirationSettingsRequest_AppInstanceUserArn *smithy.Schema
-
-var PutAppInstanceUserExpirationSettingsRequest_ExpirationSettings *smithy.Schema
-
-var PutAppInstanceUserExpirationSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "PutAppInstanceUserExpirationSettingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutAppInstanceUserExpirationSettingsResponse_AppInstanceUserArn *smithy.Schema
-
-var PutAppInstanceUserExpirationSettingsResponse_ExpirationSettings *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "RegisterAppInstanceUserEndpointRequest",
-}, smithy.ShapeTypeStructure, 7)
-var RegisterAppInstanceUserEndpointRequest_AppInstanceUserArn *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_Name *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_Type *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_ResourceArn *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_EndpointAttributes *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_ClientRequestToken *smithy.Schema
-
-var RegisterAppInstanceUserEndpointRequest_AllowMessages *smithy.Schema
-
-var RegisterAppInstanceUserEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "RegisterAppInstanceUserEndpointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RegisterAppInstanceUserEndpointResponse_AppInstanceUserArn *smithy.Schema
-
-var RegisterAppInstanceUserEndpointResponse_EndpointId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateAppInstanceBotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceBotRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAppInstanceBotRequest_AppInstanceBotArn *smithy.Schema
-
-var UpdateAppInstanceBotRequest_Name *smithy.Schema
-
-var UpdateAppInstanceBotRequest_Metadata *smithy.Schema
-
-var UpdateAppInstanceBotRequest_Configuration *smithy.Schema
-
-var UpdateAppInstanceBotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceBotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppInstanceBotResponse_AppInstanceBotArn *smithy.Schema
-
-var UpdateAppInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAppInstanceRequest_AppInstanceArn *smithy.Schema
-
-var UpdateAppInstanceRequest_Name *smithy.Schema
-
-var UpdateAppInstanceRequest_Metadata *smithy.Schema
-
-var UpdateAppInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppInstanceResponse_AppInstanceArn *smithy.Schema
-
-var UpdateAppInstanceUserEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUserEndpointRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAppInstanceUserEndpointRequest_AppInstanceUserArn *smithy.Schema
-
-var UpdateAppInstanceUserEndpointRequest_EndpointId *smithy.Schema
-
-var UpdateAppInstanceUserEndpointRequest_Name *smithy.Schema
-
-var UpdateAppInstanceUserEndpointRequest_AllowMessages *smithy.Schema
-
-var UpdateAppInstanceUserEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUserEndpointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAppInstanceUserEndpointResponse_AppInstanceUserArn *smithy.Schema
-
-var UpdateAppInstanceUserEndpointResponse_EndpointId *smithy.Schema
-
-var UpdateAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var UpdateAppInstanceUserRequest_Name *smithy.Schema
-
-var UpdateAppInstanceUserRequest_Metadata *smithy.Schema
-
-var UpdateAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkidentity",
-	Name:      "UpdateAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppInstanceUserResponse_AppInstanceUserArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AllowMessages_ALL = AllowMessages.AddMember("ALL", smithyprelude.Unit)
-
-	AllowMessages_NONE = AllowMessages.AddMember("NONE", smithyprelude.Unit)
-
-	AppInstance_AppInstanceArn = AppInstance.AddMember("AppInstanceArn", _ChimeArn)
-
-	AppInstance_Name = AppInstance.AddMember("Name", _NonEmptyResourceName)
-
-	AppInstance_CreatedTimestamp = AppInstance.AddMember("CreatedTimestamp", _Timestamp)
-
-	AppInstance_LastUpdatedTimestamp = AppInstance.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	AppInstance_Metadata = AppInstance.AddMember("Metadata", _Metadata)
-
-	Identity_Arn = Identity.AddMember("Arn", _ChimeArn)
-
-	Identity_Name = Identity.AddMember("Name", _ResourceName)
-
-	AppInstanceAdmin_Admin = AppInstanceAdmin.AddMember("Admin", Identity)
-
-	AppInstanceAdmin_AppInstanceArn = AppInstanceAdmin.AddMember("AppInstanceArn", _ChimeArn)
-
-	AppInstanceAdmin_CreatedTimestamp = AppInstanceAdmin.AddMember("CreatedTimestamp", _Timestamp)
-
-	AppInstanceAdminSummary_Admin = AppInstanceAdminSummary.AddMember("Admin", Identity)
-
-	_AppInstanceAdminList_member = _AppInstanceAdminList.AddMember("member", AppInstanceAdminSummary)
-
-	RespondsTo_STANDARD_MESSAGES = RespondsTo.AddMember("STANDARD_MESSAGES", smithyprelude.Unit)
-
-	StandardMessages_AUTO = StandardMessages.AddMember("AUTO", smithyprelude.Unit)
-
-	StandardMessages_ALL = StandardMessages.AddMember("ALL", smithyprelude.Unit)
-
-	StandardMessages_MENTIONS = StandardMessages.AddMember("MENTIONS", smithyprelude.Unit)
-
-	StandardMessages_NONE = StandardMessages.AddMember("NONE", smithyprelude.Unit)
-
-	TargetedMessages_ALL = TargetedMessages.AddMember("ALL", smithyprelude.Unit)
-
-	TargetedMessages_NONE = TargetedMessages.AddMember("NONE", smithyprelude.Unit)
-
-	InvokedBy_StandardMessages = InvokedBy.AddMember("StandardMessages", StandardMessages)
-
-	InvokedBy_TargetedMessages = InvokedBy.AddMember("TargetedMessages", TargetedMessages)
-
-	LexConfiguration_RespondsTo = LexConfiguration.AddMember("RespondsTo", RespondsTo)
-
-	LexConfiguration_InvokedBy = LexConfiguration.AddMember("InvokedBy", InvokedBy)
-
-	LexConfiguration_LexBotAliasArn = LexConfiguration.AddMember("LexBotAliasArn", _LexBotAliasArn)
-
-	LexConfiguration_LocaleId = LexConfiguration.AddMember("LocaleId", _String)
-
-	LexConfiguration_WelcomeIntent = LexConfiguration.AddMember("WelcomeIntent", _LexIntentName)
-
-	Configuration_Lex = Configuration.AddMember("Lex", LexConfiguration)
-
-	AppInstanceBot_AppInstanceBotArn = AppInstanceBot.AddMember("AppInstanceBotArn", _ChimeArn)
-
-	AppInstanceBot_Name = AppInstanceBot.AddMember("Name", _ResourceName)
-
-	AppInstanceBot_Configuration = AppInstanceBot.AddMember("Configuration", Configuration)
-
-	AppInstanceBot_CreatedTimestamp = AppInstanceBot.AddMember("CreatedTimestamp", _Timestamp)
-
-	AppInstanceBot_LastUpdatedTimestamp = AppInstanceBot.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	AppInstanceBot_Metadata = AppInstanceBot.AddMember("Metadata", _Metadata)
-
-	AppInstanceBotSummary_AppInstanceBotArn = AppInstanceBotSummary.AddMember("AppInstanceBotArn", _ChimeArn)
-
-	AppInstanceBotSummary_Name = AppInstanceBotSummary.AddMember("Name", _ResourceName)
-
-	AppInstanceBotSummary_Metadata = AppInstanceBotSummary.AddMember("Metadata", _Metadata)
-
-	_AppInstanceBotList_member = _AppInstanceBotList.AddMember("member", AppInstanceBotSummary)
-
-	AppInstanceSummary_AppInstanceArn = AppInstanceSummary.AddMember("AppInstanceArn", _ChimeArn)
-
-	AppInstanceSummary_Name = AppInstanceSummary.AddMember("Name", _NonEmptyResourceName)
-
-	AppInstanceSummary_Metadata = AppInstanceSummary.AddMember("Metadata", _Metadata)
-
-	_AppInstanceList_member = _AppInstanceList.AddMember("member", AppInstanceSummary)
-
-	ChannelRetentionSettings_RetentionDays = ChannelRetentionSettings.AddMember("RetentionDays", _RetentionDays)
-
-	AppInstanceRetentionSettings_ChannelRetentionSettings = AppInstanceRetentionSettings.AddMember("ChannelRetentionSettings", ChannelRetentionSettings)
-
-	ExpirationCriterion_CREATED_TIMESTAMP = ExpirationCriterion.AddMember("CREATED_TIMESTAMP", smithyprelude.Unit)
-
-	ExpirationSettings_ExpirationDays = ExpirationSettings.AddMember("ExpirationDays", _ExpirationDays)
-
-	ExpirationSettings_ExpirationCriterion = ExpirationSettings.AddMember("ExpirationCriterion", ExpirationCriterion)
-
-	AppInstanceUser_AppInstanceUserArn = AppInstanceUser.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	AppInstanceUser_Name = AppInstanceUser.AddMember("Name", _UserName)
-
-	AppInstanceUser_Metadata = AppInstanceUser.AddMember("Metadata", _Metadata)
-
-	AppInstanceUser_CreatedTimestamp = AppInstanceUser.AddMember("CreatedTimestamp", _Timestamp)
-
-	AppInstanceUser_LastUpdatedTimestamp = AppInstanceUser.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	AppInstanceUser_ExpirationSettings = AppInstanceUser.AddMember("ExpirationSettings", ExpirationSettings)
-
-	AppInstanceUserEndpointType_APNS = AppInstanceUserEndpointType.AddMember("APNS", smithyprelude.Unit)
-
-	AppInstanceUserEndpointType_APNS_SANDBOX = AppInstanceUserEndpointType.AddMember("APNS_SANDBOX", smithyprelude.Unit)
-
-	AppInstanceUserEndpointType_GCM = AppInstanceUserEndpointType.AddMember("GCM", smithyprelude.Unit)
-
-	EndpointAttributes_DeviceToken = EndpointAttributes.AddMember("DeviceToken", _NonEmptySensitiveString1600)
-
-	EndpointAttributes_VoipDeviceToken = EndpointAttributes.AddMember("VoipDeviceToken", _NonEmptySensitiveString1600)
-
-	EndpointStatus_ACTIVE = EndpointStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EndpointStatus_INACTIVE = EndpointStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	EndpointStatusReason_INVALID_DEVICE_TOKEN = EndpointStatusReason.AddMember("INVALID_DEVICE_TOKEN", smithyprelude.Unit)
-
-	EndpointStatusReason_INVALID_PINPOINT_ARN = EndpointStatusReason.AddMember("INVALID_PINPOINT_ARN", smithyprelude.Unit)
-
-	EndpointState_Status = EndpointState.AddMember("Status", EndpointStatus)
-
-	EndpointState_StatusReason = EndpointState.AddMember("StatusReason", EndpointStatusReason)
-
-	AppInstanceUserEndpoint_AppInstanceUserArn = AppInstanceUserEndpoint.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	AppInstanceUserEndpoint_EndpointId = AppInstanceUserEndpoint.AddMember("EndpointId", _String64)
-
-	AppInstanceUserEndpoint_Name = AppInstanceUserEndpoint.AddMember("Name", _SensitiveString1600)
-
-	AppInstanceUserEndpoint_Type = AppInstanceUserEndpoint.AddMember("Type", AppInstanceUserEndpointType)
-
-	AppInstanceUserEndpoint_ResourceArn = AppInstanceUserEndpoint.AddMember("ResourceArn", _ChimeArn)
-
-	AppInstanceUserEndpoint_EndpointAttributes = AppInstanceUserEndpoint.AddMember("EndpointAttributes", EndpointAttributes)
-
-	AppInstanceUserEndpoint_CreatedTimestamp = AppInstanceUserEndpoint.AddMember("CreatedTimestamp", _Timestamp)
-
-	AppInstanceUserEndpoint_LastUpdatedTimestamp = AppInstanceUserEndpoint.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	AppInstanceUserEndpoint_AllowMessages = AppInstanceUserEndpoint.AddMember("AllowMessages", AllowMessages)
-
-	AppInstanceUserEndpoint_EndpointState = AppInstanceUserEndpoint.AddMember("EndpointState", EndpointState)
-
-	AppInstanceUserEndpointSummary_AppInstanceUserArn = AppInstanceUserEndpointSummary.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	AppInstanceUserEndpointSummary_EndpointId = AppInstanceUserEndpointSummary.AddMember("EndpointId", _String64)
-
-	AppInstanceUserEndpointSummary_Name = AppInstanceUserEndpointSummary.AddMember("Name", _SensitiveString1600)
-
-	AppInstanceUserEndpointSummary_Type = AppInstanceUserEndpointSummary.AddMember("Type", AppInstanceUserEndpointType)
-
-	AppInstanceUserEndpointSummary_AllowMessages = AppInstanceUserEndpointSummary.AddMember("AllowMessages", AllowMessages)
-
-	AppInstanceUserEndpointSummary_EndpointState = AppInstanceUserEndpointSummary.AddMember("EndpointState", EndpointState)
-
-	_AppInstanceUserEndpointSummaryList_member = _AppInstanceUserEndpointSummaryList.AddMember("member", AppInstanceUserEndpointSummary)
-
-	AppInstanceUserSummary_AppInstanceUserArn = AppInstanceUserSummary.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	AppInstanceUserSummary_Name = AppInstanceUserSummary.AddMember("Name", _UserName)
-
-	AppInstanceUserSummary_Metadata = AppInstanceUserSummary.AddMember("Metadata", _Metadata)
-
-	_AppInstanceUserList_member = _AppInstanceUserList.AddMember("member", AppInstanceUserSummary)
-
-	ErrorCode_BadRequest = ErrorCode.AddMember("BadRequest", smithyprelude.Unit)
-
-	ErrorCode_Conflict = ErrorCode.AddMember("Conflict", smithyprelude.Unit)
-
-	ErrorCode_Forbidden = ErrorCode.AddMember("Forbidden", smithyprelude.Unit)
-
-	ErrorCode_NotFound = ErrorCode.AddMember("NotFound", smithyprelude.Unit)
-
-	ErrorCode_PreconditionFailed = ErrorCode.AddMember("PreconditionFailed", smithyprelude.Unit)
-
-	ErrorCode_ResourceLimitExceeded = ErrorCode.AddMember("ResourceLimitExceeded", smithyprelude.Unit)
-
-	ErrorCode_ServiceFailure = ErrorCode.AddMember("ServiceFailure", smithyprelude.Unit)
-
-	ErrorCode_AccessDenied = ErrorCode.AddMember("AccessDenied", smithyprelude.Unit)
-
-	ErrorCode_ServiceUnavailable = ErrorCode.AddMember("ServiceUnavailable", smithyprelude.Unit)
-
-	ErrorCode_Throttled = ErrorCode.AddMember("Throttled", smithyprelude.Unit)
-
-	ErrorCode_Throttling = ErrorCode.AddMember("Throttling", smithyprelude.Unit)
-
-	ErrorCode_Unauthorized = ErrorCode.AddMember("Unauthorized", smithyprelude.Unit)
-
-	ErrorCode_Unprocessable = ErrorCode.AddMember("Unprocessable", smithyprelude.Unit)
-
-	ErrorCode_VoiceConnectorGroupAssociationsExist = ErrorCode.AddMember("VoiceConnectorGroupAssociationsExist", smithyprelude.Unit)
-
-	ErrorCode_PhoneNumberAssociationsExist = ErrorCode.AddMember("PhoneNumberAssociationsExist", smithyprelude.Unit)
-
-	BadRequestException_Code = BadRequestException.AddMember("Code", ErrorCode)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	ConflictException_Code = ConflictException.AddMember("Code", ErrorCode)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ForbiddenException_Code = ForbiddenException.AddMember("Code", ErrorCode)
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", _String)
-
-	NotFoundException_Code = NotFoundException.AddMember("Code", ErrorCode)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _String)
-
-	ResourceLimitExceededException_Code = ResourceLimitExceededException.AddMember("Code", ErrorCode)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _String)
-
-	ServiceFailureException_Code = ServiceFailureException.AddMember("Code", ErrorCode)
-
-	ServiceFailureException_Message = ServiceFailureException.AddMember("Message", _String)
-
-	ServiceUnavailableException_Code = ServiceUnavailableException.AddMember("Code", ErrorCode)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _String)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottledClientException_Code = ThrottledClientException.AddMember("Code", ErrorCode)
-
-	ThrottledClientException_Message = ThrottledClientException.AddMember("Message", _String)
-
-	UnauthorizedClientException_Code = UnauthorizedClientException.AddMember("Code", ErrorCode)
-
-	UnauthorizedClientException_Message = UnauthorizedClientException.AddMember("Message", _String)
-
-	CreateAppInstanceAdminRequest_AppInstanceAdminArn = CreateAppInstanceAdminRequest.AddMember("AppInstanceAdminArn", _ChimeArn)
-
-	CreateAppInstanceAdminRequest_AppInstanceArn = CreateAppInstanceAdminRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	CreateAppInstanceAdminResponse_AppInstanceAdmin = CreateAppInstanceAdminResponse.AddMember("AppInstanceAdmin", Identity)
-
-	CreateAppInstanceAdminResponse_AppInstanceArn = CreateAppInstanceAdminResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateAppInstanceBotRequest_AppInstanceArn = CreateAppInstanceBotRequest.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateAppInstanceBotRequest_Name = CreateAppInstanceBotRequest.AddMember("Name", _ResourceName)
-
-	CreateAppInstanceBotRequest_Metadata = CreateAppInstanceBotRequest.AddMember("Metadata", _Metadata)
-
-	CreateAppInstanceBotRequest_ClientRequestToken = CreateAppInstanceBotRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAppInstanceBotRequest_Tags = CreateAppInstanceBotRequest.AddMember("Tags", _TagList)
-
-	CreateAppInstanceBotRequest_Configuration = CreateAppInstanceBotRequest.AddMember("Configuration", Configuration)
-
-	CreateAppInstanceBotResponse_AppInstanceBotArn = CreateAppInstanceBotResponse.AddMember("AppInstanceBotArn", _ChimeArn)
-
-	CreateAppInstanceRequest_Name = CreateAppInstanceRequest.AddMember("Name", _NonEmptyResourceName)
-
-	CreateAppInstanceRequest_Metadata = CreateAppInstanceRequest.AddMember("Metadata", _Metadata)
-
-	CreateAppInstanceRequest_ClientRequestToken = CreateAppInstanceRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAppInstanceRequest_Tags = CreateAppInstanceRequest.AddMember("Tags", _TagList)
-
-	CreateAppInstanceResponse_AppInstanceArn = CreateAppInstanceResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateAppInstanceUserRequest_AppInstanceArn = CreateAppInstanceUserRequest.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateAppInstanceUserRequest_AppInstanceUserId = CreateAppInstanceUserRequest.AddMember("AppInstanceUserId", _UserId)
-
-	CreateAppInstanceUserRequest_Name = CreateAppInstanceUserRequest.AddMember("Name", _UserName)
-
-	CreateAppInstanceUserRequest_Metadata = CreateAppInstanceUserRequest.AddMember("Metadata", _Metadata)
-
-	CreateAppInstanceUserRequest_ClientRequestToken = CreateAppInstanceUserRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAppInstanceUserRequest_Tags = CreateAppInstanceUserRequest.AddMember("Tags", _TagList)
-
-	CreateAppInstanceUserRequest_ExpirationSettings = CreateAppInstanceUserRequest.AddMember("ExpirationSettings", ExpirationSettings)
-
-	CreateAppInstanceUserResponse_AppInstanceUserArn = CreateAppInstanceUserResponse.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	DeleteAppInstanceAdminRequest_AppInstanceAdminArn = DeleteAppInstanceAdminRequest.AddMember("AppInstanceAdminArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteAppInstanceAdminRequest_AppInstanceArn = DeleteAppInstanceAdminRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteAppInstanceBotRequest_AppInstanceBotArn = DeleteAppInstanceBotRequest.AddMember("AppInstanceBotArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteAppInstanceRequest_AppInstanceArn = DeleteAppInstanceRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteAppInstanceUserRequest_AppInstanceUserArn = DeleteAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeregisterAppInstanceUserEndpointRequest_AppInstanceUserArn = DeregisterAppInstanceUserEndpointRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeregisterAppInstanceUserEndpointRequest_EndpointId = DeregisterAppInstanceUserEndpointRequest.AddMember("EndpointId", _String64, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceAdminRequest_AppInstanceAdminArn = DescribeAppInstanceAdminRequest.AddMember("AppInstanceAdminArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceAdminRequest_AppInstanceArn = DescribeAppInstanceAdminRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceAdminResponse_AppInstanceAdmin = DescribeAppInstanceAdminResponse.AddMember("AppInstanceAdmin", AppInstanceAdmin)
-
-	DescribeAppInstanceBotRequest_AppInstanceBotArn = DescribeAppInstanceBotRequest.AddMember("AppInstanceBotArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceBotResponse_AppInstanceBot = DescribeAppInstanceBotResponse.AddMember("AppInstanceBot", AppInstanceBot)
-
-	DescribeAppInstanceRequest_AppInstanceArn = DescribeAppInstanceRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceResponse_AppInstance = DescribeAppInstanceResponse.AddMember("AppInstance", AppInstance)
-
-	DescribeAppInstanceUserEndpointRequest_AppInstanceUserArn = DescribeAppInstanceUserEndpointRequest.AddMember("AppInstanceUserArn", _String1600, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceUserEndpointRequest_EndpointId = DescribeAppInstanceUserEndpointRequest.AddMember("EndpointId", _String64, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceUserEndpointResponse_AppInstanceUserEndpoint = DescribeAppInstanceUserEndpointResponse.AddMember("AppInstanceUserEndpoint", AppInstanceUserEndpoint)
-
-	DescribeAppInstanceUserRequest_AppInstanceUserArn = DescribeAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeAppInstanceUserResponse_AppInstanceUser = DescribeAppInstanceUserResponse.AddMember("AppInstanceUser", AppInstanceUser)
-
-	GetAppInstanceRetentionSettingsRequest_AppInstanceArn = GetAppInstanceRetentionSettingsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings = GetAppInstanceRetentionSettingsResponse.AddMember("AppInstanceRetentionSettings", AppInstanceRetentionSettings)
-
-	GetAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp = GetAppInstanceRetentionSettingsResponse.AddMember("InitiateDeletionTimestamp", _Timestamp)
-
-	ListAppInstanceAdminsRequest_AppInstanceArn = ListAppInstanceAdminsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListAppInstanceAdminsRequest_MaxResults = ListAppInstanceAdminsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAppInstanceAdminsRequest_NextToken = ListAppInstanceAdminsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAppInstanceAdminsResponse_AppInstanceArn = ListAppInstanceAdminsResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	ListAppInstanceAdminsResponse_AppInstanceAdmins = ListAppInstanceAdminsResponse.AddMember("AppInstanceAdmins", _AppInstanceAdminList)
-
-	ListAppInstanceAdminsResponse_NextToken = ListAppInstanceAdminsResponse.AddMember("NextToken", _NextToken)
-
-	ListAppInstanceBotsRequest_AppInstanceArn = ListAppInstanceBotsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-arn"})
-
-	ListAppInstanceBotsRequest_MaxResults = ListAppInstanceBotsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAppInstanceBotsRequest_NextToken = ListAppInstanceBotsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAppInstanceBotsResponse_AppInstanceArn = ListAppInstanceBotsResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	ListAppInstanceBotsResponse_AppInstanceBots = ListAppInstanceBotsResponse.AddMember("AppInstanceBots", _AppInstanceBotList)
-
-	ListAppInstanceBotsResponse_NextToken = ListAppInstanceBotsResponse.AddMember("NextToken", _NextToken)
-
-	ListAppInstancesRequest_MaxResults = ListAppInstancesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAppInstancesRequest_NextToken = ListAppInstancesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAppInstancesResponse_AppInstances = ListAppInstancesResponse.AddMember("AppInstances", _AppInstanceList)
-
-	ListAppInstancesResponse_NextToken = ListAppInstancesResponse.AddMember("NextToken", _NextToken)
-
-	ListAppInstanceUserEndpointsRequest_AppInstanceUserArn = ListAppInstanceUserEndpointsRequest.AddMember("AppInstanceUserArn", _SensitiveChimeArn, &smithytraits.HTTPLabel{})
-
-	ListAppInstanceUserEndpointsRequest_MaxResults = ListAppInstanceUserEndpointsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAppInstanceUserEndpointsRequest_NextToken = ListAppInstanceUserEndpointsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAppInstanceUserEndpointsResponse_AppInstanceUserEndpoints = ListAppInstanceUserEndpointsResponse.AddMember("AppInstanceUserEndpoints", _AppInstanceUserEndpointSummaryList)
-
-	ListAppInstanceUserEndpointsResponse_NextToken = ListAppInstanceUserEndpointsResponse.AddMember("NextToken", _NextToken)
-
-	ListAppInstanceUsersRequest_AppInstanceArn = ListAppInstanceUsersRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-arn"})
-
-	ListAppInstanceUsersRequest_MaxResults = ListAppInstanceUsersRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListAppInstanceUsersRequest_NextToken = ListAppInstanceUsersRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListAppInstanceUsersResponse_AppInstanceArn = ListAppInstanceUsersResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	ListAppInstanceUsersResponse_AppInstanceUsers = ListAppInstanceUsersResponse.AddMember("AppInstanceUsers", _AppInstanceUserList)
-
-	ListAppInstanceUsersResponse_NextToken = ListAppInstanceUsersResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _ChimeArn, &smithytraits.HTTPQuery{Name: "arn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	PutAppInstanceRetentionSettingsRequest_AppInstanceArn = PutAppInstanceRetentionSettingsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutAppInstanceRetentionSettingsRequest_AppInstanceRetentionSettings = PutAppInstanceRetentionSettingsRequest.AddMember("AppInstanceRetentionSettings", AppInstanceRetentionSettings)
-
-	PutAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings = PutAppInstanceRetentionSettingsResponse.AddMember("AppInstanceRetentionSettings", AppInstanceRetentionSettings)
-
-	PutAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp = PutAppInstanceRetentionSettingsResponse.AddMember("InitiateDeletionTimestamp", _Timestamp)
-
-	PutAppInstanceUserExpirationSettingsRequest_AppInstanceUserArn = PutAppInstanceUserExpirationSettingsRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutAppInstanceUserExpirationSettingsRequest_ExpirationSettings = PutAppInstanceUserExpirationSettingsRequest.AddMember("ExpirationSettings", ExpirationSettings)
-
-	PutAppInstanceUserExpirationSettingsResponse_AppInstanceUserArn = PutAppInstanceUserExpirationSettingsResponse.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	PutAppInstanceUserExpirationSettingsResponse_ExpirationSettings = PutAppInstanceUserExpirationSettingsResponse.AddMember("ExpirationSettings", ExpirationSettings)
-
-	RegisterAppInstanceUserEndpointRequest_AppInstanceUserArn = RegisterAppInstanceUserEndpointRequest.AddMember("AppInstanceUserArn", _SensitiveChimeArn, &smithytraits.HTTPLabel{})
-
-	RegisterAppInstanceUserEndpointRequest_Name = RegisterAppInstanceUserEndpointRequest.AddMember("Name", _SensitiveString1600)
-
-	RegisterAppInstanceUserEndpointRequest_Type = RegisterAppInstanceUserEndpointRequest.AddMember("Type", AppInstanceUserEndpointType)
-
-	RegisterAppInstanceUserEndpointRequest_ResourceArn = RegisterAppInstanceUserEndpointRequest.AddMember("ResourceArn", _ChimeArn)
-
-	RegisterAppInstanceUserEndpointRequest_EndpointAttributes = RegisterAppInstanceUserEndpointRequest.AddMember("EndpointAttributes", EndpointAttributes)
-
-	RegisterAppInstanceUserEndpointRequest_ClientRequestToken = RegisterAppInstanceUserEndpointRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	RegisterAppInstanceUserEndpointRequest_AllowMessages = RegisterAppInstanceUserEndpointRequest.AddMember("AllowMessages", AllowMessages)
-
-	RegisterAppInstanceUserEndpointResponse_AppInstanceUserArn = RegisterAppInstanceUserEndpointResponse.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	RegisterAppInstanceUserEndpointResponse_EndpointId = RegisterAppInstanceUserEndpointResponse.AddMember("EndpointId", _String64)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _ChimeArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _ChimeArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAppInstanceBotRequest_AppInstanceBotArn = UpdateAppInstanceBotRequest.AddMember("AppInstanceBotArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateAppInstanceBotRequest_Name = UpdateAppInstanceBotRequest.AddMember("Name", _ResourceName)
-
-	UpdateAppInstanceBotRequest_Metadata = UpdateAppInstanceBotRequest.AddMember("Metadata", _Metadata)
-
-	UpdateAppInstanceBotRequest_Configuration = UpdateAppInstanceBotRequest.AddMember("Configuration", Configuration)
-
-	UpdateAppInstanceBotResponse_AppInstanceBotArn = UpdateAppInstanceBotResponse.AddMember("AppInstanceBotArn", _ChimeArn)
-
-	UpdateAppInstanceRequest_AppInstanceArn = UpdateAppInstanceRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateAppInstanceRequest_Name = UpdateAppInstanceRequest.AddMember("Name", _NonEmptyResourceName)
-
-	UpdateAppInstanceRequest_Metadata = UpdateAppInstanceRequest.AddMember("Metadata", _Metadata)
-
-	UpdateAppInstanceResponse_AppInstanceArn = UpdateAppInstanceResponse.AddMember("AppInstanceArn", _ChimeArn)
-
-	UpdateAppInstanceUserEndpointRequest_AppInstanceUserArn = UpdateAppInstanceUserEndpointRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateAppInstanceUserEndpointRequest_EndpointId = UpdateAppInstanceUserEndpointRequest.AddMember("EndpointId", _String64, &smithytraits.HTTPLabel{})
-
-	UpdateAppInstanceUserEndpointRequest_Name = UpdateAppInstanceUserEndpointRequest.AddMember("Name", _SensitiveString1600)
-
-	UpdateAppInstanceUserEndpointRequest_AllowMessages = UpdateAppInstanceUserEndpointRequest.AddMember("AllowMessages", AllowMessages)
-
-	UpdateAppInstanceUserEndpointResponse_AppInstanceUserArn = UpdateAppInstanceUserEndpointResponse.AddMember("AppInstanceUserArn", _ChimeArn)
-
-	UpdateAppInstanceUserEndpointResponse_EndpointId = UpdateAppInstanceUserEndpointResponse.AddMember("EndpointId", _String64)
-
-	UpdateAppInstanceUserRequest_AppInstanceUserArn = UpdateAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateAppInstanceUserRequest_Name = UpdateAppInstanceUserRequest.AddMember("Name", _UserName)
-
-	UpdateAppInstanceUserRequest_Metadata = UpdateAppInstanceUserRequest.AddMember("Metadata", _Metadata)
-
-	UpdateAppInstanceUserResponse_AppInstanceUserArn = UpdateAppInstanceUserResponse.AddMember("AppInstanceUserArn", _ChimeArn)
-
+const ns = "com.amazonaws.chimesdkidentity"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var evS4K,
+	eVRG4,
+	eMbUi,
+	e5SoZ,
+	ex7qV,
+	e3Wiz,
+	eNQD3,
+	eMleW,
+	eTdZY,
+	e8upa,
+	eTvlv,
+	eY0rv,
+	eM05H,
+	ezSnp,
+	es6Tv,
+	eBSSM,
+	e52m7,
+	essrE,
+	eGX6t,
+	ey8eh,
+	eM9Sf,
+	e8MUj,
+	euxAs,
+	esrvs,
+	eTF9d,
+	edZFM,
+	epiCk,
+	e2l4O,
+	emG6j,
+	em4oN,
+	eoFHu,
+	e2UYt, ewPaz, ewScX,
+	elWc7, eHrm5, eWyyJ, e0vPX, eCY8W, eXI7E,
+	eAZ4W, el6cp, exiBR, eCdXT,
+	eoIFd, eD4mD,
+	eSC06, eOkOx,
+	egrS9, eUo0M, e4P3a, ew9ZQ, edBjW, eqlqS, ecJzJ,
+	eek5R, eBuOs,
+	eXfno, ePoxd, eyzab, eJCeo,
+	ebOra, e0h0i,
+	eS7ZH, eun3l,
+	eNw89, eJbrC, eGCmE, e9m6k,
+	e1S51, eTDWa, eEAei, e9IRM, eTHzy, eE4wM, eMNXp,
+	e8LPD, eSyEC, enOsI, eIJQo, eiIVp, euSwi, ep5Zy, eyQ0v, ej444, er1Ya, eySJp,
+	eNIrT, ejahq, esCIA, ezB1T, eRugs, eps3V, eBrfd,
+	edKO2, eOKsY,
+	eWJF9, eWvpM, exjzp, ektL5,
+	eTom7, eBBf9,
+	evZCM, ejGZf, eHQD0, ea018,
+	efMKj, ej1zz, eAEtf,
+	e846l, e1fgY,
+	e6CTu,
+	edzfO,
+	e50Se, e2c1y,
+	erXRE, ec5iI, eNc7w,
+	ej4mz, eXY41, e8IXc,
+	e8Khp, e7LnJ, eHcWy,
+	eReaJ, eHkxR, ef4py,
+	evZhS, eRNCI, eDpzu,
+	eqfQd, emEX4, eLPuM, eC1GH, eRC3z, etBIt, egsN3, ekQwl, ewWiL, ezvx5, eq8Ab, efbtG, esHkg, eYrOI, e5QDY, e9Mqg,
+	evZoR, ed7jX,
+	eNMAy,
+	edXGO, eG4ZO, eQAoj,
+	ejwP3, eGhqy, eoMT2,
+	euNQb, ecc4j, eG4aw,
+	erHdR, ee0Mc, eGjEb,
+	e8RHv,
+	eaYrl, e3d9C, eKzYn, e8YAe, eJBFN, elOK2,
+	eFQSQ,
+	eXYwW,
+	eAobr,
+	eEW8R,
+	ejQUA,
+	eYveo,
+	eoXX2, eOIS2, eXmQ2,
+	ervnm, ercDH, eEM4s,
+	eSKtp,
+	eBlff, e5GgS,
+	eie14,
+	eoMT0,
+	eEYRV,
+	eIBXE, eipMz, eakln,
+	eywKk, eiIOT, edz7I,
+	eByT9, eQ19z, esEZO, efrBG, eyk22,
+	eLdlk,
+	eAt4w,
+	elL6k,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eMlQH, ezJCa, eu5Z4,
+	ea63L, eaAx9, eUpUB,
+	enIVj,
+	eQAZw, e9xDa, eTxLh,
+	eS4SE,
+	ec8tB,
+	ebQ3F, euThn, eLt8X,
+	e5pwu, eAXaR, eCy2G,
+	eGLos, eXcA4, eOEZq, e8w3j, eAAA2, esmmF, edGRx,
+	et8r8, ewx9X,
+	ep4bc, esDrP, eY8SR, expUt, eXH3L,
+	eUv7b, erP2U,
+	eBKQB, eoADh, eCO9D, eEp5v, ehnNC, evoQx, e8J1s, eqIEJ,
+	eYS1X, eJdSs,
+	eMq2x, ennfU, ejWLt,
+	eSvql, ekb9M,
+	eP8yv, etMaf,
+	eiAG2, eGIHz,
+	eQ9zj, eqMbd, epp6w,
+	epqpE, eWFqf, eFqli,
+	eLSnA, eTI87,
+	ee2CO, edZQc,
+	eAGnf, ehLa9,
+	eQY9V, eqBiZ,
+	ejrYu, eGgop,
+	ei98S, eLs6u, e0tm6,
+	eDtAC, eoWNu,
+	epni4, e5fJR,
+	eQ0XK, etdIV,
+	eXlm0, eNdEa,
+	eJdwR, eGidN, egV9w,
+	ewRxa, eOpVm, eytsa, e7uel,
+	eczuR, eu9Qz, etort, eREBi,
+	eaMiu, eWb1V, ejKJi, eXsjO,
+	eiSLv, eqBzK, eqLyx, eSPNj,
+	eVnOi, eDDOb, eqk50,
+	eaoMp, ejRy9, eOOvZ,
+	egSLg, etKIW, e8zK2, euTMN,
+	ejB6s, e7K02, ei4Nu,
+	eRwZS, eVF4o, e88Wc, eioFX,
+	egttI, ewgno, et6DD, eoluv,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	emxEB, evSF2, egwTA,
+	eoOAW, ekz3T, e7ZnO,
+	eszmT, ejPAS, eOSAv,
+	eDfZJ, eFsaX, eFobG,
+	eycRT, e2ehM, ernaP, eT4A1, e0Jvh, eDbB6, efv5k, e31gH,
+	eGu6l, elU7E, eTvvR,
+	eHpCO, edysU, eeLaW,
+	eHL0K, eELzD, eK3Vp,
+	ejGTa, ewsTu, e4Gk2, eErL5, eEvHr,
+	ehMgg, embRe,
+	eK2sl, e2lBZ, eaet4, ebios,
+	ePvYz, eNt0N,
+	e4pVC, e12vh, eQrCb, eTo1R, eNSMX,
+	eXaDd, eEgXI, eq8Oo,
+	epPfO, etTlG, esLDc, ei5I4,
+	esekA, e41n9 smithy.SchemaExtensions
+
+var ivS4K = n("CreateAppInstance")
+var iVRG4 = n("CreateAppInstanceAdmin")
+var iMbUi = n("CreateAppInstanceBot")
+var i5SoZ = n("CreateAppInstanceUser")
+var ix7qV = n("DeleteAppInstance")
+var i3Wiz = n("DeleteAppInstanceAdmin")
+var iNQD3 = n("DeleteAppInstanceBot")
+var iMleW = n("DeleteAppInstanceUser")
+var iTdZY = n("DeregisterAppInstanceUserEndpoint")
+var i8upa = n("DescribeAppInstance")
+var iTvlv = n("DescribeAppInstanceAdmin")
+var iY0rv = n("DescribeAppInstanceBot")
+var iM05H = n("DescribeAppInstanceUser")
+var izSnp = n("DescribeAppInstanceUserEndpoint")
+var is6Tv = n("GetAppInstanceRetentionSettings")
+var iBSSM = n("ListAppInstanceAdmins")
+var i52m7 = n("ListAppInstanceBots")
+var issrE = n("ListAppInstances")
+var iGX6t = n("ListAppInstanceUserEndpoints")
+var iy8eh = n("ListAppInstanceUsers")
+var iM9Sf = n("ListTagsForResource")
+var i8MUj = n("PutAppInstanceRetentionSettings")
+var iuxAs = n("PutAppInstanceUserExpirationSettings")
+var isrvs = n("RegisterAppInstanceUserEndpoint")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ipiCk = n("UpdateAppInstance")
+var i2l4O = n("UpdateAppInstanceBot")
+var imG6j = n("UpdateAppInstanceUser")
+var im4oN = n("UpdateAppInstanceUserEndpoint")
+var ioFHu = n("ChimeIdentityService")
+var i2UYt = n("AllowMessages")
+var ilWc7 = n("AppInstance")
+var iAZ4W = n("AppInstanceAdmin")
+var ioIFd = n("AppInstanceAdminList")
+var iSC06 = n("AppInstanceAdminSummary")
+var igrS9 = n("AppInstanceBot")
+var iek5R = n("AppInstanceBotList")
+var iXfno = n("AppInstanceBotSummary")
+var ibOra = n("AppInstanceList")
+var iS7ZH = n("AppInstanceRetentionSettings")
+var iNw89 = n("AppInstanceSummary")
+var i1S51 = n("AppInstanceUser")
+var i8LPD = n("AppInstanceUserEndpoint")
+var iNIrT = n("AppInstanceUserEndpointSummary")
+var idKO2 = n("AppInstanceUserEndpointSummaryList")
+var iWJF9 = n("AppInstanceUserEndpointType")
+var iTom7 = n("AppInstanceUserList")
+var ivZCM = n("AppInstanceUserSummary")
+var ifMKj = n("BadRequestException")
+var i846l = n("ChannelRetentionSettings")
+var i6CTu = n("ChimeArn")
+var idzfO = n("ClientRequestToken")
+var i50Se = n("Configuration")
+var irXRE = n("ConflictException")
+var ij4mz = n("EndpointAttributes")
+var i8Khp = n("EndpointState")
+var iReaJ = n("EndpointStatus")
+var ivZhS = n("EndpointStatusReason")
+var iqfQd = n("ErrorCode")
+var ivZoR = n("ExpirationCriterion")
+var iNMAy = n("ExpirationDays")
+var idXGO = n("ExpirationSettings")
+var ijwP3 = n("ForbiddenException")
+var iuNQb = n("Identity")
+var irHdR = n("InvokedBy")
+var i8RHv = n("LexBotAliasArn")
+var iaYrl = n("LexConfiguration")
+var iFQSQ = n("LexIntentName")
+var iXYwW = n("MaxResults")
+var iAobr = n("Metadata")
+var iEW8R = n("NextToken")
+var ijQUA = n("NonEmptyResourceName")
+var iYveo = n("NonEmptySensitiveString1600")
+var ioXX2 = n("NotFoundException")
+var irvnm = n("ResourceLimitExceededException")
+var iSKtp = n("ResourceName")
+var iBlff = n("RespondsTo")
+var iie14 = n("RetentionDays")
+var ioMT0 = n("SensitiveChimeArn")
+var iEYRV = n("SensitiveString1600")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var iByT9 = n("StandardMessages")
+var iLdlk = n("String")
+var iAt4w = n("String1600")
+var ilL6k = n("String64")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iMlQH = n("TargetedMessages")
+var ia63L = n("ThrottledClientException")
+var inIVj = n("Timestamp")
+var iQAZw = n("UnauthorizedClientException")
+var iS4SE = n("UserId")
+var ic8tB = n("UserName")
+var ibQ3F = n("CreateAppInstanceAdminRequest")
+var i5pwu = n("CreateAppInstanceAdminResponse")
+var iGLos = n("CreateAppInstanceBotRequest")
+var it8r8 = n("CreateAppInstanceBotResponse")
+var ip4bc = n("CreateAppInstanceRequest")
+var iUv7b = n("CreateAppInstanceResponse")
+var iBKQB = n("CreateAppInstanceUserRequest")
+var iYS1X = n("CreateAppInstanceUserResponse")
+var iMq2x = n("DeleteAppInstanceAdminRequest")
+var iSvql = n("DeleteAppInstanceBotRequest")
+var iP8yv = n("DeleteAppInstanceRequest")
+var iiAG2 = n("DeleteAppInstanceUserRequest")
+var iQ9zj = n("DeregisterAppInstanceUserEndpointRequest")
+var ipqpE = n("DescribeAppInstanceAdminRequest")
+var iLSnA = n("DescribeAppInstanceAdminResponse")
+var ie2CO = n("DescribeAppInstanceBotRequest")
+var iAGnf = n("DescribeAppInstanceBotResponse")
+var iQY9V = n("DescribeAppInstanceRequest")
+var ijrYu = n("DescribeAppInstanceResponse")
+var ii98S = n("DescribeAppInstanceUserEndpointRequest")
+var iDtAC = n("DescribeAppInstanceUserEndpointResponse")
+var ipni4 = n("DescribeAppInstanceUserRequest")
+var iQ0XK = n("DescribeAppInstanceUserResponse")
+var iXlm0 = n("GetAppInstanceRetentionSettingsRequest")
+var iJdwR = n("GetAppInstanceRetentionSettingsResponse")
+var iwRxa = n("ListAppInstanceAdminsRequest")
+var iczuR = n("ListAppInstanceAdminsResponse")
+var iaMiu = n("ListAppInstanceBotsRequest")
+var iiSLv = n("ListAppInstanceBotsResponse")
+var iVnOi = n("ListAppInstancesRequest")
+var iaoMp = n("ListAppInstancesResponse")
+var igSLg = n("ListAppInstanceUserEndpointsRequest")
+var ijB6s = n("ListAppInstanceUserEndpointsResponse")
+var iRwZS = n("ListAppInstanceUsersRequest")
+var igttI = n("ListAppInstanceUsersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var imxEB = n("PutAppInstanceRetentionSettingsRequest")
+var ioOAW = n("PutAppInstanceRetentionSettingsResponse")
+var iszmT = n("PutAppInstanceUserExpirationSettingsRequest")
+var iDfZJ = n("PutAppInstanceUserExpirationSettingsResponse")
+var iycRT = n("RegisterAppInstanceUserEndpointRequest")
+var iGu6l = n("RegisterAppInstanceUserEndpointResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var ijGTa = n("UpdateAppInstanceBotRequest")
+var ihMgg = n("UpdateAppInstanceBotResponse")
+var iK2sl = n("UpdateAppInstanceRequest")
+var iPvYz = n("UpdateAppInstanceResponse")
+var i4pVC = n("UpdateAppInstanceUserEndpointRequest")
+var iXaDd = n("UpdateAppInstanceUserEndpointResponse")
+var ipPfO = n("UpdateAppInstanceUserRequest")
+var isekA = n("UpdateAppInstanceUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app-instances",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app-instances/{AppInstanceArn}/admins",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app-instance-bots",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app-instance-users",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instances/{AppInstanceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instance-bots/{AppInstanceBotArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instance-users/{AppInstanceUserArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances/{AppInstanceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-bots/{AppInstanceBotArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-users/{AppInstanceUserArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances/{AppInstanceArn}/retention-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances/{AppInstanceArn}/admins",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-bots",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instance-users",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instances/{AppInstanceArn}/retention-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/expiration-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints",
+	Code: 201}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=tag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=untag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instances/{AppInstanceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instance-bots/{AppInstanceBotArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instance-users/{AppInstanceUserArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "app-instance-arn"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+
+var m2UYt = l(&swPaz, &swScX)
+var mlWc7 = l(&sHrm5, &sWyyJ, &s0vPX, &sCY8W, &sXI7E)
+var mAZ4W = l(&sl6cp, &sxiBR, &sCdXT)
+var moIFd = l(&sD4mD)
+var mSC06 = l(&sOkOx)
+var mgrS9 = l(&sUo0M, &s4P3a, &sw9ZQ, &sdBjW, &sqlqS, &scJzJ)
+var mek5R = l(&sBuOs)
+var mXfno = l(&sPoxd, &syzab, &sJCeo)
+var mbOra = l(&s0h0i)
+var mS7ZH = l(&sun3l)
+var mNw89 = l(&sJbrC, &sGCmE, &s9m6k)
+var m1S51 = l(&sTDWa, &sEAei, &s9IRM, &sTHzy, &sE4wM, &sMNXp)
+var m8LPD = lh(&h8LPD, &sSyEC, &snOsI, &sIJQo, &siIVp, &suSwi, &sp5Zy, &syQ0v, &sj444, &sr1Ya, &sySJp)
+var mNIrT = l(&sjahq, &ssCIA, &szB1T, &sRugs, &sps3V, &sBrfd)
+var mdKO2 = l(&sOKsY)
+var mWJF9 = l(&sWvpM, &sxjzp, &sktL5)
+var mTom7 = l(&sBBf9)
+var mvZCM = l(&sjGZf, &sHQD0, &sa018)
+var mfMKj = l(&sj1zz, &sAEtf)
+var m846l = l(&s1fgY)
+var m50Se = l(&s2c1y)
+var mrXRE = l(&sc5iI, &sNc7w)
+var mj4mz = l(&sXY41, &s8IXc)
+var m8Khp = l(&s7LnJ, &sHcWy)
+var mReaJ = l(&sHkxR, &sf4py)
+var mvZhS = l(&sRNCI, &sDpzu)
+var mqfQd = lh(&hqfQd, &smEX4, &sLPuM, &sC1GH, &sRC3z, &stBIt, &sgsN3, &skQwl, &swWiL, &szvx5, &sq8Ab, &sfbtG, &ssHkg, &sYrOI, &s5QDY, &s9Mqg)
+var mvZoR = l(&sd7jX)
+var mdXGO = l(&sG4ZO, &sQAoj)
+var mjwP3 = l(&sGhqy, &soMT2)
+var muNQb = l(&scc4j, &sG4aw)
+var mrHdR = l(&se0Mc, &sGjEb)
+var maYrl = l(&s3d9C, &sKzYn, &s8YAe, &sJBFN, &slOK2)
+var moXX2 = l(&sOIS2, &sXmQ2)
+var mrvnm = l(&srcDH, &sEM4s)
+var mBlff = l(&s5GgS)
+var mIBXE = l(&sipMz, &sakln)
+var mywKk = l(&siIOT, &sdz7I)
+var mByT9 = l(&sQ19z, &ssEZO, &sfrBG, &syk22)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mMlQH = l(&szJCa, &su5Z4)
+var ma63L = l(&saAx9, &sUpUB)
+var mQAZw = l(&s9xDa, &sTxLh)
+var mbQ3F = l(&suThn, &sLt8X)
+var m5pwu = l(&sAXaR, &sCy2G)
+var mGLos = l(&sXcA4, &sOEZq, &s8w3j, &sAAA2, &ssmmF, &sdGRx)
+var mt8r8 = l(&swx9X)
+var mp4bc = l(&ssDrP, &sY8SR, &sxpUt, &sXH3L)
+var mUv7b = l(&srP2U)
+var mBKQB = l(&soADh, &sCO9D, &sEp5v, &shnNC, &svoQx, &s8J1s, &sqIEJ)
+var mYS1X = l(&sJdSs)
+var mMq2x = l(&snnfU, &sjWLt)
+var mSvql = l(&skb9M)
+var mP8yv = l(&stMaf)
+var miAG2 = l(&sGIHz)
+var mQ9zj = l(&sqMbd, &spp6w)
+var mpqpE = l(&sWFqf, &sFqli)
+var mLSnA = l(&sTI87)
+var me2CO = l(&sdZQc)
+var mAGnf = l(&shLa9)
+var mQY9V = l(&sqBiZ)
+var mjrYu = l(&sGgop)
+var mi98S = l(&sLs6u, &s0tm6)
+var mDtAC = l(&soWNu)
+var mpni4 = l(&s5fJR)
+var mQ0XK = l(&stdIV)
+var mXlm0 = l(&sNdEa)
+var mJdwR = l(&sGidN, &sgV9w)
+var mwRxa = l(&sOpVm, &sytsa, &s7uel)
+var mczuR = l(&su9Qz, &stort, &sREBi)
+var maMiu = l(&sWb1V, &sjKJi, &sXsjO)
+var miSLv = l(&sqBzK, &sqLyx, &sSPNj)
+var mVnOi = l(&sDDOb, &sqk50)
+var maoMp = l(&sjRy9, &sOOvZ)
+var mgSLg = l(&stKIW, &s8zK2, &suTMN)
+var mjB6s = l(&s7K02, &si4Nu)
+var mRwZS = l(&sVF4o, &s88Wc, &sioFX)
+var mgttI = l(&swgno, &st6DD, &soluv)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mmxEB = l(&svSF2, &sgwTA)
+var moOAW = l(&skz3T, &s7ZnO)
+var mszmT = l(&sjPAS, &sOSAv)
+var mDfZJ = l(&sFsaX, &sFobG)
+var mycRT = l(&s2ehM, &srnaP, &sT4A1, &s0Jvh, &sDbB6, &sfv5k, &s31gH)
+var mGu6l = l(&slU7E, &sTvvR)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mjGTa = l(&swsTu, &s4Gk2, &sErL5, &sEvHr)
+var mhMgg = l(&smbRe)
+var mK2sl = l(&s2lBZ, &saet4, &sbios)
+var mPvYz = l(&sNt0N)
+var m4pVC = l(&s12vh, &sQrCb, &sTo1R, &sNSMX)
+var mXaDd = l(&sEgXI, &sq8Oo)
+var mpPfO = l(&stTlG, &ssLDc, &si5I4)
+var msekA = l(&s41n9)
+
+var h8LPD = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 3, 0, 0, 0, 4, 0, 0, 2, 0, 0, 0, 8, 0, 0, 0, 0, 5, 0, 9, 0, 7,
+	10, 0, 1, 0, 0, 0, 0, 0,
+}}
+var hqfQd = smithy.MemberHash{Seed: 35, Slots: []uint16{
+	6, 0, 7, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 14, 15, 3, 13, 8, 0, 9, 10, 0, 12,
+	0, 0, 11, 2, 0, 0, 4, 0,
+}}
+
+var svS4K = s(&ivS4K, nil, &t1, kO, &evS4K)
+var sVRG4 = s(&iVRG4, nil, &t2, kO, &eVRG4)
+var sMbUi = s(&iMbUi, nil, &t3, kO, &eMbUi)
+var s5SoZ = s(&i5SoZ, nil, &t4, kO, &e5SoZ)
+var sx7qV = s(&ix7qV, nil, &t5, kO, &ex7qV)
+var s3Wiz = s(&i3Wiz, nil, &t6, kO, &e3Wiz)
+var sNQD3 = s(&iNQD3, nil, &t7, kO, &eNQD3)
+var sMleW = s(&iMleW, nil, &t8, kO, &eMleW)
+var sTdZY = s(&iTdZY, nil, &t9, kO, &eTdZY)
+var s8upa = s(&i8upa, nil, &t10, kO, &e8upa)
+var sTvlv = s(&iTvlv, nil, &t11, kO, &eTvlv)
+var sY0rv = s(&iY0rv, nil, &t12, kO, &eY0rv)
+var sM05H = s(&iM05H, nil, &t13, kO, &eM05H)
+var szSnp = s(&izSnp, nil, &t14, kO, &ezSnp)
+var ss6Tv = s(&is6Tv, nil, &t15, kO, &es6Tv)
+var sBSSM = s(&iBSSM, nil, &t16, kO, &eBSSM)
+var s52m7 = s(&i52m7, nil, &t17, kO, &e52m7)
+var sssrE = s(&issrE, nil, &t18, kO, &essrE)
+var sGX6t = s(&iGX6t, nil, &t19, kO, &eGX6t)
+var sy8eh = s(&iy8eh, nil, &t20, kO, &ey8eh)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var s8MUj = s(&i8MUj, nil, &t22, kO, &e8MUj)
+var suxAs = s(&iuxAs, nil, &t23, kO, &euxAs)
+var ssrvs = s(&isrvs, nil, &t24, kO, &esrvs)
+var sTF9d = s(&iTF9d, nil, &t25, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t26, kO, &edZFM)
+var spiCk = s(&ipiCk, nil, &t27, kO, &epiCk)
+var s2l4O = s(&i2l4O, nil, &t28, kO, &e2l4O)
+var smG6j = s(&imG6j, nil, &t29, kO, &emG6j)
+var sm4oN = s(&im4oN, nil, &t30, kO, &em4oN)
+var soFHu = s(&ioFHu, nil, nil, kV, &eoFHu)
+var s2UYt = s(&i2UYt, &m2UYt, nil, ke, &e2UYt)
+var swPaz = f("ALL", &pUnit, nil, nil, kT, &ewPaz)
+var swScX = f("NONE", &pUnit, nil, nil, kT, &ewScX)
+var slWc7 = s(&ilWc7, &mlWc7, nil, kT, &elWc7)
+var sHrm5 = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eHrm5)
+var sWyyJ = f("Name", &ijQUA, nil, &t31, ks, &eWyyJ)
+var s0vPX = f("CreatedTimestamp", &inIVj, nil, nil, kt, &e0vPX)
+var sCY8W = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eCY8W)
+var sXI7E = f("Metadata", &iAobr, nil, &t31, ks, &eXI7E)
+var sAZ4W = s(&iAZ4W, &mAZ4W, nil, kT, &eAZ4W)
+var sl6cp = f("Admin", &iuNQb, &muNQb, nil, kT, &el6cp)
+var sxiBR = f("AppInstanceArn", &i6CTu, nil, nil, ks, &exiBR)
+var sCdXT = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eCdXT)
+var soIFd = s(&ioIFd, &moIFd, nil, kL, &eoIFd)
+var sD4mD = f("member", &iSC06, &mSC06, nil, kT, &eD4mD)
+var sSC06 = s(&iSC06, &mSC06, nil, kT, &eSC06)
+var sOkOx = f("Admin", &iuNQb, &muNQb, nil, kT, &eOkOx)
+var sgrS9 = s(&igrS9, &mgrS9, nil, kT, &egrS9)
+var sUo0M = f("AppInstanceBotArn", &i6CTu, nil, nil, ks, &eUo0M)
+var s4P3a = f("Name", &iSKtp, nil, &t31, ks, &e4P3a)
+var sw9ZQ = f("Configuration", &i50Se, &m50Se, nil, kT, &ew9ZQ)
+var sdBjW = f("CreatedTimestamp", &inIVj, nil, nil, kt, &edBjW)
+var sqlqS = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eqlqS)
+var scJzJ = f("Metadata", &iAobr, nil, &t31, ks, &ecJzJ)
+var sek5R = s(&iek5R, &mek5R, nil, kL, &eek5R)
+var sBuOs = f("member", &iXfno, &mXfno, nil, kT, &eBuOs)
+var sXfno = s(&iXfno, &mXfno, nil, kT, &eXfno)
+var sPoxd = f("AppInstanceBotArn", &i6CTu, nil, nil, ks, &ePoxd)
+var syzab = f("Name", &iSKtp, nil, &t31, ks, &eyzab)
+var sJCeo = f("Metadata", &iAobr, nil, &t31, ks, &eJCeo)
+var sbOra = s(&ibOra, &mbOra, nil, kL, &ebOra)
+var s0h0i = f("member", &iNw89, &mNw89, nil, kT, &e0h0i)
+var sS7ZH = s(&iS7ZH, &mS7ZH, nil, kT, &eS7ZH)
+var sun3l = f("ChannelRetentionSettings", &i846l, &m846l, nil, kT, &eun3l)
+var sNw89 = s(&iNw89, &mNw89, nil, kT, &eNw89)
+var sJbrC = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eJbrC)
+var sGCmE = f("Name", &ijQUA, nil, &t31, ks, &eGCmE)
+var s9m6k = f("Metadata", &iAobr, nil, &t31, ks, &e9m6k)
+var s1S51 = s(&i1S51, &m1S51, nil, kT, &e1S51)
+var sTDWa = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &eTDWa)
+var sEAei = f("Name", &ic8tB, nil, &t31, ks, &eEAei)
+var s9IRM = f("Metadata", &iAobr, nil, &t31, ks, &e9IRM)
+var sTHzy = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eTHzy)
+var sE4wM = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eE4wM)
+var sMNXp = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eMNXp)
+var s8LPD = s(&i8LPD, &m8LPD, nil, kT, &e8LPD)
+var sSyEC = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &eSyEC)
+var snOsI = f("EndpointId", &ilL6k, nil, nil, ks, &enOsI)
+var sIJQo = f("Name", &iEYRV, nil, &t31, ks, &eIJQo)
+var siIVp = f("Type", &iWJF9, &mWJF9, nil, ke, &eiIVp)
+var suSwi = f("ResourceArn", &i6CTu, nil, nil, ks, &euSwi)
+var sp5Zy = f("EndpointAttributes", &ij4mz, &mj4mz, nil, kT, &ep5Zy)
+var syQ0v = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eyQ0v)
+var sj444 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &ej444)
+var sr1Ya = f("AllowMessages", &i2UYt, &m2UYt, nil, ke, &er1Ya)
+var sySJp = f("EndpointState", &i8Khp, &m8Khp, nil, kT, &eySJp)
+var sNIrT = s(&iNIrT, &mNIrT, nil, kT, &eNIrT)
+var sjahq = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &ejahq)
+var ssCIA = f("EndpointId", &ilL6k, nil, nil, ks, &esCIA)
+var szB1T = f("Name", &iEYRV, nil, &t31, ks, &ezB1T)
+var sRugs = f("Type", &iWJF9, &mWJF9, nil, ke, &eRugs)
+var sps3V = f("AllowMessages", &i2UYt, &m2UYt, nil, ke, &eps3V)
+var sBrfd = f("EndpointState", &i8Khp, &m8Khp, nil, kT, &eBrfd)
+var sdKO2 = s(&idKO2, &mdKO2, nil, kL, &edKO2)
+var sOKsY = f("member", &iNIrT, &mNIrT, nil, kT, &eOKsY)
+var sWJF9 = s(&iWJF9, &mWJF9, nil, ke, &eWJF9)
+var sWvpM = f("APNS", &pUnit, nil, nil, kT, &eWvpM)
+var sxjzp = f("APNS_SANDBOX", &pUnit, nil, nil, kT, &exjzp)
+var sktL5 = f("GCM", &pUnit, nil, nil, kT, &ektL5)
+var sTom7 = s(&iTom7, &mTom7, nil, kL, &eTom7)
+var sBBf9 = f("member", &ivZCM, &mvZCM, nil, kT, &eBBf9)
+var svZCM = s(&ivZCM, &mvZCM, nil, kT, &evZCM)
+var sjGZf = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &ejGZf)
+var sHQD0 = f("Name", &ic8tB, nil, &t31, ks, &eHQD0)
+var sa018 = f("Metadata", &iAobr, nil, &t31, ks, &ea018)
+var sfMKj = s(&ifMKj, &mfMKj, &t32, kT, &efMKj)
+var sj1zz = f("Code", &iqfQd, &mqfQd, nil, ke, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var s846l = s(&i846l, &m846l, nil, kT, &e846l)
+var s1fgY = f("RetentionDays", &iie14, nil, nil, ki, &e1fgY)
+var s6CTu = s(&i6CTu, nil, nil, ks, &e6CTu)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var s2c1y = f("Lex", &iaYrl, &maYrl, nil, kT, &e2c1y)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sc5iI = f("Code", &iqfQd, &mqfQd, nil, ke, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sj4mz = s(&ij4mz, &mj4mz, nil, kT, &ej4mz)
+var sXY41 = f("DeviceToken", &iYveo, nil, &t31, ks, &eXY41)
+var s8IXc = f("VoipDeviceToken", &iYveo, nil, &t31, ks, &e8IXc)
+var s8Khp = s(&i8Khp, &m8Khp, nil, kT, &e8Khp)
+var s7LnJ = f("Status", &iReaJ, &mReaJ, nil, ke, &e7LnJ)
+var sHcWy = f("StatusReason", &ivZhS, &mvZhS, nil, ke, &eHcWy)
+var sReaJ = s(&iReaJ, &mReaJ, nil, ke, &eReaJ)
+var sHkxR = f("ACTIVE", &pUnit, nil, nil, kT, &eHkxR)
+var sf4py = f("INACTIVE", &pUnit, nil, nil, kT, &ef4py)
+var svZhS = s(&ivZhS, &mvZhS, nil, ke, &evZhS)
+var sRNCI = f("INVALID_DEVICE_TOKEN", &pUnit, nil, nil, kT, &eRNCI)
+var sDpzu = f("INVALID_PINPOINT_ARN", &pUnit, nil, nil, kT, &eDpzu)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var smEX4 = f("BadRequest", &pUnit, nil, nil, kT, &emEX4)
+var sLPuM = f("Conflict", &pUnit, nil, nil, kT, &eLPuM)
+var sC1GH = f("Forbidden", &pUnit, nil, nil, kT, &eC1GH)
+var sRC3z = f("NotFound", &pUnit, nil, nil, kT, &eRC3z)
+var stBIt = f("PreconditionFailed", &pUnit, nil, nil, kT, &etBIt)
+var sgsN3 = f("ResourceLimitExceeded", &pUnit, nil, nil, kT, &egsN3)
+var skQwl = f("ServiceFailure", &pUnit, nil, nil, kT, &ekQwl)
+var swWiL = f("AccessDenied", &pUnit, nil, nil, kT, &ewWiL)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sq8Ab = f("Throttled", &pUnit, nil, nil, kT, &eq8Ab)
+var sfbtG = f("Throttling", &pUnit, nil, nil, kT, &efbtG)
+var ssHkg = f("Unauthorized", &pUnit, nil, nil, kT, &esHkg)
+var sYrOI = f("Unprocessable", &pUnit, nil, nil, kT, &eYrOI)
+var s5QDY = f("VoiceConnectorGroupAssociationsExist", &pUnit, nil, nil, kT, &e5QDY)
+var s9Mqg = f("PhoneNumberAssociationsExist", &pUnit, nil, nil, kT, &e9Mqg)
+var svZoR = s(&ivZoR, &mvZoR, nil, ke, &evZoR)
+var sd7jX = f("CREATED_TIMESTAMP", &pUnit, nil, nil, kT, &ed7jX)
+var sNMAy = s(&iNMAy, nil, nil, ki, &eNMAy)
+var sdXGO = s(&idXGO, &mdXGO, nil, kT, &edXGO)
+var sG4ZO = f("ExpirationDays", &iNMAy, nil, nil, ki, &eG4ZO)
+var sQAoj = f("ExpirationCriterion", &ivZoR, &mvZoR, nil, ke, &eQAoj)
+var sjwP3 = s(&ijwP3, &mjwP3, &t34, kT, &ejwP3)
+var sGhqy = f("Code", &iqfQd, &mqfQd, nil, ke, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var suNQb = s(&iuNQb, &muNQb, nil, kT, &euNQb)
+var scc4j = f("Arn", &i6CTu, nil, nil, ks, &ecc4j)
+var sG4aw = f("Name", &iSKtp, nil, &t31, ks, &eG4aw)
+var srHdR = s(&irHdR, &mrHdR, nil, kT, &erHdR)
+var se0Mc = f("StandardMessages", &iByT9, &mByT9, nil, ke, &ee0Mc)
+var sGjEb = f("TargetedMessages", &iMlQH, &mMlQH, nil, ke, &eGjEb)
+var s8RHv = s(&i8RHv, nil, nil, ks, &e8RHv)
+var saYrl = s(&iaYrl, &maYrl, nil, kT, &eaYrl)
+var s3d9C = f("RespondsTo", &iBlff, &mBlff, nil, ke, &e3d9C)
+var sKzYn = f("InvokedBy", &irHdR, &mrHdR, nil, kT, &eKzYn)
+var s8YAe = f("LexBotAliasArn", &i8RHv, nil, nil, ks, &e8YAe)
+var sJBFN = f("LocaleId", &iLdlk, nil, nil, ks, &eJBFN)
+var slOK2 = f("WelcomeIntent", &iFQSQ, nil, nil, ks, &elOK2)
+var sFQSQ = s(&iFQSQ, nil, nil, ks, &eFQSQ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sAobr = s(&iAobr, nil, &t35, ks, &eAobr)
+var sEW8R = s(&iEW8R, nil, &t35, ks, &eEW8R)
+var sjQUA = s(&ijQUA, nil, &t35, ks, &ejQUA)
+var sYveo = s(&iYveo, nil, &t35, ks, &eYveo)
+var soXX2 = s(&ioXX2, &moXX2, &t36, kT, &eoXX2)
+var sOIS2 = f("Code", &iqfQd, &mqfQd, nil, ke, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var srvnm = s(&irvnm, &mrvnm, &t32, kT, &ervnm)
+var srcDH = f("Code", &iqfQd, &mqfQd, nil, ke, &ercDH)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var sSKtp = s(&iSKtp, nil, &t35, ks, &eSKtp)
+var sBlff = s(&iBlff, &mBlff, nil, ke, &eBlff)
+var s5GgS = f("STANDARD_MESSAGES", &pUnit, nil, nil, kT, &e5GgS)
+var sie14 = s(&iie14, nil, nil, ki, &eie14)
+var soMT0 = s(&ioMT0, nil, &t35, ks, &eoMT0)
+var sEYRV = s(&iEYRV, nil, &t35, ks, &eEYRV)
+var sIBXE = s(&iIBXE, &mIBXE, &t37, kT, &eIBXE)
+var sipMz = f("Code", &iqfQd, &mqfQd, nil, ke, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var sywKk = s(&iywKk, &mywKk, &t38, kT, &eywKk)
+var siIOT = f("Code", &iqfQd, &mqfQd, nil, ke, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var sByT9 = s(&iByT9, &mByT9, nil, ke, &eByT9)
+var sQ19z = f("AUTO", &pUnit, nil, nil, kT, &eQ19z)
+var ssEZO = f("ALL", &pUnit, nil, nil, kT, &esEZO)
+var sfrBG = f("MENTIONS", &pUnit, nil, nil, kT, &efrBG)
+var syk22 = f("NONE", &pUnit, nil, nil, kT, &eyk22)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sAt4w = s(&iAt4w, nil, nil, ks, &eAt4w)
+var slL6k = s(&ilL6k, nil, nil, ks, &elL6k)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, &t31, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, &t31, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, &t35, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t31, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, &t35, ks, &eH8rv)
+var sMlQH = s(&iMlQH, &mMlQH, nil, ke, &eMlQH)
+var szJCa = f("ALL", &pUnit, nil, nil, kT, &ezJCa)
+var su5Z4 = f("NONE", &pUnit, nil, nil, kT, &eu5Z4)
+var sa63L = s(&ia63L, &ma63L, &t39, kT, &ea63L)
+var saAx9 = f("Code", &iqfQd, &mqfQd, nil, ke, &eaAx9)
+var sUpUB = f("Message", &iLdlk, nil, nil, ks, &eUpUB)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sQAZw = s(&iQAZw, &mQAZw, &t40, kT, &eQAZw)
+var s9xDa = f("Code", &iqfQd, &mqfQd, nil, ke, &e9xDa)
+var sTxLh = f("Message", &iLdlk, nil, nil, ks, &eTxLh)
+var sS4SE = s(&iS4SE, nil, &t35, ks, &eS4SE)
+var sc8tB = s(&ic8tB, nil, &t35, ks, &ec8tB)
+var sbQ3F = s(&ibQ3F, &mbQ3F, nil, kT, &ebQ3F)
+var suThn = f("AppInstanceAdminArn", &i6CTu, nil, nil, ks, &euThn)
+var sLt8X = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &eLt8X)
+var s5pwu = s(&i5pwu, &m5pwu, nil, kT, &e5pwu)
+var sAXaR = f("AppInstanceAdmin", &iuNQb, &muNQb, nil, kT, &eAXaR)
+var sCy2G = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eCy2G)
+var sGLos = s(&iGLos, &mGLos, nil, kT, &eGLos)
+var sXcA4 = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eXcA4)
+var sOEZq = f("Name", &iSKtp, nil, &t31, ks, &eOEZq)
+var s8w3j = f("Metadata", &iAobr, nil, &t31, ks, &e8w3j)
+var sAAA2 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eAAA2)
+var ssmmF = f("Tags", &ivT8A, &mvT8A, nil, kL, &esmmF)
+var sdGRx = f("Configuration", &i50Se, &m50Se, nil, kT, &edGRx)
+var st8r8 = s(&it8r8, &mt8r8, nil, kT, &et8r8)
+var swx9X = f("AppInstanceBotArn", &i6CTu, nil, nil, ks, &ewx9X)
+var sp4bc = s(&ip4bc, &mp4bc, nil, kT, &ep4bc)
+var ssDrP = f("Name", &ijQUA, nil, &t31, ks, &esDrP)
+var sY8SR = f("Metadata", &iAobr, nil, &t31, ks, &eY8SR)
+var sxpUt = f("ClientRequestToken", &idzfO, nil, nil, ks, &expUt)
+var sXH3L = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXH3L)
+var sUv7b = s(&iUv7b, &mUv7b, nil, kT, &eUv7b)
+var srP2U = f("AppInstanceArn", &i6CTu, nil, nil, ks, &erP2U)
+var sBKQB = s(&iBKQB, &mBKQB, nil, kT, &eBKQB)
+var soADh = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eoADh)
+var sCO9D = f("AppInstanceUserId", &iS4SE, nil, &t31, ks, &eCO9D)
+var sEp5v = f("Name", &ic8tB, nil, &t31, ks, &eEp5v)
+var shnNC = f("Metadata", &iAobr, nil, &t31, ks, &ehnNC)
+var svoQx = f("ClientRequestToken", &idzfO, nil, nil, ks, &evoQx)
+var s8J1s = f("Tags", &ivT8A, &mvT8A, nil, kL, &e8J1s)
+var sqIEJ = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eqIEJ)
+var sYS1X = s(&iYS1X, &mYS1X, nil, kT, &eYS1X)
+var sJdSs = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &eJdSs)
+var sMq2x = s(&iMq2x, &mMq2x, nil, kT, &eMq2x)
+var snnfU = f("AppInstanceAdminArn", &i6CTu, nil, &t41, ks, &ennfU)
+var sjWLt = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &ejWLt)
+var sSvql = s(&iSvql, &mSvql, nil, kT, &eSvql)
+var skb9M = f("AppInstanceBotArn", &i6CTu, nil, &t41, ks, &ekb9M)
+var sP8yv = s(&iP8yv, &mP8yv, nil, kT, &eP8yv)
+var stMaf = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &etMaf)
+var siAG2 = s(&iiAG2, &miAG2, nil, kT, &eiAG2)
+var sGIHz = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &eGIHz)
+var sQ9zj = s(&iQ9zj, &mQ9zj, nil, kT, &eQ9zj)
+var sqMbd = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &eqMbd)
+var spp6w = f("EndpointId", &ilL6k, nil, &t41, ks, &epp6w)
+var spqpE = s(&ipqpE, &mpqpE, nil, kT, &epqpE)
+var sWFqf = f("AppInstanceAdminArn", &i6CTu, nil, &t41, ks, &eWFqf)
+var sFqli = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &eFqli)
+var sLSnA = s(&iLSnA, &mLSnA, nil, kT, &eLSnA)
+var sTI87 = f("AppInstanceAdmin", &iAZ4W, &mAZ4W, nil, kT, &eTI87)
+var se2CO = s(&ie2CO, &me2CO, nil, kT, &ee2CO)
+var sdZQc = f("AppInstanceBotArn", &i6CTu, nil, &t41, ks, &edZQc)
+var sAGnf = s(&iAGnf, &mAGnf, nil, kT, &eAGnf)
+var shLa9 = f("AppInstanceBot", &igrS9, &mgrS9, nil, kT, &ehLa9)
+var sQY9V = s(&iQY9V, &mQY9V, nil, kT, &eQY9V)
+var sqBiZ = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &eqBiZ)
+var sjrYu = s(&ijrYu, &mjrYu, nil, kT, &ejrYu)
+var sGgop = f("AppInstance", &ilWc7, &mlWc7, nil, kT, &eGgop)
+var si98S = s(&ii98S, &mi98S, nil, kT, &ei98S)
+var sLs6u = f("AppInstanceUserArn", &iAt4w, nil, &t41, ks, &eLs6u)
+var s0tm6 = f("EndpointId", &ilL6k, nil, &t41, ks, &e0tm6)
+var sDtAC = s(&iDtAC, &mDtAC, nil, kT, &eDtAC)
+var soWNu = f("AppInstanceUserEndpoint", &i8LPD, &m8LPD, nil, kT, &eoWNu)
+var spni4 = s(&ipni4, &mpni4, nil, kT, &epni4)
+var s5fJR = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &e5fJR)
+var sQ0XK = s(&iQ0XK, &mQ0XK, nil, kT, &eQ0XK)
+var stdIV = f("AppInstanceUser", &i1S51, &m1S51, nil, kT, &etdIV)
+var sXlm0 = s(&iXlm0, &mXlm0, nil, kT, &eXlm0)
+var sNdEa = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &eNdEa)
+var sJdwR = s(&iJdwR, &mJdwR, nil, kT, &eJdwR)
+var sGidN = f("AppInstanceRetentionSettings", &iS7ZH, &mS7ZH, nil, kT, &eGidN)
+var sgV9w = f("InitiateDeletionTimestamp", &inIVj, nil, nil, kt, &egV9w)
+var swRxa = s(&iwRxa, &mwRxa, nil, kT, &ewRxa)
+var sOpVm = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &eOpVm)
+var sytsa = f("MaxResults", &iXYwW, nil, &t42, ki, &eytsa)
+var s7uel = f("NextToken", &iEW8R, nil, &t43, ks, &e7uel)
+var sczuR = s(&iczuR, &mczuR, nil, kT, &eczuR)
+var su9Qz = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eu9Qz)
+var stort = f("AppInstanceAdmins", &ioIFd, &moIFd, nil, kL, &etort)
+var sREBi = f("NextToken", &iEW8R, nil, &t31, ks, &eREBi)
+var saMiu = s(&iaMiu, &maMiu, nil, kT, &eaMiu)
+var sWb1V = f("AppInstanceArn", &i6CTu, nil, &t44, ks, &eWb1V)
+var sjKJi = f("MaxResults", &iXYwW, nil, &t42, ki, &ejKJi)
+var sXsjO = f("NextToken", &iEW8R, nil, &t43, ks, &eXsjO)
+var siSLv = s(&iiSLv, &miSLv, nil, kT, &eiSLv)
+var sqBzK = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eqBzK)
+var sqLyx = f("AppInstanceBots", &iek5R, &mek5R, nil, kL, &eqLyx)
+var sSPNj = f("NextToken", &iEW8R, nil, &t31, ks, &eSPNj)
+var sVnOi = s(&iVnOi, &mVnOi, nil, kT, &eVnOi)
+var sDDOb = f("MaxResults", &iXYwW, nil, &t42, ki, &eDDOb)
+var sqk50 = f("NextToken", &iEW8R, nil, &t43, ks, &eqk50)
+var saoMp = s(&iaoMp, &maoMp, nil, kT, &eaoMp)
+var sjRy9 = f("AppInstances", &ibOra, &mbOra, nil, kL, &ejRy9)
+var sOOvZ = f("NextToken", &iEW8R, nil, &t31, ks, &eOOvZ)
+var sgSLg = s(&igSLg, &mgSLg, nil, kT, &egSLg)
+var stKIW = f("AppInstanceUserArn", &ioMT0, nil, &t45, ks, &etKIW)
+var s8zK2 = f("MaxResults", &iXYwW, nil, &t42, ki, &e8zK2)
+var suTMN = f("NextToken", &iEW8R, nil, &t43, ks, &euTMN)
+var sjB6s = s(&ijB6s, &mjB6s, nil, kT, &ejB6s)
+var s7K02 = f("AppInstanceUserEndpoints", &idKO2, &mdKO2, nil, kL, &e7K02)
+var si4Nu = f("NextToken", &iEW8R, nil, &t31, ks, &ei4Nu)
+var sRwZS = s(&iRwZS, &mRwZS, nil, kT, &eRwZS)
+var sVF4o = f("AppInstanceArn", &i6CTu, nil, &t44, ks, &eVF4o)
+var s88Wc = f("MaxResults", &iXYwW, nil, &t42, ki, &e88Wc)
+var sioFX = f("NextToken", &iEW8R, nil, &t43, ks, &eioFX)
+var sgttI = s(&igttI, &mgttI, nil, kT, &egttI)
+var swgno = f("AppInstanceArn", &i6CTu, nil, nil, ks, &ewgno)
+var st6DD = f("AppInstanceUsers", &iTom7, &mTom7, nil, kL, &et6DD)
+var soluv = f("NextToken", &iEW8R, nil, &t31, ks, &eoluv)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i6CTu, nil, &t46, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var smxEB = s(&imxEB, &mmxEB, nil, kT, &emxEB)
+var svSF2 = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &evSF2)
+var sgwTA = f("AppInstanceRetentionSettings", &iS7ZH, &mS7ZH, nil, kT, &egwTA)
+var soOAW = s(&ioOAW, &moOAW, nil, kT, &eoOAW)
+var skz3T = f("AppInstanceRetentionSettings", &iS7ZH, &mS7ZH, nil, kT, &ekz3T)
+var s7ZnO = f("InitiateDeletionTimestamp", &inIVj, nil, nil, kt, &e7ZnO)
+var sszmT = s(&iszmT, &mszmT, nil, kT, &eszmT)
+var sjPAS = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &ejPAS)
+var sOSAv = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eOSAv)
+var sDfZJ = s(&iDfZJ, &mDfZJ, nil, kT, &eDfZJ)
+var sFsaX = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &eFsaX)
+var sFobG = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eFobG)
+var sycRT = s(&iycRT, &mycRT, nil, kT, &eycRT)
+var s2ehM = f("AppInstanceUserArn", &ioMT0, nil, &t45, ks, &e2ehM)
+var srnaP = f("Name", &iEYRV, nil, &t31, ks, &ernaP)
+var sT4A1 = f("Type", &iWJF9, &mWJF9, nil, ke, &eT4A1)
+var s0Jvh = f("ResourceArn", &i6CTu, nil, nil, ks, &e0Jvh)
+var sDbB6 = f("EndpointAttributes", &ij4mz, &mj4mz, nil, kT, &eDbB6)
+var sfv5k = f("ClientRequestToken", &idzfO, nil, nil, ks, &efv5k)
+var s31gH = f("AllowMessages", &i2UYt, &m2UYt, nil, ke, &e31gH)
+var sGu6l = s(&iGu6l, &mGu6l, nil, kT, &eGu6l)
+var slU7E = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &elU7E)
+var sTvvR = f("EndpointId", &ilL6k, nil, nil, ks, &eTvvR)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i6CTu, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i6CTu, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sjGTa = s(&ijGTa, &mjGTa, nil, kT, &ejGTa)
+var swsTu = f("AppInstanceBotArn", &i6CTu, nil, &t41, ks, &ewsTu)
+var s4Gk2 = f("Name", &iSKtp, nil, &t31, ks, &e4Gk2)
+var sErL5 = f("Metadata", &iAobr, nil, &t31, ks, &eErL5)
+var sEvHr = f("Configuration", &i50Se, &m50Se, nil, kT, &eEvHr)
+var shMgg = s(&ihMgg, &mhMgg, nil, kT, &ehMgg)
+var smbRe = f("AppInstanceBotArn", &i6CTu, nil, nil, ks, &embRe)
+var sK2sl = s(&iK2sl, &mK2sl, nil, kT, &eK2sl)
+var s2lBZ = f("AppInstanceArn", &i6CTu, nil, &t41, ks, &e2lBZ)
+var saet4 = f("Name", &ijQUA, nil, &t31, ks, &eaet4)
+var sbios = f("Metadata", &iAobr, nil, &t31, ks, &ebios)
+var sPvYz = s(&iPvYz, &mPvYz, nil, kT, &ePvYz)
+var sNt0N = f("AppInstanceArn", &i6CTu, nil, nil, ks, &eNt0N)
+var s4pVC = s(&i4pVC, &m4pVC, nil, kT, &e4pVC)
+var s12vh = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &e12vh)
+var sQrCb = f("EndpointId", &ilL6k, nil, &t41, ks, &eQrCb)
+var sTo1R = f("Name", &iEYRV, nil, &t31, ks, &eTo1R)
+var sNSMX = f("AllowMessages", &i2UYt, &m2UYt, nil, ke, &eNSMX)
+var sXaDd = s(&iXaDd, &mXaDd, nil, kT, &eXaDd)
+var sEgXI = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &eEgXI)
+var sq8Oo = f("EndpointId", &ilL6k, nil, nil, ks, &eq8Oo)
+var spPfO = s(&ipPfO, &mpPfO, nil, kT, &epPfO)
+var stTlG = f("AppInstanceUserArn", &i6CTu, nil, &t41, ks, &etTlG)
+var ssLDc = f("Name", &ic8tB, nil, &t31, ks, &esLDc)
+var si5I4 = f("Metadata", &iAobr, nil, &t31, ks, &ei5I4)
+var ssekA = s(&isekA, &msekA, nil, kT, &esekA)
+var s41n9 = f("AppInstanceUserArn", &i6CTu, nil, nil, ks, &e41n9)
+
+var CreateAppInstance = &svS4K
+
+var CreateAppInstanceAdmin = &sVRG4
+
+var CreateAppInstanceBot = &sMbUi
+
+var CreateAppInstanceUser = &s5SoZ
+
+var DeleteAppInstance = &sx7qV
+
+var DeleteAppInstanceAdmin = &s3Wiz
+
+var DeleteAppInstanceBot = &sNQD3
+
+var DeleteAppInstanceUser = &sMleW
+
+var DeregisterAppInstanceUserEndpoint = &sTdZY
+
+var DescribeAppInstance = &s8upa
+
+var DescribeAppInstanceAdmin = &sTvlv
+
+var DescribeAppInstanceBot = &sY0rv
+
+var DescribeAppInstanceUser = &sM05H
+
+var DescribeAppInstanceUserEndpoint = &szSnp
+
+var GetAppInstanceRetentionSettings = &ss6Tv
+
+var ListAppInstanceAdmins = &sBSSM
+
+var ListAppInstanceBots = &s52m7
+
+var ListAppInstances = &sssrE
+
+var ListAppInstanceUserEndpoints = &sGX6t
+
+var ListAppInstanceUsers = &sy8eh
+
+var ListTagsForResource = &sM9Sf
+
+var PutAppInstanceRetentionSettings = &s8MUj
+
+var PutAppInstanceUserExpirationSettings = &suxAs
+
+var RegisterAppInstanceUserEndpoint = &ssrvs
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAppInstance = &spiCk
+
+var UpdateAppInstanceBot = &s2l4O
+
+var UpdateAppInstanceUser = &smG6j
+
+var UpdateAppInstanceUserEndpoint = &sm4oN
+
+var _ChimeIdentityService = &soFHu
+
+var AllowMessages = &s2UYt
+var AllowMessages_ALL = &swPaz
+var AllowMessages_NONE = &swScX
+
+var AppInstance = &slWc7
+var AppInstance_AppInstanceArn = &sHrm5
+var AppInstance_Name = &sWyyJ
+var AppInstance_CreatedTimestamp = &s0vPX
+var AppInstance_LastUpdatedTimestamp = &sCY8W
+var AppInstance_Metadata = &sXI7E
+
+var AppInstanceAdmin = &sAZ4W
+var AppInstanceAdmin_Admin = &sl6cp
+var AppInstanceAdmin_AppInstanceArn = &sxiBR
+var AppInstanceAdmin_CreatedTimestamp = &sCdXT
+
+var _AppInstanceAdminList = &soIFd
+var _AppInstanceAdminList_member = &sD4mD
+
+var AppInstanceAdminSummary = &sSC06
+var AppInstanceAdminSummary_Admin = &sOkOx
+
+var AppInstanceBot = &sgrS9
+var AppInstanceBot_AppInstanceBotArn = &sUo0M
+var AppInstanceBot_Name = &s4P3a
+var AppInstanceBot_Configuration = &sw9ZQ
+var AppInstanceBot_CreatedTimestamp = &sdBjW
+var AppInstanceBot_LastUpdatedTimestamp = &sqlqS
+var AppInstanceBot_Metadata = &scJzJ
+
+var _AppInstanceBotList = &sek5R
+var _AppInstanceBotList_member = &sBuOs
+
+var AppInstanceBotSummary = &sXfno
+var AppInstanceBotSummary_AppInstanceBotArn = &sPoxd
+var AppInstanceBotSummary_Name = &syzab
+var AppInstanceBotSummary_Metadata = &sJCeo
+
+var _AppInstanceList = &sbOra
+var _AppInstanceList_member = &s0h0i
+
+var AppInstanceRetentionSettings = &sS7ZH
+var AppInstanceRetentionSettings_ChannelRetentionSettings = &sun3l
+
+var AppInstanceSummary = &sNw89
+var AppInstanceSummary_AppInstanceArn = &sJbrC
+var AppInstanceSummary_Name = &sGCmE
+var AppInstanceSummary_Metadata = &s9m6k
+
+var AppInstanceUser = &s1S51
+var AppInstanceUser_AppInstanceUserArn = &sTDWa
+var AppInstanceUser_Name = &sEAei
+var AppInstanceUser_Metadata = &s9IRM
+var AppInstanceUser_CreatedTimestamp = &sTHzy
+var AppInstanceUser_LastUpdatedTimestamp = &sE4wM
+var AppInstanceUser_ExpirationSettings = &sMNXp
+
+var AppInstanceUserEndpoint = &s8LPD
+var AppInstanceUserEndpoint_AppInstanceUserArn = &sSyEC
+var AppInstanceUserEndpoint_EndpointId = &snOsI
+var AppInstanceUserEndpoint_Name = &sIJQo
+var AppInstanceUserEndpoint_Type = &siIVp
+var AppInstanceUserEndpoint_ResourceArn = &suSwi
+var AppInstanceUserEndpoint_EndpointAttributes = &sp5Zy
+var AppInstanceUserEndpoint_CreatedTimestamp = &syQ0v
+var AppInstanceUserEndpoint_LastUpdatedTimestamp = &sj444
+var AppInstanceUserEndpoint_AllowMessages = &sr1Ya
+var AppInstanceUserEndpoint_EndpointState = &sySJp
+
+var AppInstanceUserEndpointSummary = &sNIrT
+var AppInstanceUserEndpointSummary_AppInstanceUserArn = &sjahq
+var AppInstanceUserEndpointSummary_EndpointId = &ssCIA
+var AppInstanceUserEndpointSummary_Name = &szB1T
+var AppInstanceUserEndpointSummary_Type = &sRugs
+var AppInstanceUserEndpointSummary_AllowMessages = &sps3V
+var AppInstanceUserEndpointSummary_EndpointState = &sBrfd
+
+var _AppInstanceUserEndpointSummaryList = &sdKO2
+var _AppInstanceUserEndpointSummaryList_member = &sOKsY
+
+var AppInstanceUserEndpointType = &sWJF9
+var AppInstanceUserEndpointType_APNS = &sWvpM
+var AppInstanceUserEndpointType_APNS_SANDBOX = &sxjzp
+var AppInstanceUserEndpointType_GCM = &sktL5
+
+var _AppInstanceUserList = &sTom7
+var _AppInstanceUserList_member = &sBBf9
+
+var AppInstanceUserSummary = &svZCM
+var AppInstanceUserSummary_AppInstanceUserArn = &sjGZf
+var AppInstanceUserSummary_Name = &sHQD0
+var AppInstanceUserSummary_Metadata = &sa018
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+
+var ChannelRetentionSettings = &s846l
+var ChannelRetentionSettings_RetentionDays = &s1fgY
+
+var _ChimeArn = &s6CTu
+
+var _ClientRequestToken = &sdzfO
+
+var Configuration = &s50Se
+var Configuration_Lex = &s2c1y
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+
+var EndpointAttributes = &sj4mz
+var EndpointAttributes_DeviceToken = &sXY41
+var EndpointAttributes_VoipDeviceToken = &s8IXc
+
+var EndpointState = &s8Khp
+var EndpointState_Status = &s7LnJ
+var EndpointState_StatusReason = &sHcWy
+
+var EndpointStatus = &sReaJ
+var EndpointStatus_ACTIVE = &sHkxR
+var EndpointStatus_INACTIVE = &sf4py
+
+var EndpointStatusReason = &svZhS
+var EndpointStatusReason_INVALID_DEVICE_TOKEN = &sRNCI
+var EndpointStatusReason_INVALID_PINPOINT_ARN = &sDpzu
+
+var ErrorCode = &sqfQd
+var ErrorCode_BadRequest = &smEX4
+var ErrorCode_Conflict = &sLPuM
+var ErrorCode_Forbidden = &sC1GH
+var ErrorCode_NotFound = &sRC3z
+var ErrorCode_PreconditionFailed = &stBIt
+var ErrorCode_ResourceLimitExceeded = &sgsN3
+var ErrorCode_ServiceFailure = &skQwl
+var ErrorCode_AccessDenied = &swWiL
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_Throttled = &sq8Ab
+var ErrorCode_Throttling = &sfbtG
+var ErrorCode_Unauthorized = &ssHkg
+var ErrorCode_Unprocessable = &sYrOI
+var ErrorCode_VoiceConnectorGroupAssociationsExist = &s5QDY
+var ErrorCode_PhoneNumberAssociationsExist = &s9Mqg
+
+var ExpirationCriterion = &svZoR
+var ExpirationCriterion_CREATED_TIMESTAMP = &sd7jX
+
+var _ExpirationDays = &sNMAy
+
+var ExpirationSettings = &sdXGO
+var ExpirationSettings_ExpirationDays = &sG4ZO
+var ExpirationSettings_ExpirationCriterion = &sQAoj
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+
+var Identity = &suNQb
+var Identity_Arn = &scc4j
+var Identity_Name = &sG4aw
+
+var InvokedBy = &srHdR
+var InvokedBy_StandardMessages = &se0Mc
+var InvokedBy_TargetedMessages = &sGjEb
+
+var _LexBotAliasArn = &s8RHv
+
+var LexConfiguration = &saYrl
+var LexConfiguration_RespondsTo = &s3d9C
+var LexConfiguration_InvokedBy = &sKzYn
+var LexConfiguration_LexBotAliasArn = &s8YAe
+var LexConfiguration_LocaleId = &sJBFN
+var LexConfiguration_WelcomeIntent = &slOK2
+
+var _LexIntentName = &sFQSQ
+
+var _MaxResults = &sXYwW
+
+var _Metadata = &sAobr
+
+var _NextToken = &sEW8R
+
+var _NonEmptyResourceName = &sjQUA
+
+var _NonEmptySensitiveString1600 = &sYveo
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Code = &srcDH
+var ResourceLimitExceededException_Message = &sEM4s
+
+var _ResourceName = &sSKtp
+
+var RespondsTo = &sBlff
+var RespondsTo_STANDARD_MESSAGES = &s5GgS
+
+var _RetentionDays = &sie14
+
+var _SensitiveChimeArn = &soMT0
+
+var _SensitiveString1600 = &sEYRV
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+
+var StandardMessages = &sByT9
+var StandardMessages_AUTO = &sQ19z
+var StandardMessages_ALL = &ssEZO
+var StandardMessages_MENTIONS = &sfrBG
+var StandardMessages_NONE = &syk22
+
+var _String = &sLdlk
+
+var _String1600 = &sAt4w
+
+var _String64 = &slL6k
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetedMessages = &sMlQH
+var TargetedMessages_ALL = &szJCa
+var TargetedMessages_NONE = &su5Z4
+
+var ThrottledClientException = &sa63L
+var ThrottledClientException_Code = &saAx9
+var ThrottledClientException_Message = &sUpUB
+
+var _Timestamp = &snIVj
+
+var UnauthorizedClientException = &sQAZw
+var UnauthorizedClientException_Code = &s9xDa
+var UnauthorizedClientException_Message = &sTxLh
+
+var _UserId = &sS4SE
+
+var _UserName = &sc8tB
+
+var CreateAppInstanceAdminRequest = &sbQ3F
+var CreateAppInstanceAdminRequest_AppInstanceAdminArn = &suThn
+var CreateAppInstanceAdminRequest_AppInstanceArn = &sLt8X
+
+var CreateAppInstanceAdminResponse = &s5pwu
+var CreateAppInstanceAdminResponse_AppInstanceAdmin = &sAXaR
+var CreateAppInstanceAdminResponse_AppInstanceArn = &sCy2G
+
+var CreateAppInstanceBotRequest = &sGLos
+var CreateAppInstanceBotRequest_AppInstanceArn = &sXcA4
+var CreateAppInstanceBotRequest_Name = &sOEZq
+var CreateAppInstanceBotRequest_Metadata = &s8w3j
+var CreateAppInstanceBotRequest_ClientRequestToken = &sAAA2
+var CreateAppInstanceBotRequest_Tags = &ssmmF
+var CreateAppInstanceBotRequest_Configuration = &sdGRx
+
+var CreateAppInstanceBotResponse = &st8r8
+var CreateAppInstanceBotResponse_AppInstanceBotArn = &swx9X
+
+var CreateAppInstanceRequest = &sp4bc
+var CreateAppInstanceRequest_Name = &ssDrP
+var CreateAppInstanceRequest_Metadata = &sY8SR
+var CreateAppInstanceRequest_ClientRequestToken = &sxpUt
+var CreateAppInstanceRequest_Tags = &sXH3L
+
+var CreateAppInstanceResponse = &sUv7b
+var CreateAppInstanceResponse_AppInstanceArn = &srP2U
+
+var CreateAppInstanceUserRequest = &sBKQB
+var CreateAppInstanceUserRequest_AppInstanceArn = &soADh
+var CreateAppInstanceUserRequest_AppInstanceUserId = &sCO9D
+var CreateAppInstanceUserRequest_Name = &sEp5v
+var CreateAppInstanceUserRequest_Metadata = &shnNC
+var CreateAppInstanceUserRequest_ClientRequestToken = &svoQx
+var CreateAppInstanceUserRequest_Tags = &s8J1s
+var CreateAppInstanceUserRequest_ExpirationSettings = &sqIEJ
+
+var CreateAppInstanceUserResponse = &sYS1X
+var CreateAppInstanceUserResponse_AppInstanceUserArn = &sJdSs
+
+var DeleteAppInstanceAdminRequest = &sMq2x
+var DeleteAppInstanceAdminRequest_AppInstanceAdminArn = &snnfU
+var DeleteAppInstanceAdminRequest_AppInstanceArn = &sjWLt
+
+var DeleteAppInstanceBotRequest = &sSvql
+var DeleteAppInstanceBotRequest_AppInstanceBotArn = &skb9M
+
+var DeleteAppInstanceRequest = &sP8yv
+var DeleteAppInstanceRequest_AppInstanceArn = &stMaf
+
+var DeleteAppInstanceUserRequest = &siAG2
+var DeleteAppInstanceUserRequest_AppInstanceUserArn = &sGIHz
+
+var DeregisterAppInstanceUserEndpointRequest = &sQ9zj
+var DeregisterAppInstanceUserEndpointRequest_AppInstanceUserArn = &sqMbd
+var DeregisterAppInstanceUserEndpointRequest_EndpointId = &spp6w
+
+var DescribeAppInstanceAdminRequest = &spqpE
+var DescribeAppInstanceAdminRequest_AppInstanceAdminArn = &sWFqf
+var DescribeAppInstanceAdminRequest_AppInstanceArn = &sFqli
+
+var DescribeAppInstanceAdminResponse = &sLSnA
+var DescribeAppInstanceAdminResponse_AppInstanceAdmin = &sTI87
+
+var DescribeAppInstanceBotRequest = &se2CO
+var DescribeAppInstanceBotRequest_AppInstanceBotArn = &sdZQc
+
+var DescribeAppInstanceBotResponse = &sAGnf
+var DescribeAppInstanceBotResponse_AppInstanceBot = &shLa9
+
+var DescribeAppInstanceRequest = &sQY9V
+var DescribeAppInstanceRequest_AppInstanceArn = &sqBiZ
+
+var DescribeAppInstanceResponse = &sjrYu
+var DescribeAppInstanceResponse_AppInstance = &sGgop
+
+var DescribeAppInstanceUserEndpointRequest = &si98S
+var DescribeAppInstanceUserEndpointRequest_AppInstanceUserArn = &sLs6u
+var DescribeAppInstanceUserEndpointRequest_EndpointId = &s0tm6
+
+var DescribeAppInstanceUserEndpointResponse = &sDtAC
+var DescribeAppInstanceUserEndpointResponse_AppInstanceUserEndpoint = &soWNu
+
+var DescribeAppInstanceUserRequest = &spni4
+var DescribeAppInstanceUserRequest_AppInstanceUserArn = &s5fJR
+
+var DescribeAppInstanceUserResponse = &sQ0XK
+var DescribeAppInstanceUserResponse_AppInstanceUser = &stdIV
+
+var GetAppInstanceRetentionSettingsRequest = &sXlm0
+var GetAppInstanceRetentionSettingsRequest_AppInstanceArn = &sNdEa
+
+var GetAppInstanceRetentionSettingsResponse = &sJdwR
+var GetAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings = &sGidN
+var GetAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp = &sgV9w
+
+var ListAppInstanceAdminsRequest = &swRxa
+var ListAppInstanceAdminsRequest_AppInstanceArn = &sOpVm
+var ListAppInstanceAdminsRequest_MaxResults = &sytsa
+var ListAppInstanceAdminsRequest_NextToken = &s7uel
+
+var ListAppInstanceAdminsResponse = &sczuR
+var ListAppInstanceAdminsResponse_AppInstanceArn = &su9Qz
+var ListAppInstanceAdminsResponse_AppInstanceAdmins = &stort
+var ListAppInstanceAdminsResponse_NextToken = &sREBi
+
+var ListAppInstanceBotsRequest = &saMiu
+var ListAppInstanceBotsRequest_AppInstanceArn = &sWb1V
+var ListAppInstanceBotsRequest_MaxResults = &sjKJi
+var ListAppInstanceBotsRequest_NextToken = &sXsjO
+
+var ListAppInstanceBotsResponse = &siSLv
+var ListAppInstanceBotsResponse_AppInstanceArn = &sqBzK
+var ListAppInstanceBotsResponse_AppInstanceBots = &sqLyx
+var ListAppInstanceBotsResponse_NextToken = &sSPNj
+
+var ListAppInstancesRequest = &sVnOi
+var ListAppInstancesRequest_MaxResults = &sDDOb
+var ListAppInstancesRequest_NextToken = &sqk50
+
+var ListAppInstancesResponse = &saoMp
+var ListAppInstancesResponse_AppInstances = &sjRy9
+var ListAppInstancesResponse_NextToken = &sOOvZ
+
+var ListAppInstanceUserEndpointsRequest = &sgSLg
+var ListAppInstanceUserEndpointsRequest_AppInstanceUserArn = &stKIW
+var ListAppInstanceUserEndpointsRequest_MaxResults = &s8zK2
+var ListAppInstanceUserEndpointsRequest_NextToken = &suTMN
+
+var ListAppInstanceUserEndpointsResponse = &sjB6s
+var ListAppInstanceUserEndpointsResponse_AppInstanceUserEndpoints = &s7K02
+var ListAppInstanceUserEndpointsResponse_NextToken = &si4Nu
+
+var ListAppInstanceUsersRequest = &sRwZS
+var ListAppInstanceUsersRequest_AppInstanceArn = &sVF4o
+var ListAppInstanceUsersRequest_MaxResults = &s88Wc
+var ListAppInstanceUsersRequest_NextToken = &sioFX
+
+var ListAppInstanceUsersResponse = &sgttI
+var ListAppInstanceUsersResponse_AppInstanceArn = &swgno
+var ListAppInstanceUsersResponse_AppInstanceUsers = &st6DD
+var ListAppInstanceUsersResponse_NextToken = &soluv
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutAppInstanceRetentionSettingsRequest = &smxEB
+var PutAppInstanceRetentionSettingsRequest_AppInstanceArn = &svSF2
+var PutAppInstanceRetentionSettingsRequest_AppInstanceRetentionSettings = &sgwTA
+
+var PutAppInstanceRetentionSettingsResponse = &soOAW
+var PutAppInstanceRetentionSettingsResponse_AppInstanceRetentionSettings = &skz3T
+var PutAppInstanceRetentionSettingsResponse_InitiateDeletionTimestamp = &s7ZnO
+
+var PutAppInstanceUserExpirationSettingsRequest = &sszmT
+var PutAppInstanceUserExpirationSettingsRequest_AppInstanceUserArn = &sjPAS
+var PutAppInstanceUserExpirationSettingsRequest_ExpirationSettings = &sOSAv
+
+var PutAppInstanceUserExpirationSettingsResponse = &sDfZJ
+var PutAppInstanceUserExpirationSettingsResponse_AppInstanceUserArn = &sFsaX
+var PutAppInstanceUserExpirationSettingsResponse_ExpirationSettings = &sFobG
+
+var RegisterAppInstanceUserEndpointRequest = &sycRT
+var RegisterAppInstanceUserEndpointRequest_AppInstanceUserArn = &s2ehM
+var RegisterAppInstanceUserEndpointRequest_Name = &srnaP
+var RegisterAppInstanceUserEndpointRequest_Type = &sT4A1
+var RegisterAppInstanceUserEndpointRequest_ResourceArn = &s0Jvh
+var RegisterAppInstanceUserEndpointRequest_EndpointAttributes = &sDbB6
+var RegisterAppInstanceUserEndpointRequest_ClientRequestToken = &sfv5k
+var RegisterAppInstanceUserEndpointRequest_AllowMessages = &s31gH
+
+var RegisterAppInstanceUserEndpointResponse = &sGu6l
+var RegisterAppInstanceUserEndpointResponse_AppInstanceUserArn = &slU7E
+var RegisterAppInstanceUserEndpointResponse_EndpointId = &sTvvR
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAppInstanceBotRequest = &sjGTa
+var UpdateAppInstanceBotRequest_AppInstanceBotArn = &swsTu
+var UpdateAppInstanceBotRequest_Name = &s4Gk2
+var UpdateAppInstanceBotRequest_Metadata = &sErL5
+var UpdateAppInstanceBotRequest_Configuration = &sEvHr
+
+var UpdateAppInstanceBotResponse = &shMgg
+var UpdateAppInstanceBotResponse_AppInstanceBotArn = &smbRe
+
+var UpdateAppInstanceRequest = &sK2sl
+var UpdateAppInstanceRequest_AppInstanceArn = &s2lBZ
+var UpdateAppInstanceRequest_Name = &saet4
+var UpdateAppInstanceRequest_Metadata = &sbios
+
+var UpdateAppInstanceResponse = &sPvYz
+var UpdateAppInstanceResponse_AppInstanceArn = &sNt0N
+
+var UpdateAppInstanceUserEndpointRequest = &s4pVC
+var UpdateAppInstanceUserEndpointRequest_AppInstanceUserArn = &s12vh
+var UpdateAppInstanceUserEndpointRequest_EndpointId = &sQrCb
+var UpdateAppInstanceUserEndpointRequest_Name = &sTo1R
+var UpdateAppInstanceUserEndpointRequest_AllowMessages = &sNSMX
+
+var UpdateAppInstanceUserEndpointResponse = &sXaDd
+var UpdateAppInstanceUserEndpointResponse_AppInstanceUserArn = &sEgXI
+var UpdateAppInstanceUserEndpointResponse_EndpointId = &sq8Oo
+
+var UpdateAppInstanceUserRequest = &spPfO
+var UpdateAppInstanceUserRequest_AppInstanceUserArn = &stTlG
+var UpdateAppInstanceUserRequest_Name = &ssLDc
+var UpdateAppInstanceUserRequest_Metadata = &si5I4
+
+var UpdateAppInstanceUserResponse = &ssekA
+var UpdateAppInstanceUserResponse_AppInstanceUserArn = &s41n9
+
+var ChimeIdentityService = &smithy.ServiceSchema{Schema: &soFHu, Version: "2021-04-20"}

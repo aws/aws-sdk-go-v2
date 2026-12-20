@@ -12,6 +12,11 @@ import (
 	"time"
 )
 
+// Application-level recommendations are a new recommendation format currently in
+// beta. We are actively seeking customer feedback to improve their quality and
+// relevance. As with any AI-generated content, please thoroughly review each
+// recommendation before taking any action based on it.
+//
 // Retrieves detailed information about a specific optimization recommendation,
 // including its impact analysis, content, and implementation guidance.
 func (c *Client) GetAgentRecommendation(ctx context.Context, params *GetAgentRecommendationInput, optFns ...func(*Options)) (*GetAgentRecommendationOutput, error) {
@@ -103,7 +108,8 @@ type GetAgentRecommendationOutput struct {
 	// This member is required.
 	Insights []types.Insight
 
-	// The Well-Architected Tool Framework pillar that the recommendation addresses.
+	// The Amazon Web Services Well-Architected Framework pillar that the
+	// recommendation addresses.
 	//
 	// This member is required.
 	Pillar types.Pillar
@@ -165,7 +171,7 @@ type GetAgentRecommendationOutput struct {
 	// Cross-pillar benefits of acting on the recommendation.
 	CrossPillarBenefits []types.CrossPillarBenefit
 
-	// The identifier of the generation process that produced this recommendation.
+	// The identifier of the generation that produced this recommendation.
 	GenerationId *string
 
 	// Goals that this recommendation targets.
@@ -210,16 +216,24 @@ func (v *GetAgentRecommendationOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetAgentRecommendationOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.GetAgentRecommendationResponse_applications, v.Applications)
-	serializeStringList(s, schemas.GetAgentRecommendationResponse_awsServices, v.AwsServices)
-	serializeStringList(s, schemas.GetAgentRecommendationResponse_businessUnits, v.BusinessUnits)
+	if v.Applications != nil {
+		serializeStringList(s, schemas.GetAgentRecommendationResponse_applications, v.Applications)
+	}
+	if v.AwsServices != nil {
+		serializeStringList(s, schemas.GetAgentRecommendationResponse_awsServices, v.AwsServices)
+	}
+	if v.BusinessUnits != nil {
+		serializeStringList(s, schemas.GetAgentRecommendationResponse_businessUnits, v.BusinessUnits)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.GetAgentRecommendationResponse_createdAt, *v.CreatedAt)
 	}
 	if v.CreatedBy != nil {
 		s.WriteString(schemas.GetAgentRecommendationResponse_createdBy, *v.CreatedBy)
 	}
-	serializeCrossPillarBenefits(s, schemas.GetAgentRecommendationResponse_crossPillarBenefits, v.CrossPillarBenefits)
+	if v.CrossPillarBenefits != nil {
+		serializeCrossPillarBenefits(s, schemas.GetAgentRecommendationResponse_crossPillarBenefits, v.CrossPillarBenefits)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GetAgentRecommendationResponse_description, *v.Description)
 	}
@@ -229,13 +243,21 @@ func (v *GetAgentRecommendationOutput) SerializeMembers(s smithy.ShapeSerializer
 	if v.GenerationId != nil {
 		s.WriteString(schemas.GetAgentRecommendationResponse_generationId, *v.GenerationId)
 	}
-	serializeRecommendationGoals(s, schemas.GetAgentRecommendationResponse_goals, v.Goals)
-	serializeHighlights(s, schemas.GetAgentRecommendationResponse_highlights, v.Highlights)
+	if v.Goals != nil {
+		serializeRecommendationGoals(s, schemas.GetAgentRecommendationResponse_goals, v.Goals)
+	}
+	if v.Highlights != nil {
+		serializeHighlights(s, schemas.GetAgentRecommendationResponse_highlights, v.Highlights)
+	}
 	if v.Impact != "" {
 		s.WriteString(schemas.GetAgentRecommendationResponse_impact, string(v.Impact))
 	}
-	serializeImpactDetails(s, schemas.GetAgentRecommendationResponse_impactDetails, v.ImpactDetails)
-	serializeInsightList(s, schemas.GetAgentRecommendationResponse_insights, v.Insights)
+	if v.ImpactDetails != nil {
+		serializeImpactDetails(s, schemas.GetAgentRecommendationResponse_impactDetails, v.ImpactDetails)
+	}
+	if v.Insights != nil {
+		serializeInsightList(s, schemas.GetAgentRecommendationResponse_insights, v.Insights)
+	}
 	if v.LastModifiedAt != nil {
 		s.WriteTime(schemas.GetAgentRecommendationResponse_lastModifiedAt, *v.LastModifiedAt)
 	}
@@ -262,24 +284,32 @@ func (v *GetAgentRecommendationOutput) SerializeMembers(s smithy.ShapeSerializer
 		v.RemediationSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAgentRecommendationRemediations(s, schemas.GetAgentRecommendationResponse_remediations, v.Remediations)
+	if v.Remediations != nil {
+		serializeAgentRecommendationRemediations(s, schemas.GetAgentRecommendationResponse_remediations, v.Remediations)
+	}
 	if v.Roi != nil {
 		s.WriteStruct(schemas.GetAgentRecommendationResponse_roi)
 		v.Roi.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRecommendationSourceList(s, schemas.GetAgentRecommendationResponse_sources, v.Sources)
+	if v.Sources != nil {
+		serializeRecommendationSourceList(s, schemas.GetAgentRecommendationResponse_sources, v.Sources)
+	}
 	if v.State != "" {
 		s.WriteString(schemas.GetAgentRecommendationResponse_state, string(v.State))
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetAgentRecommendationResponse_status, string(v.Status))
 	}
-	serializeTags(s, schemas.GetAgentRecommendationResponse_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.GetAgentRecommendationResponse_tags, v.Tags)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.GetAgentRecommendationResponse_title, *v.Title)
 	}
-	serializeTradeOffs(s, schemas.GetAgentRecommendationResponse_tradeOffs, v.TradeOffs)
+	if v.TradeOffs != nil {
+		serializeTradeOffs(s, schemas.GetAgentRecommendationResponse_tradeOffs, v.TradeOffs)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.GetAgentRecommendationResponse_type, string(v.Type))
 	}

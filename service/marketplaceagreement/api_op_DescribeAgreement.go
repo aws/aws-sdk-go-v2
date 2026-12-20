@@ -64,7 +64,8 @@ type DescribeAgreementOutput struct {
 	// The unique identifier of the agreement.
 	AgreementId *string
 
-	// The type of agreement. Values are PurchaseAgreement or VendorInsightsAgreement .
+	// The type of agreement. Values are PurchaseAgreement or
+	// PrincipalPurchaseAgreement .
 	AgreementType *string
 
 	// The date and time when the agreement ends. The field is null for pay-as-you-go
@@ -82,6 +83,10 @@ type DescribeAgreementOutput struct {
 
 	// The estimated cost of the agreement.
 	EstimatedCharges *types.EstimatedCharges
+
+	// The free trial details of the agreement. This field is present only when the
+	// agreement includes a free trial.
+	FreeTrialSummary *types.FreeTrialSummary
 
 	// The unique identifier of the very first agreement in a chain of related
 	// agreements, such as renewals or replacements. It stays the same across all
@@ -159,6 +164,11 @@ func (v *DescribeAgreementOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.EstimatedCharges.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.FreeTrialSummary != nil {
+		s.WriteStruct(schemas.DescribeAgreementOutput_freeTrialSummary)
+		v.FreeTrialSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.InitialAgreementId != nil {
 		s.WriteString(schemas.DescribeAgreementOutput_initialAgreementId, *v.InitialAgreementId)
 	}
@@ -203,6 +213,9 @@ func (v *DescribeAgreementOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.DescribeAgreementOutput_estimatedCharges:
 			v.EstimatedCharges = &types.EstimatedCharges{}
 			return v.EstimatedCharges.Deserialize(d)
+		case schemas.DescribeAgreementOutput_freeTrialSummary:
+			v.FreeTrialSummary = &types.FreeTrialSummary{}
+			return v.FreeTrialSummary.Deserialize(d)
 		case schemas.DescribeAgreementOutput_initialAgreementId:
 			v.InitialAgreementId = new(string)
 			return d.ReadString(schemas.DescribeAgreementOutput_initialAgreementId, v.InitialAgreementId)
@@ -241,6 +254,9 @@ func (c *Client) addOperationDescribeAgreementMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

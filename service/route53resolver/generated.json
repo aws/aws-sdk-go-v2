@@ -52,6 +52,7 @@
         "api_op_ListFirewallConfigs.go",
         "api_op_ListFirewallDomainLists.go",
         "api_op_ListFirewallDomains.go",
+        "api_op_ListFirewallRuleDomains.go",
         "api_op_ListFirewallRuleGroupAssociations.go",
         "api_op_ListFirewallRuleGroups.go",
         "api_op_ListFirewallRuleTypes.go",
@@ -103,7 +104,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/route53resolver",
     "unstable": false
 }

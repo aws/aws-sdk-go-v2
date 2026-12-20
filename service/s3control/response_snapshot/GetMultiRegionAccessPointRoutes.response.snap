@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetMultiRegionAccessPointRoutesResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Mrap>__Mrap__</Mrap><Routes><Route><Bucket>__Bucket__</Bucket><Region>__Region__</Region><TrafficDialPercentage>1</TrafficDialPercentage></Route><Route><Bucket>__Bucket__</Bucket><Region>__Region__</Region><TrafficDialPercentage>1</TrafficDialPercentage></Route></Routes></GetMultiRegionAccessPointRoutesResult>

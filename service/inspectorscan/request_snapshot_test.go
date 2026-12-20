@@ -14,6 +14,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/inspectorscan/types"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/middleware"
+	"github.com/aws/smithy-go/ptr"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 	"io"
 	"io/fs"
@@ -207,8 +208,11 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 }
 func TestCheckRequestSnapshot_ScanSbom(t *testing.T) {
 	input := &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -234,8 +238,11 @@ func TestCheckRequestSnapshot_ScanSbom(t *testing.T) {
 }
 func TestUpdateRequestSnapshot_ScanSbom(t *testing.T) {
 	input := &ScanSbomInput{
-		Sbom:         document.NewLazyDocument("__Document__"),
-		OutputFormat: types.OutputFormat("CYCLONE_DX_1_5"),
+		Sbom:                document.NewLazyDocument("__Document__"),
+		OutputFormat:        types.OutputFormat("CYCLONE_DX_1_5"),
+		Truncated:           ptr.Bool(true),
+		ScanDuplicates:      ptr.Bool(true),
+		UseVendorAdvisories: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""

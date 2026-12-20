@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -40,6 +42,18 @@ type GetQueryLoggingConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetQueryLoggingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetQueryLoggingConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetQueryLoggingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetQueryLoggingConfigRequest_Id, *v.Id)
+	}
+}
+
 type GetQueryLoggingConfigOutput struct {
 
 	// A complex type that contains information about the query logging configuration
@@ -56,13 +70,34 @@ type GetQueryLoggingConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetQueryLoggingConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetQueryLoggingConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetQueryLoggingConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueryLoggingConfig != nil {
+		s.WriteStruct(schemas.GetQueryLoggingConfigResponse_QueryLoggingConfig)
+		v.QueryLoggingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetQueryLoggingConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetQueryLoggingConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetQueryLoggingConfigResponse_QueryLoggingConfig:
+			v.QueryLoggingConfig = &types.QueryLoggingConfig{}
+			return v.QueryLoggingConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetQueryLoggingConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetQueryLoggingConfig, schemas.GetQueryLoggingConfigRequest, schemas.GetQueryLoggingConfigResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetQueryLoggingConfig, schemas.GetQueryLoggingConfigRequest, schemas.GetQueryLoggingConfigResponse), output: &GetQueryLoggingConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

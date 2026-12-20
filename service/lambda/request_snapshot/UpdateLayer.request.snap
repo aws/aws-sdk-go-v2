@@ -1,0 +1,5 @@
+PUT /2018-10-31/layers/__LayerName__
+
+Content-Type: application/json
+
+{"Description":"__Description__"}

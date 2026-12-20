@@ -111,7 +111,9 @@ func (v *AccountMetaData) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Address.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAddressRoleMap(s, schemas.AccountMetaData_addressRoleMap, v.AddressRoleMap)
+	if v.AddressRoleMap != nil {
+		serializeAddressRoleMap(s, schemas.AccountMetaData_addressRoleMap, v.AddressRoleMap)
+	}
 	if v.AddressType != "" {
 		s.WriteString(schemas.AccountMetaData_addressType, string(v.AddressType))
 	}
@@ -178,6 +180,10 @@ type AdditionalInfoRequest struct {
 	//  Additional tax information to specify for a TRN in Georgia.
 	GeorgiaAdditionalInfo *GeorgiaAdditionalInfo
 
+	// Additional tax information to specify for a Tax Registration Number (TRN) in
+	// Germany.
+	GermanyAdditionalInfo *GermanyAdditionalInfo
+
 	// Additional tax information to specify for a TRN in Greece.
 	GreeceAdditionalInfo *GreeceAdditionalInfo
 
@@ -196,8 +202,20 @@ type AdditionalInfoRequest struct {
 	//  Additional tax information to specify for a TRN in Malaysia.
 	MalaysiaAdditionalInfo *MalaysiaAdditionalInfo
 
+	// Additional tax information to specify for a Tax Registration Number (TRN) in
+	// Mexico.
+	MexicoAdditionalInfo *MexicoAdditionalInfo
+
 	// Additional tax information to specify for a TRN in Monaco.
 	MonacoAdditionalInfo *MonacoAdditionalInfo
+
+	// Additional tax information to specify for a Tax Registration Number (TRN) in
+	// New Zealand.
+	NewZealandAdditionalInfo *NewZealandAdditionalInfo
+
+	// Additional tax information to specify for a Tax Registration Number (TRN) in
+	// Norway.
+	NorwayAdditionalInfo *NorwayAdditionalInfo
 
 	// Additional tax information to specify for a TRN in the Philippines.
 	PhilippinesAdditionalInfo *PhilippinesAdditionalInfo
@@ -222,6 +240,10 @@ type AdditionalInfoRequest struct {
 
 	//  Additional tax information associated with your TRN in Ukraine.
 	UkraineAdditionalInfo *UkraineAdditionalInfo
+
+	// Additional tax information to specify for a Tax Registration Number (TRN) in
+	// the United Arab Emirates.
+	UnitedArabEmiratesAdditionalInfo *UnitedArabEmiratesAdditionalInfo
 
 	//  Additional tax information to specify for a TRN in Uzbekistan.
 	UzbekistanAdditionalInfo *UzbekistanAdditionalInfo
@@ -274,6 +296,11 @@ func (v *AdditionalInfoRequest) SerializeMembers(s smithy.ShapeSerializer) {
 		v.GeorgiaAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.GermanyAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoRequest_germanyAdditionalInfo)
+		v.GermanyAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.GreeceAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoRequest_greeceAdditionalInfo)
 		v.GreeceAdditionalInfo.SerializeMembers(s)
@@ -304,9 +331,24 @@ func (v *AdditionalInfoRequest) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MalaysiaAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MexicoAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoRequest_mexicoAdditionalInfo)
+		v.MexicoAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.MonacoAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoRequest_monacoAdditionalInfo)
 		v.MonacoAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NewZealandAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoRequest_newZealandAdditionalInfo)
+		v.NewZealandAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NorwayAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoRequest_norwayAdditionalInfo)
+		v.NorwayAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.PhilippinesAdditionalInfo != nil {
@@ -349,6 +391,11 @@ func (v *AdditionalInfoRequest) SerializeMembers(s smithy.ShapeSerializer) {
 		v.UkraineAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.UnitedArabEmiratesAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoRequest_unitedArabEmiratesAdditionalInfo)
+		v.UnitedArabEmiratesAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.UzbekistanAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoRequest_uzbekistanAdditionalInfo)
 		v.UzbekistanAdditionalInfo.SerializeMembers(s)
@@ -384,6 +431,9 @@ func (v *AdditionalInfoRequest) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoRequest_georgiaAdditionalInfo:
 			v.GeorgiaAdditionalInfo = &GeorgiaAdditionalInfo{}
 			return v.GeorgiaAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoRequest_germanyAdditionalInfo:
+			v.GermanyAdditionalInfo = &GermanyAdditionalInfo{}
+			return v.GermanyAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoRequest_greeceAdditionalInfo:
 			v.GreeceAdditionalInfo = &GreeceAdditionalInfo{}
 			return v.GreeceAdditionalInfo.Deserialize(d)
@@ -402,9 +452,18 @@ func (v *AdditionalInfoRequest) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoRequest_malaysiaAdditionalInfo:
 			v.MalaysiaAdditionalInfo = &MalaysiaAdditionalInfo{}
 			return v.MalaysiaAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoRequest_mexicoAdditionalInfo:
+			v.MexicoAdditionalInfo = &MexicoAdditionalInfo{}
+			return v.MexicoAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoRequest_monacoAdditionalInfo:
 			v.MonacoAdditionalInfo = &MonacoAdditionalInfo{}
 			return v.MonacoAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoRequest_newZealandAdditionalInfo:
+			v.NewZealandAdditionalInfo = &NewZealandAdditionalInfo{}
+			return v.NewZealandAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoRequest_norwayAdditionalInfo:
+			v.NorwayAdditionalInfo = &NorwayAdditionalInfo{}
+			return v.NorwayAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoRequest_philippinesAdditionalInfo:
 			v.PhilippinesAdditionalInfo = &PhilippinesAdditionalInfo{}
 			return v.PhilippinesAdditionalInfo.Deserialize(d)
@@ -429,6 +488,9 @@ func (v *AdditionalInfoRequest) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoRequest_ukraineAdditionalInfo:
 			v.UkraineAdditionalInfo = &UkraineAdditionalInfo{}
 			return v.UkraineAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoRequest_unitedArabEmiratesAdditionalInfo:
+			v.UnitedArabEmiratesAdditionalInfo = &UnitedArabEmiratesAdditionalInfo{}
+			return v.UnitedArabEmiratesAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoRequest_uzbekistanAdditionalInfo:
 			v.UzbekistanAdditionalInfo = &UzbekistanAdditionalInfo{}
 			return v.UzbekistanAdditionalInfo.Deserialize(d)
@@ -460,6 +522,10 @@ type AdditionalInfoResponse struct {
 	//  Additional tax information associated with your TRN in Chile.
 	ChileAdditionalInfo *ChileAdditionalInfo
 
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in Colombia.
+	ColombiaAdditionalInfo *ColombiaAdditionalInfo
+
 	// Additional tax information to specify for a TRN in Egypt.
 	EgyptAdditionalInfo *EgyptAdditionalInfo
 
@@ -471,6 +537,10 @@ type AdditionalInfoResponse struct {
 
 	//  Additional tax information associated with your TRN in Georgia.
 	GeorgiaAdditionalInfo *GeorgiaAdditionalInfo
+
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in Germany.
+	GermanyAdditionalInfo *GermanyAdditionalInfo
 
 	// Additional tax information to specify for a TRN in Greece.
 	GreeceAdditionalInfo *GreeceAdditionalInfo
@@ -493,8 +563,20 @@ type AdditionalInfoResponse struct {
 	//  Additional tax information associated with your TRN in Malaysia.
 	MalaysiaAdditionalInfo *MalaysiaAdditionalInfo
 
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in Mexico.
+	MexicoAdditionalInfo *MexicoAdditionalInfo
+
 	// Additional tax information associated with your TRN in Monaco.
 	MonacoAdditionalInfo *MonacoAdditionalInfo
+
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in New Zealand.
+	NewZealandAdditionalInfo *NewZealandAdditionalInfo
+
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in Norway.
+	NorwayAdditionalInfo *NorwayAdditionalInfo
 
 	// Additional tax information associated with your TRN in the Philippines.
 	PhilippinesAdditionalInfo *PhilippinesAdditionalInfo
@@ -519,6 +601,10 @@ type AdditionalInfoResponse struct {
 
 	//  Additional tax information associated with your TRN in Ukraine.
 	UkraineAdditionalInfo *UkraineAdditionalInfo
+
+	// Additional tax information associated with your Tax Registration Number (TRN)
+	// in the United Arab Emirates.
+	UnitedArabEmiratesAdditionalInfo *UnitedArabEmiratesAdditionalInfo
 
 	//  Additional tax information associated with your TRN in Uzbekistan.
 	UzbekistanAdditionalInfo *UzbekistanAdditionalInfo
@@ -556,6 +642,11 @@ func (v *AdditionalInfoResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ChileAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ColombiaAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_colombiaAdditionalInfo)
+		v.ColombiaAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.EgyptAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoResponse_egyptAdditionalInfo)
 		v.EgyptAdditionalInfo.SerializeMembers(s)
@@ -574,6 +665,11 @@ func (v *AdditionalInfoResponse) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GeorgiaAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoResponse_georgiaAdditionalInfo)
 		v.GeorgiaAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GermanyAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_germanyAdditionalInfo)
+		v.GermanyAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.GreeceAdditionalInfo != nil {
@@ -611,9 +707,24 @@ func (v *AdditionalInfoResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MalaysiaAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MexicoAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_mexicoAdditionalInfo)
+		v.MexicoAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.MonacoAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoResponse_monacoAdditionalInfo)
 		v.MonacoAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NewZealandAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_newZealandAdditionalInfo)
+		v.NewZealandAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NorwayAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_norwayAdditionalInfo)
+		v.NorwayAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.PhilippinesAdditionalInfo != nil {
@@ -656,6 +767,11 @@ func (v *AdditionalInfoResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.UkraineAdditionalInfo.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.UnitedArabEmiratesAdditionalInfo != nil {
+		s.WriteStruct(schemas.AdditionalInfoResponse_unitedArabEmiratesAdditionalInfo)
+		v.UnitedArabEmiratesAdditionalInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.UzbekistanAdditionalInfo != nil {
 		s.WriteStruct(schemas.AdditionalInfoResponse_uzbekistanAdditionalInfo)
 		v.UzbekistanAdditionalInfo.SerializeMembers(s)
@@ -682,6 +798,9 @@ func (v *AdditionalInfoResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoResponse_chileAdditionalInfo:
 			v.ChileAdditionalInfo = &ChileAdditionalInfo{}
 			return v.ChileAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_colombiaAdditionalInfo:
+			v.ColombiaAdditionalInfo = &ColombiaAdditionalInfo{}
+			return v.ColombiaAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoResponse_egyptAdditionalInfo:
 			v.EgyptAdditionalInfo = &EgyptAdditionalInfo{}
 			return v.EgyptAdditionalInfo.Deserialize(d)
@@ -694,6 +813,9 @@ func (v *AdditionalInfoResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoResponse_georgiaAdditionalInfo:
 			v.GeorgiaAdditionalInfo = &GeorgiaAdditionalInfo{}
 			return v.GeorgiaAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_germanyAdditionalInfo:
+			v.GermanyAdditionalInfo = &GermanyAdditionalInfo{}
+			return v.GermanyAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoResponse_greeceAdditionalInfo:
 			v.GreeceAdditionalInfo = &GreeceAdditionalInfo{}
 			return v.GreeceAdditionalInfo.Deserialize(d)
@@ -715,9 +837,18 @@ func (v *AdditionalInfoResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoResponse_malaysiaAdditionalInfo:
 			v.MalaysiaAdditionalInfo = &MalaysiaAdditionalInfo{}
 			return v.MalaysiaAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_mexicoAdditionalInfo:
+			v.MexicoAdditionalInfo = &MexicoAdditionalInfo{}
+			return v.MexicoAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoResponse_monacoAdditionalInfo:
 			v.MonacoAdditionalInfo = &MonacoAdditionalInfo{}
 			return v.MonacoAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_newZealandAdditionalInfo:
+			v.NewZealandAdditionalInfo = &NewZealandAdditionalInfo{}
+			return v.NewZealandAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_norwayAdditionalInfo:
+			v.NorwayAdditionalInfo = &NorwayAdditionalInfo{}
+			return v.NorwayAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoResponse_philippinesAdditionalInfo:
 			v.PhilippinesAdditionalInfo = &PhilippinesAdditionalInfo{}
 			return v.PhilippinesAdditionalInfo.Deserialize(d)
@@ -742,6 +873,9 @@ func (v *AdditionalInfoResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AdditionalInfoResponse_ukraineAdditionalInfo:
 			v.UkraineAdditionalInfo = &UkraineAdditionalInfo{}
 			return v.UkraineAdditionalInfo.Deserialize(d)
+		case schemas.AdditionalInfoResponse_unitedArabEmiratesAdditionalInfo:
+			v.UnitedArabEmiratesAdditionalInfo = &UnitedArabEmiratesAdditionalInfo{}
+			return v.UnitedArabEmiratesAdditionalInfo.Deserialize(d)
 		case schemas.AdditionalInfoResponse_uzbekistanAdditionalInfo:
 			v.UzbekistanAdditionalInfo = &UzbekistanAdditionalInfo{}
 			return v.UzbekistanAdditionalInfo.Deserialize(d)
@@ -1231,6 +1365,58 @@ func (v *ChileAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in Colombia, derived from your Registro Único Tributario (RUT)
+// document.
+type ColombiaAdditionalInfo struct {
+
+	// The issue date of the RUT document from Box 61, in YYYY-MM-DD format.
+	IssueDate *string
+
+	// The DIAN fiscal responsibility codes from Box 53 of the RUT document (for
+	// example, 48 for value-added tax (VAT) responsibility).
+	ResponsibilityCodes []string
+
+	// The taxpayer category from Box 24 of the RUT document ( 1 for a legal entity, 2
+	// for a natural person).
+	TaxpayerTypeCode *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ColombiaAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ColombiaAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ColombiaAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IssueDate != nil {
+		s.WriteString(schemas.ColombiaAdditionalInfo_issueDate, *v.IssueDate)
+	}
+	if v.ResponsibilityCodes != nil {
+		serializeColombiaResponsabilidadesList(s, schemas.ColombiaAdditionalInfo_responsibilityCodes, v.ResponsibilityCodes)
+	}
+	if v.TaxpayerTypeCode != nil {
+		s.WriteString(schemas.ColombiaAdditionalInfo_taxpayerTypeCode, *v.TaxpayerTypeCode)
+	}
+}
+func (v *ColombiaAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ColombiaAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ColombiaAdditionalInfo_issueDate:
+			v.IssueDate = new(string)
+			return d.ReadString(schemas.ColombiaAdditionalInfo_issueDate, v.IssueDate)
+		case schemas.ColombiaAdditionalInfo_responsibilityCodes:
+			return deserializeColombiaResponsabilidadesList(d, schemas.ColombiaAdditionalInfo_responsibilityCodes, &v.ResponsibilityCodes)
+		case schemas.ColombiaAdditionalInfo_taxpayerTypeCode:
+			v.TaxpayerTypeCode = new(string)
+			return d.ReadString(schemas.ColombiaAdditionalInfo_taxpayerTypeCode, v.TaxpayerTypeCode)
+		}
+		return nil
+	})
+}
+
 // The location of the Amazon S3 bucket that you specify to download your tax
 // documents to.
 type DestinationS3Location struct {
@@ -1468,6 +1654,49 @@ func (v *GeorgiaAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.PersonType = PersonType(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in Germany, such as the economic identification number and
+// Steuernummer.
+type GermanyAdditionalInfo struct {
+
+	// The economic identification number (Wirtschafts-Identifikationsnummer, or
+	// W-IdNr) in Germany.
+	EconomicIdentificationNumber *string
+
+	// The Steuernummer (tax number issued by the local tax office) in Germany.
+	Steuernummer *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GermanyAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GermanyAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GermanyAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EconomicIdentificationNumber != nil {
+		s.WriteString(schemas.GermanyAdditionalInfo_economicIdentificationNumber, *v.EconomicIdentificationNumber)
+	}
+	if v.Steuernummer != nil {
+		s.WriteString(schemas.GermanyAdditionalInfo_steuernummer, *v.Steuernummer)
+	}
+}
+func (v *GermanyAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GermanyAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GermanyAdditionalInfo_economicIdentificationNumber:
+			v.EconomicIdentificationNumber = new(string)
+			return d.ReadString(schemas.GermanyAdditionalInfo_economicIdentificationNumber, v.EconomicIdentificationNumber)
+		case schemas.GermanyAdditionalInfo_steuernummer:
+			v.Steuernummer = new(string)
+			return d.ReadString(schemas.GermanyAdditionalInfo_steuernummer, v.Steuernummer)
 		}
 		return nil
 	})
@@ -1857,7 +2086,9 @@ func (v *MalaysiaAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BusinessRegistrationNumber != nil {
 		s.WriteString(schemas.MalaysiaAdditionalInfo_businessRegistrationNumber, *v.BusinessRegistrationNumber)
 	}
-	serializeMalaysiaServiceTaxCodesList(s, schemas.MalaysiaAdditionalInfo_serviceTaxCodes, v.ServiceTaxCodes)
+	if v.ServiceTaxCodes != nil {
+		serializeMalaysiaServiceTaxCodesList(s, schemas.MalaysiaAdditionalInfo_serviceTaxCodes, v.ServiceTaxCodes)
+	}
 	if v.TaxInformationNumber != nil {
 		s.WriteString(schemas.MalaysiaAdditionalInfo_taxInformationNumber, *v.TaxInformationNumber)
 	}
@@ -1873,6 +2104,58 @@ func (v *MalaysiaAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MalaysiaAdditionalInfo_taxInformationNumber:
 			v.TaxInformationNumber = new(string)
 			return d.ReadString(schemas.MalaysiaAdditionalInfo_taxInformationNumber, v.TaxInformationNumber)
+		}
+		return nil
+	})
+}
+
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in Mexico, such as the SAT tax regime and CFDI usage code.
+type MexicoAdditionalInfo struct {
+
+	// The SAT CFDI usage code that identifies the purpose of the invoice in Mexico
+	// (for example, G01 for goods acquisition, S01 for no tax effects).
+	CfdiUsageCode *string
+
+	// The SAT-assigned tax regime code for your business in Mexico. Must be a 3-digit
+	// number (for example, 601 for General de Ley Personas Morales).
+	TaxRegime *string
+
+	// The full name of the SAT tax regime associated with your business in Mexico.
+	TaxRegimeFullName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MexicoAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MexicoAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MexicoAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CfdiUsageCode != nil {
+		s.WriteString(schemas.MexicoAdditionalInfo_cfdiUsageCode, *v.CfdiUsageCode)
+	}
+	if v.TaxRegime != nil {
+		s.WriteString(schemas.MexicoAdditionalInfo_taxRegime, *v.TaxRegime)
+	}
+	if v.TaxRegimeFullName != nil {
+		s.WriteString(schemas.MexicoAdditionalInfo_taxRegimeFullName, *v.TaxRegimeFullName)
+	}
+}
+func (v *MexicoAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MexicoAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MexicoAdditionalInfo_cfdiUsageCode:
+			v.CfdiUsageCode = new(string)
+			return d.ReadString(schemas.MexicoAdditionalInfo_cfdiUsageCode, v.CfdiUsageCode)
+		case schemas.MexicoAdditionalInfo_taxRegime:
+			v.TaxRegime = new(string)
+			return d.ReadString(schemas.MexicoAdditionalInfo_taxRegime, v.TaxRegime)
+		case schemas.MexicoAdditionalInfo_taxRegimeFullName:
+			v.TaxRegimeFullName = new(string)
+			return d.ReadString(schemas.MexicoAdditionalInfo_taxRegimeFullName, v.TaxRegimeFullName)
 		}
 		return nil
 	})
@@ -1907,6 +2190,88 @@ func (v *MonacoAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MonacoAdditionalInfo_businessNumber:
 			v.BusinessNumber = new(string)
 			return d.ReadString(schemas.MonacoAdditionalInfo_businessNumber, v.BusinessNumber)
+		}
+		return nil
+	})
+}
+
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in New Zealand, such as the Peppol ID used for electronic invoicing
+// (e-invoicing).
+type NewZealandAdditionalInfo struct {
+
+	// The Peppol ID used for electronic invoicing (e-invoicing) in New Zealand. Must
+	// be your 13-digit New Zealand Business Number (NZBN), without the 0088 scheme
+	// prefix. Only accepted when the sector is Government .
+	PeppolId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NewZealandAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NewZealandAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NewZealandAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PeppolId != nil {
+		s.WriteString(schemas.NewZealandAdditionalInfo_peppolId, *v.PeppolId)
+	}
+}
+func (v *NewZealandAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NewZealandAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NewZealandAdditionalInfo_peppolId:
+			v.PeppolId = new(string)
+			return d.ReadString(schemas.NewZealandAdditionalInfo_peppolId, v.PeppolId)
+		}
+		return nil
+	})
+}
+
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in Norway, such as the tax registration number type and the Peppol
+// ID used for electronic invoicing (e-invoicing).
+type NorwayAdditionalInfo struct {
+
+	// The Peppol ID used for electronic invoicing (e-invoicing) in Norway. Must be a
+	// valid 9-digit Norwegian Organisation Number, without the 0192 scheme prefix.
+	PeppolId *string
+
+	// Treated as TaxRegistrationNumber when absent.
+	TaxRegistrationNumberType NorwayTaxRegistrationNumberType
+
+	noSmithyDocumentSerde
+}
+
+func (v *NorwayAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NorwayAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NorwayAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PeppolId != nil {
+		s.WriteString(schemas.NorwayAdditionalInfo_peppolId, *v.PeppolId)
+	}
+	if v.TaxRegistrationNumberType != "" {
+		s.WriteString(schemas.NorwayAdditionalInfo_taxRegistrationNumberType, string(v.TaxRegistrationNumberType))
+	}
+}
+func (v *NorwayAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NorwayAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NorwayAdditionalInfo_peppolId:
+			v.PeppolId = new(string)
+			return d.ReadString(schemas.NorwayAdditionalInfo_peppolId, v.PeppolId)
+		case schemas.NorwayAdditionalInfo_taxRegistrationNumberType:
+			var ev string
+			if err := d.ReadString(schemas.NorwayAdditionalInfo_taxRegistrationNumberType, &ev); err != nil {
+				return err
+			}
+			v.TaxRegistrationNumberType = NorwayTaxRegistrationNumberType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -2557,7 +2922,9 @@ func (v *TaxExemptionDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HeritageObtainedReason != nil {
 		s.WriteString(schemas.TaxExemptionDetails_heritageObtainedReason, *v.HeritageObtainedReason)
 	}
-	serializeTaxExemptions(s, schemas.TaxExemptionDetails_taxExemptions, v.TaxExemptions)
+	if v.TaxExemptions != nil {
+		serializeTaxExemptions(s, schemas.TaxExemptionDetails_taxExemptions, v.TaxExemptions)
+	}
 }
 func (v *TaxExemptionDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TaxExemptionDetails, func(s *smithy.Schema) error {
@@ -2600,7 +2967,9 @@ func (v *TaxExemptionType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TaxExemptionType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthorities(s, schemas.TaxExemptionType_applicableJurisdictions, v.ApplicableJurisdictions)
+	if v.ApplicableJurisdictions != nil {
+		serializeAuthorities(s, schemas.TaxExemptionType_applicableJurisdictions, v.ApplicableJurisdictions)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TaxExemptionType_description, *v.Description)
 	}
@@ -2688,7 +3057,7 @@ type TaxRegistration struct {
 	RegistrationType TaxRegistrationType
 
 	//  The status of your TRN. This can be either Verified , Pending , Deleted , or
-	// Rejected .
+	// Rejected . If the status is Rejected , see statusReason for the reason.
 	//
 	// This member is required.
 	Status TaxRegistrationStatus
@@ -2705,6 +3074,10 @@ type TaxRegistration struct {
 	// certain values may not applicable for the request country. Please refer to
 	// country specific information in API document.
 	Sector Sector
+
+	// The reason that your TRN was rejected. This is returned only when status is
+	// Rejected .
+	StatusReason *TaxRegistrationStatusReason
 
 	// The metadata for your tax document.
 	TaxDocumentMetadatas []TaxDocumentMetadata
@@ -2747,7 +3120,14 @@ func (v *TaxRegistration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.TaxRegistration_status, string(v.Status))
 	}
-	serializeTaxDocumentMetadatas(s, schemas.TaxRegistration_taxDocumentMetadatas, v.TaxDocumentMetadatas)
+	if v.StatusReason != nil {
+		s.WriteStruct(schemas.TaxRegistration_statusReason)
+		v.StatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TaxDocumentMetadatas != nil {
+		serializeTaxDocumentMetadatas(s, schemas.TaxRegistration_taxDocumentMetadatas, v.TaxDocumentMetadatas)
+	}
 }
 func (v *TaxRegistration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TaxRegistration, func(s *smithy.Schema) error {
@@ -2788,6 +3168,9 @@ func (v *TaxRegistration) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = TaxRegistrationStatus(ev)
 			return nil
+		case schemas.TaxRegistration_statusReason:
+			v.StatusReason = &TaxRegistrationStatusReason{}
+			return v.StatusReason.Deserialize(d)
 		case schemas.TaxRegistration_taxDocumentMetadatas:
 			return deserializeTaxDocumentMetadatas(d, schemas.TaxRegistration_taxDocumentMetadatas, &v.TaxDocumentMetadatas)
 		}
@@ -3014,6 +3397,48 @@ func (v *TaxRegistrationEntry) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The reason that a tax registration was rejected.
+type TaxRegistrationStatusReason struct {
+
+	// A code that identifies the rejection reason (for example, NIT_MISMATCH or
+	// ENCRYPTED_PDF ). If the reason isn't recognized, the value is OTHER . New codes
+	// might be added in the future.
+	Code *string
+
+	// A description of the rejection reason in English.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TaxRegistrationStatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TaxRegistrationStatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TaxRegistrationStatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != nil {
+		s.WriteString(schemas.TaxRegistrationStatusReason_code, *v.Code)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.TaxRegistrationStatusReason_message, *v.Message)
+	}
+}
+func (v *TaxRegistrationStatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TaxRegistrationStatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TaxRegistrationStatusReason_code:
+			v.Code = new(string)
+			return d.ReadString(schemas.TaxRegistrationStatusReason_code, v.Code)
+		case schemas.TaxRegistrationStatusReason_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TaxRegistrationStatusReason_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Your TRN information with jurisdiction details. This doesn't contain the full
 // legal address associated with the TRN information.
 type TaxRegistrationWithJurisdiction struct {
@@ -3039,7 +3464,7 @@ type TaxRegistrationWithJurisdiction struct {
 	RegistrationType TaxRegistrationType
 
 	// The status of your TRN. This can be either Verified , Pending , Deleted , or
-	// Rejected .
+	// Rejected . If the status is Rejected , see statusReason for the reason.
 	//
 	// This member is required.
 	Status TaxRegistrationStatus
@@ -3056,6 +3481,10 @@ type TaxRegistrationWithJurisdiction struct {
 	// certain values may not applicable for the request country. Please refer to
 	// country specific information in API document.
 	Sector Sector
+
+	// The reason that your TRN was rejected. This is returned only when status is
+	// Rejected .
+	StatusReason *TaxRegistrationStatusReason
 
 	// The metadata for your tax document.
 	TaxDocumentMetadatas []TaxDocumentMetadata
@@ -3098,7 +3527,14 @@ func (v *TaxRegistrationWithJurisdiction) SerializeMembers(s smithy.ShapeSeriali
 	if v.Status != "" {
 		s.WriteString(schemas.TaxRegistrationWithJurisdiction_status, string(v.Status))
 	}
-	serializeTaxDocumentMetadatas(s, schemas.TaxRegistrationWithJurisdiction_taxDocumentMetadatas, v.TaxDocumentMetadatas)
+	if v.StatusReason != nil {
+		s.WriteStruct(schemas.TaxRegistrationWithJurisdiction_statusReason)
+		v.StatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TaxDocumentMetadatas != nil {
+		serializeTaxDocumentMetadatas(s, schemas.TaxRegistrationWithJurisdiction_taxDocumentMetadatas, v.TaxDocumentMetadatas)
+	}
 }
 func (v *TaxRegistrationWithJurisdiction) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TaxRegistrationWithJurisdiction, func(s *smithy.Schema) error {
@@ -3139,6 +3575,9 @@ func (v *TaxRegistrationWithJurisdiction) Deserialize(d smithy.ShapeDeserializer
 			}
 			v.Status = TaxRegistrationStatus(ev)
 			return nil
+		case schemas.TaxRegistrationWithJurisdiction_statusReason:
+			v.StatusReason = &TaxRegistrationStatusReason{}
+			return v.StatusReason.Deserialize(d)
 		case schemas.TaxRegistrationWithJurisdiction_taxDocumentMetadatas:
 			return deserializeTaxDocumentMetadatas(d, schemas.TaxRegistrationWithJurisdiction_taxDocumentMetadatas, &v.TaxDocumentMetadatas)
 		}
@@ -3255,6 +3694,74 @@ func (v *UkraineAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains additional tax information associated with your Tax Registration
+// Number (TRN) in the United Arab Emirates, such as the TRN type and the Peppol ID
+// used for electronic invoicing (e-invoicing).
+type UnitedArabEmiratesAdditionalInfo struct {
+
+	// Your Emirates ID. Optional. Must be in the format 784-YYYY-NNNNNNN-N .
+	EmiratesId *string
+
+	// The Peppol ID used for electronic invoicing (e-invoicing) in the United Arab
+	// Emirates. Optional. Must be a 10-digit number.
+	PeppolId *string
+
+	// The type of your TRN in the United Arab Emirates. Valid values are
+	// VATTaxRegistrationNumber and LocalTaxRegistrationNumber (Corporate Tax). This
+	// field must be provided.
+	TaxRegistrationNumberType UaeTaxRegistrationNumberType
+
+	// Your trade license number in the United Arab Emirates. Optional. Must be a
+	// 10-digit number.
+	TradeLicenseNumber *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UnitedArabEmiratesAdditionalInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UnitedArabEmiratesAdditionalInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UnitedArabEmiratesAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EmiratesId != nil {
+		s.WriteString(schemas.UnitedArabEmiratesAdditionalInfo_emiratesId, *v.EmiratesId)
+	}
+	if v.PeppolId != nil {
+		s.WriteString(schemas.UnitedArabEmiratesAdditionalInfo_peppolId, *v.PeppolId)
+	}
+	if v.TaxRegistrationNumberType != "" {
+		s.WriteString(schemas.UnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType, string(v.TaxRegistrationNumberType))
+	}
+	if v.TradeLicenseNumber != nil {
+		s.WriteString(schemas.UnitedArabEmiratesAdditionalInfo_tradeLicenseNumber, *v.TradeLicenseNumber)
+	}
+}
+func (v *UnitedArabEmiratesAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UnitedArabEmiratesAdditionalInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UnitedArabEmiratesAdditionalInfo_emiratesId:
+			v.EmiratesId = new(string)
+			return d.ReadString(schemas.UnitedArabEmiratesAdditionalInfo_emiratesId, v.EmiratesId)
+		case schemas.UnitedArabEmiratesAdditionalInfo_peppolId:
+			v.PeppolId = new(string)
+			return d.ReadString(schemas.UnitedArabEmiratesAdditionalInfo_peppolId, v.PeppolId)
+		case schemas.UnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType:
+			var ev string
+			if err := d.ReadString(schemas.UnitedArabEmiratesAdditionalInfo_taxRegistrationNumberType, &ev); err != nil {
+				return err
+			}
+			v.TaxRegistrationNumberType = UaeTaxRegistrationNumberType(ev)
+			return nil
+		case schemas.UnitedArabEmiratesAdditionalInfo_tradeLicenseNumber:
+			v.TradeLicenseNumber = new(string)
+			return d.ReadString(schemas.UnitedArabEmiratesAdditionalInfo_tradeLicenseNumber, v.TradeLicenseNumber)
+		}
+		return nil
+	})
+}
+
 // Additional tax information to specify for a TRN in Uzbekistan.
 type UzbekistanAdditionalInfo struct {
 
@@ -3358,7 +3865,9 @@ func (v *VerificationDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DateOfBirth != nil {
 		s.WriteString(schemas.VerificationDetails_dateOfBirth, *v.DateOfBirth)
 	}
-	serializeTaxRegistrationDocuments(s, schemas.VerificationDetails_taxRegistrationDocuments, v.TaxRegistrationDocuments)
+	if v.TaxRegistrationDocuments != nil {
+		serializeTaxRegistrationDocuments(s, schemas.VerificationDetails_taxRegistrationDocuments, v.TaxRegistrationDocuments)
+	}
 }
 func (v *VerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VerificationDetails, func(s *smithy.Schema) error {
@@ -3376,21 +3885,26 @@ func (v *VerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 // Additional tax information to specify for a TRN in Vietnam.
 type VietnamAdditionalInfo struct {
 
-	// The electronic transaction code number on the tax return document. This field
-	// must be provided for successful API operation.
+	// The electronic transaction code number on the tax return document. Required
+	// when vatCreditMethod is true ; must not be specified when it is false .
 	ElectronicTransactionCodeNumber *string
 
-	// The enterprise identification number for tax registration. This field must be
-	// provided for successful API operation.
+	// The enterprise identification number for tax registration. Required when
+	// vatCreditMethod is true ; must not be specified when it is false .
 	EnterpriseIdentificationNumber *string
 
-	// The payment voucher number on the tax return payment document. This field must
-	// be provided for successful API operation.
+	// The payment voucher number on the tax return payment document. Required when
+	// vatCreditMethod is true ; must not be specified when it is false .
 	PaymentVoucherNumber *string
 
-	// The date on the tax return payment document. This field must be provided for
-	// successful API operation.
+	// The date on the tax return payment document. Required when vatCreditMethod is
+	// true ; must not be specified when it is false .
 	PaymentVoucherNumberDate *string
+
+	// Whether your business applies the VAT credit method in Vietnam. Specify true
+	// for a business (sector Business ) or false for an individual (sector Individual
+	// ).
+	VatCreditMethod *bool
 
 	noSmithyDocumentSerde
 }
@@ -3414,6 +3928,9 @@ func (v *VietnamAdditionalInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PaymentVoucherNumberDate != nil {
 		s.WriteString(schemas.VietnamAdditionalInfo_paymentVoucherNumberDate, *v.PaymentVoucherNumberDate)
 	}
+	if v.VatCreditMethod != nil {
+		s.WriteBool(schemas.VietnamAdditionalInfo_vatCreditMethod, *v.VatCreditMethod)
+	}
 }
 func (v *VietnamAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VietnamAdditionalInfo, func(s *smithy.Schema) error {
@@ -3430,6 +3947,9 @@ func (v *VietnamAdditionalInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VietnamAdditionalInfo_paymentVoucherNumberDate:
 			v.PaymentVoucherNumberDate = new(string)
 			return d.ReadString(schemas.VietnamAdditionalInfo_paymentVoucherNumberDate, v.PaymentVoucherNumberDate)
+		case schemas.VietnamAdditionalInfo_vatCreditMethod:
+			v.VatCreditMethod = new(bool)
+			return d.ReadBool(schemas.VietnamAdditionalInfo_vatCreditMethod, v.VatCreditMethod)
 		}
 		return nil
 	})

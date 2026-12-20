@@ -4,4145 +4,3166 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/capabilities",
-	Code: 201})
-
-var CreatePartnership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreatePartnership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/partnerships",
-	Code: 201})
-
-var CreateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profiles",
-	Code: 201})
-
-var CreateStarterMappingTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateStarterMappingTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/createmappingstarttemplate",
-	Code: 200})
-
-var CreateTransformer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateTransformer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/transformers",
-	Code: 201})
-
-var DeleteCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200})
-
-var DeletePartnership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeletePartnership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/partnerships/{partnershipId}",
-	Code: 200})
-
-var DeleteProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profiles/{profileId}",
-	Code: 200})
-
-var DeleteTransformer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteTransformer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/transformers/{transformerId}",
-	Code: 200})
-
-var GenerateMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GenerateMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/generate-mapping",
-	Code: 200})
-
-var GetCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200})
-
-var GetPartnership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetPartnership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/partnerships/{partnershipId}",
-	Code: 200})
-
-var GetProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles/{profileId}",
-	Code: 200})
-
-var GetTransformer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformers/{transformerId}",
-	Code: 200})
-
-var GetTransformerJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformerJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformer-jobs/{transformerJobId}",
-	Code: 200})
-
-var ListCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListCapabilities",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capabilities",
-	Code: 200})
-
-var ListPartnerships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListPartnerships",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/partnerships",
-	Code: 200})
-
-var ListProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200})
-
-var ListTransformers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTransformers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transformers",
-	Code: 200})
-
-var StartTransformerJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartTransformerJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/transformer-jobs",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200})
-
-var TestConversion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestConversion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testconversion",
-	Code: 200})
-
-var TestMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestMapping",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testmapping",
-	Code: 201})
-
-var TestParsing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestParsing",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/testparsing",
-	Code: 201})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceARN}",
-	Code: 200})
-
-var UpdateCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/capabilities/{capabilityId}",
-	Code: 200})
-
-var UpdatePartnership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdatePartnership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/partnerships/{partnershipId}",
-	Code: 200})
-
-var UpdateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/profiles/{profileId}",
-	Code: 200})
-
-var UpdateTransformer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateTransformer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/transformers/{transformerId}",
-	Code: 200})
-
-var _B2BI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "B2BI",
-}, smithy.ShapeTypeService, 0)
-
-var B2BI = smithy.NewServiceSchema(_B2BI, "2022-06-23")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AdvancedOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "AdvancedOptions",
-}, smithy.ShapeTypeStructure, 1)
-var AdvancedOptions_x12 *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _BusinessName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "BusinessName",
-}, smithy.ShapeTypeString, 0)
-
-var CapabilityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var CapabilityConfiguration_edi *smithy.Schema
-
-var CapabilityDirection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityDirection",
-}, smithy.ShapeTypeEnum, 2)
-var CapabilityDirection_INBOUND *smithy.Schema
-
-var CapabilityDirection_OUTBOUND *smithy.Schema
-
-var _CapabilityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityId",
-}, smithy.ShapeTypeString, 0)
-
-var _CapabilityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityList",
-}, smithy.ShapeTypeList, 1)
-var _CapabilityList_member *smithy.Schema
-
-var _CapabilityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityName",
-}, smithy.ShapeTypeString, 0)
-
-var CapabilityOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityOptions",
-}, smithy.ShapeTypeStructure, 2)
-var CapabilityOptions_outboundEdi *smithy.Schema
-
-var CapabilityOptions_inboundEdi *smithy.Schema
-
-var CapabilitySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilitySummary",
-}, smithy.ShapeTypeStructure, 5)
-var CapabilitySummary_capabilityId *smithy.Schema
-
-var CapabilitySummary_name *smithy.Schema
-
-var CapabilitySummary_type *smithy.Schema
-
-var CapabilitySummary_createdAt *smithy.Schema
-
-var CapabilitySummary_modifiedAt *smithy.Schema
-
-var CapabilityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CapabilityType",
-}, smithy.ShapeTypeEnum, 1)
-var CapabilityType_EDI *smithy.Schema
-
-var _CodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CodeList",
-}, smithy.ShapeTypeList, 1)
-var _CodeList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConversionSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConversionSource",
-}, smithy.ShapeTypeStructure, 2)
-var ConversionSource_fileFormat *smithy.Schema
-
-var ConversionSource_inputFile *smithy.Schema
-
-var ConversionSourceFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConversionSourceFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ConversionSourceFormat_JSON *smithy.Schema
-
-var ConversionSourceFormat_XML *smithy.Schema
-
-var ConversionTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConversionTarget",
-}, smithy.ShapeTypeStructure, 4)
-var ConversionTarget_fileFormat *smithy.Schema
-
-var ConversionTarget_formatDetails *smithy.Schema
-
-var ConversionTarget_outputSampleFile *smithy.Schema
-
-var ConversionTarget_advancedOptions *smithy.Schema
-
-var ConversionTargetFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConversionTargetFormat",
-}, smithy.ShapeTypeEnum, 1)
-var ConversionTargetFormat_X12 *smithy.Schema
-
-var ConversionTargetFormatDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ConversionTargetFormatDetails",
-}, smithy.ShapeTypeUnion, 1)
-var ConversionTargetFormatDetails_x12 *smithy.Schema
-
-var _CreatedDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreatedDate",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var EdiConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "EdiConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var EdiConfiguration_capabilityDirection *smithy.Schema
-
-var EdiConfiguration_type *smithy.Schema
-
-var EdiConfiguration_inputLocation *smithy.Schema
-
-var EdiConfiguration_outputLocation *smithy.Schema
-
-var EdiConfiguration_transformerId *smithy.Schema
-
-var EdiType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "EdiType",
-}, smithy.ShapeTypeUnion, 1)
-var EdiType_x12Details *smithy.Schema
-
-var _ElementId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ElementId",
-}, smithy.ShapeTypeString, 0)
-
-var _ElementPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ElementPosition",
-}, smithy.ShapeTypeString, 0)
-
-var ElementRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ElementRequirement",
-}, smithy.ShapeTypeEnum, 2)
-var ElementRequirement_OPTIONAL *smithy.Schema
-
-var ElementRequirement_MANDATORY *smithy.Schema
-
-var _Email = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "Email",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var FileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "FileFormat",
-}, smithy.ShapeTypeEnum, 3)
-var FileFormat_XML *smithy.Schema
-
-var FileFormat_JSON *smithy.Schema
-
-var FileFormat_NOT_USED *smithy.Schema
-
-var _FileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "FileLocation",
-}, smithy.ShapeTypeString, 0)
-
-var FormatOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "FormatOptions",
-}, smithy.ShapeTypeUnion, 1)
-var FormatOptions_x12 *smithy.Schema
-
-var FromFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "FromFormat",
-}, smithy.ShapeTypeEnum, 1)
-var FromFormat_X12 *smithy.Schema
-
-var _GenerateMappingInputFileContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GenerateMappingInputFileContent",
-}, smithy.ShapeTypeString, 0)
-
-var _GenerateMappingOutputFileContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GenerateMappingOutputFileContent",
-}, smithy.ShapeTypeString, 0)
-
-var InboundEdiOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "InboundEdiOptions",
-}, smithy.ShapeTypeStructure, 1)
-var InboundEdiOptions_x12 *smithy.Schema
-
-var InputConversion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "InputConversion",
-}, smithy.ShapeTypeStructure, 3)
-var InputConversion_fromFormat *smithy.Schema
-
-var InputConversion_formatOptions *smithy.Schema
-
-var InputConversion_advancedOptions *smithy.Schema
-
-var InputFileSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "InputFileSource",
-}, smithy.ShapeTypeUnion, 1)
-var InputFileSource_fileContent *smithy.Schema
-
-var _InstructionsDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "InstructionsDocuments",
-}, smithy.ShapeTypeList, 1)
-var _InstructionsDocuments_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var _KeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "KeyList",
-}, smithy.ShapeTypeList, 1)
-var _KeyList_member *smithy.Schema
-
-var _LineLength = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "LineLength",
-}, smithy.ShapeTypeInteger, 0)
-
-var LineTerminator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "LineTerminator",
-}, smithy.ShapeTypeEnum, 3)
-var LineTerminator_CRLF *smithy.Schema
-
-var LineTerminator_LF *smithy.Schema
-
-var LineTerminator_CR *smithy.Schema
-
-var Logging = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "Logging",
-}, smithy.ShapeTypeEnum, 2)
-var Logging_ENABLED *smithy.Schema
-
-var Logging_DISABLED *smithy.Schema
-
-var _LogGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "LogGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var Mapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "Mapping",
-}, smithy.ShapeTypeStructure, 2)
-var Mapping_templateLanguage *smithy.Schema
-
-var Mapping_template *smithy.Schema
-
-var _MappingTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "MappingTemplate",
-}, smithy.ShapeTypeString, 0)
-
-var MappingTemplateLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "MappingTemplateLanguage",
-}, smithy.ShapeTypeEnum, 2)
-var MappingTemplateLanguage_XSLT *smithy.Schema
-
-var MappingTemplateLanguage_JSONATA *smithy.Schema
-
-var MappingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "MappingType",
-}, smithy.ShapeTypeEnum, 2)
-var MappingType_JSONATA *smithy.Schema
-
-var MappingType_XSLT *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ModifiedDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ModifiedDate",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var OutboundEdiOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "OutboundEdiOptions",
-}, smithy.ShapeTypeUnion, 1)
-var OutboundEdiOptions_x12 *smithy.Schema
-
-var OutputConversion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "OutputConversion",
-}, smithy.ShapeTypeStructure, 3)
-var OutputConversion_toFormat *smithy.Schema
-
-var OutputConversion_formatOptions *smithy.Schema
-
-var OutputConversion_advancedOptions *smithy.Schema
-
-var OutputSampleFileSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "OutputSampleFileSource",
-}, smithy.ShapeTypeUnion, 1)
-var OutputSampleFileSource_fileLocation *smithy.Schema
-
-var _PageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PageToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ParsedSplitFileContentsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ParsedSplitFileContentsList",
-}, smithy.ShapeTypeList, 1)
-var _ParsedSplitFileContentsList_member *smithy.Schema
-
-var _PartnerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PartnerName",
-}, smithy.ShapeTypeString, 0)
-
-var _PartnershipCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PartnershipCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _PartnershipCapabilities_member *smithy.Schema
-
-var _PartnershipId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PartnershipId",
-}, smithy.ShapeTypeString, 0)
-
-var _PartnershipList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PartnershipList",
-}, smithy.ShapeTypeList, 1)
-var _PartnershipList_member *smithy.Schema
-
-var PartnershipSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "PartnershipSummary",
-}, smithy.ShapeTypeStructure, 8)
-var PartnershipSummary_profileId *smithy.Schema
-
-var PartnershipSummary_partnershipId *smithy.Schema
-
-var PartnershipSummary_name *smithy.Schema
-
-var PartnershipSummary_capabilities *smithy.Schema
-
-var PartnershipSummary_capabilityOptions *smithy.Schema
-
-var PartnershipSummary_tradingPartnerId *smithy.Schema
-
-var PartnershipSummary_createdAt *smithy.Schema
-
-var PartnershipSummary_modifiedAt *smithy.Schema
-
-var _Phone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "Phone",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ProfileId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ProfileId",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfileList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ProfileList",
-}, smithy.ShapeTypeList, 1)
-var _ProfileList_member *smithy.Schema
-
-var _ProfileName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ProfileName",
-}, smithy.ShapeTypeString, 0)
-
-var ProfileSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ProfileSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ProfileSummary_profileId *smithy.Schema
-
-var ProfileSummary_name *smithy.Schema
-
-var ProfileSummary_businessName *smithy.Schema
-
-var ProfileSummary_logging *smithy.Schema
-
-var ProfileSummary_logGroupName *smithy.Schema
-
-var ProfileSummary_createdAt *smithy.Schema
-
-var ProfileSummary_modifiedAt *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucketName *smithy.Schema
-
-var S3Location_key *smithy.Schema
-
-var _S3LocationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "S3LocationList",
-}, smithy.ShapeTypeList, 1)
-var _S3LocationList_member *smithy.Schema
-
-var SampleDocumentKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "SampleDocumentKeys",
-}, smithy.ShapeTypeStructure, 2)
-var SampleDocumentKeys_input *smithy.Schema
-
-var SampleDocumentKeys_output *smithy.Schema
-
-var SampleDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "SampleDocuments",
-}, smithy.ShapeTypeStructure, 2)
-var SampleDocuments_bucketName *smithy.Schema
-
-var SampleDocuments_keys *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var _StartingFunctionalGroupControlNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartingFunctionalGroupControlNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _StartingInterchangeControlNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartingInterchangeControlNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _StartingTransactionSetControlNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartingTransactionSetControlNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TemplateDetails",
-}, smithy.ShapeTypeUnion, 1)
-var TemplateDetails_x12 *smithy.Schema
-
-var _TestMappingInputFileContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestMappingInputFileContent",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var ToFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ToFormat",
-}, smithy.ShapeTypeEnum, 1)
-var ToFormat_X12 *smithy.Schema
-
-var _TradingPartnerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TradingPartnerId",
-}, smithy.ShapeTypeString, 0)
-
-var _TransformerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerId",
-}, smithy.ShapeTypeString, 0)
-
-var _TransformerJobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerJobId",
-}, smithy.ShapeTypeString, 0)
-
-var TransformerJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerJobStatus",
-}, smithy.ShapeTypeEnum, 3)
-var TransformerJobStatus_RUNNING *smithy.Schema
-
-var TransformerJobStatus_SUCCEEDED *smithy.Schema
-
-var TransformerJobStatus_FAILED *smithy.Schema
-
-var _TransformerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerList",
-}, smithy.ShapeTypeList, 1)
-var _TransformerList_member *smithy.Schema
-
-var _TransformerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerName",
-}, smithy.ShapeTypeString, 0)
-
-var TransformerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerStatus",
-}, smithy.ShapeTypeEnum, 2)
-var TransformerStatus_ACTIVE *smithy.Schema
-
-var TransformerStatus_INACTIVE *smithy.Schema
-
-var TransformerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TransformerSummary",
-}, smithy.ShapeTypeStructure, 13)
-var TransformerSummary_transformerId *smithy.Schema
-
-var TransformerSummary_name *smithy.Schema
-
-var TransformerSummary_status *smithy.Schema
-
-var TransformerSummary_createdAt *smithy.Schema
-
-var TransformerSummary_modifiedAt *smithy.Schema
-
-var TransformerSummary_fileFormat *smithy.Schema
-
-var TransformerSummary_mappingTemplate *smithy.Schema
-
-var TransformerSummary_ediType *smithy.Schema
-
-var TransformerSummary_sampleDocument *smithy.Schema
-
-var TransformerSummary_inputConversion *smithy.Schema
-
-var TransformerSummary_mapping *smithy.Schema
-
-var TransformerSummary_outputConversion *smithy.Schema
-
-var TransformerSummary_sampleDocuments *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var _ValidationMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ValidationMessages",
-}, smithy.ShapeTypeList, 1)
-var _ValidationMessages_member *smithy.Schema
-
-var WrapFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "WrapFormat",
-}, smithy.ShapeTypeEnum, 3)
-var WrapFormat_SEGMENT *smithy.Schema
-
-var WrapFormat_ONE_LINE *smithy.Schema
-
-var WrapFormat_LINE_LENGTH *smithy.Schema
-
-var WrapOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "WrapOptions",
-}, smithy.ShapeTypeStructure, 3)
-var WrapOptions_wrapBy *smithy.Schema
-
-var WrapOptions_lineTerminator *smithy.Schema
-
-var WrapOptions_lineLength *smithy.Schema
-
-var X12AcknowledgmentOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12AcknowledgmentOptions",
-}, smithy.ShapeTypeStructure, 2)
-var X12AcknowledgmentOptions_functionalAcknowledgment *smithy.Schema
-
-var X12AcknowledgmentOptions_technicalAcknowledgment *smithy.Schema
-
-var _X12AcknowledgmentRequestedCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12AcknowledgmentRequestedCode",
-}, smithy.ShapeTypeString, 0)
-
-var X12AdvancedOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12AdvancedOptions",
-}, smithy.ShapeTypeStructure, 2)
-var X12AdvancedOptions_splitOptions *smithy.Schema
-
-var X12AdvancedOptions_validationOptions *smithy.Schema
-
-var _X12ApplicationReceiverCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ApplicationReceiverCode",
-}, smithy.ShapeTypeString, 0)
-
-var _X12ApplicationSenderCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ApplicationSenderCode",
-}, smithy.ShapeTypeString, 0)
-
-var X12CodeListValidationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12CodeListValidationRule",
-}, smithy.ShapeTypeStructure, 3)
-var X12CodeListValidationRule_elementId *smithy.Schema
-
-var X12CodeListValidationRule_codesToAdd *smithy.Schema
-
-var X12CodeListValidationRule_codesToRemove *smithy.Schema
-
-var _X12ComponentSeparator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ComponentSeparator",
-}, smithy.ShapeTypeString, 0)
-
-var X12ControlNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ControlNumbers",
-}, smithy.ShapeTypeStructure, 3)
-var X12ControlNumbers_startingInterchangeControlNumber *smithy.Schema
-
-var X12ControlNumbers_startingFunctionalGroupControlNumber *smithy.Schema
-
-var X12ControlNumbers_startingTransactionSetControlNumber *smithy.Schema
-
-var _X12DataElementSeparator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12DataElementSeparator",
-}, smithy.ShapeTypeString, 0)
-
-var X12Delimiters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12Delimiters",
-}, smithy.ShapeTypeStructure, 3)
-var X12Delimiters_componentSeparator *smithy.Schema
-
-var X12Delimiters_dataElementSeparator *smithy.Schema
-
-var X12Delimiters_segmentTerminator *smithy.Schema
-
-var X12Details = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12Details",
-}, smithy.ShapeTypeStructure, 2)
-var X12Details_transactionSet *smithy.Schema
-
-var X12Details_version *smithy.Schema
-
-var X12ElementLengthValidationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ElementLengthValidationRule",
-}, smithy.ShapeTypeStructure, 3)
-var X12ElementLengthValidationRule_elementId *smithy.Schema
-
-var X12ElementLengthValidationRule_maxLength *smithy.Schema
-
-var X12ElementLengthValidationRule_minLength *smithy.Schema
-
-var X12ElementRequirementValidationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ElementRequirementValidationRule",
-}, smithy.ShapeTypeStructure, 2)
-var X12ElementRequirementValidationRule_elementPosition *smithy.Schema
-
-var X12ElementRequirementValidationRule_requirement *smithy.Schema
-
-var X12Envelope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12Envelope",
-}, smithy.ShapeTypeStructure, 2)
-var X12Envelope_common *smithy.Schema
-
-var X12Envelope_wrapOptions *smithy.Schema
-
-var X12FunctionalAcknowledgment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12FunctionalAcknowledgment",
-}, smithy.ShapeTypeEnum, 3)
-var X12FunctionalAcknowledgment_DO_NOT_GENERATE *smithy.Schema
-
-var X12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS *smithy.Schema
-
-var X12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP *smithy.Schema
-
-var X12FunctionalGroupHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12FunctionalGroupHeaders",
-}, smithy.ShapeTypeStructure, 3)
-var X12FunctionalGroupHeaders_applicationSenderCode *smithy.Schema
-
-var X12FunctionalGroupHeaders_applicationReceiverCode *smithy.Schema
-
-var X12FunctionalGroupHeaders_responsibleAgencyCode *smithy.Schema
-
-var X12GS05TimeFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12GS05TimeFormat",
-}, smithy.ShapeTypeEnum, 3)
-var X12GS05TimeFormat_HHMM *smithy.Schema
-
-var X12GS05TimeFormat_HHMMSS *smithy.Schema
-
-var X12GS05TimeFormat_HHMMSSDD *smithy.Schema
-
-var _X12IdQualifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12IdQualifier",
-}, smithy.ShapeTypeString, 0)
-
-var X12InboundEdiOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12InboundEdiOptions",
-}, smithy.ShapeTypeStructure, 1)
-var X12InboundEdiOptions_acknowledgmentOptions *smithy.Schema
-
-var X12InterchangeControlHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12InterchangeControlHeaders",
-}, smithy.ShapeTypeStructure, 7)
-var X12InterchangeControlHeaders_senderIdQualifier *smithy.Schema
-
-var X12InterchangeControlHeaders_senderId *smithy.Schema
-
-var X12InterchangeControlHeaders_receiverIdQualifier *smithy.Schema
-
-var X12InterchangeControlHeaders_receiverId *smithy.Schema
-
-var X12InterchangeControlHeaders_repetitionSeparator *smithy.Schema
-
-var X12InterchangeControlHeaders_acknowledgmentRequestedCode *smithy.Schema
-
-var X12InterchangeControlHeaders_usageIndicatorCode *smithy.Schema
-
-var X12OutboundEdiHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12OutboundEdiHeaders",
-}, smithy.ShapeTypeStructure, 6)
-var X12OutboundEdiHeaders_interchangeControlHeaders *smithy.Schema
-
-var X12OutboundEdiHeaders_functionalGroupHeaders *smithy.Schema
-
-var X12OutboundEdiHeaders_delimiters *smithy.Schema
-
-var X12OutboundEdiHeaders_validateEdi *smithy.Schema
-
-var X12OutboundEdiHeaders_controlNumbers *smithy.Schema
-
-var X12OutboundEdiHeaders_gs05TimeFormat *smithy.Schema
-
-var _X12ReceiverId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ReceiverId",
-}, smithy.ShapeTypeString, 0)
-
-var _X12RepetitionSeparator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12RepetitionSeparator",
-}, smithy.ShapeTypeString, 0)
-
-var _X12ResponsibleAgencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ResponsibleAgencyCode",
-}, smithy.ShapeTypeString, 0)
-
-var _X12SegmentTerminator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12SegmentTerminator",
-}, smithy.ShapeTypeString, 0)
-
-var _X12SenderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12SenderId",
-}, smithy.ShapeTypeString, 0)
-
-var X12SplitBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12SplitBy",
-}, smithy.ShapeTypeEnum, 2)
-var X12SplitBy_NONE *smithy.Schema
-
-var X12SplitBy_TRANSACTION *smithy.Schema
-
-var X12SplitOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12SplitOptions",
-}, smithy.ShapeTypeStructure, 1)
-var X12SplitOptions_splitBy *smithy.Schema
-
-var X12TechnicalAcknowledgment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12TechnicalAcknowledgment",
-}, smithy.ShapeTypeEnum, 2)
-var X12TechnicalAcknowledgment_DO_NOT_GENERATE *smithy.Schema
-
-var X12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS *smithy.Schema
-
-var X12TransactionSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12TransactionSet",
-}, smithy.ShapeTypeEnum, 342)
-var X12TransactionSet_X12_100 *smithy.Schema
-
-var X12TransactionSet_X12_101 *smithy.Schema
-
-var X12TransactionSet_X12_102 *smithy.Schema
-
-var X12TransactionSet_X12_103 *smithy.Schema
-
-var X12TransactionSet_X12_104 *smithy.Schema
-
-var X12TransactionSet_X12_105 *smithy.Schema
-
-var X12TransactionSet_X12_106 *smithy.Schema
-
-var X12TransactionSet_X12_107 *smithy.Schema
-
-var X12TransactionSet_X12_108 *smithy.Schema
-
-var X12TransactionSet_X12_109 *smithy.Schema
-
-var X12TransactionSet_X12_110 *smithy.Schema
-
-var X12TransactionSet_X12_111 *smithy.Schema
-
-var X12TransactionSet_X12_112 *smithy.Schema
-
-var X12TransactionSet_X12_113 *smithy.Schema
-
-var X12TransactionSet_X12_120 *smithy.Schema
-
-var X12TransactionSet_X12_121 *smithy.Schema
-
-var X12TransactionSet_X12_124 *smithy.Schema
-
-var X12TransactionSet_X12_125 *smithy.Schema
-
-var X12TransactionSet_X12_126 *smithy.Schema
-
-var X12TransactionSet_X12_127 *smithy.Schema
-
-var X12TransactionSet_X12_128 *smithy.Schema
-
-var X12TransactionSet_X12_129 *smithy.Schema
-
-var X12TransactionSet_X12_130 *smithy.Schema
-
-var X12TransactionSet_X12_131 *smithy.Schema
-
-var X12TransactionSet_X12_132 *smithy.Schema
-
-var X12TransactionSet_X12_133 *smithy.Schema
-
-var X12TransactionSet_X12_135 *smithy.Schema
-
-var X12TransactionSet_X12_138 *smithy.Schema
-
-var X12TransactionSet_X12_139 *smithy.Schema
-
-var X12TransactionSet_X12_140 *smithy.Schema
-
-var X12TransactionSet_X12_141 *smithy.Schema
-
-var X12TransactionSet_X12_142 *smithy.Schema
-
-var X12TransactionSet_X12_143 *smithy.Schema
-
-var X12TransactionSet_X12_144 *smithy.Schema
-
-var X12TransactionSet_X12_146 *smithy.Schema
-
-var X12TransactionSet_X12_147 *smithy.Schema
-
-var X12TransactionSet_X12_148 *smithy.Schema
-
-var X12TransactionSet_X12_149 *smithy.Schema
-
-var X12TransactionSet_X12_150 *smithy.Schema
-
-var X12TransactionSet_X12_151 *smithy.Schema
-
-var X12TransactionSet_X12_152 *smithy.Schema
-
-var X12TransactionSet_X12_153 *smithy.Schema
-
-var X12TransactionSet_X12_154 *smithy.Schema
-
-var X12TransactionSet_X12_155 *smithy.Schema
-
-var X12TransactionSet_X12_157 *smithy.Schema
-
-var X12TransactionSet_X12_158 *smithy.Schema
-
-var X12TransactionSet_X12_159 *smithy.Schema
-
-var X12TransactionSet_X12_160 *smithy.Schema
-
-var X12TransactionSet_X12_161 *smithy.Schema
-
-var X12TransactionSet_X12_163 *smithy.Schema
-
-var X12TransactionSet_X12_170 *smithy.Schema
-
-var X12TransactionSet_X12_175 *smithy.Schema
-
-var X12TransactionSet_X12_176 *smithy.Schema
-
-var X12TransactionSet_X12_179 *smithy.Schema
-
-var X12TransactionSet_X12_180 *smithy.Schema
-
-var X12TransactionSet_X12_185 *smithy.Schema
-
-var X12TransactionSet_X12_186 *smithy.Schema
-
-var X12TransactionSet_X12_187 *smithy.Schema
-
-var X12TransactionSet_X12_188 *smithy.Schema
-
-var X12TransactionSet_X12_189 *smithy.Schema
-
-var X12TransactionSet_X12_190 *smithy.Schema
-
-var X12TransactionSet_X12_191 *smithy.Schema
-
-var X12TransactionSet_X12_194 *smithy.Schema
-
-var X12TransactionSet_X12_195 *smithy.Schema
-
-var X12TransactionSet_X12_196 *smithy.Schema
-
-var X12TransactionSet_X12_197 *smithy.Schema
-
-var X12TransactionSet_X12_198 *smithy.Schema
-
-var X12TransactionSet_X12_199 *smithy.Schema
-
-var X12TransactionSet_X12_200 *smithy.Schema
-
-var X12TransactionSet_X12_201 *smithy.Schema
-
-var X12TransactionSet_X12_202 *smithy.Schema
-
-var X12TransactionSet_X12_203 *smithy.Schema
-
-var X12TransactionSet_X12_204 *smithy.Schema
-
-var X12TransactionSet_X12_205 *smithy.Schema
-
-var X12TransactionSet_X12_206 *smithy.Schema
-
-var X12TransactionSet_X12_210 *smithy.Schema
-
-var X12TransactionSet_X12_211 *smithy.Schema
-
-var X12TransactionSet_X12_212 *smithy.Schema
-
-var X12TransactionSet_X12_213 *smithy.Schema
-
-var X12TransactionSet_X12_214 *smithy.Schema
-
-var X12TransactionSet_X12_215 *smithy.Schema
-
-var X12TransactionSet_X12_216 *smithy.Schema
-
-var X12TransactionSet_X12_217 *smithy.Schema
-
-var X12TransactionSet_X12_218 *smithy.Schema
-
-var X12TransactionSet_X12_219 *smithy.Schema
-
-var X12TransactionSet_X12_220 *smithy.Schema
-
-var X12TransactionSet_X12_222 *smithy.Schema
-
-var X12TransactionSet_X12_223 *smithy.Schema
-
-var X12TransactionSet_X12_224 *smithy.Schema
-
-var X12TransactionSet_X12_225 *smithy.Schema
-
-var X12TransactionSet_X12_227 *smithy.Schema
-
-var X12TransactionSet_X12_228 *smithy.Schema
-
-var X12TransactionSet_X12_240 *smithy.Schema
-
-var X12TransactionSet_X12_242 *smithy.Schema
-
-var X12TransactionSet_X12_244 *smithy.Schema
-
-var X12TransactionSet_X12_245 *smithy.Schema
-
-var X12TransactionSet_X12_248 *smithy.Schema
-
-var X12TransactionSet_X12_249 *smithy.Schema
-
-var X12TransactionSet_X12_250 *smithy.Schema
-
-var X12TransactionSet_X12_251 *smithy.Schema
-
-var X12TransactionSet_X12_252 *smithy.Schema
-
-var X12TransactionSet_X12_255 *smithy.Schema
-
-var X12TransactionSet_X12_256 *smithy.Schema
-
-var X12TransactionSet_X12_259 *smithy.Schema
-
-var X12TransactionSet_X12_260 *smithy.Schema
-
-var X12TransactionSet_X12_261 *smithy.Schema
-
-var X12TransactionSet_X12_262 *smithy.Schema
-
-var X12TransactionSet_X12_263 *smithy.Schema
-
-var X12TransactionSet_X12_264 *smithy.Schema
-
-var X12TransactionSet_X12_265 *smithy.Schema
-
-var X12TransactionSet_X12_266 *smithy.Schema
-
-var X12TransactionSet_X12_267 *smithy.Schema
-
-var X12TransactionSet_X12_268 *smithy.Schema
-
-var X12TransactionSet_X12_269 *smithy.Schema
-
-var X12TransactionSet_X12_270 *smithy.Schema
-
-var X12TransactionSet_X12_271 *smithy.Schema
-
-var X12TransactionSet_X12_272 *smithy.Schema
-
-var X12TransactionSet_X12_273 *smithy.Schema
-
-var X12TransactionSet_X12_274 *smithy.Schema
-
-var X12TransactionSet_X12_275 *smithy.Schema
-
-var X12TransactionSet_X12_276 *smithy.Schema
-
-var X12TransactionSet_X12_277 *smithy.Schema
-
-var X12TransactionSet_X12_278 *smithy.Schema
-
-var X12TransactionSet_X12_280 *smithy.Schema
-
-var X12TransactionSet_X12_283 *smithy.Schema
-
-var X12TransactionSet_X12_284 *smithy.Schema
-
-var X12TransactionSet_X12_285 *smithy.Schema
-
-var X12TransactionSet_X12_286 *smithy.Schema
-
-var X12TransactionSet_X12_288 *smithy.Schema
-
-var X12TransactionSet_X12_290 *smithy.Schema
-
-var X12TransactionSet_X12_300 *smithy.Schema
-
-var X12TransactionSet_X12_301 *smithy.Schema
-
-var X12TransactionSet_X12_303 *smithy.Schema
-
-var X12TransactionSet_X12_304 *smithy.Schema
-
-var X12TransactionSet_X12_309 *smithy.Schema
-
-var X12TransactionSet_X12_310 *smithy.Schema
-
-var X12TransactionSet_X12_311 *smithy.Schema
-
-var X12TransactionSet_X12_312 *smithy.Schema
-
-var X12TransactionSet_X12_313 *smithy.Schema
-
-var X12TransactionSet_X12_315 *smithy.Schema
-
-var X12TransactionSet_X12_317 *smithy.Schema
-
-var X12TransactionSet_X12_319 *smithy.Schema
-
-var X12TransactionSet_X12_322 *smithy.Schema
-
-var X12TransactionSet_X12_323 *smithy.Schema
-
-var X12TransactionSet_X12_324 *smithy.Schema
-
-var X12TransactionSet_X12_325 *smithy.Schema
-
-var X12TransactionSet_X12_326 *smithy.Schema
-
-var X12TransactionSet_X12_350 *smithy.Schema
-
-var X12TransactionSet_X12_352 *smithy.Schema
-
-var X12TransactionSet_X12_353 *smithy.Schema
-
-var X12TransactionSet_X12_354 *smithy.Schema
-
-var X12TransactionSet_X12_355 *smithy.Schema
-
-var X12TransactionSet_X12_356 *smithy.Schema
-
-var X12TransactionSet_X12_357 *smithy.Schema
-
-var X12TransactionSet_X12_358 *smithy.Schema
-
-var X12TransactionSet_X12_361 *smithy.Schema
-
-var X12TransactionSet_X12_362 *smithy.Schema
-
-var X12TransactionSet_X12_404 *smithy.Schema
-
-var X12TransactionSet_X12_410 *smithy.Schema
-
-var X12TransactionSet_X12_412 *smithy.Schema
-
-var X12TransactionSet_X12_414 *smithy.Schema
-
-var X12TransactionSet_X12_417 *smithy.Schema
-
-var X12TransactionSet_X12_418 *smithy.Schema
-
-var X12TransactionSet_X12_419 *smithy.Schema
-
-var X12TransactionSet_X12_420 *smithy.Schema
-
-var X12TransactionSet_X12_421 *smithy.Schema
-
-var X12TransactionSet_X12_422 *smithy.Schema
-
-var X12TransactionSet_X12_423 *smithy.Schema
-
-var X12TransactionSet_X12_424 *smithy.Schema
-
-var X12TransactionSet_X12_425 *smithy.Schema
-
-var X12TransactionSet_X12_426 *smithy.Schema
-
-var X12TransactionSet_X12_429 *smithy.Schema
-
-var X12TransactionSet_X12_431 *smithy.Schema
-
-var X12TransactionSet_X12_432 *smithy.Schema
-
-var X12TransactionSet_X12_433 *smithy.Schema
-
-var X12TransactionSet_X12_434 *smithy.Schema
-
-var X12TransactionSet_X12_435 *smithy.Schema
-
-var X12TransactionSet_X12_436 *smithy.Schema
-
-var X12TransactionSet_X12_437 *smithy.Schema
-
-var X12TransactionSet_X12_440 *smithy.Schema
-
-var X12TransactionSet_X12_451 *smithy.Schema
-
-var X12TransactionSet_X12_452 *smithy.Schema
-
-var X12TransactionSet_X12_453 *smithy.Schema
-
-var X12TransactionSet_X12_455 *smithy.Schema
-
-var X12TransactionSet_X12_456 *smithy.Schema
-
-var X12TransactionSet_X12_460 *smithy.Schema
-
-var X12TransactionSet_X12_463 *smithy.Schema
-
-var X12TransactionSet_X12_466 *smithy.Schema
-
-var X12TransactionSet_X12_468 *smithy.Schema
-
-var X12TransactionSet_X12_470 *smithy.Schema
-
-var X12TransactionSet_X12_475 *smithy.Schema
-
-var X12TransactionSet_X12_485 *smithy.Schema
-
-var X12TransactionSet_X12_486 *smithy.Schema
-
-var X12TransactionSet_X12_490 *smithy.Schema
-
-var X12TransactionSet_X12_492 *smithy.Schema
-
-var X12TransactionSet_X12_494 *smithy.Schema
-
-var X12TransactionSet_X12_500 *smithy.Schema
-
-var X12TransactionSet_X12_501 *smithy.Schema
-
-var X12TransactionSet_X12_503 *smithy.Schema
-
-var X12TransactionSet_X12_504 *smithy.Schema
-
-var X12TransactionSet_X12_511 *smithy.Schema
-
-var X12TransactionSet_X12_517 *smithy.Schema
-
-var X12TransactionSet_X12_521 *smithy.Schema
-
-var X12TransactionSet_X12_527 *smithy.Schema
-
-var X12TransactionSet_X12_536 *smithy.Schema
-
-var X12TransactionSet_X12_540 *smithy.Schema
-
-var X12TransactionSet_X12_561 *smithy.Schema
-
-var X12TransactionSet_X12_567 *smithy.Schema
-
-var X12TransactionSet_X12_568 *smithy.Schema
-
-var X12TransactionSet_X12_601 *smithy.Schema
-
-var X12TransactionSet_X12_602 *smithy.Schema
-
-var X12TransactionSet_X12_620 *smithy.Schema
-
-var X12TransactionSet_X12_625 *smithy.Schema
-
-var X12TransactionSet_X12_650 *smithy.Schema
-
-var X12TransactionSet_X12_715 *smithy.Schema
-
-var X12TransactionSet_X12_753 *smithy.Schema
-
-var X12TransactionSet_X12_754 *smithy.Schema
-
-var X12TransactionSet_X12_805 *smithy.Schema
-
-var X12TransactionSet_X12_806 *smithy.Schema
-
-var X12TransactionSet_X12_810 *smithy.Schema
-
-var X12TransactionSet_X12_811 *smithy.Schema
-
-var X12TransactionSet_X12_812 *smithy.Schema
-
-var X12TransactionSet_X12_813 *smithy.Schema
-
-var X12TransactionSet_X12_814 *smithy.Schema
-
-var X12TransactionSet_X12_815 *smithy.Schema
-
-var X12TransactionSet_X12_816 *smithy.Schema
-
-var X12TransactionSet_X12_818 *smithy.Schema
-
-var X12TransactionSet_X12_819 *smithy.Schema
-
-var X12TransactionSet_X12_820 *smithy.Schema
-
-var X12TransactionSet_X12_821 *smithy.Schema
-
-var X12TransactionSet_X12_822 *smithy.Schema
-
-var X12TransactionSet_X12_823 *smithy.Schema
-
-var X12TransactionSet_X12_824 *smithy.Schema
-
-var X12TransactionSet_X12_826 *smithy.Schema
-
-var X12TransactionSet_X12_827 *smithy.Schema
-
-var X12TransactionSet_X12_828 *smithy.Schema
-
-var X12TransactionSet_X12_829 *smithy.Schema
-
-var X12TransactionSet_X12_830 *smithy.Schema
-
-var X12TransactionSet_X12_831 *smithy.Schema
-
-var X12TransactionSet_X12_832 *smithy.Schema
-
-var X12TransactionSet_X12_833 *smithy.Schema
-
-var X12TransactionSet_X12_834 *smithy.Schema
-
-var X12TransactionSet_X12_835 *smithy.Schema
-
-var X12TransactionSet_X12_836 *smithy.Schema
-
-var X12TransactionSet_X12_837 *smithy.Schema
-
-var X12TransactionSet_X12_838 *smithy.Schema
-
-var X12TransactionSet_X12_839 *smithy.Schema
-
-var X12TransactionSet_X12_840 *smithy.Schema
-
-var X12TransactionSet_X12_841 *smithy.Schema
-
-var X12TransactionSet_X12_842 *smithy.Schema
-
-var X12TransactionSet_X12_843 *smithy.Schema
-
-var X12TransactionSet_X12_844 *smithy.Schema
-
-var X12TransactionSet_X12_845 *smithy.Schema
-
-var X12TransactionSet_X12_846 *smithy.Schema
-
-var X12TransactionSet_X12_847 *smithy.Schema
-
-var X12TransactionSet_X12_848 *smithy.Schema
-
-var X12TransactionSet_X12_849 *smithy.Schema
-
-var X12TransactionSet_X12_850 *smithy.Schema
-
-var X12TransactionSet_X12_851 *smithy.Schema
-
-var X12TransactionSet_X12_852 *smithy.Schema
-
-var X12TransactionSet_X12_853 *smithy.Schema
-
-var X12TransactionSet_X12_854 *smithy.Schema
-
-var X12TransactionSet_X12_855 *smithy.Schema
-
-var X12TransactionSet_X12_856 *smithy.Schema
-
-var X12TransactionSet_X12_857 *smithy.Schema
-
-var X12TransactionSet_X12_858 *smithy.Schema
-
-var X12TransactionSet_X12_859 *smithy.Schema
-
-var X12TransactionSet_X12_860 *smithy.Schema
-
-var X12TransactionSet_X12_861 *smithy.Schema
-
-var X12TransactionSet_X12_862 *smithy.Schema
-
-var X12TransactionSet_X12_863 *smithy.Schema
-
-var X12TransactionSet_X12_864 *smithy.Schema
-
-var X12TransactionSet_X12_865 *smithy.Schema
-
-var X12TransactionSet_X12_866 *smithy.Schema
-
-var X12TransactionSet_X12_867 *smithy.Schema
-
-var X12TransactionSet_X12_868 *smithy.Schema
-
-var X12TransactionSet_X12_869 *smithy.Schema
-
-var X12TransactionSet_X12_870 *smithy.Schema
-
-var X12TransactionSet_X12_871 *smithy.Schema
-
-var X12TransactionSet_X12_872 *smithy.Schema
-
-var X12TransactionSet_X12_873 *smithy.Schema
-
-var X12TransactionSet_X12_874 *smithy.Schema
-
-var X12TransactionSet_X12_875 *smithy.Schema
-
-var X12TransactionSet_X12_876 *smithy.Schema
-
-var X12TransactionSet_X12_877 *smithy.Schema
-
-var X12TransactionSet_X12_878 *smithy.Schema
-
-var X12TransactionSet_X12_879 *smithy.Schema
-
-var X12TransactionSet_X12_880 *smithy.Schema
-
-var X12TransactionSet_X12_881 *smithy.Schema
-
-var X12TransactionSet_X12_882 *smithy.Schema
-
-var X12TransactionSet_X12_883 *smithy.Schema
-
-var X12TransactionSet_X12_884 *smithy.Schema
-
-var X12TransactionSet_X12_885 *smithy.Schema
-
-var X12TransactionSet_X12_886 *smithy.Schema
-
-var X12TransactionSet_X12_887 *smithy.Schema
-
-var X12TransactionSet_X12_888 *smithy.Schema
-
-var X12TransactionSet_X12_889 *smithy.Schema
-
-var X12TransactionSet_X12_891 *smithy.Schema
-
-var X12TransactionSet_X12_893 *smithy.Schema
-
-var X12TransactionSet_X12_894 *smithy.Schema
-
-var X12TransactionSet_X12_895 *smithy.Schema
-
-var X12TransactionSet_X12_896 *smithy.Schema
-
-var X12TransactionSet_X12_920 *smithy.Schema
-
-var X12TransactionSet_X12_924 *smithy.Schema
-
-var X12TransactionSet_X12_925 *smithy.Schema
-
-var X12TransactionSet_X12_926 *smithy.Schema
-
-var X12TransactionSet_X12_928 *smithy.Schema
-
-var X12TransactionSet_X12_940 *smithy.Schema
-
-var X12TransactionSet_X12_943 *smithy.Schema
-
-var X12TransactionSet_X12_944 *smithy.Schema
-
-var X12TransactionSet_X12_945 *smithy.Schema
-
-var X12TransactionSet_X12_947 *smithy.Schema
-
-var X12TransactionSet_X12_980 *smithy.Schema
-
-var X12TransactionSet_X12_990 *smithy.Schema
-
-var X12TransactionSet_X12_993 *smithy.Schema
-
-var X12TransactionSet_X12_996 *smithy.Schema
-
-var X12TransactionSet_X12_997 *smithy.Schema
-
-var X12TransactionSet_X12_998 *smithy.Schema
-
-var X12TransactionSet_X12_999 *smithy.Schema
-
-var X12TransactionSet_X12_270_X279 *smithy.Schema
-
-var X12TransactionSet_X12_271_X279 *smithy.Schema
-
-var X12TransactionSet_X12_275_X210 *smithy.Schema
-
-var X12TransactionSet_X12_275_X211 *smithy.Schema
-
-var X12TransactionSet_X12_276_X212 *smithy.Schema
-
-var X12TransactionSet_X12_277_X212 *smithy.Schema
-
-var X12TransactionSet_X12_277_X214 *smithy.Schema
-
-var X12TransactionSet_X12_277_X364 *smithy.Schema
-
-var X12TransactionSet_X12_278_X217 *smithy.Schema
-
-var X12TransactionSet_X12_820_X218 *smithy.Schema
-
-var X12TransactionSet_X12_820_X306 *smithy.Schema
-
-var X12TransactionSet_X12_824_X186 *smithy.Schema
-
-var X12TransactionSet_X12_834_X220 *smithy.Schema
-
-var X12TransactionSet_X12_834_X307 *smithy.Schema
-
-var X12TransactionSet_X12_834_X318 *smithy.Schema
-
-var X12TransactionSet_X12_835_X221 *smithy.Schema
-
-var X12TransactionSet_X12_837_X222 *smithy.Schema
-
-var X12TransactionSet_X12_837_X223 *smithy.Schema
-
-var X12TransactionSet_X12_837_X224 *smithy.Schema
-
-var X12TransactionSet_X12_837_X291 *smithy.Schema
-
-var X12TransactionSet_X12_837_X292 *smithy.Schema
-
-var X12TransactionSet_X12_837_X298 *smithy.Schema
-
-var X12TransactionSet_X12_999_X231 *smithy.Schema
-
-var _X12UsageIndicatorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12UsageIndicatorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _X12ValidateEdi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ValidateEdi",
-}, smithy.ShapeTypeBoolean, 0)
-
-var X12ValidationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ValidationOptions",
-}, smithy.ShapeTypeStructure, 1)
-var X12ValidationOptions_validationRules *smithy.Schema
-
-var X12ValidationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ValidationRule",
-}, smithy.ShapeTypeUnion, 3)
-var X12ValidationRule_codeListValidationRule *smithy.Schema
-
-var X12ValidationRule_elementLengthValidationRule *smithy.Schema
-
-var X12ValidationRule_elementRequirementValidationRule *smithy.Schema
-
-var _X12ValidationRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12ValidationRules",
-}, smithy.ShapeTypeList, 1)
-var _X12ValidationRules_member *smithy.Schema
-
-var X12Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "X12Version",
-}, smithy.ShapeTypeEnum, 6)
-var X12Version_VERSION_4010 *smithy.Schema
-
-var X12Version_VERSION_4030 *smithy.Schema
-
-var X12Version_VERSION_4050 *smithy.Schema
-
-var X12Version_VERSION_4060 *smithy.Schema
-
-var X12Version_VERSION_5010 *smithy.Schema
-
-var X12Version_VERSION_5010_HIPAA *smithy.Schema
-
-var CreateCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateCapabilityRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateCapabilityRequest_name *smithy.Schema
-
-var CreateCapabilityRequest_type *smithy.Schema
-
-var CreateCapabilityRequest_configuration *smithy.Schema
-
-var CreateCapabilityRequest_instructionsDocuments *smithy.Schema
-
-var CreateCapabilityRequest_clientToken *smithy.Schema
-
-var CreateCapabilityRequest_tags *smithy.Schema
-
-var CreateCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateCapabilityResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateCapabilityResponse_capabilityId *smithy.Schema
-
-var CreateCapabilityResponse_capabilityArn *smithy.Schema
-
-var CreateCapabilityResponse_name *smithy.Schema
-
-var CreateCapabilityResponse_type *smithy.Schema
-
-var CreateCapabilityResponse_configuration *smithy.Schema
-
-var CreateCapabilityResponse_instructionsDocuments *smithy.Schema
-
-var CreateCapabilityResponse_createdAt *smithy.Schema
-
-var CreatePartnershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreatePartnershipRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreatePartnershipRequest_profileId *smithy.Schema
-
-var CreatePartnershipRequest_name *smithy.Schema
-
-var CreatePartnershipRequest_email *smithy.Schema
-
-var CreatePartnershipRequest_phone *smithy.Schema
-
-var CreatePartnershipRequest_capabilities *smithy.Schema
-
-var CreatePartnershipRequest_capabilityOptions *smithy.Schema
-
-var CreatePartnershipRequest_clientToken *smithy.Schema
-
-var CreatePartnershipRequest_tags *smithy.Schema
-
-var CreatePartnershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreatePartnershipResponse",
-}, smithy.ShapeTypeStructure, 10)
-var CreatePartnershipResponse_profileId *smithy.Schema
-
-var CreatePartnershipResponse_partnershipId *smithy.Schema
-
-var CreatePartnershipResponse_partnershipArn *smithy.Schema
-
-var CreatePartnershipResponse_name *smithy.Schema
-
-var CreatePartnershipResponse_email *smithy.Schema
-
-var CreatePartnershipResponse_phone *smithy.Schema
-
-var CreatePartnershipResponse_capabilities *smithy.Schema
-
-var CreatePartnershipResponse_capabilityOptions *smithy.Schema
-
-var CreatePartnershipResponse_tradingPartnerId *smithy.Schema
-
-var CreatePartnershipResponse_createdAt *smithy.Schema
-
-var CreateProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateProfileRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateProfileRequest_name *smithy.Schema
-
-var CreateProfileRequest_email *smithy.Schema
-
-var CreateProfileRequest_phone *smithy.Schema
-
-var CreateProfileRequest_businessName *smithy.Schema
-
-var CreateProfileRequest_logging *smithy.Schema
-
-var CreateProfileRequest_clientToken *smithy.Schema
-
-var CreateProfileRequest_tags *smithy.Schema
-
-var CreateProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateProfileResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateProfileResponse_profileId *smithy.Schema
-
-var CreateProfileResponse_profileArn *smithy.Schema
-
-var CreateProfileResponse_name *smithy.Schema
-
-var CreateProfileResponse_businessName *smithy.Schema
-
-var CreateProfileResponse_phone *smithy.Schema
-
-var CreateProfileResponse_email *smithy.Schema
-
-var CreateProfileResponse_logging *smithy.Schema
-
-var CreateProfileResponse_logGroupName *smithy.Schema
-
-var CreateProfileResponse_createdAt *smithy.Schema
-
-var CreateStarterMappingTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateStarterMappingTemplateRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateStarterMappingTemplateRequest_outputSampleLocation *smithy.Schema
-
-var CreateStarterMappingTemplateRequest_mappingType *smithy.Schema
-
-var CreateStarterMappingTemplateRequest_templateDetails *smithy.Schema
-
-var CreateStarterMappingTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateStarterMappingTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateStarterMappingTemplateResponse_mappingTemplate *smithy.Schema
-
-var CreateTransformerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateTransformerRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateTransformerRequest_name *smithy.Schema
-
-var CreateTransformerRequest_clientToken *smithy.Schema
-
-var CreateTransformerRequest_tags *smithy.Schema
-
-var CreateTransformerRequest_fileFormat *smithy.Schema
-
-var CreateTransformerRequest_mappingTemplate *smithy.Schema
-
-var CreateTransformerRequest_ediType *smithy.Schema
-
-var CreateTransformerRequest_sampleDocument *smithy.Schema
-
-var CreateTransformerRequest_inputConversion *smithy.Schema
-
-var CreateTransformerRequest_mapping *smithy.Schema
-
-var CreateTransformerRequest_outputConversion *smithy.Schema
-
-var CreateTransformerRequest_sampleDocuments *smithy.Schema
-
-var CreateTransformerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "CreateTransformerResponse",
-}, smithy.ShapeTypeStructure, 13)
-var CreateTransformerResponse_transformerId *smithy.Schema
-
-var CreateTransformerResponse_transformerArn *smithy.Schema
-
-var CreateTransformerResponse_name *smithy.Schema
-
-var CreateTransformerResponse_status *smithy.Schema
-
-var CreateTransformerResponse_createdAt *smithy.Schema
-
-var CreateTransformerResponse_fileFormat *smithy.Schema
-
-var CreateTransformerResponse_mappingTemplate *smithy.Schema
-
-var CreateTransformerResponse_ediType *smithy.Schema
-
-var CreateTransformerResponse_sampleDocument *smithy.Schema
-
-var CreateTransformerResponse_inputConversion *smithy.Schema
-
-var CreateTransformerResponse_mapping *smithy.Schema
-
-var CreateTransformerResponse_outputConversion *smithy.Schema
-
-var CreateTransformerResponse_sampleDocuments *smithy.Schema
-
-var DeleteCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteCapabilityRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCapabilityRequest_capabilityId *smithy.Schema
-
-var DeletePartnershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeletePartnershipRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePartnershipRequest_partnershipId *smithy.Schema
-
-var DeleteProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteProfileRequest_profileId *smithy.Schema
-
-var DeleteTransformerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "DeleteTransformerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTransformerRequest_transformerId *smithy.Schema
-
-var GenerateMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GenerateMappingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GenerateMappingRequest_inputFileContent *smithy.Schema
-
-var GenerateMappingRequest_outputFileContent *smithy.Schema
-
-var GenerateMappingRequest_mappingType *smithy.Schema
-
-var GenerateMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GenerateMappingResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GenerateMappingResponse_mappingTemplate *smithy.Schema
-
-var GenerateMappingResponse_mappingAccuracy *smithy.Schema
-
-var GetCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetCapabilityRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCapabilityRequest_capabilityId *smithy.Schema
-
-var GetCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetCapabilityResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetCapabilityResponse_capabilityId *smithy.Schema
-
-var GetCapabilityResponse_capabilityArn *smithy.Schema
-
-var GetCapabilityResponse_name *smithy.Schema
-
-var GetCapabilityResponse_type *smithy.Schema
-
-var GetCapabilityResponse_configuration *smithy.Schema
-
-var GetCapabilityResponse_instructionsDocuments *smithy.Schema
-
-var GetCapabilityResponse_createdAt *smithy.Schema
-
-var GetCapabilityResponse_modifiedAt *smithy.Schema
-
-var GetPartnershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetPartnershipRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPartnershipRequest_partnershipId *smithy.Schema
-
-var GetPartnershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetPartnershipResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetPartnershipResponse_profileId *smithy.Schema
-
-var GetPartnershipResponse_partnershipId *smithy.Schema
-
-var GetPartnershipResponse_partnershipArn *smithy.Schema
-
-var GetPartnershipResponse_name *smithy.Schema
-
-var GetPartnershipResponse_email *smithy.Schema
-
-var GetPartnershipResponse_phone *smithy.Schema
-
-var GetPartnershipResponse_capabilities *smithy.Schema
-
-var GetPartnershipResponse_capabilityOptions *smithy.Schema
-
-var GetPartnershipResponse_tradingPartnerId *smithy.Schema
-
-var GetPartnershipResponse_createdAt *smithy.Schema
-
-var GetPartnershipResponse_modifiedAt *smithy.Schema
-
-var GetProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetProfileRequest_profileId *smithy.Schema
-
-var GetProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetProfileResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetProfileResponse_profileId *smithy.Schema
-
-var GetProfileResponse_profileArn *smithy.Schema
-
-var GetProfileResponse_name *smithy.Schema
-
-var GetProfileResponse_email *smithy.Schema
-
-var GetProfileResponse_phone *smithy.Schema
-
-var GetProfileResponse_businessName *smithy.Schema
-
-var GetProfileResponse_logging *smithy.Schema
-
-var GetProfileResponse_logGroupName *smithy.Schema
-
-var GetProfileResponse_createdAt *smithy.Schema
-
-var GetProfileResponse_modifiedAt *smithy.Schema
-
-var GetTransformerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTransformerRequest_transformerId *smithy.Schema
-
-var GetTransformerJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformerJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetTransformerJobRequest_transformerJobId *smithy.Schema
-
-var GetTransformerJobRequest_transformerId *smithy.Schema
-
-var GetTransformerJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformerJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetTransformerJobResponse_status *smithy.Schema
-
-var GetTransformerJobResponse_outputFiles *smithy.Schema
-
-var GetTransformerJobResponse_message *smithy.Schema
-
-var GetTransformerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "GetTransformerResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetTransformerResponse_transformerId *smithy.Schema
-
-var GetTransformerResponse_transformerArn *smithy.Schema
-
-var GetTransformerResponse_name *smithy.Schema
-
-var GetTransformerResponse_status *smithy.Schema
-
-var GetTransformerResponse_createdAt *smithy.Schema
-
-var GetTransformerResponse_modifiedAt *smithy.Schema
-
-var GetTransformerResponse_fileFormat *smithy.Schema
-
-var GetTransformerResponse_mappingTemplate *smithy.Schema
-
-var GetTransformerResponse_ediType *smithy.Schema
-
-var GetTransformerResponse_sampleDocument *smithy.Schema
-
-var GetTransformerResponse_inputConversion *smithy.Schema
-
-var GetTransformerResponse_mapping *smithy.Schema
-
-var GetTransformerResponse_outputConversion *smithy.Schema
-
-var GetTransformerResponse_sampleDocuments *smithy.Schema
-
-var ListCapabilitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListCapabilitiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCapabilitiesRequest_nextToken *smithy.Schema
-
-var ListCapabilitiesRequest_maxResults *smithy.Schema
-
-var ListCapabilitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListCapabilitiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCapabilitiesResponse_capabilities *smithy.Schema
-
-var ListCapabilitiesResponse_nextToken *smithy.Schema
-
-var ListPartnershipsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListPartnershipsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPartnershipsRequest_profileId *smithy.Schema
-
-var ListPartnershipsRequest_nextToken *smithy.Schema
-
-var ListPartnershipsRequest_maxResults *smithy.Schema
-
-var ListPartnershipsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListPartnershipsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPartnershipsResponse_partnerships *smithy.Schema
-
-var ListPartnershipsResponse_nextToken *smithy.Schema
-
-var ListProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListProfilesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfilesRequest_nextToken *smithy.Schema
-
-var ListProfilesRequest_maxResults *smithy.Schema
-
-var ListProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfilesResponse_profiles *smithy.Schema
-
-var ListProfilesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTransformersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTransformersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTransformersRequest_nextToken *smithy.Schema
-
-var ListTransformersRequest_maxResults *smithy.Schema
-
-var ListTransformersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "ListTransformersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTransformersResponse_transformers *smithy.Schema
-
-var ListTransformersResponse_nextToken *smithy.Schema
-
-var StartTransformerJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartTransformerJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartTransformerJobRequest_inputFile *smithy.Schema
-
-var StartTransformerJobRequest_outputLocation *smithy.Schema
-
-var StartTransformerJobRequest_transformerId *smithy.Schema
-
-var StartTransformerJobRequest_clientToken *smithy.Schema
-
-var StartTransformerJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "StartTransformerJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartTransformerJobResponse_transformerJobId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TestConversionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestConversionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TestConversionRequest_source *smithy.Schema
-
-var TestConversionRequest_target *smithy.Schema
-
-var TestConversionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestConversionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var TestConversionResponse_convertedFileContent *smithy.Schema
-
-var TestConversionResponse_validationMessages *smithy.Schema
-
-var TestMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestMappingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var TestMappingRequest_inputFileContent *smithy.Schema
-
-var TestMappingRequest_mappingTemplate *smithy.Schema
-
-var TestMappingRequest_fileFormat *smithy.Schema
-
-var TestMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestMappingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var TestMappingResponse_mappedFileContent *smithy.Schema
-
-var TestParsingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestParsingRequest",
-}, smithy.ShapeTypeStructure, 4)
-var TestParsingRequest_inputFile *smithy.Schema
-
-var TestParsingRequest_fileFormat *smithy.Schema
-
-var TestParsingRequest_ediType *smithy.Schema
-
-var TestParsingRequest_advancedOptions *smithy.Schema
-
-var TestParsingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "TestParsingResponse",
-}, smithy.ShapeTypeStructure, 3)
-var TestParsingResponse_parsedFileContent *smithy.Schema
-
-var TestParsingResponse_parsedSplitFileContents *smithy.Schema
-
-var TestParsingResponse_validationMessages *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateCapabilityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCapabilityRequest_capabilityId *smithy.Schema
-
-var UpdateCapabilityRequest_name *smithy.Schema
-
-var UpdateCapabilityRequest_configuration *smithy.Schema
-
-var UpdateCapabilityRequest_instructionsDocuments *smithy.Schema
-
-var UpdateCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateCapabilityResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateCapabilityResponse_capabilityId *smithy.Schema
-
-var UpdateCapabilityResponse_capabilityArn *smithy.Schema
-
-var UpdateCapabilityResponse_name *smithy.Schema
-
-var UpdateCapabilityResponse_type *smithy.Schema
-
-var UpdateCapabilityResponse_configuration *smithy.Schema
-
-var UpdateCapabilityResponse_instructionsDocuments *smithy.Schema
-
-var UpdateCapabilityResponse_createdAt *smithy.Schema
-
-var UpdateCapabilityResponse_modifiedAt *smithy.Schema
-
-var UpdatePartnershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdatePartnershipRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdatePartnershipRequest_partnershipId *smithy.Schema
-
-var UpdatePartnershipRequest_name *smithy.Schema
-
-var UpdatePartnershipRequest_capabilities *smithy.Schema
-
-var UpdatePartnershipRequest_capabilityOptions *smithy.Schema
-
-var UpdatePartnershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdatePartnershipResponse",
-}, smithy.ShapeTypeStructure, 11)
-var UpdatePartnershipResponse_profileId *smithy.Schema
-
-var UpdatePartnershipResponse_partnershipId *smithy.Schema
-
-var UpdatePartnershipResponse_partnershipArn *smithy.Schema
-
-var UpdatePartnershipResponse_name *smithy.Schema
-
-var UpdatePartnershipResponse_email *smithy.Schema
-
-var UpdatePartnershipResponse_phone *smithy.Schema
-
-var UpdatePartnershipResponse_capabilities *smithy.Schema
-
-var UpdatePartnershipResponse_capabilityOptions *smithy.Schema
-
-var UpdatePartnershipResponse_tradingPartnerId *smithy.Schema
-
-var UpdatePartnershipResponse_createdAt *smithy.Schema
-
-var UpdatePartnershipResponse_modifiedAt *smithy.Schema
-
-var UpdateProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateProfileRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateProfileRequest_profileId *smithy.Schema
-
-var UpdateProfileRequest_name *smithy.Schema
-
-var UpdateProfileRequest_email *smithy.Schema
-
-var UpdateProfileRequest_phone *smithy.Schema
-
-var UpdateProfileRequest_businessName *smithy.Schema
-
-var UpdateProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateProfileResponse",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateProfileResponse_profileId *smithy.Schema
-
-var UpdateProfileResponse_profileArn *smithy.Schema
-
-var UpdateProfileResponse_name *smithy.Schema
-
-var UpdateProfileResponse_email *smithy.Schema
-
-var UpdateProfileResponse_phone *smithy.Schema
-
-var UpdateProfileResponse_businessName *smithy.Schema
-
-var UpdateProfileResponse_logging *smithy.Schema
-
-var UpdateProfileResponse_logGroupName *smithy.Schema
-
-var UpdateProfileResponse_createdAt *smithy.Schema
-
-var UpdateProfileResponse_modifiedAt *smithy.Schema
-
-var UpdateTransformerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateTransformerRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateTransformerRequest_transformerId *smithy.Schema
-
-var UpdateTransformerRequest_name *smithy.Schema
-
-var UpdateTransformerRequest_status *smithy.Schema
-
-var UpdateTransformerRequest_fileFormat *smithy.Schema
-
-var UpdateTransformerRequest_mappingTemplate *smithy.Schema
-
-var UpdateTransformerRequest_ediType *smithy.Schema
-
-var UpdateTransformerRequest_sampleDocument *smithy.Schema
-
-var UpdateTransformerRequest_inputConversion *smithy.Schema
-
-var UpdateTransformerRequest_mapping *smithy.Schema
-
-var UpdateTransformerRequest_outputConversion *smithy.Schema
-
-var UpdateTransformerRequest_sampleDocuments *smithy.Schema
-
-var UpdateTransformerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.b2bi",
-	Name:      "UpdateTransformerResponse",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateTransformerResponse_transformerId *smithy.Schema
-
-var UpdateTransformerResponse_transformerArn *smithy.Schema
-
-var UpdateTransformerResponse_name *smithy.Schema
-
-var UpdateTransformerResponse_status *smithy.Schema
-
-var UpdateTransformerResponse_createdAt *smithy.Schema
-
-var UpdateTransformerResponse_modifiedAt *smithy.Schema
-
-var UpdateTransformerResponse_fileFormat *smithy.Schema
-
-var UpdateTransformerResponse_mappingTemplate *smithy.Schema
-
-var UpdateTransformerResponse_ediType *smithy.Schema
-
-var UpdateTransformerResponse_sampleDocument *smithy.Schema
-
-var UpdateTransformerResponse_inputConversion *smithy.Schema
-
-var UpdateTransformerResponse_mapping *smithy.Schema
-
-var UpdateTransformerResponse_outputConversion *smithy.Schema
-
-var UpdateTransformerResponse_sampleDocuments *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	X12SplitBy_NONE = X12SplitBy.AddMember("NONE", smithyprelude.Unit)
-
-	X12SplitBy_TRANSACTION = X12SplitBy.AddMember("TRANSACTION", smithyprelude.Unit)
-
-	X12SplitOptions_splitBy = X12SplitOptions.AddMember("splitBy", X12SplitBy)
-
-	_CodeList_member = _CodeList.AddMember("member", smithyprelude.String)
-
-	X12CodeListValidationRule_elementId = X12CodeListValidationRule.AddMember("elementId", _ElementId)
-
-	X12CodeListValidationRule_codesToAdd = X12CodeListValidationRule.AddMember("codesToAdd", _CodeList)
-
-	X12CodeListValidationRule_codesToRemove = X12CodeListValidationRule.AddMember("codesToRemove", _CodeList)
-
-	X12ElementLengthValidationRule_elementId = X12ElementLengthValidationRule.AddMember("elementId", _ElementId)
-
-	X12ElementLengthValidationRule_maxLength = X12ElementLengthValidationRule.AddMember("maxLength", smithyprelude.Integer)
-
-	X12ElementLengthValidationRule_minLength = X12ElementLengthValidationRule.AddMember("minLength", smithyprelude.Integer)
-
-	ElementRequirement_OPTIONAL = ElementRequirement.AddMember("OPTIONAL", smithyprelude.Unit)
-
-	ElementRequirement_MANDATORY = ElementRequirement.AddMember("MANDATORY", smithyprelude.Unit)
-
-	X12ElementRequirementValidationRule_elementPosition = X12ElementRequirementValidationRule.AddMember("elementPosition", _ElementPosition)
-
-	X12ElementRequirementValidationRule_requirement = X12ElementRequirementValidationRule.AddMember("requirement", ElementRequirement)
-
-	X12ValidationRule_codeListValidationRule = X12ValidationRule.AddMember("codeListValidationRule", X12CodeListValidationRule)
-
-	X12ValidationRule_elementLengthValidationRule = X12ValidationRule.AddMember("elementLengthValidationRule", X12ElementLengthValidationRule)
-
-	X12ValidationRule_elementRequirementValidationRule = X12ValidationRule.AddMember("elementRequirementValidationRule", X12ElementRequirementValidationRule)
-
-	_X12ValidationRules_member = _X12ValidationRules.AddMember("member", X12ValidationRule)
-
-	X12ValidationOptions_validationRules = X12ValidationOptions.AddMember("validationRules", _X12ValidationRules)
-
-	X12AdvancedOptions_splitOptions = X12AdvancedOptions.AddMember("splitOptions", X12SplitOptions)
-
-	X12AdvancedOptions_validationOptions = X12AdvancedOptions.AddMember("validationOptions", X12ValidationOptions)
-
-	AdvancedOptions_x12 = AdvancedOptions.AddMember("x12", X12AdvancedOptions)
-
-	CapabilityDirection_INBOUND = CapabilityDirection.AddMember("INBOUND", smithyprelude.Unit)
-
-	CapabilityDirection_OUTBOUND = CapabilityDirection.AddMember("OUTBOUND", smithyprelude.Unit)
-
-	X12TransactionSet_X12_100 = X12TransactionSet.AddMember("X12_100", smithyprelude.Unit)
-
-	X12TransactionSet_X12_101 = X12TransactionSet.AddMember("X12_101", smithyprelude.Unit)
-
-	X12TransactionSet_X12_102 = X12TransactionSet.AddMember("X12_102", smithyprelude.Unit)
-
-	X12TransactionSet_X12_103 = X12TransactionSet.AddMember("X12_103", smithyprelude.Unit)
-
-	X12TransactionSet_X12_104 = X12TransactionSet.AddMember("X12_104", smithyprelude.Unit)
-
-	X12TransactionSet_X12_105 = X12TransactionSet.AddMember("X12_105", smithyprelude.Unit)
-
-	X12TransactionSet_X12_106 = X12TransactionSet.AddMember("X12_106", smithyprelude.Unit)
-
-	X12TransactionSet_X12_107 = X12TransactionSet.AddMember("X12_107", smithyprelude.Unit)
-
-	X12TransactionSet_X12_108 = X12TransactionSet.AddMember("X12_108", smithyprelude.Unit)
-
-	X12TransactionSet_X12_109 = X12TransactionSet.AddMember("X12_109", smithyprelude.Unit)
-
-	X12TransactionSet_X12_110 = X12TransactionSet.AddMember("X12_110", smithyprelude.Unit)
-
-	X12TransactionSet_X12_111 = X12TransactionSet.AddMember("X12_111", smithyprelude.Unit)
-
-	X12TransactionSet_X12_112 = X12TransactionSet.AddMember("X12_112", smithyprelude.Unit)
-
-	X12TransactionSet_X12_113 = X12TransactionSet.AddMember("X12_113", smithyprelude.Unit)
-
-	X12TransactionSet_X12_120 = X12TransactionSet.AddMember("X12_120", smithyprelude.Unit)
-
-	X12TransactionSet_X12_121 = X12TransactionSet.AddMember("X12_121", smithyprelude.Unit)
-
-	X12TransactionSet_X12_124 = X12TransactionSet.AddMember("X12_124", smithyprelude.Unit)
-
-	X12TransactionSet_X12_125 = X12TransactionSet.AddMember("X12_125", smithyprelude.Unit)
-
-	X12TransactionSet_X12_126 = X12TransactionSet.AddMember("X12_126", smithyprelude.Unit)
-
-	X12TransactionSet_X12_127 = X12TransactionSet.AddMember("X12_127", smithyprelude.Unit)
-
-	X12TransactionSet_X12_128 = X12TransactionSet.AddMember("X12_128", smithyprelude.Unit)
-
-	X12TransactionSet_X12_129 = X12TransactionSet.AddMember("X12_129", smithyprelude.Unit)
-
-	X12TransactionSet_X12_130 = X12TransactionSet.AddMember("X12_130", smithyprelude.Unit)
-
-	X12TransactionSet_X12_131 = X12TransactionSet.AddMember("X12_131", smithyprelude.Unit)
-
-	X12TransactionSet_X12_132 = X12TransactionSet.AddMember("X12_132", smithyprelude.Unit)
-
-	X12TransactionSet_X12_133 = X12TransactionSet.AddMember("X12_133", smithyprelude.Unit)
-
-	X12TransactionSet_X12_135 = X12TransactionSet.AddMember("X12_135", smithyprelude.Unit)
-
-	X12TransactionSet_X12_138 = X12TransactionSet.AddMember("X12_138", smithyprelude.Unit)
-
-	X12TransactionSet_X12_139 = X12TransactionSet.AddMember("X12_139", smithyprelude.Unit)
-
-	X12TransactionSet_X12_140 = X12TransactionSet.AddMember("X12_140", smithyprelude.Unit)
-
-	X12TransactionSet_X12_141 = X12TransactionSet.AddMember("X12_141", smithyprelude.Unit)
-
-	X12TransactionSet_X12_142 = X12TransactionSet.AddMember("X12_142", smithyprelude.Unit)
-
-	X12TransactionSet_X12_143 = X12TransactionSet.AddMember("X12_143", smithyprelude.Unit)
-
-	X12TransactionSet_X12_144 = X12TransactionSet.AddMember("X12_144", smithyprelude.Unit)
-
-	X12TransactionSet_X12_146 = X12TransactionSet.AddMember("X12_146", smithyprelude.Unit)
-
-	X12TransactionSet_X12_147 = X12TransactionSet.AddMember("X12_147", smithyprelude.Unit)
-
-	X12TransactionSet_X12_148 = X12TransactionSet.AddMember("X12_148", smithyprelude.Unit)
-
-	X12TransactionSet_X12_149 = X12TransactionSet.AddMember("X12_149", smithyprelude.Unit)
-
-	X12TransactionSet_X12_150 = X12TransactionSet.AddMember("X12_150", smithyprelude.Unit)
-
-	X12TransactionSet_X12_151 = X12TransactionSet.AddMember("X12_151", smithyprelude.Unit)
-
-	X12TransactionSet_X12_152 = X12TransactionSet.AddMember("X12_152", smithyprelude.Unit)
-
-	X12TransactionSet_X12_153 = X12TransactionSet.AddMember("X12_153", smithyprelude.Unit)
-
-	X12TransactionSet_X12_154 = X12TransactionSet.AddMember("X12_154", smithyprelude.Unit)
-
-	X12TransactionSet_X12_155 = X12TransactionSet.AddMember("X12_155", smithyprelude.Unit)
-
-	X12TransactionSet_X12_157 = X12TransactionSet.AddMember("X12_157", smithyprelude.Unit)
-
-	X12TransactionSet_X12_158 = X12TransactionSet.AddMember("X12_158", smithyprelude.Unit)
-
-	X12TransactionSet_X12_159 = X12TransactionSet.AddMember("X12_159", smithyprelude.Unit)
-
-	X12TransactionSet_X12_160 = X12TransactionSet.AddMember("X12_160", smithyprelude.Unit)
-
-	X12TransactionSet_X12_161 = X12TransactionSet.AddMember("X12_161", smithyprelude.Unit)
-
-	X12TransactionSet_X12_163 = X12TransactionSet.AddMember("X12_163", smithyprelude.Unit)
-
-	X12TransactionSet_X12_170 = X12TransactionSet.AddMember("X12_170", smithyprelude.Unit)
-
-	X12TransactionSet_X12_175 = X12TransactionSet.AddMember("X12_175", smithyprelude.Unit)
-
-	X12TransactionSet_X12_176 = X12TransactionSet.AddMember("X12_176", smithyprelude.Unit)
-
-	X12TransactionSet_X12_179 = X12TransactionSet.AddMember("X12_179", smithyprelude.Unit)
-
-	X12TransactionSet_X12_180 = X12TransactionSet.AddMember("X12_180", smithyprelude.Unit)
-
-	X12TransactionSet_X12_185 = X12TransactionSet.AddMember("X12_185", smithyprelude.Unit)
-
-	X12TransactionSet_X12_186 = X12TransactionSet.AddMember("X12_186", smithyprelude.Unit)
-
-	X12TransactionSet_X12_187 = X12TransactionSet.AddMember("X12_187", smithyprelude.Unit)
-
-	X12TransactionSet_X12_188 = X12TransactionSet.AddMember("X12_188", smithyprelude.Unit)
-
-	X12TransactionSet_X12_189 = X12TransactionSet.AddMember("X12_189", smithyprelude.Unit)
-
-	X12TransactionSet_X12_190 = X12TransactionSet.AddMember("X12_190", smithyprelude.Unit)
-
-	X12TransactionSet_X12_191 = X12TransactionSet.AddMember("X12_191", smithyprelude.Unit)
-
-	X12TransactionSet_X12_194 = X12TransactionSet.AddMember("X12_194", smithyprelude.Unit)
-
-	X12TransactionSet_X12_195 = X12TransactionSet.AddMember("X12_195", smithyprelude.Unit)
-
-	X12TransactionSet_X12_196 = X12TransactionSet.AddMember("X12_196", smithyprelude.Unit)
-
-	X12TransactionSet_X12_197 = X12TransactionSet.AddMember("X12_197", smithyprelude.Unit)
-
-	X12TransactionSet_X12_198 = X12TransactionSet.AddMember("X12_198", smithyprelude.Unit)
-
-	X12TransactionSet_X12_199 = X12TransactionSet.AddMember("X12_199", smithyprelude.Unit)
-
-	X12TransactionSet_X12_200 = X12TransactionSet.AddMember("X12_200", smithyprelude.Unit)
-
-	X12TransactionSet_X12_201 = X12TransactionSet.AddMember("X12_201", smithyprelude.Unit)
-
-	X12TransactionSet_X12_202 = X12TransactionSet.AddMember("X12_202", smithyprelude.Unit)
-
-	X12TransactionSet_X12_203 = X12TransactionSet.AddMember("X12_203", smithyprelude.Unit)
-
-	X12TransactionSet_X12_204 = X12TransactionSet.AddMember("X12_204", smithyprelude.Unit)
-
-	X12TransactionSet_X12_205 = X12TransactionSet.AddMember("X12_205", smithyprelude.Unit)
-
-	X12TransactionSet_X12_206 = X12TransactionSet.AddMember("X12_206", smithyprelude.Unit)
-
-	X12TransactionSet_X12_210 = X12TransactionSet.AddMember("X12_210", smithyprelude.Unit)
-
-	X12TransactionSet_X12_211 = X12TransactionSet.AddMember("X12_211", smithyprelude.Unit)
-
-	X12TransactionSet_X12_212 = X12TransactionSet.AddMember("X12_212", smithyprelude.Unit)
-
-	X12TransactionSet_X12_213 = X12TransactionSet.AddMember("X12_213", smithyprelude.Unit)
-
-	X12TransactionSet_X12_214 = X12TransactionSet.AddMember("X12_214", smithyprelude.Unit)
-
-	X12TransactionSet_X12_215 = X12TransactionSet.AddMember("X12_215", smithyprelude.Unit)
-
-	X12TransactionSet_X12_216 = X12TransactionSet.AddMember("X12_216", smithyprelude.Unit)
-
-	X12TransactionSet_X12_217 = X12TransactionSet.AddMember("X12_217", smithyprelude.Unit)
-
-	X12TransactionSet_X12_218 = X12TransactionSet.AddMember("X12_218", smithyprelude.Unit)
-
-	X12TransactionSet_X12_219 = X12TransactionSet.AddMember("X12_219", smithyprelude.Unit)
-
-	X12TransactionSet_X12_220 = X12TransactionSet.AddMember("X12_220", smithyprelude.Unit)
-
-	X12TransactionSet_X12_222 = X12TransactionSet.AddMember("X12_222", smithyprelude.Unit)
-
-	X12TransactionSet_X12_223 = X12TransactionSet.AddMember("X12_223", smithyprelude.Unit)
-
-	X12TransactionSet_X12_224 = X12TransactionSet.AddMember("X12_224", smithyprelude.Unit)
-
-	X12TransactionSet_X12_225 = X12TransactionSet.AddMember("X12_225", smithyprelude.Unit)
-
-	X12TransactionSet_X12_227 = X12TransactionSet.AddMember("X12_227", smithyprelude.Unit)
-
-	X12TransactionSet_X12_228 = X12TransactionSet.AddMember("X12_228", smithyprelude.Unit)
-
-	X12TransactionSet_X12_240 = X12TransactionSet.AddMember("X12_240", smithyprelude.Unit)
-
-	X12TransactionSet_X12_242 = X12TransactionSet.AddMember("X12_242", smithyprelude.Unit)
-
-	X12TransactionSet_X12_244 = X12TransactionSet.AddMember("X12_244", smithyprelude.Unit)
-
-	X12TransactionSet_X12_245 = X12TransactionSet.AddMember("X12_245", smithyprelude.Unit)
-
-	X12TransactionSet_X12_248 = X12TransactionSet.AddMember("X12_248", smithyprelude.Unit)
-
-	X12TransactionSet_X12_249 = X12TransactionSet.AddMember("X12_249", smithyprelude.Unit)
-
-	X12TransactionSet_X12_250 = X12TransactionSet.AddMember("X12_250", smithyprelude.Unit)
-
-	X12TransactionSet_X12_251 = X12TransactionSet.AddMember("X12_251", smithyprelude.Unit)
-
-	X12TransactionSet_X12_252 = X12TransactionSet.AddMember("X12_252", smithyprelude.Unit)
-
-	X12TransactionSet_X12_255 = X12TransactionSet.AddMember("X12_255", smithyprelude.Unit)
-
-	X12TransactionSet_X12_256 = X12TransactionSet.AddMember("X12_256", smithyprelude.Unit)
-
-	X12TransactionSet_X12_259 = X12TransactionSet.AddMember("X12_259", smithyprelude.Unit)
-
-	X12TransactionSet_X12_260 = X12TransactionSet.AddMember("X12_260", smithyprelude.Unit)
-
-	X12TransactionSet_X12_261 = X12TransactionSet.AddMember("X12_261", smithyprelude.Unit)
-
-	X12TransactionSet_X12_262 = X12TransactionSet.AddMember("X12_262", smithyprelude.Unit)
-
-	X12TransactionSet_X12_263 = X12TransactionSet.AddMember("X12_263", smithyprelude.Unit)
-
-	X12TransactionSet_X12_264 = X12TransactionSet.AddMember("X12_264", smithyprelude.Unit)
-
-	X12TransactionSet_X12_265 = X12TransactionSet.AddMember("X12_265", smithyprelude.Unit)
-
-	X12TransactionSet_X12_266 = X12TransactionSet.AddMember("X12_266", smithyprelude.Unit)
-
-	X12TransactionSet_X12_267 = X12TransactionSet.AddMember("X12_267", smithyprelude.Unit)
-
-	X12TransactionSet_X12_268 = X12TransactionSet.AddMember("X12_268", smithyprelude.Unit)
-
-	X12TransactionSet_X12_269 = X12TransactionSet.AddMember("X12_269", smithyprelude.Unit)
-
-	X12TransactionSet_X12_270 = X12TransactionSet.AddMember("X12_270", smithyprelude.Unit)
-
-	X12TransactionSet_X12_271 = X12TransactionSet.AddMember("X12_271", smithyprelude.Unit)
-
-	X12TransactionSet_X12_272 = X12TransactionSet.AddMember("X12_272", smithyprelude.Unit)
-
-	X12TransactionSet_X12_273 = X12TransactionSet.AddMember("X12_273", smithyprelude.Unit)
-
-	X12TransactionSet_X12_274 = X12TransactionSet.AddMember("X12_274", smithyprelude.Unit)
-
-	X12TransactionSet_X12_275 = X12TransactionSet.AddMember("X12_275", smithyprelude.Unit)
-
-	X12TransactionSet_X12_276 = X12TransactionSet.AddMember("X12_276", smithyprelude.Unit)
-
-	X12TransactionSet_X12_277 = X12TransactionSet.AddMember("X12_277", smithyprelude.Unit)
-
-	X12TransactionSet_X12_278 = X12TransactionSet.AddMember("X12_278", smithyprelude.Unit)
-
-	X12TransactionSet_X12_280 = X12TransactionSet.AddMember("X12_280", smithyprelude.Unit)
-
-	X12TransactionSet_X12_283 = X12TransactionSet.AddMember("X12_283", smithyprelude.Unit)
-
-	X12TransactionSet_X12_284 = X12TransactionSet.AddMember("X12_284", smithyprelude.Unit)
-
-	X12TransactionSet_X12_285 = X12TransactionSet.AddMember("X12_285", smithyprelude.Unit)
-
-	X12TransactionSet_X12_286 = X12TransactionSet.AddMember("X12_286", smithyprelude.Unit)
-
-	X12TransactionSet_X12_288 = X12TransactionSet.AddMember("X12_288", smithyprelude.Unit)
-
-	X12TransactionSet_X12_290 = X12TransactionSet.AddMember("X12_290", smithyprelude.Unit)
-
-	X12TransactionSet_X12_300 = X12TransactionSet.AddMember("X12_300", smithyprelude.Unit)
-
-	X12TransactionSet_X12_301 = X12TransactionSet.AddMember("X12_301", smithyprelude.Unit)
-
-	X12TransactionSet_X12_303 = X12TransactionSet.AddMember("X12_303", smithyprelude.Unit)
-
-	X12TransactionSet_X12_304 = X12TransactionSet.AddMember("X12_304", smithyprelude.Unit)
-
-	X12TransactionSet_X12_309 = X12TransactionSet.AddMember("X12_309", smithyprelude.Unit)
-
-	X12TransactionSet_X12_310 = X12TransactionSet.AddMember("X12_310", smithyprelude.Unit)
-
-	X12TransactionSet_X12_311 = X12TransactionSet.AddMember("X12_311", smithyprelude.Unit)
-
-	X12TransactionSet_X12_312 = X12TransactionSet.AddMember("X12_312", smithyprelude.Unit)
-
-	X12TransactionSet_X12_313 = X12TransactionSet.AddMember("X12_313", smithyprelude.Unit)
-
-	X12TransactionSet_X12_315 = X12TransactionSet.AddMember("X12_315", smithyprelude.Unit)
-
-	X12TransactionSet_X12_317 = X12TransactionSet.AddMember("X12_317", smithyprelude.Unit)
-
-	X12TransactionSet_X12_319 = X12TransactionSet.AddMember("X12_319", smithyprelude.Unit)
-
-	X12TransactionSet_X12_322 = X12TransactionSet.AddMember("X12_322", smithyprelude.Unit)
-
-	X12TransactionSet_X12_323 = X12TransactionSet.AddMember("X12_323", smithyprelude.Unit)
-
-	X12TransactionSet_X12_324 = X12TransactionSet.AddMember("X12_324", smithyprelude.Unit)
-
-	X12TransactionSet_X12_325 = X12TransactionSet.AddMember("X12_325", smithyprelude.Unit)
-
-	X12TransactionSet_X12_326 = X12TransactionSet.AddMember("X12_326", smithyprelude.Unit)
-
-	X12TransactionSet_X12_350 = X12TransactionSet.AddMember("X12_350", smithyprelude.Unit)
-
-	X12TransactionSet_X12_352 = X12TransactionSet.AddMember("X12_352", smithyprelude.Unit)
-
-	X12TransactionSet_X12_353 = X12TransactionSet.AddMember("X12_353", smithyprelude.Unit)
-
-	X12TransactionSet_X12_354 = X12TransactionSet.AddMember("X12_354", smithyprelude.Unit)
-
-	X12TransactionSet_X12_355 = X12TransactionSet.AddMember("X12_355", smithyprelude.Unit)
-
-	X12TransactionSet_X12_356 = X12TransactionSet.AddMember("X12_356", smithyprelude.Unit)
-
-	X12TransactionSet_X12_357 = X12TransactionSet.AddMember("X12_357", smithyprelude.Unit)
-
-	X12TransactionSet_X12_358 = X12TransactionSet.AddMember("X12_358", smithyprelude.Unit)
-
-	X12TransactionSet_X12_361 = X12TransactionSet.AddMember("X12_361", smithyprelude.Unit)
-
-	X12TransactionSet_X12_362 = X12TransactionSet.AddMember("X12_362", smithyprelude.Unit)
-
-	X12TransactionSet_X12_404 = X12TransactionSet.AddMember("X12_404", smithyprelude.Unit)
-
-	X12TransactionSet_X12_410 = X12TransactionSet.AddMember("X12_410", smithyprelude.Unit)
-
-	X12TransactionSet_X12_412 = X12TransactionSet.AddMember("X12_412", smithyprelude.Unit)
-
-	X12TransactionSet_X12_414 = X12TransactionSet.AddMember("X12_414", smithyprelude.Unit)
-
-	X12TransactionSet_X12_417 = X12TransactionSet.AddMember("X12_417", smithyprelude.Unit)
-
-	X12TransactionSet_X12_418 = X12TransactionSet.AddMember("X12_418", smithyprelude.Unit)
-
-	X12TransactionSet_X12_419 = X12TransactionSet.AddMember("X12_419", smithyprelude.Unit)
-
-	X12TransactionSet_X12_420 = X12TransactionSet.AddMember("X12_420", smithyprelude.Unit)
-
-	X12TransactionSet_X12_421 = X12TransactionSet.AddMember("X12_421", smithyprelude.Unit)
-
-	X12TransactionSet_X12_422 = X12TransactionSet.AddMember("X12_422", smithyprelude.Unit)
-
-	X12TransactionSet_X12_423 = X12TransactionSet.AddMember("X12_423", smithyprelude.Unit)
-
-	X12TransactionSet_X12_424 = X12TransactionSet.AddMember("X12_424", smithyprelude.Unit)
-
-	X12TransactionSet_X12_425 = X12TransactionSet.AddMember("X12_425", smithyprelude.Unit)
-
-	X12TransactionSet_X12_426 = X12TransactionSet.AddMember("X12_426", smithyprelude.Unit)
-
-	X12TransactionSet_X12_429 = X12TransactionSet.AddMember("X12_429", smithyprelude.Unit)
-
-	X12TransactionSet_X12_431 = X12TransactionSet.AddMember("X12_431", smithyprelude.Unit)
-
-	X12TransactionSet_X12_432 = X12TransactionSet.AddMember("X12_432", smithyprelude.Unit)
-
-	X12TransactionSet_X12_433 = X12TransactionSet.AddMember("X12_433", smithyprelude.Unit)
-
-	X12TransactionSet_X12_434 = X12TransactionSet.AddMember("X12_434", smithyprelude.Unit)
-
-	X12TransactionSet_X12_435 = X12TransactionSet.AddMember("X12_435", smithyprelude.Unit)
-
-	X12TransactionSet_X12_436 = X12TransactionSet.AddMember("X12_436", smithyprelude.Unit)
-
-	X12TransactionSet_X12_437 = X12TransactionSet.AddMember("X12_437", smithyprelude.Unit)
-
-	X12TransactionSet_X12_440 = X12TransactionSet.AddMember("X12_440", smithyprelude.Unit)
-
-	X12TransactionSet_X12_451 = X12TransactionSet.AddMember("X12_451", smithyprelude.Unit)
-
-	X12TransactionSet_X12_452 = X12TransactionSet.AddMember("X12_452", smithyprelude.Unit)
-
-	X12TransactionSet_X12_453 = X12TransactionSet.AddMember("X12_453", smithyprelude.Unit)
-
-	X12TransactionSet_X12_455 = X12TransactionSet.AddMember("X12_455", smithyprelude.Unit)
-
-	X12TransactionSet_X12_456 = X12TransactionSet.AddMember("X12_456", smithyprelude.Unit)
-
-	X12TransactionSet_X12_460 = X12TransactionSet.AddMember("X12_460", smithyprelude.Unit)
-
-	X12TransactionSet_X12_463 = X12TransactionSet.AddMember("X12_463", smithyprelude.Unit)
-
-	X12TransactionSet_X12_466 = X12TransactionSet.AddMember("X12_466", smithyprelude.Unit)
-
-	X12TransactionSet_X12_468 = X12TransactionSet.AddMember("X12_468", smithyprelude.Unit)
-
-	X12TransactionSet_X12_470 = X12TransactionSet.AddMember("X12_470", smithyprelude.Unit)
-
-	X12TransactionSet_X12_475 = X12TransactionSet.AddMember("X12_475", smithyprelude.Unit)
-
-	X12TransactionSet_X12_485 = X12TransactionSet.AddMember("X12_485", smithyprelude.Unit)
-
-	X12TransactionSet_X12_486 = X12TransactionSet.AddMember("X12_486", smithyprelude.Unit)
-
-	X12TransactionSet_X12_490 = X12TransactionSet.AddMember("X12_490", smithyprelude.Unit)
-
-	X12TransactionSet_X12_492 = X12TransactionSet.AddMember("X12_492", smithyprelude.Unit)
-
-	X12TransactionSet_X12_494 = X12TransactionSet.AddMember("X12_494", smithyprelude.Unit)
-
-	X12TransactionSet_X12_500 = X12TransactionSet.AddMember("X12_500", smithyprelude.Unit)
-
-	X12TransactionSet_X12_501 = X12TransactionSet.AddMember("X12_501", smithyprelude.Unit)
-
-	X12TransactionSet_X12_503 = X12TransactionSet.AddMember("X12_503", smithyprelude.Unit)
-
-	X12TransactionSet_X12_504 = X12TransactionSet.AddMember("X12_504", smithyprelude.Unit)
-
-	X12TransactionSet_X12_511 = X12TransactionSet.AddMember("X12_511", smithyprelude.Unit)
-
-	X12TransactionSet_X12_517 = X12TransactionSet.AddMember("X12_517", smithyprelude.Unit)
-
-	X12TransactionSet_X12_521 = X12TransactionSet.AddMember("X12_521", smithyprelude.Unit)
-
-	X12TransactionSet_X12_527 = X12TransactionSet.AddMember("X12_527", smithyprelude.Unit)
-
-	X12TransactionSet_X12_536 = X12TransactionSet.AddMember("X12_536", smithyprelude.Unit)
-
-	X12TransactionSet_X12_540 = X12TransactionSet.AddMember("X12_540", smithyprelude.Unit)
-
-	X12TransactionSet_X12_561 = X12TransactionSet.AddMember("X12_561", smithyprelude.Unit)
-
-	X12TransactionSet_X12_567 = X12TransactionSet.AddMember("X12_567", smithyprelude.Unit)
-
-	X12TransactionSet_X12_568 = X12TransactionSet.AddMember("X12_568", smithyprelude.Unit)
-
-	X12TransactionSet_X12_601 = X12TransactionSet.AddMember("X12_601", smithyprelude.Unit)
-
-	X12TransactionSet_X12_602 = X12TransactionSet.AddMember("X12_602", smithyprelude.Unit)
-
-	X12TransactionSet_X12_620 = X12TransactionSet.AddMember("X12_620", smithyprelude.Unit)
-
-	X12TransactionSet_X12_625 = X12TransactionSet.AddMember("X12_625", smithyprelude.Unit)
-
-	X12TransactionSet_X12_650 = X12TransactionSet.AddMember("X12_650", smithyprelude.Unit)
-
-	X12TransactionSet_X12_715 = X12TransactionSet.AddMember("X12_715", smithyprelude.Unit)
-
-	X12TransactionSet_X12_753 = X12TransactionSet.AddMember("X12_753", smithyprelude.Unit)
-
-	X12TransactionSet_X12_754 = X12TransactionSet.AddMember("X12_754", smithyprelude.Unit)
-
-	X12TransactionSet_X12_805 = X12TransactionSet.AddMember("X12_805", smithyprelude.Unit)
-
-	X12TransactionSet_X12_806 = X12TransactionSet.AddMember("X12_806", smithyprelude.Unit)
-
-	X12TransactionSet_X12_810 = X12TransactionSet.AddMember("X12_810", smithyprelude.Unit)
-
-	X12TransactionSet_X12_811 = X12TransactionSet.AddMember("X12_811", smithyprelude.Unit)
-
-	X12TransactionSet_X12_812 = X12TransactionSet.AddMember("X12_812", smithyprelude.Unit)
-
-	X12TransactionSet_X12_813 = X12TransactionSet.AddMember("X12_813", smithyprelude.Unit)
-
-	X12TransactionSet_X12_814 = X12TransactionSet.AddMember("X12_814", smithyprelude.Unit)
-
-	X12TransactionSet_X12_815 = X12TransactionSet.AddMember("X12_815", smithyprelude.Unit)
-
-	X12TransactionSet_X12_816 = X12TransactionSet.AddMember("X12_816", smithyprelude.Unit)
-
-	X12TransactionSet_X12_818 = X12TransactionSet.AddMember("X12_818", smithyprelude.Unit)
-
-	X12TransactionSet_X12_819 = X12TransactionSet.AddMember("X12_819", smithyprelude.Unit)
-
-	X12TransactionSet_X12_820 = X12TransactionSet.AddMember("X12_820", smithyprelude.Unit)
-
-	X12TransactionSet_X12_821 = X12TransactionSet.AddMember("X12_821", smithyprelude.Unit)
-
-	X12TransactionSet_X12_822 = X12TransactionSet.AddMember("X12_822", smithyprelude.Unit)
-
-	X12TransactionSet_X12_823 = X12TransactionSet.AddMember("X12_823", smithyprelude.Unit)
-
-	X12TransactionSet_X12_824 = X12TransactionSet.AddMember("X12_824", smithyprelude.Unit)
-
-	X12TransactionSet_X12_826 = X12TransactionSet.AddMember("X12_826", smithyprelude.Unit)
-
-	X12TransactionSet_X12_827 = X12TransactionSet.AddMember("X12_827", smithyprelude.Unit)
-
-	X12TransactionSet_X12_828 = X12TransactionSet.AddMember("X12_828", smithyprelude.Unit)
-
-	X12TransactionSet_X12_829 = X12TransactionSet.AddMember("X12_829", smithyprelude.Unit)
-
-	X12TransactionSet_X12_830 = X12TransactionSet.AddMember("X12_830", smithyprelude.Unit)
-
-	X12TransactionSet_X12_831 = X12TransactionSet.AddMember("X12_831", smithyprelude.Unit)
-
-	X12TransactionSet_X12_832 = X12TransactionSet.AddMember("X12_832", smithyprelude.Unit)
-
-	X12TransactionSet_X12_833 = X12TransactionSet.AddMember("X12_833", smithyprelude.Unit)
-
-	X12TransactionSet_X12_834 = X12TransactionSet.AddMember("X12_834", smithyprelude.Unit)
-
-	X12TransactionSet_X12_835 = X12TransactionSet.AddMember("X12_835", smithyprelude.Unit)
-
-	X12TransactionSet_X12_836 = X12TransactionSet.AddMember("X12_836", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837 = X12TransactionSet.AddMember("X12_837", smithyprelude.Unit)
-
-	X12TransactionSet_X12_838 = X12TransactionSet.AddMember("X12_838", smithyprelude.Unit)
-
-	X12TransactionSet_X12_839 = X12TransactionSet.AddMember("X12_839", smithyprelude.Unit)
-
-	X12TransactionSet_X12_840 = X12TransactionSet.AddMember("X12_840", smithyprelude.Unit)
-
-	X12TransactionSet_X12_841 = X12TransactionSet.AddMember("X12_841", smithyprelude.Unit)
-
-	X12TransactionSet_X12_842 = X12TransactionSet.AddMember("X12_842", smithyprelude.Unit)
-
-	X12TransactionSet_X12_843 = X12TransactionSet.AddMember("X12_843", smithyprelude.Unit)
-
-	X12TransactionSet_X12_844 = X12TransactionSet.AddMember("X12_844", smithyprelude.Unit)
-
-	X12TransactionSet_X12_845 = X12TransactionSet.AddMember("X12_845", smithyprelude.Unit)
-
-	X12TransactionSet_X12_846 = X12TransactionSet.AddMember("X12_846", smithyprelude.Unit)
-
-	X12TransactionSet_X12_847 = X12TransactionSet.AddMember("X12_847", smithyprelude.Unit)
-
-	X12TransactionSet_X12_848 = X12TransactionSet.AddMember("X12_848", smithyprelude.Unit)
-
-	X12TransactionSet_X12_849 = X12TransactionSet.AddMember("X12_849", smithyprelude.Unit)
-
-	X12TransactionSet_X12_850 = X12TransactionSet.AddMember("X12_850", smithyprelude.Unit)
-
-	X12TransactionSet_X12_851 = X12TransactionSet.AddMember("X12_851", smithyprelude.Unit)
-
-	X12TransactionSet_X12_852 = X12TransactionSet.AddMember("X12_852", smithyprelude.Unit)
-
-	X12TransactionSet_X12_853 = X12TransactionSet.AddMember("X12_853", smithyprelude.Unit)
-
-	X12TransactionSet_X12_854 = X12TransactionSet.AddMember("X12_854", smithyprelude.Unit)
-
-	X12TransactionSet_X12_855 = X12TransactionSet.AddMember("X12_855", smithyprelude.Unit)
-
-	X12TransactionSet_X12_856 = X12TransactionSet.AddMember("X12_856", smithyprelude.Unit)
-
-	X12TransactionSet_X12_857 = X12TransactionSet.AddMember("X12_857", smithyprelude.Unit)
-
-	X12TransactionSet_X12_858 = X12TransactionSet.AddMember("X12_858", smithyprelude.Unit)
-
-	X12TransactionSet_X12_859 = X12TransactionSet.AddMember("X12_859", smithyprelude.Unit)
-
-	X12TransactionSet_X12_860 = X12TransactionSet.AddMember("X12_860", smithyprelude.Unit)
-
-	X12TransactionSet_X12_861 = X12TransactionSet.AddMember("X12_861", smithyprelude.Unit)
-
-	X12TransactionSet_X12_862 = X12TransactionSet.AddMember("X12_862", smithyprelude.Unit)
-
-	X12TransactionSet_X12_863 = X12TransactionSet.AddMember("X12_863", smithyprelude.Unit)
-
-	X12TransactionSet_X12_864 = X12TransactionSet.AddMember("X12_864", smithyprelude.Unit)
-
-	X12TransactionSet_X12_865 = X12TransactionSet.AddMember("X12_865", smithyprelude.Unit)
-
-	X12TransactionSet_X12_866 = X12TransactionSet.AddMember("X12_866", smithyprelude.Unit)
-
-	X12TransactionSet_X12_867 = X12TransactionSet.AddMember("X12_867", smithyprelude.Unit)
-
-	X12TransactionSet_X12_868 = X12TransactionSet.AddMember("X12_868", smithyprelude.Unit)
-
-	X12TransactionSet_X12_869 = X12TransactionSet.AddMember("X12_869", smithyprelude.Unit)
-
-	X12TransactionSet_X12_870 = X12TransactionSet.AddMember("X12_870", smithyprelude.Unit)
-
-	X12TransactionSet_X12_871 = X12TransactionSet.AddMember("X12_871", smithyprelude.Unit)
-
-	X12TransactionSet_X12_872 = X12TransactionSet.AddMember("X12_872", smithyprelude.Unit)
-
-	X12TransactionSet_X12_873 = X12TransactionSet.AddMember("X12_873", smithyprelude.Unit)
-
-	X12TransactionSet_X12_874 = X12TransactionSet.AddMember("X12_874", smithyprelude.Unit)
-
-	X12TransactionSet_X12_875 = X12TransactionSet.AddMember("X12_875", smithyprelude.Unit)
-
-	X12TransactionSet_X12_876 = X12TransactionSet.AddMember("X12_876", smithyprelude.Unit)
-
-	X12TransactionSet_X12_877 = X12TransactionSet.AddMember("X12_877", smithyprelude.Unit)
-
-	X12TransactionSet_X12_878 = X12TransactionSet.AddMember("X12_878", smithyprelude.Unit)
-
-	X12TransactionSet_X12_879 = X12TransactionSet.AddMember("X12_879", smithyprelude.Unit)
-
-	X12TransactionSet_X12_880 = X12TransactionSet.AddMember("X12_880", smithyprelude.Unit)
-
-	X12TransactionSet_X12_881 = X12TransactionSet.AddMember("X12_881", smithyprelude.Unit)
-
-	X12TransactionSet_X12_882 = X12TransactionSet.AddMember("X12_882", smithyprelude.Unit)
-
-	X12TransactionSet_X12_883 = X12TransactionSet.AddMember("X12_883", smithyprelude.Unit)
-
-	X12TransactionSet_X12_884 = X12TransactionSet.AddMember("X12_884", smithyprelude.Unit)
-
-	X12TransactionSet_X12_885 = X12TransactionSet.AddMember("X12_885", smithyprelude.Unit)
-
-	X12TransactionSet_X12_886 = X12TransactionSet.AddMember("X12_886", smithyprelude.Unit)
-
-	X12TransactionSet_X12_887 = X12TransactionSet.AddMember("X12_887", smithyprelude.Unit)
-
-	X12TransactionSet_X12_888 = X12TransactionSet.AddMember("X12_888", smithyprelude.Unit)
-
-	X12TransactionSet_X12_889 = X12TransactionSet.AddMember("X12_889", smithyprelude.Unit)
-
-	X12TransactionSet_X12_891 = X12TransactionSet.AddMember("X12_891", smithyprelude.Unit)
-
-	X12TransactionSet_X12_893 = X12TransactionSet.AddMember("X12_893", smithyprelude.Unit)
-
-	X12TransactionSet_X12_894 = X12TransactionSet.AddMember("X12_894", smithyprelude.Unit)
-
-	X12TransactionSet_X12_895 = X12TransactionSet.AddMember("X12_895", smithyprelude.Unit)
-
-	X12TransactionSet_X12_896 = X12TransactionSet.AddMember("X12_896", smithyprelude.Unit)
-
-	X12TransactionSet_X12_920 = X12TransactionSet.AddMember("X12_920", smithyprelude.Unit)
-
-	X12TransactionSet_X12_924 = X12TransactionSet.AddMember("X12_924", smithyprelude.Unit)
-
-	X12TransactionSet_X12_925 = X12TransactionSet.AddMember("X12_925", smithyprelude.Unit)
-
-	X12TransactionSet_X12_926 = X12TransactionSet.AddMember("X12_926", smithyprelude.Unit)
-
-	X12TransactionSet_X12_928 = X12TransactionSet.AddMember("X12_928", smithyprelude.Unit)
-
-	X12TransactionSet_X12_940 = X12TransactionSet.AddMember("X12_940", smithyprelude.Unit)
-
-	X12TransactionSet_X12_943 = X12TransactionSet.AddMember("X12_943", smithyprelude.Unit)
-
-	X12TransactionSet_X12_944 = X12TransactionSet.AddMember("X12_944", smithyprelude.Unit)
-
-	X12TransactionSet_X12_945 = X12TransactionSet.AddMember("X12_945", smithyprelude.Unit)
-
-	X12TransactionSet_X12_947 = X12TransactionSet.AddMember("X12_947", smithyprelude.Unit)
-
-	X12TransactionSet_X12_980 = X12TransactionSet.AddMember("X12_980", smithyprelude.Unit)
-
-	X12TransactionSet_X12_990 = X12TransactionSet.AddMember("X12_990", smithyprelude.Unit)
-
-	X12TransactionSet_X12_993 = X12TransactionSet.AddMember("X12_993", smithyprelude.Unit)
-
-	X12TransactionSet_X12_996 = X12TransactionSet.AddMember("X12_996", smithyprelude.Unit)
-
-	X12TransactionSet_X12_997 = X12TransactionSet.AddMember("X12_997", smithyprelude.Unit)
-
-	X12TransactionSet_X12_998 = X12TransactionSet.AddMember("X12_998", smithyprelude.Unit)
-
-	X12TransactionSet_X12_999 = X12TransactionSet.AddMember("X12_999", smithyprelude.Unit)
-
-	X12TransactionSet_X12_270_X279 = X12TransactionSet.AddMember("X12_270_X279", smithyprelude.Unit)
-
-	X12TransactionSet_X12_271_X279 = X12TransactionSet.AddMember("X12_271_X279", smithyprelude.Unit)
-
-	X12TransactionSet_X12_275_X210 = X12TransactionSet.AddMember("X12_275_X210", smithyprelude.Unit)
-
-	X12TransactionSet_X12_275_X211 = X12TransactionSet.AddMember("X12_275_X211", smithyprelude.Unit)
-
-	X12TransactionSet_X12_276_X212 = X12TransactionSet.AddMember("X12_276_X212", smithyprelude.Unit)
-
-	X12TransactionSet_X12_277_X212 = X12TransactionSet.AddMember("X12_277_X212", smithyprelude.Unit)
-
-	X12TransactionSet_X12_277_X214 = X12TransactionSet.AddMember("X12_277_X214", smithyprelude.Unit)
-
-	X12TransactionSet_X12_277_X364 = X12TransactionSet.AddMember("X12_277_X364", smithyprelude.Unit)
-
-	X12TransactionSet_X12_278_X217 = X12TransactionSet.AddMember("X12_278_X217", smithyprelude.Unit)
-
-	X12TransactionSet_X12_820_X218 = X12TransactionSet.AddMember("X12_820_X218", smithyprelude.Unit)
-
-	X12TransactionSet_X12_820_X306 = X12TransactionSet.AddMember("X12_820_X306", smithyprelude.Unit)
-
-	X12TransactionSet_X12_824_X186 = X12TransactionSet.AddMember("X12_824_X186", smithyprelude.Unit)
-
-	X12TransactionSet_X12_834_X220 = X12TransactionSet.AddMember("X12_834_X220", smithyprelude.Unit)
-
-	X12TransactionSet_X12_834_X307 = X12TransactionSet.AddMember("X12_834_X307", smithyprelude.Unit)
-
-	X12TransactionSet_X12_834_X318 = X12TransactionSet.AddMember("X12_834_X318", smithyprelude.Unit)
-
-	X12TransactionSet_X12_835_X221 = X12TransactionSet.AddMember("X12_835_X221", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X222 = X12TransactionSet.AddMember("X12_837_X222", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X223 = X12TransactionSet.AddMember("X12_837_X223", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X224 = X12TransactionSet.AddMember("X12_837_X224", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X291 = X12TransactionSet.AddMember("X12_837_X291", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X292 = X12TransactionSet.AddMember("X12_837_X292", smithyprelude.Unit)
-
-	X12TransactionSet_X12_837_X298 = X12TransactionSet.AddMember("X12_837_X298", smithyprelude.Unit)
-
-	X12TransactionSet_X12_999_X231 = X12TransactionSet.AddMember("X12_999_X231", smithyprelude.Unit)
-
-	X12Version_VERSION_4010 = X12Version.AddMember("VERSION_4010", smithyprelude.Unit)
-
-	X12Version_VERSION_4030 = X12Version.AddMember("VERSION_4030", smithyprelude.Unit)
-
-	X12Version_VERSION_4050 = X12Version.AddMember("VERSION_4050", smithyprelude.Unit)
-
-	X12Version_VERSION_4060 = X12Version.AddMember("VERSION_4060", smithyprelude.Unit)
-
-	X12Version_VERSION_5010 = X12Version.AddMember("VERSION_5010", smithyprelude.Unit)
-
-	X12Version_VERSION_5010_HIPAA = X12Version.AddMember("VERSION_5010_HIPAA", smithyprelude.Unit)
-
-	X12Details_transactionSet = X12Details.AddMember("transactionSet", X12TransactionSet)
-
-	X12Details_version = X12Details.AddMember("version", X12Version)
-
-	EdiType_x12Details = EdiType.AddMember("x12Details", X12Details)
-
-	S3Location_bucketName = S3Location.AddMember("bucketName", _BucketName)
-
-	S3Location_key = S3Location.AddMember("key", _S3Key)
-
-	EdiConfiguration_capabilityDirection = EdiConfiguration.AddMember("capabilityDirection", CapabilityDirection)
-
-	EdiConfiguration_type = EdiConfiguration.AddMember("type", EdiType)
-
-	EdiConfiguration_inputLocation = EdiConfiguration.AddMember("inputLocation", S3Location)
-
-	EdiConfiguration_outputLocation = EdiConfiguration.AddMember("outputLocation", S3Location)
-
-	EdiConfiguration_transformerId = EdiConfiguration.AddMember("transformerId", _TransformerId)
-
-	CapabilityConfiguration_edi = CapabilityConfiguration.AddMember("edi", EdiConfiguration)
-
-	CapabilityType_EDI = CapabilityType.AddMember("EDI", smithyprelude.Unit)
-
-	CapabilitySummary_capabilityId = CapabilitySummary.AddMember("capabilityId", _CapabilityId)
-
-	CapabilitySummary_name = CapabilitySummary.AddMember("name", _CapabilityName)
-
-	CapabilitySummary_type = CapabilitySummary.AddMember("type", CapabilityType)
-
-	CapabilitySummary_createdAt = CapabilitySummary.AddMember("createdAt", _CreatedDate)
-
-	CapabilitySummary_modifiedAt = CapabilitySummary.AddMember("modifiedAt", _ModifiedDate)
-
-	_CapabilityList_member = _CapabilityList.AddMember("member", CapabilitySummary)
-
-	X12InterchangeControlHeaders_senderIdQualifier = X12InterchangeControlHeaders.AddMember("senderIdQualifier", _X12IdQualifier)
-
-	X12InterchangeControlHeaders_senderId = X12InterchangeControlHeaders.AddMember("senderId", _X12SenderId)
-
-	X12InterchangeControlHeaders_receiverIdQualifier = X12InterchangeControlHeaders.AddMember("receiverIdQualifier", _X12IdQualifier)
-
-	X12InterchangeControlHeaders_receiverId = X12InterchangeControlHeaders.AddMember("receiverId", _X12ReceiverId)
-
-	X12InterchangeControlHeaders_repetitionSeparator = X12InterchangeControlHeaders.AddMember("repetitionSeparator", _X12RepetitionSeparator)
-
-	X12InterchangeControlHeaders_acknowledgmentRequestedCode = X12InterchangeControlHeaders.AddMember("acknowledgmentRequestedCode", _X12AcknowledgmentRequestedCode)
-
-	X12InterchangeControlHeaders_usageIndicatorCode = X12InterchangeControlHeaders.AddMember("usageIndicatorCode", _X12UsageIndicatorCode)
-
-	X12FunctionalGroupHeaders_applicationSenderCode = X12FunctionalGroupHeaders.AddMember("applicationSenderCode", _X12ApplicationSenderCode)
-
-	X12FunctionalGroupHeaders_applicationReceiverCode = X12FunctionalGroupHeaders.AddMember("applicationReceiverCode", _X12ApplicationReceiverCode)
-
-	X12FunctionalGroupHeaders_responsibleAgencyCode = X12FunctionalGroupHeaders.AddMember("responsibleAgencyCode", _X12ResponsibleAgencyCode)
-
-	X12Delimiters_componentSeparator = X12Delimiters.AddMember("componentSeparator", _X12ComponentSeparator)
-
-	X12Delimiters_dataElementSeparator = X12Delimiters.AddMember("dataElementSeparator", _X12DataElementSeparator)
-
-	X12Delimiters_segmentTerminator = X12Delimiters.AddMember("segmentTerminator", _X12SegmentTerminator)
-
-	X12ControlNumbers_startingInterchangeControlNumber = X12ControlNumbers.AddMember("startingInterchangeControlNumber", _StartingInterchangeControlNumber)
-
-	X12ControlNumbers_startingFunctionalGroupControlNumber = X12ControlNumbers.AddMember("startingFunctionalGroupControlNumber", _StartingFunctionalGroupControlNumber)
-
-	X12ControlNumbers_startingTransactionSetControlNumber = X12ControlNumbers.AddMember("startingTransactionSetControlNumber", _StartingTransactionSetControlNumber)
-
-	X12GS05TimeFormat_HHMM = X12GS05TimeFormat.AddMember("HHMM", smithyprelude.Unit)
-
-	X12GS05TimeFormat_HHMMSS = X12GS05TimeFormat.AddMember("HHMMSS", smithyprelude.Unit)
-
-	X12GS05TimeFormat_HHMMSSDD = X12GS05TimeFormat.AddMember("HHMMSSDD", smithyprelude.Unit)
-
-	X12OutboundEdiHeaders_interchangeControlHeaders = X12OutboundEdiHeaders.AddMember("interchangeControlHeaders", X12InterchangeControlHeaders)
-
-	X12OutboundEdiHeaders_functionalGroupHeaders = X12OutboundEdiHeaders.AddMember("functionalGroupHeaders", X12FunctionalGroupHeaders)
-
-	X12OutboundEdiHeaders_delimiters = X12OutboundEdiHeaders.AddMember("delimiters", X12Delimiters)
-
-	X12OutboundEdiHeaders_validateEdi = X12OutboundEdiHeaders.AddMember("validateEdi", _X12ValidateEdi)
-
-	X12OutboundEdiHeaders_controlNumbers = X12OutboundEdiHeaders.AddMember("controlNumbers", X12ControlNumbers)
-
-	X12OutboundEdiHeaders_gs05TimeFormat = X12OutboundEdiHeaders.AddMember("gs05TimeFormat", X12GS05TimeFormat)
-
-	WrapFormat_SEGMENT = WrapFormat.AddMember("SEGMENT", smithyprelude.Unit)
-
-	WrapFormat_ONE_LINE = WrapFormat.AddMember("ONE_LINE", smithyprelude.Unit)
-
-	WrapFormat_LINE_LENGTH = WrapFormat.AddMember("LINE_LENGTH", smithyprelude.Unit)
-
-	LineTerminator_CRLF = LineTerminator.AddMember("CRLF", smithyprelude.Unit)
-
-	LineTerminator_LF = LineTerminator.AddMember("LF", smithyprelude.Unit)
-
-	LineTerminator_CR = LineTerminator.AddMember("CR", smithyprelude.Unit)
-
-	WrapOptions_wrapBy = WrapOptions.AddMember("wrapBy", WrapFormat)
-
-	WrapOptions_lineTerminator = WrapOptions.AddMember("lineTerminator", LineTerminator)
-
-	WrapOptions_lineLength = WrapOptions.AddMember("lineLength", _LineLength)
-
-	X12Envelope_common = X12Envelope.AddMember("common", X12OutboundEdiHeaders)
-
-	X12Envelope_wrapOptions = X12Envelope.AddMember("wrapOptions", WrapOptions)
-
-	OutboundEdiOptions_x12 = OutboundEdiOptions.AddMember("x12", X12Envelope)
-
-	X12FunctionalAcknowledgment_DO_NOT_GENERATE = X12FunctionalAcknowledgment.AddMember("DO_NOT_GENERATE", smithyprelude.Unit)
-
-	X12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS = X12FunctionalAcknowledgment.AddMember("GENERATE_ALL_SEGMENTS", smithyprelude.Unit)
-
-	X12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP = X12FunctionalAcknowledgment.AddMember("GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP", smithyprelude.Unit)
-
-	X12TechnicalAcknowledgment_DO_NOT_GENERATE = X12TechnicalAcknowledgment.AddMember("DO_NOT_GENERATE", smithyprelude.Unit)
-
-	X12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS = X12TechnicalAcknowledgment.AddMember("GENERATE_ALL_SEGMENTS", smithyprelude.Unit)
-
-	X12AcknowledgmentOptions_functionalAcknowledgment = X12AcknowledgmentOptions.AddMember("functionalAcknowledgment", X12FunctionalAcknowledgment)
-
-	X12AcknowledgmentOptions_technicalAcknowledgment = X12AcknowledgmentOptions.AddMember("technicalAcknowledgment", X12TechnicalAcknowledgment)
-
-	X12InboundEdiOptions_acknowledgmentOptions = X12InboundEdiOptions.AddMember("acknowledgmentOptions", X12AcknowledgmentOptions)
-
-	InboundEdiOptions_x12 = InboundEdiOptions.AddMember("x12", X12InboundEdiOptions)
-
-	CapabilityOptions_outboundEdi = CapabilityOptions.AddMember("outboundEdi", OutboundEdiOptions)
-
-	CapabilityOptions_inboundEdi = CapabilityOptions.AddMember("inboundEdi", InboundEdiOptions)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	ConversionSourceFormat_JSON = ConversionSourceFormat.AddMember("JSON", smithyprelude.Unit)
-
-	ConversionSourceFormat_XML = ConversionSourceFormat.AddMember("XML", smithyprelude.Unit)
-
-	InputFileSource_fileContent = InputFileSource.AddMember("fileContent", smithyprelude.String)
-
-	ConversionSource_fileFormat = ConversionSource.AddMember("fileFormat", ConversionSourceFormat)
-
-	ConversionSource_inputFile = ConversionSource.AddMember("inputFile", InputFileSource)
-
-	ConversionTargetFormat_X12 = ConversionTargetFormat.AddMember("X12", smithyprelude.Unit)
-
-	ConversionTargetFormatDetails_x12 = ConversionTargetFormatDetails.AddMember("x12", X12Details)
-
-	OutputSampleFileSource_fileLocation = OutputSampleFileSource.AddMember("fileLocation", S3Location)
-
-	ConversionTarget_fileFormat = ConversionTarget.AddMember("fileFormat", ConversionTargetFormat)
-
-	ConversionTarget_formatDetails = ConversionTarget.AddMember("formatDetails", ConversionTargetFormatDetails)
-
-	ConversionTarget_outputSampleFile = ConversionTarget.AddMember("outputSampleFile", OutputSampleFileSource)
-
-	ConversionTarget_advancedOptions = ConversionTarget.AddMember("advancedOptions", AdvancedOptions)
-
-	FileFormat_XML = FileFormat.AddMember("XML", smithyprelude.Unit)
-
-	FileFormat_JSON = FileFormat.AddMember("JSON", smithyprelude.Unit)
-
-	FileFormat_NOT_USED = FileFormat.AddMember("NOT_USED", smithyprelude.Unit)
-
-	FormatOptions_x12 = FormatOptions.AddMember("x12", X12Details)
-
-	FromFormat_X12 = FromFormat.AddMember("X12", smithyprelude.Unit)
-
-	InputConversion_fromFormat = InputConversion.AddMember("fromFormat", FromFormat)
-
-	InputConversion_formatOptions = InputConversion.AddMember("formatOptions", FormatOptions)
-
-	InputConversion_advancedOptions = InputConversion.AddMember("advancedOptions", AdvancedOptions)
-
-	_InstructionsDocuments_member = _InstructionsDocuments.AddMember("member", S3Location)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ErrorMessage)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	SampleDocumentKeys_input = SampleDocumentKeys.AddMember("input", _S3Key)
-
-	SampleDocumentKeys_output = SampleDocumentKeys.AddMember("output", _S3Key)
-
-	_KeyList_member = _KeyList.AddMember("member", SampleDocumentKeys)
-
-	Logging_ENABLED = Logging.AddMember("ENABLED", smithyprelude.Unit)
-
-	Logging_DISABLED = Logging.AddMember("DISABLED", smithyprelude.Unit)
-
-	MappingTemplateLanguage_XSLT = MappingTemplateLanguage.AddMember("XSLT", smithyprelude.Unit)
-
-	MappingTemplateLanguage_JSONATA = MappingTemplateLanguage.AddMember("JSONATA", smithyprelude.Unit)
-
-	Mapping_templateLanguage = Mapping.AddMember("templateLanguage", MappingTemplateLanguage)
-
-	Mapping_template = Mapping.AddMember("template", _MappingTemplate)
-
-	MappingType_JSONATA = MappingType.AddMember("JSONATA", smithyprelude.Unit)
-
-	MappingType_XSLT = MappingType.AddMember("XSLT", smithyprelude.Unit)
-
-	ToFormat_X12 = ToFormat.AddMember("X12", smithyprelude.Unit)
-
-	OutputConversion_toFormat = OutputConversion.AddMember("toFormat", ToFormat)
-
-	OutputConversion_formatOptions = OutputConversion.AddMember("formatOptions", FormatOptions)
-
-	OutputConversion_advancedOptions = OutputConversion.AddMember("advancedOptions", AdvancedOptions)
-
-	_ParsedSplitFileContentsList_member = _ParsedSplitFileContentsList.AddMember("member", smithyprelude.String)
-
-	_PartnershipCapabilities_member = _PartnershipCapabilities.AddMember("member", _CapabilityId)
-
-	PartnershipSummary_profileId = PartnershipSummary.AddMember("profileId", _ProfileId)
-
-	PartnershipSummary_partnershipId = PartnershipSummary.AddMember("partnershipId", _PartnershipId)
-
-	PartnershipSummary_name = PartnershipSummary.AddMember("name", _PartnerName)
-
-	PartnershipSummary_capabilities = PartnershipSummary.AddMember("capabilities", _PartnershipCapabilities)
-
-	PartnershipSummary_capabilityOptions = PartnershipSummary.AddMember("capabilityOptions", CapabilityOptions)
-
-	PartnershipSummary_tradingPartnerId = PartnershipSummary.AddMember("tradingPartnerId", _TradingPartnerId)
-
-	PartnershipSummary_createdAt = PartnershipSummary.AddMember("createdAt", _CreatedDate)
-
-	PartnershipSummary_modifiedAt = PartnershipSummary.AddMember("modifiedAt", _ModifiedDate)
-
-	_PartnershipList_member = _PartnershipList.AddMember("member", PartnershipSummary)
-
-	ProfileSummary_profileId = ProfileSummary.AddMember("profileId", _ProfileId)
-
-	ProfileSummary_name = ProfileSummary.AddMember("name", _ProfileName)
-
-	ProfileSummary_businessName = ProfileSummary.AddMember("businessName", _BusinessName)
-
-	ProfileSummary_logging = ProfileSummary.AddMember("logging", Logging)
-
-	ProfileSummary_logGroupName = ProfileSummary.AddMember("logGroupName", _LogGroupName)
-
-	ProfileSummary_createdAt = ProfileSummary.AddMember("createdAt", _CreatedDate)
-
-	ProfileSummary_modifiedAt = ProfileSummary.AddMember("modifiedAt", _ModifiedDate)
-
-	_ProfileList_member = _ProfileList.AddMember("member", ProfileSummary)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	_S3LocationList_member = _S3LocationList.AddMember("member", S3Location)
-
-	SampleDocuments_bucketName = SampleDocuments.AddMember("bucketName", _BucketName)
-
-	SampleDocuments_keys = SampleDocuments.AddMember("keys", _KeyList)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TemplateDetails_x12 = TemplateDetails.AddMember("x12", X12Details)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	TransformerJobStatus_RUNNING = TransformerJobStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	TransformerJobStatus_SUCCEEDED = TransformerJobStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	TransformerJobStatus_FAILED = TransformerJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	TransformerStatus_ACTIVE = TransformerStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	TransformerStatus_INACTIVE = TransformerStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	TransformerSummary_transformerId = TransformerSummary.AddMember("transformerId", _TransformerId)
-
-	TransformerSummary_name = TransformerSummary.AddMember("name", _TransformerName)
-
-	TransformerSummary_status = TransformerSummary.AddMember("status", TransformerStatus)
-
-	TransformerSummary_createdAt = TransformerSummary.AddMember("createdAt", _CreatedDate)
-
-	TransformerSummary_modifiedAt = TransformerSummary.AddMember("modifiedAt", _ModifiedDate)
-
-	TransformerSummary_fileFormat = TransformerSummary.AddMember("fileFormat", FileFormat)
-
-	TransformerSummary_mappingTemplate = TransformerSummary.AddMember("mappingTemplate", _MappingTemplate)
-
-	TransformerSummary_ediType = TransformerSummary.AddMember("ediType", EdiType)
-
-	TransformerSummary_sampleDocument = TransformerSummary.AddMember("sampleDocument", _FileLocation)
-
-	TransformerSummary_inputConversion = TransformerSummary.AddMember("inputConversion", InputConversion)
-
-	TransformerSummary_mapping = TransformerSummary.AddMember("mapping", Mapping)
-
-	TransformerSummary_outputConversion = TransformerSummary.AddMember("outputConversion", OutputConversion)
-
-	TransformerSummary_sampleDocuments = TransformerSummary.AddMember("sampleDocuments", SampleDocuments)
-
-	_TransformerList_member = _TransformerList.AddMember("member", TransformerSummary)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	_ValidationMessages_member = _ValidationMessages.AddMember("member", smithyprelude.String)
-
-	CreateCapabilityRequest_name = CreateCapabilityRequest.AddMember("name", _CapabilityName)
-
-	CreateCapabilityRequest_type = CreateCapabilityRequest.AddMember("type", CapabilityType)
-
-	CreateCapabilityRequest_configuration = CreateCapabilityRequest.AddMember("configuration", CapabilityConfiguration)
-
-	CreateCapabilityRequest_instructionsDocuments = CreateCapabilityRequest.AddMember("instructionsDocuments", _InstructionsDocuments)
-
-	CreateCapabilityRequest_clientToken = CreateCapabilityRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateCapabilityRequest_tags = CreateCapabilityRequest.AddMember("tags", _TagList)
-
-	CreateCapabilityResponse_capabilityId = CreateCapabilityResponse.AddMember("capabilityId", _CapabilityId)
-
-	CreateCapabilityResponse_capabilityArn = CreateCapabilityResponse.AddMember("capabilityArn", _ResourceArn)
-
-	CreateCapabilityResponse_name = CreateCapabilityResponse.AddMember("name", _CapabilityName)
-
-	CreateCapabilityResponse_type = CreateCapabilityResponse.AddMember("type", CapabilityType)
-
-	CreateCapabilityResponse_configuration = CreateCapabilityResponse.AddMember("configuration", CapabilityConfiguration)
-
-	CreateCapabilityResponse_instructionsDocuments = CreateCapabilityResponse.AddMember("instructionsDocuments", _InstructionsDocuments)
-
-	CreateCapabilityResponse_createdAt = CreateCapabilityResponse.AddMember("createdAt", _CreatedDate)
-
-	CreatePartnershipRequest_profileId = CreatePartnershipRequest.AddMember("profileId", _ProfileId)
-
-	CreatePartnershipRequest_name = CreatePartnershipRequest.AddMember("name", _PartnerName)
-
-	CreatePartnershipRequest_email = CreatePartnershipRequest.AddMember("email", _Email)
-
-	CreatePartnershipRequest_phone = CreatePartnershipRequest.AddMember("phone", _Phone)
-
-	CreatePartnershipRequest_capabilities = CreatePartnershipRequest.AddMember("capabilities", _PartnershipCapabilities)
-
-	CreatePartnershipRequest_capabilityOptions = CreatePartnershipRequest.AddMember("capabilityOptions", CapabilityOptions)
-
-	CreatePartnershipRequest_clientToken = CreatePartnershipRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreatePartnershipRequest_tags = CreatePartnershipRequest.AddMember("tags", _TagList)
-
-	CreatePartnershipResponse_profileId = CreatePartnershipResponse.AddMember("profileId", _ProfileId)
-
-	CreatePartnershipResponse_partnershipId = CreatePartnershipResponse.AddMember("partnershipId", _PartnershipId)
-
-	CreatePartnershipResponse_partnershipArn = CreatePartnershipResponse.AddMember("partnershipArn", _ResourceArn)
-
-	CreatePartnershipResponse_name = CreatePartnershipResponse.AddMember("name", _PartnerName)
-
-	CreatePartnershipResponse_email = CreatePartnershipResponse.AddMember("email", _Email)
-
-	CreatePartnershipResponse_phone = CreatePartnershipResponse.AddMember("phone", _Phone)
-
-	CreatePartnershipResponse_capabilities = CreatePartnershipResponse.AddMember("capabilities", _PartnershipCapabilities)
-
-	CreatePartnershipResponse_capabilityOptions = CreatePartnershipResponse.AddMember("capabilityOptions", CapabilityOptions)
-
-	CreatePartnershipResponse_tradingPartnerId = CreatePartnershipResponse.AddMember("tradingPartnerId", _TradingPartnerId)
-
-	CreatePartnershipResponse_createdAt = CreatePartnershipResponse.AddMember("createdAt", _CreatedDate)
-
-	CreateProfileRequest_name = CreateProfileRequest.AddMember("name", _ProfileName)
-
-	CreateProfileRequest_email = CreateProfileRequest.AddMember("email", _Email)
-
-	CreateProfileRequest_phone = CreateProfileRequest.AddMember("phone", _Phone)
-
-	CreateProfileRequest_businessName = CreateProfileRequest.AddMember("businessName", _BusinessName)
-
-	CreateProfileRequest_logging = CreateProfileRequest.AddMember("logging", Logging)
-
-	CreateProfileRequest_clientToken = CreateProfileRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateProfileRequest_tags = CreateProfileRequest.AddMember("tags", _TagList)
-
-	CreateProfileResponse_profileId = CreateProfileResponse.AddMember("profileId", _ProfileId)
-
-	CreateProfileResponse_profileArn = CreateProfileResponse.AddMember("profileArn", _ResourceArn)
-
-	CreateProfileResponse_name = CreateProfileResponse.AddMember("name", _ProfileName)
-
-	CreateProfileResponse_businessName = CreateProfileResponse.AddMember("businessName", _BusinessName)
-
-	CreateProfileResponse_phone = CreateProfileResponse.AddMember("phone", _Phone)
-
-	CreateProfileResponse_email = CreateProfileResponse.AddMember("email", _Email)
-
-	CreateProfileResponse_logging = CreateProfileResponse.AddMember("logging", Logging)
-
-	CreateProfileResponse_logGroupName = CreateProfileResponse.AddMember("logGroupName", _LogGroupName)
-
-	CreateProfileResponse_createdAt = CreateProfileResponse.AddMember("createdAt", _CreatedDate)
-
-	CreateStarterMappingTemplateRequest_outputSampleLocation = CreateStarterMappingTemplateRequest.AddMember("outputSampleLocation", S3Location)
-
-	CreateStarterMappingTemplateRequest_mappingType = CreateStarterMappingTemplateRequest.AddMember("mappingType", MappingType)
-
-	CreateStarterMappingTemplateRequest_templateDetails = CreateStarterMappingTemplateRequest.AddMember("templateDetails", TemplateDetails)
-
-	CreateStarterMappingTemplateResponse_mappingTemplate = CreateStarterMappingTemplateResponse.AddMember("mappingTemplate", smithyprelude.String)
-
-	CreateTransformerRequest_name = CreateTransformerRequest.AddMember("name", _TransformerName)
-
-	CreateTransformerRequest_clientToken = CreateTransformerRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateTransformerRequest_tags = CreateTransformerRequest.AddMember("tags", _TagList)
-
-	CreateTransformerRequest_fileFormat = CreateTransformerRequest.AddMember("fileFormat", FileFormat)
-
-	CreateTransformerRequest_mappingTemplate = CreateTransformerRequest.AddMember("mappingTemplate", _MappingTemplate)
-
-	CreateTransformerRequest_ediType = CreateTransformerRequest.AddMember("ediType", EdiType)
-
-	CreateTransformerRequest_sampleDocument = CreateTransformerRequest.AddMember("sampleDocument", _FileLocation)
-
-	CreateTransformerRequest_inputConversion = CreateTransformerRequest.AddMember("inputConversion", InputConversion)
-
-	CreateTransformerRequest_mapping = CreateTransformerRequest.AddMember("mapping", Mapping)
-
-	CreateTransformerRequest_outputConversion = CreateTransformerRequest.AddMember("outputConversion", OutputConversion)
-
-	CreateTransformerRequest_sampleDocuments = CreateTransformerRequest.AddMember("sampleDocuments", SampleDocuments)
-
-	CreateTransformerResponse_transformerId = CreateTransformerResponse.AddMember("transformerId", _TransformerId)
-
-	CreateTransformerResponse_transformerArn = CreateTransformerResponse.AddMember("transformerArn", _ResourceArn)
-
-	CreateTransformerResponse_name = CreateTransformerResponse.AddMember("name", _TransformerName)
-
-	CreateTransformerResponse_status = CreateTransformerResponse.AddMember("status", TransformerStatus)
-
-	CreateTransformerResponse_createdAt = CreateTransformerResponse.AddMember("createdAt", _CreatedDate)
-
-	CreateTransformerResponse_fileFormat = CreateTransformerResponse.AddMember("fileFormat", FileFormat)
-
-	CreateTransformerResponse_mappingTemplate = CreateTransformerResponse.AddMember("mappingTemplate", _MappingTemplate)
-
-	CreateTransformerResponse_ediType = CreateTransformerResponse.AddMember("ediType", EdiType)
-
-	CreateTransformerResponse_sampleDocument = CreateTransformerResponse.AddMember("sampleDocument", _FileLocation)
-
-	CreateTransformerResponse_inputConversion = CreateTransformerResponse.AddMember("inputConversion", InputConversion)
-
-	CreateTransformerResponse_mapping = CreateTransformerResponse.AddMember("mapping", Mapping)
-
-	CreateTransformerResponse_outputConversion = CreateTransformerResponse.AddMember("outputConversion", OutputConversion)
-
-	CreateTransformerResponse_sampleDocuments = CreateTransformerResponse.AddMember("sampleDocuments", SampleDocuments)
-
-	DeleteCapabilityRequest_capabilityId = DeleteCapabilityRequest.AddMember("capabilityId", _CapabilityId, &smithytraits.HTTPLabel{})
-
-	DeletePartnershipRequest_partnershipId = DeletePartnershipRequest.AddMember("partnershipId", _PartnershipId, &smithytraits.HTTPLabel{})
-
-	DeleteProfileRequest_profileId = DeleteProfileRequest.AddMember("profileId", _ProfileId, &smithytraits.HTTPLabel{})
-
-	DeleteTransformerRequest_transformerId = DeleteTransformerRequest.AddMember("transformerId", _TransformerId, &smithytraits.HTTPLabel{})
-
-	GenerateMappingRequest_inputFileContent = GenerateMappingRequest.AddMember("inputFileContent", _GenerateMappingInputFileContent)
-
-	GenerateMappingRequest_outputFileContent = GenerateMappingRequest.AddMember("outputFileContent", _GenerateMappingOutputFileContent)
-
-	GenerateMappingRequest_mappingType = GenerateMappingRequest.AddMember("mappingType", MappingType)
-
-	GenerateMappingResponse_mappingTemplate = GenerateMappingResponse.AddMember("mappingTemplate", smithyprelude.String)
-
-	GenerateMappingResponse_mappingAccuracy = GenerateMappingResponse.AddMember("mappingAccuracy", smithyprelude.Float)
-
-	GetCapabilityRequest_capabilityId = GetCapabilityRequest.AddMember("capabilityId", _CapabilityId, &smithytraits.HTTPLabel{})
-
-	GetCapabilityResponse_capabilityId = GetCapabilityResponse.AddMember("capabilityId", _CapabilityId)
-
-	GetCapabilityResponse_capabilityArn = GetCapabilityResponse.AddMember("capabilityArn", _ResourceArn)
-
-	GetCapabilityResponse_name = GetCapabilityResponse.AddMember("name", _CapabilityName)
-
-	GetCapabilityResponse_type = GetCapabilityResponse.AddMember("type", CapabilityType)
-
-	GetCapabilityResponse_configuration = GetCapabilityResponse.AddMember("configuration", CapabilityConfiguration)
-
-	GetCapabilityResponse_instructionsDocuments = GetCapabilityResponse.AddMember("instructionsDocuments", _InstructionsDocuments)
-
-	GetCapabilityResponse_createdAt = GetCapabilityResponse.AddMember("createdAt", _CreatedDate)
-
-	GetCapabilityResponse_modifiedAt = GetCapabilityResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	GetPartnershipRequest_partnershipId = GetPartnershipRequest.AddMember("partnershipId", _PartnershipId, &smithytraits.HTTPLabel{})
-
-	GetPartnershipResponse_profileId = GetPartnershipResponse.AddMember("profileId", _ProfileId)
-
-	GetPartnershipResponse_partnershipId = GetPartnershipResponse.AddMember("partnershipId", _PartnershipId)
-
-	GetPartnershipResponse_partnershipArn = GetPartnershipResponse.AddMember("partnershipArn", _ResourceArn)
-
-	GetPartnershipResponse_name = GetPartnershipResponse.AddMember("name", _PartnerName)
-
-	GetPartnershipResponse_email = GetPartnershipResponse.AddMember("email", _Email)
-
-	GetPartnershipResponse_phone = GetPartnershipResponse.AddMember("phone", _Phone)
-
-	GetPartnershipResponse_capabilities = GetPartnershipResponse.AddMember("capabilities", _PartnershipCapabilities)
-
-	GetPartnershipResponse_capabilityOptions = GetPartnershipResponse.AddMember("capabilityOptions", CapabilityOptions)
-
-	GetPartnershipResponse_tradingPartnerId = GetPartnershipResponse.AddMember("tradingPartnerId", _TradingPartnerId)
-
-	GetPartnershipResponse_createdAt = GetPartnershipResponse.AddMember("createdAt", _CreatedDate)
-
-	GetPartnershipResponse_modifiedAt = GetPartnershipResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	GetProfileRequest_profileId = GetProfileRequest.AddMember("profileId", _ProfileId, &smithytraits.HTTPLabel{})
-
-	GetProfileResponse_profileId = GetProfileResponse.AddMember("profileId", _ProfileId)
-
-	GetProfileResponse_profileArn = GetProfileResponse.AddMember("profileArn", _ResourceArn)
-
-	GetProfileResponse_name = GetProfileResponse.AddMember("name", _ProfileName)
-
-	GetProfileResponse_email = GetProfileResponse.AddMember("email", _Email)
-
-	GetProfileResponse_phone = GetProfileResponse.AddMember("phone", _Phone)
-
-	GetProfileResponse_businessName = GetProfileResponse.AddMember("businessName", _BusinessName)
-
-	GetProfileResponse_logging = GetProfileResponse.AddMember("logging", Logging)
-
-	GetProfileResponse_logGroupName = GetProfileResponse.AddMember("logGroupName", _LogGroupName)
-
-	GetProfileResponse_createdAt = GetProfileResponse.AddMember("createdAt", _CreatedDate)
-
-	GetProfileResponse_modifiedAt = GetProfileResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	GetTransformerRequest_transformerId = GetTransformerRequest.AddMember("transformerId", _TransformerId, &smithytraits.HTTPLabel{})
-
-	GetTransformerJobRequest_transformerJobId = GetTransformerJobRequest.AddMember("transformerJobId", _TransformerJobId, &smithytraits.HTTPLabel{})
-
-	GetTransformerJobRequest_transformerId = GetTransformerJobRequest.AddMember("transformerId", _TransformerId, &smithytraits.HTTPQuery{Name: "transformerId"})
-
-	GetTransformerJobResponse_status = GetTransformerJobResponse.AddMember("status", TransformerJobStatus)
-
-	GetTransformerJobResponse_outputFiles = GetTransformerJobResponse.AddMember("outputFiles", _S3LocationList)
-
-	GetTransformerJobResponse_message = GetTransformerJobResponse.AddMember("message", smithyprelude.String)
-
-	GetTransformerResponse_transformerId = GetTransformerResponse.AddMember("transformerId", _TransformerId)
-
-	GetTransformerResponse_transformerArn = GetTransformerResponse.AddMember("transformerArn", _ResourceArn)
-
-	GetTransformerResponse_name = GetTransformerResponse.AddMember("name", _TransformerName)
-
-	GetTransformerResponse_status = GetTransformerResponse.AddMember("status", TransformerStatus)
-
-	GetTransformerResponse_createdAt = GetTransformerResponse.AddMember("createdAt", _CreatedDate)
-
-	GetTransformerResponse_modifiedAt = GetTransformerResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	GetTransformerResponse_fileFormat = GetTransformerResponse.AddMember("fileFormat", FileFormat)
-
-	GetTransformerResponse_mappingTemplate = GetTransformerResponse.AddMember("mappingTemplate", _MappingTemplate)
-
-	GetTransformerResponse_ediType = GetTransformerResponse.AddMember("ediType", EdiType)
-
-	GetTransformerResponse_sampleDocument = GetTransformerResponse.AddMember("sampleDocument", _FileLocation)
-
-	GetTransformerResponse_inputConversion = GetTransformerResponse.AddMember("inputConversion", InputConversion)
-
-	GetTransformerResponse_mapping = GetTransformerResponse.AddMember("mapping", Mapping)
-
-	GetTransformerResponse_outputConversion = GetTransformerResponse.AddMember("outputConversion", OutputConversion)
-
-	GetTransformerResponse_sampleDocuments = GetTransformerResponse.AddMember("sampleDocuments", SampleDocuments)
-
-	ListCapabilitiesRequest_nextToken = ListCapabilitiesRequest.AddMember("nextToken", _PageToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCapabilitiesRequest_maxResults = ListCapabilitiesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCapabilitiesResponse_capabilities = ListCapabilitiesResponse.AddMember("capabilities", _CapabilityList)
-
-	ListCapabilitiesResponse_nextToken = ListCapabilitiesResponse.AddMember("nextToken", _PageToken)
-
-	ListPartnershipsRequest_profileId = ListPartnershipsRequest.AddMember("profileId", _ProfileId, &smithytraits.HTTPQuery{Name: "profileId"})
-
-	ListPartnershipsRequest_nextToken = ListPartnershipsRequest.AddMember("nextToken", _PageToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPartnershipsRequest_maxResults = ListPartnershipsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPartnershipsResponse_partnerships = ListPartnershipsResponse.AddMember("partnerships", _PartnershipList)
-
-	ListPartnershipsResponse_nextToken = ListPartnershipsResponse.AddMember("nextToken", _PageToken)
-
-	ListProfilesRequest_nextToken = ListProfilesRequest.AddMember("nextToken", _PageToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProfilesRequest_maxResults = ListProfilesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProfilesResponse_profiles = ListProfilesResponse.AddMember("profiles", _ProfileList)
-
-	ListProfilesResponse_nextToken = ListProfilesResponse.AddMember("nextToken", _PageToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTransformersRequest_nextToken = ListTransformersRequest.AddMember("nextToken", _PageToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTransformersRequest_maxResults = ListTransformersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTransformersResponse_transformers = ListTransformersResponse.AddMember("transformers", _TransformerList)
-
-	ListTransformersResponse_nextToken = ListTransformersResponse.AddMember("nextToken", _PageToken)
-
-	StartTransformerJobRequest_inputFile = StartTransformerJobRequest.AddMember("inputFile", S3Location)
-
-	StartTransformerJobRequest_outputLocation = StartTransformerJobRequest.AddMember("outputLocation", S3Location)
-
-	StartTransformerJobRequest_transformerId = StartTransformerJobRequest.AddMember("transformerId", _TransformerId)
-
-	StartTransformerJobRequest_clientToken = StartTransformerJobRequest.AddMember("clientToken", smithyprelude.String)
-
-	StartTransformerJobResponse_transformerJobId = StartTransformerJobResponse.AddMember("transformerJobId", _TransformerJobId)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	TestConversionRequest_source = TestConversionRequest.AddMember("source", ConversionSource)
-
-	TestConversionRequest_target = TestConversionRequest.AddMember("target", ConversionTarget)
-
-	TestConversionResponse_convertedFileContent = TestConversionResponse.AddMember("convertedFileContent", smithyprelude.String)
-
-	TestConversionResponse_validationMessages = TestConversionResponse.AddMember("validationMessages", _ValidationMessages)
-
-	TestMappingRequest_inputFileContent = TestMappingRequest.AddMember("inputFileContent", _TestMappingInputFileContent)
-
-	TestMappingRequest_mappingTemplate = TestMappingRequest.AddMember("mappingTemplate", _MappingTemplate)
-
-	TestMappingRequest_fileFormat = TestMappingRequest.AddMember("fileFormat", FileFormat)
-
-	TestMappingResponse_mappedFileContent = TestMappingResponse.AddMember("mappedFileContent", smithyprelude.String)
-
-	TestParsingRequest_inputFile = TestParsingRequest.AddMember("inputFile", S3Location)
-
-	TestParsingRequest_fileFormat = TestParsingRequest.AddMember("fileFormat", FileFormat)
-
-	TestParsingRequest_ediType = TestParsingRequest.AddMember("ediType", EdiType)
-
-	TestParsingRequest_advancedOptions = TestParsingRequest.AddMember("advancedOptions", AdvancedOptions)
-
-	TestParsingResponse_parsedFileContent = TestParsingResponse.AddMember("parsedFileContent", smithyprelude.String)
-
-	TestParsingResponse_parsedSplitFileContents = TestParsingResponse.AddMember("parsedSplitFileContents", _ParsedSplitFileContentsList)
-
-	TestParsingResponse_validationMessages = TestParsingResponse.AddMember("validationMessages", _ValidationMessages)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "TagKeys"})
-
-	UpdateCapabilityRequest_capabilityId = UpdateCapabilityRequest.AddMember("capabilityId", _CapabilityId, &smithytraits.HTTPLabel{})
-
-	UpdateCapabilityRequest_name = UpdateCapabilityRequest.AddMember("name", _CapabilityName)
-
-	UpdateCapabilityRequest_configuration = UpdateCapabilityRequest.AddMember("configuration", CapabilityConfiguration)
-
-	UpdateCapabilityRequest_instructionsDocuments = UpdateCapabilityRequest.AddMember("instructionsDocuments", _InstructionsDocuments)
-
-	UpdateCapabilityResponse_capabilityId = UpdateCapabilityResponse.AddMember("capabilityId", _CapabilityId)
-
-	UpdateCapabilityResponse_capabilityArn = UpdateCapabilityResponse.AddMember("capabilityArn", _ResourceArn)
-
-	UpdateCapabilityResponse_name = UpdateCapabilityResponse.AddMember("name", _CapabilityName)
-
-	UpdateCapabilityResponse_type = UpdateCapabilityResponse.AddMember("type", CapabilityType)
-
-	UpdateCapabilityResponse_configuration = UpdateCapabilityResponse.AddMember("configuration", CapabilityConfiguration)
-
-	UpdateCapabilityResponse_instructionsDocuments = UpdateCapabilityResponse.AddMember("instructionsDocuments", _InstructionsDocuments)
-
-	UpdateCapabilityResponse_createdAt = UpdateCapabilityResponse.AddMember("createdAt", _CreatedDate)
-
-	UpdateCapabilityResponse_modifiedAt = UpdateCapabilityResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	UpdatePartnershipRequest_partnershipId = UpdatePartnershipRequest.AddMember("partnershipId", _PartnershipId, &smithytraits.HTTPLabel{})
-
-	UpdatePartnershipRequest_name = UpdatePartnershipRequest.AddMember("name", _PartnerName)
-
-	UpdatePartnershipRequest_capabilities = UpdatePartnershipRequest.AddMember("capabilities", _PartnershipCapabilities)
-
-	UpdatePartnershipRequest_capabilityOptions = UpdatePartnershipRequest.AddMember("capabilityOptions", CapabilityOptions)
-
-	UpdatePartnershipResponse_profileId = UpdatePartnershipResponse.AddMember("profileId", _ProfileId)
-
-	UpdatePartnershipResponse_partnershipId = UpdatePartnershipResponse.AddMember("partnershipId", _PartnershipId)
-
-	UpdatePartnershipResponse_partnershipArn = UpdatePartnershipResponse.AddMember("partnershipArn", _ResourceArn)
-
-	UpdatePartnershipResponse_name = UpdatePartnershipResponse.AddMember("name", _PartnerName)
-
-	UpdatePartnershipResponse_email = UpdatePartnershipResponse.AddMember("email", _Email)
-
-	UpdatePartnershipResponse_phone = UpdatePartnershipResponse.AddMember("phone", _Phone)
-
-	UpdatePartnershipResponse_capabilities = UpdatePartnershipResponse.AddMember("capabilities", _PartnershipCapabilities)
-
-	UpdatePartnershipResponse_capabilityOptions = UpdatePartnershipResponse.AddMember("capabilityOptions", CapabilityOptions)
-
-	UpdatePartnershipResponse_tradingPartnerId = UpdatePartnershipResponse.AddMember("tradingPartnerId", _TradingPartnerId)
-
-	UpdatePartnershipResponse_createdAt = UpdatePartnershipResponse.AddMember("createdAt", _CreatedDate)
-
-	UpdatePartnershipResponse_modifiedAt = UpdatePartnershipResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	UpdateProfileRequest_profileId = UpdateProfileRequest.AddMember("profileId", _ProfileId, &smithytraits.HTTPLabel{})
-
-	UpdateProfileRequest_name = UpdateProfileRequest.AddMember("name", _ProfileName)
-
-	UpdateProfileRequest_email = UpdateProfileRequest.AddMember("email", _Email)
-
-	UpdateProfileRequest_phone = UpdateProfileRequest.AddMember("phone", _Phone)
-
-	UpdateProfileRequest_businessName = UpdateProfileRequest.AddMember("businessName", _BusinessName)
-
-	UpdateProfileResponse_profileId = UpdateProfileResponse.AddMember("profileId", _ProfileId)
-
-	UpdateProfileResponse_profileArn = UpdateProfileResponse.AddMember("profileArn", _ResourceArn)
-
-	UpdateProfileResponse_name = UpdateProfileResponse.AddMember("name", _ProfileName)
-
-	UpdateProfileResponse_email = UpdateProfileResponse.AddMember("email", _Email)
-
-	UpdateProfileResponse_phone = UpdateProfileResponse.AddMember("phone", _Phone)
-
-	UpdateProfileResponse_businessName = UpdateProfileResponse.AddMember("businessName", _BusinessName)
-
-	UpdateProfileResponse_logging = UpdateProfileResponse.AddMember("logging", Logging)
-
-	UpdateProfileResponse_logGroupName = UpdateProfileResponse.AddMember("logGroupName", _LogGroupName)
-
-	UpdateProfileResponse_createdAt = UpdateProfileResponse.AddMember("createdAt", _CreatedDate)
-
-	UpdateProfileResponse_modifiedAt = UpdateProfileResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	UpdateTransformerRequest_transformerId = UpdateTransformerRequest.AddMember("transformerId", _TransformerId, &smithytraits.HTTPLabel{})
-
-	UpdateTransformerRequest_name = UpdateTransformerRequest.AddMember("name", _TransformerName)
-
-	UpdateTransformerRequest_status = UpdateTransformerRequest.AddMember("status", TransformerStatus)
-
-	UpdateTransformerRequest_fileFormat = UpdateTransformerRequest.AddMember("fileFormat", FileFormat)
-
-	UpdateTransformerRequest_mappingTemplate = UpdateTransformerRequest.AddMember("mappingTemplate", _MappingTemplate)
-
-	UpdateTransformerRequest_ediType = UpdateTransformerRequest.AddMember("ediType", EdiType)
-
-	UpdateTransformerRequest_sampleDocument = UpdateTransformerRequest.AddMember("sampleDocument", _FileLocation)
-
-	UpdateTransformerRequest_inputConversion = UpdateTransformerRequest.AddMember("inputConversion", InputConversion)
-
-	UpdateTransformerRequest_mapping = UpdateTransformerRequest.AddMember("mapping", Mapping)
-
-	UpdateTransformerRequest_outputConversion = UpdateTransformerRequest.AddMember("outputConversion", OutputConversion)
-
-	UpdateTransformerRequest_sampleDocuments = UpdateTransformerRequest.AddMember("sampleDocuments", SampleDocuments)
-
-	UpdateTransformerResponse_transformerId = UpdateTransformerResponse.AddMember("transformerId", _TransformerId)
-
-	UpdateTransformerResponse_transformerArn = UpdateTransformerResponse.AddMember("transformerArn", _ResourceArn)
-
-	UpdateTransformerResponse_name = UpdateTransformerResponse.AddMember("name", _TransformerName)
-
-	UpdateTransformerResponse_status = UpdateTransformerResponse.AddMember("status", TransformerStatus)
-
-	UpdateTransformerResponse_createdAt = UpdateTransformerResponse.AddMember("createdAt", _CreatedDate)
-
-	UpdateTransformerResponse_modifiedAt = UpdateTransformerResponse.AddMember("modifiedAt", _ModifiedDate)
-
-	UpdateTransformerResponse_fileFormat = UpdateTransformerResponse.AddMember("fileFormat", FileFormat)
-
-	UpdateTransformerResponse_mappingTemplate = UpdateTransformerResponse.AddMember("mappingTemplate", _MappingTemplate)
-
-	UpdateTransformerResponse_ediType = UpdateTransformerResponse.AddMember("ediType", EdiType)
-
-	UpdateTransformerResponse_sampleDocument = UpdateTransformerResponse.AddMember("sampleDocument", _FileLocation)
-
-	UpdateTransformerResponse_inputConversion = UpdateTransformerResponse.AddMember("inputConversion", InputConversion)
-
-	UpdateTransformerResponse_mapping = UpdateTransformerResponse.AddMember("mapping", Mapping)
-
-	UpdateTransformerResponse_outputConversion = UpdateTransformerResponse.AddMember("outputConversion", OutputConversion)
-
-	UpdateTransformerResponse_sampleDocuments = UpdateTransformerResponse.AddMember("sampleDocuments", SampleDocuments)
-
+const ns = "com.amazonaws.b2bi"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9cIo,
+	eOukP,
+	ewyJI,
+	eCliR,
+	ewxvZ,
+	eBVsE,
+	e37lG,
+	e8Q9I,
+	ey1qN,
+	eoYoZ,
+	eE7NK,
+	ewfl9,
+	ey7JX,
+	e5l67,
+	eMXiV,
+	eUFYY,
+	e9rMO,
+	eTAly,
+	eM9Sf,
+	eDn8z,
+	elIZH,
+	eTF9d,
+	eJPbX,
+	eHtDz,
+	ewj1j,
+	edZFM,
+	eBD2y,
+	eM2h6,
+	ePGkJ,
+	e9B83,
+	e6iTi,
+	erhKV, eeVOu,
+	eLteq, e4eXo,
+	e5dau,
+	eaVgw,
+	enNBy,
+	eOcCL, etLCV,
+	eqrxL, exHXq, eMmV0,
+	eLrWF,
+	eThpl, ebB2v,
+	eVBIA,
+	eoboa, e3uH2, exbP5,
+	el6JH, e5Enk, edkbG, eRrur, eM3IK, e19hv,
+	eocnl, e7eIw,
+	ey92S, e3civ,
+	erXRE, eXdI4,
+	eaTV3, e9lmI, epUvy,
+	eS1uP, edJV0, eUA32,
+	eck0z, eSgo2, exLn5, emL9z, e43aQ,
+	e1ctR, e7wBB,
+	eNxv9, e7ZzK,
+	ec7AD,
+	eHIfw, e8ENV, e4yct, ea3iB, eGH3x, eQi4l,
+	eqEgk, ew12r,
+	ermyG,
+	e8BlL,
+	eupE8, eRd56, eDex8,
+	eBLO0,
+	euPT3,
+	eLZtt, eBBPF, eBqku, esvc5,
+	enJjS,
+	e2SCr, eCryP,
+	eN5dX, eqa5V,
+	eITrG,
+	eswtw,
+	ewg2e, es11I,
+	emc7e, e4KRc, eGI6E, eKo9N,
+	etKpG, ezV1c,
+	e9Dlg, eK3QE,
+	ew1MU, eFXmQ, eYgVK,
+	e7tu7, ejgF5,
+	eb3Gi,
+	eXStc, eZbl4, e5HrR, eaHWF,
+	e2R4D, ebumd, eWuMV,
+	eVpG3,
+	eY2JM, ePnxv, eTLht,
+	etrNE,
+	eD6N4, euZV9, eARbi,
+	eBU5k, euh2X, erMCm,
+	eXYwW,
+	euj1R,
+	ej2jl, eZmHX,
+	eveTz, eRoKj, eNsfZ, ej73S,
+	eXTx2, eqgFd,
+	eYH1Y,
+	eZvfN, envHt,
+	eUxCK,
+	eV9o6, ettCY,
+	eNEFi,
+	eeuv1, e6c0n,
+	evlRF, eUTbL, e57NM, eB3vr, eIMWi, estXN, eIOBq, eo7w8, ebqJe,
+	eqayO,
+	eR666,
+	e2a3j, eDWhv,
+	eqlIA,
+	elLEG, e1Sjj, ev0ck, e7722, e99LD, e7F71, eQvPO, eBu2E,
+	eL3Ec,
+	evunP, ezfzD,
+	ey6pM,
+	eKK2D, el9Vm, ejvSC,
+	eemCp, egLoH,
+	eVl2e, emMoK, eq4lN,
+	eIlWw, ehTja, eUBZN,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	epIJS,
+	e6KFg,
+	eNMRK,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eu4J1, eXzyU,
+	ebrwC,
+	eOkKV, eJb8b, ezMF9,
+	e9ink, ew3Nj,
+	eT7b8,
+	e0l2T,
+	eWxMD,
+	eRMCK, eTwKH, edYQP, e7yXh,
+	ezK6k, e621D,
+	elb8m,
+	efHqz, eQN06, e6WWz,
+	eCQKp, eNaGD, eud90, eVhEZ, ejXOM, emLZU, eXkfw, eJ4oG, eN71R, eg0Gr, eZQLm, e3FtD, eS7VV, eeLds,
+	eOfYK, ed9Ix,
+	ejhtz, epyfW,
+	eV6j5, eBSmP, epJik, ea0T2,
+	eGLfI, eFSe3, eBurG, e3G8t,
+	edgmK, emN92, evkB4,
+	e06pJ,
+	ejuoB, eG48O, egAy4,
+	eRF5d,
+	ebdSh,
+	e3QrC, eP4vM, edh4j, eHRED,
+	ehaZO,
+	eB42r, etKYF, eHuky, evFpq,
+	ewodg,
+	eCYsh, ei3aK, e7kbl, eLvg2,
+	ett1U, eTPgR, eiGyD,
+	eqcUS, eSuQR, eYCjL, eiVwn,
+	e1feC, e0brH, eUEmQ,
+	eJa7V, elbIs, eZpPY,
+	eSwtQ, eeq6f, ei10X, eeUbZ,
+	exhNa, ex0X6, eVtAX, ekfDe,
+	eztK6, eAoMg, ejZj4, eoDqC,
+	eU4YB,
+	eETon, eIRqh,
+	eR2BH, eITSd, efwsJ, efalt, egoKx, eA6qS, eCmOo, eaTUA,
+	eTL7u, ej40x, eN9am, eYc99, eRYdi, eRN1n, e1Euc,
+	eR6vU,
+	eOiXe,
+	ekcoR,
+	emL37,
+	eHj0M,
+	eco1c, eB9Yi, er6uY,
+	evn8L, eOHTu,
+	e261y, eCCu2, ejcKj,
+	efFCp, eOU3Z, eU9Ra, e1TNE, eFVih, eYBN4, eiro4, e58DS, eJTZe, etvUU, efXSf, elNGB, emOJq, ensut, eeBN1, eE3I1, eXhlw, eJZhA, eTz5A, e8CEu, eACYq, e3owr, evuJP, eqZZV, e7706, eiZRO, e96Nl, eRh3o, exKo5, eLT5C, e0oJA, eI4FJ, ezLGm, evtxI, eyTvn, eRCYV, eRu4V, ex9DL, eR7CG, eHRqH, eq7CJ, e5qeP, e8lKO, eqqoa, e9vg7, ek8Yc, eYaOg, eonep, euXGm, eQ85e, e6pZ8, e3hVr, eRABA, eAS1T, eHLId, ecG7i, erAaG, ekP0f, eFjgh, eFNy3, egBqI, eswiC, e8H2X, e5h5O, eydTc, eFRYv, eGmwT, eaqFn, e23lQ, eSTzD, ebkaf, eq7E2, e19AZ, e09Hg, e83vy, eTuoy, eSwth, eUnu1, elAj0, eSaFm, eBca9, eknA1, eYc5C, e8hBx, eYRqy, e0zT1, eDZ3U, eocCa, eZnnA, emTNA, evXqJ, ec6th, e06oA, eG5P7, eyEQH, eYdQ6, egnU3, eDZfw, eJWly, eiQAq, eYKZS, em8xd, eOH9x, eyBoG, eYLyb, eXmgW, eZBjx, eW2Lo, efv1J, eu2Ah, erSqy, eQyrp, eKkMS, eTJwq, eaTgW, e7Ewr, e2rJ4, et0XF, efqyj, eSbvI, ehYQ7, eXdf7, eyNg4, eKSag, ePy9T, eU8aE, eIIa7, edfyb, ez22i, eGwgq, eUJDn, eUjaK, eSRzS, eKJnI, e3epD, eORqH, er40I, e5nMa, ev2HJ, eJl1c, eX0Zf, eKXOg, eEA20, ezD9P, ezWxv, ecmE6, eTsr2, ePH3Q, efN0U, ev7vr, eADUd, efG8X, edFIs, e2jG2, ej8pE, enPGg, e4xQH, eaLHd, edRKD, eey3S, eRJyM, eMLVU, eJVVl, e4uVB, eu15q, e0FPc, eOIbQ, eg4CU, e3oKM, e2681, ewxu5, eLgUU, el8rY, eUSsW, ebZJv, eFT4K, eae0f, efTIY, eZ6i4, eX7Rj, e6svO, e8X3o, ehVXG, evsdJ, eLqUC, eJyOm, e30oE, egoYO, eIfFa, eRj97, eznsR, e93eK, e5IPn, e95tb, exwEk, eMMCI, e9mi0, ev2TI, elwep, ep53W, e9YxW, eUuyz, edaXq, ezWUj, e25GL, eVuXG, eoI6C, eWk8x, eeDgA, eaM62, e1j2H, exms9, eMNxI, e3M9N, e7omh, eelko, eHCKI, eaJOp, eYs05, ec6Jq, efSTh, eZ2US, efDIO, eRynt, eyrBP, eGALD, eRgMU, e3BzJ, eHWM3, eoH4v, eLhZ5, eYVdn, esGi5, eEVD6, erjcx, eq6Yf, eeWkh, eKtLV, e57Ds, eCeB9, eb1G3, efvu0, e2nfM, eFPmn, er33g, egffW, egxEy, eE2lv, eBxSK, ejIRY, emTm0, eO1rN, ecHHz, eYSBy, em8a9, eonAc, euamU, em0lG, e6XVK, e3M2n, eUwFS, eZT0u, eLhbw, eMHTV, e3uil, ej9o7, e3xlA, eyXxG, eSRkQ, eEVHb, erbTf, e8HAb, eiBqn, eEnyB, etr6n, eSX6a, ecIb7, eDgg0, eTmro, eRWaP, etZJF, esPfw, emCps, e0T0e, eeQQl, eqI6f, eadDr, eDMbe, eokCf, eqcid, eUUah, eorM3, efvHN, eIGgx, etl0j, eloo7, e4YAB, etrVv, eUpeG, eTwhu, e87U6, eLls8, eLqw3, eFuFC, eoBrN, eAG2v, e48AF, eQUou, eJS9m, evrfk, ecXQm, eh3cu, ezdQz, egp9j, eMl24, eRFVx, ehLTh, eUKf0, eeosP, ejrJs, eFL2h, e2tcs, eFiXT, ewPQf, eIa4o, eWy6S, eqWNr, et8lj, e4EwJ, ei1dl, ebRri, eYmLd, ekf9A, exIdS, ec1Pd, eww0X, epJ79, edTRy, el09E, ezugc, eoT8X, esM1P, e3BRG,
+	eU4eG,
+	eyei0,
+	e2jdV, eJvD3,
+	euryj, eEKFg, e1VNC, ek0Gh,
+	eC1jQ, eWOQz,
+	eAMnA, egyaG, eSizL, ewyF9, edm7Z, e9BPD, eeVmD,
+	e0R9k, e2wKc, efk4p, eEOHm, epvej, e8vX6, ejiZq,
+	ezjJt, eLHJZ, eue2d, ectr0, eSDGw, ewNDP, ebCXA, eADwu,
+	eCwVR, e5SBd, ePXmE, eqoga, eIARU, eIsMj, e6snP, eBErd, exinz,
+	eVTpN, evxwp, eokOD, eb8R8, e7eQy, eStpP, e0lDm, etj1K, eNDZ8, e5MnN, erQv7,
+	eNDyq, e1FBk, eWEQW, er8US, eifna, eIZPA, e7TCe, eNhEY,
+	eccHd, etYNv, ePh5P, ePwtz, ehbkb, ed6cC, eZLuw, erwja, e9PwB, etMYA,
+	eWmvh, ezdah, eCiBT, expcX,
+	e5WR1, ekZOX,
+	exzWb, ekOn1, e54Ek, eOMbV, efcak, ekMvN, eix66, e59SA, eEO3E, elqfx, eh1s6, eXrFu,
+	eQkld, e07ck, eHyQP, eijrV, e6N8a, enNiD, ezcRf, eV4Jf, eXTEN, exBd8, eg0TN, euweS, eFWXa, eMURf,
+	eiAzU, eP1UP,
+	eiRu1, entKN,
+	eADPp, eF5aQ,
+	eNDKh, edDSN,
+	eA2PT, enDhQ, eidlY, e1GFl,
+	e1kAd, eaW25, eO6Lq,
+	e8xw3, eJ3Ek,
+	eTp83, ewSFN, e1E0U, ePVgt, eoFDA, eZ5FG, egcGT, e2kr1, egYDm,
+	eI4h3, epeyK,
+	eXYrk, es5GQ, eszNa, eErLH, e1aht, eDdA1, eUrpR, eKPVq, eAMNE, ekFoo, e9Ga2, e4P47,
+	e4heX, eYSVW,
+	epkye, e2L3t, eyP9A, ecjii, eSBbF, erOVI, eGSm1, e17tk, eXa7m, eKKWn, eiZ1v,
+	eUeCW, eKwv1,
+	eKM5d, e2uUE, et2es,
+	e9nho, eyuCV, eW915, eja2D,
+	eNXkz, eXLzp, eN0a9, eXgME, eNQzn, eJ827, exfSl, eLtWn, eOwdB, e90o4, enxuH, erF7P, ekcgZ, ei7KS, eVy74,
+	eplp6, e1lvg, eGDjT,
+	eLHpz, enIM4, eDnx8,
+	ep0qg, e3KbT, eF6Fl, eSfmL,
+	eJZJH, ejDQk, edfQS,
+	eXaun, eiqHn, e5YDv,
+	e3YKp, eOUZE, eJv66,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	ePCdd, e5Uv5, e0hwG,
+	es43o, ef4Iu, ekVQ0,
+	eopit, evKqX, epll8, ecW3B, eIdeb,
+	esUA3, eLwzD,
+	eHpCO, edysU, eeLaW,
+	e4WpP, ep0gN, e1kzS,
+	eNBJo, eSyoH, edVMB,
+	elJmv, ep6fj, eXgE2, eSaVB,
+	eClrf, eAAts,
+	e8fyL, eSgIB, eXNjM, eKvao, eXXZe,
+	eynJB, emHqO, efYQ8, ebgyl,
+	eHL0K, eELzD, eK3Vp,
+	e5uwf, eaccF, eqVoE, e91Tm, ek8rZ,
+	eiZDj, ehasP, enfD2, eLYZt, eV56i, eLjs3, eHPk4, eviCf, ewpBB,
+	e2UDZ, e84MO, eKz5v, ettjs, er0ea,
+	ePqEM, eF642, eYfzt, e5Pbu, eKlEO, ejOZl, e7jVT, ePzic, ewnZs, e0JYE, ewkfY, eKhiz,
+	ecXrn, eHxpo, e8KIc, e8uIJ, exeQd, edF0o,
+	eeale, eWSvO, eGb3e, eCbMN, e9eOU, efSzF, e3vMd, eCkEA, eRjou, eseAk, ewDwc,
+	e8Ngy, ereCx, e53Nk, eFT8U, eEBvg, e7XjM, ecybW, e2cGq, edz8C, e35wY, erWKF, e7A4h,
+	ejw8y, eUiZ3, eLIVf, eKd4o, eQ1Jx, ePTa6, eqWgY, eBFpg, eORgl, e9vjN, eUUJq, e75Mu, ehmnB, eRK3q, eEFUw smithy.SchemaExtensions
+
+var i9cIo = n("CreateCapability")
+var iOukP = n("CreatePartnership")
+var iwyJI = n("CreateProfile")
+var iCliR = n("CreateStarterMappingTemplate")
+var iwxvZ = n("CreateTransformer")
+var iBVsE = n("DeleteCapability")
+var i37lG = n("DeletePartnership")
+var i8Q9I = n("DeleteProfile")
+var iy1qN = n("DeleteTransformer")
+var ioYoZ = n("GenerateMapping")
+var iE7NK = n("GetCapability")
+var iwfl9 = n("GetPartnership")
+var iy7JX = n("GetProfile")
+var i5l67 = n("GetTransformer")
+var iMXiV = n("GetTransformerJob")
+var iUFYY = n("ListCapabilities")
+var i9rMO = n("ListPartnerships")
+var iTAly = n("ListProfiles")
+var iM9Sf = n("ListTagsForResource")
+var iDn8z = n("ListTransformers")
+var ilIZH = n("StartTransformerJob")
+var iTF9d = n("TagResource")
+var iJPbX = n("TestConversion")
+var iHtDz = n("TestMapping")
+var iwj1j = n("TestParsing")
+var idZFM = n("UntagResource")
+var iBD2y = n("UpdateCapability")
+var iM2h6 = n("UpdatePartnership")
+var iPGkJ = n("UpdateProfile")
+var i9B83 = n("UpdateTransformer")
+var i6iTi = n("B2BI")
+var irhKV = n("AccessDeniedException")
+var iLteq = n("AdvancedOptions")
+var i5dau = n("AmazonResourceName")
+var iaVgw = n("BucketName")
+var inNBy = n("BusinessName")
+var iOcCL = n("CapabilityConfiguration")
+var iqrxL = n("CapabilityDirection")
+var iLrWF = n("CapabilityId")
+var iThpl = n("CapabilityList")
+var iVBIA = n("CapabilityName")
+var ioboa = n("CapabilityOptions")
+var il6JH = n("CapabilitySummary")
+var iocnl = n("CapabilityType")
+var iy92S = n("CodeList")
+var irXRE = n("ConflictException")
+var iaTV3 = n("ConversionSource")
+var iS1uP = n("ConversionSourceFormat")
+var ick0z = n("ConversionTarget")
+var i1ctR = n("ConversionTargetFormat")
+var iNxv9 = n("ConversionTargetFormatDetails")
+var ic7AD = n("CreatedDate")
+var iHIfw = n("EdiConfiguration")
+var iqEgk = n("EdiType")
+var irmyG = n("ElementId")
+var i8BlL = n("ElementPosition")
+var iupE8 = n("ElementRequirement")
+var iBLO0 = n("Email")
+var iuPT3 = n("ErrorMessage")
+var iLZtt = n("FileFormat")
+var inJjS = n("FileLocation")
+var i2SCr = n("FormatOptions")
+var iN5dX = n("FromFormat")
+var iITrG = n("GenerateMappingInputFileContent")
+var iswtw = n("GenerateMappingOutputFileContent")
+var iwg2e = n("InboundEdiOptions")
+var imc7e = n("InputConversion")
+var itKpG = n("InputFileSource")
+var i9Dlg = n("InstructionsDocuments")
+var iw1MU = n("InternalServerException")
+var i7tu7 = n("KeyList")
+var ib3Gi = n("LineLength")
+var iXStc = n("LineTerminator")
+var i2R4D = n("Logging")
+var iVpG3 = n("LogGroupName")
+var iY2JM = n("Mapping")
+var itrNE = n("MappingTemplate")
+var iD6N4 = n("MappingTemplateLanguage")
+var iBU5k = n("MappingType")
+var iXYwW = n("MaxResults")
+var iuj1R = n("ModifiedDate")
+var ij2jl = n("OutboundEdiOptions")
+var iveTz = n("OutputConversion")
+var iXTx2 = n("OutputSampleFileSource")
+var iYH1Y = n("PageToken")
+var iZvfN = n("ParsedSplitFileContentsList")
+var iUxCK = n("PartnerName")
+var iV9o6 = n("PartnershipCapabilities")
+var iNEFi = n("PartnershipId")
+var ieuv1 = n("PartnershipList")
+var ivlRF = n("PartnershipSummary")
+var iqayO = n("Phone")
+var iR666 = n("ProfileId")
+var i2a3j = n("ProfileList")
+var iqlIA = n("ProfileName")
+var ilLEG = n("ProfileSummary")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iemCp = n("S3LocationList")
+var iVl2e = n("SampleDocumentKeys")
+var iIlWw = n("SampleDocuments")
+var i0a0b = n("ServiceQuotaExceededException")
+var ipIJS = n("StartingFunctionalGroupControlNumber")
+var i6KFg = n("StartingInterchangeControlNumber")
+var iNMRK = n("StartingTransactionSetControlNumber")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iu4J1 = n("TemplateDetails")
+var ibrwC = n("TestMappingInputFileContent")
+var iOkKV = n("ThrottlingException")
+var i9ink = n("ToFormat")
+var iT7b8 = n("TradingPartnerId")
+var i0l2T = n("TransformerId")
+var iWxMD = n("TransformerJobId")
+var iRMCK = n("TransformerJobStatus")
+var izK6k = n("TransformerList")
+var ilb8m = n("TransformerName")
+var ifHqz = n("TransformerStatus")
+var iCQKp = n("TransformerSummary")
+var iOfYK = n("ValidationException")
+var ijhtz = n("ValidationMessages")
+var iV6j5 = n("WrapFormat")
+var iGLfI = n("WrapOptions")
+var idgmK = n("X12AcknowledgmentOptions")
+var i06pJ = n("X12AcknowledgmentRequestedCode")
+var ijuoB = n("X12AdvancedOptions")
+var iRF5d = n("X12ApplicationReceiverCode")
+var ibdSh = n("X12ApplicationSenderCode")
+var i3QrC = n("X12CodeListValidationRule")
+var ihaZO = n("X12ComponentSeparator")
+var iB42r = n("X12ControlNumbers")
+var iwodg = n("X12DataElementSeparator")
+var iCYsh = n("X12Delimiters")
+var itt1U = n("X12Details")
+var iqcUS = n("X12ElementLengthValidationRule")
+var i1feC = n("X12ElementRequirementValidationRule")
+var iJa7V = n("X12Envelope")
+var iSwtQ = n("X12FunctionalAcknowledgment")
+var ixhNa = n("X12FunctionalGroupHeaders")
+var iztK6 = n("X12GS05TimeFormat")
+var iU4YB = n("X12IdQualifier")
+var iETon = n("X12InboundEdiOptions")
+var iR2BH = n("X12InterchangeControlHeaders")
+var iTL7u = n("X12OutboundEdiHeaders")
+var iR6vU = n("X12ReceiverId")
+var iOiXe = n("X12RepetitionSeparator")
+var ikcoR = n("X12ResponsibleAgencyCode")
+var imL37 = n("X12SegmentTerminator")
+var iHj0M = n("X12SenderId")
+var ico1c = n("X12SplitBy")
+var ivn8L = n("X12SplitOptions")
+var i261y = n("X12TechnicalAcknowledgment")
+var ifFCp = n("X12TransactionSet")
+var iU4eG = n("X12UsageIndicatorCode")
+var iyei0 = n("X12ValidateEdi")
+var i2jdV = n("X12ValidationOptions")
+var iuryj = n("X12ValidationRule")
+var iC1jQ = n("X12ValidationRules")
+var iAMnA = n("X12Version")
+var i0R9k = n("CreateCapabilityRequest")
+var izjJt = n("CreateCapabilityResponse")
+var iCwVR = n("CreatePartnershipRequest")
+var iVTpN = n("CreatePartnershipResponse")
+var iNDyq = n("CreateProfileRequest")
+var iccHd = n("CreateProfileResponse")
+var iWmvh = n("CreateStarterMappingTemplateRequest")
+var i5WR1 = n("CreateStarterMappingTemplateResponse")
+var ixzWb = n("CreateTransformerRequest")
+var iQkld = n("CreateTransformerResponse")
+var iiAzU = n("DeleteCapabilityRequest")
+var iiRu1 = n("DeletePartnershipRequest")
+var iADPp = n("DeleteProfileRequest")
+var iNDKh = n("DeleteTransformerRequest")
+var iA2PT = n("GenerateMappingRequest")
+var i1kAd = n("GenerateMappingResponse")
+var i8xw3 = n("GetCapabilityRequest")
+var iTp83 = n("GetCapabilityResponse")
+var iI4h3 = n("GetPartnershipRequest")
+var iXYrk = n("GetPartnershipResponse")
+var i4heX = n("GetProfileRequest")
+var ipkye = n("GetProfileResponse")
+var iUeCW = n("GetTransformerRequest")
+var iKM5d = n("GetTransformerJobRequest")
+var i9nho = n("GetTransformerJobResponse")
+var iNXkz = n("GetTransformerResponse")
+var iplp6 = n("ListCapabilitiesRequest")
+var iLHpz = n("ListCapabilitiesResponse")
+var ip0qg = n("ListPartnershipsRequest")
+var iJZJH = n("ListPartnershipsResponse")
+var iXaun = n("ListProfilesRequest")
+var i3YKp = n("ListProfilesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iPCdd = n("ListTransformersRequest")
+var is43o = n("ListTransformersResponse")
+var iopit = n("StartTransformerJobRequest")
+var isUA3 = n("StartTransformerJobResponse")
+var iHpCO = n("TagResourceRequest")
+var i4WpP = n("TestConversionRequest")
+var iNBJo = n("TestConversionResponse")
+var ilJmv = n("TestMappingRequest")
+var iClrf = n("TestMappingResponse")
+var i8fyL = n("TestParsingRequest")
+var iynJB = n("TestParsingResponse")
+var iHL0K = n("UntagResourceRequest")
+var i5uwf = n("UpdateCapabilityRequest")
+var iiZDj = n("UpdateCapabilityResponse")
+var i2UDZ = n("UpdatePartnershipRequest")
+var iPqEM = n("UpdatePartnershipResponse")
+var icXrn = n("UpdateProfileRequest")
+var ieale = n("UpdateProfileResponse")
+var i8Ngy = n("UpdateTransformerRequest")
+var ijw8y = n("UpdateTransformerResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/capabilities",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/partnerships",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/profiles",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createmappingstarttemplate",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/transformers",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/capabilities/{capabilityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/partnerships/{partnershipId}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/profiles/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/transformers/{transformerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/generate-mapping",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capabilities/{capabilityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/partnerships/{partnershipId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transformers/{transformerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transformer-jobs/{transformerJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capabilities",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/partnerships",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transformers",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/transformer-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testconversion",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testmapping",
+	Code: 201}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/testparsing",
+	Code: 201}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/capabilities/{capabilityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/partnerships/{partnershipId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profiles/{profileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/transformers/{transformerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "transformerId"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileId"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mLteq = l(&s4eXo)
+var mOcCL = l(&stLCV)
+var mqrxL = l(&sxHXq, &sMmV0)
+var mThpl = l(&sbB2v)
+var moboa = l(&s3uH2, &sxbP5)
+var ml6JH = l(&s5Enk, &sdkbG, &sRrur, &sM3IK, &s19hv)
+var mocnl = l(&s7eIw)
+var my92S = l(&s3civ)
+var mrXRE = l(&sXdI4)
+var maTV3 = l(&s9lmI, &spUvy)
+var mS1uP = l(&sdJV0, &sUA32)
+var mck0z = l(&sSgo2, &sxLn5, &smL9z, &s43aQ)
+var m1ctR = l(&s7wBB)
+var mNxv9 = l(&s7ZzK)
+var mHIfw = l(&s8ENV, &s4yct, &sa3iB, &sGH3x, &sQi4l)
+var mqEgk = l(&sw12r)
+var mupE8 = l(&sRd56, &sDex8)
+var mLZtt = l(&sBBPF, &sBqku, &ssvc5)
+var m2SCr = l(&sCryP)
+var mN5dX = l(&sqa5V)
+var mwg2e = l(&ss11I)
+var mmc7e = l(&s4KRc, &sGI6E, &sKo9N)
+var mtKpG = l(&szV1c)
+var m9Dlg = l(&sK3QE)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var m7tu7 = l(&sjgF5)
+var mXStc = l(&sZbl4, &s5HrR, &saHWF)
+var m2R4D = l(&sbumd, &sWuMV)
+var mY2JM = l(&sPnxv, &sTLht)
+var mD6N4 = l(&suZV9, &sARbi)
+var mBU5k = l(&suh2X, &srMCm)
+var mj2jl = l(&sZmHX)
+var mveTz = l(&sRoKj, &sNsfZ, &sj73S)
+var mXTx2 = l(&sqgFd)
+var mZvfN = l(&snvHt)
+var mV9o6 = l(&sttCY)
+var meuv1 = l(&s6c0n)
+var mvlRF = l(&sUTbL, &s57NM, &sB3vr, &sIMWi, &sstXN, &sIOBq, &so7w8, &sbqJe)
+var m2a3j = l(&sDWhv)
+var mlLEG = l(&s1Sjj, &sv0ck, &s7722, &s99LD, &s7F71, &sQvPO, &sBu2E)
+var mvunP = l(&szfzD)
+var mKK2D = l(&sl9Vm, &sjvSC)
+var memCp = l(&sgLoH)
+var mVl2e = l(&smMoK, &sq4lN)
+var mIlWw = l(&shTja, &sUBZN)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mu4J1 = l(&sXzyU)
+var mOkKV = l(&sJb8b, &szMF9)
+var m9ink = l(&sw3Nj)
+var mRMCK = l(&sTwKH, &sdYQP, &s7yXh)
+var mzK6k = l(&s621D)
+var mfHqz = l(&sQN06, &s6WWz)
+var mCQKp = lh(&hCQKp, &sNaGD, &sud90, &sVhEZ, &sjXOM, &smLZU, &sXkfw, &sJ4oG, &sN71R, &sg0Gr, &sZQLm, &s3FtD, &sS7VV, &seLds)
+var mOfYK = l(&sd9Ix)
+var mjhtz = l(&spyfW)
+var mV6j5 = l(&sBSmP, &spJik, &sa0T2)
+var mGLfI = l(&sFSe3, &sBurG, &s3G8t)
+var mdgmK = l(&smN92, &svkB4)
+var mjuoB = l(&sG48O, &sgAy4)
+var m3QrC = l(&sP4vM, &sdh4j, &sHRED)
+var mB42r = l(&stKYF, &sHuky, &svFpq)
+var mCYsh = l(&si3aK, &s7kbl, &sLvg2)
+var mtt1U = l(&sTPgR, &siGyD)
+var mqcUS = l(&sSuQR, &sYCjL, &siVwn)
+var m1feC = l(&s0brH, &sUEmQ)
+var mJa7V = l(&slbIs, &sZpPY)
+var mSwtQ = l(&seq6f, &si10X, &seUbZ)
+var mxhNa = l(&sx0X6, &sVtAX, &skfDe)
+var mztK6 = l(&sAoMg, &sjZj4, &soDqC)
+var mETon = l(&sIRqh)
+var mR2BH = l(&sITSd, &sfwsJ, &sfalt, &sgoKx, &sA6qS, &sCmOo, &saTUA)
+var mTL7u = l(&sj40x, &sN9am, &sYc99, &sRYdi, &sRN1n, &s1Euc)
+var mco1c = l(&sB9Yi, &sr6uY)
+var mvn8L = l(&sOHTu)
+var m261y = l(&sCCu2, &sjcKj)
+var mfFCp = lh(&hfFCp, &sOU3Z, &sU9Ra, &s1TNE, &sFVih, &sYBN4, &siro4, &s58DS, &sJTZe, &stvUU, &sfXSf, &slNGB, &smOJq, &snsut, &seBN1, &sE3I1, &sXhlw, &sJZhA, &sTz5A, &s8CEu, &sACYq, &s3owr, &svuJP, &sqZZV, &s7706, &siZRO, &s96Nl, &sRh3o, &sxKo5, &sLT5C, &s0oJA, &sI4FJ, &szLGm, &svtxI, &syTvn, &sRCYV, &sRu4V, &sx9DL, &sR7CG, &sHRqH, &sq7CJ, &s5qeP, &s8lKO, &sqqoa, &s9vg7, &sk8Yc, &sYaOg, &sonep, &suXGm, &sQ85e, &s6pZ8, &s3hVr, &sRABA, &sAS1T, &sHLId, &scG7i, &srAaG, &skP0f, &sFjgh, &sFNy3, &sgBqI, &sswiC, &s8H2X, &s5h5O, &sydTc, &sFRYv, &sGmwT, &saqFn, &s23lQ, &sSTzD, &sbkaf, &sq7E2, &s19AZ, &s09Hg, &s83vy, &sTuoy, &sSwth, &sUnu1, &slAj0, &sSaFm, &sBca9, &sknA1, &sYc5C, &s8hBx, &sYRqy, &s0zT1, &sDZ3U, &socCa, &sZnnA, &smTNA, &svXqJ, &sc6th, &s06oA, &sG5P7, &syEQH, &sYdQ6, &sgnU3, &sDZfw, &sJWly, &siQAq, &sYKZS, &sm8xd, &sOH9x, &syBoG, &sYLyb, &sXmgW, &sZBjx, &sW2Lo, &sfv1J, &su2Ah, &srSqy, &sQyrp, &sKkMS, &sTJwq, &saTgW, &s7Ewr, &s2rJ4, &st0XF, &sfqyj, &sSbvI, &shYQ7, &sXdf7, &syNg4, &sKSag, &sPy9T, &sU8aE, &sIIa7, &sdfyb, &sz22i, &sGwgq, &sUJDn, &sUjaK, &sSRzS, &sKJnI, &s3epD, &sORqH, &sr40I, &s5nMa, &sv2HJ, &sJl1c, &sX0Zf, &sKXOg, &sEA20, &szD9P, &szWxv, &scmE6, &sTsr2, &sPH3Q, &sfN0U, &sv7vr, &sADUd, &sfG8X, &sdFIs, &s2jG2, &sj8pE, &snPGg, &s4xQH, &saLHd, &sdRKD, &sey3S, &sRJyM, &sMLVU, &sJVVl, &s4uVB, &su15q, &s0FPc, &sOIbQ, &sg4CU, &s3oKM, &s2681, &swxu5, &sLgUU, &sl8rY, &sUSsW, &sbZJv, &sFT4K, &sae0f, &sfTIY, &sZ6i4, &sX7Rj, &s6svO, &s8X3o, &shVXG, &svsdJ, &sLqUC, &sJyOm, &s30oE, &sgoYO, &sIfFa, &sRj97, &sznsR, &s93eK, &s5IPn, &s95tb, &sxwEk, &sMMCI, &s9mi0, &sv2TI, &slwep, &sp53W, &s9YxW, &sUuyz, &sdaXq, &szWUj, &s25GL, &sVuXG, &soI6C, &sWk8x, &seDgA, &saM62, &s1j2H, &sxms9, &sMNxI, &s3M9N, &s7omh, &selko, &sHCKI, &saJOp, &sYs05, &sc6Jq, &sfSTh, &sZ2US, &sfDIO, &sRynt, &syrBP, &sGALD, &sRgMU, &s3BzJ, &sHWM3, &soH4v, &sLhZ5, &sYVdn, &ssGi5, &sEVD6, &srjcx, &sq6Yf, &seWkh, &sKtLV, &s57Ds, &sCeB9, &sb1G3, &sfvu0, &s2nfM, &sFPmn, &sr33g, &sgffW, &sgxEy, &sE2lv, &sBxSK, &sjIRY, &smTm0, &sO1rN, &scHHz, &sYSBy, &sm8a9, &sonAc, &suamU, &sm0lG, &s6XVK, &s3M2n, &sUwFS, &sZT0u, &sLhbw, &sMHTV, &s3uil, &sj9o7, &s3xlA, &syXxG, &sSRkQ, &sEVHb, &srbTf, &s8HAb, &siBqn, &sEnyB, &str6n, &sSX6a, &scIb7, &sDgg0, &sTmro, &sRWaP, &stZJF, &ssPfw, &smCps, &s0T0e, &seQQl, &sqI6f, &sadDr, &sDMbe, &sokCf, &sqcid, &sUUah, &sorM3, &sfvHN, &sIGgx, &stl0j, &sloo7, &s4YAB, &strVv, &sUpeG, &sTwhu, &s87U6, &sLls8, &sLqw3, &sFuFC, &soBrN, &sAG2v, &s48AF, &sQUou, &sJS9m, &svrfk, &scXQm, &sh3cu, &szdQz, &sgp9j, &sMl24, &sRFVx, &shLTh, &sUKf0, &seosP, &sjrJs, &sFL2h, &s2tcs, &sFiXT, &swPQf, &sIa4o, &sWy6S, &sqWNr, &st8lj, &s4EwJ, &si1dl, &sbRri, &sYmLd, &skf9A, &sxIdS, &sc1Pd, &sww0X, &spJ79, &sdTRy, &sl09E, &szugc, &soT8X, &ssM1P, &s3BRG)
+var m2jdV = l(&sJvD3)
+var muryj = l(&sEKFg, &s1VNC, &sk0Gh)
+var mC1jQ = l(&sWOQz)
+var mAMnA = l(&sgyaG, &sSizL, &swyF9, &sdm7Z, &s9BPD, &seVmD)
+var m0R9k = l(&s2wKc, &sfk4p, &sEOHm, &spvej, &s8vX6, &sjiZq)
+var mzjJt = l(&sLHJZ, &sue2d, &sctr0, &sSDGw, &swNDP, &sbCXA, &sADwu)
+var mCwVR = l(&s5SBd, &sPXmE, &sqoga, &sIARU, &sIsMj, &s6snP, &sBErd, &sxinz)
+var mVTpN = lh(&hVTpN, &svxwp, &sokOD, &sb8R8, &s7eQy, &sStpP, &s0lDm, &stj1K, &sNDZ8, &s5MnN, &srQv7)
+var mNDyq = l(&s1FBk, &sWEQW, &sr8US, &sifna, &sIZPA, &s7TCe, &sNhEY)
+var mccHd = lh(&hccHd, &stYNv, &sPh5P, &sPwtz, &shbkb, &sd6cC, &sZLuw, &srwja, &s9PwB, &stMYA)
+var mWmvh = l(&szdah, &sCiBT, &sxpcX)
+var m5WR1 = l(&skZOX)
+var mxzWb = lh(&hxzWb, &skOn1, &s54Ek, &sOMbV, &sfcak, &skMvN, &six66, &s59SA, &sEO3E, &slqfx, &sh1s6, &sXrFu)
+var mQkld = lh(&hQkld, &s07ck, &sHyQP, &sijrV, &s6N8a, &snNiD, &szcRf, &sV4Jf, &sXTEN, &sxBd8, &sg0TN, &suweS, &sFWXa, &sMURf)
+var miAzU = l(&sP1UP)
+var miRu1 = l(&sntKN)
+var mADPp = l(&sF5aQ)
+var mNDKh = l(&sdDSN)
+var mA2PT = l(&snDhQ, &sidlY, &s1GFl)
+var m1kAd = l(&saW25, &sO6Lq)
+var m8xw3 = l(&sJ3Ek)
+var mTp83 = l(&swSFN, &s1E0U, &sPVgt, &soFDA, &sZ5FG, &sgcGT, &s2kr1, &sgYDm)
+var mI4h3 = l(&speyK)
+var mXYrk = lh(&hXYrk, &ss5GQ, &sszNa, &sErLH, &s1aht, &sDdA1, &sUrpR, &sKPVq, &sAMNE, &skFoo, &s9Ga2, &s4P47)
+var m4heX = l(&sYSVW)
+var mpkye = lh(&hpkye, &s2L3t, &syP9A, &scjii, &sSBbF, &srOVI, &sGSm1, &s17tk, &sXa7m, &sKKWn, &siZ1v)
+var mUeCW = l(&sKwv1)
+var mKM5d = l(&s2uUE, &st2es)
+var m9nho = l(&syuCV, &sW915, &sja2D)
+var mNXkz = lh(&hNXkz, &sXLzp, &sN0a9, &sXgME, &sNQzn, &sJ827, &sxfSl, &sLtWn, &sOwdB, &s90o4, &snxuH, &srF7P, &skcgZ, &si7KS, &sVy74)
+var mplp6 = l(&s1lvg, &sGDjT)
+var mLHpz = l(&snIM4, &sDnx8)
+var mp0qg = l(&s3KbT, &sF6Fl, &sSfmL)
+var mJZJH = l(&sjDQk, &sdfQS)
+var mXaun = l(&siqHn, &s5YDv)
+var m3YKp = l(&sOUZE, &sJv66)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mPCdd = l(&s5Uv5, &s0hwG)
+var ms43o = l(&sf4Iu, &skVQ0)
+var mopit = l(&svKqX, &spll8, &scW3B, &sIdeb)
+var msUA3 = l(&sLwzD)
+var mHpCO = l(&sdysU, &seLaW)
+var m4WpP = l(&sp0gN, &s1kzS)
+var mNBJo = l(&sSyoH, &sdVMB)
+var mlJmv = l(&sp6fj, &sXgE2, &sSaVB)
+var mClrf = l(&sAAts)
+var m8fyL = l(&sSgIB, &sXNjM, &sKvao, &sXXZe)
+var mynJB = l(&smHqO, &sfYQ8, &sbgyl)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m5uwf = l(&saccF, &sqVoE, &s91Tm, &sk8rZ)
+var miZDj = l(&shasP, &snfD2, &sLYZt, &sV56i, &sLjs3, &sHPk4, &sviCf, &swpBB)
+var m2UDZ = l(&s84MO, &sKz5v, &sttjs, &sr0ea)
+var mPqEM = lh(&hPqEM, &sF642, &sYfzt, &s5Pbu, &sKlEO, &sjOZl, &s7jVT, &sPzic, &swnZs, &s0JYE, &swkfY, &sKhiz)
+var mcXrn = l(&sHxpo, &s8KIc, &s8uIJ, &sxeQd, &sdF0o)
+var meale = lh(&heale, &sWSvO, &sGb3e, &sCbMN, &s9eOU, &sfSzF, &s3vMd, &sCkEA, &sRjou, &sseAk, &swDwc)
+var m8Ngy = lh(&h8Ngy, &sreCx, &s53Nk, &sFT8U, &sEBvg, &s7XjM, &scybW, &s2cGq, &sdz8C, &s35wY, &srWKF, &s7A4h)
+var mjw8y = lh(&hjw8y, &sUiZ3, &sLIVf, &sKd4o, &sQ1Jx, &sPTa6, &sqWgY, &sBFpg, &sORgl, &s9vjN, &sUUJq, &s75Mu, &shmnB, &sRK3q, &sEFUw)
+
+var hCQKp = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 0, 0, 13, 0, 0, 0, 1, 0, 2, 4, 0, 0, 0, 8, 3, 0, 5, 7, 6, 0, 12,
+	11, 10, 0, 0, 0, 0, 9, 0,
+}}
+var hfFCp = smithy.MemberHash{Seed: 1195, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 158, 0, 0, 0, 0, 0, 0, 114, 0, 0, 0, 0, 164, 0, 82, 0,
+	0, 321, 0, 0, 193, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 248, 0, 276, 0,
+	0, 0, 0, 0, 0, 0, 225, 0, 0, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	316, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 322, 41, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 312, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 129,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 109, 0, 0,
+	0, 0, 161, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 258, 0, 0, 286, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 148, 0, 0, 0,
+	52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 243, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 169, 0, 0, 0,
+	0, 0, 0, 106, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 199, 268, 0, 0, 0, 0, 124, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	295, 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 278, 0, 0, 0, 0, 0, 155, 218, 44, 0, 0,
+	0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 217, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 332,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 310, 0, 0, 0, 0, 0, 0, 0, 281, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 236, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 103, 0, 0, 0, 131, 0, 0, 0, 0, 0, 0, 0, 0, 72, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 246, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 79, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 251, 0, 0, 0, 0, 0, 0, 0, 0, 0, 220, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 197, 0, 315, 0, 0, 0, 162, 0, 0, 0, 0,
+	229, 0, 0, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 304, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 88, 0, 0, 0, 0, 0, 0, 0, 0,
+	84, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 121, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 271, 0, 0, 144, 0, 0, 0, 238, 0, 0, 266, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 179, 0, 290, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 203, 313, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 29, 12,
+	0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 212, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 174,
+	298, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 314, 0, 153, 0, 0, 0, 0, 0, 0,
+	0, 0, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 184, 0, 0, 0, 111, 0, 0, 0, 0, 0, 0, 0, 0, 0, 297, 0, 0,
+	0, 0, 0, 0, 0, 139, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 273, 0, 0, 0, 0,
+	0, 0, 0, 0, 260, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 198, 0, 0, 0, 147, 0, 0, 235, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 201, 318, 0, 0, 0, 0, 0, 245, 36, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 182, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 342, 0, 0, 156, 0, 0, 270, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 167, 0, 289, 0, 118, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 92, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	280, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 45, 0, 0, 0, 214, 0, 0, 0, 191, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59,
+	0, 213, 0, 0, 0, 0, 0, 0, 0, 0, 0, 190, 205, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 40, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 263, 0, 0, 0, 0, 0, 0, 0, 0, 207, 0, 0, 0, 0, 0,
+	0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 99, 0, 0, 123,
+	0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 331, 0, 0, 0, 0, 0, 0, 0, 0, 0, 334, 0, 0, 222, 0, 0,
+	0, 0, 0, 0, 189, 180, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 333, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86, 0, 34, 0, 0, 0, 0, 0, 0,
+	0, 323, 24, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 105, 0, 0, 325, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 231, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 170, 0, 292, 0, 306, 0, 0, 115, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 283, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 0, 0, 22, 2, 0, 0,
+	211, 0, 0, 0, 0, 0, 0, 0, 177, 0, 0, 0, 0, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 253,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 240, 0, 0, 0, 0, 0, 0, 0, 186, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 93, 0, 0, 113, 0, 0, 0, 0, 0, 0, 0, 81, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 187, 0, 0, 0, 0, 0, 0, 0, 341, 0, 0, 102, 291, 0, 0,
+	0, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 262, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 237, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 151, 0, 0, 0, 0, 0, 0, 0, 0, 0, 132, 0, 0, 0,
+	19, 0, 0, 0, 0, 0, 0, 0, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 307, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 247, 221, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 90, 299, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 233, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 145, 0, 0, 49, 0, 0, 0, 0, 0, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 195, 0, 0, 0, 0, 0, 0, 309, 0, 0, 0, 0, 0, 0, 0, 0,
+	55, 0, 0, 0, 0, 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 336, 257, 230, 0, 0, 0, 0, 0, 135, 7, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 335, 0, 0, 0, 0, 282, 0, 202, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0,
+	0, 0, 330, 0, 0, 0, 337, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 252, 0, 0, 0, 0, 0,
+	0, 134, 0, 0, 31, 0, 267, 239, 0, 0, 0, 0, 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 165, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 215, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 224, 0, 208, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	200, 0, 0, 0, 0, 317, 0, 0, 175, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 308, 0, 0, 0, 0, 265, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 110, 0,
+	0, 0, 0, 154, 0, 0, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 185, 0, 0, 0, 0, 0, 0,
+	0, 0, 53, 0, 0, 0, 0, 0, 242, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 326, 0, 0, 0, 159, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 328, 0, 0, 0, 0, 0, 0, 275, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 303, 329, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 285, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 188, 0, 0, 0, 0, 228, 0, 0, 0, 0, 183, 0, 294, 0,
+	0, 0, 0, 0, 0, 0, 0, 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 157, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 168, 0,
+	302, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 163, 0, 0, 0, 0, 0, 0, 0, 192, 204, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 340, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 39, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 311, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 264, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 0, 0, 37, 15, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 194, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 223, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 91, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 23, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 234, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 209, 206, 0, 0, 0, 0, 0, 0, 0, 274, 0, 0, 0, 0, 0, 149, 0, 0, 261, 50,
+	0, 0, 338, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 305, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 85, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 0, 0, 143, 0, 0,
+	232, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 1, 0, 227, 210, 0, 0, 0, 0, 171, 0, 293, 0, 122,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 284, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 178, 0, 301,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 254, 0, 0, 0, 0, 0, 0, 0, 0, 241, 33, 0, 0, 0, 0,
+	0, 0, 0, 0, 28, 11, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 339, 0, 0, 327, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 324, 173, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 277, 249, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 226, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 152, 0, 0, 0,
+	0, 0, 0, 0, 0, 89, 0, 0, 0, 0, 0, 0, 0, 0, 77, 0, 0, 27, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 172, 48,
+	296, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 272, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 287, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 112, 146, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 320, 0, 0, 0, 0, 0, 0, 119,
+	0, 0, 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 244,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 181, 0, 0, 0, 0, 0, 0,
+	0, 95, 0, 0, 0, 0, 0, 0, 0, 66, 0, 0, 0, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 269, 0, 0, 0, 0, 0, 0, 0, 0, 0, 319, 0, 0, 0, 30, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 166, 0, 288, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 279, 125, 0, 0, 0, 0, 0, 0, 0, 0, 219, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hVTpN = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 0, 0, 6, 8, 9, 0, 10, 4, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	2, 3, 0, 5, 0, 0, 0, 0,
+}}
+var hccHd = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 5, 0, 7, 0, 0, 0, 1, 4, 0,
+	0, 0, 0, 0, 8, 0, 0, 2,
+}}
+var hxzWb = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 0, 0, 9, 3, 0, 1, 0, 0, 0, 0, 6, 0, 0, 11, 0, 7, 0, 0, 8, 0, 0, 0, 4,
+	0, 0, 0, 0, 5, 0, 10, 0,
+}}
+var hQkld = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	11, 0, 0, 3, 0, 10, 5, 0, 1, 9, 7, 0, 0, 0, 0, 0, 0, 2, 0, 0, 8, 13, 0, 0,
+	0, 12, 0, 4, 0, 6, 0, 0,
+}}
+var hXYrk = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 7, 0, 0, 1, 6, 3, 2, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 8, 4, 10,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var hpkye = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 3, 0, 0, 10, 0, 0, 0, 0, 4, 5, 0, 7, 0, 0, 0, 1, 6, 0,
+	0, 0, 0, 0, 8, 0, 0, 2,
+}}
+var hNXkz = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 5, 0, 0, 0, 9, 4, 0, 6, 8, 7, 0, 13,
+	12, 11, 0, 0, 0, 0, 10, 2,
+}}
+var hPqEM = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 7, 0, 0, 1, 6, 3, 2, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 8, 4, 10,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var heale = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 3, 0, 0, 10, 0, 0, 0, 0, 4, 5, 0, 7, 0, 0, 0, 1, 6, 0,
+	0, 0, 0, 0, 8, 0, 0, 2,
+}}
+var h8Ngy = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 2, 0, 0, 0, 0, 6, 0, 0, 11, 1, 7, 0, 0, 8, 0, 0, 3, 4,
+	0, 0, 0, 0, 5, 0, 10, 0,
+}}
+var hjw8y = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 0, 0, 14, 0, 0, 0, 1, 0, 3, 5, 0, 0, 0, 9, 4, 0, 6, 8, 7, 0, 13,
+	12, 11, 0, 0, 0, 0, 10, 2,
+}}
+
+var s9cIo = s(&i9cIo, nil, &t1, kO, &e9cIo)
+var sOukP = s(&iOukP, nil, &t2, kO, &eOukP)
+var swyJI = s(&iwyJI, nil, &t3, kO, &ewyJI)
+var sCliR = s(&iCliR, nil, &t4, kO, &eCliR)
+var swxvZ = s(&iwxvZ, nil, &t5, kO, &ewxvZ)
+var sBVsE = s(&iBVsE, nil, &t6, kO, &eBVsE)
+var s37lG = s(&i37lG, nil, &t7, kO, &e37lG)
+var s8Q9I = s(&i8Q9I, nil, &t8, kO, &e8Q9I)
+var sy1qN = s(&iy1qN, nil, &t9, kO, &ey1qN)
+var soYoZ = s(&ioYoZ, nil, &t10, kO, &eoYoZ)
+var sE7NK = s(&iE7NK, nil, &t11, kO, &eE7NK)
+var swfl9 = s(&iwfl9, nil, &t12, kO, &ewfl9)
+var sy7JX = s(&iy7JX, nil, &t13, kO, &ey7JX)
+var s5l67 = s(&i5l67, nil, &t14, kO, &e5l67)
+var sMXiV = s(&iMXiV, nil, &t15, kO, &eMXiV)
+var sUFYY = s(&iUFYY, nil, &t16, kO, &eUFYY)
+var s9rMO = s(&i9rMO, nil, &t17, kO, &e9rMO)
+var sTAly = s(&iTAly, nil, &t18, kO, &eTAly)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var sDn8z = s(&iDn8z, nil, &t20, kO, &eDn8z)
+var slIZH = s(&ilIZH, nil, &t21, kO, &elIZH)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sJPbX = s(&iJPbX, nil, &t23, kO, &eJPbX)
+var sHtDz = s(&iHtDz, nil, &t24, kO, &eHtDz)
+var swj1j = s(&iwj1j, nil, &t25, kO, &ewj1j)
+var sdZFM = s(&idZFM, nil, &t26, kO, &edZFM)
+var sBD2y = s(&iBD2y, nil, &t27, kO, &eBD2y)
+var sM2h6 = s(&iM2h6, nil, &t28, kO, &eM2h6)
+var sPGkJ = s(&iPGkJ, nil, &t29, kO, &ePGkJ)
+var s9B83 = s(&i9B83, nil, &t30, kO, &e9B83)
+var s6iTi = s(&i6iTi, nil, nil, kV, &e6iTi)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sLteq = s(&iLteq, &mLteq, nil, kT, &eLteq)
+var s4eXo = f("x12", &ijuoB, &mjuoB, nil, kT, &e4eXo)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var snNBy = s(&inNBy, nil, nil, ks, &enNBy)
+var sOcCL = s(&iOcCL, &mOcCL, nil, kU, &eOcCL)
+var stLCV = f("edi", &iHIfw, &mHIfw, nil, kT, &etLCV)
+var sqrxL = s(&iqrxL, &mqrxL, nil, ke, &eqrxL)
+var sxHXq = f("INBOUND", &pUnit, nil, nil, kT, &exHXq)
+var sMmV0 = f("OUTBOUND", &pUnit, nil, nil, kT, &eMmV0)
+var sLrWF = s(&iLrWF, nil, nil, ks, &eLrWF)
+var sThpl = s(&iThpl, &mThpl, nil, kL, &eThpl)
+var sbB2v = f("member", &il6JH, &ml6JH, nil, kT, &ebB2v)
+var sVBIA = s(&iVBIA, nil, nil, ks, &eVBIA)
+var soboa = s(&ioboa, &moboa, nil, kT, &eoboa)
+var s3uH2 = f("outboundEdi", &ij2jl, &mj2jl, nil, kU, &e3uH2)
+var sxbP5 = f("inboundEdi", &iwg2e, &mwg2e, nil, kT, &exbP5)
+var sl6JH = s(&il6JH, &ml6JH, nil, kT, &el6JH)
+var s5Enk = f("capabilityId", &iLrWF, nil, nil, ks, &e5Enk)
+var sdkbG = f("name", &iVBIA, nil, nil, ks, &edkbG)
+var sRrur = f("type", &iocnl, &mocnl, nil, ke, &eRrur)
+var sM3IK = f("createdAt", &ic7AD, nil, &t32, kt, &eM3IK)
+var s19hv = f("modifiedAt", &iuj1R, nil, &t32, kt, &e19hv)
+var socnl = s(&iocnl, &mocnl, nil, ke, &eocnl)
+var s7eIw = f("EDI", &pUnit, nil, nil, kT, &e7eIw)
+var sy92S = s(&iy92S, &my92S, nil, kL, &ey92S)
+var s3civ = f("member", &pString, nil, nil, ks, &e3civ)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var saTV3 = s(&iaTV3, &maTV3, nil, kT, &eaTV3)
+var s9lmI = f("fileFormat", &iS1uP, &mS1uP, nil, ke, &e9lmI)
+var spUvy = f("inputFile", &itKpG, &mtKpG, nil, kU, &epUvy)
+var sS1uP = s(&iS1uP, &mS1uP, nil, ke, &eS1uP)
+var sdJV0 = f("JSON", &pUnit, nil, nil, kT, &edJV0)
+var sUA32 = f("XML", &pUnit, nil, nil, kT, &eUA32)
+var sck0z = s(&ick0z, &mck0z, nil, kT, &eck0z)
+var sSgo2 = f("fileFormat", &i1ctR, &m1ctR, nil, ke, &eSgo2)
+var sxLn5 = f("formatDetails", &iNxv9, &mNxv9, nil, kU, &exLn5)
+var smL9z = f("outputSampleFile", &iXTx2, &mXTx2, nil, kU, &emL9z)
+var s43aQ = f("advancedOptions", &iLteq, &mLteq, nil, kT, &e43aQ)
+var s1ctR = s(&i1ctR, &m1ctR, nil, ke, &e1ctR)
+var s7wBB = f("X12", &pUnit, nil, nil, kT, &e7wBB)
+var sNxv9 = s(&iNxv9, &mNxv9, nil, kU, &eNxv9)
+var s7ZzK = f("x12", &itt1U, &mtt1U, nil, kT, &e7ZzK)
+var sc7AD = s(&ic7AD, nil, &t34, kt, &ec7AD)
+var sHIfw = s(&iHIfw, &mHIfw, nil, kT, &eHIfw)
+var s8ENV = f("capabilityDirection", &iqrxL, &mqrxL, nil, ke, &e8ENV)
+var s4yct = f("type", &iqEgk, &mqEgk, nil, kU, &e4yct)
+var sa3iB = f("inputLocation", &iKK2D, &mKK2D, nil, kT, &ea3iB)
+var sGH3x = f("outputLocation", &iKK2D, &mKK2D, nil, kT, &eGH3x)
+var sQi4l = f("transformerId", &i0l2T, nil, nil, ks, &eQi4l)
+var sqEgk = s(&iqEgk, &mqEgk, nil, kU, &eqEgk)
+var sw12r = f("x12Details", &itt1U, &mtt1U, nil, kT, &ew12r)
+var srmyG = s(&irmyG, nil, nil, ks, &ermyG)
+var s8BlL = s(&i8BlL, nil, nil, ks, &e8BlL)
+var supE8 = s(&iupE8, &mupE8, nil, ke, &eupE8)
+var sRd56 = f("OPTIONAL", &pUnit, nil, nil, kT, &eRd56)
+var sDex8 = f("MANDATORY", &pUnit, nil, nil, kT, &eDex8)
+var sBLO0 = s(&iBLO0, nil, &t35, ks, &eBLO0)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sLZtt = s(&iLZtt, &mLZtt, nil, ke, &eLZtt)
+var sBBPF = f("XML", &pUnit, nil, nil, kT, &eBBPF)
+var sBqku = f("JSON", &pUnit, nil, nil, kT, &eBqku)
+var ssvc5 = f("NOT_USED", &pUnit, nil, nil, kT, &esvc5)
+var snJjS = s(&inJjS, nil, nil, ks, &enJjS)
+var s2SCr = s(&i2SCr, &m2SCr, nil, kU, &e2SCr)
+var sCryP = f("x12", &itt1U, &mtt1U, nil, kT, &eCryP)
+var sN5dX = s(&iN5dX, &mN5dX, nil, ke, &eN5dX)
+var sqa5V = f("X12", &pUnit, nil, nil, kT, &eqa5V)
+var sITrG = s(&iITrG, nil, nil, ks, &eITrG)
+var sswtw = s(&iswtw, nil, nil, ks, &eswtw)
+var swg2e = s(&iwg2e, &mwg2e, nil, kT, &ewg2e)
+var ss11I = f("x12", &iETon, &mETon, nil, kT, &es11I)
+var smc7e = s(&imc7e, &mmc7e, nil, kT, &emc7e)
+var s4KRc = f("fromFormat", &iN5dX, &mN5dX, nil, ke, &e4KRc)
+var sGI6E = f("formatOptions", &i2SCr, &m2SCr, nil, kU, &eGI6E)
+var sKo9N = f("advancedOptions", &iLteq, &mLteq, nil, kT, &eKo9N)
+var stKpG = s(&itKpG, &mtKpG, nil, kU, &etKpG)
+var szV1c = f("fileContent", &pString, nil, nil, ks, &ezV1c)
+var s9Dlg = s(&i9Dlg, &m9Dlg, nil, kL, &e9Dlg)
+var sK3QE = f("member", &iKK2D, &mKK2D, nil, kT, &eK3QE)
+var sw1MU = s(&iw1MU, &mw1MU, &t36, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t37, ki, &eYgVK)
+var s7tu7 = s(&i7tu7, &m7tu7, nil, kL, &e7tu7)
+var sjgF5 = f("member", &iVl2e, &mVl2e, nil, kT, &ejgF5)
+var sb3Gi = s(&ib3Gi, nil, nil, ki, &eb3Gi)
+var sXStc = s(&iXStc, &mXStc, nil, ke, &eXStc)
+var sZbl4 = f("CRLF", &pUnit, nil, nil, kT, &eZbl4)
+var s5HrR = f("LF", &pUnit, nil, nil, kT, &e5HrR)
+var saHWF = f("CR", &pUnit, nil, nil, kT, &eaHWF)
+var s2R4D = s(&i2R4D, &m2R4D, nil, ke, &e2R4D)
+var sbumd = f("ENABLED", &pUnit, nil, nil, kT, &ebumd)
+var sWuMV = f("DISABLED", &pUnit, nil, nil, kT, &eWuMV)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sY2JM = s(&iY2JM, &mY2JM, nil, kT, &eY2JM)
+var sPnxv = f("templateLanguage", &iD6N4, &mD6N4, nil, ke, &ePnxv)
+var sTLht = f("template", &itrNE, nil, nil, ks, &eTLht)
+var strNE = s(&itrNE, nil, nil, ks, &etrNE)
+var sD6N4 = s(&iD6N4, &mD6N4, nil, ke, &eD6N4)
+var suZV9 = f("XSLT", &pUnit, nil, nil, kT, &euZV9)
+var sARbi = f("JSONATA", &pUnit, nil, nil, kT, &eARbi)
+var sBU5k = s(&iBU5k, &mBU5k, nil, ke, &eBU5k)
+var suh2X = f("JSONATA", &pUnit, nil, nil, kT, &euh2X)
+var srMCm = f("XSLT", &pUnit, nil, nil, kT, &erMCm)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var suj1R = s(&iuj1R, nil, &t34, kt, &euj1R)
+var sj2jl = s(&ij2jl, &mj2jl, nil, kU, &ej2jl)
+var sZmHX = f("x12", &iJa7V, &mJa7V, nil, kT, &eZmHX)
+var sveTz = s(&iveTz, &mveTz, nil, kT, &eveTz)
+var sRoKj = f("toFormat", &i9ink, &m9ink, nil, ke, &eRoKj)
+var sNsfZ = f("formatOptions", &i2SCr, &m2SCr, nil, kU, &eNsfZ)
+var sj73S = f("advancedOptions", &iLteq, &mLteq, nil, kT, &ej73S)
+var sXTx2 = s(&iXTx2, &mXTx2, nil, kU, &eXTx2)
+var sqgFd = f("fileLocation", &iKK2D, &mKK2D, nil, kT, &eqgFd)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var sZvfN = s(&iZvfN, &mZvfN, nil, kL, &eZvfN)
+var snvHt = f("member", &pString, nil, nil, ks, &envHt)
+var sUxCK = s(&iUxCK, nil, nil, ks, &eUxCK)
+var sV9o6 = s(&iV9o6, &mV9o6, nil, kL, &eV9o6)
+var sttCY = f("member", &iLrWF, nil, nil, ks, &ettCY)
+var sNEFi = s(&iNEFi, nil, nil, ks, &eNEFi)
+var seuv1 = s(&ieuv1, &meuv1, nil, kL, &eeuv1)
+var s6c0n = f("member", &ivlRF, &mvlRF, nil, kT, &e6c0n)
+var svlRF = s(&ivlRF, &mvlRF, nil, kT, &evlRF)
+var sUTbL = f("profileId", &iR666, nil, nil, ks, &eUTbL)
+var s57NM = f("partnershipId", &iNEFi, nil, nil, ks, &e57NM)
+var sB3vr = f("name", &iUxCK, nil, nil, ks, &eB3vr)
+var sIMWi = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eIMWi)
+var sstXN = f("capabilityOptions", &ioboa, &moboa, nil, kT, &estXN)
+var sIOBq = f("tradingPartnerId", &iT7b8, nil, nil, ks, &eIOBq)
+var so7w8 = f("createdAt", &ic7AD, nil, &t32, kt, &eo7w8)
+var sbqJe = f("modifiedAt", &iuj1R, nil, &t32, kt, &ebqJe)
+var sqayO = s(&iqayO, nil, &t35, ks, &eqayO)
+var sR666 = s(&iR666, nil, nil, ks, &eR666)
+var s2a3j = s(&i2a3j, &m2a3j, nil, kL, &e2a3j)
+var sDWhv = f("member", &ilLEG, &mlLEG, nil, kT, &eDWhv)
+var sqlIA = s(&iqlIA, nil, nil, ks, &eqlIA)
+var slLEG = s(&ilLEG, &mlLEG, nil, kT, &elLEG)
+var s1Sjj = f("profileId", &iR666, nil, nil, ks, &e1Sjj)
+var sv0ck = f("name", &iqlIA, nil, nil, ks, &ev0ck)
+var s7722 = f("businessName", &inNBy, nil, nil, ks, &e7722)
+var s99LD = f("logging", &i2R4D, &m2R4D, nil, ke, &e99LD)
+var s7F71 = f("logGroupName", &iVpG3, nil, nil, ks, &e7F71)
+var sQvPO = f("createdAt", &ic7AD, nil, &t32, kt, &eQvPO)
+var sBu2E = f("modifiedAt", &iuj1R, nil, &t32, kt, &eBu2E)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t38, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sl9Vm = f("bucketName", &iaVgw, nil, nil, ks, &el9Vm)
+var sjvSC = f("key", &iy6pM, nil, nil, ks, &ejvSC)
+var semCp = s(&iemCp, &memCp, nil, kL, &eemCp)
+var sgLoH = f("member", &iKK2D, &mKK2D, nil, kT, &egLoH)
+var sVl2e = s(&iVl2e, &mVl2e, nil, kT, &eVl2e)
+var smMoK = f("input", &iy6pM, nil, nil, ks, &emMoK)
+var sq4lN = f("output", &iy6pM, nil, nil, ks, &eq4lN)
+var sIlWw = s(&iIlWw, &mIlWw, nil, kT, &eIlWw)
+var shTja = f("bucketName", &iaVgw, nil, nil, ks, &ehTja)
+var sUBZN = f("keys", &i7tu7, &m7tu7, nil, kL, &eUBZN)
+var s0a0b = s(&i0a0b, &m0a0b, &t39, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var spIJS = s(&ipIJS, nil, nil, ki, &epIJS)
+var s6KFg = s(&i6KFg, nil, nil, ki, &e6KFg)
+var sNMRK = s(&iNMRK, nil, nil, ki, &eNMRK)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var su4J1 = s(&iu4J1, &mu4J1, nil, kU, &eu4J1)
+var sXzyU = f("x12", &itt1U, &mtt1U, nil, kT, &eXzyU)
+var sbrwC = s(&ibrwC, nil, nil, ks, &ebrwC)
+var sOkKV = s(&iOkKV, &mOkKV, &t40, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t37, ki, &ezMF9)
+var s9ink = s(&i9ink, &m9ink, nil, ke, &e9ink)
+var sw3Nj = f("X12", &pUnit, nil, nil, kT, &ew3Nj)
+var sT7b8 = s(&iT7b8, nil, nil, ks, &eT7b8)
+var s0l2T = s(&i0l2T, nil, nil, ks, &e0l2T)
+var sWxMD = s(&iWxMD, nil, nil, ks, &eWxMD)
+var sRMCK = s(&iRMCK, &mRMCK, nil, ke, &eRMCK)
+var sTwKH = f("RUNNING", &pUnit, nil, nil, kT, &eTwKH)
+var sdYQP = f("SUCCEEDED", &pUnit, nil, nil, kT, &edYQP)
+var s7yXh = f("FAILED", &pUnit, nil, nil, kT, &e7yXh)
+var szK6k = s(&izK6k, &mzK6k, nil, kL, &ezK6k)
+var s621D = f("member", &iCQKp, &mCQKp, nil, kT, &e621D)
+var slb8m = s(&ilb8m, nil, nil, ks, &elb8m)
+var sfHqz = s(&ifHqz, &mfHqz, nil, ke, &efHqz)
+var sQN06 = f("ACTIVE", &pUnit, nil, nil, kT, &eQN06)
+var s6WWz = f("INACTIVE", &pUnit, nil, nil, kT, &e6WWz)
+var sCQKp = s(&iCQKp, &mCQKp, nil, kT, &eCQKp)
+var sNaGD = f("transformerId", &i0l2T, nil, nil, ks, &eNaGD)
+var sud90 = f("name", &ilb8m, nil, nil, ks, &eud90)
+var sVhEZ = f("status", &ifHqz, &mfHqz, nil, ke, &eVhEZ)
+var sjXOM = f("createdAt", &ic7AD, nil, &t32, kt, &ejXOM)
+var smLZU = f("modifiedAt", &iuj1R, nil, &t32, kt, &emLZU)
+var sXkfw = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eXkfw)
+var sJ4oG = f("mappingTemplate", &itrNE, nil, nil, ks, &eJ4oG)
+var sN71R = f("ediType", &iqEgk, &mqEgk, nil, kU, &eN71R)
+var sg0Gr = f("sampleDocument", &inJjS, nil, nil, ks, &eg0Gr)
+var sZQLm = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eZQLm)
+var s3FtD = f("mapping", &iY2JM, &mY2JM, nil, kT, &e3FtD)
+var sS7VV = f("outputConversion", &iveTz, &mveTz, nil, kT, &eS7VV)
+var seLds = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eeLds)
+var sOfYK = s(&iOfYK, &mOfYK, &t41, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sjhtz = s(&ijhtz, &mjhtz, nil, kL, &ejhtz)
+var spyfW = f("member", &pString, nil, nil, ks, &epyfW)
+var sV6j5 = s(&iV6j5, &mV6j5, nil, ke, &eV6j5)
+var sBSmP = f("SEGMENT", &pUnit, nil, nil, kT, &eBSmP)
+var spJik = f("ONE_LINE", &pUnit, nil, nil, kT, &epJik)
+var sa0T2 = f("LINE_LENGTH", &pUnit, nil, nil, kT, &ea0T2)
+var sGLfI = s(&iGLfI, &mGLfI, nil, kT, &eGLfI)
+var sFSe3 = f("wrapBy", &iV6j5, &mV6j5, nil, ke, &eFSe3)
+var sBurG = f("lineTerminator", &iXStc, &mXStc, nil, ke, &eBurG)
+var s3G8t = f("lineLength", &ib3Gi, nil, nil, ki, &e3G8t)
+var sdgmK = s(&idgmK, &mdgmK, nil, kT, &edgmK)
+var smN92 = f("functionalAcknowledgment", &iSwtQ, &mSwtQ, nil, ke, &emN92)
+var svkB4 = f("technicalAcknowledgment", &i261y, &m261y, nil, ke, &evkB4)
+var s06pJ = s(&i06pJ, nil, nil, ks, &e06pJ)
+var sjuoB = s(&ijuoB, &mjuoB, nil, kT, &ejuoB)
+var sG48O = f("splitOptions", &ivn8L, &mvn8L, nil, kT, &eG48O)
+var sgAy4 = f("validationOptions", &i2jdV, &m2jdV, nil, kT, &egAy4)
+var sRF5d = s(&iRF5d, nil, nil, ks, &eRF5d)
+var sbdSh = s(&ibdSh, nil, nil, ks, &ebdSh)
+var s3QrC = s(&i3QrC, &m3QrC, nil, kT, &e3QrC)
+var sP4vM = f("elementId", &irmyG, nil, nil, ks, &eP4vM)
+var sdh4j = f("codesToAdd", &iy92S, &my92S, nil, kL, &edh4j)
+var sHRED = f("codesToRemove", &iy92S, &my92S, nil, kL, &eHRED)
+var shaZO = s(&ihaZO, nil, nil, ks, &ehaZO)
+var sB42r = s(&iB42r, &mB42r, nil, kT, &eB42r)
+var stKYF = f("startingInterchangeControlNumber", &i6KFg, nil, nil, ki, &etKYF)
+var sHuky = f("startingFunctionalGroupControlNumber", &ipIJS, nil, nil, ki, &eHuky)
+var svFpq = f("startingTransactionSetControlNumber", &iNMRK, nil, nil, ki, &evFpq)
+var swodg = s(&iwodg, nil, nil, ks, &ewodg)
+var sCYsh = s(&iCYsh, &mCYsh, nil, kT, &eCYsh)
+var si3aK = f("componentSeparator", &ihaZO, nil, nil, ks, &ei3aK)
+var s7kbl = f("dataElementSeparator", &iwodg, nil, nil, ks, &e7kbl)
+var sLvg2 = f("segmentTerminator", &imL37, nil, nil, ks, &eLvg2)
+var stt1U = s(&itt1U, &mtt1U, nil, kT, &ett1U)
+var sTPgR = f("transactionSet", &ifFCp, &mfFCp, nil, ke, &eTPgR)
+var siGyD = f("version", &iAMnA, &mAMnA, nil, ke, &eiGyD)
+var sqcUS = s(&iqcUS, &mqcUS, nil, kT, &eqcUS)
+var sSuQR = f("elementId", &irmyG, nil, nil, ks, &eSuQR)
+var sYCjL = f("maxLength", &pInteger, nil, nil, ki, &eYCjL)
+var siVwn = f("minLength", &pInteger, nil, nil, ki, &eiVwn)
+var s1feC = s(&i1feC, &m1feC, nil, kT, &e1feC)
+var s0brH = f("elementPosition", &i8BlL, nil, nil, ks, &e0brH)
+var sUEmQ = f("requirement", &iupE8, &mupE8, nil, ke, &eUEmQ)
+var sJa7V = s(&iJa7V, &mJa7V, nil, kT, &eJa7V)
+var slbIs = f("common", &iTL7u, &mTL7u, nil, kT, &elbIs)
+var sZpPY = f("wrapOptions", &iGLfI, &mGLfI, nil, kT, &eZpPY)
+var sSwtQ = s(&iSwtQ, &mSwtQ, nil, ke, &eSwtQ)
+var seq6f = f("DO_NOT_GENERATE", &pUnit, nil, nil, kT, &eeq6f)
+var si10X = f("GENERATE_ALL_SEGMENTS", &pUnit, nil, nil, kT, &ei10X)
+var seUbZ = f("GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP", &pUnit, nil, nil, kT, &eeUbZ)
+var sxhNa = s(&ixhNa, &mxhNa, nil, kT, &exhNa)
+var sx0X6 = f("applicationSenderCode", &ibdSh, nil, nil, ks, &ex0X6)
+var sVtAX = f("applicationReceiverCode", &iRF5d, nil, nil, ks, &eVtAX)
+var skfDe = f("responsibleAgencyCode", &ikcoR, nil, nil, ks, &ekfDe)
+var sztK6 = s(&iztK6, &mztK6, nil, ke, &eztK6)
+var sAoMg = f("HHMM", &pUnit, nil, nil, kT, &eAoMg)
+var sjZj4 = f("HHMMSS", &pUnit, nil, nil, kT, &ejZj4)
+var soDqC = f("HHMMSSDD", &pUnit, nil, nil, kT, &eoDqC)
+var sU4YB = s(&iU4YB, nil, nil, ks, &eU4YB)
+var sETon = s(&iETon, &mETon, nil, kT, &eETon)
+var sIRqh = f("acknowledgmentOptions", &idgmK, &mdgmK, nil, kT, &eIRqh)
+var sR2BH = s(&iR2BH, &mR2BH, nil, kT, &eR2BH)
+var sITSd = f("senderIdQualifier", &iU4YB, nil, nil, ks, &eITSd)
+var sfwsJ = f("senderId", &iHj0M, nil, nil, ks, &efwsJ)
+var sfalt = f("receiverIdQualifier", &iU4YB, nil, nil, ks, &efalt)
+var sgoKx = f("receiverId", &iR6vU, nil, nil, ks, &egoKx)
+var sA6qS = f("repetitionSeparator", &iOiXe, nil, nil, ks, &eA6qS)
+var sCmOo = f("acknowledgmentRequestedCode", &i06pJ, nil, nil, ks, &eCmOo)
+var saTUA = f("usageIndicatorCode", &iU4eG, nil, nil, ks, &eaTUA)
+var sTL7u = s(&iTL7u, &mTL7u, nil, kT, &eTL7u)
+var sj40x = f("interchangeControlHeaders", &iR2BH, &mR2BH, nil, kT, &ej40x)
+var sN9am = f("functionalGroupHeaders", &ixhNa, &mxhNa, nil, kT, &eN9am)
+var sYc99 = f("delimiters", &iCYsh, &mCYsh, nil, kT, &eYc99)
+var sRYdi = f("validateEdi", &iyei0, nil, nil, kz, &eRYdi)
+var sRN1n = f("controlNumbers", &iB42r, &mB42r, nil, kT, &eRN1n)
+var s1Euc = f("gs05TimeFormat", &iztK6, &mztK6, nil, ke, &e1Euc)
+var sR6vU = s(&iR6vU, nil, nil, ks, &eR6vU)
+var sOiXe = s(&iOiXe, nil, nil, ks, &eOiXe)
+var skcoR = s(&ikcoR, nil, nil, ks, &ekcoR)
+var smL37 = s(&imL37, nil, nil, ks, &emL37)
+var sHj0M = s(&iHj0M, nil, nil, ks, &eHj0M)
+var sco1c = s(&ico1c, &mco1c, nil, ke, &eco1c)
+var sB9Yi = f("NONE", &pUnit, nil, nil, kT, &eB9Yi)
+var sr6uY = f("TRANSACTION", &pUnit, nil, nil, kT, &er6uY)
+var svn8L = s(&ivn8L, &mvn8L, nil, kT, &evn8L)
+var sOHTu = f("splitBy", &ico1c, &mco1c, nil, ke, &eOHTu)
+var s261y = s(&i261y, &m261y, nil, ke, &e261y)
+var sCCu2 = f("DO_NOT_GENERATE", &pUnit, nil, nil, kT, &eCCu2)
+var sjcKj = f("GENERATE_ALL_SEGMENTS", &pUnit, nil, nil, kT, &ejcKj)
+var sfFCp = s(&ifFCp, &mfFCp, nil, ke, &efFCp)
+var sOU3Z = f("X12_100", &pUnit, nil, nil, kT, &eOU3Z)
+var sU9Ra = f("X12_101", &pUnit, nil, nil, kT, &eU9Ra)
+var s1TNE = f("X12_102", &pUnit, nil, nil, kT, &e1TNE)
+var sFVih = f("X12_103", &pUnit, nil, nil, kT, &eFVih)
+var sYBN4 = f("X12_104", &pUnit, nil, nil, kT, &eYBN4)
+var siro4 = f("X12_105", &pUnit, nil, nil, kT, &eiro4)
+var s58DS = f("X12_106", &pUnit, nil, nil, kT, &e58DS)
+var sJTZe = f("X12_107", &pUnit, nil, nil, kT, &eJTZe)
+var stvUU = f("X12_108", &pUnit, nil, nil, kT, &etvUU)
+var sfXSf = f("X12_109", &pUnit, nil, nil, kT, &efXSf)
+var slNGB = f("X12_110", &pUnit, nil, nil, kT, &elNGB)
+var smOJq = f("X12_111", &pUnit, nil, nil, kT, &emOJq)
+var snsut = f("X12_112", &pUnit, nil, nil, kT, &ensut)
+var seBN1 = f("X12_113", &pUnit, nil, nil, kT, &eeBN1)
+var sE3I1 = f("X12_120", &pUnit, nil, nil, kT, &eE3I1)
+var sXhlw = f("X12_121", &pUnit, nil, nil, kT, &eXhlw)
+var sJZhA = f("X12_124", &pUnit, nil, nil, kT, &eJZhA)
+var sTz5A = f("X12_125", &pUnit, nil, nil, kT, &eTz5A)
+var s8CEu = f("X12_126", &pUnit, nil, nil, kT, &e8CEu)
+var sACYq = f("X12_127", &pUnit, nil, nil, kT, &eACYq)
+var s3owr = f("X12_128", &pUnit, nil, nil, kT, &e3owr)
+var svuJP = f("X12_129", &pUnit, nil, nil, kT, &evuJP)
+var sqZZV = f("X12_130", &pUnit, nil, nil, kT, &eqZZV)
+var s7706 = f("X12_131", &pUnit, nil, nil, kT, &e7706)
+var siZRO = f("X12_132", &pUnit, nil, nil, kT, &eiZRO)
+var s96Nl = f("X12_133", &pUnit, nil, nil, kT, &e96Nl)
+var sRh3o = f("X12_135", &pUnit, nil, nil, kT, &eRh3o)
+var sxKo5 = f("X12_138", &pUnit, nil, nil, kT, &exKo5)
+var sLT5C = f("X12_139", &pUnit, nil, nil, kT, &eLT5C)
+var s0oJA = f("X12_140", &pUnit, nil, nil, kT, &e0oJA)
+var sI4FJ = f("X12_141", &pUnit, nil, nil, kT, &eI4FJ)
+var szLGm = f("X12_142", &pUnit, nil, nil, kT, &ezLGm)
+var svtxI = f("X12_143", &pUnit, nil, nil, kT, &evtxI)
+var syTvn = f("X12_144", &pUnit, nil, nil, kT, &eyTvn)
+var sRCYV = f("X12_146", &pUnit, nil, nil, kT, &eRCYV)
+var sRu4V = f("X12_147", &pUnit, nil, nil, kT, &eRu4V)
+var sx9DL = f("X12_148", &pUnit, nil, nil, kT, &ex9DL)
+var sR7CG = f("X12_149", &pUnit, nil, nil, kT, &eR7CG)
+var sHRqH = f("X12_150", &pUnit, nil, nil, kT, &eHRqH)
+var sq7CJ = f("X12_151", &pUnit, nil, nil, kT, &eq7CJ)
+var s5qeP = f("X12_152", &pUnit, nil, nil, kT, &e5qeP)
+var s8lKO = f("X12_153", &pUnit, nil, nil, kT, &e8lKO)
+var sqqoa = f("X12_154", &pUnit, nil, nil, kT, &eqqoa)
+var s9vg7 = f("X12_155", &pUnit, nil, nil, kT, &e9vg7)
+var sk8Yc = f("X12_157", &pUnit, nil, nil, kT, &ek8Yc)
+var sYaOg = f("X12_158", &pUnit, nil, nil, kT, &eYaOg)
+var sonep = f("X12_159", &pUnit, nil, nil, kT, &eonep)
+var suXGm = f("X12_160", &pUnit, nil, nil, kT, &euXGm)
+var sQ85e = f("X12_161", &pUnit, nil, nil, kT, &eQ85e)
+var s6pZ8 = f("X12_163", &pUnit, nil, nil, kT, &e6pZ8)
+var s3hVr = f("X12_170", &pUnit, nil, nil, kT, &e3hVr)
+var sRABA = f("X12_175", &pUnit, nil, nil, kT, &eRABA)
+var sAS1T = f("X12_176", &pUnit, nil, nil, kT, &eAS1T)
+var sHLId = f("X12_179", &pUnit, nil, nil, kT, &eHLId)
+var scG7i = f("X12_180", &pUnit, nil, nil, kT, &ecG7i)
+var srAaG = f("X12_185", &pUnit, nil, nil, kT, &erAaG)
+var skP0f = f("X12_186", &pUnit, nil, nil, kT, &ekP0f)
+var sFjgh = f("X12_187", &pUnit, nil, nil, kT, &eFjgh)
+var sFNy3 = f("X12_188", &pUnit, nil, nil, kT, &eFNy3)
+var sgBqI = f("X12_189", &pUnit, nil, nil, kT, &egBqI)
+var sswiC = f("X12_190", &pUnit, nil, nil, kT, &eswiC)
+var s8H2X = f("X12_191", &pUnit, nil, nil, kT, &e8H2X)
+var s5h5O = f("X12_194", &pUnit, nil, nil, kT, &e5h5O)
+var sydTc = f("X12_195", &pUnit, nil, nil, kT, &eydTc)
+var sFRYv = f("X12_196", &pUnit, nil, nil, kT, &eFRYv)
+var sGmwT = f("X12_197", &pUnit, nil, nil, kT, &eGmwT)
+var saqFn = f("X12_198", &pUnit, nil, nil, kT, &eaqFn)
+var s23lQ = f("X12_199", &pUnit, nil, nil, kT, &e23lQ)
+var sSTzD = f("X12_200", &pUnit, nil, nil, kT, &eSTzD)
+var sbkaf = f("X12_201", &pUnit, nil, nil, kT, &ebkaf)
+var sq7E2 = f("X12_202", &pUnit, nil, nil, kT, &eq7E2)
+var s19AZ = f("X12_203", &pUnit, nil, nil, kT, &e19AZ)
+var s09Hg = f("X12_204", &pUnit, nil, nil, kT, &e09Hg)
+var s83vy = f("X12_205", &pUnit, nil, nil, kT, &e83vy)
+var sTuoy = f("X12_206", &pUnit, nil, nil, kT, &eTuoy)
+var sSwth = f("X12_210", &pUnit, nil, nil, kT, &eSwth)
+var sUnu1 = f("X12_211", &pUnit, nil, nil, kT, &eUnu1)
+var slAj0 = f("X12_212", &pUnit, nil, nil, kT, &elAj0)
+var sSaFm = f("X12_213", &pUnit, nil, nil, kT, &eSaFm)
+var sBca9 = f("X12_214", &pUnit, nil, nil, kT, &eBca9)
+var sknA1 = f("X12_215", &pUnit, nil, nil, kT, &eknA1)
+var sYc5C = f("X12_216", &pUnit, nil, nil, kT, &eYc5C)
+var s8hBx = f("X12_217", &pUnit, nil, nil, kT, &e8hBx)
+var sYRqy = f("X12_218", &pUnit, nil, nil, kT, &eYRqy)
+var s0zT1 = f("X12_219", &pUnit, nil, nil, kT, &e0zT1)
+var sDZ3U = f("X12_220", &pUnit, nil, nil, kT, &eDZ3U)
+var socCa = f("X12_222", &pUnit, nil, nil, kT, &eocCa)
+var sZnnA = f("X12_223", &pUnit, nil, nil, kT, &eZnnA)
+var smTNA = f("X12_224", &pUnit, nil, nil, kT, &emTNA)
+var svXqJ = f("X12_225", &pUnit, nil, nil, kT, &evXqJ)
+var sc6th = f("X12_227", &pUnit, nil, nil, kT, &ec6th)
+var s06oA = f("X12_228", &pUnit, nil, nil, kT, &e06oA)
+var sG5P7 = f("X12_240", &pUnit, nil, nil, kT, &eG5P7)
+var syEQH = f("X12_242", &pUnit, nil, nil, kT, &eyEQH)
+var sYdQ6 = f("X12_244", &pUnit, nil, nil, kT, &eYdQ6)
+var sgnU3 = f("X12_245", &pUnit, nil, nil, kT, &egnU3)
+var sDZfw = f("X12_248", &pUnit, nil, nil, kT, &eDZfw)
+var sJWly = f("X12_249", &pUnit, nil, nil, kT, &eJWly)
+var siQAq = f("X12_250", &pUnit, nil, nil, kT, &eiQAq)
+var sYKZS = f("X12_251", &pUnit, nil, nil, kT, &eYKZS)
+var sm8xd = f("X12_252", &pUnit, nil, nil, kT, &em8xd)
+var sOH9x = f("X12_255", &pUnit, nil, nil, kT, &eOH9x)
+var syBoG = f("X12_256", &pUnit, nil, nil, kT, &eyBoG)
+var sYLyb = f("X12_259", &pUnit, nil, nil, kT, &eYLyb)
+var sXmgW = f("X12_260", &pUnit, nil, nil, kT, &eXmgW)
+var sZBjx = f("X12_261", &pUnit, nil, nil, kT, &eZBjx)
+var sW2Lo = f("X12_262", &pUnit, nil, nil, kT, &eW2Lo)
+var sfv1J = f("X12_263", &pUnit, nil, nil, kT, &efv1J)
+var su2Ah = f("X12_264", &pUnit, nil, nil, kT, &eu2Ah)
+var srSqy = f("X12_265", &pUnit, nil, nil, kT, &erSqy)
+var sQyrp = f("X12_266", &pUnit, nil, nil, kT, &eQyrp)
+var sKkMS = f("X12_267", &pUnit, nil, nil, kT, &eKkMS)
+var sTJwq = f("X12_268", &pUnit, nil, nil, kT, &eTJwq)
+var saTgW = f("X12_269", &pUnit, nil, nil, kT, &eaTgW)
+var s7Ewr = f("X12_270", &pUnit, nil, nil, kT, &e7Ewr)
+var s2rJ4 = f("X12_271", &pUnit, nil, nil, kT, &e2rJ4)
+var st0XF = f("X12_272", &pUnit, nil, nil, kT, &et0XF)
+var sfqyj = f("X12_273", &pUnit, nil, nil, kT, &efqyj)
+var sSbvI = f("X12_274", &pUnit, nil, nil, kT, &eSbvI)
+var shYQ7 = f("X12_275", &pUnit, nil, nil, kT, &ehYQ7)
+var sXdf7 = f("X12_276", &pUnit, nil, nil, kT, &eXdf7)
+var syNg4 = f("X12_277", &pUnit, nil, nil, kT, &eyNg4)
+var sKSag = f("X12_278", &pUnit, nil, nil, kT, &eKSag)
+var sPy9T = f("X12_280", &pUnit, nil, nil, kT, &ePy9T)
+var sU8aE = f("X12_283", &pUnit, nil, nil, kT, &eU8aE)
+var sIIa7 = f("X12_284", &pUnit, nil, nil, kT, &eIIa7)
+var sdfyb = f("X12_285", &pUnit, nil, nil, kT, &edfyb)
+var sz22i = f("X12_286", &pUnit, nil, nil, kT, &ez22i)
+var sGwgq = f("X12_288", &pUnit, nil, nil, kT, &eGwgq)
+var sUJDn = f("X12_290", &pUnit, nil, nil, kT, &eUJDn)
+var sUjaK = f("X12_300", &pUnit, nil, nil, kT, &eUjaK)
+var sSRzS = f("X12_301", &pUnit, nil, nil, kT, &eSRzS)
+var sKJnI = f("X12_303", &pUnit, nil, nil, kT, &eKJnI)
+var s3epD = f("X12_304", &pUnit, nil, nil, kT, &e3epD)
+var sORqH = f("X12_309", &pUnit, nil, nil, kT, &eORqH)
+var sr40I = f("X12_310", &pUnit, nil, nil, kT, &er40I)
+var s5nMa = f("X12_311", &pUnit, nil, nil, kT, &e5nMa)
+var sv2HJ = f("X12_312", &pUnit, nil, nil, kT, &ev2HJ)
+var sJl1c = f("X12_313", &pUnit, nil, nil, kT, &eJl1c)
+var sX0Zf = f("X12_315", &pUnit, nil, nil, kT, &eX0Zf)
+var sKXOg = f("X12_317", &pUnit, nil, nil, kT, &eKXOg)
+var sEA20 = f("X12_319", &pUnit, nil, nil, kT, &eEA20)
+var szD9P = f("X12_322", &pUnit, nil, nil, kT, &ezD9P)
+var szWxv = f("X12_323", &pUnit, nil, nil, kT, &ezWxv)
+var scmE6 = f("X12_324", &pUnit, nil, nil, kT, &ecmE6)
+var sTsr2 = f("X12_325", &pUnit, nil, nil, kT, &eTsr2)
+var sPH3Q = f("X12_326", &pUnit, nil, nil, kT, &ePH3Q)
+var sfN0U = f("X12_350", &pUnit, nil, nil, kT, &efN0U)
+var sv7vr = f("X12_352", &pUnit, nil, nil, kT, &ev7vr)
+var sADUd = f("X12_353", &pUnit, nil, nil, kT, &eADUd)
+var sfG8X = f("X12_354", &pUnit, nil, nil, kT, &efG8X)
+var sdFIs = f("X12_355", &pUnit, nil, nil, kT, &edFIs)
+var s2jG2 = f("X12_356", &pUnit, nil, nil, kT, &e2jG2)
+var sj8pE = f("X12_357", &pUnit, nil, nil, kT, &ej8pE)
+var snPGg = f("X12_358", &pUnit, nil, nil, kT, &enPGg)
+var s4xQH = f("X12_361", &pUnit, nil, nil, kT, &e4xQH)
+var saLHd = f("X12_362", &pUnit, nil, nil, kT, &eaLHd)
+var sdRKD = f("X12_404", &pUnit, nil, nil, kT, &edRKD)
+var sey3S = f("X12_410", &pUnit, nil, nil, kT, &eey3S)
+var sRJyM = f("X12_412", &pUnit, nil, nil, kT, &eRJyM)
+var sMLVU = f("X12_414", &pUnit, nil, nil, kT, &eMLVU)
+var sJVVl = f("X12_417", &pUnit, nil, nil, kT, &eJVVl)
+var s4uVB = f("X12_418", &pUnit, nil, nil, kT, &e4uVB)
+var su15q = f("X12_419", &pUnit, nil, nil, kT, &eu15q)
+var s0FPc = f("X12_420", &pUnit, nil, nil, kT, &e0FPc)
+var sOIbQ = f("X12_421", &pUnit, nil, nil, kT, &eOIbQ)
+var sg4CU = f("X12_422", &pUnit, nil, nil, kT, &eg4CU)
+var s3oKM = f("X12_423", &pUnit, nil, nil, kT, &e3oKM)
+var s2681 = f("X12_424", &pUnit, nil, nil, kT, &e2681)
+var swxu5 = f("X12_425", &pUnit, nil, nil, kT, &ewxu5)
+var sLgUU = f("X12_426", &pUnit, nil, nil, kT, &eLgUU)
+var sl8rY = f("X12_429", &pUnit, nil, nil, kT, &el8rY)
+var sUSsW = f("X12_431", &pUnit, nil, nil, kT, &eUSsW)
+var sbZJv = f("X12_432", &pUnit, nil, nil, kT, &ebZJv)
+var sFT4K = f("X12_433", &pUnit, nil, nil, kT, &eFT4K)
+var sae0f = f("X12_434", &pUnit, nil, nil, kT, &eae0f)
+var sfTIY = f("X12_435", &pUnit, nil, nil, kT, &efTIY)
+var sZ6i4 = f("X12_436", &pUnit, nil, nil, kT, &eZ6i4)
+var sX7Rj = f("X12_437", &pUnit, nil, nil, kT, &eX7Rj)
+var s6svO = f("X12_440", &pUnit, nil, nil, kT, &e6svO)
+var s8X3o = f("X12_451", &pUnit, nil, nil, kT, &e8X3o)
+var shVXG = f("X12_452", &pUnit, nil, nil, kT, &ehVXG)
+var svsdJ = f("X12_453", &pUnit, nil, nil, kT, &evsdJ)
+var sLqUC = f("X12_455", &pUnit, nil, nil, kT, &eLqUC)
+var sJyOm = f("X12_456", &pUnit, nil, nil, kT, &eJyOm)
+var s30oE = f("X12_460", &pUnit, nil, nil, kT, &e30oE)
+var sgoYO = f("X12_463", &pUnit, nil, nil, kT, &egoYO)
+var sIfFa = f("X12_466", &pUnit, nil, nil, kT, &eIfFa)
+var sRj97 = f("X12_468", &pUnit, nil, nil, kT, &eRj97)
+var sznsR = f("X12_470", &pUnit, nil, nil, kT, &eznsR)
+var s93eK = f("X12_475", &pUnit, nil, nil, kT, &e93eK)
+var s5IPn = f("X12_485", &pUnit, nil, nil, kT, &e5IPn)
+var s95tb = f("X12_486", &pUnit, nil, nil, kT, &e95tb)
+var sxwEk = f("X12_490", &pUnit, nil, nil, kT, &exwEk)
+var sMMCI = f("X12_492", &pUnit, nil, nil, kT, &eMMCI)
+var s9mi0 = f("X12_494", &pUnit, nil, nil, kT, &e9mi0)
+var sv2TI = f("X12_500", &pUnit, nil, nil, kT, &ev2TI)
+var slwep = f("X12_501", &pUnit, nil, nil, kT, &elwep)
+var sp53W = f("X12_503", &pUnit, nil, nil, kT, &ep53W)
+var s9YxW = f("X12_504", &pUnit, nil, nil, kT, &e9YxW)
+var sUuyz = f("X12_511", &pUnit, nil, nil, kT, &eUuyz)
+var sdaXq = f("X12_517", &pUnit, nil, nil, kT, &edaXq)
+var szWUj = f("X12_521", &pUnit, nil, nil, kT, &ezWUj)
+var s25GL = f("X12_527", &pUnit, nil, nil, kT, &e25GL)
+var sVuXG = f("X12_536", &pUnit, nil, nil, kT, &eVuXG)
+var soI6C = f("X12_540", &pUnit, nil, nil, kT, &eoI6C)
+var sWk8x = f("X12_561", &pUnit, nil, nil, kT, &eWk8x)
+var seDgA = f("X12_567", &pUnit, nil, nil, kT, &eeDgA)
+var saM62 = f("X12_568", &pUnit, nil, nil, kT, &eaM62)
+var s1j2H = f("X12_601", &pUnit, nil, nil, kT, &e1j2H)
+var sxms9 = f("X12_602", &pUnit, nil, nil, kT, &exms9)
+var sMNxI = f("X12_620", &pUnit, nil, nil, kT, &eMNxI)
+var s3M9N = f("X12_625", &pUnit, nil, nil, kT, &e3M9N)
+var s7omh = f("X12_650", &pUnit, nil, nil, kT, &e7omh)
+var selko = f("X12_715", &pUnit, nil, nil, kT, &eelko)
+var sHCKI = f("X12_753", &pUnit, nil, nil, kT, &eHCKI)
+var saJOp = f("X12_754", &pUnit, nil, nil, kT, &eaJOp)
+var sYs05 = f("X12_805", &pUnit, nil, nil, kT, &eYs05)
+var sc6Jq = f("X12_806", &pUnit, nil, nil, kT, &ec6Jq)
+var sfSTh = f("X12_810", &pUnit, nil, nil, kT, &efSTh)
+var sZ2US = f("X12_811", &pUnit, nil, nil, kT, &eZ2US)
+var sfDIO = f("X12_812", &pUnit, nil, nil, kT, &efDIO)
+var sRynt = f("X12_813", &pUnit, nil, nil, kT, &eRynt)
+var syrBP = f("X12_814", &pUnit, nil, nil, kT, &eyrBP)
+var sGALD = f("X12_815", &pUnit, nil, nil, kT, &eGALD)
+var sRgMU = f("X12_816", &pUnit, nil, nil, kT, &eRgMU)
+var s3BzJ = f("X12_818", &pUnit, nil, nil, kT, &e3BzJ)
+var sHWM3 = f("X12_819", &pUnit, nil, nil, kT, &eHWM3)
+var soH4v = f("X12_820", &pUnit, nil, nil, kT, &eoH4v)
+var sLhZ5 = f("X12_821", &pUnit, nil, nil, kT, &eLhZ5)
+var sYVdn = f("X12_822", &pUnit, nil, nil, kT, &eYVdn)
+var ssGi5 = f("X12_823", &pUnit, nil, nil, kT, &esGi5)
+var sEVD6 = f("X12_824", &pUnit, nil, nil, kT, &eEVD6)
+var srjcx = f("X12_826", &pUnit, nil, nil, kT, &erjcx)
+var sq6Yf = f("X12_827", &pUnit, nil, nil, kT, &eq6Yf)
+var seWkh = f("X12_828", &pUnit, nil, nil, kT, &eeWkh)
+var sKtLV = f("X12_829", &pUnit, nil, nil, kT, &eKtLV)
+var s57Ds = f("X12_830", &pUnit, nil, nil, kT, &e57Ds)
+var sCeB9 = f("X12_831", &pUnit, nil, nil, kT, &eCeB9)
+var sb1G3 = f("X12_832", &pUnit, nil, nil, kT, &eb1G3)
+var sfvu0 = f("X12_833", &pUnit, nil, nil, kT, &efvu0)
+var s2nfM = f("X12_834", &pUnit, nil, nil, kT, &e2nfM)
+var sFPmn = f("X12_835", &pUnit, nil, nil, kT, &eFPmn)
+var sr33g = f("X12_836", &pUnit, nil, nil, kT, &er33g)
+var sgffW = f("X12_837", &pUnit, nil, nil, kT, &egffW)
+var sgxEy = f("X12_838", &pUnit, nil, nil, kT, &egxEy)
+var sE2lv = f("X12_839", &pUnit, nil, nil, kT, &eE2lv)
+var sBxSK = f("X12_840", &pUnit, nil, nil, kT, &eBxSK)
+var sjIRY = f("X12_841", &pUnit, nil, nil, kT, &ejIRY)
+var smTm0 = f("X12_842", &pUnit, nil, nil, kT, &emTm0)
+var sO1rN = f("X12_843", &pUnit, nil, nil, kT, &eO1rN)
+var scHHz = f("X12_844", &pUnit, nil, nil, kT, &ecHHz)
+var sYSBy = f("X12_845", &pUnit, nil, nil, kT, &eYSBy)
+var sm8a9 = f("X12_846", &pUnit, nil, nil, kT, &em8a9)
+var sonAc = f("X12_847", &pUnit, nil, nil, kT, &eonAc)
+var suamU = f("X12_848", &pUnit, nil, nil, kT, &euamU)
+var sm0lG = f("X12_849", &pUnit, nil, nil, kT, &em0lG)
+var s6XVK = f("X12_850", &pUnit, nil, nil, kT, &e6XVK)
+var s3M2n = f("X12_851", &pUnit, nil, nil, kT, &e3M2n)
+var sUwFS = f("X12_852", &pUnit, nil, nil, kT, &eUwFS)
+var sZT0u = f("X12_853", &pUnit, nil, nil, kT, &eZT0u)
+var sLhbw = f("X12_854", &pUnit, nil, nil, kT, &eLhbw)
+var sMHTV = f("X12_855", &pUnit, nil, nil, kT, &eMHTV)
+var s3uil = f("X12_856", &pUnit, nil, nil, kT, &e3uil)
+var sj9o7 = f("X12_857", &pUnit, nil, nil, kT, &ej9o7)
+var s3xlA = f("X12_858", &pUnit, nil, nil, kT, &e3xlA)
+var syXxG = f("X12_859", &pUnit, nil, nil, kT, &eyXxG)
+var sSRkQ = f("X12_860", &pUnit, nil, nil, kT, &eSRkQ)
+var sEVHb = f("X12_861", &pUnit, nil, nil, kT, &eEVHb)
+var srbTf = f("X12_862", &pUnit, nil, nil, kT, &erbTf)
+var s8HAb = f("X12_863", &pUnit, nil, nil, kT, &e8HAb)
+var siBqn = f("X12_864", &pUnit, nil, nil, kT, &eiBqn)
+var sEnyB = f("X12_865", &pUnit, nil, nil, kT, &eEnyB)
+var str6n = f("X12_866", &pUnit, nil, nil, kT, &etr6n)
+var sSX6a = f("X12_867", &pUnit, nil, nil, kT, &eSX6a)
+var scIb7 = f("X12_868", &pUnit, nil, nil, kT, &ecIb7)
+var sDgg0 = f("X12_869", &pUnit, nil, nil, kT, &eDgg0)
+var sTmro = f("X12_870", &pUnit, nil, nil, kT, &eTmro)
+var sRWaP = f("X12_871", &pUnit, nil, nil, kT, &eRWaP)
+var stZJF = f("X12_872", &pUnit, nil, nil, kT, &etZJF)
+var ssPfw = f("X12_873", &pUnit, nil, nil, kT, &esPfw)
+var smCps = f("X12_874", &pUnit, nil, nil, kT, &emCps)
+var s0T0e = f("X12_875", &pUnit, nil, nil, kT, &e0T0e)
+var seQQl = f("X12_876", &pUnit, nil, nil, kT, &eeQQl)
+var sqI6f = f("X12_877", &pUnit, nil, nil, kT, &eqI6f)
+var sadDr = f("X12_878", &pUnit, nil, nil, kT, &eadDr)
+var sDMbe = f("X12_879", &pUnit, nil, nil, kT, &eDMbe)
+var sokCf = f("X12_880", &pUnit, nil, nil, kT, &eokCf)
+var sqcid = f("X12_881", &pUnit, nil, nil, kT, &eqcid)
+var sUUah = f("X12_882", &pUnit, nil, nil, kT, &eUUah)
+var sorM3 = f("X12_883", &pUnit, nil, nil, kT, &eorM3)
+var sfvHN = f("X12_884", &pUnit, nil, nil, kT, &efvHN)
+var sIGgx = f("X12_885", &pUnit, nil, nil, kT, &eIGgx)
+var stl0j = f("X12_886", &pUnit, nil, nil, kT, &etl0j)
+var sloo7 = f("X12_887", &pUnit, nil, nil, kT, &eloo7)
+var s4YAB = f("X12_888", &pUnit, nil, nil, kT, &e4YAB)
+var strVv = f("X12_889", &pUnit, nil, nil, kT, &etrVv)
+var sUpeG = f("X12_891", &pUnit, nil, nil, kT, &eUpeG)
+var sTwhu = f("X12_893", &pUnit, nil, nil, kT, &eTwhu)
+var s87U6 = f("X12_894", &pUnit, nil, nil, kT, &e87U6)
+var sLls8 = f("X12_895", &pUnit, nil, nil, kT, &eLls8)
+var sLqw3 = f("X12_896", &pUnit, nil, nil, kT, &eLqw3)
+var sFuFC = f("X12_920", &pUnit, nil, nil, kT, &eFuFC)
+var soBrN = f("X12_924", &pUnit, nil, nil, kT, &eoBrN)
+var sAG2v = f("X12_925", &pUnit, nil, nil, kT, &eAG2v)
+var s48AF = f("X12_926", &pUnit, nil, nil, kT, &e48AF)
+var sQUou = f("X12_928", &pUnit, nil, nil, kT, &eQUou)
+var sJS9m = f("X12_940", &pUnit, nil, nil, kT, &eJS9m)
+var svrfk = f("X12_943", &pUnit, nil, nil, kT, &evrfk)
+var scXQm = f("X12_944", &pUnit, nil, nil, kT, &ecXQm)
+var sh3cu = f("X12_945", &pUnit, nil, nil, kT, &eh3cu)
+var szdQz = f("X12_947", &pUnit, nil, nil, kT, &ezdQz)
+var sgp9j = f("X12_980", &pUnit, nil, nil, kT, &egp9j)
+var sMl24 = f("X12_990", &pUnit, nil, nil, kT, &eMl24)
+var sRFVx = f("X12_993", &pUnit, nil, nil, kT, &eRFVx)
+var shLTh = f("X12_996", &pUnit, nil, nil, kT, &ehLTh)
+var sUKf0 = f("X12_997", &pUnit, nil, nil, kT, &eUKf0)
+var seosP = f("X12_998", &pUnit, nil, nil, kT, &eeosP)
+var sjrJs = f("X12_999", &pUnit, nil, nil, kT, &ejrJs)
+var sFL2h = f("X12_270_X279", &pUnit, nil, nil, kT, &eFL2h)
+var s2tcs = f("X12_271_X279", &pUnit, nil, nil, kT, &e2tcs)
+var sFiXT = f("X12_275_X210", &pUnit, nil, nil, kT, &eFiXT)
+var swPQf = f("X12_275_X211", &pUnit, nil, nil, kT, &ewPQf)
+var sIa4o = f("X12_276_X212", &pUnit, nil, nil, kT, &eIa4o)
+var sWy6S = f("X12_277_X212", &pUnit, nil, nil, kT, &eWy6S)
+var sqWNr = f("X12_277_X214", &pUnit, nil, nil, kT, &eqWNr)
+var st8lj = f("X12_277_X364", &pUnit, nil, nil, kT, &et8lj)
+var s4EwJ = f("X12_278_X217", &pUnit, nil, nil, kT, &e4EwJ)
+var si1dl = f("X12_820_X218", &pUnit, nil, nil, kT, &ei1dl)
+var sbRri = f("X12_820_X306", &pUnit, nil, nil, kT, &ebRri)
+var sYmLd = f("X12_824_X186", &pUnit, nil, nil, kT, &eYmLd)
+var skf9A = f("X12_834_X220", &pUnit, nil, nil, kT, &ekf9A)
+var sxIdS = f("X12_834_X307", &pUnit, nil, nil, kT, &exIdS)
+var sc1Pd = f("X12_834_X318", &pUnit, nil, nil, kT, &ec1Pd)
+var sww0X = f("X12_835_X221", &pUnit, nil, nil, kT, &eww0X)
+var spJ79 = f("X12_837_X222", &pUnit, nil, nil, kT, &epJ79)
+var sdTRy = f("X12_837_X223", &pUnit, nil, nil, kT, &edTRy)
+var sl09E = f("X12_837_X224", &pUnit, nil, nil, kT, &el09E)
+var szugc = f("X12_837_X291", &pUnit, nil, nil, kT, &ezugc)
+var soT8X = f("X12_837_X292", &pUnit, nil, nil, kT, &eoT8X)
+var ssM1P = f("X12_837_X298", &pUnit, nil, nil, kT, &esM1P)
+var s3BRG = f("X12_999_X231", &pUnit, nil, nil, kT, &e3BRG)
+var sU4eG = s(&iU4eG, nil, nil, ks, &eU4eG)
+var syei0 = s(&iyei0, nil, nil, kz, &eyei0)
+var s2jdV = s(&i2jdV, &m2jdV, nil, kT, &e2jdV)
+var sJvD3 = f("validationRules", &iC1jQ, &mC1jQ, nil, kL, &eJvD3)
+var suryj = s(&iuryj, &muryj, nil, kU, &euryj)
+var sEKFg = f("codeListValidationRule", &i3QrC, &m3QrC, nil, kT, &eEKFg)
+var s1VNC = f("elementLengthValidationRule", &iqcUS, &mqcUS, nil, kT, &e1VNC)
+var sk0Gh = f("elementRequirementValidationRule", &i1feC, &m1feC, nil, kT, &ek0Gh)
+var sC1jQ = s(&iC1jQ, &mC1jQ, nil, kL, &eC1jQ)
+var sWOQz = f("member", &iuryj, &muryj, nil, kU, &eWOQz)
+var sAMnA = s(&iAMnA, &mAMnA, nil, ke, &eAMnA)
+var sgyaG = f("VERSION_4010", &pUnit, nil, nil, kT, &egyaG)
+var sSizL = f("VERSION_4030", &pUnit, nil, nil, kT, &eSizL)
+var swyF9 = f("VERSION_4050", &pUnit, nil, nil, kT, &ewyF9)
+var sdm7Z = f("VERSION_4060", &pUnit, nil, nil, kT, &edm7Z)
+var s9BPD = f("VERSION_5010", &pUnit, nil, nil, kT, &e9BPD)
+var seVmD = f("VERSION_5010_HIPAA", &pUnit, nil, nil, kT, &eeVmD)
+var s0R9k = s(&i0R9k, &m0R9k, nil, kT, &e0R9k)
+var s2wKc = f("name", &iVBIA, nil, nil, ks, &e2wKc)
+var sfk4p = f("type", &iocnl, &mocnl, nil, ke, &efk4p)
+var sEOHm = f("configuration", &iOcCL, &mOcCL, nil, kU, &eEOHm)
+var spvej = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &epvej)
+var s8vX6 = f("clientToken", &pString, nil, nil, ks, &e8vX6)
+var sjiZq = f("tags", &ivT8A, &mvT8A, nil, kL, &ejiZq)
+var szjJt = s(&izjJt, &mzjJt, nil, kT, &ezjJt)
+var sLHJZ = f("capabilityId", &iLrWF, nil, nil, ks, &eLHJZ)
+var sue2d = f("capabilityArn", &iL3Ec, nil, nil, ks, &eue2d)
+var sctr0 = f("name", &iVBIA, nil, nil, ks, &ectr0)
+var sSDGw = f("type", &iocnl, &mocnl, nil, ke, &eSDGw)
+var swNDP = f("configuration", &iOcCL, &mOcCL, nil, kU, &ewNDP)
+var sbCXA = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &ebCXA)
+var sADwu = f("createdAt", &ic7AD, nil, &t32, kt, &eADwu)
+var sCwVR = s(&iCwVR, &mCwVR, nil, kT, &eCwVR)
+var s5SBd = f("profileId", &iR666, nil, nil, ks, &e5SBd)
+var sPXmE = f("name", &iUxCK, nil, nil, ks, &ePXmE)
+var sqoga = f("email", &iBLO0, nil, &t42, ks, &eqoga)
+var sIARU = f("phone", &iqayO, nil, &t42, ks, &eIARU)
+var sIsMj = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eIsMj)
+var s6snP = f("capabilityOptions", &ioboa, &moboa, nil, kT, &e6snP)
+var sBErd = f("clientToken", &pString, nil, nil, ks, &eBErd)
+var sxinz = f("tags", &ivT8A, &mvT8A, nil, kL, &exinz)
+var sVTpN = s(&iVTpN, &mVTpN, nil, kT, &eVTpN)
+var svxwp = f("profileId", &iR666, nil, nil, ks, &evxwp)
+var sokOD = f("partnershipId", &iNEFi, nil, nil, ks, &eokOD)
+var sb8R8 = f("partnershipArn", &iL3Ec, nil, nil, ks, &eb8R8)
+var s7eQy = f("name", &iUxCK, nil, nil, ks, &e7eQy)
+var sStpP = f("email", &iBLO0, nil, &t42, ks, &eStpP)
+var s0lDm = f("phone", &iqayO, nil, &t42, ks, &e0lDm)
+var stj1K = f("capabilities", &iV9o6, &mV9o6, nil, kL, &etj1K)
+var sNDZ8 = f("capabilityOptions", &ioboa, &moboa, nil, kT, &eNDZ8)
+var s5MnN = f("tradingPartnerId", &iT7b8, nil, nil, ks, &e5MnN)
+var srQv7 = f("createdAt", &ic7AD, nil, &t32, kt, &erQv7)
+var sNDyq = s(&iNDyq, &mNDyq, nil, kT, &eNDyq)
+var s1FBk = f("name", &iqlIA, nil, nil, ks, &e1FBk)
+var sWEQW = f("email", &iBLO0, nil, &t42, ks, &eWEQW)
+var sr8US = f("phone", &iqayO, nil, &t42, ks, &er8US)
+var sifna = f("businessName", &inNBy, nil, nil, ks, &eifna)
+var sIZPA = f("logging", &i2R4D, &m2R4D, nil, ke, &eIZPA)
+var s7TCe = f("clientToken", &pString, nil, nil, ks, &e7TCe)
+var sNhEY = f("tags", &ivT8A, &mvT8A, nil, kL, &eNhEY)
+var sccHd = s(&iccHd, &mccHd, nil, kT, &eccHd)
+var stYNv = f("profileId", &iR666, nil, nil, ks, &etYNv)
+var sPh5P = f("profileArn", &iL3Ec, nil, nil, ks, &ePh5P)
+var sPwtz = f("name", &iqlIA, nil, nil, ks, &ePwtz)
+var shbkb = f("businessName", &inNBy, nil, nil, ks, &ehbkb)
+var sd6cC = f("phone", &iqayO, nil, &t42, ks, &ed6cC)
+var sZLuw = f("email", &iBLO0, nil, &t42, ks, &eZLuw)
+var srwja = f("logging", &i2R4D, &m2R4D, nil, ke, &erwja)
+var s9PwB = f("logGroupName", &iVpG3, nil, nil, ks, &e9PwB)
+var stMYA = f("createdAt", &ic7AD, nil, &t32, kt, &etMYA)
+var sWmvh = s(&iWmvh, &mWmvh, nil, kT, &eWmvh)
+var szdah = f("outputSampleLocation", &iKK2D, &mKK2D, nil, kT, &ezdah)
+var sCiBT = f("mappingType", &iBU5k, &mBU5k, nil, ke, &eCiBT)
+var sxpcX = f("templateDetails", &iu4J1, &mu4J1, nil, kU, &expcX)
+var s5WR1 = s(&i5WR1, &m5WR1, nil, kT, &e5WR1)
+var skZOX = f("mappingTemplate", &pString, nil, nil, ks, &ekZOX)
+var sxzWb = s(&ixzWb, &mxzWb, nil, kT, &exzWb)
+var skOn1 = f("name", &ilb8m, nil, nil, ks, &ekOn1)
+var s54Ek = f("clientToken", &pString, nil, nil, ks, &e54Ek)
+var sOMbV = f("tags", &ivT8A, &mvT8A, nil, kL, &eOMbV)
+var sfcak = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &efcak)
+var skMvN = f("mappingTemplate", &itrNE, nil, nil, ks, &ekMvN)
+var six66 = f("ediType", &iqEgk, &mqEgk, nil, kU, &eix66)
+var s59SA = f("sampleDocument", &inJjS, nil, nil, ks, &e59SA)
+var sEO3E = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eEO3E)
+var slqfx = f("mapping", &iY2JM, &mY2JM, nil, kT, &elqfx)
+var sh1s6 = f("outputConversion", &iveTz, &mveTz, nil, kT, &eh1s6)
+var sXrFu = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eXrFu)
+var sQkld = s(&iQkld, &mQkld, nil, kT, &eQkld)
+var s07ck = f("transformerId", &i0l2T, nil, nil, ks, &e07ck)
+var sHyQP = f("transformerArn", &iL3Ec, nil, nil, ks, &eHyQP)
+var sijrV = f("name", &ilb8m, nil, nil, ks, &eijrV)
+var s6N8a = f("status", &ifHqz, &mfHqz, nil, ke, &e6N8a)
+var snNiD = f("createdAt", &ic7AD, nil, &t32, kt, &enNiD)
+var szcRf = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &ezcRf)
+var sV4Jf = f("mappingTemplate", &itrNE, nil, nil, ks, &eV4Jf)
+var sXTEN = f("ediType", &iqEgk, &mqEgk, nil, kU, &eXTEN)
+var sxBd8 = f("sampleDocument", &inJjS, nil, nil, ks, &exBd8)
+var sg0TN = f("inputConversion", &imc7e, &mmc7e, nil, kT, &eg0TN)
+var suweS = f("mapping", &iY2JM, &mY2JM, nil, kT, &euweS)
+var sFWXa = f("outputConversion", &iveTz, &mveTz, nil, kT, &eFWXa)
+var sMURf = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eMURf)
+var siAzU = s(&iiAzU, &miAzU, nil, kT, &eiAzU)
+var sP1UP = f("capabilityId", &iLrWF, nil, &t43, ks, &eP1UP)
+var siRu1 = s(&iiRu1, &miRu1, nil, kT, &eiRu1)
+var sntKN = f("partnershipId", &iNEFi, nil, &t43, ks, &entKN)
+var sADPp = s(&iADPp, &mADPp, nil, kT, &eADPp)
+var sF5aQ = f("profileId", &iR666, nil, &t43, ks, &eF5aQ)
+var sNDKh = s(&iNDKh, &mNDKh, nil, kT, &eNDKh)
+var sdDSN = f("transformerId", &i0l2T, nil, &t43, ks, &edDSN)
+var sA2PT = s(&iA2PT, &mA2PT, nil, kT, &eA2PT)
+var snDhQ = f("inputFileContent", &iITrG, nil, nil, ks, &enDhQ)
+var sidlY = f("outputFileContent", &iswtw, nil, nil, ks, &eidlY)
+var s1GFl = f("mappingType", &iBU5k, &mBU5k, nil, ke, &e1GFl)
+var s1kAd = s(&i1kAd, &m1kAd, nil, kT, &e1kAd)
+var saW25 = f("mappingTemplate", &pString, nil, nil, ks, &eaW25)
+var sO6Lq = f("mappingAccuracy", &pFloat, nil, nil, kf, &eO6Lq)
+var s8xw3 = s(&i8xw3, &m8xw3, nil, kT, &e8xw3)
+var sJ3Ek = f("capabilityId", &iLrWF, nil, &t43, ks, &eJ3Ek)
+var sTp83 = s(&iTp83, &mTp83, nil, kT, &eTp83)
+var swSFN = f("capabilityId", &iLrWF, nil, nil, ks, &ewSFN)
+var s1E0U = f("capabilityArn", &iL3Ec, nil, nil, ks, &e1E0U)
+var sPVgt = f("name", &iVBIA, nil, nil, ks, &ePVgt)
+var soFDA = f("type", &iocnl, &mocnl, nil, ke, &eoFDA)
+var sZ5FG = f("configuration", &iOcCL, &mOcCL, nil, kU, &eZ5FG)
+var sgcGT = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &egcGT)
+var s2kr1 = f("createdAt", &ic7AD, nil, &t32, kt, &e2kr1)
+var sgYDm = f("modifiedAt", &iuj1R, nil, &t32, kt, &egYDm)
+var sI4h3 = s(&iI4h3, &mI4h3, nil, kT, &eI4h3)
+var speyK = f("partnershipId", &iNEFi, nil, &t43, ks, &epeyK)
+var sXYrk = s(&iXYrk, &mXYrk, nil, kT, &eXYrk)
+var ss5GQ = f("profileId", &iR666, nil, nil, ks, &es5GQ)
+var sszNa = f("partnershipId", &iNEFi, nil, nil, ks, &eszNa)
+var sErLH = f("partnershipArn", &iL3Ec, nil, nil, ks, &eErLH)
+var s1aht = f("name", &iUxCK, nil, nil, ks, &e1aht)
+var sDdA1 = f("email", &iBLO0, nil, &t42, ks, &eDdA1)
+var sUrpR = f("phone", &iqayO, nil, &t42, ks, &eUrpR)
+var sKPVq = f("capabilities", &iV9o6, &mV9o6, nil, kL, &eKPVq)
+var sAMNE = f("capabilityOptions", &ioboa, &moboa, nil, kT, &eAMNE)
+var skFoo = f("tradingPartnerId", &iT7b8, nil, nil, ks, &ekFoo)
+var s9Ga2 = f("createdAt", &ic7AD, nil, &t32, kt, &e9Ga2)
+var s4P47 = f("modifiedAt", &iuj1R, nil, &t32, kt, &e4P47)
+var s4heX = s(&i4heX, &m4heX, nil, kT, &e4heX)
+var sYSVW = f("profileId", &iR666, nil, &t43, ks, &eYSVW)
+var spkye = s(&ipkye, &mpkye, nil, kT, &epkye)
+var s2L3t = f("profileId", &iR666, nil, nil, ks, &e2L3t)
+var syP9A = f("profileArn", &iL3Ec, nil, nil, ks, &eyP9A)
+var scjii = f("name", &iqlIA, nil, nil, ks, &ecjii)
+var sSBbF = f("email", &iBLO0, nil, &t42, ks, &eSBbF)
+var srOVI = f("phone", &iqayO, nil, &t42, ks, &erOVI)
+var sGSm1 = f("businessName", &inNBy, nil, nil, ks, &eGSm1)
+var s17tk = f("logging", &i2R4D, &m2R4D, nil, ke, &e17tk)
+var sXa7m = f("logGroupName", &iVpG3, nil, nil, ks, &eXa7m)
+var sKKWn = f("createdAt", &ic7AD, nil, &t32, kt, &eKKWn)
+var siZ1v = f("modifiedAt", &iuj1R, nil, &t32, kt, &eiZ1v)
+var sUeCW = s(&iUeCW, &mUeCW, nil, kT, &eUeCW)
+var sKwv1 = f("transformerId", &i0l2T, nil, &t43, ks, &eKwv1)
+var sKM5d = s(&iKM5d, &mKM5d, nil, kT, &eKM5d)
+var s2uUE = f("transformerJobId", &iWxMD, nil, &t43, ks, &e2uUE)
+var st2es = f("transformerId", &i0l2T, nil, &t44, ks, &et2es)
+var s9nho = s(&i9nho, &m9nho, nil, kT, &e9nho)
+var syuCV = f("status", &iRMCK, &mRMCK, nil, ke, &eyuCV)
+var sW915 = f("outputFiles", &iemCp, &memCp, nil, kL, &eW915)
+var sja2D = f("message", &pString, nil, nil, ks, &eja2D)
+var sNXkz = s(&iNXkz, &mNXkz, nil, kT, &eNXkz)
+var sXLzp = f("transformerId", &i0l2T, nil, nil, ks, &eXLzp)
+var sN0a9 = f("transformerArn", &iL3Ec, nil, nil, ks, &eN0a9)
+var sXgME = f("name", &ilb8m, nil, nil, ks, &eXgME)
+var sNQzn = f("status", &ifHqz, &mfHqz, nil, ke, &eNQzn)
+var sJ827 = f("createdAt", &ic7AD, nil, &t32, kt, &eJ827)
+var sxfSl = f("modifiedAt", &iuj1R, nil, &t32, kt, &exfSl)
+var sLtWn = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eLtWn)
+var sOwdB = f("mappingTemplate", &itrNE, nil, nil, ks, &eOwdB)
+var s90o4 = f("ediType", &iqEgk, &mqEgk, nil, kU, &e90o4)
+var snxuH = f("sampleDocument", &inJjS, nil, nil, ks, &enxuH)
+var srF7P = f("inputConversion", &imc7e, &mmc7e, nil, kT, &erF7P)
+var skcgZ = f("mapping", &iY2JM, &mY2JM, nil, kT, &ekcgZ)
+var si7KS = f("outputConversion", &iveTz, &mveTz, nil, kT, &ei7KS)
+var sVy74 = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eVy74)
+var splp6 = s(&iplp6, &mplp6, nil, kT, &eplp6)
+var s1lvg = f("nextToken", &iYH1Y, nil, &t45, ks, &e1lvg)
+var sGDjT = f("maxResults", &iXYwW, nil, &t46, ki, &eGDjT)
+var sLHpz = s(&iLHpz, &mLHpz, nil, kT, &eLHpz)
+var snIM4 = f("capabilities", &iThpl, &mThpl, nil, kL, &enIM4)
+var sDnx8 = f("nextToken", &iYH1Y, nil, nil, ks, &eDnx8)
+var sp0qg = s(&ip0qg, &mp0qg, nil, kT, &ep0qg)
+var s3KbT = f("profileId", &iR666, nil, &t47, ks, &e3KbT)
+var sF6Fl = f("nextToken", &iYH1Y, nil, &t45, ks, &eF6Fl)
+var sSfmL = f("maxResults", &iXYwW, nil, &t46, ki, &eSfmL)
+var sJZJH = s(&iJZJH, &mJZJH, nil, kT, &eJZJH)
+var sjDQk = f("partnerships", &ieuv1, &meuv1, nil, kL, &ejDQk)
+var sdfQS = f("nextToken", &iYH1Y, nil, nil, ks, &edfQS)
+var sXaun = s(&iXaun, &mXaun, nil, kT, &eXaun)
+var siqHn = f("nextToken", &iYH1Y, nil, &t45, ks, &eiqHn)
+var s5YDv = f("maxResults", &iXYwW, nil, &t46, ki, &e5YDv)
+var s3YKp = s(&i3YKp, &m3YKp, nil, kT, &e3YKp)
+var sOUZE = f("profiles", &i2a3j, &m2a3j, nil, kL, &eOUZE)
+var sJv66 = f("nextToken", &iYH1Y, nil, nil, ks, &eJv66)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, &t43, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sPCdd = s(&iPCdd, &mPCdd, nil, kT, &ePCdd)
+var s5Uv5 = f("nextToken", &iYH1Y, nil, &t45, ks, &e5Uv5)
+var s0hwG = f("maxResults", &iXYwW, nil, &t46, ki, &e0hwG)
+var ss43o = s(&is43o, &ms43o, nil, kT, &es43o)
+var sf4Iu = f("transformers", &izK6k, &mzK6k, nil, kL, &ef4Iu)
+var skVQ0 = f("nextToken", &iYH1Y, nil, nil, ks, &ekVQ0)
+var sopit = s(&iopit, &mopit, nil, kT, &eopit)
+var svKqX = f("inputFile", &iKK2D, &mKK2D, nil, kT, &evKqX)
+var spll8 = f("outputLocation", &iKK2D, &mKK2D, nil, kT, &epll8)
+var scW3B = f("transformerId", &i0l2T, nil, nil, ks, &ecW3B)
+var sIdeb = f("clientToken", &pString, nil, nil, ks, &eIdeb)
+var ssUA3 = s(&isUA3, &msUA3, nil, kT, &esUA3)
+var sLwzD = f("transformerJobId", &iWxMD, nil, nil, ks, &eLwzD)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, &t43, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var s4WpP = s(&i4WpP, &m4WpP, nil, kT, &e4WpP)
+var sp0gN = f("source", &iaTV3, &maTV3, nil, kT, &ep0gN)
+var s1kzS = f("target", &ick0z, &mck0z, nil, kT, &e1kzS)
+var sNBJo = s(&iNBJo, &mNBJo, nil, kT, &eNBJo)
+var sSyoH = f("convertedFileContent", &pString, nil, nil, ks, &eSyoH)
+var sdVMB = f("validationMessages", &ijhtz, &mjhtz, nil, kL, &edVMB)
+var slJmv = s(&ilJmv, &mlJmv, nil, kT, &elJmv)
+var sp6fj = f("inputFileContent", &ibrwC, nil, nil, ks, &ep6fj)
+var sXgE2 = f("mappingTemplate", &itrNE, nil, nil, ks, &eXgE2)
+var sSaVB = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eSaVB)
+var sClrf = s(&iClrf, &mClrf, nil, kT, &eClrf)
+var sAAts = f("mappedFileContent", &pString, nil, nil, ks, &eAAts)
+var s8fyL = s(&i8fyL, &m8fyL, nil, kT, &e8fyL)
+var sSgIB = f("inputFile", &iKK2D, &mKK2D, nil, kT, &eSgIB)
+var sXNjM = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eXNjM)
+var sKvao = f("ediType", &iqEgk, &mqEgk, nil, kU, &eKvao)
+var sXXZe = f("advancedOptions", &iLteq, &mLteq, nil, kT, &eXXZe)
+var synJB = s(&iynJB, &mynJB, nil, kT, &eynJB)
+var smHqO = f("parsedFileContent", &pString, nil, nil, ks, &emHqO)
+var sfYQ8 = f("parsedSplitFileContents", &iZvfN, &mZvfN, nil, kL, &efYQ8)
+var sbgyl = f("validationMessages", &ijhtz, &mjhtz, nil, kL, &ebgyl)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, &t43, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t48, kL, &eK3Vp)
+var s5uwf = s(&i5uwf, &m5uwf, nil, kT, &e5uwf)
+var saccF = f("capabilityId", &iLrWF, nil, &t43, ks, &eaccF)
+var sqVoE = f("name", &iVBIA, nil, nil, ks, &eqVoE)
+var s91Tm = f("configuration", &iOcCL, &mOcCL, nil, kU, &e91Tm)
+var sk8rZ = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &ek8rZ)
+var siZDj = s(&iiZDj, &miZDj, nil, kT, &eiZDj)
+var shasP = f("capabilityId", &iLrWF, nil, nil, ks, &ehasP)
+var snfD2 = f("capabilityArn", &iL3Ec, nil, nil, ks, &enfD2)
+var sLYZt = f("name", &iVBIA, nil, nil, ks, &eLYZt)
+var sV56i = f("type", &iocnl, &mocnl, nil, ke, &eV56i)
+var sLjs3 = f("configuration", &iOcCL, &mOcCL, nil, kU, &eLjs3)
+var sHPk4 = f("instructionsDocuments", &i9Dlg, &m9Dlg, nil, kL, &eHPk4)
+var sviCf = f("createdAt", &ic7AD, nil, &t32, kt, &eviCf)
+var swpBB = f("modifiedAt", &iuj1R, nil, &t32, kt, &ewpBB)
+var s2UDZ = s(&i2UDZ, &m2UDZ, nil, kT, &e2UDZ)
+var s84MO = f("partnershipId", &iNEFi, nil, &t43, ks, &e84MO)
+var sKz5v = f("name", &iUxCK, nil, nil, ks, &eKz5v)
+var sttjs = f("capabilities", &iV9o6, &mV9o6, nil, kL, &ettjs)
+var sr0ea = f("capabilityOptions", &ioboa, &moboa, nil, kT, &er0ea)
+var sPqEM = s(&iPqEM, &mPqEM, nil, kT, &ePqEM)
+var sF642 = f("profileId", &iR666, nil, nil, ks, &eF642)
+var sYfzt = f("partnershipId", &iNEFi, nil, nil, ks, &eYfzt)
+var s5Pbu = f("partnershipArn", &iL3Ec, nil, nil, ks, &e5Pbu)
+var sKlEO = f("name", &iUxCK, nil, nil, ks, &eKlEO)
+var sjOZl = f("email", &iBLO0, nil, &t42, ks, &ejOZl)
+var s7jVT = f("phone", &iqayO, nil, &t42, ks, &e7jVT)
+var sPzic = f("capabilities", &iV9o6, &mV9o6, nil, kL, &ePzic)
+var swnZs = f("capabilityOptions", &ioboa, &moboa, nil, kT, &ewnZs)
+var s0JYE = f("tradingPartnerId", &iT7b8, nil, nil, ks, &e0JYE)
+var swkfY = f("createdAt", &ic7AD, nil, &t32, kt, &ewkfY)
+var sKhiz = f("modifiedAt", &iuj1R, nil, &t32, kt, &eKhiz)
+var scXrn = s(&icXrn, &mcXrn, nil, kT, &ecXrn)
+var sHxpo = f("profileId", &iR666, nil, &t43, ks, &eHxpo)
+var s8KIc = f("name", &iqlIA, nil, nil, ks, &e8KIc)
+var s8uIJ = f("email", &iBLO0, nil, &t42, ks, &e8uIJ)
+var sxeQd = f("phone", &iqayO, nil, &t42, ks, &exeQd)
+var sdF0o = f("businessName", &inNBy, nil, nil, ks, &edF0o)
+var seale = s(&ieale, &meale, nil, kT, &eeale)
+var sWSvO = f("profileId", &iR666, nil, nil, ks, &eWSvO)
+var sGb3e = f("profileArn", &iL3Ec, nil, nil, ks, &eGb3e)
+var sCbMN = f("name", &iqlIA, nil, nil, ks, &eCbMN)
+var s9eOU = f("email", &iBLO0, nil, &t42, ks, &e9eOU)
+var sfSzF = f("phone", &iqayO, nil, &t42, ks, &efSzF)
+var s3vMd = f("businessName", &inNBy, nil, nil, ks, &e3vMd)
+var sCkEA = f("logging", &i2R4D, &m2R4D, nil, ke, &eCkEA)
+var sRjou = f("logGroupName", &iVpG3, nil, nil, ks, &eRjou)
+var sseAk = f("createdAt", &ic7AD, nil, &t32, kt, &eseAk)
+var swDwc = f("modifiedAt", &iuj1R, nil, &t32, kt, &ewDwc)
+var s8Ngy = s(&i8Ngy, &m8Ngy, nil, kT, &e8Ngy)
+var sreCx = f("transformerId", &i0l2T, nil, &t43, ks, &ereCx)
+var s53Nk = f("name", &ilb8m, nil, nil, ks, &e53Nk)
+var sFT8U = f("status", &ifHqz, &mfHqz, nil, ke, &eFT8U)
+var sEBvg = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eEBvg)
+var s7XjM = f("mappingTemplate", &itrNE, nil, nil, ks, &e7XjM)
+var scybW = f("ediType", &iqEgk, &mqEgk, nil, kU, &ecybW)
+var s2cGq = f("sampleDocument", &inJjS, nil, nil, ks, &e2cGq)
+var sdz8C = f("inputConversion", &imc7e, &mmc7e, nil, kT, &edz8C)
+var s35wY = f("mapping", &iY2JM, &mY2JM, nil, kT, &e35wY)
+var srWKF = f("outputConversion", &iveTz, &mveTz, nil, kT, &erWKF)
+var s7A4h = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &e7A4h)
+var sjw8y = s(&ijw8y, &mjw8y, nil, kT, &ejw8y)
+var sUiZ3 = f("transformerId", &i0l2T, nil, nil, ks, &eUiZ3)
+var sLIVf = f("transformerArn", &iL3Ec, nil, nil, ks, &eLIVf)
+var sKd4o = f("name", &ilb8m, nil, nil, ks, &eKd4o)
+var sQ1Jx = f("status", &ifHqz, &mfHqz, nil, ke, &eQ1Jx)
+var sPTa6 = f("createdAt", &ic7AD, nil, &t32, kt, &ePTa6)
+var sqWgY = f("modifiedAt", &iuj1R, nil, &t32, kt, &eqWgY)
+var sBFpg = f("fileFormat", &iLZtt, &mLZtt, nil, ke, &eBFpg)
+var sORgl = f("mappingTemplate", &itrNE, nil, nil, ks, &eORgl)
+var s9vjN = f("ediType", &iqEgk, &mqEgk, nil, kU, &e9vjN)
+var sUUJq = f("sampleDocument", &inJjS, nil, nil, ks, &eUUJq)
+var s75Mu = f("inputConversion", &imc7e, &mmc7e, nil, kT, &e75Mu)
+var shmnB = f("mapping", &iY2JM, &mY2JM, nil, kT, &ehmnB)
+var sRK3q = f("outputConversion", &iveTz, &mveTz, nil, kT, &eRK3q)
+var sEFUw = f("sampleDocuments", &iIlWw, &mIlWw, nil, kT, &eEFUw)
+
+var CreateCapability = &s9cIo
+
+var CreatePartnership = &sOukP
+
+var CreateProfile = &swyJI
+
+var CreateStarterMappingTemplate = &sCliR
+
+var CreateTransformer = &swxvZ
+
+var DeleteCapability = &sBVsE
+
+var DeletePartnership = &s37lG
+
+var DeleteProfile = &s8Q9I
+
+var DeleteTransformer = &sy1qN
+
+var GenerateMapping = &soYoZ
+
+var GetCapability = &sE7NK
+
+var GetPartnership = &swfl9
+
+var GetProfile = &sy7JX
+
+var GetTransformer = &s5l67
+
+var GetTransformerJob = &sMXiV
+
+var ListCapabilities = &sUFYY
+
+var ListPartnerships = &s9rMO
+
+var ListProfiles = &sTAly
+
+var ListTagsForResource = &sM9Sf
+
+var ListTransformers = &sDn8z
+
+var StartTransformerJob = &slIZH
+
+var TagResource = &sTF9d
+
+var TestConversion = &sJPbX
+
+var TestMapping = &sHtDz
+
+var TestParsing = &swj1j
+
+var UntagResource = &sdZFM
+
+var UpdateCapability = &sBD2y
+
+var UpdatePartnership = &sM2h6
+
+var UpdateProfile = &sPGkJ
+
+var UpdateTransformer = &s9B83
+
+var _B2BI = &s6iTi
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AdvancedOptions = &sLteq
+var AdvancedOptions_x12 = &s4eXo
+
+var _AmazonResourceName = &s5dau
+
+var _BucketName = &saVgw
+
+var _BusinessName = &snNBy
+
+var CapabilityConfiguration = &sOcCL
+var CapabilityConfiguration_edi = &stLCV
+
+var CapabilityDirection = &sqrxL
+var CapabilityDirection_INBOUND = &sxHXq
+var CapabilityDirection_OUTBOUND = &sMmV0
+
+var _CapabilityId = &sLrWF
+
+var _CapabilityList = &sThpl
+var _CapabilityList_member = &sbB2v
+
+var _CapabilityName = &sVBIA
+
+var CapabilityOptions = &soboa
+var CapabilityOptions_outboundEdi = &s3uH2
+var CapabilityOptions_inboundEdi = &sxbP5
+
+var CapabilitySummary = &sl6JH
+var CapabilitySummary_capabilityId = &s5Enk
+var CapabilitySummary_name = &sdkbG
+var CapabilitySummary_type = &sRrur
+var CapabilitySummary_createdAt = &sM3IK
+var CapabilitySummary_modifiedAt = &s19hv
+
+var CapabilityType = &socnl
+var CapabilityType_EDI = &s7eIw
+
+var _CodeList = &sy92S
+var _CodeList_member = &s3civ
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConversionSource = &saTV3
+var ConversionSource_fileFormat = &s9lmI
+var ConversionSource_inputFile = &spUvy
+
+var ConversionSourceFormat = &sS1uP
+var ConversionSourceFormat_JSON = &sdJV0
+var ConversionSourceFormat_XML = &sUA32
+
+var ConversionTarget = &sck0z
+var ConversionTarget_fileFormat = &sSgo2
+var ConversionTarget_formatDetails = &sxLn5
+var ConversionTarget_outputSampleFile = &smL9z
+var ConversionTarget_advancedOptions = &s43aQ
+
+var ConversionTargetFormat = &s1ctR
+var ConversionTargetFormat_X12 = &s7wBB
+
+var ConversionTargetFormatDetails = &sNxv9
+var ConversionTargetFormatDetails_x12 = &s7ZzK
+
+var _CreatedDate = &sc7AD
+
+var EdiConfiguration = &sHIfw
+var EdiConfiguration_capabilityDirection = &s8ENV
+var EdiConfiguration_type = &s4yct
+var EdiConfiguration_inputLocation = &sa3iB
+var EdiConfiguration_outputLocation = &sGH3x
+var EdiConfiguration_transformerId = &sQi4l
+
+var EdiType = &sqEgk
+var EdiType_x12Details = &sw12r
+
+var _ElementId = &srmyG
+
+var _ElementPosition = &s8BlL
+
+var ElementRequirement = &supE8
+var ElementRequirement_OPTIONAL = &sRd56
+var ElementRequirement_MANDATORY = &sDex8
+
+var _Email = &sBLO0
+
+var _ErrorMessage = &suPT3
+
+var FileFormat = &sLZtt
+var FileFormat_XML = &sBBPF
+var FileFormat_JSON = &sBqku
+var FileFormat_NOT_USED = &ssvc5
+
+var _FileLocation = &snJjS
+
+var FormatOptions = &s2SCr
+var FormatOptions_x12 = &sCryP
+
+var FromFormat = &sN5dX
+var FromFormat_X12 = &sqa5V
+
+var _GenerateMappingInputFileContent = &sITrG
+
+var _GenerateMappingOutputFileContent = &sswtw
+
+var InboundEdiOptions = &swg2e
+var InboundEdiOptions_x12 = &ss11I
+
+var InputConversion = &smc7e
+var InputConversion_fromFormat = &s4KRc
+var InputConversion_formatOptions = &sGI6E
+var InputConversion_advancedOptions = &sKo9N
+
+var InputFileSource = &stKpG
+var InputFileSource_fileContent = &szV1c
+
+var _InstructionsDocuments = &s9Dlg
+var _InstructionsDocuments_member = &sK3QE
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _KeyList = &s7tu7
+var _KeyList_member = &sjgF5
+
+var _LineLength = &sb3Gi
+
+var LineTerminator = &sXStc
+var LineTerminator_CRLF = &sZbl4
+var LineTerminator_LF = &s5HrR
+var LineTerminator_CR = &saHWF
+
+var Logging = &s2R4D
+var Logging_ENABLED = &sbumd
+var Logging_DISABLED = &sWuMV
+
+var _LogGroupName = &sVpG3
+
+var Mapping = &sY2JM
+var Mapping_templateLanguage = &sPnxv
+var Mapping_template = &sTLht
+
+var _MappingTemplate = &strNE
+
+var MappingTemplateLanguage = &sD6N4
+var MappingTemplateLanguage_XSLT = &suZV9
+var MappingTemplateLanguage_JSONATA = &sARbi
+
+var MappingType = &sBU5k
+var MappingType_JSONATA = &suh2X
+var MappingType_XSLT = &srMCm
+
+var _MaxResults = &sXYwW
+
+var _ModifiedDate = &suj1R
+
+var OutboundEdiOptions = &sj2jl
+var OutboundEdiOptions_x12 = &sZmHX
+
+var OutputConversion = &sveTz
+var OutputConversion_toFormat = &sRoKj
+var OutputConversion_formatOptions = &sNsfZ
+var OutputConversion_advancedOptions = &sj73S
+
+var OutputSampleFileSource = &sXTx2
+var OutputSampleFileSource_fileLocation = &sqgFd
+
+var _PageToken = &sYH1Y
+
+var _ParsedSplitFileContentsList = &sZvfN
+var _ParsedSplitFileContentsList_member = &snvHt
+
+var _PartnerName = &sUxCK
+
+var _PartnershipCapabilities = &sV9o6
+var _PartnershipCapabilities_member = &sttCY
+
+var _PartnershipId = &sNEFi
+
+var _PartnershipList = &seuv1
+var _PartnershipList_member = &s6c0n
+
+var PartnershipSummary = &svlRF
+var PartnershipSummary_profileId = &sUTbL
+var PartnershipSummary_partnershipId = &s57NM
+var PartnershipSummary_name = &sB3vr
+var PartnershipSummary_capabilities = &sIMWi
+var PartnershipSummary_capabilityOptions = &sstXN
+var PartnershipSummary_tradingPartnerId = &sIOBq
+var PartnershipSummary_createdAt = &so7w8
+var PartnershipSummary_modifiedAt = &sbqJe
+
+var _Phone = &sqayO
+
+var _ProfileId = &sR666
+
+var _ProfileList = &s2a3j
+var _ProfileList_member = &sDWhv
+
+var _ProfileName = &sqlIA
+
+var ProfileSummary = &slLEG
+var ProfileSummary_profileId = &s1Sjj
+var ProfileSummary_name = &sv0ck
+var ProfileSummary_businessName = &s7722
+var ProfileSummary_logging = &s99LD
+var ProfileSummary_logGroupName = &s7F71
+var ProfileSummary_createdAt = &sQvPO
+var ProfileSummary_modifiedAt = &sBu2E
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_bucketName = &sl9Vm
+var S3Location_key = &sjvSC
+
+var _S3LocationList = &semCp
+var _S3LocationList_member = &sgLoH
+
+var SampleDocumentKeys = &sVl2e
+var SampleDocumentKeys_input = &smMoK
+var SampleDocumentKeys_output = &sq4lN
+
+var SampleDocuments = &sIlWw
+var SampleDocuments_bucketName = &shTja
+var SampleDocuments_keys = &sUBZN
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _StartingFunctionalGroupControlNumber = &spIJS
+
+var _StartingInterchangeControlNumber = &s6KFg
+
+var _StartingTransactionSetControlNumber = &sNMRK
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TemplateDetails = &su4J1
+var TemplateDetails_x12 = &sXzyU
+
+var _TestMappingInputFileContent = &sbrwC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var ToFormat = &s9ink
+var ToFormat_X12 = &sw3Nj
+
+var _TradingPartnerId = &sT7b8
+
+var _TransformerId = &s0l2T
+
+var _TransformerJobId = &sWxMD
+
+var TransformerJobStatus = &sRMCK
+var TransformerJobStatus_RUNNING = &sTwKH
+var TransformerJobStatus_SUCCEEDED = &sdYQP
+var TransformerJobStatus_FAILED = &s7yXh
+
+var _TransformerList = &szK6k
+var _TransformerList_member = &s621D
+
+var _TransformerName = &slb8m
+
+var TransformerStatus = &sfHqz
+var TransformerStatus_ACTIVE = &sQN06
+var TransformerStatus_INACTIVE = &s6WWz
+
+var TransformerSummary = &sCQKp
+var TransformerSummary_transformerId = &sNaGD
+var TransformerSummary_name = &sud90
+var TransformerSummary_status = &sVhEZ
+var TransformerSummary_createdAt = &sjXOM
+var TransformerSummary_modifiedAt = &smLZU
+var TransformerSummary_fileFormat = &sXkfw
+var TransformerSummary_mappingTemplate = &sJ4oG
+var TransformerSummary_ediType = &sN71R
+var TransformerSummary_sampleDocument = &sg0Gr
+var TransformerSummary_inputConversion = &sZQLm
+var TransformerSummary_mapping = &s3FtD
+var TransformerSummary_outputConversion = &sS7VV
+var TransformerSummary_sampleDocuments = &seLds
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _ValidationMessages = &sjhtz
+var _ValidationMessages_member = &spyfW
+
+var WrapFormat = &sV6j5
+var WrapFormat_SEGMENT = &sBSmP
+var WrapFormat_ONE_LINE = &spJik
+var WrapFormat_LINE_LENGTH = &sa0T2
+
+var WrapOptions = &sGLfI
+var WrapOptions_wrapBy = &sFSe3
+var WrapOptions_lineTerminator = &sBurG
+var WrapOptions_lineLength = &s3G8t
+
+var X12AcknowledgmentOptions = &sdgmK
+var X12AcknowledgmentOptions_functionalAcknowledgment = &smN92
+var X12AcknowledgmentOptions_technicalAcknowledgment = &svkB4
+
+var _X12AcknowledgmentRequestedCode = &s06pJ
+
+var X12AdvancedOptions = &sjuoB
+var X12AdvancedOptions_splitOptions = &sG48O
+var X12AdvancedOptions_validationOptions = &sgAy4
+
+var _X12ApplicationReceiverCode = &sRF5d
+
+var _X12ApplicationSenderCode = &sbdSh
+
+var X12CodeListValidationRule = &s3QrC
+var X12CodeListValidationRule_elementId = &sP4vM
+var X12CodeListValidationRule_codesToAdd = &sdh4j
+var X12CodeListValidationRule_codesToRemove = &sHRED
+
+var _X12ComponentSeparator = &shaZO
+
+var X12ControlNumbers = &sB42r
+var X12ControlNumbers_startingInterchangeControlNumber = &stKYF
+var X12ControlNumbers_startingFunctionalGroupControlNumber = &sHuky
+var X12ControlNumbers_startingTransactionSetControlNumber = &svFpq
+
+var _X12DataElementSeparator = &swodg
+
+var X12Delimiters = &sCYsh
+var X12Delimiters_componentSeparator = &si3aK
+var X12Delimiters_dataElementSeparator = &s7kbl
+var X12Delimiters_segmentTerminator = &sLvg2
+
+var X12Details = &stt1U
+var X12Details_transactionSet = &sTPgR
+var X12Details_version = &siGyD
+
+var X12ElementLengthValidationRule = &sqcUS
+var X12ElementLengthValidationRule_elementId = &sSuQR
+var X12ElementLengthValidationRule_maxLength = &sYCjL
+var X12ElementLengthValidationRule_minLength = &siVwn
+
+var X12ElementRequirementValidationRule = &s1feC
+var X12ElementRequirementValidationRule_elementPosition = &s0brH
+var X12ElementRequirementValidationRule_requirement = &sUEmQ
+
+var X12Envelope = &sJa7V
+var X12Envelope_common = &slbIs
+var X12Envelope_wrapOptions = &sZpPY
+
+var X12FunctionalAcknowledgment = &sSwtQ
+var X12FunctionalAcknowledgment_DO_NOT_GENERATE = &seq6f
+var X12FunctionalAcknowledgment_GENERATE_ALL_SEGMENTS = &si10X
+var X12FunctionalAcknowledgment_GENERATE_WITHOUT_TRANSACTION_SET_RESPONSE_LOOP = &seUbZ
+
+var X12FunctionalGroupHeaders = &sxhNa
+var X12FunctionalGroupHeaders_applicationSenderCode = &sx0X6
+var X12FunctionalGroupHeaders_applicationReceiverCode = &sVtAX
+var X12FunctionalGroupHeaders_responsibleAgencyCode = &skfDe
+
+var X12GS05TimeFormat = &sztK6
+var X12GS05TimeFormat_HHMM = &sAoMg
+var X12GS05TimeFormat_HHMMSS = &sjZj4
+var X12GS05TimeFormat_HHMMSSDD = &soDqC
+
+var _X12IdQualifier = &sU4YB
+
+var X12InboundEdiOptions = &sETon
+var X12InboundEdiOptions_acknowledgmentOptions = &sIRqh
+
+var X12InterchangeControlHeaders = &sR2BH
+var X12InterchangeControlHeaders_senderIdQualifier = &sITSd
+var X12InterchangeControlHeaders_senderId = &sfwsJ
+var X12InterchangeControlHeaders_receiverIdQualifier = &sfalt
+var X12InterchangeControlHeaders_receiverId = &sgoKx
+var X12InterchangeControlHeaders_repetitionSeparator = &sA6qS
+var X12InterchangeControlHeaders_acknowledgmentRequestedCode = &sCmOo
+var X12InterchangeControlHeaders_usageIndicatorCode = &saTUA
+
+var X12OutboundEdiHeaders = &sTL7u
+var X12OutboundEdiHeaders_interchangeControlHeaders = &sj40x
+var X12OutboundEdiHeaders_functionalGroupHeaders = &sN9am
+var X12OutboundEdiHeaders_delimiters = &sYc99
+var X12OutboundEdiHeaders_validateEdi = &sRYdi
+var X12OutboundEdiHeaders_controlNumbers = &sRN1n
+var X12OutboundEdiHeaders_gs05TimeFormat = &s1Euc
+
+var _X12ReceiverId = &sR6vU
+
+var _X12RepetitionSeparator = &sOiXe
+
+var _X12ResponsibleAgencyCode = &skcoR
+
+var _X12SegmentTerminator = &smL37
+
+var _X12SenderId = &sHj0M
+
+var X12SplitBy = &sco1c
+var X12SplitBy_NONE = &sB9Yi
+var X12SplitBy_TRANSACTION = &sr6uY
+
+var X12SplitOptions = &svn8L
+var X12SplitOptions_splitBy = &sOHTu
+
+var X12TechnicalAcknowledgment = &s261y
+var X12TechnicalAcknowledgment_DO_NOT_GENERATE = &sCCu2
+var X12TechnicalAcknowledgment_GENERATE_ALL_SEGMENTS = &sjcKj
+
+var X12TransactionSet = &sfFCp
+var X12TransactionSet_X12_100 = &sOU3Z
+var X12TransactionSet_X12_101 = &sU9Ra
+var X12TransactionSet_X12_102 = &s1TNE
+var X12TransactionSet_X12_103 = &sFVih
+var X12TransactionSet_X12_104 = &sYBN4
+var X12TransactionSet_X12_105 = &siro4
+var X12TransactionSet_X12_106 = &s58DS
+var X12TransactionSet_X12_107 = &sJTZe
+var X12TransactionSet_X12_108 = &stvUU
+var X12TransactionSet_X12_109 = &sfXSf
+var X12TransactionSet_X12_110 = &slNGB
+var X12TransactionSet_X12_111 = &smOJq
+var X12TransactionSet_X12_112 = &snsut
+var X12TransactionSet_X12_113 = &seBN1
+var X12TransactionSet_X12_120 = &sE3I1
+var X12TransactionSet_X12_121 = &sXhlw
+var X12TransactionSet_X12_124 = &sJZhA
+var X12TransactionSet_X12_125 = &sTz5A
+var X12TransactionSet_X12_126 = &s8CEu
+var X12TransactionSet_X12_127 = &sACYq
+var X12TransactionSet_X12_128 = &s3owr
+var X12TransactionSet_X12_129 = &svuJP
+var X12TransactionSet_X12_130 = &sqZZV
+var X12TransactionSet_X12_131 = &s7706
+var X12TransactionSet_X12_132 = &siZRO
+var X12TransactionSet_X12_133 = &s96Nl
+var X12TransactionSet_X12_135 = &sRh3o
+var X12TransactionSet_X12_138 = &sxKo5
+var X12TransactionSet_X12_139 = &sLT5C
+var X12TransactionSet_X12_140 = &s0oJA
+var X12TransactionSet_X12_141 = &sI4FJ
+var X12TransactionSet_X12_142 = &szLGm
+var X12TransactionSet_X12_143 = &svtxI
+var X12TransactionSet_X12_144 = &syTvn
+var X12TransactionSet_X12_146 = &sRCYV
+var X12TransactionSet_X12_147 = &sRu4V
+var X12TransactionSet_X12_148 = &sx9DL
+var X12TransactionSet_X12_149 = &sR7CG
+var X12TransactionSet_X12_150 = &sHRqH
+var X12TransactionSet_X12_151 = &sq7CJ
+var X12TransactionSet_X12_152 = &s5qeP
+var X12TransactionSet_X12_153 = &s8lKO
+var X12TransactionSet_X12_154 = &sqqoa
+var X12TransactionSet_X12_155 = &s9vg7
+var X12TransactionSet_X12_157 = &sk8Yc
+var X12TransactionSet_X12_158 = &sYaOg
+var X12TransactionSet_X12_159 = &sonep
+var X12TransactionSet_X12_160 = &suXGm
+var X12TransactionSet_X12_161 = &sQ85e
+var X12TransactionSet_X12_163 = &s6pZ8
+var X12TransactionSet_X12_170 = &s3hVr
+var X12TransactionSet_X12_175 = &sRABA
+var X12TransactionSet_X12_176 = &sAS1T
+var X12TransactionSet_X12_179 = &sHLId
+var X12TransactionSet_X12_180 = &scG7i
+var X12TransactionSet_X12_185 = &srAaG
+var X12TransactionSet_X12_186 = &skP0f
+var X12TransactionSet_X12_187 = &sFjgh
+var X12TransactionSet_X12_188 = &sFNy3
+var X12TransactionSet_X12_189 = &sgBqI
+var X12TransactionSet_X12_190 = &sswiC
+var X12TransactionSet_X12_191 = &s8H2X
+var X12TransactionSet_X12_194 = &s5h5O
+var X12TransactionSet_X12_195 = &sydTc
+var X12TransactionSet_X12_196 = &sFRYv
+var X12TransactionSet_X12_197 = &sGmwT
+var X12TransactionSet_X12_198 = &saqFn
+var X12TransactionSet_X12_199 = &s23lQ
+var X12TransactionSet_X12_200 = &sSTzD
+var X12TransactionSet_X12_201 = &sbkaf
+var X12TransactionSet_X12_202 = &sq7E2
+var X12TransactionSet_X12_203 = &s19AZ
+var X12TransactionSet_X12_204 = &s09Hg
+var X12TransactionSet_X12_205 = &s83vy
+var X12TransactionSet_X12_206 = &sTuoy
+var X12TransactionSet_X12_210 = &sSwth
+var X12TransactionSet_X12_211 = &sUnu1
+var X12TransactionSet_X12_212 = &slAj0
+var X12TransactionSet_X12_213 = &sSaFm
+var X12TransactionSet_X12_214 = &sBca9
+var X12TransactionSet_X12_215 = &sknA1
+var X12TransactionSet_X12_216 = &sYc5C
+var X12TransactionSet_X12_217 = &s8hBx
+var X12TransactionSet_X12_218 = &sYRqy
+var X12TransactionSet_X12_219 = &s0zT1
+var X12TransactionSet_X12_220 = &sDZ3U
+var X12TransactionSet_X12_222 = &socCa
+var X12TransactionSet_X12_223 = &sZnnA
+var X12TransactionSet_X12_224 = &smTNA
+var X12TransactionSet_X12_225 = &svXqJ
+var X12TransactionSet_X12_227 = &sc6th
+var X12TransactionSet_X12_228 = &s06oA
+var X12TransactionSet_X12_240 = &sG5P7
+var X12TransactionSet_X12_242 = &syEQH
+var X12TransactionSet_X12_244 = &sYdQ6
+var X12TransactionSet_X12_245 = &sgnU3
+var X12TransactionSet_X12_248 = &sDZfw
+var X12TransactionSet_X12_249 = &sJWly
+var X12TransactionSet_X12_250 = &siQAq
+var X12TransactionSet_X12_251 = &sYKZS
+var X12TransactionSet_X12_252 = &sm8xd
+var X12TransactionSet_X12_255 = &sOH9x
+var X12TransactionSet_X12_256 = &syBoG
+var X12TransactionSet_X12_259 = &sYLyb
+var X12TransactionSet_X12_260 = &sXmgW
+var X12TransactionSet_X12_261 = &sZBjx
+var X12TransactionSet_X12_262 = &sW2Lo
+var X12TransactionSet_X12_263 = &sfv1J
+var X12TransactionSet_X12_264 = &su2Ah
+var X12TransactionSet_X12_265 = &srSqy
+var X12TransactionSet_X12_266 = &sQyrp
+var X12TransactionSet_X12_267 = &sKkMS
+var X12TransactionSet_X12_268 = &sTJwq
+var X12TransactionSet_X12_269 = &saTgW
+var X12TransactionSet_X12_270 = &s7Ewr
+var X12TransactionSet_X12_271 = &s2rJ4
+var X12TransactionSet_X12_272 = &st0XF
+var X12TransactionSet_X12_273 = &sfqyj
+var X12TransactionSet_X12_274 = &sSbvI
+var X12TransactionSet_X12_275 = &shYQ7
+var X12TransactionSet_X12_276 = &sXdf7
+var X12TransactionSet_X12_277 = &syNg4
+var X12TransactionSet_X12_278 = &sKSag
+var X12TransactionSet_X12_280 = &sPy9T
+var X12TransactionSet_X12_283 = &sU8aE
+var X12TransactionSet_X12_284 = &sIIa7
+var X12TransactionSet_X12_285 = &sdfyb
+var X12TransactionSet_X12_286 = &sz22i
+var X12TransactionSet_X12_288 = &sGwgq
+var X12TransactionSet_X12_290 = &sUJDn
+var X12TransactionSet_X12_300 = &sUjaK
+var X12TransactionSet_X12_301 = &sSRzS
+var X12TransactionSet_X12_303 = &sKJnI
+var X12TransactionSet_X12_304 = &s3epD
+var X12TransactionSet_X12_309 = &sORqH
+var X12TransactionSet_X12_310 = &sr40I
+var X12TransactionSet_X12_311 = &s5nMa
+var X12TransactionSet_X12_312 = &sv2HJ
+var X12TransactionSet_X12_313 = &sJl1c
+var X12TransactionSet_X12_315 = &sX0Zf
+var X12TransactionSet_X12_317 = &sKXOg
+var X12TransactionSet_X12_319 = &sEA20
+var X12TransactionSet_X12_322 = &szD9P
+var X12TransactionSet_X12_323 = &szWxv
+var X12TransactionSet_X12_324 = &scmE6
+var X12TransactionSet_X12_325 = &sTsr2
+var X12TransactionSet_X12_326 = &sPH3Q
+var X12TransactionSet_X12_350 = &sfN0U
+var X12TransactionSet_X12_352 = &sv7vr
+var X12TransactionSet_X12_353 = &sADUd
+var X12TransactionSet_X12_354 = &sfG8X
+var X12TransactionSet_X12_355 = &sdFIs
+var X12TransactionSet_X12_356 = &s2jG2
+var X12TransactionSet_X12_357 = &sj8pE
+var X12TransactionSet_X12_358 = &snPGg
+var X12TransactionSet_X12_361 = &s4xQH
+var X12TransactionSet_X12_362 = &saLHd
+var X12TransactionSet_X12_404 = &sdRKD
+var X12TransactionSet_X12_410 = &sey3S
+var X12TransactionSet_X12_412 = &sRJyM
+var X12TransactionSet_X12_414 = &sMLVU
+var X12TransactionSet_X12_417 = &sJVVl
+var X12TransactionSet_X12_418 = &s4uVB
+var X12TransactionSet_X12_419 = &su15q
+var X12TransactionSet_X12_420 = &s0FPc
+var X12TransactionSet_X12_421 = &sOIbQ
+var X12TransactionSet_X12_422 = &sg4CU
+var X12TransactionSet_X12_423 = &s3oKM
+var X12TransactionSet_X12_424 = &s2681
+var X12TransactionSet_X12_425 = &swxu5
+var X12TransactionSet_X12_426 = &sLgUU
+var X12TransactionSet_X12_429 = &sl8rY
+var X12TransactionSet_X12_431 = &sUSsW
+var X12TransactionSet_X12_432 = &sbZJv
+var X12TransactionSet_X12_433 = &sFT4K
+var X12TransactionSet_X12_434 = &sae0f
+var X12TransactionSet_X12_435 = &sfTIY
+var X12TransactionSet_X12_436 = &sZ6i4
+var X12TransactionSet_X12_437 = &sX7Rj
+var X12TransactionSet_X12_440 = &s6svO
+var X12TransactionSet_X12_451 = &s8X3o
+var X12TransactionSet_X12_452 = &shVXG
+var X12TransactionSet_X12_453 = &svsdJ
+var X12TransactionSet_X12_455 = &sLqUC
+var X12TransactionSet_X12_456 = &sJyOm
+var X12TransactionSet_X12_460 = &s30oE
+var X12TransactionSet_X12_463 = &sgoYO
+var X12TransactionSet_X12_466 = &sIfFa
+var X12TransactionSet_X12_468 = &sRj97
+var X12TransactionSet_X12_470 = &sznsR
+var X12TransactionSet_X12_475 = &s93eK
+var X12TransactionSet_X12_485 = &s5IPn
+var X12TransactionSet_X12_486 = &s95tb
+var X12TransactionSet_X12_490 = &sxwEk
+var X12TransactionSet_X12_492 = &sMMCI
+var X12TransactionSet_X12_494 = &s9mi0
+var X12TransactionSet_X12_500 = &sv2TI
+var X12TransactionSet_X12_501 = &slwep
+var X12TransactionSet_X12_503 = &sp53W
+var X12TransactionSet_X12_504 = &s9YxW
+var X12TransactionSet_X12_511 = &sUuyz
+var X12TransactionSet_X12_517 = &sdaXq
+var X12TransactionSet_X12_521 = &szWUj
+var X12TransactionSet_X12_527 = &s25GL
+var X12TransactionSet_X12_536 = &sVuXG
+var X12TransactionSet_X12_540 = &soI6C
+var X12TransactionSet_X12_561 = &sWk8x
+var X12TransactionSet_X12_567 = &seDgA
+var X12TransactionSet_X12_568 = &saM62
+var X12TransactionSet_X12_601 = &s1j2H
+var X12TransactionSet_X12_602 = &sxms9
+var X12TransactionSet_X12_620 = &sMNxI
+var X12TransactionSet_X12_625 = &s3M9N
+var X12TransactionSet_X12_650 = &s7omh
+var X12TransactionSet_X12_715 = &selko
+var X12TransactionSet_X12_753 = &sHCKI
+var X12TransactionSet_X12_754 = &saJOp
+var X12TransactionSet_X12_805 = &sYs05
+var X12TransactionSet_X12_806 = &sc6Jq
+var X12TransactionSet_X12_810 = &sfSTh
+var X12TransactionSet_X12_811 = &sZ2US
+var X12TransactionSet_X12_812 = &sfDIO
+var X12TransactionSet_X12_813 = &sRynt
+var X12TransactionSet_X12_814 = &syrBP
+var X12TransactionSet_X12_815 = &sGALD
+var X12TransactionSet_X12_816 = &sRgMU
+var X12TransactionSet_X12_818 = &s3BzJ
+var X12TransactionSet_X12_819 = &sHWM3
+var X12TransactionSet_X12_820 = &soH4v
+var X12TransactionSet_X12_821 = &sLhZ5
+var X12TransactionSet_X12_822 = &sYVdn
+var X12TransactionSet_X12_823 = &ssGi5
+var X12TransactionSet_X12_824 = &sEVD6
+var X12TransactionSet_X12_826 = &srjcx
+var X12TransactionSet_X12_827 = &sq6Yf
+var X12TransactionSet_X12_828 = &seWkh
+var X12TransactionSet_X12_829 = &sKtLV
+var X12TransactionSet_X12_830 = &s57Ds
+var X12TransactionSet_X12_831 = &sCeB9
+var X12TransactionSet_X12_832 = &sb1G3
+var X12TransactionSet_X12_833 = &sfvu0
+var X12TransactionSet_X12_834 = &s2nfM
+var X12TransactionSet_X12_835 = &sFPmn
+var X12TransactionSet_X12_836 = &sr33g
+var X12TransactionSet_X12_837 = &sgffW
+var X12TransactionSet_X12_838 = &sgxEy
+var X12TransactionSet_X12_839 = &sE2lv
+var X12TransactionSet_X12_840 = &sBxSK
+var X12TransactionSet_X12_841 = &sjIRY
+var X12TransactionSet_X12_842 = &smTm0
+var X12TransactionSet_X12_843 = &sO1rN
+var X12TransactionSet_X12_844 = &scHHz
+var X12TransactionSet_X12_845 = &sYSBy
+var X12TransactionSet_X12_846 = &sm8a9
+var X12TransactionSet_X12_847 = &sonAc
+var X12TransactionSet_X12_848 = &suamU
+var X12TransactionSet_X12_849 = &sm0lG
+var X12TransactionSet_X12_850 = &s6XVK
+var X12TransactionSet_X12_851 = &s3M2n
+var X12TransactionSet_X12_852 = &sUwFS
+var X12TransactionSet_X12_853 = &sZT0u
+var X12TransactionSet_X12_854 = &sLhbw
+var X12TransactionSet_X12_855 = &sMHTV
+var X12TransactionSet_X12_856 = &s3uil
+var X12TransactionSet_X12_857 = &sj9o7
+var X12TransactionSet_X12_858 = &s3xlA
+var X12TransactionSet_X12_859 = &syXxG
+var X12TransactionSet_X12_860 = &sSRkQ
+var X12TransactionSet_X12_861 = &sEVHb
+var X12TransactionSet_X12_862 = &srbTf
+var X12TransactionSet_X12_863 = &s8HAb
+var X12TransactionSet_X12_864 = &siBqn
+var X12TransactionSet_X12_865 = &sEnyB
+var X12TransactionSet_X12_866 = &str6n
+var X12TransactionSet_X12_867 = &sSX6a
+var X12TransactionSet_X12_868 = &scIb7
+var X12TransactionSet_X12_869 = &sDgg0
+var X12TransactionSet_X12_870 = &sTmro
+var X12TransactionSet_X12_871 = &sRWaP
+var X12TransactionSet_X12_872 = &stZJF
+var X12TransactionSet_X12_873 = &ssPfw
+var X12TransactionSet_X12_874 = &smCps
+var X12TransactionSet_X12_875 = &s0T0e
+var X12TransactionSet_X12_876 = &seQQl
+var X12TransactionSet_X12_877 = &sqI6f
+var X12TransactionSet_X12_878 = &sadDr
+var X12TransactionSet_X12_879 = &sDMbe
+var X12TransactionSet_X12_880 = &sokCf
+var X12TransactionSet_X12_881 = &sqcid
+var X12TransactionSet_X12_882 = &sUUah
+var X12TransactionSet_X12_883 = &sorM3
+var X12TransactionSet_X12_884 = &sfvHN
+var X12TransactionSet_X12_885 = &sIGgx
+var X12TransactionSet_X12_886 = &stl0j
+var X12TransactionSet_X12_887 = &sloo7
+var X12TransactionSet_X12_888 = &s4YAB
+var X12TransactionSet_X12_889 = &strVv
+var X12TransactionSet_X12_891 = &sUpeG
+var X12TransactionSet_X12_893 = &sTwhu
+var X12TransactionSet_X12_894 = &s87U6
+var X12TransactionSet_X12_895 = &sLls8
+var X12TransactionSet_X12_896 = &sLqw3
+var X12TransactionSet_X12_920 = &sFuFC
+var X12TransactionSet_X12_924 = &soBrN
+var X12TransactionSet_X12_925 = &sAG2v
+var X12TransactionSet_X12_926 = &s48AF
+var X12TransactionSet_X12_928 = &sQUou
+var X12TransactionSet_X12_940 = &sJS9m
+var X12TransactionSet_X12_943 = &svrfk
+var X12TransactionSet_X12_944 = &scXQm
+var X12TransactionSet_X12_945 = &sh3cu
+var X12TransactionSet_X12_947 = &szdQz
+var X12TransactionSet_X12_980 = &sgp9j
+var X12TransactionSet_X12_990 = &sMl24
+var X12TransactionSet_X12_993 = &sRFVx
+var X12TransactionSet_X12_996 = &shLTh
+var X12TransactionSet_X12_997 = &sUKf0
+var X12TransactionSet_X12_998 = &seosP
+var X12TransactionSet_X12_999 = &sjrJs
+var X12TransactionSet_X12_270_X279 = &sFL2h
+var X12TransactionSet_X12_271_X279 = &s2tcs
+var X12TransactionSet_X12_275_X210 = &sFiXT
+var X12TransactionSet_X12_275_X211 = &swPQf
+var X12TransactionSet_X12_276_X212 = &sIa4o
+var X12TransactionSet_X12_277_X212 = &sWy6S
+var X12TransactionSet_X12_277_X214 = &sqWNr
+var X12TransactionSet_X12_277_X364 = &st8lj
+var X12TransactionSet_X12_278_X217 = &s4EwJ
+var X12TransactionSet_X12_820_X218 = &si1dl
+var X12TransactionSet_X12_820_X306 = &sbRri
+var X12TransactionSet_X12_824_X186 = &sYmLd
+var X12TransactionSet_X12_834_X220 = &skf9A
+var X12TransactionSet_X12_834_X307 = &sxIdS
+var X12TransactionSet_X12_834_X318 = &sc1Pd
+var X12TransactionSet_X12_835_X221 = &sww0X
+var X12TransactionSet_X12_837_X222 = &spJ79
+var X12TransactionSet_X12_837_X223 = &sdTRy
+var X12TransactionSet_X12_837_X224 = &sl09E
+var X12TransactionSet_X12_837_X291 = &szugc
+var X12TransactionSet_X12_837_X292 = &soT8X
+var X12TransactionSet_X12_837_X298 = &ssM1P
+var X12TransactionSet_X12_999_X231 = &s3BRG
+
+var _X12UsageIndicatorCode = &sU4eG
+
+var _X12ValidateEdi = &syei0
+
+var X12ValidationOptions = &s2jdV
+var X12ValidationOptions_validationRules = &sJvD3
+
+var X12ValidationRule = &suryj
+var X12ValidationRule_codeListValidationRule = &sEKFg
+var X12ValidationRule_elementLengthValidationRule = &s1VNC
+var X12ValidationRule_elementRequirementValidationRule = &sk0Gh
+
+var _X12ValidationRules = &sC1jQ
+var _X12ValidationRules_member = &sWOQz
+
+var X12Version = &sAMnA
+var X12Version_VERSION_4010 = &sgyaG
+var X12Version_VERSION_4030 = &sSizL
+var X12Version_VERSION_4050 = &swyF9
+var X12Version_VERSION_4060 = &sdm7Z
+var X12Version_VERSION_5010 = &s9BPD
+var X12Version_VERSION_5010_HIPAA = &seVmD
+
+var CreateCapabilityRequest = &s0R9k
+var CreateCapabilityRequest_name = &s2wKc
+var CreateCapabilityRequest_type = &sfk4p
+var CreateCapabilityRequest_configuration = &sEOHm
+var CreateCapabilityRequest_instructionsDocuments = &spvej
+var CreateCapabilityRequest_clientToken = &s8vX6
+var CreateCapabilityRequest_tags = &sjiZq
+
+var CreateCapabilityResponse = &szjJt
+var CreateCapabilityResponse_capabilityId = &sLHJZ
+var CreateCapabilityResponse_capabilityArn = &sue2d
+var CreateCapabilityResponse_name = &sctr0
+var CreateCapabilityResponse_type = &sSDGw
+var CreateCapabilityResponse_configuration = &swNDP
+var CreateCapabilityResponse_instructionsDocuments = &sbCXA
+var CreateCapabilityResponse_createdAt = &sADwu
+
+var CreatePartnershipRequest = &sCwVR
+var CreatePartnershipRequest_profileId = &s5SBd
+var CreatePartnershipRequest_name = &sPXmE
+var CreatePartnershipRequest_email = &sqoga
+var CreatePartnershipRequest_phone = &sIARU
+var CreatePartnershipRequest_capabilities = &sIsMj
+var CreatePartnershipRequest_capabilityOptions = &s6snP
+var CreatePartnershipRequest_clientToken = &sBErd
+var CreatePartnershipRequest_tags = &sxinz
+
+var CreatePartnershipResponse = &sVTpN
+var CreatePartnershipResponse_profileId = &svxwp
+var CreatePartnershipResponse_partnershipId = &sokOD
+var CreatePartnershipResponse_partnershipArn = &sb8R8
+var CreatePartnershipResponse_name = &s7eQy
+var CreatePartnershipResponse_email = &sStpP
+var CreatePartnershipResponse_phone = &s0lDm
+var CreatePartnershipResponse_capabilities = &stj1K
+var CreatePartnershipResponse_capabilityOptions = &sNDZ8
+var CreatePartnershipResponse_tradingPartnerId = &s5MnN
+var CreatePartnershipResponse_createdAt = &srQv7
+
+var CreateProfileRequest = &sNDyq
+var CreateProfileRequest_name = &s1FBk
+var CreateProfileRequest_email = &sWEQW
+var CreateProfileRequest_phone = &sr8US
+var CreateProfileRequest_businessName = &sifna
+var CreateProfileRequest_logging = &sIZPA
+var CreateProfileRequest_clientToken = &s7TCe
+var CreateProfileRequest_tags = &sNhEY
+
+var CreateProfileResponse = &sccHd
+var CreateProfileResponse_profileId = &stYNv
+var CreateProfileResponse_profileArn = &sPh5P
+var CreateProfileResponse_name = &sPwtz
+var CreateProfileResponse_businessName = &shbkb
+var CreateProfileResponse_phone = &sd6cC
+var CreateProfileResponse_email = &sZLuw
+var CreateProfileResponse_logging = &srwja
+var CreateProfileResponse_logGroupName = &s9PwB
+var CreateProfileResponse_createdAt = &stMYA
+
+var CreateStarterMappingTemplateRequest = &sWmvh
+var CreateStarterMappingTemplateRequest_outputSampleLocation = &szdah
+var CreateStarterMappingTemplateRequest_mappingType = &sCiBT
+var CreateStarterMappingTemplateRequest_templateDetails = &sxpcX
+
+var CreateStarterMappingTemplateResponse = &s5WR1
+var CreateStarterMappingTemplateResponse_mappingTemplate = &skZOX
+
+var CreateTransformerRequest = &sxzWb
+var CreateTransformerRequest_name = &skOn1
+var CreateTransformerRequest_clientToken = &s54Ek
+var CreateTransformerRequest_tags = &sOMbV
+var CreateTransformerRequest_fileFormat = &sfcak
+var CreateTransformerRequest_mappingTemplate = &skMvN
+var CreateTransformerRequest_ediType = &six66
+var CreateTransformerRequest_sampleDocument = &s59SA
+var CreateTransformerRequest_inputConversion = &sEO3E
+var CreateTransformerRequest_mapping = &slqfx
+var CreateTransformerRequest_outputConversion = &sh1s6
+var CreateTransformerRequest_sampleDocuments = &sXrFu
+
+var CreateTransformerResponse = &sQkld
+var CreateTransformerResponse_transformerId = &s07ck
+var CreateTransformerResponse_transformerArn = &sHyQP
+var CreateTransformerResponse_name = &sijrV
+var CreateTransformerResponse_status = &s6N8a
+var CreateTransformerResponse_createdAt = &snNiD
+var CreateTransformerResponse_fileFormat = &szcRf
+var CreateTransformerResponse_mappingTemplate = &sV4Jf
+var CreateTransformerResponse_ediType = &sXTEN
+var CreateTransformerResponse_sampleDocument = &sxBd8
+var CreateTransformerResponse_inputConversion = &sg0TN
+var CreateTransformerResponse_mapping = &suweS
+var CreateTransformerResponse_outputConversion = &sFWXa
+var CreateTransformerResponse_sampleDocuments = &sMURf
+
+var DeleteCapabilityRequest = &siAzU
+var DeleteCapabilityRequest_capabilityId = &sP1UP
+
+var DeletePartnershipRequest = &siRu1
+var DeletePartnershipRequest_partnershipId = &sntKN
+
+var DeleteProfileRequest = &sADPp
+var DeleteProfileRequest_profileId = &sF5aQ
+
+var DeleteTransformerRequest = &sNDKh
+var DeleteTransformerRequest_transformerId = &sdDSN
+
+var GenerateMappingRequest = &sA2PT
+var GenerateMappingRequest_inputFileContent = &snDhQ
+var GenerateMappingRequest_outputFileContent = &sidlY
+var GenerateMappingRequest_mappingType = &s1GFl
+
+var GenerateMappingResponse = &s1kAd
+var GenerateMappingResponse_mappingTemplate = &saW25
+var GenerateMappingResponse_mappingAccuracy = &sO6Lq
+
+var GetCapabilityRequest = &s8xw3
+var GetCapabilityRequest_capabilityId = &sJ3Ek
+
+var GetCapabilityResponse = &sTp83
+var GetCapabilityResponse_capabilityId = &swSFN
+var GetCapabilityResponse_capabilityArn = &s1E0U
+var GetCapabilityResponse_name = &sPVgt
+var GetCapabilityResponse_type = &soFDA
+var GetCapabilityResponse_configuration = &sZ5FG
+var GetCapabilityResponse_instructionsDocuments = &sgcGT
+var GetCapabilityResponse_createdAt = &s2kr1
+var GetCapabilityResponse_modifiedAt = &sgYDm
+
+var GetPartnershipRequest = &sI4h3
+var GetPartnershipRequest_partnershipId = &speyK
+
+var GetPartnershipResponse = &sXYrk
+var GetPartnershipResponse_profileId = &ss5GQ
+var GetPartnershipResponse_partnershipId = &sszNa
+var GetPartnershipResponse_partnershipArn = &sErLH
+var GetPartnershipResponse_name = &s1aht
+var GetPartnershipResponse_email = &sDdA1
+var GetPartnershipResponse_phone = &sUrpR
+var GetPartnershipResponse_capabilities = &sKPVq
+var GetPartnershipResponse_capabilityOptions = &sAMNE
+var GetPartnershipResponse_tradingPartnerId = &skFoo
+var GetPartnershipResponse_createdAt = &s9Ga2
+var GetPartnershipResponse_modifiedAt = &s4P47
+
+var GetProfileRequest = &s4heX
+var GetProfileRequest_profileId = &sYSVW
+
+var GetProfileResponse = &spkye
+var GetProfileResponse_profileId = &s2L3t
+var GetProfileResponse_profileArn = &syP9A
+var GetProfileResponse_name = &scjii
+var GetProfileResponse_email = &sSBbF
+var GetProfileResponse_phone = &srOVI
+var GetProfileResponse_businessName = &sGSm1
+var GetProfileResponse_logging = &s17tk
+var GetProfileResponse_logGroupName = &sXa7m
+var GetProfileResponse_createdAt = &sKKWn
+var GetProfileResponse_modifiedAt = &siZ1v
+
+var GetTransformerRequest = &sUeCW
+var GetTransformerRequest_transformerId = &sKwv1
+
+var GetTransformerJobRequest = &sKM5d
+var GetTransformerJobRequest_transformerJobId = &s2uUE
+var GetTransformerJobRequest_transformerId = &st2es
+
+var GetTransformerJobResponse = &s9nho
+var GetTransformerJobResponse_status = &syuCV
+var GetTransformerJobResponse_outputFiles = &sW915
+var GetTransformerJobResponse_message = &sja2D
+
+var GetTransformerResponse = &sNXkz
+var GetTransformerResponse_transformerId = &sXLzp
+var GetTransformerResponse_transformerArn = &sN0a9
+var GetTransformerResponse_name = &sXgME
+var GetTransformerResponse_status = &sNQzn
+var GetTransformerResponse_createdAt = &sJ827
+var GetTransformerResponse_modifiedAt = &sxfSl
+var GetTransformerResponse_fileFormat = &sLtWn
+var GetTransformerResponse_mappingTemplate = &sOwdB
+var GetTransformerResponse_ediType = &s90o4
+var GetTransformerResponse_sampleDocument = &snxuH
+var GetTransformerResponse_inputConversion = &srF7P
+var GetTransformerResponse_mapping = &skcgZ
+var GetTransformerResponse_outputConversion = &si7KS
+var GetTransformerResponse_sampleDocuments = &sVy74
+
+var ListCapabilitiesRequest = &splp6
+var ListCapabilitiesRequest_nextToken = &s1lvg
+var ListCapabilitiesRequest_maxResults = &sGDjT
+
+var ListCapabilitiesResponse = &sLHpz
+var ListCapabilitiesResponse_capabilities = &snIM4
+var ListCapabilitiesResponse_nextToken = &sDnx8
+
+var ListPartnershipsRequest = &sp0qg
+var ListPartnershipsRequest_profileId = &s3KbT
+var ListPartnershipsRequest_nextToken = &sF6Fl
+var ListPartnershipsRequest_maxResults = &sSfmL
+
+var ListPartnershipsResponse = &sJZJH
+var ListPartnershipsResponse_partnerships = &sjDQk
+var ListPartnershipsResponse_nextToken = &sdfQS
+
+var ListProfilesRequest = &sXaun
+var ListProfilesRequest_nextToken = &siqHn
+var ListProfilesRequest_maxResults = &s5YDv
+
+var ListProfilesResponse = &s3YKp
+var ListProfilesResponse_profiles = &sOUZE
+var ListProfilesResponse_nextToken = &sJv66
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTransformersRequest = &sPCdd
+var ListTransformersRequest_nextToken = &s5Uv5
+var ListTransformersRequest_maxResults = &s0hwG
+
+var ListTransformersResponse = &ss43o
+var ListTransformersResponse_transformers = &sf4Iu
+var ListTransformersResponse_nextToken = &skVQ0
+
+var StartTransformerJobRequest = &sopit
+var StartTransformerJobRequest_inputFile = &svKqX
+var StartTransformerJobRequest_outputLocation = &spll8
+var StartTransformerJobRequest_transformerId = &scW3B
+var StartTransformerJobRequest_clientToken = &sIdeb
+
+var StartTransformerJobResponse = &ssUA3
+var StartTransformerJobResponse_transformerJobId = &sLwzD
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TestConversionRequest = &s4WpP
+var TestConversionRequest_source = &sp0gN
+var TestConversionRequest_target = &s1kzS
+
+var TestConversionResponse = &sNBJo
+var TestConversionResponse_convertedFileContent = &sSyoH
+var TestConversionResponse_validationMessages = &sdVMB
+
+var TestMappingRequest = &slJmv
+var TestMappingRequest_inputFileContent = &sp6fj
+var TestMappingRequest_mappingTemplate = &sXgE2
+var TestMappingRequest_fileFormat = &sSaVB
+
+var TestMappingResponse = &sClrf
+var TestMappingResponse_mappedFileContent = &sAAts
+
+var TestParsingRequest = &s8fyL
+var TestParsingRequest_inputFile = &sSgIB
+var TestParsingRequest_fileFormat = &sXNjM
+var TestParsingRequest_ediType = &sKvao
+var TestParsingRequest_advancedOptions = &sXXZe
+
+var TestParsingResponse = &synJB
+var TestParsingResponse_parsedFileContent = &smHqO
+var TestParsingResponse_parsedSplitFileContents = &sfYQ8
+var TestParsingResponse_validationMessages = &sbgyl
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateCapabilityRequest = &s5uwf
+var UpdateCapabilityRequest_capabilityId = &saccF
+var UpdateCapabilityRequest_name = &sqVoE
+var UpdateCapabilityRequest_configuration = &s91Tm
+var UpdateCapabilityRequest_instructionsDocuments = &sk8rZ
+
+var UpdateCapabilityResponse = &siZDj
+var UpdateCapabilityResponse_capabilityId = &shasP
+var UpdateCapabilityResponse_capabilityArn = &snfD2
+var UpdateCapabilityResponse_name = &sLYZt
+var UpdateCapabilityResponse_type = &sV56i
+var UpdateCapabilityResponse_configuration = &sLjs3
+var UpdateCapabilityResponse_instructionsDocuments = &sHPk4
+var UpdateCapabilityResponse_createdAt = &sviCf
+var UpdateCapabilityResponse_modifiedAt = &swpBB
+
+var UpdatePartnershipRequest = &s2UDZ
+var UpdatePartnershipRequest_partnershipId = &s84MO
+var UpdatePartnershipRequest_name = &sKz5v
+var UpdatePartnershipRequest_capabilities = &sttjs
+var UpdatePartnershipRequest_capabilityOptions = &sr0ea
+
+var UpdatePartnershipResponse = &sPqEM
+var UpdatePartnershipResponse_profileId = &sF642
+var UpdatePartnershipResponse_partnershipId = &sYfzt
+var UpdatePartnershipResponse_partnershipArn = &s5Pbu
+var UpdatePartnershipResponse_name = &sKlEO
+var UpdatePartnershipResponse_email = &sjOZl
+var UpdatePartnershipResponse_phone = &s7jVT
+var UpdatePartnershipResponse_capabilities = &sPzic
+var UpdatePartnershipResponse_capabilityOptions = &swnZs
+var UpdatePartnershipResponse_tradingPartnerId = &s0JYE
+var UpdatePartnershipResponse_createdAt = &swkfY
+var UpdatePartnershipResponse_modifiedAt = &sKhiz
+
+var UpdateProfileRequest = &scXrn
+var UpdateProfileRequest_profileId = &sHxpo
+var UpdateProfileRequest_name = &s8KIc
+var UpdateProfileRequest_email = &s8uIJ
+var UpdateProfileRequest_phone = &sxeQd
+var UpdateProfileRequest_businessName = &sdF0o
+
+var UpdateProfileResponse = &seale
+var UpdateProfileResponse_profileId = &sWSvO
+var UpdateProfileResponse_profileArn = &sGb3e
+var UpdateProfileResponse_name = &sCbMN
+var UpdateProfileResponse_email = &s9eOU
+var UpdateProfileResponse_phone = &sfSzF
+var UpdateProfileResponse_businessName = &s3vMd
+var UpdateProfileResponse_logging = &sCkEA
+var UpdateProfileResponse_logGroupName = &sRjou
+var UpdateProfileResponse_createdAt = &sseAk
+var UpdateProfileResponse_modifiedAt = &swDwc
+
+var UpdateTransformerRequest = &s8Ngy
+var UpdateTransformerRequest_transformerId = &sreCx
+var UpdateTransformerRequest_name = &s53Nk
+var UpdateTransformerRequest_status = &sFT8U
+var UpdateTransformerRequest_fileFormat = &sEBvg
+var UpdateTransformerRequest_mappingTemplate = &s7XjM
+var UpdateTransformerRequest_ediType = &scybW
+var UpdateTransformerRequest_sampleDocument = &s2cGq
+var UpdateTransformerRequest_inputConversion = &sdz8C
+var UpdateTransformerRequest_mapping = &s35wY
+var UpdateTransformerRequest_outputConversion = &srWKF
+var UpdateTransformerRequest_sampleDocuments = &s7A4h
+
+var UpdateTransformerResponse = &sjw8y
+var UpdateTransformerResponse_transformerId = &sUiZ3
+var UpdateTransformerResponse_transformerArn = &sLIVf
+var UpdateTransformerResponse_name = &sKd4o
+var UpdateTransformerResponse_status = &sQ1Jx
+var UpdateTransformerResponse_createdAt = &sPTa6
+var UpdateTransformerResponse_modifiedAt = &sqWgY
+var UpdateTransformerResponse_fileFormat = &sBFpg
+var UpdateTransformerResponse_mappingTemplate = &sORgl
+var UpdateTransformerResponse_ediType = &s9vjN
+var UpdateTransformerResponse_sampleDocument = &sUUJq
+var UpdateTransformerResponse_inputConversion = &s75Mu
+var UpdateTransformerResponse_mapping = &shmnB
+var UpdateTransformerResponse_outputConversion = &sRK3q
+var UpdateTransformerResponse_sampleDocuments = &sEFUw
+
+var B2BI = &smithy.ServiceSchema{Schema: &s6iTi, Version: "2022-06-23"}

@@ -24,6 +24,10 @@ import (
 //   - MISCONFIGURATION : Amazon EKS identifies misconfiguration in your EKS Hybrid
 //     Nodes setup that could impair functionality of your cluster or workloads. These
 //     are called configuration insights.
+//
+//   - CA_ROTATION : Amazon EKS identifies issues that could impact your ability to
+//     complete a cluster certificate authority (CA) rotation. These are called CA
+//     rotation insights.
 func (c *Client) ListInsights(ctx context.Context, params *ListInsightsInput, optFns ...func(*Options)) (*ListInsightsOutput, error) {
 	if params == nil {
 		params = &ListInsightsInput{}
@@ -116,7 +120,9 @@ func (v *ListInsightsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListInsightsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeInsightSummaries(s, schemas.ListInsightsResponse_insights, v.Insights)
+	if v.Insights != nil {
+		serializeInsightSummaries(s, schemas.ListInsightsResponse_insights, v.Insights)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListInsightsResponse_nextToken, *v.NextToken)
 	}

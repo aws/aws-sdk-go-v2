@@ -4,5714 +4,5556 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchAssociateScramSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchAssociateScramSecret",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
-	Code: 200})
-
-var BatchDisassociateScramSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchDisassociateScramSecret",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
-	Code: 200})
-
-var CreateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/clusters/{ClusterArn}/channels",
-	Code: 200})
-
-var CreateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/clusters",
-	Code: 200})
-
-var CreateClusterV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateClusterV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v2/clusters",
-	Code: 200})
-
-var CreateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/configurations",
-	Code: 200})
-
-var CreateReplicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateReplicator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/replication/v1/replicators",
-	Code: 200})
-
-var CreateTopic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateTopic",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/clusters/{ClusterArn}/topics",
-	Code: 200})
-
-var CreateVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateVpcConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/vpc-connection",
-	Code: 200})
-
-var DeleteChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
-	Code: 200})
-
-var DeleteCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/clusters/{ClusterArn}",
-	Code: 200})
-
-var DeleteClusterPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteClusterPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/clusters/{ClusterArn}/policy",
-	Code: 200})
-
-var DeleteConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/configurations/{Arn}",
-	Code: 200})
-
-var DeleteReplicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteReplicator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/replication/v1/replicators/{ReplicatorArn}",
-	Code: 200})
-
-var DeleteTopic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteTopic",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
-	Code: 200})
-
-var DeleteVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteVpcConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/vpc-connection/{Arn}",
-	Code: 200})
-
-var DescribeChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
-	Code: 200})
-
-var DescribeCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}",
-	Code: 200})
-
-var DescribeClusterOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/operations/{ClusterOperationArn}",
-	Code: 200})
-
-var DescribeClusterOperationV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperationV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v2/operations/{ClusterOperationArn}",
-	Code: 200})
-
-var DescribeClusterV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v2/clusters/{ClusterArn}",
-	Code: 200})
-
-var DescribeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{Arn}",
-	Code: 200})
-
-var DescribeConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfigurationRevision",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{Arn}/revisions/{Revision}",
-	Code: 200})
-
-var DescribeReplicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeReplicator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/replication/v1/replicators/{ReplicatorArn}",
-	Code: 200})
-
-var DescribeTopic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopic",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
-	Code: 200})
-
-var DescribeTopicPartitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopicPartitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}/partitions",
-	Code: 200})
-
-var DescribeVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeVpcConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/vpc-connection/{Arn}",
-	Code: 200})
-
-var GetBootstrapBrokers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetBootstrapBrokers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/bootstrap-brokers",
-	Code: 200})
-
-var GetClusterPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetClusterPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/policy",
-	Code: 200})
-
-var GetCompatibleKafkaVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetCompatibleKafkaVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/compatible-kafka-versions",
-	Code: 200})
-
-var ListChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListChannels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/channels",
-	Code: 200})
-
-var ListClientVpcConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClientVpcConnections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/client-vpc-connections",
-	Code: 200})
-
-var ListClusterOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/operations",
-	Code: 200})
-
-var ListClusterOperationsV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperationsV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v2/clusters/{ClusterArn}/operations",
-	Code: 200})
-
-var ListClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusters",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters",
-	Code: 200})
-
-var ListClustersV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClustersV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v2/clusters",
-	Code: 200})
-
-var ListConfigurationRevisions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurationRevisions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations/{Arn}/revisions",
-	Code: 200})
-
-var ListConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/configurations",
-	Code: 200})
-
-var ListKafkaVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListKafkaVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/kafka-versions",
-	Code: 200})
-
-var ListNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/nodes",
-	Code: 200})
-
-var ListReplicators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListReplicators",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/replication/v1/replicators",
-	Code: 200})
-
-var ListScramSecrets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListScramSecrets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 200})
-
-var ListTopics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTopics",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/clusters/{ClusterArn}/topics",
-	Code: 200})
-
-var ListVpcConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListVpcConnections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/vpc-connections",
-	Code: 200})
-
-var PutClusterPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PutClusterPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/policy",
-	Code: 200})
-
-var RebootBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RebootBroker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/reboot-broker",
-	Code: 200})
-
-var RejectClientVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RejectClientVpcConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/client-vpc-connection",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateBrokerCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerCount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/nodes/count",
-	Code: 200})
-
-var UpdateBrokerStorage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerStorage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/nodes/storage",
-	Code: 200})
-
-var UpdateBrokerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/nodes/type",
-	Code: 200})
-
-var UpdateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
-	Code: 200})
-
-var UpdateClusterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/configuration",
-	Code: 200})
-
-var UpdateClusterKafkaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterKafkaVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/version",
-	Code: 200})
-
-var UpdateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/configurations/{Arn}",
-	Code: 200})
-
-var UpdateConnectivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConnectivity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/connectivity",
-	Code: 200})
-
-var UpdateMonitoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateMonitoring",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/monitoring",
-	Code: 200})
-
-var UpdateRebalancing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateRebalancing",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/rebalancing",
-	Code: 200})
-
-var UpdateReplicationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateReplicationInfo",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/replication/v1/replicators/{ReplicatorArn}/replication-info",
-	Code: 200})
-
-var UpdateSecurity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateSecurity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/v1/clusters/{ClusterArn}/security",
-	Code: 200})
-
-var UpdateStorage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateStorage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/storage",
-	Code: 200})
-
-var UpdateTopic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateTopic",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
-	Code: 200})
-
-var _Kafka = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Kafka",
-}, smithy.ShapeTypeService, 0)
-
-var Kafka = smithy.NewServiceSchema(_Kafka, "2018-11-14")
-
-var ___blob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__blob",
-}, smithy.ShapeTypeBlob, 0)
-
-var ___boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ___double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__double",
-}, smithy.ShapeTypeDouble, 0)
-
-var ___integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___integerMin1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__integerMin1",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___integerMin1Max15 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__integerMin1Max15",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___integerMin1Max16384 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__integerMin1Max16384",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___listOf__double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOf__double",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__double_member *smithy.Schema
-
-var ___listOf__integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOf__integer",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__integer_member *smithy.Schema
-
-var ___listOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOf__string",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__string_member *smithy.Schema
-
-var ___listOf__stringMax249 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOf__stringMax249",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__stringMax249_member *smithy.Schema
-
-var ___listOf__stringMax256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOf__stringMax256",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__stringMax256_member *smithy.Schema
-
-var ___listOfBrokerEBSVolumeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfBrokerEBSVolumeInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfBrokerEBSVolumeInfo_member *smithy.Schema
-
-var ___listOfChannelInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfChannelInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfChannelInfo_member *smithy.Schema
-
-var ___listOfClientVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfClientVpcConnection",
-}, smithy.ShapeTypeList, 1)
-var ___listOfClientVpcConnection_member *smithy.Schema
-
-var ___listOfCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfCluster",
-}, smithy.ShapeTypeList, 1)
-var ___listOfCluster_member *smithy.Schema
-
-var ___listOfClusterInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfClusterInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfClusterInfo_member *smithy.Schema
-
-var ___listOfClusterOperationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfClusterOperationInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfClusterOperationInfo_member *smithy.Schema
-
-var ___listOfClusterOperationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfClusterOperationStep",
-}, smithy.ShapeTypeList, 1)
-var ___listOfClusterOperationStep_member *smithy.Schema
-
-var ___listOfClusterOperationV2Summary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfClusterOperationV2Summary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfClusterOperationV2Summary_member *smithy.Schema
-
-var ___listOfCompatibleKafkaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfCompatibleKafkaVersion",
-}, smithy.ShapeTypeList, 1)
-var ___listOfCompatibleKafkaVersion_member *smithy.Schema
-
-var ___listOfConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConfiguration_member *smithy.Schema
-
-var ___listOfConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfConfigurationRevision",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConfigurationRevision_member *smithy.Schema
-
-var ___listOfDestinationTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfDestinationTable",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDestinationTable_member *smithy.Schema
-
-var ___listOfKafkaCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfKafkaCluster",
-}, smithy.ShapeTypeList, 1)
-var ___listOfKafkaCluster_member *smithy.Schema
-
-var ___listOfKafkaClusterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfKafkaClusterDescription",
-}, smithy.ShapeTypeList, 1)
-var ___listOfKafkaClusterDescription_member *smithy.Schema
-
-var ___listOfKafkaClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfKafkaClusterSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfKafkaClusterSummary_member *smithy.Schema
-
-var ___listOfKafkaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfKafkaVersion",
-}, smithy.ShapeTypeList, 1)
-var ___listOfKafkaVersion_member *smithy.Schema
-
-var ___listOfNodeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfNodeInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfNodeInfo_member *smithy.Schema
-
-var ___listOfPartitionSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfPartitionSource",
-}, smithy.ShapeTypeList, 1)
-var ___listOfPartitionSource_member *smithy.Schema
-
-var ___listOfReplicationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfReplicationInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfReplicationInfo_member *smithy.Schema
-
-var ___listOfReplicationInfoDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfReplicationInfoDescription",
-}, smithy.ShapeTypeList, 1)
-var ___listOfReplicationInfoDescription_member *smithy.Schema
-
-var ___listOfReplicationInfoSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfReplicationInfoSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfReplicationInfoSummary_member *smithy.Schema
-
-var ___listOfReplicatorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfReplicatorSummary",
-}, smithy.ShapeTypeList, 1)
-var ___listOfReplicatorSummary_member *smithy.Schema
-
-var ___listOfTopicConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfTopicConfiguration",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTopicConfiguration_member *smithy.Schema
-
-var ___listOfTopicInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfTopicInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTopicInfo_member *smithy.Schema
-
-var ___listOfTopicPartitionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfTopicPartitionInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfTopicPartitionInfo_member *smithy.Schema
-
-var ___listOfUnprocessedScramSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfUnprocessedScramSecret",
-}, smithy.ShapeTypeList, 1)
-var ___listOfUnprocessedScramSecret_member *smithy.Schema
-
-var ___listOfVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfVpcConfig",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVpcConfig_member *smithy.Schema
-
-var ___listOfVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__listOfVpcConnection",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVpcConnection_member *smithy.Schema
-
-var ___long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__long",
-}, smithy.ShapeTypeLong, 0)
-
-var ___mapOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__mapOf__string",
-}, smithy.ShapeTypeMap, 2)
-var ___mapOf__string_key *smithy.Schema
-
-var ___mapOf__string_value *smithy.Schema
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMax1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMax1024",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMax249 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMax249",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMax256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMax256",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max128 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMin1Max128",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max128Pattern09AZaZ09AZaZ0 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMin1Max128Pattern09AZaZ09AZaZ0",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin1Max64 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMin1Max64",
-}, smithy.ShapeTypeString, 0)
-
-var ___stringMin5Max32 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__stringMin5Max32",
-}, smithy.ShapeTypeString, 0)
-
-var ___timestampIso8601 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "__timestampIso8601",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var AmazonMskCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "AmazonMskCluster",
-}, smithy.ShapeTypeStructure, 1)
-var AmazonMskCluster_MskClusterArn *smithy.Schema
-
-var ApacheKafkaCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ApacheKafkaCluster",
-}, smithy.ShapeTypeStructure, 2)
-var ApacheKafkaCluster_ApacheKafkaClusterId *smithy.Schema
-
-var ApacheKafkaCluster_BootstrapBrokerString *smithy.Schema
-
-var AuthorizerLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "AuthorizerLogs",
-}, smithy.ShapeTypeStructure, 3)
-var AuthorizerLogs_CloudWatchLogs *smithy.Schema
-
-var AuthorizerLogs_Firehose *smithy.Schema
-
-var AuthorizerLogs_S3 *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_InvalidParameter *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BrokerAZDistribution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerAZDistribution",
-}, smithy.ShapeTypeEnum, 1)
-var BrokerAZDistribution_DEFAULT *smithy.Schema
-
-var BrokerCountUpdateInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerCountUpdateInfo",
-}, smithy.ShapeTypeStructure, 2)
-var BrokerCountUpdateInfo_CreatedBrokerIds *smithy.Schema
-
-var BrokerCountUpdateInfo_DeletedBrokerIds *smithy.Schema
-
-var BrokerEBSVolumeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerEBSVolumeInfo",
-}, smithy.ShapeTypeStructure, 3)
-var BrokerEBSVolumeInfo_KafkaBrokerNodeId *smithy.Schema
-
-var BrokerEBSVolumeInfo_ProvisionedThroughput *smithy.Schema
-
-var BrokerEBSVolumeInfo_VolumeSizeGB *smithy.Schema
-
-var BrokerLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerLogs",
-}, smithy.ShapeTypeStructure, 3)
-var BrokerLogs_CloudWatchLogs *smithy.Schema
-
-var BrokerLogs_Firehose *smithy.Schema
-
-var BrokerLogs_S3 *smithy.Schema
-
-var BrokerNodeGroupInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerNodeGroupInfo",
-}, smithy.ShapeTypeStructure, 7)
-var BrokerNodeGroupInfo_BrokerAZDistribution *smithy.Schema
-
-var BrokerNodeGroupInfo_ClientSubnets *smithy.Schema
-
-var BrokerNodeGroupInfo_InstanceType *smithy.Schema
-
-var BrokerNodeGroupInfo_SecurityGroups *smithy.Schema
-
-var BrokerNodeGroupInfo_StorageInfo *smithy.Schema
-
-var BrokerNodeGroupInfo_ConnectivityInfo *smithy.Schema
-
-var BrokerNodeGroupInfo_ZoneIds *smithy.Schema
-
-var BrokerNodeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerNodeInfo",
-}, smithy.ShapeTypeStructure, 6)
-var BrokerNodeInfo_AttachedENIId *smithy.Schema
-
-var BrokerNodeInfo_BrokerId *smithy.Schema
-
-var BrokerNodeInfo_ClientSubnet *smithy.Schema
-
-var BrokerNodeInfo_ClientVpcIpAddress *smithy.Schema
-
-var BrokerNodeInfo_CurrentBrokerSoftwareInfo *smithy.Schema
-
-var BrokerNodeInfo_Endpoints *smithy.Schema
-
-var BrokerSoftwareInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BrokerSoftwareInfo",
-}, smithy.ShapeTypeStructure, 3)
-var BrokerSoftwareInfo_ConfigurationArn *smithy.Schema
-
-var BrokerSoftwareInfo_ConfigurationRevision *smithy.Schema
-
-var BrokerSoftwareInfo_KafkaVersion *smithy.Schema
-
-var Catalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Catalog",
-}, smithy.ShapeTypeStructure, 2)
-var Catalog_CatalogArn *smithy.Schema
-
-var Catalog_WarehouseLocation *smithy.Schema
-
-var ChannelDestinationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ChannelDestinationType",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelDestinationType_ICEBERG *smithy.Schema
-
-var ChannelDestinationType_S3 *smithy.Schema
-
-var ChannelInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ChannelInfo",
-}, smithy.ShapeTypeStructure, 6)
-var ChannelInfo_ChannelArn *smithy.Schema
-
-var ChannelInfo_ChannelName *smithy.Schema
-
-var ChannelInfo_Status *smithy.Schema
-
-var ChannelInfo_CreationTime *smithy.Schema
-
-var ChannelInfo_DestinationType *smithy.Schema
-
-var ChannelInfo_ClusterOperationArn *smithy.Schema
-
-var ChannelLoggingInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ChannelLoggingInfo",
-}, smithy.ShapeTypeStructure, 3)
-var ChannelLoggingInfo_CloudWatchLogs *smithy.Schema
-
-var ChannelLoggingInfo_Firehose *smithy.Schema
-
-var ChannelLoggingInfo_S3 *smithy.Schema
-
-var ChannelStateInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ChannelStateInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelStateInfo_Code *smithy.Schema
-
-var ChannelStateInfo_Message *smithy.Schema
-
-var ChannelStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ChannelStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ChannelStatus_CREATING *smithy.Schema
-
-var ChannelStatus_ACTIVE *smithy.Schema
-
-var ChannelStatus_UPDATING *smithy.Schema
-
-var ChannelStatus_DELETING *smithy.Schema
-
-var ChannelStatus_FAILED *smithy.Schema
-
-var ChannelStatus_SUSPENDING *smithy.Schema
-
-var ChannelStatus_SUSPENDED *smithy.Schema
-
-var ClientAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClientAuthentication",
-}, smithy.ShapeTypeStructure, 3)
-var ClientAuthentication_Sasl *smithy.Schema
-
-var ClientAuthentication_Tls *smithy.Schema
-
-var ClientAuthentication_Unauthenticated *smithy.Schema
-
-var ClientBroker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClientBroker",
-}, smithy.ShapeTypeEnum, 3)
-var ClientBroker_TLS *smithy.Schema
-
-var ClientBroker_TLS_PLAINTEXT *smithy.Schema
-
-var ClientBroker_PLAINTEXT *smithy.Schema
-
-var ClientVpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClientVpcConnection",
-}, smithy.ShapeTypeStructure, 5)
-var ClientVpcConnection_Authentication *smithy.Schema
-
-var ClientVpcConnection_CreationTime *smithy.Schema
-
-var ClientVpcConnection_State *smithy.Schema
-
-var ClientVpcConnection_VpcConnectionArn *smithy.Schema
-
-var ClientVpcConnection_Owner *smithy.Schema
-
-var CloudWatchLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CloudWatchLogs",
-}, smithy.ShapeTypeStructure, 2)
-var CloudWatchLogs_Enabled *smithy.Schema
-
-var CloudWatchLogs_LogGroup *smithy.Schema
-
-var Cluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Cluster",
-}, smithy.ShapeTypeStructure, 11)
-var Cluster_ActiveOperationArn *smithy.Schema
-
-var Cluster_ClusterType *smithy.Schema
-
-var Cluster_ClusterArn *smithy.Schema
-
-var Cluster_ClusterName *smithy.Schema
-
-var Cluster_CreationTime *smithy.Schema
-
-var Cluster_CurrentVersion *smithy.Schema
-
-var Cluster_State *smithy.Schema
-
-var Cluster_StateInfo *smithy.Schema
-
-var Cluster_Tags *smithy.Schema
-
-var Cluster_Provisioned *smithy.Schema
-
-var Cluster_Serverless *smithy.Schema
-
-var ClusterConnectivityException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterConnectivityException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ClusterConnectivityException_InvalidParameter *smithy.Schema
-
-var ClusterConnectivityException_Message *smithy.Schema
-
-var ClusterInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterInfo",
-}, smithy.ShapeTypeStructure, 21)
-var ClusterInfo_ActiveOperationArn *smithy.Schema
-
-var ClusterInfo_BrokerNodeGroupInfo *smithy.Schema
-
-var ClusterInfo_Rebalancing *smithy.Schema
-
-var ClusterInfo_ClientAuthentication *smithy.Schema
-
-var ClusterInfo_ClusterArn *smithy.Schema
-
-var ClusterInfo_ClusterName *smithy.Schema
-
-var ClusterInfo_CreationTime *smithy.Schema
-
-var ClusterInfo_CurrentBrokerSoftwareInfo *smithy.Schema
-
-var ClusterInfo_CurrentVersion *smithy.Schema
-
-var ClusterInfo_EncryptionInfo *smithy.Schema
-
-var ClusterInfo_EnhancedMonitoring *smithy.Schema
-
-var ClusterInfo_OpenMonitoring *smithy.Schema
-
-var ClusterInfo_LoggingInfo *smithy.Schema
-
-var ClusterInfo_NumberOfBrokerNodes *smithy.Schema
-
-var ClusterInfo_State *smithy.Schema
-
-var ClusterInfo_StateInfo *smithy.Schema
-
-var ClusterInfo_Tags *smithy.Schema
-
-var ClusterInfo_ZookeeperConnectString *smithy.Schema
-
-var ClusterInfo_ZookeeperConnectStringTls *smithy.Schema
-
-var ClusterInfo_StorageMode *smithy.Schema
-
-var ClusterInfo_CustomerActionStatus *smithy.Schema
-
-var ClusterOperationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationInfo",
-}, smithy.ShapeTypeStructure, 12)
-var ClusterOperationInfo_ClientRequestId *smithy.Schema
-
-var ClusterOperationInfo_ClusterArn *smithy.Schema
-
-var ClusterOperationInfo_CreationTime *smithy.Schema
-
-var ClusterOperationInfo_EndTime *smithy.Schema
-
-var ClusterOperationInfo_ErrorInfo *smithy.Schema
-
-var ClusterOperationInfo_OperationArn *smithy.Schema
-
-var ClusterOperationInfo_OperationState *smithy.Schema
-
-var ClusterOperationInfo_OperationSteps *smithy.Schema
-
-var ClusterOperationInfo_OperationType *smithy.Schema
-
-var ClusterOperationInfo_SourceClusterInfo *smithy.Schema
-
-var ClusterOperationInfo_TargetClusterInfo *smithy.Schema
-
-var ClusterOperationInfo_VpcConnectionInfo *smithy.Schema
-
-var ClusterOperationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationStep",
-}, smithy.ShapeTypeStructure, 2)
-var ClusterOperationStep_StepInfo *smithy.Schema
-
-var ClusterOperationStep_StepName *smithy.Schema
-
-var ClusterOperationStepInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationStepInfo",
-}, smithy.ShapeTypeStructure, 1)
-var ClusterOperationStepInfo_StepStatus *smithy.Schema
-
-var ClusterOperationV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationV2",
-}, smithy.ShapeTypeStructure, 10)
-var ClusterOperationV2_ClusterArn *smithy.Schema
-
-var ClusterOperationV2_ClusterType *smithy.Schema
-
-var ClusterOperationV2_StartTime *smithy.Schema
-
-var ClusterOperationV2_EndTime *smithy.Schema
-
-var ClusterOperationV2_ErrorInfo *smithy.Schema
-
-var ClusterOperationV2_OperationArn *smithy.Schema
-
-var ClusterOperationV2_OperationState *smithy.Schema
-
-var ClusterOperationV2_OperationType *smithy.Schema
-
-var ClusterOperationV2_Provisioned *smithy.Schema
-
-var ClusterOperationV2_Serverless *smithy.Schema
-
-var ClusterOperationV2Provisioned = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationV2Provisioned",
-}, smithy.ShapeTypeStructure, 4)
-var ClusterOperationV2Provisioned_OperationSteps *smithy.Schema
-
-var ClusterOperationV2Provisioned_SourceClusterInfo *smithy.Schema
-
-var ClusterOperationV2Provisioned_TargetClusterInfo *smithy.Schema
-
-var ClusterOperationV2Provisioned_VpcConnectionInfo *smithy.Schema
-
-var ClusterOperationV2Serverless = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationV2Serverless",
-}, smithy.ShapeTypeStructure, 3)
-var ClusterOperationV2Serverless_SourceClusterInfo *smithy.Schema
-
-var ClusterOperationV2Serverless_TargetClusterInfo *smithy.Schema
-
-var ClusterOperationV2Serverless_VpcConnectionInfo *smithy.Schema
-
-var ClusterOperationV2Summary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterOperationV2Summary",
-}, smithy.ShapeTypeStructure, 7)
-var ClusterOperationV2Summary_ClusterArn *smithy.Schema
-
-var ClusterOperationV2Summary_ClusterType *smithy.Schema
-
-var ClusterOperationV2Summary_StartTime *smithy.Schema
-
-var ClusterOperationV2Summary_EndTime *smithy.Schema
-
-var ClusterOperationV2Summary_OperationArn *smithy.Schema
-
-var ClusterOperationV2Summary_OperationState *smithy.Schema
-
-var ClusterOperationV2Summary_OperationType *smithy.Schema
-
-var ClusterState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterState",
-}, smithy.ShapeTypeEnum, 8)
-var ClusterState_ACTIVE *smithy.Schema
-
-var ClusterState_CREATING *smithy.Schema
-
-var ClusterState_DELETING *smithy.Schema
-
-var ClusterState_FAILED *smithy.Schema
-
-var ClusterState_HEALING *smithy.Schema
-
-var ClusterState_MAINTENANCE *smithy.Schema
-
-var ClusterState_REBOOTING_BROKER *smithy.Schema
-
-var ClusterState_UPDATING *smithy.Schema
-
-var ClusterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ClusterType",
-}, smithy.ShapeTypeEnum, 2)
-var ClusterType_PROVISIONED *smithy.Schema
-
-var ClusterType_SERVERLESS *smithy.Schema
-
-var CompatibleKafkaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CompatibleKafkaVersion",
-}, smithy.ShapeTypeStructure, 2)
-var CompatibleKafkaVersion_SourceVersion *smithy.Schema
-
-var CompatibleKafkaVersion_TargetVersions *smithy.Schema
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 7)
-var Configuration_Arn *smithy.Schema
-
-var Configuration_CreationTime *smithy.Schema
-
-var Configuration_Description *smithy.Schema
-
-var Configuration_KafkaVersions *smithy.Schema
-
-var Configuration_LatestRevision *smithy.Schema
-
-var Configuration_Name *smithy.Schema
-
-var Configuration_State *smithy.Schema
-
-var ConfigurationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConfigurationInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurationInfo_Arn *smithy.Schema
-
-var ConfigurationInfo_Revision *smithy.Schema
-
-var ConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConfigurationRevision",
-}, smithy.ShapeTypeStructure, 3)
-var ConfigurationRevision_CreationTime *smithy.Schema
-
-var ConfigurationRevision_Description *smithy.Schema
-
-var ConfigurationRevision_Revision *smithy.Schema
-
-var ConfigurationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConfigurationState",
-}, smithy.ShapeTypeEnum, 3)
-var ConfigurationState_ACTIVE *smithy.Schema
-
-var ConfigurationState_DELETING *smithy.Schema
-
-var ConfigurationState_DELETE_FAILED *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_InvalidParameter *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConnectivityInfo",
-}, smithy.ShapeTypeStructure, 3)
-var ConnectivityInfo_PublicAccess *smithy.Schema
-
-var ConnectivityInfo_VpcConnectivity *smithy.Schema
-
-var ConnectivityInfo_NetworkType *smithy.Schema
-
-var ConsumerGroupOffsetSyncMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConsumerGroupOffsetSyncMode",
-}, smithy.ShapeTypeEnum, 2)
-var ConsumerGroupOffsetSyncMode_LEGACY *smithy.Schema
-
-var ConsumerGroupOffsetSyncMode_ENHANCED *smithy.Schema
-
-var ConsumerGroupReplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConsumerGroupReplication",
-}, smithy.ShapeTypeStructure, 5)
-var ConsumerGroupReplication_ConsumerGroupsToExclude *smithy.Schema
-
-var ConsumerGroupReplication_ConsumerGroupsToReplicate *smithy.Schema
-
-var ConsumerGroupReplication_DetectAndCopyNewConsumerGroups *smithy.Schema
-
-var ConsumerGroupReplication_SynchroniseConsumerGroupOffsets *smithy.Schema
-
-var ConsumerGroupReplication_ConsumerGroupOffsetSyncMode *smithy.Schema
-
-var ConsumerGroupReplicationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ConsumerGroupReplicationUpdate",
-}, smithy.ShapeTypeStructure, 4)
-var ConsumerGroupReplicationUpdate_ConsumerGroupsToExclude *smithy.Schema
-
-var ConsumerGroupReplicationUpdate_ConsumerGroupsToReplicate *smithy.Schema
-
-var ConsumerGroupReplicationUpdate_DetectAndCopyNewConsumerGroups *smithy.Schema
-
-var ConsumerGroupReplicationUpdate_SynchroniseConsumerGroupOffsets *smithy.Schema
-
-var ControllerMovedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ControllerMovedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ControllerMovedException_InvalidParameter *smithy.Schema
-
-var ControllerMovedException_Message *smithy.Schema
-
-var ControllerNodeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ControllerNodeInfo",
-}, smithy.ShapeTypeStructure, 1)
-var ControllerNodeInfo_Endpoints *smithy.Schema
-
-var CustomerActionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CustomerActionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var CustomerActionStatus_CRITICAL_ACTION_REQUIRED *smithy.Schema
-
-var CustomerActionStatus_ACTION_RECOMMENDED *smithy.Schema
-
-var CustomerActionStatus_NONE *smithy.Schema
-
-var DeadLetterQueueS3 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeadLetterQueueS3",
-}, smithy.ShapeTypeStructure, 3)
-var DeadLetterQueueS3_BucketArn *smithy.Schema
-
-var DeadLetterQueueS3_ErrorOutputPrefix *smithy.Schema
-
-var DeadLetterQueueS3_ExpectedBucketOwner *smithy.Schema
-
-var DestinationTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DestinationTable",
-}, smithy.ShapeTypeStructure, 3)
-var DestinationTable_DestinationDatabaseName *smithy.Schema
-
-var DestinationTable_DestinationTableName *smithy.Schema
-
-var DestinationTable_PartitionSpec *smithy.Schema
-
-var EBSStorageInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EBSStorageInfo",
-}, smithy.ShapeTypeStructure, 2)
-var EBSStorageInfo_ProvisionedThroughput *smithy.Schema
-
-var EBSStorageInfo_VolumeSize *smithy.Schema
-
-var EncryptionAtRest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EncryptionAtRest",
-}, smithy.ShapeTypeStructure, 1)
-var EncryptionAtRest_DataVolumeKMSKeyId *smithy.Schema
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var EncryptionConfiguration_KmsKeyArn *smithy.Schema
-
-var EncryptionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EncryptionInfo",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionInfo_EncryptionAtRest *smithy.Schema
-
-var EncryptionInfo_EncryptionInTransit *smithy.Schema
-
-var EncryptionInTransit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EncryptionInTransit",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionInTransit_ClientBroker *smithy.Schema
-
-var EncryptionInTransit_InCluster *smithy.Schema
-
-var EnhancedMonitoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "EnhancedMonitoring",
-}, smithy.ShapeTypeEnum, 4)
-var EnhancedMonitoring_DEFAULT *smithy.Schema
-
-var EnhancedMonitoring_PER_BROKER *smithy.Schema
-
-var EnhancedMonitoring_PER_TOPIC_PER_BROKER *smithy.Schema
-
-var EnhancedMonitoring_PER_TOPIC_PER_PARTITION *smithy.Schema
-
-var ErrorInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ErrorInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorInfo_ErrorCode *smithy.Schema
-
-var ErrorInfo_ErrorString *smithy.Schema
-
-var Firehose = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Firehose",
-}, smithy.ShapeTypeStructure, 2)
-var Firehose_DeliveryStream *smithy.Schema
-
-var Firehose_Enabled *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_InvalidParameter *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var GroupSubscribedToTopicException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GroupSubscribedToTopicException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var GroupSubscribedToTopicException_InvalidParameter *smithy.Schema
-
-var GroupSubscribedToTopicException_Message *smithy.Schema
-
-var Iam = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Iam",
-}, smithy.ShapeTypeStructure, 1)
-var Iam_Enabled *smithy.Schema
-
-var IcebergCompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "IcebergCompressionType",
-}, smithy.ShapeTypeEnum, 2)
-var IcebergCompressionType_ZSTD *smithy.Schema
-
-var IcebergCompressionType_SNAPPY *smithy.Schema
-
-var IcebergDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "IcebergDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 9)
-var IcebergDestinationConfiguration_AppendOnly *smithy.Schema
-
-var IcebergDestinationConfiguration_Catalog *smithy.Schema
-
-var IcebergDestinationConfiguration_DataFreshnessInSeconds *smithy.Schema
-
-var IcebergDestinationConfiguration_DeadLetterQueueS3 *smithy.Schema
-
-var IcebergDestinationConfiguration_DestinationTableList *smithy.Schema
-
-var IcebergDestinationConfiguration_SchemaEvolution *smithy.Schema
-
-var IcebergDestinationConfiguration_ServiceExecutionRoleArn *smithy.Schema
-
-var IcebergDestinationConfiguration_TableCreation *smithy.Schema
-
-var IcebergDestinationConfiguration_CompressionType *smithy.Schema
-
-var IcebergDestinationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "IcebergDestinationUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var IcebergDestinationUpdate_DataFreshnessInSeconds *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_InvalidParameter *smithy.Schema
-
-var InternalServerErrorException_Message *smithy.Schema
-
-var JmxExporter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "JmxExporter",
-}, smithy.ShapeTypeStructure, 1)
-var JmxExporter_EnabledInBroker *smithy.Schema
-
-var JmxExporterInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "JmxExporterInfo",
-}, smithy.ShapeTypeStructure, 1)
-var JmxExporterInfo_EnabledInBroker *smithy.Schema
-
-var JwtSigningAlgorithm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "JwtSigningAlgorithm",
-}, smithy.ShapeTypeEnum, 2)
-var JwtSigningAlgorithm_RS256 *smithy.Schema
-
-var JwtSigningAlgorithm_ES384 *smithy.Schema
-
-var KafkaCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaCluster",
-}, smithy.ShapeTypeStructure, 5)
-var KafkaCluster_AmazonMskCluster *smithy.Schema
-
-var KafkaCluster_ApacheKafkaCluster *smithy.Schema
-
-var KafkaCluster_VpcConfig *smithy.Schema
-
-var KafkaCluster_ClientAuthentication *smithy.Schema
-
-var KafkaCluster_EncryptionInTransit *smithy.Schema
-
-var KafkaClusterClientAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterClientAuthentication",
-}, smithy.ShapeTypeStructure, 3)
-var KafkaClusterClientAuthentication_SaslScram *smithy.Schema
-
-var KafkaClusterClientAuthentication_MTLS *smithy.Schema
-
-var KafkaClusterClientAuthentication_SaslOAuthBearer *smithy.Schema
-
-var KafkaClusterClientVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterClientVpcConfig",
-}, smithy.ShapeTypeStructure, 2)
-var KafkaClusterClientVpcConfig_SecurityGroupIds *smithy.Schema
-
-var KafkaClusterClientVpcConfig_SubnetIds *smithy.Schema
-
-var KafkaClusterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterDescription",
-}, smithy.ShapeTypeStructure, 6)
-var KafkaClusterDescription_AmazonMskCluster *smithy.Schema
-
-var KafkaClusterDescription_ApacheKafkaCluster *smithy.Schema
-
-var KafkaClusterDescription_KafkaClusterAlias *smithy.Schema
-
-var KafkaClusterDescription_VpcConfig *smithy.Schema
-
-var KafkaClusterDescription_ClientAuthentication *smithy.Schema
-
-var KafkaClusterDescription_EncryptionInTransit *smithy.Schema
-
-var KafkaClusterEncryptionInTransit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterEncryptionInTransit",
-}, smithy.ShapeTypeStructure, 2)
-var KafkaClusterEncryptionInTransit_EncryptionType *smithy.Schema
-
-var KafkaClusterEncryptionInTransit_RootCaCertificate *smithy.Schema
-
-var KafkaClusterEncryptionInTransitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterEncryptionInTransitType",
-}, smithy.ShapeTypeEnum, 1)
-var KafkaClusterEncryptionInTransitType_TLS *smithy.Schema
-
-var KafkaClusterMTLSAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterMTLSAuthentication",
-}, smithy.ShapeTypeStructure, 1)
-var KafkaClusterMTLSAuthentication_SecretArn *smithy.Schema
-
-var KafkaClusterOAuthClientCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterOAuthClientCredentials",
-}, smithy.ShapeTypeStructure, 1)
-var KafkaClusterOAuthClientCredentials_TokenRequestSecretArn *smithy.Schema
-
-var KafkaClusterOAuthClientCredentialsAssertion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterOAuthClientCredentialsAssertion",
-}, smithy.ShapeTypeStructure, 3)
-var KafkaClusterOAuthClientCredentialsAssertion_Audience *smithy.Schema
-
-var KafkaClusterOAuthClientCredentialsAssertion_SigningAlgorithm *smithy.Schema
-
-var KafkaClusterOAuthClientCredentialsAssertion_TokenRequestSecretArn *smithy.Schema
-
-var KafkaClusterOAuthIamJwtBearer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterOAuthIamJwtBearer",
-}, smithy.ShapeTypeStructure, 3)
-var KafkaClusterOAuthIamJwtBearer_Audience *smithy.Schema
-
-var KafkaClusterOAuthIamJwtBearer_SigningAlgorithm *smithy.Schema
-
-var KafkaClusterOAuthIamJwtBearer_TokenRequestSecretArn *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterSaslOAuthBearerAuthentication",
-}, smithy.ShapeTypeStructure, 7)
-var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointUrl *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_ClientCredentials *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_IamJwtBearer *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_ClientCredentialsAssertion *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointAuthenticationMethod *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_Scope *smithy.Schema
-
-var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointTlsCertificateArn *smithy.Schema
-
-var KafkaClusterSaslScramAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterSaslScramAuthentication",
-}, smithy.ShapeTypeStructure, 2)
-var KafkaClusterSaslScramAuthentication_Mechanism *smithy.Schema
-
-var KafkaClusterSaslScramAuthentication_SecretArn *smithy.Schema
-
-var KafkaClusterSaslScramMechanism = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterSaslScramMechanism",
-}, smithy.ShapeTypeEnum, 2)
-var KafkaClusterSaslScramMechanism_SHA256 *smithy.Schema
-
-var KafkaClusterSaslScramMechanism_SHA512 *smithy.Schema
-
-var KafkaClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaClusterSummary",
-}, smithy.ShapeTypeStructure, 3)
-var KafkaClusterSummary_AmazonMskCluster *smithy.Schema
-
-var KafkaClusterSummary_ApacheKafkaCluster *smithy.Schema
-
-var KafkaClusterSummary_KafkaClusterAlias *smithy.Schema
-
-var KafkaRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var KafkaRequestException_InvalidParameter *smithy.Schema
-
-var KafkaRequestException_Message *smithy.Schema
-
-var KafkaTimeoutException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaTimeoutException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var KafkaTimeoutException_InvalidParameter *smithy.Schema
-
-var KafkaTimeoutException_Message *smithy.Schema
-
-var KafkaVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaVersion",
-}, smithy.ShapeTypeStructure, 2)
-var KafkaVersion_Version *smithy.Schema
-
-var KafkaVersion_Status *smithy.Schema
-
-var KafkaVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "KafkaVersionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var KafkaVersionStatus_ACTIVE *smithy.Schema
-
-var KafkaVersionStatus_DEPRECATED *smithy.Schema
-
-var LogDelivery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "LogDelivery",
-}, smithy.ShapeTypeStructure, 1)
-var LogDelivery_ReplicatorLogDelivery *smithy.Schema
-
-var LoggingInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "LoggingInfo",
-}, smithy.ShapeTypeStructure, 2)
-var LoggingInfo_AuthorizerLogs *smithy.Schema
-
-var LoggingInfo_BrokerLogs *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MutableClusterInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "MutableClusterInfo",
-}, smithy.ShapeTypeStructure, 15)
-var MutableClusterInfo_BrokerEBSVolumeInfo *smithy.Schema
-
-var MutableClusterInfo_ConfigurationInfo *smithy.Schema
-
-var MutableClusterInfo_NumberOfBrokerNodes *smithy.Schema
-
-var MutableClusterInfo_EnhancedMonitoring *smithy.Schema
-
-var MutableClusterInfo_OpenMonitoring *smithy.Schema
-
-var MutableClusterInfo_ZookeeperAccess *smithy.Schema
-
-var MutableClusterInfo_KafkaVersion *smithy.Schema
-
-var MutableClusterInfo_LoggingInfo *smithy.Schema
-
-var MutableClusterInfo_InstanceType *smithy.Schema
-
-var MutableClusterInfo_ClientAuthentication *smithy.Schema
-
-var MutableClusterInfo_EncryptionInfo *smithy.Schema
-
-var MutableClusterInfo_ConnectivityInfo *smithy.Schema
-
-var MutableClusterInfo_StorageMode *smithy.Schema
-
-var MutableClusterInfo_BrokerCountUpdateInfo *smithy.Schema
-
-var MutableClusterInfo_Rebalancing *smithy.Schema
-
-var NetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NetworkType",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkType_IPV4 *smithy.Schema
-
-var NetworkType_DUAL *smithy.Schema
-
-var NodeExporter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NodeExporter",
-}, smithy.ShapeTypeStructure, 1)
-var NodeExporter_EnabledInBroker *smithy.Schema
-
-var NodeExporterInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NodeExporterInfo",
-}, smithy.ShapeTypeStructure, 1)
-var NodeExporterInfo_EnabledInBroker *smithy.Schema
-
-var NodeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NodeInfo",
-}, smithy.ShapeTypeStructure, 7)
-var NodeInfo_AddedToClusterTime *smithy.Schema
-
-var NodeInfo_BrokerNodeInfo *smithy.Schema
-
-var NodeInfo_ControllerNodeInfo *smithy.Schema
-
-var NodeInfo_InstanceType *smithy.Schema
-
-var NodeInfo_NodeARN *smithy.Schema
-
-var NodeInfo_NodeType *smithy.Schema
-
-var NodeInfo_ZookeeperNodeInfo *smithy.Schema
-
-var NodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NodeType",
-}, smithy.ShapeTypeEnum, 1)
-var NodeType_BROKER *smithy.Schema
-
-var NotControllerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NotControllerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var NotControllerException_InvalidParameter *smithy.Schema
-
-var NotControllerException_Message *smithy.Schema
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_InvalidParameter *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var OpenMonitoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "OpenMonitoring",
-}, smithy.ShapeTypeStructure, 1)
-var OpenMonitoring_Prometheus *smithy.Schema
-
-var OpenMonitoringInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "OpenMonitoringInfo",
-}, smithy.ShapeTypeStructure, 1)
-var OpenMonitoringInfo_Prometheus *smithy.Schema
-
-var PartitionSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PartitionSource",
-}, smithy.ShapeTypeStructure, 1)
-var PartitionSource_SourceName *smithy.Schema
-
-var PartitionSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PartitionSpec",
-}, smithy.ShapeTypeStructure, 2)
-var PartitionSpec_PartitionStrategy *smithy.Schema
-
-var PartitionSpec_SourceList *smithy.Schema
-
-var PartitionStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PartitionStrategy",
-}, smithy.ShapeTypeEnum, 1)
-var PartitionStrategy_TIME_HOUR *smithy.Schema
-
-var Prometheus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Prometheus",
-}, smithy.ShapeTypeStructure, 2)
-var Prometheus_JmxExporter *smithy.Schema
-
-var Prometheus_NodeExporter *smithy.Schema
-
-var PrometheusInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PrometheusInfo",
-}, smithy.ShapeTypeStructure, 2)
-var PrometheusInfo_JmxExporter *smithy.Schema
-
-var PrometheusInfo_NodeExporter *smithy.Schema
-
-var Provisioned = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Provisioned",
-}, smithy.ShapeTypeStructure, 13)
-var Provisioned_BrokerNodeGroupInfo *smithy.Schema
-
-var Provisioned_Rebalancing *smithy.Schema
-
-var Provisioned_CurrentBrokerSoftwareInfo *smithy.Schema
-
-var Provisioned_ClientAuthentication *smithy.Schema
-
-var Provisioned_EncryptionInfo *smithy.Schema
-
-var Provisioned_EnhancedMonitoring *smithy.Schema
-
-var Provisioned_OpenMonitoring *smithy.Schema
-
-var Provisioned_LoggingInfo *smithy.Schema
-
-var Provisioned_NumberOfBrokerNodes *smithy.Schema
-
-var Provisioned_ZookeeperConnectString *smithy.Schema
-
-var Provisioned_ZookeeperConnectStringTls *smithy.Schema
-
-var Provisioned_StorageMode *smithy.Schema
-
-var Provisioned_CustomerActionStatus *smithy.Schema
-
-var ProvisionedRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ProvisionedRequest",
-}, smithy.ShapeTypeStructure, 11)
-var ProvisionedRequest_BrokerNodeGroupInfo *smithy.Schema
-
-var ProvisionedRequest_Rebalancing *smithy.Schema
-
-var ProvisionedRequest_ClientAuthentication *smithy.Schema
-
-var ProvisionedRequest_ConfigurationInfo *smithy.Schema
-
-var ProvisionedRequest_EncryptionInfo *smithy.Schema
-
-var ProvisionedRequest_EnhancedMonitoring *smithy.Schema
-
-var ProvisionedRequest_OpenMonitoring *smithy.Schema
-
-var ProvisionedRequest_KafkaVersion *smithy.Schema
-
-var ProvisionedRequest_LoggingInfo *smithy.Schema
-
-var ProvisionedRequest_NumberOfBrokerNodes *smithy.Schema
-
-var ProvisionedRequest_StorageMode *smithy.Schema
-
-var ProvisionedThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ProvisionedThroughput",
-}, smithy.ShapeTypeStructure, 2)
-var ProvisionedThroughput_Enabled *smithy.Schema
-
-var ProvisionedThroughput_VolumeThroughput *smithy.Schema
-
-var PublicAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PublicAccess",
-}, smithy.ShapeTypeStructure, 1)
-var PublicAccess_Type *smithy.Schema
-
-var ReassignmentInProgressException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReassignmentInProgressException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ReassignmentInProgressException_InvalidParameter *smithy.Schema
-
-var ReassignmentInProgressException_Message *smithy.Schema
-
-var Rebalancing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Rebalancing",
-}, smithy.ShapeTypeStructure, 1)
-var Rebalancing_Status *smithy.Schema
-
-var RebalancingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RebalancingStatus",
-}, smithy.ShapeTypeEnum, 2)
-var RebalancingStatus_PAUSED *smithy.Schema
-
-var RebalancingStatus_ACTIVE *smithy.Schema
-
-var RecordConverter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RecordConverter",
-}, smithy.ShapeTypeStructure, 1)
-var RecordConverter_ValueConverter *smithy.Schema
-
-var RecordSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RecordSchema",
-}, smithy.ShapeTypeStructure, 1)
-var RecordSchema_GsrArn *smithy.Schema
-
-var ReplicationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationInfo",
-}, smithy.ShapeTypeStructure, 7)
-var ReplicationInfo_ConsumerGroupReplication *smithy.Schema
-
-var ReplicationInfo_SourceKafkaClusterArn *smithy.Schema
-
-var ReplicationInfo_SourceKafkaClusterId *smithy.Schema
-
-var ReplicationInfo_TargetCompressionType *smithy.Schema
-
-var ReplicationInfo_TargetKafkaClusterArn *smithy.Schema
-
-var ReplicationInfo_TargetKafkaClusterId *smithy.Schema
-
-var ReplicationInfo_TopicReplication *smithy.Schema
-
-var ReplicationInfoDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationInfoDescription",
-}, smithy.ShapeTypeStructure, 5)
-var ReplicationInfoDescription_ConsumerGroupReplication *smithy.Schema
-
-var ReplicationInfoDescription_SourceKafkaClusterAlias *smithy.Schema
-
-var ReplicationInfoDescription_TargetCompressionType *smithy.Schema
-
-var ReplicationInfoDescription_TargetKafkaClusterAlias *smithy.Schema
-
-var ReplicationInfoDescription_TopicReplication *smithy.Schema
-
-var ReplicationInfoSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationInfoSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicationInfoSummary_SourceKafkaClusterAlias *smithy.Schema
-
-var ReplicationInfoSummary_TargetKafkaClusterAlias *smithy.Schema
-
-var ReplicationStartingPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationStartingPosition",
-}, smithy.ShapeTypeStructure, 1)
-var ReplicationStartingPosition_Type *smithy.Schema
-
-var ReplicationStartingPositionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationStartingPositionType",
-}, smithy.ShapeTypeEnum, 2)
-var ReplicationStartingPositionType_LATEST *smithy.Schema
-
-var ReplicationStartingPositionType_EARLIEST *smithy.Schema
-
-var ReplicationStateInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationStateInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicationStateInfo_Code *smithy.Schema
-
-var ReplicationStateInfo_Message *smithy.Schema
-
-var ReplicationTopicNameConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationTopicNameConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ReplicationTopicNameConfiguration_Type *smithy.Schema
-
-var ReplicationTopicNameConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicationTopicNameConfigurationType",
-}, smithy.ShapeTypeEnum, 2)
-var ReplicationTopicNameConfigurationType_PREFIXED_WITH_SOURCE_CLUSTER_ALIAS *smithy.Schema
-
-var ReplicationTopicNameConfigurationType_IDENTICAL *smithy.Schema
-
-var ReplicatorCloudWatchLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorCloudWatchLogs",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicatorCloudWatchLogs_Enabled *smithy.Schema
-
-var ReplicatorCloudWatchLogs_LogGroup *smithy.Schema
-
-var ReplicatorFirehose = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorFirehose",
-}, smithy.ShapeTypeStructure, 2)
-var ReplicatorFirehose_Enabled *smithy.Schema
-
-var ReplicatorFirehose_DeliveryStream *smithy.Schema
-
-var ReplicatorLogDelivery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorLogDelivery",
-}, smithy.ShapeTypeStructure, 3)
-var ReplicatorLogDelivery_CloudWatchLogs *smithy.Schema
-
-var ReplicatorLogDelivery_Firehose *smithy.Schema
-
-var ReplicatorLogDelivery_S3 *smithy.Schema
-
-var ReplicatorS3 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorS3",
-}, smithy.ShapeTypeStructure, 3)
-var ReplicatorS3_Enabled *smithy.Schema
-
-var ReplicatorS3_Bucket *smithy.Schema
-
-var ReplicatorS3_Prefix *smithy.Schema
-
-var ReplicatorState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorState",
-}, smithy.ShapeTypeEnum, 5)
-var ReplicatorState_RUNNING *smithy.Schema
-
-var ReplicatorState_CREATING *smithy.Schema
-
-var ReplicatorState_UPDATING *smithy.Schema
-
-var ReplicatorState_DELETING *smithy.Schema
-
-var ReplicatorState_FAILED *smithy.Schema
-
-var ReplicatorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ReplicatorSummary",
-}, smithy.ShapeTypeStructure, 9)
-var ReplicatorSummary_CreationTime *smithy.Schema
-
-var ReplicatorSummary_CurrentVersion *smithy.Schema
-
-var ReplicatorSummary_IsReplicatorReference *smithy.Schema
-
-var ReplicatorSummary_KafkaClustersSummary *smithy.Schema
-
-var ReplicatorSummary_ReplicationInfoSummaryList *smithy.Schema
-
-var ReplicatorSummary_ReplicatorArn *smithy.Schema
-
-var ReplicatorSummary_ReplicatorName *smithy.Schema
-
-var ReplicatorSummary_ReplicatorResourceArn *smithy.Schema
-
-var ReplicatorSummary_ReplicatorState *smithy.Schema
-
-var S3 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3",
-}, smithy.ShapeTypeStructure, 3)
-var S3_Bucket *smithy.Schema
-
-var S3_Enabled *smithy.Schema
-
-var S3_Prefix *smithy.Schema
-
-var S3CompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3CompressionType",
-}, smithy.ShapeTypeEnum, 3)
-var S3CompressionType_NONE *smithy.Schema
-
-var S3CompressionType_GZIP *smithy.Schema
-
-var S3CompressionType_ZSTD *smithy.Schema
-
-var S3DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var S3DestinationConfiguration_DataFreshnessInSeconds *smithy.Schema
-
-var S3DestinationConfiguration_DeadLetterQueueS3 *smithy.Schema
-
-var S3DestinationConfiguration_ServiceExecutionRoleArn *smithy.Schema
-
-var S3DestinationConfiguration_Storage *smithy.Schema
-
-var S3DestinationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3DestinationUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var S3DestinationUpdate_DataFreshnessInSeconds *smithy.Schema
-
-var S3Storage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3Storage",
-}, smithy.ShapeTypeStructure, 6)
-var S3Storage_BucketArn *smithy.Schema
-
-var S3Storage_CompressionType *smithy.Schema
-
-var S3Storage_OutputPrefix *smithy.Schema
-
-var S3Storage_OutputKeyTemplate *smithy.Schema
-
-var S3Storage_StorageClass *smithy.Schema
-
-var S3Storage_ExpectedBucketOwner *smithy.Schema
-
-var S3StorageClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "S3StorageClass",
-}, smithy.ShapeTypeEnum, 3)
-var S3StorageClass_STANDARD *smithy.Schema
-
-var S3StorageClass_INTELLIGENT_TIERING *smithy.Schema
-
-var S3StorageClass_GLACIER_IR *smithy.Schema
-
-var Sasl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Sasl",
-}, smithy.ShapeTypeStructure, 2)
-var Sasl_Scram *smithy.Schema
-
-var Sasl_Iam *smithy.Schema
-
-var SchemaEvolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "SchemaEvolution",
-}, smithy.ShapeTypeStructure, 1)
-var SchemaEvolution_EnableSchemaEvolution *smithy.Schema
-
-var Scram = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Scram",
-}, smithy.ShapeTypeStructure, 1)
-var Scram_Enabled *smithy.Schema
-
-var Serverless = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Serverless",
-}, smithy.ShapeTypeStructure, 3)
-var Serverless_VpcConfigs *smithy.Schema
-
-var Serverless_ClientAuthentication *smithy.Schema
-
-var Serverless_ConnectivityInfo *smithy.Schema
-
-var ServerlessClientAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ServerlessClientAuthentication",
-}, smithy.ShapeTypeStructure, 1)
-var ServerlessClientAuthentication_Sasl *smithy.Schema
-
-var ServerlessConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ServerlessConnectivityInfo",
-}, smithy.ShapeTypeStructure, 1)
-var ServerlessConnectivityInfo_NetworkType *smithy.Schema
-
-var ServerlessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ServerlessRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ServerlessRequest_VpcConfigs *smithy.Schema
-
-var ServerlessRequest_ClientAuthentication *smithy.Schema
-
-var ServerlessSasl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ServerlessSasl",
-}, smithy.ShapeTypeStructure, 1)
-var ServerlessSasl_Iam *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_InvalidParameter *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var StateInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "StateInfo",
-}, smithy.ShapeTypeStructure, 2)
-var StateInfo_Code *smithy.Schema
-
-var StateInfo_Message *smithy.Schema
-
-var StorageInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "StorageInfo",
-}, smithy.ShapeTypeStructure, 1)
-var StorageInfo_EbsStorageInfo *smithy.Schema
-
-var StorageMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "StorageMode",
-}, smithy.ShapeTypeEnum, 2)
-var StorageMode_LOCAL *smithy.Schema
-
-var StorageMode_TIERED *smithy.Schema
-
-var TableCreation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TableCreation",
-}, smithy.ShapeTypeStructure, 1)
-var TableCreation_EnableTableCreation *smithy.Schema
-
-var TargetCompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TargetCompressionType",
-}, smithy.ShapeTypeEnum, 5)
-var TargetCompressionType_NONE *smithy.Schema
-
-var TargetCompressionType_GZIP *smithy.Schema
-
-var TargetCompressionType_SNAPPY *smithy.Schema
-
-var TargetCompressionType_LZ4 *smithy.Schema
-
-var TargetCompressionType_ZSTD *smithy.Schema
-
-var Tls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Tls",
-}, smithy.ShapeTypeStructure, 2)
-var Tls_CertificateAuthorityArnList *smithy.Schema
-
-var Tls_Enabled *smithy.Schema
-
-var TokenEndpointAuthenticationMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TokenEndpointAuthenticationMethod",
-}, smithy.ShapeTypeEnum, 3)
-var TokenEndpointAuthenticationMethod_POST *smithy.Schema
-
-var TokenEndpointAuthenticationMethod_BASIC *smithy.Schema
-
-var TokenEndpointAuthenticationMethod_NONE *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_InvalidParameter *smithy.Schema
-
-var TooManyRequestsException_Message *smithy.Schema
-
-var TopicConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var TopicConfiguration_RecordConverter *smithy.Schema
-
-var TopicConfiguration_RecordSchema *smithy.Schema
-
-var TopicConfiguration_TopicArn *smithy.Schema
-
-var TopicExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicExistsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var TopicExistsException_InvalidParameter *smithy.Schema
-
-var TopicExistsException_Message *smithy.Schema
-
-var TopicInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicInfo",
-}, smithy.ShapeTypeStructure, 5)
-var TopicInfo_TopicArn *smithy.Schema
-
-var TopicInfo_TopicName *smithy.Schema
-
-var TopicInfo_ReplicationFactor *smithy.Schema
-
-var TopicInfo_PartitionCount *smithy.Schema
-
-var TopicInfo_OutOfSyncReplicaCount *smithy.Schema
-
-var TopicPartitionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicPartitionInfo",
-}, smithy.ShapeTypeStructure, 4)
-var TopicPartitionInfo_Partition *smithy.Schema
-
-var TopicPartitionInfo_Leader *smithy.Schema
-
-var TopicPartitionInfo_Replicas *smithy.Schema
-
-var TopicPartitionInfo_Isr *smithy.Schema
-
-var TopicReplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicReplication",
-}, smithy.ShapeTypeStructure, 7)
-var TopicReplication_CopyAccessControlListsForTopics *smithy.Schema
-
-var TopicReplication_CopyTopicConfigurations *smithy.Schema
-
-var TopicReplication_DetectAndCopyNewTopics *smithy.Schema
-
-var TopicReplication_StartingPosition *smithy.Schema
-
-var TopicReplication_TopicNameConfiguration *smithy.Schema
-
-var TopicReplication_TopicsToExclude *smithy.Schema
-
-var TopicReplication_TopicsToReplicate *smithy.Schema
-
-var TopicReplicationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicReplicationUpdate",
-}, smithy.ShapeTypeStructure, 5)
-var TopicReplicationUpdate_CopyAccessControlListsForTopics *smithy.Schema
-
-var TopicReplicationUpdate_CopyTopicConfigurations *smithy.Schema
-
-var TopicReplicationUpdate_DetectAndCopyNewTopics *smithy.Schema
-
-var TopicReplicationUpdate_TopicsToExclude *smithy.Schema
-
-var TopicReplicationUpdate_TopicsToReplicate *smithy.Schema
-
-var TopicState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TopicState",
-}, smithy.ShapeTypeEnum, 4)
-var TopicState_CREATING *smithy.Schema
-
-var TopicState_UPDATING *smithy.Schema
-
-var TopicState_DELETING *smithy.Schema
-
-var TopicState_ACTIVE *smithy.Schema
-
-var Unauthenticated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "Unauthenticated",
-}, smithy.ShapeTypeStructure, 1)
-var Unauthenticated_Enabled *smithy.Schema
-
-var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UnauthorizedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedException_InvalidParameter *smithy.Schema
-
-var UnauthorizedException_Message *smithy.Schema
-
-var UnknownTopicOrPartitionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UnknownTopicOrPartitionException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var UnknownTopicOrPartitionException_InvalidParameter *smithy.Schema
-
-var UnknownTopicOrPartitionException_Message *smithy.Schema
-
-var UnprocessedScramSecret = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UnprocessedScramSecret",
-}, smithy.ShapeTypeStructure, 3)
-var UnprocessedScramSecret_ErrorCode *smithy.Schema
-
-var UnprocessedScramSecret_ErrorMessage *smithy.Schema
-
-var UnprocessedScramSecret_SecretArn *smithy.Schema
-
-var UserIdentity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UserIdentity",
-}, smithy.ShapeTypeStructure, 2)
-var UserIdentity_Type *smithy.Schema
-
-var UserIdentity_PrincipalId *smithy.Schema
-
-var UserIdentityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UserIdentityType",
-}, smithy.ShapeTypeEnum, 2)
-var UserIdentityType_AWSACCOUNT *smithy.Schema
-
-var UserIdentityType_AWSSERVICE *smithy.Schema
-
-var ValueConverter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ValueConverter",
-}, smithy.ShapeTypeEnum, 4)
-var ValueConverter_BYTE_ARRAY *smithy.Schema
-
-var ValueConverter_JSON *smithy.Schema
-
-var ValueConverter_JSON_SCHEMA_GSR *smithy.Schema
-
-var ValueConverter_STRING *smithy.Schema
-
-var VpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConfig",
-}, smithy.ShapeTypeStructure, 2)
-var VpcConfig_SubnetIds *smithy.Schema
-
-var VpcConfig_SecurityGroupIds *smithy.Schema
-
-var VpcConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnection",
-}, smithy.ShapeTypeStructure, 6)
-var VpcConnection_VpcConnectionArn *smithy.Schema
-
-var VpcConnection_TargetClusterArn *smithy.Schema
-
-var VpcConnection_CreationTime *smithy.Schema
-
-var VpcConnection_Authentication *smithy.Schema
-
-var VpcConnection_VpcId *smithy.Schema
-
-var VpcConnection_State *smithy.Schema
-
-var VpcConnectionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectionInfo",
-}, smithy.ShapeTypeStructure, 4)
-var VpcConnectionInfo_VpcConnectionArn *smithy.Schema
-
-var VpcConnectionInfo_Owner *smithy.Schema
-
-var VpcConnectionInfo_UserIdentity *smithy.Schema
-
-var VpcConnectionInfo_CreationTime *smithy.Schema
-
-var VpcConnectionInfoServerless = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectionInfoServerless",
-}, smithy.ShapeTypeStructure, 4)
-var VpcConnectionInfoServerless_CreationTime *smithy.Schema
-
-var VpcConnectionInfoServerless_Owner *smithy.Schema
-
-var VpcConnectionInfoServerless_UserIdentity *smithy.Schema
-
-var VpcConnectionInfoServerless_VpcConnectionArn *smithy.Schema
-
-var VpcConnectionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectionState",
-}, smithy.ShapeTypeEnum, 8)
-var VpcConnectionState_CREATING *smithy.Schema
-
-var VpcConnectionState_AVAILABLE *smithy.Schema
-
-var VpcConnectionState_INACTIVE *smithy.Schema
-
-var VpcConnectionState_DEACTIVATING *smithy.Schema
-
-var VpcConnectionState_DELETING *smithy.Schema
-
-var VpcConnectionState_FAILED *smithy.Schema
-
-var VpcConnectionState_REJECTED *smithy.Schema
-
-var VpcConnectionState_REJECTING *smithy.Schema
-
-var VpcConnectivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivity",
-}, smithy.ShapeTypeStructure, 1)
-var VpcConnectivity_ClientAuthentication *smithy.Schema
-
-var VpcConnectivityClientAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivityClientAuthentication",
-}, smithy.ShapeTypeStructure, 2)
-var VpcConnectivityClientAuthentication_Sasl *smithy.Schema
-
-var VpcConnectivityClientAuthentication_Tls *smithy.Schema
-
-var VpcConnectivityIam = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivityIam",
-}, smithy.ShapeTypeStructure, 1)
-var VpcConnectivityIam_Enabled *smithy.Schema
-
-var VpcConnectivitySasl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivitySasl",
-}, smithy.ShapeTypeStructure, 2)
-var VpcConnectivitySasl_Scram *smithy.Schema
-
-var VpcConnectivitySasl_Iam *smithy.Schema
-
-var VpcConnectivityScram = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivityScram",
-}, smithy.ShapeTypeStructure, 1)
-var VpcConnectivityScram_Enabled *smithy.Schema
-
-var VpcConnectivityTls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "VpcConnectivityTls",
-}, smithy.ShapeTypeStructure, 1)
-var VpcConnectivityTls_Enabled *smithy.Schema
-
-var ZookeeperAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ZookeeperAccess",
-}, smithy.ShapeTypeStructure, 1)
-var ZookeeperAccess_Enabled *smithy.Schema
-
-var ZookeeperNodeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ZookeeperNodeInfo",
-}, smithy.ShapeTypeStructure, 5)
-var ZookeeperNodeInfo_AttachedENIId *smithy.Schema
-
-var ZookeeperNodeInfo_ClientVpcIpAddress *smithy.Schema
-
-var ZookeeperNodeInfo_Endpoints *smithy.Schema
-
-var ZookeeperNodeInfo_ZookeeperId *smithy.Schema
-
-var ZookeeperNodeInfo_ZookeeperVersion *smithy.Schema
-
-var BatchAssociateScramSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchAssociateScramSecretRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchAssociateScramSecretRequest_ClusterArn *smithy.Schema
-
-var BatchAssociateScramSecretRequest_SecretArnList *smithy.Schema
-
-var BatchAssociateScramSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchAssociateScramSecretResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchAssociateScramSecretResponse_ClusterArn *smithy.Schema
-
-var BatchAssociateScramSecretResponse_UnprocessedScramSecrets *smithy.Schema
-
-var BatchDisassociateScramSecretRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchDisassociateScramSecretRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDisassociateScramSecretRequest_ClusterArn *smithy.Schema
-
-var BatchDisassociateScramSecretRequest_SecretArnList *smithy.Schema
-
-var BatchDisassociateScramSecretResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "BatchDisassociateScramSecretResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDisassociateScramSecretResponse_ClusterArn *smithy.Schema
-
-var BatchDisassociateScramSecretResponse_UnprocessedScramSecrets *smithy.Schema
-
-var CreateChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateChannelRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateChannelRequest_ChannelName *smithy.Schema
-
-var CreateChannelRequest_ClusterArn *smithy.Schema
-
-var CreateChannelRequest_EncryptionConfiguration *smithy.Schema
-
-var CreateChannelRequest_IcebergDestinationConfiguration *smithy.Schema
-
-var CreateChannelRequest_S3DestinationConfiguration *smithy.Schema
-
-var CreateChannelRequest_Tags *smithy.Schema
-
-var CreateChannelRequest_TopicConfigurationList *smithy.Schema
-
-var CreateChannelRequest_LoggingInfo *smithy.Schema
-
-var CreateChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateChannelResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateChannelResponse_ChannelArn *smithy.Schema
-
-var CreateChannelResponse_ClusterOperationArn *smithy.Schema
-
-var CreateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateClusterRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateClusterRequest_BrokerNodeGroupInfo *smithy.Schema
-
-var CreateClusterRequest_Rebalancing *smithy.Schema
-
-var CreateClusterRequest_ClientAuthentication *smithy.Schema
-
-var CreateClusterRequest_ClusterName *smithy.Schema
-
-var CreateClusterRequest_ConfigurationInfo *smithy.Schema
-
-var CreateClusterRequest_EncryptionInfo *smithy.Schema
-
-var CreateClusterRequest_EnhancedMonitoring *smithy.Schema
-
-var CreateClusterRequest_OpenMonitoring *smithy.Schema
-
-var CreateClusterRequest_KafkaVersion *smithy.Schema
-
-var CreateClusterRequest_LoggingInfo *smithy.Schema
-
-var CreateClusterRequest_NumberOfBrokerNodes *smithy.Schema
-
-var CreateClusterRequest_Tags *smithy.Schema
-
-var CreateClusterRequest_StorageMode *smithy.Schema
-
-var CreateClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateClusterResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateClusterResponse_ClusterArn *smithy.Schema
-
-var CreateClusterResponse_ClusterName *smithy.Schema
-
-var CreateClusterResponse_State *smithy.Schema
-
-var CreateClusterV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateClusterV2Request",
-}, smithy.ShapeTypeStructure, 4)
-var CreateClusterV2Request_ClusterName *smithy.Schema
-
-var CreateClusterV2Request_Tags *smithy.Schema
-
-var CreateClusterV2Request_Provisioned *smithy.Schema
-
-var CreateClusterV2Request_Serverless *smithy.Schema
-
-var CreateClusterV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateClusterV2Response",
-}, smithy.ShapeTypeStructure, 4)
-var CreateClusterV2Response_ClusterArn *smithy.Schema
-
-var CreateClusterV2Response_ClusterName *smithy.Schema
-
-var CreateClusterV2Response_State *smithy.Schema
-
-var CreateClusterV2Response_ClusterType *smithy.Schema
-
-var CreateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConfigurationRequest_Description *smithy.Schema
-
-var CreateConfigurationRequest_KafkaVersions *smithy.Schema
-
-var CreateConfigurationRequest_Name *smithy.Schema
-
-var CreateConfigurationRequest_ServerProperties *smithy.Schema
-
-var CreateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CreateConfigurationResponse_Arn *smithy.Schema
-
-var CreateConfigurationResponse_CreationTime *smithy.Schema
-
-var CreateConfigurationResponse_LatestRevision *smithy.Schema
-
-var CreateConfigurationResponse_Name *smithy.Schema
-
-var CreateConfigurationResponse_State *smithy.Schema
-
-var CreateReplicatorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateReplicatorRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateReplicatorRequest_Description *smithy.Schema
-
-var CreateReplicatorRequest_KafkaClusters *smithy.Schema
-
-var CreateReplicatorRequest_ReplicationInfoList *smithy.Schema
-
-var CreateReplicatorRequest_ReplicatorName *smithy.Schema
-
-var CreateReplicatorRequest_ServiceExecutionRoleArn *smithy.Schema
-
-var CreateReplicatorRequest_Tags *smithy.Schema
-
-var CreateReplicatorRequest_LogDelivery *smithy.Schema
-
-var CreateReplicatorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateReplicatorResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateReplicatorResponse_ReplicatorArn *smithy.Schema
-
-var CreateReplicatorResponse_ReplicatorName *smithy.Schema
-
-var CreateReplicatorResponse_ReplicatorState *smithy.Schema
-
-var CreateTopicRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateTopicRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateTopicRequest_ClusterArn *smithy.Schema
-
-var CreateTopicRequest_TopicName *smithy.Schema
-
-var CreateTopicRequest_PartitionCount *smithy.Schema
-
-var CreateTopicRequest_ReplicationFactor *smithy.Schema
-
-var CreateTopicRequest_Configs *smithy.Schema
-
-var CreateTopicResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateTopicResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTopicResponse_TopicArn *smithy.Schema
-
-var CreateTopicResponse_TopicName *smithy.Schema
-
-var CreateTopicResponse_Status *smithy.Schema
-
-var CreateVpcConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateVpcConnectionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVpcConnectionRequest_TargetClusterArn *smithy.Schema
-
-var CreateVpcConnectionRequest_Authentication *smithy.Schema
-
-var CreateVpcConnectionRequest_VpcId *smithy.Schema
-
-var CreateVpcConnectionRequest_ClientSubnets *smithy.Schema
-
-var CreateVpcConnectionRequest_SecurityGroups *smithy.Schema
-
-var CreateVpcConnectionRequest_Tags *smithy.Schema
-
-var CreateVpcConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "CreateVpcConnectionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateVpcConnectionResponse_VpcConnectionArn *smithy.Schema
-
-var CreateVpcConnectionResponse_State *smithy.Schema
-
-var CreateVpcConnectionResponse_Authentication *smithy.Schema
-
-var CreateVpcConnectionResponse_VpcId *smithy.Schema
-
-var CreateVpcConnectionResponse_ClientSubnets *smithy.Schema
-
-var CreateVpcConnectionResponse_SecurityGroups *smithy.Schema
-
-var CreateVpcConnectionResponse_CreationTime *smithy.Schema
-
-var CreateVpcConnectionResponse_Tags *smithy.Schema
-
-var DeleteChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteChannelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteChannelRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelRequest_ClusterArn *smithy.Schema
-
-var DeleteChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteChannelResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteChannelResponse_ChannelArn *smithy.Schema
-
-var DeleteChannelResponse_ClusterOperationArn *smithy.Schema
-
-var DeleteClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteClusterRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteClusterRequest_ClusterArn *smithy.Schema
-
-var DeleteClusterRequest_CurrentVersion *smithy.Schema
-
-var DeleteClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteClusterResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteClusterResponse_ClusterArn *smithy.Schema
-
-var DeleteClusterResponse_State *smithy.Schema
-
-var DeleteClusterPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteClusterPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteClusterPolicyRequest_ClusterArn *smithy.Schema
-
-var DeleteClusterPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteClusterPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfigurationRequest_Arn *smithy.Schema
-
-var DeleteConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConfigurationResponse_Arn *smithy.Schema
-
-var DeleteConfigurationResponse_State *smithy.Schema
-
-var DeleteReplicatorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteReplicatorRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteReplicatorRequest_CurrentVersion *smithy.Schema
-
-var DeleteReplicatorRequest_ReplicatorArn *smithy.Schema
-
-var DeleteReplicatorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteReplicatorResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteReplicatorResponse_ReplicatorArn *smithy.Schema
-
-var DeleteReplicatorResponse_ReplicatorState *smithy.Schema
-
-var DeleteTopicRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteTopicRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteTopicRequest_ClusterArn *smithy.Schema
-
-var DeleteTopicRequest_TopicName *smithy.Schema
-
-var DeleteTopicResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteTopicResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteTopicResponse_TopicArn *smithy.Schema
-
-var DeleteTopicResponse_TopicName *smithy.Schema
-
-var DeleteTopicResponse_Status *smithy.Schema
-
-var DeleteVpcConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteVpcConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVpcConnectionRequest_Arn *smithy.Schema
-
-var DeleteVpcConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DeleteVpcConnectionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVpcConnectionResponse_VpcConnectionArn *smithy.Schema
-
-var DeleteVpcConnectionResponse_State *smithy.Schema
-
-var DescribeChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeChannelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeChannelRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelRequest_ClusterArn *smithy.Schema
-
-var DescribeChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeChannelResponse",
-}, smithy.ShapeTypeStructure, 13)
-var DescribeChannelResponse_ChannelArn *smithy.Schema
-
-var DescribeChannelResponse_ChannelName *smithy.Schema
-
-var DescribeChannelResponse_EncryptionConfiguration *smithy.Schema
-
-var DescribeChannelResponse_IcebergDestinationConfiguration *smithy.Schema
-
-var DescribeChannelResponse_S3DestinationConfiguration *smithy.Schema
-
-var DescribeChannelResponse_Status *smithy.Schema
-
-var DescribeChannelResponse_DestinationType *smithy.Schema
-
-var DescribeChannelResponse_CreationTime *smithy.Schema
-
-var DescribeChannelResponse_TopicConfigurationList *smithy.Schema
-
-var DescribeChannelResponse_LoggingInfo *smithy.Schema
-
-var DescribeChannelResponse_StateInfo *smithy.Schema
-
-var DescribeChannelResponse_ClusterOperationArn *smithy.Schema
-
-var DescribeChannelResponse_Tags *smithy.Schema
-
-var DescribeClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterRequest_ClusterArn *smithy.Schema
-
-var DescribeClusterOperationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterOperationRequest_ClusterOperationArn *smithy.Schema
-
-var DescribeClusterOperationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterOperationResponse_ClusterOperationInfo *smithy.Schema
-
-var DescribeClusterOperationV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperationV2Request",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterOperationV2Request_ClusterOperationArn *smithy.Schema
-
-var DescribeClusterOperationV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterOperationV2Response",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterOperationV2Response_ClusterOperationInfo *smithy.Schema
-
-var DescribeClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterResponse_ClusterInfo *smithy.Schema
-
-var DescribeClusterV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterV2Request",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterV2Request_ClusterArn *smithy.Schema
-
-var DescribeClusterV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeClusterV2Response",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeClusterV2Response_ClusterInfo *smithy.Schema
-
-var DescribeConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConfigurationRequest_Arn *smithy.Schema
-
-var DescribeConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfigurationResponse",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeConfigurationResponse_Arn *smithy.Schema
-
-var DescribeConfigurationResponse_CreationTime *smithy.Schema
-
-var DescribeConfigurationResponse_Description *smithy.Schema
-
-var DescribeConfigurationResponse_KafkaVersions *smithy.Schema
-
-var DescribeConfigurationResponse_LatestRevision *smithy.Schema
-
-var DescribeConfigurationResponse_Name *smithy.Schema
-
-var DescribeConfigurationResponse_State *smithy.Schema
-
-var DescribeConfigurationRevisionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfigurationRevisionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeConfigurationRevisionRequest_Arn *smithy.Schema
-
-var DescribeConfigurationRevisionRequest_Revision *smithy.Schema
-
-var DescribeConfigurationRevisionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeConfigurationRevisionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeConfigurationRevisionResponse_Arn *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_CreationTime *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_Description *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_Revision *smithy.Schema
-
-var DescribeConfigurationRevisionResponse_ServerProperties *smithy.Schema
-
-var DescribeReplicatorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeReplicatorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReplicatorRequest_ReplicatorArn *smithy.Schema
-
-var DescribeReplicatorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeReplicatorResponse",
-}, smithy.ShapeTypeStructure, 14)
-var DescribeReplicatorResponse_CreationTime *smithy.Schema
-
-var DescribeReplicatorResponse_CurrentVersion *smithy.Schema
-
-var DescribeReplicatorResponse_IsReplicatorReference *smithy.Schema
-
-var DescribeReplicatorResponse_KafkaClusters *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicationInfoList *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicatorArn *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicatorDescription *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicatorName *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicatorResourceArn *smithy.Schema
-
-var DescribeReplicatorResponse_ReplicatorState *smithy.Schema
-
-var DescribeReplicatorResponse_ServiceExecutionRoleArn *smithy.Schema
-
-var DescribeReplicatorResponse_StateInfo *smithy.Schema
-
-var DescribeReplicatorResponse_Tags *smithy.Schema
-
-var DescribeReplicatorResponse_LogDelivery *smithy.Schema
-
-var DescribeTopicRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopicRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeTopicRequest_ClusterArn *smithy.Schema
-
-var DescribeTopicRequest_TopicName *smithy.Schema
-
-var DescribeTopicResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopicResponse",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeTopicResponse_TopicArn *smithy.Schema
-
-var DescribeTopicResponse_TopicName *smithy.Schema
-
-var DescribeTopicResponse_ReplicationFactor *smithy.Schema
-
-var DescribeTopicResponse_PartitionCount *smithy.Schema
-
-var DescribeTopicResponse_Configs *smithy.Schema
-
-var DescribeTopicResponse_Status *smithy.Schema
-
-var DescribeTopicPartitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopicPartitionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeTopicPartitionsRequest_ClusterArn *smithy.Schema
-
-var DescribeTopicPartitionsRequest_TopicName *smithy.Schema
-
-var DescribeTopicPartitionsRequest_MaxResults *smithy.Schema
-
-var DescribeTopicPartitionsRequest_NextToken *smithy.Schema
-
-var DescribeTopicPartitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeTopicPartitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeTopicPartitionsResponse_Partitions *smithy.Schema
-
-var DescribeTopicPartitionsResponse_NextToken *smithy.Schema
-
-var DescribeVpcConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeVpcConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVpcConnectionRequest_Arn *smithy.Schema
-
-var DescribeVpcConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "DescribeVpcConnectionResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeVpcConnectionResponse_VpcConnectionArn *smithy.Schema
-
-var DescribeVpcConnectionResponse_TargetClusterArn *smithy.Schema
-
-var DescribeVpcConnectionResponse_State *smithy.Schema
-
-var DescribeVpcConnectionResponse_Authentication *smithy.Schema
-
-var DescribeVpcConnectionResponse_VpcId *smithy.Schema
-
-var DescribeVpcConnectionResponse_Subnets *smithy.Schema
-
-var DescribeVpcConnectionResponse_SecurityGroups *smithy.Schema
-
-var DescribeVpcConnectionResponse_CreationTime *smithy.Schema
-
-var DescribeVpcConnectionResponse_Tags *smithy.Schema
-
-var GetBootstrapBrokersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetBootstrapBrokersRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetBootstrapBrokersRequest_ClusterArn *smithy.Schema
-
-var GetBootstrapBrokersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetBootstrapBrokersResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetBootstrapBrokersResponse_BootstrapBrokerString *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringTls *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScram *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIam *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicTls *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslScram *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslIam *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivityTls *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslScram *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslIam *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringIpv6 *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringTlsIpv6 *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScramIpv6 *smithy.Schema
-
-var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIamIpv6 *smithy.Schema
-
-var GetClusterPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetClusterPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetClusterPolicyRequest_ClusterArn *smithy.Schema
-
-var GetClusterPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetClusterPolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetClusterPolicyResponse_CurrentVersion *smithy.Schema
-
-var GetClusterPolicyResponse_Policy *smithy.Schema
-
-var GetCompatibleKafkaVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetCompatibleKafkaVersionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompatibleKafkaVersionsRequest_ClusterArn *smithy.Schema
-
-var GetCompatibleKafkaVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "GetCompatibleKafkaVersionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompatibleKafkaVersionsResponse_CompatibleKafkaVersions *smithy.Schema
-
-var ListChannelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListChannelsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelsRequest_ClusterArn *smithy.Schema
-
-var ListChannelsRequest_MaxResults *smithy.Schema
-
-var ListChannelsRequest_NextToken *smithy.Schema
-
-var ListChannelsRequest_TopicNameFilter *smithy.Schema
-
-var ListChannelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListChannelsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelsResponse_Channels *smithy.Schema
-
-var ListChannelsResponse_NextToken *smithy.Schema
-
-var ListClientVpcConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClientVpcConnectionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListClientVpcConnectionsRequest_ClusterArn *smithy.Schema
-
-var ListClientVpcConnectionsRequest_MaxResults *smithy.Schema
-
-var ListClientVpcConnectionsRequest_NextToken *smithy.Schema
-
-var ListClientVpcConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClientVpcConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListClientVpcConnectionsResponse_ClientVpcConnections *smithy.Schema
-
-var ListClientVpcConnectionsResponse_NextToken *smithy.Schema
-
-var ListClusterOperationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListClusterOperationsRequest_ClusterArn *smithy.Schema
-
-var ListClusterOperationsRequest_MaxResults *smithy.Schema
-
-var ListClusterOperationsRequest_NextToken *smithy.Schema
-
-var ListClusterOperationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListClusterOperationsResponse_ClusterOperationInfoList *smithy.Schema
-
-var ListClusterOperationsResponse_NextToken *smithy.Schema
-
-var ListClusterOperationsV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperationsV2Request",
-}, smithy.ShapeTypeStructure, 3)
-var ListClusterOperationsV2Request_ClusterArn *smithy.Schema
-
-var ListClusterOperationsV2Request_MaxResults *smithy.Schema
-
-var ListClusterOperationsV2Request_NextToken *smithy.Schema
-
-var ListClusterOperationsV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClusterOperationsV2Response",
-}, smithy.ShapeTypeStructure, 2)
-var ListClusterOperationsV2Response_ClusterOperationInfoList *smithy.Schema
-
-var ListClusterOperationsV2Response_NextToken *smithy.Schema
-
-var ListClustersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClustersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListClustersRequest_ClusterNameFilter *smithy.Schema
-
-var ListClustersRequest_MaxResults *smithy.Schema
-
-var ListClustersRequest_NextToken *smithy.Schema
-
-var ListClustersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClustersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListClustersResponse_ClusterInfoList *smithy.Schema
-
-var ListClustersResponse_NextToken *smithy.Schema
-
-var ListClustersV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClustersV2Request",
-}, smithy.ShapeTypeStructure, 4)
-var ListClustersV2Request_ClusterNameFilter *smithy.Schema
-
-var ListClustersV2Request_ClusterTypeFilter *smithy.Schema
-
-var ListClustersV2Request_MaxResults *smithy.Schema
-
-var ListClustersV2Request_NextToken *smithy.Schema
-
-var ListClustersV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListClustersV2Response",
-}, smithy.ShapeTypeStructure, 2)
-var ListClustersV2Response_ClusterInfoList *smithy.Schema
-
-var ListClustersV2Response_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurationRevisionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfigurationRevisionsRequest_Arn *smithy.Schema
-
-var ListConfigurationRevisionsRequest_MaxResults *smithy.Schema
-
-var ListConfigurationRevisionsRequest_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurationRevisionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationRevisionsResponse_NextToken *smithy.Schema
-
-var ListConfigurationRevisionsResponse_Revisions *smithy.Schema
-
-var ListConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListConfigurationsRequest_NextToken *smithy.Schema
-
-var ListConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigurationsResponse_Configurations *smithy.Schema
-
-var ListConfigurationsResponse_NextToken *smithy.Schema
-
-var ListKafkaVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListKafkaVersionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListKafkaVersionsRequest_MaxResults *smithy.Schema
-
-var ListKafkaVersionsRequest_NextToken *smithy.Schema
-
-var ListKafkaVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListKafkaVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListKafkaVersionsResponse_KafkaVersions *smithy.Schema
-
-var ListKafkaVersionsResponse_NextToken *smithy.Schema
-
-var ListNodesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListNodesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListNodesRequest_ClusterArn *smithy.Schema
-
-var ListNodesRequest_MaxResults *smithy.Schema
-
-var ListNodesRequest_NextToken *smithy.Schema
-
-var ListNodesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListNodesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListNodesResponse_NextToken *smithy.Schema
-
-var ListNodesResponse_NodeInfoList *smithy.Schema
-
-var ListReplicatorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListReplicatorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListReplicatorsRequest_MaxResults *smithy.Schema
-
-var ListReplicatorsRequest_NextToken *smithy.Schema
-
-var ListReplicatorsRequest_ReplicatorNameFilter *smithy.Schema
-
-var ListReplicatorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListReplicatorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReplicatorsResponse_NextToken *smithy.Schema
-
-var ListReplicatorsResponse_Replicators *smithy.Schema
-
-var ListScramSecretsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListScramSecretsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListScramSecretsRequest_ClusterArn *smithy.Schema
-
-var ListScramSecretsRequest_MaxResults *smithy.Schema
-
-var ListScramSecretsRequest_NextToken *smithy.Schema
-
-var ListScramSecretsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListScramSecretsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListScramSecretsResponse_NextToken *smithy.Schema
-
-var ListScramSecretsResponse_SecretArnList *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTopicsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTopicsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListTopicsRequest_ClusterArn *smithy.Schema
-
-var ListTopicsRequest_MaxResults *smithy.Schema
-
-var ListTopicsRequest_NextToken *smithy.Schema
-
-var ListTopicsRequest_TopicNameFilter *smithy.Schema
-
-var ListTopicsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListTopicsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTopicsResponse_Topics *smithy.Schema
-
-var ListTopicsResponse_NextToken *smithy.Schema
-
-var ListVpcConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListVpcConnectionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcConnectionsRequest_MaxResults *smithy.Schema
-
-var ListVpcConnectionsRequest_NextToken *smithy.Schema
-
-var ListVpcConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "ListVpcConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcConnectionsResponse_VpcConnections *smithy.Schema
-
-var ListVpcConnectionsResponse_NextToken *smithy.Schema
-
-var PutClusterPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PutClusterPolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutClusterPolicyRequest_ClusterArn *smithy.Schema
-
-var PutClusterPolicyRequest_CurrentVersion *smithy.Schema
-
-var PutClusterPolicyRequest_Policy *smithy.Schema
-
-var PutClusterPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "PutClusterPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutClusterPolicyResponse_CurrentVersion *smithy.Schema
-
-var RebootBrokerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RebootBrokerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RebootBrokerRequest_BrokerIds *smithy.Schema
-
-var RebootBrokerRequest_ClusterArn *smithy.Schema
-
-var RebootBrokerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RebootBrokerResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RebootBrokerResponse_ClusterArn *smithy.Schema
-
-var RebootBrokerResponse_ClusterOperationArn *smithy.Schema
-
-var RejectClientVpcConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RejectClientVpcConnectionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RejectClientVpcConnectionRequest_ClusterArn *smithy.Schema
-
-var RejectClientVpcConnectionRequest_VpcConnectionArn *smithy.Schema
-
-var RejectClientVpcConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "RejectClientVpcConnectionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateBrokerCountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerCountRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBrokerCountRequest_ClusterArn *smithy.Schema
-
-var UpdateBrokerCountRequest_CurrentVersion *smithy.Schema
-
-var UpdateBrokerCountRequest_TargetNumberOfBrokerNodes *smithy.Schema
-
-var UpdateBrokerCountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerCountResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBrokerCountResponse_ClusterArn *smithy.Schema
-
-var UpdateBrokerCountResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateBrokerStorageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerStorageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBrokerStorageRequest_ClusterArn *smithy.Schema
-
-var UpdateBrokerStorageRequest_CurrentVersion *smithy.Schema
-
-var UpdateBrokerStorageRequest_TargetBrokerEBSVolumeInfo *smithy.Schema
-
-var UpdateBrokerStorageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerStorageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBrokerStorageResponse_ClusterArn *smithy.Schema
-
-var UpdateBrokerStorageResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateBrokerTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerTypeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBrokerTypeRequest_ClusterArn *smithy.Schema
-
-var UpdateBrokerTypeRequest_CurrentVersion *smithy.Schema
-
-var UpdateBrokerTypeRequest_TargetInstanceType *smithy.Schema
-
-var UpdateBrokerTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateBrokerTypeResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBrokerTypeResponse_ClusterArn *smithy.Schema
-
-var UpdateBrokerTypeResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateChannelRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateChannelRequest_ChannelArn *smithy.Schema
-
-var UpdateChannelRequest_ClusterArn *smithy.Schema
-
-var UpdateChannelRequest_IcebergDestinationUpdate *smithy.Schema
-
-var UpdateChannelRequest_S3DestinationUpdate *smithy.Schema
-
-var UpdateChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateChannelResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateChannelResponse_ChannelArn *smithy.Schema
-
-var UpdateChannelResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateClusterConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateClusterConfigurationRequest_ClusterArn *smithy.Schema
-
-var UpdateClusterConfigurationRequest_ConfigurationInfo *smithy.Schema
-
-var UpdateClusterConfigurationRequest_CurrentVersion *smithy.Schema
-
-var UpdateClusterConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateClusterConfigurationResponse_ClusterArn *smithy.Schema
-
-var UpdateClusterConfigurationResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateClusterKafkaVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterKafkaVersionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateClusterKafkaVersionRequest_ClusterArn *smithy.Schema
-
-var UpdateClusterKafkaVersionRequest_ConfigurationInfo *smithy.Schema
-
-var UpdateClusterKafkaVersionRequest_CurrentVersion *smithy.Schema
-
-var UpdateClusterKafkaVersionRequest_TargetKafkaVersion *smithy.Schema
-
-var UpdateClusterKafkaVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateClusterKafkaVersionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateClusterKafkaVersionResponse_ClusterArn *smithy.Schema
-
-var UpdateClusterKafkaVersionResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateConfigurationRequest_Arn *smithy.Schema
-
-var UpdateConfigurationRequest_Description *smithy.Schema
-
-var UpdateConfigurationRequest_ServerProperties *smithy.Schema
-
-var UpdateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConfigurationResponse_Arn *smithy.Schema
-
-var UpdateConfigurationResponse_LatestRevision *smithy.Schema
-
-var UpdateConnectivityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConnectivityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConnectivityRequest_ClusterArn *smithy.Schema
-
-var UpdateConnectivityRequest_ConnectivityInfo *smithy.Schema
-
-var UpdateConnectivityRequest_CurrentVersion *smithy.Schema
-
-var UpdateConnectivityRequest_ZookeeperAccess *smithy.Schema
-
-var UpdateConnectivityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateConnectivityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConnectivityResponse_ClusterArn *smithy.Schema
-
-var UpdateConnectivityResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateMonitoringRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateMonitoringRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateMonitoringRequest_ClusterArn *smithy.Schema
-
-var UpdateMonitoringRequest_CurrentVersion *smithy.Schema
-
-var UpdateMonitoringRequest_EnhancedMonitoring *smithy.Schema
-
-var UpdateMonitoringRequest_OpenMonitoring *smithy.Schema
-
-var UpdateMonitoringRequest_LoggingInfo *smithy.Schema
-
-var UpdateMonitoringResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateMonitoringResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateMonitoringResponse_ClusterArn *smithy.Schema
-
-var UpdateMonitoringResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateRebalancingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateRebalancingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRebalancingRequest_ClusterArn *smithy.Schema
-
-var UpdateRebalancingRequest_CurrentVersion *smithy.Schema
-
-var UpdateRebalancingRequest_Rebalancing *smithy.Schema
-
-var UpdateRebalancingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateRebalancingResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateRebalancingResponse_ClusterArn *smithy.Schema
-
-var UpdateRebalancingResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateReplicationInfoRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateReplicationInfoRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateReplicationInfoRequest_ConsumerGroupReplication *smithy.Schema
-
-var UpdateReplicationInfoRequest_CurrentVersion *smithy.Schema
-
-var UpdateReplicationInfoRequest_ReplicatorArn *smithy.Schema
-
-var UpdateReplicationInfoRequest_SourceKafkaClusterArn *smithy.Schema
-
-var UpdateReplicationInfoRequest_SourceKafkaClusterId *smithy.Schema
-
-var UpdateReplicationInfoRequest_TargetKafkaClusterArn *smithy.Schema
-
-var UpdateReplicationInfoRequest_TargetKafkaClusterId *smithy.Schema
-
-var UpdateReplicationInfoRequest_TopicReplication *smithy.Schema
-
-var UpdateReplicationInfoRequest_LogDelivery *smithy.Schema
-
-var UpdateReplicationInfoResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateReplicationInfoResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateReplicationInfoResponse_ReplicatorArn *smithy.Schema
-
-var UpdateReplicationInfoResponse_ReplicatorState *smithy.Schema
-
-var UpdateSecurityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateSecurityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateSecurityRequest_ClientAuthentication *smithy.Schema
-
-var UpdateSecurityRequest_ClusterArn *smithy.Schema
-
-var UpdateSecurityRequest_CurrentVersion *smithy.Schema
-
-var UpdateSecurityRequest_EncryptionInfo *smithy.Schema
-
-var UpdateSecurityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateSecurityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSecurityResponse_ClusterArn *smithy.Schema
-
-var UpdateSecurityResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateStorageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateStorageRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateStorageRequest_ClusterArn *smithy.Schema
-
-var UpdateStorageRequest_CurrentVersion *smithy.Schema
-
-var UpdateStorageRequest_ProvisionedThroughput *smithy.Schema
-
-var UpdateStorageRequest_StorageMode *smithy.Schema
-
-var UpdateStorageRequest_VolumeSizeGB *smithy.Schema
-
-var UpdateStorageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateStorageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateStorageResponse_ClusterArn *smithy.Schema
-
-var UpdateStorageResponse_ClusterOperationArn *smithy.Schema
-
-var UpdateTopicRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateTopicRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateTopicRequest_ClusterArn *smithy.Schema
-
-var UpdateTopicRequest_TopicName *smithy.Schema
-
-var UpdateTopicRequest_Configs *smithy.Schema
-
-var UpdateTopicRequest_PartitionCount *smithy.Schema
-
-var UpdateTopicResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kafka",
-	Name:      "UpdateTopicResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateTopicResponse_TopicArn *smithy.Schema
-
-var UpdateTopicResponse_TopicName *smithy.Schema
-
-var UpdateTopicResponse_Status *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	___listOf__double_member = ___listOf__double.AddMember("member", ___double)
-
-	___listOf__integer_member = ___listOf__integer.AddMember("member", ___integer)
-
-	___listOf__string_member = ___listOf__string.AddMember("member", ___string)
-
-	___listOf__stringMax249_member = ___listOf__stringMax249.AddMember("member", ___stringMax249)
-
-	___listOf__stringMax256_member = ___listOf__stringMax256.AddMember("member", ___stringMax256)
-
-	ProvisionedThroughput_Enabled = ProvisionedThroughput.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	ProvisionedThroughput_VolumeThroughput = ProvisionedThroughput.AddMember("VolumeThroughput", ___integer, &smithytraits.JSONName{Name: "volumeThroughput"})
-
-	BrokerEBSVolumeInfo_KafkaBrokerNodeId = BrokerEBSVolumeInfo.AddMember("KafkaBrokerNodeId", ___string, &smithytraits.JSONName{Name: "kafkaBrokerNodeId"})
-
-	BrokerEBSVolumeInfo_ProvisionedThroughput = BrokerEBSVolumeInfo.AddMember("ProvisionedThroughput", ProvisionedThroughput, &smithytraits.JSONName{Name: "provisionedThroughput"})
-
-	BrokerEBSVolumeInfo_VolumeSizeGB = BrokerEBSVolumeInfo.AddMember("VolumeSizeGB", ___integer, &smithytraits.JSONName{Name: "volumeSizeGB"})
-
-	___listOfBrokerEBSVolumeInfo_member = ___listOfBrokerEBSVolumeInfo.AddMember("member", BrokerEBSVolumeInfo)
-
-	ChannelStatus_CREATING = ChannelStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ChannelStatus_ACTIVE = ChannelStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ChannelStatus_UPDATING = ChannelStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ChannelStatus_DELETING = ChannelStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ChannelStatus_FAILED = ChannelStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ChannelStatus_SUSPENDING = ChannelStatus.AddMember("SUSPENDING", smithyprelude.Unit)
-
-	ChannelStatus_SUSPENDED = ChannelStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	ChannelDestinationType_ICEBERG = ChannelDestinationType.AddMember("ICEBERG", smithyprelude.Unit)
-
-	ChannelDestinationType_S3 = ChannelDestinationType.AddMember("S3", smithyprelude.Unit)
-
-	ChannelInfo_ChannelArn = ChannelInfo.AddMember("ChannelArn", ___string, &smithytraits.JSONName{Name: "channelArn"})
-
-	ChannelInfo_ChannelName = ChannelInfo.AddMember("ChannelName", ___string, &smithytraits.JSONName{Name: "channelName"})
-
-	ChannelInfo_Status = ChannelInfo.AddMember("Status", ChannelStatus, &smithytraits.JSONName{Name: "status"})
-
-	ChannelInfo_CreationTime = ChannelInfo.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ChannelInfo_DestinationType = ChannelInfo.AddMember("DestinationType", ChannelDestinationType, &smithytraits.JSONName{Name: "destinationType"})
-
-	ChannelInfo_ClusterOperationArn = ChannelInfo.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	___listOfChannelInfo_member = ___listOfChannelInfo.AddMember("member", ChannelInfo)
-
-	VpcConnectionState_CREATING = VpcConnectionState.AddMember("CREATING", smithyprelude.Unit)
-
-	VpcConnectionState_AVAILABLE = VpcConnectionState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	VpcConnectionState_INACTIVE = VpcConnectionState.AddMember("INACTIVE", smithyprelude.Unit)
-
-	VpcConnectionState_DEACTIVATING = VpcConnectionState.AddMember("DEACTIVATING", smithyprelude.Unit)
-
-	VpcConnectionState_DELETING = VpcConnectionState.AddMember("DELETING", smithyprelude.Unit)
-
-	VpcConnectionState_FAILED = VpcConnectionState.AddMember("FAILED", smithyprelude.Unit)
-
-	VpcConnectionState_REJECTED = VpcConnectionState.AddMember("REJECTED", smithyprelude.Unit)
-
-	VpcConnectionState_REJECTING = VpcConnectionState.AddMember("REJECTING", smithyprelude.Unit)
-
-	ClientVpcConnection_Authentication = ClientVpcConnection.AddMember("Authentication", ___string, &smithytraits.JSONName{Name: "authentication"})
-
-	ClientVpcConnection_CreationTime = ClientVpcConnection.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ClientVpcConnection_State = ClientVpcConnection.AddMember("State", VpcConnectionState, &smithytraits.JSONName{Name: "state"})
-
-	ClientVpcConnection_VpcConnectionArn = ClientVpcConnection.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	ClientVpcConnection_Owner = ClientVpcConnection.AddMember("Owner", ___string, &smithytraits.JSONName{Name: "owner"})
-
-	___listOfClientVpcConnection_member = ___listOfClientVpcConnection.AddMember("member", ClientVpcConnection)
-
-	ClusterType_PROVISIONED = ClusterType.AddMember("PROVISIONED", smithyprelude.Unit)
-
-	ClusterType_SERVERLESS = ClusterType.AddMember("SERVERLESS", smithyprelude.Unit)
-
-	ClusterState_ACTIVE = ClusterState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ClusterState_CREATING = ClusterState.AddMember("CREATING", smithyprelude.Unit)
-
-	ClusterState_DELETING = ClusterState.AddMember("DELETING", smithyprelude.Unit)
-
-	ClusterState_FAILED = ClusterState.AddMember("FAILED", smithyprelude.Unit)
-
-	ClusterState_HEALING = ClusterState.AddMember("HEALING", smithyprelude.Unit)
-
-	ClusterState_MAINTENANCE = ClusterState.AddMember("MAINTENANCE", smithyprelude.Unit)
-
-	ClusterState_REBOOTING_BROKER = ClusterState.AddMember("REBOOTING_BROKER", smithyprelude.Unit)
-
-	ClusterState_UPDATING = ClusterState.AddMember("UPDATING", smithyprelude.Unit)
-
-	StateInfo_Code = StateInfo.AddMember("Code", ___string, &smithytraits.JSONName{Name: "code"})
-
-	StateInfo_Message = StateInfo.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	___mapOf__string_key = ___mapOf__string.AddMember("key", ___string)
-
-	___mapOf__string_value = ___mapOf__string.AddMember("value", ___string)
-
-	BrokerAZDistribution_DEFAULT = BrokerAZDistribution.AddMember("DEFAULT", smithyprelude.Unit)
-
-	EBSStorageInfo_ProvisionedThroughput = EBSStorageInfo.AddMember("ProvisionedThroughput", ProvisionedThroughput, &smithytraits.JSONName{Name: "provisionedThroughput"})
-
-	EBSStorageInfo_VolumeSize = EBSStorageInfo.AddMember("VolumeSize", ___integerMin1Max16384, &smithytraits.JSONName{Name: "volumeSize"})
-
-	StorageInfo_EbsStorageInfo = StorageInfo.AddMember("EbsStorageInfo", EBSStorageInfo, &smithytraits.JSONName{Name: "ebsStorageInfo"})
-
-	PublicAccess_Type = PublicAccess.AddMember("Type", ___string, &smithytraits.JSONName{Name: "type"})
-
-	VpcConnectivityScram_Enabled = VpcConnectivityScram.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	VpcConnectivityIam_Enabled = VpcConnectivityIam.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	VpcConnectivitySasl_Scram = VpcConnectivitySasl.AddMember("Scram", VpcConnectivityScram, &smithytraits.JSONName{Name: "scram"})
-
-	VpcConnectivitySasl_Iam = VpcConnectivitySasl.AddMember("Iam", VpcConnectivityIam, &smithytraits.JSONName{Name: "iam"})
-
-	VpcConnectivityTls_Enabled = VpcConnectivityTls.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	VpcConnectivityClientAuthentication_Sasl = VpcConnectivityClientAuthentication.AddMember("Sasl", VpcConnectivitySasl, &smithytraits.JSONName{Name: "sasl"})
-
-	VpcConnectivityClientAuthentication_Tls = VpcConnectivityClientAuthentication.AddMember("Tls", VpcConnectivityTls, &smithytraits.JSONName{Name: "tls"})
-
-	VpcConnectivity_ClientAuthentication = VpcConnectivity.AddMember("ClientAuthentication", VpcConnectivityClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	NetworkType_IPV4 = NetworkType.AddMember("IPV4", smithyprelude.Unit)
-
-	NetworkType_DUAL = NetworkType.AddMember("DUAL", smithyprelude.Unit)
-
-	ConnectivityInfo_PublicAccess = ConnectivityInfo.AddMember("PublicAccess", PublicAccess, &smithytraits.JSONName{Name: "publicAccess"})
-
-	ConnectivityInfo_VpcConnectivity = ConnectivityInfo.AddMember("VpcConnectivity", VpcConnectivity, &smithytraits.JSONName{Name: "vpcConnectivity"})
-
-	ConnectivityInfo_NetworkType = ConnectivityInfo.AddMember("NetworkType", NetworkType, &smithytraits.JSONName{Name: "networkType"})
-
-	BrokerNodeGroupInfo_BrokerAZDistribution = BrokerNodeGroupInfo.AddMember("BrokerAZDistribution", BrokerAZDistribution, &smithytraits.JSONName{Name: "brokerAZDistribution"})
-
-	BrokerNodeGroupInfo_ClientSubnets = BrokerNodeGroupInfo.AddMember("ClientSubnets", ___listOf__string, &smithytraits.JSONName{Name: "clientSubnets"})
-
-	BrokerNodeGroupInfo_InstanceType = BrokerNodeGroupInfo.AddMember("InstanceType", ___stringMin5Max32, &smithytraits.JSONName{Name: "instanceType"})
-
-	BrokerNodeGroupInfo_SecurityGroups = BrokerNodeGroupInfo.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	BrokerNodeGroupInfo_StorageInfo = BrokerNodeGroupInfo.AddMember("StorageInfo", StorageInfo, &smithytraits.JSONName{Name: "storageInfo"})
-
-	BrokerNodeGroupInfo_ConnectivityInfo = BrokerNodeGroupInfo.AddMember("ConnectivityInfo", ConnectivityInfo, &smithytraits.JSONName{Name: "connectivityInfo"})
-
-	BrokerNodeGroupInfo_ZoneIds = BrokerNodeGroupInfo.AddMember("ZoneIds", ___listOf__string, &smithytraits.JSONName{Name: "zoneIds"})
-
-	RebalancingStatus_PAUSED = RebalancingStatus.AddMember("PAUSED", smithyprelude.Unit)
-
-	RebalancingStatus_ACTIVE = RebalancingStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Rebalancing_Status = Rebalancing.AddMember("Status", RebalancingStatus, &smithytraits.JSONName{Name: "status"})
-
-	BrokerSoftwareInfo_ConfigurationArn = BrokerSoftwareInfo.AddMember("ConfigurationArn", ___string, &smithytraits.JSONName{Name: "configurationArn"})
-
-	BrokerSoftwareInfo_ConfigurationRevision = BrokerSoftwareInfo.AddMember("ConfigurationRevision", ___long, &smithytraits.JSONName{Name: "configurationRevision"})
-
-	BrokerSoftwareInfo_KafkaVersion = BrokerSoftwareInfo.AddMember("KafkaVersion", ___string, &smithytraits.JSONName{Name: "kafkaVersion"})
-
-	Scram_Enabled = Scram.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	Iam_Enabled = Iam.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	Sasl_Scram = Sasl.AddMember("Scram", Scram, &smithytraits.JSONName{Name: "scram"})
-
-	Sasl_Iam = Sasl.AddMember("Iam", Iam, &smithytraits.JSONName{Name: "iam"})
-
-	Tls_CertificateAuthorityArnList = Tls.AddMember("CertificateAuthorityArnList", ___listOf__string, &smithytraits.JSONName{Name: "certificateAuthorityArnList"})
-
-	Tls_Enabled = Tls.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	Unauthenticated_Enabled = Unauthenticated.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	ClientAuthentication_Sasl = ClientAuthentication.AddMember("Sasl", Sasl, &smithytraits.JSONName{Name: "sasl"})
-
-	ClientAuthentication_Tls = ClientAuthentication.AddMember("Tls", Tls, &smithytraits.JSONName{Name: "tls"})
-
-	ClientAuthentication_Unauthenticated = ClientAuthentication.AddMember("Unauthenticated", Unauthenticated, &smithytraits.JSONName{Name: "unauthenticated"})
-
-	EncryptionAtRest_DataVolumeKMSKeyId = EncryptionAtRest.AddMember("DataVolumeKMSKeyId", ___string, &smithytraits.JSONName{Name: "dataVolumeKMSKeyId"})
-
-	ClientBroker_TLS = ClientBroker.AddMember("TLS", smithyprelude.Unit)
-
-	ClientBroker_TLS_PLAINTEXT = ClientBroker.AddMember("TLS_PLAINTEXT", smithyprelude.Unit)
-
-	ClientBroker_PLAINTEXT = ClientBroker.AddMember("PLAINTEXT", smithyprelude.Unit)
-
-	EncryptionInTransit_ClientBroker = EncryptionInTransit.AddMember("ClientBroker", ClientBroker, &smithytraits.JSONName{Name: "clientBroker"})
-
-	EncryptionInTransit_InCluster = EncryptionInTransit.AddMember("InCluster", ___boolean, &smithytraits.JSONName{Name: "inCluster"})
-
-	EncryptionInfo_EncryptionAtRest = EncryptionInfo.AddMember("EncryptionAtRest", EncryptionAtRest, &smithytraits.JSONName{Name: "encryptionAtRest"})
-
-	EncryptionInfo_EncryptionInTransit = EncryptionInfo.AddMember("EncryptionInTransit", EncryptionInTransit, &smithytraits.JSONName{Name: "encryptionInTransit"})
-
-	EnhancedMonitoring_DEFAULT = EnhancedMonitoring.AddMember("DEFAULT", smithyprelude.Unit)
-
-	EnhancedMonitoring_PER_BROKER = EnhancedMonitoring.AddMember("PER_BROKER", smithyprelude.Unit)
-
-	EnhancedMonitoring_PER_TOPIC_PER_BROKER = EnhancedMonitoring.AddMember("PER_TOPIC_PER_BROKER", smithyprelude.Unit)
-
-	EnhancedMonitoring_PER_TOPIC_PER_PARTITION = EnhancedMonitoring.AddMember("PER_TOPIC_PER_PARTITION", smithyprelude.Unit)
-
-	JmxExporterInfo_EnabledInBroker = JmxExporterInfo.AddMember("EnabledInBroker", ___boolean, &smithytraits.JSONName{Name: "enabledInBroker"})
-
-	NodeExporterInfo_EnabledInBroker = NodeExporterInfo.AddMember("EnabledInBroker", ___boolean, &smithytraits.JSONName{Name: "enabledInBroker"})
-
-	PrometheusInfo_JmxExporter = PrometheusInfo.AddMember("JmxExporter", JmxExporterInfo, &smithytraits.JSONName{Name: "jmxExporter"})
-
-	PrometheusInfo_NodeExporter = PrometheusInfo.AddMember("NodeExporter", NodeExporterInfo, &smithytraits.JSONName{Name: "nodeExporter"})
-
-	OpenMonitoringInfo_Prometheus = OpenMonitoringInfo.AddMember("Prometheus", PrometheusInfo, &smithytraits.JSONName{Name: "prometheus"})
-
-	CloudWatchLogs_Enabled = CloudWatchLogs.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	CloudWatchLogs_LogGroup = CloudWatchLogs.AddMember("LogGroup", ___string, &smithytraits.JSONName{Name: "logGroup"})
-
-	Firehose_DeliveryStream = Firehose.AddMember("DeliveryStream", ___string, &smithytraits.JSONName{Name: "deliveryStream"})
-
-	Firehose_Enabled = Firehose.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	S3_Bucket = S3.AddMember("Bucket", ___string, &smithytraits.JSONName{Name: "bucket"})
-
-	S3_Enabled = S3.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	S3_Prefix = S3.AddMember("Prefix", ___string, &smithytraits.JSONName{Name: "prefix"})
-
-	AuthorizerLogs_CloudWatchLogs = AuthorizerLogs.AddMember("CloudWatchLogs", CloudWatchLogs, &smithytraits.JSONName{Name: "cloudWatchLogs"})
-
-	AuthorizerLogs_Firehose = AuthorizerLogs.AddMember("Firehose", Firehose, &smithytraits.JSONName{Name: "firehose"})
-
-	AuthorizerLogs_S3 = AuthorizerLogs.AddMember("S3", S3, &smithytraits.JSONName{Name: "s3"})
-
-	BrokerLogs_CloudWatchLogs = BrokerLogs.AddMember("CloudWatchLogs", CloudWatchLogs, &smithytraits.JSONName{Name: "cloudWatchLogs"})
-
-	BrokerLogs_Firehose = BrokerLogs.AddMember("Firehose", Firehose, &smithytraits.JSONName{Name: "firehose"})
-
-	BrokerLogs_S3 = BrokerLogs.AddMember("S3", S3, &smithytraits.JSONName{Name: "s3"})
-
-	LoggingInfo_AuthorizerLogs = LoggingInfo.AddMember("AuthorizerLogs", AuthorizerLogs, &smithytraits.JSONName{Name: "authorizerLogs"})
-
-	LoggingInfo_BrokerLogs = LoggingInfo.AddMember("BrokerLogs", BrokerLogs, &smithytraits.JSONName{Name: "brokerLogs"})
-
-	StorageMode_LOCAL = StorageMode.AddMember("LOCAL", smithyprelude.Unit)
-
-	StorageMode_TIERED = StorageMode.AddMember("TIERED", smithyprelude.Unit)
-
-	CustomerActionStatus_CRITICAL_ACTION_REQUIRED = CustomerActionStatus.AddMember("CRITICAL_ACTION_REQUIRED", smithyprelude.Unit)
-
-	CustomerActionStatus_ACTION_RECOMMENDED = CustomerActionStatus.AddMember("ACTION_RECOMMENDED", smithyprelude.Unit)
-
-	CustomerActionStatus_NONE = CustomerActionStatus.AddMember("NONE", smithyprelude.Unit)
-
-	Provisioned_BrokerNodeGroupInfo = Provisioned.AddMember("BrokerNodeGroupInfo", BrokerNodeGroupInfo, &smithytraits.JSONName{Name: "brokerNodeGroupInfo"})
-
-	Provisioned_Rebalancing = Provisioned.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	Provisioned_CurrentBrokerSoftwareInfo = Provisioned.AddMember("CurrentBrokerSoftwareInfo", BrokerSoftwareInfo, &smithytraits.JSONName{Name: "currentBrokerSoftwareInfo"})
-
-	Provisioned_ClientAuthentication = Provisioned.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	Provisioned_EncryptionInfo = Provisioned.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	Provisioned_EnhancedMonitoring = Provisioned.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	Provisioned_OpenMonitoring = Provisioned.AddMember("OpenMonitoring", OpenMonitoringInfo, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	Provisioned_LoggingInfo = Provisioned.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	Provisioned_NumberOfBrokerNodes = Provisioned.AddMember("NumberOfBrokerNodes", ___integerMin1Max15, &smithytraits.JSONName{Name: "numberOfBrokerNodes"})
-
-	Provisioned_ZookeeperConnectString = Provisioned.AddMember("ZookeeperConnectString", ___string, &smithytraits.JSONName{Name: "zookeeperConnectString"})
-
-	Provisioned_ZookeeperConnectStringTls = Provisioned.AddMember("ZookeeperConnectStringTls", ___string, &smithytraits.JSONName{Name: "zookeeperConnectStringTls"})
-
-	Provisioned_StorageMode = Provisioned.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	Provisioned_CustomerActionStatus = Provisioned.AddMember("CustomerActionStatus", CustomerActionStatus, &smithytraits.JSONName{Name: "customerActionStatus"})
-
-	VpcConfig_SubnetIds = VpcConfig.AddMember("SubnetIds", ___listOf__string, &smithytraits.JSONName{Name: "subnetIds"})
-
-	VpcConfig_SecurityGroupIds = VpcConfig.AddMember("SecurityGroupIds", ___listOf__string, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	___listOfVpcConfig_member = ___listOfVpcConfig.AddMember("member", VpcConfig)
-
-	ServerlessSasl_Iam = ServerlessSasl.AddMember("Iam", Iam, &smithytraits.JSONName{Name: "iam"})
-
-	ServerlessClientAuthentication_Sasl = ServerlessClientAuthentication.AddMember("Sasl", ServerlessSasl, &smithytraits.JSONName{Name: "sasl"})
-
-	ServerlessConnectivityInfo_NetworkType = ServerlessConnectivityInfo.AddMember("NetworkType", NetworkType, &smithytraits.JSONName{Name: "networkType"})
-
-	Serverless_VpcConfigs = Serverless.AddMember("VpcConfigs", ___listOfVpcConfig, &smithytraits.JSONName{Name: "vpcConfigs"})
-
-	Serverless_ClientAuthentication = Serverless.AddMember("ClientAuthentication", ServerlessClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	Serverless_ConnectivityInfo = Serverless.AddMember("ConnectivityInfo", ServerlessConnectivityInfo, &smithytraits.JSONName{Name: "connectivityInfo"})
-
-	Cluster_ActiveOperationArn = Cluster.AddMember("ActiveOperationArn", ___string, &smithytraits.JSONName{Name: "activeOperationArn"})
-
-	Cluster_ClusterType = Cluster.AddMember("ClusterType", ClusterType, &smithytraits.JSONName{Name: "clusterType"})
-
-	Cluster_ClusterArn = Cluster.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	Cluster_ClusterName = Cluster.AddMember("ClusterName", ___string, &smithytraits.JSONName{Name: "clusterName"})
-
-	Cluster_CreationTime = Cluster.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	Cluster_CurrentVersion = Cluster.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	Cluster_State = Cluster.AddMember("State", ClusterState, &smithytraits.JSONName{Name: "state"})
-
-	Cluster_StateInfo = Cluster.AddMember("StateInfo", StateInfo, &smithytraits.JSONName{Name: "stateInfo"})
-
-	Cluster_Tags = Cluster.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	Cluster_Provisioned = Cluster.AddMember("Provisioned", Provisioned, &smithytraits.JSONName{Name: "provisioned"})
-
-	Cluster_Serverless = Cluster.AddMember("Serverless", Serverless, &smithytraits.JSONName{Name: "serverless"})
-
-	___listOfCluster_member = ___listOfCluster.AddMember("member", Cluster)
-
-	JmxExporter_EnabledInBroker = JmxExporter.AddMember("EnabledInBroker", ___boolean, &smithytraits.JSONName{Name: "enabledInBroker"})
-
-	NodeExporter_EnabledInBroker = NodeExporter.AddMember("EnabledInBroker", ___boolean, &smithytraits.JSONName{Name: "enabledInBroker"})
-
-	Prometheus_JmxExporter = Prometheus.AddMember("JmxExporter", JmxExporter, &smithytraits.JSONName{Name: "jmxExporter"})
-
-	Prometheus_NodeExporter = Prometheus.AddMember("NodeExporter", NodeExporter, &smithytraits.JSONName{Name: "nodeExporter"})
-
-	OpenMonitoring_Prometheus = OpenMonitoring.AddMember("Prometheus", Prometheus, &smithytraits.JSONName{Name: "prometheus"})
-
-	ClusterInfo_ActiveOperationArn = ClusterInfo.AddMember("ActiveOperationArn", ___string, &smithytraits.JSONName{Name: "activeOperationArn"})
-
-	ClusterInfo_BrokerNodeGroupInfo = ClusterInfo.AddMember("BrokerNodeGroupInfo", BrokerNodeGroupInfo, &smithytraits.JSONName{Name: "brokerNodeGroupInfo"})
-
-	ClusterInfo_Rebalancing = ClusterInfo.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	ClusterInfo_ClientAuthentication = ClusterInfo.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	ClusterInfo_ClusterArn = ClusterInfo.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	ClusterInfo_ClusterName = ClusterInfo.AddMember("ClusterName", ___string, &smithytraits.JSONName{Name: "clusterName"})
-
-	ClusterInfo_CreationTime = ClusterInfo.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ClusterInfo_CurrentBrokerSoftwareInfo = ClusterInfo.AddMember("CurrentBrokerSoftwareInfo", BrokerSoftwareInfo, &smithytraits.JSONName{Name: "currentBrokerSoftwareInfo"})
-
-	ClusterInfo_CurrentVersion = ClusterInfo.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	ClusterInfo_EncryptionInfo = ClusterInfo.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	ClusterInfo_EnhancedMonitoring = ClusterInfo.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	ClusterInfo_OpenMonitoring = ClusterInfo.AddMember("OpenMonitoring", OpenMonitoring, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	ClusterInfo_LoggingInfo = ClusterInfo.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	ClusterInfo_NumberOfBrokerNodes = ClusterInfo.AddMember("NumberOfBrokerNodes", ___integer, &smithytraits.JSONName{Name: "numberOfBrokerNodes"})
-
-	ClusterInfo_State = ClusterInfo.AddMember("State", ClusterState, &smithytraits.JSONName{Name: "state"})
-
-	ClusterInfo_StateInfo = ClusterInfo.AddMember("StateInfo", StateInfo, &smithytraits.JSONName{Name: "stateInfo"})
-
-	ClusterInfo_Tags = ClusterInfo.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	ClusterInfo_ZookeeperConnectString = ClusterInfo.AddMember("ZookeeperConnectString", ___string, &smithytraits.JSONName{Name: "zookeeperConnectString"})
-
-	ClusterInfo_ZookeeperConnectStringTls = ClusterInfo.AddMember("ZookeeperConnectStringTls", ___string, &smithytraits.JSONName{Name: "zookeeperConnectStringTls"})
-
-	ClusterInfo_StorageMode = ClusterInfo.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	ClusterInfo_CustomerActionStatus = ClusterInfo.AddMember("CustomerActionStatus", CustomerActionStatus, &smithytraits.JSONName{Name: "customerActionStatus"})
-
-	___listOfClusterInfo_member = ___listOfClusterInfo.AddMember("member", ClusterInfo)
-
-	ErrorInfo_ErrorCode = ErrorInfo.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	ErrorInfo_ErrorString = ErrorInfo.AddMember("ErrorString", ___string, &smithytraits.JSONName{Name: "errorString"})
-
-	ClusterOperationStepInfo_StepStatus = ClusterOperationStepInfo.AddMember("StepStatus", ___string, &smithytraits.JSONName{Name: "stepStatus"})
-
-	ClusterOperationStep_StepInfo = ClusterOperationStep.AddMember("StepInfo", ClusterOperationStepInfo, &smithytraits.JSONName{Name: "stepInfo"})
-
-	ClusterOperationStep_StepName = ClusterOperationStep.AddMember("StepName", ___string, &smithytraits.JSONName{Name: "stepName"})
-
-	___listOfClusterOperationStep_member = ___listOfClusterOperationStep.AddMember("member", ClusterOperationStep)
-
-	ConfigurationInfo_Arn = ConfigurationInfo.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	ConfigurationInfo_Revision = ConfigurationInfo.AddMember("Revision", ___long, &smithytraits.JSONName{Name: "revision"})
-
-	ZookeeperAccess_Enabled = ZookeeperAccess.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	BrokerCountUpdateInfo_CreatedBrokerIds = BrokerCountUpdateInfo.AddMember("CreatedBrokerIds", ___listOf__double, &smithytraits.JSONName{Name: "createdBrokerIds"})
-
-	BrokerCountUpdateInfo_DeletedBrokerIds = BrokerCountUpdateInfo.AddMember("DeletedBrokerIds", ___listOf__double, &smithytraits.JSONName{Name: "deletedBrokerIds"})
-
-	MutableClusterInfo_BrokerEBSVolumeInfo = MutableClusterInfo.AddMember("BrokerEBSVolumeInfo", ___listOfBrokerEBSVolumeInfo, &smithytraits.JSONName{Name: "brokerEBSVolumeInfo"})
-
-	MutableClusterInfo_ConfigurationInfo = MutableClusterInfo.AddMember("ConfigurationInfo", ConfigurationInfo, &smithytraits.JSONName{Name: "configurationInfo"})
-
-	MutableClusterInfo_NumberOfBrokerNodes = MutableClusterInfo.AddMember("NumberOfBrokerNodes", ___integer, &smithytraits.JSONName{Name: "numberOfBrokerNodes"})
-
-	MutableClusterInfo_EnhancedMonitoring = MutableClusterInfo.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	MutableClusterInfo_OpenMonitoring = MutableClusterInfo.AddMember("OpenMonitoring", OpenMonitoring, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	MutableClusterInfo_ZookeeperAccess = MutableClusterInfo.AddMember("ZookeeperAccess", ZookeeperAccess, &smithytraits.JSONName{Name: "zookeeperAccess"})
-
-	MutableClusterInfo_KafkaVersion = MutableClusterInfo.AddMember("KafkaVersion", ___string, &smithytraits.JSONName{Name: "kafkaVersion"})
-
-	MutableClusterInfo_LoggingInfo = MutableClusterInfo.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	MutableClusterInfo_InstanceType = MutableClusterInfo.AddMember("InstanceType", ___stringMin5Max32, &smithytraits.JSONName{Name: "instanceType"})
-
-	MutableClusterInfo_ClientAuthentication = MutableClusterInfo.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	MutableClusterInfo_EncryptionInfo = MutableClusterInfo.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	MutableClusterInfo_ConnectivityInfo = MutableClusterInfo.AddMember("ConnectivityInfo", ConnectivityInfo, &smithytraits.JSONName{Name: "connectivityInfo"})
-
-	MutableClusterInfo_StorageMode = MutableClusterInfo.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	MutableClusterInfo_BrokerCountUpdateInfo = MutableClusterInfo.AddMember("BrokerCountUpdateInfo", BrokerCountUpdateInfo, &smithytraits.JSONName{Name: "brokerCountUpdateInfo"})
-
-	MutableClusterInfo_Rebalancing = MutableClusterInfo.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	UserIdentityType_AWSACCOUNT = UserIdentityType.AddMember("AWSACCOUNT", smithyprelude.Unit)
-
-	UserIdentityType_AWSSERVICE = UserIdentityType.AddMember("AWSSERVICE", smithyprelude.Unit)
-
-	UserIdentity_Type = UserIdentity.AddMember("Type", UserIdentityType, &smithytraits.JSONName{Name: "type"})
-
-	UserIdentity_PrincipalId = UserIdentity.AddMember("PrincipalId", ___string, &smithytraits.JSONName{Name: "principalId"})
-
-	VpcConnectionInfo_VpcConnectionArn = VpcConnectionInfo.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	VpcConnectionInfo_Owner = VpcConnectionInfo.AddMember("Owner", ___string, &smithytraits.JSONName{Name: "owner"})
-
-	VpcConnectionInfo_UserIdentity = VpcConnectionInfo.AddMember("UserIdentity", UserIdentity, &smithytraits.JSONName{Name: "userIdentity"})
-
-	VpcConnectionInfo_CreationTime = VpcConnectionInfo.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ClusterOperationInfo_ClientRequestId = ClusterOperationInfo.AddMember("ClientRequestId", ___string, &smithytraits.JSONName{Name: "clientRequestId"})
-
-	ClusterOperationInfo_ClusterArn = ClusterOperationInfo.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	ClusterOperationInfo_CreationTime = ClusterOperationInfo.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ClusterOperationInfo_EndTime = ClusterOperationInfo.AddMember("EndTime", ___timestampIso8601, &smithytraits.JSONName{Name: "endTime"})
-
-	ClusterOperationInfo_ErrorInfo = ClusterOperationInfo.AddMember("ErrorInfo", ErrorInfo, &smithytraits.JSONName{Name: "errorInfo"})
-
-	ClusterOperationInfo_OperationArn = ClusterOperationInfo.AddMember("OperationArn", ___string, &smithytraits.JSONName{Name: "operationArn"})
-
-	ClusterOperationInfo_OperationState = ClusterOperationInfo.AddMember("OperationState", ___string, &smithytraits.JSONName{Name: "operationState"})
-
-	ClusterOperationInfo_OperationSteps = ClusterOperationInfo.AddMember("OperationSteps", ___listOfClusterOperationStep, &smithytraits.JSONName{Name: "operationSteps"})
-
-	ClusterOperationInfo_OperationType = ClusterOperationInfo.AddMember("OperationType", ___string, &smithytraits.JSONName{Name: "operationType"})
-
-	ClusterOperationInfo_SourceClusterInfo = ClusterOperationInfo.AddMember("SourceClusterInfo", MutableClusterInfo, &smithytraits.JSONName{Name: "sourceClusterInfo"})
-
-	ClusterOperationInfo_TargetClusterInfo = ClusterOperationInfo.AddMember("TargetClusterInfo", MutableClusterInfo, &smithytraits.JSONName{Name: "targetClusterInfo"})
-
-	ClusterOperationInfo_VpcConnectionInfo = ClusterOperationInfo.AddMember("VpcConnectionInfo", VpcConnectionInfo, &smithytraits.JSONName{Name: "vpcConnectionInfo"})
-
-	___listOfClusterOperationInfo_member = ___listOfClusterOperationInfo.AddMember("member", ClusterOperationInfo)
-
-	ClusterOperationV2Summary_ClusterArn = ClusterOperationV2Summary.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	ClusterOperationV2Summary_ClusterType = ClusterOperationV2Summary.AddMember("ClusterType", ClusterType, &smithytraits.JSONName{Name: "clusterType"})
-
-	ClusterOperationV2Summary_StartTime = ClusterOperationV2Summary.AddMember("StartTime", ___timestampIso8601, &smithytraits.JSONName{Name: "startTime"})
-
-	ClusterOperationV2Summary_EndTime = ClusterOperationV2Summary.AddMember("EndTime", ___timestampIso8601, &smithytraits.JSONName{Name: "endTime"})
-
-	ClusterOperationV2Summary_OperationArn = ClusterOperationV2Summary.AddMember("OperationArn", ___string, &smithytraits.JSONName{Name: "operationArn"})
-
-	ClusterOperationV2Summary_OperationState = ClusterOperationV2Summary.AddMember("OperationState", ___string, &smithytraits.JSONName{Name: "operationState"})
-
-	ClusterOperationV2Summary_OperationType = ClusterOperationV2Summary.AddMember("OperationType", ___string, &smithytraits.JSONName{Name: "operationType"})
-
-	___listOfClusterOperationV2Summary_member = ___listOfClusterOperationV2Summary.AddMember("member", ClusterOperationV2Summary)
-
-	CompatibleKafkaVersion_SourceVersion = CompatibleKafkaVersion.AddMember("SourceVersion", ___string, &smithytraits.JSONName{Name: "sourceVersion"})
-
-	CompatibleKafkaVersion_TargetVersions = CompatibleKafkaVersion.AddMember("TargetVersions", ___listOf__string, &smithytraits.JSONName{Name: "targetVersions"})
-
-	___listOfCompatibleKafkaVersion_member = ___listOfCompatibleKafkaVersion.AddMember("member", CompatibleKafkaVersion)
-
-	ConfigurationRevision_CreationTime = ConfigurationRevision.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ConfigurationRevision_Description = ConfigurationRevision.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	ConfigurationRevision_Revision = ConfigurationRevision.AddMember("Revision", ___long, &smithytraits.JSONName{Name: "revision"})
-
-	ConfigurationState_ACTIVE = ConfigurationState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ConfigurationState_DELETING = ConfigurationState.AddMember("DELETING", smithyprelude.Unit)
-
-	ConfigurationState_DELETE_FAILED = ConfigurationState.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	Configuration_Arn = Configuration.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	Configuration_CreationTime = Configuration.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	Configuration_Description = Configuration.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	Configuration_KafkaVersions = Configuration.AddMember("KafkaVersions", ___listOf__string, &smithytraits.JSONName{Name: "kafkaVersions"})
-
-	Configuration_LatestRevision = Configuration.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	Configuration_Name = Configuration.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	Configuration_State = Configuration.AddMember("State", ConfigurationState, &smithytraits.JSONName{Name: "state"})
-
-	___listOfConfiguration_member = ___listOfConfiguration.AddMember("member", Configuration)
-
-	___listOfConfigurationRevision_member = ___listOfConfigurationRevision.AddMember("member", ConfigurationRevision)
-
-	PartitionStrategy_TIME_HOUR = PartitionStrategy.AddMember("TIME_HOUR", smithyprelude.Unit)
-
-	PartitionSource_SourceName = PartitionSource.AddMember("SourceName", ___string, &smithytraits.JSONName{Name: "sourceName"})
-
-	___listOfPartitionSource_member = ___listOfPartitionSource.AddMember("member", PartitionSource)
-
-	PartitionSpec_PartitionStrategy = PartitionSpec.AddMember("PartitionStrategy", PartitionStrategy, &smithytraits.JSONName{Name: "partitionStrategy"})
-
-	PartitionSpec_SourceList = PartitionSpec.AddMember("SourceList", ___listOfPartitionSource, &smithytraits.JSONName{Name: "sourceList"})
-
-	DestinationTable_DestinationDatabaseName = DestinationTable.AddMember("DestinationDatabaseName", ___string, &smithytraits.JSONName{Name: "destinationDatabaseName"})
-
-	DestinationTable_DestinationTableName = DestinationTable.AddMember("DestinationTableName", ___string, &smithytraits.JSONName{Name: "destinationTableName"})
-
-	DestinationTable_PartitionSpec = DestinationTable.AddMember("PartitionSpec", PartitionSpec, &smithytraits.JSONName{Name: "partitionSpec"})
-
-	___listOfDestinationTable_member = ___listOfDestinationTable.AddMember("member", DestinationTable)
-
-	AmazonMskCluster_MskClusterArn = AmazonMskCluster.AddMember("MskClusterArn", ___string, &smithytraits.JSONName{Name: "mskClusterArn"})
-
-	ApacheKafkaCluster_ApacheKafkaClusterId = ApacheKafkaCluster.AddMember("ApacheKafkaClusterId", ___string, &smithytraits.JSONName{Name: "apacheKafkaClusterId"})
-
-	ApacheKafkaCluster_BootstrapBrokerString = ApacheKafkaCluster.AddMember("BootstrapBrokerString", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerString"})
-
-	KafkaClusterClientVpcConfig_SecurityGroupIds = KafkaClusterClientVpcConfig.AddMember("SecurityGroupIds", ___listOf__string, &smithytraits.JSONName{Name: "securityGroupIds"})
-
-	KafkaClusterClientVpcConfig_SubnetIds = KafkaClusterClientVpcConfig.AddMember("SubnetIds", ___listOf__string, &smithytraits.JSONName{Name: "subnetIds"})
-
-	KafkaClusterSaslScramMechanism_SHA256 = KafkaClusterSaslScramMechanism.AddMember("SHA256", smithyprelude.Unit)
-
-	KafkaClusterSaslScramMechanism_SHA512 = KafkaClusterSaslScramMechanism.AddMember("SHA512", smithyprelude.Unit)
-
-	KafkaClusterSaslScramAuthentication_Mechanism = KafkaClusterSaslScramAuthentication.AddMember("Mechanism", KafkaClusterSaslScramMechanism, &smithytraits.JSONName{Name: "mechanism"})
-
-	KafkaClusterSaslScramAuthentication_SecretArn = KafkaClusterSaslScramAuthentication.AddMember("SecretArn", ___string, &smithytraits.JSONName{Name: "secretArn"})
-
-	KafkaClusterMTLSAuthentication_SecretArn = KafkaClusterMTLSAuthentication.AddMember("SecretArn", ___string, &smithytraits.JSONName{Name: "secretArn"})
-
-	KafkaClusterOAuthClientCredentials_TokenRequestSecretArn = KafkaClusterOAuthClientCredentials.AddMember("TokenRequestSecretArn", ___string, &smithytraits.JSONName{Name: "tokenRequestSecretArn"})
-
-	JwtSigningAlgorithm_RS256 = JwtSigningAlgorithm.AddMember("RS256", smithyprelude.Unit)
-
-	JwtSigningAlgorithm_ES384 = JwtSigningAlgorithm.AddMember("ES384", smithyprelude.Unit)
-
-	KafkaClusterOAuthIamJwtBearer_Audience = KafkaClusterOAuthIamJwtBearer.AddMember("Audience", ___string, &smithytraits.JSONName{Name: "audience"})
-
-	KafkaClusterOAuthIamJwtBearer_SigningAlgorithm = KafkaClusterOAuthIamJwtBearer.AddMember("SigningAlgorithm", JwtSigningAlgorithm, &smithytraits.JSONName{Name: "signingAlgorithm"})
-
-	KafkaClusterOAuthIamJwtBearer_TokenRequestSecretArn = KafkaClusterOAuthIamJwtBearer.AddMember("TokenRequestSecretArn", ___string, &smithytraits.JSONName{Name: "tokenRequestSecretArn"})
-
-	KafkaClusterOAuthClientCredentialsAssertion_Audience = KafkaClusterOAuthClientCredentialsAssertion.AddMember("Audience", ___string, &smithytraits.JSONName{Name: "audience"})
-
-	KafkaClusterOAuthClientCredentialsAssertion_SigningAlgorithm = KafkaClusterOAuthClientCredentialsAssertion.AddMember("SigningAlgorithm", JwtSigningAlgorithm, &smithytraits.JSONName{Name: "signingAlgorithm"})
-
-	KafkaClusterOAuthClientCredentialsAssertion_TokenRequestSecretArn = KafkaClusterOAuthClientCredentialsAssertion.AddMember("TokenRequestSecretArn", ___string, &smithytraits.JSONName{Name: "tokenRequestSecretArn"})
-
-	TokenEndpointAuthenticationMethod_POST = TokenEndpointAuthenticationMethod.AddMember("POST", smithyprelude.Unit)
-
-	TokenEndpointAuthenticationMethod_BASIC = TokenEndpointAuthenticationMethod.AddMember("BASIC", smithyprelude.Unit)
-
-	TokenEndpointAuthenticationMethod_NONE = TokenEndpointAuthenticationMethod.AddMember("NONE", smithyprelude.Unit)
-
-	KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointUrl = KafkaClusterSaslOAuthBearerAuthentication.AddMember("TokenEndpointUrl", ___string, &smithytraits.JSONName{Name: "tokenEndpointUrl"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_ClientCredentials = KafkaClusterSaslOAuthBearerAuthentication.AddMember("ClientCredentials", KafkaClusterOAuthClientCredentials, &smithytraits.JSONName{Name: "clientCredentials"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_IamJwtBearer = KafkaClusterSaslOAuthBearerAuthentication.AddMember("IamJwtBearer", KafkaClusterOAuthIamJwtBearer, &smithytraits.JSONName{Name: "iamJwtBearer"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_ClientCredentialsAssertion = KafkaClusterSaslOAuthBearerAuthentication.AddMember("ClientCredentialsAssertion", KafkaClusterOAuthClientCredentialsAssertion, &smithytraits.JSONName{Name: "clientCredentialsAssertion"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointAuthenticationMethod = KafkaClusterSaslOAuthBearerAuthentication.AddMember("TokenEndpointAuthenticationMethod", TokenEndpointAuthenticationMethod, &smithytraits.JSONName{Name: "tokenEndpointAuthenticationMethod"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_Scope = KafkaClusterSaslOAuthBearerAuthentication.AddMember("Scope", ___string, &smithytraits.JSONName{Name: "scope"})
-
-	KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointTlsCertificateArn = KafkaClusterSaslOAuthBearerAuthentication.AddMember("TokenEndpointTlsCertificateArn", ___string, &smithytraits.JSONName{Name: "tokenEndpointTlsCertificateArn"})
-
-	KafkaClusterClientAuthentication_SaslScram = KafkaClusterClientAuthentication.AddMember("SaslScram", KafkaClusterSaslScramAuthentication, &smithytraits.JSONName{Name: "saslScram"})
-
-	KafkaClusterClientAuthentication_MTLS = KafkaClusterClientAuthentication.AddMember("MTLS", KafkaClusterMTLSAuthentication, &smithytraits.JSONName{Name: "mTLS"})
-
-	KafkaClusterClientAuthentication_SaslOAuthBearer = KafkaClusterClientAuthentication.AddMember("SaslOAuthBearer", KafkaClusterSaslOAuthBearerAuthentication, &smithytraits.JSONName{Name: "saslOAuthBearer"})
-
-	KafkaClusterEncryptionInTransitType_TLS = KafkaClusterEncryptionInTransitType.AddMember("TLS", smithyprelude.Unit)
-
-	KafkaClusterEncryptionInTransit_EncryptionType = KafkaClusterEncryptionInTransit.AddMember("EncryptionType", KafkaClusterEncryptionInTransitType, &smithytraits.JSONName{Name: "encryptionType"})
-
-	KafkaClusterEncryptionInTransit_RootCaCertificate = KafkaClusterEncryptionInTransit.AddMember("RootCaCertificate", ___string, &smithytraits.JSONName{Name: "rootCaCertificate"})
-
-	KafkaCluster_AmazonMskCluster = KafkaCluster.AddMember("AmazonMskCluster", AmazonMskCluster, &smithytraits.JSONName{Name: "amazonMskCluster"})
-
-	KafkaCluster_ApacheKafkaCluster = KafkaCluster.AddMember("ApacheKafkaCluster", ApacheKafkaCluster, &smithytraits.JSONName{Name: "apacheKafkaCluster"})
-
-	KafkaCluster_VpcConfig = KafkaCluster.AddMember("VpcConfig", KafkaClusterClientVpcConfig, &smithytraits.JSONName{Name: "vpcConfig"})
-
-	KafkaCluster_ClientAuthentication = KafkaCluster.AddMember("ClientAuthentication", KafkaClusterClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	KafkaCluster_EncryptionInTransit = KafkaCluster.AddMember("EncryptionInTransit", KafkaClusterEncryptionInTransit, &smithytraits.JSONName{Name: "encryptionInTransit"})
-
-	___listOfKafkaCluster_member = ___listOfKafkaCluster.AddMember("member", KafkaCluster)
-
-	KafkaClusterDescription_AmazonMskCluster = KafkaClusterDescription.AddMember("AmazonMskCluster", AmazonMskCluster, &smithytraits.JSONName{Name: "amazonMskCluster"})
-
-	KafkaClusterDescription_ApacheKafkaCluster = KafkaClusterDescription.AddMember("ApacheKafkaCluster", ApacheKafkaCluster, &smithytraits.JSONName{Name: "apacheKafkaCluster"})
-
-	KafkaClusterDescription_KafkaClusterAlias = KafkaClusterDescription.AddMember("KafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "kafkaClusterAlias"})
-
-	KafkaClusterDescription_VpcConfig = KafkaClusterDescription.AddMember("VpcConfig", KafkaClusterClientVpcConfig, &smithytraits.JSONName{Name: "vpcConfig"})
-
-	KafkaClusterDescription_ClientAuthentication = KafkaClusterDescription.AddMember("ClientAuthentication", KafkaClusterClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	KafkaClusterDescription_EncryptionInTransit = KafkaClusterDescription.AddMember("EncryptionInTransit", KafkaClusterEncryptionInTransit, &smithytraits.JSONName{Name: "encryptionInTransit"})
-
-	___listOfKafkaClusterDescription_member = ___listOfKafkaClusterDescription.AddMember("member", KafkaClusterDescription)
-
-	KafkaClusterSummary_AmazonMskCluster = KafkaClusterSummary.AddMember("AmazonMskCluster", AmazonMskCluster, &smithytraits.JSONName{Name: "amazonMskCluster"})
-
-	KafkaClusterSummary_ApacheKafkaCluster = KafkaClusterSummary.AddMember("ApacheKafkaCluster", ApacheKafkaCluster, &smithytraits.JSONName{Name: "apacheKafkaCluster"})
-
-	KafkaClusterSummary_KafkaClusterAlias = KafkaClusterSummary.AddMember("KafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "kafkaClusterAlias"})
-
-	___listOfKafkaClusterSummary_member = ___listOfKafkaClusterSummary.AddMember("member", KafkaClusterSummary)
-
-	KafkaVersionStatus_ACTIVE = KafkaVersionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	KafkaVersionStatus_DEPRECATED = KafkaVersionStatus.AddMember("DEPRECATED", smithyprelude.Unit)
-
-	KafkaVersion_Version = KafkaVersion.AddMember("Version", ___string, &smithytraits.JSONName{Name: "version"})
-
-	KafkaVersion_Status = KafkaVersion.AddMember("Status", KafkaVersionStatus, &smithytraits.JSONName{Name: "status"})
-
-	___listOfKafkaVersion_member = ___listOfKafkaVersion.AddMember("member", KafkaVersion)
-
-	BrokerNodeInfo_AttachedENIId = BrokerNodeInfo.AddMember("AttachedENIId", ___string, &smithytraits.JSONName{Name: "attachedENIId"})
-
-	BrokerNodeInfo_BrokerId = BrokerNodeInfo.AddMember("BrokerId", ___double, &smithytraits.JSONName{Name: "brokerId"})
-
-	BrokerNodeInfo_ClientSubnet = BrokerNodeInfo.AddMember("ClientSubnet", ___string, &smithytraits.JSONName{Name: "clientSubnet"})
-
-	BrokerNodeInfo_ClientVpcIpAddress = BrokerNodeInfo.AddMember("ClientVpcIpAddress", ___string, &smithytraits.JSONName{Name: "clientVpcIpAddress"})
-
-	BrokerNodeInfo_CurrentBrokerSoftwareInfo = BrokerNodeInfo.AddMember("CurrentBrokerSoftwareInfo", BrokerSoftwareInfo, &smithytraits.JSONName{Name: "currentBrokerSoftwareInfo"})
-
-	BrokerNodeInfo_Endpoints = BrokerNodeInfo.AddMember("Endpoints", ___listOf__string, &smithytraits.JSONName{Name: "endpoints"})
-
-	ControllerNodeInfo_Endpoints = ControllerNodeInfo.AddMember("Endpoints", ___listOf__string, &smithytraits.JSONName{Name: "endpoints"})
-
-	NodeType_BROKER = NodeType.AddMember("BROKER", smithyprelude.Unit)
-
-	ZookeeperNodeInfo_AttachedENIId = ZookeeperNodeInfo.AddMember("AttachedENIId", ___string, &smithytraits.JSONName{Name: "attachedENIId"})
-
-	ZookeeperNodeInfo_ClientVpcIpAddress = ZookeeperNodeInfo.AddMember("ClientVpcIpAddress", ___string, &smithytraits.JSONName{Name: "clientVpcIpAddress"})
-
-	ZookeeperNodeInfo_Endpoints = ZookeeperNodeInfo.AddMember("Endpoints", ___listOf__string, &smithytraits.JSONName{Name: "endpoints"})
-
-	ZookeeperNodeInfo_ZookeeperId = ZookeeperNodeInfo.AddMember("ZookeeperId", ___double, &smithytraits.JSONName{Name: "zookeeperId"})
-
-	ZookeeperNodeInfo_ZookeeperVersion = ZookeeperNodeInfo.AddMember("ZookeeperVersion", ___string, &smithytraits.JSONName{Name: "zookeeperVersion"})
-
-	NodeInfo_AddedToClusterTime = NodeInfo.AddMember("AddedToClusterTime", ___string, &smithytraits.JSONName{Name: "addedToClusterTime"})
-
-	NodeInfo_BrokerNodeInfo = NodeInfo.AddMember("BrokerNodeInfo", BrokerNodeInfo, &smithytraits.JSONName{Name: "brokerNodeInfo"})
-
-	NodeInfo_ControllerNodeInfo = NodeInfo.AddMember("ControllerNodeInfo", ControllerNodeInfo, &smithytraits.JSONName{Name: "controllerNodeInfo"})
-
-	NodeInfo_InstanceType = NodeInfo.AddMember("InstanceType", ___string, &smithytraits.JSONName{Name: "instanceType"})
-
-	NodeInfo_NodeARN = NodeInfo.AddMember("NodeARN", ___string, &smithytraits.JSONName{Name: "nodeARN"})
-
-	NodeInfo_NodeType = NodeInfo.AddMember("NodeType", NodeType, &smithytraits.JSONName{Name: "nodeType"})
-
-	NodeInfo_ZookeeperNodeInfo = NodeInfo.AddMember("ZookeeperNodeInfo", ZookeeperNodeInfo, &smithytraits.JSONName{Name: "zookeeperNodeInfo"})
-
-	___listOfNodeInfo_member = ___listOfNodeInfo.AddMember("member", NodeInfo)
-
-	ConsumerGroupOffsetSyncMode_LEGACY = ConsumerGroupOffsetSyncMode.AddMember("LEGACY", smithyprelude.Unit)
-
-	ConsumerGroupOffsetSyncMode_ENHANCED = ConsumerGroupOffsetSyncMode.AddMember("ENHANCED", smithyprelude.Unit)
-
-	ConsumerGroupReplication_ConsumerGroupsToExclude = ConsumerGroupReplication.AddMember("ConsumerGroupsToExclude", ___listOf__stringMax256, &smithytraits.JSONName{Name: "consumerGroupsToExclude"})
-
-	ConsumerGroupReplication_ConsumerGroupsToReplicate = ConsumerGroupReplication.AddMember("ConsumerGroupsToReplicate", ___listOf__stringMax256, &smithytraits.JSONName{Name: "consumerGroupsToReplicate"})
-
-	ConsumerGroupReplication_DetectAndCopyNewConsumerGroups = ConsumerGroupReplication.AddMember("DetectAndCopyNewConsumerGroups", ___boolean, &smithytraits.JSONName{Name: "detectAndCopyNewConsumerGroups"})
-
-	ConsumerGroupReplication_SynchroniseConsumerGroupOffsets = ConsumerGroupReplication.AddMember("SynchroniseConsumerGroupOffsets", ___boolean, &smithytraits.JSONName{Name: "synchroniseConsumerGroupOffsets"})
-
-	ConsumerGroupReplication_ConsumerGroupOffsetSyncMode = ConsumerGroupReplication.AddMember("ConsumerGroupOffsetSyncMode", ConsumerGroupOffsetSyncMode, &smithytraits.JSONName{Name: "consumerGroupOffsetSyncMode"})
-
-	TargetCompressionType_NONE = TargetCompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	TargetCompressionType_GZIP = TargetCompressionType.AddMember("GZIP", smithyprelude.Unit)
-
-	TargetCompressionType_SNAPPY = TargetCompressionType.AddMember("SNAPPY", smithyprelude.Unit)
-
-	TargetCompressionType_LZ4 = TargetCompressionType.AddMember("LZ4", smithyprelude.Unit)
-
-	TargetCompressionType_ZSTD = TargetCompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	ReplicationStartingPositionType_LATEST = ReplicationStartingPositionType.AddMember("LATEST", smithyprelude.Unit)
-
-	ReplicationStartingPositionType_EARLIEST = ReplicationStartingPositionType.AddMember("EARLIEST", smithyprelude.Unit)
-
-	ReplicationStartingPosition_Type = ReplicationStartingPosition.AddMember("Type", ReplicationStartingPositionType, &smithytraits.JSONName{Name: "type"})
-
-	ReplicationTopicNameConfigurationType_PREFIXED_WITH_SOURCE_CLUSTER_ALIAS = ReplicationTopicNameConfigurationType.AddMember("PREFIXED_WITH_SOURCE_CLUSTER_ALIAS", smithyprelude.Unit)
-
-	ReplicationTopicNameConfigurationType_IDENTICAL = ReplicationTopicNameConfigurationType.AddMember("IDENTICAL", smithyprelude.Unit)
-
-	ReplicationTopicNameConfiguration_Type = ReplicationTopicNameConfiguration.AddMember("Type", ReplicationTopicNameConfigurationType, &smithytraits.JSONName{Name: "type"})
-
-	TopicReplication_CopyAccessControlListsForTopics = TopicReplication.AddMember("CopyAccessControlListsForTopics", ___boolean, &smithytraits.JSONName{Name: "copyAccessControlListsForTopics"})
-
-	TopicReplication_CopyTopicConfigurations = TopicReplication.AddMember("CopyTopicConfigurations", ___boolean, &smithytraits.JSONName{Name: "copyTopicConfigurations"})
-
-	TopicReplication_DetectAndCopyNewTopics = TopicReplication.AddMember("DetectAndCopyNewTopics", ___boolean, &smithytraits.JSONName{Name: "detectAndCopyNewTopics"})
-
-	TopicReplication_StartingPosition = TopicReplication.AddMember("StartingPosition", ReplicationStartingPosition, &smithytraits.JSONName{Name: "startingPosition"})
-
-	TopicReplication_TopicNameConfiguration = TopicReplication.AddMember("TopicNameConfiguration", ReplicationTopicNameConfiguration, &smithytraits.JSONName{Name: "topicNameConfiguration"})
-
-	TopicReplication_TopicsToExclude = TopicReplication.AddMember("TopicsToExclude", ___listOf__stringMax249, &smithytraits.JSONName{Name: "topicsToExclude"})
-
-	TopicReplication_TopicsToReplicate = TopicReplication.AddMember("TopicsToReplicate", ___listOf__stringMax249, &smithytraits.JSONName{Name: "topicsToReplicate"})
-
-	ReplicationInfo_ConsumerGroupReplication = ReplicationInfo.AddMember("ConsumerGroupReplication", ConsumerGroupReplication, &smithytraits.JSONName{Name: "consumerGroupReplication"})
-
-	ReplicationInfo_SourceKafkaClusterArn = ReplicationInfo.AddMember("SourceKafkaClusterArn", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterArn"})
-
-	ReplicationInfo_SourceKafkaClusterId = ReplicationInfo.AddMember("SourceKafkaClusterId", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterId"})
-
-	ReplicationInfo_TargetCompressionType = ReplicationInfo.AddMember("TargetCompressionType", TargetCompressionType, &smithytraits.JSONName{Name: "targetCompressionType"})
-
-	ReplicationInfo_TargetKafkaClusterArn = ReplicationInfo.AddMember("TargetKafkaClusterArn", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterArn"})
-
-	ReplicationInfo_TargetKafkaClusterId = ReplicationInfo.AddMember("TargetKafkaClusterId", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterId"})
-
-	ReplicationInfo_TopicReplication = ReplicationInfo.AddMember("TopicReplication", TopicReplication, &smithytraits.JSONName{Name: "topicReplication"})
-
-	___listOfReplicationInfo_member = ___listOfReplicationInfo.AddMember("member", ReplicationInfo)
-
-	ReplicationInfoDescription_ConsumerGroupReplication = ReplicationInfoDescription.AddMember("ConsumerGroupReplication", ConsumerGroupReplication, &smithytraits.JSONName{Name: "consumerGroupReplication"})
-
-	ReplicationInfoDescription_SourceKafkaClusterAlias = ReplicationInfoDescription.AddMember("SourceKafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterAlias"})
-
-	ReplicationInfoDescription_TargetCompressionType = ReplicationInfoDescription.AddMember("TargetCompressionType", TargetCompressionType, &smithytraits.JSONName{Name: "targetCompressionType"})
-
-	ReplicationInfoDescription_TargetKafkaClusterAlias = ReplicationInfoDescription.AddMember("TargetKafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterAlias"})
-
-	ReplicationInfoDescription_TopicReplication = ReplicationInfoDescription.AddMember("TopicReplication", TopicReplication, &smithytraits.JSONName{Name: "topicReplication"})
-
-	___listOfReplicationInfoDescription_member = ___listOfReplicationInfoDescription.AddMember("member", ReplicationInfoDescription)
-
-	ReplicationInfoSummary_SourceKafkaClusterAlias = ReplicationInfoSummary.AddMember("SourceKafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterAlias"})
-
-	ReplicationInfoSummary_TargetKafkaClusterAlias = ReplicationInfoSummary.AddMember("TargetKafkaClusterAlias", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterAlias"})
-
-	___listOfReplicationInfoSummary_member = ___listOfReplicationInfoSummary.AddMember("member", ReplicationInfoSummary)
-
-	ReplicatorState_RUNNING = ReplicatorState.AddMember("RUNNING", smithyprelude.Unit)
-
-	ReplicatorState_CREATING = ReplicatorState.AddMember("CREATING", smithyprelude.Unit)
-
-	ReplicatorState_UPDATING = ReplicatorState.AddMember("UPDATING", smithyprelude.Unit)
-
-	ReplicatorState_DELETING = ReplicatorState.AddMember("DELETING", smithyprelude.Unit)
-
-	ReplicatorState_FAILED = ReplicatorState.AddMember("FAILED", smithyprelude.Unit)
-
-	ReplicatorSummary_CreationTime = ReplicatorSummary.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	ReplicatorSummary_CurrentVersion = ReplicatorSummary.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	ReplicatorSummary_IsReplicatorReference = ReplicatorSummary.AddMember("IsReplicatorReference", ___boolean, &smithytraits.JSONName{Name: "isReplicatorReference"})
-
-	ReplicatorSummary_KafkaClustersSummary = ReplicatorSummary.AddMember("KafkaClustersSummary", ___listOfKafkaClusterSummary, &smithytraits.JSONName{Name: "kafkaClustersSummary"})
-
-	ReplicatorSummary_ReplicationInfoSummaryList = ReplicatorSummary.AddMember("ReplicationInfoSummaryList", ___listOfReplicationInfoSummary, &smithytraits.JSONName{Name: "replicationInfoSummaryList"})
-
-	ReplicatorSummary_ReplicatorArn = ReplicatorSummary.AddMember("ReplicatorArn", ___string, &smithytraits.JSONName{Name: "replicatorArn"})
-
-	ReplicatorSummary_ReplicatorName = ReplicatorSummary.AddMember("ReplicatorName", ___string, &smithytraits.JSONName{Name: "replicatorName"})
-
-	ReplicatorSummary_ReplicatorResourceArn = ReplicatorSummary.AddMember("ReplicatorResourceArn", ___string, &smithytraits.JSONName{Name: "replicatorResourceArn"})
-
-	ReplicatorSummary_ReplicatorState = ReplicatorSummary.AddMember("ReplicatorState", ReplicatorState, &smithytraits.JSONName{Name: "replicatorState"})
-
-	___listOfReplicatorSummary_member = ___listOfReplicatorSummary.AddMember("member", ReplicatorSummary)
-
-	ValueConverter_BYTE_ARRAY = ValueConverter.AddMember("BYTE_ARRAY", smithyprelude.Unit)
-
-	ValueConverter_JSON = ValueConverter.AddMember("JSON", smithyprelude.Unit)
-
-	ValueConverter_JSON_SCHEMA_GSR = ValueConverter.AddMember("JSON_SCHEMA_GSR", smithyprelude.Unit)
-
-	ValueConverter_STRING = ValueConverter.AddMember("STRING", smithyprelude.Unit)
-
-	RecordConverter_ValueConverter = RecordConverter.AddMember("ValueConverter", ValueConverter, &smithytraits.JSONName{Name: "valueConverter"})
-
-	RecordSchema_GsrArn = RecordSchema.AddMember("GsrArn", ___string, &smithytraits.JSONName{Name: "gsrArn"})
-
-	TopicConfiguration_RecordConverter = TopicConfiguration.AddMember("RecordConverter", RecordConverter, &smithytraits.JSONName{Name: "recordConverter"})
-
-	TopicConfiguration_RecordSchema = TopicConfiguration.AddMember("RecordSchema", RecordSchema, &smithytraits.JSONName{Name: "recordSchema"})
-
-	TopicConfiguration_TopicArn = TopicConfiguration.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	___listOfTopicConfiguration_member = ___listOfTopicConfiguration.AddMember("member", TopicConfiguration)
-
-	TopicInfo_TopicArn = TopicInfo.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	TopicInfo_TopicName = TopicInfo.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	TopicInfo_ReplicationFactor = TopicInfo.AddMember("ReplicationFactor", ___integer, &smithytraits.JSONName{Name: "replicationFactor"})
-
-	TopicInfo_PartitionCount = TopicInfo.AddMember("PartitionCount", ___integer, &smithytraits.JSONName{Name: "partitionCount"})
-
-	TopicInfo_OutOfSyncReplicaCount = TopicInfo.AddMember("OutOfSyncReplicaCount", ___integer, &smithytraits.JSONName{Name: "outOfSyncReplicaCount"})
-
-	___listOfTopicInfo_member = ___listOfTopicInfo.AddMember("member", TopicInfo)
-
-	TopicPartitionInfo_Partition = TopicPartitionInfo.AddMember("Partition", ___integer, &smithytraits.JSONName{Name: "partition"})
-
-	TopicPartitionInfo_Leader = TopicPartitionInfo.AddMember("Leader", ___integer, &smithytraits.JSONName{Name: "leader"})
-
-	TopicPartitionInfo_Replicas = TopicPartitionInfo.AddMember("Replicas", ___listOf__integer, &smithytraits.JSONName{Name: "replicas"})
-
-	TopicPartitionInfo_Isr = TopicPartitionInfo.AddMember("Isr", ___listOf__integer, &smithytraits.JSONName{Name: "isr"})
-
-	___listOfTopicPartitionInfo_member = ___listOfTopicPartitionInfo.AddMember("member", TopicPartitionInfo)
-
-	UnprocessedScramSecret_ErrorCode = UnprocessedScramSecret.AddMember("ErrorCode", ___string, &smithytraits.JSONName{Name: "errorCode"})
-
-	UnprocessedScramSecret_ErrorMessage = UnprocessedScramSecret.AddMember("ErrorMessage", ___string, &smithytraits.JSONName{Name: "errorMessage"})
-
-	UnprocessedScramSecret_SecretArn = UnprocessedScramSecret.AddMember("SecretArn", ___string, &smithytraits.JSONName{Name: "secretArn"})
-
-	___listOfUnprocessedScramSecret_member = ___listOfUnprocessedScramSecret.AddMember("member", UnprocessedScramSecret)
-
-	VpcConnection_VpcConnectionArn = VpcConnection.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	VpcConnection_TargetClusterArn = VpcConnection.AddMember("TargetClusterArn", ___string, &smithytraits.JSONName{Name: "targetClusterArn"})
-
-	VpcConnection_CreationTime = VpcConnection.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	VpcConnection_Authentication = VpcConnection.AddMember("Authentication", ___string, &smithytraits.JSONName{Name: "authentication"})
-
-	VpcConnection_VpcId = VpcConnection.AddMember("VpcId", ___string, &smithytraits.JSONName{Name: "vpcId"})
-
-	VpcConnection_State = VpcConnection.AddMember("State", VpcConnectionState, &smithytraits.JSONName{Name: "state"})
-
-	___listOfVpcConnection_member = ___listOfVpcConnection.AddMember("member", VpcConnection)
-
-	BadRequestException_InvalidParameter = BadRequestException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	Catalog_CatalogArn = Catalog.AddMember("CatalogArn", ___string, &smithytraits.JSONName{Name: "catalogArn"})
-
-	Catalog_WarehouseLocation = Catalog.AddMember("WarehouseLocation", ___string, &smithytraits.JSONName{Name: "warehouseLocation"})
-
-	ChannelLoggingInfo_CloudWatchLogs = ChannelLoggingInfo.AddMember("CloudWatchLogs", CloudWatchLogs, &smithytraits.JSONName{Name: "cloudWatchLogs"})
-
-	ChannelLoggingInfo_Firehose = ChannelLoggingInfo.AddMember("Firehose", Firehose, &smithytraits.JSONName{Name: "firehose"})
-
-	ChannelLoggingInfo_S3 = ChannelLoggingInfo.AddMember("S3", S3, &smithytraits.JSONName{Name: "s3"})
-
-	ChannelStateInfo_Code = ChannelStateInfo.AddMember("Code", ___string, &smithytraits.JSONName{Name: "code"})
-
-	ChannelStateInfo_Message = ChannelStateInfo.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ClusterConnectivityException_InvalidParameter = ClusterConnectivityException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ClusterConnectivityException_Message = ClusterConnectivityException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ClusterOperationV2Provisioned_OperationSteps = ClusterOperationV2Provisioned.AddMember("OperationSteps", ___listOfClusterOperationStep, &smithytraits.JSONName{Name: "operationSteps"})
-
-	ClusterOperationV2Provisioned_SourceClusterInfo = ClusterOperationV2Provisioned.AddMember("SourceClusterInfo", MutableClusterInfo, &smithytraits.JSONName{Name: "sourceClusterInfo"})
-
-	ClusterOperationV2Provisioned_TargetClusterInfo = ClusterOperationV2Provisioned.AddMember("TargetClusterInfo", MutableClusterInfo, &smithytraits.JSONName{Name: "targetClusterInfo"})
-
-	ClusterOperationV2Provisioned_VpcConnectionInfo = ClusterOperationV2Provisioned.AddMember("VpcConnectionInfo", VpcConnectionInfo, &smithytraits.JSONName{Name: "vpcConnectionInfo"})
-
-	VpcConnectionInfoServerless_CreationTime = VpcConnectionInfoServerless.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	VpcConnectionInfoServerless_Owner = VpcConnectionInfoServerless.AddMember("Owner", ___string, &smithytraits.JSONName{Name: "owner"})
-
-	VpcConnectionInfoServerless_UserIdentity = VpcConnectionInfoServerless.AddMember("UserIdentity", UserIdentity, &smithytraits.JSONName{Name: "userIdentity"})
-
-	VpcConnectionInfoServerless_VpcConnectionArn = VpcConnectionInfoServerless.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	ClusterOperationV2Serverless_SourceClusterInfo = ClusterOperationV2Serverless.AddMember("SourceClusterInfo", ServerlessConnectivityInfo, &smithytraits.JSONName{Name: "sourceClusterInfo"})
-
-	ClusterOperationV2Serverless_TargetClusterInfo = ClusterOperationV2Serverless.AddMember("TargetClusterInfo", ServerlessConnectivityInfo, &smithytraits.JSONName{Name: "targetClusterInfo"})
-
-	ClusterOperationV2Serverless_VpcConnectionInfo = ClusterOperationV2Serverless.AddMember("VpcConnectionInfo", VpcConnectionInfoServerless, &smithytraits.JSONName{Name: "vpcConnectionInfo"})
-
-	ClusterOperationV2_ClusterArn = ClusterOperationV2.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	ClusterOperationV2_ClusterType = ClusterOperationV2.AddMember("ClusterType", ClusterType, &smithytraits.JSONName{Name: "clusterType"})
-
-	ClusterOperationV2_StartTime = ClusterOperationV2.AddMember("StartTime", ___timestampIso8601, &smithytraits.JSONName{Name: "startTime"})
-
-	ClusterOperationV2_EndTime = ClusterOperationV2.AddMember("EndTime", ___timestampIso8601, &smithytraits.JSONName{Name: "endTime"})
-
-	ClusterOperationV2_ErrorInfo = ClusterOperationV2.AddMember("ErrorInfo", ErrorInfo, &smithytraits.JSONName{Name: "errorInfo"})
-
-	ClusterOperationV2_OperationArn = ClusterOperationV2.AddMember("OperationArn", ___string, &smithytraits.JSONName{Name: "operationArn"})
-
-	ClusterOperationV2_OperationState = ClusterOperationV2.AddMember("OperationState", ___string, &smithytraits.JSONName{Name: "operationState"})
-
-	ClusterOperationV2_OperationType = ClusterOperationV2.AddMember("OperationType", ___string, &smithytraits.JSONName{Name: "operationType"})
-
-	ClusterOperationV2_Provisioned = ClusterOperationV2.AddMember("Provisioned", ClusterOperationV2Provisioned, &smithytraits.JSONName{Name: "provisioned"})
-
-	ClusterOperationV2_Serverless = ClusterOperationV2.AddMember("Serverless", ClusterOperationV2Serverless, &smithytraits.JSONName{Name: "serverless"})
-
-	ConflictException_InvalidParameter = ConflictException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ConflictException_Message = ConflictException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ConsumerGroupReplicationUpdate_ConsumerGroupsToExclude = ConsumerGroupReplicationUpdate.AddMember("ConsumerGroupsToExclude", ___listOf__stringMax256, &smithytraits.JSONName{Name: "consumerGroupsToExclude"})
-
-	ConsumerGroupReplicationUpdate_ConsumerGroupsToReplicate = ConsumerGroupReplicationUpdate.AddMember("ConsumerGroupsToReplicate", ___listOf__stringMax256, &smithytraits.JSONName{Name: "consumerGroupsToReplicate"})
-
-	ConsumerGroupReplicationUpdate_DetectAndCopyNewConsumerGroups = ConsumerGroupReplicationUpdate.AddMember("DetectAndCopyNewConsumerGroups", ___boolean, &smithytraits.JSONName{Name: "detectAndCopyNewConsumerGroups"})
-
-	ConsumerGroupReplicationUpdate_SynchroniseConsumerGroupOffsets = ConsumerGroupReplicationUpdate.AddMember("SynchroniseConsumerGroupOffsets", ___boolean, &smithytraits.JSONName{Name: "synchroniseConsumerGroupOffsets"})
-
-	ControllerMovedException_InvalidParameter = ControllerMovedException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ControllerMovedException_Message = ControllerMovedException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	DeadLetterQueueS3_BucketArn = DeadLetterQueueS3.AddMember("BucketArn", ___string, &smithytraits.JSONName{Name: "bucketArn"})
-
-	DeadLetterQueueS3_ErrorOutputPrefix = DeadLetterQueueS3.AddMember("ErrorOutputPrefix", ___string, &smithytraits.JSONName{Name: "errorOutputPrefix"})
-
-	DeadLetterQueueS3_ExpectedBucketOwner = DeadLetterQueueS3.AddMember("ExpectedBucketOwner", ___string, &smithytraits.JSONName{Name: "expectedBucketOwner"})
-
-	EncryptionConfiguration_KmsKeyArn = EncryptionConfiguration.AddMember("KmsKeyArn", ___string, &smithytraits.JSONName{Name: "kmsKeyArn"})
-
-	ForbiddenException_InvalidParameter = ForbiddenException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	GroupSubscribedToTopicException_InvalidParameter = GroupSubscribedToTopicException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	GroupSubscribedToTopicException_Message = GroupSubscribedToTopicException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	IcebergCompressionType_ZSTD = IcebergCompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	IcebergCompressionType_SNAPPY = IcebergCompressionType.AddMember("SNAPPY", smithyprelude.Unit)
-
-	SchemaEvolution_EnableSchemaEvolution = SchemaEvolution.AddMember("EnableSchemaEvolution", ___boolean, &smithytraits.JSONName{Name: "enableSchemaEvolution"})
-
-	TableCreation_EnableTableCreation = TableCreation.AddMember("EnableTableCreation", ___boolean, &smithytraits.JSONName{Name: "enableTableCreation"})
-
-	IcebergDestinationConfiguration_AppendOnly = IcebergDestinationConfiguration.AddMember("AppendOnly", ___boolean, &smithytraits.JSONName{Name: "appendOnly"})
-
-	IcebergDestinationConfiguration_Catalog = IcebergDestinationConfiguration.AddMember("Catalog", Catalog, &smithytraits.JSONName{Name: "catalog"})
-
-	IcebergDestinationConfiguration_DataFreshnessInSeconds = IcebergDestinationConfiguration.AddMember("DataFreshnessInSeconds", ___integer, &smithytraits.JSONName{Name: "dataFreshnessInSeconds"})
-
-	IcebergDestinationConfiguration_DeadLetterQueueS3 = IcebergDestinationConfiguration.AddMember("DeadLetterQueueS3", DeadLetterQueueS3, &smithytraits.JSONName{Name: "deadLetterQueueS3"})
-
-	IcebergDestinationConfiguration_DestinationTableList = IcebergDestinationConfiguration.AddMember("DestinationTableList", ___listOfDestinationTable, &smithytraits.JSONName{Name: "destinationTableList"})
-
-	IcebergDestinationConfiguration_SchemaEvolution = IcebergDestinationConfiguration.AddMember("SchemaEvolution", SchemaEvolution, &smithytraits.JSONName{Name: "schemaEvolution"})
-
-	IcebergDestinationConfiguration_ServiceExecutionRoleArn = IcebergDestinationConfiguration.AddMember("ServiceExecutionRoleArn", ___string, &smithytraits.JSONName{Name: "serviceExecutionRoleArn"})
-
-	IcebergDestinationConfiguration_TableCreation = IcebergDestinationConfiguration.AddMember("TableCreation", TableCreation, &smithytraits.JSONName{Name: "tableCreation"})
-
-	IcebergDestinationConfiguration_CompressionType = IcebergDestinationConfiguration.AddMember("CompressionType", IcebergCompressionType, &smithytraits.JSONName{Name: "compressionType"})
-
-	IcebergDestinationUpdate_DataFreshnessInSeconds = IcebergDestinationUpdate.AddMember("DataFreshnessInSeconds", ___integer, &smithytraits.JSONName{Name: "dataFreshnessInSeconds"})
-
-	InternalServerErrorException_InvalidParameter = InternalServerErrorException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	KafkaRequestException_InvalidParameter = KafkaRequestException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	KafkaRequestException_Message = KafkaRequestException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	KafkaTimeoutException_InvalidParameter = KafkaTimeoutException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	KafkaTimeoutException_Message = KafkaTimeoutException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ReplicatorCloudWatchLogs_Enabled = ReplicatorCloudWatchLogs.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	ReplicatorCloudWatchLogs_LogGroup = ReplicatorCloudWatchLogs.AddMember("LogGroup", ___string, &smithytraits.JSONName{Name: "logGroup"})
-
-	ReplicatorFirehose_Enabled = ReplicatorFirehose.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	ReplicatorFirehose_DeliveryStream = ReplicatorFirehose.AddMember("DeliveryStream", ___string, &smithytraits.JSONName{Name: "deliveryStream"})
-
-	ReplicatorS3_Enabled = ReplicatorS3.AddMember("Enabled", ___boolean, &smithytraits.JSONName{Name: "enabled"})
-
-	ReplicatorS3_Bucket = ReplicatorS3.AddMember("Bucket", ___string, &smithytraits.JSONName{Name: "bucket"})
-
-	ReplicatorS3_Prefix = ReplicatorS3.AddMember("Prefix", ___string, &smithytraits.JSONName{Name: "prefix"})
-
-	ReplicatorLogDelivery_CloudWatchLogs = ReplicatorLogDelivery.AddMember("CloudWatchLogs", ReplicatorCloudWatchLogs, &smithytraits.JSONName{Name: "cloudWatchLogs"})
-
-	ReplicatorLogDelivery_Firehose = ReplicatorLogDelivery.AddMember("Firehose", ReplicatorFirehose, &smithytraits.JSONName{Name: "firehose"})
-
-	ReplicatorLogDelivery_S3 = ReplicatorLogDelivery.AddMember("S3", ReplicatorS3, &smithytraits.JSONName{Name: "s3"})
-
-	LogDelivery_ReplicatorLogDelivery = LogDelivery.AddMember("ReplicatorLogDelivery", ReplicatorLogDelivery, &smithytraits.JSONName{Name: "replicatorLogDelivery"})
-
-	NotControllerException_InvalidParameter = NotControllerException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	NotControllerException_Message = NotControllerException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	NotFoundException_InvalidParameter = NotFoundException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ProvisionedRequest_BrokerNodeGroupInfo = ProvisionedRequest.AddMember("BrokerNodeGroupInfo", BrokerNodeGroupInfo, &smithytraits.JSONName{Name: "brokerNodeGroupInfo"})
-
-	ProvisionedRequest_Rebalancing = ProvisionedRequest.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	ProvisionedRequest_ClientAuthentication = ProvisionedRequest.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	ProvisionedRequest_ConfigurationInfo = ProvisionedRequest.AddMember("ConfigurationInfo", ConfigurationInfo, &smithytraits.JSONName{Name: "configurationInfo"})
-
-	ProvisionedRequest_EncryptionInfo = ProvisionedRequest.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	ProvisionedRequest_EnhancedMonitoring = ProvisionedRequest.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	ProvisionedRequest_OpenMonitoring = ProvisionedRequest.AddMember("OpenMonitoring", OpenMonitoringInfo, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	ProvisionedRequest_KafkaVersion = ProvisionedRequest.AddMember("KafkaVersion", ___stringMin1Max128, &smithytraits.JSONName{Name: "kafkaVersion"})
-
-	ProvisionedRequest_LoggingInfo = ProvisionedRequest.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	ProvisionedRequest_NumberOfBrokerNodes = ProvisionedRequest.AddMember("NumberOfBrokerNodes", ___integerMin1Max15, &smithytraits.JSONName{Name: "numberOfBrokerNodes"})
-
-	ProvisionedRequest_StorageMode = ProvisionedRequest.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	ReassignmentInProgressException_InvalidParameter = ReassignmentInProgressException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ReassignmentInProgressException_Message = ReassignmentInProgressException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	ReplicationStateInfo_Code = ReplicationStateInfo.AddMember("Code", ___string, &smithytraits.JSONName{Name: "code"})
-
-	ReplicationStateInfo_Message = ReplicationStateInfo.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	S3CompressionType_NONE = S3CompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	S3CompressionType_GZIP = S3CompressionType.AddMember("GZIP", smithyprelude.Unit)
-
-	S3CompressionType_ZSTD = S3CompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	S3StorageClass_STANDARD = S3StorageClass.AddMember("STANDARD", smithyprelude.Unit)
-
-	S3StorageClass_INTELLIGENT_TIERING = S3StorageClass.AddMember("INTELLIGENT_TIERING", smithyprelude.Unit)
-
-	S3StorageClass_GLACIER_IR = S3StorageClass.AddMember("GLACIER_IR", smithyprelude.Unit)
-
-	S3Storage_BucketArn = S3Storage.AddMember("BucketArn", ___string, &smithytraits.JSONName{Name: "bucketArn"})
-
-	S3Storage_CompressionType = S3Storage.AddMember("CompressionType", S3CompressionType, &smithytraits.JSONName{Name: "compressionType"})
-
-	S3Storage_OutputPrefix = S3Storage.AddMember("OutputPrefix", ___string, &smithytraits.JSONName{Name: "outputPrefix"})
-
-	S3Storage_OutputKeyTemplate = S3Storage.AddMember("OutputKeyTemplate", ___string, &smithytraits.JSONName{Name: "outputKeyTemplate"})
-
-	S3Storage_StorageClass = S3Storage.AddMember("StorageClass", S3StorageClass, &smithytraits.JSONName{Name: "storageClass"})
-
-	S3Storage_ExpectedBucketOwner = S3Storage.AddMember("ExpectedBucketOwner", ___string, &smithytraits.JSONName{Name: "expectedBucketOwner"})
-
-	S3DestinationConfiguration_DataFreshnessInSeconds = S3DestinationConfiguration.AddMember("DataFreshnessInSeconds", ___integer, &smithytraits.JSONName{Name: "dataFreshnessInSeconds"})
-
-	S3DestinationConfiguration_DeadLetterQueueS3 = S3DestinationConfiguration.AddMember("DeadLetterQueueS3", DeadLetterQueueS3, &smithytraits.JSONName{Name: "deadLetterQueueS3"})
-
-	S3DestinationConfiguration_ServiceExecutionRoleArn = S3DestinationConfiguration.AddMember("ServiceExecutionRoleArn", ___string, &smithytraits.JSONName{Name: "serviceExecutionRoleArn"})
-
-	S3DestinationConfiguration_Storage = S3DestinationConfiguration.AddMember("Storage", S3Storage, &smithytraits.JSONName{Name: "storage"})
-
-	S3DestinationUpdate_DataFreshnessInSeconds = S3DestinationUpdate.AddMember("DataFreshnessInSeconds", ___integer, &smithytraits.JSONName{Name: "dataFreshnessInSeconds"})
-
-	ServerlessRequest_VpcConfigs = ServerlessRequest.AddMember("VpcConfigs", ___listOfVpcConfig, &smithytraits.JSONName{Name: "vpcConfigs"})
-
-	ServerlessRequest_ClientAuthentication = ServerlessRequest.AddMember("ClientAuthentication", ServerlessClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	ServiceUnavailableException_InvalidParameter = ServiceUnavailableException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	TooManyRequestsException_InvalidParameter = TooManyRequestsException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	TopicExistsException_InvalidParameter = TopicExistsException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	TopicExistsException_Message = TopicExistsException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	TopicReplicationUpdate_CopyAccessControlListsForTopics = TopicReplicationUpdate.AddMember("CopyAccessControlListsForTopics", ___boolean, &smithytraits.JSONName{Name: "copyAccessControlListsForTopics"})
-
-	TopicReplicationUpdate_CopyTopicConfigurations = TopicReplicationUpdate.AddMember("CopyTopicConfigurations", ___boolean, &smithytraits.JSONName{Name: "copyTopicConfigurations"})
-
-	TopicReplicationUpdate_DetectAndCopyNewTopics = TopicReplicationUpdate.AddMember("DetectAndCopyNewTopics", ___boolean, &smithytraits.JSONName{Name: "detectAndCopyNewTopics"})
-
-	TopicReplicationUpdate_TopicsToExclude = TopicReplicationUpdate.AddMember("TopicsToExclude", ___listOf__stringMax249, &smithytraits.JSONName{Name: "topicsToExclude"})
-
-	TopicReplicationUpdate_TopicsToReplicate = TopicReplicationUpdate.AddMember("TopicsToReplicate", ___listOf__stringMax249, &smithytraits.JSONName{Name: "topicsToReplicate"})
-
-	TopicState_CREATING = TopicState.AddMember("CREATING", smithyprelude.Unit)
-
-	TopicState_UPDATING = TopicState.AddMember("UPDATING", smithyprelude.Unit)
-
-	TopicState_DELETING = TopicState.AddMember("DELETING", smithyprelude.Unit)
-
-	TopicState_ACTIVE = TopicState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	UnauthorizedException_InvalidParameter = UnauthorizedException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	UnauthorizedException_Message = UnauthorizedException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	UnknownTopicOrPartitionException_InvalidParameter = UnknownTopicOrPartitionException.AddMember("InvalidParameter", ___string, &smithytraits.JSONName{Name: "invalidParameter"})
-
-	UnknownTopicOrPartitionException_Message = UnknownTopicOrPartitionException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	BatchAssociateScramSecretRequest_ClusterArn = BatchAssociateScramSecretRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	BatchAssociateScramSecretRequest_SecretArnList = BatchAssociateScramSecretRequest.AddMember("SecretArnList", ___listOf__string, &smithytraits.JSONName{Name: "secretArnList"})
-
-	BatchAssociateScramSecretResponse_ClusterArn = BatchAssociateScramSecretResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	BatchAssociateScramSecretResponse_UnprocessedScramSecrets = BatchAssociateScramSecretResponse.AddMember("UnprocessedScramSecrets", ___listOfUnprocessedScramSecret, &smithytraits.JSONName{Name: "unprocessedScramSecrets"})
-
-	BatchDisassociateScramSecretRequest_ClusterArn = BatchDisassociateScramSecretRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	BatchDisassociateScramSecretRequest_SecretArnList = BatchDisassociateScramSecretRequest.AddMember("SecretArnList", ___listOf__string, &smithytraits.JSONName{Name: "secretArnList"})
-
-	BatchDisassociateScramSecretResponse_ClusterArn = BatchDisassociateScramSecretResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	BatchDisassociateScramSecretResponse_UnprocessedScramSecrets = BatchDisassociateScramSecretResponse.AddMember("UnprocessedScramSecrets", ___listOfUnprocessedScramSecret, &smithytraits.JSONName{Name: "unprocessedScramSecrets"})
-
-	CreateChannelRequest_ChannelName = CreateChannelRequest.AddMember("ChannelName", ___string, &smithytraits.JSONName{Name: "channelName"})
-
-	CreateChannelRequest_ClusterArn = CreateChannelRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	CreateChannelRequest_EncryptionConfiguration = CreateChannelRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration, &smithytraits.JSONName{Name: "encryptionConfiguration"})
-
-	CreateChannelRequest_IcebergDestinationConfiguration = CreateChannelRequest.AddMember("IcebergDestinationConfiguration", IcebergDestinationConfiguration, &smithytraits.JSONName{Name: "icebergDestinationConfiguration"})
-
-	CreateChannelRequest_S3DestinationConfiguration = CreateChannelRequest.AddMember("S3DestinationConfiguration", S3DestinationConfiguration, &smithytraits.JSONName{Name: "s3DestinationConfiguration"})
-
-	CreateChannelRequest_Tags = CreateChannelRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateChannelRequest_TopicConfigurationList = CreateChannelRequest.AddMember("TopicConfigurationList", ___listOfTopicConfiguration, &smithytraits.JSONName{Name: "topicConfigurationList"})
-
-	CreateChannelRequest_LoggingInfo = CreateChannelRequest.AddMember("LoggingInfo", ChannelLoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	CreateChannelResponse_ChannelArn = CreateChannelResponse.AddMember("ChannelArn", ___string, &smithytraits.JSONName{Name: "channelArn"})
-
-	CreateChannelResponse_ClusterOperationArn = CreateChannelResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	CreateClusterRequest_BrokerNodeGroupInfo = CreateClusterRequest.AddMember("BrokerNodeGroupInfo", BrokerNodeGroupInfo, &smithytraits.JSONName{Name: "brokerNodeGroupInfo"})
-
-	CreateClusterRequest_Rebalancing = CreateClusterRequest.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	CreateClusterRequest_ClientAuthentication = CreateClusterRequest.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	CreateClusterRequest_ClusterName = CreateClusterRequest.AddMember("ClusterName", ___stringMin1Max64, &smithytraits.JSONName{Name: "clusterName"})
-
-	CreateClusterRequest_ConfigurationInfo = CreateClusterRequest.AddMember("ConfigurationInfo", ConfigurationInfo, &smithytraits.JSONName{Name: "configurationInfo"})
-
-	CreateClusterRequest_EncryptionInfo = CreateClusterRequest.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	CreateClusterRequest_EnhancedMonitoring = CreateClusterRequest.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	CreateClusterRequest_OpenMonitoring = CreateClusterRequest.AddMember("OpenMonitoring", OpenMonitoringInfo, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	CreateClusterRequest_KafkaVersion = CreateClusterRequest.AddMember("KafkaVersion", ___stringMin1Max128, &smithytraits.JSONName{Name: "kafkaVersion"})
-
-	CreateClusterRequest_LoggingInfo = CreateClusterRequest.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	CreateClusterRequest_NumberOfBrokerNodes = CreateClusterRequest.AddMember("NumberOfBrokerNodes", ___integerMin1Max15, &smithytraits.JSONName{Name: "numberOfBrokerNodes"})
-
-	CreateClusterRequest_Tags = CreateClusterRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateClusterRequest_StorageMode = CreateClusterRequest.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	CreateClusterResponse_ClusterArn = CreateClusterResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	CreateClusterResponse_ClusterName = CreateClusterResponse.AddMember("ClusterName", ___string, &smithytraits.JSONName{Name: "clusterName"})
-
-	CreateClusterResponse_State = CreateClusterResponse.AddMember("State", ClusterState, &smithytraits.JSONName{Name: "state"})
-
-	CreateClusterV2Request_ClusterName = CreateClusterV2Request.AddMember("ClusterName", ___stringMin1Max64, &smithytraits.JSONName{Name: "clusterName"})
-
-	CreateClusterV2Request_Tags = CreateClusterV2Request.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateClusterV2Request_Provisioned = CreateClusterV2Request.AddMember("Provisioned", ProvisionedRequest, &smithytraits.JSONName{Name: "provisioned"})
-
-	CreateClusterV2Request_Serverless = CreateClusterV2Request.AddMember("Serverless", ServerlessRequest, &smithytraits.JSONName{Name: "serverless"})
-
-	CreateClusterV2Response_ClusterArn = CreateClusterV2Response.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	CreateClusterV2Response_ClusterName = CreateClusterV2Response.AddMember("ClusterName", ___string, &smithytraits.JSONName{Name: "clusterName"})
-
-	CreateClusterV2Response_State = CreateClusterV2Response.AddMember("State", ClusterState, &smithytraits.JSONName{Name: "state"})
-
-	CreateClusterV2Response_ClusterType = CreateClusterV2Response.AddMember("ClusterType", ClusterType, &smithytraits.JSONName{Name: "clusterType"})
-
-	CreateConfigurationRequest_Description = CreateConfigurationRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	CreateConfigurationRequest_KafkaVersions = CreateConfigurationRequest.AddMember("KafkaVersions", ___listOf__string, &smithytraits.JSONName{Name: "kafkaVersions"})
-
-	CreateConfigurationRequest_Name = CreateConfigurationRequest.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateConfigurationRequest_ServerProperties = CreateConfigurationRequest.AddMember("ServerProperties", ___blob, &smithytraits.JSONName{Name: "serverProperties"})
-
-	CreateConfigurationResponse_Arn = CreateConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	CreateConfigurationResponse_CreationTime = CreateConfigurationResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	CreateConfigurationResponse_LatestRevision = CreateConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	CreateConfigurationResponse_Name = CreateConfigurationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	CreateConfigurationResponse_State = CreateConfigurationResponse.AddMember("State", ConfigurationState, &smithytraits.JSONName{Name: "state"})
-
-	CreateReplicatorRequest_Description = CreateReplicatorRequest.AddMember("Description", ___stringMax1024, &smithytraits.JSONName{Name: "description"})
-
-	CreateReplicatorRequest_KafkaClusters = CreateReplicatorRequest.AddMember("KafkaClusters", ___listOfKafkaCluster, &smithytraits.JSONName{Name: "kafkaClusters"})
-
-	CreateReplicatorRequest_ReplicationInfoList = CreateReplicatorRequest.AddMember("ReplicationInfoList", ___listOfReplicationInfo, &smithytraits.JSONName{Name: "replicationInfoList"})
-
-	CreateReplicatorRequest_ReplicatorName = CreateReplicatorRequest.AddMember("ReplicatorName", ___stringMin1Max128Pattern09AZaZ09AZaZ0, &smithytraits.JSONName{Name: "replicatorName"})
-
-	CreateReplicatorRequest_ServiceExecutionRoleArn = CreateReplicatorRequest.AddMember("ServiceExecutionRoleArn", ___string, &smithytraits.JSONName{Name: "serviceExecutionRoleArn"})
-
-	CreateReplicatorRequest_Tags = CreateReplicatorRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateReplicatorRequest_LogDelivery = CreateReplicatorRequest.AddMember("LogDelivery", LogDelivery, &smithytraits.JSONName{Name: "logDelivery"})
-
-	CreateReplicatorResponse_ReplicatorArn = CreateReplicatorResponse.AddMember("ReplicatorArn", ___string, &smithytraits.JSONName{Name: "replicatorArn"})
-
-	CreateReplicatorResponse_ReplicatorName = CreateReplicatorResponse.AddMember("ReplicatorName", ___string, &smithytraits.JSONName{Name: "replicatorName"})
-
-	CreateReplicatorResponse_ReplicatorState = CreateReplicatorResponse.AddMember("ReplicatorState", ReplicatorState, &smithytraits.JSONName{Name: "replicatorState"})
-
-	CreateTopicRequest_ClusterArn = CreateTopicRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	CreateTopicRequest_TopicName = CreateTopicRequest.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	CreateTopicRequest_PartitionCount = CreateTopicRequest.AddMember("PartitionCount", ___integerMin1, &smithytraits.JSONName{Name: "partitionCount"})
-
-	CreateTopicRequest_ReplicationFactor = CreateTopicRequest.AddMember("ReplicationFactor", ___integerMin1, &smithytraits.JSONName{Name: "replicationFactor"})
-
-	CreateTopicRequest_Configs = CreateTopicRequest.AddMember("Configs", ___string, &smithytraits.JSONName{Name: "configs"})
-
-	CreateTopicResponse_TopicArn = CreateTopicResponse.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	CreateTopicResponse_TopicName = CreateTopicResponse.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	CreateTopicResponse_Status = CreateTopicResponse.AddMember("Status", TopicState, &smithytraits.JSONName{Name: "status"})
-
-	CreateVpcConnectionRequest_TargetClusterArn = CreateVpcConnectionRequest.AddMember("TargetClusterArn", ___string, &smithytraits.JSONName{Name: "targetClusterArn"})
-
-	CreateVpcConnectionRequest_Authentication = CreateVpcConnectionRequest.AddMember("Authentication", ___string, &smithytraits.JSONName{Name: "authentication"})
-
-	CreateVpcConnectionRequest_VpcId = CreateVpcConnectionRequest.AddMember("VpcId", ___string, &smithytraits.JSONName{Name: "vpcId"})
-
-	CreateVpcConnectionRequest_ClientSubnets = CreateVpcConnectionRequest.AddMember("ClientSubnets", ___listOf__string, &smithytraits.JSONName{Name: "clientSubnets"})
-
-	CreateVpcConnectionRequest_SecurityGroups = CreateVpcConnectionRequest.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	CreateVpcConnectionRequest_Tags = CreateVpcConnectionRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	CreateVpcConnectionResponse_VpcConnectionArn = CreateVpcConnectionResponse.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	CreateVpcConnectionResponse_State = CreateVpcConnectionResponse.AddMember("State", VpcConnectionState, &smithytraits.JSONName{Name: "state"})
-
-	CreateVpcConnectionResponse_Authentication = CreateVpcConnectionResponse.AddMember("Authentication", ___string, &smithytraits.JSONName{Name: "authentication"})
-
-	CreateVpcConnectionResponse_VpcId = CreateVpcConnectionResponse.AddMember("VpcId", ___string, &smithytraits.JSONName{Name: "vpcId"})
-
-	CreateVpcConnectionResponse_ClientSubnets = CreateVpcConnectionResponse.AddMember("ClientSubnets", ___listOf__string, &smithytraits.JSONName{Name: "clientSubnets"})
-
-	CreateVpcConnectionResponse_SecurityGroups = CreateVpcConnectionResponse.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	CreateVpcConnectionResponse_CreationTime = CreateVpcConnectionResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	CreateVpcConnectionResponse_Tags = CreateVpcConnectionResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	DeleteChannelRequest_ChannelArn = DeleteChannelRequest.AddMember("ChannelArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteChannelRequest_ClusterArn = DeleteChannelRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteChannelResponse_ChannelArn = DeleteChannelResponse.AddMember("ChannelArn", ___string, &smithytraits.JSONName{Name: "channelArn"})
-
-	DeleteChannelResponse_ClusterOperationArn = DeleteChannelResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	DeleteClusterRequest_ClusterArn = DeleteClusterRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteClusterRequest_CurrentVersion = DeleteClusterRequest.AddMember("CurrentVersion", ___string, &smithytraits.HTTPQuery{Name: "currentVersion"})
-
-	DeleteClusterResponse_ClusterArn = DeleteClusterResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	DeleteClusterResponse_State = DeleteClusterResponse.AddMember("State", ClusterState, &smithytraits.JSONName{Name: "state"})
-
-	DeleteClusterPolicyRequest_ClusterArn = DeleteClusterPolicyRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationRequest_Arn = DeleteConfigurationRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationResponse_Arn = DeleteConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	DeleteConfigurationResponse_State = DeleteConfigurationResponse.AddMember("State", ConfigurationState, &smithytraits.JSONName{Name: "state"})
-
-	DeleteReplicatorRequest_CurrentVersion = DeleteReplicatorRequest.AddMember("CurrentVersion", ___string, &smithytraits.HTTPQuery{Name: "currentVersion"})
-
-	DeleteReplicatorRequest_ReplicatorArn = DeleteReplicatorRequest.AddMember("ReplicatorArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteReplicatorResponse_ReplicatorArn = DeleteReplicatorResponse.AddMember("ReplicatorArn", ___string, &smithytraits.JSONName{Name: "replicatorArn"})
-
-	DeleteReplicatorResponse_ReplicatorState = DeleteReplicatorResponse.AddMember("ReplicatorState", ReplicatorState, &smithytraits.JSONName{Name: "replicatorState"})
-
-	DeleteTopicRequest_ClusterArn = DeleteTopicRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteTopicRequest_TopicName = DeleteTopicRequest.AddMember("TopicName", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteTopicResponse_TopicArn = DeleteTopicResponse.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	DeleteTopicResponse_TopicName = DeleteTopicResponse.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	DeleteTopicResponse_Status = DeleteTopicResponse.AddMember("Status", TopicState, &smithytraits.JSONName{Name: "status"})
-
-	DeleteVpcConnectionRequest_Arn = DeleteVpcConnectionRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteVpcConnectionResponse_VpcConnectionArn = DeleteVpcConnectionResponse.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	DeleteVpcConnectionResponse_State = DeleteVpcConnectionResponse.AddMember("State", VpcConnectionState, &smithytraits.JSONName{Name: "state"})
-
-	DescribeChannelRequest_ChannelArn = DescribeChannelRequest.AddMember("ChannelArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeChannelRequest_ClusterArn = DescribeChannelRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeChannelResponse_ChannelArn = DescribeChannelResponse.AddMember("ChannelArn", ___string, &smithytraits.JSONName{Name: "channelArn"})
-
-	DescribeChannelResponse_ChannelName = DescribeChannelResponse.AddMember("ChannelName", ___string, &smithytraits.JSONName{Name: "channelName"})
-
-	DescribeChannelResponse_EncryptionConfiguration = DescribeChannelResponse.AddMember("EncryptionConfiguration", EncryptionConfiguration, &smithytraits.JSONName{Name: "encryptionConfiguration"})
-
-	DescribeChannelResponse_IcebergDestinationConfiguration = DescribeChannelResponse.AddMember("IcebergDestinationConfiguration", IcebergDestinationConfiguration, &smithytraits.JSONName{Name: "icebergDestinationConfiguration"})
-
-	DescribeChannelResponse_S3DestinationConfiguration = DescribeChannelResponse.AddMember("S3DestinationConfiguration", S3DestinationConfiguration, &smithytraits.JSONName{Name: "s3DestinationConfiguration"})
-
-	DescribeChannelResponse_Status = DescribeChannelResponse.AddMember("Status", ChannelStatus, &smithytraits.JSONName{Name: "status"})
-
-	DescribeChannelResponse_DestinationType = DescribeChannelResponse.AddMember("DestinationType", ChannelDestinationType, &smithytraits.JSONName{Name: "destinationType"})
-
-	DescribeChannelResponse_CreationTime = DescribeChannelResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	DescribeChannelResponse_TopicConfigurationList = DescribeChannelResponse.AddMember("TopicConfigurationList", ___listOfTopicConfiguration, &smithytraits.JSONName{Name: "topicConfigurationList"})
-
-	DescribeChannelResponse_LoggingInfo = DescribeChannelResponse.AddMember("LoggingInfo", ChannelLoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	DescribeChannelResponse_StateInfo = DescribeChannelResponse.AddMember("StateInfo", ChannelStateInfo, &smithytraits.JSONName{Name: "stateInfo"})
-
-	DescribeChannelResponse_ClusterOperationArn = DescribeChannelResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	DescribeChannelResponse_Tags = DescribeChannelResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	DescribeClusterRequest_ClusterArn = DescribeClusterRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeClusterOperationRequest_ClusterOperationArn = DescribeClusterOperationRequest.AddMember("ClusterOperationArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeClusterOperationResponse_ClusterOperationInfo = DescribeClusterOperationResponse.AddMember("ClusterOperationInfo", ClusterOperationInfo, &smithytraits.JSONName{Name: "clusterOperationInfo"})
-
-	DescribeClusterOperationV2Request_ClusterOperationArn = DescribeClusterOperationV2Request.AddMember("ClusterOperationArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeClusterOperationV2Response_ClusterOperationInfo = DescribeClusterOperationV2Response.AddMember("ClusterOperationInfo", ClusterOperationV2, &smithytraits.JSONName{Name: "clusterOperationInfo"})
-
-	DescribeClusterResponse_ClusterInfo = DescribeClusterResponse.AddMember("ClusterInfo", ClusterInfo, &smithytraits.JSONName{Name: "clusterInfo"})
-
-	DescribeClusterV2Request_ClusterArn = DescribeClusterV2Request.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeClusterV2Response_ClusterInfo = DescribeClusterV2Response.AddMember("ClusterInfo", Cluster, &smithytraits.JSONName{Name: "clusterInfo"})
-
-	DescribeConfigurationRequest_Arn = DescribeConfigurationRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationResponse_Arn = DescribeConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	DescribeConfigurationResponse_CreationTime = DescribeConfigurationResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	DescribeConfigurationResponse_Description = DescribeConfigurationResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	DescribeConfigurationResponse_KafkaVersions = DescribeConfigurationResponse.AddMember("KafkaVersions", ___listOf__string, &smithytraits.JSONName{Name: "kafkaVersions"})
-
-	DescribeConfigurationResponse_LatestRevision = DescribeConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	DescribeConfigurationResponse_Name = DescribeConfigurationResponse.AddMember("Name", ___string, &smithytraits.JSONName{Name: "name"})
-
-	DescribeConfigurationResponse_State = DescribeConfigurationResponse.AddMember("State", ConfigurationState, &smithytraits.JSONName{Name: "state"})
-
-	DescribeConfigurationRevisionRequest_Arn = DescribeConfigurationRevisionRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationRevisionRequest_Revision = DescribeConfigurationRevisionRequest.AddMember("Revision", ___long, &smithytraits.HTTPLabel{})
-
-	DescribeConfigurationRevisionResponse_Arn = DescribeConfigurationRevisionResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	DescribeConfigurationRevisionResponse_CreationTime = DescribeConfigurationRevisionResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	DescribeConfigurationRevisionResponse_Description = DescribeConfigurationRevisionResponse.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	DescribeConfigurationRevisionResponse_Revision = DescribeConfigurationRevisionResponse.AddMember("Revision", ___long, &smithytraits.JSONName{Name: "revision"})
-
-	DescribeConfigurationRevisionResponse_ServerProperties = DescribeConfigurationRevisionResponse.AddMember("ServerProperties", ___blob, &smithytraits.JSONName{Name: "serverProperties"})
-
-	DescribeReplicatorRequest_ReplicatorArn = DescribeReplicatorRequest.AddMember("ReplicatorArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeReplicatorResponse_CreationTime = DescribeReplicatorResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	DescribeReplicatorResponse_CurrentVersion = DescribeReplicatorResponse.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	DescribeReplicatorResponse_IsReplicatorReference = DescribeReplicatorResponse.AddMember("IsReplicatorReference", ___boolean, &smithytraits.JSONName{Name: "isReplicatorReference"})
-
-	DescribeReplicatorResponse_KafkaClusters = DescribeReplicatorResponse.AddMember("KafkaClusters", ___listOfKafkaClusterDescription, &smithytraits.JSONName{Name: "kafkaClusters"})
-
-	DescribeReplicatorResponse_ReplicationInfoList = DescribeReplicatorResponse.AddMember("ReplicationInfoList", ___listOfReplicationInfoDescription, &smithytraits.JSONName{Name: "replicationInfoList"})
-
-	DescribeReplicatorResponse_ReplicatorArn = DescribeReplicatorResponse.AddMember("ReplicatorArn", ___string, &smithytraits.JSONName{Name: "replicatorArn"})
-
-	DescribeReplicatorResponse_ReplicatorDescription = DescribeReplicatorResponse.AddMember("ReplicatorDescription", ___string, &smithytraits.JSONName{Name: "replicatorDescription"})
-
-	DescribeReplicatorResponse_ReplicatorName = DescribeReplicatorResponse.AddMember("ReplicatorName", ___string, &smithytraits.JSONName{Name: "replicatorName"})
-
-	DescribeReplicatorResponse_ReplicatorResourceArn = DescribeReplicatorResponse.AddMember("ReplicatorResourceArn", ___string, &smithytraits.JSONName{Name: "replicatorResourceArn"})
-
-	DescribeReplicatorResponse_ReplicatorState = DescribeReplicatorResponse.AddMember("ReplicatorState", ReplicatorState, &smithytraits.JSONName{Name: "replicatorState"})
-
-	DescribeReplicatorResponse_ServiceExecutionRoleArn = DescribeReplicatorResponse.AddMember("ServiceExecutionRoleArn", ___string, &smithytraits.JSONName{Name: "serviceExecutionRoleArn"})
-
-	DescribeReplicatorResponse_StateInfo = DescribeReplicatorResponse.AddMember("StateInfo", ReplicationStateInfo, &smithytraits.JSONName{Name: "stateInfo"})
-
-	DescribeReplicatorResponse_Tags = DescribeReplicatorResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	DescribeReplicatorResponse_LogDelivery = DescribeReplicatorResponse.AddMember("LogDelivery", LogDelivery, &smithytraits.JSONName{Name: "logDelivery"})
-
-	DescribeTopicRequest_ClusterArn = DescribeTopicRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeTopicRequest_TopicName = DescribeTopicRequest.AddMember("TopicName", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeTopicResponse_TopicArn = DescribeTopicResponse.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	DescribeTopicResponse_TopicName = DescribeTopicResponse.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	DescribeTopicResponse_ReplicationFactor = DescribeTopicResponse.AddMember("ReplicationFactor", ___integer, &smithytraits.JSONName{Name: "replicationFactor"})
-
-	DescribeTopicResponse_PartitionCount = DescribeTopicResponse.AddMember("PartitionCount", ___integer, &smithytraits.JSONName{Name: "partitionCount"})
-
-	DescribeTopicResponse_Configs = DescribeTopicResponse.AddMember("Configs", ___string, &smithytraits.JSONName{Name: "configs"})
-
-	DescribeTopicResponse_Status = DescribeTopicResponse.AddMember("Status", TopicState, &smithytraits.JSONName{Name: "status"})
-
-	DescribeTopicPartitionsRequest_ClusterArn = DescribeTopicPartitionsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeTopicPartitionsRequest_TopicName = DescribeTopicPartitionsRequest.AddMember("TopicName", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeTopicPartitionsRequest_MaxResults = DescribeTopicPartitionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeTopicPartitionsRequest_NextToken = DescribeTopicPartitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeTopicPartitionsResponse_Partitions = DescribeTopicPartitionsResponse.AddMember("Partitions", ___listOfTopicPartitionInfo, &smithytraits.JSONName{Name: "partitions"})
-
-	DescribeTopicPartitionsResponse_NextToken = DescribeTopicPartitionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	DescribeVpcConnectionRequest_Arn = DescribeVpcConnectionRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	DescribeVpcConnectionResponse_VpcConnectionArn = DescribeVpcConnectionResponse.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	DescribeVpcConnectionResponse_TargetClusterArn = DescribeVpcConnectionResponse.AddMember("TargetClusterArn", ___string, &smithytraits.JSONName{Name: "targetClusterArn"})
-
-	DescribeVpcConnectionResponse_State = DescribeVpcConnectionResponse.AddMember("State", VpcConnectionState, &smithytraits.JSONName{Name: "state"})
-
-	DescribeVpcConnectionResponse_Authentication = DescribeVpcConnectionResponse.AddMember("Authentication", ___string, &smithytraits.JSONName{Name: "authentication"})
-
-	DescribeVpcConnectionResponse_VpcId = DescribeVpcConnectionResponse.AddMember("VpcId", ___string, &smithytraits.JSONName{Name: "vpcId"})
-
-	DescribeVpcConnectionResponse_Subnets = DescribeVpcConnectionResponse.AddMember("Subnets", ___listOf__string, &smithytraits.JSONName{Name: "subnets"})
-
-	DescribeVpcConnectionResponse_SecurityGroups = DescribeVpcConnectionResponse.AddMember("SecurityGroups", ___listOf__string, &smithytraits.JSONName{Name: "securityGroups"})
-
-	DescribeVpcConnectionResponse_CreationTime = DescribeVpcConnectionResponse.AddMember("CreationTime", ___timestampIso8601, &smithytraits.JSONName{Name: "creationTime"})
-
-	DescribeVpcConnectionResponse_Tags = DescribeVpcConnectionResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	GetBootstrapBrokersRequest_ClusterArn = GetBootstrapBrokersRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerString = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerString", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerString"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringTls = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringTls", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringTls"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScram = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringSaslScram", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringSaslScram"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIam = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringSaslIam", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringSaslIam"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringPublicTls = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringPublicTls", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringPublicTls"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslScram = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringPublicSaslScram", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringPublicSaslScram"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslIam = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringPublicSaslIam", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringPublicSaslIam"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivityTls = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringVpcConnectivityTls", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivityTls"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslScram = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringVpcConnectivitySaslScram", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivitySaslScram"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslIam = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringVpcConnectivitySaslIam", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivitySaslIam"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringIpv6 = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringIpv6", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringIpv6"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringTlsIpv6 = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringTlsIpv6", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringTlsIpv6"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScramIpv6 = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringSaslScramIpv6", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringSaslScramIpv6"})
-
-	GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIamIpv6 = GetBootstrapBrokersResponse.AddMember("BootstrapBrokerStringSaslIamIpv6", ___string, &smithytraits.JSONName{Name: "bootstrapBrokerStringSaslIamIpv6"})
-
-	GetClusterPolicyRequest_ClusterArn = GetClusterPolicyRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	GetClusterPolicyResponse_CurrentVersion = GetClusterPolicyResponse.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	GetClusterPolicyResponse_Policy = GetClusterPolicyResponse.AddMember("Policy", ___string, &smithytraits.JSONName{Name: "policy"})
-
-	GetCompatibleKafkaVersionsRequest_ClusterArn = GetCompatibleKafkaVersionsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPQuery{Name: "clusterArn"})
-
-	GetCompatibleKafkaVersionsResponse_CompatibleKafkaVersions = GetCompatibleKafkaVersionsResponse.AddMember("CompatibleKafkaVersions", ___listOfCompatibleKafkaVersion, &smithytraits.JSONName{Name: "compatibleKafkaVersions"})
-
-	ListChannelsRequest_ClusterArn = ListChannelsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListChannelsRequest_MaxResults = ListChannelsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListChannelsRequest_NextToken = ListChannelsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListChannelsRequest_TopicNameFilter = ListChannelsRequest.AddMember("TopicNameFilter", ___string, &smithytraits.HTTPQuery{Name: "topicNameFilter"})
-
-	ListChannelsResponse_Channels = ListChannelsResponse.AddMember("Channels", ___listOfChannelInfo, &smithytraits.JSONName{Name: "channels"})
-
-	ListChannelsResponse_NextToken = ListChannelsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListClientVpcConnectionsRequest_ClusterArn = ListClientVpcConnectionsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListClientVpcConnectionsRequest_MaxResults = ListClientVpcConnectionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListClientVpcConnectionsRequest_NextToken = ListClientVpcConnectionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListClientVpcConnectionsResponse_ClientVpcConnections = ListClientVpcConnectionsResponse.AddMember("ClientVpcConnections", ___listOfClientVpcConnection, &smithytraits.JSONName{Name: "clientVpcConnections"})
-
-	ListClientVpcConnectionsResponse_NextToken = ListClientVpcConnectionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListClusterOperationsRequest_ClusterArn = ListClusterOperationsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListClusterOperationsRequest_MaxResults = ListClusterOperationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListClusterOperationsRequest_NextToken = ListClusterOperationsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListClusterOperationsResponse_ClusterOperationInfoList = ListClusterOperationsResponse.AddMember("ClusterOperationInfoList", ___listOfClusterOperationInfo, &smithytraits.JSONName{Name: "clusterOperationInfoList"})
-
-	ListClusterOperationsResponse_NextToken = ListClusterOperationsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListClusterOperationsV2Request_ClusterArn = ListClusterOperationsV2Request.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListClusterOperationsV2Request_MaxResults = ListClusterOperationsV2Request.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListClusterOperationsV2Request_NextToken = ListClusterOperationsV2Request.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListClusterOperationsV2Response_ClusterOperationInfoList = ListClusterOperationsV2Response.AddMember("ClusterOperationInfoList", ___listOfClusterOperationV2Summary, &smithytraits.JSONName{Name: "clusterOperationInfoList"})
-
-	ListClusterOperationsV2Response_NextToken = ListClusterOperationsV2Response.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListClustersRequest_ClusterNameFilter = ListClustersRequest.AddMember("ClusterNameFilter", ___string, &smithytraits.HTTPQuery{Name: "clusterNameFilter"})
-
-	ListClustersRequest_MaxResults = ListClustersRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListClustersRequest_NextToken = ListClustersRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListClustersResponse_ClusterInfoList = ListClustersResponse.AddMember("ClusterInfoList", ___listOfClusterInfo, &smithytraits.JSONName{Name: "clusterInfoList"})
-
-	ListClustersResponse_NextToken = ListClustersResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListClustersV2Request_ClusterNameFilter = ListClustersV2Request.AddMember("ClusterNameFilter", ___string, &smithytraits.HTTPQuery{Name: "clusterNameFilter"})
-
-	ListClustersV2Request_ClusterTypeFilter = ListClustersV2Request.AddMember("ClusterTypeFilter", ___string, &smithytraits.HTTPQuery{Name: "clusterTypeFilter"})
-
-	ListClustersV2Request_MaxResults = ListClustersV2Request.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListClustersV2Request_NextToken = ListClustersV2Request.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListClustersV2Response_ClusterInfoList = ListClustersV2Response.AddMember("ClusterInfoList", ___listOfCluster, &smithytraits.JSONName{Name: "clusterInfoList"})
-
-	ListClustersV2Response_NextToken = ListClustersV2Response.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListConfigurationRevisionsRequest_Arn = ListConfigurationRevisionsRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	ListConfigurationRevisionsRequest_MaxResults = ListConfigurationRevisionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfigurationRevisionsRequest_NextToken = ListConfigurationRevisionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfigurationRevisionsResponse_NextToken = ListConfigurationRevisionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListConfigurationRevisionsResponse_Revisions = ListConfigurationRevisionsResponse.AddMember("Revisions", ___listOfConfigurationRevision, &smithytraits.JSONName{Name: "revisions"})
-
-	ListConfigurationsRequest_MaxResults = ListConfigurationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfigurationsRequest_NextToken = ListConfigurationsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfigurationsResponse_Configurations = ListConfigurationsResponse.AddMember("Configurations", ___listOfConfiguration, &smithytraits.JSONName{Name: "configurations"})
-
-	ListConfigurationsResponse_NextToken = ListConfigurationsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListKafkaVersionsRequest_MaxResults = ListKafkaVersionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListKafkaVersionsRequest_NextToken = ListKafkaVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListKafkaVersionsResponse_KafkaVersions = ListKafkaVersionsResponse.AddMember("KafkaVersions", ___listOfKafkaVersion, &smithytraits.JSONName{Name: "kafkaVersions"})
-
-	ListKafkaVersionsResponse_NextToken = ListKafkaVersionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListNodesRequest_ClusterArn = ListNodesRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListNodesRequest_MaxResults = ListNodesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListNodesRequest_NextToken = ListNodesRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListNodesResponse_NextToken = ListNodesResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListNodesResponse_NodeInfoList = ListNodesResponse.AddMember("NodeInfoList", ___listOfNodeInfo, &smithytraits.JSONName{Name: "nodeInfoList"})
-
-	ListReplicatorsRequest_MaxResults = ListReplicatorsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListReplicatorsRequest_NextToken = ListReplicatorsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListReplicatorsRequest_ReplicatorNameFilter = ListReplicatorsRequest.AddMember("ReplicatorNameFilter", ___string, &smithytraits.HTTPQuery{Name: "replicatorNameFilter"})
-
-	ListReplicatorsResponse_NextToken = ListReplicatorsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListReplicatorsResponse_Replicators = ListReplicatorsResponse.AddMember("Replicators", ___listOfReplicatorSummary, &smithytraits.JSONName{Name: "replicators"})
-
-	ListScramSecretsRequest_ClusterArn = ListScramSecretsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListScramSecretsRequest_MaxResults = ListScramSecretsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListScramSecretsRequest_NextToken = ListScramSecretsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListScramSecretsResponse_NextToken = ListScramSecretsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListScramSecretsResponse_SecretArnList = ListScramSecretsResponse.AddMember("SecretArnList", ___listOf__string, &smithytraits.JSONName{Name: "secretArnList"})
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	ListTopicsRequest_ClusterArn = ListTopicsRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListTopicsRequest_MaxResults = ListTopicsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTopicsRequest_NextToken = ListTopicsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTopicsRequest_TopicNameFilter = ListTopicsRequest.AddMember("TopicNameFilter", ___string, &smithytraits.HTTPQuery{Name: "topicNameFilter"})
-
-	ListTopicsResponse_Topics = ListTopicsResponse.AddMember("Topics", ___listOfTopicInfo, &smithytraits.JSONName{Name: "topics"})
-
-	ListTopicsResponse_NextToken = ListTopicsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	ListVpcConnectionsRequest_MaxResults = ListVpcConnectionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVpcConnectionsRequest_NextToken = ListVpcConnectionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVpcConnectionsResponse_VpcConnections = ListVpcConnectionsResponse.AddMember("VpcConnections", ___listOfVpcConnection, &smithytraits.JSONName{Name: "vpcConnections"})
-
-	ListVpcConnectionsResponse_NextToken = ListVpcConnectionsResponse.AddMember("NextToken", ___string, &smithytraits.JSONName{Name: "nextToken"})
-
-	PutClusterPolicyRequest_ClusterArn = PutClusterPolicyRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	PutClusterPolicyRequest_CurrentVersion = PutClusterPolicyRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	PutClusterPolicyRequest_Policy = PutClusterPolicyRequest.AddMember("Policy", ___string, &smithytraits.JSONName{Name: "policy"})
-
-	PutClusterPolicyResponse_CurrentVersion = PutClusterPolicyResponse.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	RebootBrokerRequest_BrokerIds = RebootBrokerRequest.AddMember("BrokerIds", ___listOf__string, &smithytraits.JSONName{Name: "brokerIds"})
-
-	RebootBrokerRequest_ClusterArn = RebootBrokerRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	RebootBrokerResponse_ClusterArn = RebootBrokerResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	RebootBrokerResponse_ClusterOperationArn = RebootBrokerResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	RejectClientVpcConnectionRequest_ClusterArn = RejectClientVpcConnectionRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	RejectClientVpcConnectionRequest_VpcConnectionArn = RejectClientVpcConnectionRequest.AddMember("VpcConnectionArn", ___string, &smithytraits.JSONName{Name: "vpcConnectionArn"})
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", ___mapOf__string, &smithytraits.JSONName{Name: "tags"})
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", ___listOf__string, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateBrokerCountRequest_ClusterArn = UpdateBrokerCountRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateBrokerCountRequest_CurrentVersion = UpdateBrokerCountRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateBrokerCountRequest_TargetNumberOfBrokerNodes = UpdateBrokerCountRequest.AddMember("TargetNumberOfBrokerNodes", ___integerMin1Max15, &smithytraits.JSONName{Name: "targetNumberOfBrokerNodes"})
-
-	UpdateBrokerCountResponse_ClusterArn = UpdateBrokerCountResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateBrokerCountResponse_ClusterOperationArn = UpdateBrokerCountResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateBrokerStorageRequest_ClusterArn = UpdateBrokerStorageRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateBrokerStorageRequest_CurrentVersion = UpdateBrokerStorageRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateBrokerStorageRequest_TargetBrokerEBSVolumeInfo = UpdateBrokerStorageRequest.AddMember("TargetBrokerEBSVolumeInfo", ___listOfBrokerEBSVolumeInfo, &smithytraits.JSONName{Name: "targetBrokerEBSVolumeInfo"})
-
-	UpdateBrokerStorageResponse_ClusterArn = UpdateBrokerStorageResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateBrokerStorageResponse_ClusterOperationArn = UpdateBrokerStorageResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateBrokerTypeRequest_ClusterArn = UpdateBrokerTypeRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateBrokerTypeRequest_CurrentVersion = UpdateBrokerTypeRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateBrokerTypeRequest_TargetInstanceType = UpdateBrokerTypeRequest.AddMember("TargetInstanceType", ___string, &smithytraits.JSONName{Name: "targetInstanceType"})
-
-	UpdateBrokerTypeResponse_ClusterArn = UpdateBrokerTypeResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateBrokerTypeResponse_ClusterOperationArn = UpdateBrokerTypeResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateChannelRequest_ChannelArn = UpdateChannelRequest.AddMember("ChannelArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateChannelRequest_ClusterArn = UpdateChannelRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateChannelRequest_IcebergDestinationUpdate = UpdateChannelRequest.AddMember("IcebergDestinationUpdate", IcebergDestinationUpdate, &smithytraits.JSONName{Name: "icebergDestinationUpdate"})
-
-	UpdateChannelRequest_S3DestinationUpdate = UpdateChannelRequest.AddMember("S3DestinationUpdate", S3DestinationUpdate, &smithytraits.JSONName{Name: "s3DestinationUpdate"})
-
-	UpdateChannelResponse_ChannelArn = UpdateChannelResponse.AddMember("ChannelArn", ___string, &smithytraits.JSONName{Name: "channelArn"})
-
-	UpdateChannelResponse_ClusterOperationArn = UpdateChannelResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateClusterConfigurationRequest_ClusterArn = UpdateClusterConfigurationRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateClusterConfigurationRequest_ConfigurationInfo = UpdateClusterConfigurationRequest.AddMember("ConfigurationInfo", ConfigurationInfo, &smithytraits.JSONName{Name: "configurationInfo"})
-
-	UpdateClusterConfigurationRequest_CurrentVersion = UpdateClusterConfigurationRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateClusterConfigurationResponse_ClusterArn = UpdateClusterConfigurationResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateClusterConfigurationResponse_ClusterOperationArn = UpdateClusterConfigurationResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateClusterKafkaVersionRequest_ClusterArn = UpdateClusterKafkaVersionRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateClusterKafkaVersionRequest_ConfigurationInfo = UpdateClusterKafkaVersionRequest.AddMember("ConfigurationInfo", ConfigurationInfo, &smithytraits.JSONName{Name: "configurationInfo"})
-
-	UpdateClusterKafkaVersionRequest_CurrentVersion = UpdateClusterKafkaVersionRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateClusterKafkaVersionRequest_TargetKafkaVersion = UpdateClusterKafkaVersionRequest.AddMember("TargetKafkaVersion", ___string, &smithytraits.JSONName{Name: "targetKafkaVersion"})
-
-	UpdateClusterKafkaVersionResponse_ClusterArn = UpdateClusterKafkaVersionResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateClusterKafkaVersionResponse_ClusterOperationArn = UpdateClusterKafkaVersionResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateConfigurationRequest_Arn = UpdateConfigurationRequest.AddMember("Arn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationRequest_Description = UpdateConfigurationRequest.AddMember("Description", ___string, &smithytraits.JSONName{Name: "description"})
-
-	UpdateConfigurationRequest_ServerProperties = UpdateConfigurationRequest.AddMember("ServerProperties", ___blob, &smithytraits.JSONName{Name: "serverProperties"})
-
-	UpdateConfigurationResponse_Arn = UpdateConfigurationResponse.AddMember("Arn", ___string, &smithytraits.JSONName{Name: "arn"})
-
-	UpdateConfigurationResponse_LatestRevision = UpdateConfigurationResponse.AddMember("LatestRevision", ConfigurationRevision, &smithytraits.JSONName{Name: "latestRevision"})
-
-	UpdateConnectivityRequest_ClusterArn = UpdateConnectivityRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateConnectivityRequest_ConnectivityInfo = UpdateConnectivityRequest.AddMember("ConnectivityInfo", ConnectivityInfo, &smithytraits.JSONName{Name: "connectivityInfo"})
-
-	UpdateConnectivityRequest_CurrentVersion = UpdateConnectivityRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateConnectivityRequest_ZookeeperAccess = UpdateConnectivityRequest.AddMember("ZookeeperAccess", ZookeeperAccess, &smithytraits.JSONName{Name: "zookeeperAccess"})
-
-	UpdateConnectivityResponse_ClusterArn = UpdateConnectivityResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateConnectivityResponse_ClusterOperationArn = UpdateConnectivityResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateMonitoringRequest_ClusterArn = UpdateMonitoringRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateMonitoringRequest_CurrentVersion = UpdateMonitoringRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateMonitoringRequest_EnhancedMonitoring = UpdateMonitoringRequest.AddMember("EnhancedMonitoring", EnhancedMonitoring, &smithytraits.JSONName{Name: "enhancedMonitoring"})
-
-	UpdateMonitoringRequest_OpenMonitoring = UpdateMonitoringRequest.AddMember("OpenMonitoring", OpenMonitoringInfo, &smithytraits.JSONName{Name: "openMonitoring"})
-
-	UpdateMonitoringRequest_LoggingInfo = UpdateMonitoringRequest.AddMember("LoggingInfo", LoggingInfo, &smithytraits.JSONName{Name: "loggingInfo"})
-
-	UpdateMonitoringResponse_ClusterArn = UpdateMonitoringResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateMonitoringResponse_ClusterOperationArn = UpdateMonitoringResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateRebalancingRequest_ClusterArn = UpdateRebalancingRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateRebalancingRequest_CurrentVersion = UpdateRebalancingRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateRebalancingRequest_Rebalancing = UpdateRebalancingRequest.AddMember("Rebalancing", Rebalancing, &smithytraits.JSONName{Name: "rebalancing"})
-
-	UpdateRebalancingResponse_ClusterArn = UpdateRebalancingResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateRebalancingResponse_ClusterOperationArn = UpdateRebalancingResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateReplicationInfoRequest_ConsumerGroupReplication = UpdateReplicationInfoRequest.AddMember("ConsumerGroupReplication", ConsumerGroupReplicationUpdate, &smithytraits.JSONName{Name: "consumerGroupReplication"})
-
-	UpdateReplicationInfoRequest_CurrentVersion = UpdateReplicationInfoRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateReplicationInfoRequest_ReplicatorArn = UpdateReplicationInfoRequest.AddMember("ReplicatorArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateReplicationInfoRequest_SourceKafkaClusterArn = UpdateReplicationInfoRequest.AddMember("SourceKafkaClusterArn", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterArn"})
-
-	UpdateReplicationInfoRequest_SourceKafkaClusterId = UpdateReplicationInfoRequest.AddMember("SourceKafkaClusterId", ___string, &smithytraits.JSONName{Name: "sourceKafkaClusterId"})
-
-	UpdateReplicationInfoRequest_TargetKafkaClusterArn = UpdateReplicationInfoRequest.AddMember("TargetKafkaClusterArn", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterArn"})
-
-	UpdateReplicationInfoRequest_TargetKafkaClusterId = UpdateReplicationInfoRequest.AddMember("TargetKafkaClusterId", ___string, &smithytraits.JSONName{Name: "targetKafkaClusterId"})
-
-	UpdateReplicationInfoRequest_TopicReplication = UpdateReplicationInfoRequest.AddMember("TopicReplication", TopicReplicationUpdate, &smithytraits.JSONName{Name: "topicReplication"})
-
-	UpdateReplicationInfoRequest_LogDelivery = UpdateReplicationInfoRequest.AddMember("LogDelivery", LogDelivery, &smithytraits.JSONName{Name: "logDelivery"})
-
-	UpdateReplicationInfoResponse_ReplicatorArn = UpdateReplicationInfoResponse.AddMember("ReplicatorArn", ___string, &smithytraits.JSONName{Name: "replicatorArn"})
-
-	UpdateReplicationInfoResponse_ReplicatorState = UpdateReplicationInfoResponse.AddMember("ReplicatorState", ReplicatorState, &smithytraits.JSONName{Name: "replicatorState"})
-
-	UpdateSecurityRequest_ClientAuthentication = UpdateSecurityRequest.AddMember("ClientAuthentication", ClientAuthentication, &smithytraits.JSONName{Name: "clientAuthentication"})
-
-	UpdateSecurityRequest_ClusterArn = UpdateSecurityRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateSecurityRequest_CurrentVersion = UpdateSecurityRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateSecurityRequest_EncryptionInfo = UpdateSecurityRequest.AddMember("EncryptionInfo", EncryptionInfo, &smithytraits.JSONName{Name: "encryptionInfo"})
-
-	UpdateSecurityResponse_ClusterArn = UpdateSecurityResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateSecurityResponse_ClusterOperationArn = UpdateSecurityResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateStorageRequest_ClusterArn = UpdateStorageRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateStorageRequest_CurrentVersion = UpdateStorageRequest.AddMember("CurrentVersion", ___string, &smithytraits.JSONName{Name: "currentVersion"})
-
-	UpdateStorageRequest_ProvisionedThroughput = UpdateStorageRequest.AddMember("ProvisionedThroughput", ProvisionedThroughput, &smithytraits.JSONName{Name: "provisionedThroughput"})
-
-	UpdateStorageRequest_StorageMode = UpdateStorageRequest.AddMember("StorageMode", StorageMode, &smithytraits.JSONName{Name: "storageMode"})
-
-	UpdateStorageRequest_VolumeSizeGB = UpdateStorageRequest.AddMember("VolumeSizeGB", ___integer, &smithytraits.JSONName{Name: "volumeSizeGB"})
-
-	UpdateStorageResponse_ClusterArn = UpdateStorageResponse.AddMember("ClusterArn", ___string, &smithytraits.JSONName{Name: "clusterArn"})
-
-	UpdateStorageResponse_ClusterOperationArn = UpdateStorageResponse.AddMember("ClusterOperationArn", ___string, &smithytraits.JSONName{Name: "clusterOperationArn"})
-
-	UpdateTopicRequest_ClusterArn = UpdateTopicRequest.AddMember("ClusterArn", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateTopicRequest_TopicName = UpdateTopicRequest.AddMember("TopicName", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateTopicRequest_Configs = UpdateTopicRequest.AddMember("Configs", ___string, &smithytraits.JSONName{Name: "configs"})
-
-	UpdateTopicRequest_PartitionCount = UpdateTopicRequest.AddMember("PartitionCount", ___integer, &smithytraits.JSONName{Name: "partitionCount"})
-
-	UpdateTopicResponse_TopicArn = UpdateTopicResponse.AddMember("TopicArn", ___string, &smithytraits.JSONName{Name: "topicArn"})
-
-	UpdateTopicResponse_TopicName = UpdateTopicResponse.AddMember("TopicName", ___string, &smithytraits.JSONName{Name: "topicName"})
-
-	UpdateTopicResponse_Status = UpdateTopicResponse.AddMember("Status", TopicState, &smithytraits.JSONName{Name: "status"})
-
+const ns = "com.amazonaws.kafka"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e4gZ0,
+	eSqzD,
+	eIWIy,
+	el2tk,
+	ey86I,
+	eeFhF,
+	eMiIY,
+	ejPyE,
+	e23nv,
+	eahMt,
+	eSR1X,
+	eNjYG,
+	ei9AT,
+	eWHrW,
+	eAQwN,
+	eCkdR,
+	edZxD,
+	eUwdg,
+	eXbsU,
+	eYTRz,
+	etCXn,
+	enZ9W,
+	eQSNW,
+	eCyqo,
+	eg2lu,
+	eVWaj,
+	edeU8,
+	e8FlB,
+	eeYAi,
+	euQR8,
+	eaRq5,
+	eidJZ,
+	epog4,
+	ePqZa,
+	eKfmo,
+	et5fd,
+	e6PzG,
+	eRb6a,
+	esJL6,
+	eI2u5,
+	eJ7zQ,
+	eflx3,
+	ep22j,
+	euclN,
+	eTVWy,
+	e45gc,
+	etrx5,
+	e5Iuw,
+	eM9Sf,
+	eIiYr,
+	eUabI,
+	eY4ko,
+	ensMi,
+	eaSAh,
+	eJZGj,
+	eo0Dt,
+	eoI5t,
+	eTF9d,
+	edZFM,
+	e9qmq,
+	ewo5K,
+	etRZN,
+	eY72D,
+	eShBH,
+	exYQP,
+	e0Nju,
+	eaLMr,
+	evayu,
+	emAph,
+	eah7j,
+	e2V7g,
+	eMdTp,
+	eLr6B,
+	elkUs,
+	eoS6O,
+	ezBjx,
+	eup66,
+	eJ8LX,
+	eHGHc,
+	eQXmS,
+	ebqsT,
+	epFFn,
+	eYbmJ, eBSTT,
+	eizqA, e784D,
+	eBfkx, e9UHn,
+	eZB2b, eZqF2,
+	eQn6R, ePSBy,
+	ecZ5X, eNrce,
+	eoXbA, er7r5,
+	eMFMb, eiaSX,
+	ebRZW, eOKia,
+	emI14, eZIVR,
+	eNxe3, eN7Yo,
+	eIkC9, eyG1L,
+	esqPf, e5EPH,
+	e4sg2, eQcLc,
+	ebMgW, eDz6D,
+	e81GC, enfjE,
+	ebt1X, e3byJ,
+	e7z1q, ewMVf,
+	eZw7a, eG6NF,
+	eJuUw, e8ClS,
+	evs0Y, ewanX,
+	eloVC, eSXoq,
+	e4nsq, eWVLc,
+	eIRGo, eG2GS,
+	ekcu1, eu16p,
+	eBWyJ, eMO32,
+	eeYjb, eGMfI,
+	eazlQ, eJmnL,
+	eEe7g, eCSlM,
+	eRZwl, eS4x1,
+	eGOLp, e3OKn,
+	etyKU, eqIrO,
+	eF4DX, eKYdp,
+	ePmV8, eeLLa,
+	eC8e9, ep36A,
+	ejLsU, euhDQ,
+	eV8as, e7hu7,
+	eAjWc,
+	ekXF1, eRRXS, eCmYy,
+	eV5ao, egqVe, ebR6w,
+	eoC68,
+	e5lL6,
+	eALbg,
+	e4Hz2,
+	erlnt,
+	ePQhA,
+	e1FZT,
+	eQETB,
+	eHaNk,
+	eAg0Y,
+	eHB7o,
+	eVWmh, ew450,
+	eKDai, ezPsg, e1Phv,
+	eljsh, eb14j, ekOtT, eaiOm, e3bAs, eaJYo, eZfqy,
+	ee8GV, e7mCU, em4Eg, evNSi, ex0c6, eC8It, eNZD6,
+	ejlyO, er3pz,
+	eTvkb, ePLuT, e0yWE, ex21O, eNtSS,
+	eDAXC, e1HG6, e1Md6, eRA59, eAv2K, e8b0l,
+	emWnt, eyyBE,
+	egORo, eBpr1, e8J7Y, eetPL,
+	efMKj, e1CMQ, eAEtf,
+	e20vI, eY638,
+	evpta, eK6Xz, emIYr,
+	exRQ7, eWqEc, eXDc4, eOeCY,
+	ePFjj, e726G, eYZIs, eHq4b,
+	evKyg, evRSX, eAXZt, e17hG, esXjV, elPVl, ehoNX, e78I4,
+	e4xkY, ehaWh, e0tAH, evz48, ePU8N, esPsC, emlY7, eVL2o,
+	eKUOL, eC3vX, e1Vxz,
+	eiPVT, eIMLb, e32uD, eoZFL,
+	eohF6, eTYCp, ezNzk,
+	evcMz, e8VPy, emOQK,
+	eYuqq, eBWQ9, eQJpW,
+	eSLqU, eXt58, eZm5r, e23C1, eCdKU, e60Ja, e8x2N,
+	e6yBC, eLdQo, e679E, ehGG8,
+	eMIQV, eo2aQ, eifTy,
+	eSsJn, e4lJ9, eq6aT, ep3T3, e0y6z, exQFb, enpya, eE3Kp,
+	eO0qJ, eskXc, en6Z3, e4bhX,
+	eultM, ejxlU, e8fqH, ezAlQ,
+	e6vF6, eYUcS, eBWKZ, edzPc, eAa4O, ewZpF,
+	eJKIZ, eQux7, eqAxy,
+	eHpqn, egpzU, eIBzD, erOyO, eautD, eJQ3y, ep0TH, eis3t, eBU9k, eUqao, eLjaW, eAtWt,
+	eq00j, eWGdW, enu1h,
+	eSNYX, er0dh, eXJIf, eEScI, eGmaX, eySMs, eHtbC, e3SOW, eSBIi, eYjiZ, egV1B, end27, eMeLV, eYyil, eiuAF, eRtnT, ecZFw, eWbOH, eEqBd, eoXqH, ejqpM, ebfTR,
+	eyDmA, e0qlI, eB0vQ, eC2LR, elXPZ, eE3J9, e0wrJ, e2HD8, eLrjL, eyMPz, e1aFP, e7ttn, exE2u, egaeM,
+	eOG9A, eYJqh, ekx3P,
+	egnaU, e643h,
+	e5SUL, et33N, e9wb9, eHdxS, eLERG, efa2f, ep2st, e5g6X, eYqkz, eNyKW, eFGV5,
+	eRECv, eEqWL, epsTP, elhSq, eqTMG, er028,
+	eleMd, euYwy, eV9FV, ekBuq,
+	emXss, eRQkT, eSe44, e8utc, eHpXq, eGPwo, e0ElU, eDVOb,
+	eWbHt, eOtzD, eeI8H, eHfQ0, ep3jq, eVTNt, eEw4Q, e3bza, egA7O,
+	e6A2Z, ekKGN, eBtRt,
+	eIDl2, eVOVI, emXEB,
+	e50Se, eScZF, esGbf, e7F2F, eugv5, e9AzM, eGp8V, edJcv,
+	ecUJm, eLAUv, eratT,
+	e7J7t, eexEd, e1Sye, e3yWV,
+	e1MQZ, edQOv, e5lMc, elZ0V,
+	erXRE, eA3X4, eNc7w,
+	eMe8D, ekBD6, eHnO5, eBcCV,
+	ebrEl, ehHeN, eKJup,
+	eOhBG, eNw3U, eQMwk, ePEgm, e8Ftt, evlOX,
+	e5Jwe, e3YYi, eifKC, e3ZZr, eZgge,
+	eXMhM, evdgx, erNgg,
+	eFrSG, e0TbO,
+	eJH2M, eOEbA, eMNgl, evzi0,
+	e0UwY, ePIdl, euTJI, exbt6,
+	eZ4NB, eEGkN, eVbwD, euRgP,
+	efV83, eXGBo, eAquB,
+	eXj5b, eTex6,
+	eNS4F, eyxzu,
+	everD, ebVUg, enjBi,
+	eTGlH, esfin, etq2S,
+	eEUI5, e80kZ, eK3m2, evGzc, ernTq,
+	eRlQU, eL7oG, er4x6,
+	e8Pau, eX1Fj, eIA59, eOnXM, e5GIH, efcoJ,
+	eK3Gd, e5bp5, eZSIe,
+	eOPna, eFFPd, eKSIg, eJDT1,
+	eYudI, ekhoV, eui89,
+	ejwP3, eF181, eoMT2,
+	eS6bv, ehCPj, eHWDE,
+	ehje8, eRznL,
+	ehIjk, ej71A, eo1HO,
+	eVzzF, ejsuW, e9C9p, esRF2, eu4lN, e28ZM, ehcFH, ewheh, exM7V, ek3yR,
+	e058Q, etiPY,
+	eZcOk, eiVj9, eBb3j,
+	ebYFf, e67Zq,
+	e77ZY, eVxVb,
+	eWLrS, eR1AJ, eb4g5,
+	e8TNE, ebOaZ, eoqbp, eTQLT, egccN, eM3pw,
+	eXK9Y, exsqe, e3ltw, eOQZR,
+	eQv4f, enFNg, eotYe,
+	epmut, ePTtK, epuDs, evmUO, eTotB, eWxH0, eEemy,
+	ewEA5, eBbkj, eyAjb,
+	eqvCl, efhFt,
+	ecR0f, eoPJb,
+	eTVLs, eSuuV,
+	eFhB3, eXzVT, esvpw, eYXaA,
+	eRNFY, eeKVd, e8KsI, e5uga,
+	exRBV, elbEG, en4LK, eUHNB, e6HRj, e2cCC, eKoZQ, enEid,
+	eBAwa, e6ONA, eP0Q6,
+	ebc1L, eHU25, efVdq,
+	eqZuI, ekUa1, eP4UW, eO4lp,
+	ekL4Z, evEb5, eUgFf,
+	e97qC, enQiy, ecb6P,
+	efiEt, eIkvc, e7mRR,
+	eATYB, e0i60, eMfvZ,
+	eA4vS, eC0sB,
+	eHVpF, eN20m, egkyt,
+	eXYwW,
+	eIJml, eI3yp, emTTW, e6vmO, eDwox, ejzNW, eKej0, eAqqq, e3LNm, e7oZT, edmdj, ejfBr, eEwgJ, eVEU5, e6Uwz, eigDq,
+	eK960, eZAI1, eOQsZ,
+	eQqWW, eYXjS,
+	epnHu, ebQJA,
+	eHIOU, ecxZJ, eAjPb, efl4P, ejG88, eoeB9, ehSDQ, egFNd,
+	eDWgb, eYbqN,
+	ew00d, euSYm, eMYP9,
+	eoXX2, eqJFS, eXmQ2,
+	eW4An, e4P8V,
+	eVhUP, evNMR,
+	eX8VT, eJKGW,
+	eocFX, etWX1, eFvA6,
+	eAlPJ, eQlu6,
+	eaglZ, efTvy, e217T,
+	eMJiM, eW79c, e5SUb,
+	eBfy3, ent9i, ewiJ7, ew2Rj, eayGS, et9R3, et0Mc, ebTNX, eoLgD, eKsS1, eatRj, esWNs, e2GH4, ewyKe,
+	eCh2G, eNLBR, eYNsR, etZHj, eXu5i, ec4H8, es9rY, eCysF, e3wkT, etoxO, eIrVJ, eflNU,
+	eJCB3, eiZhJ, eFNwA,
+	erQNk, enZtn,
+	ecOrj, eUjFq, eLfyv,
+	eFJFu, eGpD3,
+	eUJpH, eDgJF, ecobp,
+	e44sM, exdoo,
+	eCCcA, eHtxd,
+	e20zC, edwM9, eMZ65, ebKh7, e0ZbF, e0p1s, echz6, eqQAL,
+	euwch, eV7lB, epHXx, e1ckx, e5Xjd, eLXTE,
+	eT7NV, eLeiU, eHgVH,
+	ePNCI, eTC87,
+	eN0w0, evsHS, etFeF,
+	e8nUw, eXPN3, emKgg,
+	e47La, eHFrD,
+	egfuj, ecYHS, e8fY9,
+	e3Jbg, eQQYI, ekYit,
+	en0i3, eARHG, eagr4,
+	erXyi, e8L1L, ewfMq, eNXl1,
+	eo86d, eZk9B, e9X2h, eczx2,
+	eoWCu, emkcr, epwjx, eLYUy, enmOI, eW6Jq,
+	enJeZ, ej8Bn, e32sF, enIpp, e0fs0, edcLP, eHyAS, e6K2R, ep8GZ, eXZNJ,
+	eXr8w, e3VCC, eHjOd, eMuQO,
+	e0LoM, eqyTj, eHD93, egeEf,
+	exPup, ewMOk, eTRrH, eBHYM, eWCTJ,
+	eyGbw, eQRBp,
+	eyXct, eEOd6, e8kOT, eO06q, eMjdY, ecqi8, eNBTL,
+	eTe93, eqFjG, eqABz, eMZMy,
+	en1ra, e5oLc, erTFI,
+	ePYSA, e0R3t,
+	eJ9Ne, eWoYg,
+	ebaZ0, eFdVE, eQWuD, eEwCO,
+	e3iZy, ec5wM,
+	ebt8K, ewayk,
+	egEJF, ejY3E, eMrgR,
+	e6nTS, eH6EV,
+	eywKk, etaL9, edz7I,
+	eAqAg, eAecY, eD7Bk,
+	eb3ye, eoPEb,
+	eizaj, e8oIs, eMrxn,
+	eSPZD, e376N,
+	etwkq, eh4Qr, egsLv, e8dnY, eA2Yo, e8iwu,
+	efNt0, eelV2, eSNy2,
+	eFxur, erbMU, eLp4Z, e6jPc,
+	erBxz, egnM3, euCcj,
+	e4fPW, e3ps2, eUEL8, eh59I,
+	edTo2, e5Uns, eVBZF,
+	e3UXT, eo3p1, eoD6s, ex7wg, eI42k, evGJt, eARhW,
+	euB23, e61rX, ecQuy, e4dvx, ex2Po,
+	e5Lph, eYVVz, eboZ7,
+	eDHRV, ePUQY, eDm6w, eko9j, eKxb7, eNpAf, e4Xt3,
+	e3g3T, eYkWR, ev6nY,
+	e2ai7, edeYy, eR8yC, emN9D, eMxz9, erWpv, eCZSY,
+	eXpc7, e08XV, eYm4R, eR8C2, efAi0, exPeg, ebWoP, e4eKI,
+	e50Cg, eUJFn, em9Ug, eVdFU, e2XBY, e7Tmz,
+	eZaHw, eYrj0, eNwIt, ekTTs, eE8Iv,
+	efSdd, equ6H,
+	eZNCy, eOMJq, ePGSX,
+	ewxIZ, eN9HB, ehptI,
+	e5ii7, e8T4B, eXV8i, eGt3P,
+	emjJV, eaegs, eqR06,
+	eHNwl, eOi4O, e8mDv,
+	e4v1R, eCveu, emCj7, eLwmi, eObFp,
+	eCMDq, eSHYH, eotHN,
+	eWYvz, efFMQ, ev0dG, eoJ0W, eSCIY, egy1g, eLDFN,
+	enH9G, eXFgI, eqF7G, eDSIe, eBLzX,
+	eWIqZ, eVJvj, egHKG, ep7En, e4PUR,
+	eXOEJ, e8wen, evOM3, eJLdu, e8NYO, eXFUf, e9wNl, eP9Vr, eYOiv,
+	exWo6, eJm5O,
+	eWd8H, e2vo1, earbU,
+	eBQar, ef8Q1,
+	eejOb, eIIfq, eOIPw,
+	eB9BN, eoaNb,
+	eS4Kn, eA8gF,
+	er9De, erpNG,
+	eywEU, eYf8H, eGnBc, eunZD, eBIZI, eABKP,
+	eG9GZ, ecYrS, e6Yu7,
+	e1IIu, eLbw0, eDGBK,
+	erBEX, eqbdr, e8x2g,
+	egs7m, eSEuy, eZCps,
+	eCeQp, e02SF, eTgIz, eS5nt, ezZF6,
+	esPpH, eIt3X, eJ0jR, eG4oa, emEem, eLOBZ,
+	eWkiP, eoZLS, efgiU, exIRS, eNGG6, emBjW, eYduS, eM3f5, eX0Sp,
+	eZHE2, eXjvm, eo9HX,
+	eHT4F, eUJI1, eltTn, ejwjn, eY3bF, efSvp, eltLD, eI2Tm, ed26L, eeCR4, eWz93, edQdg, eLyKr, ezPJe,
+	eMhX0, e2f0C, el7JU, eteNU,
+	eL6qV, eZ9T9, eAPH3, e3IQt, e01aK,
+	eIBJH, eFfId, eO1V9, e73wF, eBCzO,
+	eQNnh, eLXHa, eoyhu, edZQV, eNERb,
+	eYGcd, evXww, eLtKA, eWGfg, eksOl, e9g0P,
+	eEJEw, ez84e, emXlo, eVJ3G, eaOra, e7yvv, eUgdz, epQvO,
+	eRlVo, e8kiF, ejiC4, enwqM,
+	e7uwG, eQvS0, eJqLK, emSm5, eGLvd, eYjzQ,
+	eNvUK, e7u63, eYvgF, eyvTo,
+	ekRrV, eo9VI, e15CQ, eKv9y, efX7E, eDA2b, etiWN,
+	eeNdV, eGqCU, eFcpZ, e9tyT, e1Qe1, e9C6G, eVICe, eHSWG, e3n60,
+	etepl, exGtt, e700M,
+	eZBQM, enNDJ, eDfXe,
+	exNKM, eCrQ2, eN3CK,
+	eMw9j, eDcTh, eK6kZ,
+	eDwKL, e9AJc, eHbks,
+	e7C1S, e9syG, e8RYn,
+	el2Jj, etaw7,
+	eF0Ev,
+	eAKNi, eJ6Fh,
+	eBIrk, ekEX2, etQsx,
+	eUSSU, eiHf0, eQx95,
+	ekoJl, eCJcr, eecwJ,
+	eXTzi, eZh4z, eNQMf,
+	eldQK, enru4, e3Hjh, eqUgR,
+	exN3M, eSasT,
+	eWoyZ, e4vdd, eUZpN,
+	euFbd, eui6w, e2YAK,
+	e8xF2, e38f6, eOmgU, eCMUs, eB9d0, eONqL, eflv6, egirv, eSdYA, exMwy, eSVua,
+	e1NeC, e9Njo, ehzRx,
+	etGnx, e4w8N, eKLK3, ezPLx, eoRwA, e3EuH, eZFla, em7yn, ei4ex, e3NO9, ei4cy, eR322, eYrqA, e077H,
+	eFTYm, em566,
+	e2UfJ, eJ7Yy,
+	ePFmY, eetTx,
+	eYZVa, edPmA,
+	eYJp8, e4F1Z,
+	eDh07, enPps,
+	eS6B4, ew9hY,
+	eKfbD, ex1mP,
+	eXCTk, e4Dj7,
+	efDtv, eMRWg, eWBMd, eIovC, eTLtS, eY5Dq, ePtCV, eyD5i,
+	etrIi, eJM90, e8onb,
+	eK5J0, eRWE1, e1rRt, eaYb1, eRhW4, eIvQ9,
+	egKMC, eYOfC,
+	eyMai, eWULc, eOxDd, eeKDk, eo0K2, elwMH, eQnMB, e9iL2, ewN12, eXuiA, eZ7pV, eC2ia, eyYQ2, etGdc, ekStF,
+	ezY4A, eWbZh, eoq3G,
+	eKvl9, eC5DE, ex392, eYady, e2mI6, e2nju, eOIhH, eSXM4,
+	eRA4o, eqDYb, eZvhl, eE5hs, eqz7G,
+	expCQ, eFMJw, eQFYx,
+	eDoSe, eUvWi, eEeKg,
+	eNzBT, eARkf, eKmv6, eRQyN, eRG3a, eoGJP, eqZfR, eD9nh, efFfy, emWGj, eRGSV, eFgCr, eBR4l, e0Bli,
+	eaYwv, evtne,
+	eW1yZ, eFFl4, emjVl, ePZLp, emPUn, e194m, ehGdG, ej7nX, eNLuW, ePP8k,
+	eAtiC, eOnOb,
+	e6VvJ, ed0Lc, e2SF2, eILXn, eEdL0, eH6os, eOfti, eYRtO, eYmiv, eny0a, eqxE9, eUctq, epru0, eXpj6, eCils,
+	ePMvH, e283Y,
+	eqm63, eanTD, eBHT0,
+	ebWkZ, eP6cH,
+	eQn9T, etlme,
+	eg49X, eEpVn, emQru, et7Tu, e7aA5, eoGh0, eGQXK,
+	eH7An, euQBM, eCb2y,
+	eBPjW, eokJI, eOJ6A, e0dOK, eVHJu,
+	entfh, eVuJL, eaVK0,
+	etQWf, eKX3X, esb5f, ebaQs, eLv9n,
+	ezPjx, eBayB, eFW94,
+	ekJhU, e6Nx3, eeofi, e9C54,
+	eyWEN, ePUfi, eF9gI,
+	eVpFW, esRMT, eVadh, eUo9u,
+	e8K0Z, eqI2X, e5FB1,
+	eC24M, e7fzY, eFnFn, ekaat,
+	eWnvO, eMp6g, eP04d,
+	eErBI, eYXbJ, ez59q, eBrfw,
+	ejb7S, eBZYE, eyE7M,
+	eZyn9, eGya8, eVpFu, ezmmo, ez10M,
+	eDlNC, ePM1f, eUKvC,
+	eCOXx, eIXWP, eZbDy, eg4po,
+	eenGq, ekanC, egbUK,
+	egWPQ, eKDU9, eZZ61,
+	ewcWY, eSPxJ, ecWPc,
+	ediQE, eZHBz, eAcpN,
+	e9G8A, e6qVY, e1uWv,
+	esoXM, emL6s, e2W57, e9yxk,
+	eSYHC, enPWm, eSe6h,
+	eXb0B, ePZB6, ebU1k, ewlrl,
+	eGe8r, eRswe, eZmkc,
+	e9vc0, endLi, erVSK, eVMK6,
+	eqeAQ, ezeEm, eweCx,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	enedJ, eFHZx, epzsN, eg2SY, eaR0S,
+	eMzXl, eTVGT, eC0wt,
+	ekNv4, eSgZY, eD5cE, eFEGm, egn51,
+	eZu2W, eMcJS, eyXSc,
+	eqNNX, eXbYy, ekShY,
+	ekaCR, eOkQc, eKx9p,
+	ekrfa, ea81H, eR03t, eFwOq,
+	eeCED, e6OBU,
+	e8oSL, eqkcm, eXV0m,
+	e0l2p, eXnNt, ebb4W,
+	eMMOv, ebHQ5, ew2HW,
+	eFOd9,
+	eX2eG, eHKxW, e1jOE, etRee, eUYLa, eil3m,
+	eTdvd, eJ8Mm, eoSi6, e64f9,
+	eZDPj, ea4H2, ehR25,
+	eIIe2, ezzvh, eaTWO,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp,
+	eizki, ePKwp, eC575, eJiPy,
+	erTnM, eumPC, esC8b,
+	e93iq, ed2C9, eiwVC, eOX76,
+	e0gSE, eoeRg, esRPu,
+	emPdd, ezIZ6, eDBqU, el7mh, e1gBe,
+	eAsn2, eUuRV, emYWY,
+	e3XIt, eBFnz, eRPNc, e1Z2v, eb0mz,
+	e17Dc, eitxG, eZngB,
+	ezRI3, ewRqg, eZCIK, eFzCi,
+	e8CzJ, edQdi, eCLtb,
+	e4CxB, e7piB, eBsvF, eB27N, evwYV,
+	eeRbx, e2rS0, e97JL,
+	eiLXw, ebING, eyh5W, euec3,
+	ehx1H, eayZK, eaPQo,
+	ehEOH, ejqeH, evL0t, ePiT5, eWfRC,
+	eHfPI, eo3wD, eMMQh,
+	ezJYY, ehwQM, eP8v0, ezaxq, eNHkQ, ee1Bw,
+	ehJ8R, eMI71, eSTxC,
+	eTVMa, eBcq2, eqH85, eTocJ,
+	euQRM, eVqgN, ewdqR,
+	eZW8e, eR3sb, eKiBh, ehkcC, e9WQe, eKFwu, er4PB, ecpln, esUtL, el4gy,
+	eQ55y, eJuMd, eZxyg,
+	ez4YU, eIz96, eI5r8, e59wO, eRYeu,
+	ep3OW, epJTB, eAsF9,
+	eWs0C, edRAX, eH4Db, ekOuL, eXdVh, e0iwu,
+	envmG, eojUG, eJbpU,
+	eRaCe, en57n, eH9d5, eKW2b, e9hv9,
+	eUbdg, e33Qx, ef2oU, eEvzw smithy.SchemaExtensions
+
+var i4gZ0 = n("BatchAssociateScramSecret")
+var iSqzD = n("BatchDisassociateScramSecret")
+var iIWIy = n("CreateAssessment")
+var il2tk = n("CreateChannel")
+var iy86I = n("CreateCluster")
+var ieFhF = n("CreateClusterV2")
+var iMiIY = n("CreateConfiguration")
+var ijPyE = n("CreateReplicator")
+var i23nv = n("CreateTopic")
+var iahMt = n("CreateVpcConnection")
+var iSR1X = n("DeleteAssessment")
+var iNjYG = n("DeleteChannel")
+var ii9AT = n("DeleteCluster")
+var iWHrW = n("DeleteClusterPolicy")
+var iAQwN = n("DeleteConfiguration")
+var iCkdR = n("DeleteReplicator")
+var idZxD = n("DeleteTopic")
+var iUwdg = n("DeleteVpcConnection")
+var iXbsU = n("DescribeAssessment")
+var iYTRz = n("DescribeChannel")
+var itCXn = n("DescribeCluster")
+var inZ9W = n("DescribeClusterOperation")
+var iQSNW = n("DescribeClusterOperationV2")
+var iCyqo = n("DescribeClusterV2")
+var ig2lu = n("DescribeConfiguration")
+var iVWaj = n("DescribeConfigurationRevision")
+var ideU8 = n("DescribeReplicator")
+var i8FlB = n("DescribeTopic")
+var ieYAi = n("DescribeTopicPartitions")
+var iuQR8 = n("DescribeTopicReassignment")
+var iaRq5 = n("DescribeVpcConnection")
+var iidJZ = n("GetBootstrapBrokers")
+var ipog4 = n("GetClusterPolicy")
+var iPqZa = n("GetCompatibleKafkaVersions")
+var iKfmo = n("ListAssessmentFindings")
+var it5fd = n("ListAssessments")
+var i6PzG = n("ListChannels")
+var iRb6a = n("ListClientVpcConnections")
+var isJL6 = n("ListClusterOperations")
+var iI2u5 = n("ListClusterOperationsV2")
+var iJ7zQ = n("ListClusters")
+var iflx3 = n("ListClustersV2")
+var ip22j = n("ListConfigurationRevisions")
+var iuclN = n("ListConfigurations")
+var iTVWy = n("ListKafkaVersions")
+var i45gc = n("ListNodes")
+var itrx5 = n("ListReplicators")
+var i5Iuw = n("ListScramSecrets")
+var iM9Sf = n("ListTagsForResource")
+var iIiYr = n("ListTopicReassignments")
+var iUabI = n("ListTopics")
+var iY4ko = n("ListVpcConnections")
+var insMi = n("PutClusterPolicy")
+var iaSAh = n("RebootBroker")
+var iJZGj = n("RejectClientVpcConnection")
+var io0Dt = n("StartTopicReassignment")
+var ioI5t = n("StopTopicReassignment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9qmq = n("UpdateBrokerCount")
+var iwo5K = n("UpdateBrokerStorage")
+var itRZN = n("UpdateBrokerType")
+var iY72D = n("UpdateChannel")
+var iShBH = n("UpdateClusterConfiguration")
+var ixYQP = n("UpdateClusterKafkaVersion")
+var i0Nju = n("UpdateConfiguration")
+var iaLMr = n("UpdateConnectivity")
+var ivayu = n("UpdateMonitoring")
+var imAph = n("UpdateRebalancing")
+var iah7j = n("UpdateReplicationInfo")
+var i2V7g = n("UpdateSecurity")
+var iMdTp = n("UpdateStorage")
+var iLr6B = n("UpdateTopic")
+var ilkUs = n("Kafka")
+var ioS6O = n("__blob")
+var izBjx = n("__boolean")
+var iup66 = n("__double")
+var iJ8LX = n("__integer")
+var iHGHc = n("__integerMin1")
+var iQXmS = n("__integerMin1Max15")
+var ibqsT = n("__integerMin1Max16384")
+var ipFFn = n("__integerMin1Max500")
+var iYbmJ = n("__listOf__double")
+var iizqA = n("__listOf__integer")
+var iBfkx = n("__listOf__string")
+var iZB2b = n("__listOf__stringMax249")
+var iQn6R = n("__listOf__stringMax256")
+var icZ5X = n("__listOf__stringMin1Max256")
+var ioXbA = n("__listOfAssessmentFinding")
+var iMFMb = n("__listOfAssessmentInfo")
+var ibRZW = n("__listOfBrokerEBSVolumeInfo")
+var imI14 = n("__listOfChannelInfo")
+var iNxe3 = n("__listOfClientVpcConnection")
+var iIkC9 = n("__listOfCluster")
+var isqPf = n("__listOfClusterInfo")
+var i4sg2 = n("__listOfClusterOperationInfo")
+var ibMgW = n("__listOfClusterOperationStep")
+var i81GC = n("__listOfClusterOperationV2Summary")
+var ibt1X = n("__listOfCompatibleKafkaVersion")
+var i7z1q = n("__listOfConfiguration")
+var iZw7a = n("__listOfConfigurationRevision")
+var iJuUw = n("__listOfDestinationTable")
+var ivs0Y = n("__listOfKafkaCluster")
+var iloVC = n("__listOfKafkaClusterDescription")
+var i4nsq = n("__listOfKafkaClusterSummary")
+var iIRGo = n("__listOfKafkaVersion")
+var ikcu1 = n("__listOfNodeInfo")
+var iBWyJ = n("__listOfPartitionSource")
+var ieYjb = n("__listOfReplicationInfo")
+var iazlQ = n("__listOfReplicationInfoDescription")
+var iEe7g = n("__listOfReplicationInfoSummary")
+var iRZwl = n("__listOfReplicatorSummary")
+var iGOLp = n("__listOfTopicConfiguration")
+var ityKU = n("__listOfTopicInfo")
+var iF4DX = n("__listOfTopicPartitionInfo")
+var iPmV8 = n("__listOfTopicReassignmentInfo")
+var iC8e9 = n("__listOfUnprocessedScramSecret")
+var ijLsU = n("__listOfVpcConfig")
+var iV8as = n("__listOfVpcConnection")
+var iAjWc = n("__long")
+var ikXF1 = n("__mapOf__integer")
+var iV5ao = n("__mapOf__string")
+var ioC68 = n("__string")
+var i5lL6 = n("__stringMax1024")
+var iALbg = n("__stringMax2048")
+var i4Hz2 = n("__stringMax249")
+var irlnt = n("__stringMax256")
+var iPQhA = n("__stringMin1Max128")
+var i1FZT = n("__stringMin1Max128Pattern09AZaZ09AZaZ0")
+var iQETB = n("__stringMin1Max256")
+var iHaNk = n("__stringMin1Max64")
+var iAg0Y = n("__stringMin5Max64")
+var iHB7o = n("__timestampIso8601")
+var iVWmh = n("AmazonMskCluster")
+var iKDai = n("ApacheKafkaCluster")
+var iljsh = n("AssessmentFinding")
+var ie8GV = n("AssessmentInfo")
+var ijlyO = n("AssessmentParameters")
+var iTvkb = n("AssessmentStatus")
+var iDAXC = n("AssessmentSummary")
+var imWnt = n("AssessmentType")
+var igORo = n("AuthorizerLogs")
+var ifMKj = n("BadRequestException")
+var i20vI = n("BrokerAZDistribution")
+var ivpta = n("BrokerCountUpdateInfo")
+var ixRQ7 = n("BrokerEBSVolumeInfo")
+var iPFjj = n("BrokerLogs")
+var ivKyg = n("BrokerNodeGroupInfo")
+var i4xkY = n("BrokerNodeInfo")
+var iKUOL = n("BrokerNodeType")
+var iiPVT = n("BrokerSoftwareInfo")
+var iohF6 = n("BrokerTypeUpgradeInfo")
+var ivcMz = n("Catalog")
+var iYuqq = n("ChannelDestinationType")
+var iSLqU = n("ChannelInfo")
+var i6yBC = n("ChannelLoggingInfo")
+var iMIQV = n("ChannelStateInfo")
+var iSsJn = n("ChannelStatus")
+var iO0qJ = n("ClientAuthentication")
+var iultM = n("ClientBroker")
+var i6vF6 = n("ClientVpcConnection")
+var iJKIZ = n("CloudWatchLogs")
+var iHpqn = n("Cluster")
+var iq00j = n("ClusterConnectivityException")
+var iSNYX = n("ClusterInfo")
+var iyDmA = n("ClusterOperationInfo")
+var iOG9A = n("ClusterOperationStep")
+var ignaU = n("ClusterOperationStepInfo")
+var i5SUL = n("ClusterOperationV2")
+var iRECv = n("ClusterOperationV2Provisioned")
+var ileMd = n("ClusterOperationV2Serverless")
+var imXss = n("ClusterOperationV2Summary")
+var iWbHt = n("ClusterState")
+var i6A2Z = n("ClusterType")
+var iIDl2 = n("CompatibleKafkaVersion")
+var i50Se = n("Configuration")
+var icUJm = n("ConfigurationInfo")
+var i7J7t = n("ConfigurationRevision")
+var i1MQZ = n("ConfigurationState")
+var irXRE = n("ConflictException")
+var iMe8D = n("ConnectivityInfo")
+var ibrEl = n("ConsumerGroupOffsetSyncMode")
+var iOhBG = n("ConsumerGroupReplication")
+var i5Jwe = n("ConsumerGroupReplicationUpdate")
+var iXMhM = n("ControllerMovedException")
+var iFrSG = n("ControllerNodeInfo")
+var iJH2M = n("CustomerActionStatus")
+var i0UwY = n("DeadLetterQueueS3")
+var iZ4NB = n("DestinationTable")
+var ifV83 = n("EBSStorageInfo")
+var iXj5b = n("EncryptionAtRest")
+var iNS4F = n("EncryptionConfiguration")
+var iverD = n("EncryptionInfo")
+var iTGlH = n("EncryptionInTransit")
+var iEUI5 = n("EnhancedMonitoring")
+var iRlQU = n("ErrorInfo")
+var i8Pau = n("FindingCategory")
+var iK3Gd = n("FindingRemediation")
+var iOPna = n("FindingSeverity")
+var iYudI = n("Firehose")
+var ijwP3 = n("ForbiddenException")
+var iS6bv = n("GroupSubscribedToTopicException")
+var ihje8 = n("Iam")
+var ihIjk = n("IcebergCompressionType")
+var iVzzF = n("IcebergDestinationConfiguration")
+var i058Q = n("IcebergDestinationUpdate")
+var iZcOk = n("InternalServerErrorException")
+var ibYFf = n("JmxExporter")
+var i77ZY = n("JmxExporterInfo")
+var iWLrS = n("JwtSigningAlgorithm")
+var i8TNE = n("KafkaCluster")
+var iXK9Y = n("KafkaClusterClientAuthentication")
+var iQv4f = n("KafkaClusterClientVpcConfig")
+var ipmut = n("KafkaClusterDescription")
+var iwEA5 = n("KafkaClusterEncryptionInTransit")
+var iqvCl = n("KafkaClusterEncryptionInTransitType")
+var icR0f = n("KafkaClusterMTLSAuthentication")
+var iTVLs = n("KafkaClusterOAuthClientCredentials")
+var iFhB3 = n("KafkaClusterOAuthClientCredentialsAssertion")
+var iRNFY = n("KafkaClusterOAuthIamJwtBearer")
+var ixRBV = n("KafkaClusterSaslOAuthBearerAuthentication")
+var iBAwa = n("KafkaClusterSaslScramAuthentication")
+var ibc1L = n("KafkaClusterSaslScramMechanism")
+var iqZuI = n("KafkaClusterSummary")
+var ikL4Z = n("KafkaRequestException")
+var i97qC = n("KafkaTimeoutException")
+var ifiEt = n("KafkaVersion")
+var iATYB = n("KafkaVersionStatus")
+var iA4vS = n("LogDelivery")
+var iHVpF = n("LoggingInfo")
+var iXYwW = n("MaxResults")
+var iIJml = n("MutableClusterInfo")
+var iK960 = n("NetworkType")
+var iQqWW = n("NodeExporter")
+var ipnHu = n("NodeExporterInfo")
+var iHIOU = n("NodeInfo")
+var iDWgb = n("NodeType")
+var iw00d = n("NotControllerException")
+var ioXX2 = n("NotFoundException")
+var iW4An = n("OpenMonitoring")
+var iVhUP = n("OpenMonitoringInfo")
+var iX8VT = n("PartitionSource")
+var iocFX = n("PartitionSpec")
+var iAlPJ = n("PartitionStrategy")
+var iaglZ = n("Prometheus")
+var iMJiM = n("PrometheusInfo")
+var iBfy3 = n("Provisioned")
+var iCh2G = n("ProvisionedRequest")
+var iJCB3 = n("ProvisionedThroughput")
+var irQNk = n("PublicAccess")
+var icOrj = n("ReassignmentInProgressException")
+var iFJFu = n("Rebalancing")
+var iUJpH = n("RebalancingStatus")
+var i44sM = n("RecordConverter")
+var iCCcA = n("RecordSchema")
+var i20zC = n("ReplicationInfo")
+var iuwch = n("ReplicationInfoDescription")
+var iT7NV = n("ReplicationInfoSummary")
+var iPNCI = n("ReplicationStartingPosition")
+var iN0w0 = n("ReplicationStartingPositionType")
+var i8nUw = n("ReplicationStateInfo")
+var i47La = n("ReplicationTopicNameConfiguration")
+var igfuj = n("ReplicationTopicNameConfigurationType")
+var i3Jbg = n("ReplicatorCloudWatchLogs")
+var in0i3 = n("ReplicatorFirehose")
+var irXyi = n("ReplicatorLogDelivery")
+var io86d = n("ReplicatorS3")
+var ioWCu = n("ReplicatorState")
+var inJeZ = n("ReplicatorSummary")
+var iXr8w = n("S3")
+var i0LoM = n("S3CompressionType")
+var ixPup = n("S3DestinationConfiguration")
+var iyGbw = n("S3DestinationUpdate")
+var iyXct = n("S3Storage")
+var iTe93 = n("S3StorageClass")
+var in1ra = n("Sasl")
+var iPYSA = n("SchemaEvolution")
+var iJ9Ne = n("Scram")
+var ibaZ0 = n("Serverless")
+var i3iZy = n("ServerlessClientAuthentication")
+var ibt8K = n("ServerlessConnectivityInfo")
+var igEJF = n("ServerlessRequest")
+var i6nTS = n("ServerlessSasl")
+var iywKk = n("ServiceUnavailableException")
+var iAqAg = n("StateInfo")
+var ib3ye = n("StorageInfo")
+var iizaj = n("StorageMode")
+var iSPZD = n("TableCreation")
+var itwkq = n("TargetCompressionType")
+var ifNt0 = n("Tls")
+var iFxur = n("TokenEndpointAuthenticationMethod")
+var irBxz = n("TooManyRequestsException")
+var i4fPW = n("TopicConfiguration")
+var idTo2 = n("TopicExistsException")
+var i3UXT = n("TopicInfo")
+var iuB23 = n("TopicPartitionInfo")
+var i5Lph = n("TopicReassignment")
+var iDHRV = n("TopicReassignmentInfo")
+var i3g3T = n("TopicReassignmentMode")
+var i2ai7 = n("TopicReassignmentStatus")
+var iXpc7 = n("TopicReplication")
+var i50Cg = n("TopicReplicationUpdate")
+var iZaHw = n("TopicState")
+var ifSdd = n("Unauthenticated")
+var iZNCy = n("UnauthorizedException")
+var iwxIZ = n("UnknownTopicOrPartitionException")
+var i5ii7 = n("UnprocessedScramSecret")
+var imjJV = n("UserIdentity")
+var iHNwl = n("UserIdentityType")
+var i4v1R = n("ValueConverter")
+var iCMDq = n("VpcConfig")
+var iWYvz = n("VpcConnection")
+var inH9G = n("VpcConnectionInfo")
+var iWIqZ = n("VpcConnectionInfoServerless")
+var iXOEJ = n("VpcConnectionState")
+var ixWo6 = n("VpcConnectivity")
+var iWd8H = n("VpcConnectivityClientAuthentication")
+var iBQar = n("VpcConnectivityIam")
+var iejOb = n("VpcConnectivitySasl")
+var iB9BN = n("VpcConnectivityScram")
+var iS4Kn = n("VpcConnectivityTls")
+var ir9De = n("ZookeeperAccess")
+var iywEU = n("ZookeeperNodeInfo")
+var iG9GZ = n("BatchAssociateScramSecretRequest")
+var i1IIu = n("BatchAssociateScramSecretResponse")
+var irBEX = n("BatchDisassociateScramSecretRequest")
+var igs7m = n("BatchDisassociateScramSecretResponse")
+var iCeQp = n("CreateAssessmentRequest")
+var isPpH = n("CreateAssessmentResponse")
+var iWkiP = n("CreateChannelRequest")
+var iZHE2 = n("CreateChannelResponse")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var iL6qV = n("CreateClusterV2Request")
+var iIBJH = n("CreateClusterV2Response")
+var iQNnh = n("CreateConfigurationRequest")
+var iYGcd = n("CreateConfigurationResponse")
+var iEJEw = n("CreateReplicatorRequest")
+var iRlVo = n("CreateReplicatorResponse")
+var i7uwG = n("CreateTopicRequest")
+var iNvUK = n("CreateTopicResponse")
+var ikRrV = n("CreateVpcConnectionRequest")
+var ieNdV = n("CreateVpcConnectionResponse")
+var itepl = n("DeleteAssessmentRequest")
+var iZBQM = n("DeleteAssessmentResponse")
+var ixNKM = n("DeleteChannelRequest")
+var iMw9j = n("DeleteChannelResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var il2Jj = n("DeleteClusterPolicyRequest")
+var iF0Ev = n("DeleteClusterPolicyResponse")
+var iAKNi = n("DeleteConfigurationRequest")
+var iBIrk = n("DeleteConfigurationResponse")
+var iUSSU = n("DeleteReplicatorRequest")
+var ikoJl = n("DeleteReplicatorResponse")
+var iXTzi = n("DeleteTopicRequest")
+var ildQK = n("DeleteTopicResponse")
+var ixN3M = n("DeleteVpcConnectionRequest")
+var iWoyZ = n("DeleteVpcConnectionResponse")
+var iuFbd = n("DescribeAssessmentRequest")
+var i8xF2 = n("DescribeAssessmentResponse")
+var i1NeC = n("DescribeChannelRequest")
+var itGnx = n("DescribeChannelResponse")
+var iFTYm = n("DescribeClusterRequest")
+var i2UfJ = n("DescribeClusterOperationRequest")
+var iPFmY = n("DescribeClusterOperationResponse")
+var iYZVa = n("DescribeClusterOperationV2Request")
+var iYJp8 = n("DescribeClusterOperationV2Response")
+var iDh07 = n("DescribeClusterResponse")
+var iS6B4 = n("DescribeClusterV2Request")
+var iKfbD = n("DescribeClusterV2Response")
+var iXCTk = n("DescribeConfigurationRequest")
+var ifDtv = n("DescribeConfigurationResponse")
+var itrIi = n("DescribeConfigurationRevisionRequest")
+var iK5J0 = n("DescribeConfigurationRevisionResponse")
+var igKMC = n("DescribeReplicatorRequest")
+var iyMai = n("DescribeReplicatorResponse")
+var izY4A = n("DescribeTopicRequest")
+var iKvl9 = n("DescribeTopicResponse")
+var iRA4o = n("DescribeTopicPartitionsRequest")
+var ixpCQ = n("DescribeTopicPartitionsResponse")
+var iDoSe = n("DescribeTopicReassignmentRequest")
+var iNzBT = n("DescribeTopicReassignmentResponse")
+var iaYwv = n("DescribeVpcConnectionRequest")
+var iW1yZ = n("DescribeVpcConnectionResponse")
+var iAtiC = n("GetBootstrapBrokersRequest")
+var i6VvJ = n("GetBootstrapBrokersResponse")
+var iPMvH = n("GetClusterPolicyRequest")
+var iqm63 = n("GetClusterPolicyResponse")
+var ibWkZ = n("GetCompatibleKafkaVersionsRequest")
+var iQn9T = n("GetCompatibleKafkaVersionsResponse")
+var ig49X = n("ListAssessmentFindingsRequest")
+var iH7An = n("ListAssessmentFindingsResponse")
+var iBPjW = n("ListAssessmentsRequest")
+var intfh = n("ListAssessmentsResponse")
+var itQWf = n("ListChannelsRequest")
+var izPjx = n("ListChannelsResponse")
+var ikJhU = n("ListClientVpcConnectionsRequest")
+var iyWEN = n("ListClientVpcConnectionsResponse")
+var iVpFW = n("ListClusterOperationsRequest")
+var i8K0Z = n("ListClusterOperationsResponse")
+var iC24M = n("ListClusterOperationsV2Request")
+var iWnvO = n("ListClusterOperationsV2Response")
+var iErBI = n("ListClustersRequest")
+var ijb7S = n("ListClustersResponse")
+var iZyn9 = n("ListClustersV2Request")
+var iDlNC = n("ListClustersV2Response")
+var iCOXx = n("ListConfigurationRevisionsRequest")
+var ienGq = n("ListConfigurationRevisionsResponse")
+var igWPQ = n("ListConfigurationsRequest")
+var iwcWY = n("ListConfigurationsResponse")
+var idiQE = n("ListKafkaVersionsRequest")
+var i9G8A = n("ListKafkaVersionsResponse")
+var isoXM = n("ListNodesRequest")
+var iSYHC = n("ListNodesResponse")
+var iXb0B = n("ListReplicatorsRequest")
+var iGe8r = n("ListReplicatorsResponse")
+var i9vc0 = n("ListScramSecretsRequest")
+var iqeAQ = n("ListScramSecretsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var inedJ = n("ListTopicReassignmentsRequest")
+var iMzXl = n("ListTopicReassignmentsResponse")
+var ikNv4 = n("ListTopicsRequest")
+var iZu2W = n("ListTopicsResponse")
+var iqNNX = n("ListVpcConnectionsRequest")
+var ikaCR = n("ListVpcConnectionsResponse")
+var ikrfa = n("PutClusterPolicyRequest")
+var ieCED = n("PutClusterPolicyResponse")
+var i8oSL = n("RebootBrokerRequest")
+var i0l2p = n("RebootBrokerResponse")
+var iMMOv = n("RejectClientVpcConnectionRequest")
+var iFOd9 = n("RejectClientVpcConnectionResponse")
+var iX2eG = n("StartTopicReassignmentRequest")
+var iTdvd = n("StartTopicReassignmentResponse")
+var iZDPj = n("StopTopicReassignmentRequest")
+var iIIe2 = n("StopTopicReassignmentResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iizki = n("UpdateBrokerCountRequest")
+var irTnM = n("UpdateBrokerCountResponse")
+var i93iq = n("UpdateBrokerStorageRequest")
+var i0gSE = n("UpdateBrokerStorageResponse")
+var imPdd = n("UpdateBrokerTypeRequest")
+var iAsn2 = n("UpdateBrokerTypeResponse")
+var i3XIt = n("UpdateChannelRequest")
+var i17Dc = n("UpdateChannelResponse")
+var izRI3 = n("UpdateClusterConfigurationRequest")
+var i8CzJ = n("UpdateClusterConfigurationResponse")
+var i4CxB = n("UpdateClusterKafkaVersionRequest")
+var ieRbx = n("UpdateClusterKafkaVersionResponse")
+var iiLXw = n("UpdateConfigurationRequest")
+var ihx1H = n("UpdateConfigurationResponse")
+var ihEOH = n("UpdateConnectivityRequest")
+var iHfPI = n("UpdateConnectivityResponse")
+var izJYY = n("UpdateMonitoringRequest")
+var ihJ8R = n("UpdateMonitoringResponse")
+var iTVMa = n("UpdateRebalancingRequest")
+var iuQRM = n("UpdateRebalancingResponse")
+var iZW8e = n("UpdateReplicationInfoRequest")
+var iQ55y = n("UpdateReplicationInfoResponse")
+var iz4YU = n("UpdateSecurityRequest")
+var ip3OW = n("UpdateSecurityResponse")
+var iWs0C = n("UpdateStorageRequest")
+var invmG = n("UpdateStorageResponse")
+var iRaCe = n("UpdateTopicRequest")
+var iUbdg = n("UpdateTopicResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/assessments",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v2/clusters",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/replication/v1/replicators",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/topics",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/vpc-connection",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/clusters/{ClusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/clusters/{ClusterArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/configurations/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/replication/v1/replicators/{ReplicatorArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/vpc-connection/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/operations/{ClusterOperationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v2/operations/{ClusterOperationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v2/clusters/{ClusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{Arn}/revisions/{Revision}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/replication/v1/replicators/{ReplicatorArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}/partitions",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/vpc-connection/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/bootstrap-brokers",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/compatible-kafka-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}/findings",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/assessments",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/client-vpc-connections",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/operations",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v2/clusters/{ClusterArn}/operations",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v2/clusters",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations/{Arn}/revisions",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/kafka-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/replication/v1/replicators",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/scram-secrets",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/topic-reassignments",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/clusters/{ClusterArn}/topics",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/vpc-connections",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/reboot-broker",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/client-vpc-connection",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/topic-reassignments",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/nodes/count",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/nodes/storage",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/nodes/type",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/channels/{ChannelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/version",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/configurations/{Arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/connectivity",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/monitoring",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/rebalancing",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/replication/v1/replicators/{ReplicatorArn}/replication-info",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v1/clusters/{ClusterArn}/security",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/storage",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/clusters/{ClusterArn}/topics/{TopicName}",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mskClusterArn"}}, DirectMask: 0x1}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apacheKafkaClusterId"}}, DirectMask: 0x1}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerString"}}, DirectMask: 0x1}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "category"}}, DirectMask: 0x1}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "findingId"}}, DirectMask: 0x1}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "remediation"}}, DirectMask: 0x1}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "resource"}}, DirectMask: 0x1}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "severity"}}, DirectMask: 0x1}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "assessmentArn"}}, DirectMask: 0x1}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "assessmentType"}}, DirectMask: 0x1}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterArn"}}, DirectMask: 0x1}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "creationTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "status"}}, DirectMask: 0x1}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetInstanceType"}}, DirectMask: 0x1}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "byCategory"}}, DirectMask: 0x1}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bySeverity"}}, DirectMask: 0x1}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "findingsCapped"}}, DirectMask: 0x1}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "hasBlockingFindings"}}, DirectMask: 0x1}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "totalFindings"}}, DirectMask: 0x1}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "cloudWatchLogs"}}, DirectMask: 0x1}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "firehose"}}, DirectMask: 0x1}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "s3"}}, DirectMask: 0x1}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "invalidParameter"}}, DirectMask: 0x1}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "createdBrokerIds"}}, DirectMask: 0x1}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deletedBrokerIds"}}, DirectMask: 0x1}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaBrokerNodeId"}}, DirectMask: 0x1}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "provisionedThroughput"}}, DirectMask: 0x1}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "volumeSizeGB"}}, DirectMask: 0x1}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerAZDistribution"}}, DirectMask: 0x1}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientSubnets"}}, DirectMask: 0x1}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "instanceType"}}, DirectMask: 0x1}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityGroups"}}, DirectMask: 0x1}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storageInfo"}}, DirectMask: 0x1}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectivityInfo"}}, DirectMask: 0x1}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zoneIds"}}, DirectMask: 0x1}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "attachedENIId"}}, DirectMask: 0x1}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerId"}}, DirectMask: 0x1}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerNodeType"}}, DirectMask: 0x1}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientSubnet"}}, DirectMask: 0x1}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientVpcIpAddress"}}, DirectMask: 0x1}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "currentBrokerSoftwareInfo"}}, DirectMask: 0x1}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endpoints"}}, DirectMask: 0x1}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurationArn"}}, DirectMask: 0x1}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurationRevision"}}, DirectMask: 0x1}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaVersion"}}, DirectMask: 0x1}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicReassignmentMode"}}, DirectMask: 0x1}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicReassignmentOperationArn"}}, DirectMask: 0x1}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "catalogArn"}}, DirectMask: 0x1}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "warehouseLocation"}}, DirectMask: 0x1}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "channelArn"}}, DirectMask: 0x1}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "channelName"}}, DirectMask: 0x1}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationType"}}, DirectMask: 0x1}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterOperationArn"}}, DirectMask: 0x1}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "code"}}, DirectMask: 0x1}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sasl"}}, DirectMask: 0x1}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tls"}}, DirectMask: 0x1}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unauthenticated"}}, DirectMask: 0x1}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authentication"}}, DirectMask: 0x1}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "state"}}, DirectMask: 0x1}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConnectionArn"}}, DirectMask: 0x1}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "owner"}}, DirectMask: 0x1}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enabled"}}, DirectMask: 0x1}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "logGroup"}}, DirectMask: 0x1}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "activeOperationArn"}}, DirectMask: 0x1}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterType"}}, DirectMask: 0x1}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterName"}}, DirectMask: 0x1}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "currentVersion"}}, DirectMask: 0x1}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stateInfo"}}, DirectMask: 0x1}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "provisioned"}}, DirectMask: 0x1}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serverless"}}, DirectMask: 0x1}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerNodeGroupInfo"}}, DirectMask: 0x1}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rebalancing"}}, DirectMask: 0x1}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientAuthentication"}}, DirectMask: 0x1}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionInfo"}}, DirectMask: 0x1}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enhancedMonitoring"}}, DirectMask: 0x1}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "openMonitoring"}}, DirectMask: 0x1}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "loggingInfo"}}, DirectMask: 0x1}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "numberOfBrokerNodes"}}, DirectMask: 0x1}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperConnectString"}}, DirectMask: 0x1}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperConnectStringTls"}}, DirectMask: 0x1}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storageMode"}}, DirectMask: 0x1}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "customerActionStatus"}}, DirectMask: 0x1}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerTypeUpgradeInfo"}}, DirectMask: 0x1}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientRequestId"}}, DirectMask: 0x1}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "endTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorInfo"}}, DirectMask: 0x1}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operationArn"}}, DirectMask: 0x1}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operationState"}}, DirectMask: 0x1}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operationSteps"}}, DirectMask: 0x1}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "operationType"}}, DirectMask: 0x1}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceClusterInfo"}}, DirectMask: 0x1}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetClusterInfo"}}, DirectMask: 0x1}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConnectionInfo"}}, DirectMask: 0x1}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stepInfo"}}, DirectMask: 0x1}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stepName"}}, DirectMask: 0x1}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "stepStatus"}}, DirectMask: 0x1}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "startTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceVersion"}}, DirectMask: 0x1}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetVersions"}}, DirectMask: 0x1}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "arn"}}, DirectMask: 0x1}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "description"}}, DirectMask: 0x1}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaVersions"}}, DirectMask: 0x1}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "latestRevision"}}, DirectMask: 0x1}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "revision"}}, DirectMask: 0x1}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "publicAccess"}}, DirectMask: 0x1}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConnectivity"}}, DirectMask: 0x1}
+var t186 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "networkType"}}, DirectMask: 0x1}
+var t187 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consumerGroupsToExclude"}}, DirectMask: 0x1}
+var t188 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consumerGroupsToReplicate"}}, DirectMask: 0x1}
+var t189 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "detectAndCopyNewConsumerGroups"}}, DirectMask: 0x1}
+var t190 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "synchroniseConsumerGroupOffsets"}}, DirectMask: 0x1}
+var t191 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consumerGroupOffsetSyncMode"}}, DirectMask: 0x1}
+var t192 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bucketArn"}}, DirectMask: 0x1}
+var t193 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorOutputPrefix"}}, DirectMask: 0x1}
+var t194 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "expectedBucketOwner"}}, DirectMask: 0x1}
+var t195 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationDatabaseName"}}, DirectMask: 0x1}
+var t196 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationTableName"}}, DirectMask: 0x1}
+var t197 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "partitionSpec"}}, DirectMask: 0x1}
+var t198 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "volumeSize"}}, DirectMask: 0x1}
+var t199 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataVolumeKMSKeyId"}}, DirectMask: 0x1}
+var t200 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kmsKeyArn"}}, DirectMask: 0x1}
+var t201 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionAtRest"}}, DirectMask: 0x1}
+var t202 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionInTransit"}}, DirectMask: 0x1}
+var t203 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientBroker"}}, DirectMask: 0x1}
+var t204 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "inCluster"}}, DirectMask: 0x1}
+var t205 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorCode"}}, DirectMask: 0x1}
+var t206 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorString"}}, DirectMask: 0x1}
+var t207 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "action"}}, DirectMask: 0x1}
+var t208 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "documentationUrl"}}, DirectMask: 0x1}
+var t209 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deliveryStream"}}, DirectMask: 0x1}
+var t210 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t211 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "appendOnly"}}, DirectMask: 0x1}
+var t212 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "catalog"}}, DirectMask: 0x1}
+var t213 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "dataFreshnessInSeconds"}}, DirectMask: 0x1}
+var t214 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "deadLetterQueueS3"}}, DirectMask: 0x1}
+var t215 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "destinationTableList"}}, DirectMask: 0x1}
+var t216 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "schemaEvolution"}}, DirectMask: 0x1}
+var t217 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serviceExecutionRoleArn"}}, DirectMask: 0x1}
+var t218 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tableCreation"}}, DirectMask: 0x1}
+var t219 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "compressionType"}}, DirectMask: 0x1}
+var t220 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t221 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enabledInBroker"}}, DirectMask: 0x1}
+var t222 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "amazonMskCluster"}}, DirectMask: 0x1}
+var t223 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "apacheKafkaCluster"}}, DirectMask: 0x1}
+var t224 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConfig"}}, DirectMask: 0x1}
+var t225 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "saslScram"}}, DirectMask: 0x1}
+var t226 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mTLS"}}, DirectMask: 0x1}
+var t227 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "saslOAuthBearer"}}, DirectMask: 0x1}
+var t228 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "securityGroupIds"}}, DirectMask: 0x1}
+var t229 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subnetIds"}}, DirectMask: 0x1}
+var t230 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaClusterAlias"}}, DirectMask: 0x1}
+var t231 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionType"}}, DirectMask: 0x1}
+var t232 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "rootCaCertificate"}}, DirectMask: 0x1}
+var t233 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "secretArn"}}, DirectMask: 0x1}
+var t234 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tokenRequestSecretArn"}}, DirectMask: 0x1}
+var t235 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "audience"}}, DirectMask: 0x1}
+var t236 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "signingAlgorithm"}}, DirectMask: 0x1}
+var t237 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tokenEndpointUrl"}}, DirectMask: 0x1}
+var t238 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientCredentials"}}, DirectMask: 0x1}
+var t239 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "iamJwtBearer"}}, DirectMask: 0x1}
+var t240 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientCredentialsAssertion"}}, DirectMask: 0x1}
+var t241 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tokenEndpointAuthenticationMethod"}}, DirectMask: 0x1}
+var t242 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "scope"}}, DirectMask: 0x1}
+var t243 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tokenEndpointTlsCertificateArn"}}, DirectMask: 0x1}
+var t244 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "mechanism"}}, DirectMask: 0x1}
+var t245 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "version"}}, DirectMask: 0x1}
+var t246 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorLogDelivery"}}, DirectMask: 0x1}
+var t247 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "authorizerLogs"}}, DirectMask: 0x1}
+var t248 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerLogs"}}, DirectMask: 0x1}
+var t249 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerEBSVolumeInfo"}}, DirectMask: 0x1}
+var t250 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurationInfo"}}, DirectMask: 0x1}
+var t251 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperAccess"}}, DirectMask: 0x1}
+var t252 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerCountUpdateInfo"}}, DirectMask: 0x1}
+var t253 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "addedToClusterTime"}}, DirectMask: 0x1}
+var t254 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerNodeInfo"}}, DirectMask: 0x1}
+var t255 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "controllerNodeInfo"}}, DirectMask: 0x1}
+var t256 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nodeARN"}}, DirectMask: 0x1}
+var t257 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nodeType"}}, DirectMask: 0x1}
+var t258 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperNodeInfo"}}, DirectMask: 0x1}
+var t259 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t260 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "prometheus"}}, DirectMask: 0x1}
+var t261 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceName"}}, DirectMask: 0x1}
+var t262 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "partitionStrategy"}}, DirectMask: 0x1}
+var t263 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceList"}}, DirectMask: 0x1}
+var t264 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "jmxExporter"}}, DirectMask: 0x1}
+var t265 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nodeExporter"}}, DirectMask: 0x1}
+var t266 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "volumeThroughput"}}, DirectMask: 0x1}
+var t267 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "type"}}, DirectMask: 0x1}
+var t268 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "valueConverter"}}, DirectMask: 0x1}
+var t269 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "gsrArn"}}, DirectMask: 0x1}
+var t270 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "consumerGroupReplication"}}, DirectMask: 0x1}
+var t271 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceKafkaClusterArn"}}, DirectMask: 0x1}
+var t272 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceKafkaClusterId"}}, DirectMask: 0x1}
+var t273 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetCompressionType"}}, DirectMask: 0x1}
+var t274 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetKafkaClusterArn"}}, DirectMask: 0x1}
+var t275 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetKafkaClusterId"}}, DirectMask: 0x1}
+var t276 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicReplication"}}, DirectMask: 0x1}
+var t277 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceKafkaClusterAlias"}}, DirectMask: 0x1}
+var t278 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetKafkaClusterAlias"}}, DirectMask: 0x1}
+var t279 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bucket"}}, DirectMask: 0x1}
+var t280 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "prefix"}}, DirectMask: 0x1}
+var t281 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "isReplicatorReference"}}, DirectMask: 0x1}
+var t282 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaClustersSummary"}}, DirectMask: 0x1}
+var t283 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicationInfoSummaryList"}}, DirectMask: 0x1}
+var t284 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorArn"}}, DirectMask: 0x1}
+var t285 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorName"}}, DirectMask: 0x1}
+var t286 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorResourceArn"}}, DirectMask: 0x1}
+var t287 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorState"}}, DirectMask: 0x1}
+var t288 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storage"}}, DirectMask: 0x1}
+var t289 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputPrefix"}}, DirectMask: 0x1}
+var t290 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outputKeyTemplate"}}, DirectMask: 0x1}
+var t291 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "storageClass"}}, DirectMask: 0x1}
+var t292 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "scram"}}, DirectMask: 0x1}
+var t293 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "iam"}}, DirectMask: 0x1}
+var t294 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enableSchemaEvolution"}}, DirectMask: 0x1}
+var t295 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConfigs"}}, DirectMask: 0x1}
+var t296 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t297 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "ebsStorageInfo"}}, DirectMask: 0x1}
+var t298 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "enableTableCreation"}}, DirectMask: 0x1}
+var t299 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "certificateAuthorityArnList"}}, DirectMask: 0x1}
+var t300 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t301 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordConverter"}}, DirectMask: 0x1}
+var t302 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "recordSchema"}}, DirectMask: 0x1}
+var t303 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicArn"}}, DirectMask: 0x1}
+var t304 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicName"}}, DirectMask: 0x1}
+var t305 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicationFactor"}}, DirectMask: 0x1}
+var t306 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "partitionCount"}}, DirectMask: 0x1}
+var t307 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "outOfSyncReplicaCount"}}, DirectMask: 0x1}
+var t308 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicaIds"}}, DirectMask: 0x1}
+var t309 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "partition"}}, DirectMask: 0x1}
+var t310 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "leader"}}, DirectMask: 0x1}
+var t311 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicas"}}, DirectMask: 0x1}
+var t312 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "isr"}}, DirectMask: 0x1}
+var t313 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "completedTopics"}}, DirectMask: 0x1}
+var t314 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "totalTopics"}}, DirectMask: 0x1}
+var t315 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "copyAccessControlListsForTopics"}}, DirectMask: 0x1}
+var t316 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "copyTopicConfigurations"}}, DirectMask: 0x1}
+var t317 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "detectAndCopyNewTopics"}}, DirectMask: 0x1}
+var t318 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "startingPosition"}}, DirectMask: 0x1}
+var t319 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicNameConfiguration"}}, DirectMask: 0x1}
+var t320 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicsToExclude"}}, DirectMask: 0x1}
+var t321 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicsToReplicate"}}, DirectMask: 0x1}
+var t322 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t323 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "errorMessage"}}, DirectMask: 0x1}
+var t324 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "principalId"}}, DirectMask: 0x1}
+var t325 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetClusterArn"}}, DirectMask: 0x1}
+var t326 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcId"}}, DirectMask: 0x1}
+var t327 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userIdentity"}}, DirectMask: 0x1}
+var t328 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperId"}}, DirectMask: 0x1}
+var t329 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "zookeeperVersion"}}, DirectMask: 0x1}
+var t330 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t331 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "secretArnList"}}, DirectMask: 0x1}
+var t332 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "unprocessedScramSecrets"}}, DirectMask: 0x1}
+var t333 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "assessmentParameters"}}, DirectMask: 0x1}
+var t334 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "encryptionConfiguration"}}, DirectMask: 0x1}
+var t335 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "icebergDestinationConfiguration"}}, DirectMask: 0x1}
+var t336 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "s3DestinationConfiguration"}}, DirectMask: 0x1}
+var t337 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicConfigurationList"}}, DirectMask: 0x1}
+var t338 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "serverProperties"}}, DirectMask: 0x1}
+var t339 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "kafkaClusters"}}, DirectMask: 0x1}
+var t340 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicationInfoList"}}, DirectMask: 0x1}
+var t341 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "logDelivery"}}, DirectMask: 0x1}
+var t342 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configs"}}, DirectMask: 0x1}
+var t343 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "currentVersion"}}, DirectMask: 0x10}
+var t344 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "completionTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t345 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "statusMessage"}}, DirectMask: 0x1}
+var t346 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "summary"}}, DirectMask: 0x1}
+var t347 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterOperationInfo"}}, DirectMask: 0x1}
+var t348 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterInfo"}}, DirectMask: 0x1}
+var t349 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicatorDescription"}}, DirectMask: 0x1}
+var t350 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t351 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t352 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "partitions"}}, DirectMask: 0x1}
+var t353 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nextToken"}}, DirectMask: 0x1}
+var t354 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastUpdateTime"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t355 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "migratedPartitions"}}, DirectMask: 0x1}
+var t356 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicsToInclude"}}, DirectMask: 0x1}
+var t357 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "totalPartitions"}}, DirectMask: 0x1}
+var t358 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "subnets"}}, DirectMask: 0x1}
+var t359 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringTls"}}, DirectMask: 0x1}
+var t360 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringSaslScram"}}, DirectMask: 0x1}
+var t361 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringSaslIam"}}, DirectMask: 0x1}
+var t362 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringPublicTls"}}, DirectMask: 0x1}
+var t363 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringPublicSaslScram"}}, DirectMask: 0x1}
+var t364 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringPublicSaslIam"}}, DirectMask: 0x1}
+var t365 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivityTls"}}, DirectMask: 0x1}
+var t366 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivitySaslScram"}}, DirectMask: 0x1}
+var t367 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringVpcConnectivitySaslIam"}}, DirectMask: 0x1}
+var t368 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringIpv6"}}, DirectMask: 0x1}
+var t369 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringTlsIpv6"}}, DirectMask: 0x1}
+var t370 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringSaslScramIpv6"}}, DirectMask: 0x1}
+var t371 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "bootstrapBrokerStringSaslIamIpv6"}}, DirectMask: 0x1}
+var t372 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "policy"}}, DirectMask: 0x1}
+var t373 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clusterArn"}}, DirectMask: 0x10}
+var t374 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "compatibleKafkaVersions"}}, DirectMask: 0x1}
+var t375 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "category"}}, DirectMask: 0x10}
+var t376 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "severity"}}, DirectMask: 0x10}
+var t377 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "findings"}}, DirectMask: 0x1}
+var t378 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentType"}}, DirectMask: 0x10}
+var t379 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "assessments"}}, DirectMask: 0x1}
+var t380 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "topicNameFilter"}}, DirectMask: 0x10}
+var t381 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "channels"}}, DirectMask: 0x1}
+var t382 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientVpcConnections"}}, DirectMask: 0x1}
+var t383 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterOperationInfoList"}}, DirectMask: 0x1}
+var t384 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clusterNameFilter"}}, DirectMask: 0x10}
+var t385 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clusterInfoList"}}, DirectMask: 0x1}
+var t386 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clusterTypeFilter"}}, DirectMask: 0x10}
+var t387 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "revisions"}}, DirectMask: 0x1}
+var t388 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "configurations"}}, DirectMask: 0x1}
+var t389 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "nodeInfoList"}}, DirectMask: 0x1}
+var t390 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "replicatorNameFilter"}}, DirectMask: 0x10}
+var t391 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "replicators"}}, DirectMask: 0x1}
+var t392 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statusFilter"}}, DirectMask: 0x10}
+var t393 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reassignments"}}, DirectMask: 0x1}
+var t394 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topics"}}, DirectMask: 0x1}
+var t395 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "vpcConnections"}}, DirectMask: 0x1}
+var t396 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "brokerIds"}}, DirectMask: 0x1}
+var t397 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "clientToken"}}, DirectMask: 0x1}
+var t398 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t399 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetNumberOfBrokerNodes"}}, DirectMask: 0x1}
+var t400 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetBrokerEBSVolumeInfo"}}, DirectMask: 0x1}
+var t401 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "topicReassignment"}}, DirectMask: 0x1}
+var t402 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "icebergDestinationUpdate"}}, DirectMask: 0x1}
+var t403 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "s3DestinationUpdate"}}, DirectMask: 0x1}
+var t404 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "targetKafkaVersion"}}, DirectMask: 0x1}
+
+var mYbmJ = l(&sBSTT)
+var mizqA = l(&s784D)
+var mBfkx = l(&s9UHn)
+var mZB2b = l(&sZqF2)
+var mQn6R = l(&sPSBy)
+var mcZ5X = l(&sNrce)
+var moXbA = l(&sr7r5)
+var mMFMb = l(&siaSX)
+var mbRZW = l(&sOKia)
+var mmI14 = l(&sZIVR)
+var mNxe3 = l(&sN7Yo)
+var mIkC9 = l(&syG1L)
+var msqPf = l(&s5EPH)
+var m4sg2 = l(&sQcLc)
+var mbMgW = l(&sDz6D)
+var m81GC = l(&snfjE)
+var mbt1X = l(&s3byJ)
+var m7z1q = l(&swMVf)
+var mZw7a = l(&sG6NF)
+var mJuUw = l(&s8ClS)
+var mvs0Y = l(&swanX)
+var mloVC = l(&sSXoq)
+var m4nsq = l(&sWVLc)
+var mIRGo = l(&sG2GS)
+var mkcu1 = l(&su16p)
+var mBWyJ = l(&sMO32)
+var meYjb = l(&sGMfI)
+var mazlQ = l(&sJmnL)
+var mEe7g = l(&sCSlM)
+var mRZwl = l(&sS4x1)
+var mGOLp = l(&s3OKn)
+var mtyKU = l(&sqIrO)
+var mF4DX = l(&sKYdp)
+var mPmV8 = l(&seLLa)
+var mC8e9 = l(&sp36A)
+var mjLsU = l(&suhDQ)
+var mV8as = l(&s7hu7)
+var mkXF1 = l(&sRRXS, &sCmYy)
+var mV5ao = l(&sgqVe, &sbR6w)
+var mVWmh = l(&sw450)
+var mKDai = l(&szPsg, &s1Phv)
+var mljsh = l(&sb14j, &skOtT, &saiOm, &s3bAs, &saJYo, &sZfqy)
+var me8GV = l(&s7mCU, &sm4Eg, &svNSi, &sx0c6, &sC8It, &sNZD6)
+var mjlyO = l(&sr3pz)
+var mTvkb = l(&sPLuT, &s0yWE, &sx21O, &sNtSS)
+var mDAXC = l(&s1HG6, &s1Md6, &sRA59, &sAv2K, &s8b0l)
+var mmWnt = l(&syyBE)
+var mgORo = l(&sBpr1, &s8J7Y, &setPL)
+var mfMKj = l(&s1CMQ, &sAEtf)
+var m20vI = l(&sY638)
+var mvpta = l(&sK6Xz, &smIYr)
+var mxRQ7 = l(&sWqEc, &sXDc4, &sOeCY)
+var mPFjj = l(&s726G, &sYZIs, &sHq4b)
+var mvKyg = l(&svRSX, &sAXZt, &s17hG, &ssXjV, &slPVl, &shoNX, &s78I4)
+var m4xkY = l(&shaWh, &s0tAH, &svz48, &sPU8N, &ssPsC, &smlY7, &sVL2o)
+var mKUOL = l(&sC3vX, &s1Vxz)
+var miPVT = l(&sIMLb, &s32uD, &soZFL)
+var mohF6 = l(&sTYCp, &szNzk)
+var mvcMz = l(&s8VPy, &smOQK)
+var mYuqq = l(&sBWQ9, &sQJpW)
+var mSLqU = l(&sXt58, &sZm5r, &s23C1, &sCdKU, &s60Ja, &s8x2N)
+var m6yBC = l(&sLdQo, &s679E, &shGG8)
+var mMIQV = l(&so2aQ, &sifTy)
+var mSsJn = l(&s4lJ9, &sq6aT, &sp3T3, &s0y6z, &sxQFb, &snpya, &sE3Kp)
+var mO0qJ = l(&sskXc, &sn6Z3, &s4bhX)
+var multM = l(&sjxlU, &s8fqH, &szAlQ)
+var m6vF6 = l(&sYUcS, &sBWKZ, &sdzPc, &sAa4O, &swZpF)
+var mJKIZ = l(&sQux7, &sqAxy)
+var mHpqn = lh(&hHpqn, &sgpzU, &sIBzD, &srOyO, &sautD, &sJQ3y, &sp0TH, &sis3t, &sBU9k, &sUqao, &sLjaW, &sAtWt)
+var mq00j = l(&sWGdW, &snu1h)
+var mSNYX = lh(&hSNYX, &sr0dh, &sXJIf, &sEScI, &sGmaX, &sySMs, &sHtbC, &s3SOW, &sSBIi, &sYjiZ, &sgV1B, &snd27, &sMeLV, &sYyil, &siuAF, &sRtnT, &scZFw, &sWbOH, &sEqBd, &soXqH, &sjqpM, &sbfTR)
+var myDmA = lh(&hyDmA, &s0qlI, &sB0vQ, &sC2LR, &slXPZ, &sE3J9, &s0wrJ, &s2HD8, &sLrjL, &syMPz, &s1aFP, &s7ttn, &sxE2u, &sgaeM)
+var mOG9A = l(&sYJqh, &skx3P)
+var mgnaU = l(&s643h)
+var m5SUL = lh(&h5SUL, &st33N, &s9wb9, &sHdxS, &sLERG, &sfa2f, &sp2st, &s5g6X, &sYqkz, &sNyKW, &sFGV5)
+var mRECv = l(&sEqWL, &spsTP, &slhSq, &sqTMG, &sr028)
+var mleMd = l(&suYwy, &sV9FV, &skBuq)
+var mmXss = l(&sRQkT, &sSe44, &s8utc, &sHpXq, &sGPwo, &s0ElU, &sDVOb)
+var mWbHt = l(&sOtzD, &seI8H, &sHfQ0, &sp3jq, &sVTNt, &sEw4Q, &s3bza, &sgA7O)
+var m6A2Z = l(&skKGN, &sBtRt)
+var mIDl2 = l(&sVOVI, &smXEB)
+var m50Se = l(&sScZF, &ssGbf, &s7F2F, &sugv5, &s9AzM, &sGp8V, &sdJcv)
+var mcUJm = l(&sLAUv, &sratT)
+var m7J7t = l(&sexEd, &s1Sye, &s3yWV)
+var m1MQZ = l(&sdQOv, &s5lMc, &slZ0V)
+var mrXRE = l(&sA3X4, &sNc7w)
+var mMe8D = l(&skBD6, &sHnO5, &sBcCV)
+var mbrEl = l(&shHeN, &sKJup)
+var mOhBG = l(&sNw3U, &sQMwk, &sPEgm, &s8Ftt, &svlOX)
+var m5Jwe = l(&s3YYi, &sifKC, &s3ZZr, &sZgge)
+var mXMhM = l(&svdgx, &srNgg)
+var mFrSG = l(&s0TbO)
+var mJH2M = l(&sOEbA, &sMNgl, &svzi0)
+var m0UwY = l(&sPIdl, &suTJI, &sxbt6)
+var mZ4NB = l(&sEGkN, &sVbwD, &suRgP)
+var mfV83 = l(&sXGBo, &sAquB)
+var mXj5b = l(&sTex6)
+var mNS4F = l(&syxzu)
+var mverD = l(&sbVUg, &snjBi)
+var mTGlH = l(&ssfin, &stq2S)
+var mEUI5 = l(&s80kZ, &sK3m2, &svGzc, &srnTq)
+var mRlQU = l(&sL7oG, &sr4x6)
+var m8Pau = l(&sX1Fj, &sIA59, &sOnXM, &s5GIH, &sfcoJ)
+var mK3Gd = l(&s5bp5, &sZSIe)
+var mOPna = l(&sFFPd, &sKSIg, &sJDT1)
+var mYudI = l(&skhoV, &sui89)
+var mjwP3 = l(&sF181, &soMT2)
+var mS6bv = l(&shCPj, &sHWDE)
+var mhje8 = l(&sRznL)
+var mhIjk = l(&sj71A, &so1HO)
+var mVzzF = lh(&hVzzF, &sjsuW, &s9C9p, &ssRF2, &su4lN, &s28ZM, &shcFH, &swheh, &sxM7V, &sk3yR)
+var m058Q = l(&stiPY)
+var mZcOk = l(&siVj9, &sBb3j)
+var mbYFf = l(&s67Zq)
+var m77ZY = l(&sVxVb)
+var mWLrS = l(&sR1AJ, &sb4g5)
+var m8TNE = l(&sbOaZ, &soqbp, &sTQLT, &sgccN, &sM3pw)
+var mXK9Y = l(&sxsqe, &s3ltw, &sOQZR)
+var mQv4f = l(&snFNg, &sotYe)
+var mpmut = l(&sPTtK, &spuDs, &svmUO, &sTotB, &sWxH0, &sEemy)
+var mwEA5 = l(&sBbkj, &syAjb)
+var mqvCl = l(&sfhFt)
+var mcR0f = l(&soPJb)
+var mTVLs = l(&sSuuV)
+var mFhB3 = l(&sXzVT, &ssvpw, &sYXaA)
+var mRNFY = l(&seKVd, &s8KsI, &s5uga)
+var mxRBV = l(&slbEG, &sn4LK, &sUHNB, &s6HRj, &s2cCC, &sKoZQ, &snEid)
+var mBAwa = l(&s6ONA, &sP0Q6)
+var mbc1L = l(&sHU25, &sfVdq)
+var mqZuI = l(&skUa1, &sP4UW, &sO4lp)
+var mkL4Z = l(&svEb5, &sUgFf)
+var m97qC = l(&snQiy, &scb6P)
+var mfiEt = l(&sIkvc, &s7mRR)
+var mATYB = l(&s0i60, &sMfvZ)
+var mA4vS = l(&sC0sB)
+var mHVpF = l(&sN20m, &sgkyt)
+var mIJml = lh(&hIJml, &sI3yp, &smTTW, &s6vmO, &sDwox, &sjzNW, &sKej0, &sAqqq, &s3LNm, &s7oZT, &sdmdj, &sjfBr, &sEwgJ, &sVEU5, &s6Uwz, &sigDq)
+var mK960 = l(&sZAI1, &sOQsZ)
+var mQqWW = l(&sYXjS)
+var mpnHu = l(&sbQJA)
+var mHIOU = l(&scxZJ, &sAjPb, &sfl4P, &sjG88, &soeB9, &shSDQ, &sgFNd)
+var mDWgb = l(&sYbqN)
+var mw00d = l(&suSYm, &sMYP9)
+var moXX2 = l(&sqJFS, &sXmQ2)
+var mW4An = l(&s4P8V)
+var mVhUP = l(&svNMR)
+var mX8VT = l(&sJKGW)
+var mocFX = l(&stWX1, &sFvA6)
+var mAlPJ = l(&sQlu6)
+var maglZ = l(&sfTvy, &s217T)
+var mMJiM = l(&sW79c, &s5SUb)
+var mBfy3 = lh(&hBfy3, &snt9i, &swiJ7, &sw2Rj, &sayGS, &st9R3, &st0Mc, &sbTNX, &soLgD, &sKsS1, &satRj, &ssWNs, &s2GH4, &swyKe)
+var mCh2G = lh(&hCh2G, &sNLBR, &sYNsR, &stZHj, &sXu5i, &sc4H8, &ss9rY, &sCysF, &s3wkT, &stoxO, &sIrVJ, &sflNU)
+var mJCB3 = l(&siZhJ, &sFNwA)
+var mrQNk = l(&snZtn)
+var mcOrj = l(&sUjFq, &sLfyv)
+var mFJFu = l(&sGpD3)
+var mUJpH = l(&sDgJF, &scobp)
+var m44sM = l(&sxdoo)
+var mCCcA = l(&sHtxd)
+var m20zC = l(&sdwM9, &sMZ65, &sbKh7, &s0ZbF, &s0p1s, &schz6, &sqQAL)
+var muwch = l(&sV7lB, &spHXx, &s1ckx, &s5Xjd, &sLXTE)
+var mT7NV = l(&sLeiU, &sHgVH)
+var mPNCI = l(&sTC87)
+var mN0w0 = l(&svsHS, &stFeF)
+var m8nUw = l(&sXPN3, &smKgg)
+var m47La = l(&sHFrD)
+var mgfuj = l(&scYHS, &s8fY9)
+var m3Jbg = l(&sQQYI, &skYit)
+var mn0i3 = l(&sARHG, &sagr4)
+var mrXyi = l(&s8L1L, &swfMq, &sNXl1)
+var mo86d = l(&sZk9B, &s9X2h, &sczx2)
+var moWCu = l(&smkcr, &spwjx, &sLYUy, &snmOI, &sW6Jq)
+var mnJeZ = lh(&hnJeZ, &sj8Bn, &s32sF, &snIpp, &s0fs0, &sdcLP, &sHyAS, &s6K2R, &sp8GZ, &sXZNJ)
+var mXr8w = l(&s3VCC, &sHjOd, &sMuQO)
+var m0LoM = l(&sqyTj, &sHD93, &sgeEf)
+var mxPup = l(&swMOk, &sTRrH, &sBHYM, &sWCTJ)
+var myGbw = l(&sQRBp)
+var myXct = l(&sEOd6, &s8kOT, &sO06q, &sMjdY, &scqi8, &sNBTL)
+var mTe93 = l(&sqFjG, &sqABz, &sMZMy)
+var mn1ra = l(&s5oLc, &srTFI)
+var mPYSA = l(&s0R3t)
+var mJ9Ne = l(&sWoYg)
+var mbaZ0 = l(&sFdVE, &sQWuD, &sEwCO)
+var m3iZy = l(&sc5wM)
+var mbt8K = l(&swayk)
+var mgEJF = l(&sjY3E, &sMrgR)
+var m6nTS = l(&sH6EV)
+var mywKk = l(&staL9, &sdz7I)
+var mAqAg = l(&sAecY, &sD7Bk)
+var mb3ye = l(&soPEb)
+var mizaj = l(&s8oIs, &sMrxn)
+var mSPZD = l(&s376N)
+var mtwkq = l(&sh4Qr, &sgsLv, &s8dnY, &sA2Yo, &s8iwu)
+var mfNt0 = l(&selV2, &sSNy2)
+var mFxur = l(&srbMU, &sLp4Z, &s6jPc)
+var mrBxz = l(&sgnM3, &suCcj)
+var m4fPW = l(&s3ps2, &sUEL8, &sh59I)
+var mdTo2 = l(&s5Uns, &sVBZF)
+var m3UXT = l(&so3p1, &soD6s, &sx7wg, &sI42k, &svGJt, &sARhW)
+var muB23 = l(&s61rX, &scQuy, &s4dvx, &sx2Po)
+var m5Lph = l(&sYVVz, &sboZ7)
+var mDHRV = l(&sPUQY, &sDm6w, &sko9j, &sKxb7, &sNpAf, &s4Xt3)
+var m3g3T = l(&sYkWR, &sv6nY)
+var m2ai7 = l(&sdeYy, &sR8yC, &smN9D, &sMxz9, &srWpv, &sCZSY)
+var mXpc7 = l(&s08XV, &sYm4R, &sR8C2, &sfAi0, &sxPeg, &sbWoP, &s4eKI)
+var m50Cg = l(&sUJFn, &sm9Ug, &sVdFU, &s2XBY, &s7Tmz)
+var mZaHw = l(&sYrj0, &sNwIt, &skTTs, &sE8Iv)
+var mfSdd = l(&squ6H)
+var mZNCy = l(&sOMJq, &sPGSX)
+var mwxIZ = l(&sN9HB, &shptI)
+var m5ii7 = l(&s8T4B, &sXV8i, &sGt3P)
+var mmjJV = l(&saegs, &sqR06)
+var mHNwl = l(&sOi4O, &s8mDv)
+var m4v1R = l(&sCveu, &smCj7, &sLwmi, &sObFp)
+var mCMDq = l(&sSHYH, &sotHN)
+var mWYvz = l(&sfFMQ, &sv0dG, &soJ0W, &sSCIY, &sgy1g, &sLDFN)
+var mnH9G = l(&sXFgI, &sqF7G, &sDSIe, &sBLzX)
+var mWIqZ = l(&sVJvj, &sgHKG, &sp7En, &s4PUR)
+var mXOEJ = l(&s8wen, &svOM3, &sJLdu, &s8NYO, &sXFUf, &s9wNl, &sP9Vr, &sYOiv)
+var mxWo6 = l(&sJm5O)
+var mWd8H = l(&s2vo1, &sarbU)
+var mBQar = l(&sf8Q1)
+var mejOb = l(&sIIfq, &sOIPw)
+var mB9BN = l(&soaNb)
+var mS4Kn = l(&sA8gF)
+var mr9De = l(&srpNG)
+var mywEU = l(&sYf8H, &sGnBc, &sunZD, &sBIZI, &sABKP)
+var mG9GZ = l(&scYrS, &s6Yu7)
+var m1IIu = l(&sLbw0, &sDGBK)
+var mrBEX = l(&sqbdr, &s8x2g)
+var mgs7m = l(&sSEuy, &sZCps)
+var mCeQp = l(&s02SF, &sTgIz, &sS5nt, &szZF6)
+var msPpH = l(&sIt3X, &sJ0jR, &sG4oa, &smEem, &sLOBZ)
+var mWkiP = l(&soZLS, &sfgiU, &sxIRS, &sNGG6, &smBjW, &sYduS, &sM3f5, &sX0Sp)
+var mZHE2 = l(&sXjvm, &so9HX)
+var mHT4F = lh(&hHT4F, &sUJI1, &sltTn, &sjwjn, &sY3bF, &sfSvp, &sltLD, &sI2Tm, &sd26L, &seCR4, &sWz93, &sdQdg, &sLyKr, &szPJe)
+var mMhX0 = l(&s2f0C, &sl7JU, &steNU)
+var mL6qV = l(&sZ9T9, &sAPH3, &s3IQt, &s01aK)
+var mIBJH = l(&sFfId, &sO1V9, &s73wF, &sBCzO)
+var mQNnh = l(&sLXHa, &soyhu, &sdZQV, &sNERb)
+var mYGcd = l(&svXww, &sLtKA, &sWGfg, &sksOl, &s9g0P)
+var mEJEw = l(&sz84e, &smXlo, &sVJ3G, &saOra, &s7yvv, &sUgdz, &spQvO)
+var mRlVo = l(&s8kiF, &sjiC4, &snwqM)
+var m7uwG = l(&sQvS0, &sJqLK, &smSm5, &sGLvd, &sYjzQ)
+var mNvUK = l(&s7u63, &sYvgF, &syvTo)
+var mkRrV = l(&so9VI, &s15CQ, &sKv9y, &sfX7E, &sDA2b, &stiWN)
+var meNdV = l(&sGqCU, &sFcpZ, &s9tyT, &s1Qe1, &s9C6G, &sVICe, &sHSWG, &s3n60)
+var mtepl = l(&sxGtt, &s700M)
+var mZBQM = l(&snNDJ, &sDfXe)
+var mxNKM = l(&sCrQ2, &sN3CK)
+var mMw9j = l(&sDcTh, &sK6kZ)
+var mDwKL = l(&s9AJc, &sHbks)
+var m7C1S = l(&s9syG, &s8RYn)
+var ml2Jj = l(&staw7)
+var mAKNi = l(&sJ6Fh)
+var mBIrk = l(&skEX2, &stQsx)
+var mUSSU = l(&siHf0, &sQx95)
+var mkoJl = l(&sCJcr, &secwJ)
+var mXTzi = l(&sZh4z, &sNQMf)
+var mldQK = l(&snru4, &s3Hjh, &sqUgR)
+var mxN3M = l(&sSasT)
+var mWoyZ = l(&s4vdd, &sUZpN)
+var muFbd = l(&sui6w, &s2YAK)
+var m8xF2 = lh(&h8xF2, &s38f6, &sOmgU, &sCMUs, &sB9d0, &sONqL, &sflv6, &sgirv, &sSdYA, &sxMwy, &sSVua)
+var m1NeC = l(&s9Njo, &shzRx)
+var mtGnx = lh(&htGnx, &s4w8N, &sKLK3, &szPLx, &soRwA, &s3EuH, &sZFla, &sm7yn, &si4ex, &s3NO9, &si4cy, &sR322, &sYrqA, &s077H)
+var mFTYm = l(&sm566)
+var m2UfJ = l(&sJ7Yy)
+var mPFmY = l(&setTx)
+var mYZVa = l(&sdPmA)
+var mYJp8 = l(&s4F1Z)
+var mDh07 = l(&snPps)
+var mS6B4 = l(&sw9hY)
+var mKfbD = l(&sx1mP)
+var mXCTk = l(&s4Dj7)
+var mfDtv = l(&sMRWg, &sWBMd, &sIovC, &sTLtS, &sY5Dq, &sPtCV, &syD5i)
+var mtrIi = l(&sJM90, &s8onb)
+var mK5J0 = l(&sRWE1, &s1rRt, &saYb1, &sRhW4, &sIvQ9)
+var mgKMC = l(&sYOfC)
+var myMai = lh(&hyMai, &sWULc, &sOxDd, &seKDk, &so0K2, &slwMH, &sQnMB, &s9iL2, &swN12, &sXuiA, &sZ7pV, &sC2ia, &syYQ2, &stGdc, &skStF)
+var mzY4A = l(&sWbZh, &soq3G)
+var mKvl9 = l(&sC5DE, &sx392, &sYady, &s2mI6, &s2nju, &sOIhH, &sSXM4)
+var mRA4o = l(&sqDYb, &sZvhl, &sE5hs, &sqz7G)
+var mxpCQ = l(&sFMJw, &sQFYx)
+var mDoSe = l(&sUvWi, &sEeKg)
+var mNzBT = lh(&hNzBT, &sARkf, &sKmv6, &sRQyN, &sRG3a, &soGJP, &sqZfR, &sD9nh, &sfFfy, &smWGj, &sRGSV, &sFgCr, &sBR4l, &s0Bli)
+var maYwv = l(&svtne)
+var mW1yZ = lh(&hW1yZ, &sFFl4, &smjVl, &sPZLp, &smPUn, &s194m, &shGdG, &sj7nX, &sNLuW, &sPP8k)
+var mAtiC = l(&sOnOb)
+var m6VvJ = lh(&h6VvJ, &sd0Lc, &s2SF2, &sILXn, &sEdL0, &sH6os, &sOfti, &sYRtO, &sYmiv, &sny0a, &sqxE9, &sUctq, &spru0, &sXpj6, &sCils)
+var mPMvH = l(&s283Y)
+var mqm63 = l(&sanTD, &sBHT0)
+var mbWkZ = l(&sP6cH)
+var mQn9T = l(&stlme)
+var mg49X = l(&sEpVn, &smQru, &st7Tu, &s7aA5, &soGh0, &sGQXK)
+var mH7An = l(&suQBM, &sCb2y)
+var mBPjW = l(&sokJI, &sOJ6A, &s0dOK, &sVHJu)
+var mntfh = l(&sVuJL, &saVK0)
+var mtQWf = l(&sKX3X, &ssb5f, &sbaQs, &sLv9n)
+var mzPjx = l(&sBayB, &sFW94)
+var mkJhU = l(&s6Nx3, &seofi, &s9C54)
+var myWEN = l(&sPUfi, &sF9gI)
+var mVpFW = l(&ssRMT, &sVadh, &sUo9u)
+var m8K0Z = l(&sqI2X, &s5FB1)
+var mC24M = l(&s7fzY, &sFnFn, &skaat)
+var mWnvO = l(&sMp6g, &sP04d)
+var mErBI = l(&sYXbJ, &sz59q, &sBrfw)
+var mjb7S = l(&sBZYE, &syE7M)
+var mZyn9 = l(&sGya8, &sVpFu, &szmmo, &sz10M)
+var mDlNC = l(&sPM1f, &sUKvC)
+var mCOXx = l(&sIXWP, &sZbDy, &sg4po)
+var menGq = l(&skanC, &sgbUK)
+var mgWPQ = l(&sKDU9, &sZZ61)
+var mwcWY = l(&sSPxJ, &scWPc)
+var mdiQE = l(&sZHBz, &sAcpN)
+var m9G8A = l(&s6qVY, &s1uWv)
+var msoXM = l(&smL6s, &s2W57, &s9yxk)
+var mSYHC = l(&snPWm, &sSe6h)
+var mXb0B = l(&sPZB6, &sbU1k, &swlrl)
+var mGe8r = l(&sRswe, &sZmkc)
+var m9vc0 = l(&sndLi, &srVSK, &sVMK6)
+var mqeAQ = l(&szeEm, &sweCx)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mnedJ = l(&sFHZx, &spzsN, &sg2SY, &saR0S)
+var mMzXl = l(&sTVGT, &sC0wt)
+var mkNv4 = l(&sSgZY, &sD5cE, &sFEGm, &sgn51)
+var mZu2W = l(&sMcJS, &syXSc)
+var mqNNX = l(&sXbYy, &skShY)
+var mkaCR = l(&sOkQc, &sKx9p)
+var mkrfa = l(&sa81H, &sR03t, &sFwOq)
+var meCED = l(&s6OBU)
+var m8oSL = l(&sqkcm, &sXV0m)
+var m0l2p = l(&sXnNt, &sbb4W)
+var mMMOv = l(&sbHQ5, &sw2HW)
+var mX2eG = l(&sHKxW, &s1jOE, &stRee, &sUYLa, &sil3m)
+var mTdvd = l(&sJ8Mm, &soSi6, &s64f9)
+var mZDPj = l(&sa4H2, &shR25)
+var mIIe2 = l(&szzvh, &saTWO)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mizki = l(&sPKwp, &sC575, &sJiPy)
+var mrTnM = l(&sumPC, &ssC8b)
+var m93iq = l(&sd2C9, &siwVC, &sOX76)
+var m0gSE = l(&soeRg, &ssRPu)
+var mmPdd = l(&szIZ6, &sDBqU, &sl7mh, &s1gBe)
+var mAsn2 = l(&sUuRV, &smYWY)
+var m3XIt = l(&sBFnz, &sRPNc, &s1Z2v, &sb0mz)
+var m17Dc = l(&sitxG, &sZngB)
+var mzRI3 = l(&swRqg, &sZCIK, &sFzCi)
+var m8CzJ = l(&sdQdi, &sCLtb)
+var m4CxB = l(&s7piB, &sBsvF, &sB27N, &svwYV)
+var meRbx = l(&s2rS0, &s97JL)
+var miLXw = l(&sbING, &syh5W, &suec3)
+var mhx1H = l(&sayZK, &saPQo)
+var mhEOH = l(&sjqeH, &svL0t, &sPiT5, &sWfRC)
+var mHfPI = l(&so3wD, &sMMQh)
+var mzJYY = l(&shwQM, &sP8v0, &szaxq, &sNHkQ, &se1Bw)
+var mhJ8R = l(&sMI71, &sSTxC)
+var mTVMa = l(&sBcq2, &sqH85, &sTocJ)
+var muQRM = l(&sVqgN, &swdqR)
+var mZW8e = lh(&hZW8e, &sR3sb, &sKiBh, &shkcC, &s9WQe, &sKFwu, &sr4PB, &scpln, &ssUtL, &sl4gy)
+var mQ55y = l(&sJuMd, &sZxyg)
+var mz4YU = l(&sIz96, &sI5r8, &s59wO, &sRYeu)
+var mp3OW = l(&spJTB, &sAsF9)
+var mWs0C = l(&sdRAX, &sH4Db, &skOuL, &sXdVh, &s0iwu)
+var mnvmG = l(&sojUG, &sJbpU)
+var mRaCe = l(&sn57n, &sH9d5, &sKW2b, &s9hv9)
+var mUbdg = l(&s33Qx, &sf2oU, &sEvzw)
+
+var hHpqn = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	7, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 9, 0, 0, 3, 5, 1, 0, 0, 0, 6, 0, 0,
+	2, 0, 10, 0, 8, 0, 0, 4,
+}}
+var hSNYX = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 21, 16, 0, 15, 0, 0, 5, 0, 0, 14, 18, 9, 7, 19, 0, 13, 8, 0, 0, 0, 11, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 12, 4, 0, 0, 0, 0, 0, 0, 1,
+	0, 0, 2, 0, 0, 10, 0, 0, 0, 3, 0, 20, 0, 0, 0, 0,
+}}
+var hyDmA = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	5, 7, 0, 0, 0, 3, 0, 0, 9, 0, 1, 2, 0, 0, 6, 8, 0, 0, 10, 0, 0, 0, 0, 0,
+	0, 13, 12, 4, 0, 11, 0, 0,
+}}
+var h5SUL = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 2, 7, 0, 0, 8, 0, 3, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	9, 0, 10, 0, 0, 5, 0, 0,
+}}
+var hVzzF = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 5, 8, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 7, 0, 4, 0, 0, 0,
+	9, 0, 0, 0, 1, 0, 6, 0,
+}}
+var hIJml = smithy.MemberHash{Seed: 38, Slots: []uint16{
+	0, 0, 0, 0, 5, 15, 8, 1, 0, 0, 12, 0, 4, 11, 7, 10, 6, 0, 0, 0, 3, 0, 0, 0,
+	0, 9, 0, 0, 13, 2, 14, 0,
+}}
+var hBfy3 = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 0, 1, 8, 0, 0, 6, 2, 0, 11, 0, 5, 10, 7, 13, 0, 0, 0, 0, 12, 0, 0, 0, 9,
+	3, 0, 0, 0, 0, 4, 0, 0,
+}}
+var hCh2G = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 7, 3, 0, 0, 10, 0, 0, 0, 0, 0, 9, 1, 0, 0, 5, 6, 0,
+	8, 2, 0, 11, 0, 0, 4, 0,
+}}
+var hnJeZ = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	9, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 6, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0,
+	0, 7, 2, 0, 0, 0, 4, 0,
+}}
+var hHT4F = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 12, 0, 0, 0, 0, 0, 8, 3, 0, 0, 11, 0, 0, 0, 0, 0, 10, 1, 0, 0, 6, 7, 0,
+	9, 2, 0, 13, 0, 0, 5, 0,
+}}
+var h8xF2 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 2, 0, 0, 5, 0, 9, 4, 0, 0, 3, 0, 0, 6, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+	1, 0, 0, 0, 0, 7, 0, 0,
+}}
+var htGnx = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 4, 12, 13, 0, 0, 0, 0, 0, 0, 9, 0, 0, 10, 0, 11, 0, 6, 0, 8, 0, 0, 0, 2,
+	1, 3, 0, 7, 0, 0, 5, 0,
+}}
+var hyMai = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 12, 0, 0, 0, 3, 0, 14, 0, 0, 10, 0, 0, 2, 7, 0, 0, 0, 0, 11, 0, 5, 8, 0,
+	4, 0, 9, 1, 6, 0, 0, 13,
+}}
+var hNzBT = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 8, 0, 9, 2, 0, 0, 10, 13, 0, 0, 0, 4, 0, 0, 0, 12, 0, 0, 0, 5, 1, 0, 0,
+	0, 0, 3, 6, 11, 0, 0, 7,
+}}
+var hW1yZ = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 5, 8, 0, 0, 0, 0, 0, 4, 2, 0, 0, 0, 0, 0, 7, 1, 0,
+	9, 0, 0, 3, 0, 0, 0, 6,
+}}
+var h6VvJ = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	2, 3, 0, 0, 11, 0, 6, 0, 14, 5, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 9, 0, 13, 1,
+	0, 0, 7, 10, 0, 4, 8, 0,
+}}
+var hZW8e = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	5, 0, 0, 0, 8, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 7, 9,
+	0, 2, 0, 1, 0, 0, 0, 0,
+}}
+
+var s4gZ0 = s(&i4gZ0, nil, &t1, kO, &e4gZ0)
+var sSqzD = s(&iSqzD, nil, &t2, kO, &eSqzD)
+var sIWIy = s(&iIWIy, nil, &t3, kO, &eIWIy)
+var sl2tk = s(&il2tk, nil, &t4, kO, &el2tk)
+var sy86I = s(&iy86I, nil, &t5, kO, &ey86I)
+var seFhF = s(&ieFhF, nil, &t6, kO, &eeFhF)
+var sMiIY = s(&iMiIY, nil, &t7, kO, &eMiIY)
+var sjPyE = s(&ijPyE, nil, &t8, kO, &ejPyE)
+var s23nv = s(&i23nv, nil, &t9, kO, &e23nv)
+var sahMt = s(&iahMt, nil, &t10, kO, &eahMt)
+var sSR1X = s(&iSR1X, nil, &t11, kO, &eSR1X)
+var sNjYG = s(&iNjYG, nil, &t12, kO, &eNjYG)
+var si9AT = s(&ii9AT, nil, &t13, kO, &ei9AT)
+var sWHrW = s(&iWHrW, nil, &t14, kO, &eWHrW)
+var sAQwN = s(&iAQwN, nil, &t15, kO, &eAQwN)
+var sCkdR = s(&iCkdR, nil, &t16, kO, &eCkdR)
+var sdZxD = s(&idZxD, nil, &t17, kO, &edZxD)
+var sUwdg = s(&iUwdg, nil, &t18, kO, &eUwdg)
+var sXbsU = s(&iXbsU, nil, &t19, kO, &eXbsU)
+var sYTRz = s(&iYTRz, nil, &t20, kO, &eYTRz)
+var stCXn = s(&itCXn, nil, &t21, kO, &etCXn)
+var snZ9W = s(&inZ9W, nil, &t22, kO, &enZ9W)
+var sQSNW = s(&iQSNW, nil, &t23, kO, &eQSNW)
+var sCyqo = s(&iCyqo, nil, &t24, kO, &eCyqo)
+var sg2lu = s(&ig2lu, nil, &t25, kO, &eg2lu)
+var sVWaj = s(&iVWaj, nil, &t26, kO, &eVWaj)
+var sdeU8 = s(&ideU8, nil, &t27, kO, &edeU8)
+var s8FlB = s(&i8FlB, nil, &t28, kO, &e8FlB)
+var seYAi = s(&ieYAi, nil, &t29, kO, &eeYAi)
+var suQR8 = s(&iuQR8, nil, &t30, kO, &euQR8)
+var saRq5 = s(&iaRq5, nil, &t31, kO, &eaRq5)
+var sidJZ = s(&iidJZ, nil, &t32, kO, &eidJZ)
+var spog4 = s(&ipog4, nil, &t33, kO, &epog4)
+var sPqZa = s(&iPqZa, nil, &t34, kO, &ePqZa)
+var sKfmo = s(&iKfmo, nil, &t35, kO, &eKfmo)
+var st5fd = s(&it5fd, nil, &t36, kO, &et5fd)
+var s6PzG = s(&i6PzG, nil, &t37, kO, &e6PzG)
+var sRb6a = s(&iRb6a, nil, &t38, kO, &eRb6a)
+var ssJL6 = s(&isJL6, nil, &t39, kO, &esJL6)
+var sI2u5 = s(&iI2u5, nil, &t40, kO, &eI2u5)
+var sJ7zQ = s(&iJ7zQ, nil, &t41, kO, &eJ7zQ)
+var sflx3 = s(&iflx3, nil, &t42, kO, &eflx3)
+var sp22j = s(&ip22j, nil, &t43, kO, &ep22j)
+var suclN = s(&iuclN, nil, &t44, kO, &euclN)
+var sTVWy = s(&iTVWy, nil, &t45, kO, &eTVWy)
+var s45gc = s(&i45gc, nil, &t46, kO, &e45gc)
+var strx5 = s(&itrx5, nil, &t47, kO, &etrx5)
+var s5Iuw = s(&i5Iuw, nil, &t48, kO, &e5Iuw)
+var sM9Sf = s(&iM9Sf, nil, &t49, kO, &eM9Sf)
+var sIiYr = s(&iIiYr, nil, &t50, kO, &eIiYr)
+var sUabI = s(&iUabI, nil, &t51, kO, &eUabI)
+var sY4ko = s(&iY4ko, nil, &t52, kO, &eY4ko)
+var snsMi = s(&insMi, nil, &t53, kO, &ensMi)
+var saSAh = s(&iaSAh, nil, &t54, kO, &eaSAh)
+var sJZGj = s(&iJZGj, nil, &t55, kO, &eJZGj)
+var so0Dt = s(&io0Dt, nil, &t56, kO, &eo0Dt)
+var soI5t = s(&ioI5t, nil, &t57, kO, &eoI5t)
+var sTF9d = s(&iTF9d, nil, &t58, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t59, kO, &edZFM)
+var s9qmq = s(&i9qmq, nil, &t60, kO, &e9qmq)
+var swo5K = s(&iwo5K, nil, &t61, kO, &ewo5K)
+var stRZN = s(&itRZN, nil, &t62, kO, &etRZN)
+var sY72D = s(&iY72D, nil, &t63, kO, &eY72D)
+var sShBH = s(&iShBH, nil, &t64, kO, &eShBH)
+var sxYQP = s(&ixYQP, nil, &t65, kO, &exYQP)
+var s0Nju = s(&i0Nju, nil, &t66, kO, &e0Nju)
+var saLMr = s(&iaLMr, nil, &t67, kO, &eaLMr)
+var svayu = s(&ivayu, nil, &t68, kO, &evayu)
+var smAph = s(&imAph, nil, &t69, kO, &emAph)
+var sah7j = s(&iah7j, nil, &t70, kO, &eah7j)
+var s2V7g = s(&i2V7g, nil, &t71, kO, &e2V7g)
+var sMdTp = s(&iMdTp, nil, &t72, kO, &eMdTp)
+var sLr6B = s(&iLr6B, nil, &t73, kO, &eLr6B)
+var slkUs = s(&ilkUs, nil, nil, kV, &elkUs)
+var soS6O = s(&ioS6O, nil, nil, kb, &eoS6O)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sup66 = s(&iup66, nil, nil, kx, &eup66)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sHGHc = s(&iHGHc, nil, nil, ki, &eHGHc)
+var sQXmS = s(&iQXmS, nil, nil, ki, &eQXmS)
+var sbqsT = s(&ibqsT, nil, nil, ki, &ebqsT)
+var spFFn = s(&ipFFn, nil, nil, ki, &epFFn)
+var sYbmJ = s(&iYbmJ, &mYbmJ, nil, kL, &eYbmJ)
+var sBSTT = f("member", &iup66, nil, nil, kx, &eBSTT)
+var sizqA = s(&iizqA, &mizqA, nil, kL, &eizqA)
+var s784D = f("member", &iJ8LX, nil, nil, ki, &e784D)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var sZB2b = s(&iZB2b, &mZB2b, nil, kL, &eZB2b)
+var sZqF2 = f("member", &i4Hz2, nil, nil, ks, &eZqF2)
+var sQn6R = s(&iQn6R, &mQn6R, nil, kL, &eQn6R)
+var sPSBy = f("member", &irlnt, nil, nil, ks, &ePSBy)
+var scZ5X = s(&icZ5X, &mcZ5X, nil, kL, &ecZ5X)
+var sNrce = f("member", &iQETB, nil, nil, ks, &eNrce)
+var soXbA = s(&ioXbA, &moXbA, nil, kL, &eoXbA)
+var sr7r5 = f("member", &iljsh, &mljsh, nil, kT, &er7r5)
+var sMFMb = s(&iMFMb, &mMFMb, nil, kL, &eMFMb)
+var siaSX = f("member", &ie8GV, &me8GV, nil, kT, &eiaSX)
+var sbRZW = s(&ibRZW, &mbRZW, nil, kL, &ebRZW)
+var sOKia = f("member", &ixRQ7, &mxRQ7, nil, kT, &eOKia)
+var smI14 = s(&imI14, &mmI14, nil, kL, &emI14)
+var sZIVR = f("member", &iSLqU, &mSLqU, nil, kT, &eZIVR)
+var sNxe3 = s(&iNxe3, &mNxe3, nil, kL, &eNxe3)
+var sN7Yo = f("member", &i6vF6, &m6vF6, nil, kT, &eN7Yo)
+var sIkC9 = s(&iIkC9, &mIkC9, nil, kL, &eIkC9)
+var syG1L = f("member", &iHpqn, &mHpqn, nil, kT, &eyG1L)
+var ssqPf = s(&isqPf, &msqPf, nil, kL, &esqPf)
+var s5EPH = f("member", &iSNYX, &mSNYX, nil, kT, &e5EPH)
+var s4sg2 = s(&i4sg2, &m4sg2, nil, kL, &e4sg2)
+var sQcLc = f("member", &iyDmA, &myDmA, nil, kT, &eQcLc)
+var sbMgW = s(&ibMgW, &mbMgW, nil, kL, &ebMgW)
+var sDz6D = f("member", &iOG9A, &mOG9A, nil, kT, &eDz6D)
+var s81GC = s(&i81GC, &m81GC, nil, kL, &e81GC)
+var snfjE = f("member", &imXss, &mmXss, nil, kT, &enfjE)
+var sbt1X = s(&ibt1X, &mbt1X, nil, kL, &ebt1X)
+var s3byJ = f("member", &iIDl2, &mIDl2, nil, kT, &e3byJ)
+var s7z1q = s(&i7z1q, &m7z1q, nil, kL, &e7z1q)
+var swMVf = f("member", &i50Se, &m50Se, nil, kT, &ewMVf)
+var sZw7a = s(&iZw7a, &mZw7a, nil, kL, &eZw7a)
+var sG6NF = f("member", &i7J7t, &m7J7t, nil, kT, &eG6NF)
+var sJuUw = s(&iJuUw, &mJuUw, nil, kL, &eJuUw)
+var s8ClS = f("member", &iZ4NB, &mZ4NB, nil, kT, &e8ClS)
+var svs0Y = s(&ivs0Y, &mvs0Y, nil, kL, &evs0Y)
+var swanX = f("member", &i8TNE, &m8TNE, nil, kT, &ewanX)
+var sloVC = s(&iloVC, &mloVC, nil, kL, &eloVC)
+var sSXoq = f("member", &ipmut, &mpmut, nil, kT, &eSXoq)
+var s4nsq = s(&i4nsq, &m4nsq, nil, kL, &e4nsq)
+var sWVLc = f("member", &iqZuI, &mqZuI, nil, kT, &eWVLc)
+var sIRGo = s(&iIRGo, &mIRGo, nil, kL, &eIRGo)
+var sG2GS = f("member", &ifiEt, &mfiEt, nil, kT, &eG2GS)
+var skcu1 = s(&ikcu1, &mkcu1, nil, kL, &ekcu1)
+var su16p = f("member", &iHIOU, &mHIOU, nil, kT, &eu16p)
+var sBWyJ = s(&iBWyJ, &mBWyJ, nil, kL, &eBWyJ)
+var sMO32 = f("member", &iX8VT, &mX8VT, nil, kT, &eMO32)
+var seYjb = s(&ieYjb, &meYjb, nil, kL, &eeYjb)
+var sGMfI = f("member", &i20zC, &m20zC, nil, kT, &eGMfI)
+var sazlQ = s(&iazlQ, &mazlQ, nil, kL, &eazlQ)
+var sJmnL = f("member", &iuwch, &muwch, nil, kT, &eJmnL)
+var sEe7g = s(&iEe7g, &mEe7g, nil, kL, &eEe7g)
+var sCSlM = f("member", &iT7NV, &mT7NV, nil, kT, &eCSlM)
+var sRZwl = s(&iRZwl, &mRZwl, nil, kL, &eRZwl)
+var sS4x1 = f("member", &inJeZ, &mnJeZ, nil, kT, &eS4x1)
+var sGOLp = s(&iGOLp, &mGOLp, nil, kL, &eGOLp)
+var s3OKn = f("member", &i4fPW, &m4fPW, nil, kT, &e3OKn)
+var styKU = s(&ityKU, &mtyKU, nil, kL, &etyKU)
+var sqIrO = f("member", &i3UXT, &m3UXT, nil, kT, &eqIrO)
+var sF4DX = s(&iF4DX, &mF4DX, nil, kL, &eF4DX)
+var sKYdp = f("member", &iuB23, &muB23, nil, kT, &eKYdp)
+var sPmV8 = s(&iPmV8, &mPmV8, nil, kL, &ePmV8)
+var seLLa = f("member", &iDHRV, &mDHRV, nil, kT, &eeLLa)
+var sC8e9 = s(&iC8e9, &mC8e9, nil, kL, &eC8e9)
+var sp36A = f("member", &i5ii7, &m5ii7, nil, kT, &ep36A)
+var sjLsU = s(&ijLsU, &mjLsU, nil, kL, &ejLsU)
+var suhDQ = f("member", &iCMDq, &mCMDq, nil, kT, &euhDQ)
+var sV8as = s(&iV8as, &mV8as, nil, kL, &eV8as)
+var s7hu7 = f("member", &iWYvz, &mWYvz, nil, kT, &e7hu7)
+var sAjWc = s(&iAjWc, nil, nil, kl, &eAjWc)
+var skXF1 = s(&ikXF1, &mkXF1, nil, kM, &ekXF1)
+var sRRXS = f("key", &ioC68, nil, nil, ks, &eRRXS)
+var sCmYy = f("value", &iJ8LX, nil, nil, ki, &eCmYy)
+var sV5ao = s(&iV5ao, &mV5ao, nil, kM, &eV5ao)
+var sgqVe = f("key", &ioC68, nil, nil, ks, &egqVe)
+var sbR6w = f("value", &ioC68, nil, nil, ks, &ebR6w)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var s5lL6 = s(&i5lL6, nil, nil, ks, &e5lL6)
+var sALbg = s(&iALbg, nil, nil, ks, &eALbg)
+var s4Hz2 = s(&i4Hz2, nil, nil, ks, &e4Hz2)
+var srlnt = s(&irlnt, nil, nil, ks, &erlnt)
+var sPQhA = s(&iPQhA, nil, nil, ks, &ePQhA)
+var s1FZT = s(&i1FZT, nil, nil, ks, &e1FZT)
+var sQETB = s(&iQETB, nil, nil, ks, &eQETB)
+var sHaNk = s(&iHaNk, nil, nil, ks, &eHaNk)
+var sAg0Y = s(&iAg0Y, nil, nil, ks, &eAg0Y)
+var sHB7o = s(&iHB7o, nil, &t74, kt, &eHB7o)
+var sVWmh = s(&iVWmh, &mVWmh, nil, kT, &eVWmh)
+var sw450 = f("MskClusterArn", &ioC68, nil, &t75, ks, &ew450)
+var sKDai = s(&iKDai, &mKDai, nil, kT, &eKDai)
+var szPsg = f("ApacheKafkaClusterId", &ioC68, nil, &t76, ks, &ezPsg)
+var s1Phv = f("BootstrapBrokerString", &ioC68, nil, &t77, ks, &e1Phv)
+var sljsh = s(&iljsh, &mljsh, nil, kT, &eljsh)
+var sb14j = f("Category", &i8Pau, &m8Pau, &t78, ke, &eb14j)
+var skOtT = f("FindingId", &ioC68, nil, &t79, ks, &ekOtT)
+var saiOm = f("Message", &ioC68, nil, &t80, ks, &eaiOm)
+var s3bAs = f("Remediation", &iK3Gd, &mK3Gd, &t81, kT, &e3bAs)
+var saJYo = f("Resource", &ioC68, nil, &t82, ks, &eaJYo)
+var sZfqy = f("Severity", &iOPna, &mOPna, &t83, ke, &eZfqy)
+var se8GV = s(&ie8GV, &me8GV, nil, kT, &ee8GV)
+var s7mCU = f("AssessmentArn", &iALbg, nil, &t84, ks, &e7mCU)
+var sm4Eg = f("AssessmentType", &imWnt, &mmWnt, &t85, ke, &em4Eg)
+var svNSi = f("ClusterArn", &iALbg, nil, &t86, ks, &evNSi)
+var sx0c6 = f("CreationTime", &iHB7o, nil, &t87, kt, &ex0c6)
+var sC8It = f("Status", &iTvkb, &mTvkb, &t88, ke, &eC8It)
+var sNZD6 = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eNZD6)
+var sjlyO = s(&ijlyO, &mjlyO, nil, kT, &ejlyO)
+var sr3pz = f("TargetInstanceType", &irlnt, nil, &t90, ks, &er3pz)
+var sTvkb = s(&iTvkb, &mTvkb, nil, ke, &eTvkb)
+var sPLuT = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ePLuT)
+var s0yWE = f("COMPLETE", &pUnit, nil, nil, kT, &e0yWE)
+var sx21O = f("FAILED", &pUnit, nil, nil, kT, &ex21O)
+var sNtSS = f("DELETING", &pUnit, nil, nil, kT, &eNtSS)
+var sDAXC = s(&iDAXC, &mDAXC, nil, kT, &eDAXC)
+var s1HG6 = f("ByCategory", &ikXF1, &mkXF1, &t91, kM, &e1HG6)
+var s1Md6 = f("BySeverity", &ikXF1, &mkXF1, &t92, kM, &e1Md6)
+var sRA59 = f("FindingsCapped", &izBjx, nil, &t93, kz, &eRA59)
+var sAv2K = f("HasBlockingFindings", &izBjx, nil, &t94, kz, &eAv2K)
+var s8b0l = f("TotalFindings", &iJ8LX, nil, &t95, ki, &e8b0l)
+var smWnt = s(&imWnt, &mmWnt, nil, ke, &emWnt)
+var syyBE = f("UPDATE_BROKER_TYPE", &pUnit, nil, nil, kT, &eyyBE)
+var sgORo = s(&igORo, &mgORo, nil, kT, &egORo)
+var sBpr1 = f("CloudWatchLogs", &iJKIZ, &mJKIZ, &t96, kT, &eBpr1)
+var s8J7Y = f("Firehose", &iYudI, &mYudI, &t97, kT, &e8J7Y)
+var setPL = f("S3", &iXr8w, &mXr8w, &t98, kT, &eetPL)
+var sfMKj = s(&ifMKj, &mfMKj, &t99, kT, &efMKj)
+var s1CMQ = f("InvalidParameter", &ioC68, nil, &t100, ks, &e1CMQ)
+var sAEtf = f("Message", &ioC68, nil, &t80, ks, &eAEtf)
+var s20vI = s(&i20vI, &m20vI, nil, ke, &e20vI)
+var sY638 = f("DEFAULT", &pUnit, nil, nil, kT, &eY638)
+var svpta = s(&ivpta, &mvpta, nil, kT, &evpta)
+var sK6Xz = f("CreatedBrokerIds", &iYbmJ, &mYbmJ, &t101, kL, &eK6Xz)
+var smIYr = f("DeletedBrokerIds", &iYbmJ, &mYbmJ, &t102, kL, &emIYr)
+var sxRQ7 = s(&ixRQ7, &mxRQ7, nil, kT, &exRQ7)
+var sWqEc = f("KafkaBrokerNodeId", &ioC68, nil, &t103, ks, &eWqEc)
+var sXDc4 = f("ProvisionedThroughput", &iJCB3, &mJCB3, &t104, kT, &eXDc4)
+var sOeCY = f("VolumeSizeGB", &iJ8LX, nil, &t105, ki, &eOeCY)
+var sPFjj = s(&iPFjj, &mPFjj, nil, kT, &ePFjj)
+var s726G = f("CloudWatchLogs", &iJKIZ, &mJKIZ, &t96, kT, &e726G)
+var sYZIs = f("Firehose", &iYudI, &mYudI, &t97, kT, &eYZIs)
+var sHq4b = f("S3", &iXr8w, &mXr8w, &t98, kT, &eHq4b)
+var svKyg = s(&ivKyg, &mvKyg, nil, kT, &evKyg)
+var svRSX = f("BrokerAZDistribution", &i20vI, &m20vI, &t106, ke, &evRSX)
+var sAXZt = f("ClientSubnets", &iBfkx, &mBfkx, &t107, kL, &eAXZt)
+var s17hG = f("InstanceType", &iAg0Y, nil, &t108, ks, &e17hG)
+var ssXjV = f("SecurityGroups", &iBfkx, &mBfkx, &t109, kL, &esXjV)
+var slPVl = f("StorageInfo", &ib3ye, &mb3ye, &t110, kT, &elPVl)
+var shoNX = f("ConnectivityInfo", &iMe8D, &mMe8D, &t111, kT, &ehoNX)
+var s78I4 = f("ZoneIds", &iBfkx, &mBfkx, &t112, kL, &e78I4)
+var s4xkY = s(&i4xkY, &m4xkY, nil, kT, &e4xkY)
+var shaWh = f("AttachedENIId", &ioC68, nil, &t113, ks, &ehaWh)
+var s0tAH = f("BrokerId", &iup66, nil, &t114, kx, &e0tAH)
+var svz48 = f("BrokerNodeType", &iKUOL, &mKUOL, &t115, ke, &evz48)
+var sPU8N = f("ClientSubnet", &ioC68, nil, &t116, ks, &ePU8N)
+var ssPsC = f("ClientVpcIpAddress", &ioC68, nil, &t117, ks, &esPsC)
+var smlY7 = f("CurrentBrokerSoftwareInfo", &iiPVT, &miPVT, &t118, kT, &emlY7)
+var sVL2o = f("Endpoints", &iBfkx, &mBfkx, &t119, kL, &eVL2o)
+var sKUOL = s(&iKUOL, &mKUOL, nil, ke, &eKUOL)
+var sC3vX = f("STANDARD", &pUnit, nil, nil, kT, &eC3vX)
+var s1Vxz = f("EXPRESS", &pUnit, nil, nil, kT, &e1Vxz)
+var siPVT = s(&iiPVT, &miPVT, nil, kT, &eiPVT)
+var sIMLb = f("ConfigurationArn", &ioC68, nil, &t120, ks, &eIMLb)
+var s32uD = f("ConfigurationRevision", &iAjWc, nil, &t121, kl, &e32uD)
+var soZFL = f("KafkaVersion", &ioC68, nil, &t122, ks, &eoZFL)
+var sohF6 = s(&iohF6, &mohF6, nil, kT, &eohF6)
+var sTYCp = f("TopicReassignmentMode", &i3g3T, &m3g3T, &t123, ke, &eTYCp)
+var szNzk = f("TopicReassignmentOperationArn", &iALbg, nil, &t124, ks, &ezNzk)
+var svcMz = s(&ivcMz, &mvcMz, nil, kT, &evcMz)
+var s8VPy = f("CatalogArn", &ioC68, nil, &t125, ks, &e8VPy)
+var smOQK = f("WarehouseLocation", &ioC68, nil, &t126, ks, &emOQK)
+var sYuqq = s(&iYuqq, &mYuqq, nil, ke, &eYuqq)
+var sBWQ9 = f("ICEBERG", &pUnit, nil, nil, kT, &eBWQ9)
+var sQJpW = f("S3", &pUnit, nil, nil, kT, &eQJpW)
+var sSLqU = s(&iSLqU, &mSLqU, nil, kT, &eSLqU)
+var sXt58 = f("ChannelArn", &ioC68, nil, &t127, ks, &eXt58)
+var sZm5r = f("ChannelName", &ioC68, nil, &t128, ks, &eZm5r)
+var s23C1 = f("Status", &iSsJn, &mSsJn, &t88, ke, &e23C1)
+var sCdKU = f("CreationTime", &iHB7o, nil, &t87, kt, &eCdKU)
+var s60Ja = f("DestinationType", &iYuqq, &mYuqq, &t129, ke, &e60Ja)
+var s8x2N = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &e8x2N)
+var s6yBC = s(&i6yBC, &m6yBC, nil, kT, &e6yBC)
+var sLdQo = f("CloudWatchLogs", &iJKIZ, &mJKIZ, &t96, kT, &eLdQo)
+var s679E = f("Firehose", &iYudI, &mYudI, &t97, kT, &e679E)
+var shGG8 = f("S3", &iXr8w, &mXr8w, &t98, kT, &ehGG8)
+var sMIQV = s(&iMIQV, &mMIQV, nil, kT, &eMIQV)
+var so2aQ = f("Code", &ioC68, nil, &t131, ks, &eo2aQ)
+var sifTy = f("Message", &ioC68, nil, &t80, ks, &eifTy)
+var sSsJn = s(&iSsJn, &mSsJn, nil, ke, &eSsJn)
+var s4lJ9 = f("CREATING", &pUnit, nil, nil, kT, &e4lJ9)
+var sq6aT = f("ACTIVE", &pUnit, nil, nil, kT, &eq6aT)
+var sp3T3 = f("UPDATING", &pUnit, nil, nil, kT, &ep3T3)
+var s0y6z = f("DELETING", &pUnit, nil, nil, kT, &e0y6z)
+var sxQFb = f("FAILED", &pUnit, nil, nil, kT, &exQFb)
+var snpya = f("SUSPENDING", &pUnit, nil, nil, kT, &enpya)
+var sE3Kp = f("SUSPENDED", &pUnit, nil, nil, kT, &eE3Kp)
+var sO0qJ = s(&iO0qJ, &mO0qJ, nil, kT, &eO0qJ)
+var sskXc = f("Sasl", &in1ra, &mn1ra, &t132, kT, &eskXc)
+var sn6Z3 = f("Tls", &ifNt0, &mfNt0, &t133, kT, &en6Z3)
+var s4bhX = f("Unauthenticated", &ifSdd, &mfSdd, &t134, kT, &e4bhX)
+var sultM = s(&iultM, &multM, nil, ke, &eultM)
+var sjxlU = f("TLS", &pUnit, nil, nil, kT, &ejxlU)
+var s8fqH = f("TLS_PLAINTEXT", &pUnit, nil, nil, kT, &e8fqH)
+var szAlQ = f("PLAINTEXT", &pUnit, nil, nil, kT, &ezAlQ)
+var s6vF6 = s(&i6vF6, &m6vF6, nil, kT, &e6vF6)
+var sYUcS = f("Authentication", &ioC68, nil, &t135, ks, &eYUcS)
+var sBWKZ = f("CreationTime", &iHB7o, nil, &t87, kt, &eBWKZ)
+var sdzPc = f("State", &iXOEJ, &mXOEJ, &t136, ke, &edzPc)
+var sAa4O = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &eAa4O)
+var swZpF = f("Owner", &ioC68, nil, &t138, ks, &ewZpF)
+var sJKIZ = s(&iJKIZ, &mJKIZ, nil, kT, &eJKIZ)
+var sQux7 = f("Enabled", &izBjx, nil, &t139, kz, &eQux7)
+var sqAxy = f("LogGroup", &ioC68, nil, &t140, ks, &eqAxy)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var sgpzU = f("ActiveOperationArn", &ioC68, nil, &t141, ks, &egpzU)
+var sIBzD = f("ClusterType", &i6A2Z, &m6A2Z, &t142, ke, &eIBzD)
+var srOyO = f("ClusterArn", &ioC68, nil, &t86, ks, &erOyO)
+var sautD = f("ClusterName", &ioC68, nil, &t143, ks, &eautD)
+var sJQ3y = f("CreationTime", &iHB7o, nil, &t87, kt, &eJQ3y)
+var sp0TH = f("CurrentVersion", &ioC68, nil, &t144, ks, &ep0TH)
+var sis3t = f("State", &iWbHt, &mWbHt, &t136, ke, &eis3t)
+var sBU9k = f("StateInfo", &iAqAg, &mAqAg, &t145, kT, &eBU9k)
+var sUqao = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eUqao)
+var sLjaW = f("Provisioned", &iBfy3, &mBfy3, &t146, kT, &eLjaW)
+var sAtWt = f("Serverless", &ibaZ0, &mbaZ0, &t147, kT, &eAtWt)
+var sq00j = s(&iq00j, &mq00j, &t148, kT, &eq00j)
+var sWGdW = f("InvalidParameter", &ioC68, nil, &t100, ks, &eWGdW)
+var snu1h = f("Message", &ioC68, nil, &t80, ks, &enu1h)
+var sSNYX = s(&iSNYX, &mSNYX, nil, kT, &eSNYX)
+var sr0dh = f("ActiveOperationArn", &ioC68, nil, &t141, ks, &er0dh)
+var sXJIf = f("BrokerNodeGroupInfo", &ivKyg, &mvKyg, &t149, kT, &eXJIf)
+var sEScI = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &eEScI)
+var sGmaX = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &eGmaX)
+var sySMs = f("ClusterArn", &ioC68, nil, &t86, ks, &eySMs)
+var sHtbC = f("ClusterName", &ioC68, nil, &t143, ks, &eHtbC)
+var s3SOW = f("CreationTime", &iHB7o, nil, &t87, kt, &e3SOW)
+var sSBIi = f("CurrentBrokerSoftwareInfo", &iiPVT, &miPVT, &t118, kT, &eSBIi)
+var sYjiZ = f("CurrentVersion", &ioC68, nil, &t144, ks, &eYjiZ)
+var sgV1B = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &egV1B)
+var snd27 = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &end27)
+var sMeLV = f("OpenMonitoring", &iW4An, &mW4An, &t154, kT, &eMeLV)
+var sYyil = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &eYyil)
+var siuAF = f("NumberOfBrokerNodes", &iJ8LX, nil, &t156, ki, &eiuAF)
+var sRtnT = f("State", &iWbHt, &mWbHt, &t136, ke, &eRtnT)
+var scZFw = f("StateInfo", &iAqAg, &mAqAg, &t145, kT, &ecZFw)
+var sWbOH = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eWbOH)
+var sEqBd = f("ZookeeperConnectString", &ioC68, nil, &t157, ks, &eEqBd)
+var soXqH = f("ZookeeperConnectStringTls", &ioC68, nil, &t158, ks, &eoXqH)
+var sjqpM = f("StorageMode", &iizaj, &mizaj, &t159, ke, &ejqpM)
+var sbfTR = f("CustomerActionStatus", &iJH2M, &mJH2M, &t160, ke, &ebfTR)
+var syDmA = s(&iyDmA, &myDmA, nil, kT, &eyDmA)
+var s0qlI = f("BrokerTypeUpgradeInfo", &iohF6, &mohF6, &t161, kT, &e0qlI)
+var sB0vQ = f("ClientRequestId", &ioC68, nil, &t162, ks, &eB0vQ)
+var sC2LR = f("ClusterArn", &ioC68, nil, &t86, ks, &eC2LR)
+var slXPZ = f("CreationTime", &iHB7o, nil, &t87, kt, &elXPZ)
+var sE3J9 = f("EndTime", &iHB7o, nil, &t163, kt, &eE3J9)
+var s0wrJ = f("ErrorInfo", &iRlQU, &mRlQU, &t164, kT, &e0wrJ)
+var s2HD8 = f("OperationArn", &ioC68, nil, &t165, ks, &e2HD8)
+var sLrjL = f("OperationState", &ioC68, nil, &t166, ks, &eLrjL)
+var syMPz = f("OperationSteps", &ibMgW, &mbMgW, &t167, kL, &eyMPz)
+var s1aFP = f("OperationType", &ioC68, nil, &t168, ks, &e1aFP)
+var s7ttn = f("SourceClusterInfo", &iIJml, &mIJml, &t169, kT, &e7ttn)
+var sxE2u = f("TargetClusterInfo", &iIJml, &mIJml, &t170, kT, &exE2u)
+var sgaeM = f("VpcConnectionInfo", &inH9G, &mnH9G, &t171, kT, &egaeM)
+var sOG9A = s(&iOG9A, &mOG9A, nil, kT, &eOG9A)
+var sYJqh = f("StepInfo", &ignaU, &mgnaU, &t172, kT, &eYJqh)
+var skx3P = f("StepName", &ioC68, nil, &t173, ks, &ekx3P)
+var sgnaU = s(&ignaU, &mgnaU, nil, kT, &egnaU)
+var s643h = f("StepStatus", &ioC68, nil, &t174, ks, &e643h)
+var s5SUL = s(&i5SUL, &m5SUL, nil, kT, &e5SUL)
+var st33N = f("ClusterArn", &ioC68, nil, &t86, ks, &et33N)
+var s9wb9 = f("ClusterType", &i6A2Z, &m6A2Z, &t142, ke, &e9wb9)
+var sHdxS = f("StartTime", &iHB7o, nil, &t175, kt, &eHdxS)
+var sLERG = f("EndTime", &iHB7o, nil, &t163, kt, &eLERG)
+var sfa2f = f("ErrorInfo", &iRlQU, &mRlQU, &t164, kT, &efa2f)
+var sp2st = f("OperationArn", &ioC68, nil, &t165, ks, &ep2st)
+var s5g6X = f("OperationState", &ioC68, nil, &t166, ks, &e5g6X)
+var sYqkz = f("OperationType", &ioC68, nil, &t168, ks, &eYqkz)
+var sNyKW = f("Provisioned", &iRECv, &mRECv, &t146, kT, &eNyKW)
+var sFGV5 = f("Serverless", &ileMd, &mleMd, &t147, kT, &eFGV5)
+var sRECv = s(&iRECv, &mRECv, nil, kT, &eRECv)
+var sEqWL = f("BrokerTypeUpgradeInfo", &iohF6, &mohF6, &t161, kT, &eEqWL)
+var spsTP = f("OperationSteps", &ibMgW, &mbMgW, &t167, kL, &epsTP)
+var slhSq = f("SourceClusterInfo", &iIJml, &mIJml, &t169, kT, &elhSq)
+var sqTMG = f("TargetClusterInfo", &iIJml, &mIJml, &t170, kT, &eqTMG)
+var sr028 = f("VpcConnectionInfo", &inH9G, &mnH9G, &t171, kT, &er028)
+var sleMd = s(&ileMd, &mleMd, nil, kT, &eleMd)
+var suYwy = f("SourceClusterInfo", &ibt8K, &mbt8K, &t169, kT, &euYwy)
+var sV9FV = f("TargetClusterInfo", &ibt8K, &mbt8K, &t170, kT, &eV9FV)
+var skBuq = f("VpcConnectionInfo", &iWIqZ, &mWIqZ, &t171, kT, &ekBuq)
+var smXss = s(&imXss, &mmXss, nil, kT, &emXss)
+var sRQkT = f("ClusterArn", &ioC68, nil, &t86, ks, &eRQkT)
+var sSe44 = f("ClusterType", &i6A2Z, &m6A2Z, &t142, ke, &eSe44)
+var s8utc = f("StartTime", &iHB7o, nil, &t175, kt, &e8utc)
+var sHpXq = f("EndTime", &iHB7o, nil, &t163, kt, &eHpXq)
+var sGPwo = f("OperationArn", &ioC68, nil, &t165, ks, &eGPwo)
+var s0ElU = f("OperationState", &ioC68, nil, &t166, ks, &e0ElU)
+var sDVOb = f("OperationType", &ioC68, nil, &t168, ks, &eDVOb)
+var sWbHt = s(&iWbHt, &mWbHt, nil, ke, &eWbHt)
+var sOtzD = f("ACTIVE", &pUnit, nil, nil, kT, &eOtzD)
+var seI8H = f("CREATING", &pUnit, nil, nil, kT, &eeI8H)
+var sHfQ0 = f("DELETING", &pUnit, nil, nil, kT, &eHfQ0)
+var sp3jq = f("FAILED", &pUnit, nil, nil, kT, &ep3jq)
+var sVTNt = f("HEALING", &pUnit, nil, nil, kT, &eVTNt)
+var sEw4Q = f("MAINTENANCE", &pUnit, nil, nil, kT, &eEw4Q)
+var s3bza = f("REBOOTING_BROKER", &pUnit, nil, nil, kT, &e3bza)
+var sgA7O = f("UPDATING", &pUnit, nil, nil, kT, &egA7O)
+var s6A2Z = s(&i6A2Z, &m6A2Z, nil, ke, &e6A2Z)
+var skKGN = f("PROVISIONED", &pUnit, nil, nil, kT, &ekKGN)
+var sBtRt = f("SERVERLESS", &pUnit, nil, nil, kT, &eBtRt)
+var sIDl2 = s(&iIDl2, &mIDl2, nil, kT, &eIDl2)
+var sVOVI = f("SourceVersion", &ioC68, nil, &t176, ks, &eVOVI)
+var smXEB = f("TargetVersions", &iBfkx, &mBfkx, &t177, kL, &emXEB)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var sScZF = f("Arn", &ioC68, nil, &t178, ks, &eScZF)
+var ssGbf = f("CreationTime", &iHB7o, nil, &t87, kt, &esGbf)
+var s7F2F = f("Description", &ioC68, nil, &t179, ks, &e7F2F)
+var sugv5 = f("KafkaVersions", &iBfkx, &mBfkx, &t180, kL, &eugv5)
+var s9AzM = f("LatestRevision", &i7J7t, &m7J7t, &t181, kT, &e9AzM)
+var sGp8V = f("Name", &ioC68, nil, &t182, ks, &eGp8V)
+var sdJcv = f("State", &i1MQZ, &m1MQZ, &t136, ke, &edJcv)
+var scUJm = s(&icUJm, &mcUJm, nil, kT, &ecUJm)
+var sLAUv = f("Arn", &ioC68, nil, &t178, ks, &eLAUv)
+var sratT = f("Revision", &iAjWc, nil, &t183, kl, &eratT)
+var s7J7t = s(&i7J7t, &m7J7t, nil, kT, &e7J7t)
+var sexEd = f("CreationTime", &iHB7o, nil, &t87, kt, &eexEd)
+var s1Sye = f("Description", &ioC68, nil, &t179, ks, &e1Sye)
+var s3yWV = f("Revision", &iAjWc, nil, &t183, kl, &e3yWV)
+var s1MQZ = s(&i1MQZ, &m1MQZ, nil, ke, &e1MQZ)
+var sdQOv = f("ACTIVE", &pUnit, nil, nil, kT, &edQOv)
+var s5lMc = f("DELETING", &pUnit, nil, nil, kT, &e5lMc)
+var slZ0V = f("DELETE_FAILED", &pUnit, nil, nil, kT, &elZ0V)
+var srXRE = s(&irXRE, &mrXRE, &t148, kT, &erXRE)
+var sA3X4 = f("InvalidParameter", &ioC68, nil, &t100, ks, &eA3X4)
+var sNc7w = f("Message", &ioC68, nil, &t80, ks, &eNc7w)
+var sMe8D = s(&iMe8D, &mMe8D, nil, kT, &eMe8D)
+var skBD6 = f("PublicAccess", &irQNk, &mrQNk, &t184, kT, &ekBD6)
+var sHnO5 = f("VpcConnectivity", &ixWo6, &mxWo6, &t185, kT, &eHnO5)
+var sBcCV = f("NetworkType", &iK960, &mK960, &t186, ke, &eBcCV)
+var sbrEl = s(&ibrEl, &mbrEl, nil, ke, &ebrEl)
+var shHeN = f("LEGACY", &pUnit, nil, nil, kT, &ehHeN)
+var sKJup = f("ENHANCED", &pUnit, nil, nil, kT, &eKJup)
+var sOhBG = s(&iOhBG, &mOhBG, nil, kT, &eOhBG)
+var sNw3U = f("ConsumerGroupsToExclude", &iQn6R, &mQn6R, &t187, kL, &eNw3U)
+var sQMwk = f("ConsumerGroupsToReplicate", &iQn6R, &mQn6R, &t188, kL, &eQMwk)
+var sPEgm = f("DetectAndCopyNewConsumerGroups", &izBjx, nil, &t189, kz, &ePEgm)
+var s8Ftt = f("SynchroniseConsumerGroupOffsets", &izBjx, nil, &t190, kz, &e8Ftt)
+var svlOX = f("ConsumerGroupOffsetSyncMode", &ibrEl, &mbrEl, &t191, ke, &evlOX)
+var s5Jwe = s(&i5Jwe, &m5Jwe, nil, kT, &e5Jwe)
+var s3YYi = f("ConsumerGroupsToExclude", &iQn6R, &mQn6R, &t187, kL, &e3YYi)
+var sifKC = f("ConsumerGroupsToReplicate", &iQn6R, &mQn6R, &t188, kL, &eifKC)
+var s3ZZr = f("DetectAndCopyNewConsumerGroups", &izBjx, nil, &t189, kz, &e3ZZr)
+var sZgge = f("SynchroniseConsumerGroupOffsets", &izBjx, nil, &t190, kz, &eZgge)
+var sXMhM = s(&iXMhM, &mXMhM, &t148, kT, &eXMhM)
+var svdgx = f("InvalidParameter", &ioC68, nil, &t100, ks, &evdgx)
+var srNgg = f("Message", &ioC68, nil, &t80, ks, &erNgg)
+var sFrSG = s(&iFrSG, &mFrSG, nil, kT, &eFrSG)
+var s0TbO = f("Endpoints", &iBfkx, &mBfkx, &t119, kL, &e0TbO)
+var sJH2M = s(&iJH2M, &mJH2M, nil, ke, &eJH2M)
+var sOEbA = f("CRITICAL_ACTION_REQUIRED", &pUnit, nil, nil, kT, &eOEbA)
+var sMNgl = f("ACTION_RECOMMENDED", &pUnit, nil, nil, kT, &eMNgl)
+var svzi0 = f("NONE", &pUnit, nil, nil, kT, &evzi0)
+var s0UwY = s(&i0UwY, &m0UwY, nil, kT, &e0UwY)
+var sPIdl = f("BucketArn", &ioC68, nil, &t192, ks, &ePIdl)
+var suTJI = f("ErrorOutputPrefix", &ioC68, nil, &t193, ks, &euTJI)
+var sxbt6 = f("ExpectedBucketOwner", &ioC68, nil, &t194, ks, &exbt6)
+var sZ4NB = s(&iZ4NB, &mZ4NB, nil, kT, &eZ4NB)
+var sEGkN = f("DestinationDatabaseName", &ioC68, nil, &t195, ks, &eEGkN)
+var sVbwD = f("DestinationTableName", &ioC68, nil, &t196, ks, &eVbwD)
+var suRgP = f("PartitionSpec", &iocFX, &mocFX, &t197, kT, &euRgP)
+var sfV83 = s(&ifV83, &mfV83, nil, kT, &efV83)
+var sXGBo = f("ProvisionedThroughput", &iJCB3, &mJCB3, &t104, kT, &eXGBo)
+var sAquB = f("VolumeSize", &ibqsT, nil, &t198, ki, &eAquB)
+var sXj5b = s(&iXj5b, &mXj5b, nil, kT, &eXj5b)
+var sTex6 = f("DataVolumeKMSKeyId", &ioC68, nil, &t199, ks, &eTex6)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var syxzu = f("KmsKeyArn", &ioC68, nil, &t200, ks, &eyxzu)
+var sverD = s(&iverD, &mverD, nil, kT, &everD)
+var sbVUg = f("EncryptionAtRest", &iXj5b, &mXj5b, &t201, kT, &ebVUg)
+var snjBi = f("EncryptionInTransit", &iTGlH, &mTGlH, &t202, kT, &enjBi)
+var sTGlH = s(&iTGlH, &mTGlH, nil, kT, &eTGlH)
+var ssfin = f("ClientBroker", &iultM, &multM, &t203, ke, &esfin)
+var stq2S = f("InCluster", &izBjx, nil, &t204, kz, &etq2S)
+var sEUI5 = s(&iEUI5, &mEUI5, nil, ke, &eEUI5)
+var s80kZ = f("DEFAULT", &pUnit, nil, nil, kT, &e80kZ)
+var sK3m2 = f("PER_BROKER", &pUnit, nil, nil, kT, &eK3m2)
+var svGzc = f("PER_TOPIC_PER_BROKER", &pUnit, nil, nil, kT, &evGzc)
+var srnTq = f("PER_TOPIC_PER_PARTITION", &pUnit, nil, nil, kT, &ernTq)
+var sRlQU = s(&iRlQU, &mRlQU, nil, kT, &eRlQU)
+var sL7oG = f("ErrorCode", &ioC68, nil, &t205, ks, &eL7oG)
+var sr4x6 = f("ErrorString", &ioC68, nil, &t206, ks, &er4x6)
+var s8Pau = s(&i8Pau, &m8Pau, nil, ke, &e8Pau)
+var sX1Fj = f("INFRASTRUCTURE", &pUnit, nil, nil, kT, &eX1Fj)
+var sIA59 = f("BROKER_CONFIGURATION", &pUnit, nil, nil, kT, &eIA59)
+var sOnXM = f("TOPIC_CONFIGURATION", &pUnit, nil, nil, kT, &eOnXM)
+var s5GIH = f("CAPACITY", &pUnit, nil, nil, kT, &e5GIH)
+var sfcoJ = f("HEALTH", &pUnit, nil, nil, kT, &efcoJ)
+var sK3Gd = s(&iK3Gd, &mK3Gd, nil, kT, &eK3Gd)
+var s5bp5 = f("Action", &ioC68, nil, &t207, ks, &e5bp5)
+var sZSIe = f("DocumentationUrl", &iALbg, nil, &t208, ks, &eZSIe)
+var sOPna = s(&iOPna, &mOPna, nil, ke, &eOPna)
+var sFFPd = f("ERROR", &pUnit, nil, nil, kT, &eFFPd)
+var sKSIg = f("WARNING", &pUnit, nil, nil, kT, &eKSIg)
+var sJDT1 = f("INFO", &pUnit, nil, nil, kT, &eJDT1)
+var sYudI = s(&iYudI, &mYudI, nil, kT, &eYudI)
+var skhoV = f("DeliveryStream", &ioC68, nil, &t209, ks, &ekhoV)
+var sui89 = f("Enabled", &izBjx, nil, &t139, kz, &eui89)
+var sjwP3 = s(&ijwP3, &mjwP3, &t210, kT, &ejwP3)
+var sF181 = f("InvalidParameter", &ioC68, nil, &t100, ks, &eF181)
+var soMT2 = f("Message", &ioC68, nil, &t80, ks, &eoMT2)
+var sS6bv = s(&iS6bv, &mS6bv, &t148, kT, &eS6bv)
+var shCPj = f("InvalidParameter", &ioC68, nil, &t100, ks, &ehCPj)
+var sHWDE = f("Message", &ioC68, nil, &t80, ks, &eHWDE)
+var shje8 = s(&ihje8, &mhje8, nil, kT, &ehje8)
+var sRznL = f("Enabled", &izBjx, nil, &t139, kz, &eRznL)
+var shIjk = s(&ihIjk, &mhIjk, nil, ke, &ehIjk)
+var sj71A = f("ZSTD", &pUnit, nil, nil, kT, &ej71A)
+var so1HO = f("SNAPPY", &pUnit, nil, nil, kT, &eo1HO)
+var sVzzF = s(&iVzzF, &mVzzF, nil, kT, &eVzzF)
+var sjsuW = f("AppendOnly", &izBjx, nil, &t211, kz, &ejsuW)
+var s9C9p = f("Catalog", &ivcMz, &mvcMz, &t212, kT, &e9C9p)
+var ssRF2 = f("DataFreshnessInSeconds", &iJ8LX, nil, &t213, ki, &esRF2)
+var su4lN = f("DeadLetterQueueS3", &i0UwY, &m0UwY, &t214, kT, &eu4lN)
+var s28ZM = f("DestinationTableList", &iJuUw, &mJuUw, &t215, kL, &e28ZM)
+var shcFH = f("SchemaEvolution", &iPYSA, &mPYSA, &t216, kT, &ehcFH)
+var swheh = f("ServiceExecutionRoleArn", &ioC68, nil, &t217, ks, &ewheh)
+var sxM7V = f("TableCreation", &iSPZD, &mSPZD, &t218, kT, &exM7V)
+var sk3yR = f("CompressionType", &ihIjk, &mhIjk, &t219, ke, &ek3yR)
+var s058Q = s(&i058Q, &m058Q, nil, kT, &e058Q)
+var stiPY = f("DataFreshnessInSeconds", &iJ8LX, nil, &t213, ki, &etiPY)
+var sZcOk = s(&iZcOk, &mZcOk, &t220, kT, &eZcOk)
+var siVj9 = f("InvalidParameter", &ioC68, nil, &t100, ks, &eiVj9)
+var sBb3j = f("Message", &ioC68, nil, &t80, ks, &eBb3j)
+var sbYFf = s(&ibYFf, &mbYFf, nil, kT, &ebYFf)
+var s67Zq = f("EnabledInBroker", &izBjx, nil, &t221, kz, &e67Zq)
+var s77ZY = s(&i77ZY, &m77ZY, nil, kT, &e77ZY)
+var sVxVb = f("EnabledInBroker", &izBjx, nil, &t221, kz, &eVxVb)
+var sWLrS = s(&iWLrS, &mWLrS, nil, ke, &eWLrS)
+var sR1AJ = f("RS256", &pUnit, nil, nil, kT, &eR1AJ)
+var sb4g5 = f("ES384", &pUnit, nil, nil, kT, &eb4g5)
+var s8TNE = s(&i8TNE, &m8TNE, nil, kT, &e8TNE)
+var sbOaZ = f("AmazonMskCluster", &iVWmh, &mVWmh, &t222, kT, &ebOaZ)
+var soqbp = f("ApacheKafkaCluster", &iKDai, &mKDai, &t223, kT, &eoqbp)
+var sTQLT = f("VpcConfig", &iQv4f, &mQv4f, &t224, kT, &eTQLT)
+var sgccN = f("ClientAuthentication", &iXK9Y, &mXK9Y, &t151, kT, &egccN)
+var sM3pw = f("EncryptionInTransit", &iwEA5, &mwEA5, &t202, kT, &eM3pw)
+var sXK9Y = s(&iXK9Y, &mXK9Y, nil, kT, &eXK9Y)
+var sxsqe = f("SaslScram", &iBAwa, &mBAwa, &t225, kT, &exsqe)
+var s3ltw = f("MTLS", &icR0f, &mcR0f, &t226, kT, &e3ltw)
+var sOQZR = f("SaslOAuthBearer", &ixRBV, &mxRBV, &t227, kT, &eOQZR)
+var sQv4f = s(&iQv4f, &mQv4f, nil, kT, &eQv4f)
+var snFNg = f("SecurityGroupIds", &iBfkx, &mBfkx, &t228, kL, &enFNg)
+var sotYe = f("SubnetIds", &iBfkx, &mBfkx, &t229, kL, &eotYe)
+var spmut = s(&ipmut, &mpmut, nil, kT, &epmut)
+var sPTtK = f("AmazonMskCluster", &iVWmh, &mVWmh, &t222, kT, &ePTtK)
+var spuDs = f("ApacheKafkaCluster", &iKDai, &mKDai, &t223, kT, &epuDs)
+var svmUO = f("KafkaClusterAlias", &ioC68, nil, &t230, ks, &evmUO)
+var sTotB = f("VpcConfig", &iQv4f, &mQv4f, &t224, kT, &eTotB)
+var sWxH0 = f("ClientAuthentication", &iXK9Y, &mXK9Y, &t151, kT, &eWxH0)
+var sEemy = f("EncryptionInTransit", &iwEA5, &mwEA5, &t202, kT, &eEemy)
+var swEA5 = s(&iwEA5, &mwEA5, nil, kT, &ewEA5)
+var sBbkj = f("EncryptionType", &iqvCl, &mqvCl, &t231, ke, &eBbkj)
+var syAjb = f("RootCaCertificate", &ioC68, nil, &t232, ks, &eyAjb)
+var sqvCl = s(&iqvCl, &mqvCl, nil, ke, &eqvCl)
+var sfhFt = f("TLS", &pUnit, nil, nil, kT, &efhFt)
+var scR0f = s(&icR0f, &mcR0f, nil, kT, &ecR0f)
+var soPJb = f("SecretArn", &ioC68, nil, &t233, ks, &eoPJb)
+var sTVLs = s(&iTVLs, &mTVLs, nil, kT, &eTVLs)
+var sSuuV = f("TokenRequestSecretArn", &ioC68, nil, &t234, ks, &eSuuV)
+var sFhB3 = s(&iFhB3, &mFhB3, nil, kT, &eFhB3)
+var sXzVT = f("Audience", &ioC68, nil, &t235, ks, &eXzVT)
+var ssvpw = f("SigningAlgorithm", &iWLrS, &mWLrS, &t236, ke, &esvpw)
+var sYXaA = f("TokenRequestSecretArn", &ioC68, nil, &t234, ks, &eYXaA)
+var sRNFY = s(&iRNFY, &mRNFY, nil, kT, &eRNFY)
+var seKVd = f("Audience", &ioC68, nil, &t235, ks, &eeKVd)
+var s8KsI = f("SigningAlgorithm", &iWLrS, &mWLrS, &t236, ke, &e8KsI)
+var s5uga = f("TokenRequestSecretArn", &ioC68, nil, &t234, ks, &e5uga)
+var sxRBV = s(&ixRBV, &mxRBV, nil, kT, &exRBV)
+var slbEG = f("TokenEndpointUrl", &ioC68, nil, &t237, ks, &elbEG)
+var sn4LK = f("ClientCredentials", &iTVLs, &mTVLs, &t238, kT, &en4LK)
+var sUHNB = f("IamJwtBearer", &iRNFY, &mRNFY, &t239, kT, &eUHNB)
+var s6HRj = f("ClientCredentialsAssertion", &iFhB3, &mFhB3, &t240, kT, &e6HRj)
+var s2cCC = f("TokenEndpointAuthenticationMethod", &iFxur, &mFxur, &t241, ke, &e2cCC)
+var sKoZQ = f("Scope", &ioC68, nil, &t242, ks, &eKoZQ)
+var snEid = f("TokenEndpointTlsCertificateArn", &ioC68, nil, &t243, ks, &enEid)
+var sBAwa = s(&iBAwa, &mBAwa, nil, kT, &eBAwa)
+var s6ONA = f("Mechanism", &ibc1L, &mbc1L, &t244, ke, &e6ONA)
+var sP0Q6 = f("SecretArn", &ioC68, nil, &t233, ks, &eP0Q6)
+var sbc1L = s(&ibc1L, &mbc1L, nil, ke, &ebc1L)
+var sHU25 = f("SHA256", &pUnit, nil, nil, kT, &eHU25)
+var sfVdq = f("SHA512", &pUnit, nil, nil, kT, &efVdq)
+var sqZuI = s(&iqZuI, &mqZuI, nil, kT, &eqZuI)
+var skUa1 = f("AmazonMskCluster", &iVWmh, &mVWmh, &t222, kT, &ekUa1)
+var sP4UW = f("ApacheKafkaCluster", &iKDai, &mKDai, &t223, kT, &eP4UW)
+var sO4lp = f("KafkaClusterAlias", &ioC68, nil, &t230, ks, &eO4lp)
+var skL4Z = s(&ikL4Z, &mkL4Z, &t99, kT, &ekL4Z)
+var svEb5 = f("InvalidParameter", &ioC68, nil, &t100, ks, &evEb5)
+var sUgFf = f("Message", &ioC68, nil, &t80, ks, &eUgFf)
+var s97qC = s(&i97qC, &m97qC, &t148, kT, &e97qC)
+var snQiy = f("InvalidParameter", &ioC68, nil, &t100, ks, &enQiy)
+var scb6P = f("Message", &ioC68, nil, &t80, ks, &ecb6P)
+var sfiEt = s(&ifiEt, &mfiEt, nil, kT, &efiEt)
+var sIkvc = f("Version", &ioC68, nil, &t245, ks, &eIkvc)
+var s7mRR = f("Status", &iATYB, &mATYB, &t88, ke, &e7mRR)
+var sATYB = s(&iATYB, &mATYB, nil, ke, &eATYB)
+var s0i60 = f("ACTIVE", &pUnit, nil, nil, kT, &e0i60)
+var sMfvZ = f("DEPRECATED", &pUnit, nil, nil, kT, &eMfvZ)
+var sA4vS = s(&iA4vS, &mA4vS, nil, kT, &eA4vS)
+var sC0sB = f("ReplicatorLogDelivery", &irXyi, &mrXyi, &t246, kT, &eC0sB)
+var sHVpF = s(&iHVpF, &mHVpF, nil, kT, &eHVpF)
+var sN20m = f("AuthorizerLogs", &igORo, &mgORo, &t247, kT, &eN20m)
+var sgkyt = f("BrokerLogs", &iPFjj, &mPFjj, &t248, kT, &egkyt)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sIJml = s(&iIJml, &mIJml, nil, kT, &eIJml)
+var sI3yp = f("BrokerEBSVolumeInfo", &ibRZW, &mbRZW, &t249, kL, &eI3yp)
+var smTTW = f("ConfigurationInfo", &icUJm, &mcUJm, &t250, kT, &emTTW)
+var s6vmO = f("NumberOfBrokerNodes", &iJ8LX, nil, &t156, ki, &e6vmO)
+var sDwox = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &eDwox)
+var sjzNW = f("OpenMonitoring", &iW4An, &mW4An, &t154, kT, &ejzNW)
+var sKej0 = f("ZookeeperAccess", &ir9De, &mr9De, &t251, kT, &eKej0)
+var sAqqq = f("KafkaVersion", &ioC68, nil, &t122, ks, &eAqqq)
+var s3LNm = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &e3LNm)
+var s7oZT = f("InstanceType", &ioC68, nil, &t108, ks, &e7oZT)
+var sdmdj = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &edmdj)
+var sjfBr = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &ejfBr)
+var sEwgJ = f("ConnectivityInfo", &iMe8D, &mMe8D, &t111, kT, &eEwgJ)
+var sVEU5 = f("StorageMode", &iizaj, &mizaj, &t159, ke, &eVEU5)
+var s6Uwz = f("BrokerCountUpdateInfo", &ivpta, &mvpta, &t252, kT, &e6Uwz)
+var sigDq = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &eigDq)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sOQsZ = f("DUAL", &pUnit, nil, nil, kT, &eOQsZ)
+var sQqWW = s(&iQqWW, &mQqWW, nil, kT, &eQqWW)
+var sYXjS = f("EnabledInBroker", &izBjx, nil, &t221, kz, &eYXjS)
+var spnHu = s(&ipnHu, &mpnHu, nil, kT, &epnHu)
+var sbQJA = f("EnabledInBroker", &izBjx, nil, &t221, kz, &ebQJA)
+var sHIOU = s(&iHIOU, &mHIOU, nil, kT, &eHIOU)
+var scxZJ = f("AddedToClusterTime", &ioC68, nil, &t253, ks, &ecxZJ)
+var sAjPb = f("BrokerNodeInfo", &i4xkY, &m4xkY, &t254, kT, &eAjPb)
+var sfl4P = f("ControllerNodeInfo", &iFrSG, &mFrSG, &t255, kT, &efl4P)
+var sjG88 = f("InstanceType", &ioC68, nil, &t108, ks, &ejG88)
+var soeB9 = f("NodeARN", &ioC68, nil, &t256, ks, &eoeB9)
+var shSDQ = f("NodeType", &iDWgb, &mDWgb, &t257, ke, &ehSDQ)
+var sgFNd = f("ZookeeperNodeInfo", &iywEU, &mywEU, &t258, kT, &egFNd)
+var sDWgb = s(&iDWgb, &mDWgb, nil, ke, &eDWgb)
+var sYbqN = f("BROKER", &pUnit, nil, nil, kT, &eYbqN)
+var sw00d = s(&iw00d, &mw00d, &t148, kT, &ew00d)
+var suSYm = f("InvalidParameter", &ioC68, nil, &t100, ks, &euSYm)
+var sMYP9 = f("Message", &ioC68, nil, &t80, ks, &eMYP9)
+var soXX2 = s(&ioXX2, &moXX2, &t259, kT, &eoXX2)
+var sqJFS = f("InvalidParameter", &ioC68, nil, &t100, ks, &eqJFS)
+var sXmQ2 = f("Message", &ioC68, nil, &t80, ks, &eXmQ2)
+var sW4An = s(&iW4An, &mW4An, nil, kT, &eW4An)
+var s4P8V = f("Prometheus", &iaglZ, &maglZ, &t260, kT, &e4P8V)
+var sVhUP = s(&iVhUP, &mVhUP, nil, kT, &eVhUP)
+var svNMR = f("Prometheus", &iMJiM, &mMJiM, &t260, kT, &evNMR)
+var sX8VT = s(&iX8VT, &mX8VT, nil, kT, &eX8VT)
+var sJKGW = f("SourceName", &ioC68, nil, &t261, ks, &eJKGW)
+var socFX = s(&iocFX, &mocFX, nil, kT, &eocFX)
+var stWX1 = f("PartitionStrategy", &iAlPJ, &mAlPJ, &t262, ke, &etWX1)
+var sFvA6 = f("SourceList", &iBWyJ, &mBWyJ, &t263, kL, &eFvA6)
+var sAlPJ = s(&iAlPJ, &mAlPJ, nil, ke, &eAlPJ)
+var sQlu6 = f("TIME_HOUR", &pUnit, nil, nil, kT, &eQlu6)
+var saglZ = s(&iaglZ, &maglZ, nil, kT, &eaglZ)
+var sfTvy = f("JmxExporter", &ibYFf, &mbYFf, &t264, kT, &efTvy)
+var s217T = f("NodeExporter", &iQqWW, &mQqWW, &t265, kT, &e217T)
+var sMJiM = s(&iMJiM, &mMJiM, nil, kT, &eMJiM)
+var sW79c = f("JmxExporter", &i77ZY, &m77ZY, &t264, kT, &eW79c)
+var s5SUb = f("NodeExporter", &ipnHu, &mpnHu, &t265, kT, &e5SUb)
+var sBfy3 = s(&iBfy3, &mBfy3, nil, kT, &eBfy3)
+var snt9i = f("BrokerNodeGroupInfo", &ivKyg, &mvKyg, &t149, kT, &ent9i)
+var swiJ7 = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &ewiJ7)
+var sw2Rj = f("CurrentBrokerSoftwareInfo", &iiPVT, &miPVT, &t118, kT, &ew2Rj)
+var sayGS = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &eayGS)
+var st9R3 = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &et9R3)
+var st0Mc = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &et0Mc)
+var sbTNX = f("OpenMonitoring", &iVhUP, &mVhUP, &t154, kT, &ebTNX)
+var soLgD = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &eoLgD)
+var sKsS1 = f("NumberOfBrokerNodes", &iQXmS, nil, &t156, ki, &eKsS1)
+var satRj = f("ZookeeperConnectString", &ioC68, nil, &t157, ks, &eatRj)
+var ssWNs = f("ZookeeperConnectStringTls", &ioC68, nil, &t158, ks, &esWNs)
+var s2GH4 = f("StorageMode", &iizaj, &mizaj, &t159, ke, &e2GH4)
+var swyKe = f("CustomerActionStatus", &iJH2M, &mJH2M, &t160, ke, &ewyKe)
+var sCh2G = s(&iCh2G, &mCh2G, nil, kT, &eCh2G)
+var sNLBR = f("BrokerNodeGroupInfo", &ivKyg, &mvKyg, &t149, kT, &eNLBR)
+var sYNsR = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &eYNsR)
+var stZHj = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &etZHj)
+var sXu5i = f("ConfigurationInfo", &icUJm, &mcUJm, &t250, kT, &eXu5i)
+var sc4H8 = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &ec4H8)
+var ss9rY = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &es9rY)
+var sCysF = f("OpenMonitoring", &iVhUP, &mVhUP, &t154, kT, &eCysF)
+var s3wkT = f("KafkaVersion", &iPQhA, nil, &t122, ks, &e3wkT)
+var stoxO = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &etoxO)
+var sIrVJ = f("NumberOfBrokerNodes", &iQXmS, nil, &t156, ki, &eIrVJ)
+var sflNU = f("StorageMode", &iizaj, &mizaj, &t159, ke, &eflNU)
+var sJCB3 = s(&iJCB3, &mJCB3, nil, kT, &eJCB3)
+var siZhJ = f("Enabled", &izBjx, nil, &t139, kz, &eiZhJ)
+var sFNwA = f("VolumeThroughput", &iJ8LX, nil, &t266, ki, &eFNwA)
+var srQNk = s(&irQNk, &mrQNk, nil, kT, &erQNk)
+var snZtn = f("Type", &ioC68, nil, &t267, ks, &enZtn)
+var scOrj = s(&icOrj, &mcOrj, &t148, kT, &ecOrj)
+var sUjFq = f("InvalidParameter", &ioC68, nil, &t100, ks, &eUjFq)
+var sLfyv = f("Message", &ioC68, nil, &t80, ks, &eLfyv)
+var sFJFu = s(&iFJFu, &mFJFu, nil, kT, &eFJFu)
+var sGpD3 = f("Status", &iUJpH, &mUJpH, &t88, ke, &eGpD3)
+var sUJpH = s(&iUJpH, &mUJpH, nil, ke, &eUJpH)
+var sDgJF = f("PAUSED", &pUnit, nil, nil, kT, &eDgJF)
+var scobp = f("ACTIVE", &pUnit, nil, nil, kT, &ecobp)
+var s44sM = s(&i44sM, &m44sM, nil, kT, &e44sM)
+var sxdoo = f("ValueConverter", &i4v1R, &m4v1R, &t268, ke, &exdoo)
+var sCCcA = s(&iCCcA, &mCCcA, nil, kT, &eCCcA)
+var sHtxd = f("GsrArn", &ioC68, nil, &t269, ks, &eHtxd)
+var s20zC = s(&i20zC, &m20zC, nil, kT, &e20zC)
+var sdwM9 = f("ConsumerGroupReplication", &iOhBG, &mOhBG, &t270, kT, &edwM9)
+var sMZ65 = f("SourceKafkaClusterArn", &ioC68, nil, &t271, ks, &eMZ65)
+var sbKh7 = f("SourceKafkaClusterId", &ioC68, nil, &t272, ks, &ebKh7)
+var s0ZbF = f("TargetCompressionType", &itwkq, &mtwkq, &t273, ke, &e0ZbF)
+var s0p1s = f("TargetKafkaClusterArn", &ioC68, nil, &t274, ks, &e0p1s)
+var schz6 = f("TargetKafkaClusterId", &ioC68, nil, &t275, ks, &echz6)
+var sqQAL = f("TopicReplication", &iXpc7, &mXpc7, &t276, kT, &eqQAL)
+var suwch = s(&iuwch, &muwch, nil, kT, &euwch)
+var sV7lB = f("ConsumerGroupReplication", &iOhBG, &mOhBG, &t270, kT, &eV7lB)
+var spHXx = f("SourceKafkaClusterAlias", &ioC68, nil, &t277, ks, &epHXx)
+var s1ckx = f("TargetCompressionType", &itwkq, &mtwkq, &t273, ke, &e1ckx)
+var s5Xjd = f("TargetKafkaClusterAlias", &ioC68, nil, &t278, ks, &e5Xjd)
+var sLXTE = f("TopicReplication", &iXpc7, &mXpc7, &t276, kT, &eLXTE)
+var sT7NV = s(&iT7NV, &mT7NV, nil, kT, &eT7NV)
+var sLeiU = f("SourceKafkaClusterAlias", &ioC68, nil, &t277, ks, &eLeiU)
+var sHgVH = f("TargetKafkaClusterAlias", &ioC68, nil, &t278, ks, &eHgVH)
+var sPNCI = s(&iPNCI, &mPNCI, nil, kT, &ePNCI)
+var sTC87 = f("Type", &iN0w0, &mN0w0, &t267, ke, &eTC87)
+var sN0w0 = s(&iN0w0, &mN0w0, nil, ke, &eN0w0)
+var svsHS = f("LATEST", &pUnit, nil, nil, kT, &evsHS)
+var stFeF = f("EARLIEST", &pUnit, nil, nil, kT, &etFeF)
+var s8nUw = s(&i8nUw, &m8nUw, nil, kT, &e8nUw)
+var sXPN3 = f("Code", &ioC68, nil, &t131, ks, &eXPN3)
+var smKgg = f("Message", &ioC68, nil, &t80, ks, &emKgg)
+var s47La = s(&i47La, &m47La, nil, kT, &e47La)
+var sHFrD = f("Type", &igfuj, &mgfuj, &t267, ke, &eHFrD)
+var sgfuj = s(&igfuj, &mgfuj, nil, ke, &egfuj)
+var scYHS = f("PREFIXED_WITH_SOURCE_CLUSTER_ALIAS", &pUnit, nil, nil, kT, &ecYHS)
+var s8fY9 = f("IDENTICAL", &pUnit, nil, nil, kT, &e8fY9)
+var s3Jbg = s(&i3Jbg, &m3Jbg, nil, kT, &e3Jbg)
+var sQQYI = f("Enabled", &izBjx, nil, &t139, kz, &eQQYI)
+var skYit = f("LogGroup", &ioC68, nil, &t140, ks, &ekYit)
+var sn0i3 = s(&in0i3, &mn0i3, nil, kT, &en0i3)
+var sARHG = f("Enabled", &izBjx, nil, &t139, kz, &eARHG)
+var sagr4 = f("DeliveryStream", &ioC68, nil, &t209, ks, &eagr4)
+var srXyi = s(&irXyi, &mrXyi, nil, kT, &erXyi)
+var s8L1L = f("CloudWatchLogs", &i3Jbg, &m3Jbg, &t96, kT, &e8L1L)
+var swfMq = f("Firehose", &in0i3, &mn0i3, &t97, kT, &ewfMq)
+var sNXl1 = f("S3", &io86d, &mo86d, &t98, kT, &eNXl1)
+var so86d = s(&io86d, &mo86d, nil, kT, &eo86d)
+var sZk9B = f("Enabled", &izBjx, nil, &t139, kz, &eZk9B)
+var s9X2h = f("Bucket", &ioC68, nil, &t279, ks, &e9X2h)
+var sczx2 = f("Prefix", &ioC68, nil, &t280, ks, &eczx2)
+var soWCu = s(&ioWCu, &moWCu, nil, ke, &eoWCu)
+var smkcr = f("RUNNING", &pUnit, nil, nil, kT, &emkcr)
+var spwjx = f("CREATING", &pUnit, nil, nil, kT, &epwjx)
+var sLYUy = f("UPDATING", &pUnit, nil, nil, kT, &eLYUy)
+var snmOI = f("DELETING", &pUnit, nil, nil, kT, &enmOI)
+var sW6Jq = f("FAILED", &pUnit, nil, nil, kT, &eW6Jq)
+var snJeZ = s(&inJeZ, &mnJeZ, nil, kT, &enJeZ)
+var sj8Bn = f("CreationTime", &iHB7o, nil, &t87, kt, &ej8Bn)
+var s32sF = f("CurrentVersion", &ioC68, nil, &t144, ks, &e32sF)
+var snIpp = f("IsReplicatorReference", &izBjx, nil, &t281, kz, &enIpp)
+var s0fs0 = f("KafkaClustersSummary", &i4nsq, &m4nsq, &t282, kL, &e0fs0)
+var sdcLP = f("ReplicationInfoSummaryList", &iEe7g, &mEe7g, &t283, kL, &edcLP)
+var sHyAS = f("ReplicatorArn", &ioC68, nil, &t284, ks, &eHyAS)
+var s6K2R = f("ReplicatorName", &ioC68, nil, &t285, ks, &e6K2R)
+var sp8GZ = f("ReplicatorResourceArn", &ioC68, nil, &t286, ks, &ep8GZ)
+var sXZNJ = f("ReplicatorState", &ioWCu, &moWCu, &t287, ke, &eXZNJ)
+var sXr8w = s(&iXr8w, &mXr8w, nil, kT, &eXr8w)
+var s3VCC = f("Bucket", &ioC68, nil, &t279, ks, &e3VCC)
+var sHjOd = f("Enabled", &izBjx, nil, &t139, kz, &eHjOd)
+var sMuQO = f("Prefix", &ioC68, nil, &t280, ks, &eMuQO)
+var s0LoM = s(&i0LoM, &m0LoM, nil, ke, &e0LoM)
+var sqyTj = f("NONE", &pUnit, nil, nil, kT, &eqyTj)
+var sHD93 = f("GZIP", &pUnit, nil, nil, kT, &eHD93)
+var sgeEf = f("ZSTD", &pUnit, nil, nil, kT, &egeEf)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var swMOk = f("DataFreshnessInSeconds", &iJ8LX, nil, &t213, ki, &ewMOk)
+var sTRrH = f("DeadLetterQueueS3", &i0UwY, &m0UwY, &t214, kT, &eTRrH)
+var sBHYM = f("ServiceExecutionRoleArn", &ioC68, nil, &t217, ks, &eBHYM)
+var sWCTJ = f("Storage", &iyXct, &myXct, &t288, kT, &eWCTJ)
+var syGbw = s(&iyGbw, &myGbw, nil, kT, &eyGbw)
+var sQRBp = f("DataFreshnessInSeconds", &iJ8LX, nil, &t213, ki, &eQRBp)
+var syXct = s(&iyXct, &myXct, nil, kT, &eyXct)
+var sEOd6 = f("BucketArn", &ioC68, nil, &t192, ks, &eEOd6)
+var s8kOT = f("CompressionType", &i0LoM, &m0LoM, &t219, ke, &e8kOT)
+var sO06q = f("OutputPrefix", &ioC68, nil, &t289, ks, &eO06q)
+var sMjdY = f("OutputKeyTemplate", &ioC68, nil, &t290, ks, &eMjdY)
+var scqi8 = f("StorageClass", &iTe93, &mTe93, &t291, ke, &ecqi8)
+var sNBTL = f("ExpectedBucketOwner", &ioC68, nil, &t194, ks, &eNBTL)
+var sTe93 = s(&iTe93, &mTe93, nil, ke, &eTe93)
+var sqFjG = f("STANDARD", &pUnit, nil, nil, kT, &eqFjG)
+var sqABz = f("INTELLIGENT_TIERING", &pUnit, nil, nil, kT, &eqABz)
+var sMZMy = f("GLACIER_IR", &pUnit, nil, nil, kT, &eMZMy)
+var sn1ra = s(&in1ra, &mn1ra, nil, kT, &en1ra)
+var s5oLc = f("Scram", &iJ9Ne, &mJ9Ne, &t292, kT, &e5oLc)
+var srTFI = f("Iam", &ihje8, &mhje8, &t293, kT, &erTFI)
+var sPYSA = s(&iPYSA, &mPYSA, nil, kT, &ePYSA)
+var s0R3t = f("EnableSchemaEvolution", &izBjx, nil, &t294, kz, &e0R3t)
+var sJ9Ne = s(&iJ9Ne, &mJ9Ne, nil, kT, &eJ9Ne)
+var sWoYg = f("Enabled", &izBjx, nil, &t139, kz, &eWoYg)
+var sbaZ0 = s(&ibaZ0, &mbaZ0, nil, kT, &ebaZ0)
+var sFdVE = f("VpcConfigs", &ijLsU, &mjLsU, &t295, kL, &eFdVE)
+var sQWuD = f("ClientAuthentication", &i3iZy, &m3iZy, &t151, kT, &eQWuD)
+var sEwCO = f("ConnectivityInfo", &ibt8K, &mbt8K, &t111, kT, &eEwCO)
+var s3iZy = s(&i3iZy, &m3iZy, nil, kT, &e3iZy)
+var sc5wM = f("Sasl", &i6nTS, &m6nTS, &t132, kT, &ec5wM)
+var sbt8K = s(&ibt8K, &mbt8K, nil, kT, &ebt8K)
+var swayk = f("NetworkType", &iK960, &mK960, &t186, ke, &ewayk)
+var sgEJF = s(&igEJF, &mgEJF, nil, kT, &egEJF)
+var sjY3E = f("VpcConfigs", &ijLsU, &mjLsU, &t295, kL, &ejY3E)
+var sMrgR = f("ClientAuthentication", &i3iZy, &m3iZy, &t151, kT, &eMrgR)
+var s6nTS = s(&i6nTS, &m6nTS, nil, kT, &e6nTS)
+var sH6EV = f("Iam", &ihje8, &mhje8, &t293, kT, &eH6EV)
+var sywKk = s(&iywKk, &mywKk, &t296, kT, &eywKk)
+var staL9 = f("InvalidParameter", &ioC68, nil, &t100, ks, &etaL9)
+var sdz7I = f("Message", &ioC68, nil, &t80, ks, &edz7I)
+var sAqAg = s(&iAqAg, &mAqAg, nil, kT, &eAqAg)
+var sAecY = f("Code", &ioC68, nil, &t131, ks, &eAecY)
+var sD7Bk = f("Message", &ioC68, nil, &t80, ks, &eD7Bk)
+var sb3ye = s(&ib3ye, &mb3ye, nil, kT, &eb3ye)
+var soPEb = f("EbsStorageInfo", &ifV83, &mfV83, &t297, kT, &eoPEb)
+var sizaj = s(&iizaj, &mizaj, nil, ke, &eizaj)
+var s8oIs = f("LOCAL", &pUnit, nil, nil, kT, &e8oIs)
+var sMrxn = f("TIERED", &pUnit, nil, nil, kT, &eMrxn)
+var sSPZD = s(&iSPZD, &mSPZD, nil, kT, &eSPZD)
+var s376N = f("EnableTableCreation", &izBjx, nil, &t298, kz, &e376N)
+var stwkq = s(&itwkq, &mtwkq, nil, ke, &etwkq)
+var sh4Qr = f("NONE", &pUnit, nil, nil, kT, &eh4Qr)
+var sgsLv = f("GZIP", &pUnit, nil, nil, kT, &egsLv)
+var s8dnY = f("SNAPPY", &pUnit, nil, nil, kT, &e8dnY)
+var sA2Yo = f("LZ4", &pUnit, nil, nil, kT, &eA2Yo)
+var s8iwu = f("ZSTD", &pUnit, nil, nil, kT, &e8iwu)
+var sfNt0 = s(&ifNt0, &mfNt0, nil, kT, &efNt0)
+var selV2 = f("CertificateAuthorityArnList", &iBfkx, &mBfkx, &t299, kL, &eelV2)
+var sSNy2 = f("Enabled", &izBjx, nil, &t139, kz, &eSNy2)
+var sFxur = s(&iFxur, &mFxur, nil, ke, &eFxur)
+var srbMU = f("POST", &pUnit, nil, nil, kT, &erbMU)
+var sLp4Z = f("BASIC", &pUnit, nil, nil, kT, &eLp4Z)
+var s6jPc = f("NONE", &pUnit, nil, nil, kT, &e6jPc)
+var srBxz = s(&irBxz, &mrBxz, &t300, kT, &erBxz)
+var sgnM3 = f("InvalidParameter", &ioC68, nil, &t100, ks, &egnM3)
+var suCcj = f("Message", &ioC68, nil, &t80, ks, &euCcj)
+var s4fPW = s(&i4fPW, &m4fPW, nil, kT, &e4fPW)
+var s3ps2 = f("RecordConverter", &i44sM, &m44sM, &t301, kT, &e3ps2)
+var sUEL8 = f("RecordSchema", &iCCcA, &mCCcA, &t302, kT, &eUEL8)
+var sh59I = f("TopicArn", &ioC68, nil, &t303, ks, &eh59I)
+var sdTo2 = s(&idTo2, &mdTo2, &t148, kT, &edTo2)
+var s5Uns = f("InvalidParameter", &ioC68, nil, &t100, ks, &e5Uns)
+var sVBZF = f("Message", &ioC68, nil, &t80, ks, &eVBZF)
+var s3UXT = s(&i3UXT, &m3UXT, nil, kT, &e3UXT)
+var so3p1 = f("TopicArn", &ioC68, nil, &t303, ks, &eo3p1)
+var soD6s = f("TopicName", &ioC68, nil, &t304, ks, &eoD6s)
+var sx7wg = f("ReplicationFactor", &iJ8LX, nil, &t305, ki, &ex7wg)
+var sI42k = f("PartitionCount", &iJ8LX, nil, &t306, ki, &eI42k)
+var svGJt = f("OutOfSyncReplicaCount", &iJ8LX, nil, &t307, ki, &evGJt)
+var sARhW = f("ReplicaIds", &iizqA, &mizqA, &t308, kL, &eARhW)
+var suB23 = s(&iuB23, &muB23, nil, kT, &euB23)
+var s61rX = f("Partition", &iJ8LX, nil, &t309, ki, &e61rX)
+var scQuy = f("Leader", &iJ8LX, nil, &t310, ki, &ecQuy)
+var s4dvx = f("Replicas", &iizqA, &mizqA, &t311, kL, &e4dvx)
+var sx2Po = f("Isr", &iizqA, &mizqA, &t312, kL, &ex2Po)
+var s5Lph = s(&i5Lph, &m5Lph, nil, ke, &e5Lph)
+var sYVVz = f("AUTO", &pUnit, nil, nil, kT, &eYVVz)
+var sboZ7 = f("MANUAL", &pUnit, nil, nil, kT, &eboZ7)
+var sDHRV = s(&iDHRV, &mDHRV, nil, kT, &eDHRV)
+var sPUQY = f("CompletedTopics", &iJ8LX, nil, &t313, ki, &ePUQY)
+var sDm6w = f("CreationTime", &iHB7o, nil, &t87, kt, &eDm6w)
+var sko9j = f("Status", &i2ai7, &m2ai7, &t88, ke, &eko9j)
+var sKxb7 = f("TargetInstanceType", &ioC68, nil, &t90, ks, &eKxb7)
+var sNpAf = f("TopicReassignmentOperationArn", &iALbg, nil, &t124, ks, &eNpAf)
+var s4Xt3 = f("TotalTopics", &iJ8LX, nil, &t314, ki, &e4Xt3)
+var s3g3T = s(&i3g3T, &m3g3T, nil, ke, &e3g3T)
+var sYkWR = f("AUTO", &pUnit, nil, nil, kT, &eYkWR)
+var sv6nY = f("MANUAL", &pUnit, nil, nil, kT, &ev6nY)
+var s2ai7 = s(&i2ai7, &m2ai7, nil, ke, &e2ai7)
+var sdeYy = f("PENDING", &pUnit, nil, nil, kT, &edeYy)
+var sR8yC = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eR8yC)
+var smN9D = f("STOPPING", &pUnit, nil, nil, kT, &emN9D)
+var sMxz9 = f("COMPLETE", &pUnit, nil, nil, kT, &eMxz9)
+var srWpv = f("FAILED", &pUnit, nil, nil, kT, &erWpv)
+var sCZSY = f("STOPPED", &pUnit, nil, nil, kT, &eCZSY)
+var sXpc7 = s(&iXpc7, &mXpc7, nil, kT, &eXpc7)
+var s08XV = f("CopyAccessControlListsForTopics", &izBjx, nil, &t315, kz, &e08XV)
+var sYm4R = f("CopyTopicConfigurations", &izBjx, nil, &t316, kz, &eYm4R)
+var sR8C2 = f("DetectAndCopyNewTopics", &izBjx, nil, &t317, kz, &eR8C2)
+var sfAi0 = f("StartingPosition", &iPNCI, &mPNCI, &t318, kT, &efAi0)
+var sxPeg = f("TopicNameConfiguration", &i47La, &m47La, &t319, kT, &exPeg)
+var sbWoP = f("TopicsToExclude", &iZB2b, &mZB2b, &t320, kL, &ebWoP)
+var s4eKI = f("TopicsToReplicate", &iZB2b, &mZB2b, &t321, kL, &e4eKI)
+var s50Cg = s(&i50Cg, &m50Cg, nil, kT, &e50Cg)
+var sUJFn = f("CopyAccessControlListsForTopics", &izBjx, nil, &t315, kz, &eUJFn)
+var sm9Ug = f("CopyTopicConfigurations", &izBjx, nil, &t316, kz, &em9Ug)
+var sVdFU = f("DetectAndCopyNewTopics", &izBjx, nil, &t317, kz, &eVdFU)
+var s2XBY = f("TopicsToExclude", &iZB2b, &mZB2b, &t320, kL, &e2XBY)
+var s7Tmz = f("TopicsToReplicate", &iZB2b, &mZB2b, &t321, kL, &e7Tmz)
+var sZaHw = s(&iZaHw, &mZaHw, nil, ke, &eZaHw)
+var sYrj0 = f("CREATING", &pUnit, nil, nil, kT, &eYrj0)
+var sNwIt = f("UPDATING", &pUnit, nil, nil, kT, &eNwIt)
+var skTTs = f("DELETING", &pUnit, nil, nil, kT, &ekTTs)
+var sE8Iv = f("ACTIVE", &pUnit, nil, nil, kT, &eE8Iv)
+var sfSdd = s(&ifSdd, &mfSdd, nil, kT, &efSdd)
+var squ6H = f("Enabled", &izBjx, nil, &t139, kz, &equ6H)
+var sZNCy = s(&iZNCy, &mZNCy, &t322, kT, &eZNCy)
+var sOMJq = f("InvalidParameter", &ioC68, nil, &t100, ks, &eOMJq)
+var sPGSX = f("Message", &ioC68, nil, &t80, ks, &ePGSX)
+var swxIZ = s(&iwxIZ, &mwxIZ, &t259, kT, &ewxIZ)
+var sN9HB = f("InvalidParameter", &ioC68, nil, &t100, ks, &eN9HB)
+var shptI = f("Message", &ioC68, nil, &t80, ks, &ehptI)
+var s5ii7 = s(&i5ii7, &m5ii7, nil, kT, &e5ii7)
+var s8T4B = f("ErrorCode", &ioC68, nil, &t205, ks, &e8T4B)
+var sXV8i = f("ErrorMessage", &ioC68, nil, &t323, ks, &eXV8i)
+var sGt3P = f("SecretArn", &ioC68, nil, &t233, ks, &eGt3P)
+var smjJV = s(&imjJV, &mmjJV, nil, kT, &emjJV)
+var saegs = f("Type", &iHNwl, &mHNwl, &t267, ke, &eaegs)
+var sqR06 = f("PrincipalId", &ioC68, nil, &t324, ks, &eqR06)
+var sHNwl = s(&iHNwl, &mHNwl, nil, ke, &eHNwl)
+var sOi4O = f("AWSACCOUNT", &pUnit, nil, nil, kT, &eOi4O)
+var s8mDv = f("AWSSERVICE", &pUnit, nil, nil, kT, &e8mDv)
+var s4v1R = s(&i4v1R, &m4v1R, nil, ke, &e4v1R)
+var sCveu = f("BYTE_ARRAY", &pUnit, nil, nil, kT, &eCveu)
+var smCj7 = f("JSON", &pUnit, nil, nil, kT, &emCj7)
+var sLwmi = f("JSON_SCHEMA_GSR", &pUnit, nil, nil, kT, &eLwmi)
+var sObFp = f("STRING", &pUnit, nil, nil, kT, &eObFp)
+var sCMDq = s(&iCMDq, &mCMDq, nil, kT, &eCMDq)
+var sSHYH = f("SubnetIds", &iBfkx, &mBfkx, &t229, kL, &eSHYH)
+var sotHN = f("SecurityGroupIds", &iBfkx, &mBfkx, &t228, kL, &eotHN)
+var sWYvz = s(&iWYvz, &mWYvz, nil, kT, &eWYvz)
+var sfFMQ = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &efFMQ)
+var sv0dG = f("TargetClusterArn", &ioC68, nil, &t325, ks, &ev0dG)
+var soJ0W = f("CreationTime", &iHB7o, nil, &t87, kt, &eoJ0W)
+var sSCIY = f("Authentication", &ioC68, nil, &t135, ks, &eSCIY)
+var sgy1g = f("VpcId", &ioC68, nil, &t326, ks, &egy1g)
+var sLDFN = f("State", &iXOEJ, &mXOEJ, &t136, ke, &eLDFN)
+var snH9G = s(&inH9G, &mnH9G, nil, kT, &enH9G)
+var sXFgI = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &eXFgI)
+var sqF7G = f("Owner", &ioC68, nil, &t138, ks, &eqF7G)
+var sDSIe = f("UserIdentity", &imjJV, &mmjJV, &t327, kT, &eDSIe)
+var sBLzX = f("CreationTime", &iHB7o, nil, &t87, kt, &eBLzX)
+var sWIqZ = s(&iWIqZ, &mWIqZ, nil, kT, &eWIqZ)
+var sVJvj = f("CreationTime", &iHB7o, nil, &t87, kt, &eVJvj)
+var sgHKG = f("Owner", &ioC68, nil, &t138, ks, &egHKG)
+var sp7En = f("UserIdentity", &imjJV, &mmjJV, &t327, kT, &ep7En)
+var s4PUR = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &e4PUR)
+var sXOEJ = s(&iXOEJ, &mXOEJ, nil, ke, &eXOEJ)
+var s8wen = f("CREATING", &pUnit, nil, nil, kT, &e8wen)
+var svOM3 = f("AVAILABLE", &pUnit, nil, nil, kT, &evOM3)
+var sJLdu = f("INACTIVE", &pUnit, nil, nil, kT, &eJLdu)
+var s8NYO = f("DEACTIVATING", &pUnit, nil, nil, kT, &e8NYO)
+var sXFUf = f("DELETING", &pUnit, nil, nil, kT, &eXFUf)
+var s9wNl = f("FAILED", &pUnit, nil, nil, kT, &e9wNl)
+var sP9Vr = f("REJECTED", &pUnit, nil, nil, kT, &eP9Vr)
+var sYOiv = f("REJECTING", &pUnit, nil, nil, kT, &eYOiv)
+var sxWo6 = s(&ixWo6, &mxWo6, nil, kT, &exWo6)
+var sJm5O = f("ClientAuthentication", &iWd8H, &mWd8H, &t151, kT, &eJm5O)
+var sWd8H = s(&iWd8H, &mWd8H, nil, kT, &eWd8H)
+var s2vo1 = f("Sasl", &iejOb, &mejOb, &t132, kT, &e2vo1)
+var sarbU = f("Tls", &iS4Kn, &mS4Kn, &t133, kT, &earbU)
+var sBQar = s(&iBQar, &mBQar, nil, kT, &eBQar)
+var sf8Q1 = f("Enabled", &izBjx, nil, &t139, kz, &ef8Q1)
+var sejOb = s(&iejOb, &mejOb, nil, kT, &eejOb)
+var sIIfq = f("Scram", &iB9BN, &mB9BN, &t292, kT, &eIIfq)
+var sOIPw = f("Iam", &iBQar, &mBQar, &t293, kT, &eOIPw)
+var sB9BN = s(&iB9BN, &mB9BN, nil, kT, &eB9BN)
+var soaNb = f("Enabled", &izBjx, nil, &t139, kz, &eoaNb)
+var sS4Kn = s(&iS4Kn, &mS4Kn, nil, kT, &eS4Kn)
+var sA8gF = f("Enabled", &izBjx, nil, &t139, kz, &eA8gF)
+var sr9De = s(&ir9De, &mr9De, nil, kT, &er9De)
+var srpNG = f("Enabled", &izBjx, nil, &t139, kz, &erpNG)
+var sywEU = s(&iywEU, &mywEU, nil, kT, &eywEU)
+var sYf8H = f("AttachedENIId", &ioC68, nil, &t113, ks, &eYf8H)
+var sGnBc = f("ClientVpcIpAddress", &ioC68, nil, &t117, ks, &eGnBc)
+var sunZD = f("Endpoints", &iBfkx, &mBfkx, &t119, kL, &eunZD)
+var sBIZI = f("ZookeeperId", &iup66, nil, &t328, kx, &eBIZI)
+var sABKP = f("ZookeeperVersion", &ioC68, nil, &t329, ks, &eABKP)
+var sG9GZ = s(&iG9GZ, &mG9GZ, nil, kT, &eG9GZ)
+var scYrS = f("ClusterArn", &ioC68, nil, &t330, ks, &ecYrS)
+var s6Yu7 = f("SecretArnList", &iBfkx, &mBfkx, &t331, kL, &e6Yu7)
+var s1IIu = s(&i1IIu, &m1IIu, nil, kT, &e1IIu)
+var sLbw0 = f("ClusterArn", &ioC68, nil, &t86, ks, &eLbw0)
+var sDGBK = f("UnprocessedScramSecrets", &iC8e9, &mC8e9, &t332, kL, &eDGBK)
+var srBEX = s(&irBEX, &mrBEX, nil, kT, &erBEX)
+var sqbdr = f("ClusterArn", &ioC68, nil, &t330, ks, &eqbdr)
+var s8x2g = f("SecretArnList", &iBfkx, &mBfkx, &t331, kL, &e8x2g)
+var sgs7m = s(&igs7m, &mgs7m, nil, kT, &egs7m)
+var sSEuy = f("ClusterArn", &ioC68, nil, &t86, ks, &eSEuy)
+var sZCps = f("UnprocessedScramSecrets", &iC8e9, &mC8e9, &t332, kL, &eZCps)
+var sCeQp = s(&iCeQp, &mCeQp, nil, kT, &eCeQp)
+var s02SF = f("AssessmentParameters", &ijlyO, &mjlyO, &t333, kT, &e02SF)
+var sTgIz = f("AssessmentType", &imWnt, &mmWnt, &t85, ke, &eTgIz)
+var sS5nt = f("ClusterArn", &ioC68, nil, &t330, ks, &eS5nt)
+var szZF6 = f("Tags", &iV5ao, &mV5ao, &t89, kM, &ezZF6)
+var ssPpH = s(&isPpH, &msPpH, nil, kT, &esPpH)
+var sIt3X = f("AssessmentArn", &iALbg, nil, &t84, ks, &eIt3X)
+var sJ0jR = f("AssessmentType", &imWnt, &mmWnt, &t85, ke, &eJ0jR)
+var sG4oa = f("ClusterArn", &iALbg, nil, &t86, ks, &eG4oa)
+var smEem = f("CreationTime", &iHB7o, nil, &t87, kt, &emEem)
+var sLOBZ = f("Status", &iTvkb, &mTvkb, &t88, ke, &eLOBZ)
+var sWkiP = s(&iWkiP, &mWkiP, nil, kT, &eWkiP)
+var soZLS = f("ChannelName", &ioC68, nil, &t128, ks, &eoZLS)
+var sfgiU = f("ClusterArn", &ioC68, nil, &t330, ks, &efgiU)
+var sxIRS = f("EncryptionConfiguration", &iNS4F, &mNS4F, &t334, kT, &exIRS)
+var sNGG6 = f("IcebergDestinationConfiguration", &iVzzF, &mVzzF, &t335, kT, &eNGG6)
+var smBjW = f("S3DestinationConfiguration", &ixPup, &mxPup, &t336, kT, &emBjW)
+var sYduS = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eYduS)
+var sM3f5 = f("TopicConfigurationList", &iGOLp, &mGOLp, &t337, kL, &eM3f5)
+var sX0Sp = f("LoggingInfo", &i6yBC, &m6yBC, &t155, kT, &eX0Sp)
+var sZHE2 = s(&iZHE2, &mZHE2, nil, kT, &eZHE2)
+var sXjvm = f("ChannelArn", &ioC68, nil, &t127, ks, &eXjvm)
+var so9HX = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eo9HX)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var sUJI1 = f("BrokerNodeGroupInfo", &ivKyg, &mvKyg, &t149, kT, &eUJI1)
+var sltTn = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &eltTn)
+var sjwjn = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &ejwjn)
+var sY3bF = f("ClusterName", &iHaNk, nil, &t143, ks, &eY3bF)
+var sfSvp = f("ConfigurationInfo", &icUJm, &mcUJm, &t250, kT, &efSvp)
+var sltLD = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &eltLD)
+var sI2Tm = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &eI2Tm)
+var sd26L = f("OpenMonitoring", &iVhUP, &mVhUP, &t154, kT, &ed26L)
+var seCR4 = f("KafkaVersion", &iPQhA, nil, &t122, ks, &eeCR4)
+var sWz93 = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &eWz93)
+var sdQdg = f("NumberOfBrokerNodes", &iQXmS, nil, &t156, ki, &edQdg)
+var sLyKr = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eLyKr)
+var szPJe = f("StorageMode", &iizaj, &mizaj, &t159, ke, &ezPJe)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var s2f0C = f("ClusterArn", &ioC68, nil, &t86, ks, &e2f0C)
+var sl7JU = f("ClusterName", &ioC68, nil, &t143, ks, &el7JU)
+var steNU = f("State", &iWbHt, &mWbHt, &t136, ke, &eteNU)
+var sL6qV = s(&iL6qV, &mL6qV, nil, kT, &eL6qV)
+var sZ9T9 = f("ClusterName", &iHaNk, nil, &t143, ks, &eZ9T9)
+var sAPH3 = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eAPH3)
+var s3IQt = f("Provisioned", &iCh2G, &mCh2G, &t146, kT, &e3IQt)
+var s01aK = f("Serverless", &igEJF, &mgEJF, &t147, kT, &e01aK)
+var sIBJH = s(&iIBJH, &mIBJH, nil, kT, &eIBJH)
+var sFfId = f("ClusterArn", &ioC68, nil, &t86, ks, &eFfId)
+var sO1V9 = f("ClusterName", &ioC68, nil, &t143, ks, &eO1V9)
+var s73wF = f("State", &iWbHt, &mWbHt, &t136, ke, &e73wF)
+var sBCzO = f("ClusterType", &i6A2Z, &m6A2Z, &t142, ke, &eBCzO)
+var sQNnh = s(&iQNnh, &mQNnh, nil, kT, &eQNnh)
+var sLXHa = f("Description", &ioC68, nil, &t179, ks, &eLXHa)
+var soyhu = f("KafkaVersions", &iBfkx, &mBfkx, &t180, kL, &eoyhu)
+var sdZQV = f("Name", &ioC68, nil, &t182, ks, &edZQV)
+var sNERb = f("ServerProperties", &ioS6O, nil, &t338, kb, &eNERb)
+var sYGcd = s(&iYGcd, &mYGcd, nil, kT, &eYGcd)
+var svXww = f("Arn", &ioC68, nil, &t178, ks, &evXww)
+var sLtKA = f("CreationTime", &iHB7o, nil, &t87, kt, &eLtKA)
+var sWGfg = f("LatestRevision", &i7J7t, &m7J7t, &t181, kT, &eWGfg)
+var sksOl = f("Name", &ioC68, nil, &t182, ks, &eksOl)
+var s9g0P = f("State", &i1MQZ, &m1MQZ, &t136, ke, &e9g0P)
+var sEJEw = s(&iEJEw, &mEJEw, nil, kT, &eEJEw)
+var sz84e = f("Description", &i5lL6, nil, &t179, ks, &ez84e)
+var smXlo = f("KafkaClusters", &ivs0Y, &mvs0Y, &t339, kL, &emXlo)
+var sVJ3G = f("ReplicationInfoList", &ieYjb, &meYjb, &t340, kL, &eVJ3G)
+var saOra = f("ReplicatorName", &i1FZT, nil, &t285, ks, &eaOra)
+var s7yvv = f("ServiceExecutionRoleArn", &ioC68, nil, &t217, ks, &e7yvv)
+var sUgdz = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eUgdz)
+var spQvO = f("LogDelivery", &iA4vS, &mA4vS, &t341, kT, &epQvO)
+var sRlVo = s(&iRlVo, &mRlVo, nil, kT, &eRlVo)
+var s8kiF = f("ReplicatorArn", &ioC68, nil, &t284, ks, &e8kiF)
+var sjiC4 = f("ReplicatorName", &ioC68, nil, &t285, ks, &ejiC4)
+var snwqM = f("ReplicatorState", &ioWCu, &moWCu, &t287, ke, &enwqM)
+var s7uwG = s(&i7uwG, &m7uwG, nil, kT, &e7uwG)
+var sQvS0 = f("ClusterArn", &ioC68, nil, &t330, ks, &eQvS0)
+var sJqLK = f("TopicName", &ioC68, nil, &t304, ks, &eJqLK)
+var smSm5 = f("PartitionCount", &iHGHc, nil, &t306, ki, &emSm5)
+var sGLvd = f("ReplicationFactor", &iHGHc, nil, &t305, ki, &eGLvd)
+var sYjzQ = f("Configs", &ioC68, nil, &t342, ks, &eYjzQ)
+var sNvUK = s(&iNvUK, &mNvUK, nil, kT, &eNvUK)
+var s7u63 = f("TopicArn", &ioC68, nil, &t303, ks, &e7u63)
+var sYvgF = f("TopicName", &ioC68, nil, &t304, ks, &eYvgF)
+var syvTo = f("Status", &iZaHw, &mZaHw, &t88, ke, &eyvTo)
+var skRrV = s(&ikRrV, &mkRrV, nil, kT, &ekRrV)
+var so9VI = f("TargetClusterArn", &ioC68, nil, &t325, ks, &eo9VI)
+var s15CQ = f("Authentication", &ioC68, nil, &t135, ks, &e15CQ)
+var sKv9y = f("VpcId", &ioC68, nil, &t326, ks, &eKv9y)
+var sfX7E = f("ClientSubnets", &iBfkx, &mBfkx, &t107, kL, &efX7E)
+var sDA2b = f("SecurityGroups", &iBfkx, &mBfkx, &t109, kL, &eDA2b)
+var stiWN = f("Tags", &iV5ao, &mV5ao, &t89, kM, &etiWN)
+var seNdV = s(&ieNdV, &meNdV, nil, kT, &eeNdV)
+var sGqCU = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &eGqCU)
+var sFcpZ = f("State", &iXOEJ, &mXOEJ, &t136, ke, &eFcpZ)
+var s9tyT = f("Authentication", &ioC68, nil, &t135, ks, &e9tyT)
+var s1Qe1 = f("VpcId", &ioC68, nil, &t326, ks, &e1Qe1)
+var s9C6G = f("ClientSubnets", &iBfkx, &mBfkx, &t107, kL, &e9C6G)
+var sVICe = f("SecurityGroups", &iBfkx, &mBfkx, &t109, kL, &eVICe)
+var sHSWG = f("CreationTime", &iHB7o, nil, &t87, kt, &eHSWG)
+var s3n60 = f("Tags", &iV5ao, &mV5ao, &t89, kM, &e3n60)
+var stepl = s(&itepl, &mtepl, nil, kT, &etepl)
+var sxGtt = f("AssessmentArn", &ioC68, nil, &t330, ks, &exGtt)
+var s700M = f("ClusterArn", &ioC68, nil, &t330, ks, &e700M)
+var sZBQM = s(&iZBQM, &mZBQM, nil, kT, &eZBQM)
+var snNDJ = f("AssessmentArn", &iALbg, nil, &t84, ks, &enNDJ)
+var sDfXe = f("Status", &iTvkb, &mTvkb, &t88, ke, &eDfXe)
+var sxNKM = s(&ixNKM, &mxNKM, nil, kT, &exNKM)
+var sCrQ2 = f("ChannelArn", &ioC68, nil, &t330, ks, &eCrQ2)
+var sN3CK = f("ClusterArn", &ioC68, nil, &t330, ks, &eN3CK)
+var sMw9j = s(&iMw9j, &mMw9j, nil, kT, &eMw9j)
+var sDcTh = f("ChannelArn", &ioC68, nil, &t127, ks, &eDcTh)
+var sK6kZ = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eK6kZ)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var s9AJc = f("ClusterArn", &ioC68, nil, &t330, ks, &e9AJc)
+var sHbks = f("CurrentVersion", &ioC68, nil, &t343, ks, &eHbks)
+var s7C1S = s(&i7C1S, &m7C1S, nil, kT, &e7C1S)
+var s9syG = f("ClusterArn", &ioC68, nil, &t86, ks, &e9syG)
+var s8RYn = f("State", &iWbHt, &mWbHt, &t136, ke, &e8RYn)
+var sl2Jj = s(&il2Jj, &ml2Jj, nil, kT, &el2Jj)
+var staw7 = f("ClusterArn", &ioC68, nil, &t330, ks, &etaw7)
+var sF0Ev = s(&iF0Ev, nil, nil, kT, &eF0Ev)
+var sAKNi = s(&iAKNi, &mAKNi, nil, kT, &eAKNi)
+var sJ6Fh = f("Arn", &ioC68, nil, &t330, ks, &eJ6Fh)
+var sBIrk = s(&iBIrk, &mBIrk, nil, kT, &eBIrk)
+var skEX2 = f("Arn", &ioC68, nil, &t178, ks, &ekEX2)
+var stQsx = f("State", &i1MQZ, &m1MQZ, &t136, ke, &etQsx)
+var sUSSU = s(&iUSSU, &mUSSU, nil, kT, &eUSSU)
+var siHf0 = f("CurrentVersion", &ioC68, nil, &t343, ks, &eiHf0)
+var sQx95 = f("ReplicatorArn", &ioC68, nil, &t330, ks, &eQx95)
+var skoJl = s(&ikoJl, &mkoJl, nil, kT, &ekoJl)
+var sCJcr = f("ReplicatorArn", &ioC68, nil, &t284, ks, &eCJcr)
+var secwJ = f("ReplicatorState", &ioWCu, &moWCu, &t287, ke, &eecwJ)
+var sXTzi = s(&iXTzi, &mXTzi, nil, kT, &eXTzi)
+var sZh4z = f("ClusterArn", &ioC68, nil, &t330, ks, &eZh4z)
+var sNQMf = f("TopicName", &ioC68, nil, &t330, ks, &eNQMf)
+var sldQK = s(&ildQK, &mldQK, nil, kT, &eldQK)
+var snru4 = f("TopicArn", &ioC68, nil, &t303, ks, &enru4)
+var s3Hjh = f("TopicName", &ioC68, nil, &t304, ks, &e3Hjh)
+var sqUgR = f("Status", &iZaHw, &mZaHw, &t88, ke, &eqUgR)
+var sxN3M = s(&ixN3M, &mxN3M, nil, kT, &exN3M)
+var sSasT = f("Arn", &ioC68, nil, &t330, ks, &eSasT)
+var sWoyZ = s(&iWoyZ, &mWoyZ, nil, kT, &eWoyZ)
+var s4vdd = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &e4vdd)
+var sUZpN = f("State", &iXOEJ, &mXOEJ, &t136, ke, &eUZpN)
+var suFbd = s(&iuFbd, &muFbd, nil, kT, &euFbd)
+var sui6w = f("AssessmentArn", &ioC68, nil, &t330, ks, &eui6w)
+var s2YAK = f("ClusterArn", &ioC68, nil, &t330, ks, &e2YAK)
+var s8xF2 = s(&i8xF2, &m8xF2, nil, kT, &e8xF2)
+var s38f6 = f("AssessmentArn", &iALbg, nil, &t84, ks, &e38f6)
+var sOmgU = f("AssessmentParameters", &ijlyO, &mjlyO, &t333, kT, &eOmgU)
+var sCMUs = f("AssessmentType", &imWnt, &mmWnt, &t85, ke, &eCMUs)
+var sB9d0 = f("ClusterArn", &iALbg, nil, &t86, ks, &eB9d0)
+var sONqL = f("CompletionTime", &iHB7o, nil, &t344, kt, &eONqL)
+var sflv6 = f("CreationTime", &iHB7o, nil, &t87, kt, &eflv6)
+var sgirv = f("Status", &iTvkb, &mTvkb, &t88, ke, &egirv)
+var sSdYA = f("StatusMessage", &ioC68, nil, &t345, ks, &eSdYA)
+var sxMwy = f("Summary", &iDAXC, &mDAXC, &t346, kT, &exMwy)
+var sSVua = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eSVua)
+var s1NeC = s(&i1NeC, &m1NeC, nil, kT, &e1NeC)
+var s9Njo = f("ChannelArn", &ioC68, nil, &t330, ks, &e9Njo)
+var shzRx = f("ClusterArn", &ioC68, nil, &t330, ks, &ehzRx)
+var stGnx = s(&itGnx, &mtGnx, nil, kT, &etGnx)
+var s4w8N = f("ChannelArn", &ioC68, nil, &t127, ks, &e4w8N)
+var sKLK3 = f("ChannelName", &ioC68, nil, &t128, ks, &eKLK3)
+var szPLx = f("EncryptionConfiguration", &iNS4F, &mNS4F, &t334, kT, &ezPLx)
+var soRwA = f("IcebergDestinationConfiguration", &iVzzF, &mVzzF, &t335, kT, &eoRwA)
+var s3EuH = f("S3DestinationConfiguration", &ixPup, &mxPup, &t336, kT, &e3EuH)
+var sZFla = f("Status", &iSsJn, &mSsJn, &t88, ke, &eZFla)
+var sm7yn = f("DestinationType", &iYuqq, &mYuqq, &t129, ke, &em7yn)
+var si4ex = f("CreationTime", &iHB7o, nil, &t87, kt, &ei4ex)
+var s3NO9 = f("TopicConfigurationList", &iGOLp, &mGOLp, &t337, kL, &e3NO9)
+var si4cy = f("LoggingInfo", &i6yBC, &m6yBC, &t155, kT, &ei4cy)
+var sR322 = f("StateInfo", &iMIQV, &mMIQV, &t145, kT, &eR322)
+var sYrqA = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eYrqA)
+var s077H = f("Tags", &iV5ao, &mV5ao, &t89, kM, &e077H)
+var sFTYm = s(&iFTYm, &mFTYm, nil, kT, &eFTYm)
+var sm566 = f("ClusterArn", &ioC68, nil, &t330, ks, &em566)
+var s2UfJ = s(&i2UfJ, &m2UfJ, nil, kT, &e2UfJ)
+var sJ7Yy = f("ClusterOperationArn", &ioC68, nil, &t330, ks, &eJ7Yy)
+var sPFmY = s(&iPFmY, &mPFmY, nil, kT, &ePFmY)
+var setTx = f("ClusterOperationInfo", &iyDmA, &myDmA, &t347, kT, &eetTx)
+var sYZVa = s(&iYZVa, &mYZVa, nil, kT, &eYZVa)
+var sdPmA = f("ClusterOperationArn", &ioC68, nil, &t330, ks, &edPmA)
+var sYJp8 = s(&iYJp8, &mYJp8, nil, kT, &eYJp8)
+var s4F1Z = f("ClusterOperationInfo", &i5SUL, &m5SUL, &t347, kT, &e4F1Z)
+var sDh07 = s(&iDh07, &mDh07, nil, kT, &eDh07)
+var snPps = f("ClusterInfo", &iSNYX, &mSNYX, &t348, kT, &enPps)
+var sS6B4 = s(&iS6B4, &mS6B4, nil, kT, &eS6B4)
+var sw9hY = f("ClusterArn", &ioC68, nil, &t330, ks, &ew9hY)
+var sKfbD = s(&iKfbD, &mKfbD, nil, kT, &eKfbD)
+var sx1mP = f("ClusterInfo", &iHpqn, &mHpqn, &t348, kT, &ex1mP)
+var sXCTk = s(&iXCTk, &mXCTk, nil, kT, &eXCTk)
+var s4Dj7 = f("Arn", &ioC68, nil, &t330, ks, &e4Dj7)
+var sfDtv = s(&ifDtv, &mfDtv, nil, kT, &efDtv)
+var sMRWg = f("Arn", &ioC68, nil, &t178, ks, &eMRWg)
+var sWBMd = f("CreationTime", &iHB7o, nil, &t87, kt, &eWBMd)
+var sIovC = f("Description", &ioC68, nil, &t179, ks, &eIovC)
+var sTLtS = f("KafkaVersions", &iBfkx, &mBfkx, &t180, kL, &eTLtS)
+var sY5Dq = f("LatestRevision", &i7J7t, &m7J7t, &t181, kT, &eY5Dq)
+var sPtCV = f("Name", &ioC68, nil, &t182, ks, &ePtCV)
+var syD5i = f("State", &i1MQZ, &m1MQZ, &t136, ke, &eyD5i)
+var strIi = s(&itrIi, &mtrIi, nil, kT, &etrIi)
+var sJM90 = f("Arn", &ioC68, nil, &t330, ks, &eJM90)
+var s8onb = f("Revision", &iAjWc, nil, &t330, kl, &e8onb)
+var sK5J0 = s(&iK5J0, &mK5J0, nil, kT, &eK5J0)
+var sRWE1 = f("Arn", &ioC68, nil, &t178, ks, &eRWE1)
+var s1rRt = f("CreationTime", &iHB7o, nil, &t87, kt, &e1rRt)
+var saYb1 = f("Description", &ioC68, nil, &t179, ks, &eaYb1)
+var sRhW4 = f("Revision", &iAjWc, nil, &t183, kl, &eRhW4)
+var sIvQ9 = f("ServerProperties", &ioS6O, nil, &t338, kb, &eIvQ9)
+var sgKMC = s(&igKMC, &mgKMC, nil, kT, &egKMC)
+var sYOfC = f("ReplicatorArn", &ioC68, nil, &t330, ks, &eYOfC)
+var syMai = s(&iyMai, &myMai, nil, kT, &eyMai)
+var sWULc = f("CreationTime", &iHB7o, nil, &t87, kt, &eWULc)
+var sOxDd = f("CurrentVersion", &ioC68, nil, &t144, ks, &eOxDd)
+var seKDk = f("IsReplicatorReference", &izBjx, nil, &t281, kz, &eeKDk)
+var so0K2 = f("KafkaClusters", &iloVC, &mloVC, &t339, kL, &eo0K2)
+var slwMH = f("ReplicationInfoList", &iazlQ, &mazlQ, &t340, kL, &elwMH)
+var sQnMB = f("ReplicatorArn", &ioC68, nil, &t284, ks, &eQnMB)
+var s9iL2 = f("ReplicatorDescription", &ioC68, nil, &t349, ks, &e9iL2)
+var swN12 = f("ReplicatorName", &ioC68, nil, &t285, ks, &ewN12)
+var sXuiA = f("ReplicatorResourceArn", &ioC68, nil, &t286, ks, &eXuiA)
+var sZ7pV = f("ReplicatorState", &ioWCu, &moWCu, &t287, ke, &eZ7pV)
+var sC2ia = f("ServiceExecutionRoleArn", &ioC68, nil, &t217, ks, &eC2ia)
+var syYQ2 = f("StateInfo", &i8nUw, &m8nUw, &t145, kT, &eyYQ2)
+var stGdc = f("Tags", &iV5ao, &mV5ao, &t89, kM, &etGdc)
+var skStF = f("LogDelivery", &iA4vS, &mA4vS, &t341, kT, &ekStF)
+var szY4A = s(&izY4A, &mzY4A, nil, kT, &ezY4A)
+var sWbZh = f("ClusterArn", &ioC68, nil, &t330, ks, &eWbZh)
+var soq3G = f("TopicName", &ioC68, nil, &t330, ks, &eoq3G)
+var sKvl9 = s(&iKvl9, &mKvl9, nil, kT, &eKvl9)
+var sC5DE = f("TopicArn", &ioC68, nil, &t303, ks, &eC5DE)
+var sx392 = f("TopicName", &ioC68, nil, &t304, ks, &ex392)
+var sYady = f("ReplicationFactor", &iJ8LX, nil, &t305, ki, &eYady)
+var s2mI6 = f("PartitionCount", &iJ8LX, nil, &t306, ki, &e2mI6)
+var s2nju = f("Configs", &ioC68, nil, &t342, ks, &e2nju)
+var sOIhH = f("Status", &iZaHw, &mZaHw, &t88, ke, &eOIhH)
+var sSXM4 = f("ReplicaIds", &iizqA, &mizqA, &t308, kL, &eSXM4)
+var sRA4o = s(&iRA4o, &mRA4o, nil, kT, &eRA4o)
+var sqDYb = f("ClusterArn", &ioC68, nil, &t330, ks, &eqDYb)
+var sZvhl = f("TopicName", &ioC68, nil, &t330, ks, &eZvhl)
+var sE5hs = f("MaxResults", &iXYwW, nil, &t350, ki, &eE5hs)
+var sqz7G = f("NextToken", &ioC68, nil, &t351, ks, &eqz7G)
+var sxpCQ = s(&ixpCQ, &mxpCQ, nil, kT, &expCQ)
+var sFMJw = f("Partitions", &iF4DX, &mF4DX, &t352, kL, &eFMJw)
+var sQFYx = f("NextToken", &ioC68, nil, &t353, ks, &eQFYx)
+var sDoSe = s(&iDoSe, &mDoSe, nil, kT, &eDoSe)
+var sUvWi = f("ClusterArn", &ioC68, nil, &t330, ks, &eUvWi)
+var sEeKg = f("TopicReassignmentOperationArn", &ioC68, nil, &t330, ks, &eEeKg)
+var sNzBT = s(&iNzBT, &mNzBT, nil, kT, &eNzBT)
+var sARkf = f("ClusterArn", &iALbg, nil, &t86, ks, &eARkf)
+var sKmv6 = f("CompletedTopics", &iJ8LX, nil, &t313, ki, &eKmv6)
+var sRQyN = f("CreationTime", &iHB7o, nil, &t87, kt, &eRQyN)
+var sRG3a = f("ErrorInfo", &iRlQU, &mRlQU, &t164, kT, &eRG3a)
+var soGJP = f("LastUpdateTime", &iHB7o, nil, &t354, kt, &eoGJP)
+var sqZfR = f("MigratedPartitions", &iJ8LX, nil, &t355, ki, &eqZfR)
+var sD9nh = f("Status", &i2ai7, &m2ai7, &t88, ke, &eD9nh)
+var sfFfy = f("TargetInstanceType", &ioC68, nil, &t90, ks, &efFfy)
+var smWGj = f("TopicReassignmentOperationArn", &iALbg, nil, &t124, ks, &emWGj)
+var sRGSV = f("TopicsToExclude", &iBfkx, &mBfkx, &t320, kL, &eRGSV)
+var sFgCr = f("TopicsToInclude", &iBfkx, &mBfkx, &t356, kL, &eFgCr)
+var sBR4l = f("TotalPartitions", &iJ8LX, nil, &t357, ki, &eBR4l)
+var s0Bli = f("TotalTopics", &iJ8LX, nil, &t314, ki, &e0Bli)
+var saYwv = s(&iaYwv, &maYwv, nil, kT, &eaYwv)
+var svtne = f("Arn", &ioC68, nil, &t330, ks, &evtne)
+var sW1yZ = s(&iW1yZ, &mW1yZ, nil, kT, &eW1yZ)
+var sFFl4 = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &eFFl4)
+var smjVl = f("TargetClusterArn", &ioC68, nil, &t325, ks, &emjVl)
+var sPZLp = f("State", &iXOEJ, &mXOEJ, &t136, ke, &ePZLp)
+var smPUn = f("Authentication", &ioC68, nil, &t135, ks, &emPUn)
+var s194m = f("VpcId", &ioC68, nil, &t326, ks, &e194m)
+var shGdG = f("Subnets", &iBfkx, &mBfkx, &t358, kL, &ehGdG)
+var sj7nX = f("SecurityGroups", &iBfkx, &mBfkx, &t109, kL, &ej7nX)
+var sNLuW = f("CreationTime", &iHB7o, nil, &t87, kt, &eNLuW)
+var sPP8k = f("Tags", &iV5ao, &mV5ao, &t89, kM, &ePP8k)
+var sAtiC = s(&iAtiC, &mAtiC, nil, kT, &eAtiC)
+var sOnOb = f("ClusterArn", &ioC68, nil, &t330, ks, &eOnOb)
+var s6VvJ = s(&i6VvJ, &m6VvJ, nil, kT, &e6VvJ)
+var sd0Lc = f("BootstrapBrokerString", &ioC68, nil, &t77, ks, &ed0Lc)
+var s2SF2 = f("BootstrapBrokerStringTls", &ioC68, nil, &t359, ks, &e2SF2)
+var sILXn = f("BootstrapBrokerStringSaslScram", &ioC68, nil, &t360, ks, &eILXn)
+var sEdL0 = f("BootstrapBrokerStringSaslIam", &ioC68, nil, &t361, ks, &eEdL0)
+var sH6os = f("BootstrapBrokerStringPublicTls", &ioC68, nil, &t362, ks, &eH6os)
+var sOfti = f("BootstrapBrokerStringPublicSaslScram", &ioC68, nil, &t363, ks, &eOfti)
+var sYRtO = f("BootstrapBrokerStringPublicSaslIam", &ioC68, nil, &t364, ks, &eYRtO)
+var sYmiv = f("BootstrapBrokerStringVpcConnectivityTls", &ioC68, nil, &t365, ks, &eYmiv)
+var sny0a = f("BootstrapBrokerStringVpcConnectivitySaslScram", &ioC68, nil, &t366, ks, &eny0a)
+var sqxE9 = f("BootstrapBrokerStringVpcConnectivitySaslIam", &ioC68, nil, &t367, ks, &eqxE9)
+var sUctq = f("BootstrapBrokerStringIpv6", &ioC68, nil, &t368, ks, &eUctq)
+var spru0 = f("BootstrapBrokerStringTlsIpv6", &ioC68, nil, &t369, ks, &epru0)
+var sXpj6 = f("BootstrapBrokerStringSaslScramIpv6", &ioC68, nil, &t370, ks, &eXpj6)
+var sCils = f("BootstrapBrokerStringSaslIamIpv6", &ioC68, nil, &t371, ks, &eCils)
+var sPMvH = s(&iPMvH, &mPMvH, nil, kT, &ePMvH)
+var s283Y = f("ClusterArn", &ioC68, nil, &t330, ks, &e283Y)
+var sqm63 = s(&iqm63, &mqm63, nil, kT, &eqm63)
+var sanTD = f("CurrentVersion", &ioC68, nil, &t144, ks, &eanTD)
+var sBHT0 = f("Policy", &ioC68, nil, &t372, ks, &eBHT0)
+var sbWkZ = s(&ibWkZ, &mbWkZ, nil, kT, &ebWkZ)
+var sP6cH = f("ClusterArn", &ioC68, nil, &t373, ks, &eP6cH)
+var sQn9T = s(&iQn9T, &mQn9T, nil, kT, &eQn9T)
+var stlme = f("CompatibleKafkaVersions", &ibt1X, &mbt1X, &t374, kL, &etlme)
+var sg49X = s(&ig49X, &mg49X, nil, kT, &eg49X)
+var sEpVn = f("AssessmentArn", &ioC68, nil, &t330, ks, &eEpVn)
+var smQru = f("Category", &ioC68, nil, &t375, ks, &emQru)
+var st7Tu = f("ClusterArn", &ioC68, nil, &t330, ks, &et7Tu)
+var s7aA5 = f("MaxResults", &ipFFn, nil, &t350, ki, &e7aA5)
+var soGh0 = f("NextToken", &ioC68, nil, &t351, ks, &eoGh0)
+var sGQXK = f("Severity", &ioC68, nil, &t376, ks, &eGQXK)
+var sH7An = s(&iH7An, &mH7An, nil, kT, &eH7An)
+var suQBM = f("Findings", &ioXbA, &moXbA, &t377, kL, &euQBM)
+var sCb2y = f("NextToken", &ioC68, nil, &t353, ks, &eCb2y)
+var sBPjW = s(&iBPjW, &mBPjW, nil, kT, &eBPjW)
+var sokJI = f("AssessmentType", &ioC68, nil, &t378, ks, &eokJI)
+var sOJ6A = f("ClusterArn", &ioC68, nil, &t330, ks, &eOJ6A)
+var s0dOK = f("MaxResults", &iXYwW, nil, &t350, ki, &e0dOK)
+var sVHJu = f("NextToken", &ioC68, nil, &t351, ks, &eVHJu)
+var sntfh = s(&intfh, &mntfh, nil, kT, &entfh)
+var sVuJL = f("Assessments", &iMFMb, &mMFMb, &t379, kL, &eVuJL)
+var saVK0 = f("NextToken", &ioC68, nil, &t353, ks, &eaVK0)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var sKX3X = f("ClusterArn", &ioC68, nil, &t330, ks, &eKX3X)
+var ssb5f = f("MaxResults", &iXYwW, nil, &t350, ki, &esb5f)
+var sbaQs = f("NextToken", &ioC68, nil, &t351, ks, &ebaQs)
+var sLv9n = f("TopicNameFilter", &ioC68, nil, &t380, ks, &eLv9n)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var sBayB = f("Channels", &imI14, &mmI14, &t381, kL, &eBayB)
+var sFW94 = f("NextToken", &ioC68, nil, &t353, ks, &eFW94)
+var skJhU = s(&ikJhU, &mkJhU, nil, kT, &ekJhU)
+var s6Nx3 = f("ClusterArn", &ioC68, nil, &t330, ks, &e6Nx3)
+var seofi = f("MaxResults", &iXYwW, nil, &t350, ki, &eeofi)
+var s9C54 = f("NextToken", &ioC68, nil, &t351, ks, &e9C54)
+var syWEN = s(&iyWEN, &myWEN, nil, kT, &eyWEN)
+var sPUfi = f("ClientVpcConnections", &iNxe3, &mNxe3, &t382, kL, &ePUfi)
+var sF9gI = f("NextToken", &ioC68, nil, &t353, ks, &eF9gI)
+var sVpFW = s(&iVpFW, &mVpFW, nil, kT, &eVpFW)
+var ssRMT = f("ClusterArn", &ioC68, nil, &t330, ks, &esRMT)
+var sVadh = f("MaxResults", &iXYwW, nil, &t350, ki, &eVadh)
+var sUo9u = f("NextToken", &ioC68, nil, &t351, ks, &eUo9u)
+var s8K0Z = s(&i8K0Z, &m8K0Z, nil, kT, &e8K0Z)
+var sqI2X = f("ClusterOperationInfoList", &i4sg2, &m4sg2, &t383, kL, &eqI2X)
+var s5FB1 = f("NextToken", &ioC68, nil, &t353, ks, &e5FB1)
+var sC24M = s(&iC24M, &mC24M, nil, kT, &eC24M)
+var s7fzY = f("ClusterArn", &ioC68, nil, &t330, ks, &e7fzY)
+var sFnFn = f("MaxResults", &iXYwW, nil, &t350, ki, &eFnFn)
+var skaat = f("NextToken", &ioC68, nil, &t351, ks, &ekaat)
+var sWnvO = s(&iWnvO, &mWnvO, nil, kT, &eWnvO)
+var sMp6g = f("ClusterOperationInfoList", &i81GC, &m81GC, &t383, kL, &eMp6g)
+var sP04d = f("NextToken", &ioC68, nil, &t353, ks, &eP04d)
+var sErBI = s(&iErBI, &mErBI, nil, kT, &eErBI)
+var sYXbJ = f("ClusterNameFilter", &ioC68, nil, &t384, ks, &eYXbJ)
+var sz59q = f("MaxResults", &iXYwW, nil, &t350, ki, &ez59q)
+var sBrfw = f("NextToken", &ioC68, nil, &t351, ks, &eBrfw)
+var sjb7S = s(&ijb7S, &mjb7S, nil, kT, &ejb7S)
+var sBZYE = f("ClusterInfoList", &isqPf, &msqPf, &t385, kL, &eBZYE)
+var syE7M = f("NextToken", &ioC68, nil, &t353, ks, &eyE7M)
+var sZyn9 = s(&iZyn9, &mZyn9, nil, kT, &eZyn9)
+var sGya8 = f("ClusterNameFilter", &ioC68, nil, &t384, ks, &eGya8)
+var sVpFu = f("ClusterTypeFilter", &ioC68, nil, &t386, ks, &eVpFu)
+var szmmo = f("MaxResults", &iXYwW, nil, &t350, ki, &ezmmo)
+var sz10M = f("NextToken", &ioC68, nil, &t351, ks, &ez10M)
+var sDlNC = s(&iDlNC, &mDlNC, nil, kT, &eDlNC)
+var sPM1f = f("ClusterInfoList", &iIkC9, &mIkC9, &t385, kL, &ePM1f)
+var sUKvC = f("NextToken", &ioC68, nil, &t353, ks, &eUKvC)
+var sCOXx = s(&iCOXx, &mCOXx, nil, kT, &eCOXx)
+var sIXWP = f("Arn", &ioC68, nil, &t330, ks, &eIXWP)
+var sZbDy = f("MaxResults", &iXYwW, nil, &t350, ki, &eZbDy)
+var sg4po = f("NextToken", &ioC68, nil, &t351, ks, &eg4po)
+var senGq = s(&ienGq, &menGq, nil, kT, &eenGq)
+var skanC = f("NextToken", &ioC68, nil, &t353, ks, &ekanC)
+var sgbUK = f("Revisions", &iZw7a, &mZw7a, &t387, kL, &egbUK)
+var sgWPQ = s(&igWPQ, &mgWPQ, nil, kT, &egWPQ)
+var sKDU9 = f("MaxResults", &iXYwW, nil, &t350, ki, &eKDU9)
+var sZZ61 = f("NextToken", &ioC68, nil, &t351, ks, &eZZ61)
+var swcWY = s(&iwcWY, &mwcWY, nil, kT, &ewcWY)
+var sSPxJ = f("Configurations", &i7z1q, &m7z1q, &t388, kL, &eSPxJ)
+var scWPc = f("NextToken", &ioC68, nil, &t353, ks, &ecWPc)
+var sdiQE = s(&idiQE, &mdiQE, nil, kT, &ediQE)
+var sZHBz = f("MaxResults", &iXYwW, nil, &t350, ki, &eZHBz)
+var sAcpN = f("NextToken", &ioC68, nil, &t351, ks, &eAcpN)
+var s9G8A = s(&i9G8A, &m9G8A, nil, kT, &e9G8A)
+var s6qVY = f("KafkaVersions", &iIRGo, &mIRGo, &t180, kL, &e6qVY)
+var s1uWv = f("NextToken", &ioC68, nil, &t353, ks, &e1uWv)
+var ssoXM = s(&isoXM, &msoXM, nil, kT, &esoXM)
+var smL6s = f("ClusterArn", &ioC68, nil, &t330, ks, &emL6s)
+var s2W57 = f("MaxResults", &iXYwW, nil, &t350, ki, &e2W57)
+var s9yxk = f("NextToken", &ioC68, nil, &t351, ks, &e9yxk)
+var sSYHC = s(&iSYHC, &mSYHC, nil, kT, &eSYHC)
+var snPWm = f("NextToken", &ioC68, nil, &t353, ks, &enPWm)
+var sSe6h = f("NodeInfoList", &ikcu1, &mkcu1, &t389, kL, &eSe6h)
+var sXb0B = s(&iXb0B, &mXb0B, nil, kT, &eXb0B)
+var sPZB6 = f("MaxResults", &iXYwW, nil, &t350, ki, &ePZB6)
+var sbU1k = f("NextToken", &ioC68, nil, &t351, ks, &ebU1k)
+var swlrl = f("ReplicatorNameFilter", &ioC68, nil, &t390, ks, &ewlrl)
+var sGe8r = s(&iGe8r, &mGe8r, nil, kT, &eGe8r)
+var sRswe = f("NextToken", &ioC68, nil, &t353, ks, &eRswe)
+var sZmkc = f("Replicators", &iRZwl, &mRZwl, &t391, kL, &eZmkc)
+var s9vc0 = s(&i9vc0, &m9vc0, nil, kT, &e9vc0)
+var sndLi = f("ClusterArn", &ioC68, nil, &t330, ks, &endLi)
+var srVSK = f("MaxResults", &iXYwW, nil, &t350, ki, &erVSK)
+var sVMK6 = f("NextToken", &ioC68, nil, &t351, ks, &eVMK6)
+var sqeAQ = s(&iqeAQ, &mqeAQ, nil, kT, &eqeAQ)
+var szeEm = f("NextToken", &ioC68, nil, &t353, ks, &ezeEm)
+var sweCx = f("SecretArnList", &iBfkx, &mBfkx, &t331, kL, &eweCx)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ioC68, nil, &t330, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eXaSM)
+var snedJ = s(&inedJ, &mnedJ, nil, kT, &enedJ)
+var sFHZx = f("ClusterArn", &ioC68, nil, &t330, ks, &eFHZx)
+var spzsN = f("MaxResults", &iXYwW, nil, &t350, ki, &epzsN)
+var sg2SY = f("NextToken", &ioC68, nil, &t351, ks, &eg2SY)
+var saR0S = f("StatusFilter", &ioC68, nil, &t392, ks, &eaR0S)
+var sMzXl = s(&iMzXl, &mMzXl, nil, kT, &eMzXl)
+var sTVGT = f("NextToken", &ioC68, nil, &t353, ks, &eTVGT)
+var sC0wt = f("Reassignments", &iPmV8, &mPmV8, &t393, kL, &eC0wt)
+var skNv4 = s(&ikNv4, &mkNv4, nil, kT, &ekNv4)
+var sSgZY = f("ClusterArn", &ioC68, nil, &t330, ks, &eSgZY)
+var sD5cE = f("MaxResults", &iXYwW, nil, &t350, ki, &eD5cE)
+var sFEGm = f("NextToken", &ioC68, nil, &t351, ks, &eFEGm)
+var sgn51 = f("TopicNameFilter", &ioC68, nil, &t380, ks, &egn51)
+var sZu2W = s(&iZu2W, &mZu2W, nil, kT, &eZu2W)
+var sMcJS = f("Topics", &ityKU, &mtyKU, &t394, kL, &eMcJS)
+var syXSc = f("NextToken", &ioC68, nil, &t353, ks, &eyXSc)
+var sqNNX = s(&iqNNX, &mqNNX, nil, kT, &eqNNX)
+var sXbYy = f("MaxResults", &iXYwW, nil, &t350, ki, &eXbYy)
+var skShY = f("NextToken", &ioC68, nil, &t351, ks, &ekShY)
+var skaCR = s(&ikaCR, &mkaCR, nil, kT, &ekaCR)
+var sOkQc = f("VpcConnections", &iV8as, &mV8as, &t395, kL, &eOkQc)
+var sKx9p = f("NextToken", &ioC68, nil, &t353, ks, &eKx9p)
+var skrfa = s(&ikrfa, &mkrfa, nil, kT, &ekrfa)
+var sa81H = f("ClusterArn", &ioC68, nil, &t330, ks, &ea81H)
+var sR03t = f("CurrentVersion", &ioC68, nil, &t144, ks, &eR03t)
+var sFwOq = f("Policy", &ioC68, nil, &t372, ks, &eFwOq)
+var seCED = s(&ieCED, &meCED, nil, kT, &eeCED)
+var s6OBU = f("CurrentVersion", &ioC68, nil, &t144, ks, &e6OBU)
+var s8oSL = s(&i8oSL, &m8oSL, nil, kT, &e8oSL)
+var sqkcm = f("BrokerIds", &iBfkx, &mBfkx, &t396, kL, &eqkcm)
+var sXV0m = f("ClusterArn", &ioC68, nil, &t330, ks, &eXV0m)
+var s0l2p = s(&i0l2p, &m0l2p, nil, kT, &e0l2p)
+var sXnNt = f("ClusterArn", &ioC68, nil, &t86, ks, &eXnNt)
+var sbb4W = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &ebb4W)
+var sMMOv = s(&iMMOv, &mMMOv, nil, kT, &eMMOv)
+var sbHQ5 = f("ClusterArn", &ioC68, nil, &t330, ks, &ebHQ5)
+var sw2HW = f("VpcConnectionArn", &ioC68, nil, &t137, ks, &ew2HW)
+var sFOd9 = s(&iFOd9, nil, nil, kT, &eFOd9)
+var sX2eG = s(&iX2eG, &mX2eG, nil, kT, &eX2eG)
+var sHKxW = f("ClientToken", &iHaNk, nil, &t397, ks, &eHKxW)
+var s1jOE = f("ClusterArn", &ioC68, nil, &t330, ks, &e1jOE)
+var stRee = f("TargetInstanceType", &iQETB, nil, &t90, ks, &etRee)
+var sUYLa = f("TopicsToExclude", &icZ5X, &mcZ5X, &t320, kL, &eUYLa)
+var sil3m = f("TopicsToInclude", &icZ5X, &mcZ5X, &t356, kL, &eil3m)
+var sTdvd = s(&iTdvd, &mTdvd, nil, kT, &eTdvd)
+var sJ8Mm = f("ClusterArn", &iALbg, nil, &t86, ks, &eJ8Mm)
+var soSi6 = f("Status", &i2ai7, &m2ai7, &t88, ke, &eoSi6)
+var s64f9 = f("TopicReassignmentOperationArn", &iALbg, nil, &t124, ks, &e64f9)
+var sZDPj = s(&iZDPj, &mZDPj, nil, kT, &eZDPj)
+var sa4H2 = f("ClusterArn", &ioC68, nil, &t330, ks, &ea4H2)
+var shR25 = f("TopicReassignmentOperationArn", &ioC68, nil, &t330, ks, &ehR25)
+var sIIe2 = s(&iIIe2, &mIIe2, nil, kT, &eIIe2)
+var szzvh = f("Status", &i2ai7, &m2ai7, &t88, ke, &ezzvh)
+var saTWO = f("TopicReassignmentOperationArn", &iALbg, nil, &t124, ks, &eaTWO)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t330, ks, &eRXzc)
+var seLaW = f("Tags", &iV5ao, &mV5ao, &t89, kM, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t330, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iBfkx, &mBfkx, &t398, kL, &eK3Vp)
+var sizki = s(&iizki, &mizki, nil, kT, &eizki)
+var sPKwp = f("ClusterArn", &ioC68, nil, &t330, ks, &ePKwp)
+var sC575 = f("CurrentVersion", &ioC68, nil, &t144, ks, &eC575)
+var sJiPy = f("TargetNumberOfBrokerNodes", &iQXmS, nil, &t399, ki, &eJiPy)
+var srTnM = s(&irTnM, &mrTnM, nil, kT, &erTnM)
+var sumPC = f("ClusterArn", &ioC68, nil, &t86, ks, &eumPC)
+var ssC8b = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &esC8b)
+var s93iq = s(&i93iq, &m93iq, nil, kT, &e93iq)
+var sd2C9 = f("ClusterArn", &ioC68, nil, &t330, ks, &ed2C9)
+var siwVC = f("CurrentVersion", &ioC68, nil, &t144, ks, &eiwVC)
+var sOX76 = f("TargetBrokerEBSVolumeInfo", &ibRZW, &mbRZW, &t400, kL, &eOX76)
+var s0gSE = s(&i0gSE, &m0gSE, nil, kT, &e0gSE)
+var soeRg = f("ClusterArn", &ioC68, nil, &t86, ks, &eoeRg)
+var ssRPu = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &esRPu)
+var smPdd = s(&imPdd, &mmPdd, nil, kT, &emPdd)
+var szIZ6 = f("ClusterArn", &ioC68, nil, &t330, ks, &ezIZ6)
+var sDBqU = f("CurrentVersion", &ioC68, nil, &t144, ks, &eDBqU)
+var sl7mh = f("TargetInstanceType", &ioC68, nil, &t90, ks, &el7mh)
+var s1gBe = f("TopicReassignment", &i5Lph, &m5Lph, &t401, ke, &e1gBe)
+var sAsn2 = s(&iAsn2, &mAsn2, nil, kT, &eAsn2)
+var sUuRV = f("ClusterArn", &ioC68, nil, &t86, ks, &eUuRV)
+var smYWY = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &emYWY)
+var s3XIt = s(&i3XIt, &m3XIt, nil, kT, &e3XIt)
+var sBFnz = f("ChannelArn", &ioC68, nil, &t330, ks, &eBFnz)
+var sRPNc = f("ClusterArn", &ioC68, nil, &t330, ks, &eRPNc)
+var s1Z2v = f("IcebergDestinationUpdate", &i058Q, &m058Q, &t402, kT, &e1Z2v)
+var sb0mz = f("S3DestinationUpdate", &iyGbw, &myGbw, &t403, kT, &eb0mz)
+var s17Dc = s(&i17Dc, &m17Dc, nil, kT, &e17Dc)
+var sitxG = f("ChannelArn", &ioC68, nil, &t127, ks, &eitxG)
+var sZngB = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eZngB)
+var szRI3 = s(&izRI3, &mzRI3, nil, kT, &ezRI3)
+var swRqg = f("ClusterArn", &ioC68, nil, &t330, ks, &ewRqg)
+var sZCIK = f("ConfigurationInfo", &icUJm, &mcUJm, &t250, kT, &eZCIK)
+var sFzCi = f("CurrentVersion", &ioC68, nil, &t144, ks, &eFzCi)
+var s8CzJ = s(&i8CzJ, &m8CzJ, nil, kT, &e8CzJ)
+var sdQdi = f("ClusterArn", &ioC68, nil, &t86, ks, &edQdi)
+var sCLtb = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eCLtb)
+var s4CxB = s(&i4CxB, &m4CxB, nil, kT, &e4CxB)
+var s7piB = f("ClusterArn", &ioC68, nil, &t330, ks, &e7piB)
+var sBsvF = f("ConfigurationInfo", &icUJm, &mcUJm, &t250, kT, &eBsvF)
+var sB27N = f("CurrentVersion", &ioC68, nil, &t144, ks, &eB27N)
+var svwYV = f("TargetKafkaVersion", &ioC68, nil, &t404, ks, &evwYV)
+var seRbx = s(&ieRbx, &meRbx, nil, kT, &eeRbx)
+var s2rS0 = f("ClusterArn", &ioC68, nil, &t86, ks, &e2rS0)
+var s97JL = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &e97JL)
+var siLXw = s(&iiLXw, &miLXw, nil, kT, &eiLXw)
+var sbING = f("Arn", &ioC68, nil, &t330, ks, &ebING)
+var syh5W = f("Description", &ioC68, nil, &t179, ks, &eyh5W)
+var suec3 = f("ServerProperties", &ioS6O, nil, &t338, kb, &euec3)
+var shx1H = s(&ihx1H, &mhx1H, nil, kT, &ehx1H)
+var sayZK = f("Arn", &ioC68, nil, &t178, ks, &eayZK)
+var saPQo = f("LatestRevision", &i7J7t, &m7J7t, &t181, kT, &eaPQo)
+var shEOH = s(&ihEOH, &mhEOH, nil, kT, &ehEOH)
+var sjqeH = f("ClusterArn", &ioC68, nil, &t330, ks, &ejqeH)
+var svL0t = f("ConnectivityInfo", &iMe8D, &mMe8D, &t111, kT, &evL0t)
+var sPiT5 = f("CurrentVersion", &ioC68, nil, &t144, ks, &ePiT5)
+var sWfRC = f("ZookeeperAccess", &ir9De, &mr9De, &t251, kT, &eWfRC)
+var sHfPI = s(&iHfPI, &mHfPI, nil, kT, &eHfPI)
+var so3wD = f("ClusterArn", &ioC68, nil, &t86, ks, &eo3wD)
+var sMMQh = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eMMQh)
+var szJYY = s(&izJYY, &mzJYY, nil, kT, &ezJYY)
+var shwQM = f("ClusterArn", &ioC68, nil, &t330, ks, &ehwQM)
+var sP8v0 = f("CurrentVersion", &ioC68, nil, &t144, ks, &eP8v0)
+var szaxq = f("EnhancedMonitoring", &iEUI5, &mEUI5, &t153, ke, &ezaxq)
+var sNHkQ = f("OpenMonitoring", &iVhUP, &mVhUP, &t154, kT, &eNHkQ)
+var se1Bw = f("LoggingInfo", &iHVpF, &mHVpF, &t155, kT, &ee1Bw)
+var shJ8R = s(&ihJ8R, &mhJ8R, nil, kT, &ehJ8R)
+var sMI71 = f("ClusterArn", &ioC68, nil, &t86, ks, &eMI71)
+var sSTxC = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eSTxC)
+var sTVMa = s(&iTVMa, &mTVMa, nil, kT, &eTVMa)
+var sBcq2 = f("ClusterArn", &ioC68, nil, &t330, ks, &eBcq2)
+var sqH85 = f("CurrentVersion", &ioC68, nil, &t144, ks, &eqH85)
+var sTocJ = f("Rebalancing", &iFJFu, &mFJFu, &t150, kT, &eTocJ)
+var suQRM = s(&iuQRM, &muQRM, nil, kT, &euQRM)
+var sVqgN = f("ClusterArn", &ioC68, nil, &t86, ks, &eVqgN)
+var swdqR = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &ewdqR)
+var sZW8e = s(&iZW8e, &mZW8e, nil, kT, &eZW8e)
+var sR3sb = f("ConsumerGroupReplication", &i5Jwe, &m5Jwe, &t270, kT, &eR3sb)
+var sKiBh = f("CurrentVersion", &ioC68, nil, &t144, ks, &eKiBh)
+var shkcC = f("ReplicatorArn", &ioC68, nil, &t330, ks, &ehkcC)
+var s9WQe = f("SourceKafkaClusterArn", &ioC68, nil, &t271, ks, &e9WQe)
+var sKFwu = f("SourceKafkaClusterId", &ioC68, nil, &t272, ks, &eKFwu)
+var sr4PB = f("TargetKafkaClusterArn", &ioC68, nil, &t274, ks, &er4PB)
+var scpln = f("TargetKafkaClusterId", &ioC68, nil, &t275, ks, &ecpln)
+var ssUtL = f("TopicReplication", &i50Cg, &m50Cg, &t276, kT, &esUtL)
+var sl4gy = f("LogDelivery", &iA4vS, &mA4vS, &t341, kT, &el4gy)
+var sQ55y = s(&iQ55y, &mQ55y, nil, kT, &eQ55y)
+var sJuMd = f("ReplicatorArn", &ioC68, nil, &t284, ks, &eJuMd)
+var sZxyg = f("ReplicatorState", &ioWCu, &moWCu, &t287, ke, &eZxyg)
+var sz4YU = s(&iz4YU, &mz4YU, nil, kT, &ez4YU)
+var sIz96 = f("ClientAuthentication", &iO0qJ, &mO0qJ, &t151, kT, &eIz96)
+var sI5r8 = f("ClusterArn", &ioC68, nil, &t330, ks, &eI5r8)
+var s59wO = f("CurrentVersion", &ioC68, nil, &t144, ks, &e59wO)
+var sRYeu = f("EncryptionInfo", &iverD, &mverD, &t152, kT, &eRYeu)
+var sp3OW = s(&ip3OW, &mp3OW, nil, kT, &ep3OW)
+var spJTB = f("ClusterArn", &ioC68, nil, &t86, ks, &epJTB)
+var sAsF9 = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eAsF9)
+var sWs0C = s(&iWs0C, &mWs0C, nil, kT, &eWs0C)
+var sdRAX = f("ClusterArn", &ioC68, nil, &t330, ks, &edRAX)
+var sH4Db = f("CurrentVersion", &ioC68, nil, &t144, ks, &eH4Db)
+var skOuL = f("ProvisionedThroughput", &iJCB3, &mJCB3, &t104, kT, &ekOuL)
+var sXdVh = f("StorageMode", &iizaj, &mizaj, &t159, ke, &eXdVh)
+var s0iwu = f("VolumeSizeGB", &iJ8LX, nil, &t105, ki, &e0iwu)
+var snvmG = s(&invmG, &mnvmG, nil, kT, &envmG)
+var sojUG = f("ClusterArn", &ioC68, nil, &t86, ks, &eojUG)
+var sJbpU = f("ClusterOperationArn", &ioC68, nil, &t130, ks, &eJbpU)
+var sRaCe = s(&iRaCe, &mRaCe, nil, kT, &eRaCe)
+var sn57n = f("ClusterArn", &ioC68, nil, &t330, ks, &en57n)
+var sH9d5 = f("TopicName", &ioC68, nil, &t330, ks, &eH9d5)
+var sKW2b = f("Configs", &ioC68, nil, &t342, ks, &eKW2b)
+var s9hv9 = f("PartitionCount", &iJ8LX, nil, &t306, ki, &e9hv9)
+var sUbdg = s(&iUbdg, &mUbdg, nil, kT, &eUbdg)
+var s33Qx = f("TopicArn", &ioC68, nil, &t303, ks, &e33Qx)
+var sf2oU = f("TopicName", &ioC68, nil, &t304, ks, &ef2oU)
+var sEvzw = f("Status", &iZaHw, &mZaHw, &t88, ke, &eEvzw)
+
+var BatchAssociateScramSecret = &s4gZ0
+
+var BatchDisassociateScramSecret = &sSqzD
+
+var CreateAssessment = &sIWIy
+
+var CreateChannel = &sl2tk
+
+var CreateCluster = &sy86I
+
+var CreateClusterV2 = &seFhF
+
+var CreateConfiguration = &sMiIY
+
+var CreateReplicator = &sjPyE
+
+var CreateTopic = &s23nv
+
+var CreateVpcConnection = &sahMt
+
+var DeleteAssessment = &sSR1X
+
+var DeleteChannel = &sNjYG
+
+var DeleteCluster = &si9AT
+
+var DeleteClusterPolicy = &sWHrW
+
+var DeleteConfiguration = &sAQwN
+
+var DeleteReplicator = &sCkdR
+
+var DeleteTopic = &sdZxD
+
+var DeleteVpcConnection = &sUwdg
+
+var DescribeAssessment = &sXbsU
+
+var DescribeChannel = &sYTRz
+
+var DescribeCluster = &stCXn
+
+var DescribeClusterOperation = &snZ9W
+
+var DescribeClusterOperationV2 = &sQSNW
+
+var DescribeClusterV2 = &sCyqo
+
+var DescribeConfiguration = &sg2lu
+
+var DescribeConfigurationRevision = &sVWaj
+
+var DescribeReplicator = &sdeU8
+
+var DescribeTopic = &s8FlB
+
+var DescribeTopicPartitions = &seYAi
+
+var DescribeTopicReassignment = &suQR8
+
+var DescribeVpcConnection = &saRq5
+
+var GetBootstrapBrokers = &sidJZ
+
+var GetClusterPolicy = &spog4
+
+var GetCompatibleKafkaVersions = &sPqZa
+
+var ListAssessmentFindings = &sKfmo
+
+var ListAssessments = &st5fd
+
+var ListChannels = &s6PzG
+
+var ListClientVpcConnections = &sRb6a
+
+var ListClusterOperations = &ssJL6
+
+var ListClusterOperationsV2 = &sI2u5
+
+var ListClusters = &sJ7zQ
+
+var ListClustersV2 = &sflx3
+
+var ListConfigurationRevisions = &sp22j
+
+var ListConfigurations = &suclN
+
+var ListKafkaVersions = &sTVWy
+
+var ListNodes = &s45gc
+
+var ListReplicators = &strx5
+
+var ListScramSecrets = &s5Iuw
+
+var ListTagsForResource = &sM9Sf
+
+var ListTopicReassignments = &sIiYr
+
+var ListTopics = &sUabI
+
+var ListVpcConnections = &sY4ko
+
+var PutClusterPolicy = &snsMi
+
+var RebootBroker = &saSAh
+
+var RejectClientVpcConnection = &sJZGj
+
+var StartTopicReassignment = &so0Dt
+
+var StopTopicReassignment = &soI5t
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBrokerCount = &s9qmq
+
+var UpdateBrokerStorage = &swo5K
+
+var UpdateBrokerType = &stRZN
+
+var UpdateChannel = &sY72D
+
+var UpdateClusterConfiguration = &sShBH
+
+var UpdateClusterKafkaVersion = &sxYQP
+
+var UpdateConfiguration = &s0Nju
+
+var UpdateConnectivity = &saLMr
+
+var UpdateMonitoring = &svayu
+
+var UpdateRebalancing = &smAph
+
+var UpdateReplicationInfo = &sah7j
+
+var UpdateSecurity = &s2V7g
+
+var UpdateStorage = &sMdTp
+
+var UpdateTopic = &sLr6B
+
+var _Kafka = &slkUs
+
+var ___blob = &soS6O
+
+var ___boolean = &szBjx
+
+var ___double = &sup66
+
+var ___integer = &sJ8LX
+
+var ___integerMin1 = &sHGHc
+
+var ___integerMin1Max15 = &sQXmS
+
+var ___integerMin1Max16384 = &sbqsT
+
+var ___integerMin1Max500 = &spFFn
+
+var ___listOf__double = &sYbmJ
+var ___listOf__double_member = &sBSTT
+
+var ___listOf__integer = &sizqA
+var ___listOf__integer_member = &s784D
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOf__stringMax249 = &sZB2b
+var ___listOf__stringMax249_member = &sZqF2
+
+var ___listOf__stringMax256 = &sQn6R
+var ___listOf__stringMax256_member = &sPSBy
+
+var ___listOf__stringMin1Max256 = &scZ5X
+var ___listOf__stringMin1Max256_member = &sNrce
+
+var ___listOfAssessmentFinding = &soXbA
+var ___listOfAssessmentFinding_member = &sr7r5
+
+var ___listOfAssessmentInfo = &sMFMb
+var ___listOfAssessmentInfo_member = &siaSX
+
+var ___listOfBrokerEBSVolumeInfo = &sbRZW
+var ___listOfBrokerEBSVolumeInfo_member = &sOKia
+
+var ___listOfChannelInfo = &smI14
+var ___listOfChannelInfo_member = &sZIVR
+
+var ___listOfClientVpcConnection = &sNxe3
+var ___listOfClientVpcConnection_member = &sN7Yo
+
+var ___listOfCluster = &sIkC9
+var ___listOfCluster_member = &syG1L
+
+var ___listOfClusterInfo = &ssqPf
+var ___listOfClusterInfo_member = &s5EPH
+
+var ___listOfClusterOperationInfo = &s4sg2
+var ___listOfClusterOperationInfo_member = &sQcLc
+
+var ___listOfClusterOperationStep = &sbMgW
+var ___listOfClusterOperationStep_member = &sDz6D
+
+var ___listOfClusterOperationV2Summary = &s81GC
+var ___listOfClusterOperationV2Summary_member = &snfjE
+
+var ___listOfCompatibleKafkaVersion = &sbt1X
+var ___listOfCompatibleKafkaVersion_member = &s3byJ
+
+var ___listOfConfiguration = &s7z1q
+var ___listOfConfiguration_member = &swMVf
+
+var ___listOfConfigurationRevision = &sZw7a
+var ___listOfConfigurationRevision_member = &sG6NF
+
+var ___listOfDestinationTable = &sJuUw
+var ___listOfDestinationTable_member = &s8ClS
+
+var ___listOfKafkaCluster = &svs0Y
+var ___listOfKafkaCluster_member = &swanX
+
+var ___listOfKafkaClusterDescription = &sloVC
+var ___listOfKafkaClusterDescription_member = &sSXoq
+
+var ___listOfKafkaClusterSummary = &s4nsq
+var ___listOfKafkaClusterSummary_member = &sWVLc
+
+var ___listOfKafkaVersion = &sIRGo
+var ___listOfKafkaVersion_member = &sG2GS
+
+var ___listOfNodeInfo = &skcu1
+var ___listOfNodeInfo_member = &su16p
+
+var ___listOfPartitionSource = &sBWyJ
+var ___listOfPartitionSource_member = &sMO32
+
+var ___listOfReplicationInfo = &seYjb
+var ___listOfReplicationInfo_member = &sGMfI
+
+var ___listOfReplicationInfoDescription = &sazlQ
+var ___listOfReplicationInfoDescription_member = &sJmnL
+
+var ___listOfReplicationInfoSummary = &sEe7g
+var ___listOfReplicationInfoSummary_member = &sCSlM
+
+var ___listOfReplicatorSummary = &sRZwl
+var ___listOfReplicatorSummary_member = &sS4x1
+
+var ___listOfTopicConfiguration = &sGOLp
+var ___listOfTopicConfiguration_member = &s3OKn
+
+var ___listOfTopicInfo = &styKU
+var ___listOfTopicInfo_member = &sqIrO
+
+var ___listOfTopicPartitionInfo = &sF4DX
+var ___listOfTopicPartitionInfo_member = &sKYdp
+
+var ___listOfTopicReassignmentInfo = &sPmV8
+var ___listOfTopicReassignmentInfo_member = &seLLa
+
+var ___listOfUnprocessedScramSecret = &sC8e9
+var ___listOfUnprocessedScramSecret_member = &sp36A
+
+var ___listOfVpcConfig = &sjLsU
+var ___listOfVpcConfig_member = &suhDQ
+
+var ___listOfVpcConnection = &sV8as
+var ___listOfVpcConnection_member = &s7hu7
+
+var ___long = &sAjWc
+
+var ___mapOf__integer = &skXF1
+var ___mapOf__integer_key = &sRRXS
+var ___mapOf__integer_value = &sCmYy
+
+var ___mapOf__string = &sV5ao
+var ___mapOf__string_key = &sgqVe
+var ___mapOf__string_value = &sbR6w
+
+var ___string = &soC68
+
+var ___stringMax1024 = &s5lL6
+
+var ___stringMax2048 = &sALbg
+
+var ___stringMax249 = &s4Hz2
+
+var ___stringMax256 = &srlnt
+
+var ___stringMin1Max128 = &sPQhA
+
+var ___stringMin1Max128Pattern09AZaZ09AZaZ0 = &s1FZT
+
+var ___stringMin1Max256 = &sQETB
+
+var ___stringMin1Max64 = &sHaNk
+
+var ___stringMin5Max64 = &sAg0Y
+
+var ___timestampIso8601 = &sHB7o
+
+var AmazonMskCluster = &sVWmh
+var AmazonMskCluster_MskClusterArn = &sw450
+
+var ApacheKafkaCluster = &sKDai
+var ApacheKafkaCluster_ApacheKafkaClusterId = &szPsg
+var ApacheKafkaCluster_BootstrapBrokerString = &s1Phv
+
+var AssessmentFinding = &sljsh
+var AssessmentFinding_Category = &sb14j
+var AssessmentFinding_FindingId = &skOtT
+var AssessmentFinding_Message = &saiOm
+var AssessmentFinding_Remediation = &s3bAs
+var AssessmentFinding_Resource = &saJYo
+var AssessmentFinding_Severity = &sZfqy
+
+var AssessmentInfo = &se8GV
+var AssessmentInfo_AssessmentArn = &s7mCU
+var AssessmentInfo_AssessmentType = &sm4Eg
+var AssessmentInfo_ClusterArn = &svNSi
+var AssessmentInfo_CreationTime = &sx0c6
+var AssessmentInfo_Status = &sC8It
+var AssessmentInfo_Tags = &sNZD6
+
+var AssessmentParameters = &sjlyO
+var AssessmentParameters_TargetInstanceType = &sr3pz
+
+var AssessmentStatus = &sTvkb
+var AssessmentStatus_IN_PROGRESS = &sPLuT
+var AssessmentStatus_COMPLETE = &s0yWE
+var AssessmentStatus_FAILED = &sx21O
+var AssessmentStatus_DELETING = &sNtSS
+
+var AssessmentSummary = &sDAXC
+var AssessmentSummary_ByCategory = &s1HG6
+var AssessmentSummary_BySeverity = &s1Md6
+var AssessmentSummary_FindingsCapped = &sRA59
+var AssessmentSummary_HasBlockingFindings = &sAv2K
+var AssessmentSummary_TotalFindings = &s8b0l
+
+var AssessmentType = &smWnt
+var AssessmentType_UPDATE_BROKER_TYPE = &syyBE
+
+var AuthorizerLogs = &sgORo
+var AuthorizerLogs_CloudWatchLogs = &sBpr1
+var AuthorizerLogs_Firehose = &s8J7Y
+var AuthorizerLogs_S3 = &setPL
+
+var BadRequestException = &sfMKj
+var BadRequestException_InvalidParameter = &s1CMQ
+var BadRequestException_Message = &sAEtf
+
+var BrokerAZDistribution = &s20vI
+var BrokerAZDistribution_DEFAULT = &sY638
+
+var BrokerCountUpdateInfo = &svpta
+var BrokerCountUpdateInfo_CreatedBrokerIds = &sK6Xz
+var BrokerCountUpdateInfo_DeletedBrokerIds = &smIYr
+
+var BrokerEBSVolumeInfo = &sxRQ7
+var BrokerEBSVolumeInfo_KafkaBrokerNodeId = &sWqEc
+var BrokerEBSVolumeInfo_ProvisionedThroughput = &sXDc4
+var BrokerEBSVolumeInfo_VolumeSizeGB = &sOeCY
+
+var BrokerLogs = &sPFjj
+var BrokerLogs_CloudWatchLogs = &s726G
+var BrokerLogs_Firehose = &sYZIs
+var BrokerLogs_S3 = &sHq4b
+
+var BrokerNodeGroupInfo = &svKyg
+var BrokerNodeGroupInfo_BrokerAZDistribution = &svRSX
+var BrokerNodeGroupInfo_ClientSubnets = &sAXZt
+var BrokerNodeGroupInfo_InstanceType = &s17hG
+var BrokerNodeGroupInfo_SecurityGroups = &ssXjV
+var BrokerNodeGroupInfo_StorageInfo = &slPVl
+var BrokerNodeGroupInfo_ConnectivityInfo = &shoNX
+var BrokerNodeGroupInfo_ZoneIds = &s78I4
+
+var BrokerNodeInfo = &s4xkY
+var BrokerNodeInfo_AttachedENIId = &shaWh
+var BrokerNodeInfo_BrokerId = &s0tAH
+var BrokerNodeInfo_BrokerNodeType = &svz48
+var BrokerNodeInfo_ClientSubnet = &sPU8N
+var BrokerNodeInfo_ClientVpcIpAddress = &ssPsC
+var BrokerNodeInfo_CurrentBrokerSoftwareInfo = &smlY7
+var BrokerNodeInfo_Endpoints = &sVL2o
+
+var BrokerNodeType = &sKUOL
+var BrokerNodeType_STANDARD = &sC3vX
+var BrokerNodeType_EXPRESS = &s1Vxz
+
+var BrokerSoftwareInfo = &siPVT
+var BrokerSoftwareInfo_ConfigurationArn = &sIMLb
+var BrokerSoftwareInfo_ConfigurationRevision = &s32uD
+var BrokerSoftwareInfo_KafkaVersion = &soZFL
+
+var BrokerTypeUpgradeInfo = &sohF6
+var BrokerTypeUpgradeInfo_TopicReassignmentMode = &sTYCp
+var BrokerTypeUpgradeInfo_TopicReassignmentOperationArn = &szNzk
+
+var Catalog = &svcMz
+var Catalog_CatalogArn = &s8VPy
+var Catalog_WarehouseLocation = &smOQK
+
+var ChannelDestinationType = &sYuqq
+var ChannelDestinationType_ICEBERG = &sBWQ9
+var ChannelDestinationType_S3 = &sQJpW
+
+var ChannelInfo = &sSLqU
+var ChannelInfo_ChannelArn = &sXt58
+var ChannelInfo_ChannelName = &sZm5r
+var ChannelInfo_Status = &s23C1
+var ChannelInfo_CreationTime = &sCdKU
+var ChannelInfo_DestinationType = &s60Ja
+var ChannelInfo_ClusterOperationArn = &s8x2N
+
+var ChannelLoggingInfo = &s6yBC
+var ChannelLoggingInfo_CloudWatchLogs = &sLdQo
+var ChannelLoggingInfo_Firehose = &s679E
+var ChannelLoggingInfo_S3 = &shGG8
+
+var ChannelStateInfo = &sMIQV
+var ChannelStateInfo_Code = &so2aQ
+var ChannelStateInfo_Message = &sifTy
+
+var ChannelStatus = &sSsJn
+var ChannelStatus_CREATING = &s4lJ9
+var ChannelStatus_ACTIVE = &sq6aT
+var ChannelStatus_UPDATING = &sp3T3
+var ChannelStatus_DELETING = &s0y6z
+var ChannelStatus_FAILED = &sxQFb
+var ChannelStatus_SUSPENDING = &snpya
+var ChannelStatus_SUSPENDED = &sE3Kp
+
+var ClientAuthentication = &sO0qJ
+var ClientAuthentication_Sasl = &sskXc
+var ClientAuthentication_Tls = &sn6Z3
+var ClientAuthentication_Unauthenticated = &s4bhX
+
+var ClientBroker = &sultM
+var ClientBroker_TLS = &sjxlU
+var ClientBroker_TLS_PLAINTEXT = &s8fqH
+var ClientBroker_PLAINTEXT = &szAlQ
+
+var ClientVpcConnection = &s6vF6
+var ClientVpcConnection_Authentication = &sYUcS
+var ClientVpcConnection_CreationTime = &sBWKZ
+var ClientVpcConnection_State = &sdzPc
+var ClientVpcConnection_VpcConnectionArn = &sAa4O
+var ClientVpcConnection_Owner = &swZpF
+
+var CloudWatchLogs = &sJKIZ
+var CloudWatchLogs_Enabled = &sQux7
+var CloudWatchLogs_LogGroup = &sqAxy
+
+var Cluster = &sHpqn
+var Cluster_ActiveOperationArn = &sgpzU
+var Cluster_ClusterType = &sIBzD
+var Cluster_ClusterArn = &srOyO
+var Cluster_ClusterName = &sautD
+var Cluster_CreationTime = &sJQ3y
+var Cluster_CurrentVersion = &sp0TH
+var Cluster_State = &sis3t
+var Cluster_StateInfo = &sBU9k
+var Cluster_Tags = &sUqao
+var Cluster_Provisioned = &sLjaW
+var Cluster_Serverless = &sAtWt
+
+var ClusterConnectivityException = &sq00j
+var ClusterConnectivityException_InvalidParameter = &sWGdW
+var ClusterConnectivityException_Message = &snu1h
+
+var ClusterInfo = &sSNYX
+var ClusterInfo_ActiveOperationArn = &sr0dh
+var ClusterInfo_BrokerNodeGroupInfo = &sXJIf
+var ClusterInfo_Rebalancing = &sEScI
+var ClusterInfo_ClientAuthentication = &sGmaX
+var ClusterInfo_ClusterArn = &sySMs
+var ClusterInfo_ClusterName = &sHtbC
+var ClusterInfo_CreationTime = &s3SOW
+var ClusterInfo_CurrentBrokerSoftwareInfo = &sSBIi
+var ClusterInfo_CurrentVersion = &sYjiZ
+var ClusterInfo_EncryptionInfo = &sgV1B
+var ClusterInfo_EnhancedMonitoring = &snd27
+var ClusterInfo_OpenMonitoring = &sMeLV
+var ClusterInfo_LoggingInfo = &sYyil
+var ClusterInfo_NumberOfBrokerNodes = &siuAF
+var ClusterInfo_State = &sRtnT
+var ClusterInfo_StateInfo = &scZFw
+var ClusterInfo_Tags = &sWbOH
+var ClusterInfo_ZookeeperConnectString = &sEqBd
+var ClusterInfo_ZookeeperConnectStringTls = &soXqH
+var ClusterInfo_StorageMode = &sjqpM
+var ClusterInfo_CustomerActionStatus = &sbfTR
+
+var ClusterOperationInfo = &syDmA
+var ClusterOperationInfo_BrokerTypeUpgradeInfo = &s0qlI
+var ClusterOperationInfo_ClientRequestId = &sB0vQ
+var ClusterOperationInfo_ClusterArn = &sC2LR
+var ClusterOperationInfo_CreationTime = &slXPZ
+var ClusterOperationInfo_EndTime = &sE3J9
+var ClusterOperationInfo_ErrorInfo = &s0wrJ
+var ClusterOperationInfo_OperationArn = &s2HD8
+var ClusterOperationInfo_OperationState = &sLrjL
+var ClusterOperationInfo_OperationSteps = &syMPz
+var ClusterOperationInfo_OperationType = &s1aFP
+var ClusterOperationInfo_SourceClusterInfo = &s7ttn
+var ClusterOperationInfo_TargetClusterInfo = &sxE2u
+var ClusterOperationInfo_VpcConnectionInfo = &sgaeM
+
+var ClusterOperationStep = &sOG9A
+var ClusterOperationStep_StepInfo = &sYJqh
+var ClusterOperationStep_StepName = &skx3P
+
+var ClusterOperationStepInfo = &sgnaU
+var ClusterOperationStepInfo_StepStatus = &s643h
+
+var ClusterOperationV2 = &s5SUL
+var ClusterOperationV2_ClusterArn = &st33N
+var ClusterOperationV2_ClusterType = &s9wb9
+var ClusterOperationV2_StartTime = &sHdxS
+var ClusterOperationV2_EndTime = &sLERG
+var ClusterOperationV2_ErrorInfo = &sfa2f
+var ClusterOperationV2_OperationArn = &sp2st
+var ClusterOperationV2_OperationState = &s5g6X
+var ClusterOperationV2_OperationType = &sYqkz
+var ClusterOperationV2_Provisioned = &sNyKW
+var ClusterOperationV2_Serverless = &sFGV5
+
+var ClusterOperationV2Provisioned = &sRECv
+var ClusterOperationV2Provisioned_BrokerTypeUpgradeInfo = &sEqWL
+var ClusterOperationV2Provisioned_OperationSteps = &spsTP
+var ClusterOperationV2Provisioned_SourceClusterInfo = &slhSq
+var ClusterOperationV2Provisioned_TargetClusterInfo = &sqTMG
+var ClusterOperationV2Provisioned_VpcConnectionInfo = &sr028
+
+var ClusterOperationV2Serverless = &sleMd
+var ClusterOperationV2Serverless_SourceClusterInfo = &suYwy
+var ClusterOperationV2Serverless_TargetClusterInfo = &sV9FV
+var ClusterOperationV2Serverless_VpcConnectionInfo = &skBuq
+
+var ClusterOperationV2Summary = &smXss
+var ClusterOperationV2Summary_ClusterArn = &sRQkT
+var ClusterOperationV2Summary_ClusterType = &sSe44
+var ClusterOperationV2Summary_StartTime = &s8utc
+var ClusterOperationV2Summary_EndTime = &sHpXq
+var ClusterOperationV2Summary_OperationArn = &sGPwo
+var ClusterOperationV2Summary_OperationState = &s0ElU
+var ClusterOperationV2Summary_OperationType = &sDVOb
+
+var ClusterState = &sWbHt
+var ClusterState_ACTIVE = &sOtzD
+var ClusterState_CREATING = &seI8H
+var ClusterState_DELETING = &sHfQ0
+var ClusterState_FAILED = &sp3jq
+var ClusterState_HEALING = &sVTNt
+var ClusterState_MAINTENANCE = &sEw4Q
+var ClusterState_REBOOTING_BROKER = &s3bza
+var ClusterState_UPDATING = &sgA7O
+
+var ClusterType = &s6A2Z
+var ClusterType_PROVISIONED = &skKGN
+var ClusterType_SERVERLESS = &sBtRt
+
+var CompatibleKafkaVersion = &sIDl2
+var CompatibleKafkaVersion_SourceVersion = &sVOVI
+var CompatibleKafkaVersion_TargetVersions = &smXEB
+
+var Configuration = &s50Se
+var Configuration_Arn = &sScZF
+var Configuration_CreationTime = &ssGbf
+var Configuration_Description = &s7F2F
+var Configuration_KafkaVersions = &sugv5
+var Configuration_LatestRevision = &s9AzM
+var Configuration_Name = &sGp8V
+var Configuration_State = &sdJcv
+
+var ConfigurationInfo = &scUJm
+var ConfigurationInfo_Arn = &sLAUv
+var ConfigurationInfo_Revision = &sratT
+
+var ConfigurationRevision = &s7J7t
+var ConfigurationRevision_CreationTime = &sexEd
+var ConfigurationRevision_Description = &s1Sye
+var ConfigurationRevision_Revision = &s3yWV
+
+var ConfigurationState = &s1MQZ
+var ConfigurationState_ACTIVE = &sdQOv
+var ConfigurationState_DELETING = &s5lMc
+var ConfigurationState_DELETE_FAILED = &slZ0V
+
+var ConflictException = &srXRE
+var ConflictException_InvalidParameter = &sA3X4
+var ConflictException_Message = &sNc7w
+
+var ConnectivityInfo = &sMe8D
+var ConnectivityInfo_PublicAccess = &skBD6
+var ConnectivityInfo_VpcConnectivity = &sHnO5
+var ConnectivityInfo_NetworkType = &sBcCV
+
+var ConsumerGroupOffsetSyncMode = &sbrEl
+var ConsumerGroupOffsetSyncMode_LEGACY = &shHeN
+var ConsumerGroupOffsetSyncMode_ENHANCED = &sKJup
+
+var ConsumerGroupReplication = &sOhBG
+var ConsumerGroupReplication_ConsumerGroupsToExclude = &sNw3U
+var ConsumerGroupReplication_ConsumerGroupsToReplicate = &sQMwk
+var ConsumerGroupReplication_DetectAndCopyNewConsumerGroups = &sPEgm
+var ConsumerGroupReplication_SynchroniseConsumerGroupOffsets = &s8Ftt
+var ConsumerGroupReplication_ConsumerGroupOffsetSyncMode = &svlOX
+
+var ConsumerGroupReplicationUpdate = &s5Jwe
+var ConsumerGroupReplicationUpdate_ConsumerGroupsToExclude = &s3YYi
+var ConsumerGroupReplicationUpdate_ConsumerGroupsToReplicate = &sifKC
+var ConsumerGroupReplicationUpdate_DetectAndCopyNewConsumerGroups = &s3ZZr
+var ConsumerGroupReplicationUpdate_SynchroniseConsumerGroupOffsets = &sZgge
+
+var ControllerMovedException = &sXMhM
+var ControllerMovedException_InvalidParameter = &svdgx
+var ControllerMovedException_Message = &srNgg
+
+var ControllerNodeInfo = &sFrSG
+var ControllerNodeInfo_Endpoints = &s0TbO
+
+var CustomerActionStatus = &sJH2M
+var CustomerActionStatus_CRITICAL_ACTION_REQUIRED = &sOEbA
+var CustomerActionStatus_ACTION_RECOMMENDED = &sMNgl
+var CustomerActionStatus_NONE = &svzi0
+
+var DeadLetterQueueS3 = &s0UwY
+var DeadLetterQueueS3_BucketArn = &sPIdl
+var DeadLetterQueueS3_ErrorOutputPrefix = &suTJI
+var DeadLetterQueueS3_ExpectedBucketOwner = &sxbt6
+
+var DestinationTable = &sZ4NB
+var DestinationTable_DestinationDatabaseName = &sEGkN
+var DestinationTable_DestinationTableName = &sVbwD
+var DestinationTable_PartitionSpec = &suRgP
+
+var EBSStorageInfo = &sfV83
+var EBSStorageInfo_ProvisionedThroughput = &sXGBo
+var EBSStorageInfo_VolumeSize = &sAquB
+
+var EncryptionAtRest = &sXj5b
+var EncryptionAtRest_DataVolumeKMSKeyId = &sTex6
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_KmsKeyArn = &syxzu
+
+var EncryptionInfo = &sverD
+var EncryptionInfo_EncryptionAtRest = &sbVUg
+var EncryptionInfo_EncryptionInTransit = &snjBi
+
+var EncryptionInTransit = &sTGlH
+var EncryptionInTransit_ClientBroker = &ssfin
+var EncryptionInTransit_InCluster = &stq2S
+
+var EnhancedMonitoring = &sEUI5
+var EnhancedMonitoring_DEFAULT = &s80kZ
+var EnhancedMonitoring_PER_BROKER = &sK3m2
+var EnhancedMonitoring_PER_TOPIC_PER_BROKER = &svGzc
+var EnhancedMonitoring_PER_TOPIC_PER_PARTITION = &srnTq
+
+var ErrorInfo = &sRlQU
+var ErrorInfo_ErrorCode = &sL7oG
+var ErrorInfo_ErrorString = &sr4x6
+
+var FindingCategory = &s8Pau
+var FindingCategory_INFRASTRUCTURE = &sX1Fj
+var FindingCategory_BROKER_CONFIGURATION = &sIA59
+var FindingCategory_TOPIC_CONFIGURATION = &sOnXM
+var FindingCategory_CAPACITY = &s5GIH
+var FindingCategory_HEALTH = &sfcoJ
+
+var FindingRemediation = &sK3Gd
+var FindingRemediation_Action = &s5bp5
+var FindingRemediation_DocumentationUrl = &sZSIe
+
+var FindingSeverity = &sOPna
+var FindingSeverity_ERROR = &sFFPd
+var FindingSeverity_WARNING = &sKSIg
+var FindingSeverity_INFO = &sJDT1
+
+var Firehose = &sYudI
+var Firehose_DeliveryStream = &skhoV
+var Firehose_Enabled = &sui89
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_InvalidParameter = &sF181
+var ForbiddenException_Message = &soMT2
+
+var GroupSubscribedToTopicException = &sS6bv
+var GroupSubscribedToTopicException_InvalidParameter = &shCPj
+var GroupSubscribedToTopicException_Message = &sHWDE
+
+var Iam = &shje8
+var Iam_Enabled = &sRznL
+
+var IcebergCompressionType = &shIjk
+var IcebergCompressionType_ZSTD = &sj71A
+var IcebergCompressionType_SNAPPY = &so1HO
+
+var IcebergDestinationConfiguration = &sVzzF
+var IcebergDestinationConfiguration_AppendOnly = &sjsuW
+var IcebergDestinationConfiguration_Catalog = &s9C9p
+var IcebergDestinationConfiguration_DataFreshnessInSeconds = &ssRF2
+var IcebergDestinationConfiguration_DeadLetterQueueS3 = &su4lN
+var IcebergDestinationConfiguration_DestinationTableList = &s28ZM
+var IcebergDestinationConfiguration_SchemaEvolution = &shcFH
+var IcebergDestinationConfiguration_ServiceExecutionRoleArn = &swheh
+var IcebergDestinationConfiguration_TableCreation = &sxM7V
+var IcebergDestinationConfiguration_CompressionType = &sk3yR
+
+var IcebergDestinationUpdate = &s058Q
+var IcebergDestinationUpdate_DataFreshnessInSeconds = &stiPY
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_InvalidParameter = &siVj9
+var InternalServerErrorException_Message = &sBb3j
+
+var JmxExporter = &sbYFf
+var JmxExporter_EnabledInBroker = &s67Zq
+
+var JmxExporterInfo = &s77ZY
+var JmxExporterInfo_EnabledInBroker = &sVxVb
+
+var JwtSigningAlgorithm = &sWLrS
+var JwtSigningAlgorithm_RS256 = &sR1AJ
+var JwtSigningAlgorithm_ES384 = &sb4g5
+
+var KafkaCluster = &s8TNE
+var KafkaCluster_AmazonMskCluster = &sbOaZ
+var KafkaCluster_ApacheKafkaCluster = &soqbp
+var KafkaCluster_VpcConfig = &sTQLT
+var KafkaCluster_ClientAuthentication = &sgccN
+var KafkaCluster_EncryptionInTransit = &sM3pw
+
+var KafkaClusterClientAuthentication = &sXK9Y
+var KafkaClusterClientAuthentication_SaslScram = &sxsqe
+var KafkaClusterClientAuthentication_MTLS = &s3ltw
+var KafkaClusterClientAuthentication_SaslOAuthBearer = &sOQZR
+
+var KafkaClusterClientVpcConfig = &sQv4f
+var KafkaClusterClientVpcConfig_SecurityGroupIds = &snFNg
+var KafkaClusterClientVpcConfig_SubnetIds = &sotYe
+
+var KafkaClusterDescription = &spmut
+var KafkaClusterDescription_AmazonMskCluster = &sPTtK
+var KafkaClusterDescription_ApacheKafkaCluster = &spuDs
+var KafkaClusterDescription_KafkaClusterAlias = &svmUO
+var KafkaClusterDescription_VpcConfig = &sTotB
+var KafkaClusterDescription_ClientAuthentication = &sWxH0
+var KafkaClusterDescription_EncryptionInTransit = &sEemy
+
+var KafkaClusterEncryptionInTransit = &swEA5
+var KafkaClusterEncryptionInTransit_EncryptionType = &sBbkj
+var KafkaClusterEncryptionInTransit_RootCaCertificate = &syAjb
+
+var KafkaClusterEncryptionInTransitType = &sqvCl
+var KafkaClusterEncryptionInTransitType_TLS = &sfhFt
+
+var KafkaClusterMTLSAuthentication = &scR0f
+var KafkaClusterMTLSAuthentication_SecretArn = &soPJb
+
+var KafkaClusterOAuthClientCredentials = &sTVLs
+var KafkaClusterOAuthClientCredentials_TokenRequestSecretArn = &sSuuV
+
+var KafkaClusterOAuthClientCredentialsAssertion = &sFhB3
+var KafkaClusterOAuthClientCredentialsAssertion_Audience = &sXzVT
+var KafkaClusterOAuthClientCredentialsAssertion_SigningAlgorithm = &ssvpw
+var KafkaClusterOAuthClientCredentialsAssertion_TokenRequestSecretArn = &sYXaA
+
+var KafkaClusterOAuthIamJwtBearer = &sRNFY
+var KafkaClusterOAuthIamJwtBearer_Audience = &seKVd
+var KafkaClusterOAuthIamJwtBearer_SigningAlgorithm = &s8KsI
+var KafkaClusterOAuthIamJwtBearer_TokenRequestSecretArn = &s5uga
+
+var KafkaClusterSaslOAuthBearerAuthentication = &sxRBV
+var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointUrl = &slbEG
+var KafkaClusterSaslOAuthBearerAuthentication_ClientCredentials = &sn4LK
+var KafkaClusterSaslOAuthBearerAuthentication_IamJwtBearer = &sUHNB
+var KafkaClusterSaslOAuthBearerAuthentication_ClientCredentialsAssertion = &s6HRj
+var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointAuthenticationMethod = &s2cCC
+var KafkaClusterSaslOAuthBearerAuthentication_Scope = &sKoZQ
+var KafkaClusterSaslOAuthBearerAuthentication_TokenEndpointTlsCertificateArn = &snEid
+
+var KafkaClusterSaslScramAuthentication = &sBAwa
+var KafkaClusterSaslScramAuthentication_Mechanism = &s6ONA
+var KafkaClusterSaslScramAuthentication_SecretArn = &sP0Q6
+
+var KafkaClusterSaslScramMechanism = &sbc1L
+var KafkaClusterSaslScramMechanism_SHA256 = &sHU25
+var KafkaClusterSaslScramMechanism_SHA512 = &sfVdq
+
+var KafkaClusterSummary = &sqZuI
+var KafkaClusterSummary_AmazonMskCluster = &skUa1
+var KafkaClusterSummary_ApacheKafkaCluster = &sP4UW
+var KafkaClusterSummary_KafkaClusterAlias = &sO4lp
+
+var KafkaRequestException = &skL4Z
+var KafkaRequestException_InvalidParameter = &svEb5
+var KafkaRequestException_Message = &sUgFf
+
+var KafkaTimeoutException = &s97qC
+var KafkaTimeoutException_InvalidParameter = &snQiy
+var KafkaTimeoutException_Message = &scb6P
+
+var KafkaVersion = &sfiEt
+var KafkaVersion_Version = &sIkvc
+var KafkaVersion_Status = &s7mRR
+
+var KafkaVersionStatus = &sATYB
+var KafkaVersionStatus_ACTIVE = &s0i60
+var KafkaVersionStatus_DEPRECATED = &sMfvZ
+
+var LogDelivery = &sA4vS
+var LogDelivery_ReplicatorLogDelivery = &sC0sB
+
+var LoggingInfo = &sHVpF
+var LoggingInfo_AuthorizerLogs = &sN20m
+var LoggingInfo_BrokerLogs = &sgkyt
+
+var _MaxResults = &sXYwW
+
+var MutableClusterInfo = &sIJml
+var MutableClusterInfo_BrokerEBSVolumeInfo = &sI3yp
+var MutableClusterInfo_ConfigurationInfo = &smTTW
+var MutableClusterInfo_NumberOfBrokerNodes = &s6vmO
+var MutableClusterInfo_EnhancedMonitoring = &sDwox
+var MutableClusterInfo_OpenMonitoring = &sjzNW
+var MutableClusterInfo_ZookeeperAccess = &sKej0
+var MutableClusterInfo_KafkaVersion = &sAqqq
+var MutableClusterInfo_LoggingInfo = &s3LNm
+var MutableClusterInfo_InstanceType = &s7oZT
+var MutableClusterInfo_ClientAuthentication = &sdmdj
+var MutableClusterInfo_EncryptionInfo = &sjfBr
+var MutableClusterInfo_ConnectivityInfo = &sEwgJ
+var MutableClusterInfo_StorageMode = &sVEU5
+var MutableClusterInfo_BrokerCountUpdateInfo = &s6Uwz
+var MutableClusterInfo_Rebalancing = &sigDq
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_DUAL = &sOQsZ
+
+var NodeExporter = &sQqWW
+var NodeExporter_EnabledInBroker = &sYXjS
+
+var NodeExporterInfo = &spnHu
+var NodeExporterInfo_EnabledInBroker = &sbQJA
+
+var NodeInfo = &sHIOU
+var NodeInfo_AddedToClusterTime = &scxZJ
+var NodeInfo_BrokerNodeInfo = &sAjPb
+var NodeInfo_ControllerNodeInfo = &sfl4P
+var NodeInfo_InstanceType = &sjG88
+var NodeInfo_NodeARN = &soeB9
+var NodeInfo_NodeType = &shSDQ
+var NodeInfo_ZookeeperNodeInfo = &sgFNd
+
+var NodeType = &sDWgb
+var NodeType_BROKER = &sYbqN
+
+var NotControllerException = &sw00d
+var NotControllerException_InvalidParameter = &suSYm
+var NotControllerException_Message = &sMYP9
+
+var NotFoundException = &soXX2
+var NotFoundException_InvalidParameter = &sqJFS
+var NotFoundException_Message = &sXmQ2
+
+var OpenMonitoring = &sW4An
+var OpenMonitoring_Prometheus = &s4P8V
+
+var OpenMonitoringInfo = &sVhUP
+var OpenMonitoringInfo_Prometheus = &svNMR
+
+var PartitionSource = &sX8VT
+var PartitionSource_SourceName = &sJKGW
+
+var PartitionSpec = &socFX
+var PartitionSpec_PartitionStrategy = &stWX1
+var PartitionSpec_SourceList = &sFvA6
+
+var PartitionStrategy = &sAlPJ
+var PartitionStrategy_TIME_HOUR = &sQlu6
+
+var Prometheus = &saglZ
+var Prometheus_JmxExporter = &sfTvy
+var Prometheus_NodeExporter = &s217T
+
+var PrometheusInfo = &sMJiM
+var PrometheusInfo_JmxExporter = &sW79c
+var PrometheusInfo_NodeExporter = &s5SUb
+
+var Provisioned = &sBfy3
+var Provisioned_BrokerNodeGroupInfo = &snt9i
+var Provisioned_Rebalancing = &swiJ7
+var Provisioned_CurrentBrokerSoftwareInfo = &sw2Rj
+var Provisioned_ClientAuthentication = &sayGS
+var Provisioned_EncryptionInfo = &st9R3
+var Provisioned_EnhancedMonitoring = &st0Mc
+var Provisioned_OpenMonitoring = &sbTNX
+var Provisioned_LoggingInfo = &soLgD
+var Provisioned_NumberOfBrokerNodes = &sKsS1
+var Provisioned_ZookeeperConnectString = &satRj
+var Provisioned_ZookeeperConnectStringTls = &ssWNs
+var Provisioned_StorageMode = &s2GH4
+var Provisioned_CustomerActionStatus = &swyKe
+
+var ProvisionedRequest = &sCh2G
+var ProvisionedRequest_BrokerNodeGroupInfo = &sNLBR
+var ProvisionedRequest_Rebalancing = &sYNsR
+var ProvisionedRequest_ClientAuthentication = &stZHj
+var ProvisionedRequest_ConfigurationInfo = &sXu5i
+var ProvisionedRequest_EncryptionInfo = &sc4H8
+var ProvisionedRequest_EnhancedMonitoring = &ss9rY
+var ProvisionedRequest_OpenMonitoring = &sCysF
+var ProvisionedRequest_KafkaVersion = &s3wkT
+var ProvisionedRequest_LoggingInfo = &stoxO
+var ProvisionedRequest_NumberOfBrokerNodes = &sIrVJ
+var ProvisionedRequest_StorageMode = &sflNU
+
+var ProvisionedThroughput = &sJCB3
+var ProvisionedThroughput_Enabled = &siZhJ
+var ProvisionedThroughput_VolumeThroughput = &sFNwA
+
+var PublicAccess = &srQNk
+var PublicAccess_Type = &snZtn
+
+var ReassignmentInProgressException = &scOrj
+var ReassignmentInProgressException_InvalidParameter = &sUjFq
+var ReassignmentInProgressException_Message = &sLfyv
+
+var Rebalancing = &sFJFu
+var Rebalancing_Status = &sGpD3
+
+var RebalancingStatus = &sUJpH
+var RebalancingStatus_PAUSED = &sDgJF
+var RebalancingStatus_ACTIVE = &scobp
+
+var RecordConverter = &s44sM
+var RecordConverter_ValueConverter = &sxdoo
+
+var RecordSchema = &sCCcA
+var RecordSchema_GsrArn = &sHtxd
+
+var ReplicationInfo = &s20zC
+var ReplicationInfo_ConsumerGroupReplication = &sdwM9
+var ReplicationInfo_SourceKafkaClusterArn = &sMZ65
+var ReplicationInfo_SourceKafkaClusterId = &sbKh7
+var ReplicationInfo_TargetCompressionType = &s0ZbF
+var ReplicationInfo_TargetKafkaClusterArn = &s0p1s
+var ReplicationInfo_TargetKafkaClusterId = &schz6
+var ReplicationInfo_TopicReplication = &sqQAL
+
+var ReplicationInfoDescription = &suwch
+var ReplicationInfoDescription_ConsumerGroupReplication = &sV7lB
+var ReplicationInfoDescription_SourceKafkaClusterAlias = &spHXx
+var ReplicationInfoDescription_TargetCompressionType = &s1ckx
+var ReplicationInfoDescription_TargetKafkaClusterAlias = &s5Xjd
+var ReplicationInfoDescription_TopicReplication = &sLXTE
+
+var ReplicationInfoSummary = &sT7NV
+var ReplicationInfoSummary_SourceKafkaClusterAlias = &sLeiU
+var ReplicationInfoSummary_TargetKafkaClusterAlias = &sHgVH
+
+var ReplicationStartingPosition = &sPNCI
+var ReplicationStartingPosition_Type = &sTC87
+
+var ReplicationStartingPositionType = &sN0w0
+var ReplicationStartingPositionType_LATEST = &svsHS
+var ReplicationStartingPositionType_EARLIEST = &stFeF
+
+var ReplicationStateInfo = &s8nUw
+var ReplicationStateInfo_Code = &sXPN3
+var ReplicationStateInfo_Message = &smKgg
+
+var ReplicationTopicNameConfiguration = &s47La
+var ReplicationTopicNameConfiguration_Type = &sHFrD
+
+var ReplicationTopicNameConfigurationType = &sgfuj
+var ReplicationTopicNameConfigurationType_PREFIXED_WITH_SOURCE_CLUSTER_ALIAS = &scYHS
+var ReplicationTopicNameConfigurationType_IDENTICAL = &s8fY9
+
+var ReplicatorCloudWatchLogs = &s3Jbg
+var ReplicatorCloudWatchLogs_Enabled = &sQQYI
+var ReplicatorCloudWatchLogs_LogGroup = &skYit
+
+var ReplicatorFirehose = &sn0i3
+var ReplicatorFirehose_Enabled = &sARHG
+var ReplicatorFirehose_DeliveryStream = &sagr4
+
+var ReplicatorLogDelivery = &srXyi
+var ReplicatorLogDelivery_CloudWatchLogs = &s8L1L
+var ReplicatorLogDelivery_Firehose = &swfMq
+var ReplicatorLogDelivery_S3 = &sNXl1
+
+var ReplicatorS3 = &so86d
+var ReplicatorS3_Enabled = &sZk9B
+var ReplicatorS3_Bucket = &s9X2h
+var ReplicatorS3_Prefix = &sczx2
+
+var ReplicatorState = &soWCu
+var ReplicatorState_RUNNING = &smkcr
+var ReplicatorState_CREATING = &spwjx
+var ReplicatorState_UPDATING = &sLYUy
+var ReplicatorState_DELETING = &snmOI
+var ReplicatorState_FAILED = &sW6Jq
+
+var ReplicatorSummary = &snJeZ
+var ReplicatorSummary_CreationTime = &sj8Bn
+var ReplicatorSummary_CurrentVersion = &s32sF
+var ReplicatorSummary_IsReplicatorReference = &snIpp
+var ReplicatorSummary_KafkaClustersSummary = &s0fs0
+var ReplicatorSummary_ReplicationInfoSummaryList = &sdcLP
+var ReplicatorSummary_ReplicatorArn = &sHyAS
+var ReplicatorSummary_ReplicatorName = &s6K2R
+var ReplicatorSummary_ReplicatorResourceArn = &sp8GZ
+var ReplicatorSummary_ReplicatorState = &sXZNJ
+
+var S3 = &sXr8w
+var S3_Bucket = &s3VCC
+var S3_Enabled = &sHjOd
+var S3_Prefix = &sMuQO
+
+var S3CompressionType = &s0LoM
+var S3CompressionType_NONE = &sqyTj
+var S3CompressionType_GZIP = &sHD93
+var S3CompressionType_ZSTD = &sgeEf
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_DataFreshnessInSeconds = &swMOk
+var S3DestinationConfiguration_DeadLetterQueueS3 = &sTRrH
+var S3DestinationConfiguration_ServiceExecutionRoleArn = &sBHYM
+var S3DestinationConfiguration_Storage = &sWCTJ
+
+var S3DestinationUpdate = &syGbw
+var S3DestinationUpdate_DataFreshnessInSeconds = &sQRBp
+
+var S3Storage = &syXct
+var S3Storage_BucketArn = &sEOd6
+var S3Storage_CompressionType = &s8kOT
+var S3Storage_OutputPrefix = &sO06q
+var S3Storage_OutputKeyTemplate = &sMjdY
+var S3Storage_StorageClass = &scqi8
+var S3Storage_ExpectedBucketOwner = &sNBTL
+
+var S3StorageClass = &sTe93
+var S3StorageClass_STANDARD = &sqFjG
+var S3StorageClass_INTELLIGENT_TIERING = &sqABz
+var S3StorageClass_GLACIER_IR = &sMZMy
+
+var Sasl = &sn1ra
+var Sasl_Scram = &s5oLc
+var Sasl_Iam = &srTFI
+
+var SchemaEvolution = &sPYSA
+var SchemaEvolution_EnableSchemaEvolution = &s0R3t
+
+var Scram = &sJ9Ne
+var Scram_Enabled = &sWoYg
+
+var Serverless = &sbaZ0
+var Serverless_VpcConfigs = &sFdVE
+var Serverless_ClientAuthentication = &sQWuD
+var Serverless_ConnectivityInfo = &sEwCO
+
+var ServerlessClientAuthentication = &s3iZy
+var ServerlessClientAuthentication_Sasl = &sc5wM
+
+var ServerlessConnectivityInfo = &sbt8K
+var ServerlessConnectivityInfo_NetworkType = &swayk
+
+var ServerlessRequest = &sgEJF
+var ServerlessRequest_VpcConfigs = &sjY3E
+var ServerlessRequest_ClientAuthentication = &sMrgR
+
+var ServerlessSasl = &s6nTS
+var ServerlessSasl_Iam = &sH6EV
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_InvalidParameter = &staL9
+var ServiceUnavailableException_Message = &sdz7I
+
+var StateInfo = &sAqAg
+var StateInfo_Code = &sAecY
+var StateInfo_Message = &sD7Bk
+
+var StorageInfo = &sb3ye
+var StorageInfo_EbsStorageInfo = &soPEb
+
+var StorageMode = &sizaj
+var StorageMode_LOCAL = &s8oIs
+var StorageMode_TIERED = &sMrxn
+
+var TableCreation = &sSPZD
+var TableCreation_EnableTableCreation = &s376N
+
+var TargetCompressionType = &stwkq
+var TargetCompressionType_NONE = &sh4Qr
+var TargetCompressionType_GZIP = &sgsLv
+var TargetCompressionType_SNAPPY = &s8dnY
+var TargetCompressionType_LZ4 = &sA2Yo
+var TargetCompressionType_ZSTD = &s8iwu
+
+var Tls = &sfNt0
+var Tls_CertificateAuthorityArnList = &selV2
+var Tls_Enabled = &sSNy2
+
+var TokenEndpointAuthenticationMethod = &sFxur
+var TokenEndpointAuthenticationMethod_POST = &srbMU
+var TokenEndpointAuthenticationMethod_BASIC = &sLp4Z
+var TokenEndpointAuthenticationMethod_NONE = &s6jPc
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_InvalidParameter = &sgnM3
+var TooManyRequestsException_Message = &suCcj
+
+var TopicConfiguration = &s4fPW
+var TopicConfiguration_RecordConverter = &s3ps2
+var TopicConfiguration_RecordSchema = &sUEL8
+var TopicConfiguration_TopicArn = &sh59I
+
+var TopicExistsException = &sdTo2
+var TopicExistsException_InvalidParameter = &s5Uns
+var TopicExistsException_Message = &sVBZF
+
+var TopicInfo = &s3UXT
+var TopicInfo_TopicArn = &so3p1
+var TopicInfo_TopicName = &soD6s
+var TopicInfo_ReplicationFactor = &sx7wg
+var TopicInfo_PartitionCount = &sI42k
+var TopicInfo_OutOfSyncReplicaCount = &svGJt
+var TopicInfo_ReplicaIds = &sARhW
+
+var TopicPartitionInfo = &suB23
+var TopicPartitionInfo_Partition = &s61rX
+var TopicPartitionInfo_Leader = &scQuy
+var TopicPartitionInfo_Replicas = &s4dvx
+var TopicPartitionInfo_Isr = &sx2Po
+
+var TopicReassignment = &s5Lph
+var TopicReassignment_AUTO = &sYVVz
+var TopicReassignment_MANUAL = &sboZ7
+
+var TopicReassignmentInfo = &sDHRV
+var TopicReassignmentInfo_CompletedTopics = &sPUQY
+var TopicReassignmentInfo_CreationTime = &sDm6w
+var TopicReassignmentInfo_Status = &sko9j
+var TopicReassignmentInfo_TargetInstanceType = &sKxb7
+var TopicReassignmentInfo_TopicReassignmentOperationArn = &sNpAf
+var TopicReassignmentInfo_TotalTopics = &s4Xt3
+
+var TopicReassignmentMode = &s3g3T
+var TopicReassignmentMode_AUTO = &sYkWR
+var TopicReassignmentMode_MANUAL = &sv6nY
+
+var TopicReassignmentStatus = &s2ai7
+var TopicReassignmentStatus_PENDING = &sdeYy
+var TopicReassignmentStatus_IN_PROGRESS = &sR8yC
+var TopicReassignmentStatus_STOPPING = &smN9D
+var TopicReassignmentStatus_COMPLETE = &sMxz9
+var TopicReassignmentStatus_FAILED = &srWpv
+var TopicReassignmentStatus_STOPPED = &sCZSY
+
+var TopicReplication = &sXpc7
+var TopicReplication_CopyAccessControlListsForTopics = &s08XV
+var TopicReplication_CopyTopicConfigurations = &sYm4R
+var TopicReplication_DetectAndCopyNewTopics = &sR8C2
+var TopicReplication_StartingPosition = &sfAi0
+var TopicReplication_TopicNameConfiguration = &sxPeg
+var TopicReplication_TopicsToExclude = &sbWoP
+var TopicReplication_TopicsToReplicate = &s4eKI
+
+var TopicReplicationUpdate = &s50Cg
+var TopicReplicationUpdate_CopyAccessControlListsForTopics = &sUJFn
+var TopicReplicationUpdate_CopyTopicConfigurations = &sm9Ug
+var TopicReplicationUpdate_DetectAndCopyNewTopics = &sVdFU
+var TopicReplicationUpdate_TopicsToExclude = &s2XBY
+var TopicReplicationUpdate_TopicsToReplicate = &s7Tmz
+
+var TopicState = &sZaHw
+var TopicState_CREATING = &sYrj0
+var TopicState_UPDATING = &sNwIt
+var TopicState_DELETING = &skTTs
+var TopicState_ACTIVE = &sE8Iv
+
+var Unauthenticated = &sfSdd
+var Unauthenticated_Enabled = &squ6H
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_InvalidParameter = &sOMJq
+var UnauthorizedException_Message = &sPGSX
+
+var UnknownTopicOrPartitionException = &swxIZ
+var UnknownTopicOrPartitionException_InvalidParameter = &sN9HB
+var UnknownTopicOrPartitionException_Message = &shptI
+
+var UnprocessedScramSecret = &s5ii7
+var UnprocessedScramSecret_ErrorCode = &s8T4B
+var UnprocessedScramSecret_ErrorMessage = &sXV8i
+var UnprocessedScramSecret_SecretArn = &sGt3P
+
+var UserIdentity = &smjJV
+var UserIdentity_Type = &saegs
+var UserIdentity_PrincipalId = &sqR06
+
+var UserIdentityType = &sHNwl
+var UserIdentityType_AWSACCOUNT = &sOi4O
+var UserIdentityType_AWSSERVICE = &s8mDv
+
+var ValueConverter = &s4v1R
+var ValueConverter_BYTE_ARRAY = &sCveu
+var ValueConverter_JSON = &smCj7
+var ValueConverter_JSON_SCHEMA_GSR = &sLwmi
+var ValueConverter_STRING = &sObFp
+
+var VpcConfig = &sCMDq
+var VpcConfig_SubnetIds = &sSHYH
+var VpcConfig_SecurityGroupIds = &sotHN
+
+var VpcConnection = &sWYvz
+var VpcConnection_VpcConnectionArn = &sfFMQ
+var VpcConnection_TargetClusterArn = &sv0dG
+var VpcConnection_CreationTime = &soJ0W
+var VpcConnection_Authentication = &sSCIY
+var VpcConnection_VpcId = &sgy1g
+var VpcConnection_State = &sLDFN
+
+var VpcConnectionInfo = &snH9G
+var VpcConnectionInfo_VpcConnectionArn = &sXFgI
+var VpcConnectionInfo_Owner = &sqF7G
+var VpcConnectionInfo_UserIdentity = &sDSIe
+var VpcConnectionInfo_CreationTime = &sBLzX
+
+var VpcConnectionInfoServerless = &sWIqZ
+var VpcConnectionInfoServerless_CreationTime = &sVJvj
+var VpcConnectionInfoServerless_Owner = &sgHKG
+var VpcConnectionInfoServerless_UserIdentity = &sp7En
+var VpcConnectionInfoServerless_VpcConnectionArn = &s4PUR
+
+var VpcConnectionState = &sXOEJ
+var VpcConnectionState_CREATING = &s8wen
+var VpcConnectionState_AVAILABLE = &svOM3
+var VpcConnectionState_INACTIVE = &sJLdu
+var VpcConnectionState_DEACTIVATING = &s8NYO
+var VpcConnectionState_DELETING = &sXFUf
+var VpcConnectionState_FAILED = &s9wNl
+var VpcConnectionState_REJECTED = &sP9Vr
+var VpcConnectionState_REJECTING = &sYOiv
+
+var VpcConnectivity = &sxWo6
+var VpcConnectivity_ClientAuthentication = &sJm5O
+
+var VpcConnectivityClientAuthentication = &sWd8H
+var VpcConnectivityClientAuthentication_Sasl = &s2vo1
+var VpcConnectivityClientAuthentication_Tls = &sarbU
+
+var VpcConnectivityIam = &sBQar
+var VpcConnectivityIam_Enabled = &sf8Q1
+
+var VpcConnectivitySasl = &sejOb
+var VpcConnectivitySasl_Scram = &sIIfq
+var VpcConnectivitySasl_Iam = &sOIPw
+
+var VpcConnectivityScram = &sB9BN
+var VpcConnectivityScram_Enabled = &soaNb
+
+var VpcConnectivityTls = &sS4Kn
+var VpcConnectivityTls_Enabled = &sA8gF
+
+var ZookeeperAccess = &sr9De
+var ZookeeperAccess_Enabled = &srpNG
+
+var ZookeeperNodeInfo = &sywEU
+var ZookeeperNodeInfo_AttachedENIId = &sYf8H
+var ZookeeperNodeInfo_ClientVpcIpAddress = &sGnBc
+var ZookeeperNodeInfo_Endpoints = &sunZD
+var ZookeeperNodeInfo_ZookeeperId = &sBIZI
+var ZookeeperNodeInfo_ZookeeperVersion = &sABKP
+
+var BatchAssociateScramSecretRequest = &sG9GZ
+var BatchAssociateScramSecretRequest_ClusterArn = &scYrS
+var BatchAssociateScramSecretRequest_SecretArnList = &s6Yu7
+
+var BatchAssociateScramSecretResponse = &s1IIu
+var BatchAssociateScramSecretResponse_ClusterArn = &sLbw0
+var BatchAssociateScramSecretResponse_UnprocessedScramSecrets = &sDGBK
+
+var BatchDisassociateScramSecretRequest = &srBEX
+var BatchDisassociateScramSecretRequest_ClusterArn = &sqbdr
+var BatchDisassociateScramSecretRequest_SecretArnList = &s8x2g
+
+var BatchDisassociateScramSecretResponse = &sgs7m
+var BatchDisassociateScramSecretResponse_ClusterArn = &sSEuy
+var BatchDisassociateScramSecretResponse_UnprocessedScramSecrets = &sZCps
+
+var CreateAssessmentRequest = &sCeQp
+var CreateAssessmentRequest_AssessmentParameters = &s02SF
+var CreateAssessmentRequest_AssessmentType = &sTgIz
+var CreateAssessmentRequest_ClusterArn = &sS5nt
+var CreateAssessmentRequest_Tags = &szZF6
+
+var CreateAssessmentResponse = &ssPpH
+var CreateAssessmentResponse_AssessmentArn = &sIt3X
+var CreateAssessmentResponse_AssessmentType = &sJ0jR
+var CreateAssessmentResponse_ClusterArn = &sG4oa
+var CreateAssessmentResponse_CreationTime = &smEem
+var CreateAssessmentResponse_Status = &sLOBZ
+
+var CreateChannelRequest = &sWkiP
+var CreateChannelRequest_ChannelName = &soZLS
+var CreateChannelRequest_ClusterArn = &sfgiU
+var CreateChannelRequest_EncryptionConfiguration = &sxIRS
+var CreateChannelRequest_IcebergDestinationConfiguration = &sNGG6
+var CreateChannelRequest_S3DestinationConfiguration = &smBjW
+var CreateChannelRequest_Tags = &sYduS
+var CreateChannelRequest_TopicConfigurationList = &sM3f5
+var CreateChannelRequest_LoggingInfo = &sX0Sp
+
+var CreateChannelResponse = &sZHE2
+var CreateChannelResponse_ChannelArn = &sXjvm
+var CreateChannelResponse_ClusterOperationArn = &so9HX
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_BrokerNodeGroupInfo = &sUJI1
+var CreateClusterRequest_Rebalancing = &sltTn
+var CreateClusterRequest_ClientAuthentication = &sjwjn
+var CreateClusterRequest_ClusterName = &sY3bF
+var CreateClusterRequest_ConfigurationInfo = &sfSvp
+var CreateClusterRequest_EncryptionInfo = &sltLD
+var CreateClusterRequest_EnhancedMonitoring = &sI2Tm
+var CreateClusterRequest_OpenMonitoring = &sd26L
+var CreateClusterRequest_KafkaVersion = &seCR4
+var CreateClusterRequest_LoggingInfo = &sWz93
+var CreateClusterRequest_NumberOfBrokerNodes = &sdQdg
+var CreateClusterRequest_Tags = &sLyKr
+var CreateClusterRequest_StorageMode = &szPJe
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_ClusterArn = &s2f0C
+var CreateClusterResponse_ClusterName = &sl7JU
+var CreateClusterResponse_State = &steNU
+
+var CreateClusterV2Request = &sL6qV
+var CreateClusterV2Request_ClusterName = &sZ9T9
+var CreateClusterV2Request_Tags = &sAPH3
+var CreateClusterV2Request_Provisioned = &s3IQt
+var CreateClusterV2Request_Serverless = &s01aK
+
+var CreateClusterV2Response = &sIBJH
+var CreateClusterV2Response_ClusterArn = &sFfId
+var CreateClusterV2Response_ClusterName = &sO1V9
+var CreateClusterV2Response_State = &s73wF
+var CreateClusterV2Response_ClusterType = &sBCzO
+
+var CreateConfigurationRequest = &sQNnh
+var CreateConfigurationRequest_Description = &sLXHa
+var CreateConfigurationRequest_KafkaVersions = &soyhu
+var CreateConfigurationRequest_Name = &sdZQV
+var CreateConfigurationRequest_ServerProperties = &sNERb
+
+var CreateConfigurationResponse = &sYGcd
+var CreateConfigurationResponse_Arn = &svXww
+var CreateConfigurationResponse_CreationTime = &sLtKA
+var CreateConfigurationResponse_LatestRevision = &sWGfg
+var CreateConfigurationResponse_Name = &sksOl
+var CreateConfigurationResponse_State = &s9g0P
+
+var CreateReplicatorRequest = &sEJEw
+var CreateReplicatorRequest_Description = &sz84e
+var CreateReplicatorRequest_KafkaClusters = &smXlo
+var CreateReplicatorRequest_ReplicationInfoList = &sVJ3G
+var CreateReplicatorRequest_ReplicatorName = &saOra
+var CreateReplicatorRequest_ServiceExecutionRoleArn = &s7yvv
+var CreateReplicatorRequest_Tags = &sUgdz
+var CreateReplicatorRequest_LogDelivery = &spQvO
+
+var CreateReplicatorResponse = &sRlVo
+var CreateReplicatorResponse_ReplicatorArn = &s8kiF
+var CreateReplicatorResponse_ReplicatorName = &sjiC4
+var CreateReplicatorResponse_ReplicatorState = &snwqM
+
+var CreateTopicRequest = &s7uwG
+var CreateTopicRequest_ClusterArn = &sQvS0
+var CreateTopicRequest_TopicName = &sJqLK
+var CreateTopicRequest_PartitionCount = &smSm5
+var CreateTopicRequest_ReplicationFactor = &sGLvd
+var CreateTopicRequest_Configs = &sYjzQ
+
+var CreateTopicResponse = &sNvUK
+var CreateTopicResponse_TopicArn = &s7u63
+var CreateTopicResponse_TopicName = &sYvgF
+var CreateTopicResponse_Status = &syvTo
+
+var CreateVpcConnectionRequest = &skRrV
+var CreateVpcConnectionRequest_TargetClusterArn = &so9VI
+var CreateVpcConnectionRequest_Authentication = &s15CQ
+var CreateVpcConnectionRequest_VpcId = &sKv9y
+var CreateVpcConnectionRequest_ClientSubnets = &sfX7E
+var CreateVpcConnectionRequest_SecurityGroups = &sDA2b
+var CreateVpcConnectionRequest_Tags = &stiWN
+
+var CreateVpcConnectionResponse = &seNdV
+var CreateVpcConnectionResponse_VpcConnectionArn = &sGqCU
+var CreateVpcConnectionResponse_State = &sFcpZ
+var CreateVpcConnectionResponse_Authentication = &s9tyT
+var CreateVpcConnectionResponse_VpcId = &s1Qe1
+var CreateVpcConnectionResponse_ClientSubnets = &s9C6G
+var CreateVpcConnectionResponse_SecurityGroups = &sVICe
+var CreateVpcConnectionResponse_CreationTime = &sHSWG
+var CreateVpcConnectionResponse_Tags = &s3n60
+
+var DeleteAssessmentRequest = &stepl
+var DeleteAssessmentRequest_AssessmentArn = &sxGtt
+var DeleteAssessmentRequest_ClusterArn = &s700M
+
+var DeleteAssessmentResponse = &sZBQM
+var DeleteAssessmentResponse_AssessmentArn = &snNDJ
+var DeleteAssessmentResponse_Status = &sDfXe
+
+var DeleteChannelRequest = &sxNKM
+var DeleteChannelRequest_ChannelArn = &sCrQ2
+var DeleteChannelRequest_ClusterArn = &sN3CK
+
+var DeleteChannelResponse = &sMw9j
+var DeleteChannelResponse_ChannelArn = &sDcTh
+var DeleteChannelResponse_ClusterOperationArn = &sK6kZ
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_ClusterArn = &s9AJc
+var DeleteClusterRequest_CurrentVersion = &sHbks
+
+var DeleteClusterResponse = &s7C1S
+var DeleteClusterResponse_ClusterArn = &s9syG
+var DeleteClusterResponse_State = &s8RYn
+
+var DeleteClusterPolicyRequest = &sl2Jj
+var DeleteClusterPolicyRequest_ClusterArn = &staw7
+
+var DeleteClusterPolicyResponse = &sF0Ev
+
+var DeleteConfigurationRequest = &sAKNi
+var DeleteConfigurationRequest_Arn = &sJ6Fh
+
+var DeleteConfigurationResponse = &sBIrk
+var DeleteConfigurationResponse_Arn = &skEX2
+var DeleteConfigurationResponse_State = &stQsx
+
+var DeleteReplicatorRequest = &sUSSU
+var DeleteReplicatorRequest_CurrentVersion = &siHf0
+var DeleteReplicatorRequest_ReplicatorArn = &sQx95
+
+var DeleteReplicatorResponse = &skoJl
+var DeleteReplicatorResponse_ReplicatorArn = &sCJcr
+var DeleteReplicatorResponse_ReplicatorState = &secwJ
+
+var DeleteTopicRequest = &sXTzi
+var DeleteTopicRequest_ClusterArn = &sZh4z
+var DeleteTopicRequest_TopicName = &sNQMf
+
+var DeleteTopicResponse = &sldQK
+var DeleteTopicResponse_TopicArn = &snru4
+var DeleteTopicResponse_TopicName = &s3Hjh
+var DeleteTopicResponse_Status = &sqUgR
+
+var DeleteVpcConnectionRequest = &sxN3M
+var DeleteVpcConnectionRequest_Arn = &sSasT
+
+var DeleteVpcConnectionResponse = &sWoyZ
+var DeleteVpcConnectionResponse_VpcConnectionArn = &s4vdd
+var DeleteVpcConnectionResponse_State = &sUZpN
+
+var DescribeAssessmentRequest = &suFbd
+var DescribeAssessmentRequest_AssessmentArn = &sui6w
+var DescribeAssessmentRequest_ClusterArn = &s2YAK
+
+var DescribeAssessmentResponse = &s8xF2
+var DescribeAssessmentResponse_AssessmentArn = &s38f6
+var DescribeAssessmentResponse_AssessmentParameters = &sOmgU
+var DescribeAssessmentResponse_AssessmentType = &sCMUs
+var DescribeAssessmentResponse_ClusterArn = &sB9d0
+var DescribeAssessmentResponse_CompletionTime = &sONqL
+var DescribeAssessmentResponse_CreationTime = &sflv6
+var DescribeAssessmentResponse_Status = &sgirv
+var DescribeAssessmentResponse_StatusMessage = &sSdYA
+var DescribeAssessmentResponse_Summary = &sxMwy
+var DescribeAssessmentResponse_Tags = &sSVua
+
+var DescribeChannelRequest = &s1NeC
+var DescribeChannelRequest_ChannelArn = &s9Njo
+var DescribeChannelRequest_ClusterArn = &shzRx
+
+var DescribeChannelResponse = &stGnx
+var DescribeChannelResponse_ChannelArn = &s4w8N
+var DescribeChannelResponse_ChannelName = &sKLK3
+var DescribeChannelResponse_EncryptionConfiguration = &szPLx
+var DescribeChannelResponse_IcebergDestinationConfiguration = &soRwA
+var DescribeChannelResponse_S3DestinationConfiguration = &s3EuH
+var DescribeChannelResponse_Status = &sZFla
+var DescribeChannelResponse_DestinationType = &sm7yn
+var DescribeChannelResponse_CreationTime = &si4ex
+var DescribeChannelResponse_TopicConfigurationList = &s3NO9
+var DescribeChannelResponse_LoggingInfo = &si4cy
+var DescribeChannelResponse_StateInfo = &sR322
+var DescribeChannelResponse_ClusterOperationArn = &sYrqA
+var DescribeChannelResponse_Tags = &s077H
+
+var DescribeClusterRequest = &sFTYm
+var DescribeClusterRequest_ClusterArn = &sm566
+
+var DescribeClusterOperationRequest = &s2UfJ
+var DescribeClusterOperationRequest_ClusterOperationArn = &sJ7Yy
+
+var DescribeClusterOperationResponse = &sPFmY
+var DescribeClusterOperationResponse_ClusterOperationInfo = &setTx
+
+var DescribeClusterOperationV2Request = &sYZVa
+var DescribeClusterOperationV2Request_ClusterOperationArn = &sdPmA
+
+var DescribeClusterOperationV2Response = &sYJp8
+var DescribeClusterOperationV2Response_ClusterOperationInfo = &s4F1Z
+
+var DescribeClusterResponse = &sDh07
+var DescribeClusterResponse_ClusterInfo = &snPps
+
+var DescribeClusterV2Request = &sS6B4
+var DescribeClusterV2Request_ClusterArn = &sw9hY
+
+var DescribeClusterV2Response = &sKfbD
+var DescribeClusterV2Response_ClusterInfo = &sx1mP
+
+var DescribeConfigurationRequest = &sXCTk
+var DescribeConfigurationRequest_Arn = &s4Dj7
+
+var DescribeConfigurationResponse = &sfDtv
+var DescribeConfigurationResponse_Arn = &sMRWg
+var DescribeConfigurationResponse_CreationTime = &sWBMd
+var DescribeConfigurationResponse_Description = &sIovC
+var DescribeConfigurationResponse_KafkaVersions = &sTLtS
+var DescribeConfigurationResponse_LatestRevision = &sY5Dq
+var DescribeConfigurationResponse_Name = &sPtCV
+var DescribeConfigurationResponse_State = &syD5i
+
+var DescribeConfigurationRevisionRequest = &strIi
+var DescribeConfigurationRevisionRequest_Arn = &sJM90
+var DescribeConfigurationRevisionRequest_Revision = &s8onb
+
+var DescribeConfigurationRevisionResponse = &sK5J0
+var DescribeConfigurationRevisionResponse_Arn = &sRWE1
+var DescribeConfigurationRevisionResponse_CreationTime = &s1rRt
+var DescribeConfigurationRevisionResponse_Description = &saYb1
+var DescribeConfigurationRevisionResponse_Revision = &sRhW4
+var DescribeConfigurationRevisionResponse_ServerProperties = &sIvQ9
+
+var DescribeReplicatorRequest = &sgKMC
+var DescribeReplicatorRequest_ReplicatorArn = &sYOfC
+
+var DescribeReplicatorResponse = &syMai
+var DescribeReplicatorResponse_CreationTime = &sWULc
+var DescribeReplicatorResponse_CurrentVersion = &sOxDd
+var DescribeReplicatorResponse_IsReplicatorReference = &seKDk
+var DescribeReplicatorResponse_KafkaClusters = &so0K2
+var DescribeReplicatorResponse_ReplicationInfoList = &slwMH
+var DescribeReplicatorResponse_ReplicatorArn = &sQnMB
+var DescribeReplicatorResponse_ReplicatorDescription = &s9iL2
+var DescribeReplicatorResponse_ReplicatorName = &swN12
+var DescribeReplicatorResponse_ReplicatorResourceArn = &sXuiA
+var DescribeReplicatorResponse_ReplicatorState = &sZ7pV
+var DescribeReplicatorResponse_ServiceExecutionRoleArn = &sC2ia
+var DescribeReplicatorResponse_StateInfo = &syYQ2
+var DescribeReplicatorResponse_Tags = &stGdc
+var DescribeReplicatorResponse_LogDelivery = &skStF
+
+var DescribeTopicRequest = &szY4A
+var DescribeTopicRequest_ClusterArn = &sWbZh
+var DescribeTopicRequest_TopicName = &soq3G
+
+var DescribeTopicResponse = &sKvl9
+var DescribeTopicResponse_TopicArn = &sC5DE
+var DescribeTopicResponse_TopicName = &sx392
+var DescribeTopicResponse_ReplicationFactor = &sYady
+var DescribeTopicResponse_PartitionCount = &s2mI6
+var DescribeTopicResponse_Configs = &s2nju
+var DescribeTopicResponse_Status = &sOIhH
+var DescribeTopicResponse_ReplicaIds = &sSXM4
+
+var DescribeTopicPartitionsRequest = &sRA4o
+var DescribeTopicPartitionsRequest_ClusterArn = &sqDYb
+var DescribeTopicPartitionsRequest_TopicName = &sZvhl
+var DescribeTopicPartitionsRequest_MaxResults = &sE5hs
+var DescribeTopicPartitionsRequest_NextToken = &sqz7G
+
+var DescribeTopicPartitionsResponse = &sxpCQ
+var DescribeTopicPartitionsResponse_Partitions = &sFMJw
+var DescribeTopicPartitionsResponse_NextToken = &sQFYx
+
+var DescribeTopicReassignmentRequest = &sDoSe
+var DescribeTopicReassignmentRequest_ClusterArn = &sUvWi
+var DescribeTopicReassignmentRequest_TopicReassignmentOperationArn = &sEeKg
+
+var DescribeTopicReassignmentResponse = &sNzBT
+var DescribeTopicReassignmentResponse_ClusterArn = &sARkf
+var DescribeTopicReassignmentResponse_CompletedTopics = &sKmv6
+var DescribeTopicReassignmentResponse_CreationTime = &sRQyN
+var DescribeTopicReassignmentResponse_ErrorInfo = &sRG3a
+var DescribeTopicReassignmentResponse_LastUpdateTime = &soGJP
+var DescribeTopicReassignmentResponse_MigratedPartitions = &sqZfR
+var DescribeTopicReassignmentResponse_Status = &sD9nh
+var DescribeTopicReassignmentResponse_TargetInstanceType = &sfFfy
+var DescribeTopicReassignmentResponse_TopicReassignmentOperationArn = &smWGj
+var DescribeTopicReassignmentResponse_TopicsToExclude = &sRGSV
+var DescribeTopicReassignmentResponse_TopicsToInclude = &sFgCr
+var DescribeTopicReassignmentResponse_TotalPartitions = &sBR4l
+var DescribeTopicReassignmentResponse_TotalTopics = &s0Bli
+
+var DescribeVpcConnectionRequest = &saYwv
+var DescribeVpcConnectionRequest_Arn = &svtne
+
+var DescribeVpcConnectionResponse = &sW1yZ
+var DescribeVpcConnectionResponse_VpcConnectionArn = &sFFl4
+var DescribeVpcConnectionResponse_TargetClusterArn = &smjVl
+var DescribeVpcConnectionResponse_State = &sPZLp
+var DescribeVpcConnectionResponse_Authentication = &smPUn
+var DescribeVpcConnectionResponse_VpcId = &s194m
+var DescribeVpcConnectionResponse_Subnets = &shGdG
+var DescribeVpcConnectionResponse_SecurityGroups = &sj7nX
+var DescribeVpcConnectionResponse_CreationTime = &sNLuW
+var DescribeVpcConnectionResponse_Tags = &sPP8k
+
+var GetBootstrapBrokersRequest = &sAtiC
+var GetBootstrapBrokersRequest_ClusterArn = &sOnOb
+
+var GetBootstrapBrokersResponse = &s6VvJ
+var GetBootstrapBrokersResponse_BootstrapBrokerString = &sd0Lc
+var GetBootstrapBrokersResponse_BootstrapBrokerStringTls = &s2SF2
+var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScram = &sILXn
+var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIam = &sEdL0
+var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicTls = &sH6os
+var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslScram = &sOfti
+var GetBootstrapBrokersResponse_BootstrapBrokerStringPublicSaslIam = &sYRtO
+var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivityTls = &sYmiv
+var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslScram = &sny0a
+var GetBootstrapBrokersResponse_BootstrapBrokerStringVpcConnectivitySaslIam = &sqxE9
+var GetBootstrapBrokersResponse_BootstrapBrokerStringIpv6 = &sUctq
+var GetBootstrapBrokersResponse_BootstrapBrokerStringTlsIpv6 = &spru0
+var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslScramIpv6 = &sXpj6
+var GetBootstrapBrokersResponse_BootstrapBrokerStringSaslIamIpv6 = &sCils
+
+var GetClusterPolicyRequest = &sPMvH
+var GetClusterPolicyRequest_ClusterArn = &s283Y
+
+var GetClusterPolicyResponse = &sqm63
+var GetClusterPolicyResponse_CurrentVersion = &sanTD
+var GetClusterPolicyResponse_Policy = &sBHT0
+
+var GetCompatibleKafkaVersionsRequest = &sbWkZ
+var GetCompatibleKafkaVersionsRequest_ClusterArn = &sP6cH
+
+var GetCompatibleKafkaVersionsResponse = &sQn9T
+var GetCompatibleKafkaVersionsResponse_CompatibleKafkaVersions = &stlme
+
+var ListAssessmentFindingsRequest = &sg49X
+var ListAssessmentFindingsRequest_AssessmentArn = &sEpVn
+var ListAssessmentFindingsRequest_Category = &smQru
+var ListAssessmentFindingsRequest_ClusterArn = &st7Tu
+var ListAssessmentFindingsRequest_MaxResults = &s7aA5
+var ListAssessmentFindingsRequest_NextToken = &soGh0
+var ListAssessmentFindingsRequest_Severity = &sGQXK
+
+var ListAssessmentFindingsResponse = &sH7An
+var ListAssessmentFindingsResponse_Findings = &suQBM
+var ListAssessmentFindingsResponse_NextToken = &sCb2y
+
+var ListAssessmentsRequest = &sBPjW
+var ListAssessmentsRequest_AssessmentType = &sokJI
+var ListAssessmentsRequest_ClusterArn = &sOJ6A
+var ListAssessmentsRequest_MaxResults = &s0dOK
+var ListAssessmentsRequest_NextToken = &sVHJu
+
+var ListAssessmentsResponse = &sntfh
+var ListAssessmentsResponse_Assessments = &sVuJL
+var ListAssessmentsResponse_NextToken = &saVK0
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_ClusterArn = &sKX3X
+var ListChannelsRequest_MaxResults = &ssb5f
+var ListChannelsRequest_NextToken = &sbaQs
+var ListChannelsRequest_TopicNameFilter = &sLv9n
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_Channels = &sBayB
+var ListChannelsResponse_NextToken = &sFW94
+
+var ListClientVpcConnectionsRequest = &skJhU
+var ListClientVpcConnectionsRequest_ClusterArn = &s6Nx3
+var ListClientVpcConnectionsRequest_MaxResults = &seofi
+var ListClientVpcConnectionsRequest_NextToken = &s9C54
+
+var ListClientVpcConnectionsResponse = &syWEN
+var ListClientVpcConnectionsResponse_ClientVpcConnections = &sPUfi
+var ListClientVpcConnectionsResponse_NextToken = &sF9gI
+
+var ListClusterOperationsRequest = &sVpFW
+var ListClusterOperationsRequest_ClusterArn = &ssRMT
+var ListClusterOperationsRequest_MaxResults = &sVadh
+var ListClusterOperationsRequest_NextToken = &sUo9u
+
+var ListClusterOperationsResponse = &s8K0Z
+var ListClusterOperationsResponse_ClusterOperationInfoList = &sqI2X
+var ListClusterOperationsResponse_NextToken = &s5FB1
+
+var ListClusterOperationsV2Request = &sC24M
+var ListClusterOperationsV2Request_ClusterArn = &s7fzY
+var ListClusterOperationsV2Request_MaxResults = &sFnFn
+var ListClusterOperationsV2Request_NextToken = &skaat
+
+var ListClusterOperationsV2Response = &sWnvO
+var ListClusterOperationsV2Response_ClusterOperationInfoList = &sMp6g
+var ListClusterOperationsV2Response_NextToken = &sP04d
+
+var ListClustersRequest = &sErBI
+var ListClustersRequest_ClusterNameFilter = &sYXbJ
+var ListClustersRequest_MaxResults = &sz59q
+var ListClustersRequest_NextToken = &sBrfw
+
+var ListClustersResponse = &sjb7S
+var ListClustersResponse_ClusterInfoList = &sBZYE
+var ListClustersResponse_NextToken = &syE7M
+
+var ListClustersV2Request = &sZyn9
+var ListClustersV2Request_ClusterNameFilter = &sGya8
+var ListClustersV2Request_ClusterTypeFilter = &sVpFu
+var ListClustersV2Request_MaxResults = &szmmo
+var ListClustersV2Request_NextToken = &sz10M
+
+var ListClustersV2Response = &sDlNC
+var ListClustersV2Response_ClusterInfoList = &sPM1f
+var ListClustersV2Response_NextToken = &sUKvC
+
+var ListConfigurationRevisionsRequest = &sCOXx
+var ListConfigurationRevisionsRequest_Arn = &sIXWP
+var ListConfigurationRevisionsRequest_MaxResults = &sZbDy
+var ListConfigurationRevisionsRequest_NextToken = &sg4po
+
+var ListConfigurationRevisionsResponse = &senGq
+var ListConfigurationRevisionsResponse_NextToken = &skanC
+var ListConfigurationRevisionsResponse_Revisions = &sgbUK
+
+var ListConfigurationsRequest = &sgWPQ
+var ListConfigurationsRequest_MaxResults = &sKDU9
+var ListConfigurationsRequest_NextToken = &sZZ61
+
+var ListConfigurationsResponse = &swcWY
+var ListConfigurationsResponse_Configurations = &sSPxJ
+var ListConfigurationsResponse_NextToken = &scWPc
+
+var ListKafkaVersionsRequest = &sdiQE
+var ListKafkaVersionsRequest_MaxResults = &sZHBz
+var ListKafkaVersionsRequest_NextToken = &sAcpN
+
+var ListKafkaVersionsResponse = &s9G8A
+var ListKafkaVersionsResponse_KafkaVersions = &s6qVY
+var ListKafkaVersionsResponse_NextToken = &s1uWv
+
+var ListNodesRequest = &ssoXM
+var ListNodesRequest_ClusterArn = &smL6s
+var ListNodesRequest_MaxResults = &s2W57
+var ListNodesRequest_NextToken = &s9yxk
+
+var ListNodesResponse = &sSYHC
+var ListNodesResponse_NextToken = &snPWm
+var ListNodesResponse_NodeInfoList = &sSe6h
+
+var ListReplicatorsRequest = &sXb0B
+var ListReplicatorsRequest_MaxResults = &sPZB6
+var ListReplicatorsRequest_NextToken = &sbU1k
+var ListReplicatorsRequest_ReplicatorNameFilter = &swlrl
+
+var ListReplicatorsResponse = &sGe8r
+var ListReplicatorsResponse_NextToken = &sRswe
+var ListReplicatorsResponse_Replicators = &sZmkc
+
+var ListScramSecretsRequest = &s9vc0
+var ListScramSecretsRequest_ClusterArn = &sndLi
+var ListScramSecretsRequest_MaxResults = &srVSK
+var ListScramSecretsRequest_NextToken = &sVMK6
+
+var ListScramSecretsResponse = &sqeAQ
+var ListScramSecretsResponse_NextToken = &szeEm
+var ListScramSecretsResponse_SecretArnList = &sweCx
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTopicReassignmentsRequest = &snedJ
+var ListTopicReassignmentsRequest_ClusterArn = &sFHZx
+var ListTopicReassignmentsRequest_MaxResults = &spzsN
+var ListTopicReassignmentsRequest_NextToken = &sg2SY
+var ListTopicReassignmentsRequest_StatusFilter = &saR0S
+
+var ListTopicReassignmentsResponse = &sMzXl
+var ListTopicReassignmentsResponse_NextToken = &sTVGT
+var ListTopicReassignmentsResponse_Reassignments = &sC0wt
+
+var ListTopicsRequest = &skNv4
+var ListTopicsRequest_ClusterArn = &sSgZY
+var ListTopicsRequest_MaxResults = &sD5cE
+var ListTopicsRequest_NextToken = &sFEGm
+var ListTopicsRequest_TopicNameFilter = &sgn51
+
+var ListTopicsResponse = &sZu2W
+var ListTopicsResponse_Topics = &sMcJS
+var ListTopicsResponse_NextToken = &syXSc
+
+var ListVpcConnectionsRequest = &sqNNX
+var ListVpcConnectionsRequest_MaxResults = &sXbYy
+var ListVpcConnectionsRequest_NextToken = &skShY
+
+var ListVpcConnectionsResponse = &skaCR
+var ListVpcConnectionsResponse_VpcConnections = &sOkQc
+var ListVpcConnectionsResponse_NextToken = &sKx9p
+
+var PutClusterPolicyRequest = &skrfa
+var PutClusterPolicyRequest_ClusterArn = &sa81H
+var PutClusterPolicyRequest_CurrentVersion = &sR03t
+var PutClusterPolicyRequest_Policy = &sFwOq
+
+var PutClusterPolicyResponse = &seCED
+var PutClusterPolicyResponse_CurrentVersion = &s6OBU
+
+var RebootBrokerRequest = &s8oSL
+var RebootBrokerRequest_BrokerIds = &sqkcm
+var RebootBrokerRequest_ClusterArn = &sXV0m
+
+var RebootBrokerResponse = &s0l2p
+var RebootBrokerResponse_ClusterArn = &sXnNt
+var RebootBrokerResponse_ClusterOperationArn = &sbb4W
+
+var RejectClientVpcConnectionRequest = &sMMOv
+var RejectClientVpcConnectionRequest_ClusterArn = &sbHQ5
+var RejectClientVpcConnectionRequest_VpcConnectionArn = &sw2HW
+
+var RejectClientVpcConnectionResponse = &sFOd9
+
+var StartTopicReassignmentRequest = &sX2eG
+var StartTopicReassignmentRequest_ClientToken = &sHKxW
+var StartTopicReassignmentRequest_ClusterArn = &s1jOE
+var StartTopicReassignmentRequest_TargetInstanceType = &stRee
+var StartTopicReassignmentRequest_TopicsToExclude = &sUYLa
+var StartTopicReassignmentRequest_TopicsToInclude = &sil3m
+
+var StartTopicReassignmentResponse = &sTdvd
+var StartTopicReassignmentResponse_ClusterArn = &sJ8Mm
+var StartTopicReassignmentResponse_Status = &soSi6
+var StartTopicReassignmentResponse_TopicReassignmentOperationArn = &s64f9
+
+var StopTopicReassignmentRequest = &sZDPj
+var StopTopicReassignmentRequest_ClusterArn = &sa4H2
+var StopTopicReassignmentRequest_TopicReassignmentOperationArn = &shR25
+
+var StopTopicReassignmentResponse = &sIIe2
+var StopTopicReassignmentResponse_Status = &szzvh
+var StopTopicReassignmentResponse_TopicReassignmentOperationArn = &saTWO
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateBrokerCountRequest = &sizki
+var UpdateBrokerCountRequest_ClusterArn = &sPKwp
+var UpdateBrokerCountRequest_CurrentVersion = &sC575
+var UpdateBrokerCountRequest_TargetNumberOfBrokerNodes = &sJiPy
+
+var UpdateBrokerCountResponse = &srTnM
+var UpdateBrokerCountResponse_ClusterArn = &sumPC
+var UpdateBrokerCountResponse_ClusterOperationArn = &ssC8b
+
+var UpdateBrokerStorageRequest = &s93iq
+var UpdateBrokerStorageRequest_ClusterArn = &sd2C9
+var UpdateBrokerStorageRequest_CurrentVersion = &siwVC
+var UpdateBrokerStorageRequest_TargetBrokerEBSVolumeInfo = &sOX76
+
+var UpdateBrokerStorageResponse = &s0gSE
+var UpdateBrokerStorageResponse_ClusterArn = &soeRg
+var UpdateBrokerStorageResponse_ClusterOperationArn = &ssRPu
+
+var UpdateBrokerTypeRequest = &smPdd
+var UpdateBrokerTypeRequest_ClusterArn = &szIZ6
+var UpdateBrokerTypeRequest_CurrentVersion = &sDBqU
+var UpdateBrokerTypeRequest_TargetInstanceType = &sl7mh
+var UpdateBrokerTypeRequest_TopicReassignment = &s1gBe
+
+var UpdateBrokerTypeResponse = &sAsn2
+var UpdateBrokerTypeResponse_ClusterArn = &sUuRV
+var UpdateBrokerTypeResponse_ClusterOperationArn = &smYWY
+
+var UpdateChannelRequest = &s3XIt
+var UpdateChannelRequest_ChannelArn = &sBFnz
+var UpdateChannelRequest_ClusterArn = &sRPNc
+var UpdateChannelRequest_IcebergDestinationUpdate = &s1Z2v
+var UpdateChannelRequest_S3DestinationUpdate = &sb0mz
+
+var UpdateChannelResponse = &s17Dc
+var UpdateChannelResponse_ChannelArn = &sitxG
+var UpdateChannelResponse_ClusterOperationArn = &sZngB
+
+var UpdateClusterConfigurationRequest = &szRI3
+var UpdateClusterConfigurationRequest_ClusterArn = &swRqg
+var UpdateClusterConfigurationRequest_ConfigurationInfo = &sZCIK
+var UpdateClusterConfigurationRequest_CurrentVersion = &sFzCi
+
+var UpdateClusterConfigurationResponse = &s8CzJ
+var UpdateClusterConfigurationResponse_ClusterArn = &sdQdi
+var UpdateClusterConfigurationResponse_ClusterOperationArn = &sCLtb
+
+var UpdateClusterKafkaVersionRequest = &s4CxB
+var UpdateClusterKafkaVersionRequest_ClusterArn = &s7piB
+var UpdateClusterKafkaVersionRequest_ConfigurationInfo = &sBsvF
+var UpdateClusterKafkaVersionRequest_CurrentVersion = &sB27N
+var UpdateClusterKafkaVersionRequest_TargetKafkaVersion = &svwYV
+
+var UpdateClusterKafkaVersionResponse = &seRbx
+var UpdateClusterKafkaVersionResponse_ClusterArn = &s2rS0
+var UpdateClusterKafkaVersionResponse_ClusterOperationArn = &s97JL
+
+var UpdateConfigurationRequest = &siLXw
+var UpdateConfigurationRequest_Arn = &sbING
+var UpdateConfigurationRequest_Description = &syh5W
+var UpdateConfigurationRequest_ServerProperties = &suec3
+
+var UpdateConfigurationResponse = &shx1H
+var UpdateConfigurationResponse_Arn = &sayZK
+var UpdateConfigurationResponse_LatestRevision = &saPQo
+
+var UpdateConnectivityRequest = &shEOH
+var UpdateConnectivityRequest_ClusterArn = &sjqeH
+var UpdateConnectivityRequest_ConnectivityInfo = &svL0t
+var UpdateConnectivityRequest_CurrentVersion = &sPiT5
+var UpdateConnectivityRequest_ZookeeperAccess = &sWfRC
+
+var UpdateConnectivityResponse = &sHfPI
+var UpdateConnectivityResponse_ClusterArn = &so3wD
+var UpdateConnectivityResponse_ClusterOperationArn = &sMMQh
+
+var UpdateMonitoringRequest = &szJYY
+var UpdateMonitoringRequest_ClusterArn = &shwQM
+var UpdateMonitoringRequest_CurrentVersion = &sP8v0
+var UpdateMonitoringRequest_EnhancedMonitoring = &szaxq
+var UpdateMonitoringRequest_OpenMonitoring = &sNHkQ
+var UpdateMonitoringRequest_LoggingInfo = &se1Bw
+
+var UpdateMonitoringResponse = &shJ8R
+var UpdateMonitoringResponse_ClusterArn = &sMI71
+var UpdateMonitoringResponse_ClusterOperationArn = &sSTxC
+
+var UpdateRebalancingRequest = &sTVMa
+var UpdateRebalancingRequest_ClusterArn = &sBcq2
+var UpdateRebalancingRequest_CurrentVersion = &sqH85
+var UpdateRebalancingRequest_Rebalancing = &sTocJ
+
+var UpdateRebalancingResponse = &suQRM
+var UpdateRebalancingResponse_ClusterArn = &sVqgN
+var UpdateRebalancingResponse_ClusterOperationArn = &swdqR
+
+var UpdateReplicationInfoRequest = &sZW8e
+var UpdateReplicationInfoRequest_ConsumerGroupReplication = &sR3sb
+var UpdateReplicationInfoRequest_CurrentVersion = &sKiBh
+var UpdateReplicationInfoRequest_ReplicatorArn = &shkcC
+var UpdateReplicationInfoRequest_SourceKafkaClusterArn = &s9WQe
+var UpdateReplicationInfoRequest_SourceKafkaClusterId = &sKFwu
+var UpdateReplicationInfoRequest_TargetKafkaClusterArn = &sr4PB
+var UpdateReplicationInfoRequest_TargetKafkaClusterId = &scpln
+var UpdateReplicationInfoRequest_TopicReplication = &ssUtL
+var UpdateReplicationInfoRequest_LogDelivery = &sl4gy
+
+var UpdateReplicationInfoResponse = &sQ55y
+var UpdateReplicationInfoResponse_ReplicatorArn = &sJuMd
+var UpdateReplicationInfoResponse_ReplicatorState = &sZxyg
+
+var UpdateSecurityRequest = &sz4YU
+var UpdateSecurityRequest_ClientAuthentication = &sIz96
+var UpdateSecurityRequest_ClusterArn = &sI5r8
+var UpdateSecurityRequest_CurrentVersion = &s59wO
+var UpdateSecurityRequest_EncryptionInfo = &sRYeu
+
+var UpdateSecurityResponse = &sp3OW
+var UpdateSecurityResponse_ClusterArn = &spJTB
+var UpdateSecurityResponse_ClusterOperationArn = &sAsF9
+
+var UpdateStorageRequest = &sWs0C
+var UpdateStorageRequest_ClusterArn = &sdRAX
+var UpdateStorageRequest_CurrentVersion = &sH4Db
+var UpdateStorageRequest_ProvisionedThroughput = &skOuL
+var UpdateStorageRequest_StorageMode = &sXdVh
+var UpdateStorageRequest_VolumeSizeGB = &s0iwu
+
+var UpdateStorageResponse = &snvmG
+var UpdateStorageResponse_ClusterArn = &sojUG
+var UpdateStorageResponse_ClusterOperationArn = &sJbpU
+
+var UpdateTopicRequest = &sRaCe
+var UpdateTopicRequest_ClusterArn = &sn57n
+var UpdateTopicRequest_TopicName = &sH9d5
+var UpdateTopicRequest_Configs = &sKW2b
+var UpdateTopicRequest_PartitionCount = &s9hv9
+
+var UpdateTopicResponse = &sUbdg
+var UpdateTopicResponse_TopicArn = &s33Qx
+var UpdateTopicResponse_TopicName = &sf2oU
+var UpdateTopicResponse_Status = &sEvzw
+
+var Kafka = &smithy.ServiceSchema{Schema: &slkUs, Version: "2018-11-14"}

@@ -22,7 +22,8 @@ import (
 //
 // You can update the DisplayName , ComputeCapacity , ImageARN , ImageName ,
 //
-//	IdleDisconnectTimeoutInSeconds , and DisconnectTimeoutInSeconds attributes.
+//	IdleDisconnectTimeoutInSeconds , and RootVolumeConfig , and
+//	DisconnectTimeoutInSeconds attributes.
 //
 //	- Elastic fleet type
 //
@@ -77,7 +78,7 @@ type UpdateFleetInput struct {
 	// connected to their previous session. Otherwise, they are connected to a new
 	// session with a new streaming instance.
 	//
-	// Specify a value between 60 and 36000.
+	// Specify a value between 60 and 432000.
 	DisconnectTimeoutInSeconds *int32
 
 	// The fleet name to display.
@@ -231,6 +232,18 @@ type UpdateFleetInput struct {
 	//
 	//   - stream.graphics.gr6f.4xlarge
 	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
+	//
 	// The following instance types are available for Elastic fleets:
 	//
 	//   - stream.standard.small
@@ -303,7 +316,9 @@ func (v *UpdateFleetInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFleetAttributes(s, schemas.UpdateFleetRequest_AttributesToDelete, v.AttributesToDelete)
+	if v.AttributesToDelete != nil {
+		serializeFleetAttributes(s, schemas.UpdateFleetRequest_AttributesToDelete, v.AttributesToDelete)
+	}
 	if v.ComputeCapacity != nil {
 		s.WriteStruct(schemas.UpdateFleetRequest_ComputeCapacity)
 		v.ComputeCapacity.SerializeMembers(s)
@@ -375,7 +390,9 @@ func (v *UpdateFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StreamView != "" {
 		s.WriteString(schemas.UpdateFleetRequest_StreamView, string(v.StreamView))
 	}
-	serializeUsbDeviceFilterStrings(s, schemas.UpdateFleetRequest_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	if v.UsbDeviceFilterStrings != nil {
+		serializeUsbDeviceFilterStrings(s, schemas.UpdateFleetRequest_UsbDeviceFilterStrings, v.UsbDeviceFilterStrings)
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.UpdateFleetRequest_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)

@@ -53,8 +53,8 @@ type GetTagsInput struct {
 	//
 	//   - Simple dimension values.
 	//
-	//   - There are three types of simple dimension values: CostCategories , Tags ,
-	//   and Dimensions .
+	//   - There are four types of simple dimension values: CostCategories , Tags ,
+	//   Dimensions , and ProductAttributes .
 	//
 	//   - Specify the CostCategories field to define a filter that acts on Cost
 	//   Categories.
@@ -63,6 +63,13 @@ type GetTagsInput struct {
 	//
 	//   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
 	//   DimensionValues .
+	//
+	//   - Specify the ProductAttributes field to define a filter that acts on the
+	//   product attributes of supported services, such as Amazon Bedrock. Only
+	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -119,12 +126,14 @@ type GetTagsInput struct {
 	// and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
 	//
 	// [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	Filter *types.Expression
 
-	// This field is only used when SortBy is provided in the request. The maximum
-	// number of objects that are returned for this request. If MaxResults isn't
-	// specified with SortBy, the request returns 1000 results as the default value for
-	// this parameter.
+	// The maximum number of objects that are returned for this request. If MaxResults
+	// isn't specified with SortBy, the request returns 1000 results as the default
+	// value for this parameter. You can use this field only when you specify SortBy in
+	// the request. If you specify a nonzero MaxResults without SortBy, the request
+	// fails with a ValidationException .
 	//
 	// For GetTags , MaxResults has an upper quota of 1000.
 	MaxResults *int32
@@ -154,6 +163,16 @@ type GetTagsInput struct {
 	//   - UsageQuantity
 	//
 	//   - NormalizedUsageAmount
+	//
+	//   - BilledCost
+	//
+	//   - ContractedCost
+	//
+	//   - ListCost
+	//
+	//   - PublicEquivalentBilledCost
+	//
+	//   - PublicOnDemandCost
 	//
 	// The supported values for SortOrder are ASCENDING and DESCENDING .
 	//
@@ -190,7 +209,9 @@ func (v *GetTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SearchString != nil {
 		s.WriteString(schemas.GetTagsRequest_SearchString, *v.SearchString)
 	}
-	serializeSortDefinitions(s, schemas.GetTagsRequest_SortBy, v.SortBy)
+	if v.SortBy != nil {
+		serializeSortDefinitions(s, schemas.GetTagsRequest_SortBy, v.SortBy)
+	}
 	if v.TagKey != nil {
 		s.WriteString(schemas.GetTagsRequest_TagKey, *v.TagKey)
 	}
@@ -213,7 +234,10 @@ type GetTagsOutput struct {
 	// This member is required.
 	Tags []string
 
-	// The total number of query results.
+	// The total number of query results. When you specify SortBy , TotalSize equals
+	// ReturnSize : the number of values that Cost Explorer returns after it applies
+	// the MaxResults limit, not the number of values that match the request. Without
+	// SortBy , TotalSize can be greater than ReturnSize .
 	//
 	// This member is required.
 	TotalSize *int32
@@ -242,7 +266,9 @@ func (v *GetTagsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ReturnSize != nil {
 		s.WriteInt32(schemas.GetTagsResponse_ReturnSize, *v.ReturnSize)
 	}
-	serializeTagList(s, schemas.GetTagsResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.GetTagsResponse_Tags, v.Tags)
+	}
 	if v.TotalSize != nil {
 		s.WriteInt32(schemas.GetTagsResponse_TotalSize, *v.TotalSize)
 	}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Endpoints":[{"AvailabilityZoneId":"__AvailabilityZoneId__","Ipv4Address":"__Ipv4Address__","Ipv6Address":"__Ipv6Address__","IssuedAt":946684800,"MountToken":"__MountToken__","Port":1},{"AvailabilityZoneId":"__AvailabilityZoneId__","Ipv4Address":"__Ipv4Address__","Ipv6Address":"__Ipv6Address__","IssuedAt":946684800,"MountToken":"__MountToken__","Port":1}],"FileSystemId":"__FileSystemId__","PreferredAvailabilityZoneId":"__PreferredAvailabilityZoneId__"}

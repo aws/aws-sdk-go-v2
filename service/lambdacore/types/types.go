@@ -9,6 +9,95 @@ import (
 	"time"
 )
 
+// Defines the compatibility matrix for a runtime version, indicating supported
+// integration models, architectures, and feature availability.
+type Compatibility struct {
+
+	// Supported architectures for the runtime version.
+	Architectures []RuntimeArchitecture
+
+	// Supported integration models for the runtime version.
+	IntegrationModels []IntegrationModel
+
+	// Whether the runtime version is compatible with managed instances.
+	ManagedInstances CompatibilityPolicy
+
+	noSmithyDocumentSerde
+}
+
+func (v *Compatibility) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Compatibility)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Compatibility) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architectures != nil {
+		serializeRuntimeArchitectureList(s, schemas.Compatibility_Architectures, v.Architectures)
+	}
+	if v.IntegrationModels != nil {
+		serializeIntegrationModelList(s, schemas.Compatibility_IntegrationModels, v.IntegrationModels)
+	}
+	if v.ManagedInstances != "" {
+		s.WriteString(schemas.Compatibility_ManagedInstances, string(v.ManagedInstances))
+	}
+}
+func (v *Compatibility) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Compatibility, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Compatibility_Architectures:
+			return deserializeRuntimeArchitectureList(d, schemas.Compatibility_Architectures, &v.Architectures)
+		case schemas.Compatibility_IntegrationModels:
+			return deserializeIntegrationModelList(d, schemas.Compatibility_IntegrationModels, &v.IntegrationModels)
+		case schemas.Compatibility_ManagedInstances:
+			var ev string
+			if err := d.ReadString(schemas.Compatibility_ManagedInstances, &ev); err != nil {
+				return err
+			}
+			v.ManagedInstances = CompatibilityPolicy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// How the connector's network interfaces get an Elastic IP address.
+type ElasticIpConfiguration struct {
+
+	// The Elastic IP type for the connector's network interfaces.
+	//
+	// This member is required.
+	Type ElasticIpType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ElasticIpConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElasticIpConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElasticIpConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != "" {
+		s.WriteString(schemas.ElasticIpConfiguration_Type, string(v.Type))
+	}
+}
+func (v *ElasticIpConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElasticIpConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElasticIpConfiguration_Type:
+			var ev string
+			if err := d.ReadString(schemas.ElasticIpConfiguration_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ElasticIpType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The network configuration for a network connector. Different connector types
 // use different configuration shapes; specify the configuration that matches your
 // connector type.
@@ -49,8 +138,7 @@ type NetworkConnectorSummary struct {
 	// This member is required.
 	Arn *string
 
-	// The unique identifier for a network connector, assigned by the service at
-	// creation time
+	// The unique identifier of the network connector.
 	//
 	// This member is required.
 	Id *string
@@ -67,6 +155,14 @@ type NetworkConnectorSummary struct {
 
 	// The date and time when the connector was last modified.
 	LastModified *time.Time
+
+	// The version number of the connector's latest version. Each configuration update
+	// creates a new immutable version; this attribute exposes the most recent one.
+	LatestVersion *int64
+
+	// The qualified ARN of the connector's latest version, including the immutable
+	// version suffix.
+	LatestVersionArn *string
 
 	// The current state of the network connector.
 	State NetworkConnectorState
@@ -90,6 +186,12 @@ func (v *NetworkConnectorSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModified != nil {
 		s.WriteTime(schemas.NetworkConnectorSummary_LastModified, *v.LastModified)
 	}
+	if v.LatestVersion != nil {
+		s.WriteInt64(schemas.NetworkConnectorSummary_LatestVersion, *v.LatestVersion)
+	}
+	if v.LatestVersionArn != nil {
+		s.WriteString(schemas.NetworkConnectorSummary_LatestVersionArn, *v.LatestVersionArn)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.NetworkConnectorSummary_Name, *v.Name)
 	}
@@ -112,6 +214,12 @@ func (v *NetworkConnectorSummary) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.NetworkConnectorSummary_LastModified:
 			v.LastModified = new(time.Time)
 			return d.ReadTime(schemas.NetworkConnectorSummary_LastModified, v.LastModified)
+		case schemas.NetworkConnectorSummary_LatestVersion:
+			v.LatestVersion = new(int64)
+			return d.ReadInt64(schemas.NetworkConnectorSummary_LatestVersion, v.LatestVersion)
+		case schemas.NetworkConnectorSummary_LatestVersionArn:
+			v.LatestVersionArn = new(string)
+			return d.ReadString(schemas.NetworkConnectorSummary_LatestVersionArn, v.LatestVersionArn)
 		case schemas.NetworkConnectorSummary_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.NetworkConnectorSummary_Name, v.Name)
@@ -134,20 +242,155 @@ func (v *NetworkConnectorSummary) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Summary information about a single version of a network connector returned by
+// ListNetworkConnectorVersions . Each configuration update creates a new immutable
+// version; this shape describes one such version. To retrieve the full
+// configuration of a version, call GetNetworkConnector with a version-qualified
+// identifier.
+type NetworkConnectorVersionSummary struct {
+
+	// The unqualified ARN of the network connector that this version belongs to.
+	//
+	// This member is required.
+	Arn *string
+
+	// The unique identifier of the network connector.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the network connector.
+	//
+	// This member is required.
+	Name *string
+
+	// The current state of this connector version.
+	//
+	// This member is required.
+	State NetworkConnectorState
+
+	// The version number of this connector version.
+	//
+	// This member is required.
+	Version *int64
+
+	// The qualified ARN of this connector version, including the immutable version
+	// suffix.
+	//
+	// This member is required.
+	VersionArn *string
+
+	// The date and time when this connector version was last modified.
+	LastModified *time.Time
+
+	// A human-readable explanation of the current state, populated when the state is
+	// FAILED .
+	StateReason *string
+
+	// A machine-readable code indicating the reason for the current state. Use this
+	// for programmatic error handling.
+	StateReasonCode NetworkConnectorStateReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkConnectorVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkConnectorVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkConnectorVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_Id, *v.Id)
+	}
+	if v.LastModified != nil {
+		s.WriteTime(schemas.NetworkConnectorVersionSummary_LastModified, *v.LastModified)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_Name, *v.Name)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_StateReason, *v.StateReason)
+	}
+	if v.StateReasonCode != "" {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_StateReasonCode, string(v.StateReasonCode))
+	}
+	if v.Version != nil {
+		s.WriteInt64(schemas.NetworkConnectorVersionSummary_Version, *v.Version)
+	}
+	if v.VersionArn != nil {
+		s.WriteString(schemas.NetworkConnectorVersionSummary_VersionArn, *v.VersionArn)
+	}
+}
+func (v *NetworkConnectorVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkConnectorVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkConnectorVersionSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.NetworkConnectorVersionSummary_Arn, v.Arn)
+		case schemas.NetworkConnectorVersionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.NetworkConnectorVersionSummary_Id, v.Id)
+		case schemas.NetworkConnectorVersionSummary_LastModified:
+			v.LastModified = new(time.Time)
+			return d.ReadTime(schemas.NetworkConnectorVersionSummary_LastModified, v.LastModified)
+		case schemas.NetworkConnectorVersionSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkConnectorVersionSummary_Name, v.Name)
+		case schemas.NetworkConnectorVersionSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkConnectorVersionSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkConnectorState(ev)
+			return nil
+		case schemas.NetworkConnectorVersionSummary_StateReason:
+			v.StateReason = new(string)
+			return d.ReadString(schemas.NetworkConnectorVersionSummary_StateReason, v.StateReason)
+		case schemas.NetworkConnectorVersionSummary_StateReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.NetworkConnectorVersionSummary_StateReasonCode, &ev); err != nil {
+				return err
+			}
+			v.StateReasonCode = NetworkConnectorStateReasonCode(ev)
+			return nil
+		case schemas.NetworkConnectorVersionSummary_Version:
+			v.Version = new(int64)
+			return d.ReadInt64(schemas.NetworkConnectorVersionSummary_Version, v.Version)
+		case schemas.NetworkConnectorVersionSummary_VersionArn:
+			v.VersionArn = new(string)
+			return d.ReadString(schemas.NetworkConnectorVersionSummary_VersionArn, v.VersionArn)
+		}
+		return nil
+	})
+}
+
 // Configuration for a VPC egress network connector. Specifies the VPC subnets,
 // security groups, network protocol, and associated Lambda compute resource types.
 type NetworkConnectorVpcEgressConfiguration struct {
 
-	// The types of Lambda compute resources that can use this connector. Currently,
-	// only MicroVm is supported.
+	// The types of Lambda compute resources that can use this connector. Valid values
+	// are MicroVm and WebFunction . Specify exactly one value.
 	AssociatedComputeResourceTypes []ComputeResourceType
+
+	// The Elastic IP configuration for the connector's ENIs. Specify ServiceManaged
+	// to have Lambda assign a service-managed Elastic IP address to each ENI. The
+	// operator role must allow ec2:AllocateAddress and ec2:AssociateAddress .
+	ElasticIpConfiguration *ElasticIpConfiguration
 
 	// The network protocol for the connector. Specify IPv4 for IPv4-only networking,
 	// or DualStack for both IPv4 and IPv6.
 	NetworkProtocol NetworkProtocol
 
-	// The IDs of the VPC security groups to attach to the ENIs. Specify 0 to 5
-	// security groups. All security groups must be in the same VPC as the subnets.
+	// The IDs of the VPC security groups to attach to the ENIs. All security groups
+	// must be in the same VPC as the subnets.
 	SecurityGroupIds []string
 
 	// The IDs of the VPC subnets where Lambda provisions elastic network interfaces
@@ -164,18 +407,32 @@ func (v *NetworkConnectorVpcEgressConfiguration) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *NetworkConnectorVpcEgressConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssociatedComputeResourceTypesList(s, schemas.NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes, v.AssociatedComputeResourceTypes)
+	if v.AssociatedComputeResourceTypes != nil {
+		serializeAssociatedComputeResourceTypesList(s, schemas.NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes, v.AssociatedComputeResourceTypes)
+	}
+	if v.ElasticIpConfiguration != nil {
+		s.WriteStruct(schemas.NetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration)
+		v.ElasticIpConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.NetworkProtocol != "" {
 		s.WriteString(schemas.NetworkConnectorVpcEgressConfiguration_NetworkProtocol, string(v.NetworkProtocol))
 	}
-	serializeNetworkConnectorSecurityGroupIds(s, schemas.NetworkConnectorVpcEgressConfiguration_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNetworkConnectorSubnetIds(s, schemas.NetworkConnectorVpcEgressConfiguration_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeNetworkConnectorSecurityGroupIds(s, schemas.NetworkConnectorVpcEgressConfiguration_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeNetworkConnectorSubnetIds(s, schemas.NetworkConnectorVpcEgressConfiguration_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *NetworkConnectorVpcEgressConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NetworkConnectorVpcEgressConfiguration, func(s *smithy.Schema) error {
 		switch s {
 		case schemas.NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes:
 			return deserializeAssociatedComputeResourceTypesList(d, schemas.NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes, &v.AssociatedComputeResourceTypes)
+		case schemas.NetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration:
+			v.ElasticIpConfiguration = &ElasticIpConfiguration{}
+			return v.ElasticIpConfiguration.Deserialize(d)
 		case schemas.NetworkConnectorVpcEgressConfiguration_NetworkProtocol:
 			var ev string
 			if err := d.ReadString(schemas.NetworkConnectorVpcEgressConfiguration_NetworkProtocol, &ev); err != nil {
@@ -187,6 +444,516 @@ func (v *NetworkConnectorVpcEgressConfiguration) Deserialize(d smithy.ShapeDeser
 			return deserializeNetworkConnectorSecurityGroupIds(d, schemas.NetworkConnectorVpcEgressConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
 		case schemas.NetworkConnectorVpcEgressConfiguration_SubnetIds:
 			return deserializeNetworkConnectorSubnetIds(d, schemas.NetworkConnectorVpcEgressConfiguration_SubnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
+// Describes a single OCI platform (CPU architecture and operating system)
+// available for a runtime version.
+type Platform struct {
+
+	// The CPU architecture of the platform, for example x86_64 or arm64.
+	//
+	// This member is required.
+	Architecture *string
+
+	// The content digest of the platform-specific image.
+	//
+	// This member is required.
+	Digest *string
+
+	// The operating system of the platform.
+	//
+	// This member is required.
+	Os *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Platform) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Platform)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Platform) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architecture != nil {
+		s.WriteString(schemas.Platform_Architecture, *v.Architecture)
+	}
+	if v.Digest != nil {
+		s.WriteString(schemas.Platform_Digest, *v.Digest)
+	}
+	if v.Os != nil {
+		s.WriteString(schemas.Platform_Os, *v.Os)
+	}
+}
+func (v *Platform) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Platform, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Platform_Architecture:
+			v.Architecture = new(string)
+			return d.ReadString(schemas.Platform_Architecture, v.Architecture)
+		case schemas.Platform_Digest:
+			v.Digest = new(string)
+			return d.ReadString(schemas.Platform_Digest, v.Digest)
+		case schemas.Platform_Os:
+			v.Os = new(string)
+			return d.ReadString(schemas.Platform_Os, v.Os)
+		}
+		return nil
+	})
+}
+
+// Summary information about a runtime alias returned by ListRuntimeAliases.
+type RuntimeAliasInfo struct {
+
+	// The Amazon Resource Name (ARN) of the runtime alias.
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time when the runtime alias was created.
+	//
+	// This member is required.
+	Created *string
+
+	// The date and time when the runtime alias was last modified.
+	//
+	// This member is required.
+	LastModified *string
+
+	// The name of the runtime alias.
+	//
+	// This member is required.
+	Name *string
+
+	// The name of the runtime version the alias points to.
+	//
+	// This member is required.
+	RuntimeVersion *string
+
+	// The Amazon Resource Name (ARN) of the runtime version the alias points to.
+	//
+	// This member is required.
+	RuntimeVersionArn *string
+
+	// The current state of the runtime alias.
+	//
+	// This member is required.
+	State RuntimeAliasState
+
+	// The compatibility matrix of the runtime version the alias points to.
+	Compatibility *Compatibility
+
+	// A description of the runtime alias.
+	Description *string
+
+	// Present only when State is PENDING_DELETION. The date and time at which the
+	// runtime alias will be permanently deleted.
+	PendingDeletionAt *string
+
+	// The lifecycle for the alias. By default, this is inherited from the runtime
+	// lifecycle. Optionally, you can override the lifecycle information at the alias
+	// level, if required.
+	ReleaseLifecycle *RuntimeReleaseLifecycle
+
+	noSmithyDocumentSerde
+}
+
+func (v *RuntimeAliasInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuntimeAliasInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuntimeAliasInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_Arn, *v.Arn)
+	}
+	if v.Compatibility != nil {
+		s.WriteStruct(schemas.RuntimeAliasInfo_Compatibility)
+		v.Compatibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Created != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_Created, *v.Created)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_Description, *v.Description)
+	}
+	if v.LastModified != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_LastModified, *v.LastModified)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_Name, *v.Name)
+	}
+	if v.PendingDeletionAt != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_PendingDeletionAt, *v.PendingDeletionAt)
+	}
+	if v.ReleaseLifecycle != nil {
+		s.WriteStruct(schemas.RuntimeAliasInfo_ReleaseLifecycle)
+		v.ReleaseLifecycle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RuntimeVersion != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_RuntimeVersion, *v.RuntimeVersion)
+	}
+	if v.RuntimeVersionArn != nil {
+		s.WriteString(schemas.RuntimeAliasInfo_RuntimeVersionArn, *v.RuntimeVersionArn)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RuntimeAliasInfo_State, string(v.State))
+	}
+}
+func (v *RuntimeAliasInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuntimeAliasInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuntimeAliasInfo_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_Arn, v.Arn)
+		case schemas.RuntimeAliasInfo_Compatibility:
+			v.Compatibility = &Compatibility{}
+			return v.Compatibility.Deserialize(d)
+		case schemas.RuntimeAliasInfo_Created:
+			v.Created = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_Created, v.Created)
+		case schemas.RuntimeAliasInfo_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_Description, v.Description)
+		case schemas.RuntimeAliasInfo_LastModified:
+			v.LastModified = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_LastModified, v.LastModified)
+		case schemas.RuntimeAliasInfo_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_Name, v.Name)
+		case schemas.RuntimeAliasInfo_PendingDeletionAt:
+			v.PendingDeletionAt = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_PendingDeletionAt, v.PendingDeletionAt)
+		case schemas.RuntimeAliasInfo_ReleaseLifecycle:
+			v.ReleaseLifecycle = &RuntimeReleaseLifecycle{}
+			return v.ReleaseLifecycle.Deserialize(d)
+		case schemas.RuntimeAliasInfo_RuntimeVersion:
+			v.RuntimeVersion = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_RuntimeVersion, v.RuntimeVersion)
+		case schemas.RuntimeAliasInfo_RuntimeVersionArn:
+			v.RuntimeVersionArn = new(string)
+			return d.ReadString(schemas.RuntimeAliasInfo_RuntimeVersionArn, v.RuntimeVersionArn)
+		case schemas.RuntimeAliasInfo_State:
+			var ev string
+			if err := d.ReadString(schemas.RuntimeAliasInfo_State, &ev); err != nil {
+				return err
+			}
+			v.State = RuntimeAliasState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary information about a runtime returned by ListRuntimes.
+type RuntimeInfo struct {
+
+	// The Amazon Resource Name (ARN) of the runtime.
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time when the runtime was created.
+	//
+	// This member is required.
+	Created *string
+
+	// The date and time when the runtime was last modified.
+	//
+	// This member is required.
+	LastModified *string
+
+	// The name of the runtime.
+	//
+	// This member is required.
+	Name *string
+
+	// The description of the runtime.
+	Description *string
+
+	// The license information for the runtime.
+	LicenseInfo *string
+
+	// Present only when State is PENDING_DELETION. The date and time at which the
+	// runtime will be permanently deleted.
+	PendingDeletionAt *string
+
+	// The runtime lifecycle for the runtime. Used to schedule runtime deprecation.
+	ReleaseLifecycle *RuntimeReleaseLifecycle
+
+	// The current state of the runtime.
+	State RuntimeState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RuntimeInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuntimeInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuntimeInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RuntimeInfo_Arn, *v.Arn)
+	}
+	if v.Created != nil {
+		s.WriteString(schemas.RuntimeInfo_Created, *v.Created)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RuntimeInfo_Description, *v.Description)
+	}
+	if v.LastModified != nil {
+		s.WriteString(schemas.RuntimeInfo_LastModified, *v.LastModified)
+	}
+	if v.LicenseInfo != nil {
+		s.WriteString(schemas.RuntimeInfo_LicenseInfo, *v.LicenseInfo)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuntimeInfo_Name, *v.Name)
+	}
+	if v.PendingDeletionAt != nil {
+		s.WriteString(schemas.RuntimeInfo_PendingDeletionAt, *v.PendingDeletionAt)
+	}
+	if v.ReleaseLifecycle != nil {
+		s.WriteStruct(schemas.RuntimeInfo_ReleaseLifecycle)
+		v.ReleaseLifecycle.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RuntimeInfo_State, string(v.State))
+	}
+}
+func (v *RuntimeInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuntimeInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuntimeInfo_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RuntimeInfo_Arn, v.Arn)
+		case schemas.RuntimeInfo_Created:
+			v.Created = new(string)
+			return d.ReadString(schemas.RuntimeInfo_Created, v.Created)
+		case schemas.RuntimeInfo_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RuntimeInfo_Description, v.Description)
+		case schemas.RuntimeInfo_LastModified:
+			v.LastModified = new(string)
+			return d.ReadString(schemas.RuntimeInfo_LastModified, v.LastModified)
+		case schemas.RuntimeInfo_LicenseInfo:
+			v.LicenseInfo = new(string)
+			return d.ReadString(schemas.RuntimeInfo_LicenseInfo, v.LicenseInfo)
+		case schemas.RuntimeInfo_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuntimeInfo_Name, v.Name)
+		case schemas.RuntimeInfo_PendingDeletionAt:
+			v.PendingDeletionAt = new(string)
+			return d.ReadString(schemas.RuntimeInfo_PendingDeletionAt, v.PendingDeletionAt)
+		case schemas.RuntimeInfo_ReleaseLifecycle:
+			v.ReleaseLifecycle = &RuntimeReleaseLifecycle{}
+			return v.ReleaseLifecycle.Deserialize(d)
+		case schemas.RuntimeInfo_State:
+			var ev string
+			if err := d.ReadString(schemas.RuntimeInfo_State, &ev); err != nil {
+				return err
+			}
+			v.State = RuntimeState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The runtime lifecycle for the runtime or alias. Optional. Used to schedule
+// runtime deprecation. Omitting or providing an empty object removes the existing
+// lifecycle.
+type RuntimeReleaseLifecycle struct {
+
+	// The date (UTC) on which the runtime or alias becomes deprecated.
+	DeprecationDate *string
+
+	// The date (UTC) on which creating new functions that use this runtime or alias
+	// is blocked.
+	FunctionCreateBlockDate *string
+
+	// The date (UTC) on which updating existing functions that use this runtime or
+	// alias is blocked.
+	FunctionUpdateBlockDate *string
+
+	// Optional, with no default applied. DEPRECATED requires a DeprecationDate on or
+	// before today (UTC); PREVIEW and GA require a later one, or none. Reads report
+	// DEPRECATED once DeprecationDate is reached.
+	ReleaseState RuntimeReleaseState
+
+	noSmithyDocumentSerde
+}
+
+func (v *RuntimeReleaseLifecycle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuntimeReleaseLifecycle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuntimeReleaseLifecycle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DeprecationDate != nil {
+		s.WriteString(schemas.RuntimeReleaseLifecycle_DeprecationDate, *v.DeprecationDate)
+	}
+	if v.FunctionCreateBlockDate != nil {
+		s.WriteString(schemas.RuntimeReleaseLifecycle_FunctionCreateBlockDate, *v.FunctionCreateBlockDate)
+	}
+	if v.FunctionUpdateBlockDate != nil {
+		s.WriteString(schemas.RuntimeReleaseLifecycle_FunctionUpdateBlockDate, *v.FunctionUpdateBlockDate)
+	}
+	if v.ReleaseState != "" {
+		s.WriteString(schemas.RuntimeReleaseLifecycle_ReleaseState, string(v.ReleaseState))
+	}
+}
+func (v *RuntimeReleaseLifecycle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuntimeReleaseLifecycle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuntimeReleaseLifecycle_DeprecationDate:
+			v.DeprecationDate = new(string)
+			return d.ReadString(schemas.RuntimeReleaseLifecycle_DeprecationDate, v.DeprecationDate)
+		case schemas.RuntimeReleaseLifecycle_FunctionCreateBlockDate:
+			v.FunctionCreateBlockDate = new(string)
+			return d.ReadString(schemas.RuntimeReleaseLifecycle_FunctionCreateBlockDate, v.FunctionCreateBlockDate)
+		case schemas.RuntimeReleaseLifecycle_FunctionUpdateBlockDate:
+			v.FunctionUpdateBlockDate = new(string)
+			return d.ReadString(schemas.RuntimeReleaseLifecycle_FunctionUpdateBlockDate, v.FunctionUpdateBlockDate)
+		case schemas.RuntimeReleaseLifecycle_ReleaseState:
+			var ev string
+			if err := d.ReadString(schemas.RuntimeReleaseLifecycle_ReleaseState, &ev); err != nil {
+				return err
+			}
+			v.ReleaseState = RuntimeReleaseState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary information about a runtime version returned by ListRuntimeVersions.
+type RuntimeVersionInfo struct {
+
+	// The Amazon Resource Name (ARN) of the runtime version.
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time when the runtime version was created.
+	//
+	// This member is required.
+	Created *string
+
+	// The date and time when the runtime version was last modified.
+	//
+	// This member is required.
+	LastModified *string
+
+	// The name of the runtime version.
+	//
+	// This member is required.
+	Name *string
+
+	// The resolved image URI of the runtime version.
+	//
+	// This member is required.
+	ResolvedUri *string
+
+	// The current state of the runtime version.
+	//
+	// This member is required.
+	State RuntimeVersionState
+
+	// The compatibility matrix of the runtime version.
+	Compatibility *Compatibility
+
+	// Present only when State is PENDING_DELETION. The date and time at which the
+	// runtime version will be permanently deleted.
+	PendingDeletionAt *string
+
+	// The release notes associated with the runtime version.
+	ReleaseNotes *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RuntimeVersionInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RuntimeVersionInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RuntimeVersionInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_Arn, *v.Arn)
+	}
+	if v.Compatibility != nil {
+		s.WriteStruct(schemas.RuntimeVersionInfo_Compatibility)
+		v.Compatibility.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Created != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_Created, *v.Created)
+	}
+	if v.LastModified != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_LastModified, *v.LastModified)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_Name, *v.Name)
+	}
+	if v.PendingDeletionAt != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_PendingDeletionAt, *v.PendingDeletionAt)
+	}
+	if v.ReleaseNotes != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_ReleaseNotes, *v.ReleaseNotes)
+	}
+	if v.ResolvedUri != nil {
+		s.WriteString(schemas.RuntimeVersionInfo_ResolvedUri, *v.ResolvedUri)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.RuntimeVersionInfo_State, string(v.State))
+	}
+}
+func (v *RuntimeVersionInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RuntimeVersionInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RuntimeVersionInfo_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_Arn, v.Arn)
+		case schemas.RuntimeVersionInfo_Compatibility:
+			v.Compatibility = &Compatibility{}
+			return v.Compatibility.Deserialize(d)
+		case schemas.RuntimeVersionInfo_Created:
+			v.Created = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_Created, v.Created)
+		case schemas.RuntimeVersionInfo_LastModified:
+			v.LastModified = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_LastModified, v.LastModified)
+		case schemas.RuntimeVersionInfo_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_Name, v.Name)
+		case schemas.RuntimeVersionInfo_PendingDeletionAt:
+			v.PendingDeletionAt = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_PendingDeletionAt, v.PendingDeletionAt)
+		case schemas.RuntimeVersionInfo_ReleaseNotes:
+			v.ReleaseNotes = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_ReleaseNotes, v.ReleaseNotes)
+		case schemas.RuntimeVersionInfo_ResolvedUri:
+			v.ResolvedUri = new(string)
+			return d.ReadString(schemas.RuntimeVersionInfo_ResolvedUri, v.ResolvedUri)
+		case schemas.RuntimeVersionInfo_State:
+			var ev string
+			if err := d.ReadString(schemas.RuntimeVersionInfo_State, &ev); err != nil {
+				return err
+			}
+			v.State = RuntimeVersionState(ev)
+			return nil
 		}
 		return nil
 	})

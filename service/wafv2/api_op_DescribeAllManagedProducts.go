@@ -30,7 +30,8 @@ func (c *Client) DescribeAllManagedProducts(ctx context.Context, params *Describ
 type DescribeAllManagedProductsInput struct {
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -77,7 +78,9 @@ func (v *DescribeAllManagedProductsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeAllManagedProductsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeManagedProductDescriptors(s, schemas.DescribeAllManagedProductsResponse_ManagedProducts, v.ManagedProducts)
+	if v.ManagedProducts != nil {
+		serializeManagedProductDescriptors(s, schemas.DescribeAllManagedProductsResponse_ManagedProducts, v.ManagedProducts)
+	}
 }
 func (v *DescribeAllManagedProductsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeAllManagedProductsResponse, func(s *smithy.Schema) error {

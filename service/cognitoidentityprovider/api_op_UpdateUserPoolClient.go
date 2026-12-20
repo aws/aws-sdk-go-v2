@@ -227,6 +227,14 @@ type UpdateUserPoolClientInput struct {
 	//
 	//   - ALLOW_REFRESH_TOKEN_AUTH : Enable authflow to refresh tokens.
 	//
+	//   - ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request
+	//   GetDerivedToken token exchanges without an ActorToken . The issued token
+	//   represents the subject user directly.
+	//
+	//   - ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken
+	//   token exchanges that include an ActorToken . The issued token carries an act
+	//   claim that identifies the intermediary acting on the behalf of the subject.
+	//
 	// In some environments, you will see the values ADMIN_NO_SRP_AUTH ,
 	// CUSTOM_AUTH_FLOW_ONLY , or USER_PASSWORD_AUTH . You can't assign these legacy
 	// ExplicitAuthFlows values to user pool clients at the same time as values that
@@ -272,6 +280,29 @@ type UpdateUserPoolClientInput struct {
 	//
 	// Defaults to LEGACY .
 	PreventUserExistenceErrors types.PreventUserExistenceErrorTypes
+
+	// Specifies whether Amazon Cognito stores and manages this app client's secret in [Amazon Web Services Secrets Manager]
+	// instead of returning the plaintext value. When you set this parameter to true ,
+	// the response returns ClientSecretArn instead of ClientSecret . By default,
+	// Amazon Cognito rotates the secret every 7 days. You can change the rotation
+	// schedule in Secrets Manager.
+	//
+	// Set to true to migrate an existing generated secret into Secrets Manager, or
+	// false to move it back to Amazon Cognito and delete the Secrets Manager secret.
+	// If you omit this parameter, Amazon Cognito doesn't change how it manages the
+	// existing secret. Applies only to app clients that already have a generated
+	// secret.
+	//
+	// When you set it to true , Amazon Cognito starts managing the app client's secret
+	// in Secrets Manager and rotates it right away. If the app client has two secrets,
+	// that first rotation deletes the older one.
+	//
+	// When you set this parameter to false , Amazon Cognito immediately and
+	// permanently deletes the Secrets Manager secret. There's no recovery window.
+	// Applications that read the secret from Secrets Manager can no longer get it.
+	//
+	// [Amazon Web Services Secrets Manager]: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+	PublishSecretsInAWSSecretsManager *bool
 
 	// The list of user attributes that you want your app client to have read access
 	// to. After your user authenticates in your app, their access token authorizes
@@ -362,11 +393,15 @@ func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessTokenValidity != nil {
 		s.WriteInt32(schemas.UpdateUserPoolClientRequest_AccessTokenValidity, *v.AccessTokenValidity)
 	}
-	serializeOAuthFlowsType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	if v.AllowedOAuthFlows != nil {
+		serializeOAuthFlowsType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	}
 	if v.AllowedOAuthFlowsUserPoolClient != false {
 		s.WriteBool(schemas.UpdateUserPoolClientRequest_AllowedOAuthFlowsUserPoolClient, v.AllowedOAuthFlowsUserPoolClient)
 	}
-	serializeScopeListType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	if v.AllowedOAuthScopes != nil {
+		serializeScopeListType(s, schemas.UpdateUserPoolClientRequest_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	}
 	if v.AnalyticsConfiguration != nil {
 		s.WriteStruct(schemas.UpdateUserPoolClientRequest_AnalyticsConfiguration)
 		v.AnalyticsConfiguration.SerializeMembers(s)
@@ -375,7 +410,9 @@ func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AuthSessionValidity != nil {
 		s.WriteInt32(schemas.UpdateUserPoolClientRequest_AuthSessionValidity, *v.AuthSessionValidity)
 	}
-	serializeCallbackURLsListType(s, schemas.UpdateUserPoolClientRequest_CallbackURLs, v.CallbackURLs)
+	if v.CallbackURLs != nil {
+		serializeCallbackURLsListType(s, schemas.UpdateUserPoolClientRequest_CallbackURLs, v.CallbackURLs)
+	}
 	if v.ClientId != nil {
 		s.WriteString(schemas.UpdateUserPoolClientRequest_ClientId, *v.ClientId)
 	}
@@ -391,15 +428,24 @@ func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableTokenRevocation != nil {
 		s.WriteBool(schemas.UpdateUserPoolClientRequest_EnableTokenRevocation, *v.EnableTokenRevocation)
 	}
-	serializeExplicitAuthFlowsListType(s, schemas.UpdateUserPoolClientRequest_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	if v.ExplicitAuthFlows != nil {
+		serializeExplicitAuthFlowsListType(s, schemas.UpdateUserPoolClientRequest_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	}
 	if v.IdTokenValidity != nil {
 		s.WriteInt32(schemas.UpdateUserPoolClientRequest_IdTokenValidity, *v.IdTokenValidity)
 	}
-	serializeLogoutURLsListType(s, schemas.UpdateUserPoolClientRequest_LogoutURLs, v.LogoutURLs)
+	if v.LogoutURLs != nil {
+		serializeLogoutURLsListType(s, schemas.UpdateUserPoolClientRequest_LogoutURLs, v.LogoutURLs)
+	}
 	if v.PreventUserExistenceErrors != "" {
 		s.WriteString(schemas.UpdateUserPoolClientRequest_PreventUserExistenceErrors, string(v.PreventUserExistenceErrors))
 	}
-	serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_ReadAttributes, v.ReadAttributes)
+	if v.PublishSecretsInAWSSecretsManager != nil {
+		s.WriteBool(schemas.UpdateUserPoolClientRequest_PublishSecretsInAWSSecretsManager, *v.PublishSecretsInAWSSecretsManager)
+	}
+	if v.ReadAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_ReadAttributes, v.ReadAttributes)
+	}
 	if v.RefreshTokenRotation != nil {
 		s.WriteStruct(schemas.UpdateUserPoolClientRequest_RefreshTokenRotation)
 		v.RefreshTokenRotation.SerializeMembers(s)
@@ -408,7 +454,9 @@ func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RefreshTokenValidity != 0 {
 		s.WriteInt32(schemas.UpdateUserPoolClientRequest_RefreshTokenValidity, v.RefreshTokenValidity)
 	}
-	serializeSupportedIdentityProvidersListType(s, schemas.UpdateUserPoolClientRequest_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	if v.SupportedIdentityProviders != nil {
+		serializeSupportedIdentityProvidersListType(s, schemas.UpdateUserPoolClientRequest_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	}
 	if v.TokenValidityUnits != nil {
 		s.WriteStruct(schemas.UpdateUserPoolClientRequest_TokenValidityUnits)
 		v.TokenValidityUnits.SerializeMembers(s)
@@ -417,7 +465,9 @@ func (v *UpdateUserPoolClientInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.UpdateUserPoolClientRequest_UserPoolId, *v.UserPoolId)
 	}
-	serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_WriteAttributes, v.WriteAttributes)
+	if v.WriteAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UpdateUserPoolClientRequest_WriteAttributes, v.WriteAttributes)
+	}
 }
 
 // Represents the response from the server to the request to update the user pool

@@ -36,7 +36,8 @@ func (c *Client) ListAPIKeys(ctx context.Context, params *ListAPIKeysInput, optF
 type ListAPIKeysInput struct {
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -110,7 +111,9 @@ func (v *ListAPIKeysOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListAPIKeysOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAPIKeySummaries(s, schemas.ListAPIKeysResponse_APIKeySummaries, v.APIKeySummaries)
+	if v.APIKeySummaries != nil {
+		serializeAPIKeySummaries(s, schemas.ListAPIKeysResponse_APIKeySummaries, v.APIKeySummaries)
+	}
 	if v.ApplicationIntegrationURL != nil {
 		s.WriteString(schemas.ListAPIKeysResponse_ApplicationIntegrationURL, *v.ApplicationIntegrationURL)
 	}

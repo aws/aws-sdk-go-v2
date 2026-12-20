@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SpencerFrontendService.ListPublisherReports
+
+{"nextToken":"__NextToken__","reports":[{"createdAt":946684800,"granularity":"WEEKLY","period":{"endDate":"__EndDate__","startDate":"__StartDate__"},"reportId":"__ReportId__","reportType":"SUMMARY","sizeInBytes":1},{"createdAt":946684800,"granularity":"WEEKLY","period":{"endDate":"__EndDate__","startDate":"__StartDate__"},"reportId":"__ReportId__","reportType":"SUMMARY","sizeInBytes":1}]}

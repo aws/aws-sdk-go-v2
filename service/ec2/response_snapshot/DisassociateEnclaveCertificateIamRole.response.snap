@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateEnclaveCertificateIamRoleResponse><return>true</return></DisassociateEnclaveCertificateIamRoleResponse>

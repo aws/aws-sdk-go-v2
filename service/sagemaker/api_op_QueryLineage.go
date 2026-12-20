@@ -58,6 +58,10 @@ type QueryLineageInput struct {
 	// [Associations]: https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html
 	IncludeEdges *bool
 
+	// Set to True to include the Source of each lineage entity in the response. The
+	// default is False .
+	IncludeSource *bool
+
 	// The maximum depth in lineage relationships from the StartArns that are
 	// traversed. Depth is a measure of the number of Associations from the StartArn
 	// entity to the matched results.
@@ -96,6 +100,9 @@ func (v *QueryLineageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IncludeEdges != nil {
 		s.WriteBool(schemas.QueryLineageRequest_IncludeEdges, *v.IncludeEdges)
 	}
+	if v.IncludeSource != nil {
+		s.WriteBool(schemas.QueryLineageRequest_IncludeSource, *v.IncludeSource)
+	}
 	if v.MaxDepth != nil {
 		s.WriteInt32(schemas.QueryLineageRequest_MaxDepth, *v.MaxDepth)
 	}
@@ -105,7 +112,9 @@ func (v *QueryLineageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.QueryLineageRequest_NextToken, *v.NextToken)
 	}
-	serializeQueryLineageStartArns(s, schemas.QueryLineageRequest_StartArns, v.StartArns)
+	if v.StartArns != nil {
+		serializeQueryLineageStartArns(s, schemas.QueryLineageRequest_StartArns, v.StartArns)
+	}
 }
 
 type QueryLineageOutput struct {
@@ -133,11 +142,15 @@ func (v *QueryLineageOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *QueryLineageOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEdges(s, schemas.QueryLineageResponse_Edges, v.Edges)
+	if v.Edges != nil {
+		serializeEdges(s, schemas.QueryLineageResponse_Edges, v.Edges)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.QueryLineageResponse_NextToken, *v.NextToken)
 	}
-	serializeVertices(s, schemas.QueryLineageResponse_Vertices, v.Vertices)
+	if v.Vertices != nil {
+		serializeVertices(s, schemas.QueryLineageResponse_Vertices, v.Vertices)
+	}
 }
 func (v *QueryLineageOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.QueryLineageResponse, func(s *smithy.Schema) error {

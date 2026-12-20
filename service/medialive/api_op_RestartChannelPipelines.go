@@ -51,7 +51,9 @@ func (v *RestartChannelPipelinesInput) SerializeMembers(s smithy.ShapeSerializer
 	if v.ChannelId != nil {
 		s.WriteString(schemas.RestartChannelPipelinesRequest_ChannelId, *v.ChannelId)
 	}
-	serialize__listOfChannelPipelineIdToRestart(s, schemas.RestartChannelPipelinesRequest_PipelineIds, v.PipelineIds)
+	if v.PipelineIds != nil {
+		serialize__listOfChannelPipelineIdToRestart(s, schemas.RestartChannelPipelinesRequest_PipelineIds, v.PipelineIds)
+	}
 }
 
 // Placeholder documentation for RestartChannelPipelinesResponse
@@ -98,6 +100,12 @@ type RestartChannelPipelinesOutput struct {
 
 	// Specification of network and file inputs for this channel
 	InputSpecification *types.InputSpecification
+
+	// Specification of the JPEG XS (TR-07) input for this channel. This field is
+	// present only on a channel that ingests JPEG XS video in an MPEG-2 transport
+	// stream. Such a channel uses this specification instead of inputSpecification,
+	// and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+	JpegXsInputSpecification *types.JpegXsInputSpecification
 
 	// Linked Channel Settings for this channel.
 	LinkedChannelSettings *types.DescribeLinkedChannelSettings
@@ -166,9 +174,15 @@ func (v *RestartChannelPipelinesOutput) SerializeMembers(s smithy.ShapeSerialize
 		v.ChannelEngineVersion.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOf__string(s, schemas.RestartChannelPipelinesResponse_ChannelSecurityGroups, v.ChannelSecurityGroups)
-	serialize__listOfOutputDestination(s, schemas.RestartChannelPipelinesResponse_Destinations, v.Destinations)
-	serialize__listOfChannelEgressEndpoint(s, schemas.RestartChannelPipelinesResponse_EgressEndpoints, v.EgressEndpoints)
+	if v.ChannelSecurityGroups != nil {
+		serialize__listOf__string(s, schemas.RestartChannelPipelinesResponse_ChannelSecurityGroups, v.ChannelSecurityGroups)
+	}
+	if v.Destinations != nil {
+		serialize__listOfOutputDestination(s, schemas.RestartChannelPipelinesResponse_Destinations, v.Destinations)
+	}
+	if v.EgressEndpoints != nil {
+		serialize__listOfChannelEgressEndpoint(s, schemas.RestartChannelPipelinesResponse_EgressEndpoints, v.EgressEndpoints)
+	}
 	if v.EncoderSettings != nil {
 		s.WriteStruct(schemas.RestartChannelPipelinesResponse_EncoderSettings)
 		v.EncoderSettings.SerializeMembers(s)
@@ -182,10 +196,17 @@ func (v *RestartChannelPipelinesOutput) SerializeMembers(s smithy.ShapeSerialize
 		v.InferenceSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfInputAttachment(s, schemas.RestartChannelPipelinesResponse_InputAttachments, v.InputAttachments)
+	if v.InputAttachments != nil {
+		serialize__listOfInputAttachment(s, schemas.RestartChannelPipelinesResponse_InputAttachments, v.InputAttachments)
+	}
 	if v.InputSpecification != nil {
 		s.WriteStruct(schemas.RestartChannelPipelinesResponse_InputSpecification)
 		v.InputSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JpegXsInputSpecification != nil {
+		s.WriteStruct(schemas.RestartChannelPipelinesResponse_JpegXsInputSpecification)
+		v.JpegXsInputSpecification.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.LinkedChannelSettings != nil {
@@ -207,7 +228,9 @@ func (v *RestartChannelPipelinesOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.Name != nil {
 		s.WriteString(schemas.RestartChannelPipelinesResponse_Name, *v.Name)
 	}
-	serialize__listOfPipelineDetail(s, schemas.RestartChannelPipelinesResponse_PipelineDetails, v.PipelineDetails)
+	if v.PipelineDetails != nil {
+		serialize__listOfPipelineDetail(s, schemas.RestartChannelPipelinesResponse_PipelineDetails, v.PipelineDetails)
+	}
 	if v.PipelinesRunningCount != nil {
 		s.WriteInt32(schemas.RestartChannelPipelinesResponse_PipelinesRunningCount, *v.PipelinesRunningCount)
 	}
@@ -217,7 +240,9 @@ func (v *RestartChannelPipelinesOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.State != "" {
 		s.WriteString(schemas.RestartChannelPipelinesResponse_State, string(v.State))
 	}
-	serializeTags(s, schemas.RestartChannelPipelinesResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.RestartChannelPipelinesResponse_Tags, v.Tags)
+	}
 	if v.Vpc != nil {
 		s.WriteStruct(schemas.RestartChannelPipelinesResponse_Vpc)
 		v.Vpc.SerializeMembers(s)
@@ -266,6 +291,9 @@ func (v *RestartChannelPipelinesOutput) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.RestartChannelPipelinesResponse_InputSpecification:
 			v.InputSpecification = &types.InputSpecification{}
 			return v.InputSpecification.Deserialize(d)
+		case schemas.RestartChannelPipelinesResponse_JpegXsInputSpecification:
+			v.JpegXsInputSpecification = &types.JpegXsInputSpecification{}
+			return v.JpegXsInputSpecification.Deserialize(d)
 		case schemas.RestartChannelPipelinesResponse_LinkedChannelSettings:
 			v.LinkedChannelSettings = &types.DescribeLinkedChannelSettings{}
 			return v.LinkedChannelSettings.Deserialize(d)

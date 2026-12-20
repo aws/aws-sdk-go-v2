@@ -29,6 +29,12 @@ func (c *Client) ListClusters(ctx context.Context, params *ListClustersInput, op
 
 type ListClustersInput struct {
 
+	// Specifies whether to include deleted clusters that you can still recover. If
+	// true , the list includes deleted clusters whose recoverableUntil time hasn't
+	// passed. If you omit this parameter or specify false , deleted clusters aren't
+	// listed.
+	IncludeDeleted *bool
+
 	// An optional parameter that specifies the maximum number of results to return.
 	// You can use nextToken to display the next page of results.
 	MaxResults *int32
@@ -48,6 +54,9 @@ func (v *ListClustersInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListClustersInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IncludeDeleted != nil {
+		s.WriteBool(schemas.ListClustersInput_includeDeleted, *v.IncludeDeleted)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.ListClustersInput_maxResults, *v.MaxResults)
 	}
@@ -81,7 +90,9 @@ func (v *ListClustersOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListClustersOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterList(s, schemas.ListClustersOutput_clusters, v.Clusters)
+	if v.Clusters != nil {
+		serializeClusterList(s, schemas.ListClustersOutput_clusters, v.Clusters)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListClustersOutput_nextToken, *v.NextToken)
 	}

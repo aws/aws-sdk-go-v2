@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"approximateNumberOfBufferedRows":1,"errorCode":"kms_key_disabled","errorMessage":"__ErrorMessage__","state":"active"}

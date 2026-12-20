@@ -5,7 +5,9 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -47,7 +49,7 @@ func (c *Client) CreateVolume(ctx context.Context, params *CreateVolumeInput, op
 
 type CreateVolumeInput struct {
 
-	// The ID of the Availability Zone in which to create the volume. For example,
+	// The name of the Availability Zone in which to create the volume. For example,
 	// us-east-1a .
 	//
 	// Either AvailabilityZone or AvailabilityZoneId must be specified, but not both.
@@ -84,16 +86,20 @@ type CreateVolumeInput struct {
 	Encrypted *bool
 
 	// The number of I/O operations per second (IOPS) to provision for the volume.
-	// Required for io1 and io2 volumes. Optional for gp3 volumes. Omit for all other
-	// volume types.
+	// Required for io1 , io2 , and io2a volumes. Optional for gp3 and gp3a volumes.
+	// Omit for all other volume types.
 	//
 	// Valid ranges:
 	//
 	//   - gp3: 3,000 (default) - 80,000 IOPS
 	//
+	//   - gp3a: 1,000 - 80,000 IOPS. Default: 3,000
+	//
 	//   - io1: 100 - 64,000 IOPS
 	//
 	//   - io2: 100 - 256,000 IOPS
+	//
+	//   - io2a: 100 - 256,000 IOPS
 	//
 	// [Instances built on the Nitro System]can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.
 	//
@@ -123,12 +129,17 @@ type CreateVolumeInput struct {
 
 	// Indicates whether to enable Amazon EBS Multi-Attach. If you enable
 	// Multi-Attach, you can attach the volume to up to 16 [Instances built on the Nitro System]in the same Availability
-	// Zone. This parameter is supported with io1 and io2 volumes only. For more
-	// information, see [Amazon EBS Multi-Attach]in the Amazon EBS User Guide.
+	// Zone. This parameter is supported with io1 , io2 , and io2a volumes only. For
+	// more information, see [Amazon EBS Multi-Attach]in the Amazon EBS User Guide.
 	//
 	// [Instances built on the Nitro System]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
 	// [Amazon EBS Multi-Attach]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
 	MultiAttachEnabled *bool
+
+	// The Multi-Availability Zone configuration for the volume. To create a
+	// Multi-Availability Zone volume, specify the configuration type and the standby
+	// Availability Zone.
+	MultiAvailabilityZoneConfiguration *types.MultiAvailabilityZoneVolumeConfigurationRequest
 
 	// Reserved for internal use.
 	Operator *types.OperatorRequest
@@ -151,9 +162,13 @@ type CreateVolumeInput struct {
 	//
 	//   - gp3: 1 - 65,536 GiB
 	//
+	//   - gp3a: 1 - 65,536 GiB
+	//
 	//   - io1: 4 - 16,384 GiB
 	//
 	//   - io2: 4 - 65,536 GiB
+	//
+	//   - io2a: 4 - 65,536 GiB
 	//
 	//   - st1 and sc1: 125 - 16,384 GiB
 	//
@@ -167,11 +182,31 @@ type CreateVolumeInput struct {
 	// The tags to apply to the volume during creation.
 	TagSpecifications []types.TagSpecification
 
-	// The throughput to provision for the volume, in MiB/s. Supported for gp3 volumes
-	// only. Omit for all other volume types.
+	// The throughput to provision for the volume, in MiB/s. Supported for gp3 and gp3a
+	// volumes only. Omit for all other volume types.
 	//
 	// Valid Range: 125 - 2000 MiB/s
 	Throughput *int32
+
+	// Specifies whether the volume reports TRIM support to the operating system when
+	// the volume is attached to an EC2 instance. Amazon EBS applies this intent only
+	// when the volume attaches to an EC2 instance, and TRIM support on the volume
+	// stays the same for the life of the attachment. To check whether an attached
+	// volume is reporting TRIM support, use TrimState in the attachments of the
+	// volume using DescribeVolumes . Volumes created from a snapshot don't inherit the
+	// source volume's setting. For more information, see [Amazon EBS TRIM]in the Amazon EBS User Guide.
+	//
+	// If you omit this parameter, the default is enabled for gp3a and io2a volumes,
+	// and disabled for gp2 , gp3 , io1 , io2 , sc1 , and st1 volumes.
+	//
+	// Valid values:
+	//
+	//   - enabled : The volume reports TRIM support to the operating system.
+	//
+	//   - disabled : The volume does not report TRIM support to the operating system.
+	//
+	// [Amazon EBS TRIM]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+	TrimOnAttach types.TrimOnAttach
 
 	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume
 	// initialization rate), in MiB/s, at which to download the snapshot blocks from
@@ -199,11 +234,18 @@ type CreateVolumeInput struct {
 	// [Initialize Amazon EBS volumes]: https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *types.VolumePlacement
+
 	// The volume type. This parameter can be one of the following values:
 	//
 	//   - General Purpose SSD: gp2 | gp3
 	//
+	//   - General Purpose Adaptive SSD: gp3a
+	//
 	//   - Provisioned IOPS SSD: io1 | io2
+	//
+	//   - Provisioned IOPS Adaptive SSD: io2a
 	//
 	//   - Throughput Optimized HDD: st1
 	//
@@ -222,6 +264,78 @@ type CreateVolumeInput struct {
 	VolumeType types.VolumeType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateVolumeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateVolumeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateVolumeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.CreateVolumeRequest_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CreateVolumeRequest_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateVolumeRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateVolumeRequest_DryRun, *v.DryRun)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.CreateVolumeRequest_Encrypted, *v.Encrypted)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.CreateVolumeRequest_Iops, *v.Iops)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CreateVolumeRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.MultiAttachEnabled != nil {
+		s.WriteBool(schemas.CreateVolumeRequest_MultiAttachEnabled, *v.MultiAttachEnabled)
+	}
+	if v.MultiAvailabilityZoneConfiguration != nil {
+		s.WriteStruct(schemas.CreateVolumeRequest_MultiAvailabilityZoneConfiguration)
+		v.MultiAvailabilityZoneConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Operator != nil {
+		s.WriteStruct(schemas.CreateVolumeRequest_Operator)
+		v.Operator.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutpostArn != nil {
+		s.WriteString(schemas.CreateVolumeRequest_OutpostArn, *v.OutpostArn)
+	}
+	if v.Size != nil {
+		s.WriteInt32(schemas.CreateVolumeRequest_Size, *v.Size)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.CreateVolumeRequest_SnapshotId, *v.SnapshotId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateVolumeRequest_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Throughput != nil {
+		s.WriteInt32(schemas.CreateVolumeRequest_Throughput, *v.Throughput)
+	}
+	if v.TrimOnAttach != "" {
+		s.WriteString(schemas.CreateVolumeRequest_TrimOnAttach, string(v.TrimOnAttach))
+	}
+	if v.VolumeInitializationRate != nil {
+		s.WriteInt32(schemas.CreateVolumeRequest_VolumeInitializationRate, *v.VolumeInitializationRate)
+	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.CreateVolumeRequest_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VolumeType != "" {
+		s.WriteString(schemas.CreateVolumeRequest_VolumeType, string(v.VolumeType))
+	}
 }
 
 // Describes a volume.
@@ -249,10 +363,10 @@ type CreateVolumeOutput struct {
 	// Indicates whether the volume was created using fast snapshot restore.
 	FastRestored *bool
 
-	// The number of I/O operations per second (IOPS). For gp3 , io1 , and io2
-	// volumes, this represents the number of IOPS that are provisioned for the volume.
-	// For gp2 volumes, this represents the baseline performance of the volume and the
-	// rate at which the volume accumulates I/O credits for bursting.
+	// The number of I/O operations per second (IOPS). For gp3 , gp3a , io1 , io2 , and
+	// io2a volumes, this represents the number of IOPS that are provisioned for the
+	// volume. For gp2 volumes, this represents the baseline performance of the volume
+	// and the rate at which the volume accumulates I/O credits for bursting.
 	Iops *int32
 
 	// The Amazon Resource Name (ARN) of the KMS key that was used to protect the
@@ -261,6 +375,10 @@ type CreateVolumeOutput struct {
 
 	// Indicates whether Amazon EBS Multi-Attach is enabled.
 	MultiAttachEnabled *bool
+
+	// The Multi-Availability Zone configuration of the volume. Returned only for
+	// Multi-Availability Zone volumes.
+	MultiAvailabilityZoneConfiguration *types.MultiAvailabilityZoneVolumeConfiguration
 
 	// The service provider that manages the volume.
 	Operator *types.OperatorResponse
@@ -295,6 +413,23 @@ type CreateVolumeOutput struct {
 	// The throughput that the volume supports, in MiB/s.
 	Throughput *int32
 
+	// Specifies whether the volume reports TRIM support to the operating system when
+	// the volume is attached to an EC2 instance. Amazon EBS applies this intent only
+	// when the volume attaches to an EC2 instance, and TRIM support on the volume
+	// stays the same for the life of the attachment. To check whether an attached
+	// volume is reporting TRIM support, use TrimState in the attachments of the
+	// volume. Volumes created from a snapshot don't inherit the source volume's
+	// setting. For more information, see [Amazon EBS TRIM]in the Amazon EBS User Guide.
+	//
+	// Valid values:
+	//
+	//   - enabled : The volume reports TRIM support to the operating system.
+	//
+	//   - disabled : The volume does not report TRIM support to the operating system.
+	//
+	// [Amazon EBS TRIM]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+	TrimOnAttach types.TrimOnAttach
+
 	// The Amazon Resource Name (ARN) of the volume.
 	VolumeArn *string
 
@@ -306,6 +441,9 @@ type CreateVolumeOutput struct {
 	// volume initialization rate was specified, the value is null .
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *types.VolumePlacementResponse
+
 	// The volume type.
 	VolumeType types.VolumeType
 
@@ -315,13 +453,202 @@ type CreateVolumeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateVolumeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Volume)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateVolumeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachments != nil {
+		serializeVolumeAttachmentList(s, schemas.Volume_Attachments, v.Attachments)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.Volume_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.Volume_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.Volume_CreateTime, *v.CreateTime)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.Volume_Encrypted, *v.Encrypted)
+	}
+	if v.FastRestored != nil {
+		s.WriteBool(schemas.Volume_FastRestored, *v.FastRestored)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.Volume_Iops, *v.Iops)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.Volume_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.MultiAttachEnabled != nil {
+		s.WriteBool(schemas.Volume_MultiAttachEnabled, *v.MultiAttachEnabled)
+	}
+	if v.MultiAvailabilityZoneConfiguration != nil {
+		s.WriteStruct(schemas.Volume_MultiAvailabilityZoneConfiguration)
+		v.MultiAvailabilityZoneConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Operator != nil {
+		s.WriteStruct(schemas.Volume_Operator)
+		v.Operator.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutpostArn != nil {
+		s.WriteString(schemas.Volume_OutpostArn, *v.OutpostArn)
+	}
+	if v.OwnerId != nil {
+		s.WriteString(schemas.Volume_OwnerId, *v.OwnerId)
+	}
+	if v.Size != nil {
+		s.WriteInt32(schemas.Volume_Size, *v.Size)
+	}
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.Volume_SnapshotId, *v.SnapshotId)
+	}
+	if v.SourceVolumeId != nil {
+		s.WriteString(schemas.Volume_SourceVolumeId, *v.SourceVolumeId)
+	}
+	if v.SseType != "" {
+		s.WriteString(schemas.Volume_SseType, string(v.SseType))
+	}
+	if v.State != "" {
+		s.WriteString(schemas.Volume_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Volume_Tags, v.Tags)
+	}
+	if v.Throughput != nil {
+		s.WriteInt32(schemas.Volume_Throughput, *v.Throughput)
+	}
+	if v.TrimOnAttach != "" {
+		s.WriteString(schemas.Volume_TrimOnAttach, string(v.TrimOnAttach))
+	}
+	if v.VolumeArn != nil {
+		s.WriteString(schemas.Volume_VolumeArn, *v.VolumeArn)
+	}
+	if v.VolumeId != nil {
+		s.WriteString(schemas.Volume_VolumeId, *v.VolumeId)
+	}
+	if v.VolumeInitializationRate != nil {
+		s.WriteInt32(schemas.Volume_VolumeInitializationRate, *v.VolumeInitializationRate)
+	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.Volume_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VolumeType != "" {
+		s.WriteString(schemas.Volume_VolumeType, string(v.VolumeType))
+	}
+}
+func (v *CreateVolumeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Volume, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Volume_Attachments:
+			return deserializeVolumeAttachmentList(d, schemas.Volume_Attachments, &v.Attachments)
+		case schemas.Volume_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.Volume_AvailabilityZone, v.AvailabilityZone)
+		case schemas.Volume_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.Volume_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.Volume_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.Volume_CreateTime, v.CreateTime)
+		case schemas.Volume_Encrypted:
+			v.Encrypted = new(bool)
+			return d.ReadBool(schemas.Volume_Encrypted, v.Encrypted)
+		case schemas.Volume_FastRestored:
+			v.FastRestored = new(bool)
+			return d.ReadBool(schemas.Volume_FastRestored, v.FastRestored)
+		case schemas.Volume_Iops:
+			v.Iops = new(int32)
+			return d.ReadInt32(schemas.Volume_Iops, v.Iops)
+		case schemas.Volume_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.Volume_KmsKeyId, v.KmsKeyId)
+		case schemas.Volume_MultiAttachEnabled:
+			v.MultiAttachEnabled = new(bool)
+			return d.ReadBool(schemas.Volume_MultiAttachEnabled, v.MultiAttachEnabled)
+		case schemas.Volume_MultiAvailabilityZoneConfiguration:
+			v.MultiAvailabilityZoneConfiguration = &types.MultiAvailabilityZoneVolumeConfiguration{}
+			return v.MultiAvailabilityZoneConfiguration.Deserialize(d)
+		case schemas.Volume_Operator:
+			v.Operator = &types.OperatorResponse{}
+			return v.Operator.Deserialize(d)
+		case schemas.Volume_OutpostArn:
+			v.OutpostArn = new(string)
+			return d.ReadString(schemas.Volume_OutpostArn, v.OutpostArn)
+		case schemas.Volume_OwnerId:
+			v.OwnerId = new(string)
+			return d.ReadString(schemas.Volume_OwnerId, v.OwnerId)
+		case schemas.Volume_Size:
+			v.Size = new(int32)
+			return d.ReadInt32(schemas.Volume_Size, v.Size)
+		case schemas.Volume_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.Volume_SnapshotId, v.SnapshotId)
+		case schemas.Volume_SourceVolumeId:
+			v.SourceVolumeId = new(string)
+			return d.ReadString(schemas.Volume_SourceVolumeId, v.SourceVolumeId)
+		case schemas.Volume_SseType:
+			var ev string
+			if err := d.ReadString(schemas.Volume_SseType, &ev); err != nil {
+				return err
+			}
+			v.SseType = types.SSEType(ev)
+			return nil
+		case schemas.Volume_State:
+			var ev string
+			if err := d.ReadString(schemas.Volume_State, &ev); err != nil {
+				return err
+			}
+			v.State = types.VolumeState(ev)
+			return nil
+		case schemas.Volume_Tags:
+			return deserializeTagList(d, schemas.Volume_Tags, &v.Tags)
+		case schemas.Volume_Throughput:
+			v.Throughput = new(int32)
+			return d.ReadInt32(schemas.Volume_Throughput, v.Throughput)
+		case schemas.Volume_TrimOnAttach:
+			var ev string
+			if err := d.ReadString(schemas.Volume_TrimOnAttach, &ev); err != nil {
+				return err
+			}
+			v.TrimOnAttach = types.TrimOnAttach(ev)
+			return nil
+		case schemas.Volume_VolumeArn:
+			v.VolumeArn = new(string)
+			return d.ReadString(schemas.Volume_VolumeArn, v.VolumeArn)
+		case schemas.Volume_VolumeId:
+			v.VolumeId = new(string)
+			return d.ReadString(schemas.Volume_VolumeId, v.VolumeId)
+		case schemas.Volume_VolumeInitializationRate:
+			v.VolumeInitializationRate = new(int32)
+			return d.ReadInt32(schemas.Volume_VolumeInitializationRate, v.VolumeInitializationRate)
+		case schemas.Volume_VolumePlacement:
+			v.VolumePlacement = &types.VolumePlacementResponse{}
+			return v.VolumePlacement.Deserialize(d)
+		case schemas.Volume_VolumeType:
+			var ev string
+			if err := d.ReadString(schemas.Volume_VolumeType, &ev); err != nil {
+				return err
+			}
+			v.VolumeType = types.VolumeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateVolumeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateVolume, schemas.CreateVolumeRequest, schemas.Volume)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateVolume, schemas.CreateVolumeRequest, schemas.Volume), output: &CreateVolumeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,616 +4,540 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
+	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DeleteReportDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DeleteReportDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeReportDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DescribeReportDefinitions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyReportDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ModifyReportDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutReportDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "PutReportDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSOrigamiServiceGatewayService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "AWSOrigamiServiceGatewayService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSOrigamiServiceGatewayService = smithy.NewServiceSchema(_AWSOrigamiServiceGatewayService, "2017-01-06")
-
-var AdditionalArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "AdditionalArtifact",
-}, smithy.ShapeTypeEnum, 3)
-var AdditionalArtifact_REDSHIFT *smithy.Schema
-
-var AdditionalArtifact_QUICKSIGHT *smithy.Schema
-
-var AdditionalArtifact_ATHENA *smithy.Schema
-
-var _AdditionalArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "AdditionalArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalArtifactList_member *smithy.Schema
-
-var AWSRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "AWSRegion",
-}, smithy.ShapeTypeEnum, 28)
-var AWSRegion_CAPE_TOWN *smithy.Schema
-
-var AWSRegion_HONG_KONG *smithy.Schema
-
-var AWSRegion_MUMBAI *smithy.Schema
-
-var AWSRegion_HYDERABAD *smithy.Schema
-
-var AWSRegion_SINGAPORE *smithy.Schema
-
-var AWSRegion_SYDNEY *smithy.Schema
-
-var AWSRegion_JAKARTA *smithy.Schema
-
-var AWSRegion_TOKYO *smithy.Schema
-
-var AWSRegion_SEOUL *smithy.Schema
-
-var AWSRegion_OSAKA *smithy.Schema
-
-var AWSRegion_CANADA_CENTRAL *smithy.Schema
-
-var AWSRegion_FRANKFURT *smithy.Schema
-
-var AWSRegion_ZURICH *smithy.Schema
-
-var AWSRegion_IRELAND *smithy.Schema
-
-var AWSRegion_LONDON *smithy.Schema
-
-var AWSRegion_PARIS *smithy.Schema
-
-var AWSRegion_STOCKHOLM *smithy.Schema
-
-var AWSRegion_MILANO *smithy.Schema
-
-var AWSRegion_SPAIN *smithy.Schema
-
-var AWSRegion_UAE *smithy.Schema
-
-var AWSRegion_BAHRAIN *smithy.Schema
-
-var AWSRegion_SAO_PAULO *smithy.Schema
-
-var AWSRegion_US_STANDARD *smithy.Schema
-
-var AWSRegion_OHIO *smithy.Schema
-
-var AWSRegion_NORTHERN_CALIFORNIA *smithy.Schema
-
-var AWSRegion_OREGON *smithy.Schema
-
-var AWSRegion_BEIJING *smithy.Schema
-
-var AWSRegion_NINGXIA *smithy.Schema
-
-var _BillingViewArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "BillingViewArn",
-}, smithy.ShapeTypeString, 0)
-
-var CompressionFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "CompressionFormat",
-}, smithy.ShapeTypeEnum, 3)
-var CompressionFormat_ZIP *smithy.Schema
-
-var CompressionFormat_GZIP *smithy.Schema
-
-var CompressionFormat_Parquet *smithy.Schema
-
-var _DeleteResponseMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DeleteResponseMessage",
-}, smithy.ShapeTypeString, 0)
-
-var DuplicateReportNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DuplicateReportNameException",
-}, smithy.ShapeTypeStructure, 1)
-var DuplicateReportNameException_Message *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var InternalErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "InternalErrorException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalErrorException_Message *smithy.Schema
-
-var _LastDelivery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "LastDelivery",
-}, smithy.ShapeTypeString, 0)
-
-var LastStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "LastStatus",
-}, smithy.ShapeTypeEnum, 3)
-var LastStatus_SUCCESS *smithy.Schema
-
-var LastStatus_ERROR_PERMISSIONS *smithy.Schema
-
-var LastStatus_ERROR_NO_BUCKET *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RefreshClosedReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "RefreshClosedReports",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ReportDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportDefinition",
-}, smithy.ShapeTypeStructure, 13)
-var ReportDefinition_ReportName *smithy.Schema
-
-var ReportDefinition_TimeUnit *smithy.Schema
-
-var ReportDefinition_Format *smithy.Schema
-
-var ReportDefinition_Compression *smithy.Schema
-
-var ReportDefinition_AdditionalSchemaElements *smithy.Schema
-
-var ReportDefinition_S3Bucket *smithy.Schema
-
-var ReportDefinition_S3Prefix *smithy.Schema
-
-var ReportDefinition_S3Region *smithy.Schema
-
-var ReportDefinition_AdditionalArtifacts *smithy.Schema
-
-var ReportDefinition_RefreshClosedReports *smithy.Schema
-
-var ReportDefinition_ReportVersioning *smithy.Schema
-
-var ReportDefinition_BillingViewArn *smithy.Schema
-
-var ReportDefinition_ReportStatus *smithy.Schema
-
-var _ReportDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _ReportDefinitionList_member *smithy.Schema
-
-var ReportFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ReportFormat_CSV *smithy.Schema
-
-var ReportFormat_Parquet *smithy.Schema
-
-var ReportLimitReachedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportLimitReachedException",
-}, smithy.ShapeTypeStructure, 1)
-var ReportLimitReachedException_Message *smithy.Schema
-
-var _ReportName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportName",
-}, smithy.ShapeTypeString, 0)
-
-var ReportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportStatus",
-}, smithy.ShapeTypeStructure, 2)
-var ReportStatus_lastDelivery *smithy.Schema
-
-var ReportStatus_lastStatus *smithy.Schema
-
-var ReportVersioning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ReportVersioning",
-}, smithy.ShapeTypeEnum, 2)
-var ReportVersioning_CREATE_NEW_REPORT *smithy.Schema
-
-var ReportVersioning_OVERWRITE_REPORT *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Prefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "S3Prefix",
-}, smithy.ShapeTypeString, 0)
-
-var SchemaElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "SchemaElement",
-}, smithy.ShapeTypeEnum, 3)
-var SchemaElement_RESOURCES *smithy.Schema
-
-var SchemaElement_SPLIT_COST_ALLOCATION_DATA *smithy.Schema
-
-var SchemaElement_MANUAL_DISCOUNT_COMPATIBILITY *smithy.Schema
-
-var _SchemaElementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "SchemaElementList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaElementList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TimeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TimeUnit",
-}, smithy.ShapeTypeEnum, 3)
-var TimeUnit_HOURLY *smithy.Schema
-
-var TimeUnit_DAILY *smithy.Schema
-
-var TimeUnit_MONTHLY *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var ValidationException_Message *smithy.Schema
-
-var DeleteReportDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DeleteReportDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteReportDefinitionRequest_ReportName *smithy.Schema
-
-var DeleteReportDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DeleteReportDefinitionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteReportDefinitionResponse_ResponseMessage *smithy.Schema
-
-var DescribeReportDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DescribeReportDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReportDefinitionsRequest_MaxResults *smithy.Schema
-
-var DescribeReportDefinitionsRequest_NextToken *smithy.Schema
-
-var DescribeReportDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "DescribeReportDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReportDefinitionsResponse_ReportDefinitions *smithy.Schema
-
-var DescribeReportDefinitionsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ReportName *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ModifyReportDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ModifyReportDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ModifyReportDefinitionRequest_ReportName *smithy.Schema
-
-var ModifyReportDefinitionRequest_ReportDefinition *smithy.Schema
-
-var ModifyReportDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "ModifyReportDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutReportDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "PutReportDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutReportDefinitionRequest_ReportDefinition *smithy.Schema
-
-var PutReportDefinitionRequest_Tags *smithy.Schema
-
-var PutReportDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "PutReportDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ReportName *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ReportName *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.costandusagereportservice",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AdditionalArtifact_REDSHIFT = AdditionalArtifact.AddMember("REDSHIFT", smithyprelude.Unit)
-
-	AdditionalArtifact_QUICKSIGHT = AdditionalArtifact.AddMember("QUICKSIGHT", smithyprelude.Unit)
-
-	AdditionalArtifact_ATHENA = AdditionalArtifact.AddMember("ATHENA", smithyprelude.Unit)
-
-	_AdditionalArtifactList_member = _AdditionalArtifactList.AddMember("member", AdditionalArtifact)
-
-	AWSRegion_CAPE_TOWN = AWSRegion.AddMember("CAPE_TOWN", smithyprelude.Unit)
-
-	AWSRegion_HONG_KONG = AWSRegion.AddMember("HONG_KONG", smithyprelude.Unit)
-
-	AWSRegion_MUMBAI = AWSRegion.AddMember("MUMBAI", smithyprelude.Unit)
-
-	AWSRegion_HYDERABAD = AWSRegion.AddMember("HYDERABAD", smithyprelude.Unit)
-
-	AWSRegion_SINGAPORE = AWSRegion.AddMember("SINGAPORE", smithyprelude.Unit)
-
-	AWSRegion_SYDNEY = AWSRegion.AddMember("SYDNEY", smithyprelude.Unit)
-
-	AWSRegion_JAKARTA = AWSRegion.AddMember("JAKARTA", smithyprelude.Unit)
-
-	AWSRegion_TOKYO = AWSRegion.AddMember("TOKYO", smithyprelude.Unit)
-
-	AWSRegion_SEOUL = AWSRegion.AddMember("SEOUL", smithyprelude.Unit)
-
-	AWSRegion_OSAKA = AWSRegion.AddMember("OSAKA", smithyprelude.Unit)
-
-	AWSRegion_CANADA_CENTRAL = AWSRegion.AddMember("CANADA_CENTRAL", smithyprelude.Unit)
-
-	AWSRegion_FRANKFURT = AWSRegion.AddMember("FRANKFURT", smithyprelude.Unit)
-
-	AWSRegion_ZURICH = AWSRegion.AddMember("ZURICH", smithyprelude.Unit)
-
-	AWSRegion_IRELAND = AWSRegion.AddMember("IRELAND", smithyprelude.Unit)
-
-	AWSRegion_LONDON = AWSRegion.AddMember("LONDON", smithyprelude.Unit)
-
-	AWSRegion_PARIS = AWSRegion.AddMember("PARIS", smithyprelude.Unit)
-
-	AWSRegion_STOCKHOLM = AWSRegion.AddMember("STOCKHOLM", smithyprelude.Unit)
-
-	AWSRegion_MILANO = AWSRegion.AddMember("MILANO", smithyprelude.Unit)
-
-	AWSRegion_SPAIN = AWSRegion.AddMember("SPAIN", smithyprelude.Unit)
-
-	AWSRegion_UAE = AWSRegion.AddMember("UAE", smithyprelude.Unit)
-
-	AWSRegion_BAHRAIN = AWSRegion.AddMember("BAHRAIN", smithyprelude.Unit)
-
-	AWSRegion_SAO_PAULO = AWSRegion.AddMember("SAO_PAULO", smithyprelude.Unit)
-
-	AWSRegion_US_STANDARD = AWSRegion.AddMember("US_STANDARD", smithyprelude.Unit)
-
-	AWSRegion_OHIO = AWSRegion.AddMember("OHIO", smithyprelude.Unit)
-
-	AWSRegion_NORTHERN_CALIFORNIA = AWSRegion.AddMember("NORTHERN_CALIFORNIA", smithyprelude.Unit)
-
-	AWSRegion_OREGON = AWSRegion.AddMember("OREGON", smithyprelude.Unit)
-
-	AWSRegion_BEIJING = AWSRegion.AddMember("BEIJING", smithyprelude.Unit)
-
-	AWSRegion_NINGXIA = AWSRegion.AddMember("NINGXIA", smithyprelude.Unit)
-
-	CompressionFormat_ZIP = CompressionFormat.AddMember("ZIP", smithyprelude.Unit)
-
-	CompressionFormat_GZIP = CompressionFormat.AddMember("GZIP", smithyprelude.Unit)
-
-	CompressionFormat_Parquet = CompressionFormat.AddMember("Parquet", smithyprelude.Unit)
-
-	DuplicateReportNameException_Message = DuplicateReportNameException.AddMember("Message", _ErrorMessage)
-
-	InternalErrorException_Message = InternalErrorException.AddMember("Message", _ErrorMessage)
-
-	LastStatus_SUCCESS = LastStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	LastStatus_ERROR_PERMISSIONS = LastStatus.AddMember("ERROR_PERMISSIONS", smithyprelude.Unit)
-
-	LastStatus_ERROR_NO_BUCKET = LastStatus.AddMember("ERROR_NO_BUCKET", smithyprelude.Unit)
-
-	TimeUnit_HOURLY = TimeUnit.AddMember("HOURLY", smithyprelude.Unit)
-
-	TimeUnit_DAILY = TimeUnit.AddMember("DAILY", smithyprelude.Unit)
-
-	TimeUnit_MONTHLY = TimeUnit.AddMember("MONTHLY", smithyprelude.Unit)
-
-	ReportFormat_CSV = ReportFormat.AddMember("CSV", smithyprelude.Unit)
-
-	ReportFormat_Parquet = ReportFormat.AddMember("Parquet", smithyprelude.Unit)
-
-	SchemaElement_RESOURCES = SchemaElement.AddMember("RESOURCES", smithyprelude.Unit)
-
-	SchemaElement_SPLIT_COST_ALLOCATION_DATA = SchemaElement.AddMember("SPLIT_COST_ALLOCATION_DATA", smithyprelude.Unit)
-
-	SchemaElement_MANUAL_DISCOUNT_COMPATIBILITY = SchemaElement.AddMember("MANUAL_DISCOUNT_COMPATIBILITY", smithyprelude.Unit)
-
-	_SchemaElementList_member = _SchemaElementList.AddMember("member", SchemaElement)
-
-	ReportVersioning_CREATE_NEW_REPORT = ReportVersioning.AddMember("CREATE_NEW_REPORT", smithyprelude.Unit)
-
-	ReportVersioning_OVERWRITE_REPORT = ReportVersioning.AddMember("OVERWRITE_REPORT", smithyprelude.Unit)
-
-	ReportStatus_lastDelivery = ReportStatus.AddMember("lastDelivery", _LastDelivery)
-
-	ReportStatus_lastStatus = ReportStatus.AddMember("lastStatus", LastStatus)
-
-	ReportDefinition_ReportName = ReportDefinition.AddMember("ReportName", _ReportName)
-
-	ReportDefinition_TimeUnit = ReportDefinition.AddMember("TimeUnit", TimeUnit)
-
-	ReportDefinition_Format = ReportDefinition.AddMember("Format", ReportFormat)
-
-	ReportDefinition_Compression = ReportDefinition.AddMember("Compression", CompressionFormat)
-
-	ReportDefinition_AdditionalSchemaElements = ReportDefinition.AddMember("AdditionalSchemaElements", _SchemaElementList)
-
-	ReportDefinition_S3Bucket = ReportDefinition.AddMember("S3Bucket", _S3Bucket)
-
-	ReportDefinition_S3Prefix = ReportDefinition.AddMember("S3Prefix", _S3Prefix)
-
-	ReportDefinition_S3Region = ReportDefinition.AddMember("S3Region", AWSRegion)
-
-	ReportDefinition_AdditionalArtifacts = ReportDefinition.AddMember("AdditionalArtifacts", _AdditionalArtifactList)
-
-	ReportDefinition_RefreshClosedReports = ReportDefinition.AddMember("RefreshClosedReports", _RefreshClosedReports)
-
-	ReportDefinition_ReportVersioning = ReportDefinition.AddMember("ReportVersioning", ReportVersioning)
-
-	ReportDefinition_BillingViewArn = ReportDefinition.AddMember("BillingViewArn", _BillingViewArn)
-
-	ReportDefinition_ReportStatus = ReportDefinition.AddMember("ReportStatus", ReportStatus)
-
-	_ReportDefinitionList_member = _ReportDefinitionList.AddMember("member", ReportDefinition)
-
-	ReportLimitReachedException_Message = ReportLimitReachedException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	DeleteReportDefinitionRequest_ReportName = DeleteReportDefinitionRequest.AddMember("ReportName", _ReportName)
-
-	DeleteReportDefinitionResponse_ResponseMessage = DeleteReportDefinitionResponse.AddMember("ResponseMessage", _DeleteResponseMessage)
-
-	DescribeReportDefinitionsRequest_MaxResults = DescribeReportDefinitionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeReportDefinitionsRequest_NextToken = DescribeReportDefinitionsRequest.AddMember("NextToken", _GenericString)
-
-	DescribeReportDefinitionsResponse_ReportDefinitions = DescribeReportDefinitionsResponse.AddMember("ReportDefinitions", _ReportDefinitionList)
-
-	DescribeReportDefinitionsResponse_NextToken = DescribeReportDefinitionsResponse.AddMember("NextToken", _GenericString)
-
-	ListTagsForResourceRequest_ReportName = ListTagsForResourceRequest.AddMember("ReportName", _ReportName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ModifyReportDefinitionRequest_ReportName = ModifyReportDefinitionRequest.AddMember("ReportName", _ReportName)
-
-	ModifyReportDefinitionRequest_ReportDefinition = ModifyReportDefinitionRequest.AddMember("ReportDefinition", ReportDefinition)
-
-	PutReportDefinitionRequest_ReportDefinition = PutReportDefinitionRequest.AddMember("ReportDefinition", ReportDefinition)
-
-	PutReportDefinitionRequest_Tags = PutReportDefinitionRequest.AddMember("Tags", _TagList)
-
-	TagResourceRequest_ReportName = TagResourceRequest.AddMember("ReportName", _ReportName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ReportName = UntagResourceRequest.AddMember("ReportName", _ReportName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
+const ns = "com.amazonaws.costandusagereportservice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egryn,
+	eVoEt,
+	eM9Sf,
+	e5ofu,
+	eBbef,
+	eTF9d,
+	edZFM,
+	eGql5,
+	eDxym, e1KPe, e02cT, eGkcs,
+	eEqlG, ernuQ,
+	ejUBu, eDuK3, e6kCT, ex2pL, evBc3, eG5LN, ePbrW, eZ8Eu, eErwN, eERze, e0ybb, eTy4K, e2kaN, eLgLW, ebi6A, e8vOL, eACoK, ed8jN, embCN, ebxds, ehKKD, eTWsK, e4YLQ, efCDB, eF15y, enzXv, epfO6, eBCct, ec2y1,
+	eyscH,
+	enaQe, eY0WQ, eQZI4, eYpZb,
+	eUDyb,
+	eoL3N, ej2tu,
+	euPT3,
+	eLQh6,
+	eTIPd, e0o43,
+	eBk1C,
+	epuJS, eZ980, eJybP, eNaAI,
+	eXYwW,
+	eO4yZ,
+	eiUvz, eI8Ec, e81Oh, eDmdY, edZFO, e2vhz, eAHOr, eLzQl, ePDZA, eN7P7, eYJq4, evVUe, e5ORX, eF0XO,
+	e0O2m, ezUr4,
+	eqrmj, enw8c, evy86,
+	ewygE, ezJC8,
+	enepE,
+	euGTc, eDlvC, eZuiq,
+	eLng6, eOd0Z, ele82,
+	evunP, eYgrR,
+	eQbiU,
+	eHwmy,
+	edKHf, ekG2h, emQqR, eH8rk,
+	eQ4g9, eOwQs,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eCt3N, eI5Dj, eU7w7, eIbis,
+	eOfYK, ed9Ix,
+	eTsjD, eA27g,
+	ebBUM, eNMBI,
+	eJci1, exK1m, eH907,
+	epHOV, eCG1f, epQTY,
+	ehTxW, ez8tb,
+	eafXZ, eXaSM,
+	ejuwE, eIfFL, e8pLe,
+	e9nzM,
+	eTFRd, ekL8J, eCKKl,
+	eXNqx,
+	eHpCO, epb94, eeLaW,
+	euaLD,
+	eHL0K, e2J61, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var igryn = n("DeleteReportDefinition")
+var iVoEt = n("DescribeReportDefinitions")
+var iM9Sf = n("ListTagsForResource")
+var i5ofu = n("ModifyReportDefinition")
+var iBbef = n("PutReportDefinition")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iGql5 = n("AWSOrigamiServiceGatewayService")
+var iDxym = n("AdditionalArtifact")
+var iEqlG = n("AdditionalArtifactList")
+var ijUBu = n("AWSRegion")
+var iyscH = n("BillingViewArn")
+var inaQe = n("CompressionFormat")
+var iUDyb = n("DeleteResponseMessage")
+var ioL3N = n("DuplicateReportNameException")
+var iuPT3 = n("ErrorMessage")
+var iLQh6 = n("GenericString")
+var iTIPd = n("InternalErrorException")
+var iBk1C = n("LastDelivery")
+var ipuJS = n("LastStatus")
+var iXYwW = n("MaxResults")
+var iO4yZ = n("RefreshClosedReports")
+var iiUvz = n("ReportDefinition")
+var i0O2m = n("ReportDefinitionList")
+var iqrmj = n("ReportFormat")
+var iwygE = n("ReportLimitReachedException")
+var inepE = n("ReportName")
+var iuGTc = n("ReportStatus")
+var iLng6 = n("ReportVersioning")
+var ivunP = n("ResourceNotFoundException")
+var iQbiU = n("S3Bucket")
+var iHwmy = n("S3Prefix")
+var idKHf = n("SchemaElement")
+var iQ4g9 = n("SchemaElementList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iCt3N = n("TimeUnit")
+var iOfYK = n("ValidationException")
+var iTsjD = n("DeleteReportDefinitionRequest")
+var ibBUM = n("DeleteReportDefinitionResponse")
+var iJci1 = n("DescribeReportDefinitionsRequest")
+var ipHOV = n("DescribeReportDefinitionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ijuwE = n("ModifyReportDefinitionRequest")
+var i9nzM = n("ModifyReportDefinitionResponse")
+var iTFRd = n("PutReportDefinitionRequest")
+var iXNqx = n("PutReportDefinitionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mDxym = l(&s1KPe, &s02cT, &sGkcs)
+var mEqlG = l(&srnuQ)
+var mjUBu = lh(&hjUBu, &sDuK3, &s6kCT, &sx2pL, &svBc3, &sG5LN, &sPbrW, &sZ8Eu, &sErwN, &sERze, &s0ybb, &sTy4K, &s2kaN, &sLgLW, &sbi6A, &s8vOL, &sACoK, &sd8jN, &smbCN, &sbxds, &shKKD, &sTWsK, &s4YLQ, &sfCDB, &sF15y, &snzXv, &spfO6, &sBCct, &sc2y1)
+var mnaQe = l(&sY0WQ, &sQZI4, &sYpZb)
+var moL3N = l(&sj2tu)
+var mTIPd = l(&s0o43)
+var mpuJS = l(&sZ980, &sJybP, &sNaAI)
+var miUvz = lh(&hiUvz, &sI8Ec, &s81Oh, &sDmdY, &sdZFO, &s2vhz, &sAHOr, &sLzQl, &sPDZA, &sN7P7, &sYJq4, &svVUe, &s5ORX, &sF0XO)
+var m0O2m = l(&szUr4)
+var mqrmj = l(&snw8c, &svy86)
+var mwygE = l(&szJC8)
+var muGTc = l(&sDlvC, &sZuiq)
+var mLng6 = l(&sOd0Z, &sle82)
+var mvunP = l(&sYgrR)
+var mdKHf = l(&skG2h, &smQqR, &sH8rk)
+var mQ4g9 = l(&sOwQs)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mCt3N = l(&sI5Dj, &sU7w7, &sIbis)
+var mOfYK = l(&sd9Ix)
+var mTsjD = l(&sA27g)
+var mbBUM = l(&sNMBI)
+var mJci1 = l(&sxK1m, &sH907)
+var mpHOV = l(&sCG1f, &spQTY)
+var mhTxW = l(&sz8tb)
+var mafXZ = l(&sXaSM)
+var mjuwE = l(&sIfFL, &s8pLe)
+var mTFRd = l(&skL8J, &sCKKl)
+var mHpCO = l(&spb94, &seLaW)
+var mHL0K = l(&s2J61, &sK3Vp)
+
+var hjUBu = smithy.MemberHash{Seed: 3349, Slots: []uint16{
+	11, 0, 2, 10, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
+	0, 8, 16, 9, 12, 0, 0, 0, 28, 13, 0, 0, 1, 21, 7, 14, 22, 0, 6, 18, 0, 0, 0, 0,
+	23, 0, 26, 27, 0, 3, 0, 20, 4, 24, 0, 15, 25, 19, 0, 0,
+}}
+var hiUvz = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	1, 5, 0, 0, 9, 0, 0, 0, 0, 2, 7, 0, 13, 0, 0, 0, 11, 0, 0, 6, 3, 4, 10, 0,
+	0, 8, 0, 0, 0, 12, 0, 0,
+}}
+
+var sgryn = s(&igryn, nil, nil, kO, &egryn)
+var sVoEt = s(&iVoEt, nil, nil, kO, &eVoEt)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s5ofu = s(&i5ofu, nil, nil, kO, &e5ofu)
+var sBbef = s(&iBbef, nil, nil, kO, &eBbef)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sGql5 = s(&iGql5, nil, nil, kV, &eGql5)
+var sDxym = s(&iDxym, &mDxym, nil, ke, &eDxym)
+var s1KPe = f("REDSHIFT", &pUnit, nil, nil, kT, &e1KPe)
+var s02cT = f("QUICKSIGHT", &pUnit, nil, nil, kT, &e02cT)
+var sGkcs = f("ATHENA", &pUnit, nil, nil, kT, &eGkcs)
+var sEqlG = s(&iEqlG, &mEqlG, nil, kL, &eEqlG)
+var srnuQ = f("member", &iDxym, &mDxym, nil, ke, &ernuQ)
+var sjUBu = s(&ijUBu, &mjUBu, nil, ke, &ejUBu)
+var sDuK3 = f("CAPE_TOWN", &pUnit, nil, nil, kT, &eDuK3)
+var s6kCT = f("HONG_KONG", &pUnit, nil, nil, kT, &e6kCT)
+var sx2pL = f("MUMBAI", &pUnit, nil, nil, kT, &ex2pL)
+var svBc3 = f("HYDERABAD", &pUnit, nil, nil, kT, &evBc3)
+var sG5LN = f("SINGAPORE", &pUnit, nil, nil, kT, &eG5LN)
+var sPbrW = f("SYDNEY", &pUnit, nil, nil, kT, &ePbrW)
+var sZ8Eu = f("JAKARTA", &pUnit, nil, nil, kT, &eZ8Eu)
+var sErwN = f("TOKYO", &pUnit, nil, nil, kT, &eErwN)
+var sERze = f("SEOUL", &pUnit, nil, nil, kT, &eERze)
+var s0ybb = f("OSAKA", &pUnit, nil, nil, kT, &e0ybb)
+var sTy4K = f("CANADA_CENTRAL", &pUnit, nil, nil, kT, &eTy4K)
+var s2kaN = f("FRANKFURT", &pUnit, nil, nil, kT, &e2kaN)
+var sLgLW = f("ZURICH", &pUnit, nil, nil, kT, &eLgLW)
+var sbi6A = f("IRELAND", &pUnit, nil, nil, kT, &ebi6A)
+var s8vOL = f("LONDON", &pUnit, nil, nil, kT, &e8vOL)
+var sACoK = f("PARIS", &pUnit, nil, nil, kT, &eACoK)
+var sd8jN = f("STOCKHOLM", &pUnit, nil, nil, kT, &ed8jN)
+var smbCN = f("MILANO", &pUnit, nil, nil, kT, &embCN)
+var sbxds = f("SPAIN", &pUnit, nil, nil, kT, &ebxds)
+var shKKD = f("UAE", &pUnit, nil, nil, kT, &ehKKD)
+var sTWsK = f("BAHRAIN", &pUnit, nil, nil, kT, &eTWsK)
+var s4YLQ = f("SAO_PAULO", &pUnit, nil, nil, kT, &e4YLQ)
+var sfCDB = f("US_STANDARD", &pUnit, nil, nil, kT, &efCDB)
+var sF15y = f("OHIO", &pUnit, nil, nil, kT, &eF15y)
+var snzXv = f("NORTHERN_CALIFORNIA", &pUnit, nil, nil, kT, &enzXv)
+var spfO6 = f("OREGON", &pUnit, nil, nil, kT, &epfO6)
+var sBCct = f("BEIJING", &pUnit, nil, nil, kT, &eBCct)
+var sc2y1 = f("NINGXIA", &pUnit, nil, nil, kT, &ec2y1)
+var syscH = s(&iyscH, nil, nil, ks, &eyscH)
+var snaQe = s(&inaQe, &mnaQe, nil, ke, &enaQe)
+var sY0WQ = f("ZIP", &pUnit, nil, nil, kT, &eY0WQ)
+var sQZI4 = f("GZIP", &pUnit, nil, nil, kT, &eQZI4)
+var sYpZb = f("Parquet", &pUnit, nil, nil, kT, &eYpZb)
+var sUDyb = s(&iUDyb, nil, nil, ks, &eUDyb)
+var soL3N = s(&ioL3N, &moL3N, &t1, kT, &eoL3N)
+var sj2tu = f("Message", &iuPT3, nil, nil, ks, &ej2tu)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sTIPd = s(&iTIPd, &mTIPd, &t2, kT, &eTIPd)
+var s0o43 = f("Message", &iuPT3, nil, nil, ks, &e0o43)
+var sBk1C = s(&iBk1C, nil, nil, ks, &eBk1C)
+var spuJS = s(&ipuJS, &mpuJS, nil, ke, &epuJS)
+var sZ980 = f("SUCCESS", &pUnit, nil, nil, kT, &eZ980)
+var sJybP = f("ERROR_PERMISSIONS", &pUnit, nil, nil, kT, &eJybP)
+var sNaAI = f("ERROR_NO_BUCKET", &pUnit, nil, nil, kT, &eNaAI)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sO4yZ = s(&iO4yZ, nil, nil, kz, &eO4yZ)
+var siUvz = s(&iiUvz, &miUvz, nil, kT, &eiUvz)
+var sI8Ec = f("ReportName", &inepE, nil, nil, ks, &eI8Ec)
+var s81Oh = f("TimeUnit", &iCt3N, &mCt3N, nil, ke, &e81Oh)
+var sDmdY = f("Format", &iqrmj, &mqrmj, nil, ke, &eDmdY)
+var sdZFO = f("Compression", &inaQe, &mnaQe, nil, ke, &edZFO)
+var s2vhz = f("AdditionalSchemaElements", &iQ4g9, &mQ4g9, nil, kL, &e2vhz)
+var sAHOr = f("S3Bucket", &iQbiU, nil, nil, ks, &eAHOr)
+var sLzQl = f("S3Prefix", &iHwmy, nil, nil, ks, &eLzQl)
+var sPDZA = f("S3Region", &ijUBu, &mjUBu, nil, ke, &ePDZA)
+var sN7P7 = f("AdditionalArtifacts", &iEqlG, &mEqlG, nil, kL, &eN7P7)
+var sYJq4 = f("RefreshClosedReports", &iO4yZ, nil, nil, kz, &eYJq4)
+var svVUe = f("ReportVersioning", &iLng6, &mLng6, nil, ke, &evVUe)
+var s5ORX = f("BillingViewArn", &iyscH, nil, nil, ks, &e5ORX)
+var sF0XO = f("ReportStatus", &iuGTc, &muGTc, nil, kT, &eF0XO)
+var s0O2m = s(&i0O2m, &m0O2m, nil, kL, &e0O2m)
+var szUr4 = f("member", &iiUvz, &miUvz, nil, kT, &ezUr4)
+var sqrmj = s(&iqrmj, &mqrmj, nil, ke, &eqrmj)
+var snw8c = f("CSV", &pUnit, nil, nil, kT, &enw8c)
+var svy86 = f("Parquet", &pUnit, nil, nil, kT, &evy86)
+var swygE = s(&iwygE, &mwygE, &t1, kT, &ewygE)
+var szJC8 = f("Message", &iuPT3, nil, nil, ks, &ezJC8)
+var snepE = s(&inepE, nil, nil, ks, &enepE)
+var suGTc = s(&iuGTc, &muGTc, nil, kT, &euGTc)
+var sDlvC = f("lastDelivery", &iBk1C, nil, nil, ks, &eDlvC)
+var sZuiq = f("lastStatus", &ipuJS, &mpuJS, nil, ke, &eZuiq)
+var sLng6 = s(&iLng6, &mLng6, nil, ke, &eLng6)
+var sOd0Z = f("CREATE_NEW_REPORT", &pUnit, nil, nil, kT, &eOd0Z)
+var sle82 = f("OVERWRITE_REPORT", &pUnit, nil, nil, kT, &ele82)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var sdKHf = s(&idKHf, &mdKHf, nil, ke, &edKHf)
+var skG2h = f("RESOURCES", &pUnit, nil, nil, kT, &ekG2h)
+var smQqR = f("SPLIT_COST_ALLOCATION_DATA", &pUnit, nil, nil, kT, &emQqR)
+var sH8rk = f("MANUAL_DISCOUNT_COMPATIBILITY", &pUnit, nil, nil, kT, &eH8rk)
+var sQ4g9 = s(&iQ4g9, &mQ4g9, nil, kL, &eQ4g9)
+var sOwQs = f("member", &idKHf, &mdKHf, nil, ke, &eOwQs)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sCt3N = s(&iCt3N, &mCt3N, nil, ke, &eCt3N)
+var sI5Dj = f("HOURLY", &pUnit, nil, nil, kT, &eI5Dj)
+var sU7w7 = f("DAILY", &pUnit, nil, nil, kT, &eU7w7)
+var sIbis = f("MONTHLY", &pUnit, nil, nil, kT, &eIbis)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sTsjD = s(&iTsjD, &mTsjD, nil, kT, &eTsjD)
+var sA27g = f("ReportName", &inepE, nil, nil, ks, &eA27g)
+var sbBUM = s(&ibBUM, &mbBUM, nil, kT, &ebBUM)
+var sNMBI = f("ResponseMessage", &iUDyb, nil, nil, ks, &eNMBI)
+var sJci1 = s(&iJci1, &mJci1, nil, kT, &eJci1)
+var sxK1m = f("MaxResults", &iXYwW, nil, nil, ki, &exK1m)
+var sH907 = f("NextToken", &iLQh6, nil, nil, ks, &eH907)
+var spHOV = s(&ipHOV, &mpHOV, nil, kT, &epHOV)
+var sCG1f = f("ReportDefinitions", &i0O2m, &m0O2m, nil, kL, &eCG1f)
+var spQTY = f("NextToken", &iLQh6, nil, nil, ks, &epQTY)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sz8tb = f("ReportName", &inepE, nil, nil, ks, &ez8tb)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sjuwE = s(&ijuwE, &mjuwE, nil, kT, &ejuwE)
+var sIfFL = f("ReportName", &inepE, nil, nil, ks, &eIfFL)
+var s8pLe = f("ReportDefinition", &iiUvz, &miUvz, nil, kT, &e8pLe)
+var s9nzM = s(&i9nzM, nil, nil, kT, &e9nzM)
+var sTFRd = s(&iTFRd, &mTFRd, nil, kT, &eTFRd)
+var skL8J = f("ReportDefinition", &iiUvz, &miUvz, nil, kT, &ekL8J)
+var sCKKl = f("Tags", &ivT8A, &mvT8A, nil, kL, &eCKKl)
+var sXNqx = s(&iXNqx, nil, nil, kT, &eXNqx)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var spb94 = f("ReportName", &inepE, nil, nil, ks, &epb94)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s2J61 = f("ReportName", &inepE, nil, nil, ks, &e2J61)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var DeleteReportDefinition = &sgryn
+
+var DescribeReportDefinitions = &sVoEt
+
+var ListTagsForResource = &sM9Sf
+
+var ModifyReportDefinition = &s5ofu
+
+var PutReportDefinition = &sBbef
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSOrigamiServiceGatewayService = &sGql5
+
+var AdditionalArtifact = &sDxym
+var AdditionalArtifact_REDSHIFT = &s1KPe
+var AdditionalArtifact_QUICKSIGHT = &s02cT
+var AdditionalArtifact_ATHENA = &sGkcs
+
+var _AdditionalArtifactList = &sEqlG
+var _AdditionalArtifactList_member = &srnuQ
+
+var AWSRegion = &sjUBu
+var AWSRegion_CAPE_TOWN = &sDuK3
+var AWSRegion_HONG_KONG = &s6kCT
+var AWSRegion_MUMBAI = &sx2pL
+var AWSRegion_HYDERABAD = &svBc3
+var AWSRegion_SINGAPORE = &sG5LN
+var AWSRegion_SYDNEY = &sPbrW
+var AWSRegion_JAKARTA = &sZ8Eu
+var AWSRegion_TOKYO = &sErwN
+var AWSRegion_SEOUL = &sERze
+var AWSRegion_OSAKA = &s0ybb
+var AWSRegion_CANADA_CENTRAL = &sTy4K
+var AWSRegion_FRANKFURT = &s2kaN
+var AWSRegion_ZURICH = &sLgLW
+var AWSRegion_IRELAND = &sbi6A
+var AWSRegion_LONDON = &s8vOL
+var AWSRegion_PARIS = &sACoK
+var AWSRegion_STOCKHOLM = &sd8jN
+var AWSRegion_MILANO = &smbCN
+var AWSRegion_SPAIN = &sbxds
+var AWSRegion_UAE = &shKKD
+var AWSRegion_BAHRAIN = &sTWsK
+var AWSRegion_SAO_PAULO = &s4YLQ
+var AWSRegion_US_STANDARD = &sfCDB
+var AWSRegion_OHIO = &sF15y
+var AWSRegion_NORTHERN_CALIFORNIA = &snzXv
+var AWSRegion_OREGON = &spfO6
+var AWSRegion_BEIJING = &sBCct
+var AWSRegion_NINGXIA = &sc2y1
+
+var _BillingViewArn = &syscH
+
+var CompressionFormat = &snaQe
+var CompressionFormat_ZIP = &sY0WQ
+var CompressionFormat_GZIP = &sQZI4
+var CompressionFormat_Parquet = &sYpZb
+
+var _DeleteResponseMessage = &sUDyb
+
+var DuplicateReportNameException = &soL3N
+var DuplicateReportNameException_Message = &sj2tu
+
+var _ErrorMessage = &suPT3
+
+var _GenericString = &sLQh6
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_Message = &s0o43
+
+var _LastDelivery = &sBk1C
+
+var LastStatus = &spuJS
+var LastStatus_SUCCESS = &sZ980
+var LastStatus_ERROR_PERMISSIONS = &sJybP
+var LastStatus_ERROR_NO_BUCKET = &sNaAI
+
+var _MaxResults = &sXYwW
+
+var _RefreshClosedReports = &sO4yZ
+
+var ReportDefinition = &siUvz
+var ReportDefinition_ReportName = &sI8Ec
+var ReportDefinition_TimeUnit = &s81Oh
+var ReportDefinition_Format = &sDmdY
+var ReportDefinition_Compression = &sdZFO
+var ReportDefinition_AdditionalSchemaElements = &s2vhz
+var ReportDefinition_S3Bucket = &sAHOr
+var ReportDefinition_S3Prefix = &sLzQl
+var ReportDefinition_S3Region = &sPDZA
+var ReportDefinition_AdditionalArtifacts = &sN7P7
+var ReportDefinition_RefreshClosedReports = &sYJq4
+var ReportDefinition_ReportVersioning = &svVUe
+var ReportDefinition_BillingViewArn = &s5ORX
+var ReportDefinition_ReportStatus = &sF0XO
+
+var _ReportDefinitionList = &s0O2m
+var _ReportDefinitionList_member = &szUr4
+
+var ReportFormat = &sqrmj
+var ReportFormat_CSV = &snw8c
+var ReportFormat_Parquet = &svy86
+
+var ReportLimitReachedException = &swygE
+var ReportLimitReachedException_Message = &szJC8
+
+var _ReportName = &snepE
+
+var ReportStatus = &suGTc
+var ReportStatus_lastDelivery = &sDlvC
+var ReportStatus_lastStatus = &sZuiq
+
+var ReportVersioning = &sLng6
+var ReportVersioning_CREATE_NEW_REPORT = &sOd0Z
+var ReportVersioning_OVERWRITE_REPORT = &sle82
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _S3Bucket = &sQbiU
+
+var _S3Prefix = &sHwmy
+
+var SchemaElement = &sdKHf
+var SchemaElement_RESOURCES = &skG2h
+var SchemaElement_SPLIT_COST_ALLOCATION_DATA = &smQqR
+var SchemaElement_MANUAL_DISCOUNT_COMPATIBILITY = &sH8rk
+
+var _SchemaElementList = &sQ4g9
+var _SchemaElementList_member = &sOwQs
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TimeUnit = &sCt3N
+var TimeUnit_HOURLY = &sI5Dj
+var TimeUnit_DAILY = &sU7w7
+var TimeUnit_MONTHLY = &sIbis
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var DeleteReportDefinitionRequest = &sTsjD
+var DeleteReportDefinitionRequest_ReportName = &sA27g
+
+var DeleteReportDefinitionResponse = &sbBUM
+var DeleteReportDefinitionResponse_ResponseMessage = &sNMBI
+
+var DescribeReportDefinitionsRequest = &sJci1
+var DescribeReportDefinitionsRequest_MaxResults = &sxK1m
+var DescribeReportDefinitionsRequest_NextToken = &sH907
+
+var DescribeReportDefinitionsResponse = &spHOV
+var DescribeReportDefinitionsResponse_ReportDefinitions = &sCG1f
+var DescribeReportDefinitionsResponse_NextToken = &spQTY
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ReportName = &sz8tb
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ModifyReportDefinitionRequest = &sjuwE
+var ModifyReportDefinitionRequest_ReportName = &sIfFL
+var ModifyReportDefinitionRequest_ReportDefinition = &s8pLe
+
+var ModifyReportDefinitionResponse = &s9nzM
+
+var PutReportDefinitionRequest = &sTFRd
+var PutReportDefinitionRequest_ReportDefinition = &skL8J
+var PutReportDefinitionRequest_Tags = &sCKKl
+
+var PutReportDefinitionResponse = &sXNqx
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ReportName = &spb94
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ReportName = &s2J61
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var AWSOrigamiServiceGatewayService = &smithy.ServiceSchema{Schema: &sGql5, Version: "2017-01-06"}

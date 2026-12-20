@@ -4,13 +4,14 @@ package wickr
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/wickr/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/wickr/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Retrieves the OpenID Connect (OIDC) configuration for a Wickr network,
-// including SSO settings and optional token information if access token parameters
-// are provided.
+// including SSO settings.
 func (c *Client) GetOidcInfo(ctx context.Context, params *GetOidcInfoInput, optFns ...func(*Options)) (*GetOidcInfoOutput, error) {
 	if params == nil {
 		params = &GetOidcInfoInput{}
@@ -33,31 +34,107 @@ type GetOidcInfoInput struct {
 	// This member is required.
 	NetworkId *string
 
-	// The CA certificate for secure communication with the OIDC provider (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The CA
+	// certificate for secure communication with the OIDC provider (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Certificate *string
 
-	// The OAuth client ID for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// client ID for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	ClientId *string
 
-	// The OAuth client secret for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// client secret for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	ClientSecret *string
 
-	// The authorization code for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The
+	// authorization code for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Code *string
 
-	// The PKCE code verifier for enhanced security in the OAuth flow (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The PKCE
+	// code verifier for enhanced security in the OAuth flow (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	CodeVerifier *string
 
-	// The OAuth grant type for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// grant type for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	GrantType *string
 
-	// The redirect URI for the OAuth flow (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The
+	// redirect URI for the OAuth flow (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	RedirectUri *string
 
-	// The URL for the OIDC provider (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The URL for
+	// the OIDC provider (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Url *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetOidcInfoInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOidcInfoRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOidcInfoInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Certificate != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_certificate, *v.Certificate)
+	}
+	if v.ClientId != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_clientId, *v.ClientId)
+	}
+	if v.ClientSecret != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_clientSecret, *v.ClientSecret)
+	}
+	if v.Code != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_code, *v.Code)
+	}
+	if v.CodeVerifier != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_codeVerifier, *v.CodeVerifier)
+	}
+	if v.GrantType != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_grantType, *v.GrantType)
+	}
+	if v.NetworkId != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_networkId, *v.NetworkId)
+	}
+	if v.RedirectUri != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_redirectUri, *v.RedirectUri)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.GetOidcInfoRequest_url, *v.Url)
+	}
 }
 
 type GetOidcInfoOutput struct {
@@ -66,8 +143,13 @@ type GetOidcInfoOutput struct {
 	// client ID, scopes, and other SSO settings.
 	OpenidConnectInfo *types.OidcConfigInfo
 
-	// OAuth token information including access token, refresh token, and expiration
-	// details (only present if token parameters were provided in the request).
+	// Deprecated. This member is retained only for backward compatibility. Do not use
+	// GetOidcInfo for OIDC token exchange. OAuth token information including access
+	// token, refresh token, and expiration details (only present if token parameters
+	// were provided in the request).
+	//
+	// Deprecated: Do not use GetOidcInfo for OIDC token exchange. This member is
+	// retained only for backward compatibility.
 	TokenInfo *types.OidcTokenInfo
 
 	// Metadata pertaining to the operation's result.
@@ -76,13 +158,42 @@ type GetOidcInfoOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOidcInfoOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOidcInfoResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOidcInfoOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenidConnectInfo != nil {
+		s.WriteStruct(schemas.GetOidcInfoResponse_openidConnectInfo)
+		v.OpenidConnectInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TokenInfo != nil {
+		s.WriteStruct(schemas.GetOidcInfoResponse_tokenInfo)
+		v.TokenInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetOidcInfoOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOidcInfoResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOidcInfoResponse_openidConnectInfo:
+			v.OpenidConnectInfo = &types.OidcConfigInfo{}
+			return v.OpenidConnectInfo.Deserialize(d)
+		case schemas.GetOidcInfoResponse_tokenInfo:
+			v.TokenInfo = &types.OidcTokenInfo{}
+			return v.TokenInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetOidcInfoMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetOidcInfo{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOidcInfo, schemas.GetOidcInfoRequest, schemas.GetOidcInfoResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetOidcInfo{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOidcInfo, schemas.GetOidcInfoRequest, schemas.GetOidcInfoResponse), output: &GetOidcInfoOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteTrafficMirrorFilterRuleResponse><trafficMirrorFilterRuleId>__TrafficMirrorFilterRuleId__</trafficMirrorFilterRuleId></DeleteTrafficMirrorFilterRuleResponse>

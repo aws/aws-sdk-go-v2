@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AssociateRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCheckLayerAvailability(context.Background(), nil, func(o *Options) {
@@ -98,11 +110,47 @@ func TestCheckSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreatePremiumRepository(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePremiumRepository(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreatePremiumRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateRepository(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateRepository(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeletePremiumRepository(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePremiumRepository(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeletePremiumRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeletePremiumRepositoryPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -134,6 +182,42 @@ func TestCheckSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribeEntitledImages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledImages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeEntitledImages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledImageTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeEntitledImageTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeEntitledRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeImages(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeImages(context.Background(), nil, func(o *Options) {
@@ -146,11 +230,35 @@ func TestCheckSnapshot_DescribeImages(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribeImageScanFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeImageScanFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeImageScanFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeImageTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeImageTags(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeImageTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribePremiumRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribePremiumRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribePremiumRepositories")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -182,11 +290,59 @@ func TestCheckSnapshot_DescribeRepositories(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisassociateRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetAuthorizationToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAuthorizationToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetAuthorizationToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDownloadUrlForPublisherReport(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDownloadUrlForPublisherReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPremiumRepositoryCatalogData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPremiumRepositoryCatalogData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPremiumRepositoryPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -242,6 +398,18 @@ func TestCheckSnapshot_InitiateLayerUpload(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListPublisherReports(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPublisherReports(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPublisherReports")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -259,6 +427,30 @@ func TestCheckSnapshot_PutImage(t *testing.T) {
 	_, err := svc.PutImage(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutImage")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutPremiumRepositoryCatalogData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutPremiumRepositoryCatalogData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutPremiumRepositoryProducts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutPremiumRepositoryProducts")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -290,11 +482,47 @@ func TestCheckSnapshot_PutRepositoryCatalogData(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_SetImageStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetImageStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetImageStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetPremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetPremiumRepositoryPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SetRepositoryPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetRepositoryPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SetRepositoryPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SetRepositoryState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetRepositoryState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SetRepositoryState")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -337,6 +565,18 @@ func TestCheckSnapshot_UploadLayerPart(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_AssociateRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchCheckLayerAvailability(context.Background(), nil, func(o *Options) {
@@ -373,11 +613,47 @@ func TestUpdateSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreatePremiumRepository(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePremiumRepository(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreatePremiumRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateRepository(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateRepository(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeletePremiumRepository(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePremiumRepository(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeletePremiumRepository")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeletePremiumRepositoryPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -409,6 +685,42 @@ func TestUpdateSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DescribeEntitledImages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledImages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeEntitledImages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledImageTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeEntitledImageTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeEntitledRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeEntitledRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DescribeImages(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeImages(context.Background(), nil, func(o *Options) {
@@ -421,11 +733,35 @@ func TestUpdateSnapshot_DescribeImages(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DescribeImageScanFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeImageScanFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeImageScanFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DescribeImageTags(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeImageTags(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeImageTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribePremiumRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribePremiumRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribePremiumRepositories")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -457,11 +793,59 @@ func TestUpdateSnapshot_DescribeRepositories(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisassociateRepositories(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateRepositories(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateRepositories")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetAuthorizationToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetAuthorizationToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetAuthorizationToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDownloadUrlForPublisherReport(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDownloadUrlForPublisherReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPremiumRepositoryCatalogData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPremiumRepositoryCatalogData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPremiumRepositoryPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -517,6 +901,18 @@ func TestUpdateSnapshot_InitiateLayerUpload(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListPublisherReports(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPublisherReports(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPublisherReports")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
@@ -534,6 +930,30 @@ func TestUpdateSnapshot_PutImage(t *testing.T) {
 	_, err := svc.PutImage(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutImage")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutPremiumRepositoryCatalogData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutPremiumRepositoryCatalogData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutPremiumRepositoryProducts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutPremiumRepositoryProducts")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -565,11 +985,47 @@ func TestUpdateSnapshot_PutRepositoryCatalogData(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_SetImageStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetImageStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetImageStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetPremiumRepositoryPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetPremiumRepositoryPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SetRepositoryPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SetRepositoryPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SetRepositoryPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SetRepositoryState(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SetRepositoryState(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SetRepositoryState")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

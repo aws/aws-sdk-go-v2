@@ -46,7 +46,9 @@ type CreateComputeQuotaInput struct {
 	// This member is required.
 	ComputeQuotaTarget *types.ComputeQuotaTarget
 
-	// Name to the compute allocation definition.
+	// The name of the compute allocation definition. The name must be unique within
+	// the SageMaker AI HyperPod cluster specified by ClusterArn . You can use the same
+	// name in other clusters within a Region or across Regions.
 	//
 	// This member is required.
 	Name *string
@@ -95,7 +97,9 @@ func (v *CreateComputeQuotaInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateComputeQuotaRequest_Name, *v.Name)
 	}
-	serializeTagList(s, schemas.CreateComputeQuotaRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateComputeQuotaRequest_Tags, v.Tags)
+	}
 }
 
 type CreateComputeQuotaOutput struct {

@@ -95,6 +95,10 @@ type CreateWorkflowInput struct {
 	// the service evolves.
 	EngineVersion types.EngineVersion
 
+	// The environment variables to set for tasks in the workflow. If you don't
+	// specify this parameter, the workflow has no environment variables.
+	Environment *types.Environment
+
 	// The configuration for workflow logging. Specifies the CloudWatch log group
 	// where workflow execution logs are stored. Amazon Managed Workflows for Apache
 	// Airflow Serverless automatically exports worker logs and task-level information
@@ -111,6 +115,24 @@ type CreateWorkflowInput struct {
 	// customers. This configuration enables secure access to VPC-only resources like
 	// RDS databases or private endpoints.
 	NetworkConfiguration *types.NetworkConfiguration
+
+	// Specifies whether scheduled runs of the workflow carry your identity context in
+	// addition to the execution role. Identity context is information about your user
+	// identity that Amazon Web Services propagates with your credentials, for example
+	// when you sign in through IAM Identity Center. Specify one of the following
+	// values:
+	//
+	//   - EXECUTION_ROLE – If you specify this value, scheduled runs use only the
+	//   execution role that you specify in RoleArn . This is the default value.
+	//
+	//   - ORIGIN_IDENTITY – If you specify this value, scheduled runs use the
+	//   execution role that you specify in RoleArn , with your identity context
+	//   attached. To use this value, the workflow definition must include a schedule.
+	//   The credentials that you sign the request with must also include identity
+	//   context.
+	//
+	// If you don't specify this parameter, scheduled runs use EXECUTION_ROLE .
+	OnBehalfOf types.OnBehalfOfIdentity
 
 	// A map of tags to assign to the workflow resource. Tags are key-value pairs that
 	// are used for resource organization and cost allocation.
@@ -132,7 +154,9 @@ func (v *CreateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateWorkflowRequest_ClientToken, *v.ClientToken)
 	}
-	serializeCode(s, schemas.CreateWorkflowRequest_Code, v.Code)
+	if v.Code != nil {
+		serializeCode(s, schemas.CreateWorkflowRequest_Code, v.Code)
+	}
 	if v.DefinitionS3Location != nil {
 		s.WriteStruct(schemas.CreateWorkflowRequest_DefinitionS3Location)
 		v.DefinitionS3Location.SerializeMembers(s)
@@ -149,6 +173,11 @@ func (v *CreateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EngineVersion != 0 {
 		s.WriteInt32(schemas.CreateWorkflowRequest_EngineVersion, int32(v.EngineVersion))
 	}
+	if v.Environment != nil {
+		s.WriteStruct(schemas.CreateWorkflowRequest_Environment)
+		v.Environment.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.LoggingConfiguration != nil {
 		s.WriteStruct(schemas.CreateWorkflowRequest_LoggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
@@ -162,10 +191,15 @@ func (v *CreateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NetworkConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.OnBehalfOf != "" {
+		s.WriteString(schemas.CreateWorkflowRequest_OnBehalfOf, string(v.OnBehalfOf))
+	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.CreateWorkflowRequest_RoleArn, *v.RoleArn)
 	}
-	serializeTags(s, schemas.CreateWorkflowRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateWorkflowRequest_Tags, v.Tags)
+	}
 	if v.TriggerMode != nil {
 		s.WriteString(schemas.CreateWorkflowRequest_TriggerMode, *v.TriggerMode)
 	}
@@ -231,7 +265,9 @@ func (v *CreateWorkflowOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RevisionId != nil {
 		s.WriteString(schemas.CreateWorkflowResponse_RevisionId, *v.RevisionId)
 	}
-	serializeWarningMessages(s, schemas.CreateWorkflowResponse_Warnings, v.Warnings)
+	if v.Warnings != nil {
+		serializeWarningMessages(s, schemas.CreateWorkflowResponse_Warnings, v.Warnings)
+	}
 	if v.WorkflowArn != nil {
 		s.WriteString(schemas.CreateWorkflowResponse_WorkflowArn, *v.WorkflowArn)
 	}

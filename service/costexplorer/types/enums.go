@@ -377,6 +377,10 @@ const (
 	DimensionInvoicingEntity              Dimension = "INVOICING_ENTITY"
 	DimensionAnomalyTotalImpactAbsolute   Dimension = "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
 	DimensionAnomalyTotalImpactPercentage Dimension = "ANOMALY_TOTAL_IMPACT_PERCENTAGE"
+	DimensionProductAttribute             Dimension = "PRODUCT_ATTRIBUTE"
+	DimensionIdentityCenterUser           Dimension = "IDENTITY_CENTER_USER"
+	DimensionIamPrincipal                 Dimension = "IAM_PRINCIPAL"
+	DimensionIdentityCenterGroup          Dimension = "IDENTITY_CENTER_GROUP"
 )
 
 // Values returns all known values for Dimension. Note that this can be expanded
@@ -420,6 +424,10 @@ func (Dimension) Values() []Dimension {
 		"INVOICING_ENTITY",
 		"ANOMALY_TOTAL_IMPACT_ABSOLUTE",
 		"ANOMALY_TOTAL_IMPACT_PERCENTAGE",
+		"PRODUCT_ATTRIBUTE",
+		"IDENTITY_CENTER_USER",
+		"IAM_PRINCIPAL",
+		"IDENTITY_CENTER_GROUP",
 	}
 }
 
@@ -541,9 +549,10 @@ type GroupDefinitionType string
 
 // Enum values for GroupDefinitionType
 const (
-	GroupDefinitionTypeDimension    GroupDefinitionType = "DIMENSION"
-	GroupDefinitionTypeTag          GroupDefinitionType = "TAG"
-	GroupDefinitionTypeCostCategory GroupDefinitionType = "COST_CATEGORY"
+	GroupDefinitionTypeDimension        GroupDefinitionType = "DIMENSION"
+	GroupDefinitionTypeTag              GroupDefinitionType = "TAG"
+	GroupDefinitionTypeCostCategory     GroupDefinitionType = "COST_CATEGORY"
+	GroupDefinitionTypeProductAttribute GroupDefinitionType = "PRODUCT_ATTRIBUTE"
 )
 
 // Values returns all known values for GroupDefinitionType. Note that this can be
@@ -555,6 +564,7 @@ func (GroupDefinitionType) Values() []GroupDefinitionType {
 		"DIMENSION",
 		"TAG",
 		"COST_CATEGORY",
+		"PRODUCT_ATTRIBUTE",
 	}
 }
 
@@ -614,13 +624,19 @@ type Metric string
 
 // Enum values for Metric
 const (
-	MetricBlendedCost           Metric = "BLENDED_COST"
-	MetricUnblendedCost         Metric = "UNBLENDED_COST"
-	MetricAmortizedCost         Metric = "AMORTIZED_COST"
-	MetricNetUnblendedCost      Metric = "NET_UNBLENDED_COST"
-	MetricNetAmortizedCost      Metric = "NET_AMORTIZED_COST"
-	MetricUsageQuantity         Metric = "USAGE_QUANTITY"
-	MetricNormalizedUsageAmount Metric = "NORMALIZED_USAGE_AMOUNT"
+	MetricBlendedCost                Metric = "BLENDED_COST"
+	MetricUnblendedCost              Metric = "UNBLENDED_COST"
+	MetricAmortizedCost              Metric = "AMORTIZED_COST"
+	MetricNetUnblendedCost           Metric = "NET_UNBLENDED_COST"
+	MetricNetAmortizedCost           Metric = "NET_AMORTIZED_COST"
+	MetricUsageQuantity              Metric = "USAGE_QUANTITY"
+	MetricNormalizedUsageAmount      Metric = "NORMALIZED_USAGE_AMOUNT"
+	MetricListCost                   Metric = "LIST_COST"
+	MetricContractedCost             Metric = "CONTRACTED_COST"
+	MetricBilledCost                 Metric = "BILLED_COST"
+	MetricPublicEquivalentBilledCost Metric = "PUBLIC_EQUIVALENT_BILLED_COST"
+	MetricPublicOnDemandCost         Metric = "PUBLIC_ON_DEMAND_COST"
+	MetricEstimatedContractedCost    Metric = "ESTIMATED_CONTRACTED_COST"
 )
 
 // Values returns all known values for Metric. Note that this can be expanded in
@@ -636,6 +652,12 @@ func (Metric) Values() []Metric {
 		"NET_AMORTIZED_COST",
 		"USAGE_QUANTITY",
 		"NORMALIZED_USAGE_AMOUNT",
+		"LIST_COST",
+		"CONTRACTED_COST",
+		"BILLED_COST",
+		"PUBLIC_EQUIVALENT_BILLED_COST",
+		"PUBLIC_ON_DEMAND_COST",
+		"ESTIMATED_CONTRACTED_COST",
 	}
 }
 

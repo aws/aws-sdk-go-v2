@@ -139,6 +139,7 @@ func TestCheckResponseSnapshot_AcquireRole(t *testing.T) {
 			AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 			Description:              ptr.String("__Description__"),
 			MaxSessionDuration:       ptr.Int32(1),
+			MaxSigninSessionDuration: ptr.Int32(1),
 			PermissionsBoundary: &types.AttachedPermissionsBoundary{
 				PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 				PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -516,6 +517,7 @@ func TestCheckResponseSnapshot_CreateInstanceProfile(t *testing.T) {
 					AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 					Description:              ptr.String("__Description__"),
 					MaxSessionDuration:       ptr.Int32(1),
+					MaxSigninSessionDuration: ptr.Int32(1),
 					PermissionsBoundary: &types.AttachedPermissionsBoundary{
 						PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 						PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -548,6 +550,7 @@ func TestCheckResponseSnapshot_CreateInstanceProfile(t *testing.T) {
 					AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 					Description:              ptr.String("__Description__"),
 					MaxSessionDuration:       ptr.Int32(1),
+					MaxSigninSessionDuration: ptr.Int32(1),
 					PermissionsBoundary: &types.AttachedPermissionsBoundary{
 						PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 						PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -617,9 +620,10 @@ func TestCheckResponseSnapshot_CreateInstanceProfile(t *testing.T) {
 func TestCheckResponseSnapshot_CreateLoginProfile(t *testing.T) {
 	want := &CreateLoginProfileOutput{
 		LoginProfile: &types.LoginProfile{
-			UserName:              ptr.String("__UserName__"),
-			CreateDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			PasswordResetRequired: true,
+			UserName:                 ptr.String("__UserName__"),
+			CreateDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			PasswordResetRequired:    true,
+			MaxSigninSessionDuration: ptr.Int32(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateLoginProfile.response")
@@ -631,9 +635,10 @@ func TestCheckResponseSnapshot_CreateLoginProfile(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateLoginProfile(context.Background(), &CreateLoginProfileInput{
-		UserName:              ptr.String("__UserName__"),
-		Password:              ptr.String("__Password__"),
-		PasswordResetRequired: true,
+		UserName:                 ptr.String("__UserName__"),
+		Password:                 ptr.String("__Password__"),
+		PasswordResetRequired:    true,
+		MaxSigninSessionDuration: ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -685,6 +690,22 @@ func TestCheckResponseSnapshot_CreateOpenIDConnectProvider(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -793,6 +814,7 @@ func TestCheckResponseSnapshot_CreateRole(t *testing.T) {
 			AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 			Description:              ptr.String("__Description__"),
 			MaxSessionDuration:       ptr.Int32(1),
+			MaxSigninSessionDuration: ptr.Int32(1),
 			PermissionsBoundary: &types.AttachedPermissionsBoundary{
 				PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 				PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -831,6 +853,7 @@ func TestCheckResponseSnapshot_CreateRole(t *testing.T) {
 		AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 		Description:              ptr.String("__Description__"),
 		MaxSessionDuration:       ptr.Int32(1),
+		MaxSigninSessionDuration: ptr.Int32(1),
 		PermissionsBoundary:      ptr.String("__PermissionsBoundary__"),
 		Tags: []types.Tag{
 			{
@@ -888,6 +911,22 @@ func TestCheckResponseSnapshot_CreateSAMLProvider(t *testing.T) {
 		},
 		AssertionEncryptionMode: types.AssertionEncryptionModeType("Required"),
 		AddPrivateKey:           ptr.String("__AddPrivateKey__"),
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -908,6 +947,7 @@ func TestCheckResponseSnapshot_CreateServiceLinkedRole(t *testing.T) {
 			AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 			Description:              ptr.String("__Description__"),
 			MaxSessionDuration:       ptr.Int32(1),
+			MaxSigninSessionDuration: ptr.Int32(1),
 			PermissionsBoundary: &types.AttachedPermissionsBoundary{
 				PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 				PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -1113,6 +1153,199 @@ func TestCheckResponseSnapshot_CreateVirtualMFADevice(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualMFADevice.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateWorkloadIdentityProvider(t *testing.T) {
+	want := &CreateWorkloadIdentityProviderOutput{
+		Arn:                    ptr.String("__Arn__"),
+		ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		ProviderName:           ptr.String("__ProviderName__"),
+		ProviderId:             ptr.String("__ProviderId__"),
+		Description:            ptr.String("__Description__"),
+		Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+		WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+		OutboundSigners: &types.WorkloadIdentityOutboundSigners{
+			X509: []types.WorkloadIdentityX509OutboundSignerDetail{
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			Jwt: []types.WorkloadIdentityJwtOutboundSignerDetail{
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			OidcIssuerUri:     ptr.String("__OidcIssuerUri__"),
+			BundleEndpointUrl: ptr.String("__BundleEndpointUrl__"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateWorkloadIdentityProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateWorkloadIdentityProvider(context.Background(), &CreateWorkloadIdentityProviderInput{
+		ProviderName:           ptr.String("__ProviderName__"),
+		Description:            ptr.String("__Description__"),
+		Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+		WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+		ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateWorkloadIdentityProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &CreateWorkloadIdentityProviderOutboundSignerOutput{}
+	status, header, body, err := serdeRespReadSnapshot("CreateWorkloadIdentityProviderOutboundSigner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateWorkloadIdentityProviderOutboundSigner(context.Background(), &CreateWorkloadIdentityProviderOutboundSignerInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		OutboundSigner: &types.WorkloadIdentityOutboundSignerConfigurationMemberX509{
+			Value: types.WorkloadIdentityPrivateCa{
+				CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+				AccountId:              ptr.String("__AccountId__"),
+			},
+		},
+		SigningDelayInHours: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateWorkloadIdentityProviderOutboundSigner.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateWorkloadIdentityTemplate(t *testing.T) {
+	want := &CreateWorkloadIdentityTemplateOutput{
+		Name:                        ptr.String("__Name__"),
+		TemplateId:                  ptr.String("__TemplateId__"),
+		Description:                 ptr.String("__Description__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		Arn:                         ptr.String("__Arn__"),
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PathPrefix:                  ptr.String("__PathPrefix__"),
+		PathPattern:                 ptr.String("__PathPattern__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateWorkloadIdentityTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateWorkloadIdentityTemplate(context.Background(), &CreateWorkloadIdentityTemplateInput{
+		Name:                        ptr.String("__Name__"),
+		Description:                 ptr.String("__Description__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PathPrefix:                  ptr.String("__PathPrefix__"),
+		PathPattern:                 ptr.String("__PathPattern__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TemplateDefinition: &types.WorkloadIdentityTemplateDefinitionType{
+			TemplateDefinitionArn: ptr.String("__TemplateDefinitionArn__"),
+			ReplacementValues: map[string]types.WorkloadIdentityReplacementValueEntry{
+				"key0": {
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateWorkloadIdentityTemplate.response", err)
 	}
 }
 
@@ -1629,6 +1862,131 @@ func TestCheckResponseSnapshot_DeleteVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteWorkloadIdentityProvider(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderOutput{
+		DeletionTaskId: ptr.String("__DeletionTaskId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkloadIdentityProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkloadIdentityProvider(context.Background(), &DeleteWorkloadIdentityProviderInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkloadIdentityProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderOutboundSignerOutput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		OutboundSigner: &types.WorkloadIdentityOutboundSignerConfigurationMemberX509{
+			Value: types.WorkloadIdentityPrivateCa{
+				CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+				AccountId:              ptr.String("__AccountId__"),
+			},
+		},
+		Status: types.WorkloadIdentityOutboundSignerDeletionStatusType("SUCCEEDED"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkloadIdentityProviderOutboundSigner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkloadIdentityProviderOutboundSigner(context.Background(), &DeleteWorkloadIdentityProviderOutboundSignerInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		OutboundSigner: &types.WorkloadIdentityOutboundSignerConfigurationMemberX509{
+			Value: types.WorkloadIdentityPrivateCa{
+				CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+				AccountId:              ptr.String("__AccountId__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkloadIdentityProviderOutboundSigner.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderResourcePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkloadIdentityProviderResourcePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkloadIdentityProviderResourcePolicy(context.Background(), &DeleteWorkloadIdentityProviderResourcePolicyInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkloadIdentityProviderResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteWorkloadIdentityTemplate(t *testing.T) {
+	want := &DeleteWorkloadIdentityTemplateOutput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		Status:                      types.WorkloadIdentityTemplateDeletionStatusType("SUCCEEDED"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkloadIdentityTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkloadIdentityTemplate(context.Background(), &DeleteWorkloadIdentityTemplateInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkloadIdentityTemplate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &DeleteWorkloadIdentityTemplateAttestationPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkloadIdentityTemplateAttestationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkloadIdentityTemplateAttestationPolicy(context.Background(), &DeleteWorkloadIdentityTemplateAttestationPolicyInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkloadIdentityTemplateAttestationPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DetachGroupPolicy(t *testing.T) {
 	want := &DetachGroupPolicyOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DetachGroupPolicy.response")
@@ -1692,6 +2050,31 @@ func TestCheckResponseSnapshot_DetachUserPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DetachUserPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisableOrganizationLevelResources(t *testing.T) {
+	want := &DisableOrganizationLevelResourcesOutput{
+		OrganizationId: ptr.String("__OrganizationId__"),
+		EnabledFeatures: []types.FeatureType{
+			types.FeatureType("RootCredentialsManagement"),
+			types.FeatureType("RootCredentialsManagement"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisableOrganizationLevelResources.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableOrganizationLevelResources.response", err)
 	}
 }
 
@@ -1764,6 +2147,28 @@ func TestCheckResponseSnapshot_DisableOutboundWebIdentityFederation(t *testing.T
 	}
 }
 
+func TestCheckResponseSnapshot_DisableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &DisableWorkloadIdentityProviderOutboundSignerOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisableWorkloadIdentityProviderOutboundSigner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisableWorkloadIdentityProviderOutboundSigner(context.Background(), &DisableWorkloadIdentityProviderOutboundSignerInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		SignerType:                  types.WorkloadIdentityOutboundSignerTypeType("X509"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisableWorkloadIdentityProviderOutboundSigner.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_EnableMFADevice(t *testing.T) {
 	want := &EnableMFADeviceOutput{}
 	status, header, body, err := serdeRespReadSnapshot("EnableMFADevice.response")
@@ -1785,6 +2190,31 @@ func TestCheckResponseSnapshot_EnableMFADevice(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "EnableMFADevice.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_EnableOrganizationLevelResources(t *testing.T) {
+	want := &EnableOrganizationLevelResourcesOutput{
+		OrganizationId: ptr.String("__OrganizationId__"),
+		EnabledFeatures: []types.FeatureType{
+			types.FeatureType("RootCredentialsManagement"),
+			types.FeatureType("RootCredentialsManagement"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("EnableOrganizationLevelResources.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableOrganizationLevelResources(context.Background(), &EnableOrganizationLevelResourcesInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableOrganizationLevelResources.response", err)
 	}
 }
 
@@ -1856,6 +2286,29 @@ func TestCheckResponseSnapshot_EnableOutboundWebIdentityFederation(t *testing.T)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "EnableOutboundWebIdentityFederation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_EnableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &EnableWorkloadIdentityProviderOutboundSignerOutput{}
+	status, header, body, err := serdeRespReadSnapshot("EnableWorkloadIdentityProviderOutboundSigner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.EnableWorkloadIdentityProviderOutboundSigner(context.Background(), &EnableWorkloadIdentityProviderOutboundSignerInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		SignerType:                  types.WorkloadIdentityOutboundSignerTypeType("X509"),
+		SigningDelayInHours:         ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "EnableWorkloadIdentityProviderOutboundSigner.response", err)
 	}
 }
 
@@ -2132,6 +2585,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2164,6 +2618,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2215,6 +2670,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2247,6 +2703,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2346,6 +2803,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2378,6 +2836,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2429,6 +2888,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2461,6 +2921,7 @@ func TestCheckResponseSnapshot_GetAccountAuthorizationDetails(t *testing.T) {
 								AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 								Description:              ptr.String("__Description__"),
 								MaxSessionDuration:       ptr.Int32(1),
+								MaxSigninSessionDuration: ptr.Int32(1),
 								PermissionsBoundary: &types.AttachedPermissionsBoundary{
 									PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 									PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -2999,6 +3460,7 @@ func TestCheckResponseSnapshot_GetInstanceProfile(t *testing.T) {
 					AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 					Description:              ptr.String("__Description__"),
 					MaxSessionDuration:       ptr.Int32(1),
+					MaxSigninSessionDuration: ptr.Int32(1),
 					PermissionsBoundary: &types.AttachedPermissionsBoundary{
 						PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 						PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -3031,6 +3493,7 @@ func TestCheckResponseSnapshot_GetInstanceProfile(t *testing.T) {
 					AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 					Description:              ptr.String("__Description__"),
 					MaxSessionDuration:       ptr.Int32(1),
+					MaxSigninSessionDuration: ptr.Int32(1),
 					PermissionsBoundary: &types.AttachedPermissionsBoundary{
 						PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 						PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -3089,9 +3552,10 @@ func TestCheckResponseSnapshot_GetInstanceProfile(t *testing.T) {
 func TestCheckResponseSnapshot_GetLoginProfile(t *testing.T) {
 	want := &GetLoginProfileOutput{
 		LoginProfile: &types.LoginProfile{
-			UserName:              ptr.String("__UserName__"),
-			CreateDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			PasswordResetRequired: true,
+			UserName:                 ptr.String("__UserName__"),
+			CreateDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			PasswordResetRequired:    true,
+			MaxSigninSessionDuration: ptr.Int32(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetLoginProfile.response")
@@ -3164,6 +3628,23 @@ func TestCheckResponseSnapshot_GetOpenIDConnectProvider(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+		IdentityStoreArn:          ptr.String("__IdentityStoreArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetOpenIDConnectProvider.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3345,6 +3826,7 @@ func TestCheckResponseSnapshot_GetRole(t *testing.T) {
 			AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 			Description:              ptr.String("__Description__"),
 			MaxSessionDuration:       ptr.Int32(1),
+			MaxSigninSessionDuration: ptr.Int32(1),
 			PermissionsBoundary: &types.AttachedPermissionsBoundary{
 				PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 				PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -3506,8 +3988,39 @@ func TestCheckResponseSnapshot_GetSAMLProvider(t *testing.T) {
 	want := &GetSAMLProviderOutput{
 		SAMLProviderUUID:     ptr.String("__SAMLProviderUUID__"),
 		SAMLMetadataDocument: ptr.String("__SAMLMetadataDocument__"),
-		CreateDate:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		ValidUntil:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		SAMLKeyHashes: []types.SAMLKeyHashEntry{
+			{
+				IssuerURL: ptr.String("__IssuerURL__"),
+				KeyHashes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				IssuerURL: ptr.String("__IssuerURL__"),
+				KeyHashes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ValidUntil: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -3529,6 +4042,8 @@ func TestCheckResponseSnapshot_GetSAMLProvider(t *testing.T) {
 				Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
+		IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+		IdentityStoreArn:          ptr.String("__IdentityStoreArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetSAMLProvider.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3870,6 +4385,201 @@ func TestCheckResponseSnapshot_GetUserPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetUserPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetWorkloadIdentityProvider(t *testing.T) {
+	want := &GetWorkloadIdentityProviderOutput{
+		Arn:                    ptr.String("__Arn__"),
+		ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		ProviderName:           ptr.String("__ProviderName__"),
+		ProviderId:             ptr.String("__ProviderId__"),
+		Description:            ptr.String("__Description__"),
+		Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+		WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+		OutboundSigners: &types.WorkloadIdentityOutboundSigners{
+			X509: []types.WorkloadIdentityX509OutboundSignerDetail{
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			Jwt: []types.WorkloadIdentityJwtOutboundSignerDetail{
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			OidcIssuerUri:     ptr.String("__OidcIssuerUri__"),
+			BundleEndpointUrl: ptr.String("__BundleEndpointUrl__"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetWorkloadIdentityProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetWorkloadIdentityProvider(context.Background(), &GetWorkloadIdentityProviderInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentityProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetWorkloadIdentityProviderDeletionStatus(t *testing.T) {
+	want := &GetWorkloadIdentityProviderDeletionStatusOutput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		Status:                      types.DeletionTaskStatusType("SUCCEEDED"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetWorkloadIdentityProviderDeletionStatus.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetWorkloadIdentityProviderDeletionStatus(context.Background(), &GetWorkloadIdentityProviderDeletionStatusInput{
+		DeletionTaskId: ptr.String("__DeletionTaskId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentityProviderDeletionStatus.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &GetWorkloadIdentityProviderResourcePolicyOutput{
+		Arn:            ptr.String("__Arn__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetWorkloadIdentityProviderResourcePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetWorkloadIdentityProviderResourcePolicy(context.Background(), &GetWorkloadIdentityProviderResourcePolicyInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentityProviderResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetWorkloadIdentityTemplate(t *testing.T) {
+	want := &GetWorkloadIdentityTemplateOutput{
+		Name:                        ptr.String("__Name__"),
+		TemplateId:                  ptr.String("__TemplateId__"),
+		Description:                 ptr.String("__Description__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		Arn:                         ptr.String("__Arn__"),
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PathPrefix:                  ptr.String("__PathPrefix__"),
+		PathPattern:                 ptr.String("__PathPattern__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetWorkloadIdentityTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetWorkloadIdentityTemplate(context.Background(), &GetWorkloadIdentityTemplateInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentityTemplate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &GetWorkloadIdentityTemplateAttestationPolicyOutput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetWorkloadIdentityTemplateAttestationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetWorkloadIdentityTemplateAttestationPolicy(context.Background(), &GetWorkloadIdentityTemplateAttestationPolicyInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentityTemplateAttestationPolicy.response", err)
 	}
 }
 
@@ -4399,6 +5109,7 @@ func TestCheckResponseSnapshot_ListInstanceProfiles(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4431,6 +5142,7 @@ func TestCheckResponseSnapshot_ListInstanceProfiles(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4482,6 +5194,7 @@ func TestCheckResponseSnapshot_ListInstanceProfiles(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4514,6 +5227,7 @@ func TestCheckResponseSnapshot_ListInstanceProfiles(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4593,6 +5307,7 @@ func TestCheckResponseSnapshot_ListInstanceProfilesForRole(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4625,6 +5340,7 @@ func TestCheckResponseSnapshot_ListInstanceProfilesForRole(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4676,6 +5392,7 @@ func TestCheckResponseSnapshot_ListInstanceProfilesForRole(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4708,6 +5425,7 @@ func TestCheckResponseSnapshot_ListInstanceProfilesForRole(t *testing.T) {
 						AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 						Description:              ptr.String("__Description__"),
 						MaxSessionDuration:       ptr.Int32(1),
+						MaxSigninSessionDuration: ptr.Int32(1),
 						PermissionsBoundary: &types.AttachedPermissionsBoundary{
 							PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 							PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -4882,10 +5600,12 @@ func TestCheckResponseSnapshot_ListOpenIDConnectProviders(t *testing.T) {
 	want := &ListOpenIDConnectProvidersOutput{
 		OpenIDConnectProviderList: []types.OpenIDConnectProviderListEntry{
 			{
-				Arn: ptr.String("__Arn__"),
+				Arn:                                 ptr.String("__Arn__"),
+				IsTrustedIdentityPropagationEnabled: true,
 			},
 			{
-				Arn: ptr.String("__Arn__"),
+				Arn:                                 ptr.String("__Arn__"),
+				IsTrustedIdentityPropagationEnabled: true,
 			},
 		},
 	}
@@ -5231,6 +5951,7 @@ func TestCheckResponseSnapshot_ListRoles(t *testing.T) {
 				AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 				Description:              ptr.String("__Description__"),
 				MaxSessionDuration:       ptr.Int32(1),
+				MaxSigninSessionDuration: ptr.Int32(1),
 				PermissionsBoundary: &types.AttachedPermissionsBoundary{
 					PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 					PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -5263,6 +5984,7 @@ func TestCheckResponseSnapshot_ListRoles(t *testing.T) {
 				AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 				Description:              ptr.String("__Description__"),
 				MaxSessionDuration:       ptr.Int32(1),
+				MaxSigninSessionDuration: ptr.Int32(1),
 				PermissionsBoundary: &types.AttachedPermissionsBoundary{
 					PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 					PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -5351,14 +6073,16 @@ func TestCheckResponseSnapshot_ListSAMLProviders(t *testing.T) {
 	want := &ListSAMLProvidersOutput{
 		SAMLProviderList: []types.SAMLProviderListEntry{
 			{
-				Arn:        ptr.String("__Arn__"),
-				ValidUntil: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Arn:                                 ptr.String("__Arn__"),
+				ValidUntil:                          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreateDate:                          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IsTrustedIdentityPropagationEnabled: true,
 			},
 			{
-				Arn:        ptr.String("__Arn__"),
-				ValidUntil: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Arn:                                 ptr.String("__Arn__"),
+				ValidUntil:                          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreateDate:                          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IsTrustedIdentityPropagationEnabled: true,
 			},
 		},
 	}
@@ -5833,6 +6557,232 @@ func TestCheckResponseSnapshot_ListVirtualMFADevices(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListWorkloadIdentityProviderOutboundSigners(t *testing.T) {
+	want := &ListWorkloadIdentityProviderOutboundSignersOutput{
+		OutboundSigners: []types.WorkloadIdentityOutboundSignerSummary{
+			{
+				SignerType: types.WorkloadIdentityOutboundSignerTypeType("X509"),
+				Configuration: &types.WorkloadIdentityOutboundSignerDetailConfigurationMemberX509{
+					Value: types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+				},
+				Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+				SigningAlgorithm:        ptr.String("__SigningAlgorithm__"),
+				StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				SignerType: types.WorkloadIdentityOutboundSignerTypeType("X509"),
+				Configuration: &types.WorkloadIdentityOutboundSignerDetailConfigurationMemberX509{
+					Value: types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+				},
+				Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+				SigningAlgorithm:        ptr.String("__SigningAlgorithm__"),
+				StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkloadIdentityProviderOutboundSigners.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkloadIdentityProviderOutboundSigners(context.Background(), &ListWorkloadIdentityProviderOutboundSignersInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		Marker:                      ptr.String("__Marker__"),
+		MaxItems:                    ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkloadIdentityProviderOutboundSigners.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWorkloadIdentityProviderTags(t *testing.T) {
+	want := &ListWorkloadIdentityProviderTagsOutput{
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkloadIdentityProviderTags.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkloadIdentityProviderTags(context.Background(), &ListWorkloadIdentityProviderTagsInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		Marker:                      ptr.String("__Marker__"),
+		MaxItems:                    ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkloadIdentityProviderTags.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWorkloadIdentityProviders(t *testing.T) {
+	want := &ListWorkloadIdentityProvidersOutput{
+		WorkloadIdentityProviders: []types.WorkloadIdentityProviderListEntry{
+			{
+				Arn:                    ptr.String("__Arn__"),
+				ProviderName:           ptr.String("__ProviderName__"),
+				ProviderId:             ptr.String("__ProviderId__"),
+				ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+				Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+				Description:            ptr.String("__Description__"),
+				WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:                    ptr.String("__Arn__"),
+				ProviderName:           ptr.String("__ProviderName__"),
+				ProviderId:             ptr.String("__ProviderId__"),
+				ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+				Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+				Description:            ptr.String("__Description__"),
+				WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkloadIdentityProviders.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkloadIdentityProviders(context.Background(), &ListWorkloadIdentityProvidersInput{
+		ResourceScope: types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		Marker:        ptr.String("__Marker__"),
+		MaxItems:      ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkloadIdentityProviders.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWorkloadIdentityTemplateTags(t *testing.T) {
+	want := &ListWorkloadIdentityTemplateTagsOutput{
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkloadIdentityTemplateTags.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkloadIdentityTemplateTags(context.Background(), &ListWorkloadIdentityTemplateTagsInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		Marker:                      ptr.String("__Marker__"),
+		MaxItems:                    ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkloadIdentityTemplateTags.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWorkloadIdentityTemplates(t *testing.T) {
+	want := &ListWorkloadIdentityTemplatesOutput{
+		WorkloadIdentityTemplates: []types.WorkloadIdentityTemplateSummary{
+			{
+				Name:                        ptr.String("__Name__"),
+				Arn:                         ptr.String("__Arn__"),
+				WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+				ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+				Description:                 ptr.String("__Description__"),
+				PathPrefix:                  ptr.String("__PathPrefix__"),
+				PathPattern:                 ptr.String("__PathPattern__"),
+				CreateDate:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Name:                        ptr.String("__Name__"),
+				Arn:                         ptr.String("__Arn__"),
+				WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+				ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+				Description:                 ptr.String("__Description__"),
+				PathPrefix:                  ptr.String("__PathPrefix__"),
+				PathPattern:                 ptr.String("__PathPattern__"),
+				CreateDate:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkloadIdentityTemplates.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkloadIdentityTemplates(context.Background(), &ListWorkloadIdentityTemplatesInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		Marker:                      ptr.String("__Marker__"),
+		MaxItems:                    ptr.Int32(1),
+		Filter:                      ptr.String("__Filter__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkloadIdentityTemplates.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutAccountProperties(t *testing.T) {
 	want := &PutAccountPropertiesOutput{}
 	status, header, body, err := serdeRespReadSnapshot("PutAccountProperties.response")
@@ -5966,6 +6916,50 @@ func TestCheckResponseSnapshot_PutUserPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutUserPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &PutWorkloadIdentityProviderResourcePolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutWorkloadIdentityProviderResourcePolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutWorkloadIdentityProviderResourcePolicy(context.Background(), &PutWorkloadIdentityProviderResourcePolicyInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PolicyDocument:              ptr.String("__PolicyDocument__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutWorkloadIdentityProviderResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &PutWorkloadIdentityTemplateAttestationPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutWorkloadIdentityTemplateAttestationPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutWorkloadIdentityTemplateAttestationPolicy(context.Background(), &PutWorkloadIdentityTemplateAttestationPolicyInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutWorkloadIdentityTemplateAttestationPolicy.response", err)
 	}
 }
 
@@ -7085,6 +8079,68 @@ func TestCheckResponseSnapshot_TagUser(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_TagWorkloadIdentityProvider(t *testing.T) {
+	want := &TagWorkloadIdentityProviderOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagWorkloadIdentityProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagWorkloadIdentityProvider(context.Background(), &TagWorkloadIdentityProviderInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagWorkloadIdentityProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_TagWorkloadIdentityTemplate(t *testing.T) {
+	want := &TagWorkloadIdentityTemplateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagWorkloadIdentityTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagWorkloadIdentityTemplate(context.Background(), &TagWorkloadIdentityTemplateInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagWorkloadIdentityTemplate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UntagInstanceProfile(t *testing.T) {
 	want := &UntagInstanceProfileOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UntagInstanceProfile.response")
@@ -7285,6 +8341,56 @@ func TestCheckResponseSnapshot_UntagUser(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UntagWorkloadIdentityProvider(t *testing.T) {
+	want := &UntagWorkloadIdentityProviderOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagWorkloadIdentityProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagWorkloadIdentityProvider(context.Background(), &UntagWorkloadIdentityProviderInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagWorkloadIdentityProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UntagWorkloadIdentityTemplate(t *testing.T) {
+	want := &UntagWorkloadIdentityTemplateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagWorkloadIdentityTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagWorkloadIdentityTemplate(context.Background(), &UntagWorkloadIdentityTemplateInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagWorkloadIdentityTemplate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateAccessKey(t *testing.T) {
 	want := &UpdateAccessKeyOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateAccessKey.response")
@@ -7415,15 +8521,56 @@ func TestCheckResponseSnapshot_UpdateLoginProfile(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateLoginProfile(context.Background(), &UpdateLoginProfileInput{
-		UserName:              ptr.String("__UserName__"),
-		Password:              ptr.String("__Password__"),
-		PasswordResetRequired: ptr.Bool(true),
+		UserName:                      ptr.String("__UserName__"),
+		Password:                      ptr.String("__Password__"),
+		PasswordResetRequired:         ptr.Bool(true),
+		MaxSigninSessionDuration:      ptr.Int32(1),
+		ResetMaxSigninSessionDuration: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateLoginProfile.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateOpenIDConnectProvider(t *testing.T) {
+	want := &UpdateOpenIDConnectProviderOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateOpenIDConnectProvider.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateOpenIDConnectProvider(context.Background(), &UpdateOpenIDConnectProviderInput{
+		OpenIDConnectProviderArn: ptr.String("__OpenIDConnectProviderArn__"),
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn:    ptr.String("__IdentityCenterInstanceArn__"),
+		RemoveContextProvider:        true,
+		RemoveIdentityCenterInstance: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateOpenIDConnectProvider.response", err)
 	}
 }
 
@@ -7463,9 +8610,11 @@ func TestCheckResponseSnapshot_UpdateRole(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateRole(context.Background(), &UpdateRoleInput{
-		RoleName:           ptr.String("__RoleName__"),
-		Description:        ptr.String("__Description__"),
-		MaxSessionDuration: ptr.Int32(1),
+		RoleName:                      ptr.String("__RoleName__"),
+		Description:                   ptr.String("__Description__"),
+		MaxSessionDuration:            ptr.Int32(1),
+		MaxSigninSessionDuration:      ptr.Int32(1),
+		ResetMaxSigninSessionDuration: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -7486,6 +8635,7 @@ func TestCheckResponseSnapshot_UpdateRoleDescription(t *testing.T) {
 			AssumeRolePolicyDocument: ptr.String("__AssumeRolePolicyDocument__"),
 			Description:              ptr.String("__Description__"),
 			MaxSessionDuration:       ptr.Int32(1),
+			MaxSigninSessionDuration: ptr.Int32(1),
 			PermissionsBoundary: &types.AttachedPermissionsBoundary{
 				PermissionsBoundaryType: types.PermissionsBoundaryAttachmentType("PermissionsBoundaryPolicy"),
 				PermissionsBoundaryArn:  ptr.String("__PermissionsBoundaryArn__"),
@@ -7548,6 +8698,24 @@ func TestCheckResponseSnapshot_UpdateSAMLProvider(t *testing.T) {
 		AssertionEncryptionMode: types.AssertionEncryptionModeType("Required"),
 		AddPrivateKey:           ptr.String("__AddPrivateKey__"),
 		RemovePrivateKey:        ptr.String("__RemovePrivateKey__"),
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn:    ptr.String("__IdentityCenterInstanceArn__"),
+		RemoveContextProvider:        true,
+		RemoveIdentityCenterInstance: true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -7669,6 +8837,34 @@ func TestCheckResponseSnapshot_UpdateUser(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateUser.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &UpdateWorkloadIdentityProviderOutboundSignerOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateWorkloadIdentityProviderOutboundSigner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateWorkloadIdentityProviderOutboundSigner(context.Background(), &UpdateWorkloadIdentityProviderOutboundSignerInput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		OutboundSigner: &types.WorkloadIdentityOutboundSignerConfigurationMemberX509{
+			Value: types.WorkloadIdentityPrivateCa{
+				CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+				AccountId:              ptr.String("__AccountId__"),
+			},
+		},
+		SigningDelayInHours: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateWorkloadIdentityProviderOutboundSigner.response", err)
 	}
 }
 
@@ -7824,7 +9020,7 @@ func TestCheckResponseSnapshot_Error_CallerIsNotManagementAccountException(t *te
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.EnableOrganizationsRootCredentialsManagement(context.Background(), &EnableOrganizationsRootCredentialsManagementInput{})
+	_, opErr := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
 	}
@@ -8535,6 +9731,22 @@ func TestCheckResponseSnapshot_Error_OpenIdIdpCommunicationErrorException(t *tes
 				Value: ptr.String("__Value__"),
 			},
 		},
+		ContextProvider: &types.ContextProvider{
+			KeyDefinitionList: []types.ContextProviderKeyDefinition{
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+				{
+					SourceKey: ptr.String("__SourceKey__"),
+					TargetKey: ptr.String("__TargetKey__"),
+				},
+			},
+			SubjectSourceKey:     ptr.String("__SubjectSourceKey__"),
+			SubjectTypeValue:     ptr.String("__SubjectTypeValue__"),
+			SubjectTypeSourceKey: ptr.String("__SubjectTypeSourceKey__"),
+		},
+		IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8545,6 +9757,31 @@ func TestCheckResponseSnapshot_Error_OpenIdIdpCommunicationErrorException(t *tes
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "OpenIdIdpCommunicationErrorException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_OrganizationLevelResourcesExistException(t *testing.T) {
+	want := &types.OrganizationLevelResourcesExistException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("OrganizationLevelResourcesExistException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.OrganizationLevelResourcesExistException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.OrganizationLevelResourcesExistException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "OrganizationLevelResourcesExistException.error", err)
 	}
 }
 
@@ -8560,7 +9797,7 @@ func TestCheckResponseSnapshot_Error_OrganizationNotFoundException(t *testing.T)
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DisableOrganizationsRootCredentialsManagement(context.Background(), &DisableOrganizationsRootCredentialsManagementInput{})
+	_, opErr := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
 	}
@@ -8585,7 +9822,7 @@ func TestCheckResponseSnapshot_Error_OrganizationNotInAllFeaturesModeException(t
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DisableOrganizationsRootCredentialsManagement(context.Background(), &DisableOrganizationsRootCredentialsManagementInput{})
+	_, opErr := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
 	}
@@ -8846,7 +10083,7 @@ func TestCheckResponseSnapshot_Error_ServiceAccessNotEnabledException(t *testing
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DisableOrganizationsRootCredentialsManagement(context.Background(), &DisableOrganizationsRootCredentialsManagementInput{})
+	_, opErr := svc.DisableOrganizationLevelResources(context.Background(), &DisableOrganizationLevelResourcesInput{})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
 	}

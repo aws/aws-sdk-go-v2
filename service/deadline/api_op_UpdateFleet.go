@@ -13,6 +13,14 @@ import (
 )
 
 // Updates a fleet.
+//
+// Workers that are running when you call UpdateFleet keep the instance type and
+// capabilities that they launched with until they scale in. Deadline Cloud can
+// schedule jobs that you submit after the update on these existing workers, so the
+// new configuration might not take effect immediately. To make sure that all
+// workers use the new configuration, set maxWorkerCount to 0, use the ListWorkers
+// operation to confirm that the fleet has no workers, and then restore
+// maxWorkerCount .
 func (c *Client) UpdateFleet(ctx context.Context, params *UpdateFleetInput, optFns ...func(*Options)) (*UpdateFleetOutput, error) {
 	if params == nil {
 		params = &UpdateFleetInput{}
@@ -43,7 +51,9 @@ type UpdateFleetInput struct {
 	// The unique token which the server uses to recognize retries of the same request.
 	ClientToken *string
 
-	// The fleet configuration to update.
+	// The fleet configuration to update. The new configuration replaces the existing
+	// one, so include every setting you want to keep. Settings that you omit revert to
+	// their defaults.
 	Configuration types.FleetConfiguration
 
 	// The description of the fleet to update.
@@ -94,7 +104,9 @@ func (v *UpdateFleetInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.UpdateFleetRequest_clientToken, *v.ClientToken)
 	}
-	serializeFleetConfiguration(s, schemas.UpdateFleetRequest_configuration, v.Configuration)
+	if v.Configuration != nil {
+		serializeFleetConfiguration(s, schemas.UpdateFleetRequest_configuration, v.Configuration)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.UpdateFleetRequest_description, *v.Description)
 	}

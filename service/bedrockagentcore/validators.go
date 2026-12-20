@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAuthorizePaymentIntent struct {
+}
+
+func (*validateOpAuthorizePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAuthorizePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AuthorizePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAuthorizePaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchCreateMemoryRecords struct {
 }
 
@@ -70,6 +90,46 @@ func (m *validateOpBatchUpdateMemoryRecords) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCancelPaymentIntent struct {
+}
+
+func (*validateOpCancelPaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelPaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelPaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelPaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCapturePaymentIntent struct {
+}
+
+func (*validateOpCapturePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCapturePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CapturePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCapturePaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCompleteResourceTokenAuth struct {
 }
 
@@ -110,6 +170,26 @@ func (m *validateOpCreateABTest) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateBuyerApprovalUrl struct {
+}
+
+func (*validateOpCreateBuyerApprovalUrl) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBuyerApprovalUrl) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBuyerApprovalUrlInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBuyerApprovalUrlInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateEvent struct {
 }
 
@@ -145,6 +225,26 @@ func (m *validateOpCreatePaymentInstrument) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreatePaymentInstrumentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreatePaymentIntent struct {
+}
+
+func (*validateOpCreatePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreatePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreatePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreatePaymentIntentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -225,6 +325,26 @@ func (m *validateOpDeleteCapacityProviderSession) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteCapacityProviderSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDatasetGeneration struct {
+}
+
+func (*validateOpDeleteDatasetGeneration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDatasetGeneration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDatasetGenerationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDatasetGenerationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -390,6 +510,26 @@ func (m *validateOpGetAgentCard) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetAgentInsight struct {
+}
+
+func (*validateOpGetAgentInsight) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgentInsight) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgentInsightInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgentInsightInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetBatchEvaluation struct {
 }
 
@@ -445,6 +585,26 @@ func (m *validateOpGetCodeInterpreterSession) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetCodeInterpreterSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetDatasetGeneration struct {
+}
+
+func (*validateOpGetDatasetGeneration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDatasetGeneration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDatasetGenerationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDatasetGenerationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -525,6 +685,26 @@ func (m *validateOpGetPaymentInstrument) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetPaymentInstrumentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetPaymentIntent struct {
+}
+
+func (*validateOpGetPaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPaymentIntentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -710,6 +890,26 @@ func (m *validateOpIngestData) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpInitiatePaymentIntent struct {
+}
+
+func (*validateOpInitiatePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpInitiatePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*InitiatePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpInitiatePaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpInvokeAgentRuntimeCommand struct {
 }
 
@@ -810,6 +1010,26 @@ func (m *validateOpInvokeHarness) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpInvokeWebSearch struct {
+}
+
+func (*validateOpInvokeWebSearch) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpInvokeWebSearch) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*InvokeWebSearchInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpInvokeWebSearchInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListActors struct {
 }
 
@@ -865,6 +1085,26 @@ func (m *validateOpListCodeInterpreterSessions) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListCodeInterpreterSessionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListDatasetGenerations struct {
+}
+
+func (*validateOpListDatasetGenerations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDatasetGenerations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDatasetGenerationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDatasetGenerationsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1130,6 +1370,26 @@ func (m *validateOpStartCodeInterpreterSession) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartDatasetGeneration struct {
+}
+
+func (*validateOpStartDatasetGeneration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartDatasetGeneration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartDatasetGenerationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartDatasetGenerationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartMemoryExtractionJob struct {
 }
 
@@ -1270,6 +1530,26 @@ func (m *validateOpUpdateABTest) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateAgentInsight struct {
+}
+
+func (*validateOpUpdateAgentInsight) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAgentInsight) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAgentInsightInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAgentInsightInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateBrowserStream struct {
 }
 
@@ -1290,6 +1570,10 @@ func (m *validateOpUpdateBrowserStream) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAuthorizePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAuthorizePaymentIntent{}, middleware.After)
+}
+
 func addOpBatchCreateMemoryRecordsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchCreateMemoryRecords{}, middleware.After)
 }
@@ -1302,6 +1586,14 @@ func addOpBatchUpdateMemoryRecordsValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpBatchUpdateMemoryRecords{}, middleware.After)
 }
 
+func addOpCancelPaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelPaymentIntent{}, middleware.After)
+}
+
+func addOpCapturePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCapturePaymentIntent{}, middleware.After)
+}
+
 func addOpCompleteResourceTokenAuthValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCompleteResourceTokenAuth{}, middleware.After)
 }
@@ -1310,12 +1602,20 @@ func addOpCreateABTestValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateABTest{}, middleware.After)
 }
 
+func addOpCreateBuyerApprovalUrlValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBuyerApprovalUrl{}, middleware.After)
+}
+
 func addOpCreateEventValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateEvent{}, middleware.After)
 }
 
 func addOpCreatePaymentInstrumentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreatePaymentInstrument{}, middleware.After)
+}
+
+func addOpCreatePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreatePaymentIntent{}, middleware.After)
 }
 
 func addOpCreatePaymentSessionValidationMiddleware(stack *middleware.Stack) error {
@@ -1332,6 +1632,10 @@ func addOpDeleteBatchEvaluationValidationMiddleware(stack *middleware.Stack) err
 
 func addOpDeleteCapacityProviderSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteCapacityProviderSession{}, middleware.After)
+}
+
+func addOpDeleteDatasetGenerationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDatasetGeneration{}, middleware.After)
 }
 
 func addOpDeleteEventValidationMiddleware(stack *middleware.Stack) error {
@@ -1366,6 +1670,10 @@ func addOpGetAgentCardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetAgentCard{}, middleware.After)
 }
 
+func addOpGetAgentInsightValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgentInsight{}, middleware.After)
+}
+
 func addOpGetBatchEvaluationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetBatchEvaluation{}, middleware.After)
 }
@@ -1376,6 +1684,10 @@ func addOpGetBrowserSessionValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetCodeInterpreterSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetCodeInterpreterSession{}, middleware.After)
+}
+
+func addOpGetDatasetGenerationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDatasetGeneration{}, middleware.After)
 }
 
 func addOpGetEventValidationMiddleware(stack *middleware.Stack) error {
@@ -1392,6 +1704,10 @@ func addOpGetPaymentInstrumentBalanceValidationMiddleware(stack *middleware.Stac
 
 func addOpGetPaymentInstrumentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetPaymentInstrument{}, middleware.After)
+}
+
+func addOpGetPaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPaymentIntent{}, middleware.After)
 }
 
 func addOpGetPaymentSessionValidationMiddleware(stack *middleware.Stack) error {
@@ -1430,6 +1746,10 @@ func addOpIngestDataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpIngestData{}, middleware.After)
 }
 
+func addOpInitiatePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpInitiatePaymentIntent{}, middleware.After)
+}
+
 func addOpInvokeAgentRuntimeCommandValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpInvokeAgentRuntimeCommand{}, middleware.After)
 }
@@ -1450,6 +1770,10 @@ func addOpInvokeHarnessValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpInvokeHarness{}, middleware.After)
 }
 
+func addOpInvokeWebSearchValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpInvokeWebSearch{}, middleware.After)
+}
+
 func addOpListActorsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListActors{}, middleware.After)
 }
@@ -1460,6 +1784,10 @@ func addOpListBrowserSessionsValidationMiddleware(stack *middleware.Stack) error
 
 func addOpListCodeInterpreterSessionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListCodeInterpreterSessions{}, middleware.After)
+}
+
+func addOpListDatasetGenerationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDatasetGenerations{}, middleware.After)
 }
 
 func addOpListEventsValidationMiddleware(stack *middleware.Stack) error {
@@ -1514,6 +1842,10 @@ func addOpStartCodeInterpreterSessionValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpStartCodeInterpreterSession{}, middleware.After)
 }
 
+func addOpStartDatasetGenerationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartDatasetGeneration{}, middleware.After)
+}
+
 func addOpStartMemoryExtractionJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartMemoryExtractionJob{}, middleware.After)
 }
@@ -1542,6 +1874,10 @@ func addOpUpdateABTestValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateABTest{}, middleware.After)
 }
 
+func addOpUpdateAgentInsightValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAgentInsight{}, middleware.After)
+}
+
 func addOpUpdateBrowserStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateBrowserStream{}, middleware.After)
 }
@@ -1555,6 +1891,40 @@ func validateABTestEvaluationConfig(v types.ABTestEvaluationConfig) error {
 	case *types.ABTestEvaluationConfigMemberPerVariantOnlineEvaluationConfig:
 		if err := validatePerVariantOnlineEvaluationConfigList(uv.Value); err != nil {
 			invalidParams.AddNested("[perVariantOnlineEvaluationConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentCoreRuntimeInvocation(v *types.AgentCoreRuntimeInvocation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentCoreRuntimeInvocation"}
+	if v.AgentRuntimeEndpointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentRuntimeEndpointArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentInvocationConfig(v types.AgentInvocationConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentInvocationConfig"}
+	switch uv := v.(type) {
+	case *types.AgentInvocationConfigMemberAgentCoreRuntime:
+		if err := validateAgentCoreRuntimeInvocation(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentCoreRuntime]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -1612,6 +1982,46 @@ func validateAmount(v *types.Amount) error {
 	}
 }
 
+func validateAwsBillingPaymentOptions(v *types.AwsBillingPaymentOptions) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AwsBillingPaymentOptions"}
+	if v.DpopJwk != nil {
+		if err := validateDpopJwk(v.DpopJwk); err != nil {
+			invalidParams.AddNested("DpopJwk", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAwsBillingX402PaymentInput(v *types.AwsBillingX402PaymentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AwsBillingX402PaymentInput"}
+	if v.Version == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Version"))
+	}
+	if v.Payload == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Payload"))
+	}
+	if v.Options != nil {
+		if err := validateAwsBillingPaymentOptions(v.Options); err != nil {
+			invalidParams.AddNested("Options", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateBasicAuth(v *types.BasicAuth) error {
 	if v == nil {
 		return nil
@@ -1619,6 +2029,21 @@ func validateBasicAuth(v *types.BasicAuth) error {
 	invalidParams := smithy.InvalidParamsError{Context: "BasicAuth"}
 	if v.SecretArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SecretArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchEvaluationSourceConfig(v *types.BatchEvaluationSourceConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchEvaluationSourceConfig"}
+	if v.BatchEvaluationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BatchEvaluationArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1955,6 +2380,21 @@ func validateCloudWatchLogsSource(v *types.CloudWatchLogsSource) error {
 	}
 }
 
+func validateCloudWatchLogsSourceConfig(v *types.CloudWatchLogsSourceConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CloudWatchLogsSourceConfig"}
+	if v.ServiceNames == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCloudWatchLogsTraceConfig(v *types.CloudWatchLogsTraceConfig) error {
 	if v == nil {
 		return nil
@@ -2129,6 +2569,82 @@ func validateCryptoX402PaymentInput(v *types.CryptoX402PaymentInput) error {
 	}
 }
 
+func validateCustomDataIdentifier(v *types.CustomDataIdentifier) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CustomDataIdentifier"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Regex == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Regex"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCustomDataIdentifierList(v []types.CustomDataIdentifier) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CustomDataIdentifierList"}
+	for i := range v {
+		if err := validateCustomDataIdentifier(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDatasetExecutionConfig(v *types.DatasetExecutionConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatasetExecutionConfig"}
+	if v.Dataset == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Dataset"))
+	} else if v.Dataset != nil {
+		if err := validateDatasetSource(v.Dataset); err != nil {
+			invalidParams.AddNested("Dataset", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AgentInvocation == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentInvocation"))
+	} else if v.AgentInvocation != nil {
+		if err := validateAgentInvocationConfig(v.AgentInvocation); err != nil {
+			invalidParams.AddNested("AgentInvocation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDatasetSource(v *types.DatasetSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatasetSource"}
+	if v.DatasetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDataSourceConfig(v types.DataSourceConfig) error {
 	if v == nil {
 		return nil
@@ -2145,6 +2661,30 @@ func validateDataSourceConfig(v types.DataSourceConfig) error {
 			invalidParams.AddNested("[onlineEvaluationConfigSource]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDpopJwk(v *types.DpopJwk) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DpopJwk"}
+	if len(v.Kty) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Kty"))
+	}
+	if len(v.Crv) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Crv"))
+	}
+	if v.X == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("X"))
+	}
+	if v.Y == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Y"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2266,6 +2806,44 @@ func validateEvaluator(v *types.Evaluator) error {
 	}
 }
 
+func validateEvaluatorFilter(v *types.EvaluatorFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluatorFilter"}
+	if v.EvaluatorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorId"))
+	}
+	if len(v.Operator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Operator"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvaluatorFilterList(v []types.EvaluatorFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluatorFilterList"}
+	for i := range v {
+		if err := validateEvaluatorFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEvaluatorList(v []types.Evaluator) error {
 	if v == nil {
 		return nil
@@ -2369,6 +2947,124 @@ func validateFilterInput(v *types.FilterInput) error {
 	if v.EventMetadata != nil {
 		if err := validateEventMetadataFilterList(v.EventMetadata); err != nil {
 			invalidParams.AddNested("EventMetadata", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGenerationAttributeFilter(v *types.GenerationAttributeFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GenerationAttributeFilter"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if len(v.Operator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Operator"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGenerationAttributeFilterList(v []types.GenerationAttributeFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GenerationAttributeFilterList"}
+	for i := range v {
+		if err := validateGenerationAttributeFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGenerationFilters(v *types.GenerationFilters) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GenerationFilters"}
+	if v.AttributeFilters != nil {
+		if err := validateGenerationAttributeFilterList(v.AttributeFilters); err != nil {
+			invalidParams.AddNested("AttributeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EvaluatorFilters != nil {
+		if err := validateEvaluatorFilterList(v.EvaluatorFilters); err != nil {
+			invalidParams.AddNested("EvaluatorFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGenerationSelection(v types.GenerationSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GenerationSelection"}
+	switch uv := v.(type) {
+	case *types.GenerationSelectionMemberFilters:
+		if err := validateGenerationFilters(&uv.Value); err != nil {
+			invalidParams.AddNested("[filters]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGenerationSource(v types.GenerationSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GenerationSource"}
+	switch uv := v.(type) {
+	case *types.GenerationSourceMemberTraceGeneration:
+		if err := validateTraceGenerationSource(&uv.Value); err != nil {
+			invalidParams.AddNested("[traceGeneration]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGroundTruthConfig(v *types.GroundTruthConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GroundTruthConfig"}
+	if v.Fields == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Fields"))
+	}
+	if v.QualityFilters != nil {
+		if err := validateEvaluatorFilterList(v.QualityFilters); err != nil {
+			invalidParams.AddNested("QualityFilters", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2662,6 +3358,30 @@ func validateHarnessRemoteMcpConfig(v *types.HarnessRemoteMcpConfig) error {
 	if v.Url == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Url"))
 	}
+	if v.OutboundAuth != nil {
+		if err := validateHarnessRemoteMcpOutboundAuth(v.OutboundAuth); err != nil {
+			invalidParams.AddNested("OutboundAuth", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHarnessRemoteMcpOutboundAuth(v types.HarnessRemoteMcpOutboundAuth) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HarnessRemoteMcpOutboundAuth"}
+	switch uv := v.(type) {
+	case *types.HarnessRemoteMcpOutboundAuthMemberAwsIam:
+		if err := validateIamCredentialProvider(&uv.Value); err != nil {
+			invalidParams.AddNested("[awsIam]", err.(smithy.InvalidParamsError))
+		}
+
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2857,6 +3577,21 @@ func validateHarnessToolUseBlock(v *types.HarnessToolUseBlock) error {
 	}
 	if v.Input == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Input"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIamCredentialProvider(v *types.IamCredentialProvider) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IamCredentialProvider"}
+	if v.Service == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Service"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3345,6 +4080,21 @@ func validateMemoryRecordUpdateInput(v *types.MemoryRecordUpdateInput) error {
 	}
 }
 
+func validateMerchant(v *types.Merchant) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Merchant"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMouseClickArguments(v *types.MouseClickArguments) error {
 	if v == nil {
 		return nil
@@ -3489,6 +4239,21 @@ func validateOnlineEvaluationConfigSource(v *types.OnlineEvaluationConfigSource)
 	}
 }
 
+func validateOnlineEvaluationSourceConfig(v *types.OnlineEvaluationSourceConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OnlineEvaluationSourceConfig"}
+	if v.OnlineEvaluationConfigArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OnlineEvaluationConfigArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOnlineEvaluationTraceConfig(v *types.OnlineEvaluationTraceConfig) error {
 	if v == nil {
 		return nil
@@ -3557,6 +4322,11 @@ func validatePaymentInput(v types.PaymentInput) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "PaymentInput"}
 	switch uv := v.(type) {
+	case *types.PaymentInputMemberAwsBillingX402:
+		if err := validateAwsBillingX402PaymentInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[awsBillingX402]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.PaymentInputMemberCryptoX402:
 		if err := validateCryptoX402PaymentInput(&uv.Value); err != nil {
 			invalidParams.AddNested("[cryptoX402]", err.(smithy.InvalidParamsError))
@@ -3586,6 +4356,129 @@ func validatePaymentInstrumentDetails(v types.PaymentInstrumentDetails) error {
 			invalidParams.AddNested("[embeddedCryptoWallet]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentAmount(v *types.PaymentIntentAmount) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentAmount"}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentAmountBreakdown(v *types.PaymentIntentAmountBreakdown) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentAmountBreakdown"}
+	if v.Shipping != nil {
+		if err := validatePaymentIntentAmount(v.Shipping); err != nil {
+			invalidParams.AddNested("Shipping", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Tax != nil {
+		if err := validatePaymentIntentAmount(v.Tax); err != nil {
+			invalidParams.AddNested("Tax", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Discount != nil {
+		if err := validatePaymentIntentAmount(v.Discount); err != nil {
+			invalidParams.AddNested("Discount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentCheckoutDetails(v *types.PaymentIntentCheckoutDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentCheckoutDetails"}
+	if v.LineItems != nil {
+		if err := validatePaymentLineItems(v.LineItems); err != nil {
+			invalidParams.AddNested("LineItems", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TotalAmount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TotalAmount"))
+	} else if v.TotalAmount != nil {
+		if err := validatePaymentIntentAmount(v.TotalAmount); err != nil {
+			invalidParams.AddNested("TotalAmount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AmountBreakdown != nil {
+		if err := validatePaymentIntentAmountBreakdown(v.AmountBreakdown); err != nil {
+			invalidParams.AddNested("AmountBreakdown", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Merchant == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Merchant"))
+	} else if v.Merchant != nil {
+		if err := validateMerchant(v.Merchant); err != nil {
+			invalidParams.AddNested("Merchant", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentLineItem(v *types.PaymentLineItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentLineItem"}
+	if v.Sku == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Sku"))
+	}
+	if v.Quantity == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Quantity"))
+	}
+	if v.Amount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Amount"))
+	} else if v.Amount != nil {
+		if err := validatePaymentIntentAmount(v.Amount); err != nil {
+			invalidParams.AddNested("Amount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentLineItems(v []types.PaymentLineItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentLineItems"}
+	for i := range v {
+		if err := validatePaymentLineItem(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3794,6 +4687,23 @@ func validateRecommendationEvaluatorReference(v *types.RecommendationEvaluatorRe
 	invalidParams := smithy.InvalidParamsError{Context: "RecommendationEvaluatorReference"}
 	if v.EvaluatorArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRedactionConfiguration(v *types.RedactionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RedactionConfiguration"}
+	if v.CustomDataIdentifiers != nil {
+		if err := validateCustomDataIdentifierList(v.CustomDataIdentifiers); err != nil {
+			invalidParams.AddNested("CustomDataIdentifiers", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4287,6 +5197,69 @@ func validateToolsFileSystemConfigurations(v []types.ToolsFileSystemConfiguratio
 	}
 }
 
+func validateTraceGenerationSource(v *types.TraceGenerationSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TraceGenerationSource"}
+	if v.SourceConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceConfig"))
+	} else if v.SourceConfig != nil {
+		if err := validateTraceSourceConfig(v.SourceConfig); err != nil {
+			invalidParams.AddNested("SourceConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Selection != nil {
+		if err := validateGenerationSelection(v.Selection); err != nil {
+			invalidParams.AddNested("Selection", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.GroundTruth != nil {
+		if err := validateGroundTruthConfig(v.GroundTruth); err != nil {
+			invalidParams.AddNested("GroundTruth", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RedactionConfiguration != nil {
+		if err := validateRedactionConfiguration(v.RedactionConfiguration); err != nil {
+			invalidParams.AddNested("RedactionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTraceSourceConfig(v types.TraceSourceConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TraceSourceConfig"}
+	switch uv := v.(type) {
+	case *types.TraceSourceConfigMemberBatchEvaluation:
+		if err := validateBatchEvaluationSourceConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[batchEvaluation]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.TraceSourceConfigMemberCloudWatchLogs:
+		if err := validateCloudWatchLogsSourceConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[cloudWatchLogs]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.TraceSourceConfigMemberOnlineEvaluation:
+		if err := validateOnlineEvaluationSourceConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[onlineEvaluation]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateVariant(v *types.Variant) error {
 	if v == nil {
 		return nil
@@ -4369,6 +5342,24 @@ func validateViewPort(v *types.ViewPort) error {
 	}
 }
 
+func validateOpAuthorizePaymentIntentInput(v *AuthorizePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AuthorizePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchCreateMemoryRecordsInput(v *BatchCreateMemoryRecordsInput) error {
 	if v == nil {
 		return nil
@@ -4435,6 +5426,47 @@ func validateOpBatchUpdateMemoryRecordsInput(v *BatchUpdateMemoryRecordsInput) e
 	}
 }
 
+func validateOpCancelPaymentIntentInput(v *CancelPaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelPaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCapturePaymentIntentInput(v *CapturePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CapturePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if v.CaptureAmount != nil {
+		if err := validatePaymentIntentAmount(v.CaptureAmount); err != nil {
+			invalidParams.AddNested("CaptureAmount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCompleteResourceTokenAuthInput(v *CompleteResourceTokenAuthInput) error {
 	if v == nil {
 		return nil
@@ -4480,6 +5512,27 @@ func validateOpCreateABTestInput(v *CreateABTestInput) error {
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateBuyerApprovalUrlInput(v *CreateBuyerApprovalUrlInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBuyerApprovalUrlInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if v.ParentOrigin == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ParentOrigin"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4541,6 +5594,34 @@ func validateOpCreatePaymentInstrumentInput(v *CreatePaymentInstrumentInput) err
 		if err := validatePaymentInstrumentDetails(v.PaymentInstrumentDetails); err != nil {
 			invalidParams.AddNested("PaymentInstrumentDetails", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreatePaymentIntentInput(v *CreatePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentConnectorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentConnectorId"))
+	}
+	if v.CheckoutDetails == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CheckoutDetails"))
+	} else if v.CheckoutDetails != nil {
+		if err := validatePaymentIntentCheckoutDetails(v.CheckoutDetails); err != nil {
+			invalidParams.AddNested("CheckoutDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.CaptureStrategy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("CaptureStrategy"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4612,6 +5693,24 @@ func validateOpDeleteCapacityProviderSessionInput(v *DeleteCapacityProviderSessi
 	}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDatasetGenerationInput(v *DeleteDatasetGenerationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDatasetGenerationInput"}
+	if v.DatasetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetId"))
+	}
+	if v.GenerationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GenerationId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4769,6 +5868,24 @@ func validateOpGetAgentCardInput(v *GetAgentCardInput) error {
 	}
 }
 
+func validateOpGetAgentInsightInput(v *GetAgentInsightInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgentInsightInput"}
+	if v.ApplicationName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApplicationName"))
+	}
+	if v.AgentInsightId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentInsightId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetBatchEvaluationInput(v *GetBatchEvaluationInput) error {
 	if v == nil {
 		return nil
@@ -4812,6 +5929,24 @@ func validateOpGetCodeInterpreterSessionInput(v *GetCodeInterpreterSessionInput)
 	}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetDatasetGenerationInput(v *GetDatasetGenerationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDatasetGenerationInput"}
+	if v.DatasetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetId"))
+	}
+	if v.GenerationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("GenerationId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4899,6 +6034,24 @@ func validateOpGetPaymentInstrumentInput(v *GetPaymentInstrumentInput) error {
 	}
 	if v.PaymentInstrumentId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PaymentInstrumentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetPaymentIntentInput(v *GetPaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5086,6 +6239,24 @@ func validateOpIngestDataInput(v *IngestDataInput) error {
 	}
 }
 
+func validateOpInitiatePaymentIntentInput(v *InitiatePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InitiatePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpInvokeAgentRuntimeCommandInput(v *InvokeAgentRuntimeCommandInput) error {
 	if v == nil {
 		return nil
@@ -5214,6 +6385,24 @@ func validateOpInvokeHarnessInput(v *InvokeHarnessInput) error {
 	}
 }
 
+func validateOpInvokeWebSearchInput(v *InvokeWebSearchInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InvokeWebSearchInput"}
+	if v.WebSearchId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WebSearchId"))
+	}
+	if v.SearchQuery == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SearchQuery"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListActorsInput(v *ListActorsInput) error {
 	if v == nil {
 		return nil
@@ -5251,6 +6440,21 @@ func validateOpListCodeInterpreterSessionsInput(v *ListCodeInterpreterSessionsIn
 	invalidParams := smithy.InvalidParamsError{Context: "ListCodeInterpreterSessionsInput"}
 	if v.CodeInterpreterIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CodeInterpreterIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListDatasetGenerationsInput(v *ListDatasetGenerationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDatasetGenerationsInput"}
+	if v.DatasetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5490,6 +6694,11 @@ func validateOpStartBatchEvaluationInput(v *StartBatchEvaluationInput) error {
 			invalidParams.AddNested("EvaluationMetadata", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.DatasetExecutionConfig != nil {
+		if err := validateDatasetExecutionConfig(v.DatasetExecutionConfig); err != nil {
+			invalidParams.AddNested("DatasetExecutionConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -5563,6 +6772,31 @@ func validateOpStartCodeInterpreterSessionInput(v *StartCodeInterpreterSessionIn
 	if v.FilesystemConfigurations != nil {
 		if err := validateToolsFileSystemConfigurations(v.FilesystemConfigurations); err != nil {
 			invalidParams.AddNested("FilesystemConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartDatasetGenerationInput(v *StartDatasetGenerationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartDatasetGenerationInput"}
+	if v.DatasetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DatasetId"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Source == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	} else if v.Source != nil {
+		if err := validateGenerationSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -5705,6 +6939,27 @@ func validateOpUpdateABTestInput(v *UpdateABTestInput) error {
 		if err := validateABTestEvaluationConfig(v.EvaluationConfig); err != nil {
 			invalidParams.AddNested("EvaluationConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAgentInsightInput(v *UpdateAgentInsightInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAgentInsightInput"}
+	if v.ApplicationName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApplicationName"))
+	}
+	if v.AgentInsightId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentInsightId"))
+	}
+	if len(v.ArchiveStatus) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ArchiveStatus"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -1358,6 +1358,18 @@ func TestCheckSnapshot_ListRecommendations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ModifyAccountAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyAccountAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifyAccountAttributes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ModifyAquaConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifyAquaConfiguration(context.Background(), nil, func(o *Options) {
@@ -3090,6 +3102,18 @@ func TestUpdateSnapshot_ListRecommendations(t *testing.T) {
 	_, err := svc.ListRecommendations(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListRecommendations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ModifyAccountAttributes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyAccountAttributes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifyAccountAttributes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

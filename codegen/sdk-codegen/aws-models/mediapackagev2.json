@@ -1165,6 +1165,12 @@
                         "smithy.api#documentation": "<p>The layout of the DASH manifest that MediaPackage produces. <code>STANDARD</code> indicates a default manifest, which is compacted. <code>NONE</code> indicates a full manifest.</p> <p>For information about compactness, see <a href=\"https://docs.aws.amazon.com/mediapackage/latest/userguide/compacted.html\">DASH manifest compactness</a> in the <i>Elemental MediaPackage v2 User Guide</i>.</p>"
                     }
                 },
+                "BandwidthReportingMode": {
+                    "target": "com.amazonaws.mediapackagev2#DashBandwidthReportingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies how MediaPackage calculates the <code>bandwidth</code> attribute of regular (non-iFrame) video <code>Representation</code> elements in the DASH manifest. Audio, subtitle, image, and iFrame-only (trick-play) representations are unchanged.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>AVERAGE</code> – MediaPackage reports the average bitrate of the source video track. This is the default.</p> </li> <li> <p> <code>MAX</code> – MediaPackage reports the peak bitrate of the video stream.</p> </li> </ul> <p>For information about bandwidth reporting, see <a href=\"https://docs.aws.amazon.com/mediapackage/latest/userguide/dash-bandwidth-reporting.html\">DASH bandwidth reporting</a> in the <i>Elemental MediaPackage v2 User Guide</i>.</p>"
+                    }
+                },
                 "AudioTimelinePattern": {
                     "target": "com.amazonaws.mediapackagev2#DashAudioTimelinePattern",
                     "traits": {
@@ -2808,6 +2814,23 @@
                 "smithy.api#documentation": "<p>The configuration for the DASH <code>availabilityStartTime</code> attribute of the Media Presentation Description (MPD). Use this configuration to set a custom availability start time for your DASH manifest.</p>"
             }
         },
+        "com.amazonaws.mediapackagev2#DashBandwidthReportingMode": {
+            "type": "enum",
+            "members": {
+                "AVERAGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVERAGE"
+                    }
+                },
+                "MAX": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MAX"
+                    }
+                }
+            }
+        },
         "com.amazonaws.mediapackagev2#DashBaseUrl": {
             "type": "structure",
             "members": {
@@ -3881,6 +3904,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Optionally specify the clip start time for all of your manifest egress requests. When you include clip start time, note that you cannot use clip start time query parameters for this manifest's endpoint URL.</p>"
                     }
+                },
+                "Multiview": {
+                    "target": "com.amazonaws.mediapackagev2#MultiviewFilterConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Optionally pin this manifest to a single multiview combination, so that players request it without an <code>aws.multiview</code> query parameter. When you pin a combination, note that you cannot use the <code>aws.multiview</code> query parameter for this manifest's endpoint URL, even when that parameter requests the same combination.</p> <p>This setting is valid only on an origin endpoint whose channel has an <code>InputType</code> of <code>MULTIVIEW</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -4473,6 +4502,12 @@
                     "target": "com.amazonaws.mediapackagev2#DashCompactness",
                     "traits": {
                         "smithy.api#documentation": "<p>The layout of the DASH manifest that MediaPackage produces. <code>STANDARD</code> indicates a default manifest, which is compacted. <code>NONE</code> indicates a full manifest.</p>"
+                    }
+                },
+                "BandwidthReportingMode": {
+                    "target": "com.amazonaws.mediapackagev2#DashBandwidthReportingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies how MediaPackage calculates the <code>bandwidth</code> attribute of regular (non-iFrame) video <code>Representation</code> elements in the DASH manifest. Audio, subtitle, image, and iFrame-only (trick-play) representations are unchanged.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>AVERAGE</code> – MediaPackage reports the average bitrate of the source video track. This is the default.</p> </li> <li> <p> <code>MAX</code> – MediaPackage reports the peak bitrate of the video stream.</p> </li> </ul> <p>For information about bandwidth reporting, see <a href=\"https://docs.aws.amazon.com/mediapackage/latest/userguide/dash-bandwidth-reporting.html\">DASH bandwidth reporting</a> in the <i>Elemental MediaPackage v2 User Guide</i>.</p>"
                     }
                 },
                 "AudioTimelinePattern": {
@@ -7038,6 +7073,28 @@
                 "smithy.api#documentation": "<p>The multiview configuration for a channel. A multiview channel composites video from several source channels into a single tiled output stream. Players receive one standard HLS or DASH stream instead of several separate streams. This setting is required when <code>InputType</code> is <code>MULTIVIEW</code>, and can't be set for any other input type.</p>"
             }
         },
+        "com.amazonaws.mediapackagev2#MultiviewFilterConfiguration": {
+            "type": "structure",
+            "members": {
+                "Layout": {
+                    "target": "com.amazonaws.mediapackagev2#MultiviewLayoutType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The layout that MediaPackage uses to composite the tiles into a single output. This layout must be one of the <code>AvailableLayouts</code> of the channel that this origin endpoint is on.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Sources": {
+                    "target": "com.amazonaws.mediapackagev2#MultiviewSourceList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source channels to composite, in tile order. Each channel must be one of the <code>AvailableSources</code> of the channel that this origin endpoint is on, and the number of channels must equal the number of tiles in <code>Layout</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The multiview combination for a pinned manifest. MediaPackage serves the manifest with this layout and these sources, so players request it without an <code>aws.multiview</code> query parameter.</p> <p>If a request for a pinned manifest also includes an <code>aws.multiview</code> query parameter, MediaPackage rejects the request, even when that parameter requests the same combination.</p>"
+            }
+        },
         "com.amazonaws.mediapackagev2#MultiviewLayoutList": {
             "type": "list",
             "member": {
@@ -7104,7 +7161,7 @@
                 "smithy.api#documentation": "<p>A list of channel names that players can use as tiles in a multiview channel's output.</p>",
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 10
+                    "max": 50
                 }
             }
         },
@@ -10500,6 +10557,42 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "CONTENT_KEY_PERIOD_TIMING_REQUIRES_SPEKE_V2_1"
+                    }
+                },
+                "MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_FILTER_CONFIGURATION_NOT_ALLOWED"
+                    }
+                },
+                "MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_FILTER_LAYOUT_NOT_AVAILABLE"
+                    }
+                },
+                "MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE"
+                    }
+                },
+                "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH"
+                    }
+                },
+                "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED"
+                    }
+                },
+                "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED"
                     }
                 }
             }

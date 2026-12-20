@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"canonicalPurl":"__CanonicalPurl__","decisionId":"__DecisionId__","enforcementAction":"ALLOW","enforcementMode":"NONE","evaluatedAction":"ALLOW","reason":"NO_DENY_MATCH"}

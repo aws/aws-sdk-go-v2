@@ -9,6 +9,8 @@
         "api_client.go",
         "api_client_test.go",
         "api_op_CborGetItem.go",
+        "api_op_CborGetLists.go",
+        "api_op_CborGetMaps.go",
         "api_op_CborPutCompressedData.go",
         "auth.go",
         "common_serde.go",
@@ -33,7 +35,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/internal/kitchensinktestcbor",
     "unstable": false
 }

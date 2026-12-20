@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamInternetRegistryAssociationAsnsResponse><ipamInternetRegistryAssociationAsnSet><item><asn>__Asn__</asn><lastObservedAt>2000-01-01T00:00:00Z</lastObservedAt></item><item><asn>__Asn__</asn><lastObservedAt>2000-01-01T00:00:00Z</lastObservedAt></item></ipamInternetRegistryAssociationAsnSet><nextToken>__NextToken__</nextToken></GetIpamInternetRegistryAssociationAsnsResponse>

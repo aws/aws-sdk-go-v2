@@ -4,10 +4,15 @@ package securityir
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/securityir/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Cancels an existing membership.
+//
+// When you cancel a membership, it will be closed immediately. You will lose
+// access to all membership features and services right away.
 func (c *Client) CancelMembership(ctx context.Context, params *CancelMembershipInput, optFns ...func(*Options)) (*CancelMembershipOutput, error) {
 	if params == nil {
 		params = &CancelMembershipInput{}
@@ -25,8 +30,7 @@ func (c *Client) CancelMembership(ctx context.Context, params *CancelMembershipI
 
 type CancelMembershipInput struct {
 
-	// Required element used in combination with CancelMembershipRequest to identify
-	// the membership ID to cancel.
+	// The unique identifier of the membership to cancel.
 	//
 	// This member is required.
 	MembershipId *string
@@ -34,10 +38,21 @@ type CancelMembershipInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelMembershipInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelMembershipRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelMembershipInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MembershipId != nil {
+		s.WriteString(schemas.CancelMembershipRequest_membershipId, *v.MembershipId)
+	}
+}
+
 type CancelMembershipOutput struct {
 
-	// The response element providing responses for requests to
-	// CancelMembershipRequest.
+	// The unique identifier of the membership that was canceled.
 	//
 	// This member is required.
 	MembershipId *string
@@ -48,13 +63,32 @@ type CancelMembershipOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CancelMembershipOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CancelMembershipResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CancelMembershipOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MembershipId != nil {
+		s.WriteString(schemas.CancelMembershipResponse_membershipId, *v.MembershipId)
+	}
+}
+func (v *CancelMembershipOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CancelMembershipResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CancelMembershipResponse_membershipId:
+			v.MembershipId = new(string)
+			return d.ReadString(schemas.CancelMembershipResponse_membershipId, v.MembershipId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCancelMembershipMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCancelMembership{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelMembership, schemas.CancelMembershipRequest, schemas.CancelMembershipResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCancelMembership{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CancelMembership, schemas.CancelMembershipRequest, schemas.CancelMembershipResponse), output: &CancelMembershipOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

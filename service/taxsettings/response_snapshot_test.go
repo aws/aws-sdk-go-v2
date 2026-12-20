@@ -347,6 +347,7 @@ func TestCheckResponseSnapshot_BatchPutTaxRegistration(t *testing.T) {
 					ElectronicTransactionCodeNumber: ptr.String("__ElectronicTransactionCodeNumber__"),
 					PaymentVoucherNumber:            ptr.String("__PaymentVoucherNumber__"),
 					PaymentVoucherNumberDate:        ptr.String("__PaymentVoucherNumberDate__"),
+					VatCreditMethod:                 ptr.Bool(true),
 				},
 				EgyptAdditionalInfo: &types.EgyptAdditionalInfo{
 					UniqueIdentificationNumber:               ptr.String("__UniqueIdentificationNumber__"),
@@ -376,6 +377,28 @@ func TestCheckResponseSnapshot_BatchPutTaxRegistration(t *testing.T) {
 				},
 				MonacoAdditionalInfo: &types.MonacoAdditionalInfo{
 					BusinessNumber: ptr.String("__BusinessNumber__"),
+				},
+				GermanyAdditionalInfo: &types.GermanyAdditionalInfo{
+					EconomicIdentificationNumber: ptr.String("__EconomicIdentificationNumber__"),
+					Steuernummer:                 ptr.String("__Steuernummer__"),
+				},
+				MexicoAdditionalInfo: &types.MexicoAdditionalInfo{
+					TaxRegime:         ptr.String("__TaxRegime__"),
+					TaxRegimeFullName: ptr.String("__TaxRegimeFullName__"),
+					CfdiUsageCode:     ptr.String("__CfdiUsageCode__"),
+				},
+				UnitedArabEmiratesAdditionalInfo: &types.UnitedArabEmiratesAdditionalInfo{
+					TaxRegistrationNumberType: types.UaeTaxRegistrationNumberType("VATTaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+					TradeLicenseNumber:        ptr.String("__TradeLicenseNumber__"),
+					EmiratesId:                ptr.String("__EmiratesId__"),
+				},
+				NorwayAdditionalInfo: &types.NorwayAdditionalInfo{
+					TaxRegistrationNumberType: types.NorwayTaxRegistrationNumberType("TaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+				},
+				NewZealandAdditionalInfo: &types.NewZealandAdditionalInfo{
+					PeppolId: ptr.String("__PeppolId__"),
 				},
 			},
 			VerificationDetails: &types.VerificationDetails{
@@ -626,6 +649,7 @@ func TestCheckResponseSnapshot_GetTaxRegistration(t *testing.T) {
 					ElectronicTransactionCodeNumber: ptr.String("__ElectronicTransactionCodeNumber__"),
 					PaymentVoucherNumber:            ptr.String("__PaymentVoucherNumber__"),
 					PaymentVoucherNumberDate:        ptr.String("__PaymentVoucherNumberDate__"),
+					VatCreditMethod:                 ptr.Bool(true),
 				},
 				EgyptAdditionalInfo: &types.EgyptAdditionalInfo{
 					UniqueIdentificationNumber:               ptr.String("__UniqueIdentificationNumber__"),
@@ -656,6 +680,40 @@ func TestCheckResponseSnapshot_GetTaxRegistration(t *testing.T) {
 				MonacoAdditionalInfo: &types.MonacoAdditionalInfo{
 					BusinessNumber: ptr.String("__BusinessNumber__"),
 				},
+				GermanyAdditionalInfo: &types.GermanyAdditionalInfo{
+					EconomicIdentificationNumber: ptr.String("__EconomicIdentificationNumber__"),
+					Steuernummer:                 ptr.String("__Steuernummer__"),
+				},
+				MexicoAdditionalInfo: &types.MexicoAdditionalInfo{
+					TaxRegime:         ptr.String("__TaxRegime__"),
+					TaxRegimeFullName: ptr.String("__TaxRegimeFullName__"),
+					CfdiUsageCode:     ptr.String("__CfdiUsageCode__"),
+				},
+				ColombiaAdditionalInfo: &types.ColombiaAdditionalInfo{
+					ResponsibilityCodes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TaxpayerTypeCode: ptr.String("__TaxpayerTypeCode__"),
+					IssueDate:        ptr.String("__IssueDate__"),
+				},
+				UnitedArabEmiratesAdditionalInfo: &types.UnitedArabEmiratesAdditionalInfo{
+					TaxRegistrationNumberType: types.UaeTaxRegistrationNumberType("VATTaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+					TradeLicenseNumber:        ptr.String("__TradeLicenseNumber__"),
+					EmiratesId:                ptr.String("__EmiratesId__"),
+				},
+				NorwayAdditionalInfo: &types.NorwayAdditionalInfo{
+					TaxRegistrationNumberType: types.NorwayTaxRegistrationNumberType("TaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+				},
+				NewZealandAdditionalInfo: &types.NewZealandAdditionalInfo{
+					PeppolId: ptr.String("__PeppolId__"),
+				},
+			},
+			StatusReason: &types.TaxRegistrationStatusReason{
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
 			},
 			LegalAddress: &types.Address{
 				AddressLine1:     ptr.String("__AddressLine1__"),
@@ -962,6 +1020,7 @@ func TestCheckResponseSnapshot_ListTaxRegistrations(t *testing.T) {
 							ElectronicTransactionCodeNumber: ptr.String("__ElectronicTransactionCodeNumber__"),
 							PaymentVoucherNumber:            ptr.String("__PaymentVoucherNumber__"),
 							PaymentVoucherNumberDate:        ptr.String("__PaymentVoucherNumberDate__"),
+							VatCreditMethod:                 ptr.Bool(true),
 						},
 						EgyptAdditionalInfo: &types.EgyptAdditionalInfo{
 							UniqueIdentificationNumber:               ptr.String("__UniqueIdentificationNumber__"),
@@ -992,6 +1051,40 @@ func TestCheckResponseSnapshot_ListTaxRegistrations(t *testing.T) {
 						MonacoAdditionalInfo: &types.MonacoAdditionalInfo{
 							BusinessNumber: ptr.String("__BusinessNumber__"),
 						},
+						GermanyAdditionalInfo: &types.GermanyAdditionalInfo{
+							EconomicIdentificationNumber: ptr.String("__EconomicIdentificationNumber__"),
+							Steuernummer:                 ptr.String("__Steuernummer__"),
+						},
+						MexicoAdditionalInfo: &types.MexicoAdditionalInfo{
+							TaxRegime:         ptr.String("__TaxRegime__"),
+							TaxRegimeFullName: ptr.String("__TaxRegimeFullName__"),
+							CfdiUsageCode:     ptr.String("__CfdiUsageCode__"),
+						},
+						ColombiaAdditionalInfo: &types.ColombiaAdditionalInfo{
+							ResponsibilityCodes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TaxpayerTypeCode: ptr.String("__TaxpayerTypeCode__"),
+							IssueDate:        ptr.String("__IssueDate__"),
+						},
+						UnitedArabEmiratesAdditionalInfo: &types.UnitedArabEmiratesAdditionalInfo{
+							TaxRegistrationNumberType: types.UaeTaxRegistrationNumberType("VATTaxRegistrationNumber"),
+							PeppolId:                  ptr.String("__PeppolId__"),
+							TradeLicenseNumber:        ptr.String("__TradeLicenseNumber__"),
+							EmiratesId:                ptr.String("__EmiratesId__"),
+						},
+						NorwayAdditionalInfo: &types.NorwayAdditionalInfo{
+							TaxRegistrationNumberType: types.NorwayTaxRegistrationNumberType("TaxRegistrationNumber"),
+							PeppolId:                  ptr.String("__PeppolId__"),
+						},
+						NewZealandAdditionalInfo: &types.NewZealandAdditionalInfo{
+							PeppolId: ptr.String("__PeppolId__"),
+						},
+					},
+					StatusReason: &types.TaxRegistrationStatusReason{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
 					},
 					Jurisdiction: &types.Jurisdiction{
 						StateOrRegion: ptr.String("__StateOrRegion__"),
@@ -1123,6 +1216,7 @@ func TestCheckResponseSnapshot_ListTaxRegistrations(t *testing.T) {
 							ElectronicTransactionCodeNumber: ptr.String("__ElectronicTransactionCodeNumber__"),
 							PaymentVoucherNumber:            ptr.String("__PaymentVoucherNumber__"),
 							PaymentVoucherNumberDate:        ptr.String("__PaymentVoucherNumberDate__"),
+							VatCreditMethod:                 ptr.Bool(true),
 						},
 						EgyptAdditionalInfo: &types.EgyptAdditionalInfo{
 							UniqueIdentificationNumber:               ptr.String("__UniqueIdentificationNumber__"),
@@ -1153,6 +1247,40 @@ func TestCheckResponseSnapshot_ListTaxRegistrations(t *testing.T) {
 						MonacoAdditionalInfo: &types.MonacoAdditionalInfo{
 							BusinessNumber: ptr.String("__BusinessNumber__"),
 						},
+						GermanyAdditionalInfo: &types.GermanyAdditionalInfo{
+							EconomicIdentificationNumber: ptr.String("__EconomicIdentificationNumber__"),
+							Steuernummer:                 ptr.String("__Steuernummer__"),
+						},
+						MexicoAdditionalInfo: &types.MexicoAdditionalInfo{
+							TaxRegime:         ptr.String("__TaxRegime__"),
+							TaxRegimeFullName: ptr.String("__TaxRegimeFullName__"),
+							CfdiUsageCode:     ptr.String("__CfdiUsageCode__"),
+						},
+						ColombiaAdditionalInfo: &types.ColombiaAdditionalInfo{
+							ResponsibilityCodes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TaxpayerTypeCode: ptr.String("__TaxpayerTypeCode__"),
+							IssueDate:        ptr.String("__IssueDate__"),
+						},
+						UnitedArabEmiratesAdditionalInfo: &types.UnitedArabEmiratesAdditionalInfo{
+							TaxRegistrationNumberType: types.UaeTaxRegistrationNumberType("VATTaxRegistrationNumber"),
+							PeppolId:                  ptr.String("__PeppolId__"),
+							TradeLicenseNumber:        ptr.String("__TradeLicenseNumber__"),
+							EmiratesId:                ptr.String("__EmiratesId__"),
+						},
+						NorwayAdditionalInfo: &types.NorwayAdditionalInfo{
+							TaxRegistrationNumberType: types.NorwayTaxRegistrationNumberType("TaxRegistrationNumber"),
+							PeppolId:                  ptr.String("__PeppolId__"),
+						},
+						NewZealandAdditionalInfo: &types.NewZealandAdditionalInfo{
+							PeppolId: ptr.String("__PeppolId__"),
+						},
+					},
+					StatusReason: &types.TaxRegistrationStatusReason{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
 					},
 					Jurisdiction: &types.Jurisdiction{
 						StateOrRegion: ptr.String("__StateOrRegion__"),
@@ -1404,6 +1532,7 @@ func TestCheckResponseSnapshot_PutTaxRegistration(t *testing.T) {
 					ElectronicTransactionCodeNumber: ptr.String("__ElectronicTransactionCodeNumber__"),
 					PaymentVoucherNumber:            ptr.String("__PaymentVoucherNumber__"),
 					PaymentVoucherNumberDate:        ptr.String("__PaymentVoucherNumberDate__"),
+					VatCreditMethod:                 ptr.Bool(true),
 				},
 				EgyptAdditionalInfo: &types.EgyptAdditionalInfo{
 					UniqueIdentificationNumber:               ptr.String("__UniqueIdentificationNumber__"),
@@ -1433,6 +1562,28 @@ func TestCheckResponseSnapshot_PutTaxRegistration(t *testing.T) {
 				},
 				MonacoAdditionalInfo: &types.MonacoAdditionalInfo{
 					BusinessNumber: ptr.String("__BusinessNumber__"),
+				},
+				GermanyAdditionalInfo: &types.GermanyAdditionalInfo{
+					EconomicIdentificationNumber: ptr.String("__EconomicIdentificationNumber__"),
+					Steuernummer:                 ptr.String("__Steuernummer__"),
+				},
+				MexicoAdditionalInfo: &types.MexicoAdditionalInfo{
+					TaxRegime:         ptr.String("__TaxRegime__"),
+					TaxRegimeFullName: ptr.String("__TaxRegimeFullName__"),
+					CfdiUsageCode:     ptr.String("__CfdiUsageCode__"),
+				},
+				UnitedArabEmiratesAdditionalInfo: &types.UnitedArabEmiratesAdditionalInfo{
+					TaxRegistrationNumberType: types.UaeTaxRegistrationNumberType("VATTaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+					TradeLicenseNumber:        ptr.String("__TradeLicenseNumber__"),
+					EmiratesId:                ptr.String("__EmiratesId__"),
+				},
+				NorwayAdditionalInfo: &types.NorwayAdditionalInfo{
+					TaxRegistrationNumberType: types.NorwayTaxRegistrationNumberType("TaxRegistrationNumber"),
+					PeppolId:                  ptr.String("__PeppolId__"),
+				},
+				NewZealandAdditionalInfo: &types.NewZealandAdditionalInfo{
+					PeppolId: ptr.String("__PeppolId__"),
 				},
 			},
 			VerificationDetails: &types.VerificationDetails{

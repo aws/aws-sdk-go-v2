@@ -4,4686 +4,3750 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptGrant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AcceptGrant",
-}, smithy.ShapeTypeOperation, 0)
-
-var CheckInLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckInLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var CheckoutBorrowLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutBorrowLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var CheckoutLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGrant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrant",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGrantVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrantVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseAssetRuleset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetRuleset",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseConversionTaskForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConversionTaskForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseManagerReportGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseManagerReportGenerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLicenseVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGrant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteGrant",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLicenseAssetRuleset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetRuleset",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLicenseManagerReportGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseManagerReportGenerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExtendLicenseConsumption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ExtendLicenseConsumption",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAccessToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetAccessToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGrant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetGrant",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicense",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseAssetRuleset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetRuleset",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseConversionTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConversionTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseManagerReportGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseManagerReportGenerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLicenseUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseUsage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetServiceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetServiceSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAssetsForLicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssetsForLicenseAssetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAssociationsForLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssociationsForLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDistributedGrants = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListDistributedGrants",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFailuresForLicenseConfigurationOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListFailuresForLicenseConfigurationOperations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseAssetGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseAssetRulesets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetRulesets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseConfigurationsForOrganization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurationsForOrganization",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseConversionTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConversionTasks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseManagerReportGenerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseManagerReportGenerators",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseSpecificationsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseSpecificationsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLicenseVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListReceivedGrants = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrants",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListReceivedGrantsForOrganization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrantsForOrganization",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListReceivedLicenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicenses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListReceivedLicensesForOrganization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicensesForOrganization",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListResourceInventory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListResourceInventory",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTokens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTokens",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUsageForLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListUsageForLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var RejectGrant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RejectGrant",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLicenseAssetRuleset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetRuleset",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLicenseManagerReportGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseManagerReportGenerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLicenseSpecificationsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseSpecificationsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateServiceSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateServiceSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSLicenseManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AWSLicenseManager",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "https://license-manager.amazonaws.com/doc/2018_08_01"})
-
-var AWSLicenseManager = smithy.NewServiceSchema(_AWSLicenseManager, "2018-08-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceAccessDenied",
-		StatusCode: 401})
-var AccessDeniedException_Message *smithy.Schema
-
-var ActivationOverrideBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ActivationOverrideBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var ActivationOverrideBehavior_DISTRIBUTED_GRANTS_ONLY *smithy.Schema
-
-var ActivationOverrideBehavior_ALL_GRANTS_PERMITTED_BY_ISSUER *smithy.Schema
-
-var AllowedOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AllowedOperation",
-}, smithy.ShapeTypeEnum, 7)
-var AllowedOperation_CREATE_GRANT *smithy.Schema
-
-var AllowedOperation_CHECKOUT_LICENSE *smithy.Schema
-
-var AllowedOperation_CHECKOUT_BORROW_LICENSE *smithy.Schema
-
-var AllowedOperation_CHECK_IN_LICENSE *smithy.Schema
-
-var AllowedOperation_EXTEND_CONSUMPTION_LICENSE *smithy.Schema
-
-var AllowedOperation_LIST_PURCHASED_LICENSES *smithy.Schema
-
-var AllowedOperation_CREATE_TOKEN *smithy.Schema
-
-var _AllowedOperationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AllowedOperationList",
-}, smithy.ShapeTypeList, 1)
-var _AllowedOperationList_member *smithy.Schema
-
-var AndRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AndRuleStatement",
-}, smithy.ShapeTypeStructure, 2)
-var AndRuleStatement_MatchingRuleStatements *smithy.Schema
-
-var AndRuleStatement_ScriptRuleStatements *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ArnList",
-}, smithy.ShapeTypeList, 1)
-var _ArnList_member *smithy.Schema
-
-var Asset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Asset",
-}, smithy.ShapeTypeStructure, 2)
-var Asset_AssetArn *smithy.Schema
-
-var Asset_LatestAssetDiscoveryTime *smithy.Schema
-
-var _AssetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AssetList",
-}, smithy.ShapeTypeList, 1)
-var _AssetList_member *smithy.Schema
-
-var AuthorizationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AuthorizationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "AuthorizationFailure",
-		StatusCode: 403})
-var AuthorizationException_Message *smithy.Schema
-
-var AutomatedDiscoveryInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AutomatedDiscoveryInformation",
-}, smithy.ShapeTypeStructure, 1)
-var AutomatedDiscoveryInformation_LastRunTime *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BorrowConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "BorrowConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var BorrowConfiguration_AllowEarlyCheckIn *smithy.Schema
-
-var BorrowConfiguration_MaxTimeToLiveInMinutes *smithy.Schema
-
-var _BoxBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "BoxBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BoxInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "BoxInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _BoxLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "BoxLong",
-}, smithy.ShapeTypeLong, 0)
-
-var CheckoutType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutType",
-}, smithy.ShapeTypeEnum, 2)
-var CheckoutType_PROVISIONAL *smithy.Schema
-
-var CheckoutType_PERPETUAL *smithy.Schema
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ConflictException",
-		StatusCode: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConsumedLicenseSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ConsumedLicenseSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ConsumedLicenseSummary_ResourceType *smithy.Schema
-
-var ConsumedLicenseSummary_ConsumedLicenses *smithy.Schema
-
-var _ConsumedLicenseSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ConsumedLicenseSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConsumedLicenseSummaryList_member *smithy.Schema
-
-var ConsumptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ConsumptionConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ConsumptionConfiguration_RenewType *smithy.Schema
-
-var ConsumptionConfiguration_ProvisionalConfiguration *smithy.Schema
-
-var ConsumptionConfiguration_BorrowConfiguration *smithy.Schema
-
-var CrossAccountDiscoveryServiceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CrossAccountDiscoveryServiceStatus",
-}, smithy.ShapeTypeStructure, 1)
-var CrossAccountDiscoveryServiceStatus_Message *smithy.Schema
-
-var CrossRegionDiscoveryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CrossRegionDiscoveryStatus",
-}, smithy.ShapeTypeStructure, 1)
-var CrossRegionDiscoveryStatus_Message *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DatetimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DatetimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var DatetimeRange_Begin *smithy.Schema
-
-var DatetimeRange_End *smithy.Schema
-
-var DigitalSignatureMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DigitalSignatureMethod",
-}, smithy.ShapeTypeEnum, 1)
-var DigitalSignatureMethod_JWT_PS384 *smithy.Schema
-
-var Entitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Entitlement",
-}, smithy.ShapeTypeStructure, 6)
-var Entitlement_Name *smithy.Schema
-
-var Entitlement_Value *smithy.Schema
-
-var Entitlement_MaxCount *smithy.Schema
-
-var Entitlement_Overage *smithy.Schema
-
-var Entitlement_Unit *smithy.Schema
-
-var Entitlement_AllowCheckIn *smithy.Schema
-
-var EntitlementData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementData",
-}, smithy.ShapeTypeStructure, 3)
-var EntitlementData_Name *smithy.Schema
-
-var EntitlementData_Value *smithy.Schema
-
-var EntitlementData_Unit *smithy.Schema
-
-var _EntitlementDataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementDataList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementDataList_member *smithy.Schema
-
-var EntitlementDataUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementDataUnit",
-}, smithy.ShapeTypeEnum, 27)
-var EntitlementDataUnit_COUNT *smithy.Schema
-
-var EntitlementDataUnit_NONE *smithy.Schema
-
-var EntitlementDataUnit_SECONDS *smithy.Schema
-
-var EntitlementDataUnit_MICROSECONDS *smithy.Schema
-
-var EntitlementDataUnit_MILLISECONDS *smithy.Schema
-
-var EntitlementDataUnit_BYTES *smithy.Schema
-
-var EntitlementDataUnit_KILOBYTES *smithy.Schema
-
-var EntitlementDataUnit_MEGABYTES *smithy.Schema
-
-var EntitlementDataUnit_GIGABYTES *smithy.Schema
-
-var EntitlementDataUnit_TERABYTES *smithy.Schema
-
-var EntitlementDataUnit_BITS *smithy.Schema
-
-var EntitlementDataUnit_KILOBITS *smithy.Schema
-
-var EntitlementDataUnit_MEGABITS *smithy.Schema
-
-var EntitlementDataUnit_GIGABITS *smithy.Schema
-
-var EntitlementDataUnit_TERABITS *smithy.Schema
-
-var EntitlementDataUnit_PERCENT *smithy.Schema
-
-var EntitlementDataUnit_BYTES_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_KILOBYTES_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_MEGABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_GIGABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_TERABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_BITS_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_KILOBITS_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_MEGABITS_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_GIGABITS_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_TERABITS_PER_SECOND *smithy.Schema
-
-var EntitlementDataUnit_COUNT_PER_SECOND *smithy.Schema
-
-var _EntitlementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementList_member *smithy.Schema
-
-var EntitlementNotAllowedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementNotAllowedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EntitlementNotAllowedException_Message *smithy.Schema
-
-var EntitlementUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementUnit",
-}, smithy.ShapeTypeEnum, 27)
-var EntitlementUnit_COUNT *smithy.Schema
-
-var EntitlementUnit_NONE *smithy.Schema
-
-var EntitlementUnit_SECONDS *smithy.Schema
-
-var EntitlementUnit_MICROSECONDS *smithy.Schema
-
-var EntitlementUnit_MILLISECONDS *smithy.Schema
-
-var EntitlementUnit_BYTES *smithy.Schema
-
-var EntitlementUnit_KILOBYTES *smithy.Schema
-
-var EntitlementUnit_MEGABYTES *smithy.Schema
-
-var EntitlementUnit_GIGABYTES *smithy.Schema
-
-var EntitlementUnit_TERABYTES *smithy.Schema
-
-var EntitlementUnit_BITS *smithy.Schema
-
-var EntitlementUnit_KILOBITS *smithy.Schema
-
-var EntitlementUnit_MEGABITS *smithy.Schema
-
-var EntitlementUnit_GIGABITS *smithy.Schema
-
-var EntitlementUnit_TERABITS *smithy.Schema
-
-var EntitlementUnit_PERCENT *smithy.Schema
-
-var EntitlementUnit_BYTES_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_KILOBYTES_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_MEGABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_GIGABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_TERABYTES_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_BITS_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_KILOBITS_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_MEGABITS_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_GIGABITS_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_TERABITS_PER_SECOND *smithy.Schema
-
-var EntitlementUnit_COUNT_PER_SECOND *smithy.Schema
-
-var EntitlementUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementUsage",
-}, smithy.ShapeTypeStructure, 4)
-var EntitlementUsage_Name *smithy.Schema
-
-var EntitlementUsage_ConsumedValue *smithy.Schema
-
-var EntitlementUsage_MaxCount *smithy.Schema
-
-var EntitlementUsage_Unit *smithy.Schema
-
-var _EntitlementUsageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "EntitlementUsageList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementUsageList_member *smithy.Schema
-
-var FailedDependencyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FailedDependencyException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 424},
-	&smithytraits.AWSQueryError{ErrorCode: "FailedDependency",
-		StatusCode: 424})
-var FailedDependencyException_Message *smithy.Schema
-
-var FailedDependencyException_ErrorCode *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var FilterLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FilterLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "FilterLimitExceeded",
-		StatusCode: 400})
-var FilterLimitExceededException_Message *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var Grant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Grant",
-}, smithy.ShapeTypeStructure, 11)
-var Grant_GrantArn *smithy.Schema
-
-var Grant_GrantName *smithy.Schema
-
-var Grant_ParentArn *smithy.Schema
-
-var Grant_LicenseArn *smithy.Schema
-
-var Grant_GranteePrincipalArn *smithy.Schema
-
-var Grant_HomeRegion *smithy.Schema
-
-var Grant_GrantStatus *smithy.Schema
-
-var Grant_StatusReason *smithy.Schema
-
-var Grant_Version *smithy.Schema
-
-var Grant_GrantedOperations *smithy.Schema
-
-var Grant_Options *smithy.Schema
-
-var GrantedLicense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GrantedLicense",
-}, smithy.ShapeTypeStructure, 15)
-var GrantedLicense_LicenseArn *smithy.Schema
-
-var GrantedLicense_LicenseName *smithy.Schema
-
-var GrantedLicense_ProductName *smithy.Schema
-
-var GrantedLicense_ProductSKU *smithy.Schema
-
-var GrantedLicense_Issuer *smithy.Schema
-
-var GrantedLicense_HomeRegion *smithy.Schema
-
-var GrantedLicense_Status *smithy.Schema
-
-var GrantedLicense_Validity *smithy.Schema
-
-var GrantedLicense_Beneficiary *smithy.Schema
-
-var GrantedLicense_Entitlements *smithy.Schema
-
-var GrantedLicense_ConsumptionConfiguration *smithy.Schema
-
-var GrantedLicense_LicenseMetadata *smithy.Schema
-
-var GrantedLicense_CreateTime *smithy.Schema
-
-var GrantedLicense_Version *smithy.Schema
-
-var GrantedLicense_ReceivedMetadata *smithy.Schema
-
-var _GrantedLicenseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GrantedLicenseList",
-}, smithy.ShapeTypeList, 1)
-var _GrantedLicenseList_member *smithy.Schema
-
-var _GrantList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GrantList",
-}, smithy.ShapeTypeList, 1)
-var _GrantList_member *smithy.Schema
-
-var GrantStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GrantStatus",
-}, smithy.ShapeTypeEnum, 9)
-var GrantStatus_PENDING_WORKFLOW *smithy.Schema
-
-var GrantStatus_PENDING_ACCEPT *smithy.Schema
-
-var GrantStatus_REJECTED *smithy.Schema
-
-var GrantStatus_ACTIVE *smithy.Schema
-
-var GrantStatus_FAILED_WORKFLOW *smithy.Schema
-
-var GrantStatus_DELETED *smithy.Schema
-
-var GrantStatus_PENDING_DELETE *smithy.Schema
-
-var GrantStatus_DISABLED *smithy.Schema
-
-var GrantStatus_WORKFLOW_COMPLETED *smithy.Schema
-
-var InstanceRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InstanceRuleStatement",
-}, smithy.ShapeTypeStructure, 4)
-var InstanceRuleStatement_AndRuleStatement *smithy.Schema
-
-var InstanceRuleStatement_OrRuleStatement *smithy.Schema
-
-var InstanceRuleStatement_MatchingRuleStatement *smithy.Schema
-
-var InstanceRuleStatement_ScriptRuleStatement *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValueProvided",
-		StatusCode: 400})
-var InvalidParameterValueException_Message *smithy.Schema
-
-var InvalidResourceStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InvalidResourceStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceState",
-		StatusCode: 400})
-var InvalidResourceStateException_Message *smithy.Schema
-
-var InventoryFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InventoryFilter",
-}, smithy.ShapeTypeStructure, 3)
-var InventoryFilter_Name *smithy.Schema
-
-var InventoryFilter_Condition *smithy.Schema
-
-var InventoryFilter_Value *smithy.Schema
-
-var InventoryFilterCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InventoryFilterCondition",
-}, smithy.ShapeTypeEnum, 4)
-var InventoryFilterCondition_EQUALS *smithy.Schema
-
-var InventoryFilterCondition_NOT_EQUALS *smithy.Schema
-
-var InventoryFilterCondition_BEGINS_WITH *smithy.Schema
-
-var InventoryFilterCondition_CONTAINS *smithy.Schema
-
-var _InventoryFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "InventoryFilterList",
-}, smithy.ShapeTypeList, 1)
-var _InventoryFilterList_member *smithy.Schema
-
-var _ISO8601DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ISO8601DateTime",
-}, smithy.ShapeTypeString, 0)
-
-var Issuer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Issuer",
-}, smithy.ShapeTypeStructure, 2)
-var Issuer_Name *smithy.Schema
-
-var Issuer_SignKey *smithy.Schema
-
-var IssuerDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "IssuerDetails",
-}, smithy.ShapeTypeStructure, 3)
-var IssuerDetails_Name *smithy.Schema
-
-var IssuerDetails_SignKey *smithy.Schema
-
-var IssuerDetails_KeyFingerprint *smithy.Schema
-
-var License = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "License",
-}, smithy.ShapeTypeStructure, 14)
-var License_LicenseArn *smithy.Schema
-
-var License_LicenseName *smithy.Schema
-
-var License_ProductName *smithy.Schema
-
-var License_ProductSKU *smithy.Schema
-
-var License_Issuer *smithy.Schema
-
-var License_HomeRegion *smithy.Schema
-
-var License_Status *smithy.Schema
-
-var License_Validity *smithy.Schema
-
-var License_Beneficiary *smithy.Schema
-
-var License_Entitlements *smithy.Schema
-
-var License_ConsumptionConfiguration *smithy.Schema
-
-var License_LicenseMetadata *smithy.Schema
-
-var License_CreateTime *smithy.Schema
-
-var License_Version *smithy.Schema
-
-var LicenseAssetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroup",
-}, smithy.ShapeTypeStructure, 10)
-var LicenseAssetGroup_Name *smithy.Schema
-
-var LicenseAssetGroup_Description *smithy.Schema
-
-var LicenseAssetGroup_LicenseAssetGroupConfigurations *smithy.Schema
-
-var LicenseAssetGroup_AssociatedLicenseAssetRulesetARNs *smithy.Schema
-
-var LicenseAssetGroup_Properties *smithy.Schema
-
-var LicenseAssetGroup_LicenseAssetGroupArn *smithy.Schema
-
-var LicenseAssetGroup_Status *smithy.Schema
-
-var LicenseAssetGroup_StatusMessage *smithy.Schema
-
-var LicenseAssetGroup_LatestUsageAnalysisTime *smithy.Schema
-
-var LicenseAssetGroup_LatestResourceDiscoveryTime *smithy.Schema
-
-var LicenseAssetGroupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LicenseAssetGroupConfiguration_UsageDimension *smithy.Schema
-
-var _LicenseAssetGroupConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetGroupConfigurationList_member *smithy.Schema
-
-var _LicenseAssetGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetGroupList_member *smithy.Schema
-
-var LicenseAssetGroupProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupProperty",
-}, smithy.ShapeTypeStructure, 2)
-var LicenseAssetGroupProperty_Key *smithy.Schema
-
-var LicenseAssetGroupProperty_Value *smithy.Schema
-
-var _LicenseAssetGroupPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetGroupPropertyList_member *smithy.Schema
-
-var LicenseAssetGroupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetGroupStatus",
-}, smithy.ShapeTypeEnum, 3)
-var LicenseAssetGroupStatus_ACTIVE *smithy.Schema
-
-var LicenseAssetGroupStatus_DISABLED *smithy.Schema
-
-var LicenseAssetGroupStatus_DELETED *smithy.Schema
-
-var _LicenseAssetResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetResourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _LicenseAssetResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var LicenseAssetRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetRule",
-}, smithy.ShapeTypeStructure, 1)
-var LicenseAssetRule_RuleStatement *smithy.Schema
-
-var _LicenseAssetRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetRuleList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetRuleList_member *smithy.Schema
-
-var LicenseAssetRuleset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetRuleset",
-}, smithy.ShapeTypeStructure, 4)
-var LicenseAssetRuleset_Name *smithy.Schema
-
-var LicenseAssetRuleset_Description *smithy.Schema
-
-var LicenseAssetRuleset_Rules *smithy.Schema
-
-var LicenseAssetRuleset_LicenseAssetRulesetArn *smithy.Schema
-
-var _LicenseAssetRulesetArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetRulesetArnList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetRulesetArnList_member *smithy.Schema
-
-var _LicenseAssetRulesetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseAssetRulesetList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseAssetRulesetList_member *smithy.Schema
-
-var LicenseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfiguration",
-}, smithy.ShapeTypeStructure, 17)
-var LicenseConfiguration_LicenseConfigurationId *smithy.Schema
-
-var LicenseConfiguration_LicenseConfigurationArn *smithy.Schema
-
-var LicenseConfiguration_Name *smithy.Schema
-
-var LicenseConfiguration_Description *smithy.Schema
-
-var LicenseConfiguration_LicenseCountingType *smithy.Schema
-
-var LicenseConfiguration_LicenseRules *smithy.Schema
-
-var LicenseConfiguration_LicenseCount *smithy.Schema
-
-var LicenseConfiguration_LicenseCountHardLimit *smithy.Schema
-
-var LicenseConfiguration_DisassociateWhenNotFound *smithy.Schema
-
-var LicenseConfiguration_ConsumedLicenses *smithy.Schema
-
-var LicenseConfiguration_Status *smithy.Schema
-
-var LicenseConfiguration_OwnerAccountId *smithy.Schema
-
-var LicenseConfiguration_ConsumedLicenseSummaryList *smithy.Schema
-
-var LicenseConfiguration_ManagedResourceSummaryList *smithy.Schema
-
-var LicenseConfiguration_ProductInformationList *smithy.Schema
-
-var LicenseConfiguration_AutomatedDiscoveryInformation *smithy.Schema
-
-var LicenseConfiguration_LicenseExpiry *smithy.Schema
-
-var LicenseConfigurationAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationAssociation",
-}, smithy.ShapeTypeStructure, 5)
-var LicenseConfigurationAssociation_ResourceArn *smithy.Schema
-
-var LicenseConfigurationAssociation_ResourceType *smithy.Schema
-
-var LicenseConfigurationAssociation_ResourceOwnerId *smithy.Schema
-
-var LicenseConfigurationAssociation_AssociationTime *smithy.Schema
-
-var LicenseConfigurationAssociation_AmiAssociationScope *smithy.Schema
-
-var _LicenseConfigurationAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationAssociations",
-}, smithy.ShapeTypeList, 1)
-var _LicenseConfigurationAssociations_member *smithy.Schema
-
-var LicenseConfigurationRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationRuleStatement",
-}, smithy.ShapeTypeStructure, 3)
-var LicenseConfigurationRuleStatement_AndRuleStatement *smithy.Schema
-
-var LicenseConfigurationRuleStatement_OrRuleStatement *smithy.Schema
-
-var LicenseConfigurationRuleStatement_MatchingRuleStatement *smithy.Schema
-
-var _LicenseConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _LicenseConfigurations_member *smithy.Schema
-
-var LicenseConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var LicenseConfigurationStatus_AVAILABLE *smithy.Schema
-
-var LicenseConfigurationStatus_DISABLED *smithy.Schema
-
-var LicenseConfigurationUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationUsage",
-}, smithy.ShapeTypeStructure, 6)
-var LicenseConfigurationUsage_ResourceArn *smithy.Schema
-
-var LicenseConfigurationUsage_ResourceType *smithy.Schema
-
-var LicenseConfigurationUsage_ResourceStatus *smithy.Schema
-
-var LicenseConfigurationUsage_ResourceOwnerId *smithy.Schema
-
-var LicenseConfigurationUsage_AssociationTime *smithy.Schema
-
-var LicenseConfigurationUsage_ConsumedLicenses *smithy.Schema
-
-var _LicenseConfigurationUsageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConfigurationUsageList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseConfigurationUsageList_member *smithy.Schema
-
-var LicenseConversionContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConversionContext",
-}, smithy.ShapeTypeStructure, 2)
-var LicenseConversionContext_UsageOperation *smithy.Schema
-
-var LicenseConversionContext_ProductCodes *smithy.Schema
-
-var LicenseConversionTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConversionTask",
-}, smithy.ShapeTypeStructure, 9)
-var LicenseConversionTask_LicenseConversionTaskId *smithy.Schema
-
-var LicenseConversionTask_ResourceArn *smithy.Schema
-
-var LicenseConversionTask_SourceLicenseContext *smithy.Schema
-
-var LicenseConversionTask_DestinationLicenseContext *smithy.Schema
-
-var LicenseConversionTask_Status *smithy.Schema
-
-var LicenseConversionTask_StatusMessage *smithy.Schema
-
-var LicenseConversionTask_StartTime *smithy.Schema
-
-var LicenseConversionTask_LicenseConversionTime *smithy.Schema
-
-var LicenseConversionTask_EndTime *smithy.Schema
-
-var _LicenseConversionTaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConversionTaskId",
-}, smithy.ShapeTypeString, 0)
-
-var _LicenseConversionTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConversionTasks",
-}, smithy.ShapeTypeList, 1)
-var _LicenseConversionTasks_member *smithy.Schema
-
-var LicenseConversionTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseConversionTaskStatus",
-}, smithy.ShapeTypeEnum, 3)
-var LicenseConversionTaskStatus_IN_PROGRESS *smithy.Schema
-
-var LicenseConversionTaskStatus_SUCCEEDED *smithy.Schema
-
-var LicenseConversionTaskStatus_FAILED *smithy.Schema
-
-var LicenseCountingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseCountingType",
-}, smithy.ShapeTypeEnum, 4)
-var LicenseCountingType_VCPU *smithy.Schema
-
-var LicenseCountingType_INSTANCE *smithy.Schema
-
-var LicenseCountingType_CORE *smithy.Schema
-
-var LicenseCountingType_SOCKET *smithy.Schema
-
-var LicenseDeletionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseDeletionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var LicenseDeletionStatus_PENDING_DELETE *smithy.Schema
-
-var LicenseDeletionStatus_DELETED *smithy.Schema
-
-var _LicenseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseList_member *smithy.Schema
-
-var LicenseOperationFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseOperationFailure",
-}, smithy.ShapeTypeStructure, 8)
-var LicenseOperationFailure_ResourceArn *smithy.Schema
-
-var LicenseOperationFailure_ResourceType *smithy.Schema
-
-var LicenseOperationFailure_ErrorMessage *smithy.Schema
-
-var LicenseOperationFailure_FailureTime *smithy.Schema
-
-var LicenseOperationFailure_OperationName *smithy.Schema
-
-var LicenseOperationFailure_ResourceOwnerId *smithy.Schema
-
-var LicenseOperationFailure_OperationRequestedBy *smithy.Schema
-
-var LicenseOperationFailure_MetadataList *smithy.Schema
-
-var _LicenseOperationFailureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseOperationFailureList",
-}, smithy.ShapeTypeList, 1)
-var _LicenseOperationFailureList_member *smithy.Schema
-
-var LicenseRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseRuleStatement",
-}, smithy.ShapeTypeStructure, 3)
-var LicenseRuleStatement_AndRuleStatement *smithy.Schema
-
-var LicenseRuleStatement_OrRuleStatement *smithy.Schema
-
-var LicenseRuleStatement_MatchingRuleStatement *smithy.Schema
-
-var LicenseSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseSpecification",
-}, smithy.ShapeTypeStructure, 2)
-var LicenseSpecification_LicenseConfigurationArn *smithy.Schema
-
-var LicenseSpecification_AmiAssociationScope *smithy.Schema
-
-var _LicenseSpecifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseSpecifications",
-}, smithy.ShapeTypeList, 1)
-var _LicenseSpecifications_member *smithy.Schema
-
-var LicenseStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseStatus",
-}, smithy.ShapeTypeEnum, 7)
-var LicenseStatus_AVAILABLE *smithy.Schema
-
-var LicenseStatus_PENDING_AVAILABLE *smithy.Schema
-
-var LicenseStatus_DEACTIVATED *smithy.Schema
-
-var LicenseStatus_SUSPENDED *smithy.Schema
-
-var LicenseStatus_EXPIRED *smithy.Schema
-
-var LicenseStatus_PENDING_DELETE *smithy.Schema
-
-var LicenseStatus_DELETED *smithy.Schema
-
-var LicenseUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseUsage",
-}, smithy.ShapeTypeStructure, 1)
-var LicenseUsage_EntitlementUsages *smithy.Schema
-
-var LicenseUsageException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "LicenseUsageException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 412},
-	&smithytraits.AWSQueryError{ErrorCode: "LicenseUsageFailure",
-		StatusCode: 412})
-var LicenseUsageException_Message *smithy.Schema
-
-var _Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Location",
-}, smithy.ShapeTypeString, 0)
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var ManagedResourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ManagedResourceSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedResourceSummary_ResourceType *smithy.Schema
-
-var ManagedResourceSummary_AssociationCount *smithy.Schema
-
-var _ManagedResourceSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ManagedResourceSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ManagedResourceSummaryList_member *smithy.Schema
-
-var MatchingRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "MatchingRuleStatement",
-}, smithy.ShapeTypeStructure, 3)
-var MatchingRuleStatement_KeyToMatch *smithy.Schema
-
-var MatchingRuleStatement_Constraint *smithy.Schema
-
-var MatchingRuleStatement_ValueToMatch *smithy.Schema
-
-var _MatchingRuleStatementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "MatchingRuleStatementList",
-}, smithy.ShapeTypeList, 1)
-var _MatchingRuleStatementList_member *smithy.Schema
-
-var _MaxSize100 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "MaxSize100",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxSize3StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "MaxSize3StringList",
-}, smithy.ShapeTypeList, 1)
-var _MaxSize3StringList_member *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Metadata",
-}, smithy.ShapeTypeStructure, 2)
-var Metadata_Name *smithy.Schema
-
-var Metadata_Value *smithy.Schema
-
-var _MetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "MetadataList",
-}, smithy.ShapeTypeList, 1)
-var _MetadataList_member *smithy.Schema
-
-var NoEntitlementsAllowedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "NoEntitlementsAllowedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var NoEntitlementsAllowedException_Message *smithy.Schema
-
-var Options = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Options",
-}, smithy.ShapeTypeStructure, 1)
-var Options_ActivationOverrideBehavior *smithy.Schema
-
-var OrganizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "OrganizationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var OrganizationConfiguration_EnableIntegration *smithy.Schema
-
-var OrRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "OrRuleStatement",
-}, smithy.ShapeTypeStructure, 2)
-var OrRuleStatement_MatchingRuleStatements *smithy.Schema
-
-var OrRuleStatement_ScriptRuleStatements *smithy.Schema
-
-var _PrincipalArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "PrincipalArnList",
-}, smithy.ShapeTypeList, 1)
-var _PrincipalArnList_member *smithy.Schema
-
-var _ProductCodeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductCodeId",
-}, smithy.ShapeTypeString, 0)
-
-var _ProductCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductCodeList",
-}, smithy.ShapeTypeList, 1)
-var _ProductCodeList_member *smithy.Schema
-
-var ProductCodeListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductCodeListItem",
-}, smithy.ShapeTypeStructure, 2)
-var ProductCodeListItem_ProductCodeId *smithy.Schema
-
-var ProductCodeListItem_ProductCodeType *smithy.Schema
-
-var ProductCodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductCodeType",
-}, smithy.ShapeTypeEnum, 1)
-var ProductCodeType_MARKETPLACE *smithy.Schema
-
-var ProductInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductInformation",
-}, smithy.ShapeTypeStructure, 2)
-var ProductInformation_ResourceType *smithy.Schema
-
-var ProductInformation_ProductInformationFilterList *smithy.Schema
-
-var ProductInformationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductInformationFilter",
-}, smithy.ShapeTypeStructure, 3)
-var ProductInformationFilter_ProductInformationFilterName *smithy.Schema
-
-var ProductInformationFilter_ProductInformationFilterValue *smithy.Schema
-
-var ProductInformationFilter_ProductInformationFilterComparator *smithy.Schema
-
-var _ProductInformationFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductInformationFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ProductInformationFilterList_member *smithy.Schema
-
-var _ProductInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProductInformationList",
-}, smithy.ShapeTypeList, 1)
-var _ProductInformationList_member *smithy.Schema
-
-var ProvisionalConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ProvisionalConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ProvisionalConfiguration_MaxTimeToLiveInMinutes *smithy.Schema
-
-var RateLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RateLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429},
-	&smithytraits.AWSQueryError{ErrorCode: "RateLimitExceeded",
-		StatusCode: 429})
-var RateLimitExceededException_Message *smithy.Schema
-
-var ReceivedMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReceivedMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var ReceivedMetadata_ReceivedStatus *smithy.Schema
-
-var ReceivedMetadata_ReceivedStatusReason *smithy.Schema
-
-var ReceivedMetadata_AllowedOperations *smithy.Schema
-
-var ReceivedStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReceivedStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ReceivedStatus_PENDING_WORKFLOW *smithy.Schema
-
-var ReceivedStatus_PENDING_ACCEPT *smithy.Schema
-
-var ReceivedStatus_REJECTED *smithy.Schema
-
-var ReceivedStatus_ACTIVE *smithy.Schema
-
-var ReceivedStatus_FAILED_WORKFLOW *smithy.Schema
-
-var ReceivedStatus_DELETED *smithy.Schema
-
-var ReceivedStatus_DISABLED *smithy.Schema
-
-var ReceivedStatus_WORKFLOW_COMPLETED *smithy.Schema
-
-var RedirectException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RedirectException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 308})
-var RedirectException_Location *smithy.Schema
-
-var RedirectException_Message *smithy.Schema
-
-var RegionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RegionStatus",
-}, smithy.ShapeTypeStructure, 1)
-var RegionStatus_Status *smithy.Schema
-
-var _RegionStatusMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RegionStatusMap",
-}, smithy.ShapeTypeMap, 2)
-var _RegionStatusMap_key *smithy.Schema
-
-var _RegionStatusMap_value *smithy.Schema
-
-var RenewType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RenewType",
-}, smithy.ShapeTypeEnum, 3)
-var RenewType_NONE *smithy.Schema
-
-var RenewType_WEEKLY *smithy.Schema
-
-var RenewType_MONTHLY *smithy.Schema
-
-var ReportContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportContext",
-}, smithy.ShapeTypeStructure, 4)
-var ReportContext_licenseConfigurationArns *smithy.Schema
-
-var ReportContext_licenseAssetGroupArns *smithy.Schema
-
-var ReportContext_reportStartDate *smithy.Schema
-
-var ReportContext_reportEndDate *smithy.Schema
-
-var ReportFrequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportFrequency",
-}, smithy.ShapeTypeStructure, 2)
-var ReportFrequency_value *smithy.Schema
-
-var ReportFrequency_period *smithy.Schema
-
-var ReportFrequencyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportFrequencyType",
-}, smithy.ShapeTypeEnum, 4)
-var ReportFrequencyType_DAY *smithy.Schema
-
-var ReportFrequencyType_WEEK *smithy.Schema
-
-var ReportFrequencyType_MONTH *smithy.Schema
-
-var ReportFrequencyType_ONE_TIME *smithy.Schema
-
-var ReportGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportGenerator",
-}, smithy.ShapeTypeStructure, 13)
-var ReportGenerator_ReportGeneratorName *smithy.Schema
-
-var ReportGenerator_ReportType *smithy.Schema
-
-var ReportGenerator_ReportContext *smithy.Schema
-
-var ReportGenerator_ReportFrequency *smithy.Schema
-
-var ReportGenerator_LicenseManagerReportGeneratorArn *smithy.Schema
-
-var ReportGenerator_LastRunStatus *smithy.Schema
-
-var ReportGenerator_LastRunFailureReason *smithy.Schema
-
-var ReportGenerator_LastReportGenerationTime *smithy.Schema
-
-var ReportGenerator_ReportCreatorAccount *smithy.Schema
-
-var ReportGenerator_Description *smithy.Schema
-
-var ReportGenerator_S3Location *smithy.Schema
-
-var ReportGenerator_CreateTime *smithy.Schema
-
-var ReportGenerator_Tags *smithy.Schema
-
-var _ReportGeneratorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportGeneratorList",
-}, smithy.ShapeTypeList, 1)
-var _ReportGeneratorList_member *smithy.Schema
-
-var _ReportGeneratorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportGeneratorName",
-}, smithy.ShapeTypeString, 0)
-
-var ReportType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportType",
-}, smithy.ShapeTypeEnum, 3)
-var ReportType_LICENSE_CONFIGURATION_SUMMARY_REPORT *smithy.Schema
-
-var ReportType_LICENSE_CONFIGURATION_USAGE_REPORT *smithy.Schema
-
-var ReportType_LICENSE_ASSET_GROUP_USAGE_REPORT *smithy.Schema
-
-var _ReportTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ReportTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ReportTypeList_member *smithy.Schema
-
-var ResourceInventory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ResourceInventory",
-}, smithy.ShapeTypeStructure, 12)
-var ResourceInventory_ResourceId *smithy.Schema
-
-var ResourceInventory_ResourceType *smithy.Schema
-
-var ResourceInventory_ResourceArn *smithy.Schema
-
-var ResourceInventory_Platform *smithy.Schema
-
-var ResourceInventory_PlatformVersion *smithy.Schema
-
-var ResourceInventory_ResourceOwningAccountId *smithy.Schema
-
-var ResourceInventory_MarketplaceProductCodes *smithy.Schema
-
-var ResourceInventory_UsageOperation *smithy.Schema
-
-var ResourceInventory_AmiId *smithy.Schema
-
-var ResourceInventory_HostId *smithy.Schema
-
-var ResourceInventory_Region *smithy.Schema
-
-var ResourceInventory_InstanceType *smithy.Schema
-
-var _ResourceInventoryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ResourceInventoryList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceInventoryList_member *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceLimitExceeded",
-		StatusCode: 400})
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResource.NotFound",
-		StatusCode: 400})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceType_EC2_INSTANCE *smithy.Schema
-
-var ResourceType_EC2_HOST *smithy.Schema
-
-var ResourceType_EC2_AMI *smithy.Schema
-
-var ResourceType_RDS *smithy.Schema
-
-var ResourceType_SYSTEMS_MANAGER_MANAGED_INSTANCE *smithy.Schema
-
-var RuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RuleStatement",
-}, smithy.ShapeTypeStructure, 3)
-var RuleStatement_LicenseConfigurationRuleStatement *smithy.Schema
-
-var RuleStatement_LicenseRuleStatement *smithy.Schema
-
-var RuleStatement_InstanceRuleStatement *smithy.Schema
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucket *smithy.Schema
-
-var S3Location_keyPrefix *smithy.Schema
-
-var ScriptRuleStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ScriptRuleStatement",
-}, smithy.ShapeTypeStructure, 2)
-var ScriptRuleStatement_KeyToMatch *smithy.Schema
-
-var ScriptRuleStatement_Script *smithy.Schema
-
-var _ScriptRuleStatementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ScriptRuleStatementList",
-}, smithy.ShapeTypeList, 1)
-var _ScriptRuleStatementList_member *smithy.Schema
-
-var ServerInternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ServerInternalException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500},
-	&smithytraits.AWSQueryError{ErrorCode: "InternalError",
-		StatusCode: 500})
-var ServerInternalException_Message *smithy.Schema
-
-var ServiceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ServiceStatus",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceStatus_CrossAccountDiscovery *smithy.Schema
-
-var ServiceStatus_CrossRegionDiscovery *smithy.Schema
-
-var _SignedToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "SignedToken",
-}, smithy.ShapeTypeString, 0)
-
-var _StatusReasonMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "StatusReasonMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TokenData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TokenData",
-}, smithy.ShapeTypeStructure, 7)
-var TokenData_TokenId *smithy.Schema
-
-var TokenData_TokenType *smithy.Schema
-
-var TokenData_LicenseArn *smithy.Schema
-
-var TokenData_ExpirationTime *smithy.Schema
-
-var TokenData_TokenProperties *smithy.Schema
-
-var TokenData_RoleArns *smithy.Schema
-
-var TokenData_Status *smithy.Schema
-
-var _TokenList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TokenList",
-}, smithy.ShapeTypeList, 1)
-var _TokenList_member *smithy.Schema
-
-var _TokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TokenString",
-}, smithy.ShapeTypeString, 0)
-
-var TokenType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TokenType",
-}, smithy.ShapeTypeEnum, 1)
-var TokenType_REFRESH_TOKEN *smithy.Schema
-
-var UnsupportedDigitalSignatureMethodException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UnsupportedDigitalSignatureMethodException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var UnsupportedDigitalSignatureMethodException_Message *smithy.Schema
-
-var _UsageOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UsageOperation",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var AcceptGrantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AcceptGrantRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptGrantRequest_GrantArn *smithy.Schema
-
-var AcceptGrantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "AcceptGrantResponse",
-}, smithy.ShapeTypeStructure, 3)
-var AcceptGrantResponse_GrantArn *smithy.Schema
-
-var AcceptGrantResponse_Status *smithy.Schema
-
-var AcceptGrantResponse_Version *smithy.Schema
-
-var CheckInLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckInLicenseRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CheckInLicenseRequest_LicenseConsumptionToken *smithy.Schema
-
-var CheckInLicenseRequest_Beneficiary *smithy.Schema
-
-var CheckInLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckInLicenseResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CheckoutBorrowLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutBorrowLicenseRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CheckoutBorrowLicenseRequest_LicenseArn *smithy.Schema
-
-var CheckoutBorrowLicenseRequest_Entitlements *smithy.Schema
-
-var CheckoutBorrowLicenseRequest_DigitalSignatureMethod *smithy.Schema
-
-var CheckoutBorrowLicenseRequest_NodeId *smithy.Schema
-
-var CheckoutBorrowLicenseRequest_CheckoutMetadata *smithy.Schema
-
-var CheckoutBorrowLicenseRequest_ClientToken *smithy.Schema
-
-var CheckoutBorrowLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutBorrowLicenseResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CheckoutBorrowLicenseResponse_LicenseArn *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_LicenseConsumptionToken *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_EntitlementsAllowed *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_NodeId *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_SignedToken *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_IssuedAt *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_Expiration *smithy.Schema
-
-var CheckoutBorrowLicenseResponse_CheckoutMetadata *smithy.Schema
-
-var CheckoutLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutLicenseRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CheckoutLicenseRequest_ProductSKU *smithy.Schema
-
-var CheckoutLicenseRequest_CheckoutType *smithy.Schema
-
-var CheckoutLicenseRequest_KeyFingerprint *smithy.Schema
-
-var CheckoutLicenseRequest_Entitlements *smithy.Schema
-
-var CheckoutLicenseRequest_ClientToken *smithy.Schema
-
-var CheckoutLicenseRequest_Beneficiary *smithy.Schema
-
-var CheckoutLicenseRequest_NodeId *smithy.Schema
-
-var CheckoutLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CheckoutLicenseResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CheckoutLicenseResponse_CheckoutType *smithy.Schema
-
-var CheckoutLicenseResponse_LicenseConsumptionToken *smithy.Schema
-
-var CheckoutLicenseResponse_EntitlementsAllowed *smithy.Schema
-
-var CheckoutLicenseResponse_SignedToken *smithy.Schema
-
-var CheckoutLicenseResponse_NodeId *smithy.Schema
-
-var CheckoutLicenseResponse_IssuedAt *smithy.Schema
-
-var CheckoutLicenseResponse_Expiration *smithy.Schema
-
-var CheckoutLicenseResponse_LicenseArn *smithy.Schema
-
-var CreateGrantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrantRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateGrantRequest_ClientToken *smithy.Schema
-
-var CreateGrantRequest_GrantName *smithy.Schema
-
-var CreateGrantRequest_LicenseArn *smithy.Schema
-
-var CreateGrantRequest_Principals *smithy.Schema
-
-var CreateGrantRequest_HomeRegion *smithy.Schema
-
-var CreateGrantRequest_AllowedOperations *smithy.Schema
-
-var CreateGrantRequest_Tags *smithy.Schema
-
-var CreateGrantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrantResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGrantResponse_GrantArn *smithy.Schema
-
-var CreateGrantResponse_Status *smithy.Schema
-
-var CreateGrantResponse_Version *smithy.Schema
-
-var CreateGrantVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrantVersionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateGrantVersionRequest_ClientToken *smithy.Schema
-
-var CreateGrantVersionRequest_GrantArn *smithy.Schema
-
-var CreateGrantVersionRequest_GrantName *smithy.Schema
-
-var CreateGrantVersionRequest_AllowedOperations *smithy.Schema
-
-var CreateGrantVersionRequest_Status *smithy.Schema
-
-var CreateGrantVersionRequest_StatusReason *smithy.Schema
-
-var CreateGrantVersionRequest_SourceVersion *smithy.Schema
-
-var CreateGrantVersionRequest_Options *smithy.Schema
-
-var CreateGrantVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateGrantVersionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGrantVersionResponse_GrantArn *smithy.Schema
-
-var CreateGrantVersionResponse_Status *smithy.Schema
-
-var CreateGrantVersionResponse_Version *smithy.Schema
-
-var CreateLicenseAssetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetGroupRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateLicenseAssetGroupRequest_Name *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_Description *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_Properties *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_Tags *smithy.Schema
-
-var CreateLicenseAssetGroupRequest_ClientToken *smithy.Schema
-
-var CreateLicenseAssetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateLicenseAssetGroupResponse_LicenseAssetGroupArn *smithy.Schema
-
-var CreateLicenseAssetGroupResponse_Status *smithy.Schema
-
-var CreateLicenseAssetRulesetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetRulesetRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateLicenseAssetRulesetRequest_Name *smithy.Schema
-
-var CreateLicenseAssetRulesetRequest_Description *smithy.Schema
-
-var CreateLicenseAssetRulesetRequest_Rules *smithy.Schema
-
-var CreateLicenseAssetRulesetRequest_Tags *smithy.Schema
-
-var CreateLicenseAssetRulesetRequest_ClientToken *smithy.Schema
-
-var CreateLicenseAssetRulesetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseAssetRulesetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLicenseAssetRulesetResponse_LicenseAssetRulesetArn *smithy.Schema
-
-var CreateLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateLicenseConfigurationRequest_Name *smithy.Schema
-
-var CreateLicenseConfigurationRequest_Description *smithy.Schema
-
-var CreateLicenseConfigurationRequest_LicenseCountingType *smithy.Schema
-
-var CreateLicenseConfigurationRequest_LicenseCount *smithy.Schema
-
-var CreateLicenseConfigurationRequest_LicenseCountHardLimit *smithy.Schema
-
-var CreateLicenseConfigurationRequest_LicenseRules *smithy.Schema
-
-var CreateLicenseConfigurationRequest_Tags *smithy.Schema
-
-var CreateLicenseConfigurationRequest_DisassociateWhenNotFound *smithy.Schema
-
-var CreateLicenseConfigurationRequest_ProductInformationList *smithy.Schema
-
-var CreateLicenseConfigurationRequest_LicenseExpiry *smithy.Schema
-
-var CreateLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLicenseConfigurationResponse_LicenseConfigurationArn *smithy.Schema
-
-var CreateLicenseConversionTaskForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConversionTaskForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLicenseConversionTaskForResourceRequest_ResourceArn *smithy.Schema
-
-var CreateLicenseConversionTaskForResourceRequest_SourceLicenseContext *smithy.Schema
-
-var CreateLicenseConversionTaskForResourceRequest_DestinationLicenseContext *smithy.Schema
-
-var CreateLicenseConversionTaskForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseConversionTaskForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLicenseConversionTaskForResourceResponse_LicenseConversionTaskId *smithy.Schema
-
-var CreateLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateLicenseRequest_LicenseName *smithy.Schema
-
-var CreateLicenseRequest_ProductName *smithy.Schema
-
-var CreateLicenseRequest_ProductSKU *smithy.Schema
-
-var CreateLicenseRequest_Issuer *smithy.Schema
-
-var CreateLicenseRequest_HomeRegion *smithy.Schema
-
-var CreateLicenseRequest_Validity *smithy.Schema
-
-var CreateLicenseRequest_Entitlements *smithy.Schema
-
-var CreateLicenseRequest_Beneficiary *smithy.Schema
-
-var CreateLicenseRequest_ConsumptionConfiguration *smithy.Schema
-
-var CreateLicenseRequest_LicenseMetadata *smithy.Schema
-
-var CreateLicenseRequest_ClientToken *smithy.Schema
-
-var CreateLicenseRequest_Tags *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseManagerReportGeneratorRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateLicenseManagerReportGeneratorRequest_ReportGeneratorName *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_Type *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_ReportContext *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_ReportFrequency *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_ClientToken *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_Description *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorRequest_Tags *smithy.Schema
-
-var CreateLicenseManagerReportGeneratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseManagerReportGeneratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLicenseManagerReportGeneratorResponse_LicenseManagerReportGeneratorArn *smithy.Schema
-
-var CreateLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLicenseResponse_LicenseArn *smithy.Schema
-
-var CreateLicenseResponse_Status *smithy.Schema
-
-var CreateLicenseResponse_Version *smithy.Schema
-
-var CreateLicenseVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseVersionRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateLicenseVersionRequest_LicenseArn *smithy.Schema
-
-var CreateLicenseVersionRequest_LicenseName *smithy.Schema
-
-var CreateLicenseVersionRequest_ProductName *smithy.Schema
-
-var CreateLicenseVersionRequest_Issuer *smithy.Schema
-
-var CreateLicenseVersionRequest_HomeRegion *smithy.Schema
-
-var CreateLicenseVersionRequest_Validity *smithy.Schema
-
-var CreateLicenseVersionRequest_LicenseMetadata *smithy.Schema
-
-var CreateLicenseVersionRequest_Entitlements *smithy.Schema
-
-var CreateLicenseVersionRequest_ConsumptionConfiguration *smithy.Schema
-
-var CreateLicenseVersionRequest_Status *smithy.Schema
-
-var CreateLicenseVersionRequest_ClientToken *smithy.Schema
-
-var CreateLicenseVersionRequest_SourceVersion *smithy.Schema
-
-var CreateLicenseVersionRequest_ResetUsage *smithy.Schema
-
-var CreateLicenseVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateLicenseVersionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLicenseVersionResponse_LicenseArn *smithy.Schema
-
-var CreateLicenseVersionResponse_Version *smithy.Schema
-
-var CreateLicenseVersionResponse_Status *smithy.Schema
-
-var CreateTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateTokenRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateTokenRequest_LicenseArn *smithy.Schema
-
-var CreateTokenRequest_RoleArns *smithy.Schema
-
-var CreateTokenRequest_ExpirationInDays *smithy.Schema
-
-var CreateTokenRequest_TokenProperties *smithy.Schema
-
-var CreateTokenRequest_ClientToken *smithy.Schema
-
-var CreateTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "CreateTokenResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTokenResponse_TokenId *smithy.Schema
-
-var CreateTokenResponse_TokenType *smithy.Schema
-
-var CreateTokenResponse_Token *smithy.Schema
-
-var DeleteGrantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteGrantRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteGrantRequest_GrantArn *smithy.Schema
-
-var DeleteGrantRequest_StatusReason *smithy.Schema
-
-var DeleteGrantRequest_Version *smithy.Schema
-
-var DeleteGrantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteGrantResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteGrantResponse_GrantArn *smithy.Schema
-
-var DeleteGrantResponse_Status *smithy.Schema
-
-var DeleteGrantResponse_Version *smithy.Schema
-
-var DeleteLicenseAssetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseAssetGroupRequest_LicenseAssetGroupArn *smithy.Schema
-
-var DeleteLicenseAssetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseAssetGroupResponse_Status *smithy.Schema
-
-var DeleteLicenseAssetRulesetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetRulesetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseAssetRulesetRequest_LicenseAssetRulesetArn *smithy.Schema
-
-var DeleteLicenseAssetRulesetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseAssetRulesetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseConfigurationRequest_LicenseConfigurationArn *smithy.Schema
-
-var DeleteLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteLicenseRequest_LicenseArn *smithy.Schema
-
-var DeleteLicenseRequest_SourceVersion *smithy.Schema
-
-var DeleteLicenseManagerReportGeneratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseManagerReportGeneratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn *smithy.Schema
-
-var DeleteLicenseManagerReportGeneratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseManagerReportGeneratorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteLicenseResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteLicenseResponse_Status *smithy.Schema
-
-var DeleteLicenseResponse_DeletionDate *smithy.Schema
-
-var DeleteTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteTokenRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTokenRequest_TokenId *smithy.Schema
-
-var DeleteTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "DeleteTokenResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var ExtendLicenseConsumptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ExtendLicenseConsumptionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ExtendLicenseConsumptionRequest_LicenseConsumptionToken *smithy.Schema
-
-var ExtendLicenseConsumptionRequest_DryRun *smithy.Schema
-
-var ExtendLicenseConsumptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ExtendLicenseConsumptionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExtendLicenseConsumptionResponse_LicenseConsumptionToken *smithy.Schema
-
-var ExtendLicenseConsumptionResponse_Expiration *smithy.Schema
-
-var GetAccessTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetAccessTokenRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAccessTokenRequest_Token *smithy.Schema
-
-var GetAccessTokenRequest_TokenProperties *smithy.Schema
-
-var GetAccessTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetAccessTokenResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccessTokenResponse_AccessToken *smithy.Schema
-
-var GetGrantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetGrantRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetGrantRequest_GrantArn *smithy.Schema
-
-var GetGrantRequest_Version *smithy.Schema
-
-var GetGrantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetGrantResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetGrantResponse_Grant *smithy.Schema
-
-var GetLicenseAssetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseAssetGroupRequest_LicenseAssetGroupArn *smithy.Schema
-
-var GetLicenseAssetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseAssetGroupResponse_LicenseAssetGroup *smithy.Schema
-
-var GetLicenseAssetRulesetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetRulesetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseAssetRulesetRequest_LicenseAssetRulesetArn *smithy.Schema
-
-var GetLicenseAssetRulesetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseAssetRulesetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseAssetRulesetResponse_LicenseAssetRuleset *smithy.Schema
-
-var GetLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseConfigurationRequest_LicenseConfigurationArn *smithy.Schema
-
-var GetLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 18)
-var GetLicenseConfigurationResponse_LicenseConfigurationId *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseConfigurationArn *smithy.Schema
-
-var GetLicenseConfigurationResponse_Name *smithy.Schema
-
-var GetLicenseConfigurationResponse_Description *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseCountingType *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseRules *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseCount *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseCountHardLimit *smithy.Schema
-
-var GetLicenseConfigurationResponse_ConsumedLicenses *smithy.Schema
-
-var GetLicenseConfigurationResponse_Status *smithy.Schema
-
-var GetLicenseConfigurationResponse_OwnerAccountId *smithy.Schema
-
-var GetLicenseConfigurationResponse_ConsumedLicenseSummaryList *smithy.Schema
-
-var GetLicenseConfigurationResponse_ManagedResourceSummaryList *smithy.Schema
-
-var GetLicenseConfigurationResponse_Tags *smithy.Schema
-
-var GetLicenseConfigurationResponse_ProductInformationList *smithy.Schema
-
-var GetLicenseConfigurationResponse_AutomatedDiscoveryInformation *smithy.Schema
-
-var GetLicenseConfigurationResponse_DisassociateWhenNotFound *smithy.Schema
-
-var GetLicenseConfigurationResponse_LicenseExpiry *smithy.Schema
-
-var GetLicenseConversionTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConversionTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseConversionTaskRequest_LicenseConversionTaskId *smithy.Schema
-
-var GetLicenseConversionTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseConversionTaskResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetLicenseConversionTaskResponse_LicenseConversionTaskId *smithy.Schema
-
-var GetLicenseConversionTaskResponse_ResourceArn *smithy.Schema
-
-var GetLicenseConversionTaskResponse_SourceLicenseContext *smithy.Schema
-
-var GetLicenseConversionTaskResponse_DestinationLicenseContext *smithy.Schema
-
-var GetLicenseConversionTaskResponse_StatusMessage *smithy.Schema
-
-var GetLicenseConversionTaskResponse_Status *smithy.Schema
-
-var GetLicenseConversionTaskResponse_StartTime *smithy.Schema
-
-var GetLicenseConversionTaskResponse_LicenseConversionTime *smithy.Schema
-
-var GetLicenseConversionTaskResponse_EndTime *smithy.Schema
-
-var GetLicenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetLicenseRequest_LicenseArn *smithy.Schema
-
-var GetLicenseRequest_Version *smithy.Schema
-
-var GetLicenseManagerReportGeneratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseManagerReportGeneratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn *smithy.Schema
-
-var GetLicenseManagerReportGeneratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseManagerReportGeneratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseManagerReportGeneratorResponse_ReportGenerator *smithy.Schema
-
-var GetLicenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseResponse_License *smithy.Schema
-
-var GetLicenseUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseUsageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseUsageRequest_LicenseArn *smithy.Schema
-
-var GetLicenseUsageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetLicenseUsageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseUsageResponse_LicenseUsage *smithy.Schema
-
-var GetServiceSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetServiceSettingsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetServiceSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "GetServiceSettingsResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetServiceSettingsResponse_S3BucketArn *smithy.Schema
-
-var GetServiceSettingsResponse_SnsTopicArn *smithy.Schema
-
-var GetServiceSettingsResponse_OrganizationConfiguration *smithy.Schema
-
-var GetServiceSettingsResponse_EnableCrossAccountsDiscovery *smithy.Schema
-
-var GetServiceSettingsResponse_LicenseManagerResourceShareArn *smithy.Schema
-
-var GetServiceSettingsResponse_CrossRegionDiscoveryHomeRegion *smithy.Schema
-
-var GetServiceSettingsResponse_CrossRegionDiscoverySourceRegions *smithy.Schema
-
-var GetServiceSettingsResponse_ServiceStatus *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssetsForLicenseAssetGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAssetsForLicenseAssetGroupRequest_LicenseAssetGroupArn *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupRequest_AssetType *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupRequest_MaxResults *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupRequest_NextToken *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssetsForLicenseAssetGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssetsForLicenseAssetGroupResponse_Assets *smithy.Schema
-
-var ListAssetsForLicenseAssetGroupResponse_NextToken *smithy.Schema
-
-var ListAssociationsForLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssociationsForLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAssociationsForLicenseConfigurationRequest_LicenseConfigurationArn *smithy.Schema
-
-var ListAssociationsForLicenseConfigurationRequest_MaxResults *smithy.Schema
-
-var ListAssociationsForLicenseConfigurationRequest_NextToken *smithy.Schema
-
-var ListAssociationsForLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListAssociationsForLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssociationsForLicenseConfigurationResponse_LicenseConfigurationAssociations *smithy.Schema
-
-var ListAssociationsForLicenseConfigurationResponse_NextToken *smithy.Schema
-
-var ListDistributedGrantsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListDistributedGrantsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListDistributedGrantsRequest_GrantArns *smithy.Schema
-
-var ListDistributedGrantsRequest_Filters *smithy.Schema
-
-var ListDistributedGrantsRequest_NextToken *smithy.Schema
-
-var ListDistributedGrantsRequest_MaxResults *smithy.Schema
-
-var ListDistributedGrantsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListDistributedGrantsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDistributedGrantsResponse_Grants *smithy.Schema
-
-var ListDistributedGrantsResponse_NextToken *smithy.Schema
-
-var ListFailuresForLicenseConfigurationOperationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListFailuresForLicenseConfigurationOperationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFailuresForLicenseConfigurationOperationsRequest_LicenseConfigurationArn *smithy.Schema
-
-var ListFailuresForLicenseConfigurationOperationsRequest_MaxResults *smithy.Schema
-
-var ListFailuresForLicenseConfigurationOperationsRequest_NextToken *smithy.Schema
-
-var ListFailuresForLicenseConfigurationOperationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListFailuresForLicenseConfigurationOperationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFailuresForLicenseConfigurationOperationsResponse_LicenseOperationFailureList *smithy.Schema
-
-var ListFailuresForLicenseConfigurationOperationsResponse_NextToken *smithy.Schema
-
-var ListLicenseAssetGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLicenseAssetGroupsRequest_Filters *smithy.Schema
-
-var ListLicenseAssetGroupsRequest_MaxResults *smithy.Schema
-
-var ListLicenseAssetGroupsRequest_NextToken *smithy.Schema
-
-var ListLicenseAssetGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseAssetGroupsResponse_LicenseAssetGroups *smithy.Schema
-
-var ListLicenseAssetGroupsResponse_NextToken *smithy.Schema
-
-var ListLicenseAssetRulesetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetRulesetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListLicenseAssetRulesetsRequest_Filters *smithy.Schema
-
-var ListLicenseAssetRulesetsRequest_ShowAWSManagedLicenseAssetRulesets *smithy.Schema
-
-var ListLicenseAssetRulesetsRequest_MaxResults *smithy.Schema
-
-var ListLicenseAssetRulesetsRequest_NextToken *smithy.Schema
-
-var ListLicenseAssetRulesetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseAssetRulesetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseAssetRulesetsResponse_LicenseAssetRulesets *smithy.Schema
-
-var ListLicenseAssetRulesetsResponse_NextToken *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurationsForOrganizationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListLicenseConfigurationsForOrganizationRequest_LicenseConfigurationArns *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationRequest_MaxResults *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationRequest_NextToken *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationRequest_Filters *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurationsForOrganizationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseConfigurationsForOrganizationResponse_LicenseConfigurations *smithy.Schema
-
-var ListLicenseConfigurationsForOrganizationResponse_NextToken *smithy.Schema
-
-var ListLicenseConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListLicenseConfigurationsRequest_LicenseConfigurationArns *smithy.Schema
-
-var ListLicenseConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListLicenseConfigurationsRequest_NextToken *smithy.Schema
-
-var ListLicenseConfigurationsRequest_Filters *smithy.Schema
-
-var ListLicenseConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseConfigurationsResponse_LicenseConfigurations *smithy.Schema
-
-var ListLicenseConfigurationsResponse_NextToken *smithy.Schema
-
-var ListLicenseConversionTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConversionTasksRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLicenseConversionTasksRequest_NextToken *smithy.Schema
-
-var ListLicenseConversionTasksRequest_MaxResults *smithy.Schema
-
-var ListLicenseConversionTasksRequest_Filters *smithy.Schema
-
-var ListLicenseConversionTasksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseConversionTasksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseConversionTasksResponse_LicenseConversionTasks *smithy.Schema
-
-var ListLicenseConversionTasksResponse_NextToken *smithy.Schema
-
-var ListLicenseManagerReportGeneratorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseManagerReportGeneratorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLicenseManagerReportGeneratorsRequest_Filters *smithy.Schema
-
-var ListLicenseManagerReportGeneratorsRequest_NextToken *smithy.Schema
-
-var ListLicenseManagerReportGeneratorsRequest_MaxResults *smithy.Schema
-
-var ListLicenseManagerReportGeneratorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseManagerReportGeneratorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseManagerReportGeneratorsResponse_ReportGenerators *smithy.Schema
-
-var ListLicenseManagerReportGeneratorsResponse_NextToken *smithy.Schema
-
-var ListLicensesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicensesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListLicensesRequest_LicenseArns *smithy.Schema
-
-var ListLicensesRequest_Filters *smithy.Schema
-
-var ListLicensesRequest_NextToken *smithy.Schema
-
-var ListLicensesRequest_MaxResults *smithy.Schema
-
-var ListLicensesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicensesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicensesResponse_Licenses *smithy.Schema
-
-var ListLicensesResponse_NextToken *smithy.Schema
-
-var ListLicenseSpecificationsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseSpecificationsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLicenseSpecificationsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListLicenseSpecificationsForResourceRequest_MaxResults *smithy.Schema
-
-var ListLicenseSpecificationsForResourceRequest_NextToken *smithy.Schema
-
-var ListLicenseSpecificationsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseSpecificationsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseSpecificationsForResourceResponse_LicenseSpecifications *smithy.Schema
-
-var ListLicenseSpecificationsForResourceResponse_NextToken *smithy.Schema
-
-var ListLicenseVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLicenseVersionsRequest_LicenseArn *smithy.Schema
-
-var ListLicenseVersionsRequest_NextToken *smithy.Schema
-
-var ListLicenseVersionsRequest_MaxResults *smithy.Schema
-
-var ListLicenseVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListLicenseVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseVersionsResponse_Licenses *smithy.Schema
-
-var ListLicenseVersionsResponse_NextToken *smithy.Schema
-
-var ListReceivedGrantsForOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrantsForOrganizationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListReceivedGrantsForOrganizationRequest_LicenseArn *smithy.Schema
-
-var ListReceivedGrantsForOrganizationRequest_Filters *smithy.Schema
-
-var ListReceivedGrantsForOrganizationRequest_NextToken *smithy.Schema
-
-var ListReceivedGrantsForOrganizationRequest_MaxResults *smithy.Schema
-
-var ListReceivedGrantsForOrganizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrantsForOrganizationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReceivedGrantsForOrganizationResponse_Grants *smithy.Schema
-
-var ListReceivedGrantsForOrganizationResponse_NextToken *smithy.Schema
-
-var ListReceivedGrantsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrantsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListReceivedGrantsRequest_GrantArns *smithy.Schema
-
-var ListReceivedGrantsRequest_Filters *smithy.Schema
-
-var ListReceivedGrantsRequest_NextToken *smithy.Schema
-
-var ListReceivedGrantsRequest_MaxResults *smithy.Schema
-
-var ListReceivedGrantsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedGrantsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReceivedGrantsResponse_Grants *smithy.Schema
-
-var ListReceivedGrantsResponse_NextToken *smithy.Schema
-
-var ListReceivedLicensesForOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicensesForOrganizationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListReceivedLicensesForOrganizationRequest_Filters *smithy.Schema
-
-var ListReceivedLicensesForOrganizationRequest_NextToken *smithy.Schema
-
-var ListReceivedLicensesForOrganizationRequest_MaxResults *smithy.Schema
-
-var ListReceivedLicensesForOrganizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicensesForOrganizationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReceivedLicensesForOrganizationResponse_Licenses *smithy.Schema
-
-var ListReceivedLicensesForOrganizationResponse_NextToken *smithy.Schema
-
-var ListReceivedLicensesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicensesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListReceivedLicensesRequest_LicenseArns *smithy.Schema
-
-var ListReceivedLicensesRequest_Filters *smithy.Schema
-
-var ListReceivedLicensesRequest_NextToken *smithy.Schema
-
-var ListReceivedLicensesRequest_MaxResults *smithy.Schema
-
-var ListReceivedLicensesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListReceivedLicensesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReceivedLicensesResponse_Licenses *smithy.Schema
-
-var ListReceivedLicensesResponse_NextToken *smithy.Schema
-
-var ListResourceInventoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListResourceInventoryRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceInventoryRequest_MaxResults *smithy.Schema
-
-var ListResourceInventoryRequest_NextToken *smithy.Schema
-
-var ListResourceInventoryRequest_Filters *smithy.Schema
-
-var ListResourceInventoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListResourceInventoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceInventoryResponse_ResourceInventoryList *smithy.Schema
-
-var ListResourceInventoryResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTokensRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTokensRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListTokensRequest_TokenIds *smithy.Schema
-
-var ListTokensRequest_Filters *smithy.Schema
-
-var ListTokensRequest_NextToken *smithy.Schema
-
-var ListTokensRequest_MaxResults *smithy.Schema
-
-var ListTokensResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListTokensResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTokensResponse_Tokens *smithy.Schema
-
-var ListTokensResponse_NextToken *smithy.Schema
-
-var ListUsageForLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListUsageForLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListUsageForLicenseConfigurationRequest_LicenseConfigurationArn *smithy.Schema
-
-var ListUsageForLicenseConfigurationRequest_MaxResults *smithy.Schema
-
-var ListUsageForLicenseConfigurationRequest_NextToken *smithy.Schema
-
-var ListUsageForLicenseConfigurationRequest_Filters *smithy.Schema
-
-var ListUsageForLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "ListUsageForLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUsageForLicenseConfigurationResponse_LicenseConfigurationUsageList *smithy.Schema
-
-var ListUsageForLicenseConfigurationResponse_NextToken *smithy.Schema
-
-var RejectGrantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RejectGrantRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RejectGrantRequest_GrantArn *smithy.Schema
-
-var RejectGrantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "RejectGrantResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RejectGrantResponse_GrantArn *smithy.Schema
-
-var RejectGrantResponse_Status *smithy.Schema
-
-var RejectGrantResponse_Version *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLicenseAssetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetGroupRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateLicenseAssetGroupRequest_Name *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_Description *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_Properties *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_LicenseAssetGroupArn *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_Status *smithy.Schema
-
-var UpdateLicenseAssetGroupRequest_ClientToken *smithy.Schema
-
-var UpdateLicenseAssetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateLicenseAssetGroupResponse_LicenseAssetGroupArn *smithy.Schema
-
-var UpdateLicenseAssetGroupResponse_Status *smithy.Schema
-
-var UpdateLicenseAssetRulesetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetRulesetRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateLicenseAssetRulesetRequest_Name *smithy.Schema
-
-var UpdateLicenseAssetRulesetRequest_Description *smithy.Schema
-
-var UpdateLicenseAssetRulesetRequest_Rules *smithy.Schema
-
-var UpdateLicenseAssetRulesetRequest_LicenseAssetRulesetArn *smithy.Schema
-
-var UpdateLicenseAssetRulesetRequest_ClientToken *smithy.Schema
-
-var UpdateLicenseAssetRulesetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseAssetRulesetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateLicenseAssetRulesetResponse_LicenseAssetRulesetArn *smithy.Schema
-
-var UpdateLicenseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseConfigurationRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateLicenseConfigurationRequest_LicenseConfigurationArn *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_LicenseConfigurationStatus *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_LicenseRules *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_LicenseCount *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_LicenseCountHardLimit *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_Name *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_Description *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_ProductInformationList *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_DisassociateWhenNotFound *smithy.Schema
-
-var UpdateLicenseConfigurationRequest_LicenseExpiry *smithy.Schema
-
-var UpdateLicenseConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLicenseManagerReportGeneratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseManagerReportGeneratorRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_ReportGeneratorName *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_Type *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_ReportContext *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_ReportFrequency *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_ClientToken *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorRequest_Description *smithy.Schema
-
-var UpdateLicenseManagerReportGeneratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseManagerReportGeneratorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLicenseSpecificationsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseSpecificationsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateLicenseSpecificationsForResourceRequest_ResourceArn *smithy.Schema
-
-var UpdateLicenseSpecificationsForResourceRequest_AddLicenseSpecifications *smithy.Schema
-
-var UpdateLicenseSpecificationsForResourceRequest_RemoveLicenseSpecifications *smithy.Schema
-
-var UpdateLicenseSpecificationsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateLicenseSpecificationsForResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateServiceSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateServiceSettingsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateServiceSettingsRequest_S3BucketArn *smithy.Schema
-
-var UpdateServiceSettingsRequest_SnsTopicArn *smithy.Schema
-
-var UpdateServiceSettingsRequest_OrganizationConfiguration *smithy.Schema
-
-var UpdateServiceSettingsRequest_EnableCrossAccountsDiscovery *smithy.Schema
-
-var UpdateServiceSettingsRequest_EnabledDiscoverySourceRegions *smithy.Schema
-
-var UpdateServiceSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.licensemanager",
-	Name:      "UpdateServiceSettingsResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _Message)
-
-	ActivationOverrideBehavior_DISTRIBUTED_GRANTS_ONLY = ActivationOverrideBehavior.AddMember("DISTRIBUTED_GRANTS_ONLY", smithyprelude.Unit)
-
-	ActivationOverrideBehavior_ALL_GRANTS_PERMITTED_BY_ISSUER = ActivationOverrideBehavior.AddMember("ALL_GRANTS_PERMITTED_BY_ISSUER", smithyprelude.Unit)
-
-	AllowedOperation_CREATE_GRANT = AllowedOperation.AddMember("CREATE_GRANT", smithyprelude.Unit)
-
-	AllowedOperation_CHECKOUT_LICENSE = AllowedOperation.AddMember("CHECKOUT_LICENSE", smithyprelude.Unit)
-
-	AllowedOperation_CHECKOUT_BORROW_LICENSE = AllowedOperation.AddMember("CHECKOUT_BORROW_LICENSE", smithyprelude.Unit)
-
-	AllowedOperation_CHECK_IN_LICENSE = AllowedOperation.AddMember("CHECK_IN_LICENSE", smithyprelude.Unit)
-
-	AllowedOperation_EXTEND_CONSUMPTION_LICENSE = AllowedOperation.AddMember("EXTEND_CONSUMPTION_LICENSE", smithyprelude.Unit)
-
-	AllowedOperation_LIST_PURCHASED_LICENSES = AllowedOperation.AddMember("LIST_PURCHASED_LICENSES", smithyprelude.Unit)
-
-	AllowedOperation_CREATE_TOKEN = AllowedOperation.AddMember("CREATE_TOKEN", smithyprelude.Unit)
-
-	_AllowedOperationList_member = _AllowedOperationList.AddMember("member", AllowedOperation)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	MatchingRuleStatement_KeyToMatch = MatchingRuleStatement.AddMember("KeyToMatch", _String)
-
-	MatchingRuleStatement_Constraint = MatchingRuleStatement.AddMember("Constraint", _String)
-
-	MatchingRuleStatement_ValueToMatch = MatchingRuleStatement.AddMember("ValueToMatch", _StringList)
-
-	_MatchingRuleStatementList_member = _MatchingRuleStatementList.AddMember("member", MatchingRuleStatement)
-
-	ScriptRuleStatement_KeyToMatch = ScriptRuleStatement.AddMember("KeyToMatch", _String)
-
-	ScriptRuleStatement_Script = ScriptRuleStatement.AddMember("Script", _String)
-
-	_ScriptRuleStatementList_member = _ScriptRuleStatementList.AddMember("member", ScriptRuleStatement)
-
-	AndRuleStatement_MatchingRuleStatements = AndRuleStatement.AddMember("MatchingRuleStatements", _MatchingRuleStatementList)
-
-	AndRuleStatement_ScriptRuleStatements = AndRuleStatement.AddMember("ScriptRuleStatements", _ScriptRuleStatementList)
-
-	_ArnList_member = _ArnList.AddMember("member", _Arn)
-
-	Asset_AssetArn = Asset.AddMember("AssetArn", _String)
-
-	Asset_LatestAssetDiscoveryTime = Asset.AddMember("LatestAssetDiscoveryTime", _DateTime)
-
-	_AssetList_member = _AssetList.AddMember("member", Asset)
-
-	AuthorizationException_Message = AuthorizationException.AddMember("Message", _Message)
-
-	AutomatedDiscoveryInformation_LastRunTime = AutomatedDiscoveryInformation.AddMember("LastRunTime", _DateTime)
-
-	BorrowConfiguration_AllowEarlyCheckIn = BorrowConfiguration.AddMember("AllowEarlyCheckIn", _BoxBoolean)
-
-	BorrowConfiguration_MaxTimeToLiveInMinutes = BorrowConfiguration.AddMember("MaxTimeToLiveInMinutes", _BoxInteger)
-
-	CheckoutType_PROVISIONAL = CheckoutType.AddMember("PROVISIONAL", smithyprelude.Unit)
-
-	CheckoutType_PERPETUAL = CheckoutType.AddMember("PERPETUAL", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Message)
-
-	ResourceType_EC2_INSTANCE = ResourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
-
-	ResourceType_EC2_HOST = ResourceType.AddMember("EC2_HOST", smithyprelude.Unit)
-
-	ResourceType_EC2_AMI = ResourceType.AddMember("EC2_AMI", smithyprelude.Unit)
-
-	ResourceType_RDS = ResourceType.AddMember("RDS", smithyprelude.Unit)
-
-	ResourceType_SYSTEMS_MANAGER_MANAGED_INSTANCE = ResourceType.AddMember("SYSTEMS_MANAGER_MANAGED_INSTANCE", smithyprelude.Unit)
-
-	ConsumedLicenseSummary_ResourceType = ConsumedLicenseSummary.AddMember("ResourceType", ResourceType)
-
-	ConsumedLicenseSummary_ConsumedLicenses = ConsumedLicenseSummary.AddMember("ConsumedLicenses", _BoxLong)
-
-	_ConsumedLicenseSummaryList_member = _ConsumedLicenseSummaryList.AddMember("member", ConsumedLicenseSummary)
-
-	RenewType_NONE = RenewType.AddMember("NONE", smithyprelude.Unit)
-
-	RenewType_WEEKLY = RenewType.AddMember("WEEKLY", smithyprelude.Unit)
-
-	RenewType_MONTHLY = RenewType.AddMember("MONTHLY", smithyprelude.Unit)
-
-	ProvisionalConfiguration_MaxTimeToLiveInMinutes = ProvisionalConfiguration.AddMember("MaxTimeToLiveInMinutes", _BoxInteger)
-
-	ConsumptionConfiguration_RenewType = ConsumptionConfiguration.AddMember("RenewType", RenewType)
-
-	ConsumptionConfiguration_ProvisionalConfiguration = ConsumptionConfiguration.AddMember("ProvisionalConfiguration", ProvisionalConfiguration)
-
-	ConsumptionConfiguration_BorrowConfiguration = ConsumptionConfiguration.AddMember("BorrowConfiguration", BorrowConfiguration)
-
-	CrossAccountDiscoveryServiceStatus_Message = CrossAccountDiscoveryServiceStatus.AddMember("Message", _String)
-
-	RegionStatus_Status = RegionStatus.AddMember("Status", _String)
-
-	_RegionStatusMap_key = _RegionStatusMap.AddMember("key", _String)
-
-	_RegionStatusMap_value = _RegionStatusMap.AddMember("value", RegionStatus)
-
-	CrossRegionDiscoveryStatus_Message = CrossRegionDiscoveryStatus.AddMember("Message", _RegionStatusMap)
-
-	DatetimeRange_Begin = DatetimeRange.AddMember("Begin", _ISO8601DateTime)
-
-	DatetimeRange_End = DatetimeRange.AddMember("End", _ISO8601DateTime)
-
-	DigitalSignatureMethod_JWT_PS384 = DigitalSignatureMethod.AddMember("JWT_PS384", smithyprelude.Unit)
-
-	EntitlementUnit_COUNT = EntitlementUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	EntitlementUnit_NONE = EntitlementUnit.AddMember("NONE", smithyprelude.Unit)
-
-	EntitlementUnit_SECONDS = EntitlementUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	EntitlementUnit_MICROSECONDS = EntitlementUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	EntitlementUnit_MILLISECONDS = EntitlementUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	EntitlementUnit_BYTES = EntitlementUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	EntitlementUnit_KILOBYTES = EntitlementUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	EntitlementUnit_MEGABYTES = EntitlementUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	EntitlementUnit_GIGABYTES = EntitlementUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	EntitlementUnit_TERABYTES = EntitlementUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	EntitlementUnit_BITS = EntitlementUnit.AddMember("BITS", smithyprelude.Unit)
-
-	EntitlementUnit_KILOBITS = EntitlementUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	EntitlementUnit_MEGABITS = EntitlementUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	EntitlementUnit_GIGABITS = EntitlementUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	EntitlementUnit_TERABITS = EntitlementUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	EntitlementUnit_PERCENT = EntitlementUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	EntitlementUnit_BYTES_PER_SECOND = EntitlementUnit.AddMember("BYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_KILOBYTES_PER_SECOND = EntitlementUnit.AddMember("KILOBYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_MEGABYTES_PER_SECOND = EntitlementUnit.AddMember("MEGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_GIGABYTES_PER_SECOND = EntitlementUnit.AddMember("GIGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_TERABYTES_PER_SECOND = EntitlementUnit.AddMember("TERABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_BITS_PER_SECOND = EntitlementUnit.AddMember("BITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_KILOBITS_PER_SECOND = EntitlementUnit.AddMember("KILOBITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_MEGABITS_PER_SECOND = EntitlementUnit.AddMember("MEGABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_GIGABITS_PER_SECOND = EntitlementUnit.AddMember("GIGABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_TERABITS_PER_SECOND = EntitlementUnit.AddMember("TERABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementUnit_COUNT_PER_SECOND = EntitlementUnit.AddMember("COUNT_PER_SECOND", smithyprelude.Unit)
-
-	Entitlement_Name = Entitlement.AddMember("Name", _String)
-
-	Entitlement_Value = Entitlement.AddMember("Value", _String)
-
-	Entitlement_MaxCount = Entitlement.AddMember("MaxCount", _Long)
-
-	Entitlement_Overage = Entitlement.AddMember("Overage", _BoxBoolean)
-
-	Entitlement_Unit = Entitlement.AddMember("Unit", EntitlementUnit)
-
-	Entitlement_AllowCheckIn = Entitlement.AddMember("AllowCheckIn", _BoxBoolean)
-
-	EntitlementDataUnit_COUNT = EntitlementDataUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	EntitlementDataUnit_NONE = EntitlementDataUnit.AddMember("NONE", smithyprelude.Unit)
-
-	EntitlementDataUnit_SECONDS = EntitlementDataUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	EntitlementDataUnit_MICROSECONDS = EntitlementDataUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	EntitlementDataUnit_MILLISECONDS = EntitlementDataUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	EntitlementDataUnit_BYTES = EntitlementDataUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	EntitlementDataUnit_KILOBYTES = EntitlementDataUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	EntitlementDataUnit_MEGABYTES = EntitlementDataUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	EntitlementDataUnit_GIGABYTES = EntitlementDataUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	EntitlementDataUnit_TERABYTES = EntitlementDataUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	EntitlementDataUnit_BITS = EntitlementDataUnit.AddMember("BITS", smithyprelude.Unit)
-
-	EntitlementDataUnit_KILOBITS = EntitlementDataUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	EntitlementDataUnit_MEGABITS = EntitlementDataUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	EntitlementDataUnit_GIGABITS = EntitlementDataUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	EntitlementDataUnit_TERABITS = EntitlementDataUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	EntitlementDataUnit_PERCENT = EntitlementDataUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	EntitlementDataUnit_BYTES_PER_SECOND = EntitlementDataUnit.AddMember("BYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_KILOBYTES_PER_SECOND = EntitlementDataUnit.AddMember("KILOBYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_MEGABYTES_PER_SECOND = EntitlementDataUnit.AddMember("MEGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_GIGABYTES_PER_SECOND = EntitlementDataUnit.AddMember("GIGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_TERABYTES_PER_SECOND = EntitlementDataUnit.AddMember("TERABYTES_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_BITS_PER_SECOND = EntitlementDataUnit.AddMember("BITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_KILOBITS_PER_SECOND = EntitlementDataUnit.AddMember("KILOBITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_MEGABITS_PER_SECOND = EntitlementDataUnit.AddMember("MEGABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_GIGABITS_PER_SECOND = EntitlementDataUnit.AddMember("GIGABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_TERABITS_PER_SECOND = EntitlementDataUnit.AddMember("TERABITS_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementDataUnit_COUNT_PER_SECOND = EntitlementDataUnit.AddMember("COUNT_PER_SECOND", smithyprelude.Unit)
-
-	EntitlementData_Name = EntitlementData.AddMember("Name", _String)
-
-	EntitlementData_Value = EntitlementData.AddMember("Value", _String)
-
-	EntitlementData_Unit = EntitlementData.AddMember("Unit", EntitlementDataUnit)
-
-	_EntitlementDataList_member = _EntitlementDataList.AddMember("member", EntitlementData)
-
-	_EntitlementList_member = _EntitlementList.AddMember("member", Entitlement)
-
-	EntitlementNotAllowedException_Message = EntitlementNotAllowedException.AddMember("Message", _Message)
-
-	EntitlementUsage_Name = EntitlementUsage.AddMember("Name", _String)
-
-	EntitlementUsage_ConsumedValue = EntitlementUsage.AddMember("ConsumedValue", _String)
-
-	EntitlementUsage_MaxCount = EntitlementUsage.AddMember("MaxCount", _String)
-
-	EntitlementUsage_Unit = EntitlementUsage.AddMember("Unit", EntitlementDataUnit)
-
-	_EntitlementUsageList_member = _EntitlementUsageList.AddMember("member", EntitlementUsage)
-
-	FailedDependencyException_Message = FailedDependencyException.AddMember("Message", _Message)
-
-	FailedDependencyException_ErrorCode = FailedDependencyException.AddMember("ErrorCode", _String)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue, &smithytraits.XMLName{Name: "item"})
-
-	Filter_Name = Filter.AddMember("Name", _FilterName)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValues)
-
-	FilterLimitExceededException_Message = FilterLimitExceededException.AddMember("Message", _Message)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	_Filters_member = _Filters.AddMember("member", Filter, &smithytraits.XMLName{Name: "item"})
-
-	GrantStatus_PENDING_WORKFLOW = GrantStatus.AddMember("PENDING_WORKFLOW", smithyprelude.Unit)
-
-	GrantStatus_PENDING_ACCEPT = GrantStatus.AddMember("PENDING_ACCEPT", smithyprelude.Unit)
-
-	GrantStatus_REJECTED = GrantStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	GrantStatus_ACTIVE = GrantStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	GrantStatus_FAILED_WORKFLOW = GrantStatus.AddMember("FAILED_WORKFLOW", smithyprelude.Unit)
-
-	GrantStatus_DELETED = GrantStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	GrantStatus_PENDING_DELETE = GrantStatus.AddMember("PENDING_DELETE", smithyprelude.Unit)
-
-	GrantStatus_DISABLED = GrantStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	GrantStatus_WORKFLOW_COMPLETED = GrantStatus.AddMember("WORKFLOW_COMPLETED", smithyprelude.Unit)
-
-	Options_ActivationOverrideBehavior = Options.AddMember("ActivationOverrideBehavior", ActivationOverrideBehavior)
-
-	Grant_GrantArn = Grant.AddMember("GrantArn", _Arn)
-
-	Grant_GrantName = Grant.AddMember("GrantName", _String)
-
-	Grant_ParentArn = Grant.AddMember("ParentArn", _Arn)
-
-	Grant_LicenseArn = Grant.AddMember("LicenseArn", _Arn)
-
-	Grant_GranteePrincipalArn = Grant.AddMember("GranteePrincipalArn", _Arn)
-
-	Grant_HomeRegion = Grant.AddMember("HomeRegion", _String)
-
-	Grant_GrantStatus = Grant.AddMember("GrantStatus", GrantStatus)
-
-	Grant_StatusReason = Grant.AddMember("StatusReason", _StatusReasonMessage)
-
-	Grant_Version = Grant.AddMember("Version", _String)
-
-	Grant_GrantedOperations = Grant.AddMember("GrantedOperations", _AllowedOperationList)
-
-	Grant_Options = Grant.AddMember("Options", Options)
-
-	IssuerDetails_Name = IssuerDetails.AddMember("Name", _String)
-
-	IssuerDetails_SignKey = IssuerDetails.AddMember("SignKey", _String)
-
-	IssuerDetails_KeyFingerprint = IssuerDetails.AddMember("KeyFingerprint", _String)
-
-	LicenseStatus_AVAILABLE = LicenseStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	LicenseStatus_PENDING_AVAILABLE = LicenseStatus.AddMember("PENDING_AVAILABLE", smithyprelude.Unit)
-
-	LicenseStatus_DEACTIVATED = LicenseStatus.AddMember("DEACTIVATED", smithyprelude.Unit)
-
-	LicenseStatus_SUSPENDED = LicenseStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	LicenseStatus_EXPIRED = LicenseStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	LicenseStatus_PENDING_DELETE = LicenseStatus.AddMember("PENDING_DELETE", smithyprelude.Unit)
-
-	LicenseStatus_DELETED = LicenseStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	Metadata_Name = Metadata.AddMember("Name", _String)
-
-	Metadata_Value = Metadata.AddMember("Value", _String)
-
-	_MetadataList_member = _MetadataList.AddMember("member", Metadata)
-
-	ReceivedStatus_PENDING_WORKFLOW = ReceivedStatus.AddMember("PENDING_WORKFLOW", smithyprelude.Unit)
-
-	ReceivedStatus_PENDING_ACCEPT = ReceivedStatus.AddMember("PENDING_ACCEPT", smithyprelude.Unit)
-
-	ReceivedStatus_REJECTED = ReceivedStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	ReceivedStatus_ACTIVE = ReceivedStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ReceivedStatus_FAILED_WORKFLOW = ReceivedStatus.AddMember("FAILED_WORKFLOW", smithyprelude.Unit)
-
-	ReceivedStatus_DELETED = ReceivedStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	ReceivedStatus_DISABLED = ReceivedStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	ReceivedStatus_WORKFLOW_COMPLETED = ReceivedStatus.AddMember("WORKFLOW_COMPLETED", smithyprelude.Unit)
-
-	ReceivedMetadata_ReceivedStatus = ReceivedMetadata.AddMember("ReceivedStatus", ReceivedStatus)
-
-	ReceivedMetadata_ReceivedStatusReason = ReceivedMetadata.AddMember("ReceivedStatusReason", _StatusReasonMessage)
-
-	ReceivedMetadata_AllowedOperations = ReceivedMetadata.AddMember("AllowedOperations", _AllowedOperationList)
-
-	GrantedLicense_LicenseArn = GrantedLicense.AddMember("LicenseArn", _Arn)
-
-	GrantedLicense_LicenseName = GrantedLicense.AddMember("LicenseName", _String)
-
-	GrantedLicense_ProductName = GrantedLicense.AddMember("ProductName", _String)
-
-	GrantedLicense_ProductSKU = GrantedLicense.AddMember("ProductSKU", _String)
-
-	GrantedLicense_Issuer = GrantedLicense.AddMember("Issuer", IssuerDetails)
-
-	GrantedLicense_HomeRegion = GrantedLicense.AddMember("HomeRegion", _String)
-
-	GrantedLicense_Status = GrantedLicense.AddMember("Status", LicenseStatus)
-
-	GrantedLicense_Validity = GrantedLicense.AddMember("Validity", DatetimeRange)
-
-	GrantedLicense_Beneficiary = GrantedLicense.AddMember("Beneficiary", _String)
-
-	GrantedLicense_Entitlements = GrantedLicense.AddMember("Entitlements", _EntitlementList)
-
-	GrantedLicense_ConsumptionConfiguration = GrantedLicense.AddMember("ConsumptionConfiguration", ConsumptionConfiguration)
-
-	GrantedLicense_LicenseMetadata = GrantedLicense.AddMember("LicenseMetadata", _MetadataList)
-
-	GrantedLicense_CreateTime = GrantedLicense.AddMember("CreateTime", _ISO8601DateTime)
-
-	GrantedLicense_Version = GrantedLicense.AddMember("Version", _String)
-
-	GrantedLicense_ReceivedMetadata = GrantedLicense.AddMember("ReceivedMetadata", ReceivedMetadata)
-
-	_GrantedLicenseList_member = _GrantedLicenseList.AddMember("member", GrantedLicense)
-
-	_GrantList_member = _GrantList.AddMember("member", Grant)
-
-	OrRuleStatement_MatchingRuleStatements = OrRuleStatement.AddMember("MatchingRuleStatements", _MatchingRuleStatementList)
-
-	OrRuleStatement_ScriptRuleStatements = OrRuleStatement.AddMember("ScriptRuleStatements", _ScriptRuleStatementList)
-
-	InstanceRuleStatement_AndRuleStatement = InstanceRuleStatement.AddMember("AndRuleStatement", AndRuleStatement)
-
-	InstanceRuleStatement_OrRuleStatement = InstanceRuleStatement.AddMember("OrRuleStatement", OrRuleStatement)
-
-	InstanceRuleStatement_MatchingRuleStatement = InstanceRuleStatement.AddMember("MatchingRuleStatement", MatchingRuleStatement)
-
-	InstanceRuleStatement_ScriptRuleStatement = InstanceRuleStatement.AddMember("ScriptRuleStatement", ScriptRuleStatement)
-
-	InvalidParameterValueException_Message = InvalidParameterValueException.AddMember("Message", _Message)
-
-	InvalidResourceStateException_Message = InvalidResourceStateException.AddMember("Message", _Message)
-
-	InventoryFilterCondition_EQUALS = InventoryFilterCondition.AddMember("EQUALS", smithyprelude.Unit)
-
-	InventoryFilterCondition_NOT_EQUALS = InventoryFilterCondition.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	InventoryFilterCondition_BEGINS_WITH = InventoryFilterCondition.AddMember("BEGINS_WITH", smithyprelude.Unit)
-
-	InventoryFilterCondition_CONTAINS = InventoryFilterCondition.AddMember("CONTAINS", smithyprelude.Unit)
-
-	InventoryFilter_Name = InventoryFilter.AddMember("Name", _String)
-
-	InventoryFilter_Condition = InventoryFilter.AddMember("Condition", InventoryFilterCondition)
-
-	InventoryFilter_Value = InventoryFilter.AddMember("Value", _String)
-
-	_InventoryFilterList_member = _InventoryFilterList.AddMember("member", InventoryFilter)
-
-	Issuer_Name = Issuer.AddMember("Name", _String)
-
-	Issuer_SignKey = Issuer.AddMember("SignKey", _String)
-
-	License_LicenseArn = License.AddMember("LicenseArn", _Arn)
-
-	License_LicenseName = License.AddMember("LicenseName", _String)
-
-	License_ProductName = License.AddMember("ProductName", _String)
-
-	License_ProductSKU = License.AddMember("ProductSKU", _String)
-
-	License_Issuer = License.AddMember("Issuer", IssuerDetails)
-
-	License_HomeRegion = License.AddMember("HomeRegion", _String)
-
-	License_Status = License.AddMember("Status", LicenseStatus)
-
-	License_Validity = License.AddMember("Validity", DatetimeRange)
-
-	License_Beneficiary = License.AddMember("Beneficiary", _String)
-
-	License_Entitlements = License.AddMember("Entitlements", _EntitlementList)
-
-	License_ConsumptionConfiguration = License.AddMember("ConsumptionConfiguration", ConsumptionConfiguration)
-
-	License_LicenseMetadata = License.AddMember("LicenseMetadata", _MetadataList)
-
-	License_CreateTime = License.AddMember("CreateTime", _ISO8601DateTime)
-
-	License_Version = License.AddMember("Version", _String)
-
-	LicenseAssetGroupConfiguration_UsageDimension = LicenseAssetGroupConfiguration.AddMember("UsageDimension", _String)
-
-	_LicenseAssetGroupConfigurationList_member = _LicenseAssetGroupConfigurationList.AddMember("member", LicenseAssetGroupConfiguration)
-
-	_LicenseAssetRulesetArnList_member = _LicenseAssetRulesetArnList.AddMember("member", _Arn)
-
-	LicenseAssetGroupProperty_Key = LicenseAssetGroupProperty.AddMember("Key", _String)
-
-	LicenseAssetGroupProperty_Value = LicenseAssetGroupProperty.AddMember("Value", _String)
-
-	_LicenseAssetGroupPropertyList_member = _LicenseAssetGroupPropertyList.AddMember("member", LicenseAssetGroupProperty)
-
-	LicenseAssetGroupStatus_ACTIVE = LicenseAssetGroupStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	LicenseAssetGroupStatus_DISABLED = LicenseAssetGroupStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	LicenseAssetGroupStatus_DELETED = LicenseAssetGroupStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	LicenseAssetGroup_Name = LicenseAssetGroup.AddMember("Name", _String)
-
-	LicenseAssetGroup_Description = LicenseAssetGroup.AddMember("Description", _String)
-
-	LicenseAssetGroup_LicenseAssetGroupConfigurations = LicenseAssetGroup.AddMember("LicenseAssetGroupConfigurations", _LicenseAssetGroupConfigurationList)
-
-	LicenseAssetGroup_AssociatedLicenseAssetRulesetARNs = LicenseAssetGroup.AddMember("AssociatedLicenseAssetRulesetARNs", _LicenseAssetRulesetArnList)
-
-	LicenseAssetGroup_Properties = LicenseAssetGroup.AddMember("Properties", _LicenseAssetGroupPropertyList)
-
-	LicenseAssetGroup_LicenseAssetGroupArn = LicenseAssetGroup.AddMember("LicenseAssetGroupArn", _Arn)
-
-	LicenseAssetGroup_Status = LicenseAssetGroup.AddMember("Status", LicenseAssetGroupStatus)
-
-	LicenseAssetGroup_StatusMessage = LicenseAssetGroup.AddMember("StatusMessage", _String)
-
-	LicenseAssetGroup_LatestUsageAnalysisTime = LicenseAssetGroup.AddMember("LatestUsageAnalysisTime", _DateTime)
-
-	LicenseAssetGroup_LatestResourceDiscoveryTime = LicenseAssetGroup.AddMember("LatestResourceDiscoveryTime", _DateTime)
-
-	_LicenseAssetGroupList_member = _LicenseAssetGroupList.AddMember("member", LicenseAssetGroup)
-
-	LicenseConfigurationRuleStatement_AndRuleStatement = LicenseConfigurationRuleStatement.AddMember("AndRuleStatement", AndRuleStatement)
-
-	LicenseConfigurationRuleStatement_OrRuleStatement = LicenseConfigurationRuleStatement.AddMember("OrRuleStatement", OrRuleStatement)
-
-	LicenseConfigurationRuleStatement_MatchingRuleStatement = LicenseConfigurationRuleStatement.AddMember("MatchingRuleStatement", MatchingRuleStatement)
-
-	LicenseRuleStatement_AndRuleStatement = LicenseRuleStatement.AddMember("AndRuleStatement", AndRuleStatement)
-
-	LicenseRuleStatement_OrRuleStatement = LicenseRuleStatement.AddMember("OrRuleStatement", OrRuleStatement)
-
-	LicenseRuleStatement_MatchingRuleStatement = LicenseRuleStatement.AddMember("MatchingRuleStatement", MatchingRuleStatement)
-
-	RuleStatement_LicenseConfigurationRuleStatement = RuleStatement.AddMember("LicenseConfigurationRuleStatement", LicenseConfigurationRuleStatement)
-
-	RuleStatement_LicenseRuleStatement = RuleStatement.AddMember("LicenseRuleStatement", LicenseRuleStatement)
-
-	RuleStatement_InstanceRuleStatement = RuleStatement.AddMember("InstanceRuleStatement", InstanceRuleStatement)
-
-	LicenseAssetRule_RuleStatement = LicenseAssetRule.AddMember("RuleStatement", RuleStatement)
-
-	_LicenseAssetRuleList_member = _LicenseAssetRuleList.AddMember("member", LicenseAssetRule)
-
-	LicenseAssetRuleset_Name = LicenseAssetRuleset.AddMember("Name", _String)
-
-	LicenseAssetRuleset_Description = LicenseAssetRuleset.AddMember("Description", _String)
-
-	LicenseAssetRuleset_Rules = LicenseAssetRuleset.AddMember("Rules", _LicenseAssetRuleList)
-
-	LicenseAssetRuleset_LicenseAssetRulesetArn = LicenseAssetRuleset.AddMember("LicenseAssetRulesetArn", _Arn)
-
-	_LicenseAssetRulesetList_member = _LicenseAssetRulesetList.AddMember("member", LicenseAssetRuleset)
-
-	LicenseCountingType_VCPU = LicenseCountingType.AddMember("VCPU", smithyprelude.Unit)
-
-	LicenseCountingType_INSTANCE = LicenseCountingType.AddMember("INSTANCE", smithyprelude.Unit)
-
-	LicenseCountingType_CORE = LicenseCountingType.AddMember("CORE", smithyprelude.Unit)
-
-	LicenseCountingType_SOCKET = LicenseCountingType.AddMember("SOCKET", smithyprelude.Unit)
-
-	ManagedResourceSummary_ResourceType = ManagedResourceSummary.AddMember("ResourceType", ResourceType)
-
-	ManagedResourceSummary_AssociationCount = ManagedResourceSummary.AddMember("AssociationCount", _BoxLong)
-
-	_ManagedResourceSummaryList_member = _ManagedResourceSummaryList.AddMember("member", ManagedResourceSummary)
-
-	ProductInformationFilter_ProductInformationFilterName = ProductInformationFilter.AddMember("ProductInformationFilterName", _String)
-
-	ProductInformationFilter_ProductInformationFilterValue = ProductInformationFilter.AddMember("ProductInformationFilterValue", _StringList)
-
-	ProductInformationFilter_ProductInformationFilterComparator = ProductInformationFilter.AddMember("ProductInformationFilterComparator", _String)
-
-	_ProductInformationFilterList_member = _ProductInformationFilterList.AddMember("member", ProductInformationFilter)
-
-	ProductInformation_ResourceType = ProductInformation.AddMember("ResourceType", _String)
-
-	ProductInformation_ProductInformationFilterList = ProductInformation.AddMember("ProductInformationFilterList", _ProductInformationFilterList)
-
-	_ProductInformationList_member = _ProductInformationList.AddMember("member", ProductInformation)
-
-	LicenseConfiguration_LicenseConfigurationId = LicenseConfiguration.AddMember("LicenseConfigurationId", _String)
-
-	LicenseConfiguration_LicenseConfigurationArn = LicenseConfiguration.AddMember("LicenseConfigurationArn", _String)
-
-	LicenseConfiguration_Name = LicenseConfiguration.AddMember("Name", _String)
-
-	LicenseConfiguration_Description = LicenseConfiguration.AddMember("Description", _String)
-
-	LicenseConfiguration_LicenseCountingType = LicenseConfiguration.AddMember("LicenseCountingType", LicenseCountingType)
-
-	LicenseConfiguration_LicenseRules = LicenseConfiguration.AddMember("LicenseRules", _StringList)
-
-	LicenseConfiguration_LicenseCount = LicenseConfiguration.AddMember("LicenseCount", _BoxLong)
-
-	LicenseConfiguration_LicenseCountHardLimit = LicenseConfiguration.AddMember("LicenseCountHardLimit", _BoxBoolean)
-
-	LicenseConfiguration_DisassociateWhenNotFound = LicenseConfiguration.AddMember("DisassociateWhenNotFound", _BoxBoolean)
-
-	LicenseConfiguration_ConsumedLicenses = LicenseConfiguration.AddMember("ConsumedLicenses", _BoxLong)
-
-	LicenseConfiguration_Status = LicenseConfiguration.AddMember("Status", _String)
-
-	LicenseConfiguration_OwnerAccountId = LicenseConfiguration.AddMember("OwnerAccountId", _String)
-
-	LicenseConfiguration_ConsumedLicenseSummaryList = LicenseConfiguration.AddMember("ConsumedLicenseSummaryList", _ConsumedLicenseSummaryList)
-
-	LicenseConfiguration_ManagedResourceSummaryList = LicenseConfiguration.AddMember("ManagedResourceSummaryList", _ManagedResourceSummaryList)
-
-	LicenseConfiguration_ProductInformationList = LicenseConfiguration.AddMember("ProductInformationList", _ProductInformationList)
-
-	LicenseConfiguration_AutomatedDiscoveryInformation = LicenseConfiguration.AddMember("AutomatedDiscoveryInformation", AutomatedDiscoveryInformation)
-
-	LicenseConfiguration_LicenseExpiry = LicenseConfiguration.AddMember("LicenseExpiry", _BoxLong)
-
-	LicenseConfigurationAssociation_ResourceArn = LicenseConfigurationAssociation.AddMember("ResourceArn", _String)
-
-	LicenseConfigurationAssociation_ResourceType = LicenseConfigurationAssociation.AddMember("ResourceType", ResourceType)
-
-	LicenseConfigurationAssociation_ResourceOwnerId = LicenseConfigurationAssociation.AddMember("ResourceOwnerId", _String)
-
-	LicenseConfigurationAssociation_AssociationTime = LicenseConfigurationAssociation.AddMember("AssociationTime", _DateTime)
-
-	LicenseConfigurationAssociation_AmiAssociationScope = LicenseConfigurationAssociation.AddMember("AmiAssociationScope", _String)
-
-	_LicenseConfigurationAssociations_member = _LicenseConfigurationAssociations.AddMember("member", LicenseConfigurationAssociation)
-
-	_LicenseConfigurations_member = _LicenseConfigurations.AddMember("member", LicenseConfiguration)
-
-	LicenseConfigurationStatus_AVAILABLE = LicenseConfigurationStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	LicenseConfigurationStatus_DISABLED = LicenseConfigurationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	LicenseConfigurationUsage_ResourceArn = LicenseConfigurationUsage.AddMember("ResourceArn", _String)
-
-	LicenseConfigurationUsage_ResourceType = LicenseConfigurationUsage.AddMember("ResourceType", ResourceType)
-
-	LicenseConfigurationUsage_ResourceStatus = LicenseConfigurationUsage.AddMember("ResourceStatus", _String)
-
-	LicenseConfigurationUsage_ResourceOwnerId = LicenseConfigurationUsage.AddMember("ResourceOwnerId", _String)
-
-	LicenseConfigurationUsage_AssociationTime = LicenseConfigurationUsage.AddMember("AssociationTime", _DateTime)
-
-	LicenseConfigurationUsage_ConsumedLicenses = LicenseConfigurationUsage.AddMember("ConsumedLicenses", _BoxLong)
-
-	_LicenseConfigurationUsageList_member = _LicenseConfigurationUsageList.AddMember("member", LicenseConfigurationUsage)
-
-	ProductCodeType_MARKETPLACE = ProductCodeType.AddMember("MARKETPLACE", smithyprelude.Unit)
-
-	ProductCodeListItem_ProductCodeId = ProductCodeListItem.AddMember("ProductCodeId", _ProductCodeId)
-
-	ProductCodeListItem_ProductCodeType = ProductCodeListItem.AddMember("ProductCodeType", ProductCodeType)
-
-	_ProductCodeList_member = _ProductCodeList.AddMember("member", ProductCodeListItem)
-
-	LicenseConversionContext_UsageOperation = LicenseConversionContext.AddMember("UsageOperation", _UsageOperation)
-
-	LicenseConversionContext_ProductCodes = LicenseConversionContext.AddMember("ProductCodes", _ProductCodeList)
-
-	LicenseConversionTaskStatus_IN_PROGRESS = LicenseConversionTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	LicenseConversionTaskStatus_SUCCEEDED = LicenseConversionTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	LicenseConversionTaskStatus_FAILED = LicenseConversionTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LicenseConversionTask_LicenseConversionTaskId = LicenseConversionTask.AddMember("LicenseConversionTaskId", _LicenseConversionTaskId)
-
-	LicenseConversionTask_ResourceArn = LicenseConversionTask.AddMember("ResourceArn", _String)
-
-	LicenseConversionTask_SourceLicenseContext = LicenseConversionTask.AddMember("SourceLicenseContext", LicenseConversionContext)
-
-	LicenseConversionTask_DestinationLicenseContext = LicenseConversionTask.AddMember("DestinationLicenseContext", LicenseConversionContext)
-
-	LicenseConversionTask_Status = LicenseConversionTask.AddMember("Status", LicenseConversionTaskStatus)
-
-	LicenseConversionTask_StatusMessage = LicenseConversionTask.AddMember("StatusMessage", _String)
-
-	LicenseConversionTask_StartTime = LicenseConversionTask.AddMember("StartTime", _DateTime)
-
-	LicenseConversionTask_LicenseConversionTime = LicenseConversionTask.AddMember("LicenseConversionTime", _DateTime)
-
-	LicenseConversionTask_EndTime = LicenseConversionTask.AddMember("EndTime", _DateTime)
-
-	_LicenseConversionTasks_member = _LicenseConversionTasks.AddMember("member", LicenseConversionTask)
-
-	LicenseDeletionStatus_PENDING_DELETE = LicenseDeletionStatus.AddMember("PENDING_DELETE", smithyprelude.Unit)
-
-	LicenseDeletionStatus_DELETED = LicenseDeletionStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	_LicenseList_member = _LicenseList.AddMember("member", License)
-
-	LicenseOperationFailure_ResourceArn = LicenseOperationFailure.AddMember("ResourceArn", _String)
-
-	LicenseOperationFailure_ResourceType = LicenseOperationFailure.AddMember("ResourceType", ResourceType)
-
-	LicenseOperationFailure_ErrorMessage = LicenseOperationFailure.AddMember("ErrorMessage", _String)
-
-	LicenseOperationFailure_FailureTime = LicenseOperationFailure.AddMember("FailureTime", _DateTime)
-
-	LicenseOperationFailure_OperationName = LicenseOperationFailure.AddMember("OperationName", _String)
-
-	LicenseOperationFailure_ResourceOwnerId = LicenseOperationFailure.AddMember("ResourceOwnerId", _String)
-
-	LicenseOperationFailure_OperationRequestedBy = LicenseOperationFailure.AddMember("OperationRequestedBy", _String)
-
-	LicenseOperationFailure_MetadataList = LicenseOperationFailure.AddMember("MetadataList", _MetadataList)
-
-	_LicenseOperationFailureList_member = _LicenseOperationFailureList.AddMember("member", LicenseOperationFailure)
-
-	LicenseSpecification_LicenseConfigurationArn = LicenseSpecification.AddMember("LicenseConfigurationArn", _String)
-
-	LicenseSpecification_AmiAssociationScope = LicenseSpecification.AddMember("AmiAssociationScope", _String)
-
-	_LicenseSpecifications_member = _LicenseSpecifications.AddMember("member", LicenseSpecification)
-
-	LicenseUsage_EntitlementUsages = LicenseUsage.AddMember("EntitlementUsages", _EntitlementUsageList)
-
-	LicenseUsageException_Message = LicenseUsageException.AddMember("Message", _Message)
-
-	_MaxSize3StringList_member = _MaxSize3StringList.AddMember("member", _String)
-
-	NoEntitlementsAllowedException_Message = NoEntitlementsAllowedException.AddMember("Message", _Message)
-
-	OrganizationConfiguration_EnableIntegration = OrganizationConfiguration.AddMember("EnableIntegration", _Boolean)
-
-	_PrincipalArnList_member = _PrincipalArnList.AddMember("member", _Arn)
-
-	RateLimitExceededException_Message = RateLimitExceededException.AddMember("Message", _Message)
-
-	RedirectException_Location = RedirectException.AddMember("Location", _Location, &smithytraits.HTTPHeader{Name: "Location"})
-
-	RedirectException_Message = RedirectException.AddMember("Message", _Message)
-
-	ReportContext_licenseConfigurationArns = ReportContext.AddMember("licenseConfigurationArns", _ArnList)
-
-	ReportContext_licenseAssetGroupArns = ReportContext.AddMember("licenseAssetGroupArns", _ArnList)
-
-	ReportContext_reportStartDate = ReportContext.AddMember("reportStartDate", _DateTime)
-
-	ReportContext_reportEndDate = ReportContext.AddMember("reportEndDate", _DateTime)
-
-	ReportFrequencyType_DAY = ReportFrequencyType.AddMember("DAY", smithyprelude.Unit)
-
-	ReportFrequencyType_WEEK = ReportFrequencyType.AddMember("WEEK", smithyprelude.Unit)
-
-	ReportFrequencyType_MONTH = ReportFrequencyType.AddMember("MONTH", smithyprelude.Unit)
-
-	ReportFrequencyType_ONE_TIME = ReportFrequencyType.AddMember("ONE_TIME", smithyprelude.Unit)
-
-	ReportFrequency_value = ReportFrequency.AddMember("value", _Integer)
-
-	ReportFrequency_period = ReportFrequency.AddMember("period", ReportFrequencyType)
-
-	ReportType_LICENSE_CONFIGURATION_SUMMARY_REPORT = ReportType.AddMember("LICENSE_CONFIGURATION_SUMMARY_REPORT", smithyprelude.Unit)
-
-	ReportType_LICENSE_CONFIGURATION_USAGE_REPORT = ReportType.AddMember("LICENSE_CONFIGURATION_USAGE_REPORT", smithyprelude.Unit)
-
-	ReportType_LICENSE_ASSET_GROUP_USAGE_REPORT = ReportType.AddMember("LICENSE_ASSET_GROUP_USAGE_REPORT", smithyprelude.Unit)
-
-	_ReportTypeList_member = _ReportTypeList.AddMember("member", ReportType)
-
-	S3Location_bucket = S3Location.AddMember("bucket", _String)
-
-	S3Location_keyPrefix = S3Location.AddMember("keyPrefix", _String)
-
-	Tag_Key = Tag.AddMember("Key", _String)
-
-	Tag_Value = Tag.AddMember("Value", _String)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ReportGenerator_ReportGeneratorName = ReportGenerator.AddMember("ReportGeneratorName", _String)
-
-	ReportGenerator_ReportType = ReportGenerator.AddMember("ReportType", _ReportTypeList)
-
-	ReportGenerator_ReportContext = ReportGenerator.AddMember("ReportContext", ReportContext)
-
-	ReportGenerator_ReportFrequency = ReportGenerator.AddMember("ReportFrequency", ReportFrequency)
-
-	ReportGenerator_LicenseManagerReportGeneratorArn = ReportGenerator.AddMember("LicenseManagerReportGeneratorArn", _String)
-
-	ReportGenerator_LastRunStatus = ReportGenerator.AddMember("LastRunStatus", _String)
-
-	ReportGenerator_LastRunFailureReason = ReportGenerator.AddMember("LastRunFailureReason", _String)
-
-	ReportGenerator_LastReportGenerationTime = ReportGenerator.AddMember("LastReportGenerationTime", _String)
-
-	ReportGenerator_ReportCreatorAccount = ReportGenerator.AddMember("ReportCreatorAccount", _String)
-
-	ReportGenerator_Description = ReportGenerator.AddMember("Description", _String)
-
-	ReportGenerator_S3Location = ReportGenerator.AddMember("S3Location", S3Location)
-
-	ReportGenerator_CreateTime = ReportGenerator.AddMember("CreateTime", _String)
-
-	ReportGenerator_Tags = ReportGenerator.AddMember("Tags", _TagList)
-
-	_ReportGeneratorList_member = _ReportGeneratorList.AddMember("member", ReportGenerator)
-
-	ResourceInventory_ResourceId = ResourceInventory.AddMember("ResourceId", _String)
-
-	ResourceInventory_ResourceType = ResourceInventory.AddMember("ResourceType", ResourceType)
-
-	ResourceInventory_ResourceArn = ResourceInventory.AddMember("ResourceArn", _String)
-
-	ResourceInventory_Platform = ResourceInventory.AddMember("Platform", _String)
-
-	ResourceInventory_PlatformVersion = ResourceInventory.AddMember("PlatformVersion", _String)
-
-	ResourceInventory_ResourceOwningAccountId = ResourceInventory.AddMember("ResourceOwningAccountId", _String)
-
-	ResourceInventory_MarketplaceProductCodes = ResourceInventory.AddMember("MarketplaceProductCodes", _StringList)
-
-	ResourceInventory_UsageOperation = ResourceInventory.AddMember("UsageOperation", _String)
-
-	ResourceInventory_AmiId = ResourceInventory.AddMember("AmiId", _String)
-
-	ResourceInventory_HostId = ResourceInventory.AddMember("HostId", _String)
-
-	ResourceInventory_Region = ResourceInventory.AddMember("Region", _String)
-
-	ResourceInventory_InstanceType = ResourceInventory.AddMember("InstanceType", _String)
-
-	_ResourceInventoryList_member = _ResourceInventoryList.AddMember("member", ResourceInventory)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _Message)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ServerInternalException_Message = ServerInternalException.AddMember("Message", _Message)
-
-	ServiceStatus_CrossAccountDiscovery = ServiceStatus.AddMember("CrossAccountDiscovery", CrossAccountDiscoveryServiceStatus)
-
-	ServiceStatus_CrossRegionDiscovery = ServiceStatus.AddMember("CrossRegionDiscovery", CrossRegionDiscoveryStatus)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _String)
-
-	TokenData_TokenId = TokenData.AddMember("TokenId", _String)
-
-	TokenData_TokenType = TokenData.AddMember("TokenType", _String)
-
-	TokenData_LicenseArn = TokenData.AddMember("LicenseArn", _String)
-
-	TokenData_ExpirationTime = TokenData.AddMember("ExpirationTime", _ISO8601DateTime)
-
-	TokenData_TokenProperties = TokenData.AddMember("TokenProperties", _MaxSize3StringList)
-
-	TokenData_RoleArns = TokenData.AddMember("RoleArns", _ArnList)
-
-	TokenData_Status = TokenData.AddMember("Status", _String)
-
-	_TokenList_member = _TokenList.AddMember("member", TokenData)
-
-	TokenType_REFRESH_TOKEN = TokenType.AddMember("REFRESH_TOKEN", smithyprelude.Unit)
-
-	UnsupportedDigitalSignatureMethodException_Message = UnsupportedDigitalSignatureMethodException.AddMember("Message", _Message)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _Message)
-
-	AcceptGrantRequest_GrantArn = AcceptGrantRequest.AddMember("GrantArn", _Arn)
-
-	AcceptGrantResponse_GrantArn = AcceptGrantResponse.AddMember("GrantArn", _Arn)
-
-	AcceptGrantResponse_Status = AcceptGrantResponse.AddMember("Status", GrantStatus)
-
-	AcceptGrantResponse_Version = AcceptGrantResponse.AddMember("Version", _String)
-
-	CheckInLicenseRequest_LicenseConsumptionToken = CheckInLicenseRequest.AddMember("LicenseConsumptionToken", _String)
-
-	CheckInLicenseRequest_Beneficiary = CheckInLicenseRequest.AddMember("Beneficiary", _String)
-
-	CheckoutBorrowLicenseRequest_LicenseArn = CheckoutBorrowLicenseRequest.AddMember("LicenseArn", _Arn)
-
-	CheckoutBorrowLicenseRequest_Entitlements = CheckoutBorrowLicenseRequest.AddMember("Entitlements", _EntitlementDataList)
-
-	CheckoutBorrowLicenseRequest_DigitalSignatureMethod = CheckoutBorrowLicenseRequest.AddMember("DigitalSignatureMethod", DigitalSignatureMethod)
-
-	CheckoutBorrowLicenseRequest_NodeId = CheckoutBorrowLicenseRequest.AddMember("NodeId", _String)
-
-	CheckoutBorrowLicenseRequest_CheckoutMetadata = CheckoutBorrowLicenseRequest.AddMember("CheckoutMetadata", _MetadataList)
-
-	CheckoutBorrowLicenseRequest_ClientToken = CheckoutBorrowLicenseRequest.AddMember("ClientToken", _ClientToken)
-
-	CheckoutBorrowLicenseResponse_LicenseArn = CheckoutBorrowLicenseResponse.AddMember("LicenseArn", _Arn)
-
-	CheckoutBorrowLicenseResponse_LicenseConsumptionToken = CheckoutBorrowLicenseResponse.AddMember("LicenseConsumptionToken", _String)
-
-	CheckoutBorrowLicenseResponse_EntitlementsAllowed = CheckoutBorrowLicenseResponse.AddMember("EntitlementsAllowed", _EntitlementDataList)
-
-	CheckoutBorrowLicenseResponse_NodeId = CheckoutBorrowLicenseResponse.AddMember("NodeId", _String)
-
-	CheckoutBorrowLicenseResponse_SignedToken = CheckoutBorrowLicenseResponse.AddMember("SignedToken", _SignedToken)
-
-	CheckoutBorrowLicenseResponse_IssuedAt = CheckoutBorrowLicenseResponse.AddMember("IssuedAt", _ISO8601DateTime)
-
-	CheckoutBorrowLicenseResponse_Expiration = CheckoutBorrowLicenseResponse.AddMember("Expiration", _ISO8601DateTime)
-
-	CheckoutBorrowLicenseResponse_CheckoutMetadata = CheckoutBorrowLicenseResponse.AddMember("CheckoutMetadata", _MetadataList)
-
-	CheckoutLicenseRequest_ProductSKU = CheckoutLicenseRequest.AddMember("ProductSKU", _String)
-
-	CheckoutLicenseRequest_CheckoutType = CheckoutLicenseRequest.AddMember("CheckoutType", CheckoutType)
-
-	CheckoutLicenseRequest_KeyFingerprint = CheckoutLicenseRequest.AddMember("KeyFingerprint", _String)
-
-	CheckoutLicenseRequest_Entitlements = CheckoutLicenseRequest.AddMember("Entitlements", _EntitlementDataList)
-
-	CheckoutLicenseRequest_ClientToken = CheckoutLicenseRequest.AddMember("ClientToken", _ClientToken)
-
-	CheckoutLicenseRequest_Beneficiary = CheckoutLicenseRequest.AddMember("Beneficiary", _String)
-
-	CheckoutLicenseRequest_NodeId = CheckoutLicenseRequest.AddMember("NodeId", _String)
-
-	CheckoutLicenseResponse_CheckoutType = CheckoutLicenseResponse.AddMember("CheckoutType", CheckoutType)
-
-	CheckoutLicenseResponse_LicenseConsumptionToken = CheckoutLicenseResponse.AddMember("LicenseConsumptionToken", _String)
-
-	CheckoutLicenseResponse_EntitlementsAllowed = CheckoutLicenseResponse.AddMember("EntitlementsAllowed", _EntitlementDataList)
-
-	CheckoutLicenseResponse_SignedToken = CheckoutLicenseResponse.AddMember("SignedToken", _SignedToken)
-
-	CheckoutLicenseResponse_NodeId = CheckoutLicenseResponse.AddMember("NodeId", _String)
-
-	CheckoutLicenseResponse_IssuedAt = CheckoutLicenseResponse.AddMember("IssuedAt", _ISO8601DateTime)
-
-	CheckoutLicenseResponse_Expiration = CheckoutLicenseResponse.AddMember("Expiration", _ISO8601DateTime)
-
-	CheckoutLicenseResponse_LicenseArn = CheckoutLicenseResponse.AddMember("LicenseArn", _String)
-
-	CreateGrantRequest_ClientToken = CreateGrantRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateGrantRequest_GrantName = CreateGrantRequest.AddMember("GrantName", _String)
-
-	CreateGrantRequest_LicenseArn = CreateGrantRequest.AddMember("LicenseArn", _Arn)
-
-	CreateGrantRequest_Principals = CreateGrantRequest.AddMember("Principals", _PrincipalArnList)
-
-	CreateGrantRequest_HomeRegion = CreateGrantRequest.AddMember("HomeRegion", _String)
-
-	CreateGrantRequest_AllowedOperations = CreateGrantRequest.AddMember("AllowedOperations", _AllowedOperationList)
-
-	CreateGrantRequest_Tags = CreateGrantRequest.AddMember("Tags", _TagList)
-
-	CreateGrantResponse_GrantArn = CreateGrantResponse.AddMember("GrantArn", _Arn)
-
-	CreateGrantResponse_Status = CreateGrantResponse.AddMember("Status", GrantStatus)
-
-	CreateGrantResponse_Version = CreateGrantResponse.AddMember("Version", _String)
-
-	CreateGrantVersionRequest_ClientToken = CreateGrantVersionRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateGrantVersionRequest_GrantArn = CreateGrantVersionRequest.AddMember("GrantArn", _Arn)
-
-	CreateGrantVersionRequest_GrantName = CreateGrantVersionRequest.AddMember("GrantName", _String)
-
-	CreateGrantVersionRequest_AllowedOperations = CreateGrantVersionRequest.AddMember("AllowedOperations", _AllowedOperationList)
-
-	CreateGrantVersionRequest_Status = CreateGrantVersionRequest.AddMember("Status", GrantStatus)
-
-	CreateGrantVersionRequest_StatusReason = CreateGrantVersionRequest.AddMember("StatusReason", _StatusReasonMessage)
-
-	CreateGrantVersionRequest_SourceVersion = CreateGrantVersionRequest.AddMember("SourceVersion", _String)
-
-	CreateGrantVersionRequest_Options = CreateGrantVersionRequest.AddMember("Options", Options)
-
-	CreateGrantVersionResponse_GrantArn = CreateGrantVersionResponse.AddMember("GrantArn", _Arn)
-
-	CreateGrantVersionResponse_Status = CreateGrantVersionResponse.AddMember("Status", GrantStatus)
-
-	CreateGrantVersionResponse_Version = CreateGrantVersionResponse.AddMember("Version", _String)
-
-	CreateLicenseAssetGroupRequest_Name = CreateLicenseAssetGroupRequest.AddMember("Name", _LicenseAssetResourceName)
-
-	CreateLicenseAssetGroupRequest_Description = CreateLicenseAssetGroupRequest.AddMember("Description", _LicenseAssetResourceDescription)
-
-	CreateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations = CreateLicenseAssetGroupRequest.AddMember("LicenseAssetGroupConfigurations", _LicenseAssetGroupConfigurationList)
-
-	CreateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs = CreateLicenseAssetGroupRequest.AddMember("AssociatedLicenseAssetRulesetARNs", _LicenseAssetRulesetArnList)
-
-	CreateLicenseAssetGroupRequest_Properties = CreateLicenseAssetGroupRequest.AddMember("Properties", _LicenseAssetGroupPropertyList)
-
-	CreateLicenseAssetGroupRequest_Tags = CreateLicenseAssetGroupRequest.AddMember("Tags", _TagList)
-
-	CreateLicenseAssetGroupRequest_ClientToken = CreateLicenseAssetGroupRequest.AddMember("ClientToken", _String)
-
-	CreateLicenseAssetGroupResponse_LicenseAssetGroupArn = CreateLicenseAssetGroupResponse.AddMember("LicenseAssetGroupArn", _String)
-
-	CreateLicenseAssetGroupResponse_Status = CreateLicenseAssetGroupResponse.AddMember("Status", _String)
-
-	CreateLicenseAssetRulesetRequest_Name = CreateLicenseAssetRulesetRequest.AddMember("Name", _LicenseAssetResourceName)
-
-	CreateLicenseAssetRulesetRequest_Description = CreateLicenseAssetRulesetRequest.AddMember("Description", _LicenseAssetResourceDescription)
-
-	CreateLicenseAssetRulesetRequest_Rules = CreateLicenseAssetRulesetRequest.AddMember("Rules", _LicenseAssetRuleList)
-
-	CreateLicenseAssetRulesetRequest_Tags = CreateLicenseAssetRulesetRequest.AddMember("Tags", _TagList)
-
-	CreateLicenseAssetRulesetRequest_ClientToken = CreateLicenseAssetRulesetRequest.AddMember("ClientToken", _String)
-
-	CreateLicenseAssetRulesetResponse_LicenseAssetRulesetArn = CreateLicenseAssetRulesetResponse.AddMember("LicenseAssetRulesetArn", _String)
-
-	CreateLicenseConfigurationRequest_Name = CreateLicenseConfigurationRequest.AddMember("Name", _String)
-
-	CreateLicenseConfigurationRequest_Description = CreateLicenseConfigurationRequest.AddMember("Description", _String)
-
-	CreateLicenseConfigurationRequest_LicenseCountingType = CreateLicenseConfigurationRequest.AddMember("LicenseCountingType", LicenseCountingType)
-
-	CreateLicenseConfigurationRequest_LicenseCount = CreateLicenseConfigurationRequest.AddMember("LicenseCount", _BoxLong)
-
-	CreateLicenseConfigurationRequest_LicenseCountHardLimit = CreateLicenseConfigurationRequest.AddMember("LicenseCountHardLimit", _BoxBoolean)
-
-	CreateLicenseConfigurationRequest_LicenseRules = CreateLicenseConfigurationRequest.AddMember("LicenseRules", _StringList)
-
-	CreateLicenseConfigurationRequest_Tags = CreateLicenseConfigurationRequest.AddMember("Tags", _TagList)
-
-	CreateLicenseConfigurationRequest_DisassociateWhenNotFound = CreateLicenseConfigurationRequest.AddMember("DisassociateWhenNotFound", _BoxBoolean)
-
-	CreateLicenseConfigurationRequest_ProductInformationList = CreateLicenseConfigurationRequest.AddMember("ProductInformationList", _ProductInformationList)
-
-	CreateLicenseConfigurationRequest_LicenseExpiry = CreateLicenseConfigurationRequest.AddMember("LicenseExpiry", _BoxLong)
-
-	CreateLicenseConfigurationResponse_LicenseConfigurationArn = CreateLicenseConfigurationResponse.AddMember("LicenseConfigurationArn", _String)
-
-	CreateLicenseConversionTaskForResourceRequest_ResourceArn = CreateLicenseConversionTaskForResourceRequest.AddMember("ResourceArn", _Arn)
-
-	CreateLicenseConversionTaskForResourceRequest_SourceLicenseContext = CreateLicenseConversionTaskForResourceRequest.AddMember("SourceLicenseContext", LicenseConversionContext)
-
-	CreateLicenseConversionTaskForResourceRequest_DestinationLicenseContext = CreateLicenseConversionTaskForResourceRequest.AddMember("DestinationLicenseContext", LicenseConversionContext)
-
-	CreateLicenseConversionTaskForResourceResponse_LicenseConversionTaskId = CreateLicenseConversionTaskForResourceResponse.AddMember("LicenseConversionTaskId", _LicenseConversionTaskId)
-
-	CreateLicenseRequest_LicenseName = CreateLicenseRequest.AddMember("LicenseName", _String)
-
-	CreateLicenseRequest_ProductName = CreateLicenseRequest.AddMember("ProductName", _String)
-
-	CreateLicenseRequest_ProductSKU = CreateLicenseRequest.AddMember("ProductSKU", _String)
-
-	CreateLicenseRequest_Issuer = CreateLicenseRequest.AddMember("Issuer", Issuer)
-
-	CreateLicenseRequest_HomeRegion = CreateLicenseRequest.AddMember("HomeRegion", _String)
-
-	CreateLicenseRequest_Validity = CreateLicenseRequest.AddMember("Validity", DatetimeRange)
-
-	CreateLicenseRequest_Entitlements = CreateLicenseRequest.AddMember("Entitlements", _EntitlementList)
-
-	CreateLicenseRequest_Beneficiary = CreateLicenseRequest.AddMember("Beneficiary", _String)
-
-	CreateLicenseRequest_ConsumptionConfiguration = CreateLicenseRequest.AddMember("ConsumptionConfiguration", ConsumptionConfiguration)
-
-	CreateLicenseRequest_LicenseMetadata = CreateLicenseRequest.AddMember("LicenseMetadata", _MetadataList)
-
-	CreateLicenseRequest_ClientToken = CreateLicenseRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateLicenseRequest_Tags = CreateLicenseRequest.AddMember("Tags", _TagList)
-
-	CreateLicenseManagerReportGeneratorRequest_ReportGeneratorName = CreateLicenseManagerReportGeneratorRequest.AddMember("ReportGeneratorName", _ReportGeneratorName)
-
-	CreateLicenseManagerReportGeneratorRequest_Type = CreateLicenseManagerReportGeneratorRequest.AddMember("Type", _ReportTypeList)
-
-	CreateLicenseManagerReportGeneratorRequest_ReportContext = CreateLicenseManagerReportGeneratorRequest.AddMember("ReportContext", ReportContext)
-
-	CreateLicenseManagerReportGeneratorRequest_ReportFrequency = CreateLicenseManagerReportGeneratorRequest.AddMember("ReportFrequency", ReportFrequency)
-
-	CreateLicenseManagerReportGeneratorRequest_ClientToken = CreateLicenseManagerReportGeneratorRequest.AddMember("ClientToken", _ClientRequestToken)
-
-	CreateLicenseManagerReportGeneratorRequest_Description = CreateLicenseManagerReportGeneratorRequest.AddMember("Description", _String)
-
-	CreateLicenseManagerReportGeneratorRequest_Tags = CreateLicenseManagerReportGeneratorRequest.AddMember("Tags", _TagList)
-
-	CreateLicenseManagerReportGeneratorResponse_LicenseManagerReportGeneratorArn = CreateLicenseManagerReportGeneratorResponse.AddMember("LicenseManagerReportGeneratorArn", _String)
-
-	CreateLicenseResponse_LicenseArn = CreateLicenseResponse.AddMember("LicenseArn", _Arn)
-
-	CreateLicenseResponse_Status = CreateLicenseResponse.AddMember("Status", LicenseStatus)
-
-	CreateLicenseResponse_Version = CreateLicenseResponse.AddMember("Version", _String)
-
-	CreateLicenseVersionRequest_LicenseArn = CreateLicenseVersionRequest.AddMember("LicenseArn", _Arn)
-
-	CreateLicenseVersionRequest_LicenseName = CreateLicenseVersionRequest.AddMember("LicenseName", _String)
-
-	CreateLicenseVersionRequest_ProductName = CreateLicenseVersionRequest.AddMember("ProductName", _String)
-
-	CreateLicenseVersionRequest_Issuer = CreateLicenseVersionRequest.AddMember("Issuer", Issuer)
-
-	CreateLicenseVersionRequest_HomeRegion = CreateLicenseVersionRequest.AddMember("HomeRegion", _String)
-
-	CreateLicenseVersionRequest_Validity = CreateLicenseVersionRequest.AddMember("Validity", DatetimeRange)
-
-	CreateLicenseVersionRequest_LicenseMetadata = CreateLicenseVersionRequest.AddMember("LicenseMetadata", _MetadataList)
-
-	CreateLicenseVersionRequest_Entitlements = CreateLicenseVersionRequest.AddMember("Entitlements", _EntitlementList)
-
-	CreateLicenseVersionRequest_ConsumptionConfiguration = CreateLicenseVersionRequest.AddMember("ConsumptionConfiguration", ConsumptionConfiguration)
-
-	CreateLicenseVersionRequest_Status = CreateLicenseVersionRequest.AddMember("Status", LicenseStatus)
-
-	CreateLicenseVersionRequest_ClientToken = CreateLicenseVersionRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateLicenseVersionRequest_SourceVersion = CreateLicenseVersionRequest.AddMember("SourceVersion", _String)
-
-	CreateLicenseVersionRequest_ResetUsage = CreateLicenseVersionRequest.AddMember("ResetUsage", _Boolean)
-
-	CreateLicenseVersionResponse_LicenseArn = CreateLicenseVersionResponse.AddMember("LicenseArn", _Arn)
-
-	CreateLicenseVersionResponse_Version = CreateLicenseVersionResponse.AddMember("Version", _String)
-
-	CreateLicenseVersionResponse_Status = CreateLicenseVersionResponse.AddMember("Status", LicenseStatus)
-
-	CreateTokenRequest_LicenseArn = CreateTokenRequest.AddMember("LicenseArn", _Arn)
-
-	CreateTokenRequest_RoleArns = CreateTokenRequest.AddMember("RoleArns", _ArnList)
-
-	CreateTokenRequest_ExpirationInDays = CreateTokenRequest.AddMember("ExpirationInDays", _Integer)
-
-	CreateTokenRequest_TokenProperties = CreateTokenRequest.AddMember("TokenProperties", _MaxSize3StringList)
-
-	CreateTokenRequest_ClientToken = CreateTokenRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateTokenResponse_TokenId = CreateTokenResponse.AddMember("TokenId", _String)
-
-	CreateTokenResponse_TokenType = CreateTokenResponse.AddMember("TokenType", TokenType)
-
-	CreateTokenResponse_Token = CreateTokenResponse.AddMember("Token", _TokenString)
-
-	DeleteGrantRequest_GrantArn = DeleteGrantRequest.AddMember("GrantArn", _Arn)
-
-	DeleteGrantRequest_StatusReason = DeleteGrantRequest.AddMember("StatusReason", _StatusReasonMessage)
-
-	DeleteGrantRequest_Version = DeleteGrantRequest.AddMember("Version", _String)
-
-	DeleteGrantResponse_GrantArn = DeleteGrantResponse.AddMember("GrantArn", _Arn)
-
-	DeleteGrantResponse_Status = DeleteGrantResponse.AddMember("Status", GrantStatus)
-
-	DeleteGrantResponse_Version = DeleteGrantResponse.AddMember("Version", _String)
-
-	DeleteLicenseAssetGroupRequest_LicenseAssetGroupArn = DeleteLicenseAssetGroupRequest.AddMember("LicenseAssetGroupArn", _Arn)
-
-	DeleteLicenseAssetGroupResponse_Status = DeleteLicenseAssetGroupResponse.AddMember("Status", LicenseAssetGroupStatus)
-
-	DeleteLicenseAssetRulesetRequest_LicenseAssetRulesetArn = DeleteLicenseAssetRulesetRequest.AddMember("LicenseAssetRulesetArn", _Arn)
-
-	DeleteLicenseConfigurationRequest_LicenseConfigurationArn = DeleteLicenseConfigurationRequest.AddMember("LicenseConfigurationArn", _String)
-
-	DeleteLicenseRequest_LicenseArn = DeleteLicenseRequest.AddMember("LicenseArn", _Arn)
-
-	DeleteLicenseRequest_SourceVersion = DeleteLicenseRequest.AddMember("SourceVersion", _String)
-
-	DeleteLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = DeleteLicenseManagerReportGeneratorRequest.AddMember("LicenseManagerReportGeneratorArn", _String)
-
-	DeleteLicenseResponse_Status = DeleteLicenseResponse.AddMember("Status", LicenseDeletionStatus)
-
-	DeleteLicenseResponse_DeletionDate = DeleteLicenseResponse.AddMember("DeletionDate", _ISO8601DateTime)
-
-	DeleteTokenRequest_TokenId = DeleteTokenRequest.AddMember("TokenId", _String)
-
-	ExtendLicenseConsumptionRequest_LicenseConsumptionToken = ExtendLicenseConsumptionRequest.AddMember("LicenseConsumptionToken", _String)
-
-	ExtendLicenseConsumptionRequest_DryRun = ExtendLicenseConsumptionRequest.AddMember("DryRun", _Boolean)
-
-	ExtendLicenseConsumptionResponse_LicenseConsumptionToken = ExtendLicenseConsumptionResponse.AddMember("LicenseConsumptionToken", _String)
-
-	ExtendLicenseConsumptionResponse_Expiration = ExtendLicenseConsumptionResponse.AddMember("Expiration", _ISO8601DateTime)
-
-	GetAccessTokenRequest_Token = GetAccessTokenRequest.AddMember("Token", _TokenString)
-
-	GetAccessTokenRequest_TokenProperties = GetAccessTokenRequest.AddMember("TokenProperties", _MaxSize3StringList)
-
-	GetAccessTokenResponse_AccessToken = GetAccessTokenResponse.AddMember("AccessToken", _TokenString)
-
-	GetGrantRequest_GrantArn = GetGrantRequest.AddMember("GrantArn", _Arn)
-
-	GetGrantRequest_Version = GetGrantRequest.AddMember("Version", _String)
-
-	GetGrantResponse_Grant = GetGrantResponse.AddMember("Grant", Grant)
-
-	GetLicenseAssetGroupRequest_LicenseAssetGroupArn = GetLicenseAssetGroupRequest.AddMember("LicenseAssetGroupArn", _Arn)
-
-	GetLicenseAssetGroupResponse_LicenseAssetGroup = GetLicenseAssetGroupResponse.AddMember("LicenseAssetGroup", LicenseAssetGroup)
-
-	GetLicenseAssetRulesetRequest_LicenseAssetRulesetArn = GetLicenseAssetRulesetRequest.AddMember("LicenseAssetRulesetArn", _Arn)
-
-	GetLicenseAssetRulesetResponse_LicenseAssetRuleset = GetLicenseAssetRulesetResponse.AddMember("LicenseAssetRuleset", LicenseAssetRuleset)
-
-	GetLicenseConfigurationRequest_LicenseConfigurationArn = GetLicenseConfigurationRequest.AddMember("LicenseConfigurationArn", _String)
-
-	GetLicenseConfigurationResponse_LicenseConfigurationId = GetLicenseConfigurationResponse.AddMember("LicenseConfigurationId", _String)
-
-	GetLicenseConfigurationResponse_LicenseConfigurationArn = GetLicenseConfigurationResponse.AddMember("LicenseConfigurationArn", _String)
-
-	GetLicenseConfigurationResponse_Name = GetLicenseConfigurationResponse.AddMember("Name", _String)
-
-	GetLicenseConfigurationResponse_Description = GetLicenseConfigurationResponse.AddMember("Description", _String)
-
-	GetLicenseConfigurationResponse_LicenseCountingType = GetLicenseConfigurationResponse.AddMember("LicenseCountingType", LicenseCountingType)
-
-	GetLicenseConfigurationResponse_LicenseRules = GetLicenseConfigurationResponse.AddMember("LicenseRules", _StringList)
-
-	GetLicenseConfigurationResponse_LicenseCount = GetLicenseConfigurationResponse.AddMember("LicenseCount", _BoxLong)
-
-	GetLicenseConfigurationResponse_LicenseCountHardLimit = GetLicenseConfigurationResponse.AddMember("LicenseCountHardLimit", _BoxBoolean)
-
-	GetLicenseConfigurationResponse_ConsumedLicenses = GetLicenseConfigurationResponse.AddMember("ConsumedLicenses", _BoxLong)
-
-	GetLicenseConfigurationResponse_Status = GetLicenseConfigurationResponse.AddMember("Status", _String)
-
-	GetLicenseConfigurationResponse_OwnerAccountId = GetLicenseConfigurationResponse.AddMember("OwnerAccountId", _String)
-
-	GetLicenseConfigurationResponse_ConsumedLicenseSummaryList = GetLicenseConfigurationResponse.AddMember("ConsumedLicenseSummaryList", _ConsumedLicenseSummaryList)
-
-	GetLicenseConfigurationResponse_ManagedResourceSummaryList = GetLicenseConfigurationResponse.AddMember("ManagedResourceSummaryList", _ManagedResourceSummaryList)
-
-	GetLicenseConfigurationResponse_Tags = GetLicenseConfigurationResponse.AddMember("Tags", _TagList)
-
-	GetLicenseConfigurationResponse_ProductInformationList = GetLicenseConfigurationResponse.AddMember("ProductInformationList", _ProductInformationList)
-
-	GetLicenseConfigurationResponse_AutomatedDiscoveryInformation = GetLicenseConfigurationResponse.AddMember("AutomatedDiscoveryInformation", AutomatedDiscoveryInformation)
-
-	GetLicenseConfigurationResponse_DisassociateWhenNotFound = GetLicenseConfigurationResponse.AddMember("DisassociateWhenNotFound", _BoxBoolean)
-
-	GetLicenseConfigurationResponse_LicenseExpiry = GetLicenseConfigurationResponse.AddMember("LicenseExpiry", _BoxLong)
-
-	GetLicenseConversionTaskRequest_LicenseConversionTaskId = GetLicenseConversionTaskRequest.AddMember("LicenseConversionTaskId", _LicenseConversionTaskId)
-
-	GetLicenseConversionTaskResponse_LicenseConversionTaskId = GetLicenseConversionTaskResponse.AddMember("LicenseConversionTaskId", _LicenseConversionTaskId)
-
-	GetLicenseConversionTaskResponse_ResourceArn = GetLicenseConversionTaskResponse.AddMember("ResourceArn", _String)
-
-	GetLicenseConversionTaskResponse_SourceLicenseContext = GetLicenseConversionTaskResponse.AddMember("SourceLicenseContext", LicenseConversionContext)
-
-	GetLicenseConversionTaskResponse_DestinationLicenseContext = GetLicenseConversionTaskResponse.AddMember("DestinationLicenseContext", LicenseConversionContext)
-
-	GetLicenseConversionTaskResponse_StatusMessage = GetLicenseConversionTaskResponse.AddMember("StatusMessage", _String)
-
-	GetLicenseConversionTaskResponse_Status = GetLicenseConversionTaskResponse.AddMember("Status", LicenseConversionTaskStatus)
-
-	GetLicenseConversionTaskResponse_StartTime = GetLicenseConversionTaskResponse.AddMember("StartTime", _DateTime)
-
-	GetLicenseConversionTaskResponse_LicenseConversionTime = GetLicenseConversionTaskResponse.AddMember("LicenseConversionTime", _DateTime)
-
-	GetLicenseConversionTaskResponse_EndTime = GetLicenseConversionTaskResponse.AddMember("EndTime", _DateTime)
-
-	GetLicenseRequest_LicenseArn = GetLicenseRequest.AddMember("LicenseArn", _Arn)
-
-	GetLicenseRequest_Version = GetLicenseRequest.AddMember("Version", _String)
-
-	GetLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = GetLicenseManagerReportGeneratorRequest.AddMember("LicenseManagerReportGeneratorArn", _String)
-
-	GetLicenseManagerReportGeneratorResponse_ReportGenerator = GetLicenseManagerReportGeneratorResponse.AddMember("ReportGenerator", ReportGenerator)
-
-	GetLicenseResponse_License = GetLicenseResponse.AddMember("License", License)
-
-	GetLicenseUsageRequest_LicenseArn = GetLicenseUsageRequest.AddMember("LicenseArn", _Arn)
-
-	GetLicenseUsageResponse_LicenseUsage = GetLicenseUsageResponse.AddMember("LicenseUsage", LicenseUsage)
-
-	GetServiceSettingsResponse_S3BucketArn = GetServiceSettingsResponse.AddMember("S3BucketArn", _String)
-
-	GetServiceSettingsResponse_SnsTopicArn = GetServiceSettingsResponse.AddMember("SnsTopicArn", _String)
-
-	GetServiceSettingsResponse_OrganizationConfiguration = GetServiceSettingsResponse.AddMember("OrganizationConfiguration", OrganizationConfiguration)
-
-	GetServiceSettingsResponse_EnableCrossAccountsDiscovery = GetServiceSettingsResponse.AddMember("EnableCrossAccountsDiscovery", _BoxBoolean)
-
-	GetServiceSettingsResponse_LicenseManagerResourceShareArn = GetServiceSettingsResponse.AddMember("LicenseManagerResourceShareArn", _String)
-
-	GetServiceSettingsResponse_CrossRegionDiscoveryHomeRegion = GetServiceSettingsResponse.AddMember("CrossRegionDiscoveryHomeRegion", _String)
-
-	GetServiceSettingsResponse_CrossRegionDiscoverySourceRegions = GetServiceSettingsResponse.AddMember("CrossRegionDiscoverySourceRegions", _StringList)
-
-	GetServiceSettingsResponse_ServiceStatus = GetServiceSettingsResponse.AddMember("ServiceStatus", ServiceStatus)
-
-	ListAssetsForLicenseAssetGroupRequest_LicenseAssetGroupArn = ListAssetsForLicenseAssetGroupRequest.AddMember("LicenseAssetGroupArn", _String)
-
-	ListAssetsForLicenseAssetGroupRequest_AssetType = ListAssetsForLicenseAssetGroupRequest.AddMember("AssetType", _String)
-
-	ListAssetsForLicenseAssetGroupRequest_MaxResults = ListAssetsForLicenseAssetGroupRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListAssetsForLicenseAssetGroupRequest_NextToken = ListAssetsForLicenseAssetGroupRequest.AddMember("NextToken", _String)
-
-	ListAssetsForLicenseAssetGroupResponse_Assets = ListAssetsForLicenseAssetGroupResponse.AddMember("Assets", _AssetList)
-
-	ListAssetsForLicenseAssetGroupResponse_NextToken = ListAssetsForLicenseAssetGroupResponse.AddMember("NextToken", _String)
-
-	ListAssociationsForLicenseConfigurationRequest_LicenseConfigurationArn = ListAssociationsForLicenseConfigurationRequest.AddMember("LicenseConfigurationArn", _String)
-
-	ListAssociationsForLicenseConfigurationRequest_MaxResults = ListAssociationsForLicenseConfigurationRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListAssociationsForLicenseConfigurationRequest_NextToken = ListAssociationsForLicenseConfigurationRequest.AddMember("NextToken", _String)
-
-	ListAssociationsForLicenseConfigurationResponse_LicenseConfigurationAssociations = ListAssociationsForLicenseConfigurationResponse.AddMember("LicenseConfigurationAssociations", _LicenseConfigurationAssociations)
-
-	ListAssociationsForLicenseConfigurationResponse_NextToken = ListAssociationsForLicenseConfigurationResponse.AddMember("NextToken", _String)
-
-	ListDistributedGrantsRequest_GrantArns = ListDistributedGrantsRequest.AddMember("GrantArns", _ArnList)
-
-	ListDistributedGrantsRequest_Filters = ListDistributedGrantsRequest.AddMember("Filters", _FilterList)
-
-	ListDistributedGrantsRequest_NextToken = ListDistributedGrantsRequest.AddMember("NextToken", _String)
-
-	ListDistributedGrantsRequest_MaxResults = ListDistributedGrantsRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListDistributedGrantsResponse_Grants = ListDistributedGrantsResponse.AddMember("Grants", _GrantList)
-
-	ListDistributedGrantsResponse_NextToken = ListDistributedGrantsResponse.AddMember("NextToken", _String)
-
-	ListFailuresForLicenseConfigurationOperationsRequest_LicenseConfigurationArn = ListFailuresForLicenseConfigurationOperationsRequest.AddMember("LicenseConfigurationArn", _String)
-
-	ListFailuresForLicenseConfigurationOperationsRequest_MaxResults = ListFailuresForLicenseConfigurationOperationsRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListFailuresForLicenseConfigurationOperationsRequest_NextToken = ListFailuresForLicenseConfigurationOperationsRequest.AddMember("NextToken", _String)
-
-	ListFailuresForLicenseConfigurationOperationsResponse_LicenseOperationFailureList = ListFailuresForLicenseConfigurationOperationsResponse.AddMember("LicenseOperationFailureList", _LicenseOperationFailureList)
-
-	ListFailuresForLicenseConfigurationOperationsResponse_NextToken = ListFailuresForLicenseConfigurationOperationsResponse.AddMember("NextToken", _String)
-
-	ListLicenseAssetGroupsRequest_Filters = ListLicenseAssetGroupsRequest.AddMember("Filters", _Filters)
-
-	ListLicenseAssetGroupsRequest_MaxResults = ListLicenseAssetGroupsRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseAssetGroupsRequest_NextToken = ListLicenseAssetGroupsRequest.AddMember("NextToken", _String)
-
-	ListLicenseAssetGroupsResponse_LicenseAssetGroups = ListLicenseAssetGroupsResponse.AddMember("LicenseAssetGroups", _LicenseAssetGroupList)
-
-	ListLicenseAssetGroupsResponse_NextToken = ListLicenseAssetGroupsResponse.AddMember("NextToken", _String)
-
-	ListLicenseAssetRulesetsRequest_Filters = ListLicenseAssetRulesetsRequest.AddMember("Filters", _Filters)
-
-	ListLicenseAssetRulesetsRequest_ShowAWSManagedLicenseAssetRulesets = ListLicenseAssetRulesetsRequest.AddMember("ShowAWSManagedLicenseAssetRulesets", _Boolean)
-
-	ListLicenseAssetRulesetsRequest_MaxResults = ListLicenseAssetRulesetsRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseAssetRulesetsRequest_NextToken = ListLicenseAssetRulesetsRequest.AddMember("NextToken", _String)
-
-	ListLicenseAssetRulesetsResponse_LicenseAssetRulesets = ListLicenseAssetRulesetsResponse.AddMember("LicenseAssetRulesets", _LicenseAssetRulesetList)
-
-	ListLicenseAssetRulesetsResponse_NextToken = ListLicenseAssetRulesetsResponse.AddMember("NextToken", _String)
-
-	ListLicenseConfigurationsForOrganizationRequest_LicenseConfigurationArns = ListLicenseConfigurationsForOrganizationRequest.AddMember("LicenseConfigurationArns", _StringList)
-
-	ListLicenseConfigurationsForOrganizationRequest_MaxResults = ListLicenseConfigurationsForOrganizationRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseConfigurationsForOrganizationRequest_NextToken = ListLicenseConfigurationsForOrganizationRequest.AddMember("NextToken", _String)
-
-	ListLicenseConfigurationsForOrganizationRequest_Filters = ListLicenseConfigurationsForOrganizationRequest.AddMember("Filters", _Filters)
-
-	ListLicenseConfigurationsForOrganizationResponse_LicenseConfigurations = ListLicenseConfigurationsForOrganizationResponse.AddMember("LicenseConfigurations", _LicenseConfigurations)
-
-	ListLicenseConfigurationsForOrganizationResponse_NextToken = ListLicenseConfigurationsForOrganizationResponse.AddMember("NextToken", _String)
-
-	ListLicenseConfigurationsRequest_LicenseConfigurationArns = ListLicenseConfigurationsRequest.AddMember("LicenseConfigurationArns", _StringList)
-
-	ListLicenseConfigurationsRequest_MaxResults = ListLicenseConfigurationsRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseConfigurationsRequest_NextToken = ListLicenseConfigurationsRequest.AddMember("NextToken", _String)
-
-	ListLicenseConfigurationsRequest_Filters = ListLicenseConfigurationsRequest.AddMember("Filters", _Filters)
-
-	ListLicenseConfigurationsResponse_LicenseConfigurations = ListLicenseConfigurationsResponse.AddMember("LicenseConfigurations", _LicenseConfigurations)
-
-	ListLicenseConfigurationsResponse_NextToken = ListLicenseConfigurationsResponse.AddMember("NextToken", _String)
-
-	ListLicenseConversionTasksRequest_NextToken = ListLicenseConversionTasksRequest.AddMember("NextToken", _String)
-
-	ListLicenseConversionTasksRequest_MaxResults = ListLicenseConversionTasksRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseConversionTasksRequest_Filters = ListLicenseConversionTasksRequest.AddMember("Filters", _Filters)
-
-	ListLicenseConversionTasksResponse_LicenseConversionTasks = ListLicenseConversionTasksResponse.AddMember("LicenseConversionTasks", _LicenseConversionTasks)
-
-	ListLicenseConversionTasksResponse_NextToken = ListLicenseConversionTasksResponse.AddMember("NextToken", _String)
-
-	ListLicenseManagerReportGeneratorsRequest_Filters = ListLicenseManagerReportGeneratorsRequest.AddMember("Filters", _FilterList)
-
-	ListLicenseManagerReportGeneratorsRequest_NextToken = ListLicenseManagerReportGeneratorsRequest.AddMember("NextToken", _String)
-
-	ListLicenseManagerReportGeneratorsRequest_MaxResults = ListLicenseManagerReportGeneratorsRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListLicenseManagerReportGeneratorsResponse_ReportGenerators = ListLicenseManagerReportGeneratorsResponse.AddMember("ReportGenerators", _ReportGeneratorList)
-
-	ListLicenseManagerReportGeneratorsResponse_NextToken = ListLicenseManagerReportGeneratorsResponse.AddMember("NextToken", _String)
-
-	ListLicensesRequest_LicenseArns = ListLicensesRequest.AddMember("LicenseArns", _ArnList)
-
-	ListLicensesRequest_Filters = ListLicensesRequest.AddMember("Filters", _FilterList)
-
-	ListLicensesRequest_NextToken = ListLicensesRequest.AddMember("NextToken", _String)
-
-	ListLicensesRequest_MaxResults = ListLicensesRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListLicensesResponse_Licenses = ListLicensesResponse.AddMember("Licenses", _LicenseList)
-
-	ListLicensesResponse_NextToken = ListLicensesResponse.AddMember("NextToken", _String)
-
-	ListLicenseSpecificationsForResourceRequest_ResourceArn = ListLicenseSpecificationsForResourceRequest.AddMember("ResourceArn", _String)
-
-	ListLicenseSpecificationsForResourceRequest_MaxResults = ListLicenseSpecificationsForResourceRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListLicenseSpecificationsForResourceRequest_NextToken = ListLicenseSpecificationsForResourceRequest.AddMember("NextToken", _String)
-
-	ListLicenseSpecificationsForResourceResponse_LicenseSpecifications = ListLicenseSpecificationsForResourceResponse.AddMember("LicenseSpecifications", _LicenseSpecifications)
-
-	ListLicenseSpecificationsForResourceResponse_NextToken = ListLicenseSpecificationsForResourceResponse.AddMember("NextToken", _String)
-
-	ListLicenseVersionsRequest_LicenseArn = ListLicenseVersionsRequest.AddMember("LicenseArn", _Arn)
-
-	ListLicenseVersionsRequest_NextToken = ListLicenseVersionsRequest.AddMember("NextToken", _String)
-
-	ListLicenseVersionsRequest_MaxResults = ListLicenseVersionsRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListLicenseVersionsResponse_Licenses = ListLicenseVersionsResponse.AddMember("Licenses", _LicenseList)
-
-	ListLicenseVersionsResponse_NextToken = ListLicenseVersionsResponse.AddMember("NextToken", _String)
-
-	ListReceivedGrantsForOrganizationRequest_LicenseArn = ListReceivedGrantsForOrganizationRequest.AddMember("LicenseArn", _Arn)
-
-	ListReceivedGrantsForOrganizationRequest_Filters = ListReceivedGrantsForOrganizationRequest.AddMember("Filters", _FilterList)
-
-	ListReceivedGrantsForOrganizationRequest_NextToken = ListReceivedGrantsForOrganizationRequest.AddMember("NextToken", _String)
-
-	ListReceivedGrantsForOrganizationRequest_MaxResults = ListReceivedGrantsForOrganizationRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListReceivedGrantsForOrganizationResponse_Grants = ListReceivedGrantsForOrganizationResponse.AddMember("Grants", _GrantList)
-
-	ListReceivedGrantsForOrganizationResponse_NextToken = ListReceivedGrantsForOrganizationResponse.AddMember("NextToken", _String)
-
-	ListReceivedGrantsRequest_GrantArns = ListReceivedGrantsRequest.AddMember("GrantArns", _ArnList)
-
-	ListReceivedGrantsRequest_Filters = ListReceivedGrantsRequest.AddMember("Filters", _FilterList)
-
-	ListReceivedGrantsRequest_NextToken = ListReceivedGrantsRequest.AddMember("NextToken", _String)
-
-	ListReceivedGrantsRequest_MaxResults = ListReceivedGrantsRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListReceivedGrantsResponse_Grants = ListReceivedGrantsResponse.AddMember("Grants", _GrantList)
-
-	ListReceivedGrantsResponse_NextToken = ListReceivedGrantsResponse.AddMember("NextToken", _String)
-
-	ListReceivedLicensesForOrganizationRequest_Filters = ListReceivedLicensesForOrganizationRequest.AddMember("Filters", _FilterList)
-
-	ListReceivedLicensesForOrganizationRequest_NextToken = ListReceivedLicensesForOrganizationRequest.AddMember("NextToken", _String)
-
-	ListReceivedLicensesForOrganizationRequest_MaxResults = ListReceivedLicensesForOrganizationRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListReceivedLicensesForOrganizationResponse_Licenses = ListReceivedLicensesForOrganizationResponse.AddMember("Licenses", _GrantedLicenseList)
-
-	ListReceivedLicensesForOrganizationResponse_NextToken = ListReceivedLicensesForOrganizationResponse.AddMember("NextToken", _String)
-
-	ListReceivedLicensesRequest_LicenseArns = ListReceivedLicensesRequest.AddMember("LicenseArns", _ArnList)
-
-	ListReceivedLicensesRequest_Filters = ListReceivedLicensesRequest.AddMember("Filters", _FilterList)
-
-	ListReceivedLicensesRequest_NextToken = ListReceivedLicensesRequest.AddMember("NextToken", _String)
-
-	ListReceivedLicensesRequest_MaxResults = ListReceivedLicensesRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListReceivedLicensesResponse_Licenses = ListReceivedLicensesResponse.AddMember("Licenses", _GrantedLicenseList)
-
-	ListReceivedLicensesResponse_NextToken = ListReceivedLicensesResponse.AddMember("NextToken", _String)
-
-	ListResourceInventoryRequest_MaxResults = ListResourceInventoryRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListResourceInventoryRequest_NextToken = ListResourceInventoryRequest.AddMember("NextToken", _String)
-
-	ListResourceInventoryRequest_Filters = ListResourceInventoryRequest.AddMember("Filters", _InventoryFilterList)
-
-	ListResourceInventoryResponse_ResourceInventoryList = ListResourceInventoryResponse.AddMember("ResourceInventoryList", _ResourceInventoryList)
-
-	ListResourceInventoryResponse_NextToken = ListResourceInventoryResponse.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _String)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTokensRequest_TokenIds = ListTokensRequest.AddMember("TokenIds", _StringList)
-
-	ListTokensRequest_Filters = ListTokensRequest.AddMember("Filters", _FilterList)
-
-	ListTokensRequest_NextToken = ListTokensRequest.AddMember("NextToken", _String)
-
-	ListTokensRequest_MaxResults = ListTokensRequest.AddMember("MaxResults", _MaxSize100)
-
-	ListTokensResponse_Tokens = ListTokensResponse.AddMember("Tokens", _TokenList)
-
-	ListTokensResponse_NextToken = ListTokensResponse.AddMember("NextToken", _String)
-
-	ListUsageForLicenseConfigurationRequest_LicenseConfigurationArn = ListUsageForLicenseConfigurationRequest.AddMember("LicenseConfigurationArn", _String)
-
-	ListUsageForLicenseConfigurationRequest_MaxResults = ListUsageForLicenseConfigurationRequest.AddMember("MaxResults", _BoxInteger)
-
-	ListUsageForLicenseConfigurationRequest_NextToken = ListUsageForLicenseConfigurationRequest.AddMember("NextToken", _String)
-
-	ListUsageForLicenseConfigurationRequest_Filters = ListUsageForLicenseConfigurationRequest.AddMember("Filters", _Filters)
-
-	ListUsageForLicenseConfigurationResponse_LicenseConfigurationUsageList = ListUsageForLicenseConfigurationResponse.AddMember("LicenseConfigurationUsageList", _LicenseConfigurationUsageList)
-
-	ListUsageForLicenseConfigurationResponse_NextToken = ListUsageForLicenseConfigurationResponse.AddMember("NextToken", _String)
-
-	RejectGrantRequest_GrantArn = RejectGrantRequest.AddMember("GrantArn", _Arn)
-
-	RejectGrantResponse_GrantArn = RejectGrantResponse.AddMember("GrantArn", _Arn)
-
-	RejectGrantResponse_Status = RejectGrantResponse.AddMember("Status", GrantStatus)
-
-	RejectGrantResponse_Version = RejectGrantResponse.AddMember("Version", _String)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _String)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _String)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateLicenseAssetGroupRequest_Name = UpdateLicenseAssetGroupRequest.AddMember("Name", _LicenseAssetResourceName)
-
-	UpdateLicenseAssetGroupRequest_Description = UpdateLicenseAssetGroupRequest.AddMember("Description", _LicenseAssetResourceDescription)
-
-	UpdateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations = UpdateLicenseAssetGroupRequest.AddMember("LicenseAssetGroupConfigurations", _LicenseAssetGroupConfigurationList)
-
-	UpdateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs = UpdateLicenseAssetGroupRequest.AddMember("AssociatedLicenseAssetRulesetARNs", _LicenseAssetRulesetArnList)
-
-	UpdateLicenseAssetGroupRequest_Properties = UpdateLicenseAssetGroupRequest.AddMember("Properties", _LicenseAssetGroupPropertyList)
-
-	UpdateLicenseAssetGroupRequest_LicenseAssetGroupArn = UpdateLicenseAssetGroupRequest.AddMember("LicenseAssetGroupArn", _Arn)
-
-	UpdateLicenseAssetGroupRequest_Status = UpdateLicenseAssetGroupRequest.AddMember("Status", LicenseAssetGroupStatus)
-
-	UpdateLicenseAssetGroupRequest_ClientToken = UpdateLicenseAssetGroupRequest.AddMember("ClientToken", _String)
-
-	UpdateLicenseAssetGroupResponse_LicenseAssetGroupArn = UpdateLicenseAssetGroupResponse.AddMember("LicenseAssetGroupArn", _String)
-
-	UpdateLicenseAssetGroupResponse_Status = UpdateLicenseAssetGroupResponse.AddMember("Status", _String)
-
-	UpdateLicenseAssetRulesetRequest_Name = UpdateLicenseAssetRulesetRequest.AddMember("Name", _LicenseAssetResourceName)
-
-	UpdateLicenseAssetRulesetRequest_Description = UpdateLicenseAssetRulesetRequest.AddMember("Description", _LicenseAssetResourceDescription)
-
-	UpdateLicenseAssetRulesetRequest_Rules = UpdateLicenseAssetRulesetRequest.AddMember("Rules", _LicenseAssetRuleList)
-
-	UpdateLicenseAssetRulesetRequest_LicenseAssetRulesetArn = UpdateLicenseAssetRulesetRequest.AddMember("LicenseAssetRulesetArn", _Arn)
-
-	UpdateLicenseAssetRulesetRequest_ClientToken = UpdateLicenseAssetRulesetRequest.AddMember("ClientToken", _String)
-
-	UpdateLicenseAssetRulesetResponse_LicenseAssetRulesetArn = UpdateLicenseAssetRulesetResponse.AddMember("LicenseAssetRulesetArn", _String)
-
-	UpdateLicenseConfigurationRequest_LicenseConfigurationArn = UpdateLicenseConfigurationRequest.AddMember("LicenseConfigurationArn", _String)
-
-	UpdateLicenseConfigurationRequest_LicenseConfigurationStatus = UpdateLicenseConfigurationRequest.AddMember("LicenseConfigurationStatus", LicenseConfigurationStatus)
-
-	UpdateLicenseConfigurationRequest_LicenseRules = UpdateLicenseConfigurationRequest.AddMember("LicenseRules", _StringList)
-
-	UpdateLicenseConfigurationRequest_LicenseCount = UpdateLicenseConfigurationRequest.AddMember("LicenseCount", _BoxLong)
-
-	UpdateLicenseConfigurationRequest_LicenseCountHardLimit = UpdateLicenseConfigurationRequest.AddMember("LicenseCountHardLimit", _BoxBoolean)
-
-	UpdateLicenseConfigurationRequest_Name = UpdateLicenseConfigurationRequest.AddMember("Name", _String)
-
-	UpdateLicenseConfigurationRequest_Description = UpdateLicenseConfigurationRequest.AddMember("Description", _String)
-
-	UpdateLicenseConfigurationRequest_ProductInformationList = UpdateLicenseConfigurationRequest.AddMember("ProductInformationList", _ProductInformationList)
-
-	UpdateLicenseConfigurationRequest_DisassociateWhenNotFound = UpdateLicenseConfigurationRequest.AddMember("DisassociateWhenNotFound", _BoxBoolean)
-
-	UpdateLicenseConfigurationRequest_LicenseExpiry = UpdateLicenseConfigurationRequest.AddMember("LicenseExpiry", _BoxLong)
-
-	UpdateLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = UpdateLicenseManagerReportGeneratorRequest.AddMember("LicenseManagerReportGeneratorArn", _String)
-
-	UpdateLicenseManagerReportGeneratorRequest_ReportGeneratorName = UpdateLicenseManagerReportGeneratorRequest.AddMember("ReportGeneratorName", _ReportGeneratorName)
-
-	UpdateLicenseManagerReportGeneratorRequest_Type = UpdateLicenseManagerReportGeneratorRequest.AddMember("Type", _ReportTypeList)
-
-	UpdateLicenseManagerReportGeneratorRequest_ReportContext = UpdateLicenseManagerReportGeneratorRequest.AddMember("ReportContext", ReportContext)
-
-	UpdateLicenseManagerReportGeneratorRequest_ReportFrequency = UpdateLicenseManagerReportGeneratorRequest.AddMember("ReportFrequency", ReportFrequency)
-
-	UpdateLicenseManagerReportGeneratorRequest_ClientToken = UpdateLicenseManagerReportGeneratorRequest.AddMember("ClientToken", _ClientRequestToken)
-
-	UpdateLicenseManagerReportGeneratorRequest_Description = UpdateLicenseManagerReportGeneratorRequest.AddMember("Description", _String)
-
-	UpdateLicenseSpecificationsForResourceRequest_ResourceArn = UpdateLicenseSpecificationsForResourceRequest.AddMember("ResourceArn", _String)
-
-	UpdateLicenseSpecificationsForResourceRequest_AddLicenseSpecifications = UpdateLicenseSpecificationsForResourceRequest.AddMember("AddLicenseSpecifications", _LicenseSpecifications)
-
-	UpdateLicenseSpecificationsForResourceRequest_RemoveLicenseSpecifications = UpdateLicenseSpecificationsForResourceRequest.AddMember("RemoveLicenseSpecifications", _LicenseSpecifications)
-
-	UpdateServiceSettingsRequest_S3BucketArn = UpdateServiceSettingsRequest.AddMember("S3BucketArn", _String)
-
-	UpdateServiceSettingsRequest_SnsTopicArn = UpdateServiceSettingsRequest.AddMember("SnsTopicArn", _String)
-
-	UpdateServiceSettingsRequest_OrganizationConfiguration = UpdateServiceSettingsRequest.AddMember("OrganizationConfiguration", OrganizationConfiguration)
-
-	UpdateServiceSettingsRequest_EnableCrossAccountsDiscovery = UpdateServiceSettingsRequest.AddMember("EnableCrossAccountsDiscovery", _BoxBoolean)
-
-	UpdateServiceSettingsRequest_EnabledDiscoverySourceRegions = UpdateServiceSettingsRequest.AddMember("EnabledDiscoverySourceRegions", _StringList)
-
+const ns = "com.amazonaws.licensemanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e08ET,
+	ehPkp,
+	el6Rd,
+	ewulF,
+	eYiYo,
+	eAAdr,
+	eaZ68,
+	eOzE1,
+	eEIpY,
+	eqZ5b,
+	eaVoy,
+	euJQb,
+	eBVyi,
+	eCJs1,
+	eGuQd,
+	erBlo,
+	eOgeK,
+	eqSYg,
+	eRNgg,
+	eMyIv,
+	eplQp,
+	eU2Lb,
+	eZnkP,
+	e4A0R,
+	ebPQk,
+	eKbl1,
+	eWdHC,
+	eB6Yc,
+	e76CK,
+	e9ZZL,
+	ejJDh,
+	eAQ9q,
+	ethlR,
+	e3iAN,
+	eEedE,
+	eMCnK,
+	edFUt,
+	e982G,
+	elOST,
+	eo5Nw,
+	eQYIv,
+	eD4ss,
+	eJCxm,
+	er7Ap,
+	eKJl5,
+	eYKpJ,
+	eccEU,
+	eWAqv,
+	e3ChH,
+	eUTyE,
+	eM9Sf,
+	eKvgd,
+	eW2KS,
+	eHYfv,
+	eTF9d,
+	edZFM,
+	eI0pE,
+	eXXYQ,
+	e3o6O,
+	eHNh3,
+	eKxmg,
+	ehAan,
+	eNlJN,
+	erhKV, exSnA,
+	eKt3s, e8VFs, eUeMF,
+	er0Ek, eeesa, eXyxV, eh9q7, efEAX, eELYb, eWvsE, eTBPD, eXttp,
+	eZxHs, ejZm5,
+	egX2T, eSGLM, eYF7w,
+	ec9eP,
+	ez0F0, eJcM8,
+	eh1JZ, ecAEC, eL5Fa,
+	eG4Ne, ezAP0,
+	ehHKe, epnsf,
+	e04CW, ebp4X,
+	eQ92R,
+	ecwUK, eHdr7, e2SWD,
+	eKMX7,
+	edHqx,
+	eyMxK,
+	eYGVY, evI2B, esUqA,
+	edzfO,
+	eMQq9,
+	erXRE, eNc7w,
+	eyxKY, eVvVO, eV4ES,
+	eVmyT, eAkWw,
+	eLLhr, eSw4a, erCtb, eM11M,
+	e6SPC, e5gCM,
+	eFKLs, eKhXc,
+	eQBxG,
+	eLmRK, eLURl, eQNch,
+	eew2Z, emkIH,
+	e1h5i, ecGlH, eSgoU, eQzP4, ezFK2, e2lfZ, e4Tr8,
+	eAH3m, eFJV0, ezmpZ, eh3zV,
+	e38xg, eIPJr,
+	eRnp5, eYFvE, eUip5, e40QB, ePWFq, eaudQ, eUtDn, e7NHU, eCfYF, eeim9, eFeDn, ekAz6, eqXWc, epsS5, evzkV, esebr, eXS5U, ege7j, eGfZm, esN1N, eW73I, errEa, ektcT, ekOM0, eHIvM, ek264, epibk, eXIaQ,
+	epq7c, eQZlG,
+	eFurl, eQWXu,
+	evnWz, et5Ey, ezTP0, eprGx, e6ZOE, eLTSd, ez3Op, eRVrV, eiTxi, e4fuE, edzr5, eq8di, eSfmJ, eGSgJ, e5nYc, e34Gx, e4mg6, e5qOr, exzQK, ef7hg, eL8Bs, e898k, e0YP5, e2rJ7, e3SWM, e0Prj, eM6bk, exiz6,
+	eGv1A, egd3j, evlK0, en6AD, etrpl,
+	e3k7G, eDZC1,
+	eA7Mz, eqeGa, euKf1,
+	eq2Rq, eioYp, eezw1,
+	eVreJ, edS13,
+	eWXeG, eYLE4,
+	eaAOg,
+	e0Bz0, eCgzy,
+	eRotc,
+	eCagl, egy5m,
+	ee7r4, e7Ejm, e6j8i, eRrfW, eWMGO, eCOSs, eBZux, e07j9, eORXp, eFvEE, ebQFX, eD9Wj, eIJoc,
+	eD1FV, eq9bs, eES0M, eYIsL, elNwW, esTrY, eP65L, eEB8u, e5l1X, ePxpG, eFjWZ, e3Nl4, eA1eU, ePQRC, eqPa8, e0StS,
+	eCVye, ehrb3,
+	e2xwE, eZVLw,
+	ecuFa, eW8KX, ezbIH, enaIF, eVVmw, eF1GN, e4YxW, eu0tH, eIZml, eRKdO,
+	eG8vX, eRgmx, eATsI,
+	e3ZEd, eSUgq, ebcEE, eAD9I, eanY1,
+	eaffA,
+	eKsSt, epcHR,
+	ewoc1, enS9u,
+	eWXJt, eIyL1, eeJme, eZHEF,
+	eVXud, emsxc, eTt7G, eZuUt, eWMCk,
+	eP4td, eueCM,
+	ek1KM,
+	ea2vd, eYHD6, eIrAw,
+	eaROZ, e6q5q, eNNoS, edoQw,
+	eUPPP, e2SMN, e7c2M, eA2GG, eIqBl, egZpB, e1Sye, ei9kf, ekZlc, eQCXC, eHh2A, e27GD, eeWE4, eaVZC, e04O6,
+	evToe, erGVe, eXQBe, eujSv, eh8Gs, eiiMi, eoTYb, emwpx, ei2h0, e2TZ4, ep1tX,
+	eY8uf, eAqKn,
+	eoi1M, eiRb7,
+	eoLeg, e7MA5,
+	enAxR, eFcg6, eeyhs,
+	erBs6, enpna,
+	eppit, erRVp, euKCH, eKiP4,
+	e1EoY,
+	edOMK,
+	eazdy, erAID,
+	eRu1x, e1GwH,
+	egxPT, eGcYK, e5prU, e13y0, ewvz7,
+	e7hVq, emlMf,
+	eyI5l, exhXd,
+	e3eep, e0a0N, euZAg, emK4H, ef46g, e2r94, erqxb, efLwa, e7ph0, eXARe, eFLfA, eyfLW, ebYMu, ewab0, eWDo4, eUt1z, e8m2r, emNTz,
+	eYYvH, e5wrT, eBpGZ, eQWaX, e9bxa, eyK3S,
+	eK6dF, eyQRZ,
+	eX6he, egY9z, eSqy5, er5EG,
+	e2A3t, eZ8NV,
+	eUdkc, e2AKn, el6cg,
+	eaO6F, eKMAI, ehW8m, eX7ln, eobw7, eFmQm, emGRk,
+	eKSzL, erhDg,
+	eHc2F, epNBC, evV9U,
+	e3VfZ, e31Mo, esC7u, eeoDb, e2XrO, eQo84, e2Whi, etn3k, eDgWw, eP9yY,
+	e35ac,
+	eULqA, eWxmy,
+	eXlVJ, efKQ5, eJv2i, eKrLi,
+	eZJxX, eFRJt, eGhqq, eoiVZ, eHjzr,
+	eJHwW, ev6Wn, easwb,
+	evMdF, eilep,
+	emlUi, e7F8O, ebMCY, eLncL, eTzF3, eJQiY, e8hs8, eMSXW, ebV3g,
+	eYyng, e6XaV,
+	esCTW, eYM4l, eMxjf, ecg2Z,
+	epiza, eJVao, e9Bkq,
+	e5J6n, eMNi0,
+	eCq4O, edMKG, eSkTe, ee0JN, eTCRk, etdSq, eJ8PK, eiIJY,
+	eLfhE, eqtva,
+	eUIHr, eHuBV,
+	eL9j0,
+	ehAv0,
+	eepel, e7cl7, eVyfo,
+	e9W1i, e65OV,
+	eOfDg, eyZr2, eCpMV, ej46b,
+	eXKGU, eTqqg,
+	enuAX,
+	eBqnE, eUGJi,
+	eJJJN,
+	efr1t, eAmEc, eRIlW,
+	ecaCZ, eatAI,
+	eTDHJ, eThxs,
+	eV4XT, e4KLl, e5kcX,
+	ef23G, eTHwG,
+	eOvs7, eIT3r, eChTa,
+	e7QIN, eCxfB,
+	ePEMR,
+	eZzI4, evS6z,
+	eVFK6, eJtoP, ewfXa,
+	eT8RD, ezsso,
+	eqvsl, ewy5W, evNnO,
+	euN4a, eD9Xa, e1zUf, e1Jtd,
+	eO6gm, eZRuH,
+	eatwC, eNF93,
+	eKsRh, ehCS1,
+	ebfIG, eYTNY,
+	eDVb7, eSdsM, eJ6cV, eZ3W5, e4Ax6,
+	eTJTj, epub9, eaPx1, eCvTs, eokc8, ebFR1, elSRV, emvPS, eud4z,
+	e5e8D, eq6dM, eYub3,
+	ekdpw, er5xU,
+	enOVx, e3uDn, e4umf,
+	eqTfO, eCWHD, eXqKV, e2kcQ,
+	e5exM, ebqxw, eC4Hg, e9I4v, exztK,
+	eJGu5, eeFs4, egSMU,
+	ewSPo, eSyI7, e8lvt, ed7Gq, e1g6t,
+	eyWEK, e18fN, ezVsq, eHrpk, eRtWJ, e891m, eD6OX, ewqcP, eFuMX, eXSHk, ez5h2, ePKJQ, eQbId, ejW53,
+	e3Rfy, eBUnZ,
+	eTCAv,
+	efIEy, euqBD, eJMsp, eZPaN,
+	ekydd, efCHg,
+	egDN9, eHGN4, eb8Im, eldHO, eOZ0v, eyrUg, erV6F, euiqQ, ePqXz, eueOS, er6nv, eOawk, eIVCn,
+	e2KtR, eQen3,
+	ervnm, eEM4s,
+	evunP, eYgrR,
+	e7i0o, eq1Jv, eCHs5, ekrd5, ewAnY, eZpmo,
+	eampa, e1ovA, eFLNx, es7yB,
+	eKK2D, ekNQf, eSifS,
+	e9AEB, eWb4n, eVyyv,
+	eeMJq, efvad,
+	eCjZk, eNlwy,
+	eNPbh, eiB1G, eLIPv,
+	eRjNP,
+	e2i90,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e40B7, etmIz, eevSQ,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	er3SE, eSCvt, eS2y6, eU4Uh, eD2j9, eymRk, eUSHf, e7BTX,
+	eBei9, eYily,
+	efIvA,
+	eN6cp, e3HLY,
+	e6f1H, e0lDS,
+	elVtF,
+	eOfYK, ed9Ix,
+	e4Qjv, e9VZ2,
+	eKxWL, e3U8d, e4Z0M, emcuX,
+	ehBNL, eKrpY, eQWqf,
+	e8Fgb,
+	e41aT, eatE3, edkE6, elxVT, ePBWa, eejVE, elPVp,
+	ejSZe, eZ6YT, eblCz, e2Bdr, ekNp6, e1Nfy, ewNT3, ezUu7, enVnj,
+	ev4Mm, eQLkB, eh7s8, ep0pb, eMml6, eCzCC, eTFRT, eHqkk,
+	eH8WE, eDWvu, eRQb2, eFIoH, e1FmT, eoXzv, eCNfN, edMaY, eDsqs,
+	efLyN, eSfLr, eRSjV, eCaZp, eRxr7, eykzd, e0FMS, eWa3J, eHMkv, enXj2,
+	eEdPH, ex8Ph, eFdU9, euKsE,
+	eEy01, e8uzC, eW9u8, eXy0F, eEcIm, e8MWP, eKNkv, eOOhr, ehOes,
+	emg7D, eVG7w, euaTy, eWyWl,
+	eeiss, ewI8p, ei7Zd, et4BF, eawCn, eUHGR, e2zug, ecqsB,
+	ebsyB, eRWRF, ecUs2,
+	ey0kH, emS8Z, eHE6q, ewGhi, ehMnS, egT2x,
+	eRgY6, ea0wu,
+	e59K6, eNeUw, erYnM, eM395, eRKQs, eeSXl, eCC9E, eOEBr, eVRKI, eJHB4, esIBn,
+	ebJP8, eLXWJ,
+	eDaFx, epjN0, eK4AC, eW4JB,
+	e9Hft, eccY4,
+	eqd4x, eHsBP, eZxLq, e3Ky4, eToop, ePhjj, et0Kv, escf7, e00ou, eNakU, ejbVL, ezjTo, eTSUV,
+	e9U6e, eXCL0, eoeoF, ewodJ, eULIC, ei1Ni, eEWJK, etVFh,
+	exq0F, ewX2W,
+	eYvVX, etPBq, egvVZ, e26hp,
+	euCQY, efTk4, eJj0s, enC8h, eA3I8, ebI7x, egtTV, eCLH3, eIVZI, eycgA, ew5vq, eSrQ5, erR6S, e01tX,
+	eFigJ, eYV4e, e8IHl, e2ew5,
+	e68er, eIBHn, es1hI, eWJ99, epHvs, egYgO,
+	edJdR, eTEDz, eiMd9, e9RmR,
+	eMAm6, eSE8q, ex5WQ, eYIUV,
+	ezEFM, eV8sb, eLQ5d, eERn7,
+	e5ca5, eQY5R,
+	eIXkg, eE6vT,
+	eniof, ePneu,
+	e7FTm,
+	eKGul, e9SsX,
+	ef1ZL,
+	ehxcg, ewy1k, egUtC,
+	ewE8V, eaO15,
+	eDWwW,
+	evgY6, ekFAp, eOE3N,
+	egqeM, eeTwB,
+	eg7NW,
+	ez68Y, eWtwb, eIEZe,
+	eEz1S, eksS2, ei3cN,
+	ek3Wm, ebWuN, eosmO,
+	es2DT, eTwW6,
+	eADg9, e1xgP, escJ5,
+	ea2hV, ePvWL,
+	epTXT, eZyvB,
+	ey0rN, eYOPN,
+	eR9aj, eOMBK,
+	eDk45, eAqXF,
+	eAzbD, e2Pve,
+	efgaZ, eQbdO, edvc6, eN41l, eWV57, ek9Ah, enuQQ, e2ZN3, ePng6, eIHsI, enujD, e6kHp, ezqFo, elNCW, e6P9R, ehUbX, e1G62, eXCHK, eGuZY,
+	eeB0P, eaPL1,
+	ejeg2, e7RPe, e4AHS, eF3Dw, eFL2j, ef1to, e24Gp, eoDFN, eWgnJ, eyAvP,
+	ejjYq, eev7e, e6OQ8,
+	ec4RQ, eCqLJ,
+	eXv5n, eGlZc,
+	e7rRH, enBNI,
+	ekekE, eTC4J,
+	eiD2K, efUSa,
+	e247Z,
+	eC7ix, epZKp, ecs5K, eV0Kj, eeek0, e6Afq, ewlrl, eM4cm, emUAg,
+	eINQy, e0duc, egk6a, erEXc, es64V,
+	e5bau, eM3Nk, erHVx,
+	evCgh, e0wmG, eBwVQ, euZsK,
+	e1Sg6, eiE3V, eLHd3,
+	eLyR0, ell7u, eZz1u, eQPjT, ew440,
+	eCR4Q, eTWNY, ejkQC,
+	eboQO, eyVMw, eXPsb, eE9HD,
+	eZ8QA, eebMA, eOgLc,
+	eY5MD, e2GAC, ee4lr, ebPuI,
+	eNhz2, eHpub, eVHqx,
+	eA13L, esLoF, eQ05G, ekfpg, en6xY,
+	e3r8l, euB1Z, evgP5,
+	euifC, eZTeO, emqFp, eduJm, e3nC6,
+	egHuB, eFqrn, e32ep,
+	eiaPf, e2XLj, eOSF7, e6LpG, eTmqf,
+	eZXzO, e3sW0, e5Jci,
+	eQ1WJ, ePNjT, eESol, e8QB8,
+	e0s8B, eT3qK, eJ029,
+	eIrUk, eeYGa, eYNbM, e3PwL,
+	eOhoF, eYOyM, ego2F,
+	efgpu, exuYr, e6hM1, e1ZSe, eRjPG,
+	erd95, etkcE, e7CXU,
+	e47wA, etLYg, ema0v, eMzn6,
+	ew1Ev, ecdjx, eEbs0,
+	ebW1G, eowRD, ebtr4, eiYf6,
+	eTT93, en1Dn, ep7x4,
+	eDCTr, eYy1R, eU4bM, emmMM, evcO8,
+	eta3q, eQL7F, eDNV9,
+	eYep5, eyjEo, eFg8N, ewpB9, eYYIJ,
+	exfBt, eN7M7, egGnB,
+	eWtc1, e3RDs, e9nv6, eXM3v,
+	ePerk, eQPur, eoBWW,
+	e865Z, eCC1J, eu01T, ezRbU, eQX7H,
+	eN7bk, ezHMF, eIgFK,
+	e6qZD, efixH, e6X22, eLUoD,
+	eNRjg, eE91Y, estUX,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e3F1y, ejgeP, eMoiR, eo2xP, ey9dX,
+	ePLN4, ecZvr, eQbEj,
+	eHND3, eWZqv, ecjLM, eRVMT, eLTf1,
+	e3mwH, eQGHx, el72y,
+	ep42x, ecOAj,
+	ephyG, eWJxO, ewXe5, eDcvX,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	epHJg, eGjyk, esiWa, eEK8b, eWxKs, e8eUX, egE44, egk5l, e6BCv,
+	e81H7, eIFXF, eiEXH,
+	eygel, eHVaE, eTpRp, eo3H7, eNNIo, eVmwX,
+	eJrmb, eVLLj,
+	eeBls, eoEdA, eVBf2, exXiM, exAAW, etiw1, eXcX8, eF4vK, eRFQs, eXh4G, e0c6o,
+	e9akE,
+	ekLMA, ej3k3, e3ZB9, eHn27, ezuFF, eOrp5, eIG8Y, eoMvK,
+	eEeAk,
+	e0rsN, e1ll1, eaw5X, eBKbi,
+	ecuH2,
+	eDVne, ejpct, e3mPh, eqy4N, euH88, eQtLT,
+	eIIOz smithy.SchemaExtensions
+
+var i08ET = n("AcceptGrant")
+var ihPkp = n("CheckInLicense")
+var il6Rd = n("CheckoutBorrowLicense")
+var iwulF = n("CheckoutLicense")
+var iYiYo = n("CreateGrant")
+var iAAdr = n("CreateGrantVersion")
+var iaZ68 = n("CreateLicense")
+var iOzE1 = n("CreateLicenseAssetGroup")
+var iEIpY = n("CreateLicenseAssetRuleset")
+var iqZ5b = n("CreateLicenseConfiguration")
+var iaVoy = n("CreateLicenseConversionTaskForResource")
+var iuJQb = n("CreateLicenseManagerReportGenerator")
+var iBVyi = n("CreateLicenseVersion")
+var iCJs1 = n("CreateToken")
+var iGuQd = n("DeleteGrant")
+var irBlo = n("DeleteLicense")
+var iOgeK = n("DeleteLicenseAssetGroup")
+var iqSYg = n("DeleteLicenseAssetRuleset")
+var iRNgg = n("DeleteLicenseConfiguration")
+var iMyIv = n("DeleteLicenseManagerReportGenerator")
+var iplQp = n("DeleteToken")
+var iU2Lb = n("ExtendLicenseConsumption")
+var iZnkP = n("GetAccessToken")
+var i4A0R = n("GetGrant")
+var ibPQk = n("GetLicense")
+var iKbl1 = n("GetLicenseAssetGroup")
+var iWdHC = n("GetLicenseAssetRuleset")
+var iB6Yc = n("GetLicenseConfiguration")
+var i76CK = n("GetLicenseConversionTask")
+var i9ZZL = n("GetLicenseManagerReportGenerator")
+var ijJDh = n("GetLicenseUsage")
+var iAQ9q = n("GetServiceSettings")
+var ithlR = n("ListAssetsForLicenseAssetGroup")
+var i3iAN = n("ListAssociationsForLicenseConfiguration")
+var iEedE = n("ListDistributedGrants")
+var iMCnK = n("ListFailuresForLicenseConfigurationOperations")
+var idFUt = n("ListLicenseAssetGroups")
+var i982G = n("ListLicenseAssetRulesets")
+var ilOST = n("ListLicenseConfigurations")
+var io5Nw = n("ListLicenseConfigurationsForOrganization")
+var iQYIv = n("ListLicenseConversionTasks")
+var iD4ss = n("ListLicenseManagerReportGenerators")
+var iJCxm = n("ListLicenses")
+var ir7Ap = n("ListLicenseSpecificationsForResource")
+var iKJl5 = n("ListLicenseVersions")
+var iYKpJ = n("ListReceivedGrants")
+var iccEU = n("ListReceivedGrantsForOrganization")
+var iWAqv = n("ListReceivedLicenses")
+var i3ChH = n("ListReceivedLicensesForOrganization")
+var iUTyE = n("ListResourceInventory")
+var iM9Sf = n("ListTagsForResource")
+var iKvgd = n("ListTokens")
+var iW2KS = n("ListUsageForLicenseConfiguration")
+var iHYfv = n("RejectGrant")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iI0pE = n("UpdateLicenseAssetGroup")
+var iXXYQ = n("UpdateLicenseAssetRuleset")
+var i3o6O = n("UpdateLicenseConfiguration")
+var iHNh3 = n("UpdateLicenseManagerReportGenerator")
+var iKxmg = n("UpdateLicenseSpecificationsForResource")
+var ihAan = n("UpdateServiceSettings")
+var iNlJN = n("AWSLicenseManager")
+var irhKV = n("AccessDeniedException")
+var iKt3s = n("ActivationOverrideBehavior")
+var ir0Ek = n("AllowedOperation")
+var iZxHs = n("AllowedOperationList")
+var igX2T = n("AndRuleStatement")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var ih1JZ = n("Asset")
+var iG4Ne = n("AssetList")
+var ihHKe = n("AuthorizationException")
+var i04CW = n("AutomatedDiscoveryInformation")
+var iQ92R = n("Boolean")
+var icwUK = n("BorrowConfiguration")
+var iKMX7 = n("BoxBoolean")
+var idHqx = n("BoxInteger")
+var iyMxK = n("BoxLong")
+var iYGVY = n("CheckoutType")
+var idzfO = n("ClientRequestToken")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iyxKY = n("ConsumedLicenseSummary")
+var iVmyT = n("ConsumedLicenseSummaryList")
+var iLLhr = n("ConsumptionConfiguration")
+var i6SPC = n("CrossAccountDiscoveryServiceStatus")
+var iFKLs = n("CrossRegionDiscoveryStatus")
+var iQBxG = n("DateTime")
+var iLmRK = n("DatetimeRange")
+var iew2Z = n("DigitalSignatureMethod")
+var i1h5i = n("Entitlement")
+var iAH3m = n("EntitlementData")
+var i38xg = n("EntitlementDataList")
+var iRnp5 = n("EntitlementDataUnit")
+var ipq7c = n("EntitlementList")
+var iFurl = n("EntitlementNotAllowedException")
+var ivnWz = n("EntitlementUnit")
+var iGv1A = n("EntitlementUsage")
+var i3k7G = n("EntitlementUsageList")
+var iA7Mz = n("FailedDependencyException")
+var iq2Rq = n("Filter")
+var iVreJ = n("FilterLimitExceededException")
+var iWXeG = n("FilterList")
+var iaAOg = n("FilterName")
+var i0Bz0 = n("Filters")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var ie7r4 = n("Grant")
+var iD1FV = n("GrantedLicense")
+var iCVye = n("GrantedLicenseList")
+var i2xwE = n("GrantList")
+var icuFa = n("GrantStatus")
+var iG8vX = n("GrantType")
+var i3ZEd = n("InstanceRuleStatement")
+var iaffA = n("Integer")
+var iKsSt = n("InvalidParameterValueException")
+var iwoc1 = n("InvalidResourceStateException")
+var iWXJt = n("InventoryFilter")
+var iVXud = n("InventoryFilterCondition")
+var iP4td = n("InventoryFilterList")
+var ik1KM = n("ISO8601DateTime")
+var ia2vd = n("Issuer")
+var iaROZ = n("IssuerDetails")
+var iUPPP = n("License")
+var ivToe = n("LicenseAssetGroup")
+var iY8uf = n("LicenseAssetGroupConfiguration")
+var ioi1M = n("LicenseAssetGroupConfigurationList")
+var ioLeg = n("LicenseAssetGroupList")
+var inAxR = n("LicenseAssetGroupProperty")
+var irBs6 = n("LicenseAssetGroupPropertyList")
+var ippit = n("LicenseAssetGroupStatus")
+var i1EoY = n("LicenseAssetResourceDescription")
+var idOMK = n("LicenseAssetResourceName")
+var iazdy = n("LicenseAssetRule")
+var iRu1x = n("LicenseAssetRuleList")
+var igxPT = n("LicenseAssetRuleset")
+var i7hVq = n("LicenseAssetRulesetArnList")
+var iyI5l = n("LicenseAssetRulesetList")
+var i3eep = n("LicenseConfiguration")
+var iYYvH = n("LicenseConfigurationAssociation")
+var iK6dF = n("LicenseConfigurationAssociations")
+var iX6he = n("LicenseConfigurationRuleStatement")
+var i2A3t = n("LicenseConfigurations")
+var iUdkc = n("LicenseConfigurationStatus")
+var iaO6F = n("LicenseConfigurationUsage")
+var iKSzL = n("LicenseConfigurationUsageList")
+var iHc2F = n("LicenseConversionContext")
+var i3VfZ = n("LicenseConversionTask")
+var i35ac = n("LicenseConversionTaskId")
+var iULqA = n("LicenseConversionTasks")
+var iXlVJ = n("LicenseConversionTaskStatus")
+var iZJxX = n("LicenseCountingType")
+var iJHwW = n("LicenseDeletionStatus")
+var ivMdF = n("LicenseList")
+var imlUi = n("LicenseOperationFailure")
+var iYyng = n("LicenseOperationFailureList")
+var isCTW = n("LicenseRuleStatement")
+var ipiza = n("LicenseSpecification")
+var i5J6n = n("LicenseSpecifications")
+var iCq4O = n("LicenseStatus")
+var iLfhE = n("LicenseUsage")
+var iUIHr = n("LicenseUsageException")
+var iL9j0 = n("Location")
+var ihAv0 = n("Long")
+var iepel = n("ManagedResourceSummary")
+var i9W1i = n("ManagedResourceSummaryList")
+var iOfDg = n("MatchingRuleStatement")
+var iXKGU = n("MatchingRuleStatementList")
+var inuAX = n("MaxSize100")
+var iBqnE = n("MaxSize3StringList")
+var iJJJN = n("Message")
+var ifr1t = n("Metadata")
+var icaCZ = n("MetadataList")
+var iTDHJ = n("NoEntitlementsAllowedException")
+var iV4XT = n("Options")
+var if23G = n("OrganizationConfiguration")
+var iOvs7 = n("OrRuleStatement")
+var i7QIN = n("PrincipalArnList")
+var iPEMR = n("ProductCodeId")
+var iZzI4 = n("ProductCodeList")
+var iVFK6 = n("ProductCodeListItem")
+var iT8RD = n("ProductCodeType")
+var iqvsl = n("ProductInformation")
+var iuN4a = n("ProductInformationFilter")
+var iO6gm = n("ProductInformationFilterList")
+var iatwC = n("ProductInformationList")
+var iKsRh = n("ProvisionalConfiguration")
+var ibfIG = n("RateLimitExceededException")
+var iDVb7 = n("ReceivedMetadata")
+var iTJTj = n("ReceivedStatus")
+var i5e8D = n("RedirectException")
+var ikdpw = n("RegionStatus")
+var inOVx = n("RegionStatusMap")
+var iqTfO = n("RenewType")
+var i5exM = n("ReportContext")
+var iJGu5 = n("ReportFrequency")
+var iwSPo = n("ReportFrequencyType")
+var iyWEK = n("ReportGenerator")
+var i3Rfy = n("ReportGeneratorList")
+var iTCAv = n("ReportGeneratorName")
+var ifIEy = n("ReportType")
+var ikydd = n("ReportTypeList")
+var igDN9 = n("ResourceInventory")
+var i2KtR = n("ResourceInventoryList")
+var irvnm = n("ResourceLimitExceededException")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var iampa = n("RuleStatement")
+var iKK2D = n("S3Location")
+var i9AEB = n("ScriptRuleStatement")
+var ieMJq = n("ScriptRuleStatementList")
+var iCjZk = n("ServerInternalException")
+var iNPbh = n("ServiceStatus")
+var iRjNP = n("SignedToken")
+var i2i90 = n("StatusReasonMessage")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i40B7 = n("Tag")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var ir3SE = n("TokenData")
+var iBei9 = n("TokenList")
+var ifIvA = n("TokenString")
+var iN6cp = n("TokenType")
+var i6f1H = n("UnsupportedDigitalSignatureMethodException")
+var ilVtF = n("UsageOperation")
+var iOfYK = n("ValidationException")
+var i4Qjv = n("AcceptGrantRequest")
+var iKxWL = n("AcceptGrantResponse")
+var ihBNL = n("CheckInLicenseRequest")
+var i8Fgb = n("CheckInLicenseResponse")
+var i41aT = n("CheckoutBorrowLicenseRequest")
+var ijSZe = n("CheckoutBorrowLicenseResponse")
+var iv4Mm = n("CheckoutLicenseRequest")
+var iH8WE = n("CheckoutLicenseResponse")
+var ifLyN = n("CreateGrantRequest")
+var iEdPH = n("CreateGrantResponse")
+var iEy01 = n("CreateGrantVersionRequest")
+var img7D = n("CreateGrantVersionResponse")
+var ieiss = n("CreateLicenseAssetGroupRequest")
+var ibsyB = n("CreateLicenseAssetGroupResponse")
+var iy0kH = n("CreateLicenseAssetRulesetRequest")
+var iRgY6 = n("CreateLicenseAssetRulesetResponse")
+var i59K6 = n("CreateLicenseConfigurationRequest")
+var ibJP8 = n("CreateLicenseConfigurationResponse")
+var iDaFx = n("CreateLicenseConversionTaskForResourceRequest")
+var i9Hft = n("CreateLicenseConversionTaskForResourceResponse")
+var iqd4x = n("CreateLicenseRequest")
+var i9U6e = n("CreateLicenseManagerReportGeneratorRequest")
+var ixq0F = n("CreateLicenseManagerReportGeneratorResponse")
+var iYvVX = n("CreateLicenseResponse")
+var iuCQY = n("CreateLicenseVersionRequest")
+var iFigJ = n("CreateLicenseVersionResponse")
+var i68er = n("CreateTokenRequest")
+var idJdR = n("CreateTokenResponse")
+var iMAm6 = n("DeleteGrantRequest")
+var izEFM = n("DeleteGrantResponse")
+var i5ca5 = n("DeleteLicenseAssetGroupRequest")
+var iIXkg = n("DeleteLicenseAssetGroupResponse")
+var iniof = n("DeleteLicenseAssetRulesetRequest")
+var i7FTm = n("DeleteLicenseAssetRulesetResponse")
+var iKGul = n("DeleteLicenseConfigurationRequest")
+var if1ZL = n("DeleteLicenseConfigurationResponse")
+var ihxcg = n("DeleteLicenseRequest")
+var iwE8V = n("DeleteLicenseManagerReportGeneratorRequest")
+var iDWwW = n("DeleteLicenseManagerReportGeneratorResponse")
+var ivgY6 = n("DeleteLicenseResponse")
+var igqeM = n("DeleteTokenRequest")
+var ig7NW = n("DeleteTokenResponse")
+var iz68Y = n("ExtendLicenseConsumptionRequest")
+var iEz1S = n("ExtendLicenseConsumptionResponse")
+var ik3Wm = n("GetAccessTokenRequest")
+var is2DT = n("GetAccessTokenResponse")
+var iADg9 = n("GetGrantRequest")
+var ia2hV = n("GetGrantResponse")
+var ipTXT = n("GetLicenseAssetGroupRequest")
+var iy0rN = n("GetLicenseAssetGroupResponse")
+var iR9aj = n("GetLicenseAssetRulesetRequest")
+var iDk45 = n("GetLicenseAssetRulesetResponse")
+var iAzbD = n("GetLicenseConfigurationRequest")
+var ifgaZ = n("GetLicenseConfigurationResponse")
+var ieB0P = n("GetLicenseConversionTaskRequest")
+var ijeg2 = n("GetLicenseConversionTaskResponse")
+var ijjYq = n("GetLicenseRequest")
+var ic4RQ = n("GetLicenseManagerReportGeneratorRequest")
+var iXv5n = n("GetLicenseManagerReportGeneratorResponse")
+var i7rRH = n("GetLicenseResponse")
+var ikekE = n("GetLicenseUsageRequest")
+var iiD2K = n("GetLicenseUsageResponse")
+var i247Z = n("GetServiceSettingsRequest")
+var iC7ix = n("GetServiceSettingsResponse")
+var iINQy = n("ListAssetsForLicenseAssetGroupRequest")
+var i5bau = n("ListAssetsForLicenseAssetGroupResponse")
+var ivCgh = n("ListAssociationsForLicenseConfigurationRequest")
+var i1Sg6 = n("ListAssociationsForLicenseConfigurationResponse")
+var iLyR0 = n("ListDistributedGrantsRequest")
+var iCR4Q = n("ListDistributedGrantsResponse")
+var iboQO = n("ListFailuresForLicenseConfigurationOperationsRequest")
+var iZ8QA = n("ListFailuresForLicenseConfigurationOperationsResponse")
+var iY5MD = n("ListLicenseAssetGroupsRequest")
+var iNhz2 = n("ListLicenseAssetGroupsResponse")
+var iA13L = n("ListLicenseAssetRulesetsRequest")
+var i3r8l = n("ListLicenseAssetRulesetsResponse")
+var iuifC = n("ListLicenseConfigurationsForOrganizationRequest")
+var igHuB = n("ListLicenseConfigurationsForOrganizationResponse")
+var iiaPf = n("ListLicenseConfigurationsRequest")
+var iZXzO = n("ListLicenseConfigurationsResponse")
+var iQ1WJ = n("ListLicenseConversionTasksRequest")
+var i0s8B = n("ListLicenseConversionTasksResponse")
+var iIrUk = n("ListLicenseManagerReportGeneratorsRequest")
+var iOhoF = n("ListLicenseManagerReportGeneratorsResponse")
+var ifgpu = n("ListLicensesRequest")
+var ird95 = n("ListLicensesResponse")
+var i47wA = n("ListLicenseSpecificationsForResourceRequest")
+var iw1Ev = n("ListLicenseSpecificationsForResourceResponse")
+var ibW1G = n("ListLicenseVersionsRequest")
+var iTT93 = n("ListLicenseVersionsResponse")
+var iDCTr = n("ListReceivedGrantsForOrganizationRequest")
+var ita3q = n("ListReceivedGrantsForOrganizationResponse")
+var iYep5 = n("ListReceivedGrantsRequest")
+var ixfBt = n("ListReceivedGrantsResponse")
+var iWtc1 = n("ListReceivedLicensesForOrganizationRequest")
+var iPerk = n("ListReceivedLicensesForOrganizationResponse")
+var i865Z = n("ListReceivedLicensesRequest")
+var iN7bk = n("ListReceivedLicensesResponse")
+var i6qZD = n("ListResourceInventoryRequest")
+var iNRjg = n("ListResourceInventoryResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i3F1y = n("ListTokensRequest")
+var iPLN4 = n("ListTokensResponse")
+var iHND3 = n("ListUsageForLicenseConfigurationRequest")
+var i3mwH = n("ListUsageForLicenseConfigurationResponse")
+var ip42x = n("RejectGrantRequest")
+var iphyG = n("RejectGrantResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipHJg = n("UpdateLicenseAssetGroupRequest")
+var i81H7 = n("UpdateLicenseAssetGroupResponse")
+var iygel = n("UpdateLicenseAssetRulesetRequest")
+var iJrmb = n("UpdateLicenseAssetRulesetResponse")
+var ieBls = n("UpdateLicenseConfigurationRequest")
+var i9akE = n("UpdateLicenseConfigurationResponse")
+var ikLMA = n("UpdateLicenseManagerReportGeneratorRequest")
+var iEeAk = n("UpdateLicenseManagerReportGeneratorResponse")
+var i0rsN = n("UpdateLicenseSpecificationsForResourceRequest")
+var icuH2 = n("UpdateLicenseSpecificationsForResourceResponse")
+var iDVne = n("UpdateServiceSettingsRequest")
+var iIIOz = n("UpdateServiceSettingsResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://license-manager.amazonaws.com/doc/2018_08_01"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceAccessDenied",
+	StatusCode: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AuthorizationFailure",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "FailedDependency",
+	StatusCode: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "FilterLimitExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "item"}}, DirectMask: 0x8}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValueProvided",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LicenseUsageFailure",
+	StatusCode: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "RateLimitExceeded",
+	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 308}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Location"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceLimitExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResource.NotFound",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
+	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+
+var mrhKV = l(&sxSnA)
+var mKt3s = l(&s8VFs, &sUeMF)
+var mr0Ek = l(&seesa, &sXyxV, &sh9q7, &sfEAX, &sELYb, &sWvsE, &sTBPD, &sXttp)
+var mZxHs = l(&sjZm5)
+var mgX2T = l(&sSGLM, &sYF7w)
+var mz0F0 = l(&sJcM8)
+var mh1JZ = l(&scAEC, &sL5Fa)
+var mG4Ne = l(&szAP0)
+var mhHKe = l(&spnsf)
+var m04CW = l(&sbp4X)
+var mcwUK = l(&sHdr7, &s2SWD)
+var mYGVY = l(&svI2B, &ssUqA)
+var mrXRE = l(&sNc7w)
+var myxKY = l(&sVvVO, &sV4ES)
+var mVmyT = l(&sAkWw)
+var mLLhr = l(&sSw4a, &srCtb, &sM11M)
+var m6SPC = l(&s5gCM)
+var mFKLs = l(&sKhXc)
+var mLmRK = l(&sLURl, &sQNch)
+var mew2Z = l(&smkIH)
+var m1h5i = l(&scGlH, &sSgoU, &sQzP4, &szFK2, &s2lfZ, &s4Tr8)
+var mAH3m = l(&sFJV0, &szmpZ, &sh3zV)
+var m38xg = l(&sIPJr)
+var mRnp5 = lh(&hRnp5, &sYFvE, &sUip5, &s40QB, &sPWFq, &saudQ, &sUtDn, &s7NHU, &sCfYF, &seim9, &sFeDn, &skAz6, &sqXWc, &spsS5, &svzkV, &ssebr, &sXS5U, &sge7j, &sGfZm, &ssN1N, &sW73I, &srrEa, &sktcT, &skOM0, &sHIvM, &sk264, &spibk, &sXIaQ)
+var mpq7c = l(&sQZlG)
+var mFurl = l(&sQWXu)
+var mvnWz = lh(&hvnWz, &st5Ey, &szTP0, &sprGx, &s6ZOE, &sLTSd, &sz3Op, &sRVrV, &siTxi, &s4fuE, &sdzr5, &sq8di, &sSfmJ, &sGSgJ, &s5nYc, &s34Gx, &s4mg6, &s5qOr, &sxzQK, &sf7hg, &sL8Bs, &s898k, &s0YP5, &s2rJ7, &s3SWM, &s0Prj, &sM6bk, &sxiz6)
+var mGv1A = l(&sgd3j, &svlK0, &sn6AD, &strpl)
+var m3k7G = l(&sDZC1)
+var mA7Mz = l(&sqeGa, &suKf1)
+var mq2Rq = l(&sioYp, &sezw1)
+var mVreJ = l(&sdS13)
+var mWXeG = l(&sYLE4)
+var m0Bz0 = l(&sCgzy)
+var mCagl = l(&sgy5m)
+var me7r4 = lh(&he7r4, &s7Ejm, &s6j8i, &sRrfW, &sWMGO, &sCOSs, &sBZux, &s07j9, &sORXp, &sFvEE, &sbQFX, &sD9Wj, &sIJoc)
+var mD1FV = lh(&hD1FV, &sq9bs, &sES0M, &sYIsL, &slNwW, &ssTrY, &sP65L, &sEB8u, &s5l1X, &sPxpG, &sFjWZ, &s3Nl4, &sA1eU, &sPQRC, &sqPa8, &s0StS)
+var mCVye = l(&shrb3)
+var m2xwE = l(&sZVLw)
+var mcuFa = lh(&hcuFa, &sW8KX, &szbIH, &snaIF, &sVVmw, &sF1GN, &s4YxW, &su0tH, &sIZml, &sRKdO)
+var mG8vX = l(&sRgmx, &sATsI)
+var m3ZEd = l(&sSUgq, &sbcEE, &sAD9I, &sanY1)
+var mKsSt = l(&spcHR)
+var mwoc1 = l(&snS9u)
+var mWXJt = l(&sIyL1, &seJme, &sZHEF)
+var mVXud = l(&smsxc, &sTt7G, &sZuUt, &sWMCk)
+var mP4td = l(&sueCM)
+var ma2vd = l(&sYHD6, &sIrAw)
+var maROZ = l(&s6q5q, &sNNoS, &sdoQw)
+var mUPPP = lh(&hUPPP, &s2SMN, &s7c2M, &sA2GG, &sIqBl, &sgZpB, &s1Sye, &si9kf, &skZlc, &sQCXC, &sHh2A, &s27GD, &seWE4, &saVZC, &s04O6)
+var mvToe = lh(&hvToe, &srGVe, &sXQBe, &sujSv, &sh8Gs, &siiMi, &soTYb, &smwpx, &si2h0, &s2TZ4, &sp1tX)
+var mY8uf = l(&sAqKn)
+var moi1M = l(&siRb7)
+var moLeg = l(&s7MA5)
+var mnAxR = l(&sFcg6, &seyhs)
+var mrBs6 = l(&snpna)
+var mppit = l(&srRVp, &suKCH, &sKiP4)
+var mazdy = l(&srAID)
+var mRu1x = l(&s1GwH)
+var mgxPT = l(&sGcYK, &s5prU, &s13y0, &swvz7)
+var m7hVq = l(&smlMf)
+var myI5l = l(&sxhXd)
+var m3eep = lh(&h3eep, &s0a0N, &suZAg, &smK4H, &sf46g, &s2r94, &srqxb, &sfLwa, &s7ph0, &sXARe, &sFLfA, &syfLW, &sbYMu, &swab0, &sWDo4, &sUt1z, &s8m2r, &smNTz)
+var mYYvH = l(&s5wrT, &sBpGZ, &sQWaX, &s9bxa, &syK3S)
+var mK6dF = l(&syQRZ)
+var mX6he = l(&sgY9z, &sSqy5, &sr5EG)
+var m2A3t = l(&sZ8NV)
+var mUdkc = l(&s2AKn, &sl6cg)
+var maO6F = l(&sKMAI, &shW8m, &sX7ln, &sobw7, &sFmQm, &smGRk)
+var mKSzL = l(&srhDg)
+var mHc2F = l(&spNBC, &svV9U)
+var m3VfZ = lh(&h3VfZ, &s31Mo, &ssC7u, &seoDb, &s2XrO, &sQo84, &s2Whi, &stn3k, &sDgWw, &sP9yY)
+var mULqA = l(&sWxmy)
+var mXlVJ = l(&sfKQ5, &sJv2i, &sKrLi)
+var mZJxX = l(&sFRJt, &sGhqq, &soiVZ, &sHjzr)
+var mJHwW = l(&sv6Wn, &saswb)
+var mvMdF = l(&silep)
+var mmlUi = l(&s7F8O, &sbMCY, &sLncL, &sTzF3, &sJQiY, &s8hs8, &sMSXW, &sbV3g)
+var mYyng = l(&s6XaV)
+var msCTW = l(&sYM4l, &sMxjf, &scg2Z)
+var mpiza = l(&sJVao, &s9Bkq)
+var m5J6n = l(&sMNi0)
+var mCq4O = l(&sdMKG, &sSkTe, &se0JN, &sTCRk, &stdSq, &sJ8PK, &siIJY)
+var mLfhE = l(&sqtva)
+var mUIHr = l(&sHuBV)
+var mepel = l(&s7cl7, &sVyfo)
+var m9W1i = l(&s65OV)
+var mOfDg = l(&syZr2, &sCpMV, &sj46b)
+var mXKGU = l(&sTqqg)
+var mBqnE = l(&sUGJi)
+var mfr1t = l(&sAmEc, &sRIlW)
+var mcaCZ = l(&satAI)
+var mTDHJ = l(&sThxs)
+var mV4XT = l(&s4KLl, &s5kcX)
+var mf23G = l(&sTHwG)
+var mOvs7 = l(&sIT3r, &sChTa)
+var m7QIN = l(&sCxfB)
+var mZzI4 = l(&svS6z)
+var mVFK6 = l(&sJtoP, &swfXa)
+var mT8RD = l(&szsso)
+var mqvsl = l(&swy5W, &svNnO)
+var muN4a = l(&sD9Xa, &s1zUf, &s1Jtd)
+var mO6gm = l(&sZRuH)
+var matwC = l(&sNF93)
+var mKsRh = l(&shCS1)
+var mbfIG = l(&sYTNY)
+var mDVb7 = l(&sSdsM, &sJ6cV, &sZ3W5, &s4Ax6)
+var mTJTj = l(&spub9, &saPx1, &sCvTs, &sokc8, &sbFR1, &slSRV, &smvPS, &sud4z)
+var m5e8D = l(&sq6dM, &sYub3)
+var mkdpw = l(&sr5xU)
+var mnOVx = l(&s3uDn, &s4umf)
+var mqTfO = l(&sCWHD, &sXqKV, &s2kcQ)
+var m5exM = l(&sbqxw, &sC4Hg, &s9I4v, &sxztK)
+var mJGu5 = l(&seFs4, &sgSMU)
+var mwSPo = l(&sSyI7, &s8lvt, &sd7Gq, &s1g6t)
+var myWEK = lh(&hyWEK, &s18fN, &szVsq, &sHrpk, &sRtWJ, &s891m, &sD6OX, &swqcP, &sFuMX, &sXSHk, &sz5h2, &sPKJQ, &sQbId, &sjW53)
+var m3Rfy = l(&sBUnZ)
+var mfIEy = l(&suqBD, &sJMsp, &sZPaN)
+var mkydd = l(&sfCHg)
+var mgDN9 = lh(&hgDN9, &sHGN4, &sb8Im, &sldHO, &sOZ0v, &syrUg, &srV6F, &suiqQ, &sPqXz, &sueOS, &sr6nv, &sOawk, &sIVCn)
+var m2KtR = l(&sQen3)
+var mrvnm = l(&sEM4s)
+var mvunP = l(&sYgrR)
+var m7i0o = l(&sq1Jv, &sCHs5, &skrd5, &swAnY, &sZpmo)
+var mampa = l(&s1ovA, &sFLNx, &ss7yB)
+var mKK2D = l(&skNQf, &sSifS)
+var m9AEB = l(&sWb4n, &sVyyv)
+var meMJq = l(&sfvad)
+var mCjZk = l(&sNlwy)
+var mNPbh = l(&siB1G, &sLIPv)
+var m8AwC = l(&sC1Gl)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mr3SE = l(&sSCvt, &sS2y6, &sU4Uh, &sD2j9, &symRk, &sUSHf, &s7BTX)
+var mBei9 = l(&sYily)
+var mN6cp = l(&s3HLY)
+var m6f1H = l(&s0lDS)
+var mOfYK = l(&sd9Ix)
+var m4Qjv = l(&s9VZ2)
+var mKxWL = l(&s3U8d, &s4Z0M, &smcuX)
+var mhBNL = l(&sKrpY, &sQWqf)
+var m41aT = l(&satE3, &sdkE6, &slxVT, &sPBWa, &sejVE, &slPVp)
+var mjSZe = l(&sZ6YT, &sblCz, &s2Bdr, &skNp6, &s1Nfy, &swNT3, &szUu7, &snVnj)
+var mv4Mm = l(&sQLkB, &sh7s8, &sp0pb, &sMml6, &sCzCC, &sTFRT, &sHqkk)
+var mH8WE = l(&sDWvu, &sRQb2, &sFIoH, &s1FmT, &soXzv, &sCNfN, &sdMaY, &sDsqs)
+var mfLyN = lh(&hfLyN, &sSfLr, &sRSjV, &sCaZp, &sRxr7, &sykzd, &s0FMS, &sWa3J, &sHMkv, &snXj2)
+var mEdPH = l(&sx8Ph, &sFdU9, &suKsE)
+var mEy01 = l(&s8uzC, &sW9u8, &sXy0F, &sEcIm, &s8MWP, &sKNkv, &sOOhr, &shOes)
+var mmg7D = l(&sVG7w, &suaTy, &sWyWl)
+var meiss = l(&swI8p, &si7Zd, &st4BF, &sawCn, &sUHGR, &s2zug, &scqsB)
+var mbsyB = l(&sRWRF, &scUs2)
+var my0kH = l(&smS8Z, &sHE6q, &swGhi, &shMnS, &sgT2x)
+var mRgY6 = l(&sa0wu)
+var m59K6 = lh(&h59K6, &sNeUw, &srYnM, &sM395, &sRKQs, &seSXl, &sCC9E, &sOEBr, &sVRKI, &sJHB4, &ssIBn)
+var mbJP8 = l(&sLXWJ)
+var mDaFx = l(&spjN0, &sK4AC, &sW4JB)
+var m9Hft = l(&sccY4)
+var mqd4x = lh(&hqd4x, &sHsBP, &sZxLq, &s3Ky4, &sToop, &sPhjj, &st0Kv, &sscf7, &s00ou, &sNakU, &sjbVL, &szjTo, &sTSUV)
+var m9U6e = l(&sXCL0, &soeoF, &swodJ, &sULIC, &si1Ni, &sEWJK, &stVFh)
+var mxq0F = l(&swX2W)
+var mYvVX = l(&stPBq, &sgvVZ, &s26hp)
+var muCQY = lh(&huCQY, &sfTk4, &sJj0s, &snC8h, &sA3I8, &sbI7x, &sgtTV, &sCLH3, &sIVZI, &sycgA, &sw5vq, &sSrQ5, &srR6S, &s01tX)
+var mFigJ = l(&sYV4e, &s8IHl, &s2ew5)
+var m68er = l(&sIBHn, &ss1hI, &sWJ99, &spHvs, &sgYgO)
+var mdJdR = l(&sTEDz, &siMd9, &s9RmR)
+var mMAm6 = l(&sSE8q, &sx5WQ, &sYIUV)
+var mzEFM = l(&sV8sb, &sLQ5d, &sERn7)
+var m5ca5 = l(&sQY5R)
+var mIXkg = l(&sE6vT)
+var mniof = l(&sPneu)
+var mKGul = l(&s9SsX)
+var mhxcg = l(&swy1k, &sgUtC)
+var mwE8V = l(&saO15)
+var mvgY6 = l(&skFAp, &sOE3N)
+var mgqeM = l(&seTwB)
+var mz68Y = l(&sWtwb, &sIEZe)
+var mEz1S = l(&sksS2, &si3cN)
+var mk3Wm = l(&sbWuN, &sosmO)
+var ms2DT = l(&sTwW6)
+var mADg9 = l(&s1xgP, &sscJ5)
+var ma2hV = l(&sPvWL)
+var mpTXT = l(&sZyvB)
+var my0rN = l(&sYOPN)
+var mR9aj = l(&sOMBK)
+var mDk45 = l(&sAqXF)
+var mAzbD = l(&s2Pve)
+var mfgaZ = lh(&hfgaZ, &sQbdO, &sdvc6, &sN41l, &sWV57, &sk9Ah, &snuQQ, &s2ZN3, &sPng6, &sIHsI, &snujD, &s6kHp, &szqFo, &slNCW, &s6P9R, &shUbX, &s1G62, &sXCHK, &sGuZY)
+var meB0P = l(&saPL1)
+var mjeg2 = lh(&hjeg2, &s7RPe, &s4AHS, &sF3Dw, &sFL2j, &sf1to, &s24Gp, &soDFN, &sWgnJ, &syAvP)
+var mjjYq = l(&sev7e, &s6OQ8)
+var mc4RQ = l(&sCqLJ)
+var mXv5n = l(&sGlZc)
+var m7rRH = l(&snBNI)
+var mkekE = l(&sTC4J)
+var miD2K = l(&sfUSa)
+var mC7ix = l(&spZKp, &scs5K, &sV0Kj, &seek0, &s6Afq, &swlrl, &sM4cm, &smUAg)
+var mINQy = l(&s0duc, &sgk6a, &srEXc, &ss64V)
+var m5bau = l(&sM3Nk, &srHVx)
+var mvCgh = l(&s0wmG, &sBwVQ, &suZsK)
+var m1Sg6 = l(&siE3V, &sLHd3)
+var mLyR0 = l(&sll7u, &sZz1u, &sQPjT, &sw440)
+var mCR4Q = l(&sTWNY, &sjkQC)
+var mboQO = l(&syVMw, &sXPsb, &sE9HD)
+var mZ8QA = l(&sebMA, &sOgLc)
+var mY5MD = l(&s2GAC, &se4lr, &sbPuI)
+var mNhz2 = l(&sHpub, &sVHqx)
+var mA13L = l(&ssLoF, &sQ05G, &skfpg, &sn6xY)
+var m3r8l = l(&suB1Z, &svgP5)
+var muifC = l(&sZTeO, &smqFp, &sduJm, &s3nC6)
+var mgHuB = l(&sFqrn, &s32ep)
+var miaPf = l(&s2XLj, &sOSF7, &s6LpG, &sTmqf)
+var mZXzO = l(&s3sW0, &s5Jci)
+var mQ1WJ = l(&sPNjT, &sESol, &s8QB8)
+var m0s8B = l(&sT3qK, &sJ029)
+var mIrUk = l(&seYGa, &sYNbM, &s3PwL)
+var mOhoF = l(&sYOyM, &sgo2F)
+var mfgpu = l(&sxuYr, &s6hM1, &s1ZSe, &sRjPG)
+var mrd95 = l(&stkcE, &s7CXU)
+var m47wA = l(&stLYg, &sma0v, &sMzn6)
+var mw1Ev = l(&scdjx, &sEbs0)
+var mbW1G = l(&sowRD, &sbtr4, &siYf6)
+var mTT93 = l(&sn1Dn, &sp7x4)
+var mDCTr = l(&sYy1R, &sU4bM, &smmMM, &svcO8)
+var mta3q = l(&sQL7F, &sDNV9)
+var mYep5 = l(&syjEo, &sFg8N, &swpB9, &sYYIJ)
+var mxfBt = l(&sN7M7, &sgGnB)
+var mWtc1 = l(&s3RDs, &s9nv6, &sXM3v)
+var mPerk = l(&sQPur, &soBWW)
+var m865Z = l(&sCC1J, &su01T, &szRbU, &sQX7H)
+var mN7bk = l(&szHMF, &sIgFK)
+var m6qZD = l(&sfixH, &s6X22, &sLUoD)
+var mNRjg = l(&sE91Y, &sstUX)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m3F1y = l(&sjgeP, &sMoiR, &so2xP, &sy9dX)
+var mPLN4 = l(&scZvr, &sQbEj)
+var mHND3 = l(&sWZqv, &scjLM, &sRVMT, &sLTf1)
+var m3mwH = l(&sQGHx, &sl72y)
+var mp42x = l(&scOAj)
+var mphyG = l(&sWJxO, &swXe5, &sDcvX)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mpHJg = l(&sGjyk, &ssiWa, &sEK8b, &sWxKs, &s8eUX, &sgE44, &sgk5l, &s6BCv)
+var m81H7 = l(&sIFXF, &siEXH)
+var mygel = l(&sHVaE, &sTpRp, &so3H7, &sNNIo, &sVmwX)
+var mJrmb = l(&sVLLj)
+var meBls = lh(&heBls, &soEdA, &sVBf2, &sxXiM, &sxAAW, &stiw1, &sXcX8, &sF4vK, &sRFQs, &sXh4G, &s0c6o)
+var mkLMA = l(&sj3k3, &s3ZB9, &sHn27, &szuFF, &sOrp5, &sIG8Y, &soMvK)
+var m0rsN = l(&s1ll1, &saw5X, &sBKbi)
+var mDVne = l(&sjpct, &s3mPh, &sqy4N, &suH88, &sQtLT)
+
+var hRnp5 = smithy.MemberHash{Seed: 1526, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 21, 27, 0, 11, 5, 0, 0, 15, 6, 23, 0, 14,
+	4, 0, 25, 10, 0, 0, 0, 24, 18, 0, 0, 9, 0, 0, 3, 0, 0, 0, 16, 13, 0, 0, 26, 0,
+	0, 12, 0, 0, 0, 19, 0, 20, 0, 17, 22, 7, 8, 0, 0, 1,
+}}
+var hvnWz = smithy.MemberHash{Seed: 1526, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 21, 27, 0, 11, 5, 0, 0, 15, 6, 23, 0, 14,
+	4, 0, 25, 10, 0, 0, 0, 24, 18, 0, 0, 9, 0, 0, 3, 0, 0, 0, 16, 13, 0, 0, 26, 0,
+	0, 12, 0, 0, 0, 19, 0, 20, 0, 17, 22, 7, 8, 0, 0, 1,
+}}
+var he7r4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 9, 0, 5, 0, 4, 0,
+	8, 0, 1, 12, 11, 3, 0, 7,
+}}
+var hD1FV = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 0, 3, 2, 1, 0, 0, 5, 4, 0, 0, 9, 0, 0, 0, 0, 0, 6, 13, 0, 0, 0,
+	12, 10, 7, 0, 11, 8, 14, 15,
+}}
+var hcuFa = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 1, 2, 0, 0, 0, 3, 0, 0, 6, 0, 0, 0, 0, 0,
+	4, 5, 0, 0, 0, 7, 0, 0,
+}}
+var hUPPP = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 0, 3, 2, 1, 0, 0, 5, 4, 0, 0, 9, 0, 0, 0, 0, 0, 6, 13, 0, 0, 0,
+	12, 10, 7, 0, 11, 8, 14, 0,
+}}
+var hvToe = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 6, 10, 5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 2, 9, 0, 0,
+	0, 0, 0, 0, 0, 7, 0, 3,
+}}
+var h3eep = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 1, 0, 9, 10, 0, 0, 4, 16,
+	7, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0, 17, 11, 0,
+	0, 0, 15, 0, 0, 0, 13, 0, 8, 0, 0, 0, 0, 0, 0, 6,
+}}
+var h3VfZ = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 5, 6, 0, 0, 0, 0, 7, 8, 4, 9, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hyWEK = smithy.MemberHash{Seed: 51, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 4, 0, 2, 11, 5, 0, 6, 10, 8, 0, 0, 12, 0, 0,
+	1, 0, 9, 13, 0, 0, 3, 0,
+}}
+var hgDN9 = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	10, 0, 0, 0, 0, 11, 3, 6, 9, 0, 0, 0, 0, 0, 0, 5, 0, 0, 8, 0, 0, 1, 0, 0,
+	0, 0, 12, 0, 2, 0, 7, 4,
+}}
+var hfLyN = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 7, 0, 2, 0, 3, 6, 0, 0, 0, 0, 0,
+	0, 5, 9, 1, 0, 0, 4, 0,
+}}
+var h59K6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 7, 0, 1, 0, 0, 0, 0, 0, 10, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+	0, 5, 3, 6, 0, 4, 8, 0,
+}}
+var hqd4x = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	5, 0, 4, 0, 0, 0, 9, 0, 0, 0, 0, 3, 6, 0, 0, 7, 12, 0, 0, 11, 0, 1, 0, 2,
+	0, 10, 0, 8, 0, 0, 0, 0,
+}}
+var huCQY = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 0, 10, 0, 0, 3, 8, 5, 6, 0, 2, 0, 0, 0, 1, 0, 0, 11, 0, 0, 12, 4, 0, 0,
+	0, 0, 0, 0, 13, 7, 0, 9,
+}}
+var hfgaZ = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	3, 0, 0, 0, 0, 8, 0, 0, 16, 0, 0, 0, 14, 0, 0, 0, 5, 0, 0, 0, 12, 0, 0, 0,
+	10, 0, 7, 17, 0, 0, 0, 0, 0, 1, 13, 0, 0, 4, 18, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+	0, 0, 0, 11, 0, 0, 0, 0, 6, 0, 0, 9, 0, 0, 0, 15,
+}}
+var hjeg2 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 6, 5, 0, 0, 0, 0, 7, 8, 4, 9, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var heBls = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	7, 0, 9, 0, 0, 0, 0, 6, 0, 0, 2, 0, 0, 10, 0, 0, 0, 0, 0, 0, 1, 8, 0, 5,
+	0, 0, 4, 3, 0, 0, 0, 0,
+}}
+
+var s08ET = s(&i08ET, nil, nil, kO, &e08ET)
+var shPkp = s(&ihPkp, nil, nil, kO, &ehPkp)
+var sl6Rd = s(&il6Rd, nil, nil, kO, &el6Rd)
+var swulF = s(&iwulF, nil, nil, kO, &ewulF)
+var sYiYo = s(&iYiYo, nil, nil, kO, &eYiYo)
+var sAAdr = s(&iAAdr, nil, nil, kO, &eAAdr)
+var saZ68 = s(&iaZ68, nil, nil, kO, &eaZ68)
+var sOzE1 = s(&iOzE1, nil, nil, kO, &eOzE1)
+var sEIpY = s(&iEIpY, nil, nil, kO, &eEIpY)
+var sqZ5b = s(&iqZ5b, nil, nil, kO, &eqZ5b)
+var saVoy = s(&iaVoy, nil, nil, kO, &eaVoy)
+var suJQb = s(&iuJQb, nil, nil, kO, &euJQb)
+var sBVyi = s(&iBVyi, nil, nil, kO, &eBVyi)
+var sCJs1 = s(&iCJs1, nil, nil, kO, &eCJs1)
+var sGuQd = s(&iGuQd, nil, nil, kO, &eGuQd)
+var srBlo = s(&irBlo, nil, nil, kO, &erBlo)
+var sOgeK = s(&iOgeK, nil, nil, kO, &eOgeK)
+var sqSYg = s(&iqSYg, nil, nil, kO, &eqSYg)
+var sRNgg = s(&iRNgg, nil, nil, kO, &eRNgg)
+var sMyIv = s(&iMyIv, nil, nil, kO, &eMyIv)
+var splQp = s(&iplQp, nil, nil, kO, &eplQp)
+var sU2Lb = s(&iU2Lb, nil, nil, kO, &eU2Lb)
+var sZnkP = s(&iZnkP, nil, nil, kO, &eZnkP)
+var s4A0R = s(&i4A0R, nil, nil, kO, &e4A0R)
+var sbPQk = s(&ibPQk, nil, nil, kO, &ebPQk)
+var sKbl1 = s(&iKbl1, nil, nil, kO, &eKbl1)
+var sWdHC = s(&iWdHC, nil, nil, kO, &eWdHC)
+var sB6Yc = s(&iB6Yc, nil, nil, kO, &eB6Yc)
+var s76CK = s(&i76CK, nil, nil, kO, &e76CK)
+var s9ZZL = s(&i9ZZL, nil, nil, kO, &e9ZZL)
+var sjJDh = s(&ijJDh, nil, nil, kO, &ejJDh)
+var sAQ9q = s(&iAQ9q, nil, nil, kO, &eAQ9q)
+var sthlR = s(&ithlR, nil, nil, kO, &ethlR)
+var s3iAN = s(&i3iAN, nil, nil, kO, &e3iAN)
+var sEedE = s(&iEedE, nil, nil, kO, &eEedE)
+var sMCnK = s(&iMCnK, nil, nil, kO, &eMCnK)
+var sdFUt = s(&idFUt, nil, nil, kO, &edFUt)
+var s982G = s(&i982G, nil, nil, kO, &e982G)
+var slOST = s(&ilOST, nil, nil, kO, &elOST)
+var so5Nw = s(&io5Nw, nil, nil, kO, &eo5Nw)
+var sQYIv = s(&iQYIv, nil, nil, kO, &eQYIv)
+var sD4ss = s(&iD4ss, nil, nil, kO, &eD4ss)
+var sJCxm = s(&iJCxm, nil, nil, kO, &eJCxm)
+var sr7Ap = s(&ir7Ap, nil, nil, kO, &er7Ap)
+var sKJl5 = s(&iKJl5, nil, nil, kO, &eKJl5)
+var sYKpJ = s(&iYKpJ, nil, nil, kO, &eYKpJ)
+var sccEU = s(&iccEU, nil, nil, kO, &eccEU)
+var sWAqv = s(&iWAqv, nil, nil, kO, &eWAqv)
+var s3ChH = s(&i3ChH, nil, nil, kO, &e3ChH)
+var sUTyE = s(&iUTyE, nil, nil, kO, &eUTyE)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sKvgd = s(&iKvgd, nil, nil, kO, &eKvgd)
+var sW2KS = s(&iW2KS, nil, nil, kO, &eW2KS)
+var sHYfv = s(&iHYfv, nil, nil, kO, &eHYfv)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sI0pE = s(&iI0pE, nil, nil, kO, &eI0pE)
+var sXXYQ = s(&iXXYQ, nil, nil, kO, &eXXYQ)
+var s3o6O = s(&i3o6O, nil, nil, kO, &e3o6O)
+var sHNh3 = s(&iHNh3, nil, nil, kO, &eHNh3)
+var sKxmg = s(&iKxmg, nil, nil, kO, &eKxmg)
+var shAan = s(&ihAan, nil, nil, kO, &ehAan)
+var sNlJN = s(&iNlJN, nil, &t1, kV, &eNlJN)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sKt3s = s(&iKt3s, &mKt3s, nil, ke, &eKt3s)
+var s8VFs = f("DISTRIBUTED_GRANTS_ONLY", &pUnit, nil, nil, kT, &e8VFs)
+var sUeMF = f("ALL_GRANTS_PERMITTED_BY_ISSUER", &pUnit, nil, nil, kT, &eUeMF)
+var sr0Ek = s(&ir0Ek, &mr0Ek, nil, ke, &er0Ek)
+var seesa = f("CREATE_GRANT", &pUnit, nil, nil, kT, &eeesa)
+var sXyxV = f("CHECKOUT_LICENSE", &pUnit, nil, nil, kT, &eXyxV)
+var sh9q7 = f("CHECKOUT_BORROW_LICENSE", &pUnit, nil, nil, kT, &eh9q7)
+var sfEAX = f("CHECK_IN_LICENSE", &pUnit, nil, nil, kT, &efEAX)
+var sELYb = f("EXTEND_CONSUMPTION_LICENSE", &pUnit, nil, nil, kT, &eELYb)
+var sWvsE = f("LIST_PURCHASED_LICENSES", &pUnit, nil, nil, kT, &eWvsE)
+var sTBPD = f("CREATE_TOKEN", &pUnit, nil, nil, kT, &eTBPD)
+var sXttp = f("LIST_RECEIVED_LICENSES", &pUnit, nil, nil, kT, &eXttp)
+var sZxHs = s(&iZxHs, &mZxHs, nil, kL, &eZxHs)
+var sjZm5 = f("member", &ir0Ek, &mr0Ek, nil, ke, &ejZm5)
+var sgX2T = s(&igX2T, &mgX2T, nil, kT, &egX2T)
+var sSGLM = f("MatchingRuleStatements", &iXKGU, &mXKGU, nil, kL, &eSGLM)
+var sYF7w = f("ScriptRuleStatements", &ieMJq, &meMJq, nil, kL, &eYF7w)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sh1JZ = s(&ih1JZ, &mh1JZ, nil, kT, &eh1JZ)
+var scAEC = f("AssetArn", &iLdlk, nil, nil, ks, &ecAEC)
+var sL5Fa = f("LatestAssetDiscoveryTime", &iQBxG, nil, nil, kt, &eL5Fa)
+var sG4Ne = s(&iG4Ne, &mG4Ne, nil, kL, &eG4Ne)
+var szAP0 = f("member", &ih1JZ, &mh1JZ, nil, kT, &ezAP0)
+var shHKe = s(&ihHKe, &mhHKe, &t3, kT, &ehHKe)
+var spnsf = f("Message", &iJJJN, nil, nil, ks, &epnsf)
+var s04CW = s(&i04CW, &m04CW, nil, kT, &e04CW)
+var sbp4X = f("LastRunTime", &iQBxG, nil, nil, kt, &ebp4X)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var scwUK = s(&icwUK, &mcwUK, nil, kT, &ecwUK)
+var sHdr7 = f("AllowEarlyCheckIn", &iKMX7, nil, nil, kz, &eHdr7)
+var s2SWD = f("MaxTimeToLiveInMinutes", &idHqx, nil, nil, ki, &e2SWD)
+var sKMX7 = s(&iKMX7, nil, nil, kz, &eKMX7)
+var sdHqx = s(&idHqx, nil, nil, ki, &edHqx)
+var syMxK = s(&iyMxK, nil, nil, kl, &eyMxK)
+var sYGVY = s(&iYGVY, &mYGVY, nil, ke, &eYGVY)
+var svI2B = f("PROVISIONAL", &pUnit, nil, nil, kT, &evI2B)
+var ssUqA = f("PERPETUAL", &pUnit, nil, nil, kT, &esUqA)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &iJJJN, nil, nil, ks, &eNc7w)
+var syxKY = s(&iyxKY, &myxKY, nil, kT, &eyxKY)
+var sVvVO = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eVvVO)
+var sV4ES = f("ConsumedLicenses", &iyMxK, nil, nil, kl, &eV4ES)
+var sVmyT = s(&iVmyT, &mVmyT, nil, kL, &eVmyT)
+var sAkWw = f("member", &iyxKY, &myxKY, nil, kT, &eAkWw)
+var sLLhr = s(&iLLhr, &mLLhr, nil, kT, &eLLhr)
+var sSw4a = f("RenewType", &iqTfO, &mqTfO, nil, ke, &eSw4a)
+var srCtb = f("ProvisionalConfiguration", &iKsRh, &mKsRh, nil, kT, &erCtb)
+var sM11M = f("BorrowConfiguration", &icwUK, &mcwUK, nil, kT, &eM11M)
+var s6SPC = s(&i6SPC, &m6SPC, nil, kT, &e6SPC)
+var s5gCM = f("Message", &iLdlk, nil, nil, ks, &e5gCM)
+var sFKLs = s(&iFKLs, &mFKLs, nil, kT, &eFKLs)
+var sKhXc = f("Message", &inOVx, &mnOVx, nil, kM, &eKhXc)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var sLmRK = s(&iLmRK, &mLmRK, nil, kT, &eLmRK)
+var sLURl = f("Begin", &ik1KM, nil, nil, ks, &eLURl)
+var sQNch = f("End", &ik1KM, nil, nil, ks, &eQNch)
+var sew2Z = s(&iew2Z, &mew2Z, nil, ke, &eew2Z)
+var smkIH = f("JWT_PS384", &pUnit, nil, nil, kT, &emkIH)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kT, &e1h5i)
+var scGlH = f("Name", &iLdlk, nil, nil, ks, &ecGlH)
+var sSgoU = f("Value", &iLdlk, nil, nil, ks, &eSgoU)
+var sQzP4 = f("MaxCount", &ihAv0, nil, nil, kl, &eQzP4)
+var szFK2 = f("Overage", &iKMX7, nil, nil, kz, &ezFK2)
+var s2lfZ = f("Unit", &ivnWz, &mvnWz, nil, ke, &e2lfZ)
+var s4Tr8 = f("AllowCheckIn", &iKMX7, nil, nil, kz, &e4Tr8)
+var sAH3m = s(&iAH3m, &mAH3m, nil, kT, &eAH3m)
+var sFJV0 = f("Name", &iLdlk, nil, nil, ks, &eFJV0)
+var szmpZ = f("Value", &iLdlk, nil, nil, ks, &ezmpZ)
+var sh3zV = f("Unit", &iRnp5, &mRnp5, nil, ke, &eh3zV)
+var s38xg = s(&i38xg, &m38xg, nil, kL, &e38xg)
+var sIPJr = f("member", &iAH3m, &mAH3m, nil, kT, &eIPJr)
+var sRnp5 = s(&iRnp5, &mRnp5, nil, ke, &eRnp5)
+var sYFvE = f("COUNT", &pUnit, nil, nil, kT, &eYFvE)
+var sUip5 = f("NONE", &pUnit, nil, nil, kT, &eUip5)
+var s40QB = f("SECONDS", &pUnit, nil, nil, kT, &e40QB)
+var sPWFq = f("MICROSECONDS", &pUnit, nil, nil, kT, &ePWFq)
+var saudQ = f("MILLISECONDS", &pUnit, nil, nil, kT, &eaudQ)
+var sUtDn = f("BYTES", &pUnit, nil, nil, kT, &eUtDn)
+var s7NHU = f("KILOBYTES", &pUnit, nil, nil, kT, &e7NHU)
+var sCfYF = f("MEGABYTES", &pUnit, nil, nil, kT, &eCfYF)
+var seim9 = f("GIGABYTES", &pUnit, nil, nil, kT, &eeim9)
+var sFeDn = f("TERABYTES", &pUnit, nil, nil, kT, &eFeDn)
+var skAz6 = f("BITS", &pUnit, nil, nil, kT, &ekAz6)
+var sqXWc = f("KILOBITS", &pUnit, nil, nil, kT, &eqXWc)
+var spsS5 = f("MEGABITS", &pUnit, nil, nil, kT, &epsS5)
+var svzkV = f("GIGABITS", &pUnit, nil, nil, kT, &evzkV)
+var ssebr = f("TERABITS", &pUnit, nil, nil, kT, &esebr)
+var sXS5U = f("PERCENT", &pUnit, nil, nil, kT, &eXS5U)
+var sge7j = f("BYTES_PER_SECOND", &pUnit, nil, nil, kT, &ege7j)
+var sGfZm = f("KILOBYTES_PER_SECOND", &pUnit, nil, nil, kT, &eGfZm)
+var ssN1N = f("MEGABYTES_PER_SECOND", &pUnit, nil, nil, kT, &esN1N)
+var sW73I = f("GIGABYTES_PER_SECOND", &pUnit, nil, nil, kT, &eW73I)
+var srrEa = f("TERABYTES_PER_SECOND", &pUnit, nil, nil, kT, &errEa)
+var sktcT = f("BITS_PER_SECOND", &pUnit, nil, nil, kT, &ektcT)
+var skOM0 = f("KILOBITS_PER_SECOND", &pUnit, nil, nil, kT, &ekOM0)
+var sHIvM = f("MEGABITS_PER_SECOND", &pUnit, nil, nil, kT, &eHIvM)
+var sk264 = f("GIGABITS_PER_SECOND", &pUnit, nil, nil, kT, &ek264)
+var spibk = f("TERABITS_PER_SECOND", &pUnit, nil, nil, kT, &epibk)
+var sXIaQ = f("COUNT_PER_SECOND", &pUnit, nil, nil, kT, &eXIaQ)
+var spq7c = s(&ipq7c, &mpq7c, nil, kL, &epq7c)
+var sQZlG = f("member", &i1h5i, &m1h5i, nil, kT, &eQZlG)
+var sFurl = s(&iFurl, &mFurl, &t5, kT, &eFurl)
+var sQWXu = f("Message", &iJJJN, nil, nil, ks, &eQWXu)
+var svnWz = s(&ivnWz, &mvnWz, nil, ke, &evnWz)
+var st5Ey = f("COUNT", &pUnit, nil, nil, kT, &et5Ey)
+var szTP0 = f("NONE", &pUnit, nil, nil, kT, &ezTP0)
+var sprGx = f("SECONDS", &pUnit, nil, nil, kT, &eprGx)
+var s6ZOE = f("MICROSECONDS", &pUnit, nil, nil, kT, &e6ZOE)
+var sLTSd = f("MILLISECONDS", &pUnit, nil, nil, kT, &eLTSd)
+var sz3Op = f("BYTES", &pUnit, nil, nil, kT, &ez3Op)
+var sRVrV = f("KILOBYTES", &pUnit, nil, nil, kT, &eRVrV)
+var siTxi = f("MEGABYTES", &pUnit, nil, nil, kT, &eiTxi)
+var s4fuE = f("GIGABYTES", &pUnit, nil, nil, kT, &e4fuE)
+var sdzr5 = f("TERABYTES", &pUnit, nil, nil, kT, &edzr5)
+var sq8di = f("BITS", &pUnit, nil, nil, kT, &eq8di)
+var sSfmJ = f("KILOBITS", &pUnit, nil, nil, kT, &eSfmJ)
+var sGSgJ = f("MEGABITS", &pUnit, nil, nil, kT, &eGSgJ)
+var s5nYc = f("GIGABITS", &pUnit, nil, nil, kT, &e5nYc)
+var s34Gx = f("TERABITS", &pUnit, nil, nil, kT, &e34Gx)
+var s4mg6 = f("PERCENT", &pUnit, nil, nil, kT, &e4mg6)
+var s5qOr = f("BYTES_PER_SECOND", &pUnit, nil, nil, kT, &e5qOr)
+var sxzQK = f("KILOBYTES_PER_SECOND", &pUnit, nil, nil, kT, &exzQK)
+var sf7hg = f("MEGABYTES_PER_SECOND", &pUnit, nil, nil, kT, &ef7hg)
+var sL8Bs = f("GIGABYTES_PER_SECOND", &pUnit, nil, nil, kT, &eL8Bs)
+var s898k = f("TERABYTES_PER_SECOND", &pUnit, nil, nil, kT, &e898k)
+var s0YP5 = f("BITS_PER_SECOND", &pUnit, nil, nil, kT, &e0YP5)
+var s2rJ7 = f("KILOBITS_PER_SECOND", &pUnit, nil, nil, kT, &e2rJ7)
+var s3SWM = f("MEGABITS_PER_SECOND", &pUnit, nil, nil, kT, &e3SWM)
+var s0Prj = f("GIGABITS_PER_SECOND", &pUnit, nil, nil, kT, &e0Prj)
+var sM6bk = f("TERABITS_PER_SECOND", &pUnit, nil, nil, kT, &eM6bk)
+var sxiz6 = f("COUNT_PER_SECOND", &pUnit, nil, nil, kT, &exiz6)
+var sGv1A = s(&iGv1A, &mGv1A, nil, kT, &eGv1A)
+var sgd3j = f("Name", &iLdlk, nil, nil, ks, &egd3j)
+var svlK0 = f("ConsumedValue", &iLdlk, nil, nil, ks, &evlK0)
+var sn6AD = f("MaxCount", &iLdlk, nil, nil, ks, &en6AD)
+var strpl = f("Unit", &iRnp5, &mRnp5, nil, ke, &etrpl)
+var s3k7G = s(&i3k7G, &m3k7G, nil, kL, &e3k7G)
+var sDZC1 = f("member", &iGv1A, &mGv1A, nil, kT, &eDZC1)
+var sA7Mz = s(&iA7Mz, &mA7Mz, &t6, kT, &eA7Mz)
+var sqeGa = f("Message", &iJJJN, nil, nil, ks, &eqeGa)
+var suKf1 = f("ErrorCode", &iLdlk, nil, nil, ks, &euKf1)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &iaAOg, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &iCagl, &mCagl, nil, kL, &eezw1)
+var sVreJ = s(&iVreJ, &mVreJ, &t7, kT, &eVreJ)
+var sdS13 = f("Message", &iJJJN, nil, nil, ks, &edS13)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, &t8, kT, &eCgzy)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, &t8, ks, &egy5m)
+var se7r4 = s(&ie7r4, &me7r4, nil, kT, &ee7r4)
+var s7Ejm = f("GrantArn", &ic9eP, nil, nil, ks, &e7Ejm)
+var s6j8i = f("GrantName", &iLdlk, nil, nil, ks, &e6j8i)
+var sRrfW = f("ParentArn", &ic9eP, nil, nil, ks, &eRrfW)
+var sWMGO = f("LicenseArn", &ic9eP, nil, nil, ks, &eWMGO)
+var sCOSs = f("GranteePrincipalArn", &ic9eP, nil, nil, ks, &eCOSs)
+var sBZux = f("HomeRegion", &iLdlk, nil, nil, ks, &eBZux)
+var s07j9 = f("GrantStatus", &icuFa, &mcuFa, nil, ke, &e07j9)
+var sORXp = f("StatusReason", &i2i90, nil, nil, ks, &eORXp)
+var sFvEE = f("Version", &iLdlk, nil, nil, ks, &eFvEE)
+var sbQFX = f("GrantedOperations", &iZxHs, &mZxHs, nil, kL, &ebQFX)
+var sD9Wj = f("Options", &iV4XT, &mV4XT, nil, kT, &eD9Wj)
+var sIJoc = f("GrantType", &iG8vX, &mG8vX, nil, ke, &eIJoc)
+var sD1FV = s(&iD1FV, &mD1FV, nil, kT, &eD1FV)
+var sq9bs = f("LicenseArn", &ic9eP, nil, nil, ks, &eq9bs)
+var sES0M = f("LicenseName", &iLdlk, nil, nil, ks, &eES0M)
+var sYIsL = f("ProductName", &iLdlk, nil, nil, ks, &eYIsL)
+var slNwW = f("ProductSKU", &iLdlk, nil, nil, ks, &elNwW)
+var ssTrY = f("Issuer", &iaROZ, &maROZ, nil, kT, &esTrY)
+var sP65L = f("HomeRegion", &iLdlk, nil, nil, ks, &eP65L)
+var sEB8u = f("Status", &iCq4O, &mCq4O, nil, ke, &eEB8u)
+var s5l1X = f("Validity", &iLmRK, &mLmRK, nil, kT, &e5l1X)
+var sPxpG = f("Beneficiary", &iLdlk, nil, nil, ks, &ePxpG)
+var sFjWZ = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &eFjWZ)
+var s3Nl4 = f("ConsumptionConfiguration", &iLLhr, &mLLhr, nil, kT, &e3Nl4)
+var sA1eU = f("LicenseMetadata", &icaCZ, &mcaCZ, nil, kL, &eA1eU)
+var sPQRC = f("CreateTime", &ik1KM, nil, nil, ks, &ePQRC)
+var sqPa8 = f("Version", &iLdlk, nil, nil, ks, &eqPa8)
+var s0StS = f("ReceivedMetadata", &iDVb7, &mDVb7, nil, kT, &e0StS)
+var sCVye = s(&iCVye, &mCVye, nil, kL, &eCVye)
+var shrb3 = f("member", &iD1FV, &mD1FV, nil, kT, &ehrb3)
+var s2xwE = s(&i2xwE, &m2xwE, nil, kL, &e2xwE)
+var sZVLw = f("member", &ie7r4, &me7r4, nil, kT, &eZVLw)
+var scuFa = s(&icuFa, &mcuFa, nil, ke, &ecuFa)
+var sW8KX = f("PENDING_WORKFLOW", &pUnit, nil, nil, kT, &eW8KX)
+var szbIH = f("PENDING_ACCEPT", &pUnit, nil, nil, kT, &ezbIH)
+var snaIF = f("REJECTED", &pUnit, nil, nil, kT, &enaIF)
+var sVVmw = f("ACTIVE", &pUnit, nil, nil, kT, &eVVmw)
+var sF1GN = f("FAILED_WORKFLOW", &pUnit, nil, nil, kT, &eF1GN)
+var s4YxW = f("DELETED", &pUnit, nil, nil, kT, &e4YxW)
+var su0tH = f("PENDING_DELETE", &pUnit, nil, nil, kT, &eu0tH)
+var sIZml = f("DISABLED", &pUnit, nil, nil, kT, &eIZml)
+var sRKdO = f("WORKFLOW_COMPLETED", &pUnit, nil, nil, kT, &eRKdO)
+var sG8vX = s(&iG8vX, &mG8vX, nil, ke, &eG8vX)
+var sRgmx = f("BUYER_GRANT", &pUnit, nil, nil, kT, &eRgmx)
+var sATsI = f("DELEGATE_GRANT", &pUnit, nil, nil, kT, &eATsI)
+var s3ZEd = s(&i3ZEd, &m3ZEd, nil, kT, &e3ZEd)
+var sSUgq = f("AndRuleStatement", &igX2T, &mgX2T, nil, kT, &eSUgq)
+var sbcEE = f("OrRuleStatement", &iOvs7, &mOvs7, nil, kT, &ebcEE)
+var sAD9I = f("MatchingRuleStatement", &iOfDg, &mOfDg, nil, kT, &eAD9I)
+var sanY1 = f("ScriptRuleStatement", &i9AEB, &m9AEB, nil, kT, &eanY1)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sKsSt = s(&iKsSt, &mKsSt, &t9, kT, &eKsSt)
+var spcHR = f("Message", &iJJJN, nil, nil, ks, &epcHR)
+var swoc1 = s(&iwoc1, &mwoc1, &t10, kT, &ewoc1)
+var snS9u = f("Message", &iJJJN, nil, nil, ks, &enS9u)
+var sWXJt = s(&iWXJt, &mWXJt, nil, kT, &eWXJt)
+var sIyL1 = f("Name", &iLdlk, nil, nil, ks, &eIyL1)
+var seJme = f("Condition", &iVXud, &mVXud, nil, ke, &eeJme)
+var sZHEF = f("Value", &iLdlk, nil, nil, ks, &eZHEF)
+var sVXud = s(&iVXud, &mVXud, nil, ke, &eVXud)
+var smsxc = f("EQUALS", &pUnit, nil, nil, kT, &emsxc)
+var sTt7G = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eTt7G)
+var sZuUt = f("BEGINS_WITH", &pUnit, nil, nil, kT, &eZuUt)
+var sWMCk = f("CONTAINS", &pUnit, nil, nil, kT, &eWMCk)
+var sP4td = s(&iP4td, &mP4td, nil, kL, &eP4td)
+var sueCM = f("member", &iWXJt, &mWXJt, nil, kT, &eueCM)
+var sk1KM = s(&ik1KM, nil, nil, ks, &ek1KM)
+var sa2vd = s(&ia2vd, &ma2vd, nil, kT, &ea2vd)
+var sYHD6 = f("Name", &iLdlk, nil, nil, ks, &eYHD6)
+var sIrAw = f("SignKey", &iLdlk, nil, nil, ks, &eIrAw)
+var saROZ = s(&iaROZ, &maROZ, nil, kT, &eaROZ)
+var s6q5q = f("Name", &iLdlk, nil, nil, ks, &e6q5q)
+var sNNoS = f("SignKey", &iLdlk, nil, nil, ks, &eNNoS)
+var sdoQw = f("KeyFingerprint", &iLdlk, nil, nil, ks, &edoQw)
+var sUPPP = s(&iUPPP, &mUPPP, nil, kT, &eUPPP)
+var s2SMN = f("LicenseArn", &ic9eP, nil, nil, ks, &e2SMN)
+var s7c2M = f("LicenseName", &iLdlk, nil, nil, ks, &e7c2M)
+var sA2GG = f("ProductName", &iLdlk, nil, nil, ks, &eA2GG)
+var sIqBl = f("ProductSKU", &iLdlk, nil, nil, ks, &eIqBl)
+var sgZpB = f("Issuer", &iaROZ, &maROZ, nil, kT, &egZpB)
+var s1Sye = f("HomeRegion", &iLdlk, nil, nil, ks, &e1Sye)
+var si9kf = f("Status", &iCq4O, &mCq4O, nil, ke, &ei9kf)
+var skZlc = f("Validity", &iLmRK, &mLmRK, nil, kT, &ekZlc)
+var sQCXC = f("Beneficiary", &iLdlk, nil, nil, ks, &eQCXC)
+var sHh2A = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &eHh2A)
+var s27GD = f("ConsumptionConfiguration", &iLLhr, &mLLhr, nil, kT, &e27GD)
+var seWE4 = f("LicenseMetadata", &icaCZ, &mcaCZ, nil, kL, &eeWE4)
+var saVZC = f("CreateTime", &ik1KM, nil, nil, ks, &eaVZC)
+var s04O6 = f("Version", &iLdlk, nil, nil, ks, &e04O6)
+var svToe = s(&ivToe, &mvToe, nil, kT, &evToe)
+var srGVe = f("Name", &iLdlk, nil, nil, ks, &erGVe)
+var sXQBe = f("Description", &iLdlk, nil, nil, ks, &eXQBe)
+var sujSv = f("LicenseAssetGroupConfigurations", &ioi1M, &moi1M, nil, kL, &eujSv)
+var sh8Gs = f("AssociatedLicenseAssetRulesetARNs", &i7hVq, &m7hVq, nil, kL, &eh8Gs)
+var siiMi = f("Properties", &irBs6, &mrBs6, nil, kL, &eiiMi)
+var soTYb = f("LicenseAssetGroupArn", &ic9eP, nil, nil, ks, &eoTYb)
+var smwpx = f("Status", &ippit, &mppit, nil, ke, &emwpx)
+var si2h0 = f("StatusMessage", &iLdlk, nil, nil, ks, &ei2h0)
+var s2TZ4 = f("LatestUsageAnalysisTime", &iQBxG, nil, nil, kt, &e2TZ4)
+var sp1tX = f("LatestResourceDiscoveryTime", &iQBxG, nil, nil, kt, &ep1tX)
+var sY8uf = s(&iY8uf, &mY8uf, nil, kT, &eY8uf)
+var sAqKn = f("UsageDimension", &iLdlk, nil, nil, ks, &eAqKn)
+var soi1M = s(&ioi1M, &moi1M, nil, kL, &eoi1M)
+var siRb7 = f("member", &iY8uf, &mY8uf, nil, kT, &eiRb7)
+var soLeg = s(&ioLeg, &moLeg, nil, kL, &eoLeg)
+var s7MA5 = f("member", &ivToe, &mvToe, nil, kT, &e7MA5)
+var snAxR = s(&inAxR, &mnAxR, nil, kT, &enAxR)
+var sFcg6 = f("Key", &iLdlk, nil, nil, ks, &eFcg6)
+var seyhs = f("Value", &iLdlk, nil, nil, ks, &eeyhs)
+var srBs6 = s(&irBs6, &mrBs6, nil, kL, &erBs6)
+var snpna = f("member", &inAxR, &mnAxR, nil, kT, &enpna)
+var sppit = s(&ippit, &mppit, nil, ke, &eppit)
+var srRVp = f("ACTIVE", &pUnit, nil, nil, kT, &erRVp)
+var suKCH = f("DISABLED", &pUnit, nil, nil, kT, &euKCH)
+var sKiP4 = f("DELETED", &pUnit, nil, nil, kT, &eKiP4)
+var s1EoY = s(&i1EoY, nil, nil, ks, &e1EoY)
+var sdOMK = s(&idOMK, nil, nil, ks, &edOMK)
+var sazdy = s(&iazdy, &mazdy, nil, kT, &eazdy)
+var srAID = f("RuleStatement", &iampa, &mampa, nil, kT, &erAID)
+var sRu1x = s(&iRu1x, &mRu1x, nil, kL, &eRu1x)
+var s1GwH = f("member", &iazdy, &mazdy, nil, kT, &e1GwH)
+var sgxPT = s(&igxPT, &mgxPT, nil, kT, &egxPT)
+var sGcYK = f("Name", &iLdlk, nil, nil, ks, &eGcYK)
+var s5prU = f("Description", &iLdlk, nil, nil, ks, &e5prU)
+var s13y0 = f("Rules", &iRu1x, &mRu1x, nil, kL, &e13y0)
+var swvz7 = f("LicenseAssetRulesetArn", &ic9eP, nil, nil, ks, &ewvz7)
+var s7hVq = s(&i7hVq, &m7hVq, nil, kL, &e7hVq)
+var smlMf = f("member", &ic9eP, nil, nil, ks, &emlMf)
+var syI5l = s(&iyI5l, &myI5l, nil, kL, &eyI5l)
+var sxhXd = f("member", &igxPT, &mgxPT, nil, kT, &exhXd)
+var s3eep = s(&i3eep, &m3eep, nil, kT, &e3eep)
+var s0a0N = f("LicenseConfigurationId", &iLdlk, nil, nil, ks, &e0a0N)
+var suZAg = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &euZAg)
+var smK4H = f("Name", &iLdlk, nil, nil, ks, &emK4H)
+var sf46g = f("Description", &iLdlk, nil, nil, ks, &ef46g)
+var s2r94 = f("LicenseCountingType", &iZJxX, &mZJxX, nil, ke, &e2r94)
+var srqxb = f("LicenseRules", &i8AwC, &m8AwC, nil, kL, &erqxb)
+var sfLwa = f("LicenseCount", &iyMxK, nil, nil, kl, &efLwa)
+var s7ph0 = f("LicenseCountHardLimit", &iKMX7, nil, nil, kz, &e7ph0)
+var sXARe = f("DisassociateWhenNotFound", &iKMX7, nil, nil, kz, &eXARe)
+var sFLfA = f("ConsumedLicenses", &iyMxK, nil, nil, kl, &eFLfA)
+var syfLW = f("Status", &iLdlk, nil, nil, ks, &eyfLW)
+var sbYMu = f("OwnerAccountId", &iLdlk, nil, nil, ks, &ebYMu)
+var swab0 = f("ConsumedLicenseSummaryList", &iVmyT, &mVmyT, nil, kL, &ewab0)
+var sWDo4 = f("ManagedResourceSummaryList", &i9W1i, &m9W1i, nil, kL, &eWDo4)
+var sUt1z = f("ProductInformationList", &iatwC, &matwC, nil, kL, &eUt1z)
+var s8m2r = f("AutomatedDiscoveryInformation", &i04CW, &m04CW, nil, kT, &e8m2r)
+var smNTz = f("LicenseExpiry", &iyMxK, nil, nil, kl, &emNTz)
+var sYYvH = s(&iYYvH, &mYYvH, nil, kT, &eYYvH)
+var s5wrT = f("ResourceArn", &iLdlk, nil, nil, ks, &e5wrT)
+var sBpGZ = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eBpGZ)
+var sQWaX = f("ResourceOwnerId", &iLdlk, nil, nil, ks, &eQWaX)
+var s9bxa = f("AssociationTime", &iQBxG, nil, nil, kt, &e9bxa)
+var syK3S = f("AmiAssociationScope", &iLdlk, nil, nil, ks, &eyK3S)
+var sK6dF = s(&iK6dF, &mK6dF, nil, kL, &eK6dF)
+var syQRZ = f("member", &iYYvH, &mYYvH, nil, kT, &eyQRZ)
+var sX6he = s(&iX6he, &mX6he, nil, kT, &eX6he)
+var sgY9z = f("AndRuleStatement", &igX2T, &mgX2T, nil, kT, &egY9z)
+var sSqy5 = f("OrRuleStatement", &iOvs7, &mOvs7, nil, kT, &eSqy5)
+var sr5EG = f("MatchingRuleStatement", &iOfDg, &mOfDg, nil, kT, &er5EG)
+var s2A3t = s(&i2A3t, &m2A3t, nil, kL, &e2A3t)
+var sZ8NV = f("member", &i3eep, &m3eep, nil, kT, &eZ8NV)
+var sUdkc = s(&iUdkc, &mUdkc, nil, ke, &eUdkc)
+var s2AKn = f("AVAILABLE", &pUnit, nil, nil, kT, &e2AKn)
+var sl6cg = f("DISABLED", &pUnit, nil, nil, kT, &el6cg)
+var saO6F = s(&iaO6F, &maO6F, nil, kT, &eaO6F)
+var sKMAI = f("ResourceArn", &iLdlk, nil, nil, ks, &eKMAI)
+var shW8m = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ehW8m)
+var sX7ln = f("ResourceStatus", &iLdlk, nil, nil, ks, &eX7ln)
+var sobw7 = f("ResourceOwnerId", &iLdlk, nil, nil, ks, &eobw7)
+var sFmQm = f("AssociationTime", &iQBxG, nil, nil, kt, &eFmQm)
+var smGRk = f("ConsumedLicenses", &iyMxK, nil, nil, kl, &emGRk)
+var sKSzL = s(&iKSzL, &mKSzL, nil, kL, &eKSzL)
+var srhDg = f("member", &iaO6F, &maO6F, nil, kT, &erhDg)
+var sHc2F = s(&iHc2F, &mHc2F, nil, kT, &eHc2F)
+var spNBC = f("UsageOperation", &ilVtF, nil, nil, ks, &epNBC)
+var svV9U = f("ProductCodes", &iZzI4, &mZzI4, nil, kL, &evV9U)
+var s3VfZ = s(&i3VfZ, &m3VfZ, nil, kT, &e3VfZ)
+var s31Mo = f("LicenseConversionTaskId", &i35ac, nil, nil, ks, &e31Mo)
+var ssC7u = f("ResourceArn", &iLdlk, nil, nil, ks, &esC7u)
+var seoDb = f("SourceLicenseContext", &iHc2F, &mHc2F, nil, kT, &eeoDb)
+var s2XrO = f("DestinationLicenseContext", &iHc2F, &mHc2F, nil, kT, &e2XrO)
+var sQo84 = f("Status", &iXlVJ, &mXlVJ, nil, ke, &eQo84)
+var s2Whi = f("StatusMessage", &iLdlk, nil, nil, ks, &e2Whi)
+var stn3k = f("StartTime", &iQBxG, nil, nil, kt, &etn3k)
+var sDgWw = f("LicenseConversionTime", &iQBxG, nil, nil, kt, &eDgWw)
+var sP9yY = f("EndTime", &iQBxG, nil, nil, kt, &eP9yY)
+var s35ac = s(&i35ac, nil, nil, ks, &e35ac)
+var sULqA = s(&iULqA, &mULqA, nil, kL, &eULqA)
+var sWxmy = f("member", &i3VfZ, &m3VfZ, nil, kT, &eWxmy)
+var sXlVJ = s(&iXlVJ, &mXlVJ, nil, ke, &eXlVJ)
+var sfKQ5 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &efKQ5)
+var sJv2i = f("SUCCEEDED", &pUnit, nil, nil, kT, &eJv2i)
+var sKrLi = f("FAILED", &pUnit, nil, nil, kT, &eKrLi)
+var sZJxX = s(&iZJxX, &mZJxX, nil, ke, &eZJxX)
+var sFRJt = f("VCPU", &pUnit, nil, nil, kT, &eFRJt)
+var sGhqq = f("INSTANCE", &pUnit, nil, nil, kT, &eGhqq)
+var soiVZ = f("CORE", &pUnit, nil, nil, kT, &eoiVZ)
+var sHjzr = f("SOCKET", &pUnit, nil, nil, kT, &eHjzr)
+var sJHwW = s(&iJHwW, &mJHwW, nil, ke, &eJHwW)
+var sv6Wn = f("PENDING_DELETE", &pUnit, nil, nil, kT, &ev6Wn)
+var saswb = f("DELETED", &pUnit, nil, nil, kT, &easwb)
+var svMdF = s(&ivMdF, &mvMdF, nil, kL, &evMdF)
+var silep = f("member", &iUPPP, &mUPPP, nil, kT, &eilep)
+var smlUi = s(&imlUi, &mmlUi, nil, kT, &emlUi)
+var s7F8O = f("ResourceArn", &iLdlk, nil, nil, ks, &e7F8O)
+var sbMCY = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ebMCY)
+var sLncL = f("ErrorMessage", &iLdlk, nil, nil, ks, &eLncL)
+var sTzF3 = f("FailureTime", &iQBxG, nil, nil, kt, &eTzF3)
+var sJQiY = f("OperationName", &iLdlk, nil, nil, ks, &eJQiY)
+var s8hs8 = f("ResourceOwnerId", &iLdlk, nil, nil, ks, &e8hs8)
+var sMSXW = f("OperationRequestedBy", &iLdlk, nil, nil, ks, &eMSXW)
+var sbV3g = f("MetadataList", &icaCZ, &mcaCZ, nil, kL, &ebV3g)
+var sYyng = s(&iYyng, &mYyng, nil, kL, &eYyng)
+var s6XaV = f("member", &imlUi, &mmlUi, nil, kT, &e6XaV)
+var ssCTW = s(&isCTW, &msCTW, nil, kT, &esCTW)
+var sYM4l = f("AndRuleStatement", &igX2T, &mgX2T, nil, kT, &eYM4l)
+var sMxjf = f("OrRuleStatement", &iOvs7, &mOvs7, nil, kT, &eMxjf)
+var scg2Z = f("MatchingRuleStatement", &iOfDg, &mOfDg, nil, kT, &ecg2Z)
+var spiza = s(&ipiza, &mpiza, nil, kT, &epiza)
+var sJVao = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &eJVao)
+var s9Bkq = f("AmiAssociationScope", &iLdlk, nil, nil, ks, &e9Bkq)
+var s5J6n = s(&i5J6n, &m5J6n, nil, kL, &e5J6n)
+var sMNi0 = f("member", &ipiza, &mpiza, nil, kT, &eMNi0)
+var sCq4O = s(&iCq4O, &mCq4O, nil, ke, &eCq4O)
+var sdMKG = f("AVAILABLE", &pUnit, nil, nil, kT, &edMKG)
+var sSkTe = f("PENDING_AVAILABLE", &pUnit, nil, nil, kT, &eSkTe)
+var se0JN = f("DEACTIVATED", &pUnit, nil, nil, kT, &ee0JN)
+var sTCRk = f("SUSPENDED", &pUnit, nil, nil, kT, &eTCRk)
+var stdSq = f("EXPIRED", &pUnit, nil, nil, kT, &etdSq)
+var sJ8PK = f("PENDING_DELETE", &pUnit, nil, nil, kT, &eJ8PK)
+var siIJY = f("DELETED", &pUnit, nil, nil, kT, &eiIJY)
+var sLfhE = s(&iLfhE, &mLfhE, nil, kT, &eLfhE)
+var sqtva = f("EntitlementUsages", &i3k7G, &m3k7G, nil, kL, &eqtva)
+var sUIHr = s(&iUIHr, &mUIHr, &t11, kT, &eUIHr)
+var sHuBV = f("Message", &iJJJN, nil, nil, ks, &eHuBV)
+var sL9j0 = s(&iL9j0, nil, nil, ks, &eL9j0)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sepel = s(&iepel, &mepel, nil, kT, &eepel)
+var s7cl7 = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &e7cl7)
+var sVyfo = f("AssociationCount", &iyMxK, nil, nil, kl, &eVyfo)
+var s9W1i = s(&i9W1i, &m9W1i, nil, kL, &e9W1i)
+var s65OV = f("member", &iepel, &mepel, nil, kT, &e65OV)
+var sOfDg = s(&iOfDg, &mOfDg, nil, kT, &eOfDg)
+var syZr2 = f("KeyToMatch", &iLdlk, nil, nil, ks, &eyZr2)
+var sCpMV = f("Constraint", &iLdlk, nil, nil, ks, &eCpMV)
+var sj46b = f("ValueToMatch", &i8AwC, &m8AwC, nil, kL, &ej46b)
+var sXKGU = s(&iXKGU, &mXKGU, nil, kL, &eXKGU)
+var sTqqg = f("member", &iOfDg, &mOfDg, nil, kT, &eTqqg)
+var snuAX = s(&inuAX, nil, nil, ki, &enuAX)
+var sBqnE = s(&iBqnE, &mBqnE, nil, kL, &eBqnE)
+var sUGJi = f("member", &iLdlk, nil, nil, ks, &eUGJi)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sfr1t = s(&ifr1t, &mfr1t, nil, kT, &efr1t)
+var sAmEc = f("Name", &iLdlk, nil, nil, ks, &eAmEc)
+var sRIlW = f("Value", &iLdlk, nil, nil, ks, &eRIlW)
+var scaCZ = s(&icaCZ, &mcaCZ, nil, kL, &ecaCZ)
+var satAI = f("member", &ifr1t, &mfr1t, nil, kT, &eatAI)
+var sTDHJ = s(&iTDHJ, &mTDHJ, &t5, kT, &eTDHJ)
+var sThxs = f("Message", &iJJJN, nil, nil, ks, &eThxs)
+var sV4XT = s(&iV4XT, &mV4XT, nil, kT, &eV4XT)
+var s4KLl = f("ActivationOverrideBehavior", &iKt3s, &mKt3s, nil, ke, &e4KLl)
+var s5kcX = f("DesiredStatus", &icuFa, &mcuFa, nil, ke, &e5kcX)
+var sf23G = s(&if23G, &mf23G, nil, kT, &ef23G)
+var sTHwG = f("EnableIntegration", &iQ92R, nil, nil, kz, &eTHwG)
+var sOvs7 = s(&iOvs7, &mOvs7, nil, kT, &eOvs7)
+var sIT3r = f("MatchingRuleStatements", &iXKGU, &mXKGU, nil, kL, &eIT3r)
+var sChTa = f("ScriptRuleStatements", &ieMJq, &meMJq, nil, kL, &eChTa)
+var s7QIN = s(&i7QIN, &m7QIN, nil, kL, &e7QIN)
+var sCxfB = f("member", &ic9eP, nil, nil, ks, &eCxfB)
+var sPEMR = s(&iPEMR, nil, nil, ks, &ePEMR)
+var sZzI4 = s(&iZzI4, &mZzI4, nil, kL, &eZzI4)
+var svS6z = f("member", &iVFK6, &mVFK6, nil, kT, &evS6z)
+var sVFK6 = s(&iVFK6, &mVFK6, nil, kT, &eVFK6)
+var sJtoP = f("ProductCodeId", &iPEMR, nil, nil, ks, &eJtoP)
+var swfXa = f("ProductCodeType", &iT8RD, &mT8RD, nil, ke, &ewfXa)
+var sT8RD = s(&iT8RD, &mT8RD, nil, ke, &eT8RD)
+var szsso = f("MARKETPLACE", &pUnit, nil, nil, kT, &ezsso)
+var sqvsl = s(&iqvsl, &mqvsl, nil, kT, &eqvsl)
+var swy5W = f("ResourceType", &iLdlk, nil, nil, ks, &ewy5W)
+var svNnO = f("ProductInformationFilterList", &iO6gm, &mO6gm, nil, kL, &evNnO)
+var suN4a = s(&iuN4a, &muN4a, nil, kT, &euN4a)
+var sD9Xa = f("ProductInformationFilterName", &iLdlk, nil, nil, ks, &eD9Xa)
+var s1zUf = f("ProductInformationFilterValue", &i8AwC, &m8AwC, nil, kL, &e1zUf)
+var s1Jtd = f("ProductInformationFilterComparator", &iLdlk, nil, nil, ks, &e1Jtd)
+var sO6gm = s(&iO6gm, &mO6gm, nil, kL, &eO6gm)
+var sZRuH = f("member", &iuN4a, &muN4a, nil, kT, &eZRuH)
+var satwC = s(&iatwC, &matwC, nil, kL, &eatwC)
+var sNF93 = f("member", &iqvsl, &mqvsl, nil, kT, &eNF93)
+var sKsRh = s(&iKsRh, &mKsRh, nil, kT, &eKsRh)
+var shCS1 = f("MaxTimeToLiveInMinutes", &idHqx, nil, nil, ki, &ehCS1)
+var sbfIG = s(&ibfIG, &mbfIG, &t12, kT, &ebfIG)
+var sYTNY = f("Message", &iJJJN, nil, nil, ks, &eYTNY)
+var sDVb7 = s(&iDVb7, &mDVb7, nil, kT, &eDVb7)
+var sSdsM = f("ReceivedStatus", &iTJTj, &mTJTj, nil, ke, &eSdsM)
+var sJ6cV = f("ReceivedStatusReason", &i2i90, nil, nil, ks, &eJ6cV)
+var sZ3W5 = f("AllowedOperations", &iZxHs, &mZxHs, nil, kL, &eZ3W5)
+var s4Ax6 = f("GrantType", &iG8vX, &mG8vX, nil, ke, &e4Ax6)
+var sTJTj = s(&iTJTj, &mTJTj, nil, ke, &eTJTj)
+var spub9 = f("PENDING_WORKFLOW", &pUnit, nil, nil, kT, &epub9)
+var saPx1 = f("PENDING_ACCEPT", &pUnit, nil, nil, kT, &eaPx1)
+var sCvTs = f("REJECTED", &pUnit, nil, nil, kT, &eCvTs)
+var sokc8 = f("ACTIVE", &pUnit, nil, nil, kT, &eokc8)
+var sbFR1 = f("FAILED_WORKFLOW", &pUnit, nil, nil, kT, &ebFR1)
+var slSRV = f("DELETED", &pUnit, nil, nil, kT, &elSRV)
+var smvPS = f("DISABLED", &pUnit, nil, nil, kT, &emvPS)
+var sud4z = f("WORKFLOW_COMPLETED", &pUnit, nil, nil, kT, &eud4z)
+var s5e8D = s(&i5e8D, &m5e8D, &t13, kT, &e5e8D)
+var sq6dM = f("Location", &iL9j0, nil, &t14, ks, &eq6dM)
+var sYub3 = f("Message", &iJJJN, nil, nil, ks, &eYub3)
+var skdpw = s(&ikdpw, &mkdpw, nil, kT, &ekdpw)
+var sr5xU = f("Status", &iLdlk, nil, nil, ks, &er5xU)
+var snOVx = s(&inOVx, &mnOVx, nil, kM, &enOVx)
+var s3uDn = f("key", &iLdlk, nil, nil, ks, &e3uDn)
+var s4umf = f("value", &ikdpw, &mkdpw, nil, kT, &e4umf)
+var sqTfO = s(&iqTfO, &mqTfO, nil, ke, &eqTfO)
+var sCWHD = f("NONE", &pUnit, nil, nil, kT, &eCWHD)
+var sXqKV = f("WEEKLY", &pUnit, nil, nil, kT, &eXqKV)
+var s2kcQ = f("MONTHLY", &pUnit, nil, nil, kT, &e2kcQ)
+var s5exM = s(&i5exM, &m5exM, nil, kT, &e5exM)
+var sbqxw = f("licenseConfigurationArns", &iz0F0, &mz0F0, nil, kL, &ebqxw)
+var sC4Hg = f("licenseAssetGroupArns", &iz0F0, &mz0F0, nil, kL, &eC4Hg)
+var s9I4v = f("reportStartDate", &iQBxG, nil, nil, kt, &e9I4v)
+var sxztK = f("reportEndDate", &iQBxG, nil, nil, kt, &exztK)
+var sJGu5 = s(&iJGu5, &mJGu5, nil, kT, &eJGu5)
+var seFs4 = f("value", &iaffA, nil, nil, ki, &eeFs4)
+var sgSMU = f("period", &iwSPo, &mwSPo, nil, ke, &egSMU)
+var swSPo = s(&iwSPo, &mwSPo, nil, ke, &ewSPo)
+var sSyI7 = f("DAY", &pUnit, nil, nil, kT, &eSyI7)
+var s8lvt = f("WEEK", &pUnit, nil, nil, kT, &e8lvt)
+var sd7Gq = f("MONTH", &pUnit, nil, nil, kT, &ed7Gq)
+var s1g6t = f("ONE_TIME", &pUnit, nil, nil, kT, &e1g6t)
+var syWEK = s(&iyWEK, &myWEK, nil, kT, &eyWEK)
+var s18fN = f("ReportGeneratorName", &iLdlk, nil, nil, ks, &e18fN)
+var szVsq = f("ReportType", &ikydd, &mkydd, nil, kL, &ezVsq)
+var sHrpk = f("ReportContext", &i5exM, &m5exM, nil, kT, &eHrpk)
+var sRtWJ = f("ReportFrequency", &iJGu5, &mJGu5, nil, kT, &eRtWJ)
+var s891m = f("LicenseManagerReportGeneratorArn", &iLdlk, nil, nil, ks, &e891m)
+var sD6OX = f("LastRunStatus", &iLdlk, nil, nil, ks, &eD6OX)
+var swqcP = f("LastRunFailureReason", &iLdlk, nil, nil, ks, &ewqcP)
+var sFuMX = f("LastReportGenerationTime", &iLdlk, nil, nil, ks, &eFuMX)
+var sXSHk = f("ReportCreatorAccount", &iLdlk, nil, nil, ks, &eXSHk)
+var sz5h2 = f("Description", &iLdlk, nil, nil, ks, &ez5h2)
+var sPKJQ = f("S3Location", &iKK2D, &mKK2D, nil, kT, &ePKJQ)
+var sQbId = f("CreateTime", &iLdlk, nil, nil, ks, &eQbId)
+var sjW53 = f("Tags", &ivT8A, &mvT8A, nil, kL, &ejW53)
+var s3Rfy = s(&i3Rfy, &m3Rfy, nil, kL, &e3Rfy)
+var sBUnZ = f("member", &iyWEK, &myWEK, nil, kT, &eBUnZ)
+var sTCAv = s(&iTCAv, nil, nil, ks, &eTCAv)
+var sfIEy = s(&ifIEy, &mfIEy, nil, ke, &efIEy)
+var suqBD = f("LICENSE_CONFIGURATION_SUMMARY_REPORT", &pUnit, nil, nil, kT, &euqBD)
+var sJMsp = f("LICENSE_CONFIGURATION_USAGE_REPORT", &pUnit, nil, nil, kT, &eJMsp)
+var sZPaN = f("LICENSE_ASSET_GROUP_USAGE_REPORT", &pUnit, nil, nil, kT, &eZPaN)
+var skydd = s(&ikydd, &mkydd, nil, kL, &ekydd)
+var sfCHg = f("member", &ifIEy, &mfIEy, nil, ke, &efCHg)
+var sgDN9 = s(&igDN9, &mgDN9, nil, kT, &egDN9)
+var sHGN4 = f("ResourceId", &iLdlk, nil, nil, ks, &eHGN4)
+var sb8Im = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eb8Im)
+var sldHO = f("ResourceArn", &iLdlk, nil, nil, ks, &eldHO)
+var sOZ0v = f("Platform", &iLdlk, nil, nil, ks, &eOZ0v)
+var syrUg = f("PlatformVersion", &iLdlk, nil, nil, ks, &eyrUg)
+var srV6F = f("ResourceOwningAccountId", &iLdlk, nil, nil, ks, &erV6F)
+var suiqQ = f("MarketplaceProductCodes", &i8AwC, &m8AwC, nil, kL, &euiqQ)
+var sPqXz = f("UsageOperation", &iLdlk, nil, nil, ks, &ePqXz)
+var sueOS = f("AmiId", &iLdlk, nil, nil, ks, &eueOS)
+var sr6nv = f("HostId", &iLdlk, nil, nil, ks, &er6nv)
+var sOawk = f("Region", &iLdlk, nil, nil, ks, &eOawk)
+var sIVCn = f("InstanceType", &iLdlk, nil, nil, ks, &eIVCn)
+var s2KtR = s(&i2KtR, &m2KtR, nil, kL, &e2KtR)
+var sQen3 = f("member", &igDN9, &mgDN9, nil, kT, &eQen3)
+var srvnm = s(&irvnm, &mrvnm, &t15, kT, &ervnm)
+var sEM4s = f("Message", &iJJJN, nil, nil, ks, &eEM4s)
+var svunP = s(&ivunP, &mvunP, &t16, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sq1Jv = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &eq1Jv)
+var sCHs5 = f("EC2_HOST", &pUnit, nil, nil, kT, &eCHs5)
+var skrd5 = f("EC2_AMI", &pUnit, nil, nil, kT, &ekrd5)
+var swAnY = f("RDS", &pUnit, nil, nil, kT, &ewAnY)
+var sZpmo = f("SYSTEMS_MANAGER_MANAGED_INSTANCE", &pUnit, nil, nil, kT, &eZpmo)
+var sampa = s(&iampa, &mampa, nil, kT, &eampa)
+var s1ovA = f("LicenseConfigurationRuleStatement", &iX6he, &mX6he, nil, kT, &e1ovA)
+var sFLNx = f("LicenseRuleStatement", &isCTW, &msCTW, nil, kT, &eFLNx)
+var ss7yB = f("InstanceRuleStatement", &i3ZEd, &m3ZEd, nil, kT, &es7yB)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &iLdlk, nil, nil, ks, &ekNQf)
+var sSifS = f("keyPrefix", &iLdlk, nil, nil, ks, &eSifS)
+var s9AEB = s(&i9AEB, &m9AEB, nil, kT, &e9AEB)
+var sWb4n = f("KeyToMatch", &iLdlk, nil, nil, ks, &eWb4n)
+var sVyyv = f("Script", &iLdlk, nil, nil, ks, &eVyyv)
+var seMJq = s(&ieMJq, &meMJq, nil, kL, &eeMJq)
+var sfvad = f("member", &i9AEB, &m9AEB, nil, kT, &efvad)
+var sCjZk = s(&iCjZk, &mCjZk, &t17, kT, &eCjZk)
+var sNlwy = f("Message", &iJJJN, nil, nil, ks, &eNlwy)
+var sNPbh = s(&iNPbh, &mNPbh, nil, kT, &eNPbh)
+var siB1G = f("CrossAccountDiscovery", &i6SPC, &m6SPC, nil, kT, &eiB1G)
+var sLIPv = f("CrossRegionDiscovery", &iFKLs, &mFKLs, nil, kT, &eLIPv)
+var sRjNP = s(&iRjNP, nil, nil, ks, &eRjNP)
+var s2i90 = s(&i2i90, nil, nil, ks, &e2i90)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iLdlk, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iLdlk, nil, nil, ks, &eevSQ)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &iLdlk, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sr3SE = s(&ir3SE, &mr3SE, nil, kT, &er3SE)
+var sSCvt = f("TokenId", &iLdlk, nil, nil, ks, &eSCvt)
+var sS2y6 = f("TokenType", &iLdlk, nil, nil, ks, &eS2y6)
+var sU4Uh = f("LicenseArn", &iLdlk, nil, nil, ks, &eU4Uh)
+var sD2j9 = f("ExpirationTime", &ik1KM, nil, nil, ks, &eD2j9)
+var symRk = f("TokenProperties", &iBqnE, &mBqnE, nil, kL, &eymRk)
+var sUSHf = f("RoleArns", &iz0F0, &mz0F0, nil, kL, &eUSHf)
+var s7BTX = f("Status", &iLdlk, nil, nil, ks, &e7BTX)
+var sBei9 = s(&iBei9, &mBei9, nil, kL, &eBei9)
+var sYily = f("member", &ir3SE, &mr3SE, nil, kT, &eYily)
+var sfIvA = s(&ifIvA, nil, nil, ks, &efIvA)
+var sN6cp = s(&iN6cp, &mN6cp, nil, ke, &eN6cp)
+var s3HLY = f("REFRESH_TOKEN", &pUnit, nil, nil, kT, &e3HLY)
+var s6f1H = s(&i6f1H, &m6f1H, &t5, kT, &e6f1H)
+var s0lDS = f("Message", &iJJJN, nil, nil, ks, &e0lDS)
+var slVtF = s(&ilVtF, nil, nil, ks, &elVtF)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sd9Ix = f("Message", &iJJJN, nil, nil, ks, &ed9Ix)
+var s4Qjv = s(&i4Qjv, &m4Qjv, nil, kT, &e4Qjv)
+var s9VZ2 = f("GrantArn", &ic9eP, nil, nil, ks, &e9VZ2)
+var sKxWL = s(&iKxWL, &mKxWL, nil, kT, &eKxWL)
+var s3U8d = f("GrantArn", &ic9eP, nil, nil, ks, &e3U8d)
+var s4Z0M = f("Status", &icuFa, &mcuFa, nil, ke, &e4Z0M)
+var smcuX = f("Version", &iLdlk, nil, nil, ks, &emcuX)
+var shBNL = s(&ihBNL, &mhBNL, nil, kT, &ehBNL)
+var sKrpY = f("LicenseConsumptionToken", &iLdlk, nil, nil, ks, &eKrpY)
+var sQWqf = f("Beneficiary", &iLdlk, nil, nil, ks, &eQWqf)
+var s8Fgb = s(&i8Fgb, nil, nil, kT, &e8Fgb)
+var s41aT = s(&i41aT, &m41aT, nil, kT, &e41aT)
+var satE3 = f("LicenseArn", &ic9eP, nil, nil, ks, &eatE3)
+var sdkE6 = f("Entitlements", &i38xg, &m38xg, nil, kL, &edkE6)
+var slxVT = f("DigitalSignatureMethod", &iew2Z, &mew2Z, nil, ke, &elxVT)
+var sPBWa = f("NodeId", &iLdlk, nil, nil, ks, &ePBWa)
+var sejVE = f("CheckoutMetadata", &icaCZ, &mcaCZ, nil, kL, &eejVE)
+var slPVp = f("ClientToken", &iMQq9, nil, nil, ks, &elPVp)
+var sjSZe = s(&ijSZe, &mjSZe, nil, kT, &ejSZe)
+var sZ6YT = f("LicenseArn", &ic9eP, nil, nil, ks, &eZ6YT)
+var sblCz = f("LicenseConsumptionToken", &iLdlk, nil, nil, ks, &eblCz)
+var s2Bdr = f("EntitlementsAllowed", &i38xg, &m38xg, nil, kL, &e2Bdr)
+var skNp6 = f("NodeId", &iLdlk, nil, nil, ks, &ekNp6)
+var s1Nfy = f("SignedToken", &iRjNP, nil, nil, ks, &e1Nfy)
+var swNT3 = f("IssuedAt", &ik1KM, nil, nil, ks, &ewNT3)
+var szUu7 = f("Expiration", &ik1KM, nil, nil, ks, &ezUu7)
+var snVnj = f("CheckoutMetadata", &icaCZ, &mcaCZ, nil, kL, &enVnj)
+var sv4Mm = s(&iv4Mm, &mv4Mm, nil, kT, &ev4Mm)
+var sQLkB = f("ProductSKU", &iLdlk, nil, nil, ks, &eQLkB)
+var sh7s8 = f("CheckoutType", &iYGVY, &mYGVY, nil, ke, &eh7s8)
+var sp0pb = f("KeyFingerprint", &iLdlk, nil, nil, ks, &ep0pb)
+var sMml6 = f("Entitlements", &i38xg, &m38xg, nil, kL, &eMml6)
+var sCzCC = f("ClientToken", &iMQq9, nil, nil, ks, &eCzCC)
+var sTFRT = f("Beneficiary", &iLdlk, nil, nil, ks, &eTFRT)
+var sHqkk = f("NodeId", &iLdlk, nil, nil, ks, &eHqkk)
+var sH8WE = s(&iH8WE, &mH8WE, nil, kT, &eH8WE)
+var sDWvu = f("CheckoutType", &iYGVY, &mYGVY, nil, ke, &eDWvu)
+var sRQb2 = f("LicenseConsumptionToken", &iLdlk, nil, nil, ks, &eRQb2)
+var sFIoH = f("EntitlementsAllowed", &i38xg, &m38xg, nil, kL, &eFIoH)
+var s1FmT = f("SignedToken", &iRjNP, nil, nil, ks, &e1FmT)
+var soXzv = f("NodeId", &iLdlk, nil, nil, ks, &eoXzv)
+var sCNfN = f("IssuedAt", &ik1KM, nil, nil, ks, &eCNfN)
+var sdMaY = f("Expiration", &ik1KM, nil, nil, ks, &edMaY)
+var sDsqs = f("LicenseArn", &iLdlk, nil, nil, ks, &eDsqs)
+var sfLyN = s(&ifLyN, &mfLyN, nil, kT, &efLyN)
+var sSfLr = f("ClientToken", &iMQq9, nil, nil, ks, &eSfLr)
+var sRSjV = f("GrantName", &iLdlk, nil, nil, ks, &eRSjV)
+var sCaZp = f("LicenseArn", &ic9eP, nil, nil, ks, &eCaZp)
+var sRxr7 = f("Principals", &i7QIN, &m7QIN, nil, kL, &eRxr7)
+var sykzd = f("HomeRegion", &iLdlk, nil, nil, ks, &eykzd)
+var s0FMS = f("AllowedOperations", &iZxHs, &mZxHs, nil, kL, &e0FMS)
+var sWa3J = f("Tags", &ivT8A, &mvT8A, nil, kL, &eWa3J)
+var sHMkv = f("GrantType", &iG8vX, &mG8vX, nil, ke, &eHMkv)
+var snXj2 = f("Options", &iV4XT, &mV4XT, nil, kT, &enXj2)
+var sEdPH = s(&iEdPH, &mEdPH, nil, kT, &eEdPH)
+var sx8Ph = f("GrantArn", &ic9eP, nil, nil, ks, &ex8Ph)
+var sFdU9 = f("Status", &icuFa, &mcuFa, nil, ke, &eFdU9)
+var suKsE = f("Version", &iLdlk, nil, nil, ks, &euKsE)
+var sEy01 = s(&iEy01, &mEy01, nil, kT, &eEy01)
+var s8uzC = f("ClientToken", &iMQq9, nil, nil, ks, &e8uzC)
+var sW9u8 = f("GrantArn", &ic9eP, nil, nil, ks, &eW9u8)
+var sXy0F = f("GrantName", &iLdlk, nil, nil, ks, &eXy0F)
+var sEcIm = f("AllowedOperations", &iZxHs, &mZxHs, nil, kL, &eEcIm)
+var s8MWP = f("Status", &icuFa, &mcuFa, nil, ke, &e8MWP)
+var sKNkv = f("StatusReason", &i2i90, nil, nil, ks, &eKNkv)
+var sOOhr = f("SourceVersion", &iLdlk, nil, nil, ks, &eOOhr)
+var shOes = f("Options", &iV4XT, &mV4XT, nil, kT, &ehOes)
+var smg7D = s(&img7D, &mmg7D, nil, kT, &emg7D)
+var sVG7w = f("GrantArn", &ic9eP, nil, nil, ks, &eVG7w)
+var suaTy = f("Status", &icuFa, &mcuFa, nil, ke, &euaTy)
+var sWyWl = f("Version", &iLdlk, nil, nil, ks, &eWyWl)
+var seiss = s(&ieiss, &meiss, nil, kT, &eeiss)
+var swI8p = f("Name", &idOMK, nil, nil, ks, &ewI8p)
+var si7Zd = f("Description", &i1EoY, nil, nil, ks, &ei7Zd)
+var st4BF = f("LicenseAssetGroupConfigurations", &ioi1M, &moi1M, nil, kL, &et4BF)
+var sawCn = f("AssociatedLicenseAssetRulesetARNs", &i7hVq, &m7hVq, nil, kL, &eawCn)
+var sUHGR = f("Properties", &irBs6, &mrBs6, nil, kL, &eUHGR)
+var s2zug = f("Tags", &ivT8A, &mvT8A, nil, kL, &e2zug)
+var scqsB = f("ClientToken", &iLdlk, nil, nil, ks, &ecqsB)
+var sbsyB = s(&ibsyB, &mbsyB, nil, kT, &ebsyB)
+var sRWRF = f("LicenseAssetGroupArn", &iLdlk, nil, nil, ks, &eRWRF)
+var scUs2 = f("Status", &iLdlk, nil, nil, ks, &ecUs2)
+var sy0kH = s(&iy0kH, &my0kH, nil, kT, &ey0kH)
+var smS8Z = f("Name", &idOMK, nil, nil, ks, &emS8Z)
+var sHE6q = f("Description", &i1EoY, nil, nil, ks, &eHE6q)
+var swGhi = f("Rules", &iRu1x, &mRu1x, nil, kL, &ewGhi)
+var shMnS = f("Tags", &ivT8A, &mvT8A, nil, kL, &ehMnS)
+var sgT2x = f("ClientToken", &iLdlk, nil, nil, ks, &egT2x)
+var sRgY6 = s(&iRgY6, &mRgY6, nil, kT, &eRgY6)
+var sa0wu = f("LicenseAssetRulesetArn", &iLdlk, nil, nil, ks, &ea0wu)
+var s59K6 = s(&i59K6, &m59K6, nil, kT, &e59K6)
+var sNeUw = f("Name", &iLdlk, nil, nil, ks, &eNeUw)
+var srYnM = f("Description", &iLdlk, nil, nil, ks, &erYnM)
+var sM395 = f("LicenseCountingType", &iZJxX, &mZJxX, nil, ke, &eM395)
+var sRKQs = f("LicenseCount", &iyMxK, nil, nil, kl, &eRKQs)
+var seSXl = f("LicenseCountHardLimit", &iKMX7, nil, nil, kz, &eeSXl)
+var sCC9E = f("LicenseRules", &i8AwC, &m8AwC, nil, kL, &eCC9E)
+var sOEBr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eOEBr)
+var sVRKI = f("DisassociateWhenNotFound", &iKMX7, nil, nil, kz, &eVRKI)
+var sJHB4 = f("ProductInformationList", &iatwC, &matwC, nil, kL, &eJHB4)
+var ssIBn = f("LicenseExpiry", &iyMxK, nil, nil, kl, &esIBn)
+var sbJP8 = s(&ibJP8, &mbJP8, nil, kT, &ebJP8)
+var sLXWJ = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &eLXWJ)
+var sDaFx = s(&iDaFx, &mDaFx, nil, kT, &eDaFx)
+var spjN0 = f("ResourceArn", &ic9eP, nil, nil, ks, &epjN0)
+var sK4AC = f("SourceLicenseContext", &iHc2F, &mHc2F, nil, kT, &eK4AC)
+var sW4JB = f("DestinationLicenseContext", &iHc2F, &mHc2F, nil, kT, &eW4JB)
+var s9Hft = s(&i9Hft, &m9Hft, nil, kT, &e9Hft)
+var sccY4 = f("LicenseConversionTaskId", &i35ac, nil, nil, ks, &eccY4)
+var sqd4x = s(&iqd4x, &mqd4x, nil, kT, &eqd4x)
+var sHsBP = f("LicenseName", &iLdlk, nil, nil, ks, &eHsBP)
+var sZxLq = f("ProductName", &iLdlk, nil, nil, ks, &eZxLq)
+var s3Ky4 = f("ProductSKU", &iLdlk, nil, nil, ks, &e3Ky4)
+var sToop = f("Issuer", &ia2vd, &ma2vd, nil, kT, &eToop)
+var sPhjj = f("HomeRegion", &iLdlk, nil, nil, ks, &ePhjj)
+var st0Kv = f("Validity", &iLmRK, &mLmRK, nil, kT, &et0Kv)
+var sscf7 = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &escf7)
+var s00ou = f("Beneficiary", &iLdlk, nil, nil, ks, &e00ou)
+var sNakU = f("ConsumptionConfiguration", &iLLhr, &mLLhr, nil, kT, &eNakU)
+var sjbVL = f("LicenseMetadata", &icaCZ, &mcaCZ, nil, kL, &ejbVL)
+var szjTo = f("ClientToken", &iMQq9, nil, nil, ks, &ezjTo)
+var sTSUV = f("Tags", &ivT8A, &mvT8A, nil, kL, &eTSUV)
+var s9U6e = s(&i9U6e, &m9U6e, nil, kT, &e9U6e)
+var sXCL0 = f("ReportGeneratorName", &iTCAv, nil, nil, ks, &eXCL0)
+var soeoF = f("Type", &ikydd, &mkydd, nil, kL, &eoeoF)
+var swodJ = f("ReportContext", &i5exM, &m5exM, nil, kT, &ewodJ)
+var sULIC = f("ReportFrequency", &iJGu5, &mJGu5, nil, kT, &eULIC)
+var si1Ni = f("ClientToken", &idzfO, nil, nil, ks, &ei1Ni)
+var sEWJK = f("Description", &iLdlk, nil, nil, ks, &eEWJK)
+var stVFh = f("Tags", &ivT8A, &mvT8A, nil, kL, &etVFh)
+var sxq0F = s(&ixq0F, &mxq0F, nil, kT, &exq0F)
+var swX2W = f("LicenseManagerReportGeneratorArn", &iLdlk, nil, nil, ks, &ewX2W)
+var sYvVX = s(&iYvVX, &mYvVX, nil, kT, &eYvVX)
+var stPBq = f("LicenseArn", &ic9eP, nil, nil, ks, &etPBq)
+var sgvVZ = f("Status", &iCq4O, &mCq4O, nil, ke, &egvVZ)
+var s26hp = f("Version", &iLdlk, nil, nil, ks, &e26hp)
+var suCQY = s(&iuCQY, &muCQY, nil, kT, &euCQY)
+var sfTk4 = f("LicenseArn", &ic9eP, nil, nil, ks, &efTk4)
+var sJj0s = f("LicenseName", &iLdlk, nil, nil, ks, &eJj0s)
+var snC8h = f("ProductName", &iLdlk, nil, nil, ks, &enC8h)
+var sA3I8 = f("Issuer", &ia2vd, &ma2vd, nil, kT, &eA3I8)
+var sbI7x = f("HomeRegion", &iLdlk, nil, nil, ks, &ebI7x)
+var sgtTV = f("Validity", &iLmRK, &mLmRK, nil, kT, &egtTV)
+var sCLH3 = f("LicenseMetadata", &icaCZ, &mcaCZ, nil, kL, &eCLH3)
+var sIVZI = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &eIVZI)
+var sycgA = f("ConsumptionConfiguration", &iLLhr, &mLLhr, nil, kT, &eycgA)
+var sw5vq = f("Status", &iCq4O, &mCq4O, nil, ke, &ew5vq)
+var sSrQ5 = f("ClientToken", &iMQq9, nil, nil, ks, &eSrQ5)
+var srR6S = f("SourceVersion", &iLdlk, nil, nil, ks, &erR6S)
+var s01tX = f("ResetUsage", &iQ92R, nil, nil, kz, &e01tX)
+var sFigJ = s(&iFigJ, &mFigJ, nil, kT, &eFigJ)
+var sYV4e = f("LicenseArn", &ic9eP, nil, nil, ks, &eYV4e)
+var s8IHl = f("Version", &iLdlk, nil, nil, ks, &e8IHl)
+var s2ew5 = f("Status", &iCq4O, &mCq4O, nil, ke, &e2ew5)
+var s68er = s(&i68er, &m68er, nil, kT, &e68er)
+var sIBHn = f("LicenseArn", &ic9eP, nil, nil, ks, &eIBHn)
+var ss1hI = f("RoleArns", &iz0F0, &mz0F0, nil, kL, &es1hI)
+var sWJ99 = f("ExpirationInDays", &iaffA, nil, nil, ki, &eWJ99)
+var spHvs = f("TokenProperties", &iBqnE, &mBqnE, nil, kL, &epHvs)
+var sgYgO = f("ClientToken", &iMQq9, nil, nil, ks, &egYgO)
+var sdJdR = s(&idJdR, &mdJdR, nil, kT, &edJdR)
+var sTEDz = f("TokenId", &iLdlk, nil, nil, ks, &eTEDz)
+var siMd9 = f("TokenType", &iN6cp, &mN6cp, nil, ke, &eiMd9)
+var s9RmR = f("Token", &ifIvA, nil, nil, ks, &e9RmR)
+var sMAm6 = s(&iMAm6, &mMAm6, nil, kT, &eMAm6)
+var sSE8q = f("GrantArn", &ic9eP, nil, nil, ks, &eSE8q)
+var sx5WQ = f("StatusReason", &i2i90, nil, nil, ks, &ex5WQ)
+var sYIUV = f("Version", &iLdlk, nil, nil, ks, &eYIUV)
+var szEFM = s(&izEFM, &mzEFM, nil, kT, &ezEFM)
+var sV8sb = f("GrantArn", &ic9eP, nil, nil, ks, &eV8sb)
+var sLQ5d = f("Status", &icuFa, &mcuFa, nil, ke, &eLQ5d)
+var sERn7 = f("Version", &iLdlk, nil, nil, ks, &eERn7)
+var s5ca5 = s(&i5ca5, &m5ca5, nil, kT, &e5ca5)
+var sQY5R = f("LicenseAssetGroupArn", &ic9eP, nil, nil, ks, &eQY5R)
+var sIXkg = s(&iIXkg, &mIXkg, nil, kT, &eIXkg)
+var sE6vT = f("Status", &ippit, &mppit, nil, ke, &eE6vT)
+var sniof = s(&iniof, &mniof, nil, kT, &eniof)
+var sPneu = f("LicenseAssetRulesetArn", &ic9eP, nil, nil, ks, &ePneu)
+var s7FTm = s(&i7FTm, nil, nil, kT, &e7FTm)
+var sKGul = s(&iKGul, &mKGul, nil, kT, &eKGul)
+var s9SsX = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &e9SsX)
+var sf1ZL = s(&if1ZL, nil, nil, kT, &ef1ZL)
+var shxcg = s(&ihxcg, &mhxcg, nil, kT, &ehxcg)
+var swy1k = f("LicenseArn", &ic9eP, nil, nil, ks, &ewy1k)
+var sgUtC = f("SourceVersion", &iLdlk, nil, nil, ks, &egUtC)
+var swE8V = s(&iwE8V, &mwE8V, nil, kT, &ewE8V)
+var saO15 = f("LicenseManagerReportGeneratorArn", &iLdlk, nil, nil, ks, &eaO15)
+var sDWwW = s(&iDWwW, nil, nil, kT, &eDWwW)
+var svgY6 = s(&ivgY6, &mvgY6, nil, kT, &evgY6)
+var skFAp = f("Status", &iJHwW, &mJHwW, nil, ke, &ekFAp)
+var sOE3N = f("DeletionDate", &ik1KM, nil, nil, ks, &eOE3N)
+var sgqeM = s(&igqeM, &mgqeM, nil, kT, &egqeM)
+var seTwB = f("TokenId", &iLdlk, nil, nil, ks, &eeTwB)
+var sg7NW = s(&ig7NW, nil, nil, kT, &eg7NW)
+var sz68Y = s(&iz68Y, &mz68Y, nil, kT, &ez68Y)
+var sWtwb = f("LicenseConsumptionToken", &iLdlk, nil, nil, ks, &eWtwb)
+var sIEZe = f("DryRun", &iQ92R, nil, nil, kz, &eIEZe)
+var sEz1S = s(&iEz1S, &mEz1S, nil, kT, &eEz1S)
+var sksS2 = f("LicenseConsumptionToken", &iLdlk, nil, nil, ks, &eksS2)
+var si3cN = f("Expiration", &ik1KM, nil, nil, ks, &ei3cN)
+var sk3Wm = s(&ik3Wm, &mk3Wm, nil, kT, &ek3Wm)
+var sbWuN = f("Token", &ifIvA, nil, nil, ks, &ebWuN)
+var sosmO = f("TokenProperties", &iBqnE, &mBqnE, nil, kL, &eosmO)
+var ss2DT = s(&is2DT, &ms2DT, nil, kT, &es2DT)
+var sTwW6 = f("AccessToken", &ifIvA, nil, nil, ks, &eTwW6)
+var sADg9 = s(&iADg9, &mADg9, nil, kT, &eADg9)
+var s1xgP = f("GrantArn", &ic9eP, nil, nil, ks, &e1xgP)
+var sscJ5 = f("Version", &iLdlk, nil, nil, ks, &escJ5)
+var sa2hV = s(&ia2hV, &ma2hV, nil, kT, &ea2hV)
+var sPvWL = f("Grant", &ie7r4, &me7r4, nil, kT, &ePvWL)
+var spTXT = s(&ipTXT, &mpTXT, nil, kT, &epTXT)
+var sZyvB = f("LicenseAssetGroupArn", &ic9eP, nil, nil, ks, &eZyvB)
+var sy0rN = s(&iy0rN, &my0rN, nil, kT, &ey0rN)
+var sYOPN = f("LicenseAssetGroup", &ivToe, &mvToe, nil, kT, &eYOPN)
+var sR9aj = s(&iR9aj, &mR9aj, nil, kT, &eR9aj)
+var sOMBK = f("LicenseAssetRulesetArn", &ic9eP, nil, nil, ks, &eOMBK)
+var sDk45 = s(&iDk45, &mDk45, nil, kT, &eDk45)
+var sAqXF = f("LicenseAssetRuleset", &igxPT, &mgxPT, nil, kT, &eAqXF)
+var sAzbD = s(&iAzbD, &mAzbD, nil, kT, &eAzbD)
+var s2Pve = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &e2Pve)
+var sfgaZ = s(&ifgaZ, &mfgaZ, nil, kT, &efgaZ)
+var sQbdO = f("LicenseConfigurationId", &iLdlk, nil, nil, ks, &eQbdO)
+var sdvc6 = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &edvc6)
+var sN41l = f("Name", &iLdlk, nil, nil, ks, &eN41l)
+var sWV57 = f("Description", &iLdlk, nil, nil, ks, &eWV57)
+var sk9Ah = f("LicenseCountingType", &iZJxX, &mZJxX, nil, ke, &ek9Ah)
+var snuQQ = f("LicenseRules", &i8AwC, &m8AwC, nil, kL, &enuQQ)
+var s2ZN3 = f("LicenseCount", &iyMxK, nil, nil, kl, &e2ZN3)
+var sPng6 = f("LicenseCountHardLimit", &iKMX7, nil, nil, kz, &ePng6)
+var sIHsI = f("ConsumedLicenses", &iyMxK, nil, nil, kl, &eIHsI)
+var snujD = f("Status", &iLdlk, nil, nil, ks, &enujD)
+var s6kHp = f("OwnerAccountId", &iLdlk, nil, nil, ks, &e6kHp)
+var szqFo = f("ConsumedLicenseSummaryList", &iVmyT, &mVmyT, nil, kL, &ezqFo)
+var slNCW = f("ManagedResourceSummaryList", &i9W1i, &m9W1i, nil, kL, &elNCW)
+var s6P9R = f("Tags", &ivT8A, &mvT8A, nil, kL, &e6P9R)
+var shUbX = f("ProductInformationList", &iatwC, &matwC, nil, kL, &ehUbX)
+var s1G62 = f("AutomatedDiscoveryInformation", &i04CW, &m04CW, nil, kT, &e1G62)
+var sXCHK = f("DisassociateWhenNotFound", &iKMX7, nil, nil, kz, &eXCHK)
+var sGuZY = f("LicenseExpiry", &iyMxK, nil, nil, kl, &eGuZY)
+var seB0P = s(&ieB0P, &meB0P, nil, kT, &eeB0P)
+var saPL1 = f("LicenseConversionTaskId", &i35ac, nil, nil, ks, &eaPL1)
+var sjeg2 = s(&ijeg2, &mjeg2, nil, kT, &ejeg2)
+var s7RPe = f("LicenseConversionTaskId", &i35ac, nil, nil, ks, &e7RPe)
+var s4AHS = f("ResourceArn", &iLdlk, nil, nil, ks, &e4AHS)
+var sF3Dw = f("SourceLicenseContext", &iHc2F, &mHc2F, nil, kT, &eF3Dw)
+var sFL2j = f("DestinationLicenseContext", &iHc2F, &mHc2F, nil, kT, &eFL2j)
+var sf1to = f("StatusMessage", &iLdlk, nil, nil, ks, &ef1to)
+var s24Gp = f("Status", &iXlVJ, &mXlVJ, nil, ke, &e24Gp)
+var soDFN = f("StartTime", &iQBxG, nil, nil, kt, &eoDFN)
+var sWgnJ = f("LicenseConversionTime", &iQBxG, nil, nil, kt, &eWgnJ)
+var syAvP = f("EndTime", &iQBxG, nil, nil, kt, &eyAvP)
+var sjjYq = s(&ijjYq, &mjjYq, nil, kT, &ejjYq)
+var sev7e = f("LicenseArn", &ic9eP, nil, nil, ks, &eev7e)
+var s6OQ8 = f("Version", &iLdlk, nil, nil, ks, &e6OQ8)
+var sc4RQ = s(&ic4RQ, &mc4RQ, nil, kT, &ec4RQ)
+var sCqLJ = f("LicenseManagerReportGeneratorArn", &iLdlk, nil, nil, ks, &eCqLJ)
+var sXv5n = s(&iXv5n, &mXv5n, nil, kT, &eXv5n)
+var sGlZc = f("ReportGenerator", &iyWEK, &myWEK, nil, kT, &eGlZc)
+var s7rRH = s(&i7rRH, &m7rRH, nil, kT, &e7rRH)
+var snBNI = f("License", &iUPPP, &mUPPP, nil, kT, &enBNI)
+var skekE = s(&ikekE, &mkekE, nil, kT, &ekekE)
+var sTC4J = f("LicenseArn", &ic9eP, nil, nil, ks, &eTC4J)
+var siD2K = s(&iiD2K, &miD2K, nil, kT, &eiD2K)
+var sfUSa = f("LicenseUsage", &iLfhE, &mLfhE, nil, kT, &efUSa)
+var s247Z = s(&i247Z, nil, nil, kT, &e247Z)
+var sC7ix = s(&iC7ix, &mC7ix, nil, kT, &eC7ix)
+var spZKp = f("S3BucketArn", &iLdlk, nil, nil, ks, &epZKp)
+var scs5K = f("SnsTopicArn", &iLdlk, nil, nil, ks, &ecs5K)
+var sV0Kj = f("OrganizationConfiguration", &if23G, &mf23G, nil, kT, &eV0Kj)
+var seek0 = f("EnableCrossAccountsDiscovery", &iKMX7, nil, nil, kz, &eeek0)
+var s6Afq = f("LicenseManagerResourceShareArn", &iLdlk, nil, nil, ks, &e6Afq)
+var swlrl = f("CrossRegionDiscoveryHomeRegion", &iLdlk, nil, nil, ks, &ewlrl)
+var sM4cm = f("CrossRegionDiscoverySourceRegions", &i8AwC, &m8AwC, nil, kL, &eM4cm)
+var smUAg = f("ServiceStatus", &iNPbh, &mNPbh, nil, kT, &emUAg)
+var sINQy = s(&iINQy, &mINQy, nil, kT, &eINQy)
+var s0duc = f("LicenseAssetGroupArn", &iLdlk, nil, nil, ks, &e0duc)
+var sgk6a = f("AssetType", &iLdlk, nil, nil, ks, &egk6a)
+var srEXc = f("MaxResults", &idHqx, nil, nil, ki, &erEXc)
+var ss64V = f("NextToken", &iLdlk, nil, nil, ks, &es64V)
+var s5bau = s(&i5bau, &m5bau, nil, kT, &e5bau)
+var sM3Nk = f("Assets", &iG4Ne, &mG4Ne, nil, kL, &eM3Nk)
+var srHVx = f("NextToken", &iLdlk, nil, nil, ks, &erHVx)
+var svCgh = s(&ivCgh, &mvCgh, nil, kT, &evCgh)
+var s0wmG = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &e0wmG)
+var sBwVQ = f("MaxResults", &idHqx, nil, nil, ki, &eBwVQ)
+var suZsK = f("NextToken", &iLdlk, nil, nil, ks, &euZsK)
+var s1Sg6 = s(&i1Sg6, &m1Sg6, nil, kT, &e1Sg6)
+var siE3V = f("LicenseConfigurationAssociations", &iK6dF, &mK6dF, nil, kL, &eiE3V)
+var sLHd3 = f("NextToken", &iLdlk, nil, nil, ks, &eLHd3)
+var sLyR0 = s(&iLyR0, &mLyR0, nil, kT, &eLyR0)
+var sll7u = f("GrantArns", &iz0F0, &mz0F0, nil, kL, &ell7u)
+var sZz1u = f("Filters", &iWXeG, &mWXeG, nil, kL, &eZz1u)
+var sQPjT = f("NextToken", &iLdlk, nil, nil, ks, &eQPjT)
+var sw440 = f("MaxResults", &inuAX, nil, nil, ki, &ew440)
+var sCR4Q = s(&iCR4Q, &mCR4Q, nil, kT, &eCR4Q)
+var sTWNY = f("Grants", &i2xwE, &m2xwE, nil, kL, &eTWNY)
+var sjkQC = f("NextToken", &iLdlk, nil, nil, ks, &ejkQC)
+var sboQO = s(&iboQO, &mboQO, nil, kT, &eboQO)
+var syVMw = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &eyVMw)
+var sXPsb = f("MaxResults", &idHqx, nil, nil, ki, &eXPsb)
+var sE9HD = f("NextToken", &iLdlk, nil, nil, ks, &eE9HD)
+var sZ8QA = s(&iZ8QA, &mZ8QA, nil, kT, &eZ8QA)
+var sebMA = f("LicenseOperationFailureList", &iYyng, &mYyng, nil, kL, &eebMA)
+var sOgLc = f("NextToken", &iLdlk, nil, nil, ks, &eOgLc)
+var sY5MD = s(&iY5MD, &mY5MD, nil, kT, &eY5MD)
+var s2GAC = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &e2GAC)
+var se4lr = f("MaxResults", &idHqx, nil, nil, ki, &ee4lr)
+var sbPuI = f("NextToken", &iLdlk, nil, nil, ks, &ebPuI)
+var sNhz2 = s(&iNhz2, &mNhz2, nil, kT, &eNhz2)
+var sHpub = f("LicenseAssetGroups", &ioLeg, &moLeg, nil, kL, &eHpub)
+var sVHqx = f("NextToken", &iLdlk, nil, nil, ks, &eVHqx)
+var sA13L = s(&iA13L, &mA13L, nil, kT, &eA13L)
+var ssLoF = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &esLoF)
+var sQ05G = f("ShowAWSManagedLicenseAssetRulesets", &iQ92R, nil, nil, kz, &eQ05G)
+var skfpg = f("MaxResults", &idHqx, nil, nil, ki, &ekfpg)
+var sn6xY = f("NextToken", &iLdlk, nil, nil, ks, &en6xY)
+var s3r8l = s(&i3r8l, &m3r8l, nil, kT, &e3r8l)
+var suB1Z = f("LicenseAssetRulesets", &iyI5l, &myI5l, nil, kL, &euB1Z)
+var svgP5 = f("NextToken", &iLdlk, nil, nil, ks, &evgP5)
+var suifC = s(&iuifC, &muifC, nil, kT, &euifC)
+var sZTeO = f("LicenseConfigurationArns", &i8AwC, &m8AwC, nil, kL, &eZTeO)
+var smqFp = f("MaxResults", &idHqx, nil, nil, ki, &emqFp)
+var sduJm = f("NextToken", &iLdlk, nil, nil, ks, &eduJm)
+var s3nC6 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &e3nC6)
+var sgHuB = s(&igHuB, &mgHuB, nil, kT, &egHuB)
+var sFqrn = f("LicenseConfigurations", &i2A3t, &m2A3t, nil, kL, &eFqrn)
+var s32ep = f("NextToken", &iLdlk, nil, nil, ks, &e32ep)
+var siaPf = s(&iiaPf, &miaPf, nil, kT, &eiaPf)
+var s2XLj = f("LicenseConfigurationArns", &i8AwC, &m8AwC, nil, kL, &e2XLj)
+var sOSF7 = f("MaxResults", &idHqx, nil, nil, ki, &eOSF7)
+var s6LpG = f("NextToken", &iLdlk, nil, nil, ks, &e6LpG)
+var sTmqf = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eTmqf)
+var sZXzO = s(&iZXzO, &mZXzO, nil, kT, &eZXzO)
+var s3sW0 = f("LicenseConfigurations", &i2A3t, &m2A3t, nil, kL, &e3sW0)
+var s5Jci = f("NextToken", &iLdlk, nil, nil, ks, &e5Jci)
+var sQ1WJ = s(&iQ1WJ, &mQ1WJ, nil, kT, &eQ1WJ)
+var sPNjT = f("NextToken", &iLdlk, nil, nil, ks, &ePNjT)
+var sESol = f("MaxResults", &idHqx, nil, nil, ki, &eESol)
+var s8QB8 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &e8QB8)
+var s0s8B = s(&i0s8B, &m0s8B, nil, kT, &e0s8B)
+var sT3qK = f("LicenseConversionTasks", &iULqA, &mULqA, nil, kL, &eT3qK)
+var sJ029 = f("NextToken", &iLdlk, nil, nil, ks, &eJ029)
+var sIrUk = s(&iIrUk, &mIrUk, nil, kT, &eIrUk)
+var seYGa = f("Filters", &iWXeG, &mWXeG, nil, kL, &eeYGa)
+var sYNbM = f("NextToken", &iLdlk, nil, nil, ks, &eYNbM)
+var s3PwL = f("MaxResults", &inuAX, nil, nil, ki, &e3PwL)
+var sOhoF = s(&iOhoF, &mOhoF, nil, kT, &eOhoF)
+var sYOyM = f("ReportGenerators", &i3Rfy, &m3Rfy, nil, kL, &eYOyM)
+var sgo2F = f("NextToken", &iLdlk, nil, nil, ks, &ego2F)
+var sfgpu = s(&ifgpu, &mfgpu, nil, kT, &efgpu)
+var sxuYr = f("LicenseArns", &iz0F0, &mz0F0, nil, kL, &exuYr)
+var s6hM1 = f("Filters", &iWXeG, &mWXeG, nil, kL, &e6hM1)
+var s1ZSe = f("NextToken", &iLdlk, nil, nil, ks, &e1ZSe)
+var sRjPG = f("MaxResults", &inuAX, nil, nil, ki, &eRjPG)
+var srd95 = s(&ird95, &mrd95, nil, kT, &erd95)
+var stkcE = f("Licenses", &ivMdF, &mvMdF, nil, kL, &etkcE)
+var s7CXU = f("NextToken", &iLdlk, nil, nil, ks, &e7CXU)
+var s47wA = s(&i47wA, &m47wA, nil, kT, &e47wA)
+var stLYg = f("ResourceArn", &iLdlk, nil, nil, ks, &etLYg)
+var sma0v = f("MaxResults", &idHqx, nil, nil, ki, &ema0v)
+var sMzn6 = f("NextToken", &iLdlk, nil, nil, ks, &eMzn6)
+var sw1Ev = s(&iw1Ev, &mw1Ev, nil, kT, &ew1Ev)
+var scdjx = f("LicenseSpecifications", &i5J6n, &m5J6n, nil, kL, &ecdjx)
+var sEbs0 = f("NextToken", &iLdlk, nil, nil, ks, &eEbs0)
+var sbW1G = s(&ibW1G, &mbW1G, nil, kT, &ebW1G)
+var sowRD = f("LicenseArn", &ic9eP, nil, nil, ks, &eowRD)
+var sbtr4 = f("NextToken", &iLdlk, nil, nil, ks, &ebtr4)
+var siYf6 = f("MaxResults", &inuAX, nil, nil, ki, &eiYf6)
+var sTT93 = s(&iTT93, &mTT93, nil, kT, &eTT93)
+var sn1Dn = f("Licenses", &ivMdF, &mvMdF, nil, kL, &en1Dn)
+var sp7x4 = f("NextToken", &iLdlk, nil, nil, ks, &ep7x4)
+var sDCTr = s(&iDCTr, &mDCTr, nil, kT, &eDCTr)
+var sYy1R = f("LicenseArn", &ic9eP, nil, nil, ks, &eYy1R)
+var sU4bM = f("Filters", &iWXeG, &mWXeG, nil, kL, &eU4bM)
+var smmMM = f("NextToken", &iLdlk, nil, nil, ks, &emmMM)
+var svcO8 = f("MaxResults", &inuAX, nil, nil, ki, &evcO8)
+var sta3q = s(&ita3q, &mta3q, nil, kT, &eta3q)
+var sQL7F = f("Grants", &i2xwE, &m2xwE, nil, kL, &eQL7F)
+var sDNV9 = f("NextToken", &iLdlk, nil, nil, ks, &eDNV9)
+var sYep5 = s(&iYep5, &mYep5, nil, kT, &eYep5)
+var syjEo = f("GrantArns", &iz0F0, &mz0F0, nil, kL, &eyjEo)
+var sFg8N = f("Filters", &iWXeG, &mWXeG, nil, kL, &eFg8N)
+var swpB9 = f("NextToken", &iLdlk, nil, nil, ks, &ewpB9)
+var sYYIJ = f("MaxResults", &inuAX, nil, nil, ki, &eYYIJ)
+var sxfBt = s(&ixfBt, &mxfBt, nil, kT, &exfBt)
+var sN7M7 = f("Grants", &i2xwE, &m2xwE, nil, kL, &eN7M7)
+var sgGnB = f("NextToken", &iLdlk, nil, nil, ks, &egGnB)
+var sWtc1 = s(&iWtc1, &mWtc1, nil, kT, &eWtc1)
+var s3RDs = f("Filters", &iWXeG, &mWXeG, nil, kL, &e3RDs)
+var s9nv6 = f("NextToken", &iLdlk, nil, nil, ks, &e9nv6)
+var sXM3v = f("MaxResults", &inuAX, nil, nil, ki, &eXM3v)
+var sPerk = s(&iPerk, &mPerk, nil, kT, &ePerk)
+var sQPur = f("Licenses", &iCVye, &mCVye, nil, kL, &eQPur)
+var soBWW = f("NextToken", &iLdlk, nil, nil, ks, &eoBWW)
+var s865Z = s(&i865Z, &m865Z, nil, kT, &e865Z)
+var sCC1J = f("LicenseArns", &iz0F0, &mz0F0, nil, kL, &eCC1J)
+var su01T = f("Filters", &iWXeG, &mWXeG, nil, kL, &eu01T)
+var szRbU = f("NextToken", &iLdlk, nil, nil, ks, &ezRbU)
+var sQX7H = f("MaxResults", &inuAX, nil, nil, ki, &eQX7H)
+var sN7bk = s(&iN7bk, &mN7bk, nil, kT, &eN7bk)
+var szHMF = f("Licenses", &iCVye, &mCVye, nil, kL, &ezHMF)
+var sIgFK = f("NextToken", &iLdlk, nil, nil, ks, &eIgFK)
+var s6qZD = s(&i6qZD, &m6qZD, nil, kT, &e6qZD)
+var sfixH = f("MaxResults", &idHqx, nil, nil, ki, &efixH)
+var s6X22 = f("NextToken", &iLdlk, nil, nil, ks, &e6X22)
+var sLUoD = f("Filters", &iP4td, &mP4td, nil, kL, &eLUoD)
+var sNRjg = s(&iNRjg, &mNRjg, nil, kT, &eNRjg)
+var sE91Y = f("ResourceInventoryList", &i2KtR, &m2KtR, nil, kL, &eE91Y)
+var sstUX = f("NextToken", &iLdlk, nil, nil, ks, &estUX)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iLdlk, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s3F1y = s(&i3F1y, &m3F1y, nil, kT, &e3F1y)
+var sjgeP = f("TokenIds", &i8AwC, &m8AwC, nil, kL, &ejgeP)
+var sMoiR = f("Filters", &iWXeG, &mWXeG, nil, kL, &eMoiR)
+var so2xP = f("NextToken", &iLdlk, nil, nil, ks, &eo2xP)
+var sy9dX = f("MaxResults", &inuAX, nil, nil, ki, &ey9dX)
+var sPLN4 = s(&iPLN4, &mPLN4, nil, kT, &ePLN4)
+var scZvr = f("Tokens", &iBei9, &mBei9, nil, kL, &ecZvr)
+var sQbEj = f("NextToken", &iLdlk, nil, nil, ks, &eQbEj)
+var sHND3 = s(&iHND3, &mHND3, nil, kT, &eHND3)
+var sWZqv = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &eWZqv)
+var scjLM = f("MaxResults", &idHqx, nil, nil, ki, &ecjLM)
+var sRVMT = f("NextToken", &iLdlk, nil, nil, ks, &eRVMT)
+var sLTf1 = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eLTf1)
+var s3mwH = s(&i3mwH, &m3mwH, nil, kT, &e3mwH)
+var sQGHx = f("LicenseConfigurationUsageList", &iKSzL, &mKSzL, nil, kL, &eQGHx)
+var sl72y = f("NextToken", &iLdlk, nil, nil, ks, &el72y)
+var sp42x = s(&ip42x, &mp42x, nil, kT, &ep42x)
+var scOAj = f("GrantArn", &ic9eP, nil, nil, ks, &ecOAj)
+var sphyG = s(&iphyG, &mphyG, nil, kT, &ephyG)
+var sWJxO = f("GrantArn", &ic9eP, nil, nil, ks, &eWJxO)
+var swXe5 = f("Status", &icuFa, &mcuFa, nil, ke, &ewXe5)
+var sDcvX = f("Version", &iLdlk, nil, nil, ks, &eDcvX)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iLdlk, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iLdlk, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spHJg = s(&ipHJg, &mpHJg, nil, kT, &epHJg)
+var sGjyk = f("Name", &idOMK, nil, nil, ks, &eGjyk)
+var ssiWa = f("Description", &i1EoY, nil, nil, ks, &esiWa)
+var sEK8b = f("LicenseAssetGroupConfigurations", &ioi1M, &moi1M, nil, kL, &eEK8b)
+var sWxKs = f("AssociatedLicenseAssetRulesetARNs", &i7hVq, &m7hVq, nil, kL, &eWxKs)
+var s8eUX = f("Properties", &irBs6, &mrBs6, nil, kL, &e8eUX)
+var sgE44 = f("LicenseAssetGroupArn", &ic9eP, nil, nil, ks, &egE44)
+var sgk5l = f("Status", &ippit, &mppit, nil, ke, &egk5l)
+var s6BCv = f("ClientToken", &iLdlk, nil, nil, ks, &e6BCv)
+var s81H7 = s(&i81H7, &m81H7, nil, kT, &e81H7)
+var sIFXF = f("LicenseAssetGroupArn", &iLdlk, nil, nil, ks, &eIFXF)
+var siEXH = f("Status", &iLdlk, nil, nil, ks, &eiEXH)
+var sygel = s(&iygel, &mygel, nil, kT, &eygel)
+var sHVaE = f("Name", &idOMK, nil, nil, ks, &eHVaE)
+var sTpRp = f("Description", &i1EoY, nil, nil, ks, &eTpRp)
+var so3H7 = f("Rules", &iRu1x, &mRu1x, nil, kL, &eo3H7)
+var sNNIo = f("LicenseAssetRulesetArn", &ic9eP, nil, nil, ks, &eNNIo)
+var sVmwX = f("ClientToken", &iLdlk, nil, nil, ks, &eVmwX)
+var sJrmb = s(&iJrmb, &mJrmb, nil, kT, &eJrmb)
+var sVLLj = f("LicenseAssetRulesetArn", &iLdlk, nil, nil, ks, &eVLLj)
+var seBls = s(&ieBls, &meBls, nil, kT, &eeBls)
+var soEdA = f("LicenseConfigurationArn", &iLdlk, nil, nil, ks, &eoEdA)
+var sVBf2 = f("LicenseConfigurationStatus", &iUdkc, &mUdkc, nil, ke, &eVBf2)
+var sxXiM = f("LicenseRules", &i8AwC, &m8AwC, nil, kL, &exXiM)
+var sxAAW = f("LicenseCount", &iyMxK, nil, nil, kl, &exAAW)
+var stiw1 = f("LicenseCountHardLimit", &iKMX7, nil, nil, kz, &etiw1)
+var sXcX8 = f("Name", &iLdlk, nil, nil, ks, &eXcX8)
+var sF4vK = f("Description", &iLdlk, nil, nil, ks, &eF4vK)
+var sRFQs = f("ProductInformationList", &iatwC, &matwC, nil, kL, &eRFQs)
+var sXh4G = f("DisassociateWhenNotFound", &iKMX7, nil, nil, kz, &eXh4G)
+var s0c6o = f("LicenseExpiry", &iyMxK, nil, nil, kl, &e0c6o)
+var s9akE = s(&i9akE, nil, nil, kT, &e9akE)
+var skLMA = s(&ikLMA, &mkLMA, nil, kT, &ekLMA)
+var sj3k3 = f("LicenseManagerReportGeneratorArn", &iLdlk, nil, nil, ks, &ej3k3)
+var s3ZB9 = f("ReportGeneratorName", &iTCAv, nil, nil, ks, &e3ZB9)
+var sHn27 = f("Type", &ikydd, &mkydd, nil, kL, &eHn27)
+var szuFF = f("ReportContext", &i5exM, &m5exM, nil, kT, &ezuFF)
+var sOrp5 = f("ReportFrequency", &iJGu5, &mJGu5, nil, kT, &eOrp5)
+var sIG8Y = f("ClientToken", &idzfO, nil, nil, ks, &eIG8Y)
+var soMvK = f("Description", &iLdlk, nil, nil, ks, &eoMvK)
+var sEeAk = s(&iEeAk, nil, nil, kT, &eEeAk)
+var s0rsN = s(&i0rsN, &m0rsN, nil, kT, &e0rsN)
+var s1ll1 = f("ResourceArn", &iLdlk, nil, nil, ks, &e1ll1)
+var saw5X = f("AddLicenseSpecifications", &i5J6n, &m5J6n, nil, kL, &eaw5X)
+var sBKbi = f("RemoveLicenseSpecifications", &i5J6n, &m5J6n, nil, kL, &eBKbi)
+var scuH2 = s(&icuH2, nil, nil, kT, &ecuH2)
+var sDVne = s(&iDVne, &mDVne, nil, kT, &eDVne)
+var sjpct = f("S3BucketArn", &iLdlk, nil, nil, ks, &ejpct)
+var s3mPh = f("SnsTopicArn", &iLdlk, nil, nil, ks, &e3mPh)
+var sqy4N = f("OrganizationConfiguration", &if23G, &mf23G, nil, kT, &eqy4N)
+var suH88 = f("EnableCrossAccountsDiscovery", &iKMX7, nil, nil, kz, &euH88)
+var sQtLT = f("EnabledDiscoverySourceRegions", &i8AwC, &m8AwC, nil, kL, &eQtLT)
+var sIIOz = s(&iIIOz, nil, nil, kT, &eIIOz)
+
+var AcceptGrant = &s08ET
+
+var CheckInLicense = &shPkp
+
+var CheckoutBorrowLicense = &sl6Rd
+
+var CheckoutLicense = &swulF
+
+var CreateGrant = &sYiYo
+
+var CreateGrantVersion = &sAAdr
+
+var CreateLicense = &saZ68
+
+var CreateLicenseAssetGroup = &sOzE1
+
+var CreateLicenseAssetRuleset = &sEIpY
+
+var CreateLicenseConfiguration = &sqZ5b
+
+var CreateLicenseConversionTaskForResource = &saVoy
+
+var CreateLicenseManagerReportGenerator = &suJQb
+
+var CreateLicenseVersion = &sBVyi
+
+var CreateToken = &sCJs1
+
+var DeleteGrant = &sGuQd
+
+var DeleteLicense = &srBlo
+
+var DeleteLicenseAssetGroup = &sOgeK
+
+var DeleteLicenseAssetRuleset = &sqSYg
+
+var DeleteLicenseConfiguration = &sRNgg
+
+var DeleteLicenseManagerReportGenerator = &sMyIv
+
+var DeleteToken = &splQp
+
+var ExtendLicenseConsumption = &sU2Lb
+
+var GetAccessToken = &sZnkP
+
+var GetGrant = &s4A0R
+
+var GetLicense = &sbPQk
+
+var GetLicenseAssetGroup = &sKbl1
+
+var GetLicenseAssetRuleset = &sWdHC
+
+var GetLicenseConfiguration = &sB6Yc
+
+var GetLicenseConversionTask = &s76CK
+
+var GetLicenseManagerReportGenerator = &s9ZZL
+
+var GetLicenseUsage = &sjJDh
+
+var GetServiceSettings = &sAQ9q
+
+var ListAssetsForLicenseAssetGroup = &sthlR
+
+var ListAssociationsForLicenseConfiguration = &s3iAN
+
+var ListDistributedGrants = &sEedE
+
+var ListFailuresForLicenseConfigurationOperations = &sMCnK
+
+var ListLicenseAssetGroups = &sdFUt
+
+var ListLicenseAssetRulesets = &s982G
+
+var ListLicenseConfigurations = &slOST
+
+var ListLicenseConfigurationsForOrganization = &so5Nw
+
+var ListLicenseConversionTasks = &sQYIv
+
+var ListLicenseManagerReportGenerators = &sD4ss
+
+var ListLicenses = &sJCxm
+
+var ListLicenseSpecificationsForResource = &sr7Ap
+
+var ListLicenseVersions = &sKJl5
+
+var ListReceivedGrants = &sYKpJ
+
+var ListReceivedGrantsForOrganization = &sccEU
+
+var ListReceivedLicenses = &sWAqv
+
+var ListReceivedLicensesForOrganization = &s3ChH
+
+var ListResourceInventory = &sUTyE
+
+var ListTagsForResource = &sM9Sf
+
+var ListTokens = &sKvgd
+
+var ListUsageForLicenseConfiguration = &sW2KS
+
+var RejectGrant = &sHYfv
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLicenseAssetGroup = &sI0pE
+
+var UpdateLicenseAssetRuleset = &sXXYQ
+
+var UpdateLicenseConfiguration = &s3o6O
+
+var UpdateLicenseManagerReportGenerator = &sHNh3
+
+var UpdateLicenseSpecificationsForResource = &sKxmg
+
+var UpdateServiceSettings = &shAan
+
+var _AWSLicenseManager = &sNlJN
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var ActivationOverrideBehavior = &sKt3s
+var ActivationOverrideBehavior_DISTRIBUTED_GRANTS_ONLY = &s8VFs
+var ActivationOverrideBehavior_ALL_GRANTS_PERMITTED_BY_ISSUER = &sUeMF
+
+var AllowedOperation = &sr0Ek
+var AllowedOperation_CREATE_GRANT = &seesa
+var AllowedOperation_CHECKOUT_LICENSE = &sXyxV
+var AllowedOperation_CHECKOUT_BORROW_LICENSE = &sh9q7
+var AllowedOperation_CHECK_IN_LICENSE = &sfEAX
+var AllowedOperation_EXTEND_CONSUMPTION_LICENSE = &sELYb
+var AllowedOperation_LIST_PURCHASED_LICENSES = &sWvsE
+var AllowedOperation_CREATE_TOKEN = &sTBPD
+var AllowedOperation_LIST_RECEIVED_LICENSES = &sXttp
+
+var _AllowedOperationList = &sZxHs
+var _AllowedOperationList_member = &sjZm5
+
+var AndRuleStatement = &sgX2T
+var AndRuleStatement_MatchingRuleStatements = &sSGLM
+var AndRuleStatement_ScriptRuleStatements = &sYF7w
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var Asset = &sh1JZ
+var Asset_AssetArn = &scAEC
+var Asset_LatestAssetDiscoveryTime = &sL5Fa
+
+var _AssetList = &sG4Ne
+var _AssetList_member = &szAP0
+
+var AuthorizationException = &shHKe
+var AuthorizationException_Message = &spnsf
+
+var AutomatedDiscoveryInformation = &s04CW
+var AutomatedDiscoveryInformation_LastRunTime = &sbp4X
+
+var _Boolean = &sQ92R
+
+var BorrowConfiguration = &scwUK
+var BorrowConfiguration_AllowEarlyCheckIn = &sHdr7
+var BorrowConfiguration_MaxTimeToLiveInMinutes = &s2SWD
+
+var _BoxBoolean = &sKMX7
+
+var _BoxInteger = &sdHqx
+
+var _BoxLong = &syMxK
+
+var CheckoutType = &sYGVY
+var CheckoutType_PROVISIONAL = &svI2B
+var CheckoutType_PERPETUAL = &ssUqA
+
+var _ClientRequestToken = &sdzfO
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConsumedLicenseSummary = &syxKY
+var ConsumedLicenseSummary_ResourceType = &sVvVO
+var ConsumedLicenseSummary_ConsumedLicenses = &sV4ES
+
+var _ConsumedLicenseSummaryList = &sVmyT
+var _ConsumedLicenseSummaryList_member = &sAkWw
+
+var ConsumptionConfiguration = &sLLhr
+var ConsumptionConfiguration_RenewType = &sSw4a
+var ConsumptionConfiguration_ProvisionalConfiguration = &srCtb
+var ConsumptionConfiguration_BorrowConfiguration = &sM11M
+
+var CrossAccountDiscoveryServiceStatus = &s6SPC
+var CrossAccountDiscoveryServiceStatus_Message = &s5gCM
+
+var CrossRegionDiscoveryStatus = &sFKLs
+var CrossRegionDiscoveryStatus_Message = &sKhXc
+
+var _DateTime = &sQBxG
+
+var DatetimeRange = &sLmRK
+var DatetimeRange_Begin = &sLURl
+var DatetimeRange_End = &sQNch
+
+var DigitalSignatureMethod = &sew2Z
+var DigitalSignatureMethod_JWT_PS384 = &smkIH
+
+var Entitlement = &s1h5i
+var Entitlement_Name = &scGlH
+var Entitlement_Value = &sSgoU
+var Entitlement_MaxCount = &sQzP4
+var Entitlement_Overage = &szFK2
+var Entitlement_Unit = &s2lfZ
+var Entitlement_AllowCheckIn = &s4Tr8
+
+var EntitlementData = &sAH3m
+var EntitlementData_Name = &sFJV0
+var EntitlementData_Value = &szmpZ
+var EntitlementData_Unit = &sh3zV
+
+var _EntitlementDataList = &s38xg
+var _EntitlementDataList_member = &sIPJr
+
+var EntitlementDataUnit = &sRnp5
+var EntitlementDataUnit_COUNT = &sYFvE
+var EntitlementDataUnit_NONE = &sUip5
+var EntitlementDataUnit_SECONDS = &s40QB
+var EntitlementDataUnit_MICROSECONDS = &sPWFq
+var EntitlementDataUnit_MILLISECONDS = &saudQ
+var EntitlementDataUnit_BYTES = &sUtDn
+var EntitlementDataUnit_KILOBYTES = &s7NHU
+var EntitlementDataUnit_MEGABYTES = &sCfYF
+var EntitlementDataUnit_GIGABYTES = &seim9
+var EntitlementDataUnit_TERABYTES = &sFeDn
+var EntitlementDataUnit_BITS = &skAz6
+var EntitlementDataUnit_KILOBITS = &sqXWc
+var EntitlementDataUnit_MEGABITS = &spsS5
+var EntitlementDataUnit_GIGABITS = &svzkV
+var EntitlementDataUnit_TERABITS = &ssebr
+var EntitlementDataUnit_PERCENT = &sXS5U
+var EntitlementDataUnit_BYTES_PER_SECOND = &sge7j
+var EntitlementDataUnit_KILOBYTES_PER_SECOND = &sGfZm
+var EntitlementDataUnit_MEGABYTES_PER_SECOND = &ssN1N
+var EntitlementDataUnit_GIGABYTES_PER_SECOND = &sW73I
+var EntitlementDataUnit_TERABYTES_PER_SECOND = &srrEa
+var EntitlementDataUnit_BITS_PER_SECOND = &sktcT
+var EntitlementDataUnit_KILOBITS_PER_SECOND = &skOM0
+var EntitlementDataUnit_MEGABITS_PER_SECOND = &sHIvM
+var EntitlementDataUnit_GIGABITS_PER_SECOND = &sk264
+var EntitlementDataUnit_TERABITS_PER_SECOND = &spibk
+var EntitlementDataUnit_COUNT_PER_SECOND = &sXIaQ
+
+var _EntitlementList = &spq7c
+var _EntitlementList_member = &sQZlG
+
+var EntitlementNotAllowedException = &sFurl
+var EntitlementNotAllowedException_Message = &sQWXu
+
+var EntitlementUnit = &svnWz
+var EntitlementUnit_COUNT = &st5Ey
+var EntitlementUnit_NONE = &szTP0
+var EntitlementUnit_SECONDS = &sprGx
+var EntitlementUnit_MICROSECONDS = &s6ZOE
+var EntitlementUnit_MILLISECONDS = &sLTSd
+var EntitlementUnit_BYTES = &sz3Op
+var EntitlementUnit_KILOBYTES = &sRVrV
+var EntitlementUnit_MEGABYTES = &siTxi
+var EntitlementUnit_GIGABYTES = &s4fuE
+var EntitlementUnit_TERABYTES = &sdzr5
+var EntitlementUnit_BITS = &sq8di
+var EntitlementUnit_KILOBITS = &sSfmJ
+var EntitlementUnit_MEGABITS = &sGSgJ
+var EntitlementUnit_GIGABITS = &s5nYc
+var EntitlementUnit_TERABITS = &s34Gx
+var EntitlementUnit_PERCENT = &s4mg6
+var EntitlementUnit_BYTES_PER_SECOND = &s5qOr
+var EntitlementUnit_KILOBYTES_PER_SECOND = &sxzQK
+var EntitlementUnit_MEGABYTES_PER_SECOND = &sf7hg
+var EntitlementUnit_GIGABYTES_PER_SECOND = &sL8Bs
+var EntitlementUnit_TERABYTES_PER_SECOND = &s898k
+var EntitlementUnit_BITS_PER_SECOND = &s0YP5
+var EntitlementUnit_KILOBITS_PER_SECOND = &s2rJ7
+var EntitlementUnit_MEGABITS_PER_SECOND = &s3SWM
+var EntitlementUnit_GIGABITS_PER_SECOND = &s0Prj
+var EntitlementUnit_TERABITS_PER_SECOND = &sM6bk
+var EntitlementUnit_COUNT_PER_SECOND = &sxiz6
+
+var EntitlementUsage = &sGv1A
+var EntitlementUsage_Name = &sgd3j
+var EntitlementUsage_ConsumedValue = &svlK0
+var EntitlementUsage_MaxCount = &sn6AD
+var EntitlementUsage_Unit = &strpl
+
+var _EntitlementUsageList = &s3k7G
+var _EntitlementUsageList_member = &sDZC1
+
+var FailedDependencyException = &sA7Mz
+var FailedDependencyException_Message = &sqeGa
+var FailedDependencyException_ErrorCode = &suKf1
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var FilterLimitExceededException = &sVreJ
+var FilterLimitExceededException_Message = &sdS13
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterName = &saAOg
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var Grant = &se7r4
+var Grant_GrantArn = &s7Ejm
+var Grant_GrantName = &s6j8i
+var Grant_ParentArn = &sRrfW
+var Grant_LicenseArn = &sWMGO
+var Grant_GranteePrincipalArn = &sCOSs
+var Grant_HomeRegion = &sBZux
+var Grant_GrantStatus = &s07j9
+var Grant_StatusReason = &sORXp
+var Grant_Version = &sFvEE
+var Grant_GrantedOperations = &sbQFX
+var Grant_Options = &sD9Wj
+var Grant_GrantType = &sIJoc
+
+var GrantedLicense = &sD1FV
+var GrantedLicense_LicenseArn = &sq9bs
+var GrantedLicense_LicenseName = &sES0M
+var GrantedLicense_ProductName = &sYIsL
+var GrantedLicense_ProductSKU = &slNwW
+var GrantedLicense_Issuer = &ssTrY
+var GrantedLicense_HomeRegion = &sP65L
+var GrantedLicense_Status = &sEB8u
+var GrantedLicense_Validity = &s5l1X
+var GrantedLicense_Beneficiary = &sPxpG
+var GrantedLicense_Entitlements = &sFjWZ
+var GrantedLicense_ConsumptionConfiguration = &s3Nl4
+var GrantedLicense_LicenseMetadata = &sA1eU
+var GrantedLicense_CreateTime = &sPQRC
+var GrantedLicense_Version = &sqPa8
+var GrantedLicense_ReceivedMetadata = &s0StS
+
+var _GrantedLicenseList = &sCVye
+var _GrantedLicenseList_member = &shrb3
+
+var _GrantList = &s2xwE
+var _GrantList_member = &sZVLw
+
+var GrantStatus = &scuFa
+var GrantStatus_PENDING_WORKFLOW = &sW8KX
+var GrantStatus_PENDING_ACCEPT = &szbIH
+var GrantStatus_REJECTED = &snaIF
+var GrantStatus_ACTIVE = &sVVmw
+var GrantStatus_FAILED_WORKFLOW = &sF1GN
+var GrantStatus_DELETED = &s4YxW
+var GrantStatus_PENDING_DELETE = &su0tH
+var GrantStatus_DISABLED = &sIZml
+var GrantStatus_WORKFLOW_COMPLETED = &sRKdO
+
+var GrantType = &sG8vX
+var GrantType_BUYER_GRANT = &sRgmx
+var GrantType_DELEGATE_GRANT = &sATsI
+
+var InstanceRuleStatement = &s3ZEd
+var InstanceRuleStatement_AndRuleStatement = &sSUgq
+var InstanceRuleStatement_OrRuleStatement = &sbcEE
+var InstanceRuleStatement_MatchingRuleStatement = &sAD9I
+var InstanceRuleStatement_ScriptRuleStatement = &sanY1
+
+var _Integer = &saffA
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_Message = &spcHR
+
+var InvalidResourceStateException = &swoc1
+var InvalidResourceStateException_Message = &snS9u
+
+var InventoryFilter = &sWXJt
+var InventoryFilter_Name = &sIyL1
+var InventoryFilter_Condition = &seJme
+var InventoryFilter_Value = &sZHEF
+
+var InventoryFilterCondition = &sVXud
+var InventoryFilterCondition_EQUALS = &smsxc
+var InventoryFilterCondition_NOT_EQUALS = &sTt7G
+var InventoryFilterCondition_BEGINS_WITH = &sZuUt
+var InventoryFilterCondition_CONTAINS = &sWMCk
+
+var _InventoryFilterList = &sP4td
+var _InventoryFilterList_member = &sueCM
+
+var _ISO8601DateTime = &sk1KM
+
+var Issuer = &sa2vd
+var Issuer_Name = &sYHD6
+var Issuer_SignKey = &sIrAw
+
+var IssuerDetails = &saROZ
+var IssuerDetails_Name = &s6q5q
+var IssuerDetails_SignKey = &sNNoS
+var IssuerDetails_KeyFingerprint = &sdoQw
+
+var License = &sUPPP
+var License_LicenseArn = &s2SMN
+var License_LicenseName = &s7c2M
+var License_ProductName = &sA2GG
+var License_ProductSKU = &sIqBl
+var License_Issuer = &sgZpB
+var License_HomeRegion = &s1Sye
+var License_Status = &si9kf
+var License_Validity = &skZlc
+var License_Beneficiary = &sQCXC
+var License_Entitlements = &sHh2A
+var License_ConsumptionConfiguration = &s27GD
+var License_LicenseMetadata = &seWE4
+var License_CreateTime = &saVZC
+var License_Version = &s04O6
+
+var LicenseAssetGroup = &svToe
+var LicenseAssetGroup_Name = &srGVe
+var LicenseAssetGroup_Description = &sXQBe
+var LicenseAssetGroup_LicenseAssetGroupConfigurations = &sujSv
+var LicenseAssetGroup_AssociatedLicenseAssetRulesetARNs = &sh8Gs
+var LicenseAssetGroup_Properties = &siiMi
+var LicenseAssetGroup_LicenseAssetGroupArn = &soTYb
+var LicenseAssetGroup_Status = &smwpx
+var LicenseAssetGroup_StatusMessage = &si2h0
+var LicenseAssetGroup_LatestUsageAnalysisTime = &s2TZ4
+var LicenseAssetGroup_LatestResourceDiscoveryTime = &sp1tX
+
+var LicenseAssetGroupConfiguration = &sY8uf
+var LicenseAssetGroupConfiguration_UsageDimension = &sAqKn
+
+var _LicenseAssetGroupConfigurationList = &soi1M
+var _LicenseAssetGroupConfigurationList_member = &siRb7
+
+var _LicenseAssetGroupList = &soLeg
+var _LicenseAssetGroupList_member = &s7MA5
+
+var LicenseAssetGroupProperty = &snAxR
+var LicenseAssetGroupProperty_Key = &sFcg6
+var LicenseAssetGroupProperty_Value = &seyhs
+
+var _LicenseAssetGroupPropertyList = &srBs6
+var _LicenseAssetGroupPropertyList_member = &snpna
+
+var LicenseAssetGroupStatus = &sppit
+var LicenseAssetGroupStatus_ACTIVE = &srRVp
+var LicenseAssetGroupStatus_DISABLED = &suKCH
+var LicenseAssetGroupStatus_DELETED = &sKiP4
+
+var _LicenseAssetResourceDescription = &s1EoY
+
+var _LicenseAssetResourceName = &sdOMK
+
+var LicenseAssetRule = &sazdy
+var LicenseAssetRule_RuleStatement = &srAID
+
+var _LicenseAssetRuleList = &sRu1x
+var _LicenseAssetRuleList_member = &s1GwH
+
+var LicenseAssetRuleset = &sgxPT
+var LicenseAssetRuleset_Name = &sGcYK
+var LicenseAssetRuleset_Description = &s5prU
+var LicenseAssetRuleset_Rules = &s13y0
+var LicenseAssetRuleset_LicenseAssetRulesetArn = &swvz7
+
+var _LicenseAssetRulesetArnList = &s7hVq
+var _LicenseAssetRulesetArnList_member = &smlMf
+
+var _LicenseAssetRulesetList = &syI5l
+var _LicenseAssetRulesetList_member = &sxhXd
+
+var LicenseConfiguration = &s3eep
+var LicenseConfiguration_LicenseConfigurationId = &s0a0N
+var LicenseConfiguration_LicenseConfigurationArn = &suZAg
+var LicenseConfiguration_Name = &smK4H
+var LicenseConfiguration_Description = &sf46g
+var LicenseConfiguration_LicenseCountingType = &s2r94
+var LicenseConfiguration_LicenseRules = &srqxb
+var LicenseConfiguration_LicenseCount = &sfLwa
+var LicenseConfiguration_LicenseCountHardLimit = &s7ph0
+var LicenseConfiguration_DisassociateWhenNotFound = &sXARe
+var LicenseConfiguration_ConsumedLicenses = &sFLfA
+var LicenseConfiguration_Status = &syfLW
+var LicenseConfiguration_OwnerAccountId = &sbYMu
+var LicenseConfiguration_ConsumedLicenseSummaryList = &swab0
+var LicenseConfiguration_ManagedResourceSummaryList = &sWDo4
+var LicenseConfiguration_ProductInformationList = &sUt1z
+var LicenseConfiguration_AutomatedDiscoveryInformation = &s8m2r
+var LicenseConfiguration_LicenseExpiry = &smNTz
+
+var LicenseConfigurationAssociation = &sYYvH
+var LicenseConfigurationAssociation_ResourceArn = &s5wrT
+var LicenseConfigurationAssociation_ResourceType = &sBpGZ
+var LicenseConfigurationAssociation_ResourceOwnerId = &sQWaX
+var LicenseConfigurationAssociation_AssociationTime = &s9bxa
+var LicenseConfigurationAssociation_AmiAssociationScope = &syK3S
+
+var _LicenseConfigurationAssociations = &sK6dF
+var _LicenseConfigurationAssociations_member = &syQRZ
+
+var LicenseConfigurationRuleStatement = &sX6he
+var LicenseConfigurationRuleStatement_AndRuleStatement = &sgY9z
+var LicenseConfigurationRuleStatement_OrRuleStatement = &sSqy5
+var LicenseConfigurationRuleStatement_MatchingRuleStatement = &sr5EG
+
+var _LicenseConfigurations = &s2A3t
+var _LicenseConfigurations_member = &sZ8NV
+
+var LicenseConfigurationStatus = &sUdkc
+var LicenseConfigurationStatus_AVAILABLE = &s2AKn
+var LicenseConfigurationStatus_DISABLED = &sl6cg
+
+var LicenseConfigurationUsage = &saO6F
+var LicenseConfigurationUsage_ResourceArn = &sKMAI
+var LicenseConfigurationUsage_ResourceType = &shW8m
+var LicenseConfigurationUsage_ResourceStatus = &sX7ln
+var LicenseConfigurationUsage_ResourceOwnerId = &sobw7
+var LicenseConfigurationUsage_AssociationTime = &sFmQm
+var LicenseConfigurationUsage_ConsumedLicenses = &smGRk
+
+var _LicenseConfigurationUsageList = &sKSzL
+var _LicenseConfigurationUsageList_member = &srhDg
+
+var LicenseConversionContext = &sHc2F
+var LicenseConversionContext_UsageOperation = &spNBC
+var LicenseConversionContext_ProductCodes = &svV9U
+
+var LicenseConversionTask = &s3VfZ
+var LicenseConversionTask_LicenseConversionTaskId = &s31Mo
+var LicenseConversionTask_ResourceArn = &ssC7u
+var LicenseConversionTask_SourceLicenseContext = &seoDb
+var LicenseConversionTask_DestinationLicenseContext = &s2XrO
+var LicenseConversionTask_Status = &sQo84
+var LicenseConversionTask_StatusMessage = &s2Whi
+var LicenseConversionTask_StartTime = &stn3k
+var LicenseConversionTask_LicenseConversionTime = &sDgWw
+var LicenseConversionTask_EndTime = &sP9yY
+
+var _LicenseConversionTaskId = &s35ac
+
+var _LicenseConversionTasks = &sULqA
+var _LicenseConversionTasks_member = &sWxmy
+
+var LicenseConversionTaskStatus = &sXlVJ
+var LicenseConversionTaskStatus_IN_PROGRESS = &sfKQ5
+var LicenseConversionTaskStatus_SUCCEEDED = &sJv2i
+var LicenseConversionTaskStatus_FAILED = &sKrLi
+
+var LicenseCountingType = &sZJxX
+var LicenseCountingType_VCPU = &sFRJt
+var LicenseCountingType_INSTANCE = &sGhqq
+var LicenseCountingType_CORE = &soiVZ
+var LicenseCountingType_SOCKET = &sHjzr
+
+var LicenseDeletionStatus = &sJHwW
+var LicenseDeletionStatus_PENDING_DELETE = &sv6Wn
+var LicenseDeletionStatus_DELETED = &saswb
+
+var _LicenseList = &svMdF
+var _LicenseList_member = &silep
+
+var LicenseOperationFailure = &smlUi
+var LicenseOperationFailure_ResourceArn = &s7F8O
+var LicenseOperationFailure_ResourceType = &sbMCY
+var LicenseOperationFailure_ErrorMessage = &sLncL
+var LicenseOperationFailure_FailureTime = &sTzF3
+var LicenseOperationFailure_OperationName = &sJQiY
+var LicenseOperationFailure_ResourceOwnerId = &s8hs8
+var LicenseOperationFailure_OperationRequestedBy = &sMSXW
+var LicenseOperationFailure_MetadataList = &sbV3g
+
+var _LicenseOperationFailureList = &sYyng
+var _LicenseOperationFailureList_member = &s6XaV
+
+var LicenseRuleStatement = &ssCTW
+var LicenseRuleStatement_AndRuleStatement = &sYM4l
+var LicenseRuleStatement_OrRuleStatement = &sMxjf
+var LicenseRuleStatement_MatchingRuleStatement = &scg2Z
+
+var LicenseSpecification = &spiza
+var LicenseSpecification_LicenseConfigurationArn = &sJVao
+var LicenseSpecification_AmiAssociationScope = &s9Bkq
+
+var _LicenseSpecifications = &s5J6n
+var _LicenseSpecifications_member = &sMNi0
+
+var LicenseStatus = &sCq4O
+var LicenseStatus_AVAILABLE = &sdMKG
+var LicenseStatus_PENDING_AVAILABLE = &sSkTe
+var LicenseStatus_DEACTIVATED = &se0JN
+var LicenseStatus_SUSPENDED = &sTCRk
+var LicenseStatus_EXPIRED = &stdSq
+var LicenseStatus_PENDING_DELETE = &sJ8PK
+var LicenseStatus_DELETED = &siIJY
+
+var LicenseUsage = &sLfhE
+var LicenseUsage_EntitlementUsages = &sqtva
+
+var LicenseUsageException = &sUIHr
+var LicenseUsageException_Message = &sHuBV
+
+var _Location = &sL9j0
+
+var _Long = &shAv0
+
+var ManagedResourceSummary = &sepel
+var ManagedResourceSummary_ResourceType = &s7cl7
+var ManagedResourceSummary_AssociationCount = &sVyfo
+
+var _ManagedResourceSummaryList = &s9W1i
+var _ManagedResourceSummaryList_member = &s65OV
+
+var MatchingRuleStatement = &sOfDg
+var MatchingRuleStatement_KeyToMatch = &syZr2
+var MatchingRuleStatement_Constraint = &sCpMV
+var MatchingRuleStatement_ValueToMatch = &sj46b
+
+var _MatchingRuleStatementList = &sXKGU
+var _MatchingRuleStatementList_member = &sTqqg
+
+var _MaxSize100 = &snuAX
+
+var _MaxSize3StringList = &sBqnE
+var _MaxSize3StringList_member = &sUGJi
+
+var _Message = &sJJJN
+
+var Metadata = &sfr1t
+var Metadata_Name = &sAmEc
+var Metadata_Value = &sRIlW
+
+var _MetadataList = &scaCZ
+var _MetadataList_member = &satAI
+
+var NoEntitlementsAllowedException = &sTDHJ
+var NoEntitlementsAllowedException_Message = &sThxs
+
+var Options = &sV4XT
+var Options_ActivationOverrideBehavior = &s4KLl
+var Options_DesiredStatus = &s5kcX
+
+var OrganizationConfiguration = &sf23G
+var OrganizationConfiguration_EnableIntegration = &sTHwG
+
+var OrRuleStatement = &sOvs7
+var OrRuleStatement_MatchingRuleStatements = &sIT3r
+var OrRuleStatement_ScriptRuleStatements = &sChTa
+
+var _PrincipalArnList = &s7QIN
+var _PrincipalArnList_member = &sCxfB
+
+var _ProductCodeId = &sPEMR
+
+var _ProductCodeList = &sZzI4
+var _ProductCodeList_member = &svS6z
+
+var ProductCodeListItem = &sVFK6
+var ProductCodeListItem_ProductCodeId = &sJtoP
+var ProductCodeListItem_ProductCodeType = &swfXa
+
+var ProductCodeType = &sT8RD
+var ProductCodeType_MARKETPLACE = &szsso
+
+var ProductInformation = &sqvsl
+var ProductInformation_ResourceType = &swy5W
+var ProductInformation_ProductInformationFilterList = &svNnO
+
+var ProductInformationFilter = &suN4a
+var ProductInformationFilter_ProductInformationFilterName = &sD9Xa
+var ProductInformationFilter_ProductInformationFilterValue = &s1zUf
+var ProductInformationFilter_ProductInformationFilterComparator = &s1Jtd
+
+var _ProductInformationFilterList = &sO6gm
+var _ProductInformationFilterList_member = &sZRuH
+
+var _ProductInformationList = &satwC
+var _ProductInformationList_member = &sNF93
+
+var ProvisionalConfiguration = &sKsRh
+var ProvisionalConfiguration_MaxTimeToLiveInMinutes = &shCS1
+
+var RateLimitExceededException = &sbfIG
+var RateLimitExceededException_Message = &sYTNY
+
+var ReceivedMetadata = &sDVb7
+var ReceivedMetadata_ReceivedStatus = &sSdsM
+var ReceivedMetadata_ReceivedStatusReason = &sJ6cV
+var ReceivedMetadata_AllowedOperations = &sZ3W5
+var ReceivedMetadata_GrantType = &s4Ax6
+
+var ReceivedStatus = &sTJTj
+var ReceivedStatus_PENDING_WORKFLOW = &spub9
+var ReceivedStatus_PENDING_ACCEPT = &saPx1
+var ReceivedStatus_REJECTED = &sCvTs
+var ReceivedStatus_ACTIVE = &sokc8
+var ReceivedStatus_FAILED_WORKFLOW = &sbFR1
+var ReceivedStatus_DELETED = &slSRV
+var ReceivedStatus_DISABLED = &smvPS
+var ReceivedStatus_WORKFLOW_COMPLETED = &sud4z
+
+var RedirectException = &s5e8D
+var RedirectException_Location = &sq6dM
+var RedirectException_Message = &sYub3
+
+var RegionStatus = &skdpw
+var RegionStatus_Status = &sr5xU
+
+var _RegionStatusMap = &snOVx
+var _RegionStatusMap_key = &s3uDn
+var _RegionStatusMap_value = &s4umf
+
+var RenewType = &sqTfO
+var RenewType_NONE = &sCWHD
+var RenewType_WEEKLY = &sXqKV
+var RenewType_MONTHLY = &s2kcQ
+
+var ReportContext = &s5exM
+var ReportContext_licenseConfigurationArns = &sbqxw
+var ReportContext_licenseAssetGroupArns = &sC4Hg
+var ReportContext_reportStartDate = &s9I4v
+var ReportContext_reportEndDate = &sxztK
+
+var ReportFrequency = &sJGu5
+var ReportFrequency_value = &seFs4
+var ReportFrequency_period = &sgSMU
+
+var ReportFrequencyType = &swSPo
+var ReportFrequencyType_DAY = &sSyI7
+var ReportFrequencyType_WEEK = &s8lvt
+var ReportFrequencyType_MONTH = &sd7Gq
+var ReportFrequencyType_ONE_TIME = &s1g6t
+
+var ReportGenerator = &syWEK
+var ReportGenerator_ReportGeneratorName = &s18fN
+var ReportGenerator_ReportType = &szVsq
+var ReportGenerator_ReportContext = &sHrpk
+var ReportGenerator_ReportFrequency = &sRtWJ
+var ReportGenerator_LicenseManagerReportGeneratorArn = &s891m
+var ReportGenerator_LastRunStatus = &sD6OX
+var ReportGenerator_LastRunFailureReason = &swqcP
+var ReportGenerator_LastReportGenerationTime = &sFuMX
+var ReportGenerator_ReportCreatorAccount = &sXSHk
+var ReportGenerator_Description = &sz5h2
+var ReportGenerator_S3Location = &sPKJQ
+var ReportGenerator_CreateTime = &sQbId
+var ReportGenerator_Tags = &sjW53
+
+var _ReportGeneratorList = &s3Rfy
+var _ReportGeneratorList_member = &sBUnZ
+
+var _ReportGeneratorName = &sTCAv
+
+var ReportType = &sfIEy
+var ReportType_LICENSE_CONFIGURATION_SUMMARY_REPORT = &suqBD
+var ReportType_LICENSE_CONFIGURATION_USAGE_REPORT = &sJMsp
+var ReportType_LICENSE_ASSET_GROUP_USAGE_REPORT = &sZPaN
+
+var _ReportTypeList = &skydd
+var _ReportTypeList_member = &sfCHg
+
+var ResourceInventory = &sgDN9
+var ResourceInventory_ResourceId = &sHGN4
+var ResourceInventory_ResourceType = &sb8Im
+var ResourceInventory_ResourceArn = &sldHO
+var ResourceInventory_Platform = &sOZ0v
+var ResourceInventory_PlatformVersion = &syrUg
+var ResourceInventory_ResourceOwningAccountId = &srV6F
+var ResourceInventory_MarketplaceProductCodes = &suiqQ
+var ResourceInventory_UsageOperation = &sPqXz
+var ResourceInventory_AmiId = &sueOS
+var ResourceInventory_HostId = &sr6nv
+var ResourceInventory_Region = &sOawk
+var ResourceInventory_InstanceType = &sIVCn
+
+var _ResourceInventoryList = &s2KtR
+var _ResourceInventoryList_member = &sQen3
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Message = &sEM4s
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceType = &s7i0o
+var ResourceType_EC2_INSTANCE = &sq1Jv
+var ResourceType_EC2_HOST = &sCHs5
+var ResourceType_EC2_AMI = &skrd5
+var ResourceType_RDS = &swAnY
+var ResourceType_SYSTEMS_MANAGER_MANAGED_INSTANCE = &sZpmo
+
+var RuleStatement = &sampa
+var RuleStatement_LicenseConfigurationRuleStatement = &s1ovA
+var RuleStatement_LicenseRuleStatement = &sFLNx
+var RuleStatement_InstanceRuleStatement = &ss7yB
+
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_keyPrefix = &sSifS
+
+var ScriptRuleStatement = &s9AEB
+var ScriptRuleStatement_KeyToMatch = &sWb4n
+var ScriptRuleStatement_Script = &sVyyv
+
+var _ScriptRuleStatementList = &seMJq
+var _ScriptRuleStatementList_member = &sfvad
+
+var ServerInternalException = &sCjZk
+var ServerInternalException_Message = &sNlwy
+
+var ServiceStatus = &sNPbh
+var ServiceStatus_CrossAccountDiscovery = &siB1G
+var ServiceStatus_CrossRegionDiscovery = &sLIPv
+
+var _SignedToken = &sRjNP
+
+var _StatusReasonMessage = &s2i90
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TokenData = &sr3SE
+var TokenData_TokenId = &sSCvt
+var TokenData_TokenType = &sS2y6
+var TokenData_LicenseArn = &sU4Uh
+var TokenData_ExpirationTime = &sD2j9
+var TokenData_TokenProperties = &symRk
+var TokenData_RoleArns = &sUSHf
+var TokenData_Status = &s7BTX
+
+var _TokenList = &sBei9
+var _TokenList_member = &sYily
+
+var _TokenString = &sfIvA
+
+var TokenType = &sN6cp
+var TokenType_REFRESH_TOKEN = &s3HLY
+
+var UnsupportedDigitalSignatureMethodException = &s6f1H
+var UnsupportedDigitalSignatureMethodException_Message = &s0lDS
+
+var _UsageOperation = &slVtF
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var AcceptGrantRequest = &s4Qjv
+var AcceptGrantRequest_GrantArn = &s9VZ2
+
+var AcceptGrantResponse = &sKxWL
+var AcceptGrantResponse_GrantArn = &s3U8d
+var AcceptGrantResponse_Status = &s4Z0M
+var AcceptGrantResponse_Version = &smcuX
+
+var CheckInLicenseRequest = &shBNL
+var CheckInLicenseRequest_LicenseConsumptionToken = &sKrpY
+var CheckInLicenseRequest_Beneficiary = &sQWqf
+
+var CheckInLicenseResponse = &s8Fgb
+
+var CheckoutBorrowLicenseRequest = &s41aT
+var CheckoutBorrowLicenseRequest_LicenseArn = &satE3
+var CheckoutBorrowLicenseRequest_Entitlements = &sdkE6
+var CheckoutBorrowLicenseRequest_DigitalSignatureMethod = &slxVT
+var CheckoutBorrowLicenseRequest_NodeId = &sPBWa
+var CheckoutBorrowLicenseRequest_CheckoutMetadata = &sejVE
+var CheckoutBorrowLicenseRequest_ClientToken = &slPVp
+
+var CheckoutBorrowLicenseResponse = &sjSZe
+var CheckoutBorrowLicenseResponse_LicenseArn = &sZ6YT
+var CheckoutBorrowLicenseResponse_LicenseConsumptionToken = &sblCz
+var CheckoutBorrowLicenseResponse_EntitlementsAllowed = &s2Bdr
+var CheckoutBorrowLicenseResponse_NodeId = &skNp6
+var CheckoutBorrowLicenseResponse_SignedToken = &s1Nfy
+var CheckoutBorrowLicenseResponse_IssuedAt = &swNT3
+var CheckoutBorrowLicenseResponse_Expiration = &szUu7
+var CheckoutBorrowLicenseResponse_CheckoutMetadata = &snVnj
+
+var CheckoutLicenseRequest = &sv4Mm
+var CheckoutLicenseRequest_ProductSKU = &sQLkB
+var CheckoutLicenseRequest_CheckoutType = &sh7s8
+var CheckoutLicenseRequest_KeyFingerprint = &sp0pb
+var CheckoutLicenseRequest_Entitlements = &sMml6
+var CheckoutLicenseRequest_ClientToken = &sCzCC
+var CheckoutLicenseRequest_Beneficiary = &sTFRT
+var CheckoutLicenseRequest_NodeId = &sHqkk
+
+var CheckoutLicenseResponse = &sH8WE
+var CheckoutLicenseResponse_CheckoutType = &sDWvu
+var CheckoutLicenseResponse_LicenseConsumptionToken = &sRQb2
+var CheckoutLicenseResponse_EntitlementsAllowed = &sFIoH
+var CheckoutLicenseResponse_SignedToken = &s1FmT
+var CheckoutLicenseResponse_NodeId = &soXzv
+var CheckoutLicenseResponse_IssuedAt = &sCNfN
+var CheckoutLicenseResponse_Expiration = &sdMaY
+var CheckoutLicenseResponse_LicenseArn = &sDsqs
+
+var CreateGrantRequest = &sfLyN
+var CreateGrantRequest_ClientToken = &sSfLr
+var CreateGrantRequest_GrantName = &sRSjV
+var CreateGrantRequest_LicenseArn = &sCaZp
+var CreateGrantRequest_Principals = &sRxr7
+var CreateGrantRequest_HomeRegion = &sykzd
+var CreateGrantRequest_AllowedOperations = &s0FMS
+var CreateGrantRequest_Tags = &sWa3J
+var CreateGrantRequest_GrantType = &sHMkv
+var CreateGrantRequest_Options = &snXj2
+
+var CreateGrantResponse = &sEdPH
+var CreateGrantResponse_GrantArn = &sx8Ph
+var CreateGrantResponse_Status = &sFdU9
+var CreateGrantResponse_Version = &suKsE
+
+var CreateGrantVersionRequest = &sEy01
+var CreateGrantVersionRequest_ClientToken = &s8uzC
+var CreateGrantVersionRequest_GrantArn = &sW9u8
+var CreateGrantVersionRequest_GrantName = &sXy0F
+var CreateGrantVersionRequest_AllowedOperations = &sEcIm
+var CreateGrantVersionRequest_Status = &s8MWP
+var CreateGrantVersionRequest_StatusReason = &sKNkv
+var CreateGrantVersionRequest_SourceVersion = &sOOhr
+var CreateGrantVersionRequest_Options = &shOes
+
+var CreateGrantVersionResponse = &smg7D
+var CreateGrantVersionResponse_GrantArn = &sVG7w
+var CreateGrantVersionResponse_Status = &suaTy
+var CreateGrantVersionResponse_Version = &sWyWl
+
+var CreateLicenseAssetGroupRequest = &seiss
+var CreateLicenseAssetGroupRequest_Name = &swI8p
+var CreateLicenseAssetGroupRequest_Description = &si7Zd
+var CreateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations = &st4BF
+var CreateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs = &sawCn
+var CreateLicenseAssetGroupRequest_Properties = &sUHGR
+var CreateLicenseAssetGroupRequest_Tags = &s2zug
+var CreateLicenseAssetGroupRequest_ClientToken = &scqsB
+
+var CreateLicenseAssetGroupResponse = &sbsyB
+var CreateLicenseAssetGroupResponse_LicenseAssetGroupArn = &sRWRF
+var CreateLicenseAssetGroupResponse_Status = &scUs2
+
+var CreateLicenseAssetRulesetRequest = &sy0kH
+var CreateLicenseAssetRulesetRequest_Name = &smS8Z
+var CreateLicenseAssetRulesetRequest_Description = &sHE6q
+var CreateLicenseAssetRulesetRequest_Rules = &swGhi
+var CreateLicenseAssetRulesetRequest_Tags = &shMnS
+var CreateLicenseAssetRulesetRequest_ClientToken = &sgT2x
+
+var CreateLicenseAssetRulesetResponse = &sRgY6
+var CreateLicenseAssetRulesetResponse_LicenseAssetRulesetArn = &sa0wu
+
+var CreateLicenseConfigurationRequest = &s59K6
+var CreateLicenseConfigurationRequest_Name = &sNeUw
+var CreateLicenseConfigurationRequest_Description = &srYnM
+var CreateLicenseConfigurationRequest_LicenseCountingType = &sM395
+var CreateLicenseConfigurationRequest_LicenseCount = &sRKQs
+var CreateLicenseConfigurationRequest_LicenseCountHardLimit = &seSXl
+var CreateLicenseConfigurationRequest_LicenseRules = &sCC9E
+var CreateLicenseConfigurationRequest_Tags = &sOEBr
+var CreateLicenseConfigurationRequest_DisassociateWhenNotFound = &sVRKI
+var CreateLicenseConfigurationRequest_ProductInformationList = &sJHB4
+var CreateLicenseConfigurationRequest_LicenseExpiry = &ssIBn
+
+var CreateLicenseConfigurationResponse = &sbJP8
+var CreateLicenseConfigurationResponse_LicenseConfigurationArn = &sLXWJ
+
+var CreateLicenseConversionTaskForResourceRequest = &sDaFx
+var CreateLicenseConversionTaskForResourceRequest_ResourceArn = &spjN0
+var CreateLicenseConversionTaskForResourceRequest_SourceLicenseContext = &sK4AC
+var CreateLicenseConversionTaskForResourceRequest_DestinationLicenseContext = &sW4JB
+
+var CreateLicenseConversionTaskForResourceResponse = &s9Hft
+var CreateLicenseConversionTaskForResourceResponse_LicenseConversionTaskId = &sccY4
+
+var CreateLicenseRequest = &sqd4x
+var CreateLicenseRequest_LicenseName = &sHsBP
+var CreateLicenseRequest_ProductName = &sZxLq
+var CreateLicenseRequest_ProductSKU = &s3Ky4
+var CreateLicenseRequest_Issuer = &sToop
+var CreateLicenseRequest_HomeRegion = &sPhjj
+var CreateLicenseRequest_Validity = &st0Kv
+var CreateLicenseRequest_Entitlements = &sscf7
+var CreateLicenseRequest_Beneficiary = &s00ou
+var CreateLicenseRequest_ConsumptionConfiguration = &sNakU
+var CreateLicenseRequest_LicenseMetadata = &sjbVL
+var CreateLicenseRequest_ClientToken = &szjTo
+var CreateLicenseRequest_Tags = &sTSUV
+
+var CreateLicenseManagerReportGeneratorRequest = &s9U6e
+var CreateLicenseManagerReportGeneratorRequest_ReportGeneratorName = &sXCL0
+var CreateLicenseManagerReportGeneratorRequest_Type = &soeoF
+var CreateLicenseManagerReportGeneratorRequest_ReportContext = &swodJ
+var CreateLicenseManagerReportGeneratorRequest_ReportFrequency = &sULIC
+var CreateLicenseManagerReportGeneratorRequest_ClientToken = &si1Ni
+var CreateLicenseManagerReportGeneratorRequest_Description = &sEWJK
+var CreateLicenseManagerReportGeneratorRequest_Tags = &stVFh
+
+var CreateLicenseManagerReportGeneratorResponse = &sxq0F
+var CreateLicenseManagerReportGeneratorResponse_LicenseManagerReportGeneratorArn = &swX2W
+
+var CreateLicenseResponse = &sYvVX
+var CreateLicenseResponse_LicenseArn = &stPBq
+var CreateLicenseResponse_Status = &sgvVZ
+var CreateLicenseResponse_Version = &s26hp
+
+var CreateLicenseVersionRequest = &suCQY
+var CreateLicenseVersionRequest_LicenseArn = &sfTk4
+var CreateLicenseVersionRequest_LicenseName = &sJj0s
+var CreateLicenseVersionRequest_ProductName = &snC8h
+var CreateLicenseVersionRequest_Issuer = &sA3I8
+var CreateLicenseVersionRequest_HomeRegion = &sbI7x
+var CreateLicenseVersionRequest_Validity = &sgtTV
+var CreateLicenseVersionRequest_LicenseMetadata = &sCLH3
+var CreateLicenseVersionRequest_Entitlements = &sIVZI
+var CreateLicenseVersionRequest_ConsumptionConfiguration = &sycgA
+var CreateLicenseVersionRequest_Status = &sw5vq
+var CreateLicenseVersionRequest_ClientToken = &sSrQ5
+var CreateLicenseVersionRequest_SourceVersion = &srR6S
+var CreateLicenseVersionRequest_ResetUsage = &s01tX
+
+var CreateLicenseVersionResponse = &sFigJ
+var CreateLicenseVersionResponse_LicenseArn = &sYV4e
+var CreateLicenseVersionResponse_Version = &s8IHl
+var CreateLicenseVersionResponse_Status = &s2ew5
+
+var CreateTokenRequest = &s68er
+var CreateTokenRequest_LicenseArn = &sIBHn
+var CreateTokenRequest_RoleArns = &ss1hI
+var CreateTokenRequest_ExpirationInDays = &sWJ99
+var CreateTokenRequest_TokenProperties = &spHvs
+var CreateTokenRequest_ClientToken = &sgYgO
+
+var CreateTokenResponse = &sdJdR
+var CreateTokenResponse_TokenId = &sTEDz
+var CreateTokenResponse_TokenType = &siMd9
+var CreateTokenResponse_Token = &s9RmR
+
+var DeleteGrantRequest = &sMAm6
+var DeleteGrantRequest_GrantArn = &sSE8q
+var DeleteGrantRequest_StatusReason = &sx5WQ
+var DeleteGrantRequest_Version = &sYIUV
+
+var DeleteGrantResponse = &szEFM
+var DeleteGrantResponse_GrantArn = &sV8sb
+var DeleteGrantResponse_Status = &sLQ5d
+var DeleteGrantResponse_Version = &sERn7
+
+var DeleteLicenseAssetGroupRequest = &s5ca5
+var DeleteLicenseAssetGroupRequest_LicenseAssetGroupArn = &sQY5R
+
+var DeleteLicenseAssetGroupResponse = &sIXkg
+var DeleteLicenseAssetGroupResponse_Status = &sE6vT
+
+var DeleteLicenseAssetRulesetRequest = &sniof
+var DeleteLicenseAssetRulesetRequest_LicenseAssetRulesetArn = &sPneu
+
+var DeleteLicenseAssetRulesetResponse = &s7FTm
+
+var DeleteLicenseConfigurationRequest = &sKGul
+var DeleteLicenseConfigurationRequest_LicenseConfigurationArn = &s9SsX
+
+var DeleteLicenseConfigurationResponse = &sf1ZL
+
+var DeleteLicenseRequest = &shxcg
+var DeleteLicenseRequest_LicenseArn = &swy1k
+var DeleteLicenseRequest_SourceVersion = &sgUtC
+
+var DeleteLicenseManagerReportGeneratorRequest = &swE8V
+var DeleteLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = &saO15
+
+var DeleteLicenseManagerReportGeneratorResponse = &sDWwW
+
+var DeleteLicenseResponse = &svgY6
+var DeleteLicenseResponse_Status = &skFAp
+var DeleteLicenseResponse_DeletionDate = &sOE3N
+
+var DeleteTokenRequest = &sgqeM
+var DeleteTokenRequest_TokenId = &seTwB
+
+var DeleteTokenResponse = &sg7NW
+
+var ExtendLicenseConsumptionRequest = &sz68Y
+var ExtendLicenseConsumptionRequest_LicenseConsumptionToken = &sWtwb
+var ExtendLicenseConsumptionRequest_DryRun = &sIEZe
+
+var ExtendLicenseConsumptionResponse = &sEz1S
+var ExtendLicenseConsumptionResponse_LicenseConsumptionToken = &sksS2
+var ExtendLicenseConsumptionResponse_Expiration = &si3cN
+
+var GetAccessTokenRequest = &sk3Wm
+var GetAccessTokenRequest_Token = &sbWuN
+var GetAccessTokenRequest_TokenProperties = &sosmO
+
+var GetAccessTokenResponse = &ss2DT
+var GetAccessTokenResponse_AccessToken = &sTwW6
+
+var GetGrantRequest = &sADg9
+var GetGrantRequest_GrantArn = &s1xgP
+var GetGrantRequest_Version = &sscJ5
+
+var GetGrantResponse = &sa2hV
+var GetGrantResponse_Grant = &sPvWL
+
+var GetLicenseAssetGroupRequest = &spTXT
+var GetLicenseAssetGroupRequest_LicenseAssetGroupArn = &sZyvB
+
+var GetLicenseAssetGroupResponse = &sy0rN
+var GetLicenseAssetGroupResponse_LicenseAssetGroup = &sYOPN
+
+var GetLicenseAssetRulesetRequest = &sR9aj
+var GetLicenseAssetRulesetRequest_LicenseAssetRulesetArn = &sOMBK
+
+var GetLicenseAssetRulesetResponse = &sDk45
+var GetLicenseAssetRulesetResponse_LicenseAssetRuleset = &sAqXF
+
+var GetLicenseConfigurationRequest = &sAzbD
+var GetLicenseConfigurationRequest_LicenseConfigurationArn = &s2Pve
+
+var GetLicenseConfigurationResponse = &sfgaZ
+var GetLicenseConfigurationResponse_LicenseConfigurationId = &sQbdO
+var GetLicenseConfigurationResponse_LicenseConfigurationArn = &sdvc6
+var GetLicenseConfigurationResponse_Name = &sN41l
+var GetLicenseConfigurationResponse_Description = &sWV57
+var GetLicenseConfigurationResponse_LicenseCountingType = &sk9Ah
+var GetLicenseConfigurationResponse_LicenseRules = &snuQQ
+var GetLicenseConfigurationResponse_LicenseCount = &s2ZN3
+var GetLicenseConfigurationResponse_LicenseCountHardLimit = &sPng6
+var GetLicenseConfigurationResponse_ConsumedLicenses = &sIHsI
+var GetLicenseConfigurationResponse_Status = &snujD
+var GetLicenseConfigurationResponse_OwnerAccountId = &s6kHp
+var GetLicenseConfigurationResponse_ConsumedLicenseSummaryList = &szqFo
+var GetLicenseConfigurationResponse_ManagedResourceSummaryList = &slNCW
+var GetLicenseConfigurationResponse_Tags = &s6P9R
+var GetLicenseConfigurationResponse_ProductInformationList = &shUbX
+var GetLicenseConfigurationResponse_AutomatedDiscoveryInformation = &s1G62
+var GetLicenseConfigurationResponse_DisassociateWhenNotFound = &sXCHK
+var GetLicenseConfigurationResponse_LicenseExpiry = &sGuZY
+
+var GetLicenseConversionTaskRequest = &seB0P
+var GetLicenseConversionTaskRequest_LicenseConversionTaskId = &saPL1
+
+var GetLicenseConversionTaskResponse = &sjeg2
+var GetLicenseConversionTaskResponse_LicenseConversionTaskId = &s7RPe
+var GetLicenseConversionTaskResponse_ResourceArn = &s4AHS
+var GetLicenseConversionTaskResponse_SourceLicenseContext = &sF3Dw
+var GetLicenseConversionTaskResponse_DestinationLicenseContext = &sFL2j
+var GetLicenseConversionTaskResponse_StatusMessage = &sf1to
+var GetLicenseConversionTaskResponse_Status = &s24Gp
+var GetLicenseConversionTaskResponse_StartTime = &soDFN
+var GetLicenseConversionTaskResponse_LicenseConversionTime = &sWgnJ
+var GetLicenseConversionTaskResponse_EndTime = &syAvP
+
+var GetLicenseRequest = &sjjYq
+var GetLicenseRequest_LicenseArn = &sev7e
+var GetLicenseRequest_Version = &s6OQ8
+
+var GetLicenseManagerReportGeneratorRequest = &sc4RQ
+var GetLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = &sCqLJ
+
+var GetLicenseManagerReportGeneratorResponse = &sXv5n
+var GetLicenseManagerReportGeneratorResponse_ReportGenerator = &sGlZc
+
+var GetLicenseResponse = &s7rRH
+var GetLicenseResponse_License = &snBNI
+
+var GetLicenseUsageRequest = &skekE
+var GetLicenseUsageRequest_LicenseArn = &sTC4J
+
+var GetLicenseUsageResponse = &siD2K
+var GetLicenseUsageResponse_LicenseUsage = &sfUSa
+
+var GetServiceSettingsRequest = &s247Z
+
+var GetServiceSettingsResponse = &sC7ix
+var GetServiceSettingsResponse_S3BucketArn = &spZKp
+var GetServiceSettingsResponse_SnsTopicArn = &scs5K
+var GetServiceSettingsResponse_OrganizationConfiguration = &sV0Kj
+var GetServiceSettingsResponse_EnableCrossAccountsDiscovery = &seek0
+var GetServiceSettingsResponse_LicenseManagerResourceShareArn = &s6Afq
+var GetServiceSettingsResponse_CrossRegionDiscoveryHomeRegion = &swlrl
+var GetServiceSettingsResponse_CrossRegionDiscoverySourceRegions = &sM4cm
+var GetServiceSettingsResponse_ServiceStatus = &smUAg
+
+var ListAssetsForLicenseAssetGroupRequest = &sINQy
+var ListAssetsForLicenseAssetGroupRequest_LicenseAssetGroupArn = &s0duc
+var ListAssetsForLicenseAssetGroupRequest_AssetType = &sgk6a
+var ListAssetsForLicenseAssetGroupRequest_MaxResults = &srEXc
+var ListAssetsForLicenseAssetGroupRequest_NextToken = &ss64V
+
+var ListAssetsForLicenseAssetGroupResponse = &s5bau
+var ListAssetsForLicenseAssetGroupResponse_Assets = &sM3Nk
+var ListAssetsForLicenseAssetGroupResponse_NextToken = &srHVx
+
+var ListAssociationsForLicenseConfigurationRequest = &svCgh
+var ListAssociationsForLicenseConfigurationRequest_LicenseConfigurationArn = &s0wmG
+var ListAssociationsForLicenseConfigurationRequest_MaxResults = &sBwVQ
+var ListAssociationsForLicenseConfigurationRequest_NextToken = &suZsK
+
+var ListAssociationsForLicenseConfigurationResponse = &s1Sg6
+var ListAssociationsForLicenseConfigurationResponse_LicenseConfigurationAssociations = &siE3V
+var ListAssociationsForLicenseConfigurationResponse_NextToken = &sLHd3
+
+var ListDistributedGrantsRequest = &sLyR0
+var ListDistributedGrantsRequest_GrantArns = &sll7u
+var ListDistributedGrantsRequest_Filters = &sZz1u
+var ListDistributedGrantsRequest_NextToken = &sQPjT
+var ListDistributedGrantsRequest_MaxResults = &sw440
+
+var ListDistributedGrantsResponse = &sCR4Q
+var ListDistributedGrantsResponse_Grants = &sTWNY
+var ListDistributedGrantsResponse_NextToken = &sjkQC
+
+var ListFailuresForLicenseConfigurationOperationsRequest = &sboQO
+var ListFailuresForLicenseConfigurationOperationsRequest_LicenseConfigurationArn = &syVMw
+var ListFailuresForLicenseConfigurationOperationsRequest_MaxResults = &sXPsb
+var ListFailuresForLicenseConfigurationOperationsRequest_NextToken = &sE9HD
+
+var ListFailuresForLicenseConfigurationOperationsResponse = &sZ8QA
+var ListFailuresForLicenseConfigurationOperationsResponse_LicenseOperationFailureList = &sebMA
+var ListFailuresForLicenseConfigurationOperationsResponse_NextToken = &sOgLc
+
+var ListLicenseAssetGroupsRequest = &sY5MD
+var ListLicenseAssetGroupsRequest_Filters = &s2GAC
+var ListLicenseAssetGroupsRequest_MaxResults = &se4lr
+var ListLicenseAssetGroupsRequest_NextToken = &sbPuI
+
+var ListLicenseAssetGroupsResponse = &sNhz2
+var ListLicenseAssetGroupsResponse_LicenseAssetGroups = &sHpub
+var ListLicenseAssetGroupsResponse_NextToken = &sVHqx
+
+var ListLicenseAssetRulesetsRequest = &sA13L
+var ListLicenseAssetRulesetsRequest_Filters = &ssLoF
+var ListLicenseAssetRulesetsRequest_ShowAWSManagedLicenseAssetRulesets = &sQ05G
+var ListLicenseAssetRulesetsRequest_MaxResults = &skfpg
+var ListLicenseAssetRulesetsRequest_NextToken = &sn6xY
+
+var ListLicenseAssetRulesetsResponse = &s3r8l
+var ListLicenseAssetRulesetsResponse_LicenseAssetRulesets = &suB1Z
+var ListLicenseAssetRulesetsResponse_NextToken = &svgP5
+
+var ListLicenseConfigurationsForOrganizationRequest = &suifC
+var ListLicenseConfigurationsForOrganizationRequest_LicenseConfigurationArns = &sZTeO
+var ListLicenseConfigurationsForOrganizationRequest_MaxResults = &smqFp
+var ListLicenseConfigurationsForOrganizationRequest_NextToken = &sduJm
+var ListLicenseConfigurationsForOrganizationRequest_Filters = &s3nC6
+
+var ListLicenseConfigurationsForOrganizationResponse = &sgHuB
+var ListLicenseConfigurationsForOrganizationResponse_LicenseConfigurations = &sFqrn
+var ListLicenseConfigurationsForOrganizationResponse_NextToken = &s32ep
+
+var ListLicenseConfigurationsRequest = &siaPf
+var ListLicenseConfigurationsRequest_LicenseConfigurationArns = &s2XLj
+var ListLicenseConfigurationsRequest_MaxResults = &sOSF7
+var ListLicenseConfigurationsRequest_NextToken = &s6LpG
+var ListLicenseConfigurationsRequest_Filters = &sTmqf
+
+var ListLicenseConfigurationsResponse = &sZXzO
+var ListLicenseConfigurationsResponse_LicenseConfigurations = &s3sW0
+var ListLicenseConfigurationsResponse_NextToken = &s5Jci
+
+var ListLicenseConversionTasksRequest = &sQ1WJ
+var ListLicenseConversionTasksRequest_NextToken = &sPNjT
+var ListLicenseConversionTasksRequest_MaxResults = &sESol
+var ListLicenseConversionTasksRequest_Filters = &s8QB8
+
+var ListLicenseConversionTasksResponse = &s0s8B
+var ListLicenseConversionTasksResponse_LicenseConversionTasks = &sT3qK
+var ListLicenseConversionTasksResponse_NextToken = &sJ029
+
+var ListLicenseManagerReportGeneratorsRequest = &sIrUk
+var ListLicenseManagerReportGeneratorsRequest_Filters = &seYGa
+var ListLicenseManagerReportGeneratorsRequest_NextToken = &sYNbM
+var ListLicenseManagerReportGeneratorsRequest_MaxResults = &s3PwL
+
+var ListLicenseManagerReportGeneratorsResponse = &sOhoF
+var ListLicenseManagerReportGeneratorsResponse_ReportGenerators = &sYOyM
+var ListLicenseManagerReportGeneratorsResponse_NextToken = &sgo2F
+
+var ListLicensesRequest = &sfgpu
+var ListLicensesRequest_LicenseArns = &sxuYr
+var ListLicensesRequest_Filters = &s6hM1
+var ListLicensesRequest_NextToken = &s1ZSe
+var ListLicensesRequest_MaxResults = &sRjPG
+
+var ListLicensesResponse = &srd95
+var ListLicensesResponse_Licenses = &stkcE
+var ListLicensesResponse_NextToken = &s7CXU
+
+var ListLicenseSpecificationsForResourceRequest = &s47wA
+var ListLicenseSpecificationsForResourceRequest_ResourceArn = &stLYg
+var ListLicenseSpecificationsForResourceRequest_MaxResults = &sma0v
+var ListLicenseSpecificationsForResourceRequest_NextToken = &sMzn6
+
+var ListLicenseSpecificationsForResourceResponse = &sw1Ev
+var ListLicenseSpecificationsForResourceResponse_LicenseSpecifications = &scdjx
+var ListLicenseSpecificationsForResourceResponse_NextToken = &sEbs0
+
+var ListLicenseVersionsRequest = &sbW1G
+var ListLicenseVersionsRequest_LicenseArn = &sowRD
+var ListLicenseVersionsRequest_NextToken = &sbtr4
+var ListLicenseVersionsRequest_MaxResults = &siYf6
+
+var ListLicenseVersionsResponse = &sTT93
+var ListLicenseVersionsResponse_Licenses = &sn1Dn
+var ListLicenseVersionsResponse_NextToken = &sp7x4
+
+var ListReceivedGrantsForOrganizationRequest = &sDCTr
+var ListReceivedGrantsForOrganizationRequest_LicenseArn = &sYy1R
+var ListReceivedGrantsForOrganizationRequest_Filters = &sU4bM
+var ListReceivedGrantsForOrganizationRequest_NextToken = &smmMM
+var ListReceivedGrantsForOrganizationRequest_MaxResults = &svcO8
+
+var ListReceivedGrantsForOrganizationResponse = &sta3q
+var ListReceivedGrantsForOrganizationResponse_Grants = &sQL7F
+var ListReceivedGrantsForOrganizationResponse_NextToken = &sDNV9
+
+var ListReceivedGrantsRequest = &sYep5
+var ListReceivedGrantsRequest_GrantArns = &syjEo
+var ListReceivedGrantsRequest_Filters = &sFg8N
+var ListReceivedGrantsRequest_NextToken = &swpB9
+var ListReceivedGrantsRequest_MaxResults = &sYYIJ
+
+var ListReceivedGrantsResponse = &sxfBt
+var ListReceivedGrantsResponse_Grants = &sN7M7
+var ListReceivedGrantsResponse_NextToken = &sgGnB
+
+var ListReceivedLicensesForOrganizationRequest = &sWtc1
+var ListReceivedLicensesForOrganizationRequest_Filters = &s3RDs
+var ListReceivedLicensesForOrganizationRequest_NextToken = &s9nv6
+var ListReceivedLicensesForOrganizationRequest_MaxResults = &sXM3v
+
+var ListReceivedLicensesForOrganizationResponse = &sPerk
+var ListReceivedLicensesForOrganizationResponse_Licenses = &sQPur
+var ListReceivedLicensesForOrganizationResponse_NextToken = &soBWW
+
+var ListReceivedLicensesRequest = &s865Z
+var ListReceivedLicensesRequest_LicenseArns = &sCC1J
+var ListReceivedLicensesRequest_Filters = &su01T
+var ListReceivedLicensesRequest_NextToken = &szRbU
+var ListReceivedLicensesRequest_MaxResults = &sQX7H
+
+var ListReceivedLicensesResponse = &sN7bk
+var ListReceivedLicensesResponse_Licenses = &szHMF
+var ListReceivedLicensesResponse_NextToken = &sIgFK
+
+var ListResourceInventoryRequest = &s6qZD
+var ListResourceInventoryRequest_MaxResults = &sfixH
+var ListResourceInventoryRequest_NextToken = &s6X22
+var ListResourceInventoryRequest_Filters = &sLUoD
+
+var ListResourceInventoryResponse = &sNRjg
+var ListResourceInventoryResponse_ResourceInventoryList = &sE91Y
+var ListResourceInventoryResponse_NextToken = &sstUX
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTokensRequest = &s3F1y
+var ListTokensRequest_TokenIds = &sjgeP
+var ListTokensRequest_Filters = &sMoiR
+var ListTokensRequest_NextToken = &so2xP
+var ListTokensRequest_MaxResults = &sy9dX
+
+var ListTokensResponse = &sPLN4
+var ListTokensResponse_Tokens = &scZvr
+var ListTokensResponse_NextToken = &sQbEj
+
+var ListUsageForLicenseConfigurationRequest = &sHND3
+var ListUsageForLicenseConfigurationRequest_LicenseConfigurationArn = &sWZqv
+var ListUsageForLicenseConfigurationRequest_MaxResults = &scjLM
+var ListUsageForLicenseConfigurationRequest_NextToken = &sRVMT
+var ListUsageForLicenseConfigurationRequest_Filters = &sLTf1
+
+var ListUsageForLicenseConfigurationResponse = &s3mwH
+var ListUsageForLicenseConfigurationResponse_LicenseConfigurationUsageList = &sQGHx
+var ListUsageForLicenseConfigurationResponse_NextToken = &sl72y
+
+var RejectGrantRequest = &sp42x
+var RejectGrantRequest_GrantArn = &scOAj
+
+var RejectGrantResponse = &sphyG
+var RejectGrantResponse_GrantArn = &sWJxO
+var RejectGrantResponse_Status = &swXe5
+var RejectGrantResponse_Version = &sDcvX
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLicenseAssetGroupRequest = &spHJg
+var UpdateLicenseAssetGroupRequest_Name = &sGjyk
+var UpdateLicenseAssetGroupRequest_Description = &ssiWa
+var UpdateLicenseAssetGroupRequest_LicenseAssetGroupConfigurations = &sEK8b
+var UpdateLicenseAssetGroupRequest_AssociatedLicenseAssetRulesetARNs = &sWxKs
+var UpdateLicenseAssetGroupRequest_Properties = &s8eUX
+var UpdateLicenseAssetGroupRequest_LicenseAssetGroupArn = &sgE44
+var UpdateLicenseAssetGroupRequest_Status = &sgk5l
+var UpdateLicenseAssetGroupRequest_ClientToken = &s6BCv
+
+var UpdateLicenseAssetGroupResponse = &s81H7
+var UpdateLicenseAssetGroupResponse_LicenseAssetGroupArn = &sIFXF
+var UpdateLicenseAssetGroupResponse_Status = &siEXH
+
+var UpdateLicenseAssetRulesetRequest = &sygel
+var UpdateLicenseAssetRulesetRequest_Name = &sHVaE
+var UpdateLicenseAssetRulesetRequest_Description = &sTpRp
+var UpdateLicenseAssetRulesetRequest_Rules = &so3H7
+var UpdateLicenseAssetRulesetRequest_LicenseAssetRulesetArn = &sNNIo
+var UpdateLicenseAssetRulesetRequest_ClientToken = &sVmwX
+
+var UpdateLicenseAssetRulesetResponse = &sJrmb
+var UpdateLicenseAssetRulesetResponse_LicenseAssetRulesetArn = &sVLLj
+
+var UpdateLicenseConfigurationRequest = &seBls
+var UpdateLicenseConfigurationRequest_LicenseConfigurationArn = &soEdA
+var UpdateLicenseConfigurationRequest_LicenseConfigurationStatus = &sVBf2
+var UpdateLicenseConfigurationRequest_LicenseRules = &sxXiM
+var UpdateLicenseConfigurationRequest_LicenseCount = &sxAAW
+var UpdateLicenseConfigurationRequest_LicenseCountHardLimit = &stiw1
+var UpdateLicenseConfigurationRequest_Name = &sXcX8
+var UpdateLicenseConfigurationRequest_Description = &sF4vK
+var UpdateLicenseConfigurationRequest_ProductInformationList = &sRFQs
+var UpdateLicenseConfigurationRequest_DisassociateWhenNotFound = &sXh4G
+var UpdateLicenseConfigurationRequest_LicenseExpiry = &s0c6o
+
+var UpdateLicenseConfigurationResponse = &s9akE
+
+var UpdateLicenseManagerReportGeneratorRequest = &skLMA
+var UpdateLicenseManagerReportGeneratorRequest_LicenseManagerReportGeneratorArn = &sj3k3
+var UpdateLicenseManagerReportGeneratorRequest_ReportGeneratorName = &s3ZB9
+var UpdateLicenseManagerReportGeneratorRequest_Type = &sHn27
+var UpdateLicenseManagerReportGeneratorRequest_ReportContext = &szuFF
+var UpdateLicenseManagerReportGeneratorRequest_ReportFrequency = &sOrp5
+var UpdateLicenseManagerReportGeneratorRequest_ClientToken = &sIG8Y
+var UpdateLicenseManagerReportGeneratorRequest_Description = &soMvK
+
+var UpdateLicenseManagerReportGeneratorResponse = &sEeAk
+
+var UpdateLicenseSpecificationsForResourceRequest = &s0rsN
+var UpdateLicenseSpecificationsForResourceRequest_ResourceArn = &s1ll1
+var UpdateLicenseSpecificationsForResourceRequest_AddLicenseSpecifications = &saw5X
+var UpdateLicenseSpecificationsForResourceRequest_RemoveLicenseSpecifications = &sBKbi
+
+var UpdateLicenseSpecificationsForResourceResponse = &scuH2
+
+var UpdateServiceSettingsRequest = &sDVne
+var UpdateServiceSettingsRequest_S3BucketArn = &sjpct
+var UpdateServiceSettingsRequest_SnsTopicArn = &s3mPh
+var UpdateServiceSettingsRequest_OrganizationConfiguration = &sqy4N
+var UpdateServiceSettingsRequest_EnableCrossAccountsDiscovery = &suH88
+var UpdateServiceSettingsRequest_EnabledDiscoverySourceRegions = &sQtLT
+
+var UpdateServiceSettingsResponse = &sIIOz
+
+var AWSLicenseManager = &smithy.ServiceSchema{Schema: &sNlJN, Version: "2018-08-01"}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AppName":"__AppName__","CertificateStatus":"PENDING_VERIFICATION","CreatedAt":946684800,"DnsManagementType":"ROUTE_53","DnsRecords":[{"Name":"__Name__","Purpose":"CERTIFICATE_VALIDATION","Type":"CNAME","Value":"__Value__"},{"Name":"__Name__","Purpose":"CERTIFICATE_VALIDATION","Type":"CNAME","Value":"__Value__"}],"DomainAssociationArn":"__DomainAssociationArn__","DomainName":"__DomainName__","DomainStatus":"CREATING","OwnershipVerificationStatus":"PENDING_VERIFICATION","Routing":{"alias":{"AliasArn":"__AliasArn__"}},"StatusMessage":"__StatusMessage__","StatusReasonCode":"CERTIFICATE_VALIDATION_TIMEOUT","UpdatedAt":946684800}

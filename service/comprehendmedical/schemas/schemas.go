@@ -4,2361 +4,1862 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DescribeEntitiesDetectionV2Job = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeEntitiesDetectionV2Job",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeICD10CMInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeICD10CMInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePHIDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribePHIDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeRxNormInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeRxNormInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSNOMEDCTInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeSNOMEDCTInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectEntitiesV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntitiesV2",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectPHI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectPHI",
-}, smithy.ShapeTypeOperation, 0)
-
-var InferICD10CM = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferICD10CM",
-}, smithy.ShapeTypeOperation, 0)
-
-var InferRxNorm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferRxNorm",
-}, smithy.ShapeTypeOperation, 0)
-
-var InferSNOMEDCT = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferSNOMEDCT",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntitiesDetectionV2Jobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListEntitiesDetectionV2Jobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListICD10CMInferenceJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListICD10CMInferenceJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPHIDetectionJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListPHIDetectionJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRxNormInferenceJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListRxNormInferenceJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSNOMEDCTInferenceJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListSNOMEDCTInferenceJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartEntitiesDetectionV2Job = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartEntitiesDetectionV2Job",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartICD10CMInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartICD10CMInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartPHIDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartPHIDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartRxNormInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartRxNormInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSNOMEDCTInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartSNOMEDCTInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopEntitiesDetectionV2Job = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopEntitiesDetectionV2Job",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopICD10CMInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopICD10CMInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopPHIDetectionJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopPHIDetectionJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopRxNormInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopRxNormInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopSNOMEDCTInferenceJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopSNOMEDCTInferenceJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ComprehendMedical_20181030 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ComprehendMedical_20181030",
-}, smithy.ShapeTypeService, 0)
-
-var ComprehendMedical_20181030 = smithy.NewServiceSchema(_ComprehendMedical_20181030, "2018-10-30")
-
-var _AnyLengthString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "AnyLengthString",
-}, smithy.ShapeTypeString, 0)
-
-var Attribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Attribute",
-}, smithy.ShapeTypeStructure, 10)
-var Attribute_Type *smithy.Schema
-
-var Attribute_Score *smithy.Schema
-
-var Attribute_RelationshipScore *smithy.Schema
-
-var Attribute_RelationshipType *smithy.Schema
-
-var Attribute_Id *smithy.Schema
-
-var Attribute_BeginOffset *smithy.Schema
-
-var Attribute_EndOffset *smithy.Schema
-
-var Attribute_Text *smithy.Schema
-
-var Attribute_Category *smithy.Schema
-
-var Attribute_Traits *smithy.Schema
-
-var _AttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "AttributeList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeList_member *smithy.Schema
-
-var AttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "AttributeName",
-}, smithy.ShapeTypeEnum, 9)
-var AttributeName_SIGN *smithy.Schema
-
-var AttributeName_SYMPTOM *smithy.Schema
-
-var AttributeName_DIAGNOSIS *smithy.Schema
-
-var AttributeName_NEGATION *smithy.Schema
-
-var AttributeName_PERTAINS_TO_FAMILY *smithy.Schema
-
-var AttributeName_HYPOTHETICAL *smithy.Schema
-
-var AttributeName_LOW_CONFIDENCE *smithy.Schema
-
-var AttributeName_PAST_HISTORY *smithy.Schema
-
-var AttributeName_FUTURE *smithy.Schema
-
-var _BoundedLengthString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "BoundedLengthString",
-}, smithy.ShapeTypeString, 0)
-
-var Characters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Characters",
-}, smithy.ShapeTypeStructure, 1)
-var Characters_OriginalTextCharacters *smithy.Schema
-
-var _ClientRequestTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ClientRequestTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var ComprehendMedicalAsyncJobFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ComprehendMedicalAsyncJobFilter",
-}, smithy.ShapeTypeStructure, 4)
-var ComprehendMedicalAsyncJobFilter_JobName *smithy.Schema
-
-var ComprehendMedicalAsyncJobFilter_JobStatus *smithy.Schema
-
-var ComprehendMedicalAsyncJobFilter_SubmitTimeBefore *smithy.Schema
-
-var ComprehendMedicalAsyncJobFilter_SubmitTimeAfter *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ComprehendMedicalAsyncJobProperties",
-}, smithy.ShapeTypeStructure, 14)
-var ComprehendMedicalAsyncJobProperties_JobId *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_JobName *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_JobStatus *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_Message *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_SubmitTime *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_EndTime *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_ExpirationTime *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_InputDataConfig *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_OutputDataConfig *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_LanguageCode *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_DataAccessRoleArn *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_ManifestFilePath *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_KMSKey *smithy.Schema
-
-var ComprehendMedicalAsyncJobProperties_ModelVersion *smithy.Schema
-
-var _ComprehendMedicalAsyncJobPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ComprehendMedicalAsyncJobPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _ComprehendMedicalAsyncJobPropertiesList_member *smithy.Schema
-
-var Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Entity",
-}, smithy.ShapeTypeStructure, 9)
-var Entity_Id *smithy.Schema
-
-var Entity_BeginOffset *smithy.Schema
-
-var Entity_EndOffset *smithy.Schema
-
-var Entity_Score *smithy.Schema
-
-var Entity_Text *smithy.Schema
-
-var Entity_Category *smithy.Schema
-
-var Entity_Type *smithy.Schema
-
-var Entity_Traits *smithy.Schema
-
-var Entity_Attributes *smithy.Schema
-
-var _EntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "EntityList",
-}, smithy.ShapeTypeList, 1)
-var _EntityList_member *smithy.Schema
-
-var EntitySubType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "EntitySubType",
-}, smithy.ShapeTypeEnum, 45)
-var EntitySubType_NAME *smithy.Schema
-
-var EntitySubType_DX_NAME *smithy.Schema
-
-var EntitySubType_DOSAGE *smithy.Schema
-
-var EntitySubType_ROUTE_OR_MODE *smithy.Schema
-
-var EntitySubType_FORM *smithy.Schema
-
-var EntitySubType_FREQUENCY *smithy.Schema
-
-var EntitySubType_DURATION *smithy.Schema
-
-var EntitySubType_GENERIC_NAME *smithy.Schema
-
-var EntitySubType_BRAND_NAME *smithy.Schema
-
-var EntitySubType_STRENGTH *smithy.Schema
-
-var EntitySubType_RATE *smithy.Schema
-
-var EntitySubType_ACUITY *smithy.Schema
-
-var EntitySubType_TEST_NAME *smithy.Schema
-
-var EntitySubType_TEST_VALUE *smithy.Schema
-
-var EntitySubType_TEST_UNITS *smithy.Schema
-
-var EntitySubType_TEST_UNIT *smithy.Schema
-
-var EntitySubType_PROCEDURE_NAME *smithy.Schema
-
-var EntitySubType_TREATMENT_NAME *smithy.Schema
-
-var EntitySubType_DATE *smithy.Schema
-
-var EntitySubType_AGE *smithy.Schema
-
-var EntitySubType_CONTACT_POINT *smithy.Schema
-
-var EntitySubType_PHONE_OR_FAX *smithy.Schema
-
-var EntitySubType_EMAIL *smithy.Schema
-
-var EntitySubType_IDENTIFIER *smithy.Schema
-
-var EntitySubType_ID *smithy.Schema
-
-var EntitySubType_URL *smithy.Schema
-
-var EntitySubType_ADDRESS *smithy.Schema
-
-var EntitySubType_PROFESSION *smithy.Schema
-
-var EntitySubType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var EntitySubType_DIRECTION *smithy.Schema
-
-var EntitySubType_QUALITY *smithy.Schema
-
-var EntitySubType_QUANTITY *smithy.Schema
-
-var EntitySubType_TIME_EXPRESSION *smithy.Schema
-
-var EntitySubType_TIME_TO_MEDICATION_NAME *smithy.Schema
-
-var EntitySubType_TIME_TO_DX_NAME *smithy.Schema
-
-var EntitySubType_TIME_TO_TEST_NAME *smithy.Schema
-
-var EntitySubType_TIME_TO_PROCEDURE_NAME *smithy.Schema
-
-var EntitySubType_TIME_TO_TREATMENT_NAME *smithy.Schema
-
-var EntitySubType_AMOUNT *smithy.Schema
-
-var EntitySubType_GENDER *smithy.Schema
-
-var EntitySubType_RACE_ETHNICITY *smithy.Schema
-
-var EntitySubType_ALLERGIES *smithy.Schema
-
-var EntitySubType_TOBACCO_USE *smithy.Schema
-
-var EntitySubType_ALCOHOL_CONSUMPTION *smithy.Schema
-
-var EntitySubType_REC_DRUG_USE *smithy.Schema
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "EntityType",
-}, smithy.ShapeTypeEnum, 7)
-var EntityType_MEDICATION *smithy.Schema
-
-var EntityType_MEDICAL_CONDITION *smithy.Schema
-
-var EntityType_PROTECTED_HEALTH_INFORMATION *smithy.Schema
-
-var EntityType_TEST_TREATMENT_PROCEDURE *smithy.Schema
-
-var EntityType_ANATOMY *smithy.Schema
-
-var EntityType_TIME_EXPRESSION *smithy.Schema
-
-var EntityType_BEHAVIORAL_ENVIRONMENTAL_SOCIAL *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var ICD10CMAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMAttribute",
-}, smithy.ShapeTypeStructure, 10)
-var ICD10CMAttribute_Type *smithy.Schema
-
-var ICD10CMAttribute_Score *smithy.Schema
-
-var ICD10CMAttribute_RelationshipScore *smithy.Schema
-
-var ICD10CMAttribute_Id *smithy.Schema
-
-var ICD10CMAttribute_BeginOffset *smithy.Schema
-
-var ICD10CMAttribute_EndOffset *smithy.Schema
-
-var ICD10CMAttribute_Text *smithy.Schema
-
-var ICD10CMAttribute_Traits *smithy.Schema
-
-var ICD10CMAttribute_Category *smithy.Schema
-
-var ICD10CMAttribute_RelationshipType *smithy.Schema
-
-var _ICD10CMAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _ICD10CMAttributeList_member *smithy.Schema
-
-var ICD10CMAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMAttributeType",
-}, smithy.ShapeTypeEnum, 7)
-var ICD10CMAttributeType_ACUITY *smithy.Schema
-
-var ICD10CMAttributeType_DIRECTION *smithy.Schema
-
-var ICD10CMAttributeType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var ICD10CMAttributeType_QUALITY *smithy.Schema
-
-var ICD10CMAttributeType_QUANTITY *smithy.Schema
-
-var ICD10CMAttributeType_TIME_TO_DX_NAME *smithy.Schema
-
-var ICD10CMAttributeType_TIME_EXPRESSION *smithy.Schema
-
-var ICD10CMConcept = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMConcept",
-}, smithy.ShapeTypeStructure, 3)
-var ICD10CMConcept_Description *smithy.Schema
-
-var ICD10CMConcept_Code *smithy.Schema
-
-var ICD10CMConcept_Score *smithy.Schema
-
-var _ICD10CMConceptList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMConceptList",
-}, smithy.ShapeTypeList, 1)
-var _ICD10CMConceptList_member *smithy.Schema
-
-var ICD10CMEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMEntity",
-}, smithy.ShapeTypeStructure, 10)
-var ICD10CMEntity_Id *smithy.Schema
-
-var ICD10CMEntity_Text *smithy.Schema
-
-var ICD10CMEntity_Category *smithy.Schema
-
-var ICD10CMEntity_Type *smithy.Schema
-
-var ICD10CMEntity_Score *smithy.Schema
-
-var ICD10CMEntity_BeginOffset *smithy.Schema
-
-var ICD10CMEntity_EndOffset *smithy.Schema
-
-var ICD10CMEntity_Attributes *smithy.Schema
-
-var ICD10CMEntity_Traits *smithy.Schema
-
-var ICD10CMEntity_ICD10CMConcepts *smithy.Schema
-
-var ICD10CMEntityCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMEntityCategory",
-}, smithy.ShapeTypeEnum, 1)
-var ICD10CMEntityCategory_MEDICAL_CONDITION *smithy.Schema
-
-var _ICD10CMEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMEntityList",
-}, smithy.ShapeTypeList, 1)
-var _ICD10CMEntityList_member *smithy.Schema
-
-var ICD10CMEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMEntityType",
-}, smithy.ShapeTypeEnum, 2)
-var ICD10CMEntityType_DX_NAME *smithy.Schema
-
-var ICD10CMEntityType_TIME_EXPRESSION *smithy.Schema
-
-var ICD10CMRelationshipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMRelationshipType",
-}, smithy.ShapeTypeEnum, 3)
-var ICD10CMRelationshipType_OVERLAP *smithy.Schema
-
-var ICD10CMRelationshipType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var ICD10CMRelationshipType_QUALITY *smithy.Schema
-
-var ICD10CMTrait = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMTrait",
-}, smithy.ShapeTypeStructure, 2)
-var ICD10CMTrait_Name *smithy.Schema
-
-var ICD10CMTrait_Score *smithy.Schema
-
-var _ICD10CMTraitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMTraitList",
-}, smithy.ShapeTypeList, 1)
-var _ICD10CMTraitList_member *smithy.Schema
-
-var ICD10CMTraitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ICD10CMTraitName",
-}, smithy.ShapeTypeEnum, 7)
-var ICD10CMTraitName_NEGATION *smithy.Schema
-
-var ICD10CMTraitName_DIAGNOSIS *smithy.Schema
-
-var ICD10CMTraitName_SIGN *smithy.Schema
-
-var ICD10CMTraitName_SYMPTOM *smithy.Schema
-
-var ICD10CMTraitName_PERTAINS_TO_FAMILY *smithy.Schema
-
-var ICD10CMTraitName_HYPOTHETICAL *smithy.Schema
-
-var ICD10CMTraitName_LOW_CONFIDENCE *smithy.Schema
-
-var InputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var InputDataConfig_S3Bucket *smithy.Schema
-
-var InputDataConfig_S3Key *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InvalidEncodingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InvalidEncodingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidEncodingException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "JobName",
-}, smithy.ShapeTypeString, 0)
-
-var JobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "JobStatus",
-}, smithy.ShapeTypeEnum, 7)
-var JobStatus_SUBMITTED *smithy.Schema
-
-var JobStatus_IN_PROGRESS *smithy.Schema
-
-var JobStatus_COMPLETED *smithy.Schema
-
-var JobStatus_PARTIAL_SUCCESS *smithy.Schema
-
-var JobStatus_FAILED *smithy.Schema
-
-var JobStatus_STOP_REQUESTED *smithy.Schema
-
-var JobStatus_STOPPED *smithy.Schema
-
-var _KMSKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "KMSKey",
-}, smithy.ShapeTypeString, 0)
-
-var LanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "LanguageCode",
-}, smithy.ShapeTypeEnum, 1)
-var LanguageCode_EN *smithy.Schema
-
-var _ManifestFilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ManifestFilePath",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "MaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ModelVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ModelVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _OntologyLinkingBoundedLengthString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "OntologyLinkingBoundedLengthString",
-}, smithy.ShapeTypeString, 0)
-
-var OutputDataConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "OutputDataConfig",
-}, smithy.ShapeTypeStructure, 2)
-var OutputDataConfig_S3Bucket *smithy.Schema
-
-var OutputDataConfig_S3Key *smithy.Schema
-
-var RelationshipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RelationshipType",
-}, smithy.ShapeTypeEnum, 22)
-var RelationshipType_EVERY *smithy.Schema
-
-var RelationshipType_WITH_DOSAGE *smithy.Schema
-
-var RelationshipType_ADMINISTERED_VIA *smithy.Schema
-
-var RelationshipType_FOR *smithy.Schema
-
-var RelationshipType_NEGATIVE *smithy.Schema
-
-var RelationshipType_OVERLAP *smithy.Schema
-
-var RelationshipType_DOSAGE *smithy.Schema
-
-var RelationshipType_ROUTE_OR_MODE *smithy.Schema
-
-var RelationshipType_FORM *smithy.Schema
-
-var RelationshipType_FREQUENCY *smithy.Schema
-
-var RelationshipType_DURATION *smithy.Schema
-
-var RelationshipType_STRENGTH *smithy.Schema
-
-var RelationshipType_RATE *smithy.Schema
-
-var RelationshipType_ACUITY *smithy.Schema
-
-var RelationshipType_TEST_VALUE *smithy.Schema
-
-var RelationshipType_TEST_UNITS *smithy.Schema
-
-var RelationshipType_TEST_UNIT *smithy.Schema
-
-var RelationshipType_DIRECTION *smithy.Schema
-
-var RelationshipType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var RelationshipType_AMOUNT *smithy.Schema
-
-var RelationshipType_USAGE *smithy.Schema
-
-var RelationshipType_QUALITY *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var RxNormAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormAttribute",
-}, smithy.ShapeTypeStructure, 8)
-var RxNormAttribute_Type *smithy.Schema
-
-var RxNormAttribute_Score *smithy.Schema
-
-var RxNormAttribute_RelationshipScore *smithy.Schema
-
-var RxNormAttribute_Id *smithy.Schema
-
-var RxNormAttribute_BeginOffset *smithy.Schema
-
-var RxNormAttribute_EndOffset *smithy.Schema
-
-var RxNormAttribute_Text *smithy.Schema
-
-var RxNormAttribute_Traits *smithy.Schema
-
-var _RxNormAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _RxNormAttributeList_member *smithy.Schema
-
-var RxNormAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormAttributeType",
-}, smithy.ShapeTypeEnum, 7)
-var RxNormAttributeType_DOSAGE *smithy.Schema
-
-var RxNormAttributeType_DURATION *smithy.Schema
-
-var RxNormAttributeType_FORM *smithy.Schema
-
-var RxNormAttributeType_FREQUENCY *smithy.Schema
-
-var RxNormAttributeType_RATE *smithy.Schema
-
-var RxNormAttributeType_ROUTE_OR_MODE *smithy.Schema
-
-var RxNormAttributeType_STRENGTH *smithy.Schema
-
-var RxNormConcept = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormConcept",
-}, smithy.ShapeTypeStructure, 3)
-var RxNormConcept_Description *smithy.Schema
-
-var RxNormConcept_Code *smithy.Schema
-
-var RxNormConcept_Score *smithy.Schema
-
-var _RxNormConceptList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormConceptList",
-}, smithy.ShapeTypeList, 1)
-var _RxNormConceptList_member *smithy.Schema
-
-var RxNormEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormEntity",
-}, smithy.ShapeTypeStructure, 10)
-var RxNormEntity_Id *smithy.Schema
-
-var RxNormEntity_Text *smithy.Schema
-
-var RxNormEntity_Category *smithy.Schema
-
-var RxNormEntity_Type *smithy.Schema
-
-var RxNormEntity_Score *smithy.Schema
-
-var RxNormEntity_BeginOffset *smithy.Schema
-
-var RxNormEntity_EndOffset *smithy.Schema
-
-var RxNormEntity_Attributes *smithy.Schema
-
-var RxNormEntity_Traits *smithy.Schema
-
-var RxNormEntity_RxNormConcepts *smithy.Schema
-
-var RxNormEntityCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormEntityCategory",
-}, smithy.ShapeTypeEnum, 1)
-var RxNormEntityCategory_MEDICATION *smithy.Schema
-
-var _RxNormEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormEntityList",
-}, smithy.ShapeTypeList, 1)
-var _RxNormEntityList_member *smithy.Schema
-
-var RxNormEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormEntityType",
-}, smithy.ShapeTypeEnum, 2)
-var RxNormEntityType_BRAND_NAME *smithy.Schema
-
-var RxNormEntityType_GENERIC_NAME *smithy.Schema
-
-var RxNormTrait = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormTrait",
-}, smithy.ShapeTypeStructure, 2)
-var RxNormTrait_Name *smithy.Schema
-
-var RxNormTrait_Score *smithy.Schema
-
-var _RxNormTraitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormTraitList",
-}, smithy.ShapeTypeList, 1)
-var _RxNormTraitList_member *smithy.Schema
-
-var RxNormTraitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "RxNormTraitName",
-}, smithy.ShapeTypeEnum, 2)
-var RxNormTraitName_NEGATION *smithy.Schema
-
-var RxNormTraitName_PAST_HISTORY *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Message *smithy.Schema
-
-var SNOMEDCTAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTAttribute",
-}, smithy.ShapeTypeStructure, 11)
-var SNOMEDCTAttribute_Category *smithy.Schema
-
-var SNOMEDCTAttribute_Type *smithy.Schema
-
-var SNOMEDCTAttribute_Score *smithy.Schema
-
-var SNOMEDCTAttribute_RelationshipScore *smithy.Schema
-
-var SNOMEDCTAttribute_RelationshipType *smithy.Schema
-
-var SNOMEDCTAttribute_Id *smithy.Schema
-
-var SNOMEDCTAttribute_BeginOffset *smithy.Schema
-
-var SNOMEDCTAttribute_EndOffset *smithy.Schema
-
-var SNOMEDCTAttribute_Text *smithy.Schema
-
-var SNOMEDCTAttribute_Traits *smithy.Schema
-
-var SNOMEDCTAttribute_SNOMEDCTConcepts *smithy.Schema
-
-var _SNOMEDCTAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _SNOMEDCTAttributeList_member *smithy.Schema
-
-var SNOMEDCTAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTAttributeType",
-}, smithy.ShapeTypeEnum, 6)
-var SNOMEDCTAttributeType_ACUITY *smithy.Schema
-
-var SNOMEDCTAttributeType_QUALITY *smithy.Schema
-
-var SNOMEDCTAttributeType_DIRECTION *smithy.Schema
-
-var SNOMEDCTAttributeType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var SNOMEDCTAttributeType_TEST_VALUE *smithy.Schema
-
-var SNOMEDCTAttributeType_TEST_UNIT *smithy.Schema
-
-var SNOMEDCTConcept = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTConcept",
-}, smithy.ShapeTypeStructure, 3)
-var SNOMEDCTConcept_Description *smithy.Schema
-
-var SNOMEDCTConcept_Code *smithy.Schema
-
-var SNOMEDCTConcept_Score *smithy.Schema
-
-var _SNOMEDCTConceptList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTConceptList",
-}, smithy.ShapeTypeList, 1)
-var _SNOMEDCTConceptList_member *smithy.Schema
-
-var SNOMEDCTDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTDetails",
-}, smithy.ShapeTypeStructure, 3)
-var SNOMEDCTDetails_Edition *smithy.Schema
-
-var SNOMEDCTDetails_Language *smithy.Schema
-
-var SNOMEDCTDetails_VersionDate *smithy.Schema
-
-var SNOMEDCTEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTEntity",
-}, smithy.ShapeTypeStructure, 10)
-var SNOMEDCTEntity_Id *smithy.Schema
-
-var SNOMEDCTEntity_Text *smithy.Schema
-
-var SNOMEDCTEntity_Category *smithy.Schema
-
-var SNOMEDCTEntity_Type *smithy.Schema
-
-var SNOMEDCTEntity_Score *smithy.Schema
-
-var SNOMEDCTEntity_BeginOffset *smithy.Schema
-
-var SNOMEDCTEntity_EndOffset *smithy.Schema
-
-var SNOMEDCTEntity_Attributes *smithy.Schema
-
-var SNOMEDCTEntity_Traits *smithy.Schema
-
-var SNOMEDCTEntity_SNOMEDCTConcepts *smithy.Schema
-
-var SNOMEDCTEntityCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTEntityCategory",
-}, smithy.ShapeTypeEnum, 3)
-var SNOMEDCTEntityCategory_MEDICAL_CONDITION *smithy.Schema
-
-var SNOMEDCTEntityCategory_ANATOMY *smithy.Schema
-
-var SNOMEDCTEntityCategory_TEST_TREATMENT_PROCEDURE *smithy.Schema
-
-var _SNOMEDCTEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTEntityList",
-}, smithy.ShapeTypeList, 1)
-var _SNOMEDCTEntityList_member *smithy.Schema
-
-var SNOMEDCTEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTEntityType",
-}, smithy.ShapeTypeEnum, 4)
-var SNOMEDCTEntityType_DX_NAME *smithy.Schema
-
-var SNOMEDCTEntityType_TEST_NAME *smithy.Schema
-
-var SNOMEDCTEntityType_PROCEDURE_NAME *smithy.Schema
-
-var SNOMEDCTEntityType_TREATMENT_NAME *smithy.Schema
-
-var SNOMEDCTRelationshipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTRelationshipType",
-}, smithy.ShapeTypeEnum, 7)
-var SNOMEDCTRelationshipType_ACUITY *smithy.Schema
-
-var SNOMEDCTRelationshipType_QUALITY *smithy.Schema
-
-var SNOMEDCTRelationshipType_TEST_VALUE *smithy.Schema
-
-var SNOMEDCTRelationshipType_TEST_UNITS *smithy.Schema
-
-var SNOMEDCTRelationshipType_DIRECTION *smithy.Schema
-
-var SNOMEDCTRelationshipType_SYSTEM_ORGAN_SITE *smithy.Schema
-
-var SNOMEDCTRelationshipType_TEST_UNIT *smithy.Schema
-
-var SNOMEDCTTrait = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTTrait",
-}, smithy.ShapeTypeStructure, 2)
-var SNOMEDCTTrait_Name *smithy.Schema
-
-var SNOMEDCTTrait_Score *smithy.Schema
-
-var _SNOMEDCTTraitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTTraitList",
-}, smithy.ShapeTypeList, 1)
-var _SNOMEDCTTraitList_member *smithy.Schema
-
-var SNOMEDCTTraitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "SNOMEDCTTraitName",
-}, smithy.ShapeTypeEnum, 9)
-var SNOMEDCTTraitName_NEGATION *smithy.Schema
-
-var SNOMEDCTTraitName_DIAGNOSIS *smithy.Schema
-
-var SNOMEDCTTraitName_SIGN *smithy.Schema
-
-var SNOMEDCTTraitName_SYMPTOM *smithy.Schema
-
-var SNOMEDCTTraitName_PERTAINS_TO_FAMILY *smithy.Schema
-
-var SNOMEDCTTraitName_HYPOTHETICAL *smithy.Schema
-
-var SNOMEDCTTraitName_LOW_CONFIDENCE *smithy.Schema
-
-var SNOMEDCTTraitName_PAST_HISTORY *smithy.Schema
-
-var SNOMEDCTTraitName_FUTURE *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var TextSizeLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "TextSizeLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TextSizeLimitExceededException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var Trait = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "Trait",
-}, smithy.ShapeTypeStructure, 2)
-var Trait_Name *smithy.Schema
-
-var Trait_Score *smithy.Schema
-
-var _TraitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "TraitList",
-}, smithy.ShapeTypeList, 1)
-var _TraitList_member *smithy.Schema
-
-var UnmappedAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "UnmappedAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var UnmappedAttribute_Type *smithy.Schema
-
-var UnmappedAttribute_Attribute *smithy.Schema
-
-var _UnmappedAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "UnmappedAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _UnmappedAttributeList_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var DescribeEntitiesDetectionV2JobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeEntitiesDetectionV2JobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntitiesDetectionV2JobRequest_JobId *smithy.Schema
-
-var DescribeEntitiesDetectionV2JobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeEntitiesDetectionV2JobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEntitiesDetectionV2JobResponse_ComprehendMedicalAsyncJobProperties *smithy.Schema
-
-var DescribeICD10CMInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeICD10CMInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeICD10CMInferenceJobRequest_JobId *smithy.Schema
-
-var DescribeICD10CMInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeICD10CMInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeICD10CMInferenceJobResponse_ComprehendMedicalAsyncJobProperties *smithy.Schema
-
-var DescribePHIDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribePHIDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePHIDetectionJobRequest_JobId *smithy.Schema
-
-var DescribePHIDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribePHIDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribePHIDetectionJobResponse_ComprehendMedicalAsyncJobProperties *smithy.Schema
-
-var DescribeRxNormInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeRxNormInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRxNormInferenceJobRequest_JobId *smithy.Schema
-
-var DescribeRxNormInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeRxNormInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRxNormInferenceJobResponse_ComprehendMedicalAsyncJobProperties *smithy.Schema
-
-var DescribeSNOMEDCTInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeSNOMEDCTInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSNOMEDCTInferenceJobRequest_JobId *smithy.Schema
-
-var DescribeSNOMEDCTInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DescribeSNOMEDCTInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSNOMEDCTInferenceJobResponse_ComprehendMedicalAsyncJobProperties *smithy.Schema
-
-var DetectEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntitiesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DetectEntitiesRequest_Text *smithy.Schema
-
-var DetectEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntitiesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DetectEntitiesResponse_Entities *smithy.Schema
-
-var DetectEntitiesResponse_UnmappedAttributes *smithy.Schema
-
-var DetectEntitiesResponse_PaginationToken *smithy.Schema
-
-var DetectEntitiesResponse_ModelVersion *smithy.Schema
-
-var DetectEntitiesV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntitiesV2Request",
-}, smithy.ShapeTypeStructure, 1)
-var DetectEntitiesV2Request_Text *smithy.Schema
-
-var DetectEntitiesV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectEntitiesV2Response",
-}, smithy.ShapeTypeStructure, 4)
-var DetectEntitiesV2Response_Entities *smithy.Schema
-
-var DetectEntitiesV2Response_UnmappedAttributes *smithy.Schema
-
-var DetectEntitiesV2Response_PaginationToken *smithy.Schema
-
-var DetectEntitiesV2Response_ModelVersion *smithy.Schema
-
-var DetectPHIRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectPHIRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DetectPHIRequest_Text *smithy.Schema
-
-var DetectPHIResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "DetectPHIResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DetectPHIResponse_Entities *smithy.Schema
-
-var DetectPHIResponse_PaginationToken *smithy.Schema
-
-var DetectPHIResponse_ModelVersion *smithy.Schema
-
-var InferICD10CMRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferICD10CMRequest",
-}, smithy.ShapeTypeStructure, 1)
-var InferICD10CMRequest_Text *smithy.Schema
-
-var InferICD10CMResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferICD10CMResponse",
-}, smithy.ShapeTypeStructure, 3)
-var InferICD10CMResponse_Entities *smithy.Schema
-
-var InferICD10CMResponse_PaginationToken *smithy.Schema
-
-var InferICD10CMResponse_ModelVersion *smithy.Schema
-
-var InferRxNormRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferRxNormRequest",
-}, smithy.ShapeTypeStructure, 1)
-var InferRxNormRequest_Text *smithy.Schema
-
-var InferRxNormResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferRxNormResponse",
-}, smithy.ShapeTypeStructure, 3)
-var InferRxNormResponse_Entities *smithy.Schema
-
-var InferRxNormResponse_PaginationToken *smithy.Schema
-
-var InferRxNormResponse_ModelVersion *smithy.Schema
-
-var InferSNOMEDCTRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferSNOMEDCTRequest",
-}, smithy.ShapeTypeStructure, 1)
-var InferSNOMEDCTRequest_Text *smithy.Schema
-
-var InferSNOMEDCTResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "InferSNOMEDCTResponse",
-}, smithy.ShapeTypeStructure, 5)
-var InferSNOMEDCTResponse_Entities *smithy.Schema
-
-var InferSNOMEDCTResponse_PaginationToken *smithy.Schema
-
-var InferSNOMEDCTResponse_ModelVersion *smithy.Schema
-
-var InferSNOMEDCTResponse_SNOMEDCTDetails *smithy.Schema
-
-var InferSNOMEDCTResponse_Characters *smithy.Schema
-
-var ListEntitiesDetectionV2JobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListEntitiesDetectionV2JobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEntitiesDetectionV2JobsRequest_Filter *smithy.Schema
-
-var ListEntitiesDetectionV2JobsRequest_NextToken *smithy.Schema
-
-var ListEntitiesDetectionV2JobsRequest_MaxResults *smithy.Schema
-
-var ListEntitiesDetectionV2JobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListEntitiesDetectionV2JobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitiesDetectionV2JobsResponse_ComprehendMedicalAsyncJobPropertiesList *smithy.Schema
-
-var ListEntitiesDetectionV2JobsResponse_NextToken *smithy.Schema
-
-var ListICD10CMInferenceJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListICD10CMInferenceJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListICD10CMInferenceJobsRequest_Filter *smithy.Schema
-
-var ListICD10CMInferenceJobsRequest_NextToken *smithy.Schema
-
-var ListICD10CMInferenceJobsRequest_MaxResults *smithy.Schema
-
-var ListICD10CMInferenceJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListICD10CMInferenceJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListICD10CMInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList *smithy.Schema
-
-var ListICD10CMInferenceJobsResponse_NextToken *smithy.Schema
-
-var ListPHIDetectionJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListPHIDetectionJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPHIDetectionJobsRequest_Filter *smithy.Schema
-
-var ListPHIDetectionJobsRequest_NextToken *smithy.Schema
-
-var ListPHIDetectionJobsRequest_MaxResults *smithy.Schema
-
-var ListPHIDetectionJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListPHIDetectionJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPHIDetectionJobsResponse_ComprehendMedicalAsyncJobPropertiesList *smithy.Schema
-
-var ListPHIDetectionJobsResponse_NextToken *smithy.Schema
-
-var ListRxNormInferenceJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListRxNormInferenceJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRxNormInferenceJobsRequest_Filter *smithy.Schema
-
-var ListRxNormInferenceJobsRequest_NextToken *smithy.Schema
-
-var ListRxNormInferenceJobsRequest_MaxResults *smithy.Schema
-
-var ListRxNormInferenceJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListRxNormInferenceJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRxNormInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList *smithy.Schema
-
-var ListRxNormInferenceJobsResponse_NextToken *smithy.Schema
-
-var ListSNOMEDCTInferenceJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListSNOMEDCTInferenceJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSNOMEDCTInferenceJobsRequest_Filter *smithy.Schema
-
-var ListSNOMEDCTInferenceJobsRequest_NextToken *smithy.Schema
-
-var ListSNOMEDCTInferenceJobsRequest_MaxResults *smithy.Schema
-
-var ListSNOMEDCTInferenceJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "ListSNOMEDCTInferenceJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSNOMEDCTInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList *smithy.Schema
-
-var ListSNOMEDCTInferenceJobsResponse_NextToken *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartEntitiesDetectionV2JobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartEntitiesDetectionV2JobRequest_InputDataConfig *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_OutputDataConfig *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_JobName *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_ClientRequestToken *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_KMSKey *smithy.Schema
-
-var StartEntitiesDetectionV2JobRequest_LanguageCode *smithy.Schema
-
-var StartEntitiesDetectionV2JobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartEntitiesDetectionV2JobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartEntitiesDetectionV2JobResponse_JobId *smithy.Schema
-
-var StartICD10CMInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartICD10CMInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartICD10CMInferenceJobRequest_InputDataConfig *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_OutputDataConfig *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_JobName *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_ClientRequestToken *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_KMSKey *smithy.Schema
-
-var StartICD10CMInferenceJobRequest_LanguageCode *smithy.Schema
-
-var StartICD10CMInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartICD10CMInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartICD10CMInferenceJobResponse_JobId *smithy.Schema
-
-var StartPHIDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartPHIDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartPHIDetectionJobRequest_InputDataConfig *smithy.Schema
-
-var StartPHIDetectionJobRequest_OutputDataConfig *smithy.Schema
-
-var StartPHIDetectionJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartPHIDetectionJobRequest_JobName *smithy.Schema
-
-var StartPHIDetectionJobRequest_ClientRequestToken *smithy.Schema
-
-var StartPHIDetectionJobRequest_KMSKey *smithy.Schema
-
-var StartPHIDetectionJobRequest_LanguageCode *smithy.Schema
-
-var StartPHIDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartPHIDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartPHIDetectionJobResponse_JobId *smithy.Schema
-
-var StartRxNormInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartRxNormInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartRxNormInferenceJobRequest_InputDataConfig *smithy.Schema
-
-var StartRxNormInferenceJobRequest_OutputDataConfig *smithy.Schema
-
-var StartRxNormInferenceJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartRxNormInferenceJobRequest_JobName *smithy.Schema
-
-var StartRxNormInferenceJobRequest_ClientRequestToken *smithy.Schema
-
-var StartRxNormInferenceJobRequest_KMSKey *smithy.Schema
-
-var StartRxNormInferenceJobRequest_LanguageCode *smithy.Schema
-
-var StartRxNormInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartRxNormInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartRxNormInferenceJobResponse_JobId *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartSNOMEDCTInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartSNOMEDCTInferenceJobRequest_InputDataConfig *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_OutputDataConfig *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_DataAccessRoleArn *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_JobName *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_ClientRequestToken *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_KMSKey *smithy.Schema
-
-var StartSNOMEDCTInferenceJobRequest_LanguageCode *smithy.Schema
-
-var StartSNOMEDCTInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StartSNOMEDCTInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartSNOMEDCTInferenceJobResponse_JobId *smithy.Schema
-
-var StopEntitiesDetectionV2JobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopEntitiesDetectionV2JobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopEntitiesDetectionV2JobRequest_JobId *smithy.Schema
-
-var StopEntitiesDetectionV2JobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopEntitiesDetectionV2JobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopEntitiesDetectionV2JobResponse_JobId *smithy.Schema
-
-var StopICD10CMInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopICD10CMInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopICD10CMInferenceJobRequest_JobId *smithy.Schema
-
-var StopICD10CMInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopICD10CMInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopICD10CMInferenceJobResponse_JobId *smithy.Schema
-
-var StopPHIDetectionJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopPHIDetectionJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopPHIDetectionJobRequest_JobId *smithy.Schema
-
-var StopPHIDetectionJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopPHIDetectionJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopPHIDetectionJobResponse_JobId *smithy.Schema
-
-var StopRxNormInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopRxNormInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopRxNormInferenceJobRequest_JobId *smithy.Schema
-
-var StopRxNormInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopRxNormInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopRxNormInferenceJobResponse_JobId *smithy.Schema
-
-var StopSNOMEDCTInferenceJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopSNOMEDCTInferenceJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopSNOMEDCTInferenceJobRequest_JobId *smithy.Schema
-
-var StopSNOMEDCTInferenceJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.comprehendmedical",
-	Name:      "StopSNOMEDCTInferenceJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StopSNOMEDCTInferenceJobResponse_JobId *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	EntitySubType_NAME = EntitySubType.AddMember("NAME", smithyprelude.Unit)
-
-	EntitySubType_DX_NAME = EntitySubType.AddMember("DX_NAME", smithyprelude.Unit)
-
-	EntitySubType_DOSAGE = EntitySubType.AddMember("DOSAGE", smithyprelude.Unit)
-
-	EntitySubType_ROUTE_OR_MODE = EntitySubType.AddMember("ROUTE_OR_MODE", smithyprelude.Unit)
-
-	EntitySubType_FORM = EntitySubType.AddMember("FORM", smithyprelude.Unit)
-
-	EntitySubType_FREQUENCY = EntitySubType.AddMember("FREQUENCY", smithyprelude.Unit)
-
-	EntitySubType_DURATION = EntitySubType.AddMember("DURATION", smithyprelude.Unit)
-
-	EntitySubType_GENERIC_NAME = EntitySubType.AddMember("GENERIC_NAME", smithyprelude.Unit)
-
-	EntitySubType_BRAND_NAME = EntitySubType.AddMember("BRAND_NAME", smithyprelude.Unit)
-
-	EntitySubType_STRENGTH = EntitySubType.AddMember("STRENGTH", smithyprelude.Unit)
-
-	EntitySubType_RATE = EntitySubType.AddMember("RATE", smithyprelude.Unit)
-
-	EntitySubType_ACUITY = EntitySubType.AddMember("ACUITY", smithyprelude.Unit)
-
-	EntitySubType_TEST_NAME = EntitySubType.AddMember("TEST_NAME", smithyprelude.Unit)
-
-	EntitySubType_TEST_VALUE = EntitySubType.AddMember("TEST_VALUE", smithyprelude.Unit)
-
-	EntitySubType_TEST_UNITS = EntitySubType.AddMember("TEST_UNITS", smithyprelude.Unit)
-
-	EntitySubType_TEST_UNIT = EntitySubType.AddMember("TEST_UNIT", smithyprelude.Unit)
-
-	EntitySubType_PROCEDURE_NAME = EntitySubType.AddMember("PROCEDURE_NAME", smithyprelude.Unit)
-
-	EntitySubType_TREATMENT_NAME = EntitySubType.AddMember("TREATMENT_NAME", smithyprelude.Unit)
-
-	EntitySubType_DATE = EntitySubType.AddMember("DATE", smithyprelude.Unit)
-
-	EntitySubType_AGE = EntitySubType.AddMember("AGE", smithyprelude.Unit)
-
-	EntitySubType_CONTACT_POINT = EntitySubType.AddMember("CONTACT_POINT", smithyprelude.Unit)
-
-	EntitySubType_PHONE_OR_FAX = EntitySubType.AddMember("PHONE_OR_FAX", smithyprelude.Unit)
-
-	EntitySubType_EMAIL = EntitySubType.AddMember("EMAIL", smithyprelude.Unit)
-
-	EntitySubType_IDENTIFIER = EntitySubType.AddMember("IDENTIFIER", smithyprelude.Unit)
-
-	EntitySubType_ID = EntitySubType.AddMember("ID", smithyprelude.Unit)
-
-	EntitySubType_URL = EntitySubType.AddMember("URL", smithyprelude.Unit)
-
-	EntitySubType_ADDRESS = EntitySubType.AddMember("ADDRESS", smithyprelude.Unit)
-
-	EntitySubType_PROFESSION = EntitySubType.AddMember("PROFESSION", smithyprelude.Unit)
-
-	EntitySubType_SYSTEM_ORGAN_SITE = EntitySubType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	EntitySubType_DIRECTION = EntitySubType.AddMember("DIRECTION", smithyprelude.Unit)
-
-	EntitySubType_QUALITY = EntitySubType.AddMember("QUALITY", smithyprelude.Unit)
-
-	EntitySubType_QUANTITY = EntitySubType.AddMember("QUANTITY", smithyprelude.Unit)
-
-	EntitySubType_TIME_EXPRESSION = EntitySubType.AddMember("TIME_EXPRESSION", smithyprelude.Unit)
-
-	EntitySubType_TIME_TO_MEDICATION_NAME = EntitySubType.AddMember("TIME_TO_MEDICATION_NAME", smithyprelude.Unit)
-
-	EntitySubType_TIME_TO_DX_NAME = EntitySubType.AddMember("TIME_TO_DX_NAME", smithyprelude.Unit)
-
-	EntitySubType_TIME_TO_TEST_NAME = EntitySubType.AddMember("TIME_TO_TEST_NAME", smithyprelude.Unit)
-
-	EntitySubType_TIME_TO_PROCEDURE_NAME = EntitySubType.AddMember("TIME_TO_PROCEDURE_NAME", smithyprelude.Unit)
-
-	EntitySubType_TIME_TO_TREATMENT_NAME = EntitySubType.AddMember("TIME_TO_TREATMENT_NAME", smithyprelude.Unit)
-
-	EntitySubType_AMOUNT = EntitySubType.AddMember("AMOUNT", smithyprelude.Unit)
-
-	EntitySubType_GENDER = EntitySubType.AddMember("GENDER", smithyprelude.Unit)
-
-	EntitySubType_RACE_ETHNICITY = EntitySubType.AddMember("RACE_ETHNICITY", smithyprelude.Unit)
-
-	EntitySubType_ALLERGIES = EntitySubType.AddMember("ALLERGIES", smithyprelude.Unit)
-
-	EntitySubType_TOBACCO_USE = EntitySubType.AddMember("TOBACCO_USE", smithyprelude.Unit)
-
-	EntitySubType_ALCOHOL_CONSUMPTION = EntitySubType.AddMember("ALCOHOL_CONSUMPTION", smithyprelude.Unit)
-
-	EntitySubType_REC_DRUG_USE = EntitySubType.AddMember("REC_DRUG_USE", smithyprelude.Unit)
-
-	RelationshipType_EVERY = RelationshipType.AddMember("EVERY", smithyprelude.Unit)
-
-	RelationshipType_WITH_DOSAGE = RelationshipType.AddMember("WITH_DOSAGE", smithyprelude.Unit)
-
-	RelationshipType_ADMINISTERED_VIA = RelationshipType.AddMember("ADMINISTERED_VIA", smithyprelude.Unit)
-
-	RelationshipType_FOR = RelationshipType.AddMember("FOR", smithyprelude.Unit)
-
-	RelationshipType_NEGATIVE = RelationshipType.AddMember("NEGATIVE", smithyprelude.Unit)
-
-	RelationshipType_OVERLAP = RelationshipType.AddMember("OVERLAP", smithyprelude.Unit)
-
-	RelationshipType_DOSAGE = RelationshipType.AddMember("DOSAGE", smithyprelude.Unit)
-
-	RelationshipType_ROUTE_OR_MODE = RelationshipType.AddMember("ROUTE_OR_MODE", smithyprelude.Unit)
-
-	RelationshipType_FORM = RelationshipType.AddMember("FORM", smithyprelude.Unit)
-
-	RelationshipType_FREQUENCY = RelationshipType.AddMember("FREQUENCY", smithyprelude.Unit)
-
-	RelationshipType_DURATION = RelationshipType.AddMember("DURATION", smithyprelude.Unit)
-
-	RelationshipType_STRENGTH = RelationshipType.AddMember("STRENGTH", smithyprelude.Unit)
-
-	RelationshipType_RATE = RelationshipType.AddMember("RATE", smithyprelude.Unit)
-
-	RelationshipType_ACUITY = RelationshipType.AddMember("ACUITY", smithyprelude.Unit)
-
-	RelationshipType_TEST_VALUE = RelationshipType.AddMember("TEST_VALUE", smithyprelude.Unit)
-
-	RelationshipType_TEST_UNITS = RelationshipType.AddMember("TEST_UNITS", smithyprelude.Unit)
-
-	RelationshipType_TEST_UNIT = RelationshipType.AddMember("TEST_UNIT", smithyprelude.Unit)
-
-	RelationshipType_DIRECTION = RelationshipType.AddMember("DIRECTION", smithyprelude.Unit)
-
-	RelationshipType_SYSTEM_ORGAN_SITE = RelationshipType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	RelationshipType_AMOUNT = RelationshipType.AddMember("AMOUNT", smithyprelude.Unit)
-
-	RelationshipType_USAGE = RelationshipType.AddMember("USAGE", smithyprelude.Unit)
-
-	RelationshipType_QUALITY = RelationshipType.AddMember("QUALITY", smithyprelude.Unit)
-
-	EntityType_MEDICATION = EntityType.AddMember("MEDICATION", smithyprelude.Unit)
-
-	EntityType_MEDICAL_CONDITION = EntityType.AddMember("MEDICAL_CONDITION", smithyprelude.Unit)
-
-	EntityType_PROTECTED_HEALTH_INFORMATION = EntityType.AddMember("PROTECTED_HEALTH_INFORMATION", smithyprelude.Unit)
-
-	EntityType_TEST_TREATMENT_PROCEDURE = EntityType.AddMember("TEST_TREATMENT_PROCEDURE", smithyprelude.Unit)
-
-	EntityType_ANATOMY = EntityType.AddMember("ANATOMY", smithyprelude.Unit)
-
-	EntityType_TIME_EXPRESSION = EntityType.AddMember("TIME_EXPRESSION", smithyprelude.Unit)
-
-	EntityType_BEHAVIORAL_ENVIRONMENTAL_SOCIAL = EntityType.AddMember("BEHAVIORAL_ENVIRONMENTAL_SOCIAL", smithyprelude.Unit)
-
-	AttributeName_SIGN = AttributeName.AddMember("SIGN", smithyprelude.Unit)
-
-	AttributeName_SYMPTOM = AttributeName.AddMember("SYMPTOM", smithyprelude.Unit)
-
-	AttributeName_DIAGNOSIS = AttributeName.AddMember("DIAGNOSIS", smithyprelude.Unit)
-
-	AttributeName_NEGATION = AttributeName.AddMember("NEGATION", smithyprelude.Unit)
-
-	AttributeName_PERTAINS_TO_FAMILY = AttributeName.AddMember("PERTAINS_TO_FAMILY", smithyprelude.Unit)
-
-	AttributeName_HYPOTHETICAL = AttributeName.AddMember("HYPOTHETICAL", smithyprelude.Unit)
-
-	AttributeName_LOW_CONFIDENCE = AttributeName.AddMember("LOW_CONFIDENCE", smithyprelude.Unit)
-
-	AttributeName_PAST_HISTORY = AttributeName.AddMember("PAST_HISTORY", smithyprelude.Unit)
-
-	AttributeName_FUTURE = AttributeName.AddMember("FUTURE", smithyprelude.Unit)
-
-	Trait_Name = Trait.AddMember("Name", AttributeName)
-
-	Trait_Score = Trait.AddMember("Score", _Float)
-
-	_TraitList_member = _TraitList.AddMember("member", Trait)
-
-	Attribute_Type = Attribute.AddMember("Type", EntitySubType)
-
-	Attribute_Score = Attribute.AddMember("Score", _Float)
-
-	Attribute_RelationshipScore = Attribute.AddMember("RelationshipScore", _Float)
-
-	Attribute_RelationshipType = Attribute.AddMember("RelationshipType", RelationshipType)
-
-	Attribute_Id = Attribute.AddMember("Id", _Integer)
-
-	Attribute_BeginOffset = Attribute.AddMember("BeginOffset", _Integer)
-
-	Attribute_EndOffset = Attribute.AddMember("EndOffset", _Integer)
-
-	Attribute_Text = Attribute.AddMember("Text", _String)
-
-	Attribute_Category = Attribute.AddMember("Category", EntityType)
-
-	Attribute_Traits = Attribute.AddMember("Traits", _TraitList)
-
-	_AttributeList_member = _AttributeList.AddMember("member", Attribute)
-
-	Characters_OriginalTextCharacters = Characters.AddMember("OriginalTextCharacters", _Integer)
-
-	JobStatus_SUBMITTED = JobStatus.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	JobStatus_IN_PROGRESS = JobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	JobStatus_COMPLETED = JobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	JobStatus_PARTIAL_SUCCESS = JobStatus.AddMember("PARTIAL_SUCCESS", smithyprelude.Unit)
-
-	JobStatus_FAILED = JobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	JobStatus_STOP_REQUESTED = JobStatus.AddMember("STOP_REQUESTED", smithyprelude.Unit)
-
-	JobStatus_STOPPED = JobStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	ComprehendMedicalAsyncJobFilter_JobName = ComprehendMedicalAsyncJobFilter.AddMember("JobName", _JobName)
-
-	ComprehendMedicalAsyncJobFilter_JobStatus = ComprehendMedicalAsyncJobFilter.AddMember("JobStatus", JobStatus)
-
-	ComprehendMedicalAsyncJobFilter_SubmitTimeBefore = ComprehendMedicalAsyncJobFilter.AddMember("SubmitTimeBefore", _Timestamp)
-
-	ComprehendMedicalAsyncJobFilter_SubmitTimeAfter = ComprehendMedicalAsyncJobFilter.AddMember("SubmitTimeAfter", _Timestamp)
-
-	InputDataConfig_S3Bucket = InputDataConfig.AddMember("S3Bucket", _S3Bucket)
-
-	InputDataConfig_S3Key = InputDataConfig.AddMember("S3Key", _S3Key)
-
-	OutputDataConfig_S3Bucket = OutputDataConfig.AddMember("S3Bucket", _S3Bucket)
-
-	OutputDataConfig_S3Key = OutputDataConfig.AddMember("S3Key", _S3Key)
-
-	LanguageCode_EN = LanguageCode.AddMember("EN", smithyprelude.Unit)
-
-	ComprehendMedicalAsyncJobProperties_JobId = ComprehendMedicalAsyncJobProperties.AddMember("JobId", _JobId)
-
-	ComprehendMedicalAsyncJobProperties_JobName = ComprehendMedicalAsyncJobProperties.AddMember("JobName", _JobName)
-
-	ComprehendMedicalAsyncJobProperties_JobStatus = ComprehendMedicalAsyncJobProperties.AddMember("JobStatus", JobStatus)
-
-	ComprehendMedicalAsyncJobProperties_Message = ComprehendMedicalAsyncJobProperties.AddMember("Message", _AnyLengthString)
-
-	ComprehendMedicalAsyncJobProperties_SubmitTime = ComprehendMedicalAsyncJobProperties.AddMember("SubmitTime", _Timestamp)
-
-	ComprehendMedicalAsyncJobProperties_EndTime = ComprehendMedicalAsyncJobProperties.AddMember("EndTime", _Timestamp)
-
-	ComprehendMedicalAsyncJobProperties_ExpirationTime = ComprehendMedicalAsyncJobProperties.AddMember("ExpirationTime", _Timestamp)
-
-	ComprehendMedicalAsyncJobProperties_InputDataConfig = ComprehendMedicalAsyncJobProperties.AddMember("InputDataConfig", InputDataConfig)
-
-	ComprehendMedicalAsyncJobProperties_OutputDataConfig = ComprehendMedicalAsyncJobProperties.AddMember("OutputDataConfig", OutputDataConfig)
-
-	ComprehendMedicalAsyncJobProperties_LanguageCode = ComprehendMedicalAsyncJobProperties.AddMember("LanguageCode", LanguageCode)
-
-	ComprehendMedicalAsyncJobProperties_DataAccessRoleArn = ComprehendMedicalAsyncJobProperties.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	ComprehendMedicalAsyncJobProperties_ManifestFilePath = ComprehendMedicalAsyncJobProperties.AddMember("ManifestFilePath", _ManifestFilePath)
-
-	ComprehendMedicalAsyncJobProperties_KMSKey = ComprehendMedicalAsyncJobProperties.AddMember("KMSKey", _KMSKey)
-
-	ComprehendMedicalAsyncJobProperties_ModelVersion = ComprehendMedicalAsyncJobProperties.AddMember("ModelVersion", _ModelVersion)
-
-	_ComprehendMedicalAsyncJobPropertiesList_member = _ComprehendMedicalAsyncJobPropertiesList.AddMember("member", ComprehendMedicalAsyncJobProperties)
-
-	Entity_Id = Entity.AddMember("Id", _Integer)
-
-	Entity_BeginOffset = Entity.AddMember("BeginOffset", _Integer)
-
-	Entity_EndOffset = Entity.AddMember("EndOffset", _Integer)
-
-	Entity_Score = Entity.AddMember("Score", _Float)
-
-	Entity_Text = Entity.AddMember("Text", _String)
-
-	Entity_Category = Entity.AddMember("Category", EntityType)
-
-	Entity_Type = Entity.AddMember("Type", EntitySubType)
-
-	Entity_Traits = Entity.AddMember("Traits", _TraitList)
-
-	Entity_Attributes = Entity.AddMember("Attributes", _AttributeList)
-
-	_EntityList_member = _EntityList.AddMember("member", Entity)
-
-	ICD10CMAttributeType_ACUITY = ICD10CMAttributeType.AddMember("ACUITY", smithyprelude.Unit)
-
-	ICD10CMAttributeType_DIRECTION = ICD10CMAttributeType.AddMember("DIRECTION", smithyprelude.Unit)
-
-	ICD10CMAttributeType_SYSTEM_ORGAN_SITE = ICD10CMAttributeType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	ICD10CMAttributeType_QUALITY = ICD10CMAttributeType.AddMember("QUALITY", smithyprelude.Unit)
-
-	ICD10CMAttributeType_QUANTITY = ICD10CMAttributeType.AddMember("QUANTITY", smithyprelude.Unit)
-
-	ICD10CMAttributeType_TIME_TO_DX_NAME = ICD10CMAttributeType.AddMember("TIME_TO_DX_NAME", smithyprelude.Unit)
-
-	ICD10CMAttributeType_TIME_EXPRESSION = ICD10CMAttributeType.AddMember("TIME_EXPRESSION", smithyprelude.Unit)
-
-	ICD10CMTraitName_NEGATION = ICD10CMTraitName.AddMember("NEGATION", smithyprelude.Unit)
-
-	ICD10CMTraitName_DIAGNOSIS = ICD10CMTraitName.AddMember("DIAGNOSIS", smithyprelude.Unit)
-
-	ICD10CMTraitName_SIGN = ICD10CMTraitName.AddMember("SIGN", smithyprelude.Unit)
-
-	ICD10CMTraitName_SYMPTOM = ICD10CMTraitName.AddMember("SYMPTOM", smithyprelude.Unit)
-
-	ICD10CMTraitName_PERTAINS_TO_FAMILY = ICD10CMTraitName.AddMember("PERTAINS_TO_FAMILY", smithyprelude.Unit)
-
-	ICD10CMTraitName_HYPOTHETICAL = ICD10CMTraitName.AddMember("HYPOTHETICAL", smithyprelude.Unit)
-
-	ICD10CMTraitName_LOW_CONFIDENCE = ICD10CMTraitName.AddMember("LOW_CONFIDENCE", smithyprelude.Unit)
-
-	ICD10CMTrait_Name = ICD10CMTrait.AddMember("Name", ICD10CMTraitName)
-
-	ICD10CMTrait_Score = ICD10CMTrait.AddMember("Score", _Float)
-
-	_ICD10CMTraitList_member = _ICD10CMTraitList.AddMember("member", ICD10CMTrait)
-
-	ICD10CMEntityType_DX_NAME = ICD10CMEntityType.AddMember("DX_NAME", smithyprelude.Unit)
-
-	ICD10CMEntityType_TIME_EXPRESSION = ICD10CMEntityType.AddMember("TIME_EXPRESSION", smithyprelude.Unit)
-
-	ICD10CMRelationshipType_OVERLAP = ICD10CMRelationshipType.AddMember("OVERLAP", smithyprelude.Unit)
-
-	ICD10CMRelationshipType_SYSTEM_ORGAN_SITE = ICD10CMRelationshipType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	ICD10CMRelationshipType_QUALITY = ICD10CMRelationshipType.AddMember("QUALITY", smithyprelude.Unit)
-
-	ICD10CMAttribute_Type = ICD10CMAttribute.AddMember("Type", ICD10CMAttributeType)
-
-	ICD10CMAttribute_Score = ICD10CMAttribute.AddMember("Score", _Float)
-
-	ICD10CMAttribute_RelationshipScore = ICD10CMAttribute.AddMember("RelationshipScore", _Float)
-
-	ICD10CMAttribute_Id = ICD10CMAttribute.AddMember("Id", _Integer)
-
-	ICD10CMAttribute_BeginOffset = ICD10CMAttribute.AddMember("BeginOffset", _Integer)
-
-	ICD10CMAttribute_EndOffset = ICD10CMAttribute.AddMember("EndOffset", _Integer)
-
-	ICD10CMAttribute_Text = ICD10CMAttribute.AddMember("Text", _String)
-
-	ICD10CMAttribute_Traits = ICD10CMAttribute.AddMember("Traits", _ICD10CMTraitList)
-
-	ICD10CMAttribute_Category = ICD10CMAttribute.AddMember("Category", ICD10CMEntityType)
-
-	ICD10CMAttribute_RelationshipType = ICD10CMAttribute.AddMember("RelationshipType", ICD10CMRelationshipType)
-
-	_ICD10CMAttributeList_member = _ICD10CMAttributeList.AddMember("member", ICD10CMAttribute)
-
-	ICD10CMConcept_Description = ICD10CMConcept.AddMember("Description", _String)
-
-	ICD10CMConcept_Code = ICD10CMConcept.AddMember("Code", _String)
-
-	ICD10CMConcept_Score = ICD10CMConcept.AddMember("Score", _Float)
-
-	_ICD10CMConceptList_member = _ICD10CMConceptList.AddMember("member", ICD10CMConcept)
-
-	ICD10CMEntityCategory_MEDICAL_CONDITION = ICD10CMEntityCategory.AddMember("MEDICAL_CONDITION", smithyprelude.Unit)
-
-	ICD10CMEntity_Id = ICD10CMEntity.AddMember("Id", _Integer)
-
-	ICD10CMEntity_Text = ICD10CMEntity.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	ICD10CMEntity_Category = ICD10CMEntity.AddMember("Category", ICD10CMEntityCategory)
-
-	ICD10CMEntity_Type = ICD10CMEntity.AddMember("Type", ICD10CMEntityType)
-
-	ICD10CMEntity_Score = ICD10CMEntity.AddMember("Score", _Float)
-
-	ICD10CMEntity_BeginOffset = ICD10CMEntity.AddMember("BeginOffset", _Integer)
-
-	ICD10CMEntity_EndOffset = ICD10CMEntity.AddMember("EndOffset", _Integer)
-
-	ICD10CMEntity_Attributes = ICD10CMEntity.AddMember("Attributes", _ICD10CMAttributeList)
-
-	ICD10CMEntity_Traits = ICD10CMEntity.AddMember("Traits", _ICD10CMTraitList)
-
-	ICD10CMEntity_ICD10CMConcepts = ICD10CMEntity.AddMember("ICD10CMConcepts", _ICD10CMConceptList)
-
-	_ICD10CMEntityList_member = _ICD10CMEntityList.AddMember("member", ICD10CMEntity)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	InvalidEncodingException_Message = InvalidEncodingException.AddMember("Message", _String)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	RxNormAttributeType_DOSAGE = RxNormAttributeType.AddMember("DOSAGE", smithyprelude.Unit)
-
-	RxNormAttributeType_DURATION = RxNormAttributeType.AddMember("DURATION", smithyprelude.Unit)
-
-	RxNormAttributeType_FORM = RxNormAttributeType.AddMember("FORM", smithyprelude.Unit)
-
-	RxNormAttributeType_FREQUENCY = RxNormAttributeType.AddMember("FREQUENCY", smithyprelude.Unit)
-
-	RxNormAttributeType_RATE = RxNormAttributeType.AddMember("RATE", smithyprelude.Unit)
-
-	RxNormAttributeType_ROUTE_OR_MODE = RxNormAttributeType.AddMember("ROUTE_OR_MODE", smithyprelude.Unit)
-
-	RxNormAttributeType_STRENGTH = RxNormAttributeType.AddMember("STRENGTH", smithyprelude.Unit)
-
-	RxNormTraitName_NEGATION = RxNormTraitName.AddMember("NEGATION", smithyprelude.Unit)
-
-	RxNormTraitName_PAST_HISTORY = RxNormTraitName.AddMember("PAST_HISTORY", smithyprelude.Unit)
-
-	RxNormTrait_Name = RxNormTrait.AddMember("Name", RxNormTraitName)
-
-	RxNormTrait_Score = RxNormTrait.AddMember("Score", _Float)
-
-	_RxNormTraitList_member = _RxNormTraitList.AddMember("member", RxNormTrait)
-
-	RxNormAttribute_Type = RxNormAttribute.AddMember("Type", RxNormAttributeType)
-
-	RxNormAttribute_Score = RxNormAttribute.AddMember("Score", _Float)
-
-	RxNormAttribute_RelationshipScore = RxNormAttribute.AddMember("RelationshipScore", _Float)
-
-	RxNormAttribute_Id = RxNormAttribute.AddMember("Id", _Integer)
-
-	RxNormAttribute_BeginOffset = RxNormAttribute.AddMember("BeginOffset", _Integer)
-
-	RxNormAttribute_EndOffset = RxNormAttribute.AddMember("EndOffset", _Integer)
-
-	RxNormAttribute_Text = RxNormAttribute.AddMember("Text", _String)
-
-	RxNormAttribute_Traits = RxNormAttribute.AddMember("Traits", _RxNormTraitList)
-
-	_RxNormAttributeList_member = _RxNormAttributeList.AddMember("member", RxNormAttribute)
-
-	RxNormConcept_Description = RxNormConcept.AddMember("Description", _String)
-
-	RxNormConcept_Code = RxNormConcept.AddMember("Code", _String)
-
-	RxNormConcept_Score = RxNormConcept.AddMember("Score", _Float)
-
-	_RxNormConceptList_member = _RxNormConceptList.AddMember("member", RxNormConcept)
-
-	RxNormEntityCategory_MEDICATION = RxNormEntityCategory.AddMember("MEDICATION", smithyprelude.Unit)
-
-	RxNormEntityType_BRAND_NAME = RxNormEntityType.AddMember("BRAND_NAME", smithyprelude.Unit)
-
-	RxNormEntityType_GENERIC_NAME = RxNormEntityType.AddMember("GENERIC_NAME", smithyprelude.Unit)
-
-	RxNormEntity_Id = RxNormEntity.AddMember("Id", _Integer)
-
-	RxNormEntity_Text = RxNormEntity.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	RxNormEntity_Category = RxNormEntity.AddMember("Category", RxNormEntityCategory)
-
-	RxNormEntity_Type = RxNormEntity.AddMember("Type", RxNormEntityType)
-
-	RxNormEntity_Score = RxNormEntity.AddMember("Score", _Float)
-
-	RxNormEntity_BeginOffset = RxNormEntity.AddMember("BeginOffset", _Integer)
-
-	RxNormEntity_EndOffset = RxNormEntity.AddMember("EndOffset", _Integer)
-
-	RxNormEntity_Attributes = RxNormEntity.AddMember("Attributes", _RxNormAttributeList)
-
-	RxNormEntity_Traits = RxNormEntity.AddMember("Traits", _RxNormTraitList)
-
-	RxNormEntity_RxNormConcepts = RxNormEntity.AddMember("RxNormConcepts", _RxNormConceptList)
-
-	_RxNormEntityList_member = _RxNormEntityList.AddMember("member", RxNormEntity)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _String)
-
-	SNOMEDCTEntityCategory_MEDICAL_CONDITION = SNOMEDCTEntityCategory.AddMember("MEDICAL_CONDITION", smithyprelude.Unit)
-
-	SNOMEDCTEntityCategory_ANATOMY = SNOMEDCTEntityCategory.AddMember("ANATOMY", smithyprelude.Unit)
-
-	SNOMEDCTEntityCategory_TEST_TREATMENT_PROCEDURE = SNOMEDCTEntityCategory.AddMember("TEST_TREATMENT_PROCEDURE", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_ACUITY = SNOMEDCTAttributeType.AddMember("ACUITY", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_QUALITY = SNOMEDCTAttributeType.AddMember("QUALITY", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_DIRECTION = SNOMEDCTAttributeType.AddMember("DIRECTION", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_SYSTEM_ORGAN_SITE = SNOMEDCTAttributeType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_TEST_VALUE = SNOMEDCTAttributeType.AddMember("TEST_VALUE", smithyprelude.Unit)
-
-	SNOMEDCTAttributeType_TEST_UNIT = SNOMEDCTAttributeType.AddMember("TEST_UNIT", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_ACUITY = SNOMEDCTRelationshipType.AddMember("ACUITY", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_QUALITY = SNOMEDCTRelationshipType.AddMember("QUALITY", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_TEST_VALUE = SNOMEDCTRelationshipType.AddMember("TEST_VALUE", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_TEST_UNITS = SNOMEDCTRelationshipType.AddMember("TEST_UNITS", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_DIRECTION = SNOMEDCTRelationshipType.AddMember("DIRECTION", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_SYSTEM_ORGAN_SITE = SNOMEDCTRelationshipType.AddMember("SYSTEM_ORGAN_SITE", smithyprelude.Unit)
-
-	SNOMEDCTRelationshipType_TEST_UNIT = SNOMEDCTRelationshipType.AddMember("TEST_UNIT", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_NEGATION = SNOMEDCTTraitName.AddMember("NEGATION", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_DIAGNOSIS = SNOMEDCTTraitName.AddMember("DIAGNOSIS", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_SIGN = SNOMEDCTTraitName.AddMember("SIGN", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_SYMPTOM = SNOMEDCTTraitName.AddMember("SYMPTOM", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_PERTAINS_TO_FAMILY = SNOMEDCTTraitName.AddMember("PERTAINS_TO_FAMILY", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_HYPOTHETICAL = SNOMEDCTTraitName.AddMember("HYPOTHETICAL", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_LOW_CONFIDENCE = SNOMEDCTTraitName.AddMember("LOW_CONFIDENCE", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_PAST_HISTORY = SNOMEDCTTraitName.AddMember("PAST_HISTORY", smithyprelude.Unit)
-
-	SNOMEDCTTraitName_FUTURE = SNOMEDCTTraitName.AddMember("FUTURE", smithyprelude.Unit)
-
-	SNOMEDCTTrait_Name = SNOMEDCTTrait.AddMember("Name", SNOMEDCTTraitName)
-
-	SNOMEDCTTrait_Score = SNOMEDCTTrait.AddMember("Score", _Float)
-
-	_SNOMEDCTTraitList_member = _SNOMEDCTTraitList.AddMember("member", SNOMEDCTTrait)
-
-	SNOMEDCTConcept_Description = SNOMEDCTConcept.AddMember("Description", _String)
-
-	SNOMEDCTConcept_Code = SNOMEDCTConcept.AddMember("Code", _String)
-
-	SNOMEDCTConcept_Score = SNOMEDCTConcept.AddMember("Score", _Float)
-
-	_SNOMEDCTConceptList_member = _SNOMEDCTConceptList.AddMember("member", SNOMEDCTConcept)
-
-	SNOMEDCTAttribute_Category = SNOMEDCTAttribute.AddMember("Category", SNOMEDCTEntityCategory)
-
-	SNOMEDCTAttribute_Type = SNOMEDCTAttribute.AddMember("Type", SNOMEDCTAttributeType)
-
-	SNOMEDCTAttribute_Score = SNOMEDCTAttribute.AddMember("Score", _Float)
-
-	SNOMEDCTAttribute_RelationshipScore = SNOMEDCTAttribute.AddMember("RelationshipScore", _Float)
-
-	SNOMEDCTAttribute_RelationshipType = SNOMEDCTAttribute.AddMember("RelationshipType", SNOMEDCTRelationshipType)
-
-	SNOMEDCTAttribute_Id = SNOMEDCTAttribute.AddMember("Id", _Integer)
-
-	SNOMEDCTAttribute_BeginOffset = SNOMEDCTAttribute.AddMember("BeginOffset", _Integer)
-
-	SNOMEDCTAttribute_EndOffset = SNOMEDCTAttribute.AddMember("EndOffset", _Integer)
-
-	SNOMEDCTAttribute_Text = SNOMEDCTAttribute.AddMember("Text", _String)
-
-	SNOMEDCTAttribute_Traits = SNOMEDCTAttribute.AddMember("Traits", _SNOMEDCTTraitList)
-
-	SNOMEDCTAttribute_SNOMEDCTConcepts = SNOMEDCTAttribute.AddMember("SNOMEDCTConcepts", _SNOMEDCTConceptList)
-
-	_SNOMEDCTAttributeList_member = _SNOMEDCTAttributeList.AddMember("member", SNOMEDCTAttribute)
-
-	SNOMEDCTDetails_Edition = SNOMEDCTDetails.AddMember("Edition", _String)
-
-	SNOMEDCTDetails_Language = SNOMEDCTDetails.AddMember("Language", _String)
-
-	SNOMEDCTDetails_VersionDate = SNOMEDCTDetails.AddMember("VersionDate", _String)
-
-	SNOMEDCTEntityType_DX_NAME = SNOMEDCTEntityType.AddMember("DX_NAME", smithyprelude.Unit)
-
-	SNOMEDCTEntityType_TEST_NAME = SNOMEDCTEntityType.AddMember("TEST_NAME", smithyprelude.Unit)
-
-	SNOMEDCTEntityType_PROCEDURE_NAME = SNOMEDCTEntityType.AddMember("PROCEDURE_NAME", smithyprelude.Unit)
-
-	SNOMEDCTEntityType_TREATMENT_NAME = SNOMEDCTEntityType.AddMember("TREATMENT_NAME", smithyprelude.Unit)
-
-	SNOMEDCTEntity_Id = SNOMEDCTEntity.AddMember("Id", _Integer)
-
-	SNOMEDCTEntity_Text = SNOMEDCTEntity.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	SNOMEDCTEntity_Category = SNOMEDCTEntity.AddMember("Category", SNOMEDCTEntityCategory)
-
-	SNOMEDCTEntity_Type = SNOMEDCTEntity.AddMember("Type", SNOMEDCTEntityType)
-
-	SNOMEDCTEntity_Score = SNOMEDCTEntity.AddMember("Score", _Float)
-
-	SNOMEDCTEntity_BeginOffset = SNOMEDCTEntity.AddMember("BeginOffset", _Integer)
-
-	SNOMEDCTEntity_EndOffset = SNOMEDCTEntity.AddMember("EndOffset", _Integer)
-
-	SNOMEDCTEntity_Attributes = SNOMEDCTEntity.AddMember("Attributes", _SNOMEDCTAttributeList)
-
-	SNOMEDCTEntity_Traits = SNOMEDCTEntity.AddMember("Traits", _SNOMEDCTTraitList)
-
-	SNOMEDCTEntity_SNOMEDCTConcepts = SNOMEDCTEntity.AddMember("SNOMEDCTConcepts", _SNOMEDCTConceptList)
-
-	_SNOMEDCTEntityList_member = _SNOMEDCTEntityList.AddMember("member", SNOMEDCTEntity)
-
-	TextSizeLimitExceededException_Message = TextSizeLimitExceededException.AddMember("Message", _String)
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", _String)
-
-	UnmappedAttribute_Type = UnmappedAttribute.AddMember("Type", EntityType)
-
-	UnmappedAttribute_Attribute = UnmappedAttribute.AddMember("Attribute", Attribute)
-
-	_UnmappedAttributeList_member = _UnmappedAttributeList.AddMember("member", UnmappedAttribute)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _String)
-
-	DescribeEntitiesDetectionV2JobRequest_JobId = DescribeEntitiesDetectionV2JobRequest.AddMember("JobId", _JobId)
-
-	DescribeEntitiesDetectionV2JobResponse_ComprehendMedicalAsyncJobProperties = DescribeEntitiesDetectionV2JobResponse.AddMember("ComprehendMedicalAsyncJobProperties", ComprehendMedicalAsyncJobProperties)
-
-	DescribeICD10CMInferenceJobRequest_JobId = DescribeICD10CMInferenceJobRequest.AddMember("JobId", _JobId)
-
-	DescribeICD10CMInferenceJobResponse_ComprehendMedicalAsyncJobProperties = DescribeICD10CMInferenceJobResponse.AddMember("ComprehendMedicalAsyncJobProperties", ComprehendMedicalAsyncJobProperties)
-
-	DescribePHIDetectionJobRequest_JobId = DescribePHIDetectionJobRequest.AddMember("JobId", _JobId)
-
-	DescribePHIDetectionJobResponse_ComprehendMedicalAsyncJobProperties = DescribePHIDetectionJobResponse.AddMember("ComprehendMedicalAsyncJobProperties", ComprehendMedicalAsyncJobProperties)
-
-	DescribeRxNormInferenceJobRequest_JobId = DescribeRxNormInferenceJobRequest.AddMember("JobId", _JobId)
-
-	DescribeRxNormInferenceJobResponse_ComprehendMedicalAsyncJobProperties = DescribeRxNormInferenceJobResponse.AddMember("ComprehendMedicalAsyncJobProperties", ComprehendMedicalAsyncJobProperties)
-
-	DescribeSNOMEDCTInferenceJobRequest_JobId = DescribeSNOMEDCTInferenceJobRequest.AddMember("JobId", _JobId)
-
-	DescribeSNOMEDCTInferenceJobResponse_ComprehendMedicalAsyncJobProperties = DescribeSNOMEDCTInferenceJobResponse.AddMember("ComprehendMedicalAsyncJobProperties", ComprehendMedicalAsyncJobProperties)
-
-	DetectEntitiesRequest_Text = DetectEntitiesRequest.AddMember("Text", _BoundedLengthString)
-
-	DetectEntitiesResponse_Entities = DetectEntitiesResponse.AddMember("Entities", _EntityList)
-
-	DetectEntitiesResponse_UnmappedAttributes = DetectEntitiesResponse.AddMember("UnmappedAttributes", _UnmappedAttributeList)
-
-	DetectEntitiesResponse_PaginationToken = DetectEntitiesResponse.AddMember("PaginationToken", _String)
-
-	DetectEntitiesResponse_ModelVersion = DetectEntitiesResponse.AddMember("ModelVersion", _String)
-
-	DetectEntitiesV2Request_Text = DetectEntitiesV2Request.AddMember("Text", _BoundedLengthString)
-
-	DetectEntitiesV2Response_Entities = DetectEntitiesV2Response.AddMember("Entities", _EntityList)
-
-	DetectEntitiesV2Response_UnmappedAttributes = DetectEntitiesV2Response.AddMember("UnmappedAttributes", _UnmappedAttributeList)
-
-	DetectEntitiesV2Response_PaginationToken = DetectEntitiesV2Response.AddMember("PaginationToken", _String)
-
-	DetectEntitiesV2Response_ModelVersion = DetectEntitiesV2Response.AddMember("ModelVersion", _String)
-
-	DetectPHIRequest_Text = DetectPHIRequest.AddMember("Text", _BoundedLengthString)
-
-	DetectPHIResponse_Entities = DetectPHIResponse.AddMember("Entities", _EntityList)
-
-	DetectPHIResponse_PaginationToken = DetectPHIResponse.AddMember("PaginationToken", _String)
-
-	DetectPHIResponse_ModelVersion = DetectPHIResponse.AddMember("ModelVersion", _String)
-
-	InferICD10CMRequest_Text = InferICD10CMRequest.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	InferICD10CMResponse_Entities = InferICD10CMResponse.AddMember("Entities", _ICD10CMEntityList)
-
-	InferICD10CMResponse_PaginationToken = InferICD10CMResponse.AddMember("PaginationToken", _String)
-
-	InferICD10CMResponse_ModelVersion = InferICD10CMResponse.AddMember("ModelVersion", _String)
-
-	InferRxNormRequest_Text = InferRxNormRequest.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	InferRxNormResponse_Entities = InferRxNormResponse.AddMember("Entities", _RxNormEntityList)
-
-	InferRxNormResponse_PaginationToken = InferRxNormResponse.AddMember("PaginationToken", _String)
-
-	InferRxNormResponse_ModelVersion = InferRxNormResponse.AddMember("ModelVersion", _String)
-
-	InferSNOMEDCTRequest_Text = InferSNOMEDCTRequest.AddMember("Text", _OntologyLinkingBoundedLengthString)
-
-	InferSNOMEDCTResponse_Entities = InferSNOMEDCTResponse.AddMember("Entities", _SNOMEDCTEntityList)
-
-	InferSNOMEDCTResponse_PaginationToken = InferSNOMEDCTResponse.AddMember("PaginationToken", _String)
-
-	InferSNOMEDCTResponse_ModelVersion = InferSNOMEDCTResponse.AddMember("ModelVersion", _String)
-
-	InferSNOMEDCTResponse_SNOMEDCTDetails = InferSNOMEDCTResponse.AddMember("SNOMEDCTDetails", SNOMEDCTDetails)
-
-	InferSNOMEDCTResponse_Characters = InferSNOMEDCTResponse.AddMember("Characters", Characters)
-
-	ListEntitiesDetectionV2JobsRequest_Filter = ListEntitiesDetectionV2JobsRequest.AddMember("Filter", ComprehendMedicalAsyncJobFilter)
-
-	ListEntitiesDetectionV2JobsRequest_NextToken = ListEntitiesDetectionV2JobsRequest.AddMember("NextToken", _String)
-
-	ListEntitiesDetectionV2JobsRequest_MaxResults = ListEntitiesDetectionV2JobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListEntitiesDetectionV2JobsResponse_ComprehendMedicalAsyncJobPropertiesList = ListEntitiesDetectionV2JobsResponse.AddMember("ComprehendMedicalAsyncJobPropertiesList", _ComprehendMedicalAsyncJobPropertiesList)
-
-	ListEntitiesDetectionV2JobsResponse_NextToken = ListEntitiesDetectionV2JobsResponse.AddMember("NextToken", _String)
-
-	ListICD10CMInferenceJobsRequest_Filter = ListICD10CMInferenceJobsRequest.AddMember("Filter", ComprehendMedicalAsyncJobFilter)
-
-	ListICD10CMInferenceJobsRequest_NextToken = ListICD10CMInferenceJobsRequest.AddMember("NextToken", _String)
-
-	ListICD10CMInferenceJobsRequest_MaxResults = ListICD10CMInferenceJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListICD10CMInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = ListICD10CMInferenceJobsResponse.AddMember("ComprehendMedicalAsyncJobPropertiesList", _ComprehendMedicalAsyncJobPropertiesList)
-
-	ListICD10CMInferenceJobsResponse_NextToken = ListICD10CMInferenceJobsResponse.AddMember("NextToken", _String)
-
-	ListPHIDetectionJobsRequest_Filter = ListPHIDetectionJobsRequest.AddMember("Filter", ComprehendMedicalAsyncJobFilter)
-
-	ListPHIDetectionJobsRequest_NextToken = ListPHIDetectionJobsRequest.AddMember("NextToken", _String)
-
-	ListPHIDetectionJobsRequest_MaxResults = ListPHIDetectionJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListPHIDetectionJobsResponse_ComprehendMedicalAsyncJobPropertiesList = ListPHIDetectionJobsResponse.AddMember("ComprehendMedicalAsyncJobPropertiesList", _ComprehendMedicalAsyncJobPropertiesList)
-
-	ListPHIDetectionJobsResponse_NextToken = ListPHIDetectionJobsResponse.AddMember("NextToken", _String)
-
-	ListRxNormInferenceJobsRequest_Filter = ListRxNormInferenceJobsRequest.AddMember("Filter", ComprehendMedicalAsyncJobFilter)
-
-	ListRxNormInferenceJobsRequest_NextToken = ListRxNormInferenceJobsRequest.AddMember("NextToken", _String)
-
-	ListRxNormInferenceJobsRequest_MaxResults = ListRxNormInferenceJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListRxNormInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = ListRxNormInferenceJobsResponse.AddMember("ComprehendMedicalAsyncJobPropertiesList", _ComprehendMedicalAsyncJobPropertiesList)
-
-	ListRxNormInferenceJobsResponse_NextToken = ListRxNormInferenceJobsResponse.AddMember("NextToken", _String)
-
-	ListSNOMEDCTInferenceJobsRequest_Filter = ListSNOMEDCTInferenceJobsRequest.AddMember("Filter", ComprehendMedicalAsyncJobFilter)
-
-	ListSNOMEDCTInferenceJobsRequest_NextToken = ListSNOMEDCTInferenceJobsRequest.AddMember("NextToken", _String)
-
-	ListSNOMEDCTInferenceJobsRequest_MaxResults = ListSNOMEDCTInferenceJobsRequest.AddMember("MaxResults", _MaxResultsInteger)
-
-	ListSNOMEDCTInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = ListSNOMEDCTInferenceJobsResponse.AddMember("ComprehendMedicalAsyncJobPropertiesList", _ComprehendMedicalAsyncJobPropertiesList)
-
-	ListSNOMEDCTInferenceJobsResponse_NextToken = ListSNOMEDCTInferenceJobsResponse.AddMember("NextToken", _String)
-
-	StartEntitiesDetectionV2JobRequest_InputDataConfig = StartEntitiesDetectionV2JobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartEntitiesDetectionV2JobRequest_OutputDataConfig = StartEntitiesDetectionV2JobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartEntitiesDetectionV2JobRequest_DataAccessRoleArn = StartEntitiesDetectionV2JobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartEntitiesDetectionV2JobRequest_JobName = StartEntitiesDetectionV2JobRequest.AddMember("JobName", _JobName)
-
-	StartEntitiesDetectionV2JobRequest_ClientRequestToken = StartEntitiesDetectionV2JobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartEntitiesDetectionV2JobRequest_KMSKey = StartEntitiesDetectionV2JobRequest.AddMember("KMSKey", _KMSKey)
-
-	StartEntitiesDetectionV2JobRequest_LanguageCode = StartEntitiesDetectionV2JobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartEntitiesDetectionV2JobResponse_JobId = StartEntitiesDetectionV2JobResponse.AddMember("JobId", _JobId)
-
-	StartICD10CMInferenceJobRequest_InputDataConfig = StartICD10CMInferenceJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartICD10CMInferenceJobRequest_OutputDataConfig = StartICD10CMInferenceJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartICD10CMInferenceJobRequest_DataAccessRoleArn = StartICD10CMInferenceJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartICD10CMInferenceJobRequest_JobName = StartICD10CMInferenceJobRequest.AddMember("JobName", _JobName)
-
-	StartICD10CMInferenceJobRequest_ClientRequestToken = StartICD10CMInferenceJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartICD10CMInferenceJobRequest_KMSKey = StartICD10CMInferenceJobRequest.AddMember("KMSKey", _KMSKey)
-
-	StartICD10CMInferenceJobRequest_LanguageCode = StartICD10CMInferenceJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartICD10CMInferenceJobResponse_JobId = StartICD10CMInferenceJobResponse.AddMember("JobId", _JobId)
-
-	StartPHIDetectionJobRequest_InputDataConfig = StartPHIDetectionJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartPHIDetectionJobRequest_OutputDataConfig = StartPHIDetectionJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartPHIDetectionJobRequest_DataAccessRoleArn = StartPHIDetectionJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartPHIDetectionJobRequest_JobName = StartPHIDetectionJobRequest.AddMember("JobName", _JobName)
-
-	StartPHIDetectionJobRequest_ClientRequestToken = StartPHIDetectionJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartPHIDetectionJobRequest_KMSKey = StartPHIDetectionJobRequest.AddMember("KMSKey", _KMSKey)
-
-	StartPHIDetectionJobRequest_LanguageCode = StartPHIDetectionJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartPHIDetectionJobResponse_JobId = StartPHIDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StartRxNormInferenceJobRequest_InputDataConfig = StartRxNormInferenceJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartRxNormInferenceJobRequest_OutputDataConfig = StartRxNormInferenceJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartRxNormInferenceJobRequest_DataAccessRoleArn = StartRxNormInferenceJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartRxNormInferenceJobRequest_JobName = StartRxNormInferenceJobRequest.AddMember("JobName", _JobName)
-
-	StartRxNormInferenceJobRequest_ClientRequestToken = StartRxNormInferenceJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartRxNormInferenceJobRequest_KMSKey = StartRxNormInferenceJobRequest.AddMember("KMSKey", _KMSKey)
-
-	StartRxNormInferenceJobRequest_LanguageCode = StartRxNormInferenceJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartRxNormInferenceJobResponse_JobId = StartRxNormInferenceJobResponse.AddMember("JobId", _JobId)
-
-	StartSNOMEDCTInferenceJobRequest_InputDataConfig = StartSNOMEDCTInferenceJobRequest.AddMember("InputDataConfig", InputDataConfig)
-
-	StartSNOMEDCTInferenceJobRequest_OutputDataConfig = StartSNOMEDCTInferenceJobRequest.AddMember("OutputDataConfig", OutputDataConfig)
-
-	StartSNOMEDCTInferenceJobRequest_DataAccessRoleArn = StartSNOMEDCTInferenceJobRequest.AddMember("DataAccessRoleArn", _IamRoleArn)
-
-	StartSNOMEDCTInferenceJobRequest_JobName = StartSNOMEDCTInferenceJobRequest.AddMember("JobName", _JobName)
-
-	StartSNOMEDCTInferenceJobRequest_ClientRequestToken = StartSNOMEDCTInferenceJobRequest.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	StartSNOMEDCTInferenceJobRequest_KMSKey = StartSNOMEDCTInferenceJobRequest.AddMember("KMSKey", _KMSKey)
-
-	StartSNOMEDCTInferenceJobRequest_LanguageCode = StartSNOMEDCTInferenceJobRequest.AddMember("LanguageCode", LanguageCode)
-
-	StartSNOMEDCTInferenceJobResponse_JobId = StartSNOMEDCTInferenceJobResponse.AddMember("JobId", _JobId)
-
-	StopEntitiesDetectionV2JobRequest_JobId = StopEntitiesDetectionV2JobRequest.AddMember("JobId", _JobId)
-
-	StopEntitiesDetectionV2JobResponse_JobId = StopEntitiesDetectionV2JobResponse.AddMember("JobId", _JobId)
-
-	StopICD10CMInferenceJobRequest_JobId = StopICD10CMInferenceJobRequest.AddMember("JobId", _JobId)
-
-	StopICD10CMInferenceJobResponse_JobId = StopICD10CMInferenceJobResponse.AddMember("JobId", _JobId)
-
-	StopPHIDetectionJobRequest_JobId = StopPHIDetectionJobRequest.AddMember("JobId", _JobId)
-
-	StopPHIDetectionJobResponse_JobId = StopPHIDetectionJobResponse.AddMember("JobId", _JobId)
-
-	StopRxNormInferenceJobRequest_JobId = StopRxNormInferenceJobRequest.AddMember("JobId", _JobId)
-
-	StopRxNormInferenceJobResponse_JobId = StopRxNormInferenceJobResponse.AddMember("JobId", _JobId)
-
-	StopSNOMEDCTInferenceJobRequest_JobId = StopSNOMEDCTInferenceJobRequest.AddMember("JobId", _JobId)
-
-	StopSNOMEDCTInferenceJobResponse_JobId = StopSNOMEDCTInferenceJobResponse.AddMember("JobId", _JobId)
-
+const ns = "com.amazonaws.comprehendmedical"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efoCX,
+	eHlE4,
+	eXh04,
+	eJ9kz,
+	exO3P,
+	eTKdM,
+	esG5w,
+	eqaRj,
+	e5cDe,
+	eFxhx,
+	eDnkA,
+	e83Wc,
+	eE3YP,
+	euE3a,
+	eaYMX,
+	eWMGa,
+	eWwNB,
+	eo7E0,
+	eSK5l,
+	eSYDQ,
+	eYfJe,
+	elUg3,
+	e0psp,
+	eiPki,
+	eCzue,
+	e0tZG,
+	esdED,
+	enFxj,
+	e1mJU, epLvb, esVOM, eaY8W, ecPyo, eposu, eisra, eRhNe, end7J, eS3SA, e0Zup,
+	ecYzc, eHmbJ,
+	eTDC4, eLPQ8, ebIiC, ekyGD, ekWCY, e2PVD, eNZoN, erVPe, eCsa9, eNdyJ,
+	edj65,
+	eMAMO, eBVn7,
+	eogNV,
+	ele9q, eIja5, e2oDh, e6XaL, eiFgj,
+	euOtF, ezIET, eIsKw, e4Zu2, ePxWE, eTJKn, eE2C9, euNTH, eWyQj, e1rnM, e6tXz, eqNdH, eRNol, e8Joc, egZEL,
+	eRR72, eDJW9,
+	eanCn, eoPrL, e1RSR, eXppG, eu1DZ, eqIxh, eA1vH, emtoz, eYEBc, eO3Oy,
+	eaSC6, eSsdZ,
+	elBuU, ehViP, eKVTG, ecx8T, eIk3m, esJWU, etIB5, e7H5h, ecKal, eQapM, egAHy, eJWJe, eAPL5, eSvFn, eR8b0, eoXZ7, e0eOk, evLfg, eOJV0, e8x3m, eEb8I, eI0nH, eevzC, ePykE, eZGZN, eKolg, eNkYv, eoBLc, eCQIC, eLGvt, e4kWz, evv8u, em0Rp, eJtBT, eBP12, ex65n, eeVbc, e9t6t, ecRC5, e88Lt, e1to1, eBTWq, e0wGc, em8EM, enNFq, ewIg5,
+	eKOhj, euk52, e0cF5, eREw2, eC8N7, euS8M, eVFTX, e83xA,
+	eCA4B,
+	eXW48,
+	eLNj9, eFMyk, eaBXd, eXnC8, ef7O1, eUnFW, esyog, eEk0G, eJb3k, eIwg1, ejkv3,
+	eGw9k, evNh4,
+	eXSrC, epVcz, eLqT3, erJLM, eeUxm, ellJe, eZvWh, eX8yS,
+	eldXS, eva8f, esU9D, edE7w,
+	ex6pp, ekhlI,
+	enYZl, eH1bQ, eeJbw, eLDgg, eOfYP, e0FlL, eaTvg, ea7QY, eRFyT, ekQpk, e6o71,
+	exDlp, eKT8o,
+	ekT78, e68cc,
+	ewboi, eSjng, e2mrg,
+	e8tEX, erKxI, eZ2ln, enmPw,
+	eglRw, eYMoK, eBKo5,
+	eCA5K, eIsZv,
+	e21uY, ekdb8, egcua, eGEJv, eNIAu, e0UOf, esIwZ, e3s5h,
+	eb6mr, ejO5V, ef7Jq,
+	eaffA,
+	ew1MU, evx6u,
+	enlyU, ePnKO,
+	eZR0K, eiqIo,
+	e00Ac,
+	ez9PM,
+	euDlJ, euHLS, ezV1b, ex2aP, eTjq1, eVHJ7, eW4Ga, eb8qm,
+	esis7,
+	eKspc, eFegL,
+	eURKc,
+	edmBR,
+	eo6Di,
+	eNsD9,
+	esBLF, eeoos, eVbGX,
+	ecKJ4, e96OQ, e4eK4, eo4vQ, euf6r, eovj8, eTfKS, eGUNY, ezx3A, e6mDX, erifV, ervKZ, eOSlo, eiWZh, emua1, eo44w, ej0Ir, eMmfY, e8i8e, eXo4V, eCeqP, e4S6S, eXkb5,
+	evunP, eYgrR,
+	eeaJR, eTdye, eQPcO, e58Bx, ey4LP, e0HYn, eeYkc, exVkV, eFs6o,
+	edSxy, eUSyv,
+	evIMX, elBuf, e3XNH, eTGDL, eixNQ, ecS89, ezWlD, et7Ab,
+	eSSaJ, e8Zd8, eDbq3, eUSVz,
+	epbBR, ebDtn,
+	e6ryP, eAnPk, eE0Z4, exg4V, euH52, eM7dL, ewe7d, e3RkZ, ea2Je, eGAYO, eO7Ul,
+	esD7F, eaAkg,
+	ebSb2, ePIJR,
+	eL5W7, eKMhz, eRzHT,
+	e07LF, eN0KC, ehrnG,
+	eu2z7, efNXP,
+	eIUFy, eN1nZ, evu4W,
+	eQbiU,
+	ey6pM,
+	eywKk, edz7I,
+	e7bFe, eiGdL, exg3Z, ezSyM, epn2a, eqAUU, e5K6B, eyQ4r, etfXx, e4vQt, egS05, egcSi,
+	eTdEu, e3kTt,
+	eekqO, eQNdP, eNoVq, eZSxc, eMCfK, eGhbM, eN7y0,
+	efp3n, ezw6y, e1RQ0, eWoQE,
+	e6e6I, eO3wU,
+	ewJ2H, eaYEp, eG7n6, eFliS,
+	e7zu2, eLYYC, eX65y, eZAcQ, eB2hH, ekn55, eoTk7, ett3v, eCwBu, eQDLf, emAFs,
+	ePFHF, e1y47, e4b8o, e8txu,
+	ebDNR, e8pzh,
+	eDNLi, e1q9c, eO6vE, eowOA, eTRje,
+	eegqj, eCvqN, eyMdu, eEQi6, e3nTE, e6Ve4, eQ583, egmmT,
+	e5yWa, eMJHt, eLiqE,
+	ewc2l, e7v50,
+	elyyR, e9xxR, ec3Q5, em8BU, ew9eP, e50J0, esvDt, e0FSf, ekIYr, eyJ18,
+	eLdlk,
+	eikxL, ekM8I,
+	enIVj,
+	erBxz, euCcj,
+	e4E9S, eJ416, eaZ1E,
+	eXo71, ewxqT,
+	e7oRr, eXQHY, e0zWa,
+	egnln, eWHdn,
+	eOfYK, ed9Ix,
+	eijTz, eibnC,
+	erjrr, e8itN,
+	ebBCl, eA06s,
+	eVQXI, e8ail,
+	e88fj, ejleY,
+	egzM5, eNkPm,
+	ennoa, eFiGW,
+	ekhFE, eGQtW,
+	el1FV, e6S55,
+	e2Fiu, e6e6T,
+	ezBde, ee2kk,
+	ezsHY, eEITS, eM2mI, edsJ6, egqZe,
+	ehQto, eiPVl,
+	ebnjI, eHLC4, e0deC, ewjCy, e2eNn,
+	eQOq9, euJD9,
+	eqbEA, eTW3M, evAD9, eOknz,
+	eOaxs, eyGYo,
+	eNHmw, eDoIo, eIPeo, eZu1p,
+	erbQg, egrlP,
+	evW4d, e25Je, edVVd, eJTtp,
+	eZoT1, e4HNC,
+	eJlz1, ehmfG, epVM4, e85VK, edWr8, eq8Rf,
+	epnwV, emJ1C, eJXIt, erPDH,
+	ebvfN, elogH, e00Ou,
+	egwe5, ejbIn, eiwBo, eKyD8,
+	e8Wvh, eSOh3, eoiBy,
+	e3hpq, esG2X, evpvb, eq556,
+	eerH1, eoMLv, eJgYj,
+	esrGq, eGwmG, eUdTY, eAh1R,
+	ezsUm, eNGjN, ekHnZ,
+	eT217, eqXIR, e9O6t, eyPYl,
+	e3nb3, et3q9, eMdnH,
+	ehrDA, eJM3J, es9FI, eUtRa, eGwyo, enEgX, eCTXD, eE7of,
+	etLBU, ecwiM,
+	eMRSy, ehYCl, eVJUa, ekQS0, eaSLG, ewnQ8, eRIiP, eqdR5,
+	eghxc, eAQvw,
+	eUOM5, epBOl, eDExn, exDGl, e7Z26, eF7MD, ealXV, ePPAs,
+	eEWoy, eGroV,
+	ejF1W, e3yjN, eU47L, eoJTX, eOmQB, eFcpj, eCd84, exohE,
+	eTHuJ, ez9am,
+	equiL, ek537, edB0D, edfn0, eJ8iz, eccu2, e6Csg, enwrz,
+	eAXpr, eD0ED,
+	elHHn, e8w5l,
+	eBYTh, epaTJ,
+	e8jRk, eQsCC,
+	eZb8B, ek2PX,
+	eDEMb, eCedK,
+	eD08I, esS2F,
+	eSZtD, e88el,
+	eSgJn, epCrp,
+	evmCM, e23OW,
+	eqmMf, ejBow smithy.SchemaExtensions
+
+var ifoCX = n("DescribeEntitiesDetectionV2Job")
+var iHlE4 = n("DescribeICD10CMInferenceJob")
+var iXh04 = n("DescribePHIDetectionJob")
+var iJ9kz = n("DescribeRxNormInferenceJob")
+var ixO3P = n("DescribeSNOMEDCTInferenceJob")
+var iTKdM = n("DetectEntities")
+var isG5w = n("DetectEntitiesV2")
+var iqaRj = n("DetectPHI")
+var i5cDe = n("InferICD10CM")
+var iFxhx = n("InferRxNorm")
+var iDnkA = n("InferSNOMEDCT")
+var i83Wc = n("ListEntitiesDetectionV2Jobs")
+var iE3YP = n("ListICD10CMInferenceJobs")
+var iuE3a = n("ListPHIDetectionJobs")
+var iaYMX = n("ListRxNormInferenceJobs")
+var iWMGa = n("ListSNOMEDCTInferenceJobs")
+var iWwNB = n("StartEntitiesDetectionV2Job")
+var io7E0 = n("StartICD10CMInferenceJob")
+var iSK5l = n("StartPHIDetectionJob")
+var iSYDQ = n("StartRxNormInferenceJob")
+var iYfJe = n("StartSNOMEDCTInferenceJob")
+var ilUg3 = n("StopEntitiesDetectionV2Job")
+var i0psp = n("StopICD10CMInferenceJob")
+var iiPki = n("StopPHIDetectionJob")
+var iCzue = n("StopRxNormInferenceJob")
+var i0tZG = n("StopSNOMEDCTInferenceJob")
+var isdED = n("ComprehendMedical_20181030")
+var inFxj = n("AnyLengthString")
+var i1mJU = n("Attribute")
+var icYzc = n("AttributeList")
+var iTDC4 = n("AttributeName")
+var idj65 = n("BoundedLengthString")
+var iMAMO = n("Characters")
+var iogNV = n("ClientRequestTokenString")
+var ile9q = n("ComprehendMedicalAsyncJobFilter")
+var iuOtF = n("ComprehendMedicalAsyncJobProperties")
+var iRR72 = n("ComprehendMedicalAsyncJobPropertiesList")
+var ianCn = n("Entity")
+var iaSC6 = n("EntityList")
+var ilBuU = n("EntitySubType")
+var iKOhj = n("EntityType")
+var iCA4B = n("Float")
+var iXW48 = n("IamRoleArn")
+var iLNj9 = n("ICD10CMAttribute")
+var iGw9k = n("ICD10CMAttributeList")
+var iXSrC = n("ICD10CMAttributeType")
+var ildXS = n("ICD10CMConcept")
+var ix6pp = n("ICD10CMConceptList")
+var inYZl = n("ICD10CMEntity")
+var ixDlp = n("ICD10CMEntityCategory")
+var ikT78 = n("ICD10CMEntityList")
+var iwboi = n("ICD10CMEntityType")
+var i8tEX = n("ICD10CMRelationshipType")
+var iglRw = n("ICD10CMTrait")
+var iCA5K = n("ICD10CMTraitList")
+var i21uY = n("ICD10CMTraitName")
+var ib6mr = n("InputDataConfig")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var inlyU = n("InvalidEncodingException")
+var iZR0K = n("InvalidRequestException")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var iuDlJ = n("JobStatus")
+var isis7 = n("KMSKey")
+var iKspc = n("LanguageCode")
+var iURKc = n("ManifestFilePath")
+var idmBR = n("MaxResultsInteger")
+var io6Di = n("ModelVersion")
+var iNsD9 = n("OntologyLinkingBoundedLengthString")
+var isBLF = n("OutputDataConfig")
+var icKJ4 = n("RelationshipType")
+var ivunP = n("ResourceNotFoundException")
+var ieaJR = n("RxNormAttribute")
+var idSxy = n("RxNormAttributeList")
+var ivIMX = n("RxNormAttributeType")
+var iSSaJ = n("RxNormConcept")
+var ipbBR = n("RxNormConceptList")
+var i6ryP = n("RxNormEntity")
+var isD7F = n("RxNormEntityCategory")
+var ibSb2 = n("RxNormEntityList")
+var iL5W7 = n("RxNormEntityType")
+var i07LF = n("RxNormTrait")
+var iu2z7 = n("RxNormTraitList")
+var iIUFy = n("RxNormTraitName")
+var iQbiU = n("S3Bucket")
+var iy6pM = n("S3Key")
+var iywKk = n("ServiceUnavailableException")
+var i7bFe = n("SNOMEDCTAttribute")
+var iTdEu = n("SNOMEDCTAttributeList")
+var iekqO = n("SNOMEDCTAttributeType")
+var ifp3n = n("SNOMEDCTConcept")
+var i6e6I = n("SNOMEDCTConceptList")
+var iwJ2H = n("SNOMEDCTDetails")
+var i7zu2 = n("SNOMEDCTEntity")
+var iPFHF = n("SNOMEDCTEntityCategory")
+var ibDNR = n("SNOMEDCTEntityList")
+var iDNLi = n("SNOMEDCTEntityType")
+var iegqj = n("SNOMEDCTRelationshipType")
+var i5yWa = n("SNOMEDCTTrait")
+var iwc2l = n("SNOMEDCTTraitList")
+var ilyyR = n("SNOMEDCTTraitName")
+var iLdlk = n("String")
+var iikxL = n("TextSizeLimitExceededException")
+var inIVj = n("Timestamp")
+var irBxz = n("TooManyRequestsException")
+var i4E9S = n("Trait")
+var iXo71 = n("TraitList")
+var i7oRr = n("UnmappedAttribute")
+var ignln = n("UnmappedAttributeList")
+var iOfYK = n("ValidationException")
+var iijTz = n("DescribeEntitiesDetectionV2JobRequest")
+var irjrr = n("DescribeEntitiesDetectionV2JobResponse")
+var ibBCl = n("DescribeICD10CMInferenceJobRequest")
+var iVQXI = n("DescribeICD10CMInferenceJobResponse")
+var i88fj = n("DescribePHIDetectionJobRequest")
+var igzM5 = n("DescribePHIDetectionJobResponse")
+var innoa = n("DescribeRxNormInferenceJobRequest")
+var ikhFE = n("DescribeRxNormInferenceJobResponse")
+var il1FV = n("DescribeSNOMEDCTInferenceJobRequest")
+var i2Fiu = n("DescribeSNOMEDCTInferenceJobResponse")
+var izBde = n("DetectEntitiesRequest")
+var izsHY = n("DetectEntitiesResponse")
+var ihQto = n("DetectEntitiesV2Request")
+var ibnjI = n("DetectEntitiesV2Response")
+var iQOq9 = n("DetectPHIRequest")
+var iqbEA = n("DetectPHIResponse")
+var iOaxs = n("InferICD10CMRequest")
+var iNHmw = n("InferICD10CMResponse")
+var irbQg = n("InferRxNormRequest")
+var ivW4d = n("InferRxNormResponse")
+var iZoT1 = n("InferSNOMEDCTRequest")
+var iJlz1 = n("InferSNOMEDCTResponse")
+var ipnwV = n("ListEntitiesDetectionV2JobsRequest")
+var ibvfN = n("ListEntitiesDetectionV2JobsResponse")
+var igwe5 = n("ListICD10CMInferenceJobsRequest")
+var i8Wvh = n("ListICD10CMInferenceJobsResponse")
+var i3hpq = n("ListPHIDetectionJobsRequest")
+var ierH1 = n("ListPHIDetectionJobsResponse")
+var isrGq = n("ListRxNormInferenceJobsRequest")
+var izsUm = n("ListRxNormInferenceJobsResponse")
+var iT217 = n("ListSNOMEDCTInferenceJobsRequest")
+var i3nb3 = n("ListSNOMEDCTInferenceJobsResponse")
+var ihrDA = n("StartEntitiesDetectionV2JobRequest")
+var itLBU = n("StartEntitiesDetectionV2JobResponse")
+var iMRSy = n("StartICD10CMInferenceJobRequest")
+var ighxc = n("StartICD10CMInferenceJobResponse")
+var iUOM5 = n("StartPHIDetectionJobRequest")
+var iEWoy = n("StartPHIDetectionJobResponse")
+var ijF1W = n("StartRxNormInferenceJobRequest")
+var iTHuJ = n("StartRxNormInferenceJobResponse")
+var iquiL = n("StartSNOMEDCTInferenceJobRequest")
+var iAXpr = n("StartSNOMEDCTInferenceJobResponse")
+var ilHHn = n("StopEntitiesDetectionV2JobRequest")
+var iBYTh = n("StopEntitiesDetectionV2JobResponse")
+var i8jRk = n("StopICD10CMInferenceJobRequest")
+var iZb8B = n("StopICD10CMInferenceJobResponse")
+var iDEMb = n("StopPHIDetectionJobRequest")
+var iD08I = n("StopPHIDetectionJobResponse")
+var iSZtD = n("StopRxNormInferenceJobRequest")
+var iSgJn = n("StopRxNormInferenceJobResponse")
+var ivmCM = n("StopSNOMEDCTInferenceJobRequest")
+var iqmMf = n("StopSNOMEDCTInferenceJobResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var m1mJU = lh(&h1mJU, &spLvb, &ssVOM, &saY8W, &scPyo, &sposu, &sisra, &sRhNe, &snd7J, &sS3SA, &s0Zup)
+var mcYzc = l(&sHmbJ)
+var mTDC4 = lh(&hTDC4, &sLPQ8, &sbIiC, &skyGD, &skWCY, &s2PVD, &sNZoN, &srVPe, &sCsa9, &sNdyJ)
+var mMAMO = l(&sBVn7)
+var mle9q = l(&sIja5, &s2oDh, &s6XaL, &siFgj)
+var muOtF = lh(&huOtF, &szIET, &sIsKw, &s4Zu2, &sPxWE, &sTJKn, &sE2C9, &suNTH, &sWyQj, &s1rnM, &s6tXz, &sqNdH, &sRNol, &s8Joc, &sgZEL)
+var mRR72 = l(&sDJW9)
+var manCn = lh(&hanCn, &soPrL, &s1RSR, &sXppG, &su1DZ, &sqIxh, &sA1vH, &smtoz, &sYEBc, &sO3Oy)
+var maSC6 = l(&sSsdZ)
+var mlBuU = lh(&hlBuU, &shViP, &sKVTG, &scx8T, &sIk3m, &ssJWU, &stIB5, &s7H5h, &scKal, &sQapM, &sgAHy, &sJWJe, &sAPL5, &sSvFn, &sR8b0, &soXZ7, &s0eOk, &svLfg, &sOJV0, &s8x3m, &sEb8I, &sI0nH, &sevzC, &sPykE, &sZGZN, &sKolg, &sNkYv, &soBLc, &sCQIC, &sLGvt, &s4kWz, &svv8u, &sm0Rp, &sJtBT, &sBP12, &sx65n, &seVbc, &s9t6t, &scRC5, &s88Lt, &s1to1, &sBTWq, &s0wGc, &sm8EM, &snNFq, &swIg5)
+var mKOhj = l(&suk52, &s0cF5, &sREw2, &sC8N7, &suS8M, &sVFTX, &s83xA)
+var mLNj9 = lh(&hLNj9, &sFMyk, &saBXd, &sXnC8, &sf7O1, &sUnFW, &ssyog, &sEk0G, &sJb3k, &sIwg1, &sjkv3)
+var mGw9k = l(&svNh4)
+var mXSrC = l(&spVcz, &sLqT3, &srJLM, &seUxm, &sllJe, &sZvWh, &sX8yS)
+var mldXS = l(&sva8f, &ssU9D, &sdE7w)
+var mx6pp = l(&skhlI)
+var mnYZl = lh(&hnYZl, &sH1bQ, &seJbw, &sLDgg, &sOfYP, &s0FlL, &saTvg, &sa7QY, &sRFyT, &skQpk, &s6o71)
+var mxDlp = l(&sKT8o)
+var mkT78 = l(&s68cc)
+var mwboi = l(&sSjng, &s2mrg)
+var m8tEX = l(&srKxI, &sZ2ln, &snmPw)
+var mglRw = l(&sYMoK, &sBKo5)
+var mCA5K = l(&sIsZv)
+var m21uY = l(&skdb8, &sgcua, &sGEJv, &sNIAu, &s0UOf, &ssIwZ, &s3s5h)
+var mb6mr = l(&sjO5V, &sf7Jq)
+var mw1MU = l(&svx6u)
+var mnlyU = l(&sPnKO)
+var mZR0K = l(&siqIo)
+var muDlJ = l(&suHLS, &szV1b, &sx2aP, &sTjq1, &sVHJ7, &sW4Ga, &sb8qm)
+var mKspc = l(&sFegL)
+var msBLF = l(&seoos, &sVbGX)
+var mcKJ4 = lh(&hcKJ4, &s96OQ, &s4eK4, &so4vQ, &suf6r, &sovj8, &sTfKS, &sGUNY, &szx3A, &s6mDX, &srifV, &srvKZ, &sOSlo, &siWZh, &smua1, &so44w, &sj0Ir, &sMmfY, &s8i8e, &sXo4V, &sCeqP, &s4S6S, &sXkb5)
+var mvunP = l(&sYgrR)
+var meaJR = l(&sTdye, &sQPcO, &s58Bx, &sy4LP, &s0HYn, &seYkc, &sxVkV, &sFs6o)
+var mdSxy = l(&sUSyv)
+var mvIMX = l(&slBuf, &s3XNH, &sTGDL, &sixNQ, &scS89, &szWlD, &st7Ab)
+var mSSaJ = l(&s8Zd8, &sDbq3, &sUSVz)
+var mpbBR = l(&sbDtn)
+var m6ryP = lh(&h6ryP, &sAnPk, &sE0Z4, &sxg4V, &suH52, &sM7dL, &swe7d, &s3RkZ, &sa2Je, &sGAYO, &sO7Ul)
+var msD7F = l(&saAkg)
+var mbSb2 = l(&sPIJR)
+var mL5W7 = l(&sKMhz, &sRzHT)
+var m07LF = l(&sN0KC, &shrnG)
+var mu2z7 = l(&sfNXP)
+var mIUFy = l(&sN1nZ, &svu4W)
+var mywKk = l(&sdz7I)
+var m7bFe = lh(&h7bFe, &siGdL, &sxg3Z, &szSyM, &spn2a, &sqAUU, &s5K6B, &syQ4r, &stfXx, &s4vQt, &sgS05, &sgcSi)
+var mTdEu = l(&s3kTt)
+var mekqO = l(&sQNdP, &sNoVq, &sZSxc, &sMCfK, &sGhbM, &sN7y0)
+var mfp3n = l(&szw6y, &s1RQ0, &sWoQE)
+var m6e6I = l(&sO3wU)
+var mwJ2H = l(&saYEp, &sG7n6, &sFliS)
+var m7zu2 = lh(&h7zu2, &sLYYC, &sX65y, &sZAcQ, &sB2hH, &skn55, &soTk7, &stt3v, &sCwBu, &sQDLf, &smAFs)
+var mPFHF = l(&s1y47, &s4b8o, &s8txu)
+var mbDNR = l(&s8pzh)
+var mDNLi = l(&s1q9c, &sO6vE, &sowOA, &sTRje)
+var megqj = l(&sCvqN, &syMdu, &sEQi6, &s3nTE, &s6Ve4, &sQ583, &sgmmT)
+var m5yWa = l(&sMJHt, &sLiqE)
+var mwc2l = l(&s7v50)
+var mlyyR = lh(&hlyyR, &s9xxR, &sc3Q5, &sm8BU, &sw9eP, &s50J0, &ssvDt, &s0FSf, &skIYr, &syJ18)
+var mikxL = l(&skM8I)
+var mrBxz = l(&suCcj)
+var m4E9S = l(&sJ416, &saZ1E)
+var mXo71 = l(&swxqT)
+var m7oRr = l(&sXQHY, &s0zWa)
+var mgnln = l(&sWHdn)
+var mOfYK = l(&sd9Ix)
+var mijTz = l(&sibnC)
+var mrjrr = l(&s8itN)
+var mbBCl = l(&sA06s)
+var mVQXI = l(&s8ail)
+var m88fj = l(&sjleY)
+var mgzM5 = l(&sNkPm)
+var mnnoa = l(&sFiGW)
+var mkhFE = l(&sGQtW)
+var ml1FV = l(&s6S55)
+var m2Fiu = l(&s6e6T)
+var mzBde = l(&se2kk)
+var mzsHY = l(&sEITS, &sM2mI, &sdsJ6, &sgqZe)
+var mhQto = l(&siPVl)
+var mbnjI = l(&sHLC4, &s0deC, &swjCy, &s2eNn)
+var mQOq9 = l(&suJD9)
+var mqbEA = l(&sTW3M, &svAD9, &sOknz)
+var mOaxs = l(&syGYo)
+var mNHmw = l(&sDoIo, &sIPeo, &sZu1p)
+var mrbQg = l(&sgrlP)
+var mvW4d = l(&s25Je, &sdVVd, &sJTtp)
+var mZoT1 = l(&s4HNC)
+var mJlz1 = l(&shmfG, &spVM4, &s85VK, &sdWr8, &sq8Rf)
+var mpnwV = l(&smJ1C, &sJXIt, &srPDH)
+var mbvfN = l(&slogH, &s00Ou)
+var mgwe5 = l(&sjbIn, &siwBo, &sKyD8)
+var m8Wvh = l(&sSOh3, &soiBy)
+var m3hpq = l(&ssG2X, &svpvb, &sq556)
+var merH1 = l(&soMLv, &sJgYj)
+var msrGq = l(&sGwmG, &sUdTY, &sAh1R)
+var mzsUm = l(&sNGjN, &skHnZ)
+var mT217 = l(&sqXIR, &s9O6t, &syPYl)
+var m3nb3 = l(&st3q9, &sMdnH)
+var mhrDA = l(&sJM3J, &ss9FI, &sUtRa, &sGwyo, &snEgX, &sCTXD, &sE7of)
+var mtLBU = l(&scwiM)
+var mMRSy = l(&shYCl, &sVJUa, &skQS0, &saSLG, &swnQ8, &sRIiP, &sqdR5)
+var mghxc = l(&sAQvw)
+var mUOM5 = l(&spBOl, &sDExn, &sxDGl, &s7Z26, &sF7MD, &salXV, &sPPAs)
+var mEWoy = l(&sGroV)
+var mjF1W = l(&s3yjN, &sU47L, &soJTX, &sOmQB, &sFcpj, &sCd84, &sxohE)
+var mTHuJ = l(&sz9am)
+var mquiL = l(&sk537, &sdB0D, &sdfn0, &sJ8iz, &sccu2, &s6Csg, &snwrz)
+var mAXpr = l(&sD0ED)
+var mlHHn = l(&s8w5l)
+var mBYTh = l(&spaTJ)
+var m8jRk = l(&sQsCC)
+var mZb8B = l(&sk2PX)
+var mDEMb = l(&sCedK)
+var mD08I = l(&ssS2F)
+var mSZtD = l(&s88el)
+var mSgJn = l(&spCrp)
+var mvmCM = l(&s23OW)
+var mqmMf = l(&sjBow)
+
+var h1mJU = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 0, 2, 0, 0, 0, 0, 6, 0, 9, 8, 1, 0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
+	0, 0, 10, 0, 0, 3, 0, 0,
+}}
+var hTDC4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 5, 4, 0, 0, 6, 7, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 1,
+	3, 0, 0, 0, 0, 9, 0, 0,
+}}
+var huOtF = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	8, 0, 0, 0, 11, 0, 0, 0, 6, 0, 1, 0, 0, 7, 0, 13, 9, 0, 0, 0, 4, 2, 0, 0,
+	14, 12, 5, 0, 0, 10, 3, 0,
+}}
+var hanCn = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 9, 4, 0, 0, 0, 0, 2, 0, 6, 5, 7, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 8, 0, 0, 0, 0, 0,
+}}
+var hlBuU = smithy.MemberHash{Seed: 1989, Slots: []uint16{
+	17, 0, 0, 0, 0, 9, 0, 19, 0, 13, 0, 24, 7, 28, 0, 25, 0, 0, 0, 43, 5, 10, 15, 42,
+	39, 0, 21, 0, 0, 0, 8, 0, 2, 45, 0, 0, 18, 0, 35, 0, 0, 0, 0, 12, 0, 0, 40, 0,
+	0, 4, 29, 0, 0, 0, 0, 27, 0, 0, 0, 16, 26, 0, 0, 0, 0, 32, 6, 23, 0, 0, 34, 0,
+	0, 14, 11, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 20, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 38, 0, 1, 41, 0,
+	0, 0, 0, 31, 3, 37, 44, 0,
+}}
+var hLNj9 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	6, 0, 2, 0, 0, 0, 0, 5, 0, 9, 7, 1, 0, 4, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
+	0, 0, 8, 0, 0, 3, 0, 0,
+}}
+var hnYZl = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 8, 5, 0, 0, 0, 0, 6, 0, 3, 2, 4, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var hcKJ4 = smithy.MemberHash{Seed: 142, Slots: []uint16{
+	0, 2, 0, 0, 0, 9, 16, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 15, 7, 0,
+	0, 11, 5, 12, 0, 0, 13, 0, 0, 0, 3, 0, 0, 22, 19, 0, 0, 0, 0, 1, 0, 0, 0, 21,
+	0, 10, 0, 18, 0, 0, 0, 0, 0, 14, 0, 17, 0, 4, 0, 6,
+}}
+var h6ryP = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 8, 5, 0, 0, 0, 0, 6, 0, 3, 2, 4, 0, 1, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var h7bFe = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	10, 0, 0, 0, 0, 1, 0, 11, 5, 8, 0, 0, 2, 9, 0, 0, 4, 0, 0, 0, 0, 7, 6, 0,
+	0, 0, 0, 0, 0, 0, 3, 0,
+}}
+var h7zu2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 8, 5, 0, 0, 0, 0, 6, 0, 3, 2, 4, 0, 1, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var hlyyR = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 5, 1, 0, 0, 6, 7, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 3,
+	2, 0, 0, 0, 0, 9, 0, 0,
+}}
+
+var sfoCX = s(&ifoCX, nil, nil, kO, &efoCX)
+var sHlE4 = s(&iHlE4, nil, nil, kO, &eHlE4)
+var sXh04 = s(&iXh04, nil, nil, kO, &eXh04)
+var sJ9kz = s(&iJ9kz, nil, nil, kO, &eJ9kz)
+var sxO3P = s(&ixO3P, nil, nil, kO, &exO3P)
+var sTKdM = s(&iTKdM, nil, nil, kO, &eTKdM)
+var ssG5w = s(&isG5w, nil, nil, kO, &esG5w)
+var sqaRj = s(&iqaRj, nil, nil, kO, &eqaRj)
+var s5cDe = s(&i5cDe, nil, nil, kO, &e5cDe)
+var sFxhx = s(&iFxhx, nil, nil, kO, &eFxhx)
+var sDnkA = s(&iDnkA, nil, nil, kO, &eDnkA)
+var s83Wc = s(&i83Wc, nil, nil, kO, &e83Wc)
+var sE3YP = s(&iE3YP, nil, nil, kO, &eE3YP)
+var suE3a = s(&iuE3a, nil, nil, kO, &euE3a)
+var saYMX = s(&iaYMX, nil, nil, kO, &eaYMX)
+var sWMGa = s(&iWMGa, nil, nil, kO, &eWMGa)
+var sWwNB = s(&iWwNB, nil, nil, kO, &eWwNB)
+var so7E0 = s(&io7E0, nil, nil, kO, &eo7E0)
+var sSK5l = s(&iSK5l, nil, nil, kO, &eSK5l)
+var sSYDQ = s(&iSYDQ, nil, nil, kO, &eSYDQ)
+var sYfJe = s(&iYfJe, nil, nil, kO, &eYfJe)
+var slUg3 = s(&ilUg3, nil, nil, kO, &elUg3)
+var s0psp = s(&i0psp, nil, nil, kO, &e0psp)
+var siPki = s(&iiPki, nil, nil, kO, &eiPki)
+var sCzue = s(&iCzue, nil, nil, kO, &eCzue)
+var s0tZG = s(&i0tZG, nil, nil, kO, &e0tZG)
+var ssdED = s(&isdED, nil, nil, kV, &esdED)
+var snFxj = s(&inFxj, nil, nil, ks, &enFxj)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var spLvb = f("Type", &ilBuU, &mlBuU, nil, ke, &epLvb)
+var ssVOM = f("Score", &iCA4B, nil, nil, kf, &esVOM)
+var saY8W = f("RelationshipScore", &iCA4B, nil, nil, kf, &eaY8W)
+var scPyo = f("RelationshipType", &icKJ4, &mcKJ4, nil, ke, &ecPyo)
+var sposu = f("Id", &iaffA, nil, nil, ki, &eposu)
+var sisra = f("BeginOffset", &iaffA, nil, nil, ki, &eisra)
+var sRhNe = f("EndOffset", &iaffA, nil, nil, ki, &eRhNe)
+var snd7J = f("Text", &iLdlk, nil, nil, ks, &end7J)
+var sS3SA = f("Category", &iKOhj, &mKOhj, nil, ke, &eS3SA)
+var s0Zup = f("Traits", &iXo71, &mXo71, nil, kL, &e0Zup)
+var scYzc = s(&icYzc, &mcYzc, nil, kL, &ecYzc)
+var sHmbJ = f("member", &i1mJU, &m1mJU, nil, kT, &eHmbJ)
+var sTDC4 = s(&iTDC4, &mTDC4, nil, ke, &eTDC4)
+var sLPQ8 = f("SIGN", &pUnit, nil, nil, kT, &eLPQ8)
+var sbIiC = f("SYMPTOM", &pUnit, nil, nil, kT, &ebIiC)
+var skyGD = f("DIAGNOSIS", &pUnit, nil, nil, kT, &ekyGD)
+var skWCY = f("NEGATION", &pUnit, nil, nil, kT, &ekWCY)
+var s2PVD = f("PERTAINS_TO_FAMILY", &pUnit, nil, nil, kT, &e2PVD)
+var sNZoN = f("HYPOTHETICAL", &pUnit, nil, nil, kT, &eNZoN)
+var srVPe = f("LOW_CONFIDENCE", &pUnit, nil, nil, kT, &erVPe)
+var sCsa9 = f("PAST_HISTORY", &pUnit, nil, nil, kT, &eCsa9)
+var sNdyJ = f("FUTURE", &pUnit, nil, nil, kT, &eNdyJ)
+var sdj65 = s(&idj65, nil, nil, ks, &edj65)
+var sMAMO = s(&iMAMO, &mMAMO, nil, kT, &eMAMO)
+var sBVn7 = f("OriginalTextCharacters", &iaffA, nil, nil, ki, &eBVn7)
+var sogNV = s(&iogNV, nil, nil, ks, &eogNV)
+var sle9q = s(&ile9q, &mle9q, nil, kT, &ele9q)
+var sIja5 = f("JobName", &iz9PM, nil, nil, ks, &eIja5)
+var s2oDh = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e2oDh)
+var s6XaL = f("SubmitTimeBefore", &inIVj, nil, nil, kt, &e6XaL)
+var siFgj = f("SubmitTimeAfter", &inIVj, nil, nil, kt, &eiFgj)
+var suOtF = s(&iuOtF, &muOtF, nil, kT, &euOtF)
+var szIET = f("JobId", &i00Ac, nil, nil, ks, &ezIET)
+var sIsKw = f("JobName", &iz9PM, nil, nil, ks, &eIsKw)
+var s4Zu2 = f("JobStatus", &iuDlJ, &muDlJ, nil, ke, &e4Zu2)
+var sPxWE = f("Message", &inFxj, nil, nil, ks, &ePxWE)
+var sTJKn = f("SubmitTime", &inIVj, nil, nil, kt, &eTJKn)
+var sE2C9 = f("EndTime", &inIVj, nil, nil, kt, &eE2C9)
+var suNTH = f("ExpirationTime", &inIVj, nil, nil, kt, &euNTH)
+var sWyQj = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eWyQj)
+var s1rnM = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &e1rnM)
+var s6tXz = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e6tXz)
+var sqNdH = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eqNdH)
+var sRNol = f("ManifestFilePath", &iURKc, nil, nil, ks, &eRNol)
+var s8Joc = f("KMSKey", &isis7, nil, nil, ks, &e8Joc)
+var sgZEL = f("ModelVersion", &io6Di, nil, nil, ks, &egZEL)
+var sRR72 = s(&iRR72, &mRR72, nil, kL, &eRR72)
+var sDJW9 = f("member", &iuOtF, &muOtF, nil, kT, &eDJW9)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var soPrL = f("Id", &iaffA, nil, nil, ki, &eoPrL)
+var s1RSR = f("BeginOffset", &iaffA, nil, nil, ki, &e1RSR)
+var sXppG = f("EndOffset", &iaffA, nil, nil, ki, &eXppG)
+var su1DZ = f("Score", &iCA4B, nil, nil, kf, &eu1DZ)
+var sqIxh = f("Text", &iLdlk, nil, nil, ks, &eqIxh)
+var sA1vH = f("Category", &iKOhj, &mKOhj, nil, ke, &eA1vH)
+var smtoz = f("Type", &ilBuU, &mlBuU, nil, ke, &emtoz)
+var sYEBc = f("Traits", &iXo71, &mXo71, nil, kL, &eYEBc)
+var sO3Oy = f("Attributes", &icYzc, &mcYzc, nil, kL, &eO3Oy)
+var saSC6 = s(&iaSC6, &maSC6, nil, kL, &eaSC6)
+var sSsdZ = f("member", &ianCn, &manCn, nil, kT, &eSsdZ)
+var slBuU = s(&ilBuU, &mlBuU, nil, ke, &elBuU)
+var shViP = f("NAME", &pUnit, nil, nil, kT, &ehViP)
+var sKVTG = f("DX_NAME", &pUnit, nil, nil, kT, &eKVTG)
+var scx8T = f("DOSAGE", &pUnit, nil, nil, kT, &ecx8T)
+var sIk3m = f("ROUTE_OR_MODE", &pUnit, nil, nil, kT, &eIk3m)
+var ssJWU = f("FORM", &pUnit, nil, nil, kT, &esJWU)
+var stIB5 = f("FREQUENCY", &pUnit, nil, nil, kT, &etIB5)
+var s7H5h = f("DURATION", &pUnit, nil, nil, kT, &e7H5h)
+var scKal = f("GENERIC_NAME", &pUnit, nil, nil, kT, &ecKal)
+var sQapM = f("BRAND_NAME", &pUnit, nil, nil, kT, &eQapM)
+var sgAHy = f("STRENGTH", &pUnit, nil, nil, kT, &egAHy)
+var sJWJe = f("RATE", &pUnit, nil, nil, kT, &eJWJe)
+var sAPL5 = f("ACUITY", &pUnit, nil, nil, kT, &eAPL5)
+var sSvFn = f("TEST_NAME", &pUnit, nil, nil, kT, &eSvFn)
+var sR8b0 = f("TEST_VALUE", &pUnit, nil, nil, kT, &eR8b0)
+var soXZ7 = f("TEST_UNITS", &pUnit, nil, nil, kT, &eoXZ7)
+var s0eOk = f("TEST_UNIT", &pUnit, nil, nil, kT, &e0eOk)
+var svLfg = f("PROCEDURE_NAME", &pUnit, nil, nil, kT, &evLfg)
+var sOJV0 = f("TREATMENT_NAME", &pUnit, nil, nil, kT, &eOJV0)
+var s8x3m = f("DATE", &pUnit, nil, nil, kT, &e8x3m)
+var sEb8I = f("AGE", &pUnit, nil, nil, kT, &eEb8I)
+var sI0nH = f("CONTACT_POINT", &pUnit, nil, nil, kT, &eI0nH)
+var sevzC = f("PHONE_OR_FAX", &pUnit, nil, nil, kT, &eevzC)
+var sPykE = f("EMAIL", &pUnit, nil, nil, kT, &ePykE)
+var sZGZN = f("IDENTIFIER", &pUnit, nil, nil, kT, &eZGZN)
+var sKolg = f("ID", &pUnit, nil, nil, kT, &eKolg)
+var sNkYv = f("URL", &pUnit, nil, nil, kT, &eNkYv)
+var soBLc = f("ADDRESS", &pUnit, nil, nil, kT, &eoBLc)
+var sCQIC = f("PROFESSION", &pUnit, nil, nil, kT, &eCQIC)
+var sLGvt = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &eLGvt)
+var s4kWz = f("DIRECTION", &pUnit, nil, nil, kT, &e4kWz)
+var svv8u = f("QUALITY", &pUnit, nil, nil, kT, &evv8u)
+var sm0Rp = f("QUANTITY", &pUnit, nil, nil, kT, &em0Rp)
+var sJtBT = f("TIME_EXPRESSION", &pUnit, nil, nil, kT, &eJtBT)
+var sBP12 = f("TIME_TO_MEDICATION_NAME", &pUnit, nil, nil, kT, &eBP12)
+var sx65n = f("TIME_TO_DX_NAME", &pUnit, nil, nil, kT, &ex65n)
+var seVbc = f("TIME_TO_TEST_NAME", &pUnit, nil, nil, kT, &eeVbc)
+var s9t6t = f("TIME_TO_PROCEDURE_NAME", &pUnit, nil, nil, kT, &e9t6t)
+var scRC5 = f("TIME_TO_TREATMENT_NAME", &pUnit, nil, nil, kT, &ecRC5)
+var s88Lt = f("AMOUNT", &pUnit, nil, nil, kT, &e88Lt)
+var s1to1 = f("GENDER", &pUnit, nil, nil, kT, &e1to1)
+var sBTWq = f("RACE_ETHNICITY", &pUnit, nil, nil, kT, &eBTWq)
+var s0wGc = f("ALLERGIES", &pUnit, nil, nil, kT, &e0wGc)
+var sm8EM = f("TOBACCO_USE", &pUnit, nil, nil, kT, &em8EM)
+var snNFq = f("ALCOHOL_CONSUMPTION", &pUnit, nil, nil, kT, &enNFq)
+var swIg5 = f("REC_DRUG_USE", &pUnit, nil, nil, kT, &ewIg5)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var suk52 = f("MEDICATION", &pUnit, nil, nil, kT, &euk52)
+var s0cF5 = f("MEDICAL_CONDITION", &pUnit, nil, nil, kT, &e0cF5)
+var sREw2 = f("PROTECTED_HEALTH_INFORMATION", &pUnit, nil, nil, kT, &eREw2)
+var sC8N7 = f("TEST_TREATMENT_PROCEDURE", &pUnit, nil, nil, kT, &eC8N7)
+var suS8M = f("ANATOMY", &pUnit, nil, nil, kT, &euS8M)
+var sVFTX = f("TIME_EXPRESSION", &pUnit, nil, nil, kT, &eVFTX)
+var s83xA = f("BEHAVIORAL_ENVIRONMENTAL_SOCIAL", &pUnit, nil, nil, kT, &e83xA)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sLNj9 = s(&iLNj9, &mLNj9, nil, kT, &eLNj9)
+var sFMyk = f("Type", &iXSrC, &mXSrC, nil, ke, &eFMyk)
+var saBXd = f("Score", &iCA4B, nil, nil, kf, &eaBXd)
+var sXnC8 = f("RelationshipScore", &iCA4B, nil, nil, kf, &eXnC8)
+var sf7O1 = f("Id", &iaffA, nil, nil, ki, &ef7O1)
+var sUnFW = f("BeginOffset", &iaffA, nil, nil, ki, &eUnFW)
+var ssyog = f("EndOffset", &iaffA, nil, nil, ki, &esyog)
+var sEk0G = f("Text", &iLdlk, nil, nil, ks, &eEk0G)
+var sJb3k = f("Traits", &iCA5K, &mCA5K, nil, kL, &eJb3k)
+var sIwg1 = f("Category", &iwboi, &mwboi, nil, ke, &eIwg1)
+var sjkv3 = f("RelationshipType", &i8tEX, &m8tEX, nil, ke, &ejkv3)
+var sGw9k = s(&iGw9k, &mGw9k, nil, kL, &eGw9k)
+var svNh4 = f("member", &iLNj9, &mLNj9, nil, kT, &evNh4)
+var sXSrC = s(&iXSrC, &mXSrC, nil, ke, &eXSrC)
+var spVcz = f("ACUITY", &pUnit, nil, nil, kT, &epVcz)
+var sLqT3 = f("DIRECTION", &pUnit, nil, nil, kT, &eLqT3)
+var srJLM = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &erJLM)
+var seUxm = f("QUALITY", &pUnit, nil, nil, kT, &eeUxm)
+var sllJe = f("QUANTITY", &pUnit, nil, nil, kT, &ellJe)
+var sZvWh = f("TIME_TO_DX_NAME", &pUnit, nil, nil, kT, &eZvWh)
+var sX8yS = f("TIME_EXPRESSION", &pUnit, nil, nil, kT, &eX8yS)
+var sldXS = s(&ildXS, &mldXS, nil, kT, &eldXS)
+var sva8f = f("Description", &iLdlk, nil, nil, ks, &eva8f)
+var ssU9D = f("Code", &iLdlk, nil, nil, ks, &esU9D)
+var sdE7w = f("Score", &iCA4B, nil, nil, kf, &edE7w)
+var sx6pp = s(&ix6pp, &mx6pp, nil, kL, &ex6pp)
+var skhlI = f("member", &ildXS, &mldXS, nil, kT, &ekhlI)
+var snYZl = s(&inYZl, &mnYZl, nil, kT, &enYZl)
+var sH1bQ = f("Id", &iaffA, nil, nil, ki, &eH1bQ)
+var seJbw = f("Text", &iNsD9, nil, nil, ks, &eeJbw)
+var sLDgg = f("Category", &ixDlp, &mxDlp, nil, ke, &eLDgg)
+var sOfYP = f("Type", &iwboi, &mwboi, nil, ke, &eOfYP)
+var s0FlL = f("Score", &iCA4B, nil, nil, kf, &e0FlL)
+var saTvg = f("BeginOffset", &iaffA, nil, nil, ki, &eaTvg)
+var sa7QY = f("EndOffset", &iaffA, nil, nil, ki, &ea7QY)
+var sRFyT = f("Attributes", &iGw9k, &mGw9k, nil, kL, &eRFyT)
+var skQpk = f("Traits", &iCA5K, &mCA5K, nil, kL, &ekQpk)
+var s6o71 = f("ICD10CMConcepts", &ix6pp, &mx6pp, nil, kL, &e6o71)
+var sxDlp = s(&ixDlp, &mxDlp, nil, ke, &exDlp)
+var sKT8o = f("MEDICAL_CONDITION", &pUnit, nil, nil, kT, &eKT8o)
+var skT78 = s(&ikT78, &mkT78, nil, kL, &ekT78)
+var s68cc = f("member", &inYZl, &mnYZl, nil, kT, &e68cc)
+var swboi = s(&iwboi, &mwboi, nil, ke, &ewboi)
+var sSjng = f("DX_NAME", &pUnit, nil, nil, kT, &eSjng)
+var s2mrg = f("TIME_EXPRESSION", &pUnit, nil, nil, kT, &e2mrg)
+var s8tEX = s(&i8tEX, &m8tEX, nil, ke, &e8tEX)
+var srKxI = f("OVERLAP", &pUnit, nil, nil, kT, &erKxI)
+var sZ2ln = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &eZ2ln)
+var snmPw = f("QUALITY", &pUnit, nil, nil, kT, &enmPw)
+var sglRw = s(&iglRw, &mglRw, nil, kT, &eglRw)
+var sYMoK = f("Name", &i21uY, &m21uY, nil, ke, &eYMoK)
+var sBKo5 = f("Score", &iCA4B, nil, nil, kf, &eBKo5)
+var sCA5K = s(&iCA5K, &mCA5K, nil, kL, &eCA5K)
+var sIsZv = f("member", &iglRw, &mglRw, nil, kT, &eIsZv)
+var s21uY = s(&i21uY, &m21uY, nil, ke, &e21uY)
+var skdb8 = f("NEGATION", &pUnit, nil, nil, kT, &ekdb8)
+var sgcua = f("DIAGNOSIS", &pUnit, nil, nil, kT, &egcua)
+var sGEJv = f("SIGN", &pUnit, nil, nil, kT, &eGEJv)
+var sNIAu = f("SYMPTOM", &pUnit, nil, nil, kT, &eNIAu)
+var s0UOf = f("PERTAINS_TO_FAMILY", &pUnit, nil, nil, kT, &e0UOf)
+var ssIwZ = f("HYPOTHETICAL", &pUnit, nil, nil, kT, &esIwZ)
+var s3s5h = f("LOW_CONFIDENCE", &pUnit, nil, nil, kT, &e3s5h)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var sjO5V = f("S3Bucket", &iQbiU, nil, nil, ks, &ejO5V)
+var sf7Jq = f("S3Key", &iy6pM, nil, nil, ks, &ef7Jq)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t1, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var snlyU = s(&inlyU, &mnlyU, &t2, kT, &enlyU)
+var sPnKO = f("Message", &iLdlk, nil, nil, ks, &ePnKO)
+var sZR0K = s(&iZR0K, &mZR0K, &t2, kT, &eZR0K)
+var siqIo = f("Message", &iLdlk, nil, nil, ks, &eiqIo)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sx2aP = f("COMPLETED", &pUnit, nil, nil, kT, &ex2aP)
+var sTjq1 = f("PARTIAL_SUCCESS", &pUnit, nil, nil, kT, &eTjq1)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sW4Ga = f("STOP_REQUESTED", &pUnit, nil, nil, kT, &eW4Ga)
+var sb8qm = f("STOPPED", &pUnit, nil, nil, kT, &eb8qm)
+var ssis7 = s(&isis7, nil, nil, ks, &esis7)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var sFegL = f("EN", &pUnit, nil, nil, kT, &eFegL)
+var sURKc = s(&iURKc, nil, nil, ks, &eURKc)
+var sdmBR = s(&idmBR, nil, nil, ki, &edmBR)
+var so6Di = s(&io6Di, nil, nil, ks, &eo6Di)
+var sNsD9 = s(&iNsD9, nil, nil, ks, &eNsD9)
+var ssBLF = s(&isBLF, &msBLF, nil, kT, &esBLF)
+var seoos = f("S3Bucket", &iQbiU, nil, nil, ks, &eeoos)
+var sVbGX = f("S3Key", &iy6pM, nil, nil, ks, &eVbGX)
+var scKJ4 = s(&icKJ4, &mcKJ4, nil, ke, &ecKJ4)
+var s96OQ = f("EVERY", &pUnit, nil, nil, kT, &e96OQ)
+var s4eK4 = f("WITH_DOSAGE", &pUnit, nil, nil, kT, &e4eK4)
+var so4vQ = f("ADMINISTERED_VIA", &pUnit, nil, nil, kT, &eo4vQ)
+var suf6r = f("FOR", &pUnit, nil, nil, kT, &euf6r)
+var sovj8 = f("NEGATIVE", &pUnit, nil, nil, kT, &eovj8)
+var sTfKS = f("OVERLAP", &pUnit, nil, nil, kT, &eTfKS)
+var sGUNY = f("DOSAGE", &pUnit, nil, nil, kT, &eGUNY)
+var szx3A = f("ROUTE_OR_MODE", &pUnit, nil, nil, kT, &ezx3A)
+var s6mDX = f("FORM", &pUnit, nil, nil, kT, &e6mDX)
+var srifV = f("FREQUENCY", &pUnit, nil, nil, kT, &erifV)
+var srvKZ = f("DURATION", &pUnit, nil, nil, kT, &ervKZ)
+var sOSlo = f("STRENGTH", &pUnit, nil, nil, kT, &eOSlo)
+var siWZh = f("RATE", &pUnit, nil, nil, kT, &eiWZh)
+var smua1 = f("ACUITY", &pUnit, nil, nil, kT, &emua1)
+var so44w = f("TEST_VALUE", &pUnit, nil, nil, kT, &eo44w)
+var sj0Ir = f("TEST_UNITS", &pUnit, nil, nil, kT, &ej0Ir)
+var sMmfY = f("TEST_UNIT", &pUnit, nil, nil, kT, &eMmfY)
+var s8i8e = f("DIRECTION", &pUnit, nil, nil, kT, &e8i8e)
+var sXo4V = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &eXo4V)
+var sCeqP = f("AMOUNT", &pUnit, nil, nil, kT, &eCeqP)
+var s4S6S = f("USAGE", &pUnit, nil, nil, kT, &e4S6S)
+var sXkb5 = f("QUALITY", &pUnit, nil, nil, kT, &eXkb5)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var seaJR = s(&ieaJR, &meaJR, nil, kT, &eeaJR)
+var sTdye = f("Type", &ivIMX, &mvIMX, nil, ke, &eTdye)
+var sQPcO = f("Score", &iCA4B, nil, nil, kf, &eQPcO)
+var s58Bx = f("RelationshipScore", &iCA4B, nil, nil, kf, &e58Bx)
+var sy4LP = f("Id", &iaffA, nil, nil, ki, &ey4LP)
+var s0HYn = f("BeginOffset", &iaffA, nil, nil, ki, &e0HYn)
+var seYkc = f("EndOffset", &iaffA, nil, nil, ki, &eeYkc)
+var sxVkV = f("Text", &iLdlk, nil, nil, ks, &exVkV)
+var sFs6o = f("Traits", &iu2z7, &mu2z7, nil, kL, &eFs6o)
+var sdSxy = s(&idSxy, &mdSxy, nil, kL, &edSxy)
+var sUSyv = f("member", &ieaJR, &meaJR, nil, kT, &eUSyv)
+var svIMX = s(&ivIMX, &mvIMX, nil, ke, &evIMX)
+var slBuf = f("DOSAGE", &pUnit, nil, nil, kT, &elBuf)
+var s3XNH = f("DURATION", &pUnit, nil, nil, kT, &e3XNH)
+var sTGDL = f("FORM", &pUnit, nil, nil, kT, &eTGDL)
+var sixNQ = f("FREQUENCY", &pUnit, nil, nil, kT, &eixNQ)
+var scS89 = f("RATE", &pUnit, nil, nil, kT, &ecS89)
+var szWlD = f("ROUTE_OR_MODE", &pUnit, nil, nil, kT, &ezWlD)
+var st7Ab = f("STRENGTH", &pUnit, nil, nil, kT, &et7Ab)
+var sSSaJ = s(&iSSaJ, &mSSaJ, nil, kT, &eSSaJ)
+var s8Zd8 = f("Description", &iLdlk, nil, nil, ks, &e8Zd8)
+var sDbq3 = f("Code", &iLdlk, nil, nil, ks, &eDbq3)
+var sUSVz = f("Score", &iCA4B, nil, nil, kf, &eUSVz)
+var spbBR = s(&ipbBR, &mpbBR, nil, kL, &epbBR)
+var sbDtn = f("member", &iSSaJ, &mSSaJ, nil, kT, &ebDtn)
+var s6ryP = s(&i6ryP, &m6ryP, nil, kT, &e6ryP)
+var sAnPk = f("Id", &iaffA, nil, nil, ki, &eAnPk)
+var sE0Z4 = f("Text", &iNsD9, nil, nil, ks, &eE0Z4)
+var sxg4V = f("Category", &isD7F, &msD7F, nil, ke, &exg4V)
+var suH52 = f("Type", &iL5W7, &mL5W7, nil, ke, &euH52)
+var sM7dL = f("Score", &iCA4B, nil, nil, kf, &eM7dL)
+var swe7d = f("BeginOffset", &iaffA, nil, nil, ki, &ewe7d)
+var s3RkZ = f("EndOffset", &iaffA, nil, nil, ki, &e3RkZ)
+var sa2Je = f("Attributes", &idSxy, &mdSxy, nil, kL, &ea2Je)
+var sGAYO = f("Traits", &iu2z7, &mu2z7, nil, kL, &eGAYO)
+var sO7Ul = f("RxNormConcepts", &ipbBR, &mpbBR, nil, kL, &eO7Ul)
+var ssD7F = s(&isD7F, &msD7F, nil, ke, &esD7F)
+var saAkg = f("MEDICATION", &pUnit, nil, nil, kT, &eaAkg)
+var sbSb2 = s(&ibSb2, &mbSb2, nil, kL, &ebSb2)
+var sPIJR = f("member", &i6ryP, &m6ryP, nil, kT, &ePIJR)
+var sL5W7 = s(&iL5W7, &mL5W7, nil, ke, &eL5W7)
+var sKMhz = f("BRAND_NAME", &pUnit, nil, nil, kT, &eKMhz)
+var sRzHT = f("GENERIC_NAME", &pUnit, nil, nil, kT, &eRzHT)
+var s07LF = s(&i07LF, &m07LF, nil, kT, &e07LF)
+var sN0KC = f("Name", &iIUFy, &mIUFy, nil, ke, &eN0KC)
+var shrnG = f("Score", &iCA4B, nil, nil, kf, &ehrnG)
+var su2z7 = s(&iu2z7, &mu2z7, nil, kL, &eu2z7)
+var sfNXP = f("member", &i07LF, &m07LF, nil, kT, &efNXP)
+var sIUFy = s(&iIUFy, &mIUFy, nil, ke, &eIUFy)
+var sN1nZ = f("NEGATION", &pUnit, nil, nil, kT, &eN1nZ)
+var svu4W = f("PAST_HISTORY", &pUnit, nil, nil, kT, &evu4W)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sywKk = s(&iywKk, &mywKk, &t4, kT, &eywKk)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var s7bFe = s(&i7bFe, &m7bFe, nil, kT, &e7bFe)
+var siGdL = f("Category", &iPFHF, &mPFHF, nil, ke, &eiGdL)
+var sxg3Z = f("Type", &iekqO, &mekqO, nil, ke, &exg3Z)
+var szSyM = f("Score", &iCA4B, nil, nil, kf, &ezSyM)
+var spn2a = f("RelationshipScore", &iCA4B, nil, nil, kf, &epn2a)
+var sqAUU = f("RelationshipType", &iegqj, &megqj, nil, ke, &eqAUU)
+var s5K6B = f("Id", &iaffA, nil, nil, ki, &e5K6B)
+var syQ4r = f("BeginOffset", &iaffA, nil, nil, ki, &eyQ4r)
+var stfXx = f("EndOffset", &iaffA, nil, nil, ki, &etfXx)
+var s4vQt = f("Text", &iLdlk, nil, nil, ks, &e4vQt)
+var sgS05 = f("Traits", &iwc2l, &mwc2l, nil, kL, &egS05)
+var sgcSi = f("SNOMEDCTConcepts", &i6e6I, &m6e6I, nil, kL, &egcSi)
+var sTdEu = s(&iTdEu, &mTdEu, nil, kL, &eTdEu)
+var s3kTt = f("member", &i7bFe, &m7bFe, nil, kT, &e3kTt)
+var sekqO = s(&iekqO, &mekqO, nil, ke, &eekqO)
+var sQNdP = f("ACUITY", &pUnit, nil, nil, kT, &eQNdP)
+var sNoVq = f("QUALITY", &pUnit, nil, nil, kT, &eNoVq)
+var sZSxc = f("DIRECTION", &pUnit, nil, nil, kT, &eZSxc)
+var sMCfK = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &eMCfK)
+var sGhbM = f("TEST_VALUE", &pUnit, nil, nil, kT, &eGhbM)
+var sN7y0 = f("TEST_UNIT", &pUnit, nil, nil, kT, &eN7y0)
+var sfp3n = s(&ifp3n, &mfp3n, nil, kT, &efp3n)
+var szw6y = f("Description", &iLdlk, nil, nil, ks, &ezw6y)
+var s1RQ0 = f("Code", &iLdlk, nil, nil, ks, &e1RQ0)
+var sWoQE = f("Score", &iCA4B, nil, nil, kf, &eWoQE)
+var s6e6I = s(&i6e6I, &m6e6I, nil, kL, &e6e6I)
+var sO3wU = f("member", &ifp3n, &mfp3n, nil, kT, &eO3wU)
+var swJ2H = s(&iwJ2H, &mwJ2H, nil, kT, &ewJ2H)
+var saYEp = f("Edition", &iLdlk, nil, nil, ks, &eaYEp)
+var sG7n6 = f("Language", &iLdlk, nil, nil, ks, &eG7n6)
+var sFliS = f("VersionDate", &iLdlk, nil, nil, ks, &eFliS)
+var s7zu2 = s(&i7zu2, &m7zu2, nil, kT, &e7zu2)
+var sLYYC = f("Id", &iaffA, nil, nil, ki, &eLYYC)
+var sX65y = f("Text", &iNsD9, nil, nil, ks, &eX65y)
+var sZAcQ = f("Category", &iPFHF, &mPFHF, nil, ke, &eZAcQ)
+var sB2hH = f("Type", &iDNLi, &mDNLi, nil, ke, &eB2hH)
+var skn55 = f("Score", &iCA4B, nil, nil, kf, &ekn55)
+var soTk7 = f("BeginOffset", &iaffA, nil, nil, ki, &eoTk7)
+var stt3v = f("EndOffset", &iaffA, nil, nil, ki, &ett3v)
+var sCwBu = f("Attributes", &iTdEu, &mTdEu, nil, kL, &eCwBu)
+var sQDLf = f("Traits", &iwc2l, &mwc2l, nil, kL, &eQDLf)
+var smAFs = f("SNOMEDCTConcepts", &i6e6I, &m6e6I, nil, kL, &emAFs)
+var sPFHF = s(&iPFHF, &mPFHF, nil, ke, &ePFHF)
+var s1y47 = f("MEDICAL_CONDITION", &pUnit, nil, nil, kT, &e1y47)
+var s4b8o = f("ANATOMY", &pUnit, nil, nil, kT, &e4b8o)
+var s8txu = f("TEST_TREATMENT_PROCEDURE", &pUnit, nil, nil, kT, &e8txu)
+var sbDNR = s(&ibDNR, &mbDNR, nil, kL, &ebDNR)
+var s8pzh = f("member", &i7zu2, &m7zu2, nil, kT, &e8pzh)
+var sDNLi = s(&iDNLi, &mDNLi, nil, ke, &eDNLi)
+var s1q9c = f("DX_NAME", &pUnit, nil, nil, kT, &e1q9c)
+var sO6vE = f("TEST_NAME", &pUnit, nil, nil, kT, &eO6vE)
+var sowOA = f("PROCEDURE_NAME", &pUnit, nil, nil, kT, &eowOA)
+var sTRje = f("TREATMENT_NAME", &pUnit, nil, nil, kT, &eTRje)
+var segqj = s(&iegqj, &megqj, nil, ke, &eegqj)
+var sCvqN = f("ACUITY", &pUnit, nil, nil, kT, &eCvqN)
+var syMdu = f("QUALITY", &pUnit, nil, nil, kT, &eyMdu)
+var sEQi6 = f("TEST_VALUE", &pUnit, nil, nil, kT, &eEQi6)
+var s3nTE = f("TEST_UNITS", &pUnit, nil, nil, kT, &e3nTE)
+var s6Ve4 = f("DIRECTION", &pUnit, nil, nil, kT, &e6Ve4)
+var sQ583 = f("SYSTEM_ORGAN_SITE", &pUnit, nil, nil, kT, &eQ583)
+var sgmmT = f("TEST_UNIT", &pUnit, nil, nil, kT, &egmmT)
+var s5yWa = s(&i5yWa, &m5yWa, nil, kT, &e5yWa)
+var sMJHt = f("Name", &ilyyR, &mlyyR, nil, ke, &eMJHt)
+var sLiqE = f("Score", &iCA4B, nil, nil, kf, &eLiqE)
+var swc2l = s(&iwc2l, &mwc2l, nil, kL, &ewc2l)
+var s7v50 = f("member", &i5yWa, &m5yWa, nil, kT, &e7v50)
+var slyyR = s(&ilyyR, &mlyyR, nil, ke, &elyyR)
+var s9xxR = f("NEGATION", &pUnit, nil, nil, kT, &e9xxR)
+var sc3Q5 = f("DIAGNOSIS", &pUnit, nil, nil, kT, &ec3Q5)
+var sm8BU = f("SIGN", &pUnit, nil, nil, kT, &em8BU)
+var sw9eP = f("SYMPTOM", &pUnit, nil, nil, kT, &ew9eP)
+var s50J0 = f("PERTAINS_TO_FAMILY", &pUnit, nil, nil, kT, &e50J0)
+var ssvDt = f("HYPOTHETICAL", &pUnit, nil, nil, kT, &esvDt)
+var s0FSf = f("LOW_CONFIDENCE", &pUnit, nil, nil, kT, &e0FSf)
+var skIYr = f("PAST_HISTORY", &pUnit, nil, nil, kT, &ekIYr)
+var syJ18 = f("FUTURE", &pUnit, nil, nil, kT, &eyJ18)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sikxL = s(&iikxL, &mikxL, &t2, kT, &eikxL)
+var skM8I = f("Message", &iLdlk, nil, nil, ks, &ekM8I)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var srBxz = s(&irBxz, &mrBxz, &t5, kT, &erBxz)
+var suCcj = f("Message", &iLdlk, nil, nil, ks, &euCcj)
+var s4E9S = s(&i4E9S, &m4E9S, nil, kT, &e4E9S)
+var sJ416 = f("Name", &iTDC4, &mTDC4, nil, ke, &eJ416)
+var saZ1E = f("Score", &iCA4B, nil, nil, kf, &eaZ1E)
+var sXo71 = s(&iXo71, &mXo71, nil, kL, &eXo71)
+var swxqT = f("member", &i4E9S, &m4E9S, nil, kT, &ewxqT)
+var s7oRr = s(&i7oRr, &m7oRr, nil, kT, &e7oRr)
+var sXQHY = f("Type", &iKOhj, &mKOhj, nil, ke, &eXQHY)
+var s0zWa = f("Attribute", &i1mJU, &m1mJU, nil, kT, &e0zWa)
+var sgnln = s(&ignln, &mgnln, nil, kL, &egnln)
+var sWHdn = f("member", &i7oRr, &m7oRr, nil, kT, &eWHdn)
+var sOfYK = s(&iOfYK, &mOfYK, &t2, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sijTz = s(&iijTz, &mijTz, nil, kT, &eijTz)
+var sibnC = f("JobId", &i00Ac, nil, nil, ks, &eibnC)
+var srjrr = s(&irjrr, &mrjrr, nil, kT, &erjrr)
+var s8itN = f("ComprehendMedicalAsyncJobProperties", &iuOtF, &muOtF, nil, kT, &e8itN)
+var sbBCl = s(&ibBCl, &mbBCl, nil, kT, &ebBCl)
+var sA06s = f("JobId", &i00Ac, nil, nil, ks, &eA06s)
+var sVQXI = s(&iVQXI, &mVQXI, nil, kT, &eVQXI)
+var s8ail = f("ComprehendMedicalAsyncJobProperties", &iuOtF, &muOtF, nil, kT, &e8ail)
+var s88fj = s(&i88fj, &m88fj, nil, kT, &e88fj)
+var sjleY = f("JobId", &i00Ac, nil, nil, ks, &ejleY)
+var sgzM5 = s(&igzM5, &mgzM5, nil, kT, &egzM5)
+var sNkPm = f("ComprehendMedicalAsyncJobProperties", &iuOtF, &muOtF, nil, kT, &eNkPm)
+var snnoa = s(&innoa, &mnnoa, nil, kT, &ennoa)
+var sFiGW = f("JobId", &i00Ac, nil, nil, ks, &eFiGW)
+var skhFE = s(&ikhFE, &mkhFE, nil, kT, &ekhFE)
+var sGQtW = f("ComprehendMedicalAsyncJobProperties", &iuOtF, &muOtF, nil, kT, &eGQtW)
+var sl1FV = s(&il1FV, &ml1FV, nil, kT, &el1FV)
+var s6S55 = f("JobId", &i00Ac, nil, nil, ks, &e6S55)
+var s2Fiu = s(&i2Fiu, &m2Fiu, nil, kT, &e2Fiu)
+var s6e6T = f("ComprehendMedicalAsyncJobProperties", &iuOtF, &muOtF, nil, kT, &e6e6T)
+var szBde = s(&izBde, &mzBde, nil, kT, &ezBde)
+var se2kk = f("Text", &idj65, nil, nil, ks, &ee2kk)
+var szsHY = s(&izsHY, &mzsHY, nil, kT, &ezsHY)
+var sEITS = f("Entities", &iaSC6, &maSC6, nil, kL, &eEITS)
+var sM2mI = f("UnmappedAttributes", &ignln, &mgnln, nil, kL, &eM2mI)
+var sdsJ6 = f("PaginationToken", &iLdlk, nil, nil, ks, &edsJ6)
+var sgqZe = f("ModelVersion", &iLdlk, nil, nil, ks, &egqZe)
+var shQto = s(&ihQto, &mhQto, nil, kT, &ehQto)
+var siPVl = f("Text", &idj65, nil, nil, ks, &eiPVl)
+var sbnjI = s(&ibnjI, &mbnjI, nil, kT, &ebnjI)
+var sHLC4 = f("Entities", &iaSC6, &maSC6, nil, kL, &eHLC4)
+var s0deC = f("UnmappedAttributes", &ignln, &mgnln, nil, kL, &e0deC)
+var swjCy = f("PaginationToken", &iLdlk, nil, nil, ks, &ewjCy)
+var s2eNn = f("ModelVersion", &iLdlk, nil, nil, ks, &e2eNn)
+var sQOq9 = s(&iQOq9, &mQOq9, nil, kT, &eQOq9)
+var suJD9 = f("Text", &idj65, nil, nil, ks, &euJD9)
+var sqbEA = s(&iqbEA, &mqbEA, nil, kT, &eqbEA)
+var sTW3M = f("Entities", &iaSC6, &maSC6, nil, kL, &eTW3M)
+var svAD9 = f("PaginationToken", &iLdlk, nil, nil, ks, &evAD9)
+var sOknz = f("ModelVersion", &iLdlk, nil, nil, ks, &eOknz)
+var sOaxs = s(&iOaxs, &mOaxs, nil, kT, &eOaxs)
+var syGYo = f("Text", &iNsD9, nil, nil, ks, &eyGYo)
+var sNHmw = s(&iNHmw, &mNHmw, nil, kT, &eNHmw)
+var sDoIo = f("Entities", &ikT78, &mkT78, nil, kL, &eDoIo)
+var sIPeo = f("PaginationToken", &iLdlk, nil, nil, ks, &eIPeo)
+var sZu1p = f("ModelVersion", &iLdlk, nil, nil, ks, &eZu1p)
+var srbQg = s(&irbQg, &mrbQg, nil, kT, &erbQg)
+var sgrlP = f("Text", &iNsD9, nil, nil, ks, &egrlP)
+var svW4d = s(&ivW4d, &mvW4d, nil, kT, &evW4d)
+var s25Je = f("Entities", &ibSb2, &mbSb2, nil, kL, &e25Je)
+var sdVVd = f("PaginationToken", &iLdlk, nil, nil, ks, &edVVd)
+var sJTtp = f("ModelVersion", &iLdlk, nil, nil, ks, &eJTtp)
+var sZoT1 = s(&iZoT1, &mZoT1, nil, kT, &eZoT1)
+var s4HNC = f("Text", &iNsD9, nil, nil, ks, &e4HNC)
+var sJlz1 = s(&iJlz1, &mJlz1, nil, kT, &eJlz1)
+var shmfG = f("Entities", &ibDNR, &mbDNR, nil, kL, &ehmfG)
+var spVM4 = f("PaginationToken", &iLdlk, nil, nil, ks, &epVM4)
+var s85VK = f("ModelVersion", &iLdlk, nil, nil, ks, &e85VK)
+var sdWr8 = f("SNOMEDCTDetails", &iwJ2H, &mwJ2H, nil, kT, &edWr8)
+var sq8Rf = f("Characters", &iMAMO, &mMAMO, nil, kT, &eq8Rf)
+var spnwV = s(&ipnwV, &mpnwV, nil, kT, &epnwV)
+var smJ1C = f("Filter", &ile9q, &mle9q, nil, kT, &emJ1C)
+var sJXIt = f("NextToken", &iLdlk, nil, nil, ks, &eJXIt)
+var srPDH = f("MaxResults", &idmBR, nil, nil, ki, &erPDH)
+var sbvfN = s(&ibvfN, &mbvfN, nil, kT, &ebvfN)
+var slogH = f("ComprehendMedicalAsyncJobPropertiesList", &iRR72, &mRR72, nil, kL, &elogH)
+var s00Ou = f("NextToken", &iLdlk, nil, nil, ks, &e00Ou)
+var sgwe5 = s(&igwe5, &mgwe5, nil, kT, &egwe5)
+var sjbIn = f("Filter", &ile9q, &mle9q, nil, kT, &ejbIn)
+var siwBo = f("NextToken", &iLdlk, nil, nil, ks, &eiwBo)
+var sKyD8 = f("MaxResults", &idmBR, nil, nil, ki, &eKyD8)
+var s8Wvh = s(&i8Wvh, &m8Wvh, nil, kT, &e8Wvh)
+var sSOh3 = f("ComprehendMedicalAsyncJobPropertiesList", &iRR72, &mRR72, nil, kL, &eSOh3)
+var soiBy = f("NextToken", &iLdlk, nil, nil, ks, &eoiBy)
+var s3hpq = s(&i3hpq, &m3hpq, nil, kT, &e3hpq)
+var ssG2X = f("Filter", &ile9q, &mle9q, nil, kT, &esG2X)
+var svpvb = f("NextToken", &iLdlk, nil, nil, ks, &evpvb)
+var sq556 = f("MaxResults", &idmBR, nil, nil, ki, &eq556)
+var serH1 = s(&ierH1, &merH1, nil, kT, &eerH1)
+var soMLv = f("ComprehendMedicalAsyncJobPropertiesList", &iRR72, &mRR72, nil, kL, &eoMLv)
+var sJgYj = f("NextToken", &iLdlk, nil, nil, ks, &eJgYj)
+var ssrGq = s(&isrGq, &msrGq, nil, kT, &esrGq)
+var sGwmG = f("Filter", &ile9q, &mle9q, nil, kT, &eGwmG)
+var sUdTY = f("NextToken", &iLdlk, nil, nil, ks, &eUdTY)
+var sAh1R = f("MaxResults", &idmBR, nil, nil, ki, &eAh1R)
+var szsUm = s(&izsUm, &mzsUm, nil, kT, &ezsUm)
+var sNGjN = f("ComprehendMedicalAsyncJobPropertiesList", &iRR72, &mRR72, nil, kL, &eNGjN)
+var skHnZ = f("NextToken", &iLdlk, nil, nil, ks, &ekHnZ)
+var sT217 = s(&iT217, &mT217, nil, kT, &eT217)
+var sqXIR = f("Filter", &ile9q, &mle9q, nil, kT, &eqXIR)
+var s9O6t = f("NextToken", &iLdlk, nil, nil, ks, &e9O6t)
+var syPYl = f("MaxResults", &idmBR, nil, nil, ki, &eyPYl)
+var s3nb3 = s(&i3nb3, &m3nb3, nil, kT, &e3nb3)
+var st3q9 = f("ComprehendMedicalAsyncJobPropertiesList", &iRR72, &mRR72, nil, kL, &et3q9)
+var sMdnH = f("NextToken", &iLdlk, nil, nil, ks, &eMdnH)
+var shrDA = s(&ihrDA, &mhrDA, nil, kT, &ehrDA)
+var sJM3J = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eJM3J)
+var ss9FI = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &es9FI)
+var sUtRa = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eUtRa)
+var sGwyo = f("JobName", &iz9PM, nil, nil, ks, &eGwyo)
+var snEgX = f("ClientRequestToken", &iogNV, nil, nil, ks, &enEgX)
+var sCTXD = f("KMSKey", &isis7, nil, nil, ks, &eCTXD)
+var sE7of = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eE7of)
+var stLBU = s(&itLBU, &mtLBU, nil, kT, &etLBU)
+var scwiM = f("JobId", &i00Ac, nil, nil, ks, &ecwiM)
+var sMRSy = s(&iMRSy, &mMRSy, nil, kT, &eMRSy)
+var shYCl = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ehYCl)
+var sVJUa = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eVJUa)
+var skQS0 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &ekQS0)
+var saSLG = f("JobName", &iz9PM, nil, nil, ks, &eaSLG)
+var swnQ8 = f("ClientRequestToken", &iogNV, nil, nil, ks, &ewnQ8)
+var sRIiP = f("KMSKey", &isis7, nil, nil, ks, &eRIiP)
+var sqdR5 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eqdR5)
+var sghxc = s(&ighxc, &mghxc, nil, kT, &eghxc)
+var sAQvw = f("JobId", &i00Ac, nil, nil, ks, &eAQvw)
+var sUOM5 = s(&iUOM5, &mUOM5, nil, kT, &eUOM5)
+var spBOl = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &epBOl)
+var sDExn = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eDExn)
+var sxDGl = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &exDGl)
+var s7Z26 = f("JobName", &iz9PM, nil, nil, ks, &e7Z26)
+var sF7MD = f("ClientRequestToken", &iogNV, nil, nil, ks, &eF7MD)
+var salXV = f("KMSKey", &isis7, nil, nil, ks, &ealXV)
+var sPPAs = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ePPAs)
+var sEWoy = s(&iEWoy, &mEWoy, nil, kT, &eEWoy)
+var sGroV = f("JobId", &i00Ac, nil, nil, ks, &eGroV)
+var sjF1W = s(&ijF1W, &mjF1W, nil, kT, &ejF1W)
+var s3yjN = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &e3yjN)
+var sU47L = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &eU47L)
+var soJTX = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &eoJTX)
+var sOmQB = f("JobName", &iz9PM, nil, nil, ks, &eOmQB)
+var sFcpj = f("ClientRequestToken", &iogNV, nil, nil, ks, &eFcpj)
+var sCd84 = f("KMSKey", &isis7, nil, nil, ks, &eCd84)
+var sxohE = f("LanguageCode", &iKspc, &mKspc, nil, ke, &exohE)
+var sTHuJ = s(&iTHuJ, &mTHuJ, nil, kT, &eTHuJ)
+var sz9am = f("JobId", &i00Ac, nil, nil, ks, &ez9am)
+var squiL = s(&iquiL, &mquiL, nil, kT, &equiL)
+var sk537 = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ek537)
+var sdB0D = f("OutputDataConfig", &isBLF, &msBLF, nil, kT, &edB0D)
+var sdfn0 = f("DataAccessRoleArn", &iXW48, nil, nil, ks, &edfn0)
+var sJ8iz = f("JobName", &iz9PM, nil, nil, ks, &eJ8iz)
+var sccu2 = f("ClientRequestToken", &iogNV, nil, nil, ks, &eccu2)
+var s6Csg = f("KMSKey", &isis7, nil, nil, ks, &e6Csg)
+var snwrz = f("LanguageCode", &iKspc, &mKspc, nil, ke, &enwrz)
+var sAXpr = s(&iAXpr, &mAXpr, nil, kT, &eAXpr)
+var sD0ED = f("JobId", &i00Ac, nil, nil, ks, &eD0ED)
+var slHHn = s(&ilHHn, &mlHHn, nil, kT, &elHHn)
+var s8w5l = f("JobId", &i00Ac, nil, nil, ks, &e8w5l)
+var sBYTh = s(&iBYTh, &mBYTh, nil, kT, &eBYTh)
+var spaTJ = f("JobId", &i00Ac, nil, nil, ks, &epaTJ)
+var s8jRk = s(&i8jRk, &m8jRk, nil, kT, &e8jRk)
+var sQsCC = f("JobId", &i00Ac, nil, nil, ks, &eQsCC)
+var sZb8B = s(&iZb8B, &mZb8B, nil, kT, &eZb8B)
+var sk2PX = f("JobId", &i00Ac, nil, nil, ks, &ek2PX)
+var sDEMb = s(&iDEMb, &mDEMb, nil, kT, &eDEMb)
+var sCedK = f("JobId", &i00Ac, nil, nil, ks, &eCedK)
+var sD08I = s(&iD08I, &mD08I, nil, kT, &eD08I)
+var ssS2F = f("JobId", &i00Ac, nil, nil, ks, &esS2F)
+var sSZtD = s(&iSZtD, &mSZtD, nil, kT, &eSZtD)
+var s88el = f("JobId", &i00Ac, nil, nil, ks, &e88el)
+var sSgJn = s(&iSgJn, &mSgJn, nil, kT, &eSgJn)
+var spCrp = f("JobId", &i00Ac, nil, nil, ks, &epCrp)
+var svmCM = s(&ivmCM, &mvmCM, nil, kT, &evmCM)
+var s23OW = f("JobId", &i00Ac, nil, nil, ks, &e23OW)
+var sqmMf = s(&iqmMf, &mqmMf, nil, kT, &eqmMf)
+var sjBow = f("JobId", &i00Ac, nil, nil, ks, &ejBow)
+
+var DescribeEntitiesDetectionV2Job = &sfoCX
+
+var DescribeICD10CMInferenceJob = &sHlE4
+
+var DescribePHIDetectionJob = &sXh04
+
+var DescribeRxNormInferenceJob = &sJ9kz
+
+var DescribeSNOMEDCTInferenceJob = &sxO3P
+
+var DetectEntities = &sTKdM
+
+var DetectEntitiesV2 = &ssG5w
+
+var DetectPHI = &sqaRj
+
+var InferICD10CM = &s5cDe
+
+var InferRxNorm = &sFxhx
+
+var InferSNOMEDCT = &sDnkA
+
+var ListEntitiesDetectionV2Jobs = &s83Wc
+
+var ListICD10CMInferenceJobs = &sE3YP
+
+var ListPHIDetectionJobs = &suE3a
+
+var ListRxNormInferenceJobs = &saYMX
+
+var ListSNOMEDCTInferenceJobs = &sWMGa
+
+var StartEntitiesDetectionV2Job = &sWwNB
+
+var StartICD10CMInferenceJob = &so7E0
+
+var StartPHIDetectionJob = &sSK5l
+
+var StartRxNormInferenceJob = &sSYDQ
+
+var StartSNOMEDCTInferenceJob = &sYfJe
+
+var StopEntitiesDetectionV2Job = &slUg3
+
+var StopICD10CMInferenceJob = &s0psp
+
+var StopPHIDetectionJob = &siPki
+
+var StopRxNormInferenceJob = &sCzue
+
+var StopSNOMEDCTInferenceJob = &s0tZG
+
+var _ComprehendMedical_20181030 = &ssdED
+
+var _AnyLengthString = &snFxj
+
+var Attribute = &s1mJU
+var Attribute_Type = &spLvb
+var Attribute_Score = &ssVOM
+var Attribute_RelationshipScore = &saY8W
+var Attribute_RelationshipType = &scPyo
+var Attribute_Id = &sposu
+var Attribute_BeginOffset = &sisra
+var Attribute_EndOffset = &sRhNe
+var Attribute_Text = &snd7J
+var Attribute_Category = &sS3SA
+var Attribute_Traits = &s0Zup
+
+var _AttributeList = &scYzc
+var _AttributeList_member = &sHmbJ
+
+var AttributeName = &sTDC4
+var AttributeName_SIGN = &sLPQ8
+var AttributeName_SYMPTOM = &sbIiC
+var AttributeName_DIAGNOSIS = &skyGD
+var AttributeName_NEGATION = &skWCY
+var AttributeName_PERTAINS_TO_FAMILY = &s2PVD
+var AttributeName_HYPOTHETICAL = &sNZoN
+var AttributeName_LOW_CONFIDENCE = &srVPe
+var AttributeName_PAST_HISTORY = &sCsa9
+var AttributeName_FUTURE = &sNdyJ
+
+var _BoundedLengthString = &sdj65
+
+var Characters = &sMAMO
+var Characters_OriginalTextCharacters = &sBVn7
+
+var _ClientRequestTokenString = &sogNV
+
+var ComprehendMedicalAsyncJobFilter = &sle9q
+var ComprehendMedicalAsyncJobFilter_JobName = &sIja5
+var ComprehendMedicalAsyncJobFilter_JobStatus = &s2oDh
+var ComprehendMedicalAsyncJobFilter_SubmitTimeBefore = &s6XaL
+var ComprehendMedicalAsyncJobFilter_SubmitTimeAfter = &siFgj
+
+var ComprehendMedicalAsyncJobProperties = &suOtF
+var ComprehendMedicalAsyncJobProperties_JobId = &szIET
+var ComprehendMedicalAsyncJobProperties_JobName = &sIsKw
+var ComprehendMedicalAsyncJobProperties_JobStatus = &s4Zu2
+var ComprehendMedicalAsyncJobProperties_Message = &sPxWE
+var ComprehendMedicalAsyncJobProperties_SubmitTime = &sTJKn
+var ComprehendMedicalAsyncJobProperties_EndTime = &sE2C9
+var ComprehendMedicalAsyncJobProperties_ExpirationTime = &suNTH
+var ComprehendMedicalAsyncJobProperties_InputDataConfig = &sWyQj
+var ComprehendMedicalAsyncJobProperties_OutputDataConfig = &s1rnM
+var ComprehendMedicalAsyncJobProperties_LanguageCode = &s6tXz
+var ComprehendMedicalAsyncJobProperties_DataAccessRoleArn = &sqNdH
+var ComprehendMedicalAsyncJobProperties_ManifestFilePath = &sRNol
+var ComprehendMedicalAsyncJobProperties_KMSKey = &s8Joc
+var ComprehendMedicalAsyncJobProperties_ModelVersion = &sgZEL
+
+var _ComprehendMedicalAsyncJobPropertiesList = &sRR72
+var _ComprehendMedicalAsyncJobPropertiesList_member = &sDJW9
+
+var Entity = &sanCn
+var Entity_Id = &soPrL
+var Entity_BeginOffset = &s1RSR
+var Entity_EndOffset = &sXppG
+var Entity_Score = &su1DZ
+var Entity_Text = &sqIxh
+var Entity_Category = &sA1vH
+var Entity_Type = &smtoz
+var Entity_Traits = &sYEBc
+var Entity_Attributes = &sO3Oy
+
+var _EntityList = &saSC6
+var _EntityList_member = &sSsdZ
+
+var EntitySubType = &slBuU
+var EntitySubType_NAME = &shViP
+var EntitySubType_DX_NAME = &sKVTG
+var EntitySubType_DOSAGE = &scx8T
+var EntitySubType_ROUTE_OR_MODE = &sIk3m
+var EntitySubType_FORM = &ssJWU
+var EntitySubType_FREQUENCY = &stIB5
+var EntitySubType_DURATION = &s7H5h
+var EntitySubType_GENERIC_NAME = &scKal
+var EntitySubType_BRAND_NAME = &sQapM
+var EntitySubType_STRENGTH = &sgAHy
+var EntitySubType_RATE = &sJWJe
+var EntitySubType_ACUITY = &sAPL5
+var EntitySubType_TEST_NAME = &sSvFn
+var EntitySubType_TEST_VALUE = &sR8b0
+var EntitySubType_TEST_UNITS = &soXZ7
+var EntitySubType_TEST_UNIT = &s0eOk
+var EntitySubType_PROCEDURE_NAME = &svLfg
+var EntitySubType_TREATMENT_NAME = &sOJV0
+var EntitySubType_DATE = &s8x3m
+var EntitySubType_AGE = &sEb8I
+var EntitySubType_CONTACT_POINT = &sI0nH
+var EntitySubType_PHONE_OR_FAX = &sevzC
+var EntitySubType_EMAIL = &sPykE
+var EntitySubType_IDENTIFIER = &sZGZN
+var EntitySubType_ID = &sKolg
+var EntitySubType_URL = &sNkYv
+var EntitySubType_ADDRESS = &soBLc
+var EntitySubType_PROFESSION = &sCQIC
+var EntitySubType_SYSTEM_ORGAN_SITE = &sLGvt
+var EntitySubType_DIRECTION = &s4kWz
+var EntitySubType_QUALITY = &svv8u
+var EntitySubType_QUANTITY = &sm0Rp
+var EntitySubType_TIME_EXPRESSION = &sJtBT
+var EntitySubType_TIME_TO_MEDICATION_NAME = &sBP12
+var EntitySubType_TIME_TO_DX_NAME = &sx65n
+var EntitySubType_TIME_TO_TEST_NAME = &seVbc
+var EntitySubType_TIME_TO_PROCEDURE_NAME = &s9t6t
+var EntitySubType_TIME_TO_TREATMENT_NAME = &scRC5
+var EntitySubType_AMOUNT = &s88Lt
+var EntitySubType_GENDER = &s1to1
+var EntitySubType_RACE_ETHNICITY = &sBTWq
+var EntitySubType_ALLERGIES = &s0wGc
+var EntitySubType_TOBACCO_USE = &sm8EM
+var EntitySubType_ALCOHOL_CONSUMPTION = &snNFq
+var EntitySubType_REC_DRUG_USE = &swIg5
+
+var EntityType = &sKOhj
+var EntityType_MEDICATION = &suk52
+var EntityType_MEDICAL_CONDITION = &s0cF5
+var EntityType_PROTECTED_HEALTH_INFORMATION = &sREw2
+var EntityType_TEST_TREATMENT_PROCEDURE = &sC8N7
+var EntityType_ANATOMY = &suS8M
+var EntityType_TIME_EXPRESSION = &sVFTX
+var EntityType_BEHAVIORAL_ENVIRONMENTAL_SOCIAL = &s83xA
+
+var _Float = &sCA4B
+
+var _IamRoleArn = &sXW48
+
+var ICD10CMAttribute = &sLNj9
+var ICD10CMAttribute_Type = &sFMyk
+var ICD10CMAttribute_Score = &saBXd
+var ICD10CMAttribute_RelationshipScore = &sXnC8
+var ICD10CMAttribute_Id = &sf7O1
+var ICD10CMAttribute_BeginOffset = &sUnFW
+var ICD10CMAttribute_EndOffset = &ssyog
+var ICD10CMAttribute_Text = &sEk0G
+var ICD10CMAttribute_Traits = &sJb3k
+var ICD10CMAttribute_Category = &sIwg1
+var ICD10CMAttribute_RelationshipType = &sjkv3
+
+var _ICD10CMAttributeList = &sGw9k
+var _ICD10CMAttributeList_member = &svNh4
+
+var ICD10CMAttributeType = &sXSrC
+var ICD10CMAttributeType_ACUITY = &spVcz
+var ICD10CMAttributeType_DIRECTION = &sLqT3
+var ICD10CMAttributeType_SYSTEM_ORGAN_SITE = &srJLM
+var ICD10CMAttributeType_QUALITY = &seUxm
+var ICD10CMAttributeType_QUANTITY = &sllJe
+var ICD10CMAttributeType_TIME_TO_DX_NAME = &sZvWh
+var ICD10CMAttributeType_TIME_EXPRESSION = &sX8yS
+
+var ICD10CMConcept = &sldXS
+var ICD10CMConcept_Description = &sva8f
+var ICD10CMConcept_Code = &ssU9D
+var ICD10CMConcept_Score = &sdE7w
+
+var _ICD10CMConceptList = &sx6pp
+var _ICD10CMConceptList_member = &skhlI
+
+var ICD10CMEntity = &snYZl
+var ICD10CMEntity_Id = &sH1bQ
+var ICD10CMEntity_Text = &seJbw
+var ICD10CMEntity_Category = &sLDgg
+var ICD10CMEntity_Type = &sOfYP
+var ICD10CMEntity_Score = &s0FlL
+var ICD10CMEntity_BeginOffset = &saTvg
+var ICD10CMEntity_EndOffset = &sa7QY
+var ICD10CMEntity_Attributes = &sRFyT
+var ICD10CMEntity_Traits = &skQpk
+var ICD10CMEntity_ICD10CMConcepts = &s6o71
+
+var ICD10CMEntityCategory = &sxDlp
+var ICD10CMEntityCategory_MEDICAL_CONDITION = &sKT8o
+
+var _ICD10CMEntityList = &skT78
+var _ICD10CMEntityList_member = &s68cc
+
+var ICD10CMEntityType = &swboi
+var ICD10CMEntityType_DX_NAME = &sSjng
+var ICD10CMEntityType_TIME_EXPRESSION = &s2mrg
+
+var ICD10CMRelationshipType = &s8tEX
+var ICD10CMRelationshipType_OVERLAP = &srKxI
+var ICD10CMRelationshipType_SYSTEM_ORGAN_SITE = &sZ2ln
+var ICD10CMRelationshipType_QUALITY = &snmPw
+
+var ICD10CMTrait = &sglRw
+var ICD10CMTrait_Name = &sYMoK
+var ICD10CMTrait_Score = &sBKo5
+
+var _ICD10CMTraitList = &sCA5K
+var _ICD10CMTraitList_member = &sIsZv
+
+var ICD10CMTraitName = &s21uY
+var ICD10CMTraitName_NEGATION = &skdb8
+var ICD10CMTraitName_DIAGNOSIS = &sgcua
+var ICD10CMTraitName_SIGN = &sGEJv
+var ICD10CMTraitName_SYMPTOM = &sNIAu
+var ICD10CMTraitName_PERTAINS_TO_FAMILY = &s0UOf
+var ICD10CMTraitName_HYPOTHETICAL = &ssIwZ
+var ICD10CMTraitName_LOW_CONFIDENCE = &s3s5h
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Bucket = &sjO5V
+var InputDataConfig_S3Key = &sf7Jq
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidEncodingException = &snlyU
+var InvalidEncodingException_Message = &sPnKO
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETED = &sx2aP
+var JobStatus_PARTIAL_SUCCESS = &sTjq1
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_STOP_REQUESTED = &sW4Ga
+var JobStatus_STOPPED = &sb8qm
+
+var _KMSKey = &ssis7
+
+var LanguageCode = &sKspc
+var LanguageCode_EN = &sFegL
+
+var _ManifestFilePath = &sURKc
+
+var _MaxResultsInteger = &sdmBR
+
+var _ModelVersion = &so6Di
+
+var _OntologyLinkingBoundedLengthString = &sNsD9
+
+var OutputDataConfig = &ssBLF
+var OutputDataConfig_S3Bucket = &seoos
+var OutputDataConfig_S3Key = &sVbGX
+
+var RelationshipType = &scKJ4
+var RelationshipType_EVERY = &s96OQ
+var RelationshipType_WITH_DOSAGE = &s4eK4
+var RelationshipType_ADMINISTERED_VIA = &so4vQ
+var RelationshipType_FOR = &suf6r
+var RelationshipType_NEGATIVE = &sovj8
+var RelationshipType_OVERLAP = &sTfKS
+var RelationshipType_DOSAGE = &sGUNY
+var RelationshipType_ROUTE_OR_MODE = &szx3A
+var RelationshipType_FORM = &s6mDX
+var RelationshipType_FREQUENCY = &srifV
+var RelationshipType_DURATION = &srvKZ
+var RelationshipType_STRENGTH = &sOSlo
+var RelationshipType_RATE = &siWZh
+var RelationshipType_ACUITY = &smua1
+var RelationshipType_TEST_VALUE = &so44w
+var RelationshipType_TEST_UNITS = &sj0Ir
+var RelationshipType_TEST_UNIT = &sMmfY
+var RelationshipType_DIRECTION = &s8i8e
+var RelationshipType_SYSTEM_ORGAN_SITE = &sXo4V
+var RelationshipType_AMOUNT = &sCeqP
+var RelationshipType_USAGE = &s4S6S
+var RelationshipType_QUALITY = &sXkb5
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RxNormAttribute = &seaJR
+var RxNormAttribute_Type = &sTdye
+var RxNormAttribute_Score = &sQPcO
+var RxNormAttribute_RelationshipScore = &s58Bx
+var RxNormAttribute_Id = &sy4LP
+var RxNormAttribute_BeginOffset = &s0HYn
+var RxNormAttribute_EndOffset = &seYkc
+var RxNormAttribute_Text = &sxVkV
+var RxNormAttribute_Traits = &sFs6o
+
+var _RxNormAttributeList = &sdSxy
+var _RxNormAttributeList_member = &sUSyv
+
+var RxNormAttributeType = &svIMX
+var RxNormAttributeType_DOSAGE = &slBuf
+var RxNormAttributeType_DURATION = &s3XNH
+var RxNormAttributeType_FORM = &sTGDL
+var RxNormAttributeType_FREQUENCY = &sixNQ
+var RxNormAttributeType_RATE = &scS89
+var RxNormAttributeType_ROUTE_OR_MODE = &szWlD
+var RxNormAttributeType_STRENGTH = &st7Ab
+
+var RxNormConcept = &sSSaJ
+var RxNormConcept_Description = &s8Zd8
+var RxNormConcept_Code = &sDbq3
+var RxNormConcept_Score = &sUSVz
+
+var _RxNormConceptList = &spbBR
+var _RxNormConceptList_member = &sbDtn
+
+var RxNormEntity = &s6ryP
+var RxNormEntity_Id = &sAnPk
+var RxNormEntity_Text = &sE0Z4
+var RxNormEntity_Category = &sxg4V
+var RxNormEntity_Type = &suH52
+var RxNormEntity_Score = &sM7dL
+var RxNormEntity_BeginOffset = &swe7d
+var RxNormEntity_EndOffset = &s3RkZ
+var RxNormEntity_Attributes = &sa2Je
+var RxNormEntity_Traits = &sGAYO
+var RxNormEntity_RxNormConcepts = &sO7Ul
+
+var RxNormEntityCategory = &ssD7F
+var RxNormEntityCategory_MEDICATION = &saAkg
+
+var _RxNormEntityList = &sbSb2
+var _RxNormEntityList_member = &sPIJR
+
+var RxNormEntityType = &sL5W7
+var RxNormEntityType_BRAND_NAME = &sKMhz
+var RxNormEntityType_GENERIC_NAME = &sRzHT
+
+var RxNormTrait = &s07LF
+var RxNormTrait_Name = &sN0KC
+var RxNormTrait_Score = &shrnG
+
+var _RxNormTraitList = &su2z7
+var _RxNormTraitList_member = &sfNXP
+
+var RxNormTraitName = &sIUFy
+var RxNormTraitName_NEGATION = &sN1nZ
+var RxNormTraitName_PAST_HISTORY = &svu4W
+
+var _S3Bucket = &sQbiU
+
+var _S3Key = &sy6pM
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var SNOMEDCTAttribute = &s7bFe
+var SNOMEDCTAttribute_Category = &siGdL
+var SNOMEDCTAttribute_Type = &sxg3Z
+var SNOMEDCTAttribute_Score = &szSyM
+var SNOMEDCTAttribute_RelationshipScore = &spn2a
+var SNOMEDCTAttribute_RelationshipType = &sqAUU
+var SNOMEDCTAttribute_Id = &s5K6B
+var SNOMEDCTAttribute_BeginOffset = &syQ4r
+var SNOMEDCTAttribute_EndOffset = &stfXx
+var SNOMEDCTAttribute_Text = &s4vQt
+var SNOMEDCTAttribute_Traits = &sgS05
+var SNOMEDCTAttribute_SNOMEDCTConcepts = &sgcSi
+
+var _SNOMEDCTAttributeList = &sTdEu
+var _SNOMEDCTAttributeList_member = &s3kTt
+
+var SNOMEDCTAttributeType = &sekqO
+var SNOMEDCTAttributeType_ACUITY = &sQNdP
+var SNOMEDCTAttributeType_QUALITY = &sNoVq
+var SNOMEDCTAttributeType_DIRECTION = &sZSxc
+var SNOMEDCTAttributeType_SYSTEM_ORGAN_SITE = &sMCfK
+var SNOMEDCTAttributeType_TEST_VALUE = &sGhbM
+var SNOMEDCTAttributeType_TEST_UNIT = &sN7y0
+
+var SNOMEDCTConcept = &sfp3n
+var SNOMEDCTConcept_Description = &szw6y
+var SNOMEDCTConcept_Code = &s1RQ0
+var SNOMEDCTConcept_Score = &sWoQE
+
+var _SNOMEDCTConceptList = &s6e6I
+var _SNOMEDCTConceptList_member = &sO3wU
+
+var SNOMEDCTDetails = &swJ2H
+var SNOMEDCTDetails_Edition = &saYEp
+var SNOMEDCTDetails_Language = &sG7n6
+var SNOMEDCTDetails_VersionDate = &sFliS
+
+var SNOMEDCTEntity = &s7zu2
+var SNOMEDCTEntity_Id = &sLYYC
+var SNOMEDCTEntity_Text = &sX65y
+var SNOMEDCTEntity_Category = &sZAcQ
+var SNOMEDCTEntity_Type = &sB2hH
+var SNOMEDCTEntity_Score = &skn55
+var SNOMEDCTEntity_BeginOffset = &soTk7
+var SNOMEDCTEntity_EndOffset = &stt3v
+var SNOMEDCTEntity_Attributes = &sCwBu
+var SNOMEDCTEntity_Traits = &sQDLf
+var SNOMEDCTEntity_SNOMEDCTConcepts = &smAFs
+
+var SNOMEDCTEntityCategory = &sPFHF
+var SNOMEDCTEntityCategory_MEDICAL_CONDITION = &s1y47
+var SNOMEDCTEntityCategory_ANATOMY = &s4b8o
+var SNOMEDCTEntityCategory_TEST_TREATMENT_PROCEDURE = &s8txu
+
+var _SNOMEDCTEntityList = &sbDNR
+var _SNOMEDCTEntityList_member = &s8pzh
+
+var SNOMEDCTEntityType = &sDNLi
+var SNOMEDCTEntityType_DX_NAME = &s1q9c
+var SNOMEDCTEntityType_TEST_NAME = &sO6vE
+var SNOMEDCTEntityType_PROCEDURE_NAME = &sowOA
+var SNOMEDCTEntityType_TREATMENT_NAME = &sTRje
+
+var SNOMEDCTRelationshipType = &segqj
+var SNOMEDCTRelationshipType_ACUITY = &sCvqN
+var SNOMEDCTRelationshipType_QUALITY = &syMdu
+var SNOMEDCTRelationshipType_TEST_VALUE = &sEQi6
+var SNOMEDCTRelationshipType_TEST_UNITS = &s3nTE
+var SNOMEDCTRelationshipType_DIRECTION = &s6Ve4
+var SNOMEDCTRelationshipType_SYSTEM_ORGAN_SITE = &sQ583
+var SNOMEDCTRelationshipType_TEST_UNIT = &sgmmT
+
+var SNOMEDCTTrait = &s5yWa
+var SNOMEDCTTrait_Name = &sMJHt
+var SNOMEDCTTrait_Score = &sLiqE
+
+var _SNOMEDCTTraitList = &swc2l
+var _SNOMEDCTTraitList_member = &s7v50
+
+var SNOMEDCTTraitName = &slyyR
+var SNOMEDCTTraitName_NEGATION = &s9xxR
+var SNOMEDCTTraitName_DIAGNOSIS = &sc3Q5
+var SNOMEDCTTraitName_SIGN = &sm8BU
+var SNOMEDCTTraitName_SYMPTOM = &sw9eP
+var SNOMEDCTTraitName_PERTAINS_TO_FAMILY = &s50J0
+var SNOMEDCTTraitName_HYPOTHETICAL = &ssvDt
+var SNOMEDCTTraitName_LOW_CONFIDENCE = &s0FSf
+var SNOMEDCTTraitName_PAST_HISTORY = &skIYr
+var SNOMEDCTTraitName_FUTURE = &syJ18
+
+var _String = &sLdlk
+
+var TextSizeLimitExceededException = &sikxL
+var TextSizeLimitExceededException_Message = &skM8I
+
+var _Timestamp = &snIVj
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var Trait = &s4E9S
+var Trait_Name = &sJ416
+var Trait_Score = &saZ1E
+
+var _TraitList = &sXo71
+var _TraitList_member = &swxqT
+
+var UnmappedAttribute = &s7oRr
+var UnmappedAttribute_Type = &sXQHY
+var UnmappedAttribute_Attribute = &s0zWa
+
+var _UnmappedAttributeList = &sgnln
+var _UnmappedAttributeList_member = &sWHdn
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var DescribeEntitiesDetectionV2JobRequest = &sijTz
+var DescribeEntitiesDetectionV2JobRequest_JobId = &sibnC
+
+var DescribeEntitiesDetectionV2JobResponse = &srjrr
+var DescribeEntitiesDetectionV2JobResponse_ComprehendMedicalAsyncJobProperties = &s8itN
+
+var DescribeICD10CMInferenceJobRequest = &sbBCl
+var DescribeICD10CMInferenceJobRequest_JobId = &sA06s
+
+var DescribeICD10CMInferenceJobResponse = &sVQXI
+var DescribeICD10CMInferenceJobResponse_ComprehendMedicalAsyncJobProperties = &s8ail
+
+var DescribePHIDetectionJobRequest = &s88fj
+var DescribePHIDetectionJobRequest_JobId = &sjleY
+
+var DescribePHIDetectionJobResponse = &sgzM5
+var DescribePHIDetectionJobResponse_ComprehendMedicalAsyncJobProperties = &sNkPm
+
+var DescribeRxNormInferenceJobRequest = &snnoa
+var DescribeRxNormInferenceJobRequest_JobId = &sFiGW
+
+var DescribeRxNormInferenceJobResponse = &skhFE
+var DescribeRxNormInferenceJobResponse_ComprehendMedicalAsyncJobProperties = &sGQtW
+
+var DescribeSNOMEDCTInferenceJobRequest = &sl1FV
+var DescribeSNOMEDCTInferenceJobRequest_JobId = &s6S55
+
+var DescribeSNOMEDCTInferenceJobResponse = &s2Fiu
+var DescribeSNOMEDCTInferenceJobResponse_ComprehendMedicalAsyncJobProperties = &s6e6T
+
+var DetectEntitiesRequest = &szBde
+var DetectEntitiesRequest_Text = &se2kk
+
+var DetectEntitiesResponse = &szsHY
+var DetectEntitiesResponse_Entities = &sEITS
+var DetectEntitiesResponse_UnmappedAttributes = &sM2mI
+var DetectEntitiesResponse_PaginationToken = &sdsJ6
+var DetectEntitiesResponse_ModelVersion = &sgqZe
+
+var DetectEntitiesV2Request = &shQto
+var DetectEntitiesV2Request_Text = &siPVl
+
+var DetectEntitiesV2Response = &sbnjI
+var DetectEntitiesV2Response_Entities = &sHLC4
+var DetectEntitiesV2Response_UnmappedAttributes = &s0deC
+var DetectEntitiesV2Response_PaginationToken = &swjCy
+var DetectEntitiesV2Response_ModelVersion = &s2eNn
+
+var DetectPHIRequest = &sQOq9
+var DetectPHIRequest_Text = &suJD9
+
+var DetectPHIResponse = &sqbEA
+var DetectPHIResponse_Entities = &sTW3M
+var DetectPHIResponse_PaginationToken = &svAD9
+var DetectPHIResponse_ModelVersion = &sOknz
+
+var InferICD10CMRequest = &sOaxs
+var InferICD10CMRequest_Text = &syGYo
+
+var InferICD10CMResponse = &sNHmw
+var InferICD10CMResponse_Entities = &sDoIo
+var InferICD10CMResponse_PaginationToken = &sIPeo
+var InferICD10CMResponse_ModelVersion = &sZu1p
+
+var InferRxNormRequest = &srbQg
+var InferRxNormRequest_Text = &sgrlP
+
+var InferRxNormResponse = &svW4d
+var InferRxNormResponse_Entities = &s25Je
+var InferRxNormResponse_PaginationToken = &sdVVd
+var InferRxNormResponse_ModelVersion = &sJTtp
+
+var InferSNOMEDCTRequest = &sZoT1
+var InferSNOMEDCTRequest_Text = &s4HNC
+
+var InferSNOMEDCTResponse = &sJlz1
+var InferSNOMEDCTResponse_Entities = &shmfG
+var InferSNOMEDCTResponse_PaginationToken = &spVM4
+var InferSNOMEDCTResponse_ModelVersion = &s85VK
+var InferSNOMEDCTResponse_SNOMEDCTDetails = &sdWr8
+var InferSNOMEDCTResponse_Characters = &sq8Rf
+
+var ListEntitiesDetectionV2JobsRequest = &spnwV
+var ListEntitiesDetectionV2JobsRequest_Filter = &smJ1C
+var ListEntitiesDetectionV2JobsRequest_NextToken = &sJXIt
+var ListEntitiesDetectionV2JobsRequest_MaxResults = &srPDH
+
+var ListEntitiesDetectionV2JobsResponse = &sbvfN
+var ListEntitiesDetectionV2JobsResponse_ComprehendMedicalAsyncJobPropertiesList = &slogH
+var ListEntitiesDetectionV2JobsResponse_NextToken = &s00Ou
+
+var ListICD10CMInferenceJobsRequest = &sgwe5
+var ListICD10CMInferenceJobsRequest_Filter = &sjbIn
+var ListICD10CMInferenceJobsRequest_NextToken = &siwBo
+var ListICD10CMInferenceJobsRequest_MaxResults = &sKyD8
+
+var ListICD10CMInferenceJobsResponse = &s8Wvh
+var ListICD10CMInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = &sSOh3
+var ListICD10CMInferenceJobsResponse_NextToken = &soiBy
+
+var ListPHIDetectionJobsRequest = &s3hpq
+var ListPHIDetectionJobsRequest_Filter = &ssG2X
+var ListPHIDetectionJobsRequest_NextToken = &svpvb
+var ListPHIDetectionJobsRequest_MaxResults = &sq556
+
+var ListPHIDetectionJobsResponse = &serH1
+var ListPHIDetectionJobsResponse_ComprehendMedicalAsyncJobPropertiesList = &soMLv
+var ListPHIDetectionJobsResponse_NextToken = &sJgYj
+
+var ListRxNormInferenceJobsRequest = &ssrGq
+var ListRxNormInferenceJobsRequest_Filter = &sGwmG
+var ListRxNormInferenceJobsRequest_NextToken = &sUdTY
+var ListRxNormInferenceJobsRequest_MaxResults = &sAh1R
+
+var ListRxNormInferenceJobsResponse = &szsUm
+var ListRxNormInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = &sNGjN
+var ListRxNormInferenceJobsResponse_NextToken = &skHnZ
+
+var ListSNOMEDCTInferenceJobsRequest = &sT217
+var ListSNOMEDCTInferenceJobsRequest_Filter = &sqXIR
+var ListSNOMEDCTInferenceJobsRequest_NextToken = &s9O6t
+var ListSNOMEDCTInferenceJobsRequest_MaxResults = &syPYl
+
+var ListSNOMEDCTInferenceJobsResponse = &s3nb3
+var ListSNOMEDCTInferenceJobsResponse_ComprehendMedicalAsyncJobPropertiesList = &st3q9
+var ListSNOMEDCTInferenceJobsResponse_NextToken = &sMdnH
+
+var StartEntitiesDetectionV2JobRequest = &shrDA
+var StartEntitiesDetectionV2JobRequest_InputDataConfig = &sJM3J
+var StartEntitiesDetectionV2JobRequest_OutputDataConfig = &ss9FI
+var StartEntitiesDetectionV2JobRequest_DataAccessRoleArn = &sUtRa
+var StartEntitiesDetectionV2JobRequest_JobName = &sGwyo
+var StartEntitiesDetectionV2JobRequest_ClientRequestToken = &snEgX
+var StartEntitiesDetectionV2JobRequest_KMSKey = &sCTXD
+var StartEntitiesDetectionV2JobRequest_LanguageCode = &sE7of
+
+var StartEntitiesDetectionV2JobResponse = &stLBU
+var StartEntitiesDetectionV2JobResponse_JobId = &scwiM
+
+var StartICD10CMInferenceJobRequest = &sMRSy
+var StartICD10CMInferenceJobRequest_InputDataConfig = &shYCl
+var StartICD10CMInferenceJobRequest_OutputDataConfig = &sVJUa
+var StartICD10CMInferenceJobRequest_DataAccessRoleArn = &skQS0
+var StartICD10CMInferenceJobRequest_JobName = &saSLG
+var StartICD10CMInferenceJobRequest_ClientRequestToken = &swnQ8
+var StartICD10CMInferenceJobRequest_KMSKey = &sRIiP
+var StartICD10CMInferenceJobRequest_LanguageCode = &sqdR5
+
+var StartICD10CMInferenceJobResponse = &sghxc
+var StartICD10CMInferenceJobResponse_JobId = &sAQvw
+
+var StartPHIDetectionJobRequest = &sUOM5
+var StartPHIDetectionJobRequest_InputDataConfig = &spBOl
+var StartPHIDetectionJobRequest_OutputDataConfig = &sDExn
+var StartPHIDetectionJobRequest_DataAccessRoleArn = &sxDGl
+var StartPHIDetectionJobRequest_JobName = &s7Z26
+var StartPHIDetectionJobRequest_ClientRequestToken = &sF7MD
+var StartPHIDetectionJobRequest_KMSKey = &salXV
+var StartPHIDetectionJobRequest_LanguageCode = &sPPAs
+
+var StartPHIDetectionJobResponse = &sEWoy
+var StartPHIDetectionJobResponse_JobId = &sGroV
+
+var StartRxNormInferenceJobRequest = &sjF1W
+var StartRxNormInferenceJobRequest_InputDataConfig = &s3yjN
+var StartRxNormInferenceJobRequest_OutputDataConfig = &sU47L
+var StartRxNormInferenceJobRequest_DataAccessRoleArn = &soJTX
+var StartRxNormInferenceJobRequest_JobName = &sOmQB
+var StartRxNormInferenceJobRequest_ClientRequestToken = &sFcpj
+var StartRxNormInferenceJobRequest_KMSKey = &sCd84
+var StartRxNormInferenceJobRequest_LanguageCode = &sxohE
+
+var StartRxNormInferenceJobResponse = &sTHuJ
+var StartRxNormInferenceJobResponse_JobId = &sz9am
+
+var StartSNOMEDCTInferenceJobRequest = &squiL
+var StartSNOMEDCTInferenceJobRequest_InputDataConfig = &sk537
+var StartSNOMEDCTInferenceJobRequest_OutputDataConfig = &sdB0D
+var StartSNOMEDCTInferenceJobRequest_DataAccessRoleArn = &sdfn0
+var StartSNOMEDCTInferenceJobRequest_JobName = &sJ8iz
+var StartSNOMEDCTInferenceJobRequest_ClientRequestToken = &sccu2
+var StartSNOMEDCTInferenceJobRequest_KMSKey = &s6Csg
+var StartSNOMEDCTInferenceJobRequest_LanguageCode = &snwrz
+
+var StartSNOMEDCTInferenceJobResponse = &sAXpr
+var StartSNOMEDCTInferenceJobResponse_JobId = &sD0ED
+
+var StopEntitiesDetectionV2JobRequest = &slHHn
+var StopEntitiesDetectionV2JobRequest_JobId = &s8w5l
+
+var StopEntitiesDetectionV2JobResponse = &sBYTh
+var StopEntitiesDetectionV2JobResponse_JobId = &spaTJ
+
+var StopICD10CMInferenceJobRequest = &s8jRk
+var StopICD10CMInferenceJobRequest_JobId = &sQsCC
+
+var StopICD10CMInferenceJobResponse = &sZb8B
+var StopICD10CMInferenceJobResponse_JobId = &sk2PX
+
+var StopPHIDetectionJobRequest = &sDEMb
+var StopPHIDetectionJobRequest_JobId = &sCedK
+
+var StopPHIDetectionJobResponse = &sD08I
+var StopPHIDetectionJobResponse_JobId = &ssS2F
+
+var StopRxNormInferenceJobRequest = &sSZtD
+var StopRxNormInferenceJobRequest_JobId = &s88el
+
+var StopRxNormInferenceJobResponse = &sSgJn
+var StopRxNormInferenceJobResponse_JobId = &spCrp
+
+var StopSNOMEDCTInferenceJobRequest = &svmCM
+var StopSNOMEDCTInferenceJobRequest_JobId = &s23OW
+
+var StopSNOMEDCTInferenceJobResponse = &sqmMf
+var StopSNOMEDCTInferenceJobResponse_JobId = &sjBow
+
+var ComprehendMedical_20181030 = &smithy.ServiceSchema{Schema: &ssdED, Version: "2018-10-30"}

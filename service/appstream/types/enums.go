@@ -31,6 +31,7 @@ const (
 	ActionDomainPasswordSignin         Action = "DOMAIN_PASSWORD_SIGNIN"
 	ActionDomainSmartCardSignin        Action = "DOMAIN_SMART_CARD_SIGNIN"
 	ActionAutoTimeZoneRedirection      Action = "AUTO_TIME_ZONE_REDIRECTION"
+	ActionSmartCardRedirection         Action = "SMART_CARD_REDIRECTION"
 )
 
 // Values returns all known values for Action. Note that this can be expanded in
@@ -47,6 +48,7 @@ func (Action) Values() []Action {
 		"DOMAIN_PASSWORD_SIGNIN",
 		"DOMAIN_SMART_CARD_SIGNIN",
 		"AUTO_TIME_ZONE_REDIRECTION",
+		"SMART_CARD_REDIRECTION",
 	}
 }
 
@@ -363,6 +365,8 @@ const (
 	FleetErrorCodeSecurityGroupsNotFound                            FleetErrorCode = "SECURITY_GROUPS_NOT_FOUND"
 	FleetErrorCodeIgwNotAttached                                    FleetErrorCode = "IGW_NOT_ATTACHED"
 	FleetErrorCodeIamServiceRoleMissingDescribeSecurityGroupsAction FleetErrorCode = "IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION"
+	FleetErrorCodeInsufficientCapacityErrorFleetAz                  FleetErrorCode = "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ"
+	FleetErrorCodeOnDemandFleetSessionReservationError              FleetErrorCode = "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR"
 	FleetErrorCodeFleetStopped                                      FleetErrorCode = "FLEET_STOPPED"
 	FleetErrorCodeFleetInstanceProvisioningFailure                  FleetErrorCode = "FLEET_INSTANCE_PROVISIONING_FAILURE"
 	FleetErrorCodeDomainJoinErrorFileNotFound                       FleetErrorCode = "DOMAIN_JOIN_ERROR_FILE_NOT_FOUND"
@@ -402,6 +406,8 @@ func (FleetErrorCode) Values() []FleetErrorCode {
 		"SECURITY_GROUPS_NOT_FOUND",
 		"IGW_NOT_ATTACHED",
 		"IAM_SERVICE_ROLE_MISSING_DESCRIBE_SECURITY_GROUPS_ACTION",
+		"INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ",
+		"ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR",
 		"FLEET_STOPPED",
 		"FLEET_INSTANCE_PROVISIONING_FAILURE",
 		"DOMAIN_JOIN_ERROR_FILE_NOT_FOUND",
@@ -461,6 +467,23 @@ func (FleetType) Values() []FleetType {
 		"ALWAYS_ON",
 		"ON_DEMAND",
 		"ELASTIC",
+	}
+}
+
+type ImageBuilderAttribute string
+
+// Enum values for ImageBuilderAttribute
+const (
+	ImageBuilderAttributeAgentAccessConfig ImageBuilderAttribute = "AGENT_ACCESS_CONFIG"
+)
+
+// Values returns all known values for ImageBuilderAttribute. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ImageBuilderAttribute) Values() []ImageBuilderAttribute {
+	return []ImageBuilderAttribute{
+		"AGENT_ACCESS_CONFIG",
 	}
 }
 
@@ -682,6 +705,25 @@ func (MessageAction) Values() []MessageAction {
 	}
 }
 
+type NetworkOptimizerStatus string
+
+// Enum values for NetworkOptimizerStatus
+const (
+	NetworkOptimizerStatusEnabled  NetworkOptimizerStatus = "ENABLED"
+	NetworkOptimizerStatusDisabled NetworkOptimizerStatus = "DISABLED"
+)
+
+// Values returns all known values for NetworkOptimizerStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkOptimizerStatus) Values() []NetworkOptimizerStatus {
+	return []NetworkOptimizerStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type PackagingType string
 
 // Enum values for PackagingType
@@ -729,6 +771,7 @@ const (
 	PlatformTypeWindowsServer2019 PlatformType = "WINDOWS_SERVER_2019"
 	PlatformTypeWindowsServer2022 PlatformType = "WINDOWS_SERVER_2022"
 	PlatformTypeWindowsServer2025 PlatformType = "WINDOWS_SERVER_2025"
+	PlatformTypeWindows11         PlatformType = "WINDOWS_11"
 	PlatformTypeAmazonLinux2      PlatformType = "AMAZON_LINUX2"
 	PlatformTypeRhel8             PlatformType = "RHEL8"
 	PlatformTypeRockyLinux8       PlatformType = "ROCKY_LINUX8"
@@ -746,6 +789,7 @@ func (PlatformType) Values() []PlatformType {
 		"WINDOWS_SERVER_2019",
 		"WINDOWS_SERVER_2022",
 		"WINDOWS_SERVER_2025",
+		"WINDOWS_11",
 		"AMAZON_LINUX2",
 		"RHEL8",
 		"ROCKY_LINUX8",
@@ -881,20 +925,24 @@ type StackAttribute string
 
 // Enum values for StackAttribute
 const (
-	StackAttributeStorageConnectors           StackAttribute = "STORAGE_CONNECTORS"
-	StackAttributeStorageConnectorHomefolders StackAttribute = "STORAGE_CONNECTOR_HOMEFOLDERS"
-	StackAttributeStorageConnectorGoogleDrive StackAttribute = "STORAGE_CONNECTOR_GOOGLE_DRIVE"
-	StackAttributeStorageConnectorOneDrive    StackAttribute = "STORAGE_CONNECTOR_ONE_DRIVE"
-	StackAttributeRedirectUrl                 StackAttribute = "REDIRECT_URL"
-	StackAttributeFeedbackUrl                 StackAttribute = "FEEDBACK_URL"
-	StackAttributeThemeName                   StackAttribute = "THEME_NAME"
-	StackAttributeUserSettings                StackAttribute = "USER_SETTINGS"
-	StackAttributeEmbedHostDomains            StackAttribute = "EMBED_HOST_DOMAINS"
-	StackAttributeIamRoleArn                  StackAttribute = "IAM_ROLE_ARN"
-	StackAttributeAccessEndpoints             StackAttribute = "ACCESS_ENDPOINTS"
-	StackAttributeStreamingExperienceSettings StackAttribute = "STREAMING_EXPERIENCE_SETTINGS"
-	StackAttributeContentRedirection          StackAttribute = "CONTENT_REDIRECTION"
-	StackAttributeAgentAccessConfig           StackAttribute = "AGENT_ACCESS_CONFIG"
+	StackAttributeStorageConnectors              StackAttribute = "STORAGE_CONNECTORS"
+	StackAttributeStorageConnectorHomefolders    StackAttribute = "STORAGE_CONNECTOR_HOMEFOLDERS"
+	StackAttributeStorageConnectorGoogleDrive    StackAttribute = "STORAGE_CONNECTOR_GOOGLE_DRIVE"
+	StackAttributeStorageConnectorOneDrive       StackAttribute = "STORAGE_CONNECTOR_ONE_DRIVE"
+	StackAttributeRedirectUrl                    StackAttribute = "REDIRECT_URL"
+	StackAttributeFeedbackUrl                    StackAttribute = "FEEDBACK_URL"
+	StackAttributeThemeName                      StackAttribute = "THEME_NAME"
+	StackAttributeUserSettings                   StackAttribute = "USER_SETTINGS"
+	StackAttributeEmbedHostDomains               StackAttribute = "EMBED_HOST_DOMAINS"
+	StackAttributeIamRoleArn                     StackAttribute = "IAM_ROLE_ARN"
+	StackAttributeAccessEndpoints                StackAttribute = "ACCESS_ENDPOINTS"
+	StackAttributeStreamingExperienceSettings    StackAttribute = "STREAMING_EXPERIENCE_SETTINGS"
+	StackAttributeContentRedirection             StackAttribute = "CONTENT_REDIRECTION"
+	StackAttributeWebAuthnRedirection            StackAttribute = "WEB_AUTHN_REDIRECTION"
+	StackAttributeAgentAccessConfig              StackAttribute = "AGENT_ACCESS_CONFIG"
+	StackAttributeAgentAccessConfigKmsKeyArn     StackAttribute = "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
+	StackAttributeStorageConnectorAuthentication StackAttribute = "STORAGE_CONNECTOR_AUTHENTICATION"
+	StackAttributeNetworkOptimizerConfiguration  StackAttribute = "NETWORK_OPTIMIZER_CONFIGURATION"
 )
 
 // Values returns all known values for StackAttribute. Note that this can be
@@ -916,7 +964,11 @@ func (StackAttribute) Values() []StackAttribute {
 		"ACCESS_ENDPOINTS",
 		"STREAMING_EXPERIENCE_SETTINGS",
 		"CONTENT_REDIRECTION",
+		"WEB_AUTHN_REDIRECTION",
 		"AGENT_ACCESS_CONFIG",
+		"AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
+		"STORAGE_CONNECTOR_AUTHENTICATION",
+		"NETWORK_OPTIMIZER_CONFIGURATION",
 	}
 }
 
@@ -936,6 +988,26 @@ func (StackErrorCode) Values() []StackErrorCode {
 	return []StackErrorCode{
 		"STORAGE_CONNECTOR_ERROR",
 		"INTERNAL_SERVICE_ERROR",
+	}
+}
+
+type StorageConnectorAuthentication string
+
+// Enum values for StorageConnectorAuthentication
+const (
+	StorageConnectorAuthenticationForceReauthentication StorageConnectorAuthentication = "FORCE_REAUTHENTICATION"
+	StorageConnectorAuthenticationReuseCredentials      StorageConnectorAuthentication = "REUSE_CREDENTIALS"
+)
+
+// Values returns all known values for StorageConnectorAuthentication. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageConnectorAuthentication) Values() []StorageConnectorAuthentication {
+	return []StorageConnectorAuthentication{
+		"FORCE_REAUTHENTICATION",
+		"REUSE_CREDENTIALS",
 	}
 }
 

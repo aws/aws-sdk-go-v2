@@ -1,6 +1,3 @@
-POST /
+DELETE /data-catalogs/__Name__?DeleteCatalogOnly=true
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.DeleteDataCatalog
 
-{"DeleteCatalogOnly":true,"Name":"__Name__"}

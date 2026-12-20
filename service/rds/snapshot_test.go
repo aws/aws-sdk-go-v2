@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddDBClusterToDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AddDBClusterToDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AddRoleToDBCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddRoleToDBCluster(context.Background(), nil, func(o *Options) {
@@ -139,6 +151,18 @@ func TestCheckSnapshot_BacktrackDBCluster(t *testing.T) {
 	_, err := svc.BacktrackDBCluster(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "BacktrackDBCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CancelDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelDBCapacityReservation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -230,11 +254,47 @@ func TestCheckSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateBranch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBranch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateBranch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCustomDBEngineVersion(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateCustomDBEngineVersion")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDBCapacityReservation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -259,6 +319,30 @@ func TestCheckSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 	_, err := svc.CreateDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBClusterGroupSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDBClusterGroupSnapshot")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -470,11 +554,35 @@ func TestCheckSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteBranch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBranch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteBranch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCustomDBEngineVersion(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteCustomDBEngineVersion")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDataGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -511,6 +619,42 @@ func TestCheckSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 	_, err := svc.DeleteDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDBClusterGroupAutomatedBackup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroupSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteDBClusterGroupSnapshot")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -746,11 +890,59 @@ func TestCheckSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribeBranches(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBranches(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeBranches")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeCertificates(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeCertificates(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeCertificates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataGroupRestoreWindows(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDataGroupRestoreWindows")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDataGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDataGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBCapacityReservations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBCapacityReservations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBCapacityReservations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -787,6 +979,54 @@ func TestCheckSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 	_, err := svc.DescribeDBClusterEndpoints(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeDBClusterEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupAutomatedBackupMembers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBClusterGroupAutomatedBackupMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupAutomatedBackups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBClusterGroupAutomatedBackups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBClusterGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupSnapshots(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBClusterGroupSnapshots")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -835,6 +1075,18 @@ func TestCheckSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T) {
 	_, err := svc.DescribeDBClusterSnapshotAttributes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeDBClusterSnapshotAttributes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeDBClusterSnapshotDataGroups")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1406,6 +1658,30 @@ func TestCheckSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ModifyDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifyDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ModifyDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifyDBCapacityReservation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ModifyDBCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifyDBCluster(context.Background(), nil, func(o *Options) {
@@ -1423,6 +1699,18 @@ func TestCheckSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 	_, err := svc.ModifyDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ModifyDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ModifyDBClusterGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1634,6 +1922,18 @@ func TestCheckSnapshot_ModifyTenantDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_MoveDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.MoveDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "MoveDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PromoteReadReplica(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PromoteReadReplica(context.Background(), nil, func(o *Options) {
@@ -1711,6 +2011,18 @@ func TestCheckSnapshot_RegisterDBProxyTargets(t *testing.T) {
 	_, err := svc.RegisterDBProxyTargets(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RegisterDBProxyTargets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveDBClusterFromDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RemoveDBClusterFromDBClusterGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1826,6 +2138,30 @@ func TestCheckSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDBClusterGroupFromSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RestoreDBClusterGroupFromSnapshot")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDBClusterGroupToPointInTime(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RestoreDBClusterGroupToPointInTime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RestoreDBClusterToPointInTime(context.Background(), nil, func(o *Options) {
@@ -1867,6 +2203,18 @@ func TestCheckSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 	_, err := svc.RestoreDBInstanceToPointInTime(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "RestoreDBInstanceToPointInTime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ResyncIntegration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResyncIntegration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ResyncIntegration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2029,6 +2377,18 @@ func TestCheckSnapshot_SwitchoverReadReplica(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddDBClusterToDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AddDBClusterToDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_AddRoleToDBCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddRoleToDBCluster(context.Background(), nil, func(o *Options) {
@@ -2106,6 +2466,18 @@ func TestUpdateSnapshot_BacktrackDBCluster(t *testing.T) {
 	_, err := svc.BacktrackDBCluster(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "BacktrackDBCluster")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelDBCapacityReservation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2197,11 +2569,47 @@ func TestUpdateSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateBranch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateBranch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateBranch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCustomDBEngineVersion(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateCustomDBEngineVersion")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDBCapacityReservation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2226,6 +2634,30 @@ func TestUpdateSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 	_, err := svc.CreateDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDBClusterGroupSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDBClusterGroupSnapshot")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2437,11 +2869,35 @@ func TestUpdateSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteBranch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteBranch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteBranch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCustomDBEngineVersion(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteCustomDBEngineVersion")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDataGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2478,6 +2934,42 @@ func TestUpdateSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 	_, err := svc.DeleteDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDBClusterGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDBClusterGroupAutomatedBackup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteDBClusterGroupSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteDBClusterGroupSnapshot")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2713,11 +3205,59 @@ func TestUpdateSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DescribeBranches(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBranches(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeBranches")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DescribeCertificates(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeCertificates(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeCertificates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataGroupRestoreWindows(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDataGroupRestoreWindows")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDataGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDataGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDataGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBCapacityReservations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBCapacityReservations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBCapacityReservations")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2754,6 +3294,54 @@ func TestUpdateSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 	_, err := svc.DescribeDBClusterEndpoints(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeDBClusterEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupAutomatedBackupMembers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBClusterGroupAutomatedBackupMembers")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupAutomatedBackups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBClusterGroupAutomatedBackups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBClusterGroups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterGroupSnapshots(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBClusterGroupSnapshots")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2802,6 +3390,18 @@ func TestUpdateSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T) {
 	_, err := svc.DescribeDBClusterSnapshotAttributes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeDBClusterSnapshotAttributes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeDBClusterSnapshotDataGroups")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3373,6 +3973,30 @@ func TestUpdateSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ModifyDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifyDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ModifyDBCapacityReservation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDBCapacityReservation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifyDBCapacityReservation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ModifyDBCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ModifyDBCluster(context.Background(), nil, func(o *Options) {
@@ -3390,6 +4014,18 @@ func TestUpdateSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 	_, err := svc.ModifyDBClusterEndpoint(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ModifyDBClusterEndpoint")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ModifyDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ModifyDBClusterGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3601,6 +4237,18 @@ func TestUpdateSnapshot_ModifyTenantDatabase(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_MoveDataGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.MoveDataGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "MoveDataGroup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PromoteReadReplica(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PromoteReadReplica(context.Background(), nil, func(o *Options) {
@@ -3678,6 +4326,18 @@ func TestUpdateSnapshot_RegisterDBProxyTargets(t *testing.T) {
 	_, err := svc.RegisterDBProxyTargets(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RegisterDBProxyTargets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RemoveDBClusterFromDBClusterGroup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RemoveDBClusterFromDBClusterGroup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3793,6 +4453,30 @@ func TestUpdateSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDBClusterGroupFromSnapshot(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RestoreDBClusterGroupFromSnapshot")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDBClusterGroupToPointInTime(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RestoreDBClusterGroupToPointInTime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RestoreDBClusterToPointInTime(context.Background(), nil, func(o *Options) {
@@ -3834,6 +4518,18 @@ func TestUpdateSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 	_, err := svc.RestoreDBInstanceToPointInTime(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RestoreDBInstanceToPointInTime")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ResyncIntegration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResyncIntegration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ResyncIntegration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

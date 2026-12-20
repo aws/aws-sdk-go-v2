@@ -28,6 +28,7 @@ func (c *Client) UpdateEngagementContext(ctx context.Context, params *UpdateEnga
 	return out, nil
 }
 
+// Contains the request parameters for the UpdateEngagementContext operation.
 type UpdateEngagementContextInput struct {
 
 	// Specifies the catalog associated with the engagement context update request.
@@ -90,12 +91,15 @@ func (v *UpdateEngagementContextInput) SerializeMembers(s smithy.ShapeSerializer
 	if v.EngagementLastModifiedAt != nil {
 		s.WriteTime(schemas.UpdateEngagementContextRequest_EngagementLastModifiedAt, *v.EngagementLastModifiedAt)
 	}
-	serializeUpdateEngagementContextPayload(s, schemas.UpdateEngagementContextRequest_Payload, v.Payload)
+	if v.Payload != nil {
+		serializeUpdateEngagementContextPayload(s, schemas.UpdateEngagementContextRequest_Payload, v.Payload)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.UpdateEngagementContextRequest_Type, string(v.Type))
 	}
 }
 
+// Contains the response that the UpdateEngagementContext action returns.
 type UpdateEngagementContextOutput struct {
 
 	// The unique identifier of the engagement context that was updated.

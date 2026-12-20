@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	route53cust "github.com/aws/aws-sdk-go-v2/service/route53/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,18 @@ import (
 //
 // If you try to delete the same resource record set more than once in a single
 // change batch, Route 53 returns an InvalidChangeBatch error.
+//
+// # Protected Resource Record Sets
+//
+// If a resource record set protection exists for a name and type, Route 53
+// rejects any change in the change batch that creates, updates, or deletes a
+// resource record set with that name and type. Because change batches are
+// transactional, Route 53 rejects the entire request and returns an
+// InvalidChangeBatch error. Route 53 identifies each protected resource record set
+// in the error message and includes the protection's comment, if any. To make the
+// change, first delete the protection by using DeleteResourceRecordSetProtections
+// . To see which resource record sets are protected, use
+// ListResourceRecordSetProtections .
 //
 // # Traffic Flow
 //
@@ -124,6 +138,23 @@ type ChangeResourceRecordSetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeResourceRecordSetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeResourceRecordSetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeResourceRecordSetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeBatch != nil {
+		s.WriteStruct(schemas.ChangeResourceRecordSetsRequest_ChangeBatch)
+		v.ChangeBatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ChangeResourceRecordSetsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 // A complex type containing the response for the request.
 type ChangeResourceRecordSetsOutput struct {
 
@@ -143,13 +174,34 @@ type ChangeResourceRecordSetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeResourceRecordSetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeResourceRecordSetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeResourceRecordSetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.ChangeResourceRecordSetsResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ChangeResourceRecordSetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeResourceRecordSetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeResourceRecordSetsResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationChangeResourceRecordSetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpChangeResourceRecordSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeResourceRecordSets, schemas.ChangeResourceRecordSetsRequest, schemas.ChangeResourceRecordSetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpChangeResourceRecordSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeResourceRecordSets, schemas.ChangeResourceRecordSetsRequest, schemas.ChangeResourceRecordSetsResponse), output: &ChangeResourceRecordSetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -5,7 +5,9 @@ package partnercentralchannel
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -53,7 +55,41 @@ type CreateProgramManagementAccountInput struct {
 	// Key-value pairs to associate with the program management account.
 	Tags []types.Tag
 
+	// The type of the program management account (for example, resale billing
+	// transfer, managed services), required for the managed services provider program.
+	Type types.ProgramManagementAccountType
+
 	noSmithyDocumentSerde
+}
+
+func (v *CreateProgramManagementAccountInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProgramManagementAccountRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProgramManagementAccountInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_accountId, *v.AccountId)
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_catalog, *v.Catalog)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_clientToken, *v.ClientToken)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_displayName, *v.DisplayName)
+	}
+	if v.Program != "" {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_program, string(v.Program))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateProgramManagementAccountRequest_tags, v.Tags)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CreateProgramManagementAccountRequest_type, string(v.Type))
+	}
 }
 
 type CreateProgramManagementAccountOutput struct {
@@ -67,13 +103,34 @@ type CreateProgramManagementAccountOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateProgramManagementAccountOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateProgramManagementAccountResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateProgramManagementAccountOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProgramManagementAccountDetail != nil {
+		s.WriteStruct(schemas.CreateProgramManagementAccountResponse_programManagementAccountDetail)
+		v.ProgramManagementAccountDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateProgramManagementAccountOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateProgramManagementAccountResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateProgramManagementAccountResponse_programManagementAccountDetail:
+			v.ProgramManagementAccountDetail = &types.CreateProgramManagementAccountDetail{}
+			return v.ProgramManagementAccountDetail.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateProgramManagementAccountMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateProgramManagementAccount{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProgramManagementAccount, schemas.CreateProgramManagementAccountRequest, schemas.CreateProgramManagementAccountResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateProgramManagementAccount{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateProgramManagementAccount, schemas.CreateProgramManagementAccountRequest, schemas.CreateProgramManagementAccountResponse), output: &CreateProgramManagementAccountOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

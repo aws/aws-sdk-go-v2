@@ -31,6 +31,7 @@ func (c *Client) ListEngagementMembers(ctx context.Context, params *ListEngageme
 	return out, nil
 }
 
+// Contains the request parameters for the ListEngagementMembers operation.
 type ListEngagementMembersInput struct {
 
 	// The catalog related to the request.
@@ -73,6 +74,7 @@ func (v *ListEngagementMembersInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 }
 
+// Contains the response that the ListEngagementMembers action returns.
 type ListEngagementMembersOutput struct {
 
 	//  Provides a list of engagement members.
@@ -99,7 +101,9 @@ func (v *ListEngagementMembersOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListEngagementMembersOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEngagementMembers(s, schemas.ListEngagementMembersResponse_EngagementMemberList, v.EngagementMemberList)
+	if v.EngagementMemberList != nil {
+		serializeEngagementMembers(s, schemas.ListEngagementMembersResponse_EngagementMemberList, v.EngagementMemberList)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEngagementMembersResponse_NextToken, *v.NextToken)
 	}

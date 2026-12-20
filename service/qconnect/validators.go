@@ -1370,6 +1370,46 @@ func (m *validateOpQueryAssistant) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRegisterAssistantReplicaKey struct {
+}
+
+func (*validateOpRegisterAssistantReplicaKey) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRegisterAssistantReplicaKey) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RegisterAssistantReplicaKeyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRegisterAssistantReplicaKeyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRegisterKnowledgeBaseReplicaKey struct {
+}
+
+func (*validateOpRegisterKnowledgeBaseReplicaKey) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRegisterKnowledgeBaseReplicaKey) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RegisterKnowledgeBaseReplicaKeyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRegisterKnowledgeBaseReplicaKeyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRemoveAssistantAIAgent struct {
 }
 
@@ -2122,6 +2162,14 @@ func addOpQueryAssistantValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpQueryAssistant{}, middleware.After)
 }
 
+func addOpRegisterAssistantReplicaKeyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRegisterAssistantReplicaKey{}, middleware.After)
+}
+
+func addOpRegisterKnowledgeBaseReplicaKeyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRegisterKnowledgeBaseReplicaKey{}, middleware.After)
+}
+
 func addOpRemoveAssistantAIAgentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRemoveAssistantAIAgent{}, middleware.After)
 }
@@ -2670,6 +2718,102 @@ func validateContentFeedbackData(v types.ContentFeedbackData) error {
 	}
 }
 
+func validateContextConfiguration(v *types.ContextConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfiguration"}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateContextConfigurationList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextConfigurationEntry(v *types.ContextConfigurationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfigurationEntry"}
+	if v.DestinationConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationConfiguration"))
+	} else if v.DestinationConfiguration != nil {
+		if err := validateDestinationConfiguration(v.DestinationConfiguration); err != nil {
+			invalidParams.AddNested("DestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DataConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataConfiguration"))
+	} else if v.DataConfiguration != nil {
+		if err := validateDataConfiguration(v.DataConfiguration); err != nil {
+			invalidParams.AddNested("DataConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextConfigurationList(v []types.ContextConfigurationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfigurationList"}
+	for i := range v {
+		if err := validateContextConfigurationEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextDataDestinationConfiguration(v *types.ContextDataDestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextDataDestinationConfiguration"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextFulfillmentConfiguration(v types.ContextFulfillmentConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextFulfillmentConfiguration"}
+	switch uv := v.(type) {
+	case *types.ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration:
+		if err := validateDataRequestFulfillmentConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[dataRequestFulfillmentConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateConversationContext(v *types.ConversationContext) error {
 	if v == nil {
 		return nil
@@ -2685,6 +2829,43 @@ func validateConversationContext(v *types.ConversationContext) error {
 	}
 }
 
+func validateDataConfiguration(v *types.DataConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataConfiguration"}
+	if len(v.ContextFulfillmentTiming) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextFulfillmentTiming"))
+	}
+	if v.ContextFulfillmentConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextFulfillmentConfiguration"))
+	} else if v.ContextFulfillmentConfiguration != nil {
+		if err := validateContextFulfillmentConfiguration(v.ContextFulfillmentConfiguration); err != nil {
+			invalidParams.AddNested("ContextFulfillmentConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDataRequestFulfillmentConfiguration(v *types.DataRequestFulfillmentConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataRequestFulfillmentConfiguration"}
+	if len(v.DataRequestType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DataRequestType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDelegateAgentConfiguration(v *types.DelegateAgentConfiguration) error {
 	if v == nil {
 		return nil
@@ -2692,6 +2873,47 @@ func validateDelegateAgentConfiguration(v *types.DelegateAgentConfiguration) err
 	invalidParams := smithy.InvalidParamsError{Context: "DelegateAgentConfiguration"}
 	if v.AgentTarget == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AgentTarget"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestinationConfiguration(v *types.DestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DestinationConfiguration"}
+	if len(v.DestinationType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationType"))
+	}
+	if v.Destination == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Destination"))
+	} else if v.Destination != nil {
+		if err := validateDestinationTypeConfiguration(v.Destination); err != nil {
+			invalidParams.AddNested("Destination", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestinationTypeConfiguration(v types.DestinationTypeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DestinationTypeConfiguration"}
+	switch uv := v.(type) {
+	case *types.DestinationTypeConfigurationMemberContextData:
+		if err := validateContextDataDestinationConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[contextData]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3469,6 +3691,11 @@ func validateOrchestrationAIAgentConfiguration(v *types.OrchestrationAIAgentConf
 			invalidParams.AddNested("ToolConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.ContextConfiguration != nil {
+		if err := validateContextConfiguration(v.ContextConfiguration); err != nil {
+			invalidParams.AddNested("ContextConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.MultiAgentConfigurations != nil {
 		if err := validateMultiAgentConfigurationList(v.MultiAgentConfigurations); err != nil {
 			invalidParams.AddNested("MultiAgentConfigurations", err.(smithy.InvalidParamsError))
@@ -3805,6 +4032,38 @@ func validateQuickResponseSearchExpression(v *types.QuickResponseSearchExpressio
 	}
 }
 
+func validateReplicaKmsKey(v *types.ReplicaKmsKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReplicaKmsKey"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReplicaKmsKeyList(v []types.ReplicaKmsKey) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReplicaKmsKeyList"}
+	for i := range v {
+		if err := validateReplicaKmsKey(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRetrievalConfiguration(v *types.RetrievalConfiguration) error {
 	if v == nil {
 		return nil
@@ -4005,6 +4264,23 @@ func validateSemanticChunkingConfiguration(v *types.SemanticChunkingConfiguratio
 	}
 	if v.BreakpointPercentileThreshold == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("BreakpointPercentileThreshold"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateServerSideEncryptionConfiguration(v *types.ServerSideEncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ServerSideEncryptionConfiguration"}
+	if v.ReplicaKmsKeys != nil {
+		if err := validateReplicaKmsKeyList(v.ReplicaKmsKeys); err != nil {
+			invalidParams.AddNested("ReplicaKmsKeys", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4581,6 +4857,11 @@ func validateOpCreateAssistantInput(v *CreateAssistantInput) error {
 	if len(v.Type) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Type"))
 	}
+	if v.ServerSideEncryptionConfiguration != nil {
+		if err := validateServerSideEncryptionConfiguration(v.ServerSideEncryptionConfiguration); err != nil {
+			invalidParams.AddNested("ServerSideEncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -4652,6 +4933,11 @@ func validateOpCreateKnowledgeBaseInput(v *CreateKnowledgeBaseInput) error {
 	if v.VectorIngestionConfiguration != nil {
 		if err := validateVectorIngestionConfiguration(v.VectorIngestionConfiguration); err != nil {
 			invalidParams.AddNested("VectorIngestionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ServerSideEncryptionConfiguration != nil {
+		if err := validateServerSideEncryptionConfiguration(v.ServerSideEncryptionConfiguration); err != nil {
+			invalidParams.AddNested("ServerSideEncryptionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -5694,6 +5980,50 @@ func validateOpQueryAssistantInput(v *QueryAssistantInput) error {
 	if v.QueryInputData != nil {
 		if err := validateQueryInputData(v.QueryInputData); err != nil {
 			invalidParams.AddNested("QueryInputData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRegisterAssistantReplicaKeyInput(v *RegisterAssistantReplicaKeyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegisterAssistantReplicaKeyInput"}
+	if v.AssistantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssistantId"))
+	}
+	if v.ReplicaKmsKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReplicaKmsKey"))
+	} else if v.ReplicaKmsKey != nil {
+		if err := validateReplicaKmsKey(v.ReplicaKmsKey); err != nil {
+			invalidParams.AddNested("ReplicaKmsKey", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRegisterKnowledgeBaseReplicaKeyInput(v *RegisterKnowledgeBaseReplicaKeyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegisterKnowledgeBaseReplicaKeyInput"}
+	if v.KnowledgeBaseId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KnowledgeBaseId"))
+	}
+	if v.ReplicaKmsKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ReplicaKmsKey"))
+	} else if v.ReplicaKmsKey != nil {
+		if err := validateReplicaKmsKey(v.ReplicaKmsKey); err != nil {
+			invalidParams.AddNested("ReplicaKmsKey", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

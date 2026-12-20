@@ -7,129 +7,160 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DeleteConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "DeleteConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/@connections/{ConnectionId}",
-	Code: 204})
+const ns = "com.amazonaws.apigatewaymanagementapi"
 
-var GetConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "GetConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/@connections/{ConnectionId}",
-	Code: 200})
+const (
+	kb = smithy.ShapeTypeBlob
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
 
-var PostToConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "PostToConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/@connections/{ConnectionId}",
-	Code: 200})
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var _ApiGatewayManagementApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "ApiGatewayManagementApi",
-}, smithy.ShapeTypeService, 0)
-
-var ApiGatewayManagementApi = smithy.NewServiceSchema(_ApiGatewayManagementApi, "2018-11-29")
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var ___timestampIso8601 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "__timestampIso8601",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _Data = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "Data",
-}, smithy.ShapeTypeBlob, 0)
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 403})
-
-var GoneException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "GoneException",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 410})
-
-var Identity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "Identity",
-}, smithy.ShapeTypeStructure, 2)
-var Identity_SourceIp *smithy.Schema
-
-var Identity_UserAgent *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 429})
-
-var PayloadTooLargeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "PayloadTooLargeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 413})
-var PayloadTooLargeException_Message *smithy.Schema
-
-var DeleteConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "DeleteConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectionRequest_ConnectionId *smithy.Schema
-
-var GetConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "GetConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectionRequest_ConnectionId *smithy.Schema
-
-var GetConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "GetConnectionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetConnectionResponse_ConnectedAt *smithy.Schema
-
-var GetConnectionResponse_Identity *smithy.Schema
-
-var GetConnectionResponse_LastActiveAt *smithy.Schema
-
-var PostToConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.apigatewaymanagementapi",
-	Name:      "PostToConnectionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PostToConnectionRequest_Data *smithy.Schema
-
-var PostToConnectionRequest_ConnectionId *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Identity_SourceIp = Identity.AddMember("SourceIp", ___string, &smithytraits.JSONName{Name: "sourceIp"})
-
-	Identity_UserAgent = Identity.AddMember("UserAgent", ___string, &smithytraits.JSONName{Name: "userAgent"})
-
-	PayloadTooLargeException_Message = PayloadTooLargeException.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	DeleteConnectionRequest_ConnectionId = DeleteConnectionRequest.AddMember("ConnectionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectionRequest_ConnectionId = GetConnectionRequest.AddMember("ConnectionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectionResponse_ConnectedAt = GetConnectionResponse.AddMember("ConnectedAt", ___timestampIso8601, &smithytraits.JSONName{Name: "connectedAt"})
-
-	GetConnectionResponse_Identity = GetConnectionResponse.AddMember("Identity", Identity, &smithytraits.JSONName{Name: "identity"})
-
-	GetConnectionResponse_LastActiveAt = GetConnectionResponse.AddMember("LastActiveAt", ___timestampIso8601, &smithytraits.JSONName{Name: "lastActiveAt"})
-
-	PostToConnectionRequest_Data = PostToConnectionRequest.AddMember("Data", _Data, &smithytraits.HTTPPayload{})
-
-	PostToConnectionRequest_ConnectionId = PostToConnectionRequest.AddMember("ConnectionId", ___string, &smithytraits.HTTPLabel{})
-
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var egA3c,
+	eQGoK,
+	emFjR,
+	eLLp3,
+	eoC68,
+	eHB7o,
+	eo5sx,
+	ejwP3,
+	ezDyw,
+	euNQb, epWdE, ew37j,
+	eeC8n,
+	eBUyw, eCiZ8,
+	eVqCG, edPzf,
+	eKx5P, eWE9p,
+	eLxZc, eHQjS, eIU4m, eY1Dq,
+	e45h5, el6Gd, eVtov smithy.SchemaExtensions
+
+var igA3c = n("DeleteConnection")
+var iQGoK = n("GetConnection")
+var imFjR = n("PostToConnection")
+var iLLp3 = n("ApiGatewayManagementApi")
+var ioC68 = n("__string")
+var iHB7o = n("__timestampIso8601")
+var io5sx = n("Data")
+var ijwP3 = n("ForbiddenException")
+var izDyw = n("GoneException")
+var iuNQb = n("Identity")
+var ieC8n = n("LimitExceededException")
+var iBUyw = n("PayloadTooLargeException")
+var iVqCG = n("DeleteConnectionRequest")
+var iKx5P = n("GetConnectionRequest")
+var iLxZc = n("GetConnectionResponse")
+var i45h5 = n("PostToConnectionRequest")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/@connections/{ConnectionId}",
+	Code: 204}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/@connections/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/@connections/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 410}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "sourceIp"}}, DirectMask: 0x1}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "userAgent"}}, DirectMask: 0x1}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "connectedAt"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "identity"}}, DirectMask: 0x1}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "lastActiveAt"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x1}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+
+var muNQb = l(&spWdE, &sw37j)
+var mBUyw = l(&sCiZ8)
+var mVqCG = l(&sdPzf)
+var mKx5P = l(&sWE9p)
+var mLxZc = l(&sHQjS, &sIU4m, &sY1Dq)
+var m45h5 = l(&sl6Gd, &sVtov)
+
+var sgA3c = s(&igA3c, nil, &t1, kO, &egA3c)
+var sQGoK = s(&iQGoK, nil, &t2, kO, &eQGoK)
+var smFjR = s(&imFjR, nil, &t3, kO, &emFjR)
+var sLLp3 = s(&iLLp3, nil, nil, kV, &eLLp3)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sHB7o = s(&iHB7o, nil, &t4, kt, &eHB7o)
+var so5sx = s(&io5sx, nil, nil, kb, &eo5sx)
+var sjwP3 = s(&ijwP3, nil, &t5, kT, &ejwP3)
+var szDyw = s(&izDyw, nil, &t6, kT, &ezDyw)
+var suNQb = s(&iuNQb, &muNQb, nil, kT, &euNQb)
+var spWdE = f("SourceIp", &ioC68, nil, &t7, ks, &epWdE)
+var sw37j = f("UserAgent", &ioC68, nil, &t8, ks, &ew37j)
+var seC8n = s(&ieC8n, nil, &t9, kT, &eeC8n)
+var sBUyw = s(&iBUyw, &mBUyw, &t10, kT, &eBUyw)
+var sCiZ8 = f("Message", &ioC68, nil, &t11, ks, &eCiZ8)
+var sVqCG = s(&iVqCG, &mVqCG, nil, kT, &eVqCG)
+var sdPzf = f("ConnectionId", &ioC68, nil, &t12, ks, &edPzf)
+var sKx5P = s(&iKx5P, &mKx5P, nil, kT, &eKx5P)
+var sWE9p = f("ConnectionId", &ioC68, nil, &t12, ks, &eWE9p)
+var sLxZc = s(&iLxZc, &mLxZc, nil, kT, &eLxZc)
+var sHQjS = f("ConnectedAt", &iHB7o, nil, &t13, kt, &eHQjS)
+var sIU4m = f("Identity", &iuNQb, &muNQb, &t14, kT, &eIU4m)
+var sY1Dq = f("LastActiveAt", &iHB7o, nil, &t15, kt, &eY1Dq)
+var s45h5 = s(&i45h5, &m45h5, nil, kT, &e45h5)
+var sl6Gd = f("Data", &io5sx, nil, &t16, kb, &el6Gd)
+var sVtov = f("ConnectionId", &ioC68, nil, &t12, ks, &eVtov)
+
+var DeleteConnection = &sgA3c
+
+var GetConnection = &sQGoK
+
+var PostToConnection = &smFjR
+
+var _ApiGatewayManagementApi = &sLLp3
+
+var ___string = &soC68
+
+var ___timestampIso8601 = &sHB7o
+
+var _Data = &so5sx
+
+var ForbiddenException = &sjwP3
+
+var GoneException = &szDyw
+
+var Identity = &suNQb
+var Identity_SourceIp = &spWdE
+var Identity_UserAgent = &sw37j
+
+var LimitExceededException = &seC8n
+
+var PayloadTooLargeException = &sBUyw
+var PayloadTooLargeException_Message = &sCiZ8
+
+var DeleteConnectionRequest = &sVqCG
+var DeleteConnectionRequest_ConnectionId = &sdPzf
+
+var GetConnectionRequest = &sKx5P
+var GetConnectionRequest_ConnectionId = &sWE9p
+
+var GetConnectionResponse = &sLxZc
+var GetConnectionResponse_ConnectedAt = &sHQjS
+var GetConnectionResponse_Identity = &sIU4m
+var GetConnectionResponse_LastActiveAt = &sY1Dq
+
+var PostToConnectionRequest = &s45h5
+var PostToConnectionRequest_Data = &sl6Gd
+var PostToConnectionRequest_ConnectionId = &sVtov
+
+var ApiGatewayManagementApi = &smithy.ServiceSchema{Schema: &sLLp3, Version: "2018-11-29"}

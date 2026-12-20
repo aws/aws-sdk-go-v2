@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,18 @@ type GetDNSSECInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDNSSECInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDNSSECRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDNSSECInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.GetDNSSECRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type GetDNSSECOutput struct {
 
 	// The key-signing keys (KSKs) in your account.
@@ -53,13 +67,39 @@ type GetDNSSECOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDNSSECOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDNSSECResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDNSSECOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeySigningKeys != nil {
+		serializeKeySigningKeys(s, schemas.GetDNSSECResponse_KeySigningKeys, v.KeySigningKeys)
+	}
+	if v.Status != nil {
+		s.WriteStruct(schemas.GetDNSSECResponse_Status)
+		v.Status.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetDNSSECOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDNSSECResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDNSSECResponse_KeySigningKeys:
+			return deserializeKeySigningKeys(d, schemas.GetDNSSECResponse_KeySigningKeys, &v.KeySigningKeys)
+		case schemas.GetDNSSECResponse_Status:
+			v.Status = &types.DNSSECStatus{}
+			return v.Status.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDNSSECMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetDNSSEC{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDNSSEC, schemas.GetDNSSECRequest, schemas.GetDNSSECResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetDNSSEC{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDNSSEC, schemas.GetDNSSECRequest, schemas.GetDNSSECResponse), output: &GetDNSSECOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

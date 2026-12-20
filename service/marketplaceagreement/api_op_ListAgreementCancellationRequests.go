@@ -117,7 +117,9 @@ func (v *ListAgreementCancellationRequestsOutput) Serialize(s smithy.ShapeSerial
 }
 
 func (v *ListAgreementCancellationRequestsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAgreementCancellationRequestSummaryList(s, schemas.ListAgreementCancellationRequestsOutput_items, v.Items)
+	if v.Items != nil {
+		serializeAgreementCancellationRequestSummaryList(s, schemas.ListAgreementCancellationRequestsOutput_items, v.Items)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAgreementCancellationRequestsOutput_nextToken, *v.NextToken)
 	}
@@ -149,6 +151,9 @@ func (c *Client) addOperationListAgreementCancellationRequestsMiddlewares(stack 
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

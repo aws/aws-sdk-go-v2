@@ -4,2286 +4,1967 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelJobRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CancelJobRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/virtualclusters/{virtualClusterId}/jobruns/{id}",
-	Code: 200})
-
-var CreateJobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateJobTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/jobtemplates",
-	Code: 200})
-
-var CreateManagedEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateManagedEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/virtualclusters/{virtualClusterId}/endpoints",
-	Code: 200})
-
-var CreateSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/securityconfigurations",
-	Code: 200})
-
-var CreateVirtualCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateVirtualCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/virtualclusters",
-	Code: 200})
-
-var DeleteJobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteJobTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/jobtemplates/{id}",
-	Code: 200})
-
-var DeleteManagedEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteManagedEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/virtualclusters/{virtualClusterId}/endpoints/{id}",
-	Code: 200})
-
-var DeleteSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/securityconfigurations/{id}",
-	Code: 200})
-
-var DeleteVirtualCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteVirtualCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/virtualclusters/{id}",
-	Code: 200})
-
-var DescribeJobRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters/{virtualClusterId}/jobruns/{id}",
-	Code: 200})
-
-var DescribeJobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/jobtemplates/{id}",
-	Code: 200})
-
-var DescribeManagedEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeManagedEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters/{virtualClusterId}/endpoints/{id}",
-	Code: 200})
-
-var DescribeSecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeSecurityConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/securityconfigurations/{id}",
-	Code: 200})
-
-var DescribeVirtualCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeVirtualCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters/{id}",
-	Code: 200})
-
-var GetManagedEndpointSessionCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "GetManagedEndpointSessionCredentials",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/virtualclusters/{virtualClusterIdentifier}/endpoints/{endpointIdentifier}/credentials",
-	Code: 200})
-
-var ListJobRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobRuns",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters/{virtualClusterId}/jobruns",
-	Code: 200})
-
-var ListJobTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/jobtemplates",
-	Code: 200})
-
-var ListManagedEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListManagedEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters/{virtualClusterId}/endpoints",
-	Code: 200})
-
-var ListSecurityConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListSecurityConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/securityconfigurations",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListVirtualClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListVirtualClusters",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/virtualclusters",
-	Code: 200})
-
-var StartJobRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "StartJobRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/virtualclusters/{virtualClusterId}/jobruns",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateVirtualCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UpdateVirtualCluster",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/virtualclusters/{id}",
-	Code: 200})
-
-var _AwsChicagoWebService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "AwsChicagoWebService",
-}, smithy.ShapeTypeService, 0)
-
-var AwsChicagoWebService = smithy.NewServiceSchema(_AwsChicagoWebService, "2020-10-01")
-
-var _ACMCertArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ACMCertArn",
-}, smithy.ShapeTypeString, 0)
-
-var AllowAWSToRetainLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "AllowAWSToRetainLogs",
-}, smithy.ShapeTypeEnum, 2)
-var AllowAWSToRetainLogs_ENABLED *smithy.Schema
-
-var AllowAWSToRetainLogs_DISABLED *smithy.Schema
-
-var AuthenticationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "AuthenticationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AuthenticationConfiguration_identityCenterConfiguration *smithy.Schema
-
-var AuthenticationConfiguration_iamConfiguration *smithy.Schema
-
-var AuthorizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "AuthorizationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AuthorizationConfiguration_lakeFormationConfiguration *smithy.Schema
-
-var AuthorizationConfiguration_encryptionConfiguration *smithy.Schema
-
-var _Base64Encoded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Base64Encoded",
-}, smithy.ShapeTypeString, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Certificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Certificate",
-}, smithy.ShapeTypeStructure, 2)
-var Certificate_certificateArn *smithy.Schema
-
-var Certificate_certificateData *smithy.Schema
-
-var CertificateProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CertificateProviderType",
-}, smithy.ShapeTypeEnum, 1)
-var CertificateProviderType_PEM *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchMonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CloudWatchMonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CloudWatchMonitoringConfiguration_logGroupName *smithy.Schema
-
-var CloudWatchMonitoringConfiguration_logStreamNamePrefix *smithy.Schema
-
-var _ClusterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ClusterId",
-}, smithy.ShapeTypeString, 0)
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 3)
-var Configuration_classification *smithy.Schema
-
-var Configuration_properties *smithy.Schema
-
-var Configuration_configurations *smithy.Schema
-
-var _ConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationList_member *smithy.Schema
-
-var ConfigurationOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ConfigurationOverrides",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurationOverrides_applicationConfiguration *smithy.Schema
-
-var ConfigurationOverrides_monitoringConfiguration *smithy.Schema
-
-var ContainerInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ContainerInfo",
-}, smithy.ShapeTypeUnion, 1)
-var ContainerInfo_eksInfo *smithy.Schema
-
-var ContainerLogRotationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ContainerLogRotationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ContainerLogRotationConfiguration_rotationSize *smithy.Schema
-
-var ContainerLogRotationConfiguration_maxFilesToKeep *smithy.Schema
-
-var ContainerProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ContainerProvider",
-}, smithy.ShapeTypeStructure, 3)
-var ContainerProvider_type *smithy.Schema
-
-var ContainerProvider_id *smithy.Schema
-
-var ContainerProvider_info *smithy.Schema
-
-var ContainerProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ContainerProviderType",
-}, smithy.ShapeTypeEnum, 1)
-var ContainerProviderType_EKS *smithy.Schema
-
-var Credentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Credentials",
-}, smithy.ShapeTypeUnion, 1)
-var Credentials_token *smithy.Schema
-
-var _CredentialType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CredentialType",
-}, smithy.ShapeTypeString, 0)
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var EksInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EksInfo",
-}, smithy.ShapeTypeStructure, 2)
-var EksInfo_namespace *smithy.Schema
-
-var EksInfo_nodeLabel *smithy.Schema
-
-var EKSRequestThrottledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EKSRequestThrottledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var EKSRequestThrottledException_message *smithy.Schema
-
-var _EmrIdentityCenterApplicationARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EmrIdentityCenterApplicationARN",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var EncryptionConfiguration_inTransitEncryptionConfiguration *smithy.Schema
-
-var Endpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Endpoint",
-}, smithy.ShapeTypeStructure, 19)
-var Endpoint_id *smithy.Schema
-
-var Endpoint_name *smithy.Schema
-
-var Endpoint_arn *smithy.Schema
-
-var Endpoint_virtualClusterId *smithy.Schema
-
-var Endpoint_type *smithy.Schema
-
-var Endpoint_state *smithy.Schema
-
-var Endpoint_releaseLabel *smithy.Schema
-
-var Endpoint_executionRoleArn *smithy.Schema
-
-var Endpoint_certificateArn *smithy.Schema
-
-var Endpoint_certificateAuthority *smithy.Schema
-
-var Endpoint_configurationOverrides *smithy.Schema
-
-var Endpoint_serverUrl *smithy.Schema
-
-var Endpoint_authProxyUrl *smithy.Schema
-
-var Endpoint_createdAt *smithy.Schema
-
-var Endpoint_securityGroup *smithy.Schema
-
-var Endpoint_subnetIds *smithy.Schema
-
-var Endpoint_stateDetails *smithy.Schema
-
-var Endpoint_failureReason *smithy.Schema
-
-var Endpoint_tags *smithy.Schema
-
-var _EndpointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EndpointArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Endpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Endpoints",
-}, smithy.ShapeTypeList, 1)
-var _Endpoints_member *smithy.Schema
-
-var EndpointState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EndpointState",
-}, smithy.ShapeTypeEnum, 5)
-var EndpointState_CREATING *smithy.Schema
-
-var EndpointState_ACTIVE *smithy.Schema
-
-var EndpointState_TERMINATING *smithy.Schema
-
-var EndpointState_TERMINATED *smithy.Schema
-
-var EndpointState_TERMINATED_WITH_ERRORS *smithy.Schema
-
-var _EndpointStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EndpointStates",
-}, smithy.ShapeTypeList, 1)
-var _EndpointStates_member *smithy.Schema
-
-var _EndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EndpointType",
-}, smithy.ShapeTypeString, 0)
-
-var _EndpointTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EndpointTypes",
-}, smithy.ShapeTypeList, 1)
-var _EndpointTypes_member *smithy.Schema
-
-var _EntryPointArgument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EntryPointArgument",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EntryPointArguments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EntryPointArguments",
-}, smithy.ShapeTypeList, 1)
-var _EntryPointArguments_member *smithy.Schema
-
-var _EntryPointPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "EntryPointPath",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var FailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "FailureReason",
-}, smithy.ShapeTypeEnum, 4)
-var FailureReason_INTERNAL_ERROR *smithy.Schema
-
-var FailureReason_USER_ERROR *smithy.Schema
-
-var FailureReason_VALIDATION_ERROR *smithy.Schema
-
-var FailureReason_CLUSTER_UNAVAILABLE *smithy.Schema
-
-var IAMConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "IAMConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var IAMConfiguration_systemRole *smithy.Schema
-
-var _IAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "IAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdentityCenterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "IdentityCenterConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var IdentityCenterConfiguration_enableIdentityCenter *smithy.Schema
-
-var IdentityCenterConfiguration_identityCenterApplicationAssignmentRequired *smithy.Schema
-
-var IdentityCenterConfiguration_identityCenterInstanceARN *smithy.Schema
-
-var IdentityCenterConfiguration_emrIdentityCenterApplicationARN *smithy.Schema
-
-var _IdentityCenterInstanceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "IdentityCenterInstanceARN",
-}, smithy.ShapeTypeString, 0)
-
-var _InQueueJobLimitInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "InQueueJobLimitInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InTransitEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "InTransitEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InTransitEncryptionConfiguration_tlsCertificateConfiguration *smithy.Schema
-
-var _JavaInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JavaInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _JobArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobArn",
-}, smithy.ShapeTypeString, 0)
-
-var JobDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobDriver",
-}, smithy.ShapeTypeStructure, 2)
-var JobDriver_sparkSubmitJobDriver *smithy.Schema
-
-var JobDriver_sparkSqlJobDriver *smithy.Schema
-
-var _JobLimitInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobLimitInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var JobRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobRun",
-}, smithy.ShapeTypeStructure, 18)
-var JobRun_id *smithy.Schema
-
-var JobRun_name *smithy.Schema
-
-var JobRun_virtualClusterId *smithy.Schema
-
-var JobRun_arn *smithy.Schema
-
-var JobRun_state *smithy.Schema
-
-var JobRun_clientToken *smithy.Schema
-
-var JobRun_executionRoleArn *smithy.Schema
-
-var JobRun_releaseLabel *smithy.Schema
-
-var JobRun_configurationOverrides *smithy.Schema
-
-var JobRun_jobDriver *smithy.Schema
-
-var JobRun_createdAt *smithy.Schema
-
-var JobRun_createdBy *smithy.Schema
-
-var JobRun_finishedAt *smithy.Schema
-
-var JobRun_stateDetails *smithy.Schema
-
-var JobRun_failureReason *smithy.Schema
-
-var JobRun_tags *smithy.Schema
-
-var JobRun_retryPolicyConfiguration *smithy.Schema
-
-var JobRun_retryPolicyExecution *smithy.Schema
-
-var _JobRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobRuns",
-}, smithy.ShapeTypeList, 1)
-var _JobRuns_member *smithy.Schema
-
-var JobRunState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobRunState",
-}, smithy.ShapeTypeEnum, 7)
-var JobRunState_PENDING *smithy.Schema
-
-var JobRunState_SUBMITTED *smithy.Schema
-
-var JobRunState_RUNNING *smithy.Schema
-
-var JobRunState_FAILED *smithy.Schema
-
-var JobRunState_CANCELLED *smithy.Schema
-
-var JobRunState_CANCEL_PENDING *smithy.Schema
-
-var JobRunState_COMPLETED *smithy.Schema
-
-var _JobRunStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobRunStates",
-}, smithy.ShapeTypeList, 1)
-var _JobRunStates_member *smithy.Schema
-
-var JobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobTemplate",
-}, smithy.ShapeTypeStructure, 9)
-var JobTemplate_name *smithy.Schema
-
-var JobTemplate_id *smithy.Schema
-
-var JobTemplate_arn *smithy.Schema
-
-var JobTemplate_createdAt *smithy.Schema
-
-var JobTemplate_createdBy *smithy.Schema
-
-var JobTemplate_tags *smithy.Schema
-
-var JobTemplate_jobTemplateData *smithy.Schema
-
-var JobTemplate_kmsKeyArn *smithy.Schema
-
-var JobTemplate_decryptionError *smithy.Schema
-
-var _JobTemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobTemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var JobTemplateData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobTemplateData",
-}, smithy.ShapeTypeStructure, 6)
-var JobTemplateData_executionRoleArn *smithy.Schema
-
-var JobTemplateData_releaseLabel *smithy.Schema
-
-var JobTemplateData_configurationOverrides *smithy.Schema
-
-var JobTemplateData_jobDriver *smithy.Schema
-
-var JobTemplateData_parameterConfiguration *smithy.Schema
-
-var JobTemplateData_jobTags *smithy.Schema
-
-var _JobTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "JobTemplates",
-}, smithy.ShapeTypeList, 1)
-var _JobTemplates_member *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _KubernetesNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "KubernetesNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var LakeFormationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "LakeFormationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var LakeFormationConfiguration_authorizedSessionTagValue *smithy.Schema
-
-var LakeFormationConfiguration_secureNamespaceInfo *smithy.Schema
-
-var LakeFormationConfiguration_queryEngineRoleArn *smithy.Schema
-
-var _LogContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "LogContext",
-}, smithy.ShapeTypeString, 0)
-
-var _LogGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "LogGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var ManagedLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ManagedLogs",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedLogs_allowAWSToRetainLogs *smithy.Schema
-
-var ManagedLogs_encryptionKeyArn *smithy.Schema
-
-var _MaxFilesToKeep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "MaxFilesToKeep",
-}, smithy.ShapeTypeInteger, 0)
-
-var MonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "MonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var MonitoringConfiguration_managedLogs *smithy.Schema
-
-var MonitoringConfiguration_persistentAppUI *smithy.Schema
-
-var MonitoringConfiguration_cloudWatchMonitoringConfiguration *smithy.Schema
-
-var MonitoringConfiguration_s3MonitoringConfiguration *smithy.Schema
-
-var MonitoringConfiguration_containerLogRotationConfiguration *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NodeLabelString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "NodeLabelString",
-}, smithy.ShapeTypeString, 0)
-
-var _NonNegativeInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "NonNegativeInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var ParametricCloudWatchMonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricCloudWatchMonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ParametricCloudWatchMonitoringConfiguration_logGroupName *smithy.Schema
-
-var ParametricCloudWatchMonitoringConfiguration_logStreamNamePrefix *smithy.Schema
-
-var ParametricConfigurationOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricConfigurationOverrides",
-}, smithy.ShapeTypeStructure, 2)
-var ParametricConfigurationOverrides_applicationConfiguration *smithy.Schema
-
-var ParametricConfigurationOverrides_monitoringConfiguration *smithy.Schema
-
-var _ParametricIAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricIAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var ParametricMonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricMonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ParametricMonitoringConfiguration_persistentAppUI *smithy.Schema
-
-var ParametricMonitoringConfiguration_cloudWatchMonitoringConfiguration *smithy.Schema
-
-var ParametricMonitoringConfiguration_s3MonitoringConfiguration *smithy.Schema
-
-var _ParametricReleaseLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricReleaseLabel",
-}, smithy.ShapeTypeString, 0)
-
-var ParametricS3MonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ParametricS3MonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ParametricS3MonitoringConfiguration_logUri *smithy.Schema
-
-var PersistentAppUI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "PersistentAppUI",
-}, smithy.ShapeTypeEnum, 2)
-var PersistentAppUI_ENABLED *smithy.Schema
-
-var PersistentAppUI_DISABLED *smithy.Schema
-
-var _ReleaseLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ReleaseLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestIdentityUserArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RequestIdentityUserArn",
-}, smithy.ShapeTypeString, 0)
-
-var RequestThrottledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RequestThrottledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var RequestThrottledException_message *smithy.Schema
-
-var _ResourceIdString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ResourceIdString",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceNameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ResourceNameString",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceNotFoundException_message *smithy.Schema
-
-var RetryPolicyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RetryPolicyConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RetryPolicyConfiguration_maxAttempts *smithy.Schema
-
-var RetryPolicyExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RetryPolicyExecution",
-}, smithy.ShapeTypeStructure, 1)
-var RetryPolicyExecution_currentAttemptCount *smithy.Schema
-
-var _RotationSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RotationSize",
-}, smithy.ShapeTypeString, 0)
-
-var _RsiArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "RsiArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3MonitoringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "S3MonitoringConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3MonitoringConfiguration_logUri *smithy.Schema
-
-var S3MonitoringConfiguration_encryptionKeyArn *smithy.Schema
-
-var SchedulerConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SchedulerConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SchedulerConfiguration_maxInQueueJobRuns *smithy.Schema
-
-var SchedulerConfiguration_maxConcurrentJobRuns *smithy.Schema
-
-var SchedulerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SchedulerStatus",
-}, smithy.ShapeTypeStructure, 2)
-var SchedulerStatus_currentInQueueJobRuns *smithy.Schema
-
-var SchedulerStatus_currentConcurrentJobRuns *smithy.Schema
-
-var _SecretsManagerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecretsManagerArn",
-}, smithy.ShapeTypeString, 0)
-
-var SecureNamespaceInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecureNamespaceInfo",
-}, smithy.ShapeTypeStructure, 2)
-var SecureNamespaceInfo_clusterId *smithy.Schema
-
-var SecureNamespaceInfo_namespace *smithy.Schema
-
-var SecurityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecurityConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var SecurityConfiguration_id *smithy.Schema
-
-var SecurityConfiguration_name *smithy.Schema
-
-var SecurityConfiguration_arn *smithy.Schema
-
-var SecurityConfiguration_createdAt *smithy.Schema
-
-var SecurityConfiguration_createdBy *smithy.Schema
-
-var SecurityConfiguration_securityConfigurationData *smithy.Schema
-
-var SecurityConfiguration_tags *smithy.Schema
-
-var _SecurityConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecurityConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var SecurityConfigurationData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecurityConfigurationData",
-}, smithy.ShapeTypeStructure, 2)
-var SecurityConfigurationData_authorizationConfiguration *smithy.Schema
-
-var SecurityConfigurationData_authenticationConfiguration *smithy.Schema
-
-var _SecurityConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SecurityConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _SecurityConfigurations_member *smithy.Schema
-
-var _SensitivePropertiesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SensitivePropertiesMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _SensitivePropertiesMap_key *smithy.Schema
-
-var _SensitivePropertiesMap_value *smithy.Schema
-
-var _SessionIdleTimeoutInMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SessionIdleTimeoutInMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SessionTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SessionTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var SparkSqlJobDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SparkSqlJobDriver",
-}, smithy.ShapeTypeStructure, 2)
-var SparkSqlJobDriver_entryPoint *smithy.Schema
-
-var SparkSqlJobDriver_sparkSqlParameters *smithy.Schema
-
-var _SparkSqlParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SparkSqlParameters",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SparkSubmitJobDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SparkSubmitJobDriver",
-}, smithy.ShapeTypeStructure, 3)
-var SparkSubmitJobDriver_entryPoint *smithy.Schema
-
-var SparkSubmitJobDriver_entryPointArguments *smithy.Schema
-
-var SparkSubmitJobDriver_sparkSubmitParameters *smithy.Schema
-
-var _SparkSubmitParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SparkSubmitParameters",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _String1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "String1024",
-}, smithy.ShapeTypeString, 0)
-
-var _String128 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "String128",
-}, smithy.ShapeTypeString, 0)
-
-var _String2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "String2048",
-}, smithy.ShapeTypeString, 0)
-
-var _String256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "String256",
-}, smithy.ShapeTypeString, 0)
-
-var _StringEmpty256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "StringEmpty256",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TemplateParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameter",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateParameterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameterConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TemplateParameterConfiguration_type *smithy.Schema
-
-var TemplateParameterConfiguration_defaultValue *smithy.Schema
-
-var _TemplateParameterConfigurationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameterConfigurationMap",
-}, smithy.ShapeTypeMap, 2)
-var _TemplateParameterConfigurationMap_key *smithy.Schema
-
-var _TemplateParameterConfigurationMap_value *smithy.Schema
-
-var TemplateParameterDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameterDataType",
-}, smithy.ShapeTypeEnum, 2)
-var TemplateParameterDataType_NUMBER *smithy.Schema
-
-var TemplateParameterDataType_STRING *smithy.Schema
-
-var _TemplateParameterInputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameterInputMap",
-}, smithy.ShapeTypeMap, 2)
-var _TemplateParameterInputMap_key *smithy.Schema
-
-var _TemplateParameterInputMap_value *smithy.Schema
-
-var _TemplateParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TemplateParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var TLSCertificateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TLSCertificateConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var TLSCertificateConfiguration_certificateProviderType *smithy.Schema
-
-var TLSCertificateConfiguration_publicCertificateSecretArn *smithy.Schema
-
-var TLSCertificateConfiguration_privateCertificateSecretArn *smithy.Schema
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _UriString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UriString",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var VirtualCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "VirtualCluster",
-}, smithy.ShapeTypeStructure, 11)
-var VirtualCluster_id *smithy.Schema
-
-var VirtualCluster_name *smithy.Schema
-
-var VirtualCluster_arn *smithy.Schema
-
-var VirtualCluster_state *smithy.Schema
-
-var VirtualCluster_containerProvider *smithy.Schema
-
-var VirtualCluster_createdAt *smithy.Schema
-
-var VirtualCluster_tags *smithy.Schema
-
-var VirtualCluster_securityConfigurationId *smithy.Schema
-
-var VirtualCluster_sessionEnabled *smithy.Schema
-
-var VirtualCluster_schedulerConfiguration *smithy.Schema
-
-var VirtualCluster_schedulerStatus *smithy.Schema
-
-var _VirtualClusterArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "VirtualClusterArn",
-}, smithy.ShapeTypeString, 0)
-
-var _VirtualClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "VirtualClusters",
-}, smithy.ShapeTypeList, 1)
-var _VirtualClusters_member *smithy.Schema
-
-var VirtualClusterState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "VirtualClusterState",
-}, smithy.ShapeTypeEnum, 4)
-var VirtualClusterState_RUNNING *smithy.Schema
-
-var VirtualClusterState_TERMINATING *smithy.Schema
-
-var VirtualClusterState_TERMINATED *smithy.Schema
-
-var VirtualClusterState_ARRESTED *smithy.Schema
-
-var _VirtualClusterStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "VirtualClusterStates",
-}, smithy.ShapeTypeList, 1)
-var _VirtualClusterStates_member *smithy.Schema
-
-var CancelJobRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CancelJobRunRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CancelJobRunRequest_id *smithy.Schema
-
-var CancelJobRunRequest_virtualClusterId *smithy.Schema
-
-var CancelJobRunResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CancelJobRunResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CancelJobRunResponse_id *smithy.Schema
-
-var CancelJobRunResponse_virtualClusterId *smithy.Schema
-
-var CreateJobTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateJobTemplateRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateJobTemplateRequest_name *smithy.Schema
-
-var CreateJobTemplateRequest_clientToken *smithy.Schema
-
-var CreateJobTemplateRequest_jobTemplateData *smithy.Schema
-
-var CreateJobTemplateRequest_tags *smithy.Schema
-
-var CreateJobTemplateRequest_kmsKeyArn *smithy.Schema
-
-var CreateJobTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateJobTemplateResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateJobTemplateResponse_id *smithy.Schema
-
-var CreateJobTemplateResponse_name *smithy.Schema
-
-var CreateJobTemplateResponse_arn *smithy.Schema
-
-var CreateJobTemplateResponse_createdAt *smithy.Schema
-
-var CreateManagedEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateManagedEndpointRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateManagedEndpointRequest_name *smithy.Schema
-
-var CreateManagedEndpointRequest_virtualClusterId *smithy.Schema
-
-var CreateManagedEndpointRequest_type *smithy.Schema
-
-var CreateManagedEndpointRequest_releaseLabel *smithy.Schema
-
-var CreateManagedEndpointRequest_executionRoleArn *smithy.Schema
-
-var CreateManagedEndpointRequest_certificateArn *smithy.Schema
-
-var CreateManagedEndpointRequest_configurationOverrides *smithy.Schema
-
-var CreateManagedEndpointRequest_clientToken *smithy.Schema
-
-var CreateManagedEndpointRequest_tags *smithy.Schema
-
-var CreateManagedEndpointRequest_sessionIdleTimeoutInMinutes *smithy.Schema
-
-var CreateManagedEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateManagedEndpointResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateManagedEndpointResponse_id *smithy.Schema
-
-var CreateManagedEndpointResponse_name *smithy.Schema
-
-var CreateManagedEndpointResponse_arn *smithy.Schema
-
-var CreateManagedEndpointResponse_virtualClusterId *smithy.Schema
-
-var CreateSecurityConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateSecurityConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateSecurityConfigurationRequest_clientToken *smithy.Schema
-
-var CreateSecurityConfigurationRequest_name *smithy.Schema
-
-var CreateSecurityConfigurationRequest_containerProvider *smithy.Schema
-
-var CreateSecurityConfigurationRequest_securityConfigurationData *smithy.Schema
-
-var CreateSecurityConfigurationRequest_tags *smithy.Schema
-
-var CreateSecurityConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateSecurityConfigurationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateSecurityConfigurationResponse_id *smithy.Schema
-
-var CreateSecurityConfigurationResponse_name *smithy.Schema
-
-var CreateSecurityConfigurationResponse_arn *smithy.Schema
-
-var CreateVirtualClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateVirtualClusterRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateVirtualClusterRequest_name *smithy.Schema
-
-var CreateVirtualClusterRequest_containerProvider *smithy.Schema
-
-var CreateVirtualClusterRequest_clientToken *smithy.Schema
-
-var CreateVirtualClusterRequest_tags *smithy.Schema
-
-var CreateVirtualClusterRequest_securityConfigurationId *smithy.Schema
-
-var CreateVirtualClusterRequest_sessionEnabled *smithy.Schema
-
-var CreateVirtualClusterRequest_schedulerConfiguration *smithy.Schema
-
-var CreateVirtualClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "CreateVirtualClusterResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVirtualClusterResponse_id *smithy.Schema
-
-var CreateVirtualClusterResponse_name *smithy.Schema
-
-var CreateVirtualClusterResponse_arn *smithy.Schema
-
-var DeleteJobTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteJobTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteJobTemplateRequest_id *smithy.Schema
-
-var DeleteJobTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteJobTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteJobTemplateResponse_id *smithy.Schema
-
-var DeleteManagedEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteManagedEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteManagedEndpointRequest_id *smithy.Schema
-
-var DeleteManagedEndpointRequest_virtualClusterId *smithy.Schema
-
-var DeleteManagedEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteManagedEndpointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteManagedEndpointResponse_id *smithy.Schema
-
-var DeleteManagedEndpointResponse_virtualClusterId *smithy.Schema
-
-var DeleteSecurityConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteSecurityConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSecurityConfigurationRequest_id *smithy.Schema
-
-var DeleteSecurityConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteSecurityConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSecurityConfigurationResponse_id *smithy.Schema
-
-var DeleteVirtualClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteVirtualClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualClusterRequest_id *smithy.Schema
-
-var DeleteVirtualClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DeleteVirtualClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualClusterResponse_id *smithy.Schema
-
-var DescribeJobRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobRunRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeJobRunRequest_id *smithy.Schema
-
-var DescribeJobRunRequest_virtualClusterId *smithy.Schema
-
-var DescribeJobRunResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobRunResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeJobRunResponse_jobRun *smithy.Schema
-
-var DescribeJobTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobTemplateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeJobTemplateRequest_id *smithy.Schema
-
-var DescribeJobTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeJobTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeJobTemplateResponse_jobTemplate *smithy.Schema
-
-var DescribeManagedEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeManagedEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeManagedEndpointRequest_id *smithy.Schema
-
-var DescribeManagedEndpointRequest_virtualClusterId *smithy.Schema
-
-var DescribeManagedEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeManagedEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeManagedEndpointResponse_endpoint *smithy.Schema
-
-var DescribeSecurityConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeSecurityConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecurityConfigurationRequest_id *smithy.Schema
-
-var DescribeSecurityConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeSecurityConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecurityConfigurationResponse_securityConfiguration *smithy.Schema
-
-var DescribeVirtualClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeVirtualClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualClusterRequest_id *smithy.Schema
-
-var DescribeVirtualClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "DescribeVirtualClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualClusterResponse_virtualCluster *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "GetManagedEndpointSessionCredentialsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetManagedEndpointSessionCredentialsRequest_endpointIdentifier *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_virtualClusterIdentifier *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_executionRoleArn *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_credentialType *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_durationInSeconds *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_logContext *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsRequest_clientToken *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "GetManagedEndpointSessionCredentialsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetManagedEndpointSessionCredentialsResponse_id *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsResponse_credentials *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsResponse_endpointCredentials *smithy.Schema
-
-var GetManagedEndpointSessionCredentialsResponse_expiresAt *smithy.Schema
-
-var ListJobRunsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobRunsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListJobRunsRequest_virtualClusterId *smithy.Schema
-
-var ListJobRunsRequest_createdBefore *smithy.Schema
-
-var ListJobRunsRequest_createdAfter *smithy.Schema
-
-var ListJobRunsRequest_name *smithy.Schema
-
-var ListJobRunsRequest_states *smithy.Schema
-
-var ListJobRunsRequest_maxResults *smithy.Schema
-
-var ListJobRunsRequest_nextToken *smithy.Schema
-
-var ListJobRunsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobRunsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobRunsResponse_jobRuns *smithy.Schema
-
-var ListJobRunsResponse_nextToken *smithy.Schema
-
-var ListJobTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobTemplatesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListJobTemplatesRequest_createdAfter *smithy.Schema
-
-var ListJobTemplatesRequest_createdBefore *smithy.Schema
-
-var ListJobTemplatesRequest_maxResults *smithy.Schema
-
-var ListJobTemplatesRequest_nextToken *smithy.Schema
-
-var ListJobTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListJobTemplatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobTemplatesResponse_templates *smithy.Schema
-
-var ListJobTemplatesResponse_nextToken *smithy.Schema
-
-var ListManagedEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListManagedEndpointsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListManagedEndpointsRequest_virtualClusterId *smithy.Schema
-
-var ListManagedEndpointsRequest_createdBefore *smithy.Schema
-
-var ListManagedEndpointsRequest_createdAfter *smithy.Schema
-
-var ListManagedEndpointsRequest_types *smithy.Schema
-
-var ListManagedEndpointsRequest_states *smithy.Schema
-
-var ListManagedEndpointsRequest_maxResults *smithy.Schema
-
-var ListManagedEndpointsRequest_nextToken *smithy.Schema
-
-var ListManagedEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListManagedEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListManagedEndpointsResponse_endpoints *smithy.Schema
-
-var ListManagedEndpointsResponse_nextToken *smithy.Schema
-
-var ListSecurityConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListSecurityConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSecurityConfigurationsRequest_createdAfter *smithy.Schema
-
-var ListSecurityConfigurationsRequest_createdBefore *smithy.Schema
-
-var ListSecurityConfigurationsRequest_maxResults *smithy.Schema
-
-var ListSecurityConfigurationsRequest_nextToken *smithy.Schema
-
-var ListSecurityConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListSecurityConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityConfigurationsResponse_securityConfigurations *smithy.Schema
-
-var ListSecurityConfigurationsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListVirtualClustersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListVirtualClustersRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListVirtualClustersRequest_containerProviderId *smithy.Schema
-
-var ListVirtualClustersRequest_containerProviderType *smithy.Schema
-
-var ListVirtualClustersRequest_createdAfter *smithy.Schema
-
-var ListVirtualClustersRequest_createdBefore *smithy.Schema
-
-var ListVirtualClustersRequest_states *smithy.Schema
-
-var ListVirtualClustersRequest_maxResults *smithy.Schema
-
-var ListVirtualClustersRequest_nextToken *smithy.Schema
-
-var ListVirtualClustersRequest_eksAccessEntryIntegrated *smithy.Schema
-
-var ListVirtualClustersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "ListVirtualClustersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualClustersResponse_virtualClusters *smithy.Schema
-
-var ListVirtualClustersResponse_nextToken *smithy.Schema
-
-var StartJobRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "StartJobRunRequest",
-}, smithy.ShapeTypeStructure, 11)
-var StartJobRunRequest_name *smithy.Schema
-
-var StartJobRunRequest_virtualClusterId *smithy.Schema
-
-var StartJobRunRequest_clientToken *smithy.Schema
-
-var StartJobRunRequest_executionRoleArn *smithy.Schema
-
-var StartJobRunRequest_releaseLabel *smithy.Schema
-
-var StartJobRunRequest_jobDriver *smithy.Schema
-
-var StartJobRunRequest_configurationOverrides *smithy.Schema
-
-var StartJobRunRequest_tags *smithy.Schema
-
-var StartJobRunRequest_jobTemplateId *smithy.Schema
-
-var StartJobRunRequest_jobTemplateParameters *smithy.Schema
-
-var StartJobRunRequest_retryPolicyConfiguration *smithy.Schema
-
-var StartJobRunResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "StartJobRunResponse",
-}, smithy.ShapeTypeStructure, 4)
-var StartJobRunResponse_id *smithy.Schema
-
-var StartJobRunResponse_name *smithy.Schema
-
-var StartJobRunResponse_arn *smithy.Schema
-
-var StartJobRunResponse_virtualClusterId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateVirtualClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UpdateVirtualClusterRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateVirtualClusterRequest_id *smithy.Schema
-
-var UpdateVirtualClusterRequest_schedulerConfiguration *smithy.Schema
-
-var UpdateVirtualClusterRequest_clientToken *smithy.Schema
-
-var UpdateVirtualClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.emrcontainers",
-	Name:      "UpdateVirtualClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVirtualClusterResponse_virtualCluster *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AllowAWSToRetainLogs_ENABLED = AllowAWSToRetainLogs.AddMember("ENABLED", smithyprelude.Unit)
-
-	AllowAWSToRetainLogs_DISABLED = AllowAWSToRetainLogs.AddMember("DISABLED", smithyprelude.Unit)
-
-	IdentityCenterConfiguration_enableIdentityCenter = IdentityCenterConfiguration.AddMember("enableIdentityCenter", _Boolean)
-
-	IdentityCenterConfiguration_identityCenterApplicationAssignmentRequired = IdentityCenterConfiguration.AddMember("identityCenterApplicationAssignmentRequired", _Boolean)
-
-	IdentityCenterConfiguration_identityCenterInstanceARN = IdentityCenterConfiguration.AddMember("identityCenterInstanceARN", _IdentityCenterInstanceARN)
-
-	IdentityCenterConfiguration_emrIdentityCenterApplicationARN = IdentityCenterConfiguration.AddMember("emrIdentityCenterApplicationARN", _EmrIdentityCenterApplicationARN)
-
-	IAMConfiguration_systemRole = IAMConfiguration.AddMember("systemRole", _IAMRoleArn)
-
-	AuthenticationConfiguration_identityCenterConfiguration = AuthenticationConfiguration.AddMember("identityCenterConfiguration", IdentityCenterConfiguration)
-
-	AuthenticationConfiguration_iamConfiguration = AuthenticationConfiguration.AddMember("iamConfiguration", IAMConfiguration)
-
-	SecureNamespaceInfo_clusterId = SecureNamespaceInfo.AddMember("clusterId", _ClusterId)
-
-	SecureNamespaceInfo_namespace = SecureNamespaceInfo.AddMember("namespace", _KubernetesNamespace)
-
-	LakeFormationConfiguration_authorizedSessionTagValue = LakeFormationConfiguration.AddMember("authorizedSessionTagValue", _SessionTagValue)
-
-	LakeFormationConfiguration_secureNamespaceInfo = LakeFormationConfiguration.AddMember("secureNamespaceInfo", SecureNamespaceInfo)
-
-	LakeFormationConfiguration_queryEngineRoleArn = LakeFormationConfiguration.AddMember("queryEngineRoleArn", _IAMRoleArn)
-
-	CertificateProviderType_PEM = CertificateProviderType.AddMember("PEM", smithyprelude.Unit)
-
-	TLSCertificateConfiguration_certificateProviderType = TLSCertificateConfiguration.AddMember("certificateProviderType", CertificateProviderType)
-
-	TLSCertificateConfiguration_publicCertificateSecretArn = TLSCertificateConfiguration.AddMember("publicCertificateSecretArn", _SecretsManagerArn)
-
-	TLSCertificateConfiguration_privateCertificateSecretArn = TLSCertificateConfiguration.AddMember("privateCertificateSecretArn", _SecretsManagerArn)
-
-	InTransitEncryptionConfiguration_tlsCertificateConfiguration = InTransitEncryptionConfiguration.AddMember("tlsCertificateConfiguration", TLSCertificateConfiguration)
-
-	EncryptionConfiguration_inTransitEncryptionConfiguration = EncryptionConfiguration.AddMember("inTransitEncryptionConfiguration", InTransitEncryptionConfiguration)
-
-	AuthorizationConfiguration_lakeFormationConfiguration = AuthorizationConfiguration.AddMember("lakeFormationConfiguration", LakeFormationConfiguration)
-
-	AuthorizationConfiguration_encryptionConfiguration = AuthorizationConfiguration.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	Certificate_certificateArn = Certificate.AddMember("certificateArn", _ACMCertArn)
-
-	Certificate_certificateData = Certificate.AddMember("certificateData", _Base64Encoded)
-
-	CloudWatchMonitoringConfiguration_logGroupName = CloudWatchMonitoringConfiguration.AddMember("logGroupName", _LogGroupName)
-
-	CloudWatchMonitoringConfiguration_logStreamNamePrefix = CloudWatchMonitoringConfiguration.AddMember("logStreamNamePrefix", _String256)
-
-	_SensitivePropertiesMap_key = _SensitivePropertiesMap.AddMember("key", _String1024)
-
-	_SensitivePropertiesMap_value = _SensitivePropertiesMap.AddMember("value", _String1024)
-
-	_ConfigurationList_member = _ConfigurationList.AddMember("member", Configuration)
-
-	Configuration_classification = Configuration.AddMember("classification", _String1024)
-
-	Configuration_properties = Configuration.AddMember("properties", _SensitivePropertiesMap)
-
-	Configuration_configurations = Configuration.AddMember("configurations", _ConfigurationList)
-
-	ManagedLogs_allowAWSToRetainLogs = ManagedLogs.AddMember("allowAWSToRetainLogs", AllowAWSToRetainLogs)
-
-	ManagedLogs_encryptionKeyArn = ManagedLogs.AddMember("encryptionKeyArn", _KmsKeyArn)
-
-	PersistentAppUI_ENABLED = PersistentAppUI.AddMember("ENABLED", smithyprelude.Unit)
-
-	PersistentAppUI_DISABLED = PersistentAppUI.AddMember("DISABLED", smithyprelude.Unit)
-
-	S3MonitoringConfiguration_logUri = S3MonitoringConfiguration.AddMember("logUri", _UriString)
-
-	S3MonitoringConfiguration_encryptionKeyArn = S3MonitoringConfiguration.AddMember("encryptionKeyArn", _KmsKeyArn)
-
-	ContainerLogRotationConfiguration_rotationSize = ContainerLogRotationConfiguration.AddMember("rotationSize", _RotationSize)
-
-	ContainerLogRotationConfiguration_maxFilesToKeep = ContainerLogRotationConfiguration.AddMember("maxFilesToKeep", _MaxFilesToKeep)
-
-	MonitoringConfiguration_managedLogs = MonitoringConfiguration.AddMember("managedLogs", ManagedLogs)
-
-	MonitoringConfiguration_persistentAppUI = MonitoringConfiguration.AddMember("persistentAppUI", PersistentAppUI)
-
-	MonitoringConfiguration_cloudWatchMonitoringConfiguration = MonitoringConfiguration.AddMember("cloudWatchMonitoringConfiguration", CloudWatchMonitoringConfiguration)
-
-	MonitoringConfiguration_s3MonitoringConfiguration = MonitoringConfiguration.AddMember("s3MonitoringConfiguration", S3MonitoringConfiguration)
-
-	MonitoringConfiguration_containerLogRotationConfiguration = MonitoringConfiguration.AddMember("containerLogRotationConfiguration", ContainerLogRotationConfiguration)
-
-	ConfigurationOverrides_applicationConfiguration = ConfigurationOverrides.AddMember("applicationConfiguration", _ConfigurationList)
-
-	ConfigurationOverrides_monitoringConfiguration = ConfigurationOverrides.AddMember("monitoringConfiguration", MonitoringConfiguration)
-
-	EksInfo_namespace = EksInfo.AddMember("namespace", _KubernetesNamespace)
-
-	EksInfo_nodeLabel = EksInfo.AddMember("nodeLabel", _NodeLabelString)
-
-	ContainerInfo_eksInfo = ContainerInfo.AddMember("eksInfo", EksInfo)
-
-	ContainerProviderType_EKS = ContainerProviderType.AddMember("EKS", smithyprelude.Unit)
-
-	ContainerProvider_type = ContainerProvider.AddMember("type", ContainerProviderType)
-
-	ContainerProvider_id = ContainerProvider.AddMember("id", _ClusterId)
-
-	ContainerProvider_info = ContainerProvider.AddMember("info", ContainerInfo)
-
-	Credentials_token = Credentials.AddMember("token", _Token)
-
-	EKSRequestThrottledException_message = EKSRequestThrottledException.AddMember("message", _String1024)
-
-	EndpointState_CREATING = EndpointState.AddMember("CREATING", smithyprelude.Unit)
-
-	EndpointState_ACTIVE = EndpointState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EndpointState_TERMINATING = EndpointState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	EndpointState_TERMINATED = EndpointState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	EndpointState_TERMINATED_WITH_ERRORS = EndpointState.AddMember("TERMINATED_WITH_ERRORS", smithyprelude.Unit)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _String256)
-
-	FailureReason_INTERNAL_ERROR = FailureReason.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	FailureReason_USER_ERROR = FailureReason.AddMember("USER_ERROR", smithyprelude.Unit)
-
-	FailureReason_VALIDATION_ERROR = FailureReason.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	FailureReason_CLUSTER_UNAVAILABLE = FailureReason.AddMember("CLUSTER_UNAVAILABLE", smithyprelude.Unit)
-
-	_TagMap_key = _TagMap.AddMember("key", _String128)
-
-	_TagMap_value = _TagMap.AddMember("value", _StringEmpty256)
-
-	Endpoint_id = Endpoint.AddMember("id", _ResourceIdString)
-
-	Endpoint_name = Endpoint.AddMember("name", _ResourceNameString)
-
-	Endpoint_arn = Endpoint.AddMember("arn", _EndpointArn)
-
-	Endpoint_virtualClusterId = Endpoint.AddMember("virtualClusterId", _ResourceIdString)
-
-	Endpoint_type = Endpoint.AddMember("type", _EndpointType)
-
-	Endpoint_state = Endpoint.AddMember("state", EndpointState)
-
-	Endpoint_releaseLabel = Endpoint.AddMember("releaseLabel", _ReleaseLabel)
-
-	Endpoint_executionRoleArn = Endpoint.AddMember("executionRoleArn", _IAMRoleArn)
-
-	Endpoint_certificateArn = Endpoint.AddMember("certificateArn", _ACMCertArn)
-
-	Endpoint_certificateAuthority = Endpoint.AddMember("certificateAuthority", Certificate)
-
-	Endpoint_configurationOverrides = Endpoint.AddMember("configurationOverrides", ConfigurationOverrides)
-
-	Endpoint_serverUrl = Endpoint.AddMember("serverUrl", _UriString)
-
-	Endpoint_authProxyUrl = Endpoint.AddMember("authProxyUrl", _UriString)
-
-	Endpoint_createdAt = Endpoint.AddMember("createdAt", _Date)
-
-	Endpoint_securityGroup = Endpoint.AddMember("securityGroup", _String256)
-
-	Endpoint_subnetIds = Endpoint.AddMember("subnetIds", _SubnetIds)
-
-	Endpoint_stateDetails = Endpoint.AddMember("stateDetails", _String256)
-
-	Endpoint_failureReason = Endpoint.AddMember("failureReason", FailureReason)
-
-	Endpoint_tags = Endpoint.AddMember("tags", _TagMap)
-
-	_Endpoints_member = _Endpoints.AddMember("member", Endpoint)
-
-	_EndpointStates_member = _EndpointStates.AddMember("member", EndpointState)
-
-	_EndpointTypes_member = _EndpointTypes.AddMember("member", _EndpointType)
-
-	_EntryPointArguments_member = _EntryPointArguments.AddMember("member", _EntryPointArgument)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _String1024)
-
-	SparkSubmitJobDriver_entryPoint = SparkSubmitJobDriver.AddMember("entryPoint", _EntryPointPath)
-
-	SparkSubmitJobDriver_entryPointArguments = SparkSubmitJobDriver.AddMember("entryPointArguments", _EntryPointArguments)
-
-	SparkSubmitJobDriver_sparkSubmitParameters = SparkSubmitJobDriver.AddMember("sparkSubmitParameters", _SparkSubmitParameters)
-
-	SparkSqlJobDriver_entryPoint = SparkSqlJobDriver.AddMember("entryPoint", _EntryPointPath)
-
-	SparkSqlJobDriver_sparkSqlParameters = SparkSqlJobDriver.AddMember("sparkSqlParameters", _SparkSqlParameters)
-
-	JobDriver_sparkSubmitJobDriver = JobDriver.AddMember("sparkSubmitJobDriver", SparkSubmitJobDriver)
-
-	JobDriver_sparkSqlJobDriver = JobDriver.AddMember("sparkSqlJobDriver", SparkSqlJobDriver)
-
-	JobRunState_PENDING = JobRunState.AddMember("PENDING", smithyprelude.Unit)
-
-	JobRunState_SUBMITTED = JobRunState.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	JobRunState_RUNNING = JobRunState.AddMember("RUNNING", smithyprelude.Unit)
-
-	JobRunState_FAILED = JobRunState.AddMember("FAILED", smithyprelude.Unit)
-
-	JobRunState_CANCELLED = JobRunState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	JobRunState_CANCEL_PENDING = JobRunState.AddMember("CANCEL_PENDING", smithyprelude.Unit)
-
-	JobRunState_COMPLETED = JobRunState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	RetryPolicyConfiguration_maxAttempts = RetryPolicyConfiguration.AddMember("maxAttempts", _JavaInteger)
-
-	RetryPolicyExecution_currentAttemptCount = RetryPolicyExecution.AddMember("currentAttemptCount", _JavaInteger)
-
-	JobRun_id = JobRun.AddMember("id", _ResourceIdString)
-
-	JobRun_name = JobRun.AddMember("name", _ResourceNameString)
-
-	JobRun_virtualClusterId = JobRun.AddMember("virtualClusterId", _ResourceIdString)
-
-	JobRun_arn = JobRun.AddMember("arn", _JobArn)
-
-	JobRun_state = JobRun.AddMember("state", JobRunState)
-
-	JobRun_clientToken = JobRun.AddMember("clientToken", _ClientToken)
-
-	JobRun_executionRoleArn = JobRun.AddMember("executionRoleArn", _IAMRoleArn)
-
-	JobRun_releaseLabel = JobRun.AddMember("releaseLabel", _ReleaseLabel)
-
-	JobRun_configurationOverrides = JobRun.AddMember("configurationOverrides", ConfigurationOverrides)
-
-	JobRun_jobDriver = JobRun.AddMember("jobDriver", JobDriver)
-
-	JobRun_createdAt = JobRun.AddMember("createdAt", _Date)
-
-	JobRun_createdBy = JobRun.AddMember("createdBy", _RequestIdentityUserArn)
-
-	JobRun_finishedAt = JobRun.AddMember("finishedAt", _Date)
-
-	JobRun_stateDetails = JobRun.AddMember("stateDetails", _String256)
-
-	JobRun_failureReason = JobRun.AddMember("failureReason", FailureReason)
-
-	JobRun_tags = JobRun.AddMember("tags", _TagMap)
-
-	JobRun_retryPolicyConfiguration = JobRun.AddMember("retryPolicyConfiguration", RetryPolicyConfiguration)
-
-	JobRun_retryPolicyExecution = JobRun.AddMember("retryPolicyExecution", RetryPolicyExecution)
-
-	_JobRuns_member = _JobRuns.AddMember("member", JobRun)
-
-	_JobRunStates_member = _JobRunStates.AddMember("member", JobRunState)
-
-	ParametricCloudWatchMonitoringConfiguration_logGroupName = ParametricCloudWatchMonitoringConfiguration.AddMember("logGroupName", _TemplateParameter)
-
-	ParametricCloudWatchMonitoringConfiguration_logStreamNamePrefix = ParametricCloudWatchMonitoringConfiguration.AddMember("logStreamNamePrefix", _String256)
-
-	ParametricS3MonitoringConfiguration_logUri = ParametricS3MonitoringConfiguration.AddMember("logUri", _UriString)
-
-	ParametricMonitoringConfiguration_persistentAppUI = ParametricMonitoringConfiguration.AddMember("persistentAppUI", _TemplateParameter)
-
-	ParametricMonitoringConfiguration_cloudWatchMonitoringConfiguration = ParametricMonitoringConfiguration.AddMember("cloudWatchMonitoringConfiguration", ParametricCloudWatchMonitoringConfiguration)
-
-	ParametricMonitoringConfiguration_s3MonitoringConfiguration = ParametricMonitoringConfiguration.AddMember("s3MonitoringConfiguration", ParametricS3MonitoringConfiguration)
-
-	ParametricConfigurationOverrides_applicationConfiguration = ParametricConfigurationOverrides.AddMember("applicationConfiguration", _ConfigurationList)
-
-	ParametricConfigurationOverrides_monitoringConfiguration = ParametricConfigurationOverrides.AddMember("monitoringConfiguration", ParametricMonitoringConfiguration)
-
-	TemplateParameterDataType_NUMBER = TemplateParameterDataType.AddMember("NUMBER", smithyprelude.Unit)
-
-	TemplateParameterDataType_STRING = TemplateParameterDataType.AddMember("STRING", smithyprelude.Unit)
-
-	TemplateParameterConfiguration_type = TemplateParameterConfiguration.AddMember("type", TemplateParameterDataType)
-
-	TemplateParameterConfiguration_defaultValue = TemplateParameterConfiguration.AddMember("defaultValue", _String1024)
-
-	_TemplateParameterConfigurationMap_key = _TemplateParameterConfigurationMap.AddMember("key", _TemplateParameterName)
-
-	_TemplateParameterConfigurationMap_value = _TemplateParameterConfigurationMap.AddMember("value", TemplateParameterConfiguration)
-
-	JobTemplateData_executionRoleArn = JobTemplateData.AddMember("executionRoleArn", _ParametricIAMRoleArn)
-
-	JobTemplateData_releaseLabel = JobTemplateData.AddMember("releaseLabel", _ParametricReleaseLabel)
-
-	JobTemplateData_configurationOverrides = JobTemplateData.AddMember("configurationOverrides", ParametricConfigurationOverrides)
-
-	JobTemplateData_jobDriver = JobTemplateData.AddMember("jobDriver", JobDriver)
-
-	JobTemplateData_parameterConfiguration = JobTemplateData.AddMember("parameterConfiguration", _TemplateParameterConfigurationMap)
-
-	JobTemplateData_jobTags = JobTemplateData.AddMember("jobTags", _TagMap)
-
-	JobTemplate_name = JobTemplate.AddMember("name", _ResourceNameString)
-
-	JobTemplate_id = JobTemplate.AddMember("id", _ResourceIdString)
-
-	JobTemplate_arn = JobTemplate.AddMember("arn", _JobTemplateArn)
-
-	JobTemplate_createdAt = JobTemplate.AddMember("createdAt", _Date)
-
-	JobTemplate_createdBy = JobTemplate.AddMember("createdBy", _RequestIdentityUserArn)
-
-	JobTemplate_tags = JobTemplate.AddMember("tags", _TagMap)
-
-	JobTemplate_jobTemplateData = JobTemplate.AddMember("jobTemplateData", JobTemplateData)
-
-	JobTemplate_kmsKeyArn = JobTemplate.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	JobTemplate_decryptionError = JobTemplate.AddMember("decryptionError", _String2048)
-
-	_JobTemplates_member = _JobTemplates.AddMember("member", JobTemplate)
-
-	RequestThrottledException_message = RequestThrottledException.AddMember("message", _String1024)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _String1024)
-
-	SchedulerConfiguration_maxInQueueJobRuns = SchedulerConfiguration.AddMember("maxInQueueJobRuns", _InQueueJobLimitInteger)
-
-	SchedulerConfiguration_maxConcurrentJobRuns = SchedulerConfiguration.AddMember("maxConcurrentJobRuns", _JobLimitInteger)
-
-	SchedulerStatus_currentInQueueJobRuns = SchedulerStatus.AddMember("currentInQueueJobRuns", _NonNegativeInteger)
-
-	SchedulerStatus_currentConcurrentJobRuns = SchedulerStatus.AddMember("currentConcurrentJobRuns", _NonNegativeInteger)
-
-	SecurityConfigurationData_authorizationConfiguration = SecurityConfigurationData.AddMember("authorizationConfiguration", AuthorizationConfiguration)
-
-	SecurityConfigurationData_authenticationConfiguration = SecurityConfigurationData.AddMember("authenticationConfiguration", AuthenticationConfiguration)
-
-	SecurityConfiguration_id = SecurityConfiguration.AddMember("id", _ResourceIdString)
-
-	SecurityConfiguration_name = SecurityConfiguration.AddMember("name", _ResourceNameString)
-
-	SecurityConfiguration_arn = SecurityConfiguration.AddMember("arn", _SecurityConfigurationArn)
-
-	SecurityConfiguration_createdAt = SecurityConfiguration.AddMember("createdAt", _Date)
-
-	SecurityConfiguration_createdBy = SecurityConfiguration.AddMember("createdBy", _RequestIdentityUserArn)
-
-	SecurityConfiguration_securityConfigurationData = SecurityConfiguration.AddMember("securityConfigurationData", SecurityConfigurationData)
-
-	SecurityConfiguration_tags = SecurityConfiguration.AddMember("tags", _TagMap)
-
-	_SecurityConfigurations_member = _SecurityConfigurations.AddMember("member", SecurityConfiguration)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _String128)
-
-	_TemplateParameterInputMap_key = _TemplateParameterInputMap.AddMember("key", _TemplateParameterName)
-
-	_TemplateParameterInputMap_value = _TemplateParameterInputMap.AddMember("value", _String1024)
-
-	ValidationException_message = ValidationException.AddMember("message", _String1024)
-
-	VirtualClusterState_RUNNING = VirtualClusterState.AddMember("RUNNING", smithyprelude.Unit)
-
-	VirtualClusterState_TERMINATING = VirtualClusterState.AddMember("TERMINATING", smithyprelude.Unit)
-
-	VirtualClusterState_TERMINATED = VirtualClusterState.AddMember("TERMINATED", smithyprelude.Unit)
-
-	VirtualClusterState_ARRESTED = VirtualClusterState.AddMember("ARRESTED", smithyprelude.Unit)
-
-	VirtualCluster_id = VirtualCluster.AddMember("id", _ResourceIdString)
-
-	VirtualCluster_name = VirtualCluster.AddMember("name", _ResourceNameString)
-
-	VirtualCluster_arn = VirtualCluster.AddMember("arn", _VirtualClusterArn)
-
-	VirtualCluster_state = VirtualCluster.AddMember("state", VirtualClusterState)
-
-	VirtualCluster_containerProvider = VirtualCluster.AddMember("containerProvider", ContainerProvider)
-
-	VirtualCluster_createdAt = VirtualCluster.AddMember("createdAt", _Date)
-
-	VirtualCluster_tags = VirtualCluster.AddMember("tags", _TagMap)
-
-	VirtualCluster_securityConfigurationId = VirtualCluster.AddMember("securityConfigurationId", _ResourceIdString)
-
-	VirtualCluster_sessionEnabled = VirtualCluster.AddMember("sessionEnabled", _Boolean)
-
-	VirtualCluster_schedulerConfiguration = VirtualCluster.AddMember("schedulerConfiguration", SchedulerConfiguration)
-
-	VirtualCluster_schedulerStatus = VirtualCluster.AddMember("schedulerStatus", SchedulerStatus)
-
-	_VirtualClusters_member = _VirtualClusters.AddMember("member", VirtualCluster)
-
-	_VirtualClusterStates_member = _VirtualClusterStates.AddMember("member", VirtualClusterState)
-
-	CancelJobRunRequest_id = CancelJobRunRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CancelJobRunRequest_virtualClusterId = CancelJobRunRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CancelJobRunResponse_id = CancelJobRunResponse.AddMember("id", _ResourceIdString)
-
-	CancelJobRunResponse_virtualClusterId = CancelJobRunResponse.AddMember("virtualClusterId", _ResourceIdString)
-
-	CreateJobTemplateRequest_name = CreateJobTemplateRequest.AddMember("name", _ResourceNameString)
-
-	CreateJobTemplateRequest_clientToken = CreateJobTemplateRequest.AddMember("clientToken", _ClientToken)
-
-	CreateJobTemplateRequest_jobTemplateData = CreateJobTemplateRequest.AddMember("jobTemplateData", JobTemplateData)
-
-	CreateJobTemplateRequest_tags = CreateJobTemplateRequest.AddMember("tags", _TagMap)
-
-	CreateJobTemplateRequest_kmsKeyArn = CreateJobTemplateRequest.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	CreateJobTemplateResponse_id = CreateJobTemplateResponse.AddMember("id", _ResourceIdString)
-
-	CreateJobTemplateResponse_name = CreateJobTemplateResponse.AddMember("name", _ResourceNameString)
-
-	CreateJobTemplateResponse_arn = CreateJobTemplateResponse.AddMember("arn", _JobTemplateArn)
-
-	CreateJobTemplateResponse_createdAt = CreateJobTemplateResponse.AddMember("createdAt", _Date)
-
-	CreateManagedEndpointRequest_name = CreateManagedEndpointRequest.AddMember("name", _ResourceNameString)
-
-	CreateManagedEndpointRequest_virtualClusterId = CreateManagedEndpointRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CreateManagedEndpointRequest_type = CreateManagedEndpointRequest.AddMember("type", _EndpointType)
-
-	CreateManagedEndpointRequest_releaseLabel = CreateManagedEndpointRequest.AddMember("releaseLabel", _ReleaseLabel)
-
-	CreateManagedEndpointRequest_executionRoleArn = CreateManagedEndpointRequest.AddMember("executionRoleArn", _IAMRoleArn)
-
-	CreateManagedEndpointRequest_certificateArn = CreateManagedEndpointRequest.AddMember("certificateArn", _ACMCertArn)
-
-	CreateManagedEndpointRequest_configurationOverrides = CreateManagedEndpointRequest.AddMember("configurationOverrides", ConfigurationOverrides)
-
-	CreateManagedEndpointRequest_clientToken = CreateManagedEndpointRequest.AddMember("clientToken", _ClientToken)
-
-	CreateManagedEndpointRequest_tags = CreateManagedEndpointRequest.AddMember("tags", _TagMap)
-
-	CreateManagedEndpointRequest_sessionIdleTimeoutInMinutes = CreateManagedEndpointRequest.AddMember("sessionIdleTimeoutInMinutes", _SessionIdleTimeoutInMinutes)
-
-	CreateManagedEndpointResponse_id = CreateManagedEndpointResponse.AddMember("id", _ResourceIdString)
-
-	CreateManagedEndpointResponse_name = CreateManagedEndpointResponse.AddMember("name", _ResourceNameString)
-
-	CreateManagedEndpointResponse_arn = CreateManagedEndpointResponse.AddMember("arn", _EndpointArn)
-
-	CreateManagedEndpointResponse_virtualClusterId = CreateManagedEndpointResponse.AddMember("virtualClusterId", _ResourceIdString)
-
-	CreateSecurityConfigurationRequest_clientToken = CreateSecurityConfigurationRequest.AddMember("clientToken", _ClientToken)
-
-	CreateSecurityConfigurationRequest_name = CreateSecurityConfigurationRequest.AddMember("name", _ResourceNameString)
-
-	CreateSecurityConfigurationRequest_containerProvider = CreateSecurityConfigurationRequest.AddMember("containerProvider", ContainerProvider)
-
-	CreateSecurityConfigurationRequest_securityConfigurationData = CreateSecurityConfigurationRequest.AddMember("securityConfigurationData", SecurityConfigurationData)
-
-	CreateSecurityConfigurationRequest_tags = CreateSecurityConfigurationRequest.AddMember("tags", _TagMap)
-
-	CreateSecurityConfigurationResponse_id = CreateSecurityConfigurationResponse.AddMember("id", _ResourceIdString)
-
-	CreateSecurityConfigurationResponse_name = CreateSecurityConfigurationResponse.AddMember("name", _ResourceNameString)
-
-	CreateSecurityConfigurationResponse_arn = CreateSecurityConfigurationResponse.AddMember("arn", _SecurityConfigurationArn)
-
-	CreateVirtualClusterRequest_name = CreateVirtualClusterRequest.AddMember("name", _ResourceNameString)
-
-	CreateVirtualClusterRequest_containerProvider = CreateVirtualClusterRequest.AddMember("containerProvider", ContainerProvider)
-
-	CreateVirtualClusterRequest_clientToken = CreateVirtualClusterRequest.AddMember("clientToken", _ClientToken)
-
-	CreateVirtualClusterRequest_tags = CreateVirtualClusterRequest.AddMember("tags", _TagMap)
-
-	CreateVirtualClusterRequest_securityConfigurationId = CreateVirtualClusterRequest.AddMember("securityConfigurationId", _ResourceIdString)
-
-	CreateVirtualClusterRequest_sessionEnabled = CreateVirtualClusterRequest.AddMember("sessionEnabled", _Boolean)
-
-	CreateVirtualClusterRequest_schedulerConfiguration = CreateVirtualClusterRequest.AddMember("schedulerConfiguration", SchedulerConfiguration)
-
-	CreateVirtualClusterResponse_id = CreateVirtualClusterResponse.AddMember("id", _ResourceIdString)
-
-	CreateVirtualClusterResponse_name = CreateVirtualClusterResponse.AddMember("name", _ResourceNameString)
-
-	CreateVirtualClusterResponse_arn = CreateVirtualClusterResponse.AddMember("arn", _VirtualClusterArn)
-
-	DeleteJobTemplateRequest_id = DeleteJobTemplateRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteJobTemplateResponse_id = DeleteJobTemplateResponse.AddMember("id", _ResourceIdString)
-
-	DeleteManagedEndpointRequest_id = DeleteManagedEndpointRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteManagedEndpointRequest_virtualClusterId = DeleteManagedEndpointRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteManagedEndpointResponse_id = DeleteManagedEndpointResponse.AddMember("id", _ResourceIdString)
-
-	DeleteManagedEndpointResponse_virtualClusterId = DeleteManagedEndpointResponse.AddMember("virtualClusterId", _ResourceIdString)
-
-	DeleteSecurityConfigurationRequest_id = DeleteSecurityConfigurationRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteSecurityConfigurationResponse_id = DeleteSecurityConfigurationResponse.AddMember("id", _ResourceIdString)
-
-	DeleteVirtualClusterRequest_id = DeleteVirtualClusterRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualClusterResponse_id = DeleteVirtualClusterResponse.AddMember("id", _ResourceIdString)
-
-	DescribeJobRunRequest_id = DescribeJobRunRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeJobRunRequest_virtualClusterId = DescribeJobRunRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeJobRunResponse_jobRun = DescribeJobRunResponse.AddMember("jobRun", JobRun)
-
-	DescribeJobTemplateRequest_id = DescribeJobTemplateRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeJobTemplateResponse_jobTemplate = DescribeJobTemplateResponse.AddMember("jobTemplate", JobTemplate)
-
-	DescribeManagedEndpointRequest_id = DescribeManagedEndpointRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeManagedEndpointRequest_virtualClusterId = DescribeManagedEndpointRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeManagedEndpointResponse_endpoint = DescribeManagedEndpointResponse.AddMember("endpoint", Endpoint)
-
-	DescribeSecurityConfigurationRequest_id = DescribeSecurityConfigurationRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeSecurityConfigurationResponse_securityConfiguration = DescribeSecurityConfigurationResponse.AddMember("securityConfiguration", SecurityConfiguration)
-
-	DescribeVirtualClusterRequest_id = DescribeVirtualClusterRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualClusterResponse_virtualCluster = DescribeVirtualClusterResponse.AddMember("virtualCluster", VirtualCluster)
-
-	GetManagedEndpointSessionCredentialsRequest_endpointIdentifier = GetManagedEndpointSessionCredentialsRequest.AddMember("endpointIdentifier", _String2048, &smithytraits.HTTPLabel{})
-
-	GetManagedEndpointSessionCredentialsRequest_virtualClusterIdentifier = GetManagedEndpointSessionCredentialsRequest.AddMember("virtualClusterIdentifier", _String2048, &smithytraits.HTTPLabel{})
-
-	GetManagedEndpointSessionCredentialsRequest_executionRoleArn = GetManagedEndpointSessionCredentialsRequest.AddMember("executionRoleArn", _IAMRoleArn)
-
-	GetManagedEndpointSessionCredentialsRequest_credentialType = GetManagedEndpointSessionCredentialsRequest.AddMember("credentialType", _CredentialType)
-
-	GetManagedEndpointSessionCredentialsRequest_durationInSeconds = GetManagedEndpointSessionCredentialsRequest.AddMember("durationInSeconds", _JavaInteger)
-
-	GetManagedEndpointSessionCredentialsRequest_logContext = GetManagedEndpointSessionCredentialsRequest.AddMember("logContext", _LogContext)
-
-	GetManagedEndpointSessionCredentialsRequest_clientToken = GetManagedEndpointSessionCredentialsRequest.AddMember("clientToken", _ClientToken)
-
-	GetManagedEndpointSessionCredentialsResponse_id = GetManagedEndpointSessionCredentialsResponse.AddMember("id", _ResourceIdString)
-
-	GetManagedEndpointSessionCredentialsResponse_credentials = GetManagedEndpointSessionCredentialsResponse.AddMember("credentials", Credentials)
-
-	GetManagedEndpointSessionCredentialsResponse_endpointCredentials = GetManagedEndpointSessionCredentialsResponse.AddMember("endpointCredentials", Credentials)
-
-	GetManagedEndpointSessionCredentialsResponse_expiresAt = GetManagedEndpointSessionCredentialsResponse.AddMember("expiresAt", _Date)
-
-	ListJobRunsRequest_virtualClusterId = ListJobRunsRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListJobRunsRequest_createdBefore = ListJobRunsRequest.AddMember("createdBefore", _Date, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListJobRunsRequest_createdAfter = ListJobRunsRequest.AddMember("createdAfter", _Date, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListJobRunsRequest_name = ListJobRunsRequest.AddMember("name", _ResourceNameString, &smithytraits.HTTPQuery{Name: "name"})
-
-	ListJobRunsRequest_states = ListJobRunsRequest.AddMember("states", _JobRunStates, &smithytraits.HTTPQuery{Name: "states"})
-
-	ListJobRunsRequest_maxResults = ListJobRunsRequest.AddMember("maxResults", _JavaInteger, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListJobRunsRequest_nextToken = ListJobRunsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListJobRunsResponse_jobRuns = ListJobRunsResponse.AddMember("jobRuns", _JobRuns)
-
-	ListJobRunsResponse_nextToken = ListJobRunsResponse.AddMember("nextToken", _NextToken)
-
-	ListJobTemplatesRequest_createdAfter = ListJobTemplatesRequest.AddMember("createdAfter", _Date, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListJobTemplatesRequest_createdBefore = ListJobTemplatesRequest.AddMember("createdBefore", _Date, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListJobTemplatesRequest_maxResults = ListJobTemplatesRequest.AddMember("maxResults", _JavaInteger, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListJobTemplatesRequest_nextToken = ListJobTemplatesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListJobTemplatesResponse_templates = ListJobTemplatesResponse.AddMember("templates", _JobTemplates)
-
-	ListJobTemplatesResponse_nextToken = ListJobTemplatesResponse.AddMember("nextToken", _NextToken)
-
-	ListManagedEndpointsRequest_virtualClusterId = ListManagedEndpointsRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListManagedEndpointsRequest_createdBefore = ListManagedEndpointsRequest.AddMember("createdBefore", _Date, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListManagedEndpointsRequest_createdAfter = ListManagedEndpointsRequest.AddMember("createdAfter", _Date, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListManagedEndpointsRequest_types = ListManagedEndpointsRequest.AddMember("types", _EndpointTypes, &smithytraits.HTTPQuery{Name: "types"})
-
-	ListManagedEndpointsRequest_states = ListManagedEndpointsRequest.AddMember("states", _EndpointStates, &smithytraits.HTTPQuery{Name: "states"})
-
-	ListManagedEndpointsRequest_maxResults = ListManagedEndpointsRequest.AddMember("maxResults", _JavaInteger, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListManagedEndpointsRequest_nextToken = ListManagedEndpointsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListManagedEndpointsResponse_endpoints = ListManagedEndpointsResponse.AddMember("endpoints", _Endpoints)
-
-	ListManagedEndpointsResponse_nextToken = ListManagedEndpointsResponse.AddMember("nextToken", _NextToken)
-
-	ListSecurityConfigurationsRequest_createdAfter = ListSecurityConfigurationsRequest.AddMember("createdAfter", _Date, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListSecurityConfigurationsRequest_createdBefore = ListSecurityConfigurationsRequest.AddMember("createdBefore", _Date, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListSecurityConfigurationsRequest_maxResults = ListSecurityConfigurationsRequest.AddMember("maxResults", _JavaInteger, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSecurityConfigurationsRequest_nextToken = ListSecurityConfigurationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSecurityConfigurationsResponse_securityConfigurations = ListSecurityConfigurationsResponse.AddMember("securityConfigurations", _SecurityConfigurations)
-
-	ListSecurityConfigurationsResponse_nextToken = ListSecurityConfigurationsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _RsiArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	ListVirtualClustersRequest_containerProviderId = ListVirtualClustersRequest.AddMember("containerProviderId", _String1024, &smithytraits.HTTPQuery{Name: "containerProviderId"})
-
-	ListVirtualClustersRequest_containerProviderType = ListVirtualClustersRequest.AddMember("containerProviderType", ContainerProviderType, &smithytraits.HTTPQuery{Name: "containerProviderType"})
-
-	ListVirtualClustersRequest_createdAfter = ListVirtualClustersRequest.AddMember("createdAfter", _Date, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListVirtualClustersRequest_createdBefore = ListVirtualClustersRequest.AddMember("createdBefore", _Date, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListVirtualClustersRequest_states = ListVirtualClustersRequest.AddMember("states", _VirtualClusterStates, &smithytraits.HTTPQuery{Name: "states"})
-
-	ListVirtualClustersRequest_maxResults = ListVirtualClustersRequest.AddMember("maxResults", _JavaInteger, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVirtualClustersRequest_nextToken = ListVirtualClustersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVirtualClustersRequest_eksAccessEntryIntegrated = ListVirtualClustersRequest.AddMember("eksAccessEntryIntegrated", _Boolean, &smithytraits.HTTPQuery{Name: "eksAccessEntryIntegrated"})
-
-	ListVirtualClustersResponse_virtualClusters = ListVirtualClustersResponse.AddMember("virtualClusters", _VirtualClusters)
-
-	ListVirtualClustersResponse_nextToken = ListVirtualClustersResponse.AddMember("nextToken", _NextToken)
-
-	StartJobRunRequest_name = StartJobRunRequest.AddMember("name", _ResourceNameString)
-
-	StartJobRunRequest_virtualClusterId = StartJobRunRequest.AddMember("virtualClusterId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	StartJobRunRequest_clientToken = StartJobRunRequest.AddMember("clientToken", _ClientToken)
-
-	StartJobRunRequest_executionRoleArn = StartJobRunRequest.AddMember("executionRoleArn", _IAMRoleArn)
-
-	StartJobRunRequest_releaseLabel = StartJobRunRequest.AddMember("releaseLabel", _ReleaseLabel)
-
-	StartJobRunRequest_jobDriver = StartJobRunRequest.AddMember("jobDriver", JobDriver)
-
-	StartJobRunRequest_configurationOverrides = StartJobRunRequest.AddMember("configurationOverrides", ConfigurationOverrides)
-
-	StartJobRunRequest_tags = StartJobRunRequest.AddMember("tags", _TagMap)
-
-	StartJobRunRequest_jobTemplateId = StartJobRunRequest.AddMember("jobTemplateId", _ResourceIdString)
-
-	StartJobRunRequest_jobTemplateParameters = StartJobRunRequest.AddMember("jobTemplateParameters", _TemplateParameterInputMap)
-
-	StartJobRunRequest_retryPolicyConfiguration = StartJobRunRequest.AddMember("retryPolicyConfiguration", RetryPolicyConfiguration)
-
-	StartJobRunResponse_id = StartJobRunResponse.AddMember("id", _ResourceIdString)
-
-	StartJobRunResponse_name = StartJobRunResponse.AddMember("name", _ResourceNameString)
-
-	StartJobRunResponse_arn = StartJobRunResponse.AddMember("arn", _JobArn)
-
-	StartJobRunResponse_virtualClusterId = StartJobRunResponse.AddMember("virtualClusterId", _ResourceIdString)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _RsiArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _RsiArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateVirtualClusterRequest_id = UpdateVirtualClusterRequest.AddMember("id", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualClusterRequest_schedulerConfiguration = UpdateVirtualClusterRequest.AddMember("schedulerConfiguration", SchedulerConfiguration)
-
-	UpdateVirtualClusterRequest_clientToken = UpdateVirtualClusterRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateVirtualClusterResponse_virtualCluster = UpdateVirtualClusterResponse.AddMember("virtualCluster", VirtualCluster)
-
+const ns = "com.amazonaws.emrcontainers"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eBw5g,
+	eyFNC,
+	ejYpu,
+	edjYs,
+	e4pOM,
+	eSrUE,
+	ek30F,
+	eSDuS,
+	e5hwx,
+	edj8a,
+	e7k2y,
+	eMDet,
+	eObdW,
+	eFs8v,
+	efg7q,
+	e9aNQ,
+	eigb9,
+	ePIqE,
+	erR1O,
+	eM9Sf,
+	euQCb,
+	empzF,
+	eTF9d,
+	edZFM,
+	eoete,
+	eght6,
+	e4hXG,
+	eykqa, eIPXa, ecTQq,
+	emAxj, e524b, esdEV,
+	ejehP, eB4iP, ee8Jk,
+	epu7V,
+	eQ92R,
+	e0cLm, eWAJy, etKJ6,
+	e8KTi, emIhI,
+	eMQq9,
+	eAJA9, esZQV, enTbn,
+	eccpY,
+	e50Se, eYJk0, e87gB, eSGcl,
+	emPSQ, e8PaL,
+	eKv2j, eStuS, eq0Gr,
+	eEwgC, eyQm5,
+	eaVen, emvjl, eHC5Z,
+	eYfrT, e4N4s, egxp8, e6km6,
+	etrJ2, eOTrW,
+	eC5T6, e8FcD,
+	ecqRi,
+	eLagr,
+	edvqR, ev5uK, eLPzQ,
+	e366P, eRIr6,
+	eIJbk,
+	eNS4F, eYrUb,
+	ei5Yq, eUDZS, eQV3t, eEbdY, eJopy, eCh2M, epvuU, ec7lD, edEl5, ez9Vy, edYwV, enXhJ, epjwA, eVSk5, e54sU, ee583, edEkp, enUHR, eVbb0, eZh0o,
+	ezeE9,
+	euyV9, emFjM,
+	e8Khp, eGku5, eulNc, eCZJj, eFOxY, eiYOX,
+	e4Gr2, eQ3xp,
+	ebeVk,
+	eiVXn, exXDE,
+	eCftN,
+	ezdtt, e1jUm,
+	e0CMz,
+	eVNdx, ebUE5, eds35, eUjkN, ey9Mo,
+	eTn6F, eDK50,
+	eMBZB,
+	eHks5, eTFhn, ei3FO, eU908, eLjOz,
+	eePbR,
+	eeXE6,
+	ew1MU, eFXmQ,
+	eOFxt, eWMUp,
+	e0XKj,
+	eEBX0,
+	ee8uB, eK9Yq, ekvTV,
+	eBPMA,
+	eW3hH, exSf6, eJzeZ, ewLlo, eDcjv, eid6V, enfcx, eLSKn, eomer, e1wIL, ecTcw, eCFEl, esI9J, eugBW, ehehi, ehroU, eHZPA, eFIwm, e18ju,
+	epD0m, edX5m,
+	eLg7U, en8Aw, emRaz, e8PyT, ejwCg, eHl9R, eUdqY, eZSxT,
+	epQ7I, eTE6A,
+	eVZCI, ecbwh, eXV5K, e7d7q, eNvlm, empz0, e8A06, eIguH, eekQi, eSYN9,
+	eX2x2,
+	exepN, ewJiC, eG9p0, e6Wr2, eTxlM, e7XYk, eQv1y,
+	epb44, ebGM7,
+	eNyb9,
+	e9orH,
+	eXSNQ, efGH3, ewUk0, eK9f6,
+	e7pq9,
+	eVpG3,
+	eS7Ip, eZ0P7, eKwr9,
+	ei2xa,
+	et5pA, eGKD8, eGEYk, eB8Pz, e0mh8, ewpsD,
+	eEW8R,
+	eH200,
+	e1bn6,
+	elvAg, eXahC, eHTxu,
+	eDfp4, eaJZA, eZkCX,
+	e8Si3,
+	ecJWt, eNnBD, eLWqs, eiIJu,
+	eztdy,
+	ePGH9, eo3ht,
+	eDmqh, epG36, env4c,
+	e1Q3p,
+	eTMv8,
+	eE9qX, eue9j,
+	edZFA,
+	eDbSX,
+	evunP, ezfzD,
+	eloZX, ey5KD,
+	eaKlq, efa4E,
+	exEth,
+	eLOI6,
+	evj7c, eRJgU, erF7q,
+	eDigt, eCl4s, e0HIf,
+	eZy89, eqBFe, eFi1p,
+	eAW6P,
+	eMbdu, emvdH, e905J,
+	eBTRt, eBW2G, eEIaA, eWRyA, e8zcn, eIeGw, eQ5Pn, eMNBl,
+	ejrlF,
+	eyRRv, eKQ44, e84Hh,
+	e5fov, eX5aF,
+	etNLt, eaGPE, eDLM4,
+	ePpMC,
+	eDEMw,
+	e5AyX, ejhE3, eRfwb,
+	ecAE2,
+	e6kcc, e3Lkq, e8yJu, e5JeI,
+	eRpJe,
+	eddLh,
+	eSLE9,
+	efC9p,
+	eZhLk,
+	ednJi,
+	eOzZV, evkqu,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eXgH1,
+	elGfG, e0S4g, e1uv5,
+	erBsT, e95tl, edsCz,
+	e3HDA, epmHF, eIL2l,
+	eWrhi, eBmAn, e2fki,
+	e9PN5,
+	e9j13, eunBR, exB8s, ew5aa,
+	eu3R1,
+	eYbkE,
+	eOfYK, eCVAt,
+	eXDIa, eofqG, eYFFV, eDNid, ezpOu, efcnP, eXiPS, eU4tg, eeVgR, e7tAI, esggp, eSx3F, eLC4V, ebu4W,
+	eKfkI,
+	e5YWr, efvGO,
+	exEMX, eL6yk, epdjk, efzj4, ehURf, e4h5f, eu1g9, ebXs4,
+	ecMNQ, efYKA,
+	emgB8, eMpNB, efBm0,
+	evJxH, eKij9, eI1Pw,
+	eWvOd, eI2h4, ewVyp, eNeQ4, eIqXv, eiP6n,
+	eJKKR, eLlfY, eDNPc, e0SIG, e5qki,
+	eUu5O, eMDgu, eL93W, eDknb, ePXlR, en1dN, emndz, eFX76, e8nch, ertFx, egInI,
+	eA0iM, eluEJ, eBuEB, eczQB, ezGyz,
+	e2E5j, eh50B, eYCyq, eSKSv, eAWbm, eDZZO,
+	eKq1d, euRRu, esmBz, e8wSv,
+	eJHcP, eBrqL, e6GRl, ecUAl, eg8uY, eHaSZ, eGWoA, efT7w,
+	e1dfh, esBch, edVhr, ezeTc,
+	eUrHM, eXUh5,
+	ehkWf, eBUPC,
+	ebW8u, ePQlD, eGmRm,
+	err7A, evErr, eDf95,
+	evYOh, eh1iq,
+	eMDCk, eArSp,
+	egLVp, emy67,
+	ek7py, eILxA,
+	eTrpb, eXNT5, eEbLk,
+	eOQ2H, ew9il,
+	efLVr, eTlIL,
+	edEQ7, e4puC,
+	esgou, eW0IL, evIr7,
+	epTPB, eyUNS,
+	enfGO, exWIc,
+	eRIZd, exizF,
+	ey6Dv, exmUG,
+	efDcN, emppm,
+	e97gb, eCjRL, eoAue, ePVgY, eZrrO, e1RNE, ev6lH, eqoy9,
+	eDa9n, eCF9p, eTzEJ, efcfA, e8gdO,
+	eF2oG, eO00t, eKXeL, eQMar, eJsdE, epn6w, esTdM, edvR6,
+	eDvCX, eQ1Dr, eBzGI,
+	ebAjv, eCb5V, easn9, etJ61, eueuT,
+	eDeD1, eXVqN, e9D91,
+	em7PL, eLgTB, eEPMM, ewdBs, e9SkN, eDIDq, ek0M4, e6L1Q,
+	eOhD8, eXGkW, eSMnI,
+	e0hAn, eWzwQ, e8L7e, ek44C, eTs4G,
+	eFqPo, esnXt, eXfUy,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e7O34, e7dkn, eVqsr, edebg, eLazE, ewWHI, eIZul, eyRqZ, euSUN,
+	eZQx7, eEEXJ, eEWt9,
+	edsUg, esC90, e6axP, eNdPS, ejFTV, eaVQZ, eJeuJ, eTHFV, ess1S, ei3L2, ejlM8, e9yoQ,
+	eScDN, ep2FF, eVcpI, e6GhF, eXGzL,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eDwQA, euJVl, eGA44, eN8f1,
+	eHiQX, eVlZQ smithy.SchemaExtensions
+
+var iBw5g = n("CancelJobRun")
+var iyFNC = n("CreateJobTemplate")
+var ijYpu = n("CreateManagedEndpoint")
+var idjYs = n("CreateSecurityConfiguration")
+var i4pOM = n("CreateVirtualCluster")
+var iSrUE = n("DeleteJobTemplate")
+var ik30F = n("DeleteManagedEndpoint")
+var iSDuS = n("DeleteSecurityConfiguration")
+var i5hwx = n("DeleteVirtualCluster")
+var idj8a = n("DescribeJobRun")
+var i7k2y = n("DescribeJobTemplate")
+var iMDet = n("DescribeManagedEndpoint")
+var iObdW = n("DescribeSecurityConfiguration")
+var iFs8v = n("DescribeVirtualCluster")
+var ifg7q = n("GetManagedEndpointSessionCredentials")
+var i9aNQ = n("ListJobRuns")
+var iigb9 = n("ListJobTemplates")
+var iPIqE = n("ListManagedEndpoints")
+var irR1O = n("ListSecurityConfigurations")
+var iM9Sf = n("ListTagsForResource")
+var iuQCb = n("ListVirtualClusters")
+var impzF = n("StartJobRun")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ioete = n("UpdateVirtualCluster")
+var ight6 = n("AwsChicagoWebService")
+var i4hXG = n("ACMCertArn")
+var iykqa = n("AllowAWSToRetainLogs")
+var imAxj = n("AuthenticationConfiguration")
+var ijehP = n("AuthorizationConfiguration")
+var ipu7V = n("Base64Encoded")
+var iQ92R = n("Boolean")
+var i0cLm = n("Certificate")
+var i8KTi = n("CertificateProviderType")
+var iMQq9 = n("ClientToken")
+var iAJA9 = n("CloudWatchMonitoringConfiguration")
+var iccpY = n("ClusterId")
+var i50Se = n("Configuration")
+var imPSQ = n("ConfigurationList")
+var iKv2j = n("ConfigurationOverrides")
+var iEwgC = n("ContainerInfo")
+var iaVen = n("ContainerLogRotationConfiguration")
+var iYfrT = n("ContainerProvider")
+var itrJ2 = n("ContainerProviderType")
+var iC5T6 = n("Credentials")
+var icqRi = n("CredentialType")
+var iLagr = n("Date")
+var idvqR = n("EksInfo")
+var i366P = n("EKSRequestThrottledException")
+var iIJbk = n("EmrIdentityCenterApplicationARN")
+var iNS4F = n("EncryptionConfiguration")
+var ii5Yq = n("Endpoint")
+var izeE9 = n("EndpointArn")
+var iuyV9 = n("Endpoints")
+var i8Khp = n("EndpointState")
+var i4Gr2 = n("EndpointStates")
+var ibeVk = n("EndpointType")
+var iiVXn = n("EndpointTypes")
+var iCftN = n("EntryPointArgument")
+var izdtt = n("EntryPointArguments")
+var i0CMz = n("EntryPointPath")
+var iVNdx = n("FailureReason")
+var iTn6F = n("IAMConfiguration")
+var iMBZB = n("IAMRoleArn")
+var iHks5 = n("IdentityCenterConfiguration")
+var iePbR = n("IdentityCenterInstanceARN")
+var ieXE6 = n("InQueueJobLimitInteger")
+var iw1MU = n("InternalServerException")
+var iOFxt = n("InTransitEncryptionConfiguration")
+var i0XKj = n("JavaInteger")
+var iEBX0 = n("JobArn")
+var ie8uB = n("JobDriver")
+var iBPMA = n("JobLimitInteger")
+var iW3hH = n("JobRun")
+var ipD0m = n("JobRuns")
+var iLg7U = n("JobRunState")
+var ipQ7I = n("JobRunStates")
+var iVZCI = n("JobTemplate")
+var iX2x2 = n("JobTemplateArn")
+var ixepN = n("JobTemplateData")
+var ipb44 = n("JobTemplates")
+var iNyb9 = n("KmsKeyArn")
+var i9orH = n("KubernetesNamespace")
+var iXSNQ = n("LakeFormationConfiguration")
+var i7pq9 = n("LogContext")
+var iVpG3 = n("LogGroupName")
+var iS7Ip = n("ManagedLogs")
+var ii2xa = n("MaxFilesToKeep")
+var it5pA = n("MonitoringConfiguration")
+var iEW8R = n("NextToken")
+var iH200 = n("NodeLabelString")
+var i1bn6 = n("NonNegativeInteger")
+var ilvAg = n("ParametricCloudWatchMonitoringConfiguration")
+var iDfp4 = n("ParametricConfigurationOverrides")
+var i8Si3 = n("ParametricIAMRoleArn")
+var icJWt = n("ParametricMonitoringConfiguration")
+var iztdy = n("ParametricReleaseLabel")
+var iPGH9 = n("ParametricS3MonitoringConfiguration")
+var iDmqh = n("PersistentAppUI")
+var i1Q3p = n("ReleaseLabel")
+var iTMv8 = n("RequestIdentityUserArn")
+var iE9qX = n("RequestThrottledException")
+var idZFA = n("ResourceIdString")
+var iDbSX = n("ResourceNameString")
+var ivunP = n("ResourceNotFoundException")
+var iloZX = n("RetryPolicyConfiguration")
+var iaKlq = n("RetryPolicyExecution")
+var ixEth = n("RotationSize")
+var iLOI6 = n("RsiArn")
+var ivj7c = n("S3MonitoringConfiguration")
+var iDigt = n("SchedulerConfiguration")
+var iZy89 = n("SchedulerStatus")
+var iAW6P = n("SecretsManagerArn")
+var iMbdu = n("SecureNamespaceInfo")
+var iBTRt = n("SecurityConfiguration")
+var ijrlF = n("SecurityConfigurationArn")
+var iyRRv = n("SecurityConfigurationData")
+var i5fov = n("SecurityConfigurations")
+var itNLt = n("SensitivePropertiesMap")
+var iPpMC = n("SessionIdleTimeoutInMinutes")
+var iDEMw = n("SessionTagValue")
+var i5AyX = n("SparkSqlJobDriver")
+var icAE2 = n("SparkSqlParameters")
+var i6kcc = n("SparkSubmitJobDriver")
+var iRpJe = n("SparkSubmitParameters")
+var iddLh = n("String1024")
+var iSLE9 = n("String128")
+var ifC9p = n("String2048")
+var iZhLk = n("String256")
+var idnJi = n("StringEmpty256")
+var iOzZV = n("SubnetIds")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iXgH1 = n("TemplateParameter")
+var ilGfG = n("TemplateParameterConfiguration")
+var irBsT = n("TemplateParameterConfigurationMap")
+var i3HDA = n("TemplateParameterDataType")
+var iWrhi = n("TemplateParameterInputMap")
+var i9PN5 = n("TemplateParameterName")
+var i9j13 = n("TLSCertificateConfiguration")
+var iu3R1 = n("Token")
+var iYbkE = n("UriString")
+var iOfYK = n("ValidationException")
+var iXDIa = n("VirtualCluster")
+var iKfkI = n("VirtualClusterArn")
+var i5YWr = n("VirtualClusters")
+var ixEMX = n("VirtualClusterState")
+var icMNQ = n("VirtualClusterStates")
+var imgB8 = n("CancelJobRunRequest")
+var ivJxH = n("CancelJobRunResponse")
+var iWvOd = n("CreateJobTemplateRequest")
+var iJKKR = n("CreateJobTemplateResponse")
+var iUu5O = n("CreateManagedEndpointRequest")
+var iA0iM = n("CreateManagedEndpointResponse")
+var i2E5j = n("CreateSecurityConfigurationRequest")
+var iKq1d = n("CreateSecurityConfigurationResponse")
+var iJHcP = n("CreateVirtualClusterRequest")
+var i1dfh = n("CreateVirtualClusterResponse")
+var iUrHM = n("DeleteJobTemplateRequest")
+var ihkWf = n("DeleteJobTemplateResponse")
+var ibW8u = n("DeleteManagedEndpointRequest")
+var irr7A = n("DeleteManagedEndpointResponse")
+var ivYOh = n("DeleteSecurityConfigurationRequest")
+var iMDCk = n("DeleteSecurityConfigurationResponse")
+var igLVp = n("DeleteVirtualClusterRequest")
+var ik7py = n("DeleteVirtualClusterResponse")
+var iTrpb = n("DescribeJobRunRequest")
+var iOQ2H = n("DescribeJobRunResponse")
+var ifLVr = n("DescribeJobTemplateRequest")
+var idEQ7 = n("DescribeJobTemplateResponse")
+var isgou = n("DescribeManagedEndpointRequest")
+var ipTPB = n("DescribeManagedEndpointResponse")
+var infGO = n("DescribeSecurityConfigurationRequest")
+var iRIZd = n("DescribeSecurityConfigurationResponse")
+var iy6Dv = n("DescribeVirtualClusterRequest")
+var ifDcN = n("DescribeVirtualClusterResponse")
+var i97gb = n("GetManagedEndpointSessionCredentialsRequest")
+var iDa9n = n("GetManagedEndpointSessionCredentialsResponse")
+var iF2oG = n("ListJobRunsRequest")
+var iDvCX = n("ListJobRunsResponse")
+var ibAjv = n("ListJobTemplatesRequest")
+var iDeD1 = n("ListJobTemplatesResponse")
+var im7PL = n("ListManagedEndpointsRequest")
+var iOhD8 = n("ListManagedEndpointsResponse")
+var i0hAn = n("ListSecurityConfigurationsRequest")
+var iFqPo = n("ListSecurityConfigurationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i7O34 = n("ListVirtualClustersRequest")
+var iZQx7 = n("ListVirtualClustersResponse")
+var idsUg = n("StartJobRunRequest")
+var iScDN = n("StartJobRunResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iDwQA = n("UpdateVirtualClusterRequest")
+var iHiQX = n("UpdateVirtualClusterResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/virtualclusters/{virtualClusterId}/jobruns/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/jobtemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/virtualclusters/{virtualClusterId}/endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/securityconfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/virtualclusters",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/jobtemplates/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/virtualclusters/{virtualClusterId}/endpoints/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/securityconfigurations/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/virtualclusters/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters/{virtualClusterId}/jobruns/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/jobtemplates/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters/{virtualClusterId}/endpoints/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/securityconfigurations/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/virtualclusters/{virtualClusterIdentifier}/endpoints/{endpointIdentifier}/credentials",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters/{virtualClusterId}/jobruns",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/jobtemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters/{virtualClusterId}/endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/securityconfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/virtualclusters",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/virtualclusters/{virtualClusterId}/jobruns",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/virtualclusters/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdBefore"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAfter"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "states"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "types"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "containerProviderId"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "containerProviderType"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eksAccessEntryIntegrated"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mykqa = l(&sIPXa, &scTQq)
+var mmAxj = l(&s524b, &ssdEV)
+var mjehP = l(&sB4iP, &se8Jk)
+var m0cLm = l(&sWAJy, &stKJ6)
+var m8KTi = l(&smIhI)
+var mAJA9 = l(&ssZQV, &snTbn)
+var m50Se = l(&sYJk0, &s87gB, &sSGcl)
+var mmPSQ = l(&s8PaL)
+var mKv2j = l(&sStuS, &sq0Gr)
+var mEwgC = l(&syQm5)
+var maVen = l(&smvjl, &sHC5Z)
+var mYfrT = l(&s4N4s, &sgxp8, &s6km6)
+var mtrJ2 = l(&sOTrW)
+var mC5T6 = l(&s8FcD)
+var mdvqR = l(&sv5uK, &sLPzQ)
+var m366P = l(&sRIr6)
+var mNS4F = l(&sYrUb)
+var mi5Yq = lh(&hi5Yq, &sUDZS, &sQV3t, &sEbdY, &sJopy, &sCh2M, &spvuU, &sc7lD, &sdEl5, &sz9Vy, &sdYwV, &snXhJ, &spjwA, &sVSk5, &s54sU, &se583, &sdEkp, &snUHR, &sVbb0, &sZh0o)
+var muyV9 = l(&smFjM)
+var m8Khp = l(&sGku5, &sulNc, &sCZJj, &sFOxY, &siYOX)
+var m4Gr2 = l(&sQ3xp)
+var miVXn = l(&sxXDE)
+var mzdtt = l(&s1jUm)
+var mVNdx = l(&sbUE5, &sds35, &sUjkN, &sy9Mo)
+var mTn6F = l(&sDK50)
+var mHks5 = l(&sTFhn, &si3FO, &sU908, &sLjOz)
+var mw1MU = l(&sFXmQ)
+var mOFxt = l(&sWMUp)
+var me8uB = l(&sK9Yq, &skvTV)
+var mW3hH = lh(&hW3hH, &sxSf6, &sJzeZ, &swLlo, &sDcjv, &sid6V, &snfcx, &sLSKn, &somer, &s1wIL, &scTcw, &sCFEl, &ssI9J, &sugBW, &shehi, &shroU, &sHZPA, &sFIwm, &s18ju)
+var mpD0m = l(&sdX5m)
+var mLg7U = l(&sn8Aw, &smRaz, &s8PyT, &sjwCg, &sHl9R, &sUdqY, &sZSxT)
+var mpQ7I = l(&sTE6A)
+var mVZCI = lh(&hVZCI, &scbwh, &sXV5K, &s7d7q, &sNvlm, &smpz0, &s8A06, &sIguH, &sekQi, &sSYN9)
+var mxepN = l(&swJiC, &sG9p0, &s6Wr2, &sTxlM, &s7XYk, &sQv1y)
+var mpb44 = l(&sbGM7)
+var mXSNQ = l(&sfGH3, &swUk0, &sK9f6)
+var mS7Ip = l(&sZ0P7, &sKwr9)
+var mt5pA = l(&sGKD8, &sGEYk, &sB8Pz, &s0mh8, &swpsD)
+var mlvAg = l(&sXahC, &sHTxu)
+var mDfp4 = l(&saJZA, &sZkCX)
+var mcJWt = l(&sNnBD, &sLWqs, &siIJu)
+var mPGH9 = l(&so3ht)
+var mDmqh = l(&spG36, &snv4c)
+var mE9qX = l(&sue9j)
+var mvunP = l(&szfzD)
+var mloZX = l(&sy5KD)
+var maKlq = l(&sfa4E)
+var mvj7c = l(&sRJgU, &srF7q)
+var mDigt = l(&sCl4s, &s0HIf)
+var mZy89 = l(&sqBFe, &sFi1p)
+var mMbdu = l(&smvdH, &s905J)
+var mBTRt = l(&sBW2G, &sEIaA, &sWRyA, &s8zcn, &sIeGw, &sQ5Pn, &sMNBl)
+var myRRv = l(&sKQ44, &s84Hh)
+var m5fov = l(&sX5aF)
+var mtNLt = l(&saGPE, &sDLM4)
+var m5AyX = l(&sjhE3, &sRfwb)
+var m6kcc = l(&s3Lkq, &s8yJu, &s5JeI)
+var mOzZV = l(&svkqu)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mlGfG = l(&s0S4g, &s1uv5)
+var mrBsT = l(&s95tl, &sdsCz)
+var m3HDA = l(&spmHF, &sIL2l)
+var mWrhi = l(&sBmAn, &s2fki)
+var m9j13 = l(&sunBR, &sxB8s, &sw5aa)
+var mOfYK = l(&sCVAt)
+var mXDIa = lh(&hXDIa, &sofqG, &sYFFV, &sDNid, &szpOu, &sfcnP, &sXiPS, &sU4tg, &seVgR, &s7tAI, &ssggp, &sSx3F, &sLC4V, &sbu4W)
+var m5YWr = l(&sfvGO)
+var mxEMX = l(&sL6yk, &spdjk, &sfzj4, &shURf, &s4h5f, &su1g9, &sbXs4)
+var mcMNQ = l(&sfYKA)
+var mmgB8 = l(&sMpNB, &sfBm0)
+var mvJxH = l(&sKij9, &sI1Pw)
+var mWvOd = l(&sI2h4, &swVyp, &sNeQ4, &sIqXv, &siP6n)
+var mJKKR = l(&sLlfY, &sDNPc, &s0SIG, &s5qki)
+var mUu5O = lh(&hUu5O, &sMDgu, &sL93W, &sDknb, &sPXlR, &sn1dN, &smndz, &sFX76, &s8nch, &srtFx, &sgInI)
+var mA0iM = l(&sluEJ, &sBuEB, &sczQB, &szGyz)
+var m2E5j = l(&sh50B, &sYCyq, &sSKSv, &sAWbm, &sDZZO)
+var mKq1d = l(&suRRu, &ssmBz, &s8wSv)
+var mJHcP = l(&sBrqL, &s6GRl, &scUAl, &sg8uY, &sHaSZ, &sGWoA, &sfT7w)
+var m1dfh = l(&ssBch, &sdVhr, &szeTc)
+var mUrHM = l(&sXUh5)
+var mhkWf = l(&sBUPC)
+var mbW8u = l(&sPQlD, &sGmRm)
+var mrr7A = l(&svErr, &sDf95)
+var mvYOh = l(&sh1iq)
+var mMDCk = l(&sArSp)
+var mgLVp = l(&smy67)
+var mk7py = l(&sILxA)
+var mTrpb = l(&sXNT5, &sEbLk)
+var mOQ2H = l(&sw9il)
+var mfLVr = l(&sTlIL)
+var mdEQ7 = l(&s4puC)
+var msgou = l(&sW0IL, &svIr7)
+var mpTPB = l(&syUNS)
+var mnfGO = l(&sxWIc)
+var mRIZd = l(&sxizF)
+var my6Dv = l(&sxmUG)
+var mfDcN = l(&smppm)
+var m97gb = l(&sCjRL, &soAue, &sPVgY, &sZrrO, &s1RNE, &sv6lH, &sqoy9)
+var mDa9n = l(&sCF9p, &sTzEJ, &sfcfA, &s8gdO)
+var mF2oG = l(&sO00t, &sKXeL, &sQMar, &sJsdE, &spn6w, &ssTdM, &sdvR6)
+var mDvCX = l(&sQ1Dr, &sBzGI)
+var mbAjv = l(&sCb5V, &sasn9, &stJ61, &sueuT)
+var mDeD1 = l(&sXVqN, &s9D91)
+var mm7PL = l(&sLgTB, &sEPMM, &swdBs, &s9SkN, &sDIDq, &sk0M4, &s6L1Q)
+var mOhD8 = l(&sXGkW, &sSMnI)
+var m0hAn = l(&sWzwQ, &s8L7e, &sk44C, &sTs4G)
+var mFqPo = l(&ssnXt, &sXfUy)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m7O34 = l(&s7dkn, &sVqsr, &sdebg, &sLazE, &swWHI, &sIZul, &syRqZ, &suSUN)
+var mZQx7 = l(&sEEXJ, &sEWt9)
+var mdsUg = lh(&hdsUg, &ssC90, &s6axP, &sNdPS, &sjFTV, &saVQZ, &sJeuJ, &sTHFV, &sss1S, &si3L2, &sjlM8, &s9yoQ)
+var mScDN = l(&sp2FF, &sVcpI, &s6GhF, &sXGzL)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mDwQA = l(&suJVl, &sGA44, &sN8f1)
+var mHiQX = l(&sVlZQ)
+
+var hi5Yq = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 9, 0, 14, 0, 15, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 16, 8, 0,
+	10, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 12, 0, 18, 17, 0, 0, 5, 0, 19, 7, 6, 0,
+	0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0,
+}}
+var hW3hH = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 5, 0, 14, 8, 13, 0, 18, 0, 2, 0, 17, 0, 4, 0, 0, 11, 6, 0, 0, 0, 0, 0,
+	0, 15, 0, 0, 16, 3, 0, 0, 0, 0, 0, 12, 0, 1, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 10, 0, 0, 0, 0, 0,
+}}
+var hVZCI = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 3, 1, 0, 0, 4, 9, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0,
+	5, 7, 0, 0, 0, 0, 6, 0,
+}}
+var hXDIa = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 5, 8, 9, 0, 0, 0, 0, 0, 11, 13, 0, 0, 0, 1, 0, 0, 0, 0, 6, 0, 0, 0, 7,
+	12, 3, 4, 2, 0, 0, 10, 0,
+}}
+var hUu5O = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 6, 0, 0, 0, 1, 0, 0, 0, 10, 4, 0, 0, 7, 0, 8, 9, 0, 0, 3, 2, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 5, 0,
+}}
+var hdsUg = smithy.MemberHash{Seed: 19, Slots: []uint16{
+	6, 11, 0, 3, 0, 7, 0, 0, 0, 0, 8, 5, 0, 4, 0, 0, 0, 0, 2, 0, 9, 0, 10, 0,
+	0, 0, 0, 1, 0, 0, 0, 0,
+}}
+
+var sBw5g = s(&iBw5g, nil, &t1, kO, &eBw5g)
+var syFNC = s(&iyFNC, nil, &t2, kO, &eyFNC)
+var sjYpu = s(&ijYpu, nil, &t3, kO, &ejYpu)
+var sdjYs = s(&idjYs, nil, &t4, kO, &edjYs)
+var s4pOM = s(&i4pOM, nil, &t5, kO, &e4pOM)
+var sSrUE = s(&iSrUE, nil, &t6, kO, &eSrUE)
+var sk30F = s(&ik30F, nil, &t7, kO, &ek30F)
+var sSDuS = s(&iSDuS, nil, &t8, kO, &eSDuS)
+var s5hwx = s(&i5hwx, nil, &t9, kO, &e5hwx)
+var sdj8a = s(&idj8a, nil, &t10, kO, &edj8a)
+var s7k2y = s(&i7k2y, nil, &t11, kO, &e7k2y)
+var sMDet = s(&iMDet, nil, &t12, kO, &eMDet)
+var sObdW = s(&iObdW, nil, &t13, kO, &eObdW)
+var sFs8v = s(&iFs8v, nil, &t14, kO, &eFs8v)
+var sfg7q = s(&ifg7q, nil, &t15, kO, &efg7q)
+var s9aNQ = s(&i9aNQ, nil, &t16, kO, &e9aNQ)
+var sigb9 = s(&iigb9, nil, &t17, kO, &eigb9)
+var sPIqE = s(&iPIqE, nil, &t18, kO, &ePIqE)
+var srR1O = s(&irR1O, nil, &t19, kO, &erR1O)
+var sM9Sf = s(&iM9Sf, nil, &t20, kO, &eM9Sf)
+var suQCb = s(&iuQCb, nil, &t21, kO, &euQCb)
+var smpzF = s(&impzF, nil, &t22, kO, &empzF)
+var sTF9d = s(&iTF9d, nil, &t23, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t24, kO, &edZFM)
+var soete = s(&ioete, nil, &t25, kO, &eoete)
+var sght6 = s(&ight6, nil, nil, kV, &eght6)
+var s4hXG = s(&i4hXG, nil, nil, ks, &e4hXG)
+var sykqa = s(&iykqa, &mykqa, nil, ke, &eykqa)
+var sIPXa = f("ENABLED", &pUnit, nil, nil, kT, &eIPXa)
+var scTQq = f("DISABLED", &pUnit, nil, nil, kT, &ecTQq)
+var smAxj = s(&imAxj, &mmAxj, nil, kT, &emAxj)
+var s524b = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &e524b)
+var ssdEV = f("iamConfiguration", &iTn6F, &mTn6F, nil, kT, &esdEV)
+var sjehP = s(&ijehP, &mjehP, nil, kT, &ejehP)
+var sB4iP = f("lakeFormationConfiguration", &iXSNQ, &mXSNQ, nil, kT, &eB4iP)
+var se8Jk = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ee8Jk)
+var spu7V = s(&ipu7V, nil, nil, ks, &epu7V)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s0cLm = s(&i0cLm, &m0cLm, nil, kT, &e0cLm)
+var sWAJy = f("certificateArn", &i4hXG, nil, nil, ks, &eWAJy)
+var stKJ6 = f("certificateData", &ipu7V, nil, nil, ks, &etKJ6)
+var s8KTi = s(&i8KTi, &m8KTi, nil, ke, &e8KTi)
+var smIhI = f("PEM", &pUnit, nil, nil, kT, &emIhI)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sAJA9 = s(&iAJA9, &mAJA9, nil, kT, &eAJA9)
+var ssZQV = f("logGroupName", &iVpG3, nil, nil, ks, &esZQV)
+var snTbn = f("logStreamNamePrefix", &iZhLk, nil, nil, ks, &enTbn)
+var sccpY = s(&iccpY, nil, nil, ks, &eccpY)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var sYJk0 = f("classification", &iddLh, nil, nil, ks, &eYJk0)
+var s87gB = f("properties", &itNLt, &mtNLt, &t26, kM, &e87gB)
+var sSGcl = f("configurations", &imPSQ, &mmPSQ, nil, kL, &eSGcl)
+var smPSQ = s(&imPSQ, &mmPSQ, nil, kL, &emPSQ)
+var s8PaL = f("member", &i50Se, nil, nil, kT, &e8PaL)
+var sKv2j = s(&iKv2j, &mKv2j, nil, kT, &eKv2j)
+var sStuS = f("applicationConfiguration", &imPSQ, &mmPSQ, nil, kL, &eStuS)
+var sq0Gr = f("monitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eq0Gr)
+var sEwgC = s(&iEwgC, &mEwgC, nil, kU, &eEwgC)
+var syQm5 = f("eksInfo", &idvqR, &mdvqR, nil, kT, &eyQm5)
+var saVen = s(&iaVen, &maVen, nil, kT, &eaVen)
+var smvjl = f("rotationSize", &ixEth, nil, nil, ks, &emvjl)
+var sHC5Z = f("maxFilesToKeep", &ii2xa, nil, nil, ki, &eHC5Z)
+var sYfrT = s(&iYfrT, &mYfrT, nil, kT, &eYfrT)
+var s4N4s = f("type", &itrJ2, &mtrJ2, nil, ke, &e4N4s)
+var sgxp8 = f("id", &iccpY, nil, nil, ks, &egxp8)
+var s6km6 = f("info", &iEwgC, &mEwgC, nil, kU, &e6km6)
+var strJ2 = s(&itrJ2, &mtrJ2, nil, ke, &etrJ2)
+var sOTrW = f("EKS", &pUnit, nil, nil, kT, &eOTrW)
+var sC5T6 = s(&iC5T6, &mC5T6, nil, kU, &eC5T6)
+var s8FcD = f("token", &iu3R1, nil, &t26, ks, &e8FcD)
+var scqRi = s(&icqRi, nil, nil, ks, &ecqRi)
+var sLagr = s(&iLagr, nil, &t27, kt, &eLagr)
+var sdvqR = s(&idvqR, &mdvqR, nil, kT, &edvqR)
+var sv5uK = f("namespace", &i9orH, nil, nil, ks, &ev5uK)
+var sLPzQ = f("nodeLabel", &iH200, nil, nil, ks, &eLPzQ)
+var s366P = s(&i366P, &m366P, &t28, kT, &e366P)
+var sRIr6 = f("message", &iddLh, nil, nil, ks, &eRIr6)
+var sIJbk = s(&iIJbk, nil, nil, ks, &eIJbk)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sYrUb = f("inTransitEncryptionConfiguration", &iOFxt, &mOFxt, nil, kT, &eYrUb)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sUDZS = f("id", &idZFA, nil, nil, ks, &eUDZS)
+var sQV3t = f("name", &iDbSX, nil, nil, ks, &eQV3t)
+var sEbdY = f("arn", &izeE9, nil, nil, ks, &eEbdY)
+var sJopy = f("virtualClusterId", &idZFA, nil, nil, ks, &eJopy)
+var sCh2M = f("type", &ibeVk, nil, nil, ks, &eCh2M)
+var spvuU = f("state", &i8Khp, &m8Khp, nil, ke, &epvuU)
+var sc7lD = f("releaseLabel", &i1Q3p, nil, nil, ks, &ec7lD)
+var sdEl5 = f("executionRoleArn", &iMBZB, nil, nil, ks, &edEl5)
+var sz9Vy = f("certificateArn", &i4hXG, nil, nil, ks, &ez9Vy)
+var sdYwV = f("certificateAuthority", &i0cLm, &m0cLm, nil, kT, &edYwV)
+var snXhJ = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &enXhJ)
+var spjwA = f("serverUrl", &iYbkE, nil, nil, ks, &epjwA)
+var sVSk5 = f("authProxyUrl", &iYbkE, nil, nil, ks, &eVSk5)
+var s54sU = f("createdAt", &iLagr, nil, &t29, kt, &e54sU)
+var se583 = f("securityGroup", &iZhLk, nil, nil, ks, &ee583)
+var sdEkp = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &edEkp)
+var snUHR = f("stateDetails", &iZhLk, nil, nil, ks, &enUHR)
+var sVbb0 = f("failureReason", &iVNdx, &mVNdx, nil, ke, &eVbb0)
+var sZh0o = f("tags", &i3suJ, &m3suJ, nil, kM, &eZh0o)
+var szeE9 = s(&izeE9, nil, nil, ks, &ezeE9)
+var suyV9 = s(&iuyV9, &muyV9, nil, kL, &euyV9)
+var smFjM = f("member", &ii5Yq, &mi5Yq, nil, kT, &emFjM)
+var s8Khp = s(&i8Khp, &m8Khp, nil, ke, &e8Khp)
+var sGku5 = f("CREATING", &pUnit, nil, nil, kT, &eGku5)
+var sulNc = f("ACTIVE", &pUnit, nil, nil, kT, &eulNc)
+var sCZJj = f("TERMINATING", &pUnit, nil, nil, kT, &eCZJj)
+var sFOxY = f("TERMINATED", &pUnit, nil, nil, kT, &eFOxY)
+var siYOX = f("TERMINATED_WITH_ERRORS", &pUnit, nil, nil, kT, &eiYOX)
+var s4Gr2 = s(&i4Gr2, &m4Gr2, nil, kL, &e4Gr2)
+var sQ3xp = f("member", &i8Khp, &m8Khp, nil, ke, &eQ3xp)
+var sbeVk = s(&ibeVk, nil, nil, ks, &ebeVk)
+var siVXn = s(&iiVXn, &miVXn, nil, kL, &eiVXn)
+var sxXDE = f("member", &ibeVk, nil, nil, ks, &exXDE)
+var sCftN = s(&iCftN, nil, &t30, ks, &eCftN)
+var szdtt = s(&izdtt, &mzdtt, nil, kL, &ezdtt)
+var s1jUm = f("member", &iCftN, nil, &t26, ks, &e1jUm)
+var s0CMz = s(&i0CMz, nil, &t30, ks, &e0CMz)
+var sVNdx = s(&iVNdx, &mVNdx, nil, ke, &eVNdx)
+var sbUE5 = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ebUE5)
+var sds35 = f("USER_ERROR", &pUnit, nil, nil, kT, &eds35)
+var sUjkN = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eUjkN)
+var sy9Mo = f("CLUSTER_UNAVAILABLE", &pUnit, nil, nil, kT, &ey9Mo)
+var sTn6F = s(&iTn6F, &mTn6F, nil, kT, &eTn6F)
+var sDK50 = f("systemRole", &iMBZB, nil, nil, ks, &eDK50)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var sTFhn = f("enableIdentityCenter", &iQ92R, nil, nil, kz, &eTFhn)
+var si3FO = f("identityCenterApplicationAssignmentRequired", &iQ92R, nil, nil, kz, &ei3FO)
+var sU908 = f("identityCenterInstanceARN", &iePbR, nil, nil, ks, &eU908)
+var sLjOz = f("emrIdentityCenterApplicationARN", &iIJbk, nil, nil, ks, &eLjOz)
+var sePbR = s(&iePbR, nil, nil, ks, &eePbR)
+var seXE6 = s(&ieXE6, nil, nil, ki, &eeXE6)
+var sw1MU = s(&iw1MU, &mw1MU, &t31, kT, &ew1MU)
+var sFXmQ = f("message", &iddLh, nil, nil, ks, &eFXmQ)
+var sOFxt = s(&iOFxt, &mOFxt, nil, kT, &eOFxt)
+var sWMUp = f("tlsCertificateConfiguration", &i9j13, &m9j13, nil, kT, &eWMUp)
+var s0XKj = s(&i0XKj, nil, nil, ki, &e0XKj)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var se8uB = s(&ie8uB, &me8uB, nil, kT, &ee8uB)
+var sK9Yq = f("sparkSubmitJobDriver", &i6kcc, &m6kcc, nil, kT, &eK9Yq)
+var skvTV = f("sparkSqlJobDriver", &i5AyX, &m5AyX, nil, kT, &ekvTV)
+var sBPMA = s(&iBPMA, nil, nil, ki, &eBPMA)
+var sW3hH = s(&iW3hH, &mW3hH, nil, kT, &eW3hH)
+var sxSf6 = f("id", &idZFA, nil, nil, ks, &exSf6)
+var sJzeZ = f("name", &iDbSX, nil, nil, ks, &eJzeZ)
+var swLlo = f("virtualClusterId", &idZFA, nil, nil, ks, &ewLlo)
+var sDcjv = f("arn", &iEBX0, nil, nil, ks, &eDcjv)
+var sid6V = f("state", &iLg7U, &mLg7U, nil, ke, &eid6V)
+var snfcx = f("clientToken", &iMQq9, nil, nil, ks, &enfcx)
+var sLSKn = f("executionRoleArn", &iMBZB, nil, nil, ks, &eLSKn)
+var somer = f("releaseLabel", &i1Q3p, nil, nil, ks, &eomer)
+var s1wIL = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &e1wIL)
+var scTcw = f("jobDriver", &ie8uB, &me8uB, nil, kT, &ecTcw)
+var sCFEl = f("createdAt", &iLagr, nil, &t29, kt, &eCFEl)
+var ssI9J = f("createdBy", &iTMv8, nil, nil, ks, &esI9J)
+var sugBW = f("finishedAt", &iLagr, nil, &t29, kt, &eugBW)
+var shehi = f("stateDetails", &iZhLk, nil, nil, ks, &ehehi)
+var shroU = f("failureReason", &iVNdx, &mVNdx, nil, ke, &ehroU)
+var sHZPA = f("tags", &i3suJ, &m3suJ, nil, kM, &eHZPA)
+var sFIwm = f("retryPolicyConfiguration", &iloZX, &mloZX, nil, kT, &eFIwm)
+var s18ju = f("retryPolicyExecution", &iaKlq, &maKlq, nil, kT, &e18ju)
+var spD0m = s(&ipD0m, &mpD0m, nil, kL, &epD0m)
+var sdX5m = f("member", &iW3hH, &mW3hH, nil, kT, &edX5m)
+var sLg7U = s(&iLg7U, &mLg7U, nil, ke, &eLg7U)
+var sn8Aw = f("PENDING", &pUnit, nil, nil, kT, &en8Aw)
+var smRaz = f("SUBMITTED", &pUnit, nil, nil, kT, &emRaz)
+var s8PyT = f("RUNNING", &pUnit, nil, nil, kT, &e8PyT)
+var sjwCg = f("FAILED", &pUnit, nil, nil, kT, &ejwCg)
+var sHl9R = f("CANCELLED", &pUnit, nil, nil, kT, &eHl9R)
+var sUdqY = f("CANCEL_PENDING", &pUnit, nil, nil, kT, &eUdqY)
+var sZSxT = f("COMPLETED", &pUnit, nil, nil, kT, &eZSxT)
+var spQ7I = s(&ipQ7I, &mpQ7I, nil, kL, &epQ7I)
+var sTE6A = f("member", &iLg7U, &mLg7U, nil, ke, &eTE6A)
+var sVZCI = s(&iVZCI, &mVZCI, nil, kT, &eVZCI)
+var scbwh = f("name", &iDbSX, nil, nil, ks, &ecbwh)
+var sXV5K = f("id", &idZFA, nil, nil, ks, &eXV5K)
+var s7d7q = f("arn", &iX2x2, nil, nil, ks, &e7d7q)
+var sNvlm = f("createdAt", &iLagr, nil, &t29, kt, &eNvlm)
+var smpz0 = f("createdBy", &iTMv8, nil, nil, ks, &empz0)
+var s8A06 = f("tags", &i3suJ, &m3suJ, nil, kM, &e8A06)
+var sIguH = f("jobTemplateData", &ixepN, &mxepN, nil, kT, &eIguH)
+var sekQi = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eekQi)
+var sSYN9 = f("decryptionError", &ifC9p, nil, nil, ks, &eSYN9)
+var sX2x2 = s(&iX2x2, nil, nil, ks, &eX2x2)
+var sxepN = s(&ixepN, &mxepN, nil, kT, &exepN)
+var swJiC = f("executionRoleArn", &i8Si3, nil, nil, ks, &ewJiC)
+var sG9p0 = f("releaseLabel", &iztdy, nil, nil, ks, &eG9p0)
+var s6Wr2 = f("configurationOverrides", &iDfp4, &mDfp4, nil, kT, &e6Wr2)
+var sTxlM = f("jobDriver", &ie8uB, &me8uB, nil, kT, &eTxlM)
+var s7XYk = f("parameterConfiguration", &irBsT, &mrBsT, nil, kM, &e7XYk)
+var sQv1y = f("jobTags", &i3suJ, &m3suJ, nil, kM, &eQv1y)
+var spb44 = s(&ipb44, &mpb44, nil, kL, &epb44)
+var sbGM7 = f("member", &iVZCI, &mVZCI, nil, kT, &ebGM7)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s9orH = s(&i9orH, nil, nil, ks, &e9orH)
+var sXSNQ = s(&iXSNQ, &mXSNQ, nil, kT, &eXSNQ)
+var sfGH3 = f("authorizedSessionTagValue", &iDEMw, nil, nil, ks, &efGH3)
+var swUk0 = f("secureNamespaceInfo", &iMbdu, &mMbdu, nil, kT, &ewUk0)
+var sK9f6 = f("queryEngineRoleArn", &iMBZB, nil, nil, ks, &eK9f6)
+var s7pq9 = s(&i7pq9, nil, nil, ks, &e7pq9)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sS7Ip = s(&iS7Ip, &mS7Ip, nil, kT, &eS7Ip)
+var sZ0P7 = f("allowAWSToRetainLogs", &iykqa, &mykqa, nil, ke, &eZ0P7)
+var sKwr9 = f("encryptionKeyArn", &iNyb9, nil, nil, ks, &eKwr9)
+var si2xa = s(&ii2xa, nil, nil, ki, &ei2xa)
+var st5pA = s(&it5pA, &mt5pA, nil, kT, &et5pA)
+var sGKD8 = f("managedLogs", &iS7Ip, &mS7Ip, nil, kT, &eGKD8)
+var sGEYk = f("persistentAppUI", &iDmqh, &mDmqh, nil, ke, &eGEYk)
+var sB8Pz = f("cloudWatchMonitoringConfiguration", &iAJA9, &mAJA9, nil, kT, &eB8Pz)
+var s0mh8 = f("s3MonitoringConfiguration", &ivj7c, &mvj7c, nil, kT, &e0mh8)
+var swpsD = f("containerLogRotationConfiguration", &iaVen, &maVen, nil, kT, &ewpsD)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sH200 = s(&iH200, nil, nil, ks, &eH200)
+var s1bn6 = s(&i1bn6, nil, nil, ki, &e1bn6)
+var slvAg = s(&ilvAg, &mlvAg, nil, kT, &elvAg)
+var sXahC = f("logGroupName", &iXgH1, nil, nil, ks, &eXahC)
+var sHTxu = f("logStreamNamePrefix", &iZhLk, nil, nil, ks, &eHTxu)
+var sDfp4 = s(&iDfp4, &mDfp4, nil, kT, &eDfp4)
+var saJZA = f("applicationConfiguration", &imPSQ, &mmPSQ, nil, kL, &eaJZA)
+var sZkCX = f("monitoringConfiguration", &icJWt, &mcJWt, nil, kT, &eZkCX)
+var s8Si3 = s(&i8Si3, nil, nil, ks, &e8Si3)
+var scJWt = s(&icJWt, &mcJWt, nil, kT, &ecJWt)
+var sNnBD = f("persistentAppUI", &iXgH1, nil, nil, ks, &eNnBD)
+var sLWqs = f("cloudWatchMonitoringConfiguration", &ilvAg, &mlvAg, nil, kT, &eLWqs)
+var siIJu = f("s3MonitoringConfiguration", &iPGH9, &mPGH9, nil, kT, &eiIJu)
+var sztdy = s(&iztdy, nil, nil, ks, &eztdy)
+var sPGH9 = s(&iPGH9, &mPGH9, nil, kT, &ePGH9)
+var so3ht = f("logUri", &iYbkE, nil, nil, ks, &eo3ht)
+var sDmqh = s(&iDmqh, &mDmqh, nil, ke, &eDmqh)
+var spG36 = f("ENABLED", &pUnit, nil, nil, kT, &epG36)
+var snv4c = f("DISABLED", &pUnit, nil, nil, kT, &env4c)
+var s1Q3p = s(&i1Q3p, nil, nil, ks, &e1Q3p)
+var sTMv8 = s(&iTMv8, nil, nil, ks, &eTMv8)
+var sE9qX = s(&iE9qX, &mE9qX, &t32, kT, &eE9qX)
+var sue9j = f("message", &iddLh, nil, nil, ks, &eue9j)
+var sdZFA = s(&idZFA, nil, nil, ks, &edZFA)
+var sDbSX = s(&iDbSX, nil, nil, ks, &eDbSX)
+var svunP = s(&ivunP, &mvunP, &t32, kT, &evunP)
+var szfzD = f("message", &iddLh, nil, nil, ks, &ezfzD)
+var sloZX = s(&iloZX, &mloZX, nil, kT, &eloZX)
+var sy5KD = f("maxAttempts", &i0XKj, nil, nil, ki, &ey5KD)
+var saKlq = s(&iaKlq, &maKlq, nil, kT, &eaKlq)
+var sfa4E = f("currentAttemptCount", &i0XKj, nil, nil, ki, &efa4E)
+var sxEth = s(&ixEth, nil, nil, ks, &exEth)
+var sLOI6 = s(&iLOI6, nil, nil, ks, &eLOI6)
+var svj7c = s(&ivj7c, &mvj7c, nil, kT, &evj7c)
+var sRJgU = f("logUri", &iYbkE, nil, nil, ks, &eRJgU)
+var srF7q = f("encryptionKeyArn", &iNyb9, nil, nil, ks, &erF7q)
+var sDigt = s(&iDigt, &mDigt, nil, kT, &eDigt)
+var sCl4s = f("maxInQueueJobRuns", &ieXE6, nil, nil, ki, &eCl4s)
+var s0HIf = f("maxConcurrentJobRuns", &iBPMA, nil, nil, ki, &e0HIf)
+var sZy89 = s(&iZy89, &mZy89, nil, kT, &eZy89)
+var sqBFe = f("currentInQueueJobRuns", &i1bn6, nil, nil, ki, &eqBFe)
+var sFi1p = f("currentConcurrentJobRuns", &i1bn6, nil, nil, ki, &eFi1p)
+var sAW6P = s(&iAW6P, nil, nil, ks, &eAW6P)
+var sMbdu = s(&iMbdu, &mMbdu, nil, kT, &eMbdu)
+var smvdH = f("clusterId", &iccpY, nil, nil, ks, &emvdH)
+var s905J = f("namespace", &i9orH, nil, nil, ks, &e905J)
+var sBTRt = s(&iBTRt, &mBTRt, nil, kT, &eBTRt)
+var sBW2G = f("id", &idZFA, nil, nil, ks, &eBW2G)
+var sEIaA = f("name", &iDbSX, nil, nil, ks, &eEIaA)
+var sWRyA = f("arn", &ijrlF, nil, nil, ks, &eWRyA)
+var s8zcn = f("createdAt", &iLagr, nil, &t29, kt, &e8zcn)
+var sIeGw = f("createdBy", &iTMv8, nil, nil, ks, &eIeGw)
+var sQ5Pn = f("securityConfigurationData", &iyRRv, &myRRv, nil, kT, &eQ5Pn)
+var sMNBl = f("tags", &i3suJ, &m3suJ, nil, kM, &eMNBl)
+var sjrlF = s(&ijrlF, nil, nil, ks, &ejrlF)
+var syRRv = s(&iyRRv, &myRRv, nil, kT, &eyRRv)
+var sKQ44 = f("authorizationConfiguration", &ijehP, &mjehP, nil, kT, &eKQ44)
+var s84Hh = f("authenticationConfiguration", &imAxj, &mmAxj, nil, kT, &e84Hh)
+var s5fov = s(&i5fov, &m5fov, nil, kL, &e5fov)
+var sX5aF = f("member", &iBTRt, &mBTRt, nil, kT, &eX5aF)
+var stNLt = s(&itNLt, &mtNLt, &t30, kM, &etNLt)
+var saGPE = f("key", &iddLh, nil, nil, ks, &eaGPE)
+var sDLM4 = f("value", &iddLh, nil, nil, ks, &eDLM4)
+var sPpMC = s(&iPpMC, nil, nil, ki, &ePpMC)
+var sDEMw = s(&iDEMw, nil, nil, ks, &eDEMw)
+var s5AyX = s(&i5AyX, &m5AyX, nil, kT, &e5AyX)
+var sjhE3 = f("entryPoint", &i0CMz, nil, &t26, ks, &ejhE3)
+var sRfwb = f("sparkSqlParameters", &icAE2, nil, &t26, ks, &eRfwb)
+var scAE2 = s(&icAE2, nil, &t30, ks, &ecAE2)
+var s6kcc = s(&i6kcc, &m6kcc, nil, kT, &e6kcc)
+var s3Lkq = f("entryPoint", &i0CMz, nil, &t26, ks, &e3Lkq)
+var s8yJu = f("entryPointArguments", &izdtt, &mzdtt, nil, kL, &e8yJu)
+var s5JeI = f("sparkSubmitParameters", &iRpJe, nil, &t26, ks, &e5JeI)
+var sRpJe = s(&iRpJe, nil, &t30, ks, &eRpJe)
+var sddLh = s(&iddLh, nil, nil, ks, &eddLh)
+var sSLE9 = s(&iSLE9, nil, nil, ks, &eSLE9)
+var sfC9p = s(&ifC9p, nil, nil, ks, &efC9p)
+var sZhLk = s(&iZhLk, nil, nil, ks, &eZhLk)
+var sdnJi = s(&idnJi, nil, nil, ks, &ednJi)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &iZhLk, nil, nil, ks, &evkqu)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &iSLE9, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &iSLE9, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &idnJi, nil, nil, ks, &eC7qN)
+var sXgH1 = s(&iXgH1, nil, nil, ks, &eXgH1)
+var slGfG = s(&ilGfG, &mlGfG, nil, kT, &elGfG)
+var s0S4g = f("type", &i3HDA, &m3HDA, nil, ke, &e0S4g)
+var s1uv5 = f("defaultValue", &iddLh, nil, nil, ks, &e1uv5)
+var srBsT = s(&irBsT, &mrBsT, nil, kM, &erBsT)
+var s95tl = f("key", &i9PN5, nil, nil, ks, &e95tl)
+var sdsCz = f("value", &ilGfG, &mlGfG, nil, kT, &edsCz)
+var s3HDA = s(&i3HDA, &m3HDA, nil, ke, &e3HDA)
+var spmHF = f("NUMBER", &pUnit, nil, nil, kT, &epmHF)
+var sIL2l = f("STRING", &pUnit, nil, nil, kT, &eIL2l)
+var sWrhi = s(&iWrhi, &mWrhi, nil, kM, &eWrhi)
+var sBmAn = f("key", &i9PN5, nil, nil, ks, &eBmAn)
+var s2fki = f("value", &iddLh, nil, nil, ks, &e2fki)
+var s9PN5 = s(&i9PN5, nil, nil, ks, &e9PN5)
+var s9j13 = s(&i9j13, &m9j13, nil, kT, &e9j13)
+var sunBR = f("certificateProviderType", &i8KTi, &m8KTi, nil, ke, &eunBR)
+var sxB8s = f("publicCertificateSecretArn", &iAW6P, nil, nil, ks, &exB8s)
+var sw5aa = f("privateCertificateSecretArn", &iAW6P, nil, nil, ks, &ew5aa)
+var su3R1 = s(&iu3R1, nil, &t30, ks, &eu3R1)
+var sYbkE = s(&iYbkE, nil, nil, ks, &eYbkE)
+var sOfYK = s(&iOfYK, &mOfYK, &t32, kT, &eOfYK)
+var sCVAt = f("message", &iddLh, nil, nil, ks, &eCVAt)
+var sXDIa = s(&iXDIa, &mXDIa, nil, kT, &eXDIa)
+var sofqG = f("id", &idZFA, nil, nil, ks, &eofqG)
+var sYFFV = f("name", &iDbSX, nil, nil, ks, &eYFFV)
+var sDNid = f("arn", &iKfkI, nil, nil, ks, &eDNid)
+var szpOu = f("state", &ixEMX, &mxEMX, nil, ke, &ezpOu)
+var sfcnP = f("containerProvider", &iYfrT, &mYfrT, nil, kT, &efcnP)
+var sXiPS = f("createdAt", &iLagr, nil, &t29, kt, &eXiPS)
+var sU4tg = f("tags", &i3suJ, &m3suJ, nil, kM, &eU4tg)
+var seVgR = f("securityConfigurationId", &idZFA, nil, nil, ks, &eeVgR)
+var s7tAI = f("sessionEnabled", &iQ92R, nil, nil, kz, &e7tAI)
+var ssggp = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &esggp)
+var sSx3F = f("schedulerStatus", &iZy89, &mZy89, nil, kT, &eSx3F)
+var sLC4V = f("stateDetails", &iZhLk, nil, nil, ks, &eLC4V)
+var sbu4W = f("failureReason", &iVNdx, &mVNdx, nil, ke, &ebu4W)
+var sKfkI = s(&iKfkI, nil, nil, ks, &eKfkI)
+var s5YWr = s(&i5YWr, &m5YWr, nil, kL, &e5YWr)
+var sfvGO = f("member", &iXDIa, &mXDIa, nil, kT, &efvGO)
+var sxEMX = s(&ixEMX, &mxEMX, nil, ke, &exEMX)
+var sL6yk = f("RUNNING", &pUnit, nil, nil, kT, &eL6yk)
+var spdjk = f("TERMINATING", &pUnit, nil, nil, kT, &epdjk)
+var sfzj4 = f("TERMINATED", &pUnit, nil, nil, kT, &efzj4)
+var shURf = f("ARRESTED", &pUnit, nil, nil, kT, &ehURf)
+var s4h5f = f("SUBMITTED", &pUnit, nil, nil, kT, &e4h5f)
+var su1g9 = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &eu1g9)
+var sbXs4 = f("TERMINATED_WITH_ERRORS", &pUnit, nil, nil, kT, &ebXs4)
+var scMNQ = s(&icMNQ, &mcMNQ, nil, kL, &ecMNQ)
+var sfYKA = f("member", &ixEMX, &mxEMX, nil, ke, &efYKA)
+var smgB8 = s(&imgB8, &mmgB8, nil, kT, &emgB8)
+var sMpNB = f("id", &idZFA, nil, &t33, ks, &eMpNB)
+var sfBm0 = f("virtualClusterId", &idZFA, nil, &t33, ks, &efBm0)
+var svJxH = s(&ivJxH, &mvJxH, nil, kT, &evJxH)
+var sKij9 = f("id", &idZFA, nil, nil, ks, &eKij9)
+var sI1Pw = f("virtualClusterId", &idZFA, nil, nil, ks, &eI1Pw)
+var sWvOd = s(&iWvOd, &mWvOd, nil, kT, &eWvOd)
+var sI2h4 = f("name", &iDbSX, nil, nil, ks, &eI2h4)
+var swVyp = f("clientToken", &iMQq9, nil, nil, ks, &ewVyp)
+var sNeQ4 = f("jobTemplateData", &ixepN, &mxepN, nil, kT, &eNeQ4)
+var sIqXv = f("tags", &i3suJ, &m3suJ, nil, kM, &eIqXv)
+var siP6n = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eiP6n)
+var sJKKR = s(&iJKKR, &mJKKR, nil, kT, &eJKKR)
+var sLlfY = f("id", &idZFA, nil, nil, ks, &eLlfY)
+var sDNPc = f("name", &iDbSX, nil, nil, ks, &eDNPc)
+var s0SIG = f("arn", &iX2x2, nil, nil, ks, &e0SIG)
+var s5qki = f("createdAt", &iLagr, nil, &t29, kt, &e5qki)
+var sUu5O = s(&iUu5O, &mUu5O, nil, kT, &eUu5O)
+var sMDgu = f("name", &iDbSX, nil, nil, ks, &eMDgu)
+var sL93W = f("virtualClusterId", &idZFA, nil, &t33, ks, &eL93W)
+var sDknb = f("type", &ibeVk, nil, nil, ks, &eDknb)
+var sPXlR = f("releaseLabel", &i1Q3p, nil, nil, ks, &ePXlR)
+var sn1dN = f("executionRoleArn", &iMBZB, nil, nil, ks, &en1dN)
+var smndz = f("certificateArn", &i4hXG, nil, nil, ks, &emndz)
+var sFX76 = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &eFX76)
+var s8nch = f("clientToken", &iMQq9, nil, nil, ks, &e8nch)
+var srtFx = f("tags", &i3suJ, &m3suJ, nil, kM, &ertFx)
+var sgInI = f("sessionIdleTimeoutInMinutes", &iPpMC, nil, nil, ki, &egInI)
+var sA0iM = s(&iA0iM, &mA0iM, nil, kT, &eA0iM)
+var sluEJ = f("id", &idZFA, nil, nil, ks, &eluEJ)
+var sBuEB = f("name", &iDbSX, nil, nil, ks, &eBuEB)
+var sczQB = f("arn", &izeE9, nil, nil, ks, &eczQB)
+var szGyz = f("virtualClusterId", &idZFA, nil, nil, ks, &ezGyz)
+var s2E5j = s(&i2E5j, &m2E5j, nil, kT, &e2E5j)
+var sh50B = f("clientToken", &iMQq9, nil, nil, ks, &eh50B)
+var sYCyq = f("name", &iDbSX, nil, nil, ks, &eYCyq)
+var sSKSv = f("containerProvider", &iYfrT, &mYfrT, nil, kT, &eSKSv)
+var sAWbm = f("securityConfigurationData", &iyRRv, &myRRv, nil, kT, &eAWbm)
+var sDZZO = f("tags", &i3suJ, &m3suJ, nil, kM, &eDZZO)
+var sKq1d = s(&iKq1d, &mKq1d, nil, kT, &eKq1d)
+var suRRu = f("id", &idZFA, nil, nil, ks, &euRRu)
+var ssmBz = f("name", &iDbSX, nil, nil, ks, &esmBz)
+var s8wSv = f("arn", &ijrlF, nil, nil, ks, &e8wSv)
+var sJHcP = s(&iJHcP, &mJHcP, nil, kT, &eJHcP)
+var sBrqL = f("name", &iDbSX, nil, nil, ks, &eBrqL)
+var s6GRl = f("containerProvider", &iYfrT, &mYfrT, nil, kT, &e6GRl)
+var scUAl = f("clientToken", &iMQq9, nil, nil, ks, &ecUAl)
+var sg8uY = f("tags", &i3suJ, &m3suJ, nil, kM, &eg8uY)
+var sHaSZ = f("securityConfigurationId", &idZFA, nil, nil, ks, &eHaSZ)
+var sGWoA = f("sessionEnabled", &iQ92R, nil, nil, kz, &eGWoA)
+var sfT7w = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &efT7w)
+var s1dfh = s(&i1dfh, &m1dfh, nil, kT, &e1dfh)
+var ssBch = f("id", &idZFA, nil, nil, ks, &esBch)
+var sdVhr = f("name", &iDbSX, nil, nil, ks, &edVhr)
+var szeTc = f("arn", &iKfkI, nil, nil, ks, &ezeTc)
+var sUrHM = s(&iUrHM, &mUrHM, nil, kT, &eUrHM)
+var sXUh5 = f("id", &idZFA, nil, &t33, ks, &eXUh5)
+var shkWf = s(&ihkWf, &mhkWf, nil, kT, &ehkWf)
+var sBUPC = f("id", &idZFA, nil, nil, ks, &eBUPC)
+var sbW8u = s(&ibW8u, &mbW8u, nil, kT, &ebW8u)
+var sPQlD = f("id", &idZFA, nil, &t33, ks, &ePQlD)
+var sGmRm = f("virtualClusterId", &idZFA, nil, &t33, ks, &eGmRm)
+var srr7A = s(&irr7A, &mrr7A, nil, kT, &err7A)
+var svErr = f("id", &idZFA, nil, nil, ks, &evErr)
+var sDf95 = f("virtualClusterId", &idZFA, nil, nil, ks, &eDf95)
+var svYOh = s(&ivYOh, &mvYOh, nil, kT, &evYOh)
+var sh1iq = f("id", &idZFA, nil, &t33, ks, &eh1iq)
+var sMDCk = s(&iMDCk, &mMDCk, nil, kT, &eMDCk)
+var sArSp = f("id", &idZFA, nil, nil, ks, &eArSp)
+var sgLVp = s(&igLVp, &mgLVp, nil, kT, &egLVp)
+var smy67 = f("id", &idZFA, nil, &t33, ks, &emy67)
+var sk7py = s(&ik7py, &mk7py, nil, kT, &ek7py)
+var sILxA = f("id", &idZFA, nil, nil, ks, &eILxA)
+var sTrpb = s(&iTrpb, &mTrpb, nil, kT, &eTrpb)
+var sXNT5 = f("id", &idZFA, nil, &t33, ks, &eXNT5)
+var sEbLk = f("virtualClusterId", &idZFA, nil, &t33, ks, &eEbLk)
+var sOQ2H = s(&iOQ2H, &mOQ2H, nil, kT, &eOQ2H)
+var sw9il = f("jobRun", &iW3hH, &mW3hH, nil, kT, &ew9il)
+var sfLVr = s(&ifLVr, &mfLVr, nil, kT, &efLVr)
+var sTlIL = f("id", &idZFA, nil, &t33, ks, &eTlIL)
+var sdEQ7 = s(&idEQ7, &mdEQ7, nil, kT, &edEQ7)
+var s4puC = f("jobTemplate", &iVZCI, &mVZCI, nil, kT, &e4puC)
+var ssgou = s(&isgou, &msgou, nil, kT, &esgou)
+var sW0IL = f("id", &idZFA, nil, &t33, ks, &eW0IL)
+var svIr7 = f("virtualClusterId", &idZFA, nil, &t33, ks, &evIr7)
+var spTPB = s(&ipTPB, &mpTPB, nil, kT, &epTPB)
+var syUNS = f("endpoint", &ii5Yq, &mi5Yq, nil, kT, &eyUNS)
+var snfGO = s(&infGO, &mnfGO, nil, kT, &enfGO)
+var sxWIc = f("id", &idZFA, nil, &t33, ks, &exWIc)
+var sRIZd = s(&iRIZd, &mRIZd, nil, kT, &eRIZd)
+var sxizF = f("securityConfiguration", &iBTRt, &mBTRt, nil, kT, &exizF)
+var sy6Dv = s(&iy6Dv, &my6Dv, nil, kT, &ey6Dv)
+var sxmUG = f("id", &idZFA, nil, &t33, ks, &exmUG)
+var sfDcN = s(&ifDcN, &mfDcN, nil, kT, &efDcN)
+var smppm = f("virtualCluster", &iXDIa, &mXDIa, nil, kT, &emppm)
+var s97gb = s(&i97gb, &m97gb, nil, kT, &e97gb)
+var sCjRL = f("endpointIdentifier", &ifC9p, nil, &t33, ks, &eCjRL)
+var soAue = f("virtualClusterIdentifier", &ifC9p, nil, &t33, ks, &eoAue)
+var sPVgY = f("executionRoleArn", &iMBZB, nil, nil, ks, &ePVgY)
+var sZrrO = f("credentialType", &icqRi, nil, nil, ks, &eZrrO)
+var s1RNE = f("durationInSeconds", &i0XKj, nil, nil, ki, &e1RNE)
+var sv6lH = f("logContext", &i7pq9, nil, nil, ks, &ev6lH)
+var sqoy9 = f("clientToken", &iMQq9, nil, nil, ks, &eqoy9)
+var sDa9n = s(&iDa9n, &mDa9n, nil, kT, &eDa9n)
+var sCF9p = f("id", &idZFA, nil, nil, ks, &eCF9p)
+var sTzEJ = f("credentials", &iC5T6, &mC5T6, nil, kU, &eTzEJ)
+var sfcfA = f("endpointCredentials", &iC5T6, &mC5T6, nil, kU, &efcfA)
+var s8gdO = f("expiresAt", &iLagr, nil, &t29, kt, &e8gdO)
+var sF2oG = s(&iF2oG, &mF2oG, nil, kT, &eF2oG)
+var sO00t = f("virtualClusterId", &idZFA, nil, &t33, ks, &eO00t)
+var sKXeL = f("createdBefore", &iLagr, nil, &t34, kt, &eKXeL)
+var sQMar = f("createdAfter", &iLagr, nil, &t35, kt, &eQMar)
+var sJsdE = f("name", &iDbSX, nil, &t36, ks, &eJsdE)
+var spn6w = f("states", &ipQ7I, &mpQ7I, &t37, kL, &epn6w)
+var ssTdM = f("maxResults", &i0XKj, nil, &t38, ki, &esTdM)
+var sdvR6 = f("nextToken", &iEW8R, nil, &t39, ks, &edvR6)
+var sDvCX = s(&iDvCX, &mDvCX, nil, kT, &eDvCX)
+var sQ1Dr = f("jobRuns", &ipD0m, &mpD0m, nil, kL, &eQ1Dr)
+var sBzGI = f("nextToken", &iEW8R, nil, nil, ks, &eBzGI)
+var sbAjv = s(&ibAjv, &mbAjv, nil, kT, &ebAjv)
+var sCb5V = f("createdAfter", &iLagr, nil, &t35, kt, &eCb5V)
+var sasn9 = f("createdBefore", &iLagr, nil, &t34, kt, &easn9)
+var stJ61 = f("maxResults", &i0XKj, nil, &t38, ki, &etJ61)
+var sueuT = f("nextToken", &iEW8R, nil, &t39, ks, &eueuT)
+var sDeD1 = s(&iDeD1, &mDeD1, nil, kT, &eDeD1)
+var sXVqN = f("templates", &ipb44, &mpb44, nil, kL, &eXVqN)
+var s9D91 = f("nextToken", &iEW8R, nil, nil, ks, &e9D91)
+var sm7PL = s(&im7PL, &mm7PL, nil, kT, &em7PL)
+var sLgTB = f("virtualClusterId", &idZFA, nil, &t33, ks, &eLgTB)
+var sEPMM = f("createdBefore", &iLagr, nil, &t34, kt, &eEPMM)
+var swdBs = f("createdAfter", &iLagr, nil, &t35, kt, &ewdBs)
+var s9SkN = f("types", &iiVXn, &miVXn, &t40, kL, &e9SkN)
+var sDIDq = f("states", &i4Gr2, &m4Gr2, &t37, kL, &eDIDq)
+var sk0M4 = f("maxResults", &i0XKj, nil, &t38, ki, &ek0M4)
+var s6L1Q = f("nextToken", &iEW8R, nil, &t39, ks, &e6L1Q)
+var sOhD8 = s(&iOhD8, &mOhD8, nil, kT, &eOhD8)
+var sXGkW = f("endpoints", &iuyV9, &muyV9, nil, kL, &eXGkW)
+var sSMnI = f("nextToken", &iEW8R, nil, nil, ks, &eSMnI)
+var s0hAn = s(&i0hAn, &m0hAn, nil, kT, &e0hAn)
+var sWzwQ = f("createdAfter", &iLagr, nil, &t35, kt, &eWzwQ)
+var s8L7e = f("createdBefore", &iLagr, nil, &t34, kt, &e8L7e)
+var sk44C = f("maxResults", &i0XKj, nil, &t38, ki, &ek44C)
+var sTs4G = f("nextToken", &iEW8R, nil, &t39, ks, &eTs4G)
+var sFqPo = s(&iFqPo, &mFqPo, nil, kT, &eFqPo)
+var ssnXt = f("securityConfigurations", &i5fov, &m5fov, nil, kL, &esnXt)
+var sXfUy = f("nextToken", &iEW8R, nil, nil, ks, &eXfUy)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iLOI6, nil, &t33, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s7O34 = s(&i7O34, &m7O34, nil, kT, &e7O34)
+var s7dkn = f("containerProviderId", &iddLh, nil, &t41, ks, &e7dkn)
+var sVqsr = f("containerProviderType", &itrJ2, &mtrJ2, &t42, ke, &eVqsr)
+var sdebg = f("createdAfter", &iLagr, nil, &t35, kt, &edebg)
+var sLazE = f("createdBefore", &iLagr, nil, &t34, kt, &eLazE)
+var swWHI = f("states", &icMNQ, &mcMNQ, &t37, kL, &ewWHI)
+var sIZul = f("maxResults", &i0XKj, nil, &t38, ki, &eIZul)
+var syRqZ = f("nextToken", &iEW8R, nil, &t39, ks, &eyRqZ)
+var suSUN = f("eksAccessEntryIntegrated", &iQ92R, nil, &t43, kz, &euSUN)
+var sZQx7 = s(&iZQx7, &mZQx7, nil, kT, &eZQx7)
+var sEEXJ = f("virtualClusters", &i5YWr, &m5YWr, nil, kL, &eEEXJ)
+var sEWt9 = f("nextToken", &iEW8R, nil, nil, ks, &eEWt9)
+var sdsUg = s(&idsUg, &mdsUg, nil, kT, &edsUg)
+var ssC90 = f("name", &iDbSX, nil, nil, ks, &esC90)
+var s6axP = f("virtualClusterId", &idZFA, nil, &t33, ks, &e6axP)
+var sNdPS = f("clientToken", &iMQq9, nil, nil, ks, &eNdPS)
+var sjFTV = f("executionRoleArn", &iMBZB, nil, nil, ks, &ejFTV)
+var saVQZ = f("releaseLabel", &i1Q3p, nil, nil, ks, &eaVQZ)
+var sJeuJ = f("jobDriver", &ie8uB, &me8uB, nil, kT, &eJeuJ)
+var sTHFV = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &eTHFV)
+var sss1S = f("tags", &i3suJ, &m3suJ, nil, kM, &ess1S)
+var si3L2 = f("jobTemplateId", &idZFA, nil, nil, ks, &ei3L2)
+var sjlM8 = f("jobTemplateParameters", &iWrhi, &mWrhi, nil, kM, &ejlM8)
+var s9yoQ = f("retryPolicyConfiguration", &iloZX, &mloZX, nil, kT, &e9yoQ)
+var sScDN = s(&iScDN, &mScDN, nil, kT, &eScDN)
+var sp2FF = f("id", &idZFA, nil, nil, ks, &ep2FF)
+var sVcpI = f("name", &iDbSX, nil, nil, ks, &eVcpI)
+var s6GhF = f("arn", &iEBX0, nil, nil, ks, &e6GhF)
+var sXGzL = f("virtualClusterId", &idZFA, nil, nil, ks, &eXGzL)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iLOI6, nil, &t33, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iLOI6, nil, &t33, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t44, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sDwQA = s(&iDwQA, &mDwQA, nil, kT, &eDwQA)
+var suJVl = f("id", &idZFA, nil, &t33, ks, &euJVl)
+var sGA44 = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &eGA44)
+var sN8f1 = f("clientToken", &iMQq9, nil, nil, ks, &eN8f1)
+var sHiQX = s(&iHiQX, &mHiQX, nil, kT, &eHiQX)
+var sVlZQ = f("virtualCluster", &iXDIa, &mXDIa, nil, kT, &eVlZQ)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	s8PaL = f("member", &i50Se, &m50Se, nil, kT, &e8PaL)
+}
+
+var CancelJobRun = &sBw5g
+
+var CreateJobTemplate = &syFNC
+
+var CreateManagedEndpoint = &sjYpu
+
+var CreateSecurityConfiguration = &sdjYs
+
+var CreateVirtualCluster = &s4pOM
+
+var DeleteJobTemplate = &sSrUE
+
+var DeleteManagedEndpoint = &sk30F
+
+var DeleteSecurityConfiguration = &sSDuS
+
+var DeleteVirtualCluster = &s5hwx
+
+var DescribeJobRun = &sdj8a
+
+var DescribeJobTemplate = &s7k2y
+
+var DescribeManagedEndpoint = &sMDet
+
+var DescribeSecurityConfiguration = &sObdW
+
+var DescribeVirtualCluster = &sFs8v
+
+var GetManagedEndpointSessionCredentials = &sfg7q
+
+var ListJobRuns = &s9aNQ
+
+var ListJobTemplates = &sigb9
+
+var ListManagedEndpoints = &sPIqE
+
+var ListSecurityConfigurations = &srR1O
+
+var ListTagsForResource = &sM9Sf
+
+var ListVirtualClusters = &suQCb
+
+var StartJobRun = &smpzF
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateVirtualCluster = &soete
+
+var _AwsChicagoWebService = &sght6
+
+var _ACMCertArn = &s4hXG
+
+var AllowAWSToRetainLogs = &sykqa
+var AllowAWSToRetainLogs_ENABLED = &sIPXa
+var AllowAWSToRetainLogs_DISABLED = &scTQq
+
+var AuthenticationConfiguration = &smAxj
+var AuthenticationConfiguration_identityCenterConfiguration = &s524b
+var AuthenticationConfiguration_iamConfiguration = &ssdEV
+
+var AuthorizationConfiguration = &sjehP
+var AuthorizationConfiguration_lakeFormationConfiguration = &sB4iP
+var AuthorizationConfiguration_encryptionConfiguration = &se8Jk
+
+var _Base64Encoded = &spu7V
+
+var _Boolean = &sQ92R
+
+var Certificate = &s0cLm
+var Certificate_certificateArn = &sWAJy
+var Certificate_certificateData = &stKJ6
+
+var CertificateProviderType = &s8KTi
+var CertificateProviderType_PEM = &smIhI
+
+var _ClientToken = &sMQq9
+
+var CloudWatchMonitoringConfiguration = &sAJA9
+var CloudWatchMonitoringConfiguration_logGroupName = &ssZQV
+var CloudWatchMonitoringConfiguration_logStreamNamePrefix = &snTbn
+
+var _ClusterId = &sccpY
+
+var Configuration = &s50Se
+var Configuration_classification = &sYJk0
+var Configuration_properties = &s87gB
+var Configuration_configurations = &sSGcl
+
+var _ConfigurationList = &smPSQ
+var _ConfigurationList_member = &s8PaL
+
+var ConfigurationOverrides = &sKv2j
+var ConfigurationOverrides_applicationConfiguration = &sStuS
+var ConfigurationOverrides_monitoringConfiguration = &sq0Gr
+
+var ContainerInfo = &sEwgC
+var ContainerInfo_eksInfo = &syQm5
+
+var ContainerLogRotationConfiguration = &saVen
+var ContainerLogRotationConfiguration_rotationSize = &smvjl
+var ContainerLogRotationConfiguration_maxFilesToKeep = &sHC5Z
+
+var ContainerProvider = &sYfrT
+var ContainerProvider_type = &s4N4s
+var ContainerProvider_id = &sgxp8
+var ContainerProvider_info = &s6km6
+
+var ContainerProviderType = &strJ2
+var ContainerProviderType_EKS = &sOTrW
+
+var Credentials = &sC5T6
+var Credentials_token = &s8FcD
+
+var _CredentialType = &scqRi
+
+var _Date = &sLagr
+
+var EksInfo = &sdvqR
+var EksInfo_namespace = &sv5uK
+var EksInfo_nodeLabel = &sLPzQ
+
+var EKSRequestThrottledException = &s366P
+var EKSRequestThrottledException_message = &sRIr6
+
+var _EmrIdentityCenterApplicationARN = &sIJbk
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_inTransitEncryptionConfiguration = &sYrUb
+
+var Endpoint = &si5Yq
+var Endpoint_id = &sUDZS
+var Endpoint_name = &sQV3t
+var Endpoint_arn = &sEbdY
+var Endpoint_virtualClusterId = &sJopy
+var Endpoint_type = &sCh2M
+var Endpoint_state = &spvuU
+var Endpoint_releaseLabel = &sc7lD
+var Endpoint_executionRoleArn = &sdEl5
+var Endpoint_certificateArn = &sz9Vy
+var Endpoint_certificateAuthority = &sdYwV
+var Endpoint_configurationOverrides = &snXhJ
+var Endpoint_serverUrl = &spjwA
+var Endpoint_authProxyUrl = &sVSk5
+var Endpoint_createdAt = &s54sU
+var Endpoint_securityGroup = &se583
+var Endpoint_subnetIds = &sdEkp
+var Endpoint_stateDetails = &snUHR
+var Endpoint_failureReason = &sVbb0
+var Endpoint_tags = &sZh0o
+
+var _EndpointArn = &szeE9
+
+var _Endpoints = &suyV9
+var _Endpoints_member = &smFjM
+
+var EndpointState = &s8Khp
+var EndpointState_CREATING = &sGku5
+var EndpointState_ACTIVE = &sulNc
+var EndpointState_TERMINATING = &sCZJj
+var EndpointState_TERMINATED = &sFOxY
+var EndpointState_TERMINATED_WITH_ERRORS = &siYOX
+
+var _EndpointStates = &s4Gr2
+var _EndpointStates_member = &sQ3xp
+
+var _EndpointType = &sbeVk
+
+var _EndpointTypes = &siVXn
+var _EndpointTypes_member = &sxXDE
+
+var _EntryPointArgument = &sCftN
+
+var _EntryPointArguments = &szdtt
+var _EntryPointArguments_member = &s1jUm
+
+var _EntryPointPath = &s0CMz
+
+var FailureReason = &sVNdx
+var FailureReason_INTERNAL_ERROR = &sbUE5
+var FailureReason_USER_ERROR = &sds35
+var FailureReason_VALIDATION_ERROR = &sUjkN
+var FailureReason_CLUSTER_UNAVAILABLE = &sy9Mo
+
+var IAMConfiguration = &sTn6F
+var IAMConfiguration_systemRole = &sDK50
+
+var _IAMRoleArn = &sMBZB
+
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_enableIdentityCenter = &sTFhn
+var IdentityCenterConfiguration_identityCenterApplicationAssignmentRequired = &si3FO
+var IdentityCenterConfiguration_identityCenterInstanceARN = &sU908
+var IdentityCenterConfiguration_emrIdentityCenterApplicationARN = &sLjOz
+
+var _IdentityCenterInstanceARN = &sePbR
+
+var _InQueueJobLimitInteger = &seXE6
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InTransitEncryptionConfiguration = &sOFxt
+var InTransitEncryptionConfiguration_tlsCertificateConfiguration = &sWMUp
+
+var _JavaInteger = &s0XKj
+
+var _JobArn = &sEBX0
+
+var JobDriver = &se8uB
+var JobDriver_sparkSubmitJobDriver = &sK9Yq
+var JobDriver_sparkSqlJobDriver = &skvTV
+
+var _JobLimitInteger = &sBPMA
+
+var JobRun = &sW3hH
+var JobRun_id = &sxSf6
+var JobRun_name = &sJzeZ
+var JobRun_virtualClusterId = &swLlo
+var JobRun_arn = &sDcjv
+var JobRun_state = &sid6V
+var JobRun_clientToken = &snfcx
+var JobRun_executionRoleArn = &sLSKn
+var JobRun_releaseLabel = &somer
+var JobRun_configurationOverrides = &s1wIL
+var JobRun_jobDriver = &scTcw
+var JobRun_createdAt = &sCFEl
+var JobRun_createdBy = &ssI9J
+var JobRun_finishedAt = &sugBW
+var JobRun_stateDetails = &shehi
+var JobRun_failureReason = &shroU
+var JobRun_tags = &sHZPA
+var JobRun_retryPolicyConfiguration = &sFIwm
+var JobRun_retryPolicyExecution = &s18ju
+
+var _JobRuns = &spD0m
+var _JobRuns_member = &sdX5m
+
+var JobRunState = &sLg7U
+var JobRunState_PENDING = &sn8Aw
+var JobRunState_SUBMITTED = &smRaz
+var JobRunState_RUNNING = &s8PyT
+var JobRunState_FAILED = &sjwCg
+var JobRunState_CANCELLED = &sHl9R
+var JobRunState_CANCEL_PENDING = &sUdqY
+var JobRunState_COMPLETED = &sZSxT
+
+var _JobRunStates = &spQ7I
+var _JobRunStates_member = &sTE6A
+
+var JobTemplate = &sVZCI
+var JobTemplate_name = &scbwh
+var JobTemplate_id = &sXV5K
+var JobTemplate_arn = &s7d7q
+var JobTemplate_createdAt = &sNvlm
+var JobTemplate_createdBy = &smpz0
+var JobTemplate_tags = &s8A06
+var JobTemplate_jobTemplateData = &sIguH
+var JobTemplate_kmsKeyArn = &sekQi
+var JobTemplate_decryptionError = &sSYN9
+
+var _JobTemplateArn = &sX2x2
+
+var JobTemplateData = &sxepN
+var JobTemplateData_executionRoleArn = &swJiC
+var JobTemplateData_releaseLabel = &sG9p0
+var JobTemplateData_configurationOverrides = &s6Wr2
+var JobTemplateData_jobDriver = &sTxlM
+var JobTemplateData_parameterConfiguration = &s7XYk
+var JobTemplateData_jobTags = &sQv1y
+
+var _JobTemplates = &spb44
+var _JobTemplates_member = &sbGM7
+
+var _KmsKeyArn = &sNyb9
+
+var _KubernetesNamespace = &s9orH
+
+var LakeFormationConfiguration = &sXSNQ
+var LakeFormationConfiguration_authorizedSessionTagValue = &sfGH3
+var LakeFormationConfiguration_secureNamespaceInfo = &swUk0
+var LakeFormationConfiguration_queryEngineRoleArn = &sK9f6
+
+var _LogContext = &s7pq9
+
+var _LogGroupName = &sVpG3
+
+var ManagedLogs = &sS7Ip
+var ManagedLogs_allowAWSToRetainLogs = &sZ0P7
+var ManagedLogs_encryptionKeyArn = &sKwr9
+
+var _MaxFilesToKeep = &si2xa
+
+var MonitoringConfiguration = &st5pA
+var MonitoringConfiguration_managedLogs = &sGKD8
+var MonitoringConfiguration_persistentAppUI = &sGEYk
+var MonitoringConfiguration_cloudWatchMonitoringConfiguration = &sB8Pz
+var MonitoringConfiguration_s3MonitoringConfiguration = &s0mh8
+var MonitoringConfiguration_containerLogRotationConfiguration = &swpsD
+
+var _NextToken = &sEW8R
+
+var _NodeLabelString = &sH200
+
+var _NonNegativeInteger = &s1bn6
+
+var ParametricCloudWatchMonitoringConfiguration = &slvAg
+var ParametricCloudWatchMonitoringConfiguration_logGroupName = &sXahC
+var ParametricCloudWatchMonitoringConfiguration_logStreamNamePrefix = &sHTxu
+
+var ParametricConfigurationOverrides = &sDfp4
+var ParametricConfigurationOverrides_applicationConfiguration = &saJZA
+var ParametricConfigurationOverrides_monitoringConfiguration = &sZkCX
+
+var _ParametricIAMRoleArn = &s8Si3
+
+var ParametricMonitoringConfiguration = &scJWt
+var ParametricMonitoringConfiguration_persistentAppUI = &sNnBD
+var ParametricMonitoringConfiguration_cloudWatchMonitoringConfiguration = &sLWqs
+var ParametricMonitoringConfiguration_s3MonitoringConfiguration = &siIJu
+
+var _ParametricReleaseLabel = &sztdy
+
+var ParametricS3MonitoringConfiguration = &sPGH9
+var ParametricS3MonitoringConfiguration_logUri = &so3ht
+
+var PersistentAppUI = &sDmqh
+var PersistentAppUI_ENABLED = &spG36
+var PersistentAppUI_DISABLED = &snv4c
+
+var _ReleaseLabel = &s1Q3p
+
+var _RequestIdentityUserArn = &sTMv8
+
+var RequestThrottledException = &sE9qX
+var RequestThrottledException_message = &sue9j
+
+var _ResourceIdString = &sdZFA
+
+var _ResourceNameString = &sDbSX
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RetryPolicyConfiguration = &sloZX
+var RetryPolicyConfiguration_maxAttempts = &sy5KD
+
+var RetryPolicyExecution = &saKlq
+var RetryPolicyExecution_currentAttemptCount = &sfa4E
+
+var _RotationSize = &sxEth
+
+var _RsiArn = &sLOI6
+
+var S3MonitoringConfiguration = &svj7c
+var S3MonitoringConfiguration_logUri = &sRJgU
+var S3MonitoringConfiguration_encryptionKeyArn = &srF7q
+
+var SchedulerConfiguration = &sDigt
+var SchedulerConfiguration_maxInQueueJobRuns = &sCl4s
+var SchedulerConfiguration_maxConcurrentJobRuns = &s0HIf
+
+var SchedulerStatus = &sZy89
+var SchedulerStatus_currentInQueueJobRuns = &sqBFe
+var SchedulerStatus_currentConcurrentJobRuns = &sFi1p
+
+var _SecretsManagerArn = &sAW6P
+
+var SecureNamespaceInfo = &sMbdu
+var SecureNamespaceInfo_clusterId = &smvdH
+var SecureNamespaceInfo_namespace = &s905J
+
+var SecurityConfiguration = &sBTRt
+var SecurityConfiguration_id = &sBW2G
+var SecurityConfiguration_name = &sEIaA
+var SecurityConfiguration_arn = &sWRyA
+var SecurityConfiguration_createdAt = &s8zcn
+var SecurityConfiguration_createdBy = &sIeGw
+var SecurityConfiguration_securityConfigurationData = &sQ5Pn
+var SecurityConfiguration_tags = &sMNBl
+
+var _SecurityConfigurationArn = &sjrlF
+
+var SecurityConfigurationData = &syRRv
+var SecurityConfigurationData_authorizationConfiguration = &sKQ44
+var SecurityConfigurationData_authenticationConfiguration = &s84Hh
+
+var _SecurityConfigurations = &s5fov
+var _SecurityConfigurations_member = &sX5aF
+
+var _SensitivePropertiesMap = &stNLt
+var _SensitivePropertiesMap_key = &saGPE
+var _SensitivePropertiesMap_value = &sDLM4
+
+var _SessionIdleTimeoutInMinutes = &sPpMC
+
+var _SessionTagValue = &sDEMw
+
+var SparkSqlJobDriver = &s5AyX
+var SparkSqlJobDriver_entryPoint = &sjhE3
+var SparkSqlJobDriver_sparkSqlParameters = &sRfwb
+
+var _SparkSqlParameters = &scAE2
+
+var SparkSubmitJobDriver = &s6kcc
+var SparkSubmitJobDriver_entryPoint = &s3Lkq
+var SparkSubmitJobDriver_entryPointArguments = &s8yJu
+var SparkSubmitJobDriver_sparkSubmitParameters = &s5JeI
+
+var _SparkSubmitParameters = &sRpJe
+
+var _String1024 = &sddLh
+
+var _String128 = &sSLE9
+
+var _String2048 = &sfC9p
+
+var _String256 = &sZhLk
+
+var _StringEmpty256 = &sdnJi
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TemplateParameter = &sXgH1
+
+var TemplateParameterConfiguration = &slGfG
+var TemplateParameterConfiguration_type = &s0S4g
+var TemplateParameterConfiguration_defaultValue = &s1uv5
+
+var _TemplateParameterConfigurationMap = &srBsT
+var _TemplateParameterConfigurationMap_key = &s95tl
+var _TemplateParameterConfigurationMap_value = &sdsCz
+
+var TemplateParameterDataType = &s3HDA
+var TemplateParameterDataType_NUMBER = &spmHF
+var TemplateParameterDataType_STRING = &sIL2l
+
+var _TemplateParameterInputMap = &sWrhi
+var _TemplateParameterInputMap_key = &sBmAn
+var _TemplateParameterInputMap_value = &s2fki
+
+var _TemplateParameterName = &s9PN5
+
+var TLSCertificateConfiguration = &s9j13
+var TLSCertificateConfiguration_certificateProviderType = &sunBR
+var TLSCertificateConfiguration_publicCertificateSecretArn = &sxB8s
+var TLSCertificateConfiguration_privateCertificateSecretArn = &sw5aa
+
+var _Token = &su3R1
+
+var _UriString = &sYbkE
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VirtualCluster = &sXDIa
+var VirtualCluster_id = &sofqG
+var VirtualCluster_name = &sYFFV
+var VirtualCluster_arn = &sDNid
+var VirtualCluster_state = &szpOu
+var VirtualCluster_containerProvider = &sfcnP
+var VirtualCluster_createdAt = &sXiPS
+var VirtualCluster_tags = &sU4tg
+var VirtualCluster_securityConfigurationId = &seVgR
+var VirtualCluster_sessionEnabled = &s7tAI
+var VirtualCluster_schedulerConfiguration = &ssggp
+var VirtualCluster_schedulerStatus = &sSx3F
+var VirtualCluster_stateDetails = &sLC4V
+var VirtualCluster_failureReason = &sbu4W
+
+var _VirtualClusterArn = &sKfkI
+
+var _VirtualClusters = &s5YWr
+var _VirtualClusters_member = &sfvGO
+
+var VirtualClusterState = &sxEMX
+var VirtualClusterState_RUNNING = &sL6yk
+var VirtualClusterState_TERMINATING = &spdjk
+var VirtualClusterState_TERMINATED = &sfzj4
+var VirtualClusterState_ARRESTED = &shURf
+var VirtualClusterState_SUBMITTED = &s4h5f
+var VirtualClusterState_BOOTSTRAPPING = &su1g9
+var VirtualClusterState_TERMINATED_WITH_ERRORS = &sbXs4
+
+var _VirtualClusterStates = &scMNQ
+var _VirtualClusterStates_member = &sfYKA
+
+var CancelJobRunRequest = &smgB8
+var CancelJobRunRequest_id = &sMpNB
+var CancelJobRunRequest_virtualClusterId = &sfBm0
+
+var CancelJobRunResponse = &svJxH
+var CancelJobRunResponse_id = &sKij9
+var CancelJobRunResponse_virtualClusterId = &sI1Pw
+
+var CreateJobTemplateRequest = &sWvOd
+var CreateJobTemplateRequest_name = &sI2h4
+var CreateJobTemplateRequest_clientToken = &swVyp
+var CreateJobTemplateRequest_jobTemplateData = &sNeQ4
+var CreateJobTemplateRequest_tags = &sIqXv
+var CreateJobTemplateRequest_kmsKeyArn = &siP6n
+
+var CreateJobTemplateResponse = &sJKKR
+var CreateJobTemplateResponse_id = &sLlfY
+var CreateJobTemplateResponse_name = &sDNPc
+var CreateJobTemplateResponse_arn = &s0SIG
+var CreateJobTemplateResponse_createdAt = &s5qki
+
+var CreateManagedEndpointRequest = &sUu5O
+var CreateManagedEndpointRequest_name = &sMDgu
+var CreateManagedEndpointRequest_virtualClusterId = &sL93W
+var CreateManagedEndpointRequest_type = &sDknb
+var CreateManagedEndpointRequest_releaseLabel = &sPXlR
+var CreateManagedEndpointRequest_executionRoleArn = &sn1dN
+var CreateManagedEndpointRequest_certificateArn = &smndz
+var CreateManagedEndpointRequest_configurationOverrides = &sFX76
+var CreateManagedEndpointRequest_clientToken = &s8nch
+var CreateManagedEndpointRequest_tags = &srtFx
+var CreateManagedEndpointRequest_sessionIdleTimeoutInMinutes = &sgInI
+
+var CreateManagedEndpointResponse = &sA0iM
+var CreateManagedEndpointResponse_id = &sluEJ
+var CreateManagedEndpointResponse_name = &sBuEB
+var CreateManagedEndpointResponse_arn = &sczQB
+var CreateManagedEndpointResponse_virtualClusterId = &szGyz
+
+var CreateSecurityConfigurationRequest = &s2E5j
+var CreateSecurityConfigurationRequest_clientToken = &sh50B
+var CreateSecurityConfigurationRequest_name = &sYCyq
+var CreateSecurityConfigurationRequest_containerProvider = &sSKSv
+var CreateSecurityConfigurationRequest_securityConfigurationData = &sAWbm
+var CreateSecurityConfigurationRequest_tags = &sDZZO
+
+var CreateSecurityConfigurationResponse = &sKq1d
+var CreateSecurityConfigurationResponse_id = &suRRu
+var CreateSecurityConfigurationResponse_name = &ssmBz
+var CreateSecurityConfigurationResponse_arn = &s8wSv
+
+var CreateVirtualClusterRequest = &sJHcP
+var CreateVirtualClusterRequest_name = &sBrqL
+var CreateVirtualClusterRequest_containerProvider = &s6GRl
+var CreateVirtualClusterRequest_clientToken = &scUAl
+var CreateVirtualClusterRequest_tags = &sg8uY
+var CreateVirtualClusterRequest_securityConfigurationId = &sHaSZ
+var CreateVirtualClusterRequest_sessionEnabled = &sGWoA
+var CreateVirtualClusterRequest_schedulerConfiguration = &sfT7w
+
+var CreateVirtualClusterResponse = &s1dfh
+var CreateVirtualClusterResponse_id = &ssBch
+var CreateVirtualClusterResponse_name = &sdVhr
+var CreateVirtualClusterResponse_arn = &szeTc
+
+var DeleteJobTemplateRequest = &sUrHM
+var DeleteJobTemplateRequest_id = &sXUh5
+
+var DeleteJobTemplateResponse = &shkWf
+var DeleteJobTemplateResponse_id = &sBUPC
+
+var DeleteManagedEndpointRequest = &sbW8u
+var DeleteManagedEndpointRequest_id = &sPQlD
+var DeleteManagedEndpointRequest_virtualClusterId = &sGmRm
+
+var DeleteManagedEndpointResponse = &srr7A
+var DeleteManagedEndpointResponse_id = &svErr
+var DeleteManagedEndpointResponse_virtualClusterId = &sDf95
+
+var DeleteSecurityConfigurationRequest = &svYOh
+var DeleteSecurityConfigurationRequest_id = &sh1iq
+
+var DeleteSecurityConfigurationResponse = &sMDCk
+var DeleteSecurityConfigurationResponse_id = &sArSp
+
+var DeleteVirtualClusterRequest = &sgLVp
+var DeleteVirtualClusterRequest_id = &smy67
+
+var DeleteVirtualClusterResponse = &sk7py
+var DeleteVirtualClusterResponse_id = &sILxA
+
+var DescribeJobRunRequest = &sTrpb
+var DescribeJobRunRequest_id = &sXNT5
+var DescribeJobRunRequest_virtualClusterId = &sEbLk
+
+var DescribeJobRunResponse = &sOQ2H
+var DescribeJobRunResponse_jobRun = &sw9il
+
+var DescribeJobTemplateRequest = &sfLVr
+var DescribeJobTemplateRequest_id = &sTlIL
+
+var DescribeJobTemplateResponse = &sdEQ7
+var DescribeJobTemplateResponse_jobTemplate = &s4puC
+
+var DescribeManagedEndpointRequest = &ssgou
+var DescribeManagedEndpointRequest_id = &sW0IL
+var DescribeManagedEndpointRequest_virtualClusterId = &svIr7
+
+var DescribeManagedEndpointResponse = &spTPB
+var DescribeManagedEndpointResponse_endpoint = &syUNS
+
+var DescribeSecurityConfigurationRequest = &snfGO
+var DescribeSecurityConfigurationRequest_id = &sxWIc
+
+var DescribeSecurityConfigurationResponse = &sRIZd
+var DescribeSecurityConfigurationResponse_securityConfiguration = &sxizF
+
+var DescribeVirtualClusterRequest = &sy6Dv
+var DescribeVirtualClusterRequest_id = &sxmUG
+
+var DescribeVirtualClusterResponse = &sfDcN
+var DescribeVirtualClusterResponse_virtualCluster = &smppm
+
+var GetManagedEndpointSessionCredentialsRequest = &s97gb
+var GetManagedEndpointSessionCredentialsRequest_endpointIdentifier = &sCjRL
+var GetManagedEndpointSessionCredentialsRequest_virtualClusterIdentifier = &soAue
+var GetManagedEndpointSessionCredentialsRequest_executionRoleArn = &sPVgY
+var GetManagedEndpointSessionCredentialsRequest_credentialType = &sZrrO
+var GetManagedEndpointSessionCredentialsRequest_durationInSeconds = &s1RNE
+var GetManagedEndpointSessionCredentialsRequest_logContext = &sv6lH
+var GetManagedEndpointSessionCredentialsRequest_clientToken = &sqoy9
+
+var GetManagedEndpointSessionCredentialsResponse = &sDa9n
+var GetManagedEndpointSessionCredentialsResponse_id = &sCF9p
+var GetManagedEndpointSessionCredentialsResponse_credentials = &sTzEJ
+var GetManagedEndpointSessionCredentialsResponse_endpointCredentials = &sfcfA
+var GetManagedEndpointSessionCredentialsResponse_expiresAt = &s8gdO
+
+var ListJobRunsRequest = &sF2oG
+var ListJobRunsRequest_virtualClusterId = &sO00t
+var ListJobRunsRequest_createdBefore = &sKXeL
+var ListJobRunsRequest_createdAfter = &sQMar
+var ListJobRunsRequest_name = &sJsdE
+var ListJobRunsRequest_states = &spn6w
+var ListJobRunsRequest_maxResults = &ssTdM
+var ListJobRunsRequest_nextToken = &sdvR6
+
+var ListJobRunsResponse = &sDvCX
+var ListJobRunsResponse_jobRuns = &sQ1Dr
+var ListJobRunsResponse_nextToken = &sBzGI
+
+var ListJobTemplatesRequest = &sbAjv
+var ListJobTemplatesRequest_createdAfter = &sCb5V
+var ListJobTemplatesRequest_createdBefore = &sasn9
+var ListJobTemplatesRequest_maxResults = &stJ61
+var ListJobTemplatesRequest_nextToken = &sueuT
+
+var ListJobTemplatesResponse = &sDeD1
+var ListJobTemplatesResponse_templates = &sXVqN
+var ListJobTemplatesResponse_nextToken = &s9D91
+
+var ListManagedEndpointsRequest = &sm7PL
+var ListManagedEndpointsRequest_virtualClusterId = &sLgTB
+var ListManagedEndpointsRequest_createdBefore = &sEPMM
+var ListManagedEndpointsRequest_createdAfter = &swdBs
+var ListManagedEndpointsRequest_types = &s9SkN
+var ListManagedEndpointsRequest_states = &sDIDq
+var ListManagedEndpointsRequest_maxResults = &sk0M4
+var ListManagedEndpointsRequest_nextToken = &s6L1Q
+
+var ListManagedEndpointsResponse = &sOhD8
+var ListManagedEndpointsResponse_endpoints = &sXGkW
+var ListManagedEndpointsResponse_nextToken = &sSMnI
+
+var ListSecurityConfigurationsRequest = &s0hAn
+var ListSecurityConfigurationsRequest_createdAfter = &sWzwQ
+var ListSecurityConfigurationsRequest_createdBefore = &s8L7e
+var ListSecurityConfigurationsRequest_maxResults = &sk44C
+var ListSecurityConfigurationsRequest_nextToken = &sTs4G
+
+var ListSecurityConfigurationsResponse = &sFqPo
+var ListSecurityConfigurationsResponse_securityConfigurations = &ssnXt
+var ListSecurityConfigurationsResponse_nextToken = &sXfUy
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListVirtualClustersRequest = &s7O34
+var ListVirtualClustersRequest_containerProviderId = &s7dkn
+var ListVirtualClustersRequest_containerProviderType = &sVqsr
+var ListVirtualClustersRequest_createdAfter = &sdebg
+var ListVirtualClustersRequest_createdBefore = &sLazE
+var ListVirtualClustersRequest_states = &swWHI
+var ListVirtualClustersRequest_maxResults = &sIZul
+var ListVirtualClustersRequest_nextToken = &syRqZ
+var ListVirtualClustersRequest_eksAccessEntryIntegrated = &suSUN
+
+var ListVirtualClustersResponse = &sZQx7
+var ListVirtualClustersResponse_virtualClusters = &sEEXJ
+var ListVirtualClustersResponse_nextToken = &sEWt9
+
+var StartJobRunRequest = &sdsUg
+var StartJobRunRequest_name = &ssC90
+var StartJobRunRequest_virtualClusterId = &s6axP
+var StartJobRunRequest_clientToken = &sNdPS
+var StartJobRunRequest_executionRoleArn = &sjFTV
+var StartJobRunRequest_releaseLabel = &saVQZ
+var StartJobRunRequest_jobDriver = &sJeuJ
+var StartJobRunRequest_configurationOverrides = &sTHFV
+var StartJobRunRequest_tags = &sss1S
+var StartJobRunRequest_jobTemplateId = &si3L2
+var StartJobRunRequest_jobTemplateParameters = &sjlM8
+var StartJobRunRequest_retryPolicyConfiguration = &s9yoQ
+
+var StartJobRunResponse = &sScDN
+var StartJobRunResponse_id = &sp2FF
+var StartJobRunResponse_name = &sVcpI
+var StartJobRunResponse_arn = &s6GhF
+var StartJobRunResponse_virtualClusterId = &sXGzL
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateVirtualClusterRequest = &sDwQA
+var UpdateVirtualClusterRequest_id = &suJVl
+var UpdateVirtualClusterRequest_schedulerConfiguration = &sGA44
+var UpdateVirtualClusterRequest_clientToken = &sN8f1
+
+var UpdateVirtualClusterResponse = &sHiQX
+var UpdateVirtualClusterResponse_virtualCluster = &sVlZQ
+
+var AwsChicagoWebService = &smithy.ServiceSchema{Schema: &sght6, Version: "2020-10-01"}

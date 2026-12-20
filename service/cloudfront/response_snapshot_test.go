@@ -295,12 +295,14 @@ func TestCheckResponseSnapshot_CopyDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -349,12 +351,14 @@ func TestCheckResponseSnapshot_CopyDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -1188,6 +1192,9 @@ func TestCheckResponseSnapshot_CreateConnectionGroup(t *testing.T) {
 			Status:          ptr.String("__Status__"),
 			Enabled:         ptr.Bool(true),
 			IsDefault:       ptr.Bool(true),
+			ViewerFallback: &types.ViewerFallback{
+				DistributionId: ptr.String("__DistributionId__"),
+			},
 		},
 		ETag: ptr.String("__ETag__"),
 	}
@@ -1216,6 +1223,9 @@ func TestCheckResponseSnapshot_CreateConnectionGroup(t *testing.T) {
 		},
 		AnycastIpListId: ptr.String("__AnycastIpListId__"),
 		Enabled:         ptr.Bool(true),
+		ViewerFallback: &types.ViewerFallback{
+			DistributionId: ptr.String("__DistributionId__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1412,12 +1422,14 @@ func TestCheckResponseSnapshot_CreateDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -1466,12 +1478,14 @@ func TestCheckResponseSnapshot_CreateDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -2015,12 +2029,14 @@ func TestCheckResponseSnapshot_CreateDistribution(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -2069,12 +2085,14 @@ func TestCheckResponseSnapshot_CreateDistribution(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -2562,12 +2580,18 @@ func TestCheckResponseSnapshot_CreateDistributionTenant(t *testing.T) {
 			Arn:            ptr.String("__Arn__"),
 			Domains: []types.DomainResult{
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 			},
 			Tags: &types.Tags{
@@ -2629,10 +2653,12 @@ func TestCheckResponseSnapshot_CreateDistributionTenant(t *testing.T) {
 		Name:           ptr.String("__Name__"),
 		Domains: []types.DomainItem{
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 		},
 		Tags: &types.Tags{
@@ -2679,7 +2705,8 @@ func TestCheckResponseSnapshot_CreateDistributionTenant(t *testing.T) {
 			PrimaryDomainName:                        ptr.String("__PrimaryDomainName__"),
 			CertificateTransparencyLoggingPreference: types.CertificateTransparencyLoggingPreference("enabled"),
 		},
-		Enabled: ptr.Bool(true),
+		Enabled:          ptr.Bool(true),
+		OnDomainTakeover: types.OnDomainTakeover("allow"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2801,12 +2828,14 @@ func TestCheckResponseSnapshot_CreateDistributionWithTags(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -2855,12 +2884,14 @@ func TestCheckResponseSnapshot_CreateDistributionWithTags(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -3405,12 +3436,14 @@ func TestCheckResponseSnapshot_CreateDistributionWithTags(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -3459,12 +3492,14 @@ func TestCheckResponseSnapshot_CreateDistributionWithTags(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -5230,6 +5265,7 @@ func TestCheckResponseSnapshot_CreateVpcOrigin(t *testing.T) {
 						types.SslProtocol("SSLv3"),
 					},
 				},
+				IpAddressType: types.VpcIpAddressType("ipv4"),
 			},
 		},
 		Location: ptr.String("__Location__"),
@@ -5257,6 +5293,7 @@ func TestCheckResponseSnapshot_CreateVpcOrigin(t *testing.T) {
 					types.SslProtocol("SSLv3"),
 				},
 			},
+			IpAddressType: types.VpcIpAddressType("ipv4"),
 		},
 		Tags: &types.Tags{
 			Items: []types.Tag{
@@ -5783,6 +5820,7 @@ func TestCheckResponseSnapshot_DeleteVpcOrigin(t *testing.T) {
 						types.SslProtocol("SSLv3"),
 					},
 				},
+				IpAddressType: types.VpcIpAddressType("ipv4"),
 			},
 		},
 		ETag: ptr.String("__ETag__"),
@@ -6280,6 +6318,9 @@ func TestCheckResponseSnapshot_GetConnectionGroup(t *testing.T) {
 			Status:          ptr.String("__Status__"),
 			Enabled:         ptr.Bool(true),
 			IsDefault:       ptr.Bool(true),
+			ViewerFallback: &types.ViewerFallback{
+				DistributionId: ptr.String("__DistributionId__"),
+			},
 		},
 		ETag: ptr.String("__ETag__"),
 	}
@@ -6328,6 +6369,9 @@ func TestCheckResponseSnapshot_GetConnectionGroupByRoutingEndpoint(t *testing.T)
 			Status:          ptr.String("__Status__"),
 			Enabled:         ptr.Bool(true),
 			IsDefault:       ptr.Bool(true),
+			ViewerFallback: &types.ViewerFallback{
+				DistributionId: ptr.String("__DistributionId__"),
+			},
 		},
 		ETag: ptr.String("__ETag__"),
 	}
@@ -6560,12 +6604,14 @@ func TestCheckResponseSnapshot_GetDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -6614,12 +6660,14 @@ func TestCheckResponseSnapshot_GetDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -7174,12 +7222,14 @@ func TestCheckResponseSnapshot_GetDistributionConfig(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -7228,12 +7278,14 @@ func TestCheckResponseSnapshot_GetDistributionConfig(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -7733,12 +7785,18 @@ func TestCheckResponseSnapshot_GetDistributionTenant(t *testing.T) {
 			Arn:            ptr.String("__Arn__"),
 			Domains: []types.DomainResult{
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 			},
 			Tags: &types.Tags{
@@ -7815,12 +7873,18 @@ func TestCheckResponseSnapshot_GetDistributionTenantByDomain(t *testing.T) {
 			Arn:            ptr.String("__Arn__"),
 			Domains: []types.DomainResult{
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 			},
 			Tags: &types.Tags{
@@ -9113,6 +9177,7 @@ func TestCheckResponseSnapshot_GetVpcOrigin(t *testing.T) {
 						types.SslProtocol("SSLv3"),
 					},
 				},
+				IpAddressType: types.VpcIpAddressType("ipv4"),
 			},
 		},
 		ETag: ptr.String("__ETag__"),
@@ -9524,6 +9589,9 @@ func TestCheckResponseSnapshot_ListConnectionGroups(t *testing.T) {
 				Enabled:          ptr.Bool(true),
 				Status:           ptr.String("__Status__"),
 				IsDefault:        ptr.Bool(true),
+				ViewerFallback: &types.ViewerFallback{
+					DistributionId: ptr.String("__DistributionId__"),
+				},
 			},
 			{
 				Id:               ptr.String("__Id__"),
@@ -9537,6 +9605,9 @@ func TestCheckResponseSnapshot_ListConnectionGroups(t *testing.T) {
 				Enabled:          ptr.Bool(true),
 				Status:           ptr.String("__Status__"),
 				IsDefault:        ptr.Bool(true),
+				ViewerFallback: &types.ViewerFallback{
+					DistributionId: ptr.String("__DistributionId__"),
+				},
 			},
 		},
 	}
@@ -9664,12 +9735,18 @@ func TestCheckResponseSnapshot_ListDistributionTenants(t *testing.T) {
 				Arn:            ptr.String("__Arn__"),
 				Domains: []types.DomainResult{
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 				},
 				ConnectionGroupId: ptr.String("__ConnectionGroupId__"),
@@ -9702,12 +9779,18 @@ func TestCheckResponseSnapshot_ListDistributionTenants(t *testing.T) {
 				Arn:            ptr.String("__Arn__"),
 				Domains: []types.DomainResult{
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 				},
 				ConnectionGroupId: ptr.String("__ConnectionGroupId__"),
@@ -9770,12 +9853,18 @@ func TestCheckResponseSnapshot_ListDistributionTenantsByCustomization(t *testing
 				Arn:            ptr.String("__Arn__"),
 				Domains: []types.DomainResult{
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 				},
 				ConnectionGroupId: ptr.String("__ConnectionGroupId__"),
@@ -9808,12 +9897,18 @@ func TestCheckResponseSnapshot_ListDistributionTenantsByCustomization(t *testing
 				Arn:            ptr.String("__Arn__"),
 				Domains: []types.DomainResult{
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 					{
-						Domain: ptr.String("__Domain__"),
-						Status: types.DomainStatus("active"),
+						Domain:           ptr.String("__Domain__"),
+						Status:           types.DomainStatus("active"),
+						StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+						StatusReason:     ptr.String("__StatusReason__"),
+						ServeOn:          types.ServeOn("any"),
 					},
 				},
 				ConnectionGroupId: ptr.String("__ConnectionGroupId__"),
@@ -9927,12 +10022,14 @@ func TestCheckResponseSnapshot_ListDistributions(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -9981,12 +10078,14 @@ func TestCheckResponseSnapshot_ListDistributions(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -10487,12 +10586,14 @@ func TestCheckResponseSnapshot_ListDistributions(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -10541,12 +10642,14 @@ func TestCheckResponseSnapshot_ListDistributions(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -11079,12 +11182,14 @@ func TestCheckResponseSnapshot_ListDistributionsByAnycastIpListId(t *testing.T) 
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -11133,12 +11238,14 @@ func TestCheckResponseSnapshot_ListDistributionsByAnycastIpListId(t *testing.T) 
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -11639,12 +11746,14 @@ func TestCheckResponseSnapshot_ListDistributionsByAnycastIpListId(t *testing.T) 
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -11693,12 +11802,14 @@ func TestCheckResponseSnapshot_ListDistributionsByAnycastIpListId(t *testing.T) 
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -12267,12 +12378,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionFunction(t *testing.
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -12321,12 +12434,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionFunction(t *testing.
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -12827,12 +12942,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionFunction(t *testing.
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -12881,12 +12998,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionFunction(t *testing.
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -13420,12 +13539,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionMode(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -13474,12 +13595,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionMode(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -13980,12 +14103,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionMode(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -14034,12 +14159,14 @@ func TestCheckResponseSnapshot_ListDistributionsByConnectionMode(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -14684,12 +14811,14 @@ func TestCheckResponseSnapshot_ListDistributionsByRealtimeLogConfig(t *testing.T
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -14738,12 +14867,14 @@ func TestCheckResponseSnapshot_ListDistributionsByRealtimeLogConfig(t *testing.T
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -15244,12 +15375,14 @@ func TestCheckResponseSnapshot_ListDistributionsByRealtimeLogConfig(t *testing.T
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -15298,12 +15431,14 @@ func TestCheckResponseSnapshot_ListDistributionsByRealtimeLogConfig(t *testing.T
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -15873,12 +16008,14 @@ func TestCheckResponseSnapshot_ListDistributionsByTrustStore(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -15927,12 +16064,14 @@ func TestCheckResponseSnapshot_ListDistributionsByTrustStore(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -16433,12 +16572,14 @@ func TestCheckResponseSnapshot_ListDistributionsByTrustStore(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -16487,12 +16628,14 @@ func TestCheckResponseSnapshot_ListDistributionsByTrustStore(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -17061,12 +17204,14 @@ func TestCheckResponseSnapshot_ListDistributionsByWebACLId(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -17115,12 +17260,14 @@ func TestCheckResponseSnapshot_ListDistributionsByWebACLId(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -17621,12 +17768,14 @@ func TestCheckResponseSnapshot_ListDistributionsByWebACLId(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -17675,12 +17824,14 @@ func TestCheckResponseSnapshot_ListDistributionsByWebACLId(t *testing.T) {
 									OriginMtlsConfig: &types.OriginMtlsConfig{
 										ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 									},
+									OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 								},
 								VpcOriginConfig: &types.VpcOriginConfig{
 									VpcOriginId:            ptr.String("__VpcOriginId__"),
 									OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 									OriginReadTimeout:      ptr.Int32(1),
 									OriginKeepaliveTimeout: ptr.Int32(1),
+									OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 								},
 								ConnectionAttempts:        ptr.Int32(1),
 								ConnectionTimeout:         ptr.Int32(1),
@@ -19380,6 +19531,7 @@ func TestCheckResponseSnapshot_ListVpcOrigins(t *testing.T) {
 					Arn:               ptr.String("__Arn__"),
 					AccountId:         ptr.String("__AccountId__"),
 					OriginEndpointArn: ptr.String("__OriginEndpointArn__"),
+					IpAddressType:     types.VpcIpAddressType("ipv4"),
 				},
 				{
 					Id:                ptr.String("__Id__"),
@@ -19390,6 +19542,7 @@ func TestCheckResponseSnapshot_ListVpcOrigins(t *testing.T) {
 					Arn:               ptr.String("__Arn__"),
 					AccountId:         ptr.String("__AccountId__"),
 					OriginEndpointArn: ptr.String("__OriginEndpointArn__"),
+					IpAddressType:     types.VpcIpAddressType("ipv4"),
 				},
 			},
 		},
@@ -20015,6 +20168,9 @@ func TestCheckResponseSnapshot_UpdateConnectionGroup(t *testing.T) {
 			Status:          ptr.String("__Status__"),
 			Enabled:         ptr.Bool(true),
 			IsDefault:       ptr.Bool(true),
+			ViewerFallback: &types.ViewerFallback{
+				DistributionId: ptr.String("__DistributionId__"),
+			},
 		},
 		ETag: ptr.String("__ETag__"),
 	}
@@ -20032,6 +20188,9 @@ func TestCheckResponseSnapshot_UpdateConnectionGroup(t *testing.T) {
 		IfMatch:         ptr.String("__IfMatch__"),
 		AnycastIpListId: ptr.String("__AnycastIpListId__"),
 		Enabled:         ptr.Bool(true),
+		ViewerFallback: &types.ViewerFallback{
+			DistributionId: ptr.String("__DistributionId__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -20229,12 +20388,14 @@ func TestCheckResponseSnapshot_UpdateDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -20283,12 +20444,14 @@ func TestCheckResponseSnapshot_UpdateDistribution(t *testing.T) {
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -20831,12 +20994,14 @@ func TestCheckResponseSnapshot_UpdateDistribution(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -20885,12 +21050,14 @@ func TestCheckResponseSnapshot_UpdateDistribution(t *testing.T) {
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -21380,12 +21547,18 @@ func TestCheckResponseSnapshot_UpdateDistributionTenant(t *testing.T) {
 			Arn:            ptr.String("__Arn__"),
 			Domains: []types.DomainResult{
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 				{
-					Domain: ptr.String("__Domain__"),
-					Status: types.DomainStatus("active"),
+					Domain:           ptr.String("__Domain__"),
+					Status:           types.DomainStatus("active"),
+					StatusReasonCode: types.StatusReasonCode("domain-control-not-established"),
+					StatusReason:     ptr.String("__StatusReason__"),
+					ServeOn:          types.ServeOn("any"),
 				},
 			},
 			Tags: &types.Tags{
@@ -21447,10 +21620,12 @@ func TestCheckResponseSnapshot_UpdateDistributionTenant(t *testing.T) {
 		DistributionId: ptr.String("__DistributionId__"),
 		Domains: []types.DomainItem{
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 		},
 		Customizations: &types.Customizations{
@@ -21486,7 +21661,8 @@ func TestCheckResponseSnapshot_UpdateDistributionTenant(t *testing.T) {
 			PrimaryDomainName:                        ptr.String("__PrimaryDomainName__"),
 			CertificateTransparencyLoggingPreference: types.CertificateTransparencyLoggingPreference("enabled"),
 		},
-		Enabled: ptr.Bool(true),
+		Enabled:          ptr.Bool(true),
+		OnDomainTakeover: types.OnDomainTakeover("allow"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -21608,12 +21784,14 @@ func TestCheckResponseSnapshot_UpdateDistributionWithStagingConfig(t *testing.T)
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -21662,12 +21840,14 @@ func TestCheckResponseSnapshot_UpdateDistributionWithStagingConfig(t *testing.T)
 								OriginMtlsConfig: &types.OriginMtlsConfig{
 									ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 								},
+								OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 							},
 							VpcOriginConfig: &types.VpcOriginConfig{
 								VpcOriginId:            ptr.String("__VpcOriginId__"),
 								OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 								OriginReadTimeout:      ptr.Int32(1),
 								OriginKeepaliveTimeout: ptr.Int32(1),
+								OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 							},
 							ConnectionAttempts:        ptr.Int32(1),
 							ConnectionTimeout:         ptr.Int32(1),
@@ -23187,6 +23367,7 @@ func TestCheckResponseSnapshot_UpdateVpcOrigin(t *testing.T) {
 						types.SslProtocol("SSLv3"),
 					},
 				},
+				IpAddressType: types.VpcIpAddressType("ipv4"),
 			},
 		},
 		ETag: ptr.String("__ETag__"),
@@ -23213,6 +23394,7 @@ func TestCheckResponseSnapshot_UpdateVpcOrigin(t *testing.T) {
 					types.SslProtocol("SSLv3"),
 				},
 			},
+			IpAddressType: types.VpcIpAddressType("ipv4"),
 		},
 		Id:      ptr.String("__Id__"),
 		IfMatch: ptr.String("__IfMatch__"),
@@ -23539,6 +23721,7 @@ func TestCheckResponseSnapshot_Error_CannotUpdateEntityWhileInUse(t *testing.T) 
 					types.SslProtocol("SSLv3"),
 				},
 			},
+			IpAddressType: types.VpcIpAddressType("ipv4"),
 		},
 		Id:      ptr.String("__Id__"),
 		IfMatch: ptr.String("__IfMatch__"),
@@ -23727,12 +23910,14 @@ func TestCheckResponseSnapshot_Error_ContinuousDeploymentPolicyInUse(t *testing.
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -23781,12 +23966,14 @@ func TestCheckResponseSnapshot_Error_ContinuousDeploymentPolicyInUse(t *testing.
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -24993,12 +25180,14 @@ func TestCheckResponseSnapshot_Error_IllegalOriginAccessConfiguration(t *testing
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -25047,12 +25236,14 @@ func TestCheckResponseSnapshot_Error_IllegalOriginAccessConfiguration(t *testing
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -25639,10 +25830,12 @@ func TestCheckResponseSnapshot_Error_InvalidAssociation(t *testing.T) {
 		Name:           ptr.String("__Name__"),
 		Domains: []types.DomainItem{
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 			{
-				Domain: ptr.String("__Domain__"),
+				Domain:  ptr.String("__Domain__"),
+				ServeOn: types.ServeOn("any"),
 			},
 		},
 		Tags: &types.Tags{
@@ -25689,7 +25882,8 @@ func TestCheckResponseSnapshot_Error_InvalidAssociation(t *testing.T) {
 			PrimaryDomainName:                        ptr.String("__PrimaryDomainName__"),
 			CertificateTransparencyLoggingPreference: types.CertificateTransparencyLoggingPreference("enabled"),
 		},
-		Enabled: ptr.Bool(true),
+		Enabled:          ptr.Bool(true),
+		OnDomainTakeover: types.OnDomainTakeover("allow"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -25798,12 +25992,14 @@ func TestCheckResponseSnapshot_Error_InvalidDomainNameForOriginAccessControl(t *
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -25852,12 +26048,14 @@ func TestCheckResponseSnapshot_Error_InvalidDomainNameForOriginAccessControl(t *
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -27295,12 +27493,14 @@ func TestCheckResponseSnapshot_Error_NoSuchContinuousDeploymentPolicy(t *testing
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),
@@ -27349,12 +27549,14 @@ func TestCheckResponseSnapshot_Error_NoSuchContinuousDeploymentPolicy(t *testing
 							OriginMtlsConfig: &types.OriginMtlsConfig{
 								ClientCertificateArn: ptr.String("__ClientCertificateArn__"),
 							},
+							OriginHttpVersion: types.OriginHttpVersion("http1.1"),
 						},
 						VpcOriginConfig: &types.VpcOriginConfig{
 							VpcOriginId:            ptr.String("__VpcOriginId__"),
 							OwnerAccountId:         ptr.String("__OwnerAccountId__"),
 							OriginReadTimeout:      ptr.Int32(1),
 							OriginKeepaliveTimeout: ptr.Int32(1),
+							OriginHttpVersion:      types.OriginHttpVersion("http1.1"),
 						},
 						ConnectionAttempts:        ptr.Int32(1),
 						ConnectionTimeout:         ptr.Int32(1),

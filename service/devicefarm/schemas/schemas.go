@@ -4,5533 +4,4451 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateDevicePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateDevicePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateInstanceProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateInstanceProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateNetworkProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateNetworkProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateRemoteAccessSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateTestGridProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateTestGridUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridUrl",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateUpload",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVPCEConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateVPCEConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDevicePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteDevicePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteInstanceProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteInstanceProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteNetworkProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteNetworkProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRemoteAccessSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteTestGridProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteTestGridProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteUpload",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVPCEConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteVPCEConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetAccountSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevice",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeviceInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDeviceInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDevicePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDevicePoolCompatibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePoolCompatibility",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetInstanceProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetInstanceProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetNetworkProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetNetworkProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOfferingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetOfferingStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRemoteAccessSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSuite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetSuite",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTest",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTestGridProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTestGridSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetUpload",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetVPCEConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetVPCEConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var InstallToRemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstallToRemoteAccessSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListArtifacts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeviceInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDeviceInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDevicePools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevicePools",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDevices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevices",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListInstanceProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListInstanceProfiles",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListNetworkProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListNetworkProfiles",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOfferingPromotions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingPromotions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOfferings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferings",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOfferingTransactions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingTransactions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListProjects = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListProjects",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRemoteAccessSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRemoteAccessSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRuns",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSamples = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSamples",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSuites = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSuites",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTestGridProjects = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridProjects",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTestGridSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionActions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTestGridSessionArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionArtifacts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTestGridSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTests",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUniqueProblems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUniqueProblems",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUploads = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUploads",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListVPCEConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListVPCEConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var PurchaseOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PurchaseOffering",
-}, smithy.ShapeTypeOperation, 0)
-
-var RenewOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RenewOffering",
-}, smithy.ShapeTypeOperation, 0)
-
-var ScheduleRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ScheduleRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopRemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRemoteAccessSession",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDeviceInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDeviceInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDevicePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDevicePool",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateInstanceProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateInstanceProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateNetworkProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateNetworkProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateTestGridProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateTestGridProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateUpload",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateVPCEConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateVPCEConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var _DeviceFarm_20150623 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFarm_20150623",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://devicefarm.amazonaws.com/doc/2015-06-23/"})
-
-var DeviceFarm_20150623 = smithy.NewServiceSchema(_DeviceFarm_20150623, "2015-06-23")
-
-var _AccountsCleanup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AccountsCleanup",
-}, smithy.ShapeTypeBoolean, 0)
-
-var AccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AccountSettings",
-}, smithy.ShapeTypeStructure, 8)
-var AccountSettings_awsAccountNumber *smithy.Schema
-
-var AccountSettings_unmeteredDevices *smithy.Schema
-
-var AccountSettings_unmeteredRemoteAccessDevices *smithy.Schema
-
-var AccountSettings_maxJobTimeoutMinutes *smithy.Schema
-
-var AccountSettings_trialMinutes *smithy.Schema
-
-var AccountSettings_maxSlots *smithy.Schema
-
-var AccountSettings_defaultJobTimeoutMinutes *smithy.Schema
-
-var AccountSettings_skipAppResign *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _AmazonResourceNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AmazonResourceNames",
-}, smithy.ShapeTypeList, 1)
-var _AmazonResourceNames_member *smithy.Schema
-
-var _AmazonRoleResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AmazonRoleResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _AndroidPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AndroidPaths",
-}, smithy.ShapeTypeList, 1)
-var _AndroidPaths_member *smithy.Schema
-
-var _AppPackagesCleanup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AppPackagesCleanup",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ArgumentException",
-}, smithy.ShapeTypeStructure, 1)
-var ArgumentException_message *smithy.Schema
-
-var Artifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Artifact",
-}, smithy.ShapeTypeStructure, 5)
-var Artifact_arn *smithy.Schema
-
-var Artifact_name *smithy.Schema
-
-var Artifact_type *smithy.Schema
-
-var Artifact_extension *smithy.Schema
-
-var Artifact_url *smithy.Schema
-
-var ArtifactCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ArtifactCategory",
-}, smithy.ShapeTypeEnum, 3)
-var ArtifactCategory_SCREENSHOT *smithy.Schema
-
-var ArtifactCategory_FILE *smithy.Schema
-
-var ArtifactCategory_LOG *smithy.Schema
-
-var _Artifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Artifacts",
-}, smithy.ShapeTypeList, 1)
-var _Artifacts_member *smithy.Schema
-
-var ArtifactType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ArtifactType",
-}, smithy.ShapeTypeEnum, 28)
-var ArtifactType_UNKNOWN *smithy.Schema
-
-var ArtifactType_SCREENSHOT *smithy.Schema
-
-var ArtifactType_DEVICE_LOG *smithy.Schema
-
-var ArtifactType_MESSAGE_LOG *smithy.Schema
-
-var ArtifactType_VIDEO_LOG *smithy.Schema
-
-var ArtifactType_RESULT_LOG *smithy.Schema
-
-var ArtifactType_SERVICE_LOG *smithy.Schema
-
-var ArtifactType_WEBKIT_LOG *smithy.Schema
-
-var ArtifactType_INSTRUMENTATION_OUTPUT *smithy.Schema
-
-var ArtifactType_EXERCISER_MONKEY_OUTPUT *smithy.Schema
-
-var ArtifactType_CALABASH_JSON_OUTPUT *smithy.Schema
-
-var ArtifactType_CALABASH_PRETTY_OUTPUT *smithy.Schema
-
-var ArtifactType_CALABASH_STANDARD_OUTPUT *smithy.Schema
-
-var ArtifactType_CALABASH_JAVA_XML_OUTPUT *smithy.Schema
-
-var ArtifactType_AUTOMATION_OUTPUT *smithy.Schema
-
-var ArtifactType_APPIUM_SERVER_OUTPUT *smithy.Schema
-
-var ArtifactType_APPIUM_JAVA_OUTPUT *smithy.Schema
-
-var ArtifactType_APPIUM_JAVA_XML_OUTPUT *smithy.Schema
-
-var ArtifactType_APPIUM_PYTHON_OUTPUT *smithy.Schema
-
-var ArtifactType_APPIUM_PYTHON_XML_OUTPUT *smithy.Schema
-
-var ArtifactType_EXPLORER_EVENT_LOG *smithy.Schema
-
-var ArtifactType_EXPLORER_SUMMARY_LOG *smithy.Schema
-
-var ArtifactType_APPLICATION_CRASH_REPORT *smithy.Schema
-
-var ArtifactType_XCTEST_LOG *smithy.Schema
-
-var ArtifactType_VIDEO *smithy.Schema
-
-var ArtifactType_CUSTOMER_ARTIFACT *smithy.Schema
-
-var ArtifactType_CUSTOMER_ARTIFACT_LOG *smithy.Schema
-
-var ArtifactType_TESTSPEC_OUTPUT *smithy.Schema
-
-var _AuxiliaryAppArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AuxiliaryAppArnList",
-}, smithy.ShapeTypeList, 1)
-var _AuxiliaryAppArnList_member *smithy.Schema
-
-var _AWSAccountNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "AWSAccountNumber",
-}, smithy.ShapeTypeString, 0)
-
-var BillingMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "BillingMethod",
-}, smithy.ShapeTypeEnum, 2)
-var BillingMethod_METERED *smithy.Schema
-
-var BillingMethod_UNMETERED *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CannotDeleteException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CannotDeleteException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var CannotDeleteException_message *smithy.Schema
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0)
-
-var Counters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Counters",
-}, smithy.ShapeTypeStructure, 7)
-var Counters_total *smithy.Schema
-
-var Counters_passed *smithy.Schema
-
-var Counters_failed *smithy.Schema
-
-var Counters_warned *smithy.Schema
-
-var Counters_errored *smithy.Schema
-
-var Counters_stopped *smithy.Schema
-
-var Counters_skipped *smithy.Schema
-
-var CPU = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CPU",
-}, smithy.ShapeTypeStructure, 3)
-var CPU_frequency *smithy.Schema
-
-var CPU_architecture *smithy.Schema
-
-var CPU_clock *smithy.Schema
-
-var CreateRemoteAccessSessionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateRemoteAccessSessionConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRemoteAccessSessionConfiguration_auxiliaryApps *smithy.Schema
-
-var CreateRemoteAccessSessionConfiguration_billingMethod *smithy.Schema
-
-var CreateRemoteAccessSessionConfiguration_vpceConfigurationArns *smithy.Schema
-
-var CreateRemoteAccessSessionConfiguration_deviceProxy *smithy.Schema
-
-var CreateRemoteAccessSessionConfiguration_parameters *smithy.Schema
-
-var CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeEnum, 1)
-var CurrencyCode_USD *smithy.Schema
-
-var CustomerArtifactPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CustomerArtifactPaths",
-}, smithy.ShapeTypeStructure, 3)
-var CustomerArtifactPaths_iosPaths *smithy.Schema
-
-var CustomerArtifactPaths_androidPaths *smithy.Schema
-
-var CustomerArtifactPaths_deviceHostPaths *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Device = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Device",
-}, smithy.ShapeTypeStructure, 21)
-var Device_arn *smithy.Schema
-
-var Device_name *smithy.Schema
-
-var Device_manufacturer *smithy.Schema
-
-var Device_model *smithy.Schema
-
-var Device_modelId *smithy.Schema
-
-var Device_formFactor *smithy.Schema
-
-var Device_platform *smithy.Schema
-
-var Device_os *smithy.Schema
-
-var Device_cpu *smithy.Schema
-
-var Device_resolution *smithy.Schema
-
-var Device_heapSize *smithy.Schema
-
-var Device_memory *smithy.Schema
-
-var Device_image *smithy.Schema
-
-var Device_carrier *smithy.Schema
-
-var Device_radio *smithy.Schema
-
-var Device_remoteAccessEnabled *smithy.Schema
-
-var Device_remoteDebugEnabled *smithy.Schema
-
-var Device_fleetType *smithy.Schema
-
-var Device_fleetName *smithy.Schema
-
-var Device_instances *smithy.Schema
-
-var Device_availability *smithy.Schema
-
-var DeviceAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceAttribute",
-}, smithy.ShapeTypeEnum, 13)
-var DeviceAttribute_ARN *smithy.Schema
-
-var DeviceAttribute_PLATFORM *smithy.Schema
-
-var DeviceAttribute_FORM_FACTOR *smithy.Schema
-
-var DeviceAttribute_MANUFACTURER *smithy.Schema
-
-var DeviceAttribute_REMOTE_ACCESS_ENABLED *smithy.Schema
-
-var DeviceAttribute_REMOTE_DEBUG_ENABLED *smithy.Schema
-
-var DeviceAttribute_APPIUM_VERSION *smithy.Schema
-
-var DeviceAttribute_INSTANCE_ARN *smithy.Schema
-
-var DeviceAttribute_INSTANCE_LABELS *smithy.Schema
-
-var DeviceAttribute_FLEET_TYPE *smithy.Schema
-
-var DeviceAttribute_OS_VERSION *smithy.Schema
-
-var DeviceAttribute_MODEL *smithy.Schema
-
-var DeviceAttribute_AVAILABILITY *smithy.Schema
-
-var DeviceAvailability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceAvailability",
-}, smithy.ShapeTypeEnum, 4)
-var DeviceAvailability_TEMPORARY_NOT_AVAILABLE *smithy.Schema
-
-var DeviceAvailability_BUSY *smithy.Schema
-
-var DeviceAvailability_AVAILABLE *smithy.Schema
-
-var DeviceAvailability_HIGHLY_AVAILABLE *smithy.Schema
-
-var _DeviceFarmArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFarmArn",
-}, smithy.ShapeTypeString, 0)
-
-var DeviceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFilter",
-}, smithy.ShapeTypeStructure, 3)
-var DeviceFilter_attribute *smithy.Schema
-
-var DeviceFilter_operator *smithy.Schema
-
-var DeviceFilter_values *smithy.Schema
-
-var DeviceFilterAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFilterAttribute",
-}, smithy.ShapeTypeEnum, 12)
-var DeviceFilterAttribute_ARN *smithy.Schema
-
-var DeviceFilterAttribute_PLATFORM *smithy.Schema
-
-var DeviceFilterAttribute_OS_VERSION *smithy.Schema
-
-var DeviceFilterAttribute_MODEL *smithy.Schema
-
-var DeviceFilterAttribute_AVAILABILITY *smithy.Schema
-
-var DeviceFilterAttribute_FORM_FACTOR *smithy.Schema
-
-var DeviceFilterAttribute_MANUFACTURER *smithy.Schema
-
-var DeviceFilterAttribute_REMOTE_ACCESS_ENABLED *smithy.Schema
-
-var DeviceFilterAttribute_REMOTE_DEBUG_ENABLED *smithy.Schema
-
-var DeviceFilterAttribute_INSTANCE_ARN *smithy.Schema
-
-var DeviceFilterAttribute_INSTANCE_LABELS *smithy.Schema
-
-var DeviceFilterAttribute_FLEET_TYPE *smithy.Schema
-
-var _DeviceFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFilters",
-}, smithy.ShapeTypeList, 1)
-var _DeviceFilters_member *smithy.Schema
-
-var _DeviceFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _DeviceFilterValues_member *smithy.Schema
-
-var DeviceFormFactor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceFormFactor",
-}, smithy.ShapeTypeEnum, 2)
-var DeviceFormFactor_PHONE *smithy.Schema
-
-var DeviceFormFactor_TABLET *smithy.Schema
-
-var _DeviceHostPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceHostPaths",
-}, smithy.ShapeTypeList, 1)
-var _DeviceHostPaths_member *smithy.Schema
-
-var DeviceInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceInstance",
-}, smithy.ShapeTypeStructure, 6)
-var DeviceInstance_arn *smithy.Schema
-
-var DeviceInstance_deviceArn *smithy.Schema
-
-var DeviceInstance_labels *smithy.Schema
-
-var DeviceInstance_status *smithy.Schema
-
-var DeviceInstance_udid *smithy.Schema
-
-var DeviceInstance_instanceProfile *smithy.Schema
-
-var _DeviceInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceInstances",
-}, smithy.ShapeTypeList, 1)
-var _DeviceInstances_member *smithy.Schema
-
-var DeviceMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceMinutes",
-}, smithy.ShapeTypeStructure, 3)
-var DeviceMinutes_total *smithy.Schema
-
-var DeviceMinutes_metered *smithy.Schema
-
-var DeviceMinutes_unmetered *smithy.Schema
-
-var DevicePlatform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePlatform",
-}, smithy.ShapeTypeEnum, 2)
-var DevicePlatform_ANDROID *smithy.Schema
-
-var DevicePlatform_IOS *smithy.Schema
-
-var DevicePool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePool",
-}, smithy.ShapeTypeStructure, 6)
-var DevicePool_arn *smithy.Schema
-
-var DevicePool_name *smithy.Schema
-
-var DevicePool_description *smithy.Schema
-
-var DevicePool_type *smithy.Schema
-
-var DevicePool_rules *smithy.Schema
-
-var DevicePool_maxDevices *smithy.Schema
-
-var DevicePoolCompatibilityResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePoolCompatibilityResult",
-}, smithy.ShapeTypeStructure, 3)
-var DevicePoolCompatibilityResult_device *smithy.Schema
-
-var DevicePoolCompatibilityResult_compatible *smithy.Schema
-
-var DevicePoolCompatibilityResult_incompatibilityMessages *smithy.Schema
-
-var _DevicePoolCompatibilityResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePoolCompatibilityResults",
-}, smithy.ShapeTypeList, 1)
-var _DevicePoolCompatibilityResults_member *smithy.Schema
-
-var _DevicePools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePools",
-}, smithy.ShapeTypeList, 1)
-var _DevicePools_member *smithy.Schema
-
-var DevicePoolType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DevicePoolType",
-}, smithy.ShapeTypeEnum, 2)
-var DevicePoolType_CURATED *smithy.Schema
-
-var DevicePoolType_PRIVATE *smithy.Schema
-
-var DeviceProxy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceProxy",
-}, smithy.ShapeTypeStructure, 2)
-var DeviceProxy_host *smithy.Schema
-
-var DeviceProxy_port *smithy.Schema
-
-var _DeviceProxyHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceProxyHost",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceProxyPort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceProxyPort",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Devices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Devices",
-}, smithy.ShapeTypeList, 1)
-var _Devices_member *smithy.Schema
-
-var DeviceSelectionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceSelectionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DeviceSelectionConfiguration_filters *smithy.Schema
-
-var DeviceSelectionConfiguration_maxDevices *smithy.Schema
-
-var DeviceSelectionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeviceSelectionResult",
-}, smithy.ShapeTypeStructure, 3)
-var DeviceSelectionResult_filters *smithy.Schema
-
-var DeviceSelectionResult_matchedDevicesCount *smithy.Schema
-
-var DeviceSelectionResult_maxDevices *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var EnvironmentVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "EnvironmentVariable",
-}, smithy.ShapeTypeStructure, 2)
-var EnvironmentVariable_name *smithy.Schema
-
-var EnvironmentVariable_value *smithy.Schema
-
-var _EnvironmentVariableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "EnvironmentVariableName",
-}, smithy.ShapeTypeString, 0)
-
-var _EnvironmentVariables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "EnvironmentVariables",
-}, smithy.ShapeTypeList, 1)
-var _EnvironmentVariables_member *smithy.Schema
-
-var _EnvironmentVariableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "EnvironmentVariableValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ExecutionConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ExecutionConfiguration_jobTimeoutMinutes *smithy.Schema
-
-var ExecutionConfiguration_accountsCleanup *smithy.Schema
-
-var ExecutionConfiguration_appPackagesCleanup *smithy.Schema
-
-var ExecutionConfiguration_videoCapture *smithy.Schema
-
-var ExecutionConfiguration_skipAppResign *smithy.Schema
-
-var ExecutionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ExecutionResult",
-}, smithy.ShapeTypeEnum, 7)
-var ExecutionResult_PENDING *smithy.Schema
-
-var ExecutionResult_PASSED *smithy.Schema
-
-var ExecutionResult_WARNED *smithy.Schema
-
-var ExecutionResult_FAILED *smithy.Schema
-
-var ExecutionResult_SKIPPED *smithy.Schema
-
-var ExecutionResult_ERRORED *smithy.Schema
-
-var ExecutionResult_STOPPED *smithy.Schema
-
-var ExecutionResultCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ExecutionResultCode",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionResultCode_PARSING_FAILED *smithy.Schema
-
-var ExecutionResultCode_VPC_ENDPOINT_SETUP_FAILED *smithy.Schema
-
-var ExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ExecutionStatus",
-}, smithy.ShapeTypeEnum, 9)
-var ExecutionStatus_PENDING *smithy.Schema
-
-var ExecutionStatus_PENDING_CONCURRNECY *smithy.Schema
-
-var ExecutionStatus_PENDING_DEVICE *smithy.Schema
-
-var ExecutionStatus_PROCESSING *smithy.Schema
-
-var ExecutionStatus_SCHEDULING *smithy.Schema
-
-var ExecutionStatus_PREPARING *smithy.Schema
-
-var ExecutionStatus_RUNNING *smithy.Schema
-
-var ExecutionStatus_COMPLETED *smithy.Schema
-
-var ExecutionStatus_STOPPING *smithy.Schema
-
-var _Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Filter",
-}, smithy.ShapeTypeString, 0)
-
-var IdempotencyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "IdempotencyException",
-}, smithy.ShapeTypeStructure, 1)
-var IdempotencyException_message *smithy.Schema
-
-var IncompatibilityMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "IncompatibilityMessage",
-}, smithy.ShapeTypeStructure, 2)
-var IncompatibilityMessage_message *smithy.Schema
-
-var IncompatibilityMessage_type *smithy.Schema
-
-var _IncompatibilityMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "IncompatibilityMessages",
-}, smithy.ShapeTypeList, 1)
-var _IncompatibilityMessages_member *smithy.Schema
-
-var InsightsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InsightsType",
-}, smithy.ShapeTypeEnum, 1)
-var InsightsType_TEST_REPORT *smithy.Schema
-
-var _InsightsTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InsightsTypes",
-}, smithy.ShapeTypeList, 1)
-var _InsightsTypes_member *smithy.Schema
-
-var _InstanceLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstanceLabels",
-}, smithy.ShapeTypeList, 1)
-var _InstanceLabels_member *smithy.Schema
-
-var InstanceProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstanceProfile",
-}, smithy.ShapeTypeStructure, 6)
-var InstanceProfile_arn *smithy.Schema
-
-var InstanceProfile_packageCleanup *smithy.Schema
-
-var InstanceProfile_excludeAppPackagesFromCleanup *smithy.Schema
-
-var InstanceProfile_rebootAfterUse *smithy.Schema
-
-var InstanceProfile_name *smithy.Schema
-
-var InstanceProfile_description *smithy.Schema
-
-var _InstanceProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstanceProfiles",
-}, smithy.ShapeTypeList, 1)
-var _InstanceProfiles_member *smithy.Schema
-
-var InstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstanceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var InstanceStatus_IN_USE *smithy.Schema
-
-var InstanceStatus_PREPARING *smithy.Schema
-
-var InstanceStatus_AVAILABLE *smithy.Schema
-
-var InstanceStatus_NOT_AVAILABLE *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InteractionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InteractionMode",
-}, smithy.ShapeTypeEnum, 3)
-var InteractionMode_INTERACTIVE *smithy.Schema
-
-var InteractionMode_NO_VIDEO *smithy.Schema
-
-var InteractionMode_VIDEO_ONLY *smithy.Schema
-
-var InternalServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InternalServiceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServiceException_message *smithy.Schema
-
-var InvalidOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InvalidOperationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidOperationException_message *smithy.Schema
-
-var _IosPaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "IosPaths",
-}, smithy.ShapeTypeList, 1)
-var _IosPaths_member *smithy.Schema
-
-var Job = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Job",
-}, smithy.ShapeTypeStructure, 16)
-var Job_arn *smithy.Schema
-
-var Job_name *smithy.Schema
-
-var Job_type *smithy.Schema
-
-var Job_created *smithy.Schema
-
-var Job_status *smithy.Schema
-
-var Job_result *smithy.Schema
-
-var Job_started *smithy.Schema
-
-var Job_stopped *smithy.Schema
-
-var Job_counters *smithy.Schema
-
-var Job_message *smithy.Schema
-
-var Job_device *smithy.Schema
-
-var Job_instanceArn *smithy.Schema
-
-var Job_deviceMinutes *smithy.Schema
-
-var Job_videoEndpoint *smithy.Schema
-
-var Job_videoCapture *smithy.Schema
-
-var Job_insights *smithy.Schema
-
-var JobInsights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "JobInsights",
-}, smithy.ShapeTypeStructure, 2)
-var JobInsights_status *smithy.Schema
-
-var JobInsights_testReport *smithy.Schema
-
-var JobReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "JobReport",
-}, smithy.ShapeTypeStructure, 3)
-var JobReport_message *smithy.Schema
-
-var JobReport_metrics *smithy.Schema
-
-var JobReport_jobDetailsUrl *smithy.Schema
-
-var JobReportMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "JobReportMetrics",
-}, smithy.ShapeTypeStructure, 10)
-var JobReportMetrics_jobsTotal *smithy.Schema
-
-var JobReportMetrics_jobsPassed *smithy.Schema
-
-var JobReportMetrics_jobsFailed *smithy.Schema
-
-var JobReportMetrics_jobsSkipped *smithy.Schema
-
-var JobReportMetrics_jobsErrored *smithy.Schema
-
-var JobReportMetrics_jobsStopped *smithy.Schema
-
-var JobReportMetrics_jobsPassedPercentage *smithy.Schema
-
-var JobReportMetrics_totalJobExecutionDurationSeconds *smithy.Schema
-
-var JobReportMetrics_averageJobExecutionDurationSeconds *smithy.Schema
-
-var JobReportMetrics_medianJobExecutionDurationSeconds *smithy.Schema
-
-var _Jobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Jobs",
-}, smithy.ShapeTypeList, 1)
-var _Jobs_member *smithy.Schema
-
-var _JobTimeoutMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "JobTimeoutMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_message *smithy.Schema
-
-var Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Location",
-}, smithy.ShapeTypeStructure, 2)
-var Location_latitude *smithy.Schema
-
-var Location_longitude *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _MaxPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "MaxPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxSlotMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "MaxSlotMap",
-}, smithy.ShapeTypeMap, 2)
-var _MaxSlotMap_key *smithy.Schema
-
-var _MaxSlotMap_value *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Metadata",
-}, smithy.ShapeTypeString, 0)
-
-var MonetaryAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "MonetaryAmount",
-}, smithy.ShapeTypeStructure, 2)
-var MonetaryAmount_amount *smithy.Schema
-
-var MonetaryAmount_currencyCode *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NetworkProfile",
-}, smithy.ShapeTypeStructure, 12)
-var NetworkProfile_arn *smithy.Schema
-
-var NetworkProfile_name *smithy.Schema
-
-var NetworkProfile_description *smithy.Schema
-
-var NetworkProfile_type *smithy.Schema
-
-var NetworkProfile_uplinkBandwidthBits *smithy.Schema
-
-var NetworkProfile_downlinkBandwidthBits *smithy.Schema
-
-var NetworkProfile_uplinkDelayMs *smithy.Schema
-
-var NetworkProfile_downlinkDelayMs *smithy.Schema
-
-var NetworkProfile_uplinkJitterMs *smithy.Schema
-
-var NetworkProfile_downlinkJitterMs *smithy.Schema
-
-var NetworkProfile_uplinkLossPercent *smithy.Schema
-
-var NetworkProfile_downlinkLossPercent *smithy.Schema
-
-var _NetworkProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NetworkProfiles",
-}, smithy.ShapeTypeList, 1)
-var _NetworkProfiles_member *smithy.Schema
-
-var NetworkProfileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NetworkProfileType",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkProfileType_CURATED *smithy.Schema
-
-var NetworkProfileType_PRIVATE *smithy.Schema
-
-var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NonEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var NotEligibleException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NotEligibleException",
-}, smithy.ShapeTypeStructure, 1)
-var NotEligibleException_message *smithy.Schema
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var NotFoundException_message *smithy.Schema
-
-var Offering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Offering",
-}, smithy.ShapeTypeStructure, 5)
-var Offering_id *smithy.Schema
-
-var Offering_description *smithy.Schema
-
-var Offering_type *smithy.Schema
-
-var Offering_platform *smithy.Schema
-
-var Offering_recurringCharges *smithy.Schema
-
-var _OfferingIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var OfferingPromotion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingPromotion",
-}, smithy.ShapeTypeStructure, 2)
-var OfferingPromotion_id *smithy.Schema
-
-var OfferingPromotion_description *smithy.Schema
-
-var _OfferingPromotionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingPromotionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _OfferingPromotions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingPromotions",
-}, smithy.ShapeTypeList, 1)
-var _OfferingPromotions_member *smithy.Schema
-
-var _Offerings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Offerings",
-}, smithy.ShapeTypeList, 1)
-var _Offerings_member *smithy.Schema
-
-var OfferingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingStatus",
-}, smithy.ShapeTypeStructure, 4)
-var OfferingStatus_type *smithy.Schema
-
-var OfferingStatus_offering *smithy.Schema
-
-var OfferingStatus_quantity *smithy.Schema
-
-var OfferingStatus_effectiveOn *smithy.Schema
-
-var _OfferingStatusMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingStatusMap",
-}, smithy.ShapeTypeMap, 2)
-var _OfferingStatusMap_key *smithy.Schema
-
-var _OfferingStatusMap_value *smithy.Schema
-
-var OfferingTransaction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingTransaction",
-}, smithy.ShapeTypeStructure, 5)
-var OfferingTransaction_offeringStatus *smithy.Schema
-
-var OfferingTransaction_transactionId *smithy.Schema
-
-var OfferingTransaction_offeringPromotionId *smithy.Schema
-
-var OfferingTransaction_createdOn *smithy.Schema
-
-var OfferingTransaction_cost *smithy.Schema
-
-var _OfferingTransactions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingTransactions",
-}, smithy.ShapeTypeList, 1)
-var _OfferingTransactions_member *smithy.Schema
-
-var OfferingTransactionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingTransactionType",
-}, smithy.ShapeTypeEnum, 3)
-var OfferingTransactionType_PURCHASE *smithy.Schema
-
-var OfferingTransactionType_RENEW *smithy.Schema
-
-var OfferingTransactionType_SYSTEM *smithy.Schema
-
-var OfferingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "OfferingType",
-}, smithy.ShapeTypeEnum, 1)
-var OfferingType_RECURRING *smithy.Schema
-
-var _PackageIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PackageIds",
-}, smithy.ShapeTypeList, 1)
-var _PackageIds_member *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PercentInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PercentInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var Problem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Problem",
-}, smithy.ShapeTypeStructure, 7)
-var Problem_run *smithy.Schema
-
-var Problem_job *smithy.Schema
-
-var Problem_suite *smithy.Schema
-
-var Problem_test *smithy.Schema
-
-var Problem_device *smithy.Schema
-
-var Problem_result *smithy.Schema
-
-var Problem_message *smithy.Schema
-
-var ProblemDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ProblemDetail",
-}, smithy.ShapeTypeStructure, 2)
-var ProblemDetail_arn *smithy.Schema
-
-var ProblemDetail_name *smithy.Schema
-
-var _Problems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Problems",
-}, smithy.ShapeTypeList, 1)
-var _Problems_member *smithy.Schema
-
-var Project = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Project",
-}, smithy.ShapeTypeStructure, 7)
-var Project_arn *smithy.Schema
-
-var Project_name *smithy.Schema
-
-var Project_defaultJobTimeoutMinutes *smithy.Schema
-
-var Project_created *smithy.Schema
-
-var Project_vpcConfig *smithy.Schema
-
-var Project_environmentVariables *smithy.Schema
-
-var Project_executionRoleArn *smithy.Schema
-
-var _Projects = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Projects",
-}, smithy.ShapeTypeList, 1)
-var _Projects_member *smithy.Schema
-
-var _PurchasedDevicesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PurchasedDevicesMap",
-}, smithy.ShapeTypeMap, 2)
-var _PurchasedDevicesMap_key *smithy.Schema
-
-var _PurchasedDevicesMap_value *smithy.Schema
-
-var Radios = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Radios",
-}, smithy.ShapeTypeStructure, 4)
-var Radios_wifi *smithy.Schema
-
-var Radios_bluetooth *smithy.Schema
-
-var Radios_nfc *smithy.Schema
-
-var Radios_gps *smithy.Schema
-
-var RecurringCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RecurringCharge",
-}, smithy.ShapeTypeStructure, 2)
-var RecurringCharge_cost *smithy.Schema
-
-var RecurringCharge_frequency *smithy.Schema
-
-var RecurringChargeFrequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RecurringChargeFrequency",
-}, smithy.ShapeTypeEnum, 1)
-var RecurringChargeFrequency_MONTHLY *smithy.Schema
-
-var _RecurringCharges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RecurringCharges",
-}, smithy.ShapeTypeList, 1)
-var _RecurringCharges_member *smithy.Schema
-
-var RemoteAccessEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessEndpoints",
-}, smithy.ShapeTypeStructure, 2)
-var RemoteAccessEndpoints_remoteDriverEndpoint *smithy.Schema
-
-var RemoteAccessEndpoints_interactiveEndpoint *smithy.Schema
-
-var _RemoteAccessParameterKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessParameterKey",
-}, smithy.ShapeTypeString, 0)
-
-var _RemoteAccessParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessParameters",
-}, smithy.ShapeTypeMap, 2)
-var _RemoteAccessParameters_key *smithy.Schema
-
-var _RemoteAccessParameters_value *smithy.Schema
-
-var _RemoteAccessParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var RemoteAccessSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessSession",
-}, smithy.ShapeTypeStructure, 20)
-var RemoteAccessSession_arn *smithy.Schema
-
-var RemoteAccessSession_name *smithy.Schema
-
-var RemoteAccessSession_created *smithy.Schema
-
-var RemoteAccessSession_status *smithy.Schema
-
-var RemoteAccessSession_result *smithy.Schema
-
-var RemoteAccessSession_message *smithy.Schema
-
-var RemoteAccessSession_started *smithy.Schema
-
-var RemoteAccessSession_stopped *smithy.Schema
-
-var RemoteAccessSession_device *smithy.Schema
-
-var RemoteAccessSession_instanceArn *smithy.Schema
-
-var RemoteAccessSession_billingMethod *smithy.Schema
-
-var RemoteAccessSession_deviceMinutes *smithy.Schema
-
-var RemoteAccessSession_endpoint *smithy.Schema
-
-var RemoteAccessSession_deviceUdid *smithy.Schema
-
-var RemoteAccessSession_interactionMode *smithy.Schema
-
-var RemoteAccessSession_skipAppResign *smithy.Schema
-
-var RemoteAccessSession_vpcConfig *smithy.Schema
-
-var RemoteAccessSession_deviceProxy *smithy.Schema
-
-var RemoteAccessSession_appUpload *smithy.Schema
-
-var RemoteAccessSession_endpoints *smithy.Schema
-
-var _RemoteAccessSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RemoteAccessSessions",
-}, smithy.ShapeTypeList, 1)
-var _RemoteAccessSessions_member *smithy.Schema
-
-var _ReportMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ReportMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ReportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ReportStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ReportStatus_PENDING *smithy.Schema
-
-var ReportStatus_RUNNING *smithy.Schema
-
-var ReportStatus_COMPLETED *smithy.Schema
-
-var ReportStatus_SKIPPED *smithy.Schema
-
-var ReportStatus_ERRORED *smithy.Schema
-
-var Resolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Resolution",
-}, smithy.ShapeTypeStructure, 2)
-var Resolution_width *smithy.Schema
-
-var Resolution_height *smithy.Schema
-
-var _ResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ResourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var Rule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Rule",
-}, smithy.ShapeTypeStructure, 3)
-var Rule_attribute *smithy.Schema
-
-var Rule_operator *smithy.Schema
-
-var Rule_value *smithy.Schema
-
-var RuleOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RuleOperator",
-}, smithy.ShapeTypeEnum, 8)
-var RuleOperator_EQUALS *smithy.Schema
-
-var RuleOperator_LESS_THAN *smithy.Schema
-
-var RuleOperator_LESS_THAN_OR_EQUALS *smithy.Schema
-
-var RuleOperator_GREATER_THAN *smithy.Schema
-
-var RuleOperator_GREATER_THAN_OR_EQUALS *smithy.Schema
-
-var RuleOperator_IN *smithy.Schema
-
-var RuleOperator_NOT_IN *smithy.Schema
-
-var RuleOperator_CONTAINS *smithy.Schema
-
-var _Rules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Rules",
-}, smithy.ShapeTypeList, 1)
-var _Rules_member *smithy.Schema
-
-var Run = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Run",
-}, smithy.ShapeTypeStructure, 37)
-var Run_arn *smithy.Schema
-
-var Run_name *smithy.Schema
-
-var Run_type *smithy.Schema
-
-var Run_platform *smithy.Schema
-
-var Run_created *smithy.Schema
-
-var Run_status *smithy.Schema
-
-var Run_result *smithy.Schema
-
-var Run_started *smithy.Schema
-
-var Run_stopped *smithy.Schema
-
-var Run_counters *smithy.Schema
-
-var Run_message *smithy.Schema
-
-var Run_totalJobs *smithy.Schema
-
-var Run_completedJobs *smithy.Schema
-
-var Run_billingMethod *smithy.Schema
-
-var Run_deviceMinutes *smithy.Schema
-
-var Run_networkProfile *smithy.Schema
-
-var Run_deviceProxy *smithy.Schema
-
-var Run_parsingResultUrl *smithy.Schema
-
-var Run_resultCode *smithy.Schema
-
-var Run_seed *smithy.Schema
-
-var Run_appUpload *smithy.Schema
-
-var Run_eventCount *smithy.Schema
-
-var Run_jobTimeoutMinutes *smithy.Schema
-
-var Run_devicePoolArn *smithy.Schema
-
-var Run_locale *smithy.Schema
-
-var Run_radios *smithy.Schema
-
-var Run_location *smithy.Schema
-
-var Run_customerArtifactPaths *smithy.Schema
-
-var Run_webUrl *smithy.Schema
-
-var Run_skipAppResign *smithy.Schema
-
-var Run_testSpecArn *smithy.Schema
-
-var Run_deviceSelectionResult *smithy.Schema
-
-var Run_vpcConfig *smithy.Schema
-
-var Run_executionRoleArn *smithy.Schema
-
-var Run_environmentVariables *smithy.Schema
-
-var Run_insightsTypes *smithy.Schema
-
-var Run_insights *smithy.Schema
-
-var RunInsights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RunInsights",
-}, smithy.ShapeTypeStructure, 2)
-var RunInsights_status *smithy.Schema
-
-var RunInsights_jobReport *smithy.Schema
-
-var _Runs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Runs",
-}, smithy.ShapeTypeList, 1)
-var _Runs_member *smithy.Schema
-
-var Sample = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Sample",
-}, smithy.ShapeTypeStructure, 3)
-var Sample_arn *smithy.Schema
-
-var Sample_type *smithy.Schema
-
-var Sample_url *smithy.Schema
-
-var _Samples = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Samples",
-}, smithy.ShapeTypeList, 1)
-var _Samples_member *smithy.Schema
-
-var SampleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SampleType",
-}, smithy.ShapeTypeEnum, 17)
-var SampleType_CPU *smithy.Schema
-
-var SampleType_MEMORY *smithy.Schema
-
-var SampleType_THREADS *smithy.Schema
-
-var SampleType_RX_RATE *smithy.Schema
-
-var SampleType_TX_RATE *smithy.Schema
-
-var SampleType_RX *smithy.Schema
-
-var SampleType_TX *smithy.Schema
-
-var SampleType_NATIVE_FRAMES *smithy.Schema
-
-var SampleType_NATIVE_FPS *smithy.Schema
-
-var SampleType_NATIVE_MIN_DRAWTIME *smithy.Schema
-
-var SampleType_NATIVE_AVG_DRAWTIME *smithy.Schema
-
-var SampleType_NATIVE_MAX_DRAWTIME *smithy.Schema
-
-var SampleType_OPENGL_FRAMES *smithy.Schema
-
-var SampleType_OPENGL_FPS *smithy.Schema
-
-var SampleType_OPENGL_MIN_DRAWTIME *smithy.Schema
-
-var SampleType_OPENGL_AVG_DRAWTIME *smithy.Schema
-
-var SampleType_OPENGL_MAX_DRAWTIME *smithy.Schema
-
-var ScheduleRunConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ScheduleRunConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var ScheduleRunConfiguration_extraDataPackageArn *smithy.Schema
-
-var ScheduleRunConfiguration_networkProfileArn *smithy.Schema
-
-var ScheduleRunConfiguration_locale *smithy.Schema
-
-var ScheduleRunConfiguration_location *smithy.Schema
-
-var ScheduleRunConfiguration_vpceConfigurationArns *smithy.Schema
-
-var ScheduleRunConfiguration_deviceProxy *smithy.Schema
-
-var ScheduleRunConfiguration_customerArtifactPaths *smithy.Schema
-
-var ScheduleRunConfiguration_radios *smithy.Schema
-
-var ScheduleRunConfiguration_auxiliaryApps *smithy.Schema
-
-var ScheduleRunConfiguration_billingMethod *smithy.Schema
-
-var ScheduleRunConfiguration_environmentVariables *smithy.Schema
-
-var ScheduleRunConfiguration_executionRoleArn *smithy.Schema
-
-var ScheduleRunConfiguration_insightsTypes *smithy.Schema
-
-var ScheduleRunTest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ScheduleRunTest",
-}, smithy.ShapeTypeStructure, 5)
-var ScheduleRunTest_type *smithy.Schema
-
-var ScheduleRunTest_testPackageArn *smithy.Schema
-
-var ScheduleRunTest_testSpecArn *smithy.Schema
-
-var ScheduleRunTest_filter *smithy.Schema
-
-var ScheduleRunTest_parameters *smithy.Schema
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SensitiveURL",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceAccountException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ServiceAccountException",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceAccountException_message *smithy.Schema
-
-var _ServiceDnsName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ServiceDnsName",
-}, smithy.ShapeTypeString, 0)
-
-var _SkipAppResign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SkipAppResign",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var Suite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Suite",
-}, smithy.ShapeTypeStructure, 11)
-var Suite_arn *smithy.Schema
-
-var Suite_name *smithy.Schema
-
-var Suite_type *smithy.Schema
-
-var Suite_created *smithy.Schema
-
-var Suite_status *smithy.Schema
-
-var Suite_result *smithy.Schema
-
-var Suite_started *smithy.Schema
-
-var Suite_stopped *smithy.Schema
-
-var Suite_counters *smithy.Schema
-
-var Suite_message *smithy.Schema
-
-var Suite_deviceMinutes *smithy.Schema
-
-var _Suites = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Suites",
-}, smithy.ShapeTypeList, 1)
-var _Suites_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagOperationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TagOperationException_message *smithy.Schema
-
-var TagOperationException_resourceName *smithy.Schema
-
-var TagPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagPolicyException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TagPolicyException_message *smithy.Schema
-
-var TagPolicyException_resourceName *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var Test = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Test",
-}, smithy.ShapeTypeStructure, 11)
-var Test_arn *smithy.Schema
-
-var Test_name *smithy.Schema
-
-var Test_type *smithy.Schema
-
-var Test_created *smithy.Schema
-
-var Test_status *smithy.Schema
-
-var Test_result *smithy.Schema
-
-var Test_started *smithy.Schema
-
-var Test_stopped *smithy.Schema
-
-var Test_counters *smithy.Schema
-
-var Test_message *smithy.Schema
-
-var Test_deviceMinutes *smithy.Schema
-
-var TestGridProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridProject",
-}, smithy.ShapeTypeStructure, 5)
-var TestGridProject_arn *smithy.Schema
-
-var TestGridProject_name *smithy.Schema
-
-var TestGridProject_description *smithy.Schema
-
-var TestGridProject_vpcConfig *smithy.Schema
-
-var TestGridProject_created *smithy.Schema
-
-var _TestGridProjects = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridProjects",
-}, smithy.ShapeTypeList, 1)
-var _TestGridProjects_member *smithy.Schema
-
-var TestGridSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSession",
-}, smithy.ShapeTypeStructure, 6)
-var TestGridSession_arn *smithy.Schema
-
-var TestGridSession_status *smithy.Schema
-
-var TestGridSession_created *smithy.Schema
-
-var TestGridSession_ended *smithy.Schema
-
-var TestGridSession_billingMinutes *smithy.Schema
-
-var TestGridSession_seleniumProperties *smithy.Schema
-
-var TestGridSessionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionAction",
-}, smithy.ShapeTypeStructure, 5)
-var TestGridSessionAction_action *smithy.Schema
-
-var TestGridSessionAction_started *smithy.Schema
-
-var TestGridSessionAction_duration *smithy.Schema
-
-var TestGridSessionAction_statusCode *smithy.Schema
-
-var TestGridSessionAction_requestMethod *smithy.Schema
-
-var _TestGridSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionActions",
-}, smithy.ShapeTypeList, 1)
-var _TestGridSessionActions_member *smithy.Schema
-
-var TestGridSessionArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionArtifact",
-}, smithy.ShapeTypeStructure, 3)
-var TestGridSessionArtifact_filename *smithy.Schema
-
-var TestGridSessionArtifact_type *smithy.Schema
-
-var TestGridSessionArtifact_url *smithy.Schema
-
-var TestGridSessionArtifactCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionArtifactCategory",
-}, smithy.ShapeTypeEnum, 2)
-var TestGridSessionArtifactCategory_VIDEO *smithy.Schema
-
-var TestGridSessionArtifactCategory_LOG *smithy.Schema
-
-var _TestGridSessionArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionArtifacts",
-}, smithy.ShapeTypeList, 1)
-var _TestGridSessionArtifacts_member *smithy.Schema
-
-var TestGridSessionArtifactType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionArtifactType",
-}, smithy.ShapeTypeEnum, 3)
-var TestGridSessionArtifactType_UNKNOWN *smithy.Schema
-
-var TestGridSessionArtifactType_VIDEO *smithy.Schema
-
-var TestGridSessionArtifactType_SELENIUM_LOG *smithy.Schema
-
-var _TestGridSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessions",
-}, smithy.ShapeTypeList, 1)
-var _TestGridSessions_member *smithy.Schema
-
-var TestGridSessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridSessionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var TestGridSessionStatus_ACTIVE *smithy.Schema
-
-var TestGridSessionStatus_CLOSED *smithy.Schema
-
-var TestGridSessionStatus_ERRORED *smithy.Schema
-
-var _TestGridUrlExpiresInSecondsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridUrlExpiresInSecondsInput",
-}, smithy.ShapeTypeInteger, 0)
-
-var TestGridVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestGridVpcConfig",
-}, smithy.ShapeTypeStructure, 3)
-var TestGridVpcConfig_securityGroupIds *smithy.Schema
-
-var TestGridVpcConfig_subnetIds *smithy.Schema
-
-var TestGridVpcConfig_vpcId *smithy.Schema
-
-var _TestParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestParameters",
-}, smithy.ShapeTypeMap, 2)
-var _TestParameters_key *smithy.Schema
-
-var _TestParameters_value *smithy.Schema
-
-var TestReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestReport",
-}, smithy.ShapeTypeStructure, 3)
-var TestReport_message *smithy.Schema
-
-var TestReport_metrics *smithy.Schema
-
-var TestReport_testDetailsUrl *smithy.Schema
-
-var TestReportMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestReportMetrics",
-}, smithy.ShapeTypeStructure, 9)
-var TestReportMetrics_testsTotal *smithy.Schema
-
-var TestReportMetrics_testsPassed *smithy.Schema
-
-var TestReportMetrics_testsFailed *smithy.Schema
-
-var TestReportMetrics_testsSkipped *smithy.Schema
-
-var TestReportMetrics_testsErrored *smithy.Schema
-
-var TestReportMetrics_testsOther *smithy.Schema
-
-var TestReportMetrics_testsPassedPercentage *smithy.Schema
-
-var TestReportMetrics_totalTestExecutionDurationSeconds *smithy.Schema
-
-var TestReportMetrics_medianTestExecutionDurationSeconds *smithy.Schema
-
-var _Tests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Tests",
-}, smithy.ShapeTypeList, 1)
-var _Tests_member *smithy.Schema
-
-var TestType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TestType",
-}, smithy.ShapeTypeEnum, 14)
-var TestType_BUILTIN_FUZZ *smithy.Schema
-
-var TestType_APPIUM_JAVA_JUNIT *smithy.Schema
-
-var TestType_APPIUM_JAVA_TESTNG *smithy.Schema
-
-var TestType_APPIUM_PYTHON *smithy.Schema
-
-var TestType_APPIUM_NODE *smithy.Schema
-
-var TestType_APPIUM_RUBY *smithy.Schema
-
-var TestType_APPIUM_WEB_JAVA_JUNIT *smithy.Schema
-
-var TestType_APPIUM_WEB_JAVA_TESTNG *smithy.Schema
-
-var TestType_APPIUM_WEB_PYTHON *smithy.Schema
-
-var TestType_APPIUM_WEB_NODE *smithy.Schema
-
-var TestType_APPIUM_WEB_RUBY *smithy.Schema
-
-var TestType_INSTRUMENTATION *smithy.Schema
-
-var TestType_XCTEST *smithy.Schema
-
-var TestType_XCTEST_UI *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_message *smithy.Schema
-
-var TooManyTagsException_resourceName *smithy.Schema
-
-var _TransactionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TransactionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var TrialMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TrialMinutes",
-}, smithy.ShapeTypeStructure, 2)
-var TrialMinutes_total *smithy.Schema
-
-var TrialMinutes_remaining *smithy.Schema
-
-var UniqueProblem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UniqueProblem",
-}, smithy.ShapeTypeStructure, 2)
-var UniqueProblem_message *smithy.Schema
-
-var UniqueProblem_problems *smithy.Schema
-
-var _UniqueProblems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UniqueProblems",
-}, smithy.ShapeTypeList, 1)
-var _UniqueProblems_member *smithy.Schema
-
-var _UniqueProblemsByExecutionResultMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UniqueProblemsByExecutionResultMap",
-}, smithy.ShapeTypeMap, 2)
-var _UniqueProblemsByExecutionResultMap_key *smithy.Schema
-
-var _UniqueProblemsByExecutionResultMap_value *smithy.Schema
-
-var Upload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Upload",
-}, smithy.ShapeTypeStructure, 10)
-var Upload_arn *smithy.Schema
-
-var Upload_name *smithy.Schema
-
-var Upload_created *smithy.Schema
-
-var Upload_type *smithy.Schema
-
-var Upload_status *smithy.Schema
-
-var Upload_url *smithy.Schema
-
-var Upload_metadata *smithy.Schema
-
-var Upload_contentType *smithy.Schema
-
-var Upload_message *smithy.Schema
-
-var Upload_category *smithy.Schema
-
-var UploadCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UploadCategory",
-}, smithy.ShapeTypeEnum, 2)
-var UploadCategory_CURATED *smithy.Schema
-
-var UploadCategory_PRIVATE *smithy.Schema
-
-var _Uploads = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "Uploads",
-}, smithy.ShapeTypeList, 1)
-var _Uploads_member *smithy.Schema
-
-var UploadStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UploadStatus",
-}, smithy.ShapeTypeEnum, 4)
-var UploadStatus_INITIALIZED *smithy.Schema
-
-var UploadStatus_PROCESSING *smithy.Schema
-
-var UploadStatus_SUCCEEDED *smithy.Schema
-
-var UploadStatus_FAILED *smithy.Schema
-
-var UploadType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UploadType",
-}, smithy.ShapeTypeEnum, 32)
-var UploadType_ANDROID_APP *smithy.Schema
-
-var UploadType_IOS_APP *smithy.Schema
-
-var UploadType_WEB_APP *smithy.Schema
-
-var UploadType_EXTERNAL_DATA *smithy.Schema
-
-var UploadType_APPIUM_JAVA_JUNIT_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_JAVA_TESTNG_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_PYTHON_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_NODE_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_RUBY_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_WEB_PYTHON_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_WEB_NODE_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_WEB_RUBY_TEST_PACKAGE *smithy.Schema
-
-var UploadType_CALABASH_TEST_PACKAGE *smithy.Schema
-
-var UploadType_INSTRUMENTATION_TEST_PACKAGE *smithy.Schema
-
-var UploadType_UIAUTOMATION_TEST_PACKAGE *smithy.Schema
-
-var UploadType_UIAUTOMATOR_TEST_PACKAGE *smithy.Schema
-
-var UploadType_XCTEST_TEST_PACKAGE *smithy.Schema
-
-var UploadType_XCTEST_UI_TEST_PACKAGE *smithy.Schema
-
-var UploadType_APPIUM_JAVA_JUNIT_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_JAVA_TESTNG_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_PYTHON_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_NODE_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_RUBY_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_WEB_PYTHON_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_WEB_NODE_TEST_SPEC *smithy.Schema
-
-var UploadType_APPIUM_WEB_RUBY_TEST_SPEC *smithy.Schema
-
-var UploadType_INSTRUMENTATION_TEST_SPEC *smithy.Schema
-
-var UploadType_XCTEST_UI_TEST_SPEC *smithy.Schema
-
-var _URL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "URL",
-}, smithy.ShapeTypeString, 0)
-
-var _VideoCapture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VideoCapture",
-}, smithy.ShapeTypeBoolean, 0)
-
-var VpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VpcConfig",
-}, smithy.ShapeTypeStructure, 3)
-var VpcConfig_securityGroupIds *smithy.Schema
-
-var VpcConfig_subnetIds *smithy.Schema
-
-var VpcConfig_vpcId *smithy.Schema
-
-var VPCEConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VPCEConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var VPCEConfiguration_arn *smithy.Schema
-
-var VPCEConfiguration_vpceConfigurationName *smithy.Schema
-
-var VPCEConfiguration_vpceServiceName *smithy.Schema
-
-var VPCEConfiguration_serviceDnsName *smithy.Schema
-
-var VPCEConfiguration_vpceConfigurationDescription *smithy.Schema
-
-var _VPCEConfigurationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VPCEConfigurationDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _VPCEConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VPCEConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var _VPCEConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VPCEConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _VPCEConfigurations_member *smithy.Schema
-
-var _VPCEServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VPCEServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcSecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VpcSecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _VpcSecurityGroupIds_member *smithy.Schema
-
-var _VpcSubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "VpcSubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _VpcSubnetIds_member *smithy.Schema
-
-var CreateDevicePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateDevicePoolRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateDevicePoolRequest_projectArn *smithy.Schema
-
-var CreateDevicePoolRequest_name *smithy.Schema
-
-var CreateDevicePoolRequest_description *smithy.Schema
-
-var CreateDevicePoolRequest_rules *smithy.Schema
-
-var CreateDevicePoolRequest_maxDevices *smithy.Schema
-
-var CreateDevicePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateDevicePoolResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDevicePoolResult_devicePool *smithy.Schema
-
-var CreateInstanceProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateInstanceProfileRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateInstanceProfileRequest_name *smithy.Schema
-
-var CreateInstanceProfileRequest_description *smithy.Schema
-
-var CreateInstanceProfileRequest_packageCleanup *smithy.Schema
-
-var CreateInstanceProfileRequest_excludeAppPackagesFromCleanup *smithy.Schema
-
-var CreateInstanceProfileRequest_rebootAfterUse *smithy.Schema
-
-var CreateInstanceProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateInstanceProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateInstanceProfileResult_instanceProfile *smithy.Schema
-
-var CreateNetworkProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateNetworkProfileRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateNetworkProfileRequest_projectArn *smithy.Schema
-
-var CreateNetworkProfileRequest_name *smithy.Schema
-
-var CreateNetworkProfileRequest_description *smithy.Schema
-
-var CreateNetworkProfileRequest_type *smithy.Schema
-
-var CreateNetworkProfileRequest_uplinkBandwidthBits *smithy.Schema
-
-var CreateNetworkProfileRequest_downlinkBandwidthBits *smithy.Schema
-
-var CreateNetworkProfileRequest_uplinkDelayMs *smithy.Schema
-
-var CreateNetworkProfileRequest_downlinkDelayMs *smithy.Schema
-
-var CreateNetworkProfileRequest_uplinkJitterMs *smithy.Schema
-
-var CreateNetworkProfileRequest_downlinkJitterMs *smithy.Schema
-
-var CreateNetworkProfileRequest_uplinkLossPercent *smithy.Schema
-
-var CreateNetworkProfileRequest_downlinkLossPercent *smithy.Schema
-
-var CreateNetworkProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateNetworkProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateNetworkProfileResult_networkProfile *smithy.Schema
-
-var CreateProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateProjectRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateProjectRequest_name *smithy.Schema
-
-var CreateProjectRequest_defaultJobTimeoutMinutes *smithy.Schema
-
-var CreateProjectRequest_vpcConfig *smithy.Schema
-
-var CreateProjectRequest_environmentVariables *smithy.Schema
-
-var CreateProjectRequest_executionRoleArn *smithy.Schema
-
-var CreateProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateProjectResult_project *smithy.Schema
-
-var CreateRemoteAccessSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateRemoteAccessSessionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateRemoteAccessSessionRequest_projectArn *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_deviceArn *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_appArn *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_instanceArn *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_name *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_configuration *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_interactionMode *smithy.Schema
-
-var CreateRemoteAccessSessionRequest_skipAppResign *smithy.Schema
-
-var CreateRemoteAccessSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateRemoteAccessSessionResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRemoteAccessSessionResult_remoteAccessSession *smithy.Schema
-
-var CreateTestGridProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridProjectRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTestGridProjectRequest_name *smithy.Schema
-
-var CreateTestGridProjectRequest_description *smithy.Schema
-
-var CreateTestGridProjectRequest_vpcConfig *smithy.Schema
-
-var CreateTestGridProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTestGridProjectResult_testGridProject *smithy.Schema
-
-var CreateTestGridUrlRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridUrlRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTestGridUrlRequest_projectArn *smithy.Schema
-
-var CreateTestGridUrlRequest_expiresInSeconds *smithy.Schema
-
-var CreateTestGridUrlResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateTestGridUrlResult",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTestGridUrlResult_url *smithy.Schema
-
-var CreateTestGridUrlResult_expires *smithy.Schema
-
-var CreateUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateUploadRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateUploadRequest_projectArn *smithy.Schema
-
-var CreateUploadRequest_name *smithy.Schema
-
-var CreateUploadRequest_type *smithy.Schema
-
-var CreateUploadRequest_contentType *smithy.Schema
-
-var CreateUploadResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateUploadResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUploadResult_upload *smithy.Schema
-
-var CreateVPCEConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateVPCEConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateVPCEConfigurationRequest_vpceConfigurationName *smithy.Schema
-
-var CreateVPCEConfigurationRequest_vpceServiceName *smithy.Schema
-
-var CreateVPCEConfigurationRequest_serviceDnsName *smithy.Schema
-
-var CreateVPCEConfigurationRequest_vpceConfigurationDescription *smithy.Schema
-
-var CreateVPCEConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "CreateVPCEConfigurationResult",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVPCEConfigurationResult_vpceConfiguration *smithy.Schema
-
-var DeleteDevicePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteDevicePoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDevicePoolRequest_arn *smithy.Schema
-
-var DeleteDevicePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteDevicePoolResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteInstanceProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteInstanceProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInstanceProfileRequest_arn *smithy.Schema
-
-var DeleteInstanceProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteInstanceProfileResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteNetworkProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteNetworkProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteNetworkProfileRequest_arn *smithy.Schema
-
-var DeleteNetworkProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteNetworkProfileResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteProjectRequest_arn *smithy.Schema
-
-var DeleteProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteProjectResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRemoteAccessSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRemoteAccessSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRemoteAccessSessionRequest_arn *smithy.Schema
-
-var DeleteRemoteAccessSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRemoteAccessSessionResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRunRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRunRequest_arn *smithy.Schema
-
-var DeleteRunResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteRunResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteTestGridProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteTestGridProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTestGridProjectRequest_projectArn *smithy.Schema
-
-var DeleteTestGridProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteTestGridProjectResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteUploadRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUploadRequest_arn *smithy.Schema
-
-var DeleteUploadResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteUploadResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVPCEConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteVPCEConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVPCEConfigurationRequest_arn *smithy.Schema
-
-var DeleteVPCEConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "DeleteVPCEConfigurationResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccountSettingsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetAccountSettingsResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccountSettingsResult_accountSettings *smithy.Schema
-
-var GetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDeviceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceRequest_arn *smithy.Schema
-
-var GetDeviceInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDeviceInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceInstanceRequest_arn *smithy.Schema
-
-var GetDeviceInstanceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDeviceInstanceResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceInstanceResult_deviceInstance *smithy.Schema
-
-var GetDeviceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDeviceResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceResult_device *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePoolCompatibilityRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetDevicePoolCompatibilityRequest_devicePoolArn *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest_appArn *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest_testType *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest_test *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest_configuration *smithy.Schema
-
-var GetDevicePoolCompatibilityRequest_projectArn *smithy.Schema
-
-var GetDevicePoolCompatibilityResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePoolCompatibilityResult",
-}, smithy.ShapeTypeStructure, 2)
-var GetDevicePoolCompatibilityResult_compatibleDevices *smithy.Schema
-
-var GetDevicePoolCompatibilityResult_incompatibleDevices *smithy.Schema
-
-var GetDevicePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDevicePoolRequest_arn *smithy.Schema
-
-var GetDevicePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetDevicePoolResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetDevicePoolResult_devicePool *smithy.Schema
-
-var GetInstanceProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetInstanceProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetInstanceProfileRequest_arn *smithy.Schema
-
-var GetInstanceProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetInstanceProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetInstanceProfileResult_instanceProfile *smithy.Schema
-
-var GetJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobRequest_arn *smithy.Schema
-
-var GetJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetJobResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobResult_job *smithy.Schema
-
-var GetNetworkProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetNetworkProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetNetworkProfileRequest_arn *smithy.Schema
-
-var GetNetworkProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetNetworkProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetNetworkProfileResult_networkProfile *smithy.Schema
-
-var GetOfferingStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetOfferingStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetOfferingStatusRequest_nextToken *smithy.Schema
-
-var GetOfferingStatusResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetOfferingStatusResult",
-}, smithy.ShapeTypeStructure, 3)
-var GetOfferingStatusResult_current *smithy.Schema
-
-var GetOfferingStatusResult_nextPeriod *smithy.Schema
-
-var GetOfferingStatusResult_nextToken *smithy.Schema
-
-var GetProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetProjectRequest_arn *smithy.Schema
-
-var GetProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetProjectResult_project *smithy.Schema
-
-var GetRemoteAccessSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRemoteAccessSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRemoteAccessSessionRequest_arn *smithy.Schema
-
-var GetRemoteAccessSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRemoteAccessSessionResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetRemoteAccessSessionResult_remoteAccessSession *smithy.Schema
-
-var GetRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRunRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRunRequest_arn *smithy.Schema
-
-var GetRunResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetRunResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetRunResult_run *smithy.Schema
-
-var GetSuiteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetSuiteRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSuiteRequest_arn *smithy.Schema
-
-var GetSuiteResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetSuiteResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetSuiteResult_suite *smithy.Schema
-
-var GetTestGridProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTestGridProjectRequest_projectArn *smithy.Schema
-
-var GetTestGridProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetTestGridProjectResult_testGridProject *smithy.Schema
-
-var GetTestGridSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridSessionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetTestGridSessionRequest_projectArn *smithy.Schema
-
-var GetTestGridSessionRequest_sessionId *smithy.Schema
-
-var GetTestGridSessionRequest_sessionArn *smithy.Schema
-
-var GetTestGridSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestGridSessionResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetTestGridSessionResult_testGridSession *smithy.Schema
-
-var GetTestRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTestRequest_arn *smithy.Schema
-
-var GetTestResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetTestResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetTestResult_test *smithy.Schema
-
-var GetUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetUploadRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetUploadRequest_arn *smithy.Schema
-
-var GetUploadResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetUploadResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetUploadResult_upload *smithy.Schema
-
-var GetVPCEConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetVPCEConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetVPCEConfigurationRequest_arn *smithy.Schema
-
-var GetVPCEConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "GetVPCEConfigurationResult",
-}, smithy.ShapeTypeStructure, 1)
-var GetVPCEConfigurationResult_vpceConfiguration *smithy.Schema
-
-var InstallToRemoteAccessSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstallToRemoteAccessSessionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var InstallToRemoteAccessSessionRequest_remoteAccessSessionArn *smithy.Schema
-
-var InstallToRemoteAccessSessionRequest_appArn *smithy.Schema
-
-var InstallToRemoteAccessSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "InstallToRemoteAccessSessionResult",
-}, smithy.ShapeTypeStructure, 1)
-var InstallToRemoteAccessSessionResult_appUpload *smithy.Schema
-
-var ListArtifactsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListArtifactsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListArtifactsRequest_arn *smithy.Schema
-
-var ListArtifactsRequest_type *smithy.Schema
-
-var ListArtifactsRequest_nextToken *smithy.Schema
-
-var ListArtifactsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListArtifactsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListArtifactsResult_artifacts *smithy.Schema
-
-var ListArtifactsResult_nextToken *smithy.Schema
-
-var ListDeviceInstancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDeviceInstancesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeviceInstancesRequest_maxResults *smithy.Schema
-
-var ListDeviceInstancesRequest_nextToken *smithy.Schema
-
-var ListDeviceInstancesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDeviceInstancesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeviceInstancesResult_deviceInstances *smithy.Schema
-
-var ListDeviceInstancesResult_nextToken *smithy.Schema
-
-var ListDevicePoolsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevicePoolsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDevicePoolsRequest_arn *smithy.Schema
-
-var ListDevicePoolsRequest_type *smithy.Schema
-
-var ListDevicePoolsRequest_nextToken *smithy.Schema
-
-var ListDevicePoolsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevicePoolsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListDevicePoolsResult_devicePools *smithy.Schema
-
-var ListDevicePoolsResult_nextToken *smithy.Schema
-
-var ListDevicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevicesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDevicesRequest_arn *smithy.Schema
-
-var ListDevicesRequest_nextToken *smithy.Schema
-
-var ListDevicesRequest_filters *smithy.Schema
-
-var ListDevicesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListDevicesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListDevicesResult_devices *smithy.Schema
-
-var ListDevicesResult_nextToken *smithy.Schema
-
-var ListInstanceProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListInstanceProfilesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceProfilesRequest_maxResults *smithy.Schema
-
-var ListInstanceProfilesRequest_nextToken *smithy.Schema
-
-var ListInstanceProfilesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListInstanceProfilesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceProfilesResult_instanceProfiles *smithy.Schema
-
-var ListInstanceProfilesResult_nextToken *smithy.Schema
-
-var ListJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListJobsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobsRequest_arn *smithy.Schema
-
-var ListJobsRequest_nextToken *smithy.Schema
-
-var ListJobsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListJobsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobsResult_jobs *smithy.Schema
-
-var ListJobsResult_nextToken *smithy.Schema
-
-var ListNetworkProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListNetworkProfilesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListNetworkProfilesRequest_arn *smithy.Schema
-
-var ListNetworkProfilesRequest_type *smithy.Schema
-
-var ListNetworkProfilesRequest_nextToken *smithy.Schema
-
-var ListNetworkProfilesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListNetworkProfilesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListNetworkProfilesResult_networkProfiles *smithy.Schema
-
-var ListNetworkProfilesResult_nextToken *smithy.Schema
-
-var ListOfferingPromotionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingPromotionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListOfferingPromotionsRequest_nextToken *smithy.Schema
-
-var ListOfferingPromotionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingPromotionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListOfferingPromotionsResult_offeringPromotions *smithy.Schema
-
-var ListOfferingPromotionsResult_nextToken *smithy.Schema
-
-var ListOfferingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListOfferingsRequest_nextToken *smithy.Schema
-
-var ListOfferingsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListOfferingsResult_offerings *smithy.Schema
-
-var ListOfferingsResult_nextToken *smithy.Schema
-
-var ListOfferingTransactionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingTransactionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListOfferingTransactionsRequest_nextToken *smithy.Schema
-
-var ListOfferingTransactionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListOfferingTransactionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListOfferingTransactionsResult_offeringTransactions *smithy.Schema
-
-var ListOfferingTransactionsResult_nextToken *smithy.Schema
-
-var ListProjectsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListProjectsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListProjectsRequest_arn *smithy.Schema
-
-var ListProjectsRequest_nextToken *smithy.Schema
-
-var ListProjectsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListProjectsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListProjectsResult_projects *smithy.Schema
-
-var ListProjectsResult_nextToken *smithy.Schema
-
-var ListRemoteAccessSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRemoteAccessSessionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRemoteAccessSessionsRequest_arn *smithy.Schema
-
-var ListRemoteAccessSessionsRequest_nextToken *smithy.Schema
-
-var ListRemoteAccessSessionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRemoteAccessSessionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListRemoteAccessSessionsResult_remoteAccessSessions *smithy.Schema
-
-var ListRemoteAccessSessionsResult_nextToken *smithy.Schema
-
-var ListRunsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRunsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRunsRequest_arn *smithy.Schema
-
-var ListRunsRequest_nextToken *smithy.Schema
-
-var ListRunsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListRunsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListRunsResult_runs *smithy.Schema
-
-var ListRunsResult_nextToken *smithy.Schema
-
-var ListSamplesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSamplesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSamplesRequest_arn *smithy.Schema
-
-var ListSamplesRequest_nextToken *smithy.Schema
-
-var ListSamplesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSamplesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListSamplesResult_samples *smithy.Schema
-
-var ListSamplesResult_nextToken *smithy.Schema
-
-var ListSuitesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSuitesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSuitesRequest_arn *smithy.Schema
-
-var ListSuitesRequest_nextToken *smithy.Schema
-
-var ListSuitesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListSuitesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListSuitesResult_suites *smithy.Schema
-
-var ListSuitesResult_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTestGridProjectsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridProjectsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestGridProjectsRequest_maxResult *smithy.Schema
-
-var ListTestGridProjectsRequest_nextToken *smithy.Schema
-
-var ListTestGridProjectsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridProjectsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestGridProjectsResult_testGridProjects *smithy.Schema
-
-var ListTestGridProjectsResult_nextToken *smithy.Schema
-
-var ListTestGridSessionActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionActionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTestGridSessionActionsRequest_sessionArn *smithy.Schema
-
-var ListTestGridSessionActionsRequest_maxResult *smithy.Schema
-
-var ListTestGridSessionActionsRequest_nextToken *smithy.Schema
-
-var ListTestGridSessionActionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionActionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestGridSessionActionsResult_actions *smithy.Schema
-
-var ListTestGridSessionActionsResult_nextToken *smithy.Schema
-
-var ListTestGridSessionArtifactsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionArtifactsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListTestGridSessionArtifactsRequest_sessionArn *smithy.Schema
-
-var ListTestGridSessionArtifactsRequest_type *smithy.Schema
-
-var ListTestGridSessionArtifactsRequest_maxResult *smithy.Schema
-
-var ListTestGridSessionArtifactsRequest_nextToken *smithy.Schema
-
-var ListTestGridSessionArtifactsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionArtifactsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestGridSessionArtifactsResult_artifacts *smithy.Schema
-
-var ListTestGridSessionArtifactsResult_nextToken *smithy.Schema
-
-var ListTestGridSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListTestGridSessionsRequest_projectArn *smithy.Schema
-
-var ListTestGridSessionsRequest_status *smithy.Schema
-
-var ListTestGridSessionsRequest_creationTimeAfter *smithy.Schema
-
-var ListTestGridSessionsRequest_creationTimeBefore *smithy.Schema
-
-var ListTestGridSessionsRequest_endTimeAfter *smithy.Schema
-
-var ListTestGridSessionsRequest_endTimeBefore *smithy.Schema
-
-var ListTestGridSessionsRequest_maxResult *smithy.Schema
-
-var ListTestGridSessionsRequest_nextToken *smithy.Schema
-
-var ListTestGridSessionsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestGridSessionsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestGridSessionsResult_testGridSessions *smithy.Schema
-
-var ListTestGridSessionsResult_nextToken *smithy.Schema
-
-var ListTestsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestsRequest_arn *smithy.Schema
-
-var ListTestsRequest_nextToken *smithy.Schema
-
-var ListTestsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListTestsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestsResult_tests *smithy.Schema
-
-var ListTestsResult_nextToken *smithy.Schema
-
-var ListUniqueProblemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUniqueProblemsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListUniqueProblemsRequest_arn *smithy.Schema
-
-var ListUniqueProblemsRequest_nextToken *smithy.Schema
-
-var ListUniqueProblemsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUniqueProblemsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListUniqueProblemsResult_uniqueProblems *smithy.Schema
-
-var ListUniqueProblemsResult_nextToken *smithy.Schema
-
-var ListUploadsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUploadsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUploadsRequest_arn *smithy.Schema
-
-var ListUploadsRequest_type *smithy.Schema
-
-var ListUploadsRequest_nextToken *smithy.Schema
-
-var ListUploadsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListUploadsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListUploadsResult_uploads *smithy.Schema
-
-var ListUploadsResult_nextToken *smithy.Schema
-
-var ListVPCEConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListVPCEConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListVPCEConfigurationsRequest_maxResults *smithy.Schema
-
-var ListVPCEConfigurationsRequest_nextToken *smithy.Schema
-
-var ListVPCEConfigurationsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ListVPCEConfigurationsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListVPCEConfigurationsResult_vpceConfigurations *smithy.Schema
-
-var ListVPCEConfigurationsResult_nextToken *smithy.Schema
-
-var PurchaseOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PurchaseOfferingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PurchaseOfferingRequest_offeringId *smithy.Schema
-
-var PurchaseOfferingRequest_quantity *smithy.Schema
-
-var PurchaseOfferingRequest_offeringPromotionId *smithy.Schema
-
-var PurchaseOfferingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "PurchaseOfferingResult",
-}, smithy.ShapeTypeStructure, 1)
-var PurchaseOfferingResult_offeringTransaction *smithy.Schema
-
-var RenewOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RenewOfferingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RenewOfferingRequest_offeringId *smithy.Schema
-
-var RenewOfferingRequest_quantity *smithy.Schema
-
-var RenewOfferingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "RenewOfferingResult",
-}, smithy.ShapeTypeStructure, 1)
-var RenewOfferingResult_offeringTransaction *smithy.Schema
-
-var ScheduleRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ScheduleRunRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ScheduleRunRequest_projectArn *smithy.Schema
-
-var ScheduleRunRequest_appArn *smithy.Schema
-
-var ScheduleRunRequest_devicePoolArn *smithy.Schema
-
-var ScheduleRunRequest_deviceSelectionConfiguration *smithy.Schema
-
-var ScheduleRunRequest_name *smithy.Schema
-
-var ScheduleRunRequest_test *smithy.Schema
-
-var ScheduleRunRequest_configuration *smithy.Schema
-
-var ScheduleRunRequest_executionConfiguration *smithy.Schema
-
-var ScheduleRunResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "ScheduleRunResult",
-}, smithy.ShapeTypeStructure, 1)
-var ScheduleRunResult_run *smithy.Schema
-
-var StopJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopJobRequest_arn *smithy.Schema
-
-var StopJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopJobResult",
-}, smithy.ShapeTypeStructure, 1)
-var StopJobResult_job *smithy.Schema
-
-var StopRemoteAccessSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRemoteAccessSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopRemoteAccessSessionRequest_arn *smithy.Schema
-
-var StopRemoteAccessSessionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRemoteAccessSessionResult",
-}, smithy.ShapeTypeStructure, 1)
-var StopRemoteAccessSessionResult_remoteAccessSession *smithy.Schema
-
-var StopRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRunRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopRunRequest_arn *smithy.Schema
-
-var StopRunResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "StopRunResult",
-}, smithy.ShapeTypeStructure, 1)
-var StopRunResult_run *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDeviceInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDeviceInstanceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDeviceInstanceRequest_arn *smithy.Schema
-
-var UpdateDeviceInstanceRequest_profileArn *smithy.Schema
-
-var UpdateDeviceInstanceRequest_labels *smithy.Schema
-
-var UpdateDeviceInstanceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDeviceInstanceResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDeviceInstanceResult_deviceInstance *smithy.Schema
-
-var UpdateDevicePoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDevicePoolRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateDevicePoolRequest_arn *smithy.Schema
-
-var UpdateDevicePoolRequest_name *smithy.Schema
-
-var UpdateDevicePoolRequest_description *smithy.Schema
-
-var UpdateDevicePoolRequest_rules *smithy.Schema
-
-var UpdateDevicePoolRequest_maxDevices *smithy.Schema
-
-var UpdateDevicePoolRequest_clearMaxDevices *smithy.Schema
-
-var UpdateDevicePoolResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateDevicePoolResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDevicePoolResult_devicePool *smithy.Schema
-
-var UpdateInstanceProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateInstanceProfileRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateInstanceProfileRequest_arn *smithy.Schema
-
-var UpdateInstanceProfileRequest_name *smithy.Schema
-
-var UpdateInstanceProfileRequest_description *smithy.Schema
-
-var UpdateInstanceProfileRequest_packageCleanup *smithy.Schema
-
-var UpdateInstanceProfileRequest_excludeAppPackagesFromCleanup *smithy.Schema
-
-var UpdateInstanceProfileRequest_rebootAfterUse *smithy.Schema
-
-var UpdateInstanceProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateInstanceProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateInstanceProfileResult_instanceProfile *smithy.Schema
-
-var UpdateNetworkProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateNetworkProfileRequest",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateNetworkProfileRequest_arn *smithy.Schema
-
-var UpdateNetworkProfileRequest_name *smithy.Schema
-
-var UpdateNetworkProfileRequest_description *smithy.Schema
-
-var UpdateNetworkProfileRequest_type *smithy.Schema
-
-var UpdateNetworkProfileRequest_uplinkBandwidthBits *smithy.Schema
-
-var UpdateNetworkProfileRequest_downlinkBandwidthBits *smithy.Schema
-
-var UpdateNetworkProfileRequest_uplinkDelayMs *smithy.Schema
-
-var UpdateNetworkProfileRequest_downlinkDelayMs *smithy.Schema
-
-var UpdateNetworkProfileRequest_uplinkJitterMs *smithy.Schema
-
-var UpdateNetworkProfileRequest_downlinkJitterMs *smithy.Schema
-
-var UpdateNetworkProfileRequest_uplinkLossPercent *smithy.Schema
-
-var UpdateNetworkProfileRequest_downlinkLossPercent *smithy.Schema
-
-var UpdateNetworkProfileResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateNetworkProfileResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateNetworkProfileResult_networkProfile *smithy.Schema
-
-var UpdateProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateProjectRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateProjectRequest_arn *smithy.Schema
-
-var UpdateProjectRequest_name *smithy.Schema
-
-var UpdateProjectRequest_defaultJobTimeoutMinutes *smithy.Schema
-
-var UpdateProjectRequest_vpcConfig *smithy.Schema
-
-var UpdateProjectRequest_environmentVariables *smithy.Schema
-
-var UpdateProjectRequest_executionRoleArn *smithy.Schema
-
-var UpdateProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProjectResult_project *smithy.Schema
-
-var UpdateTestGridProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateTestGridProjectRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateTestGridProjectRequest_projectArn *smithy.Schema
-
-var UpdateTestGridProjectRequest_name *smithy.Schema
-
-var UpdateTestGridProjectRequest_description *smithy.Schema
-
-var UpdateTestGridProjectRequest_vpcConfig *smithy.Schema
-
-var UpdateTestGridProjectResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateTestGridProjectResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateTestGridProjectResult_testGridProject *smithy.Schema
-
-var UpdateUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateUploadRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateUploadRequest_arn *smithy.Schema
-
-var UpdateUploadRequest_name *smithy.Schema
-
-var UpdateUploadRequest_contentType *smithy.Schema
-
-var UpdateUploadRequest_editContent *smithy.Schema
-
-var UpdateUploadResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateUploadResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateUploadResult_upload *smithy.Schema
-
-var UpdateVPCEConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateVPCEConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVPCEConfigurationRequest_arn *smithy.Schema
-
-var UpdateVPCEConfigurationRequest_vpceConfigurationName *smithy.Schema
-
-var UpdateVPCEConfigurationRequest_vpceServiceName *smithy.Schema
-
-var UpdateVPCEConfigurationRequest_serviceDnsName *smithy.Schema
-
-var UpdateVPCEConfigurationRequest_vpceConfigurationDescription *smithy.Schema
-
-var UpdateVPCEConfigurationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.devicefarm",
-	Name:      "UpdateVPCEConfigurationResult",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVPCEConfigurationResult_vpceConfiguration *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	DevicePlatform_ANDROID = DevicePlatform.AddMember("ANDROID", smithyprelude.Unit)
-
-	DevicePlatform_IOS = DevicePlatform.AddMember("IOS", smithyprelude.Unit)
-
-	_PurchasedDevicesMap_key = _PurchasedDevicesMap.AddMember("key", DevicePlatform)
-
-	_PurchasedDevicesMap_value = _PurchasedDevicesMap.AddMember("value", _Integer)
-
-	TrialMinutes_total = TrialMinutes.AddMember("total", _Double)
-
-	TrialMinutes_remaining = TrialMinutes.AddMember("remaining", _Double)
-
-	_MaxSlotMap_key = _MaxSlotMap.AddMember("key", _String)
-
-	_MaxSlotMap_value = _MaxSlotMap.AddMember("value", _Integer)
-
-	AccountSettings_awsAccountNumber = AccountSettings.AddMember("awsAccountNumber", _AWSAccountNumber)
-
-	AccountSettings_unmeteredDevices = AccountSettings.AddMember("unmeteredDevices", _PurchasedDevicesMap)
-
-	AccountSettings_unmeteredRemoteAccessDevices = AccountSettings.AddMember("unmeteredRemoteAccessDevices", _PurchasedDevicesMap)
-
-	AccountSettings_maxJobTimeoutMinutes = AccountSettings.AddMember("maxJobTimeoutMinutes", _JobTimeoutMinutes)
-
-	AccountSettings_trialMinutes = AccountSettings.AddMember("trialMinutes", TrialMinutes)
-
-	AccountSettings_maxSlots = AccountSettings.AddMember("maxSlots", _MaxSlotMap)
-
-	AccountSettings_defaultJobTimeoutMinutes = AccountSettings.AddMember("defaultJobTimeoutMinutes", _JobTimeoutMinutes)
-
-	AccountSettings_skipAppResign = AccountSettings.AddMember("skipAppResign", _SkipAppResign)
-
-	_AmazonResourceNames_member = _AmazonResourceNames.AddMember("member", _AmazonResourceName)
-
-	_AndroidPaths_member = _AndroidPaths.AddMember("member", _String)
-
-	ArgumentException_message = ArgumentException.AddMember("message", _Message)
-
-	ArtifactType_UNKNOWN = ArtifactType.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	ArtifactType_SCREENSHOT = ArtifactType.AddMember("SCREENSHOT", smithyprelude.Unit)
-
-	ArtifactType_DEVICE_LOG = ArtifactType.AddMember("DEVICE_LOG", smithyprelude.Unit)
-
-	ArtifactType_MESSAGE_LOG = ArtifactType.AddMember("MESSAGE_LOG", smithyprelude.Unit)
-
-	ArtifactType_VIDEO_LOG = ArtifactType.AddMember("VIDEO_LOG", smithyprelude.Unit)
-
-	ArtifactType_RESULT_LOG = ArtifactType.AddMember("RESULT_LOG", smithyprelude.Unit)
-
-	ArtifactType_SERVICE_LOG = ArtifactType.AddMember("SERVICE_LOG", smithyprelude.Unit)
-
-	ArtifactType_WEBKIT_LOG = ArtifactType.AddMember("WEBKIT_LOG", smithyprelude.Unit)
-
-	ArtifactType_INSTRUMENTATION_OUTPUT = ArtifactType.AddMember("INSTRUMENTATION_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_EXERCISER_MONKEY_OUTPUT = ArtifactType.AddMember("EXERCISER_MONKEY_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_CALABASH_JSON_OUTPUT = ArtifactType.AddMember("CALABASH_JSON_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_CALABASH_PRETTY_OUTPUT = ArtifactType.AddMember("CALABASH_PRETTY_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_CALABASH_STANDARD_OUTPUT = ArtifactType.AddMember("CALABASH_STANDARD_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_CALABASH_JAVA_XML_OUTPUT = ArtifactType.AddMember("CALABASH_JAVA_XML_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_AUTOMATION_OUTPUT = ArtifactType.AddMember("AUTOMATION_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_APPIUM_SERVER_OUTPUT = ArtifactType.AddMember("APPIUM_SERVER_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_APPIUM_JAVA_OUTPUT = ArtifactType.AddMember("APPIUM_JAVA_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_APPIUM_JAVA_XML_OUTPUT = ArtifactType.AddMember("APPIUM_JAVA_XML_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_APPIUM_PYTHON_OUTPUT = ArtifactType.AddMember("APPIUM_PYTHON_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_APPIUM_PYTHON_XML_OUTPUT = ArtifactType.AddMember("APPIUM_PYTHON_XML_OUTPUT", smithyprelude.Unit)
-
-	ArtifactType_EXPLORER_EVENT_LOG = ArtifactType.AddMember("EXPLORER_EVENT_LOG", smithyprelude.Unit)
-
-	ArtifactType_EXPLORER_SUMMARY_LOG = ArtifactType.AddMember("EXPLORER_SUMMARY_LOG", smithyprelude.Unit)
-
-	ArtifactType_APPLICATION_CRASH_REPORT = ArtifactType.AddMember("APPLICATION_CRASH_REPORT", smithyprelude.Unit)
-
-	ArtifactType_XCTEST_LOG = ArtifactType.AddMember("XCTEST_LOG", smithyprelude.Unit)
-
-	ArtifactType_VIDEO = ArtifactType.AddMember("VIDEO", smithyprelude.Unit)
-
-	ArtifactType_CUSTOMER_ARTIFACT = ArtifactType.AddMember("CUSTOMER_ARTIFACT", smithyprelude.Unit)
-
-	ArtifactType_CUSTOMER_ARTIFACT_LOG = ArtifactType.AddMember("CUSTOMER_ARTIFACT_LOG", smithyprelude.Unit)
-
-	ArtifactType_TESTSPEC_OUTPUT = ArtifactType.AddMember("TESTSPEC_OUTPUT", smithyprelude.Unit)
-
-	Artifact_arn = Artifact.AddMember("arn", _AmazonResourceName)
-
-	Artifact_name = Artifact.AddMember("name", _Name)
-
-	Artifact_type = Artifact.AddMember("type", ArtifactType)
-
-	Artifact_extension = Artifact.AddMember("extension", _String)
-
-	Artifact_url = Artifact.AddMember("url", _URL)
-
-	ArtifactCategory_SCREENSHOT = ArtifactCategory.AddMember("SCREENSHOT", smithyprelude.Unit)
-
-	ArtifactCategory_FILE = ArtifactCategory.AddMember("FILE", smithyprelude.Unit)
-
-	ArtifactCategory_LOG = ArtifactCategory.AddMember("LOG", smithyprelude.Unit)
-
-	_Artifacts_member = _Artifacts.AddMember("member", Artifact)
-
-	_AuxiliaryAppArnList_member = _AuxiliaryAppArnList.AddMember("member", _AmazonResourceName)
-
-	BillingMethod_METERED = BillingMethod.AddMember("METERED", smithyprelude.Unit)
-
-	BillingMethod_UNMETERED = BillingMethod.AddMember("UNMETERED", smithyprelude.Unit)
-
-	CannotDeleteException_message = CannotDeleteException.AddMember("message", _Message)
-
-	Counters_total = Counters.AddMember("total", _Integer)
-
-	Counters_passed = Counters.AddMember("passed", _Integer)
-
-	Counters_failed = Counters.AddMember("failed", _Integer)
-
-	Counters_warned = Counters.AddMember("warned", _Integer)
-
-	Counters_errored = Counters.AddMember("errored", _Integer)
-
-	Counters_stopped = Counters.AddMember("stopped", _Integer)
-
-	Counters_skipped = Counters.AddMember("skipped", _Integer)
-
-	CPU_frequency = CPU.AddMember("frequency", _String)
-
-	CPU_architecture = CPU.AddMember("architecture", _String)
-
-	CPU_clock = CPU.AddMember("clock", _Double)
-
-	DeviceProxy_host = DeviceProxy.AddMember("host", _DeviceProxyHost)
-
-	DeviceProxy_port = DeviceProxy.AddMember("port", _DeviceProxyPort)
-
-	_RemoteAccessParameters_key = _RemoteAccessParameters.AddMember("key", _RemoteAccessParameterKey)
-
-	_RemoteAccessParameters_value = _RemoteAccessParameters.AddMember("value", _RemoteAccessParameterValue)
-
-	CreateRemoteAccessSessionConfiguration_auxiliaryApps = CreateRemoteAccessSessionConfiguration.AddMember("auxiliaryApps", _AuxiliaryAppArnList)
-
-	CreateRemoteAccessSessionConfiguration_billingMethod = CreateRemoteAccessSessionConfiguration.AddMember("billingMethod", BillingMethod)
-
-	CreateRemoteAccessSessionConfiguration_vpceConfigurationArns = CreateRemoteAccessSessionConfiguration.AddMember("vpceConfigurationArns", _AmazonResourceNames)
-
-	CreateRemoteAccessSessionConfiguration_deviceProxy = CreateRemoteAccessSessionConfiguration.AddMember("deviceProxy", DeviceProxy)
-
-	CreateRemoteAccessSessionConfiguration_parameters = CreateRemoteAccessSessionConfiguration.AddMember("parameters", _RemoteAccessParameters)
-
-	CurrencyCode_USD = CurrencyCode.AddMember("USD", smithyprelude.Unit)
-
-	_IosPaths_member = _IosPaths.AddMember("member", _String)
-
-	_DeviceHostPaths_member = _DeviceHostPaths.AddMember("member", _String)
-
-	CustomerArtifactPaths_iosPaths = CustomerArtifactPaths.AddMember("iosPaths", _IosPaths)
-
-	CustomerArtifactPaths_androidPaths = CustomerArtifactPaths.AddMember("androidPaths", _AndroidPaths)
-
-	CustomerArtifactPaths_deviceHostPaths = CustomerArtifactPaths.AddMember("deviceHostPaths", _DeviceHostPaths)
-
-	DeviceFormFactor_PHONE = DeviceFormFactor.AddMember("PHONE", smithyprelude.Unit)
-
-	DeviceFormFactor_TABLET = DeviceFormFactor.AddMember("TABLET", smithyprelude.Unit)
-
-	Resolution_width = Resolution.AddMember("width", _Integer)
-
-	Resolution_height = Resolution.AddMember("height", _Integer)
-
-	_InstanceLabels_member = _InstanceLabels.AddMember("member", _String)
-
-	InstanceStatus_IN_USE = InstanceStatus.AddMember("IN_USE", smithyprelude.Unit)
-
-	InstanceStatus_PREPARING = InstanceStatus.AddMember("PREPARING", smithyprelude.Unit)
-
-	InstanceStatus_AVAILABLE = InstanceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	InstanceStatus_NOT_AVAILABLE = InstanceStatus.AddMember("NOT_AVAILABLE", smithyprelude.Unit)
-
-	_PackageIds_member = _PackageIds.AddMember("member", _String)
-
-	InstanceProfile_arn = InstanceProfile.AddMember("arn", _AmazonResourceName)
-
-	InstanceProfile_packageCleanup = InstanceProfile.AddMember("packageCleanup", _Boolean)
-
-	InstanceProfile_excludeAppPackagesFromCleanup = InstanceProfile.AddMember("excludeAppPackagesFromCleanup", _PackageIds)
-
-	InstanceProfile_rebootAfterUse = InstanceProfile.AddMember("rebootAfterUse", _Boolean)
-
-	InstanceProfile_name = InstanceProfile.AddMember("name", _Name)
-
-	InstanceProfile_description = InstanceProfile.AddMember("description", _Message)
-
-	DeviceInstance_arn = DeviceInstance.AddMember("arn", _AmazonResourceName)
-
-	DeviceInstance_deviceArn = DeviceInstance.AddMember("deviceArn", _AmazonResourceName)
-
-	DeviceInstance_labels = DeviceInstance.AddMember("labels", _InstanceLabels)
-
-	DeviceInstance_status = DeviceInstance.AddMember("status", InstanceStatus)
-
-	DeviceInstance_udid = DeviceInstance.AddMember("udid", _String)
-
-	DeviceInstance_instanceProfile = DeviceInstance.AddMember("instanceProfile", InstanceProfile)
-
-	_DeviceInstances_member = _DeviceInstances.AddMember("member", DeviceInstance)
-
-	DeviceAvailability_TEMPORARY_NOT_AVAILABLE = DeviceAvailability.AddMember("TEMPORARY_NOT_AVAILABLE", smithyprelude.Unit)
-
-	DeviceAvailability_BUSY = DeviceAvailability.AddMember("BUSY", smithyprelude.Unit)
-
-	DeviceAvailability_AVAILABLE = DeviceAvailability.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DeviceAvailability_HIGHLY_AVAILABLE = DeviceAvailability.AddMember("HIGHLY_AVAILABLE", smithyprelude.Unit)
-
-	Device_arn = Device.AddMember("arn", _AmazonResourceName)
-
-	Device_name = Device.AddMember("name", _Name)
-
-	Device_manufacturer = Device.AddMember("manufacturer", _String)
-
-	Device_model = Device.AddMember("model", _String)
-
-	Device_modelId = Device.AddMember("modelId", _String)
-
-	Device_formFactor = Device.AddMember("formFactor", DeviceFormFactor)
-
-	Device_platform = Device.AddMember("platform", DevicePlatform)
-
-	Device_os = Device.AddMember("os", _String)
-
-	Device_cpu = Device.AddMember("cpu", CPU)
-
-	Device_resolution = Device.AddMember("resolution", Resolution)
-
-	Device_heapSize = Device.AddMember("heapSize", _Long)
-
-	Device_memory = Device.AddMember("memory", _Long)
-
-	Device_image = Device.AddMember("image", _String)
-
-	Device_carrier = Device.AddMember("carrier", _String)
-
-	Device_radio = Device.AddMember("radio", _String)
-
-	Device_remoteAccessEnabled = Device.AddMember("remoteAccessEnabled", _Boolean)
-
-	Device_remoteDebugEnabled = Device.AddMember("remoteDebugEnabled", _Boolean)
-
-	Device_fleetType = Device.AddMember("fleetType", _String)
-
-	Device_fleetName = Device.AddMember("fleetName", _String)
-
-	Device_instances = Device.AddMember("instances", _DeviceInstances)
-
-	Device_availability = Device.AddMember("availability", DeviceAvailability)
-
-	DeviceAttribute_ARN = DeviceAttribute.AddMember("ARN", smithyprelude.Unit)
-
-	DeviceAttribute_PLATFORM = DeviceAttribute.AddMember("PLATFORM", smithyprelude.Unit)
-
-	DeviceAttribute_FORM_FACTOR = DeviceAttribute.AddMember("FORM_FACTOR", smithyprelude.Unit)
-
-	DeviceAttribute_MANUFACTURER = DeviceAttribute.AddMember("MANUFACTURER", smithyprelude.Unit)
-
-	DeviceAttribute_REMOTE_ACCESS_ENABLED = DeviceAttribute.AddMember("REMOTE_ACCESS_ENABLED", smithyprelude.Unit)
-
-	DeviceAttribute_REMOTE_DEBUG_ENABLED = DeviceAttribute.AddMember("REMOTE_DEBUG_ENABLED", smithyprelude.Unit)
-
-	DeviceAttribute_APPIUM_VERSION = DeviceAttribute.AddMember("APPIUM_VERSION", smithyprelude.Unit)
-
-	DeviceAttribute_INSTANCE_ARN = DeviceAttribute.AddMember("INSTANCE_ARN", smithyprelude.Unit)
-
-	DeviceAttribute_INSTANCE_LABELS = DeviceAttribute.AddMember("INSTANCE_LABELS", smithyprelude.Unit)
-
-	DeviceAttribute_FLEET_TYPE = DeviceAttribute.AddMember("FLEET_TYPE", smithyprelude.Unit)
-
-	DeviceAttribute_OS_VERSION = DeviceAttribute.AddMember("OS_VERSION", smithyprelude.Unit)
-
-	DeviceAttribute_MODEL = DeviceAttribute.AddMember("MODEL", smithyprelude.Unit)
-
-	DeviceAttribute_AVAILABILITY = DeviceAttribute.AddMember("AVAILABILITY", smithyprelude.Unit)
-
-	DeviceFilterAttribute_ARN = DeviceFilterAttribute.AddMember("ARN", smithyprelude.Unit)
-
-	DeviceFilterAttribute_PLATFORM = DeviceFilterAttribute.AddMember("PLATFORM", smithyprelude.Unit)
-
-	DeviceFilterAttribute_OS_VERSION = DeviceFilterAttribute.AddMember("OS_VERSION", smithyprelude.Unit)
-
-	DeviceFilterAttribute_MODEL = DeviceFilterAttribute.AddMember("MODEL", smithyprelude.Unit)
-
-	DeviceFilterAttribute_AVAILABILITY = DeviceFilterAttribute.AddMember("AVAILABILITY", smithyprelude.Unit)
-
-	DeviceFilterAttribute_FORM_FACTOR = DeviceFilterAttribute.AddMember("FORM_FACTOR", smithyprelude.Unit)
-
-	DeviceFilterAttribute_MANUFACTURER = DeviceFilterAttribute.AddMember("MANUFACTURER", smithyprelude.Unit)
-
-	DeviceFilterAttribute_REMOTE_ACCESS_ENABLED = DeviceFilterAttribute.AddMember("REMOTE_ACCESS_ENABLED", smithyprelude.Unit)
-
-	DeviceFilterAttribute_REMOTE_DEBUG_ENABLED = DeviceFilterAttribute.AddMember("REMOTE_DEBUG_ENABLED", smithyprelude.Unit)
-
-	DeviceFilterAttribute_INSTANCE_ARN = DeviceFilterAttribute.AddMember("INSTANCE_ARN", smithyprelude.Unit)
-
-	DeviceFilterAttribute_INSTANCE_LABELS = DeviceFilterAttribute.AddMember("INSTANCE_LABELS", smithyprelude.Unit)
-
-	DeviceFilterAttribute_FLEET_TYPE = DeviceFilterAttribute.AddMember("FLEET_TYPE", smithyprelude.Unit)
-
-	RuleOperator_EQUALS = RuleOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	RuleOperator_LESS_THAN = RuleOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	RuleOperator_LESS_THAN_OR_EQUALS = RuleOperator.AddMember("LESS_THAN_OR_EQUALS", smithyprelude.Unit)
-
-	RuleOperator_GREATER_THAN = RuleOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	RuleOperator_GREATER_THAN_OR_EQUALS = RuleOperator.AddMember("GREATER_THAN_OR_EQUALS", smithyprelude.Unit)
-
-	RuleOperator_IN = RuleOperator.AddMember("IN", smithyprelude.Unit)
-
-	RuleOperator_NOT_IN = RuleOperator.AddMember("NOT_IN", smithyprelude.Unit)
-
-	RuleOperator_CONTAINS = RuleOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	_DeviceFilterValues_member = _DeviceFilterValues.AddMember("member", _String)
-
-	DeviceFilter_attribute = DeviceFilter.AddMember("attribute", DeviceFilterAttribute)
-
-	DeviceFilter_operator = DeviceFilter.AddMember("operator", RuleOperator)
-
-	DeviceFilter_values = DeviceFilter.AddMember("values", _DeviceFilterValues)
-
-	_DeviceFilters_member = _DeviceFilters.AddMember("member", DeviceFilter)
-
-	DeviceMinutes_total = DeviceMinutes.AddMember("total", _Double)
-
-	DeviceMinutes_metered = DeviceMinutes.AddMember("metered", _Double)
-
-	DeviceMinutes_unmetered = DeviceMinutes.AddMember("unmetered", _Double)
-
-	DevicePoolType_CURATED = DevicePoolType.AddMember("CURATED", smithyprelude.Unit)
-
-	DevicePoolType_PRIVATE = DevicePoolType.AddMember("PRIVATE", smithyprelude.Unit)
-
-	Rule_attribute = Rule.AddMember("attribute", DeviceAttribute)
-
-	Rule_operator = Rule.AddMember("operator", RuleOperator)
-
-	Rule_value = Rule.AddMember("value", _String)
-
-	_Rules_member = _Rules.AddMember("member", Rule)
-
-	DevicePool_arn = DevicePool.AddMember("arn", _AmazonResourceName)
-
-	DevicePool_name = DevicePool.AddMember("name", _Name)
-
-	DevicePool_description = DevicePool.AddMember("description", _Message)
-
-	DevicePool_type = DevicePool.AddMember("type", DevicePoolType)
-
-	DevicePool_rules = DevicePool.AddMember("rules", _Rules)
-
-	DevicePool_maxDevices = DevicePool.AddMember("maxDevices", _Integer)
-
-	IncompatibilityMessage_message = IncompatibilityMessage.AddMember("message", _Message)
-
-	IncompatibilityMessage_type = IncompatibilityMessage.AddMember("type", DeviceAttribute)
-
-	_IncompatibilityMessages_member = _IncompatibilityMessages.AddMember("member", IncompatibilityMessage)
-
-	DevicePoolCompatibilityResult_device = DevicePoolCompatibilityResult.AddMember("device", Device)
-
-	DevicePoolCompatibilityResult_compatible = DevicePoolCompatibilityResult.AddMember("compatible", _Boolean)
-
-	DevicePoolCompatibilityResult_incompatibilityMessages = DevicePoolCompatibilityResult.AddMember("incompatibilityMessages", _IncompatibilityMessages)
-
-	_DevicePoolCompatibilityResults_member = _DevicePoolCompatibilityResults.AddMember("member", DevicePoolCompatibilityResult)
-
-	_DevicePools_member = _DevicePools.AddMember("member", DevicePool)
-
-	_Devices_member = _Devices.AddMember("member", Device)
-
-	DeviceSelectionConfiguration_filters = DeviceSelectionConfiguration.AddMember("filters", _DeviceFilters)
-
-	DeviceSelectionConfiguration_maxDevices = DeviceSelectionConfiguration.AddMember("maxDevices", _Integer)
-
-	DeviceSelectionResult_filters = DeviceSelectionResult.AddMember("filters", _DeviceFilters)
-
-	DeviceSelectionResult_matchedDevicesCount = DeviceSelectionResult.AddMember("matchedDevicesCount", _Integer)
-
-	DeviceSelectionResult_maxDevices = DeviceSelectionResult.AddMember("maxDevices", _Integer)
-
-	EnvironmentVariable_name = EnvironmentVariable.AddMember("name", _EnvironmentVariableName)
-
-	EnvironmentVariable_value = EnvironmentVariable.AddMember("value", _EnvironmentVariableValue)
-
-	_EnvironmentVariables_member = _EnvironmentVariables.AddMember("member", EnvironmentVariable)
-
-	ExecutionConfiguration_jobTimeoutMinutes = ExecutionConfiguration.AddMember("jobTimeoutMinutes", _JobTimeoutMinutes)
-
-	ExecutionConfiguration_accountsCleanup = ExecutionConfiguration.AddMember("accountsCleanup", _AccountsCleanup)
-
-	ExecutionConfiguration_appPackagesCleanup = ExecutionConfiguration.AddMember("appPackagesCleanup", _AppPackagesCleanup)
-
-	ExecutionConfiguration_videoCapture = ExecutionConfiguration.AddMember("videoCapture", _VideoCapture)
-
-	ExecutionConfiguration_skipAppResign = ExecutionConfiguration.AddMember("skipAppResign", _SkipAppResign)
-
-	ExecutionResult_PENDING = ExecutionResult.AddMember("PENDING", smithyprelude.Unit)
-
-	ExecutionResult_PASSED = ExecutionResult.AddMember("PASSED", smithyprelude.Unit)
-
-	ExecutionResult_WARNED = ExecutionResult.AddMember("WARNED", smithyprelude.Unit)
-
-	ExecutionResult_FAILED = ExecutionResult.AddMember("FAILED", smithyprelude.Unit)
-
-	ExecutionResult_SKIPPED = ExecutionResult.AddMember("SKIPPED", smithyprelude.Unit)
-
-	ExecutionResult_ERRORED = ExecutionResult.AddMember("ERRORED", smithyprelude.Unit)
-
-	ExecutionResult_STOPPED = ExecutionResult.AddMember("STOPPED", smithyprelude.Unit)
-
-	ExecutionResultCode_PARSING_FAILED = ExecutionResultCode.AddMember("PARSING_FAILED", smithyprelude.Unit)
-
-	ExecutionResultCode_VPC_ENDPOINT_SETUP_FAILED = ExecutionResultCode.AddMember("VPC_ENDPOINT_SETUP_FAILED", smithyprelude.Unit)
-
-	ExecutionStatus_PENDING = ExecutionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ExecutionStatus_PENDING_CONCURRNECY = ExecutionStatus.AddMember("PENDING_CONCURRNECY", smithyprelude.Unit)
-
-	ExecutionStatus_PENDING_DEVICE = ExecutionStatus.AddMember("PENDING_DEVICE", smithyprelude.Unit)
-
-	ExecutionStatus_PROCESSING = ExecutionStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	ExecutionStatus_SCHEDULING = ExecutionStatus.AddMember("SCHEDULING", smithyprelude.Unit)
-
-	ExecutionStatus_PREPARING = ExecutionStatus.AddMember("PREPARING", smithyprelude.Unit)
-
-	ExecutionStatus_RUNNING = ExecutionStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ExecutionStatus_COMPLETED = ExecutionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExecutionStatus_STOPPING = ExecutionStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	IdempotencyException_message = IdempotencyException.AddMember("message", _Message)
-
-	InsightsType_TEST_REPORT = InsightsType.AddMember("TEST_REPORT", smithyprelude.Unit)
-
-	_InsightsTypes_member = _InsightsTypes.AddMember("member", InsightsType)
-
-	_InstanceProfiles_member = _InstanceProfiles.AddMember("member", InstanceProfile)
-
-	InteractionMode_INTERACTIVE = InteractionMode.AddMember("INTERACTIVE", smithyprelude.Unit)
-
-	InteractionMode_NO_VIDEO = InteractionMode.AddMember("NO_VIDEO", smithyprelude.Unit)
-
-	InteractionMode_VIDEO_ONLY = InteractionMode.AddMember("VIDEO_ONLY", smithyprelude.Unit)
-
-	InternalServiceException_message = InternalServiceException.AddMember("message", _Message)
-
-	InvalidOperationException_message = InvalidOperationException.AddMember("message", _Message)
-
-	TestType_BUILTIN_FUZZ = TestType.AddMember("BUILTIN_FUZZ", smithyprelude.Unit)
-
-	TestType_APPIUM_JAVA_JUNIT = TestType.AddMember("APPIUM_JAVA_JUNIT", smithyprelude.Unit)
-
-	TestType_APPIUM_JAVA_TESTNG = TestType.AddMember("APPIUM_JAVA_TESTNG", smithyprelude.Unit)
-
-	TestType_APPIUM_PYTHON = TestType.AddMember("APPIUM_PYTHON", smithyprelude.Unit)
-
-	TestType_APPIUM_NODE = TestType.AddMember("APPIUM_NODE", smithyprelude.Unit)
-
-	TestType_APPIUM_RUBY = TestType.AddMember("APPIUM_RUBY", smithyprelude.Unit)
-
-	TestType_APPIUM_WEB_JAVA_JUNIT = TestType.AddMember("APPIUM_WEB_JAVA_JUNIT", smithyprelude.Unit)
-
-	TestType_APPIUM_WEB_JAVA_TESTNG = TestType.AddMember("APPIUM_WEB_JAVA_TESTNG", smithyprelude.Unit)
-
-	TestType_APPIUM_WEB_PYTHON = TestType.AddMember("APPIUM_WEB_PYTHON", smithyprelude.Unit)
-
-	TestType_APPIUM_WEB_NODE = TestType.AddMember("APPIUM_WEB_NODE", smithyprelude.Unit)
-
-	TestType_APPIUM_WEB_RUBY = TestType.AddMember("APPIUM_WEB_RUBY", smithyprelude.Unit)
-
-	TestType_INSTRUMENTATION = TestType.AddMember("INSTRUMENTATION", smithyprelude.Unit)
-
-	TestType_XCTEST = TestType.AddMember("XCTEST", smithyprelude.Unit)
-
-	TestType_XCTEST_UI = TestType.AddMember("XCTEST_UI", smithyprelude.Unit)
-
-	ReportStatus_PENDING = ReportStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ReportStatus_RUNNING = ReportStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ReportStatus_COMPLETED = ReportStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ReportStatus_SKIPPED = ReportStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	ReportStatus_ERRORED = ReportStatus.AddMember("ERRORED", smithyprelude.Unit)
-
-	TestReportMetrics_testsTotal = TestReportMetrics.AddMember("testsTotal", _Integer)
-
-	TestReportMetrics_testsPassed = TestReportMetrics.AddMember("testsPassed", _Integer)
-
-	TestReportMetrics_testsFailed = TestReportMetrics.AddMember("testsFailed", _Integer)
-
-	TestReportMetrics_testsSkipped = TestReportMetrics.AddMember("testsSkipped", _Integer)
-
-	TestReportMetrics_testsErrored = TestReportMetrics.AddMember("testsErrored", _Integer)
-
-	TestReportMetrics_testsOther = TestReportMetrics.AddMember("testsOther", _Integer)
-
-	TestReportMetrics_testsPassedPercentage = TestReportMetrics.AddMember("testsPassedPercentage", _Double)
-
-	TestReportMetrics_totalTestExecutionDurationSeconds = TestReportMetrics.AddMember("totalTestExecutionDurationSeconds", _Double)
-
-	TestReportMetrics_medianTestExecutionDurationSeconds = TestReportMetrics.AddMember("medianTestExecutionDurationSeconds", _Double)
-
-	TestReport_message = TestReport.AddMember("message", _ReportMessage)
-
-	TestReport_metrics = TestReport.AddMember("metrics", TestReportMetrics)
-
-	TestReport_testDetailsUrl = TestReport.AddMember("testDetailsUrl", _SensitiveURL)
-
-	JobInsights_status = JobInsights.AddMember("status", ReportStatus)
-
-	JobInsights_testReport = JobInsights.AddMember("testReport", TestReport)
-
-	Job_arn = Job.AddMember("arn", _AmazonResourceName)
-
-	Job_name = Job.AddMember("name", _Name)
-
-	Job_type = Job.AddMember("type", TestType)
-
-	Job_created = Job.AddMember("created", _DateTime)
-
-	Job_status = Job.AddMember("status", ExecutionStatus)
-
-	Job_result = Job.AddMember("result", ExecutionResult)
-
-	Job_started = Job.AddMember("started", _DateTime)
-
-	Job_stopped = Job.AddMember("stopped", _DateTime)
-
-	Job_counters = Job.AddMember("counters", Counters)
-
-	Job_message = Job.AddMember("message", _Message)
-
-	Job_device = Job.AddMember("device", Device)
-
-	Job_instanceArn = Job.AddMember("instanceArn", _AmazonResourceName)
-
-	Job_deviceMinutes = Job.AddMember("deviceMinutes", DeviceMinutes)
-
-	Job_videoEndpoint = Job.AddMember("videoEndpoint", _String)
-
-	Job_videoCapture = Job.AddMember("videoCapture", _VideoCapture)
-
-	Job_insights = Job.AddMember("insights", JobInsights)
-
-	JobReportMetrics_jobsTotal = JobReportMetrics.AddMember("jobsTotal", _Integer)
-
-	JobReportMetrics_jobsPassed = JobReportMetrics.AddMember("jobsPassed", _Integer)
-
-	JobReportMetrics_jobsFailed = JobReportMetrics.AddMember("jobsFailed", _Integer)
-
-	JobReportMetrics_jobsSkipped = JobReportMetrics.AddMember("jobsSkipped", _Integer)
-
-	JobReportMetrics_jobsErrored = JobReportMetrics.AddMember("jobsErrored", _Integer)
-
-	JobReportMetrics_jobsStopped = JobReportMetrics.AddMember("jobsStopped", _Integer)
-
-	JobReportMetrics_jobsPassedPercentage = JobReportMetrics.AddMember("jobsPassedPercentage", _Double)
-
-	JobReportMetrics_totalJobExecutionDurationSeconds = JobReportMetrics.AddMember("totalJobExecutionDurationSeconds", _Double)
-
-	JobReportMetrics_averageJobExecutionDurationSeconds = JobReportMetrics.AddMember("averageJobExecutionDurationSeconds", _Double)
-
-	JobReportMetrics_medianJobExecutionDurationSeconds = JobReportMetrics.AddMember("medianJobExecutionDurationSeconds", _Double)
-
-	JobReport_message = JobReport.AddMember("message", _ReportMessage)
-
-	JobReport_metrics = JobReport.AddMember("metrics", JobReportMetrics)
-
-	JobReport_jobDetailsUrl = JobReport.AddMember("jobDetailsUrl", _SensitiveURL)
-
-	_Jobs_member = _Jobs.AddMember("member", Job)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _Message)
-
-	Location_latitude = Location.AddMember("latitude", _Double)
-
-	Location_longitude = Location.AddMember("longitude", _Double)
-
-	MonetaryAmount_amount = MonetaryAmount.AddMember("amount", _Double)
-
-	MonetaryAmount_currencyCode = MonetaryAmount.AddMember("currencyCode", CurrencyCode)
-
-	NetworkProfileType_CURATED = NetworkProfileType.AddMember("CURATED", smithyprelude.Unit)
-
-	NetworkProfileType_PRIVATE = NetworkProfileType.AddMember("PRIVATE", smithyprelude.Unit)
-
-	NetworkProfile_arn = NetworkProfile.AddMember("arn", _AmazonResourceName)
-
-	NetworkProfile_name = NetworkProfile.AddMember("name", _Name)
-
-	NetworkProfile_description = NetworkProfile.AddMember("description", _Message)
-
-	NetworkProfile_type = NetworkProfile.AddMember("type", NetworkProfileType)
-
-	NetworkProfile_uplinkBandwidthBits = NetworkProfile.AddMember("uplinkBandwidthBits", _Long)
-
-	NetworkProfile_downlinkBandwidthBits = NetworkProfile.AddMember("downlinkBandwidthBits", _Long)
-
-	NetworkProfile_uplinkDelayMs = NetworkProfile.AddMember("uplinkDelayMs", _Long)
-
-	NetworkProfile_downlinkDelayMs = NetworkProfile.AddMember("downlinkDelayMs", _Long)
-
-	NetworkProfile_uplinkJitterMs = NetworkProfile.AddMember("uplinkJitterMs", _Long)
-
-	NetworkProfile_downlinkJitterMs = NetworkProfile.AddMember("downlinkJitterMs", _Long)
-
-	NetworkProfile_uplinkLossPercent = NetworkProfile.AddMember("uplinkLossPercent", _PercentInteger)
-
-	NetworkProfile_downlinkLossPercent = NetworkProfile.AddMember("downlinkLossPercent", _PercentInteger)
-
-	_NetworkProfiles_member = _NetworkProfiles.AddMember("member", NetworkProfile)
-
-	NotEligibleException_message = NotEligibleException.AddMember("message", _Message)
-
-	NotFoundException_message = NotFoundException.AddMember("message", _Message)
-
-	OfferingType_RECURRING = OfferingType.AddMember("RECURRING", smithyprelude.Unit)
-
-	RecurringChargeFrequency_MONTHLY = RecurringChargeFrequency.AddMember("MONTHLY", smithyprelude.Unit)
-
-	RecurringCharge_cost = RecurringCharge.AddMember("cost", MonetaryAmount)
-
-	RecurringCharge_frequency = RecurringCharge.AddMember("frequency", RecurringChargeFrequency)
-
-	_RecurringCharges_member = _RecurringCharges.AddMember("member", RecurringCharge)
-
-	Offering_id = Offering.AddMember("id", _OfferingIdentifier)
-
-	Offering_description = Offering.AddMember("description", _Message)
-
-	Offering_type = Offering.AddMember("type", OfferingType)
-
-	Offering_platform = Offering.AddMember("platform", DevicePlatform)
-
-	Offering_recurringCharges = Offering.AddMember("recurringCharges", _RecurringCharges)
-
-	OfferingPromotion_id = OfferingPromotion.AddMember("id", _OfferingPromotionIdentifier)
-
-	OfferingPromotion_description = OfferingPromotion.AddMember("description", _Message)
-
-	_OfferingPromotions_member = _OfferingPromotions.AddMember("member", OfferingPromotion)
-
-	_Offerings_member = _Offerings.AddMember("member", Offering)
-
-	OfferingTransactionType_PURCHASE = OfferingTransactionType.AddMember("PURCHASE", smithyprelude.Unit)
-
-	OfferingTransactionType_RENEW = OfferingTransactionType.AddMember("RENEW", smithyprelude.Unit)
-
-	OfferingTransactionType_SYSTEM = OfferingTransactionType.AddMember("SYSTEM", smithyprelude.Unit)
-
-	OfferingStatus_type = OfferingStatus.AddMember("type", OfferingTransactionType)
-
-	OfferingStatus_offering = OfferingStatus.AddMember("offering", Offering)
-
-	OfferingStatus_quantity = OfferingStatus.AddMember("quantity", _Integer)
-
-	OfferingStatus_effectiveOn = OfferingStatus.AddMember("effectiveOn", _DateTime)
-
-	_OfferingStatusMap_key = _OfferingStatusMap.AddMember("key", _OfferingIdentifier)
-
-	_OfferingStatusMap_value = _OfferingStatusMap.AddMember("value", OfferingStatus)
-
-	OfferingTransaction_offeringStatus = OfferingTransaction.AddMember("offeringStatus", OfferingStatus)
-
-	OfferingTransaction_transactionId = OfferingTransaction.AddMember("transactionId", _TransactionIdentifier)
-
-	OfferingTransaction_offeringPromotionId = OfferingTransaction.AddMember("offeringPromotionId", _OfferingPromotionIdentifier)
-
-	OfferingTransaction_createdOn = OfferingTransaction.AddMember("createdOn", _DateTime)
-
-	OfferingTransaction_cost = OfferingTransaction.AddMember("cost", MonetaryAmount)
-
-	_OfferingTransactions_member = _OfferingTransactions.AddMember("member", OfferingTransaction)
-
-	ProblemDetail_arn = ProblemDetail.AddMember("arn", _AmazonResourceName)
-
-	ProblemDetail_name = ProblemDetail.AddMember("name", _Name)
-
-	Problem_run = Problem.AddMember("run", ProblemDetail)
-
-	Problem_job = Problem.AddMember("job", ProblemDetail)
-
-	Problem_suite = Problem.AddMember("suite", ProblemDetail)
-
-	Problem_test = Problem.AddMember("test", ProblemDetail)
-
-	Problem_device = Problem.AddMember("device", Device)
-
-	Problem_result = Problem.AddMember("result", ExecutionResult)
-
-	Problem_message = Problem.AddMember("message", _Message)
-
-	_Problems_member = _Problems.AddMember("member", Problem)
-
-	_VpcSecurityGroupIds_member = _VpcSecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	_VpcSubnetIds_member = _VpcSubnetIds.AddMember("member", _SubnetId)
-
-	VpcConfig_securityGroupIds = VpcConfig.AddMember("securityGroupIds", _VpcSecurityGroupIds)
-
-	VpcConfig_subnetIds = VpcConfig.AddMember("subnetIds", _VpcSubnetIds)
-
-	VpcConfig_vpcId = VpcConfig.AddMember("vpcId", _NonEmptyString)
-
-	Project_arn = Project.AddMember("arn", _AmazonResourceName)
-
-	Project_name = Project.AddMember("name", _Name)
-
-	Project_defaultJobTimeoutMinutes = Project.AddMember("defaultJobTimeoutMinutes", _JobTimeoutMinutes)
-
-	Project_created = Project.AddMember("created", _DateTime)
-
-	Project_vpcConfig = Project.AddMember("vpcConfig", VpcConfig)
-
-	Project_environmentVariables = Project.AddMember("environmentVariables", _EnvironmentVariables)
-
-	Project_executionRoleArn = Project.AddMember("executionRoleArn", _AmazonRoleResourceName)
-
-	_Projects_member = _Projects.AddMember("member", Project)
-
-	Radios_wifi = Radios.AddMember("wifi", _Boolean)
-
-	Radios_bluetooth = Radios.AddMember("bluetooth", _Boolean)
-
-	Radios_nfc = Radios.AddMember("nfc", _Boolean)
-
-	Radios_gps = Radios.AddMember("gps", _Boolean)
-
-	RemoteAccessEndpoints_remoteDriverEndpoint = RemoteAccessEndpoints.AddMember("remoteDriverEndpoint", _SensitiveURL)
-
-	RemoteAccessEndpoints_interactiveEndpoint = RemoteAccessEndpoints.AddMember("interactiveEndpoint", _SensitiveURL)
-
-	RemoteAccessSession_arn = RemoteAccessSession.AddMember("arn", _AmazonResourceName)
-
-	RemoteAccessSession_name = RemoteAccessSession.AddMember("name", _Name)
-
-	RemoteAccessSession_created = RemoteAccessSession.AddMember("created", _DateTime)
-
-	RemoteAccessSession_status = RemoteAccessSession.AddMember("status", ExecutionStatus)
-
-	RemoteAccessSession_result = RemoteAccessSession.AddMember("result", ExecutionResult)
-
-	RemoteAccessSession_message = RemoteAccessSession.AddMember("message", _Message)
-
-	RemoteAccessSession_started = RemoteAccessSession.AddMember("started", _DateTime)
-
-	RemoteAccessSession_stopped = RemoteAccessSession.AddMember("stopped", _DateTime)
-
-	RemoteAccessSession_device = RemoteAccessSession.AddMember("device", Device)
-
-	RemoteAccessSession_instanceArn = RemoteAccessSession.AddMember("instanceArn", _AmazonResourceName)
-
-	RemoteAccessSession_billingMethod = RemoteAccessSession.AddMember("billingMethod", BillingMethod)
-
-	RemoteAccessSession_deviceMinutes = RemoteAccessSession.AddMember("deviceMinutes", DeviceMinutes)
-
-	RemoteAccessSession_endpoint = RemoteAccessSession.AddMember("endpoint", _String)
-
-	RemoteAccessSession_deviceUdid = RemoteAccessSession.AddMember("deviceUdid", _String)
-
-	RemoteAccessSession_interactionMode = RemoteAccessSession.AddMember("interactionMode", InteractionMode)
-
-	RemoteAccessSession_skipAppResign = RemoteAccessSession.AddMember("skipAppResign", _SkipAppResign)
-
-	RemoteAccessSession_vpcConfig = RemoteAccessSession.AddMember("vpcConfig", VpcConfig)
-
-	RemoteAccessSession_deviceProxy = RemoteAccessSession.AddMember("deviceProxy", DeviceProxy)
-
-	RemoteAccessSession_appUpload = RemoteAccessSession.AddMember("appUpload", _AmazonResourceName)
-
-	RemoteAccessSession_endpoints = RemoteAccessSession.AddMember("endpoints", RemoteAccessEndpoints)
-
-	_RemoteAccessSessions_member = _RemoteAccessSessions.AddMember("member", RemoteAccessSession)
-
-	RunInsights_status = RunInsights.AddMember("status", ReportStatus)
-
-	RunInsights_jobReport = RunInsights.AddMember("jobReport", JobReport)
-
-	Run_arn = Run.AddMember("arn", _AmazonResourceName)
-
-	Run_name = Run.AddMember("name", _Name)
-
-	Run_type = Run.AddMember("type", TestType)
-
-	Run_platform = Run.AddMember("platform", DevicePlatform)
-
-	Run_created = Run.AddMember("created", _DateTime)
-
-	Run_status = Run.AddMember("status", ExecutionStatus)
-
-	Run_result = Run.AddMember("result", ExecutionResult)
-
-	Run_started = Run.AddMember("started", _DateTime)
-
-	Run_stopped = Run.AddMember("stopped", _DateTime)
-
-	Run_counters = Run.AddMember("counters", Counters)
-
-	Run_message = Run.AddMember("message", _Message)
-
-	Run_totalJobs = Run.AddMember("totalJobs", _Integer)
-
-	Run_completedJobs = Run.AddMember("completedJobs", _Integer)
-
-	Run_billingMethod = Run.AddMember("billingMethod", BillingMethod)
-
-	Run_deviceMinutes = Run.AddMember("deviceMinutes", DeviceMinutes)
-
-	Run_networkProfile = Run.AddMember("networkProfile", NetworkProfile)
-
-	Run_deviceProxy = Run.AddMember("deviceProxy", DeviceProxy)
-
-	Run_parsingResultUrl = Run.AddMember("parsingResultUrl", _String)
-
-	Run_resultCode = Run.AddMember("resultCode", ExecutionResultCode)
-
-	Run_seed = Run.AddMember("seed", _Integer)
-
-	Run_appUpload = Run.AddMember("appUpload", _AmazonResourceName)
-
-	Run_eventCount = Run.AddMember("eventCount", _Integer)
-
-	Run_jobTimeoutMinutes = Run.AddMember("jobTimeoutMinutes", _JobTimeoutMinutes)
-
-	Run_devicePoolArn = Run.AddMember("devicePoolArn", _AmazonResourceName)
-
-	Run_locale = Run.AddMember("locale", _String)
-
-	Run_radios = Run.AddMember("radios", Radios)
-
-	Run_location = Run.AddMember("location", Location)
-
-	Run_customerArtifactPaths = Run.AddMember("customerArtifactPaths", CustomerArtifactPaths)
-
-	Run_webUrl = Run.AddMember("webUrl", _String)
-
-	Run_skipAppResign = Run.AddMember("skipAppResign", _SkipAppResign)
-
-	Run_testSpecArn = Run.AddMember("testSpecArn", _AmazonResourceName)
-
-	Run_deviceSelectionResult = Run.AddMember("deviceSelectionResult", DeviceSelectionResult)
-
-	Run_vpcConfig = Run.AddMember("vpcConfig", VpcConfig)
-
-	Run_executionRoleArn = Run.AddMember("executionRoleArn", _AmazonRoleResourceName)
-
-	Run_environmentVariables = Run.AddMember("environmentVariables", _EnvironmentVariables)
-
-	Run_insightsTypes = Run.AddMember("insightsTypes", _InsightsTypes)
-
-	Run_insights = Run.AddMember("insights", RunInsights)
-
-	_Runs_member = _Runs.AddMember("member", Run)
-
-	SampleType_CPU = SampleType.AddMember("CPU", smithyprelude.Unit)
-
-	SampleType_MEMORY = SampleType.AddMember("MEMORY", smithyprelude.Unit)
-
-	SampleType_THREADS = SampleType.AddMember("THREADS", smithyprelude.Unit)
-
-	SampleType_RX_RATE = SampleType.AddMember("RX_RATE", smithyprelude.Unit)
-
-	SampleType_TX_RATE = SampleType.AddMember("TX_RATE", smithyprelude.Unit)
-
-	SampleType_RX = SampleType.AddMember("RX", smithyprelude.Unit)
-
-	SampleType_TX = SampleType.AddMember("TX", smithyprelude.Unit)
-
-	SampleType_NATIVE_FRAMES = SampleType.AddMember("NATIVE_FRAMES", smithyprelude.Unit)
-
-	SampleType_NATIVE_FPS = SampleType.AddMember("NATIVE_FPS", smithyprelude.Unit)
-
-	SampleType_NATIVE_MIN_DRAWTIME = SampleType.AddMember("NATIVE_MIN_DRAWTIME", smithyprelude.Unit)
-
-	SampleType_NATIVE_AVG_DRAWTIME = SampleType.AddMember("NATIVE_AVG_DRAWTIME", smithyprelude.Unit)
-
-	SampleType_NATIVE_MAX_DRAWTIME = SampleType.AddMember("NATIVE_MAX_DRAWTIME", smithyprelude.Unit)
-
-	SampleType_OPENGL_FRAMES = SampleType.AddMember("OPENGL_FRAMES", smithyprelude.Unit)
-
-	SampleType_OPENGL_FPS = SampleType.AddMember("OPENGL_FPS", smithyprelude.Unit)
-
-	SampleType_OPENGL_MIN_DRAWTIME = SampleType.AddMember("OPENGL_MIN_DRAWTIME", smithyprelude.Unit)
-
-	SampleType_OPENGL_AVG_DRAWTIME = SampleType.AddMember("OPENGL_AVG_DRAWTIME", smithyprelude.Unit)
-
-	SampleType_OPENGL_MAX_DRAWTIME = SampleType.AddMember("OPENGL_MAX_DRAWTIME", smithyprelude.Unit)
-
-	Sample_arn = Sample.AddMember("arn", _AmazonResourceName)
-
-	Sample_type = Sample.AddMember("type", SampleType)
-
-	Sample_url = Sample.AddMember("url", _URL)
-
-	_Samples_member = _Samples.AddMember("member", Sample)
-
-	ScheduleRunConfiguration_extraDataPackageArn = ScheduleRunConfiguration.AddMember("extraDataPackageArn", _AmazonResourceName)
-
-	ScheduleRunConfiguration_networkProfileArn = ScheduleRunConfiguration.AddMember("networkProfileArn", _AmazonResourceName)
-
-	ScheduleRunConfiguration_locale = ScheduleRunConfiguration.AddMember("locale", _String)
-
-	ScheduleRunConfiguration_location = ScheduleRunConfiguration.AddMember("location", Location)
-
-	ScheduleRunConfiguration_vpceConfigurationArns = ScheduleRunConfiguration.AddMember("vpceConfigurationArns", _AmazonResourceNames)
-
-	ScheduleRunConfiguration_deviceProxy = ScheduleRunConfiguration.AddMember("deviceProxy", DeviceProxy)
-
-	ScheduleRunConfiguration_customerArtifactPaths = ScheduleRunConfiguration.AddMember("customerArtifactPaths", CustomerArtifactPaths)
-
-	ScheduleRunConfiguration_radios = ScheduleRunConfiguration.AddMember("radios", Radios)
-
-	ScheduleRunConfiguration_auxiliaryApps = ScheduleRunConfiguration.AddMember("auxiliaryApps", _AmazonResourceNames)
-
-	ScheduleRunConfiguration_billingMethod = ScheduleRunConfiguration.AddMember("billingMethod", BillingMethod)
-
-	ScheduleRunConfiguration_environmentVariables = ScheduleRunConfiguration.AddMember("environmentVariables", _EnvironmentVariables)
-
-	ScheduleRunConfiguration_executionRoleArn = ScheduleRunConfiguration.AddMember("executionRoleArn", _AmazonRoleResourceName)
-
-	ScheduleRunConfiguration_insightsTypes = ScheduleRunConfiguration.AddMember("insightsTypes", _InsightsTypes)
-
-	_TestParameters_key = _TestParameters.AddMember("key", _String)
-
-	_TestParameters_value = _TestParameters.AddMember("value", _String)
-
-	ScheduleRunTest_type = ScheduleRunTest.AddMember("type", TestType)
-
-	ScheduleRunTest_testPackageArn = ScheduleRunTest.AddMember("testPackageArn", _AmazonResourceName)
-
-	ScheduleRunTest_testSpecArn = ScheduleRunTest.AddMember("testSpecArn", _AmazonResourceName)
-
-	ScheduleRunTest_filter = ScheduleRunTest.AddMember("filter", _Filter)
-
-	ScheduleRunTest_parameters = ScheduleRunTest.AddMember("parameters", _TestParameters)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _NonEmptyString)
-
-	ServiceAccountException_message = ServiceAccountException.AddMember("message", _Message)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _NonEmptyString)
-
-	Suite_arn = Suite.AddMember("arn", _AmazonResourceName)
-
-	Suite_name = Suite.AddMember("name", _Name)
-
-	Suite_type = Suite.AddMember("type", TestType)
-
-	Suite_created = Suite.AddMember("created", _DateTime)
-
-	Suite_status = Suite.AddMember("status", ExecutionStatus)
-
-	Suite_result = Suite.AddMember("result", ExecutionResult)
-
-	Suite_started = Suite.AddMember("started", _DateTime)
-
-	Suite_stopped = Suite.AddMember("stopped", _DateTime)
-
-	Suite_counters = Suite.AddMember("counters", Counters)
-
-	Suite_message = Suite.AddMember("message", _Message)
-
-	Suite_deviceMinutes = Suite.AddMember("deviceMinutes", DeviceMinutes)
-
-	_Suites_member = _Suites.AddMember("member", Suite)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TagOperationException_message = TagOperationException.AddMember("message", _ExceptionMessage)
-
-	TagOperationException_resourceName = TagOperationException.AddMember("resourceName", _AmazonResourceName)
-
-	TagPolicyException_message = TagPolicyException.AddMember("message", _ExceptionMessage)
-
-	TagPolicyException_resourceName = TagPolicyException.AddMember("resourceName", _AmazonResourceName)
-
-	Test_arn = Test.AddMember("arn", _AmazonResourceName)
-
-	Test_name = Test.AddMember("name", _Name)
-
-	Test_type = Test.AddMember("type", TestType)
-
-	Test_created = Test.AddMember("created", _DateTime)
-
-	Test_status = Test.AddMember("status", ExecutionStatus)
-
-	Test_result = Test.AddMember("result", ExecutionResult)
-
-	Test_started = Test.AddMember("started", _DateTime)
-
-	Test_stopped = Test.AddMember("stopped", _DateTime)
-
-	Test_counters = Test.AddMember("counters", Counters)
-
-	Test_message = Test.AddMember("message", _Message)
-
-	Test_deviceMinutes = Test.AddMember("deviceMinutes", DeviceMinutes)
-
-	TestGridVpcConfig_securityGroupIds = TestGridVpcConfig.AddMember("securityGroupIds", _SecurityGroupIds)
-
-	TestGridVpcConfig_subnetIds = TestGridVpcConfig.AddMember("subnetIds", _SubnetIds)
-
-	TestGridVpcConfig_vpcId = TestGridVpcConfig.AddMember("vpcId", _NonEmptyString)
-
-	TestGridProject_arn = TestGridProject.AddMember("arn", _DeviceFarmArn)
-
-	TestGridProject_name = TestGridProject.AddMember("name", _String)
-
-	TestGridProject_description = TestGridProject.AddMember("description", _String)
-
-	TestGridProject_vpcConfig = TestGridProject.AddMember("vpcConfig", TestGridVpcConfig)
-
-	TestGridProject_created = TestGridProject.AddMember("created", _DateTime)
-
-	_TestGridProjects_member = _TestGridProjects.AddMember("member", TestGridProject)
-
-	TestGridSessionStatus_ACTIVE = TestGridSessionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	TestGridSessionStatus_CLOSED = TestGridSessionStatus.AddMember("CLOSED", smithyprelude.Unit)
-
-	TestGridSessionStatus_ERRORED = TestGridSessionStatus.AddMember("ERRORED", smithyprelude.Unit)
-
-	TestGridSession_arn = TestGridSession.AddMember("arn", _DeviceFarmArn)
-
-	TestGridSession_status = TestGridSession.AddMember("status", TestGridSessionStatus)
-
-	TestGridSession_created = TestGridSession.AddMember("created", _DateTime)
-
-	TestGridSession_ended = TestGridSession.AddMember("ended", _DateTime)
-
-	TestGridSession_billingMinutes = TestGridSession.AddMember("billingMinutes", _Double)
-
-	TestGridSession_seleniumProperties = TestGridSession.AddMember("seleniumProperties", _String)
-
-	TestGridSessionAction_action = TestGridSessionAction.AddMember("action", _String)
-
-	TestGridSessionAction_started = TestGridSessionAction.AddMember("started", _DateTime)
-
-	TestGridSessionAction_duration = TestGridSessionAction.AddMember("duration", _Long)
-
-	TestGridSessionAction_statusCode = TestGridSessionAction.AddMember("statusCode", _String)
-
-	TestGridSessionAction_requestMethod = TestGridSessionAction.AddMember("requestMethod", _String)
-
-	_TestGridSessionActions_member = _TestGridSessionActions.AddMember("member", TestGridSessionAction)
-
-	TestGridSessionArtifactType_UNKNOWN = TestGridSessionArtifactType.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	TestGridSessionArtifactType_VIDEO = TestGridSessionArtifactType.AddMember("VIDEO", smithyprelude.Unit)
-
-	TestGridSessionArtifactType_SELENIUM_LOG = TestGridSessionArtifactType.AddMember("SELENIUM_LOG", smithyprelude.Unit)
-
-	TestGridSessionArtifact_filename = TestGridSessionArtifact.AddMember("filename", _String)
-
-	TestGridSessionArtifact_type = TestGridSessionArtifact.AddMember("type", TestGridSessionArtifactType)
-
-	TestGridSessionArtifact_url = TestGridSessionArtifact.AddMember("url", _SensitiveString)
-
-	TestGridSessionArtifactCategory_VIDEO = TestGridSessionArtifactCategory.AddMember("VIDEO", smithyprelude.Unit)
-
-	TestGridSessionArtifactCategory_LOG = TestGridSessionArtifactCategory.AddMember("LOG", smithyprelude.Unit)
-
-	_TestGridSessionArtifacts_member = _TestGridSessionArtifacts.AddMember("member", TestGridSessionArtifact)
-
-	_TestGridSessions_member = _TestGridSessions.AddMember("member", TestGridSession)
-
-	_Tests_member = _Tests.AddMember("member", Test)
-
-	TooManyTagsException_message = TooManyTagsException.AddMember("message", _ExceptionMessage)
-
-	TooManyTagsException_resourceName = TooManyTagsException.AddMember("resourceName", _AmazonResourceName)
-
-	UniqueProblem_message = UniqueProblem.AddMember("message", _Message)
-
-	UniqueProblem_problems = UniqueProblem.AddMember("problems", _Problems)
-
-	_UniqueProblems_member = _UniqueProblems.AddMember("member", UniqueProblem)
-
-	_UniqueProblemsByExecutionResultMap_key = _UniqueProblemsByExecutionResultMap.AddMember("key", ExecutionResult)
-
-	_UniqueProblemsByExecutionResultMap_value = _UniqueProblemsByExecutionResultMap.AddMember("value", _UniqueProblems)
-
-	UploadType_ANDROID_APP = UploadType.AddMember("ANDROID_APP", smithyprelude.Unit)
-
-	UploadType_IOS_APP = UploadType.AddMember("IOS_APP", smithyprelude.Unit)
-
-	UploadType_WEB_APP = UploadType.AddMember("WEB_APP", smithyprelude.Unit)
-
-	UploadType_EXTERNAL_DATA = UploadType.AddMember("EXTERNAL_DATA", smithyprelude.Unit)
-
-	UploadType_APPIUM_JAVA_JUNIT_TEST_PACKAGE = UploadType.AddMember("APPIUM_JAVA_JUNIT_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_JAVA_TESTNG_TEST_PACKAGE = UploadType.AddMember("APPIUM_JAVA_TESTNG_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_PYTHON_TEST_PACKAGE = UploadType.AddMember("APPIUM_PYTHON_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_NODE_TEST_PACKAGE = UploadType.AddMember("APPIUM_NODE_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_RUBY_TEST_PACKAGE = UploadType.AddMember("APPIUM_RUBY_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE = UploadType.AddMember("APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE = UploadType.AddMember("APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_PYTHON_TEST_PACKAGE = UploadType.AddMember("APPIUM_WEB_PYTHON_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_NODE_TEST_PACKAGE = UploadType.AddMember("APPIUM_WEB_NODE_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_RUBY_TEST_PACKAGE = UploadType.AddMember("APPIUM_WEB_RUBY_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_CALABASH_TEST_PACKAGE = UploadType.AddMember("CALABASH_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_INSTRUMENTATION_TEST_PACKAGE = UploadType.AddMember("INSTRUMENTATION_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_UIAUTOMATION_TEST_PACKAGE = UploadType.AddMember("UIAUTOMATION_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_UIAUTOMATOR_TEST_PACKAGE = UploadType.AddMember("UIAUTOMATOR_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_XCTEST_TEST_PACKAGE = UploadType.AddMember("XCTEST_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_XCTEST_UI_TEST_PACKAGE = UploadType.AddMember("XCTEST_UI_TEST_PACKAGE", smithyprelude.Unit)
-
-	UploadType_APPIUM_JAVA_JUNIT_TEST_SPEC = UploadType.AddMember("APPIUM_JAVA_JUNIT_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_JAVA_TESTNG_TEST_SPEC = UploadType.AddMember("APPIUM_JAVA_TESTNG_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_PYTHON_TEST_SPEC = UploadType.AddMember("APPIUM_PYTHON_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_NODE_TEST_SPEC = UploadType.AddMember("APPIUM_NODE_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_RUBY_TEST_SPEC = UploadType.AddMember("APPIUM_RUBY_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_SPEC = UploadType.AddMember("APPIUM_WEB_JAVA_JUNIT_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_SPEC = UploadType.AddMember("APPIUM_WEB_JAVA_TESTNG_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_PYTHON_TEST_SPEC = UploadType.AddMember("APPIUM_WEB_PYTHON_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_NODE_TEST_SPEC = UploadType.AddMember("APPIUM_WEB_NODE_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_APPIUM_WEB_RUBY_TEST_SPEC = UploadType.AddMember("APPIUM_WEB_RUBY_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_INSTRUMENTATION_TEST_SPEC = UploadType.AddMember("INSTRUMENTATION_TEST_SPEC", smithyprelude.Unit)
-
-	UploadType_XCTEST_UI_TEST_SPEC = UploadType.AddMember("XCTEST_UI_TEST_SPEC", smithyprelude.Unit)
-
-	UploadStatus_INITIALIZED = UploadStatus.AddMember("INITIALIZED", smithyprelude.Unit)
-
-	UploadStatus_PROCESSING = UploadStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	UploadStatus_SUCCEEDED = UploadStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	UploadStatus_FAILED = UploadStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	UploadCategory_CURATED = UploadCategory.AddMember("CURATED", smithyprelude.Unit)
-
-	UploadCategory_PRIVATE = UploadCategory.AddMember("PRIVATE", smithyprelude.Unit)
-
-	Upload_arn = Upload.AddMember("arn", _AmazonResourceName)
-
-	Upload_name = Upload.AddMember("name", _Name)
-
-	Upload_created = Upload.AddMember("created", _DateTime)
-
-	Upload_type = Upload.AddMember("type", UploadType)
-
-	Upload_status = Upload.AddMember("status", UploadStatus)
-
-	Upload_url = Upload.AddMember("url", _SensitiveURL)
-
-	Upload_metadata = Upload.AddMember("metadata", _Metadata)
-
-	Upload_contentType = Upload.AddMember("contentType", _ContentType)
-
-	Upload_message = Upload.AddMember("message", _Message)
-
-	Upload_category = Upload.AddMember("category", UploadCategory)
-
-	_Uploads_member = _Uploads.AddMember("member", Upload)
-
-	VPCEConfiguration_arn = VPCEConfiguration.AddMember("arn", _AmazonResourceName)
-
-	VPCEConfiguration_vpceConfigurationName = VPCEConfiguration.AddMember("vpceConfigurationName", _VPCEConfigurationName)
-
-	VPCEConfiguration_vpceServiceName = VPCEConfiguration.AddMember("vpceServiceName", _VPCEServiceName)
-
-	VPCEConfiguration_serviceDnsName = VPCEConfiguration.AddMember("serviceDnsName", _ServiceDnsName)
-
-	VPCEConfiguration_vpceConfigurationDescription = VPCEConfiguration.AddMember("vpceConfigurationDescription", _VPCEConfigurationDescription)
-
-	_VPCEConfigurations_member = _VPCEConfigurations.AddMember("member", VPCEConfiguration)
-
-	CreateDevicePoolRequest_projectArn = CreateDevicePoolRequest.AddMember("projectArn", _AmazonResourceName)
-
-	CreateDevicePoolRequest_name = CreateDevicePoolRequest.AddMember("name", _Name)
-
-	CreateDevicePoolRequest_description = CreateDevicePoolRequest.AddMember("description", _Message)
-
-	CreateDevicePoolRequest_rules = CreateDevicePoolRequest.AddMember("rules", _Rules)
-
-	CreateDevicePoolRequest_maxDevices = CreateDevicePoolRequest.AddMember("maxDevices", _Integer)
-
-	CreateDevicePoolResult_devicePool = CreateDevicePoolResult.AddMember("devicePool", DevicePool)
-
-	CreateInstanceProfileRequest_name = CreateInstanceProfileRequest.AddMember("name", _Name)
-
-	CreateInstanceProfileRequest_description = CreateInstanceProfileRequest.AddMember("description", _Message)
-
-	CreateInstanceProfileRequest_packageCleanup = CreateInstanceProfileRequest.AddMember("packageCleanup", _Boolean)
-
-	CreateInstanceProfileRequest_excludeAppPackagesFromCleanup = CreateInstanceProfileRequest.AddMember("excludeAppPackagesFromCleanup", _PackageIds)
-
-	CreateInstanceProfileRequest_rebootAfterUse = CreateInstanceProfileRequest.AddMember("rebootAfterUse", _Boolean)
-
-	CreateInstanceProfileResult_instanceProfile = CreateInstanceProfileResult.AddMember("instanceProfile", InstanceProfile)
-
-	CreateNetworkProfileRequest_projectArn = CreateNetworkProfileRequest.AddMember("projectArn", _AmazonResourceName)
-
-	CreateNetworkProfileRequest_name = CreateNetworkProfileRequest.AddMember("name", _Name)
-
-	CreateNetworkProfileRequest_description = CreateNetworkProfileRequest.AddMember("description", _Message)
-
-	CreateNetworkProfileRequest_type = CreateNetworkProfileRequest.AddMember("type", NetworkProfileType)
-
-	CreateNetworkProfileRequest_uplinkBandwidthBits = CreateNetworkProfileRequest.AddMember("uplinkBandwidthBits", _Long)
-
-	CreateNetworkProfileRequest_downlinkBandwidthBits = CreateNetworkProfileRequest.AddMember("downlinkBandwidthBits", _Long)
-
-	CreateNetworkProfileRequest_uplinkDelayMs = CreateNetworkProfileRequest.AddMember("uplinkDelayMs", _Long)
-
-	CreateNetworkProfileRequest_downlinkDelayMs = CreateNetworkProfileRequest.AddMember("downlinkDelayMs", _Long)
-
-	CreateNetworkProfileRequest_uplinkJitterMs = CreateNetworkProfileRequest.AddMember("uplinkJitterMs", _Long)
-
-	CreateNetworkProfileRequest_downlinkJitterMs = CreateNetworkProfileRequest.AddMember("downlinkJitterMs", _Long)
-
-	CreateNetworkProfileRequest_uplinkLossPercent = CreateNetworkProfileRequest.AddMember("uplinkLossPercent", _PercentInteger)
-
-	CreateNetworkProfileRequest_downlinkLossPercent = CreateNetworkProfileRequest.AddMember("downlinkLossPercent", _PercentInteger)
-
-	CreateNetworkProfileResult_networkProfile = CreateNetworkProfileResult.AddMember("networkProfile", NetworkProfile)
-
-	CreateProjectRequest_name = CreateProjectRequest.AddMember("name", _Name)
-
-	CreateProjectRequest_defaultJobTimeoutMinutes = CreateProjectRequest.AddMember("defaultJobTimeoutMinutes", _JobTimeoutMinutes)
-
-	CreateProjectRequest_vpcConfig = CreateProjectRequest.AddMember("vpcConfig", VpcConfig)
-
-	CreateProjectRequest_environmentVariables = CreateProjectRequest.AddMember("environmentVariables", _EnvironmentVariables)
-
-	CreateProjectRequest_executionRoleArn = CreateProjectRequest.AddMember("executionRoleArn", _AmazonRoleResourceName)
-
-	CreateProjectResult_project = CreateProjectResult.AddMember("project", Project)
-
-	CreateRemoteAccessSessionRequest_projectArn = CreateRemoteAccessSessionRequest.AddMember("projectArn", _AmazonResourceName)
-
-	CreateRemoteAccessSessionRequest_deviceArn = CreateRemoteAccessSessionRequest.AddMember("deviceArn", _AmazonResourceName)
-
-	CreateRemoteAccessSessionRequest_appArn = CreateRemoteAccessSessionRequest.AddMember("appArn", _AmazonResourceName)
-
-	CreateRemoteAccessSessionRequest_instanceArn = CreateRemoteAccessSessionRequest.AddMember("instanceArn", _AmazonResourceName)
-
-	CreateRemoteAccessSessionRequest_name = CreateRemoteAccessSessionRequest.AddMember("name", _Name)
-
-	CreateRemoteAccessSessionRequest_configuration = CreateRemoteAccessSessionRequest.AddMember("configuration", CreateRemoteAccessSessionConfiguration)
-
-	CreateRemoteAccessSessionRequest_interactionMode = CreateRemoteAccessSessionRequest.AddMember("interactionMode", InteractionMode)
-
-	CreateRemoteAccessSessionRequest_skipAppResign = CreateRemoteAccessSessionRequest.AddMember("skipAppResign", _Boolean)
-
-	CreateRemoteAccessSessionResult_remoteAccessSession = CreateRemoteAccessSessionResult.AddMember("remoteAccessSession", RemoteAccessSession)
-
-	CreateTestGridProjectRequest_name = CreateTestGridProjectRequest.AddMember("name", _ResourceName)
-
-	CreateTestGridProjectRequest_description = CreateTestGridProjectRequest.AddMember("description", _ResourceDescription)
-
-	CreateTestGridProjectRequest_vpcConfig = CreateTestGridProjectRequest.AddMember("vpcConfig", TestGridVpcConfig)
-
-	CreateTestGridProjectResult_testGridProject = CreateTestGridProjectResult.AddMember("testGridProject", TestGridProject)
-
-	CreateTestGridUrlRequest_projectArn = CreateTestGridUrlRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	CreateTestGridUrlRequest_expiresInSeconds = CreateTestGridUrlRequest.AddMember("expiresInSeconds", _TestGridUrlExpiresInSecondsInput)
-
-	CreateTestGridUrlResult_url = CreateTestGridUrlResult.AddMember("url", _SensitiveString)
-
-	CreateTestGridUrlResult_expires = CreateTestGridUrlResult.AddMember("expires", _DateTime)
-
-	CreateUploadRequest_projectArn = CreateUploadRequest.AddMember("projectArn", _AmazonResourceName)
-
-	CreateUploadRequest_name = CreateUploadRequest.AddMember("name", _Name)
-
-	CreateUploadRequest_type = CreateUploadRequest.AddMember("type", UploadType)
-
-	CreateUploadRequest_contentType = CreateUploadRequest.AddMember("contentType", _ContentType)
-
-	CreateUploadResult_upload = CreateUploadResult.AddMember("upload", Upload)
-
-	CreateVPCEConfigurationRequest_vpceConfigurationName = CreateVPCEConfigurationRequest.AddMember("vpceConfigurationName", _VPCEConfigurationName)
-
-	CreateVPCEConfigurationRequest_vpceServiceName = CreateVPCEConfigurationRequest.AddMember("vpceServiceName", _VPCEServiceName)
-
-	CreateVPCEConfigurationRequest_serviceDnsName = CreateVPCEConfigurationRequest.AddMember("serviceDnsName", _ServiceDnsName)
-
-	CreateVPCEConfigurationRequest_vpceConfigurationDescription = CreateVPCEConfigurationRequest.AddMember("vpceConfigurationDescription", _VPCEConfigurationDescription)
-
-	CreateVPCEConfigurationResult_vpceConfiguration = CreateVPCEConfigurationResult.AddMember("vpceConfiguration", VPCEConfiguration)
-
-	DeleteDevicePoolRequest_arn = DeleteDevicePoolRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteInstanceProfileRequest_arn = DeleteInstanceProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteNetworkProfileRequest_arn = DeleteNetworkProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteProjectRequest_arn = DeleteProjectRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteRemoteAccessSessionRequest_arn = DeleteRemoteAccessSessionRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteRunRequest_arn = DeleteRunRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteTestGridProjectRequest_projectArn = DeleteTestGridProjectRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	DeleteUploadRequest_arn = DeleteUploadRequest.AddMember("arn", _AmazonResourceName)
-
-	DeleteVPCEConfigurationRequest_arn = DeleteVPCEConfigurationRequest.AddMember("arn", _AmazonResourceName)
-
-	GetAccountSettingsResult_accountSettings = GetAccountSettingsResult.AddMember("accountSettings", AccountSettings)
-
-	GetDeviceRequest_arn = GetDeviceRequest.AddMember("arn", _AmazonResourceName)
-
-	GetDeviceInstanceRequest_arn = GetDeviceInstanceRequest.AddMember("arn", _AmazonResourceName)
-
-	GetDeviceInstanceResult_deviceInstance = GetDeviceInstanceResult.AddMember("deviceInstance", DeviceInstance)
-
-	GetDeviceResult_device = GetDeviceResult.AddMember("device", Device)
-
-	GetDevicePoolCompatibilityRequest_devicePoolArn = GetDevicePoolCompatibilityRequest.AddMember("devicePoolArn", _AmazonResourceName)
-
-	GetDevicePoolCompatibilityRequest_appArn = GetDevicePoolCompatibilityRequest.AddMember("appArn", _AmazonResourceName)
-
-	GetDevicePoolCompatibilityRequest_testType = GetDevicePoolCompatibilityRequest.AddMember("testType", TestType)
-
-	GetDevicePoolCompatibilityRequest_test = GetDevicePoolCompatibilityRequest.AddMember("test", ScheduleRunTest)
-
-	GetDevicePoolCompatibilityRequest_configuration = GetDevicePoolCompatibilityRequest.AddMember("configuration", ScheduleRunConfiguration)
-
-	GetDevicePoolCompatibilityRequest_projectArn = GetDevicePoolCompatibilityRequest.AddMember("projectArn", _AmazonResourceName)
-
-	GetDevicePoolCompatibilityResult_compatibleDevices = GetDevicePoolCompatibilityResult.AddMember("compatibleDevices", _DevicePoolCompatibilityResults)
-
-	GetDevicePoolCompatibilityResult_incompatibleDevices = GetDevicePoolCompatibilityResult.AddMember("incompatibleDevices", _DevicePoolCompatibilityResults)
-
-	GetDevicePoolRequest_arn = GetDevicePoolRequest.AddMember("arn", _AmazonResourceName)
-
-	GetDevicePoolResult_devicePool = GetDevicePoolResult.AddMember("devicePool", DevicePool)
-
-	GetInstanceProfileRequest_arn = GetInstanceProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	GetInstanceProfileResult_instanceProfile = GetInstanceProfileResult.AddMember("instanceProfile", InstanceProfile)
-
-	GetJobRequest_arn = GetJobRequest.AddMember("arn", _AmazonResourceName)
-
-	GetJobResult_job = GetJobResult.AddMember("job", Job)
-
-	GetNetworkProfileRequest_arn = GetNetworkProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	GetNetworkProfileResult_networkProfile = GetNetworkProfileResult.AddMember("networkProfile", NetworkProfile)
-
-	GetOfferingStatusRequest_nextToken = GetOfferingStatusRequest.AddMember("nextToken", _PaginationToken)
-
-	GetOfferingStatusResult_current = GetOfferingStatusResult.AddMember("current", _OfferingStatusMap)
-
-	GetOfferingStatusResult_nextPeriod = GetOfferingStatusResult.AddMember("nextPeriod", _OfferingStatusMap)
-
-	GetOfferingStatusResult_nextToken = GetOfferingStatusResult.AddMember("nextToken", _PaginationToken)
-
-	GetProjectRequest_arn = GetProjectRequest.AddMember("arn", _AmazonResourceName)
-
-	GetProjectResult_project = GetProjectResult.AddMember("project", Project)
-
-	GetRemoteAccessSessionRequest_arn = GetRemoteAccessSessionRequest.AddMember("arn", _AmazonResourceName)
-
-	GetRemoteAccessSessionResult_remoteAccessSession = GetRemoteAccessSessionResult.AddMember("remoteAccessSession", RemoteAccessSession)
-
-	GetRunRequest_arn = GetRunRequest.AddMember("arn", _AmazonResourceName)
-
-	GetRunResult_run = GetRunResult.AddMember("run", Run)
-
-	GetSuiteRequest_arn = GetSuiteRequest.AddMember("arn", _AmazonResourceName)
-
-	GetSuiteResult_suite = GetSuiteResult.AddMember("suite", Suite)
-
-	GetTestGridProjectRequest_projectArn = GetTestGridProjectRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	GetTestGridProjectResult_testGridProject = GetTestGridProjectResult.AddMember("testGridProject", TestGridProject)
-
-	GetTestGridSessionRequest_projectArn = GetTestGridSessionRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	GetTestGridSessionRequest_sessionId = GetTestGridSessionRequest.AddMember("sessionId", _ResourceId)
-
-	GetTestGridSessionRequest_sessionArn = GetTestGridSessionRequest.AddMember("sessionArn", _DeviceFarmArn)
-
-	GetTestGridSessionResult_testGridSession = GetTestGridSessionResult.AddMember("testGridSession", TestGridSession)
-
-	GetTestRequest_arn = GetTestRequest.AddMember("arn", _AmazonResourceName)
-
-	GetTestResult_test = GetTestResult.AddMember("test", Test)
-
-	GetUploadRequest_arn = GetUploadRequest.AddMember("arn", _AmazonResourceName)
-
-	GetUploadResult_upload = GetUploadResult.AddMember("upload", Upload)
-
-	GetVPCEConfigurationRequest_arn = GetVPCEConfigurationRequest.AddMember("arn", _AmazonResourceName)
-
-	GetVPCEConfigurationResult_vpceConfiguration = GetVPCEConfigurationResult.AddMember("vpceConfiguration", VPCEConfiguration)
-
-	InstallToRemoteAccessSessionRequest_remoteAccessSessionArn = InstallToRemoteAccessSessionRequest.AddMember("remoteAccessSessionArn", _AmazonResourceName)
-
-	InstallToRemoteAccessSessionRequest_appArn = InstallToRemoteAccessSessionRequest.AddMember("appArn", _AmazonResourceName)
-
-	InstallToRemoteAccessSessionResult_appUpload = InstallToRemoteAccessSessionResult.AddMember("appUpload", Upload)
-
-	ListArtifactsRequest_arn = ListArtifactsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListArtifactsRequest_type = ListArtifactsRequest.AddMember("type", ArtifactCategory)
-
-	ListArtifactsRequest_nextToken = ListArtifactsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListArtifactsResult_artifacts = ListArtifactsResult.AddMember("artifacts", _Artifacts)
-
-	ListArtifactsResult_nextToken = ListArtifactsResult.AddMember("nextToken", _PaginationToken)
-
-	ListDeviceInstancesRequest_maxResults = ListDeviceInstancesRequest.AddMember("maxResults", _Integer)
-
-	ListDeviceInstancesRequest_nextToken = ListDeviceInstancesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListDeviceInstancesResult_deviceInstances = ListDeviceInstancesResult.AddMember("deviceInstances", _DeviceInstances)
-
-	ListDeviceInstancesResult_nextToken = ListDeviceInstancesResult.AddMember("nextToken", _PaginationToken)
-
-	ListDevicePoolsRequest_arn = ListDevicePoolsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListDevicePoolsRequest_type = ListDevicePoolsRequest.AddMember("type", DevicePoolType)
-
-	ListDevicePoolsRequest_nextToken = ListDevicePoolsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListDevicePoolsResult_devicePools = ListDevicePoolsResult.AddMember("devicePools", _DevicePools)
-
-	ListDevicePoolsResult_nextToken = ListDevicePoolsResult.AddMember("nextToken", _PaginationToken)
-
-	ListDevicesRequest_arn = ListDevicesRequest.AddMember("arn", _AmazonResourceName)
-
-	ListDevicesRequest_nextToken = ListDevicesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListDevicesRequest_filters = ListDevicesRequest.AddMember("filters", _DeviceFilters)
-
-	ListDevicesResult_devices = ListDevicesResult.AddMember("devices", _Devices)
-
-	ListDevicesResult_nextToken = ListDevicesResult.AddMember("nextToken", _PaginationToken)
-
-	ListInstanceProfilesRequest_maxResults = ListInstanceProfilesRequest.AddMember("maxResults", _Integer)
-
-	ListInstanceProfilesRequest_nextToken = ListInstanceProfilesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListInstanceProfilesResult_instanceProfiles = ListInstanceProfilesResult.AddMember("instanceProfiles", _InstanceProfiles)
-
-	ListInstanceProfilesResult_nextToken = ListInstanceProfilesResult.AddMember("nextToken", _PaginationToken)
-
-	ListJobsRequest_arn = ListJobsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListJobsRequest_nextToken = ListJobsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListJobsResult_jobs = ListJobsResult.AddMember("jobs", _Jobs)
-
-	ListJobsResult_nextToken = ListJobsResult.AddMember("nextToken", _PaginationToken)
-
-	ListNetworkProfilesRequest_arn = ListNetworkProfilesRequest.AddMember("arn", _AmazonResourceName)
-
-	ListNetworkProfilesRequest_type = ListNetworkProfilesRequest.AddMember("type", NetworkProfileType)
-
-	ListNetworkProfilesRequest_nextToken = ListNetworkProfilesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListNetworkProfilesResult_networkProfiles = ListNetworkProfilesResult.AddMember("networkProfiles", _NetworkProfiles)
-
-	ListNetworkProfilesResult_nextToken = ListNetworkProfilesResult.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingPromotionsRequest_nextToken = ListOfferingPromotionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingPromotionsResult_offeringPromotions = ListOfferingPromotionsResult.AddMember("offeringPromotions", _OfferingPromotions)
-
-	ListOfferingPromotionsResult_nextToken = ListOfferingPromotionsResult.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingsRequest_nextToken = ListOfferingsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingsResult_offerings = ListOfferingsResult.AddMember("offerings", _Offerings)
-
-	ListOfferingsResult_nextToken = ListOfferingsResult.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingTransactionsRequest_nextToken = ListOfferingTransactionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListOfferingTransactionsResult_offeringTransactions = ListOfferingTransactionsResult.AddMember("offeringTransactions", _OfferingTransactions)
-
-	ListOfferingTransactionsResult_nextToken = ListOfferingTransactionsResult.AddMember("nextToken", _PaginationToken)
-
-	ListProjectsRequest_arn = ListProjectsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListProjectsRequest_nextToken = ListProjectsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListProjectsResult_projects = ListProjectsResult.AddMember("projects", _Projects)
-
-	ListProjectsResult_nextToken = ListProjectsResult.AddMember("nextToken", _PaginationToken)
-
-	ListRemoteAccessSessionsRequest_arn = ListRemoteAccessSessionsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListRemoteAccessSessionsRequest_nextToken = ListRemoteAccessSessionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListRemoteAccessSessionsResult_remoteAccessSessions = ListRemoteAccessSessionsResult.AddMember("remoteAccessSessions", _RemoteAccessSessions)
-
-	ListRemoteAccessSessionsResult_nextToken = ListRemoteAccessSessionsResult.AddMember("nextToken", _PaginationToken)
-
-	ListRunsRequest_arn = ListRunsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListRunsRequest_nextToken = ListRunsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListRunsResult_runs = ListRunsResult.AddMember("runs", _Runs)
-
-	ListRunsResult_nextToken = ListRunsResult.AddMember("nextToken", _PaginationToken)
-
-	ListSamplesRequest_arn = ListSamplesRequest.AddMember("arn", _AmazonResourceName)
-
-	ListSamplesRequest_nextToken = ListSamplesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListSamplesResult_samples = ListSamplesResult.AddMember("samples", _Samples)
-
-	ListSamplesResult_nextToken = ListSamplesResult.AddMember("nextToken", _PaginationToken)
-
-	ListSuitesRequest_arn = ListSuitesRequest.AddMember("arn", _AmazonResourceName)
-
-	ListSuitesRequest_nextToken = ListSuitesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListSuitesResult_suites = ListSuitesResult.AddMember("suites", _Suites)
-
-	ListSuitesResult_nextToken = ListSuitesResult.AddMember("nextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _DeviceFarmArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTestGridProjectsRequest_maxResult = ListTestGridProjectsRequest.AddMember("maxResult", _MaxPageSize)
-
-	ListTestGridProjectsRequest_nextToken = ListTestGridProjectsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridProjectsResult_testGridProjects = ListTestGridProjectsResult.AddMember("testGridProjects", _TestGridProjects)
-
-	ListTestGridProjectsResult_nextToken = ListTestGridProjectsResult.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionActionsRequest_sessionArn = ListTestGridSessionActionsRequest.AddMember("sessionArn", _DeviceFarmArn)
-
-	ListTestGridSessionActionsRequest_maxResult = ListTestGridSessionActionsRequest.AddMember("maxResult", _MaxPageSize)
-
-	ListTestGridSessionActionsRequest_nextToken = ListTestGridSessionActionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionActionsResult_actions = ListTestGridSessionActionsResult.AddMember("actions", _TestGridSessionActions)
-
-	ListTestGridSessionActionsResult_nextToken = ListTestGridSessionActionsResult.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionArtifactsRequest_sessionArn = ListTestGridSessionArtifactsRequest.AddMember("sessionArn", _DeviceFarmArn)
-
-	ListTestGridSessionArtifactsRequest_type = ListTestGridSessionArtifactsRequest.AddMember("type", TestGridSessionArtifactCategory)
-
-	ListTestGridSessionArtifactsRequest_maxResult = ListTestGridSessionArtifactsRequest.AddMember("maxResult", _MaxPageSize)
-
-	ListTestGridSessionArtifactsRequest_nextToken = ListTestGridSessionArtifactsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionArtifactsResult_artifacts = ListTestGridSessionArtifactsResult.AddMember("artifacts", _TestGridSessionArtifacts)
-
-	ListTestGridSessionArtifactsResult_nextToken = ListTestGridSessionArtifactsResult.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionsRequest_projectArn = ListTestGridSessionsRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	ListTestGridSessionsRequest_status = ListTestGridSessionsRequest.AddMember("status", TestGridSessionStatus)
-
-	ListTestGridSessionsRequest_creationTimeAfter = ListTestGridSessionsRequest.AddMember("creationTimeAfter", _DateTime)
-
-	ListTestGridSessionsRequest_creationTimeBefore = ListTestGridSessionsRequest.AddMember("creationTimeBefore", _DateTime)
-
-	ListTestGridSessionsRequest_endTimeAfter = ListTestGridSessionsRequest.AddMember("endTimeAfter", _DateTime)
-
-	ListTestGridSessionsRequest_endTimeBefore = ListTestGridSessionsRequest.AddMember("endTimeBefore", _DateTime)
-
-	ListTestGridSessionsRequest_maxResult = ListTestGridSessionsRequest.AddMember("maxResult", _MaxPageSize)
-
-	ListTestGridSessionsRequest_nextToken = ListTestGridSessionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListTestGridSessionsResult_testGridSessions = ListTestGridSessionsResult.AddMember("testGridSessions", _TestGridSessions)
-
-	ListTestGridSessionsResult_nextToken = ListTestGridSessionsResult.AddMember("nextToken", _PaginationToken)
-
-	ListTestsRequest_arn = ListTestsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListTestsRequest_nextToken = ListTestsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListTestsResult_tests = ListTestsResult.AddMember("tests", _Tests)
-
-	ListTestsResult_nextToken = ListTestsResult.AddMember("nextToken", _PaginationToken)
-
-	ListUniqueProblemsRequest_arn = ListUniqueProblemsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListUniqueProblemsRequest_nextToken = ListUniqueProblemsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListUniqueProblemsResult_uniqueProblems = ListUniqueProblemsResult.AddMember("uniqueProblems", _UniqueProblemsByExecutionResultMap)
-
-	ListUniqueProblemsResult_nextToken = ListUniqueProblemsResult.AddMember("nextToken", _PaginationToken)
-
-	ListUploadsRequest_arn = ListUploadsRequest.AddMember("arn", _AmazonResourceName)
-
-	ListUploadsRequest_type = ListUploadsRequest.AddMember("type", UploadType)
-
-	ListUploadsRequest_nextToken = ListUploadsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListUploadsResult_uploads = ListUploadsResult.AddMember("uploads", _Uploads)
-
-	ListUploadsResult_nextToken = ListUploadsResult.AddMember("nextToken", _PaginationToken)
-
-	ListVPCEConfigurationsRequest_maxResults = ListVPCEConfigurationsRequest.AddMember("maxResults", _Integer)
-
-	ListVPCEConfigurationsRequest_nextToken = ListVPCEConfigurationsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListVPCEConfigurationsResult_vpceConfigurations = ListVPCEConfigurationsResult.AddMember("vpceConfigurations", _VPCEConfigurations)
-
-	ListVPCEConfigurationsResult_nextToken = ListVPCEConfigurationsResult.AddMember("nextToken", _PaginationToken)
-
-	PurchaseOfferingRequest_offeringId = PurchaseOfferingRequest.AddMember("offeringId", _OfferingIdentifier)
-
-	PurchaseOfferingRequest_quantity = PurchaseOfferingRequest.AddMember("quantity", _Integer)
-
-	PurchaseOfferingRequest_offeringPromotionId = PurchaseOfferingRequest.AddMember("offeringPromotionId", _OfferingPromotionIdentifier)
-
-	PurchaseOfferingResult_offeringTransaction = PurchaseOfferingResult.AddMember("offeringTransaction", OfferingTransaction)
-
-	RenewOfferingRequest_offeringId = RenewOfferingRequest.AddMember("offeringId", _OfferingIdentifier)
-
-	RenewOfferingRequest_quantity = RenewOfferingRequest.AddMember("quantity", _Integer)
-
-	RenewOfferingResult_offeringTransaction = RenewOfferingResult.AddMember("offeringTransaction", OfferingTransaction)
-
-	ScheduleRunRequest_projectArn = ScheduleRunRequest.AddMember("projectArn", _AmazonResourceName)
-
-	ScheduleRunRequest_appArn = ScheduleRunRequest.AddMember("appArn", _AmazonResourceName)
-
-	ScheduleRunRequest_devicePoolArn = ScheduleRunRequest.AddMember("devicePoolArn", _AmazonResourceName)
-
-	ScheduleRunRequest_deviceSelectionConfiguration = ScheduleRunRequest.AddMember("deviceSelectionConfiguration", DeviceSelectionConfiguration)
-
-	ScheduleRunRequest_name = ScheduleRunRequest.AddMember("name", _Name)
-
-	ScheduleRunRequest_test = ScheduleRunRequest.AddMember("test", ScheduleRunTest)
-
-	ScheduleRunRequest_configuration = ScheduleRunRequest.AddMember("configuration", ScheduleRunConfiguration)
-
-	ScheduleRunRequest_executionConfiguration = ScheduleRunRequest.AddMember("executionConfiguration", ExecutionConfiguration)
-
-	ScheduleRunResult_run = ScheduleRunResult.AddMember("run", Run)
-
-	StopJobRequest_arn = StopJobRequest.AddMember("arn", _AmazonResourceName)
-
-	StopJobResult_job = StopJobResult.AddMember("job", Job)
-
-	StopRemoteAccessSessionRequest_arn = StopRemoteAccessSessionRequest.AddMember("arn", _AmazonResourceName)
-
-	StopRemoteAccessSessionResult_remoteAccessSession = StopRemoteAccessSessionResult.AddMember("remoteAccessSession", RemoteAccessSession)
-
-	StopRunRequest_arn = StopRunRequest.AddMember("arn", _AmazonResourceName)
-
-	StopRunResult_run = StopRunResult.AddMember("run", Run)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _DeviceFarmArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _DeviceFarmArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateDeviceInstanceRequest_arn = UpdateDeviceInstanceRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateDeviceInstanceRequest_profileArn = UpdateDeviceInstanceRequest.AddMember("profileArn", _AmazonResourceName)
-
-	UpdateDeviceInstanceRequest_labels = UpdateDeviceInstanceRequest.AddMember("labels", _InstanceLabels)
-
-	UpdateDeviceInstanceResult_deviceInstance = UpdateDeviceInstanceResult.AddMember("deviceInstance", DeviceInstance)
-
-	UpdateDevicePoolRequest_arn = UpdateDevicePoolRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateDevicePoolRequest_name = UpdateDevicePoolRequest.AddMember("name", _Name)
-
-	UpdateDevicePoolRequest_description = UpdateDevicePoolRequest.AddMember("description", _Message)
-
-	UpdateDevicePoolRequest_rules = UpdateDevicePoolRequest.AddMember("rules", _Rules)
-
-	UpdateDevicePoolRequest_maxDevices = UpdateDevicePoolRequest.AddMember("maxDevices", _Integer)
-
-	UpdateDevicePoolRequest_clearMaxDevices = UpdateDevicePoolRequest.AddMember("clearMaxDevices", _Boolean)
-
-	UpdateDevicePoolResult_devicePool = UpdateDevicePoolResult.AddMember("devicePool", DevicePool)
-
-	UpdateInstanceProfileRequest_arn = UpdateInstanceProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateInstanceProfileRequest_name = UpdateInstanceProfileRequest.AddMember("name", _Name)
-
-	UpdateInstanceProfileRequest_description = UpdateInstanceProfileRequest.AddMember("description", _Message)
-
-	UpdateInstanceProfileRequest_packageCleanup = UpdateInstanceProfileRequest.AddMember("packageCleanup", _Boolean)
-
-	UpdateInstanceProfileRequest_excludeAppPackagesFromCleanup = UpdateInstanceProfileRequest.AddMember("excludeAppPackagesFromCleanup", _PackageIds)
-
-	UpdateInstanceProfileRequest_rebootAfterUse = UpdateInstanceProfileRequest.AddMember("rebootAfterUse", _Boolean)
-
-	UpdateInstanceProfileResult_instanceProfile = UpdateInstanceProfileResult.AddMember("instanceProfile", InstanceProfile)
-
-	UpdateNetworkProfileRequest_arn = UpdateNetworkProfileRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateNetworkProfileRequest_name = UpdateNetworkProfileRequest.AddMember("name", _Name)
-
-	UpdateNetworkProfileRequest_description = UpdateNetworkProfileRequest.AddMember("description", _Message)
-
-	UpdateNetworkProfileRequest_type = UpdateNetworkProfileRequest.AddMember("type", NetworkProfileType)
-
-	UpdateNetworkProfileRequest_uplinkBandwidthBits = UpdateNetworkProfileRequest.AddMember("uplinkBandwidthBits", _Long)
-
-	UpdateNetworkProfileRequest_downlinkBandwidthBits = UpdateNetworkProfileRequest.AddMember("downlinkBandwidthBits", _Long)
-
-	UpdateNetworkProfileRequest_uplinkDelayMs = UpdateNetworkProfileRequest.AddMember("uplinkDelayMs", _Long)
-
-	UpdateNetworkProfileRequest_downlinkDelayMs = UpdateNetworkProfileRequest.AddMember("downlinkDelayMs", _Long)
-
-	UpdateNetworkProfileRequest_uplinkJitterMs = UpdateNetworkProfileRequest.AddMember("uplinkJitterMs", _Long)
-
-	UpdateNetworkProfileRequest_downlinkJitterMs = UpdateNetworkProfileRequest.AddMember("downlinkJitterMs", _Long)
-
-	UpdateNetworkProfileRequest_uplinkLossPercent = UpdateNetworkProfileRequest.AddMember("uplinkLossPercent", _PercentInteger)
-
-	UpdateNetworkProfileRequest_downlinkLossPercent = UpdateNetworkProfileRequest.AddMember("downlinkLossPercent", _PercentInteger)
-
-	UpdateNetworkProfileResult_networkProfile = UpdateNetworkProfileResult.AddMember("networkProfile", NetworkProfile)
-
-	UpdateProjectRequest_arn = UpdateProjectRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateProjectRequest_name = UpdateProjectRequest.AddMember("name", _Name)
-
-	UpdateProjectRequest_defaultJobTimeoutMinutes = UpdateProjectRequest.AddMember("defaultJobTimeoutMinutes", _JobTimeoutMinutes)
-
-	UpdateProjectRequest_vpcConfig = UpdateProjectRequest.AddMember("vpcConfig", VpcConfig)
-
-	UpdateProjectRequest_environmentVariables = UpdateProjectRequest.AddMember("environmentVariables", _EnvironmentVariables)
-
-	UpdateProjectRequest_executionRoleArn = UpdateProjectRequest.AddMember("executionRoleArn", _AmazonRoleResourceName)
-
-	UpdateProjectResult_project = UpdateProjectResult.AddMember("project", Project)
-
-	UpdateTestGridProjectRequest_projectArn = UpdateTestGridProjectRequest.AddMember("projectArn", _DeviceFarmArn)
-
-	UpdateTestGridProjectRequest_name = UpdateTestGridProjectRequest.AddMember("name", _ResourceName)
-
-	UpdateTestGridProjectRequest_description = UpdateTestGridProjectRequest.AddMember("description", _ResourceDescription)
-
-	UpdateTestGridProjectRequest_vpcConfig = UpdateTestGridProjectRequest.AddMember("vpcConfig", TestGridVpcConfig)
-
-	UpdateTestGridProjectResult_testGridProject = UpdateTestGridProjectResult.AddMember("testGridProject", TestGridProject)
-
-	UpdateUploadRequest_arn = UpdateUploadRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateUploadRequest_name = UpdateUploadRequest.AddMember("name", _Name)
-
-	UpdateUploadRequest_contentType = UpdateUploadRequest.AddMember("contentType", _ContentType)
-
-	UpdateUploadRequest_editContent = UpdateUploadRequest.AddMember("editContent", _Boolean)
-
-	UpdateUploadResult_upload = UpdateUploadResult.AddMember("upload", Upload)
-
-	UpdateVPCEConfigurationRequest_arn = UpdateVPCEConfigurationRequest.AddMember("arn", _AmazonResourceName)
-
-	UpdateVPCEConfigurationRequest_vpceConfigurationName = UpdateVPCEConfigurationRequest.AddMember("vpceConfigurationName", _VPCEConfigurationName)
-
-	UpdateVPCEConfigurationRequest_vpceServiceName = UpdateVPCEConfigurationRequest.AddMember("vpceServiceName", _VPCEServiceName)
-
-	UpdateVPCEConfigurationRequest_serviceDnsName = UpdateVPCEConfigurationRequest.AddMember("serviceDnsName", _ServiceDnsName)
-
-	UpdateVPCEConfigurationRequest_vpceConfigurationDescription = UpdateVPCEConfigurationRequest.AddMember("vpceConfigurationDescription", _VPCEConfigurationDescription)
-
-	UpdateVPCEConfigurationResult_vpceConfiguration = UpdateVPCEConfigurationResult.AddMember("vpceConfiguration", VPCEConfiguration)
-
+const ns = "com.amazonaws.devicefarm"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehtuL,
+	etPTD,
+	eT0yf,
+	ec0Tj,
+	eqpRG,
+	eaAzF,
+	erVil,
+	eq36p,
+	eWkhI,
+	eAHzZ,
+	erkHi,
+	ecHKJ,
+	eMyUI,
+	e9KDi,
+	efmzj,
+	eThPZ,
+	eZip7,
+	eDWcJ,
+	e8p2r,
+	eeegu,
+	eMisu,
+	epFqs,
+	eiptw,
+	el7wZ,
+	ep1Pl,
+	e3Vfs,
+	eEggm,
+	erRaO,
+	ekZxf,
+	eCP62,
+	euF4A,
+	eN2uV,
+	e0eJh,
+	eau8J,
+	e5HI2,
+	eXYEH,
+	eTz8h,
+	eyEWf,
+	eWevX,
+	ep12Q,
+	enkyP,
+	eHYqx,
+	eveWg,
+	euHp6,
+	elLXA,
+	engcT,
+	ee8iu,
+	e0zve,
+	e9qtc,
+	eZwHY,
+	eHXFp,
+	eSMB2,
+	eM9Sf,
+	eRNO4,
+	eGyaB,
+	eTrlx,
+	etnBg,
+	eBbsw,
+	eVSw3,
+	eqZ3e,
+	e8IAT,
+	eVlPv,
+	eaDEO,
+	eZqhQ,
+	eHz41,
+	elh6j,
+	e36gM,
+	eTF9d,
+	edZFM,
+	eFLLI,
+	e1lpL,
+	eBgHw,
+	ejwpz,
+	eXfB7,
+	egD62,
+	eHJg2,
+	eBPDE,
+	efXcZ,
+	e5hCN,
+	e56yS, eH5yO, eeAZp, e9hcP, eIA0p, eGVoi, ehgp5, eOFfM, ej9gk,
+	e5dau,
+	eWMHe, ekTbq,
+	eflyR,
+	era29, e8y6Z,
+	eVpxi,
+	evZYH, eZFsh,
+	e9BY0, eK7oE, eYEwN, eB0yT, eY3Iy, eYcim,
+	e01Uz, exQNp, eiPdD, eGLln,
+	edeAe, eMYZa,
+	empCh, efvFX, eJL7v, emwro, eiNf3, e8YOx, e4ekd, esYPq, eUd7v, e8De5, els1y, egXMJ, ei7eY, etaaE, eDLjB, enJUL, e0yDM, ewlkr, efoiu, eYaln, eG2a7, emfuX, e8aN8, eSRWw, ezZI9, eZkB5, ensdB, ewRtX, eGlEY, eFD1F,
+	e7S52, eRadn,
+	eenRc,
+	eB50p, evTXE, eKBZ8,
+	eQ92R,
+	ebqkO, eg23O,
+	euBZk,
+	efxqB, ecJLs, eLsm2, eawUi, eUC26, eDnGj, et2ua, elMqA,
+	emD1R, eAyh4, enkSo, e3huH,
+	eo1BU, eAcIl, ec5An, eYrFt, eeIm3, ezKc3,
+	eFV2L, eSgwr,
+	ebVWm, ewQxo, ejuXI, e0MQO,
+	eQBxG,
+	eESkr, e5Nvb, e7z5B, ecgOY, eXHMq, ebBk7, eRy26, eudAq, e7Byh, eU6IO, eVfOc, ezLnC, eC3nv, eaFqJ, eKTO7, ejWAh, eyRMN, eoojl, e9yGw, ekWV2, ezn9z, eplRE, esjZL,
+	eYJhg, eOpzq, esQB3, eLXL5, enFnt, eDAtS, eYLPM, e5PNk, eYUug, e9Xe7, euSBb, evbPO, etUOu, e8YZC, evf4b,
+	egTv4, eQG15, eZUEP, ep9NZ, eOn7g,
+	ea5fn,
+	eT5jA, ex1X3, eVHif, eNuuM,
+	etzNS, eKhMG, e1WNj, eq1aC, e9T2M, etXbB, ed0Uj, e2Vo8, eV4Dc, ebYmN, eAREY, e4IGw, ebqF2, ePnOm,
+	eFkWj, epYeY,
+	eol25, equnC,
+	e6c3c, ewFBu, e7mgm,
+	eaueG, eVPEf,
+	edlX8, edVdy, e5zDz, ePT0W, erirP, ed4ch, eAiIz,
+	emblf, eR6dc,
+	eWUu3, e9wO9, ep1Zq, eVzV8,
+	e66X7, eIh2J, eWPEB,
+	eA1Qa, eLD7g, eYHLa, ei6d2, eJIOq, e8vbC, eNmt8,
+	ej7hO, eVqxS, eUMS3, eAVUp,
+	eZhpU, ebRBo,
+	emWIy, eGkWf,
+	e5f5N, ec5XN, eLHgF,
+	eKq5o, eEwKh, e5mCQ,
+	e13pq,
+	eXNSg,
+	eJKSq, enipu,
+	ezxIZ, eg0Lx, eRne1,
+	esVgA, eqMDg, e9wI1, eFE0U,
+	eP7Rd, etuQk, e3Ay5,
+	ey7ad,
+	e1dXV, evKi9, exl3B,
+	ecGhi,
+	efwZK, ePtOJ,
+	eCJrO,
+	e9iqi,
+	eGEf7, eGMul, ev5D9, e5nzf, ePRCr, eTFsS,
+	eQ9Sb, e0UpH, erulQ, evSPr, erCEc, e5Xz9, eHzxa, e1hxh,
+	e8ZaM, ezVSv, egJBv,
+	e8877, eag7c, ePxEq, eXmgO, eP4zO, eU4ZG, ew1xB, eQWFf, eMcSI, ehOJl,
+	ekJJW,
+	eF1zb, eHzkr,
+	eBZvj, e2asZ, ePD2T,
+	eXtte, eBTyX,
+	eGl5y, eQfQJ, eV6Qc,
+	eJID7, euQHh,
+	e3eF4, er5Rs,
+	eIkM1, eaDyc, edBOI, efPlq, eIPmz, eELva, ec9Lf,
+	eLc4S, ewqmU,
+	egriZ, e2XN3, eC2Uy, exMZn, eZJ7H,
+	eaffA,
+	ecVlI, eyPxx, etQre, eoPWs,
+	eyoPS, eBxeM,
+	ezGB0, elVxe,
+	eonDe, efWvP,
+	eLr36, egm8B, eY5P7, ewZOC, ejITg, eNrF3, erWv5, eAA5Y, eZRzb, eQEUT, eRUNZ, e4BlX, eRQI8, ez1Vr, eKoBu, ezFHS, ebaZz,
+	eCjNG, ebLPY, esVpl,
+	eNytW, eV7k6, eMXSZ, epFUw,
+	eT5g1, eBJxT, eucgK, es1EY, e4gEE, e36t1, e6vYe, eLJYA, eeNR3, eN4U1, eIE0G,
+	etxSg, e6tWs,
+	etgQy,
+	eeC8n, ejZ9s,
+	esUYP, efM0f, eb2Fs,
+	ehAv0,
+	eUz0e,
+	etSjn, emCba, eZ2eI,
+	eJJJN,
+	eAobr,
+	eBnJj, erTLf, e4AIt,
+	eLDAO,
+	eK44H, epnxC, eV1xa, eUunG, ehosS, ehQa3, eKoN5, egULU, e5kb8, evbnX, ejjtU, eFsBS, eudPk,
+	e1Ip6, ewqYY,
+	epw7I, eBcHd, eGJIt,
+	e5PaG,
+	eTxMm, en73Y,
+	eoXX2, eQXVR,
+	e43Pa, evAXl, eLUyZ, exsEl, eQduq, eDajM,
+	etPfY,
+	eOm9Y, eYbF2, enULw,
+	eFyG9,
+	eVAl9, ey7Em,
+	ePmHk, e55mK,
+	e0DUD, esi4C, ehKAi, erEhg, eIW8O,
+	eB895, ebUos, e2ks3,
+	exLjs, ec1fB, e20qY, eWjiq, e7DVb, eGqVQ,
+	eItnm, ewLwd,
+	ejVCN, ek3Uu, euKGy, eKgKj,
+	eofmJ, evMC8,
+	evBpq, ewtOM,
+	eMfLZ,
+	ekc2u,
+	e2fPu, e846f, elrgL, e8ZAa, eextV, eyJsT, eYSQH, e8huK,
+	eA0Zq, e8GZt, englW,
+	ePPzo, enCQJ,
+	ez2Wa, egXCd, egWP9, eESaq, eRkUR, ecDaW, ejRrc, eFVBa,
+	eMdE8, euytc,
+	erpDM, eLdCj, eSK0d,
+	e9LpE, et8Aa, eVfJQ, ehNfL, elpTN,
+	eM3Ep, ejK3P, eUUTF,
+	eyr6G, efNKD,
+	eJOSa, eqeAX,
+	egDA7, ehJvk, etOLL,
+	enRGB,
+	e9FPB, edR9p, eIWq6,
+	e3dDP,
+	eixo4, e9vga, eoiYt, emiam, e6MkC, eAZhq, eOe1A, eaAe3, erfNd, ePusd, eVYZi, exDB7, eRnSH, eTYNv, egu5l, eTp7u, e5LLS, e0rxt, eGCna, eA9Ub, eCHhk,
+	eYz3v, ePRaJ,
+	eurOo,
+	euGTc, eFPMJ, e5RKa, e2ZgM, eLy3W, egbiv,
+	ebp7G, eGPa4, ecDTE,
+	etFqn,
+	eeUog,
+	eSKtp,
+	eBU3s, e3Qz1, erfVz, eNs6R,
+	eX9rt, eBWG1, eFLZv, eDMq0, eE3Bv, efOCq, ewwH1, eXxpb, eTNhy,
+	egK67, eUbY7,
+	e2buk, eeNYJ, eMFsO, eZRsF, eGDCD, e4X7T, e8JHY, ePvQg, ezCni, e1qkD, eq42M, ewfIf, eThV3, epzHl, eEEvc, eJ3An, e7WI0, eeG1v, e0F3e, eKUxF, erFUJ, eQC4y, eeUII, ekmws, edekh, euLS8, eUqwG, exqLA, efWvA, eVlK3, eilRa, e8q0q, eXSCc, eO3l3, eghXj, e54Iw, eavDy, efgM0, ed0J2,
+	eTUQs, e9zAn, eK4JC,
+	eEeWI, e22iK,
+	eHgzM, eZgJc, eRuLc, eO44e,
+	ekhCT, e6SHR,
+	epnwU, elX0j, e9MbI, ecIGL, efATd, e7NTP, e9Cc6, edHmJ, ehLO5, eRvJo, exflQ, exXye, eNDRw, eSEjo, eGnhH, eN0IO, eswQo, ek1Vd,
+	eHCHC, esH9s, eXrrw, eMcwF, eKJaG, evZaP, eKzum, ePmwV, efZ6P, edWHj, emIqT, eVYpz, eO3gp, eEIXd,
+	eiyVe, ebl4Q, eVDA7, eHSwt, etYFv, egWJe,
+	eGTa8,
+	eP7pJ, e0WCH,
+	eoSOf,
+	ezLXV,
+	eNTE7, eZ6Nw,
+	e9Wvo,
+	eeZi3,
+	eLdlk,
+	epeDF,
+	eOzZV, evkqu,
+	eVw7u, eG6Qi, eDRKN, eK3IB, ejdqz, ezOcg, e7U8v, ektmr, ewpXD, eHJS0, e88vB, eUzEK,
+	eK2J6, ekEPS,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e5rgw, ewDL0, eGdHu,
+	ebUWC, ehrqJ, eQBsd,
+	eH8rv,
+	eOz7v, e3bbF, eTjnP, eLmCW, eb2nY, egP4u, eTuQd, emUJ3, eKRsV, epVON, e57qp, erz3S,
+	eezAl, eKkhI, eliHi, eweoG, e9nQI, e0tJU,
+	emQJf, e6blJ,
+	ezIsu, edbPH, ek9Tv, ebzre, e5cnT, eYZew, ehe5a,
+	eobde, e4Mdj, eWNGL, emUfR, e4f6j, e74DQ,
+	e69jM, eK6g7,
+	eYPwz, e3UQs, eZ7T6, eDLgk,
+	edaXI, eZyzd, ePjr9,
+	elMtp, eZ72t,
+	ek6T8, eXdUi, eBgqh, ehkVZ,
+	e15TC, eai5N,
+	eHJQ0, etgzU, e2hiz, e2aWe,
+	edF0q,
+	eBZ6P, eE6TI, e9kUn, eoqdO,
+	ePvD2, eK5UT, eaOMk,
+	e1IF2, ewrhE, efmoL, eEAyJ,
+	emiXp, e5xtm, erDoA, e4af8, eJ8UW, eEkQe, eG86M, exbjS, e6BLZ, eyN6O,
+	eGieO, eUuII,
+	eySTc, eGFDf, eaIP4, eGAUZ, eaMBG, epkSI, eGC0U, eus1l, e3YSF, eftQg, eqsDT, e2JUp, efC4p, e0Ynq, eTDh0,
+	eMPOC, ej1Vo, eBL81,
+	erVRA,
+	eXh3j, eX8gf, e4OU2,
+	eFvBW, eOXgC, es9MC,
+	eVPns, ewmCq,
+	efhMb, e5HBe, e7EBG,
+	eydA8, eldDC, edUpa, evHZV, eFmGj, ezDYW, eg6VM, e8Clz, e4g13, e3RuR, exn7B,
+	eoSca, eQNW5, ezBRO,
+	eBFRd, edUkY,
+	eyrEd, euWGj, ekr5X, eDeja, eahrl,
+	eSo6Q, ec2iW, eT3js, eaq73, eohUh, e9Ijp, enOsJ, etJWN, eGRwy, eEtPX, eFyFT, eawGK, etMNY, e7zM7, eEGal, ek3Mx, eSrJU, edjLI, ehN2U, eU3PO, ePwGg, eUq44, evJsO, eQ6DT, e3mQL, eW0iy, eQ5L6, eMTyN, e5JjF, eaP7I, eHDgE, eHQ2K, eCI4v,
+	emidu,
+	eHQzb,
+	eCMDq, eUoYM, eGFmg, eq07Q,
+	e98Xd, ewe6V, eE5jn, eT41V, e036u, erNKL,
+	e4bIL,
+	eiK8e,
+	elbBU, e563n,
+	eAg5o,
+	ewrhX, eEC7I,
+	eQn9x, eVR8U,
+	ejKVV, eL9lV, esetN, evdGN, e4aj7, eBjZR,
+	eNn1i, emyuw,
+	eCPHm, eL0aY, esaGA, edWAB, eLaqL, eNXTM,
+	eKud0, ecYOO,
+	eIzaj, eqRqi, e0KqA, eFADK, eNZaQ, eKo2q, enAdk, el7sp, eJte2, eZTkV, eKNHb, eVw28, erCIb,
+	eC37S, e4mHt,
+	e6PXp, ekSSi, es2xl, e9cH6, eNTjd, eB2Zl,
+	eY1OP, etynk,
+	e46zJ, eaIAn, e2W0J, emZUD, eUyts, eTICq, ecSeT, eB2iM, eQnEd,
+	enJxf, eUPFx,
+	ezIa7, e7R1Y, eQXZF, eMbCk,
+	euFRW, ezmyD,
+	ew1qS, e74Po, eUNAX,
+	eSt1S, eFkuQ, eyys8,
+	ehYpF, eibgu, enbsm, eZ8hX, enHeB,
+	e6Uin, exGBx,
+	e3vSp, eb6EP, e3d0F, eHAoy, eCVQG,
+	eUG0i, e6wEM,
+	eRuXU, eTemP,
+	efkl2,
+	eAnQL, e6Bxb,
+	e0EOe,
+	epzpp, esui4,
+	ehu6c,
+	eNwmg, ebnSU,
+	eXDUh,
+	esIjF, ek8L1,
+	ei4l5,
+	eJhgh, eCGnW,
+	eJ0my,
+	ecbfG, exBHX,
+	ezfny,
+	eGCq3, ewjY9,
+	ewkPo,
+	ekZMo, ePfC8,
+	evoMv,
+	eYi5d,
+	elWmO, exnnY,
+	eCkcv, eOGaJ,
+	eEcDW, eIods,
+	eABj9, eF06s,
+	eiqBe, e2nR7,
+	eIQCM, e9aIz, eabO1, eqq7L, ehxRd, eNmnD, enGnK,
+	ePdCa, e53qX, e1AD9,
+	ef5QG, e2sDM,
+	egFpd, eZUNy,
+	eZxum, etElO,
+	eL9LL, eSdYH,
+	eHXw2, e9bIz,
+	eAYH0, eNHdc,
+	eMk1P, eVZkf,
+	ejxnC, e9aOu,
+	e2hbx, eGJXK,
+	ez3MM, exBik, ekEtP, ecVUS,
+	eJyyO, e84vP,
+	e5BZV, eundA,
+	eox6X, eKke1,
+	eXPiT, ehYqY,
+	eSyS7, etVLd,
+	e2pTS, eJRdF,
+	eXZIu, ewEV3,
+	eADnI, eMqkY,
+	eOYg7, eh4mM,
+	ep84o, esK9K,
+	e6z3s, eqJIH, eYTcg, e5pbY,
+	eh40U, eZhjp,
+	ejaxn, efO6v,
+	eUeNy, ehyRC,
+	eSXQX, euHzY,
+	eaIvW, eQ3VS,
+	e06En, eD6z3,
+	eRKHA, eZQ4y,
+	etugN, e9JTX, ePlvk,
+	ePe15, ekFO6,
+	eZD4o, e9lxD, eGZJX, evJXk,
+	eybqO, eg0sX, edTbX,
+	e4eb3, eoiWB, eSF4N,
+	esfZH, eqUZw, exMdJ,
+	edQm3, eJMlE, eOXGk, e3Jho,
+	eyApx, ezY4C, eCdha,
+	eOU9C, e3gWm, ekNaW, eQrNS,
+	eA4cE, ee7rT, erRew,
+	eowmw, eZqFF, evAKO,
+	elJTe, eYlo1, eNpUU,
+	e0pNG, evKCV, eQlPM,
+	eNsVP, ecdkV, eUJFk,
+	elU18, ejiVv, egNAx, eM9Zh,
+	ee7mU, eKKgk, eJutr,
+	epN5p, e4ERm,
+	el2Mc, eVLvG, eTWsZ,
+	enqdx, eAOFz,
+	eam3A, eRlLR, eeupN,
+	eNwnq, ePtJQ,
+	edrR8, eDvmn, eGken,
+	ePSmK, eiClf, eutu1,
+	erBQe, eOYvd, eLEMA,
+	eNUnZ, ewVun, eemnC,
+	e8yE5, eCxDM, e3xj9,
+	ePJPs, efVGL, ezqmh,
+	ez4TU, euQUo, eM1B9,
+	e0RTc, ew2PG, e5ZAt,
+	e7vNC, ewhDO, eUIlh,
+	enDfE, evtsf, eYrUG,
+	ehNIY, ek1Uh, e2EGs,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	e4mwW, ejK1U, eJnHS,
+	eCN68, ew99d, evOMR,
+	e3dU3, e1NpM, e73Jq, esEux,
+	e8QwE, eXZA9, eIVCM,
+	eIINa, eGTcc, eAlCs, eYzNe, eHHDc,
+	e3ZWg, ed3Rs, e3bvQ,
+	esQVs, eShY9, evxbg, eUg0a, eW0DQ, elqQm, ejk5P, eIrHT, e3zE3,
+	extPf, eYSu7, e4W94,
+	eD7Mv, eb6XQ, e0HbX,
+	ep5PM, eR1u4, ezFtN,
+	eDMyo, e5LJJ, eMeqz,
+	eccqj, ezojB, eOglj,
+	edYKN, e2xqn, emTz6, emjql,
+	eQxAl, e5ymP, eIEU0,
+	e0Eo7, ekGKC, eupNC,
+	eVkv8, ehmbO, e7hHz,
+	e9T9Z, e9heE, eO87N, ezqR2,
+	edHPh, exNNm,
+	eYZbf, ehGgf, ebLSN,
+	eXclO, eyUrs,
+	e18xi, eaI7e, eBhxd, eQ3Ko, ecoy3, edzQm, eT0aG, eYVoJ, ezzxb,
+	eXbg9, eIIDk,
+	ek7yW, eoZlN,
+	esI4L, eTzk6,
+	euSRT, emil2,
+	eJ0L6, eoVC8,
+	eQOOg, eTWkc,
+	eTomJ, e2n59,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eIQzQ, eZyYW, eQ4MR, ePQih,
+	eUXt9, edQF8,
+	e9i0m, er5bp, eQ41X, eImmG, e3q2L, e7XXD, e2FH6,
+	ePXkP, esoEj,
+	evs9i, eDe72, ejJD5, eqwjF, exdXm, eSYBz, ez93A,
+	e2tDn, e0rH6,
+	emRsK, e0j7y, e57XQ, eNBVS, eEmq1, eXbjd, eCcQp, elhAS, e3CiO, eXelx, eHAza, eTJUw, ezMiR,
+	eTBby, e22Vd,
+	eAq52, eYZ2X, eEVUF, eJC4J, eX26F, eFZ45, el7RR,
+	esHpl, eW8V9,
+	eLA0v, epOXR, eunNC, eP3vr, eFAU6,
+	e2r8s, eJpEH,
+	edwsC, eDF7T, eQKak, e39VB, eG1OX,
+	eWkf6, eHxi4,
+	e5Rny, eKns0, e8Ekq, erdsk, etZEj, ejDxr,
+	eqxda, eQd6w smithy.SchemaExtensions
+
+var ihtuL = n("CreateDevicePool")
+var itPTD = n("CreateInstanceProfile")
+var iT0yf = n("CreateNetworkProfile")
+var ic0Tj = n("CreateProject")
+var iqpRG = n("CreateRemoteAccessSession")
+var iaAzF = n("CreateTestGridProject")
+var irVil = n("CreateTestGridUrl")
+var iq36p = n("CreateUpload")
+var iWkhI = n("CreateVPCEConfiguration")
+var iAHzZ = n("DeleteDevicePool")
+var irkHi = n("DeleteInstanceProfile")
+var icHKJ = n("DeleteNetworkProfile")
+var iMyUI = n("DeleteProject")
+var i9KDi = n("DeleteRemoteAccessSession")
+var ifmzj = n("DeleteRun")
+var iThPZ = n("DeleteTestGridProject")
+var iZip7 = n("DeleteUpload")
+var iDWcJ = n("DeleteVPCEConfiguration")
+var i8p2r = n("GetAccountSettings")
+var ieegu = n("GetDevice")
+var iMisu = n("GetDeviceInstance")
+var ipFqs = n("GetDevicePool")
+var iiptw = n("GetDevicePoolCompatibility")
+var il7wZ = n("GetInstanceProfile")
+var ip1Pl = n("GetJob")
+var i3Vfs = n("GetNetworkProfile")
+var iEggm = n("GetOfferingStatus")
+var irRaO = n("GetProject")
+var ikZxf = n("GetRemoteAccessSession")
+var iCP62 = n("GetRun")
+var iuF4A = n("GetSuite")
+var iN2uV = n("GetTest")
+var i0eJh = n("GetTestGridProject")
+var iau8J = n("GetTestGridSession")
+var i5HI2 = n("GetUpload")
+var iXYEH = n("GetVPCEConfiguration")
+var iTz8h = n("InstallToRemoteAccessSession")
+var iyEWf = n("ListArtifacts")
+var iWevX = n("ListDeviceInstances")
+var ip12Q = n("ListDevicePools")
+var inkyP = n("ListDevices")
+var iHYqx = n("ListInstanceProfiles")
+var iveWg = n("ListJobs")
+var iuHp6 = n("ListNetworkProfiles")
+var ilLXA = n("ListOfferingPromotions")
+var ingcT = n("ListOfferings")
+var ie8iu = n("ListOfferingTransactions")
+var i0zve = n("ListProjects")
+var i9qtc = n("ListRemoteAccessSessions")
+var iZwHY = n("ListRuns")
+var iHXFp = n("ListSamples")
+var iSMB2 = n("ListSuites")
+var iM9Sf = n("ListTagsForResource")
+var iRNO4 = n("ListTestGridProjects")
+var iGyaB = n("ListTestGridSessionActions")
+var iTrlx = n("ListTestGridSessionArtifacts")
+var itnBg = n("ListTestGridSessions")
+var iBbsw = n("ListTests")
+var iVSw3 = n("ListUniqueProblems")
+var iqZ3e = n("ListUploads")
+var i8IAT = n("ListVPCEConfigurations")
+var iVlPv = n("PurchaseOffering")
+var iaDEO = n("RenewOffering")
+var iZqhQ = n("ScheduleRun")
+var iHz41 = n("StopJob")
+var ilh6j = n("StopRemoteAccessSession")
+var i36gM = n("StopRun")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iFLLI = n("UpdateDeviceInstance")
+var i1lpL = n("UpdateDevicePool")
+var iBgHw = n("UpdateInstanceProfile")
+var ijwpz = n("UpdateNetworkProfile")
+var iXfB7 = n("UpdateProject")
+var igD62 = n("UpdateTestGridProject")
+var iHJg2 = n("UpdateUpload")
+var iBPDE = n("UpdateVPCEConfiguration")
+var ifXcZ = n("DeviceFarm_20150623")
+var i5hCN = n("AccountsCleanup")
+var i56yS = n("AccountSettings")
+var i5dau = n("AmazonResourceName")
+var iWMHe = n("AmazonResourceNames")
+var iflyR = n("AmazonRoleResourceName")
+var ira29 = n("AndroidPaths")
+var iVpxi = n("AppPackagesCleanup")
+var ivZYH = n("ArgumentException")
+var i9BY0 = n("Artifact")
+var i01Uz = n("ArtifactCategory")
+var ideAe = n("Artifacts")
+var impCh = n("ArtifactType")
+var i7S52 = n("AuxiliaryAppArnList")
+var ienRc = n("AWSAccountNumber")
+var iB50p = n("BillingMethod")
+var iQ92R = n("Boolean")
+var ibqkO = n("CannotDeleteException")
+var iuBZk = n("ContentType")
+var ifxqB = n("Counters")
+var imD1R = n("CPU")
+var io1BU = n("CreateRemoteAccessSessionConfiguration")
+var iFV2L = n("CurrencyCode")
+var ibVWm = n("CustomerArtifactPaths")
+var iQBxG = n("DateTime")
+var iESkr = n("Device")
+var iYJhg = n("DeviceAttribute")
+var igTv4 = n("DeviceAvailability")
+var ia5fn = n("DeviceFarmArn")
+var iT5jA = n("DeviceFilter")
+var itzNS = n("DeviceFilterAttribute")
+var iFkWj = n("DeviceFilters")
+var iol25 = n("DeviceFilterValues")
+var i6c3c = n("DeviceFormFactor")
+var iaueG = n("DeviceHostPaths")
+var idlX8 = n("DeviceInstance")
+var imblf = n("DeviceInstances")
+var iWUu3 = n("DeviceMinutes")
+var i66X7 = n("DevicePlatform")
+var iA1Qa = n("DevicePool")
+var ij7hO = n("DevicePoolCompatibilityResult")
+var iZhpU = n("DevicePoolCompatibilityResults")
+var imWIy = n("DevicePools")
+var i5f5N = n("DevicePoolType")
+var iKq5o = n("DeviceProxy")
+var i13pq = n("DeviceProxyHost")
+var iXNSg = n("DeviceProxyPort")
+var iJKSq = n("Devices")
+var izxIZ = n("DeviceSelectionConfiguration")
+var isVgA = n("DeviceSelectionResult")
+var iP7Rd = n("DeviceType")
+var iy7ad = n("Double")
+var i1dXV = n("EnvironmentVariable")
+var icGhi = n("EnvironmentVariableName")
+var ifwZK = n("EnvironmentVariables")
+var iCJrO = n("EnvironmentVariableValue")
+var i9iqi = n("ExceptionMessage")
+var iGEf7 = n("ExecutionConfiguration")
+var iQ9Sb = n("ExecutionResult")
+var i8ZaM = n("ExecutionResultCode")
+var i8877 = n("ExecutionStatus")
+var ikJJW = n("Filter")
+var iF1zb = n("IdempotencyException")
+var iBZvj = n("IncompatibilityMessage")
+var iXtte = n("IncompatibilityMessages")
+var iGl5y = n("InsightsType")
+var iJID7 = n("InsightsTypes")
+var i3eF4 = n("InstanceLabels")
+var iIkM1 = n("InstanceProfile")
+var iLc4S = n("InstanceProfiles")
+var igriZ = n("InstanceStatus")
+var iaffA = n("Integer")
+var icVlI = n("InteractionMode")
+var iyoPS = n("InternalServiceException")
+var izGB0 = n("InvalidOperationException")
+var ionDe = n("IosPaths")
+var iLr36 = n("Job")
+var iCjNG = n("JobInsights")
+var iNytW = n("JobReport")
+var iT5g1 = n("JobReportMetrics")
+var itxSg = n("Jobs")
+var itgQy = n("JobTimeoutMinutes")
+var ieC8n = n("LimitExceededException")
+var isUYP = n("Location")
+var ihAv0 = n("Long")
+var iUz0e = n("MaxPageSize")
+var itSjn = n("MaxSlotMap")
+var iJJJN = n("Message")
+var iAobr = n("Metadata")
+var iBnJj = n("MonetaryAmount")
+var iLDAO = n("Name")
+var iK44H = n("NetworkProfile")
+var i1Ip6 = n("NetworkProfiles")
+var ipw7I = n("NetworkProfileType")
+var i5PaG = n("NonEmptyString")
+var iTxMm = n("NotEligibleException")
+var ioXX2 = n("NotFoundException")
+var i43Pa = n("Offering")
+var itPfY = n("OfferingIdentifier")
+var iOm9Y = n("OfferingPromotion")
+var iFyG9 = n("OfferingPromotionIdentifier")
+var iVAl9 = n("OfferingPromotions")
+var iPmHk = n("Offerings")
+var i0DUD = n("OfferingStatus")
+var iB895 = n("OfferingStatusMap")
+var ixLjs = n("OfferingTransaction")
+var iItnm = n("OfferingTransactions")
+var ijVCN = n("OfferingTransactionType")
+var iofmJ = n("OfferingType")
+var ivBpq = n("PackageIds")
+var iMfLZ = n("PaginationToken")
+var ikc2u = n("PercentInteger")
+var i2fPu = n("Problem")
+var iA0Zq = n("ProblemDetail")
+var iPPzo = n("Problems")
+var iz2Wa = n("Project")
+var iMdE8 = n("Projects")
+var irpDM = n("PurchasedDevicesMap")
+var i9LpE = n("Radios")
+var iM3Ep = n("RecurringCharge")
+var iyr6G = n("RecurringChargeFrequency")
+var iJOSa = n("RecurringCharges")
+var igDA7 = n("RemoteAccessEndpoints")
+var inRGB = n("RemoteAccessParameterKey")
+var i9FPB = n("RemoteAccessParameters")
+var i3dDP = n("RemoteAccessParameterValue")
+var iixo4 = n("RemoteAccessSession")
+var iYz3v = n("RemoteAccessSessions")
+var iurOo = n("ReportMessage")
+var iuGTc = n("ReportStatus")
+var ibp7G = n("Resolution")
+var itFqn = n("ResourceDescription")
+var ieUog = n("ResourceId")
+var iSKtp = n("ResourceName")
+var iBU3s = n("Rule")
+var iX9rt = n("RuleOperator")
+var igK67 = n("Rules")
+var i2buk = n("Run")
+var iTUQs = n("RunInsights")
+var iEeWI = n("Runs")
+var iHgzM = n("Sample")
+var ikhCT = n("Samples")
+var ipnwU = n("SampleType")
+var iHCHC = n("ScheduleRunConfiguration")
+var iiyVe = n("ScheduleRunTest")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var ioSOf = n("SensitiveString")
+var izLXV = n("SensitiveURL")
+var iNTE7 = n("ServiceAccountException")
+var i9Wvo = n("ServiceDnsName")
+var ieZi3 = n("SkipAppResign")
+var iLdlk = n("String")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var iVw7u = n("Suite")
+var iK2J6 = n("Suites")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i5rgw = n("TagOperationException")
+var ibUWC = n("TagPolicyException")
+var iH8rv = n("TagValue")
+var iOz7v = n("Test")
+var iezAl = n("TestGridProject")
+var imQJf = n("TestGridProjects")
+var izIsu = n("TestGridSession")
+var iobde = n("TestGridSessionAction")
+var i69jM = n("TestGridSessionActions")
+var iYPwz = n("TestGridSessionArtifact")
+var idaXI = n("TestGridSessionArtifactCategory")
+var ilMtp = n("TestGridSessionArtifacts")
+var ik6T8 = n("TestGridSessionArtifactType")
+var i15TC = n("TestGridSessions")
+var iHJQ0 = n("TestGridSessionStatus")
+var idF0q = n("TestGridUrlExpiresInSecondsInput")
+var iBZ6P = n("TestGridVpcConfig")
+var iPvD2 = n("TestParameters")
+var i1IF2 = n("TestReport")
+var imiXp = n("TestReportMetrics")
+var iGieO = n("Tests")
+var iySTc = n("TestType")
+var iMPOC = n("TooManyTagsException")
+var irVRA = n("TransactionIdentifier")
+var iXh3j = n("TrialMinutes")
+var iFvBW = n("UniqueProblem")
+var iVPns = n("UniqueProblems")
+var ifhMb = n("UniqueProblemsByExecutionResultMap")
+var iydA8 = n("Upload")
+var ioSca = n("UploadCategory")
+var iBFRd = n("Uploads")
+var iyrEd = n("UploadStatus")
+var iSo6Q = n("UploadType")
+var imidu = n("URL")
+var iHQzb = n("VideoCapture")
+var iCMDq = n("VpcConfig")
+var i98Xd = n("VPCEConfiguration")
+var i4bIL = n("VPCEConfigurationDescription")
+var iiK8e = n("VPCEConfigurationName")
+var ilbBU = n("VPCEConfigurations")
+var iAg5o = n("VPCEServiceName")
+var iwrhX = n("VpcSecurityGroupIds")
+var iQn9x = n("VpcSubnetIds")
+var ijKVV = n("CreateDevicePoolRequest")
+var iNn1i = n("CreateDevicePoolResult")
+var iCPHm = n("CreateInstanceProfileRequest")
+var iKud0 = n("CreateInstanceProfileResult")
+var iIzaj = n("CreateNetworkProfileRequest")
+var iC37S = n("CreateNetworkProfileResult")
+var i6PXp = n("CreateProjectRequest")
+var iY1OP = n("CreateProjectResult")
+var i46zJ = n("CreateRemoteAccessSessionRequest")
+var inJxf = n("CreateRemoteAccessSessionResult")
+var izIa7 = n("CreateTestGridProjectRequest")
+var iuFRW = n("CreateTestGridProjectResult")
+var iw1qS = n("CreateTestGridUrlRequest")
+var iSt1S = n("CreateTestGridUrlResult")
+var ihYpF = n("CreateUploadRequest")
+var i6Uin = n("CreateUploadResult")
+var i3vSp = n("CreateVPCEConfigurationRequest")
+var iUG0i = n("CreateVPCEConfigurationResult")
+var iRuXU = n("DeleteDevicePoolRequest")
+var ifkl2 = n("DeleteDevicePoolResult")
+var iAnQL = n("DeleteInstanceProfileRequest")
+var i0EOe = n("DeleteInstanceProfileResult")
+var ipzpp = n("DeleteNetworkProfileRequest")
+var ihu6c = n("DeleteNetworkProfileResult")
+var iNwmg = n("DeleteProjectRequest")
+var iXDUh = n("DeleteProjectResult")
+var isIjF = n("DeleteRemoteAccessSessionRequest")
+var ii4l5 = n("DeleteRemoteAccessSessionResult")
+var iJhgh = n("DeleteRunRequest")
+var iJ0my = n("DeleteRunResult")
+var icbfG = n("DeleteTestGridProjectRequest")
+var izfny = n("DeleteTestGridProjectResult")
+var iGCq3 = n("DeleteUploadRequest")
+var iwkPo = n("DeleteUploadResult")
+var ikZMo = n("DeleteVPCEConfigurationRequest")
+var ivoMv = n("DeleteVPCEConfigurationResult")
+var iYi5d = n("GetAccountSettingsRequest")
+var ilWmO = n("GetAccountSettingsResult")
+var iCkcv = n("GetDeviceRequest")
+var iEcDW = n("GetDeviceInstanceRequest")
+var iABj9 = n("GetDeviceInstanceResult")
+var iiqBe = n("GetDeviceResult")
+var iIQCM = n("GetDevicePoolCompatibilityRequest")
+var iPdCa = n("GetDevicePoolCompatibilityResult")
+var if5QG = n("GetDevicePoolRequest")
+var igFpd = n("GetDevicePoolResult")
+var iZxum = n("GetInstanceProfileRequest")
+var iL9LL = n("GetInstanceProfileResult")
+var iHXw2 = n("GetJobRequest")
+var iAYH0 = n("GetJobResult")
+var iMk1P = n("GetNetworkProfileRequest")
+var ijxnC = n("GetNetworkProfileResult")
+var i2hbx = n("GetOfferingStatusRequest")
+var iz3MM = n("GetOfferingStatusResult")
+var iJyyO = n("GetProjectRequest")
+var i5BZV = n("GetProjectResult")
+var iox6X = n("GetRemoteAccessSessionRequest")
+var iXPiT = n("GetRemoteAccessSessionResult")
+var iSyS7 = n("GetRunRequest")
+var i2pTS = n("GetRunResult")
+var iXZIu = n("GetSuiteRequest")
+var iADnI = n("GetSuiteResult")
+var iOYg7 = n("GetTestGridProjectRequest")
+var ip84o = n("GetTestGridProjectResult")
+var i6z3s = n("GetTestGridSessionRequest")
+var ih40U = n("GetTestGridSessionResult")
+var ijaxn = n("GetTestRequest")
+var iUeNy = n("GetTestResult")
+var iSXQX = n("GetUploadRequest")
+var iaIvW = n("GetUploadResult")
+var i06En = n("GetVPCEConfigurationRequest")
+var iRKHA = n("GetVPCEConfigurationResult")
+var itugN = n("InstallToRemoteAccessSessionRequest")
+var iPe15 = n("InstallToRemoteAccessSessionResult")
+var iZD4o = n("ListArtifactsRequest")
+var iybqO = n("ListArtifactsResult")
+var i4eb3 = n("ListDeviceInstancesRequest")
+var isfZH = n("ListDeviceInstancesResult")
+var idQm3 = n("ListDevicePoolsRequest")
+var iyApx = n("ListDevicePoolsResult")
+var iOU9C = n("ListDevicesRequest")
+var iA4cE = n("ListDevicesResult")
+var iowmw = n("ListInstanceProfilesRequest")
+var ilJTe = n("ListInstanceProfilesResult")
+var i0pNG = n("ListJobsRequest")
+var iNsVP = n("ListJobsResult")
+var ilU18 = n("ListNetworkProfilesRequest")
+var ie7mU = n("ListNetworkProfilesResult")
+var ipN5p = n("ListOfferingPromotionsRequest")
+var il2Mc = n("ListOfferingPromotionsResult")
+var inqdx = n("ListOfferingsRequest")
+var iam3A = n("ListOfferingsResult")
+var iNwnq = n("ListOfferingTransactionsRequest")
+var idrR8 = n("ListOfferingTransactionsResult")
+var iPSmK = n("ListProjectsRequest")
+var irBQe = n("ListProjectsResult")
+var iNUnZ = n("ListRemoteAccessSessionsRequest")
+var i8yE5 = n("ListRemoteAccessSessionsResult")
+var iPJPs = n("ListRunsRequest")
+var iz4TU = n("ListRunsResult")
+var i0RTc = n("ListSamplesRequest")
+var i7vNC = n("ListSamplesResult")
+var inDfE = n("ListSuitesRequest")
+var ihNIY = n("ListSuitesResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i4mwW = n("ListTestGridProjectsRequest")
+var iCN68 = n("ListTestGridProjectsResult")
+var i3dU3 = n("ListTestGridSessionActionsRequest")
+var i8QwE = n("ListTestGridSessionActionsResult")
+var iIINa = n("ListTestGridSessionArtifactsRequest")
+var i3ZWg = n("ListTestGridSessionArtifactsResult")
+var isQVs = n("ListTestGridSessionsRequest")
+var ixtPf = n("ListTestGridSessionsResult")
+var iD7Mv = n("ListTestsRequest")
+var ip5PM = n("ListTestsResult")
+var iDMyo = n("ListUniqueProblemsRequest")
+var iccqj = n("ListUniqueProblemsResult")
+var idYKN = n("ListUploadsRequest")
+var iQxAl = n("ListUploadsResult")
+var i0Eo7 = n("ListVPCEConfigurationsRequest")
+var iVkv8 = n("ListVPCEConfigurationsResult")
+var i9T9Z = n("PurchaseOfferingRequest")
+var idHPh = n("PurchaseOfferingResult")
+var iYZbf = n("RenewOfferingRequest")
+var iXclO = n("RenewOfferingResult")
+var i18xi = n("ScheduleRunRequest")
+var iXbg9 = n("ScheduleRunResult")
+var ik7yW = n("StopJobRequest")
+var isI4L = n("StopJobResult")
+var iuSRT = n("StopRemoteAccessSessionRequest")
+var iJ0L6 = n("StopRemoteAccessSessionResult")
+var iQOOg = n("StopRunRequest")
+var iTomJ = n("StopRunResult")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iIQzQ = n("UpdateDeviceInstanceRequest")
+var iUXt9 = n("UpdateDeviceInstanceResult")
+var i9i0m = n("UpdateDevicePoolRequest")
+var iPXkP = n("UpdateDevicePoolResult")
+var ivs9i = n("UpdateInstanceProfileRequest")
+var i2tDn = n("UpdateInstanceProfileResult")
+var imRsK = n("UpdateNetworkProfileRequest")
+var iTBby = n("UpdateNetworkProfileResult")
+var iAq52 = n("UpdateProjectRequest")
+var isHpl = n("UpdateProjectResult")
+var iLA0v = n("UpdateTestGridProjectRequest")
+var i2r8s = n("UpdateTestGridProjectResult")
+var idwsC = n("UpdateUploadRequest")
+var iWkf6 = n("UpdateUploadResult")
+var i5Rny = n("UpdateVPCEConfigurationRequest")
+var iqxda = n("UpdateVPCEConfigurationResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://devicefarm.amazonaws.com/doc/2015-06-23/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var m56yS = l(&sH5yO, &seAZp, &s9hcP, &sIA0p, &sGVoi, &shgp5, &sOFfM, &sj9gk)
+var mWMHe = l(&skTbq)
+var mra29 = l(&s8y6Z)
+var mvZYH = l(&sZFsh)
+var m9BY0 = l(&sK7oE, &sYEwN, &sB0yT, &sY3Iy, &sYcim)
+var m01Uz = l(&sxQNp, &siPdD, &sGLln)
+var mdeAe = l(&sMYZa)
+var mmpCh = lh(&hmpCh, &sfvFX, &sJL7v, &smwro, &siNf3, &s8YOx, &s4ekd, &ssYPq, &sUd7v, &s8De5, &sls1y, &sgXMJ, &si7eY, &staaE, &sDLjB, &snJUL, &s0yDM, &swlkr, &sfoiu, &sYaln, &sG2a7, &smfuX, &s8aN8, &sSRWw, &szZI9, &sZkB5, &snsdB, &swRtX, &sGlEY, &sFD1F)
+var m7S52 = l(&sRadn)
+var mB50p = l(&svTXE, &sKBZ8)
+var mbqkO = l(&sg23O)
+var mfxqB = l(&scJLs, &sLsm2, &sawUi, &sUC26, &sDnGj, &st2ua, &slMqA)
+var mmD1R = l(&sAyh4, &snkSo, &s3huH)
+var mo1BU = l(&sAcIl, &sc5An, &sYrFt, &seIm3, &szKc3)
+var mFV2L = l(&sSgwr)
+var mbVWm = l(&swQxo, &sjuXI, &s0MQO)
+var mESkr = lh(&hESkr, &s5Nvb, &s7z5B, &scgOY, &sXHMq, &sbBk7, &sRy26, &sudAq, &s7Byh, &sU6IO, &sVfOc, &szLnC, &sC3nv, &saFqJ, &sKTO7, &sjWAh, &syRMN, &soojl, &s9yGw, &skWV2, &szn9z, &splRE, &ssjZL)
+var mYJhg = lh(&hYJhg, &sOpzq, &ssQB3, &sLXL5, &snFnt, &sDAtS, &sYLPM, &s5PNk, &sYUug, &s9Xe7, &suSBb, &svbPO, &stUOu, &s8YZC, &svf4b)
+var mgTv4 = l(&sQG15, &sZUEP, &sp9NZ, &sOn7g)
+var mT5jA = l(&sx1X3, &sVHif, &sNuuM)
+var mtzNS = lh(&htzNS, &sKhMG, &s1WNj, &sq1aC, &s9T2M, &stXbB, &sd0Uj, &s2Vo8, &sV4Dc, &sbYmN, &sAREY, &s4IGw, &sbqF2, &sPnOm)
+var mFkWj = l(&spYeY)
+var mol25 = l(&squnC)
+var m6c3c = l(&swFBu, &s7mgm)
+var maueG = l(&sVPEf)
+var mdlX8 = l(&sdVdy, &s5zDz, &sPT0W, &srirP, &sd4ch, &sAiIz)
+var mmblf = l(&sR6dc)
+var mWUu3 = l(&s9wO9, &sp1Zq, &sVzV8)
+var m66X7 = l(&sIh2J, &sWPEB)
+var mA1Qa = l(&sLD7g, &sYHLa, &si6d2, &sJIOq, &s8vbC, &sNmt8)
+var mj7hO = l(&sVqxS, &sUMS3, &sAVUp)
+var mZhpU = l(&sbRBo)
+var mmWIy = l(&sGkWf)
+var m5f5N = l(&sc5XN, &sLHgF)
+var mKq5o = l(&sEwKh, &s5mCQ)
+var mJKSq = l(&snipu)
+var mzxIZ = l(&sg0Lx, &sRne1)
+var msVgA = l(&sqMDg, &s9wI1, &sFE0U)
+var mP7Rd = l(&stuQk, &s3Ay5)
+var m1dXV = l(&svKi9, &sxl3B)
+var mfwZK = l(&sPtOJ)
+var mGEf7 = l(&sGMul, &sv5D9, &s5nzf, &sPRCr, &sTFsS)
+var mQ9Sb = l(&s0UpH, &srulQ, &svSPr, &srCEc, &s5Xz9, &sHzxa, &s1hxh)
+var m8ZaM = l(&szVSv, &sgJBv)
+var m8877 = lh(&h8877, &sag7c, &sPxEq, &sXmgO, &sP4zO, &sU4ZG, &sw1xB, &sQWFf, &sMcSI, &shOJl)
+var mF1zb = l(&sHzkr)
+var mBZvj = l(&s2asZ, &sPD2T)
+var mXtte = l(&sBTyX)
+var mGl5y = l(&sQfQJ, &sV6Qc)
+var mJID7 = l(&suQHh)
+var m3eF4 = l(&sr5Rs)
+var mIkM1 = l(&saDyc, &sdBOI, &sfPlq, &sIPmz, &sELva, &sc9Lf)
+var mLc4S = l(&swqmU)
+var mgriZ = l(&s2XN3, &sC2Uy, &sxMZn, &sZJ7H)
+var mcVlI = l(&syPxx, &stQre, &soPWs)
+var myoPS = l(&sBxeM)
+var mzGB0 = l(&slVxe)
+var monDe = l(&sfWvP)
+var mLr36 = lh(&hLr36, &sgm8B, &sY5P7, &swZOC, &sjITg, &sNrF3, &srWv5, &sAA5Y, &sZRzb, &sQEUT, &sRUNZ, &s4BlX, &sRQI8, &sz1Vr, &sKoBu, &szFHS, &sbaZz)
+var mCjNG = l(&sbLPY, &ssVpl)
+var mNytW = l(&sV7k6, &sMXSZ, &spFUw)
+var mT5g1 = lh(&hT5g1, &sBJxT, &sucgK, &ss1EY, &s4gEE, &s36t1, &s6vYe, &sLJYA, &seNR3, &sN4U1, &sIE0G)
+var mtxSg = l(&s6tWs)
+var meC8n = l(&sjZ9s)
+var msUYP = l(&sfM0f, &sb2Fs)
+var mtSjn = l(&smCba, &sZ2eI)
+var mBnJj = l(&srTLf, &s4AIt)
+var mK44H = lh(&hK44H, &spnxC, &sV1xa, &sUunG, &shosS, &shQa3, &sKoN5, &sgULU, &s5kb8, &svbnX, &sjjtU, &sFsBS, &sudPk)
+var m1Ip6 = l(&swqYY)
+var mpw7I = l(&sBcHd, &sGJIt)
+var mTxMm = l(&sn73Y)
+var moXX2 = l(&sQXVR)
+var m43Pa = l(&svAXl, &sLUyZ, &sxsEl, &sQduq, &sDajM)
+var mOm9Y = l(&sYbF2, &snULw)
+var mVAl9 = l(&sy7Em)
+var mPmHk = l(&s55mK)
+var m0DUD = l(&ssi4C, &shKAi, &srEhg, &sIW8O)
+var mB895 = l(&sbUos, &s2ks3)
+var mxLjs = l(&sc1fB, &s20qY, &sWjiq, &s7DVb, &sGqVQ)
+var mItnm = l(&swLwd)
+var mjVCN = l(&sk3Uu, &suKGy, &sKgKj)
+var mofmJ = l(&svMC8)
+var mvBpq = l(&swtOM)
+var m2fPu = l(&s846f, &slrgL, &s8ZAa, &sextV, &syJsT, &sYSQH, &s8huK)
+var mA0Zq = l(&s8GZt, &snglW)
+var mPPzo = l(&snCQJ)
+var mz2Wa = l(&sgXCd, &sgWP9, &sESaq, &sRkUR, &scDaW, &sjRrc, &sFVBa)
+var mMdE8 = l(&suytc)
+var mrpDM = l(&sLdCj, &sSK0d)
+var m9LpE = l(&st8Aa, &sVfJQ, &shNfL, &slpTN)
+var mM3Ep = l(&sjK3P, &sUUTF)
+var myr6G = l(&sfNKD)
+var mJOSa = l(&sqeAX)
+var mgDA7 = l(&shJvk, &stOLL)
+var m9FPB = l(&sdR9p, &sIWq6)
+var mixo4 = lh(&hixo4, &s9vga, &soiYt, &smiam, &s6MkC, &sAZhq, &sOe1A, &saAe3, &srfNd, &sPusd, &sVYZi, &sxDB7, &sRnSH, &sTYNv, &sgu5l, &sTp7u, &s5LLS, &s0rxt, &sGCna, &sA9Ub, &sCHhk)
+var mYz3v = l(&sPRaJ)
+var muGTc = l(&sFPMJ, &s5RKa, &s2ZgM, &sLy3W, &sgbiv)
+var mbp7G = l(&sGPa4, &scDTE)
+var mBU3s = l(&s3Qz1, &srfVz, &sNs6R)
+var mX9rt = l(&sBWG1, &sFLZv, &sDMq0, &sE3Bv, &sfOCq, &swwH1, &sXxpb, &sTNhy)
+var mgK67 = l(&sUbY7)
+var m2buk = lh(&h2buk, &seNYJ, &sMFsO, &sZRsF, &sGDCD, &s4X7T, &s8JHY, &sPvQg, &szCni, &s1qkD, &sq42M, &swfIf, &sThV3, &spzHl, &sEEvc, &sJ3An, &s7WI0, &seG1v, &s0F3e, &sKUxF, &srFUJ, &sQC4y, &seUII, &skmws, &sdekh, &suLS8, &sUqwG, &sxqLA, &sfWvA, &sVlK3, &silRa, &s8q0q, &sXSCc, &sO3l3, &sghXj, &s54Iw, &savDy, &sfgM0, &sd0J2)
+var mTUQs = l(&s9zAn, &sK4JC)
+var mEeWI = l(&s22iK)
+var mHgzM = l(&sZgJc, &sRuLc, &sO44e)
+var mkhCT = l(&s6SHR)
+var mpnwU = lh(&hpnwU, &slX0j, &s9MbI, &scIGL, &sfATd, &s7NTP, &s9Cc6, &sdHmJ, &shLO5, &sRvJo, &sxflQ, &sxXye, &sNDRw, &sSEjo, &sGnhH, &sN0IO, &sswQo, &sk1Vd)
+var mHCHC = lh(&hHCHC, &ssH9s, &sXrrw, &sMcwF, &sKJaG, &svZaP, &sKzum, &sPmwV, &sfZ6P, &sdWHj, &smIqT, &sVYpz, &sO3gp, &sEIXd)
+var miyVe = l(&sbl4Q, &sVDA7, &sHSwt, &stYFv, &sgWJe)
+var mP7pJ = l(&s0WCH)
+var mNTE7 = l(&sZ6Nw)
+var mOzZV = l(&svkqu)
+var mVw7u = lh(&hVw7u, &sG6Qi, &sDRKN, &sK3IB, &sjdqz, &szOcg, &s7U8v, &sktmr, &swpXD, &sHJS0, &s88vB, &sUzEK)
+var mK2J6 = l(&skEPS)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m5rgw = l(&swDL0, &sGdHu)
+var mbUWC = l(&shrqJ, &sQBsd)
+var mOz7v = lh(&hOz7v, &s3bbF, &sTjnP, &sLmCW, &sb2nY, &sgP4u, &sTuQd, &smUJ3, &sKRsV, &spVON, &s57qp, &srz3S)
+var mezAl = l(&sKkhI, &sliHi, &sweoG, &s9nQI, &s0tJU)
+var mmQJf = l(&s6blJ)
+var mzIsu = l(&sdbPH, &sk9Tv, &sbzre, &s5cnT, &sYZew, &she5a)
+var mobde = l(&s4Mdj, &sWNGL, &smUfR, &s4f6j, &s74DQ)
+var m69jM = l(&sK6g7)
+var mYPwz = l(&s3UQs, &sZ7T6, &sDLgk)
+var mdaXI = l(&sZyzd, &sPjr9)
+var mlMtp = l(&sZ72t)
+var mk6T8 = l(&sXdUi, &sBgqh, &shkVZ)
+var m15TC = l(&sai5N)
+var mHJQ0 = l(&stgzU, &s2hiz, &s2aWe)
+var mBZ6P = l(&sE6TI, &s9kUn, &soqdO)
+var mPvD2 = l(&sK5UT, &saOMk)
+var m1IF2 = l(&swrhE, &sfmoL, &sEAyJ)
+var mmiXp = lh(&hmiXp, &s5xtm, &srDoA, &s4af8, &sJ8UW, &sEkQe, &sG86M, &sxbjS, &s6BLZ, &syN6O)
+var mGieO = l(&sUuII)
+var mySTc = lh(&hySTc, &sGFDf, &saIP4, &sGAUZ, &saMBG, &spkSI, &sGC0U, &sus1l, &s3YSF, &sftQg, &sqsDT, &s2JUp, &sfC4p, &s0Ynq, &sTDh0)
+var mMPOC = l(&sj1Vo, &sBL81)
+var mXh3j = l(&sX8gf, &s4OU2)
+var mFvBW = l(&sOXgC, &ss9MC)
+var mVPns = l(&swmCq)
+var mfhMb = l(&s5HBe, &s7EBG)
+var mydA8 = lh(&hydA8, &sldDC, &sdUpa, &svHZV, &sFmGj, &szDYW, &sg6VM, &s8Clz, &s4g13, &s3RuR, &sxn7B)
+var moSca = l(&sQNW5, &szBRO)
+var mBFRd = l(&sdUkY)
+var myrEd = l(&suWGj, &skr5X, &sDeja, &sahrl)
+var mSo6Q = lh(&hSo6Q, &sc2iW, &sT3js, &saq73, &sohUh, &s9Ijp, &snOsJ, &stJWN, &sGRwy, &sEtPX, &sFyFT, &sawGK, &stMNY, &s7zM7, &sEGal, &sk3Mx, &sSrJU, &sdjLI, &shN2U, &sU3PO, &sPwGg, &sUq44, &svJsO, &sQ6DT, &s3mQL, &sW0iy, &sQ5L6, &sMTyN, &s5JjF, &saP7I, &sHDgE, &sHQ2K, &sCI4v)
+var mCMDq = l(&sUoYM, &sGFmg, &sq07Q)
+var m98Xd = l(&swe6V, &sE5jn, &sT41V, &s036u, &srNKL)
+var mlbBU = l(&s563n)
+var mwrhX = l(&sEC7I)
+var mQn9x = l(&sVR8U)
+var mjKVV = l(&sL9lV, &ssetN, &svdGN, &s4aj7, &sBjZR)
+var mNn1i = l(&smyuw)
+var mCPHm = l(&sL0aY, &ssaGA, &sdWAB, &sLaqL, &sNXTM)
+var mKud0 = l(&scYOO)
+var mIzaj = lh(&hIzaj, &sqRqi, &s0KqA, &sFADK, &sNZaQ, &sKo2q, &snAdk, &sl7sp, &sJte2, &sZTkV, &sKNHb, &sVw28, &srCIb)
+var mC37S = l(&s4mHt)
+var m6PXp = l(&skSSi, &ss2xl, &s9cH6, &sNTjd, &sB2Zl)
+var mY1OP = l(&stynk)
+var m46zJ = l(&saIAn, &s2W0J, &smZUD, &sUyts, &sTICq, &scSeT, &sB2iM, &sQnEd)
+var mnJxf = l(&sUPFx)
+var mzIa7 = l(&s7R1Y, &sQXZF, &sMbCk)
+var muFRW = l(&szmyD)
+var mw1qS = l(&s74Po, &sUNAX)
+var mSt1S = l(&sFkuQ, &syys8)
+var mhYpF = l(&sibgu, &snbsm, &sZ8hX, &snHeB)
+var m6Uin = l(&sxGBx)
+var m3vSp = l(&sb6EP, &s3d0F, &sHAoy, &sCVQG)
+var mUG0i = l(&s6wEM)
+var mRuXU = l(&sTemP)
+var mAnQL = l(&s6Bxb)
+var mpzpp = l(&ssui4)
+var mNwmg = l(&sbnSU)
+var msIjF = l(&sk8L1)
+var mJhgh = l(&sCGnW)
+var mcbfG = l(&sxBHX)
+var mGCq3 = l(&swjY9)
+var mkZMo = l(&sPfC8)
+var mlWmO = l(&sxnnY)
+var mCkcv = l(&sOGaJ)
+var mEcDW = l(&sIods)
+var mABj9 = l(&sF06s)
+var miqBe = l(&s2nR7)
+var mIQCM = l(&s9aIz, &sabO1, &sqq7L, &shxRd, &sNmnD, &snGnK)
+var mPdCa = l(&s53qX, &s1AD9)
+var mf5QG = l(&s2sDM)
+var mgFpd = l(&sZUNy)
+var mZxum = l(&stElO)
+var mL9LL = l(&sSdYH)
+var mHXw2 = l(&s9bIz)
+var mAYH0 = l(&sNHdc)
+var mMk1P = l(&sVZkf)
+var mjxnC = l(&s9aOu)
+var m2hbx = l(&sGJXK)
+var mz3MM = l(&sxBik, &skEtP, &scVUS)
+var mJyyO = l(&s84vP)
+var m5BZV = l(&sundA)
+var mox6X = l(&sKke1)
+var mXPiT = l(&shYqY)
+var mSyS7 = l(&stVLd)
+var m2pTS = l(&sJRdF)
+var mXZIu = l(&swEV3)
+var mADnI = l(&sMqkY)
+var mOYg7 = l(&sh4mM)
+var mp84o = l(&ssK9K)
+var m6z3s = l(&sqJIH, &sYTcg, &s5pbY)
+var mh40U = l(&sZhjp)
+var mjaxn = l(&sfO6v)
+var mUeNy = l(&shyRC)
+var mSXQX = l(&suHzY)
+var maIvW = l(&sQ3VS)
+var m06En = l(&sD6z3)
+var mRKHA = l(&sZQ4y)
+var mtugN = l(&s9JTX, &sPlvk)
+var mPe15 = l(&skFO6)
+var mZD4o = l(&s9lxD, &sGZJX, &svJXk)
+var mybqO = l(&sg0sX, &sdTbX)
+var m4eb3 = l(&soiWB, &sSF4N)
+var msfZH = l(&sqUZw, &sxMdJ)
+var mdQm3 = l(&sJMlE, &sOXGk, &s3Jho)
+var myApx = l(&szY4C, &sCdha)
+var mOU9C = l(&s3gWm, &skNaW, &sQrNS)
+var mA4cE = l(&se7rT, &srRew)
+var mowmw = l(&sZqFF, &svAKO)
+var mlJTe = l(&sYlo1, &sNpUU)
+var m0pNG = l(&svKCV, &sQlPM)
+var mNsVP = l(&scdkV, &sUJFk)
+var mlU18 = l(&sjiVv, &sgNAx, &sM9Zh)
+var me7mU = l(&sKKgk, &sJutr)
+var mpN5p = l(&s4ERm)
+var ml2Mc = l(&sVLvG, &sTWsZ)
+var mnqdx = l(&sAOFz)
+var mam3A = l(&sRlLR, &seupN)
+var mNwnq = l(&sPtJQ)
+var mdrR8 = l(&sDvmn, &sGken)
+var mPSmK = l(&siClf, &sutu1)
+var mrBQe = l(&sOYvd, &sLEMA)
+var mNUnZ = l(&swVun, &semnC)
+var m8yE5 = l(&sCxDM, &s3xj9)
+var mPJPs = l(&sfVGL, &szqmh)
+var mz4TU = l(&suQUo, &sM1B9)
+var m0RTc = l(&sw2PG, &s5ZAt)
+var m7vNC = l(&swhDO, &sUIlh)
+var mnDfE = l(&svtsf, &sYrUG)
+var mhNIY = l(&sk1Uh, &s2EGs)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var m4mwW = l(&sjK1U, &sJnHS)
+var mCN68 = l(&sw99d, &svOMR)
+var m3dU3 = l(&s1NpM, &s73Jq, &ssEux)
+var m8QwE = l(&sXZA9, &sIVCM)
+var mIINa = l(&sGTcc, &sAlCs, &sYzNe, &sHHDc)
+var m3ZWg = l(&sd3Rs, &s3bvQ)
+var msQVs = l(&sShY9, &svxbg, &sUg0a, &sW0DQ, &slqQm, &sjk5P, &sIrHT, &s3zE3)
+var mxtPf = l(&sYSu7, &s4W94)
+var mD7Mv = l(&sb6XQ, &s0HbX)
+var mp5PM = l(&sR1u4, &szFtN)
+var mDMyo = l(&s5LJJ, &sMeqz)
+var mccqj = l(&szojB, &sOglj)
+var mdYKN = l(&s2xqn, &smTz6, &smjql)
+var mQxAl = l(&s5ymP, &sIEU0)
+var m0Eo7 = l(&skGKC, &supNC)
+var mVkv8 = l(&shmbO, &s7hHz)
+var m9T9Z = l(&s9heE, &sO87N, &szqR2)
+var mdHPh = l(&sxNNm)
+var mYZbf = l(&shGgf, &sbLSN)
+var mXclO = l(&syUrs)
+var m18xi = l(&saI7e, &sBhxd, &sQ3Ko, &scoy3, &sdzQm, &sT0aG, &sYVoJ, &szzxb)
+var mXbg9 = l(&sIIDk)
+var mk7yW = l(&soZlN)
+var msI4L = l(&sTzk6)
+var muSRT = l(&smil2)
+var mJ0L6 = l(&soVC8)
+var mQOOg = l(&sTWkc)
+var mTomJ = l(&s2n59)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mIQzQ = l(&sZyYW, &sQ4MR, &sPQih)
+var mUXt9 = l(&sdQF8)
+var m9i0m = l(&sr5bp, &sQ41X, &sImmG, &s3q2L, &s7XXD, &s2FH6)
+var mPXkP = l(&ssoEj)
+var mvs9i = l(&sDe72, &sjJD5, &sqwjF, &sxdXm, &sSYBz, &sz93A)
+var m2tDn = l(&s0rH6)
+var mmRsK = lh(&hmRsK, &s0j7y, &s57XQ, &sNBVS, &sEmq1, &sXbjd, &sCcQp, &slhAS, &s3CiO, &sXelx, &sHAza, &sTJUw, &szMiR)
+var mTBby = l(&s22Vd)
+var mAq52 = l(&sYZ2X, &sEVUF, &sJC4J, &sX26F, &sFZ45, &sl7RR)
+var msHpl = l(&sW8V9)
+var mLA0v = l(&spOXR, &sunNC, &sP3vr, &sFAU6)
+var m2r8s = l(&sJpEH)
+var mdwsC = l(&sDF7T, &sQKak, &s39VB, &sG1OX)
+var mWkf6 = l(&sHxi4)
+var m5Rny = l(&sKns0, &s8Ekq, &srdsk, &stZEj, &sjDxr)
+var mqxda = l(&sQd6w)
+
+var hmpCh = smithy.MemberHash{Seed: 467, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 13, 6, 28, 0, 0, 0, 9, 0, 0, 25, 0, 12, 23, 19,
+	16, 27, 21, 10, 0, 8, 15, 29, 0, 0, 5, 0, 0, 0, 0, 0, 20, 11, 0, 26, 0, 0, 0, 14,
+	7, 0, 0, 18, 1, 17, 3, 0, 2, 22, 0, 0, 0, 0, 0, 4,
+}}
+var hESkr = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 19, 0, 0, 0, 0, 0, 4, 0, 0, 5, 0, 13, 0, 16, 3, 0, 0, 7, 0, 21, 15, 0,
+	12, 2, 10, 1, 0, 9, 0, 20, 6, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18,
+	0, 14, 0, 0, 22, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 11,
+}}
+var hYJhg = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	1, 0, 7, 8, 0, 9, 0, 14, 11, 3, 0, 2, 0, 5, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0,
+	0, 13, 0, 0, 4, 6, 0, 12,
+}}
+var htzNS = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	1, 0, 10, 0, 0, 11, 0, 5, 13, 6, 0, 2, 0, 8, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0,
+	0, 4, 0, 0, 7, 9, 0, 3,
+}}
+var h8877 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 8, 0, 7, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 4,
+	2, 0, 3, 6, 0, 0, 0, 0,
+}}
+var hLr36 = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 7, 6, 10, 0, 0, 8, 15, 0, 16, 2, 1, 5, 0, 12, 0, 0, 3, 0, 9, 0, 13, 4, 0,
+	0, 0, 0, 0, 14, 11, 0, 0,
+}}
+var hT5g1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 7, 5, 4, 0, 0, 3, 0, 0, 9, 10, 0, 0,
+	6, 0, 0, 0, 1, 8, 0, 0,
+}}
+var hK44H = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 1, 0, 0, 0, 2, 0, 0, 12, 0, 0, 0, 8, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0,
+	10, 0, 0, 0, 11, 3, 0, 5,
+}}
+var hixo4 = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 0, 0, 0, 8, 0, 16, 5, 0, 9, 19, 0, 0, 0, 14, 0, 0, 0, 11, 0, 6, 0, 0, 0,
+	0, 2, 17, 1, 0, 0, 0, 18, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 12, 0, 10, 0, 0,
+	0, 4, 0, 0, 13, 0, 0, 0, 0, 20, 0, 3, 0, 7, 0, 0,
+}}
+var h2buk = smithy.MemberHash{Seed: 293, Slots: []uint16{
+	28, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 10, 0, 29, 0, 13, 1, 25, 0, 8, 32, 0,
+	0, 0, 15, 0, 0, 0, 12, 35, 0, 0, 0, 0, 0, 36, 34, 0, 3, 0, 0, 0, 0, 38, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 20, 33, 0, 0, 22,
+	6, 0, 0, 0, 0, 0, 30, 0, 4, 0, 0, 24, 2, 21, 0, 17, 0, 14, 0, 0, 0, 26, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 27, 19, 0, 0, 0, 0, 0, 37, 11, 0, 0, 0, 0,
+	0, 0, 16, 31, 0, 7, 18, 0,
+}}
+var hpnwU = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 2, 1, 9, 0, 0, 7, 15, 0, 17, 0,
+	0, 0, 13, 0, 0, 0, 12, 3, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
+	0, 0, 0, 0, 0, 6, 0, 0, 16, 8, 14, 0, 0, 0, 4, 0,
+}}
+var hHCHC = smithy.MemberHash{Seed: 57, Slots: []uint16{
+	0, 0, 0, 3, 0, 10, 0, 0, 5, 0, 0, 0, 0, 0, 7, 9, 0, 0, 0, 0, 0, 13, 12, 6,
+	1, 0, 8, 4, 11, 2, 0, 0,
+}}
+var hVw7u = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 7, 6, 10, 0, 0, 8, 0, 0, 0, 2, 1, 5, 0, 0, 0, 0, 3, 0, 9, 0, 11, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hOz7v = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 7, 6, 10, 0, 0, 8, 0, 0, 0, 2, 1, 5, 0, 0, 0, 0, 3, 0, 9, 0, 11, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hmiXp = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 7, 0, 4, 0, 9, 0, 5, 0, 0, 3, 0, 1, 8, 0, 2, 6, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hySTc = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 7, 0, 0, 10, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 8, 0, 14, 4, 0, 0, 3, 2, 0,
+	1, 0, 0, 5, 12, 11, 13, 0,
+}}
+var hydA8 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 10, 0, 0, 6, 2, 0, 0, 9, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
+	7, 0, 4, 8, 0, 0, 0, 0,
+}}
+var hSo6Q = smithy.MemberHash{Seed: 13319, Slots: []uint16{
+	17, 8, 0, 0, 0, 28, 22, 0, 0, 0, 21, 0, 12, 19, 2, 0, 3, 30, 32, 0, 26, 25, 15, 0,
+	0, 0, 16, 0, 18, 23, 0, 0, 0, 0, 0, 11, 24, 0, 7, 0, 0, 1, 29, 0, 9, 0, 0, 27,
+	0, 0, 6, 0, 5, 10, 0, 20, 0, 0, 0, 31, 4, 14, 0, 13,
+}}
+var hIzaj = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 0, 0, 0, 0, 2, 0, 0, 12, 0, 0, 0, 8, 0, 1, 7, 0, 0, 9, 4, 0, 0, 0, 0,
+	10, 0, 0, 0, 11, 3, 0, 5,
+}}
+var hmRsK = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 1, 0, 0, 0, 2, 0, 0, 12, 0, 0, 0, 8, 0, 0, 7, 0, 0, 9, 4, 0, 0, 0, 0,
+	10, 0, 0, 0, 11, 3, 0, 5,
+}}
+
+var shtuL = s(&ihtuL, nil, nil, kO, &ehtuL)
+var stPTD = s(&itPTD, nil, nil, kO, &etPTD)
+var sT0yf = s(&iT0yf, nil, nil, kO, &eT0yf)
+var sc0Tj = s(&ic0Tj, nil, nil, kO, &ec0Tj)
+var sqpRG = s(&iqpRG, nil, nil, kO, &eqpRG)
+var saAzF = s(&iaAzF, nil, nil, kO, &eaAzF)
+var srVil = s(&irVil, nil, nil, kO, &erVil)
+var sq36p = s(&iq36p, nil, nil, kO, &eq36p)
+var sWkhI = s(&iWkhI, nil, nil, kO, &eWkhI)
+var sAHzZ = s(&iAHzZ, nil, nil, kO, &eAHzZ)
+var srkHi = s(&irkHi, nil, nil, kO, &erkHi)
+var scHKJ = s(&icHKJ, nil, nil, kO, &ecHKJ)
+var sMyUI = s(&iMyUI, nil, nil, kO, &eMyUI)
+var s9KDi = s(&i9KDi, nil, nil, kO, &e9KDi)
+var sfmzj = s(&ifmzj, nil, nil, kO, &efmzj)
+var sThPZ = s(&iThPZ, nil, nil, kO, &eThPZ)
+var sZip7 = s(&iZip7, nil, nil, kO, &eZip7)
+var sDWcJ = s(&iDWcJ, nil, nil, kO, &eDWcJ)
+var s8p2r = s(&i8p2r, nil, nil, kO, &e8p2r)
+var seegu = s(&ieegu, nil, nil, kO, &eeegu)
+var sMisu = s(&iMisu, nil, nil, kO, &eMisu)
+var spFqs = s(&ipFqs, nil, nil, kO, &epFqs)
+var siptw = s(&iiptw, nil, nil, kO, &eiptw)
+var sl7wZ = s(&il7wZ, nil, nil, kO, &el7wZ)
+var sp1Pl = s(&ip1Pl, nil, nil, kO, &ep1Pl)
+var s3Vfs = s(&i3Vfs, nil, nil, kO, &e3Vfs)
+var sEggm = s(&iEggm, nil, nil, kO, &eEggm)
+var srRaO = s(&irRaO, nil, nil, kO, &erRaO)
+var skZxf = s(&ikZxf, nil, nil, kO, &ekZxf)
+var sCP62 = s(&iCP62, nil, nil, kO, &eCP62)
+var suF4A = s(&iuF4A, nil, nil, kO, &euF4A)
+var sN2uV = s(&iN2uV, nil, nil, kO, &eN2uV)
+var s0eJh = s(&i0eJh, nil, nil, kO, &e0eJh)
+var sau8J = s(&iau8J, nil, nil, kO, &eau8J)
+var s5HI2 = s(&i5HI2, nil, nil, kO, &e5HI2)
+var sXYEH = s(&iXYEH, nil, nil, kO, &eXYEH)
+var sTz8h = s(&iTz8h, nil, nil, kO, &eTz8h)
+var syEWf = s(&iyEWf, nil, nil, kO, &eyEWf)
+var sWevX = s(&iWevX, nil, nil, kO, &eWevX)
+var sp12Q = s(&ip12Q, nil, nil, kO, &ep12Q)
+var snkyP = s(&inkyP, nil, nil, kO, &enkyP)
+var sHYqx = s(&iHYqx, nil, nil, kO, &eHYqx)
+var sveWg = s(&iveWg, nil, nil, kO, &eveWg)
+var suHp6 = s(&iuHp6, nil, nil, kO, &euHp6)
+var slLXA = s(&ilLXA, nil, nil, kO, &elLXA)
+var sngcT = s(&ingcT, nil, nil, kO, &engcT)
+var se8iu = s(&ie8iu, nil, nil, kO, &ee8iu)
+var s0zve = s(&i0zve, nil, nil, kO, &e0zve)
+var s9qtc = s(&i9qtc, nil, nil, kO, &e9qtc)
+var sZwHY = s(&iZwHY, nil, nil, kO, &eZwHY)
+var sHXFp = s(&iHXFp, nil, nil, kO, &eHXFp)
+var sSMB2 = s(&iSMB2, nil, nil, kO, &eSMB2)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sRNO4 = s(&iRNO4, nil, nil, kO, &eRNO4)
+var sGyaB = s(&iGyaB, nil, nil, kO, &eGyaB)
+var sTrlx = s(&iTrlx, nil, nil, kO, &eTrlx)
+var stnBg = s(&itnBg, nil, nil, kO, &etnBg)
+var sBbsw = s(&iBbsw, nil, nil, kO, &eBbsw)
+var sVSw3 = s(&iVSw3, nil, nil, kO, &eVSw3)
+var sqZ3e = s(&iqZ3e, nil, nil, kO, &eqZ3e)
+var s8IAT = s(&i8IAT, nil, nil, kO, &e8IAT)
+var sVlPv = s(&iVlPv, nil, nil, kO, &eVlPv)
+var saDEO = s(&iaDEO, nil, nil, kO, &eaDEO)
+var sZqhQ = s(&iZqhQ, nil, nil, kO, &eZqhQ)
+var sHz41 = s(&iHz41, nil, nil, kO, &eHz41)
+var slh6j = s(&ilh6j, nil, nil, kO, &elh6j)
+var s36gM = s(&i36gM, nil, nil, kO, &e36gM)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sFLLI = s(&iFLLI, nil, nil, kO, &eFLLI)
+var s1lpL = s(&i1lpL, nil, nil, kO, &e1lpL)
+var sBgHw = s(&iBgHw, nil, nil, kO, &eBgHw)
+var sjwpz = s(&ijwpz, nil, nil, kO, &ejwpz)
+var sXfB7 = s(&iXfB7, nil, nil, kO, &eXfB7)
+var sgD62 = s(&igD62, nil, nil, kO, &egD62)
+var sHJg2 = s(&iHJg2, nil, nil, kO, &eHJg2)
+var sBPDE = s(&iBPDE, nil, nil, kO, &eBPDE)
+var sfXcZ = s(&ifXcZ, nil, &t1, kV, &efXcZ)
+var s5hCN = s(&i5hCN, nil, nil, kz, &e5hCN)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var sH5yO = f("awsAccountNumber", &ienRc, nil, nil, ks, &eH5yO)
+var seAZp = f("unmeteredDevices", &irpDM, &mrpDM, nil, kM, &eeAZp)
+var s9hcP = f("unmeteredRemoteAccessDevices", &irpDM, &mrpDM, nil, kM, &e9hcP)
+var sIA0p = f("maxJobTimeoutMinutes", &itgQy, nil, nil, ki, &eIA0p)
+var sGVoi = f("trialMinutes", &iXh3j, &mXh3j, nil, kT, &eGVoi)
+var shgp5 = f("maxSlots", &itSjn, &mtSjn, nil, kM, &ehgp5)
+var sOFfM = f("defaultJobTimeoutMinutes", &itgQy, nil, nil, ki, &eOFfM)
+var sj9gk = f("skipAppResign", &ieZi3, nil, nil, kz, &ej9gk)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sWMHe = s(&iWMHe, &mWMHe, nil, kL, &eWMHe)
+var skTbq = f("member", &i5dau, nil, nil, ks, &ekTbq)
+var sflyR = s(&iflyR, nil, nil, ks, &eflyR)
+var sra29 = s(&ira29, &mra29, nil, kL, &era29)
+var s8y6Z = f("member", &iLdlk, nil, nil, ks, &e8y6Z)
+var sVpxi = s(&iVpxi, nil, nil, kz, &eVpxi)
+var svZYH = s(&ivZYH, &mvZYH, &t2, kT, &evZYH)
+var sZFsh = f("message", &iJJJN, nil, nil, ks, &eZFsh)
+var s9BY0 = s(&i9BY0, &m9BY0, nil, kT, &e9BY0)
+var sK7oE = f("arn", &i5dau, nil, nil, ks, &eK7oE)
+var sYEwN = f("name", &iLDAO, nil, nil, ks, &eYEwN)
+var sB0yT = f("type", &impCh, &mmpCh, nil, ke, &eB0yT)
+var sY3Iy = f("extension", &iLdlk, nil, nil, ks, &eY3Iy)
+var sYcim = f("url", &imidu, nil, nil, ks, &eYcim)
+var s01Uz = s(&i01Uz, &m01Uz, nil, ke, &e01Uz)
+var sxQNp = f("SCREENSHOT", &pUnit, nil, nil, kT, &exQNp)
+var siPdD = f("FILE", &pUnit, nil, nil, kT, &eiPdD)
+var sGLln = f("LOG", &pUnit, nil, nil, kT, &eGLln)
+var sdeAe = s(&ideAe, &mdeAe, nil, kL, &edeAe)
+var sMYZa = f("member", &i9BY0, &m9BY0, nil, kT, &eMYZa)
+var smpCh = s(&impCh, &mmpCh, nil, ke, &empCh)
+var sfvFX = f("UNKNOWN", &pUnit, nil, nil, kT, &efvFX)
+var sJL7v = f("SCREENSHOT", &pUnit, nil, nil, kT, &eJL7v)
+var smwro = f("DEVICE_LOG", &pUnit, nil, nil, kT, &emwro)
+var siNf3 = f("MESSAGE_LOG", &pUnit, nil, nil, kT, &eiNf3)
+var s8YOx = f("VIDEO_LOG", &pUnit, nil, nil, kT, &e8YOx)
+var s4ekd = f("RESULT_LOG", &pUnit, nil, nil, kT, &e4ekd)
+var ssYPq = f("SERVICE_LOG", &pUnit, nil, nil, kT, &esYPq)
+var sUd7v = f("WEBKIT_LOG", &pUnit, nil, nil, kT, &eUd7v)
+var s8De5 = f("INSTRUMENTATION_OUTPUT", &pUnit, nil, nil, kT, &e8De5)
+var sls1y = f("EXERCISER_MONKEY_OUTPUT", &pUnit, nil, nil, kT, &els1y)
+var sgXMJ = f("CALABASH_JSON_OUTPUT", &pUnit, nil, nil, kT, &egXMJ)
+var si7eY = f("CALABASH_PRETTY_OUTPUT", &pUnit, nil, nil, kT, &ei7eY)
+var staaE = f("CALABASH_STANDARD_OUTPUT", &pUnit, nil, nil, kT, &etaaE)
+var sDLjB = f("CALABASH_JAVA_XML_OUTPUT", &pUnit, nil, nil, kT, &eDLjB)
+var snJUL = f("AUTOMATION_OUTPUT", &pUnit, nil, nil, kT, &enJUL)
+var s0yDM = f("APPIUM_SERVER_OUTPUT", &pUnit, nil, nil, kT, &e0yDM)
+var swlkr = f("APPIUM_JAVA_OUTPUT", &pUnit, nil, nil, kT, &ewlkr)
+var sfoiu = f("APPIUM_JAVA_XML_OUTPUT", &pUnit, nil, nil, kT, &efoiu)
+var sYaln = f("APPIUM_PYTHON_OUTPUT", &pUnit, nil, nil, kT, &eYaln)
+var sG2a7 = f("APPIUM_PYTHON_XML_OUTPUT", &pUnit, nil, nil, kT, &eG2a7)
+var smfuX = f("EXPLORER_EVENT_LOG", &pUnit, nil, nil, kT, &emfuX)
+var s8aN8 = f("EXPLORER_SUMMARY_LOG", &pUnit, nil, nil, kT, &e8aN8)
+var sSRWw = f("APPLICATION_CRASH_REPORT", &pUnit, nil, nil, kT, &eSRWw)
+var szZI9 = f("XCTEST_LOG", &pUnit, nil, nil, kT, &ezZI9)
+var sZkB5 = f("VIDEO", &pUnit, nil, nil, kT, &eZkB5)
+var snsdB = f("CUSTOMER_ARTIFACT", &pUnit, nil, nil, kT, &ensdB)
+var swRtX = f("CUSTOMER_ARTIFACT_LOG", &pUnit, nil, nil, kT, &ewRtX)
+var sGlEY = f("TESTSPEC_OUTPUT", &pUnit, nil, nil, kT, &eGlEY)
+var sFD1F = f("DEVICE_CONNECT_COMMAND_LOG", &pUnit, nil, nil, kT, &eFD1F)
+var s7S52 = s(&i7S52, &m7S52, nil, kL, &e7S52)
+var sRadn = f("member", &i5dau, nil, nil, ks, &eRadn)
+var senRc = s(&ienRc, nil, nil, ks, &eenRc)
+var sB50p = s(&iB50p, &mB50p, nil, ke, &eB50p)
+var svTXE = f("METERED", &pUnit, nil, nil, kT, &evTXE)
+var sKBZ8 = f("UNMETERED", &pUnit, nil, nil, kT, &eKBZ8)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sbqkO = s(&ibqkO, &mbqkO, &t3, kT, &ebqkO)
+var sg23O = f("message", &iJJJN, nil, nil, ks, &eg23O)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sfxqB = s(&ifxqB, &mfxqB, nil, kT, &efxqB)
+var scJLs = f("total", &iaffA, nil, nil, ki, &ecJLs)
+var sLsm2 = f("passed", &iaffA, nil, nil, ki, &eLsm2)
+var sawUi = f("failed", &iaffA, nil, nil, ki, &eawUi)
+var sUC26 = f("warned", &iaffA, nil, nil, ki, &eUC26)
+var sDnGj = f("errored", &iaffA, nil, nil, ki, &eDnGj)
+var st2ua = f("stopped", &iaffA, nil, nil, ki, &et2ua)
+var slMqA = f("skipped", &iaffA, nil, nil, ki, &elMqA)
+var smD1R = s(&imD1R, &mmD1R, nil, kT, &emD1R)
+var sAyh4 = f("frequency", &iLdlk, nil, nil, ks, &eAyh4)
+var snkSo = f("architecture", &iLdlk, nil, nil, ks, &enkSo)
+var s3huH = f("clock", &iy7ad, nil, nil, kx, &e3huH)
+var so1BU = s(&io1BU, &mo1BU, nil, kT, &eo1BU)
+var sAcIl = f("auxiliaryApps", &i7S52, &m7S52, nil, kL, &eAcIl)
+var sc5An = f("billingMethod", &iB50p, &mB50p, nil, ke, &ec5An)
+var sYrFt = f("vpceConfigurationArns", &iWMHe, &mWMHe, nil, kL, &eYrFt)
+var seIm3 = f("deviceProxy", &iKq5o, &mKq5o, nil, kT, &eeIm3)
+var szKc3 = f("parameters", &i9FPB, &m9FPB, nil, kM, &ezKc3)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var sbVWm = s(&ibVWm, &mbVWm, nil, kT, &ebVWm)
+var swQxo = f("iosPaths", &ionDe, &monDe, nil, kL, &ewQxo)
+var sjuXI = f("androidPaths", &ira29, &mra29, nil, kL, &ejuXI)
+var s0MQO = f("deviceHostPaths", &iaueG, &maueG, nil, kL, &e0MQO)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
+var s5Nvb = f("arn", &i5dau, nil, nil, ks, &e5Nvb)
+var s7z5B = f("name", &iLDAO, nil, nil, ks, &e7z5B)
+var scgOY = f("manufacturer", &iLdlk, nil, nil, ks, &ecgOY)
+var sXHMq = f("model", &iLdlk, nil, nil, ks, &eXHMq)
+var sbBk7 = f("modelId", &iLdlk, nil, nil, ks, &ebBk7)
+var sRy26 = f("formFactor", &i6c3c, &m6c3c, nil, ke, &eRy26)
+var sudAq = f("platform", &i66X7, &m66X7, nil, ke, &eudAq)
+var s7Byh = f("type", &iP7Rd, &mP7Rd, nil, ke, &e7Byh)
+var sU6IO = f("os", &iLdlk, nil, nil, ks, &eU6IO)
+var sVfOc = f("cpu", &imD1R, &mmD1R, nil, kT, &eVfOc)
+var szLnC = f("resolution", &ibp7G, &mbp7G, nil, kT, &ezLnC)
+var sC3nv = f("heapSize", &ihAv0, nil, nil, kl, &eC3nv)
+var saFqJ = f("memory", &ihAv0, nil, nil, kl, &eaFqJ)
+var sKTO7 = f("image", &iLdlk, nil, nil, ks, &eKTO7)
+var sjWAh = f("carrier", &iLdlk, nil, nil, ks, &ejWAh)
+var syRMN = f("radio", &iLdlk, nil, nil, ks, &eyRMN)
+var soojl = f("remoteAccessEnabled", &iQ92R, nil, nil, kz, &eoojl)
+var s9yGw = f("remoteDebugEnabled", &iQ92R, nil, nil, kz, &e9yGw)
+var skWV2 = f("fleetType", &iLdlk, nil, nil, ks, &ekWV2)
+var szn9z = f("fleetName", &iLdlk, nil, nil, ks, &ezn9z)
+var splRE = f("instances", &imblf, &mmblf, nil, kL, &eplRE)
+var ssjZL = f("availability", &igTv4, &mgTv4, nil, ke, &esjZL)
+var sYJhg = s(&iYJhg, &mYJhg, nil, ke, &eYJhg)
+var sOpzq = f("ARN", &pUnit, nil, nil, kT, &eOpzq)
+var ssQB3 = f("PLATFORM", &pUnit, nil, nil, kT, &esQB3)
+var sLXL5 = f("FORM_FACTOR", &pUnit, nil, nil, kT, &eLXL5)
+var snFnt = f("DEVICE_TYPE", &pUnit, nil, nil, kT, &enFnt)
+var sDAtS = f("MANUFACTURER", &pUnit, nil, nil, kT, &eDAtS)
+var sYLPM = f("REMOTE_ACCESS_ENABLED", &pUnit, nil, nil, kT, &eYLPM)
+var s5PNk = f("REMOTE_DEBUG_ENABLED", &pUnit, nil, nil, kT, &e5PNk)
+var sYUug = f("APPIUM_VERSION", &pUnit, nil, nil, kT, &eYUug)
+var s9Xe7 = f("INSTANCE_ARN", &pUnit, nil, nil, kT, &e9Xe7)
+var suSBb = f("INSTANCE_LABELS", &pUnit, nil, nil, kT, &euSBb)
+var svbPO = f("FLEET_TYPE", &pUnit, nil, nil, kT, &evbPO)
+var stUOu = f("OS_VERSION", &pUnit, nil, nil, kT, &etUOu)
+var s8YZC = f("MODEL", &pUnit, nil, nil, kT, &e8YZC)
+var svf4b = f("AVAILABILITY", &pUnit, nil, nil, kT, &evf4b)
+var sgTv4 = s(&igTv4, &mgTv4, nil, ke, &egTv4)
+var sQG15 = f("TEMPORARY_NOT_AVAILABLE", &pUnit, nil, nil, kT, &eQG15)
+var sZUEP = f("BUSY", &pUnit, nil, nil, kT, &eZUEP)
+var sp9NZ = f("AVAILABLE", &pUnit, nil, nil, kT, &ep9NZ)
+var sOn7g = f("HIGHLY_AVAILABLE", &pUnit, nil, nil, kT, &eOn7g)
+var sa5fn = s(&ia5fn, nil, nil, ks, &ea5fn)
+var sT5jA = s(&iT5jA, &mT5jA, nil, kT, &eT5jA)
+var sx1X3 = f("attribute", &itzNS, &mtzNS, nil, ke, &ex1X3)
+var sVHif = f("operator", &iX9rt, &mX9rt, nil, ke, &eVHif)
+var sNuuM = f("values", &iol25, &mol25, nil, kL, &eNuuM)
+var stzNS = s(&itzNS, &mtzNS, nil, ke, &etzNS)
+var sKhMG = f("ARN", &pUnit, nil, nil, kT, &eKhMG)
+var s1WNj = f("PLATFORM", &pUnit, nil, nil, kT, &e1WNj)
+var sq1aC = f("OS_VERSION", &pUnit, nil, nil, kT, &eq1aC)
+var s9T2M = f("MODEL", &pUnit, nil, nil, kT, &e9T2M)
+var stXbB = f("AVAILABILITY", &pUnit, nil, nil, kT, &etXbB)
+var sd0Uj = f("FORM_FACTOR", &pUnit, nil, nil, kT, &ed0Uj)
+var s2Vo8 = f("DEVICE_TYPE", &pUnit, nil, nil, kT, &e2Vo8)
+var sV4Dc = f("MANUFACTURER", &pUnit, nil, nil, kT, &eV4Dc)
+var sbYmN = f("REMOTE_ACCESS_ENABLED", &pUnit, nil, nil, kT, &ebYmN)
+var sAREY = f("REMOTE_DEBUG_ENABLED", &pUnit, nil, nil, kT, &eAREY)
+var s4IGw = f("INSTANCE_ARN", &pUnit, nil, nil, kT, &e4IGw)
+var sbqF2 = f("INSTANCE_LABELS", &pUnit, nil, nil, kT, &ebqF2)
+var sPnOm = f("FLEET_TYPE", &pUnit, nil, nil, kT, &ePnOm)
+var sFkWj = s(&iFkWj, &mFkWj, nil, kL, &eFkWj)
+var spYeY = f("member", &iT5jA, &mT5jA, nil, kT, &epYeY)
+var sol25 = s(&iol25, &mol25, nil, kL, &eol25)
+var squnC = f("member", &iLdlk, nil, nil, ks, &equnC)
+var s6c3c = s(&i6c3c, &m6c3c, nil, ke, &e6c3c)
+var swFBu = f("PHONE", &pUnit, nil, nil, kT, &ewFBu)
+var s7mgm = f("TABLET", &pUnit, nil, nil, kT, &e7mgm)
+var saueG = s(&iaueG, &maueG, nil, kL, &eaueG)
+var sVPEf = f("member", &iLdlk, nil, nil, ks, &eVPEf)
+var sdlX8 = s(&idlX8, &mdlX8, nil, kT, &edlX8)
+var sdVdy = f("arn", &i5dau, nil, nil, ks, &edVdy)
+var s5zDz = f("deviceArn", &i5dau, nil, nil, ks, &e5zDz)
+var sPT0W = f("labels", &i3eF4, &m3eF4, nil, kL, &ePT0W)
+var srirP = f("status", &igriZ, &mgriZ, nil, ke, &erirP)
+var sd4ch = f("udid", &iLdlk, nil, nil, ks, &ed4ch)
+var sAiIz = f("instanceProfile", &iIkM1, &mIkM1, nil, kT, &eAiIz)
+var smblf = s(&imblf, &mmblf, nil, kL, &emblf)
+var sR6dc = f("member", &idlX8, &mdlX8, nil, kT, &eR6dc)
+var sWUu3 = s(&iWUu3, &mWUu3, nil, kT, &eWUu3)
+var s9wO9 = f("total", &iy7ad, nil, nil, kx, &e9wO9)
+var sp1Zq = f("metered", &iy7ad, nil, nil, kx, &ep1Zq)
+var sVzV8 = f("unmetered", &iy7ad, nil, nil, kx, &eVzV8)
+var s66X7 = s(&i66X7, &m66X7, nil, ke, &e66X7)
+var sIh2J = f("ANDROID", &pUnit, nil, nil, kT, &eIh2J)
+var sWPEB = f("IOS", &pUnit, nil, nil, kT, &eWPEB)
+var sA1Qa = s(&iA1Qa, &mA1Qa, nil, kT, &eA1Qa)
+var sLD7g = f("arn", &i5dau, nil, nil, ks, &eLD7g)
+var sYHLa = f("name", &iLDAO, nil, nil, ks, &eYHLa)
+var si6d2 = f("description", &iJJJN, nil, nil, ks, &ei6d2)
+var sJIOq = f("type", &i5f5N, &m5f5N, nil, ke, &eJIOq)
+var s8vbC = f("rules", &igK67, &mgK67, nil, kL, &e8vbC)
+var sNmt8 = f("maxDevices", &iaffA, nil, nil, ki, &eNmt8)
+var sj7hO = s(&ij7hO, &mj7hO, nil, kT, &ej7hO)
+var sVqxS = f("device", &iESkr, &mESkr, nil, kT, &eVqxS)
+var sUMS3 = f("compatible", &iQ92R, nil, nil, kz, &eUMS3)
+var sAVUp = f("incompatibilityMessages", &iXtte, &mXtte, nil, kL, &eAVUp)
+var sZhpU = s(&iZhpU, &mZhpU, nil, kL, &eZhpU)
+var sbRBo = f("member", &ij7hO, &mj7hO, nil, kT, &ebRBo)
+var smWIy = s(&imWIy, &mmWIy, nil, kL, &emWIy)
+var sGkWf = f("member", &iA1Qa, &mA1Qa, nil, kT, &eGkWf)
+var s5f5N = s(&i5f5N, &m5f5N, nil, ke, &e5f5N)
+var sc5XN = f("CURATED", &pUnit, nil, nil, kT, &ec5XN)
+var sLHgF = f("PRIVATE", &pUnit, nil, nil, kT, &eLHgF)
+var sKq5o = s(&iKq5o, &mKq5o, nil, kT, &eKq5o)
+var sEwKh = f("host", &i13pq, nil, nil, ks, &eEwKh)
+var s5mCQ = f("port", &iXNSg, nil, nil, ki, &e5mCQ)
+var s13pq = s(&i13pq, nil, nil, ks, &e13pq)
+var sXNSg = s(&iXNSg, nil, nil, ki, &eXNSg)
+var sJKSq = s(&iJKSq, &mJKSq, nil, kL, &eJKSq)
+var snipu = f("member", &iESkr, &mESkr, nil, kT, &enipu)
+var szxIZ = s(&izxIZ, &mzxIZ, nil, kT, &ezxIZ)
+var sg0Lx = f("filters", &iFkWj, &mFkWj, nil, kL, &eg0Lx)
+var sRne1 = f("maxDevices", &iaffA, nil, nil, ki, &eRne1)
+var ssVgA = s(&isVgA, &msVgA, nil, kT, &esVgA)
+var sqMDg = f("filters", &iFkWj, &mFkWj, nil, kL, &eqMDg)
+var s9wI1 = f("matchedDevicesCount", &iaffA, nil, nil, ki, &e9wI1)
+var sFE0U = f("maxDevices", &iaffA, nil, nil, ki, &eFE0U)
+var sP7Rd = s(&iP7Rd, &mP7Rd, nil, ke, &eP7Rd)
+var stuQk = f("PHYSICAL", &pUnit, nil, nil, kT, &etuQk)
+var s3Ay5 = f("VIRTUAL", &pUnit, nil, nil, kT, &e3Ay5)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s1dXV = s(&i1dXV, &m1dXV, nil, kT, &e1dXV)
+var svKi9 = f("name", &icGhi, nil, nil, ks, &evKi9)
+var sxl3B = f("value", &iCJrO, nil, nil, ks, &exl3B)
+var scGhi = s(&icGhi, nil, nil, ks, &ecGhi)
+var sfwZK = s(&ifwZK, &mfwZK, nil, kL, &efwZK)
+var sPtOJ = f("member", &i1dXV, &m1dXV, nil, kT, &ePtOJ)
+var sCJrO = s(&iCJrO, nil, nil, ks, &eCJrO)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sGEf7 = s(&iGEf7, &mGEf7, nil, kT, &eGEf7)
+var sGMul = f("jobTimeoutMinutes", &itgQy, nil, nil, ki, &eGMul)
+var sv5D9 = f("accountsCleanup", &i5hCN, nil, nil, kz, &ev5D9)
+var s5nzf = f("appPackagesCleanup", &iVpxi, nil, nil, kz, &e5nzf)
+var sPRCr = f("videoCapture", &iHQzb, nil, nil, kz, &ePRCr)
+var sTFsS = f("skipAppResign", &ieZi3, nil, nil, kz, &eTFsS)
+var sQ9Sb = s(&iQ9Sb, &mQ9Sb, nil, ke, &eQ9Sb)
+var s0UpH = f("PENDING", &pUnit, nil, nil, kT, &e0UpH)
+var srulQ = f("PASSED", &pUnit, nil, nil, kT, &erulQ)
+var svSPr = f("WARNED", &pUnit, nil, nil, kT, &evSPr)
+var srCEc = f("FAILED", &pUnit, nil, nil, kT, &erCEc)
+var s5Xz9 = f("SKIPPED", &pUnit, nil, nil, kT, &e5Xz9)
+var sHzxa = f("ERRORED", &pUnit, nil, nil, kT, &eHzxa)
+var s1hxh = f("STOPPED", &pUnit, nil, nil, kT, &e1hxh)
+var s8ZaM = s(&i8ZaM, &m8ZaM, nil, ke, &e8ZaM)
+var szVSv = f("PARSING_FAILED", &pUnit, nil, nil, kT, &ezVSv)
+var sgJBv = f("VPC_ENDPOINT_SETUP_FAILED", &pUnit, nil, nil, kT, &egJBv)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var sag7c = f("PENDING", &pUnit, nil, nil, kT, &eag7c)
+var sPxEq = f("PENDING_CONCURRNECY", &pUnit, nil, nil, kT, &ePxEq)
+var sXmgO = f("PENDING_DEVICE", &pUnit, nil, nil, kT, &eXmgO)
+var sP4zO = f("PROCESSING", &pUnit, nil, nil, kT, &eP4zO)
+var sU4ZG = f("SCHEDULING", &pUnit, nil, nil, kT, &eU4ZG)
+var sw1xB = f("PREPARING", &pUnit, nil, nil, kT, &ew1xB)
+var sQWFf = f("RUNNING", &pUnit, nil, nil, kT, &eQWFf)
+var sMcSI = f("COMPLETED", &pUnit, nil, nil, kT, &eMcSI)
+var shOJl = f("STOPPING", &pUnit, nil, nil, kT, &ehOJl)
+var skJJW = s(&ikJJW, nil, nil, ks, &ekJJW)
+var sF1zb = s(&iF1zb, &mF1zb, &t2, kT, &eF1zb)
+var sHzkr = f("message", &iJJJN, nil, nil, ks, &eHzkr)
+var sBZvj = s(&iBZvj, &mBZvj, nil, kT, &eBZvj)
+var s2asZ = f("message", &iJJJN, nil, nil, ks, &e2asZ)
+var sPD2T = f("type", &iYJhg, &mYJhg, nil, ke, &ePD2T)
+var sXtte = s(&iXtte, &mXtte, nil, kL, &eXtte)
+var sBTyX = f("member", &iBZvj, &mBZvj, nil, kT, &eBTyX)
+var sGl5y = s(&iGl5y, &mGl5y, nil, ke, &eGl5y)
+var sQfQJ = f("TEST_REPORT", &pUnit, nil, nil, kT, &eQfQJ)
+var sV6Qc = f("NONE", &pUnit, nil, nil, kT, &eV6Qc)
+var sJID7 = s(&iJID7, &mJID7, nil, kL, &eJID7)
+var suQHh = f("member", &iGl5y, &mGl5y, nil, ke, &euQHh)
+var s3eF4 = s(&i3eF4, &m3eF4, nil, kL, &e3eF4)
+var sr5Rs = f("member", &iLdlk, nil, nil, ks, &er5Rs)
+var sIkM1 = s(&iIkM1, &mIkM1, nil, kT, &eIkM1)
+var saDyc = f("arn", &i5dau, nil, nil, ks, &eaDyc)
+var sdBOI = f("packageCleanup", &iQ92R, nil, nil, kz, &edBOI)
+var sfPlq = f("excludeAppPackagesFromCleanup", &ivBpq, &mvBpq, nil, kL, &efPlq)
+var sIPmz = f("rebootAfterUse", &iQ92R, nil, nil, kz, &eIPmz)
+var sELva = f("name", &iLDAO, nil, nil, ks, &eELva)
+var sc9Lf = f("description", &iJJJN, nil, nil, ks, &ec9Lf)
+var sLc4S = s(&iLc4S, &mLc4S, nil, kL, &eLc4S)
+var swqmU = f("member", &iIkM1, &mIkM1, nil, kT, &ewqmU)
+var sgriZ = s(&igriZ, &mgriZ, nil, ke, &egriZ)
+var s2XN3 = f("IN_USE", &pUnit, nil, nil, kT, &e2XN3)
+var sC2Uy = f("PREPARING", &pUnit, nil, nil, kT, &eC2Uy)
+var sxMZn = f("AVAILABLE", &pUnit, nil, nil, kT, &exMZn)
+var sZJ7H = f("NOT_AVAILABLE", &pUnit, nil, nil, kT, &eZJ7H)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var scVlI = s(&icVlI, &mcVlI, nil, ke, &ecVlI)
+var syPxx = f("INTERACTIVE", &pUnit, nil, nil, kT, &eyPxx)
+var stQre = f("NO_VIDEO", &pUnit, nil, nil, kT, &etQre)
+var soPWs = f("VIDEO_ONLY", &pUnit, nil, nil, kT, &eoPWs)
+var syoPS = s(&iyoPS, &myoPS, &t4, kT, &eyoPS)
+var sBxeM = f("message", &iJJJN, nil, nil, ks, &eBxeM)
+var szGB0 = s(&izGB0, &mzGB0, &t2, kT, &ezGB0)
+var slVxe = f("message", &iJJJN, nil, nil, ks, &elVxe)
+var sonDe = s(&ionDe, &monDe, nil, kL, &eonDe)
+var sfWvP = f("member", &iLdlk, nil, nil, ks, &efWvP)
+var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
+var sgm8B = f("arn", &i5dau, nil, nil, ks, &egm8B)
+var sY5P7 = f("name", &iLDAO, nil, nil, ks, &eY5P7)
+var swZOC = f("type", &iySTc, &mySTc, nil, ke, &ewZOC)
+var sjITg = f("created", &iQBxG, nil, nil, kt, &ejITg)
+var sNrF3 = f("status", &i8877, &m8877, nil, ke, &eNrF3)
+var srWv5 = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &erWv5)
+var sAA5Y = f("started", &iQBxG, nil, nil, kt, &eAA5Y)
+var sZRzb = f("stopped", &iQBxG, nil, nil, kt, &eZRzb)
+var sQEUT = f("counters", &ifxqB, &mfxqB, nil, kT, &eQEUT)
+var sRUNZ = f("message", &iJJJN, nil, nil, ks, &eRUNZ)
+var s4BlX = f("device", &iESkr, &mESkr, nil, kT, &e4BlX)
+var sRQI8 = f("instanceArn", &i5dau, nil, nil, ks, &eRQI8)
+var sz1Vr = f("deviceMinutes", &iWUu3, &mWUu3, nil, kT, &ez1Vr)
+var sKoBu = f("videoEndpoint", &iLdlk, nil, nil, ks, &eKoBu)
+var szFHS = f("videoCapture", &iHQzb, nil, nil, kz, &ezFHS)
+var sbaZz = f("insights", &iCjNG, &mCjNG, nil, kT, &ebaZz)
+var sCjNG = s(&iCjNG, &mCjNG, nil, kT, &eCjNG)
+var sbLPY = f("status", &iuGTc, &muGTc, nil, ke, &ebLPY)
+var ssVpl = f("testReport", &i1IF2, &m1IF2, nil, kT, &esVpl)
+var sNytW = s(&iNytW, &mNytW, nil, kT, &eNytW)
+var sV7k6 = f("message", &iurOo, nil, nil, ks, &eV7k6)
+var sMXSZ = f("metrics", &iT5g1, &mT5g1, nil, kT, &eMXSZ)
+var spFUw = f("jobDetailsUrl", &izLXV, nil, &t5, ks, &epFUw)
+var sT5g1 = s(&iT5g1, &mT5g1, nil, kT, &eT5g1)
+var sBJxT = f("jobsTotal", &iaffA, nil, nil, ki, &eBJxT)
+var sucgK = f("jobsPassed", &iaffA, nil, nil, ki, &eucgK)
+var ss1EY = f("jobsFailed", &iaffA, nil, nil, ki, &es1EY)
+var s4gEE = f("jobsSkipped", &iaffA, nil, nil, ki, &e4gEE)
+var s36t1 = f("jobsErrored", &iaffA, nil, nil, ki, &e36t1)
+var s6vYe = f("jobsStopped", &iaffA, nil, nil, ki, &e6vYe)
+var sLJYA = f("jobsPassedPercentage", &iy7ad, nil, nil, kx, &eLJYA)
+var seNR3 = f("totalJobExecutionDurationSeconds", &iy7ad, nil, nil, kx, &eeNR3)
+var sN4U1 = f("averageJobExecutionDurationSeconds", &iy7ad, nil, nil, kx, &eN4U1)
+var sIE0G = f("medianJobExecutionDurationSeconds", &iy7ad, nil, nil, kx, &eIE0G)
+var stxSg = s(&itxSg, &mtxSg, nil, kL, &etxSg)
+var s6tWs = f("member", &iLr36, &mLr36, nil, kT, &e6tWs)
+var stgQy = s(&itgQy, nil, nil, ki, &etgQy)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iJJJN, nil, nil, ks, &ejZ9s)
+var ssUYP = s(&isUYP, &msUYP, nil, kT, &esUYP)
+var sfM0f = f("latitude", &iy7ad, nil, nil, kx, &efM0f)
+var sb2Fs = f("longitude", &iy7ad, nil, nil, kx, &eb2Fs)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sUz0e = s(&iUz0e, nil, nil, ki, &eUz0e)
+var stSjn = s(&itSjn, &mtSjn, nil, kM, &etSjn)
+var smCba = f("key", &iLdlk, nil, nil, ks, &emCba)
+var sZ2eI = f("value", &iaffA, nil, nil, ki, &eZ2eI)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sAobr = s(&iAobr, nil, nil, ks, &eAobr)
+var sBnJj = s(&iBnJj, &mBnJj, nil, kT, &eBnJj)
+var srTLf = f("amount", &iy7ad, nil, nil, kx, &erTLf)
+var s4AIt = f("currencyCode", &iFV2L, &mFV2L, nil, ke, &e4AIt)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sK44H = s(&iK44H, &mK44H, nil, kT, &eK44H)
+var spnxC = f("arn", &i5dau, nil, nil, ks, &epnxC)
+var sV1xa = f("name", &iLDAO, nil, nil, ks, &eV1xa)
+var sUunG = f("description", &iJJJN, nil, nil, ks, &eUunG)
+var shosS = f("type", &ipw7I, &mpw7I, nil, ke, &ehosS)
+var shQa3 = f("uplinkBandwidthBits", &ihAv0, nil, nil, kl, &ehQa3)
+var sKoN5 = f("downlinkBandwidthBits", &ihAv0, nil, nil, kl, &eKoN5)
+var sgULU = f("uplinkDelayMs", &ihAv0, nil, nil, kl, &egULU)
+var s5kb8 = f("downlinkDelayMs", &ihAv0, nil, nil, kl, &e5kb8)
+var svbnX = f("uplinkJitterMs", &ihAv0, nil, nil, kl, &evbnX)
+var sjjtU = f("downlinkJitterMs", &ihAv0, nil, nil, kl, &ejjtU)
+var sFsBS = f("uplinkLossPercent", &ikc2u, nil, nil, ki, &eFsBS)
+var sudPk = f("downlinkLossPercent", &ikc2u, nil, nil, ki, &eudPk)
+var s1Ip6 = s(&i1Ip6, &m1Ip6, nil, kL, &e1Ip6)
+var swqYY = f("member", &iK44H, &mK44H, nil, kT, &ewqYY)
+var spw7I = s(&ipw7I, &mpw7I, nil, ke, &epw7I)
+var sBcHd = f("CURATED", &pUnit, nil, nil, kT, &eBcHd)
+var sGJIt = f("PRIVATE", &pUnit, nil, nil, kT, &eGJIt)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sTxMm = s(&iTxMm, &mTxMm, &t2, kT, &eTxMm)
+var sn73Y = f("message", &iJJJN, nil, nil, ks, &en73Y)
+var soXX2 = s(&ioXX2, &moXX2, &t2, kT, &eoXX2)
+var sQXVR = f("message", &iJJJN, nil, nil, ks, &eQXVR)
+var s43Pa = s(&i43Pa, &m43Pa, nil, kT, &e43Pa)
+var svAXl = f("id", &itPfY, nil, nil, ks, &evAXl)
+var sLUyZ = f("description", &iJJJN, nil, nil, ks, &eLUyZ)
+var sxsEl = f("type", &iofmJ, &mofmJ, nil, ke, &exsEl)
+var sQduq = f("platform", &i66X7, &m66X7, nil, ke, &eQduq)
+var sDajM = f("recurringCharges", &iJOSa, &mJOSa, nil, kL, &eDajM)
+var stPfY = s(&itPfY, nil, nil, ks, &etPfY)
+var sOm9Y = s(&iOm9Y, &mOm9Y, nil, kT, &eOm9Y)
+var sYbF2 = f("id", &iFyG9, nil, nil, ks, &eYbF2)
+var snULw = f("description", &iJJJN, nil, nil, ks, &enULw)
+var sFyG9 = s(&iFyG9, nil, nil, ks, &eFyG9)
+var sVAl9 = s(&iVAl9, &mVAl9, nil, kL, &eVAl9)
+var sy7Em = f("member", &iOm9Y, &mOm9Y, nil, kT, &ey7Em)
+var sPmHk = s(&iPmHk, &mPmHk, nil, kL, &ePmHk)
+var s55mK = f("member", &i43Pa, &m43Pa, nil, kT, &e55mK)
+var s0DUD = s(&i0DUD, &m0DUD, nil, kT, &e0DUD)
+var ssi4C = f("type", &ijVCN, &mjVCN, nil, ke, &esi4C)
+var shKAi = f("offering", &i43Pa, &m43Pa, nil, kT, &ehKAi)
+var srEhg = f("quantity", &iaffA, nil, nil, ki, &erEhg)
+var sIW8O = f("effectiveOn", &iQBxG, nil, nil, kt, &eIW8O)
+var sB895 = s(&iB895, &mB895, nil, kM, &eB895)
+var sbUos = f("key", &itPfY, nil, nil, ks, &ebUos)
+var s2ks3 = f("value", &i0DUD, &m0DUD, nil, kT, &e2ks3)
+var sxLjs = s(&ixLjs, &mxLjs, nil, kT, &exLjs)
+var sc1fB = f("offeringStatus", &i0DUD, &m0DUD, nil, kT, &ec1fB)
+var s20qY = f("transactionId", &irVRA, nil, nil, ks, &e20qY)
+var sWjiq = f("offeringPromotionId", &iFyG9, nil, nil, ks, &eWjiq)
+var s7DVb = f("createdOn", &iQBxG, nil, nil, kt, &e7DVb)
+var sGqVQ = f("cost", &iBnJj, &mBnJj, nil, kT, &eGqVQ)
+var sItnm = s(&iItnm, &mItnm, nil, kL, &eItnm)
+var swLwd = f("member", &ixLjs, &mxLjs, nil, kT, &ewLwd)
+var sjVCN = s(&ijVCN, &mjVCN, nil, ke, &ejVCN)
+var sk3Uu = f("PURCHASE", &pUnit, nil, nil, kT, &ek3Uu)
+var suKGy = f("RENEW", &pUnit, nil, nil, kT, &euKGy)
+var sKgKj = f("SYSTEM", &pUnit, nil, nil, kT, &eKgKj)
+var sofmJ = s(&iofmJ, &mofmJ, nil, ke, &eofmJ)
+var svMC8 = f("RECURRING", &pUnit, nil, nil, kT, &evMC8)
+var svBpq = s(&ivBpq, &mvBpq, nil, kL, &evBpq)
+var swtOM = f("member", &iLdlk, nil, nil, ks, &ewtOM)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var skc2u = s(&ikc2u, nil, nil, ki, &ekc2u)
+var s2fPu = s(&i2fPu, &m2fPu, nil, kT, &e2fPu)
+var s846f = f("run", &iA0Zq, &mA0Zq, nil, kT, &e846f)
+var slrgL = f("job", &iA0Zq, &mA0Zq, nil, kT, &elrgL)
+var s8ZAa = f("suite", &iA0Zq, &mA0Zq, nil, kT, &e8ZAa)
+var sextV = f("test", &iA0Zq, &mA0Zq, nil, kT, &eextV)
+var syJsT = f("device", &iESkr, &mESkr, nil, kT, &eyJsT)
+var sYSQH = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &eYSQH)
+var s8huK = f("message", &iJJJN, nil, nil, ks, &e8huK)
+var sA0Zq = s(&iA0Zq, &mA0Zq, nil, kT, &eA0Zq)
+var s8GZt = f("arn", &i5dau, nil, nil, ks, &e8GZt)
+var snglW = f("name", &iLDAO, nil, nil, ks, &englW)
+var sPPzo = s(&iPPzo, &mPPzo, nil, kL, &ePPzo)
+var snCQJ = f("member", &i2fPu, &m2fPu, nil, kT, &enCQJ)
+var sz2Wa = s(&iz2Wa, &mz2Wa, nil, kT, &ez2Wa)
+var sgXCd = f("arn", &i5dau, nil, nil, ks, &egXCd)
+var sgWP9 = f("name", &iLDAO, nil, nil, ks, &egWP9)
+var sESaq = f("defaultJobTimeoutMinutes", &itgQy, nil, nil, ki, &eESaq)
+var sRkUR = f("created", &iQBxG, nil, nil, kt, &eRkUR)
+var scDaW = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &ecDaW)
+var sjRrc = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &ejRrc)
+var sFVBa = f("executionRoleArn", &iflyR, nil, nil, ks, &eFVBa)
+var sMdE8 = s(&iMdE8, &mMdE8, nil, kL, &eMdE8)
+var suytc = f("member", &iz2Wa, &mz2Wa, nil, kT, &euytc)
+var srpDM = s(&irpDM, &mrpDM, nil, kM, &erpDM)
+var sLdCj = f("key", &i66X7, &m66X7, nil, ke, &eLdCj)
+var sSK0d = f("value", &iaffA, nil, nil, ki, &eSK0d)
+var s9LpE = s(&i9LpE, &m9LpE, nil, kT, &e9LpE)
+var st8Aa = f("wifi", &iQ92R, nil, nil, kz, &et8Aa)
+var sVfJQ = f("bluetooth", &iQ92R, nil, nil, kz, &eVfJQ)
+var shNfL = f("nfc", &iQ92R, nil, nil, kz, &ehNfL)
+var slpTN = f("gps", &iQ92R, nil, nil, kz, &elpTN)
+var sM3Ep = s(&iM3Ep, &mM3Ep, nil, kT, &eM3Ep)
+var sjK3P = f("cost", &iBnJj, &mBnJj, nil, kT, &ejK3P)
+var sUUTF = f("frequency", &iyr6G, &myr6G, nil, ke, &eUUTF)
+var syr6G = s(&iyr6G, &myr6G, nil, ke, &eyr6G)
+var sfNKD = f("MONTHLY", &pUnit, nil, nil, kT, &efNKD)
+var sJOSa = s(&iJOSa, &mJOSa, nil, kL, &eJOSa)
+var sqeAX = f("member", &iM3Ep, &mM3Ep, nil, kT, &eqeAX)
+var sgDA7 = s(&igDA7, &mgDA7, nil, kT, &egDA7)
+var shJvk = f("remoteDriverEndpoint", &izLXV, nil, &t5, ks, &ehJvk)
+var stOLL = f("interactiveEndpoint", &izLXV, nil, &t5, ks, &etOLL)
+var snRGB = s(&inRGB, nil, nil, ks, &enRGB)
+var s9FPB = s(&i9FPB, &m9FPB, nil, kM, &e9FPB)
+var sdR9p = f("key", &inRGB, nil, nil, ks, &edR9p)
+var sIWq6 = f("value", &i3dDP, nil, nil, ks, &eIWq6)
+var s3dDP = s(&i3dDP, nil, nil, ks, &e3dDP)
+var sixo4 = s(&iixo4, &mixo4, nil, kT, &eixo4)
+var s9vga = f("arn", &i5dau, nil, nil, ks, &e9vga)
+var soiYt = f("name", &iLDAO, nil, nil, ks, &eoiYt)
+var smiam = f("created", &iQBxG, nil, nil, kt, &emiam)
+var s6MkC = f("status", &i8877, &m8877, nil, ke, &e6MkC)
+var sAZhq = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &eAZhq)
+var sOe1A = f("message", &iJJJN, nil, nil, ks, &eOe1A)
+var saAe3 = f("started", &iQBxG, nil, nil, kt, &eaAe3)
+var srfNd = f("stopped", &iQBxG, nil, nil, kt, &erfNd)
+var sPusd = f("device", &iESkr, &mESkr, nil, kT, &ePusd)
+var sVYZi = f("instanceArn", &i5dau, nil, nil, ks, &eVYZi)
+var sxDB7 = f("billingMethod", &iB50p, &mB50p, nil, ke, &exDB7)
+var sRnSH = f("deviceMinutes", &iWUu3, &mWUu3, nil, kT, &eRnSH)
+var sTYNv = f("endpoint", &iLdlk, nil, nil, ks, &eTYNv)
+var sgu5l = f("deviceUdid", &iLdlk, nil, nil, ks, &egu5l)
+var sTp7u = f("interactionMode", &icVlI, &mcVlI, nil, ke, &eTp7u)
+var s5LLS = f("skipAppResign", &ieZi3, nil, nil, kz, &e5LLS)
+var s0rxt = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &e0rxt)
+var sGCna = f("deviceProxy", &iKq5o, &mKq5o, nil, kT, &eGCna)
+var sA9Ub = f("appUpload", &i5dau, nil, nil, ks, &eA9Ub)
+var sCHhk = f("endpoints", &igDA7, &mgDA7, nil, kT, &eCHhk)
+var sYz3v = s(&iYz3v, &mYz3v, nil, kL, &eYz3v)
+var sPRaJ = f("member", &iixo4, &mixo4, nil, kT, &ePRaJ)
+var surOo = s(&iurOo, nil, nil, ks, &eurOo)
+var suGTc = s(&iuGTc, &muGTc, nil, ke, &euGTc)
+var sFPMJ = f("PENDING", &pUnit, nil, nil, kT, &eFPMJ)
+var s5RKa = f("RUNNING", &pUnit, nil, nil, kT, &e5RKa)
+var s2ZgM = f("COMPLETED", &pUnit, nil, nil, kT, &e2ZgM)
+var sLy3W = f("SKIPPED", &pUnit, nil, nil, kT, &eLy3W)
+var sgbiv = f("ERRORED", &pUnit, nil, nil, kT, &egbiv)
+var sbp7G = s(&ibp7G, &mbp7G, nil, kT, &ebp7G)
+var sGPa4 = f("width", &iaffA, nil, nil, ki, &eGPa4)
+var scDTE = f("height", &iaffA, nil, nil, ki, &ecDTE)
+var stFqn = s(&itFqn, nil, nil, ks, &etFqn)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var s3Qz1 = f("attribute", &iYJhg, &mYJhg, nil, ke, &e3Qz1)
+var srfVz = f("operator", &iX9rt, &mX9rt, nil, ke, &erfVz)
+var sNs6R = f("value", &iLdlk, nil, nil, ks, &eNs6R)
+var sX9rt = s(&iX9rt, &mX9rt, nil, ke, &eX9rt)
+var sBWG1 = f("EQUALS", &pUnit, nil, nil, kT, &eBWG1)
+var sFLZv = f("LESS_THAN", &pUnit, nil, nil, kT, &eFLZv)
+var sDMq0 = f("LESS_THAN_OR_EQUALS", &pUnit, nil, nil, kT, &eDMq0)
+var sE3Bv = f("GREATER_THAN", &pUnit, nil, nil, kT, &eE3Bv)
+var sfOCq = f("GREATER_THAN_OR_EQUALS", &pUnit, nil, nil, kT, &efOCq)
+var swwH1 = f("IN", &pUnit, nil, nil, kT, &ewwH1)
+var sXxpb = f("NOT_IN", &pUnit, nil, nil, kT, &eXxpb)
+var sTNhy = f("CONTAINS", &pUnit, nil, nil, kT, &eTNhy)
+var sgK67 = s(&igK67, &mgK67, nil, kL, &egK67)
+var sUbY7 = f("member", &iBU3s, &mBU3s, nil, kT, &eUbY7)
+var s2buk = s(&i2buk, &m2buk, nil, kT, &e2buk)
+var seNYJ = f("arn", &i5dau, nil, nil, ks, &eeNYJ)
+var sMFsO = f("name", &iLDAO, nil, nil, ks, &eMFsO)
+var sZRsF = f("type", &iySTc, &mySTc, nil, ke, &eZRsF)
+var sGDCD = f("platform", &i66X7, &m66X7, nil, ke, &eGDCD)
+var s4X7T = f("created", &iQBxG, nil, nil, kt, &e4X7T)
+var s8JHY = f("status", &i8877, &m8877, nil, ke, &e8JHY)
+var sPvQg = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &ePvQg)
+var szCni = f("started", &iQBxG, nil, nil, kt, &ezCni)
+var s1qkD = f("stopped", &iQBxG, nil, nil, kt, &e1qkD)
+var sq42M = f("counters", &ifxqB, &mfxqB, nil, kT, &eq42M)
+var swfIf = f("message", &iJJJN, nil, nil, ks, &ewfIf)
+var sThV3 = f("totalJobs", &iaffA, nil, nil, ki, &eThV3)
+var spzHl = f("completedJobs", &iaffA, nil, nil, ki, &epzHl)
+var sEEvc = f("billingMethod", &iB50p, &mB50p, nil, ke, &eEEvc)
+var sJ3An = f("deviceMinutes", &iWUu3, &mWUu3, nil, kT, &eJ3An)
+var s7WI0 = f("networkProfile", &iK44H, &mK44H, nil, kT, &e7WI0)
+var seG1v = f("deviceProxy", &iKq5o, &mKq5o, nil, kT, &eeG1v)
+var s0F3e = f("parsingResultUrl", &iLdlk, nil, nil, ks, &e0F3e)
+var sKUxF = f("resultCode", &i8ZaM, &m8ZaM, nil, ke, &eKUxF)
+var srFUJ = f("seed", &iaffA, nil, nil, ki, &erFUJ)
+var sQC4y = f("appUpload", &i5dau, nil, nil, ks, &eQC4y)
+var seUII = f("eventCount", &iaffA, nil, nil, ki, &eeUII)
+var skmws = f("jobTimeoutMinutes", &itgQy, nil, nil, ki, &ekmws)
+var sdekh = f("devicePoolArn", &i5dau, nil, nil, ks, &edekh)
+var suLS8 = f("locale", &iLdlk, nil, nil, ks, &euLS8)
+var sUqwG = f("radios", &i9LpE, &m9LpE, nil, kT, &eUqwG)
+var sxqLA = f("location", &isUYP, &msUYP, nil, kT, &exqLA)
+var sfWvA = f("customerArtifactPaths", &ibVWm, &mbVWm, nil, kT, &efWvA)
+var sVlK3 = f("webUrl", &iLdlk, nil, nil, ks, &eVlK3)
+var silRa = f("skipAppResign", &ieZi3, nil, nil, kz, &eilRa)
+var s8q0q = f("testSpecArn", &i5dau, nil, nil, ks, &e8q0q)
+var sXSCc = f("testPackageArn", &i5dau, nil, nil, ks, &eXSCc)
+var sO3l3 = f("deviceSelectionResult", &isVgA, &msVgA, nil, kT, &eO3l3)
+var sghXj = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &eghXj)
+var s54Iw = f("executionRoleArn", &iflyR, nil, nil, ks, &e54Iw)
+var savDy = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &eavDy)
+var sfgM0 = f("insightsTypes", &iJID7, &mJID7, nil, kL, &efgM0)
+var sd0J2 = f("insights", &iTUQs, &mTUQs, nil, kT, &ed0J2)
+var sTUQs = s(&iTUQs, &mTUQs, nil, kT, &eTUQs)
+var s9zAn = f("status", &iuGTc, &muGTc, nil, ke, &e9zAn)
+var sK4JC = f("jobReport", &iNytW, &mNytW, nil, kT, &eK4JC)
+var sEeWI = s(&iEeWI, &mEeWI, nil, kL, &eEeWI)
+var s22iK = f("member", &i2buk, &m2buk, nil, kT, &e22iK)
+var sHgzM = s(&iHgzM, &mHgzM, nil, kT, &eHgzM)
+var sZgJc = f("arn", &i5dau, nil, nil, ks, &eZgJc)
+var sRuLc = f("type", &ipnwU, &mpnwU, nil, ke, &eRuLc)
+var sO44e = f("url", &imidu, nil, nil, ks, &eO44e)
+var skhCT = s(&ikhCT, &mkhCT, nil, kL, &ekhCT)
+var s6SHR = f("member", &iHgzM, &mHgzM, nil, kT, &e6SHR)
+var spnwU = s(&ipnwU, &mpnwU, nil, ke, &epnwU)
+var slX0j = f("CPU", &pUnit, nil, nil, kT, &elX0j)
+var s9MbI = f("MEMORY", &pUnit, nil, nil, kT, &e9MbI)
+var scIGL = f("THREADS", &pUnit, nil, nil, kT, &ecIGL)
+var sfATd = f("RX_RATE", &pUnit, nil, nil, kT, &efATd)
+var s7NTP = f("TX_RATE", &pUnit, nil, nil, kT, &e7NTP)
+var s9Cc6 = f("RX", &pUnit, nil, nil, kT, &e9Cc6)
+var sdHmJ = f("TX", &pUnit, nil, nil, kT, &edHmJ)
+var shLO5 = f("NATIVE_FRAMES", &pUnit, nil, nil, kT, &ehLO5)
+var sRvJo = f("NATIVE_FPS", &pUnit, nil, nil, kT, &eRvJo)
+var sxflQ = f("NATIVE_MIN_DRAWTIME", &pUnit, nil, nil, kT, &exflQ)
+var sxXye = f("NATIVE_AVG_DRAWTIME", &pUnit, nil, nil, kT, &exXye)
+var sNDRw = f("NATIVE_MAX_DRAWTIME", &pUnit, nil, nil, kT, &eNDRw)
+var sSEjo = f("OPENGL_FRAMES", &pUnit, nil, nil, kT, &eSEjo)
+var sGnhH = f("OPENGL_FPS", &pUnit, nil, nil, kT, &eGnhH)
+var sN0IO = f("OPENGL_MIN_DRAWTIME", &pUnit, nil, nil, kT, &eN0IO)
+var sswQo = f("OPENGL_AVG_DRAWTIME", &pUnit, nil, nil, kT, &eswQo)
+var sk1Vd = f("OPENGL_MAX_DRAWTIME", &pUnit, nil, nil, kT, &ek1Vd)
+var sHCHC = s(&iHCHC, &mHCHC, nil, kT, &eHCHC)
+var ssH9s = f("extraDataPackageArn", &i5dau, nil, nil, ks, &esH9s)
+var sXrrw = f("networkProfileArn", &i5dau, nil, nil, ks, &eXrrw)
+var sMcwF = f("locale", &iLdlk, nil, nil, ks, &eMcwF)
+var sKJaG = f("location", &isUYP, &msUYP, nil, kT, &eKJaG)
+var svZaP = f("vpceConfigurationArns", &iWMHe, &mWMHe, nil, kL, &evZaP)
+var sKzum = f("deviceProxy", &iKq5o, &mKq5o, nil, kT, &eKzum)
+var sPmwV = f("customerArtifactPaths", &ibVWm, &mbVWm, nil, kT, &ePmwV)
+var sfZ6P = f("radios", &i9LpE, &m9LpE, nil, kT, &efZ6P)
+var sdWHj = f("auxiliaryApps", &iWMHe, &mWMHe, nil, kL, &edWHj)
+var smIqT = f("billingMethod", &iB50p, &mB50p, nil, ke, &emIqT)
+var sVYpz = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &eVYpz)
+var sO3gp = f("executionRoleArn", &iflyR, nil, nil, ks, &eO3gp)
+var sEIXd = f("insightsTypes", &iJID7, &mJID7, nil, kL, &eEIXd)
+var siyVe = s(&iiyVe, &miyVe, nil, kT, &eiyVe)
+var sbl4Q = f("type", &iySTc, &mySTc, nil, ke, &ebl4Q)
+var sVDA7 = f("testPackageArn", &i5dau, nil, nil, ks, &eVDA7)
+var sHSwt = f("testSpecArn", &i5dau, nil, nil, ks, &eHSwt)
+var stYFv = f("filter", &ikJJW, nil, nil, ks, &etYFv)
+var sgWJe = f("parameters", &iPvD2, &mPvD2, nil, kM, &egWJe)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &i5PaG, nil, nil, ks, &e0WCH)
+var soSOf = s(&ioSOf, nil, &t6, ks, &eoSOf)
+var szLXV = s(&izLXV, nil, &t6, ks, &ezLXV)
+var sNTE7 = s(&iNTE7, &mNTE7, &t2, kT, &eNTE7)
+var sZ6Nw = f("message", &iJJJN, nil, nil, ks, &eZ6Nw)
+var s9Wvo = s(&i9Wvo, nil, nil, ks, &e9Wvo)
+var seZi3 = s(&ieZi3, nil, nil, kz, &eeZi3)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &i5PaG, nil, nil, ks, &evkqu)
+var sVw7u = s(&iVw7u, &mVw7u, nil, kT, &eVw7u)
+var sG6Qi = f("arn", &i5dau, nil, nil, ks, &eG6Qi)
+var sDRKN = f("name", &iLDAO, nil, nil, ks, &eDRKN)
+var sK3IB = f("type", &iySTc, &mySTc, nil, ke, &eK3IB)
+var sjdqz = f("created", &iQBxG, nil, nil, kt, &ejdqz)
+var szOcg = f("status", &i8877, &m8877, nil, ke, &ezOcg)
+var s7U8v = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &e7U8v)
+var sktmr = f("started", &iQBxG, nil, nil, kt, &ektmr)
+var swpXD = f("stopped", &iQBxG, nil, nil, kt, &ewpXD)
+var sHJS0 = f("counters", &ifxqB, &mfxqB, nil, kT, &eHJS0)
+var s88vB = f("message", &iJJJN, nil, nil, ks, &e88vB)
+var sUzEK = f("deviceMinutes", &iWUu3, &mWUu3, nil, kT, &eUzEK)
+var sK2J6 = s(&iK2J6, &mK2J6, nil, kL, &eK2J6)
+var skEPS = f("member", &iVw7u, &mVw7u, nil, kT, &ekEPS)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s5rgw = s(&i5rgw, &m5rgw, &t7, kT, &e5rgw)
+var swDL0 = f("message", &i9iqi, nil, nil, ks, &ewDL0)
+var sGdHu = f("resourceName", &i5dau, nil, nil, ks, &eGdHu)
+var sbUWC = s(&ibUWC, &mbUWC, &t7, kT, &ebUWC)
+var shrqJ = f("message", &i9iqi, nil, nil, ks, &ehrqJ)
+var sQBsd = f("resourceName", &i5dau, nil, nil, ks, &eQBsd)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOz7v = s(&iOz7v, &mOz7v, nil, kT, &eOz7v)
+var s3bbF = f("arn", &i5dau, nil, nil, ks, &e3bbF)
+var sTjnP = f("name", &iLDAO, nil, nil, ks, &eTjnP)
+var sLmCW = f("type", &iySTc, &mySTc, nil, ke, &eLmCW)
+var sb2nY = f("created", &iQBxG, nil, nil, kt, &eb2nY)
+var sgP4u = f("status", &i8877, &m8877, nil, ke, &egP4u)
+var sTuQd = f("result", &iQ9Sb, &mQ9Sb, nil, ke, &eTuQd)
+var smUJ3 = f("started", &iQBxG, nil, nil, kt, &emUJ3)
+var sKRsV = f("stopped", &iQBxG, nil, nil, kt, &eKRsV)
+var spVON = f("counters", &ifxqB, &mfxqB, nil, kT, &epVON)
+var s57qp = f("message", &iJJJN, nil, nil, ks, &e57qp)
+var srz3S = f("deviceMinutes", &iWUu3, &mWUu3, nil, kT, &erz3S)
+var sezAl = s(&iezAl, &mezAl, nil, kT, &eezAl)
+var sKkhI = f("arn", &ia5fn, nil, nil, ks, &eKkhI)
+var sliHi = f("name", &iLdlk, nil, nil, ks, &eliHi)
+var sweoG = f("description", &iLdlk, nil, nil, ks, &eweoG)
+var s9nQI = f("vpcConfig", &iBZ6P, &mBZ6P, nil, kT, &e9nQI)
+var s0tJU = f("created", &iQBxG, nil, nil, kt, &e0tJU)
+var smQJf = s(&imQJf, &mmQJf, nil, kL, &emQJf)
+var s6blJ = f("member", &iezAl, &mezAl, nil, kT, &e6blJ)
+var szIsu = s(&izIsu, &mzIsu, nil, kT, &ezIsu)
+var sdbPH = f("arn", &ia5fn, nil, nil, ks, &edbPH)
+var sk9Tv = f("status", &iHJQ0, &mHJQ0, nil, ke, &ek9Tv)
+var sbzre = f("created", &iQBxG, nil, nil, kt, &ebzre)
+var s5cnT = f("ended", &iQBxG, nil, nil, kt, &e5cnT)
+var sYZew = f("billingMinutes", &iy7ad, nil, nil, kx, &eYZew)
+var she5a = f("seleniumProperties", &iLdlk, nil, nil, ks, &ehe5a)
+var sobde = s(&iobde, &mobde, nil, kT, &eobde)
+var s4Mdj = f("action", &iLdlk, nil, nil, ks, &e4Mdj)
+var sWNGL = f("started", &iQBxG, nil, nil, kt, &eWNGL)
+var smUfR = f("duration", &ihAv0, nil, nil, kl, &emUfR)
+var s4f6j = f("statusCode", &iLdlk, nil, nil, ks, &e4f6j)
+var s74DQ = f("requestMethod", &iLdlk, nil, nil, ks, &e74DQ)
+var s69jM = s(&i69jM, &m69jM, nil, kL, &e69jM)
+var sK6g7 = f("member", &iobde, &mobde, nil, kT, &eK6g7)
+var sYPwz = s(&iYPwz, &mYPwz, nil, kT, &eYPwz)
+var s3UQs = f("filename", &iLdlk, nil, nil, ks, &e3UQs)
+var sZ7T6 = f("type", &ik6T8, &mk6T8, nil, ke, &eZ7T6)
+var sDLgk = f("url", &ioSOf, nil, &t5, ks, &eDLgk)
+var sdaXI = s(&idaXI, &mdaXI, nil, ke, &edaXI)
+var sZyzd = f("VIDEO", &pUnit, nil, nil, kT, &eZyzd)
+var sPjr9 = f("LOG", &pUnit, nil, nil, kT, &ePjr9)
+var slMtp = s(&ilMtp, &mlMtp, nil, kL, &elMtp)
+var sZ72t = f("member", &iYPwz, &mYPwz, nil, kT, &eZ72t)
+var sk6T8 = s(&ik6T8, &mk6T8, nil, ke, &ek6T8)
+var sXdUi = f("UNKNOWN", &pUnit, nil, nil, kT, &eXdUi)
+var sBgqh = f("VIDEO", &pUnit, nil, nil, kT, &eBgqh)
+var shkVZ = f("SELENIUM_LOG", &pUnit, nil, nil, kT, &ehkVZ)
+var s15TC = s(&i15TC, &m15TC, nil, kL, &e15TC)
+var sai5N = f("member", &izIsu, &mzIsu, nil, kT, &eai5N)
+var sHJQ0 = s(&iHJQ0, &mHJQ0, nil, ke, &eHJQ0)
+var stgzU = f("ACTIVE", &pUnit, nil, nil, kT, &etgzU)
+var s2hiz = f("CLOSED", &pUnit, nil, nil, kT, &e2hiz)
+var s2aWe = f("ERRORED", &pUnit, nil, nil, kT, &e2aWe)
+var sdF0q = s(&idF0q, nil, nil, ki, &edF0q)
+var sBZ6P = s(&iBZ6P, &mBZ6P, nil, kT, &eBZ6P)
+var sE6TI = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eE6TI)
+var s9kUn = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &e9kUn)
+var soqdO = f("vpcId", &i5PaG, nil, nil, ks, &eoqdO)
+var sPvD2 = s(&iPvD2, &mPvD2, nil, kM, &ePvD2)
+var sK5UT = f("key", &iLdlk, nil, nil, ks, &eK5UT)
+var saOMk = f("value", &iLdlk, nil, nil, ks, &eaOMk)
+var s1IF2 = s(&i1IF2, &m1IF2, nil, kT, &e1IF2)
+var swrhE = f("message", &iurOo, nil, nil, ks, &ewrhE)
+var sfmoL = f("metrics", &imiXp, &mmiXp, nil, kT, &efmoL)
+var sEAyJ = f("testDetailsUrl", &izLXV, nil, &t5, ks, &eEAyJ)
+var smiXp = s(&imiXp, &mmiXp, nil, kT, &emiXp)
+var s5xtm = f("testsTotal", &iaffA, nil, nil, ki, &e5xtm)
+var srDoA = f("testsPassed", &iaffA, nil, nil, ki, &erDoA)
+var s4af8 = f("testsFailed", &iaffA, nil, nil, ki, &e4af8)
+var sJ8UW = f("testsSkipped", &iaffA, nil, nil, ki, &eJ8UW)
+var sEkQe = f("testsErrored", &iaffA, nil, nil, ki, &eEkQe)
+var sG86M = f("testsOther", &iaffA, nil, nil, ki, &eG86M)
+var sxbjS = f("testsPassedPercentage", &iy7ad, nil, nil, kx, &exbjS)
+var s6BLZ = f("totalTestExecutionDurationSeconds", &iy7ad, nil, nil, kx, &e6BLZ)
+var syN6O = f("medianTestExecutionDurationSeconds", &iy7ad, nil, nil, kx, &eyN6O)
+var sGieO = s(&iGieO, &mGieO, nil, kL, &eGieO)
+var sUuII = f("member", &iOz7v, &mOz7v, nil, kT, &eUuII)
+var sySTc = s(&iySTc, &mySTc, nil, ke, &eySTc)
+var sGFDf = f("BUILTIN_FUZZ", &pUnit, nil, nil, kT, &eGFDf)
+var saIP4 = f("APPIUM_JAVA_JUNIT", &pUnit, nil, nil, kT, &eaIP4)
+var sGAUZ = f("APPIUM_JAVA_TESTNG", &pUnit, nil, nil, kT, &eGAUZ)
+var saMBG = f("APPIUM_PYTHON", &pUnit, nil, nil, kT, &eaMBG)
+var spkSI = f("APPIUM_NODE", &pUnit, nil, nil, kT, &epkSI)
+var sGC0U = f("APPIUM_RUBY", &pUnit, nil, nil, kT, &eGC0U)
+var sus1l = f("APPIUM_WEB_JAVA_JUNIT", &pUnit, nil, nil, kT, &eus1l)
+var s3YSF = f("APPIUM_WEB_JAVA_TESTNG", &pUnit, nil, nil, kT, &e3YSF)
+var sftQg = f("APPIUM_WEB_PYTHON", &pUnit, nil, nil, kT, &eftQg)
+var sqsDT = f("APPIUM_WEB_NODE", &pUnit, nil, nil, kT, &eqsDT)
+var s2JUp = f("APPIUM_WEB_RUBY", &pUnit, nil, nil, kT, &e2JUp)
+var sfC4p = f("INSTRUMENTATION", &pUnit, nil, nil, kT, &efC4p)
+var s0Ynq = f("XCTEST", &pUnit, nil, nil, kT, &e0Ynq)
+var sTDh0 = f("XCTEST_UI", &pUnit, nil, nil, kT, &eTDh0)
+var sMPOC = s(&iMPOC, &mMPOC, &t7, kT, &eMPOC)
+var sj1Vo = f("message", &i9iqi, nil, nil, ks, &ej1Vo)
+var sBL81 = f("resourceName", &i5dau, nil, nil, ks, &eBL81)
+var srVRA = s(&irVRA, nil, nil, ks, &erVRA)
+var sXh3j = s(&iXh3j, &mXh3j, nil, kT, &eXh3j)
+var sX8gf = f("total", &iy7ad, nil, nil, kx, &eX8gf)
+var s4OU2 = f("remaining", &iy7ad, nil, nil, kx, &e4OU2)
+var sFvBW = s(&iFvBW, &mFvBW, nil, kT, &eFvBW)
+var sOXgC = f("message", &iJJJN, nil, nil, ks, &eOXgC)
+var ss9MC = f("problems", &iPPzo, &mPPzo, nil, kL, &es9MC)
+var sVPns = s(&iVPns, &mVPns, nil, kL, &eVPns)
+var swmCq = f("member", &iFvBW, &mFvBW, nil, kT, &ewmCq)
+var sfhMb = s(&ifhMb, &mfhMb, nil, kM, &efhMb)
+var s5HBe = f("key", &iQ9Sb, &mQ9Sb, nil, ke, &e5HBe)
+var s7EBG = f("value", &iVPns, &mVPns, nil, kL, &e7EBG)
+var sydA8 = s(&iydA8, &mydA8, nil, kT, &eydA8)
+var sldDC = f("arn", &i5dau, nil, nil, ks, &eldDC)
+var sdUpa = f("name", &iLDAO, nil, nil, ks, &edUpa)
+var svHZV = f("created", &iQBxG, nil, nil, kt, &evHZV)
+var sFmGj = f("type", &iSo6Q, &mSo6Q, nil, ke, &eFmGj)
+var szDYW = f("status", &iyrEd, &myrEd, nil, ke, &ezDYW)
+var sg6VM = f("url", &izLXV, nil, &t5, ks, &eg6VM)
+var s8Clz = f("metadata", &iAobr, nil, nil, ks, &e8Clz)
+var s4g13 = f("contentType", &iuBZk, nil, nil, ks, &e4g13)
+var s3RuR = f("message", &iJJJN, nil, nil, ks, &e3RuR)
+var sxn7B = f("category", &ioSca, &moSca, nil, ke, &exn7B)
+var soSca = s(&ioSca, &moSca, nil, ke, &eoSca)
+var sQNW5 = f("CURATED", &pUnit, nil, nil, kT, &eQNW5)
+var szBRO = f("PRIVATE", &pUnit, nil, nil, kT, &ezBRO)
+var sBFRd = s(&iBFRd, &mBFRd, nil, kL, &eBFRd)
+var sdUkY = f("member", &iydA8, &mydA8, nil, kT, &edUkY)
+var syrEd = s(&iyrEd, &myrEd, nil, ke, &eyrEd)
+var suWGj = f("INITIALIZED", &pUnit, nil, nil, kT, &euWGj)
+var skr5X = f("PROCESSING", &pUnit, nil, nil, kT, &ekr5X)
+var sDeja = f("SUCCEEDED", &pUnit, nil, nil, kT, &eDeja)
+var sahrl = f("FAILED", &pUnit, nil, nil, kT, &eahrl)
+var sSo6Q = s(&iSo6Q, &mSo6Q, nil, ke, &eSo6Q)
+var sc2iW = f("ANDROID_APP", &pUnit, nil, nil, kT, &ec2iW)
+var sT3js = f("IOS_APP", &pUnit, nil, nil, kT, &eT3js)
+var saq73 = f("WEB_APP", &pUnit, nil, nil, kT, &eaq73)
+var sohUh = f("EXTERNAL_DATA", &pUnit, nil, nil, kT, &eohUh)
+var s9Ijp = f("APPIUM_JAVA_JUNIT_TEST_PACKAGE", &pUnit, nil, nil, kT, &e9Ijp)
+var snOsJ = f("APPIUM_JAVA_TESTNG_TEST_PACKAGE", &pUnit, nil, nil, kT, &enOsJ)
+var stJWN = f("APPIUM_PYTHON_TEST_PACKAGE", &pUnit, nil, nil, kT, &etJWN)
+var sGRwy = f("APPIUM_NODE_TEST_PACKAGE", &pUnit, nil, nil, kT, &eGRwy)
+var sEtPX = f("APPIUM_RUBY_TEST_PACKAGE", &pUnit, nil, nil, kT, &eEtPX)
+var sFyFT = f("APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE", &pUnit, nil, nil, kT, &eFyFT)
+var sawGK = f("APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE", &pUnit, nil, nil, kT, &eawGK)
+var stMNY = f("APPIUM_WEB_PYTHON_TEST_PACKAGE", &pUnit, nil, nil, kT, &etMNY)
+var s7zM7 = f("APPIUM_WEB_NODE_TEST_PACKAGE", &pUnit, nil, nil, kT, &e7zM7)
+var sEGal = f("APPIUM_WEB_RUBY_TEST_PACKAGE", &pUnit, nil, nil, kT, &eEGal)
+var sk3Mx = f("CALABASH_TEST_PACKAGE", &pUnit, nil, nil, kT, &ek3Mx)
+var sSrJU = f("INSTRUMENTATION_TEST_PACKAGE", &pUnit, nil, nil, kT, &eSrJU)
+var sdjLI = f("UIAUTOMATION_TEST_PACKAGE", &pUnit, nil, nil, kT, &edjLI)
+var shN2U = f("UIAUTOMATOR_TEST_PACKAGE", &pUnit, nil, nil, kT, &ehN2U)
+var sU3PO = f("XCTEST_TEST_PACKAGE", &pUnit, nil, nil, kT, &eU3PO)
+var sPwGg = f("XCTEST_UI_TEST_PACKAGE", &pUnit, nil, nil, kT, &ePwGg)
+var sUq44 = f("APPIUM_JAVA_JUNIT_TEST_SPEC", &pUnit, nil, nil, kT, &eUq44)
+var svJsO = f("APPIUM_JAVA_TESTNG_TEST_SPEC", &pUnit, nil, nil, kT, &evJsO)
+var sQ6DT = f("APPIUM_PYTHON_TEST_SPEC", &pUnit, nil, nil, kT, &eQ6DT)
+var s3mQL = f("APPIUM_NODE_TEST_SPEC", &pUnit, nil, nil, kT, &e3mQL)
+var sW0iy = f("APPIUM_RUBY_TEST_SPEC", &pUnit, nil, nil, kT, &eW0iy)
+var sQ5L6 = f("APPIUM_WEB_JAVA_JUNIT_TEST_SPEC", &pUnit, nil, nil, kT, &eQ5L6)
+var sMTyN = f("APPIUM_WEB_JAVA_TESTNG_TEST_SPEC", &pUnit, nil, nil, kT, &eMTyN)
+var s5JjF = f("APPIUM_WEB_PYTHON_TEST_SPEC", &pUnit, nil, nil, kT, &e5JjF)
+var saP7I = f("APPIUM_WEB_NODE_TEST_SPEC", &pUnit, nil, nil, kT, &eaP7I)
+var sHDgE = f("APPIUM_WEB_RUBY_TEST_SPEC", &pUnit, nil, nil, kT, &eHDgE)
+var sHQ2K = f("INSTRUMENTATION_TEST_SPEC", &pUnit, nil, nil, kT, &eHQ2K)
+var sCI4v = f("XCTEST_UI_TEST_SPEC", &pUnit, nil, nil, kT, &eCI4v)
+var smidu = s(&imidu, nil, nil, ks, &emidu)
+var sHQzb = s(&iHQzb, nil, nil, kz, &eHQzb)
+var sCMDq = s(&iCMDq, &mCMDq, nil, kT, &eCMDq)
+var sUoYM = f("securityGroupIds", &iwrhX, &mwrhX, nil, kL, &eUoYM)
+var sGFmg = f("subnetIds", &iQn9x, &mQn9x, nil, kL, &eGFmg)
+var sq07Q = f("vpcId", &i5PaG, nil, nil, ks, &eq07Q)
+var s98Xd = s(&i98Xd, &m98Xd, nil, kT, &e98Xd)
+var swe6V = f("arn", &i5dau, nil, nil, ks, &ewe6V)
+var sE5jn = f("vpceConfigurationName", &iiK8e, nil, nil, ks, &eE5jn)
+var sT41V = f("vpceServiceName", &iAg5o, nil, nil, ks, &eT41V)
+var s036u = f("serviceDnsName", &i9Wvo, nil, nil, ks, &e036u)
+var srNKL = f("vpceConfigurationDescription", &i4bIL, nil, nil, ks, &erNKL)
+var s4bIL = s(&i4bIL, nil, nil, ks, &e4bIL)
+var siK8e = s(&iiK8e, nil, nil, ks, &eiK8e)
+var slbBU = s(&ilbBU, &mlbBU, nil, kL, &elbBU)
+var s563n = f("member", &i98Xd, &m98Xd, nil, kT, &e563n)
+var sAg5o = s(&iAg5o, nil, nil, ks, &eAg5o)
+var swrhX = s(&iwrhX, &mwrhX, nil, kL, &ewrhX)
+var sEC7I = f("member", &iGTa8, nil, nil, ks, &eEC7I)
+var sQn9x = s(&iQn9x, &mQn9x, nil, kL, &eQn9x)
+var sVR8U = f("member", &ipeDF, nil, nil, ks, &eVR8U)
+var sjKVV = s(&ijKVV, &mjKVV, nil, kT, &ejKVV)
+var sL9lV = f("projectArn", &i5dau, nil, nil, ks, &eL9lV)
+var ssetN = f("name", &iLDAO, nil, nil, ks, &esetN)
+var svdGN = f("description", &iJJJN, nil, nil, ks, &evdGN)
+var s4aj7 = f("rules", &igK67, &mgK67, nil, kL, &e4aj7)
+var sBjZR = f("maxDevices", &iaffA, nil, nil, ki, &eBjZR)
+var sNn1i = s(&iNn1i, &mNn1i, nil, kT, &eNn1i)
+var smyuw = f("devicePool", &iA1Qa, &mA1Qa, nil, kT, &emyuw)
+var sCPHm = s(&iCPHm, &mCPHm, nil, kT, &eCPHm)
+var sL0aY = f("name", &iLDAO, nil, nil, ks, &eL0aY)
+var ssaGA = f("description", &iJJJN, nil, nil, ks, &esaGA)
+var sdWAB = f("packageCleanup", &iQ92R, nil, nil, kz, &edWAB)
+var sLaqL = f("excludeAppPackagesFromCleanup", &ivBpq, &mvBpq, nil, kL, &eLaqL)
+var sNXTM = f("rebootAfterUse", &iQ92R, nil, nil, kz, &eNXTM)
+var sKud0 = s(&iKud0, &mKud0, nil, kT, &eKud0)
+var scYOO = f("instanceProfile", &iIkM1, &mIkM1, nil, kT, &ecYOO)
+var sIzaj = s(&iIzaj, &mIzaj, nil, kT, &eIzaj)
+var sqRqi = f("projectArn", &i5dau, nil, nil, ks, &eqRqi)
+var s0KqA = f("name", &iLDAO, nil, nil, ks, &e0KqA)
+var sFADK = f("description", &iJJJN, nil, nil, ks, &eFADK)
+var sNZaQ = f("type", &ipw7I, &mpw7I, nil, ke, &eNZaQ)
+var sKo2q = f("uplinkBandwidthBits", &ihAv0, nil, nil, kl, &eKo2q)
+var snAdk = f("downlinkBandwidthBits", &ihAv0, nil, nil, kl, &enAdk)
+var sl7sp = f("uplinkDelayMs", &ihAv0, nil, nil, kl, &el7sp)
+var sJte2 = f("downlinkDelayMs", &ihAv0, nil, nil, kl, &eJte2)
+var sZTkV = f("uplinkJitterMs", &ihAv0, nil, nil, kl, &eZTkV)
+var sKNHb = f("downlinkJitterMs", &ihAv0, nil, nil, kl, &eKNHb)
+var sVw28 = f("uplinkLossPercent", &ikc2u, nil, nil, ki, &eVw28)
+var srCIb = f("downlinkLossPercent", &ikc2u, nil, nil, ki, &erCIb)
+var sC37S = s(&iC37S, &mC37S, nil, kT, &eC37S)
+var s4mHt = f("networkProfile", &iK44H, &mK44H, nil, kT, &e4mHt)
+var s6PXp = s(&i6PXp, &m6PXp, nil, kT, &e6PXp)
+var skSSi = f("name", &iLDAO, nil, nil, ks, &ekSSi)
+var ss2xl = f("defaultJobTimeoutMinutes", &itgQy, nil, nil, ki, &es2xl)
+var s9cH6 = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &e9cH6)
+var sNTjd = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &eNTjd)
+var sB2Zl = f("executionRoleArn", &iflyR, nil, nil, ks, &eB2Zl)
+var sY1OP = s(&iY1OP, &mY1OP, nil, kT, &eY1OP)
+var stynk = f("project", &iz2Wa, &mz2Wa, nil, kT, &etynk)
+var s46zJ = s(&i46zJ, &m46zJ, nil, kT, &e46zJ)
+var saIAn = f("projectArn", &i5dau, nil, nil, ks, &eaIAn)
+var s2W0J = f("deviceArn", &i5dau, nil, nil, ks, &e2W0J)
+var smZUD = f("appArn", &i5dau, nil, nil, ks, &emZUD)
+var sUyts = f("instanceArn", &i5dau, nil, nil, ks, &eUyts)
+var sTICq = f("name", &iLDAO, nil, nil, ks, &eTICq)
+var scSeT = f("configuration", &io1BU, &mo1BU, nil, kT, &ecSeT)
+var sB2iM = f("interactionMode", &icVlI, &mcVlI, nil, ke, &eB2iM)
+var sQnEd = f("skipAppResign", &iQ92R, nil, nil, kz, &eQnEd)
+var snJxf = s(&inJxf, &mnJxf, nil, kT, &enJxf)
+var sUPFx = f("remoteAccessSession", &iixo4, &mixo4, nil, kT, &eUPFx)
+var szIa7 = s(&izIa7, &mzIa7, nil, kT, &ezIa7)
+var s7R1Y = f("name", &iSKtp, nil, nil, ks, &e7R1Y)
+var sQXZF = f("description", &itFqn, nil, nil, ks, &eQXZF)
+var sMbCk = f("vpcConfig", &iBZ6P, &mBZ6P, nil, kT, &eMbCk)
+var suFRW = s(&iuFRW, &muFRW, nil, kT, &euFRW)
+var szmyD = f("testGridProject", &iezAl, &mezAl, nil, kT, &ezmyD)
+var sw1qS = s(&iw1qS, &mw1qS, nil, kT, &ew1qS)
+var s74Po = f("projectArn", &ia5fn, nil, nil, ks, &e74Po)
+var sUNAX = f("expiresInSeconds", &idF0q, nil, nil, ki, &eUNAX)
+var sSt1S = s(&iSt1S, &mSt1S, nil, kT, &eSt1S)
+var sFkuQ = f("url", &ioSOf, nil, &t5, ks, &eFkuQ)
+var syys8 = f("expires", &iQBxG, nil, nil, kt, &eyys8)
+var shYpF = s(&ihYpF, &mhYpF, nil, kT, &ehYpF)
+var sibgu = f("projectArn", &i5dau, nil, nil, ks, &eibgu)
+var snbsm = f("name", &iLDAO, nil, nil, ks, &enbsm)
+var sZ8hX = f("type", &iSo6Q, &mSo6Q, nil, ke, &eZ8hX)
+var snHeB = f("contentType", &iuBZk, nil, nil, ks, &enHeB)
+var s6Uin = s(&i6Uin, &m6Uin, nil, kT, &e6Uin)
+var sxGBx = f("upload", &iydA8, &mydA8, nil, kT, &exGBx)
+var s3vSp = s(&i3vSp, &m3vSp, nil, kT, &e3vSp)
+var sb6EP = f("vpceConfigurationName", &iiK8e, nil, nil, ks, &eb6EP)
+var s3d0F = f("vpceServiceName", &iAg5o, nil, nil, ks, &e3d0F)
+var sHAoy = f("serviceDnsName", &i9Wvo, nil, nil, ks, &eHAoy)
+var sCVQG = f("vpceConfigurationDescription", &i4bIL, nil, nil, ks, &eCVQG)
+var sUG0i = s(&iUG0i, &mUG0i, nil, kT, &eUG0i)
+var s6wEM = f("vpceConfiguration", &i98Xd, &m98Xd, nil, kT, &e6wEM)
+var sRuXU = s(&iRuXU, &mRuXU, nil, kT, &eRuXU)
+var sTemP = f("arn", &i5dau, nil, nil, ks, &eTemP)
+var sfkl2 = s(&ifkl2, nil, nil, kT, &efkl2)
+var sAnQL = s(&iAnQL, &mAnQL, nil, kT, &eAnQL)
+var s6Bxb = f("arn", &i5dau, nil, nil, ks, &e6Bxb)
+var s0EOe = s(&i0EOe, nil, nil, kT, &e0EOe)
+var spzpp = s(&ipzpp, &mpzpp, nil, kT, &epzpp)
+var ssui4 = f("arn", &i5dau, nil, nil, ks, &esui4)
+var shu6c = s(&ihu6c, nil, nil, kT, &ehu6c)
+var sNwmg = s(&iNwmg, &mNwmg, nil, kT, &eNwmg)
+var sbnSU = f("arn", &i5dau, nil, nil, ks, &ebnSU)
+var sXDUh = s(&iXDUh, nil, nil, kT, &eXDUh)
+var ssIjF = s(&isIjF, &msIjF, nil, kT, &esIjF)
+var sk8L1 = f("arn", &i5dau, nil, nil, ks, &ek8L1)
+var si4l5 = s(&ii4l5, nil, nil, kT, &ei4l5)
+var sJhgh = s(&iJhgh, &mJhgh, nil, kT, &eJhgh)
+var sCGnW = f("arn", &i5dau, nil, nil, ks, &eCGnW)
+var sJ0my = s(&iJ0my, nil, nil, kT, &eJ0my)
+var scbfG = s(&icbfG, &mcbfG, nil, kT, &ecbfG)
+var sxBHX = f("projectArn", &ia5fn, nil, nil, ks, &exBHX)
+var szfny = s(&izfny, nil, nil, kT, &ezfny)
+var sGCq3 = s(&iGCq3, &mGCq3, nil, kT, &eGCq3)
+var swjY9 = f("arn", &i5dau, nil, nil, ks, &ewjY9)
+var swkPo = s(&iwkPo, nil, nil, kT, &ewkPo)
+var skZMo = s(&ikZMo, &mkZMo, nil, kT, &ekZMo)
+var sPfC8 = f("arn", &i5dau, nil, nil, ks, &ePfC8)
+var svoMv = s(&ivoMv, nil, nil, kT, &evoMv)
+var sYi5d = s(&iYi5d, nil, nil, kT, &eYi5d)
+var slWmO = s(&ilWmO, &mlWmO, nil, kT, &elWmO)
+var sxnnY = f("accountSettings", &i56yS, &m56yS, nil, kT, &exnnY)
+var sCkcv = s(&iCkcv, &mCkcv, nil, kT, &eCkcv)
+var sOGaJ = f("arn", &i5dau, nil, nil, ks, &eOGaJ)
+var sEcDW = s(&iEcDW, &mEcDW, nil, kT, &eEcDW)
+var sIods = f("arn", &i5dau, nil, nil, ks, &eIods)
+var sABj9 = s(&iABj9, &mABj9, nil, kT, &eABj9)
+var sF06s = f("deviceInstance", &idlX8, &mdlX8, nil, kT, &eF06s)
+var siqBe = s(&iiqBe, &miqBe, nil, kT, &eiqBe)
+var s2nR7 = f("device", &iESkr, &mESkr, nil, kT, &e2nR7)
+var sIQCM = s(&iIQCM, &mIQCM, nil, kT, &eIQCM)
+var s9aIz = f("devicePoolArn", &i5dau, nil, nil, ks, &e9aIz)
+var sabO1 = f("appArn", &i5dau, nil, nil, ks, &eabO1)
+var sqq7L = f("testType", &iySTc, &mySTc, nil, ke, &eqq7L)
+var shxRd = f("test", &iiyVe, &miyVe, nil, kT, &ehxRd)
+var sNmnD = f("configuration", &iHCHC, &mHCHC, nil, kT, &eNmnD)
+var snGnK = f("projectArn", &i5dau, nil, nil, ks, &enGnK)
+var sPdCa = s(&iPdCa, &mPdCa, nil, kT, &ePdCa)
+var s53qX = f("compatibleDevices", &iZhpU, &mZhpU, nil, kL, &e53qX)
+var s1AD9 = f("incompatibleDevices", &iZhpU, &mZhpU, nil, kL, &e1AD9)
+var sf5QG = s(&if5QG, &mf5QG, nil, kT, &ef5QG)
+var s2sDM = f("arn", &i5dau, nil, nil, ks, &e2sDM)
+var sgFpd = s(&igFpd, &mgFpd, nil, kT, &egFpd)
+var sZUNy = f("devicePool", &iA1Qa, &mA1Qa, nil, kT, &eZUNy)
+var sZxum = s(&iZxum, &mZxum, nil, kT, &eZxum)
+var stElO = f("arn", &i5dau, nil, nil, ks, &etElO)
+var sL9LL = s(&iL9LL, &mL9LL, nil, kT, &eL9LL)
+var sSdYH = f("instanceProfile", &iIkM1, &mIkM1, nil, kT, &eSdYH)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var s9bIz = f("arn", &i5dau, nil, nil, ks, &e9bIz)
+var sAYH0 = s(&iAYH0, &mAYH0, nil, kT, &eAYH0)
+var sNHdc = f("job", &iLr36, &mLr36, nil, kT, &eNHdc)
+var sMk1P = s(&iMk1P, &mMk1P, nil, kT, &eMk1P)
+var sVZkf = f("arn", &i5dau, nil, nil, ks, &eVZkf)
+var sjxnC = s(&ijxnC, &mjxnC, nil, kT, &ejxnC)
+var s9aOu = f("networkProfile", &iK44H, &mK44H, nil, kT, &e9aOu)
+var s2hbx = s(&i2hbx, &m2hbx, nil, kT, &e2hbx)
+var sGJXK = f("nextToken", &iMfLZ, nil, nil, ks, &eGJXK)
+var sz3MM = s(&iz3MM, &mz3MM, nil, kT, &ez3MM)
+var sxBik = f("current", &iB895, &mB895, nil, kM, &exBik)
+var skEtP = f("nextPeriod", &iB895, &mB895, nil, kM, &ekEtP)
+var scVUS = f("nextToken", &iMfLZ, nil, nil, ks, &ecVUS)
+var sJyyO = s(&iJyyO, &mJyyO, nil, kT, &eJyyO)
+var s84vP = f("arn", &i5dau, nil, nil, ks, &e84vP)
+var s5BZV = s(&i5BZV, &m5BZV, nil, kT, &e5BZV)
+var sundA = f("project", &iz2Wa, &mz2Wa, nil, kT, &eundA)
+var sox6X = s(&iox6X, &mox6X, nil, kT, &eox6X)
+var sKke1 = f("arn", &i5dau, nil, nil, ks, &eKke1)
+var sXPiT = s(&iXPiT, &mXPiT, nil, kT, &eXPiT)
+var shYqY = f("remoteAccessSession", &iixo4, &mixo4, nil, kT, &ehYqY)
+var sSyS7 = s(&iSyS7, &mSyS7, nil, kT, &eSyS7)
+var stVLd = f("arn", &i5dau, nil, nil, ks, &etVLd)
+var s2pTS = s(&i2pTS, &m2pTS, nil, kT, &e2pTS)
+var sJRdF = f("run", &i2buk, &m2buk, nil, kT, &eJRdF)
+var sXZIu = s(&iXZIu, &mXZIu, nil, kT, &eXZIu)
+var swEV3 = f("arn", &i5dau, nil, nil, ks, &ewEV3)
+var sADnI = s(&iADnI, &mADnI, nil, kT, &eADnI)
+var sMqkY = f("suite", &iVw7u, &mVw7u, nil, kT, &eMqkY)
+var sOYg7 = s(&iOYg7, &mOYg7, nil, kT, &eOYg7)
+var sh4mM = f("projectArn", &ia5fn, nil, nil, ks, &eh4mM)
+var sp84o = s(&ip84o, &mp84o, nil, kT, &ep84o)
+var ssK9K = f("testGridProject", &iezAl, &mezAl, nil, kT, &esK9K)
+var s6z3s = s(&i6z3s, &m6z3s, nil, kT, &e6z3s)
+var sqJIH = f("projectArn", &ia5fn, nil, nil, ks, &eqJIH)
+var sYTcg = f("sessionId", &ieUog, nil, nil, ks, &eYTcg)
+var s5pbY = f("sessionArn", &ia5fn, nil, nil, ks, &e5pbY)
+var sh40U = s(&ih40U, &mh40U, nil, kT, &eh40U)
+var sZhjp = f("testGridSession", &izIsu, &mzIsu, nil, kT, &eZhjp)
+var sjaxn = s(&ijaxn, &mjaxn, nil, kT, &ejaxn)
+var sfO6v = f("arn", &i5dau, nil, nil, ks, &efO6v)
+var sUeNy = s(&iUeNy, &mUeNy, nil, kT, &eUeNy)
+var shyRC = f("test", &iOz7v, &mOz7v, nil, kT, &ehyRC)
+var sSXQX = s(&iSXQX, &mSXQX, nil, kT, &eSXQX)
+var suHzY = f("arn", &i5dau, nil, nil, ks, &euHzY)
+var saIvW = s(&iaIvW, &maIvW, nil, kT, &eaIvW)
+var sQ3VS = f("upload", &iydA8, &mydA8, nil, kT, &eQ3VS)
+var s06En = s(&i06En, &m06En, nil, kT, &e06En)
+var sD6z3 = f("arn", &i5dau, nil, nil, ks, &eD6z3)
+var sRKHA = s(&iRKHA, &mRKHA, nil, kT, &eRKHA)
+var sZQ4y = f("vpceConfiguration", &i98Xd, &m98Xd, nil, kT, &eZQ4y)
+var stugN = s(&itugN, &mtugN, nil, kT, &etugN)
+var s9JTX = f("remoteAccessSessionArn", &i5dau, nil, nil, ks, &e9JTX)
+var sPlvk = f("appArn", &i5dau, nil, nil, ks, &ePlvk)
+var sPe15 = s(&iPe15, &mPe15, nil, kT, &ePe15)
+var skFO6 = f("appUpload", &iydA8, &mydA8, nil, kT, &ekFO6)
+var sZD4o = s(&iZD4o, &mZD4o, nil, kT, &eZD4o)
+var s9lxD = f("arn", &i5dau, nil, nil, ks, &e9lxD)
+var sGZJX = f("type", &i01Uz, &m01Uz, nil, ke, &eGZJX)
+var svJXk = f("nextToken", &iMfLZ, nil, nil, ks, &evJXk)
+var sybqO = s(&iybqO, &mybqO, nil, kT, &eybqO)
+var sg0sX = f("artifacts", &ideAe, &mdeAe, nil, kL, &eg0sX)
+var sdTbX = f("nextToken", &iMfLZ, nil, nil, ks, &edTbX)
+var s4eb3 = s(&i4eb3, &m4eb3, nil, kT, &e4eb3)
+var soiWB = f("maxResults", &iaffA, nil, nil, ki, &eoiWB)
+var sSF4N = f("nextToken", &iMfLZ, nil, nil, ks, &eSF4N)
+var ssfZH = s(&isfZH, &msfZH, nil, kT, &esfZH)
+var sqUZw = f("deviceInstances", &imblf, &mmblf, nil, kL, &eqUZw)
+var sxMdJ = f("nextToken", &iMfLZ, nil, nil, ks, &exMdJ)
+var sdQm3 = s(&idQm3, &mdQm3, nil, kT, &edQm3)
+var sJMlE = f("arn", &i5dau, nil, nil, ks, &eJMlE)
+var sOXGk = f("type", &i5f5N, &m5f5N, nil, ke, &eOXGk)
+var s3Jho = f("nextToken", &iMfLZ, nil, nil, ks, &e3Jho)
+var syApx = s(&iyApx, &myApx, nil, kT, &eyApx)
+var szY4C = f("devicePools", &imWIy, &mmWIy, nil, kL, &ezY4C)
+var sCdha = f("nextToken", &iMfLZ, nil, nil, ks, &eCdha)
+var sOU9C = s(&iOU9C, &mOU9C, nil, kT, &eOU9C)
+var s3gWm = f("arn", &i5dau, nil, nil, ks, &e3gWm)
+var skNaW = f("nextToken", &iMfLZ, nil, nil, ks, &ekNaW)
+var sQrNS = f("filters", &iFkWj, &mFkWj, nil, kL, &eQrNS)
+var sA4cE = s(&iA4cE, &mA4cE, nil, kT, &eA4cE)
+var se7rT = f("devices", &iJKSq, &mJKSq, nil, kL, &ee7rT)
+var srRew = f("nextToken", &iMfLZ, nil, nil, ks, &erRew)
+var sowmw = s(&iowmw, &mowmw, nil, kT, &eowmw)
+var sZqFF = f("maxResults", &iaffA, nil, nil, ki, &eZqFF)
+var svAKO = f("nextToken", &iMfLZ, nil, nil, ks, &evAKO)
+var slJTe = s(&ilJTe, &mlJTe, nil, kT, &elJTe)
+var sYlo1 = f("instanceProfiles", &iLc4S, &mLc4S, nil, kL, &eYlo1)
+var sNpUU = f("nextToken", &iMfLZ, nil, nil, ks, &eNpUU)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var svKCV = f("arn", &i5dau, nil, nil, ks, &evKCV)
+var sQlPM = f("nextToken", &iMfLZ, nil, nil, ks, &eQlPM)
+var sNsVP = s(&iNsVP, &mNsVP, nil, kT, &eNsVP)
+var scdkV = f("jobs", &itxSg, &mtxSg, nil, kL, &ecdkV)
+var sUJFk = f("nextToken", &iMfLZ, nil, nil, ks, &eUJFk)
+var slU18 = s(&ilU18, &mlU18, nil, kT, &elU18)
+var sjiVv = f("arn", &i5dau, nil, nil, ks, &ejiVv)
+var sgNAx = f("type", &ipw7I, &mpw7I, nil, ke, &egNAx)
+var sM9Zh = f("nextToken", &iMfLZ, nil, nil, ks, &eM9Zh)
+var se7mU = s(&ie7mU, &me7mU, nil, kT, &ee7mU)
+var sKKgk = f("networkProfiles", &i1Ip6, &m1Ip6, nil, kL, &eKKgk)
+var sJutr = f("nextToken", &iMfLZ, nil, nil, ks, &eJutr)
+var spN5p = s(&ipN5p, &mpN5p, nil, kT, &epN5p)
+var s4ERm = f("nextToken", &iMfLZ, nil, nil, ks, &e4ERm)
+var sl2Mc = s(&il2Mc, &ml2Mc, nil, kT, &el2Mc)
+var sVLvG = f("offeringPromotions", &iVAl9, &mVAl9, nil, kL, &eVLvG)
+var sTWsZ = f("nextToken", &iMfLZ, nil, nil, ks, &eTWsZ)
+var snqdx = s(&inqdx, &mnqdx, nil, kT, &enqdx)
+var sAOFz = f("nextToken", &iMfLZ, nil, nil, ks, &eAOFz)
+var sam3A = s(&iam3A, &mam3A, nil, kT, &eam3A)
+var sRlLR = f("offerings", &iPmHk, &mPmHk, nil, kL, &eRlLR)
+var seupN = f("nextToken", &iMfLZ, nil, nil, ks, &eeupN)
+var sNwnq = s(&iNwnq, &mNwnq, nil, kT, &eNwnq)
+var sPtJQ = f("nextToken", &iMfLZ, nil, nil, ks, &ePtJQ)
+var sdrR8 = s(&idrR8, &mdrR8, nil, kT, &edrR8)
+var sDvmn = f("offeringTransactions", &iItnm, &mItnm, nil, kL, &eDvmn)
+var sGken = f("nextToken", &iMfLZ, nil, nil, ks, &eGken)
+var sPSmK = s(&iPSmK, &mPSmK, nil, kT, &ePSmK)
+var siClf = f("arn", &i5dau, nil, nil, ks, &eiClf)
+var sutu1 = f("nextToken", &iMfLZ, nil, nil, ks, &eutu1)
+var srBQe = s(&irBQe, &mrBQe, nil, kT, &erBQe)
+var sOYvd = f("projects", &iMdE8, &mMdE8, nil, kL, &eOYvd)
+var sLEMA = f("nextToken", &iMfLZ, nil, nil, ks, &eLEMA)
+var sNUnZ = s(&iNUnZ, &mNUnZ, nil, kT, &eNUnZ)
+var swVun = f("arn", &i5dau, nil, nil, ks, &ewVun)
+var semnC = f("nextToken", &iMfLZ, nil, nil, ks, &eemnC)
+var s8yE5 = s(&i8yE5, &m8yE5, nil, kT, &e8yE5)
+var sCxDM = f("remoteAccessSessions", &iYz3v, &mYz3v, nil, kL, &eCxDM)
+var s3xj9 = f("nextToken", &iMfLZ, nil, nil, ks, &e3xj9)
+var sPJPs = s(&iPJPs, &mPJPs, nil, kT, &ePJPs)
+var sfVGL = f("arn", &i5dau, nil, nil, ks, &efVGL)
+var szqmh = f("nextToken", &iMfLZ, nil, nil, ks, &ezqmh)
+var sz4TU = s(&iz4TU, &mz4TU, nil, kT, &ez4TU)
+var suQUo = f("runs", &iEeWI, &mEeWI, nil, kL, &euQUo)
+var sM1B9 = f("nextToken", &iMfLZ, nil, nil, ks, &eM1B9)
+var s0RTc = s(&i0RTc, &m0RTc, nil, kT, &e0RTc)
+var sw2PG = f("arn", &i5dau, nil, nil, ks, &ew2PG)
+var s5ZAt = f("nextToken", &iMfLZ, nil, nil, ks, &e5ZAt)
+var s7vNC = s(&i7vNC, &m7vNC, nil, kT, &e7vNC)
+var swhDO = f("samples", &ikhCT, &mkhCT, nil, kL, &ewhDO)
+var sUIlh = f("nextToken", &iMfLZ, nil, nil, ks, &eUIlh)
+var snDfE = s(&inDfE, &mnDfE, nil, kT, &enDfE)
+var svtsf = f("arn", &i5dau, nil, nil, ks, &evtsf)
+var sYrUG = f("nextToken", &iMfLZ, nil, nil, ks, &eYrUG)
+var shNIY = s(&ihNIY, &mhNIY, nil, kT, &ehNIY)
+var sk1Uh = f("suites", &iK2J6, &mK2J6, nil, kL, &ek1Uh)
+var s2EGs = f("nextToken", &iMfLZ, nil, nil, ks, &e2EGs)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &ia5fn, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s4mwW = s(&i4mwW, &m4mwW, nil, kT, &e4mwW)
+var sjK1U = f("maxResult", &iUz0e, nil, nil, ki, &ejK1U)
+var sJnHS = f("nextToken", &iMfLZ, nil, nil, ks, &eJnHS)
+var sCN68 = s(&iCN68, &mCN68, nil, kT, &eCN68)
+var sw99d = f("testGridProjects", &imQJf, &mmQJf, nil, kL, &ew99d)
+var svOMR = f("nextToken", &iMfLZ, nil, nil, ks, &evOMR)
+var s3dU3 = s(&i3dU3, &m3dU3, nil, kT, &e3dU3)
+var s1NpM = f("sessionArn", &ia5fn, nil, nil, ks, &e1NpM)
+var s73Jq = f("maxResult", &iUz0e, nil, nil, ki, &e73Jq)
+var ssEux = f("nextToken", &iMfLZ, nil, nil, ks, &esEux)
+var s8QwE = s(&i8QwE, &m8QwE, nil, kT, &e8QwE)
+var sXZA9 = f("actions", &i69jM, &m69jM, nil, kL, &eXZA9)
+var sIVCM = f("nextToken", &iMfLZ, nil, nil, ks, &eIVCM)
+var sIINa = s(&iIINa, &mIINa, nil, kT, &eIINa)
+var sGTcc = f("sessionArn", &ia5fn, nil, nil, ks, &eGTcc)
+var sAlCs = f("type", &idaXI, &mdaXI, nil, ke, &eAlCs)
+var sYzNe = f("maxResult", &iUz0e, nil, nil, ki, &eYzNe)
+var sHHDc = f("nextToken", &iMfLZ, nil, nil, ks, &eHHDc)
+var s3ZWg = s(&i3ZWg, &m3ZWg, nil, kT, &e3ZWg)
+var sd3Rs = f("artifacts", &ilMtp, &mlMtp, nil, kL, &ed3Rs)
+var s3bvQ = f("nextToken", &iMfLZ, nil, nil, ks, &e3bvQ)
+var ssQVs = s(&isQVs, &msQVs, nil, kT, &esQVs)
+var sShY9 = f("projectArn", &ia5fn, nil, nil, ks, &eShY9)
+var svxbg = f("status", &iHJQ0, &mHJQ0, nil, ke, &evxbg)
+var sUg0a = f("creationTimeAfter", &iQBxG, nil, nil, kt, &eUg0a)
+var sW0DQ = f("creationTimeBefore", &iQBxG, nil, nil, kt, &eW0DQ)
+var slqQm = f("endTimeAfter", &iQBxG, nil, nil, kt, &elqQm)
+var sjk5P = f("endTimeBefore", &iQBxG, nil, nil, kt, &ejk5P)
+var sIrHT = f("maxResult", &iUz0e, nil, nil, ki, &eIrHT)
+var s3zE3 = f("nextToken", &iMfLZ, nil, nil, ks, &e3zE3)
+var sxtPf = s(&ixtPf, &mxtPf, nil, kT, &extPf)
+var sYSu7 = f("testGridSessions", &i15TC, &m15TC, nil, kL, &eYSu7)
+var s4W94 = f("nextToken", &iMfLZ, nil, nil, ks, &e4W94)
+var sD7Mv = s(&iD7Mv, &mD7Mv, nil, kT, &eD7Mv)
+var sb6XQ = f("arn", &i5dau, nil, nil, ks, &eb6XQ)
+var s0HbX = f("nextToken", &iMfLZ, nil, nil, ks, &e0HbX)
+var sp5PM = s(&ip5PM, &mp5PM, nil, kT, &ep5PM)
+var sR1u4 = f("tests", &iGieO, &mGieO, nil, kL, &eR1u4)
+var szFtN = f("nextToken", &iMfLZ, nil, nil, ks, &ezFtN)
+var sDMyo = s(&iDMyo, &mDMyo, nil, kT, &eDMyo)
+var s5LJJ = f("arn", &i5dau, nil, nil, ks, &e5LJJ)
+var sMeqz = f("nextToken", &iMfLZ, nil, nil, ks, &eMeqz)
+var sccqj = s(&iccqj, &mccqj, nil, kT, &eccqj)
+var szojB = f("uniqueProblems", &ifhMb, &mfhMb, nil, kM, &ezojB)
+var sOglj = f("nextToken", &iMfLZ, nil, nil, ks, &eOglj)
+var sdYKN = s(&idYKN, &mdYKN, nil, kT, &edYKN)
+var s2xqn = f("arn", &i5dau, nil, nil, ks, &e2xqn)
+var smTz6 = f("type", &iSo6Q, &mSo6Q, nil, ke, &emTz6)
+var smjql = f("nextToken", &iMfLZ, nil, nil, ks, &emjql)
+var sQxAl = s(&iQxAl, &mQxAl, nil, kT, &eQxAl)
+var s5ymP = f("uploads", &iBFRd, &mBFRd, nil, kL, &e5ymP)
+var sIEU0 = f("nextToken", &iMfLZ, nil, nil, ks, &eIEU0)
+var s0Eo7 = s(&i0Eo7, &m0Eo7, nil, kT, &e0Eo7)
+var skGKC = f("maxResults", &iaffA, nil, nil, ki, &ekGKC)
+var supNC = f("nextToken", &iMfLZ, nil, nil, ks, &eupNC)
+var sVkv8 = s(&iVkv8, &mVkv8, nil, kT, &eVkv8)
+var shmbO = f("vpceConfigurations", &ilbBU, &mlbBU, nil, kL, &ehmbO)
+var s7hHz = f("nextToken", &iMfLZ, nil, nil, ks, &e7hHz)
+var s9T9Z = s(&i9T9Z, &m9T9Z, nil, kT, &e9T9Z)
+var s9heE = f("offeringId", &itPfY, nil, nil, ks, &e9heE)
+var sO87N = f("quantity", &iaffA, nil, nil, ki, &eO87N)
+var szqR2 = f("offeringPromotionId", &iFyG9, nil, nil, ks, &ezqR2)
+var sdHPh = s(&idHPh, &mdHPh, nil, kT, &edHPh)
+var sxNNm = f("offeringTransaction", &ixLjs, &mxLjs, nil, kT, &exNNm)
+var sYZbf = s(&iYZbf, &mYZbf, nil, kT, &eYZbf)
+var shGgf = f("offeringId", &itPfY, nil, nil, ks, &ehGgf)
+var sbLSN = f("quantity", &iaffA, nil, nil, ki, &ebLSN)
+var sXclO = s(&iXclO, &mXclO, nil, kT, &eXclO)
+var syUrs = f("offeringTransaction", &ixLjs, &mxLjs, nil, kT, &eyUrs)
+var s18xi = s(&i18xi, &m18xi, nil, kT, &e18xi)
+var saI7e = f("projectArn", &i5dau, nil, nil, ks, &eaI7e)
+var sBhxd = f("appArn", &i5dau, nil, nil, ks, &eBhxd)
+var sQ3Ko = f("devicePoolArn", &i5dau, nil, nil, ks, &eQ3Ko)
+var scoy3 = f("deviceSelectionConfiguration", &izxIZ, &mzxIZ, nil, kT, &ecoy3)
+var sdzQm = f("name", &iLDAO, nil, nil, ks, &edzQm)
+var sT0aG = f("test", &iiyVe, &miyVe, nil, kT, &eT0aG)
+var sYVoJ = f("configuration", &iHCHC, &mHCHC, nil, kT, &eYVoJ)
+var szzxb = f("executionConfiguration", &iGEf7, &mGEf7, nil, kT, &ezzxb)
+var sXbg9 = s(&iXbg9, &mXbg9, nil, kT, &eXbg9)
+var sIIDk = f("run", &i2buk, &m2buk, nil, kT, &eIIDk)
+var sk7yW = s(&ik7yW, &mk7yW, nil, kT, &ek7yW)
+var soZlN = f("arn", &i5dau, nil, nil, ks, &eoZlN)
+var ssI4L = s(&isI4L, &msI4L, nil, kT, &esI4L)
+var sTzk6 = f("job", &iLr36, &mLr36, nil, kT, &eTzk6)
+var suSRT = s(&iuSRT, &muSRT, nil, kT, &euSRT)
+var smil2 = f("arn", &i5dau, nil, nil, ks, &emil2)
+var sJ0L6 = s(&iJ0L6, &mJ0L6, nil, kT, &eJ0L6)
+var soVC8 = f("remoteAccessSession", &iixo4, &mixo4, nil, kT, &eoVC8)
+var sQOOg = s(&iQOOg, &mQOOg, nil, kT, &eQOOg)
+var sTWkc = f("arn", &i5dau, nil, nil, ks, &eTWkc)
+var sTomJ = s(&iTomJ, &mTomJ, nil, kT, &eTomJ)
+var s2n59 = f("run", &i2buk, &m2buk, nil, kT, &e2n59)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &ia5fn, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &ia5fn, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sIQzQ = s(&iIQzQ, &mIQzQ, nil, kT, &eIQzQ)
+var sZyYW = f("arn", &i5dau, nil, nil, ks, &eZyYW)
+var sQ4MR = f("profileArn", &i5dau, nil, nil, ks, &eQ4MR)
+var sPQih = f("labels", &i3eF4, &m3eF4, nil, kL, &ePQih)
+var sUXt9 = s(&iUXt9, &mUXt9, nil, kT, &eUXt9)
+var sdQF8 = f("deviceInstance", &idlX8, &mdlX8, nil, kT, &edQF8)
+var s9i0m = s(&i9i0m, &m9i0m, nil, kT, &e9i0m)
+var sr5bp = f("arn", &i5dau, nil, nil, ks, &er5bp)
+var sQ41X = f("name", &iLDAO, nil, nil, ks, &eQ41X)
+var sImmG = f("description", &iJJJN, nil, nil, ks, &eImmG)
+var s3q2L = f("rules", &igK67, &mgK67, nil, kL, &e3q2L)
+var s7XXD = f("maxDevices", &iaffA, nil, nil, ki, &e7XXD)
+var s2FH6 = f("clearMaxDevices", &iQ92R, nil, nil, kz, &e2FH6)
+var sPXkP = s(&iPXkP, &mPXkP, nil, kT, &ePXkP)
+var ssoEj = f("devicePool", &iA1Qa, &mA1Qa, nil, kT, &esoEj)
+var svs9i = s(&ivs9i, &mvs9i, nil, kT, &evs9i)
+var sDe72 = f("arn", &i5dau, nil, nil, ks, &eDe72)
+var sjJD5 = f("name", &iLDAO, nil, nil, ks, &ejJD5)
+var sqwjF = f("description", &iJJJN, nil, nil, ks, &eqwjF)
+var sxdXm = f("packageCleanup", &iQ92R, nil, nil, kz, &exdXm)
+var sSYBz = f("excludeAppPackagesFromCleanup", &ivBpq, &mvBpq, nil, kL, &eSYBz)
+var sz93A = f("rebootAfterUse", &iQ92R, nil, nil, kz, &ez93A)
+var s2tDn = s(&i2tDn, &m2tDn, nil, kT, &e2tDn)
+var s0rH6 = f("instanceProfile", &iIkM1, &mIkM1, nil, kT, &e0rH6)
+var smRsK = s(&imRsK, &mmRsK, nil, kT, &emRsK)
+var s0j7y = f("arn", &i5dau, nil, nil, ks, &e0j7y)
+var s57XQ = f("name", &iLDAO, nil, nil, ks, &e57XQ)
+var sNBVS = f("description", &iJJJN, nil, nil, ks, &eNBVS)
+var sEmq1 = f("type", &ipw7I, &mpw7I, nil, ke, &eEmq1)
+var sXbjd = f("uplinkBandwidthBits", &ihAv0, nil, nil, kl, &eXbjd)
+var sCcQp = f("downlinkBandwidthBits", &ihAv0, nil, nil, kl, &eCcQp)
+var slhAS = f("uplinkDelayMs", &ihAv0, nil, nil, kl, &elhAS)
+var s3CiO = f("downlinkDelayMs", &ihAv0, nil, nil, kl, &e3CiO)
+var sXelx = f("uplinkJitterMs", &ihAv0, nil, nil, kl, &eXelx)
+var sHAza = f("downlinkJitterMs", &ihAv0, nil, nil, kl, &eHAza)
+var sTJUw = f("uplinkLossPercent", &ikc2u, nil, nil, ki, &eTJUw)
+var szMiR = f("downlinkLossPercent", &ikc2u, nil, nil, ki, &ezMiR)
+var sTBby = s(&iTBby, &mTBby, nil, kT, &eTBby)
+var s22Vd = f("networkProfile", &iK44H, &mK44H, nil, kT, &e22Vd)
+var sAq52 = s(&iAq52, &mAq52, nil, kT, &eAq52)
+var sYZ2X = f("arn", &i5dau, nil, nil, ks, &eYZ2X)
+var sEVUF = f("name", &iLDAO, nil, nil, ks, &eEVUF)
+var sJC4J = f("defaultJobTimeoutMinutes", &itgQy, nil, nil, ki, &eJC4J)
+var sX26F = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &eX26F)
+var sFZ45 = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &eFZ45)
+var sl7RR = f("executionRoleArn", &iflyR, nil, nil, ks, &el7RR)
+var ssHpl = s(&isHpl, &msHpl, nil, kT, &esHpl)
+var sW8V9 = f("project", &iz2Wa, &mz2Wa, nil, kT, &eW8V9)
+var sLA0v = s(&iLA0v, &mLA0v, nil, kT, &eLA0v)
+var spOXR = f("projectArn", &ia5fn, nil, nil, ks, &epOXR)
+var sunNC = f("name", &iSKtp, nil, nil, ks, &eunNC)
+var sP3vr = f("description", &itFqn, nil, nil, ks, &eP3vr)
+var sFAU6 = f("vpcConfig", &iBZ6P, &mBZ6P, nil, kT, &eFAU6)
+var s2r8s = s(&i2r8s, &m2r8s, nil, kT, &e2r8s)
+var sJpEH = f("testGridProject", &iezAl, &mezAl, nil, kT, &eJpEH)
+var sdwsC = s(&idwsC, &mdwsC, nil, kT, &edwsC)
+var sDF7T = f("arn", &i5dau, nil, nil, ks, &eDF7T)
+var sQKak = f("name", &iLDAO, nil, nil, ks, &eQKak)
+var s39VB = f("contentType", &iuBZk, nil, nil, ks, &e39VB)
+var sG1OX = f("editContent", &iQ92R, nil, nil, kz, &eG1OX)
+var sWkf6 = s(&iWkf6, &mWkf6, nil, kT, &eWkf6)
+var sHxi4 = f("upload", &iydA8, &mydA8, nil, kT, &eHxi4)
+var s5Rny = s(&i5Rny, &m5Rny, nil, kT, &e5Rny)
+var sKns0 = f("arn", &i5dau, nil, nil, ks, &eKns0)
+var s8Ekq = f("vpceConfigurationName", &iiK8e, nil, nil, ks, &e8Ekq)
+var srdsk = f("vpceServiceName", &iAg5o, nil, nil, ks, &erdsk)
+var stZEj = f("serviceDnsName", &i9Wvo, nil, nil, ks, &etZEj)
+var sjDxr = f("vpceConfigurationDescription", &i4bIL, nil, nil, ks, &ejDxr)
+var sqxda = s(&iqxda, &mqxda, nil, kT, &eqxda)
+var sQd6w = f("vpceConfiguration", &i98Xd, &m98Xd, nil, kT, &eQd6w)
+
+var CreateDevicePool = &shtuL
+
+var CreateInstanceProfile = &stPTD
+
+var CreateNetworkProfile = &sT0yf
+
+var CreateProject = &sc0Tj
+
+var CreateRemoteAccessSession = &sqpRG
+
+var CreateTestGridProject = &saAzF
+
+var CreateTestGridUrl = &srVil
+
+var CreateUpload = &sq36p
+
+var CreateVPCEConfiguration = &sWkhI
+
+var DeleteDevicePool = &sAHzZ
+
+var DeleteInstanceProfile = &srkHi
+
+var DeleteNetworkProfile = &scHKJ
+
+var DeleteProject = &sMyUI
+
+var DeleteRemoteAccessSession = &s9KDi
+
+var DeleteRun = &sfmzj
+
+var DeleteTestGridProject = &sThPZ
+
+var DeleteUpload = &sZip7
+
+var DeleteVPCEConfiguration = &sDWcJ
+
+var GetAccountSettings = &s8p2r
+
+var GetDevice = &seegu
+
+var GetDeviceInstance = &sMisu
+
+var GetDevicePool = &spFqs
+
+var GetDevicePoolCompatibility = &siptw
+
+var GetInstanceProfile = &sl7wZ
+
+var GetJob = &sp1Pl
+
+var GetNetworkProfile = &s3Vfs
+
+var GetOfferingStatus = &sEggm
+
+var GetProject = &srRaO
+
+var GetRemoteAccessSession = &skZxf
+
+var GetRun = &sCP62
+
+var GetSuite = &suF4A
+
+var GetTest = &sN2uV
+
+var GetTestGridProject = &s0eJh
+
+var GetTestGridSession = &sau8J
+
+var GetUpload = &s5HI2
+
+var GetVPCEConfiguration = &sXYEH
+
+var InstallToRemoteAccessSession = &sTz8h
+
+var ListArtifacts = &syEWf
+
+var ListDeviceInstances = &sWevX
+
+var ListDevicePools = &sp12Q
+
+var ListDevices = &snkyP
+
+var ListInstanceProfiles = &sHYqx
+
+var ListJobs = &sveWg
+
+var ListNetworkProfiles = &suHp6
+
+var ListOfferingPromotions = &slLXA
+
+var ListOfferings = &sngcT
+
+var ListOfferingTransactions = &se8iu
+
+var ListProjects = &s0zve
+
+var ListRemoteAccessSessions = &s9qtc
+
+var ListRuns = &sZwHY
+
+var ListSamples = &sHXFp
+
+var ListSuites = &sSMB2
+
+var ListTagsForResource = &sM9Sf
+
+var ListTestGridProjects = &sRNO4
+
+var ListTestGridSessionActions = &sGyaB
+
+var ListTestGridSessionArtifacts = &sTrlx
+
+var ListTestGridSessions = &stnBg
+
+var ListTests = &sBbsw
+
+var ListUniqueProblems = &sVSw3
+
+var ListUploads = &sqZ3e
+
+var ListVPCEConfigurations = &s8IAT
+
+var PurchaseOffering = &sVlPv
+
+var RenewOffering = &saDEO
+
+var ScheduleRun = &sZqhQ
+
+var StopJob = &sHz41
+
+var StopRemoteAccessSession = &slh6j
+
+var StopRun = &s36gM
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDeviceInstance = &sFLLI
+
+var UpdateDevicePool = &s1lpL
+
+var UpdateInstanceProfile = &sBgHw
+
+var UpdateNetworkProfile = &sjwpz
+
+var UpdateProject = &sXfB7
+
+var UpdateTestGridProject = &sgD62
+
+var UpdateUpload = &sHJg2
+
+var UpdateVPCEConfiguration = &sBPDE
+
+var _DeviceFarm_20150623 = &sfXcZ
+
+var _AccountsCleanup = &s5hCN
+
+var AccountSettings = &s56yS
+var AccountSettings_awsAccountNumber = &sH5yO
+var AccountSettings_unmeteredDevices = &seAZp
+var AccountSettings_unmeteredRemoteAccessDevices = &s9hcP
+var AccountSettings_maxJobTimeoutMinutes = &sIA0p
+var AccountSettings_trialMinutes = &sGVoi
+var AccountSettings_maxSlots = &shgp5
+var AccountSettings_defaultJobTimeoutMinutes = &sOFfM
+var AccountSettings_skipAppResign = &sj9gk
+
+var _AmazonResourceName = &s5dau
+
+var _AmazonResourceNames = &sWMHe
+var _AmazonResourceNames_member = &skTbq
+
+var _AmazonRoleResourceName = &sflyR
+
+var _AndroidPaths = &sra29
+var _AndroidPaths_member = &s8y6Z
+
+var _AppPackagesCleanup = &sVpxi
+
+var ArgumentException = &svZYH
+var ArgumentException_message = &sZFsh
+
+var Artifact = &s9BY0
+var Artifact_arn = &sK7oE
+var Artifact_name = &sYEwN
+var Artifact_type = &sB0yT
+var Artifact_extension = &sY3Iy
+var Artifact_url = &sYcim
+
+var ArtifactCategory = &s01Uz
+var ArtifactCategory_SCREENSHOT = &sxQNp
+var ArtifactCategory_FILE = &siPdD
+var ArtifactCategory_LOG = &sGLln
+
+var _Artifacts = &sdeAe
+var _Artifacts_member = &sMYZa
+
+var ArtifactType = &smpCh
+var ArtifactType_UNKNOWN = &sfvFX
+var ArtifactType_SCREENSHOT = &sJL7v
+var ArtifactType_DEVICE_LOG = &smwro
+var ArtifactType_MESSAGE_LOG = &siNf3
+var ArtifactType_VIDEO_LOG = &s8YOx
+var ArtifactType_RESULT_LOG = &s4ekd
+var ArtifactType_SERVICE_LOG = &ssYPq
+var ArtifactType_WEBKIT_LOG = &sUd7v
+var ArtifactType_INSTRUMENTATION_OUTPUT = &s8De5
+var ArtifactType_EXERCISER_MONKEY_OUTPUT = &sls1y
+var ArtifactType_CALABASH_JSON_OUTPUT = &sgXMJ
+var ArtifactType_CALABASH_PRETTY_OUTPUT = &si7eY
+var ArtifactType_CALABASH_STANDARD_OUTPUT = &staaE
+var ArtifactType_CALABASH_JAVA_XML_OUTPUT = &sDLjB
+var ArtifactType_AUTOMATION_OUTPUT = &snJUL
+var ArtifactType_APPIUM_SERVER_OUTPUT = &s0yDM
+var ArtifactType_APPIUM_JAVA_OUTPUT = &swlkr
+var ArtifactType_APPIUM_JAVA_XML_OUTPUT = &sfoiu
+var ArtifactType_APPIUM_PYTHON_OUTPUT = &sYaln
+var ArtifactType_APPIUM_PYTHON_XML_OUTPUT = &sG2a7
+var ArtifactType_EXPLORER_EVENT_LOG = &smfuX
+var ArtifactType_EXPLORER_SUMMARY_LOG = &s8aN8
+var ArtifactType_APPLICATION_CRASH_REPORT = &sSRWw
+var ArtifactType_XCTEST_LOG = &szZI9
+var ArtifactType_VIDEO = &sZkB5
+var ArtifactType_CUSTOMER_ARTIFACT = &snsdB
+var ArtifactType_CUSTOMER_ARTIFACT_LOG = &swRtX
+var ArtifactType_TESTSPEC_OUTPUT = &sGlEY
+var ArtifactType_DEVICE_CONNECT_COMMAND_LOG = &sFD1F
+
+var _AuxiliaryAppArnList = &s7S52
+var _AuxiliaryAppArnList_member = &sRadn
+
+var _AWSAccountNumber = &senRc
+
+var BillingMethod = &sB50p
+var BillingMethod_METERED = &svTXE
+var BillingMethod_UNMETERED = &sKBZ8
+
+var _Boolean = &sQ92R
+
+var CannotDeleteException = &sbqkO
+var CannotDeleteException_message = &sg23O
+
+var _ContentType = &suBZk
+
+var Counters = &sfxqB
+var Counters_total = &scJLs
+var Counters_passed = &sLsm2
+var Counters_failed = &sawUi
+var Counters_warned = &sUC26
+var Counters_errored = &sDnGj
+var Counters_stopped = &st2ua
+var Counters_skipped = &slMqA
+
+var CPU = &smD1R
+var CPU_frequency = &sAyh4
+var CPU_architecture = &snkSo
+var CPU_clock = &s3huH
+
+var CreateRemoteAccessSessionConfiguration = &so1BU
+var CreateRemoteAccessSessionConfiguration_auxiliaryApps = &sAcIl
+var CreateRemoteAccessSessionConfiguration_billingMethod = &sc5An
+var CreateRemoteAccessSessionConfiguration_vpceConfigurationArns = &sYrFt
+var CreateRemoteAccessSessionConfiguration_deviceProxy = &seIm3
+var CreateRemoteAccessSessionConfiguration_parameters = &szKc3
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_USD = &sSgwr
+
+var CustomerArtifactPaths = &sbVWm
+var CustomerArtifactPaths_iosPaths = &swQxo
+var CustomerArtifactPaths_androidPaths = &sjuXI
+var CustomerArtifactPaths_deviceHostPaths = &s0MQO
+
+var _DateTime = &sQBxG
+
+var Device = &sESkr
+var Device_arn = &s5Nvb
+var Device_name = &s7z5B
+var Device_manufacturer = &scgOY
+var Device_model = &sXHMq
+var Device_modelId = &sbBk7
+var Device_formFactor = &sRy26
+var Device_platform = &sudAq
+var Device_type = &s7Byh
+var Device_os = &sU6IO
+var Device_cpu = &sVfOc
+var Device_resolution = &szLnC
+var Device_heapSize = &sC3nv
+var Device_memory = &saFqJ
+var Device_image = &sKTO7
+var Device_carrier = &sjWAh
+var Device_radio = &syRMN
+var Device_remoteAccessEnabled = &soojl
+var Device_remoteDebugEnabled = &s9yGw
+var Device_fleetType = &skWV2
+var Device_fleetName = &szn9z
+var Device_instances = &splRE
+var Device_availability = &ssjZL
+
+var DeviceAttribute = &sYJhg
+var DeviceAttribute_ARN = &sOpzq
+var DeviceAttribute_PLATFORM = &ssQB3
+var DeviceAttribute_FORM_FACTOR = &sLXL5
+var DeviceAttribute_DEVICE_TYPE = &snFnt
+var DeviceAttribute_MANUFACTURER = &sDAtS
+var DeviceAttribute_REMOTE_ACCESS_ENABLED = &sYLPM
+var DeviceAttribute_REMOTE_DEBUG_ENABLED = &s5PNk
+var DeviceAttribute_APPIUM_VERSION = &sYUug
+var DeviceAttribute_INSTANCE_ARN = &s9Xe7
+var DeviceAttribute_INSTANCE_LABELS = &suSBb
+var DeviceAttribute_FLEET_TYPE = &svbPO
+var DeviceAttribute_OS_VERSION = &stUOu
+var DeviceAttribute_MODEL = &s8YZC
+var DeviceAttribute_AVAILABILITY = &svf4b
+
+var DeviceAvailability = &sgTv4
+var DeviceAvailability_TEMPORARY_NOT_AVAILABLE = &sQG15
+var DeviceAvailability_BUSY = &sZUEP
+var DeviceAvailability_AVAILABLE = &sp9NZ
+var DeviceAvailability_HIGHLY_AVAILABLE = &sOn7g
+
+var _DeviceFarmArn = &sa5fn
+
+var DeviceFilter = &sT5jA
+var DeviceFilter_attribute = &sx1X3
+var DeviceFilter_operator = &sVHif
+var DeviceFilter_values = &sNuuM
+
+var DeviceFilterAttribute = &stzNS
+var DeviceFilterAttribute_ARN = &sKhMG
+var DeviceFilterAttribute_PLATFORM = &s1WNj
+var DeviceFilterAttribute_OS_VERSION = &sq1aC
+var DeviceFilterAttribute_MODEL = &s9T2M
+var DeviceFilterAttribute_AVAILABILITY = &stXbB
+var DeviceFilterAttribute_FORM_FACTOR = &sd0Uj
+var DeviceFilterAttribute_DEVICE_TYPE = &s2Vo8
+var DeviceFilterAttribute_MANUFACTURER = &sV4Dc
+var DeviceFilterAttribute_REMOTE_ACCESS_ENABLED = &sbYmN
+var DeviceFilterAttribute_REMOTE_DEBUG_ENABLED = &sAREY
+var DeviceFilterAttribute_INSTANCE_ARN = &s4IGw
+var DeviceFilterAttribute_INSTANCE_LABELS = &sbqF2
+var DeviceFilterAttribute_FLEET_TYPE = &sPnOm
+
+var _DeviceFilters = &sFkWj
+var _DeviceFilters_member = &spYeY
+
+var _DeviceFilterValues = &sol25
+var _DeviceFilterValues_member = &squnC
+
+var DeviceFormFactor = &s6c3c
+var DeviceFormFactor_PHONE = &swFBu
+var DeviceFormFactor_TABLET = &s7mgm
+
+var _DeviceHostPaths = &saueG
+var _DeviceHostPaths_member = &sVPEf
+
+var DeviceInstance = &sdlX8
+var DeviceInstance_arn = &sdVdy
+var DeviceInstance_deviceArn = &s5zDz
+var DeviceInstance_labels = &sPT0W
+var DeviceInstance_status = &srirP
+var DeviceInstance_udid = &sd4ch
+var DeviceInstance_instanceProfile = &sAiIz
+
+var _DeviceInstances = &smblf
+var _DeviceInstances_member = &sR6dc
+
+var DeviceMinutes = &sWUu3
+var DeviceMinutes_total = &s9wO9
+var DeviceMinutes_metered = &sp1Zq
+var DeviceMinutes_unmetered = &sVzV8
+
+var DevicePlatform = &s66X7
+var DevicePlatform_ANDROID = &sIh2J
+var DevicePlatform_IOS = &sWPEB
+
+var DevicePool = &sA1Qa
+var DevicePool_arn = &sLD7g
+var DevicePool_name = &sYHLa
+var DevicePool_description = &si6d2
+var DevicePool_type = &sJIOq
+var DevicePool_rules = &s8vbC
+var DevicePool_maxDevices = &sNmt8
+
+var DevicePoolCompatibilityResult = &sj7hO
+var DevicePoolCompatibilityResult_device = &sVqxS
+var DevicePoolCompatibilityResult_compatible = &sUMS3
+var DevicePoolCompatibilityResult_incompatibilityMessages = &sAVUp
+
+var _DevicePoolCompatibilityResults = &sZhpU
+var _DevicePoolCompatibilityResults_member = &sbRBo
+
+var _DevicePools = &smWIy
+var _DevicePools_member = &sGkWf
+
+var DevicePoolType = &s5f5N
+var DevicePoolType_CURATED = &sc5XN
+var DevicePoolType_PRIVATE = &sLHgF
+
+var DeviceProxy = &sKq5o
+var DeviceProxy_host = &sEwKh
+var DeviceProxy_port = &s5mCQ
+
+var _DeviceProxyHost = &s13pq
+
+var _DeviceProxyPort = &sXNSg
+
+var _Devices = &sJKSq
+var _Devices_member = &snipu
+
+var DeviceSelectionConfiguration = &szxIZ
+var DeviceSelectionConfiguration_filters = &sg0Lx
+var DeviceSelectionConfiguration_maxDevices = &sRne1
+
+var DeviceSelectionResult = &ssVgA
+var DeviceSelectionResult_filters = &sqMDg
+var DeviceSelectionResult_matchedDevicesCount = &s9wI1
+var DeviceSelectionResult_maxDevices = &sFE0U
+
+var DeviceType = &sP7Rd
+var DeviceType_PHYSICAL = &stuQk
+var DeviceType_VIRTUAL = &s3Ay5
+
+var _Double = &sy7ad
+
+var EnvironmentVariable = &s1dXV
+var EnvironmentVariable_name = &svKi9
+var EnvironmentVariable_value = &sxl3B
+
+var _EnvironmentVariableName = &scGhi
+
+var _EnvironmentVariables = &sfwZK
+var _EnvironmentVariables_member = &sPtOJ
+
+var _EnvironmentVariableValue = &sCJrO
+
+var _ExceptionMessage = &s9iqi
+
+var ExecutionConfiguration = &sGEf7
+var ExecutionConfiguration_jobTimeoutMinutes = &sGMul
+var ExecutionConfiguration_accountsCleanup = &sv5D9
+var ExecutionConfiguration_appPackagesCleanup = &s5nzf
+var ExecutionConfiguration_videoCapture = &sPRCr
+var ExecutionConfiguration_skipAppResign = &sTFsS
+
+var ExecutionResult = &sQ9Sb
+var ExecutionResult_PENDING = &s0UpH
+var ExecutionResult_PASSED = &srulQ
+var ExecutionResult_WARNED = &svSPr
+var ExecutionResult_FAILED = &srCEc
+var ExecutionResult_SKIPPED = &s5Xz9
+var ExecutionResult_ERRORED = &sHzxa
+var ExecutionResult_STOPPED = &s1hxh
+
+var ExecutionResultCode = &s8ZaM
+var ExecutionResultCode_PARSING_FAILED = &szVSv
+var ExecutionResultCode_VPC_ENDPOINT_SETUP_FAILED = &sgJBv
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_PENDING = &sag7c
+var ExecutionStatus_PENDING_CONCURRNECY = &sPxEq
+var ExecutionStatus_PENDING_DEVICE = &sXmgO
+var ExecutionStatus_PROCESSING = &sP4zO
+var ExecutionStatus_SCHEDULING = &sU4ZG
+var ExecutionStatus_PREPARING = &sw1xB
+var ExecutionStatus_RUNNING = &sQWFf
+var ExecutionStatus_COMPLETED = &sMcSI
+var ExecutionStatus_STOPPING = &shOJl
+
+var _Filter = &skJJW
+
+var IdempotencyException = &sF1zb
+var IdempotencyException_message = &sHzkr
+
+var IncompatibilityMessage = &sBZvj
+var IncompatibilityMessage_message = &s2asZ
+var IncompatibilityMessage_type = &sPD2T
+
+var _IncompatibilityMessages = &sXtte
+var _IncompatibilityMessages_member = &sBTyX
+
+var InsightsType = &sGl5y
+var InsightsType_TEST_REPORT = &sQfQJ
+var InsightsType_NONE = &sV6Qc
+
+var _InsightsTypes = &sJID7
+var _InsightsTypes_member = &suQHh
+
+var _InstanceLabels = &s3eF4
+var _InstanceLabels_member = &sr5Rs
+
+var InstanceProfile = &sIkM1
+var InstanceProfile_arn = &saDyc
+var InstanceProfile_packageCleanup = &sdBOI
+var InstanceProfile_excludeAppPackagesFromCleanup = &sfPlq
+var InstanceProfile_rebootAfterUse = &sIPmz
+var InstanceProfile_name = &sELva
+var InstanceProfile_description = &sc9Lf
+
+var _InstanceProfiles = &sLc4S
+var _InstanceProfiles_member = &swqmU
+
+var InstanceStatus = &sgriZ
+var InstanceStatus_IN_USE = &s2XN3
+var InstanceStatus_PREPARING = &sC2Uy
+var InstanceStatus_AVAILABLE = &sxMZn
+var InstanceStatus_NOT_AVAILABLE = &sZJ7H
+
+var _Integer = &saffA
+
+var InteractionMode = &scVlI
+var InteractionMode_INTERACTIVE = &syPxx
+var InteractionMode_NO_VIDEO = &stQre
+var InteractionMode_VIDEO_ONLY = &soPWs
+
+var InternalServiceException = &syoPS
+var InternalServiceException_message = &sBxeM
+
+var InvalidOperationException = &szGB0
+var InvalidOperationException_message = &slVxe
+
+var _IosPaths = &sonDe
+var _IosPaths_member = &sfWvP
+
+var Job = &sLr36
+var Job_arn = &sgm8B
+var Job_name = &sY5P7
+var Job_type = &swZOC
+var Job_created = &sjITg
+var Job_status = &sNrF3
+var Job_result = &srWv5
+var Job_started = &sAA5Y
+var Job_stopped = &sZRzb
+var Job_counters = &sQEUT
+var Job_message = &sRUNZ
+var Job_device = &s4BlX
+var Job_instanceArn = &sRQI8
+var Job_deviceMinutes = &sz1Vr
+var Job_videoEndpoint = &sKoBu
+var Job_videoCapture = &szFHS
+var Job_insights = &sbaZz
+
+var JobInsights = &sCjNG
+var JobInsights_status = &sbLPY
+var JobInsights_testReport = &ssVpl
+
+var JobReport = &sNytW
+var JobReport_message = &sV7k6
+var JobReport_metrics = &sMXSZ
+var JobReport_jobDetailsUrl = &spFUw
+
+var JobReportMetrics = &sT5g1
+var JobReportMetrics_jobsTotal = &sBJxT
+var JobReportMetrics_jobsPassed = &sucgK
+var JobReportMetrics_jobsFailed = &ss1EY
+var JobReportMetrics_jobsSkipped = &s4gEE
+var JobReportMetrics_jobsErrored = &s36t1
+var JobReportMetrics_jobsStopped = &s6vYe
+var JobReportMetrics_jobsPassedPercentage = &sLJYA
+var JobReportMetrics_totalJobExecutionDurationSeconds = &seNR3
+var JobReportMetrics_averageJobExecutionDurationSeconds = &sN4U1
+var JobReportMetrics_medianJobExecutionDurationSeconds = &sIE0G
+
+var _Jobs = &stxSg
+var _Jobs_member = &s6tWs
+
+var _JobTimeoutMinutes = &stgQy
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var Location = &ssUYP
+var Location_latitude = &sfM0f
+var Location_longitude = &sb2Fs
+
+var _Long = &shAv0
+
+var _MaxPageSize = &sUz0e
+
+var _MaxSlotMap = &stSjn
+var _MaxSlotMap_key = &smCba
+var _MaxSlotMap_value = &sZ2eI
+
+var _Message = &sJJJN
+
+var _Metadata = &sAobr
+
+var MonetaryAmount = &sBnJj
+var MonetaryAmount_amount = &srTLf
+var MonetaryAmount_currencyCode = &s4AIt
+
+var _Name = &sLDAO
+
+var NetworkProfile = &sK44H
+var NetworkProfile_arn = &spnxC
+var NetworkProfile_name = &sV1xa
+var NetworkProfile_description = &sUunG
+var NetworkProfile_type = &shosS
+var NetworkProfile_uplinkBandwidthBits = &shQa3
+var NetworkProfile_downlinkBandwidthBits = &sKoN5
+var NetworkProfile_uplinkDelayMs = &sgULU
+var NetworkProfile_downlinkDelayMs = &s5kb8
+var NetworkProfile_uplinkJitterMs = &svbnX
+var NetworkProfile_downlinkJitterMs = &sjjtU
+var NetworkProfile_uplinkLossPercent = &sFsBS
+var NetworkProfile_downlinkLossPercent = &sudPk
+
+var _NetworkProfiles = &s1Ip6
+var _NetworkProfiles_member = &swqYY
+
+var NetworkProfileType = &spw7I
+var NetworkProfileType_CURATED = &sBcHd
+var NetworkProfileType_PRIVATE = &sGJIt
+
+var _NonEmptyString = &s5PaG
+
+var NotEligibleException = &sTxMm
+var NotEligibleException_message = &sn73Y
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var Offering = &s43Pa
+var Offering_id = &svAXl
+var Offering_description = &sLUyZ
+var Offering_type = &sxsEl
+var Offering_platform = &sQduq
+var Offering_recurringCharges = &sDajM
+
+var _OfferingIdentifier = &stPfY
+
+var OfferingPromotion = &sOm9Y
+var OfferingPromotion_id = &sYbF2
+var OfferingPromotion_description = &snULw
+
+var _OfferingPromotionIdentifier = &sFyG9
+
+var _OfferingPromotions = &sVAl9
+var _OfferingPromotions_member = &sy7Em
+
+var _Offerings = &sPmHk
+var _Offerings_member = &s55mK
+
+var OfferingStatus = &s0DUD
+var OfferingStatus_type = &ssi4C
+var OfferingStatus_offering = &shKAi
+var OfferingStatus_quantity = &srEhg
+var OfferingStatus_effectiveOn = &sIW8O
+
+var _OfferingStatusMap = &sB895
+var _OfferingStatusMap_key = &sbUos
+var _OfferingStatusMap_value = &s2ks3
+
+var OfferingTransaction = &sxLjs
+var OfferingTransaction_offeringStatus = &sc1fB
+var OfferingTransaction_transactionId = &s20qY
+var OfferingTransaction_offeringPromotionId = &sWjiq
+var OfferingTransaction_createdOn = &s7DVb
+var OfferingTransaction_cost = &sGqVQ
+
+var _OfferingTransactions = &sItnm
+var _OfferingTransactions_member = &swLwd
+
+var OfferingTransactionType = &sjVCN
+var OfferingTransactionType_PURCHASE = &sk3Uu
+var OfferingTransactionType_RENEW = &suKGy
+var OfferingTransactionType_SYSTEM = &sKgKj
+
+var OfferingType = &sofmJ
+var OfferingType_RECURRING = &svMC8
+
+var _PackageIds = &svBpq
+var _PackageIds_member = &swtOM
+
+var _PaginationToken = &sMfLZ
+
+var _PercentInteger = &skc2u
+
+var Problem = &s2fPu
+var Problem_run = &s846f
+var Problem_job = &slrgL
+var Problem_suite = &s8ZAa
+var Problem_test = &sextV
+var Problem_device = &syJsT
+var Problem_result = &sYSQH
+var Problem_message = &s8huK
+
+var ProblemDetail = &sA0Zq
+var ProblemDetail_arn = &s8GZt
+var ProblemDetail_name = &snglW
+
+var _Problems = &sPPzo
+var _Problems_member = &snCQJ
+
+var Project = &sz2Wa
+var Project_arn = &sgXCd
+var Project_name = &sgWP9
+var Project_defaultJobTimeoutMinutes = &sESaq
+var Project_created = &sRkUR
+var Project_vpcConfig = &scDaW
+var Project_environmentVariables = &sjRrc
+var Project_executionRoleArn = &sFVBa
+
+var _Projects = &sMdE8
+var _Projects_member = &suytc
+
+var _PurchasedDevicesMap = &srpDM
+var _PurchasedDevicesMap_key = &sLdCj
+var _PurchasedDevicesMap_value = &sSK0d
+
+var Radios = &s9LpE
+var Radios_wifi = &st8Aa
+var Radios_bluetooth = &sVfJQ
+var Radios_nfc = &shNfL
+var Radios_gps = &slpTN
+
+var RecurringCharge = &sM3Ep
+var RecurringCharge_cost = &sjK3P
+var RecurringCharge_frequency = &sUUTF
+
+var RecurringChargeFrequency = &syr6G
+var RecurringChargeFrequency_MONTHLY = &sfNKD
+
+var _RecurringCharges = &sJOSa
+var _RecurringCharges_member = &sqeAX
+
+var RemoteAccessEndpoints = &sgDA7
+var RemoteAccessEndpoints_remoteDriverEndpoint = &shJvk
+var RemoteAccessEndpoints_interactiveEndpoint = &stOLL
+
+var _RemoteAccessParameterKey = &snRGB
+
+var _RemoteAccessParameters = &s9FPB
+var _RemoteAccessParameters_key = &sdR9p
+var _RemoteAccessParameters_value = &sIWq6
+
+var _RemoteAccessParameterValue = &s3dDP
+
+var RemoteAccessSession = &sixo4
+var RemoteAccessSession_arn = &s9vga
+var RemoteAccessSession_name = &soiYt
+var RemoteAccessSession_created = &smiam
+var RemoteAccessSession_status = &s6MkC
+var RemoteAccessSession_result = &sAZhq
+var RemoteAccessSession_message = &sOe1A
+var RemoteAccessSession_started = &saAe3
+var RemoteAccessSession_stopped = &srfNd
+var RemoteAccessSession_device = &sPusd
+var RemoteAccessSession_instanceArn = &sVYZi
+var RemoteAccessSession_billingMethod = &sxDB7
+var RemoteAccessSession_deviceMinutes = &sRnSH
+var RemoteAccessSession_endpoint = &sTYNv
+var RemoteAccessSession_deviceUdid = &sgu5l
+var RemoteAccessSession_interactionMode = &sTp7u
+var RemoteAccessSession_skipAppResign = &s5LLS
+var RemoteAccessSession_vpcConfig = &s0rxt
+var RemoteAccessSession_deviceProxy = &sGCna
+var RemoteAccessSession_appUpload = &sA9Ub
+var RemoteAccessSession_endpoints = &sCHhk
+
+var _RemoteAccessSessions = &sYz3v
+var _RemoteAccessSessions_member = &sPRaJ
+
+var _ReportMessage = &surOo
+
+var ReportStatus = &suGTc
+var ReportStatus_PENDING = &sFPMJ
+var ReportStatus_RUNNING = &s5RKa
+var ReportStatus_COMPLETED = &s2ZgM
+var ReportStatus_SKIPPED = &sLy3W
+var ReportStatus_ERRORED = &sgbiv
+
+var Resolution = &sbp7G
+var Resolution_width = &sGPa4
+var Resolution_height = &scDTE
+
+var _ResourceDescription = &stFqn
+
+var _ResourceId = &seUog
+
+var _ResourceName = &sSKtp
+
+var Rule = &sBU3s
+var Rule_attribute = &s3Qz1
+var Rule_operator = &srfVz
+var Rule_value = &sNs6R
+
+var RuleOperator = &sX9rt
+var RuleOperator_EQUALS = &sBWG1
+var RuleOperator_LESS_THAN = &sFLZv
+var RuleOperator_LESS_THAN_OR_EQUALS = &sDMq0
+var RuleOperator_GREATER_THAN = &sE3Bv
+var RuleOperator_GREATER_THAN_OR_EQUALS = &sfOCq
+var RuleOperator_IN = &swwH1
+var RuleOperator_NOT_IN = &sXxpb
+var RuleOperator_CONTAINS = &sTNhy
+
+var _Rules = &sgK67
+var _Rules_member = &sUbY7
+
+var Run = &s2buk
+var Run_arn = &seNYJ
+var Run_name = &sMFsO
+var Run_type = &sZRsF
+var Run_platform = &sGDCD
+var Run_created = &s4X7T
+var Run_status = &s8JHY
+var Run_result = &sPvQg
+var Run_started = &szCni
+var Run_stopped = &s1qkD
+var Run_counters = &sq42M
+var Run_message = &swfIf
+var Run_totalJobs = &sThV3
+var Run_completedJobs = &spzHl
+var Run_billingMethod = &sEEvc
+var Run_deviceMinutes = &sJ3An
+var Run_networkProfile = &s7WI0
+var Run_deviceProxy = &seG1v
+var Run_parsingResultUrl = &s0F3e
+var Run_resultCode = &sKUxF
+var Run_seed = &srFUJ
+var Run_appUpload = &sQC4y
+var Run_eventCount = &seUII
+var Run_jobTimeoutMinutes = &skmws
+var Run_devicePoolArn = &sdekh
+var Run_locale = &suLS8
+var Run_radios = &sUqwG
+var Run_location = &sxqLA
+var Run_customerArtifactPaths = &sfWvA
+var Run_webUrl = &sVlK3
+var Run_skipAppResign = &silRa
+var Run_testSpecArn = &s8q0q
+var Run_testPackageArn = &sXSCc
+var Run_deviceSelectionResult = &sO3l3
+var Run_vpcConfig = &sghXj
+var Run_executionRoleArn = &s54Iw
+var Run_environmentVariables = &savDy
+var Run_insightsTypes = &sfgM0
+var Run_insights = &sd0J2
+
+var RunInsights = &sTUQs
+var RunInsights_status = &s9zAn
+var RunInsights_jobReport = &sK4JC
+
+var _Runs = &sEeWI
+var _Runs_member = &s22iK
+
+var Sample = &sHgzM
+var Sample_arn = &sZgJc
+var Sample_type = &sRuLc
+var Sample_url = &sO44e
+
+var _Samples = &skhCT
+var _Samples_member = &s6SHR
+
+var SampleType = &spnwU
+var SampleType_CPU = &slX0j
+var SampleType_MEMORY = &s9MbI
+var SampleType_THREADS = &scIGL
+var SampleType_RX_RATE = &sfATd
+var SampleType_TX_RATE = &s7NTP
+var SampleType_RX = &s9Cc6
+var SampleType_TX = &sdHmJ
+var SampleType_NATIVE_FRAMES = &shLO5
+var SampleType_NATIVE_FPS = &sRvJo
+var SampleType_NATIVE_MIN_DRAWTIME = &sxflQ
+var SampleType_NATIVE_AVG_DRAWTIME = &sxXye
+var SampleType_NATIVE_MAX_DRAWTIME = &sNDRw
+var SampleType_OPENGL_FRAMES = &sSEjo
+var SampleType_OPENGL_FPS = &sGnhH
+var SampleType_OPENGL_MIN_DRAWTIME = &sN0IO
+var SampleType_OPENGL_AVG_DRAWTIME = &sswQo
+var SampleType_OPENGL_MAX_DRAWTIME = &sk1Vd
+
+var ScheduleRunConfiguration = &sHCHC
+var ScheduleRunConfiguration_extraDataPackageArn = &ssH9s
+var ScheduleRunConfiguration_networkProfileArn = &sXrrw
+var ScheduleRunConfiguration_locale = &sMcwF
+var ScheduleRunConfiguration_location = &sKJaG
+var ScheduleRunConfiguration_vpceConfigurationArns = &svZaP
+var ScheduleRunConfiguration_deviceProxy = &sKzum
+var ScheduleRunConfiguration_customerArtifactPaths = &sPmwV
+var ScheduleRunConfiguration_radios = &sfZ6P
+var ScheduleRunConfiguration_auxiliaryApps = &sdWHj
+var ScheduleRunConfiguration_billingMethod = &smIqT
+var ScheduleRunConfiguration_environmentVariables = &sVYpz
+var ScheduleRunConfiguration_executionRoleArn = &sO3gp
+var ScheduleRunConfiguration_insightsTypes = &sEIXd
+
+var ScheduleRunTest = &siyVe
+var ScheduleRunTest_type = &sbl4Q
+var ScheduleRunTest_testPackageArn = &sVDA7
+var ScheduleRunTest_testSpecArn = &sHSwt
+var ScheduleRunTest_filter = &stYFv
+var ScheduleRunTest_parameters = &sgWJe
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SensitiveString = &soSOf
+
+var _SensitiveURL = &szLXV
+
+var ServiceAccountException = &sNTE7
+var ServiceAccountException_message = &sZ6Nw
+
+var _ServiceDnsName = &s9Wvo
+
+var _SkipAppResign = &seZi3
+
+var _String = &sLdlk
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Suite = &sVw7u
+var Suite_arn = &sG6Qi
+var Suite_name = &sDRKN
+var Suite_type = &sK3IB
+var Suite_created = &sjdqz
+var Suite_status = &szOcg
+var Suite_result = &s7U8v
+var Suite_started = &sktmr
+var Suite_stopped = &swpXD
+var Suite_counters = &sHJS0
+var Suite_message = &s88vB
+var Suite_deviceMinutes = &sUzEK
+
+var _Suites = &sK2J6
+var _Suites_member = &skEPS
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagOperationException = &s5rgw
+var TagOperationException_message = &swDL0
+var TagOperationException_resourceName = &sGdHu
+
+var TagPolicyException = &sbUWC
+var TagPolicyException_message = &shrqJ
+var TagPolicyException_resourceName = &sQBsd
+
+var _TagValue = &sH8rv
+
+var Test = &sOz7v
+var Test_arn = &s3bbF
+var Test_name = &sTjnP
+var Test_type = &sLmCW
+var Test_created = &sb2nY
+var Test_status = &sgP4u
+var Test_result = &sTuQd
+var Test_started = &smUJ3
+var Test_stopped = &sKRsV
+var Test_counters = &spVON
+var Test_message = &s57qp
+var Test_deviceMinutes = &srz3S
+
+var TestGridProject = &sezAl
+var TestGridProject_arn = &sKkhI
+var TestGridProject_name = &sliHi
+var TestGridProject_description = &sweoG
+var TestGridProject_vpcConfig = &s9nQI
+var TestGridProject_created = &s0tJU
+
+var _TestGridProjects = &smQJf
+var _TestGridProjects_member = &s6blJ
+
+var TestGridSession = &szIsu
+var TestGridSession_arn = &sdbPH
+var TestGridSession_status = &sk9Tv
+var TestGridSession_created = &sbzre
+var TestGridSession_ended = &s5cnT
+var TestGridSession_billingMinutes = &sYZew
+var TestGridSession_seleniumProperties = &she5a
+
+var TestGridSessionAction = &sobde
+var TestGridSessionAction_action = &s4Mdj
+var TestGridSessionAction_started = &sWNGL
+var TestGridSessionAction_duration = &smUfR
+var TestGridSessionAction_statusCode = &s4f6j
+var TestGridSessionAction_requestMethod = &s74DQ
+
+var _TestGridSessionActions = &s69jM
+var _TestGridSessionActions_member = &sK6g7
+
+var TestGridSessionArtifact = &sYPwz
+var TestGridSessionArtifact_filename = &s3UQs
+var TestGridSessionArtifact_type = &sZ7T6
+var TestGridSessionArtifact_url = &sDLgk
+
+var TestGridSessionArtifactCategory = &sdaXI
+var TestGridSessionArtifactCategory_VIDEO = &sZyzd
+var TestGridSessionArtifactCategory_LOG = &sPjr9
+
+var _TestGridSessionArtifacts = &slMtp
+var _TestGridSessionArtifacts_member = &sZ72t
+
+var TestGridSessionArtifactType = &sk6T8
+var TestGridSessionArtifactType_UNKNOWN = &sXdUi
+var TestGridSessionArtifactType_VIDEO = &sBgqh
+var TestGridSessionArtifactType_SELENIUM_LOG = &shkVZ
+
+var _TestGridSessions = &s15TC
+var _TestGridSessions_member = &sai5N
+
+var TestGridSessionStatus = &sHJQ0
+var TestGridSessionStatus_ACTIVE = &stgzU
+var TestGridSessionStatus_CLOSED = &s2hiz
+var TestGridSessionStatus_ERRORED = &s2aWe
+
+var _TestGridUrlExpiresInSecondsInput = &sdF0q
+
+var TestGridVpcConfig = &sBZ6P
+var TestGridVpcConfig_securityGroupIds = &sE6TI
+var TestGridVpcConfig_subnetIds = &s9kUn
+var TestGridVpcConfig_vpcId = &soqdO
+
+var _TestParameters = &sPvD2
+var _TestParameters_key = &sK5UT
+var _TestParameters_value = &saOMk
+
+var TestReport = &s1IF2
+var TestReport_message = &swrhE
+var TestReport_metrics = &sfmoL
+var TestReport_testDetailsUrl = &sEAyJ
+
+var TestReportMetrics = &smiXp
+var TestReportMetrics_testsTotal = &s5xtm
+var TestReportMetrics_testsPassed = &srDoA
+var TestReportMetrics_testsFailed = &s4af8
+var TestReportMetrics_testsSkipped = &sJ8UW
+var TestReportMetrics_testsErrored = &sEkQe
+var TestReportMetrics_testsOther = &sG86M
+var TestReportMetrics_testsPassedPercentage = &sxbjS
+var TestReportMetrics_totalTestExecutionDurationSeconds = &s6BLZ
+var TestReportMetrics_medianTestExecutionDurationSeconds = &syN6O
+
+var _Tests = &sGieO
+var _Tests_member = &sUuII
+
+var TestType = &sySTc
+var TestType_BUILTIN_FUZZ = &sGFDf
+var TestType_APPIUM_JAVA_JUNIT = &saIP4
+var TestType_APPIUM_JAVA_TESTNG = &sGAUZ
+var TestType_APPIUM_PYTHON = &saMBG
+var TestType_APPIUM_NODE = &spkSI
+var TestType_APPIUM_RUBY = &sGC0U
+var TestType_APPIUM_WEB_JAVA_JUNIT = &sus1l
+var TestType_APPIUM_WEB_JAVA_TESTNG = &s3YSF
+var TestType_APPIUM_WEB_PYTHON = &sftQg
+var TestType_APPIUM_WEB_NODE = &sqsDT
+var TestType_APPIUM_WEB_RUBY = &s2JUp
+var TestType_INSTRUMENTATION = &sfC4p
+var TestType_XCTEST = &s0Ynq
+var TestType_XCTEST_UI = &sTDh0
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+var TooManyTagsException_resourceName = &sBL81
+
+var _TransactionIdentifier = &srVRA
+
+var TrialMinutes = &sXh3j
+var TrialMinutes_total = &sX8gf
+var TrialMinutes_remaining = &s4OU2
+
+var UniqueProblem = &sFvBW
+var UniqueProblem_message = &sOXgC
+var UniqueProblem_problems = &ss9MC
+
+var _UniqueProblems = &sVPns
+var _UniqueProblems_member = &swmCq
+
+var _UniqueProblemsByExecutionResultMap = &sfhMb
+var _UniqueProblemsByExecutionResultMap_key = &s5HBe
+var _UniqueProblemsByExecutionResultMap_value = &s7EBG
+
+var Upload = &sydA8
+var Upload_arn = &sldDC
+var Upload_name = &sdUpa
+var Upload_created = &svHZV
+var Upload_type = &sFmGj
+var Upload_status = &szDYW
+var Upload_url = &sg6VM
+var Upload_metadata = &s8Clz
+var Upload_contentType = &s4g13
+var Upload_message = &s3RuR
+var Upload_category = &sxn7B
+
+var UploadCategory = &soSca
+var UploadCategory_CURATED = &sQNW5
+var UploadCategory_PRIVATE = &szBRO
+
+var _Uploads = &sBFRd
+var _Uploads_member = &sdUkY
+
+var UploadStatus = &syrEd
+var UploadStatus_INITIALIZED = &suWGj
+var UploadStatus_PROCESSING = &skr5X
+var UploadStatus_SUCCEEDED = &sDeja
+var UploadStatus_FAILED = &sahrl
+
+var UploadType = &sSo6Q
+var UploadType_ANDROID_APP = &sc2iW
+var UploadType_IOS_APP = &sT3js
+var UploadType_WEB_APP = &saq73
+var UploadType_EXTERNAL_DATA = &sohUh
+var UploadType_APPIUM_JAVA_JUNIT_TEST_PACKAGE = &s9Ijp
+var UploadType_APPIUM_JAVA_TESTNG_TEST_PACKAGE = &snOsJ
+var UploadType_APPIUM_PYTHON_TEST_PACKAGE = &stJWN
+var UploadType_APPIUM_NODE_TEST_PACKAGE = &sGRwy
+var UploadType_APPIUM_RUBY_TEST_PACKAGE = &sEtPX
+var UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_PACKAGE = &sFyFT
+var UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_PACKAGE = &sawGK
+var UploadType_APPIUM_WEB_PYTHON_TEST_PACKAGE = &stMNY
+var UploadType_APPIUM_WEB_NODE_TEST_PACKAGE = &s7zM7
+var UploadType_APPIUM_WEB_RUBY_TEST_PACKAGE = &sEGal
+var UploadType_CALABASH_TEST_PACKAGE = &sk3Mx
+var UploadType_INSTRUMENTATION_TEST_PACKAGE = &sSrJU
+var UploadType_UIAUTOMATION_TEST_PACKAGE = &sdjLI
+var UploadType_UIAUTOMATOR_TEST_PACKAGE = &shN2U
+var UploadType_XCTEST_TEST_PACKAGE = &sU3PO
+var UploadType_XCTEST_UI_TEST_PACKAGE = &sPwGg
+var UploadType_APPIUM_JAVA_JUNIT_TEST_SPEC = &sUq44
+var UploadType_APPIUM_JAVA_TESTNG_TEST_SPEC = &svJsO
+var UploadType_APPIUM_PYTHON_TEST_SPEC = &sQ6DT
+var UploadType_APPIUM_NODE_TEST_SPEC = &s3mQL
+var UploadType_APPIUM_RUBY_TEST_SPEC = &sW0iy
+var UploadType_APPIUM_WEB_JAVA_JUNIT_TEST_SPEC = &sQ5L6
+var UploadType_APPIUM_WEB_JAVA_TESTNG_TEST_SPEC = &sMTyN
+var UploadType_APPIUM_WEB_PYTHON_TEST_SPEC = &s5JjF
+var UploadType_APPIUM_WEB_NODE_TEST_SPEC = &saP7I
+var UploadType_APPIUM_WEB_RUBY_TEST_SPEC = &sHDgE
+var UploadType_INSTRUMENTATION_TEST_SPEC = &sHQ2K
+var UploadType_XCTEST_UI_TEST_SPEC = &sCI4v
+
+var _URL = &smidu
+
+var _VideoCapture = &sHQzb
+
+var VpcConfig = &sCMDq
+var VpcConfig_securityGroupIds = &sUoYM
+var VpcConfig_subnetIds = &sGFmg
+var VpcConfig_vpcId = &sq07Q
+
+var VPCEConfiguration = &s98Xd
+var VPCEConfiguration_arn = &swe6V
+var VPCEConfiguration_vpceConfigurationName = &sE5jn
+var VPCEConfiguration_vpceServiceName = &sT41V
+var VPCEConfiguration_serviceDnsName = &s036u
+var VPCEConfiguration_vpceConfigurationDescription = &srNKL
+
+var _VPCEConfigurationDescription = &s4bIL
+
+var _VPCEConfigurationName = &siK8e
+
+var _VPCEConfigurations = &slbBU
+var _VPCEConfigurations_member = &s563n
+
+var _VPCEServiceName = &sAg5o
+
+var _VpcSecurityGroupIds = &swrhX
+var _VpcSecurityGroupIds_member = &sEC7I
+
+var _VpcSubnetIds = &sQn9x
+var _VpcSubnetIds_member = &sVR8U
+
+var CreateDevicePoolRequest = &sjKVV
+var CreateDevicePoolRequest_projectArn = &sL9lV
+var CreateDevicePoolRequest_name = &ssetN
+var CreateDevicePoolRequest_description = &svdGN
+var CreateDevicePoolRequest_rules = &s4aj7
+var CreateDevicePoolRequest_maxDevices = &sBjZR
+
+var CreateDevicePoolResult = &sNn1i
+var CreateDevicePoolResult_devicePool = &smyuw
+
+var CreateInstanceProfileRequest = &sCPHm
+var CreateInstanceProfileRequest_name = &sL0aY
+var CreateInstanceProfileRequest_description = &ssaGA
+var CreateInstanceProfileRequest_packageCleanup = &sdWAB
+var CreateInstanceProfileRequest_excludeAppPackagesFromCleanup = &sLaqL
+var CreateInstanceProfileRequest_rebootAfterUse = &sNXTM
+
+var CreateInstanceProfileResult = &sKud0
+var CreateInstanceProfileResult_instanceProfile = &scYOO
+
+var CreateNetworkProfileRequest = &sIzaj
+var CreateNetworkProfileRequest_projectArn = &sqRqi
+var CreateNetworkProfileRequest_name = &s0KqA
+var CreateNetworkProfileRequest_description = &sFADK
+var CreateNetworkProfileRequest_type = &sNZaQ
+var CreateNetworkProfileRequest_uplinkBandwidthBits = &sKo2q
+var CreateNetworkProfileRequest_downlinkBandwidthBits = &snAdk
+var CreateNetworkProfileRequest_uplinkDelayMs = &sl7sp
+var CreateNetworkProfileRequest_downlinkDelayMs = &sJte2
+var CreateNetworkProfileRequest_uplinkJitterMs = &sZTkV
+var CreateNetworkProfileRequest_downlinkJitterMs = &sKNHb
+var CreateNetworkProfileRequest_uplinkLossPercent = &sVw28
+var CreateNetworkProfileRequest_downlinkLossPercent = &srCIb
+
+var CreateNetworkProfileResult = &sC37S
+var CreateNetworkProfileResult_networkProfile = &s4mHt
+
+var CreateProjectRequest = &s6PXp
+var CreateProjectRequest_name = &skSSi
+var CreateProjectRequest_defaultJobTimeoutMinutes = &ss2xl
+var CreateProjectRequest_vpcConfig = &s9cH6
+var CreateProjectRequest_environmentVariables = &sNTjd
+var CreateProjectRequest_executionRoleArn = &sB2Zl
+
+var CreateProjectResult = &sY1OP
+var CreateProjectResult_project = &stynk
+
+var CreateRemoteAccessSessionRequest = &s46zJ
+var CreateRemoteAccessSessionRequest_projectArn = &saIAn
+var CreateRemoteAccessSessionRequest_deviceArn = &s2W0J
+var CreateRemoteAccessSessionRequest_appArn = &smZUD
+var CreateRemoteAccessSessionRequest_instanceArn = &sUyts
+var CreateRemoteAccessSessionRequest_name = &sTICq
+var CreateRemoteAccessSessionRequest_configuration = &scSeT
+var CreateRemoteAccessSessionRequest_interactionMode = &sB2iM
+var CreateRemoteAccessSessionRequest_skipAppResign = &sQnEd
+
+var CreateRemoteAccessSessionResult = &snJxf
+var CreateRemoteAccessSessionResult_remoteAccessSession = &sUPFx
+
+var CreateTestGridProjectRequest = &szIa7
+var CreateTestGridProjectRequest_name = &s7R1Y
+var CreateTestGridProjectRequest_description = &sQXZF
+var CreateTestGridProjectRequest_vpcConfig = &sMbCk
+
+var CreateTestGridProjectResult = &suFRW
+var CreateTestGridProjectResult_testGridProject = &szmyD
+
+var CreateTestGridUrlRequest = &sw1qS
+var CreateTestGridUrlRequest_projectArn = &s74Po
+var CreateTestGridUrlRequest_expiresInSeconds = &sUNAX
+
+var CreateTestGridUrlResult = &sSt1S
+var CreateTestGridUrlResult_url = &sFkuQ
+var CreateTestGridUrlResult_expires = &syys8
+
+var CreateUploadRequest = &shYpF
+var CreateUploadRequest_projectArn = &sibgu
+var CreateUploadRequest_name = &snbsm
+var CreateUploadRequest_type = &sZ8hX
+var CreateUploadRequest_contentType = &snHeB
+
+var CreateUploadResult = &s6Uin
+var CreateUploadResult_upload = &sxGBx
+
+var CreateVPCEConfigurationRequest = &s3vSp
+var CreateVPCEConfigurationRequest_vpceConfigurationName = &sb6EP
+var CreateVPCEConfigurationRequest_vpceServiceName = &s3d0F
+var CreateVPCEConfigurationRequest_serviceDnsName = &sHAoy
+var CreateVPCEConfigurationRequest_vpceConfigurationDescription = &sCVQG
+
+var CreateVPCEConfigurationResult = &sUG0i
+var CreateVPCEConfigurationResult_vpceConfiguration = &s6wEM
+
+var DeleteDevicePoolRequest = &sRuXU
+var DeleteDevicePoolRequest_arn = &sTemP
+
+var DeleteDevicePoolResult = &sfkl2
+
+var DeleteInstanceProfileRequest = &sAnQL
+var DeleteInstanceProfileRequest_arn = &s6Bxb
+
+var DeleteInstanceProfileResult = &s0EOe
+
+var DeleteNetworkProfileRequest = &spzpp
+var DeleteNetworkProfileRequest_arn = &ssui4
+
+var DeleteNetworkProfileResult = &shu6c
+
+var DeleteProjectRequest = &sNwmg
+var DeleteProjectRequest_arn = &sbnSU
+
+var DeleteProjectResult = &sXDUh
+
+var DeleteRemoteAccessSessionRequest = &ssIjF
+var DeleteRemoteAccessSessionRequest_arn = &sk8L1
+
+var DeleteRemoteAccessSessionResult = &si4l5
+
+var DeleteRunRequest = &sJhgh
+var DeleteRunRequest_arn = &sCGnW
+
+var DeleteRunResult = &sJ0my
+
+var DeleteTestGridProjectRequest = &scbfG
+var DeleteTestGridProjectRequest_projectArn = &sxBHX
+
+var DeleteTestGridProjectResult = &szfny
+
+var DeleteUploadRequest = &sGCq3
+var DeleteUploadRequest_arn = &swjY9
+
+var DeleteUploadResult = &swkPo
+
+var DeleteVPCEConfigurationRequest = &skZMo
+var DeleteVPCEConfigurationRequest_arn = &sPfC8
+
+var DeleteVPCEConfigurationResult = &svoMv
+
+var GetAccountSettingsRequest = &sYi5d
+
+var GetAccountSettingsResult = &slWmO
+var GetAccountSettingsResult_accountSettings = &sxnnY
+
+var GetDeviceRequest = &sCkcv
+var GetDeviceRequest_arn = &sOGaJ
+
+var GetDeviceInstanceRequest = &sEcDW
+var GetDeviceInstanceRequest_arn = &sIods
+
+var GetDeviceInstanceResult = &sABj9
+var GetDeviceInstanceResult_deviceInstance = &sF06s
+
+var GetDeviceResult = &siqBe
+var GetDeviceResult_device = &s2nR7
+
+var GetDevicePoolCompatibilityRequest = &sIQCM
+var GetDevicePoolCompatibilityRequest_devicePoolArn = &s9aIz
+var GetDevicePoolCompatibilityRequest_appArn = &sabO1
+var GetDevicePoolCompatibilityRequest_testType = &sqq7L
+var GetDevicePoolCompatibilityRequest_test = &shxRd
+var GetDevicePoolCompatibilityRequest_configuration = &sNmnD
+var GetDevicePoolCompatibilityRequest_projectArn = &snGnK
+
+var GetDevicePoolCompatibilityResult = &sPdCa
+var GetDevicePoolCompatibilityResult_compatibleDevices = &s53qX
+var GetDevicePoolCompatibilityResult_incompatibleDevices = &s1AD9
+
+var GetDevicePoolRequest = &sf5QG
+var GetDevicePoolRequest_arn = &s2sDM
+
+var GetDevicePoolResult = &sgFpd
+var GetDevicePoolResult_devicePool = &sZUNy
+
+var GetInstanceProfileRequest = &sZxum
+var GetInstanceProfileRequest_arn = &stElO
+
+var GetInstanceProfileResult = &sL9LL
+var GetInstanceProfileResult_instanceProfile = &sSdYH
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_arn = &s9bIz
+
+var GetJobResult = &sAYH0
+var GetJobResult_job = &sNHdc
+
+var GetNetworkProfileRequest = &sMk1P
+var GetNetworkProfileRequest_arn = &sVZkf
+
+var GetNetworkProfileResult = &sjxnC
+var GetNetworkProfileResult_networkProfile = &s9aOu
+
+var GetOfferingStatusRequest = &s2hbx
+var GetOfferingStatusRequest_nextToken = &sGJXK
+
+var GetOfferingStatusResult = &sz3MM
+var GetOfferingStatusResult_current = &sxBik
+var GetOfferingStatusResult_nextPeriod = &skEtP
+var GetOfferingStatusResult_nextToken = &scVUS
+
+var GetProjectRequest = &sJyyO
+var GetProjectRequest_arn = &s84vP
+
+var GetProjectResult = &s5BZV
+var GetProjectResult_project = &sundA
+
+var GetRemoteAccessSessionRequest = &sox6X
+var GetRemoteAccessSessionRequest_arn = &sKke1
+
+var GetRemoteAccessSessionResult = &sXPiT
+var GetRemoteAccessSessionResult_remoteAccessSession = &shYqY
+
+var GetRunRequest = &sSyS7
+var GetRunRequest_arn = &stVLd
+
+var GetRunResult = &s2pTS
+var GetRunResult_run = &sJRdF
+
+var GetSuiteRequest = &sXZIu
+var GetSuiteRequest_arn = &swEV3
+
+var GetSuiteResult = &sADnI
+var GetSuiteResult_suite = &sMqkY
+
+var GetTestGridProjectRequest = &sOYg7
+var GetTestGridProjectRequest_projectArn = &sh4mM
+
+var GetTestGridProjectResult = &sp84o
+var GetTestGridProjectResult_testGridProject = &ssK9K
+
+var GetTestGridSessionRequest = &s6z3s
+var GetTestGridSessionRequest_projectArn = &sqJIH
+var GetTestGridSessionRequest_sessionId = &sYTcg
+var GetTestGridSessionRequest_sessionArn = &s5pbY
+
+var GetTestGridSessionResult = &sh40U
+var GetTestGridSessionResult_testGridSession = &sZhjp
+
+var GetTestRequest = &sjaxn
+var GetTestRequest_arn = &sfO6v
+
+var GetTestResult = &sUeNy
+var GetTestResult_test = &shyRC
+
+var GetUploadRequest = &sSXQX
+var GetUploadRequest_arn = &suHzY
+
+var GetUploadResult = &saIvW
+var GetUploadResult_upload = &sQ3VS
+
+var GetVPCEConfigurationRequest = &s06En
+var GetVPCEConfigurationRequest_arn = &sD6z3
+
+var GetVPCEConfigurationResult = &sRKHA
+var GetVPCEConfigurationResult_vpceConfiguration = &sZQ4y
+
+var InstallToRemoteAccessSessionRequest = &stugN
+var InstallToRemoteAccessSessionRequest_remoteAccessSessionArn = &s9JTX
+var InstallToRemoteAccessSessionRequest_appArn = &sPlvk
+
+var InstallToRemoteAccessSessionResult = &sPe15
+var InstallToRemoteAccessSessionResult_appUpload = &skFO6
+
+var ListArtifactsRequest = &sZD4o
+var ListArtifactsRequest_arn = &s9lxD
+var ListArtifactsRequest_type = &sGZJX
+var ListArtifactsRequest_nextToken = &svJXk
+
+var ListArtifactsResult = &sybqO
+var ListArtifactsResult_artifacts = &sg0sX
+var ListArtifactsResult_nextToken = &sdTbX
+
+var ListDeviceInstancesRequest = &s4eb3
+var ListDeviceInstancesRequest_maxResults = &soiWB
+var ListDeviceInstancesRequest_nextToken = &sSF4N
+
+var ListDeviceInstancesResult = &ssfZH
+var ListDeviceInstancesResult_deviceInstances = &sqUZw
+var ListDeviceInstancesResult_nextToken = &sxMdJ
+
+var ListDevicePoolsRequest = &sdQm3
+var ListDevicePoolsRequest_arn = &sJMlE
+var ListDevicePoolsRequest_type = &sOXGk
+var ListDevicePoolsRequest_nextToken = &s3Jho
+
+var ListDevicePoolsResult = &syApx
+var ListDevicePoolsResult_devicePools = &szY4C
+var ListDevicePoolsResult_nextToken = &sCdha
+
+var ListDevicesRequest = &sOU9C
+var ListDevicesRequest_arn = &s3gWm
+var ListDevicesRequest_nextToken = &skNaW
+var ListDevicesRequest_filters = &sQrNS
+
+var ListDevicesResult = &sA4cE
+var ListDevicesResult_devices = &se7rT
+var ListDevicesResult_nextToken = &srRew
+
+var ListInstanceProfilesRequest = &sowmw
+var ListInstanceProfilesRequest_maxResults = &sZqFF
+var ListInstanceProfilesRequest_nextToken = &svAKO
+
+var ListInstanceProfilesResult = &slJTe
+var ListInstanceProfilesResult_instanceProfiles = &sYlo1
+var ListInstanceProfilesResult_nextToken = &sNpUU
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_arn = &svKCV
+var ListJobsRequest_nextToken = &sQlPM
+
+var ListJobsResult = &sNsVP
+var ListJobsResult_jobs = &scdkV
+var ListJobsResult_nextToken = &sUJFk
+
+var ListNetworkProfilesRequest = &slU18
+var ListNetworkProfilesRequest_arn = &sjiVv
+var ListNetworkProfilesRequest_type = &sgNAx
+var ListNetworkProfilesRequest_nextToken = &sM9Zh
+
+var ListNetworkProfilesResult = &se7mU
+var ListNetworkProfilesResult_networkProfiles = &sKKgk
+var ListNetworkProfilesResult_nextToken = &sJutr
+
+var ListOfferingPromotionsRequest = &spN5p
+var ListOfferingPromotionsRequest_nextToken = &s4ERm
+
+var ListOfferingPromotionsResult = &sl2Mc
+var ListOfferingPromotionsResult_offeringPromotions = &sVLvG
+var ListOfferingPromotionsResult_nextToken = &sTWsZ
+
+var ListOfferingsRequest = &snqdx
+var ListOfferingsRequest_nextToken = &sAOFz
+
+var ListOfferingsResult = &sam3A
+var ListOfferingsResult_offerings = &sRlLR
+var ListOfferingsResult_nextToken = &seupN
+
+var ListOfferingTransactionsRequest = &sNwnq
+var ListOfferingTransactionsRequest_nextToken = &sPtJQ
+
+var ListOfferingTransactionsResult = &sdrR8
+var ListOfferingTransactionsResult_offeringTransactions = &sDvmn
+var ListOfferingTransactionsResult_nextToken = &sGken
+
+var ListProjectsRequest = &sPSmK
+var ListProjectsRequest_arn = &siClf
+var ListProjectsRequest_nextToken = &sutu1
+
+var ListProjectsResult = &srBQe
+var ListProjectsResult_projects = &sOYvd
+var ListProjectsResult_nextToken = &sLEMA
+
+var ListRemoteAccessSessionsRequest = &sNUnZ
+var ListRemoteAccessSessionsRequest_arn = &swVun
+var ListRemoteAccessSessionsRequest_nextToken = &semnC
+
+var ListRemoteAccessSessionsResult = &s8yE5
+var ListRemoteAccessSessionsResult_remoteAccessSessions = &sCxDM
+var ListRemoteAccessSessionsResult_nextToken = &s3xj9
+
+var ListRunsRequest = &sPJPs
+var ListRunsRequest_arn = &sfVGL
+var ListRunsRequest_nextToken = &szqmh
+
+var ListRunsResult = &sz4TU
+var ListRunsResult_runs = &suQUo
+var ListRunsResult_nextToken = &sM1B9
+
+var ListSamplesRequest = &s0RTc
+var ListSamplesRequest_arn = &sw2PG
+var ListSamplesRequest_nextToken = &s5ZAt
+
+var ListSamplesResult = &s7vNC
+var ListSamplesResult_samples = &swhDO
+var ListSamplesResult_nextToken = &sUIlh
+
+var ListSuitesRequest = &snDfE
+var ListSuitesRequest_arn = &svtsf
+var ListSuitesRequest_nextToken = &sYrUG
+
+var ListSuitesResult = &shNIY
+var ListSuitesResult_suites = &sk1Uh
+var ListSuitesResult_nextToken = &s2EGs
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTestGridProjectsRequest = &s4mwW
+var ListTestGridProjectsRequest_maxResult = &sjK1U
+var ListTestGridProjectsRequest_nextToken = &sJnHS
+
+var ListTestGridProjectsResult = &sCN68
+var ListTestGridProjectsResult_testGridProjects = &sw99d
+var ListTestGridProjectsResult_nextToken = &svOMR
+
+var ListTestGridSessionActionsRequest = &s3dU3
+var ListTestGridSessionActionsRequest_sessionArn = &s1NpM
+var ListTestGridSessionActionsRequest_maxResult = &s73Jq
+var ListTestGridSessionActionsRequest_nextToken = &ssEux
+
+var ListTestGridSessionActionsResult = &s8QwE
+var ListTestGridSessionActionsResult_actions = &sXZA9
+var ListTestGridSessionActionsResult_nextToken = &sIVCM
+
+var ListTestGridSessionArtifactsRequest = &sIINa
+var ListTestGridSessionArtifactsRequest_sessionArn = &sGTcc
+var ListTestGridSessionArtifactsRequest_type = &sAlCs
+var ListTestGridSessionArtifactsRequest_maxResult = &sYzNe
+var ListTestGridSessionArtifactsRequest_nextToken = &sHHDc
+
+var ListTestGridSessionArtifactsResult = &s3ZWg
+var ListTestGridSessionArtifactsResult_artifacts = &sd3Rs
+var ListTestGridSessionArtifactsResult_nextToken = &s3bvQ
+
+var ListTestGridSessionsRequest = &ssQVs
+var ListTestGridSessionsRequest_projectArn = &sShY9
+var ListTestGridSessionsRequest_status = &svxbg
+var ListTestGridSessionsRequest_creationTimeAfter = &sUg0a
+var ListTestGridSessionsRequest_creationTimeBefore = &sW0DQ
+var ListTestGridSessionsRequest_endTimeAfter = &slqQm
+var ListTestGridSessionsRequest_endTimeBefore = &sjk5P
+var ListTestGridSessionsRequest_maxResult = &sIrHT
+var ListTestGridSessionsRequest_nextToken = &s3zE3
+
+var ListTestGridSessionsResult = &sxtPf
+var ListTestGridSessionsResult_testGridSessions = &sYSu7
+var ListTestGridSessionsResult_nextToken = &s4W94
+
+var ListTestsRequest = &sD7Mv
+var ListTestsRequest_arn = &sb6XQ
+var ListTestsRequest_nextToken = &s0HbX
+
+var ListTestsResult = &sp5PM
+var ListTestsResult_tests = &sR1u4
+var ListTestsResult_nextToken = &szFtN
+
+var ListUniqueProblemsRequest = &sDMyo
+var ListUniqueProblemsRequest_arn = &s5LJJ
+var ListUniqueProblemsRequest_nextToken = &sMeqz
+
+var ListUniqueProblemsResult = &sccqj
+var ListUniqueProblemsResult_uniqueProblems = &szojB
+var ListUniqueProblemsResult_nextToken = &sOglj
+
+var ListUploadsRequest = &sdYKN
+var ListUploadsRequest_arn = &s2xqn
+var ListUploadsRequest_type = &smTz6
+var ListUploadsRequest_nextToken = &smjql
+
+var ListUploadsResult = &sQxAl
+var ListUploadsResult_uploads = &s5ymP
+var ListUploadsResult_nextToken = &sIEU0
+
+var ListVPCEConfigurationsRequest = &s0Eo7
+var ListVPCEConfigurationsRequest_maxResults = &skGKC
+var ListVPCEConfigurationsRequest_nextToken = &supNC
+
+var ListVPCEConfigurationsResult = &sVkv8
+var ListVPCEConfigurationsResult_vpceConfigurations = &shmbO
+var ListVPCEConfigurationsResult_nextToken = &s7hHz
+
+var PurchaseOfferingRequest = &s9T9Z
+var PurchaseOfferingRequest_offeringId = &s9heE
+var PurchaseOfferingRequest_quantity = &sO87N
+var PurchaseOfferingRequest_offeringPromotionId = &szqR2
+
+var PurchaseOfferingResult = &sdHPh
+var PurchaseOfferingResult_offeringTransaction = &sxNNm
+
+var RenewOfferingRequest = &sYZbf
+var RenewOfferingRequest_offeringId = &shGgf
+var RenewOfferingRequest_quantity = &sbLSN
+
+var RenewOfferingResult = &sXclO
+var RenewOfferingResult_offeringTransaction = &syUrs
+
+var ScheduleRunRequest = &s18xi
+var ScheduleRunRequest_projectArn = &saI7e
+var ScheduleRunRequest_appArn = &sBhxd
+var ScheduleRunRequest_devicePoolArn = &sQ3Ko
+var ScheduleRunRequest_deviceSelectionConfiguration = &scoy3
+var ScheduleRunRequest_name = &sdzQm
+var ScheduleRunRequest_test = &sT0aG
+var ScheduleRunRequest_configuration = &sYVoJ
+var ScheduleRunRequest_executionConfiguration = &szzxb
+
+var ScheduleRunResult = &sXbg9
+var ScheduleRunResult_run = &sIIDk
+
+var StopJobRequest = &sk7yW
+var StopJobRequest_arn = &soZlN
+
+var StopJobResult = &ssI4L
+var StopJobResult_job = &sTzk6
+
+var StopRemoteAccessSessionRequest = &suSRT
+var StopRemoteAccessSessionRequest_arn = &smil2
+
+var StopRemoteAccessSessionResult = &sJ0L6
+var StopRemoteAccessSessionResult_remoteAccessSession = &soVC8
+
+var StopRunRequest = &sQOOg
+var StopRunRequest_arn = &sTWkc
+
+var StopRunResult = &sTomJ
+var StopRunResult_run = &s2n59
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDeviceInstanceRequest = &sIQzQ
+var UpdateDeviceInstanceRequest_arn = &sZyYW
+var UpdateDeviceInstanceRequest_profileArn = &sQ4MR
+var UpdateDeviceInstanceRequest_labels = &sPQih
+
+var UpdateDeviceInstanceResult = &sUXt9
+var UpdateDeviceInstanceResult_deviceInstance = &sdQF8
+
+var UpdateDevicePoolRequest = &s9i0m
+var UpdateDevicePoolRequest_arn = &sr5bp
+var UpdateDevicePoolRequest_name = &sQ41X
+var UpdateDevicePoolRequest_description = &sImmG
+var UpdateDevicePoolRequest_rules = &s3q2L
+var UpdateDevicePoolRequest_maxDevices = &s7XXD
+var UpdateDevicePoolRequest_clearMaxDevices = &s2FH6
+
+var UpdateDevicePoolResult = &sPXkP
+var UpdateDevicePoolResult_devicePool = &ssoEj
+
+var UpdateInstanceProfileRequest = &svs9i
+var UpdateInstanceProfileRequest_arn = &sDe72
+var UpdateInstanceProfileRequest_name = &sjJD5
+var UpdateInstanceProfileRequest_description = &sqwjF
+var UpdateInstanceProfileRequest_packageCleanup = &sxdXm
+var UpdateInstanceProfileRequest_excludeAppPackagesFromCleanup = &sSYBz
+var UpdateInstanceProfileRequest_rebootAfterUse = &sz93A
+
+var UpdateInstanceProfileResult = &s2tDn
+var UpdateInstanceProfileResult_instanceProfile = &s0rH6
+
+var UpdateNetworkProfileRequest = &smRsK
+var UpdateNetworkProfileRequest_arn = &s0j7y
+var UpdateNetworkProfileRequest_name = &s57XQ
+var UpdateNetworkProfileRequest_description = &sNBVS
+var UpdateNetworkProfileRequest_type = &sEmq1
+var UpdateNetworkProfileRequest_uplinkBandwidthBits = &sXbjd
+var UpdateNetworkProfileRequest_downlinkBandwidthBits = &sCcQp
+var UpdateNetworkProfileRequest_uplinkDelayMs = &slhAS
+var UpdateNetworkProfileRequest_downlinkDelayMs = &s3CiO
+var UpdateNetworkProfileRequest_uplinkJitterMs = &sXelx
+var UpdateNetworkProfileRequest_downlinkJitterMs = &sHAza
+var UpdateNetworkProfileRequest_uplinkLossPercent = &sTJUw
+var UpdateNetworkProfileRequest_downlinkLossPercent = &szMiR
+
+var UpdateNetworkProfileResult = &sTBby
+var UpdateNetworkProfileResult_networkProfile = &s22Vd
+
+var UpdateProjectRequest = &sAq52
+var UpdateProjectRequest_arn = &sYZ2X
+var UpdateProjectRequest_name = &sEVUF
+var UpdateProjectRequest_defaultJobTimeoutMinutes = &sJC4J
+var UpdateProjectRequest_vpcConfig = &sX26F
+var UpdateProjectRequest_environmentVariables = &sFZ45
+var UpdateProjectRequest_executionRoleArn = &sl7RR
+
+var UpdateProjectResult = &ssHpl
+var UpdateProjectResult_project = &sW8V9
+
+var UpdateTestGridProjectRequest = &sLA0v
+var UpdateTestGridProjectRequest_projectArn = &spOXR
+var UpdateTestGridProjectRequest_name = &sunNC
+var UpdateTestGridProjectRequest_description = &sP3vr
+var UpdateTestGridProjectRequest_vpcConfig = &sFAU6
+
+var UpdateTestGridProjectResult = &s2r8s
+var UpdateTestGridProjectResult_testGridProject = &sJpEH
+
+var UpdateUploadRequest = &sdwsC
+var UpdateUploadRequest_arn = &sDF7T
+var UpdateUploadRequest_name = &sQKak
+var UpdateUploadRequest_contentType = &s39VB
+var UpdateUploadRequest_editContent = &sG1OX
+
+var UpdateUploadResult = &sWkf6
+var UpdateUploadResult_upload = &sHxi4
+
+var UpdateVPCEConfigurationRequest = &s5Rny
+var UpdateVPCEConfigurationRequest_arn = &sKns0
+var UpdateVPCEConfigurationRequest_vpceConfigurationName = &s8Ekq
+var UpdateVPCEConfigurationRequest_vpceServiceName = &srdsk
+var UpdateVPCEConfigurationRequest_serviceDnsName = &stZEj
+var UpdateVPCEConfigurationRequest_vpceConfigurationDescription = &sjDxr
+
+var UpdateVPCEConfigurationResult = &sqxda
+var UpdateVPCEConfigurationResult_vpceConfiguration = &sQd6w
+
+var DeviceFarm_20150623 = &smithy.ServiceSchema{Schema: &sfXcZ, Version: "2015-06-23"}

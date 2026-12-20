@@ -1,5 +1,6 @@
 CreateNetwork
 	Initialize stack step
+		OperationIdempotencyTokenAutoFill
 		OperationInputValidation
 	Serialize stack step
 		setOperationInput

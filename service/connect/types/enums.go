@@ -31,8 +31,10 @@ const (
 	ActionTypeUpdateCase               ActionType = "UPDATE_CASE"
 	ActionTypeAssignSla                ActionType = "ASSIGN_SLA"
 	ActionTypeEndAssociatedTasks       ActionType = "END_ASSOCIATED_TASKS"
+	ActionTypeEndAssociatedEmails      ActionType = "END_ASSOCIATED_EMAILS"
 	ActionTypeSubmitAutoEvaluation     ActionType = "SUBMIT_AUTO_EVALUATION"
 	ActionTypeExtractInformation       ActionType = "EXTRACT_INFORMATION"
+	ActionTypeSendInAppNotification    ActionType = "SEND_IN_APP_NOTIFICATION"
 )
 
 // Values returns all known values for ActionType. Note that this can be expanded
@@ -49,8 +51,10 @@ func (ActionType) Values() []ActionType {
 		"UPDATE_CASE",
 		"ASSIGN_SLA",
 		"END_ASSOCIATED_TASKS",
+		"END_ASSOCIATED_EMAILS",
 		"SUBMIT_AUTO_EVALUATION",
 		"EXTRACT_INFORMATION",
+		"SEND_IN_APP_NOTIFICATION",
 	}
 }
 
@@ -354,6 +358,46 @@ const (
 func (AuthCodeEntityType) Values() []AuthCodeEntityType {
 	return []AuthCodeEntityType{
 		"CUSTOMER_PROFILE",
+	}
+}
+
+type AutoEvaluationParticipantSelectionMode string
+
+// Enum values for AutoEvaluationParticipantSelectionMode
+const (
+	AutoEvaluationParticipantSelectionModeAll      AutoEvaluationParticipantSelectionMode = "ALL"
+	AutoEvaluationParticipantSelectionModeSpecific AutoEvaluationParticipantSelectionMode = "SPECIFIC"
+)
+
+// Values returns all known values for AutoEvaluationParticipantSelectionMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoEvaluationParticipantSelectionMode) Values() []AutoEvaluationParticipantSelectionMode {
+	return []AutoEvaluationParticipantSelectionMode{
+		"ALL",
+		"SPECIFIC",
+	}
+}
+
+type AutoEvaluationParticipantType string
+
+// Enum values for AutoEvaluationParticipantType
+const (
+	AutoEvaluationParticipantTypeAiAgent AutoEvaluationParticipantType = "AI_AGENT"
+	AutoEvaluationParticipantTypeLexBot  AutoEvaluationParticipantType = "LEX_BOT"
+)
+
+// Values returns all known values for AutoEvaluationParticipantType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoEvaluationParticipantType) Values() []AutoEvaluationParticipantType {
+	return []AutoEvaluationParticipantType{
+		"AI_AGENT",
+		"LEX_BOT",
 	}
 }
 
@@ -854,6 +898,8 @@ const (
 	ContactParticipantRoleSystem    ContactParticipantRole = "SYSTEM"
 	ContactParticipantRoleCustomBot ContactParticipantRole = "CUSTOM_BOT"
 	ContactParticipantRoleCustomer  ContactParticipantRole = "CUSTOMER"
+	ContactParticipantRoleLexBot    ContactParticipantRole = "LEX_BOT"
+	ContactParticipantRoleAiAgent   ContactParticipantRole = "AI_AGENT"
 )
 
 // Values returns all known values for ContactParticipantRole. Note that this can
@@ -866,6 +912,8 @@ func (ContactParticipantRole) Values() []ContactParticipantRole {
 		"SYSTEM",
 		"CUSTOM_BOT",
 		"CUSTOMER",
+		"LEX_BOT",
+		"AI_AGENT",
 	}
 }
 
@@ -920,6 +968,25 @@ func (ContactState) Values() []ContactState {
 		"ERROR",
 		"ENDED",
 		"REJECTED",
+	}
+}
+
+type ContentDisposition string
+
+// Enum values for ContentDisposition
+const (
+	ContentDispositionInline     ContentDisposition = "INLINE"
+	ContentDispositionAttachment ContentDisposition = "ATTACHMENT"
+)
+
+// Values returns all known values for ContentDisposition. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContentDisposition) Values() []ContentDisposition {
+	return []ContentDisposition{
+		"INLINE",
+		"ATTACHMENT",
 	}
 }
 
@@ -1260,6 +1327,65 @@ func (EntityType) Values() []EntityType {
 	}
 }
 
+type EvaluationEnablementStatus string
+
+// Enum values for EvaluationEnablementStatus
+const (
+	EvaluationEnablementStatusEnabled  EvaluationEnablementStatus = "ENABLED"
+	EvaluationEnablementStatusDisabled EvaluationEnablementStatus = "DISABLED"
+)
+
+// Values returns all known values for EvaluationEnablementStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationEnablementStatus) Values() []EvaluationEnablementStatus {
+	return []EvaluationEnablementStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type EvaluationFormAiMetricsField string
+
+// Enum values for EvaluationFormAiMetricsField
+const (
+	EvaluationFormAiMetricsFieldAiSessionIsHandedOff         EvaluationFormAiMetricsField = "AI_SESSION_IS_HANDED_OFF"
+	EvaluationFormAiMetricsFieldAiSessionSelfServiceDuration EvaluationFormAiMetricsField = "AI_SESSION_SELF_SERVICE_DURATION"
+	EvaluationFormAiMetricsFieldAiSessionGoalSuccessRate     EvaluationFormAiMetricsField = "AI_SESSION_GOAL_SUCCESS_RATE"
+	EvaluationFormAiMetricsFieldAiSessionCompletenessScore   EvaluationFormAiMetricsField = "AI_SESSION_COMPLETENESS_SCORE"
+	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore   EvaluationFormAiMetricsField = "AI_SESSION_FAITHFULNESS_SCORE"
+	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency      EvaluationFormAiMetricsField = "AI_AGENT_MAX_PROMPT_LATENCY"
+	EvaluationFormAiMetricsFieldAiAgentInvocationSuccess     EvaluationFormAiMetricsField = "AI_AGENT_INVOCATION_SUCCESS"
+	EvaluationFormAiMetricsFieldAiAgentGoalSuccess           EvaluationFormAiMetricsField = "AI_AGENT_GOAL_SUCCESS"
+	EvaluationFormAiMetricsFieldAiToolMaxLatency             EvaluationFormAiMetricsField = "AI_TOOL_MAX_LATENCY"
+	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy      EvaluationFormAiMetricsField = "AI_TOOL_SELECTION_ACCURACY"
+	EvaluationFormAiMetricsFieldAiToolParameterAccuracy      EvaluationFormAiMetricsField = "AI_TOOL_PARAMETER_ACCURACY"
+	EvaluationFormAiMetricsFieldAiToolUtilizationAccuracy    EvaluationFormAiMetricsField = "AI_TOOL_UTILIZATION_ACCURACY"
+)
+
+// Values returns all known values for EvaluationFormAiMetricsField. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationFormAiMetricsField) Values() []EvaluationFormAiMetricsField {
+	return []EvaluationFormAiMetricsField{
+		"AI_SESSION_IS_HANDED_OFF",
+		"AI_SESSION_SELF_SERVICE_DURATION",
+		"AI_SESSION_GOAL_SUCCESS_RATE",
+		"AI_SESSION_COMPLETENESS_SCORE",
+		"AI_SESSION_FAITHFULNESS_SCORE",
+		"AI_AGENT_MAX_PROMPT_LATENCY",
+		"AI_AGENT_INVOCATION_SUCCESS",
+		"AI_AGENT_GOAL_SUCCESS",
+		"AI_TOOL_MAX_LATENCY",
+		"AI_TOOL_SELECTION_ACCURACY",
+		"AI_TOOL_PARAMETER_ACCURACY",
+		"AI_TOOL_UTILIZATION_ACCURACY",
+	}
+}
+
 type EvaluationFormAIVersionStatus string
 
 // Enum values for EvaluationFormAIVersionStatus
@@ -1281,6 +1407,103 @@ func (EvaluationFormAIVersionStatus) Values() []EvaluationFormAIVersionStatus {
 		"PREVIEW",
 		"ACTIVE",
 		"DEPRECATED",
+	}
+}
+
+type EvaluationFormAutomatedParticipantRole string
+
+// Enum values for EvaluationFormAutomatedParticipantRole
+const (
+	EvaluationFormAutomatedParticipantRoleLexBot  EvaluationFormAutomatedParticipantRole = "LEX_BOT"
+	EvaluationFormAutomatedParticipantRoleAiAgent EvaluationFormAutomatedParticipantRole = "AI_AGENT"
+	EvaluationFormAutomatedParticipantRoleSystem  EvaluationFormAutomatedParticipantRole = "SYSTEM"
+)
+
+// Values returns all known values for EvaluationFormAutomatedParticipantRole.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationFormAutomatedParticipantRole) Values() []EvaluationFormAutomatedParticipantRole {
+	return []EvaluationFormAutomatedParticipantRole{
+		"LEX_BOT",
+		"AI_AGENT",
+		"SYSTEM",
+	}
+}
+
+type EvaluationFormContactField string
+
+// Enum values for EvaluationFormContactField
+const (
+	EvaluationFormContactFieldCategories                         EvaluationFormContactField = "CATEGORIES"
+	EvaluationFormContactFieldAgentArn                           EvaluationFormContactField = "AGENT_ARN"
+	EvaluationFormContactFieldQueueArn                           EvaluationFormContactField = "QUEUE_ARN"
+	EvaluationFormContactFieldRoutingProfileArn                  EvaluationFormContactField = "ROUTING_PROFILE_ARN"
+	EvaluationFormContactFieldChannel                            EvaluationFormContactField = "CHANNEL"
+	EvaluationFormContactFieldInitiationMethod                   EvaluationFormContactField = "INITIATION_METHOD"
+	EvaluationFormContactFieldIsQueued                           EvaluationFormContactField = "IS_QUEUED"
+	EvaluationFormContactFieldOverallCustomerSentimentScore      EvaluationFormContactField = "OVERALL_CUSTOMER_SENTIMENT_SCORE"
+	EvaluationFormContactFieldOverallAgentSentimentScore         EvaluationFormContactField = "OVERALL_AGENT_SENTIMENT_SCORE"
+	EvaluationFormContactFieldCustomerSentimentScoreWithoutAgent EvaluationFormContactField = "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"
+	EvaluationFormContactFieldCustomerSentimentScoreWithAgent    EvaluationFormContactField = "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"
+	EvaluationFormContactFieldNonTalkTime                        EvaluationFormContactField = "NON_TALK_TIME"
+	EvaluationFormContactFieldNonTalkTimePercentage              EvaluationFormContactField = "NON_TALK_TIME_PERCENTAGE"
+	EvaluationFormContactFieldNumberOfInterruptions              EvaluationFormContactField = "NUMBER_OF_INTERRUPTIONS"
+	EvaluationFormContactFieldContactDuration                    EvaluationFormContactField = "CONTACT_DURATION"
+	EvaluationFormContactFieldAgentInteractionDuration           EvaluationFormContactField = "AGENT_INTERACTION_DURATION"
+	EvaluationFormContactFieldCustomerHoldTime                   EvaluationFormContactField = "CUSTOMER_HOLD_TIME"
+	EvaluationFormContactFieldLongestHoldDuration                EvaluationFormContactField = "LONGEST_HOLD_DURATION"
+	EvaluationFormContactFieldNumberOfHolds                      EvaluationFormContactField = "NUMBER_OF_HOLDS"
+	EvaluationFormContactFieldAgentInteractionAndHoldDuration    EvaluationFormContactField = "AGENT_INTERACTION_AND_HOLD_DURATION"
+	EvaluationFormContactFieldRecordingMediaStreamTypes          EvaluationFormContactField = "RECORDING_MEDIA_STREAM_TYPES"
+)
+
+// Values returns all known values for EvaluationFormContactField. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationFormContactField) Values() []EvaluationFormContactField {
+	return []EvaluationFormContactField{
+		"CATEGORIES",
+		"AGENT_ARN",
+		"QUEUE_ARN",
+		"ROUTING_PROFILE_ARN",
+		"CHANNEL",
+		"INITIATION_METHOD",
+		"IS_QUEUED",
+		"OVERALL_CUSTOMER_SENTIMENT_SCORE",
+		"OVERALL_AGENT_SENTIMENT_SCORE",
+		"CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
+		"CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+		"NON_TALK_TIME",
+		"NON_TALK_TIME_PERCENTAGE",
+		"NUMBER_OF_INTERRUPTIONS",
+		"CONTACT_DURATION",
+		"AGENT_INTERACTION_DURATION",
+		"CUSTOMER_HOLD_TIME",
+		"LONGEST_HOLD_DURATION",
+		"NUMBER_OF_HOLDS",
+		"AGENT_INTERACTION_AND_HOLD_DURATION",
+		"RECORDING_MEDIA_STREAM_TYPES",
+	}
+}
+
+type EvaluationFormEvaluationMetadataField string
+
+// Enum values for EvaluationFormEvaluationMetadataField
+const (
+	EvaluationFormEvaluationMetadataFieldEvaluationType EvaluationFormEvaluationMetadataField = "EVALUATION_TYPE"
+)
+
+// Values returns all known values for EvaluationFormEvaluationMetadataField. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationFormEvaluationMetadataField) Values() []EvaluationFormEvaluationMetadataField {
+	return []EvaluationFormEvaluationMetadataField{
+		"EVALUATION_TYPE",
 	}
 }
 
@@ -1328,7 +1551,11 @@ type EvaluationFormItemEnablementSourceType string
 
 // Enum values for EvaluationFormItemEnablementSourceType
 const (
-	EvaluationFormItemEnablementSourceTypeQuestionRefId EvaluationFormItemEnablementSourceType = "QUESTION_REF_ID"
+	EvaluationFormItemEnablementSourceTypeQuestionRefId      EvaluationFormItemEnablementSourceType = "QUESTION_REF_ID"
+	EvaluationFormItemEnablementSourceTypeContact            EvaluationFormItemEnablementSourceType = "CONTACT"
+	EvaluationFormItemEnablementSourceTypeEvaluationMetadata EvaluationFormItemEnablementSourceType = "EVALUATION_METADATA"
+	EvaluationFormItemEnablementSourceTypeFormMetadata       EvaluationFormItemEnablementSourceType = "FORM_METADATA"
+	EvaluationFormItemEnablementSourceTypeAiMetrics          EvaluationFormItemEnablementSourceType = "AI_METRICS"
 )
 
 // Values returns all known values for EvaluationFormItemEnablementSourceType.
@@ -1339,6 +1566,10 @@ const (
 func (EvaluationFormItemEnablementSourceType) Values() []EvaluationFormItemEnablementSourceType {
 	return []EvaluationFormItemEnablementSourceType{
 		"QUESTION_REF_ID",
+		"CONTACT",
+		"EVALUATION_METADATA",
+		"FORM_METADATA",
+		"AI_METRICS",
 	}
 }
 
@@ -1346,7 +1577,11 @@ type EvaluationFormItemEnablementSourceValueType string
 
 // Enum values for EvaluationFormItemEnablementSourceValueType
 const (
-	EvaluationFormItemEnablementSourceValueTypeOptionRefId EvaluationFormItemEnablementSourceValueType = "OPTION_REF_ID"
+	EvaluationFormItemEnablementSourceValueTypeOptionRefId   EvaluationFormItemEnablementSourceValueType = "OPTION_REF_ID"
+	EvaluationFormItemEnablementSourceValueTypeStringValue   EvaluationFormItemEnablementSourceValueType = "STRING_VALUE"
+	EvaluationFormItemEnablementSourceValueTypeNumericValue  EvaluationFormItemEnablementSourceValueType = "NUMERIC_VALUE"
+	EvaluationFormItemEnablementSourceValueTypeBooleanValue  EvaluationFormItemEnablementSourceValueType = "BOOLEAN_VALUE"
+	EvaluationFormItemEnablementSourceValueTypeDatetimeValue EvaluationFormItemEnablementSourceValueType = "DATETIME_VALUE"
 )
 
 // Values returns all known values for
@@ -1357,6 +1592,10 @@ const (
 func (EvaluationFormItemEnablementSourceValueType) Values() []EvaluationFormItemEnablementSourceValueType {
 	return []EvaluationFormItemEnablementSourceValueType{
 		"OPTION_REF_ID",
+		"STRING_VALUE",
+		"NUMERIC_VALUE",
+		"BOOLEAN_VALUE",
+		"DATETIME_VALUE",
 	}
 }
 
@@ -1364,10 +1603,16 @@ type EvaluationFormItemSourceValuesComparator string
 
 // Enum values for EvaluationFormItemSourceValuesComparator
 const (
-	EvaluationFormItemSourceValuesComparatorIn    EvaluationFormItemSourceValuesComparator = "IN"
-	EvaluationFormItemSourceValuesComparatorNotIn EvaluationFormItemSourceValuesComparator = "NOT_IN"
-	EvaluationFormItemSourceValuesComparatorAllIn EvaluationFormItemSourceValuesComparator = "ALL_IN"
-	EvaluationFormItemSourceValuesComparatorExact EvaluationFormItemSourceValuesComparator = "EXACT"
+	EvaluationFormItemSourceValuesComparatorIn                   EvaluationFormItemSourceValuesComparator = "IN"
+	EvaluationFormItemSourceValuesComparatorNotIn                EvaluationFormItemSourceValuesComparator = "NOT_IN"
+	EvaluationFormItemSourceValuesComparatorAllIn                EvaluationFormItemSourceValuesComparator = "ALL_IN"
+	EvaluationFormItemSourceValuesComparatorExact                EvaluationFormItemSourceValuesComparator = "EXACT"
+	EvaluationFormItemSourceValuesComparatorGreaterThan          EvaluationFormItemSourceValuesComparator = "GREATER_THAN"
+	EvaluationFormItemSourceValuesComparatorLessThan             EvaluationFormItemSourceValuesComparator = "LESS_THAN"
+	EvaluationFormItemSourceValuesComparatorGreaterThanOrEqualTo EvaluationFormItemSourceValuesComparator = "GREATER_THAN_OR_EQUAL_TO"
+	EvaluationFormItemSourceValuesComparatorLessThanOrEqualTo    EvaluationFormItemSourceValuesComparator = "LESS_THAN_OR_EQUAL_TO"
+	EvaluationFormItemSourceValuesComparatorEqualTo              EvaluationFormItemSourceValuesComparator = "EQUAL_TO"
+	EvaluationFormItemSourceValuesComparatorNotEqualTo           EvaluationFormItemSourceValuesComparator = "NOT_EQUAL_TO"
 )
 
 // Values returns all known values for EvaluationFormItemSourceValuesComparator.
@@ -1381,6 +1626,12 @@ func (EvaluationFormItemSourceValuesComparator) Values() []EvaluationFormItemSou
 		"NOT_IN",
 		"ALL_IN",
 		"EXACT",
+		"GREATER_THAN",
+		"LESS_THAN",
+		"GREATER_THAN_OR_EQUAL_TO",
+		"LESS_THAN_OR_EQUAL_TO",
+		"EQUAL_TO",
+		"NOT_EQUAL_TO",
 	}
 }
 
@@ -1388,16 +1639,112 @@ type EvaluationFormLanguageCode string
 
 // Enum values for EvaluationFormLanguageCode
 const (
-	EvaluationFormLanguageCodeDeDe EvaluationFormLanguageCode = "de-DE"
-	EvaluationFormLanguageCodeEnUs EvaluationFormLanguageCode = "en-US"
-	EvaluationFormLanguageCodeEsEs EvaluationFormLanguageCode = "es-ES"
-	EvaluationFormLanguageCodeFrFr EvaluationFormLanguageCode = "fr-FR"
-	EvaluationFormLanguageCodeItIt EvaluationFormLanguageCode = "it-IT"
-	EvaluationFormLanguageCodePtBr EvaluationFormLanguageCode = "pt-BR"
-	EvaluationFormLanguageCodeJaJp EvaluationFormLanguageCode = "ja-JP"
-	EvaluationFormLanguageCodeKoKr EvaluationFormLanguageCode = "ko-KR"
-	EvaluationFormLanguageCodeZhCn EvaluationFormLanguageCode = "zh-CN"
-	EvaluationFormLanguageCodeMsMy EvaluationFormLanguageCode = "ms-MY"
+	EvaluationFormLanguageCodeDeDe  EvaluationFormLanguageCode = "de-DE"
+	EvaluationFormLanguageCodeEnUs  EvaluationFormLanguageCode = "en-US"
+	EvaluationFormLanguageCodeEsEs  EvaluationFormLanguageCode = "es-ES"
+	EvaluationFormLanguageCodeFrFr  EvaluationFormLanguageCode = "fr-FR"
+	EvaluationFormLanguageCodeItIt  EvaluationFormLanguageCode = "it-IT"
+	EvaluationFormLanguageCodePtBr  EvaluationFormLanguageCode = "pt-BR"
+	EvaluationFormLanguageCodeJaJp  EvaluationFormLanguageCode = "ja-JP"
+	EvaluationFormLanguageCodeKoKr  EvaluationFormLanguageCode = "ko-KR"
+	EvaluationFormLanguageCodeZhCn  EvaluationFormLanguageCode = "zh-CN"
+	EvaluationFormLanguageCodeMsMy  EvaluationFormLanguageCode = "ms-MY"
+	EvaluationFormLanguageCodeAfZa  EvaluationFormLanguageCode = "af-ZA"
+	EvaluationFormLanguageCodeSqAl  EvaluationFormLanguageCode = "sq-AL"
+	EvaluationFormLanguageCodeAmEt  EvaluationFormLanguageCode = "am-ET"
+	EvaluationFormLanguageCodeArAe  EvaluationFormLanguageCode = "ar-AE"
+	EvaluationFormLanguageCodeArSa  EvaluationFormLanguageCode = "ar-SA"
+	EvaluationFormLanguageCodeHyAm  EvaluationFormLanguageCode = "hy-AM"
+	EvaluationFormLanguageCodeEuEs  EvaluationFormLanguageCode = "eu-ES"
+	EvaluationFormLanguageCodeBeBy  EvaluationFormLanguageCode = "be-BY"
+	EvaluationFormLanguageCodeBsBa  EvaluationFormLanguageCode = "bs-BA"
+	EvaluationFormLanguageCodeBgBg  EvaluationFormLanguageCode = "bg-BG"
+	EvaluationFormLanguageCodeCaEs  EvaluationFormLanguageCode = "ca-ES"
+	EvaluationFormLanguageCodeCkbIr EvaluationFormLanguageCode = "ckb-IR"
+	EvaluationFormLanguageCodeCkbIq EvaluationFormLanguageCode = "ckb-IQ"
+	EvaluationFormLanguageCodeZhTw  EvaluationFormLanguageCode = "zh-TW"
+	EvaluationFormLanguageCodeHrHr  EvaluationFormLanguageCode = "hr-HR"
+	EvaluationFormLanguageCodeCsCz  EvaluationFormLanguageCode = "cs-CZ"
+	EvaluationFormLanguageCodeDaDk  EvaluationFormLanguageCode = "da-DK"
+	EvaluationFormLanguageCodeNlBe  EvaluationFormLanguageCode = "nl-BE"
+	EvaluationFormLanguageCodeNlNl  EvaluationFormLanguageCode = "nl-NL"
+	EvaluationFormLanguageCodeEnAu  EvaluationFormLanguageCode = "en-AU"
+	EvaluationFormLanguageCodeEnIn  EvaluationFormLanguageCode = "en-IN"
+	EvaluationFormLanguageCodeEnIe  EvaluationFormLanguageCode = "en-IE"
+	EvaluationFormLanguageCodeEnNz  EvaluationFormLanguageCode = "en-NZ"
+	EvaluationFormLanguageCodeEnAb  EvaluationFormLanguageCode = "en-AB"
+	EvaluationFormLanguageCodeEnSg  EvaluationFormLanguageCode = "en-SG"
+	EvaluationFormLanguageCodeEnZa  EvaluationFormLanguageCode = "en-ZA"
+	EvaluationFormLanguageCodeEnGb  EvaluationFormLanguageCode = "en-GB"
+	EvaluationFormLanguageCodeEnWl  EvaluationFormLanguageCode = "en-WL"
+	EvaluationFormLanguageCodeFaIr  EvaluationFormLanguageCode = "fa-IR"
+	EvaluationFormLanguageCodeFaAf  EvaluationFormLanguageCode = "fa-AF"
+	EvaluationFormLanguageCodeFiFi  EvaluationFormLanguageCode = "fi-FI"
+	EvaluationFormLanguageCodeFrBe  EvaluationFormLanguageCode = "fr-BE"
+	EvaluationFormLanguageCodeFrCa  EvaluationFormLanguageCode = "fr-CA"
+	EvaluationFormLanguageCodeGaIe  EvaluationFormLanguageCode = "ga-IE"
+	EvaluationFormLanguageCodeGlEs  EvaluationFormLanguageCode = "gl-ES"
+	EvaluationFormLanguageCodeKaGe  EvaluationFormLanguageCode = "ka-GE"
+	EvaluationFormLanguageCodeDeAt  EvaluationFormLanguageCode = "de-AT"
+	EvaluationFormLanguageCodeDeCh  EvaluationFormLanguageCode = "de-CH"
+	EvaluationFormLanguageCodeElGr  EvaluationFormLanguageCode = "el-GR"
+	EvaluationFormLanguageCodeGuIn  EvaluationFormLanguageCode = "gu-IN"
+	EvaluationFormLanguageCodeHtHt  EvaluationFormLanguageCode = "ht-HT"
+	EvaluationFormLanguageCodeHeIl  EvaluationFormLanguageCode = "he-IL"
+	EvaluationFormLanguageCodeHiIn  EvaluationFormLanguageCode = "hi-IN"
+	EvaluationFormLanguageCodeHuHu  EvaluationFormLanguageCode = "hu-HU"
+	EvaluationFormLanguageCodeIsIs  EvaluationFormLanguageCode = "is-IS"
+	EvaluationFormLanguageCodeIdId  EvaluationFormLanguageCode = "id-ID"
+	EvaluationFormLanguageCodeJvId  EvaluationFormLanguageCode = "jv-ID"
+	EvaluationFormLanguageCodeKmKh  EvaluationFormLanguageCode = "km-KH"
+	EvaluationFormLanguageCodeKnIn  EvaluationFormLanguageCode = "kn-IN"
+	EvaluationFormLanguageCodeKkKz  EvaluationFormLanguageCode = "kk-KZ"
+	EvaluationFormLanguageCodeLoLa  EvaluationFormLanguageCode = "lo-LA"
+	EvaluationFormLanguageCodeLvLv  EvaluationFormLanguageCode = "lv-LV"
+	EvaluationFormLanguageCodeLtLt  EvaluationFormLanguageCode = "lt-LT"
+	EvaluationFormLanguageCodeMkMk  EvaluationFormLanguageCode = "mk-MK"
+	EvaluationFormLanguageCodeMlIn  EvaluationFormLanguageCode = "ml-IN"
+	EvaluationFormLanguageCodeMrIn  EvaluationFormLanguageCode = "mr-IN"
+	EvaluationFormLanguageCodeNeNp  EvaluationFormLanguageCode = "ne-NP"
+	EvaluationFormLanguageCodeNoNo  EvaluationFormLanguageCode = "no-NO"
+	EvaluationFormLanguageCodeOrIn  EvaluationFormLanguageCode = "or-IN"
+	EvaluationFormLanguageCodePsAf  EvaluationFormLanguageCode = "ps-AF"
+	EvaluationFormLanguageCodePlPl  EvaluationFormLanguageCode = "pl-PL"
+	EvaluationFormLanguageCodePtPt  EvaluationFormLanguageCode = "pt-PT"
+	EvaluationFormLanguageCodePaIn  EvaluationFormLanguageCode = "pa-IN"
+	EvaluationFormLanguageCodeRoRo  EvaluationFormLanguageCode = "ro-RO"
+	EvaluationFormLanguageCodeRuRu  EvaluationFormLanguageCode = "ru-RU"
+	EvaluationFormLanguageCodeSrRs  EvaluationFormLanguageCode = "sr-RS"
+	EvaluationFormLanguageCodeSiLk  EvaluationFormLanguageCode = "si-LK"
+	EvaluationFormLanguageCodeSkSk  EvaluationFormLanguageCode = "sk-SK"
+	EvaluationFormLanguageCodeSlSi  EvaluationFormLanguageCode = "sl-SI"
+	EvaluationFormLanguageCodeEsMx  EvaluationFormLanguageCode = "es-MX"
+	EvaluationFormLanguageCodeEsUs  EvaluationFormLanguageCode = "es-US"
+	EvaluationFormLanguageCodeSuId  EvaluationFormLanguageCode = "su-ID"
+	EvaluationFormLanguageCodeSwBi  EvaluationFormLanguageCode = "sw-BI"
+	EvaluationFormLanguageCodeSwKe  EvaluationFormLanguageCode = "sw-KE"
+	EvaluationFormLanguageCodeSwRw  EvaluationFormLanguageCode = "sw-RW"
+	EvaluationFormLanguageCodeSwTz  EvaluationFormLanguageCode = "sw-TZ"
+	EvaluationFormLanguageCodeSwUg  EvaluationFormLanguageCode = "sw-UG"
+	EvaluationFormLanguageCodeSvSe  EvaluationFormLanguageCode = "sv-SE"
+	EvaluationFormLanguageCodeTlPh  EvaluationFormLanguageCode = "tl-PH"
+	EvaluationFormLanguageCodeTaIn  EvaluationFormLanguageCode = "ta-IN"
+	EvaluationFormLanguageCodeTeIn  EvaluationFormLanguageCode = "te-IN"
+	EvaluationFormLanguageCodeThTh  EvaluationFormLanguageCode = "th-TH"
+	EvaluationFormLanguageCodeTrTr  EvaluationFormLanguageCode = "tr-TR"
+	EvaluationFormLanguageCodeUkUa  EvaluationFormLanguageCode = "uk-UA"
+	EvaluationFormLanguageCodeUzUz  EvaluationFormLanguageCode = "uz-UZ"
+	EvaluationFormLanguageCodeViVn  EvaluationFormLanguageCode = "vi-VN"
+	EvaluationFormLanguageCodeZuZa  EvaluationFormLanguageCode = "zu-ZA"
+	EvaluationFormLanguageCodeMyMm  EvaluationFormLanguageCode = "my-MM"
+	EvaluationFormLanguageCodeSoSo  EvaluationFormLanguageCode = "so-SO"
+	EvaluationFormLanguageCodeYueHk EvaluationFormLanguageCode = "yue-HK"
+	EvaluationFormLanguageCodeEtEe  EvaluationFormLanguageCode = "et-EE"
+	EvaluationFormLanguageCodeHmn   EvaluationFormLanguageCode = "hmn"
+	EvaluationFormLanguageCodeLgUg  EvaluationFormLanguageCode = "lg-UG"
+	EvaluationFormLanguageCodeCyGb  EvaluationFormLanguageCode = "cy-GB"
+	EvaluationFormLanguageCodeXhZa  EvaluationFormLanguageCode = "xh-ZA"
+	EvaluationFormLanguageCodeBnBd  EvaluationFormLanguageCode = "bn-BD"
 )
 
 // Values returns all known values for EvaluationFormLanguageCode. Note that this
@@ -1416,6 +1763,102 @@ func (EvaluationFormLanguageCode) Values() []EvaluationFormLanguageCode {
 		"ko-KR",
 		"zh-CN",
 		"ms-MY",
+		"af-ZA",
+		"sq-AL",
+		"am-ET",
+		"ar-AE",
+		"ar-SA",
+		"hy-AM",
+		"eu-ES",
+		"be-BY",
+		"bs-BA",
+		"bg-BG",
+		"ca-ES",
+		"ckb-IR",
+		"ckb-IQ",
+		"zh-TW",
+		"hr-HR",
+		"cs-CZ",
+		"da-DK",
+		"nl-BE",
+		"nl-NL",
+		"en-AU",
+		"en-IN",
+		"en-IE",
+		"en-NZ",
+		"en-AB",
+		"en-SG",
+		"en-ZA",
+		"en-GB",
+		"en-WL",
+		"fa-IR",
+		"fa-AF",
+		"fi-FI",
+		"fr-BE",
+		"fr-CA",
+		"ga-IE",
+		"gl-ES",
+		"ka-GE",
+		"de-AT",
+		"de-CH",
+		"el-GR",
+		"gu-IN",
+		"ht-HT",
+		"he-IL",
+		"hi-IN",
+		"hu-HU",
+		"is-IS",
+		"id-ID",
+		"jv-ID",
+		"km-KH",
+		"kn-IN",
+		"kk-KZ",
+		"lo-LA",
+		"lv-LV",
+		"lt-LT",
+		"mk-MK",
+		"ml-IN",
+		"mr-IN",
+		"ne-NP",
+		"no-NO",
+		"or-IN",
+		"ps-AF",
+		"pl-PL",
+		"pt-PT",
+		"pa-IN",
+		"ro-RO",
+		"ru-RU",
+		"sr-RS",
+		"si-LK",
+		"sk-SK",
+		"sl-SI",
+		"es-MX",
+		"es-US",
+		"su-ID",
+		"sw-BI",
+		"sw-KE",
+		"sw-RW",
+		"sw-TZ",
+		"sw-UG",
+		"sv-SE",
+		"tl-PH",
+		"ta-IN",
+		"te-IN",
+		"th-TH",
+		"tr-TR",
+		"uk-UA",
+		"uz-UZ",
+		"vi-VN",
+		"zu-ZA",
+		"my-MM",
+		"so-SO",
+		"yue-HK",
+		"et-EE",
+		"hmn",
+		"lg-UG",
+		"cy-GB",
+		"xh-ZA",
+		"bn-BD",
 	}
 }
 
@@ -1462,6 +1905,7 @@ type EvaluationFormQuestionAutomationAnswerSourceType string
 const (
 	EvaluationFormQuestionAutomationAnswerSourceTypeContactLensData EvaluationFormQuestionAutomationAnswerSourceType = "CONTACT_LENS_DATA"
 	EvaluationFormQuestionAutomationAnswerSourceTypeGenAi           EvaluationFormQuestionAutomationAnswerSourceType = "GEN_AI"
+	EvaluationFormQuestionAutomationAnswerSourceTypeCondition       EvaluationFormQuestionAutomationAnswerSourceType = "CONDITION"
 )
 
 // Values returns all known values for
@@ -1473,6 +1917,7 @@ func (EvaluationFormQuestionAutomationAnswerSourceType) Values() []EvaluationFor
 	return []EvaluationFormQuestionAutomationAnswerSourceType{
 		"CONTACT_LENS_DATA",
 		"GEN_AI",
+		"CONDITION",
 	}
 }
 
@@ -1622,12 +2067,35 @@ func (EvaluationFormVersionStatus) Values() []EvaluationFormVersionStatus {
 	}
 }
 
+type EvaluationItemResolutionStatus string
+
+// Enum values for EvaluationItemResolutionStatus
+const (
+	EvaluationItemResolutionStatusPending  EvaluationItemResolutionStatus = "PENDING"
+	EvaluationItemResolutionStatusResolved EvaluationItemResolutionStatus = "RESOLVED"
+	EvaluationItemResolutionStatusFailed   EvaluationItemResolutionStatus = "FAILED"
+)
+
+// Values returns all known values for EvaluationItemResolutionStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationItemResolutionStatus) Values() []EvaluationItemResolutionStatus {
+	return []EvaluationItemResolutionStatus{
+		"PENDING",
+		"RESOLVED",
+		"FAILED",
+	}
+}
+
 type EvaluationQuestionAnswerAnalysisType string
 
 // Enum values for EvaluationQuestionAnswerAnalysisType
 const (
 	EvaluationQuestionAnswerAnalysisTypeContactLensData EvaluationQuestionAnswerAnalysisType = "CONTACT_LENS_DATA"
 	EvaluationQuestionAnswerAnalysisTypeGenAi           EvaluationQuestionAnswerAnalysisType = "GEN_AI"
+	EvaluationQuestionAnswerAnalysisTypeCondition       EvaluationQuestionAnswerAnalysisType = "CONDITION"
 )
 
 // Values returns all known values for EvaluationQuestionAnswerAnalysisType. Note
@@ -1639,6 +2107,7 @@ func (EvaluationQuestionAnswerAnalysisType) Values() []EvaluationQuestionAnswerA
 	return []EvaluationQuestionAnswerAnalysisType{
 		"CONTACT_LENS_DATA",
 		"GEN_AI",
+		"CONDITION",
 	}
 }
 
@@ -1766,6 +2235,7 @@ const (
 	EventSourceNameOnSchedulePublish                EventSourceName = "OnSchedulePublish"
 	EventSourceNameOnScheduleUpdate                 EventSourceName = "OnScheduleUpdate"
 	EventSourceNameOnScheduleTimeOffRequestActivity EventSourceName = "OnScheduleTimeOffRequestActivity"
+	EventSourceNameOnAIAgentLogAvailable            EventSourceName = "OnAIAgentLogAvailable"
 )
 
 // Values returns all known values for EventSourceName. Note that this can be
@@ -1793,6 +2263,7 @@ func (EventSourceName) Values() []EventSourceName {
 		"OnSchedulePublish",
 		"OnScheduleUpdate",
 		"OnScheduleTimeOffRequestActivity",
+		"OnAIAgentLogAvailable",
 	}
 }
 
@@ -1864,6 +2335,7 @@ const (
 	FileStatusTypeRejected   FileStatusType = "REJECTED"
 	FileStatusTypeProcessing FileStatusType = "PROCESSING"
 	FileStatusTypeFailed     FileStatusType = "FAILED"
+	FileStatusTypeDrafting   FileStatusType = "DRAFTING"
 )
 
 // Values returns all known values for FileStatusType. Note that this can be
@@ -1876,6 +2348,7 @@ func (FileStatusType) Values() []FileStatusType {
 		"REJECTED",
 		"PROCESSING",
 		"FAILED",
+		"DRAFTING",
 	}
 }
 
@@ -1890,6 +2363,10 @@ const (
 	FileUseCaseTypeEmailMessagePlainTextRedacted FileUseCaseType = "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED"
 	FileUseCaseTypeAttachment                    FileUseCaseType = "ATTACHMENT"
 	FileUseCaseTypeVoiceRecording                FileUseCaseType = "VOICE_RECORDING"
+	FileUseCaseTypeVoicemailRecording            FileUseCaseType = "VOICEMAIL_RECORDING"
+	FileUseCaseTypeVoicemailRecordingRedacted    FileUseCaseType = "VOICEMAIL_RECORDING_REDACTED"
+	FileUseCaseTypeVoicemailAnalysis             FileUseCaseType = "VOICEMAIL_ANALYSIS"
+	FileUseCaseTypeVoicemailAnalysisRedacted     FileUseCaseType = "VOICEMAIL_ANALYSIS_REDACTED"
 )
 
 // Values returns all known values for FileUseCaseType. Note that this can be
@@ -1905,6 +2382,10 @@ func (FileUseCaseType) Values() []FileUseCaseType {
 		"EMAIL_MESSAGE_PLAIN_TEXT_REDACTED",
 		"ATTACHMENT",
 		"VOICE_RECORDING",
+		"VOICEMAIL_RECORDING",
+		"VOICEMAIL_RECORDING_REDACTED",
+		"VOICEMAIL_ANALYSIS",
+		"VOICEMAIL_ANALYSIS_REDACTED",
 	}
 }
 
@@ -2164,6 +2645,7 @@ const (
 	InstanceAttributeTypeEnhancedChatMonitoring    InstanceAttributeType = "ENHANCED_CHAT_MONITORING"
 	InstanceAttributeTypeMultiPartyChatConference  InstanceAttributeType = "MULTI_PARTY_CHAT_CONFERENCE"
 	InstanceAttributeTypeMessageStreaming          InstanceAttributeType = "MESSAGE_STREAMING"
+	InstanceAttributeTypeLiveScreenMonitoring      InstanceAttributeType = "LIVE_SCREEN_MONITORING"
 )
 
 // Values returns all known values for InstanceAttributeType. Note that this can
@@ -2186,6 +2668,7 @@ func (InstanceAttributeType) Values() []InstanceAttributeType {
 		"ENHANCED_CHAT_MONITORING",
 		"MULTI_PARTY_CHAT_CONFERENCE",
 		"MESSAGE_STREAMING",
+		"LIVE_SCREEN_MONITORING",
 	}
 }
 
@@ -2910,6 +3393,18 @@ const (
 	NumericQuestionPropertyAutomationLabelLongestHoldDuration                NumericQuestionPropertyAutomationLabel = "LONGEST_HOLD_DURATION"
 	NumericQuestionPropertyAutomationLabelNumberOfHolds                      NumericQuestionPropertyAutomationLabel = "NUMBER_OF_HOLDS"
 	NumericQuestionPropertyAutomationLabelAgentInteractionAndHoldDuration    NumericQuestionPropertyAutomationLabel = "AGENT_INTERACTION_AND_HOLD_DURATION"
+	NumericQuestionPropertyAutomationLabelAiSessionSelfServiceDuration       NumericQuestionPropertyAutomationLabel = "AI_SESSION_SELF_SERVICE_DURATION"
+	NumericQuestionPropertyAutomationLabelAiSessionGoalSuccessRate           NumericQuestionPropertyAutomationLabel = "AI_SESSION_GOAL_SUCCESS_RATE"
+	NumericQuestionPropertyAutomationLabelAiSessionCompletenessScore         NumericQuestionPropertyAutomationLabel = "AI_SESSION_COMPLETENESS_SCORE"
+	NumericQuestionPropertyAutomationLabelAiSessionFaithfulnessScore         NumericQuestionPropertyAutomationLabel = "AI_SESSION_FAITHFULNESS_SCORE"
+	NumericQuestionPropertyAutomationLabelAiAgentMaxPromptLatency            NumericQuestionPropertyAutomationLabel = "AI_AGENT_MAX_PROMPT_LATENCY"
+	NumericQuestionPropertyAutomationLabelAiToolMaxLatency                   NumericQuestionPropertyAutomationLabel = "AI_TOOL_MAX_LATENCY"
+	NumericQuestionPropertyAutomationLabelAiToolSelectionAccuracy            NumericQuestionPropertyAutomationLabel = "AI_TOOL_SELECTION_ACCURACY"
+	NumericQuestionPropertyAutomationLabelAiToolParameterAccuracy            NumericQuestionPropertyAutomationLabel = "AI_TOOL_PARAMETER_ACCURACY"
+	NumericQuestionPropertyAutomationLabelAiToolUtilizationAccuracy          NumericQuestionPropertyAutomationLabel = "AI_TOOL_UTILIZATION_ACCURACY"
+	NumericQuestionPropertyAutomationLabelAiAgentConversationTurns           NumericQuestionPropertyAutomationLabel = "AI_AGENT_CONVERSATION_TURNS"
+	NumericQuestionPropertyAutomationLabelAiAgentContextFidelityScore        NumericQuestionPropertyAutomationLabel = "AI_AGENT_CONTEXT_FIDELITY_SCORE"
+	NumericQuestionPropertyAutomationLabelLexBotIntentsSuccessRate           NumericQuestionPropertyAutomationLabel = "LEX_BOT_INTENTS_SUCCESS_RATE"
 )
 
 // Values returns all known values for NumericQuestionPropertyAutomationLabel.
@@ -2932,6 +3427,18 @@ func (NumericQuestionPropertyAutomationLabel) Values() []NumericQuestionProperty
 		"LONGEST_HOLD_DURATION",
 		"NUMBER_OF_HOLDS",
 		"AGENT_INTERACTION_AND_HOLD_DURATION",
+		"AI_SESSION_SELF_SERVICE_DURATION",
+		"AI_SESSION_GOAL_SUCCESS_RATE",
+		"AI_SESSION_COMPLETENESS_SCORE",
+		"AI_SESSION_FAITHFULNESS_SCORE",
+		"AI_AGENT_MAX_PROMPT_LATENCY",
+		"AI_TOOL_MAX_LATENCY",
+		"AI_TOOL_SELECTION_ACCURACY",
+		"AI_TOOL_PARAMETER_ACCURACY",
+		"AI_TOOL_UTILIZATION_ACCURACY",
+		"AI_AGENT_CONVERSATION_TURNS",
+		"AI_AGENT_CONTEXT_FIDELITY_SCORE",
+		"LEX_BOT_INTENTS_SUCCESS_RATE",
 	}
 }
 
@@ -3165,6 +3672,98 @@ func (PerformanceCategoryName) Values() []PerformanceCategoryName {
 	return []PerformanceCategoryName{
 		"NEEDS_IMPROVEMENT",
 		"EXCEEDS_EXPECTATIONS",
+	}
+}
+
+type PersonaCommunicationStyle string
+
+// Enum values for PersonaCommunicationStyle
+const (
+	PersonaCommunicationStyleStandard PersonaCommunicationStyle = "STANDARD"
+	PersonaCommunicationStyleVerbose  PersonaCommunicationStyle = "VERBOSE"
+	PersonaCommunicationStyleConcise  PersonaCommunicationStyle = "CONCISE"
+	PersonaCommunicationStyleTerse    PersonaCommunicationStyle = "TERSE"
+)
+
+// Values returns all known values for PersonaCommunicationStyle. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaCommunicationStyle) Values() []PersonaCommunicationStyle {
+	return []PersonaCommunicationStyle{
+		"STANDARD",
+		"VERBOSE",
+		"CONCISE",
+		"TERSE",
+	}
+}
+
+type PersonaCooperativeness string
+
+// Enum values for PersonaCooperativeness
+const (
+	PersonaCooperativenessNeutral       PersonaCooperativeness = "NEUTRAL"
+	PersonaCooperativenessCooperative   PersonaCooperativeness = "COOPERATIVE"
+	PersonaCooperativenessUncooperative PersonaCooperativeness = "UNCOOPERATIVE"
+)
+
+// Values returns all known values for PersonaCooperativeness. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaCooperativeness) Values() []PersonaCooperativeness {
+	return []PersonaCooperativeness{
+		"NEUTRAL",
+		"COOPERATIVE",
+		"UNCOOPERATIVE",
+	}
+}
+
+type PersonaEmotionalState string
+
+// Enum values for PersonaEmotionalState
+const (
+	PersonaEmotionalStateNeutral    PersonaEmotionalState = "NEUTRAL"
+	PersonaEmotionalStateFrustrated PersonaEmotionalState = "FRUSTRATED"
+	PersonaEmotionalStateAngry      PersonaEmotionalState = "ANGRY"
+	PersonaEmotionalStateAnxious    PersonaEmotionalState = "ANXIOUS"
+	PersonaEmotionalStateHappy      PersonaEmotionalState = "HAPPY"
+	PersonaEmotionalStateConfused   PersonaEmotionalState = "CONFUSED"
+)
+
+// Values returns all known values for PersonaEmotionalState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaEmotionalState) Values() []PersonaEmotionalState {
+	return []PersonaEmotionalState{
+		"NEUTRAL",
+		"FRUSTRATED",
+		"ANGRY",
+		"ANXIOUS",
+		"HAPPY",
+		"CONFUSED",
+	}
+}
+
+type PersonaVoiceEngine string
+
+// Enum values for PersonaVoiceEngine
+const (
+	PersonaVoiceEngineStandard   PersonaVoiceEngine = "STANDARD"
+	PersonaVoiceEngineNeural     PersonaVoiceEngine = "NEURAL"
+	PersonaVoiceEngineGenerative PersonaVoiceEngine = "GENERATIVE"
+)
+
+// Values returns all known values for PersonaVoiceEngine. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaVoiceEngine) Values() []PersonaVoiceEngine {
+	return []PersonaVoiceEngine{
+		"STANDARD",
+		"NEURAL",
+		"GENERATIVE",
 	}
 }
 
@@ -3768,7 +4367,8 @@ type PreEvaluationFilterResourceType string
 
 // Enum values for PreEvaluationFilterResourceType
 const (
-	PreEvaluationFilterResourceTypeContact PreEvaluationFilterResourceType = "CONTACT"
+	PreEvaluationFilterResourceTypeContact           PreEvaluationFilterResourceType = "CONTACT"
+	PreEvaluationFilterResourceTypeContactEvaluation PreEvaluationFilterResourceType = "CONTACT_EVALUATION"
 )
 
 // Values returns all known values for PreEvaluationFilterResourceType. Note that
@@ -3779,6 +4379,7 @@ const (
 func (PreEvaluationFilterResourceType) Values() []PreEvaluationFilterResourceType {
 	return []PreEvaluationFilterResourceType{
 		"CONTACT",
+		"CONTACT_EVALUATION",
 	}
 }
 
@@ -4115,6 +4716,31 @@ func (RecordingStatus) Values() []RecordingStatus {
 	}
 }
 
+type RecordType string
+
+// Enum values for RecordType
+const (
+	RecordTypeInitiation     RecordType = "INITIATION"
+	RecordTypeExecutionStart RecordType = "EXECUTION_START"
+	RecordTypeObservation    RecordType = "OBSERVATION"
+	RecordTypeCompletion     RecordType = "COMPLETION"
+	RecordTypeMessage        RecordType = "MESSAGE"
+)
+
+// Values returns all known values for RecordType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecordType) Values() []RecordType {
+	return []RecordType{
+		"INITIATION",
+		"EXECUTION_START",
+		"OBSERVATION",
+		"COMPLETION",
+		"MESSAGE",
+	}
+}
+
 type RecurrenceFrequency string
 
 // Enum values for RecurrenceFrequency
@@ -4146,6 +4772,7 @@ const (
 	ReferenceStatusRejected   ReferenceStatus = "REJECTED"
 	ReferenceStatusProcessing ReferenceStatus = "PROCESSING"
 	ReferenceStatusFailed     ReferenceStatus = "FAILED"
+	ReferenceStatusDrafting   ReferenceStatus = "DRAFTING"
 )
 
 // Values returns all known values for ReferenceStatus. Note that this can be
@@ -4160,6 +4787,7 @@ func (ReferenceStatus) Values() []ReferenceStatus {
 		"REJECTED",
 		"PROCESSING",
 		"FAILED",
+		"DRAFTING",
 	}
 }
 
@@ -4178,6 +4806,10 @@ const (
 	ReferenceTypeEmailMessagePlainText         ReferenceType = "EMAIL_MESSAGE_PLAIN_TEXT"
 	ReferenceTypeEmailMessagePlainTextRedacted ReferenceType = "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED"
 	ReferenceTypeEmailMessageRedacted          ReferenceType = "EMAIL_MESSAGE_REDACTED"
+	ReferenceTypeVoicemailRecording            ReferenceType = "VOICEMAIL_RECORDING"
+	ReferenceTypeVoicemailRecordingRedacted    ReferenceType = "VOICEMAIL_RECORDING_REDACTED"
+	ReferenceTypeVoicemailAnalysis             ReferenceType = "VOICEMAIL_ANALYSIS"
+	ReferenceTypeVoicemailAnalysisRedacted     ReferenceType = "VOICEMAIL_ANALYSIS_REDACTED"
 )
 
 // Values returns all known values for ReferenceType. Note that this can be
@@ -4197,6 +4829,10 @@ func (ReferenceType) Values() []ReferenceType {
 		"EMAIL_MESSAGE_PLAIN_TEXT",
 		"EMAIL_MESSAGE_PLAIN_TEXT_REDACTED",
 		"EMAIL_MESSAGE_REDACTED",
+		"VOICEMAIL_RECORDING",
+		"VOICEMAIL_RECORDING_REDACTED",
+		"VOICEMAIL_ANALYSIS",
+		"VOICEMAIL_ANALYSIS_REDACTED",
 	}
 }
 
@@ -4425,6 +5061,42 @@ func (SearchContactsTimeRangeType) Values() []SearchContactsTimeRangeType {
 		"CONNECTED_TO_AGENT_TIMESTAMP",
 		"DISCONNECT_TIMESTAMP",
 		"ENQUEUE_TIMESTAMP",
+	}
+}
+
+type SecurityProfileType string
+
+// Enum values for SecurityProfileType
+const (
+	SecurityProfileTypeAwsManaged      SecurityProfileType = "AWS_MANAGED"
+	SecurityProfileTypeCustomerManaged SecurityProfileType = "CUSTOMER_MANAGED"
+)
+
+// Values returns all known values for SecurityProfileType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SecurityProfileType) Values() []SecurityProfileType {
+	return []SecurityProfileType{
+		"AWS_MANAGED",
+		"CUSTOMER_MANAGED",
+	}
+}
+
+type SessionEntityType string
+
+// Enum values for SessionEntityType
+const (
+	SessionEntityTypeUser SessionEntityType = "USER"
+)
+
+// Values returns all known values for SessionEntityType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SessionEntityType) Values() []SessionEntityType {
+	return []SessionEntityType{
+		"USER",
 	}
 }
 
@@ -4909,6 +5581,24 @@ func (Unit) Values() []Unit {
 	}
 }
 
+type UpdateOutboundEmailMessageSourceType string
+
+// Enum values for UpdateOutboundEmailMessageSourceType
+const (
+	UpdateOutboundEmailMessageSourceTypeRaw UpdateOutboundEmailMessageSourceType = "RAW"
+)
+
+// Values returns all known values for UpdateOutboundEmailMessageSourceType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UpdateOutboundEmailMessageSourceType) Values() []UpdateOutboundEmailMessageSourceType {
+	return []UpdateOutboundEmailMessageSourceType{
+		"RAW",
+	}
+}
+
 type UseCaseType string
 
 // Enum values for UseCaseType
@@ -4989,6 +5679,7 @@ type Visibility string
 const (
 	VisibilityAll      Visibility = "ALL"
 	VisibilityAssigned Visibility = "ASSIGNED"
+	VisibilityPublic   Visibility = "PUBLIC"
 	VisibilityNone     Visibility = "NONE"
 )
 
@@ -5000,6 +5691,7 @@ func (Visibility) Values() []Visibility {
 	return []Visibility{
 		"ALL",
 		"ASSIGNED",
+		"PUBLIC",
 		"NONE",
 	}
 }

@@ -1,6 +1,3 @@
-POST /
+GET /data-catalogs/__CatalogName__/databases/__DatabaseName__?WorkGroup=__WorkGroup__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetDatabase
 
-{"CatalogName":"__CatalogName__","DatabaseName":"__DatabaseName__","WorkGroup":"__WorkGroup__"}

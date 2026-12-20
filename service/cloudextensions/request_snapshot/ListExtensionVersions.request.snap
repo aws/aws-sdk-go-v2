@@ -1,0 +1,3 @@
+GET /extensions/__Identifier__/versions?maxResults=1&nextToken=__NextToken__&versionSelector=__VersionSelector__
+
+

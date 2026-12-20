@@ -4,5388 +4,4471 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcknowledgeJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var AcknowledgeThirdPartyJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeThirdPartyJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCustomActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreateCustomActionType",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreatePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreatePipeline",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCustomActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeleteCustomActionType",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeletePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeletePipeline",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteWebhook = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeleteWebhook",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterWebhookWithThirdParty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeregisterWebhookWithThirdParty",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisableStageTransition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DisableStageTransition",
-}, smithy.ShapeTypeOperation, 0)
-
-var EnableStageTransition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnableStageTransition",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetActionType",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetJobDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetJobDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipeline",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPipelineExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPipelineState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineState",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetThirdPartyJobDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetThirdPartyJobDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListActionExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListActionTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeployActionExecutionTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListDeployActionExecutionTargets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPipelineExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelineExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPipelines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelines",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRuleExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRuleTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleTypes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListWebhooks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListWebhooks",
-}, smithy.ShapeTypeOperation, 0)
-
-var OverrideStageCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OverrideStageCondition",
-}, smithy.ShapeTypeOperation, 0)
-
-var PollForJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var PollForThirdPartyJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForThirdPartyJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutActionRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutActionRevision",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutApprovalResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutApprovalResult",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutJobFailureResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutJobFailureResult",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutJobSuccessResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutJobSuccessResult",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutThirdPartyJobFailureResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutThirdPartyJobFailureResult",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutThirdPartyJobSuccessResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutThirdPartyJobSuccessResult",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutWebhook = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutWebhook",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterWebhookWithThirdParty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RegisterWebhookWithThirdParty",
-}, smithy.ShapeTypeOperation, 0)
-
-var RetryStageExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryStageExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var RollbackStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RollbackStage",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartPipelineExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StartPipelineExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopPipelineExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StopPipelineExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UpdateActionType",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UpdatePipeline",
-}, smithy.ShapeTypeOperation, 0)
-
-var _CodePipeline_20150709 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CodePipeline_20150709",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://codepipeline.amazonaws.com/doc/2015-07-09/"})
-
-var CodePipeline_20150709 = smithy.NewServiceSchema(_CodePipeline_20150709, "2015-07-09")
-
-var _AccessKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AccessKeyId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var ActionCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionCategory",
-}, smithy.ShapeTypeEnum, 7)
-var ActionCategory_Source *smithy.Schema
-
-var ActionCategory_Build *smithy.Schema
-
-var ActionCategory_Deploy *smithy.Schema
-
-var ActionCategory_Test *smithy.Schema
-
-var ActionCategory_Invoke *smithy.Schema
-
-var ActionCategory_Approval *smithy.Schema
-
-var ActionCategory_Compute *smithy.Schema
-
-var ActionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ActionConfiguration_configuration *smithy.Schema
-
-var _ActionConfigurationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionConfigurationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationMap",
-}, smithy.ShapeTypeMap, 2)
-var _ActionConfigurationMap_key *smithy.Schema
-
-var _ActionConfigurationMap_value *smithy.Schema
-
-var ActionConfigurationProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationProperty",
-}, smithy.ShapeTypeStructure, 7)
-var ActionConfigurationProperty_name *smithy.Schema
-
-var ActionConfigurationProperty_required *smithy.Schema
-
-var ActionConfigurationProperty_key *smithy.Schema
-
-var ActionConfigurationProperty_secret *smithy.Schema
-
-var ActionConfigurationProperty_queryable *smithy.Schema
-
-var ActionConfigurationProperty_description *smithy.Schema
-
-var ActionConfigurationProperty_type *smithy.Schema
-
-var _ActionConfigurationPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _ActionConfigurationPropertyList_member *smithy.Schema
-
-var ActionConfigurationPropertyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationPropertyType",
-}, smithy.ShapeTypeEnum, 3)
-var ActionConfigurationPropertyType_String *smithy.Schema
-
-var ActionConfigurationPropertyType_Number *smithy.Schema
-
-var ActionConfigurationPropertyType_Boolean *smithy.Schema
-
-var _ActionConfigurationQueryableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationQueryableValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionConfigurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionConfigurationValue",
-}, smithy.ShapeTypeString, 0)
-
-var ActionContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionContext",
-}, smithy.ShapeTypeStructure, 2)
-var ActionContext_name *smithy.Schema
-
-var ActionContext_actionExecutionId *smithy.Schema
-
-var ActionDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionDeclaration",
-}, smithy.ShapeTypeStructure, 13)
-var ActionDeclaration_name *smithy.Schema
-
-var ActionDeclaration_actionTypeId *smithy.Schema
-
-var ActionDeclaration_runOrder *smithy.Schema
-
-var ActionDeclaration_configuration *smithy.Schema
-
-var ActionDeclaration_commands *smithy.Schema
-
-var ActionDeclaration_outputArtifacts *smithy.Schema
-
-var ActionDeclaration_inputArtifacts *smithy.Schema
-
-var ActionDeclaration_outputVariables *smithy.Schema
-
-var ActionDeclaration_roleArn *smithy.Schema
-
-var ActionDeclaration_region *smithy.Schema
-
-var ActionDeclaration_namespace *smithy.Schema
-
-var ActionDeclaration_timeoutInMinutes *smithy.Schema
-
-var ActionDeclaration_environmentVariables *smithy.Schema
-
-var ActionExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecution",
-}, smithy.ShapeTypeStructure, 11)
-var ActionExecution_actionExecutionId *smithy.Schema
-
-var ActionExecution_status *smithy.Schema
-
-var ActionExecution_summary *smithy.Schema
-
-var ActionExecution_lastStatusChange *smithy.Schema
-
-var ActionExecution_token *smithy.Schema
-
-var ActionExecution_lastUpdatedBy *smithy.Schema
-
-var ActionExecution_externalExecutionId *smithy.Schema
-
-var ActionExecution_externalExecutionUrl *smithy.Schema
-
-var ActionExecution_percentComplete *smithy.Schema
-
-var ActionExecution_errorDetails *smithy.Schema
-
-var ActionExecution_logStreamARN *smithy.Schema
-
-var ActionExecutionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionDetail",
-}, smithy.ShapeTypeStructure, 11)
-var ActionExecutionDetail_pipelineExecutionId *smithy.Schema
-
-var ActionExecutionDetail_actionExecutionId *smithy.Schema
-
-var ActionExecutionDetail_pipelineVersion *smithy.Schema
-
-var ActionExecutionDetail_stageName *smithy.Schema
-
-var ActionExecutionDetail_actionName *smithy.Schema
-
-var ActionExecutionDetail_startTime *smithy.Schema
-
-var ActionExecutionDetail_lastUpdateTime *smithy.Schema
-
-var ActionExecutionDetail_updatedBy *smithy.Schema
-
-var ActionExecutionDetail_status *smithy.Schema
-
-var ActionExecutionDetail_input *smithy.Schema
-
-var ActionExecutionDetail_output *smithy.Schema
-
-var _ActionExecutionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _ActionExecutionDetailList_member *smithy.Schema
-
-var ActionExecutionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ActionExecutionFilter_pipelineExecutionId *smithy.Schema
-
-var ActionExecutionFilter_latestInPipelineExecution *smithy.Schema
-
-var _ActionExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var ActionExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionInput",
-}, smithy.ShapeTypeStructure, 7)
-var ActionExecutionInput_actionTypeId *smithy.Schema
-
-var ActionExecutionInput_configuration *smithy.Schema
-
-var ActionExecutionInput_resolvedConfiguration *smithy.Schema
-
-var ActionExecutionInput_roleArn *smithy.Schema
-
-var ActionExecutionInput_region *smithy.Schema
-
-var ActionExecutionInput_inputArtifacts *smithy.Schema
-
-var ActionExecutionInput_namespace *smithy.Schema
-
-var ActionExecutionNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ActionExecutionNotFoundException_message *smithy.Schema
-
-var ActionExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ActionExecutionOutput_outputArtifacts *smithy.Schema
-
-var ActionExecutionOutput_executionResult *smithy.Schema
-
-var ActionExecutionOutput_outputVariables *smithy.Schema
-
-var ActionExecutionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionResult",
-}, smithy.ShapeTypeStructure, 5)
-var ActionExecutionResult_externalExecutionId *smithy.Schema
-
-var ActionExecutionResult_externalExecutionSummary *smithy.Schema
-
-var ActionExecutionResult_externalExecutionUrl *smithy.Schema
-
-var ActionExecutionResult_errorDetails *smithy.Schema
-
-var ActionExecutionResult_logStreamARN *smithy.Schema
-
-var ActionExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ActionExecutionStatus_InProgress *smithy.Schema
-
-var ActionExecutionStatus_Abandoned *smithy.Schema
-
-var ActionExecutionStatus_Succeeded *smithy.Schema
-
-var ActionExecutionStatus_Failed *smithy.Schema
-
-var _ActionExecutionToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionExecutionToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionName",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var ActionNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ActionNotFoundException_message *smithy.Schema
-
-var ActionOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionOwner",
-}, smithy.ShapeTypeEnum, 3)
-var ActionOwner_AWS *smithy.Schema
-
-var ActionOwner_ThirdParty *smithy.Schema
-
-var ActionOwner_Custom *smithy.Schema
-
-var _ActionProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionProvider",
-}, smithy.ShapeTypeString, 0)
-
-var ActionRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionRevision",
-}, smithy.ShapeTypeStructure, 3)
-var ActionRevision_revisionId *smithy.Schema
-
-var ActionRevision_revisionChangeId *smithy.Schema
-
-var ActionRevision_created *smithy.Schema
-
-var _ActionRunOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionRunOrder",
-}, smithy.ShapeTypeInteger, 0)
-
-var ActionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionState",
-}, smithy.ShapeTypeStructure, 5)
-var ActionState_actionName *smithy.Schema
-
-var ActionState_currentRevision *smithy.Schema
-
-var ActionState_latestExecution *smithy.Schema
-
-var ActionState_entityUrl *smithy.Schema
-
-var ActionState_revisionUrl *smithy.Schema
-
-var _ActionStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionStateList",
-}, smithy.ShapeTypeList, 1)
-var _ActionStateList_member *smithy.Schema
-
-var _ActionTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTimeout",
-}, smithy.ShapeTypeInteger, 0)
-
-var ActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionType",
-}, smithy.ShapeTypeStructure, 5)
-var ActionType_id *smithy.Schema
-
-var ActionType_settings *smithy.Schema
-
-var ActionType_actionConfigurationProperties *smithy.Schema
-
-var ActionType_inputArtifactDetails *smithy.Schema
-
-var ActionType_outputArtifactDetails *smithy.Schema
-
-var ActionTypeArtifactDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeArtifactDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActionTypeArtifactDetails_minimumCount *smithy.Schema
-
-var ActionTypeArtifactDetails_maximumCount *smithy.Schema
-
-var ActionTypeDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeDeclaration",
-}, smithy.ShapeTypeStructure, 8)
-var ActionTypeDeclaration_description *smithy.Schema
-
-var ActionTypeDeclaration_executor *smithy.Schema
-
-var ActionTypeDeclaration_id *smithy.Schema
-
-var ActionTypeDeclaration_inputArtifactDetails *smithy.Schema
-
-var ActionTypeDeclaration_outputArtifactDetails *smithy.Schema
-
-var ActionTypeDeclaration_permissions *smithy.Schema
-
-var ActionTypeDeclaration_properties *smithy.Schema
-
-var ActionTypeDeclaration_urls *smithy.Schema
-
-var _ActionTypeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ActionTypeExecutor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeExecutor",
-}, smithy.ShapeTypeStructure, 4)
-var ActionTypeExecutor_configuration *smithy.Schema
-
-var ActionTypeExecutor_type *smithy.Schema
-
-var ActionTypeExecutor_policyStatementsTemplate *smithy.Schema
-
-var ActionTypeExecutor_jobTimeout *smithy.Schema
-
-var ActionTypeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeId",
-}, smithy.ShapeTypeStructure, 4)
-var ActionTypeId_category *smithy.Schema
-
-var ActionTypeId_owner *smithy.Schema
-
-var ActionTypeId_provider *smithy.Schema
-
-var ActionTypeId_version *smithy.Schema
-
-var ActionTypeIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeIdentifier",
-}, smithy.ShapeTypeStructure, 4)
-var ActionTypeIdentifier_category *smithy.Schema
-
-var ActionTypeIdentifier_owner *smithy.Schema
-
-var ActionTypeIdentifier_provider *smithy.Schema
-
-var ActionTypeIdentifier_version *smithy.Schema
-
-var _ActionTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ActionTypeList_member *smithy.Schema
-
-var ActionTypeNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ActionTypeNotFoundException_message *smithy.Schema
-
-var _ActionTypeOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeOwner",
-}, smithy.ShapeTypeString, 0)
-
-var ActionTypePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypePermissions",
-}, smithy.ShapeTypeStructure, 1)
-var ActionTypePermissions_allowedAccounts *smithy.Schema
-
-var _ActionTypeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeProperties",
-}, smithy.ShapeTypeList, 1)
-var _ActionTypeProperties_member *smithy.Schema
-
-var ActionTypeProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeProperty",
-}, smithy.ShapeTypeStructure, 6)
-var ActionTypeProperty_name *smithy.Schema
-
-var ActionTypeProperty_optional *smithy.Schema
-
-var ActionTypeProperty_key *smithy.Schema
-
-var ActionTypeProperty_noEcho *smithy.Schema
-
-var ActionTypeProperty_queryable *smithy.Schema
-
-var ActionTypeProperty_description *smithy.Schema
-
-var ActionTypeSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeSettings",
-}, smithy.ShapeTypeStructure, 4)
-var ActionTypeSettings_thirdPartyConfigurationUrl *smithy.Schema
-
-var ActionTypeSettings_entityUrlTemplate *smithy.Schema
-
-var ActionTypeSettings_executionUrlTemplate *smithy.Schema
-
-var ActionTypeSettings_revisionUrlTemplate *smithy.Schema
-
-var ActionTypeUrls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ActionTypeUrls",
-}, smithy.ShapeTypeStructure, 4)
-var ActionTypeUrls_configurationUrl *smithy.Schema
-
-var ActionTypeUrls_entityUrlTemplate *smithy.Schema
-
-var ActionTypeUrls_executionUrlTemplate *smithy.Schema
-
-var ActionTypeUrls_revisionUrlTemplate *smithy.Schema
-
-var _AllowedAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AllowedAccount",
-}, smithy.ShapeTypeString, 0)
-
-var _AllowedAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AllowedAccounts",
-}, smithy.ShapeTypeList, 1)
-var _AllowedAccounts_member *smithy.Schema
-
-var ApprovalAlreadyCompletedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ApprovalAlreadyCompletedException",
-}, smithy.ShapeTypeStructure, 1)
-var ApprovalAlreadyCompletedException_message *smithy.Schema
-
-var ApprovalResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ApprovalResult",
-}, smithy.ShapeTypeStructure, 2)
-var ApprovalResult_summary *smithy.Schema
-
-var ApprovalResult_status *smithy.Schema
-
-var ApprovalStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ApprovalStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ApprovalStatus_Approved *smithy.Schema
-
-var ApprovalStatus_Rejected *smithy.Schema
-
-var _ApprovalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ApprovalSummary",
-}, smithy.ShapeTypeString, 0)
-
-var _ApprovalToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ApprovalToken",
-}, smithy.ShapeTypeString, 0)
-
-var Artifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Artifact",
-}, smithy.ShapeTypeStructure, 3)
-var Artifact_name *smithy.Schema
-
-var Artifact_revision *smithy.Schema
-
-var Artifact_location *smithy.Schema
-
-var ArtifactDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactDetail",
-}, smithy.ShapeTypeStructure, 2)
-var ArtifactDetail_name *smithy.Schema
-
-var ArtifactDetail_s3location *smithy.Schema
-
-var _ArtifactDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactDetailList",
-}, smithy.ShapeTypeList, 1)
-var _ArtifactDetailList_member *smithy.Schema
-
-var ArtifactDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ArtifactDetails_minimumCount *smithy.Schema
-
-var ArtifactDetails_maximumCount *smithy.Schema
-
-var _ArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _ArtifactList_member *smithy.Schema
-
-var ArtifactLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactLocation",
-}, smithy.ShapeTypeStructure, 2)
-var ArtifactLocation_type *smithy.Schema
-
-var ArtifactLocation_s3Location *smithy.Schema
-
-var ArtifactLocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactLocationType",
-}, smithy.ShapeTypeEnum, 1)
-var ArtifactLocationType_S3 *smithy.Schema
-
-var _ArtifactName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactName",
-}, smithy.ShapeTypeString, 0)
-
-var ArtifactRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactRevision",
-}, smithy.ShapeTypeStructure, 6)
-var ArtifactRevision_name *smithy.Schema
-
-var ArtifactRevision_revisionId *smithy.Schema
-
-var ArtifactRevision_revisionChangeIdentifier *smithy.Schema
-
-var ArtifactRevision_revisionSummary *smithy.Schema
-
-var ArtifactRevision_created *smithy.Schema
-
-var ArtifactRevision_revisionUrl *smithy.Schema
-
-var _ArtifactRevisionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactRevisionList",
-}, smithy.ShapeTypeList, 1)
-var _ArtifactRevisionList_member *smithy.Schema
-
-var ArtifactStore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactStore",
-}, smithy.ShapeTypeStructure, 3)
-var ArtifactStore_type *smithy.Schema
-
-var ArtifactStore_location *smithy.Schema
-
-var ArtifactStore_encryptionKey *smithy.Schema
-
-var _ArtifactStoreLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactStoreLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _ArtifactStoreMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactStoreMap",
-}, smithy.ShapeTypeMap, 2)
-var _ArtifactStoreMap_key *smithy.Schema
-
-var _ArtifactStoreMap_value *smithy.Schema
-
-var ArtifactStoreType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ArtifactStoreType",
-}, smithy.ShapeTypeEnum, 1)
-var ArtifactStoreType_S3 *smithy.Schema
-
-var _AWSRegionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AWSRegionName",
-}, smithy.ShapeTypeString, 0)
-
-var AWSSessionCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AWSSessionCredentials",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var AWSSessionCredentials_accessKeyId *smithy.Schema
-
-var AWSSessionCredentials_secretAccessKey *smithy.Schema
-
-var AWSSessionCredentials_sessionToken *smithy.Schema
-
-var BeforeEntryConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "BeforeEntryConditions",
-}, smithy.ShapeTypeStructure, 1)
-var BeforeEntryConditions_conditions *smithy.Schema
-
-var BlockerDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "BlockerDeclaration",
-}, smithy.ShapeTypeStructure, 2)
-var BlockerDeclaration_name *smithy.Schema
-
-var BlockerDeclaration_type *smithy.Schema
-
-var _BlockerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "BlockerName",
-}, smithy.ShapeTypeString, 0)
-
-var BlockerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "BlockerType",
-}, smithy.ShapeTypeEnum, 1)
-var BlockerType_Schedule *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ClientId",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Code = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Code",
-}, smithy.ShapeTypeString, 0)
-
-var _Command = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Command",
-}, smithy.ShapeTypeString, 0)
-
-var _CommandList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CommandList",
-}, smithy.ShapeTypeList, 1)
-var _CommandList_member *smithy.Schema
-
-var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConcurrentModificationException",
-}, smithy.ShapeTypeStructure, 1)
-var ConcurrentModificationException_message *smithy.Schema
-
-var ConcurrentPipelineExecutionsLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConcurrentPipelineExecutionsLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ConcurrentPipelineExecutionsLimitExceededException_message *smithy.Schema
-
-var Condition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Condition",
-}, smithy.ShapeTypeStructure, 2)
-var Condition_result *smithy.Schema
-
-var Condition_rules *smithy.Schema
-
-var ConditionExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionExecution",
-}, smithy.ShapeTypeStructure, 3)
-var ConditionExecution_status *smithy.Schema
-
-var ConditionExecution_summary *smithy.Schema
-
-var ConditionExecution_lastStatusChange *smithy.Schema
-
-var ConditionExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionExecutionStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ConditionExecutionStatus_InProgress *smithy.Schema
-
-var ConditionExecutionStatus_Failed *smithy.Schema
-
-var ConditionExecutionStatus_Errored *smithy.Schema
-
-var ConditionExecutionStatus_Succeeded *smithy.Schema
-
-var ConditionExecutionStatus_Cancelled *smithy.Schema
-
-var ConditionExecutionStatus_Abandoned *smithy.Schema
-
-var ConditionExecutionStatus_Overridden *smithy.Schema
-
-var _ConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionList",
-}, smithy.ShapeTypeList, 1)
-var _ConditionList_member *smithy.Schema
-
-var ConditionNotOverridableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionNotOverridableException",
-}, smithy.ShapeTypeStructure, 1)
-var ConditionNotOverridableException_message *smithy.Schema
-
-var ConditionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionState",
-}, smithy.ShapeTypeStructure, 2)
-var ConditionState_latestExecution *smithy.Schema
-
-var ConditionState_ruleStates *smithy.Schema
-
-var _ConditionStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionStateList",
-}, smithy.ShapeTypeList, 1)
-var _ConditionStateList_member *smithy.Schema
-
-var ConditionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConditionType",
-}, smithy.ShapeTypeEnum, 2)
-var ConditionType_BEFORE_ENTRY *smithy.Schema
-
-var ConditionType_ON_SUCCESS *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _ContinuationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ContinuationToken",
-}, smithy.ShapeTypeString, 0)
-
-var CurrentRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CurrentRevision",
-}, smithy.ShapeTypeStructure, 4)
-var CurrentRevision_revision *smithy.Schema
-
-var CurrentRevision_changeIdentifier *smithy.Schema
-
-var CurrentRevision_created *smithy.Schema
-
-var CurrentRevision_revisionSummary *smithy.Schema
-
-var DeployActionExecutionTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeployActionExecutionTarget",
-}, smithy.ShapeTypeStructure, 6)
-var DeployActionExecutionTarget_targetId *smithy.Schema
-
-var DeployActionExecutionTarget_targetType *smithy.Schema
-
-var DeployActionExecutionTarget_status *smithy.Schema
-
-var DeployActionExecutionTarget_startTime *smithy.Schema
-
-var DeployActionExecutionTarget_endTime *smithy.Schema
-
-var DeployActionExecutionTarget_events *smithy.Schema
-
-var _DeployActionExecutionTargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeployActionExecutionTargetList",
-}, smithy.ShapeTypeList, 1)
-var _DeployActionExecutionTargetList_member *smithy.Schema
-
-var DeployTargetEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeployTargetEvent",
-}, smithy.ShapeTypeStructure, 5)
-var DeployTargetEvent_name *smithy.Schema
-
-var DeployTargetEvent_status *smithy.Schema
-
-var DeployTargetEvent_startTime *smithy.Schema
-
-var DeployTargetEvent_endTime *smithy.Schema
-
-var DeployTargetEvent_context *smithy.Schema
-
-var DeployTargetEventContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeployTargetEventContext",
-}, smithy.ShapeTypeStructure, 2)
-var DeployTargetEventContext_ssmCommandId *smithy.Schema
-
-var DeployTargetEventContext_message *smithy.Schema
-
-var _DeployTargetEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeployTargetEventList",
-}, smithy.ShapeTypeList, 1)
-var _DeployTargetEventList_member *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DisabledReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DisabledReason",
-}, smithy.ShapeTypeString, 0)
-
-var DuplicatedStopRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DuplicatedStopRequestException",
-}, smithy.ShapeTypeStructure, 1)
-var DuplicatedStopRequestException_message *smithy.Schema
-
-var _Enabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Enabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var EncryptionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EncryptionKey",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionKey_id *smithy.Schema
-
-var EncryptionKey_type *smithy.Schema
-
-var _EncryptionKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EncryptionKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EncryptionKeyType",
-}, smithy.ShapeTypeEnum, 1)
-var EncryptionKeyType_KMS *smithy.Schema
-
-var EnvironmentVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnvironmentVariable",
-}, smithy.ShapeTypeStructure, 3)
-var EnvironmentVariable_name *smithy.Schema
-
-var EnvironmentVariable_value *smithy.Schema
-
-var EnvironmentVariable_type *smithy.Schema
-
-var _EnvironmentVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnvironmentVariableList",
-}, smithy.ShapeTypeList, 1)
-var _EnvironmentVariableList_member *smithy.Schema
-
-var _EnvironmentVariableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnvironmentVariableName",
-}, smithy.ShapeTypeString, 0)
-
-var EnvironmentVariableType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnvironmentVariableType",
-}, smithy.ShapeTypeEnum, 2)
-var EnvironmentVariableType_PLAINTEXT *smithy.Schema
-
-var EnvironmentVariableType_SECRETS_MANAGER *smithy.Schema
-
-var _EnvironmentVariableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnvironmentVariableValue",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_code *smithy.Schema
-
-var ErrorDetails_message *smithy.Schema
-
-var ExecutionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ExecutionDetails_summary *smithy.Schema
-
-var ExecutionDetails_externalExecutionId *smithy.Schema
-
-var ExecutionDetails_percentComplete *smithy.Schema
-
-var _ExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionMode",
-}, smithy.ShapeTypeEnum, 3)
-var ExecutionMode_QUEUED *smithy.Schema
-
-var ExecutionMode_SUPERSEDED *smithy.Schema
-
-var ExecutionMode_PARALLEL *smithy.Schema
-
-var _ExecutionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionSummary",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionTrigger",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionTrigger_triggerType *smithy.Schema
-
-var ExecutionTrigger_triggerDetail *smithy.Schema
-
-var ExecutionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutionType",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionType_STANDARD *smithy.Schema
-
-var ExecutionType_ROLLBACK *smithy.Schema
-
-var ExecutorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutorConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutorConfiguration_lambdaExecutorConfiguration *smithy.Schema
-
-var ExecutorConfiguration_jobWorkerExecutorConfiguration *smithy.Schema
-
-var ExecutorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExecutorType",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutorType_JobWorker *smithy.Schema
-
-var ExecutorType_Lambda *smithy.Schema
-
-var _ExternalExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExternalExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalExecutionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ExternalExecutionSummary",
-}, smithy.ShapeTypeString, 0)
-
-var FailureConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "FailureConditions",
-}, smithy.ShapeTypeStructure, 3)
-var FailureConditions_result *smithy.Schema
-
-var FailureConditions_retryConfiguration *smithy.Schema
-
-var FailureConditions_conditions *smithy.Schema
-
-var FailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "FailureDetails",
-}, smithy.ShapeTypeStructure, 3)
-var FailureDetails_type *smithy.Schema
-
-var FailureDetails_message *smithy.Schema
-
-var FailureDetails_externalExecutionId *smithy.Schema
-
-var FailureType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "FailureType",
-}, smithy.ShapeTypeEnum, 6)
-var FailureType_JobFailed *smithy.Schema
-
-var FailureType_ConfigurationError *smithy.Schema
-
-var FailureType_PermissionError *smithy.Schema
-
-var FailureType_RevisionOutOfSync *smithy.Schema
-
-var FailureType_RevisionUnavailable *smithy.Schema
-
-var FailureType_SystemUnavailable *smithy.Schema
-
-var _FilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "FilePath",
-}, smithy.ShapeTypeString, 0)
-
-var _FilePathList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "FilePathList",
-}, smithy.ShapeTypeList, 1)
-var _FilePathList_member *smithy.Schema
-
-var GitBranchFilterCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitBranchFilterCriteria",
-}, smithy.ShapeTypeStructure, 2)
-var GitBranchFilterCriteria_includes *smithy.Schema
-
-var GitBranchFilterCriteria_excludes *smithy.Schema
-
-var _GitBranchNamePattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitBranchNamePattern",
-}, smithy.ShapeTypeString, 0)
-
-var _GitBranchPatternList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitBranchPatternList",
-}, smithy.ShapeTypeList, 1)
-var _GitBranchPatternList_member *smithy.Schema
-
-var GitConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var GitConfiguration_sourceActionName *smithy.Schema
-
-var GitConfiguration_push *smithy.Schema
-
-var GitConfiguration_pullRequest *smithy.Schema
-
-var GitFilePathFilterCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitFilePathFilterCriteria",
-}, smithy.ShapeTypeStructure, 2)
-var GitFilePathFilterCriteria_includes *smithy.Schema
-
-var GitFilePathFilterCriteria_excludes *smithy.Schema
-
-var _GitFilePathPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitFilePathPattern",
-}, smithy.ShapeTypeString, 0)
-
-var _GitFilePathPatternList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitFilePathPatternList",
-}, smithy.ShapeTypeList, 1)
-var _GitFilePathPatternList_member *smithy.Schema
-
-var GitPullRequestEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPullRequestEventType",
-}, smithy.ShapeTypeEnum, 3)
-var GitPullRequestEventType_OPEN *smithy.Schema
-
-var GitPullRequestEventType_UPDATED *smithy.Schema
-
-var GitPullRequestEventType_CLOSED *smithy.Schema
-
-var _GitPullRequestEventTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPullRequestEventTypeList",
-}, smithy.ShapeTypeList, 1)
-var _GitPullRequestEventTypeList_member *smithy.Schema
-
-var GitPullRequestFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPullRequestFilter",
-}, smithy.ShapeTypeStructure, 3)
-var GitPullRequestFilter_events *smithy.Schema
-
-var GitPullRequestFilter_branches *smithy.Schema
-
-var GitPullRequestFilter_filePaths *smithy.Schema
-
-var _GitPullRequestFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPullRequestFilterList",
-}, smithy.ShapeTypeList, 1)
-var _GitPullRequestFilterList_member *smithy.Schema
-
-var GitPushFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPushFilter",
-}, smithy.ShapeTypeStructure, 3)
-var GitPushFilter_tags *smithy.Schema
-
-var GitPushFilter_branches *smithy.Schema
-
-var GitPushFilter_filePaths *smithy.Schema
-
-var _GitPushFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitPushFilterList",
-}, smithy.ShapeTypeList, 1)
-var _GitPushFilterList_member *smithy.Schema
-
-var GitTagFilterCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitTagFilterCriteria",
-}, smithy.ShapeTypeStructure, 2)
-var GitTagFilterCriteria_includes *smithy.Schema
-
-var GitTagFilterCriteria_excludes *smithy.Schema
-
-var _GitTagNamePattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitTagNamePattern",
-}, smithy.ShapeTypeString, 0)
-
-var _GitTagPatternList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GitTagPatternList",
-}, smithy.ShapeTypeList, 1)
-var _GitTagPatternList_member *smithy.Schema
-
-var InputArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InputArtifact",
-}, smithy.ShapeTypeStructure, 1)
-var InputArtifact_name *smithy.Schema
-
-var _InputArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InputArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _InputArtifactList_member *smithy.Schema
-
-var InvalidActionDeclarationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidActionDeclarationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidActionDeclarationException_message *smithy.Schema
-
-var InvalidApprovalTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidApprovalTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidApprovalTokenException_message *smithy.Schema
-
-var InvalidArnException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidArnException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArnException_message *smithy.Schema
-
-var InvalidBlockerDeclarationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidBlockerDeclarationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidBlockerDeclarationException_message *smithy.Schema
-
-var InvalidClientTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidClientTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidClientTokenException_message *smithy.Schema
-
-var InvalidJobException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidJobException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidJobException_message *smithy.Schema
-
-var InvalidJobStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidJobStateException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidJobStateException_message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_message *smithy.Schema
-
-var InvalidNonceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidNonceException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNonceException_message *smithy.Schema
-
-var InvalidStageDeclarationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidStageDeclarationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidStageDeclarationException_message *smithy.Schema
-
-var InvalidStructureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidStructureException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidStructureException_message *smithy.Schema
-
-var InvalidTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidTagsException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTagsException_message *smithy.Schema
-
-var InvalidWebhookAuthenticationParametersException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidWebhookAuthenticationParametersException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidWebhookAuthenticationParametersException_message *smithy.Schema
-
-var InvalidWebhookFilterPatternException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "InvalidWebhookFilterPatternException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidWebhookFilterPatternException_message *smithy.Schema
-
-var Job = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Job",
-}, smithy.ShapeTypeStructure, 4)
-var Job_id *smithy.Schema
-
-var Job_data *smithy.Schema
-
-var Job_nonce *smithy.Schema
-
-var Job_accountId *smithy.Schema
-
-var JobData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobData",
-}, smithy.ShapeTypeStructure, 8)
-var JobData_actionTypeId *smithy.Schema
-
-var JobData_actionConfiguration *smithy.Schema
-
-var JobData_pipelineContext *smithy.Schema
-
-var JobData_inputArtifacts *smithy.Schema
-
-var JobData_outputArtifacts *smithy.Schema
-
-var JobData_artifactCredentials *smithy.Schema
-
-var JobData_continuationToken *smithy.Schema
-
-var JobData_encryptionKey *smithy.Schema
-
-var JobDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobDetails",
-}, smithy.ShapeTypeStructure, 3)
-var JobDetails_id *smithy.Schema
-
-var JobDetails_data *smithy.Schema
-
-var JobDetails_accountId *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobList",
-}, smithy.ShapeTypeList, 1)
-var _JobList_member *smithy.Schema
-
-var JobNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var JobNotFoundException_message *smithy.Schema
-
-var JobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobStatus",
-}, smithy.ShapeTypeEnum, 7)
-var JobStatus_Created *smithy.Schema
-
-var JobStatus_Queued *smithy.Schema
-
-var JobStatus_Dispatched *smithy.Schema
-
-var JobStatus_InProgress *smithy.Schema
-
-var JobStatus_TimedOut *smithy.Schema
-
-var JobStatus_Succeeded *smithy.Schema
-
-var JobStatus_Failed *smithy.Schema
-
-var _JobTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobTimeout",
-}, smithy.ShapeTypeInteger, 0)
-
-var JobWorkerExecutorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JobWorkerExecutorConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var JobWorkerExecutorConfiguration_pollingAccounts *smithy.Schema
-
-var JobWorkerExecutorConfiguration_pollingServicePrincipals *smithy.Schema
-
-var _JsonPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "JsonPath",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaExecutorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LambdaExecutorConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaExecutorConfiguration_lambdaFunctionArn *smithy.Schema
-
-var _LambdaFunctionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LambdaFunctionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LastChangedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LastChangedAt",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LastChangedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LastChangedBy",
-}, smithy.ShapeTypeString, 0)
-
-var _LastUpdatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LastUpdatedBy",
-}, smithy.ShapeTypeString, 0)
-
-var LatestInPipelineExecutionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LatestInPipelineExecutionFilter",
-}, smithy.ShapeTypeStructure, 2)
-var LatestInPipelineExecutionFilter_pipelineExecutionId *smithy.Schema
-
-var LatestInPipelineExecutionFilter_startTimeRange *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_message *smithy.Schema
-
-var ListWebhookItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListWebhookItem",
-}, smithy.ShapeTypeStructure, 7)
-var ListWebhookItem_definition *smithy.Schema
-
-var ListWebhookItem_url *smithy.Schema
-
-var ListWebhookItem_errorMessage *smithy.Schema
-
-var ListWebhookItem_errorCode *smithy.Schema
-
-var ListWebhookItem_lastTriggered *smithy.Schema
-
-var ListWebhookItem_arn *smithy.Schema
-
-var ListWebhookItem_tags *smithy.Schema
-
-var _LogStreamARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "LogStreamARN",
-}, smithy.ShapeTypeString, 0)
-
-var _MatchEquals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MatchEquals",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxBatchSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MaxBatchSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaximumActionTypeArtifactCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MaximumActionTypeArtifactCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaximumArtifactCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MaximumArtifactCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxPipelines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MaxPipelines",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _MinimumActionTypeArtifactCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MinimumActionTypeArtifactCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinimumArtifactCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "MinimumArtifactCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Nonce = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Nonce",
-}, smithy.ShapeTypeString, 0)
-
-var NotLatestPipelineExecutionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "NotLatestPipelineExecutionException",
-}, smithy.ShapeTypeStructure, 1)
-var NotLatestPipelineExecutionException_message *smithy.Schema
-
-var OutputArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputArtifact",
-}, smithy.ShapeTypeStructure, 2)
-var OutputArtifact_name *smithy.Schema
-
-var OutputArtifact_files *smithy.Schema
-
-var _OutputArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _OutputArtifactList_member *smithy.Schema
-
-var _OutputVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariable",
-}, smithy.ShapeTypeString, 0)
-
-var _OutputVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariableList",
-}, smithy.ShapeTypeList, 1)
-var _OutputVariableList_member *smithy.Schema
-
-var _OutputVariablesKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariablesKey",
-}, smithy.ShapeTypeString, 0)
-
-var _OutputVariablesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariablesMap",
-}, smithy.ShapeTypeMap, 2)
-var _OutputVariablesMap_key *smithy.Schema
-
-var _OutputVariablesMap_value *smithy.Schema
-
-var OutputVariablesSizeExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariablesSizeExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var OutputVariablesSizeExceededException_message *smithy.Schema
-
-var _OutputVariablesValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OutputVariablesValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Percentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Percentage",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PipelineArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineArn",
-}, smithy.ShapeTypeString, 0)
-
-var PipelineContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineContext",
-}, smithy.ShapeTypeStructure, 5)
-var PipelineContext_pipelineName *smithy.Schema
-
-var PipelineContext_stage *smithy.Schema
-
-var PipelineContext_action *smithy.Schema
-
-var PipelineContext_pipelineArn *smithy.Schema
-
-var PipelineContext_pipelineExecutionId *smithy.Schema
-
-var PipelineDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineDeclaration",
-}, smithy.ShapeTypeStructure, 10)
-var PipelineDeclaration_name *smithy.Schema
-
-var PipelineDeclaration_roleArn *smithy.Schema
-
-var PipelineDeclaration_artifactStore *smithy.Schema
-
-var PipelineDeclaration_artifactStores *smithy.Schema
-
-var PipelineDeclaration_stages *smithy.Schema
-
-var PipelineDeclaration_version *smithy.Schema
-
-var PipelineDeclaration_executionMode *smithy.Schema
-
-var PipelineDeclaration_pipelineType *smithy.Schema
-
-var PipelineDeclaration_variables *smithy.Schema
-
-var PipelineDeclaration_triggers *smithy.Schema
-
-var PipelineExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecution",
-}, smithy.ShapeTypeStructure, 11)
-var PipelineExecution_pipelineName *smithy.Schema
-
-var PipelineExecution_pipelineVersion *smithy.Schema
-
-var PipelineExecution_pipelineExecutionId *smithy.Schema
-
-var PipelineExecution_status *smithy.Schema
-
-var PipelineExecution_statusSummary *smithy.Schema
-
-var PipelineExecution_artifactRevisions *smithy.Schema
-
-var PipelineExecution_variables *smithy.Schema
-
-var PipelineExecution_trigger *smithy.Schema
-
-var PipelineExecution_executionMode *smithy.Schema
-
-var PipelineExecution_executionType *smithy.Schema
-
-var PipelineExecution_rollbackMetadata *smithy.Schema
-
-var PipelineExecutionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionFilter",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineExecutionFilter_succeededInStage *smithy.Schema
-
-var _PipelineExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var PipelineExecutionNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineExecutionNotFoundException_message *smithy.Schema
-
-var PipelineExecutionNotStoppableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionNotStoppableException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineExecutionNotStoppableException_message *smithy.Schema
-
-var PipelineExecutionOutdatedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionOutdatedException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineExecutionOutdatedException_message *smithy.Schema
-
-var PipelineExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionStatus",
-}, smithy.ShapeTypeEnum, 7)
-var PipelineExecutionStatus_Cancelled *smithy.Schema
-
-var PipelineExecutionStatus_InProgress *smithy.Schema
-
-var PipelineExecutionStatus_Stopped *smithy.Schema
-
-var PipelineExecutionStatus_Stopping *smithy.Schema
-
-var PipelineExecutionStatus_Succeeded *smithy.Schema
-
-var PipelineExecutionStatus_Superseded *smithy.Schema
-
-var PipelineExecutionStatus_Failed *smithy.Schema
-
-var _PipelineExecutionStatusSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionStatusSummary",
-}, smithy.ShapeTypeString, 0)
-
-var PipelineExecutionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionSummary",
-}, smithy.ShapeTypeStructure, 11)
-var PipelineExecutionSummary_pipelineExecutionId *smithy.Schema
-
-var PipelineExecutionSummary_status *smithy.Schema
-
-var PipelineExecutionSummary_statusSummary *smithy.Schema
-
-var PipelineExecutionSummary_startTime *smithy.Schema
-
-var PipelineExecutionSummary_lastUpdateTime *smithy.Schema
-
-var PipelineExecutionSummary_sourceRevisions *smithy.Schema
-
-var PipelineExecutionSummary_trigger *smithy.Schema
-
-var PipelineExecutionSummary_stopTrigger *smithy.Schema
-
-var PipelineExecutionSummary_executionMode *smithy.Schema
-
-var PipelineExecutionSummary_executionType *smithy.Schema
-
-var PipelineExecutionSummary_rollbackMetadata *smithy.Schema
-
-var _PipelineExecutionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineExecutionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineExecutionSummaryList_member *smithy.Schema
-
-var _PipelineList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineList_member *smithy.Schema
-
-var PipelineMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineMetadata",
-}, smithy.ShapeTypeStructure, 4)
-var PipelineMetadata_pipelineArn *smithy.Schema
-
-var PipelineMetadata_created *smithy.Schema
-
-var PipelineMetadata_updated *smithy.Schema
-
-var PipelineMetadata_pollingDisabledAt *smithy.Schema
-
-var _PipelineName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineName",
-}, smithy.ShapeTypeString, 0)
-
-var PipelineNameInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineNameInUseException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineNameInUseException_message *smithy.Schema
-
-var PipelineNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineNotFoundException_message *smithy.Schema
-
-var PipelineRollbackMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineRollbackMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineRollbackMetadata_rollbackTargetPipelineExecutionId *smithy.Schema
-
-var _PipelineStageDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineStageDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineStageDeclarationList_member *smithy.Schema
-
-var PipelineSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineSummary",
-}, smithy.ShapeTypeStructure, 6)
-var PipelineSummary_name *smithy.Schema
-
-var PipelineSummary_version *smithy.Schema
-
-var PipelineSummary_pipelineType *smithy.Schema
-
-var PipelineSummary_executionMode *smithy.Schema
-
-var PipelineSummary_created *smithy.Schema
-
-var PipelineSummary_updated *smithy.Schema
-
-var PipelineTriggerDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineTriggerDeclaration",
-}, smithy.ShapeTypeStructure, 2)
-var PipelineTriggerDeclaration_providerType *smithy.Schema
-
-var PipelineTriggerDeclaration_gitConfiguration *smithy.Schema
-
-var _PipelineTriggerDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineTriggerDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineTriggerDeclarationList_member *smithy.Schema
-
-var PipelineTriggerProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineTriggerProviderType",
-}, smithy.ShapeTypeEnum, 1)
-var PipelineTriggerProviderType_CodeStarSourceConnection *smithy.Schema
-
-var PipelineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineType",
-}, smithy.ShapeTypeEnum, 2)
-var PipelineType_V1 *smithy.Schema
-
-var PipelineType_V2 *smithy.Schema
-
-var PipelineVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariable",
-}, smithy.ShapeTypeStructure, 2)
-var PipelineVariable_name *smithy.Schema
-
-var PipelineVariable_value *smithy.Schema
-
-var PipelineVariableDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableDeclaration",
-}, smithy.ShapeTypeStructure, 3)
-var PipelineVariableDeclaration_name *smithy.Schema
-
-var PipelineVariableDeclaration_defaultValue *smithy.Schema
-
-var PipelineVariableDeclaration_description *smithy.Schema
-
-var _PipelineVariableDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineVariableDeclarationList_member *smithy.Schema
-
-var _PipelineVariableDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _PipelineVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableList",
-}, smithy.ShapeTypeList, 1)
-var _PipelineVariableList_member *smithy.Schema
-
-var _PipelineVariableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableName",
-}, smithy.ShapeTypeString, 0)
-
-var _PipelineVariableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVariableValue",
-}, smithy.ShapeTypeString, 0)
-
-var _PipelineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVersion",
-}, smithy.ShapeTypeInteger, 0)
-
-var PipelineVersionNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PipelineVersionNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var PipelineVersionNotFoundException_message *smithy.Schema
-
-var _PolicyStatementsTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PolicyStatementsTemplate",
-}, smithy.ShapeTypeString, 0)
-
-var _PollingAccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollingAccountList",
-}, smithy.ShapeTypeList, 1)
-var _PollingAccountList_member *smithy.Schema
-
-var _PollingServicePrincipalList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollingServicePrincipalList",
-}, smithy.ShapeTypeList, 1)
-var _PollingServicePrincipalList_member *smithy.Schema
-
-var _PropertyDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PropertyDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryParamMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "QueryParamMap",
-}, smithy.ShapeTypeMap, 2)
-var _QueryParamMap_key *smithy.Schema
-
-var _QueryParamMap_value *smithy.Schema
-
-var RequestFailedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RequestFailedException",
-}, smithy.ShapeTypeStructure, 1)
-var RequestFailedException_message *smithy.Schema
-
-var _ResolvedActionConfigurationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResolvedActionConfigurationMap",
-}, smithy.ShapeTypeMap, 2)
-var _ResolvedActionConfigurationMap_key *smithy.Schema
-
-var _ResolvedActionConfigurationMap_value *smithy.Schema
-
-var ResolvedPipelineVariable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResolvedPipelineVariable",
-}, smithy.ShapeTypeStructure, 2)
-var ResolvedPipelineVariable_name *smithy.Schema
-
-var ResolvedPipelineVariable_resolvedValue *smithy.Schema
-
-var _ResolvedPipelineVariableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResolvedPipelineVariableList",
-}, smithy.ShapeTypeList, 1)
-var _ResolvedPipelineVariableList_member *smithy.Schema
-
-var _ResolvedRuleConfigurationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResolvedRuleConfigurationMap",
-}, smithy.ShapeTypeMap, 2)
-var _ResolvedRuleConfigurationMap_key *smithy.Schema
-
-var _ResolvedRuleConfigurationMap_value *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_message *smithy.Schema
-
-var Result = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Result",
-}, smithy.ShapeTypeEnum, 4)
-var Result_ROLLBACK *smithy.Schema
-
-var Result_FAIL *smithy.Schema
-
-var Result_RETRY *smithy.Schema
-
-var Result_SKIP *smithy.Schema
-
-var _RetryAttempt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryAttempt",
-}, smithy.ShapeTypeInteger, 0)
-
-var RetryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RetryConfiguration_retryMode *smithy.Schema
-
-var RetryStageMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryStageMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var RetryStageMetadata_autoStageRetryAttempt *smithy.Schema
-
-var RetryStageMetadata_manualStageRetryAttempt *smithy.Schema
-
-var RetryStageMetadata_latestRetryTrigger *smithy.Schema
-
-var RetryTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryTrigger",
-}, smithy.ShapeTypeEnum, 2)
-var RetryTrigger_AutomatedStageRetry *smithy.Schema
-
-var RetryTrigger_ManualStageRetry *smithy.Schema
-
-var _Revision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Revision",
-}, smithy.ShapeTypeString, 0)
-
-var _RevisionChangeIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RevisionChangeIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _RevisionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RevisionSummary",
-}, smithy.ShapeTypeString, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var RuleCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleCategory",
-}, smithy.ShapeTypeEnum, 1)
-var RuleCategory_Rule *smithy.Schema
-
-var _RuleConfigurationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleConfigurationMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationMap",
-}, smithy.ShapeTypeMap, 2)
-var _RuleConfigurationMap_key *smithy.Schema
-
-var _RuleConfigurationMap_value *smithy.Schema
-
-var RuleConfigurationProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationProperty",
-}, smithy.ShapeTypeStructure, 7)
-var RuleConfigurationProperty_name *smithy.Schema
-
-var RuleConfigurationProperty_required *smithy.Schema
-
-var RuleConfigurationProperty_key *smithy.Schema
-
-var RuleConfigurationProperty_secret *smithy.Schema
-
-var RuleConfigurationProperty_queryable *smithy.Schema
-
-var RuleConfigurationProperty_description *smithy.Schema
-
-var RuleConfigurationProperty_type *smithy.Schema
-
-var _RuleConfigurationPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _RuleConfigurationPropertyList_member *smithy.Schema
-
-var RuleConfigurationPropertyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationPropertyType",
-}, smithy.ShapeTypeEnum, 3)
-var RuleConfigurationPropertyType_String *smithy.Schema
-
-var RuleConfigurationPropertyType_Number *smithy.Schema
-
-var RuleConfigurationPropertyType_Boolean *smithy.Schema
-
-var _RuleConfigurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleConfigurationValue",
-}, smithy.ShapeTypeString, 0)
-
-var RuleDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleDeclaration",
-}, smithy.ShapeTypeStructure, 8)
-var RuleDeclaration_name *smithy.Schema
-
-var RuleDeclaration_ruleTypeId *smithy.Schema
-
-var RuleDeclaration_configuration *smithy.Schema
-
-var RuleDeclaration_commands *smithy.Schema
-
-var RuleDeclaration_inputArtifacts *smithy.Schema
-
-var RuleDeclaration_roleArn *smithy.Schema
-
-var RuleDeclaration_region *smithy.Schema
-
-var RuleDeclaration_timeoutInMinutes *smithy.Schema
-
-var _RuleDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _RuleDeclarationList_member *smithy.Schema
-
-var RuleExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecution",
-}, smithy.ShapeTypeStructure, 9)
-var RuleExecution_ruleExecutionId *smithy.Schema
-
-var RuleExecution_status *smithy.Schema
-
-var RuleExecution_summary *smithy.Schema
-
-var RuleExecution_lastStatusChange *smithy.Schema
-
-var RuleExecution_token *smithy.Schema
-
-var RuleExecution_lastUpdatedBy *smithy.Schema
-
-var RuleExecution_externalExecutionId *smithy.Schema
-
-var RuleExecution_externalExecutionUrl *smithy.Schema
-
-var RuleExecution_errorDetails *smithy.Schema
-
-var RuleExecutionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionDetail",
-}, smithy.ShapeTypeStructure, 11)
-var RuleExecutionDetail_pipelineExecutionId *smithy.Schema
-
-var RuleExecutionDetail_ruleExecutionId *smithy.Schema
-
-var RuleExecutionDetail_pipelineVersion *smithy.Schema
-
-var RuleExecutionDetail_stageName *smithy.Schema
-
-var RuleExecutionDetail_ruleName *smithy.Schema
-
-var RuleExecutionDetail_startTime *smithy.Schema
-
-var RuleExecutionDetail_lastUpdateTime *smithy.Schema
-
-var RuleExecutionDetail_updatedBy *smithy.Schema
-
-var RuleExecutionDetail_status *smithy.Schema
-
-var RuleExecutionDetail_input *smithy.Schema
-
-var RuleExecutionDetail_output *smithy.Schema
-
-var _RuleExecutionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _RuleExecutionDetailList_member *smithy.Schema
-
-var RuleExecutionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RuleExecutionFilter_pipelineExecutionId *smithy.Schema
-
-var RuleExecutionFilter_latestInPipelineExecution *smithy.Schema
-
-var _RuleExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var RuleExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionInput",
-}, smithy.ShapeTypeStructure, 6)
-var RuleExecutionInput_ruleTypeId *smithy.Schema
-
-var RuleExecutionInput_configuration *smithy.Schema
-
-var RuleExecutionInput_resolvedConfiguration *smithy.Schema
-
-var RuleExecutionInput_roleArn *smithy.Schema
-
-var RuleExecutionInput_region *smithy.Schema
-
-var RuleExecutionInput_inputArtifacts *smithy.Schema
-
-var RuleExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RuleExecutionOutput_executionResult *smithy.Schema
-
-var RuleExecutionResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionResult",
-}, smithy.ShapeTypeStructure, 4)
-var RuleExecutionResult_externalExecutionId *smithy.Schema
-
-var RuleExecutionResult_externalExecutionSummary *smithy.Schema
-
-var RuleExecutionResult_externalExecutionUrl *smithy.Schema
-
-var RuleExecutionResult_errorDetails *smithy.Schema
-
-var RuleExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var RuleExecutionStatus_InProgress *smithy.Schema
-
-var RuleExecutionStatus_Abandoned *smithy.Schema
-
-var RuleExecutionStatus_Succeeded *smithy.Schema
-
-var RuleExecutionStatus_Failed *smithy.Schema
-
-var _RuleExecutionToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleExecutionToken",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var RuleOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleOwner",
-}, smithy.ShapeTypeEnum, 1)
-var RuleOwner_AWS *smithy.Schema
-
-var _RuleProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleProvider",
-}, smithy.ShapeTypeString, 0)
-
-var RuleRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleRevision",
-}, smithy.ShapeTypeStructure, 3)
-var RuleRevision_revisionId *smithy.Schema
-
-var RuleRevision_revisionChangeId *smithy.Schema
-
-var RuleRevision_created *smithy.Schema
-
-var RuleState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleState",
-}, smithy.ShapeTypeStructure, 5)
-var RuleState_ruleName *smithy.Schema
-
-var RuleState_currentRevision *smithy.Schema
-
-var RuleState_latestExecution *smithy.Schema
-
-var RuleState_entityUrl *smithy.Schema
-
-var RuleState_revisionUrl *smithy.Schema
-
-var _RuleStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleStateList",
-}, smithy.ShapeTypeList, 1)
-var _RuleStateList_member *smithy.Schema
-
-var _RuleTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleTimeout",
-}, smithy.ShapeTypeInteger, 0)
-
-var RuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleType",
-}, smithy.ShapeTypeStructure, 4)
-var RuleType_id *smithy.Schema
-
-var RuleType_settings *smithy.Schema
-
-var RuleType_ruleConfigurationProperties *smithy.Schema
-
-var RuleType_inputArtifactDetails *smithy.Schema
-
-var RuleTypeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleTypeId",
-}, smithy.ShapeTypeStructure, 4)
-var RuleTypeId_category *smithy.Schema
-
-var RuleTypeId_owner *smithy.Schema
-
-var RuleTypeId_provider *smithy.Schema
-
-var RuleTypeId_version *smithy.Schema
-
-var _RuleTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RuleTypeList_member *smithy.Schema
-
-var RuleTypeSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RuleTypeSettings",
-}, smithy.ShapeTypeStructure, 4)
-var RuleTypeSettings_thirdPartyConfigurationUrl *smithy.Schema
-
-var RuleTypeSettings_entityUrlTemplate *smithy.Schema
-
-var RuleTypeSettings_executionUrlTemplate *smithy.Schema
-
-var RuleTypeSettings_revisionUrlTemplate *smithy.Schema
-
-var S3ArtifactLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3ArtifactLocation",
-}, smithy.ShapeTypeStructure, 2)
-var S3ArtifactLocation_bucketName *smithy.Schema
-
-var S3ArtifactLocation_objectKey *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucket *smithy.Schema
-
-var S3Location_key *smithy.Schema
-
-var _S3ObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "S3ObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretAccessKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SecretAccessKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ServicePrincipal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ServicePrincipal",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SessionToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SourceRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SourceRevision",
-}, smithy.ShapeTypeStructure, 4)
-var SourceRevision_actionName *smithy.Schema
-
-var SourceRevision_revisionId *smithy.Schema
-
-var SourceRevision_revisionSummary *smithy.Schema
-
-var SourceRevision_revisionUrl *smithy.Schema
-
-var _SourceRevisionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SourceRevisionList",
-}, smithy.ShapeTypeList, 1)
-var _SourceRevisionList_member *smithy.Schema
-
-var SourceRevisionOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SourceRevisionOverride",
-}, smithy.ShapeTypeStructure, 3)
-var SourceRevisionOverride_actionName *smithy.Schema
-
-var SourceRevisionOverride_revisionType *smithy.Schema
-
-var SourceRevisionOverride_revisionValue *smithy.Schema
-
-var _SourceRevisionOverrideList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SourceRevisionOverrideList",
-}, smithy.ShapeTypeList, 1)
-var _SourceRevisionOverrideList_member *smithy.Schema
-
-var SourceRevisionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SourceRevisionType",
-}, smithy.ShapeTypeEnum, 4)
-var SourceRevisionType_COMMIT_ID *smithy.Schema
-
-var SourceRevisionType_IMAGE_DIGEST *smithy.Schema
-
-var SourceRevisionType_S3_OBJECT_VERSION_ID *smithy.Schema
-
-var SourceRevisionType_S3_OBJECT_KEY *smithy.Schema
-
-var _StageActionDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageActionDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _StageActionDeclarationList_member *smithy.Schema
-
-var _StageBlockerDeclarationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageBlockerDeclarationList",
-}, smithy.ShapeTypeList, 1)
-var _StageBlockerDeclarationList_member *smithy.Schema
-
-var StageConditionsExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageConditionsExecution",
-}, smithy.ShapeTypeStructure, 2)
-var StageConditionsExecution_status *smithy.Schema
-
-var StageConditionsExecution_summary *smithy.Schema
-
-var StageConditionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageConditionState",
-}, smithy.ShapeTypeStructure, 2)
-var StageConditionState_latestExecution *smithy.Schema
-
-var StageConditionState_conditionStates *smithy.Schema
-
-var StageContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageContext",
-}, smithy.ShapeTypeStructure, 1)
-var StageContext_name *smithy.Schema
-
-var StageDeclaration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageDeclaration",
-}, smithy.ShapeTypeStructure, 6)
-var StageDeclaration_name *smithy.Schema
-
-var StageDeclaration_blockers *smithy.Schema
-
-var StageDeclaration_actions *smithy.Schema
-
-var StageDeclaration_onFailure *smithy.Schema
-
-var StageDeclaration_onSuccess *smithy.Schema
-
-var StageDeclaration_beforeEntry *smithy.Schema
-
-var StageExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageExecution",
-}, smithy.ShapeTypeStructure, 3)
-var StageExecution_pipelineExecutionId *smithy.Schema
-
-var StageExecution_status *smithy.Schema
-
-var StageExecution_type *smithy.Schema
-
-var _StageExecutionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageExecutionList",
-}, smithy.ShapeTypeList, 1)
-var _StageExecutionList_member *smithy.Schema
-
-var StageExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageExecutionStatus",
-}, smithy.ShapeTypeEnum, 7)
-var StageExecutionStatus_Cancelled *smithy.Schema
-
-var StageExecutionStatus_InProgress *smithy.Schema
-
-var StageExecutionStatus_Failed *smithy.Schema
-
-var StageExecutionStatus_Stopped *smithy.Schema
-
-var StageExecutionStatus_Stopping *smithy.Schema
-
-var StageExecutionStatus_Succeeded *smithy.Schema
-
-var StageExecutionStatus_Skipped *smithy.Schema
-
-var _StageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageName",
-}, smithy.ShapeTypeString, 0)
-
-var StageNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var StageNotFoundException_message *smithy.Schema
-
-var StageNotRetryableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageNotRetryableException",
-}, smithy.ShapeTypeStructure, 1)
-var StageNotRetryableException_message *smithy.Schema
-
-var StageRetryMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageRetryMode",
-}, smithy.ShapeTypeEnum, 2)
-var StageRetryMode_FAILED_ACTIONS *smithy.Schema
-
-var StageRetryMode_ALL_ACTIONS *smithy.Schema
-
-var StageState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageState",
-}, smithy.ShapeTypeStructure, 10)
-var StageState_stageName *smithy.Schema
-
-var StageState_inboundExecution *smithy.Schema
-
-var StageState_inboundExecutions *smithy.Schema
-
-var StageState_inboundTransitionState *smithy.Schema
-
-var StageState_actionStates *smithy.Schema
-
-var StageState_latestExecution *smithy.Schema
-
-var StageState_beforeEntryConditionState *smithy.Schema
-
-var StageState_onSuccessConditionState *smithy.Schema
-
-var StageState_onFailureConditionState *smithy.Schema
-
-var StageState_retryStageMetadata *smithy.Schema
-
-var _StageStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageStateList",
-}, smithy.ShapeTypeList, 1)
-var _StageStateList_member *smithy.Schema
-
-var StageTransitionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StageTransitionType",
-}, smithy.ShapeTypeEnum, 2)
-var StageTransitionType_Inbound *smithy.Schema
-
-var StageTransitionType_Outbound *smithy.Schema
-
-var StartTimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StartTimeRange",
-}, smithy.ShapeTypeEnum, 2)
-var StartTimeRange_Latest *smithy.Schema
-
-var StartTimeRange_All *smithy.Schema
-
-var StopExecutionTrigger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StopExecutionTrigger",
-}, smithy.ShapeTypeStructure, 1)
-var StopExecutionTrigger_reason *smithy.Schema
-
-var _StopPipelineExecutionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StopPipelineExecutionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var SucceededInStageFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SucceededInStageFilter",
-}, smithy.ShapeTypeStructure, 1)
-var SucceededInStageFilter_stageName *smithy.Schema
-
-var SuccessConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "SuccessConditions",
-}, smithy.ShapeTypeStructure, 1)
-var SuccessConditions_conditions *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TargetFilter",
-}, smithy.ShapeTypeStructure, 2)
-var TargetFilter_name *smithy.Schema
-
-var TargetFilter_values *smithy.Schema
-
-var _TargetFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TargetFilterList",
-}, smithy.ShapeTypeList, 1)
-var _TargetFilterList_member *smithy.Schema
-
-var TargetFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TargetFilterName",
-}, smithy.ShapeTypeEnum, 1)
-var TargetFilterName_TARGET_STATUS *smithy.Schema
-
-var _TargetFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TargetFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetFilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TargetFilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _TargetFilterValueList_member *smithy.Schema
-
-var ThirdPartyJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ThirdPartyJob",
-}, smithy.ShapeTypeStructure, 2)
-var ThirdPartyJob_clientId *smithy.Schema
-
-var ThirdPartyJob_jobId *smithy.Schema
-
-var ThirdPartyJobData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ThirdPartyJobData",
-}, smithy.ShapeTypeStructure, 8)
-var ThirdPartyJobData_actionTypeId *smithy.Schema
-
-var ThirdPartyJobData_actionConfiguration *smithy.Schema
-
-var ThirdPartyJobData_pipelineContext *smithy.Schema
-
-var ThirdPartyJobData_inputArtifacts *smithy.Schema
-
-var ThirdPartyJobData_outputArtifacts *smithy.Schema
-
-var ThirdPartyJobData_artifactCredentials *smithy.Schema
-
-var ThirdPartyJobData_continuationToken *smithy.Schema
-
-var ThirdPartyJobData_encryptionKey *smithy.Schema
-
-var ThirdPartyJobDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ThirdPartyJobDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ThirdPartyJobDetails_id *smithy.Schema
-
-var ThirdPartyJobDetails_data *smithy.Schema
-
-var ThirdPartyJobDetails_nonce *smithy.Schema
-
-var _ThirdPartyJobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ThirdPartyJobId",
-}, smithy.ShapeTypeString, 0)
-
-var _ThirdPartyJobList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ThirdPartyJobList",
-}, smithy.ShapeTypeList, 1)
-var _ThirdPartyJobList_member *smithy.Schema
-
-var _Time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Time",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1)
-var TooManyTagsException_message *smithy.Schema
-
-var TransitionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TransitionState",
-}, smithy.ShapeTypeStructure, 4)
-var TransitionState_enabled *smithy.Schema
-
-var TransitionState_lastChangedBy *smithy.Schema
-
-var TransitionState_lastChangedAt *smithy.Schema
-
-var TransitionState_disabledReason *smithy.Schema
-
-var _TriggerDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TriggerDetail",
-}, smithy.ShapeTypeString, 0)
-
-var TriggerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TriggerType",
-}, smithy.ShapeTypeEnum, 9)
-var TriggerType_CreatePipeline *smithy.Schema
-
-var TriggerType_StartPipelineExecution *smithy.Schema
-
-var TriggerType_PollForSourceChanges *smithy.Schema
-
-var TriggerType_Webhook *smithy.Schema
-
-var TriggerType_CloudWatchEvent *smithy.Schema
-
-var TriggerType_PutActionRevision *smithy.Schema
-
-var TriggerType_WebhookV2 *smithy.Schema
-
-var TriggerType_ManualRollback *smithy.Schema
-
-var TriggerType_AutomatedRollback *smithy.Schema
-
-var UnableToRollbackStageException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UnableToRollbackStageException",
-}, smithy.ShapeTypeStructure, 1)
-var UnableToRollbackStageException_message *smithy.Schema
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var _UrlTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UrlTemplate",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var ValidationException_message *smithy.Schema
-
-var _Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "Version",
-}, smithy.ShapeTypeString, 0)
-
-var _WebhookArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookArn",
-}, smithy.ShapeTypeString, 0)
-
-var WebhookAuthConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookAuthConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var WebhookAuthConfiguration_AllowedIPRange *smithy.Schema
-
-var WebhookAuthConfiguration_SecretToken *smithy.Schema
-
-var _WebhookAuthConfigurationAllowedIPRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookAuthConfigurationAllowedIPRange",
-}, smithy.ShapeTypeString, 0)
-
-var _WebhookAuthConfigurationSecretToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookAuthConfigurationSecretToken",
-}, smithy.ShapeTypeString, 0)
-
-var WebhookAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookAuthenticationType",
-}, smithy.ShapeTypeEnum, 3)
-var WebhookAuthenticationType_GITHUB_HMAC *smithy.Schema
-
-var WebhookAuthenticationType_IP *smithy.Schema
-
-var WebhookAuthenticationType_UNAUTHENTICATED *smithy.Schema
-
-var WebhookDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookDefinition",
-}, smithy.ShapeTypeStructure, 6)
-var WebhookDefinition_name *smithy.Schema
-
-var WebhookDefinition_targetPipeline *smithy.Schema
-
-var WebhookDefinition_targetAction *smithy.Schema
-
-var WebhookDefinition_filters *smithy.Schema
-
-var WebhookDefinition_authentication *smithy.Schema
-
-var WebhookDefinition_authenticationConfiguration *smithy.Schema
-
-var _WebhookErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _WebhookErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var WebhookFilterRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookFilterRule",
-}, smithy.ShapeTypeStructure, 2)
-var WebhookFilterRule_jsonPath *smithy.Schema
-
-var WebhookFilterRule_matchEquals *smithy.Schema
-
-var _WebhookFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookFilters",
-}, smithy.ShapeTypeList, 1)
-var _WebhookFilters_member *smithy.Schema
-
-var _WebhookLastTriggered = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookLastTriggered",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _WebhookList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookList",
-}, smithy.ShapeTypeList, 1)
-var _WebhookList_member *smithy.Schema
-
-var _WebhookName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookName",
-}, smithy.ShapeTypeString, 0)
-
-var WebhookNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookNotFoundException",
-}, smithy.ShapeTypeStructure, 0)
-
-var _WebhookUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "WebhookUrl",
-}, smithy.ShapeTypeString, 0)
-
-var AcknowledgeJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeJobInput",
-}, smithy.ShapeTypeStructure, 2)
-var AcknowledgeJobInput_jobId *smithy.Schema
-
-var AcknowledgeJobInput_nonce *smithy.Schema
-
-var AcknowledgeJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AcknowledgeJobOutput_status *smithy.Schema
-
-var AcknowledgeThirdPartyJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeThirdPartyJobInput",
-}, smithy.ShapeTypeStructure, 3)
-var AcknowledgeThirdPartyJobInput_jobId *smithy.Schema
-
-var AcknowledgeThirdPartyJobInput_nonce *smithy.Schema
-
-var AcknowledgeThirdPartyJobInput_clientToken *smithy.Schema
-
-var AcknowledgeThirdPartyJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "AcknowledgeThirdPartyJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AcknowledgeThirdPartyJobOutput_status *smithy.Schema
-
-var CreateCustomActionTypeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreateCustomActionTypeInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateCustomActionTypeInput_category *smithy.Schema
-
-var CreateCustomActionTypeInput_provider *smithy.Schema
-
-var CreateCustomActionTypeInput_version *smithy.Schema
-
-var CreateCustomActionTypeInput_settings *smithy.Schema
-
-var CreateCustomActionTypeInput_configurationProperties *smithy.Schema
-
-var CreateCustomActionTypeInput_inputArtifactDetails *smithy.Schema
-
-var CreateCustomActionTypeInput_outputArtifactDetails *smithy.Schema
-
-var CreateCustomActionTypeInput_tags *smithy.Schema
-
-var CreateCustomActionTypeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreateCustomActionTypeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCustomActionTypeOutput_actionType *smithy.Schema
-
-var CreateCustomActionTypeOutput_tags *smithy.Schema
-
-var CreatePipelineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreatePipelineInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePipelineInput_pipeline *smithy.Schema
-
-var CreatePipelineInput_tags *smithy.Schema
-
-var CreatePipelineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "CreatePipelineOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePipelineOutput_pipeline *smithy.Schema
-
-var CreatePipelineOutput_tags *smithy.Schema
-
-var DeleteCustomActionTypeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeleteCustomActionTypeInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteCustomActionTypeInput_category *smithy.Schema
-
-var DeleteCustomActionTypeInput_provider *smithy.Schema
-
-var DeleteCustomActionTypeInput_version *smithy.Schema
-
-var DeletePipelineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeletePipelineInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePipelineInput_name *smithy.Schema
-
-var DeleteWebhookInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeleteWebhookInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWebhookInput_name *smithy.Schema
-
-var DeleteWebhookOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeleteWebhookOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterWebhookWithThirdPartyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeregisterWebhookWithThirdPartyInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeregisterWebhookWithThirdPartyInput_webhookName *smithy.Schema
-
-var DeregisterWebhookWithThirdPartyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DeregisterWebhookWithThirdPartyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisableStageTransitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "DisableStageTransitionInput",
-}, smithy.ShapeTypeStructure, 4)
-var DisableStageTransitionInput_pipelineName *smithy.Schema
-
-var DisableStageTransitionInput_stageName *smithy.Schema
-
-var DisableStageTransitionInput_transitionType *smithy.Schema
-
-var DisableStageTransitionInput_reason *smithy.Schema
-
-var EnableStageTransitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "EnableStageTransitionInput",
-}, smithy.ShapeTypeStructure, 3)
-var EnableStageTransitionInput_pipelineName *smithy.Schema
-
-var EnableStageTransitionInput_stageName *smithy.Schema
-
-var EnableStageTransitionInput_transitionType *smithy.Schema
-
-var GetActionTypeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetActionTypeInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetActionTypeInput_category *smithy.Schema
-
-var GetActionTypeInput_owner *smithy.Schema
-
-var GetActionTypeInput_provider *smithy.Schema
-
-var GetActionTypeInput_version *smithy.Schema
-
-var GetActionTypeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetActionTypeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetActionTypeOutput_actionType *smithy.Schema
-
-var GetJobDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetJobDetailsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobDetailsInput_jobId *smithy.Schema
-
-var GetJobDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetJobDetailsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetJobDetailsOutput_jobDetails *smithy.Schema
-
-var GetPipelineExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineExecutionInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPipelineExecutionInput_pipelineName *smithy.Schema
-
-var GetPipelineExecutionInput_pipelineExecutionId *smithy.Schema
-
-var GetPipelineExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPipelineExecutionOutput_pipelineExecution *smithy.Schema
-
-var GetPipelineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPipelineInput_name *smithy.Schema
-
-var GetPipelineInput_version *smithy.Schema
-
-var GetPipelineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPipelineOutput_pipeline *smithy.Schema
-
-var GetPipelineOutput_metadata *smithy.Schema
-
-var GetPipelineStateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineStateInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPipelineStateInput_name *smithy.Schema
-
-var GetPipelineStateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetPipelineStateOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetPipelineStateOutput_pipelineName *smithy.Schema
-
-var GetPipelineStateOutput_pipelineVersion *smithy.Schema
-
-var GetPipelineStateOutput_stageStates *smithy.Schema
-
-var GetPipelineStateOutput_created *smithy.Schema
-
-var GetPipelineStateOutput_updated *smithy.Schema
-
-var GetThirdPartyJobDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetThirdPartyJobDetailsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetThirdPartyJobDetailsInput_jobId *smithy.Schema
-
-var GetThirdPartyJobDetailsInput_clientToken *smithy.Schema
-
-var GetThirdPartyJobDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "GetThirdPartyJobDetailsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetThirdPartyJobDetailsOutput_jobDetails *smithy.Schema
-
-var ListActionExecutionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionExecutionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListActionExecutionsInput_pipelineName *smithy.Schema
-
-var ListActionExecutionsInput_filter *smithy.Schema
-
-var ListActionExecutionsInput_maxResults *smithy.Schema
-
-var ListActionExecutionsInput_nextToken *smithy.Schema
-
-var ListActionExecutionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionExecutionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListActionExecutionsOutput_actionExecutionDetails *smithy.Schema
-
-var ListActionExecutionsOutput_nextToken *smithy.Schema
-
-var ListActionTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionTypesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListActionTypesInput_actionOwnerFilter *smithy.Schema
-
-var ListActionTypesInput_nextToken *smithy.Schema
-
-var ListActionTypesInput_regionFilter *smithy.Schema
-
-var ListActionTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListActionTypesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListActionTypesOutput_actionTypes *smithy.Schema
-
-var ListActionTypesOutput_nextToken *smithy.Schema
-
-var ListDeployActionExecutionTargetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListDeployActionExecutionTargetsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListDeployActionExecutionTargetsInput_pipelineName *smithy.Schema
-
-var ListDeployActionExecutionTargetsInput_actionExecutionId *smithy.Schema
-
-var ListDeployActionExecutionTargetsInput_filters *smithy.Schema
-
-var ListDeployActionExecutionTargetsInput_maxResults *smithy.Schema
-
-var ListDeployActionExecutionTargetsInput_nextToken *smithy.Schema
-
-var ListDeployActionExecutionTargetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListDeployActionExecutionTargetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeployActionExecutionTargetsOutput_targets *smithy.Schema
-
-var ListDeployActionExecutionTargetsOutput_nextToken *smithy.Schema
-
-var ListPipelineExecutionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelineExecutionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPipelineExecutionsInput_pipelineName *smithy.Schema
-
-var ListPipelineExecutionsInput_maxResults *smithy.Schema
-
-var ListPipelineExecutionsInput_filter *smithy.Schema
-
-var ListPipelineExecutionsInput_nextToken *smithy.Schema
-
-var ListPipelineExecutionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelineExecutionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPipelineExecutionsOutput_pipelineExecutionSummaries *smithy.Schema
-
-var ListPipelineExecutionsOutput_nextToken *smithy.Schema
-
-var ListPipelinesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelinesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPipelinesInput_nextToken *smithy.Schema
-
-var ListPipelinesInput_maxResults *smithy.Schema
-
-var ListPipelinesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListPipelinesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPipelinesOutput_pipelines *smithy.Schema
-
-var ListPipelinesOutput_nextToken *smithy.Schema
-
-var ListRuleExecutionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleExecutionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListRuleExecutionsInput_pipelineName *smithy.Schema
-
-var ListRuleExecutionsInput_filter *smithy.Schema
-
-var ListRuleExecutionsInput_maxResults *smithy.Schema
-
-var ListRuleExecutionsInput_nextToken *smithy.Schema
-
-var ListRuleExecutionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleExecutionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuleExecutionsOutput_ruleExecutionDetails *smithy.Schema
-
-var ListRuleExecutionsOutput_nextToken *smithy.Schema
-
-var ListRuleTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleTypesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuleTypesInput_ruleOwnerFilter *smithy.Schema
-
-var ListRuleTypesInput_regionFilter *smithy.Schema
-
-var ListRuleTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListRuleTypesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListRuleTypesOutput_ruleTypes *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceInput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput_maxResults *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var ListTagsForResourceOutput_nextToken *smithy.Schema
-
-var ListWebhooksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListWebhooksInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListWebhooksInput_NextToken *smithy.Schema
-
-var ListWebhooksInput_MaxResults *smithy.Schema
-
-var ListWebhooksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "ListWebhooksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListWebhooksOutput_webhooks *smithy.Schema
-
-var ListWebhooksOutput_NextToken *smithy.Schema
-
-var OverrideStageConditionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "OverrideStageConditionInput",
-}, smithy.ShapeTypeStructure, 4)
-var OverrideStageConditionInput_pipelineName *smithy.Schema
-
-var OverrideStageConditionInput_stageName *smithy.Schema
-
-var OverrideStageConditionInput_pipelineExecutionId *smithy.Schema
-
-var OverrideStageConditionInput_conditionType *smithy.Schema
-
-var PollForJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForJobsInput",
-}, smithy.ShapeTypeStructure, 3)
-var PollForJobsInput_actionTypeId *smithy.Schema
-
-var PollForJobsInput_maxBatchSize *smithy.Schema
-
-var PollForJobsInput_queryParam *smithy.Schema
-
-var PollForJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForJobsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PollForJobsOutput_jobs *smithy.Schema
-
-var PollForThirdPartyJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForThirdPartyJobsInput",
-}, smithy.ShapeTypeStructure, 2)
-var PollForThirdPartyJobsInput_actionTypeId *smithy.Schema
-
-var PollForThirdPartyJobsInput_maxBatchSize *smithy.Schema
-
-var PollForThirdPartyJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PollForThirdPartyJobsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PollForThirdPartyJobsOutput_jobs *smithy.Schema
-
-var PutActionRevisionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutActionRevisionInput",
-}, smithy.ShapeTypeStructure, 4)
-var PutActionRevisionInput_pipelineName *smithy.Schema
-
-var PutActionRevisionInput_stageName *smithy.Schema
-
-var PutActionRevisionInput_actionName *smithy.Schema
-
-var PutActionRevisionInput_actionRevision *smithy.Schema
-
-var PutActionRevisionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutActionRevisionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var PutActionRevisionOutput_newRevision *smithy.Schema
-
-var PutActionRevisionOutput_pipelineExecutionId *smithy.Schema
-
-var PutApprovalResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutApprovalResultInput",
-}, smithy.ShapeTypeStructure, 5)
-var PutApprovalResultInput_pipelineName *smithy.Schema
-
-var PutApprovalResultInput_stageName *smithy.Schema
-
-var PutApprovalResultInput_actionName *smithy.Schema
-
-var PutApprovalResultInput_result *smithy.Schema
-
-var PutApprovalResultInput_token *smithy.Schema
-
-var PutApprovalResultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutApprovalResultOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutApprovalResultOutput_approvedAt *smithy.Schema
-
-var PutJobFailureResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutJobFailureResultInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutJobFailureResultInput_jobId *smithy.Schema
-
-var PutJobFailureResultInput_failureDetails *smithy.Schema
-
-var PutJobSuccessResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutJobSuccessResultInput",
-}, smithy.ShapeTypeStructure, 5)
-var PutJobSuccessResultInput_jobId *smithy.Schema
-
-var PutJobSuccessResultInput_currentRevision *smithy.Schema
-
-var PutJobSuccessResultInput_continuationToken *smithy.Schema
-
-var PutJobSuccessResultInput_executionDetails *smithy.Schema
-
-var PutJobSuccessResultInput_outputVariables *smithy.Schema
-
-var PutThirdPartyJobFailureResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutThirdPartyJobFailureResultInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutThirdPartyJobFailureResultInput_jobId *smithy.Schema
-
-var PutThirdPartyJobFailureResultInput_clientToken *smithy.Schema
-
-var PutThirdPartyJobFailureResultInput_failureDetails *smithy.Schema
-
-var PutThirdPartyJobSuccessResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutThirdPartyJobSuccessResultInput",
-}, smithy.ShapeTypeStructure, 5)
-var PutThirdPartyJobSuccessResultInput_jobId *smithy.Schema
-
-var PutThirdPartyJobSuccessResultInput_clientToken *smithy.Schema
-
-var PutThirdPartyJobSuccessResultInput_currentRevision *smithy.Schema
-
-var PutThirdPartyJobSuccessResultInput_continuationToken *smithy.Schema
-
-var PutThirdPartyJobSuccessResultInput_executionDetails *smithy.Schema
-
-var PutWebhookInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutWebhookInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutWebhookInput_webhook *smithy.Schema
-
-var PutWebhookInput_tags *smithy.Schema
-
-var PutWebhookOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "PutWebhookOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutWebhookOutput_webhook *smithy.Schema
-
-var RegisterWebhookWithThirdPartyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RegisterWebhookWithThirdPartyInput",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterWebhookWithThirdPartyInput_webhookName *smithy.Schema
-
-var RegisterWebhookWithThirdPartyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RegisterWebhookWithThirdPartyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var RetryStageExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryStageExecutionInput",
-}, smithy.ShapeTypeStructure, 4)
-var RetryStageExecutionInput_pipelineName *smithy.Schema
-
-var RetryStageExecutionInput_stageName *smithy.Schema
-
-var RetryStageExecutionInput_pipelineExecutionId *smithy.Schema
-
-var RetryStageExecutionInput_retryMode *smithy.Schema
-
-var RetryStageExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RetryStageExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RetryStageExecutionOutput_pipelineExecutionId *smithy.Schema
-
-var RollbackStageInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RollbackStageInput",
-}, smithy.ShapeTypeStructure, 3)
-var RollbackStageInput_pipelineName *smithy.Schema
-
-var RollbackStageInput_stageName *smithy.Schema
-
-var RollbackStageInput_targetPipelineExecutionId *smithy.Schema
-
-var RollbackStageOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "RollbackStageOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RollbackStageOutput_pipelineExecutionId *smithy.Schema
-
-var StartPipelineExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StartPipelineExecutionInput",
-}, smithy.ShapeTypeStructure, 4)
-var StartPipelineExecutionInput_name *smithy.Schema
-
-var StartPipelineExecutionInput_variables *smithy.Schema
-
-var StartPipelineExecutionInput_clientRequestToken *smithy.Schema
-
-var StartPipelineExecutionInput_sourceRevisions *smithy.Schema
-
-var StartPipelineExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StartPipelineExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartPipelineExecutionOutput_pipelineExecutionId *smithy.Schema
-
-var StopPipelineExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StopPipelineExecutionInput",
-}, smithy.ShapeTypeStructure, 4)
-var StopPipelineExecutionInput_pipelineName *smithy.Schema
-
-var StopPipelineExecutionInput_pipelineExecutionId *smithy.Schema
-
-var StopPipelineExecutionInput_abandon *smithy.Schema
-
-var StopPipelineExecutionInput_reason *smithy.Schema
-
-var StopPipelineExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "StopPipelineExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StopPipelineExecutionOutput_pipelineExecutionId *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateActionTypeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UpdateActionTypeInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateActionTypeInput_actionType *smithy.Schema
-
-var UpdatePipelineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UpdatePipelineInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePipelineInput_pipeline *smithy.Schema
-
-var UpdatePipelineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codepipeline",
-	Name:      "UpdatePipelineOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePipelineOutput_pipeline *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ActionCategory_Source = ActionCategory.AddMember("Source", smithyprelude.Unit)
-
-	ActionCategory_Build = ActionCategory.AddMember("Build", smithyprelude.Unit)
-
-	ActionCategory_Deploy = ActionCategory.AddMember("Deploy", smithyprelude.Unit)
-
-	ActionCategory_Test = ActionCategory.AddMember("Test", smithyprelude.Unit)
-
-	ActionCategory_Invoke = ActionCategory.AddMember("Invoke", smithyprelude.Unit)
-
-	ActionCategory_Approval = ActionCategory.AddMember("Approval", smithyprelude.Unit)
-
-	ActionCategory_Compute = ActionCategory.AddMember("Compute", smithyprelude.Unit)
-
-	_ActionConfigurationMap_key = _ActionConfigurationMap.AddMember("key", _ActionConfigurationKey)
-
-	_ActionConfigurationMap_value = _ActionConfigurationMap.AddMember("value", _ActionConfigurationValue)
-
-	ActionConfiguration_configuration = ActionConfiguration.AddMember("configuration", _ActionConfigurationMap)
-
-	ActionConfigurationPropertyType_String = ActionConfigurationPropertyType.AddMember("String", smithyprelude.Unit)
-
-	ActionConfigurationPropertyType_Number = ActionConfigurationPropertyType.AddMember("Number", smithyprelude.Unit)
-
-	ActionConfigurationPropertyType_Boolean = ActionConfigurationPropertyType.AddMember("Boolean", smithyprelude.Unit)
-
-	ActionConfigurationProperty_name = ActionConfigurationProperty.AddMember("name", _ActionConfigurationKey)
-
-	ActionConfigurationProperty_required = ActionConfigurationProperty.AddMember("required", _Boolean)
-
-	ActionConfigurationProperty_key = ActionConfigurationProperty.AddMember("key", _Boolean)
-
-	ActionConfigurationProperty_secret = ActionConfigurationProperty.AddMember("secret", _Boolean)
-
-	ActionConfigurationProperty_queryable = ActionConfigurationProperty.AddMember("queryable", _Boolean)
-
-	ActionConfigurationProperty_description = ActionConfigurationProperty.AddMember("description", _Description)
-
-	ActionConfigurationProperty_type = ActionConfigurationProperty.AddMember("type", ActionConfigurationPropertyType)
-
-	_ActionConfigurationPropertyList_member = _ActionConfigurationPropertyList.AddMember("member", ActionConfigurationProperty)
-
-	ActionContext_name = ActionContext.AddMember("name", _ActionName)
-
-	ActionContext_actionExecutionId = ActionContext.AddMember("actionExecutionId", _ActionExecutionId)
-
-	ActionOwner_AWS = ActionOwner.AddMember("AWS", smithyprelude.Unit)
-
-	ActionOwner_ThirdParty = ActionOwner.AddMember("ThirdParty", smithyprelude.Unit)
-
-	ActionOwner_Custom = ActionOwner.AddMember("Custom", smithyprelude.Unit)
-
-	ActionTypeId_category = ActionTypeId.AddMember("category", ActionCategory)
-
-	ActionTypeId_owner = ActionTypeId.AddMember("owner", ActionOwner)
-
-	ActionTypeId_provider = ActionTypeId.AddMember("provider", _ActionProvider)
-
-	ActionTypeId_version = ActionTypeId.AddMember("version", _Version)
-
-	_CommandList_member = _CommandList.AddMember("member", _Command)
-
-	_FilePathList_member = _FilePathList.AddMember("member", _FilePath)
-
-	OutputArtifact_name = OutputArtifact.AddMember("name", _ArtifactName)
-
-	OutputArtifact_files = OutputArtifact.AddMember("files", _FilePathList)
-
-	_OutputArtifactList_member = _OutputArtifactList.AddMember("member", OutputArtifact)
-
-	InputArtifact_name = InputArtifact.AddMember("name", _ArtifactName)
-
-	_InputArtifactList_member = _InputArtifactList.AddMember("member", InputArtifact)
-
-	_OutputVariableList_member = _OutputVariableList.AddMember("member", _OutputVariable)
-
-	EnvironmentVariableType_PLAINTEXT = EnvironmentVariableType.AddMember("PLAINTEXT", smithyprelude.Unit)
-
-	EnvironmentVariableType_SECRETS_MANAGER = EnvironmentVariableType.AddMember("SECRETS_MANAGER", smithyprelude.Unit)
-
-	EnvironmentVariable_name = EnvironmentVariable.AddMember("name", _EnvironmentVariableName)
-
-	EnvironmentVariable_value = EnvironmentVariable.AddMember("value", _EnvironmentVariableValue)
-
-	EnvironmentVariable_type = EnvironmentVariable.AddMember("type", EnvironmentVariableType)
-
-	_EnvironmentVariableList_member = _EnvironmentVariableList.AddMember("member", EnvironmentVariable)
-
-	ActionDeclaration_name = ActionDeclaration.AddMember("name", _ActionName)
-
-	ActionDeclaration_actionTypeId = ActionDeclaration.AddMember("actionTypeId", ActionTypeId)
-
-	ActionDeclaration_runOrder = ActionDeclaration.AddMember("runOrder", _ActionRunOrder)
-
-	ActionDeclaration_configuration = ActionDeclaration.AddMember("configuration", _ActionConfigurationMap)
-
-	ActionDeclaration_commands = ActionDeclaration.AddMember("commands", _CommandList)
-
-	ActionDeclaration_outputArtifacts = ActionDeclaration.AddMember("outputArtifacts", _OutputArtifactList)
-
-	ActionDeclaration_inputArtifacts = ActionDeclaration.AddMember("inputArtifacts", _InputArtifactList)
-
-	ActionDeclaration_outputVariables = ActionDeclaration.AddMember("outputVariables", _OutputVariableList)
-
-	ActionDeclaration_roleArn = ActionDeclaration.AddMember("roleArn", _RoleArn)
-
-	ActionDeclaration_region = ActionDeclaration.AddMember("region", _AWSRegionName)
-
-	ActionDeclaration_namespace = ActionDeclaration.AddMember("namespace", _ActionNamespace)
-
-	ActionDeclaration_timeoutInMinutes = ActionDeclaration.AddMember("timeoutInMinutes", _ActionTimeout)
-
-	ActionDeclaration_environmentVariables = ActionDeclaration.AddMember("environmentVariables", _EnvironmentVariableList)
-
-	ActionExecutionStatus_InProgress = ActionExecutionStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	ActionExecutionStatus_Abandoned = ActionExecutionStatus.AddMember("Abandoned", smithyprelude.Unit)
-
-	ActionExecutionStatus_Succeeded = ActionExecutionStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	ActionExecutionStatus_Failed = ActionExecutionStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ErrorDetails_code = ErrorDetails.AddMember("code", _Code)
-
-	ErrorDetails_message = ErrorDetails.AddMember("message", _Message)
-
-	ActionExecution_actionExecutionId = ActionExecution.AddMember("actionExecutionId", _ActionExecutionId)
-
-	ActionExecution_status = ActionExecution.AddMember("status", ActionExecutionStatus)
-
-	ActionExecution_summary = ActionExecution.AddMember("summary", _ExecutionSummary)
-
-	ActionExecution_lastStatusChange = ActionExecution.AddMember("lastStatusChange", _Timestamp)
-
-	ActionExecution_token = ActionExecution.AddMember("token", _ActionExecutionToken)
-
-	ActionExecution_lastUpdatedBy = ActionExecution.AddMember("lastUpdatedBy", _LastUpdatedBy)
-
-	ActionExecution_externalExecutionId = ActionExecution.AddMember("externalExecutionId", _ExecutionId)
-
-	ActionExecution_externalExecutionUrl = ActionExecution.AddMember("externalExecutionUrl", _Url)
-
-	ActionExecution_percentComplete = ActionExecution.AddMember("percentComplete", _Percentage)
-
-	ActionExecution_errorDetails = ActionExecution.AddMember("errorDetails", ErrorDetails)
-
-	ActionExecution_logStreamARN = ActionExecution.AddMember("logStreamARN", _LogStreamARN)
-
-	_ResolvedActionConfigurationMap_key = _ResolvedActionConfigurationMap.AddMember("key", _String)
-
-	_ResolvedActionConfigurationMap_value = _ResolvedActionConfigurationMap.AddMember("value", _String)
-
-	S3Location_bucket = S3Location.AddMember("bucket", _S3Bucket)
-
-	S3Location_key = S3Location.AddMember("key", _S3Key)
-
-	ArtifactDetail_name = ArtifactDetail.AddMember("name", _ArtifactName)
-
-	ArtifactDetail_s3location = ArtifactDetail.AddMember("s3location", S3Location)
-
-	_ArtifactDetailList_member = _ArtifactDetailList.AddMember("member", ArtifactDetail)
-
-	ActionExecutionInput_actionTypeId = ActionExecutionInput.AddMember("actionTypeId", ActionTypeId)
-
-	ActionExecutionInput_configuration = ActionExecutionInput.AddMember("configuration", _ActionConfigurationMap)
-
-	ActionExecutionInput_resolvedConfiguration = ActionExecutionInput.AddMember("resolvedConfiguration", _ResolvedActionConfigurationMap)
-
-	ActionExecutionInput_roleArn = ActionExecutionInput.AddMember("roleArn", _RoleArn)
-
-	ActionExecutionInput_region = ActionExecutionInput.AddMember("region", _AWSRegionName)
-
-	ActionExecutionInput_inputArtifacts = ActionExecutionInput.AddMember("inputArtifacts", _ArtifactDetailList)
-
-	ActionExecutionInput_namespace = ActionExecutionInput.AddMember("namespace", _ActionNamespace)
-
-	ActionExecutionResult_externalExecutionId = ActionExecutionResult.AddMember("externalExecutionId", _ExternalExecutionId)
-
-	ActionExecutionResult_externalExecutionSummary = ActionExecutionResult.AddMember("externalExecutionSummary", _ExternalExecutionSummary)
-
-	ActionExecutionResult_externalExecutionUrl = ActionExecutionResult.AddMember("externalExecutionUrl", _Url)
-
-	ActionExecutionResult_errorDetails = ActionExecutionResult.AddMember("errorDetails", ErrorDetails)
-
-	ActionExecutionResult_logStreamARN = ActionExecutionResult.AddMember("logStreamARN", _LogStreamARN)
-
-	_OutputVariablesMap_key = _OutputVariablesMap.AddMember("key", _OutputVariablesKey)
-
-	_OutputVariablesMap_value = _OutputVariablesMap.AddMember("value", _OutputVariablesValue)
-
-	ActionExecutionOutput_outputArtifacts = ActionExecutionOutput.AddMember("outputArtifacts", _ArtifactDetailList)
-
-	ActionExecutionOutput_executionResult = ActionExecutionOutput.AddMember("executionResult", ActionExecutionResult)
-
-	ActionExecutionOutput_outputVariables = ActionExecutionOutput.AddMember("outputVariables", _OutputVariablesMap)
-
-	ActionExecutionDetail_pipelineExecutionId = ActionExecutionDetail.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	ActionExecutionDetail_actionExecutionId = ActionExecutionDetail.AddMember("actionExecutionId", _ActionExecutionId)
-
-	ActionExecutionDetail_pipelineVersion = ActionExecutionDetail.AddMember("pipelineVersion", _PipelineVersion)
-
-	ActionExecutionDetail_stageName = ActionExecutionDetail.AddMember("stageName", _StageName)
-
-	ActionExecutionDetail_actionName = ActionExecutionDetail.AddMember("actionName", _ActionName)
-
-	ActionExecutionDetail_startTime = ActionExecutionDetail.AddMember("startTime", _Timestamp)
-
-	ActionExecutionDetail_lastUpdateTime = ActionExecutionDetail.AddMember("lastUpdateTime", _Timestamp)
-
-	ActionExecutionDetail_updatedBy = ActionExecutionDetail.AddMember("updatedBy", _LastUpdatedBy)
-
-	ActionExecutionDetail_status = ActionExecutionDetail.AddMember("status", ActionExecutionStatus)
-
-	ActionExecutionDetail_input = ActionExecutionDetail.AddMember("input", ActionExecutionInput)
-
-	ActionExecutionDetail_output = ActionExecutionDetail.AddMember("output", ActionExecutionOutput)
-
-	_ActionExecutionDetailList_member = _ActionExecutionDetailList.AddMember("member", ActionExecutionDetail)
-
-	StartTimeRange_Latest = StartTimeRange.AddMember("Latest", smithyprelude.Unit)
-
-	StartTimeRange_All = StartTimeRange.AddMember("All", smithyprelude.Unit)
-
-	LatestInPipelineExecutionFilter_pipelineExecutionId = LatestInPipelineExecutionFilter.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	LatestInPipelineExecutionFilter_startTimeRange = LatestInPipelineExecutionFilter.AddMember("startTimeRange", StartTimeRange)
-
-	ActionExecutionFilter_pipelineExecutionId = ActionExecutionFilter.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	ActionExecutionFilter_latestInPipelineExecution = ActionExecutionFilter.AddMember("latestInPipelineExecution", LatestInPipelineExecutionFilter)
-
-	ActionExecutionNotFoundException_message = ActionExecutionNotFoundException.AddMember("message", _Message)
-
-	ActionNotFoundException_message = ActionNotFoundException.AddMember("message", _Message)
-
-	ActionRevision_revisionId = ActionRevision.AddMember("revisionId", _Revision)
-
-	ActionRevision_revisionChangeId = ActionRevision.AddMember("revisionChangeId", _RevisionChangeIdentifier)
-
-	ActionRevision_created = ActionRevision.AddMember("created", _Timestamp)
-
-	ActionState_actionName = ActionState.AddMember("actionName", _ActionName)
-
-	ActionState_currentRevision = ActionState.AddMember("currentRevision", ActionRevision)
-
-	ActionState_latestExecution = ActionState.AddMember("latestExecution", ActionExecution)
-
-	ActionState_entityUrl = ActionState.AddMember("entityUrl", _Url)
-
-	ActionState_revisionUrl = ActionState.AddMember("revisionUrl", _Url)
-
-	_ActionStateList_member = _ActionStateList.AddMember("member", ActionState)
-
-	ActionTypeSettings_thirdPartyConfigurationUrl = ActionTypeSettings.AddMember("thirdPartyConfigurationUrl", _Url)
-
-	ActionTypeSettings_entityUrlTemplate = ActionTypeSettings.AddMember("entityUrlTemplate", _UrlTemplate)
-
-	ActionTypeSettings_executionUrlTemplate = ActionTypeSettings.AddMember("executionUrlTemplate", _UrlTemplate)
-
-	ActionTypeSettings_revisionUrlTemplate = ActionTypeSettings.AddMember("revisionUrlTemplate", _UrlTemplate)
-
-	ArtifactDetails_minimumCount = ArtifactDetails.AddMember("minimumCount", _MinimumArtifactCount)
-
-	ArtifactDetails_maximumCount = ArtifactDetails.AddMember("maximumCount", _MaximumArtifactCount)
-
-	ActionType_id = ActionType.AddMember("id", ActionTypeId)
-
-	ActionType_settings = ActionType.AddMember("settings", ActionTypeSettings)
-
-	ActionType_actionConfigurationProperties = ActionType.AddMember("actionConfigurationProperties", _ActionConfigurationPropertyList)
-
-	ActionType_inputArtifactDetails = ActionType.AddMember("inputArtifactDetails", ArtifactDetails)
-
-	ActionType_outputArtifactDetails = ActionType.AddMember("outputArtifactDetails", ArtifactDetails)
-
-	ActionTypeArtifactDetails_minimumCount = ActionTypeArtifactDetails.AddMember("minimumCount", _MinimumActionTypeArtifactCount)
-
-	ActionTypeArtifactDetails_maximumCount = ActionTypeArtifactDetails.AddMember("maximumCount", _MaximumActionTypeArtifactCount)
-
-	LambdaExecutorConfiguration_lambdaFunctionArn = LambdaExecutorConfiguration.AddMember("lambdaFunctionArn", _LambdaFunctionArn)
-
-	_PollingAccountList_member = _PollingAccountList.AddMember("member", _AccountId)
-
-	_PollingServicePrincipalList_member = _PollingServicePrincipalList.AddMember("member", _ServicePrincipal)
-
-	JobWorkerExecutorConfiguration_pollingAccounts = JobWorkerExecutorConfiguration.AddMember("pollingAccounts", _PollingAccountList)
-
-	JobWorkerExecutorConfiguration_pollingServicePrincipals = JobWorkerExecutorConfiguration.AddMember("pollingServicePrincipals", _PollingServicePrincipalList)
-
-	ExecutorConfiguration_lambdaExecutorConfiguration = ExecutorConfiguration.AddMember("lambdaExecutorConfiguration", LambdaExecutorConfiguration)
-
-	ExecutorConfiguration_jobWorkerExecutorConfiguration = ExecutorConfiguration.AddMember("jobWorkerExecutorConfiguration", JobWorkerExecutorConfiguration)
-
-	ExecutorType_JobWorker = ExecutorType.AddMember("JobWorker", smithyprelude.Unit)
-
-	ExecutorType_Lambda = ExecutorType.AddMember("Lambda", smithyprelude.Unit)
-
-	ActionTypeExecutor_configuration = ActionTypeExecutor.AddMember("configuration", ExecutorConfiguration)
-
-	ActionTypeExecutor_type = ActionTypeExecutor.AddMember("type", ExecutorType)
-
-	ActionTypeExecutor_policyStatementsTemplate = ActionTypeExecutor.AddMember("policyStatementsTemplate", _PolicyStatementsTemplate)
-
-	ActionTypeExecutor_jobTimeout = ActionTypeExecutor.AddMember("jobTimeout", _JobTimeout)
-
-	ActionTypeIdentifier_category = ActionTypeIdentifier.AddMember("category", ActionCategory)
-
-	ActionTypeIdentifier_owner = ActionTypeIdentifier.AddMember("owner", _ActionTypeOwner)
-
-	ActionTypeIdentifier_provider = ActionTypeIdentifier.AddMember("provider", _ActionProvider)
-
-	ActionTypeIdentifier_version = ActionTypeIdentifier.AddMember("version", _Version)
-
-	_AllowedAccounts_member = _AllowedAccounts.AddMember("member", _AllowedAccount)
-
-	ActionTypePermissions_allowedAccounts = ActionTypePermissions.AddMember("allowedAccounts", _AllowedAccounts)
-
-	ActionTypeProperty_name = ActionTypeProperty.AddMember("name", _ActionConfigurationKey)
-
-	ActionTypeProperty_optional = ActionTypeProperty.AddMember("optional", _Boolean)
-
-	ActionTypeProperty_key = ActionTypeProperty.AddMember("key", _Boolean)
-
-	ActionTypeProperty_noEcho = ActionTypeProperty.AddMember("noEcho", _Boolean)
-
-	ActionTypeProperty_queryable = ActionTypeProperty.AddMember("queryable", _Boolean)
-
-	ActionTypeProperty_description = ActionTypeProperty.AddMember("description", _PropertyDescription)
-
-	_ActionTypeProperties_member = _ActionTypeProperties.AddMember("member", ActionTypeProperty)
-
-	ActionTypeUrls_configurationUrl = ActionTypeUrls.AddMember("configurationUrl", _Url)
-
-	ActionTypeUrls_entityUrlTemplate = ActionTypeUrls.AddMember("entityUrlTemplate", _UrlTemplate)
-
-	ActionTypeUrls_executionUrlTemplate = ActionTypeUrls.AddMember("executionUrlTemplate", _UrlTemplate)
-
-	ActionTypeUrls_revisionUrlTemplate = ActionTypeUrls.AddMember("revisionUrlTemplate", _UrlTemplate)
-
-	ActionTypeDeclaration_description = ActionTypeDeclaration.AddMember("description", _ActionTypeDescription)
-
-	ActionTypeDeclaration_executor = ActionTypeDeclaration.AddMember("executor", ActionTypeExecutor)
-
-	ActionTypeDeclaration_id = ActionTypeDeclaration.AddMember("id", ActionTypeIdentifier)
-
-	ActionTypeDeclaration_inputArtifactDetails = ActionTypeDeclaration.AddMember("inputArtifactDetails", ActionTypeArtifactDetails)
-
-	ActionTypeDeclaration_outputArtifactDetails = ActionTypeDeclaration.AddMember("outputArtifactDetails", ActionTypeArtifactDetails)
-
-	ActionTypeDeclaration_permissions = ActionTypeDeclaration.AddMember("permissions", ActionTypePermissions)
-
-	ActionTypeDeclaration_properties = ActionTypeDeclaration.AddMember("properties", _ActionTypeProperties)
-
-	ActionTypeDeclaration_urls = ActionTypeDeclaration.AddMember("urls", ActionTypeUrls)
-
-	_ActionTypeList_member = _ActionTypeList.AddMember("member", ActionType)
-
-	ActionTypeNotFoundException_message = ActionTypeNotFoundException.AddMember("message", _Message)
-
-	ApprovalAlreadyCompletedException_message = ApprovalAlreadyCompletedException.AddMember("message", _Message)
-
-	ApprovalStatus_Approved = ApprovalStatus.AddMember("Approved", smithyprelude.Unit)
-
-	ApprovalStatus_Rejected = ApprovalStatus.AddMember("Rejected", smithyprelude.Unit)
-
-	ApprovalResult_summary = ApprovalResult.AddMember("summary", _ApprovalSummary)
-
-	ApprovalResult_status = ApprovalResult.AddMember("status", ApprovalStatus)
-
-	ArtifactLocationType_S3 = ArtifactLocationType.AddMember("S3", smithyprelude.Unit)
-
-	S3ArtifactLocation_bucketName = S3ArtifactLocation.AddMember("bucketName", _S3BucketName)
-
-	S3ArtifactLocation_objectKey = S3ArtifactLocation.AddMember("objectKey", _S3ObjectKey)
-
-	ArtifactLocation_type = ArtifactLocation.AddMember("type", ArtifactLocationType)
-
-	ArtifactLocation_s3Location = ArtifactLocation.AddMember("s3Location", S3ArtifactLocation)
-
-	Artifact_name = Artifact.AddMember("name", _ArtifactName)
-
-	Artifact_revision = Artifact.AddMember("revision", _Revision)
-
-	Artifact_location = Artifact.AddMember("location", ArtifactLocation)
-
-	_ArtifactList_member = _ArtifactList.AddMember("member", Artifact)
-
-	ArtifactRevision_name = ArtifactRevision.AddMember("name", _ArtifactName)
-
-	ArtifactRevision_revisionId = ArtifactRevision.AddMember("revisionId", _Revision)
-
-	ArtifactRevision_revisionChangeIdentifier = ArtifactRevision.AddMember("revisionChangeIdentifier", _RevisionChangeIdentifier)
-
-	ArtifactRevision_revisionSummary = ArtifactRevision.AddMember("revisionSummary", _RevisionSummary)
-
-	ArtifactRevision_created = ArtifactRevision.AddMember("created", _Timestamp)
-
-	ArtifactRevision_revisionUrl = ArtifactRevision.AddMember("revisionUrl", _Url)
-
-	_ArtifactRevisionList_member = _ArtifactRevisionList.AddMember("member", ArtifactRevision)
-
-	ArtifactStoreType_S3 = ArtifactStoreType.AddMember("S3", smithyprelude.Unit)
-
-	EncryptionKeyType_KMS = EncryptionKeyType.AddMember("KMS", smithyprelude.Unit)
-
-	EncryptionKey_id = EncryptionKey.AddMember("id", _EncryptionKeyId)
-
-	EncryptionKey_type = EncryptionKey.AddMember("type", EncryptionKeyType)
-
-	ArtifactStore_type = ArtifactStore.AddMember("type", ArtifactStoreType)
-
-	ArtifactStore_location = ArtifactStore.AddMember("location", _ArtifactStoreLocation)
-
-	ArtifactStore_encryptionKey = ArtifactStore.AddMember("encryptionKey", EncryptionKey)
-
-	_ArtifactStoreMap_key = _ArtifactStoreMap.AddMember("key", _AWSRegionName)
-
-	_ArtifactStoreMap_value = _ArtifactStoreMap.AddMember("value", ArtifactStore)
-
-	AWSSessionCredentials_accessKeyId = AWSSessionCredentials.AddMember("accessKeyId", _AccessKeyId)
-
-	AWSSessionCredentials_secretAccessKey = AWSSessionCredentials.AddMember("secretAccessKey", _SecretAccessKey)
-
-	AWSSessionCredentials_sessionToken = AWSSessionCredentials.AddMember("sessionToken", _SessionToken)
-
-	Result_ROLLBACK = Result.AddMember("ROLLBACK", smithyprelude.Unit)
-
-	Result_FAIL = Result.AddMember("FAIL", smithyprelude.Unit)
-
-	Result_RETRY = Result.AddMember("RETRY", smithyprelude.Unit)
-
-	Result_SKIP = Result.AddMember("SKIP", smithyprelude.Unit)
-
-	RuleCategory_Rule = RuleCategory.AddMember("Rule", smithyprelude.Unit)
-
-	RuleOwner_AWS = RuleOwner.AddMember("AWS", smithyprelude.Unit)
-
-	RuleTypeId_category = RuleTypeId.AddMember("category", RuleCategory)
-
-	RuleTypeId_owner = RuleTypeId.AddMember("owner", RuleOwner)
-
-	RuleTypeId_provider = RuleTypeId.AddMember("provider", _RuleProvider)
-
-	RuleTypeId_version = RuleTypeId.AddMember("version", _Version)
-
-	_RuleConfigurationMap_key = _RuleConfigurationMap.AddMember("key", _RuleConfigurationKey)
-
-	_RuleConfigurationMap_value = _RuleConfigurationMap.AddMember("value", _RuleConfigurationValue)
-
-	RuleDeclaration_name = RuleDeclaration.AddMember("name", _RuleName)
-
-	RuleDeclaration_ruleTypeId = RuleDeclaration.AddMember("ruleTypeId", RuleTypeId)
-
-	RuleDeclaration_configuration = RuleDeclaration.AddMember("configuration", _RuleConfigurationMap)
-
-	RuleDeclaration_commands = RuleDeclaration.AddMember("commands", _CommandList)
-
-	RuleDeclaration_inputArtifacts = RuleDeclaration.AddMember("inputArtifacts", _InputArtifactList)
-
-	RuleDeclaration_roleArn = RuleDeclaration.AddMember("roleArn", _RoleArn)
-
-	RuleDeclaration_region = RuleDeclaration.AddMember("region", _AWSRegionName)
-
-	RuleDeclaration_timeoutInMinutes = RuleDeclaration.AddMember("timeoutInMinutes", _RuleTimeout)
-
-	_RuleDeclarationList_member = _RuleDeclarationList.AddMember("member", RuleDeclaration)
-
-	Condition_result = Condition.AddMember("result", Result)
-
-	Condition_rules = Condition.AddMember("rules", _RuleDeclarationList)
-
-	_ConditionList_member = _ConditionList.AddMember("member", Condition)
-
-	BeforeEntryConditions_conditions = BeforeEntryConditions.AddMember("conditions", _ConditionList)
-
-	BlockerType_Schedule = BlockerType.AddMember("Schedule", smithyprelude.Unit)
-
-	BlockerDeclaration_name = BlockerDeclaration.AddMember("name", _BlockerName)
-
-	BlockerDeclaration_type = BlockerDeclaration.AddMember("type", BlockerType)
-
-	ConcurrentModificationException_message = ConcurrentModificationException.AddMember("message", _Message)
-
-	ConcurrentPipelineExecutionsLimitExceededException_message = ConcurrentPipelineExecutionsLimitExceededException.AddMember("message", _Message)
-
-	ConditionExecutionStatus_InProgress = ConditionExecutionStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Failed = ConditionExecutionStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Errored = ConditionExecutionStatus.AddMember("Errored", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Succeeded = ConditionExecutionStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Cancelled = ConditionExecutionStatus.AddMember("Cancelled", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Abandoned = ConditionExecutionStatus.AddMember("Abandoned", smithyprelude.Unit)
-
-	ConditionExecutionStatus_Overridden = ConditionExecutionStatus.AddMember("Overridden", smithyprelude.Unit)
-
-	ConditionExecution_status = ConditionExecution.AddMember("status", ConditionExecutionStatus)
-
-	ConditionExecution_summary = ConditionExecution.AddMember("summary", _ExecutionSummary)
-
-	ConditionExecution_lastStatusChange = ConditionExecution.AddMember("lastStatusChange", _Timestamp)
-
-	ConditionNotOverridableException_message = ConditionNotOverridableException.AddMember("message", _String)
-
-	RuleRevision_revisionId = RuleRevision.AddMember("revisionId", _Revision)
-
-	RuleRevision_revisionChangeId = RuleRevision.AddMember("revisionChangeId", _RevisionChangeIdentifier)
-
-	RuleRevision_created = RuleRevision.AddMember("created", _Timestamp)
-
-	RuleExecutionStatus_InProgress = RuleExecutionStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	RuleExecutionStatus_Abandoned = RuleExecutionStatus.AddMember("Abandoned", smithyprelude.Unit)
-
-	RuleExecutionStatus_Succeeded = RuleExecutionStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	RuleExecutionStatus_Failed = RuleExecutionStatus.AddMember("Failed", smithyprelude.Unit)
-
-	RuleExecution_ruleExecutionId = RuleExecution.AddMember("ruleExecutionId", _RuleExecutionId)
-
-	RuleExecution_status = RuleExecution.AddMember("status", RuleExecutionStatus)
-
-	RuleExecution_summary = RuleExecution.AddMember("summary", _ExecutionSummary)
-
-	RuleExecution_lastStatusChange = RuleExecution.AddMember("lastStatusChange", _Timestamp)
-
-	RuleExecution_token = RuleExecution.AddMember("token", _RuleExecutionToken)
-
-	RuleExecution_lastUpdatedBy = RuleExecution.AddMember("lastUpdatedBy", _LastUpdatedBy)
-
-	RuleExecution_externalExecutionId = RuleExecution.AddMember("externalExecutionId", _ExecutionId)
-
-	RuleExecution_externalExecutionUrl = RuleExecution.AddMember("externalExecutionUrl", _Url)
-
-	RuleExecution_errorDetails = RuleExecution.AddMember("errorDetails", ErrorDetails)
-
-	RuleState_ruleName = RuleState.AddMember("ruleName", _RuleName)
-
-	RuleState_currentRevision = RuleState.AddMember("currentRevision", RuleRevision)
-
-	RuleState_latestExecution = RuleState.AddMember("latestExecution", RuleExecution)
-
-	RuleState_entityUrl = RuleState.AddMember("entityUrl", _Url)
-
-	RuleState_revisionUrl = RuleState.AddMember("revisionUrl", _Url)
-
-	_RuleStateList_member = _RuleStateList.AddMember("member", RuleState)
-
-	ConditionState_latestExecution = ConditionState.AddMember("latestExecution", ConditionExecution)
-
-	ConditionState_ruleStates = ConditionState.AddMember("ruleStates", _RuleStateList)
-
-	_ConditionStateList_member = _ConditionStateList.AddMember("member", ConditionState)
-
-	ConditionType_BEFORE_ENTRY = ConditionType.AddMember("BEFORE_ENTRY", smithyprelude.Unit)
-
-	ConditionType_ON_SUCCESS = ConditionType.AddMember("ON_SUCCESS", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", _Message)
-
-	CurrentRevision_revision = CurrentRevision.AddMember("revision", _Revision)
-
-	CurrentRevision_changeIdentifier = CurrentRevision.AddMember("changeIdentifier", _RevisionChangeIdentifier)
-
-	CurrentRevision_created = CurrentRevision.AddMember("created", _Time)
-
-	CurrentRevision_revisionSummary = CurrentRevision.AddMember("revisionSummary", _RevisionSummary)
-
-	DeployTargetEventContext_ssmCommandId = DeployTargetEventContext.AddMember("ssmCommandId", _String)
-
-	DeployTargetEventContext_message = DeployTargetEventContext.AddMember("message", _String)
-
-	DeployTargetEvent_name = DeployTargetEvent.AddMember("name", _String)
-
-	DeployTargetEvent_status = DeployTargetEvent.AddMember("status", _String)
-
-	DeployTargetEvent_startTime = DeployTargetEvent.AddMember("startTime", _Timestamp)
-
-	DeployTargetEvent_endTime = DeployTargetEvent.AddMember("endTime", _Timestamp)
-
-	DeployTargetEvent_context = DeployTargetEvent.AddMember("context", DeployTargetEventContext)
-
-	_DeployTargetEventList_member = _DeployTargetEventList.AddMember("member", DeployTargetEvent)
-
-	DeployActionExecutionTarget_targetId = DeployActionExecutionTarget.AddMember("targetId", _String)
-
-	DeployActionExecutionTarget_targetType = DeployActionExecutionTarget.AddMember("targetType", _String)
-
-	DeployActionExecutionTarget_status = DeployActionExecutionTarget.AddMember("status", _String)
-
-	DeployActionExecutionTarget_startTime = DeployActionExecutionTarget.AddMember("startTime", _Timestamp)
-
-	DeployActionExecutionTarget_endTime = DeployActionExecutionTarget.AddMember("endTime", _Timestamp)
-
-	DeployActionExecutionTarget_events = DeployActionExecutionTarget.AddMember("events", _DeployTargetEventList)
-
-	_DeployActionExecutionTargetList_member = _DeployActionExecutionTargetList.AddMember("member", DeployActionExecutionTarget)
-
-	DuplicatedStopRequestException_message = DuplicatedStopRequestException.AddMember("message", _Message)
-
-	ExecutionDetails_summary = ExecutionDetails.AddMember("summary", _ExecutionSummary)
-
-	ExecutionDetails_externalExecutionId = ExecutionDetails.AddMember("externalExecutionId", _ExecutionId)
-
-	ExecutionDetails_percentComplete = ExecutionDetails.AddMember("percentComplete", _Percentage)
-
-	ExecutionMode_QUEUED = ExecutionMode.AddMember("QUEUED", smithyprelude.Unit)
-
-	ExecutionMode_SUPERSEDED = ExecutionMode.AddMember("SUPERSEDED", smithyprelude.Unit)
-
-	ExecutionMode_PARALLEL = ExecutionMode.AddMember("PARALLEL", smithyprelude.Unit)
-
-	TriggerType_CreatePipeline = TriggerType.AddMember("CreatePipeline", smithyprelude.Unit)
-
-	TriggerType_StartPipelineExecution = TriggerType.AddMember("StartPipelineExecution", smithyprelude.Unit)
-
-	TriggerType_PollForSourceChanges = TriggerType.AddMember("PollForSourceChanges", smithyprelude.Unit)
-
-	TriggerType_Webhook = TriggerType.AddMember("Webhook", smithyprelude.Unit)
-
-	TriggerType_CloudWatchEvent = TriggerType.AddMember("CloudWatchEvent", smithyprelude.Unit)
-
-	TriggerType_PutActionRevision = TriggerType.AddMember("PutActionRevision", smithyprelude.Unit)
-
-	TriggerType_WebhookV2 = TriggerType.AddMember("WebhookV2", smithyprelude.Unit)
-
-	TriggerType_ManualRollback = TriggerType.AddMember("ManualRollback", smithyprelude.Unit)
-
-	TriggerType_AutomatedRollback = TriggerType.AddMember("AutomatedRollback", smithyprelude.Unit)
-
-	ExecutionTrigger_triggerType = ExecutionTrigger.AddMember("triggerType", TriggerType)
-
-	ExecutionTrigger_triggerDetail = ExecutionTrigger.AddMember("triggerDetail", _TriggerDetail)
-
-	ExecutionType_STANDARD = ExecutionType.AddMember("STANDARD", smithyprelude.Unit)
-
-	ExecutionType_ROLLBACK = ExecutionType.AddMember("ROLLBACK", smithyprelude.Unit)
-
-	StageRetryMode_FAILED_ACTIONS = StageRetryMode.AddMember("FAILED_ACTIONS", smithyprelude.Unit)
-
-	StageRetryMode_ALL_ACTIONS = StageRetryMode.AddMember("ALL_ACTIONS", smithyprelude.Unit)
-
-	RetryConfiguration_retryMode = RetryConfiguration.AddMember("retryMode", StageRetryMode)
-
-	FailureConditions_result = FailureConditions.AddMember("result", Result)
-
-	FailureConditions_retryConfiguration = FailureConditions.AddMember("retryConfiguration", RetryConfiguration)
-
-	FailureConditions_conditions = FailureConditions.AddMember("conditions", _ConditionList)
-
-	FailureType_JobFailed = FailureType.AddMember("JobFailed", smithyprelude.Unit)
-
-	FailureType_ConfigurationError = FailureType.AddMember("ConfigurationError", smithyprelude.Unit)
-
-	FailureType_PermissionError = FailureType.AddMember("PermissionError", smithyprelude.Unit)
-
-	FailureType_RevisionOutOfSync = FailureType.AddMember("RevisionOutOfSync", smithyprelude.Unit)
-
-	FailureType_RevisionUnavailable = FailureType.AddMember("RevisionUnavailable", smithyprelude.Unit)
-
-	FailureType_SystemUnavailable = FailureType.AddMember("SystemUnavailable", smithyprelude.Unit)
-
-	FailureDetails_type = FailureDetails.AddMember("type", FailureType)
-
-	FailureDetails_message = FailureDetails.AddMember("message", _Message)
-
-	FailureDetails_externalExecutionId = FailureDetails.AddMember("externalExecutionId", _ExecutionId)
-
-	_GitBranchPatternList_member = _GitBranchPatternList.AddMember("member", _GitBranchNamePattern)
-
-	GitBranchFilterCriteria_includes = GitBranchFilterCriteria.AddMember("includes", _GitBranchPatternList)
-
-	GitBranchFilterCriteria_excludes = GitBranchFilterCriteria.AddMember("excludes", _GitBranchPatternList)
-
-	_GitTagPatternList_member = _GitTagPatternList.AddMember("member", _GitTagNamePattern)
-
-	GitTagFilterCriteria_includes = GitTagFilterCriteria.AddMember("includes", _GitTagPatternList)
-
-	GitTagFilterCriteria_excludes = GitTagFilterCriteria.AddMember("excludes", _GitTagPatternList)
-
-	_GitFilePathPatternList_member = _GitFilePathPatternList.AddMember("member", _GitFilePathPattern)
-
-	GitFilePathFilterCriteria_includes = GitFilePathFilterCriteria.AddMember("includes", _GitFilePathPatternList)
-
-	GitFilePathFilterCriteria_excludes = GitFilePathFilterCriteria.AddMember("excludes", _GitFilePathPatternList)
-
-	GitPushFilter_tags = GitPushFilter.AddMember("tags", GitTagFilterCriteria)
-
-	GitPushFilter_branches = GitPushFilter.AddMember("branches", GitBranchFilterCriteria)
-
-	GitPushFilter_filePaths = GitPushFilter.AddMember("filePaths", GitFilePathFilterCriteria)
-
-	_GitPushFilterList_member = _GitPushFilterList.AddMember("member", GitPushFilter)
-
-	GitPullRequestEventType_OPEN = GitPullRequestEventType.AddMember("OPEN", smithyprelude.Unit)
-
-	GitPullRequestEventType_UPDATED = GitPullRequestEventType.AddMember("UPDATED", smithyprelude.Unit)
-
-	GitPullRequestEventType_CLOSED = GitPullRequestEventType.AddMember("CLOSED", smithyprelude.Unit)
-
-	_GitPullRequestEventTypeList_member = _GitPullRequestEventTypeList.AddMember("member", GitPullRequestEventType)
-
-	GitPullRequestFilter_events = GitPullRequestFilter.AddMember("events", _GitPullRequestEventTypeList)
-
-	GitPullRequestFilter_branches = GitPullRequestFilter.AddMember("branches", GitBranchFilterCriteria)
-
-	GitPullRequestFilter_filePaths = GitPullRequestFilter.AddMember("filePaths", GitFilePathFilterCriteria)
-
-	_GitPullRequestFilterList_member = _GitPullRequestFilterList.AddMember("member", GitPullRequestFilter)
-
-	GitConfiguration_sourceActionName = GitConfiguration.AddMember("sourceActionName", _ActionName)
-
-	GitConfiguration_push = GitConfiguration.AddMember("push", _GitPushFilterList)
-
-	GitConfiguration_pullRequest = GitConfiguration.AddMember("pullRequest", _GitPullRequestFilterList)
-
-	InvalidActionDeclarationException_message = InvalidActionDeclarationException.AddMember("message", _Message)
-
-	InvalidApprovalTokenException_message = InvalidApprovalTokenException.AddMember("message", _Message)
-
-	InvalidArnException_message = InvalidArnException.AddMember("message", _Message)
-
-	InvalidBlockerDeclarationException_message = InvalidBlockerDeclarationException.AddMember("message", _Message)
-
-	InvalidClientTokenException_message = InvalidClientTokenException.AddMember("message", _Message)
-
-	InvalidJobException_message = InvalidJobException.AddMember("message", _Message)
-
-	InvalidJobStateException_message = InvalidJobStateException.AddMember("message", _Message)
-
-	InvalidNextTokenException_message = InvalidNextTokenException.AddMember("message", _Message)
-
-	InvalidNonceException_message = InvalidNonceException.AddMember("message", _Message)
-
-	InvalidStageDeclarationException_message = InvalidStageDeclarationException.AddMember("message", _Message)
-
-	InvalidStructureException_message = InvalidStructureException.AddMember("message", _Message)
-
-	InvalidTagsException_message = InvalidTagsException.AddMember("message", _Message)
-
-	InvalidWebhookAuthenticationParametersException_message = InvalidWebhookAuthenticationParametersException.AddMember("message", _Message)
-
-	InvalidWebhookFilterPatternException_message = InvalidWebhookFilterPatternException.AddMember("message", _Message)
-
-	StageContext_name = StageContext.AddMember("name", _StageName)
-
-	PipelineContext_pipelineName = PipelineContext.AddMember("pipelineName", _PipelineName)
-
-	PipelineContext_stage = PipelineContext.AddMember("stage", StageContext)
-
-	PipelineContext_action = PipelineContext.AddMember("action", ActionContext)
-
-	PipelineContext_pipelineArn = PipelineContext.AddMember("pipelineArn", _PipelineArn)
-
-	PipelineContext_pipelineExecutionId = PipelineContext.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	JobData_actionTypeId = JobData.AddMember("actionTypeId", ActionTypeId)
-
-	JobData_actionConfiguration = JobData.AddMember("actionConfiguration", ActionConfiguration)
-
-	JobData_pipelineContext = JobData.AddMember("pipelineContext", PipelineContext)
-
-	JobData_inputArtifacts = JobData.AddMember("inputArtifacts", _ArtifactList)
-
-	JobData_outputArtifacts = JobData.AddMember("outputArtifacts", _ArtifactList)
-
-	JobData_artifactCredentials = JobData.AddMember("artifactCredentials", AWSSessionCredentials)
-
-	JobData_continuationToken = JobData.AddMember("continuationToken", _ContinuationToken)
-
-	JobData_encryptionKey = JobData.AddMember("encryptionKey", EncryptionKey)
-
-	Job_id = Job.AddMember("id", _JobId)
-
-	Job_data = Job.AddMember("data", JobData)
-
-	Job_nonce = Job.AddMember("nonce", _Nonce)
-
-	Job_accountId = Job.AddMember("accountId", _AccountId)
-
-	JobDetails_id = JobDetails.AddMember("id", _JobId)
-
-	JobDetails_data = JobDetails.AddMember("data", JobData)
-
-	JobDetails_accountId = JobDetails.AddMember("accountId", _AccountId)
-
-	_JobList_member = _JobList.AddMember("member", Job)
-
-	JobNotFoundException_message = JobNotFoundException.AddMember("message", _Message)
-
-	JobStatus_Created = JobStatus.AddMember("Created", smithyprelude.Unit)
-
-	JobStatus_Queued = JobStatus.AddMember("Queued", smithyprelude.Unit)
-
-	JobStatus_Dispatched = JobStatus.AddMember("Dispatched", smithyprelude.Unit)
-
-	JobStatus_InProgress = JobStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	JobStatus_TimedOut = JobStatus.AddMember("TimedOut", smithyprelude.Unit)
-
-	JobStatus_Succeeded = JobStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	JobStatus_Failed = JobStatus.AddMember("Failed", smithyprelude.Unit)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _Message)
-
-	WebhookFilterRule_jsonPath = WebhookFilterRule.AddMember("jsonPath", _JsonPath)
-
-	WebhookFilterRule_matchEquals = WebhookFilterRule.AddMember("matchEquals", _MatchEquals)
-
-	_WebhookFilters_member = _WebhookFilters.AddMember("member", WebhookFilterRule)
-
-	WebhookAuthenticationType_GITHUB_HMAC = WebhookAuthenticationType.AddMember("GITHUB_HMAC", smithyprelude.Unit)
-
-	WebhookAuthenticationType_IP = WebhookAuthenticationType.AddMember("IP", smithyprelude.Unit)
-
-	WebhookAuthenticationType_UNAUTHENTICATED = WebhookAuthenticationType.AddMember("UNAUTHENTICATED", smithyprelude.Unit)
-
-	WebhookAuthConfiguration_AllowedIPRange = WebhookAuthConfiguration.AddMember("AllowedIPRange", _WebhookAuthConfigurationAllowedIPRange)
-
-	WebhookAuthConfiguration_SecretToken = WebhookAuthConfiguration.AddMember("SecretToken", _WebhookAuthConfigurationSecretToken)
-
-	WebhookDefinition_name = WebhookDefinition.AddMember("name", _WebhookName)
-
-	WebhookDefinition_targetPipeline = WebhookDefinition.AddMember("targetPipeline", _PipelineName)
-
-	WebhookDefinition_targetAction = WebhookDefinition.AddMember("targetAction", _ActionName)
-
-	WebhookDefinition_filters = WebhookDefinition.AddMember("filters", _WebhookFilters)
-
-	WebhookDefinition_authentication = WebhookDefinition.AddMember("authentication", WebhookAuthenticationType)
-
-	WebhookDefinition_authenticationConfiguration = WebhookDefinition.AddMember("authenticationConfiguration", WebhookAuthConfiguration)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ListWebhookItem_definition = ListWebhookItem.AddMember("definition", WebhookDefinition)
-
-	ListWebhookItem_url = ListWebhookItem.AddMember("url", _WebhookUrl)
-
-	ListWebhookItem_errorMessage = ListWebhookItem.AddMember("errorMessage", _WebhookErrorMessage)
-
-	ListWebhookItem_errorCode = ListWebhookItem.AddMember("errorCode", _WebhookErrorCode)
-
-	ListWebhookItem_lastTriggered = ListWebhookItem.AddMember("lastTriggered", _WebhookLastTriggered)
-
-	ListWebhookItem_arn = ListWebhookItem.AddMember("arn", _WebhookArn)
-
-	ListWebhookItem_tags = ListWebhookItem.AddMember("tags", _TagList)
-
-	NotLatestPipelineExecutionException_message = NotLatestPipelineExecutionException.AddMember("message", _Message)
-
-	OutputVariablesSizeExceededException_message = OutputVariablesSizeExceededException.AddMember("message", _Message)
-
-	_StageBlockerDeclarationList_member = _StageBlockerDeclarationList.AddMember("member", BlockerDeclaration)
-
-	_StageActionDeclarationList_member = _StageActionDeclarationList.AddMember("member", ActionDeclaration)
-
-	SuccessConditions_conditions = SuccessConditions.AddMember("conditions", _ConditionList)
-
-	StageDeclaration_name = StageDeclaration.AddMember("name", _StageName)
-
-	StageDeclaration_blockers = StageDeclaration.AddMember("blockers", _StageBlockerDeclarationList)
-
-	StageDeclaration_actions = StageDeclaration.AddMember("actions", _StageActionDeclarationList)
-
-	StageDeclaration_onFailure = StageDeclaration.AddMember("onFailure", FailureConditions)
-
-	StageDeclaration_onSuccess = StageDeclaration.AddMember("onSuccess", SuccessConditions)
-
-	StageDeclaration_beforeEntry = StageDeclaration.AddMember("beforeEntry", BeforeEntryConditions)
-
-	_PipelineStageDeclarationList_member = _PipelineStageDeclarationList.AddMember("member", StageDeclaration)
-
-	PipelineType_V1 = PipelineType.AddMember("V1", smithyprelude.Unit)
-
-	PipelineType_V2 = PipelineType.AddMember("V2", smithyprelude.Unit)
-
-	PipelineVariableDeclaration_name = PipelineVariableDeclaration.AddMember("name", _PipelineVariableName)
-
-	PipelineVariableDeclaration_defaultValue = PipelineVariableDeclaration.AddMember("defaultValue", _PipelineVariableValue)
-
-	PipelineVariableDeclaration_description = PipelineVariableDeclaration.AddMember("description", _PipelineVariableDescription)
-
-	_PipelineVariableDeclarationList_member = _PipelineVariableDeclarationList.AddMember("member", PipelineVariableDeclaration)
-
-	PipelineTriggerProviderType_CodeStarSourceConnection = PipelineTriggerProviderType.AddMember("CodeStarSourceConnection", smithyprelude.Unit)
-
-	PipelineTriggerDeclaration_providerType = PipelineTriggerDeclaration.AddMember("providerType", PipelineTriggerProviderType)
-
-	PipelineTriggerDeclaration_gitConfiguration = PipelineTriggerDeclaration.AddMember("gitConfiguration", GitConfiguration)
-
-	_PipelineTriggerDeclarationList_member = _PipelineTriggerDeclarationList.AddMember("member", PipelineTriggerDeclaration)
-
-	PipelineDeclaration_name = PipelineDeclaration.AddMember("name", _PipelineName)
-
-	PipelineDeclaration_roleArn = PipelineDeclaration.AddMember("roleArn", _RoleArn)
-
-	PipelineDeclaration_artifactStore = PipelineDeclaration.AddMember("artifactStore", ArtifactStore)
-
-	PipelineDeclaration_artifactStores = PipelineDeclaration.AddMember("artifactStores", _ArtifactStoreMap)
-
-	PipelineDeclaration_stages = PipelineDeclaration.AddMember("stages", _PipelineStageDeclarationList)
-
-	PipelineDeclaration_version = PipelineDeclaration.AddMember("version", _PipelineVersion)
-
-	PipelineDeclaration_executionMode = PipelineDeclaration.AddMember("executionMode", ExecutionMode)
-
-	PipelineDeclaration_pipelineType = PipelineDeclaration.AddMember("pipelineType", PipelineType)
-
-	PipelineDeclaration_variables = PipelineDeclaration.AddMember("variables", _PipelineVariableDeclarationList)
-
-	PipelineDeclaration_triggers = PipelineDeclaration.AddMember("triggers", _PipelineTriggerDeclarationList)
-
-	PipelineExecutionStatus_Cancelled = PipelineExecutionStatus.AddMember("Cancelled", smithyprelude.Unit)
-
-	PipelineExecutionStatus_InProgress = PipelineExecutionStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	PipelineExecutionStatus_Stopped = PipelineExecutionStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	PipelineExecutionStatus_Stopping = PipelineExecutionStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	PipelineExecutionStatus_Succeeded = PipelineExecutionStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	PipelineExecutionStatus_Superseded = PipelineExecutionStatus.AddMember("Superseded", smithyprelude.Unit)
-
-	PipelineExecutionStatus_Failed = PipelineExecutionStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ResolvedPipelineVariable_name = ResolvedPipelineVariable.AddMember("name", _String)
-
-	ResolvedPipelineVariable_resolvedValue = ResolvedPipelineVariable.AddMember("resolvedValue", _String)
-
-	_ResolvedPipelineVariableList_member = _ResolvedPipelineVariableList.AddMember("member", ResolvedPipelineVariable)
-
-	PipelineRollbackMetadata_rollbackTargetPipelineExecutionId = PipelineRollbackMetadata.AddMember("rollbackTargetPipelineExecutionId", _PipelineExecutionId)
-
-	PipelineExecution_pipelineName = PipelineExecution.AddMember("pipelineName", _PipelineName)
-
-	PipelineExecution_pipelineVersion = PipelineExecution.AddMember("pipelineVersion", _PipelineVersion)
-
-	PipelineExecution_pipelineExecutionId = PipelineExecution.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	PipelineExecution_status = PipelineExecution.AddMember("status", PipelineExecutionStatus)
-
-	PipelineExecution_statusSummary = PipelineExecution.AddMember("statusSummary", _PipelineExecutionStatusSummary)
-
-	PipelineExecution_artifactRevisions = PipelineExecution.AddMember("artifactRevisions", _ArtifactRevisionList)
-
-	PipelineExecution_variables = PipelineExecution.AddMember("variables", _ResolvedPipelineVariableList)
-
-	PipelineExecution_trigger = PipelineExecution.AddMember("trigger", ExecutionTrigger)
-
-	PipelineExecution_executionMode = PipelineExecution.AddMember("executionMode", ExecutionMode)
-
-	PipelineExecution_executionType = PipelineExecution.AddMember("executionType", ExecutionType)
-
-	PipelineExecution_rollbackMetadata = PipelineExecution.AddMember("rollbackMetadata", PipelineRollbackMetadata)
-
-	SucceededInStageFilter_stageName = SucceededInStageFilter.AddMember("stageName", _StageName)
-
-	PipelineExecutionFilter_succeededInStage = PipelineExecutionFilter.AddMember("succeededInStage", SucceededInStageFilter)
-
-	PipelineExecutionNotFoundException_message = PipelineExecutionNotFoundException.AddMember("message", _Message)
-
-	PipelineExecutionNotStoppableException_message = PipelineExecutionNotStoppableException.AddMember("message", _Message)
-
-	PipelineExecutionOutdatedException_message = PipelineExecutionOutdatedException.AddMember("message", _Message)
-
-	SourceRevision_actionName = SourceRevision.AddMember("actionName", _ActionName)
-
-	SourceRevision_revisionId = SourceRevision.AddMember("revisionId", _Revision)
-
-	SourceRevision_revisionSummary = SourceRevision.AddMember("revisionSummary", _RevisionSummary)
-
-	SourceRevision_revisionUrl = SourceRevision.AddMember("revisionUrl", _Url)
-
-	_SourceRevisionList_member = _SourceRevisionList.AddMember("member", SourceRevision)
-
-	StopExecutionTrigger_reason = StopExecutionTrigger.AddMember("reason", _StopPipelineExecutionReason)
-
-	PipelineExecutionSummary_pipelineExecutionId = PipelineExecutionSummary.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	PipelineExecutionSummary_status = PipelineExecutionSummary.AddMember("status", PipelineExecutionStatus)
-
-	PipelineExecutionSummary_statusSummary = PipelineExecutionSummary.AddMember("statusSummary", _PipelineExecutionStatusSummary)
-
-	PipelineExecutionSummary_startTime = PipelineExecutionSummary.AddMember("startTime", _Timestamp)
-
-	PipelineExecutionSummary_lastUpdateTime = PipelineExecutionSummary.AddMember("lastUpdateTime", _Timestamp)
-
-	PipelineExecutionSummary_sourceRevisions = PipelineExecutionSummary.AddMember("sourceRevisions", _SourceRevisionList)
-
-	PipelineExecutionSummary_trigger = PipelineExecutionSummary.AddMember("trigger", ExecutionTrigger)
-
-	PipelineExecutionSummary_stopTrigger = PipelineExecutionSummary.AddMember("stopTrigger", StopExecutionTrigger)
-
-	PipelineExecutionSummary_executionMode = PipelineExecutionSummary.AddMember("executionMode", ExecutionMode)
-
-	PipelineExecutionSummary_executionType = PipelineExecutionSummary.AddMember("executionType", ExecutionType)
-
-	PipelineExecutionSummary_rollbackMetadata = PipelineExecutionSummary.AddMember("rollbackMetadata", PipelineRollbackMetadata)
-
-	_PipelineExecutionSummaryList_member = _PipelineExecutionSummaryList.AddMember("member", PipelineExecutionSummary)
-
-	PipelineSummary_name = PipelineSummary.AddMember("name", _PipelineName)
-
-	PipelineSummary_version = PipelineSummary.AddMember("version", _PipelineVersion)
-
-	PipelineSummary_pipelineType = PipelineSummary.AddMember("pipelineType", PipelineType)
-
-	PipelineSummary_executionMode = PipelineSummary.AddMember("executionMode", ExecutionMode)
-
-	PipelineSummary_created = PipelineSummary.AddMember("created", _Timestamp)
-
-	PipelineSummary_updated = PipelineSummary.AddMember("updated", _Timestamp)
-
-	_PipelineList_member = _PipelineList.AddMember("member", PipelineSummary)
-
-	PipelineMetadata_pipelineArn = PipelineMetadata.AddMember("pipelineArn", _PipelineArn)
-
-	PipelineMetadata_created = PipelineMetadata.AddMember("created", _Timestamp)
-
-	PipelineMetadata_updated = PipelineMetadata.AddMember("updated", _Timestamp)
-
-	PipelineMetadata_pollingDisabledAt = PipelineMetadata.AddMember("pollingDisabledAt", _Timestamp)
-
-	PipelineNameInUseException_message = PipelineNameInUseException.AddMember("message", _Message)
-
-	PipelineNotFoundException_message = PipelineNotFoundException.AddMember("message", _Message)
-
-	PipelineVariable_name = PipelineVariable.AddMember("name", _PipelineVariableName)
-
-	PipelineVariable_value = PipelineVariable.AddMember("value", _PipelineVariableValue)
-
-	_PipelineVariableList_member = _PipelineVariableList.AddMember("member", PipelineVariable)
-
-	PipelineVersionNotFoundException_message = PipelineVersionNotFoundException.AddMember("message", _Message)
-
-	_QueryParamMap_key = _QueryParamMap.AddMember("key", _ActionConfigurationKey)
-
-	_QueryParamMap_value = _QueryParamMap.AddMember("value", _ActionConfigurationQueryableValue)
-
-	RequestFailedException_message = RequestFailedException.AddMember("message", _Message)
-
-	_ResolvedRuleConfigurationMap_key = _ResolvedRuleConfigurationMap.AddMember("key", _String)
-
-	_ResolvedRuleConfigurationMap_value = _ResolvedRuleConfigurationMap.AddMember("value", _String)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _Message)
-
-	RetryTrigger_AutomatedStageRetry = RetryTrigger.AddMember("AutomatedStageRetry", smithyprelude.Unit)
-
-	RetryTrigger_ManualStageRetry = RetryTrigger.AddMember("ManualStageRetry", smithyprelude.Unit)
-
-	RetryStageMetadata_autoStageRetryAttempt = RetryStageMetadata.AddMember("autoStageRetryAttempt", _RetryAttempt)
-
-	RetryStageMetadata_manualStageRetryAttempt = RetryStageMetadata.AddMember("manualStageRetryAttempt", _RetryAttempt)
-
-	RetryStageMetadata_latestRetryTrigger = RetryStageMetadata.AddMember("latestRetryTrigger", RetryTrigger)
-
-	RuleConfigurationPropertyType_String = RuleConfigurationPropertyType.AddMember("String", smithyprelude.Unit)
-
-	RuleConfigurationPropertyType_Number = RuleConfigurationPropertyType.AddMember("Number", smithyprelude.Unit)
-
-	RuleConfigurationPropertyType_Boolean = RuleConfigurationPropertyType.AddMember("Boolean", smithyprelude.Unit)
-
-	RuleConfigurationProperty_name = RuleConfigurationProperty.AddMember("name", _RuleConfigurationKey)
-
-	RuleConfigurationProperty_required = RuleConfigurationProperty.AddMember("required", _Boolean)
-
-	RuleConfigurationProperty_key = RuleConfigurationProperty.AddMember("key", _Boolean)
-
-	RuleConfigurationProperty_secret = RuleConfigurationProperty.AddMember("secret", _Boolean)
-
-	RuleConfigurationProperty_queryable = RuleConfigurationProperty.AddMember("queryable", _Boolean)
-
-	RuleConfigurationProperty_description = RuleConfigurationProperty.AddMember("description", _Description)
-
-	RuleConfigurationProperty_type = RuleConfigurationProperty.AddMember("type", RuleConfigurationPropertyType)
-
-	_RuleConfigurationPropertyList_member = _RuleConfigurationPropertyList.AddMember("member", RuleConfigurationProperty)
-
-	RuleExecutionInput_ruleTypeId = RuleExecutionInput.AddMember("ruleTypeId", RuleTypeId)
-
-	RuleExecutionInput_configuration = RuleExecutionInput.AddMember("configuration", _RuleConfigurationMap)
-
-	RuleExecutionInput_resolvedConfiguration = RuleExecutionInput.AddMember("resolvedConfiguration", _ResolvedRuleConfigurationMap)
-
-	RuleExecutionInput_roleArn = RuleExecutionInput.AddMember("roleArn", _RoleArn)
-
-	RuleExecutionInput_region = RuleExecutionInput.AddMember("region", _AWSRegionName)
-
-	RuleExecutionInput_inputArtifacts = RuleExecutionInput.AddMember("inputArtifacts", _ArtifactDetailList)
-
-	RuleExecutionResult_externalExecutionId = RuleExecutionResult.AddMember("externalExecutionId", _ExternalExecutionId)
-
-	RuleExecutionResult_externalExecutionSummary = RuleExecutionResult.AddMember("externalExecutionSummary", _ExternalExecutionSummary)
-
-	RuleExecutionResult_externalExecutionUrl = RuleExecutionResult.AddMember("externalExecutionUrl", _Url)
-
-	RuleExecutionResult_errorDetails = RuleExecutionResult.AddMember("errorDetails", ErrorDetails)
-
-	RuleExecutionOutput_executionResult = RuleExecutionOutput.AddMember("executionResult", RuleExecutionResult)
-
-	RuleExecutionDetail_pipelineExecutionId = RuleExecutionDetail.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	RuleExecutionDetail_ruleExecutionId = RuleExecutionDetail.AddMember("ruleExecutionId", _RuleExecutionId)
-
-	RuleExecutionDetail_pipelineVersion = RuleExecutionDetail.AddMember("pipelineVersion", _PipelineVersion)
-
-	RuleExecutionDetail_stageName = RuleExecutionDetail.AddMember("stageName", _StageName)
-
-	RuleExecutionDetail_ruleName = RuleExecutionDetail.AddMember("ruleName", _RuleName)
-
-	RuleExecutionDetail_startTime = RuleExecutionDetail.AddMember("startTime", _Timestamp)
-
-	RuleExecutionDetail_lastUpdateTime = RuleExecutionDetail.AddMember("lastUpdateTime", _Timestamp)
-
-	RuleExecutionDetail_updatedBy = RuleExecutionDetail.AddMember("updatedBy", _LastUpdatedBy)
-
-	RuleExecutionDetail_status = RuleExecutionDetail.AddMember("status", RuleExecutionStatus)
-
-	RuleExecutionDetail_input = RuleExecutionDetail.AddMember("input", RuleExecutionInput)
-
-	RuleExecutionDetail_output = RuleExecutionDetail.AddMember("output", RuleExecutionOutput)
-
-	_RuleExecutionDetailList_member = _RuleExecutionDetailList.AddMember("member", RuleExecutionDetail)
-
-	RuleExecutionFilter_pipelineExecutionId = RuleExecutionFilter.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	RuleExecutionFilter_latestInPipelineExecution = RuleExecutionFilter.AddMember("latestInPipelineExecution", LatestInPipelineExecutionFilter)
-
-	RuleTypeSettings_thirdPartyConfigurationUrl = RuleTypeSettings.AddMember("thirdPartyConfigurationUrl", _Url)
-
-	RuleTypeSettings_entityUrlTemplate = RuleTypeSettings.AddMember("entityUrlTemplate", _UrlTemplate)
-
-	RuleTypeSettings_executionUrlTemplate = RuleTypeSettings.AddMember("executionUrlTemplate", _UrlTemplate)
-
-	RuleTypeSettings_revisionUrlTemplate = RuleTypeSettings.AddMember("revisionUrlTemplate", _UrlTemplate)
-
-	RuleType_id = RuleType.AddMember("id", RuleTypeId)
-
-	RuleType_settings = RuleType.AddMember("settings", RuleTypeSettings)
-
-	RuleType_ruleConfigurationProperties = RuleType.AddMember("ruleConfigurationProperties", _RuleConfigurationPropertyList)
-
-	RuleType_inputArtifactDetails = RuleType.AddMember("inputArtifactDetails", ArtifactDetails)
-
-	_RuleTypeList_member = _RuleTypeList.AddMember("member", RuleType)
-
-	SourceRevisionType_COMMIT_ID = SourceRevisionType.AddMember("COMMIT_ID", smithyprelude.Unit)
-
-	SourceRevisionType_IMAGE_DIGEST = SourceRevisionType.AddMember("IMAGE_DIGEST", smithyprelude.Unit)
-
-	SourceRevisionType_S3_OBJECT_VERSION_ID = SourceRevisionType.AddMember("S3_OBJECT_VERSION_ID", smithyprelude.Unit)
-
-	SourceRevisionType_S3_OBJECT_KEY = SourceRevisionType.AddMember("S3_OBJECT_KEY", smithyprelude.Unit)
-
-	SourceRevisionOverride_actionName = SourceRevisionOverride.AddMember("actionName", _ActionName)
-
-	SourceRevisionOverride_revisionType = SourceRevisionOverride.AddMember("revisionType", SourceRevisionType)
-
-	SourceRevisionOverride_revisionValue = SourceRevisionOverride.AddMember("revisionValue", _Revision)
-
-	_SourceRevisionOverrideList_member = _SourceRevisionOverrideList.AddMember("member", SourceRevisionOverride)
-
-	StageConditionsExecution_status = StageConditionsExecution.AddMember("status", ConditionExecutionStatus)
-
-	StageConditionsExecution_summary = StageConditionsExecution.AddMember("summary", _ExecutionSummary)
-
-	StageConditionState_latestExecution = StageConditionState.AddMember("latestExecution", StageConditionsExecution)
-
-	StageConditionState_conditionStates = StageConditionState.AddMember("conditionStates", _ConditionStateList)
-
-	StageExecutionStatus_Cancelled = StageExecutionStatus.AddMember("Cancelled", smithyprelude.Unit)
-
-	StageExecutionStatus_InProgress = StageExecutionStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	StageExecutionStatus_Failed = StageExecutionStatus.AddMember("Failed", smithyprelude.Unit)
-
-	StageExecutionStatus_Stopped = StageExecutionStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	StageExecutionStatus_Stopping = StageExecutionStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	StageExecutionStatus_Succeeded = StageExecutionStatus.AddMember("Succeeded", smithyprelude.Unit)
-
-	StageExecutionStatus_Skipped = StageExecutionStatus.AddMember("Skipped", smithyprelude.Unit)
-
-	StageExecution_pipelineExecutionId = StageExecution.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	StageExecution_status = StageExecution.AddMember("status", StageExecutionStatus)
-
-	StageExecution_type = StageExecution.AddMember("type", ExecutionType)
-
-	_StageExecutionList_member = _StageExecutionList.AddMember("member", StageExecution)
-
-	StageNotFoundException_message = StageNotFoundException.AddMember("message", _Message)
-
-	StageNotRetryableException_message = StageNotRetryableException.AddMember("message", _Message)
-
-	TransitionState_enabled = TransitionState.AddMember("enabled", _Enabled)
-
-	TransitionState_lastChangedBy = TransitionState.AddMember("lastChangedBy", _LastChangedBy)
-
-	TransitionState_lastChangedAt = TransitionState.AddMember("lastChangedAt", _LastChangedAt)
-
-	TransitionState_disabledReason = TransitionState.AddMember("disabledReason", _DisabledReason)
-
-	StageState_stageName = StageState.AddMember("stageName", _StageName)
-
-	StageState_inboundExecution = StageState.AddMember("inboundExecution", StageExecution)
-
-	StageState_inboundExecutions = StageState.AddMember("inboundExecutions", _StageExecutionList)
-
-	StageState_inboundTransitionState = StageState.AddMember("inboundTransitionState", TransitionState)
-
-	StageState_actionStates = StageState.AddMember("actionStates", _ActionStateList)
-
-	StageState_latestExecution = StageState.AddMember("latestExecution", StageExecution)
-
-	StageState_beforeEntryConditionState = StageState.AddMember("beforeEntryConditionState", StageConditionState)
-
-	StageState_onSuccessConditionState = StageState.AddMember("onSuccessConditionState", StageConditionState)
-
-	StageState_onFailureConditionState = StageState.AddMember("onFailureConditionState", StageConditionState)
-
-	StageState_retryStageMetadata = StageState.AddMember("retryStageMetadata", RetryStageMetadata)
-
-	_StageStateList_member = _StageStateList.AddMember("member", StageState)
-
-	StageTransitionType_Inbound = StageTransitionType.AddMember("Inbound", smithyprelude.Unit)
-
-	StageTransitionType_Outbound = StageTransitionType.AddMember("Outbound", smithyprelude.Unit)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TargetFilterName_TARGET_STATUS = TargetFilterName.AddMember("TARGET_STATUS", smithyprelude.Unit)
-
-	_TargetFilterValueList_member = _TargetFilterValueList.AddMember("member", _TargetFilterValue)
-
-	TargetFilter_name = TargetFilter.AddMember("name", TargetFilterName)
-
-	TargetFilter_values = TargetFilter.AddMember("values", _TargetFilterValueList)
-
-	_TargetFilterList_member = _TargetFilterList.AddMember("member", TargetFilter)
-
-	ThirdPartyJob_clientId = ThirdPartyJob.AddMember("clientId", _ClientId)
-
-	ThirdPartyJob_jobId = ThirdPartyJob.AddMember("jobId", _JobId)
-
-	ThirdPartyJobData_actionTypeId = ThirdPartyJobData.AddMember("actionTypeId", ActionTypeId)
-
-	ThirdPartyJobData_actionConfiguration = ThirdPartyJobData.AddMember("actionConfiguration", ActionConfiguration)
-
-	ThirdPartyJobData_pipelineContext = ThirdPartyJobData.AddMember("pipelineContext", PipelineContext)
-
-	ThirdPartyJobData_inputArtifacts = ThirdPartyJobData.AddMember("inputArtifacts", _ArtifactList)
-
-	ThirdPartyJobData_outputArtifacts = ThirdPartyJobData.AddMember("outputArtifacts", _ArtifactList)
-
-	ThirdPartyJobData_artifactCredentials = ThirdPartyJobData.AddMember("artifactCredentials", AWSSessionCredentials)
-
-	ThirdPartyJobData_continuationToken = ThirdPartyJobData.AddMember("continuationToken", _ContinuationToken)
-
-	ThirdPartyJobData_encryptionKey = ThirdPartyJobData.AddMember("encryptionKey", EncryptionKey)
-
-	ThirdPartyJobDetails_id = ThirdPartyJobDetails.AddMember("id", _ThirdPartyJobId)
-
-	ThirdPartyJobDetails_data = ThirdPartyJobDetails.AddMember("data", ThirdPartyJobData)
-
-	ThirdPartyJobDetails_nonce = ThirdPartyJobDetails.AddMember("nonce", _Nonce)
-
-	_ThirdPartyJobList_member = _ThirdPartyJobList.AddMember("member", ThirdPartyJob)
-
-	TooManyTagsException_message = TooManyTagsException.AddMember("message", _Message)
-
-	UnableToRollbackStageException_message = UnableToRollbackStageException.AddMember("message", _String)
-
-	ValidationException_message = ValidationException.AddMember("message", _Message)
-
-	_WebhookList_member = _WebhookList.AddMember("member", ListWebhookItem)
-
-	AcknowledgeJobInput_jobId = AcknowledgeJobInput.AddMember("jobId", _JobId)
-
-	AcknowledgeJobInput_nonce = AcknowledgeJobInput.AddMember("nonce", _Nonce)
-
-	AcknowledgeJobOutput_status = AcknowledgeJobOutput.AddMember("status", JobStatus)
-
-	AcknowledgeThirdPartyJobInput_jobId = AcknowledgeThirdPartyJobInput.AddMember("jobId", _ThirdPartyJobId)
-
-	AcknowledgeThirdPartyJobInput_nonce = AcknowledgeThirdPartyJobInput.AddMember("nonce", _Nonce)
-
-	AcknowledgeThirdPartyJobInput_clientToken = AcknowledgeThirdPartyJobInput.AddMember("clientToken", _ClientToken)
-
-	AcknowledgeThirdPartyJobOutput_status = AcknowledgeThirdPartyJobOutput.AddMember("status", JobStatus)
-
-	CreateCustomActionTypeInput_category = CreateCustomActionTypeInput.AddMember("category", ActionCategory)
-
-	CreateCustomActionTypeInput_provider = CreateCustomActionTypeInput.AddMember("provider", _ActionProvider)
-
-	CreateCustomActionTypeInput_version = CreateCustomActionTypeInput.AddMember("version", _Version)
-
-	CreateCustomActionTypeInput_settings = CreateCustomActionTypeInput.AddMember("settings", ActionTypeSettings)
-
-	CreateCustomActionTypeInput_configurationProperties = CreateCustomActionTypeInput.AddMember("configurationProperties", _ActionConfigurationPropertyList)
-
-	CreateCustomActionTypeInput_inputArtifactDetails = CreateCustomActionTypeInput.AddMember("inputArtifactDetails", ArtifactDetails)
-
-	CreateCustomActionTypeInput_outputArtifactDetails = CreateCustomActionTypeInput.AddMember("outputArtifactDetails", ArtifactDetails)
-
-	CreateCustomActionTypeInput_tags = CreateCustomActionTypeInput.AddMember("tags", _TagList)
-
-	CreateCustomActionTypeOutput_actionType = CreateCustomActionTypeOutput.AddMember("actionType", ActionType)
-
-	CreateCustomActionTypeOutput_tags = CreateCustomActionTypeOutput.AddMember("tags", _TagList)
-
-	CreatePipelineInput_pipeline = CreatePipelineInput.AddMember("pipeline", PipelineDeclaration)
-
-	CreatePipelineInput_tags = CreatePipelineInput.AddMember("tags", _TagList)
-
-	CreatePipelineOutput_pipeline = CreatePipelineOutput.AddMember("pipeline", PipelineDeclaration)
-
-	CreatePipelineOutput_tags = CreatePipelineOutput.AddMember("tags", _TagList)
-
-	DeleteCustomActionTypeInput_category = DeleteCustomActionTypeInput.AddMember("category", ActionCategory)
-
-	DeleteCustomActionTypeInput_provider = DeleteCustomActionTypeInput.AddMember("provider", _ActionProvider)
-
-	DeleteCustomActionTypeInput_version = DeleteCustomActionTypeInput.AddMember("version", _Version)
-
-	DeletePipelineInput_name = DeletePipelineInput.AddMember("name", _PipelineName)
-
-	DeleteWebhookInput_name = DeleteWebhookInput.AddMember("name", _WebhookName)
-
-	DeregisterWebhookWithThirdPartyInput_webhookName = DeregisterWebhookWithThirdPartyInput.AddMember("webhookName", _WebhookName)
-
-	DisableStageTransitionInput_pipelineName = DisableStageTransitionInput.AddMember("pipelineName", _PipelineName)
-
-	DisableStageTransitionInput_stageName = DisableStageTransitionInput.AddMember("stageName", _StageName)
-
-	DisableStageTransitionInput_transitionType = DisableStageTransitionInput.AddMember("transitionType", StageTransitionType)
-
-	DisableStageTransitionInput_reason = DisableStageTransitionInput.AddMember("reason", _DisabledReason)
-
-	EnableStageTransitionInput_pipelineName = EnableStageTransitionInput.AddMember("pipelineName", _PipelineName)
-
-	EnableStageTransitionInput_stageName = EnableStageTransitionInput.AddMember("stageName", _StageName)
-
-	EnableStageTransitionInput_transitionType = EnableStageTransitionInput.AddMember("transitionType", StageTransitionType)
-
-	GetActionTypeInput_category = GetActionTypeInput.AddMember("category", ActionCategory)
-
-	GetActionTypeInput_owner = GetActionTypeInput.AddMember("owner", _ActionTypeOwner)
-
-	GetActionTypeInput_provider = GetActionTypeInput.AddMember("provider", _ActionProvider)
-
-	GetActionTypeInput_version = GetActionTypeInput.AddMember("version", _Version)
-
-	GetActionTypeOutput_actionType = GetActionTypeOutput.AddMember("actionType", ActionTypeDeclaration)
-
-	GetJobDetailsInput_jobId = GetJobDetailsInput.AddMember("jobId", _JobId)
-
-	GetJobDetailsOutput_jobDetails = GetJobDetailsOutput.AddMember("jobDetails", JobDetails)
-
-	GetPipelineExecutionInput_pipelineName = GetPipelineExecutionInput.AddMember("pipelineName", _PipelineName)
-
-	GetPipelineExecutionInput_pipelineExecutionId = GetPipelineExecutionInput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	GetPipelineExecutionOutput_pipelineExecution = GetPipelineExecutionOutput.AddMember("pipelineExecution", PipelineExecution)
-
-	GetPipelineInput_name = GetPipelineInput.AddMember("name", _PipelineName)
-
-	GetPipelineInput_version = GetPipelineInput.AddMember("version", _PipelineVersion)
-
-	GetPipelineOutput_pipeline = GetPipelineOutput.AddMember("pipeline", PipelineDeclaration)
-
-	GetPipelineOutput_metadata = GetPipelineOutput.AddMember("metadata", PipelineMetadata)
-
-	GetPipelineStateInput_name = GetPipelineStateInput.AddMember("name", _PipelineName)
-
-	GetPipelineStateOutput_pipelineName = GetPipelineStateOutput.AddMember("pipelineName", _PipelineName)
-
-	GetPipelineStateOutput_pipelineVersion = GetPipelineStateOutput.AddMember("pipelineVersion", _PipelineVersion)
-
-	GetPipelineStateOutput_stageStates = GetPipelineStateOutput.AddMember("stageStates", _StageStateList)
-
-	GetPipelineStateOutput_created = GetPipelineStateOutput.AddMember("created", _Timestamp)
-
-	GetPipelineStateOutput_updated = GetPipelineStateOutput.AddMember("updated", _Timestamp)
-
-	GetThirdPartyJobDetailsInput_jobId = GetThirdPartyJobDetailsInput.AddMember("jobId", _ThirdPartyJobId)
-
-	GetThirdPartyJobDetailsInput_clientToken = GetThirdPartyJobDetailsInput.AddMember("clientToken", _ClientToken)
-
-	GetThirdPartyJobDetailsOutput_jobDetails = GetThirdPartyJobDetailsOutput.AddMember("jobDetails", ThirdPartyJobDetails)
-
-	ListActionExecutionsInput_pipelineName = ListActionExecutionsInput.AddMember("pipelineName", _PipelineName)
-
-	ListActionExecutionsInput_filter = ListActionExecutionsInput.AddMember("filter", ActionExecutionFilter)
-
-	ListActionExecutionsInput_maxResults = ListActionExecutionsInput.AddMember("maxResults", _MaxResults)
-
-	ListActionExecutionsInput_nextToken = ListActionExecutionsInput.AddMember("nextToken", _NextToken)
-
-	ListActionExecutionsOutput_actionExecutionDetails = ListActionExecutionsOutput.AddMember("actionExecutionDetails", _ActionExecutionDetailList)
-
-	ListActionExecutionsOutput_nextToken = ListActionExecutionsOutput.AddMember("nextToken", _NextToken)
-
-	ListActionTypesInput_actionOwnerFilter = ListActionTypesInput.AddMember("actionOwnerFilter", ActionOwner)
-
-	ListActionTypesInput_nextToken = ListActionTypesInput.AddMember("nextToken", _NextToken)
-
-	ListActionTypesInput_regionFilter = ListActionTypesInput.AddMember("regionFilter", _AWSRegionName)
-
-	ListActionTypesOutput_actionTypes = ListActionTypesOutput.AddMember("actionTypes", _ActionTypeList)
-
-	ListActionTypesOutput_nextToken = ListActionTypesOutput.AddMember("nextToken", _NextToken)
-
-	ListDeployActionExecutionTargetsInput_pipelineName = ListDeployActionExecutionTargetsInput.AddMember("pipelineName", _PipelineName)
-
-	ListDeployActionExecutionTargetsInput_actionExecutionId = ListDeployActionExecutionTargetsInput.AddMember("actionExecutionId", _ActionExecutionId)
-
-	ListDeployActionExecutionTargetsInput_filters = ListDeployActionExecutionTargetsInput.AddMember("filters", _TargetFilterList)
-
-	ListDeployActionExecutionTargetsInput_maxResults = ListDeployActionExecutionTargetsInput.AddMember("maxResults", _MaxResults)
-
-	ListDeployActionExecutionTargetsInput_nextToken = ListDeployActionExecutionTargetsInput.AddMember("nextToken", _NextToken)
-
-	ListDeployActionExecutionTargetsOutput_targets = ListDeployActionExecutionTargetsOutput.AddMember("targets", _DeployActionExecutionTargetList)
-
-	ListDeployActionExecutionTargetsOutput_nextToken = ListDeployActionExecutionTargetsOutput.AddMember("nextToken", _NextToken)
-
-	ListPipelineExecutionsInput_pipelineName = ListPipelineExecutionsInput.AddMember("pipelineName", _PipelineName)
-
-	ListPipelineExecutionsInput_maxResults = ListPipelineExecutionsInput.AddMember("maxResults", _MaxResults)
-
-	ListPipelineExecutionsInput_filter = ListPipelineExecutionsInput.AddMember("filter", PipelineExecutionFilter)
-
-	ListPipelineExecutionsInput_nextToken = ListPipelineExecutionsInput.AddMember("nextToken", _NextToken)
-
-	ListPipelineExecutionsOutput_pipelineExecutionSummaries = ListPipelineExecutionsOutput.AddMember("pipelineExecutionSummaries", _PipelineExecutionSummaryList)
-
-	ListPipelineExecutionsOutput_nextToken = ListPipelineExecutionsOutput.AddMember("nextToken", _NextToken)
-
-	ListPipelinesInput_nextToken = ListPipelinesInput.AddMember("nextToken", _NextToken)
-
-	ListPipelinesInput_maxResults = ListPipelinesInput.AddMember("maxResults", _MaxPipelines)
-
-	ListPipelinesOutput_pipelines = ListPipelinesOutput.AddMember("pipelines", _PipelineList)
-
-	ListPipelinesOutput_nextToken = ListPipelinesOutput.AddMember("nextToken", _NextToken)
-
-	ListRuleExecutionsInput_pipelineName = ListRuleExecutionsInput.AddMember("pipelineName", _PipelineName)
-
-	ListRuleExecutionsInput_filter = ListRuleExecutionsInput.AddMember("filter", RuleExecutionFilter)
-
-	ListRuleExecutionsInput_maxResults = ListRuleExecutionsInput.AddMember("maxResults", _MaxResults)
-
-	ListRuleExecutionsInput_nextToken = ListRuleExecutionsInput.AddMember("nextToken", _NextToken)
-
-	ListRuleExecutionsOutput_ruleExecutionDetails = ListRuleExecutionsOutput.AddMember("ruleExecutionDetails", _RuleExecutionDetailList)
-
-	ListRuleExecutionsOutput_nextToken = ListRuleExecutionsOutput.AddMember("nextToken", _NextToken)
-
-	ListRuleTypesInput_ruleOwnerFilter = ListRuleTypesInput.AddMember("ruleOwnerFilter", RuleOwner)
-
-	ListRuleTypesInput_regionFilter = ListRuleTypesInput.AddMember("regionFilter", _AWSRegionName)
-
-	ListRuleTypesOutput_ruleTypes = ListRuleTypesOutput.AddMember("ruleTypes", _RuleTypeList)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _ResourceArn)
-
-	ListTagsForResourceInput_nextToken = ListTagsForResourceInput.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceInput_maxResults = ListTagsForResourceInput.AddMember("maxResults", _MaxResults)
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagList)
-
-	ListTagsForResourceOutput_nextToken = ListTagsForResourceOutput.AddMember("nextToken", _NextToken)
-
-	ListWebhooksInput_NextToken = ListWebhooksInput.AddMember("NextToken", _NextToken)
-
-	ListWebhooksInput_MaxResults = ListWebhooksInput.AddMember("MaxResults", _MaxResults)
-
-	ListWebhooksOutput_webhooks = ListWebhooksOutput.AddMember("webhooks", _WebhookList)
-
-	ListWebhooksOutput_NextToken = ListWebhooksOutput.AddMember("NextToken", _NextToken)
-
-	OverrideStageConditionInput_pipelineName = OverrideStageConditionInput.AddMember("pipelineName", _PipelineName)
-
-	OverrideStageConditionInput_stageName = OverrideStageConditionInput.AddMember("stageName", _StageName)
-
-	OverrideStageConditionInput_pipelineExecutionId = OverrideStageConditionInput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	OverrideStageConditionInput_conditionType = OverrideStageConditionInput.AddMember("conditionType", ConditionType)
-
-	PollForJobsInput_actionTypeId = PollForJobsInput.AddMember("actionTypeId", ActionTypeId)
-
-	PollForJobsInput_maxBatchSize = PollForJobsInput.AddMember("maxBatchSize", _MaxBatchSize)
-
-	PollForJobsInput_queryParam = PollForJobsInput.AddMember("queryParam", _QueryParamMap)
-
-	PollForJobsOutput_jobs = PollForJobsOutput.AddMember("jobs", _JobList)
-
-	PollForThirdPartyJobsInput_actionTypeId = PollForThirdPartyJobsInput.AddMember("actionTypeId", ActionTypeId)
-
-	PollForThirdPartyJobsInput_maxBatchSize = PollForThirdPartyJobsInput.AddMember("maxBatchSize", _MaxBatchSize)
-
-	PollForThirdPartyJobsOutput_jobs = PollForThirdPartyJobsOutput.AddMember("jobs", _ThirdPartyJobList)
-
-	PutActionRevisionInput_pipelineName = PutActionRevisionInput.AddMember("pipelineName", _PipelineName)
-
-	PutActionRevisionInput_stageName = PutActionRevisionInput.AddMember("stageName", _StageName)
-
-	PutActionRevisionInput_actionName = PutActionRevisionInput.AddMember("actionName", _ActionName)
-
-	PutActionRevisionInput_actionRevision = PutActionRevisionInput.AddMember("actionRevision", ActionRevision)
-
-	PutActionRevisionOutput_newRevision = PutActionRevisionOutput.AddMember("newRevision", _Boolean)
-
-	PutActionRevisionOutput_pipelineExecutionId = PutActionRevisionOutput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	PutApprovalResultInput_pipelineName = PutApprovalResultInput.AddMember("pipelineName", _PipelineName)
-
-	PutApprovalResultInput_stageName = PutApprovalResultInput.AddMember("stageName", _StageName)
-
-	PutApprovalResultInput_actionName = PutApprovalResultInput.AddMember("actionName", _ActionName)
-
-	PutApprovalResultInput_result = PutApprovalResultInput.AddMember("result", ApprovalResult)
-
-	PutApprovalResultInput_token = PutApprovalResultInput.AddMember("token", _ApprovalToken)
-
-	PutApprovalResultOutput_approvedAt = PutApprovalResultOutput.AddMember("approvedAt", _Timestamp)
-
-	PutJobFailureResultInput_jobId = PutJobFailureResultInput.AddMember("jobId", _JobId)
-
-	PutJobFailureResultInput_failureDetails = PutJobFailureResultInput.AddMember("failureDetails", FailureDetails)
-
-	PutJobSuccessResultInput_jobId = PutJobSuccessResultInput.AddMember("jobId", _JobId)
-
-	PutJobSuccessResultInput_currentRevision = PutJobSuccessResultInput.AddMember("currentRevision", CurrentRevision)
-
-	PutJobSuccessResultInput_continuationToken = PutJobSuccessResultInput.AddMember("continuationToken", _ContinuationToken)
-
-	PutJobSuccessResultInput_executionDetails = PutJobSuccessResultInput.AddMember("executionDetails", ExecutionDetails)
-
-	PutJobSuccessResultInput_outputVariables = PutJobSuccessResultInput.AddMember("outputVariables", _OutputVariablesMap)
-
-	PutThirdPartyJobFailureResultInput_jobId = PutThirdPartyJobFailureResultInput.AddMember("jobId", _ThirdPartyJobId)
-
-	PutThirdPartyJobFailureResultInput_clientToken = PutThirdPartyJobFailureResultInput.AddMember("clientToken", _ClientToken)
-
-	PutThirdPartyJobFailureResultInput_failureDetails = PutThirdPartyJobFailureResultInput.AddMember("failureDetails", FailureDetails)
-
-	PutThirdPartyJobSuccessResultInput_jobId = PutThirdPartyJobSuccessResultInput.AddMember("jobId", _ThirdPartyJobId)
-
-	PutThirdPartyJobSuccessResultInput_clientToken = PutThirdPartyJobSuccessResultInput.AddMember("clientToken", _ClientToken)
-
-	PutThirdPartyJobSuccessResultInput_currentRevision = PutThirdPartyJobSuccessResultInput.AddMember("currentRevision", CurrentRevision)
-
-	PutThirdPartyJobSuccessResultInput_continuationToken = PutThirdPartyJobSuccessResultInput.AddMember("continuationToken", _ContinuationToken)
-
-	PutThirdPartyJobSuccessResultInput_executionDetails = PutThirdPartyJobSuccessResultInput.AddMember("executionDetails", ExecutionDetails)
-
-	PutWebhookInput_webhook = PutWebhookInput.AddMember("webhook", WebhookDefinition)
-
-	PutWebhookInput_tags = PutWebhookInput.AddMember("tags", _TagList)
-
-	PutWebhookOutput_webhook = PutWebhookOutput.AddMember("webhook", ListWebhookItem)
-
-	RegisterWebhookWithThirdPartyInput_webhookName = RegisterWebhookWithThirdPartyInput.AddMember("webhookName", _WebhookName)
-
-	RetryStageExecutionInput_pipelineName = RetryStageExecutionInput.AddMember("pipelineName", _PipelineName)
-
-	RetryStageExecutionInput_stageName = RetryStageExecutionInput.AddMember("stageName", _StageName)
-
-	RetryStageExecutionInput_pipelineExecutionId = RetryStageExecutionInput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	RetryStageExecutionInput_retryMode = RetryStageExecutionInput.AddMember("retryMode", StageRetryMode)
-
-	RetryStageExecutionOutput_pipelineExecutionId = RetryStageExecutionOutput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	RollbackStageInput_pipelineName = RollbackStageInput.AddMember("pipelineName", _PipelineName)
-
-	RollbackStageInput_stageName = RollbackStageInput.AddMember("stageName", _StageName)
-
-	RollbackStageInput_targetPipelineExecutionId = RollbackStageInput.AddMember("targetPipelineExecutionId", _PipelineExecutionId)
-
-	RollbackStageOutput_pipelineExecutionId = RollbackStageOutput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	StartPipelineExecutionInput_name = StartPipelineExecutionInput.AddMember("name", _PipelineName)
-
-	StartPipelineExecutionInput_variables = StartPipelineExecutionInput.AddMember("variables", _PipelineVariableList)
-
-	StartPipelineExecutionInput_clientRequestToken = StartPipelineExecutionInput.AddMember("clientRequestToken", _ClientRequestToken)
-
-	StartPipelineExecutionInput_sourceRevisions = StartPipelineExecutionInput.AddMember("sourceRevisions", _SourceRevisionOverrideList)
-
-	StartPipelineExecutionOutput_pipelineExecutionId = StartPipelineExecutionOutput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	StopPipelineExecutionInput_pipelineName = StopPipelineExecutionInput.AddMember("pipelineName", _PipelineName)
-
-	StopPipelineExecutionInput_pipelineExecutionId = StopPipelineExecutionInput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	StopPipelineExecutionInput_abandon = StopPipelineExecutionInput.AddMember("abandon", _Boolean)
-
-	StopPipelineExecutionInput_reason = StopPipelineExecutionInput.AddMember("reason", _StopPipelineExecutionReason)
-
-	StopPipelineExecutionOutput_pipelineExecutionId = StopPipelineExecutionOutput.AddMember("pipelineExecutionId", _PipelineExecutionId)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _ResourceArn)
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagList)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _ResourceArn)
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList)
-
-	UpdateActionTypeInput_actionType = UpdateActionTypeInput.AddMember("actionType", ActionTypeDeclaration)
-
-	UpdatePipelineInput_pipeline = UpdatePipelineInput.AddMember("pipeline", PipelineDeclaration)
-
-	UpdatePipelineOutput_pipeline = UpdatePipelineOutput.AddMember("pipeline", PipelineDeclaration)
-
+const ns = "com.amazonaws.codepipeline"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eAAux,
+	etHNP,
+	eJH2i,
+	eGjwf,
+	eWzMy,
+	ensuX,
+	eVzUv,
+	ezQ00,
+	elsJg,
+	eQFez,
+	e1Ebd,
+	emS0a,
+	exnuZ,
+	e7dwh,
+	eJKHH,
+	eiSkf,
+	eMoFv,
+	ezK23,
+	e59nH,
+	eD5kX,
+	eNnQx,
+	egPdj,
+	eMTwk,
+	eM9Sf,
+	e4v8q,
+	e3kSd,
+	eQVLb,
+	ezY2T,
+	ez5Ye,
+	eZ1fp,
+	eVVvb,
+	ePP7x,
+	elOxH,
+	eoOAp,
+	eOHs8,
+	edaQa,
+	eFAdD,
+	eVx5f,
+	eP6Tl,
+	eAqPy,
+	eTF9d,
+	edZFM,
+	edVRl,
+	eUqCl,
+	eWbiT,
+	eQHAT,
+	eB6R6,
+	eoIQD, e9ph8, eRj8a, eTNFp, egzD7, e6ong, ePNbt, ekNf2,
+	eBWH1, eS2kk,
+	e0Q8w,
+	eOFPA, eAfWP, egehB,
+	e9rap, eent3, ee4wk, e80UV, eB7cm, euJUS, e8Eq7, eTCP6,
+	ezAU8, ecJoA,
+	eDcUa, eci0C, e3jdF, e9Zos,
+	ePc24,
+	eu0rm,
+	eIqLK, eLHXR, ehbyL,
+	etbj2, ePB5V, eYapI, eok0k, exzNO, eQFxF, ePfGe, e41MY, eRND9, eL6e0, eSI2D, e8B8Z, eJzjr, eh4iH,
+	e5yFQ, e25Fm, e7kt7, eZ4yd, eqDKd, ewhtu, eY8De, eY2O7, ekLhp, emkOj, ejU8s, eLGnM,
+	eabkZ, eqgUz, eR5eL, ehfiE, e3z8x, eJPJc, e5qIP, eE6ss, eBfDg, eOPL5, et56N, eAF6x,
+	eqKtw, ePHOe,
+	eBswZ, eDmoV, eOKMf,
+	evGM8,
+	eZgPC, eGpX9, eajh1, enAUb, enPe0, eblMP, eeFu7, eJ3KE,
+	eFxH7, eY5L5,
+	eZ1Jv, eYF1l, egXlE, ef9tN,
+	e8XRh, eaFfE, e2qEp, euJJA, eFK9t, exPk7,
+	eA0Iy, eVGbL, eYOnm, e5Teg, enXZd,
+	eTZZc,
+	eLBcq,
+	eDuv9,
+	evBYw, eIqMf,
+	eVktw, edmgz, elOLS, eBHXV,
+	e1WEb,
+	eZV9Y, esfLa, eZs6C, emhB4,
+	eB8U9,
+	eGY7m, eDZ5u, eUzFQ, ebFVo, eBia8, eWFAL,
+	elsx6, eLk4H,
+	eE0FC,
+	ei7lp, eoGBD, eybNN, eFbv4, e2Syh, ekPlt,
+	eHXlz, eF0Yl, eNigu,
+	eMnOZ, ejzsQ, e9G9Z, eEVeA, epVAY, e7SXA, etfyl, exw1Q, eXbVx,
+	epEy6,
+	eF3Ym, evaFQ, eTMAr, evxdT, eIIBm,
+	ei18r, elvLa, ekZM3, erUr2, emhnB,
+	eCE5O, eMotr, eD9Kq, e6uDK, eiU5K,
+	e1RU0, eA2IS,
+	eN8x2, eYvVS,
+	e3NX5,
+	eW6n4, eyO45,
+	epHuv, esvtM,
+	e7qPX, eTjXJ, eOLeP, e5jki, eG4s8, ebNMb, efQeD,
+	evk9j, eC1vY, e3LUw, e8k4b, ebHTd,
+	ej0Y8, e3zn7, eM72N, evTf8, eStpx,
+	eobhz,
+	ePj9y, eWAeM,
+	e8E4p, eRudf,
+	eRPzp, e9nPu, eycFn,
+	e08kB, eFitf, e5StG,
+	e9b1g,
+	etISy,
+	e9BY0, eYEwN, e6rXq, eRMFt,
+	ewo1o, eBiMN, enMPw,
+	eKvnN, eoq5t,
+	eoKX1, ewBVf, eJiuo,
+	ewDQj, eOodb,
+	eTKk1, ejIme, eKhqi,
+	eiMpN, ejHIm,
+	e3Uj3,
+	ep9ct, e01IF, eXKUu, eVUeq, ewbL3, e1n14, eKC5m,
+	ehkbn, eWHXQ,
+	e3pFp, e9HVK, eLyHT, eooA1,
+	esCLn,
+	e0QEv, eC6xr, e7iPK,
+	ez0s9, e53IF,
+	eIcGu,
+	eKOFi, eloNq, e3Qbv, e8AfA,
+	eaFY7, elbIQ,
+	enI9R, eYI4b, exGYr,
+	eOqwz,
+	eqsf9, eTkQv,
+	eQ92R,
+	eMLTc,
+	edzfO,
+	eMQq9,
+	e77U8,
+	eU4bI,
+	evJIL, eOQhf,
+	eXhbY, eUGpQ,
+	eNwE7, edJqV,
+	erMfe, eATcj, eOLf0,
+	e1Y7n, efvvw, ewlxL, evZUc,
+	e0NpP, eR0Zz, eda0s, eg5TV, ecXXP, euiqg, eayEz, eRL02,
+	eaj3h, elcwz,
+	eDcXR, e8s0q,
+	e2T91, eoaCA, eprgE,
+	eRexU, eRJWn,
+	e4nsQ, erOyr, ervY0,
+	erXRE, eXdI4,
+	e3uoN,
+	e3YlJ, eYUF3, eYGtP, esWBi, emOFz,
+	e0dH9, eKtoc, eupZL, eVukM, ewYor, ebc7n, ePHpW,
+	emvT8, em4Ki,
+	ezU8E, ehyqo, eGNiV, eNEgr, eBTlE, eQZlr,
+	eaVwR, eU867, eRPCG,
+	eWgV2, eEwEN,
+	eaKgY,
+	eCnYX,
+	eB5IG, eE2I9,
+	eQWC1,
+	e4A8R, eV7Vh, e2a9N,
+	elJiT,
+	eeP2r, e6TWi,
+	e1dXV, evKi9, exl3B, eAVFf,
+	e7sOB, eJZFN,
+	ecGhi,
+	eUJXG, efkEY, em6Y9,
+	eCJrO,
+	e3WN5, eUECK, eRp5Y,
+	eePic, eRQQO, eq6c6, euqRO,
+	eB34E,
+	ewbR3, eKdBU, eadlo, em926,
+	e9dT7,
+	e96R9, efjMm, eilP8,
+	eqfhB, eMFu1, eBjeM,
+	eB1LP, eBUlI, ePDOH,
+	epQDX, elBCm, eXx09,
+	eHeXe,
+	eQVhv,
+	eXk1M, ea7c8, eoh7t, eIwD9,
+	eCauj, ew2UZ, eCvJR, eatuo,
+	ezfEI, es80K, eImM8, e2JKd, eJOxU, eSUTj, eefd1,
+	evDVM,
+	epSBx, eHuII,
+	ethoD, eAiGT, erNyI,
+	eJuER,
+	e67Cz, ePJhN,
+	egEG2, e6rbp, eODkc, e7TZv,
+	eQeGX, ellQu, eZvVq,
+	e9t8D,
+	ed14K, esbGY,
+	em7f6, eV5K4, e1sUC, ectw6,
+	ekZn3, erhW9,
+	esyvF, eW8S7, eOaki, ekidx,
+	e5bCD, eIcTJ,
+	eQthU, eUsSg, eAYBF, erSON,
+	eQOyM, ehMl5,
+	e5QrI, eeb6H, el6iN,
+	eoEna,
+	ebJCN, e7Syl,
+	exc1Y, eVWis,
+	er9c2, e4Amr,
+	e5w49, eE9U1,
+	eEjkR, eY3OX,
+	emrvz, eRUKZ,
+	eYfXW, eWLip,
+	erHg8, e7WEF,
+	egmxa, ehdhA,
+	eQoWD, eGHVo,
+	e5b4x, elbzb,
+	e6ZOZ, eVapS,
+	eR8qD, eCsmo,
+	emiir, e74gw,
+	eI79d, eOUkC,
+	eOpVt, e3ngA,
+	egaP4, eOQRp,
+	eLr36, eHYwg, eFZeS, eANmZ, euTv4,
+	eb7Dp, exa8b, eWmnR, eqbpp, eLYWy, eknOu, eKnjK, e0XKG, e23rd,
+	eGwq7, eWTp0, eM1zX, e2c6l,
+	e00Ac,
+	eADT9, eE5fw,
+	e2UIR, eoaZe,
+	euDlJ, ez03l, e0cLf, ewuod, e62rZ, e3RFU, eMQ5w, e3zoF,
+	ePODn,
+	eXbcv, eEYPJ, eVeXu,
+	ehU8T,
+	e61QY, e4ZW9,
+	eooAp,
+	eO9do,
+	erq0y,
+	ehxNp,
+	eXk8J, eiKXx, egJTc,
+	eeC8n, ejZ9s,
+	epLrY, eKxwa, elqf1, eWOhr, eDnp4, efo7b, eke9J, e03CH,
+	ej0Ic,
+	e9qtI,
+	eKJvo,
+	etNVk,
+	eYuZN,
+	eVxoe,
+	eXYwW,
+	eJJJN,
+	eZOV3,
+	eTOgJ,
+	eEW8R,
+	elSor,
+	eqdaO, ez5WB,
+	eZ4GO, eshUt, enzuf,
+	eQfLR, ePl1c,
+	e1KmJ,
+	eginX, ez30z,
+	eccix,
+	eAd0J, elKCm, ekm75,
+	e2fdB, eLZWX,
+	ewhpJ,
+	ePEzu,
+	e9XFB,
+	e3lNb, ek6Dl, eMtmH, esZMF, ecEgO, e0R1v,
+	e8hP4, eDzoc, em8rS, eoChZ, eNyef, eNxCw, eNQtS, eVu5E, ejMAw, e9eJE, eQLSP,
+	engiv, eq7ta, e46Pp, ePveq, eKgre, es2Ft, eOITZ, eYaRf, eCTfm, edJ9K, eZm2l, eJRCS,
+	epFSx, eyhQU,
+	emLHo,
+	eaAjc, erMDm,
+	eDrTu, eDmot,
+	ejKel, et1lW,
+	eUcSX, ehE9d, eicH1, eX2TK, e7kkC, enTdT, ePKJm, ezhN0,
+	eFycI,
+	e75om, eSqQH, eZHB1, e0kiX, esIzM, eiArM, eNiNy, ebhHb, eCKuF, eGQYC, elt5D, eIge0,
+	etoLk, ep9DC,
+	etaYl, ehJ23,
+	ekTrl, eb25b, eeivF, e16Cc, eA8HS,
+	eG5Rl,
+	eQy7c, ebnLF,
+	eOTIK, eQHGz,
+	eP3X3, eUUnR,
+	eZbr9, eGGNl,
+	e3qmL, ePzfh, ePucz, eQocY, ejI30, eTeu1, eoV5o,
+	e66s3, edNjH, ebJLq,
+	eVV9P, ekgyr,
+	e2j0t, eoZbc,
+	eBSPS, e7HYM, eN5NZ,
+	eL6e3, eRUUg, eA7EA,
+	evOTu, esQNF, eRTuz, eGbXC,
+	eI8E7, eRZ7u,
+	eGKdv,
+	eejzy, e3lAV,
+	epZtV,
+	ekYQj,
+	eDilA,
+	eiFpU, e38Gg,
+	ee3Qe,
+	eHbfm, eBKYJ,
+	ebwnV, eNO9q,
+	e1JiS,
+	eAzYi, eyxtu, eY73x,
+	eMrBU, eCpC8,
+	eYG1z, eOomF, eYXSM,
+	ekDVi, eDGx9, eYZIe,
+	elg95, e15Qg,
+	etFdV, eelbE, eI0aT,
+	eL3Ec,
+	evunP, ezfzD,
+	edJDN, eKOEo, e2P1b, er2eQ, ew7Kl,
+	evJ79,
+	ee58l, edaYJ,
+	eb11p, eFycn, eT72V, e7um8,
+	eUvvn, e2wUO, eg6jy,
+	e9bDr,
+	eBe0g,
+	eaYVj,
+	eRsV6,
+	ea9S8, ei27y,
+	eeiYr,
+	eXYpl, ebUQY, eWyut,
+	eR9kS, erHIq, estyW, ekljg, eHcKT, eoydu, e04hy, epsxK,
+	eEGC9, eqzks,
+	ex9Y2, e2I99, e4pXD, eIMkG,
+	er2se,
+	eZwgq, eD8ux, euvXG, e26Db, e69gm, efaM4, em1uE, eSNme, eTOLn,
+	eNdvQ, eemzU,
+	eiPGS, eHgbm, eQxh2, eqpvX, eRXej, eT0j7, e8AEN, emmtM, eSAUY, eRPrL,
+	ea9DA, e32kc, eFwc8, e6X62, eNFf3, eTJ0R, e80Yl, eXXZk, eLlZV, eGci9, ep92G, elbDN,
+	eCzwd, eLyNR,
+	e9BFc, ejL1A, e1nug,
+	emuFB,
+	eji5M, eOJYN, ePqbs, e67YP, e0TXB, ebCrt, e554z,
+	eKu73, em3kG,
+	eh6YB, ejL5c, eDa4t, eSmVw, e5FB8,
+	ekb1m, errTk, e9DkZ, eDMXK, eovXu,
+	eLCzf,
+	eTzsn,
+	e34P3, eHsXE,
+	emkOE,
+	eqxfP, eOpUs, e3eL9, eqAf7,
+	e1ruF, e262c, efZEN, eV690, eslfT, ekTgD,
+	ebHPl, egn3Y,
+	eME4Z,
+	eHlDO, evWjJ, eXulF, epAPp, eKj1H,
+	enGCO, e7wKk, eEGpr, ea8Hu, eCTIW,
+	ey8UN, eHRZp,
+	eGa3W, e7upA, eY7C5, eRUmE, eHn0r,
+	e7pC3, efnSc, edePX,
+	eQbiU,
+	eoY9E,
+	ey6pM,
+	eKK2D, ekNQf, ejvSC,
+	eTKO7,
+	eqZua,
+	eIfy4,
+	e0Oh5,
+	eOCjX, edAfd, efr0N, emftq, ePjqH,
+	evQw2, ew7Kx,
+	e2YWY, eJQT1, euJR6, eI8SW,
+	efQ6R, e2A7K,
+	esvMQ, eXIjh, eCfwY, ekOTr, eR6IV,
+	egScL, ec96a,
+	eYpJ1, eFNRH,
+	ekFkx, eNMRN, eSL7q,
+	ehsD2, eEFTQ, eccI1,
+	eClvS, eikY3,
+	emrcQ, e7jyP, exyp3, egRV4, eZ637, eTXNl, elGSm,
+	ep7Qw, evziw, eK2HT, eXkvj,
+	eYttW, erbkP,
+	ezPdO, epGrr, enUCQ, eVaO2, eCJBf, ec0pZ, euEJw, elbtj,
+	eZtfx,
+	e3aKB, edqy8,
+	e40jW, eD4Nh,
+	e4QZS, exQcd, el9JU,
+	eSFAj, ejsMM, eaLqV, ecMrq, enOj4, ewah1, ee77X, eJyEu, esXtP, eo9VH, emVrs,
+	eSWbF, eDgHI,
+	eSpgg, ekibH, eylTp,
+	eFy2g, e3WOo, eEeyj,
+	eniMF, ejWBZ,
+	eVVGZ,
+	eLdlk,
+	ejPjf, eebzI,
+	epgLW, eKVUN,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	e2ZX3, edxKw, eqTBM,
+	e8xTH, eun6z,
+	eotXN, evabS,
+	eEMci,
+	eFqaW, eeHkt,
+	eDokJ, e3D3I, eZMz6,
+	ec5t6, ehvyN, exrwq, e7wwI, eCpob, eRPcz, e9u9Z, e1wLm, eTU89,
+	eeuGU, eEWk9, ev05D, esSsj,
+	e2wx9,
+	ewhXp, eBOw8,
+	elmv1,
+	enIVj,
+	eMPOC, ej1Vo,
+	eU23G, ePiMU, eDmOT, eerMV, em8Wf,
+	eTaoR,
+	esamO, eKlA8, ewyzM, eRSab, eYhbh, eddID, eAFGi, egjiA, eJz3X, eD5Gb,
+	e2DeF, eMJiv,
+	e0vDA,
+	ejTBo,
+	eOfYK, eCVAt,
+	eo6Dg,
+	eYGLH,
+	e4fcJ, e1pa5, eqTzY,
+	eCr2L,
+	e3S6j,
+	e2Yho, eLEQ9, eiGNo, eYiFE,
+	eLlMK, e4Kdf, evN6A, e8tHQ, epM2G, ecFz2, evk7I,
+	ecC7v,
+	e22Ks,
+	e0iEv, eimvI, eMX5R,
+	eicfe, eukSn,
+	eC7Ud,
+	eFTQ6, eaaYW,
+	eQz3b,
+	esmQf,
+	eIHps,
+	emo1d, eOP6H, eavH0,
+	ekUGF, eCsgs,
+	eeYhx, eOPjT, eyXTQ, ePQwX,
+	eBuqp, egxvY,
+	e1Mcy, ek08E, e40sN, eUemd, eK7Jz, eHXpu, eiDji, ewOO7, elhc4,
+	eTjPC, extzG, eSkfK,
+	esv1B, epeaH, enFAu,
+	ey50H, eUoyy, eC8yp,
+	ejKwH, eCNLL, ekz0m, eiqil,
+	evyRD, eEEmS,
+	exxlQ, eGg7R,
+	eBr3K,
+	eGkWw, eE73i,
+	eoDRZ,
+	eE5C3, exE5u, euweC, eCiAB, ex4f5,
+	e9jQ6, e8i7j, eRpoc, eo3x8,
+	e2CqD, eEHnm, erLzk, eCRtY, e63Gi,
+	eqsxi, eLSSq,
+	evJmw, e4Pd4,
+	eOrnJ, eCzrz,
+	ej3JJ, e5MVH, eM99s,
+	eynoh, ep2PX,
+	ehClC, e7Asv, e9so6,
+	eZHLq, eGF2u, eyzc0,
+	e0gZ1, e1yzJ,
+	enqQI, eJ2tW, eMHfr, eNm4I, eDXg4, eZRrP,
+	eC8QE, eVLZw, emiTh,
+	ehDDF, er58u,
+	eBy8Q, ePLT0, enOs3, eE0Z9, e4wBL,
+	e4v7z, exidZ, ekAj6,
+	eso4f, eKMQJ, el8il, eKQvx,
+	eqy1U, e4IIc, esoYA,
+	ehusR, eH6in, eXz2y, eJgJX, eAzj1, ejzQL,
+	euehP, eNDRO, eD4pm,
+	es9pJ, eXLoK, eqErD, eyP95, evbHu,
+	eoC9H, edd4u, egdE6,
+	eoqAa, ejxIu, e1EC7,
+	eilBg, ej9J2, eaNCC,
+	eCOR5, eyQmh, eheUU, eHHIr, edIxI,
+	eoPSy, e8FFP, eOWjI,
+	euYjB, ebY8m, e34md,
+	eP6hY, etpyQ,
+	eICp0, ebcjk, e6PqP, ehRFD,
+	e1Zyj, e1hHY, e6Yj2,
+	eHOQI, ewMfi, eFT6E,
+	eNAcI, eVG2A, ew8ne,
+	eCiVQ, esPSy, eQEFT, e2d6n, eJsJK,
+	eIzqZ, eC439, eo6rq, eHsps,
+	eTHaE, egMUe,
+	eO632, eAx3g, eKi2A,
+	e7BJp, e4Kxp,
+	ePhmP, eR1ED, ezaet, e0Ka7, eQEK2,
+	eIkiF, eIRKb, egNBo,
+	eaSEA, eQqHX, e45VS, epTkr, ewWHq, eoH11,
+	eGYzV, esKUG,
+	eDHz9, eZzlW, eUGa5,
+	eDBOq, eFAWD, e47Az, exfJO, eXbnS, eDmrC,
+	eymgm, e0rOc, eUbko, ehC2A,
+	eMmSt, eRU1g, exNSB, eky9P, eNxbD, eEVcs,
+	eyjHY, eeddP, eEAHf,
+	ebUsN, e4Aqx,
+	eSpVg, eCBBV,
+	eTwCS,
+	ePPxf, eUmOG, eJ1eX, eupIW, epF5T,
+	erb6K, e3wDu,
+	elkSX, ezzjh, eediT, eJ6MA,
+	ebbtG, ecaEL,
+	e5Kuz, e4L79, ewgBg, eqesE, ekVlk,
+	ebYoO, e0uw2,
+	esofa, emNGH, ePzKX, eU7SR, e2Upd,
+	eNYxQ, eekww,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eixrT, eCkT3,
+	euGiC, eHcyb,
+	eIcVm, e1POS smithy.SchemaExtensions
+
+var iAAux = n("AcknowledgeJob")
+var itHNP = n("AcknowledgeThirdPartyJob")
+var iJH2i = n("CreateCustomActionType")
+var iGjwf = n("CreatePipeline")
+var iWzMy = n("DeleteCustomActionType")
+var insuX = n("DeletePipeline")
+var iVzUv = n("DeleteWebhook")
+var izQ00 = n("DeregisterWebhookWithThirdParty")
+var ilsJg = n("DisableStageTransition")
+var iQFez = n("EnableStageTransition")
+var i1Ebd = n("GetActionType")
+var imS0a = n("GetJobDetails")
+var ixnuZ = n("GetPipeline")
+var i7dwh = n("GetPipelineExecution")
+var iJKHH = n("GetPipelineState")
+var iiSkf = n("GetThirdPartyJobDetails")
+var iMoFv = n("ListActionExecutions")
+var izK23 = n("ListActionTypes")
+var i59nH = n("ListDeployActionExecutionTargets")
+var iD5kX = n("ListPipelineExecutions")
+var iNnQx = n("ListPipelines")
+var igPdj = n("ListRuleExecutions")
+var iMTwk = n("ListRuleTypes")
+var iM9Sf = n("ListTagsForResource")
+var i4v8q = n("ListWebhooks")
+var i3kSd = n("OverrideStageCondition")
+var iQVLb = n("PollForJobs")
+var izY2T = n("PollForThirdPartyJobs")
+var iz5Ye = n("PutActionRevision")
+var iZ1fp = n("PutApprovalResult")
+var iVVvb = n("PutJobFailureResult")
+var iPP7x = n("PutJobSuccessResult")
+var ilOxH = n("PutThirdPartyJobFailureResult")
+var ioOAp = n("PutThirdPartyJobSuccessResult")
+var iOHs8 = n("PutWebhook")
+var idaQa = n("RegisterWebhookWithThirdParty")
+var iFAdD = n("RetryStageExecution")
+var iVx5f = n("RollbackStage")
+var iP6Tl = n("StartPipelineExecution")
+var iAqPy = n("StopPipelineExecution")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var idVRl = n("UpdateActionType")
+var iUqCl = n("UpdatePipeline")
+var iWbiT = n("CodePipeline_20150709")
+var iQHAT = n("AccessKeyId")
+var iB6R6 = n("AccountId")
+var ioIQD = n("ActionCategory")
+var iBWH1 = n("ActionConfiguration")
+var i0Q8w = n("ActionConfigurationKey")
+var iOFPA = n("ActionConfigurationMap")
+var i9rap = n("ActionConfigurationProperty")
+var izAU8 = n("ActionConfigurationPropertyList")
+var iDcUa = n("ActionConfigurationPropertyType")
+var iPc24 = n("ActionConfigurationQueryableValue")
+var iu0rm = n("ActionConfigurationValue")
+var iIqLK = n("ActionContext")
+var itbj2 = n("ActionDeclaration")
+var i5yFQ = n("ActionExecution")
+var iabkZ = n("ActionExecutionDetail")
+var iqKtw = n("ActionExecutionDetailList")
+var iBswZ = n("ActionExecutionFilter")
+var ivGM8 = n("ActionExecutionId")
+var iZgPC = n("ActionExecutionInput")
+var iFxH7 = n("ActionExecutionNotFoundException")
+var iZ1Jv = n("ActionExecutionOutput")
+var i8XRh = n("ActionExecutionResult")
+var iA0Iy = n("ActionExecutionStatus")
+var iTZZc = n("ActionExecutionToken")
+var iLBcq = n("ActionName")
+var iDuv9 = n("ActionNamespace")
+var ivBYw = n("ActionNotFoundException")
+var iVktw = n("ActionOwner")
+var i1WEb = n("ActionProvider")
+var iZV9Y = n("ActionRevision")
+var iB8U9 = n("ActionRunOrder")
+var iGY7m = n("ActionState")
+var ilsx6 = n("ActionStateList")
+var iE0FC = n("ActionTimeout")
+var ii7lp = n("ActionType")
+var iHXlz = n("ActionTypeArtifactDetails")
+var iMnOZ = n("ActionTypeDeclaration")
+var ipEy6 = n("ActionTypeDescription")
+var iF3Ym = n("ActionTypeExecutor")
+var ii18r = n("ActionTypeId")
+var iCE5O = n("ActionTypeIdentifier")
+var i1RU0 = n("ActionTypeList")
+var iN8x2 = n("ActionTypeNotFoundException")
+var i3NX5 = n("ActionTypeOwner")
+var iW6n4 = n("ActionTypePermissions")
+var ipHuv = n("ActionTypeProperties")
+var i7qPX = n("ActionTypeProperty")
+var ivk9j = n("ActionTypeSettings")
+var ij0Y8 = n("ActionTypeUrls")
+var iobhz = n("AllowedAccount")
+var iPj9y = n("AllowedAccounts")
+var i8E4p = n("ApprovalAlreadyCompletedException")
+var iRPzp = n("ApprovalResult")
+var i08kB = n("ApprovalStatus")
+var i9b1g = n("ApprovalSummary")
+var itISy = n("ApprovalToken")
+var i9BY0 = n("Artifact")
+var iwo1o = n("ArtifactDetail")
+var iKvnN = n("ArtifactDetailList")
+var ioKX1 = n("ArtifactDetails")
+var iwDQj = n("ArtifactList")
+var iTKk1 = n("ArtifactLocation")
+var iiMpN = n("ArtifactLocationType")
+var i3Uj3 = n("ArtifactName")
+var ip9ct = n("ArtifactRevision")
+var ihkbn = n("ArtifactRevisionList")
+var i3pFp = n("ArtifactStore")
+var isCLn = n("ArtifactStoreLocation")
+var i0QEv = n("ArtifactStoreMap")
+var iz0s9 = n("ArtifactStoreType")
+var iIcGu = n("AWSRegionName")
+var iKOFi = n("AWSSessionCredentials")
+var iaFY7 = n("BeforeEntryConditions")
+var inI9R = n("BlockerDeclaration")
+var iOqwz = n("BlockerName")
+var iqsf9 = n("BlockerType")
+var iQ92R = n("Boolean")
+var iMLTc = n("ClientId")
+var idzfO = n("ClientRequestToken")
+var iMQq9 = n("ClientToken")
+var i77U8 = n("Code")
+var iU4bI = n("Command")
+var ivJIL = n("CommandList")
+var iXhbY = n("ConcurrentModificationException")
+var iNwE7 = n("ConcurrentPipelineExecutionsLimitExceededException")
+var irMfe = n("Condition")
+var i1Y7n = n("ConditionExecution")
+var i0NpP = n("ConditionExecutionStatus")
+var iaj3h = n("ConditionList")
+var iDcXR = n("ConditionNotOverridableException")
+var i2T91 = n("ConditionState")
+var iRexU = n("ConditionStateList")
+var i4nsQ = n("ConditionType")
+var irXRE = n("ConflictException")
+var i3uoN = n("ContinuationToken")
+var i3YlJ = n("CurrentRevision")
+var i0dH9 = n("DeployActionExecutionTarget")
+var imvT8 = n("DeployActionExecutionTargetList")
+var izU8E = n("DeployTargetEvent")
+var iaVwR = n("DeployTargetEventContext")
+var iWgV2 = n("DeployTargetEventList")
+var iaKgY = n("Description")
+var iCnYX = n("DisabledReason")
+var iB5IG = n("DuplicatedStopRequestException")
+var iQWC1 = n("Enabled")
+var i4A8R = n("EncryptionKey")
+var ilJiT = n("EncryptionKeyId")
+var ieP2r = n("EncryptionKeyType")
+var i1dXV = n("EnvironmentVariable")
+var i7sOB = n("EnvironmentVariableList")
+var icGhi = n("EnvironmentVariableName")
+var iUJXG = n("EnvironmentVariableType")
+var iCJrO = n("EnvironmentVariableValue")
+var i3WN5 = n("ErrorDetails")
+var iePic = n("ExecutionDetails")
+var iB34E = n("ExecutionId")
+var iwbR3 = n("ExecutionMode")
+var i9dT7 = n("ExecutionSummary")
+var i96R9 = n("ExecutionTrigger")
+var iqfhB = n("ExecutionType")
+var iB1LP = n("ExecutorConfiguration")
+var ipQDX = n("ExecutorType")
+var iHeXe = n("ExternalExecutionId")
+var iQVhv = n("ExternalExecutionSummary")
+var iXk1M = n("FailureConditions")
+var iCauj = n("FailureDetails")
+var izfEI = n("FailureType")
+var ivDVM = n("FilePath")
+var ipSBx = n("FilePathList")
+var ithoD = n("GitBranchFilterCriteria")
+var iJuER = n("GitBranchNamePattern")
+var i67Cz = n("GitBranchPatternList")
+var igEG2 = n("GitConfiguration")
+var iQeGX = n("GitFilePathFilterCriteria")
+var i9t8D = n("GitFilePathPattern")
+var id14K = n("GitFilePathPatternList")
+var im7f6 = n("GitPullRequestEventType")
+var ikZn3 = n("GitPullRequestEventTypeList")
+var isyvF = n("GitPullRequestFilter")
+var i5bCD = n("GitPullRequestFilterList")
+var iQthU = n("GitPushFilter")
+var iQOyM = n("GitPushFilterList")
+var i5QrI = n("GitTagFilterCriteria")
+var ioEna = n("GitTagNamePattern")
+var ibJCN = n("GitTagPatternList")
+var ixc1Y = n("InputArtifact")
+var ir9c2 = n("InputArtifactList")
+var i5w49 = n("InvalidActionDeclarationException")
+var iEjkR = n("InvalidApprovalTokenException")
+var imrvz = n("InvalidArnException")
+var iYfXW = n("InvalidBlockerDeclarationException")
+var irHg8 = n("InvalidClientTokenException")
+var igmxa = n("InvalidJobException")
+var iQoWD = n("InvalidJobStateException")
+var i5b4x = n("InvalidNextTokenException")
+var i6ZOZ = n("InvalidNonceException")
+var iR8qD = n("InvalidStageDeclarationException")
+var imiir = n("InvalidStructureException")
+var iI79d = n("InvalidTagsException")
+var iOpVt = n("InvalidWebhookAuthenticationParametersException")
+var igaP4 = n("InvalidWebhookFilterPatternException")
+var iLr36 = n("Job")
+var ib7Dp = n("JobData")
+var iGwq7 = n("JobDetails")
+var i00Ac = n("JobId")
+var iADT9 = n("JobList")
+var i2UIR = n("JobNotFoundException")
+var iuDlJ = n("JobStatus")
+var iPODn = n("JobTimeout")
+var iXbcv = n("JobWorkerExecutorConfiguration")
+var ihU8T = n("JsonPath")
+var i61QY = n("LambdaExecutorConfiguration")
+var iooAp = n("LambdaFunctionArn")
+var iO9do = n("LastChangedAt")
+var irq0y = n("LastChangedBy")
+var ihxNp = n("LastUpdatedBy")
+var iXk8J = n("LatestInPipelineExecutionFilter")
+var ieC8n = n("LimitExceededException")
+var ipLrY = n("ListWebhookItem")
+var ij0Ic = n("LogStreamARN")
+var i9qtI = n("MatchEquals")
+var iKJvo = n("MaxBatchSize")
+var itNVk = n("MaximumActionTypeArtifactCount")
+var iYuZN = n("MaximumArtifactCount")
+var iVxoe = n("MaxPipelines")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iZOV3 = n("MinimumActionTypeArtifactCount")
+var iTOgJ = n("MinimumArtifactCount")
+var iEW8R = n("NextToken")
+var ilSor = n("Nonce")
+var iqdaO = n("NotLatestPipelineExecutionException")
+var iZ4GO = n("OutputArtifact")
+var iQfLR = n("OutputArtifactList")
+var i1KmJ = n("OutputVariable")
+var iginX = n("OutputVariableList")
+var iccix = n("OutputVariablesKey")
+var iAd0J = n("OutputVariablesMap")
+var i2fdB = n("OutputVariablesSizeExceededException")
+var iwhpJ = n("OutputVariablesValue")
+var iPEzu = n("Percentage")
+var i9XFB = n("PipelineArn")
+var i3lNb = n("PipelineContext")
+var i8hP4 = n("PipelineDeclaration")
+var ingiv = n("PipelineExecution")
+var ipFSx = n("PipelineExecutionFilter")
+var imLHo = n("PipelineExecutionId")
+var iaAjc = n("PipelineExecutionNotFoundException")
+var iDrTu = n("PipelineExecutionNotStoppableException")
+var ijKel = n("PipelineExecutionOutdatedException")
+var iUcSX = n("PipelineExecutionStatus")
+var iFycI = n("PipelineExecutionStatusSummary")
+var i75om = n("PipelineExecutionSummary")
+var itoLk = n("PipelineExecutionSummaryList")
+var itaYl = n("PipelineList")
+var ikTrl = n("PipelineMetadata")
+var iG5Rl = n("PipelineName")
+var iQy7c = n("PipelineNameInUseException")
+var iOTIK = n("PipelineNotFoundException")
+var iP3X3 = n("PipelineRollbackMetadata")
+var iZbr9 = n("PipelineStageDeclarationList")
+var i3qmL = n("PipelineSummary")
+var i66s3 = n("PipelineTriggerDeclaration")
+var iVV9P = n("PipelineTriggerDeclarationList")
+var i2j0t = n("PipelineTriggerProviderType")
+var iBSPS = n("PipelineType")
+var iL6e3 = n("PipelineVariable")
+var ivOTu = n("PipelineVariableDeclaration")
+var iI8E7 = n("PipelineVariableDeclarationList")
+var iGKdv = n("PipelineVariableDescription")
+var iejzy = n("PipelineVariableList")
+var ipZtV = n("PipelineVariableName")
+var ikYQj = n("PipelineVariableValue")
+var iDilA = n("PipelineVersion")
+var iiFpU = n("PipelineVersionNotFoundException")
+var ie3Qe = n("PolicyStatementsTemplate")
+var iHbfm = n("PollingAccountList")
+var ibwnV = n("PollingServicePrincipalList")
+var i1JiS = n("PropertyDescription")
+var iAzYi = n("QueryParamMap")
+var iMrBU = n("RequestFailedException")
+var iYG1z = n("ResolvedActionConfigurationMap")
+var ikDVi = n("ResolvedPipelineVariable")
+var ilg95 = n("ResolvedPipelineVariableList")
+var itFdV = n("ResolvedRuleConfigurationMap")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var idJDN = n("Result")
+var ivJ79 = n("RetryAttempt")
+var ie58l = n("RetryConfiguration")
+var ib11p = n("RetryStageMetadata")
+var iUvvn = n("RetryTrigger")
+var i9bDr = n("Revision")
+var iBe0g = n("RevisionChangeIdentifier")
+var iaYVj = n("RevisionSummary")
+var iRsV6 = n("RoleArn")
+var ia9S8 = n("RuleCategory")
+var ieiYr = n("RuleConfigurationKey")
+var iXYpl = n("RuleConfigurationMap")
+var iR9kS = n("RuleConfigurationProperty")
+var iEGC9 = n("RuleConfigurationPropertyList")
+var ix9Y2 = n("RuleConfigurationPropertyType")
+var ir2se = n("RuleConfigurationValue")
+var iZwgq = n("RuleDeclaration")
+var iNdvQ = n("RuleDeclarationList")
+var iiPGS = n("RuleExecution")
+var ia9DA = n("RuleExecutionDetail")
+var iCzwd = n("RuleExecutionDetailList")
+var i9BFc = n("RuleExecutionFilter")
+var imuFB = n("RuleExecutionId")
+var iji5M = n("RuleExecutionInput")
+var iKu73 = n("RuleExecutionOutput")
+var ih6YB = n("RuleExecutionResult")
+var ikb1m = n("RuleExecutionStatus")
+var iLCzf = n("RuleExecutionToken")
+var iTzsn = n("RuleName")
+var i34P3 = n("RuleOwner")
+var imkOE = n("RuleProvider")
+var iqxfP = n("RuleRevision")
+var i1ruF = n("RuleState")
+var ibHPl = n("RuleStateList")
+var iME4Z = n("RuleTimeout")
+var iHlDO = n("RuleType")
+var inGCO = n("RuleTypeId")
+var iy8UN = n("RuleTypeList")
+var iGa3W = n("RuleTypeSettings")
+var i7pC3 = n("S3ArtifactLocation")
+var iQbiU = n("S3Bucket")
+var ioY9E = n("S3BucketName")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iTKO7 = n("S3ObjectKey")
+var iqZua = n("SecretAccessKey")
+var iIfy4 = n("ServicePrincipal")
+var i0Oh5 = n("SessionToken")
+var iOCjX = n("SourceRevision")
+var ivQw2 = n("SourceRevisionList")
+var i2YWY = n("SourceRevisionOverride")
+var ifQ6R = n("SourceRevisionOverrideList")
+var isvMQ = n("SourceRevisionType")
+var igScL = n("StageActionDeclarationList")
+var iYpJ1 = n("StageBlockerDeclarationList")
+var ikFkx = n("StageConditionsExecution")
+var ihsD2 = n("StageConditionState")
+var iClvS = n("StageContext")
+var imrcQ = n("StageDeclaration")
+var ip7Qw = n("StageExecution")
+var iYttW = n("StageExecutionList")
+var izPdO = n("StageExecutionStatus")
+var iZtfx = n("StageName")
+var i3aKB = n("StageNotFoundException")
+var i40jW = n("StageNotRetryableException")
+var i4QZS = n("StageRetryMode")
+var iSFAj = n("StageState")
+var iSWbF = n("StageStateList")
+var iSpgg = n("StageTransitionType")
+var iFy2g = n("StartTimeRange")
+var iniMF = n("StopExecutionTrigger")
+var iVVGZ = n("StopPipelineExecutionReason")
+var iLdlk = n("String")
+var ijPjf = n("SucceededInStageFilter")
+var ipgLW = n("SuccessConditions")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var i2ZX3 = n("TargetFilter")
+var i8xTH = n("TargetFilterList")
+var iotXN = n("TargetFilterName")
+var iEMci = n("TargetFilterValue")
+var iFqaW = n("TargetFilterValueList")
+var iDokJ = n("ThirdPartyJob")
+var ic5t6 = n("ThirdPartyJobData")
+var ieuGU = n("ThirdPartyJobDetails")
+var i2wx9 = n("ThirdPartyJobId")
+var iwhXp = n("ThirdPartyJobList")
+var ilmv1 = n("Time")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var iU23G = n("TransitionState")
+var iTaoR = n("TriggerDetail")
+var isamO = n("TriggerType")
+var i2DeF = n("UnableToRollbackStageException")
+var i0vDA = n("Url")
+var ijTBo = n("UrlTemplate")
+var iOfYK = n("ValidationException")
+var io6Dg = n("Version")
+var iYGLH = n("WebhookArn")
+var i4fcJ = n("WebhookAuthConfiguration")
+var iCr2L = n("WebhookAuthConfigurationAllowedIPRange")
+var i3S6j = n("WebhookAuthConfigurationSecretToken")
+var i2Yho = n("WebhookAuthenticationType")
+var iLlMK = n("WebhookDefinition")
+var icC7v = n("WebhookErrorCode")
+var i22Ks = n("WebhookErrorMessage")
+var i0iEv = n("WebhookFilterRule")
+var iicfe = n("WebhookFilters")
+var iC7Ud = n("WebhookLastTriggered")
+var iFTQ6 = n("WebhookList")
+var iQz3b = n("WebhookName")
+var ismQf = n("WebhookNotFoundException")
+var iIHps = n("WebhookUrl")
+var imo1d = n("AcknowledgeJobInput")
+var ikUGF = n("AcknowledgeJobOutput")
+var ieYhx = n("AcknowledgeThirdPartyJobInput")
+var iBuqp = n("AcknowledgeThirdPartyJobOutput")
+var i1Mcy = n("CreateCustomActionTypeInput")
+var iTjPC = n("CreateCustomActionTypeOutput")
+var isv1B = n("CreatePipelineInput")
+var iy50H = n("CreatePipelineOutput")
+var ijKwH = n("DeleteCustomActionTypeInput")
+var ivyRD = n("DeletePipelineInput")
+var ixxlQ = n("DeleteWebhookInput")
+var iBr3K = n("DeleteWebhookOutput")
+var iGkWw = n("DeregisterWebhookWithThirdPartyInput")
+var ioDRZ = n("DeregisterWebhookWithThirdPartyOutput")
+var iE5C3 = n("DisableStageTransitionInput")
+var i9jQ6 = n("EnableStageTransitionInput")
+var i2CqD = n("GetActionTypeInput")
+var iqsxi = n("GetActionTypeOutput")
+var ivJmw = n("GetJobDetailsInput")
+var iOrnJ = n("GetJobDetailsOutput")
+var ij3JJ = n("GetPipelineExecutionInput")
+var iynoh = n("GetPipelineExecutionOutput")
+var ihClC = n("GetPipelineInput")
+var iZHLq = n("GetPipelineOutput")
+var i0gZ1 = n("GetPipelineStateInput")
+var inqQI = n("GetPipelineStateOutput")
+var iC8QE = n("GetThirdPartyJobDetailsInput")
+var ihDDF = n("GetThirdPartyJobDetailsOutput")
+var iBy8Q = n("ListActionExecutionsInput")
+var i4v7z = n("ListActionExecutionsOutput")
+var iso4f = n("ListActionTypesInput")
+var iqy1U = n("ListActionTypesOutput")
+var ihusR = n("ListDeployActionExecutionTargetsInput")
+var iuehP = n("ListDeployActionExecutionTargetsOutput")
+var is9pJ = n("ListPipelineExecutionsInput")
+var ioC9H = n("ListPipelineExecutionsOutput")
+var ioqAa = n("ListPipelinesInput")
+var iilBg = n("ListPipelinesOutput")
+var iCOR5 = n("ListRuleExecutionsInput")
+var ioPSy = n("ListRuleExecutionsOutput")
+var iuYjB = n("ListRuleTypesInput")
+var iP6hY = n("ListRuleTypesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iHOQI = n("ListWebhooksInput")
+var iNAcI = n("ListWebhooksOutput")
+var iCiVQ = n("OverrideStageConditionInput")
+var iIzqZ = n("PollForJobsInput")
+var iTHaE = n("PollForJobsOutput")
+var iO632 = n("PollForThirdPartyJobsInput")
+var i7BJp = n("PollForThirdPartyJobsOutput")
+var iPhmP = n("PutActionRevisionInput")
+var iIkiF = n("PutActionRevisionOutput")
+var iaSEA = n("PutApprovalResultInput")
+var iGYzV = n("PutApprovalResultOutput")
+var iDHz9 = n("PutJobFailureResultInput")
+var iDBOq = n("PutJobSuccessResultInput")
+var iymgm = n("PutThirdPartyJobFailureResultInput")
+var iMmSt = n("PutThirdPartyJobSuccessResultInput")
+var iyjHY = n("PutWebhookInput")
+var ibUsN = n("PutWebhookOutput")
+var iSpVg = n("RegisterWebhookWithThirdPartyInput")
+var iTwCS = n("RegisterWebhookWithThirdPartyOutput")
+var iPPxf = n("RetryStageExecutionInput")
+var irb6K = n("RetryStageExecutionOutput")
+var ilkSX = n("RollbackStageInput")
+var ibbtG = n("RollbackStageOutput")
+var i5Kuz = n("StartPipelineExecutionInput")
+var ibYoO = n("StartPipelineExecutionOutput")
+var isofa = n("StopPipelineExecutionInput")
+var iNYxQ = n("StopPipelineExecutionOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iixrT = n("UpdateActionTypeInput")
+var iuGiC = n("UpdatePipelineInput")
+var iIcVm = n("UpdatePipelineOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://codepipeline.amazonaws.com/doc/2015-07-09/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var moIQD = l(&s9ph8, &sRj8a, &sTNFp, &sgzD7, &s6ong, &sPNbt, &skNf2)
+var mBWH1 = l(&sS2kk)
+var mOFPA = l(&sAfWP, &sgehB)
+var m9rap = l(&sent3, &se4wk, &s80UV, &sB7cm, &suJUS, &s8Eq7, &sTCP6)
+var mzAU8 = l(&scJoA)
+var mDcUa = l(&sci0C, &s3jdF, &s9Zos)
+var mIqLK = l(&sLHXR, &shbyL)
+var mtbj2 = lh(&htbj2, &sPB5V, &sYapI, &sok0k, &sxzNO, &sQFxF, &sPfGe, &s41MY, &sRND9, &sL6e0, &sSI2D, &s8B8Z, &sJzjr, &sh4iH)
+var m5yFQ = lh(&h5yFQ, &s25Fm, &s7kt7, &sZ4yd, &sqDKd, &swhtu, &sY8De, &sY2O7, &skLhp, &smkOj, &sjU8s, &sLGnM)
+var mabkZ = lh(&habkZ, &sqgUz, &sR5eL, &shfiE, &s3z8x, &sJPJc, &s5qIP, &sE6ss, &sBfDg, &sOPL5, &st56N, &sAF6x)
+var mqKtw = l(&sPHOe)
+var mBswZ = l(&sDmoV, &sOKMf)
+var mZgPC = l(&sGpX9, &sajh1, &snAUb, &snPe0, &sblMP, &seFu7, &sJ3KE)
+var mFxH7 = l(&sY5L5)
+var mZ1Jv = l(&sYF1l, &sgXlE, &sf9tN)
+var m8XRh = l(&saFfE, &s2qEp, &suJJA, &sFK9t, &sxPk7)
+var mA0Iy = l(&sVGbL, &sYOnm, &s5Teg, &snXZd)
+var mvBYw = l(&sIqMf)
+var mVktw = l(&sdmgz, &slOLS, &sBHXV)
+var mZV9Y = l(&ssfLa, &sZs6C, &smhB4)
+var mGY7m = l(&sDZ5u, &sUzFQ, &sbFVo, &sBia8, &sWFAL)
+var mlsx6 = l(&sLk4H)
+var mi7lp = l(&soGBD, &sybNN, &sFbv4, &s2Syh, &skPlt)
+var mHXlz = l(&sF0Yl, &sNigu)
+var mMnOZ = l(&sjzsQ, &s9G9Z, &sEVeA, &spVAY, &s7SXA, &stfyl, &sxw1Q, &sXbVx)
+var mF3Ym = l(&svaFQ, &sTMAr, &svxdT, &sIIBm)
+var mi18r = l(&slvLa, &skZM3, &srUr2, &smhnB)
+var mCE5O = l(&sMotr, &sD9Kq, &s6uDK, &siU5K)
+var m1RU0 = l(&sA2IS)
+var mN8x2 = l(&sYvVS)
+var mW6n4 = l(&syO45)
+var mpHuv = l(&ssvtM)
+var m7qPX = l(&sTjXJ, &sOLeP, &s5jki, &sG4s8, &sbNMb, &sfQeD)
+var mvk9j = l(&sC1vY, &s3LUw, &s8k4b, &sbHTd)
+var mj0Y8 = l(&s3zn7, &sM72N, &svTf8, &sStpx)
+var mPj9y = l(&sWAeM)
+var m8E4p = l(&sRudf)
+var mRPzp = l(&s9nPu, &sycFn)
+var m08kB = l(&sFitf, &s5StG)
+var m9BY0 = l(&sYEwN, &s6rXq, &sRMFt)
+var mwo1o = l(&sBiMN, &snMPw)
+var mKvnN = l(&soq5t)
+var moKX1 = l(&swBVf, &sJiuo)
+var mwDQj = l(&sOodb)
+var mTKk1 = l(&sjIme, &sKhqi)
+var miMpN = l(&sjHIm)
+var mp9ct = l(&s01IF, &sXKUu, &sVUeq, &swbL3, &s1n14, &sKC5m)
+var mhkbn = l(&sWHXQ)
+var m3pFp = l(&s9HVK, &sLyHT, &sooA1)
+var m0QEv = l(&sC6xr, &s7iPK)
+var mz0s9 = l(&s53IF)
+var mKOFi = l(&sloNq, &s3Qbv, &s8AfA)
+var maFY7 = l(&slbIQ)
+var mnI9R = l(&sYI4b, &sxGYr)
+var mqsf9 = l(&sTkQv)
+var mvJIL = l(&sOQhf)
+var mXhbY = l(&sUGpQ)
+var mNwE7 = l(&sdJqV)
+var mrMfe = l(&sATcj, &sOLf0)
+var m1Y7n = l(&sfvvw, &swlxL, &svZUc)
+var m0NpP = l(&sR0Zz, &sda0s, &sg5TV, &scXXP, &suiqg, &sayEz, &sRL02)
+var maj3h = l(&slcwz)
+var mDcXR = l(&s8s0q)
+var m2T91 = l(&soaCA, &sprgE)
+var mRexU = l(&sRJWn)
+var m4nsQ = l(&srOyr, &srvY0)
+var mrXRE = l(&sXdI4)
+var m3YlJ = l(&sYUF3, &sYGtP, &ssWBi, &smOFz)
+var m0dH9 = l(&sKtoc, &supZL, &sVukM, &swYor, &sbc7n, &sPHpW)
+var mmvT8 = l(&sm4Ki)
+var mzU8E = l(&shyqo, &sGNiV, &sNEgr, &sBTlE, &sQZlr)
+var maVwR = l(&sU867, &sRPCG)
+var mWgV2 = l(&sEwEN)
+var mB5IG = l(&sE2I9)
+var m4A8R = l(&sV7Vh, &s2a9N)
+var meP2r = l(&s6TWi)
+var m1dXV = l(&svKi9, &sxl3B, &sAVFf)
+var m7sOB = l(&sJZFN)
+var mUJXG = l(&sfkEY, &sm6Y9)
+var m3WN5 = l(&sUECK, &sRp5Y)
+var mePic = l(&sRQQO, &sq6c6, &suqRO)
+var mwbR3 = l(&sKdBU, &sadlo, &sm926)
+var m96R9 = l(&sfjMm, &silP8)
+var mqfhB = l(&sMFu1, &sBjeM)
+var mB1LP = l(&sBUlI, &sPDOH)
+var mpQDX = l(&slBCm, &sXx09)
+var mXk1M = l(&sa7c8, &soh7t, &sIwD9)
+var mCauj = l(&sw2UZ, &sCvJR, &satuo)
+var mzfEI = l(&ss80K, &sImM8, &s2JKd, &sJOxU, &sSUTj, &sefd1)
+var mpSBx = l(&sHuII)
+var mthoD = l(&sAiGT, &srNyI)
+var m67Cz = l(&sPJhN)
+var mgEG2 = l(&s6rbp, &sODkc, &s7TZv)
+var mQeGX = l(&sllQu, &sZvVq)
+var md14K = l(&ssbGY)
+var mm7f6 = l(&sV5K4, &s1sUC, &sctw6)
+var mkZn3 = l(&srhW9)
+var msyvF = l(&sW8S7, &sOaki, &skidx)
+var m5bCD = l(&sIcTJ)
+var mQthU = l(&sUsSg, &sAYBF, &srSON)
+var mQOyM = l(&shMl5)
+var m5QrI = l(&seb6H, &sl6iN)
+var mbJCN = l(&s7Syl)
+var mxc1Y = l(&sVWis)
+var mr9c2 = l(&s4Amr)
+var m5w49 = l(&sE9U1)
+var mEjkR = l(&sY3OX)
+var mmrvz = l(&sRUKZ)
+var mYfXW = l(&sWLip)
+var mrHg8 = l(&s7WEF)
+var mgmxa = l(&shdhA)
+var mQoWD = l(&sGHVo)
+var m5b4x = l(&slbzb)
+var m6ZOZ = l(&sVapS)
+var mR8qD = l(&sCsmo)
+var mmiir = l(&s74gw)
+var mI79d = l(&sOUkC)
+var mOpVt = l(&s3ngA)
+var mgaP4 = l(&sOQRp)
+var mLr36 = l(&sHYwg, &sFZeS, &sANmZ, &suTv4)
+var mb7Dp = l(&sxa8b, &sWmnR, &sqbpp, &sLYWy, &sknOu, &sKnjK, &s0XKG, &s23rd)
+var mGwq7 = l(&sWTp0, &sM1zX, &s2c6l)
+var mADT9 = l(&sE5fw)
+var m2UIR = l(&soaZe)
+var muDlJ = l(&sz03l, &s0cLf, &swuod, &s62rZ, &s3RFU, &sMQ5w, &s3zoF)
+var mXbcv = l(&sEYPJ, &sVeXu)
+var m61QY = l(&s4ZW9)
+var mXk8J = l(&siKXx, &sgJTc)
+var meC8n = l(&sjZ9s)
+var mpLrY = l(&sKxwa, &slqf1, &sWOhr, &sDnp4, &sfo7b, &ske9J, &s03CH)
+var mqdaO = l(&sz5WB)
+var mZ4GO = l(&sshUt, &snzuf)
+var mQfLR = l(&sPl1c)
+var mginX = l(&sz30z)
+var mAd0J = l(&slKCm, &skm75)
+var m2fdB = l(&sLZWX)
+var m3lNb = l(&sk6Dl, &sMtmH, &ssZMF, &scEgO, &s0R1v)
+var m8hP4 = lh(&h8hP4, &sDzoc, &sm8rS, &soChZ, &sNyef, &sNxCw, &sNQtS, &sVu5E, &sjMAw, &s9eJE, &sQLSP)
+var mngiv = lh(&hngiv, &sq7ta, &s46Pp, &sPveq, &sKgre, &ss2Ft, &sOITZ, &sYaRf, &sCTfm, &sdJ9K, &sZm2l, &sJRCS)
+var mpFSx = l(&syhQU)
+var maAjc = l(&srMDm)
+var mDrTu = l(&sDmot)
+var mjKel = l(&st1lW)
+var mUcSX = l(&shE9d, &sicH1, &sX2TK, &s7kkC, &snTdT, &sPKJm, &szhN0)
+var m75om = lh(&h75om, &sSqQH, &sZHB1, &s0kiX, &ssIzM, &siArM, &sNiNy, &sbhHb, &sCKuF, &sGQYC, &slt5D, &sIge0)
+var mtoLk = l(&sp9DC)
+var mtaYl = l(&shJ23)
+var mkTrl = l(&sb25b, &seivF, &s16Cc, &sA8HS)
+var mQy7c = l(&sbnLF)
+var mOTIK = l(&sQHGz)
+var mP3X3 = l(&sUUnR)
+var mZbr9 = l(&sGGNl)
+var m3qmL = l(&sPzfh, &sPucz, &sQocY, &sjI30, &sTeu1, &soV5o)
+var m66s3 = l(&sdNjH, &sbJLq)
+var mVV9P = l(&skgyr)
+var m2j0t = l(&soZbc)
+var mBSPS = l(&s7HYM, &sN5NZ)
+var mL6e3 = l(&sRUUg, &sA7EA)
+var mvOTu = l(&ssQNF, &sRTuz, &sGbXC)
+var mI8E7 = l(&sRZ7u)
+var mejzy = l(&s3lAV)
+var miFpU = l(&s38Gg)
+var mHbfm = l(&sBKYJ)
+var mbwnV = l(&sNO9q)
+var mAzYi = l(&syxtu, &sY73x)
+var mMrBU = l(&sCpC8)
+var mYG1z = l(&sOomF, &sYXSM)
+var mkDVi = l(&sDGx9, &sYZIe)
+var mlg95 = l(&s15Qg)
+var mtFdV = l(&selbE, &sI0aT)
+var mvunP = l(&szfzD)
+var mdJDN = l(&sKOEo, &s2P1b, &sr2eQ, &sw7Kl)
+var me58l = l(&sdaYJ)
+var mb11p = l(&sFycn, &sT72V, &s7um8)
+var mUvvn = l(&s2wUO, &sg6jy)
+var ma9S8 = l(&si27y)
+var mXYpl = l(&sbUQY, &sWyut)
+var mR9kS = l(&srHIq, &sstyW, &skljg, &sHcKT, &soydu, &s04hy, &spsxK)
+var mEGC9 = l(&sqzks)
+var mx9Y2 = l(&s2I99, &s4pXD, &sIMkG)
+var mZwgq = l(&sD8ux, &suvXG, &s26Db, &s69gm, &sfaM4, &sm1uE, &sSNme, &sTOLn)
+var mNdvQ = l(&semzU)
+var miPGS = lh(&hiPGS, &sHgbm, &sQxh2, &sqpvX, &sRXej, &sT0j7, &s8AEN, &smmtM, &sSAUY, &sRPrL)
+var ma9DA = lh(&ha9DA, &s32kc, &sFwc8, &s6X62, &sNFf3, &sTJ0R, &s80Yl, &sXXZk, &sLlZV, &sGci9, &sp92G, &slbDN)
+var mCzwd = l(&sLyNR)
+var m9BFc = l(&sjL1A, &s1nug)
+var mji5M = l(&sOJYN, &sPqbs, &s67YP, &s0TXB, &sbCrt, &s554z)
+var mKu73 = l(&sm3kG)
+var mh6YB = l(&sjL5c, &sDa4t, &sSmVw, &s5FB8)
+var mkb1m = l(&srrTk, &s9DkZ, &sDMXK, &sovXu)
+var m34P3 = l(&sHsXE)
+var mqxfP = l(&sOpUs, &s3eL9, &sqAf7)
+var m1ruF = l(&s262c, &sfZEN, &sV690, &sslfT, &skTgD)
+var mbHPl = l(&sgn3Y)
+var mHlDO = l(&svWjJ, &sXulF, &spAPp, &sKj1H)
+var mnGCO = l(&s7wKk, &sEGpr, &sa8Hu, &sCTIW)
+var my8UN = l(&sHRZp)
+var mGa3W = l(&s7upA, &sY7C5, &sRUmE, &sHn0r)
+var m7pC3 = l(&sfnSc, &sdePX)
+var mKK2D = l(&skNQf, &sjvSC)
+var mOCjX = l(&sdAfd, &sfr0N, &smftq, &sPjqH)
+var mvQw2 = l(&sw7Kx)
+var m2YWY = l(&sJQT1, &suJR6, &sI8SW)
+var mfQ6R = l(&s2A7K)
+var msvMQ = l(&sXIjh, &sCfwY, &skOTr, &sR6IV)
+var mgScL = l(&sc96a)
+var mYpJ1 = l(&sFNRH)
+var mkFkx = l(&sNMRN, &sSL7q)
+var mhsD2 = l(&sEFTQ, &sccI1)
+var mClvS = l(&sikY3)
+var mmrcQ = l(&s7jyP, &sxyp3, &sgRV4, &sZ637, &sTXNl, &slGSm)
+var mp7Qw = l(&svziw, &sK2HT, &sXkvj)
+var mYttW = l(&srbkP)
+var mzPdO = l(&spGrr, &snUCQ, &sVaO2, &sCJBf, &sc0pZ, &suEJw, &slbtj)
+var m3aKB = l(&sdqy8)
+var m40jW = l(&sD4Nh)
+var m4QZS = l(&sxQcd, &sl9JU)
+var mSFAj = lh(&hSFAj, &sjsMM, &saLqV, &scMrq, &snOj4, &swah1, &se77X, &sJyEu, &ssXtP, &so9VH, &smVrs)
+var mSWbF = l(&sDgHI)
+var mSpgg = l(&skibH, &sylTp)
+var mFy2g = l(&s3WOo, &sEeyj)
+var mniMF = l(&sjWBZ)
+var mjPjf = l(&sebzI)
+var mpgLW = l(&sKVUN)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m2ZX3 = l(&sdxKw, &sqTBM)
+var m8xTH = l(&sun6z)
+var motXN = l(&svabS)
+var mFqaW = l(&seHkt)
+var mDokJ = l(&s3D3I, &sZMz6)
+var mc5t6 = l(&shvyN, &sxrwq, &s7wwI, &sCpob, &sRPcz, &s9u9Z, &s1wLm, &sTU89)
+var meuGU = l(&sEWk9, &sv05D, &ssSsj)
+var mwhXp = l(&sBOw8)
+var mMPOC = l(&sj1Vo)
+var mU23G = l(&sPiMU, &sDmOT, &serMV, &sm8Wf)
+var msamO = lh(&hsamO, &sKlA8, &swyzM, &sRSab, &sYhbh, &sddID, &sAFGi, &sgjiA, &sJz3X, &sD5Gb)
+var m2DeF = l(&sMJiv)
+var mOfYK = l(&sCVAt)
+var m4fcJ = l(&s1pa5, &sqTzY)
+var m2Yho = l(&sLEQ9, &siGNo, &sYiFE)
+var mLlMK = l(&s4Kdf, &svN6A, &s8tHQ, &spM2G, &scFz2, &svk7I)
+var m0iEv = l(&simvI, &sMX5R)
+var micfe = l(&sukSn)
+var mFTQ6 = l(&saaYW)
+var mmo1d = l(&sOP6H, &savH0)
+var mkUGF = l(&sCsgs)
+var meYhx = l(&sOPjT, &syXTQ, &sPQwX)
+var mBuqp = l(&sgxvY)
+var m1Mcy = l(&sk08E, &s40sN, &sUemd, &sK7Jz, &sHXpu, &siDji, &swOO7, &slhc4)
+var mTjPC = l(&sxtzG, &sSkfK)
+var msv1B = l(&speaH, &snFAu)
+var my50H = l(&sUoyy, &sC8yp)
+var mjKwH = l(&sCNLL, &skz0m, &siqil)
+var mvyRD = l(&sEEmS)
+var mxxlQ = l(&sGg7R)
+var mGkWw = l(&sE73i)
+var mE5C3 = l(&sxE5u, &suweC, &sCiAB, &sx4f5)
+var m9jQ6 = l(&s8i7j, &sRpoc, &so3x8)
+var m2CqD = l(&sEHnm, &srLzk, &sCRtY, &s63Gi)
+var mqsxi = l(&sLSSq)
+var mvJmw = l(&s4Pd4)
+var mOrnJ = l(&sCzrz)
+var mj3JJ = l(&s5MVH, &sM99s)
+var mynoh = l(&sp2PX)
+var mhClC = l(&s7Asv, &s9so6)
+var mZHLq = l(&sGF2u, &syzc0)
+var m0gZ1 = l(&s1yzJ)
+var mnqQI = l(&sJ2tW, &sMHfr, &sNm4I, &sDXg4, &sZRrP)
+var mC8QE = l(&sVLZw, &smiTh)
+var mhDDF = l(&sr58u)
+var mBy8Q = l(&sPLT0, &snOs3, &sE0Z9, &s4wBL)
+var m4v7z = l(&sxidZ, &skAj6)
+var mso4f = l(&sKMQJ, &sl8il, &sKQvx)
+var mqy1U = l(&s4IIc, &ssoYA)
+var mhusR = l(&sH6in, &sXz2y, &sJgJX, &sAzj1, &sjzQL)
+var muehP = l(&sNDRO, &sD4pm)
+var ms9pJ = l(&sXLoK, &sqErD, &syP95, &svbHu)
+var moC9H = l(&sdd4u, &sgdE6)
+var moqAa = l(&sjxIu, &s1EC7)
+var milBg = l(&sj9J2, &saNCC)
+var mCOR5 = l(&syQmh, &sheUU, &sHHIr, &sdIxI)
+var moPSy = l(&s8FFP, &sOWjI)
+var muYjB = l(&sbY8m, &s34md)
+var mP6hY = l(&stpyQ)
+var mICp0 = l(&sbcjk, &s6PqP, &shRFD)
+var m1Zyj = l(&s1hHY, &s6Yj2)
+var mHOQI = l(&swMfi, &sFT6E)
+var mNAcI = l(&sVG2A, &sw8ne)
+var mCiVQ = l(&ssPSy, &sQEFT, &s2d6n, &sJsJK)
+var mIzqZ = l(&sC439, &so6rq, &sHsps)
+var mTHaE = l(&sgMUe)
+var mO632 = l(&sAx3g, &sKi2A)
+var m7BJp = l(&s4Kxp)
+var mPhmP = l(&sR1ED, &szaet, &s0Ka7, &sQEK2)
+var mIkiF = l(&sIRKb, &sgNBo)
+var maSEA = l(&sQqHX, &s45VS, &spTkr, &swWHq, &soH11)
+var mGYzV = l(&ssKUG)
+var mDHz9 = l(&sZzlW, &sUGa5)
+var mDBOq = l(&sFAWD, &s47Az, &sxfJO, &sXbnS, &sDmrC)
+var mymgm = l(&s0rOc, &sUbko, &shC2A)
+var mMmSt = l(&sRU1g, &sxNSB, &sky9P, &sNxbD, &sEVcs)
+var myjHY = l(&seddP, &sEAHf)
+var mbUsN = l(&s4Aqx)
+var mSpVg = l(&sCBBV)
+var mPPxf = l(&sUmOG, &sJ1eX, &supIW, &spF5T)
+var mrb6K = l(&s3wDu)
+var mlkSX = l(&szzjh, &sediT, &sJ6MA)
+var mbbtG = l(&scaEL)
+var m5Kuz = l(&s4L79, &swgBg, &sqesE, &skVlk)
+var mbYoO = l(&s0uw2)
+var msofa = l(&smNGH, &sPzKX, &sU7SR, &s2Upd)
+var mNYxQ = l(&sekww)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mixrT = l(&sCkT3)
+var muGiC = l(&sHcyb)
+var mIcVm = l(&s1POS)
+
+var htbj2 = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	3, 8, 12, 7, 11, 0, 9, 10, 4, 5, 0, 1, 0, 0, 0, 0, 0, 0, 0, 6, 2, 0, 0, 0,
+	0, 0, 0, 0, 0, 13, 0, 0,
+}}
+var h5yFQ = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	7, 4, 0, 6, 0, 0, 0, 0, 3, 0, 0, 5, 2, 0, 0, 0, 0, 0, 0, 8, 1, 0, 9, 0,
+	10, 0, 0, 0, 0, 11, 0, 0,
+}}
+var habkZ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 11, 0, 0, 10, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 8, 0, 0, 9, 0,
+	0, 0, 7, 0, 0, 2, 0, 5,
+}}
+var h8hP4 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 8, 0, 0, 0, 10, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0,
+	7, 2, 3, 0, 0, 9, 6, 1,
+}}
+var hngiv = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 0, 11, 0, 0, 10, 0, 0, 8, 1, 0, 0, 0, 0, 7, 0, 0, 4, 0, 0, 5, 6, 2, 0,
+	3, 0, 0, 9, 0, 0, 0, 0,
+}}
+var h75om = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 4, 0, 0, 9, 8, 2, 0, 11, 7, 6, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 10,
+	0, 1, 0, 0, 0, 0, 0, 5,
+}}
+var hiPGS = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 9, 0, 8, 0, 0, 0, 2, 0, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0, 0, 0,
+	0, 0, 0, 0, 4, 0, 0, 5,
+}}
+var ha9DA = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 6, 11, 3, 0, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 2, 8, 0, 0, 0,
+	10, 1, 0, 0, 0, 0, 0, 7,
+}}
+var hSFAj = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 3, 0, 0, 0, 7, 6, 0, 0, 0, 0, 10, 0, 0, 0,
+	4, 0, 0, 5, 8, 0, 0, 9,
+}}
+var hsamO = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 6, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 4, 9, 0, 0, 7, 3, 2, 8, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+
+var sAAux = s(&iAAux, nil, nil, kO, &eAAux)
+var stHNP = s(&itHNP, nil, nil, kO, &etHNP)
+var sJH2i = s(&iJH2i, nil, nil, kO, &eJH2i)
+var sGjwf = s(&iGjwf, nil, nil, kO, &eGjwf)
+var sWzMy = s(&iWzMy, nil, nil, kO, &eWzMy)
+var snsuX = s(&insuX, nil, nil, kO, &ensuX)
+var sVzUv = s(&iVzUv, nil, nil, kO, &eVzUv)
+var szQ00 = s(&izQ00, nil, nil, kO, &ezQ00)
+var slsJg = s(&ilsJg, nil, nil, kO, &elsJg)
+var sQFez = s(&iQFez, nil, nil, kO, &eQFez)
+var s1Ebd = s(&i1Ebd, nil, nil, kO, &e1Ebd)
+var smS0a = s(&imS0a, nil, nil, kO, &emS0a)
+var sxnuZ = s(&ixnuZ, nil, nil, kO, &exnuZ)
+var s7dwh = s(&i7dwh, nil, nil, kO, &e7dwh)
+var sJKHH = s(&iJKHH, nil, nil, kO, &eJKHH)
+var siSkf = s(&iiSkf, nil, nil, kO, &eiSkf)
+var sMoFv = s(&iMoFv, nil, nil, kO, &eMoFv)
+var szK23 = s(&izK23, nil, nil, kO, &ezK23)
+var s59nH = s(&i59nH, nil, nil, kO, &e59nH)
+var sD5kX = s(&iD5kX, nil, nil, kO, &eD5kX)
+var sNnQx = s(&iNnQx, nil, nil, kO, &eNnQx)
+var sgPdj = s(&igPdj, nil, nil, kO, &egPdj)
+var sMTwk = s(&iMTwk, nil, nil, kO, &eMTwk)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s4v8q = s(&i4v8q, nil, nil, kO, &e4v8q)
+var s3kSd = s(&i3kSd, nil, nil, kO, &e3kSd)
+var sQVLb = s(&iQVLb, nil, nil, kO, &eQVLb)
+var szY2T = s(&izY2T, nil, nil, kO, &ezY2T)
+var sz5Ye = s(&iz5Ye, nil, nil, kO, &ez5Ye)
+var sZ1fp = s(&iZ1fp, nil, nil, kO, &eZ1fp)
+var sVVvb = s(&iVVvb, nil, nil, kO, &eVVvb)
+var sPP7x = s(&iPP7x, nil, nil, kO, &ePP7x)
+var slOxH = s(&ilOxH, nil, nil, kO, &elOxH)
+var soOAp = s(&ioOAp, nil, nil, kO, &eoOAp)
+var sOHs8 = s(&iOHs8, nil, nil, kO, &eOHs8)
+var sdaQa = s(&idaQa, nil, nil, kO, &edaQa)
+var sFAdD = s(&iFAdD, nil, nil, kO, &eFAdD)
+var sVx5f = s(&iVx5f, nil, nil, kO, &eVx5f)
+var sP6Tl = s(&iP6Tl, nil, nil, kO, &eP6Tl)
+var sAqPy = s(&iAqPy, nil, nil, kO, &eAqPy)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sdVRl = s(&idVRl, nil, nil, kO, &edVRl)
+var sUqCl = s(&iUqCl, nil, nil, kO, &eUqCl)
+var sWbiT = s(&iWbiT, nil, &t1, kV, &eWbiT)
+var sQHAT = s(&iQHAT, nil, &t2, ks, &eQHAT)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var soIQD = s(&ioIQD, &moIQD, nil, ke, &eoIQD)
+var s9ph8 = f("Source", &pUnit, nil, nil, kT, &e9ph8)
+var sRj8a = f("Build", &pUnit, nil, nil, kT, &eRj8a)
+var sTNFp = f("Deploy", &pUnit, nil, nil, kT, &eTNFp)
+var sgzD7 = f("Test", &pUnit, nil, nil, kT, &egzD7)
+var s6ong = f("Invoke", &pUnit, nil, nil, kT, &e6ong)
+var sPNbt = f("Approval", &pUnit, nil, nil, kT, &ePNbt)
+var skNf2 = f("Compute", &pUnit, nil, nil, kT, &ekNf2)
+var sBWH1 = s(&iBWH1, &mBWH1, nil, kT, &eBWH1)
+var sS2kk = f("configuration", &iOFPA, &mOFPA, nil, kM, &eS2kk)
+var s0Q8w = s(&i0Q8w, nil, nil, ks, &e0Q8w)
+var sOFPA = s(&iOFPA, &mOFPA, nil, kM, &eOFPA)
+var sAfWP = f("key", &i0Q8w, nil, nil, ks, &eAfWP)
+var sgehB = f("value", &iu0rm, nil, nil, ks, &egehB)
+var s9rap = s(&i9rap, &m9rap, nil, kT, &e9rap)
+var sent3 = f("name", &i0Q8w, nil, nil, ks, &eent3)
+var se4wk = f("required", &iQ92R, nil, nil, kz, &ee4wk)
+var s80UV = f("key", &iQ92R, nil, nil, kz, &e80UV)
+var sB7cm = f("secret", &iQ92R, nil, nil, kz, &eB7cm)
+var suJUS = f("queryable", &iQ92R, nil, nil, kz, &euJUS)
+var s8Eq7 = f("description", &iaKgY, nil, nil, ks, &e8Eq7)
+var sTCP6 = f("type", &iDcUa, &mDcUa, nil, ke, &eTCP6)
+var szAU8 = s(&izAU8, &mzAU8, nil, kL, &ezAU8)
+var scJoA = f("member", &i9rap, &m9rap, nil, kT, &ecJoA)
+var sDcUa = s(&iDcUa, &mDcUa, nil, ke, &eDcUa)
+var sci0C = f("String", &pUnit, nil, nil, kT, &eci0C)
+var s3jdF = f("Number", &pUnit, nil, nil, kT, &e3jdF)
+var s9Zos = f("Boolean", &pUnit, nil, nil, kT, &e9Zos)
+var sPc24 = s(&iPc24, nil, nil, ks, &ePc24)
+var su0rm = s(&iu0rm, nil, nil, ks, &eu0rm)
+var sIqLK = s(&iIqLK, &mIqLK, nil, kT, &eIqLK)
+var sLHXR = f("name", &iLBcq, nil, nil, ks, &eLHXR)
+var shbyL = f("actionExecutionId", &ivGM8, nil, nil, ks, &ehbyL)
+var stbj2 = s(&itbj2, &mtbj2, nil, kT, &etbj2)
+var sPB5V = f("name", &iLBcq, nil, nil, ks, &ePB5V)
+var sYapI = f("actionTypeId", &ii18r, &mi18r, nil, kT, &eYapI)
+var sok0k = f("runOrder", &iB8U9, nil, nil, ki, &eok0k)
+var sxzNO = f("configuration", &iOFPA, &mOFPA, nil, kM, &exzNO)
+var sQFxF = f("commands", &ivJIL, &mvJIL, nil, kL, &eQFxF)
+var sPfGe = f("outputArtifacts", &iQfLR, &mQfLR, nil, kL, &ePfGe)
+var s41MY = f("inputArtifacts", &ir9c2, &mr9c2, nil, kL, &e41MY)
+var sRND9 = f("outputVariables", &iginX, &mginX, nil, kL, &eRND9)
+var sL6e0 = f("roleArn", &iRsV6, nil, nil, ks, &eL6e0)
+var sSI2D = f("region", &iIcGu, nil, nil, ks, &eSI2D)
+var s8B8Z = f("namespace", &iDuv9, nil, nil, ks, &e8B8Z)
+var sJzjr = f("timeoutInMinutes", &iE0FC, nil, nil, ki, &eJzjr)
+var sh4iH = f("environmentVariables", &i7sOB, &m7sOB, nil, kL, &eh4iH)
+var s5yFQ = s(&i5yFQ, &m5yFQ, nil, kT, &e5yFQ)
+var s25Fm = f("actionExecutionId", &ivGM8, nil, nil, ks, &e25Fm)
+var s7kt7 = f("status", &iA0Iy, &mA0Iy, nil, ke, &e7kt7)
+var sZ4yd = f("summary", &i9dT7, nil, nil, ks, &eZ4yd)
+var sqDKd = f("lastStatusChange", &inIVj, nil, nil, kt, &eqDKd)
+var swhtu = f("token", &iTZZc, nil, nil, ks, &ewhtu)
+var sY8De = f("lastUpdatedBy", &ihxNp, nil, nil, ks, &eY8De)
+var sY2O7 = f("externalExecutionId", &iB34E, nil, nil, ks, &eY2O7)
+var skLhp = f("externalExecutionUrl", &i0vDA, nil, nil, ks, &ekLhp)
+var smkOj = f("percentComplete", &iPEzu, nil, nil, ki, &emkOj)
+var sjU8s = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &ejU8s)
+var sLGnM = f("logStreamARN", &ij0Ic, nil, nil, ks, &eLGnM)
+var sabkZ = s(&iabkZ, &mabkZ, nil, kT, &eabkZ)
+var sqgUz = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eqgUz)
+var sR5eL = f("actionExecutionId", &ivGM8, nil, nil, ks, &eR5eL)
+var shfiE = f("pipelineVersion", &iDilA, nil, nil, ki, &ehfiE)
+var s3z8x = f("stageName", &iZtfx, nil, nil, ks, &e3z8x)
+var sJPJc = f("actionName", &iLBcq, nil, nil, ks, &eJPJc)
+var s5qIP = f("startTime", &inIVj, nil, nil, kt, &e5qIP)
+var sE6ss = f("lastUpdateTime", &inIVj, nil, nil, kt, &eE6ss)
+var sBfDg = f("updatedBy", &ihxNp, nil, nil, ks, &eBfDg)
+var sOPL5 = f("status", &iA0Iy, &mA0Iy, nil, ke, &eOPL5)
+var st56N = f("input", &iZgPC, &mZgPC, nil, kT, &et56N)
+var sAF6x = f("output", &iZ1Jv, &mZ1Jv, nil, kT, &eAF6x)
+var sqKtw = s(&iqKtw, &mqKtw, nil, kL, &eqKtw)
+var sPHOe = f("member", &iabkZ, &mabkZ, nil, kT, &ePHOe)
+var sBswZ = s(&iBswZ, &mBswZ, nil, kT, &eBswZ)
+var sDmoV = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eDmoV)
+var sOKMf = f("latestInPipelineExecution", &iXk8J, &mXk8J, nil, kT, &eOKMf)
+var svGM8 = s(&ivGM8, nil, nil, ks, &evGM8)
+var sZgPC = s(&iZgPC, &mZgPC, nil, kT, &eZgPC)
+var sGpX9 = f("actionTypeId", &ii18r, &mi18r, nil, kT, &eGpX9)
+var sajh1 = f("configuration", &iOFPA, &mOFPA, nil, kM, &eajh1)
+var snAUb = f("resolvedConfiguration", &iYG1z, &mYG1z, nil, kM, &enAUb)
+var snPe0 = f("roleArn", &iRsV6, nil, nil, ks, &enPe0)
+var sblMP = f("region", &iIcGu, nil, nil, ks, &eblMP)
+var seFu7 = f("inputArtifacts", &iKvnN, &mKvnN, nil, kL, &eeFu7)
+var sJ3KE = f("namespace", &iDuv9, nil, nil, ks, &eJ3KE)
+var sFxH7 = s(&iFxH7, &mFxH7, &t3, kT, &eFxH7)
+var sY5L5 = f("message", &iJJJN, nil, nil, ks, &eY5L5)
+var sZ1Jv = s(&iZ1Jv, &mZ1Jv, nil, kT, &eZ1Jv)
+var sYF1l = f("outputArtifacts", &iKvnN, &mKvnN, nil, kL, &eYF1l)
+var sgXlE = f("executionResult", &i8XRh, &m8XRh, nil, kT, &egXlE)
+var sf9tN = f("outputVariables", &iAd0J, &mAd0J, nil, kM, &ef9tN)
+var s8XRh = s(&i8XRh, &m8XRh, nil, kT, &e8XRh)
+var saFfE = f("externalExecutionId", &iHeXe, nil, nil, ks, &eaFfE)
+var s2qEp = f("externalExecutionSummary", &iQVhv, nil, nil, ks, &e2qEp)
+var suJJA = f("externalExecutionUrl", &i0vDA, nil, nil, ks, &euJJA)
+var sFK9t = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &eFK9t)
+var sxPk7 = f("logStreamARN", &ij0Ic, nil, nil, ks, &exPk7)
+var sA0Iy = s(&iA0Iy, &mA0Iy, nil, ke, &eA0Iy)
+var sVGbL = f("InProgress", &pUnit, nil, nil, kT, &eVGbL)
+var sYOnm = f("Abandoned", &pUnit, nil, nil, kT, &eYOnm)
+var s5Teg = f("Succeeded", &pUnit, nil, nil, kT, &e5Teg)
+var snXZd = f("Failed", &pUnit, nil, nil, kT, &enXZd)
+var sTZZc = s(&iTZZc, nil, nil, ks, &eTZZc)
+var sLBcq = s(&iLBcq, nil, nil, ks, &eLBcq)
+var sDuv9 = s(&iDuv9, nil, nil, ks, &eDuv9)
+var svBYw = s(&ivBYw, &mvBYw, &t3, kT, &evBYw)
+var sIqMf = f("message", &iJJJN, nil, nil, ks, &eIqMf)
+var sVktw = s(&iVktw, &mVktw, nil, ke, &eVktw)
+var sdmgz = f("AWS", &pUnit, nil, nil, kT, &edmgz)
+var slOLS = f("ThirdParty", &pUnit, nil, nil, kT, &elOLS)
+var sBHXV = f("Custom", &pUnit, nil, nil, kT, &eBHXV)
+var s1WEb = s(&i1WEb, nil, nil, ks, &e1WEb)
+var sZV9Y = s(&iZV9Y, &mZV9Y, nil, kT, &eZV9Y)
+var ssfLa = f("revisionId", &i9bDr, nil, nil, ks, &esfLa)
+var sZs6C = f("revisionChangeId", &iBe0g, nil, nil, ks, &eZs6C)
+var smhB4 = f("created", &inIVj, nil, nil, kt, &emhB4)
+var sB8U9 = s(&iB8U9, nil, nil, ki, &eB8U9)
+var sGY7m = s(&iGY7m, &mGY7m, nil, kT, &eGY7m)
+var sDZ5u = f("actionName", &iLBcq, nil, nil, ks, &eDZ5u)
+var sUzFQ = f("currentRevision", &iZV9Y, &mZV9Y, nil, kT, &eUzFQ)
+var sbFVo = f("latestExecution", &i5yFQ, &m5yFQ, nil, kT, &ebFVo)
+var sBia8 = f("entityUrl", &i0vDA, nil, nil, ks, &eBia8)
+var sWFAL = f("revisionUrl", &i0vDA, nil, nil, ks, &eWFAL)
+var slsx6 = s(&ilsx6, &mlsx6, nil, kL, &elsx6)
+var sLk4H = f("member", &iGY7m, &mGY7m, nil, kT, &eLk4H)
+var sE0FC = s(&iE0FC, nil, nil, ki, &eE0FC)
+var si7lp = s(&ii7lp, &mi7lp, nil, kT, &ei7lp)
+var soGBD = f("id", &ii18r, &mi18r, nil, kT, &eoGBD)
+var sybNN = f("settings", &ivk9j, &mvk9j, nil, kT, &eybNN)
+var sFbv4 = f("actionConfigurationProperties", &izAU8, &mzAU8, nil, kL, &eFbv4)
+var s2Syh = f("inputArtifactDetails", &ioKX1, &moKX1, nil, kT, &e2Syh)
+var skPlt = f("outputArtifactDetails", &ioKX1, &moKX1, nil, kT, &ekPlt)
+var sHXlz = s(&iHXlz, &mHXlz, nil, kT, &eHXlz)
+var sF0Yl = f("minimumCount", &iZOV3, nil, nil, ki, &eF0Yl)
+var sNigu = f("maximumCount", &itNVk, nil, nil, ki, &eNigu)
+var sMnOZ = s(&iMnOZ, &mMnOZ, nil, kT, &eMnOZ)
+var sjzsQ = f("description", &ipEy6, nil, nil, ks, &ejzsQ)
+var s9G9Z = f("executor", &iF3Ym, &mF3Ym, nil, kT, &e9G9Z)
+var sEVeA = f("id", &iCE5O, &mCE5O, nil, kT, &eEVeA)
+var spVAY = f("inputArtifactDetails", &iHXlz, &mHXlz, nil, kT, &epVAY)
+var s7SXA = f("outputArtifactDetails", &iHXlz, &mHXlz, nil, kT, &e7SXA)
+var stfyl = f("permissions", &iW6n4, &mW6n4, nil, kT, &etfyl)
+var sxw1Q = f("properties", &ipHuv, &mpHuv, nil, kL, &exw1Q)
+var sXbVx = f("urls", &ij0Y8, &mj0Y8, nil, kT, &eXbVx)
+var spEy6 = s(&ipEy6, nil, nil, ks, &epEy6)
+var sF3Ym = s(&iF3Ym, &mF3Ym, nil, kT, &eF3Ym)
+var svaFQ = f("configuration", &iB1LP, &mB1LP, nil, kT, &evaFQ)
+var sTMAr = f("type", &ipQDX, &mpQDX, nil, ke, &eTMAr)
+var svxdT = f("policyStatementsTemplate", &ie3Qe, nil, nil, ks, &evxdT)
+var sIIBm = f("jobTimeout", &iPODn, nil, nil, ki, &eIIBm)
+var si18r = s(&ii18r, &mi18r, nil, kT, &ei18r)
+var slvLa = f("category", &ioIQD, &moIQD, nil, ke, &elvLa)
+var skZM3 = f("owner", &iVktw, &mVktw, nil, ke, &ekZM3)
+var srUr2 = f("provider", &i1WEb, nil, nil, ks, &erUr2)
+var smhnB = f("version", &io6Dg, nil, nil, ks, &emhnB)
+var sCE5O = s(&iCE5O, &mCE5O, nil, kT, &eCE5O)
+var sMotr = f("category", &ioIQD, &moIQD, nil, ke, &eMotr)
+var sD9Kq = f("owner", &i3NX5, nil, nil, ks, &eD9Kq)
+var s6uDK = f("provider", &i1WEb, nil, nil, ks, &e6uDK)
+var siU5K = f("version", &io6Dg, nil, nil, ks, &eiU5K)
+var s1RU0 = s(&i1RU0, &m1RU0, nil, kL, &e1RU0)
+var sA2IS = f("member", &ii7lp, &mi7lp, nil, kT, &eA2IS)
+var sN8x2 = s(&iN8x2, &mN8x2, &t3, kT, &eN8x2)
+var sYvVS = f("message", &iJJJN, nil, nil, ks, &eYvVS)
+var s3NX5 = s(&i3NX5, nil, nil, ks, &e3NX5)
+var sW6n4 = s(&iW6n4, &mW6n4, nil, kT, &eW6n4)
+var syO45 = f("allowedAccounts", &iPj9y, &mPj9y, nil, kL, &eyO45)
+var spHuv = s(&ipHuv, &mpHuv, nil, kL, &epHuv)
+var ssvtM = f("member", &i7qPX, &m7qPX, nil, kT, &esvtM)
+var s7qPX = s(&i7qPX, &m7qPX, nil, kT, &e7qPX)
+var sTjXJ = f("name", &i0Q8w, nil, nil, ks, &eTjXJ)
+var sOLeP = f("optional", &iQ92R, nil, nil, kz, &eOLeP)
+var s5jki = f("key", &iQ92R, nil, nil, kz, &e5jki)
+var sG4s8 = f("noEcho", &iQ92R, nil, nil, kz, &eG4s8)
+var sbNMb = f("queryable", &iQ92R, nil, nil, kz, &ebNMb)
+var sfQeD = f("description", &i1JiS, nil, nil, ks, &efQeD)
+var svk9j = s(&ivk9j, &mvk9j, nil, kT, &evk9j)
+var sC1vY = f("thirdPartyConfigurationUrl", &i0vDA, nil, nil, ks, &eC1vY)
+var s3LUw = f("entityUrlTemplate", &ijTBo, nil, nil, ks, &e3LUw)
+var s8k4b = f("executionUrlTemplate", &ijTBo, nil, nil, ks, &e8k4b)
+var sbHTd = f("revisionUrlTemplate", &ijTBo, nil, nil, ks, &ebHTd)
+var sj0Y8 = s(&ij0Y8, &mj0Y8, nil, kT, &ej0Y8)
+var s3zn7 = f("configurationUrl", &i0vDA, nil, nil, ks, &e3zn7)
+var sM72N = f("entityUrlTemplate", &ijTBo, nil, nil, ks, &eM72N)
+var svTf8 = f("executionUrlTemplate", &ijTBo, nil, nil, ks, &evTf8)
+var sStpx = f("revisionUrlTemplate", &ijTBo, nil, nil, ks, &eStpx)
+var sobhz = s(&iobhz, nil, nil, ks, &eobhz)
+var sPj9y = s(&iPj9y, &mPj9y, nil, kL, &ePj9y)
+var sWAeM = f("member", &iobhz, nil, nil, ks, &eWAeM)
+var s8E4p = s(&i8E4p, &m8E4p, &t3, kT, &e8E4p)
+var sRudf = f("message", &iJJJN, nil, nil, ks, &eRudf)
+var sRPzp = s(&iRPzp, &mRPzp, nil, kT, &eRPzp)
+var s9nPu = f("summary", &i9b1g, nil, nil, ks, &e9nPu)
+var sycFn = f("status", &i08kB, &m08kB, nil, ke, &eycFn)
+var s08kB = s(&i08kB, &m08kB, nil, ke, &e08kB)
+var sFitf = f("Approved", &pUnit, nil, nil, kT, &eFitf)
+var s5StG = f("Rejected", &pUnit, nil, nil, kT, &e5StG)
+var s9b1g = s(&i9b1g, nil, nil, ks, &e9b1g)
+var stISy = s(&itISy, nil, nil, ks, &etISy)
+var s9BY0 = s(&i9BY0, &m9BY0, nil, kT, &e9BY0)
+var sYEwN = f("name", &i3Uj3, nil, nil, ks, &eYEwN)
+var s6rXq = f("revision", &i9bDr, nil, nil, ks, &e6rXq)
+var sRMFt = f("location", &iTKk1, &mTKk1, nil, kT, &eRMFt)
+var swo1o = s(&iwo1o, &mwo1o, nil, kT, &ewo1o)
+var sBiMN = f("name", &i3Uj3, nil, nil, ks, &eBiMN)
+var snMPw = f("s3location", &iKK2D, &mKK2D, nil, kT, &enMPw)
+var sKvnN = s(&iKvnN, &mKvnN, nil, kL, &eKvnN)
+var soq5t = f("member", &iwo1o, &mwo1o, nil, kT, &eoq5t)
+var soKX1 = s(&ioKX1, &moKX1, nil, kT, &eoKX1)
+var swBVf = f("minimumCount", &iTOgJ, nil, nil, ki, &ewBVf)
+var sJiuo = f("maximumCount", &iYuZN, nil, nil, ki, &eJiuo)
+var swDQj = s(&iwDQj, &mwDQj, nil, kL, &ewDQj)
+var sOodb = f("member", &i9BY0, &m9BY0, nil, kT, &eOodb)
+var sTKk1 = s(&iTKk1, &mTKk1, nil, kT, &eTKk1)
+var sjIme = f("type", &iiMpN, &miMpN, nil, ke, &ejIme)
+var sKhqi = f("s3Location", &i7pC3, &m7pC3, nil, kT, &eKhqi)
+var siMpN = s(&iiMpN, &miMpN, nil, ke, &eiMpN)
+var sjHIm = f("S3", &pUnit, nil, nil, kT, &ejHIm)
+var s3Uj3 = s(&i3Uj3, nil, nil, ks, &e3Uj3)
+var sp9ct = s(&ip9ct, &mp9ct, nil, kT, &ep9ct)
+var s01IF = f("name", &i3Uj3, nil, nil, ks, &e01IF)
+var sXKUu = f("revisionId", &i9bDr, nil, nil, ks, &eXKUu)
+var sVUeq = f("revisionChangeIdentifier", &iBe0g, nil, nil, ks, &eVUeq)
+var swbL3 = f("revisionSummary", &iaYVj, nil, nil, ks, &ewbL3)
+var s1n14 = f("created", &inIVj, nil, nil, kt, &e1n14)
+var sKC5m = f("revisionUrl", &i0vDA, nil, nil, ks, &eKC5m)
+var shkbn = s(&ihkbn, &mhkbn, nil, kL, &ehkbn)
+var sWHXQ = f("member", &ip9ct, &mp9ct, nil, kT, &eWHXQ)
+var s3pFp = s(&i3pFp, &m3pFp, nil, kT, &e3pFp)
+var s9HVK = f("type", &iz0s9, &mz0s9, nil, ke, &e9HVK)
+var sLyHT = f("location", &isCLn, nil, nil, ks, &eLyHT)
+var sooA1 = f("encryptionKey", &i4A8R, &m4A8R, nil, kT, &eooA1)
+var ssCLn = s(&isCLn, nil, nil, ks, &esCLn)
+var s0QEv = s(&i0QEv, &m0QEv, nil, kM, &e0QEv)
+var sC6xr = f("key", &iIcGu, nil, nil, ks, &eC6xr)
+var s7iPK = f("value", &i3pFp, &m3pFp, nil, kT, &e7iPK)
+var sz0s9 = s(&iz0s9, &mz0s9, nil, ke, &ez0s9)
+var s53IF = f("S3", &pUnit, nil, nil, kT, &e53IF)
+var sIcGu = s(&iIcGu, nil, nil, ks, &eIcGu)
+var sKOFi = s(&iKOFi, &mKOFi, &t2, kT, &eKOFi)
+var sloNq = f("accessKeyId", &iQHAT, nil, &t4, ks, &eloNq)
+var s3Qbv = f("secretAccessKey", &iqZua, nil, &t4, ks, &e3Qbv)
+var s8AfA = f("sessionToken", &i0Oh5, nil, &t4, ks, &e8AfA)
+var saFY7 = s(&iaFY7, &maFY7, nil, kT, &eaFY7)
+var slbIQ = f("conditions", &iaj3h, &maj3h, nil, kL, &elbIQ)
+var snI9R = s(&inI9R, &mnI9R, nil, kT, &enI9R)
+var sYI4b = f("name", &iOqwz, nil, nil, ks, &eYI4b)
+var sxGYr = f("type", &iqsf9, &mqsf9, nil, ke, &exGYr)
+var sOqwz = s(&iOqwz, nil, nil, ks, &eOqwz)
+var sqsf9 = s(&iqsf9, &mqsf9, nil, ke, &eqsf9)
+var sTkQv = f("Schedule", &pUnit, nil, nil, kT, &eTkQv)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sMLTc = s(&iMLTc, nil, nil, ks, &eMLTc)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var sU4bI = s(&iU4bI, nil, nil, ks, &eU4bI)
+var svJIL = s(&ivJIL, &mvJIL, nil, kL, &evJIL)
+var sOQhf = f("member", &iU4bI, nil, nil, ks, &eOQhf)
+var sXhbY = s(&iXhbY, &mXhbY, &t3, kT, &eXhbY)
+var sUGpQ = f("message", &iJJJN, nil, nil, ks, &eUGpQ)
+var sNwE7 = s(&iNwE7, &mNwE7, &t3, kT, &eNwE7)
+var sdJqV = f("message", &iJJJN, nil, nil, ks, &edJqV)
+var srMfe = s(&irMfe, &mrMfe, nil, kT, &erMfe)
+var sATcj = f("result", &idJDN, &mdJDN, nil, ke, &eATcj)
+var sOLf0 = f("rules", &iNdvQ, &mNdvQ, nil, kL, &eOLf0)
+var s1Y7n = s(&i1Y7n, &m1Y7n, nil, kT, &e1Y7n)
+var sfvvw = f("status", &i0NpP, &m0NpP, nil, ke, &efvvw)
+var swlxL = f("summary", &i9dT7, nil, nil, ks, &ewlxL)
+var svZUc = f("lastStatusChange", &inIVj, nil, nil, kt, &evZUc)
+var s0NpP = s(&i0NpP, &m0NpP, nil, ke, &e0NpP)
+var sR0Zz = f("InProgress", &pUnit, nil, nil, kT, &eR0Zz)
+var sda0s = f("Failed", &pUnit, nil, nil, kT, &eda0s)
+var sg5TV = f("Errored", &pUnit, nil, nil, kT, &eg5TV)
+var scXXP = f("Succeeded", &pUnit, nil, nil, kT, &ecXXP)
+var suiqg = f("Cancelled", &pUnit, nil, nil, kT, &euiqg)
+var sayEz = f("Abandoned", &pUnit, nil, nil, kT, &eayEz)
+var sRL02 = f("Overridden", &pUnit, nil, nil, kT, &eRL02)
+var saj3h = s(&iaj3h, &maj3h, nil, kL, &eaj3h)
+var slcwz = f("member", &irMfe, &mrMfe, nil, kT, &elcwz)
+var sDcXR = s(&iDcXR, &mDcXR, &t3, kT, &eDcXR)
+var s8s0q = f("message", &iLdlk, nil, nil, ks, &e8s0q)
+var s2T91 = s(&i2T91, &m2T91, nil, kT, &e2T91)
+var soaCA = f("latestExecution", &i1Y7n, &m1Y7n, nil, kT, &eoaCA)
+var sprgE = f("ruleStates", &ibHPl, &mbHPl, nil, kL, &eprgE)
+var sRexU = s(&iRexU, &mRexU, nil, kL, &eRexU)
+var sRJWn = f("member", &i2T91, &m2T91, nil, kT, &eRJWn)
+var s4nsQ = s(&i4nsQ, &m4nsQ, nil, ke, &e4nsQ)
+var srOyr = f("BEFORE_ENTRY", &pUnit, nil, nil, kT, &erOyr)
+var srvY0 = f("ON_SUCCESS", &pUnit, nil, nil, kT, &ervY0)
+var srXRE = s(&irXRE, &mrXRE, &t5, kT, &erXRE)
+var sXdI4 = f("message", &iJJJN, nil, nil, ks, &eXdI4)
+var s3uoN = s(&i3uoN, nil, nil, ks, &e3uoN)
+var s3YlJ = s(&i3YlJ, &m3YlJ, nil, kT, &e3YlJ)
+var sYUF3 = f("revision", &i9bDr, nil, nil, ks, &eYUF3)
+var sYGtP = f("changeIdentifier", &iBe0g, nil, nil, ks, &eYGtP)
+var ssWBi = f("created", &ilmv1, nil, nil, kt, &esWBi)
+var smOFz = f("revisionSummary", &iaYVj, nil, nil, ks, &emOFz)
+var s0dH9 = s(&i0dH9, &m0dH9, nil, kT, &e0dH9)
+var sKtoc = f("targetId", &iLdlk, nil, nil, ks, &eKtoc)
+var supZL = f("targetType", &iLdlk, nil, nil, ks, &eupZL)
+var sVukM = f("status", &iLdlk, nil, nil, ks, &eVukM)
+var swYor = f("startTime", &inIVj, nil, nil, kt, &ewYor)
+var sbc7n = f("endTime", &inIVj, nil, nil, kt, &ebc7n)
+var sPHpW = f("events", &iWgV2, &mWgV2, nil, kL, &ePHpW)
+var smvT8 = s(&imvT8, &mmvT8, nil, kL, &emvT8)
+var sm4Ki = f("member", &i0dH9, &m0dH9, nil, kT, &em4Ki)
+var szU8E = s(&izU8E, &mzU8E, nil, kT, &ezU8E)
+var shyqo = f("name", &iLdlk, nil, nil, ks, &ehyqo)
+var sGNiV = f("status", &iLdlk, nil, nil, ks, &eGNiV)
+var sNEgr = f("startTime", &inIVj, nil, nil, kt, &eNEgr)
+var sBTlE = f("endTime", &inIVj, nil, nil, kt, &eBTlE)
+var sQZlr = f("context", &iaVwR, &maVwR, nil, kT, &eQZlr)
+var saVwR = s(&iaVwR, &maVwR, nil, kT, &eaVwR)
+var sU867 = f("ssmCommandId", &iLdlk, nil, nil, ks, &eU867)
+var sRPCG = f("message", &iLdlk, nil, nil, ks, &eRPCG)
+var sWgV2 = s(&iWgV2, &mWgV2, nil, kL, &eWgV2)
+var sEwEN = f("member", &izU8E, &mzU8E, nil, kT, &eEwEN)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sCnYX = s(&iCnYX, nil, nil, ks, &eCnYX)
+var sB5IG = s(&iB5IG, &mB5IG, &t3, kT, &eB5IG)
+var sE2I9 = f("message", &iJJJN, nil, nil, ks, &eE2I9)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var s4A8R = s(&i4A8R, &m4A8R, nil, kT, &e4A8R)
+var sV7Vh = f("id", &ilJiT, nil, nil, ks, &eV7Vh)
+var s2a9N = f("type", &ieP2r, &meP2r, nil, ke, &e2a9N)
+var slJiT = s(&ilJiT, nil, nil, ks, &elJiT)
+var seP2r = s(&ieP2r, &meP2r, nil, ke, &eeP2r)
+var s6TWi = f("KMS", &pUnit, nil, nil, kT, &e6TWi)
+var s1dXV = s(&i1dXV, &m1dXV, nil, kT, &e1dXV)
+var svKi9 = f("name", &icGhi, nil, nil, ks, &evKi9)
+var sxl3B = f("value", &iCJrO, nil, nil, ks, &exl3B)
+var sAVFf = f("type", &iUJXG, &mUJXG, nil, ke, &eAVFf)
+var s7sOB = s(&i7sOB, &m7sOB, nil, kL, &e7sOB)
+var sJZFN = f("member", &i1dXV, &m1dXV, nil, kT, &eJZFN)
+var scGhi = s(&icGhi, nil, nil, ks, &ecGhi)
+var sUJXG = s(&iUJXG, &mUJXG, nil, ke, &eUJXG)
+var sfkEY = f("PLAINTEXT", &pUnit, nil, nil, kT, &efkEY)
+var sm6Y9 = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &em6Y9)
+var sCJrO = s(&iCJrO, nil, nil, ks, &eCJrO)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sUECK = f("code", &i77U8, nil, nil, ks, &eUECK)
+var sRp5Y = f("message", &iJJJN, nil, nil, ks, &eRp5Y)
+var sePic = s(&iePic, &mePic, nil, kT, &eePic)
+var sRQQO = f("summary", &i9dT7, nil, nil, ks, &eRQQO)
+var sq6c6 = f("externalExecutionId", &iB34E, nil, nil, ks, &eq6c6)
+var suqRO = f("percentComplete", &iPEzu, nil, nil, ki, &euqRO)
+var sB34E = s(&iB34E, nil, nil, ks, &eB34E)
+var swbR3 = s(&iwbR3, &mwbR3, nil, ke, &ewbR3)
+var sKdBU = f("QUEUED", &pUnit, nil, nil, kT, &eKdBU)
+var sadlo = f("SUPERSEDED", &pUnit, nil, nil, kT, &eadlo)
+var sm926 = f("PARALLEL", &pUnit, nil, nil, kT, &em926)
+var s9dT7 = s(&i9dT7, nil, nil, ks, &e9dT7)
+var s96R9 = s(&i96R9, &m96R9, nil, kT, &e96R9)
+var sfjMm = f("triggerType", &isamO, &msamO, nil, ke, &efjMm)
+var silP8 = f("triggerDetail", &iTaoR, nil, nil, ks, &eilP8)
+var sqfhB = s(&iqfhB, &mqfhB, nil, ke, &eqfhB)
+var sMFu1 = f("STANDARD", &pUnit, nil, nil, kT, &eMFu1)
+var sBjeM = f("ROLLBACK", &pUnit, nil, nil, kT, &eBjeM)
+var sB1LP = s(&iB1LP, &mB1LP, nil, kT, &eB1LP)
+var sBUlI = f("lambdaExecutorConfiguration", &i61QY, &m61QY, nil, kT, &eBUlI)
+var sPDOH = f("jobWorkerExecutorConfiguration", &iXbcv, &mXbcv, nil, kT, &ePDOH)
+var spQDX = s(&ipQDX, &mpQDX, nil, ke, &epQDX)
+var slBCm = f("JobWorker", &pUnit, nil, nil, kT, &elBCm)
+var sXx09 = f("Lambda", &pUnit, nil, nil, kT, &eXx09)
+var sHeXe = s(&iHeXe, nil, nil, ks, &eHeXe)
+var sQVhv = s(&iQVhv, nil, nil, ks, &eQVhv)
+var sXk1M = s(&iXk1M, &mXk1M, nil, kT, &eXk1M)
+var sa7c8 = f("result", &idJDN, &mdJDN, nil, ke, &ea7c8)
+var soh7t = f("retryConfiguration", &ie58l, &me58l, nil, kT, &eoh7t)
+var sIwD9 = f("conditions", &iaj3h, &maj3h, nil, kL, &eIwD9)
+var sCauj = s(&iCauj, &mCauj, nil, kT, &eCauj)
+var sw2UZ = f("type", &izfEI, &mzfEI, nil, ke, &ew2UZ)
+var sCvJR = f("message", &iJJJN, nil, nil, ks, &eCvJR)
+var satuo = f("externalExecutionId", &iB34E, nil, nil, ks, &eatuo)
+var szfEI = s(&izfEI, &mzfEI, nil, ke, &ezfEI)
+var ss80K = f("JobFailed", &pUnit, nil, nil, kT, &es80K)
+var sImM8 = f("ConfigurationError", &pUnit, nil, nil, kT, &eImM8)
+var s2JKd = f("PermissionError", &pUnit, nil, nil, kT, &e2JKd)
+var sJOxU = f("RevisionOutOfSync", &pUnit, nil, nil, kT, &eJOxU)
+var sSUTj = f("RevisionUnavailable", &pUnit, nil, nil, kT, &eSUTj)
+var sefd1 = f("SystemUnavailable", &pUnit, nil, nil, kT, &eefd1)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var spSBx = s(&ipSBx, &mpSBx, nil, kL, &epSBx)
+var sHuII = f("member", &ivDVM, nil, nil, ks, &eHuII)
+var sthoD = s(&ithoD, &mthoD, nil, kT, &ethoD)
+var sAiGT = f("includes", &i67Cz, &m67Cz, nil, kL, &eAiGT)
+var srNyI = f("excludes", &i67Cz, &m67Cz, nil, kL, &erNyI)
+var sJuER = s(&iJuER, nil, nil, ks, &eJuER)
+var s67Cz = s(&i67Cz, &m67Cz, nil, kL, &e67Cz)
+var sPJhN = f("member", &iJuER, nil, nil, ks, &ePJhN)
+var sgEG2 = s(&igEG2, &mgEG2, nil, kT, &egEG2)
+var s6rbp = f("sourceActionName", &iLBcq, nil, nil, ks, &e6rbp)
+var sODkc = f("push", &iQOyM, &mQOyM, nil, kL, &eODkc)
+var s7TZv = f("pullRequest", &i5bCD, &m5bCD, nil, kL, &e7TZv)
+var sQeGX = s(&iQeGX, &mQeGX, nil, kT, &eQeGX)
+var sllQu = f("includes", &id14K, &md14K, nil, kL, &ellQu)
+var sZvVq = f("excludes", &id14K, &md14K, nil, kL, &eZvVq)
+var s9t8D = s(&i9t8D, nil, nil, ks, &e9t8D)
+var sd14K = s(&id14K, &md14K, nil, kL, &ed14K)
+var ssbGY = f("member", &i9t8D, nil, nil, ks, &esbGY)
+var sm7f6 = s(&im7f6, &mm7f6, nil, ke, &em7f6)
+var sV5K4 = f("OPEN", &pUnit, nil, nil, kT, &eV5K4)
+var s1sUC = f("UPDATED", &pUnit, nil, nil, kT, &e1sUC)
+var sctw6 = f("CLOSED", &pUnit, nil, nil, kT, &ectw6)
+var skZn3 = s(&ikZn3, &mkZn3, nil, kL, &ekZn3)
+var srhW9 = f("member", &im7f6, &mm7f6, nil, ke, &erhW9)
+var ssyvF = s(&isyvF, &msyvF, nil, kT, &esyvF)
+var sW8S7 = f("events", &ikZn3, &mkZn3, nil, kL, &eW8S7)
+var sOaki = f("branches", &ithoD, &mthoD, nil, kT, &eOaki)
+var skidx = f("filePaths", &iQeGX, &mQeGX, nil, kT, &ekidx)
+var s5bCD = s(&i5bCD, &m5bCD, nil, kL, &e5bCD)
+var sIcTJ = f("member", &isyvF, &msyvF, nil, kT, &eIcTJ)
+var sQthU = s(&iQthU, &mQthU, nil, kT, &eQthU)
+var sUsSg = f("tags", &i5QrI, &m5QrI, nil, kT, &eUsSg)
+var sAYBF = f("branches", &ithoD, &mthoD, nil, kT, &eAYBF)
+var srSON = f("filePaths", &iQeGX, &mQeGX, nil, kT, &erSON)
+var sQOyM = s(&iQOyM, &mQOyM, nil, kL, &eQOyM)
+var shMl5 = f("member", &iQthU, &mQthU, nil, kT, &ehMl5)
+var s5QrI = s(&i5QrI, &m5QrI, nil, kT, &e5QrI)
+var seb6H = f("includes", &ibJCN, &mbJCN, nil, kL, &eeb6H)
+var sl6iN = f("excludes", &ibJCN, &mbJCN, nil, kL, &el6iN)
+var soEna = s(&ioEna, nil, nil, ks, &eoEna)
+var sbJCN = s(&ibJCN, &mbJCN, nil, kL, &ebJCN)
+var s7Syl = f("member", &ioEna, nil, nil, ks, &e7Syl)
+var sxc1Y = s(&ixc1Y, &mxc1Y, nil, kT, &exc1Y)
+var sVWis = f("name", &i3Uj3, nil, nil, ks, &eVWis)
+var sr9c2 = s(&ir9c2, &mr9c2, nil, kL, &er9c2)
+var s4Amr = f("member", &ixc1Y, &mxc1Y, nil, kT, &e4Amr)
+var s5w49 = s(&i5w49, &m5w49, &t3, kT, &e5w49)
+var sE9U1 = f("message", &iJJJN, nil, nil, ks, &eE9U1)
+var sEjkR = s(&iEjkR, &mEjkR, &t3, kT, &eEjkR)
+var sY3OX = f("message", &iJJJN, nil, nil, ks, &eY3OX)
+var smrvz = s(&imrvz, &mmrvz, &t3, kT, &emrvz)
+var sRUKZ = f("message", &iJJJN, nil, nil, ks, &eRUKZ)
+var sYfXW = s(&iYfXW, &mYfXW, &t3, kT, &eYfXW)
+var sWLip = f("message", &iJJJN, nil, nil, ks, &eWLip)
+var srHg8 = s(&irHg8, &mrHg8, &t3, kT, &erHg8)
+var s7WEF = f("message", &iJJJN, nil, nil, ks, &e7WEF)
+var sgmxa = s(&igmxa, &mgmxa, &t3, kT, &egmxa)
+var shdhA = f("message", &iJJJN, nil, nil, ks, &ehdhA)
+var sQoWD = s(&iQoWD, &mQoWD, &t3, kT, &eQoWD)
+var sGHVo = f("message", &iJJJN, nil, nil, ks, &eGHVo)
+var s5b4x = s(&i5b4x, &m5b4x, &t3, kT, &e5b4x)
+var slbzb = f("message", &iJJJN, nil, nil, ks, &elbzb)
+var s6ZOZ = s(&i6ZOZ, &m6ZOZ, &t3, kT, &e6ZOZ)
+var sVapS = f("message", &iJJJN, nil, nil, ks, &eVapS)
+var sR8qD = s(&iR8qD, &mR8qD, &t3, kT, &eR8qD)
+var sCsmo = f("message", &iJJJN, nil, nil, ks, &eCsmo)
+var smiir = s(&imiir, &mmiir, &t3, kT, &emiir)
+var s74gw = f("message", &iJJJN, nil, nil, ks, &e74gw)
+var sI79d = s(&iI79d, &mI79d, &t3, kT, &eI79d)
+var sOUkC = f("message", &iJJJN, nil, nil, ks, &eOUkC)
+var sOpVt = s(&iOpVt, &mOpVt, &t3, kT, &eOpVt)
+var s3ngA = f("message", &iJJJN, nil, nil, ks, &e3ngA)
+var sgaP4 = s(&igaP4, &mgaP4, &t3, kT, &egaP4)
+var sOQRp = f("message", &iJJJN, nil, nil, ks, &eOQRp)
+var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
+var sHYwg = f("id", &i00Ac, nil, nil, ks, &eHYwg)
+var sFZeS = f("data", &ib7Dp, &mb7Dp, nil, kT, &eFZeS)
+var sANmZ = f("nonce", &ilSor, nil, nil, ks, &eANmZ)
+var suTv4 = f("accountId", &iB6R6, nil, nil, ks, &euTv4)
+var sb7Dp = s(&ib7Dp, &mb7Dp, nil, kT, &eb7Dp)
+var sxa8b = f("actionTypeId", &ii18r, &mi18r, nil, kT, &exa8b)
+var sWmnR = f("actionConfiguration", &iBWH1, &mBWH1, nil, kT, &eWmnR)
+var sqbpp = f("pipelineContext", &i3lNb, &m3lNb, nil, kT, &eqbpp)
+var sLYWy = f("inputArtifacts", &iwDQj, &mwDQj, nil, kL, &eLYWy)
+var sknOu = f("outputArtifacts", &iwDQj, &mwDQj, nil, kL, &eknOu)
+var sKnjK = f("artifactCredentials", &iKOFi, &mKOFi, &t4, kT, &eKnjK)
+var s0XKG = f("continuationToken", &i3uoN, nil, nil, ks, &e0XKG)
+var s23rd = f("encryptionKey", &i4A8R, &m4A8R, nil, kT, &e23rd)
+var sGwq7 = s(&iGwq7, &mGwq7, nil, kT, &eGwq7)
+var sWTp0 = f("id", &i00Ac, nil, nil, ks, &eWTp0)
+var sM1zX = f("data", &ib7Dp, &mb7Dp, nil, kT, &eM1zX)
+var s2c6l = f("accountId", &iB6R6, nil, nil, ks, &e2c6l)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sADT9 = s(&iADT9, &mADT9, nil, kL, &eADT9)
+var sE5fw = f("member", &iLr36, &mLr36, nil, kT, &eE5fw)
+var s2UIR = s(&i2UIR, &m2UIR, &t3, kT, &e2UIR)
+var soaZe = f("message", &iJJJN, nil, nil, ks, &eoaZe)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var sz03l = f("Created", &pUnit, nil, nil, kT, &ez03l)
+var s0cLf = f("Queued", &pUnit, nil, nil, kT, &e0cLf)
+var swuod = f("Dispatched", &pUnit, nil, nil, kT, &ewuod)
+var s62rZ = f("InProgress", &pUnit, nil, nil, kT, &e62rZ)
+var s3RFU = f("TimedOut", &pUnit, nil, nil, kT, &e3RFU)
+var sMQ5w = f("Succeeded", &pUnit, nil, nil, kT, &eMQ5w)
+var s3zoF = f("Failed", &pUnit, nil, nil, kT, &e3zoF)
+var sPODn = s(&iPODn, nil, nil, ki, &ePODn)
+var sXbcv = s(&iXbcv, &mXbcv, nil, kT, &eXbcv)
+var sEYPJ = f("pollingAccounts", &iHbfm, &mHbfm, nil, kL, &eEYPJ)
+var sVeXu = f("pollingServicePrincipals", &ibwnV, &mbwnV, nil, kL, &eVeXu)
+var shU8T = s(&ihU8T, nil, nil, ks, &ehU8T)
+var s61QY = s(&i61QY, &m61QY, nil, kT, &e61QY)
+var s4ZW9 = f("lambdaFunctionArn", &iooAp, nil, nil, ks, &e4ZW9)
+var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
+var sO9do = s(&iO9do, nil, nil, kt, &eO9do)
+var srq0y = s(&irq0y, nil, nil, ks, &erq0y)
+var shxNp = s(&ihxNp, nil, nil, ks, &ehxNp)
+var sXk8J = s(&iXk8J, &mXk8J, nil, kT, &eXk8J)
+var siKXx = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eiKXx)
+var sgJTc = f("startTimeRange", &iFy2g, &mFy2g, nil, ke, &egJTc)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sjZ9s = f("message", &iJJJN, nil, nil, ks, &ejZ9s)
+var spLrY = s(&ipLrY, &mpLrY, nil, kT, &epLrY)
+var sKxwa = f("definition", &iLlMK, &mLlMK, nil, kT, &eKxwa)
+var slqf1 = f("url", &iIHps, nil, nil, ks, &elqf1)
+var sWOhr = f("errorMessage", &i22Ks, nil, nil, ks, &eWOhr)
+var sDnp4 = f("errorCode", &icC7v, nil, nil, ks, &eDnp4)
+var sfo7b = f("lastTriggered", &iC7Ud, nil, nil, kt, &efo7b)
+var ske9J = f("arn", &iYGLH, nil, nil, ks, &eke9J)
+var s03CH = f("tags", &ivT8A, &mvT8A, nil, kL, &e03CH)
+var sj0Ic = s(&ij0Ic, nil, nil, ks, &ej0Ic)
+var s9qtI = s(&i9qtI, nil, nil, ks, &e9qtI)
+var sKJvo = s(&iKJvo, nil, nil, ki, &eKJvo)
+var stNVk = s(&itNVk, nil, nil, ki, &etNVk)
+var sYuZN = s(&iYuZN, nil, nil, ki, &eYuZN)
+var sVxoe = s(&iVxoe, nil, nil, ki, &eVxoe)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sZOV3 = s(&iZOV3, nil, nil, ki, &eZOV3)
+var sTOgJ = s(&iTOgJ, nil, nil, ki, &eTOgJ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var slSor = s(&ilSor, nil, nil, ks, &elSor)
+var sqdaO = s(&iqdaO, &mqdaO, &t3, kT, &eqdaO)
+var sz5WB = f("message", &iJJJN, nil, nil, ks, &ez5WB)
+var sZ4GO = s(&iZ4GO, &mZ4GO, nil, kT, &eZ4GO)
+var sshUt = f("name", &i3Uj3, nil, nil, ks, &eshUt)
+var snzuf = f("files", &ipSBx, &mpSBx, nil, kL, &enzuf)
+var sQfLR = s(&iQfLR, &mQfLR, nil, kL, &eQfLR)
+var sPl1c = f("member", &iZ4GO, &mZ4GO, nil, kT, &ePl1c)
+var s1KmJ = s(&i1KmJ, nil, nil, ks, &e1KmJ)
+var sginX = s(&iginX, &mginX, nil, kL, &eginX)
+var sz30z = f("member", &i1KmJ, nil, nil, ks, &ez30z)
+var sccix = s(&iccix, nil, nil, ks, &eccix)
+var sAd0J = s(&iAd0J, &mAd0J, nil, kM, &eAd0J)
+var slKCm = f("key", &iccix, nil, nil, ks, &elKCm)
+var skm75 = f("value", &iwhpJ, nil, nil, ks, &ekm75)
+var s2fdB = s(&i2fdB, &m2fdB, &t3, kT, &e2fdB)
+var sLZWX = f("message", &iJJJN, nil, nil, ks, &eLZWX)
+var swhpJ = s(&iwhpJ, nil, nil, ks, &ewhpJ)
+var sPEzu = s(&iPEzu, nil, nil, ki, &ePEzu)
+var s9XFB = s(&i9XFB, nil, nil, ks, &e9XFB)
+var s3lNb = s(&i3lNb, &m3lNb, nil, kT, &e3lNb)
+var sk6Dl = f("pipelineName", &iG5Rl, nil, nil, ks, &ek6Dl)
+var sMtmH = f("stage", &iClvS, &mClvS, nil, kT, &eMtmH)
+var ssZMF = f("action", &iIqLK, &mIqLK, nil, kT, &esZMF)
+var scEgO = f("pipelineArn", &i9XFB, nil, nil, ks, &ecEgO)
+var s0R1v = f("pipelineExecutionId", &imLHo, nil, nil, ks, &e0R1v)
+var s8hP4 = s(&i8hP4, &m8hP4, nil, kT, &e8hP4)
+var sDzoc = f("name", &iG5Rl, nil, nil, ks, &eDzoc)
+var sm8rS = f("roleArn", &iRsV6, nil, nil, ks, &em8rS)
+var soChZ = f("artifactStore", &i3pFp, &m3pFp, nil, kT, &eoChZ)
+var sNyef = f("artifactStores", &i0QEv, &m0QEv, nil, kM, &eNyef)
+var sNxCw = f("stages", &iZbr9, &mZbr9, nil, kL, &eNxCw)
+var sNQtS = f("version", &iDilA, nil, nil, ki, &eNQtS)
+var sVu5E = f("executionMode", &iwbR3, &mwbR3, nil, ke, &eVu5E)
+var sjMAw = f("pipelineType", &iBSPS, &mBSPS, nil, ke, &ejMAw)
+var s9eJE = f("variables", &iI8E7, &mI8E7, nil, kL, &e9eJE)
+var sQLSP = f("triggers", &iVV9P, &mVV9P, nil, kL, &eQLSP)
+var sngiv = s(&ingiv, &mngiv, nil, kT, &engiv)
+var sq7ta = f("pipelineName", &iG5Rl, nil, nil, ks, &eq7ta)
+var s46Pp = f("pipelineVersion", &iDilA, nil, nil, ki, &e46Pp)
+var sPveq = f("pipelineExecutionId", &imLHo, nil, nil, ks, &ePveq)
+var sKgre = f("status", &iUcSX, &mUcSX, nil, ke, &eKgre)
+var ss2Ft = f("statusSummary", &iFycI, nil, nil, ks, &es2Ft)
+var sOITZ = f("artifactRevisions", &ihkbn, &mhkbn, nil, kL, &eOITZ)
+var sYaRf = f("variables", &ilg95, &mlg95, nil, kL, &eYaRf)
+var sCTfm = f("trigger", &i96R9, &m96R9, nil, kT, &eCTfm)
+var sdJ9K = f("executionMode", &iwbR3, &mwbR3, nil, ke, &edJ9K)
+var sZm2l = f("executionType", &iqfhB, &mqfhB, nil, ke, &eZm2l)
+var sJRCS = f("rollbackMetadata", &iP3X3, &mP3X3, nil, kT, &eJRCS)
+var spFSx = s(&ipFSx, &mpFSx, nil, kT, &epFSx)
+var syhQU = f("succeededInStage", &ijPjf, &mjPjf, nil, kT, &eyhQU)
+var smLHo = s(&imLHo, nil, nil, ks, &emLHo)
+var saAjc = s(&iaAjc, &maAjc, &t3, kT, &eaAjc)
+var srMDm = f("message", &iJJJN, nil, nil, ks, &erMDm)
+var sDrTu = s(&iDrTu, &mDrTu, &t3, kT, &eDrTu)
+var sDmot = f("message", &iJJJN, nil, nil, ks, &eDmot)
+var sjKel = s(&ijKel, &mjKel, &t3, kT, &ejKel)
+var st1lW = f("message", &iJJJN, nil, nil, ks, &et1lW)
+var sUcSX = s(&iUcSX, &mUcSX, nil, ke, &eUcSX)
+var shE9d = f("Cancelled", &pUnit, nil, nil, kT, &ehE9d)
+var sicH1 = f("InProgress", &pUnit, nil, nil, kT, &eicH1)
+var sX2TK = f("Stopped", &pUnit, nil, nil, kT, &eX2TK)
+var s7kkC = f("Stopping", &pUnit, nil, nil, kT, &e7kkC)
+var snTdT = f("Succeeded", &pUnit, nil, nil, kT, &enTdT)
+var sPKJm = f("Superseded", &pUnit, nil, nil, kT, &ePKJm)
+var szhN0 = f("Failed", &pUnit, nil, nil, kT, &ezhN0)
+var sFycI = s(&iFycI, nil, nil, ks, &eFycI)
+var s75om = s(&i75om, &m75om, nil, kT, &e75om)
+var sSqQH = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eSqQH)
+var sZHB1 = f("status", &iUcSX, &mUcSX, nil, ke, &eZHB1)
+var s0kiX = f("statusSummary", &iFycI, nil, nil, ks, &e0kiX)
+var ssIzM = f("startTime", &inIVj, nil, nil, kt, &esIzM)
+var siArM = f("lastUpdateTime", &inIVj, nil, nil, kt, &eiArM)
+var sNiNy = f("sourceRevisions", &ivQw2, &mvQw2, nil, kL, &eNiNy)
+var sbhHb = f("trigger", &i96R9, &m96R9, nil, kT, &ebhHb)
+var sCKuF = f("stopTrigger", &iniMF, &mniMF, nil, kT, &eCKuF)
+var sGQYC = f("executionMode", &iwbR3, &mwbR3, nil, ke, &eGQYC)
+var slt5D = f("executionType", &iqfhB, &mqfhB, nil, ke, &elt5D)
+var sIge0 = f("rollbackMetadata", &iP3X3, &mP3X3, nil, kT, &eIge0)
+var stoLk = s(&itoLk, &mtoLk, nil, kL, &etoLk)
+var sp9DC = f("member", &i75om, &m75om, nil, kT, &ep9DC)
+var staYl = s(&itaYl, &mtaYl, nil, kL, &etaYl)
+var shJ23 = f("member", &i3qmL, &m3qmL, nil, kT, &ehJ23)
+var skTrl = s(&ikTrl, &mkTrl, nil, kT, &ekTrl)
+var sb25b = f("pipelineArn", &i9XFB, nil, nil, ks, &eb25b)
+var seivF = f("created", &inIVj, nil, nil, kt, &eeivF)
+var s16Cc = f("updated", &inIVj, nil, nil, kt, &e16Cc)
+var sA8HS = f("pollingDisabledAt", &inIVj, nil, nil, kt, &eA8HS)
+var sG5Rl = s(&iG5Rl, nil, nil, ks, &eG5Rl)
+var sQy7c = s(&iQy7c, &mQy7c, &t3, kT, &eQy7c)
+var sbnLF = f("message", &iJJJN, nil, nil, ks, &ebnLF)
+var sOTIK = s(&iOTIK, &mOTIK, &t3, kT, &eOTIK)
+var sQHGz = f("message", &iJJJN, nil, nil, ks, &eQHGz)
+var sP3X3 = s(&iP3X3, &mP3X3, nil, kT, &eP3X3)
+var sUUnR = f("rollbackTargetPipelineExecutionId", &imLHo, nil, nil, ks, &eUUnR)
+var sZbr9 = s(&iZbr9, &mZbr9, nil, kL, &eZbr9)
+var sGGNl = f("member", &imrcQ, &mmrcQ, nil, kT, &eGGNl)
+var s3qmL = s(&i3qmL, &m3qmL, nil, kT, &e3qmL)
+var sPzfh = f("name", &iG5Rl, nil, nil, ks, &ePzfh)
+var sPucz = f("version", &iDilA, nil, nil, ki, &ePucz)
+var sQocY = f("pipelineType", &iBSPS, &mBSPS, nil, ke, &eQocY)
+var sjI30 = f("executionMode", &iwbR3, &mwbR3, nil, ke, &ejI30)
+var sTeu1 = f("created", &inIVj, nil, nil, kt, &eTeu1)
+var soV5o = f("updated", &inIVj, nil, nil, kt, &eoV5o)
+var s66s3 = s(&i66s3, &m66s3, nil, kT, &e66s3)
+var sdNjH = f("providerType", &i2j0t, &m2j0t, nil, ke, &edNjH)
+var sbJLq = f("gitConfiguration", &igEG2, &mgEG2, nil, kT, &ebJLq)
+var sVV9P = s(&iVV9P, &mVV9P, nil, kL, &eVV9P)
+var skgyr = f("member", &i66s3, &m66s3, nil, kT, &ekgyr)
+var s2j0t = s(&i2j0t, &m2j0t, nil, ke, &e2j0t)
+var soZbc = f("CodeStarSourceConnection", &pUnit, nil, nil, kT, &eoZbc)
+var sBSPS = s(&iBSPS, &mBSPS, nil, ke, &eBSPS)
+var s7HYM = f("V1", &pUnit, nil, nil, kT, &e7HYM)
+var sN5NZ = f("V2", &pUnit, nil, nil, kT, &eN5NZ)
+var sL6e3 = s(&iL6e3, &mL6e3, nil, kT, &eL6e3)
+var sRUUg = f("name", &ipZtV, nil, nil, ks, &eRUUg)
+var sA7EA = f("value", &ikYQj, nil, nil, ks, &eA7EA)
+var svOTu = s(&ivOTu, &mvOTu, nil, kT, &evOTu)
+var ssQNF = f("name", &ipZtV, nil, nil, ks, &esQNF)
+var sRTuz = f("defaultValue", &ikYQj, nil, nil, ks, &eRTuz)
+var sGbXC = f("description", &iGKdv, nil, nil, ks, &eGbXC)
+var sI8E7 = s(&iI8E7, &mI8E7, nil, kL, &eI8E7)
+var sRZ7u = f("member", &ivOTu, &mvOTu, nil, kT, &eRZ7u)
+var sGKdv = s(&iGKdv, nil, nil, ks, &eGKdv)
+var sejzy = s(&iejzy, &mejzy, nil, kL, &eejzy)
+var s3lAV = f("member", &iL6e3, &mL6e3, nil, kT, &e3lAV)
+var spZtV = s(&ipZtV, nil, nil, ks, &epZtV)
+var skYQj = s(&ikYQj, nil, nil, ks, &ekYQj)
+var sDilA = s(&iDilA, nil, nil, ki, &eDilA)
+var siFpU = s(&iiFpU, &miFpU, &t3, kT, &eiFpU)
+var s38Gg = f("message", &iJJJN, nil, nil, ks, &e38Gg)
+var se3Qe = s(&ie3Qe, nil, nil, ks, &ee3Qe)
+var sHbfm = s(&iHbfm, &mHbfm, nil, kL, &eHbfm)
+var sBKYJ = f("member", &iB6R6, nil, nil, ks, &eBKYJ)
+var sbwnV = s(&ibwnV, &mbwnV, nil, kL, &ebwnV)
+var sNO9q = f("member", &iIfy4, nil, nil, ks, &eNO9q)
+var s1JiS = s(&i1JiS, nil, nil, ks, &e1JiS)
+var sAzYi = s(&iAzYi, &mAzYi, nil, kM, &eAzYi)
+var syxtu = f("key", &i0Q8w, nil, nil, ks, &eyxtu)
+var sY73x = f("value", &iPc24, nil, nil, ks, &eY73x)
+var sMrBU = s(&iMrBU, &mMrBU, &t3, kT, &eMrBU)
+var sCpC8 = f("message", &iJJJN, nil, nil, ks, &eCpC8)
+var sYG1z = s(&iYG1z, &mYG1z, nil, kM, &eYG1z)
+var sOomF = f("key", &iLdlk, nil, nil, ks, &eOomF)
+var sYXSM = f("value", &iLdlk, nil, nil, ks, &eYXSM)
+var skDVi = s(&ikDVi, &mkDVi, nil, kT, &ekDVi)
+var sDGx9 = f("name", &iLdlk, nil, nil, ks, &eDGx9)
+var sYZIe = f("resolvedValue", &iLdlk, nil, nil, ks, &eYZIe)
+var slg95 = s(&ilg95, &mlg95, nil, kL, &elg95)
+var s15Qg = f("member", &ikDVi, &mkDVi, nil, kT, &e15Qg)
+var stFdV = s(&itFdV, &mtFdV, nil, kM, &etFdV)
+var selbE = f("key", &iLdlk, nil, nil, ks, &eelbE)
+var sI0aT = f("value", &iLdlk, nil, nil, ks, &eI0aT)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &iJJJN, nil, nil, ks, &ezfzD)
+var sdJDN = s(&idJDN, &mdJDN, nil, ke, &edJDN)
+var sKOEo = f("ROLLBACK", &pUnit, nil, nil, kT, &eKOEo)
+var s2P1b = f("FAIL", &pUnit, nil, nil, kT, &e2P1b)
+var sr2eQ = f("RETRY", &pUnit, nil, nil, kT, &er2eQ)
+var sw7Kl = f("SKIP", &pUnit, nil, nil, kT, &ew7Kl)
+var svJ79 = s(&ivJ79, nil, nil, ki, &evJ79)
+var se58l = s(&ie58l, &me58l, nil, kT, &ee58l)
+var sdaYJ = f("retryMode", &i4QZS, &m4QZS, nil, ke, &edaYJ)
+var sb11p = s(&ib11p, &mb11p, nil, kT, &eb11p)
+var sFycn = f("autoStageRetryAttempt", &ivJ79, nil, nil, ki, &eFycn)
+var sT72V = f("manualStageRetryAttempt", &ivJ79, nil, nil, ki, &eT72V)
+var s7um8 = f("latestRetryTrigger", &iUvvn, &mUvvn, nil, ke, &e7um8)
+var sUvvn = s(&iUvvn, &mUvvn, nil, ke, &eUvvn)
+var s2wUO = f("AutomatedStageRetry", &pUnit, nil, nil, kT, &e2wUO)
+var sg6jy = f("ManualStageRetry", &pUnit, nil, nil, kT, &eg6jy)
+var s9bDr = s(&i9bDr, nil, nil, ks, &e9bDr)
+var sBe0g = s(&iBe0g, nil, nil, ks, &eBe0g)
+var saYVj = s(&iaYVj, nil, nil, ks, &eaYVj)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sa9S8 = s(&ia9S8, &ma9S8, nil, ke, &ea9S8)
+var si27y = f("Rule", &pUnit, nil, nil, kT, &ei27y)
+var seiYr = s(&ieiYr, nil, nil, ks, &eeiYr)
+var sXYpl = s(&iXYpl, &mXYpl, nil, kM, &eXYpl)
+var sbUQY = f("key", &ieiYr, nil, nil, ks, &ebUQY)
+var sWyut = f("value", &ir2se, nil, nil, ks, &eWyut)
+var sR9kS = s(&iR9kS, &mR9kS, nil, kT, &eR9kS)
+var srHIq = f("name", &ieiYr, nil, nil, ks, &erHIq)
+var sstyW = f("required", &iQ92R, nil, nil, kz, &estyW)
+var skljg = f("key", &iQ92R, nil, nil, kz, &ekljg)
+var sHcKT = f("secret", &iQ92R, nil, nil, kz, &eHcKT)
+var soydu = f("queryable", &iQ92R, nil, nil, kz, &eoydu)
+var s04hy = f("description", &iaKgY, nil, nil, ks, &e04hy)
+var spsxK = f("type", &ix9Y2, &mx9Y2, nil, ke, &epsxK)
+var sEGC9 = s(&iEGC9, &mEGC9, nil, kL, &eEGC9)
+var sqzks = f("member", &iR9kS, &mR9kS, nil, kT, &eqzks)
+var sx9Y2 = s(&ix9Y2, &mx9Y2, nil, ke, &ex9Y2)
+var s2I99 = f("String", &pUnit, nil, nil, kT, &e2I99)
+var s4pXD = f("Number", &pUnit, nil, nil, kT, &e4pXD)
+var sIMkG = f("Boolean", &pUnit, nil, nil, kT, &eIMkG)
+var sr2se = s(&ir2se, nil, nil, ks, &er2se)
+var sZwgq = s(&iZwgq, &mZwgq, nil, kT, &eZwgq)
+var sD8ux = f("name", &iTzsn, nil, nil, ks, &eD8ux)
+var suvXG = f("ruleTypeId", &inGCO, &mnGCO, nil, kT, &euvXG)
+var s26Db = f("configuration", &iXYpl, &mXYpl, nil, kM, &e26Db)
+var s69gm = f("commands", &ivJIL, &mvJIL, nil, kL, &e69gm)
+var sfaM4 = f("inputArtifacts", &ir9c2, &mr9c2, nil, kL, &efaM4)
+var sm1uE = f("roleArn", &iRsV6, nil, nil, ks, &em1uE)
+var sSNme = f("region", &iIcGu, nil, nil, ks, &eSNme)
+var sTOLn = f("timeoutInMinutes", &iME4Z, nil, nil, ki, &eTOLn)
+var sNdvQ = s(&iNdvQ, &mNdvQ, nil, kL, &eNdvQ)
+var semzU = f("member", &iZwgq, &mZwgq, nil, kT, &eemzU)
+var siPGS = s(&iiPGS, &miPGS, nil, kT, &eiPGS)
+var sHgbm = f("ruleExecutionId", &imuFB, nil, nil, ks, &eHgbm)
+var sQxh2 = f("status", &ikb1m, &mkb1m, nil, ke, &eQxh2)
+var sqpvX = f("summary", &i9dT7, nil, nil, ks, &eqpvX)
+var sRXej = f("lastStatusChange", &inIVj, nil, nil, kt, &eRXej)
+var sT0j7 = f("token", &iLCzf, nil, nil, ks, &eT0j7)
+var s8AEN = f("lastUpdatedBy", &ihxNp, nil, nil, ks, &e8AEN)
+var smmtM = f("externalExecutionId", &iB34E, nil, nil, ks, &emmtM)
+var sSAUY = f("externalExecutionUrl", &i0vDA, nil, nil, ks, &eSAUY)
+var sRPrL = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &eRPrL)
+var sa9DA = s(&ia9DA, &ma9DA, nil, kT, &ea9DA)
+var s32kc = f("pipelineExecutionId", &imLHo, nil, nil, ks, &e32kc)
+var sFwc8 = f("ruleExecutionId", &imuFB, nil, nil, ks, &eFwc8)
+var s6X62 = f("pipelineVersion", &iDilA, nil, nil, ki, &e6X62)
+var sNFf3 = f("stageName", &iZtfx, nil, nil, ks, &eNFf3)
+var sTJ0R = f("ruleName", &iTzsn, nil, nil, ks, &eTJ0R)
+var s80Yl = f("startTime", &inIVj, nil, nil, kt, &e80Yl)
+var sXXZk = f("lastUpdateTime", &inIVj, nil, nil, kt, &eXXZk)
+var sLlZV = f("updatedBy", &ihxNp, nil, nil, ks, &eLlZV)
+var sGci9 = f("status", &ikb1m, &mkb1m, nil, ke, &eGci9)
+var sp92G = f("input", &iji5M, &mji5M, nil, kT, &ep92G)
+var slbDN = f("output", &iKu73, &mKu73, nil, kT, &elbDN)
+var sCzwd = s(&iCzwd, &mCzwd, nil, kL, &eCzwd)
+var sLyNR = f("member", &ia9DA, &ma9DA, nil, kT, &eLyNR)
+var s9BFc = s(&i9BFc, &m9BFc, nil, kT, &e9BFc)
+var sjL1A = f("pipelineExecutionId", &imLHo, nil, nil, ks, &ejL1A)
+var s1nug = f("latestInPipelineExecution", &iXk8J, &mXk8J, nil, kT, &e1nug)
+var smuFB = s(&imuFB, nil, nil, ks, &emuFB)
+var sji5M = s(&iji5M, &mji5M, nil, kT, &eji5M)
+var sOJYN = f("ruleTypeId", &inGCO, &mnGCO, nil, kT, &eOJYN)
+var sPqbs = f("configuration", &iXYpl, &mXYpl, nil, kM, &ePqbs)
+var s67YP = f("resolvedConfiguration", &itFdV, &mtFdV, nil, kM, &e67YP)
+var s0TXB = f("roleArn", &iRsV6, nil, nil, ks, &e0TXB)
+var sbCrt = f("region", &iIcGu, nil, nil, ks, &ebCrt)
+var s554z = f("inputArtifacts", &iKvnN, &mKvnN, nil, kL, &e554z)
+var sKu73 = s(&iKu73, &mKu73, nil, kT, &eKu73)
+var sm3kG = f("executionResult", &ih6YB, &mh6YB, nil, kT, &em3kG)
+var sh6YB = s(&ih6YB, &mh6YB, nil, kT, &eh6YB)
+var sjL5c = f("externalExecutionId", &iHeXe, nil, nil, ks, &ejL5c)
+var sDa4t = f("externalExecutionSummary", &iQVhv, nil, nil, ks, &eDa4t)
+var sSmVw = f("externalExecutionUrl", &i0vDA, nil, nil, ks, &eSmVw)
+var s5FB8 = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &e5FB8)
+var skb1m = s(&ikb1m, &mkb1m, nil, ke, &ekb1m)
+var srrTk = f("InProgress", &pUnit, nil, nil, kT, &errTk)
+var s9DkZ = f("Abandoned", &pUnit, nil, nil, kT, &e9DkZ)
+var sDMXK = f("Succeeded", &pUnit, nil, nil, kT, &eDMXK)
+var sovXu = f("Failed", &pUnit, nil, nil, kT, &eovXu)
+var sLCzf = s(&iLCzf, nil, nil, ks, &eLCzf)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var s34P3 = s(&i34P3, &m34P3, nil, ke, &e34P3)
+var sHsXE = f("AWS", &pUnit, nil, nil, kT, &eHsXE)
+var smkOE = s(&imkOE, nil, nil, ks, &emkOE)
+var sqxfP = s(&iqxfP, &mqxfP, nil, kT, &eqxfP)
+var sOpUs = f("revisionId", &i9bDr, nil, nil, ks, &eOpUs)
+var s3eL9 = f("revisionChangeId", &iBe0g, nil, nil, ks, &e3eL9)
+var sqAf7 = f("created", &inIVj, nil, nil, kt, &eqAf7)
+var s1ruF = s(&i1ruF, &m1ruF, nil, kT, &e1ruF)
+var s262c = f("ruleName", &iTzsn, nil, nil, ks, &e262c)
+var sfZEN = f("currentRevision", &iqxfP, &mqxfP, nil, kT, &efZEN)
+var sV690 = f("latestExecution", &iiPGS, &miPGS, nil, kT, &eV690)
+var sslfT = f("entityUrl", &i0vDA, nil, nil, ks, &eslfT)
+var skTgD = f("revisionUrl", &i0vDA, nil, nil, ks, &ekTgD)
+var sbHPl = s(&ibHPl, &mbHPl, nil, kL, &ebHPl)
+var sgn3Y = f("member", &i1ruF, &m1ruF, nil, kT, &egn3Y)
+var sME4Z = s(&iME4Z, nil, nil, ki, &eME4Z)
+var sHlDO = s(&iHlDO, &mHlDO, nil, kT, &eHlDO)
+var svWjJ = f("id", &inGCO, &mnGCO, nil, kT, &evWjJ)
+var sXulF = f("settings", &iGa3W, &mGa3W, nil, kT, &eXulF)
+var spAPp = f("ruleConfigurationProperties", &iEGC9, &mEGC9, nil, kL, &epAPp)
+var sKj1H = f("inputArtifactDetails", &ioKX1, &moKX1, nil, kT, &eKj1H)
+var snGCO = s(&inGCO, &mnGCO, nil, kT, &enGCO)
+var s7wKk = f("category", &ia9S8, &ma9S8, nil, ke, &e7wKk)
+var sEGpr = f("owner", &i34P3, &m34P3, nil, ke, &eEGpr)
+var sa8Hu = f("provider", &imkOE, nil, nil, ks, &ea8Hu)
+var sCTIW = f("version", &io6Dg, nil, nil, ks, &eCTIW)
+var sy8UN = s(&iy8UN, &my8UN, nil, kL, &ey8UN)
+var sHRZp = f("member", &iHlDO, &mHlDO, nil, kT, &eHRZp)
+var sGa3W = s(&iGa3W, &mGa3W, nil, kT, &eGa3W)
+var s7upA = f("thirdPartyConfigurationUrl", &i0vDA, nil, nil, ks, &e7upA)
+var sY7C5 = f("entityUrlTemplate", &ijTBo, nil, nil, ks, &eY7C5)
+var sRUmE = f("executionUrlTemplate", &ijTBo, nil, nil, ks, &eRUmE)
+var sHn0r = f("revisionUrlTemplate", &ijTBo, nil, nil, ks, &eHn0r)
+var s7pC3 = s(&i7pC3, &m7pC3, nil, kT, &e7pC3)
+var sfnSc = f("bucketName", &ioY9E, nil, nil, ks, &efnSc)
+var sdePX = f("objectKey", &iTKO7, nil, nil, ks, &edePX)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &iQbiU, nil, nil, ks, &ekNQf)
+var sjvSC = f("key", &iy6pM, nil, nil, ks, &ejvSC)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var sqZua = s(&iqZua, nil, &t2, ks, &eqZua)
+var sIfy4 = s(&iIfy4, nil, nil, ks, &eIfy4)
+var s0Oh5 = s(&i0Oh5, nil, &t2, ks, &e0Oh5)
+var sOCjX = s(&iOCjX, &mOCjX, nil, kT, &eOCjX)
+var sdAfd = f("actionName", &iLBcq, nil, nil, ks, &edAfd)
+var sfr0N = f("revisionId", &i9bDr, nil, nil, ks, &efr0N)
+var smftq = f("revisionSummary", &iaYVj, nil, nil, ks, &emftq)
+var sPjqH = f("revisionUrl", &i0vDA, nil, nil, ks, &ePjqH)
+var svQw2 = s(&ivQw2, &mvQw2, nil, kL, &evQw2)
+var sw7Kx = f("member", &iOCjX, &mOCjX, nil, kT, &ew7Kx)
+var s2YWY = s(&i2YWY, &m2YWY, nil, kT, &e2YWY)
+var sJQT1 = f("actionName", &iLBcq, nil, nil, ks, &eJQT1)
+var suJR6 = f("revisionType", &isvMQ, &msvMQ, nil, ke, &euJR6)
+var sI8SW = f("revisionValue", &i9bDr, nil, nil, ks, &eI8SW)
+var sfQ6R = s(&ifQ6R, &mfQ6R, nil, kL, &efQ6R)
+var s2A7K = f("member", &i2YWY, &m2YWY, nil, kT, &e2A7K)
+var ssvMQ = s(&isvMQ, &msvMQ, nil, ke, &esvMQ)
+var sXIjh = f("COMMIT_ID", &pUnit, nil, nil, kT, &eXIjh)
+var sCfwY = f("IMAGE_DIGEST", &pUnit, nil, nil, kT, &eCfwY)
+var skOTr = f("S3_OBJECT_VERSION_ID", &pUnit, nil, nil, kT, &ekOTr)
+var sR6IV = f("S3_OBJECT_KEY", &pUnit, nil, nil, kT, &eR6IV)
+var sgScL = s(&igScL, &mgScL, nil, kL, &egScL)
+var sc96a = f("member", &itbj2, &mtbj2, nil, kT, &ec96a)
+var sYpJ1 = s(&iYpJ1, &mYpJ1, nil, kL, &eYpJ1)
+var sFNRH = f("member", &inI9R, &mnI9R, nil, kT, &eFNRH)
+var skFkx = s(&ikFkx, &mkFkx, nil, kT, &ekFkx)
+var sNMRN = f("status", &i0NpP, &m0NpP, nil, ke, &eNMRN)
+var sSL7q = f("summary", &i9dT7, nil, nil, ks, &eSL7q)
+var shsD2 = s(&ihsD2, &mhsD2, nil, kT, &ehsD2)
+var sEFTQ = f("latestExecution", &ikFkx, &mkFkx, nil, kT, &eEFTQ)
+var sccI1 = f("conditionStates", &iRexU, &mRexU, nil, kL, &eccI1)
+var sClvS = s(&iClvS, &mClvS, nil, kT, &eClvS)
+var sikY3 = f("name", &iZtfx, nil, nil, ks, &eikY3)
+var smrcQ = s(&imrcQ, &mmrcQ, nil, kT, &emrcQ)
+var s7jyP = f("name", &iZtfx, nil, nil, ks, &e7jyP)
+var sxyp3 = f("blockers", &iYpJ1, &mYpJ1, nil, kL, &exyp3)
+var sgRV4 = f("actions", &igScL, &mgScL, nil, kL, &egRV4)
+var sZ637 = f("onFailure", &iXk1M, &mXk1M, nil, kT, &eZ637)
+var sTXNl = f("onSuccess", &ipgLW, &mpgLW, nil, kT, &eTXNl)
+var slGSm = f("beforeEntry", &iaFY7, &maFY7, nil, kT, &elGSm)
+var sp7Qw = s(&ip7Qw, &mp7Qw, nil, kT, &ep7Qw)
+var svziw = f("pipelineExecutionId", &imLHo, nil, nil, ks, &evziw)
+var sK2HT = f("status", &izPdO, &mzPdO, nil, ke, &eK2HT)
+var sXkvj = f("type", &iqfhB, &mqfhB, nil, ke, &eXkvj)
+var sYttW = s(&iYttW, &mYttW, nil, kL, &eYttW)
+var srbkP = f("member", &ip7Qw, &mp7Qw, nil, kT, &erbkP)
+var szPdO = s(&izPdO, &mzPdO, nil, ke, &ezPdO)
+var spGrr = f("Cancelled", &pUnit, nil, nil, kT, &epGrr)
+var snUCQ = f("InProgress", &pUnit, nil, nil, kT, &enUCQ)
+var sVaO2 = f("Failed", &pUnit, nil, nil, kT, &eVaO2)
+var sCJBf = f("Stopped", &pUnit, nil, nil, kT, &eCJBf)
+var sc0pZ = f("Stopping", &pUnit, nil, nil, kT, &ec0pZ)
+var suEJw = f("Succeeded", &pUnit, nil, nil, kT, &euEJw)
+var slbtj = f("Skipped", &pUnit, nil, nil, kT, &elbtj)
+var sZtfx = s(&iZtfx, nil, nil, ks, &eZtfx)
+var s3aKB = s(&i3aKB, &m3aKB, &t3, kT, &e3aKB)
+var sdqy8 = f("message", &iJJJN, nil, nil, ks, &edqy8)
+var s40jW = s(&i40jW, &m40jW, &t3, kT, &e40jW)
+var sD4Nh = f("message", &iJJJN, nil, nil, ks, &eD4Nh)
+var s4QZS = s(&i4QZS, &m4QZS, nil, ke, &e4QZS)
+var sxQcd = f("FAILED_ACTIONS", &pUnit, nil, nil, kT, &exQcd)
+var sl9JU = f("ALL_ACTIONS", &pUnit, nil, nil, kT, &el9JU)
+var sSFAj = s(&iSFAj, &mSFAj, nil, kT, &eSFAj)
+var sjsMM = f("stageName", &iZtfx, nil, nil, ks, &ejsMM)
+var saLqV = f("inboundExecution", &ip7Qw, &mp7Qw, nil, kT, &eaLqV)
+var scMrq = f("inboundExecutions", &iYttW, &mYttW, nil, kL, &ecMrq)
+var snOj4 = f("inboundTransitionState", &iU23G, &mU23G, nil, kT, &enOj4)
+var swah1 = f("actionStates", &ilsx6, &mlsx6, nil, kL, &ewah1)
+var se77X = f("latestExecution", &ip7Qw, &mp7Qw, nil, kT, &ee77X)
+var sJyEu = f("beforeEntryConditionState", &ihsD2, &mhsD2, nil, kT, &eJyEu)
+var ssXtP = f("onSuccessConditionState", &ihsD2, &mhsD2, nil, kT, &esXtP)
+var so9VH = f("onFailureConditionState", &ihsD2, &mhsD2, nil, kT, &eo9VH)
+var smVrs = f("retryStageMetadata", &ib11p, &mb11p, nil, kT, &emVrs)
+var sSWbF = s(&iSWbF, &mSWbF, nil, kL, &eSWbF)
+var sDgHI = f("member", &iSFAj, &mSFAj, nil, kT, &eDgHI)
+var sSpgg = s(&iSpgg, &mSpgg, nil, ke, &eSpgg)
+var skibH = f("Inbound", &pUnit, nil, nil, kT, &ekibH)
+var sylTp = f("Outbound", &pUnit, nil, nil, kT, &eylTp)
+var sFy2g = s(&iFy2g, &mFy2g, nil, ke, &eFy2g)
+var s3WOo = f("Latest", &pUnit, nil, nil, kT, &e3WOo)
+var sEeyj = f("All", &pUnit, nil, nil, kT, &eEeyj)
+var sniMF = s(&iniMF, &mniMF, nil, kT, &eniMF)
+var sjWBZ = f("reason", &iVVGZ, nil, nil, ks, &ejWBZ)
+var sVVGZ = s(&iVVGZ, nil, nil, ks, &eVVGZ)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sjPjf = s(&ijPjf, &mjPjf, nil, kT, &ejPjf)
+var sebzI = f("stageName", &iZtfx, nil, nil, ks, &eebzI)
+var spgLW = s(&ipgLW, &mpgLW, nil, kT, &epgLW)
+var sKVUN = f("conditions", &iaj3h, &maj3h, nil, kL, &eKVUN)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s2ZX3 = s(&i2ZX3, &m2ZX3, nil, kT, &e2ZX3)
+var sdxKw = f("name", &iotXN, &motXN, nil, ke, &edxKw)
+var sqTBM = f("values", &iFqaW, &mFqaW, nil, kL, &eqTBM)
+var s8xTH = s(&i8xTH, &m8xTH, nil, kL, &e8xTH)
+var sun6z = f("member", &i2ZX3, &m2ZX3, nil, kT, &eun6z)
+var sotXN = s(&iotXN, &motXN, nil, ke, &eotXN)
+var svabS = f("TARGET_STATUS", &pUnit, nil, nil, kT, &evabS)
+var sEMci = s(&iEMci, nil, nil, ks, &eEMci)
+var sFqaW = s(&iFqaW, &mFqaW, nil, kL, &eFqaW)
+var seHkt = f("member", &iEMci, nil, nil, ks, &eeHkt)
+var sDokJ = s(&iDokJ, &mDokJ, nil, kT, &eDokJ)
+var s3D3I = f("clientId", &iMLTc, nil, nil, ks, &e3D3I)
+var sZMz6 = f("jobId", &i00Ac, nil, nil, ks, &eZMz6)
+var sc5t6 = s(&ic5t6, &mc5t6, nil, kT, &ec5t6)
+var shvyN = f("actionTypeId", &ii18r, &mi18r, nil, kT, &ehvyN)
+var sxrwq = f("actionConfiguration", &iBWH1, &mBWH1, nil, kT, &exrwq)
+var s7wwI = f("pipelineContext", &i3lNb, &m3lNb, nil, kT, &e7wwI)
+var sCpob = f("inputArtifacts", &iwDQj, &mwDQj, nil, kL, &eCpob)
+var sRPcz = f("outputArtifacts", &iwDQj, &mwDQj, nil, kL, &eRPcz)
+var s9u9Z = f("artifactCredentials", &iKOFi, &mKOFi, &t4, kT, &e9u9Z)
+var s1wLm = f("continuationToken", &i3uoN, nil, nil, ks, &e1wLm)
+var sTU89 = f("encryptionKey", &i4A8R, &m4A8R, nil, kT, &eTU89)
+var seuGU = s(&ieuGU, &meuGU, nil, kT, &eeuGU)
+var sEWk9 = f("id", &i2wx9, nil, nil, ks, &eEWk9)
+var sv05D = f("data", &ic5t6, &mc5t6, nil, kT, &ev05D)
+var ssSsj = f("nonce", &ilSor, nil, nil, ks, &esSsj)
+var s2wx9 = s(&i2wx9, nil, nil, ks, &e2wx9)
+var swhXp = s(&iwhXp, &mwhXp, nil, kL, &ewhXp)
+var sBOw8 = f("member", &iDokJ, &mDokJ, nil, kT, &eBOw8)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t3, kT, &eMPOC)
+var sj1Vo = f("message", &iJJJN, nil, nil, ks, &ej1Vo)
+var sU23G = s(&iU23G, &mU23G, nil, kT, &eU23G)
+var sPiMU = f("enabled", &iQWC1, nil, nil, kz, &ePiMU)
+var sDmOT = f("lastChangedBy", &irq0y, nil, nil, ks, &eDmOT)
+var serMV = f("lastChangedAt", &iO9do, nil, nil, kt, &eerMV)
+var sm8Wf = f("disabledReason", &iCnYX, nil, nil, ks, &em8Wf)
+var sTaoR = s(&iTaoR, nil, nil, ks, &eTaoR)
+var ssamO = s(&isamO, &msamO, nil, ke, &esamO)
+var sKlA8 = f("CreatePipeline", &pUnit, nil, nil, kT, &eKlA8)
+var swyzM = f("StartPipelineExecution", &pUnit, nil, nil, kT, &ewyzM)
+var sRSab = f("PollForSourceChanges", &pUnit, nil, nil, kT, &eRSab)
+var sYhbh = f("Webhook", &pUnit, nil, nil, kT, &eYhbh)
+var sddID = f("CloudWatchEvent", &pUnit, nil, nil, kT, &eddID)
+var sAFGi = f("PutActionRevision", &pUnit, nil, nil, kT, &eAFGi)
+var sgjiA = f("WebhookV2", &pUnit, nil, nil, kT, &egjiA)
+var sJz3X = f("ManualRollback", &pUnit, nil, nil, kT, &eJz3X)
+var sD5Gb = f("AutomatedRollback", &pUnit, nil, nil, kT, &eD5Gb)
+var s2DeF = s(&i2DeF, &m2DeF, &t3, kT, &e2DeF)
+var sMJiv = f("message", &iLdlk, nil, nil, ks, &eMJiv)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sjTBo = s(&ijTBo, nil, nil, ks, &ejTBo)
+var sOfYK = s(&iOfYK, &mOfYK, &t3, kT, &eOfYK)
+var sCVAt = f("message", &iJJJN, nil, nil, ks, &eCVAt)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sYGLH = s(&iYGLH, nil, nil, ks, &eYGLH)
+var s4fcJ = s(&i4fcJ, &m4fcJ, nil, kT, &e4fcJ)
+var s1pa5 = f("AllowedIPRange", &iCr2L, nil, nil, ks, &e1pa5)
+var sqTzY = f("SecretToken", &i3S6j, nil, nil, ks, &eqTzY)
+var sCr2L = s(&iCr2L, nil, nil, ks, &eCr2L)
+var s3S6j = s(&i3S6j, nil, nil, ks, &e3S6j)
+var s2Yho = s(&i2Yho, &m2Yho, nil, ke, &e2Yho)
+var sLEQ9 = f("GITHUB_HMAC", &pUnit, nil, nil, kT, &eLEQ9)
+var siGNo = f("IP", &pUnit, nil, nil, kT, &eiGNo)
+var sYiFE = f("UNAUTHENTICATED", &pUnit, nil, nil, kT, &eYiFE)
+var sLlMK = s(&iLlMK, &mLlMK, nil, kT, &eLlMK)
+var s4Kdf = f("name", &iQz3b, nil, nil, ks, &e4Kdf)
+var svN6A = f("targetPipeline", &iG5Rl, nil, nil, ks, &evN6A)
+var s8tHQ = f("targetAction", &iLBcq, nil, nil, ks, &e8tHQ)
+var spM2G = f("filters", &iicfe, &micfe, nil, kL, &epM2G)
+var scFz2 = f("authentication", &i2Yho, &m2Yho, nil, ke, &ecFz2)
+var svk7I = f("authenticationConfiguration", &i4fcJ, &m4fcJ, nil, kT, &evk7I)
+var scC7v = s(&icC7v, nil, nil, ks, &ecC7v)
+var s22Ks = s(&i22Ks, nil, nil, ks, &e22Ks)
+var s0iEv = s(&i0iEv, &m0iEv, nil, kT, &e0iEv)
+var simvI = f("jsonPath", &ihU8T, nil, nil, ks, &eimvI)
+var sMX5R = f("matchEquals", &i9qtI, nil, nil, ks, &eMX5R)
+var sicfe = s(&iicfe, &micfe, nil, kL, &eicfe)
+var sukSn = f("member", &i0iEv, &m0iEv, nil, kT, &eukSn)
+var sC7Ud = s(&iC7Ud, nil, nil, kt, &eC7Ud)
+var sFTQ6 = s(&iFTQ6, &mFTQ6, nil, kL, &eFTQ6)
+var saaYW = f("member", &ipLrY, &mpLrY, nil, kT, &eaaYW)
+var sQz3b = s(&iQz3b, nil, nil, ks, &eQz3b)
+var ssmQf = s(&ismQf, nil, &t3, kT, &esmQf)
+var sIHps = s(&iIHps, nil, nil, ks, &eIHps)
+var smo1d = s(&imo1d, &mmo1d, nil, kT, &emo1d)
+var sOP6H = f("jobId", &i00Ac, nil, nil, ks, &eOP6H)
+var savH0 = f("nonce", &ilSor, nil, nil, ks, &eavH0)
+var skUGF = s(&ikUGF, &mkUGF, nil, kT, &ekUGF)
+var sCsgs = f("status", &iuDlJ, &muDlJ, nil, ke, &eCsgs)
+var seYhx = s(&ieYhx, &meYhx, nil, kT, &eeYhx)
+var sOPjT = f("jobId", &i2wx9, nil, nil, ks, &eOPjT)
+var syXTQ = f("nonce", &ilSor, nil, nil, ks, &eyXTQ)
+var sPQwX = f("clientToken", &iMQq9, nil, nil, ks, &ePQwX)
+var sBuqp = s(&iBuqp, &mBuqp, nil, kT, &eBuqp)
+var sgxvY = f("status", &iuDlJ, &muDlJ, nil, ke, &egxvY)
+var s1Mcy = s(&i1Mcy, &m1Mcy, nil, kT, &e1Mcy)
+var sk08E = f("category", &ioIQD, &moIQD, nil, ke, &ek08E)
+var s40sN = f("provider", &i1WEb, nil, nil, ks, &e40sN)
+var sUemd = f("version", &io6Dg, nil, nil, ks, &eUemd)
+var sK7Jz = f("settings", &ivk9j, &mvk9j, nil, kT, &eK7Jz)
+var sHXpu = f("configurationProperties", &izAU8, &mzAU8, nil, kL, &eHXpu)
+var siDji = f("inputArtifactDetails", &ioKX1, &moKX1, nil, kT, &eiDji)
+var swOO7 = f("outputArtifactDetails", &ioKX1, &moKX1, nil, kT, &ewOO7)
+var slhc4 = f("tags", &ivT8A, &mvT8A, nil, kL, &elhc4)
+var sTjPC = s(&iTjPC, &mTjPC, nil, kT, &eTjPC)
+var sxtzG = f("actionType", &ii7lp, &mi7lp, nil, kT, &extzG)
+var sSkfK = f("tags", &ivT8A, &mvT8A, nil, kL, &eSkfK)
+var ssv1B = s(&isv1B, &msv1B, nil, kT, &esv1B)
+var speaH = f("pipeline", &i8hP4, &m8hP4, nil, kT, &epeaH)
+var snFAu = f("tags", &ivT8A, &mvT8A, nil, kL, &enFAu)
+var sy50H = s(&iy50H, &my50H, nil, kT, &ey50H)
+var sUoyy = f("pipeline", &i8hP4, &m8hP4, nil, kT, &eUoyy)
+var sC8yp = f("tags", &ivT8A, &mvT8A, nil, kL, &eC8yp)
+var sjKwH = s(&ijKwH, &mjKwH, nil, kT, &ejKwH)
+var sCNLL = f("category", &ioIQD, &moIQD, nil, ke, &eCNLL)
+var skz0m = f("provider", &i1WEb, nil, nil, ks, &ekz0m)
+var siqil = f("version", &io6Dg, nil, nil, ks, &eiqil)
+var svyRD = s(&ivyRD, &mvyRD, nil, kT, &evyRD)
+var sEEmS = f("name", &iG5Rl, nil, nil, ks, &eEEmS)
+var sxxlQ = s(&ixxlQ, &mxxlQ, nil, kT, &exxlQ)
+var sGg7R = f("name", &iQz3b, nil, nil, ks, &eGg7R)
+var sBr3K = s(&iBr3K, nil, nil, kT, &eBr3K)
+var sGkWw = s(&iGkWw, &mGkWw, nil, kT, &eGkWw)
+var sE73i = f("webhookName", &iQz3b, nil, nil, ks, &eE73i)
+var soDRZ = s(&ioDRZ, nil, nil, kT, &eoDRZ)
+var sE5C3 = s(&iE5C3, &mE5C3, nil, kT, &eE5C3)
+var sxE5u = f("pipelineName", &iG5Rl, nil, nil, ks, &exE5u)
+var suweC = f("stageName", &iZtfx, nil, nil, ks, &euweC)
+var sCiAB = f("transitionType", &iSpgg, &mSpgg, nil, ke, &eCiAB)
+var sx4f5 = f("reason", &iCnYX, nil, nil, ks, &ex4f5)
+var s9jQ6 = s(&i9jQ6, &m9jQ6, nil, kT, &e9jQ6)
+var s8i7j = f("pipelineName", &iG5Rl, nil, nil, ks, &e8i7j)
+var sRpoc = f("stageName", &iZtfx, nil, nil, ks, &eRpoc)
+var so3x8 = f("transitionType", &iSpgg, &mSpgg, nil, ke, &eo3x8)
+var s2CqD = s(&i2CqD, &m2CqD, nil, kT, &e2CqD)
+var sEHnm = f("category", &ioIQD, &moIQD, nil, ke, &eEHnm)
+var srLzk = f("owner", &i3NX5, nil, nil, ks, &erLzk)
+var sCRtY = f("provider", &i1WEb, nil, nil, ks, &eCRtY)
+var s63Gi = f("version", &io6Dg, nil, nil, ks, &e63Gi)
+var sqsxi = s(&iqsxi, &mqsxi, nil, kT, &eqsxi)
+var sLSSq = f("actionType", &iMnOZ, &mMnOZ, nil, kT, &eLSSq)
+var svJmw = s(&ivJmw, &mvJmw, nil, kT, &evJmw)
+var s4Pd4 = f("jobId", &i00Ac, nil, nil, ks, &e4Pd4)
+var sOrnJ = s(&iOrnJ, &mOrnJ, nil, kT, &eOrnJ)
+var sCzrz = f("jobDetails", &iGwq7, &mGwq7, nil, kT, &eCzrz)
+var sj3JJ = s(&ij3JJ, &mj3JJ, nil, kT, &ej3JJ)
+var s5MVH = f("pipelineName", &iG5Rl, nil, nil, ks, &e5MVH)
+var sM99s = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eM99s)
+var synoh = s(&iynoh, &mynoh, nil, kT, &eynoh)
+var sp2PX = f("pipelineExecution", &ingiv, &mngiv, nil, kT, &ep2PX)
+var shClC = s(&ihClC, &mhClC, nil, kT, &ehClC)
+var s7Asv = f("name", &iG5Rl, nil, nil, ks, &e7Asv)
+var s9so6 = f("version", &iDilA, nil, nil, ki, &e9so6)
+var sZHLq = s(&iZHLq, &mZHLq, nil, kT, &eZHLq)
+var sGF2u = f("pipeline", &i8hP4, &m8hP4, nil, kT, &eGF2u)
+var syzc0 = f("metadata", &ikTrl, &mkTrl, nil, kT, &eyzc0)
+var s0gZ1 = s(&i0gZ1, &m0gZ1, nil, kT, &e0gZ1)
+var s1yzJ = f("name", &iG5Rl, nil, nil, ks, &e1yzJ)
+var snqQI = s(&inqQI, &mnqQI, nil, kT, &enqQI)
+var sJ2tW = f("pipelineName", &iG5Rl, nil, nil, ks, &eJ2tW)
+var sMHfr = f("pipelineVersion", &iDilA, nil, nil, ki, &eMHfr)
+var sNm4I = f("stageStates", &iSWbF, &mSWbF, nil, kL, &eNm4I)
+var sDXg4 = f("created", &inIVj, nil, nil, kt, &eDXg4)
+var sZRrP = f("updated", &inIVj, nil, nil, kt, &eZRrP)
+var sC8QE = s(&iC8QE, &mC8QE, nil, kT, &eC8QE)
+var sVLZw = f("jobId", &i2wx9, nil, nil, ks, &eVLZw)
+var smiTh = f("clientToken", &iMQq9, nil, nil, ks, &emiTh)
+var shDDF = s(&ihDDF, &mhDDF, nil, kT, &ehDDF)
+var sr58u = f("jobDetails", &ieuGU, &meuGU, nil, kT, &er58u)
+var sBy8Q = s(&iBy8Q, &mBy8Q, nil, kT, &eBy8Q)
+var sPLT0 = f("pipelineName", &iG5Rl, nil, nil, ks, &ePLT0)
+var snOs3 = f("filter", &iBswZ, &mBswZ, nil, kT, &enOs3)
+var sE0Z9 = f("maxResults", &iXYwW, nil, nil, ki, &eE0Z9)
+var s4wBL = f("nextToken", &iEW8R, nil, nil, ks, &e4wBL)
+var s4v7z = s(&i4v7z, &m4v7z, nil, kT, &e4v7z)
+var sxidZ = f("actionExecutionDetails", &iqKtw, &mqKtw, nil, kL, &exidZ)
+var skAj6 = f("nextToken", &iEW8R, nil, nil, ks, &ekAj6)
+var sso4f = s(&iso4f, &mso4f, nil, kT, &eso4f)
+var sKMQJ = f("actionOwnerFilter", &iVktw, &mVktw, nil, ke, &eKMQJ)
+var sl8il = f("nextToken", &iEW8R, nil, nil, ks, &el8il)
+var sKQvx = f("regionFilter", &iIcGu, nil, nil, ks, &eKQvx)
+var sqy1U = s(&iqy1U, &mqy1U, nil, kT, &eqy1U)
+var s4IIc = f("actionTypes", &i1RU0, &m1RU0, nil, kL, &e4IIc)
+var ssoYA = f("nextToken", &iEW8R, nil, nil, ks, &esoYA)
+var shusR = s(&ihusR, &mhusR, nil, kT, &ehusR)
+var sH6in = f("pipelineName", &iG5Rl, nil, nil, ks, &eH6in)
+var sXz2y = f("actionExecutionId", &ivGM8, nil, nil, ks, &eXz2y)
+var sJgJX = f("filters", &i8xTH, &m8xTH, nil, kL, &eJgJX)
+var sAzj1 = f("maxResults", &iXYwW, nil, nil, ki, &eAzj1)
+var sjzQL = f("nextToken", &iEW8R, nil, nil, ks, &ejzQL)
+var suehP = s(&iuehP, &muehP, nil, kT, &euehP)
+var sNDRO = f("targets", &imvT8, &mmvT8, nil, kL, &eNDRO)
+var sD4pm = f("nextToken", &iEW8R, nil, nil, ks, &eD4pm)
+var ss9pJ = s(&is9pJ, &ms9pJ, nil, kT, &es9pJ)
+var sXLoK = f("pipelineName", &iG5Rl, nil, nil, ks, &eXLoK)
+var sqErD = f("maxResults", &iXYwW, nil, nil, ki, &eqErD)
+var syP95 = f("filter", &ipFSx, &mpFSx, nil, kT, &eyP95)
+var svbHu = f("nextToken", &iEW8R, nil, nil, ks, &evbHu)
+var soC9H = s(&ioC9H, &moC9H, nil, kT, &eoC9H)
+var sdd4u = f("pipelineExecutionSummaries", &itoLk, &mtoLk, nil, kL, &edd4u)
+var sgdE6 = f("nextToken", &iEW8R, nil, nil, ks, &egdE6)
+var soqAa = s(&ioqAa, &moqAa, nil, kT, &eoqAa)
+var sjxIu = f("nextToken", &iEW8R, nil, nil, ks, &ejxIu)
+var s1EC7 = f("maxResults", &iVxoe, nil, nil, ki, &e1EC7)
+var silBg = s(&iilBg, &milBg, nil, kT, &eilBg)
+var sj9J2 = f("pipelines", &itaYl, &mtaYl, nil, kL, &ej9J2)
+var saNCC = f("nextToken", &iEW8R, nil, nil, ks, &eaNCC)
+var sCOR5 = s(&iCOR5, &mCOR5, nil, kT, &eCOR5)
+var syQmh = f("pipelineName", &iG5Rl, nil, nil, ks, &eyQmh)
+var sheUU = f("filter", &i9BFc, &m9BFc, nil, kT, &eheUU)
+var sHHIr = f("maxResults", &iXYwW, nil, nil, ki, &eHHIr)
+var sdIxI = f("nextToken", &iEW8R, nil, nil, ks, &edIxI)
+var soPSy = s(&ioPSy, &moPSy, nil, kT, &eoPSy)
+var s8FFP = f("ruleExecutionDetails", &iCzwd, &mCzwd, nil, kL, &e8FFP)
+var sOWjI = f("nextToken", &iEW8R, nil, nil, ks, &eOWjI)
+var suYjB = s(&iuYjB, &muYjB, nil, kT, &euYjB)
+var sbY8m = f("ruleOwnerFilter", &i34P3, &m34P3, nil, ke, &ebY8m)
+var s34md = f("regionFilter", &iIcGu, nil, nil, ks, &e34md)
+var sP6hY = s(&iP6hY, &mP6hY, nil, kT, &eP6hY)
+var stpyQ = f("ruleTypes", &iy8UN, &my8UN, nil, kL, &etpyQ)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &iL3Ec, nil, nil, ks, &ebcjk)
+var s6PqP = f("nextToken", &iEW8R, nil, nil, ks, &e6PqP)
+var shRFD = f("maxResults", &iXYwW, nil, nil, ki, &ehRFD)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var s6Yj2 = f("nextToken", &iEW8R, nil, nil, ks, &e6Yj2)
+var sHOQI = s(&iHOQI, &mHOQI, nil, kT, &eHOQI)
+var swMfi = f("NextToken", &iEW8R, nil, nil, ks, &ewMfi)
+var sFT6E = f("MaxResults", &iXYwW, nil, nil, ki, &eFT6E)
+var sNAcI = s(&iNAcI, &mNAcI, nil, kT, &eNAcI)
+var sVG2A = f("webhooks", &iFTQ6, &mFTQ6, nil, kL, &eVG2A)
+var sw8ne = f("NextToken", &iEW8R, nil, nil, ks, &ew8ne)
+var sCiVQ = s(&iCiVQ, &mCiVQ, nil, kT, &eCiVQ)
+var ssPSy = f("pipelineName", &iG5Rl, nil, nil, ks, &esPSy)
+var sQEFT = f("stageName", &iZtfx, nil, nil, ks, &eQEFT)
+var s2d6n = f("pipelineExecutionId", &imLHo, nil, nil, ks, &e2d6n)
+var sJsJK = f("conditionType", &i4nsQ, &m4nsQ, nil, ke, &eJsJK)
+var sIzqZ = s(&iIzqZ, &mIzqZ, nil, kT, &eIzqZ)
+var sC439 = f("actionTypeId", &ii18r, &mi18r, nil, kT, &eC439)
+var so6rq = f("maxBatchSize", &iKJvo, nil, nil, ki, &eo6rq)
+var sHsps = f("queryParam", &iAzYi, &mAzYi, nil, kM, &eHsps)
+var sTHaE = s(&iTHaE, &mTHaE, nil, kT, &eTHaE)
+var sgMUe = f("jobs", &iADT9, &mADT9, nil, kL, &egMUe)
+var sO632 = s(&iO632, &mO632, nil, kT, &eO632)
+var sAx3g = f("actionTypeId", &ii18r, &mi18r, nil, kT, &eAx3g)
+var sKi2A = f("maxBatchSize", &iKJvo, nil, nil, ki, &eKi2A)
+var s7BJp = s(&i7BJp, &m7BJp, nil, kT, &e7BJp)
+var s4Kxp = f("jobs", &iwhXp, &mwhXp, nil, kL, &e4Kxp)
+var sPhmP = s(&iPhmP, &mPhmP, nil, kT, &ePhmP)
+var sR1ED = f("pipelineName", &iG5Rl, nil, nil, ks, &eR1ED)
+var szaet = f("stageName", &iZtfx, nil, nil, ks, &ezaet)
+var s0Ka7 = f("actionName", &iLBcq, nil, nil, ks, &e0Ka7)
+var sQEK2 = f("actionRevision", &iZV9Y, &mZV9Y, nil, kT, &eQEK2)
+var sIkiF = s(&iIkiF, &mIkiF, nil, kT, &eIkiF)
+var sIRKb = f("newRevision", &iQ92R, nil, nil, kz, &eIRKb)
+var sgNBo = f("pipelineExecutionId", &imLHo, nil, nil, ks, &egNBo)
+var saSEA = s(&iaSEA, &maSEA, nil, kT, &eaSEA)
+var sQqHX = f("pipelineName", &iG5Rl, nil, nil, ks, &eQqHX)
+var s45VS = f("stageName", &iZtfx, nil, nil, ks, &e45VS)
+var spTkr = f("actionName", &iLBcq, nil, nil, ks, &epTkr)
+var swWHq = f("result", &iRPzp, &mRPzp, nil, kT, &ewWHq)
+var soH11 = f("token", &itISy, nil, nil, ks, &eoH11)
+var sGYzV = s(&iGYzV, &mGYzV, nil, kT, &eGYzV)
+var ssKUG = f("approvedAt", &inIVj, nil, nil, kt, &esKUG)
+var sDHz9 = s(&iDHz9, &mDHz9, nil, kT, &eDHz9)
+var sZzlW = f("jobId", &i00Ac, nil, nil, ks, &eZzlW)
+var sUGa5 = f("failureDetails", &iCauj, &mCauj, nil, kT, &eUGa5)
+var sDBOq = s(&iDBOq, &mDBOq, nil, kT, &eDBOq)
+var sFAWD = f("jobId", &i00Ac, nil, nil, ks, &eFAWD)
+var s47Az = f("currentRevision", &i3YlJ, &m3YlJ, nil, kT, &e47Az)
+var sxfJO = f("continuationToken", &i3uoN, nil, nil, ks, &exfJO)
+var sXbnS = f("executionDetails", &iePic, &mePic, nil, kT, &eXbnS)
+var sDmrC = f("outputVariables", &iAd0J, &mAd0J, nil, kM, &eDmrC)
+var symgm = s(&iymgm, &mymgm, nil, kT, &eymgm)
+var s0rOc = f("jobId", &i2wx9, nil, nil, ks, &e0rOc)
+var sUbko = f("clientToken", &iMQq9, nil, nil, ks, &eUbko)
+var shC2A = f("failureDetails", &iCauj, &mCauj, nil, kT, &ehC2A)
+var sMmSt = s(&iMmSt, &mMmSt, nil, kT, &eMmSt)
+var sRU1g = f("jobId", &i2wx9, nil, nil, ks, &eRU1g)
+var sxNSB = f("clientToken", &iMQq9, nil, nil, ks, &exNSB)
+var sky9P = f("currentRevision", &i3YlJ, &m3YlJ, nil, kT, &eky9P)
+var sNxbD = f("continuationToken", &i3uoN, nil, nil, ks, &eNxbD)
+var sEVcs = f("executionDetails", &iePic, &mePic, nil, kT, &eEVcs)
+var syjHY = s(&iyjHY, &myjHY, nil, kT, &eyjHY)
+var seddP = f("webhook", &iLlMK, &mLlMK, nil, kT, &eeddP)
+var sEAHf = f("tags", &ivT8A, &mvT8A, nil, kL, &eEAHf)
+var sbUsN = s(&ibUsN, &mbUsN, nil, kT, &ebUsN)
+var s4Aqx = f("webhook", &ipLrY, &mpLrY, nil, kT, &e4Aqx)
+var sSpVg = s(&iSpVg, &mSpVg, nil, kT, &eSpVg)
+var sCBBV = f("webhookName", &iQz3b, nil, nil, ks, &eCBBV)
+var sTwCS = s(&iTwCS, nil, nil, kT, &eTwCS)
+var sPPxf = s(&iPPxf, &mPPxf, nil, kT, &ePPxf)
+var sUmOG = f("pipelineName", &iG5Rl, nil, nil, ks, &eUmOG)
+var sJ1eX = f("stageName", &iZtfx, nil, nil, ks, &eJ1eX)
+var supIW = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eupIW)
+var spF5T = f("retryMode", &i4QZS, &m4QZS, nil, ke, &epF5T)
+var srb6K = s(&irb6K, &mrb6K, nil, kT, &erb6K)
+var s3wDu = f("pipelineExecutionId", &imLHo, nil, nil, ks, &e3wDu)
+var slkSX = s(&ilkSX, &mlkSX, nil, kT, &elkSX)
+var szzjh = f("pipelineName", &iG5Rl, nil, nil, ks, &ezzjh)
+var sediT = f("stageName", &iZtfx, nil, nil, ks, &eediT)
+var sJ6MA = f("targetPipelineExecutionId", &imLHo, nil, nil, ks, &eJ6MA)
+var sbbtG = s(&ibbtG, &mbbtG, nil, kT, &ebbtG)
+var scaEL = f("pipelineExecutionId", &imLHo, nil, nil, ks, &ecaEL)
+var s5Kuz = s(&i5Kuz, &m5Kuz, nil, kT, &e5Kuz)
+var s4L79 = f("name", &iG5Rl, nil, nil, ks, &e4L79)
+var swgBg = f("variables", &iejzy, &mejzy, nil, kL, &ewgBg)
+var sqesE = f("clientRequestToken", &idzfO, nil, nil, ks, &eqesE)
+var skVlk = f("sourceRevisions", &ifQ6R, &mfQ6R, nil, kL, &ekVlk)
+var sbYoO = s(&ibYoO, &mbYoO, nil, kT, &ebYoO)
+var s0uw2 = f("pipelineExecutionId", &imLHo, nil, nil, ks, &e0uw2)
+var ssofa = s(&isofa, &msofa, nil, kT, &esofa)
+var smNGH = f("pipelineName", &iG5Rl, nil, nil, ks, &emNGH)
+var sPzKX = f("pipelineExecutionId", &imLHo, nil, nil, ks, &ePzKX)
+var sU7SR = f("abandon", &iQ92R, nil, nil, kz, &eU7SR)
+var s2Upd = f("reason", &iVVGZ, nil, nil, ks, &e2Upd)
+var sNYxQ = s(&iNYxQ, &mNYxQ, nil, kT, &eNYxQ)
+var sekww = f("pipelineExecutionId", &imLHo, nil, nil, ks, &eekww)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &iL3Ec, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &iL3Ec, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sixrT = s(&iixrT, &mixrT, nil, kT, &eixrT)
+var sCkT3 = f("actionType", &iMnOZ, &mMnOZ, nil, kT, &eCkT3)
+var suGiC = s(&iuGiC, &muGiC, nil, kT, &euGiC)
+var sHcyb = f("pipeline", &i8hP4, &m8hP4, nil, kT, &eHcyb)
+var sIcVm = s(&iIcVm, &mIcVm, nil, kT, &eIcVm)
+var s1POS = f("pipeline", &i8hP4, &m8hP4, nil, kT, &e1POS)
+
+var AcknowledgeJob = &sAAux
+
+var AcknowledgeThirdPartyJob = &stHNP
+
+var CreateCustomActionType = &sJH2i
+
+var CreatePipeline = &sGjwf
+
+var DeleteCustomActionType = &sWzMy
+
+var DeletePipeline = &snsuX
+
+var DeleteWebhook = &sVzUv
+
+var DeregisterWebhookWithThirdParty = &szQ00
+
+var DisableStageTransition = &slsJg
+
+var EnableStageTransition = &sQFez
+
+var GetActionType = &s1Ebd
+
+var GetJobDetails = &smS0a
+
+var GetPipeline = &sxnuZ
+
+var GetPipelineExecution = &s7dwh
+
+var GetPipelineState = &sJKHH
+
+var GetThirdPartyJobDetails = &siSkf
+
+var ListActionExecutions = &sMoFv
+
+var ListActionTypes = &szK23
+
+var ListDeployActionExecutionTargets = &s59nH
+
+var ListPipelineExecutions = &sD5kX
+
+var ListPipelines = &sNnQx
+
+var ListRuleExecutions = &sgPdj
+
+var ListRuleTypes = &sMTwk
+
+var ListTagsForResource = &sM9Sf
+
+var ListWebhooks = &s4v8q
+
+var OverrideStageCondition = &s3kSd
+
+var PollForJobs = &sQVLb
+
+var PollForThirdPartyJobs = &szY2T
+
+var PutActionRevision = &sz5Ye
+
+var PutApprovalResult = &sZ1fp
+
+var PutJobFailureResult = &sVVvb
+
+var PutJobSuccessResult = &sPP7x
+
+var PutThirdPartyJobFailureResult = &slOxH
+
+var PutThirdPartyJobSuccessResult = &soOAp
+
+var PutWebhook = &sOHs8
+
+var RegisterWebhookWithThirdParty = &sdaQa
+
+var RetryStageExecution = &sFAdD
+
+var RollbackStage = &sVx5f
+
+var StartPipelineExecution = &sP6Tl
+
+var StopPipelineExecution = &sAqPy
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateActionType = &sdVRl
+
+var UpdatePipeline = &sUqCl
+
+var _CodePipeline_20150709 = &sWbiT
+
+var _AccessKeyId = &sQHAT
+
+var _AccountId = &sB6R6
+
+var ActionCategory = &soIQD
+var ActionCategory_Source = &s9ph8
+var ActionCategory_Build = &sRj8a
+var ActionCategory_Deploy = &sTNFp
+var ActionCategory_Test = &sgzD7
+var ActionCategory_Invoke = &s6ong
+var ActionCategory_Approval = &sPNbt
+var ActionCategory_Compute = &skNf2
+
+var ActionConfiguration = &sBWH1
+var ActionConfiguration_configuration = &sS2kk
+
+var _ActionConfigurationKey = &s0Q8w
+
+var _ActionConfigurationMap = &sOFPA
+var _ActionConfigurationMap_key = &sAfWP
+var _ActionConfigurationMap_value = &sgehB
+
+var ActionConfigurationProperty = &s9rap
+var ActionConfigurationProperty_name = &sent3
+var ActionConfigurationProperty_required = &se4wk
+var ActionConfigurationProperty_key = &s80UV
+var ActionConfigurationProperty_secret = &sB7cm
+var ActionConfigurationProperty_queryable = &suJUS
+var ActionConfigurationProperty_description = &s8Eq7
+var ActionConfigurationProperty_type = &sTCP6
+
+var _ActionConfigurationPropertyList = &szAU8
+var _ActionConfigurationPropertyList_member = &scJoA
+
+var ActionConfigurationPropertyType = &sDcUa
+var ActionConfigurationPropertyType_String = &sci0C
+var ActionConfigurationPropertyType_Number = &s3jdF
+var ActionConfigurationPropertyType_Boolean = &s9Zos
+
+var _ActionConfigurationQueryableValue = &sPc24
+
+var _ActionConfigurationValue = &su0rm
+
+var ActionContext = &sIqLK
+var ActionContext_name = &sLHXR
+var ActionContext_actionExecutionId = &shbyL
+
+var ActionDeclaration = &stbj2
+var ActionDeclaration_name = &sPB5V
+var ActionDeclaration_actionTypeId = &sYapI
+var ActionDeclaration_runOrder = &sok0k
+var ActionDeclaration_configuration = &sxzNO
+var ActionDeclaration_commands = &sQFxF
+var ActionDeclaration_outputArtifacts = &sPfGe
+var ActionDeclaration_inputArtifacts = &s41MY
+var ActionDeclaration_outputVariables = &sRND9
+var ActionDeclaration_roleArn = &sL6e0
+var ActionDeclaration_region = &sSI2D
+var ActionDeclaration_namespace = &s8B8Z
+var ActionDeclaration_timeoutInMinutes = &sJzjr
+var ActionDeclaration_environmentVariables = &sh4iH
+
+var ActionExecution = &s5yFQ
+var ActionExecution_actionExecutionId = &s25Fm
+var ActionExecution_status = &s7kt7
+var ActionExecution_summary = &sZ4yd
+var ActionExecution_lastStatusChange = &sqDKd
+var ActionExecution_token = &swhtu
+var ActionExecution_lastUpdatedBy = &sY8De
+var ActionExecution_externalExecutionId = &sY2O7
+var ActionExecution_externalExecutionUrl = &skLhp
+var ActionExecution_percentComplete = &smkOj
+var ActionExecution_errorDetails = &sjU8s
+var ActionExecution_logStreamARN = &sLGnM
+
+var ActionExecutionDetail = &sabkZ
+var ActionExecutionDetail_pipelineExecutionId = &sqgUz
+var ActionExecutionDetail_actionExecutionId = &sR5eL
+var ActionExecutionDetail_pipelineVersion = &shfiE
+var ActionExecutionDetail_stageName = &s3z8x
+var ActionExecutionDetail_actionName = &sJPJc
+var ActionExecutionDetail_startTime = &s5qIP
+var ActionExecutionDetail_lastUpdateTime = &sE6ss
+var ActionExecutionDetail_updatedBy = &sBfDg
+var ActionExecutionDetail_status = &sOPL5
+var ActionExecutionDetail_input = &st56N
+var ActionExecutionDetail_output = &sAF6x
+
+var _ActionExecutionDetailList = &sqKtw
+var _ActionExecutionDetailList_member = &sPHOe
+
+var ActionExecutionFilter = &sBswZ
+var ActionExecutionFilter_pipelineExecutionId = &sDmoV
+var ActionExecutionFilter_latestInPipelineExecution = &sOKMf
+
+var _ActionExecutionId = &svGM8
+
+var ActionExecutionInput = &sZgPC
+var ActionExecutionInput_actionTypeId = &sGpX9
+var ActionExecutionInput_configuration = &sajh1
+var ActionExecutionInput_resolvedConfiguration = &snAUb
+var ActionExecutionInput_roleArn = &snPe0
+var ActionExecutionInput_region = &sblMP
+var ActionExecutionInput_inputArtifacts = &seFu7
+var ActionExecutionInput_namespace = &sJ3KE
+
+var ActionExecutionNotFoundException = &sFxH7
+var ActionExecutionNotFoundException_message = &sY5L5
+
+var ActionExecutionOutput = &sZ1Jv
+var ActionExecutionOutput_outputArtifacts = &sYF1l
+var ActionExecutionOutput_executionResult = &sgXlE
+var ActionExecutionOutput_outputVariables = &sf9tN
+
+var ActionExecutionResult = &s8XRh
+var ActionExecutionResult_externalExecutionId = &saFfE
+var ActionExecutionResult_externalExecutionSummary = &s2qEp
+var ActionExecutionResult_externalExecutionUrl = &suJJA
+var ActionExecutionResult_errorDetails = &sFK9t
+var ActionExecutionResult_logStreamARN = &sxPk7
+
+var ActionExecutionStatus = &sA0Iy
+var ActionExecutionStatus_InProgress = &sVGbL
+var ActionExecutionStatus_Abandoned = &sYOnm
+var ActionExecutionStatus_Succeeded = &s5Teg
+var ActionExecutionStatus_Failed = &snXZd
+
+var _ActionExecutionToken = &sTZZc
+
+var _ActionName = &sLBcq
+
+var _ActionNamespace = &sDuv9
+
+var ActionNotFoundException = &svBYw
+var ActionNotFoundException_message = &sIqMf
+
+var ActionOwner = &sVktw
+var ActionOwner_AWS = &sdmgz
+var ActionOwner_ThirdParty = &slOLS
+var ActionOwner_Custom = &sBHXV
+
+var _ActionProvider = &s1WEb
+
+var ActionRevision = &sZV9Y
+var ActionRevision_revisionId = &ssfLa
+var ActionRevision_revisionChangeId = &sZs6C
+var ActionRevision_created = &smhB4
+
+var _ActionRunOrder = &sB8U9
+
+var ActionState = &sGY7m
+var ActionState_actionName = &sDZ5u
+var ActionState_currentRevision = &sUzFQ
+var ActionState_latestExecution = &sbFVo
+var ActionState_entityUrl = &sBia8
+var ActionState_revisionUrl = &sWFAL
+
+var _ActionStateList = &slsx6
+var _ActionStateList_member = &sLk4H
+
+var _ActionTimeout = &sE0FC
+
+var ActionType = &si7lp
+var ActionType_id = &soGBD
+var ActionType_settings = &sybNN
+var ActionType_actionConfigurationProperties = &sFbv4
+var ActionType_inputArtifactDetails = &s2Syh
+var ActionType_outputArtifactDetails = &skPlt
+
+var ActionTypeArtifactDetails = &sHXlz
+var ActionTypeArtifactDetails_minimumCount = &sF0Yl
+var ActionTypeArtifactDetails_maximumCount = &sNigu
+
+var ActionTypeDeclaration = &sMnOZ
+var ActionTypeDeclaration_description = &sjzsQ
+var ActionTypeDeclaration_executor = &s9G9Z
+var ActionTypeDeclaration_id = &sEVeA
+var ActionTypeDeclaration_inputArtifactDetails = &spVAY
+var ActionTypeDeclaration_outputArtifactDetails = &s7SXA
+var ActionTypeDeclaration_permissions = &stfyl
+var ActionTypeDeclaration_properties = &sxw1Q
+var ActionTypeDeclaration_urls = &sXbVx
+
+var _ActionTypeDescription = &spEy6
+
+var ActionTypeExecutor = &sF3Ym
+var ActionTypeExecutor_configuration = &svaFQ
+var ActionTypeExecutor_type = &sTMAr
+var ActionTypeExecutor_policyStatementsTemplate = &svxdT
+var ActionTypeExecutor_jobTimeout = &sIIBm
+
+var ActionTypeId = &si18r
+var ActionTypeId_category = &slvLa
+var ActionTypeId_owner = &skZM3
+var ActionTypeId_provider = &srUr2
+var ActionTypeId_version = &smhnB
+
+var ActionTypeIdentifier = &sCE5O
+var ActionTypeIdentifier_category = &sMotr
+var ActionTypeIdentifier_owner = &sD9Kq
+var ActionTypeIdentifier_provider = &s6uDK
+var ActionTypeIdentifier_version = &siU5K
+
+var _ActionTypeList = &s1RU0
+var _ActionTypeList_member = &sA2IS
+
+var ActionTypeNotFoundException = &sN8x2
+var ActionTypeNotFoundException_message = &sYvVS
+
+var _ActionTypeOwner = &s3NX5
+
+var ActionTypePermissions = &sW6n4
+var ActionTypePermissions_allowedAccounts = &syO45
+
+var _ActionTypeProperties = &spHuv
+var _ActionTypeProperties_member = &ssvtM
+
+var ActionTypeProperty = &s7qPX
+var ActionTypeProperty_name = &sTjXJ
+var ActionTypeProperty_optional = &sOLeP
+var ActionTypeProperty_key = &s5jki
+var ActionTypeProperty_noEcho = &sG4s8
+var ActionTypeProperty_queryable = &sbNMb
+var ActionTypeProperty_description = &sfQeD
+
+var ActionTypeSettings = &svk9j
+var ActionTypeSettings_thirdPartyConfigurationUrl = &sC1vY
+var ActionTypeSettings_entityUrlTemplate = &s3LUw
+var ActionTypeSettings_executionUrlTemplate = &s8k4b
+var ActionTypeSettings_revisionUrlTemplate = &sbHTd
+
+var ActionTypeUrls = &sj0Y8
+var ActionTypeUrls_configurationUrl = &s3zn7
+var ActionTypeUrls_entityUrlTemplate = &sM72N
+var ActionTypeUrls_executionUrlTemplate = &svTf8
+var ActionTypeUrls_revisionUrlTemplate = &sStpx
+
+var _AllowedAccount = &sobhz
+
+var _AllowedAccounts = &sPj9y
+var _AllowedAccounts_member = &sWAeM
+
+var ApprovalAlreadyCompletedException = &s8E4p
+var ApprovalAlreadyCompletedException_message = &sRudf
+
+var ApprovalResult = &sRPzp
+var ApprovalResult_summary = &s9nPu
+var ApprovalResult_status = &sycFn
+
+var ApprovalStatus = &s08kB
+var ApprovalStatus_Approved = &sFitf
+var ApprovalStatus_Rejected = &s5StG
+
+var _ApprovalSummary = &s9b1g
+
+var _ApprovalToken = &stISy
+
+var Artifact = &s9BY0
+var Artifact_name = &sYEwN
+var Artifact_revision = &s6rXq
+var Artifact_location = &sRMFt
+
+var ArtifactDetail = &swo1o
+var ArtifactDetail_name = &sBiMN
+var ArtifactDetail_s3location = &snMPw
+
+var _ArtifactDetailList = &sKvnN
+var _ArtifactDetailList_member = &soq5t
+
+var ArtifactDetails = &soKX1
+var ArtifactDetails_minimumCount = &swBVf
+var ArtifactDetails_maximumCount = &sJiuo
+
+var _ArtifactList = &swDQj
+var _ArtifactList_member = &sOodb
+
+var ArtifactLocation = &sTKk1
+var ArtifactLocation_type = &sjIme
+var ArtifactLocation_s3Location = &sKhqi
+
+var ArtifactLocationType = &siMpN
+var ArtifactLocationType_S3 = &sjHIm
+
+var _ArtifactName = &s3Uj3
+
+var ArtifactRevision = &sp9ct
+var ArtifactRevision_name = &s01IF
+var ArtifactRevision_revisionId = &sXKUu
+var ArtifactRevision_revisionChangeIdentifier = &sVUeq
+var ArtifactRevision_revisionSummary = &swbL3
+var ArtifactRevision_created = &s1n14
+var ArtifactRevision_revisionUrl = &sKC5m
+
+var _ArtifactRevisionList = &shkbn
+var _ArtifactRevisionList_member = &sWHXQ
+
+var ArtifactStore = &s3pFp
+var ArtifactStore_type = &s9HVK
+var ArtifactStore_location = &sLyHT
+var ArtifactStore_encryptionKey = &sooA1
+
+var _ArtifactStoreLocation = &ssCLn
+
+var _ArtifactStoreMap = &s0QEv
+var _ArtifactStoreMap_key = &sC6xr
+var _ArtifactStoreMap_value = &s7iPK
+
+var ArtifactStoreType = &sz0s9
+var ArtifactStoreType_S3 = &s53IF
+
+var _AWSRegionName = &sIcGu
+
+var AWSSessionCredentials = &sKOFi
+var AWSSessionCredentials_accessKeyId = &sloNq
+var AWSSessionCredentials_secretAccessKey = &s3Qbv
+var AWSSessionCredentials_sessionToken = &s8AfA
+
+var BeforeEntryConditions = &saFY7
+var BeforeEntryConditions_conditions = &slbIQ
+
+var BlockerDeclaration = &snI9R
+var BlockerDeclaration_name = &sYI4b
+var BlockerDeclaration_type = &sxGYr
+
+var _BlockerName = &sOqwz
+
+var BlockerType = &sqsf9
+var BlockerType_Schedule = &sTkQv
+
+var _Boolean = &sQ92R
+
+var _ClientId = &sMLTc
+
+var _ClientRequestToken = &sdzfO
+
+var _ClientToken = &sMQq9
+
+var _Code = &s77U8
+
+var _Command = &sU4bI
+
+var _CommandList = &svJIL
+var _CommandList_member = &sOQhf
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_message = &sUGpQ
+
+var ConcurrentPipelineExecutionsLimitExceededException = &sNwE7
+var ConcurrentPipelineExecutionsLimitExceededException_message = &sdJqV
+
+var Condition = &srMfe
+var Condition_result = &sATcj
+var Condition_rules = &sOLf0
+
+var ConditionExecution = &s1Y7n
+var ConditionExecution_status = &sfvvw
+var ConditionExecution_summary = &swlxL
+var ConditionExecution_lastStatusChange = &svZUc
+
+var ConditionExecutionStatus = &s0NpP
+var ConditionExecutionStatus_InProgress = &sR0Zz
+var ConditionExecutionStatus_Failed = &sda0s
+var ConditionExecutionStatus_Errored = &sg5TV
+var ConditionExecutionStatus_Succeeded = &scXXP
+var ConditionExecutionStatus_Cancelled = &suiqg
+var ConditionExecutionStatus_Abandoned = &sayEz
+var ConditionExecutionStatus_Overridden = &sRL02
+
+var _ConditionList = &saj3h
+var _ConditionList_member = &slcwz
+
+var ConditionNotOverridableException = &sDcXR
+var ConditionNotOverridableException_message = &s8s0q
+
+var ConditionState = &s2T91
+var ConditionState_latestExecution = &soaCA
+var ConditionState_ruleStates = &sprgE
+
+var _ConditionStateList = &sRexU
+var _ConditionStateList_member = &sRJWn
+
+var ConditionType = &s4nsQ
+var ConditionType_BEFORE_ENTRY = &srOyr
+var ConditionType_ON_SUCCESS = &srvY0
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ContinuationToken = &s3uoN
+
+var CurrentRevision = &s3YlJ
+var CurrentRevision_revision = &sYUF3
+var CurrentRevision_changeIdentifier = &sYGtP
+var CurrentRevision_created = &ssWBi
+var CurrentRevision_revisionSummary = &smOFz
+
+var DeployActionExecutionTarget = &s0dH9
+var DeployActionExecutionTarget_targetId = &sKtoc
+var DeployActionExecutionTarget_targetType = &supZL
+var DeployActionExecutionTarget_status = &sVukM
+var DeployActionExecutionTarget_startTime = &swYor
+var DeployActionExecutionTarget_endTime = &sbc7n
+var DeployActionExecutionTarget_events = &sPHpW
+
+var _DeployActionExecutionTargetList = &smvT8
+var _DeployActionExecutionTargetList_member = &sm4Ki
+
+var DeployTargetEvent = &szU8E
+var DeployTargetEvent_name = &shyqo
+var DeployTargetEvent_status = &sGNiV
+var DeployTargetEvent_startTime = &sNEgr
+var DeployTargetEvent_endTime = &sBTlE
+var DeployTargetEvent_context = &sQZlr
+
+var DeployTargetEventContext = &saVwR
+var DeployTargetEventContext_ssmCommandId = &sU867
+var DeployTargetEventContext_message = &sRPCG
+
+var _DeployTargetEventList = &sWgV2
+var _DeployTargetEventList_member = &sEwEN
+
+var _Description = &saKgY
+
+var _DisabledReason = &sCnYX
+
+var DuplicatedStopRequestException = &sB5IG
+var DuplicatedStopRequestException_message = &sE2I9
+
+var _Enabled = &sQWC1
+
+var EncryptionKey = &s4A8R
+var EncryptionKey_id = &sV7Vh
+var EncryptionKey_type = &s2a9N
+
+var _EncryptionKeyId = &slJiT
+
+var EncryptionKeyType = &seP2r
+var EncryptionKeyType_KMS = &s6TWi
+
+var EnvironmentVariable = &s1dXV
+var EnvironmentVariable_name = &svKi9
+var EnvironmentVariable_value = &sxl3B
+var EnvironmentVariable_type = &sAVFf
+
+var _EnvironmentVariableList = &s7sOB
+var _EnvironmentVariableList_member = &sJZFN
+
+var _EnvironmentVariableName = &scGhi
+
+var EnvironmentVariableType = &sUJXG
+var EnvironmentVariableType_PLAINTEXT = &sfkEY
+var EnvironmentVariableType_SECRETS_MANAGER = &sm6Y9
+
+var _EnvironmentVariableValue = &sCJrO
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_code = &sUECK
+var ErrorDetails_message = &sRp5Y
+
+var ExecutionDetails = &sePic
+var ExecutionDetails_summary = &sRQQO
+var ExecutionDetails_externalExecutionId = &sq6c6
+var ExecutionDetails_percentComplete = &suqRO
+
+var _ExecutionId = &sB34E
+
+var ExecutionMode = &swbR3
+var ExecutionMode_QUEUED = &sKdBU
+var ExecutionMode_SUPERSEDED = &sadlo
+var ExecutionMode_PARALLEL = &sm926
+
+var _ExecutionSummary = &s9dT7
+
+var ExecutionTrigger = &s96R9
+var ExecutionTrigger_triggerType = &sfjMm
+var ExecutionTrigger_triggerDetail = &silP8
+
+var ExecutionType = &sqfhB
+var ExecutionType_STANDARD = &sMFu1
+var ExecutionType_ROLLBACK = &sBjeM
+
+var ExecutorConfiguration = &sB1LP
+var ExecutorConfiguration_lambdaExecutorConfiguration = &sBUlI
+var ExecutorConfiguration_jobWorkerExecutorConfiguration = &sPDOH
+
+var ExecutorType = &spQDX
+var ExecutorType_JobWorker = &slBCm
+var ExecutorType_Lambda = &sXx09
+
+var _ExternalExecutionId = &sHeXe
+
+var _ExternalExecutionSummary = &sQVhv
+
+var FailureConditions = &sXk1M
+var FailureConditions_result = &sa7c8
+var FailureConditions_retryConfiguration = &soh7t
+var FailureConditions_conditions = &sIwD9
+
+var FailureDetails = &sCauj
+var FailureDetails_type = &sw2UZ
+var FailureDetails_message = &sCvJR
+var FailureDetails_externalExecutionId = &satuo
+
+var FailureType = &szfEI
+var FailureType_JobFailed = &ss80K
+var FailureType_ConfigurationError = &sImM8
+var FailureType_PermissionError = &s2JKd
+var FailureType_RevisionOutOfSync = &sJOxU
+var FailureType_RevisionUnavailable = &sSUTj
+var FailureType_SystemUnavailable = &sefd1
+
+var _FilePath = &svDVM
+
+var _FilePathList = &spSBx
+var _FilePathList_member = &sHuII
+
+var GitBranchFilterCriteria = &sthoD
+var GitBranchFilterCriteria_includes = &sAiGT
+var GitBranchFilterCriteria_excludes = &srNyI
+
+var _GitBranchNamePattern = &sJuER
+
+var _GitBranchPatternList = &s67Cz
+var _GitBranchPatternList_member = &sPJhN
+
+var GitConfiguration = &sgEG2
+var GitConfiguration_sourceActionName = &s6rbp
+var GitConfiguration_push = &sODkc
+var GitConfiguration_pullRequest = &s7TZv
+
+var GitFilePathFilterCriteria = &sQeGX
+var GitFilePathFilterCriteria_includes = &sllQu
+var GitFilePathFilterCriteria_excludes = &sZvVq
+
+var _GitFilePathPattern = &s9t8D
+
+var _GitFilePathPatternList = &sd14K
+var _GitFilePathPatternList_member = &ssbGY
+
+var GitPullRequestEventType = &sm7f6
+var GitPullRequestEventType_OPEN = &sV5K4
+var GitPullRequestEventType_UPDATED = &s1sUC
+var GitPullRequestEventType_CLOSED = &sctw6
+
+var _GitPullRequestEventTypeList = &skZn3
+var _GitPullRequestEventTypeList_member = &srhW9
+
+var GitPullRequestFilter = &ssyvF
+var GitPullRequestFilter_events = &sW8S7
+var GitPullRequestFilter_branches = &sOaki
+var GitPullRequestFilter_filePaths = &skidx
+
+var _GitPullRequestFilterList = &s5bCD
+var _GitPullRequestFilterList_member = &sIcTJ
+
+var GitPushFilter = &sQthU
+var GitPushFilter_tags = &sUsSg
+var GitPushFilter_branches = &sAYBF
+var GitPushFilter_filePaths = &srSON
+
+var _GitPushFilterList = &sQOyM
+var _GitPushFilterList_member = &shMl5
+
+var GitTagFilterCriteria = &s5QrI
+var GitTagFilterCriteria_includes = &seb6H
+var GitTagFilterCriteria_excludes = &sl6iN
+
+var _GitTagNamePattern = &soEna
+
+var _GitTagPatternList = &sbJCN
+var _GitTagPatternList_member = &s7Syl
+
+var InputArtifact = &sxc1Y
+var InputArtifact_name = &sVWis
+
+var _InputArtifactList = &sr9c2
+var _InputArtifactList_member = &s4Amr
+
+var InvalidActionDeclarationException = &s5w49
+var InvalidActionDeclarationException_message = &sE9U1
+
+var InvalidApprovalTokenException = &sEjkR
+var InvalidApprovalTokenException_message = &sY3OX
+
+var InvalidArnException = &smrvz
+var InvalidArnException_message = &sRUKZ
+
+var InvalidBlockerDeclarationException = &sYfXW
+var InvalidBlockerDeclarationException_message = &sWLip
+
+var InvalidClientTokenException = &srHg8
+var InvalidClientTokenException_message = &s7WEF
+
+var InvalidJobException = &sgmxa
+var InvalidJobException_message = &shdhA
+
+var InvalidJobStateException = &sQoWD
+var InvalidJobStateException_message = &sGHVo
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
+
+var InvalidNonceException = &s6ZOZ
+var InvalidNonceException_message = &sVapS
+
+var InvalidStageDeclarationException = &sR8qD
+var InvalidStageDeclarationException_message = &sCsmo
+
+var InvalidStructureException = &smiir
+var InvalidStructureException_message = &s74gw
+
+var InvalidTagsException = &sI79d
+var InvalidTagsException_message = &sOUkC
+
+var InvalidWebhookAuthenticationParametersException = &sOpVt
+var InvalidWebhookAuthenticationParametersException_message = &s3ngA
+
+var InvalidWebhookFilterPatternException = &sgaP4
+var InvalidWebhookFilterPatternException_message = &sOQRp
+
+var Job = &sLr36
+var Job_id = &sHYwg
+var Job_data = &sFZeS
+var Job_nonce = &sANmZ
+var Job_accountId = &suTv4
+
+var JobData = &sb7Dp
+var JobData_actionTypeId = &sxa8b
+var JobData_actionConfiguration = &sWmnR
+var JobData_pipelineContext = &sqbpp
+var JobData_inputArtifacts = &sLYWy
+var JobData_outputArtifacts = &sknOu
+var JobData_artifactCredentials = &sKnjK
+var JobData_continuationToken = &s0XKG
+var JobData_encryptionKey = &s23rd
+
+var JobDetails = &sGwq7
+var JobDetails_id = &sWTp0
+var JobDetails_data = &sM1zX
+var JobDetails_accountId = &s2c6l
+
+var _JobId = &s00Ac
+
+var _JobList = &sADT9
+var _JobList_member = &sE5fw
+
+var JobNotFoundException = &s2UIR
+var JobNotFoundException_message = &soaZe
+
+var JobStatus = &suDlJ
+var JobStatus_Created = &sz03l
+var JobStatus_Queued = &s0cLf
+var JobStatus_Dispatched = &swuod
+var JobStatus_InProgress = &s62rZ
+var JobStatus_TimedOut = &s3RFU
+var JobStatus_Succeeded = &sMQ5w
+var JobStatus_Failed = &s3zoF
+
+var _JobTimeout = &sPODn
+
+var JobWorkerExecutorConfiguration = &sXbcv
+var JobWorkerExecutorConfiguration_pollingAccounts = &sEYPJ
+var JobWorkerExecutorConfiguration_pollingServicePrincipals = &sVeXu
+
+var _JsonPath = &shU8T
+
+var LambdaExecutorConfiguration = &s61QY
+var LambdaExecutorConfiguration_lambdaFunctionArn = &s4ZW9
+
+var _LambdaFunctionArn = &sooAp
+
+var _LastChangedAt = &sO9do
+
+var _LastChangedBy = &srq0y
+
+var _LastUpdatedBy = &shxNp
+
+var LatestInPipelineExecutionFilter = &sXk8J
+var LatestInPipelineExecutionFilter_pipelineExecutionId = &siKXx
+var LatestInPipelineExecutionFilter_startTimeRange = &sgJTc
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var ListWebhookItem = &spLrY
+var ListWebhookItem_definition = &sKxwa
+var ListWebhookItem_url = &slqf1
+var ListWebhookItem_errorMessage = &sWOhr
+var ListWebhookItem_errorCode = &sDnp4
+var ListWebhookItem_lastTriggered = &sfo7b
+var ListWebhookItem_arn = &ske9J
+var ListWebhookItem_tags = &s03CH
+
+var _LogStreamARN = &sj0Ic
+
+var _MatchEquals = &s9qtI
+
+var _MaxBatchSize = &sKJvo
+
+var _MaximumActionTypeArtifactCount = &stNVk
+
+var _MaximumArtifactCount = &sYuZN
+
+var _MaxPipelines = &sVxoe
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _MinimumActionTypeArtifactCount = &sZOV3
+
+var _MinimumArtifactCount = &sTOgJ
+
+var _NextToken = &sEW8R
+
+var _Nonce = &slSor
+
+var NotLatestPipelineExecutionException = &sqdaO
+var NotLatestPipelineExecutionException_message = &sz5WB
+
+var OutputArtifact = &sZ4GO
+var OutputArtifact_name = &sshUt
+var OutputArtifact_files = &snzuf
+
+var _OutputArtifactList = &sQfLR
+var _OutputArtifactList_member = &sPl1c
+
+var _OutputVariable = &s1KmJ
+
+var _OutputVariableList = &sginX
+var _OutputVariableList_member = &sz30z
+
+var _OutputVariablesKey = &sccix
+
+var _OutputVariablesMap = &sAd0J
+var _OutputVariablesMap_key = &slKCm
+var _OutputVariablesMap_value = &skm75
+
+var OutputVariablesSizeExceededException = &s2fdB
+var OutputVariablesSizeExceededException_message = &sLZWX
+
+var _OutputVariablesValue = &swhpJ
+
+var _Percentage = &sPEzu
+
+var _PipelineArn = &s9XFB
+
+var PipelineContext = &s3lNb
+var PipelineContext_pipelineName = &sk6Dl
+var PipelineContext_stage = &sMtmH
+var PipelineContext_action = &ssZMF
+var PipelineContext_pipelineArn = &scEgO
+var PipelineContext_pipelineExecutionId = &s0R1v
+
+var PipelineDeclaration = &s8hP4
+var PipelineDeclaration_name = &sDzoc
+var PipelineDeclaration_roleArn = &sm8rS
+var PipelineDeclaration_artifactStore = &soChZ
+var PipelineDeclaration_artifactStores = &sNyef
+var PipelineDeclaration_stages = &sNxCw
+var PipelineDeclaration_version = &sNQtS
+var PipelineDeclaration_executionMode = &sVu5E
+var PipelineDeclaration_pipelineType = &sjMAw
+var PipelineDeclaration_variables = &s9eJE
+var PipelineDeclaration_triggers = &sQLSP
+
+var PipelineExecution = &sngiv
+var PipelineExecution_pipelineName = &sq7ta
+var PipelineExecution_pipelineVersion = &s46Pp
+var PipelineExecution_pipelineExecutionId = &sPveq
+var PipelineExecution_status = &sKgre
+var PipelineExecution_statusSummary = &ss2Ft
+var PipelineExecution_artifactRevisions = &sOITZ
+var PipelineExecution_variables = &sYaRf
+var PipelineExecution_trigger = &sCTfm
+var PipelineExecution_executionMode = &sdJ9K
+var PipelineExecution_executionType = &sZm2l
+var PipelineExecution_rollbackMetadata = &sJRCS
+
+var PipelineExecutionFilter = &spFSx
+var PipelineExecutionFilter_succeededInStage = &syhQU
+
+var _PipelineExecutionId = &smLHo
+
+var PipelineExecutionNotFoundException = &saAjc
+var PipelineExecutionNotFoundException_message = &srMDm
+
+var PipelineExecutionNotStoppableException = &sDrTu
+var PipelineExecutionNotStoppableException_message = &sDmot
+
+var PipelineExecutionOutdatedException = &sjKel
+var PipelineExecutionOutdatedException_message = &st1lW
+
+var PipelineExecutionStatus = &sUcSX
+var PipelineExecutionStatus_Cancelled = &shE9d
+var PipelineExecutionStatus_InProgress = &sicH1
+var PipelineExecutionStatus_Stopped = &sX2TK
+var PipelineExecutionStatus_Stopping = &s7kkC
+var PipelineExecutionStatus_Succeeded = &snTdT
+var PipelineExecutionStatus_Superseded = &sPKJm
+var PipelineExecutionStatus_Failed = &szhN0
+
+var _PipelineExecutionStatusSummary = &sFycI
+
+var PipelineExecutionSummary = &s75om
+var PipelineExecutionSummary_pipelineExecutionId = &sSqQH
+var PipelineExecutionSummary_status = &sZHB1
+var PipelineExecutionSummary_statusSummary = &s0kiX
+var PipelineExecutionSummary_startTime = &ssIzM
+var PipelineExecutionSummary_lastUpdateTime = &siArM
+var PipelineExecutionSummary_sourceRevisions = &sNiNy
+var PipelineExecutionSummary_trigger = &sbhHb
+var PipelineExecutionSummary_stopTrigger = &sCKuF
+var PipelineExecutionSummary_executionMode = &sGQYC
+var PipelineExecutionSummary_executionType = &slt5D
+var PipelineExecutionSummary_rollbackMetadata = &sIge0
+
+var _PipelineExecutionSummaryList = &stoLk
+var _PipelineExecutionSummaryList_member = &sp9DC
+
+var _PipelineList = &staYl
+var _PipelineList_member = &shJ23
+
+var PipelineMetadata = &skTrl
+var PipelineMetadata_pipelineArn = &sb25b
+var PipelineMetadata_created = &seivF
+var PipelineMetadata_updated = &s16Cc
+var PipelineMetadata_pollingDisabledAt = &sA8HS
+
+var _PipelineName = &sG5Rl
+
+var PipelineNameInUseException = &sQy7c
+var PipelineNameInUseException_message = &sbnLF
+
+var PipelineNotFoundException = &sOTIK
+var PipelineNotFoundException_message = &sQHGz
+
+var PipelineRollbackMetadata = &sP3X3
+var PipelineRollbackMetadata_rollbackTargetPipelineExecutionId = &sUUnR
+
+var _PipelineStageDeclarationList = &sZbr9
+var _PipelineStageDeclarationList_member = &sGGNl
+
+var PipelineSummary = &s3qmL
+var PipelineSummary_name = &sPzfh
+var PipelineSummary_version = &sPucz
+var PipelineSummary_pipelineType = &sQocY
+var PipelineSummary_executionMode = &sjI30
+var PipelineSummary_created = &sTeu1
+var PipelineSummary_updated = &soV5o
+
+var PipelineTriggerDeclaration = &s66s3
+var PipelineTriggerDeclaration_providerType = &sdNjH
+var PipelineTriggerDeclaration_gitConfiguration = &sbJLq
+
+var _PipelineTriggerDeclarationList = &sVV9P
+var _PipelineTriggerDeclarationList_member = &skgyr
+
+var PipelineTriggerProviderType = &s2j0t
+var PipelineTriggerProviderType_CodeStarSourceConnection = &soZbc
+
+var PipelineType = &sBSPS
+var PipelineType_V1 = &s7HYM
+var PipelineType_V2 = &sN5NZ
+
+var PipelineVariable = &sL6e3
+var PipelineVariable_name = &sRUUg
+var PipelineVariable_value = &sA7EA
+
+var PipelineVariableDeclaration = &svOTu
+var PipelineVariableDeclaration_name = &ssQNF
+var PipelineVariableDeclaration_defaultValue = &sRTuz
+var PipelineVariableDeclaration_description = &sGbXC
+
+var _PipelineVariableDeclarationList = &sI8E7
+var _PipelineVariableDeclarationList_member = &sRZ7u
+
+var _PipelineVariableDescription = &sGKdv
+
+var _PipelineVariableList = &sejzy
+var _PipelineVariableList_member = &s3lAV
+
+var _PipelineVariableName = &spZtV
+
+var _PipelineVariableValue = &skYQj
+
+var _PipelineVersion = &sDilA
+
+var PipelineVersionNotFoundException = &siFpU
+var PipelineVersionNotFoundException_message = &s38Gg
+
+var _PolicyStatementsTemplate = &se3Qe
+
+var _PollingAccountList = &sHbfm
+var _PollingAccountList_member = &sBKYJ
+
+var _PollingServicePrincipalList = &sbwnV
+var _PollingServicePrincipalList_member = &sNO9q
+
+var _PropertyDescription = &s1JiS
+
+var _QueryParamMap = &sAzYi
+var _QueryParamMap_key = &syxtu
+var _QueryParamMap_value = &sY73x
+
+var RequestFailedException = &sMrBU
+var RequestFailedException_message = &sCpC8
+
+var _ResolvedActionConfigurationMap = &sYG1z
+var _ResolvedActionConfigurationMap_key = &sOomF
+var _ResolvedActionConfigurationMap_value = &sYXSM
+
+var ResolvedPipelineVariable = &skDVi
+var ResolvedPipelineVariable_name = &sDGx9
+var ResolvedPipelineVariable_resolvedValue = &sYZIe
+
+var _ResolvedPipelineVariableList = &slg95
+var _ResolvedPipelineVariableList_member = &s15Qg
+
+var _ResolvedRuleConfigurationMap = &stFdV
+var _ResolvedRuleConfigurationMap_key = &selbE
+var _ResolvedRuleConfigurationMap_value = &sI0aT
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var Result = &sdJDN
+var Result_ROLLBACK = &sKOEo
+var Result_FAIL = &s2P1b
+var Result_RETRY = &sr2eQ
+var Result_SKIP = &sw7Kl
+
+var _RetryAttempt = &svJ79
+
+var RetryConfiguration = &se58l
+var RetryConfiguration_retryMode = &sdaYJ
+
+var RetryStageMetadata = &sb11p
+var RetryStageMetadata_autoStageRetryAttempt = &sFycn
+var RetryStageMetadata_manualStageRetryAttempt = &sT72V
+var RetryStageMetadata_latestRetryTrigger = &s7um8
+
+var RetryTrigger = &sUvvn
+var RetryTrigger_AutomatedStageRetry = &s2wUO
+var RetryTrigger_ManualStageRetry = &sg6jy
+
+var _Revision = &s9bDr
+
+var _RevisionChangeIdentifier = &sBe0g
+
+var _RevisionSummary = &saYVj
+
+var _RoleArn = &sRsV6
+
+var RuleCategory = &sa9S8
+var RuleCategory_Rule = &si27y
+
+var _RuleConfigurationKey = &seiYr
+
+var _RuleConfigurationMap = &sXYpl
+var _RuleConfigurationMap_key = &sbUQY
+var _RuleConfigurationMap_value = &sWyut
+
+var RuleConfigurationProperty = &sR9kS
+var RuleConfigurationProperty_name = &srHIq
+var RuleConfigurationProperty_required = &sstyW
+var RuleConfigurationProperty_key = &skljg
+var RuleConfigurationProperty_secret = &sHcKT
+var RuleConfigurationProperty_queryable = &soydu
+var RuleConfigurationProperty_description = &s04hy
+var RuleConfigurationProperty_type = &spsxK
+
+var _RuleConfigurationPropertyList = &sEGC9
+var _RuleConfigurationPropertyList_member = &sqzks
+
+var RuleConfigurationPropertyType = &sx9Y2
+var RuleConfigurationPropertyType_String = &s2I99
+var RuleConfigurationPropertyType_Number = &s4pXD
+var RuleConfigurationPropertyType_Boolean = &sIMkG
+
+var _RuleConfigurationValue = &sr2se
+
+var RuleDeclaration = &sZwgq
+var RuleDeclaration_name = &sD8ux
+var RuleDeclaration_ruleTypeId = &suvXG
+var RuleDeclaration_configuration = &s26Db
+var RuleDeclaration_commands = &s69gm
+var RuleDeclaration_inputArtifacts = &sfaM4
+var RuleDeclaration_roleArn = &sm1uE
+var RuleDeclaration_region = &sSNme
+var RuleDeclaration_timeoutInMinutes = &sTOLn
+
+var _RuleDeclarationList = &sNdvQ
+var _RuleDeclarationList_member = &semzU
+
+var RuleExecution = &siPGS
+var RuleExecution_ruleExecutionId = &sHgbm
+var RuleExecution_status = &sQxh2
+var RuleExecution_summary = &sqpvX
+var RuleExecution_lastStatusChange = &sRXej
+var RuleExecution_token = &sT0j7
+var RuleExecution_lastUpdatedBy = &s8AEN
+var RuleExecution_externalExecutionId = &smmtM
+var RuleExecution_externalExecutionUrl = &sSAUY
+var RuleExecution_errorDetails = &sRPrL
+
+var RuleExecutionDetail = &sa9DA
+var RuleExecutionDetail_pipelineExecutionId = &s32kc
+var RuleExecutionDetail_ruleExecutionId = &sFwc8
+var RuleExecutionDetail_pipelineVersion = &s6X62
+var RuleExecutionDetail_stageName = &sNFf3
+var RuleExecutionDetail_ruleName = &sTJ0R
+var RuleExecutionDetail_startTime = &s80Yl
+var RuleExecutionDetail_lastUpdateTime = &sXXZk
+var RuleExecutionDetail_updatedBy = &sLlZV
+var RuleExecutionDetail_status = &sGci9
+var RuleExecutionDetail_input = &sp92G
+var RuleExecutionDetail_output = &slbDN
+
+var _RuleExecutionDetailList = &sCzwd
+var _RuleExecutionDetailList_member = &sLyNR
+
+var RuleExecutionFilter = &s9BFc
+var RuleExecutionFilter_pipelineExecutionId = &sjL1A
+var RuleExecutionFilter_latestInPipelineExecution = &s1nug
+
+var _RuleExecutionId = &smuFB
+
+var RuleExecutionInput = &sji5M
+var RuleExecutionInput_ruleTypeId = &sOJYN
+var RuleExecutionInput_configuration = &sPqbs
+var RuleExecutionInput_resolvedConfiguration = &s67YP
+var RuleExecutionInput_roleArn = &s0TXB
+var RuleExecutionInput_region = &sbCrt
+var RuleExecutionInput_inputArtifacts = &s554z
+
+var RuleExecutionOutput = &sKu73
+var RuleExecutionOutput_executionResult = &sm3kG
+
+var RuleExecutionResult = &sh6YB
+var RuleExecutionResult_externalExecutionId = &sjL5c
+var RuleExecutionResult_externalExecutionSummary = &sDa4t
+var RuleExecutionResult_externalExecutionUrl = &sSmVw
+var RuleExecutionResult_errorDetails = &s5FB8
+
+var RuleExecutionStatus = &skb1m
+var RuleExecutionStatus_InProgress = &srrTk
+var RuleExecutionStatus_Abandoned = &s9DkZ
+var RuleExecutionStatus_Succeeded = &sDMXK
+var RuleExecutionStatus_Failed = &sovXu
+
+var _RuleExecutionToken = &sLCzf
+
+var _RuleName = &sTzsn
+
+var RuleOwner = &s34P3
+var RuleOwner_AWS = &sHsXE
+
+var _RuleProvider = &smkOE
+
+var RuleRevision = &sqxfP
+var RuleRevision_revisionId = &sOpUs
+var RuleRevision_revisionChangeId = &s3eL9
+var RuleRevision_created = &sqAf7
+
+var RuleState = &s1ruF
+var RuleState_ruleName = &s262c
+var RuleState_currentRevision = &sfZEN
+var RuleState_latestExecution = &sV690
+var RuleState_entityUrl = &sslfT
+var RuleState_revisionUrl = &skTgD
+
+var _RuleStateList = &sbHPl
+var _RuleStateList_member = &sgn3Y
+
+var _RuleTimeout = &sME4Z
+
+var RuleType = &sHlDO
+var RuleType_id = &svWjJ
+var RuleType_settings = &sXulF
+var RuleType_ruleConfigurationProperties = &spAPp
+var RuleType_inputArtifactDetails = &sKj1H
+
+var RuleTypeId = &snGCO
+var RuleTypeId_category = &s7wKk
+var RuleTypeId_owner = &sEGpr
+var RuleTypeId_provider = &sa8Hu
+var RuleTypeId_version = &sCTIW
+
+var _RuleTypeList = &sy8UN
+var _RuleTypeList_member = &sHRZp
+
+var RuleTypeSettings = &sGa3W
+var RuleTypeSettings_thirdPartyConfigurationUrl = &s7upA
+var RuleTypeSettings_entityUrlTemplate = &sY7C5
+var RuleTypeSettings_executionUrlTemplate = &sRUmE
+var RuleTypeSettings_revisionUrlTemplate = &sHn0r
+
+var S3ArtifactLocation = &s7pC3
+var S3ArtifactLocation_bucketName = &sfnSc
+var S3ArtifactLocation_objectKey = &sdePX
+
+var _S3Bucket = &sQbiU
+
+var _S3BucketName = &soY9E
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_key = &sjvSC
+
+var _S3ObjectKey = &sTKO7
+
+var _SecretAccessKey = &sqZua
+
+var _ServicePrincipal = &sIfy4
+
+var _SessionToken = &s0Oh5
+
+var SourceRevision = &sOCjX
+var SourceRevision_actionName = &sdAfd
+var SourceRevision_revisionId = &sfr0N
+var SourceRevision_revisionSummary = &smftq
+var SourceRevision_revisionUrl = &sPjqH
+
+var _SourceRevisionList = &svQw2
+var _SourceRevisionList_member = &sw7Kx
+
+var SourceRevisionOverride = &s2YWY
+var SourceRevisionOverride_actionName = &sJQT1
+var SourceRevisionOverride_revisionType = &suJR6
+var SourceRevisionOverride_revisionValue = &sI8SW
+
+var _SourceRevisionOverrideList = &sfQ6R
+var _SourceRevisionOverrideList_member = &s2A7K
+
+var SourceRevisionType = &ssvMQ
+var SourceRevisionType_COMMIT_ID = &sXIjh
+var SourceRevisionType_IMAGE_DIGEST = &sCfwY
+var SourceRevisionType_S3_OBJECT_VERSION_ID = &skOTr
+var SourceRevisionType_S3_OBJECT_KEY = &sR6IV
+
+var _StageActionDeclarationList = &sgScL
+var _StageActionDeclarationList_member = &sc96a
+
+var _StageBlockerDeclarationList = &sYpJ1
+var _StageBlockerDeclarationList_member = &sFNRH
+
+var StageConditionsExecution = &skFkx
+var StageConditionsExecution_status = &sNMRN
+var StageConditionsExecution_summary = &sSL7q
+
+var StageConditionState = &shsD2
+var StageConditionState_latestExecution = &sEFTQ
+var StageConditionState_conditionStates = &sccI1
+
+var StageContext = &sClvS
+var StageContext_name = &sikY3
+
+var StageDeclaration = &smrcQ
+var StageDeclaration_name = &s7jyP
+var StageDeclaration_blockers = &sxyp3
+var StageDeclaration_actions = &sgRV4
+var StageDeclaration_onFailure = &sZ637
+var StageDeclaration_onSuccess = &sTXNl
+var StageDeclaration_beforeEntry = &slGSm
+
+var StageExecution = &sp7Qw
+var StageExecution_pipelineExecutionId = &svziw
+var StageExecution_status = &sK2HT
+var StageExecution_type = &sXkvj
+
+var _StageExecutionList = &sYttW
+var _StageExecutionList_member = &srbkP
+
+var StageExecutionStatus = &szPdO
+var StageExecutionStatus_Cancelled = &spGrr
+var StageExecutionStatus_InProgress = &snUCQ
+var StageExecutionStatus_Failed = &sVaO2
+var StageExecutionStatus_Stopped = &sCJBf
+var StageExecutionStatus_Stopping = &sc0pZ
+var StageExecutionStatus_Succeeded = &suEJw
+var StageExecutionStatus_Skipped = &slbtj
+
+var _StageName = &sZtfx
+
+var StageNotFoundException = &s3aKB
+var StageNotFoundException_message = &sdqy8
+
+var StageNotRetryableException = &s40jW
+var StageNotRetryableException_message = &sD4Nh
+
+var StageRetryMode = &s4QZS
+var StageRetryMode_FAILED_ACTIONS = &sxQcd
+var StageRetryMode_ALL_ACTIONS = &sl9JU
+
+var StageState = &sSFAj
+var StageState_stageName = &sjsMM
+var StageState_inboundExecution = &saLqV
+var StageState_inboundExecutions = &scMrq
+var StageState_inboundTransitionState = &snOj4
+var StageState_actionStates = &swah1
+var StageState_latestExecution = &se77X
+var StageState_beforeEntryConditionState = &sJyEu
+var StageState_onSuccessConditionState = &ssXtP
+var StageState_onFailureConditionState = &so9VH
+var StageState_retryStageMetadata = &smVrs
+
+var _StageStateList = &sSWbF
+var _StageStateList_member = &sDgHI
+
+var StageTransitionType = &sSpgg
+var StageTransitionType_Inbound = &skibH
+var StageTransitionType_Outbound = &sylTp
+
+var StartTimeRange = &sFy2g
+var StartTimeRange_Latest = &s3WOo
+var StartTimeRange_All = &sEeyj
+
+var StopExecutionTrigger = &sniMF
+var StopExecutionTrigger_reason = &sjWBZ
+
+var _StopPipelineExecutionReason = &sVVGZ
+
+var _String = &sLdlk
+
+var SucceededInStageFilter = &sjPjf
+var SucceededInStageFilter_stageName = &sebzI
+
+var SuccessConditions = &spgLW
+var SuccessConditions_conditions = &sKVUN
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TargetFilter = &s2ZX3
+var TargetFilter_name = &sdxKw
+var TargetFilter_values = &sqTBM
+
+var _TargetFilterList = &s8xTH
+var _TargetFilterList_member = &sun6z
+
+var TargetFilterName = &sotXN
+var TargetFilterName_TARGET_STATUS = &svabS
+
+var _TargetFilterValue = &sEMci
+
+var _TargetFilterValueList = &sFqaW
+var _TargetFilterValueList_member = &seHkt
+
+var ThirdPartyJob = &sDokJ
+var ThirdPartyJob_clientId = &s3D3I
+var ThirdPartyJob_jobId = &sZMz6
+
+var ThirdPartyJobData = &sc5t6
+var ThirdPartyJobData_actionTypeId = &shvyN
+var ThirdPartyJobData_actionConfiguration = &sxrwq
+var ThirdPartyJobData_pipelineContext = &s7wwI
+var ThirdPartyJobData_inputArtifacts = &sCpob
+var ThirdPartyJobData_outputArtifacts = &sRPcz
+var ThirdPartyJobData_artifactCredentials = &s9u9Z
+var ThirdPartyJobData_continuationToken = &s1wLm
+var ThirdPartyJobData_encryptionKey = &sTU89
+
+var ThirdPartyJobDetails = &seuGU
+var ThirdPartyJobDetails_id = &sEWk9
+var ThirdPartyJobDetails_data = &sv05D
+var ThirdPartyJobDetails_nonce = &ssSsj
+
+var _ThirdPartyJobId = &s2wx9
+
+var _ThirdPartyJobList = &swhXp
+var _ThirdPartyJobList_member = &sBOw8
+
+var _Time = &slmv1
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var TransitionState = &sU23G
+var TransitionState_enabled = &sPiMU
+var TransitionState_lastChangedBy = &sDmOT
+var TransitionState_lastChangedAt = &serMV
+var TransitionState_disabledReason = &sm8Wf
+
+var _TriggerDetail = &sTaoR
+
+var TriggerType = &ssamO
+var TriggerType_CreatePipeline = &sKlA8
+var TriggerType_StartPipelineExecution = &swyzM
+var TriggerType_PollForSourceChanges = &sRSab
+var TriggerType_Webhook = &sYhbh
+var TriggerType_CloudWatchEvent = &sddID
+var TriggerType_PutActionRevision = &sAFGi
+var TriggerType_WebhookV2 = &sgjiA
+var TriggerType_ManualRollback = &sJz3X
+var TriggerType_AutomatedRollback = &sD5Gb
+
+var UnableToRollbackStageException = &s2DeF
+var UnableToRollbackStageException_message = &sMJiv
+
+var _Url = &s0vDA
+
+var _UrlTemplate = &sjTBo
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Version = &so6Dg
+
+var _WebhookArn = &sYGLH
+
+var WebhookAuthConfiguration = &s4fcJ
+var WebhookAuthConfiguration_AllowedIPRange = &s1pa5
+var WebhookAuthConfiguration_SecretToken = &sqTzY
+
+var _WebhookAuthConfigurationAllowedIPRange = &sCr2L
+
+var _WebhookAuthConfigurationSecretToken = &s3S6j
+
+var WebhookAuthenticationType = &s2Yho
+var WebhookAuthenticationType_GITHUB_HMAC = &sLEQ9
+var WebhookAuthenticationType_IP = &siGNo
+var WebhookAuthenticationType_UNAUTHENTICATED = &sYiFE
+
+var WebhookDefinition = &sLlMK
+var WebhookDefinition_name = &s4Kdf
+var WebhookDefinition_targetPipeline = &svN6A
+var WebhookDefinition_targetAction = &s8tHQ
+var WebhookDefinition_filters = &spM2G
+var WebhookDefinition_authentication = &scFz2
+var WebhookDefinition_authenticationConfiguration = &svk7I
+
+var _WebhookErrorCode = &scC7v
+
+var _WebhookErrorMessage = &s22Ks
+
+var WebhookFilterRule = &s0iEv
+var WebhookFilterRule_jsonPath = &simvI
+var WebhookFilterRule_matchEquals = &sMX5R
+
+var _WebhookFilters = &sicfe
+var _WebhookFilters_member = &sukSn
+
+var _WebhookLastTriggered = &sC7Ud
+
+var _WebhookList = &sFTQ6
+var _WebhookList_member = &saaYW
+
+var _WebhookName = &sQz3b
+
+var WebhookNotFoundException = &ssmQf
+
+var _WebhookUrl = &sIHps
+
+var AcknowledgeJobInput = &smo1d
+var AcknowledgeJobInput_jobId = &sOP6H
+var AcknowledgeJobInput_nonce = &savH0
+
+var AcknowledgeJobOutput = &skUGF
+var AcknowledgeJobOutput_status = &sCsgs
+
+var AcknowledgeThirdPartyJobInput = &seYhx
+var AcknowledgeThirdPartyJobInput_jobId = &sOPjT
+var AcknowledgeThirdPartyJobInput_nonce = &syXTQ
+var AcknowledgeThirdPartyJobInput_clientToken = &sPQwX
+
+var AcknowledgeThirdPartyJobOutput = &sBuqp
+var AcknowledgeThirdPartyJobOutput_status = &sgxvY
+
+var CreateCustomActionTypeInput = &s1Mcy
+var CreateCustomActionTypeInput_category = &sk08E
+var CreateCustomActionTypeInput_provider = &s40sN
+var CreateCustomActionTypeInput_version = &sUemd
+var CreateCustomActionTypeInput_settings = &sK7Jz
+var CreateCustomActionTypeInput_configurationProperties = &sHXpu
+var CreateCustomActionTypeInput_inputArtifactDetails = &siDji
+var CreateCustomActionTypeInput_outputArtifactDetails = &swOO7
+var CreateCustomActionTypeInput_tags = &slhc4
+
+var CreateCustomActionTypeOutput = &sTjPC
+var CreateCustomActionTypeOutput_actionType = &sxtzG
+var CreateCustomActionTypeOutput_tags = &sSkfK
+
+var CreatePipelineInput = &ssv1B
+var CreatePipelineInput_pipeline = &speaH
+var CreatePipelineInput_tags = &snFAu
+
+var CreatePipelineOutput = &sy50H
+var CreatePipelineOutput_pipeline = &sUoyy
+var CreatePipelineOutput_tags = &sC8yp
+
+var DeleteCustomActionTypeInput = &sjKwH
+var DeleteCustomActionTypeInput_category = &sCNLL
+var DeleteCustomActionTypeInput_provider = &skz0m
+var DeleteCustomActionTypeInput_version = &siqil
+
+var DeletePipelineInput = &svyRD
+var DeletePipelineInput_name = &sEEmS
+
+var DeleteWebhookInput = &sxxlQ
+var DeleteWebhookInput_name = &sGg7R
+
+var DeleteWebhookOutput = &sBr3K
+
+var DeregisterWebhookWithThirdPartyInput = &sGkWw
+var DeregisterWebhookWithThirdPartyInput_webhookName = &sE73i
+
+var DeregisterWebhookWithThirdPartyOutput = &soDRZ
+
+var DisableStageTransitionInput = &sE5C3
+var DisableStageTransitionInput_pipelineName = &sxE5u
+var DisableStageTransitionInput_stageName = &suweC
+var DisableStageTransitionInput_transitionType = &sCiAB
+var DisableStageTransitionInput_reason = &sx4f5
+
+var EnableStageTransitionInput = &s9jQ6
+var EnableStageTransitionInput_pipelineName = &s8i7j
+var EnableStageTransitionInput_stageName = &sRpoc
+var EnableStageTransitionInput_transitionType = &so3x8
+
+var GetActionTypeInput = &s2CqD
+var GetActionTypeInput_category = &sEHnm
+var GetActionTypeInput_owner = &srLzk
+var GetActionTypeInput_provider = &sCRtY
+var GetActionTypeInput_version = &s63Gi
+
+var GetActionTypeOutput = &sqsxi
+var GetActionTypeOutput_actionType = &sLSSq
+
+var GetJobDetailsInput = &svJmw
+var GetJobDetailsInput_jobId = &s4Pd4
+
+var GetJobDetailsOutput = &sOrnJ
+var GetJobDetailsOutput_jobDetails = &sCzrz
+
+var GetPipelineExecutionInput = &sj3JJ
+var GetPipelineExecutionInput_pipelineName = &s5MVH
+var GetPipelineExecutionInput_pipelineExecutionId = &sM99s
+
+var GetPipelineExecutionOutput = &synoh
+var GetPipelineExecutionOutput_pipelineExecution = &sp2PX
+
+var GetPipelineInput = &shClC
+var GetPipelineInput_name = &s7Asv
+var GetPipelineInput_version = &s9so6
+
+var GetPipelineOutput = &sZHLq
+var GetPipelineOutput_pipeline = &sGF2u
+var GetPipelineOutput_metadata = &syzc0
+
+var GetPipelineStateInput = &s0gZ1
+var GetPipelineStateInput_name = &s1yzJ
+
+var GetPipelineStateOutput = &snqQI
+var GetPipelineStateOutput_pipelineName = &sJ2tW
+var GetPipelineStateOutput_pipelineVersion = &sMHfr
+var GetPipelineStateOutput_stageStates = &sNm4I
+var GetPipelineStateOutput_created = &sDXg4
+var GetPipelineStateOutput_updated = &sZRrP
+
+var GetThirdPartyJobDetailsInput = &sC8QE
+var GetThirdPartyJobDetailsInput_jobId = &sVLZw
+var GetThirdPartyJobDetailsInput_clientToken = &smiTh
+
+var GetThirdPartyJobDetailsOutput = &shDDF
+var GetThirdPartyJobDetailsOutput_jobDetails = &sr58u
+
+var ListActionExecutionsInput = &sBy8Q
+var ListActionExecutionsInput_pipelineName = &sPLT0
+var ListActionExecutionsInput_filter = &snOs3
+var ListActionExecutionsInput_maxResults = &sE0Z9
+var ListActionExecutionsInput_nextToken = &s4wBL
+
+var ListActionExecutionsOutput = &s4v7z
+var ListActionExecutionsOutput_actionExecutionDetails = &sxidZ
+var ListActionExecutionsOutput_nextToken = &skAj6
+
+var ListActionTypesInput = &sso4f
+var ListActionTypesInput_actionOwnerFilter = &sKMQJ
+var ListActionTypesInput_nextToken = &sl8il
+var ListActionTypesInput_regionFilter = &sKQvx
+
+var ListActionTypesOutput = &sqy1U
+var ListActionTypesOutput_actionTypes = &s4IIc
+var ListActionTypesOutput_nextToken = &ssoYA
+
+var ListDeployActionExecutionTargetsInput = &shusR
+var ListDeployActionExecutionTargetsInput_pipelineName = &sH6in
+var ListDeployActionExecutionTargetsInput_actionExecutionId = &sXz2y
+var ListDeployActionExecutionTargetsInput_filters = &sJgJX
+var ListDeployActionExecutionTargetsInput_maxResults = &sAzj1
+var ListDeployActionExecutionTargetsInput_nextToken = &sjzQL
+
+var ListDeployActionExecutionTargetsOutput = &suehP
+var ListDeployActionExecutionTargetsOutput_targets = &sNDRO
+var ListDeployActionExecutionTargetsOutput_nextToken = &sD4pm
+
+var ListPipelineExecutionsInput = &ss9pJ
+var ListPipelineExecutionsInput_pipelineName = &sXLoK
+var ListPipelineExecutionsInput_maxResults = &sqErD
+var ListPipelineExecutionsInput_filter = &syP95
+var ListPipelineExecutionsInput_nextToken = &svbHu
+
+var ListPipelineExecutionsOutput = &soC9H
+var ListPipelineExecutionsOutput_pipelineExecutionSummaries = &sdd4u
+var ListPipelineExecutionsOutput_nextToken = &sgdE6
+
+var ListPipelinesInput = &soqAa
+var ListPipelinesInput_nextToken = &sjxIu
+var ListPipelinesInput_maxResults = &s1EC7
+
+var ListPipelinesOutput = &silBg
+var ListPipelinesOutput_pipelines = &sj9J2
+var ListPipelinesOutput_nextToken = &saNCC
+
+var ListRuleExecutionsInput = &sCOR5
+var ListRuleExecutionsInput_pipelineName = &syQmh
+var ListRuleExecutionsInput_filter = &sheUU
+var ListRuleExecutionsInput_maxResults = &sHHIr
+var ListRuleExecutionsInput_nextToken = &sdIxI
+
+var ListRuleExecutionsOutput = &soPSy
+var ListRuleExecutionsOutput_ruleExecutionDetails = &s8FFP
+var ListRuleExecutionsOutput_nextToken = &sOWjI
+
+var ListRuleTypesInput = &suYjB
+var ListRuleTypesInput_ruleOwnerFilter = &sbY8m
+var ListRuleTypesInput_regionFilter = &s34md
+
+var ListRuleTypesOutput = &sP6hY
+var ListRuleTypesOutput_ruleTypes = &stpyQ
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+var ListTagsForResourceInput_nextToken = &s6PqP
+var ListTagsForResourceInput_maxResults = &shRFD
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+var ListTagsForResourceOutput_nextToken = &s6Yj2
+
+var ListWebhooksInput = &sHOQI
+var ListWebhooksInput_NextToken = &swMfi
+var ListWebhooksInput_MaxResults = &sFT6E
+
+var ListWebhooksOutput = &sNAcI
+var ListWebhooksOutput_webhooks = &sVG2A
+var ListWebhooksOutput_NextToken = &sw8ne
+
+var OverrideStageConditionInput = &sCiVQ
+var OverrideStageConditionInput_pipelineName = &ssPSy
+var OverrideStageConditionInput_stageName = &sQEFT
+var OverrideStageConditionInput_pipelineExecutionId = &s2d6n
+var OverrideStageConditionInput_conditionType = &sJsJK
+
+var PollForJobsInput = &sIzqZ
+var PollForJobsInput_actionTypeId = &sC439
+var PollForJobsInput_maxBatchSize = &so6rq
+var PollForJobsInput_queryParam = &sHsps
+
+var PollForJobsOutput = &sTHaE
+var PollForJobsOutput_jobs = &sgMUe
+
+var PollForThirdPartyJobsInput = &sO632
+var PollForThirdPartyJobsInput_actionTypeId = &sAx3g
+var PollForThirdPartyJobsInput_maxBatchSize = &sKi2A
+
+var PollForThirdPartyJobsOutput = &s7BJp
+var PollForThirdPartyJobsOutput_jobs = &s4Kxp
+
+var PutActionRevisionInput = &sPhmP
+var PutActionRevisionInput_pipelineName = &sR1ED
+var PutActionRevisionInput_stageName = &szaet
+var PutActionRevisionInput_actionName = &s0Ka7
+var PutActionRevisionInput_actionRevision = &sQEK2
+
+var PutActionRevisionOutput = &sIkiF
+var PutActionRevisionOutput_newRevision = &sIRKb
+var PutActionRevisionOutput_pipelineExecutionId = &sgNBo
+
+var PutApprovalResultInput = &saSEA
+var PutApprovalResultInput_pipelineName = &sQqHX
+var PutApprovalResultInput_stageName = &s45VS
+var PutApprovalResultInput_actionName = &spTkr
+var PutApprovalResultInput_result = &swWHq
+var PutApprovalResultInput_token = &soH11
+
+var PutApprovalResultOutput = &sGYzV
+var PutApprovalResultOutput_approvedAt = &ssKUG
+
+var PutJobFailureResultInput = &sDHz9
+var PutJobFailureResultInput_jobId = &sZzlW
+var PutJobFailureResultInput_failureDetails = &sUGa5
+
+var PutJobSuccessResultInput = &sDBOq
+var PutJobSuccessResultInput_jobId = &sFAWD
+var PutJobSuccessResultInput_currentRevision = &s47Az
+var PutJobSuccessResultInput_continuationToken = &sxfJO
+var PutJobSuccessResultInput_executionDetails = &sXbnS
+var PutJobSuccessResultInput_outputVariables = &sDmrC
+
+var PutThirdPartyJobFailureResultInput = &symgm
+var PutThirdPartyJobFailureResultInput_jobId = &s0rOc
+var PutThirdPartyJobFailureResultInput_clientToken = &sUbko
+var PutThirdPartyJobFailureResultInput_failureDetails = &shC2A
+
+var PutThirdPartyJobSuccessResultInput = &sMmSt
+var PutThirdPartyJobSuccessResultInput_jobId = &sRU1g
+var PutThirdPartyJobSuccessResultInput_clientToken = &sxNSB
+var PutThirdPartyJobSuccessResultInput_currentRevision = &sky9P
+var PutThirdPartyJobSuccessResultInput_continuationToken = &sNxbD
+var PutThirdPartyJobSuccessResultInput_executionDetails = &sEVcs
+
+var PutWebhookInput = &syjHY
+var PutWebhookInput_webhook = &seddP
+var PutWebhookInput_tags = &sEAHf
+
+var PutWebhookOutput = &sbUsN
+var PutWebhookOutput_webhook = &s4Aqx
+
+var RegisterWebhookWithThirdPartyInput = &sSpVg
+var RegisterWebhookWithThirdPartyInput_webhookName = &sCBBV
+
+var RegisterWebhookWithThirdPartyOutput = &sTwCS
+
+var RetryStageExecutionInput = &sPPxf
+var RetryStageExecutionInput_pipelineName = &sUmOG
+var RetryStageExecutionInput_stageName = &sJ1eX
+var RetryStageExecutionInput_pipelineExecutionId = &supIW
+var RetryStageExecutionInput_retryMode = &spF5T
+
+var RetryStageExecutionOutput = &srb6K
+var RetryStageExecutionOutput_pipelineExecutionId = &s3wDu
+
+var RollbackStageInput = &slkSX
+var RollbackStageInput_pipelineName = &szzjh
+var RollbackStageInput_stageName = &sediT
+var RollbackStageInput_targetPipelineExecutionId = &sJ6MA
+
+var RollbackStageOutput = &sbbtG
+var RollbackStageOutput_pipelineExecutionId = &scaEL
+
+var StartPipelineExecutionInput = &s5Kuz
+var StartPipelineExecutionInput_name = &s4L79
+var StartPipelineExecutionInput_variables = &swgBg
+var StartPipelineExecutionInput_clientRequestToken = &sqesE
+var StartPipelineExecutionInput_sourceRevisions = &skVlk
+
+var StartPipelineExecutionOutput = &sbYoO
+var StartPipelineExecutionOutput_pipelineExecutionId = &s0uw2
+
+var StopPipelineExecutionInput = &ssofa
+var StopPipelineExecutionInput_pipelineName = &smNGH
+var StopPipelineExecutionInput_pipelineExecutionId = &sPzKX
+var StopPipelineExecutionInput_abandon = &sU7SR
+var StopPipelineExecutionInput_reason = &s2Upd
+
+var StopPipelineExecutionOutput = &sNYxQ
+var StopPipelineExecutionOutput_pipelineExecutionId = &sekww
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateActionTypeInput = &sixrT
+var UpdateActionTypeInput_actionType = &sCkT3
+
+var UpdatePipelineInput = &suGiC
+var UpdatePipelineInput_pipeline = &sHcyb
+
+var UpdatePipelineOutput = &sIcVm
+var UpdatePipelineOutput_pipeline = &s1POS
+
+var CodePipeline_20150709 = &smithy.ServiceSchema{Schema: &sWbiT, Version: "2015-07-09"}

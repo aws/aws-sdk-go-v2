@@ -116,7 +116,9 @@ func (v *DescribeAffectedEntitiesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeAffectedEntitiesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEntityList(s, schemas.DescribeAffectedEntitiesResponse_entities, v.Entities)
+	if v.Entities != nil {
+		serializeEntityList(s, schemas.DescribeAffectedEntitiesResponse_entities, v.Entities)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeAffectedEntitiesResponse_nextToken, *v.NextToken)
 	}
@@ -148,6 +150,9 @@ func (c *Client) addOperationDescribeAffectedEntitiesMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

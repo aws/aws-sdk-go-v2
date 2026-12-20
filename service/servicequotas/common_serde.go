@@ -8,9 +8,6 @@ import (
 )
 
 func serializeExcludedQuotaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -19,9 +16,6 @@ func serializeExcludedQuotaList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeInputTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -30,9 +24,6 @@ func serializeInputTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeInputTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -43,9 +34,6 @@ func serializeInputTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []typ
 }
 
 func serializeOutputTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -56,9 +44,6 @@ func serializeOutputTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []ty
 }
 
 func serializeQuotaInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.QuotaInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -69,9 +54,6 @@ func serializeQuotaInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeQuotaUtilizationInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.QuotaUtilizationInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -82,9 +64,6 @@ func serializeQuotaUtilizationInfoList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeRequestedServiceQuotaChangeHistoryListDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RequestedServiceQuotaChange) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -95,9 +74,6 @@ func serializeRequestedServiceQuotaChangeHistoryListDefinition(s smithy.ShapeSer
 }
 
 func serializeServiceInfoListDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -108,9 +84,6 @@ func serializeServiceInfoListDefinition(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeServiceQuotaIncreaseRequestInTemplateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceQuotaIncreaseRequestInTemplate) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -121,9 +94,6 @@ func serializeServiceQuotaIncreaseRequestInTemplateList(s smithy.ShapeSerializer
 }
 
 func serializeServiceQuotaListDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceQuota) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -137,6 +107,13 @@ func deserializeExcludedQuotaList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -151,6 +128,13 @@ func deserializeInputTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -165,6 +149,14 @@ func deserializeInputTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]typ
 	*v = make([]types.Tag, 0)
 	var vv types.Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -179,6 +171,14 @@ func deserializeOutputTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ty
 	*v = make([]types.Tag, 0)
 	var vv types.Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -193,6 +193,14 @@ func deserializeQuotaInfoList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]types.QuotaInfo, 0)
 	var vv types.QuotaInfo
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.QuotaInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.QuotaInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -207,6 +215,14 @@ func deserializeQuotaUtilizationInfoList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]types.QuotaUtilizationInfo, 0)
 	var vv types.QuotaUtilizationInfo
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.QuotaUtilizationInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.QuotaUtilizationInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -221,6 +237,14 @@ func deserializeRequestedServiceQuotaChangeHistoryListDefinition(d smithy.ShapeD
 	*v = make([]types.RequestedServiceQuotaChange, 0)
 	var vv types.RequestedServiceQuotaChange
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RequestedServiceQuotaChange
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RequestedServiceQuotaChange{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -235,6 +259,14 @@ func deserializeServiceInfoListDefinition(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]types.ServiceInfo, 0)
 	var vv types.ServiceInfo
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ServiceInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ServiceInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -249,6 +281,14 @@ func deserializeServiceQuotaIncreaseRequestInTemplateList(d smithy.ShapeDeserial
 	*v = make([]types.ServiceQuotaIncreaseRequestInTemplate, 0)
 	var vv types.ServiceQuotaIncreaseRequestInTemplate
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ServiceQuotaIncreaseRequestInTemplate
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ServiceQuotaIncreaseRequestInTemplate{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -263,6 +303,14 @@ func deserializeServiceQuotaListDefinition(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]types.ServiceQuota, 0)
 	var vv types.ServiceQuota
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ServiceQuota
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ServiceQuota{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -274,9 +322,6 @@ func deserializeServiceQuotaListDefinition(d smithy.ShapeDeserializer, s *smithy
 }
 
 func serializeExclusionList(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -286,9 +331,6 @@ func serializeExclusionList(s smithy.ShapeSerializer, schema *smithy.Schema, v m
 }
 
 func serializeExclusionQuotaList(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]types.QuotaInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -298,9 +340,6 @@ func serializeExclusionQuotaList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeMetricDimensionsMapDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -313,6 +352,14 @@ func deserializeExclusionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *m
 	*v = make(map[string][]string)
 	var vv []string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []string
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeExcludedQuotaList(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -327,6 +374,14 @@ func deserializeExclusionQuotaList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make(map[string][]types.QuotaInfo)
 	var vv []types.QuotaInfo
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []types.QuotaInfo
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeQuotaInfoList(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -341,6 +396,13 @@ func deserializeMetricDimensionsMapDefinition(d smithy.ShapeDeserializer, s *smi
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

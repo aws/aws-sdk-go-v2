@@ -4,8575 +4,7860 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateLenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AssociateLenses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/associateLenses",
-	Code: 200})
-
-var AssociateProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AssociateProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/associateProfiles",
-	Code: 200})
-
-var CreateAgentContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentContext",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/agent-profiles/{profileArn}/contexts",
-	Code: 200})
-
-var CreateAgentGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentGoal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/agent-profiles/{profileArn}/goals",
-	Code: 200})
-
-var CreateAgentProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/agent-profiles",
-	Code: 200})
-
-var CreateLensShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/lenses/{LensAlias}/shares",
-	Code: 200})
-
-var CreateLensVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/lenses/{LensAlias}/versions",
-	Code: 200})
-
-var CreateMilestone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateMilestone",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/milestones",
-	Code: 200})
-
-var CreateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profiles",
-	Code: 200})
-
-var CreateProfileShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfileShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/profiles/{ProfileArn}/shares",
-	Code: 200})
-
-var CreateReviewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateReviewTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reviewTemplates",
-	Code: 200})
-
-var CreateTemplateShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateTemplateShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/templates/shares/{TemplateArn}",
-	Code: 200})
-
-var CreateWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads",
-	Code: 200})
-
-var CreateWorkloadShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkloadShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/shares",
-	Code: 200})
-
-var DeleteAgentContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentContext",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
-	Code: 200})
-
-var DeleteAgentGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentGoal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
-	Code: 200})
-
-var DeleteAgentProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/api/v1/agent-profiles/{profileArn}",
-	Code: 200})
-
-var DeleteLens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteLens",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/lenses/{LensAlias}",
-	Code: 200})
-
-var DeleteLensShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteLensShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/lenses/{LensAlias}/shares/{ShareId}",
-	Code: 200})
-
-var DeleteProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profiles/{ProfileArn}",
-	Code: 200})
-
-var DeleteProfileShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteProfileShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/profiles/{ProfileArn}/shares/{ShareId}",
-	Code: 200})
-
-var DeleteReviewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteReviewTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/reviewTemplates/{TemplateArn}",
-	Code: 200})
-
-var DeleteTemplateShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteTemplateShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/templates/shares/{TemplateArn}/{ShareId}",
-	Code: 200})
-
-var DeleteWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteWorkload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workloads/{WorkloadId}",
-	Code: 200})
-
-var DeleteWorkloadShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteWorkloadShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workloads/{WorkloadId}/shares/{ShareId}",
-	Code: 200})
-
-var DisassociateLenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DisassociateLenses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/disassociateLenses",
-	Code: 200})
-
-var DisassociateProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DisassociateProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/disassociateProfiles",
-	Code: 200})
-
-var ExportLens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExportLens",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/lenses/{LensAlias}/export",
-	Code: 200})
-
-var GetAgentContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentContext",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
-	Code: 200})
-
-var GetAgentGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentGoal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
-	Code: 200})
-
-var GetAgentProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}",
-	Code: 200})
-
-var GetAgentRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-recommendations/{recommendationArn}",
-	Code: 200})
-
-var GetAgentRecommendationGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendationGeneration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/generations/{generationId}",
-	Code: 200})
-
-var GetAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAnswer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}",
-	Code: 200})
-
-var GetConsolidatedReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetConsolidatedReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/consolidatedReport",
-	Code: 200})
-
-var GetGlobalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetGlobalSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-settings",
-	Code: 200})
-
-var GetLens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLens",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/lenses/{LensAlias}",
-	Code: 200})
-
-var GetLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}",
-	Code: 200})
-
-var GetLensReviewReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReviewReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/report",
-	Code: 200})
-
-var GetLensVersionDifference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensVersionDifference",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/lenses/{LensAlias}/versionDifference",
-	Code: 200})
-
-var GetMilestone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetMilestone",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/milestones/{MilestoneNumber}",
-	Code: 200})
-
-var GetProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles/{ProfileArn}",
-	Code: 200})
-
-var GetProfileTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfileTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileTemplate",
-	Code: 200})
-
-var GetReviewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/reviewTemplates/{TemplateArn}",
-	Code: 200})
-
-var GetReviewTemplateAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateAnswer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}",
-	Code: 200})
-
-var GetReviewTemplateLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}",
-	Code: 200})
-
-var GetWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetWorkload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}",
-	Code: 200})
-
-var ImportLens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImportLens",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/importLens",
-	Code: 200})
-
-var ListAgentContexts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentContexts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/contexts",
-	Code: 200})
-
-var ListAgentGoals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentGoals",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/goals",
-	Code: 200})
-
-var ListAgentProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles",
-	Code: 200})
-
-var ListAgentRecommendationGenerations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationGenerations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/generations",
-	Code: 200})
-
-var ListAgentRecommendationItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-recommendations/{recommendationArn}/items",
-	Code: 200})
-
-var ListAgentRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/api/v1/agent-profiles/{profileArn}/recommendations",
-	Code: 200})
-
-var ListAnswers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAnswers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers",
-	Code: 200})
-
-var ListCheckDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckDetails",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/checks",
-	Code: 200})
-
-var ListCheckSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckSummaries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/checkSummaries",
-	Code: 200})
-
-var ListLenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLenses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/lenses",
-	Code: 200})
-
-var ListLensReviewImprovements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviewImprovements",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/improvements",
-	Code: 200})
-
-var ListLensReviews = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviews",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/lensReviews",
-	Code: 200})
-
-var ListLensShares = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensShares",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/lenses/{LensAlias}/shares",
-	Code: 200})
-
-var ListMilestones = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListMilestones",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/milestonesSummaries",
-	Code: 200})
-
-var ListNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListNotifications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/notifications",
-	Code: 200})
-
-var ListProfileNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileNotifications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileNotifications",
-	Code: 200})
-
-var ListProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profileSummaries",
-	Code: 200})
-
-var ListProfileShares = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileShares",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/profiles/{ProfileArn}/shares",
-	Code: 200})
-
-var ListReviewTemplateAnswers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplateAnswers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers",
-	Code: 200})
-
-var ListReviewTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/reviewTemplates",
-	Code: 200})
-
-var ListShareInvitations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListShareInvitations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/shareInvitations",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{WorkloadArn}",
-	Code: 200})
-
-var ListTemplateShares = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTemplateShares",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates/shares/{TemplateArn}",
-	Code: 200})
-
-var ListWorkloads = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloads",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloadsSummaries",
-	Code: 200})
-
-var ListWorkloadShares = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloadShares",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workloads/{WorkloadId}/shares",
-	Code: 200})
-
-var PutAgentRecommendationFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PutAgentRecommendationFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/v1/agent-recommendations/{recommendationArn}/feedback",
-	Code: 200})
-
-var StartAgentRecommendationGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "StartAgentRecommendationGeneration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/api/v1/agent-profiles/{profileArn}/generations",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{WorkloadArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{WorkloadArn}",
-	Code: 200})
-
-var UpdateAgentContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentContext",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
-	Code: 200})
-
-var UpdateAgentGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentGoal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
-	Code: 200})
-
-var UpdateAgentProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/api/v1/agent-profiles/{profileArn}",
-	Code: 200})
-
-var UpdateAgentRecommendationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentRecommendationStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/api/v1/agent-recommendations/{recommendationArn}/status",
-	Code: 200})
-
-var UpdateAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAnswer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}",
-	Code: 200})
-
-var UpdateGlobalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateGlobalSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/global-settings",
-	Code: 200})
-
-var UpdateIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateIntegration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workloads/{WorkloadId}/updateIntegration",
-	Code: 200})
-
-var UpdateLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}",
-	Code: 200})
-
-var UpdateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/profiles/{ProfileArn}",
-	Code: 200})
-
-var UpdateReviewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/reviewTemplates/{TemplateArn}",
-	Code: 200})
-
-var UpdateReviewTemplateAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateAnswer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}",
-	Code: 200})
-
-var UpdateReviewTemplateLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}",
-	Code: 200})
-
-var UpdateShareInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateShareInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/shareInvitations/{ShareInvitationId}",
-	Code: 200})
-
-var UpdateWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}",
-	Code: 200})
-
-var UpdateWorkloadShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkloadShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/workloads/{WorkloadId}/shares/{ShareId}",
-	Code: 200})
-
-var UpgradeLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/upgrade",
-	Code: 200})
-
-var UpgradeProfileVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeProfileVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workloads/{WorkloadId}/profiles/{ProfileArn}/upgrade",
-	Code: 200})
-
-var UpgradeReviewTemplateLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeReviewTemplateLensReview",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/upgrade",
-	Code: 200})
-
-var _WellArchitectedApiServiceLambda = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WellArchitectedApiServiceLambda",
-}, smithy.ShapeTypeService, 0)
-
-var WellArchitectedApiServiceLambda = smithy.NewServiceSchema(_WellArchitectedApiServiceLambda, "2020-03-31")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AccountJiraConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccountJiraConfigurationInput",
-}, smithy.ShapeTypeStructure, 4)
-var AccountJiraConfigurationInput_IssueManagementStatus *smithy.Schema
-
-var AccountJiraConfigurationInput_IssueManagementType *smithy.Schema
-
-var AccountJiraConfigurationInput_JiraProjectKey *smithy.Schema
-
-var AccountJiraConfigurationInput_IntegrationStatus *smithy.Schema
-
-var AccountJiraConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccountJiraConfigurationOutput",
-}, smithy.ShapeTypeStructure, 6)
-var AccountJiraConfigurationOutput_IntegrationStatus *smithy.Schema
-
-var AccountJiraConfigurationOutput_IssueManagementStatus *smithy.Schema
-
-var AccountJiraConfigurationOutput_IssueManagementType *smithy.Schema
-
-var AccountJiraConfigurationOutput_Subdomain *smithy.Schema
-
-var AccountJiraConfigurationOutput_JiraProjectKey *smithy.Schema
-
-var AccountJiraConfigurationOutput_StatusMessage *smithy.Schema
-
-var AccountJiraIssueManagementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccountJiraIssueManagementStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AccountJiraIssueManagementStatus_ENABLED *smithy.Schema
-
-var AccountJiraIssueManagementStatus_DISABLED *smithy.Schema
-
-var _AccountSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AccountSummary",
-}, smithy.ShapeTypeMap, 2)
-var _AccountSummary_key *smithy.Schema
-
-var _AccountSummary_value *smithy.Schema
-
-var AdditionalResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AdditionalResources",
-}, smithy.ShapeTypeStructure, 2)
-var AdditionalResources_Type *smithy.Schema
-
-var AdditionalResources_Content *smithy.Schema
-
-var _AdditionalResourcesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AdditionalResourcesList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalResourcesList_member *smithy.Schema
-
-var AdditionalResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AdditionalResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var AdditionalResourceType_HELPFUL_RESOURCE *smithy.Schema
-
-var AdditionalResourceType_IMPROVEMENT_PLAN *smithy.Schema
-
-var _AgentProfileArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentProfileArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentProfileSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentProfileSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AgentProfileSummaries_member *smithy.Schema
-
-var AgentProfileSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentProfileSummary",
-}, smithy.ShapeTypeStructure, 17)
-var AgentProfileSummary_name *smithy.Schema
-
-var AgentProfileSummary_displayName *smithy.Schema
-
-var AgentProfileSummary_description *smithy.Schema
-
-var AgentProfileSummary_businessOverview *smithy.Schema
-
-var AgentProfileSummary_pillars *smithy.Schema
-
-var AgentProfileSummary_deletionProtection *smithy.Schema
-
-var AgentProfileSummary_executionRoleArn *smithy.Schema
-
-var AgentProfileSummary_aggregationConfiguration *smithy.Schema
-
-var AgentProfileSummary_arn *smithy.Schema
-
-var AgentProfileSummary_eligibleForScheduledGeneration *smithy.Schema
-
-var AgentProfileSummary_eligibleForArchitectureGeneration *smithy.Schema
-
-var AgentProfileSummary_fieldErrors *smithy.Schema
-
-var AgentProfileSummary_tags *smithy.Schema
-
-var AgentProfileSummary_createdBy *smithy.Schema
-
-var AgentProfileSummary_createdAt *smithy.Schema
-
-var AgentProfileSummary_lastModifiedBy *smithy.Schema
-
-var AgentProfileSummary_lastModifiedAt *smithy.Schema
-
-var _AgentRecommendationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AgentRecommendationGenerationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationGenerationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AgentRecommendationGenerationSummaries_member *smithy.Schema
-
-var AgentRecommendationGenerationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationGenerationSummary",
-}, smithy.ShapeTypeStructure, 9)
-var AgentRecommendationGenerationSummary_id *smithy.Schema
-
-var AgentRecommendationGenerationSummary_profileArn *smithy.Schema
-
-var AgentRecommendationGenerationSummary_name *smithy.Schema
-
-var AgentRecommendationGenerationSummary_status *smithy.Schema
-
-var AgentRecommendationGenerationSummary_estimatedCompletionTime *smithy.Schema
-
-var AgentRecommendationGenerationSummary_createdBy *smithy.Schema
-
-var AgentRecommendationGenerationSummary_createdAt *smithy.Schema
-
-var AgentRecommendationGenerationSummary_lastModifiedBy *smithy.Schema
-
-var AgentRecommendationGenerationSummary_lastModifiedAt *smithy.Schema
-
-var _AgentRecommendationItemSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationItemSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AgentRecommendationItemSummaries_member *smithy.Schema
-
-var AgentRecommendationItemSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationItemSummary",
-}, smithy.ShapeTypeStructure, 8)
-var AgentRecommendationItemSummary_id *smithy.Schema
-
-var AgentRecommendationItemSummary_recommendationArn *smithy.Schema
-
-var AgentRecommendationItemSummary_type *smithy.Schema
-
-var AgentRecommendationItemSummary_metadata *smithy.Schema
-
-var AgentRecommendationItemSummary_createdBy *smithy.Schema
-
-var AgentRecommendationItemSummary_createdAt *smithy.Schema
-
-var AgentRecommendationItemSummary_lastModifiedBy *smithy.Schema
-
-var AgentRecommendationItemSummary_lastModifiedAt *smithy.Schema
-
-var AgentRecommendationRemediation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationRemediation",
-}, smithy.ShapeTypeStructure, 8)
-var AgentRecommendationRemediation_recommendationArn *smithy.Schema
-
-var AgentRecommendationRemediation_type *smithy.Schema
-
-var AgentRecommendationRemediation_steps *smithy.Schema
-
-var AgentRecommendationRemediation_resourceLinks *smithy.Schema
-
-var AgentRecommendationRemediation_createdBy *smithy.Schema
-
-var AgentRecommendationRemediation_createdAt *smithy.Schema
-
-var AgentRecommendationRemediation_lastModifiedBy *smithy.Schema
-
-var AgentRecommendationRemediation_lastModifiedAt *smithy.Schema
-
-var _AgentRecommendationRemediations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationRemediations",
-}, smithy.ShapeTypeList, 1)
-var _AgentRecommendationRemediations_member *smithy.Schema
-
-var _AgentRecommendationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AgentRecommendationSummaries_member *smithy.Schema
-
-var AgentRecommendationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AgentRecommendationSummary",
-}, smithy.ShapeTypeStructure, 22)
-var AgentRecommendationSummary_recommendationArn *smithy.Schema
-
-var AgentRecommendationSummary_profileArn *smithy.Schema
-
-var AgentRecommendationSummary_generationId *smithy.Schema
-
-var AgentRecommendationSummary_title *smithy.Schema
-
-var AgentRecommendationSummary_description *smithy.Schema
-
-var AgentRecommendationSummary_type *smithy.Schema
-
-var AgentRecommendationSummary_pillar *smithy.Schema
-
-var AgentRecommendationSummary_priority *smithy.Schema
-
-var AgentRecommendationSummary_effort *smithy.Schema
-
-var AgentRecommendationSummary_status *smithy.Schema
-
-var AgentRecommendationSummary_state *smithy.Schema
-
-var AgentRecommendationSummary_updateReason *smithy.Schema
-
-var AgentRecommendationSummary_impact *smithy.Schema
-
-var AgentRecommendationSummary_roi *smithy.Schema
-
-var AgentRecommendationSummary_numberOfResources *smithy.Schema
-
-var AgentRecommendationSummary_awsServices *smithy.Schema
-
-var AgentRecommendationSummary_businessUnits *smithy.Schema
-
-var AgentRecommendationSummary_applications *smithy.Schema
-
-var AgentRecommendationSummary_createdBy *smithy.Schema
-
-var AgentRecommendationSummary_createdAt *smithy.Schema
-
-var AgentRecommendationSummary_lastModifiedBy *smithy.Schema
-
-var AgentRecommendationSummary_lastModifiedAt *smithy.Schema
-
-var AggregationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AggregationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var AggregationConfiguration_accountId *smithy.Schema
-
-var AggregationConfiguration_regions *smithy.Schema
-
-var AggregationConfiguration_accessRoleArn *smithy.Schema
-
-var _AggregationConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AggregationConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _AggregationConfigurations_member *smithy.Schema
-
-var Answer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Answer",
-}, smithy.ShapeTypeStructure, 15)
-var Answer_QuestionId *smithy.Schema
-
-var Answer_PillarId *smithy.Schema
-
-var Answer_QuestionTitle *smithy.Schema
-
-var Answer_QuestionDescription *smithy.Schema
-
-var Answer_ImprovementPlanUrl *smithy.Schema
-
-var Answer_HelpfulResourceUrl *smithy.Schema
-
-var Answer_HelpfulResourceDisplayText *smithy.Schema
-
-var Answer_Choices *smithy.Schema
-
-var Answer_SelectedChoices *smithy.Schema
-
-var Answer_ChoiceAnswers *smithy.Schema
-
-var Answer_IsApplicable *smithy.Schema
-
-var Answer_Risk *smithy.Schema
-
-var Answer_Notes *smithy.Schema
-
-var Answer_Reason *smithy.Schema
-
-var Answer_JiraConfiguration *smithy.Schema
-
-var AnswerReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AnswerReason",
-}, smithy.ShapeTypeEnum, 5)
-var AnswerReason_OUT_OF_SCOPE *smithy.Schema
-
-var AnswerReason_BUSINESS_PRIORITIES *smithy.Schema
-
-var AnswerReason_ARCHITECTURE_CONSTRAINTS *smithy.Schema
-
-var AnswerReason_OTHER *smithy.Schema
-
-var AnswerReason_NONE *smithy.Schema
-
-var _AnswerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AnswerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AnswerSummaries_member *smithy.Schema
-
-var AnswerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AnswerSummary",
-}, smithy.ShapeTypeStructure, 11)
-var AnswerSummary_QuestionId *smithy.Schema
-
-var AnswerSummary_PillarId *smithy.Schema
-
-var AnswerSummary_QuestionTitle *smithy.Schema
-
-var AnswerSummary_Choices *smithy.Schema
-
-var AnswerSummary_SelectedChoices *smithy.Schema
-
-var AnswerSummary_ChoiceAnswerSummaries *smithy.Schema
-
-var AnswerSummary_IsApplicable *smithy.Schema
-
-var AnswerSummary_Risk *smithy.Schema
-
-var AnswerSummary_Reason *smithy.Schema
-
-var AnswerSummary_QuestionType *smithy.Schema
-
-var AnswerSummary_JiraConfiguration *smithy.Schema
-
-var _ApplicationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ApplicationArn",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ApplicationType",
-}, smithy.ShapeTypeEnum, 3)
-var ApplicationType_SAS *smithy.Schema
-
-var ApplicationType_DESKTOP_APPLICATION *smithy.Schema
-
-var ApplicationType_OTHER *smithy.Schema
-
-var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AwsAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var _Base64String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Base64String",
-}, smithy.ShapeTypeString, 0)
-
-var BestPractice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "BestPractice",
-}, smithy.ShapeTypeStructure, 2)
-var BestPractice_ChoiceId *smithy.Schema
-
-var BestPractice_ChoiceTitle *smithy.Schema
-
-var _BestPractices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "BestPractices",
-}, smithy.ShapeTypeList, 1)
-var _BestPractices_member *smithy.Schema
-
-var _CheckDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckDescription",
-}, smithy.ShapeTypeString, 0)
-
-var CheckDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckDetail",
-}, smithy.ShapeTypeStructure, 13)
-var CheckDetail_Id *smithy.Schema
-
-var CheckDetail_Name *smithy.Schema
-
-var CheckDetail_Description *smithy.Schema
-
-var CheckDetail_Provider *smithy.Schema
-
-var CheckDetail_LensArn *smithy.Schema
-
-var CheckDetail_PillarId *smithy.Schema
-
-var CheckDetail_QuestionId *smithy.Schema
-
-var CheckDetail_ChoiceId *smithy.Schema
-
-var CheckDetail_Status *smithy.Schema
-
-var CheckDetail_AccountId *smithy.Schema
-
-var CheckDetail_FlaggedResources *smithy.Schema
-
-var CheckDetail_Reason *smithy.Schema
-
-var CheckDetail_UpdatedAt *smithy.Schema
-
-var _CheckDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckDetails",
-}, smithy.ShapeTypeList, 1)
-var _CheckDetails_member *smithy.Schema
-
-var CheckFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckFailureReason",
-}, smithy.ShapeTypeEnum, 4)
-var CheckFailureReason_ASSUME_ROLE_ERROR *smithy.Schema
-
-var CheckFailureReason_ACCESS_DENIED *smithy.Schema
-
-var CheckFailureReason_UNKNOWN_ERROR *smithy.Schema
-
-var CheckFailureReason_PREMIUM_SUPPORT_REQUIRED *smithy.Schema
-
-var _CheckId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckId",
-}, smithy.ShapeTypeString, 0)
-
-var _CheckName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckName",
-}, smithy.ShapeTypeString, 0)
-
-var CheckProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckProvider",
-}, smithy.ShapeTypeEnum, 1)
-var CheckProvider_TRUSTED_ADVISOR *smithy.Schema
-
-var CheckStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckStatus",
-}, smithy.ShapeTypeEnum, 5)
-var CheckStatus_OKAY *smithy.Schema
-
-var CheckStatus_WARNING *smithy.Schema
-
-var CheckStatus_ERROR *smithy.Schema
-
-var CheckStatus_NOT_AVAILABLE *smithy.Schema
-
-var CheckStatus_FETCH_FAILED *smithy.Schema
-
-var _CheckStatusCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckStatusCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CheckSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckSummaries",
-}, smithy.ShapeTypeList, 1)
-var _CheckSummaries_member *smithy.Schema
-
-var CheckSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CheckSummary",
-}, smithy.ShapeTypeStructure, 11)
-var CheckSummary_Id *smithy.Schema
-
-var CheckSummary_Name *smithy.Schema
-
-var CheckSummary_Provider *smithy.Schema
-
-var CheckSummary_Description *smithy.Schema
-
-var CheckSummary_UpdatedAt *smithy.Schema
-
-var CheckSummary_LensArn *smithy.Schema
-
-var CheckSummary_PillarId *smithy.Schema
-
-var CheckSummary_QuestionId *smithy.Schema
-
-var CheckSummary_ChoiceId *smithy.Schema
-
-var CheckSummary_Status *smithy.Schema
-
-var CheckSummary_AccountSummary *smithy.Schema
-
-var Choice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Choice",
-}, smithy.ShapeTypeStructure, 6)
-var Choice_ChoiceId *smithy.Schema
-
-var Choice_Title *smithy.Schema
-
-var Choice_Description *smithy.Schema
-
-var Choice_HelpfulResource *smithy.Schema
-
-var Choice_ImprovementPlan *smithy.Schema
-
-var Choice_AdditionalResources *smithy.Schema
-
-var ChoiceAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceAnswer",
-}, smithy.ShapeTypeStructure, 4)
-var ChoiceAnswer_ChoiceId *smithy.Schema
-
-var ChoiceAnswer_Status *smithy.Schema
-
-var ChoiceAnswer_Reason *smithy.Schema
-
-var ChoiceAnswer_Notes *smithy.Schema
-
-var _ChoiceAnswers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceAnswers",
-}, smithy.ShapeTypeList, 1)
-var _ChoiceAnswers_member *smithy.Schema
-
-var _ChoiceAnswerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceAnswerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ChoiceAnswerSummaries_member *smithy.Schema
-
-var ChoiceAnswerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceAnswerSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ChoiceAnswerSummary_ChoiceId *smithy.Schema
-
-var ChoiceAnswerSummary_Status *smithy.Schema
-
-var ChoiceAnswerSummary_Reason *smithy.Schema
-
-var ChoiceContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceContent",
-}, smithy.ShapeTypeStructure, 2)
-var ChoiceContent_DisplayText *smithy.Schema
-
-var ChoiceContent_Url *smithy.Schema
-
-var _ChoiceContentDisplayText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceContentDisplayText",
-}, smithy.ShapeTypeString, 0)
-
-var _ChoiceContentUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceContentUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _ChoiceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ChoiceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceId",
-}, smithy.ShapeTypeString, 0)
-
-var ChoiceImprovementPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceImprovementPlan",
-}, smithy.ShapeTypeStructure, 3)
-var ChoiceImprovementPlan_ChoiceId *smithy.Schema
-
-var ChoiceImprovementPlan_DisplayText *smithy.Schema
-
-var ChoiceImprovementPlan_ImprovementPlanUrl *smithy.Schema
-
-var _ChoiceImprovementPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceImprovementPlans",
-}, smithy.ShapeTypeList, 1)
-var _ChoiceImprovementPlans_member *smithy.Schema
-
-var _ChoiceNotes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceNotes",
-}, smithy.ShapeTypeString, 0)
-
-var ChoiceReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceReason",
-}, smithy.ShapeTypeEnum, 5)
-var ChoiceReason_OUT_OF_SCOPE *smithy.Schema
-
-var ChoiceReason_BUSINESS_PRIORITIES *smithy.Schema
-
-var ChoiceReason_ARCHITECTURE_CONSTRAINTS *smithy.Schema
-
-var ChoiceReason_OTHER *smithy.Schema
-
-var ChoiceReason_NONE *smithy.Schema
-
-var _Choices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Choices",
-}, smithy.ShapeTypeList, 1)
-var _Choices_member *smithy.Schema
-
-var ChoiceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ChoiceStatus_SELECTED *smithy.Schema
-
-var ChoiceStatus_NOT_APPLICABLE *smithy.Schema
-
-var ChoiceStatus_UNSELECTED *smithy.Schema
-
-var _ChoiceTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceTitle",
-}, smithy.ShapeTypeString, 0)
-
-var ChoiceUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceUpdate",
-}, smithy.ShapeTypeStructure, 3)
-var ChoiceUpdate_Status *smithy.Schema
-
-var ChoiceUpdate_Reason *smithy.Schema
-
-var ChoiceUpdate_Notes *smithy.Schema
-
-var _ChoiceUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ChoiceUpdates",
-}, smithy.ShapeTypeMap, 2)
-var _ChoiceUpdates_key *smithy.Schema
-
-var _ChoiceUpdates_value *smithy.Schema
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConsolidatedReportMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ConsolidatedReportMetric",
-}, smithy.ShapeTypeStructure, 8)
-var ConsolidatedReportMetric_MetricType *smithy.Schema
-
-var ConsolidatedReportMetric_RiskCounts *smithy.Schema
-
-var ConsolidatedReportMetric_WorkloadId *smithy.Schema
-
-var ConsolidatedReportMetric_WorkloadName *smithy.Schema
-
-var ConsolidatedReportMetric_WorkloadArn *smithy.Schema
-
-var ConsolidatedReportMetric_UpdatedAt *smithy.Schema
-
-var ConsolidatedReportMetric_Lenses *smithy.Schema
-
-var ConsolidatedReportMetric_LensesAppliedCount *smithy.Schema
-
-var _ConsolidatedReportMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ConsolidatedReportMetrics",
-}, smithy.ShapeTypeList, 1)
-var _ConsolidatedReportMetrics_member *smithy.Schema
-
-var _ContextAccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextAccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _ContextAccountIdList_member *smithy.Schema
-
-var _ContextAwsServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextAwsServiceList",
-}, smithy.ShapeTypeList, 1)
-var _ContextAwsServiceList_member *smithy.Schema
-
-var ContextContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextContent",
-}, smithy.ShapeTypeStructure, 11)
-var ContextContent_accountIds *smithy.Schema
-
-var ContextContent_regions *smithy.Schema
-
-var ContextContent_awsServices *smithy.Schema
-
-var ContextContent_resourceTypes *smithy.Schema
-
-var ContextContent_resourceTags *smithy.Schema
-
-var ContextContent_applicationOverview *smithy.Schema
-
-var ContextContent_industry *smithy.Schema
-
-var ContextContent_applicationType *smithy.Schema
-
-var ContextContent_criticality *smithy.Schema
-
-var ContextContent_architectureOverview *smithy.Schema
-
-var ContextContent_additionalContext *smithy.Schema
-
-var _ContextRegionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextRegionList",
-}, smithy.ShapeTypeList, 1)
-var _ContextRegionList_member *smithy.Schema
-
-var ContextResourceTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextResourceTag",
-}, smithy.ShapeTypeStructure, 2)
-var ContextResourceTag_key *smithy.Schema
-
-var ContextResourceTag_value *smithy.Schema
-
-var _ContextResourceTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextResourceTagList",
-}, smithy.ShapeTypeList, 1)
-var _ContextResourceTagList_member *smithy.Schema
-
-var _ContextResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ContextResourceTypeList_member *smithy.Schema
-
-var _ContextSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ContextSummaries_member *smithy.Schema
-
-var ContextSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextSummary",
-}, smithy.ShapeTypeStructure, 11)
-var ContextSummary_id *smithy.Schema
-
-var ContextSummary_profileArn *smithy.Schema
-
-var ContextSummary_title *smithy.Schema
-
-var ContextSummary_contextType *smithy.Schema
-
-var ContextSummary_content *smithy.Schema
-
-var ContextSummary_applicationType *smithy.Schema
-
-var ContextSummary_criticality *smithy.Schema
-
-var ContextSummary_createdBy *smithy.Schema
-
-var ContextSummary_createdAt *smithy.Schema
-
-var ContextSummary_lastModifiedBy *smithy.Schema
-
-var ContextSummary_lastModifiedAt *smithy.Schema
-
-var ContextType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ContextType",
-}, smithy.ShapeTypeEnum, 1)
-var ContextType_APPLICATION *smithy.Schema
-
-var _Count = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Count",
-}, smithy.ShapeTypeInteger, 0)
-
-var Criticality = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Criticality",
-}, smithy.ShapeTypeEnum, 4)
-var Criticality_MISSION_CRITICAL *smithy.Schema
-
-var Criticality_BUSINESS_CRITICAL *smithy.Schema
-
-var Criticality_NON_CRITICAL *smithy.Schema
-
-var Criticality_TEST_DEVELOPMENT *smithy.Schema
-
-var CrossPillarBenefit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CrossPillarBenefit",
-}, smithy.ShapeTypeStructure, 4)
-var CrossPillarBenefit_pillar *smithy.Schema
-
-var CrossPillarBenefit_title *smithy.Schema
-
-var CrossPillarBenefit_description *smithy.Schema
-
-var CrossPillarBenefit_impact *smithy.Schema
-
-var _CrossPillarBenefits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CrossPillarBenefits",
-}, smithy.ShapeTypeList, 1)
-var _CrossPillarBenefits_member *smithy.Schema
-
-var DefinitionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DefinitionType",
-}, smithy.ShapeTypeEnum, 2)
-var DefinitionType_WORKLOAD_METADATA *smithy.Schema
-
-var DefinitionType_APP_REGISTRY *smithy.Schema
-
-var DifferenceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DifferenceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DifferenceStatus_UPDATED *smithy.Schema
-
-var DifferenceStatus_NEW *smithy.Schema
-
-var DifferenceStatus_DELETED *smithy.Schema
-
-var DiscoveryIntegrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DiscoveryIntegrationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var DiscoveryIntegrationStatus_ENABLED *smithy.Schema
-
-var DiscoveryIntegrationStatus_DISABLED *smithy.Schema
-
-var _DisplayText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DisplayText",
-}, smithy.ShapeTypeString, 0)
-
-var Effort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Effort",
-}, smithy.ShapeTypeEnum, 3)
-var Effort_LARGE *smithy.Schema
-
-var Effort_MEDIUM *smithy.Schema
-
-var Effort_SMALL *smithy.Schema
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_code *smithy.Schema
-
-var ErrorDetails_message *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExceptionResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExceptionResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExceptionResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExceptionResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var FeedbackCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "FeedbackCategory",
-}, smithy.ShapeTypeEnum, 5)
-var FeedbackCategory_OTHER *smithy.Schema
-
-var FeedbackCategory_RECOMMENDATION_NOT_RELEVANT *smithy.Schema
-
-var FeedbackCategory_RESOURCE_NOT_IMPORTANT *smithy.Schema
-
-var FeedbackCategory_RESOURCE_TYPE_NOT_IMPORTANT *smithy.Schema
-
-var FeedbackCategory_RECOMMENDATION_INCORRECT *smithy.Schema
-
-var _FieldErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "FieldErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldErrorPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "FieldErrorPath",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "FieldErrors",
-}, smithy.ShapeTypeMap, 2)
-var _FieldErrors_key *smithy.Schema
-
-var _FieldErrors_value *smithy.Schema
-
-var _FlaggedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "FlaggedResources",
-}, smithy.ShapeTypeInteger, 0)
-
-var GenerationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GenerationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var GenerationStatus_QUEUED *smithy.Schema
-
-var GenerationStatus_IN_PROGRESS *smithy.Schema
-
-var GenerationStatus_COMPLETED *smithy.Schema
-
-var GenerationStatus_ERROR *smithy.Schema
-
-var _GoalIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GoalIdList",
-}, smithy.ShapeTypeList, 1)
-var _GoalIdList_member *smithy.Schema
-
-var _GoalSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GoalSummaries",
-}, smithy.ShapeTypeList, 1)
-var _GoalSummaries_member *smithy.Schema
-
-var GoalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GoalSummary",
-}, smithy.ShapeTypeStructure, 9)
-var GoalSummary_id *smithy.Schema
-
-var GoalSummary_profileArn *smithy.Schema
-
-var GoalSummary_pillars *smithy.Schema
-
-var GoalSummary_title *smithy.Schema
-
-var GoalSummary_description *smithy.Schema
-
-var GoalSummary_createdBy *smithy.Schema
-
-var GoalSummary_createdAt *smithy.Schema
-
-var GoalSummary_lastModifiedBy *smithy.Schema
-
-var GoalSummary_lastModifiedAt *smithy.Schema
-
-var _HelpfulResourceUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "HelpfulResourceUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _Highlight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Highlight",
-}, smithy.ShapeTypeString, 0)
-
-var _Highlights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Highlights",
-}, smithy.ShapeTypeList, 1)
-var _Highlights_member *smithy.Schema
-
-var ImpactCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImpactCategory",
-}, smithy.ShapeTypeEnum, 3)
-var ImpactCategory_HIGH *smithy.Schema
-
-var ImpactCategory_MEDIUM *smithy.Schema
-
-var ImpactCategory_LOW *smithy.Schema
-
-var _ImpactDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImpactDetail",
-}, smithy.ShapeTypeString, 0)
-
-var _ImpactDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImpactDetails",
-}, smithy.ShapeTypeList, 1)
-var _ImpactDetails_member *smithy.Schema
-
-var ImportLensStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImportLensStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ImportLensStatus_IN_PROGRESS *smithy.Schema
-
-var ImportLensStatus_COMPLETE *smithy.Schema
-
-var ImportLensStatus_ERROR *smithy.Schema
-
-var _ImprovementPlanUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImprovementPlanUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _ImprovementSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImprovementSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ImprovementSummaries_member *smithy.Schema
-
-var ImprovementSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImprovementSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ImprovementSummary_QuestionId *smithy.Schema
-
-var ImprovementSummary_PillarId *smithy.Schema
-
-var ImprovementSummary_QuestionTitle *smithy.Schema
-
-var ImprovementSummary_Risk *smithy.Schema
-
-var ImprovementSummary_ImprovementPlanUrl *smithy.Schema
-
-var ImprovementSummary_ImprovementPlans *smithy.Schema
-
-var ImprovementSummary_JiraConfiguration *smithy.Schema
-
-var _IncludeSharedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IncludeSharedResources",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Insight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Insight",
-}, smithy.ShapeTypeStructure, 2)
-var Insight_usagePattern *smithy.Schema
-
-var Insight_signalsDetected *smithy.Schema
-
-var _InsightList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "InsightList",
-}, smithy.ShapeTypeList, 1)
-var _InsightList_member *smithy.Schema
-
-var IntegratingService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IntegratingService",
-}, smithy.ShapeTypeEnum, 1)
-var IntegratingService_JIRA *smithy.Schema
-
-var IntegrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IntegrationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var IntegrationStatus_CONFIGURED *smithy.Schema
-
-var IntegrationStatus_NOT_CONFIGURED *smithy.Schema
-
-var IntegrationStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IntegrationStatusInput",
-}, smithy.ShapeTypeEnum, 1)
-var IntegrationStatusInput_NOT_CONFIGURED *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _IsApplicable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IsApplicable",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IsMajorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IsMajorVersion",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IsReviewOwnerUpdateAcknowledged = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IsReviewOwnerUpdateAcknowledged",
-}, smithy.ShapeTypeBoolean, 0)
-
-var IssueManagementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "IssueManagementType",
-}, smithy.ShapeTypeEnum, 2)
-var IssueManagementType_AUTO *smithy.Schema
-
-var IssueManagementType_MANUAL *smithy.Schema
-
-var _ItemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ItemId",
-}, smithy.ShapeTypeString, 0)
-
-var _ItemIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ItemIds",
-}, smithy.ShapeTypeList, 1)
-var _ItemIds_member *smithy.Schema
-
-var JiraConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "JiraConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var JiraConfiguration_JiraIssueUrl *smithy.Schema
-
-var JiraConfiguration_LastSyncedTime *smithy.Schema
-
-var _JiraIssueUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "JiraIssueUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _JiraProjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "JiraProjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var JiraSelectedQuestionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "JiraSelectedQuestionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var JiraSelectedQuestionConfiguration_SelectedPillars *smithy.Schema
-
-var Lens = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Lens",
-}, smithy.ShapeTypeStructure, 7)
-var Lens_LensArn *smithy.Schema
-
-var Lens_LensVersion *smithy.Schema
-
-var Lens_Name *smithy.Schema
-
-var Lens_Description *smithy.Schema
-
-var Lens_Owner *smithy.Schema
-
-var Lens_ShareInvitationId *smithy.Schema
-
-var Lens_Tags *smithy.Schema
-
-var _LensAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensAlias",
-}, smithy.ShapeTypeString, 0)
-
-var _LensAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensAliases",
-}, smithy.ShapeTypeList, 1)
-var _LensAliases_member *smithy.Schema
-
-var _LensArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LensDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _LensesAppliedCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensesAppliedCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _LensJSON = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensJSON",
-}, smithy.ShapeTypeString, 0)
-
-var LensMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensMetric",
-}, smithy.ShapeTypeStructure, 3)
-var LensMetric_LensArn *smithy.Schema
-
-var LensMetric_Pillars *smithy.Schema
-
-var LensMetric_RiskCounts *smithy.Schema
-
-var _LensMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensMetrics",
-}, smithy.ShapeTypeList, 1)
-var _LensMetrics_member *smithy.Schema
-
-var _LensName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensName",
-}, smithy.ShapeTypeString, 0)
-
-var _LensNamePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensNamePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _LensOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensOwner",
-}, smithy.ShapeTypeString, 0)
-
-var LensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensReview",
-}, smithy.ShapeTypeStructure, 13)
-var LensReview_LensAlias *smithy.Schema
-
-var LensReview_LensArn *smithy.Schema
-
-var LensReview_LensVersion *smithy.Schema
-
-var LensReview_LensName *smithy.Schema
-
-var LensReview_LensStatus *smithy.Schema
-
-var LensReview_PillarReviewSummaries *smithy.Schema
-
-var LensReview_JiraConfiguration *smithy.Schema
-
-var LensReview_UpdatedAt *smithy.Schema
-
-var LensReview_Notes *smithy.Schema
-
-var LensReview_RiskCounts *smithy.Schema
-
-var LensReview_NextToken *smithy.Schema
-
-var LensReview_Profiles *smithy.Schema
-
-var LensReview_PrioritizedRiskCounts *smithy.Schema
-
-var LensReviewReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensReviewReport",
-}, smithy.ShapeTypeStructure, 3)
-var LensReviewReport_LensAlias *smithy.Schema
-
-var LensReviewReport_LensArn *smithy.Schema
-
-var LensReviewReport_Base64String *smithy.Schema
-
-var _LensReviewSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensReviewSummaries",
-}, smithy.ShapeTypeList, 1)
-var _LensReviewSummaries_member *smithy.Schema
-
-var LensReviewSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensReviewSummary",
-}, smithy.ShapeTypeStructure, 9)
-var LensReviewSummary_LensAlias *smithy.Schema
-
-var LensReviewSummary_LensArn *smithy.Schema
-
-var LensReviewSummary_LensVersion *smithy.Schema
-
-var LensReviewSummary_LensName *smithy.Schema
-
-var LensReviewSummary_LensStatus *smithy.Schema
-
-var LensReviewSummary_UpdatedAt *smithy.Schema
-
-var LensReviewSummary_RiskCounts *smithy.Schema
-
-var LensReviewSummary_Profiles *smithy.Schema
-
-var LensReviewSummary_PrioritizedRiskCounts *smithy.Schema
-
-var _LensShareSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensShareSummaries",
-}, smithy.ShapeTypeList, 1)
-var _LensShareSummaries_member *smithy.Schema
-
-var LensShareSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensShareSummary",
-}, smithy.ShapeTypeStructure, 4)
-var LensShareSummary_ShareId *smithy.Schema
-
-var LensShareSummary_SharedWith *smithy.Schema
-
-var LensShareSummary_Status *smithy.Schema
-
-var LensShareSummary_StatusMessage *smithy.Schema
-
-var LensStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensStatus",
-}, smithy.ShapeTypeEnum, 5)
-var LensStatus_CURRENT *smithy.Schema
-
-var LensStatus_NOT_CURRENT *smithy.Schema
-
-var LensStatus_DEPRECATED *smithy.Schema
-
-var LensStatus_DELETED *smithy.Schema
-
-var LensStatus_UNSHARED *smithy.Schema
-
-var LensStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensStatusType",
-}, smithy.ShapeTypeEnum, 3)
-var LensStatusType_ALL *smithy.Schema
-
-var LensStatusType_DRAFT *smithy.Schema
-
-var LensStatusType_PUBLISHED *smithy.Schema
-
-var _LensSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensSummaries",
-}, smithy.ShapeTypeList, 1)
-var _LensSummaries_member *smithy.Schema
-
-var LensSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensSummary",
-}, smithy.ShapeTypeStructure, 10)
-var LensSummary_LensArn *smithy.Schema
-
-var LensSummary_LensAlias *smithy.Schema
-
-var LensSummary_LensName *smithy.Schema
-
-var LensSummary_LensType *smithy.Schema
-
-var LensSummary_Description *smithy.Schema
-
-var LensSummary_CreatedAt *smithy.Schema
-
-var LensSummary_UpdatedAt *smithy.Schema
-
-var LensSummary_LensVersion *smithy.Schema
-
-var LensSummary_Owner *smithy.Schema
-
-var LensSummary_LensStatus *smithy.Schema
-
-var LensType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensType",
-}, smithy.ShapeTypeEnum, 3)
-var LensType_AWS_OFFICIAL *smithy.Schema
-
-var LensType_CUSTOM_SHARED *smithy.Schema
-
-var LensType_CUSTOM_SELF *smithy.Schema
-
-var LensUpgradeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensUpgradeSummary",
-}, smithy.ShapeTypeStructure, 8)
-var LensUpgradeSummary_WorkloadId *smithy.Schema
-
-var LensUpgradeSummary_WorkloadName *smithy.Schema
-
-var LensUpgradeSummary_LensAlias *smithy.Schema
-
-var LensUpgradeSummary_LensArn *smithy.Schema
-
-var LensUpgradeSummary_CurrentLensVersion *smithy.Schema
-
-var LensUpgradeSummary_LatestLensVersion *smithy.Schema
-
-var LensUpgradeSummary_ResourceArn *smithy.Schema
-
-var LensUpgradeSummary_ResourceName *smithy.Schema
-
-var _LensVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "LensVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxSelectedProfileChoices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MaxSelectedProfileChoices",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MetricType",
-}, smithy.ShapeTypeEnum, 1)
-var MetricType_WORKLOAD *smithy.Schema
-
-var Milestone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Milestone",
-}, smithy.ShapeTypeStructure, 4)
-var Milestone_MilestoneNumber *smithy.Schema
-
-var Milestone_MilestoneName *smithy.Schema
-
-var Milestone_RecordedAt *smithy.Schema
-
-var Milestone_Workload *smithy.Schema
-
-var _MilestoneName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MilestoneName",
-}, smithy.ShapeTypeString, 0)
-
-var _MilestoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MilestoneNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MilestoneSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MilestoneSummaries",
-}, smithy.ShapeTypeList, 1)
-var _MilestoneSummaries_member *smithy.Schema
-
-var MilestoneSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MilestoneSummary",
-}, smithy.ShapeTypeStructure, 4)
-var MilestoneSummary_MilestoneNumber *smithy.Schema
-
-var MilestoneSummary_MilestoneName *smithy.Schema
-
-var MilestoneSummary_RecordedAt *smithy.Schema
-
-var MilestoneSummary_WorkloadSummary *smithy.Schema
-
-var _MinSelectedProfileChoices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "MinSelectedProfileChoices",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Notes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Notes",
-}, smithy.ShapeTypeString, 0)
-
-var _NotificationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "NotificationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _NotificationSummaries_member *smithy.Schema
-
-var NotificationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "NotificationSummary",
-}, smithy.ShapeTypeStructure, 2)
-var NotificationSummary_Type *smithy.Schema
-
-var NotificationSummary_LensUpgradeSummary *smithy.Schema
-
-var NotificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "NotificationType",
-}, smithy.ShapeTypeEnum, 2)
-var NotificationType_LENS_VERSION_UPGRADED *smithy.Schema
-
-var NotificationType_LENS_VERSION_DEPRECATED *smithy.Schema
-
-var OrganizationSharingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "OrganizationSharingStatus",
-}, smithy.ShapeTypeEnum, 2)
-var OrganizationSharingStatus_ENABLED *smithy.Schema
-
-var OrganizationSharingStatus_DISABLED *smithy.Schema
-
-var PermissionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PermissionType",
-}, smithy.ShapeTypeEnum, 2)
-var PermissionType_READONLY *smithy.Schema
-
-var PermissionType_CONTRIBUTOR *smithy.Schema
-
-var Pillar = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Pillar",
-}, smithy.ShapeTypeEnum, 5)
-var Pillar_COST_OPTIMIZATION *smithy.Schema
-
-var Pillar_SECURITY *smithy.Schema
-
-var Pillar_RESILIENCE *smithy.Schema
-
-var Pillar_PERFORMANCE *smithy.Schema
-
-var Pillar_OPERATIONAL_EXCELLENCE *smithy.Schema
-
-var PillarDifference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarDifference",
-}, smithy.ShapeTypeStructure, 4)
-var PillarDifference_PillarId *smithy.Schema
-
-var PillarDifference_PillarName *smithy.Schema
-
-var PillarDifference_DifferenceStatus *smithy.Schema
-
-var PillarDifference_QuestionDifferences *smithy.Schema
-
-var _PillarDifferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarDifferences",
-}, smithy.ShapeTypeList, 1)
-var _PillarDifferences_member *smithy.Schema
-
-var _PillarId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarId",
-}, smithy.ShapeTypeString, 0)
-
-var PillarItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarItem",
-}, smithy.ShapeTypeStructure, 2)
-var PillarItem_pillar *smithy.Schema
-
-var PillarItem_ids *smithy.Schema
-
-var _PillarItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarItems",
-}, smithy.ShapeTypeList, 1)
-var _PillarItems_member *smithy.Schema
-
-var PillarMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarMetric",
-}, smithy.ShapeTypeStructure, 3)
-var PillarMetric_PillarId *smithy.Schema
-
-var PillarMetric_RiskCounts *smithy.Schema
-
-var PillarMetric_Questions *smithy.Schema
-
-var _PillarMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarMetrics",
-}, smithy.ShapeTypeList, 1)
-var _PillarMetrics_member *smithy.Schema
-
-var _PillarName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarName",
-}, smithy.ShapeTypeString, 0)
-
-var _PillarNotes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarNotes",
-}, smithy.ShapeTypeMap, 2)
-var _PillarNotes_key *smithy.Schema
-
-var _PillarNotes_value *smithy.Schema
-
-var _PillarReviewSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarReviewSummaries",
-}, smithy.ShapeTypeList, 1)
-var _PillarReviewSummaries_member *smithy.Schema
-
-var PillarReviewSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PillarReviewSummary",
-}, smithy.ShapeTypeStructure, 5)
-var PillarReviewSummary_PillarId *smithy.Schema
-
-var PillarReviewSummary_PillarName *smithy.Schema
-
-var PillarReviewSummary_Notes *smithy.Schema
-
-var PillarReviewSummary_RiskCounts *smithy.Schema
-
-var PillarReviewSummary_PrioritizedRiskCounts *smithy.Schema
-
-var _Pillars = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Pillars",
-}, smithy.ShapeTypeList, 1)
-var _Pillars_member *smithy.Schema
-
-var Priority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Priority",
-}, smithy.ShapeTypeEnum, 3)
-var Priority_HIGH *smithy.Schema
-
-var Priority_MEDIUM *smithy.Schema
-
-var Priority_LOW *smithy.Schema
-
-var Profile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Profile",
-}, smithy.ShapeTypeStructure, 10)
-var Profile_ProfileArn *smithy.Schema
-
-var Profile_ProfileVersion *smithy.Schema
-
-var Profile_ProfileName *smithy.Schema
-
-var Profile_ProfileDescription *smithy.Schema
-
-var Profile_ProfileQuestions *smithy.Schema
-
-var Profile_Owner *smithy.Schema
-
-var Profile_CreatedAt *smithy.Schema
-
-var Profile_UpdatedAt *smithy.Schema
-
-var Profile_ShareInvitationId *smithy.Schema
-
-var Profile_Tags *smithy.Schema
-
-var _ProfileArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfileArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileArns",
-}, smithy.ShapeTypeList, 1)
-var _ProfileArns_member *smithy.Schema
-
-var ProfileChoice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileChoice",
-}, smithy.ShapeTypeStructure, 3)
-var ProfileChoice_ChoiceId *smithy.Schema
-
-var ProfileChoice_ChoiceTitle *smithy.Schema
-
-var ProfileChoice_ChoiceDescription *smithy.Schema
-
-var _ProfileDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfileName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileName",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfileNamePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileNamePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _ProfileNotificationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileNotificationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ProfileNotificationSummaries_member *smithy.Schema
-
-var ProfileNotificationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileNotificationSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ProfileNotificationSummary_CurrentProfileVersion *smithy.Schema
-
-var ProfileNotificationSummary_LatestProfileVersion *smithy.Schema
-
-var ProfileNotificationSummary_Type *smithy.Schema
-
-var ProfileNotificationSummary_ProfileArn *smithy.Schema
-
-var ProfileNotificationSummary_ProfileName *smithy.Schema
-
-var ProfileNotificationSummary_WorkloadId *smithy.Schema
-
-var ProfileNotificationSummary_WorkloadName *smithy.Schema
-
-var ProfileNotificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileNotificationType",
-}, smithy.ShapeTypeEnum, 2)
-var ProfileNotificationType_PROFILE_ANSWERS_UPDATED *smithy.Schema
-
-var ProfileNotificationType_PROFILE_DELETED *smithy.Schema
-
-var ProfileOwnerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileOwnerType",
-}, smithy.ShapeTypeEnum, 2)
-var ProfileOwnerType_SELF *smithy.Schema
-
-var ProfileOwnerType_SHARED *smithy.Schema
-
-var ProfileQuestion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileQuestion",
-}, smithy.ShapeTypeStructure, 7)
-var ProfileQuestion_QuestionId *smithy.Schema
-
-var ProfileQuestion_QuestionTitle *smithy.Schema
-
-var ProfileQuestion_QuestionDescription *smithy.Schema
-
-var ProfileQuestion_QuestionChoices *smithy.Schema
-
-var ProfileQuestion_SelectedChoiceIds *smithy.Schema
-
-var ProfileQuestion_MinSelectedChoices *smithy.Schema
-
-var ProfileQuestion_MaxSelectedChoices *smithy.Schema
-
-var _ProfileQuestionChoices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileQuestionChoices",
-}, smithy.ShapeTypeList, 1)
-var _ProfileQuestionChoices_member *smithy.Schema
-
-var _ProfileQuestions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileQuestions",
-}, smithy.ShapeTypeList, 1)
-var _ProfileQuestions_member *smithy.Schema
-
-var ProfileQuestionUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileQuestionUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var ProfileQuestionUpdate_QuestionId *smithy.Schema
-
-var ProfileQuestionUpdate_SelectedChoiceIds *smithy.Schema
-
-var _ProfileQuestionUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileQuestionUpdates",
-}, smithy.ShapeTypeList, 1)
-var _ProfileQuestionUpdates_member *smithy.Schema
-
-var _ProfileShareSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileShareSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ProfileShareSummaries_member *smithy.Schema
-
-var ProfileShareSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileShareSummary",
-}, smithy.ShapeTypeStructure, 4)
-var ProfileShareSummary_ShareId *smithy.Schema
-
-var ProfileShareSummary_SharedWith *smithy.Schema
-
-var ProfileShareSummary_Status *smithy.Schema
-
-var ProfileShareSummary_StatusMessage *smithy.Schema
-
-var _ProfileSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ProfileSummaries_member *smithy.Schema
-
-var ProfileSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ProfileSummary_ProfileArn *smithy.Schema
-
-var ProfileSummary_ProfileVersion *smithy.Schema
-
-var ProfileSummary_ProfileName *smithy.Schema
-
-var ProfileSummary_ProfileDescription *smithy.Schema
-
-var ProfileSummary_Owner *smithy.Schema
-
-var ProfileSummary_CreatedAt *smithy.Schema
-
-var ProfileSummary_UpdatedAt *smithy.Schema
-
-var ProfileTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileTemplate",
-}, smithy.ShapeTypeStructure, 4)
-var ProfileTemplate_TemplateName *smithy.Schema
-
-var ProfileTemplate_TemplateQuestions *smithy.Schema
-
-var ProfileTemplate_CreatedAt *smithy.Schema
-
-var ProfileTemplate_UpdatedAt *smithy.Schema
-
-var ProfileTemplateChoice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileTemplateChoice",
-}, smithy.ShapeTypeStructure, 3)
-var ProfileTemplateChoice_ChoiceId *smithy.Schema
-
-var ProfileTemplateChoice_ChoiceTitle *smithy.Schema
-
-var ProfileTemplateChoice_ChoiceDescription *smithy.Schema
-
-var ProfileTemplateQuestion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileTemplateQuestion",
-}, smithy.ShapeTypeStructure, 6)
-var ProfileTemplateQuestion_QuestionId *smithy.Schema
-
-var ProfileTemplateQuestion_QuestionTitle *smithy.Schema
-
-var ProfileTemplateQuestion_QuestionDescription *smithy.Schema
-
-var ProfileTemplateQuestion_QuestionChoices *smithy.Schema
-
-var ProfileTemplateQuestion_MinSelectedChoices *smithy.Schema
-
-var ProfileTemplateQuestion_MaxSelectedChoices *smithy.Schema
-
-var _ProfileTemplateQuestionChoices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileTemplateQuestionChoices",
-}, smithy.ShapeTypeList, 1)
-var _ProfileTemplateQuestionChoices_member *smithy.Schema
-
-var _ProfileVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ProfileVersion",
-}, smithy.ShapeTypeString, 0)
-
-var Progress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Progress",
-}, smithy.ShapeTypeStructure, 3)
-var Progress_stepsCompleted *smithy.Schema
-
-var Progress_totalSteps *smithy.Schema
-
-var Progress_completionPercentage *smithy.Schema
-
-var Question = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Question",
-}, smithy.ShapeTypeEnum, 2)
-var Question_UNANSWERED *smithy.Schema
-
-var Question_ANSWERED *smithy.Schema
-
-var _QuestionCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionCounts",
-}, smithy.ShapeTypeMap, 2)
-var _QuestionCounts_key *smithy.Schema
-
-var _QuestionCounts_value *smithy.Schema
-
-var _QuestionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionDescription",
-}, smithy.ShapeTypeString, 0)
-
-var QuestionDifference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionDifference",
-}, smithy.ShapeTypeStructure, 3)
-var QuestionDifference_QuestionId *smithy.Schema
-
-var QuestionDifference_QuestionTitle *smithy.Schema
-
-var QuestionDifference_DifferenceStatus *smithy.Schema
-
-var _QuestionDifferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionDifferences",
-}, smithy.ShapeTypeList, 1)
-var _QuestionDifferences_member *smithy.Schema
-
-var _QuestionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionId",
-}, smithy.ShapeTypeString, 0)
-
-var QuestionMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionMetric",
-}, smithy.ShapeTypeStructure, 3)
-var QuestionMetric_QuestionId *smithy.Schema
-
-var QuestionMetric_Risk *smithy.Schema
-
-var QuestionMetric_BestPractices *smithy.Schema
-
-var _QuestionMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionMetrics",
-}, smithy.ShapeTypeList, 1)
-var _QuestionMetrics_member *smithy.Schema
-
-var QuestionPriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionPriority",
-}, smithy.ShapeTypeEnum, 2)
-var QuestionPriority_PRIORITIZED *smithy.Schema
-
-var QuestionPriority_NONE *smithy.Schema
-
-var _QuestionTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionTitle",
-}, smithy.ShapeTypeString, 0)
-
-var QuestionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuestionType",
-}, smithy.ShapeTypeEnum, 2)
-var QuestionType_PRIORITIZED *smithy.Schema
-
-var QuestionType_NON_PRIORITIZED *smithy.Schema
-
-var _QuotaCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "QuotaCode",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationArn",
-}, smithy.ShapeTypeString, 0)
-
-var RecommendationFeedbackType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationFeedbackType",
-}, smithy.ShapeTypeEnum, 2)
-var RecommendationFeedbackType_USEFUL *smithy.Schema
-
-var RecommendationFeedbackType_NOT_USEFUL *smithy.Schema
-
-var RecommendationGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationGoal",
-}, smithy.ShapeTypeStructure, 1)
-var RecommendationGoal_title *smithy.Schema
-
-var _RecommendationGoals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationGoals",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationGoals_member *smithy.Schema
-
-var RecommendationItemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationItemType",
-}, smithy.ShapeTypeEnum, 2)
-var RecommendationItemType_AWS_RESOURCE *smithy.Schema
-
-var RecommendationItemType_RECOMMENDATION *smithy.Schema
-
-var RecommendationSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationSource",
-}, smithy.ShapeTypeEnum, 6)
-var RecommendationSource_TRUSTED_ADVISOR *smithy.Schema
-
-var RecommendationSource_COST_EXPLORER *smithy.Schema
-
-var RecommendationSource_CLOUDWATCH *smithy.Schema
-
-var RecommendationSource_WELL_ARCHITECTED_TOOL *smithy.Schema
-
-var RecommendationSource_WELL_ARCHITECTED_AGENT *smithy.Schema
-
-var RecommendationSource_CUSTOMER_IAC *smithy.Schema
-
-var _RecommendationSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationSourceList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationSourceList_member *smithy.Schema
-
-var RecommendationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationState",
-}, smithy.ShapeTypeEnum, 2)
-var RecommendationState_OPEN *smithy.Schema
-
-var RecommendationState_CLOSED *smithy.Schema
-
-var RecommendationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var RecommendationStatus_ACTIVE *smithy.Schema
-
-var RecommendationStatus_SUPPRESSED *smithy.Schema
-
-var RecommendationStatus_COMPLETED *smithy.Schema
-
-var RecommendationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationType",
-}, smithy.ShapeTypeEnum, 3)
-var RecommendationType_RESOURCE *smithy.Schema
-
-var RecommendationType_ARCHITECTURE *smithy.Schema
-
-var RecommendationType_APPLICATION *smithy.Schema
-
-var _RecommendationTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendationTypes",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationTypes_member *smithy.Schema
-
-var _RecommendedFixStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendedFixStep",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendedFixSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RecommendedFixSteps",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedFixSteps_member *smithy.Schema
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _Regions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Regions",
-}, smithy.ShapeTypeList, 1)
-var _Regions_member *smithy.Schema
-
-var RemediationStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RemediationStep",
-}, smithy.ShapeTypeStructure, 2)
-var RemediationStep_title *smithy.Schema
-
-var RemediationStep_content *smithy.Schema
-
-var _RemediationSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RemediationSteps",
-}, smithy.ShapeTypeList, 1)
-var _RemediationSteps_member *smithy.Schema
-
-var RemediationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RemediationSummary",
-}, smithy.ShapeTypeStructure, 2)
-var RemediationSummary_recommendation *smithy.Schema
-
-var RemediationSummary_steps *smithy.Schema
-
-var RemediationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RemediationType",
-}, smithy.ShapeTypeEnum, 6)
-var RemediationType_AUTO_REMEDIATION *smithy.Schema
-
-var RemediationType_CONSOLE *smithy.Schema
-
-var RemediationType_CLI *smithy.Schema
-
-var RemediationType_SDK *smithy.Schema
-
-var RemediationType_IAC *smithy.Schema
-
-var RemediationType_MCP *smithy.Schema
-
-var ReportFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReportFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ReportFormat_PDF *smithy.Schema
-
-var ReportFormat_JSON *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ResourceLink",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceLink_url *smithy.Schema
-
-var ResourceLink_title *smithy.Schema
-
-var _ResourceLinks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ResourceLinks",
-}, smithy.ShapeTypeList, 1)
-var _ResourceLinks_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ReviewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplate",
-}, smithy.ShapeTypeStructure, 11)
-var ReviewTemplate_Description *smithy.Schema
-
-var ReviewTemplate_Lenses *smithy.Schema
-
-var ReviewTemplate_Notes *smithy.Schema
-
-var ReviewTemplate_QuestionCounts *smithy.Schema
-
-var ReviewTemplate_Owner *smithy.Schema
-
-var ReviewTemplate_UpdatedAt *smithy.Schema
-
-var ReviewTemplate_TemplateArn *smithy.Schema
-
-var ReviewTemplate_TemplateName *smithy.Schema
-
-var ReviewTemplate_Tags *smithy.Schema
-
-var ReviewTemplate_UpdateStatus *smithy.Schema
-
-var ReviewTemplate_ShareInvitationId *smithy.Schema
-
-var ReviewTemplateAnswer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateAnswer",
-}, smithy.ShapeTypeStructure, 14)
-var ReviewTemplateAnswer_QuestionId *smithy.Schema
-
-var ReviewTemplateAnswer_PillarId *smithy.Schema
-
-var ReviewTemplateAnswer_QuestionTitle *smithy.Schema
-
-var ReviewTemplateAnswer_QuestionDescription *smithy.Schema
-
-var ReviewTemplateAnswer_ImprovementPlanUrl *smithy.Schema
-
-var ReviewTemplateAnswer_HelpfulResourceUrl *smithy.Schema
-
-var ReviewTemplateAnswer_HelpfulResourceDisplayText *smithy.Schema
-
-var ReviewTemplateAnswer_Choices *smithy.Schema
-
-var ReviewTemplateAnswer_SelectedChoices *smithy.Schema
-
-var ReviewTemplateAnswer_ChoiceAnswers *smithy.Schema
-
-var ReviewTemplateAnswer_IsApplicable *smithy.Schema
-
-var ReviewTemplateAnswer_AnswerStatus *smithy.Schema
-
-var ReviewTemplateAnswer_Notes *smithy.Schema
-
-var ReviewTemplateAnswer_Reason *smithy.Schema
-
-var ReviewTemplateAnswerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateAnswerStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ReviewTemplateAnswerStatus_UNANSWERED *smithy.Schema
-
-var ReviewTemplateAnswerStatus_ANSWERED *smithy.Schema
-
-var _ReviewTemplateAnswerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateAnswerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplateAnswerSummaries_member *smithy.Schema
-
-var ReviewTemplateAnswerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateAnswerSummary",
-}, smithy.ShapeTypeStructure, 10)
-var ReviewTemplateAnswerSummary_QuestionId *smithy.Schema
-
-var ReviewTemplateAnswerSummary_PillarId *smithy.Schema
-
-var ReviewTemplateAnswerSummary_QuestionTitle *smithy.Schema
-
-var ReviewTemplateAnswerSummary_Choices *smithy.Schema
-
-var ReviewTemplateAnswerSummary_SelectedChoices *smithy.Schema
-
-var ReviewTemplateAnswerSummary_ChoiceAnswerSummaries *smithy.Schema
-
-var ReviewTemplateAnswerSummary_IsApplicable *smithy.Schema
-
-var ReviewTemplateAnswerSummary_AnswerStatus *smithy.Schema
-
-var ReviewTemplateAnswerSummary_Reason *smithy.Schema
-
-var ReviewTemplateAnswerSummary_QuestionType *smithy.Schema
-
-var _ReviewTemplateArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateArns",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplateArns_member *smithy.Schema
-
-var _ReviewTemplateLensAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateLensAliases",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplateLensAliases_member *smithy.Schema
-
-var _ReviewTemplateLenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateLenses",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplateLenses_member *smithy.Schema
-
-var ReviewTemplateLensReview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateLensReview",
-}, smithy.ShapeTypeStructure, 10)
-var ReviewTemplateLensReview_LensAlias *smithy.Schema
-
-var ReviewTemplateLensReview_LensArn *smithy.Schema
-
-var ReviewTemplateLensReview_LensVersion *smithy.Schema
-
-var ReviewTemplateLensReview_LensName *smithy.Schema
-
-var ReviewTemplateLensReview_LensStatus *smithy.Schema
-
-var ReviewTemplateLensReview_PillarReviewSummaries *smithy.Schema
-
-var ReviewTemplateLensReview_UpdatedAt *smithy.Schema
-
-var ReviewTemplateLensReview_Notes *smithy.Schema
-
-var ReviewTemplateLensReview_QuestionCounts *smithy.Schema
-
-var ReviewTemplateLensReview_NextToken *smithy.Schema
-
-var _ReviewTemplatePillarReviewSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplatePillarReviewSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplatePillarReviewSummaries_member *smithy.Schema
-
-var ReviewTemplatePillarReviewSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplatePillarReviewSummary",
-}, smithy.ShapeTypeStructure, 4)
-var ReviewTemplatePillarReviewSummary_PillarId *smithy.Schema
-
-var ReviewTemplatePillarReviewSummary_PillarName *smithy.Schema
-
-var ReviewTemplatePillarReviewSummary_Notes *smithy.Schema
-
-var ReviewTemplatePillarReviewSummary_QuestionCounts *smithy.Schema
-
-var _ReviewTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplates",
-}, smithy.ShapeTypeList, 1)
-var _ReviewTemplates_member *smithy.Schema
-
-var ReviewTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ReviewTemplateSummary_Description *smithy.Schema
-
-var ReviewTemplateSummary_Lenses *smithy.Schema
-
-var ReviewTemplateSummary_Owner *smithy.Schema
-
-var ReviewTemplateSummary_UpdatedAt *smithy.Schema
-
-var ReviewTemplateSummary_TemplateArn *smithy.Schema
-
-var ReviewTemplateSummary_TemplateName *smithy.Schema
-
-var ReviewTemplateSummary_UpdateStatus *smithy.Schema
-
-var ReviewTemplateUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ReviewTemplateUpdateStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ReviewTemplateUpdateStatus_CURRENT *smithy.Schema
-
-var ReviewTemplateUpdateStatus_LENS_NOT_CURRENT *smithy.Schema
-
-var Risk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Risk",
-}, smithy.ShapeTypeEnum, 5)
-var Risk_UNANSWERED *smithy.Schema
-
-var Risk_HIGH *smithy.Schema
-
-var Risk_MEDIUM *smithy.Schema
-
-var Risk_NONE *smithy.Schema
-
-var Risk_NOT_APPLICABLE *smithy.Schema
-
-var _RiskCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RiskCounts",
-}, smithy.ShapeTypeMap, 2)
-var _RiskCounts_key *smithy.Schema
-
-var _RiskCounts_value *smithy.Schema
-
-var RiskRating = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RiskRating",
-}, smithy.ShapeTypeEnum, 3)
-var RiskRating_LOW *smithy.Schema
-
-var RiskRating_MEDIUM *smithy.Schema
-
-var RiskRating_HIGH *smithy.Schema
-
-var Roi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Roi",
-}, smithy.ShapeTypeStructure, 2)
-var Roi_estimate *smithy.Schema
-
-var Roi_detail *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var Scope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Scope",
-}, smithy.ShapeTypeStructure, 3)
-var Scope_pillars *smithy.Schema
-
-var Scope_goalIds *smithy.Schema
-
-var Scope_items *smithy.Schema
-
-var _SelectedChoiceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedChoiceIds",
-}, smithy.ShapeTypeList, 1)
-var _SelectedChoiceIds_member *smithy.Schema
-
-var _SelectedChoices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedChoices",
-}, smithy.ShapeTypeList, 1)
-var _SelectedChoices_member *smithy.Schema
-
-var SelectedPillar = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedPillar",
-}, smithy.ShapeTypeStructure, 2)
-var SelectedPillar_PillarId *smithy.Schema
-
-var SelectedPillar_SelectedQuestionIds *smithy.Schema
-
-var _SelectedPillars = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedPillars",
-}, smithy.ShapeTypeList, 1)
-var _SelectedPillars_member *smithy.Schema
-
-var _SelectedProfileChoiceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedProfileChoiceIds",
-}, smithy.ShapeTypeList, 1)
-var _SelectedProfileChoiceIds_member *smithy.Schema
-
-var _SelectedQuestionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedQuestionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SelectedQuestionIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SelectedQuestionIds",
-}, smithy.ShapeTypeList, 1)
-var _SelectedQuestionIds_member *smithy.Schema
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ServiceCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ServiceCode",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceId *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceType *smithy.Schema
-
-var ServiceQuotaExceededException_QuotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_ServiceCode *smithy.Schema
-
-var _SharedWith = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SharedWith",
-}, smithy.ShapeTypeString, 0)
-
-var _SharedWithPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "SharedWithPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _ShareId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareId",
-}, smithy.ShapeTypeString, 0)
-
-var ShareInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareInvitation",
-}, smithy.ShapeTypeStructure, 7)
-var ShareInvitation_ShareInvitationId *smithy.Schema
-
-var ShareInvitation_ShareResourceType *smithy.Schema
-
-var ShareInvitation_WorkloadId *smithy.Schema
-
-var ShareInvitation_LensAlias *smithy.Schema
-
-var ShareInvitation_LensArn *smithy.Schema
-
-var ShareInvitation_ProfileArn *smithy.Schema
-
-var ShareInvitation_TemplateArn *smithy.Schema
-
-var ShareInvitationAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareInvitationAction",
-}, smithy.ShapeTypeEnum, 2)
-var ShareInvitationAction_ACCEPT *smithy.Schema
-
-var ShareInvitationAction_REJECT *smithy.Schema
-
-var _ShareInvitationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareInvitationId",
-}, smithy.ShapeTypeString, 0)
-
-var _ShareInvitationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareInvitationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ShareInvitationSummaries_member *smithy.Schema
-
-var ShareInvitationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareInvitationSummary",
-}, smithy.ShapeTypeStructure, 13)
-var ShareInvitationSummary_ShareInvitationId *smithy.Schema
-
-var ShareInvitationSummary_SharedBy *smithy.Schema
-
-var ShareInvitationSummary_SharedWith *smithy.Schema
-
-var ShareInvitationSummary_PermissionType *smithy.Schema
-
-var ShareInvitationSummary_ShareResourceType *smithy.Schema
-
-var ShareInvitationSummary_WorkloadName *smithy.Schema
-
-var ShareInvitationSummary_WorkloadId *smithy.Schema
-
-var ShareInvitationSummary_LensName *smithy.Schema
-
-var ShareInvitationSummary_LensArn *smithy.Schema
-
-var ShareInvitationSummary_ProfileName *smithy.Schema
-
-var ShareInvitationSummary_ProfileArn *smithy.Schema
-
-var ShareInvitationSummary_TemplateName *smithy.Schema
-
-var ShareInvitationSummary_TemplateArn *smithy.Schema
-
-var ShareResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareResourceType",
-}, smithy.ShapeTypeEnum, 4)
-var ShareResourceType_WORKLOAD *smithy.Schema
-
-var ShareResourceType_LENS *smithy.Schema
-
-var ShareResourceType_PROFILE *smithy.Schema
-
-var ShareResourceType_TEMPLATE *smithy.Schema
-
-var ShareStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ShareStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ShareStatus_ACCEPTED *smithy.Schema
-
-var ShareStatus_REJECTED *smithy.Schema
-
-var ShareStatus_PENDING *smithy.Schema
-
-var ShareStatus_REVOKED *smithy.Schema
-
-var ShareStatus_EXPIRED *smithy.Schema
-
-var ShareStatus_ASSOCIATING *smithy.Schema
-
-var ShareStatus_ASSOCIATED *smithy.Schema
-
-var ShareStatus_FAILED *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _Subdomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Subdomain",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateName",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateNamePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateNamePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateQuestions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateQuestions",
-}, smithy.ShapeTypeList, 1)
-var _TemplateQuestions_member *smithy.Schema
-
-var _TemplateShareSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateShareSummaries",
-}, smithy.ShapeTypeList, 1)
-var _TemplateShareSummaries_member *smithy.Schema
-
-var TemplateShareSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TemplateShareSummary",
-}, smithy.ShapeTypeStructure, 4)
-var TemplateShareSummary_ShareId *smithy.Schema
-
-var TemplateShareSummary_SharedWith *smithy.Schema
-
-var TemplateShareSummary_Status *smithy.Schema
-
-var TemplateShareSummary_StatusMessage *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_QuotaCode *smithy.Schema
-
-var ThrottlingException_ServiceCode *smithy.Schema
-
-var TradeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TradeOff",
-}, smithy.ShapeTypeStructure, 6)
-var TradeOff_pillar *smithy.Schema
-
-var TradeOff_title *smithy.Schema
-
-var TradeOff_description *smithy.Schema
-
-var TradeOff_risk *smithy.Schema
-
-var TradeOff_mitigation *smithy.Schema
-
-var TradeOff_riskExplanation *smithy.Schema
-
-var _TradeOffs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TradeOffs",
-}, smithy.ShapeTypeList, 1)
-var _TradeOffs_member *smithy.Schema
-
-var TrustedAdvisorIntegrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TrustedAdvisorIntegrationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var TrustedAdvisorIntegrationStatus_ENABLED *smithy.Schema
-
-var TrustedAdvisorIntegrationStatus_DISABLED *smithy.Schema
-
-var _Urls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Urls",
-}, smithy.ShapeTypeList, 1)
-var _Urls_member *smithy.Schema
-
-var _UUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UUID",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_Fields *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var _ValidationExceptionFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ValidationExceptionFieldName",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var VersionDifferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "VersionDifferences",
-}, smithy.ShapeTypeStructure, 1)
-var VersionDifferences_PillarDifferences *smithy.Schema
-
-var Workload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "Workload",
-}, smithy.ShapeTypeStructure, 28)
-var Workload_WorkloadId *smithy.Schema
-
-var Workload_WorkloadArn *smithy.Schema
-
-var Workload_WorkloadName *smithy.Schema
-
-var Workload_Description *smithy.Schema
-
-var Workload_Environment *smithy.Schema
-
-var Workload_UpdatedAt *smithy.Schema
-
-var Workload_AccountIds *smithy.Schema
-
-var Workload_AwsRegions *smithy.Schema
-
-var Workload_NonAwsRegions *smithy.Schema
-
-var Workload_ArchitecturalDesign *smithy.Schema
-
-var Workload_ReviewOwner *smithy.Schema
-
-var Workload_ReviewRestrictionDate *smithy.Schema
-
-var Workload_IsReviewOwnerUpdateAcknowledged *smithy.Schema
-
-var Workload_IndustryType *smithy.Schema
-
-var Workload_Industry *smithy.Schema
-
-var Workload_Notes *smithy.Schema
-
-var Workload_ImprovementStatus *smithy.Schema
-
-var Workload_RiskCounts *smithy.Schema
-
-var Workload_PillarPriorities *smithy.Schema
-
-var Workload_Lenses *smithy.Schema
-
-var Workload_Owner *smithy.Schema
-
-var Workload_ShareInvitationId *smithy.Schema
-
-var Workload_Tags *smithy.Schema
-
-var Workload_DiscoveryConfig *smithy.Schema
-
-var Workload_Applications *smithy.Schema
-
-var Workload_Profiles *smithy.Schema
-
-var Workload_PrioritizedRiskCounts *smithy.Schema
-
-var Workload_JiraConfiguration *smithy.Schema
-
-var _WorkloadAccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadAccountIds",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadAccountIds_member *smithy.Schema
-
-var _WorkloadApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadApplications",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadApplications_member *smithy.Schema
-
-var _WorkloadArchitecturalDesign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadArchitecturalDesign",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadArn",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadAwsRegions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadAwsRegions",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadAwsRegions_member *smithy.Schema
-
-var _WorkloadDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadDescription",
-}, smithy.ShapeTypeString, 0)
-
-var WorkloadDiscoveryConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadDiscoveryConfig",
-}, smithy.ShapeTypeStructure, 2)
-var WorkloadDiscoveryConfig_TrustedAdvisorIntegrationStatus *smithy.Schema
-
-var WorkloadDiscoveryConfig_WorkloadResourceDefinition *smithy.Schema
-
-var WorkloadEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadEnvironment",
-}, smithy.ShapeTypeEnum, 2)
-var WorkloadEnvironment_PRODUCTION *smithy.Schema
-
-var WorkloadEnvironment_PREPRODUCTION *smithy.Schema
-
-var _WorkloadId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadId",
-}, smithy.ShapeTypeString, 0)
-
-var WorkloadImprovementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadImprovementStatus",
-}, smithy.ShapeTypeEnum, 5)
-var WorkloadImprovementStatus_NOT_APPLICABLE *smithy.Schema
-
-var WorkloadImprovementStatus_NOT_STARTED *smithy.Schema
-
-var WorkloadImprovementStatus_IN_PROGRESS *smithy.Schema
-
-var WorkloadImprovementStatus_COMPLETE *smithy.Schema
-
-var WorkloadImprovementStatus_RISK_ACKNOWLEDGED *smithy.Schema
-
-var _WorkloadIndustry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadIndustry",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadIndustryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadIndustryType",
-}, smithy.ShapeTypeString, 0)
-
-var WorkloadIssueManagementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadIssueManagementStatus",
-}, smithy.ShapeTypeEnum, 3)
-var WorkloadIssueManagementStatus_ENABLED *smithy.Schema
-
-var WorkloadIssueManagementStatus_DISABLED *smithy.Schema
-
-var WorkloadIssueManagementStatus_INHERIT *smithy.Schema
-
-var WorkloadJiraConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadJiraConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var WorkloadJiraConfigurationInput_IssueManagementStatus *smithy.Schema
-
-var WorkloadJiraConfigurationInput_IssueManagementType *smithy.Schema
-
-var WorkloadJiraConfigurationInput_JiraProjectKey *smithy.Schema
-
-var WorkloadJiraConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadJiraConfigurationOutput",
-}, smithy.ShapeTypeStructure, 4)
-var WorkloadJiraConfigurationOutput_IssueManagementStatus *smithy.Schema
-
-var WorkloadJiraConfigurationOutput_IssueManagementType *smithy.Schema
-
-var WorkloadJiraConfigurationOutput_JiraProjectKey *smithy.Schema
-
-var WorkloadJiraConfigurationOutput_StatusMessage *smithy.Schema
-
-var _WorkloadLenses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadLenses",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadLenses_member *smithy.Schema
-
-var _WorkloadName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadName",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadNamePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadNamePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadNonAwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadNonAwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkloadNonAwsRegions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadNonAwsRegions",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadNonAwsRegions_member *smithy.Schema
-
-var _WorkloadPillarPriorities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadPillarPriorities",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadPillarPriorities_member *smithy.Schema
-
-var WorkloadProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadProfile",
-}, smithy.ShapeTypeStructure, 2)
-var WorkloadProfile_ProfileArn *smithy.Schema
-
-var WorkloadProfile_ProfileVersion *smithy.Schema
-
-var _WorkloadProfileArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadProfileArns",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadProfileArns_member *smithy.Schema
-
-var _WorkloadProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadProfiles",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadProfiles_member *smithy.Schema
-
-var _WorkloadResourceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadResourceDefinition",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadResourceDefinition_member *smithy.Schema
-
-var _WorkloadReviewOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadReviewOwner",
-}, smithy.ShapeTypeString, 0)
-
-var WorkloadShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadShare",
-}, smithy.ShapeTypeStructure, 7)
-var WorkloadShare_ShareId *smithy.Schema
-
-var WorkloadShare_SharedBy *smithy.Schema
-
-var WorkloadShare_SharedWith *smithy.Schema
-
-var WorkloadShare_PermissionType *smithy.Schema
-
-var WorkloadShare_Status *smithy.Schema
-
-var WorkloadShare_WorkloadName *smithy.Schema
-
-var WorkloadShare_WorkloadId *smithy.Schema
-
-var _WorkloadShareSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadShareSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadShareSummaries_member *smithy.Schema
-
-var WorkloadShareSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadShareSummary",
-}, smithy.ShapeTypeStructure, 5)
-var WorkloadShareSummary_ShareId *smithy.Schema
-
-var WorkloadShareSummary_SharedWith *smithy.Schema
-
-var WorkloadShareSummary_PermissionType *smithy.Schema
-
-var WorkloadShareSummary_Status *smithy.Schema
-
-var WorkloadShareSummary_StatusMessage *smithy.Schema
-
-var _WorkloadSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadSummaries_member *smithy.Schema
-
-var WorkloadSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "WorkloadSummary",
-}, smithy.ShapeTypeStructure, 10)
-var WorkloadSummary_WorkloadId *smithy.Schema
-
-var WorkloadSummary_WorkloadArn *smithy.Schema
-
-var WorkloadSummary_WorkloadName *smithy.Schema
-
-var WorkloadSummary_Owner *smithy.Schema
-
-var WorkloadSummary_UpdatedAt *smithy.Schema
-
-var WorkloadSummary_Lenses *smithy.Schema
-
-var WorkloadSummary_RiskCounts *smithy.Schema
-
-var WorkloadSummary_ImprovementStatus *smithy.Schema
-
-var WorkloadSummary_Profiles *smithy.Schema
-
-var WorkloadSummary_PrioritizedRiskCounts *smithy.Schema
-
-var AssociateLensesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AssociateLensesInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateLensesInput_WorkloadId *smithy.Schema
-
-var AssociateLensesInput_LensAliases *smithy.Schema
-
-var AssociateProfilesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "AssociateProfilesInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateProfilesInput_WorkloadId *smithy.Schema
-
-var AssociateProfilesInput_ProfileArns *smithy.Schema
-
-var CreateAgentContextRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentContextRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateAgentContextRequest_clientToken *smithy.Schema
-
-var CreateAgentContextRequest_profileArn *smithy.Schema
-
-var CreateAgentContextRequest_title *smithy.Schema
-
-var CreateAgentContextRequest_contextType *smithy.Schema
-
-var CreateAgentContextRequest_content *smithy.Schema
-
-var CreateAgentContextResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentContextResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAgentContextResponse_context *smithy.Schema
-
-var CreateAgentGoalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentGoalRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateAgentGoalRequest_clientToken *smithy.Schema
-
-var CreateAgentGoalRequest_profileArn *smithy.Schema
-
-var CreateAgentGoalRequest_pillars *smithy.Schema
-
-var CreateAgentGoalRequest_title *smithy.Schema
-
-var CreateAgentGoalRequest_description *smithy.Schema
-
-var CreateAgentGoalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentGoalResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAgentGoalResponse_goal *smithy.Schema
-
-var CreateAgentProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentProfileRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateAgentProfileRequest_name *smithy.Schema
-
-var CreateAgentProfileRequest_displayName *smithy.Schema
-
-var CreateAgentProfileRequest_description *smithy.Schema
-
-var CreateAgentProfileRequest_businessOverview *smithy.Schema
-
-var CreateAgentProfileRequest_pillars *smithy.Schema
-
-var CreateAgentProfileRequest_deletionProtection *smithy.Schema
-
-var CreateAgentProfileRequest_executionRoleArn *smithy.Schema
-
-var CreateAgentProfileRequest_aggregationConfiguration *smithy.Schema
-
-var CreateAgentProfileRequest_clientToken *smithy.Schema
-
-var CreateAgentProfileRequest_tags *smithy.Schema
-
-var CreateAgentProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateAgentProfileResponse",
-}, smithy.ShapeTypeStructure, 17)
-var CreateAgentProfileResponse_name *smithy.Schema
-
-var CreateAgentProfileResponse_displayName *smithy.Schema
-
-var CreateAgentProfileResponse_description *smithy.Schema
-
-var CreateAgentProfileResponse_businessOverview *smithy.Schema
-
-var CreateAgentProfileResponse_pillars *smithy.Schema
-
-var CreateAgentProfileResponse_deletionProtection *smithy.Schema
-
-var CreateAgentProfileResponse_executionRoleArn *smithy.Schema
-
-var CreateAgentProfileResponse_aggregationConfiguration *smithy.Schema
-
-var CreateAgentProfileResponse_arn *smithy.Schema
-
-var CreateAgentProfileResponse_eligibleForScheduledGeneration *smithy.Schema
-
-var CreateAgentProfileResponse_eligibleForArchitectureGeneration *smithy.Schema
-
-var CreateAgentProfileResponse_fieldErrors *smithy.Schema
-
-var CreateAgentProfileResponse_tags *smithy.Schema
-
-var CreateAgentProfileResponse_createdBy *smithy.Schema
-
-var CreateAgentProfileResponse_createdAt *smithy.Schema
-
-var CreateAgentProfileResponse_lastModifiedBy *smithy.Schema
-
-var CreateAgentProfileResponse_lastModifiedAt *smithy.Schema
-
-var CreateLensShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLensShareInput_LensAlias *smithy.Schema
-
-var CreateLensShareInput_SharedWith *smithy.Schema
-
-var CreateLensShareInput_ClientRequestToken *smithy.Schema
-
-var CreateLensShareOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensShareOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLensShareOutput_ShareId *smithy.Schema
-
-var CreateLensVersionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensVersionInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateLensVersionInput_LensAlias *smithy.Schema
-
-var CreateLensVersionInput_LensVersion *smithy.Schema
-
-var CreateLensVersionInput_IsMajorVersion *smithy.Schema
-
-var CreateLensVersionInput_ClientRequestToken *smithy.Schema
-
-var CreateLensVersionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateLensVersionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateLensVersionOutput_LensArn *smithy.Schema
-
-var CreateLensVersionOutput_LensVersion *smithy.Schema
-
-var CreateMilestoneInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateMilestoneInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateMilestoneInput_WorkloadId *smithy.Schema
-
-var CreateMilestoneInput_MilestoneName *smithy.Schema
-
-var CreateMilestoneInput_ClientRequestToken *smithy.Schema
-
-var CreateMilestoneOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateMilestoneOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateMilestoneOutput_WorkloadId *smithy.Schema
-
-var CreateMilestoneOutput_MilestoneNumber *smithy.Schema
-
-var CreateProfileInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfileInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateProfileInput_ProfileName *smithy.Schema
-
-var CreateProfileInput_ProfileDescription *smithy.Schema
-
-var CreateProfileInput_ProfileQuestions *smithy.Schema
-
-var CreateProfileInput_ClientRequestToken *smithy.Schema
-
-var CreateProfileInput_Tags *smithy.Schema
-
-var CreateProfileOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfileOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateProfileOutput_ProfileArn *smithy.Schema
-
-var CreateProfileOutput_ProfileVersion *smithy.Schema
-
-var CreateProfileShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfileShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateProfileShareInput_ProfileArn *smithy.Schema
-
-var CreateProfileShareInput_SharedWith *smithy.Schema
-
-var CreateProfileShareInput_ClientRequestToken *smithy.Schema
-
-var CreateProfileShareOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateProfileShareOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateProfileShareOutput_ShareId *smithy.Schema
-
-var CreateProfileShareOutput_ProfileArn *smithy.Schema
-
-var CreateReviewTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateReviewTemplateInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateReviewTemplateInput_TemplateName *smithy.Schema
-
-var CreateReviewTemplateInput_Description *smithy.Schema
-
-var CreateReviewTemplateInput_Lenses *smithy.Schema
-
-var CreateReviewTemplateInput_Notes *smithy.Schema
-
-var CreateReviewTemplateInput_Tags *smithy.Schema
-
-var CreateReviewTemplateInput_ClientRequestToken *smithy.Schema
-
-var CreateReviewTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateReviewTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateReviewTemplateOutput_TemplateArn *smithy.Schema
-
-var CreateTemplateShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateTemplateShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTemplateShareInput_TemplateArn *smithy.Schema
-
-var CreateTemplateShareInput_SharedWith *smithy.Schema
-
-var CreateTemplateShareInput_ClientRequestToken *smithy.Schema
-
-var CreateTemplateShareOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateTemplateShareOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTemplateShareOutput_TemplateArn *smithy.Schema
-
-var CreateTemplateShareOutput_ShareId *smithy.Schema
-
-var CreateWorkloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkloadInput",
-}, smithy.ShapeTypeStructure, 20)
-var CreateWorkloadInput_WorkloadName *smithy.Schema
-
-var CreateWorkloadInput_Description *smithy.Schema
-
-var CreateWorkloadInput_Environment *smithy.Schema
-
-var CreateWorkloadInput_AccountIds *smithy.Schema
-
-var CreateWorkloadInput_AwsRegions *smithy.Schema
-
-var CreateWorkloadInput_NonAwsRegions *smithy.Schema
-
-var CreateWorkloadInput_PillarPriorities *smithy.Schema
-
-var CreateWorkloadInput_ArchitecturalDesign *smithy.Schema
-
-var CreateWorkloadInput_ReviewOwner *smithy.Schema
-
-var CreateWorkloadInput_IndustryType *smithy.Schema
-
-var CreateWorkloadInput_Industry *smithy.Schema
-
-var CreateWorkloadInput_Lenses *smithy.Schema
-
-var CreateWorkloadInput_Notes *smithy.Schema
-
-var CreateWorkloadInput_ClientRequestToken *smithy.Schema
-
-var CreateWorkloadInput_Tags *smithy.Schema
-
-var CreateWorkloadInput_DiscoveryConfig *smithy.Schema
-
-var CreateWorkloadInput_Applications *smithy.Schema
-
-var CreateWorkloadInput_ProfileArns *smithy.Schema
-
-var CreateWorkloadInput_ReviewTemplateArns *smithy.Schema
-
-var CreateWorkloadInput_JiraConfiguration *smithy.Schema
-
-var CreateWorkloadOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkloadOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateWorkloadOutput_WorkloadId *smithy.Schema
-
-var CreateWorkloadOutput_WorkloadArn *smithy.Schema
-
-var CreateWorkloadShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkloadShareInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateWorkloadShareInput_WorkloadId *smithy.Schema
-
-var CreateWorkloadShareInput_SharedWith *smithy.Schema
-
-var CreateWorkloadShareInput_PermissionType *smithy.Schema
-
-var CreateWorkloadShareInput_ClientRequestToken *smithy.Schema
-
-var CreateWorkloadShareOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "CreateWorkloadShareOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateWorkloadShareOutput_WorkloadId *smithy.Schema
-
-var CreateWorkloadShareOutput_ShareId *smithy.Schema
-
-var DeleteAgentContextRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentContextRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAgentContextRequest_profileArn *smithy.Schema
-
-var DeleteAgentContextRequest_id *smithy.Schema
-
-var DeleteAgentContextResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentContextResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAgentGoalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentGoalRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAgentGoalRequest_profileArn *smithy.Schema
-
-var DeleteAgentGoalRequest_id *smithy.Schema
-
-var DeleteAgentGoalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentGoalResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAgentProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAgentProfileRequest_profileArn *smithy.Schema
-
-var DeleteAgentProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteAgentProfileResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLensInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteLensInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteLensInput_LensAlias *smithy.Schema
-
-var DeleteLensInput_ClientRequestToken *smithy.Schema
-
-var DeleteLensInput_LensStatus *smithy.Schema
-
-var DeleteLensShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteLensShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteLensShareInput_ShareId *smithy.Schema
-
-var DeleteLensShareInput_LensAlias *smithy.Schema
-
-var DeleteLensShareInput_ClientRequestToken *smithy.Schema
-
-var DeleteProfileInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteProfileInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteProfileInput_ProfileArn *smithy.Schema
-
-var DeleteProfileInput_ClientRequestToken *smithy.Schema
-
-var DeleteProfileShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteProfileShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteProfileShareInput_ShareId *smithy.Schema
-
-var DeleteProfileShareInput_ProfileArn *smithy.Schema
-
-var DeleteProfileShareInput_ClientRequestToken *smithy.Schema
-
-var DeleteReviewTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteReviewTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteReviewTemplateInput_TemplateArn *smithy.Schema
-
-var DeleteReviewTemplateInput_ClientRequestToken *smithy.Schema
-
-var DeleteTemplateShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteTemplateShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteTemplateShareInput_ShareId *smithy.Schema
-
-var DeleteTemplateShareInput_TemplateArn *smithy.Schema
-
-var DeleteTemplateShareInput_ClientRequestToken *smithy.Schema
-
-var DeleteWorkloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteWorkloadInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteWorkloadInput_WorkloadId *smithy.Schema
-
-var DeleteWorkloadInput_ClientRequestToken *smithy.Schema
-
-var DeleteWorkloadShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DeleteWorkloadShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteWorkloadShareInput_ShareId *smithy.Schema
-
-var DeleteWorkloadShareInput_WorkloadId *smithy.Schema
-
-var DeleteWorkloadShareInput_ClientRequestToken *smithy.Schema
-
-var DisassociateLensesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DisassociateLensesInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateLensesInput_WorkloadId *smithy.Schema
-
-var DisassociateLensesInput_LensAliases *smithy.Schema
-
-var DisassociateProfilesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "DisassociateProfilesInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateProfilesInput_WorkloadId *smithy.Schema
-
-var DisassociateProfilesInput_ProfileArns *smithy.Schema
-
-var ExportLensInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExportLensInput",
-}, smithy.ShapeTypeStructure, 2)
-var ExportLensInput_LensAlias *smithy.Schema
-
-var ExportLensInput_LensVersion *smithy.Schema
-
-var ExportLensOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ExportLensOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ExportLensOutput_LensJSON *smithy.Schema
-
-var GetAgentContextRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentContextRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentContextRequest_profileArn *smithy.Schema
-
-var GetAgentContextRequest_id *smithy.Schema
-
-var GetAgentContextResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentContextResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAgentContextResponse_context *smithy.Schema
-
-var GetAgentGoalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentGoalRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentGoalRequest_profileArn *smithy.Schema
-
-var GetAgentGoalRequest_id *smithy.Schema
-
-var GetAgentGoalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentGoalResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAgentGoalResponse_goal *smithy.Schema
-
-var GetAgentProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAgentProfileRequest_profileArn *smithy.Schema
-
-var GetAgentProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentProfileResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetAgentProfileResponse_name *smithy.Schema
-
-var GetAgentProfileResponse_displayName *smithy.Schema
-
-var GetAgentProfileResponse_description *smithy.Schema
-
-var GetAgentProfileResponse_businessOverview *smithy.Schema
-
-var GetAgentProfileResponse_pillars *smithy.Schema
-
-var GetAgentProfileResponse_deletionProtection *smithy.Schema
-
-var GetAgentProfileResponse_executionRoleArn *smithy.Schema
-
-var GetAgentProfileResponse_aggregationConfiguration *smithy.Schema
-
-var GetAgentProfileResponse_arn *smithy.Schema
-
-var GetAgentProfileResponse_eligibleForScheduledGeneration *smithy.Schema
-
-var GetAgentProfileResponse_eligibleForArchitectureGeneration *smithy.Schema
-
-var GetAgentProfileResponse_fieldErrors *smithy.Schema
-
-var GetAgentProfileResponse_tags *smithy.Schema
-
-var GetAgentProfileResponse_createdBy *smithy.Schema
-
-var GetAgentProfileResponse_createdAt *smithy.Schema
-
-var GetAgentProfileResponse_lastModifiedBy *smithy.Schema
-
-var GetAgentProfileResponse_lastModifiedAt *smithy.Schema
-
-var GetAgentRecommendationGenerationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendationGenerationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentRecommendationGenerationRequest_profileArn *smithy.Schema
-
-var GetAgentRecommendationGenerationRequest_generationId *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendationGenerationResponse",
-}, smithy.ShapeTypeStructure, 15)
-var GetAgentRecommendationGenerationResponse_id *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_profileArn *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_name *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_status *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_estimatedCompletionTime *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_createdBy *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_createdAt *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_lastModifiedBy *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_lastModifiedAt *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_additionalContext *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_scope *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_startedAt *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_endedAt *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_progress *smithy.Schema
-
-var GetAgentRecommendationGenerationResponse_errorDetails *smithy.Schema
-
-var GetAgentRecommendationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentRecommendationRequest_recommendationArn *smithy.Schema
-
-var GetAgentRecommendationRequest_remediationType *smithy.Schema
-
-var GetAgentRecommendationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAgentRecommendationResponse",
-}, smithy.ShapeTypeStructure, 32)
-var GetAgentRecommendationResponse_recommendationArn *smithy.Schema
-
-var GetAgentRecommendationResponse_profileArn *smithy.Schema
-
-var GetAgentRecommendationResponse_generationId *smithy.Schema
-
-var GetAgentRecommendationResponse_title *smithy.Schema
-
-var GetAgentRecommendationResponse_description *smithy.Schema
-
-var GetAgentRecommendationResponse_type *smithy.Schema
-
-var GetAgentRecommendationResponse_pillar *smithy.Schema
-
-var GetAgentRecommendationResponse_priority *smithy.Schema
-
-var GetAgentRecommendationResponse_effort *smithy.Schema
-
-var GetAgentRecommendationResponse_status *smithy.Schema
-
-var GetAgentRecommendationResponse_state *smithy.Schema
-
-var GetAgentRecommendationResponse_updateReason *smithy.Schema
-
-var GetAgentRecommendationResponse_impact *smithy.Schema
-
-var GetAgentRecommendationResponse_roi *smithy.Schema
-
-var GetAgentRecommendationResponse_numberOfResources *smithy.Schema
-
-var GetAgentRecommendationResponse_awsServices *smithy.Schema
-
-var GetAgentRecommendationResponse_businessUnits *smithy.Schema
-
-var GetAgentRecommendationResponse_applications *smithy.Schema
-
-var GetAgentRecommendationResponse_impactDetails *smithy.Schema
-
-var GetAgentRecommendationResponse_insights *smithy.Schema
-
-var GetAgentRecommendationResponse_highlights *smithy.Schema
-
-var GetAgentRecommendationResponse_remediationSummary *smithy.Schema
-
-var GetAgentRecommendationResponse_crossPillarBenefits *smithy.Schema
-
-var GetAgentRecommendationResponse_tradeOffs *smithy.Schema
-
-var GetAgentRecommendationResponse_sources *smithy.Schema
-
-var GetAgentRecommendationResponse_goals *smithy.Schema
-
-var GetAgentRecommendationResponse_tags *smithy.Schema
-
-var GetAgentRecommendationResponse_createdBy *smithy.Schema
-
-var GetAgentRecommendationResponse_createdAt *smithy.Schema
-
-var GetAgentRecommendationResponse_lastModifiedBy *smithy.Schema
-
-var GetAgentRecommendationResponse_lastModifiedAt *smithy.Schema
-
-var GetAgentRecommendationResponse_remediations *smithy.Schema
-
-var GetAnswerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAnswerInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetAnswerInput_WorkloadId *smithy.Schema
-
-var GetAnswerInput_LensAlias *smithy.Schema
-
-var GetAnswerInput_QuestionId *smithy.Schema
-
-var GetAnswerInput_MilestoneNumber *smithy.Schema
-
-var GetAnswerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetAnswerOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetAnswerOutput_WorkloadId *smithy.Schema
-
-var GetAnswerOutput_MilestoneNumber *smithy.Schema
-
-var GetAnswerOutput_LensAlias *smithy.Schema
-
-var GetAnswerOutput_LensArn *smithy.Schema
-
-var GetAnswerOutput_Answer *smithy.Schema
-
-var GetConsolidatedReportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetConsolidatedReportInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetConsolidatedReportInput_Format *smithy.Schema
-
-var GetConsolidatedReportInput_IncludeSharedResources *smithy.Schema
-
-var GetConsolidatedReportInput_NextToken *smithy.Schema
-
-var GetConsolidatedReportInput_MaxResults *smithy.Schema
-
-var GetConsolidatedReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetConsolidatedReportOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetConsolidatedReportOutput_Metrics *smithy.Schema
-
-var GetConsolidatedReportOutput_NextToken *smithy.Schema
-
-var GetConsolidatedReportOutput_Base64String *smithy.Schema
-
-var GetGlobalSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetGlobalSettingsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetGlobalSettingsOutput_OrganizationSharingStatus *smithy.Schema
-
-var GetGlobalSettingsOutput_DiscoveryIntegrationStatus *smithy.Schema
-
-var GetGlobalSettingsOutput_JiraConfiguration *smithy.Schema
-
-var GetLensInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetLensInput_LensAlias *smithy.Schema
-
-var GetLensInput_LensVersion *smithy.Schema
-
-var GetLensOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetLensOutput_Lens *smithy.Schema
-
-var GetLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReviewInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetLensReviewInput_WorkloadId *smithy.Schema
-
-var GetLensReviewInput_LensAlias *smithy.Schema
-
-var GetLensReviewInput_MilestoneNumber *smithy.Schema
-
-var GetLensReviewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReviewOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetLensReviewOutput_WorkloadId *smithy.Schema
-
-var GetLensReviewOutput_MilestoneNumber *smithy.Schema
-
-var GetLensReviewOutput_LensReview *smithy.Schema
-
-var GetLensReviewReportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReviewReportInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetLensReviewReportInput_WorkloadId *smithy.Schema
-
-var GetLensReviewReportInput_LensAlias *smithy.Schema
-
-var GetLensReviewReportInput_MilestoneNumber *smithy.Schema
-
-var GetLensReviewReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensReviewReportOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetLensReviewReportOutput_WorkloadId *smithy.Schema
-
-var GetLensReviewReportOutput_MilestoneNumber *smithy.Schema
-
-var GetLensReviewReportOutput_LensReviewReport *smithy.Schema
-
-var GetLensVersionDifferenceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensVersionDifferenceInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetLensVersionDifferenceInput_LensAlias *smithy.Schema
-
-var GetLensVersionDifferenceInput_BaseLensVersion *smithy.Schema
-
-var GetLensVersionDifferenceInput_TargetLensVersion *smithy.Schema
-
-var GetLensVersionDifferenceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetLensVersionDifferenceOutput",
-}, smithy.ShapeTypeStructure, 6)
-var GetLensVersionDifferenceOutput_LensAlias *smithy.Schema
-
-var GetLensVersionDifferenceOutput_LensArn *smithy.Schema
-
-var GetLensVersionDifferenceOutput_BaseLensVersion *smithy.Schema
-
-var GetLensVersionDifferenceOutput_TargetLensVersion *smithy.Schema
-
-var GetLensVersionDifferenceOutput_LatestLensVersion *smithy.Schema
-
-var GetLensVersionDifferenceOutput_VersionDifferences *smithy.Schema
-
-var GetMilestoneInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetMilestoneInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetMilestoneInput_WorkloadId *smithy.Schema
-
-var GetMilestoneInput_MilestoneNumber *smithy.Schema
-
-var GetMilestoneOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetMilestoneOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetMilestoneOutput_WorkloadId *smithy.Schema
-
-var GetMilestoneOutput_Milestone *smithy.Schema
-
-var GetProfileInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfileInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetProfileInput_ProfileArn *smithy.Schema
-
-var GetProfileInput_ProfileVersion *smithy.Schema
-
-var GetProfileOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfileOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetProfileOutput_Profile *smithy.Schema
-
-var GetProfileTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfileTemplateInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetProfileTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetProfileTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetProfileTemplateOutput_ProfileTemplate *smithy.Schema
-
-var GetReviewTemplateAnswerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateAnswerInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetReviewTemplateAnswerInput_TemplateArn *smithy.Schema
-
-var GetReviewTemplateAnswerInput_LensAlias *smithy.Schema
-
-var GetReviewTemplateAnswerInput_QuestionId *smithy.Schema
-
-var GetReviewTemplateAnswerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateAnswerOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetReviewTemplateAnswerOutput_TemplateArn *smithy.Schema
-
-var GetReviewTemplateAnswerOutput_LensAlias *smithy.Schema
-
-var GetReviewTemplateAnswerOutput_Answer *smithy.Schema
-
-var GetReviewTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetReviewTemplateInput_TemplateArn *smithy.Schema
-
-var GetReviewTemplateLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateLensReviewInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetReviewTemplateLensReviewInput_TemplateArn *smithy.Schema
-
-var GetReviewTemplateLensReviewInput_LensAlias *smithy.Schema
-
-var GetReviewTemplateLensReviewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateLensReviewOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetReviewTemplateLensReviewOutput_TemplateArn *smithy.Schema
-
-var GetReviewTemplateLensReviewOutput_LensReview *smithy.Schema
-
-var GetReviewTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetReviewTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetReviewTemplateOutput_ReviewTemplate *smithy.Schema
-
-var GetWorkloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetWorkloadInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetWorkloadInput_WorkloadId *smithy.Schema
-
-var GetWorkloadOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "GetWorkloadOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetWorkloadOutput_Workload *smithy.Schema
-
-var ImportLensInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImportLensInput",
-}, smithy.ShapeTypeStructure, 4)
-var ImportLensInput_LensAlias *smithy.Schema
-
-var ImportLensInput_JSONString *smithy.Schema
-
-var ImportLensInput_ClientRequestToken *smithy.Schema
-
-var ImportLensInput_Tags *smithy.Schema
-
-var ImportLensOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ImportLensOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ImportLensOutput_LensArn *smithy.Schema
-
-var ImportLensOutput_Status *smithy.Schema
-
-var ListAgentContextsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentContextsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAgentContextsRequest_profileArn *smithy.Schema
-
-var ListAgentContextsRequest_maxResults *smithy.Schema
-
-var ListAgentContextsRequest_nextToken *smithy.Schema
-
-var ListAgentContextsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentContextsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentContextsResponse_items *smithy.Schema
-
-var ListAgentContextsResponse_nextToken *smithy.Schema
-
-var ListAgentGoalsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentGoalsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAgentGoalsRequest_profileArn *smithy.Schema
-
-var ListAgentGoalsRequest_maxResults *smithy.Schema
-
-var ListAgentGoalsRequest_nextToken *smithy.Schema
-
-var ListAgentGoalsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentGoalsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentGoalsResponse_items *smithy.Schema
-
-var ListAgentGoalsResponse_nextToken *smithy.Schema
-
-var ListAgentProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentProfilesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentProfilesRequest_maxResults *smithy.Schema
-
-var ListAgentProfilesRequest_nextToken *smithy.Schema
-
-var ListAgentProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentProfilesResponse_items *smithy.Schema
-
-var ListAgentProfilesResponse_nextToken *smithy.Schema
-
-var ListAgentRecommendationGenerationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationGenerationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAgentRecommendationGenerationsRequest_profileArn *smithy.Schema
-
-var ListAgentRecommendationGenerationsRequest_recommendationType *smithy.Schema
-
-var ListAgentRecommendationGenerationsRequest_maxResults *smithy.Schema
-
-var ListAgentRecommendationGenerationsRequest_nextToken *smithy.Schema
-
-var ListAgentRecommendationGenerationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationGenerationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentRecommendationGenerationsResponse_items *smithy.Schema
-
-var ListAgentRecommendationGenerationsResponse_nextToken *smithy.Schema
-
-var ListAgentRecommendationItemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationItemsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAgentRecommendationItemsRequest_recommendationArn *smithy.Schema
-
-var ListAgentRecommendationItemsRequest_type *smithy.Schema
-
-var ListAgentRecommendationItemsRequest_maxResults *smithy.Schema
-
-var ListAgentRecommendationItemsRequest_nextToken *smithy.Schema
-
-var ListAgentRecommendationItemsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationItemsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentRecommendationItemsResponse_items *smithy.Schema
-
-var ListAgentRecommendationItemsResponse_nextToken *smithy.Schema
-
-var ListAgentRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAgentRecommendationsRequest_profileArn *smithy.Schema
-
-var ListAgentRecommendationsRequest_maxResults *smithy.Schema
-
-var ListAgentRecommendationsRequest_nextToken *smithy.Schema
-
-var ListAgentRecommendationsRequest_state *smithy.Schema
-
-var ListAgentRecommendationsRequest_pillar *smithy.Schema
-
-var ListAgentRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAgentRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgentRecommendationsResponse_items *smithy.Schema
-
-var ListAgentRecommendationsResponse_nextToken *smithy.Schema
-
-var ListAnswersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAnswersInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListAnswersInput_WorkloadId *smithy.Schema
-
-var ListAnswersInput_LensAlias *smithy.Schema
-
-var ListAnswersInput_PillarId *smithy.Schema
-
-var ListAnswersInput_MilestoneNumber *smithy.Schema
-
-var ListAnswersInput_NextToken *smithy.Schema
-
-var ListAnswersInput_MaxResults *smithy.Schema
-
-var ListAnswersInput_QuestionPriority *smithy.Schema
-
-var ListAnswersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListAnswersOutput",
-}, smithy.ShapeTypeStructure, 6)
-var ListAnswersOutput_WorkloadId *smithy.Schema
-
-var ListAnswersOutput_MilestoneNumber *smithy.Schema
-
-var ListAnswersOutput_LensAlias *smithy.Schema
-
-var ListAnswersOutput_LensArn *smithy.Schema
-
-var ListAnswersOutput_AnswerSummaries *smithy.Schema
-
-var ListAnswersOutput_NextToken *smithy.Schema
-
-var ListCheckDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckDetailsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListCheckDetailsInput_WorkloadId *smithy.Schema
-
-var ListCheckDetailsInput_NextToken *smithy.Schema
-
-var ListCheckDetailsInput_MaxResults *smithy.Schema
-
-var ListCheckDetailsInput_LensArn *smithy.Schema
-
-var ListCheckDetailsInput_PillarId *smithy.Schema
-
-var ListCheckDetailsInput_QuestionId *smithy.Schema
-
-var ListCheckDetailsInput_ChoiceId *smithy.Schema
-
-var ListCheckDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckDetailsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCheckDetailsOutput_CheckDetails *smithy.Schema
-
-var ListCheckDetailsOutput_NextToken *smithy.Schema
-
-var ListCheckSummariesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckSummariesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListCheckSummariesInput_WorkloadId *smithy.Schema
-
-var ListCheckSummariesInput_NextToken *smithy.Schema
-
-var ListCheckSummariesInput_MaxResults *smithy.Schema
-
-var ListCheckSummariesInput_LensArn *smithy.Schema
-
-var ListCheckSummariesInput_PillarId *smithy.Schema
-
-var ListCheckSummariesInput_QuestionId *smithy.Schema
-
-var ListCheckSummariesInput_ChoiceId *smithy.Schema
-
-var ListCheckSummariesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListCheckSummariesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCheckSummariesOutput_CheckSummaries *smithy.Schema
-
-var ListCheckSummariesOutput_NextToken *smithy.Schema
-
-var ListLensesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListLensesInput_NextToken *smithy.Schema
-
-var ListLensesInput_MaxResults *smithy.Schema
-
-var ListLensesInput_LensType *smithy.Schema
-
-var ListLensesInput_LensStatus *smithy.Schema
-
-var ListLensesInput_LensName *smithy.Schema
-
-var ListLensesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListLensesOutput_LensSummaries *smithy.Schema
-
-var ListLensesOutput_NextToken *smithy.Schema
-
-var ListLensReviewImprovementsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviewImprovementsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListLensReviewImprovementsInput_WorkloadId *smithy.Schema
-
-var ListLensReviewImprovementsInput_LensAlias *smithy.Schema
-
-var ListLensReviewImprovementsInput_PillarId *smithy.Schema
-
-var ListLensReviewImprovementsInput_MilestoneNumber *smithy.Schema
-
-var ListLensReviewImprovementsInput_NextToken *smithy.Schema
-
-var ListLensReviewImprovementsInput_MaxResults *smithy.Schema
-
-var ListLensReviewImprovementsInput_QuestionPriority *smithy.Schema
-
-var ListLensReviewImprovementsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviewImprovementsOutput",
-}, smithy.ShapeTypeStructure, 6)
-var ListLensReviewImprovementsOutput_WorkloadId *smithy.Schema
-
-var ListLensReviewImprovementsOutput_MilestoneNumber *smithy.Schema
-
-var ListLensReviewImprovementsOutput_LensAlias *smithy.Schema
-
-var ListLensReviewImprovementsOutput_LensArn *smithy.Schema
-
-var ListLensReviewImprovementsOutput_ImprovementSummaries *smithy.Schema
-
-var ListLensReviewImprovementsOutput_NextToken *smithy.Schema
-
-var ListLensReviewsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviewsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListLensReviewsInput_WorkloadId *smithy.Schema
-
-var ListLensReviewsInput_MilestoneNumber *smithy.Schema
-
-var ListLensReviewsInput_NextToken *smithy.Schema
-
-var ListLensReviewsInput_MaxResults *smithy.Schema
-
-var ListLensReviewsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensReviewsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListLensReviewsOutput_WorkloadId *smithy.Schema
-
-var ListLensReviewsOutput_MilestoneNumber *smithy.Schema
-
-var ListLensReviewsOutput_LensReviewSummaries *smithy.Schema
-
-var ListLensReviewsOutput_NextToken *smithy.Schema
-
-var ListLensSharesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensSharesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListLensSharesInput_LensAlias *smithy.Schema
-
-var ListLensSharesInput_SharedWithPrefix *smithy.Schema
-
-var ListLensSharesInput_NextToken *smithy.Schema
-
-var ListLensSharesInput_MaxResults *smithy.Schema
-
-var ListLensSharesInput_Status *smithy.Schema
-
-var ListLensSharesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListLensSharesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListLensSharesOutput_LensShareSummaries *smithy.Schema
-
-var ListLensSharesOutput_NextToken *smithy.Schema
-
-var ListMilestonesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListMilestonesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMilestonesInput_WorkloadId *smithy.Schema
-
-var ListMilestonesInput_NextToken *smithy.Schema
-
-var ListMilestonesInput_MaxResults *smithy.Schema
-
-var ListMilestonesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListMilestonesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMilestonesOutput_WorkloadId *smithy.Schema
-
-var ListMilestonesOutput_MilestoneSummaries *smithy.Schema
-
-var ListMilestonesOutput_NextToken *smithy.Schema
-
-var ListNotificationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListNotificationsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListNotificationsInput_WorkloadId *smithy.Schema
-
-var ListNotificationsInput_NextToken *smithy.Schema
-
-var ListNotificationsInput_MaxResults *smithy.Schema
-
-var ListNotificationsInput_ResourceArn *smithy.Schema
-
-var ListNotificationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListNotificationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListNotificationsOutput_NotificationSummaries *smithy.Schema
-
-var ListNotificationsOutput_NextToken *smithy.Schema
-
-var ListProfileNotificationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileNotificationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListProfileNotificationsInput_WorkloadId *smithy.Schema
-
-var ListProfileNotificationsInput_NextToken *smithy.Schema
-
-var ListProfileNotificationsInput_MaxResults *smithy.Schema
-
-var ListProfileNotificationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileNotificationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfileNotificationsOutput_NotificationSummaries *smithy.Schema
-
-var ListProfileNotificationsOutput_NextToken *smithy.Schema
-
-var ListProfileSharesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileSharesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListProfileSharesInput_ProfileArn *smithy.Schema
-
-var ListProfileSharesInput_SharedWithPrefix *smithy.Schema
-
-var ListProfileSharesInput_NextToken *smithy.Schema
-
-var ListProfileSharesInput_MaxResults *smithy.Schema
-
-var ListProfileSharesInput_Status *smithy.Schema
-
-var ListProfileSharesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfileSharesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfileSharesOutput_ProfileShareSummaries *smithy.Schema
-
-var ListProfileSharesOutput_NextToken *smithy.Schema
-
-var ListProfilesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfilesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListProfilesInput_ProfileNamePrefix *smithy.Schema
-
-var ListProfilesInput_ProfileOwnerType *smithy.Schema
-
-var ListProfilesInput_NextToken *smithy.Schema
-
-var ListProfilesInput_MaxResults *smithy.Schema
-
-var ListProfilesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListProfilesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfilesOutput_ProfileSummaries *smithy.Schema
-
-var ListProfilesOutput_NextToken *smithy.Schema
-
-var ListReviewTemplateAnswersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplateAnswersInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListReviewTemplateAnswersInput_TemplateArn *smithy.Schema
-
-var ListReviewTemplateAnswersInput_LensAlias *smithy.Schema
-
-var ListReviewTemplateAnswersInput_PillarId *smithy.Schema
-
-var ListReviewTemplateAnswersInput_NextToken *smithy.Schema
-
-var ListReviewTemplateAnswersInput_MaxResults *smithy.Schema
-
-var ListReviewTemplateAnswersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplateAnswersOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListReviewTemplateAnswersOutput_TemplateArn *smithy.Schema
-
-var ListReviewTemplateAnswersOutput_LensAlias *smithy.Schema
-
-var ListReviewTemplateAnswersOutput_AnswerSummaries *smithy.Schema
-
-var ListReviewTemplateAnswersOutput_NextToken *smithy.Schema
-
-var ListReviewTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplatesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReviewTemplatesInput_NextToken *smithy.Schema
-
-var ListReviewTemplatesInput_MaxResults *smithy.Schema
-
-var ListReviewTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListReviewTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReviewTemplatesOutput_ReviewTemplates *smithy.Schema
-
-var ListReviewTemplatesOutput_NextToken *smithy.Schema
-
-var ListShareInvitationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListShareInvitationsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListShareInvitationsInput_WorkloadNamePrefix *smithy.Schema
-
-var ListShareInvitationsInput_LensNamePrefix *smithy.Schema
-
-var ListShareInvitationsInput_ShareResourceType *smithy.Schema
-
-var ListShareInvitationsInput_NextToken *smithy.Schema
-
-var ListShareInvitationsInput_MaxResults *smithy.Schema
-
-var ListShareInvitationsInput_ProfileNamePrefix *smithy.Schema
-
-var ListShareInvitationsInput_TemplateNamePrefix *smithy.Schema
-
-var ListShareInvitationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListShareInvitationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListShareInvitationsOutput_ShareInvitationSummaries *smithy.Schema
-
-var ListShareInvitationsOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_WorkloadArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var ListTemplateSharesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTemplateSharesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListTemplateSharesInput_TemplateArn *smithy.Schema
-
-var ListTemplateSharesInput_SharedWithPrefix *smithy.Schema
-
-var ListTemplateSharesInput_NextToken *smithy.Schema
-
-var ListTemplateSharesInput_MaxResults *smithy.Schema
-
-var ListTemplateSharesInput_Status *smithy.Schema
-
-var ListTemplateSharesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListTemplateSharesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTemplateSharesOutput_TemplateArn *smithy.Schema
-
-var ListTemplateSharesOutput_TemplateShareSummaries *smithy.Schema
-
-var ListTemplateSharesOutput_NextToken *smithy.Schema
-
-var ListWorkloadSharesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloadSharesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListWorkloadSharesInput_WorkloadId *smithy.Schema
-
-var ListWorkloadSharesInput_SharedWithPrefix *smithy.Schema
-
-var ListWorkloadSharesInput_NextToken *smithy.Schema
-
-var ListWorkloadSharesInput_MaxResults *smithy.Schema
-
-var ListWorkloadSharesInput_Status *smithy.Schema
-
-var ListWorkloadSharesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloadSharesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListWorkloadSharesOutput_WorkloadId *smithy.Schema
-
-var ListWorkloadSharesOutput_WorkloadShareSummaries *smithy.Schema
-
-var ListWorkloadSharesOutput_NextToken *smithy.Schema
-
-var ListWorkloadsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloadsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListWorkloadsInput_WorkloadNamePrefix *smithy.Schema
-
-var ListWorkloadsInput_NextToken *smithy.Schema
-
-var ListWorkloadsInput_MaxResults *smithy.Schema
-
-var ListWorkloadsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "ListWorkloadsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkloadsOutput_WorkloadSummaries *smithy.Schema
-
-var ListWorkloadsOutput_NextToken *smithy.Schema
-
-var PutAgentRecommendationFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PutAgentRecommendationFeedbackRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutAgentRecommendationFeedbackRequest_recommendationArn *smithy.Schema
-
-var PutAgentRecommendationFeedbackRequest_type *smithy.Schema
-
-var PutAgentRecommendationFeedbackRequest_feedbackCategory *smithy.Schema
-
-var PutAgentRecommendationFeedbackRequest_comments *smithy.Schema
-
-var PutAgentRecommendationFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "PutAgentRecommendationFeedbackResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartAgentRecommendationGenerationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "StartAgentRecommendationGenerationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartAgentRecommendationGenerationRequest_profileArn *smithy.Schema
-
-var StartAgentRecommendationGenerationRequest_types *smithy.Schema
-
-var StartAgentRecommendationGenerationRequest_name *smithy.Schema
-
-var StartAgentRecommendationGenerationRequest_additionalContext *smithy.Schema
-
-var StartAgentRecommendationGenerationRequest_scope *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "StartAgentRecommendationGenerationResponse",
-}, smithy.ShapeTypeStructure, 9)
-var StartAgentRecommendationGenerationResponse_id *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_profileArn *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_name *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_status *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_estimatedCompletionTime *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_createdBy *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_createdAt *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_lastModifiedBy *smithy.Schema
-
-var StartAgentRecommendationGenerationResponse_lastModifiedAt *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_WorkloadArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_WorkloadArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAgentContextRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentContextRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateAgentContextRequest_clientToken *smithy.Schema
-
-var UpdateAgentContextRequest_profileArn *smithy.Schema
-
-var UpdateAgentContextRequest_id *smithy.Schema
-
-var UpdateAgentContextRequest_title *smithy.Schema
-
-var UpdateAgentContextRequest_content *smithy.Schema
-
-var UpdateAgentContextResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentContextResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAgentContextResponse_context *smithy.Schema
-
-var UpdateAgentGoalRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentGoalRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateAgentGoalRequest_clientToken *smithy.Schema
-
-var UpdateAgentGoalRequest_profileArn *smithy.Schema
-
-var UpdateAgentGoalRequest_id *smithy.Schema
-
-var UpdateAgentGoalRequest_pillars *smithy.Schema
-
-var UpdateAgentGoalRequest_title *smithy.Schema
-
-var UpdateAgentGoalRequest_description *smithy.Schema
-
-var UpdateAgentGoalResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentGoalResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAgentGoalResponse_goal *smithy.Schema
-
-var UpdateAgentProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentProfileRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateAgentProfileRequest_clientToken *smithy.Schema
-
-var UpdateAgentProfileRequest_profileArn *smithy.Schema
-
-var UpdateAgentProfileRequest_displayName *smithy.Schema
-
-var UpdateAgentProfileRequest_description *smithy.Schema
-
-var UpdateAgentProfileRequest_executionRoleArn *smithy.Schema
-
-var UpdateAgentProfileRequest_aggregationConfiguration *smithy.Schema
-
-var UpdateAgentProfileRequest_businessOverview *smithy.Schema
-
-var UpdateAgentProfileRequest_pillars *smithy.Schema
-
-var UpdateAgentProfileRequest_deletionProtection *smithy.Schema
-
-var UpdateAgentProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentProfileResponse",
-}, smithy.ShapeTypeStructure, 17)
-var UpdateAgentProfileResponse_name *smithy.Schema
-
-var UpdateAgentProfileResponse_displayName *smithy.Schema
-
-var UpdateAgentProfileResponse_description *smithy.Schema
-
-var UpdateAgentProfileResponse_businessOverview *smithy.Schema
-
-var UpdateAgentProfileResponse_pillars *smithy.Schema
-
-var UpdateAgentProfileResponse_deletionProtection *smithy.Schema
-
-var UpdateAgentProfileResponse_executionRoleArn *smithy.Schema
-
-var UpdateAgentProfileResponse_aggregationConfiguration *smithy.Schema
-
-var UpdateAgentProfileResponse_arn *smithy.Schema
-
-var UpdateAgentProfileResponse_eligibleForScheduledGeneration *smithy.Schema
-
-var UpdateAgentProfileResponse_eligibleForArchitectureGeneration *smithy.Schema
-
-var UpdateAgentProfileResponse_fieldErrors *smithy.Schema
-
-var UpdateAgentProfileResponse_tags *smithy.Schema
-
-var UpdateAgentProfileResponse_createdBy *smithy.Schema
-
-var UpdateAgentProfileResponse_createdAt *smithy.Schema
-
-var UpdateAgentProfileResponse_lastModifiedBy *smithy.Schema
-
-var UpdateAgentProfileResponse_lastModifiedAt *smithy.Schema
-
-var UpdateAgentRecommendationStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentRecommendationStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAgentRecommendationStatusRequest_recommendationArn *smithy.Schema
-
-var UpdateAgentRecommendationStatusRequest_status *smithy.Schema
-
-var UpdateAgentRecommendationStatusRequest_updateReason *smithy.Schema
-
-var UpdateAgentRecommendationStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAgentRecommendationStatusResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAnswerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAnswerInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateAnswerInput_WorkloadId *smithy.Schema
-
-var UpdateAnswerInput_LensAlias *smithy.Schema
-
-var UpdateAnswerInput_QuestionId *smithy.Schema
-
-var UpdateAnswerInput_SelectedChoices *smithy.Schema
-
-var UpdateAnswerInput_ChoiceUpdates *smithy.Schema
-
-var UpdateAnswerInput_Notes *smithy.Schema
-
-var UpdateAnswerInput_IsApplicable *smithy.Schema
-
-var UpdateAnswerInput_Reason *smithy.Schema
-
-var UpdateAnswerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateAnswerOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAnswerOutput_WorkloadId *smithy.Schema
-
-var UpdateAnswerOutput_LensAlias *smithy.Schema
-
-var UpdateAnswerOutput_LensArn *smithy.Schema
-
-var UpdateAnswerOutput_Answer *smithy.Schema
-
-var UpdateGlobalSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateGlobalSettingsInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateGlobalSettingsInput_OrganizationSharingStatus *smithy.Schema
-
-var UpdateGlobalSettingsInput_DiscoveryIntegrationStatus *smithy.Schema
-
-var UpdateGlobalSettingsInput_JiraConfiguration *smithy.Schema
-
-var UpdateIntegrationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateIntegrationInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateIntegrationInput_WorkloadId *smithy.Schema
-
-var UpdateIntegrationInput_ClientRequestToken *smithy.Schema
-
-var UpdateIntegrationInput_IntegratingService *smithy.Schema
-
-var UpdateLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateLensReviewInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateLensReviewInput_WorkloadId *smithy.Schema
-
-var UpdateLensReviewInput_LensAlias *smithy.Schema
-
-var UpdateLensReviewInput_LensNotes *smithy.Schema
-
-var UpdateLensReviewInput_PillarNotes *smithy.Schema
-
-var UpdateLensReviewInput_JiraConfiguration *smithy.Schema
-
-var UpdateLensReviewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateLensReviewOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateLensReviewOutput_WorkloadId *smithy.Schema
-
-var UpdateLensReviewOutput_LensReview *smithy.Schema
-
-var UpdateProfileInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateProfileInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateProfileInput_ProfileArn *smithy.Schema
-
-var UpdateProfileInput_ProfileDescription *smithy.Schema
-
-var UpdateProfileInput_ProfileQuestions *smithy.Schema
-
-var UpdateProfileOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateProfileOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProfileOutput_Profile *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateAnswerInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateReviewTemplateAnswerInput_TemplateArn *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_LensAlias *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_QuestionId *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_SelectedChoices *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_ChoiceUpdates *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_Notes *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_IsApplicable *smithy.Schema
-
-var UpdateReviewTemplateAnswerInput_Reason *smithy.Schema
-
-var UpdateReviewTemplateAnswerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateAnswerOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateReviewTemplateAnswerOutput_TemplateArn *smithy.Schema
-
-var UpdateReviewTemplateAnswerOutput_LensAlias *smithy.Schema
-
-var UpdateReviewTemplateAnswerOutput_Answer *smithy.Schema
-
-var UpdateReviewTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateReviewTemplateInput_TemplateArn *smithy.Schema
-
-var UpdateReviewTemplateInput_TemplateName *smithy.Schema
-
-var UpdateReviewTemplateInput_Description *smithy.Schema
-
-var UpdateReviewTemplateInput_Notes *smithy.Schema
-
-var UpdateReviewTemplateInput_LensesToAssociate *smithy.Schema
-
-var UpdateReviewTemplateInput_LensesToDisassociate *smithy.Schema
-
-var UpdateReviewTemplateLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateLensReviewInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateReviewTemplateLensReviewInput_TemplateArn *smithy.Schema
-
-var UpdateReviewTemplateLensReviewInput_LensAlias *smithy.Schema
-
-var UpdateReviewTemplateLensReviewInput_LensNotes *smithy.Schema
-
-var UpdateReviewTemplateLensReviewInput_PillarNotes *smithy.Schema
-
-var UpdateReviewTemplateLensReviewOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateLensReviewOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateReviewTemplateLensReviewOutput_TemplateArn *smithy.Schema
-
-var UpdateReviewTemplateLensReviewOutput_LensReview *smithy.Schema
-
-var UpdateReviewTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateReviewTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateReviewTemplateOutput_ReviewTemplate *smithy.Schema
-
-var UpdateShareInvitationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateShareInvitationInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateShareInvitationInput_ShareInvitationId *smithy.Schema
-
-var UpdateShareInvitationInput_ShareInvitationAction *smithy.Schema
-
-var UpdateShareInvitationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateShareInvitationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateShareInvitationOutput_ShareInvitation *smithy.Schema
-
-var UpdateWorkloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkloadInput",
-}, smithy.ShapeTypeStructure, 18)
-var UpdateWorkloadInput_WorkloadId *smithy.Schema
-
-var UpdateWorkloadInput_WorkloadName *smithy.Schema
-
-var UpdateWorkloadInput_Description *smithy.Schema
-
-var UpdateWorkloadInput_Environment *smithy.Schema
-
-var UpdateWorkloadInput_AccountIds *smithy.Schema
-
-var UpdateWorkloadInput_AwsRegions *smithy.Schema
-
-var UpdateWorkloadInput_NonAwsRegions *smithy.Schema
-
-var UpdateWorkloadInput_PillarPriorities *smithy.Schema
-
-var UpdateWorkloadInput_ArchitecturalDesign *smithy.Schema
-
-var UpdateWorkloadInput_ReviewOwner *smithy.Schema
-
-var UpdateWorkloadInput_IsReviewOwnerUpdateAcknowledged *smithy.Schema
-
-var UpdateWorkloadInput_IndustryType *smithy.Schema
-
-var UpdateWorkloadInput_Industry *smithy.Schema
-
-var UpdateWorkloadInput_Notes *smithy.Schema
-
-var UpdateWorkloadInput_ImprovementStatus *smithy.Schema
-
-var UpdateWorkloadInput_DiscoveryConfig *smithy.Schema
-
-var UpdateWorkloadInput_Applications *smithy.Schema
-
-var UpdateWorkloadInput_JiraConfiguration *smithy.Schema
-
-var UpdateWorkloadOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkloadOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWorkloadOutput_Workload *smithy.Schema
-
-var UpdateWorkloadShareInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkloadShareInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateWorkloadShareInput_ShareId *smithy.Schema
-
-var UpdateWorkloadShareInput_WorkloadId *smithy.Schema
-
-var UpdateWorkloadShareInput_PermissionType *smithy.Schema
-
-var UpdateWorkloadShareOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpdateWorkloadShareOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateWorkloadShareOutput_WorkloadId *smithy.Schema
-
-var UpdateWorkloadShareOutput_WorkloadShare *smithy.Schema
-
-var UpgradeLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeLensReviewInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpgradeLensReviewInput_WorkloadId *smithy.Schema
-
-var UpgradeLensReviewInput_LensAlias *smithy.Schema
-
-var UpgradeLensReviewInput_MilestoneName *smithy.Schema
-
-var UpgradeLensReviewInput_ClientRequestToken *smithy.Schema
-
-var UpgradeProfileVersionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeProfileVersionInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpgradeProfileVersionInput_WorkloadId *smithy.Schema
-
-var UpgradeProfileVersionInput_ProfileArn *smithy.Schema
-
-var UpgradeProfileVersionInput_MilestoneName *smithy.Schema
-
-var UpgradeProfileVersionInput_ClientRequestToken *smithy.Schema
-
-var UpgradeReviewTemplateLensReviewInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.wellarchitected",
-	Name:      "UpgradeReviewTemplateLensReviewInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpgradeReviewTemplateLensReviewInput_TemplateArn *smithy.Schema
-
-var UpgradeReviewTemplateLensReviewInput_LensAlias *smithy.Schema
-
-var UpgradeReviewTemplateLensReviewInput_ClientRequestToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ExceptionMessage)
-
-	AccountJiraIssueManagementStatus_ENABLED = AccountJiraIssueManagementStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	AccountJiraIssueManagementStatus_DISABLED = AccountJiraIssueManagementStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	IssueManagementType_AUTO = IssueManagementType.AddMember("AUTO", smithyprelude.Unit)
-
-	IssueManagementType_MANUAL = IssueManagementType.AddMember("MANUAL", smithyprelude.Unit)
-
-	IntegrationStatusInput_NOT_CONFIGURED = IntegrationStatusInput.AddMember("NOT_CONFIGURED", smithyprelude.Unit)
-
-	AccountJiraConfigurationInput_IssueManagementStatus = AccountJiraConfigurationInput.AddMember("IssueManagementStatus", AccountJiraIssueManagementStatus)
-
-	AccountJiraConfigurationInput_IssueManagementType = AccountJiraConfigurationInput.AddMember("IssueManagementType", IssueManagementType)
-
-	AccountJiraConfigurationInput_JiraProjectKey = AccountJiraConfigurationInput.AddMember("JiraProjectKey", _JiraProjectKey)
-
-	AccountJiraConfigurationInput_IntegrationStatus = AccountJiraConfigurationInput.AddMember("IntegrationStatus", IntegrationStatusInput)
-
-	IntegrationStatus_CONFIGURED = IntegrationStatus.AddMember("CONFIGURED", smithyprelude.Unit)
-
-	IntegrationStatus_NOT_CONFIGURED = IntegrationStatus.AddMember("NOT_CONFIGURED", smithyprelude.Unit)
-
-	AccountJiraConfigurationOutput_IntegrationStatus = AccountJiraConfigurationOutput.AddMember("IntegrationStatus", IntegrationStatus)
-
-	AccountJiraConfigurationOutput_IssueManagementStatus = AccountJiraConfigurationOutput.AddMember("IssueManagementStatus", AccountJiraIssueManagementStatus)
-
-	AccountJiraConfigurationOutput_IssueManagementType = AccountJiraConfigurationOutput.AddMember("IssueManagementType", IssueManagementType)
-
-	AccountJiraConfigurationOutput_Subdomain = AccountJiraConfigurationOutput.AddMember("Subdomain", _Subdomain)
-
-	AccountJiraConfigurationOutput_JiraProjectKey = AccountJiraConfigurationOutput.AddMember("JiraProjectKey", _JiraProjectKey)
-
-	AccountJiraConfigurationOutput_StatusMessage = AccountJiraConfigurationOutput.AddMember("StatusMessage", _StatusMessage)
-
-	CheckStatus_OKAY = CheckStatus.AddMember("OKAY", smithyprelude.Unit)
-
-	CheckStatus_WARNING = CheckStatus.AddMember("WARNING", smithyprelude.Unit)
-
-	CheckStatus_ERROR = CheckStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	CheckStatus_NOT_AVAILABLE = CheckStatus.AddMember("NOT_AVAILABLE", smithyprelude.Unit)
-
-	CheckStatus_FETCH_FAILED = CheckStatus.AddMember("FETCH_FAILED", smithyprelude.Unit)
-
-	_AccountSummary_key = _AccountSummary.AddMember("key", CheckStatus)
-
-	_AccountSummary_value = _AccountSummary.AddMember("value", _CheckStatusCount)
-
-	AdditionalResourceType_HELPFUL_RESOURCE = AdditionalResourceType.AddMember("HELPFUL_RESOURCE", smithyprelude.Unit)
-
-	AdditionalResourceType_IMPROVEMENT_PLAN = AdditionalResourceType.AddMember("IMPROVEMENT_PLAN", smithyprelude.Unit)
-
-	ChoiceContent_DisplayText = ChoiceContent.AddMember("DisplayText", _ChoiceContentDisplayText)
-
-	ChoiceContent_Url = ChoiceContent.AddMember("Url", _ChoiceContentUrl)
-
-	_Urls_member = _Urls.AddMember("member", ChoiceContent)
-
-	AdditionalResources_Type = AdditionalResources.AddMember("Type", AdditionalResourceType)
-
-	AdditionalResources_Content = AdditionalResources.AddMember("Content", _Urls)
-
-	_AdditionalResourcesList_member = _AdditionalResourcesList.AddMember("member", AdditionalResources)
-
-	Pillar_COST_OPTIMIZATION = Pillar.AddMember("COST_OPTIMIZATION", smithyprelude.Unit)
-
-	Pillar_SECURITY = Pillar.AddMember("SECURITY", smithyprelude.Unit)
-
-	Pillar_RESILIENCE = Pillar.AddMember("RESILIENCE", smithyprelude.Unit)
-
-	Pillar_PERFORMANCE = Pillar.AddMember("PERFORMANCE", smithyprelude.Unit)
-
-	Pillar_OPERATIONAL_EXCELLENCE = Pillar.AddMember("OPERATIONAL_EXCELLENCE", smithyprelude.Unit)
-
-	_Pillars_member = _Pillars.AddMember("member", Pillar)
-
-	_Regions_member = _Regions.AddMember("member", _Region)
-
-	AggregationConfiguration_accountId = AggregationConfiguration.AddMember("accountId", _AccountId)
-
-	AggregationConfiguration_regions = AggregationConfiguration.AddMember("regions", _Regions)
-
-	AggregationConfiguration_accessRoleArn = AggregationConfiguration.AddMember("accessRoleArn", _RoleArn)
-
-	_AggregationConfigurations_member = _AggregationConfigurations.AddMember("member", AggregationConfiguration)
-
-	_FieldErrors_key = _FieldErrors.AddMember("key", _FieldErrorPath)
-
-	_FieldErrors_value = _FieldErrors.AddMember("value", _FieldErrorMessage)
-
-	Tag_key = Tag.AddMember("key", smithyprelude.String)
-
-	Tag_value = Tag.AddMember("value", smithyprelude.String)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	AgentProfileSummary_name = AgentProfileSummary.AddMember("name", smithyprelude.String)
-
-	AgentProfileSummary_displayName = AgentProfileSummary.AddMember("displayName", _SensitiveString)
-
-	AgentProfileSummary_description = AgentProfileSummary.AddMember("description", _SensitiveString)
-
-	AgentProfileSummary_businessOverview = AgentProfileSummary.AddMember("businessOverview", _SensitiveString)
-
-	AgentProfileSummary_pillars = AgentProfileSummary.AddMember("pillars", _Pillars)
-
-	AgentProfileSummary_deletionProtection = AgentProfileSummary.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	AgentProfileSummary_executionRoleArn = AgentProfileSummary.AddMember("executionRoleArn", _RoleArn)
-
-	AgentProfileSummary_aggregationConfiguration = AgentProfileSummary.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	AgentProfileSummary_arn = AgentProfileSummary.AddMember("arn", _AgentProfileArn)
-
-	AgentProfileSummary_eligibleForScheduledGeneration = AgentProfileSummary.AddMember("eligibleForScheduledGeneration", smithyprelude.Boolean)
-
-	AgentProfileSummary_eligibleForArchitectureGeneration = AgentProfileSummary.AddMember("eligibleForArchitectureGeneration", smithyprelude.Boolean)
-
-	AgentProfileSummary_fieldErrors = AgentProfileSummary.AddMember("fieldErrors", _FieldErrors)
-
-	AgentProfileSummary_tags = AgentProfileSummary.AddMember("tags", _Tags)
-
-	AgentProfileSummary_createdBy = AgentProfileSummary.AddMember("createdBy", smithyprelude.String)
-
-	AgentProfileSummary_createdAt = AgentProfileSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentProfileSummary_lastModifiedBy = AgentProfileSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	AgentProfileSummary_lastModifiedAt = AgentProfileSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_AgentProfileSummaries_member = _AgentProfileSummaries.AddMember("member", AgentProfileSummary)
-
-	GenerationStatus_QUEUED = GenerationStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	GenerationStatus_IN_PROGRESS = GenerationStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	GenerationStatus_COMPLETED = GenerationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	GenerationStatus_ERROR = GenerationStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	AgentRecommendationGenerationSummary_id = AgentRecommendationGenerationSummary.AddMember("id", _UUID)
-
-	AgentRecommendationGenerationSummary_profileArn = AgentRecommendationGenerationSummary.AddMember("profileArn", _AgentProfileArn)
-
-	AgentRecommendationGenerationSummary_name = AgentRecommendationGenerationSummary.AddMember("name", smithyprelude.String)
-
-	AgentRecommendationGenerationSummary_status = AgentRecommendationGenerationSummary.AddMember("status", GenerationStatus)
-
-	AgentRecommendationGenerationSummary_estimatedCompletionTime = AgentRecommendationGenerationSummary.AddMember("estimatedCompletionTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentRecommendationGenerationSummary_createdBy = AgentRecommendationGenerationSummary.AddMember("createdBy", smithyprelude.String)
-
-	AgentRecommendationGenerationSummary_createdAt = AgentRecommendationGenerationSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentRecommendationGenerationSummary_lastModifiedBy = AgentRecommendationGenerationSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	AgentRecommendationGenerationSummary_lastModifiedAt = AgentRecommendationGenerationSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_AgentRecommendationGenerationSummaries_member = _AgentRecommendationGenerationSummaries.AddMember("member", AgentRecommendationGenerationSummary)
-
-	RecommendationItemType_AWS_RESOURCE = RecommendationItemType.AddMember("AWS_RESOURCE", smithyprelude.Unit)
-
-	RecommendationItemType_RECOMMENDATION = RecommendationItemType.AddMember("RECOMMENDATION", smithyprelude.Unit)
-
-	AgentRecommendationItemSummary_id = AgentRecommendationItemSummary.AddMember("id", smithyprelude.String)
-
-	AgentRecommendationItemSummary_recommendationArn = AgentRecommendationItemSummary.AddMember("recommendationArn", _RecommendationArn)
-
-	AgentRecommendationItemSummary_type = AgentRecommendationItemSummary.AddMember("type", RecommendationItemType)
-
-	AgentRecommendationItemSummary_metadata = AgentRecommendationItemSummary.AddMember("metadata", smithyprelude.Document)
-
-	AgentRecommendationItemSummary_createdBy = AgentRecommendationItemSummary.AddMember("createdBy", smithyprelude.String)
-
-	AgentRecommendationItemSummary_createdAt = AgentRecommendationItemSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentRecommendationItemSummary_lastModifiedBy = AgentRecommendationItemSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	AgentRecommendationItemSummary_lastModifiedAt = AgentRecommendationItemSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_AgentRecommendationItemSummaries_member = _AgentRecommendationItemSummaries.AddMember("member", AgentRecommendationItemSummary)
-
-	RemediationType_AUTO_REMEDIATION = RemediationType.AddMember("AUTO_REMEDIATION", smithyprelude.Unit)
-
-	RemediationType_CONSOLE = RemediationType.AddMember("CONSOLE", smithyprelude.Unit)
-
-	RemediationType_CLI = RemediationType.AddMember("CLI", smithyprelude.Unit)
-
-	RemediationType_SDK = RemediationType.AddMember("SDK", smithyprelude.Unit)
-
-	RemediationType_IAC = RemediationType.AddMember("IAC", smithyprelude.Unit)
-
-	RemediationType_MCP = RemediationType.AddMember("MCP", smithyprelude.Unit)
-
-	RemediationStep_title = RemediationStep.AddMember("title", _SensitiveString)
-
-	RemediationStep_content = RemediationStep.AddMember("content", _SensitiveString)
-
-	_RemediationSteps_member = _RemediationSteps.AddMember("member", RemediationStep)
-
-	ResourceLink_url = ResourceLink.AddMember("url", smithyprelude.String)
-
-	ResourceLink_title = ResourceLink.AddMember("title", smithyprelude.String)
-
-	_ResourceLinks_member = _ResourceLinks.AddMember("member", ResourceLink)
-
-	AgentRecommendationRemediation_recommendationArn = AgentRecommendationRemediation.AddMember("recommendationArn", _RecommendationArn)
-
-	AgentRecommendationRemediation_type = AgentRecommendationRemediation.AddMember("type", RemediationType)
-
-	AgentRecommendationRemediation_steps = AgentRecommendationRemediation.AddMember("steps", _RemediationSteps)
-
-	AgentRecommendationRemediation_resourceLinks = AgentRecommendationRemediation.AddMember("resourceLinks", _ResourceLinks)
-
-	AgentRecommendationRemediation_createdBy = AgentRecommendationRemediation.AddMember("createdBy", smithyprelude.String)
-
-	AgentRecommendationRemediation_createdAt = AgentRecommendationRemediation.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentRecommendationRemediation_lastModifiedBy = AgentRecommendationRemediation.AddMember("lastModifiedBy", smithyprelude.String)
-
-	AgentRecommendationRemediation_lastModifiedAt = AgentRecommendationRemediation.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_AgentRecommendationRemediations_member = _AgentRecommendationRemediations.AddMember("member", AgentRecommendationRemediation)
-
-	RecommendationType_RESOURCE = RecommendationType.AddMember("RESOURCE", smithyprelude.Unit)
-
-	RecommendationType_ARCHITECTURE = RecommendationType.AddMember("ARCHITECTURE", smithyprelude.Unit)
-
-	RecommendationType_APPLICATION = RecommendationType.AddMember("APPLICATION", smithyprelude.Unit)
-
-	Priority_HIGH = Priority.AddMember("HIGH", smithyprelude.Unit)
-
-	Priority_MEDIUM = Priority.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Priority_LOW = Priority.AddMember("LOW", smithyprelude.Unit)
-
-	Effort_LARGE = Effort.AddMember("LARGE", smithyprelude.Unit)
-
-	Effort_MEDIUM = Effort.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Effort_SMALL = Effort.AddMember("SMALL", smithyprelude.Unit)
-
-	RecommendationStatus_ACTIVE = RecommendationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RecommendationStatus_SUPPRESSED = RecommendationStatus.AddMember("SUPPRESSED", smithyprelude.Unit)
-
-	RecommendationStatus_COMPLETED = RecommendationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	RecommendationState_OPEN = RecommendationState.AddMember("OPEN", smithyprelude.Unit)
-
-	RecommendationState_CLOSED = RecommendationState.AddMember("CLOSED", smithyprelude.Unit)
-
-	ImpactCategory_HIGH = ImpactCategory.AddMember("HIGH", smithyprelude.Unit)
-
-	ImpactCategory_MEDIUM = ImpactCategory.AddMember("MEDIUM", smithyprelude.Unit)
-
-	ImpactCategory_LOW = ImpactCategory.AddMember("LOW", smithyprelude.Unit)
-
-	Roi_estimate = Roi.AddMember("estimate", smithyprelude.String)
-
-	Roi_detail = Roi.AddMember("detail", smithyprelude.String)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	AgentRecommendationSummary_recommendationArn = AgentRecommendationSummary.AddMember("recommendationArn", _RecommendationArn)
-
-	AgentRecommendationSummary_profileArn = AgentRecommendationSummary.AddMember("profileArn", _AgentProfileArn)
-
-	AgentRecommendationSummary_generationId = AgentRecommendationSummary.AddMember("generationId", _UUID)
-
-	AgentRecommendationSummary_title = AgentRecommendationSummary.AddMember("title", _SensitiveString)
-
-	AgentRecommendationSummary_description = AgentRecommendationSummary.AddMember("description", _SensitiveString)
-
-	AgentRecommendationSummary_type = AgentRecommendationSummary.AddMember("type", RecommendationType)
-
-	AgentRecommendationSummary_pillar = AgentRecommendationSummary.AddMember("pillar", Pillar)
-
-	AgentRecommendationSummary_priority = AgentRecommendationSummary.AddMember("priority", Priority)
-
-	AgentRecommendationSummary_effort = AgentRecommendationSummary.AddMember("effort", Effort)
-
-	AgentRecommendationSummary_status = AgentRecommendationSummary.AddMember("status", RecommendationStatus)
-
-	AgentRecommendationSummary_state = AgentRecommendationSummary.AddMember("state", RecommendationState)
-
-	AgentRecommendationSummary_updateReason = AgentRecommendationSummary.AddMember("updateReason", _SensitiveString)
-
-	AgentRecommendationSummary_impact = AgentRecommendationSummary.AddMember("impact", ImpactCategory)
-
-	AgentRecommendationSummary_roi = AgentRecommendationSummary.AddMember("roi", Roi)
-
-	AgentRecommendationSummary_numberOfResources = AgentRecommendationSummary.AddMember("numberOfResources", smithyprelude.Integer)
-
-	AgentRecommendationSummary_awsServices = AgentRecommendationSummary.AddMember("awsServices", _StringList)
-
-	AgentRecommendationSummary_businessUnits = AgentRecommendationSummary.AddMember("businessUnits", _StringList)
-
-	AgentRecommendationSummary_applications = AgentRecommendationSummary.AddMember("applications", _StringList)
-
-	AgentRecommendationSummary_createdBy = AgentRecommendationSummary.AddMember("createdBy", smithyprelude.String)
-
-	AgentRecommendationSummary_createdAt = AgentRecommendationSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AgentRecommendationSummary_lastModifiedBy = AgentRecommendationSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	AgentRecommendationSummary_lastModifiedAt = AgentRecommendationSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_AgentRecommendationSummaries_member = _AgentRecommendationSummaries.AddMember("member", AgentRecommendationSummary)
-
-	Choice_ChoiceId = Choice.AddMember("ChoiceId", _ChoiceId)
-
-	Choice_Title = Choice.AddMember("Title", _ChoiceTitle)
-
-	Choice_Description = Choice.AddMember("Description", _ChoiceDescription)
-
-	Choice_HelpfulResource = Choice.AddMember("HelpfulResource", ChoiceContent)
-
-	Choice_ImprovementPlan = Choice.AddMember("ImprovementPlan", ChoiceContent)
-
-	Choice_AdditionalResources = Choice.AddMember("AdditionalResources", _AdditionalResourcesList)
-
-	_Choices_member = _Choices.AddMember("member", Choice)
-
-	_SelectedChoices_member = _SelectedChoices.AddMember("member", _ChoiceId)
-
-	ChoiceStatus_SELECTED = ChoiceStatus.AddMember("SELECTED", smithyprelude.Unit)
-
-	ChoiceStatus_NOT_APPLICABLE = ChoiceStatus.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	ChoiceStatus_UNSELECTED = ChoiceStatus.AddMember("UNSELECTED", smithyprelude.Unit)
-
-	ChoiceReason_OUT_OF_SCOPE = ChoiceReason.AddMember("OUT_OF_SCOPE", smithyprelude.Unit)
-
-	ChoiceReason_BUSINESS_PRIORITIES = ChoiceReason.AddMember("BUSINESS_PRIORITIES", smithyprelude.Unit)
-
-	ChoiceReason_ARCHITECTURE_CONSTRAINTS = ChoiceReason.AddMember("ARCHITECTURE_CONSTRAINTS", smithyprelude.Unit)
-
-	ChoiceReason_OTHER = ChoiceReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ChoiceReason_NONE = ChoiceReason.AddMember("NONE", smithyprelude.Unit)
-
-	ChoiceAnswer_ChoiceId = ChoiceAnswer.AddMember("ChoiceId", _ChoiceId)
-
-	ChoiceAnswer_Status = ChoiceAnswer.AddMember("Status", ChoiceStatus)
-
-	ChoiceAnswer_Reason = ChoiceAnswer.AddMember("Reason", ChoiceReason)
-
-	ChoiceAnswer_Notes = ChoiceAnswer.AddMember("Notes", _ChoiceNotes)
-
-	_ChoiceAnswers_member = _ChoiceAnswers.AddMember("member", ChoiceAnswer)
-
-	Risk_UNANSWERED = Risk.AddMember("UNANSWERED", smithyprelude.Unit)
-
-	Risk_HIGH = Risk.AddMember("HIGH", smithyprelude.Unit)
-
-	Risk_MEDIUM = Risk.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Risk_NONE = Risk.AddMember("NONE", smithyprelude.Unit)
-
-	Risk_NOT_APPLICABLE = Risk.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	AnswerReason_OUT_OF_SCOPE = AnswerReason.AddMember("OUT_OF_SCOPE", smithyprelude.Unit)
-
-	AnswerReason_BUSINESS_PRIORITIES = AnswerReason.AddMember("BUSINESS_PRIORITIES", smithyprelude.Unit)
-
-	AnswerReason_ARCHITECTURE_CONSTRAINTS = AnswerReason.AddMember("ARCHITECTURE_CONSTRAINTS", smithyprelude.Unit)
-
-	AnswerReason_OTHER = AnswerReason.AddMember("OTHER", smithyprelude.Unit)
-
-	AnswerReason_NONE = AnswerReason.AddMember("NONE", smithyprelude.Unit)
-
-	JiraConfiguration_JiraIssueUrl = JiraConfiguration.AddMember("JiraIssueUrl", _JiraIssueUrl)
-
-	JiraConfiguration_LastSyncedTime = JiraConfiguration.AddMember("LastSyncedTime", smithyprelude.Timestamp)
-
-	Answer_QuestionId = Answer.AddMember("QuestionId", _QuestionId)
-
-	Answer_PillarId = Answer.AddMember("PillarId", _PillarId)
-
-	Answer_QuestionTitle = Answer.AddMember("QuestionTitle", _QuestionTitle)
-
-	Answer_QuestionDescription = Answer.AddMember("QuestionDescription", _QuestionDescription)
-
-	Answer_ImprovementPlanUrl = Answer.AddMember("ImprovementPlanUrl", _ImprovementPlanUrl)
-
-	Answer_HelpfulResourceUrl = Answer.AddMember("HelpfulResourceUrl", _HelpfulResourceUrl)
-
-	Answer_HelpfulResourceDisplayText = Answer.AddMember("HelpfulResourceDisplayText", _DisplayText)
-
-	Answer_Choices = Answer.AddMember("Choices", _Choices)
-
-	Answer_SelectedChoices = Answer.AddMember("SelectedChoices", _SelectedChoices)
-
-	Answer_ChoiceAnswers = Answer.AddMember("ChoiceAnswers", _ChoiceAnswers)
-
-	Answer_IsApplicable = Answer.AddMember("IsApplicable", _IsApplicable)
-
-	Answer_Risk = Answer.AddMember("Risk", Risk)
-
-	Answer_Notes = Answer.AddMember("Notes", _Notes)
-
-	Answer_Reason = Answer.AddMember("Reason", AnswerReason)
-
-	Answer_JiraConfiguration = Answer.AddMember("JiraConfiguration", JiraConfiguration)
-
-	ChoiceAnswerSummary_ChoiceId = ChoiceAnswerSummary.AddMember("ChoiceId", _ChoiceId)
-
-	ChoiceAnswerSummary_Status = ChoiceAnswerSummary.AddMember("Status", ChoiceStatus)
-
-	ChoiceAnswerSummary_Reason = ChoiceAnswerSummary.AddMember("Reason", ChoiceReason)
-
-	_ChoiceAnswerSummaries_member = _ChoiceAnswerSummaries.AddMember("member", ChoiceAnswerSummary)
-
-	QuestionType_PRIORITIZED = QuestionType.AddMember("PRIORITIZED", smithyprelude.Unit)
-
-	QuestionType_NON_PRIORITIZED = QuestionType.AddMember("NON_PRIORITIZED", smithyprelude.Unit)
-
-	AnswerSummary_QuestionId = AnswerSummary.AddMember("QuestionId", _QuestionId)
-
-	AnswerSummary_PillarId = AnswerSummary.AddMember("PillarId", _PillarId)
-
-	AnswerSummary_QuestionTitle = AnswerSummary.AddMember("QuestionTitle", _QuestionTitle)
-
-	AnswerSummary_Choices = AnswerSummary.AddMember("Choices", _Choices)
-
-	AnswerSummary_SelectedChoices = AnswerSummary.AddMember("SelectedChoices", _SelectedChoices)
-
-	AnswerSummary_ChoiceAnswerSummaries = AnswerSummary.AddMember("ChoiceAnswerSummaries", _ChoiceAnswerSummaries)
-
-	AnswerSummary_IsApplicable = AnswerSummary.AddMember("IsApplicable", _IsApplicable)
-
-	AnswerSummary_Risk = AnswerSummary.AddMember("Risk", Risk)
-
-	AnswerSummary_Reason = AnswerSummary.AddMember("Reason", AnswerReason)
-
-	AnswerSummary_QuestionType = AnswerSummary.AddMember("QuestionType", QuestionType)
-
-	AnswerSummary_JiraConfiguration = AnswerSummary.AddMember("JiraConfiguration", JiraConfiguration)
-
-	_AnswerSummaries_member = _AnswerSummaries.AddMember("member", AnswerSummary)
-
-	ApplicationType_SAS = ApplicationType.AddMember("SAS", smithyprelude.Unit)
-
-	ApplicationType_DESKTOP_APPLICATION = ApplicationType.AddMember("DESKTOP_APPLICATION", smithyprelude.Unit)
-
-	ApplicationType_OTHER = ApplicationType.AddMember("OTHER", smithyprelude.Unit)
-
-	BestPractice_ChoiceId = BestPractice.AddMember("ChoiceId", _ChoiceId)
-
-	BestPractice_ChoiceTitle = BestPractice.AddMember("ChoiceTitle", _ChoiceTitle)
-
-	_BestPractices_member = _BestPractices.AddMember("member", BestPractice)
-
-	CheckProvider_TRUSTED_ADVISOR = CheckProvider.AddMember("TRUSTED_ADVISOR", smithyprelude.Unit)
-
-	CheckFailureReason_ASSUME_ROLE_ERROR = CheckFailureReason.AddMember("ASSUME_ROLE_ERROR", smithyprelude.Unit)
-
-	CheckFailureReason_ACCESS_DENIED = CheckFailureReason.AddMember("ACCESS_DENIED", smithyprelude.Unit)
-
-	CheckFailureReason_UNKNOWN_ERROR = CheckFailureReason.AddMember("UNKNOWN_ERROR", smithyprelude.Unit)
-
-	CheckFailureReason_PREMIUM_SUPPORT_REQUIRED = CheckFailureReason.AddMember("PREMIUM_SUPPORT_REQUIRED", smithyprelude.Unit)
-
-	CheckDetail_Id = CheckDetail.AddMember("Id", _CheckId)
-
-	CheckDetail_Name = CheckDetail.AddMember("Name", _CheckName)
-
-	CheckDetail_Description = CheckDetail.AddMember("Description", _CheckDescription)
-
-	CheckDetail_Provider = CheckDetail.AddMember("Provider", CheckProvider)
-
-	CheckDetail_LensArn = CheckDetail.AddMember("LensArn", _LensArn)
-
-	CheckDetail_PillarId = CheckDetail.AddMember("PillarId", _PillarId)
-
-	CheckDetail_QuestionId = CheckDetail.AddMember("QuestionId", _QuestionId)
-
-	CheckDetail_ChoiceId = CheckDetail.AddMember("ChoiceId", _ChoiceId)
-
-	CheckDetail_Status = CheckDetail.AddMember("Status", CheckStatus)
-
-	CheckDetail_AccountId = CheckDetail.AddMember("AccountId", _AwsAccountId)
-
-	CheckDetail_FlaggedResources = CheckDetail.AddMember("FlaggedResources", _FlaggedResources)
-
-	CheckDetail_Reason = CheckDetail.AddMember("Reason", CheckFailureReason)
-
-	CheckDetail_UpdatedAt = CheckDetail.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	_CheckDetails_member = _CheckDetails.AddMember("member", CheckDetail)
-
-	CheckSummary_Id = CheckSummary.AddMember("Id", _CheckId)
-
-	CheckSummary_Name = CheckSummary.AddMember("Name", _CheckName)
-
-	CheckSummary_Provider = CheckSummary.AddMember("Provider", CheckProvider)
-
-	CheckSummary_Description = CheckSummary.AddMember("Description", _CheckDescription)
-
-	CheckSummary_UpdatedAt = CheckSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	CheckSummary_LensArn = CheckSummary.AddMember("LensArn", _LensArn)
-
-	CheckSummary_PillarId = CheckSummary.AddMember("PillarId", _PillarId)
-
-	CheckSummary_QuestionId = CheckSummary.AddMember("QuestionId", _QuestionId)
-
-	CheckSummary_ChoiceId = CheckSummary.AddMember("ChoiceId", _ChoiceId)
-
-	CheckSummary_Status = CheckSummary.AddMember("Status", CheckStatus)
-
-	CheckSummary_AccountSummary = CheckSummary.AddMember("AccountSummary", _AccountSummary)
-
-	_CheckSummaries_member = _CheckSummaries.AddMember("member", CheckSummary)
-
-	ChoiceImprovementPlan_ChoiceId = ChoiceImprovementPlan.AddMember("ChoiceId", _ChoiceId)
-
-	ChoiceImprovementPlan_DisplayText = ChoiceImprovementPlan.AddMember("DisplayText", _DisplayText)
-
-	ChoiceImprovementPlan_ImprovementPlanUrl = ChoiceImprovementPlan.AddMember("ImprovementPlanUrl", _ImprovementPlanUrl)
-
-	_ChoiceImprovementPlans_member = _ChoiceImprovementPlans.AddMember("member", ChoiceImprovementPlan)
-
-	ChoiceUpdate_Status = ChoiceUpdate.AddMember("Status", ChoiceStatus)
-
-	ChoiceUpdate_Reason = ChoiceUpdate.AddMember("Reason", ChoiceReason)
-
-	ChoiceUpdate_Notes = ChoiceUpdate.AddMember("Notes", _ChoiceNotes)
-
-	_ChoiceUpdates_key = _ChoiceUpdates.AddMember("key", _ChoiceId)
-
-	_ChoiceUpdates_value = _ChoiceUpdates.AddMember("value", ChoiceUpdate)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ExceptionMessage)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _ExceptionResourceId)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", _ExceptionResourceType)
-
-	MetricType_WORKLOAD = MetricType.AddMember("WORKLOAD", smithyprelude.Unit)
-
-	_RiskCounts_key = _RiskCounts.AddMember("key", Risk)
-
-	_RiskCounts_value = _RiskCounts.AddMember("value", _Count)
-
-	QuestionMetric_QuestionId = QuestionMetric.AddMember("QuestionId", _QuestionId)
-
-	QuestionMetric_Risk = QuestionMetric.AddMember("Risk", Risk)
-
-	QuestionMetric_BestPractices = QuestionMetric.AddMember("BestPractices", _BestPractices)
-
-	_QuestionMetrics_member = _QuestionMetrics.AddMember("member", QuestionMetric)
-
-	PillarMetric_PillarId = PillarMetric.AddMember("PillarId", _PillarId)
-
-	PillarMetric_RiskCounts = PillarMetric.AddMember("RiskCounts", _RiskCounts)
-
-	PillarMetric_Questions = PillarMetric.AddMember("Questions", _QuestionMetrics)
-
-	_PillarMetrics_member = _PillarMetrics.AddMember("member", PillarMetric)
-
-	LensMetric_LensArn = LensMetric.AddMember("LensArn", _LensArn)
-
-	LensMetric_Pillars = LensMetric.AddMember("Pillars", _PillarMetrics)
-
-	LensMetric_RiskCounts = LensMetric.AddMember("RiskCounts", _RiskCounts)
-
-	_LensMetrics_member = _LensMetrics.AddMember("member", LensMetric)
-
-	ConsolidatedReportMetric_MetricType = ConsolidatedReportMetric.AddMember("MetricType", MetricType)
-
-	ConsolidatedReportMetric_RiskCounts = ConsolidatedReportMetric.AddMember("RiskCounts", _RiskCounts)
-
-	ConsolidatedReportMetric_WorkloadId = ConsolidatedReportMetric.AddMember("WorkloadId", _WorkloadId)
-
-	ConsolidatedReportMetric_WorkloadName = ConsolidatedReportMetric.AddMember("WorkloadName", _WorkloadName)
-
-	ConsolidatedReportMetric_WorkloadArn = ConsolidatedReportMetric.AddMember("WorkloadArn", _WorkloadArn)
-
-	ConsolidatedReportMetric_UpdatedAt = ConsolidatedReportMetric.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ConsolidatedReportMetric_Lenses = ConsolidatedReportMetric.AddMember("Lenses", _LensMetrics)
-
-	ConsolidatedReportMetric_LensesAppliedCount = ConsolidatedReportMetric.AddMember("LensesAppliedCount", _LensesAppliedCount)
-
-	_ConsolidatedReportMetrics_member = _ConsolidatedReportMetrics.AddMember("member", ConsolidatedReportMetric)
-
-	_ContextAccountIdList_member = _ContextAccountIdList.AddMember("member", smithyprelude.String)
-
-	_ContextAwsServiceList_member = _ContextAwsServiceList.AddMember("member", smithyprelude.String)
-
-	_ContextRegionList_member = _ContextRegionList.AddMember("member", smithyprelude.String)
-
-	_ContextResourceTypeList_member = _ContextResourceTypeList.AddMember("member", smithyprelude.String)
-
-	ContextResourceTag_key = ContextResourceTag.AddMember("key", smithyprelude.String)
-
-	ContextResourceTag_value = ContextResourceTag.AddMember("value", smithyprelude.String)
-
-	_ContextResourceTagList_member = _ContextResourceTagList.AddMember("member", ContextResourceTag)
-
-	Criticality_MISSION_CRITICAL = Criticality.AddMember("MISSION_CRITICAL", smithyprelude.Unit)
-
-	Criticality_BUSINESS_CRITICAL = Criticality.AddMember("BUSINESS_CRITICAL", smithyprelude.Unit)
-
-	Criticality_NON_CRITICAL = Criticality.AddMember("NON_CRITICAL", smithyprelude.Unit)
-
-	Criticality_TEST_DEVELOPMENT = Criticality.AddMember("TEST_DEVELOPMENT", smithyprelude.Unit)
-
-	ContextContent_accountIds = ContextContent.AddMember("accountIds", _ContextAccountIdList)
-
-	ContextContent_regions = ContextContent.AddMember("regions", _ContextRegionList)
-
-	ContextContent_awsServices = ContextContent.AddMember("awsServices", _ContextAwsServiceList)
-
-	ContextContent_resourceTypes = ContextContent.AddMember("resourceTypes", _ContextResourceTypeList)
-
-	ContextContent_resourceTags = ContextContent.AddMember("resourceTags", _ContextResourceTagList)
-
-	ContextContent_applicationOverview = ContextContent.AddMember("applicationOverview", _SensitiveString)
-
-	ContextContent_industry = ContextContent.AddMember("industry", _SensitiveString)
-
-	ContextContent_applicationType = ContextContent.AddMember("applicationType", ApplicationType)
-
-	ContextContent_criticality = ContextContent.AddMember("criticality", Criticality)
-
-	ContextContent_architectureOverview = ContextContent.AddMember("architectureOverview", _SensitiveString)
-
-	ContextContent_additionalContext = ContextContent.AddMember("additionalContext", _SensitiveString)
-
-	ContextType_APPLICATION = ContextType.AddMember("APPLICATION", smithyprelude.Unit)
-
-	ContextSummary_id = ContextSummary.AddMember("id", _UUID)
-
-	ContextSummary_profileArn = ContextSummary.AddMember("profileArn", _AgentProfileArn)
-
-	ContextSummary_title = ContextSummary.AddMember("title", _SensitiveString)
-
-	ContextSummary_contextType = ContextSummary.AddMember("contextType", ContextType)
-
-	ContextSummary_content = ContextSummary.AddMember("content", ContextContent)
-
-	ContextSummary_applicationType = ContextSummary.AddMember("applicationType", ApplicationType)
-
-	ContextSummary_criticality = ContextSummary.AddMember("criticality", Criticality)
-
-	ContextSummary_createdBy = ContextSummary.AddMember("createdBy", smithyprelude.String)
-
-	ContextSummary_createdAt = ContextSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ContextSummary_lastModifiedBy = ContextSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	ContextSummary_lastModifiedAt = ContextSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_ContextSummaries_member = _ContextSummaries.AddMember("member", ContextSummary)
-
-	CrossPillarBenefit_pillar = CrossPillarBenefit.AddMember("pillar", Pillar)
-
-	CrossPillarBenefit_title = CrossPillarBenefit.AddMember("title", smithyprelude.String)
-
-	CrossPillarBenefit_description = CrossPillarBenefit.AddMember("description", smithyprelude.String)
-
-	CrossPillarBenefit_impact = CrossPillarBenefit.AddMember("impact", ImpactCategory)
-
-	_CrossPillarBenefits_member = _CrossPillarBenefits.AddMember("member", CrossPillarBenefit)
-
-	DefinitionType_WORKLOAD_METADATA = DefinitionType.AddMember("WORKLOAD_METADATA", smithyprelude.Unit)
-
-	DefinitionType_APP_REGISTRY = DefinitionType.AddMember("APP_REGISTRY", smithyprelude.Unit)
-
-	DifferenceStatus_UPDATED = DifferenceStatus.AddMember("UPDATED", smithyprelude.Unit)
-
-	DifferenceStatus_NEW = DifferenceStatus.AddMember("NEW", smithyprelude.Unit)
-
-	DifferenceStatus_DELETED = DifferenceStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	DiscoveryIntegrationStatus_ENABLED = DiscoveryIntegrationStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	DiscoveryIntegrationStatus_DISABLED = DiscoveryIntegrationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	ErrorDetails_code = ErrorDetails.AddMember("code", smithyprelude.String)
-
-	ErrorDetails_message = ErrorDetails.AddMember("message", smithyprelude.String)
-
-	FeedbackCategory_OTHER = FeedbackCategory.AddMember("OTHER", smithyprelude.Unit)
-
-	FeedbackCategory_RECOMMENDATION_NOT_RELEVANT = FeedbackCategory.AddMember("RECOMMENDATION_NOT_RELEVANT", smithyprelude.Unit)
-
-	FeedbackCategory_RESOURCE_NOT_IMPORTANT = FeedbackCategory.AddMember("RESOURCE_NOT_IMPORTANT", smithyprelude.Unit)
-
-	FeedbackCategory_RESOURCE_TYPE_NOT_IMPORTANT = FeedbackCategory.AddMember("RESOURCE_TYPE_NOT_IMPORTANT", smithyprelude.Unit)
-
-	FeedbackCategory_RECOMMENDATION_INCORRECT = FeedbackCategory.AddMember("RECOMMENDATION_INCORRECT", smithyprelude.Unit)
-
-	_GoalIdList_member = _GoalIdList.AddMember("member", _UUID)
-
-	GoalSummary_id = GoalSummary.AddMember("id", _UUID)
-
-	GoalSummary_profileArn = GoalSummary.AddMember("profileArn", _AgentProfileArn)
-
-	GoalSummary_pillars = GoalSummary.AddMember("pillars", _Pillars)
-
-	GoalSummary_title = GoalSummary.AddMember("title", _SensitiveString)
-
-	GoalSummary_description = GoalSummary.AddMember("description", _SensitiveString)
-
-	GoalSummary_createdBy = GoalSummary.AddMember("createdBy", smithyprelude.String)
-
-	GoalSummary_createdAt = GoalSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GoalSummary_lastModifiedBy = GoalSummary.AddMember("lastModifiedBy", smithyprelude.String)
-
-	GoalSummary_lastModifiedAt = GoalSummary.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_GoalSummaries_member = _GoalSummaries.AddMember("member", GoalSummary)
-
-	_Highlights_member = _Highlights.AddMember("member", _Highlight)
-
-	_ImpactDetails_member = _ImpactDetails.AddMember("member", _ImpactDetail)
-
-	ImportLensStatus_IN_PROGRESS = ImportLensStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ImportLensStatus_COMPLETE = ImportLensStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ImportLensStatus_ERROR = ImportLensStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	ImprovementSummary_QuestionId = ImprovementSummary.AddMember("QuestionId", _QuestionId)
-
-	ImprovementSummary_PillarId = ImprovementSummary.AddMember("PillarId", _PillarId)
-
-	ImprovementSummary_QuestionTitle = ImprovementSummary.AddMember("QuestionTitle", _QuestionTitle)
-
-	ImprovementSummary_Risk = ImprovementSummary.AddMember("Risk", Risk)
-
-	ImprovementSummary_ImprovementPlanUrl = ImprovementSummary.AddMember("ImprovementPlanUrl", _ImprovementPlanUrl)
-
-	ImprovementSummary_ImprovementPlans = ImprovementSummary.AddMember("ImprovementPlans", _ChoiceImprovementPlans)
-
-	ImprovementSummary_JiraConfiguration = ImprovementSummary.AddMember("JiraConfiguration", JiraConfiguration)
-
-	_ImprovementSummaries_member = _ImprovementSummaries.AddMember("member", ImprovementSummary)
-
-	Insight_usagePattern = Insight.AddMember("usagePattern", smithyprelude.String)
-
-	Insight_signalsDetected = Insight.AddMember("signalsDetected", smithyprelude.String)
-
-	_InsightList_member = _InsightList.AddMember("member", Insight)
-
-	IntegratingService_JIRA = IntegratingService.AddMember("JIRA", smithyprelude.Unit)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ExceptionMessage)
-
-	_ItemIds_member = _ItemIds.AddMember("member", _ItemId)
-
-	_SelectedQuestionIds_member = _SelectedQuestionIds.AddMember("member", _SelectedQuestionId)
-
-	SelectedPillar_PillarId = SelectedPillar.AddMember("PillarId", _PillarId)
-
-	SelectedPillar_SelectedQuestionIds = SelectedPillar.AddMember("SelectedQuestionIds", _SelectedQuestionIds)
-
-	_SelectedPillars_member = _SelectedPillars.AddMember("member", SelectedPillar)
-
-	JiraSelectedQuestionConfiguration_SelectedPillars = JiraSelectedQuestionConfiguration.AddMember("SelectedPillars", _SelectedPillars)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	Lens_LensArn = Lens.AddMember("LensArn", _LensArn)
-
-	Lens_LensVersion = Lens.AddMember("LensVersion", _LensVersion)
-
-	Lens_Name = Lens.AddMember("Name", _LensName)
-
-	Lens_Description = Lens.AddMember("Description", _LensDescription)
-
-	Lens_Owner = Lens.AddMember("Owner", _LensOwner)
-
-	Lens_ShareInvitationId = Lens.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	Lens_Tags = Lens.AddMember("Tags", _TagMap)
-
-	_LensAliases_member = _LensAliases.AddMember("member", _LensAlias)
-
-	LensStatus_CURRENT = LensStatus.AddMember("CURRENT", smithyprelude.Unit)
-
-	LensStatus_NOT_CURRENT = LensStatus.AddMember("NOT_CURRENT", smithyprelude.Unit)
-
-	LensStatus_DEPRECATED = LensStatus.AddMember("DEPRECATED", smithyprelude.Unit)
-
-	LensStatus_DELETED = LensStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	LensStatus_UNSHARED = LensStatus.AddMember("UNSHARED", smithyprelude.Unit)
-
-	PillarReviewSummary_PillarId = PillarReviewSummary.AddMember("PillarId", _PillarId)
-
-	PillarReviewSummary_PillarName = PillarReviewSummary.AddMember("PillarName", _PillarName)
-
-	PillarReviewSummary_Notes = PillarReviewSummary.AddMember("Notes", _Notes)
-
-	PillarReviewSummary_RiskCounts = PillarReviewSummary.AddMember("RiskCounts", _RiskCounts)
-
-	PillarReviewSummary_PrioritizedRiskCounts = PillarReviewSummary.AddMember("PrioritizedRiskCounts", _RiskCounts)
-
-	_PillarReviewSummaries_member = _PillarReviewSummaries.AddMember("member", PillarReviewSummary)
-
-	WorkloadProfile_ProfileArn = WorkloadProfile.AddMember("ProfileArn", _ProfileArn)
-
-	WorkloadProfile_ProfileVersion = WorkloadProfile.AddMember("ProfileVersion", _ProfileVersion)
-
-	_WorkloadProfiles_member = _WorkloadProfiles.AddMember("member", WorkloadProfile)
-
-	LensReview_LensAlias = LensReview.AddMember("LensAlias", _LensAlias)
-
-	LensReview_LensArn = LensReview.AddMember("LensArn", _LensArn)
-
-	LensReview_LensVersion = LensReview.AddMember("LensVersion", _LensVersion)
-
-	LensReview_LensName = LensReview.AddMember("LensName", _LensName)
-
-	LensReview_LensStatus = LensReview.AddMember("LensStatus", LensStatus)
-
-	LensReview_PillarReviewSummaries = LensReview.AddMember("PillarReviewSummaries", _PillarReviewSummaries)
-
-	LensReview_JiraConfiguration = LensReview.AddMember("JiraConfiguration", JiraSelectedQuestionConfiguration)
-
-	LensReview_UpdatedAt = LensReview.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	LensReview_Notes = LensReview.AddMember("Notes", _Notes)
-
-	LensReview_RiskCounts = LensReview.AddMember("RiskCounts", _RiskCounts)
-
-	LensReview_NextToken = LensReview.AddMember("NextToken", _NextToken)
-
-	LensReview_Profiles = LensReview.AddMember("Profiles", _WorkloadProfiles)
-
-	LensReview_PrioritizedRiskCounts = LensReview.AddMember("PrioritizedRiskCounts", _RiskCounts)
-
-	LensReviewReport_LensAlias = LensReviewReport.AddMember("LensAlias", _LensAlias)
-
-	LensReviewReport_LensArn = LensReviewReport.AddMember("LensArn", _LensArn)
-
-	LensReviewReport_Base64String = LensReviewReport.AddMember("Base64String", _Base64String)
-
-	LensReviewSummary_LensAlias = LensReviewSummary.AddMember("LensAlias", _LensAlias)
-
-	LensReviewSummary_LensArn = LensReviewSummary.AddMember("LensArn", _LensArn)
-
-	LensReviewSummary_LensVersion = LensReviewSummary.AddMember("LensVersion", _LensVersion)
-
-	LensReviewSummary_LensName = LensReviewSummary.AddMember("LensName", _LensName)
-
-	LensReviewSummary_LensStatus = LensReviewSummary.AddMember("LensStatus", LensStatus)
-
-	LensReviewSummary_UpdatedAt = LensReviewSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	LensReviewSummary_RiskCounts = LensReviewSummary.AddMember("RiskCounts", _RiskCounts)
-
-	LensReviewSummary_Profiles = LensReviewSummary.AddMember("Profiles", _WorkloadProfiles)
-
-	LensReviewSummary_PrioritizedRiskCounts = LensReviewSummary.AddMember("PrioritizedRiskCounts", _RiskCounts)
-
-	_LensReviewSummaries_member = _LensReviewSummaries.AddMember("member", LensReviewSummary)
-
-	ShareStatus_ACCEPTED = ShareStatus.AddMember("ACCEPTED", smithyprelude.Unit)
-
-	ShareStatus_REJECTED = ShareStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	ShareStatus_PENDING = ShareStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ShareStatus_REVOKED = ShareStatus.AddMember("REVOKED", smithyprelude.Unit)
-
-	ShareStatus_EXPIRED = ShareStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	ShareStatus_ASSOCIATING = ShareStatus.AddMember("ASSOCIATING", smithyprelude.Unit)
-
-	ShareStatus_ASSOCIATED = ShareStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	ShareStatus_FAILED = ShareStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LensShareSummary_ShareId = LensShareSummary.AddMember("ShareId", _ShareId)
-
-	LensShareSummary_SharedWith = LensShareSummary.AddMember("SharedWith", _SharedWith)
-
-	LensShareSummary_Status = LensShareSummary.AddMember("Status", ShareStatus)
-
-	LensShareSummary_StatusMessage = LensShareSummary.AddMember("StatusMessage", _StatusMessage)
-
-	_LensShareSummaries_member = _LensShareSummaries.AddMember("member", LensShareSummary)
-
-	LensStatusType_ALL = LensStatusType.AddMember("ALL", smithyprelude.Unit)
-
-	LensStatusType_DRAFT = LensStatusType.AddMember("DRAFT", smithyprelude.Unit)
-
-	LensStatusType_PUBLISHED = LensStatusType.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	LensType_AWS_OFFICIAL = LensType.AddMember("AWS_OFFICIAL", smithyprelude.Unit)
-
-	LensType_CUSTOM_SHARED = LensType.AddMember("CUSTOM_SHARED", smithyprelude.Unit)
-
-	LensType_CUSTOM_SELF = LensType.AddMember("CUSTOM_SELF", smithyprelude.Unit)
-
-	LensSummary_LensArn = LensSummary.AddMember("LensArn", _LensArn)
-
-	LensSummary_LensAlias = LensSummary.AddMember("LensAlias", _LensAlias)
-
-	LensSummary_LensName = LensSummary.AddMember("LensName", _LensName)
-
-	LensSummary_LensType = LensSummary.AddMember("LensType", LensType)
-
-	LensSummary_Description = LensSummary.AddMember("Description", _LensDescription)
-
-	LensSummary_CreatedAt = LensSummary.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	LensSummary_UpdatedAt = LensSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	LensSummary_LensVersion = LensSummary.AddMember("LensVersion", _LensVersion)
-
-	LensSummary_Owner = LensSummary.AddMember("Owner", _AwsAccountId)
-
-	LensSummary_LensStatus = LensSummary.AddMember("LensStatus", LensStatus)
-
-	_LensSummaries_member = _LensSummaries.AddMember("member", LensSummary)
-
-	LensUpgradeSummary_WorkloadId = LensUpgradeSummary.AddMember("WorkloadId", _WorkloadId)
-
-	LensUpgradeSummary_WorkloadName = LensUpgradeSummary.AddMember("WorkloadName", _WorkloadName)
-
-	LensUpgradeSummary_LensAlias = LensUpgradeSummary.AddMember("LensAlias", _LensAlias)
-
-	LensUpgradeSummary_LensArn = LensUpgradeSummary.AddMember("LensArn", _LensArn)
-
-	LensUpgradeSummary_CurrentLensVersion = LensUpgradeSummary.AddMember("CurrentLensVersion", _LensVersion)
-
-	LensUpgradeSummary_LatestLensVersion = LensUpgradeSummary.AddMember("LatestLensVersion", _LensVersion)
-
-	LensUpgradeSummary_ResourceArn = LensUpgradeSummary.AddMember("ResourceArn", _ResourceArn)
-
-	LensUpgradeSummary_ResourceName = LensUpgradeSummary.AddMember("ResourceName", _WorkloadName)
-
-	WorkloadEnvironment_PRODUCTION = WorkloadEnvironment.AddMember("PRODUCTION", smithyprelude.Unit)
-
-	WorkloadEnvironment_PREPRODUCTION = WorkloadEnvironment.AddMember("PREPRODUCTION", smithyprelude.Unit)
-
-	_WorkloadAccountIds_member = _WorkloadAccountIds.AddMember("member", _AwsAccountId)
-
-	_WorkloadAwsRegions_member = _WorkloadAwsRegions.AddMember("member", _AwsRegion)
-
-	_WorkloadNonAwsRegions_member = _WorkloadNonAwsRegions.AddMember("member", _WorkloadNonAwsRegion)
-
-	WorkloadImprovementStatus_NOT_APPLICABLE = WorkloadImprovementStatus.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	WorkloadImprovementStatus_NOT_STARTED = WorkloadImprovementStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	WorkloadImprovementStatus_IN_PROGRESS = WorkloadImprovementStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	WorkloadImprovementStatus_COMPLETE = WorkloadImprovementStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	WorkloadImprovementStatus_RISK_ACKNOWLEDGED = WorkloadImprovementStatus.AddMember("RISK_ACKNOWLEDGED", smithyprelude.Unit)
-
-	_WorkloadPillarPriorities_member = _WorkloadPillarPriorities.AddMember("member", _PillarId)
-
-	_WorkloadLenses_member = _WorkloadLenses.AddMember("member", _LensAlias)
-
-	TrustedAdvisorIntegrationStatus_ENABLED = TrustedAdvisorIntegrationStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	TrustedAdvisorIntegrationStatus_DISABLED = TrustedAdvisorIntegrationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	_WorkloadResourceDefinition_member = _WorkloadResourceDefinition.AddMember("member", DefinitionType)
-
-	WorkloadDiscoveryConfig_TrustedAdvisorIntegrationStatus = WorkloadDiscoveryConfig.AddMember("TrustedAdvisorIntegrationStatus", TrustedAdvisorIntegrationStatus)
-
-	WorkloadDiscoveryConfig_WorkloadResourceDefinition = WorkloadDiscoveryConfig.AddMember("WorkloadResourceDefinition", _WorkloadResourceDefinition)
-
-	_WorkloadApplications_member = _WorkloadApplications.AddMember("member", _ApplicationArn)
-
-	WorkloadIssueManagementStatus_ENABLED = WorkloadIssueManagementStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	WorkloadIssueManagementStatus_DISABLED = WorkloadIssueManagementStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	WorkloadIssueManagementStatus_INHERIT = WorkloadIssueManagementStatus.AddMember("INHERIT", smithyprelude.Unit)
-
-	WorkloadJiraConfigurationOutput_IssueManagementStatus = WorkloadJiraConfigurationOutput.AddMember("IssueManagementStatus", WorkloadIssueManagementStatus)
-
-	WorkloadJiraConfigurationOutput_IssueManagementType = WorkloadJiraConfigurationOutput.AddMember("IssueManagementType", IssueManagementType)
-
-	WorkloadJiraConfigurationOutput_JiraProjectKey = WorkloadJiraConfigurationOutput.AddMember("JiraProjectKey", _JiraProjectKey)
-
-	WorkloadJiraConfigurationOutput_StatusMessage = WorkloadJiraConfigurationOutput.AddMember("StatusMessage", _StatusMessage)
-
-	Workload_WorkloadId = Workload.AddMember("WorkloadId", _WorkloadId)
-
-	Workload_WorkloadArn = Workload.AddMember("WorkloadArn", _WorkloadArn)
-
-	Workload_WorkloadName = Workload.AddMember("WorkloadName", _WorkloadName)
-
-	Workload_Description = Workload.AddMember("Description", _WorkloadDescription)
-
-	Workload_Environment = Workload.AddMember("Environment", WorkloadEnvironment)
-
-	Workload_UpdatedAt = Workload.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	Workload_AccountIds = Workload.AddMember("AccountIds", _WorkloadAccountIds)
-
-	Workload_AwsRegions = Workload.AddMember("AwsRegions", _WorkloadAwsRegions)
-
-	Workload_NonAwsRegions = Workload.AddMember("NonAwsRegions", _WorkloadNonAwsRegions)
-
-	Workload_ArchitecturalDesign = Workload.AddMember("ArchitecturalDesign", _WorkloadArchitecturalDesign)
-
-	Workload_ReviewOwner = Workload.AddMember("ReviewOwner", _WorkloadReviewOwner)
-
-	Workload_ReviewRestrictionDate = Workload.AddMember("ReviewRestrictionDate", smithyprelude.Timestamp)
-
-	Workload_IsReviewOwnerUpdateAcknowledged = Workload.AddMember("IsReviewOwnerUpdateAcknowledged", _IsReviewOwnerUpdateAcknowledged)
-
-	Workload_IndustryType = Workload.AddMember("IndustryType", _WorkloadIndustryType)
-
-	Workload_Industry = Workload.AddMember("Industry", _WorkloadIndustry)
-
-	Workload_Notes = Workload.AddMember("Notes", _Notes)
-
-	Workload_ImprovementStatus = Workload.AddMember("ImprovementStatus", WorkloadImprovementStatus)
-
-	Workload_RiskCounts = Workload.AddMember("RiskCounts", _RiskCounts)
-
-	Workload_PillarPriorities = Workload.AddMember("PillarPriorities", _WorkloadPillarPriorities)
-
-	Workload_Lenses = Workload.AddMember("Lenses", _WorkloadLenses)
-
-	Workload_Owner = Workload.AddMember("Owner", _AwsAccountId)
-
-	Workload_ShareInvitationId = Workload.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	Workload_Tags = Workload.AddMember("Tags", _TagMap)
-
-	Workload_DiscoveryConfig = Workload.AddMember("DiscoveryConfig", WorkloadDiscoveryConfig)
-
-	Workload_Applications = Workload.AddMember("Applications", _WorkloadApplications)
-
-	Workload_Profiles = Workload.AddMember("Profiles", _WorkloadProfiles)
-
-	Workload_PrioritizedRiskCounts = Workload.AddMember("PrioritizedRiskCounts", _RiskCounts)
-
-	Workload_JiraConfiguration = Workload.AddMember("JiraConfiguration", WorkloadJiraConfigurationOutput)
-
-	Milestone_MilestoneNumber = Milestone.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	Milestone_MilestoneName = Milestone.AddMember("MilestoneName", _MilestoneName)
-
-	Milestone_RecordedAt = Milestone.AddMember("RecordedAt", smithyprelude.Timestamp)
-
-	Milestone_Workload = Milestone.AddMember("Workload", Workload)
-
-	WorkloadSummary_WorkloadId = WorkloadSummary.AddMember("WorkloadId", _WorkloadId)
-
-	WorkloadSummary_WorkloadArn = WorkloadSummary.AddMember("WorkloadArn", _WorkloadArn)
-
-	WorkloadSummary_WorkloadName = WorkloadSummary.AddMember("WorkloadName", _WorkloadName)
-
-	WorkloadSummary_Owner = WorkloadSummary.AddMember("Owner", _AwsAccountId)
-
-	WorkloadSummary_UpdatedAt = WorkloadSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	WorkloadSummary_Lenses = WorkloadSummary.AddMember("Lenses", _WorkloadLenses)
-
-	WorkloadSummary_RiskCounts = WorkloadSummary.AddMember("RiskCounts", _RiskCounts)
-
-	WorkloadSummary_ImprovementStatus = WorkloadSummary.AddMember("ImprovementStatus", WorkloadImprovementStatus)
-
-	WorkloadSummary_Profiles = WorkloadSummary.AddMember("Profiles", _WorkloadProfiles)
-
-	WorkloadSummary_PrioritizedRiskCounts = WorkloadSummary.AddMember("PrioritizedRiskCounts", _RiskCounts)
-
-	MilestoneSummary_MilestoneNumber = MilestoneSummary.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	MilestoneSummary_MilestoneName = MilestoneSummary.AddMember("MilestoneName", _MilestoneName)
-
-	MilestoneSummary_RecordedAt = MilestoneSummary.AddMember("RecordedAt", smithyprelude.Timestamp)
-
-	MilestoneSummary_WorkloadSummary = MilestoneSummary.AddMember("WorkloadSummary", WorkloadSummary)
-
-	_MilestoneSummaries_member = _MilestoneSummaries.AddMember("member", MilestoneSummary)
-
-	NotificationType_LENS_VERSION_UPGRADED = NotificationType.AddMember("LENS_VERSION_UPGRADED", smithyprelude.Unit)
-
-	NotificationType_LENS_VERSION_DEPRECATED = NotificationType.AddMember("LENS_VERSION_DEPRECATED", smithyprelude.Unit)
-
-	NotificationSummary_Type = NotificationSummary.AddMember("Type", NotificationType)
-
-	NotificationSummary_LensUpgradeSummary = NotificationSummary.AddMember("LensUpgradeSummary", LensUpgradeSummary)
-
-	_NotificationSummaries_member = _NotificationSummaries.AddMember("member", NotificationSummary)
-
-	OrganizationSharingStatus_ENABLED = OrganizationSharingStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	OrganizationSharingStatus_DISABLED = OrganizationSharingStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	PermissionType_READONLY = PermissionType.AddMember("READONLY", smithyprelude.Unit)
-
-	PermissionType_CONTRIBUTOR = PermissionType.AddMember("CONTRIBUTOR", smithyprelude.Unit)
-
-	QuestionDifference_QuestionId = QuestionDifference.AddMember("QuestionId", _QuestionId)
-
-	QuestionDifference_QuestionTitle = QuestionDifference.AddMember("QuestionTitle", _QuestionTitle)
-
-	QuestionDifference_DifferenceStatus = QuestionDifference.AddMember("DifferenceStatus", DifferenceStatus)
-
-	_QuestionDifferences_member = _QuestionDifferences.AddMember("member", QuestionDifference)
-
-	PillarDifference_PillarId = PillarDifference.AddMember("PillarId", _PillarId)
-
-	PillarDifference_PillarName = PillarDifference.AddMember("PillarName", _PillarName)
-
-	PillarDifference_DifferenceStatus = PillarDifference.AddMember("DifferenceStatus", DifferenceStatus)
-
-	PillarDifference_QuestionDifferences = PillarDifference.AddMember("QuestionDifferences", _QuestionDifferences)
-
-	_PillarDifferences_member = _PillarDifferences.AddMember("member", PillarDifference)
-
-	PillarItem_pillar = PillarItem.AddMember("pillar", Pillar)
-
-	PillarItem_ids = PillarItem.AddMember("ids", _ItemIds)
-
-	_PillarItems_member = _PillarItems.AddMember("member", PillarItem)
-
-	_PillarNotes_key = _PillarNotes.AddMember("key", _PillarId)
-
-	_PillarNotes_value = _PillarNotes.AddMember("value", _Notes)
-
-	ProfileChoice_ChoiceId = ProfileChoice.AddMember("ChoiceId", _ChoiceId)
-
-	ProfileChoice_ChoiceTitle = ProfileChoice.AddMember("ChoiceTitle", _ChoiceTitle)
-
-	ProfileChoice_ChoiceDescription = ProfileChoice.AddMember("ChoiceDescription", _ChoiceDescription)
-
-	_ProfileQuestionChoices_member = _ProfileQuestionChoices.AddMember("member", ProfileChoice)
-
-	_SelectedChoiceIds_member = _SelectedChoiceIds.AddMember("member", _ChoiceId)
-
-	ProfileQuestion_QuestionId = ProfileQuestion.AddMember("QuestionId", _QuestionId)
-
-	ProfileQuestion_QuestionTitle = ProfileQuestion.AddMember("QuestionTitle", _QuestionTitle)
-
-	ProfileQuestion_QuestionDescription = ProfileQuestion.AddMember("QuestionDescription", _QuestionDescription)
-
-	ProfileQuestion_QuestionChoices = ProfileQuestion.AddMember("QuestionChoices", _ProfileQuestionChoices)
-
-	ProfileQuestion_SelectedChoiceIds = ProfileQuestion.AddMember("SelectedChoiceIds", _SelectedChoiceIds)
-
-	ProfileQuestion_MinSelectedChoices = ProfileQuestion.AddMember("MinSelectedChoices", _MinSelectedProfileChoices)
-
-	ProfileQuestion_MaxSelectedChoices = ProfileQuestion.AddMember("MaxSelectedChoices", _MaxSelectedProfileChoices)
-
-	_ProfileQuestions_member = _ProfileQuestions.AddMember("member", ProfileQuestion)
-
-	Profile_ProfileArn = Profile.AddMember("ProfileArn", _ProfileArn)
-
-	Profile_ProfileVersion = Profile.AddMember("ProfileVersion", _ProfileVersion)
-
-	Profile_ProfileName = Profile.AddMember("ProfileName", _ProfileName)
-
-	Profile_ProfileDescription = Profile.AddMember("ProfileDescription", _ProfileDescription)
-
-	Profile_ProfileQuestions = Profile.AddMember("ProfileQuestions", _ProfileQuestions)
-
-	Profile_Owner = Profile.AddMember("Owner", _AwsAccountId)
-
-	Profile_CreatedAt = Profile.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	Profile_UpdatedAt = Profile.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	Profile_ShareInvitationId = Profile.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	Profile_Tags = Profile.AddMember("Tags", _TagMap)
-
-	_ProfileArns_member = _ProfileArns.AddMember("member", _ProfileArn)
-
-	ProfileNotificationType_PROFILE_ANSWERS_UPDATED = ProfileNotificationType.AddMember("PROFILE_ANSWERS_UPDATED", smithyprelude.Unit)
-
-	ProfileNotificationType_PROFILE_DELETED = ProfileNotificationType.AddMember("PROFILE_DELETED", smithyprelude.Unit)
-
-	ProfileNotificationSummary_CurrentProfileVersion = ProfileNotificationSummary.AddMember("CurrentProfileVersion", _ProfileVersion)
-
-	ProfileNotificationSummary_LatestProfileVersion = ProfileNotificationSummary.AddMember("LatestProfileVersion", _ProfileVersion)
-
-	ProfileNotificationSummary_Type = ProfileNotificationSummary.AddMember("Type", ProfileNotificationType)
-
-	ProfileNotificationSummary_ProfileArn = ProfileNotificationSummary.AddMember("ProfileArn", _ProfileArn)
-
-	ProfileNotificationSummary_ProfileName = ProfileNotificationSummary.AddMember("ProfileName", _ProfileName)
-
-	ProfileNotificationSummary_WorkloadId = ProfileNotificationSummary.AddMember("WorkloadId", _WorkloadId)
-
-	ProfileNotificationSummary_WorkloadName = ProfileNotificationSummary.AddMember("WorkloadName", _WorkloadName)
-
-	_ProfileNotificationSummaries_member = _ProfileNotificationSummaries.AddMember("member", ProfileNotificationSummary)
-
-	ProfileOwnerType_SELF = ProfileOwnerType.AddMember("SELF", smithyprelude.Unit)
-
-	ProfileOwnerType_SHARED = ProfileOwnerType.AddMember("SHARED", smithyprelude.Unit)
-
-	_SelectedProfileChoiceIds_member = _SelectedProfileChoiceIds.AddMember("member", _ChoiceId)
-
-	ProfileQuestionUpdate_QuestionId = ProfileQuestionUpdate.AddMember("QuestionId", _QuestionId)
-
-	ProfileQuestionUpdate_SelectedChoiceIds = ProfileQuestionUpdate.AddMember("SelectedChoiceIds", _SelectedProfileChoiceIds)
-
-	_ProfileQuestionUpdates_member = _ProfileQuestionUpdates.AddMember("member", ProfileQuestionUpdate)
-
-	ProfileShareSummary_ShareId = ProfileShareSummary.AddMember("ShareId", _ShareId)
-
-	ProfileShareSummary_SharedWith = ProfileShareSummary.AddMember("SharedWith", _SharedWith)
-
-	ProfileShareSummary_Status = ProfileShareSummary.AddMember("Status", ShareStatus)
-
-	ProfileShareSummary_StatusMessage = ProfileShareSummary.AddMember("StatusMessage", _StatusMessage)
-
-	_ProfileShareSummaries_member = _ProfileShareSummaries.AddMember("member", ProfileShareSummary)
-
-	ProfileSummary_ProfileArn = ProfileSummary.AddMember("ProfileArn", _ProfileArn)
-
-	ProfileSummary_ProfileVersion = ProfileSummary.AddMember("ProfileVersion", _ProfileVersion)
-
-	ProfileSummary_ProfileName = ProfileSummary.AddMember("ProfileName", _ProfileName)
-
-	ProfileSummary_ProfileDescription = ProfileSummary.AddMember("ProfileDescription", _ProfileDescription)
-
-	ProfileSummary_Owner = ProfileSummary.AddMember("Owner", _AwsAccountId)
-
-	ProfileSummary_CreatedAt = ProfileSummary.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ProfileSummary_UpdatedAt = ProfileSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	_ProfileSummaries_member = _ProfileSummaries.AddMember("member", ProfileSummary)
-
-	ProfileTemplateChoice_ChoiceId = ProfileTemplateChoice.AddMember("ChoiceId", _ChoiceId)
-
-	ProfileTemplateChoice_ChoiceTitle = ProfileTemplateChoice.AddMember("ChoiceTitle", _ChoiceTitle)
-
-	ProfileTemplateChoice_ChoiceDescription = ProfileTemplateChoice.AddMember("ChoiceDescription", _ChoiceDescription)
-
-	_ProfileTemplateQuestionChoices_member = _ProfileTemplateQuestionChoices.AddMember("member", ProfileTemplateChoice)
-
-	ProfileTemplateQuestion_QuestionId = ProfileTemplateQuestion.AddMember("QuestionId", _QuestionId)
-
-	ProfileTemplateQuestion_QuestionTitle = ProfileTemplateQuestion.AddMember("QuestionTitle", _QuestionTitle)
-
-	ProfileTemplateQuestion_QuestionDescription = ProfileTemplateQuestion.AddMember("QuestionDescription", _QuestionDescription)
-
-	ProfileTemplateQuestion_QuestionChoices = ProfileTemplateQuestion.AddMember("QuestionChoices", _ProfileTemplateQuestionChoices)
-
-	ProfileTemplateQuestion_MinSelectedChoices = ProfileTemplateQuestion.AddMember("MinSelectedChoices", _MinSelectedProfileChoices)
-
-	ProfileTemplateQuestion_MaxSelectedChoices = ProfileTemplateQuestion.AddMember("MaxSelectedChoices", _MaxSelectedProfileChoices)
-
-	_TemplateQuestions_member = _TemplateQuestions.AddMember("member", ProfileTemplateQuestion)
-
-	ProfileTemplate_TemplateName = ProfileTemplate.AddMember("TemplateName", _ProfileName)
-
-	ProfileTemplate_TemplateQuestions = ProfileTemplate.AddMember("TemplateQuestions", _TemplateQuestions)
-
-	ProfileTemplate_CreatedAt = ProfileTemplate.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ProfileTemplate_UpdatedAt = ProfileTemplate.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	Progress_stepsCompleted = Progress.AddMember("stepsCompleted", smithyprelude.Integer)
-
-	Progress_totalSteps = Progress.AddMember("totalSteps", smithyprelude.Integer)
-
-	Progress_completionPercentage = Progress.AddMember("completionPercentage", smithyprelude.Double)
-
-	Question_UNANSWERED = Question.AddMember("UNANSWERED", smithyprelude.Unit)
-
-	Question_ANSWERED = Question.AddMember("ANSWERED", smithyprelude.Unit)
-
-	_QuestionCounts_key = _QuestionCounts.AddMember("key", Question)
-
-	_QuestionCounts_value = _QuestionCounts.AddMember("value", _Count)
-
-	QuestionPriority_PRIORITIZED = QuestionPriority.AddMember("PRIORITIZED", smithyprelude.Unit)
-
-	QuestionPriority_NONE = QuestionPriority.AddMember("NONE", smithyprelude.Unit)
-
-	RecommendationFeedbackType_USEFUL = RecommendationFeedbackType.AddMember("USEFUL", smithyprelude.Unit)
-
-	RecommendationFeedbackType_NOT_USEFUL = RecommendationFeedbackType.AddMember("NOT_USEFUL", smithyprelude.Unit)
-
-	RecommendationGoal_title = RecommendationGoal.AddMember("title", smithyprelude.String)
-
-	_RecommendationGoals_member = _RecommendationGoals.AddMember("member", RecommendationGoal)
-
-	RecommendationSource_TRUSTED_ADVISOR = RecommendationSource.AddMember("TRUSTED_ADVISOR", smithyprelude.Unit)
-
-	RecommendationSource_COST_EXPLORER = RecommendationSource.AddMember("COST_EXPLORER", smithyprelude.Unit)
-
-	RecommendationSource_CLOUDWATCH = RecommendationSource.AddMember("CLOUDWATCH", smithyprelude.Unit)
-
-	RecommendationSource_WELL_ARCHITECTED_TOOL = RecommendationSource.AddMember("WELL_ARCHITECTED_TOOL", smithyprelude.Unit)
-
-	RecommendationSource_WELL_ARCHITECTED_AGENT = RecommendationSource.AddMember("WELL_ARCHITECTED_AGENT", smithyprelude.Unit)
-
-	RecommendationSource_CUSTOMER_IAC = RecommendationSource.AddMember("CUSTOMER_IAC", smithyprelude.Unit)
-
-	_RecommendationSourceList_member = _RecommendationSourceList.AddMember("member", RecommendationSource)
-
-	_RecommendationTypes_member = _RecommendationTypes.AddMember("member", RecommendationType)
-
-	_RecommendedFixSteps_member = _RecommendedFixSteps.AddMember("member", _RecommendedFixStep)
-
-	RemediationSummary_recommendation = RemediationSummary.AddMember("recommendation", smithyprelude.String)
-
-	RemediationSummary_steps = RemediationSummary.AddMember("steps", _RecommendedFixSteps)
-
-	ReportFormat_PDF = ReportFormat.AddMember("PDF", smithyprelude.Unit)
-
-	ReportFormat_JSON = ReportFormat.AddMember("JSON", smithyprelude.Unit)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ExceptionMessage)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _ExceptionResourceId)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ExceptionResourceType)
-
-	_ReviewTemplateLenses_member = _ReviewTemplateLenses.AddMember("member", _LensAlias)
-
-	ReviewTemplateUpdateStatus_CURRENT = ReviewTemplateUpdateStatus.AddMember("CURRENT", smithyprelude.Unit)
-
-	ReviewTemplateUpdateStatus_LENS_NOT_CURRENT = ReviewTemplateUpdateStatus.AddMember("LENS_NOT_CURRENT", smithyprelude.Unit)
-
-	ReviewTemplate_Description = ReviewTemplate.AddMember("Description", _TemplateDescription)
-
-	ReviewTemplate_Lenses = ReviewTemplate.AddMember("Lenses", _ReviewTemplateLenses)
-
-	ReviewTemplate_Notes = ReviewTemplate.AddMember("Notes", _Notes)
-
-	ReviewTemplate_QuestionCounts = ReviewTemplate.AddMember("QuestionCounts", _QuestionCounts)
-
-	ReviewTemplate_Owner = ReviewTemplate.AddMember("Owner", _AwsAccountId)
-
-	ReviewTemplate_UpdatedAt = ReviewTemplate.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ReviewTemplate_TemplateArn = ReviewTemplate.AddMember("TemplateArn", _TemplateArn)
-
-	ReviewTemplate_TemplateName = ReviewTemplate.AddMember("TemplateName", _TemplateName)
-
-	ReviewTemplate_Tags = ReviewTemplate.AddMember("Tags", _TagMap)
-
-	ReviewTemplate_UpdateStatus = ReviewTemplate.AddMember("UpdateStatus", ReviewTemplateUpdateStatus)
-
-	ReviewTemplate_ShareInvitationId = ReviewTemplate.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	ReviewTemplateAnswerStatus_UNANSWERED = ReviewTemplateAnswerStatus.AddMember("UNANSWERED", smithyprelude.Unit)
-
-	ReviewTemplateAnswerStatus_ANSWERED = ReviewTemplateAnswerStatus.AddMember("ANSWERED", smithyprelude.Unit)
-
-	ReviewTemplateAnswer_QuestionId = ReviewTemplateAnswer.AddMember("QuestionId", _QuestionId)
-
-	ReviewTemplateAnswer_PillarId = ReviewTemplateAnswer.AddMember("PillarId", _PillarId)
-
-	ReviewTemplateAnswer_QuestionTitle = ReviewTemplateAnswer.AddMember("QuestionTitle", _QuestionTitle)
-
-	ReviewTemplateAnswer_QuestionDescription = ReviewTemplateAnswer.AddMember("QuestionDescription", _QuestionDescription)
-
-	ReviewTemplateAnswer_ImprovementPlanUrl = ReviewTemplateAnswer.AddMember("ImprovementPlanUrl", _ImprovementPlanUrl)
-
-	ReviewTemplateAnswer_HelpfulResourceUrl = ReviewTemplateAnswer.AddMember("HelpfulResourceUrl", _HelpfulResourceUrl)
-
-	ReviewTemplateAnswer_HelpfulResourceDisplayText = ReviewTemplateAnswer.AddMember("HelpfulResourceDisplayText", _DisplayText)
-
-	ReviewTemplateAnswer_Choices = ReviewTemplateAnswer.AddMember("Choices", _Choices)
-
-	ReviewTemplateAnswer_SelectedChoices = ReviewTemplateAnswer.AddMember("SelectedChoices", _SelectedChoices)
-
-	ReviewTemplateAnswer_ChoiceAnswers = ReviewTemplateAnswer.AddMember("ChoiceAnswers", _ChoiceAnswers)
-
-	ReviewTemplateAnswer_IsApplicable = ReviewTemplateAnswer.AddMember("IsApplicable", _IsApplicable)
-
-	ReviewTemplateAnswer_AnswerStatus = ReviewTemplateAnswer.AddMember("AnswerStatus", ReviewTemplateAnswerStatus)
-
-	ReviewTemplateAnswer_Notes = ReviewTemplateAnswer.AddMember("Notes", _Notes)
-
-	ReviewTemplateAnswer_Reason = ReviewTemplateAnswer.AddMember("Reason", AnswerReason)
-
-	ReviewTemplateAnswerSummary_QuestionId = ReviewTemplateAnswerSummary.AddMember("QuestionId", _QuestionId)
-
-	ReviewTemplateAnswerSummary_PillarId = ReviewTemplateAnswerSummary.AddMember("PillarId", _PillarId)
-
-	ReviewTemplateAnswerSummary_QuestionTitle = ReviewTemplateAnswerSummary.AddMember("QuestionTitle", _QuestionTitle)
-
-	ReviewTemplateAnswerSummary_Choices = ReviewTemplateAnswerSummary.AddMember("Choices", _Choices)
-
-	ReviewTemplateAnswerSummary_SelectedChoices = ReviewTemplateAnswerSummary.AddMember("SelectedChoices", _SelectedChoices)
-
-	ReviewTemplateAnswerSummary_ChoiceAnswerSummaries = ReviewTemplateAnswerSummary.AddMember("ChoiceAnswerSummaries", _ChoiceAnswerSummaries)
-
-	ReviewTemplateAnswerSummary_IsApplicable = ReviewTemplateAnswerSummary.AddMember("IsApplicable", _IsApplicable)
-
-	ReviewTemplateAnswerSummary_AnswerStatus = ReviewTemplateAnswerSummary.AddMember("AnswerStatus", ReviewTemplateAnswerStatus)
-
-	ReviewTemplateAnswerSummary_Reason = ReviewTemplateAnswerSummary.AddMember("Reason", AnswerReason)
-
-	ReviewTemplateAnswerSummary_QuestionType = ReviewTemplateAnswerSummary.AddMember("QuestionType", QuestionType)
-
-	_ReviewTemplateAnswerSummaries_member = _ReviewTemplateAnswerSummaries.AddMember("member", ReviewTemplateAnswerSummary)
-
-	_ReviewTemplateArns_member = _ReviewTemplateArns.AddMember("member", _TemplateArn)
-
-	_ReviewTemplateLensAliases_member = _ReviewTemplateLensAliases.AddMember("member", _LensAlias)
-
-	ReviewTemplatePillarReviewSummary_PillarId = ReviewTemplatePillarReviewSummary.AddMember("PillarId", _PillarId)
-
-	ReviewTemplatePillarReviewSummary_PillarName = ReviewTemplatePillarReviewSummary.AddMember("PillarName", _PillarName)
-
-	ReviewTemplatePillarReviewSummary_Notes = ReviewTemplatePillarReviewSummary.AddMember("Notes", _Notes)
-
-	ReviewTemplatePillarReviewSummary_QuestionCounts = ReviewTemplatePillarReviewSummary.AddMember("QuestionCounts", _QuestionCounts)
-
-	_ReviewTemplatePillarReviewSummaries_member = _ReviewTemplatePillarReviewSummaries.AddMember("member", ReviewTemplatePillarReviewSummary)
-
-	ReviewTemplateLensReview_LensAlias = ReviewTemplateLensReview.AddMember("LensAlias", _LensAlias)
-
-	ReviewTemplateLensReview_LensArn = ReviewTemplateLensReview.AddMember("LensArn", _LensArn)
-
-	ReviewTemplateLensReview_LensVersion = ReviewTemplateLensReview.AddMember("LensVersion", _LensVersion)
-
-	ReviewTemplateLensReview_LensName = ReviewTemplateLensReview.AddMember("LensName", _LensName)
-
-	ReviewTemplateLensReview_LensStatus = ReviewTemplateLensReview.AddMember("LensStatus", LensStatus)
-
-	ReviewTemplateLensReview_PillarReviewSummaries = ReviewTemplateLensReview.AddMember("PillarReviewSummaries", _ReviewTemplatePillarReviewSummaries)
-
-	ReviewTemplateLensReview_UpdatedAt = ReviewTemplateLensReview.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ReviewTemplateLensReview_Notes = ReviewTemplateLensReview.AddMember("Notes", _Notes)
-
-	ReviewTemplateLensReview_QuestionCounts = ReviewTemplateLensReview.AddMember("QuestionCounts", _QuestionCounts)
-
-	ReviewTemplateLensReview_NextToken = ReviewTemplateLensReview.AddMember("NextToken", _NextToken)
-
-	ReviewTemplateSummary_Description = ReviewTemplateSummary.AddMember("Description", _TemplateDescription)
-
-	ReviewTemplateSummary_Lenses = ReviewTemplateSummary.AddMember("Lenses", _ReviewTemplateLenses)
-
-	ReviewTemplateSummary_Owner = ReviewTemplateSummary.AddMember("Owner", _AwsAccountId)
-
-	ReviewTemplateSummary_UpdatedAt = ReviewTemplateSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ReviewTemplateSummary_TemplateArn = ReviewTemplateSummary.AddMember("TemplateArn", _TemplateArn)
-
-	ReviewTemplateSummary_TemplateName = ReviewTemplateSummary.AddMember("TemplateName", _TemplateName)
-
-	ReviewTemplateSummary_UpdateStatus = ReviewTemplateSummary.AddMember("UpdateStatus", ReviewTemplateUpdateStatus)
-
-	_ReviewTemplates_member = _ReviewTemplates.AddMember("member", ReviewTemplateSummary)
-
-	RiskRating_LOW = RiskRating.AddMember("LOW", smithyprelude.Unit)
-
-	RiskRating_MEDIUM = RiskRating.AddMember("MEDIUM", smithyprelude.Unit)
-
-	RiskRating_HIGH = RiskRating.AddMember("HIGH", smithyprelude.Unit)
-
-	Scope_pillars = Scope.AddMember("pillars", _Pillars)
-
-	Scope_goalIds = Scope.AddMember("goalIds", _GoalIdList)
-
-	Scope_items = Scope.AddMember("items", _PillarItems)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ExceptionMessage)
-
-	ServiceQuotaExceededException_ResourceId = ServiceQuotaExceededException.AddMember("ResourceId", _ExceptionResourceId)
-
-	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", _ExceptionResourceType)
-
-	ServiceQuotaExceededException_QuotaCode = ServiceQuotaExceededException.AddMember("QuotaCode", _QuotaCode)
-
-	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", _ServiceCode)
-
-	ShareResourceType_WORKLOAD = ShareResourceType.AddMember("WORKLOAD", smithyprelude.Unit)
-
-	ShareResourceType_LENS = ShareResourceType.AddMember("LENS", smithyprelude.Unit)
-
-	ShareResourceType_PROFILE = ShareResourceType.AddMember("PROFILE", smithyprelude.Unit)
-
-	ShareResourceType_TEMPLATE = ShareResourceType.AddMember("TEMPLATE", smithyprelude.Unit)
-
-	ShareInvitation_ShareInvitationId = ShareInvitation.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	ShareInvitation_ShareResourceType = ShareInvitation.AddMember("ShareResourceType", ShareResourceType)
-
-	ShareInvitation_WorkloadId = ShareInvitation.AddMember("WorkloadId", _WorkloadId)
-
-	ShareInvitation_LensAlias = ShareInvitation.AddMember("LensAlias", _LensAlias)
-
-	ShareInvitation_LensArn = ShareInvitation.AddMember("LensArn", _LensArn)
-
-	ShareInvitation_ProfileArn = ShareInvitation.AddMember("ProfileArn", _ProfileArn)
-
-	ShareInvitation_TemplateArn = ShareInvitation.AddMember("TemplateArn", _TemplateArn)
-
-	ShareInvitationAction_ACCEPT = ShareInvitationAction.AddMember("ACCEPT", smithyprelude.Unit)
-
-	ShareInvitationAction_REJECT = ShareInvitationAction.AddMember("REJECT", smithyprelude.Unit)
-
-	ShareInvitationSummary_ShareInvitationId = ShareInvitationSummary.AddMember("ShareInvitationId", _ShareInvitationId)
-
-	ShareInvitationSummary_SharedBy = ShareInvitationSummary.AddMember("SharedBy", _AwsAccountId)
-
-	ShareInvitationSummary_SharedWith = ShareInvitationSummary.AddMember("SharedWith", _SharedWith)
-
-	ShareInvitationSummary_PermissionType = ShareInvitationSummary.AddMember("PermissionType", PermissionType)
-
-	ShareInvitationSummary_ShareResourceType = ShareInvitationSummary.AddMember("ShareResourceType", ShareResourceType)
-
-	ShareInvitationSummary_WorkloadName = ShareInvitationSummary.AddMember("WorkloadName", _WorkloadName)
-
-	ShareInvitationSummary_WorkloadId = ShareInvitationSummary.AddMember("WorkloadId", _WorkloadId)
-
-	ShareInvitationSummary_LensName = ShareInvitationSummary.AddMember("LensName", _LensName)
-
-	ShareInvitationSummary_LensArn = ShareInvitationSummary.AddMember("LensArn", _LensArn)
-
-	ShareInvitationSummary_ProfileName = ShareInvitationSummary.AddMember("ProfileName", _ProfileName)
-
-	ShareInvitationSummary_ProfileArn = ShareInvitationSummary.AddMember("ProfileArn", _ProfileArn)
-
-	ShareInvitationSummary_TemplateName = ShareInvitationSummary.AddMember("TemplateName", _TemplateName)
-
-	ShareInvitationSummary_TemplateArn = ShareInvitationSummary.AddMember("TemplateArn", _TemplateArn)
-
-	_ShareInvitationSummaries_member = _ShareInvitationSummaries.AddMember("member", ShareInvitationSummary)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TemplateShareSummary_ShareId = TemplateShareSummary.AddMember("ShareId", _ShareId)
-
-	TemplateShareSummary_SharedWith = TemplateShareSummary.AddMember("SharedWith", _SharedWith)
-
-	TemplateShareSummary_Status = TemplateShareSummary.AddMember("Status", ShareStatus)
-
-	TemplateShareSummary_StatusMessage = TemplateShareSummary.AddMember("StatusMessage", _StatusMessage)
-
-	_TemplateShareSummaries_member = _TemplateShareSummaries.AddMember("member", TemplateShareSummary)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ExceptionMessage)
-
-	ThrottlingException_QuotaCode = ThrottlingException.AddMember("QuotaCode", _QuotaCode)
-
-	ThrottlingException_ServiceCode = ThrottlingException.AddMember("ServiceCode", _ServiceCode)
-
-	TradeOff_pillar = TradeOff.AddMember("pillar", Pillar)
-
-	TradeOff_title = TradeOff.AddMember("title", smithyprelude.String)
-
-	TradeOff_description = TradeOff.AddMember("description", smithyprelude.String)
-
-	TradeOff_risk = TradeOff.AddMember("risk", RiskRating)
-
-	TradeOff_mitigation = TradeOff.AddMember("mitigation", smithyprelude.String)
-
-	TradeOff_riskExplanation = TradeOff.AddMember("riskExplanation", smithyprelude.String)
-
-	_TradeOffs_member = _TradeOffs.AddMember("member", TradeOff)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", _ValidationExceptionFieldName)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", _ExceptionMessage)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ExceptionMessage)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	ValidationException_Fields = ValidationException.AddMember("Fields", _ValidationExceptionFieldList)
-
-	VersionDifferences_PillarDifferences = VersionDifferences.AddMember("PillarDifferences", _PillarDifferences)
-
-	WorkloadJiraConfigurationInput_IssueManagementStatus = WorkloadJiraConfigurationInput.AddMember("IssueManagementStatus", WorkloadIssueManagementStatus)
-
-	WorkloadJiraConfigurationInput_IssueManagementType = WorkloadJiraConfigurationInput.AddMember("IssueManagementType", IssueManagementType)
-
-	WorkloadJiraConfigurationInput_JiraProjectKey = WorkloadJiraConfigurationInput.AddMember("JiraProjectKey", _JiraProjectKey)
-
-	_WorkloadProfileArns_member = _WorkloadProfileArns.AddMember("member", _ProfileArn)
-
-	WorkloadShare_ShareId = WorkloadShare.AddMember("ShareId", _ShareId)
-
-	WorkloadShare_SharedBy = WorkloadShare.AddMember("SharedBy", _AwsAccountId)
-
-	WorkloadShare_SharedWith = WorkloadShare.AddMember("SharedWith", _SharedWith)
-
-	WorkloadShare_PermissionType = WorkloadShare.AddMember("PermissionType", PermissionType)
-
-	WorkloadShare_Status = WorkloadShare.AddMember("Status", ShareStatus)
-
-	WorkloadShare_WorkloadName = WorkloadShare.AddMember("WorkloadName", _WorkloadName)
-
-	WorkloadShare_WorkloadId = WorkloadShare.AddMember("WorkloadId", _WorkloadId)
-
-	WorkloadShareSummary_ShareId = WorkloadShareSummary.AddMember("ShareId", _ShareId)
-
-	WorkloadShareSummary_SharedWith = WorkloadShareSummary.AddMember("SharedWith", _SharedWith)
-
-	WorkloadShareSummary_PermissionType = WorkloadShareSummary.AddMember("PermissionType", PermissionType)
-
-	WorkloadShareSummary_Status = WorkloadShareSummary.AddMember("Status", ShareStatus)
-
-	WorkloadShareSummary_StatusMessage = WorkloadShareSummary.AddMember("StatusMessage", _StatusMessage)
-
-	_WorkloadShareSummaries_member = _WorkloadShareSummaries.AddMember("member", WorkloadShareSummary)
-
-	_WorkloadSummaries_member = _WorkloadSummaries.AddMember("member", WorkloadSummary)
-
-	AssociateLensesInput_WorkloadId = AssociateLensesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	AssociateLensesInput_LensAliases = AssociateLensesInput.AddMember("LensAliases", _LensAliases)
-
-	AssociateProfilesInput_WorkloadId = AssociateProfilesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	AssociateProfilesInput_ProfileArns = AssociateProfilesInput.AddMember("ProfileArns", _ProfileArns)
-
-	CreateAgentContextRequest_clientToken = CreateAgentContextRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateAgentContextRequest_profileArn = CreateAgentContextRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	CreateAgentContextRequest_title = CreateAgentContextRequest.AddMember("title", _SensitiveString)
-
-	CreateAgentContextRequest_contextType = CreateAgentContextRequest.AddMember("contextType", ContextType)
-
-	CreateAgentContextRequest_content = CreateAgentContextRequest.AddMember("content", ContextContent)
-
-	CreateAgentContextResponse_context = CreateAgentContextResponse.AddMember("context", ContextSummary)
-
-	CreateAgentGoalRequest_clientToken = CreateAgentGoalRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateAgentGoalRequest_profileArn = CreateAgentGoalRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	CreateAgentGoalRequest_pillars = CreateAgentGoalRequest.AddMember("pillars", _Pillars)
-
-	CreateAgentGoalRequest_title = CreateAgentGoalRequest.AddMember("title", _SensitiveString)
-
-	CreateAgentGoalRequest_description = CreateAgentGoalRequest.AddMember("description", _SensitiveString)
-
-	CreateAgentGoalResponse_goal = CreateAgentGoalResponse.AddMember("goal", GoalSummary)
-
-	CreateAgentProfileRequest_name = CreateAgentProfileRequest.AddMember("name", smithyprelude.String)
-
-	CreateAgentProfileRequest_displayName = CreateAgentProfileRequest.AddMember("displayName", _SensitiveString)
-
-	CreateAgentProfileRequest_description = CreateAgentProfileRequest.AddMember("description", _SensitiveString)
-
-	CreateAgentProfileRequest_businessOverview = CreateAgentProfileRequest.AddMember("businessOverview", _SensitiveString)
-
-	CreateAgentProfileRequest_pillars = CreateAgentProfileRequest.AddMember("pillars", _Pillars)
-
-	CreateAgentProfileRequest_deletionProtection = CreateAgentProfileRequest.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	CreateAgentProfileRequest_executionRoleArn = CreateAgentProfileRequest.AddMember("executionRoleArn", _RoleArn)
-
-	CreateAgentProfileRequest_aggregationConfiguration = CreateAgentProfileRequest.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	CreateAgentProfileRequest_clientToken = CreateAgentProfileRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateAgentProfileRequest_tags = CreateAgentProfileRequest.AddMember("tags", _Tags)
-
-	CreateAgentProfileResponse_name = CreateAgentProfileResponse.AddMember("name", smithyprelude.String)
-
-	CreateAgentProfileResponse_displayName = CreateAgentProfileResponse.AddMember("displayName", _SensitiveString)
-
-	CreateAgentProfileResponse_description = CreateAgentProfileResponse.AddMember("description", _SensitiveString)
-
-	CreateAgentProfileResponse_businessOverview = CreateAgentProfileResponse.AddMember("businessOverview", _SensitiveString)
-
-	CreateAgentProfileResponse_pillars = CreateAgentProfileResponse.AddMember("pillars", _Pillars)
-
-	CreateAgentProfileResponse_deletionProtection = CreateAgentProfileResponse.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	CreateAgentProfileResponse_executionRoleArn = CreateAgentProfileResponse.AddMember("executionRoleArn", _RoleArn)
-
-	CreateAgentProfileResponse_aggregationConfiguration = CreateAgentProfileResponse.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	CreateAgentProfileResponse_arn = CreateAgentProfileResponse.AddMember("arn", _AgentProfileArn)
-
-	CreateAgentProfileResponse_eligibleForScheduledGeneration = CreateAgentProfileResponse.AddMember("eligibleForScheduledGeneration", smithyprelude.Boolean)
-
-	CreateAgentProfileResponse_eligibleForArchitectureGeneration = CreateAgentProfileResponse.AddMember("eligibleForArchitectureGeneration", smithyprelude.Boolean)
-
-	CreateAgentProfileResponse_fieldErrors = CreateAgentProfileResponse.AddMember("fieldErrors", _FieldErrors)
-
-	CreateAgentProfileResponse_tags = CreateAgentProfileResponse.AddMember("tags", _Tags)
-
-	CreateAgentProfileResponse_createdBy = CreateAgentProfileResponse.AddMember("createdBy", smithyprelude.String)
-
-	CreateAgentProfileResponse_createdAt = CreateAgentProfileResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CreateAgentProfileResponse_lastModifiedBy = CreateAgentProfileResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	CreateAgentProfileResponse_lastModifiedAt = CreateAgentProfileResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CreateLensShareInput_LensAlias = CreateLensShareInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	CreateLensShareInput_SharedWith = CreateLensShareInput.AddMember("SharedWith", _SharedWith)
-
-	CreateLensShareInput_ClientRequestToken = CreateLensShareInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateLensShareOutput_ShareId = CreateLensShareOutput.AddMember("ShareId", _ShareId)
-
-	CreateLensVersionInput_LensAlias = CreateLensVersionInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	CreateLensVersionInput_LensVersion = CreateLensVersionInput.AddMember("LensVersion", _LensVersion)
-
-	CreateLensVersionInput_IsMajorVersion = CreateLensVersionInput.AddMember("IsMajorVersion", _IsMajorVersion)
-
-	CreateLensVersionInput_ClientRequestToken = CreateLensVersionInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateLensVersionOutput_LensArn = CreateLensVersionOutput.AddMember("LensArn", _LensArn)
-
-	CreateLensVersionOutput_LensVersion = CreateLensVersionOutput.AddMember("LensVersion", _LensVersion)
-
-	CreateMilestoneInput_WorkloadId = CreateMilestoneInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	CreateMilestoneInput_MilestoneName = CreateMilestoneInput.AddMember("MilestoneName", _MilestoneName)
-
-	CreateMilestoneInput_ClientRequestToken = CreateMilestoneInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMilestoneOutput_WorkloadId = CreateMilestoneOutput.AddMember("WorkloadId", _WorkloadId)
-
-	CreateMilestoneOutput_MilestoneNumber = CreateMilestoneOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	CreateProfileInput_ProfileName = CreateProfileInput.AddMember("ProfileName", _ProfileName)
-
-	CreateProfileInput_ProfileDescription = CreateProfileInput.AddMember("ProfileDescription", _ProfileDescription)
-
-	CreateProfileInput_ProfileQuestions = CreateProfileInput.AddMember("ProfileQuestions", _ProfileQuestionUpdates)
-
-	CreateProfileInput_ClientRequestToken = CreateProfileInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateProfileInput_Tags = CreateProfileInput.AddMember("Tags", _TagMap)
-
-	CreateProfileOutput_ProfileArn = CreateProfileOutput.AddMember("ProfileArn", _ProfileArn)
-
-	CreateProfileOutput_ProfileVersion = CreateProfileOutput.AddMember("ProfileVersion", _ProfileVersion)
-
-	CreateProfileShareInput_ProfileArn = CreateProfileShareInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	CreateProfileShareInput_SharedWith = CreateProfileShareInput.AddMember("SharedWith", _SharedWith)
-
-	CreateProfileShareInput_ClientRequestToken = CreateProfileShareInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateProfileShareOutput_ShareId = CreateProfileShareOutput.AddMember("ShareId", _ShareId)
-
-	CreateProfileShareOutput_ProfileArn = CreateProfileShareOutput.AddMember("ProfileArn", _ProfileArn)
-
-	CreateReviewTemplateInput_TemplateName = CreateReviewTemplateInput.AddMember("TemplateName", _TemplateName)
-
-	CreateReviewTemplateInput_Description = CreateReviewTemplateInput.AddMember("Description", _TemplateDescription)
-
-	CreateReviewTemplateInput_Lenses = CreateReviewTemplateInput.AddMember("Lenses", _ReviewTemplateLenses)
-
-	CreateReviewTemplateInput_Notes = CreateReviewTemplateInput.AddMember("Notes", _Notes)
-
-	CreateReviewTemplateInput_Tags = CreateReviewTemplateInput.AddMember("Tags", _TagMap)
-
-	CreateReviewTemplateInput_ClientRequestToken = CreateReviewTemplateInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateReviewTemplateOutput_TemplateArn = CreateReviewTemplateOutput.AddMember("TemplateArn", _TemplateArn)
-
-	CreateTemplateShareInput_TemplateArn = CreateTemplateShareInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	CreateTemplateShareInput_SharedWith = CreateTemplateShareInput.AddMember("SharedWith", _SharedWith)
-
-	CreateTemplateShareInput_ClientRequestToken = CreateTemplateShareInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateTemplateShareOutput_TemplateArn = CreateTemplateShareOutput.AddMember("TemplateArn", _TemplateArn)
-
-	CreateTemplateShareOutput_ShareId = CreateTemplateShareOutput.AddMember("ShareId", _ShareId)
-
-	CreateWorkloadInput_WorkloadName = CreateWorkloadInput.AddMember("WorkloadName", _WorkloadName)
-
-	CreateWorkloadInput_Description = CreateWorkloadInput.AddMember("Description", _WorkloadDescription)
-
-	CreateWorkloadInput_Environment = CreateWorkloadInput.AddMember("Environment", WorkloadEnvironment)
-
-	CreateWorkloadInput_AccountIds = CreateWorkloadInput.AddMember("AccountIds", _WorkloadAccountIds)
-
-	CreateWorkloadInput_AwsRegions = CreateWorkloadInput.AddMember("AwsRegions", _WorkloadAwsRegions)
-
-	CreateWorkloadInput_NonAwsRegions = CreateWorkloadInput.AddMember("NonAwsRegions", _WorkloadNonAwsRegions)
-
-	CreateWorkloadInput_PillarPriorities = CreateWorkloadInput.AddMember("PillarPriorities", _WorkloadPillarPriorities)
-
-	CreateWorkloadInput_ArchitecturalDesign = CreateWorkloadInput.AddMember("ArchitecturalDesign", _WorkloadArchitecturalDesign)
-
-	CreateWorkloadInput_ReviewOwner = CreateWorkloadInput.AddMember("ReviewOwner", _WorkloadReviewOwner)
-
-	CreateWorkloadInput_IndustryType = CreateWorkloadInput.AddMember("IndustryType", _WorkloadIndustryType)
-
-	CreateWorkloadInput_Industry = CreateWorkloadInput.AddMember("Industry", _WorkloadIndustry)
-
-	CreateWorkloadInput_Lenses = CreateWorkloadInput.AddMember("Lenses", _WorkloadLenses)
-
-	CreateWorkloadInput_Notes = CreateWorkloadInput.AddMember("Notes", _Notes)
-
-	CreateWorkloadInput_ClientRequestToken = CreateWorkloadInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateWorkloadInput_Tags = CreateWorkloadInput.AddMember("Tags", _TagMap)
-
-	CreateWorkloadInput_DiscoveryConfig = CreateWorkloadInput.AddMember("DiscoveryConfig", WorkloadDiscoveryConfig)
-
-	CreateWorkloadInput_Applications = CreateWorkloadInput.AddMember("Applications", _WorkloadApplications)
-
-	CreateWorkloadInput_ProfileArns = CreateWorkloadInput.AddMember("ProfileArns", _WorkloadProfileArns)
-
-	CreateWorkloadInput_ReviewTemplateArns = CreateWorkloadInput.AddMember("ReviewTemplateArns", _ReviewTemplateArns)
-
-	CreateWorkloadInput_JiraConfiguration = CreateWorkloadInput.AddMember("JiraConfiguration", WorkloadJiraConfigurationInput)
-
-	CreateWorkloadOutput_WorkloadId = CreateWorkloadOutput.AddMember("WorkloadId", _WorkloadId)
-
-	CreateWorkloadOutput_WorkloadArn = CreateWorkloadOutput.AddMember("WorkloadArn", _WorkloadArn)
-
-	CreateWorkloadShareInput_WorkloadId = CreateWorkloadShareInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	CreateWorkloadShareInput_SharedWith = CreateWorkloadShareInput.AddMember("SharedWith", _SharedWith)
-
-	CreateWorkloadShareInput_PermissionType = CreateWorkloadShareInput.AddMember("PermissionType", PermissionType)
-
-	CreateWorkloadShareInput_ClientRequestToken = CreateWorkloadShareInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateWorkloadShareOutput_WorkloadId = CreateWorkloadShareOutput.AddMember("WorkloadId", _WorkloadId)
-
-	CreateWorkloadShareOutput_ShareId = CreateWorkloadShareOutput.AddMember("ShareId", _ShareId)
-
-	DeleteAgentContextRequest_profileArn = DeleteAgentContextRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	DeleteAgentContextRequest_id = DeleteAgentContextRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	DeleteAgentGoalRequest_profileArn = DeleteAgentGoalRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	DeleteAgentGoalRequest_id = DeleteAgentGoalRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	DeleteAgentProfileRequest_profileArn = DeleteAgentProfileRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	DeleteLensInput_LensAlias = DeleteLensInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	DeleteLensInput_ClientRequestToken = DeleteLensInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteLensInput_LensStatus = DeleteLensInput.AddMember("LensStatus", LensStatusType, &smithytraits.HTTPQuery{Name: "LensStatus"})
-
-	DeleteLensShareInput_ShareId = DeleteLensShareInput.AddMember("ShareId", _ShareId, &smithytraits.HTTPLabel{})
-
-	DeleteLensShareInput_LensAlias = DeleteLensShareInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	DeleteLensShareInput_ClientRequestToken = DeleteLensShareInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteProfileInput_ProfileArn = DeleteProfileInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	DeleteProfileInput_ClientRequestToken = DeleteProfileInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteProfileShareInput_ShareId = DeleteProfileShareInput.AddMember("ShareId", _ShareId, &smithytraits.HTTPLabel{})
-
-	DeleteProfileShareInput_ProfileArn = DeleteProfileShareInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	DeleteProfileShareInput_ClientRequestToken = DeleteProfileShareInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteReviewTemplateInput_TemplateArn = DeleteReviewTemplateInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	DeleteReviewTemplateInput_ClientRequestToken = DeleteReviewTemplateInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteTemplateShareInput_ShareId = DeleteTemplateShareInput.AddMember("ShareId", _ShareId, &smithytraits.HTTPLabel{})
-
-	DeleteTemplateShareInput_TemplateArn = DeleteTemplateShareInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	DeleteTemplateShareInput_ClientRequestToken = DeleteTemplateShareInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteWorkloadInput_WorkloadId = DeleteWorkloadInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkloadInput_ClientRequestToken = DeleteWorkloadInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DeleteWorkloadShareInput_ShareId = DeleteWorkloadShareInput.AddMember("ShareId", _ShareId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkloadShareInput_WorkloadId = DeleteWorkloadShareInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkloadShareInput_ClientRequestToken = DeleteWorkloadShareInput.AddMember("ClientRequestToken", _ClientRequestToken, &smithytraits.HTTPQuery{Name: "ClientRequestToken"})
-
-	DisassociateLensesInput_WorkloadId = DisassociateLensesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	DisassociateLensesInput_LensAliases = DisassociateLensesInput.AddMember("LensAliases", _LensAliases)
-
-	DisassociateProfilesInput_WorkloadId = DisassociateProfilesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	DisassociateProfilesInput_ProfileArns = DisassociateProfilesInput.AddMember("ProfileArns", _ProfileArns)
-
-	ExportLensInput_LensAlias = ExportLensInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	ExportLensInput_LensVersion = ExportLensInput.AddMember("LensVersion", _LensVersion, &smithytraits.HTTPQuery{Name: "LensVersion"})
-
-	ExportLensOutput_LensJSON = ExportLensOutput.AddMember("LensJSON", _LensJSON)
-
-	GetAgentContextRequest_profileArn = GetAgentContextRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	GetAgentContextRequest_id = GetAgentContextRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	GetAgentContextResponse_context = GetAgentContextResponse.AddMember("context", ContextSummary)
-
-	GetAgentGoalRequest_profileArn = GetAgentGoalRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	GetAgentGoalRequest_id = GetAgentGoalRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	GetAgentGoalResponse_goal = GetAgentGoalResponse.AddMember("goal", GoalSummary)
-
-	GetAgentProfileRequest_profileArn = GetAgentProfileRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	GetAgentProfileResponse_name = GetAgentProfileResponse.AddMember("name", smithyprelude.String)
-
-	GetAgentProfileResponse_displayName = GetAgentProfileResponse.AddMember("displayName", _SensitiveString)
-
-	GetAgentProfileResponse_description = GetAgentProfileResponse.AddMember("description", _SensitiveString)
-
-	GetAgentProfileResponse_businessOverview = GetAgentProfileResponse.AddMember("businessOverview", _SensitiveString)
-
-	GetAgentProfileResponse_pillars = GetAgentProfileResponse.AddMember("pillars", _Pillars)
-
-	GetAgentProfileResponse_deletionProtection = GetAgentProfileResponse.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	GetAgentProfileResponse_executionRoleArn = GetAgentProfileResponse.AddMember("executionRoleArn", _RoleArn)
-
-	GetAgentProfileResponse_aggregationConfiguration = GetAgentProfileResponse.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	GetAgentProfileResponse_arn = GetAgentProfileResponse.AddMember("arn", _AgentProfileArn)
-
-	GetAgentProfileResponse_eligibleForScheduledGeneration = GetAgentProfileResponse.AddMember("eligibleForScheduledGeneration", smithyprelude.Boolean)
-
-	GetAgentProfileResponse_eligibleForArchitectureGeneration = GetAgentProfileResponse.AddMember("eligibleForArchitectureGeneration", smithyprelude.Boolean)
-
-	GetAgentProfileResponse_fieldErrors = GetAgentProfileResponse.AddMember("fieldErrors", _FieldErrors)
-
-	GetAgentProfileResponse_tags = GetAgentProfileResponse.AddMember("tags", _Tags)
-
-	GetAgentProfileResponse_createdBy = GetAgentProfileResponse.AddMember("createdBy", smithyprelude.String)
-
-	GetAgentProfileResponse_createdAt = GetAgentProfileResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentProfileResponse_lastModifiedBy = GetAgentProfileResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	GetAgentProfileResponse_lastModifiedAt = GetAgentProfileResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationRequest_profileArn = GetAgentRecommendationGenerationRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	GetAgentRecommendationGenerationRequest_generationId = GetAgentRecommendationGenerationRequest.AddMember("generationId", _UUID, &smithytraits.HTTPLabel{})
-
-	GetAgentRecommendationGenerationResponse_id = GetAgentRecommendationGenerationResponse.AddMember("id", _UUID)
-
-	GetAgentRecommendationGenerationResponse_profileArn = GetAgentRecommendationGenerationResponse.AddMember("profileArn", _AgentProfileArn)
-
-	GetAgentRecommendationGenerationResponse_name = GetAgentRecommendationGenerationResponse.AddMember("name", smithyprelude.String)
-
-	GetAgentRecommendationGenerationResponse_status = GetAgentRecommendationGenerationResponse.AddMember("status", GenerationStatus)
-
-	GetAgentRecommendationGenerationResponse_estimatedCompletionTime = GetAgentRecommendationGenerationResponse.AddMember("estimatedCompletionTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationResponse_createdBy = GetAgentRecommendationGenerationResponse.AddMember("createdBy", smithyprelude.String)
-
-	GetAgentRecommendationGenerationResponse_createdAt = GetAgentRecommendationGenerationResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationResponse_lastModifiedBy = GetAgentRecommendationGenerationResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	GetAgentRecommendationGenerationResponse_lastModifiedAt = GetAgentRecommendationGenerationResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationResponse_additionalContext = GetAgentRecommendationGenerationResponse.AddMember("additionalContext", smithyprelude.Document)
-
-	GetAgentRecommendationGenerationResponse_scope = GetAgentRecommendationGenerationResponse.AddMember("scope", Scope)
-
-	GetAgentRecommendationGenerationResponse_startedAt = GetAgentRecommendationGenerationResponse.AddMember("startedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationResponse_endedAt = GetAgentRecommendationGenerationResponse.AddMember("endedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationGenerationResponse_progress = GetAgentRecommendationGenerationResponse.AddMember("progress", Progress)
-
-	GetAgentRecommendationGenerationResponse_errorDetails = GetAgentRecommendationGenerationResponse.AddMember("errorDetails", ErrorDetails)
-
-	GetAgentRecommendationRequest_recommendationArn = GetAgentRecommendationRequest.AddMember("recommendationArn", _AgentRecommendationArn, &smithytraits.HTTPLabel{})
-
-	GetAgentRecommendationRequest_remediationType = GetAgentRecommendationRequest.AddMember("remediationType", RemediationType, &smithytraits.HTTPQuery{Name: "remediationType"})
-
-	GetAgentRecommendationResponse_recommendationArn = GetAgentRecommendationResponse.AddMember("recommendationArn", _RecommendationArn)
-
-	GetAgentRecommendationResponse_profileArn = GetAgentRecommendationResponse.AddMember("profileArn", _AgentProfileArn)
-
-	GetAgentRecommendationResponse_generationId = GetAgentRecommendationResponse.AddMember("generationId", _UUID)
-
-	GetAgentRecommendationResponse_title = GetAgentRecommendationResponse.AddMember("title", _SensitiveString)
-
-	GetAgentRecommendationResponse_description = GetAgentRecommendationResponse.AddMember("description", _SensitiveString)
-
-	GetAgentRecommendationResponse_type = GetAgentRecommendationResponse.AddMember("type", RecommendationType)
-
-	GetAgentRecommendationResponse_pillar = GetAgentRecommendationResponse.AddMember("pillar", Pillar)
-
-	GetAgentRecommendationResponse_priority = GetAgentRecommendationResponse.AddMember("priority", Priority)
-
-	GetAgentRecommendationResponse_effort = GetAgentRecommendationResponse.AddMember("effort", Effort)
-
-	GetAgentRecommendationResponse_status = GetAgentRecommendationResponse.AddMember("status", RecommendationStatus)
-
-	GetAgentRecommendationResponse_state = GetAgentRecommendationResponse.AddMember("state", RecommendationState)
-
-	GetAgentRecommendationResponse_updateReason = GetAgentRecommendationResponse.AddMember("updateReason", _SensitiveString)
-
-	GetAgentRecommendationResponse_impact = GetAgentRecommendationResponse.AddMember("impact", ImpactCategory)
-
-	GetAgentRecommendationResponse_roi = GetAgentRecommendationResponse.AddMember("roi", Roi)
-
-	GetAgentRecommendationResponse_numberOfResources = GetAgentRecommendationResponse.AddMember("numberOfResources", smithyprelude.Integer)
-
-	GetAgentRecommendationResponse_awsServices = GetAgentRecommendationResponse.AddMember("awsServices", _StringList)
-
-	GetAgentRecommendationResponse_businessUnits = GetAgentRecommendationResponse.AddMember("businessUnits", _StringList)
-
-	GetAgentRecommendationResponse_applications = GetAgentRecommendationResponse.AddMember("applications", _StringList)
-
-	GetAgentRecommendationResponse_impactDetails = GetAgentRecommendationResponse.AddMember("impactDetails", _ImpactDetails)
-
-	GetAgentRecommendationResponse_insights = GetAgentRecommendationResponse.AddMember("insights", _InsightList)
-
-	GetAgentRecommendationResponse_highlights = GetAgentRecommendationResponse.AddMember("highlights", _Highlights)
-
-	GetAgentRecommendationResponse_remediationSummary = GetAgentRecommendationResponse.AddMember("remediationSummary", RemediationSummary)
-
-	GetAgentRecommendationResponse_crossPillarBenefits = GetAgentRecommendationResponse.AddMember("crossPillarBenefits", _CrossPillarBenefits)
-
-	GetAgentRecommendationResponse_tradeOffs = GetAgentRecommendationResponse.AddMember("tradeOffs", _TradeOffs)
-
-	GetAgentRecommendationResponse_sources = GetAgentRecommendationResponse.AddMember("sources", _RecommendationSourceList)
-
-	GetAgentRecommendationResponse_goals = GetAgentRecommendationResponse.AddMember("goals", _RecommendationGoals)
-
-	GetAgentRecommendationResponse_tags = GetAgentRecommendationResponse.AddMember("tags", _Tags)
-
-	GetAgentRecommendationResponse_createdBy = GetAgentRecommendationResponse.AddMember("createdBy", smithyprelude.String)
-
-	GetAgentRecommendationResponse_createdAt = GetAgentRecommendationResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationResponse_lastModifiedBy = GetAgentRecommendationResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	GetAgentRecommendationResponse_lastModifiedAt = GetAgentRecommendationResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAgentRecommendationResponse_remediations = GetAgentRecommendationResponse.AddMember("remediations", _AgentRecommendationRemediations)
-
-	GetAnswerInput_WorkloadId = GetAnswerInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	GetAnswerInput_LensAlias = GetAnswerInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetAnswerInput_QuestionId = GetAnswerInput.AddMember("QuestionId", _QuestionId, &smithytraits.HTTPLabel{})
-
-	GetAnswerInput_MilestoneNumber = GetAnswerInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	GetAnswerOutput_WorkloadId = GetAnswerOutput.AddMember("WorkloadId", _WorkloadId)
-
-	GetAnswerOutput_MilestoneNumber = GetAnswerOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	GetAnswerOutput_LensAlias = GetAnswerOutput.AddMember("LensAlias", _LensAlias)
-
-	GetAnswerOutput_LensArn = GetAnswerOutput.AddMember("LensArn", _LensArn)
-
-	GetAnswerOutput_Answer = GetAnswerOutput.AddMember("Answer", Answer)
-
-	GetConsolidatedReportInput_Format = GetConsolidatedReportInput.AddMember("Format", ReportFormat, &smithytraits.HTTPQuery{Name: "Format"})
-
-	GetConsolidatedReportInput_IncludeSharedResources = GetConsolidatedReportInput.AddMember("IncludeSharedResources", _IncludeSharedResources, &smithytraits.HTTPQuery{Name: "IncludeSharedResources"})
-
-	GetConsolidatedReportInput_NextToken = GetConsolidatedReportInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetConsolidatedReportInput_MaxResults = GetConsolidatedReportInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	GetConsolidatedReportOutput_Metrics = GetConsolidatedReportOutput.AddMember("Metrics", _ConsolidatedReportMetrics)
-
-	GetConsolidatedReportOutput_NextToken = GetConsolidatedReportOutput.AddMember("NextToken", _NextToken)
-
-	GetConsolidatedReportOutput_Base64String = GetConsolidatedReportOutput.AddMember("Base64String", _Base64String)
-
-	GetGlobalSettingsOutput_OrganizationSharingStatus = GetGlobalSettingsOutput.AddMember("OrganizationSharingStatus", OrganizationSharingStatus)
-
-	GetGlobalSettingsOutput_DiscoveryIntegrationStatus = GetGlobalSettingsOutput.AddMember("DiscoveryIntegrationStatus", DiscoveryIntegrationStatus)
-
-	GetGlobalSettingsOutput_JiraConfiguration = GetGlobalSettingsOutput.AddMember("JiraConfiguration", AccountJiraConfigurationOutput)
-
-	GetLensInput_LensAlias = GetLensInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetLensInput_LensVersion = GetLensInput.AddMember("LensVersion", _LensVersion, &smithytraits.HTTPQuery{Name: "LensVersion"})
-
-	GetLensOutput_Lens = GetLensOutput.AddMember("Lens", Lens)
-
-	GetLensReviewInput_WorkloadId = GetLensReviewInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	GetLensReviewInput_LensAlias = GetLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetLensReviewInput_MilestoneNumber = GetLensReviewInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	GetLensReviewOutput_WorkloadId = GetLensReviewOutput.AddMember("WorkloadId", _WorkloadId)
-
-	GetLensReviewOutput_MilestoneNumber = GetLensReviewOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	GetLensReviewOutput_LensReview = GetLensReviewOutput.AddMember("LensReview", LensReview)
-
-	GetLensReviewReportInput_WorkloadId = GetLensReviewReportInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	GetLensReviewReportInput_LensAlias = GetLensReviewReportInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetLensReviewReportInput_MilestoneNumber = GetLensReviewReportInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	GetLensReviewReportOutput_WorkloadId = GetLensReviewReportOutput.AddMember("WorkloadId", _WorkloadId)
-
-	GetLensReviewReportOutput_MilestoneNumber = GetLensReviewReportOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	GetLensReviewReportOutput_LensReviewReport = GetLensReviewReportOutput.AddMember("LensReviewReport", LensReviewReport)
-
-	GetLensVersionDifferenceInput_LensAlias = GetLensVersionDifferenceInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetLensVersionDifferenceInput_BaseLensVersion = GetLensVersionDifferenceInput.AddMember("BaseLensVersion", _LensVersion, &smithytraits.HTTPQuery{Name: "BaseLensVersion"})
-
-	GetLensVersionDifferenceInput_TargetLensVersion = GetLensVersionDifferenceInput.AddMember("TargetLensVersion", _LensVersion, &smithytraits.HTTPQuery{Name: "TargetLensVersion"})
-
-	GetLensVersionDifferenceOutput_LensAlias = GetLensVersionDifferenceOutput.AddMember("LensAlias", _LensAlias)
-
-	GetLensVersionDifferenceOutput_LensArn = GetLensVersionDifferenceOutput.AddMember("LensArn", _LensArn)
-
-	GetLensVersionDifferenceOutput_BaseLensVersion = GetLensVersionDifferenceOutput.AddMember("BaseLensVersion", _LensVersion)
-
-	GetLensVersionDifferenceOutput_TargetLensVersion = GetLensVersionDifferenceOutput.AddMember("TargetLensVersion", _LensVersion)
-
-	GetLensVersionDifferenceOutput_LatestLensVersion = GetLensVersionDifferenceOutput.AddMember("LatestLensVersion", _LensVersion)
-
-	GetLensVersionDifferenceOutput_VersionDifferences = GetLensVersionDifferenceOutput.AddMember("VersionDifferences", VersionDifferences)
-
-	GetMilestoneInput_WorkloadId = GetMilestoneInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	GetMilestoneInput_MilestoneNumber = GetMilestoneInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPLabel{})
-
-	GetMilestoneOutput_WorkloadId = GetMilestoneOutput.AddMember("WorkloadId", _WorkloadId)
-
-	GetMilestoneOutput_Milestone = GetMilestoneOutput.AddMember("Milestone", Milestone)
-
-	GetProfileInput_ProfileArn = GetProfileInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	GetProfileInput_ProfileVersion = GetProfileInput.AddMember("ProfileVersion", _ProfileVersion, &smithytraits.HTTPQuery{Name: "ProfileVersion"})
-
-	GetProfileOutput_Profile = GetProfileOutput.AddMember("Profile", Profile)
-
-	GetProfileTemplateOutput_ProfileTemplate = GetProfileTemplateOutput.AddMember("ProfileTemplate", ProfileTemplate)
-
-	GetReviewTemplateAnswerInput_TemplateArn = GetReviewTemplateAnswerInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateAnswerInput_LensAlias = GetReviewTemplateAnswerInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateAnswerInput_QuestionId = GetReviewTemplateAnswerInput.AddMember("QuestionId", _QuestionId, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateAnswerOutput_TemplateArn = GetReviewTemplateAnswerOutput.AddMember("TemplateArn", _TemplateArn)
-
-	GetReviewTemplateAnswerOutput_LensAlias = GetReviewTemplateAnswerOutput.AddMember("LensAlias", _LensAlias)
-
-	GetReviewTemplateAnswerOutput_Answer = GetReviewTemplateAnswerOutput.AddMember("Answer", ReviewTemplateAnswer)
-
-	GetReviewTemplateInput_TemplateArn = GetReviewTemplateInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateLensReviewInput_TemplateArn = GetReviewTemplateLensReviewInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateLensReviewInput_LensAlias = GetReviewTemplateLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	GetReviewTemplateLensReviewOutput_TemplateArn = GetReviewTemplateLensReviewOutput.AddMember("TemplateArn", _TemplateArn)
-
-	GetReviewTemplateLensReviewOutput_LensReview = GetReviewTemplateLensReviewOutput.AddMember("LensReview", ReviewTemplateLensReview)
-
-	GetReviewTemplateOutput_ReviewTemplate = GetReviewTemplateOutput.AddMember("ReviewTemplate", ReviewTemplate)
-
-	GetWorkloadInput_WorkloadId = GetWorkloadInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	GetWorkloadOutput_Workload = GetWorkloadOutput.AddMember("Workload", Workload)
-
-	ImportLensInput_LensAlias = ImportLensInput.AddMember("LensAlias", _LensAlias)
-
-	ImportLensInput_JSONString = ImportLensInput.AddMember("JSONString", _LensJSON)
-
-	ImportLensInput_ClientRequestToken = ImportLensInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	ImportLensInput_Tags = ImportLensInput.AddMember("Tags", _TagMap)
-
-	ImportLensOutput_LensArn = ImportLensOutput.AddMember("LensArn", _LensArn)
-
-	ImportLensOutput_Status = ImportLensOutput.AddMember("Status", ImportLensStatus)
-
-	ListAgentContextsRequest_profileArn = ListAgentContextsRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	ListAgentContextsRequest_maxResults = ListAgentContextsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAgentContextsRequest_nextToken = ListAgentContextsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAgentContextsResponse_items = ListAgentContextsResponse.AddMember("items", _ContextSummaries)
-
-	ListAgentContextsResponse_nextToken = ListAgentContextsResponse.AddMember("nextToken", _NextToken)
-
-	ListAgentGoalsRequest_profileArn = ListAgentGoalsRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	ListAgentGoalsRequest_maxResults = ListAgentGoalsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAgentGoalsRequest_nextToken = ListAgentGoalsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAgentGoalsResponse_items = ListAgentGoalsResponse.AddMember("items", _GoalSummaries)
-
-	ListAgentGoalsResponse_nextToken = ListAgentGoalsResponse.AddMember("nextToken", _NextToken)
-
-	ListAgentProfilesRequest_maxResults = ListAgentProfilesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAgentProfilesRequest_nextToken = ListAgentProfilesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAgentProfilesResponse_items = ListAgentProfilesResponse.AddMember("items", _AgentProfileSummaries)
-
-	ListAgentProfilesResponse_nextToken = ListAgentProfilesResponse.AddMember("nextToken", _NextToken)
-
-	ListAgentRecommendationGenerationsRequest_profileArn = ListAgentRecommendationGenerationsRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	ListAgentRecommendationGenerationsRequest_recommendationType = ListAgentRecommendationGenerationsRequest.AddMember("recommendationType", RecommendationType, &smithytraits.HTTPQuery{Name: "RecommendationType"})
-
-	ListAgentRecommendationGenerationsRequest_maxResults = ListAgentRecommendationGenerationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListAgentRecommendationGenerationsRequest_nextToken = ListAgentRecommendationGenerationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListAgentRecommendationGenerationsResponse_items = ListAgentRecommendationGenerationsResponse.AddMember("items", _AgentRecommendationGenerationSummaries)
-
-	ListAgentRecommendationGenerationsResponse_nextToken = ListAgentRecommendationGenerationsResponse.AddMember("nextToken", _NextToken)
-
-	ListAgentRecommendationItemsRequest_recommendationArn = ListAgentRecommendationItemsRequest.AddMember("recommendationArn", _AgentRecommendationArn, &smithytraits.HTTPLabel{})
-
-	ListAgentRecommendationItemsRequest_type = ListAgentRecommendationItemsRequest.AddMember("type", RecommendationItemType, &smithytraits.HTTPQuery{Name: "type"})
-
-	ListAgentRecommendationItemsRequest_maxResults = ListAgentRecommendationItemsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAgentRecommendationItemsRequest_nextToken = ListAgentRecommendationItemsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAgentRecommendationItemsResponse_items = ListAgentRecommendationItemsResponse.AddMember("items", _AgentRecommendationItemSummaries)
-
-	ListAgentRecommendationItemsResponse_nextToken = ListAgentRecommendationItemsResponse.AddMember("nextToken", _NextToken)
-
-	ListAgentRecommendationsRequest_profileArn = ListAgentRecommendationsRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	ListAgentRecommendationsRequest_maxResults = ListAgentRecommendationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAgentRecommendationsRequest_nextToken = ListAgentRecommendationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAgentRecommendationsRequest_state = ListAgentRecommendationsRequest.AddMember("state", RecommendationState, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListAgentRecommendationsRequest_pillar = ListAgentRecommendationsRequest.AddMember("pillar", Pillar, &smithytraits.HTTPQuery{Name: "pillar"})
-
-	ListAgentRecommendationsResponse_items = ListAgentRecommendationsResponse.AddMember("items", _AgentRecommendationSummaries)
-
-	ListAgentRecommendationsResponse_nextToken = ListAgentRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListAnswersInput_WorkloadId = ListAnswersInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListAnswersInput_LensAlias = ListAnswersInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	ListAnswersInput_PillarId = ListAnswersInput.AddMember("PillarId", _PillarId, &smithytraits.HTTPQuery{Name: "PillarId"})
-
-	ListAnswersInput_MilestoneNumber = ListAnswersInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	ListAnswersInput_NextToken = ListAnswersInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListAnswersInput_MaxResults = ListAnswersInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListAnswersInput_QuestionPriority = ListAnswersInput.AddMember("QuestionPriority", QuestionPriority, &smithytraits.HTTPQuery{Name: "QuestionPriority"})
-
-	ListAnswersOutput_WorkloadId = ListAnswersOutput.AddMember("WorkloadId", _WorkloadId)
-
-	ListAnswersOutput_MilestoneNumber = ListAnswersOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	ListAnswersOutput_LensAlias = ListAnswersOutput.AddMember("LensAlias", _LensAlias)
-
-	ListAnswersOutput_LensArn = ListAnswersOutput.AddMember("LensArn", _LensArn)
-
-	ListAnswersOutput_AnswerSummaries = ListAnswersOutput.AddMember("AnswerSummaries", _AnswerSummaries)
-
-	ListAnswersOutput_NextToken = ListAnswersOutput.AddMember("NextToken", _NextToken)
-
-	ListCheckDetailsInput_WorkloadId = ListCheckDetailsInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListCheckDetailsInput_NextToken = ListCheckDetailsInput.AddMember("NextToken", _NextToken)
-
-	ListCheckDetailsInput_MaxResults = ListCheckDetailsInput.AddMember("MaxResults", _MaxResults)
-
-	ListCheckDetailsInput_LensArn = ListCheckDetailsInput.AddMember("LensArn", _LensArn)
-
-	ListCheckDetailsInput_PillarId = ListCheckDetailsInput.AddMember("PillarId", _PillarId)
-
-	ListCheckDetailsInput_QuestionId = ListCheckDetailsInput.AddMember("QuestionId", _QuestionId)
-
-	ListCheckDetailsInput_ChoiceId = ListCheckDetailsInput.AddMember("ChoiceId", _ChoiceId)
-
-	ListCheckDetailsOutput_CheckDetails = ListCheckDetailsOutput.AddMember("CheckDetails", _CheckDetails)
-
-	ListCheckDetailsOutput_NextToken = ListCheckDetailsOutput.AddMember("NextToken", _NextToken)
-
-	ListCheckSummariesInput_WorkloadId = ListCheckSummariesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListCheckSummariesInput_NextToken = ListCheckSummariesInput.AddMember("NextToken", _NextToken)
-
-	ListCheckSummariesInput_MaxResults = ListCheckSummariesInput.AddMember("MaxResults", _MaxResults)
-
-	ListCheckSummariesInput_LensArn = ListCheckSummariesInput.AddMember("LensArn", _LensArn)
-
-	ListCheckSummariesInput_PillarId = ListCheckSummariesInput.AddMember("PillarId", _PillarId)
-
-	ListCheckSummariesInput_QuestionId = ListCheckSummariesInput.AddMember("QuestionId", _QuestionId)
-
-	ListCheckSummariesInput_ChoiceId = ListCheckSummariesInput.AddMember("ChoiceId", _ChoiceId)
-
-	ListCheckSummariesOutput_CheckSummaries = ListCheckSummariesOutput.AddMember("CheckSummaries", _CheckSummaries)
-
-	ListCheckSummariesOutput_NextToken = ListCheckSummariesOutput.AddMember("NextToken", _NextToken)
-
-	ListLensesInput_NextToken = ListLensesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLensesInput_MaxResults = ListLensesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLensesInput_LensType = ListLensesInput.AddMember("LensType", LensType, &smithytraits.HTTPQuery{Name: "LensType"})
-
-	ListLensesInput_LensStatus = ListLensesInput.AddMember("LensStatus", LensStatusType, &smithytraits.HTTPQuery{Name: "LensStatus"})
-
-	ListLensesInput_LensName = ListLensesInput.AddMember("LensName", _LensName, &smithytraits.HTTPQuery{Name: "LensName"})
-
-	ListLensesOutput_LensSummaries = ListLensesOutput.AddMember("LensSummaries", _LensSummaries)
-
-	ListLensesOutput_NextToken = ListLensesOutput.AddMember("NextToken", _NextToken)
-
-	ListLensReviewImprovementsInput_WorkloadId = ListLensReviewImprovementsInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListLensReviewImprovementsInput_LensAlias = ListLensReviewImprovementsInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	ListLensReviewImprovementsInput_PillarId = ListLensReviewImprovementsInput.AddMember("PillarId", _PillarId, &smithytraits.HTTPQuery{Name: "PillarId"})
-
-	ListLensReviewImprovementsInput_MilestoneNumber = ListLensReviewImprovementsInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	ListLensReviewImprovementsInput_NextToken = ListLensReviewImprovementsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLensReviewImprovementsInput_MaxResults = ListLensReviewImprovementsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLensReviewImprovementsInput_QuestionPriority = ListLensReviewImprovementsInput.AddMember("QuestionPriority", QuestionPriority, &smithytraits.HTTPQuery{Name: "QuestionPriority"})
-
-	ListLensReviewImprovementsOutput_WorkloadId = ListLensReviewImprovementsOutput.AddMember("WorkloadId", _WorkloadId)
-
-	ListLensReviewImprovementsOutput_MilestoneNumber = ListLensReviewImprovementsOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	ListLensReviewImprovementsOutput_LensAlias = ListLensReviewImprovementsOutput.AddMember("LensAlias", _LensAlias)
-
-	ListLensReviewImprovementsOutput_LensArn = ListLensReviewImprovementsOutput.AddMember("LensArn", _LensArn)
-
-	ListLensReviewImprovementsOutput_ImprovementSummaries = ListLensReviewImprovementsOutput.AddMember("ImprovementSummaries", _ImprovementSummaries)
-
-	ListLensReviewImprovementsOutput_NextToken = ListLensReviewImprovementsOutput.AddMember("NextToken", _NextToken)
-
-	ListLensReviewsInput_WorkloadId = ListLensReviewsInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListLensReviewsInput_MilestoneNumber = ListLensReviewsInput.AddMember("MilestoneNumber", _MilestoneNumber, &smithytraits.HTTPQuery{Name: "MilestoneNumber"})
-
-	ListLensReviewsInput_NextToken = ListLensReviewsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLensReviewsInput_MaxResults = ListLensReviewsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLensReviewsOutput_WorkloadId = ListLensReviewsOutput.AddMember("WorkloadId", _WorkloadId)
-
-	ListLensReviewsOutput_MilestoneNumber = ListLensReviewsOutput.AddMember("MilestoneNumber", _MilestoneNumber)
-
-	ListLensReviewsOutput_LensReviewSummaries = ListLensReviewsOutput.AddMember("LensReviewSummaries", _LensReviewSummaries)
-
-	ListLensReviewsOutput_NextToken = ListLensReviewsOutput.AddMember("NextToken", _NextToken)
-
-	ListLensSharesInput_LensAlias = ListLensSharesInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	ListLensSharesInput_SharedWithPrefix = ListLensSharesInput.AddMember("SharedWithPrefix", _SharedWithPrefix, &smithytraits.HTTPQuery{Name: "SharedWithPrefix"})
-
-	ListLensSharesInput_NextToken = ListLensSharesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLensSharesInput_MaxResults = ListLensSharesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLensSharesInput_Status = ListLensSharesInput.AddMember("Status", ShareStatus, &smithytraits.HTTPQuery{Name: "Status"})
-
-	ListLensSharesOutput_LensShareSummaries = ListLensSharesOutput.AddMember("LensShareSummaries", _LensShareSummaries)
-
-	ListLensSharesOutput_NextToken = ListLensSharesOutput.AddMember("NextToken", _NextToken)
-
-	ListMilestonesInput_WorkloadId = ListMilestonesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListMilestonesInput_NextToken = ListMilestonesInput.AddMember("NextToken", _NextToken)
-
-	ListMilestonesInput_MaxResults = ListMilestonesInput.AddMember("MaxResults", _MaxResults)
-
-	ListMilestonesOutput_WorkloadId = ListMilestonesOutput.AddMember("WorkloadId", _WorkloadId)
-
-	ListMilestonesOutput_MilestoneSummaries = ListMilestonesOutput.AddMember("MilestoneSummaries", _MilestoneSummaries)
-
-	ListMilestonesOutput_NextToken = ListMilestonesOutput.AddMember("NextToken", _NextToken)
-
-	ListNotificationsInput_WorkloadId = ListNotificationsInput.AddMember("WorkloadId", _WorkloadId)
-
-	ListNotificationsInput_NextToken = ListNotificationsInput.AddMember("NextToken", _NextToken)
-
-	ListNotificationsInput_MaxResults = ListNotificationsInput.AddMember("MaxResults", _MaxResults)
-
-	ListNotificationsInput_ResourceArn = ListNotificationsInput.AddMember("ResourceArn", _ResourceArn)
-
-	ListNotificationsOutput_NotificationSummaries = ListNotificationsOutput.AddMember("NotificationSummaries", _NotificationSummaries)
-
-	ListNotificationsOutput_NextToken = ListNotificationsOutput.AddMember("NextToken", _NextToken)
-
-	ListProfileNotificationsInput_WorkloadId = ListProfileNotificationsInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPQuery{Name: "WorkloadId"})
-
-	ListProfileNotificationsInput_NextToken = ListProfileNotificationsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListProfileNotificationsInput_MaxResults = ListProfileNotificationsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListProfileNotificationsOutput_NotificationSummaries = ListProfileNotificationsOutput.AddMember("NotificationSummaries", _ProfileNotificationSummaries)
-
-	ListProfileNotificationsOutput_NextToken = ListProfileNotificationsOutput.AddMember("NextToken", _NextToken)
-
-	ListProfileSharesInput_ProfileArn = ListProfileSharesInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	ListProfileSharesInput_SharedWithPrefix = ListProfileSharesInput.AddMember("SharedWithPrefix", _SharedWithPrefix, &smithytraits.HTTPQuery{Name: "SharedWithPrefix"})
-
-	ListProfileSharesInput_NextToken = ListProfileSharesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListProfileSharesInput_MaxResults = ListProfileSharesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListProfileSharesInput_Status = ListProfileSharesInput.AddMember("Status", ShareStatus, &smithytraits.HTTPQuery{Name: "Status"})
-
-	ListProfileSharesOutput_ProfileShareSummaries = ListProfileSharesOutput.AddMember("ProfileShareSummaries", _ProfileShareSummaries)
-
-	ListProfileSharesOutput_NextToken = ListProfileSharesOutput.AddMember("NextToken", _NextToken)
-
-	ListProfilesInput_ProfileNamePrefix = ListProfilesInput.AddMember("ProfileNamePrefix", _ProfileNamePrefix, &smithytraits.HTTPQuery{Name: "ProfileNamePrefix"})
-
-	ListProfilesInput_ProfileOwnerType = ListProfilesInput.AddMember("ProfileOwnerType", ProfileOwnerType, &smithytraits.HTTPQuery{Name: "ProfileOwnerType"})
-
-	ListProfilesInput_NextToken = ListProfilesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListProfilesInput_MaxResults = ListProfilesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListProfilesOutput_ProfileSummaries = ListProfilesOutput.AddMember("ProfileSummaries", _ProfileSummaries)
-
-	ListProfilesOutput_NextToken = ListProfilesOutput.AddMember("NextToken", _NextToken)
-
-	ListReviewTemplateAnswersInput_TemplateArn = ListReviewTemplateAnswersInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	ListReviewTemplateAnswersInput_LensAlias = ListReviewTemplateAnswersInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	ListReviewTemplateAnswersInput_PillarId = ListReviewTemplateAnswersInput.AddMember("PillarId", _PillarId, &smithytraits.HTTPQuery{Name: "PillarId"})
-
-	ListReviewTemplateAnswersInput_NextToken = ListReviewTemplateAnswersInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListReviewTemplateAnswersInput_MaxResults = ListReviewTemplateAnswersInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListReviewTemplateAnswersOutput_TemplateArn = ListReviewTemplateAnswersOutput.AddMember("TemplateArn", _TemplateArn)
-
-	ListReviewTemplateAnswersOutput_LensAlias = ListReviewTemplateAnswersOutput.AddMember("LensAlias", _LensAlias)
-
-	ListReviewTemplateAnswersOutput_AnswerSummaries = ListReviewTemplateAnswersOutput.AddMember("AnswerSummaries", _ReviewTemplateAnswerSummaries)
-
-	ListReviewTemplateAnswersOutput_NextToken = ListReviewTemplateAnswersOutput.AddMember("NextToken", _NextToken)
-
-	ListReviewTemplatesInput_NextToken = ListReviewTemplatesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListReviewTemplatesInput_MaxResults = ListReviewTemplatesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListReviewTemplatesOutput_ReviewTemplates = ListReviewTemplatesOutput.AddMember("ReviewTemplates", _ReviewTemplates)
-
-	ListReviewTemplatesOutput_NextToken = ListReviewTemplatesOutput.AddMember("NextToken", _NextToken)
-
-	ListShareInvitationsInput_WorkloadNamePrefix = ListShareInvitationsInput.AddMember("WorkloadNamePrefix", _WorkloadNamePrefix, &smithytraits.HTTPQuery{Name: "WorkloadNamePrefix"})
-
-	ListShareInvitationsInput_LensNamePrefix = ListShareInvitationsInput.AddMember("LensNamePrefix", _LensNamePrefix, &smithytraits.HTTPQuery{Name: "LensNamePrefix"})
-
-	ListShareInvitationsInput_ShareResourceType = ListShareInvitationsInput.AddMember("ShareResourceType", ShareResourceType, &smithytraits.HTTPQuery{Name: "ShareResourceType"})
-
-	ListShareInvitationsInput_NextToken = ListShareInvitationsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListShareInvitationsInput_MaxResults = ListShareInvitationsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListShareInvitationsInput_ProfileNamePrefix = ListShareInvitationsInput.AddMember("ProfileNamePrefix", _ProfileNamePrefix, &smithytraits.HTTPQuery{Name: "ProfileNamePrefix"})
-
-	ListShareInvitationsInput_TemplateNamePrefix = ListShareInvitationsInput.AddMember("TemplateNamePrefix", _TemplateNamePrefix, &smithytraits.HTTPQuery{Name: "TemplateNamePrefix"})
-
-	ListShareInvitationsOutput_ShareInvitationSummaries = ListShareInvitationsOutput.AddMember("ShareInvitationSummaries", _ShareInvitationSummaries)
-
-	ListShareInvitationsOutput_NextToken = ListShareInvitationsOutput.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceInput_WorkloadArn = ListTagsForResourceInput.AddMember("WorkloadArn", _WorkloadArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagMap)
-
-	ListTemplateSharesInput_TemplateArn = ListTemplateSharesInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	ListTemplateSharesInput_SharedWithPrefix = ListTemplateSharesInput.AddMember("SharedWithPrefix", _SharedWithPrefix, &smithytraits.HTTPQuery{Name: "SharedWithPrefix"})
-
-	ListTemplateSharesInput_NextToken = ListTemplateSharesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListTemplateSharesInput_MaxResults = ListTemplateSharesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListTemplateSharesInput_Status = ListTemplateSharesInput.AddMember("Status", ShareStatus, &smithytraits.HTTPQuery{Name: "Status"})
-
-	ListTemplateSharesOutput_TemplateArn = ListTemplateSharesOutput.AddMember("TemplateArn", _TemplateArn)
-
-	ListTemplateSharesOutput_TemplateShareSummaries = ListTemplateSharesOutput.AddMember("TemplateShareSummaries", _TemplateShareSummaries)
-
-	ListTemplateSharesOutput_NextToken = ListTemplateSharesOutput.AddMember("NextToken", _NextToken)
-
-	ListWorkloadSharesInput_WorkloadId = ListWorkloadSharesInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	ListWorkloadSharesInput_SharedWithPrefix = ListWorkloadSharesInput.AddMember("SharedWithPrefix", _SharedWithPrefix, &smithytraits.HTTPQuery{Name: "SharedWithPrefix"})
-
-	ListWorkloadSharesInput_NextToken = ListWorkloadSharesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListWorkloadSharesInput_MaxResults = ListWorkloadSharesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListWorkloadSharesInput_Status = ListWorkloadSharesInput.AddMember("Status", ShareStatus, &smithytraits.HTTPQuery{Name: "Status"})
-
-	ListWorkloadSharesOutput_WorkloadId = ListWorkloadSharesOutput.AddMember("WorkloadId", _WorkloadId)
-
-	ListWorkloadSharesOutput_WorkloadShareSummaries = ListWorkloadSharesOutput.AddMember("WorkloadShareSummaries", _WorkloadShareSummaries)
-
-	ListWorkloadSharesOutput_NextToken = ListWorkloadSharesOutput.AddMember("NextToken", _NextToken)
-
-	ListWorkloadsInput_WorkloadNamePrefix = ListWorkloadsInput.AddMember("WorkloadNamePrefix", _WorkloadNamePrefix)
-
-	ListWorkloadsInput_NextToken = ListWorkloadsInput.AddMember("NextToken", _NextToken)
-
-	ListWorkloadsInput_MaxResults = ListWorkloadsInput.AddMember("MaxResults", _MaxResults)
-
-	ListWorkloadsOutput_WorkloadSummaries = ListWorkloadsOutput.AddMember("WorkloadSummaries", _WorkloadSummaries)
-
-	ListWorkloadsOutput_NextToken = ListWorkloadsOutput.AddMember("NextToken", _NextToken)
-
-	PutAgentRecommendationFeedbackRequest_recommendationArn = PutAgentRecommendationFeedbackRequest.AddMember("recommendationArn", _AgentRecommendationArn, &smithytraits.HTTPLabel{})
-
-	PutAgentRecommendationFeedbackRequest_type = PutAgentRecommendationFeedbackRequest.AddMember("type", RecommendationFeedbackType)
-
-	PutAgentRecommendationFeedbackRequest_feedbackCategory = PutAgentRecommendationFeedbackRequest.AddMember("feedbackCategory", FeedbackCategory)
-
-	PutAgentRecommendationFeedbackRequest_comments = PutAgentRecommendationFeedbackRequest.AddMember("comments", smithyprelude.String)
-
-	StartAgentRecommendationGenerationRequest_profileArn = StartAgentRecommendationGenerationRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	StartAgentRecommendationGenerationRequest_types = StartAgentRecommendationGenerationRequest.AddMember("types", _RecommendationTypes)
-
-	StartAgentRecommendationGenerationRequest_name = StartAgentRecommendationGenerationRequest.AddMember("name", smithyprelude.String)
-
-	StartAgentRecommendationGenerationRequest_additionalContext = StartAgentRecommendationGenerationRequest.AddMember("additionalContext", smithyprelude.Document)
-
-	StartAgentRecommendationGenerationRequest_scope = StartAgentRecommendationGenerationRequest.AddMember("scope", Scope)
-
-	StartAgentRecommendationGenerationResponse_id = StartAgentRecommendationGenerationResponse.AddMember("id", _UUID)
-
-	StartAgentRecommendationGenerationResponse_profileArn = StartAgentRecommendationGenerationResponse.AddMember("profileArn", _AgentProfileArn)
-
-	StartAgentRecommendationGenerationResponse_name = StartAgentRecommendationGenerationResponse.AddMember("name", smithyprelude.String)
-
-	StartAgentRecommendationGenerationResponse_status = StartAgentRecommendationGenerationResponse.AddMember("status", GenerationStatus)
-
-	StartAgentRecommendationGenerationResponse_estimatedCompletionTime = StartAgentRecommendationGenerationResponse.AddMember("estimatedCompletionTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartAgentRecommendationGenerationResponse_createdBy = StartAgentRecommendationGenerationResponse.AddMember("createdBy", smithyprelude.String)
-
-	StartAgentRecommendationGenerationResponse_createdAt = StartAgentRecommendationGenerationResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartAgentRecommendationGenerationResponse_lastModifiedBy = StartAgentRecommendationGenerationResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	StartAgentRecommendationGenerationResponse_lastModifiedAt = StartAgentRecommendationGenerationResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	TagResourceInput_WorkloadArn = TagResourceInput.AddMember("WorkloadArn", _WorkloadArn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagMap)
-
-	UntagResourceInput_WorkloadArn = UntagResourceInput.AddMember("WorkloadArn", _WorkloadArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAgentContextRequest_clientToken = UpdateAgentContextRequest.AddMember("clientToken", smithyprelude.String)
-
-	UpdateAgentContextRequest_profileArn = UpdateAgentContextRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	UpdateAgentContextRequest_id = UpdateAgentContextRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	UpdateAgentContextRequest_title = UpdateAgentContextRequest.AddMember("title", _SensitiveString)
-
-	UpdateAgentContextRequest_content = UpdateAgentContextRequest.AddMember("content", ContextContent)
-
-	UpdateAgentContextResponse_context = UpdateAgentContextResponse.AddMember("context", ContextSummary)
-
-	UpdateAgentGoalRequest_clientToken = UpdateAgentGoalRequest.AddMember("clientToken", smithyprelude.String)
-
-	UpdateAgentGoalRequest_profileArn = UpdateAgentGoalRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	UpdateAgentGoalRequest_id = UpdateAgentGoalRequest.AddMember("id", _UUID, &smithytraits.HTTPLabel{})
-
-	UpdateAgentGoalRequest_pillars = UpdateAgentGoalRequest.AddMember("pillars", _Pillars)
-
-	UpdateAgentGoalRequest_title = UpdateAgentGoalRequest.AddMember("title", _SensitiveString)
-
-	UpdateAgentGoalRequest_description = UpdateAgentGoalRequest.AddMember("description", _SensitiveString)
-
-	UpdateAgentGoalResponse_goal = UpdateAgentGoalResponse.AddMember("goal", GoalSummary)
-
-	UpdateAgentProfileRequest_clientToken = UpdateAgentProfileRequest.AddMember("clientToken", smithyprelude.String)
-
-	UpdateAgentProfileRequest_profileArn = UpdateAgentProfileRequest.AddMember("profileArn", _AgentProfileArn, &smithytraits.HTTPLabel{})
-
-	UpdateAgentProfileRequest_displayName = UpdateAgentProfileRequest.AddMember("displayName", _SensitiveString)
-
-	UpdateAgentProfileRequest_description = UpdateAgentProfileRequest.AddMember("description", _SensitiveString)
-
-	UpdateAgentProfileRequest_executionRoleArn = UpdateAgentProfileRequest.AddMember("executionRoleArn", _RoleArn)
-
-	UpdateAgentProfileRequest_aggregationConfiguration = UpdateAgentProfileRequest.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	UpdateAgentProfileRequest_businessOverview = UpdateAgentProfileRequest.AddMember("businessOverview", _SensitiveString)
-
-	UpdateAgentProfileRequest_pillars = UpdateAgentProfileRequest.AddMember("pillars", _Pillars)
-
-	UpdateAgentProfileRequest_deletionProtection = UpdateAgentProfileRequest.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	UpdateAgentProfileResponse_name = UpdateAgentProfileResponse.AddMember("name", smithyprelude.String)
-
-	UpdateAgentProfileResponse_displayName = UpdateAgentProfileResponse.AddMember("displayName", _SensitiveString)
-
-	UpdateAgentProfileResponse_description = UpdateAgentProfileResponse.AddMember("description", _SensitiveString)
-
-	UpdateAgentProfileResponse_businessOverview = UpdateAgentProfileResponse.AddMember("businessOverview", _SensitiveString)
-
-	UpdateAgentProfileResponse_pillars = UpdateAgentProfileResponse.AddMember("pillars", _Pillars)
-
-	UpdateAgentProfileResponse_deletionProtection = UpdateAgentProfileResponse.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	UpdateAgentProfileResponse_executionRoleArn = UpdateAgentProfileResponse.AddMember("executionRoleArn", _RoleArn)
-
-	UpdateAgentProfileResponse_aggregationConfiguration = UpdateAgentProfileResponse.AddMember("aggregationConfiguration", _AggregationConfigurations)
-
-	UpdateAgentProfileResponse_arn = UpdateAgentProfileResponse.AddMember("arn", _AgentProfileArn)
-
-	UpdateAgentProfileResponse_eligibleForScheduledGeneration = UpdateAgentProfileResponse.AddMember("eligibleForScheduledGeneration", smithyprelude.Boolean)
-
-	UpdateAgentProfileResponse_eligibleForArchitectureGeneration = UpdateAgentProfileResponse.AddMember("eligibleForArchitectureGeneration", smithyprelude.Boolean)
-
-	UpdateAgentProfileResponse_fieldErrors = UpdateAgentProfileResponse.AddMember("fieldErrors", _FieldErrors)
-
-	UpdateAgentProfileResponse_tags = UpdateAgentProfileResponse.AddMember("tags", _Tags)
-
-	UpdateAgentProfileResponse_createdBy = UpdateAgentProfileResponse.AddMember("createdBy", smithyprelude.String)
-
-	UpdateAgentProfileResponse_createdAt = UpdateAgentProfileResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdateAgentProfileResponse_lastModifiedBy = UpdateAgentProfileResponse.AddMember("lastModifiedBy", smithyprelude.String)
-
-	UpdateAgentProfileResponse_lastModifiedAt = UpdateAgentProfileResponse.AddMember("lastModifiedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdateAgentRecommendationStatusRequest_recommendationArn = UpdateAgentRecommendationStatusRequest.AddMember("recommendationArn", _AgentRecommendationArn, &smithytraits.HTTPLabel{})
-
-	UpdateAgentRecommendationStatusRequest_status = UpdateAgentRecommendationStatusRequest.AddMember("status", RecommendationStatus)
-
-	UpdateAgentRecommendationStatusRequest_updateReason = UpdateAgentRecommendationStatusRequest.AddMember("updateReason", _SensitiveString)
-
-	UpdateAnswerInput_WorkloadId = UpdateAnswerInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpdateAnswerInput_LensAlias = UpdateAnswerInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpdateAnswerInput_QuestionId = UpdateAnswerInput.AddMember("QuestionId", _QuestionId, &smithytraits.HTTPLabel{})
-
-	UpdateAnswerInput_SelectedChoices = UpdateAnswerInput.AddMember("SelectedChoices", _SelectedChoices)
-
-	UpdateAnswerInput_ChoiceUpdates = UpdateAnswerInput.AddMember("ChoiceUpdates", _ChoiceUpdates)
-
-	UpdateAnswerInput_Notes = UpdateAnswerInput.AddMember("Notes", _Notes)
-
-	UpdateAnswerInput_IsApplicable = UpdateAnswerInput.AddMember("IsApplicable", _IsApplicable)
-
-	UpdateAnswerInput_Reason = UpdateAnswerInput.AddMember("Reason", AnswerReason)
-
-	UpdateAnswerOutput_WorkloadId = UpdateAnswerOutput.AddMember("WorkloadId", _WorkloadId)
-
-	UpdateAnswerOutput_LensAlias = UpdateAnswerOutput.AddMember("LensAlias", _LensAlias)
-
-	UpdateAnswerOutput_LensArn = UpdateAnswerOutput.AddMember("LensArn", _LensArn)
-
-	UpdateAnswerOutput_Answer = UpdateAnswerOutput.AddMember("Answer", Answer)
-
-	UpdateGlobalSettingsInput_OrganizationSharingStatus = UpdateGlobalSettingsInput.AddMember("OrganizationSharingStatus", OrganizationSharingStatus)
-
-	UpdateGlobalSettingsInput_DiscoveryIntegrationStatus = UpdateGlobalSettingsInput.AddMember("DiscoveryIntegrationStatus", DiscoveryIntegrationStatus)
-
-	UpdateGlobalSettingsInput_JiraConfiguration = UpdateGlobalSettingsInput.AddMember("JiraConfiguration", AccountJiraConfigurationInput)
-
-	UpdateIntegrationInput_WorkloadId = UpdateIntegrationInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpdateIntegrationInput_ClientRequestToken = UpdateIntegrationInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpdateIntegrationInput_IntegratingService = UpdateIntegrationInput.AddMember("IntegratingService", IntegratingService)
-
-	UpdateLensReviewInput_WorkloadId = UpdateLensReviewInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpdateLensReviewInput_LensAlias = UpdateLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpdateLensReviewInput_LensNotes = UpdateLensReviewInput.AddMember("LensNotes", _Notes)
-
-	UpdateLensReviewInput_PillarNotes = UpdateLensReviewInput.AddMember("PillarNotes", _PillarNotes)
-
-	UpdateLensReviewInput_JiraConfiguration = UpdateLensReviewInput.AddMember("JiraConfiguration", JiraSelectedQuestionConfiguration)
-
-	UpdateLensReviewOutput_WorkloadId = UpdateLensReviewOutput.AddMember("WorkloadId", _WorkloadId)
-
-	UpdateLensReviewOutput_LensReview = UpdateLensReviewOutput.AddMember("LensReview", LensReview)
-
-	UpdateProfileInput_ProfileArn = UpdateProfileInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	UpdateProfileInput_ProfileDescription = UpdateProfileInput.AddMember("ProfileDescription", _ProfileDescription)
-
-	UpdateProfileInput_ProfileQuestions = UpdateProfileInput.AddMember("ProfileQuestions", _ProfileQuestionUpdates)
-
-	UpdateProfileOutput_Profile = UpdateProfileOutput.AddMember("Profile", Profile)
-
-	UpdateReviewTemplateAnswerInput_TemplateArn = UpdateReviewTemplateAnswerInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateAnswerInput_LensAlias = UpdateReviewTemplateAnswerInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateAnswerInput_QuestionId = UpdateReviewTemplateAnswerInput.AddMember("QuestionId", _QuestionId, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateAnswerInput_SelectedChoices = UpdateReviewTemplateAnswerInput.AddMember("SelectedChoices", _SelectedChoices)
-
-	UpdateReviewTemplateAnswerInput_ChoiceUpdates = UpdateReviewTemplateAnswerInput.AddMember("ChoiceUpdates", _ChoiceUpdates)
-
-	UpdateReviewTemplateAnswerInput_Notes = UpdateReviewTemplateAnswerInput.AddMember("Notes", _Notes)
-
-	UpdateReviewTemplateAnswerInput_IsApplicable = UpdateReviewTemplateAnswerInput.AddMember("IsApplicable", _IsApplicable)
-
-	UpdateReviewTemplateAnswerInput_Reason = UpdateReviewTemplateAnswerInput.AddMember("Reason", AnswerReason)
-
-	UpdateReviewTemplateAnswerOutput_TemplateArn = UpdateReviewTemplateAnswerOutput.AddMember("TemplateArn", _TemplateArn)
-
-	UpdateReviewTemplateAnswerOutput_LensAlias = UpdateReviewTemplateAnswerOutput.AddMember("LensAlias", _LensAlias)
-
-	UpdateReviewTemplateAnswerOutput_Answer = UpdateReviewTemplateAnswerOutput.AddMember("Answer", ReviewTemplateAnswer)
-
-	UpdateReviewTemplateInput_TemplateArn = UpdateReviewTemplateInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateInput_TemplateName = UpdateReviewTemplateInput.AddMember("TemplateName", _TemplateName)
-
-	UpdateReviewTemplateInput_Description = UpdateReviewTemplateInput.AddMember("Description", _TemplateDescription)
-
-	UpdateReviewTemplateInput_Notes = UpdateReviewTemplateInput.AddMember("Notes", _Notes)
-
-	UpdateReviewTemplateInput_LensesToAssociate = UpdateReviewTemplateInput.AddMember("LensesToAssociate", _ReviewTemplateLensAliases)
-
-	UpdateReviewTemplateInput_LensesToDisassociate = UpdateReviewTemplateInput.AddMember("LensesToDisassociate", _ReviewTemplateLensAliases)
-
-	UpdateReviewTemplateLensReviewInput_TemplateArn = UpdateReviewTemplateLensReviewInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateLensReviewInput_LensAlias = UpdateReviewTemplateLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpdateReviewTemplateLensReviewInput_LensNotes = UpdateReviewTemplateLensReviewInput.AddMember("LensNotes", _Notes)
-
-	UpdateReviewTemplateLensReviewInput_PillarNotes = UpdateReviewTemplateLensReviewInput.AddMember("PillarNotes", _PillarNotes)
-
-	UpdateReviewTemplateLensReviewOutput_TemplateArn = UpdateReviewTemplateLensReviewOutput.AddMember("TemplateArn", _TemplateArn)
-
-	UpdateReviewTemplateLensReviewOutput_LensReview = UpdateReviewTemplateLensReviewOutput.AddMember("LensReview", ReviewTemplateLensReview)
-
-	UpdateReviewTemplateOutput_ReviewTemplate = UpdateReviewTemplateOutput.AddMember("ReviewTemplate", ReviewTemplate)
-
-	UpdateShareInvitationInput_ShareInvitationId = UpdateShareInvitationInput.AddMember("ShareInvitationId", _ShareInvitationId, &smithytraits.HTTPLabel{})
-
-	UpdateShareInvitationInput_ShareInvitationAction = UpdateShareInvitationInput.AddMember("ShareInvitationAction", ShareInvitationAction)
-
-	UpdateShareInvitationOutput_ShareInvitation = UpdateShareInvitationOutput.AddMember("ShareInvitation", ShareInvitation)
-
-	UpdateWorkloadInput_WorkloadId = UpdateWorkloadInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkloadInput_WorkloadName = UpdateWorkloadInput.AddMember("WorkloadName", _WorkloadName)
-
-	UpdateWorkloadInput_Description = UpdateWorkloadInput.AddMember("Description", _WorkloadDescription)
-
-	UpdateWorkloadInput_Environment = UpdateWorkloadInput.AddMember("Environment", WorkloadEnvironment)
-
-	UpdateWorkloadInput_AccountIds = UpdateWorkloadInput.AddMember("AccountIds", _WorkloadAccountIds)
-
-	UpdateWorkloadInput_AwsRegions = UpdateWorkloadInput.AddMember("AwsRegions", _WorkloadAwsRegions)
-
-	UpdateWorkloadInput_NonAwsRegions = UpdateWorkloadInput.AddMember("NonAwsRegions", _WorkloadNonAwsRegions)
-
-	UpdateWorkloadInput_PillarPriorities = UpdateWorkloadInput.AddMember("PillarPriorities", _WorkloadPillarPriorities)
-
-	UpdateWorkloadInput_ArchitecturalDesign = UpdateWorkloadInput.AddMember("ArchitecturalDesign", _WorkloadArchitecturalDesign)
-
-	UpdateWorkloadInput_ReviewOwner = UpdateWorkloadInput.AddMember("ReviewOwner", _WorkloadReviewOwner)
-
-	UpdateWorkloadInput_IsReviewOwnerUpdateAcknowledged = UpdateWorkloadInput.AddMember("IsReviewOwnerUpdateAcknowledged", _IsReviewOwnerUpdateAcknowledged)
-
-	UpdateWorkloadInput_IndustryType = UpdateWorkloadInput.AddMember("IndustryType", _WorkloadIndustryType)
-
-	UpdateWorkloadInput_Industry = UpdateWorkloadInput.AddMember("Industry", _WorkloadIndustry)
-
-	UpdateWorkloadInput_Notes = UpdateWorkloadInput.AddMember("Notes", _Notes)
-
-	UpdateWorkloadInput_ImprovementStatus = UpdateWorkloadInput.AddMember("ImprovementStatus", WorkloadImprovementStatus)
-
-	UpdateWorkloadInput_DiscoveryConfig = UpdateWorkloadInput.AddMember("DiscoveryConfig", WorkloadDiscoveryConfig)
-
-	UpdateWorkloadInput_Applications = UpdateWorkloadInput.AddMember("Applications", _WorkloadApplications)
-
-	UpdateWorkloadInput_JiraConfiguration = UpdateWorkloadInput.AddMember("JiraConfiguration", WorkloadJiraConfigurationInput)
-
-	UpdateWorkloadOutput_Workload = UpdateWorkloadOutput.AddMember("Workload", Workload)
-
-	UpdateWorkloadShareInput_ShareId = UpdateWorkloadShareInput.AddMember("ShareId", _ShareId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkloadShareInput_WorkloadId = UpdateWorkloadShareInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkloadShareInput_PermissionType = UpdateWorkloadShareInput.AddMember("PermissionType", PermissionType)
-
-	UpdateWorkloadShareOutput_WorkloadId = UpdateWorkloadShareOutput.AddMember("WorkloadId", _WorkloadId)
-
-	UpdateWorkloadShareOutput_WorkloadShare = UpdateWorkloadShareOutput.AddMember("WorkloadShare", WorkloadShare)
-
-	UpgradeLensReviewInput_WorkloadId = UpgradeLensReviewInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpgradeLensReviewInput_LensAlias = UpgradeLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpgradeLensReviewInput_MilestoneName = UpgradeLensReviewInput.AddMember("MilestoneName", _MilestoneName)
-
-	UpgradeLensReviewInput_ClientRequestToken = UpgradeLensReviewInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpgradeProfileVersionInput_WorkloadId = UpgradeProfileVersionInput.AddMember("WorkloadId", _WorkloadId, &smithytraits.HTTPLabel{})
-
-	UpgradeProfileVersionInput_ProfileArn = UpgradeProfileVersionInput.AddMember("ProfileArn", _ProfileArn, &smithytraits.HTTPLabel{})
-
-	UpgradeProfileVersionInput_MilestoneName = UpgradeProfileVersionInput.AddMember("MilestoneName", _MilestoneName)
-
-	UpgradeProfileVersionInput_ClientRequestToken = UpgradeProfileVersionInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	UpgradeReviewTemplateLensReviewInput_TemplateArn = UpgradeReviewTemplateLensReviewInput.AddMember("TemplateArn", _TemplateArn, &smithytraits.HTTPLabel{})
-
-	UpgradeReviewTemplateLensReviewInput_LensAlias = UpgradeReviewTemplateLensReviewInput.AddMember("LensAlias", _LensAlias, &smithytraits.HTTPLabel{})
-
-	UpgradeReviewTemplateLensReviewInput_ClientRequestToken = UpgradeReviewTemplateLensReviewInput.AddMember("ClientRequestToken", _ClientRequestToken)
-
+const ns = "com.amazonaws.wellarchitected"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eHHzU,
+	erItP,
+	eGsHS,
+	edTXV,
+	ekw3b,
+	eyf4b,
+	eRDzR,
+	ewsft,
+	eWNXY,
+	eqDcQ,
+	eVRU3,
+	ewyJI,
+	eziF9,
+	edWF1,
+	eM0fS,
+	eYV5G,
+	ei9lb,
+	eVSvP,
+	eS2MV,
+	exuLW,
+	ex0hO,
+	et2LE,
+	eN3dD,
+	eRCbL,
+	eLL8s,
+	e8Q9I,
+	ebxor,
+	emsou,
+	eTpqx,
+	e4B6s,
+	ec0bM,
+	eN80k,
+	eP0tr,
+	eRINM,
+	eVSAB,
+	eZuI8,
+	ebWIV,
+	ejb9y,
+	eYRkw,
+	eFqQd,
+	eZivd,
+	eZfBD,
+	eimZI,
+	ezNbm,
+	e2Ozi,
+	ebl8R,
+	eWtDa,
+	eK28b,
+	ekf4e,
+	eVi4I,
+	elZIK,
+	eIvVJ,
+	ey7JX,
+	e1xlM,
+	ekWh2,
+	eZgid,
+	e9koA,
+	eNhSP,
+	e3n3q,
+	eFi9E,
+	e33rA,
+	ewk1w,
+	eOBYu,
+	eXo4Y,
+	esYMG,
+	eb8Q8,
+	elmxJ,
+	eCZVJ,
+	eiEtg,
+	eVx5y,
+	e65Qp,
+	eKq4v,
+	ewtLg,
+	eoiZU,
+	eSDVO,
+	esrlL,
+	eTAly,
+	ecgmv,
+	egzKL,
+	eoooF,
+	e1tbw,
+	eM9Sf,
+	eVykq,
+	etcRt,
+	eG7f1,
+	e59AI,
+	efTW0,
+	e3ijx,
+	ebI0V,
+	eec3h,
+	eb5fT,
+	eTF9d,
+	edZFM,
+	e2rtM,
+	eDmBV,
+	eF4m0,
+	eno5m,
+	eeAxm,
+	ebV2H,
+	erYJH,
+	eRArM,
+	eWua7,
+	ePGkJ,
+	eXgOp,
+	eDzQ9,
+	eg2Yt,
+	egCVP,
+	ePiSx,
+	ezGmL,
+	etmrx,
+	eaCCM,
+	eYiv3,
+	eSGcs,
+	erhKV, exSnA,
+	eB6R6,
+	ekvR0, eYJAe, eovBo, eLbLI, ezHK0,
+	e9AZ3, exVyq, egE8b, eYt7i, eI2j3, etCo5, eclOd,
+	eo9cZ, eFfwK, eThgc,
+	eiHys, ejkNK, eVusc,
+	eqeg6, eU3hb, eKx5S,
+	e0Sny, e3Hiy,
+	eDr7j, ezGhv, epQBU,
+	ekA92,
+	e4pPH, e3nNh,
+	emcdD, e5NoQ, eLR8o, eMwjt, ey14U, eEqJz, eJC7f, ehxlr, erun2, ekchF, e1jMW, eXAdJ, edckz, egKrX, eQccM, e8l3b, eYVpi, eLOxa, eAjwv,
+	eoMmc,
+	eWeim, e378b,
+	ey5NO, e8HVO, ed4M7, e5bot, eTLBw, ezjGj, eEnrl, ebQVl, eRChV, egPOL, eidex, esvI3, enCDj, eTdF7, eMamv,
+	ehtAH, erXcT,
+	eQiha, eCCys, ecBI8, eciH8, ewNah, eC2lr, eyJdd, erVsF, eNsaG, e4BCd,
+	e8Q1n, efnzp, e5tzn, es0cd, e3y6H, endDC, eBs58, elmsb, ekmdV,
+	eZK7D, e9dRx,
+	evUuV, ekcwc,
+	elATH, egLU2, eHf67, eqGQr, e1AdR, eT6x3, e7VYi, eBrzU, e2hjm, eMiGR, euncI, es9Mp, eTGIX, ePYtp, etzdB, edJN8, eEiON, eu9kd, e33rT, eKcCV, exNav, eE72y, eFgLP,
+	e4iL9, eUoX6, ezc7U, e6mca,
+	eOwrr, eBxpu,
+	eAu5A, e6q8v, emU9M, eYbIT, em2FU, eUtuQ, eLbTI, eYcRc, eVzNJ, eSvd8, e59hX, eJU2W, epCYa, e8pix, eKciQ, eicgE,
+	eSjPq, erDbI, eK5en, eDkCy, e75zF, eysfh,
+	eyb4z, eTPOj,
+	eb0mT, eHl82, es9LC, e7C1z, ecf97, eOvpy, elodx, eBDwU, ezqTh, eAigX, eweYy, eBDEA,
+	eICym,
+	edLJb, e6F3J, eMJ7K, evnsg,
+	es96V, ei57Y, eDcDt,
+	e4vtH,
+	eWIKK,
+	ewqSm,
+	eXOEK, eEwdz, ejHTG,
+	eG4qh, eJnSy,
+	exe7N,
+	ekVpf, efVQ5, e3ioT, eiafS, elwGA, ebUI2, eubhm, e9gNG, e8Ni5, eWWMI, esFPD, eM8w6, ewhKL, en4X7,
+	eOmQF, e70bc,
+	eXnfu, eyM0B, enf36, e9qOF, epGk5,
+	ecH6I,
+	e8wTA,
+	ez9Ty, eirPt,
+	eJO5P, eiL42, etlxd, e9ARv, edpra, eAs4K,
+	eoiBF,
+	eTcKq, et04o,
+	ef3E4, eGTnU, ePGX1, e9839, evC8f, eXcjT, e3fP1, e2MVb, e4BRP, eBcot, ebTki, etgfU,
+	ePIHw, elKPO, eNV3P, eIyUr, eyvtB, e3BAB, em2Lx,
+	eDbim, eaVUL, eFHKL, egHqg, eoEvF,
+	eD4Kk, ehxHA,
+	evvNY, e7mvK,
+	eqhFa, eOJK7, eXGDh, euG6g,
+	evXJl, eqIyg, eJvsN,
+	e5xoE,
+	e1LqN,
+	eppM7,
+	eMM7Y,
+	e5viJ, eXzrX, edCVa, eIEC6,
+	eaj2d, e5KvI,
+	emtdR,
+	eBzUu, ewCgx, eTMAD, eGI96, ecs6x, eFFJV,
+	enKmU, eUfvr,
+	edwt2, eufqH, eNNae, e84Tn,
+	e9HuW,
+	erHXd, ebMfV, e1Kux, edO2S,
+	eyzHi, e4KuC, efpwv,
+	edzfO,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	e717v, efCek, eMeBk, escOw, eE7RV, eQkT9, evKP7, ezs0T, efT8q,
+	eF9vi, emRL5,
+	ee7Zv, e0QVU,
+	eWEcW, epsML,
+	eKO8y, eJB9U, eBwwi, e5K6I, eDL8L, eCruF, ex8z6, e3I1c, e1aE8, eCSxY, e4959, edxna, eNgOh,
+	eAw1v, eK8R0,
+	ecA0g, eWGGC,
+	e3JRY, e05os, eylmD,
+	e95GZ, eGbIC,
+	eMWUB, eErUq,
+	eiMqS, ecAWN,
+	eDflk, e11O2, echuL, epVRw, eZS7H, ekB9z, e6M4K, eBHYR, eoa9Q, e2XCi, ePgZ7, eZrC8,
+	eFlbf, eSlbx,
+	eLJM3,
+	eXjfv, exSki, eqOY9, eHVjf, eykvb, epWuy, emncZ, eSXi3, eLFna, eb38c, eZzj9,
+	e2EET, eITI6, eioGD, eAnWt, eooms,
+	eSkAy, eZewA, ef4pO, eIQx6, ep8Mx,
+	eMQUX, ens9W,
+	eOGNK, eLdxE, eTQCq,
+	e6AiD, eCKtU, e5jh7, eBS8o,
+	egrvT, efKaJ, eZhFA,
+	e0Jv7,
+	eTGLQ, eteu1, eUet6, egSKt,
+	e3WN5, eUECK, eRp5Y,
+	e9iqi,
+	eKwif,
+	e0NTT,
+	eGmAn, eUYXv, ef0xG,
+	efRjB, enAbf,
+	ezU4y, e1cdh, eZbiQ,
+	eB9gf, eCLCK,
+	eVG26, eVHSc, euivN, eecb1, erXth, ez9kk,
+	eXsWB,
+	edZq5,
+	eFDdT, edEtB, edcCl,
+	ejNUg,
+	eM9cL, e5ykG,
+	e5aQU, ejxPa, e4pfC, eBjAL, enQCa,
+	eXRlp, ejS3s, eQScW, e5zOz,
+	eY5EY, eHTiF,
+	eKjkA, ebhyJ,
+	eZ1bS, eDFsE, e5h98, egBXr, eutWB, e5Gau, e0Htr, e7ZTL, emwfR, eLVws,
+	eWX7q,
+	eVjOF,
+	eMFdJ, emHya,
+	e5Fe2, eEHk7, eWEsI, ef6HC,
+	eZQT2,
+	eiwfH, eFWgs,
+	ezFTs, eqtXx, ennqP, eA3no,
+	edLdE,
+	ecwRY, eXkIO,
+	ec8SV, eJqCw, eBRSY, eZe21, eBiEm, e7wmX, elCTG, eBbsb,
+	eIQ1e,
+	eLUzf, e2WGY, emRPi,
+	eyog5, eO77e,
+	eptBU, eBnlO,
+	eGiST, etPyq, eufbD,
+	e6TrI, eNTJ2,
+	ew1MU, evx6u,
+	eZrei,
+	ec6jO,
+	eHIHC,
+	eRYGL, ev3y7, eGcVs,
+	epCX9,
+	e5AEm, e1B4S,
+	e6ANo, erzYk, eqE94,
+	er3Qa,
+	eZgRP,
+	emij6, eyxMu,
+	eluGD, eCB2L, eypT2, e0P9Q, ehPvO, e4Mc9, ehtZX, etKKt,
+	esnQB,
+	efNWt, eLjVE,
+	etL0P,
+	etGX1,
+	eJr4j,
+	en0YN,
+	eeJzd, ezjEc, egDJr, e1UlT,
+	e37Pw, euOgV,
+	eeNRy,
+	ef2oh,
+	efR2B,
+	eedhL, e2ZSi, etTSa, eBKyk, eQmcH, e5EK0, eygYx, e7xZZ, etJA6, eokyF, eactI, ejCko, eXkzf, eOfw1,
+	e9LcZ, e8DrH, e8BEX, eCFSs,
+	eEFXB, euGVH,
+	etXdR, e4IZQ, eO8hV, ev1cQ, eO2TV, e2hkJ, eVPxs, ecqzB, e5f7w, efAt9,
+	eQ5yy, eZI6e,
+	e9h7O, eEz9B, ewenX, e6Unk, eqdNP,
+	e4MJA, eNN69, eN5b9, e21FW, erBcZ, eoXJc,
+	eItYj, eNCRf, exVvb, eY7kr,
+	ewjOj, e74gF,
+	etTAt, eiaVN, eHmEN, etlY6, ezUSV, eQDVZ, ehKqv, eD9wC, eKEOk, eeDtM, eQeah,
+	enG1p, eX2Hm, eAE4K, eMp69,
+	eD416, eM0FW, e2Kdv, eq4Ww, e6CiY, ee0tp, e466k, eGZKU, eZ0o9,
+	eyu3V,
+	eXYwW,
+	eDDZb,
+	esP1F, eeBtv,
+	em8hW, eD08y, eIwyV, eCbAi, eNRPP,
+	eD4TU,
+	eJDO7,
+	er8z9, eGIet,
+	e375b, eDJvn, eghrq, ebD17, e2jeQ,
+	effj4,
+	eEW8R,
+	et7ph,
+	evy34, e3BaP,
+	eOrUQ, eQwSu, ew5Aj,
+	eLGyN, eBWhJ, eISmb,
+	eO7PP, eaJRu, eRJyK,
+	eW9ae, emyu2,
+	eka2O, eITTl, eqLDj,
+	eZgUA,
+	edEVm, evJUL,
+	eSVek, egyAP, ewYz4, eCYB4, eE5yr, eemvt, eibYy, ecMT5, e9Jga,
+	eMnYf, ezqeI, e9uaX, eEOkv,
+	eCkc3, eFu0w, ehU7o, eIrUh, eaM3y, eNRnY, erBqK, eeOpa,
+	eQlss, e4x3t, eN75P, eUU3o, eDqOJ, eKwUv, e5nEQ,
+	eWmcv, enIVN,
+	ek037, eQyxm, e0pyt,
+	ebePp, eMZwm,
+	e7sZe,
+	eKc4p, ebevF,
+	e5boP, eE7mF, eVICC,
+	ePCz4, e1BT5, eCb22,
+	ehts4, eueIj, eQH9z, eI6Gt, eKI27, eDTor,
+	eOgXM, eNOg8, eClaS,
+	eEHD0, e2Nkb,
+	e0IfX, ePxLK, ewOEv, ejxnD, egXHX,
+	e60ZC, evBa5,
+	e0pQ0,
+	e5ywX, emxVX, ecQVz,
+	evjLj, eQHJD,
+	eYALm, e4L9O,
+	eVbTL, eB839, eUU8Q, elzPU,
+	eGVwm, eqHgj,
+	eqK7n,
+	er9CT, eWbXA, eThaf,
+	eJ70J, euNz5,
+	edoak, eqE9H, eiFNZ, eneZV, ekruR, ehHOK,
+	eyeN6, exqvP,
+	eMixy, e5p9J,
+	eoGc5, eqebZ, elfXJ, e5b2V,
+	eHngR, eyJv5,
+	eKSUY, ehcG8, ezF5M,
+	eDnHH, eZWiU, e78VQ, e1cdo,
+	esivF, ebHHO, eOQSW,
+	eHXOL, es88c,
+	egU7y, ey69c, eIOFC, er9RL,
+	ehi5o, eX3ce, eOZQK,
+	euX5C, ejMzt,
+	eXAYp, eQGKa,
+	eOwWu, eQqan, e6nxm, eKFZR, eSJeM, ePE2X, ebanB, eqwHt, eEYZg, eWkk4, eREjL,
+	ersvF,
+	eiRMH, eyKue,
+	ebL5O, eOnsO, esjCD, efHzL,
+	eJ7m7,
+	eqlIA,
+	e0KMg,
+	elvre, eWNlZ,
+	eWI9O, eRJIi, e9K0Q, ez1O6, elFSq, ejp1N, e4k9L, exz08,
+	emqal, elAt6, e12tl,
+	eRsPj, eTFXA, eB1tM,
+	eYnvT, eZdtk, eQFeC, eAAj1, e76aO, ehAGi, ejf2I, eE0Ic,
+	e0uI9, e9zxU,
+	eW497, eaAFP,
+	eaqM8, exGC4, ex1x1,
+	evi13, erUoh,
+	eSZIK, eQzpJ,
+	euBnA, eXp06, e9XDe, eMCMs, eNYar,
+	elNJH, eE5Oe,
+	elLEG, eGK5H, eOVF4, eSa4a, edyZ6, eaeXD, eR9pw, evY4V,
+	eJkrC, eTnOY, e1F8T, eHdJW, ecIHL,
+	eGMLm, eDQLq, eiD05, euFpE,
+	eBbkH, eWbGL, e3ZMk, eCOgH, eylbR, eUlOJ, eNE3P,
+	etAgh, eKwD4,
+	egs5q, eLGv7, eqrvP, eHT2Z,
+	eSvN8,
+	e3Q30, euJmq, e1BsC, eMx5i,
+	eCRHJ, eGta6, ewKOB,
+	ejKcx, eM1tQ, eJWAA,
+	eE3KN,
+	e58mW, euYhE, eefJ6, eKKj4,
+	e5taY, eWk4B,
+	eF2uo,
+	ebrN2, eo3LO, eJ6Lk, eQTOc,
+	edYmH, e4zDn,
+	eVSsY, eBXvB, eIdY3,
+	e3ezS,
+	eQXZS, e5nfj, efaRT,
+	ezv3o,
+	eC8Dk,
+	emk3T, eBXI1, e91qa,
+	en8rP, eWizq,
+	exIUA, eXQ8H,
+	eQZ29, eipZM, eTvas,
+	ezXJR, eNFxO, eKAYT, eq8IF, eDpR6, eszmM, ewtY4,
+	eWrOy, engWX,
+	ekrxp, e7yh6, evLnn,
+	eAfzS, exnFN, eaHk6, elom5,
+	eOJYf, eTRha,
+	egAdY, eKZeB, eRldO, enH3Q,
+	eFdFr, eizJU,
+	eeRg1, e1VLw,
+	e0gl2,
+	eWVJ4, ePv0D,
+	esvEb,
+	eDPiO, esKBJ,
+	egzIb, eUPm0, ebvxa,
+	eaA1O, e1kxQ,
+	eg1MD, ebZeC, eHSQT,
+	esE6y, eHBNP, ecHj2, eYv3s, ejunp, eqdd6, emg7L,
+	eqrmj, eNiO4, eSQb4,
+	e5njo,
+	eL3Ec,
+	eDerQ, e8Lhr, eOOFW,
+	eUyOs, eiSSe,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eWtiW,
+	ehlhu, eML2S, eCuhr, eOWEv, eCOaD, enf6H, exHHV, eWOwO, emZGO, ejcBG, e2AkO, eEcW8,
+	eIMZB, eWUlw, eunqt, e7l9e, eJnBD, eVAXP, egAER, eFq6G, eMlO1, eDN9u, e4hzy, eq11M, eDaYn, eJCPx, eK5cN,
+	ep5jx, eAnUp, evSYb,
+	eKwYv, elB1D,
+	ezQGC, exgyz, eemNJ, e2chO, e8Htx, e6U78, ebqaK, e6KZg, e11qj, eQWVH, eNy3i,
+	eh4kG, eMRtD,
+	evHJW, eq9LL,
+	ewptt, etOHW,
+	eD9x7, eU96i, eIQ8T, erre1, euAo6, e6IUA, eqxi5, erPYx, eobwj, ek6HR, eJdJP,
+	ePYFZ, er5QW,
+	eocJJ, ePSqQ, e6ytL, e8Po4, elYvY,
+	eWzjY, elcoI,
+	ecXGT, e0vSf, e7PYC, eRv5e, ezxqB, eLJRI, evUfV, eaSdA,
+	elrQj, eQQvs, eFMQy,
+	ewCJG, eA5BO, eTRVO, eCNrF, etK4O, eEPSH,
+	eZrxw, ea7gd, eMfSH,
+	e1Oqy, eF9l8, eIjAc, ecvcY,
+	eYhik, eDTrM, ejQrG,
+	eRsV6,
+	eNCdc,
+	eTKO7,
+	eJYTT, efXAc, eFBEN, eDl5w,
+	eTJe9, eAxAe,
+	etD4q, e3J4m,
+	eFacb, eDJoY, eEkLJ,
+	eNXnY, eZ4CB,
+	eaVBa, eUbqT,
+	eX4N2,
+	eKuC0, eE9DB,
+	ePJo8,
+	eoSOf,
+	eVWJv,
+	e0a0b, eCqnO, eqrVz, eMaID, ee66I, eXda2,
+	evihF,
+	ezU25,
+	er0eE,
+	elR3M, eXamN, eTDC5, e5og2, eLMjd, eBYT9, ekLIg, egZuy,
+	eWFO3, erOuu, eweLu,
+	eJjcE,
+	ezxt0, eHoy7,
+	ed6qq, eWNHK, ehyvl, ex5Im, eZB8S, e9xHL, exQdL, eL3jC, eRy1s, eeVBg, efZlX, ep0BF, exIGo, eaDXy,
+	eI01S, eIHgd, e3T3K, edJ06, e3YNt,
+	eaYu0, e9EGD, e97XU, ebza2, e9zMM, eT3SS, eT0bL, eOfF1, ewRfD,
+	ebS30,
+	e8AwC, eC1Gl,
+	eJhRF,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eoKcR, egBAt,
+	eH8rv,
+	eLgdn,
+	edMg2,
+	ekExS,
+	eddPD,
+	eU83s, e78WZ,
+	edElL, ewo0H,
+	eEk2X, eYGcP, eleUu, ebnzb, erl9l,
+	eOkKV, emGb8, esNRa, eh3rv,
+	eEY2p, eChSe, eYB8g,
+	eioKA, eJd63, eeRwN, e7VCi, eK5Ec, eFTNN, euWlA,
+	e6r3k, eShip,
+	eqxpr, eXWKR, erYwj,
+	e3MxF, elg9Z,
+	eInXU,
+	eOfYK, ed9Ix, eD5fK, ePlHw,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	ejrCM,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eSm43, etFkn,
+	eoSg9, eBBgn, ebfay, e2ltc, eT7gf, eBDWL, eOxyT, eAf5A, ezQKp, eBZby, egScH, e2kcO, eAZAp, eRTNx, ehneV, eTeFp, eDHK3, eRXHN, eZL25, eakT3, eNDtO, ecs8t, enyyo, eqRza, eJgSs, eVZ9d, eFr1q, eCEEl, ehpti,
+	elbQ8, e4w8p,
+	e1eS5, egh9z,
+	eOw8L,
+	eFFlI,
+	efbWc, e9Nkl,
+	eVrxC,
+	eToXi, eYO59, eEtc8,
+	ec5hZ, eECz7, eHdze,
+	e6EQb,
+	eJE58, eLVOF, ee2cC, emyRt, esJQU, eWcrL,
+	ef4xN,
+	eEDni,
+	esNTV, e2SGi, ejK9c, ebAYl,
+	e788J, eJ5pd, eOtKv, etoWz,
+	eBPvw, edo2A, eoTgg, e9nbK, ehElo,
+	eSWOH, eoIX4,
+	ejAWz,
+	ePJAA,
+	eCvsN,
+	ekxht, ej4s7,
+	eNxvm, eb3fb,
+	eDT4f, eoHG3, eZTXc,
+	ednT2, eTCdX,
+	eP4qk, eJVPk,
+	eaUXr, eb7ae,
+	ewWtS,
+	e9jvG, eJ5ka, eO8fF, e5z0s, ePoNf, eu0kV, eoEKw, elmAs,
+	eMwva, e0WIo,
+	eii1d, eKLi8, e9AXW, eFoI5, e0qKj, esYDR,
+	e0oa3, en6RO,
+	ezUfu, eEJ0z, eWiRH, eF3Yb, eO0nI, e7nFO, eMaUa, enyJC, e18ak, emKv7, e3URU,
+	eCJ5u, e8b82, erLoJ,
+	eIDtf, e1rO4, eqmEW,
+	ehVFI, e6uGr,
+	eGMhF, e6Y06, elRP3, eoEsz, eDzQT, enwLc,
+	eWsZF, eHzv9, eFFdS, eJcLz, e9UgX, e2Vir,
+	eimLp, e7cV0,
+	eONB3, eBXUw, e19dp, e5ljD, ehk3Y, eUd78,
+	eJ6kL, eMTSm,
+	e15Tf, eyy7N, eeUtl, e2JnI, e5JZA, eCJGJ, eesSX, eN7sr, eXqs7, e6Lon,
+	eJQ1M, e1BiY, ebeCy, e00Qj, edyeV, e4vG9, eG4sZ, eoU9Y, eMfVw, erQK0, eB21g, e37xU, e6gJ5, ejYhK, eEFvP, e9pdq, eZzRA, eGOgY,
+	e9nyL, e8dte, eSfzz, eLP53,
+	ehfp7, enI27, eBUyv,
+	esOnb, efojT, elTQM, eUw3c, etuTd, ecBOd, eI69A, eX1eV, e6Ubp, eGEy7, eEphS,
+	eEK4a, eA6FI, eoOLP, eauRr, ex8xM, eMeXR, es4Eq, eQBev, eLsRj, e0wSB, ePnEa, eP8yv, eEWD5, e8U2c, ebYWN, eCT4J, eddyw, ezXgz,
+	e45BN, eAG31, eXml8, e3uFR,
+	eZCfn, ez5rc,
+	exk3p, eFg2V, egaYp, eQA1E, eaiO2,
+	euyl4, eFJwJ, eKWA4,
+	eazJV, e0gG5, er3Uz, esJk9,
+	eSm7I, erSt3, e9QJw,
+	etsUS, e7KFj, eaQ7e, e63JA, eqqnn, ebkyq,
+	efPD4, ezg9z, eZYRJ,
+	eiCxq, elbQQ, eMDjH, e5JvQ,
+	ePSMl, e35hb, eBH8V,
+	eH41m, eZGgy, emsMa, eMjOJ, eU8yb, ed8lx, e6gQe,
+	e5hTM, eJs40,
+	eF0d6, eJDBp, eiKJY, enrCV,
+	ednaK, ejrVf, e3t4r,
+	eVvVi, eobka, eKR8g, eerjB, eolat, eMkNx, eSNC3, eexOv, e4bFy, eOEJ5, e5q97, eWOGn, e4r9z, eLBca, eiqmC, erBL4, eRps9, ejQzH, e62xb, eErLM, eOy6v,
+	eSeQR, e85jx, eP9VT,
+	eGnpC, eiCvp, e2Hba, em6YM, efmZM,
+	ebqb8, ejmtH, eShjU,
+	e173O, eCOT6, esclG,
+	efsen,
+	ejLex, epNiW, evHts,
+	eJmrP,
+	eA1rf, eo731,
+	elkUY,
+	ecv0M, eYHSN,
+	eyx6i,
+	eX7XO, e4zvP,
+	eHbHe,
+	eRVPu, eG1Y9,
+	eu4s6,
+	eYFKQ, eMEuZ, elKr9, efr8g,
+	eWYR3, eAbIB, e6hk7, eLlpW,
+	ekyh9, eExVz, ewDLb,
+	euK5G, eO6zt, e0Hze, ek1Bl,
+	erHgU, eViya, e8DFF,
+	e8D2J, eAEId, e52sI, eYC9S,
+	eHM79, egjFH, esKXV,
+	eNd1h, e7PWu, ejf83, eexyR,
+	e2Lsf, e5RV8, e0O0M,
+	evDpO, e2keU, ef6PG,
+	edpmJ, eauF5, eJDmK,
+	eqhCQ, eKf15,
+	egmio, eucTq, excIa,
+	ecGQB, ek7MH,
+	eAwI2, eH2xr, eQ0DN,
+	evzqL, engP7,
+	eBXiq, eXDDK, e5pTR,
+	e8MR5, ePOYV, ejUHj,
+	eAbmx, e4QBr,
+	ehEZv, erlRs, e2ezH, elXGq, eWqb8, e9aAB, eWtqg, eXrFp, eiety,
+	e9DiF,
+	e6JOu, e2EIj,
+	e1XRH, eyq07,
+	eb1kt, e0msq, eV4tc, eXbNb, exPPg, e0PWg, ewppL, erQbx, edTS5, ezAry, emgkm, ew2EU, edb6D, en3gC, egVpw, eaUWR, ej61E, e12nn, eICXD, e79l9,
+	eX8Fp, ezUFS,
+	eEL8P, ee7bU, eFdMA,
+	ed6PQ, eirtG, eLdGA,
+	e33kr, ez4Oe, eSohK, e0smp, elAtS, eh6vP, eRVLB, eyLNn, etTQe, eZhcR, ehLIk, eJ47F, eJI5y, el5aI, ef7iR, eNOWV, eosnM, eHjv7,
+	ePWCS, eBYtP, eooln,
+	ep5PM, eWudG, e81lh, eA1di, erLzb, eqmLF, eexFD, exQBx, eQdP9, e77Au, eYSIA, evBTc, exVIv, eBHiA, egd64, eik0F, elzZu, e17VA, ehwkv, exjr1, eQ5ZJ, epCao, eMMvt, e2227, eCfMg, eI4ym, enq5S, esg47, eIiU5, eBRO4, efex4, exAPf, eg7vh,
+	etWmq, eROuX,
+	eqKJ9, e9vbK, etTv5,
+	enQ0l, enx2p, erib2, ecaxw, eqIFi,
+	eCK30, eKa6M, e042S, eJX8u, eJGd3, eRQzp,
+	eQC4K, e62hf, eXUCa, e0TnU, efQPq,
+	ebt0u, ePVVB, exTbS, eYZS1,
+	eTRbc, e2GYX, eIZeC, eANsl,
+	eQ3m8, eTVx7, eO9tG,
+	eZ3Sc, ejBhi,
+	enp5r, eCjVf, eyS0g, eXRVL,
+	ecMuR, eYi5O, eqCmU, eScMQ,
+	e97Xa, eUvDY, eOHAP, ehXQH,
+	en0Ua, eHb4G, eZfhC, eWgCL,
+	eUgBG, e5CMi, eUnsK, eOzXJ,
+	ekWNj, eqrHv, e8317, erK2L, eR1RC, eUh5H, eFuKS,
+	eAeW6, ewlwf, emYiZ,
+	eesN5, e20tc, eW6S1,
+	eG7zi, eZf3x, e1pWj,
+	ecMem, eYsY2,
+	eBwlX,
+	eFlEH, eJSgi,
+	eAnt2, edMaL, eqyT5, evHBD,
+	esrrj, eUcwS, ewAlN, en5C4,
+	e2bnt, e3PAg,
+	eUGwc, ezq6g, erlIF,
+	edBsU, e6p2l, em6ed,
+	erwxI, eWz1R,
+	e36TH, eyCEN,
+	eSZWa, eC15K,
+	eOxQb, eKa7E, eRisH, e2jPd, eJiJ7,
+	ehhk7, eNlA5, eyfoP,
+	efImw, eXnnO, ee5b0, em1V5,
+	eh0iq, eEkCe, e43od,
+	eAATq, ezop1, e4Mhm, e44HR,
+	e9lUJ, egAn6, efiVD,
+	eCWqg, eVQ9E, ehn79, er6SD,
+	eDrFA, em5Pw, ejyeH,
+	eCX7Q, e4Y47, ei6ZC,
+	ejFcD, eYzTw, eYfUL,
+	eZ8oa, eTjmW, eH8uY, eCJkn, eG9ak,
+	eWOEp, ebIIS, eP7cQ,
+	ejWfa, evX6Y, es3tg, eYZ7D, eZXmH,
+	ehDH0, ezWwj, e6IVJ,
+	eltaz, ebcal, eoPuD, efunu, e47oX, el7ep,
+	eQex4, ekIVe, exjLZ,
+	eNvZC, eIiqM, eiDRY, e7hv7, e6IJ6, ehG0A, e2YI3, e2SGQ,
+	eltoM, eT7AR, egQz2, em6XP, ebfK0, ebY69, extnG,
+	epWgU, e4lJj, eSMiP, eKKAD, exUf7, eqFw0, eQUTB, eFmZW,
+	ePotH, eovHr, e7zVU,
+	e4Fja, eZQFt, e4TMw, ezbEI, eVpkU, edRzg, ePKQS, ew6az,
+	ePWV0, eJWy4, eMuAv,
+	ejZSx, eDUXO, eL73u, ez5Kg, eOGut, evxFr,
+	e6i5a, eIxPS, edJYw,
+	ea4AF, elZgf, e5SeR, eYu6X, e36A8, eQECY, epUKY, euC4J,
+	erByv, eLxJH, ewWxQ, eiGp9, ejQ1q, eY2wx, eeNN2,
+	eQlWQ, eiY5P, e2mwD, e96a0, ekTzN,
+	eEGi7, e3Nzp, e1gLn, e36ux, eFsNQ,
+	e1b0P, e8Xo6, e9FHU, eVyCd, eadjT, e0L1j,
+	eWiUR, e0Nej, evM0d,
+	eYPDZ, eNeC7, eqCFE, euyuW,
+	efZIQ, eEN0j, eNSHl, e3vVu,
+	e0qxh, euuJe, eGXnp, eE2U4, ebL0o,
+	eSCRx, eAO0m, e9Kj6,
+	ejcDW, eJXQA, eLzkI, e4NEi,
+	eQnwV, eobLx, e177Z,
+	eDe1j, eP4xh, e0fTQ, ey7IO, etnD9, efZYd,
+	eV15V, eV2q1, eL4Xx,
+	evhGr, eldz5, ee05m, e7CIM, en1eB,
+	e3jwj, eGJ7f, eo8g4,
+	echZk, erVuO, ebvMQ, ebtCm, eAWiH, exSPo,
+	eHoVl, euJHN, eq80a, e2IUj, ecYH5,
+	ehZNE, e9Vcx, eDQLC,
+	ee15w, eOIdU, eYGZM,
+	epfvN, edVLd, eI09Q, egey4, eWvsA, eG5te, e5rmm, eql7D,
+	ePv9N, euShL, eAakv,
+	eICp0, eOl05,
+	e1Zyj, ei1yv,
+	ehVpQ, eyoTx, eqUQv, eTVhm, eVBQw, eL8Cm,
+	eQlzG, ektuN, e7q4S, etkuq,
+	eaP5s, e95Wk, ePnT9, eSsu2, eT1v9, e7h0X,
+	e76w8, eWDcT, el6r2, ezS3F,
+	eo6oX, emoYR, e45HP, eNP93,
+	eY5yN, eQxzk, eTFbb,
+	eR4m6, ezBQX,
+	eXoWE,
+	eiAP4, eCrnD, eOTUp,
+	ehXXD,
+	e9I0X, eF9tm, eAIKd, e0tgW, el8cR,
+	eoril,
+	eKPpq, eujXu, eMmDv,
+	eIRZt,
+	e06Ei, ec2kq, eZgSA, e91a4, eeJki,
+	eKRMm, eLU8p,
+	eS4kp, emuYM, enzrq, eekYm, eEXlt, eVSdn,
+	ekeHq, evNou, eiNCJ, etCMh, eUj8X, eoDBy, eLcQg, eajow, eWqNr, eFk8g,
+	eC116, emyOU, eKSNS,
+	eSplO,
+	esgWv, e57Ov, e6zNB,
+	eXYR6,
+	eypef, eklv8, eJwpd, eI9gl, erd4H, eMp8b,
+	eDGXK, ey6q6,
+	ef9Vt, eprUu, e0tWX, eaGUJ, eeBLm, e32Ws, eolzX,
+	e6V9g, eL1yL,
+	eNgtW, eO8G2, eaIZh, esE4z, eLKXo, e4yRI, edeM0, ev0No, eUkLE,
+	ebgjW, eSArI, enGN8, eF5Mt, ew1LF, eqknN, e3MZr, e0j5X, en81B, el9hb, eg9i6, eiayo, eVBzl, evdLp, eXdZ1, euiun, egFGX,
+	eI5KN, ee5Hp, eKlX9, eyoX5, eokRX, e6HTW, eMcNf, eEoBx, eZEv6, e8VrI,
+	eQ8et, eN1II, egkQs, eMTLJ, ec83U, eqHNx, erKjG, euOpX, eLZ9o, ee1gt, eG7EC, eEBuX, eeAay, eA0Du, eFxrb, eM0ZB, ekl3v,
+	ejcMe, eAwcQ, e0CMt, ee9c4,
+	eZAfW,
+	eMkzF, eqgEe, ePa3b, exj8h, eYZ64, eTrGW, euavU, e5aqA, eYAQl,
+	eLJ1O, eWw4W, eLJQ9, eN2Km, edty4,
+	eqIaW, eJ2vR, eu3nu, eIbKk,
+	eAKuk, eE08Z, eBG6E, e8I1n,
+	eegPX, eeOMu, edKCq, eMRR0, emLaS, e3Y6g,
+	emfy0, e8DSA, eEdnR,
+	eFQHP, etFPs, egEqD, eK1vi,
+	ebjPZ, e3831,
+	emRor, eWXXq, ei440, e20LN, eTrar, eI8Mp, eCZ9h, eP3Yf, eqw7g,
+	eY6jM, eXP16, etHl3, eSDxH,
+	ewwgC, eL5OV, eEQLa, ec7BI, eYzfa, edtGH, e28oq,
+	eje0D, e8LZ8, eyiIN, eQSJ9, eU0CQ,
+	ef5Y8, el3BV, e7iGi,
+	eDcjN, ec876,
+	eK6QX, eqxFq, ecU2o,
+	efxX3, eUr7z,
+	eE3S9, et3Zq, e8Ycr, eacre, etl8i, e8O9g, e8ppJ, e5uWI, e70uP, eWjEi, eRFAE, e9Lqi, e6t8A, eWwuZ, ewbD6, eqZ6z, eQ5Or, eTkE6, env7R,
+	ej5I4, eYWqQ,
+	eW2f7, e1bA3, eEYgU, eUDhR,
+	eMefs, eLVjK, eHo44,
+	eahgS, eBIpA, eDiwp, ep3Sx, eHGeV,
+	eSVHs, e1i89, efEN1, etapu, e2vW0,
+	e5NuM, eYzVI, eK6xt, e58Fp smithy.SchemaExtensions
+
+var iHHzU = n("AssociateLenses")
+var irItP = n("AssociateProfiles")
+var iGsHS = n("CreateAgentBasicProfile")
+var idTXV = n("CreateAgentContext")
+var ikw3b = n("CreateAgentGoal")
+var iyf4b = n("CreateAgentOrganizationalProfile")
+var iRDzR = n("CreateAgentOrganizationalReport")
+var iwsft = n("CreateAgentProfile")
+var iWNXY = n("CreateLensShare")
+var iqDcQ = n("CreateLensVersion")
+var iVRU3 = n("CreateMilestone")
+var iwyJI = n("CreateProfile")
+var iziF9 = n("CreateProfileShare")
+var idWF1 = n("CreateReviewTemplate")
+var iM0fS = n("CreateTemplateShare")
+var iYV5G = n("CreateWorkload")
+var ii9lb = n("CreateWorkloadShare")
+var iVSvP = n("DeleteAgentContext")
+var iS2MV = n("DeleteAgentGoal")
+var ixuLW = n("DeleteAgentOrganizationalReport")
+var ix0hO = n("DeleteAgentProfile")
+var it2LE = n("DeleteAgentProfilePolicy")
+var iN3dD = n("DeleteAgentRecommendationPolicy")
+var iRCbL = n("DeleteLens")
+var iLL8s = n("DeleteLensShare")
+var i8Q9I = n("DeleteProfile")
+var ibxor = n("DeleteProfileShare")
+var imsou = n("DeleteReviewTemplate")
+var iTpqx = n("DeleteTemplateShare")
+var i4B6s = n("DeleteWorkload")
+var ic0bM = n("DeleteWorkloadShare")
+var iN80k = n("DisassociateLenses")
+var iP0tr = n("DisassociateProfiles")
+var iRINM = n("ExportLens")
+var iVSAB = n("GetAgentContext")
+var iZuI8 = n("GetAgentGoal")
+var ibWIV = n("GetAgentOrganizationalReport")
+var ijb9y = n("GetAgentOrganizationalReportData")
+var iYRkw = n("GetAgentPreferences")
+var iFqQd = n("GetAgentProfile")
+var iZivd = n("GetAgentProfilePolicy")
+var iZfBD = n("GetAgentRecommendation")
+var iimZI = n("GetAgentRecommendationGeneration")
+var izNbm = n("GetAgentRecommendationPolicy")
+var i2Ozi = n("GetAnswer")
+var ibl8R = n("GetConsolidatedReport")
+var iWtDa = n("GetGlobalSettings")
+var iK28b = n("GetLens")
+var ikf4e = n("GetLensReview")
+var iVi4I = n("GetLensReviewReport")
+var ilZIK = n("GetLensVersionDifference")
+var iIvVJ = n("GetMilestone")
+var iy7JX = n("GetProfile")
+var i1xlM = n("GetProfileTemplate")
+var ikWh2 = n("GetReviewTemplate")
+var iZgid = n("GetReviewTemplateAnswer")
+var i9koA = n("GetReviewTemplateLensReview")
+var iNhSP = n("GetWorkload")
+var i3n3q = n("ImportLens")
+var iFi9E = n("ListAgentContexts")
+var i33rA = n("ListAgentGoals")
+var iwk1w = n("ListAgentOrganizationalReports")
+var iOBYu = n("ListAgentProfiles")
+var iXo4Y = n("ListAgentRecommendationGenerations")
+var isYMG = n("ListAgentRecommendationItems")
+var ib8Q8 = n("ListAgentRecommendations")
+var ilmxJ = n("ListAnswers")
+var iCZVJ = n("ListCheckDetails")
+var iiEtg = n("ListCheckSummaries")
+var iVx5y = n("ListLenses")
+var i65Qp = n("ListLensReviewImprovements")
+var iKq4v = n("ListLensReviews")
+var iwtLg = n("ListLensShares")
+var ioiZU = n("ListMilestones")
+var iSDVO = n("ListNotifications")
+var isrlL = n("ListProfileNotifications")
+var iTAly = n("ListProfiles")
+var icgmv = n("ListProfileShares")
+var igzKL = n("ListReviewTemplateAnswers")
+var ioooF = n("ListReviewTemplates")
+var i1tbw = n("ListShareInvitations")
+var iM9Sf = n("ListTagsForResource")
+var iVykq = n("ListTemplateShares")
+var itcRt = n("ListWorkloads")
+var iG7f1 = n("ListWorkloadShares")
+var i59AI = n("PutAgentPreferences")
+var ifTW0 = n("PutAgentProfilePolicy")
+var i3ijx = n("PutAgentRecommendationFeedback")
+var ibI0V = n("PutAgentRecommendationPolicy")
+var iec3h = n("SendAgentOrganizationalReportDataToS3")
+var ib5fT = n("StartAgentRecommendationGeneration")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i2rtM = n("UpdateAgentContext")
+var iDmBV = n("UpdateAgentGoal")
+var iF4m0 = n("UpdateAgentOrganizationalProfile")
+var ino5m = n("UpdateAgentProfile")
+var ieAxm = n("UpdateAgentRecommendationStatus")
+var ibV2H = n("UpdateAnswer")
+var irYJH = n("UpdateGlobalSettings")
+var iRArM = n("UpdateIntegration")
+var iWua7 = n("UpdateLensReview")
+var iPGkJ = n("UpdateProfile")
+var iXgOp = n("UpdateReviewTemplate")
+var iDzQ9 = n("UpdateReviewTemplateAnswer")
+var ig2Yt = n("UpdateReviewTemplateLensReview")
+var igCVP = n("UpdateShareInvitation")
+var iPiSx = n("UpdateWorkload")
+var izGmL = n("UpdateWorkloadShare")
+var itmrx = n("UpgradeLensReview")
+var iaCCM = n("UpgradeProfileVersion")
+var iYiv3 = n("UpgradeReviewTemplateLensReview")
+var iSGcs = n("WellArchitectedApiServiceLambda")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ikvR0 = n("AccountJiraConfigurationInput")
+var i9AZ3 = n("AccountJiraConfigurationOutput")
+var io9cZ = n("AccountJiraIssueManagementStatus")
+var iiHys = n("AccountSummary")
+var iqeg6 = n("AdditionalResources")
+var i0Sny = n("AdditionalResourcesList")
+var iDr7j = n("AdditionalResourceType")
+var ikA92 = n("AgentProfileArn")
+var i4pPH = n("AgentProfileSummaries")
+var imcdD = n("AgentProfileSummary")
+var ioMmc = n("AgentRecommendationArn")
+var iWeim = n("AgentRecommendationGenerationSummaries")
+var iy5NO = n("AgentRecommendationGenerationSummary")
+var ihtAH = n("AgentRecommendationItemSummaries")
+var iQiha = n("AgentRecommendationItemSummary")
+var i8Q1n = n("AgentRecommendationRemediation")
+var iZK7D = n("AgentRecommendationRemediations")
+var ivUuV = n("AgentRecommendationSummaries")
+var ilATH = n("AgentRecommendationSummary")
+var i4iL9 = n("AggregationConfiguration")
+var iOwrr = n("AggregationConfigurations")
+var iAu5A = n("Answer")
+var iSjPq = n("AnswerReason")
+var iyb4z = n("AnswerSummaries")
+var ib0mT = n("AnswerSummary")
+var iICym = n("ApplicationArn")
+var idLJb = n("ApplicationType")
+var is96V = n("AutoRemediation")
+var i4vtH = n("AwsAccountId")
+var iWIKK = n("AwsRegion")
+var iwqSm = n("Base64String")
+var iXOEK = n("BestPractice")
+var iG4qh = n("BestPractices")
+var ixe7N = n("CheckDescription")
+var ikVpf = n("CheckDetail")
+var iOmQF = n("CheckDetails")
+var iXnfu = n("CheckFailureReason")
+var icH6I = n("CheckId")
+var i8wTA = n("CheckName")
+var iz9Ty = n("CheckProvider")
+var iJO5P = n("CheckStatus")
+var ioiBF = n("CheckStatusCount")
+var iTcKq = n("CheckSummaries")
+var if3E4 = n("CheckSummary")
+var iPIHw = n("Choice")
+var iDbim = n("ChoiceAnswer")
+var iD4Kk = n("ChoiceAnswers")
+var ivvNY = n("ChoiceAnswerSummaries")
+var iqhFa = n("ChoiceAnswerSummary")
+var ivXJl = n("ChoiceContent")
+var i5xoE = n("ChoiceContentDisplayText")
+var i1LqN = n("ChoiceContentUrl")
+var ippM7 = n("ChoiceDescription")
+var iMM7Y = n("ChoiceId")
+var i5viJ = n("ChoiceImprovementPlan")
+var iaj2d = n("ChoiceImprovementPlans")
+var imtdR = n("ChoiceNotes")
+var iBzUu = n("ChoiceReason")
+var inKmU = n("Choices")
+var idwt2 = n("ChoiceStatus")
+var i9HuW = n("ChoiceTitle")
+var irHXd = n("ChoiceUpdate")
+var iyzHi = n("ChoiceUpdates")
+var idzfO = n("ClientRequestToken")
+var irXRE = n("ConflictException")
+var i717v = n("ConsolidatedReportMetric")
+var iF9vi = n("ConsolidatedReportMetrics")
+var ie7Zv = n("ContextAccountIdList")
+var iWEcW = n("ContextAwsServiceList")
+var iKO8y = n("ContextContent")
+var iAw1v = n("ContextOrganizationalUnitIdList")
+var icA0g = n("ContextRegionList")
+var i3JRY = n("ContextResourceTag")
+var i95GZ = n("ContextResourceTagList")
+var iMWUB = n("ContextResourceTypeList")
+var iiMqS = n("ContextSummaries")
+var iDflk = n("ContextSummary")
+var iFlbf = n("ContextType")
+var iLJM3 = n("Count")
+var iXjfv = n("CoverageSummary")
+var i2EET = n("Criticality")
+var iSkAy = n("CrossPillarBenefit")
+var iMQUX = n("CrossPillarBenefits")
+var iOGNK = n("DefinitionType")
+var i6AiD = n("DifferenceStatus")
+var igrvT = n("DiscoveryIntegrationStatus")
+var i0Jv7 = n("DisplayText")
+var iTGLQ = n("Effort")
+var i3WN5 = n("ErrorDetails")
+var i9iqi = n("ExceptionMessage")
+var iKwif = n("ExceptionResourceId")
+var i0NTT = n("ExceptionResourceType")
+var iGmAn = n("FailedAccount")
+var ifRjB = n("FailedAccountList")
+var izU4y = n("FailedOrganizationalUnit")
+var iB9gf = n("FailedOrganizationalUnitList")
+var iVG26 = n("FeedbackCategory")
+var iXsWB = n("FieldErrorMessage")
+var idZq5 = n("FieldErrorPath")
+var iFDdT = n("FieldErrors")
+var ijNUg = n("FlaggedResources")
+var iM9cL = n("GenerationRecommendationTypes")
+var i5aQU = n("GenerationStatus")
+var iXRlp = n("GenerationType")
+var iY5EY = n("GoalIdList")
+var iKjkA = n("GoalSummaries")
+var iZ1bS = n("GoalSummary")
+var iWX7q = n("HelpfulResourceUrl")
+var iVjOF = n("Highlight")
+var iMFdJ = n("Highlights")
+var i5Fe2 = n("ImpactCategory")
+var iZQT2 = n("ImpactDetail")
+var iiwfH = n("ImpactDetails")
+var izFTs = n("ImportLensStatus")
+var idLdE = n("ImprovementPlanUrl")
+var icwRY = n("ImprovementSummaries")
+var ic8SV = n("ImprovementSummary")
+var iIQ1e = n("IncludeSharedResources")
+var iLUzf = n("Insight")
+var iyog5 = n("InsightList")
+var iptBU = n("IntegratingService")
+var iGiST = n("IntegrationStatus")
+var i6TrI = n("IntegrationStatusInput")
+var iw1MU = n("InternalServerException")
+var iZrei = n("IsApplicable")
+var ic6jO = n("IsMajorVersion")
+var iHIHC = n("IsReviewOwnerUpdateAcknowledged")
+var iRYGL = n("IssueManagementType")
+var ipCX9 = n("ItemId")
+var i5AEm = n("ItemIds")
+var i6ANo = n("JiraConfiguration")
+var ir3Qa = n("JiraIssueUrl")
+var iZgRP = n("JiraProjectKey")
+var imij6 = n("JiraSelectedQuestionConfiguration")
+var iluGD = n("Lens")
+var isnQB = n("LensAlias")
+var ifNWt = n("LensAliases")
+var itL0P = n("LensArn")
+var itGX1 = n("LensDescription")
+var iJr4j = n("LensesAppliedCount")
+var in0YN = n("LensJSON")
+var ieJzd = n("LensMetric")
+var i37Pw = n("LensMetrics")
+var ieNRy = n("LensName")
+var if2oh = n("LensNamePrefix")
+var ifR2B = n("LensOwner")
+var iedhL = n("LensReview")
+var i9LcZ = n("LensReviewReport")
+var iEFXB = n("LensReviewSummaries")
+var itXdR = n("LensReviewSummary")
+var iQ5yy = n("LensShareSummaries")
+var i9h7O = n("LensShareSummary")
+var i4MJA = n("LensStatus")
+var iItYj = n("LensStatusType")
+var iwjOj = n("LensSummaries")
+var itTAt = n("LensSummary")
+var inG1p = n("LensType")
+var iD416 = n("LensUpgradeSummary")
+var iyu3V = n("LensVersion")
+var iXYwW = n("MaxResults")
+var iDDZb = n("MaxSelectedProfileChoices")
+var isP1F = n("MetricType")
+var im8hW = n("Milestone")
+var iD4TU = n("MilestoneName")
+var iJDO7 = n("MilestoneNumber")
+var ir8z9 = n("MilestoneSummaries")
+var i375b = n("MilestoneSummary")
+var iffj4 = n("MinSelectedProfileChoices")
+var iEW8R = n("NextToken")
+var it7ph = n("Notes")
+var ivy34 = n("NotificationSummaries")
+var iOrUQ = n("NotificationSummary")
+var iLGyN = n("NotificationType")
+var iO7PP = n("OrganizationalAccountEntry")
+var iW9ae = n("OrganizationalAccountEntryList")
+var ika2O = n("OrganizationalAggregationConfiguration")
+var iZgUA = n("OrganizationalNodeId")
+var idEVm = n("OrganizationalReportAccountIdList")
+var iSVek = n("OrganizationalReportFilters")
+var iMnYf = n("OrganizationalReportFormat")
+var iCkc3 = n("OrganizationalReportState")
+var iQlss = n("OrganizationalReportSummary")
+var iWmcv = n("OrganizationalReportSummaryList")
+var ik037 = n("OrganizationalUnitEntry")
+var ibePp = n("OrganizationalUnitEntryList")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var i5boP = n("OrganizationSharingStatus")
+var iPCz4 = n("PermissionType")
+var ihts4 = n("Pillar")
+var iOgXM = n("PillarCount")
+var iEHD0 = n("PillarCountList")
+var i0IfX = n("PillarDifference")
+var i60ZC = n("PillarDifferences")
+var i0pQ0 = n("PillarId")
+var i5ywX = n("PillarItem")
+var ivjLj = n("PillarItems")
+var iYALm = n("PillarList")
+var iVbTL = n("PillarMetric")
+var iGVwm = n("PillarMetrics")
+var iqK7n = n("PillarName")
+var ir9CT = n("PillarNotes")
+var iJ70J = n("PillarReviewSummaries")
+var idoak = n("PillarReviewSummary")
+var iyeN6 = n("Pillars")
+var iMixy = n("PreferenceEntries")
+var ioGc5 = n("PreferenceEntry")
+var iHngR = n("PreferenceKey")
+var iKSUY = n("PreferenceState")
+var iDnHH = n("PreferenceStatus")
+var isivF = n("PreferenceUpdate")
+var iHXOL = n("PreferenceUpdates")
+var igU7y = n("Priority")
+var ihi5o = n("PriorityCount")
+var iuX5C = n("PriorityCountList")
+var iXAYp = n("PriorityList")
+var iOwWu = n("Profile")
+var irsvF = n("ProfileArn")
+var iiRMH = n("ProfileArns")
+var ibL5O = n("ProfileChoice")
+var iJ7m7 = n("ProfileDescription")
+var iqlIA = n("ProfileName")
+var i0KMg = n("ProfileNamePrefix")
+var ilvre = n("ProfileNotificationSummaries")
+var iWI9O = n("ProfileNotificationSummary")
+var imqal = n("ProfileNotificationType")
+var iRsPj = n("ProfileOwnerType")
+var iYnvT = n("ProfileQuestion")
+var i0uI9 = n("ProfileQuestionChoices")
+var iW497 = n("ProfileQuestions")
+var iaqM8 = n("ProfileQuestionUpdate")
+var ivi13 = n("ProfileQuestionUpdates")
+var iSZIK = n("ProfileShareSummaries")
+var iuBnA = n("ProfileShareSummary")
+var ilNJH = n("ProfileSummaries")
+var ilLEG = n("ProfileSummary")
+var iJkrC = n("ProfileTemplate")
+var iGMLm = n("ProfileTemplateChoice")
+var iBbkH = n("ProfileTemplateQuestion")
+var itAgh = n("ProfileTemplateQuestionChoices")
+var igs5q = n("ProfileType")
+var iSvN8 = n("ProfileVersion")
+var i3Q30 = n("Progress")
+var iCRHJ = n("Question")
+var ijKcx = n("QuestionCounts")
+var iE3KN = n("QuestionDescription")
+var i58mW = n("QuestionDifference")
+var i5taY = n("QuestionDifferences")
+var iF2uo = n("QuestionId")
+var ibrN2 = n("QuestionMetric")
+var idYmH = n("QuestionMetrics")
+var iVSsY = n("QuestionPriority")
+var i3ezS = n("QuestionTitle")
+var iQXZS = n("QuestionType")
+var izv3o = n("QuotaCode")
+var iC8Dk = n("RecommendationArn")
+var imk3T = n("RecommendationFeedbackType")
+var in8rP = n("RecommendationGoal")
+var ixIUA = n("RecommendationGoals")
+var iQZ29 = n("RecommendationItemType")
+var izXJR = n("RecommendationSource")
+var iWrOy = n("RecommendationSourceList")
+var ikrxp = n("RecommendationState")
+var iAfzS = n("RecommendationStatus")
+var iOJYf = n("RecommendationStatusList")
+var igAdY = n("RecommendationType")
+var iFdFr = n("RecommendationTypeList")
+var ieRg1 = n("RecommendationTypes")
+var i0gl2 = n("RecommendedFixStep")
+var iWVJ4 = n("RecommendedFixSteps")
+var isvEb = n("Region")
+var iDPiO = n("Regions")
+var igzIb = n("RemediationStep")
+var iaA1O = n("RemediationSteps")
+var ig1MD = n("RemediationSummary")
+var isE6y = n("RemediationType")
+var iqrmj = n("ReportFormat")
+var i5njo = n("ReportLabel")
+var iL3Ec = n("ResourceArn")
+var iDerQ = n("ResourceLink")
+var iUyOs = n("ResourceLinks")
+var ivunP = n("ResourceNotFoundException")
+var iWtiW = n("ResourcePolicy")
+var ihlhu = n("ReviewTemplate")
+var iIMZB = n("ReviewTemplateAnswer")
+var ip5jx = n("ReviewTemplateAnswerStatus")
+var iKwYv = n("ReviewTemplateAnswerSummaries")
+var izQGC = n("ReviewTemplateAnswerSummary")
+var ih4kG = n("ReviewTemplateArns")
+var ivHJW = n("ReviewTemplateLensAliases")
+var iwptt = n("ReviewTemplateLenses")
+var iD9x7 = n("ReviewTemplateLensReview")
+var iPYFZ = n("ReviewTemplatePillarReviewSummaries")
+var iocJJ = n("ReviewTemplatePillarReviewSummary")
+var iWzjY = n("ReviewTemplates")
+var icXGT = n("ReviewTemplateSummary")
+var ilrQj = n("ReviewTemplateUpdateStatus")
+var iwCJG = n("Risk")
+var iZrxw = n("RiskCounts")
+var i1Oqy = n("RiskRating")
+var iYhik = n("Roi")
+var iRsV6 = n("RoleArn")
+var iNCdc = n("S3BucketArn")
+var iTKO7 = n("S3ObjectKey")
+var iJYTT = n("Scope")
+var iTJe9 = n("SelectedChoiceIds")
+var itD4q = n("SelectedChoices")
+var iFacb = n("SelectedPillar")
+var iNXnY = n("SelectedPillars")
+var iaVBa = n("SelectedProfileChoiceIds")
+var iX4N2 = n("SelectedQuestionId")
+var iKuC0 = n("SelectedQuestionIds")
+var iPJo8 = n("SensitiveDocument")
+var ioSOf = n("SensitiveString")
+var iVWJv = n("ServiceCode")
+var i0a0b = n("ServiceQuotaExceededException")
+var ivihF = n("SharedWith")
+var izU25 = n("SharedWithPrefix")
+var ir0eE = n("ShareId")
+var ilR3M = n("ShareInvitation")
+var iWFO3 = n("ShareInvitationAction")
+var iJjcE = n("ShareInvitationId")
+var izxt0 = n("ShareInvitationSummaries")
+var id6qq = n("ShareInvitationSummary")
+var iI01S = n("ShareResourceType")
+var iaYu0 = n("ShareStatus")
+var ibS30 = n("StatusMessage")
+var i8AwC = n("StringList")
+var iJhRF = n("Subdomain")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iLgdn = n("TemplateArn")
+var idMg2 = n("TemplateDescription")
+var ikExS = n("TemplateName")
+var iddPD = n("TemplateNamePrefix")
+var iU83s = n("TemplateQuestions")
+var idElL = n("TemplateShareSummaries")
+var iEk2X = n("TemplateShareSummary")
+var iOkKV = n("ThrottlingException")
+var iEY2p = n("TimeWindow")
+var iioKA = n("TradeOff")
+var i6r3k = n("TradeOffs")
+var iqxpr = n("TrustedAdvisorIntegrationStatus")
+var i3MxF = n("Urls")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var ijrCM = n("ValidationExceptionFieldName")
+var iKUWJ = n("ValidationExceptionReason")
+var iSm43 = n("VersionDifferences")
+var ioSg9 = n("Workload")
+var ilbQ8 = n("WorkloadAccountIds")
+var i1eS5 = n("WorkloadApplications")
+var iOw8L = n("WorkloadArchitecturalDesign")
+var iFFlI = n("WorkloadArn")
+var ifbWc = n("WorkloadAwsRegions")
+var iVrxC = n("WorkloadDescription")
+var iToXi = n("WorkloadDiscoveryConfig")
+var ic5hZ = n("WorkloadEnvironment")
+var i6EQb = n("WorkloadId")
+var iJE58 = n("WorkloadImprovementStatus")
+var if4xN = n("WorkloadIndustry")
+var iEDni = n("WorkloadIndustryType")
+var isNTV = n("WorkloadIssueManagementStatus")
+var i788J = n("WorkloadJiraConfigurationInput")
+var iBPvw = n("WorkloadJiraConfigurationOutput")
+var iSWOH = n("WorkloadLenses")
+var ijAWz = n("WorkloadName")
+var iPJAA = n("WorkloadNamePrefix")
+var iCvsN = n("WorkloadNonAwsRegion")
+var ikxht = n("WorkloadNonAwsRegions")
+var iNxvm = n("WorkloadPillarPriorities")
+var iDT4f = n("WorkloadProfile")
+var idnT2 = n("WorkloadProfileArns")
+var iP4qk = n("WorkloadProfiles")
+var iaUXr = n("WorkloadResourceDefinition")
+var iwWtS = n("WorkloadReviewOwner")
+var i9jvG = n("WorkloadShare")
+var iMwva = n("WorkloadShareSummaries")
+var iii1d = n("WorkloadShareSummary")
+var i0oa3 = n("WorkloadSummaries")
+var izUfu = n("WorkloadSummary")
+var iCJ5u = n("AssociateLensesInput")
+var iIDtf = n("AssociateProfilesInput")
+var ihVFI = n("CreateAgentBasicProfileRequest")
+var iGMhF = n("CreateAgentBasicProfileResponse")
+var iWsZF = n("CreateAgentContextRequest")
+var iimLp = n("CreateAgentContextResponse")
+var iONB3 = n("CreateAgentGoalRequest")
+var iJ6kL = n("CreateAgentGoalResponse")
+var i15Tf = n("CreateAgentOrganizationalProfileRequest")
+var iJQ1M = n("CreateAgentOrganizationalProfileResponse")
+var i9nyL = n("CreateAgentOrganizationalReportRequest")
+var ihfp7 = n("CreateAgentOrganizationalReportResponse")
+var isOnb = n("CreateAgentProfileRequest")
+var iEK4a = n("CreateAgentProfileResponse")
+var i45BN = n("CreateLensShareInput")
+var iZCfn = n("CreateLensShareOutput")
+var ixk3p = n("CreateLensVersionInput")
+var iuyl4 = n("CreateLensVersionOutput")
+var iazJV = n("CreateMilestoneInput")
+var iSm7I = n("CreateMilestoneOutput")
+var itsUS = n("CreateProfileInput")
+var ifPD4 = n("CreateProfileOutput")
+var iiCxq = n("CreateProfileShareInput")
+var iPSMl = n("CreateProfileShareOutput")
+var iH41m = n("CreateReviewTemplateInput")
+var i5hTM = n("CreateReviewTemplateOutput")
+var iF0d6 = n("CreateTemplateShareInput")
+var idnaK = n("CreateTemplateShareOutput")
+var iVvVi = n("CreateWorkloadInput")
+var iSeQR = n("CreateWorkloadOutput")
+var iGnpC = n("CreateWorkloadShareInput")
+var ibqb8 = n("CreateWorkloadShareOutput")
+var i173O = n("DeleteAgentContextRequest")
+var ifsen = n("DeleteAgentContextResponse")
+var ijLex = n("DeleteAgentGoalRequest")
+var iJmrP = n("DeleteAgentGoalResponse")
+var iA1rf = n("DeleteAgentOrganizationalReportRequest")
+var ilkUY = n("DeleteAgentOrganizationalReportResponse")
+var icv0M = n("DeleteAgentProfileRequest")
+var iyx6i = n("DeleteAgentProfileResponse")
+var iX7XO = n("DeleteAgentProfilePolicyRequest")
+var iHbHe = n("DeleteAgentProfilePolicyResponse")
+var iRVPu = n("DeleteAgentRecommendationPolicyRequest")
+var iu4s6 = n("DeleteAgentRecommendationPolicyResponse")
+var iYFKQ = n("DeleteLensInput")
+var iWYR3 = n("DeleteLensShareInput")
+var ikyh9 = n("DeleteProfileInput")
+var iuK5G = n("DeleteProfileShareInput")
+var irHgU = n("DeleteReviewTemplateInput")
+var i8D2J = n("DeleteTemplateShareInput")
+var iHM79 = n("DeleteWorkloadInput")
+var iNd1h = n("DeleteWorkloadShareInput")
+var i2Lsf = n("DisassociateLensesInput")
+var ivDpO = n("DisassociateProfilesInput")
+var idpmJ = n("ExportLensInput")
+var iqhCQ = n("ExportLensOutput")
+var igmio = n("GetAgentContextRequest")
+var icGQB = n("GetAgentContextResponse")
+var iAwI2 = n("GetAgentGoalRequest")
+var ivzqL = n("GetAgentGoalResponse")
+var iBXiq = n("GetAgentOrganizationalReportDataRequest")
+var i8MR5 = n("GetAgentOrganizationalReportDataResponse")
+var iAbmx = n("GetAgentOrganizationalReportRequest")
+var ihEZv = n("GetAgentOrganizationalReportResponse")
+var i9DiF = n("GetAgentPreferencesRequest")
+var i6JOu = n("GetAgentPreferencesResponse")
+var i1XRH = n("GetAgentProfileRequest")
+var ib1kt = n("GetAgentProfileResponse")
+var iX8Fp = n("GetAgentProfilePolicyRequest")
+var iEL8P = n("GetAgentProfilePolicyResponse")
+var id6PQ = n("GetAgentRecommendationGenerationRequest")
+var i33kr = n("GetAgentRecommendationGenerationResponse")
+var iPWCS = n("GetAgentRecommendationRequest")
+var ip5PM = n("GetAgentRecommendationResponse")
+var itWmq = n("GetAgentRecommendationPolicyRequest")
+var iqKJ9 = n("GetAgentRecommendationPolicyResponse")
+var inQ0l = n("GetAnswerInput")
+var iCK30 = n("GetAnswerOutput")
+var iQC4K = n("GetConsolidatedReportInput")
+var ibt0u = n("GetConsolidatedReportOutput")
+var iTRbc = n("GetGlobalSettingsOutput")
+var iQ3m8 = n("GetLensInput")
+var iZ3Sc = n("GetLensOutput")
+var inp5r = n("GetLensReviewInput")
+var icMuR = n("GetLensReviewOutput")
+var i97Xa = n("GetLensReviewReportInput")
+var in0Ua = n("GetLensReviewReportOutput")
+var iUgBG = n("GetLensVersionDifferenceInput")
+var ikWNj = n("GetLensVersionDifferenceOutput")
+var iAeW6 = n("GetMilestoneInput")
+var iesN5 = n("GetMilestoneOutput")
+var iG7zi = n("GetProfileInput")
+var icMem = n("GetProfileOutput")
+var iBwlX = n("GetProfileTemplateInput")
+var iFlEH = n("GetProfileTemplateOutput")
+var iAnt2 = n("GetReviewTemplateAnswerInput")
+var isrrj = n("GetReviewTemplateAnswerOutput")
+var i2bnt = n("GetReviewTemplateInput")
+var iUGwc = n("GetReviewTemplateLensReviewInput")
+var idBsU = n("GetReviewTemplateLensReviewOutput")
+var irwxI = n("GetReviewTemplateOutput")
+var i36TH = n("GetWorkloadInput")
+var iSZWa = n("GetWorkloadOutput")
+var iOxQb = n("ImportLensInput")
+var ihhk7 = n("ImportLensOutput")
+var ifImw = n("ListAgentContextsRequest")
+var ih0iq = n("ListAgentContextsResponse")
+var iAATq = n("ListAgentGoalsRequest")
+var i9lUJ = n("ListAgentGoalsResponse")
+var iCWqg = n("ListAgentOrganizationalReportsRequest")
+var iDrFA = n("ListAgentOrganizationalReportsResponse")
+var iCX7Q = n("ListAgentProfilesRequest")
+var ijFcD = n("ListAgentProfilesResponse")
+var iZ8oa = n("ListAgentRecommendationGenerationsRequest")
+var iWOEp = n("ListAgentRecommendationGenerationsResponse")
+var ijWfa = n("ListAgentRecommendationItemsRequest")
+var ihDH0 = n("ListAgentRecommendationItemsResponse")
+var iltaz = n("ListAgentRecommendationsRequest")
+var iQex4 = n("ListAgentRecommendationsResponse")
+var iNvZC = n("ListAnswersInput")
+var iltoM = n("ListAnswersOutput")
+var ipWgU = n("ListCheckDetailsInput")
+var iPotH = n("ListCheckDetailsOutput")
+var i4Fja = n("ListCheckSummariesInput")
+var iPWV0 = n("ListCheckSummariesOutput")
+var ijZSx = n("ListLensesInput")
+var i6i5a = n("ListLensesOutput")
+var ia4AF = n("ListLensReviewImprovementsInput")
+var irByv = n("ListLensReviewImprovementsOutput")
+var iQlWQ = n("ListLensReviewsInput")
+var iEGi7 = n("ListLensReviewsOutput")
+var i1b0P = n("ListLensSharesInput")
+var iWiUR = n("ListLensSharesOutput")
+var iYPDZ = n("ListMilestonesInput")
+var ifZIQ = n("ListMilestonesOutput")
+var i0qxh = n("ListNotificationsInput")
+var iSCRx = n("ListNotificationsOutput")
+var ijcDW = n("ListProfileNotificationsInput")
+var iQnwV = n("ListProfileNotificationsOutput")
+var iDe1j = n("ListProfileSharesInput")
+var iV15V = n("ListProfileSharesOutput")
+var ivhGr = n("ListProfilesInput")
+var i3jwj = n("ListProfilesOutput")
+var ichZk = n("ListReviewTemplateAnswersInput")
+var iHoVl = n("ListReviewTemplateAnswersOutput")
+var ihZNE = n("ListReviewTemplatesInput")
+var ie15w = n("ListReviewTemplatesOutput")
+var ipfvN = n("ListShareInvitationsInput")
+var iPv9N = n("ListShareInvitationsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var ihVpQ = n("ListTemplateSharesInput")
+var iQlzG = n("ListTemplateSharesOutput")
+var iaP5s = n("ListWorkloadSharesInput")
+var i76w8 = n("ListWorkloadSharesOutput")
+var io6oX = n("ListWorkloadsInput")
+var iY5yN = n("ListWorkloadsOutput")
+var iR4m6 = n("PutAgentPreferencesRequest")
+var iXoWE = n("PutAgentPreferencesResponse")
+var iiAP4 = n("PutAgentProfilePolicyRequest")
+var ihXXD = n("PutAgentProfilePolicyResponse")
+var i9I0X = n("PutAgentRecommendationFeedbackRequest")
+var ioril = n("PutAgentRecommendationFeedbackResponse")
+var iKPpq = n("PutAgentRecommendationPolicyRequest")
+var iIRZt = n("PutAgentRecommendationPolicyResponse")
+var i06Ei = n("SendAgentOrganizationalReportDataToS3Request")
+var iKRMm = n("SendAgentOrganizationalReportDataToS3Response")
+var iS4kp = n("StartAgentRecommendationGenerationRequest")
+var ikeHq = n("StartAgentRecommendationGenerationResponse")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iypef = n("UpdateAgentContextRequest")
+var iDGXK = n("UpdateAgentContextResponse")
+var if9Vt = n("UpdateAgentGoalRequest")
+var i6V9g = n("UpdateAgentGoalResponse")
+var iNgtW = n("UpdateAgentOrganizationalProfileRequest")
+var ibgjW = n("UpdateAgentOrganizationalProfileResponse")
+var iI5KN = n("UpdateAgentProfileRequest")
+var iQ8et = n("UpdateAgentProfileResponse")
+var ijcMe = n("UpdateAgentRecommendationStatusRequest")
+var iZAfW = n("UpdateAgentRecommendationStatusResponse")
+var iMkzF = n("UpdateAnswerInput")
+var iLJ1O = n("UpdateAnswerOutput")
+var iqIaW = n("UpdateGlobalSettingsInput")
+var iAKuk = n("UpdateIntegrationInput")
+var iegPX = n("UpdateLensReviewInput")
+var imfy0 = n("UpdateLensReviewOutput")
+var iFQHP = n("UpdateProfileInput")
+var ibjPZ = n("UpdateProfileOutput")
+var imRor = n("UpdateReviewTemplateAnswerInput")
+var iY6jM = n("UpdateReviewTemplateAnswerOutput")
+var iwwgC = n("UpdateReviewTemplateInput")
+var ije0D = n("UpdateReviewTemplateLensReviewInput")
+var if5Y8 = n("UpdateReviewTemplateLensReviewOutput")
+var iDcjN = n("UpdateReviewTemplateOutput")
+var iK6QX = n("UpdateShareInvitationInput")
+var ifxX3 = n("UpdateShareInvitationOutput")
+var iE3S9 = n("UpdateWorkloadInput")
+var ij5I4 = n("UpdateWorkloadOutput")
+var iW2f7 = n("UpdateWorkloadShareInput")
+var iMefs = n("UpdateWorkloadShareOutput")
+var iahgS = n("UpgradeLensReviewInput")
+var iSVHs = n("UpgradeProfileVersionInput")
+var i5NuM = n("UpgradeReviewTemplateLensReviewInput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pDocument = p("Document")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/associateLenses",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/associateProfiles",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-basic-profile",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-profiles/{profileArn}/contexts",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-profiles/{profileArn}/goals",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-organizational-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-organizational-reports",
+	Code: 202}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/lenses/{LensAlias}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/lenses/{LensAlias}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/milestones",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/profiles/{ProfileArn}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/reviewTemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/templates/shares/{TemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-organizational-reports/{reportId}",
+	Code: 204}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-profiles/{profileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-profiles/{profileArn}/policy",
+	Code: 204}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/policy",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/lenses/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/lenses/{LensAlias}/shares/{ShareId}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/profiles/{ProfileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/profiles/{ProfileArn}/shares/{ShareId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/reviewTemplates/{TemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/templates/shares/{TemplateArn}/{ShareId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workloads/{WorkloadId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workloads/{WorkloadId}/shares/{ShareId}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/disassociateLenses",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/disassociateProfiles",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lenses/{LensAlias}/export",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-organizational-reports/{reportId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-organizational-reports/{reportId}/data",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-preferences",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/generations/{generationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/consolidatedReport",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lenses/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/report",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lenses/{LensAlias}/versionDifference",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/milestones/{MilestoneNumber}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles/{ProfileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profileTemplate",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/reviewTemplates/{TemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/importLens",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/contexts",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/goals",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-organizational-reports",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/generations",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/items",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/api/v1/agent-profiles/{profileArn}/recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/checks",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/checkSummaries",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lenses",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/improvements",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/lensReviews",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lenses/{LensAlias}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/milestonesSummaries",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/notifications",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profileNotifications",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profileSummaries",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/profiles/{ProfileArn}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/reviewTemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/shareInvitations",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{WorkloadArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates/shares/{TemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloadsSummaries",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workloads/{WorkloadId}/shares",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-preferences",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-profiles/{profileArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-organizational-reports/{reportId}/send-to-s3",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/api/v1/agent-profiles/{profileArn}/generations",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{WorkloadArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{WorkloadArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-profiles/{profileArn}/contexts/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-profiles/{profileArn}/goals/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-organizational-profiles/{profileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/api/v1/agent-profiles/{profileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/api/v1/agent-recommendations/{recommendationArn}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/global-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workloads/{WorkloadId}/updateIntegration",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/profiles/{ProfileArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/reviewTemplates/{TemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/shareInvitations/{ShareInvitationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workloads/{WorkloadId}/shares/{ShareId}",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workloads/{WorkloadId}/lensReviews/{LensAlias}/upgrade",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workloads/{WorkloadId}/profiles/{ProfileArn}/upgrade",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/upgrade",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ClientRequestToken"}}, DirectMask: 0x10}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LensStatus"}}, DirectMask: 0x10}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LensVersion"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "format"}}, DirectMask: 0x10}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "remediationType"}}, DirectMask: 0x10}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MilestoneNumber"}}, DirectMask: 0x10}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Format"}}, DirectMask: 0x10}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeSharedResources"}}, DirectMask: 0x10}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BaseLensVersion"}}, DirectMask: 0x10}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TargetLensVersion"}}, DirectMask: 0x10}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProfileVersion"}}, DirectMask: 0x10}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecommendationType"}}, DirectMask: 0x10}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pillar"}}, DirectMask: 0x10}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PillarId"}}, DirectMask: 0x10}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "QuestionPriority"}}, DirectMask: 0x10}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LensType"}}, DirectMask: 0x10}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LensName"}}, DirectMask: 0x10}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SharedWithPrefix"}}, DirectMask: 0x10}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "WorkloadId"}}, DirectMask: 0x10}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProfileNamePrefix"}}, DirectMask: 0x10}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ProfileOwnerType"}}, DirectMask: 0x10}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "WorkloadNamePrefix"}}, DirectMask: 0x10}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LensNamePrefix"}}, DirectMask: 0x10}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ShareResourceType"}}, DirectMask: 0x10}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TemplateNamePrefix"}}, DirectMask: 0x10}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mkvR0 = l(&sYJAe, &sovBo, &sLbLI, &szHK0)
+var m9AZ3 = l(&sxVyq, &sgE8b, &sYt7i, &sI2j3, &stCo5, &sclOd)
+var mo9cZ = l(&sFfwK, &sThgc)
+var miHys = l(&sjkNK, &sVusc)
+var mqeg6 = l(&sU3hb, &sKx5S)
+var m0Sny = l(&s3Hiy)
+var mDr7j = l(&szGhv, &spQBU)
+var m4pPH = l(&s3nNh)
+var mmcdD = lh(&hmcdD, &s5NoQ, &sLR8o, &sMwjt, &sy14U, &sEqJz, &sJC7f, &shxlr, &srun2, &skchF, &s1jMW, &sXAdJ, &sdckz, &sgKrX, &sQccM, &s8l3b, &sYVpi, &sLOxa, &sAjwv)
+var mWeim = l(&s378b)
+var my5NO = lh(&hy5NO, &s8HVO, &sd4M7, &s5bot, &sTLBw, &szjGj, &sEnrl, &sbQVl, &sRChV, &sgPOL, &sidex, &ssvI3, &snCDj, &sTdF7, &sMamv)
+var mhtAH = l(&srXcT)
+var mQiha = lh(&hQiha, &sCCys, &scBI8, &sciH8, &swNah, &sC2lr, &syJdd, &srVsF, &sNsaG, &s4BCd)
+var m8Q1n = l(&sfnzp, &s5tzn, &ss0cd, &s3y6H, &sndDC, &sBs58, &slmsb, &skmdV)
+var mZK7D = l(&s9dRx)
+var mvUuV = l(&skcwc)
+var mlATH = lh(&hlATH, &sgLU2, &sHf67, &sqGQr, &s1AdR, &sT6x3, &s7VYi, &sBrzU, &s2hjm, &sMiGR, &suncI, &ss9Mp, &sTGIX, &sPYtp, &stzdB, &sdJN8, &sEiON, &su9kd, &s33rT, &sKcCV, &sxNav, &sE72y, &sFgLP)
+var m4iL9 = l(&sUoX6, &szc7U, &s6mca)
+var mOwrr = l(&sBxpu)
+var mAu5A = lh(&hAu5A, &s6q8v, &smU9M, &sYbIT, &sm2FU, &sUtuQ, &sLbTI, &sYcRc, &sVzNJ, &sSvd8, &s59hX, &sJU2W, &spCYa, &s8pix, &sKciQ, &sicgE)
+var mSjPq = l(&srDbI, &sK5en, &sDkCy, &s75zF, &sysfh)
+var myb4z = l(&sTPOj)
+var mb0mT = lh(&hb0mT, &sHl82, &ss9LC, &s7C1z, &scf97, &sOvpy, &slodx, &sBDwU, &szqTh, &sAigX, &sweYy, &sBDEA)
+var mdLJb = l(&s6F3J, &sMJ7K, &svnsg)
+var ms96V = l(&si57Y, &sDcDt)
+var mXOEK = l(&sEwdz, &sjHTG)
+var mG4qh = l(&sJnSy)
+var mkVpf = lh(&hkVpf, &sfVQ5, &s3ioT, &siafS, &slwGA, &sbUI2, &subhm, &s9gNG, &s8Ni5, &sWWMI, &ssFPD, &sM8w6, &swhKL, &sn4X7)
+var mOmQF = l(&s70bc)
+var mXnfu = l(&syM0B, &snf36, &s9qOF, &spGk5)
+var mz9Ty = l(&sirPt)
+var mJO5P = l(&siL42, &stlxd, &s9ARv, &sdpra, &sAs4K)
+var mTcKq = l(&st04o)
+var mf3E4 = lh(&hf3E4, &sGTnU, &sPGX1, &s9839, &svC8f, &sXcjT, &s3fP1, &s2MVb, &s4BRP, &sBcot, &sbTki, &stgfU)
+var mPIHw = l(&slKPO, &sNV3P, &sIyUr, &syvtB, &s3BAB, &sm2Lx)
+var mDbim = l(&saVUL, &sFHKL, &sgHqg, &soEvF)
+var mD4Kk = l(&shxHA)
+var mvvNY = l(&s7mvK)
+var mqhFa = l(&sOJK7, &sXGDh, &suG6g)
+var mvXJl = l(&sqIyg, &sJvsN)
+var m5viJ = l(&sXzrX, &sdCVa, &sIEC6)
+var maj2d = l(&s5KvI)
+var mBzUu = l(&swCgx, &sTMAD, &sGI96, &scs6x, &sFFJV)
+var mnKmU = l(&sUfvr)
+var mdwt2 = l(&sufqH, &sNNae, &s84Tn)
+var mrHXd = l(&sbMfV, &s1Kux, &sdO2S)
+var myzHi = l(&s4KuC, &sfpwv)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var m717v = l(&sfCek, &sMeBk, &sscOw, &sE7RV, &sQkT9, &svKP7, &szs0T, &sfT8q)
+var mF9vi = l(&smRL5)
+var me7Zv = l(&s0QVU)
+var mWEcW = l(&spsML)
+var mKO8y = lh(&hKO8y, &sJB9U, &sBwwi, &s5K6I, &sDL8L, &sCruF, &sx8z6, &s3I1c, &s1aE8, &sCSxY, &s4959, &sdxna, &sNgOh)
+var mAw1v = l(&sK8R0)
+var mcA0g = l(&sWGGC)
+var m3JRY = l(&s05os, &sylmD)
+var m95GZ = l(&sGbIC)
+var mMWUB = l(&sErUq)
+var miMqS = l(&scAWN)
+var mDflk = lh(&hDflk, &s11O2, &schuL, &spVRw, &sZS7H, &skB9z, &s6M4K, &sBHYR, &soa9Q, &s2XCi, &sPgZ7, &sZrC8)
+var mFlbf = l(&sSlbx)
+var mXjfv = lh(&hXjfv, &sxSki, &sqOY9, &sHVjf, &sykvb, &spWuy, &smncZ, &sSXi3, &sLFna, &sb38c, &sZzj9)
+var m2EET = l(&sITI6, &sioGD, &sAnWt, &sooms)
+var mSkAy = l(&sZewA, &sf4pO, &sIQx6, &sp8Mx)
+var mMQUX = l(&sns9W)
+var mOGNK = l(&sLdxE, &sTQCq)
+var m6AiD = l(&sCKtU, &s5jh7, &sBS8o)
+var mgrvT = l(&sfKaJ, &sZhFA)
+var mTGLQ = l(&steu1, &sUet6, &sgSKt)
+var m3WN5 = l(&sUECK, &sRp5Y)
+var mGmAn = l(&sUYXv, &sf0xG)
+var mfRjB = l(&snAbf)
+var mzU4y = l(&s1cdh, &sZbiQ)
+var mB9gf = l(&sCLCK)
+var mVG26 = l(&sVHSc, &suivN, &secb1, &srXth, &sz9kk)
+var mFDdT = l(&sdEtB, &sdcCl)
+var mM9cL = l(&s5ykG)
+var m5aQU = l(&sjxPa, &s4pfC, &sBjAL, &snQCa)
+var mXRlp = l(&sjS3s, &sQScW, &s5zOz)
+var mY5EY = l(&sHTiF)
+var mKjkA = l(&sbhyJ)
+var mZ1bS = lh(&hZ1bS, &sDFsE, &s5h98, &sgBXr, &sutWB, &s5Gau, &s0Htr, &s7ZTL, &smwfR, &sLVws)
+var mMFdJ = l(&smHya)
+var m5Fe2 = l(&sEHk7, &sWEsI, &sf6HC)
+var miwfH = l(&sFWgs)
+var mzFTs = l(&sqtXx, &snnqP, &sA3no)
+var mcwRY = l(&sXkIO)
+var mc8SV = l(&sJqCw, &sBRSY, &sZe21, &sBiEm, &s7wmX, &slCTG, &sBbsb)
+var mLUzf = l(&s2WGY, &smRPi)
+var myog5 = l(&sO77e)
+var mptBU = l(&sBnlO)
+var mGiST = l(&stPyq, &sufbD)
+var m6TrI = l(&sNTJ2)
+var mw1MU = l(&svx6u)
+var mRYGL = l(&sv3y7, &sGcVs)
+var m5AEm = l(&s1B4S)
+var m6ANo = l(&srzYk, &sqE94)
+var mmij6 = l(&syxMu)
+var mluGD = l(&sCB2L, &sypT2, &s0P9Q, &shPvO, &s4Mc9, &shtZX, &stKKt)
+var mfNWt = l(&sLjVE)
+var meJzd = l(&szjEc, &sgDJr, &s1UlT)
+var m37Pw = l(&suOgV)
+var medhL = lh(&hedhL, &s2ZSi, &stTSa, &sBKyk, &sQmcH, &s5EK0, &sygYx, &s7xZZ, &stJA6, &sokyF, &sactI, &sjCko, &sXkzf, &sOfw1)
+var m9LcZ = l(&s8DrH, &s8BEX, &sCFSs)
+var mEFXB = l(&suGVH)
+var mtXdR = lh(&htXdR, &s4IZQ, &sO8hV, &sv1cQ, &sO2TV, &s2hkJ, &sVPxs, &scqzB, &s5f7w, &sfAt9)
+var mQ5yy = l(&sZI6e)
+var m9h7O = l(&sEz9B, &swenX, &s6Unk, &sqdNP)
+var m4MJA = l(&sNN69, &sN5b9, &s21FW, &srBcZ, &soXJc)
+var mItYj = l(&sNCRf, &sxVvb, &sY7kr)
+var mwjOj = l(&s74gF)
+var mtTAt = lh(&htTAt, &siaVN, &sHmEN, &stlY6, &szUSV, &sQDVZ, &shKqv, &sD9wC, &sKEOk, &seDtM, &sQeah)
+var mnG1p = l(&sX2Hm, &sAE4K, &sMp69)
+var mD416 = l(&sM0FW, &s2Kdv, &sq4Ww, &s6CiY, &se0tp, &s466k, &sGZKU, &sZ0o9)
+var msP1F = l(&seBtv)
+var mm8hW = l(&sD08y, &sIwyV, &sCbAi, &sNRPP)
+var mr8z9 = l(&sGIet)
+var m375b = l(&sDJvn, &sghrq, &sbD17, &s2jeQ)
+var mvy34 = l(&s3BaP)
+var mOrUQ = l(&sQwSu, &sw5Aj)
+var mLGyN = l(&sBWhJ, &sISmb)
+var mO7PP = l(&saJRu, &sRJyK)
+var mW9ae = l(&smyu2)
+var mka2O = l(&sITTl, &sqLDj)
+var mdEVm = l(&svJUL)
+var mSVek = l(&sgyAP, &swYz4, &sCYB4, &sE5yr, &semvt, &sibYy, &scMT5, &s9Jga)
+var mMnYf = l(&szqeI, &s9uaX, &sEOkv)
+var mCkc3 = l(&sFu0w, &shU7o, &sIrUh, &saM3y, &sNRnY, &srBqK, &seOpa)
+var mQlss = l(&s4x3t, &sN75P, &sUU3o, &sDqOJ, &sKwUv, &s5nEQ)
+var mWmcv = l(&snIVN)
+var mk037 = l(&sQyxm, &s0pyt)
+var mbePp = l(&sMZwm)
+var mKc4p = l(&sbevF)
+var m5boP = l(&sE7mF, &sVICC)
+var mPCz4 = l(&s1BT5, &sCb22)
+var mhts4 = l(&sueIj, &sQH9z, &sI6Gt, &sKI27, &sDTor)
+var mOgXM = l(&sNOg8, &sClaS)
+var mEHD0 = l(&s2Nkb)
+var m0IfX = l(&sPxLK, &swOEv, &sjxnD, &sgXHX)
+var m60ZC = l(&svBa5)
+var m5ywX = l(&smxVX, &scQVz)
+var mvjLj = l(&sQHJD)
+var mYALm = l(&s4L9O)
+var mVbTL = l(&sB839, &sUU8Q, &slzPU)
+var mGVwm = l(&sqHgj)
+var mr9CT = l(&sWbXA, &sThaf)
+var mJ70J = l(&suNz5)
+var mdoak = l(&sqE9H, &siFNZ, &sneZV, &skruR, &shHOK)
+var myeN6 = l(&sxqvP)
+var mMixy = l(&s5p9J)
+var moGc5 = l(&sqebZ, &slfXJ, &s5b2V)
+var mHngR = l(&syJv5)
+var mKSUY = l(&shcG8, &szF5M)
+var mDnHH = l(&sZWiU, &s78VQ, &s1cdo)
+var msivF = l(&sbHHO, &sOQSW)
+var mHXOL = l(&ss88c)
+var mgU7y = l(&sy69c, &sIOFC, &sr9RL)
+var mhi5o = l(&sX3ce, &sOZQK)
+var muX5C = l(&sjMzt)
+var mXAYp = l(&sQGKa)
+var mOwWu = lh(&hOwWu, &sQqan, &s6nxm, &sKFZR, &sSJeM, &sPE2X, &sbanB, &sqwHt, &sEYZg, &sWkk4, &sREjL)
+var miRMH = l(&syKue)
+var mbL5O = l(&sOnsO, &ssjCD, &sfHzL)
+var mlvre = l(&sWNlZ)
+var mWI9O = l(&sRJIi, &s9K0Q, &sz1O6, &slFSq, &sjp1N, &s4k9L, &sxz08)
+var mmqal = l(&slAt6, &s12tl)
+var mRsPj = l(&sTFXA, &sB1tM)
+var mYnvT = l(&sZdtk, &sQFeC, &sAAj1, &s76aO, &shAGi, &sjf2I, &sE0Ic)
+var m0uI9 = l(&s9zxU)
+var mW497 = l(&saAFP)
+var maqM8 = l(&sxGC4, &sx1x1)
+var mvi13 = l(&srUoh)
+var mSZIK = l(&sQzpJ)
+var muBnA = l(&sXp06, &s9XDe, &sMCMs, &sNYar)
+var mlNJH = l(&sE5Oe)
+var mlLEG = l(&sGK5H, &sOVF4, &sSa4a, &sdyZ6, &saeXD, &sR9pw, &svY4V)
+var mJkrC = l(&sTnOY, &s1F8T, &sHdJW, &scIHL)
+var mGMLm = l(&sDQLq, &siD05, &suFpE)
+var mBbkH = l(&sWbGL, &s3ZMk, &sCOgH, &sylbR, &sUlOJ, &sNE3P)
+var mtAgh = l(&sKwD4)
+var mgs5q = l(&sLGv7, &sqrvP, &sHT2Z)
+var m3Q30 = l(&suJmq, &s1BsC, &sMx5i)
+var mCRHJ = l(&sGta6, &swKOB)
+var mjKcx = l(&sM1tQ, &sJWAA)
+var m58mW = l(&suYhE, &sefJ6, &sKKj4)
+var m5taY = l(&sWk4B)
+var mbrN2 = l(&so3LO, &sJ6Lk, &sQTOc)
+var mdYmH = l(&s4zDn)
+var mVSsY = l(&sBXvB, &sIdY3)
+var mQXZS = l(&s5nfj, &sfaRT)
+var mmk3T = l(&sBXI1, &s91qa)
+var mn8rP = l(&sWizq)
+var mxIUA = l(&sXQ8H)
+var mQZ29 = l(&sipZM, &sTvas)
+var mzXJR = l(&sNFxO, &sKAYT, &sq8IF, &sDpR6, &sszmM, &swtY4)
+var mWrOy = l(&sngWX)
+var mkrxp = l(&s7yh6, &svLnn)
+var mAfzS = l(&sxnFN, &saHk6, &slom5)
+var mOJYf = l(&sTRha)
+var mgAdY = l(&sKZeB, &sRldO, &snH3Q)
+var mFdFr = l(&sizJU)
+var meRg1 = l(&s1VLw)
+var mWVJ4 = l(&sPv0D)
+var mDPiO = l(&ssKBJ)
+var mgzIb = l(&sUPm0, &sbvxa)
+var maA1O = l(&s1kxQ)
+var mg1MD = l(&sbZeC, &sHSQT)
+var msE6y = l(&sHBNP, &scHj2, &sYv3s, &sjunp, &sqdd6, &smg7L)
+var mqrmj = l(&sNiO4, &sSQb4)
+var mDerQ = l(&s8Lhr, &sOOFW)
+var mUyOs = l(&siSSe)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mhlhu = lh(&hhlhu, &sML2S, &sCuhr, &sOWEv, &sCOaD, &snf6H, &sxHHV, &sWOwO, &smZGO, &sjcBG, &s2AkO, &sEcW8)
+var mIMZB = lh(&hIMZB, &sWUlw, &sunqt, &s7l9e, &sJnBD, &sVAXP, &sgAER, &sFq6G, &sMlO1, &sDN9u, &s4hzy, &sq11M, &sDaYn, &sJCPx, &sK5cN)
+var mp5jx = l(&sAnUp, &svSYb)
+var mKwYv = l(&slB1D)
+var mzQGC = lh(&hzQGC, &sxgyz, &semNJ, &s2chO, &s8Htx, &s6U78, &sbqaK, &s6KZg, &s11qj, &sQWVH, &sNy3i)
+var mh4kG = l(&sMRtD)
+var mvHJW = l(&sq9LL)
+var mwptt = l(&stOHW)
+var mD9x7 = lh(&hD9x7, &sU96i, &sIQ8T, &srre1, &suAo6, &s6IUA, &sqxi5, &srPYx, &sobwj, &sk6HR, &sJdJP)
+var mPYFZ = l(&sr5QW)
+var mocJJ = l(&sPSqQ, &s6ytL, &s8Po4, &slYvY)
+var mWzjY = l(&slcoI)
+var mcXGT = l(&s0vSf, &s7PYC, &sRv5e, &szxqB, &sLJRI, &svUfV, &saSdA)
+var mlrQj = l(&sQQvs, &sFMQy)
+var mwCJG = l(&sA5BO, &sTRVO, &sCNrF, &stK4O, &sEPSH)
+var mZrxw = l(&sa7gd, &sMfSH)
+var m1Oqy = l(&sF9l8, &sIjAc, &scvcY)
+var mYhik = l(&sDTrM, &sjQrG)
+var mJYTT = l(&sfXAc, &sFBEN, &sDl5w)
+var mTJe9 = l(&sAxAe)
+var mtD4q = l(&s3J4m)
+var mFacb = l(&sDJoY, &sEkLJ)
+var mNXnY = l(&sZ4CB)
+var maVBa = l(&sUbqT)
+var mKuC0 = l(&sE9DB)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &se66I, &sXda2)
+var mlR3M = l(&sXamN, &sTDC5, &s5og2, &sLMjd, &sBYT9, &skLIg, &sgZuy)
+var mWFO3 = l(&srOuu, &sweLu)
+var mzxt0 = l(&sHoy7)
+var md6qq = lh(&hd6qq, &sWNHK, &shyvl, &sx5Im, &sZB8S, &s9xHL, &sxQdL, &sL3jC, &sRy1s, &seVBg, &sfZlX, &sp0BF, &sxIGo, &saDXy)
+var mI01S = l(&sIHgd, &s3T3K, &sdJ06, &s3YNt)
+var maYu0 = l(&s9EGD, &s97XU, &sbza2, &s9zMM, &sT3SS, &sT0bL, &sOfF1, &swRfD)
+var m8AwC = l(&sC1Gl)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var moKcR = l(&sgBAt)
+var mU83s = l(&s78WZ)
+var mdElL = l(&swo0H)
+var mEk2X = l(&sYGcP, &sleUu, &sbnzb, &srl9l)
+var mOkKV = l(&smGb8, &ssNRa, &sh3rv)
+var mEY2p = l(&sChSe, &sYB8g)
+var mioKA = l(&sJd63, &seRwN, &s7VCi, &sK5Ec, &sFTNN, &suWlA)
+var m6r3k = l(&sShip)
+var mqxpr = l(&sXWKR, &srYwj)
+var m3MxF = l(&slg9Z)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mSm43 = l(&stFkn)
+var moSg9 = lh(&hoSg9, &sBBgn, &sbfay, &s2ltc, &sT7gf, &sBDWL, &sOxyT, &sAf5A, &szQKp, &sBZby, &sgScH, &s2kcO, &sAZAp, &sRTNx, &shneV, &sTeFp, &sDHK3, &sRXHN, &sZL25, &sakT3, &sNDtO, &scs8t, &snyyo, &sqRza, &sJgSs, &sVZ9d, &sFr1q, &sCEEl, &shpti)
+var mlbQ8 = l(&s4w8p)
+var m1eS5 = l(&sgh9z)
+var mfbWc = l(&s9Nkl)
+var mToXi = l(&sYO59, &sEtc8)
+var mc5hZ = l(&sECz7, &sHdze)
+var mJE58 = l(&sLVOF, &se2cC, &smyRt, &ssJQU, &sWcrL)
+var msNTV = l(&s2SGi, &sjK9c, &sbAYl)
+var m788J = l(&sJ5pd, &sOtKv, &stoWz)
+var mBPvw = l(&sdo2A, &soTgg, &s9nbK, &shElo)
+var mSWOH = l(&soIX4)
+var mkxht = l(&sj4s7)
+var mNxvm = l(&sb3fb)
+var mDT4f = l(&soHG3, &sZTXc)
+var mdnT2 = l(&sTCdX)
+var mP4qk = l(&sJVPk)
+var maUXr = l(&sb7ae)
+var m9jvG = l(&sJ5ka, &sO8fF, &s5z0s, &sPoNf, &su0kV, &soEKw, &slmAs)
+var mMwva = l(&s0WIo)
+var mii1d = l(&sKLi8, &s9AXW, &sFoI5, &s0qKj, &ssYDR)
+var m0oa3 = l(&sn6RO)
+var mzUfu = lh(&hzUfu, &sEJ0z, &sWiRH, &sF3Yb, &sO0nI, &s7nFO, &sMaUa, &snyJC, &s18ak, &smKv7, &s3URU)
+var mCJ5u = l(&s8b82, &srLoJ)
+var mIDtf = l(&s1rO4, &sqmEW)
+var mhVFI = l(&s6uGr)
+var mGMhF = l(&s6Y06, &slRP3, &soEsz, &sDzQT, &snwLc)
+var mWsZF = l(&sHzv9, &sFFdS, &sJcLz, &s9UgX, &s2Vir)
+var mimLp = l(&s7cV0)
+var mONB3 = l(&sBXUw, &s19dp, &s5ljD, &shk3Y, &sUd78)
+var mJ6kL = l(&sMTSm)
+var m15Tf = lh(&h15Tf, &syy7N, &seUtl, &s2JnI, &s5JZA, &sCJGJ, &sesSX, &sN7sr, &sXqs7, &s6Lon)
+var mJQ1M = lh(&hJQ1M, &s1BiY, &sbeCy, &s00Qj, &sdyeV, &s4vG9, &sG4sZ, &soU9Y, &sMfVw, &srQK0, &sB21g, &s37xU, &s6gJ5, &sjYhK, &sEFvP, &s9pdq, &sZzRA, &sGOgY)
+var m9nyL = l(&s8dte, &sSfzz, &sLP53)
+var mhfp7 = l(&snI27, &sBUyv)
+var msOnb = lh(&hsOnb, &sfojT, &slTQM, &sUw3c, &stuTd, &scBOd, &sI69A, &sX1eV, &s6Ubp, &sGEy7, &sEphS)
+var mEK4a = lh(&hEK4a, &sA6FI, &soOLP, &sauRr, &sx8xM, &sMeXR, &ss4Eq, &sQBev, &sLsRj, &s0wSB, &sPnEa, &sP8yv, &sEWD5, &s8U2c, &sbYWN, &sCT4J, &sddyw, &szXgz)
+var m45BN = l(&sAG31, &sXml8, &s3uFR)
+var mZCfn = l(&sz5rc)
+var mxk3p = l(&sFg2V, &sgaYp, &sQA1E, &saiO2)
+var muyl4 = l(&sFJwJ, &sKWA4)
+var mazJV = l(&s0gG5, &sr3Uz, &ssJk9)
+var mSm7I = l(&srSt3, &s9QJw)
+var mtsUS = l(&s7KFj, &saQ7e, &s63JA, &sqqnn, &sbkyq)
+var mfPD4 = l(&szg9z, &sZYRJ)
+var miCxq = l(&slbQQ, &sMDjH, &s5JvQ)
+var mPSMl = l(&s35hb, &sBH8V)
+var mH41m = l(&sZGgy, &smsMa, &sMjOJ, &sU8yb, &sd8lx, &s6gQe)
+var m5hTM = l(&sJs40)
+var mF0d6 = l(&sJDBp, &siKJY, &snrCV)
+var mdnaK = l(&sjrVf, &s3t4r)
+var mVvVi = lh(&hVvVi, &sobka, &sKR8g, &serjB, &solat, &sMkNx, &sSNC3, &sexOv, &s4bFy, &sOEJ5, &s5q97, &sWOGn, &s4r9z, &sLBca, &siqmC, &srBL4, &sRps9, &sjQzH, &s62xb, &sErLM, &sOy6v)
+var mSeQR = l(&s85jx, &sP9VT)
+var mGnpC = l(&siCvp, &s2Hba, &sm6YM, &sfmZM)
+var mbqb8 = l(&sjmtH, &sShjU)
+var m173O = l(&sCOT6, &ssclG)
+var mjLex = l(&spNiW, &svHts)
+var mA1rf = l(&so731)
+var mcv0M = l(&sYHSN)
+var mX7XO = l(&s4zvP)
+var mRVPu = l(&sG1Y9)
+var mYFKQ = l(&sMEuZ, &slKr9, &sfr8g)
+var mWYR3 = l(&sAbIB, &s6hk7, &sLlpW)
+var mkyh9 = l(&sExVz, &swDLb)
+var muK5G = l(&sO6zt, &s0Hze, &sk1Bl)
+var mrHgU = l(&sViya, &s8DFF)
+var m8D2J = l(&sAEId, &s52sI, &sYC9S)
+var mHM79 = l(&sgjFH, &ssKXV)
+var mNd1h = l(&s7PWu, &sjf83, &sexyR)
+var m2Lsf = l(&s5RV8, &s0O0M)
+var mvDpO = l(&s2keU, &sf6PG)
+var mdpmJ = l(&sauF5, &sJDmK)
+var mqhCQ = l(&sKf15)
+var mgmio = l(&sucTq, &sxcIa)
+var mcGQB = l(&sk7MH)
+var mAwI2 = l(&sH2xr, &sQ0DN)
+var mvzqL = l(&sngP7)
+var mBXiq = l(&sXDDK, &s5pTR)
+var m8MR5 = l(&sPOYV, &sjUHj)
+var mAbmx = l(&s4QBr)
+var mhEZv = l(&srlRs, &s2ezH, &slXGq, &sWqb8, &s9aAB, &sWtqg, &sXrFp, &siety)
+var m6JOu = l(&s2EIj)
+var m1XRH = l(&syq07)
+var mb1kt = lh(&hb1kt, &s0msq, &sV4tc, &sXbNb, &sxPPg, &s0PWg, &swppL, &srQbx, &sdTS5, &szAry, &smgkm, &sw2EU, &sdb6D, &sn3gC, &sgVpw, &saUWR, &sj61E, &s12nn, &sICXD, &s79l9)
+var mX8Fp = l(&szUFS)
+var mEL8P = l(&se7bU, &sFdMA)
+var md6PQ = l(&sirtG, &sLdGA)
+var m33kr = lh(&h33kr, &sz4Oe, &sSohK, &s0smp, &slAtS, &sh6vP, &sRVLB, &syLNn, &stTQe, &sZhcR, &shLIk, &sJ47F, &sJI5y, &sl5aI, &sf7iR, &sNOWV, &sosnM, &sHjv7)
+var mPWCS = l(&sBYtP, &sooln)
+var mp5PM = lh(&hp5PM, &sWudG, &s81lh, &sA1di, &srLzb, &sqmLF, &sexFD, &sxQBx, &sQdP9, &s77Au, &sYSIA, &svBTc, &sxVIv, &sBHiA, &sgd64, &sik0F, &slzZu, &s17VA, &shwkv, &sxjr1, &sQ5ZJ, &spCao, &sMMvt, &s2227, &sCfMg, &sI4ym, &snq5S, &ssg47, &sIiU5, &sBRO4, &sfex4, &sxAPf, &sg7vh)
+var mtWmq = l(&sROuX)
+var mqKJ9 = l(&s9vbK, &stTv5)
+var mnQ0l = l(&snx2p, &srib2, &scaxw, &sqIFi)
+var mCK30 = l(&sKa6M, &s042S, &sJX8u, &sJGd3, &sRQzp)
+var mQC4K = l(&s62hf, &sXUCa, &s0TnU, &sfQPq)
+var mbt0u = l(&sPVVB, &sxTbS, &sYZS1)
+var mTRbc = l(&s2GYX, &sIZeC, &sANsl)
+var mQ3m8 = l(&sTVx7, &sO9tG)
+var mZ3Sc = l(&sjBhi)
+var mnp5r = l(&sCjVf, &syS0g, &sXRVL)
+var mcMuR = l(&sYi5O, &sqCmU, &sScMQ)
+var m97Xa = l(&sUvDY, &sOHAP, &shXQH)
+var mn0Ua = l(&sHb4G, &sZfhC, &sWgCL)
+var mUgBG = l(&s5CMi, &sUnsK, &sOzXJ)
+var mkWNj = l(&sqrHv, &s8317, &srK2L, &sR1RC, &sUh5H, &sFuKS)
+var mAeW6 = l(&swlwf, &smYiZ)
+var mesN5 = l(&s20tc, &sW6S1)
+var mG7zi = l(&sZf3x, &s1pWj)
+var mcMem = l(&sYsY2)
+var mFlEH = l(&sJSgi)
+var mAnt2 = l(&sdMaL, &sqyT5, &svHBD)
+var msrrj = l(&sUcwS, &swAlN, &sn5C4)
+var m2bnt = l(&s3PAg)
+var mUGwc = l(&szq6g, &srlIF)
+var mdBsU = l(&s6p2l, &sm6ed)
+var mrwxI = l(&sWz1R)
+var m36TH = l(&syCEN)
+var mSZWa = l(&sC15K)
+var mOxQb = l(&sKa7E, &sRisH, &s2jPd, &sJiJ7)
+var mhhk7 = l(&sNlA5, &syfoP)
+var mfImw = l(&sXnnO, &se5b0, &sm1V5)
+var mh0iq = l(&sEkCe, &s43od)
+var mAATq = l(&szop1, &s4Mhm, &s44HR)
+var m9lUJ = l(&sgAn6, &sfiVD)
+var mCWqg = l(&sVQ9E, &shn79, &sr6SD)
+var mDrFA = l(&sm5Pw, &sjyeH)
+var mCX7Q = l(&s4Y47, &si6ZC)
+var mjFcD = l(&sYzTw, &sYfUL)
+var mZ8oa = l(&sTjmW, &sH8uY, &sCJkn, &sG9ak)
+var mWOEp = l(&sbIIS, &sP7cQ)
+var mjWfa = l(&svX6Y, &ss3tg, &sYZ7D, &sZXmH)
+var mhDH0 = l(&szWwj, &s6IVJ)
+var mltaz = l(&sbcal, &soPuD, &sfunu, &s47oX, &sl7ep)
+var mQex4 = l(&skIVe, &sxjLZ)
+var mNvZC = l(&sIiqM, &siDRY, &s7hv7, &s6IJ6, &shG0A, &s2YI3, &s2SGQ)
+var mltoM = l(&sT7AR, &sgQz2, &sm6XP, &sbfK0, &sbY69, &sxtnG)
+var mpWgU = l(&s4lJj, &sSMiP, &sKKAD, &sxUf7, &sqFw0, &sQUTB, &sFmZW)
+var mPotH = l(&sovHr, &s7zVU)
+var m4Fja = l(&sZQFt, &s4TMw, &szbEI, &sVpkU, &sdRzg, &sPKQS, &sw6az)
+var mPWV0 = l(&sJWy4, &sMuAv)
+var mjZSx = l(&sDUXO, &sL73u, &sz5Kg, &sOGut, &svxFr)
+var m6i5a = l(&sIxPS, &sdJYw)
+var ma4AF = l(&slZgf, &s5SeR, &sYu6X, &s36A8, &sQECY, &spUKY, &suC4J)
+var mrByv = l(&sLxJH, &swWxQ, &siGp9, &sjQ1q, &sY2wx, &seNN2)
+var mQlWQ = l(&siY5P, &s2mwD, &s96a0, &skTzN)
+var mEGi7 = l(&s3Nzp, &s1gLn, &s36ux, &sFsNQ)
+var m1b0P = l(&s8Xo6, &s9FHU, &sVyCd, &sadjT, &s0L1j)
+var mWiUR = l(&s0Nej, &svM0d)
+var mYPDZ = l(&sNeC7, &sqCFE, &suyuW)
+var mfZIQ = l(&sEN0j, &sNSHl, &s3vVu)
+var m0qxh = l(&suuJe, &sGXnp, &sE2U4, &sbL0o)
+var mSCRx = l(&sAO0m, &s9Kj6)
+var mjcDW = l(&sJXQA, &sLzkI, &s4NEi)
+var mQnwV = l(&sobLx, &s177Z)
+var mDe1j = l(&sP4xh, &s0fTQ, &sy7IO, &stnD9, &sfZYd)
+var mV15V = l(&sV2q1, &sL4Xx)
+var mvhGr = l(&sldz5, &se05m, &s7CIM, &sn1eB)
+var m3jwj = l(&sGJ7f, &so8g4)
+var mchZk = l(&srVuO, &sbvMQ, &sbtCm, &sAWiH, &sxSPo)
+var mHoVl = l(&suJHN, &sq80a, &s2IUj, &scYH5)
+var mhZNE = l(&s9Vcx, &sDQLC)
+var me15w = l(&sOIdU, &sYGZM)
+var mpfvN = l(&sdVLd, &sI09Q, &sgey4, &sWvsA, &sG5te, &s5rmm, &sql7D)
+var mPv9N = l(&suShL, &sAakv)
+var mICp0 = l(&sOl05)
+var m1Zyj = l(&si1yv)
+var mhVpQ = l(&syoTx, &sqUQv, &sTVhm, &sVBQw, &sL8Cm)
+var mQlzG = l(&sktuN, &s7q4S, &stkuq)
+var maP5s = l(&s95Wk, &sPnT9, &sSsu2, &sT1v9, &s7h0X)
+var m76w8 = l(&sWDcT, &sl6r2, &szS3F)
+var mo6oX = l(&smoYR, &s45HP, &sNP93)
+var mY5yN = l(&sQxzk, &sTFbb)
+var mR4m6 = l(&szBQX)
+var miAP4 = l(&sCrnD, &sOTUp)
+var m9I0X = l(&sF9tm, &sAIKd, &s0tgW, &sl8cR)
+var mKPpq = l(&sujXu, &sMmDv)
+var m06Ei = l(&sc2kq, &sZgSA, &s91a4, &seJki)
+var mKRMm = l(&sLU8p)
+var mS4kp = l(&smuYM, &snzrq, &sekYm, &sEXlt, &sVSdn)
+var mkeHq = lh(&hkeHq, &svNou, &siNCJ, &stCMh, &sUj8X, &soDBy, &sLcQg, &sajow, &sWqNr, &sFk8g)
+var mC116 = l(&smyOU, &sKSNS)
+var msgWv = l(&s57Ov, &s6zNB)
+var mypef = l(&sklv8, &sJwpd, &sI9gl, &srd4H, &sMp8b)
+var mDGXK = l(&sy6q6)
+var mf9Vt = l(&sprUu, &s0tWX, &saGUJ, &seBLm, &s32Ws, &solzX)
+var m6V9g = l(&sL1yL)
+var mNgtW = l(&sO8G2, &saIZh, &ssE4z, &sLKXo, &s4yRI, &sdeM0, &sv0No, &sUkLE)
+var mbgjW = lh(&hbgjW, &sSArI, &snGN8, &sF5Mt, &sw1LF, &sqknN, &s3MZr, &s0j5X, &sn81B, &sl9hb, &sg9i6, &siayo, &sVBzl, &svdLp, &sXdZ1, &suiun, &sgFGX)
+var mI5KN = lh(&hI5KN, &se5Hp, &sKlX9, &syoX5, &sokRX, &s6HTW, &sMcNf, &sEoBx, &sZEv6, &s8VrI)
+var mQ8et = lh(&hQ8et, &sN1II, &sgkQs, &sMTLJ, &sc83U, &sqHNx, &srKjG, &suOpX, &sLZ9o, &se1gt, &sG7EC, &sEBuX, &seAay, &sA0Du, &sFxrb, &sM0ZB, &skl3v)
+var mjcMe = l(&sAwcQ, &s0CMt, &se9c4)
+var mMkzF = l(&sqgEe, &sPa3b, &sxj8h, &sYZ64, &sTrGW, &suavU, &s5aqA, &sYAQl)
+var mLJ1O = l(&sWw4W, &sLJQ9, &sN2Km, &sdty4)
+var mqIaW = l(&sJ2vR, &su3nu, &sIbKk)
+var mAKuk = l(&sE08Z, &sBG6E, &s8I1n)
+var megPX = l(&seOMu, &sdKCq, &sMRR0, &smLaS, &s3Y6g)
+var mmfy0 = l(&s8DSA, &sEdnR)
+var mFQHP = l(&stFPs, &sgEqD, &sK1vi)
+var mbjPZ = l(&s3831)
+var mmRor = l(&sWXXq, &si440, &s20LN, &sTrar, &sI8Mp, &sCZ9h, &sP3Yf, &sqw7g)
+var mY6jM = l(&sXP16, &stHl3, &sSDxH)
+var mwwgC = l(&sL5OV, &sEQLa, &sc7BI, &sYzfa, &sdtGH, &s28oq)
+var mje0D = l(&s8LZ8, &syiIN, &sQSJ9, &sU0CQ)
+var mf5Y8 = l(&sl3BV, &s7iGi)
+var mDcjN = l(&sc876)
+var mK6QX = l(&sqxFq, &scU2o)
+var mfxX3 = l(&sUr7z)
+var mE3S9 = lh(&hE3S9, &st3Zq, &s8Ycr, &sacre, &stl8i, &s8O9g, &s8ppJ, &s5uWI, &s70uP, &sWjEi, &sRFAE, &s9Lqi, &s6t8A, &sWwuZ, &swbD6, &sqZ6z, &sQ5Or, &sTkE6, &snv7R)
+var mj5I4 = l(&sYWqQ)
+var mW2f7 = l(&s1bA3, &sEYgU, &sUDhR)
+var mMefs = l(&sLVjK, &sHo44)
+var mahgS = l(&sBIpA, &sDiwp, &sp3Sx, &sHGeV)
+var mSVHs = l(&s1i89, &sfEN1, &stapu, &s2vW0)
+var m5NuM = l(&sYzVI, &sK6xt, &s58Fp)
+
+var hmcdD = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	16, 0, 6, 0, 10, 12, 0, 8, 17, 5, 0, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 18, 0, 0,
+	0, 0, 0, 0, 11, 0, 13, 0, 0, 9, 0, 0, 0, 0, 15, 0, 0, 3, 0, 0, 0, 0, 0, 2,
+	0, 0, 0, 7, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
+}}
+var hy5NO = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	0, 7, 0, 0, 0, 4, 0, 9, 12, 14, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 3, 0, 11,
+	5, 10, 0, 2, 1, 13, 0, 0,
+}}
+var hQiha = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 0, 6, 0, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 5, 0,
+	4, 0, 3, 0, 0, 0, 0, 0,
+}}
+var hlATH = smithy.MemberHash{Seed: 63, Slots: []uint16{
+	3, 0, 0, 14, 0, 0, 0, 0, 13, 0, 0, 17, 0, 0, 0, 1, 0, 15, 5, 0, 0, 0, 18, 0,
+	16, 0, 9, 0, 19, 0, 0, 0, 10, 0, 0, 0, 12, 6, 0, 0, 0, 20, 0, 0, 4, 0, 11, 7,
+	22, 0, 0, 0, 0, 0, 2, 0, 0, 21, 0, 8, 0, 0, 0, 0,
+}}
+var hAu5A = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	11, 0, 0, 0, 0, 0, 5, 8, 12, 0, 0, 0, 0, 0, 0, 10, 2, 4, 7, 0, 14, 0, 13, 6,
+	0, 1, 3, 9, 0, 15, 0, 0,
+}}
+var hb0mT = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 9, 0, 0, 10, 8, 3, 0, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 11, 7,
+	2, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hkVpf = smithy.MemberHash{Seed: 61, Slots: []uint16{
+	9, 0, 0, 0, 10, 0, 0, 2, 0, 4, 0, 0, 0, 0, 0, 7, 13, 0, 0, 0, 11, 0, 0, 1,
+	0, 5, 8, 12, 6, 3, 0, 0,
+}}
+var hf3E4 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 0, 11, 0, 2, 0, 0, 0, 0, 0, 7, 0, 1, 0,
+	0, 0, 3, 6, 0, 8, 5, 9,
+}}
+var hKO8y = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 0, 3, 12, 0, 6, 1, 0, 0, 0, 0, 0, 7, 0, 0, 11, 5, 0, 0, 10, 0,
+	0, 4, 0, 8, 0, 0, 2, 0,
+}}
+var hDflk = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	7, 0, 0, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 6, 0, 11, 1, 0, 0,
+	8, 0, 0, 3, 4, 0, 0, 2,
+}}
+var hXjfv = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 8, 0, 1, 0, 0, 9, 0, 0, 0, 0, 5, 10, 4, 0, 0, 0, 0, 7, 0, 0, 0,
+	0, 6, 2, 0, 0, 3, 0, 0,
+}}
+var hZ1bS = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 0, 7, 0, 0, 0, 0, 8, 3, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 6, 0,
+	5, 4, 0, 0, 0, 0, 0, 2,
+}}
+var hedhL = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 13, 12, 0, 0, 11, 4, 0, 0, 5, 0, 0, 9, 0, 0, 8, 2, 0, 0,
+	0, 3, 0, 1, 7, 0, 10, 0,
+}}
+var htXdR = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 6, 0, 0, 0, 5, 0, 8, 0, 0, 4, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+	3, 0, 0, 0, 9, 0, 0, 2,
+}}
+var htTAt = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 3, 0, 4, 5, 0, 0, 0, 2, 0, 0, 0, 0, 8, 0, 9, 0, 0, 0, 7, 6, 1,
+	0, 0, 0, 0, 0, 0, 0, 10,
+}}
+var hOwWu = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 10, 4, 7, 0, 1, 0, 0, 0, 8, 0, 0, 0, 6, 0, 0, 2, 0, 3, 0, 0, 0,
+	0, 0, 0, 0, 0, 9, 0, 5,
+}}
+var hhlhu = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	1, 0, 0, 9, 0, 0, 8, 0, 0, 0, 0, 6, 7, 0, 0, 5, 0, 10, 0, 0, 0, 0, 2, 0,
+	0, 0, 4, 3, 0, 11, 0, 0,
+}}
+var hIMZB = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 0, 0, 0, 0, 12, 14, 2, 0, 0, 0, 0, 0, 5, 0, 8, 9, 0, 0, 4, 0, 10, 13, 0,
+	1, 6, 0, 7, 11, 0, 3, 0,
+}}
+var hzQGC = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 9, 0, 8, 10, 0, 3, 0, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 7,
+	2, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hD9x7 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	2, 0, 6, 0, 0, 0, 4, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 3, 5, 0, 1, 0, 0,
+	0, 0, 9, 8, 10, 0, 0, 0,
+}}
+var hd6qq = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 5, 9, 0, 0, 0, 4, 13, 2, 8, 11, 3, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 1, 10,
+	0, 0, 12, 0, 0, 0, 7, 0,
+}}
+var hoSg9 = smithy.MemberHash{Seed: 468, Slots: []uint16{
+	10, 0, 26, 0, 0, 0, 27, 0, 0, 24, 28, 12, 0, 22, 7, 16, 1, 15, 0, 0, 14, 5, 0, 0,
+	0, 0, 0, 4, 0, 25, 0, 2, 9, 0, 23, 0, 0, 0, 0, 19, 0, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 3, 20, 13, 0, 11, 0, 0, 0, 0, 0, 17, 8, 6, 21,
+}}
+var hzUfu = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	8, 0, 3, 0, 0, 0, 6, 1, 0, 0, 7, 9, 0, 0, 0, 0, 0, 4, 0, 0, 2, 5, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 10,
+}}
+var h15Tf = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 9, 0, 8, 0, 0, 0, 0, 0,
+	0, 0, 4, 0, 0, 3, 0, 6,
+}}
+var hJQ1M = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	7, 4, 0, 0, 0, 17, 1, 0, 0, 0, 14, 13, 0, 9, 5, 0, 0, 11, 0, 0, 0, 12, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 3, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 8, 10, 16, 0, 15,
+}}
+var hsOnb = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	3, 0, 8, 0, 0, 10, 4, 0, 0, 0, 0, 0, 6, 0, 0, 5, 0, 0, 0, 9, 7, 0, 0, 0,
+	0, 0, 0, 2, 0, 0, 0, 1,
+}}
+var hEK4a = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 0, 16, 0, 0, 7, 0, 1, 0, 0, 17, 0, 3, 0, 0, 0, 0, 12, 0,
+	13, 15, 0, 2, 0, 0, 0, 0, 0, 0, 0, 10, 4, 0, 0, 0, 0, 8, 0, 14, 0, 5, 0, 0,
+	0, 6, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hVvVi = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	5, 0, 14, 17, 8, 0, 0, 0, 0, 0, 3, 0, 13, 0, 0, 0, 0, 2, 0, 7, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 6, 18, 4, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0,
+	20, 0, 0, 0, 0, 1, 15, 0, 16, 12, 0, 0, 10, 0, 0, 19,
+}}
+var hb1kt = smithy.MemberHash{Seed: 24, Slots: []uint16{
+	13, 0, 0, 0, 0, 0, 14, 16, 10, 0, 0, 0, 1, 0, 0, 0, 11, 15, 0, 0, 0, 8, 0, 0,
+	0, 0, 0, 12, 0, 0, 4, 2, 0, 0, 0, 0, 5, 18, 0, 0, 0, 19, 0, 0, 7, 0, 0, 0,
+	6, 0, 9, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 17, 0, 0,
+}}
+var h33kr = smithy.MemberHash{Seed: 35, Slots: []uint16{
+	0, 0, 0, 2, 0, 0, 0, 5, 6, 0, 0, 11, 0, 10, 0, 0, 0, 0, 9, 0, 0, 0, 0, 17,
+	0, 13, 0, 8, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0,
+	0, 3, 0, 0, 15, 0, 7, 0, 0, 12, 16, 0, 0, 0, 0, 0,
+}}
+var hp5PM = smithy.MemberHash{Seed: 1500, Slots: []uint16{
+	0, 0, 8, 0, 12, 5, 0, 22, 3, 1, 0, 11, 30, 0, 0, 21, 17, 0, 7, 15, 31, 0, 0, 0,
+	6, 13, 0, 28, 0, 23, 27, 0, 0, 25, 0, 0, 0, 19, 0, 32, 0, 0, 0, 20, 0, 0, 29, 0,
+	10, 0, 16, 26, 9, 0, 0, 2, 18, 0, 4, 0, 0, 14, 0, 24,
+}}
+var hkeHq = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 3, 0, 5, 0, 0, 4, 0, 0, 0, 7, 0, 0, 8, 0, 0, 0, 0, 0, 0, 6, 9, 0,
+	0, 0, 0, 0, 0, 1, 0, 2,
+}}
+var hbgjW = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	7, 4, 0, 0, 0, 16, 1, 0, 0, 6, 13, 0, 3, 9, 5, 0, 0, 11, 0, 0, 0, 12, 0, 0,
+	2, 0, 0, 8, 10, 15, 0, 14,
+}}
+var hI5KN = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	4, 0, 6, 0, 0, 0, 7, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 1, 5, 0, 0, 0,
+	0, 0, 0, 3, 0, 0, 0, 0,
+}}
+var hQ8et = smithy.MemberHash{Seed: 84, Slots: []uint16{
+	0, 0, 5, 0, 7, 0, 0, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 9, 4, 1, 16, 13, 10, 0,
+	6, 0, 14, 11, 15, 3, 12, 0,
+}}
+var hE3S9 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	15, 0, 0, 0, 0, 0, 3, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 8, 0, 0,
+	16, 10, 0, 6, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 17, 0, 0, 0,
+	0, 9, 5, 0, 0, 0, 0, 0, 13, 7, 0, 18, 0, 0, 0, 14,
+}}
+
+var sHHzU = s(&iHHzU, nil, &t1, kO, &eHHzU)
+var srItP = s(&irItP, nil, &t2, kO, &erItP)
+var sGsHS = s(&iGsHS, nil, &t3, kO, &eGsHS)
+var sdTXV = s(&idTXV, nil, &t4, kO, &edTXV)
+var skw3b = s(&ikw3b, nil, &t5, kO, &ekw3b)
+var syf4b = s(&iyf4b, nil, &t6, kO, &eyf4b)
+var sRDzR = s(&iRDzR, nil, &t7, kO, &eRDzR)
+var swsft = s(&iwsft, nil, &t8, kO, &ewsft)
+var sWNXY = s(&iWNXY, nil, &t9, kO, &eWNXY)
+var sqDcQ = s(&iqDcQ, nil, &t10, kO, &eqDcQ)
+var sVRU3 = s(&iVRU3, nil, &t11, kO, &eVRU3)
+var swyJI = s(&iwyJI, nil, &t12, kO, &ewyJI)
+var sziF9 = s(&iziF9, nil, &t13, kO, &eziF9)
+var sdWF1 = s(&idWF1, nil, &t14, kO, &edWF1)
+var sM0fS = s(&iM0fS, nil, &t15, kO, &eM0fS)
+var sYV5G = s(&iYV5G, nil, &t16, kO, &eYV5G)
+var si9lb = s(&ii9lb, nil, &t17, kO, &ei9lb)
+var sVSvP = s(&iVSvP, nil, &t18, kO, &eVSvP)
+var sS2MV = s(&iS2MV, nil, &t19, kO, &eS2MV)
+var sxuLW = s(&ixuLW, nil, &t20, kO, &exuLW)
+var sx0hO = s(&ix0hO, nil, &t21, kO, &ex0hO)
+var st2LE = s(&it2LE, nil, &t22, kO, &et2LE)
+var sN3dD = s(&iN3dD, nil, &t23, kO, &eN3dD)
+var sRCbL = s(&iRCbL, nil, &t24, kO, &eRCbL)
+var sLL8s = s(&iLL8s, nil, &t25, kO, &eLL8s)
+var s8Q9I = s(&i8Q9I, nil, &t26, kO, &e8Q9I)
+var sbxor = s(&ibxor, nil, &t27, kO, &ebxor)
+var smsou = s(&imsou, nil, &t28, kO, &emsou)
+var sTpqx = s(&iTpqx, nil, &t29, kO, &eTpqx)
+var s4B6s = s(&i4B6s, nil, &t30, kO, &e4B6s)
+var sc0bM = s(&ic0bM, nil, &t31, kO, &ec0bM)
+var sN80k = s(&iN80k, nil, &t32, kO, &eN80k)
+var sP0tr = s(&iP0tr, nil, &t33, kO, &eP0tr)
+var sRINM = s(&iRINM, nil, &t34, kO, &eRINM)
+var sVSAB = s(&iVSAB, nil, &t35, kO, &eVSAB)
+var sZuI8 = s(&iZuI8, nil, &t36, kO, &eZuI8)
+var sbWIV = s(&ibWIV, nil, &t37, kO, &ebWIV)
+var sjb9y = s(&ijb9y, nil, &t38, kO, &ejb9y)
+var sYRkw = s(&iYRkw, nil, &t39, kO, &eYRkw)
+var sFqQd = s(&iFqQd, nil, &t40, kO, &eFqQd)
+var sZivd = s(&iZivd, nil, &t41, kO, &eZivd)
+var sZfBD = s(&iZfBD, nil, &t42, kO, &eZfBD)
+var simZI = s(&iimZI, nil, &t43, kO, &eimZI)
+var szNbm = s(&izNbm, nil, &t44, kO, &ezNbm)
+var s2Ozi = s(&i2Ozi, nil, &t45, kO, &e2Ozi)
+var sbl8R = s(&ibl8R, nil, &t46, kO, &ebl8R)
+var sWtDa = s(&iWtDa, nil, &t47, kO, &eWtDa)
+var sK28b = s(&iK28b, nil, &t48, kO, &eK28b)
+var skf4e = s(&ikf4e, nil, &t49, kO, &ekf4e)
+var sVi4I = s(&iVi4I, nil, &t50, kO, &eVi4I)
+var slZIK = s(&ilZIK, nil, &t51, kO, &elZIK)
+var sIvVJ = s(&iIvVJ, nil, &t52, kO, &eIvVJ)
+var sy7JX = s(&iy7JX, nil, &t53, kO, &ey7JX)
+var s1xlM = s(&i1xlM, nil, &t54, kO, &e1xlM)
+var skWh2 = s(&ikWh2, nil, &t55, kO, &ekWh2)
+var sZgid = s(&iZgid, nil, &t56, kO, &eZgid)
+var s9koA = s(&i9koA, nil, &t57, kO, &e9koA)
+var sNhSP = s(&iNhSP, nil, &t58, kO, &eNhSP)
+var s3n3q = s(&i3n3q, nil, &t59, kO, &e3n3q)
+var sFi9E = s(&iFi9E, nil, &t60, kO, &eFi9E)
+var s33rA = s(&i33rA, nil, &t61, kO, &e33rA)
+var swk1w = s(&iwk1w, nil, &t62, kO, &ewk1w)
+var sOBYu = s(&iOBYu, nil, &t63, kO, &eOBYu)
+var sXo4Y = s(&iXo4Y, nil, &t64, kO, &eXo4Y)
+var ssYMG = s(&isYMG, nil, &t65, kO, &esYMG)
+var sb8Q8 = s(&ib8Q8, nil, &t66, kO, &eb8Q8)
+var slmxJ = s(&ilmxJ, nil, &t67, kO, &elmxJ)
+var sCZVJ = s(&iCZVJ, nil, &t68, kO, &eCZVJ)
+var siEtg = s(&iiEtg, nil, &t69, kO, &eiEtg)
+var sVx5y = s(&iVx5y, nil, &t70, kO, &eVx5y)
+var s65Qp = s(&i65Qp, nil, &t71, kO, &e65Qp)
+var sKq4v = s(&iKq4v, nil, &t72, kO, &eKq4v)
+var swtLg = s(&iwtLg, nil, &t73, kO, &ewtLg)
+var soiZU = s(&ioiZU, nil, &t74, kO, &eoiZU)
+var sSDVO = s(&iSDVO, nil, &t75, kO, &eSDVO)
+var ssrlL = s(&isrlL, nil, &t76, kO, &esrlL)
+var sTAly = s(&iTAly, nil, &t77, kO, &eTAly)
+var scgmv = s(&icgmv, nil, &t78, kO, &ecgmv)
+var sgzKL = s(&igzKL, nil, &t79, kO, &egzKL)
+var soooF = s(&ioooF, nil, &t80, kO, &eoooF)
+var s1tbw = s(&i1tbw, nil, &t81, kO, &e1tbw)
+var sM9Sf = s(&iM9Sf, nil, &t82, kO, &eM9Sf)
+var sVykq = s(&iVykq, nil, &t83, kO, &eVykq)
+var stcRt = s(&itcRt, nil, &t84, kO, &etcRt)
+var sG7f1 = s(&iG7f1, nil, &t85, kO, &eG7f1)
+var s59AI = s(&i59AI, nil, &t86, kO, &e59AI)
+var sfTW0 = s(&ifTW0, nil, &t87, kO, &efTW0)
+var s3ijx = s(&i3ijx, nil, &t88, kO, &e3ijx)
+var sbI0V = s(&ibI0V, nil, &t89, kO, &ebI0V)
+var sec3h = s(&iec3h, nil, &t90, kO, &eec3h)
+var sb5fT = s(&ib5fT, nil, &t91, kO, &eb5fT)
+var sTF9d = s(&iTF9d, nil, &t92, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t93, kO, &edZFM)
+var s2rtM = s(&i2rtM, nil, &t94, kO, &e2rtM)
+var sDmBV = s(&iDmBV, nil, &t95, kO, &eDmBV)
+var sF4m0 = s(&iF4m0, nil, &t96, kO, &eF4m0)
+var sno5m = s(&ino5m, nil, &t97, kO, &eno5m)
+var seAxm = s(&ieAxm, nil, &t98, kO, &eeAxm)
+var sbV2H = s(&ibV2H, nil, &t99, kO, &ebV2H)
+var srYJH = s(&irYJH, nil, &t100, kO, &erYJH)
+var sRArM = s(&iRArM, nil, &t101, kO, &eRArM)
+var sWua7 = s(&iWua7, nil, &t102, kO, &eWua7)
+var sPGkJ = s(&iPGkJ, nil, &t103, kO, &ePGkJ)
+var sXgOp = s(&iXgOp, nil, &t104, kO, &eXgOp)
+var sDzQ9 = s(&iDzQ9, nil, &t105, kO, &eDzQ9)
+var sg2Yt = s(&ig2Yt, nil, &t106, kO, &eg2Yt)
+var sgCVP = s(&igCVP, nil, &t107, kO, &egCVP)
+var sPiSx = s(&iPiSx, nil, &t108, kO, &ePiSx)
+var szGmL = s(&izGmL, nil, &t109, kO, &ezGmL)
+var stmrx = s(&itmrx, nil, &t110, kO, &etmrx)
+var saCCM = s(&iaCCM, nil, &t111, kO, &eaCCM)
+var sYiv3 = s(&iYiv3, nil, &t112, kO, &eYiv3)
+var sSGcs = s(&iSGcs, nil, nil, kV, &eSGcs)
+var srhKV = s(&irhKV, &mrhKV, &t113, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var skvR0 = s(&ikvR0, &mkvR0, nil, kT, &ekvR0)
+var sYJAe = f("IssueManagementStatus", &io9cZ, &mo9cZ, nil, ke, &eYJAe)
+var sovBo = f("IssueManagementType", &iRYGL, &mRYGL, nil, ke, &eovBo)
+var sLbLI = f("JiraProjectKey", &iZgRP, nil, nil, ks, &eLbLI)
+var szHK0 = f("IntegrationStatus", &i6TrI, &m6TrI, nil, ke, &ezHK0)
+var s9AZ3 = s(&i9AZ3, &m9AZ3, nil, kT, &e9AZ3)
+var sxVyq = f("IntegrationStatus", &iGiST, &mGiST, nil, ke, &exVyq)
+var sgE8b = f("IssueManagementStatus", &io9cZ, &mo9cZ, nil, ke, &egE8b)
+var sYt7i = f("IssueManagementType", &iRYGL, &mRYGL, nil, ke, &eYt7i)
+var sI2j3 = f("Subdomain", &iJhRF, nil, nil, ks, &eI2j3)
+var stCo5 = f("JiraProjectKey", &iZgRP, nil, nil, ks, &etCo5)
+var sclOd = f("StatusMessage", &ibS30, nil, nil, ks, &eclOd)
+var so9cZ = s(&io9cZ, &mo9cZ, nil, ke, &eo9cZ)
+var sFfwK = f("ENABLED", &pUnit, nil, nil, kT, &eFfwK)
+var sThgc = f("DISABLED", &pUnit, nil, nil, kT, &eThgc)
+var siHys = s(&iiHys, &miHys, nil, kM, &eiHys)
+var sjkNK = f("key", &iJO5P, &mJO5P, nil, ke, &ejkNK)
+var sVusc = f("value", &ioiBF, nil, nil, ki, &eVusc)
+var sqeg6 = s(&iqeg6, &mqeg6, nil, kT, &eqeg6)
+var sU3hb = f("Type", &iDr7j, &mDr7j, nil, ke, &eU3hb)
+var sKx5S = f("Content", &i3MxF, &m3MxF, nil, kL, &eKx5S)
+var s0Sny = s(&i0Sny, &m0Sny, nil, kL, &e0Sny)
+var s3Hiy = f("member", &iqeg6, &mqeg6, nil, kT, &e3Hiy)
+var sDr7j = s(&iDr7j, &mDr7j, nil, ke, &eDr7j)
+var szGhv = f("HELPFUL_RESOURCE", &pUnit, nil, nil, kT, &ezGhv)
+var spQBU = f("IMPROVEMENT_PLAN", &pUnit, nil, nil, kT, &epQBU)
+var skA92 = s(&ikA92, nil, nil, ks, &ekA92)
+var s4pPH = s(&i4pPH, &m4pPH, nil, kL, &e4pPH)
+var s3nNh = f("member", &imcdD, &mmcdD, nil, kT, &e3nNh)
+var smcdD = s(&imcdD, &mmcdD, nil, kT, &emcdD)
+var s5NoQ = f("name", &pString, nil, nil, ks, &e5NoQ)
+var sLR8o = f("displayName", &ioSOf, nil, &t114, ks, &eLR8o)
+var sMwjt = f("description", &ioSOf, nil, &t114, ks, &eMwjt)
+var sy14U = f("businessOverview", &ioSOf, nil, &t114, ks, &ey14U)
+var sEqJz = f("pillars", &iyeN6, &myeN6, nil, kL, &eEqJz)
+var sJC7f = f("deletionProtection", &pBoolean, nil, nil, kz, &eJC7f)
+var shxlr = f("profileType", &igs5q, &mgs5q, nil, ke, &ehxlr)
+var srun2 = f("executionRoleArn", &iRsV6, nil, nil, ks, &erun2)
+var skchF = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &ekchF)
+var s1jMW = f("arn", &ikA92, nil, nil, ks, &e1jMW)
+var sXAdJ = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &eXAdJ)
+var sdckz = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &edckz)
+var sgKrX = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &egKrX)
+var sQccM = f("createdBy", &pString, nil, nil, ks, &eQccM)
+var s8l3b = f("createdAt", &pTimestamp, nil, &t115, kt, &e8l3b)
+var sYVpi = f("lastModifiedBy", &pString, nil, nil, ks, &eYVpi)
+var sLOxa = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eLOxa)
+var sAjwv = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &eAjwv)
+var soMmc = s(&ioMmc, nil, nil, ks, &eoMmc)
+var sWeim = s(&iWeim, &mWeim, nil, kL, &eWeim)
+var s378b = f("member", &iy5NO, &my5NO, nil, kT, &e378b)
+var sy5NO = s(&iy5NO, &my5NO, nil, kT, &ey5NO)
+var s8HVO = f("id", &iInXU, nil, nil, ks, &e8HVO)
+var sd4M7 = f("profileArn", &ikA92, nil, nil, ks, &ed4M7)
+var s5bot = f("name", &pString, nil, nil, ks, &e5bot)
+var sTLBw = f("status", &i5aQU, &m5aQU, nil, ke, &eTLBw)
+var szjGj = f("estimatedCompletionTime", &pTimestamp, nil, &t115, kt, &ezjGj)
+var sEnrl = f("createdBy", &pString, nil, nil, ks, &eEnrl)
+var sbQVl = f("createdAt", &pTimestamp, nil, &t115, kt, &ebQVl)
+var sRChV = f("lastModifiedBy", &pString, nil, nil, ks, &eRChV)
+var sgPOL = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &egPOL)
+var sidex = f("generationType", &iXRlp, &mXRlp, nil, ke, &eidex)
+var ssvI3 = f("generationRecommendationTypes", &iM9cL, &mM9cL, nil, kL, &esvI3)
+var snCDj = f("startedAt", &pTimestamp, nil, &t115, kt, &enCDj)
+var sTdF7 = f("endedAt", &pTimestamp, nil, &t115, kt, &eTdF7)
+var sMamv = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &eMamv)
+var shtAH = s(&ihtAH, &mhtAH, nil, kL, &ehtAH)
+var srXcT = f("member", &iQiha, &mQiha, nil, kT, &erXcT)
+var sQiha = s(&iQiha, &mQiha, nil, kT, &eQiha)
+var sCCys = f("id", &pString, nil, nil, ks, &eCCys)
+var scBI8 = f("recommendationArn", &iC8Dk, nil, nil, ks, &ecBI8)
+var sciH8 = f("type", &iQZ29, &mQZ29, nil, ke, &eciH8)
+var swNah = f("metadata", &pDocument, nil, nil, kd, &ewNah)
+var sC2lr = f("createdBy", &pString, nil, nil, ks, &eC2lr)
+var syJdd = f("createdAt", &pTimestamp, nil, &t115, kt, &eyJdd)
+var srVsF = f("lastModifiedBy", &pString, nil, nil, ks, &erVsF)
+var sNsaG = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eNsaG)
+var s4BCd = f("autoRemediation", &is96V, &ms96V, nil, kT, &e4BCd)
+var s8Q1n = s(&i8Q1n, &m8Q1n, nil, kT, &e8Q1n)
+var sfnzp = f("recommendationArn", &iC8Dk, nil, nil, ks, &efnzp)
+var s5tzn = f("type", &isE6y, &msE6y, nil, ke, &e5tzn)
+var ss0cd = f("steps", &iaA1O, &maA1O, nil, kL, &es0cd)
+var s3y6H = f("resourceLinks", &iUyOs, &mUyOs, nil, kL, &e3y6H)
+var sndDC = f("createdBy", &pString, nil, nil, ks, &endDC)
+var sBs58 = f("createdAt", &pTimestamp, nil, &t115, kt, &eBs58)
+var slmsb = f("lastModifiedBy", &pString, nil, nil, ks, &elmsb)
+var skmdV = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &ekmdV)
+var sZK7D = s(&iZK7D, &mZK7D, nil, kL, &eZK7D)
+var s9dRx = f("member", &i8Q1n, &m8Q1n, nil, kT, &e9dRx)
+var svUuV = s(&ivUuV, &mvUuV, nil, kL, &evUuV)
+var skcwc = f("member", &ilATH, &mlATH, nil, kT, &ekcwc)
+var slATH = s(&ilATH, &mlATH, nil, kT, &elATH)
+var sgLU2 = f("recommendationArn", &iC8Dk, nil, nil, ks, &egLU2)
+var sHf67 = f("profileArn", &ikA92, nil, nil, ks, &eHf67)
+var sqGQr = f("generationId", &iInXU, nil, nil, ks, &eqGQr)
+var s1AdR = f("title", &ioSOf, nil, &t114, ks, &e1AdR)
+var sT6x3 = f("description", &ioSOf, nil, &t114, ks, &eT6x3)
+var s7VYi = f("type", &igAdY, &mgAdY, nil, ke, &e7VYi)
+var sBrzU = f("pillar", &ihts4, &mhts4, nil, ke, &eBrzU)
+var s2hjm = f("priority", &igU7y, &mgU7y, nil, ke, &e2hjm)
+var sMiGR = f("effort", &iTGLQ, &mTGLQ, nil, ke, &eMiGR)
+var suncI = f("status", &iAfzS, &mAfzS, nil, ke, &euncI)
+var ss9Mp = f("state", &ikrxp, &mkrxp, nil, ke, &es9Mp)
+var sTGIX = f("updateReason", &ioSOf, nil, &t114, ks, &eTGIX)
+var sPYtp = f("impact", &i5Fe2, &m5Fe2, nil, ke, &ePYtp)
+var stzdB = f("roi", &iYhik, &mYhik, nil, kT, &etzdB)
+var sdJN8 = f("numberOfResources", &pInteger, nil, nil, ki, &edJN8)
+var sEiON = f("awsServices", &i8AwC, &m8AwC, nil, kL, &eEiON)
+var su9kd = f("businessUnits", &i8AwC, &m8AwC, nil, kL, &eu9kd)
+var s33rT = f("applications", &i8AwC, &m8AwC, nil, kL, &e33rT)
+var sKcCV = f("createdBy", &pString, nil, nil, ks, &eKcCV)
+var sxNav = f("createdAt", &pTimestamp, nil, &t115, kt, &exNav)
+var sE72y = f("lastModifiedBy", &pString, nil, nil, ks, &eE72y)
+var sFgLP = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eFgLP)
+var s4iL9 = s(&i4iL9, &m4iL9, nil, kT, &e4iL9)
+var sUoX6 = f("accountId", &iB6R6, nil, nil, ks, &eUoX6)
+var szc7U = f("regions", &iDPiO, &mDPiO, nil, kL, &ezc7U)
+var s6mca = f("accessRoleArn", &iRsV6, nil, nil, ks, &e6mca)
+var sOwrr = s(&iOwrr, &mOwrr, nil, kL, &eOwrr)
+var sBxpu = f("member", &i4iL9, &m4iL9, nil, kT, &eBxpu)
+var sAu5A = s(&iAu5A, &mAu5A, nil, kT, &eAu5A)
+var s6q8v = f("QuestionId", &iF2uo, nil, nil, ks, &e6q8v)
+var smU9M = f("PillarId", &i0pQ0, nil, nil, ks, &emU9M)
+var sYbIT = f("QuestionTitle", &i3ezS, nil, nil, ks, &eYbIT)
+var sm2FU = f("QuestionDescription", &iE3KN, nil, nil, ks, &em2FU)
+var sUtuQ = f("ImprovementPlanUrl", &idLdE, nil, nil, ks, &eUtuQ)
+var sLbTI = f("HelpfulResourceUrl", &iWX7q, nil, nil, ks, &eLbTI)
+var sYcRc = f("HelpfulResourceDisplayText", &i0Jv7, nil, nil, ks, &eYcRc)
+var sVzNJ = f("Choices", &inKmU, &mnKmU, nil, kL, &eVzNJ)
+var sSvd8 = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &eSvd8)
+var s59hX = f("ChoiceAnswers", &iD4Kk, &mD4Kk, nil, kL, &e59hX)
+var sJU2W = f("IsApplicable", &iZrei, nil, nil, kz, &eJU2W)
+var spCYa = f("Risk", &iwCJG, &mwCJG, nil, ke, &epCYa)
+var s8pix = f("Notes", &it7ph, nil, nil, ks, &e8pix)
+var sKciQ = f("Reason", &iSjPq, &mSjPq, nil, ke, &eKciQ)
+var sicgE = f("JiraConfiguration", &i6ANo, &m6ANo, nil, kT, &eicgE)
+var sSjPq = s(&iSjPq, &mSjPq, nil, ke, &eSjPq)
+var srDbI = f("OUT_OF_SCOPE", &pUnit, nil, nil, kT, &erDbI)
+var sK5en = f("BUSINESS_PRIORITIES", &pUnit, nil, nil, kT, &eK5en)
+var sDkCy = f("ARCHITECTURE_CONSTRAINTS", &pUnit, nil, nil, kT, &eDkCy)
+var s75zF = f("OTHER", &pUnit, nil, nil, kT, &e75zF)
+var sysfh = f("NONE", &pUnit, nil, nil, kT, &eysfh)
+var syb4z = s(&iyb4z, &myb4z, nil, kL, &eyb4z)
+var sTPOj = f("member", &ib0mT, &mb0mT, nil, kT, &eTPOj)
+var sb0mT = s(&ib0mT, &mb0mT, nil, kT, &eb0mT)
+var sHl82 = f("QuestionId", &iF2uo, nil, nil, ks, &eHl82)
+var ss9LC = f("PillarId", &i0pQ0, nil, nil, ks, &es9LC)
+var s7C1z = f("QuestionTitle", &i3ezS, nil, nil, ks, &e7C1z)
+var scf97 = f("Choices", &inKmU, &mnKmU, nil, kL, &ecf97)
+var sOvpy = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &eOvpy)
+var slodx = f("ChoiceAnswerSummaries", &ivvNY, &mvvNY, nil, kL, &elodx)
+var sBDwU = f("IsApplicable", &iZrei, nil, nil, kz, &eBDwU)
+var szqTh = f("Risk", &iwCJG, &mwCJG, nil, ke, &ezqTh)
+var sAigX = f("Reason", &iSjPq, &mSjPq, nil, ke, &eAigX)
+var sweYy = f("QuestionType", &iQXZS, &mQXZS, nil, ke, &eweYy)
+var sBDEA = f("JiraConfiguration", &i6ANo, &m6ANo, nil, kT, &eBDEA)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var sdLJb = s(&idLJb, &mdLJb, nil, ke, &edLJb)
+var s6F3J = f("SAS", &pUnit, nil, nil, kT, &e6F3J)
+var sMJ7K = f("DESKTOP_APPLICATION", &pUnit, nil, nil, kT, &eMJ7K)
+var svnsg = f("OTHER", &pUnit, nil, nil, kT, &evnsg)
+var ss96V = s(&is96V, &ms96V, nil, kT, &es96V)
+var si57Y = f("deepLink", &pString, nil, nil, ks, &ei57Y)
+var sDcDt = f("cliCommand", &pString, nil, nil, ks, &eDcDt)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var swqSm = s(&iwqSm, nil, nil, ks, &ewqSm)
+var sXOEK = s(&iXOEK, &mXOEK, nil, kT, &eXOEK)
+var sEwdz = f("ChoiceId", &iMM7Y, nil, nil, ks, &eEwdz)
+var sjHTG = f("ChoiceTitle", &i9HuW, nil, nil, ks, &ejHTG)
+var sG4qh = s(&iG4qh, &mG4qh, nil, kL, &eG4qh)
+var sJnSy = f("member", &iXOEK, &mXOEK, nil, kT, &eJnSy)
+var sxe7N = s(&ixe7N, nil, nil, ks, &exe7N)
+var skVpf = s(&ikVpf, &mkVpf, nil, kT, &ekVpf)
+var sfVQ5 = f("Id", &icH6I, nil, nil, ks, &efVQ5)
+var s3ioT = f("Name", &i8wTA, nil, nil, ks, &e3ioT)
+var siafS = f("Description", &ixe7N, nil, nil, ks, &eiafS)
+var slwGA = f("Provider", &iz9Ty, &mz9Ty, nil, ke, &elwGA)
+var sbUI2 = f("LensArn", &itL0P, nil, nil, ks, &ebUI2)
+var subhm = f("PillarId", &i0pQ0, nil, nil, ks, &eubhm)
+var s9gNG = f("QuestionId", &iF2uo, nil, nil, ks, &e9gNG)
+var s8Ni5 = f("ChoiceId", &iMM7Y, nil, nil, ks, &e8Ni5)
+var sWWMI = f("Status", &iJO5P, &mJO5P, nil, ke, &eWWMI)
+var ssFPD = f("AccountId", &i4vtH, nil, nil, ks, &esFPD)
+var sM8w6 = f("FlaggedResources", &ijNUg, nil, nil, ki, &eM8w6)
+var swhKL = f("Reason", &iXnfu, &mXnfu, nil, ke, &ewhKL)
+var sn4X7 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &en4X7)
+var sOmQF = s(&iOmQF, &mOmQF, nil, kL, &eOmQF)
+var s70bc = f("member", &ikVpf, &mkVpf, nil, kT, &e70bc)
+var sXnfu = s(&iXnfu, &mXnfu, nil, ke, &eXnfu)
+var syM0B = f("ASSUME_ROLE_ERROR", &pUnit, nil, nil, kT, &eyM0B)
+var snf36 = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &enf36)
+var s9qOF = f("UNKNOWN_ERROR", &pUnit, nil, nil, kT, &e9qOF)
+var spGk5 = f("PREMIUM_SUPPORT_REQUIRED", &pUnit, nil, nil, kT, &epGk5)
+var scH6I = s(&icH6I, nil, nil, ks, &ecH6I)
+var s8wTA = s(&i8wTA, nil, nil, ks, &e8wTA)
+var sz9Ty = s(&iz9Ty, &mz9Ty, nil, ke, &ez9Ty)
+var sirPt = f("TRUSTED_ADVISOR", &pUnit, nil, nil, kT, &eirPt)
+var sJO5P = s(&iJO5P, &mJO5P, nil, ke, &eJO5P)
+var siL42 = f("OKAY", &pUnit, nil, nil, kT, &eiL42)
+var stlxd = f("WARNING", &pUnit, nil, nil, kT, &etlxd)
+var s9ARv = f("ERROR", &pUnit, nil, nil, kT, &e9ARv)
+var sdpra = f("NOT_AVAILABLE", &pUnit, nil, nil, kT, &edpra)
+var sAs4K = f("FETCH_FAILED", &pUnit, nil, nil, kT, &eAs4K)
+var soiBF = s(&ioiBF, nil, nil, ki, &eoiBF)
+var sTcKq = s(&iTcKq, &mTcKq, nil, kL, &eTcKq)
+var st04o = f("member", &if3E4, &mf3E4, nil, kT, &et04o)
+var sf3E4 = s(&if3E4, &mf3E4, nil, kT, &ef3E4)
+var sGTnU = f("Id", &icH6I, nil, nil, ks, &eGTnU)
+var sPGX1 = f("Name", &i8wTA, nil, nil, ks, &ePGX1)
+var s9839 = f("Provider", &iz9Ty, &mz9Ty, nil, ke, &e9839)
+var svC8f = f("Description", &ixe7N, nil, nil, ks, &evC8f)
+var sXcjT = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eXcjT)
+var s3fP1 = f("LensArn", &itL0P, nil, nil, ks, &e3fP1)
+var s2MVb = f("PillarId", &i0pQ0, nil, nil, ks, &e2MVb)
+var s4BRP = f("QuestionId", &iF2uo, nil, nil, ks, &e4BRP)
+var sBcot = f("ChoiceId", &iMM7Y, nil, nil, ks, &eBcot)
+var sbTki = f("Status", &iJO5P, &mJO5P, nil, ke, &ebTki)
+var stgfU = f("AccountSummary", &iiHys, &miHys, nil, kM, &etgfU)
+var sPIHw = s(&iPIHw, &mPIHw, nil, kT, &ePIHw)
+var slKPO = f("ChoiceId", &iMM7Y, nil, nil, ks, &elKPO)
+var sNV3P = f("Title", &i9HuW, nil, nil, ks, &eNV3P)
+var sIyUr = f("Description", &ippM7, nil, nil, ks, &eIyUr)
+var syvtB = f("HelpfulResource", &ivXJl, &mvXJl, nil, kT, &eyvtB)
+var s3BAB = f("ImprovementPlan", &ivXJl, &mvXJl, nil, kT, &e3BAB)
+var sm2Lx = f("AdditionalResources", &i0Sny, &m0Sny, nil, kL, &em2Lx)
+var sDbim = s(&iDbim, &mDbim, nil, kT, &eDbim)
+var saVUL = f("ChoiceId", &iMM7Y, nil, nil, ks, &eaVUL)
+var sFHKL = f("Status", &idwt2, &mdwt2, nil, ke, &eFHKL)
+var sgHqg = f("Reason", &iBzUu, &mBzUu, nil, ke, &egHqg)
+var soEvF = f("Notes", &imtdR, nil, nil, ks, &eoEvF)
+var sD4Kk = s(&iD4Kk, &mD4Kk, nil, kL, &eD4Kk)
+var shxHA = f("member", &iDbim, &mDbim, nil, kT, &ehxHA)
+var svvNY = s(&ivvNY, &mvvNY, nil, kL, &evvNY)
+var s7mvK = f("member", &iqhFa, &mqhFa, nil, kT, &e7mvK)
+var sqhFa = s(&iqhFa, &mqhFa, nil, kT, &eqhFa)
+var sOJK7 = f("ChoiceId", &iMM7Y, nil, nil, ks, &eOJK7)
+var sXGDh = f("Status", &idwt2, &mdwt2, nil, ke, &eXGDh)
+var suG6g = f("Reason", &iBzUu, &mBzUu, nil, ke, &euG6g)
+var svXJl = s(&ivXJl, &mvXJl, nil, kT, &evXJl)
+var sqIyg = f("DisplayText", &i5xoE, nil, nil, ks, &eqIyg)
+var sJvsN = f("Url", &i1LqN, nil, nil, ks, &eJvsN)
+var s5xoE = s(&i5xoE, nil, nil, ks, &e5xoE)
+var s1LqN = s(&i1LqN, nil, nil, ks, &e1LqN)
+var sppM7 = s(&ippM7, nil, nil, ks, &eppM7)
+var sMM7Y = s(&iMM7Y, nil, nil, ks, &eMM7Y)
+var s5viJ = s(&i5viJ, &m5viJ, nil, kT, &e5viJ)
+var sXzrX = f("ChoiceId", &iMM7Y, nil, nil, ks, &eXzrX)
+var sdCVa = f("DisplayText", &i0Jv7, nil, nil, ks, &edCVa)
+var sIEC6 = f("ImprovementPlanUrl", &idLdE, nil, nil, ks, &eIEC6)
+var saj2d = s(&iaj2d, &maj2d, nil, kL, &eaj2d)
+var s5KvI = f("member", &i5viJ, &m5viJ, nil, kT, &e5KvI)
+var smtdR = s(&imtdR, nil, nil, ks, &emtdR)
+var sBzUu = s(&iBzUu, &mBzUu, nil, ke, &eBzUu)
+var swCgx = f("OUT_OF_SCOPE", &pUnit, nil, nil, kT, &ewCgx)
+var sTMAD = f("BUSINESS_PRIORITIES", &pUnit, nil, nil, kT, &eTMAD)
+var sGI96 = f("ARCHITECTURE_CONSTRAINTS", &pUnit, nil, nil, kT, &eGI96)
+var scs6x = f("OTHER", &pUnit, nil, nil, kT, &ecs6x)
+var sFFJV = f("NONE", &pUnit, nil, nil, kT, &eFFJV)
+var snKmU = s(&inKmU, &mnKmU, nil, kL, &enKmU)
+var sUfvr = f("member", &iPIHw, &mPIHw, nil, kT, &eUfvr)
+var sdwt2 = s(&idwt2, &mdwt2, nil, ke, &edwt2)
+var sufqH = f("SELECTED", &pUnit, nil, nil, kT, &eufqH)
+var sNNae = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eNNae)
+var s84Tn = f("UNSELECTED", &pUnit, nil, nil, kT, &e84Tn)
+var s9HuW = s(&i9HuW, nil, nil, ks, &e9HuW)
+var srHXd = s(&irHXd, &mrHXd, nil, kT, &erHXd)
+var sbMfV = f("Status", &idwt2, &mdwt2, nil, ke, &ebMfV)
+var s1Kux = f("Reason", &iBzUu, &mBzUu, nil, ke, &e1Kux)
+var sdO2S = f("Notes", &imtdR, nil, nil, ks, &edO2S)
+var syzHi = s(&iyzHi, &myzHi, nil, kM, &eyzHi)
+var s4KuC = f("key", &iMM7Y, nil, nil, ks, &e4KuC)
+var sfpwv = f("value", &irHXd, &mrHXd, nil, kT, &efpwv)
+var sdzfO = s(&idzfO, nil, nil, ks, &edzfO)
+var srXRE = s(&irXRE, &mrXRE, &t116, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iKwif, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &i0NTT, nil, nil, ks, &eYDjQ)
+var s717v = s(&i717v, &m717v, nil, kT, &e717v)
+var sfCek = f("MetricType", &isP1F, &msP1F, nil, ke, &efCek)
+var sMeBk = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &eMeBk)
+var sscOw = f("WorkloadId", &i6EQb, nil, nil, ks, &escOw)
+var sE7RV = f("WorkloadName", &ijAWz, nil, nil, ks, &eE7RV)
+var sQkT9 = f("WorkloadArn", &iFFlI, nil, nil, ks, &eQkT9)
+var svKP7 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &evKP7)
+var szs0T = f("Lenses", &i37Pw, &m37Pw, nil, kL, &ezs0T)
+var sfT8q = f("LensesAppliedCount", &iJr4j, nil, nil, ki, &efT8q)
+var sF9vi = s(&iF9vi, &mF9vi, nil, kL, &eF9vi)
+var smRL5 = f("member", &i717v, &m717v, nil, kT, &emRL5)
+var se7Zv = s(&ie7Zv, &me7Zv, nil, kL, &ee7Zv)
+var s0QVU = f("member", &pString, nil, nil, ks, &e0QVU)
+var sWEcW = s(&iWEcW, &mWEcW, nil, kL, &eWEcW)
+var spsML = f("member", &pString, nil, nil, ks, &epsML)
+var sKO8y = s(&iKO8y, &mKO8y, nil, kT, &eKO8y)
+var sJB9U = f("accountIds", &ie7Zv, &me7Zv, nil, kL, &eJB9U)
+var sBwwi = f("regions", &icA0g, &mcA0g, nil, kL, &eBwwi)
+var s5K6I = f("awsServices", &iWEcW, &mWEcW, nil, kL, &e5K6I)
+var sDL8L = f("resourceTypes", &iMWUB, &mMWUB, nil, kL, &eDL8L)
+var sCruF = f("resourceTags", &i95GZ, &m95GZ, nil, kL, &eCruF)
+var sx8z6 = f("organizationalUnitIds", &iAw1v, &mAw1v, nil, kL, &ex8z6)
+var s3I1c = f("applicationOverview", &ioSOf, nil, &t114, ks, &e3I1c)
+var s1aE8 = f("industry", &ioSOf, nil, &t114, ks, &e1aE8)
+var sCSxY = f("applicationType", &idLJb, &mdLJb, nil, ke, &eCSxY)
+var s4959 = f("criticality", &i2EET, &m2EET, nil, ke, &e4959)
+var sdxna = f("architectureOverview", &ioSOf, nil, &t114, ks, &edxna)
+var sNgOh = f("additionalContext", &ioSOf, nil, &t114, ks, &eNgOh)
+var sAw1v = s(&iAw1v, &mAw1v, nil, kL, &eAw1v)
+var sK8R0 = f("member", &pString, nil, nil, ks, &eK8R0)
+var scA0g = s(&icA0g, &mcA0g, nil, kL, &ecA0g)
+var sWGGC = f("member", &pString, nil, nil, ks, &eWGGC)
+var s3JRY = s(&i3JRY, &m3JRY, nil, kT, &e3JRY)
+var s05os = f("key", &pString, nil, nil, ks, &e05os)
+var sylmD = f("value", &pString, nil, nil, ks, &eylmD)
+var s95GZ = s(&i95GZ, &m95GZ, nil, kL, &e95GZ)
+var sGbIC = f("member", &i3JRY, &m3JRY, nil, kT, &eGbIC)
+var sMWUB = s(&iMWUB, &mMWUB, nil, kL, &eMWUB)
+var sErUq = f("member", &pString, nil, nil, ks, &eErUq)
+var siMqS = s(&iiMqS, &miMqS, nil, kL, &eiMqS)
+var scAWN = f("member", &iDflk, &mDflk, nil, kT, &ecAWN)
+var sDflk = s(&iDflk, &mDflk, nil, kT, &eDflk)
+var s11O2 = f("id", &iInXU, nil, nil, ks, &e11O2)
+var schuL = f("profileArn", &ikA92, nil, nil, ks, &echuL)
+var spVRw = f("title", &ioSOf, nil, &t114, ks, &epVRw)
+var sZS7H = f("contextType", &iFlbf, &mFlbf, nil, ke, &eZS7H)
+var skB9z = f("content", &iKO8y, &mKO8y, nil, kT, &ekB9z)
+var s6M4K = f("applicationType", &idLJb, &mdLJb, nil, ke, &e6M4K)
+var sBHYR = f("criticality", &i2EET, &m2EET, nil, ke, &eBHYR)
+var soa9Q = f("createdBy", &pString, nil, nil, ks, &eoa9Q)
+var s2XCi = f("createdAt", &pTimestamp, nil, &t115, kt, &e2XCi)
+var sPgZ7 = f("lastModifiedBy", &pString, nil, nil, ks, &ePgZ7)
+var sZrC8 = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eZrC8)
+var sFlbf = s(&iFlbf, &mFlbf, nil, ke, &eFlbf)
+var sSlbx = f("APPLICATION", &pUnit, nil, nil, kT, &eSlbx)
+var sLJM3 = s(&iLJM3, nil, nil, ki, &eLJM3)
+var sXjfv = s(&iXjfv, &mXjfv, nil, kT, &eXjfv)
+var sxSki = f("totalAccountsInScope", &pLong, nil, nil, kl, &exSki)
+var sqOY9 = f("accountsWithProfile", &pLong, nil, nil, kl, &eqOY9)
+var sHVjf = f("accountsWithoutProfile", &pLong, nil, nil, kl, &eHVjf)
+var sykvb = f("failedAccountCount", &pLong, nil, nil, kl, &eykvb)
+var spWuy = f("totalProfiles", &pLong, nil, nil, kl, &epWuy)
+var smncZ = f("totalRecommendations", &pLong, nil, nil, kl, &emncZ)
+var sSXi3 = f("recommendationCountByPillar", &iEHD0, &mEHD0, nil, kL, &eSXi3)
+var sLFna = f("recommendationCountByPriority", &iuX5C, &muX5C, nil, kL, &eLFna)
+var sb38c = f("failedAccounts", &ifRjB, &mfRjB, nil, kL, &eb38c)
+var sZzj9 = f("failedOrganizationalUnits", &iB9gf, &mB9gf, nil, kL, &eZzj9)
+var s2EET = s(&i2EET, &m2EET, nil, ke, &e2EET)
+var sITI6 = f("MISSION_CRITICAL", &pUnit, nil, nil, kT, &eITI6)
+var sioGD = f("BUSINESS_CRITICAL", &pUnit, nil, nil, kT, &eioGD)
+var sAnWt = f("NON_CRITICAL", &pUnit, nil, nil, kT, &eAnWt)
+var sooms = f("TEST_DEVELOPMENT", &pUnit, nil, nil, kT, &eooms)
+var sSkAy = s(&iSkAy, &mSkAy, nil, kT, &eSkAy)
+var sZewA = f("pillar", &ihts4, &mhts4, nil, ke, &eZewA)
+var sf4pO = f("title", &pString, nil, nil, ks, &ef4pO)
+var sIQx6 = f("description", &pString, nil, nil, ks, &eIQx6)
+var sp8Mx = f("impact", &i5Fe2, &m5Fe2, nil, ke, &ep8Mx)
+var sMQUX = s(&iMQUX, &mMQUX, nil, kL, &eMQUX)
+var sns9W = f("member", &iSkAy, &mSkAy, nil, kT, &ens9W)
+var sOGNK = s(&iOGNK, &mOGNK, nil, ke, &eOGNK)
+var sLdxE = f("WORKLOAD_METADATA", &pUnit, nil, nil, kT, &eLdxE)
+var sTQCq = f("APP_REGISTRY", &pUnit, nil, nil, kT, &eTQCq)
+var s6AiD = s(&i6AiD, &m6AiD, nil, ke, &e6AiD)
+var sCKtU = f("UPDATED", &pUnit, nil, nil, kT, &eCKtU)
+var s5jh7 = f("NEW", &pUnit, nil, nil, kT, &e5jh7)
+var sBS8o = f("DELETED", &pUnit, nil, nil, kT, &eBS8o)
+var sgrvT = s(&igrvT, &mgrvT, nil, ke, &egrvT)
+var sfKaJ = f("ENABLED", &pUnit, nil, nil, kT, &efKaJ)
+var sZhFA = f("DISABLED", &pUnit, nil, nil, kT, &eZhFA)
+var s0Jv7 = s(&i0Jv7, nil, nil, ks, &e0Jv7)
+var sTGLQ = s(&iTGLQ, &mTGLQ, nil, ke, &eTGLQ)
+var steu1 = f("LARGE", &pUnit, nil, nil, kT, &eteu1)
+var sUet6 = f("MEDIUM", &pUnit, nil, nil, kT, &eUet6)
+var sgSKt = f("SMALL", &pUnit, nil, nil, kT, &egSKt)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sUECK = f("code", &pString, nil, nil, ks, &eUECK)
+var sRp5Y = f("message", &pString, nil, nil, ks, &eRp5Y)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sKwif = s(&iKwif, nil, nil, ks, &eKwif)
+var s0NTT = s(&i0NTT, nil, nil, ks, &e0NTT)
+var sGmAn = s(&iGmAn, &mGmAn, nil, kT, &eGmAn)
+var sUYXv = f("accountId", &iB6R6, nil, nil, ks, &eUYXv)
+var sf0xG = f("reason", &pString, nil, nil, ks, &ef0xG)
+var sfRjB = s(&ifRjB, &mfRjB, nil, kL, &efRjB)
+var snAbf = f("member", &iGmAn, &mGmAn, nil, kT, &enAbf)
+var szU4y = s(&izU4y, &mzU4y, nil, kT, &ezU4y)
+var s1cdh = f("organizationalUnitId", &i7sZe, nil, nil, ks, &e1cdh)
+var sZbiQ = f("reason", &pString, nil, nil, ks, &eZbiQ)
+var sB9gf = s(&iB9gf, &mB9gf, nil, kL, &eB9gf)
+var sCLCK = f("member", &izU4y, &mzU4y, nil, kT, &eCLCK)
+var sVG26 = s(&iVG26, &mVG26, nil, ke, &eVG26)
+var sVHSc = f("OTHER", &pUnit, nil, nil, kT, &eVHSc)
+var suivN = f("RECOMMENDATION_NOT_RELEVANT", &pUnit, nil, nil, kT, &euivN)
+var secb1 = f("RESOURCE_NOT_IMPORTANT", &pUnit, nil, nil, kT, &eecb1)
+var srXth = f("RESOURCE_TYPE_NOT_IMPORTANT", &pUnit, nil, nil, kT, &erXth)
+var sz9kk = f("RECOMMENDATION_INCORRECT", &pUnit, nil, nil, kT, &ez9kk)
+var sXsWB = s(&iXsWB, nil, nil, ks, &eXsWB)
+var sdZq5 = s(&idZq5, nil, nil, ks, &edZq5)
+var sFDdT = s(&iFDdT, &mFDdT, nil, kM, &eFDdT)
+var sdEtB = f("key", &idZq5, nil, nil, ks, &edEtB)
+var sdcCl = f("value", &iXsWB, nil, nil, ks, &edcCl)
+var sjNUg = s(&ijNUg, nil, nil, ki, &ejNUg)
+var sM9cL = s(&iM9cL, &mM9cL, nil, kL, &eM9cL)
+var s5ykG = f("member", &igAdY, &mgAdY, nil, ke, &e5ykG)
+var s5aQU = s(&i5aQU, &m5aQU, nil, ke, &e5aQU)
+var sjxPa = f("QUEUED", &pUnit, nil, nil, kT, &ejxPa)
+var s4pfC = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e4pfC)
+var sBjAL = f("COMPLETED", &pUnit, nil, nil, kT, &eBjAL)
+var snQCa = f("ERROR", &pUnit, nil, nil, kT, &enQCa)
+var sXRlp = s(&iXRlp, &mXRlp, nil, ke, &eXRlp)
+var sjS3s = f("ONDEMAND", &pUnit, nil, nil, kT, &ejS3s)
+var sQScW = f("SCHEDULED", &pUnit, nil, nil, kT, &eQScW)
+var s5zOz = f("BASIC", &pUnit, nil, nil, kT, &e5zOz)
+var sY5EY = s(&iY5EY, &mY5EY, nil, kL, &eY5EY)
+var sHTiF = f("member", &iInXU, nil, nil, ks, &eHTiF)
+var sKjkA = s(&iKjkA, &mKjkA, nil, kL, &eKjkA)
+var sbhyJ = f("member", &iZ1bS, &mZ1bS, nil, kT, &ebhyJ)
+var sZ1bS = s(&iZ1bS, &mZ1bS, nil, kT, &eZ1bS)
+var sDFsE = f("id", &iInXU, nil, nil, ks, &eDFsE)
+var s5h98 = f("profileArn", &ikA92, nil, nil, ks, &e5h98)
+var sgBXr = f("pillars", &iyeN6, &myeN6, nil, kL, &egBXr)
+var sutWB = f("title", &ioSOf, nil, &t114, ks, &eutWB)
+var s5Gau = f("description", &ioSOf, nil, &t114, ks, &e5Gau)
+var s0Htr = f("createdBy", &pString, nil, nil, ks, &e0Htr)
+var s7ZTL = f("createdAt", &pTimestamp, nil, &t115, kt, &e7ZTL)
+var smwfR = f("lastModifiedBy", &pString, nil, nil, ks, &emwfR)
+var sLVws = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eLVws)
+var sWX7q = s(&iWX7q, nil, nil, ks, &eWX7q)
+var sVjOF = s(&iVjOF, nil, nil, ks, &eVjOF)
+var sMFdJ = s(&iMFdJ, &mMFdJ, nil, kL, &eMFdJ)
+var smHya = f("member", &iVjOF, nil, nil, ks, &emHya)
+var s5Fe2 = s(&i5Fe2, &m5Fe2, nil, ke, &e5Fe2)
+var sEHk7 = f("HIGH", &pUnit, nil, nil, kT, &eEHk7)
+var sWEsI = f("MEDIUM", &pUnit, nil, nil, kT, &eWEsI)
+var sf6HC = f("LOW", &pUnit, nil, nil, kT, &ef6HC)
+var sZQT2 = s(&iZQT2, nil, nil, ks, &eZQT2)
+var siwfH = s(&iiwfH, &miwfH, nil, kL, &eiwfH)
+var sFWgs = f("member", &iZQT2, nil, nil, ks, &eFWgs)
+var szFTs = s(&izFTs, &mzFTs, nil, ke, &ezFTs)
+var sqtXx = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eqtXx)
+var snnqP = f("COMPLETE", &pUnit, nil, nil, kT, &ennqP)
+var sA3no = f("ERROR", &pUnit, nil, nil, kT, &eA3no)
+var sdLdE = s(&idLdE, nil, nil, ks, &edLdE)
+var scwRY = s(&icwRY, &mcwRY, nil, kL, &ecwRY)
+var sXkIO = f("member", &ic8SV, &mc8SV, nil, kT, &eXkIO)
+var sc8SV = s(&ic8SV, &mc8SV, nil, kT, &ec8SV)
+var sJqCw = f("QuestionId", &iF2uo, nil, nil, ks, &eJqCw)
+var sBRSY = f("PillarId", &i0pQ0, nil, nil, ks, &eBRSY)
+var sZe21 = f("QuestionTitle", &i3ezS, nil, nil, ks, &eZe21)
+var sBiEm = f("Risk", &iwCJG, &mwCJG, nil, ke, &eBiEm)
+var s7wmX = f("ImprovementPlanUrl", &idLdE, nil, nil, ks, &e7wmX)
+var slCTG = f("ImprovementPlans", &iaj2d, &maj2d, nil, kL, &elCTG)
+var sBbsb = f("JiraConfiguration", &i6ANo, &m6ANo, nil, kT, &eBbsb)
+var sIQ1e = s(&iIQ1e, nil, nil, kz, &eIQ1e)
+var sLUzf = s(&iLUzf, &mLUzf, nil, kT, &eLUzf)
+var s2WGY = f("usagePattern", &pString, nil, nil, ks, &e2WGY)
+var smRPi = f("signalsDetected", &pString, nil, nil, ks, &emRPi)
+var syog5 = s(&iyog5, &myog5, nil, kL, &eyog5)
+var sO77e = f("member", &iLUzf, &mLUzf, nil, kT, &eO77e)
+var sptBU = s(&iptBU, &mptBU, nil, ke, &eptBU)
+var sBnlO = f("JIRA", &pUnit, nil, nil, kT, &eBnlO)
+var sGiST = s(&iGiST, &mGiST, nil, ke, &eGiST)
+var stPyq = f("CONFIGURED", &pUnit, nil, nil, kT, &etPyq)
+var sufbD = f("NOT_CONFIGURED", &pUnit, nil, nil, kT, &eufbD)
+var s6TrI = s(&i6TrI, &m6TrI, nil, ke, &e6TrI)
+var sNTJ2 = f("NOT_CONFIGURED", &pUnit, nil, nil, kT, &eNTJ2)
+var sw1MU = s(&iw1MU, &mw1MU, &t117, kT, &ew1MU)
+var svx6u = f("Message", &i9iqi, nil, nil, ks, &evx6u)
+var sZrei = s(&iZrei, nil, nil, kz, &eZrei)
+var sc6jO = s(&ic6jO, nil, nil, kz, &ec6jO)
+var sHIHC = s(&iHIHC, nil, nil, kz, &eHIHC)
+var sRYGL = s(&iRYGL, &mRYGL, nil, ke, &eRYGL)
+var sv3y7 = f("AUTO", &pUnit, nil, nil, kT, &ev3y7)
+var sGcVs = f("MANUAL", &pUnit, nil, nil, kT, &eGcVs)
+var spCX9 = s(&ipCX9, nil, nil, ks, &epCX9)
+var s5AEm = s(&i5AEm, &m5AEm, nil, kL, &e5AEm)
+var s1B4S = f("member", &ipCX9, nil, nil, ks, &e1B4S)
+var s6ANo = s(&i6ANo, &m6ANo, nil, kT, &e6ANo)
+var srzYk = f("JiraIssueUrl", &ir3Qa, nil, nil, ks, &erzYk)
+var sqE94 = f("LastSyncedTime", &pTimestamp, nil, nil, kt, &eqE94)
+var sr3Qa = s(&ir3Qa, nil, nil, ks, &er3Qa)
+var sZgRP = s(&iZgRP, nil, nil, ks, &eZgRP)
+var smij6 = s(&imij6, &mmij6, nil, kT, &emij6)
+var syxMu = f("SelectedPillars", &iNXnY, &mNXnY, nil, kL, &eyxMu)
+var sluGD = s(&iluGD, &mluGD, nil, kT, &eluGD)
+var sCB2L = f("LensArn", &itL0P, nil, nil, ks, &eCB2L)
+var sypT2 = f("LensVersion", &iyu3V, nil, nil, ks, &eypT2)
+var s0P9Q = f("Name", &ieNRy, nil, nil, ks, &e0P9Q)
+var shPvO = f("Description", &itGX1, nil, nil, ks, &ehPvO)
+var s4Mc9 = f("Owner", &ifR2B, nil, nil, ks, &e4Mc9)
+var shtZX = f("ShareInvitationId", &iJjcE, nil, nil, ks, &ehtZX)
+var stKKt = f("Tags", &i3suJ, &m3suJ, nil, kM, &etKKt)
+var ssnQB = s(&isnQB, nil, nil, ks, &esnQB)
+var sfNWt = s(&ifNWt, &mfNWt, nil, kL, &efNWt)
+var sLjVE = f("member", &isnQB, nil, nil, ks, &eLjVE)
+var stL0P = s(&itL0P, nil, nil, ks, &etL0P)
+var stGX1 = s(&itGX1, nil, nil, ks, &etGX1)
+var sJr4j = s(&iJr4j, nil, nil, ki, &eJr4j)
+var sn0YN = s(&in0YN, nil, nil, ks, &en0YN)
+var seJzd = s(&ieJzd, &meJzd, nil, kT, &eeJzd)
+var szjEc = f("LensArn", &itL0P, nil, nil, ks, &ezjEc)
+var sgDJr = f("Pillars", &iGVwm, &mGVwm, nil, kL, &egDJr)
+var s1UlT = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &e1UlT)
+var s37Pw = s(&i37Pw, &m37Pw, nil, kL, &e37Pw)
+var suOgV = f("member", &ieJzd, &meJzd, nil, kT, &euOgV)
+var seNRy = s(&ieNRy, nil, nil, ks, &eeNRy)
+var sf2oh = s(&if2oh, nil, nil, ks, &ef2oh)
+var sfR2B = s(&ifR2B, nil, nil, ks, &efR2B)
+var sedhL = s(&iedhL, &medhL, nil, kT, &eedhL)
+var s2ZSi = f("LensAlias", &isnQB, nil, nil, ks, &e2ZSi)
+var stTSa = f("LensArn", &itL0P, nil, nil, ks, &etTSa)
+var sBKyk = f("LensVersion", &iyu3V, nil, nil, ks, &eBKyk)
+var sQmcH = f("LensName", &ieNRy, nil, nil, ks, &eQmcH)
+var s5EK0 = f("LensStatus", &i4MJA, &m4MJA, nil, ke, &e5EK0)
+var sygYx = f("PillarReviewSummaries", &iJ70J, &mJ70J, nil, kL, &eygYx)
+var s7xZZ = f("JiraConfiguration", &imij6, &mmij6, nil, kT, &e7xZZ)
+var stJA6 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &etJA6)
+var sokyF = f("Notes", &it7ph, nil, nil, ks, &eokyF)
+var sactI = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &eactI)
+var sjCko = f("NextToken", &iEW8R, nil, nil, ks, &ejCko)
+var sXkzf = f("Profiles", &iP4qk, &mP4qk, nil, kL, &eXkzf)
+var sOfw1 = f("PrioritizedRiskCounts", &iZrxw, &mZrxw, nil, kM, &eOfw1)
+var s9LcZ = s(&i9LcZ, &m9LcZ, nil, kT, &e9LcZ)
+var s8DrH = f("LensAlias", &isnQB, nil, nil, ks, &e8DrH)
+var s8BEX = f("LensArn", &itL0P, nil, nil, ks, &e8BEX)
+var sCFSs = f("Base64String", &iwqSm, nil, nil, ks, &eCFSs)
+var sEFXB = s(&iEFXB, &mEFXB, nil, kL, &eEFXB)
+var suGVH = f("member", &itXdR, &mtXdR, nil, kT, &euGVH)
+var stXdR = s(&itXdR, &mtXdR, nil, kT, &etXdR)
+var s4IZQ = f("LensAlias", &isnQB, nil, nil, ks, &e4IZQ)
+var sO8hV = f("LensArn", &itL0P, nil, nil, ks, &eO8hV)
+var sv1cQ = f("LensVersion", &iyu3V, nil, nil, ks, &ev1cQ)
+var sO2TV = f("LensName", &ieNRy, nil, nil, ks, &eO2TV)
+var s2hkJ = f("LensStatus", &i4MJA, &m4MJA, nil, ke, &e2hkJ)
+var sVPxs = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eVPxs)
+var scqzB = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &ecqzB)
+var s5f7w = f("Profiles", &iP4qk, &mP4qk, nil, kL, &e5f7w)
+var sfAt9 = f("PrioritizedRiskCounts", &iZrxw, &mZrxw, nil, kM, &efAt9)
+var sQ5yy = s(&iQ5yy, &mQ5yy, nil, kL, &eQ5yy)
+var sZI6e = f("member", &i9h7O, &m9h7O, nil, kT, &eZI6e)
+var s9h7O = s(&i9h7O, &m9h7O, nil, kT, &e9h7O)
+var sEz9B = f("ShareId", &ir0eE, nil, nil, ks, &eEz9B)
+var swenX = f("SharedWith", &ivihF, nil, nil, ks, &ewenX)
+var s6Unk = f("Status", &iaYu0, &maYu0, nil, ke, &e6Unk)
+var sqdNP = f("StatusMessage", &ibS30, nil, nil, ks, &eqdNP)
+var s4MJA = s(&i4MJA, &m4MJA, nil, ke, &e4MJA)
+var sNN69 = f("CURRENT", &pUnit, nil, nil, kT, &eNN69)
+var sN5b9 = f("NOT_CURRENT", &pUnit, nil, nil, kT, &eN5b9)
+var s21FW = f("DEPRECATED", &pUnit, nil, nil, kT, &e21FW)
+var srBcZ = f("DELETED", &pUnit, nil, nil, kT, &erBcZ)
+var soXJc = f("UNSHARED", &pUnit, nil, nil, kT, &eoXJc)
+var sItYj = s(&iItYj, &mItYj, nil, ke, &eItYj)
+var sNCRf = f("ALL", &pUnit, nil, nil, kT, &eNCRf)
+var sxVvb = f("DRAFT", &pUnit, nil, nil, kT, &exVvb)
+var sY7kr = f("PUBLISHED", &pUnit, nil, nil, kT, &eY7kr)
+var swjOj = s(&iwjOj, &mwjOj, nil, kL, &ewjOj)
+var s74gF = f("member", &itTAt, &mtTAt, nil, kT, &e74gF)
+var stTAt = s(&itTAt, &mtTAt, nil, kT, &etTAt)
+var siaVN = f("LensArn", &itL0P, nil, nil, ks, &eiaVN)
+var sHmEN = f("LensAlias", &isnQB, nil, nil, ks, &eHmEN)
+var stlY6 = f("LensName", &ieNRy, nil, nil, ks, &etlY6)
+var szUSV = f("LensType", &inG1p, &mnG1p, nil, ke, &ezUSV)
+var sQDVZ = f("Description", &itGX1, nil, nil, ks, &eQDVZ)
+var shKqv = f("CreatedAt", &pTimestamp, nil, nil, kt, &ehKqv)
+var sD9wC = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eD9wC)
+var sKEOk = f("LensVersion", &iyu3V, nil, nil, ks, &eKEOk)
+var seDtM = f("Owner", &i4vtH, nil, nil, ks, &eeDtM)
+var sQeah = f("LensStatus", &i4MJA, &m4MJA, nil, ke, &eQeah)
+var snG1p = s(&inG1p, &mnG1p, nil, ke, &enG1p)
+var sX2Hm = f("AWS_OFFICIAL", &pUnit, nil, nil, kT, &eX2Hm)
+var sAE4K = f("CUSTOM_SHARED", &pUnit, nil, nil, kT, &eAE4K)
+var sMp69 = f("CUSTOM_SELF", &pUnit, nil, nil, kT, &eMp69)
+var sD416 = s(&iD416, &mD416, nil, kT, &eD416)
+var sM0FW = f("WorkloadId", &i6EQb, nil, nil, ks, &eM0FW)
+var s2Kdv = f("WorkloadName", &ijAWz, nil, nil, ks, &e2Kdv)
+var sq4Ww = f("LensAlias", &isnQB, nil, nil, ks, &eq4Ww)
+var s6CiY = f("LensArn", &itL0P, nil, nil, ks, &e6CiY)
+var se0tp = f("CurrentLensVersion", &iyu3V, nil, nil, ks, &ee0tp)
+var s466k = f("LatestLensVersion", &iyu3V, nil, nil, ks, &e466k)
+var sGZKU = f("ResourceArn", &iL3Ec, nil, nil, ks, &eGZKU)
+var sZ0o9 = f("ResourceName", &ijAWz, nil, nil, ks, &eZ0o9)
+var syu3V = s(&iyu3V, nil, nil, ks, &eyu3V)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sDDZb = s(&iDDZb, nil, nil, ki, &eDDZb)
+var ssP1F = s(&isP1F, &msP1F, nil, ke, &esP1F)
+var seBtv = f("WORKLOAD", &pUnit, nil, nil, kT, &eeBtv)
+var sm8hW = s(&im8hW, &mm8hW, nil, kT, &em8hW)
+var sD08y = f("MilestoneNumber", &iJDO7, nil, nil, ki, &eD08y)
+var sIwyV = f("MilestoneName", &iD4TU, nil, nil, ks, &eIwyV)
+var sCbAi = f("RecordedAt", &pTimestamp, nil, nil, kt, &eCbAi)
+var sNRPP = f("Workload", &ioSg9, &moSg9, nil, kT, &eNRPP)
+var sD4TU = s(&iD4TU, nil, nil, ks, &eD4TU)
+var sJDO7 = s(&iJDO7, nil, nil, ki, &eJDO7)
+var sr8z9 = s(&ir8z9, &mr8z9, nil, kL, &er8z9)
+var sGIet = f("member", &i375b, &m375b, nil, kT, &eGIet)
+var s375b = s(&i375b, &m375b, nil, kT, &e375b)
+var sDJvn = f("MilestoneNumber", &iJDO7, nil, nil, ki, &eDJvn)
+var sghrq = f("MilestoneName", &iD4TU, nil, nil, ks, &eghrq)
+var sbD17 = f("RecordedAt", &pTimestamp, nil, nil, kt, &ebD17)
+var s2jeQ = f("WorkloadSummary", &izUfu, &mzUfu, nil, kT, &e2jeQ)
+var sffj4 = s(&iffj4, nil, nil, ki, &effj4)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var st7ph = s(&it7ph, nil, nil, ks, &et7ph)
+var svy34 = s(&ivy34, &mvy34, nil, kL, &evy34)
+var s3BaP = f("member", &iOrUQ, &mOrUQ, nil, kT, &e3BaP)
+var sOrUQ = s(&iOrUQ, &mOrUQ, nil, kT, &eOrUQ)
+var sQwSu = f("Type", &iLGyN, &mLGyN, nil, ke, &eQwSu)
+var sw5Aj = f("LensUpgradeSummary", &iD416, &mD416, nil, kT, &ew5Aj)
+var sLGyN = s(&iLGyN, &mLGyN, nil, ke, &eLGyN)
+var sBWhJ = f("LENS_VERSION_UPGRADED", &pUnit, nil, nil, kT, &eBWhJ)
+var sISmb = f("LENS_VERSION_DEPRECATED", &pUnit, nil, nil, kT, &eISmb)
+var sO7PP = s(&iO7PP, &mO7PP, nil, kT, &eO7PP)
+var saJRu = f("accountId", &iB6R6, nil, nil, ks, &eaJRu)
+var sRJyK = f("regions", &iDPiO, &mDPiO, nil, kL, &eRJyK)
+var sW9ae = s(&iW9ae, &mW9ae, nil, kL, &eW9ae)
+var smyu2 = f("member", &iO7PP, &mO7PP, nil, kT, &emyu2)
+var ska2O = s(&ika2O, &mka2O, nil, kT, &eka2O)
+var sITTl = f("organizationalUnits", &ibePp, &mbePp, nil, kL, &eITTl)
+var sqLDj = f("accounts", &iW9ae, &mW9ae, nil, kL, &eqLDj)
+var sZgUA = s(&iZgUA, nil, nil, ks, &eZgUA)
+var sdEVm = s(&idEVm, &mdEVm, nil, kL, &edEVm)
+var svJUL = f("member", &iB6R6, nil, nil, ks, &evJUL)
+var sSVek = s(&iSVek, &mSVek, nil, kT, &eSVek)
+var sgyAP = f("accountIds", &idEVm, &mdEVm, nil, kL, &egyAP)
+var swYz4 = f("organizationalUnitIds", &iKc4p, &mKc4p, nil, kL, &ewYz4)
+var sCYB4 = f("pillars", &iYALm, &mYALm, nil, kL, &eCYB4)
+var sE5yr = f("recommendationTypes", &iFdFr, &mFdFr, nil, kL, &eE5yr)
+var semvt = f("statuses", &iOJYf, &mOJYf, nil, kL, &eemvt)
+var sibYy = f("priorities", &iXAYp, &mXAYp, nil, kL, &eibYy)
+var scMT5 = f("createdAtRange", &iEY2p, &mEY2p, nil, kT, &ecMT5)
+var s9Jga = f("updatedAtRange", &iEY2p, &mEY2p, nil, kT, &e9Jga)
+var sMnYf = s(&iMnYf, &mMnYf, nil, ke, &eMnYf)
+var szqeI = f("CSV", &pUnit, nil, nil, kT, &ezqeI)
+var s9uaX = f("JSON", &pUnit, nil, nil, kT, &e9uaX)
+var sEOkv = f("PARQUET", &pUnit, nil, nil, kT, &eEOkv)
+var sCkc3 = s(&iCkc3, &mCkc3, nil, ke, &eCkc3)
+var sFu0w = f("DISCOVERING", &pUnit, nil, nil, kT, &eFu0w)
+var shU7o = f("SNAPSHOTTING", &pUnit, nil, nil, kT, &ehU7o)
+var sIrUh = f("AGGREGATING", &pUnit, nil, nil, kT, &eIrUh)
+var saM3y = f("COMPRESSING", &pUnit, nil, nil, kT, &eaM3y)
+var sNRnY = f("COMPLETED", &pUnit, nil, nil, kT, &eNRnY)
+var srBqK = f("FAILED", &pUnit, nil, nil, kT, &erBqK)
+var seOpa = f("DELETING", &pUnit, nil, nil, kT, &eeOpa)
+var sQlss = s(&iQlss, &mQlss, nil, kT, &eQlss)
+var s4x3t = f("reportId", &iInXU, nil, nil, ks, &e4x3t)
+var sN75P = f("ownerAccountId", &iB6R6, nil, nil, ks, &eN75P)
+var sUU3o = f("organizationId", &pString, nil, nil, ks, &eUU3o)
+var sDqOJ = f("label", &i5njo, nil, nil, ks, &eDqOJ)
+var sKwUv = f("state", &iCkc3, &mCkc3, nil, ke, &eKwUv)
+var s5nEQ = f("createdAt", &pTimestamp, nil, &t115, kt, &e5nEQ)
+var sWmcv = s(&iWmcv, &mWmcv, nil, kL, &eWmcv)
+var snIVN = f("member", &iQlss, &mQlss, nil, kT, &enIVN)
+var sk037 = s(&ik037, &mk037, nil, kT, &ek037)
+var sQyxm = f("organizationalUnitId", &iZgUA, nil, nil, ks, &eQyxm)
+var s0pyt = f("regions", &iDPiO, &mDPiO, nil, kL, &e0pyt)
+var sbePp = s(&ibePp, &mbePp, nil, kL, &ebePp)
+var sMZwm = f("member", &ik037, &mk037, nil, kT, &eMZwm)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var s5boP = s(&i5boP, &m5boP, nil, ke, &e5boP)
+var sE7mF = f("ENABLED", &pUnit, nil, nil, kT, &eE7mF)
+var sVICC = f("DISABLED", &pUnit, nil, nil, kT, &eVICC)
+var sPCz4 = s(&iPCz4, &mPCz4, nil, ke, &ePCz4)
+var s1BT5 = f("READONLY", &pUnit, nil, nil, kT, &e1BT5)
+var sCb22 = f("CONTRIBUTOR", &pUnit, nil, nil, kT, &eCb22)
+var shts4 = s(&ihts4, &mhts4, nil, ke, &ehts4)
+var sueIj = f("COST_OPTIMIZATION", &pUnit, nil, nil, kT, &eueIj)
+var sQH9z = f("SECURITY", &pUnit, nil, nil, kT, &eQH9z)
+var sI6Gt = f("RESILIENCE", &pUnit, nil, nil, kT, &eI6Gt)
+var sKI27 = f("PERFORMANCE", &pUnit, nil, nil, kT, &eKI27)
+var sDTor = f("OPERATIONAL_EXCELLENCE", &pUnit, nil, nil, kT, &eDTor)
+var sOgXM = s(&iOgXM, &mOgXM, nil, kT, &eOgXM)
+var sNOg8 = f("pillar", &ihts4, &mhts4, nil, ke, &eNOg8)
+var sClaS = f("count", &pLong, nil, nil, kl, &eClaS)
+var sEHD0 = s(&iEHD0, &mEHD0, nil, kL, &eEHD0)
+var s2Nkb = f("member", &iOgXM, &mOgXM, nil, kT, &e2Nkb)
+var s0IfX = s(&i0IfX, &m0IfX, nil, kT, &e0IfX)
+var sPxLK = f("PillarId", &i0pQ0, nil, nil, ks, &ePxLK)
+var swOEv = f("PillarName", &iqK7n, nil, nil, ks, &ewOEv)
+var sjxnD = f("DifferenceStatus", &i6AiD, &m6AiD, nil, ke, &ejxnD)
+var sgXHX = f("QuestionDifferences", &i5taY, &m5taY, nil, kL, &egXHX)
+var s60ZC = s(&i60ZC, &m60ZC, nil, kL, &e60ZC)
+var svBa5 = f("member", &i0IfX, &m0IfX, nil, kT, &evBa5)
+var s0pQ0 = s(&i0pQ0, nil, nil, ks, &e0pQ0)
+var s5ywX = s(&i5ywX, &m5ywX, nil, kT, &e5ywX)
+var smxVX = f("pillar", &ihts4, &mhts4, nil, ke, &emxVX)
+var scQVz = f("ids", &i5AEm, &m5AEm, nil, kL, &ecQVz)
+var svjLj = s(&ivjLj, &mvjLj, nil, kL, &evjLj)
+var sQHJD = f("member", &i5ywX, &m5ywX, nil, kT, &eQHJD)
+var sYALm = s(&iYALm, &mYALm, nil, kL, &eYALm)
+var s4L9O = f("member", &ihts4, &mhts4, nil, ke, &e4L9O)
+var sVbTL = s(&iVbTL, &mVbTL, nil, kT, &eVbTL)
+var sB839 = f("PillarId", &i0pQ0, nil, nil, ks, &eB839)
+var sUU8Q = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &eUU8Q)
+var slzPU = f("Questions", &idYmH, &mdYmH, nil, kL, &elzPU)
+var sGVwm = s(&iGVwm, &mGVwm, nil, kL, &eGVwm)
+var sqHgj = f("member", &iVbTL, &mVbTL, nil, kT, &eqHgj)
+var sqK7n = s(&iqK7n, nil, nil, ks, &eqK7n)
+var sr9CT = s(&ir9CT, &mr9CT, nil, kM, &er9CT)
+var sWbXA = f("key", &i0pQ0, nil, nil, ks, &eWbXA)
+var sThaf = f("value", &it7ph, nil, nil, ks, &eThaf)
+var sJ70J = s(&iJ70J, &mJ70J, nil, kL, &eJ70J)
+var suNz5 = f("member", &idoak, &mdoak, nil, kT, &euNz5)
+var sdoak = s(&idoak, &mdoak, nil, kT, &edoak)
+var sqE9H = f("PillarId", &i0pQ0, nil, nil, ks, &eqE9H)
+var siFNZ = f("PillarName", &iqK7n, nil, nil, ks, &eiFNZ)
+var sneZV = f("Notes", &it7ph, nil, nil, ks, &eneZV)
+var skruR = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &ekruR)
+var shHOK = f("PrioritizedRiskCounts", &iZrxw, &mZrxw, nil, kM, &ehHOK)
+var syeN6 = s(&iyeN6, &myeN6, nil, kL, &eyeN6)
+var sxqvP = f("member", &ihts4, &mhts4, nil, ke, &exqvP)
+var sMixy = s(&iMixy, &mMixy, nil, kL, &eMixy)
+var s5p9J = f("member", &ioGc5, &moGc5, nil, kT, &e5p9J)
+var soGc5 = s(&ioGc5, &moGc5, nil, kT, &eoGc5)
+var sqebZ = f("key", &iHngR, &mHngR, nil, ke, &eqebZ)
+var slfXJ = f("status", &iDnHH, &mDnHH, nil, ke, &elfXJ)
+var s5b2V = f("detail", &pString, nil, nil, ks, &e5b2V)
+var sHngR = s(&iHngR, &mHngR, nil, ke, &eHngR)
+var syJv5 = f("ORG_INTEGRATION", &pUnit, nil, nil, kT, &eyJv5)
+var sKSUY = s(&iKSUY, &mKSUY, nil, ke, &eKSUY)
+var shcG8 = f("ENABLED", &pUnit, nil, nil, kT, &ehcG8)
+var szF5M = f("DISABLED", &pUnit, nil, nil, kT, &ezF5M)
+var sDnHH = s(&iDnHH, &mDnHH, nil, ke, &eDnHH)
+var sZWiU = f("ENABLED", &pUnit, nil, nil, kT, &eZWiU)
+var s78VQ = f("DISABLED", &pUnit, nil, nil, kT, &e78VQ)
+var s1cdo = f("FAILED", &pUnit, nil, nil, kT, &e1cdo)
+var ssivF = s(&isivF, &msivF, nil, kT, &esivF)
+var sbHHO = f("key", &iHngR, &mHngR, nil, ke, &ebHHO)
+var sOQSW = f("state", &iKSUY, &mKSUY, nil, ke, &eOQSW)
+var sHXOL = s(&iHXOL, &mHXOL, nil, kL, &eHXOL)
+var ss88c = f("member", &isivF, &msivF, nil, kT, &es88c)
+var sgU7y = s(&igU7y, &mgU7y, nil, ke, &egU7y)
+var sy69c = f("HIGH", &pUnit, nil, nil, kT, &ey69c)
+var sIOFC = f("MEDIUM", &pUnit, nil, nil, kT, &eIOFC)
+var sr9RL = f("LOW", &pUnit, nil, nil, kT, &er9RL)
+var shi5o = s(&ihi5o, &mhi5o, nil, kT, &ehi5o)
+var sX3ce = f("priority", &igU7y, &mgU7y, nil, ke, &eX3ce)
+var sOZQK = f("count", &pLong, nil, nil, kl, &eOZQK)
+var suX5C = s(&iuX5C, &muX5C, nil, kL, &euX5C)
+var sjMzt = f("member", &ihi5o, &mhi5o, nil, kT, &ejMzt)
+var sXAYp = s(&iXAYp, &mXAYp, nil, kL, &eXAYp)
+var sQGKa = f("member", &igU7y, &mgU7y, nil, ke, &eQGKa)
+var sOwWu = s(&iOwWu, &mOwWu, nil, kT, &eOwWu)
+var sQqan = f("ProfileArn", &irsvF, nil, nil, ks, &eQqan)
+var s6nxm = f("ProfileVersion", &iSvN8, nil, nil, ks, &e6nxm)
+var sKFZR = f("ProfileName", &iqlIA, nil, nil, ks, &eKFZR)
+var sSJeM = f("ProfileDescription", &iJ7m7, nil, nil, ks, &eSJeM)
+var sPE2X = f("ProfileQuestions", &iW497, &mW497, nil, kL, &ePE2X)
+var sbanB = f("Owner", &i4vtH, nil, nil, ks, &ebanB)
+var sqwHt = f("CreatedAt", &pTimestamp, nil, nil, kt, &eqwHt)
+var sEYZg = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eEYZg)
+var sWkk4 = f("ShareInvitationId", &iJjcE, nil, nil, ks, &eWkk4)
+var sREjL = f("Tags", &i3suJ, &m3suJ, nil, kM, &eREjL)
+var srsvF = s(&irsvF, nil, nil, ks, &ersvF)
+var siRMH = s(&iiRMH, &miRMH, nil, kL, &eiRMH)
+var syKue = f("member", &irsvF, nil, nil, ks, &eyKue)
+var sbL5O = s(&ibL5O, &mbL5O, nil, kT, &ebL5O)
+var sOnsO = f("ChoiceId", &iMM7Y, nil, nil, ks, &eOnsO)
+var ssjCD = f("ChoiceTitle", &i9HuW, nil, nil, ks, &esjCD)
+var sfHzL = f("ChoiceDescription", &ippM7, nil, nil, ks, &efHzL)
+var sJ7m7 = s(&iJ7m7, nil, nil, ks, &eJ7m7)
+var sqlIA = s(&iqlIA, nil, nil, ks, &eqlIA)
+var s0KMg = s(&i0KMg, nil, nil, ks, &e0KMg)
+var slvre = s(&ilvre, &mlvre, nil, kL, &elvre)
+var sWNlZ = f("member", &iWI9O, &mWI9O, nil, kT, &eWNlZ)
+var sWI9O = s(&iWI9O, &mWI9O, nil, kT, &eWI9O)
+var sRJIi = f("CurrentProfileVersion", &iSvN8, nil, nil, ks, &eRJIi)
+var s9K0Q = f("LatestProfileVersion", &iSvN8, nil, nil, ks, &e9K0Q)
+var sz1O6 = f("Type", &imqal, &mmqal, nil, ke, &ez1O6)
+var slFSq = f("ProfileArn", &irsvF, nil, nil, ks, &elFSq)
+var sjp1N = f("ProfileName", &iqlIA, nil, nil, ks, &ejp1N)
+var s4k9L = f("WorkloadId", &i6EQb, nil, nil, ks, &e4k9L)
+var sxz08 = f("WorkloadName", &ijAWz, nil, nil, ks, &exz08)
+var smqal = s(&imqal, &mmqal, nil, ke, &emqal)
+var slAt6 = f("PROFILE_ANSWERS_UPDATED", &pUnit, nil, nil, kT, &elAt6)
+var s12tl = f("PROFILE_DELETED", &pUnit, nil, nil, kT, &e12tl)
+var sRsPj = s(&iRsPj, &mRsPj, nil, ke, &eRsPj)
+var sTFXA = f("SELF", &pUnit, nil, nil, kT, &eTFXA)
+var sB1tM = f("SHARED", &pUnit, nil, nil, kT, &eB1tM)
+var sYnvT = s(&iYnvT, &mYnvT, nil, kT, &eYnvT)
+var sZdtk = f("QuestionId", &iF2uo, nil, nil, ks, &eZdtk)
+var sQFeC = f("QuestionTitle", &i3ezS, nil, nil, ks, &eQFeC)
+var sAAj1 = f("QuestionDescription", &iE3KN, nil, nil, ks, &eAAj1)
+var s76aO = f("QuestionChoices", &i0uI9, &m0uI9, nil, kL, &e76aO)
+var shAGi = f("SelectedChoiceIds", &iTJe9, &mTJe9, nil, kL, &ehAGi)
+var sjf2I = f("MinSelectedChoices", &iffj4, nil, nil, ki, &ejf2I)
+var sE0Ic = f("MaxSelectedChoices", &iDDZb, nil, nil, ki, &eE0Ic)
+var s0uI9 = s(&i0uI9, &m0uI9, nil, kL, &e0uI9)
+var s9zxU = f("member", &ibL5O, &mbL5O, nil, kT, &e9zxU)
+var sW497 = s(&iW497, &mW497, nil, kL, &eW497)
+var saAFP = f("member", &iYnvT, &mYnvT, nil, kT, &eaAFP)
+var saqM8 = s(&iaqM8, &maqM8, nil, kT, &eaqM8)
+var sxGC4 = f("QuestionId", &iF2uo, nil, nil, ks, &exGC4)
+var sx1x1 = f("SelectedChoiceIds", &iaVBa, &maVBa, nil, kL, &ex1x1)
+var svi13 = s(&ivi13, &mvi13, nil, kL, &evi13)
+var srUoh = f("member", &iaqM8, &maqM8, nil, kT, &erUoh)
+var sSZIK = s(&iSZIK, &mSZIK, nil, kL, &eSZIK)
+var sQzpJ = f("member", &iuBnA, &muBnA, nil, kT, &eQzpJ)
+var suBnA = s(&iuBnA, &muBnA, nil, kT, &euBnA)
+var sXp06 = f("ShareId", &ir0eE, nil, nil, ks, &eXp06)
+var s9XDe = f("SharedWith", &ivihF, nil, nil, ks, &e9XDe)
+var sMCMs = f("Status", &iaYu0, &maYu0, nil, ke, &eMCMs)
+var sNYar = f("StatusMessage", &ibS30, nil, nil, ks, &eNYar)
+var slNJH = s(&ilNJH, &mlNJH, nil, kL, &elNJH)
+var sE5Oe = f("member", &ilLEG, &mlLEG, nil, kT, &eE5Oe)
+var slLEG = s(&ilLEG, &mlLEG, nil, kT, &elLEG)
+var sGK5H = f("ProfileArn", &irsvF, nil, nil, ks, &eGK5H)
+var sOVF4 = f("ProfileVersion", &iSvN8, nil, nil, ks, &eOVF4)
+var sSa4a = f("ProfileName", &iqlIA, nil, nil, ks, &eSa4a)
+var sdyZ6 = f("ProfileDescription", &iJ7m7, nil, nil, ks, &edyZ6)
+var saeXD = f("Owner", &i4vtH, nil, nil, ks, &eaeXD)
+var sR9pw = f("CreatedAt", &pTimestamp, nil, nil, kt, &eR9pw)
+var svY4V = f("UpdatedAt", &pTimestamp, nil, nil, kt, &evY4V)
+var sJkrC = s(&iJkrC, &mJkrC, nil, kT, &eJkrC)
+var sTnOY = f("TemplateName", &iqlIA, nil, nil, ks, &eTnOY)
+var s1F8T = f("TemplateQuestions", &iU83s, &mU83s, nil, kL, &e1F8T)
+var sHdJW = f("CreatedAt", &pTimestamp, nil, nil, kt, &eHdJW)
+var scIHL = f("UpdatedAt", &pTimestamp, nil, nil, kt, &ecIHL)
+var sGMLm = s(&iGMLm, &mGMLm, nil, kT, &eGMLm)
+var sDQLq = f("ChoiceId", &iMM7Y, nil, nil, ks, &eDQLq)
+var siD05 = f("ChoiceTitle", &i9HuW, nil, nil, ks, &eiD05)
+var suFpE = f("ChoiceDescription", &ippM7, nil, nil, ks, &euFpE)
+var sBbkH = s(&iBbkH, &mBbkH, nil, kT, &eBbkH)
+var sWbGL = f("QuestionId", &iF2uo, nil, nil, ks, &eWbGL)
+var s3ZMk = f("QuestionTitle", &i3ezS, nil, nil, ks, &e3ZMk)
+var sCOgH = f("QuestionDescription", &iE3KN, nil, nil, ks, &eCOgH)
+var sylbR = f("QuestionChoices", &itAgh, &mtAgh, nil, kL, &eylbR)
+var sUlOJ = f("MinSelectedChoices", &iffj4, nil, nil, ki, &eUlOJ)
+var sNE3P = f("MaxSelectedChoices", &iDDZb, nil, nil, ki, &eNE3P)
+var stAgh = s(&itAgh, &mtAgh, nil, kL, &etAgh)
+var sKwD4 = f("member", &iGMLm, &mGMLm, nil, kT, &eKwD4)
+var sgs5q = s(&igs5q, &mgs5q, nil, ke, &egs5q)
+var sLGv7 = f("STANDARD", &pUnit, nil, nil, kT, &eLGv7)
+var sqrvP = f("BASIC", &pUnit, nil, nil, kT, &eqrvP)
+var sHT2Z = f("ORGANIZATIONAL", &pUnit, nil, nil, kT, &eHT2Z)
+var sSvN8 = s(&iSvN8, nil, nil, ks, &eSvN8)
+var s3Q30 = s(&i3Q30, &m3Q30, nil, kT, &e3Q30)
+var suJmq = f("stepsCompleted", &pInteger, nil, nil, ki, &euJmq)
+var s1BsC = f("totalSteps", &pInteger, nil, nil, ki, &e1BsC)
+var sMx5i = f("completionPercentage", &pDouble, nil, nil, kx, &eMx5i)
+var sCRHJ = s(&iCRHJ, &mCRHJ, nil, ke, &eCRHJ)
+var sGta6 = f("UNANSWERED", &pUnit, nil, nil, kT, &eGta6)
+var swKOB = f("ANSWERED", &pUnit, nil, nil, kT, &ewKOB)
+var sjKcx = s(&ijKcx, &mjKcx, nil, kM, &ejKcx)
+var sM1tQ = f("key", &iCRHJ, &mCRHJ, nil, ke, &eM1tQ)
+var sJWAA = f("value", &iLJM3, nil, nil, ki, &eJWAA)
+var sE3KN = s(&iE3KN, nil, nil, ks, &eE3KN)
+var s58mW = s(&i58mW, &m58mW, nil, kT, &e58mW)
+var suYhE = f("QuestionId", &iF2uo, nil, nil, ks, &euYhE)
+var sefJ6 = f("QuestionTitle", &i3ezS, nil, nil, ks, &eefJ6)
+var sKKj4 = f("DifferenceStatus", &i6AiD, &m6AiD, nil, ke, &eKKj4)
+var s5taY = s(&i5taY, &m5taY, nil, kL, &e5taY)
+var sWk4B = f("member", &i58mW, &m58mW, nil, kT, &eWk4B)
+var sF2uo = s(&iF2uo, nil, nil, ks, &eF2uo)
+var sbrN2 = s(&ibrN2, &mbrN2, nil, kT, &ebrN2)
+var so3LO = f("QuestionId", &iF2uo, nil, nil, ks, &eo3LO)
+var sJ6Lk = f("Risk", &iwCJG, &mwCJG, nil, ke, &eJ6Lk)
+var sQTOc = f("BestPractices", &iG4qh, &mG4qh, nil, kL, &eQTOc)
+var sdYmH = s(&idYmH, &mdYmH, nil, kL, &edYmH)
+var s4zDn = f("member", &ibrN2, &mbrN2, nil, kT, &e4zDn)
+var sVSsY = s(&iVSsY, &mVSsY, nil, ke, &eVSsY)
+var sBXvB = f("PRIORITIZED", &pUnit, nil, nil, kT, &eBXvB)
+var sIdY3 = f("NONE", &pUnit, nil, nil, kT, &eIdY3)
+var s3ezS = s(&i3ezS, nil, nil, ks, &e3ezS)
+var sQXZS = s(&iQXZS, &mQXZS, nil, ke, &eQXZS)
+var s5nfj = f("PRIORITIZED", &pUnit, nil, nil, kT, &e5nfj)
+var sfaRT = f("NON_PRIORITIZED", &pUnit, nil, nil, kT, &efaRT)
+var szv3o = s(&izv3o, nil, nil, ks, &ezv3o)
+var sC8Dk = s(&iC8Dk, nil, nil, ks, &eC8Dk)
+var smk3T = s(&imk3T, &mmk3T, nil, ke, &emk3T)
+var sBXI1 = f("USEFUL", &pUnit, nil, nil, kT, &eBXI1)
+var s91qa = f("NOT_USEFUL", &pUnit, nil, nil, kT, &e91qa)
+var sn8rP = s(&in8rP, &mn8rP, nil, kT, &en8rP)
+var sWizq = f("title", &pString, nil, nil, ks, &eWizq)
+var sxIUA = s(&ixIUA, &mxIUA, nil, kL, &exIUA)
+var sXQ8H = f("member", &in8rP, &mn8rP, nil, kT, &eXQ8H)
+var sQZ29 = s(&iQZ29, &mQZ29, nil, ke, &eQZ29)
+var sipZM = f("AWS_RESOURCE", &pUnit, nil, nil, kT, &eipZM)
+var sTvas = f("RECOMMENDATION", &pUnit, nil, nil, kT, &eTvas)
+var szXJR = s(&izXJR, &mzXJR, nil, ke, &ezXJR)
+var sNFxO = f("TRUSTED_ADVISOR", &pUnit, nil, nil, kT, &eNFxO)
+var sKAYT = f("COST_EXPLORER", &pUnit, nil, nil, kT, &eKAYT)
+var sq8IF = f("CLOUDWATCH", &pUnit, nil, nil, kT, &eq8IF)
+var sDpR6 = f("WELL_ARCHITECTED_TOOL", &pUnit, nil, nil, kT, &eDpR6)
+var sszmM = f("WELL_ARCHITECTED_AGENT", &pUnit, nil, nil, kT, &eszmM)
+var swtY4 = f("CUSTOMER_IAC", &pUnit, nil, nil, kT, &ewtY4)
+var sWrOy = s(&iWrOy, &mWrOy, nil, kL, &eWrOy)
+var sngWX = f("member", &izXJR, &mzXJR, nil, ke, &engWX)
+var skrxp = s(&ikrxp, &mkrxp, nil, ke, &ekrxp)
+var s7yh6 = f("OPEN", &pUnit, nil, nil, kT, &e7yh6)
+var svLnn = f("CLOSED", &pUnit, nil, nil, kT, &evLnn)
+var sAfzS = s(&iAfzS, &mAfzS, nil, ke, &eAfzS)
+var sxnFN = f("ACTIVE", &pUnit, nil, nil, kT, &exnFN)
+var saHk6 = f("SUPPRESSED", &pUnit, nil, nil, kT, &eaHk6)
+var slom5 = f("COMPLETED", &pUnit, nil, nil, kT, &elom5)
+var sOJYf = s(&iOJYf, &mOJYf, nil, kL, &eOJYf)
+var sTRha = f("member", &iAfzS, &mAfzS, nil, ke, &eTRha)
+var sgAdY = s(&igAdY, &mgAdY, nil, ke, &egAdY)
+var sKZeB = f("RESOURCE", &pUnit, nil, nil, kT, &eKZeB)
+var sRldO = f("ARCHITECTURE", &pUnit, nil, nil, kT, &eRldO)
+var snH3Q = f("APPLICATION", &pUnit, nil, nil, kT, &enH3Q)
+var sFdFr = s(&iFdFr, &mFdFr, nil, kL, &eFdFr)
+var sizJU = f("member", &igAdY, &mgAdY, nil, ke, &eizJU)
+var seRg1 = s(&ieRg1, &meRg1, nil, kL, &eeRg1)
+var s1VLw = f("member", &igAdY, &mgAdY, nil, ke, &e1VLw)
+var s0gl2 = s(&i0gl2, nil, nil, ks, &e0gl2)
+var sWVJ4 = s(&iWVJ4, &mWVJ4, nil, kL, &eWVJ4)
+var sPv0D = f("member", &i0gl2, nil, nil, ks, &ePv0D)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sDPiO = s(&iDPiO, &mDPiO, nil, kL, &eDPiO)
+var ssKBJ = f("member", &isvEb, nil, nil, ks, &esKBJ)
+var sgzIb = s(&igzIb, &mgzIb, nil, kT, &egzIb)
+var sUPm0 = f("title", &ioSOf, nil, &t114, ks, &eUPm0)
+var sbvxa = f("content", &ioSOf, nil, &t114, ks, &ebvxa)
+var saA1O = s(&iaA1O, &maA1O, nil, kL, &eaA1O)
+var s1kxQ = f("member", &igzIb, &mgzIb, nil, kT, &e1kxQ)
+var sg1MD = s(&ig1MD, &mg1MD, nil, kT, &eg1MD)
+var sbZeC = f("recommendation", &pString, nil, nil, ks, &ebZeC)
+var sHSQT = f("steps", &iWVJ4, &mWVJ4, nil, kL, &eHSQT)
+var ssE6y = s(&isE6y, &msE6y, nil, ke, &esE6y)
+var sHBNP = f("AUTO_REMEDIATION", &pUnit, nil, nil, kT, &eHBNP)
+var scHj2 = f("CONSOLE", &pUnit, nil, nil, kT, &ecHj2)
+var sYv3s = f("CLI", &pUnit, nil, nil, kT, &eYv3s)
+var sjunp = f("SDK", &pUnit, nil, nil, kT, &ejunp)
+var sqdd6 = f("IAC", &pUnit, nil, nil, kT, &eqdd6)
+var smg7L = f("MCP", &pUnit, nil, nil, kT, &emg7L)
+var sqrmj = s(&iqrmj, &mqrmj, nil, ke, &eqrmj)
+var sNiO4 = f("PDF", &pUnit, nil, nil, kT, &eNiO4)
+var sSQb4 = f("JSON", &pUnit, nil, nil, kT, &eSQb4)
+var s5njo = s(&i5njo, nil, nil, ks, &e5njo)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sDerQ = s(&iDerQ, &mDerQ, nil, kT, &eDerQ)
+var s8Lhr = f("url", &pString, nil, nil, ks, &e8Lhr)
+var sOOFW = f("title", &pString, nil, nil, ks, &eOOFW)
+var sUyOs = s(&iUyOs, &mUyOs, nil, kL, &eUyOs)
+var siSSe = f("member", &iDerQ, &mDerQ, nil, kT, &eiSSe)
+var svunP = s(&ivunP, &mvunP, &t118, kT, &evunP)
+var sYgrR = f("Message", &i9iqi, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iKwif, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &i0NTT, nil, nil, ks, &ezgDS)
+var sWtiW = s(&iWtiW, nil, nil, ks, &eWtiW)
+var shlhu = s(&ihlhu, &mhlhu, nil, kT, &ehlhu)
+var sML2S = f("Description", &idMg2, nil, nil, ks, &eML2S)
+var sCuhr = f("Lenses", &iwptt, &mwptt, nil, kL, &eCuhr)
+var sOWEv = f("Notes", &it7ph, nil, nil, ks, &eOWEv)
+var sCOaD = f("QuestionCounts", &ijKcx, &mjKcx, nil, kM, &eCOaD)
+var snf6H = f("Owner", &i4vtH, nil, nil, ks, &enf6H)
+var sxHHV = f("UpdatedAt", &pTimestamp, nil, nil, kt, &exHHV)
+var sWOwO = f("TemplateArn", &iLgdn, nil, nil, ks, &eWOwO)
+var smZGO = f("TemplateName", &ikExS, nil, nil, ks, &emZGO)
+var sjcBG = f("Tags", &i3suJ, &m3suJ, nil, kM, &ejcBG)
+var s2AkO = f("UpdateStatus", &ilrQj, &mlrQj, nil, ke, &e2AkO)
+var sEcW8 = f("ShareInvitationId", &iJjcE, nil, nil, ks, &eEcW8)
+var sIMZB = s(&iIMZB, &mIMZB, nil, kT, &eIMZB)
+var sWUlw = f("QuestionId", &iF2uo, nil, nil, ks, &eWUlw)
+var sunqt = f("PillarId", &i0pQ0, nil, nil, ks, &eunqt)
+var s7l9e = f("QuestionTitle", &i3ezS, nil, nil, ks, &e7l9e)
+var sJnBD = f("QuestionDescription", &iE3KN, nil, nil, ks, &eJnBD)
+var sVAXP = f("ImprovementPlanUrl", &idLdE, nil, nil, ks, &eVAXP)
+var sgAER = f("HelpfulResourceUrl", &iWX7q, nil, nil, ks, &egAER)
+var sFq6G = f("HelpfulResourceDisplayText", &i0Jv7, nil, nil, ks, &eFq6G)
+var sMlO1 = f("Choices", &inKmU, &mnKmU, nil, kL, &eMlO1)
+var sDN9u = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &eDN9u)
+var s4hzy = f("ChoiceAnswers", &iD4Kk, &mD4Kk, nil, kL, &e4hzy)
+var sq11M = f("IsApplicable", &iZrei, nil, nil, kz, &eq11M)
+var sDaYn = f("AnswerStatus", &ip5jx, &mp5jx, nil, ke, &eDaYn)
+var sJCPx = f("Notes", &it7ph, nil, nil, ks, &eJCPx)
+var sK5cN = f("Reason", &iSjPq, &mSjPq, nil, ke, &eK5cN)
+var sp5jx = s(&ip5jx, &mp5jx, nil, ke, &ep5jx)
+var sAnUp = f("UNANSWERED", &pUnit, nil, nil, kT, &eAnUp)
+var svSYb = f("ANSWERED", &pUnit, nil, nil, kT, &evSYb)
+var sKwYv = s(&iKwYv, &mKwYv, nil, kL, &eKwYv)
+var slB1D = f("member", &izQGC, &mzQGC, nil, kT, &elB1D)
+var szQGC = s(&izQGC, &mzQGC, nil, kT, &ezQGC)
+var sxgyz = f("QuestionId", &iF2uo, nil, nil, ks, &exgyz)
+var semNJ = f("PillarId", &i0pQ0, nil, nil, ks, &eemNJ)
+var s2chO = f("QuestionTitle", &i3ezS, nil, nil, ks, &e2chO)
+var s8Htx = f("Choices", &inKmU, &mnKmU, nil, kL, &e8Htx)
+var s6U78 = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &e6U78)
+var sbqaK = f("ChoiceAnswerSummaries", &ivvNY, &mvvNY, nil, kL, &ebqaK)
+var s6KZg = f("IsApplicable", &iZrei, nil, nil, kz, &e6KZg)
+var s11qj = f("AnswerStatus", &ip5jx, &mp5jx, nil, ke, &e11qj)
+var sQWVH = f("Reason", &iSjPq, &mSjPq, nil, ke, &eQWVH)
+var sNy3i = f("QuestionType", &iQXZS, &mQXZS, nil, ke, &eNy3i)
+var sh4kG = s(&ih4kG, &mh4kG, nil, kL, &eh4kG)
+var sMRtD = f("member", &iLgdn, nil, nil, ks, &eMRtD)
+var svHJW = s(&ivHJW, &mvHJW, nil, kL, &evHJW)
+var sq9LL = f("member", &isnQB, nil, nil, ks, &eq9LL)
+var swptt = s(&iwptt, &mwptt, nil, kL, &ewptt)
+var stOHW = f("member", &isnQB, nil, nil, ks, &etOHW)
+var sD9x7 = s(&iD9x7, &mD9x7, nil, kT, &eD9x7)
+var sU96i = f("LensAlias", &isnQB, nil, nil, ks, &eU96i)
+var sIQ8T = f("LensArn", &itL0P, nil, nil, ks, &eIQ8T)
+var srre1 = f("LensVersion", &iyu3V, nil, nil, ks, &erre1)
+var suAo6 = f("LensName", &ieNRy, nil, nil, ks, &euAo6)
+var s6IUA = f("LensStatus", &i4MJA, &m4MJA, nil, ke, &e6IUA)
+var sqxi5 = f("PillarReviewSummaries", &iPYFZ, &mPYFZ, nil, kL, &eqxi5)
+var srPYx = f("UpdatedAt", &pTimestamp, nil, nil, kt, &erPYx)
+var sobwj = f("Notes", &it7ph, nil, nil, ks, &eobwj)
+var sk6HR = f("QuestionCounts", &ijKcx, &mjKcx, nil, kM, &ek6HR)
+var sJdJP = f("NextToken", &iEW8R, nil, nil, ks, &eJdJP)
+var sPYFZ = s(&iPYFZ, &mPYFZ, nil, kL, &ePYFZ)
+var sr5QW = f("member", &iocJJ, &mocJJ, nil, kT, &er5QW)
+var socJJ = s(&iocJJ, &mocJJ, nil, kT, &eocJJ)
+var sPSqQ = f("PillarId", &i0pQ0, nil, nil, ks, &ePSqQ)
+var s6ytL = f("PillarName", &iqK7n, nil, nil, ks, &e6ytL)
+var s8Po4 = f("Notes", &it7ph, nil, nil, ks, &e8Po4)
+var slYvY = f("QuestionCounts", &ijKcx, &mjKcx, nil, kM, &elYvY)
+var sWzjY = s(&iWzjY, &mWzjY, nil, kL, &eWzjY)
+var slcoI = f("member", &icXGT, &mcXGT, nil, kT, &elcoI)
+var scXGT = s(&icXGT, &mcXGT, nil, kT, &ecXGT)
+var s0vSf = f("Description", &idMg2, nil, nil, ks, &e0vSf)
+var s7PYC = f("Lenses", &iwptt, &mwptt, nil, kL, &e7PYC)
+var sRv5e = f("Owner", &i4vtH, nil, nil, ks, &eRv5e)
+var szxqB = f("UpdatedAt", &pTimestamp, nil, nil, kt, &ezxqB)
+var sLJRI = f("TemplateArn", &iLgdn, nil, nil, ks, &eLJRI)
+var svUfV = f("TemplateName", &ikExS, nil, nil, ks, &evUfV)
+var saSdA = f("UpdateStatus", &ilrQj, &mlrQj, nil, ke, &eaSdA)
+var slrQj = s(&ilrQj, &mlrQj, nil, ke, &elrQj)
+var sQQvs = f("CURRENT", &pUnit, nil, nil, kT, &eQQvs)
+var sFMQy = f("LENS_NOT_CURRENT", &pUnit, nil, nil, kT, &eFMQy)
+var swCJG = s(&iwCJG, &mwCJG, nil, ke, &ewCJG)
+var sA5BO = f("UNANSWERED", &pUnit, nil, nil, kT, &eA5BO)
+var sTRVO = f("HIGH", &pUnit, nil, nil, kT, &eTRVO)
+var sCNrF = f("MEDIUM", &pUnit, nil, nil, kT, &eCNrF)
+var stK4O = f("NONE", &pUnit, nil, nil, kT, &etK4O)
+var sEPSH = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eEPSH)
+var sZrxw = s(&iZrxw, &mZrxw, nil, kM, &eZrxw)
+var sa7gd = f("key", &iwCJG, &mwCJG, nil, ke, &ea7gd)
+var sMfSH = f("value", &iLJM3, nil, nil, ki, &eMfSH)
+var s1Oqy = s(&i1Oqy, &m1Oqy, nil, ke, &e1Oqy)
+var sF9l8 = f("LOW", &pUnit, nil, nil, kT, &eF9l8)
+var sIjAc = f("MEDIUM", &pUnit, nil, nil, kT, &eIjAc)
+var scvcY = f("HIGH", &pUnit, nil, nil, kT, &ecvcY)
+var sYhik = s(&iYhik, &mYhik, nil, kT, &eYhik)
+var sDTrM = f("estimate", &pString, nil, nil, ks, &eDTrM)
+var sjQrG = f("detail", &pString, nil, nil, ks, &ejQrG)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sNCdc = s(&iNCdc, nil, nil, ks, &eNCdc)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var sJYTT = s(&iJYTT, &mJYTT, nil, kT, &eJYTT)
+var sfXAc = f("pillars", &iyeN6, &myeN6, nil, kL, &efXAc)
+var sFBEN = f("goalIds", &iY5EY, &mY5EY, nil, kL, &eFBEN)
+var sDl5w = f("items", &ivjLj, &mvjLj, nil, kL, &eDl5w)
+var sTJe9 = s(&iTJe9, &mTJe9, nil, kL, &eTJe9)
+var sAxAe = f("member", &iMM7Y, nil, nil, ks, &eAxAe)
+var stD4q = s(&itD4q, &mtD4q, nil, kL, &etD4q)
+var s3J4m = f("member", &iMM7Y, nil, nil, ks, &e3J4m)
+var sFacb = s(&iFacb, &mFacb, nil, kT, &eFacb)
+var sDJoY = f("PillarId", &i0pQ0, nil, nil, ks, &eDJoY)
+var sEkLJ = f("SelectedQuestionIds", &iKuC0, &mKuC0, nil, kL, &eEkLJ)
+var sNXnY = s(&iNXnY, &mNXnY, nil, kL, &eNXnY)
+var sZ4CB = f("member", &iFacb, &mFacb, nil, kT, &eZ4CB)
+var saVBa = s(&iaVBa, &maVBa, nil, kL, &eaVBa)
+var sUbqT = f("member", &iMM7Y, nil, nil, ks, &eUbqT)
+var sX4N2 = s(&iX4N2, nil, nil, ks, &eX4N2)
+var sKuC0 = s(&iKuC0, &mKuC0, nil, kL, &eKuC0)
+var sE9DB = f("member", &iX4N2, nil, nil, ks, &eE9DB)
+var sPJo8 = s(&iPJo8, nil, &t119, kd, &ePJo8)
+var soSOf = s(&ioSOf, nil, &t119, ks, &eoSOf)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var s0a0b = s(&i0a0b, &m0a0b, &t120, kT, &e0a0b)
+var sCqnO = f("Message", &i9iqi, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &iKwif, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &i0NTT, nil, nil, ks, &eMaID)
+var se66I = f("QuotaCode", &izv3o, nil, nil, ks, &ee66I)
+var sXda2 = f("ServiceCode", &iVWJv, nil, nil, ks, &eXda2)
+var svihF = s(&ivihF, nil, nil, ks, &evihF)
+var szU25 = s(&izU25, nil, nil, ks, &ezU25)
+var sr0eE = s(&ir0eE, nil, nil, ks, &er0eE)
+var slR3M = s(&ilR3M, &mlR3M, nil, kT, &elR3M)
+var sXamN = f("ShareInvitationId", &iJjcE, nil, nil, ks, &eXamN)
+var sTDC5 = f("ShareResourceType", &iI01S, &mI01S, nil, ke, &eTDC5)
+var s5og2 = f("WorkloadId", &i6EQb, nil, nil, ks, &e5og2)
+var sLMjd = f("LensAlias", &isnQB, nil, nil, ks, &eLMjd)
+var sBYT9 = f("LensArn", &itL0P, nil, nil, ks, &eBYT9)
+var skLIg = f("ProfileArn", &irsvF, nil, nil, ks, &ekLIg)
+var sgZuy = f("TemplateArn", &iLgdn, nil, nil, ks, &egZuy)
+var sWFO3 = s(&iWFO3, &mWFO3, nil, ke, &eWFO3)
+var srOuu = f("ACCEPT", &pUnit, nil, nil, kT, &erOuu)
+var sweLu = f("REJECT", &pUnit, nil, nil, kT, &eweLu)
+var sJjcE = s(&iJjcE, nil, nil, ks, &eJjcE)
+var szxt0 = s(&izxt0, &mzxt0, nil, kL, &ezxt0)
+var sHoy7 = f("member", &id6qq, &md6qq, nil, kT, &eHoy7)
+var sd6qq = s(&id6qq, &md6qq, nil, kT, &ed6qq)
+var sWNHK = f("ShareInvitationId", &iJjcE, nil, nil, ks, &eWNHK)
+var shyvl = f("SharedBy", &i4vtH, nil, nil, ks, &ehyvl)
+var sx5Im = f("SharedWith", &ivihF, nil, nil, ks, &ex5Im)
+var sZB8S = f("PermissionType", &iPCz4, &mPCz4, nil, ke, &eZB8S)
+var s9xHL = f("ShareResourceType", &iI01S, &mI01S, nil, ke, &e9xHL)
+var sxQdL = f("WorkloadName", &ijAWz, nil, nil, ks, &exQdL)
+var sL3jC = f("WorkloadId", &i6EQb, nil, nil, ks, &eL3jC)
+var sRy1s = f("LensName", &ieNRy, nil, nil, ks, &eRy1s)
+var seVBg = f("LensArn", &itL0P, nil, nil, ks, &eeVBg)
+var sfZlX = f("ProfileName", &iqlIA, nil, nil, ks, &efZlX)
+var sp0BF = f("ProfileArn", &irsvF, nil, nil, ks, &ep0BF)
+var sxIGo = f("TemplateName", &ikExS, nil, nil, ks, &exIGo)
+var saDXy = f("TemplateArn", &iLgdn, nil, nil, ks, &eaDXy)
+var sI01S = s(&iI01S, &mI01S, nil, ke, &eI01S)
+var sIHgd = f("WORKLOAD", &pUnit, nil, nil, kT, &eIHgd)
+var s3T3K = f("LENS", &pUnit, nil, nil, kT, &e3T3K)
+var sdJ06 = f("PROFILE", &pUnit, nil, nil, kT, &edJ06)
+var s3YNt = f("TEMPLATE", &pUnit, nil, nil, kT, &e3YNt)
+var saYu0 = s(&iaYu0, &maYu0, nil, ke, &eaYu0)
+var s9EGD = f("ACCEPTED", &pUnit, nil, nil, kT, &e9EGD)
+var s97XU = f("REJECTED", &pUnit, nil, nil, kT, &e97XU)
+var sbza2 = f("PENDING", &pUnit, nil, nil, kT, &ebza2)
+var s9zMM = f("REVOKED", &pUnit, nil, nil, kT, &e9zMM)
+var sT3SS = f("EXPIRED", &pUnit, nil, nil, kT, &eT3SS)
+var sT0bL = f("ASSOCIATING", &pUnit, nil, nil, kT, &eT0bL)
+var sOfF1 = f("ASSOCIATED", &pUnit, nil, nil, kT, &eOfF1)
+var swRfD = f("FAILED", &pUnit, nil, nil, kT, &ewRfD)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sJhRF = s(&iJhRF, nil, nil, ks, &eJhRF)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &pString, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &pString, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sLgdn = s(&iLgdn, nil, nil, ks, &eLgdn)
+var sdMg2 = s(&idMg2, nil, nil, ks, &edMg2)
+var skExS = s(&ikExS, nil, nil, ks, &ekExS)
+var sddPD = s(&iddPD, nil, nil, ks, &eddPD)
+var sU83s = s(&iU83s, &mU83s, nil, kL, &eU83s)
+var s78WZ = f("member", &iBbkH, &mBbkH, nil, kT, &e78WZ)
+var sdElL = s(&idElL, &mdElL, nil, kL, &edElL)
+var swo0H = f("member", &iEk2X, &mEk2X, nil, kT, &ewo0H)
+var sEk2X = s(&iEk2X, &mEk2X, nil, kT, &eEk2X)
+var sYGcP = f("ShareId", &ir0eE, nil, nil, ks, &eYGcP)
+var sleUu = f("SharedWith", &ivihF, nil, nil, ks, &eleUu)
+var sbnzb = f("Status", &iaYu0, &maYu0, nil, ke, &ebnzb)
+var srl9l = f("StatusMessage", &ibS30, nil, nil, ks, &erl9l)
+var sOkKV = s(&iOkKV, &mOkKV, &t121, kT, &eOkKV)
+var smGb8 = f("Message", &i9iqi, nil, nil, ks, &emGb8)
+var ssNRa = f("QuotaCode", &izv3o, nil, nil, ks, &esNRa)
+var sh3rv = f("ServiceCode", &iVWJv, nil, nil, ks, &eh3rv)
+var sEY2p = s(&iEY2p, &mEY2p, nil, kT, &eEY2p)
+var sChSe = f("from", &pTimestamp, nil, &t115, kt, &eChSe)
+var sYB8g = f("to", &pTimestamp, nil, &t115, kt, &eYB8g)
+var sioKA = s(&iioKA, &mioKA, nil, kT, &eioKA)
+var sJd63 = f("pillar", &ihts4, &mhts4, nil, ke, &eJd63)
+var seRwN = f("title", &pString, nil, nil, ks, &eeRwN)
+var s7VCi = f("description", &pString, nil, nil, ks, &e7VCi)
+var sK5Ec = f("risk", &i1Oqy, &m1Oqy, nil, ke, &eK5Ec)
+var sFTNN = f("mitigation", &pString, nil, nil, ks, &eFTNN)
+var suWlA = f("riskExplanation", &pString, nil, nil, ks, &euWlA)
+var s6r3k = s(&i6r3k, &m6r3k, nil, kL, &e6r3k)
+var sShip = f("member", &iioKA, &mioKA, nil, kT, &eShip)
+var sqxpr = s(&iqxpr, &mqxpr, nil, ke, &eqxpr)
+var sXWKR = f("ENABLED", &pUnit, nil, nil, kT, &eXWKR)
+var srYwj = f("DISABLED", &pUnit, nil, nil, kT, &erYwj)
+var s3MxF = s(&i3MxF, &m3MxF, nil, kL, &e3MxF)
+var slg9Z = f("member", &ivXJl, &mvXJl, nil, kT, &elg9Z)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t122, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sPlHw = f("Fields", &iin10, &min10, nil, kL, &ePlHw)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &ijrCM, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &i9iqi, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sjrCM = s(&ijrCM, nil, nil, ks, &ejrCM)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sSm43 = s(&iSm43, &mSm43, nil, kT, &eSm43)
+var stFkn = f("PillarDifferences", &i60ZC, &m60ZC, nil, kL, &etFkn)
+var soSg9 = s(&ioSg9, &moSg9, nil, kT, &eoSg9)
+var sBBgn = f("WorkloadId", &i6EQb, nil, nil, ks, &eBBgn)
+var sbfay = f("WorkloadArn", &iFFlI, nil, nil, ks, &ebfay)
+var s2ltc = f("WorkloadName", &ijAWz, nil, nil, ks, &e2ltc)
+var sT7gf = f("Description", &iVrxC, nil, nil, ks, &eT7gf)
+var sBDWL = f("Environment", &ic5hZ, &mc5hZ, nil, ke, &eBDWL)
+var sOxyT = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eOxyT)
+var sAf5A = f("AccountIds", &ilbQ8, &mlbQ8, nil, kL, &eAf5A)
+var szQKp = f("AwsRegions", &ifbWc, &mfbWc, nil, kL, &ezQKp)
+var sBZby = f("NonAwsRegions", &ikxht, &mkxht, nil, kL, &eBZby)
+var sgScH = f("ArchitecturalDesign", &iOw8L, nil, nil, ks, &egScH)
+var s2kcO = f("ReviewOwner", &iwWtS, nil, nil, ks, &e2kcO)
+var sAZAp = f("ReviewRestrictionDate", &pTimestamp, nil, nil, kt, &eAZAp)
+var sRTNx = f("IsReviewOwnerUpdateAcknowledged", &iHIHC, nil, nil, kz, &eRTNx)
+var shneV = f("IndustryType", &iEDni, nil, nil, ks, &ehneV)
+var sTeFp = f("Industry", &if4xN, nil, nil, ks, &eTeFp)
+var sDHK3 = f("Notes", &it7ph, nil, nil, ks, &eDHK3)
+var sRXHN = f("ImprovementStatus", &iJE58, &mJE58, nil, ke, &eRXHN)
+var sZL25 = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &eZL25)
+var sakT3 = f("PillarPriorities", &iNxvm, &mNxvm, nil, kL, &eakT3)
+var sNDtO = f("Lenses", &iSWOH, &mSWOH, nil, kL, &eNDtO)
+var scs8t = f("Owner", &i4vtH, nil, nil, ks, &ecs8t)
+var snyyo = f("ShareInvitationId", &iJjcE, nil, nil, ks, &enyyo)
+var sqRza = f("Tags", &i3suJ, &m3suJ, nil, kM, &eqRza)
+var sJgSs = f("DiscoveryConfig", &iToXi, &mToXi, nil, kT, &eJgSs)
+var sVZ9d = f("Applications", &i1eS5, &m1eS5, nil, kL, &eVZ9d)
+var sFr1q = f("Profiles", &iP4qk, &mP4qk, nil, kL, &eFr1q)
+var sCEEl = f("PrioritizedRiskCounts", &iZrxw, &mZrxw, nil, kM, &eCEEl)
+var shpti = f("JiraConfiguration", &iBPvw, &mBPvw, nil, kT, &ehpti)
+var slbQ8 = s(&ilbQ8, &mlbQ8, nil, kL, &elbQ8)
+var s4w8p = f("member", &i4vtH, nil, nil, ks, &e4w8p)
+var s1eS5 = s(&i1eS5, &m1eS5, nil, kL, &e1eS5)
+var sgh9z = f("member", &iICym, nil, nil, ks, &egh9z)
+var sOw8L = s(&iOw8L, nil, nil, ks, &eOw8L)
+var sFFlI = s(&iFFlI, nil, nil, ks, &eFFlI)
+var sfbWc = s(&ifbWc, &mfbWc, nil, kL, &efbWc)
+var s9Nkl = f("member", &iWIKK, nil, nil, ks, &e9Nkl)
+var sVrxC = s(&iVrxC, nil, nil, ks, &eVrxC)
+var sToXi = s(&iToXi, &mToXi, nil, kT, &eToXi)
+var sYO59 = f("TrustedAdvisorIntegrationStatus", &iqxpr, &mqxpr, nil, ke, &eYO59)
+var sEtc8 = f("WorkloadResourceDefinition", &iaUXr, &maUXr, nil, kL, &eEtc8)
+var sc5hZ = s(&ic5hZ, &mc5hZ, nil, ke, &ec5hZ)
+var sECz7 = f("PRODUCTION", &pUnit, nil, nil, kT, &eECz7)
+var sHdze = f("PREPRODUCTION", &pUnit, nil, nil, kT, &eHdze)
+var s6EQb = s(&i6EQb, nil, nil, ks, &e6EQb)
+var sJE58 = s(&iJE58, &mJE58, nil, ke, &eJE58)
+var sLVOF = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eLVOF)
+var se2cC = f("NOT_STARTED", &pUnit, nil, nil, kT, &ee2cC)
+var smyRt = f("IN_PROGRESS", &pUnit, nil, nil, kT, &emyRt)
+var ssJQU = f("COMPLETE", &pUnit, nil, nil, kT, &esJQU)
+var sWcrL = f("RISK_ACKNOWLEDGED", &pUnit, nil, nil, kT, &eWcrL)
+var sf4xN = s(&if4xN, nil, nil, ks, &ef4xN)
+var sEDni = s(&iEDni, nil, nil, ks, &eEDni)
+var ssNTV = s(&isNTV, &msNTV, nil, ke, &esNTV)
+var s2SGi = f("ENABLED", &pUnit, nil, nil, kT, &e2SGi)
+var sjK9c = f("DISABLED", &pUnit, nil, nil, kT, &ejK9c)
+var sbAYl = f("INHERIT", &pUnit, nil, nil, kT, &ebAYl)
+var s788J = s(&i788J, &m788J, nil, kT, &e788J)
+var sJ5pd = f("IssueManagementStatus", &isNTV, &msNTV, nil, ke, &eJ5pd)
+var sOtKv = f("IssueManagementType", &iRYGL, &mRYGL, nil, ke, &eOtKv)
+var stoWz = f("JiraProjectKey", &iZgRP, nil, nil, ks, &etoWz)
+var sBPvw = s(&iBPvw, &mBPvw, nil, kT, &eBPvw)
+var sdo2A = f("IssueManagementStatus", &isNTV, &msNTV, nil, ke, &edo2A)
+var soTgg = f("IssueManagementType", &iRYGL, &mRYGL, nil, ke, &eoTgg)
+var s9nbK = f("JiraProjectKey", &iZgRP, nil, nil, ks, &e9nbK)
+var shElo = f("StatusMessage", &ibS30, nil, nil, ks, &ehElo)
+var sSWOH = s(&iSWOH, &mSWOH, nil, kL, &eSWOH)
+var soIX4 = f("member", &isnQB, nil, nil, ks, &eoIX4)
+var sjAWz = s(&ijAWz, nil, nil, ks, &ejAWz)
+var sPJAA = s(&iPJAA, nil, nil, ks, &ePJAA)
+var sCvsN = s(&iCvsN, nil, nil, ks, &eCvsN)
+var skxht = s(&ikxht, &mkxht, nil, kL, &ekxht)
+var sj4s7 = f("member", &iCvsN, nil, nil, ks, &ej4s7)
+var sNxvm = s(&iNxvm, &mNxvm, nil, kL, &eNxvm)
+var sb3fb = f("member", &i0pQ0, nil, nil, ks, &eb3fb)
+var sDT4f = s(&iDT4f, &mDT4f, nil, kT, &eDT4f)
+var soHG3 = f("ProfileArn", &irsvF, nil, nil, ks, &eoHG3)
+var sZTXc = f("ProfileVersion", &iSvN8, nil, nil, ks, &eZTXc)
+var sdnT2 = s(&idnT2, &mdnT2, nil, kL, &ednT2)
+var sTCdX = f("member", &irsvF, nil, nil, ks, &eTCdX)
+var sP4qk = s(&iP4qk, &mP4qk, nil, kL, &eP4qk)
+var sJVPk = f("member", &iDT4f, &mDT4f, nil, kT, &eJVPk)
+var saUXr = s(&iaUXr, &maUXr, nil, kL, &eaUXr)
+var sb7ae = f("member", &iOGNK, &mOGNK, nil, ke, &eb7ae)
+var swWtS = s(&iwWtS, nil, nil, ks, &ewWtS)
+var s9jvG = s(&i9jvG, &m9jvG, nil, kT, &e9jvG)
+var sJ5ka = f("ShareId", &ir0eE, nil, nil, ks, &eJ5ka)
+var sO8fF = f("SharedBy", &i4vtH, nil, nil, ks, &eO8fF)
+var s5z0s = f("SharedWith", &ivihF, nil, nil, ks, &e5z0s)
+var sPoNf = f("PermissionType", &iPCz4, &mPCz4, nil, ke, &ePoNf)
+var su0kV = f("Status", &iaYu0, &maYu0, nil, ke, &eu0kV)
+var soEKw = f("WorkloadName", &ijAWz, nil, nil, ks, &eoEKw)
+var slmAs = f("WorkloadId", &i6EQb, nil, nil, ks, &elmAs)
+var sMwva = s(&iMwva, &mMwva, nil, kL, &eMwva)
+var s0WIo = f("member", &iii1d, &mii1d, nil, kT, &e0WIo)
+var sii1d = s(&iii1d, &mii1d, nil, kT, &eii1d)
+var sKLi8 = f("ShareId", &ir0eE, nil, nil, ks, &eKLi8)
+var s9AXW = f("SharedWith", &ivihF, nil, nil, ks, &e9AXW)
+var sFoI5 = f("PermissionType", &iPCz4, &mPCz4, nil, ke, &eFoI5)
+var s0qKj = f("Status", &iaYu0, &maYu0, nil, ke, &e0qKj)
+var ssYDR = f("StatusMessage", &ibS30, nil, nil, ks, &esYDR)
+var s0oa3 = s(&i0oa3, &m0oa3, nil, kL, &e0oa3)
+var sn6RO = f("member", &izUfu, &mzUfu, nil, kT, &en6RO)
+var szUfu = s(&izUfu, &mzUfu, nil, kT, &ezUfu)
+var sEJ0z = f("WorkloadId", &i6EQb, nil, nil, ks, &eEJ0z)
+var sWiRH = f("WorkloadArn", &iFFlI, nil, nil, ks, &eWiRH)
+var sF3Yb = f("WorkloadName", &ijAWz, nil, nil, ks, &eF3Yb)
+var sO0nI = f("Owner", &i4vtH, nil, nil, ks, &eO0nI)
+var s7nFO = f("UpdatedAt", &pTimestamp, nil, nil, kt, &e7nFO)
+var sMaUa = f("Lenses", &iSWOH, &mSWOH, nil, kL, &eMaUa)
+var snyJC = f("RiskCounts", &iZrxw, &mZrxw, nil, kM, &enyJC)
+var s18ak = f("ImprovementStatus", &iJE58, &mJE58, nil, ke, &e18ak)
+var smKv7 = f("Profiles", &iP4qk, &mP4qk, nil, kL, &emKv7)
+var s3URU = f("PrioritizedRiskCounts", &iZrxw, &mZrxw, nil, kM, &e3URU)
+var sCJ5u = s(&iCJ5u, &mCJ5u, nil, kT, &eCJ5u)
+var s8b82 = f("WorkloadId", &i6EQb, nil, &t123, ks, &e8b82)
+var srLoJ = f("LensAliases", &ifNWt, &mfNWt, nil, kL, &erLoJ)
+var sIDtf = s(&iIDtf, &mIDtf, nil, kT, &eIDtf)
+var s1rO4 = f("WorkloadId", &i6EQb, nil, &t123, ks, &e1rO4)
+var sqmEW = f("ProfileArns", &iiRMH, &miRMH, nil, kL, &eqmEW)
+var shVFI = s(&ihVFI, &mhVFI, nil, kT, &ehVFI)
+var s6uGr = f("tags", &ioKcR, &moKcR, nil, kL, &e6uGr)
+var sGMhF = s(&iGMhF, &mGMhF, nil, kT, &eGMhF)
+var s6Y06 = f("createdBy", &pString, nil, nil, ks, &e6Y06)
+var slRP3 = f("createdAt", &pTimestamp, nil, &t115, kt, &elRP3)
+var soEsz = f("lastModifiedBy", &pString, nil, nil, ks, &eoEsz)
+var sDzQT = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eDzQT)
+var snwLc = f("arn", &ikA92, nil, nil, ks, &enwLc)
+var sWsZF = s(&iWsZF, &mWsZF, nil, kT, &eWsZF)
+var sHzv9 = f("clientToken", &pString, nil, nil, ks, &eHzv9)
+var sFFdS = f("profileArn", &ikA92, nil, &t123, ks, &eFFdS)
+var sJcLz = f("title", &ioSOf, nil, &t114, ks, &eJcLz)
+var s9UgX = f("contextType", &iFlbf, &mFlbf, nil, ke, &e9UgX)
+var s2Vir = f("content", &iKO8y, &mKO8y, nil, kT, &e2Vir)
+var simLp = s(&iimLp, &mimLp, nil, kT, &eimLp)
+var s7cV0 = f("context", &iDflk, &mDflk, nil, kT, &e7cV0)
+var sONB3 = s(&iONB3, &mONB3, nil, kT, &eONB3)
+var sBXUw = f("clientToken", &pString, nil, nil, ks, &eBXUw)
+var s19dp = f("profileArn", &ikA92, nil, &t123, ks, &e19dp)
+var s5ljD = f("pillars", &iyeN6, &myeN6, nil, kL, &e5ljD)
+var shk3Y = f("title", &ioSOf, nil, &t114, ks, &ehk3Y)
+var sUd78 = f("description", &ioSOf, nil, &t114, ks, &eUd78)
+var sJ6kL = s(&iJ6kL, &mJ6kL, nil, kT, &eJ6kL)
+var sMTSm = f("goal", &iZ1bS, &mZ1bS, nil, kT, &eMTSm)
+var s15Tf = s(&i15Tf, &m15Tf, nil, kT, &e15Tf)
+var syy7N = f("name", &pString, nil, nil, ks, &eyy7N)
+var seUtl = f("displayName", &ioSOf, nil, &t114, ks, &eeUtl)
+var s2JnI = f("description", &ioSOf, nil, &t114, ks, &e2JnI)
+var s5JZA = f("businessOverview", &ioSOf, nil, &t114, ks, &e5JZA)
+var sCJGJ = f("pillars", &iyeN6, &myeN6, nil, kL, &eCJGJ)
+var sesSX = f("deletionProtection", &pBoolean, nil, nil, kz, &eesSX)
+var sN7sr = f("clientToken", &pString, nil, nil, ks, &eN7sr)
+var sXqs7 = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &eXqs7)
+var s6Lon = f("tags", &ioKcR, &moKcR, nil, kL, &e6Lon)
+var sJQ1M = s(&iJQ1M, &mJQ1M, nil, kT, &eJQ1M)
+var s1BiY = f("name", &pString, nil, nil, ks, &e1BiY)
+var sbeCy = f("displayName", &ioSOf, nil, &t114, ks, &ebeCy)
+var s00Qj = f("description", &ioSOf, nil, &t114, ks, &e00Qj)
+var sdyeV = f("businessOverview", &ioSOf, nil, &t114, ks, &edyeV)
+var s4vG9 = f("pillars", &iyeN6, &myeN6, nil, kL, &e4vG9)
+var sG4sZ = f("deletionProtection", &pBoolean, nil, nil, kz, &eG4sZ)
+var soU9Y = f("organizationId", &pString, nil, nil, ks, &eoU9Y)
+var sMfVw = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &eMfVw)
+var srQK0 = f("arn", &ikA92, nil, nil, ks, &erQK0)
+var sB21g = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &eB21g)
+var s37xU = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &e37xU)
+var s6gJ5 = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &e6gJ5)
+var sjYhK = f("tags", &ioKcR, &moKcR, nil, kL, &ejYhK)
+var sEFvP = f("createdBy", &pString, nil, nil, ks, &eEFvP)
+var s9pdq = f("createdAt", &pTimestamp, nil, &t115, kt, &e9pdq)
+var sZzRA = f("lastModifiedBy", &pString, nil, nil, ks, &eZzRA)
+var sGOgY = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eGOgY)
+var s9nyL = s(&i9nyL, &m9nyL, nil, kT, &e9nyL)
+var s8dte = f("clientToken", &pString, nil, nil, ks, &e8dte)
+var sSfzz = f("label", &i5njo, nil, nil, ks, &eSfzz)
+var sLP53 = f("filters", &iSVek, &mSVek, nil, kT, &eLP53)
+var shfp7 = s(&ihfp7, &mhfp7, nil, kT, &ehfp7)
+var snI27 = f("reportId", &iInXU, nil, nil, ks, &enI27)
+var sBUyv = f("state", &iCkc3, &mCkc3, nil, ke, &eBUyv)
+var ssOnb = s(&isOnb, &msOnb, nil, kT, &esOnb)
+var sfojT = f("name", &pString, nil, nil, ks, &efojT)
+var slTQM = f("displayName", &ioSOf, nil, &t114, ks, &elTQM)
+var sUw3c = f("description", &ioSOf, nil, &t114, ks, &eUw3c)
+var stuTd = f("businessOverview", &ioSOf, nil, &t114, ks, &etuTd)
+var scBOd = f("pillars", &iyeN6, &myeN6, nil, kL, &ecBOd)
+var sI69A = f("deletionProtection", &pBoolean, nil, nil, kz, &eI69A)
+var sX1eV = f("executionRoleArn", &iRsV6, nil, nil, ks, &eX1eV)
+var s6Ubp = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &e6Ubp)
+var sGEy7 = f("clientToken", &pString, nil, nil, ks, &eGEy7)
+var sEphS = f("tags", &ioKcR, &moKcR, nil, kL, &eEphS)
+var sEK4a = s(&iEK4a, &mEK4a, nil, kT, &eEK4a)
+var sA6FI = f("name", &pString, nil, nil, ks, &eA6FI)
+var soOLP = f("displayName", &ioSOf, nil, &t114, ks, &eoOLP)
+var sauRr = f("description", &ioSOf, nil, &t114, ks, &eauRr)
+var sx8xM = f("businessOverview", &ioSOf, nil, &t114, ks, &ex8xM)
+var sMeXR = f("pillars", &iyeN6, &myeN6, nil, kL, &eMeXR)
+var ss4Eq = f("deletionProtection", &pBoolean, nil, nil, kz, &es4Eq)
+var sQBev = f("executionRoleArn", &iRsV6, nil, nil, ks, &eQBev)
+var sLsRj = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &eLsRj)
+var s0wSB = f("arn", &ikA92, nil, nil, ks, &e0wSB)
+var sPnEa = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &ePnEa)
+var sP8yv = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &eP8yv)
+var sEWD5 = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &eEWD5)
+var s8U2c = f("tags", &ioKcR, &moKcR, nil, kL, &e8U2c)
+var sbYWN = f("createdBy", &pString, nil, nil, ks, &ebYWN)
+var sCT4J = f("createdAt", &pTimestamp, nil, &t115, kt, &eCT4J)
+var sddyw = f("lastModifiedBy", &pString, nil, nil, ks, &eddyw)
+var szXgz = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &ezXgz)
+var s45BN = s(&i45BN, &m45BN, nil, kT, &e45BN)
+var sAG31 = f("LensAlias", &isnQB, nil, &t123, ks, &eAG31)
+var sXml8 = f("SharedWith", &ivihF, nil, nil, ks, &eXml8)
+var s3uFR = f("ClientRequestToken", &idzfO, nil, nil, ks, &e3uFR)
+var sZCfn = s(&iZCfn, &mZCfn, nil, kT, &eZCfn)
+var sz5rc = f("ShareId", &ir0eE, nil, nil, ks, &ez5rc)
+var sxk3p = s(&ixk3p, &mxk3p, nil, kT, &exk3p)
+var sFg2V = f("LensAlias", &isnQB, nil, &t123, ks, &eFg2V)
+var sgaYp = f("LensVersion", &iyu3V, nil, nil, ks, &egaYp)
+var sQA1E = f("IsMajorVersion", &ic6jO, nil, nil, kz, &eQA1E)
+var saiO2 = f("ClientRequestToken", &idzfO, nil, nil, ks, &eaiO2)
+var suyl4 = s(&iuyl4, &muyl4, nil, kT, &euyl4)
+var sFJwJ = f("LensArn", &itL0P, nil, nil, ks, &eFJwJ)
+var sKWA4 = f("LensVersion", &iyu3V, nil, nil, ks, &eKWA4)
+var sazJV = s(&iazJV, &mazJV, nil, kT, &eazJV)
+var s0gG5 = f("WorkloadId", &i6EQb, nil, &t123, ks, &e0gG5)
+var sr3Uz = f("MilestoneName", &iD4TU, nil, nil, ks, &er3Uz)
+var ssJk9 = f("ClientRequestToken", &idzfO, nil, nil, ks, &esJk9)
+var sSm7I = s(&iSm7I, &mSm7I, nil, kT, &eSm7I)
+var srSt3 = f("WorkloadId", &i6EQb, nil, nil, ks, &erSt3)
+var s9QJw = f("MilestoneNumber", &iJDO7, nil, nil, ki, &e9QJw)
+var stsUS = s(&itsUS, &mtsUS, nil, kT, &etsUS)
+var s7KFj = f("ProfileName", &iqlIA, nil, nil, ks, &e7KFj)
+var saQ7e = f("ProfileDescription", &iJ7m7, nil, nil, ks, &eaQ7e)
+var s63JA = f("ProfileQuestions", &ivi13, &mvi13, nil, kL, &e63JA)
+var sqqnn = f("ClientRequestToken", &idzfO, nil, nil, ks, &eqqnn)
+var sbkyq = f("Tags", &i3suJ, &m3suJ, nil, kM, &ebkyq)
+var sfPD4 = s(&ifPD4, &mfPD4, nil, kT, &efPD4)
+var szg9z = f("ProfileArn", &irsvF, nil, nil, ks, &ezg9z)
+var sZYRJ = f("ProfileVersion", &iSvN8, nil, nil, ks, &eZYRJ)
+var siCxq = s(&iiCxq, &miCxq, nil, kT, &eiCxq)
+var slbQQ = f("ProfileArn", &irsvF, nil, &t123, ks, &elbQQ)
+var sMDjH = f("SharedWith", &ivihF, nil, nil, ks, &eMDjH)
+var s5JvQ = f("ClientRequestToken", &idzfO, nil, nil, ks, &e5JvQ)
+var sPSMl = s(&iPSMl, &mPSMl, nil, kT, &ePSMl)
+var s35hb = f("ShareId", &ir0eE, nil, nil, ks, &e35hb)
+var sBH8V = f("ProfileArn", &irsvF, nil, nil, ks, &eBH8V)
+var sH41m = s(&iH41m, &mH41m, nil, kT, &eH41m)
+var sZGgy = f("TemplateName", &ikExS, nil, nil, ks, &eZGgy)
+var smsMa = f("Description", &idMg2, nil, nil, ks, &emsMa)
+var sMjOJ = f("Lenses", &iwptt, &mwptt, nil, kL, &eMjOJ)
+var sU8yb = f("Notes", &it7ph, nil, nil, ks, &eU8yb)
+var sd8lx = f("Tags", &i3suJ, &m3suJ, nil, kM, &ed8lx)
+var s6gQe = f("ClientRequestToken", &idzfO, nil, nil, ks, &e6gQe)
+var s5hTM = s(&i5hTM, &m5hTM, nil, kT, &e5hTM)
+var sJs40 = f("TemplateArn", &iLgdn, nil, nil, ks, &eJs40)
+var sF0d6 = s(&iF0d6, &mF0d6, nil, kT, &eF0d6)
+var sJDBp = f("TemplateArn", &iLgdn, nil, &t123, ks, &eJDBp)
+var siKJY = f("SharedWith", &ivihF, nil, nil, ks, &eiKJY)
+var snrCV = f("ClientRequestToken", &idzfO, nil, nil, ks, &enrCV)
+var sdnaK = s(&idnaK, &mdnaK, nil, kT, &ednaK)
+var sjrVf = f("TemplateArn", &iLgdn, nil, nil, ks, &ejrVf)
+var s3t4r = f("ShareId", &ir0eE, nil, nil, ks, &e3t4r)
+var sVvVi = s(&iVvVi, &mVvVi, nil, kT, &eVvVi)
+var sobka = f("WorkloadName", &ijAWz, nil, nil, ks, &eobka)
+var sKR8g = f("Description", &iVrxC, nil, nil, ks, &eKR8g)
+var serjB = f("Environment", &ic5hZ, &mc5hZ, nil, ke, &eerjB)
+var solat = f("AccountIds", &ilbQ8, &mlbQ8, nil, kL, &eolat)
+var sMkNx = f("AwsRegions", &ifbWc, &mfbWc, nil, kL, &eMkNx)
+var sSNC3 = f("NonAwsRegions", &ikxht, &mkxht, nil, kL, &eSNC3)
+var sexOv = f("PillarPriorities", &iNxvm, &mNxvm, nil, kL, &eexOv)
+var s4bFy = f("ArchitecturalDesign", &iOw8L, nil, nil, ks, &e4bFy)
+var sOEJ5 = f("ReviewOwner", &iwWtS, nil, nil, ks, &eOEJ5)
+var s5q97 = f("IndustryType", &iEDni, nil, nil, ks, &e5q97)
+var sWOGn = f("Industry", &if4xN, nil, nil, ks, &eWOGn)
+var s4r9z = f("Lenses", &iSWOH, &mSWOH, nil, kL, &e4r9z)
+var sLBca = f("Notes", &it7ph, nil, nil, ks, &eLBca)
+var siqmC = f("ClientRequestToken", &idzfO, nil, nil, ks, &eiqmC)
+var srBL4 = f("Tags", &i3suJ, &m3suJ, nil, kM, &erBL4)
+var sRps9 = f("DiscoveryConfig", &iToXi, &mToXi, nil, kT, &eRps9)
+var sjQzH = f("Applications", &i1eS5, &m1eS5, nil, kL, &ejQzH)
+var s62xb = f("ProfileArns", &idnT2, &mdnT2, nil, kL, &e62xb)
+var sErLM = f("ReviewTemplateArns", &ih4kG, &mh4kG, nil, kL, &eErLM)
+var sOy6v = f("JiraConfiguration", &i788J, &m788J, nil, kT, &eOy6v)
+var sSeQR = s(&iSeQR, &mSeQR, nil, kT, &eSeQR)
+var s85jx = f("WorkloadId", &i6EQb, nil, nil, ks, &e85jx)
+var sP9VT = f("WorkloadArn", &iFFlI, nil, nil, ks, &eP9VT)
+var sGnpC = s(&iGnpC, &mGnpC, nil, kT, &eGnpC)
+var siCvp = f("WorkloadId", &i6EQb, nil, &t123, ks, &eiCvp)
+var s2Hba = f("SharedWith", &ivihF, nil, nil, ks, &e2Hba)
+var sm6YM = f("PermissionType", &iPCz4, &mPCz4, nil, ke, &em6YM)
+var sfmZM = f("ClientRequestToken", &idzfO, nil, nil, ks, &efmZM)
+var sbqb8 = s(&ibqb8, &mbqb8, nil, kT, &ebqb8)
+var sjmtH = f("WorkloadId", &i6EQb, nil, nil, ks, &ejmtH)
+var sShjU = f("ShareId", &ir0eE, nil, nil, ks, &eShjU)
+var s173O = s(&i173O, &m173O, nil, kT, &e173O)
+var sCOT6 = f("profileArn", &ikA92, nil, &t123, ks, &eCOT6)
+var ssclG = f("id", &iInXU, nil, &t123, ks, &esclG)
+var sfsen = s(&ifsen, nil, nil, kT, &efsen)
+var sjLex = s(&ijLex, &mjLex, nil, kT, &ejLex)
+var spNiW = f("profileArn", &ikA92, nil, &t123, ks, &epNiW)
+var svHts = f("id", &iInXU, nil, &t123, ks, &evHts)
+var sJmrP = s(&iJmrP, nil, nil, kT, &eJmrP)
+var sA1rf = s(&iA1rf, &mA1rf, nil, kT, &eA1rf)
+var so731 = f("reportId", &iInXU, nil, &t123, ks, &eo731)
+var slkUY = s(&ilkUY, nil, nil, kT, &elkUY)
+var scv0M = s(&icv0M, &mcv0M, nil, kT, &ecv0M)
+var sYHSN = f("profileArn", &ikA92, nil, &t123, ks, &eYHSN)
+var syx6i = s(&iyx6i, nil, nil, kT, &eyx6i)
+var sX7XO = s(&iX7XO, &mX7XO, nil, kT, &eX7XO)
+var s4zvP = f("profileArn", &ikA92, nil, &t123, ks, &e4zvP)
+var sHbHe = s(&iHbHe, nil, nil, kT, &eHbHe)
+var sRVPu = s(&iRVPu, &mRVPu, nil, kT, &eRVPu)
+var sG1Y9 = f("recommendationArn", &ioMmc, nil, &t123, ks, &eG1Y9)
+var su4s6 = s(&iu4s6, nil, nil, kT, &eu4s6)
+var sYFKQ = s(&iYFKQ, &mYFKQ, nil, kT, &eYFKQ)
+var sMEuZ = f("LensAlias", &isnQB, nil, &t123, ks, &eMEuZ)
+var slKr9 = f("ClientRequestToken", &idzfO, nil, &t124, ks, &elKr9)
+var sfr8g = f("LensStatus", &iItYj, &mItYj, &t125, ke, &efr8g)
+var sWYR3 = s(&iWYR3, &mWYR3, nil, kT, &eWYR3)
+var sAbIB = f("ShareId", &ir0eE, nil, &t123, ks, &eAbIB)
+var s6hk7 = f("LensAlias", &isnQB, nil, &t123, ks, &e6hk7)
+var sLlpW = f("ClientRequestToken", &idzfO, nil, &t124, ks, &eLlpW)
+var skyh9 = s(&ikyh9, &mkyh9, nil, kT, &ekyh9)
+var sExVz = f("ProfileArn", &irsvF, nil, &t123, ks, &eExVz)
+var swDLb = f("ClientRequestToken", &idzfO, nil, &t124, ks, &ewDLb)
+var suK5G = s(&iuK5G, &muK5G, nil, kT, &euK5G)
+var sO6zt = f("ShareId", &ir0eE, nil, &t123, ks, &eO6zt)
+var s0Hze = f("ProfileArn", &irsvF, nil, &t123, ks, &e0Hze)
+var sk1Bl = f("ClientRequestToken", &idzfO, nil, &t124, ks, &ek1Bl)
+var srHgU = s(&irHgU, &mrHgU, nil, kT, &erHgU)
+var sViya = f("TemplateArn", &iLgdn, nil, &t123, ks, &eViya)
+var s8DFF = f("ClientRequestToken", &idzfO, nil, &t124, ks, &e8DFF)
+var s8D2J = s(&i8D2J, &m8D2J, nil, kT, &e8D2J)
+var sAEId = f("ShareId", &ir0eE, nil, &t123, ks, &eAEId)
+var s52sI = f("TemplateArn", &iLgdn, nil, &t123, ks, &e52sI)
+var sYC9S = f("ClientRequestToken", &idzfO, nil, &t124, ks, &eYC9S)
+var sHM79 = s(&iHM79, &mHM79, nil, kT, &eHM79)
+var sgjFH = f("WorkloadId", &i6EQb, nil, &t123, ks, &egjFH)
+var ssKXV = f("ClientRequestToken", &idzfO, nil, &t124, ks, &esKXV)
+var sNd1h = s(&iNd1h, &mNd1h, nil, kT, &eNd1h)
+var s7PWu = f("ShareId", &ir0eE, nil, &t123, ks, &e7PWu)
+var sjf83 = f("WorkloadId", &i6EQb, nil, &t123, ks, &ejf83)
+var sexyR = f("ClientRequestToken", &idzfO, nil, &t124, ks, &eexyR)
+var s2Lsf = s(&i2Lsf, &m2Lsf, nil, kT, &e2Lsf)
+var s5RV8 = f("WorkloadId", &i6EQb, nil, &t123, ks, &e5RV8)
+var s0O0M = f("LensAliases", &ifNWt, &mfNWt, nil, kL, &e0O0M)
+var svDpO = s(&ivDpO, &mvDpO, nil, kT, &evDpO)
+var s2keU = f("WorkloadId", &i6EQb, nil, &t123, ks, &e2keU)
+var sf6PG = f("ProfileArns", &iiRMH, &miRMH, nil, kL, &ef6PG)
+var sdpmJ = s(&idpmJ, &mdpmJ, nil, kT, &edpmJ)
+var sauF5 = f("LensAlias", &isnQB, nil, &t123, ks, &eauF5)
+var sJDmK = f("LensVersion", &iyu3V, nil, &t126, ks, &eJDmK)
+var sqhCQ = s(&iqhCQ, &mqhCQ, nil, kT, &eqhCQ)
+var sKf15 = f("LensJSON", &in0YN, nil, nil, ks, &eKf15)
+var sgmio = s(&igmio, &mgmio, nil, kT, &egmio)
+var sucTq = f("profileArn", &ikA92, nil, &t123, ks, &eucTq)
+var sxcIa = f("id", &iInXU, nil, &t123, ks, &excIa)
+var scGQB = s(&icGQB, &mcGQB, nil, kT, &ecGQB)
+var sk7MH = f("context", &iDflk, &mDflk, nil, kT, &ek7MH)
+var sAwI2 = s(&iAwI2, &mAwI2, nil, kT, &eAwI2)
+var sH2xr = f("profileArn", &ikA92, nil, &t123, ks, &eH2xr)
+var sQ0DN = f("id", &iInXU, nil, &t123, ks, &eQ0DN)
+var svzqL = s(&ivzqL, &mvzqL, nil, kT, &evzqL)
+var sngP7 = f("goal", &iZ1bS, &mZ1bS, nil, kT, &engP7)
+var sBXiq = s(&iBXiq, &mBXiq, nil, kT, &eBXiq)
+var sXDDK = f("reportId", &iInXU, nil, &t123, ks, &eXDDK)
+var s5pTR = f("format", &iMnYf, &mMnYf, &t127, ke, &e5pTR)
+var s8MR5 = s(&i8MR5, &m8MR5, nil, kT, &e8MR5)
+var sPOYV = f("downloadUrl", &pString, nil, nil, ks, &ePOYV)
+var sjUHj = f("expiresAt", &pTimestamp, nil, &t115, kt, &ejUHj)
+var sAbmx = s(&iAbmx, &mAbmx, nil, kT, &eAbmx)
+var s4QBr = f("reportId", &iInXU, nil, &t123, ks, &e4QBr)
+var shEZv = s(&ihEZv, &mhEZv, nil, kT, &ehEZv)
+var srlRs = f("reportId", &iInXU, nil, nil, ks, &erlRs)
+var s2ezH = f("ownerAccountId", &iB6R6, nil, nil, ks, &e2ezH)
+var slXGq = f("organizationId", &pString, nil, nil, ks, &elXGq)
+var sWqb8 = f("label", &i5njo, nil, nil, ks, &eWqb8)
+var s9aAB = f("state", &iCkc3, &mCkc3, nil, ke, &e9aAB)
+var sWtqg = f("createdAt", &pTimestamp, nil, &t115, kt, &eWtqg)
+var sXrFp = f("filters", &iSVek, &mSVek, nil, kT, &eXrFp)
+var siety = f("coverageSummary", &iXjfv, &mXjfv, nil, kT, &eiety)
+var s9DiF = s(&i9DiF, nil, nil, kT, &e9DiF)
+var s6JOu = s(&i6JOu, &m6JOu, nil, kT, &e6JOu)
+var s2EIj = f("preferences", &iMixy, &mMixy, nil, kL, &e2EIj)
+var s1XRH = s(&i1XRH, &m1XRH, nil, kT, &e1XRH)
+var syq07 = f("profileArn", &ikA92, nil, &t123, ks, &eyq07)
+var sb1kt = s(&ib1kt, &mb1kt, nil, kT, &eb1kt)
+var s0msq = f("name", &pString, nil, nil, ks, &e0msq)
+var sV4tc = f("displayName", &ioSOf, nil, &t114, ks, &eV4tc)
+var sXbNb = f("description", &ioSOf, nil, &t114, ks, &eXbNb)
+var sxPPg = f("businessOverview", &ioSOf, nil, &t114, ks, &exPPg)
+var s0PWg = f("pillars", &iyeN6, &myeN6, nil, kL, &e0PWg)
+var swppL = f("deletionProtection", &pBoolean, nil, nil, kz, &ewppL)
+var srQbx = f("profileType", &igs5q, &mgs5q, nil, ke, &erQbx)
+var sdTS5 = f("executionRoleArn", &iRsV6, nil, nil, ks, &edTS5)
+var szAry = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &ezAry)
+var smgkm = f("arn", &ikA92, nil, nil, ks, &emgkm)
+var sw2EU = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &ew2EU)
+var sdb6D = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &edb6D)
+var sn3gC = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &en3gC)
+var sgVpw = f("tags", &ioKcR, &moKcR, nil, kL, &egVpw)
+var saUWR = f("createdBy", &pString, nil, nil, ks, &eaUWR)
+var sj61E = f("createdAt", &pTimestamp, nil, &t115, kt, &ej61E)
+var s12nn = f("lastModifiedBy", &pString, nil, nil, ks, &e12nn)
+var sICXD = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eICXD)
+var s79l9 = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &e79l9)
+var sX8Fp = s(&iX8Fp, &mX8Fp, nil, kT, &eX8Fp)
+var szUFS = f("profileArn", &ikA92, nil, &t123, ks, &ezUFS)
+var sEL8P = s(&iEL8P, &mEL8P, nil, kT, &eEL8P)
+var se7bU = f("profileArn", &ikA92, nil, nil, ks, &ee7bU)
+var sFdMA = f("policy", &iWtiW, nil, nil, ks, &eFdMA)
+var sd6PQ = s(&id6PQ, &md6PQ, nil, kT, &ed6PQ)
+var sirtG = f("profileArn", &ikA92, nil, &t123, ks, &eirtG)
+var sLdGA = f("generationId", &iInXU, nil, &t123, ks, &eLdGA)
+var s33kr = s(&i33kr, &m33kr, nil, kT, &e33kr)
+var sz4Oe = f("id", &iInXU, nil, nil, ks, &ez4Oe)
+var sSohK = f("profileArn", &ikA92, nil, nil, ks, &eSohK)
+var s0smp = f("name", &pString, nil, nil, ks, &e0smp)
+var slAtS = f("status", &i5aQU, &m5aQU, nil, ke, &elAtS)
+var sh6vP = f("estimatedCompletionTime", &pTimestamp, nil, &t115, kt, &eh6vP)
+var sRVLB = f("createdBy", &pString, nil, nil, ks, &eRVLB)
+var syLNn = f("createdAt", &pTimestamp, nil, &t115, kt, &eyLNn)
+var stTQe = f("lastModifiedBy", &pString, nil, nil, ks, &etTQe)
+var sZhcR = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eZhcR)
+var shLIk = f("generationType", &iXRlp, &mXRlp, nil, ke, &ehLIk)
+var sJ47F = f("generationRecommendationTypes", &iM9cL, &mM9cL, nil, kL, &eJ47F)
+var sJI5y = f("startedAt", &pTimestamp, nil, &t115, kt, &eJI5y)
+var sl5aI = f("endedAt", &pTimestamp, nil, &t115, kt, &el5aI)
+var sf7iR = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &ef7iR)
+var sNOWV = f("additionalContext", &iPJo8, nil, &t114, kd, &eNOWV)
+var sosnM = f("scope", &iJYTT, &mJYTT, nil, kT, &eosnM)
+var sHjv7 = f("progress", &i3Q30, &m3Q30, nil, kT, &eHjv7)
+var sPWCS = s(&iPWCS, &mPWCS, nil, kT, &ePWCS)
+var sBYtP = f("recommendationArn", &ioMmc, nil, &t123, ks, &eBYtP)
+var sooln = f("remediationType", &isE6y, &msE6y, &t128, ke, &eooln)
+var sp5PM = s(&ip5PM, &mp5PM, nil, kT, &ep5PM)
+var sWudG = f("recommendationArn", &iC8Dk, nil, nil, ks, &eWudG)
+var s81lh = f("profileArn", &ikA92, nil, nil, ks, &e81lh)
+var sA1di = f("generationId", &iInXU, nil, nil, ks, &eA1di)
+var srLzb = f("title", &ioSOf, nil, &t114, ks, &erLzb)
+var sqmLF = f("description", &ioSOf, nil, &t114, ks, &eqmLF)
+var sexFD = f("type", &igAdY, &mgAdY, nil, ke, &eexFD)
+var sxQBx = f("pillar", &ihts4, &mhts4, nil, ke, &exQBx)
+var sQdP9 = f("priority", &igU7y, &mgU7y, nil, ke, &eQdP9)
+var s77Au = f("effort", &iTGLQ, &mTGLQ, nil, ke, &e77Au)
+var sYSIA = f("status", &iAfzS, &mAfzS, nil, ke, &eYSIA)
+var svBTc = f("state", &ikrxp, &mkrxp, nil, ke, &evBTc)
+var sxVIv = f("updateReason", &ioSOf, nil, &t114, ks, &exVIv)
+var sBHiA = f("impact", &i5Fe2, &m5Fe2, nil, ke, &eBHiA)
+var sgd64 = f("roi", &iYhik, &mYhik, nil, kT, &egd64)
+var sik0F = f("numberOfResources", &pInteger, nil, nil, ki, &eik0F)
+var slzZu = f("awsServices", &i8AwC, &m8AwC, nil, kL, &elzZu)
+var s17VA = f("businessUnits", &i8AwC, &m8AwC, nil, kL, &e17VA)
+var shwkv = f("applications", &i8AwC, &m8AwC, nil, kL, &ehwkv)
+var sxjr1 = f("impactDetails", &iiwfH, &miwfH, nil, kL, &exjr1)
+var sQ5ZJ = f("insights", &iyog5, &myog5, nil, kL, &eQ5ZJ)
+var spCao = f("highlights", &iMFdJ, &mMFdJ, nil, kL, &epCao)
+var sMMvt = f("remediationSummary", &ig1MD, &mg1MD, nil, kT, &eMMvt)
+var s2227 = f("crossPillarBenefits", &iMQUX, &mMQUX, nil, kL, &e2227)
+var sCfMg = f("tradeOffs", &i6r3k, &m6r3k, nil, kL, &eCfMg)
+var sI4ym = f("sources", &iWrOy, &mWrOy, nil, kL, &eI4ym)
+var snq5S = f("goals", &ixIUA, &mxIUA, nil, kL, &enq5S)
+var ssg47 = f("tags", &ioKcR, &moKcR, nil, kL, &esg47)
+var sIiU5 = f("createdBy", &pString, nil, nil, ks, &eIiU5)
+var sBRO4 = f("createdAt", &pTimestamp, nil, &t115, kt, &eBRO4)
+var sfex4 = f("lastModifiedBy", &pString, nil, nil, ks, &efex4)
+var sxAPf = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &exAPf)
+var sg7vh = f("remediations", &iZK7D, &mZK7D, nil, kL, &eg7vh)
+var stWmq = s(&itWmq, &mtWmq, nil, kT, &etWmq)
+var sROuX = f("recommendationArn", &ioMmc, nil, &t123, ks, &eROuX)
+var sqKJ9 = s(&iqKJ9, &mqKJ9, nil, kT, &eqKJ9)
+var s9vbK = f("recommendationArn", &ioMmc, nil, nil, ks, &e9vbK)
+var stTv5 = f("policy", &iWtiW, nil, nil, ks, &etTv5)
+var snQ0l = s(&inQ0l, &mnQ0l, nil, kT, &enQ0l)
+var snx2p = f("WorkloadId", &i6EQb, nil, &t123, ks, &enx2p)
+var srib2 = f("LensAlias", &isnQB, nil, &t123, ks, &erib2)
+var scaxw = f("QuestionId", &iF2uo, nil, &t123, ks, &ecaxw)
+var sqIFi = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &eqIFi)
+var sCK30 = s(&iCK30, &mCK30, nil, kT, &eCK30)
+var sKa6M = f("WorkloadId", &i6EQb, nil, nil, ks, &eKa6M)
+var s042S = f("MilestoneNumber", &iJDO7, nil, nil, ki, &e042S)
+var sJX8u = f("LensAlias", &isnQB, nil, nil, ks, &eJX8u)
+var sJGd3 = f("LensArn", &itL0P, nil, nil, ks, &eJGd3)
+var sRQzp = f("Answer", &iAu5A, &mAu5A, nil, kT, &eRQzp)
+var sQC4K = s(&iQC4K, &mQC4K, nil, kT, &eQC4K)
+var s62hf = f("Format", &iqrmj, &mqrmj, &t130, ke, &e62hf)
+var sXUCa = f("IncludeSharedResources", &iIQ1e, nil, &t131, kz, &eXUCa)
+var s0TnU = f("NextToken", &iEW8R, nil, &t132, ks, &e0TnU)
+var sfQPq = f("MaxResults", &iXYwW, nil, &t133, ki, &efQPq)
+var sbt0u = s(&ibt0u, &mbt0u, nil, kT, &ebt0u)
+var sPVVB = f("Metrics", &iF9vi, &mF9vi, nil, kL, &ePVVB)
+var sxTbS = f("NextToken", &iEW8R, nil, nil, ks, &exTbS)
+var sYZS1 = f("Base64String", &iwqSm, nil, nil, ks, &eYZS1)
+var sTRbc = s(&iTRbc, &mTRbc, nil, kT, &eTRbc)
+var s2GYX = f("OrganizationSharingStatus", &i5boP, &m5boP, nil, ke, &e2GYX)
+var sIZeC = f("DiscoveryIntegrationStatus", &igrvT, &mgrvT, nil, ke, &eIZeC)
+var sANsl = f("JiraConfiguration", &i9AZ3, &m9AZ3, nil, kT, &eANsl)
+var sQ3m8 = s(&iQ3m8, &mQ3m8, nil, kT, &eQ3m8)
+var sTVx7 = f("LensAlias", &isnQB, nil, &t123, ks, &eTVx7)
+var sO9tG = f("LensVersion", &iyu3V, nil, &t126, ks, &eO9tG)
+var sZ3Sc = s(&iZ3Sc, &mZ3Sc, nil, kT, &eZ3Sc)
+var sjBhi = f("Lens", &iluGD, &mluGD, nil, kT, &ejBhi)
+var snp5r = s(&inp5r, &mnp5r, nil, kT, &enp5r)
+var sCjVf = f("WorkloadId", &i6EQb, nil, &t123, ks, &eCjVf)
+var syS0g = f("LensAlias", &isnQB, nil, &t123, ks, &eyS0g)
+var sXRVL = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &eXRVL)
+var scMuR = s(&icMuR, &mcMuR, nil, kT, &ecMuR)
+var sYi5O = f("WorkloadId", &i6EQb, nil, nil, ks, &eYi5O)
+var sqCmU = f("MilestoneNumber", &iJDO7, nil, nil, ki, &eqCmU)
+var sScMQ = f("LensReview", &iedhL, &medhL, nil, kT, &eScMQ)
+var s97Xa = s(&i97Xa, &m97Xa, nil, kT, &e97Xa)
+var sUvDY = f("WorkloadId", &i6EQb, nil, &t123, ks, &eUvDY)
+var sOHAP = f("LensAlias", &isnQB, nil, &t123, ks, &eOHAP)
+var shXQH = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &ehXQH)
+var sn0Ua = s(&in0Ua, &mn0Ua, nil, kT, &en0Ua)
+var sHb4G = f("WorkloadId", &i6EQb, nil, nil, ks, &eHb4G)
+var sZfhC = f("MilestoneNumber", &iJDO7, nil, nil, ki, &eZfhC)
+var sWgCL = f("LensReviewReport", &i9LcZ, &m9LcZ, nil, kT, &eWgCL)
+var sUgBG = s(&iUgBG, &mUgBG, nil, kT, &eUgBG)
+var s5CMi = f("LensAlias", &isnQB, nil, &t123, ks, &e5CMi)
+var sUnsK = f("BaseLensVersion", &iyu3V, nil, &t134, ks, &eUnsK)
+var sOzXJ = f("TargetLensVersion", &iyu3V, nil, &t135, ks, &eOzXJ)
+var skWNj = s(&ikWNj, &mkWNj, nil, kT, &ekWNj)
+var sqrHv = f("LensAlias", &isnQB, nil, nil, ks, &eqrHv)
+var s8317 = f("LensArn", &itL0P, nil, nil, ks, &e8317)
+var srK2L = f("BaseLensVersion", &iyu3V, nil, nil, ks, &erK2L)
+var sR1RC = f("TargetLensVersion", &iyu3V, nil, nil, ks, &eR1RC)
+var sUh5H = f("LatestLensVersion", &iyu3V, nil, nil, ks, &eUh5H)
+var sFuKS = f("VersionDifferences", &iSm43, &mSm43, nil, kT, &eFuKS)
+var sAeW6 = s(&iAeW6, &mAeW6, nil, kT, &eAeW6)
+var swlwf = f("WorkloadId", &i6EQb, nil, &t123, ks, &ewlwf)
+var smYiZ = f("MilestoneNumber", &iJDO7, nil, &t123, ki, &emYiZ)
+var sesN5 = s(&iesN5, &mesN5, nil, kT, &eesN5)
+var s20tc = f("WorkloadId", &i6EQb, nil, nil, ks, &e20tc)
+var sW6S1 = f("Milestone", &im8hW, &mm8hW, nil, kT, &eW6S1)
+var sG7zi = s(&iG7zi, &mG7zi, nil, kT, &eG7zi)
+var sZf3x = f("ProfileArn", &irsvF, nil, &t123, ks, &eZf3x)
+var s1pWj = f("ProfileVersion", &iSvN8, nil, &t136, ks, &e1pWj)
+var scMem = s(&icMem, &mcMem, nil, kT, &ecMem)
+var sYsY2 = f("Profile", &iOwWu, &mOwWu, nil, kT, &eYsY2)
+var sBwlX = s(&iBwlX, nil, nil, kT, &eBwlX)
+var sFlEH = s(&iFlEH, &mFlEH, nil, kT, &eFlEH)
+var sJSgi = f("ProfileTemplate", &iJkrC, &mJkrC, nil, kT, &eJSgi)
+var sAnt2 = s(&iAnt2, &mAnt2, nil, kT, &eAnt2)
+var sdMaL = f("TemplateArn", &iLgdn, nil, &t123, ks, &edMaL)
+var sqyT5 = f("LensAlias", &isnQB, nil, &t123, ks, &eqyT5)
+var svHBD = f("QuestionId", &iF2uo, nil, &t123, ks, &evHBD)
+var ssrrj = s(&isrrj, &msrrj, nil, kT, &esrrj)
+var sUcwS = f("TemplateArn", &iLgdn, nil, nil, ks, &eUcwS)
+var swAlN = f("LensAlias", &isnQB, nil, nil, ks, &ewAlN)
+var sn5C4 = f("Answer", &iIMZB, &mIMZB, nil, kT, &en5C4)
+var s2bnt = s(&i2bnt, &m2bnt, nil, kT, &e2bnt)
+var s3PAg = f("TemplateArn", &iLgdn, nil, &t123, ks, &e3PAg)
+var sUGwc = s(&iUGwc, &mUGwc, nil, kT, &eUGwc)
+var szq6g = f("TemplateArn", &iLgdn, nil, &t123, ks, &ezq6g)
+var srlIF = f("LensAlias", &isnQB, nil, &t123, ks, &erlIF)
+var sdBsU = s(&idBsU, &mdBsU, nil, kT, &edBsU)
+var s6p2l = f("TemplateArn", &iLgdn, nil, nil, ks, &e6p2l)
+var sm6ed = f("LensReview", &iD9x7, &mD9x7, nil, kT, &em6ed)
+var srwxI = s(&irwxI, &mrwxI, nil, kT, &erwxI)
+var sWz1R = f("ReviewTemplate", &ihlhu, &mhlhu, nil, kT, &eWz1R)
+var s36TH = s(&i36TH, &m36TH, nil, kT, &e36TH)
+var syCEN = f("WorkloadId", &i6EQb, nil, &t123, ks, &eyCEN)
+var sSZWa = s(&iSZWa, &mSZWa, nil, kT, &eSZWa)
+var sC15K = f("Workload", &ioSg9, &moSg9, nil, kT, &eC15K)
+var sOxQb = s(&iOxQb, &mOxQb, nil, kT, &eOxQb)
+var sKa7E = f("LensAlias", &isnQB, nil, nil, ks, &eKa7E)
+var sRisH = f("JSONString", &in0YN, nil, nil, ks, &eRisH)
+var s2jPd = f("ClientRequestToken", &idzfO, nil, nil, ks, &e2jPd)
+var sJiJ7 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eJiJ7)
+var shhk7 = s(&ihhk7, &mhhk7, nil, kT, &ehhk7)
+var sNlA5 = f("LensArn", &itL0P, nil, nil, ks, &eNlA5)
+var syfoP = f("Status", &izFTs, &mzFTs, nil, ke, &eyfoP)
+var sfImw = s(&ifImw, &mfImw, nil, kT, &efImw)
+var sXnnO = f("profileArn", &ikA92, nil, &t123, ks, &eXnnO)
+var se5b0 = f("maxResults", &iXYwW, nil, &t137, ki, &ee5b0)
+var sm1V5 = f("nextToken", &iEW8R, nil, &t138, ks, &em1V5)
+var sh0iq = s(&ih0iq, &mh0iq, nil, kT, &eh0iq)
+var sEkCe = f("items", &iiMqS, &miMqS, nil, kL, &eEkCe)
+var s43od = f("nextToken", &iEW8R, nil, nil, ks, &e43od)
+var sAATq = s(&iAATq, &mAATq, nil, kT, &eAATq)
+var szop1 = f("profileArn", &ikA92, nil, &t123, ks, &ezop1)
+var s4Mhm = f("maxResults", &iXYwW, nil, &t137, ki, &e4Mhm)
+var s44HR = f("nextToken", &iEW8R, nil, &t138, ks, &e44HR)
+var s9lUJ = s(&i9lUJ, &m9lUJ, nil, kT, &e9lUJ)
+var sgAn6 = f("items", &iKjkA, &mKjkA, nil, kL, &egAn6)
+var sfiVD = f("nextToken", &iEW8R, nil, nil, ks, &efiVD)
+var sCWqg = s(&iCWqg, &mCWqg, nil, kT, &eCWqg)
+var sVQ9E = f("maxResults", &iXYwW, nil, &t137, ki, &eVQ9E)
+var shn79 = f("nextToken", &iEW8R, nil, &t138, ks, &ehn79)
+var sr6SD = f("state", &iCkc3, &mCkc3, &t139, ke, &er6SD)
+var sDrFA = s(&iDrFA, &mDrFA, nil, kT, &eDrFA)
+var sm5Pw = f("items", &iWmcv, &mWmcv, nil, kL, &em5Pw)
+var sjyeH = f("nextToken", &iEW8R, nil, nil, ks, &ejyeH)
+var sCX7Q = s(&iCX7Q, &mCX7Q, nil, kT, &eCX7Q)
+var s4Y47 = f("maxResults", &iXYwW, nil, &t137, ki, &e4Y47)
+var si6ZC = f("nextToken", &iEW8R, nil, &t138, ks, &ei6ZC)
+var sjFcD = s(&ijFcD, &mjFcD, nil, kT, &ejFcD)
+var sYzTw = f("items", &i4pPH, &m4pPH, nil, kL, &eYzTw)
+var sYfUL = f("nextToken", &iEW8R, nil, nil, ks, &eYfUL)
+var sZ8oa = s(&iZ8oa, &mZ8oa, nil, kT, &eZ8oa)
+var sTjmW = f("profileArn", &ikA92, nil, &t123, ks, &eTjmW)
+var sH8uY = f("recommendationType", &igAdY, &mgAdY, &t140, ke, &eH8uY)
+var sCJkn = f("maxResults", &iXYwW, nil, &t133, ki, &eCJkn)
+var sG9ak = f("nextToken", &iEW8R, nil, &t132, ks, &eG9ak)
+var sWOEp = s(&iWOEp, &mWOEp, nil, kT, &eWOEp)
+var sbIIS = f("items", &iWeim, &mWeim, nil, kL, &ebIIS)
+var sP7cQ = f("nextToken", &iEW8R, nil, nil, ks, &eP7cQ)
+var sjWfa = s(&ijWfa, &mjWfa, nil, kT, &ejWfa)
+var svX6Y = f("recommendationArn", &ioMmc, nil, &t123, ks, &evX6Y)
+var ss3tg = f("type", &iQZ29, &mQZ29, &t141, ke, &es3tg)
+var sYZ7D = f("maxResults", &iXYwW, nil, &t137, ki, &eYZ7D)
+var sZXmH = f("nextToken", &iEW8R, nil, &t138, ks, &eZXmH)
+var shDH0 = s(&ihDH0, &mhDH0, nil, kT, &ehDH0)
+var szWwj = f("items", &ihtAH, &mhtAH, nil, kL, &ezWwj)
+var s6IVJ = f("nextToken", &iEW8R, nil, nil, ks, &e6IVJ)
+var sltaz = s(&iltaz, &mltaz, nil, kT, &eltaz)
+var sbcal = f("profileArn", &ikA92, nil, &t123, ks, &ebcal)
+var soPuD = f("maxResults", &iXYwW, nil, &t137, ki, &eoPuD)
+var sfunu = f("nextToken", &iEW8R, nil, &t138, ks, &efunu)
+var s47oX = f("state", &ikrxp, &mkrxp, &t139, ke, &e47oX)
+var sl7ep = f("pillar", &ihts4, &mhts4, &t142, ke, &el7ep)
+var sQex4 = s(&iQex4, &mQex4, nil, kT, &eQex4)
+var skIVe = f("items", &ivUuV, &mvUuV, nil, kL, &ekIVe)
+var sxjLZ = f("nextToken", &iEW8R, nil, nil, ks, &exjLZ)
+var sNvZC = s(&iNvZC, &mNvZC, nil, kT, &eNvZC)
+var sIiqM = f("WorkloadId", &i6EQb, nil, &t123, ks, &eIiqM)
+var siDRY = f("LensAlias", &isnQB, nil, &t123, ks, &eiDRY)
+var s7hv7 = f("PillarId", &i0pQ0, nil, &t143, ks, &e7hv7)
+var s6IJ6 = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &e6IJ6)
+var shG0A = f("NextToken", &iEW8R, nil, &t132, ks, &ehG0A)
+var s2YI3 = f("MaxResults", &iXYwW, nil, &t133, ki, &e2YI3)
+var s2SGQ = f("QuestionPriority", &iVSsY, &mVSsY, &t144, ke, &e2SGQ)
+var sltoM = s(&iltoM, &mltoM, nil, kT, &eltoM)
+var sT7AR = f("WorkloadId", &i6EQb, nil, nil, ks, &eT7AR)
+var sgQz2 = f("MilestoneNumber", &iJDO7, nil, nil, ki, &egQz2)
+var sm6XP = f("LensAlias", &isnQB, nil, nil, ks, &em6XP)
+var sbfK0 = f("LensArn", &itL0P, nil, nil, ks, &ebfK0)
+var sbY69 = f("AnswerSummaries", &iyb4z, &myb4z, nil, kL, &ebY69)
+var sxtnG = f("NextToken", &iEW8R, nil, nil, ks, &extnG)
+var spWgU = s(&ipWgU, &mpWgU, nil, kT, &epWgU)
+var s4lJj = f("WorkloadId", &i6EQb, nil, &t123, ks, &e4lJj)
+var sSMiP = f("NextToken", &iEW8R, nil, nil, ks, &eSMiP)
+var sKKAD = f("MaxResults", &iXYwW, nil, nil, ki, &eKKAD)
+var sxUf7 = f("LensArn", &itL0P, nil, nil, ks, &exUf7)
+var sqFw0 = f("PillarId", &i0pQ0, nil, nil, ks, &eqFw0)
+var sQUTB = f("QuestionId", &iF2uo, nil, nil, ks, &eQUTB)
+var sFmZW = f("ChoiceId", &iMM7Y, nil, nil, ks, &eFmZW)
+var sPotH = s(&iPotH, &mPotH, nil, kT, &ePotH)
+var sovHr = f("CheckDetails", &iOmQF, &mOmQF, nil, kL, &eovHr)
+var s7zVU = f("NextToken", &iEW8R, nil, nil, ks, &e7zVU)
+var s4Fja = s(&i4Fja, &m4Fja, nil, kT, &e4Fja)
+var sZQFt = f("WorkloadId", &i6EQb, nil, &t123, ks, &eZQFt)
+var s4TMw = f("NextToken", &iEW8R, nil, nil, ks, &e4TMw)
+var szbEI = f("MaxResults", &iXYwW, nil, nil, ki, &ezbEI)
+var sVpkU = f("LensArn", &itL0P, nil, nil, ks, &eVpkU)
+var sdRzg = f("PillarId", &i0pQ0, nil, nil, ks, &edRzg)
+var sPKQS = f("QuestionId", &iF2uo, nil, nil, ks, &ePKQS)
+var sw6az = f("ChoiceId", &iMM7Y, nil, nil, ks, &ew6az)
+var sPWV0 = s(&iPWV0, &mPWV0, nil, kT, &ePWV0)
+var sJWy4 = f("CheckSummaries", &iTcKq, &mTcKq, nil, kL, &eJWy4)
+var sMuAv = f("NextToken", &iEW8R, nil, nil, ks, &eMuAv)
+var sjZSx = s(&ijZSx, &mjZSx, nil, kT, &ejZSx)
+var sDUXO = f("NextToken", &iEW8R, nil, &t132, ks, &eDUXO)
+var sL73u = f("MaxResults", &iXYwW, nil, &t133, ki, &eL73u)
+var sz5Kg = f("LensType", &inG1p, &mnG1p, &t145, ke, &ez5Kg)
+var sOGut = f("LensStatus", &iItYj, &mItYj, &t125, ke, &eOGut)
+var svxFr = f("LensName", &ieNRy, nil, &t146, ks, &evxFr)
+var s6i5a = s(&i6i5a, &m6i5a, nil, kT, &e6i5a)
+var sIxPS = f("LensSummaries", &iwjOj, &mwjOj, nil, kL, &eIxPS)
+var sdJYw = f("NextToken", &iEW8R, nil, nil, ks, &edJYw)
+var sa4AF = s(&ia4AF, &ma4AF, nil, kT, &ea4AF)
+var slZgf = f("WorkloadId", &i6EQb, nil, &t123, ks, &elZgf)
+var s5SeR = f("LensAlias", &isnQB, nil, &t123, ks, &e5SeR)
+var sYu6X = f("PillarId", &i0pQ0, nil, &t143, ks, &eYu6X)
+var s36A8 = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &e36A8)
+var sQECY = f("NextToken", &iEW8R, nil, &t132, ks, &eQECY)
+var spUKY = f("MaxResults", &iXYwW, nil, &t133, ki, &epUKY)
+var suC4J = f("QuestionPriority", &iVSsY, &mVSsY, &t144, ke, &euC4J)
+var srByv = s(&irByv, &mrByv, nil, kT, &erByv)
+var sLxJH = f("WorkloadId", &i6EQb, nil, nil, ks, &eLxJH)
+var swWxQ = f("MilestoneNumber", &iJDO7, nil, nil, ki, &ewWxQ)
+var siGp9 = f("LensAlias", &isnQB, nil, nil, ks, &eiGp9)
+var sjQ1q = f("LensArn", &itL0P, nil, nil, ks, &ejQ1q)
+var sY2wx = f("ImprovementSummaries", &icwRY, &mcwRY, nil, kL, &eY2wx)
+var seNN2 = f("NextToken", &iEW8R, nil, nil, ks, &eeNN2)
+var sQlWQ = s(&iQlWQ, &mQlWQ, nil, kT, &eQlWQ)
+var siY5P = f("WorkloadId", &i6EQb, nil, &t123, ks, &eiY5P)
+var s2mwD = f("MilestoneNumber", &iJDO7, nil, &t129, ki, &e2mwD)
+var s96a0 = f("NextToken", &iEW8R, nil, &t132, ks, &e96a0)
+var skTzN = f("MaxResults", &iXYwW, nil, &t133, ki, &ekTzN)
+var sEGi7 = s(&iEGi7, &mEGi7, nil, kT, &eEGi7)
+var s3Nzp = f("WorkloadId", &i6EQb, nil, nil, ks, &e3Nzp)
+var s1gLn = f("MilestoneNumber", &iJDO7, nil, nil, ki, &e1gLn)
+var s36ux = f("LensReviewSummaries", &iEFXB, &mEFXB, nil, kL, &e36ux)
+var sFsNQ = f("NextToken", &iEW8R, nil, nil, ks, &eFsNQ)
+var s1b0P = s(&i1b0P, &m1b0P, nil, kT, &e1b0P)
+var s8Xo6 = f("LensAlias", &isnQB, nil, &t123, ks, &e8Xo6)
+var s9FHU = f("SharedWithPrefix", &izU25, nil, &t147, ks, &e9FHU)
+var sVyCd = f("NextToken", &iEW8R, nil, &t132, ks, &eVyCd)
+var sadjT = f("MaxResults", &iXYwW, nil, &t133, ki, &eadjT)
+var s0L1j = f("Status", &iaYu0, &maYu0, &t148, ke, &e0L1j)
+var sWiUR = s(&iWiUR, &mWiUR, nil, kT, &eWiUR)
+var s0Nej = f("LensShareSummaries", &iQ5yy, &mQ5yy, nil, kL, &e0Nej)
+var svM0d = f("NextToken", &iEW8R, nil, nil, ks, &evM0d)
+var sYPDZ = s(&iYPDZ, &mYPDZ, nil, kT, &eYPDZ)
+var sNeC7 = f("WorkloadId", &i6EQb, nil, &t123, ks, &eNeC7)
+var sqCFE = f("NextToken", &iEW8R, nil, nil, ks, &eqCFE)
+var suyuW = f("MaxResults", &iXYwW, nil, nil, ki, &euyuW)
+var sfZIQ = s(&ifZIQ, &mfZIQ, nil, kT, &efZIQ)
+var sEN0j = f("WorkloadId", &i6EQb, nil, nil, ks, &eEN0j)
+var sNSHl = f("MilestoneSummaries", &ir8z9, &mr8z9, nil, kL, &eNSHl)
+var s3vVu = f("NextToken", &iEW8R, nil, nil, ks, &e3vVu)
+var s0qxh = s(&i0qxh, &m0qxh, nil, kT, &e0qxh)
+var suuJe = f("WorkloadId", &i6EQb, nil, nil, ks, &euuJe)
+var sGXnp = f("NextToken", &iEW8R, nil, nil, ks, &eGXnp)
+var sE2U4 = f("MaxResults", &iXYwW, nil, nil, ki, &eE2U4)
+var sbL0o = f("ResourceArn", &iL3Ec, nil, nil, ks, &ebL0o)
+var sSCRx = s(&iSCRx, &mSCRx, nil, kT, &eSCRx)
+var sAO0m = f("NotificationSummaries", &ivy34, &mvy34, nil, kL, &eAO0m)
+var s9Kj6 = f("NextToken", &iEW8R, nil, nil, ks, &e9Kj6)
+var sjcDW = s(&ijcDW, &mjcDW, nil, kT, &ejcDW)
+var sJXQA = f("WorkloadId", &i6EQb, nil, &t149, ks, &eJXQA)
+var sLzkI = f("NextToken", &iEW8R, nil, &t132, ks, &eLzkI)
+var s4NEi = f("MaxResults", &iXYwW, nil, &t133, ki, &e4NEi)
+var sQnwV = s(&iQnwV, &mQnwV, nil, kT, &eQnwV)
+var sobLx = f("NotificationSummaries", &ilvre, &mlvre, nil, kL, &eobLx)
+var s177Z = f("NextToken", &iEW8R, nil, nil, ks, &e177Z)
+var sDe1j = s(&iDe1j, &mDe1j, nil, kT, &eDe1j)
+var sP4xh = f("ProfileArn", &irsvF, nil, &t123, ks, &eP4xh)
+var s0fTQ = f("SharedWithPrefix", &izU25, nil, &t147, ks, &e0fTQ)
+var sy7IO = f("NextToken", &iEW8R, nil, &t132, ks, &ey7IO)
+var stnD9 = f("MaxResults", &iXYwW, nil, &t133, ki, &etnD9)
+var sfZYd = f("Status", &iaYu0, &maYu0, &t148, ke, &efZYd)
+var sV15V = s(&iV15V, &mV15V, nil, kT, &eV15V)
+var sV2q1 = f("ProfileShareSummaries", &iSZIK, &mSZIK, nil, kL, &eV2q1)
+var sL4Xx = f("NextToken", &iEW8R, nil, nil, ks, &eL4Xx)
+var svhGr = s(&ivhGr, &mvhGr, nil, kT, &evhGr)
+var sldz5 = f("ProfileNamePrefix", &i0KMg, nil, &t150, ks, &eldz5)
+var se05m = f("ProfileOwnerType", &iRsPj, &mRsPj, &t151, ke, &ee05m)
+var s7CIM = f("NextToken", &iEW8R, nil, &t132, ks, &e7CIM)
+var sn1eB = f("MaxResults", &iXYwW, nil, &t133, ki, &en1eB)
+var s3jwj = s(&i3jwj, &m3jwj, nil, kT, &e3jwj)
+var sGJ7f = f("ProfileSummaries", &ilNJH, &mlNJH, nil, kL, &eGJ7f)
+var so8g4 = f("NextToken", &iEW8R, nil, nil, ks, &eo8g4)
+var schZk = s(&ichZk, &mchZk, nil, kT, &echZk)
+var srVuO = f("TemplateArn", &iLgdn, nil, &t123, ks, &erVuO)
+var sbvMQ = f("LensAlias", &isnQB, nil, &t123, ks, &ebvMQ)
+var sbtCm = f("PillarId", &i0pQ0, nil, &t143, ks, &ebtCm)
+var sAWiH = f("NextToken", &iEW8R, nil, &t132, ks, &eAWiH)
+var sxSPo = f("MaxResults", &iXYwW, nil, &t133, ki, &exSPo)
+var sHoVl = s(&iHoVl, &mHoVl, nil, kT, &eHoVl)
+var suJHN = f("TemplateArn", &iLgdn, nil, nil, ks, &euJHN)
+var sq80a = f("LensAlias", &isnQB, nil, nil, ks, &eq80a)
+var s2IUj = f("AnswerSummaries", &iKwYv, &mKwYv, nil, kL, &e2IUj)
+var scYH5 = f("NextToken", &iEW8R, nil, nil, ks, &ecYH5)
+var shZNE = s(&ihZNE, &mhZNE, nil, kT, &ehZNE)
+var s9Vcx = f("NextToken", &iEW8R, nil, &t132, ks, &e9Vcx)
+var sDQLC = f("MaxResults", &iXYwW, nil, &t133, ki, &eDQLC)
+var se15w = s(&ie15w, &me15w, nil, kT, &ee15w)
+var sOIdU = f("ReviewTemplates", &iWzjY, &mWzjY, nil, kL, &eOIdU)
+var sYGZM = f("NextToken", &iEW8R, nil, nil, ks, &eYGZM)
+var spfvN = s(&ipfvN, &mpfvN, nil, kT, &epfvN)
+var sdVLd = f("WorkloadNamePrefix", &iPJAA, nil, &t152, ks, &edVLd)
+var sI09Q = f("LensNamePrefix", &if2oh, nil, &t153, ks, &eI09Q)
+var sgey4 = f("ShareResourceType", &iI01S, &mI01S, &t154, ke, &egey4)
+var sWvsA = f("NextToken", &iEW8R, nil, &t132, ks, &eWvsA)
+var sG5te = f("MaxResults", &iXYwW, nil, &t133, ki, &eG5te)
+var s5rmm = f("ProfileNamePrefix", &i0KMg, nil, &t150, ks, &e5rmm)
+var sql7D = f("TemplateNamePrefix", &iddPD, nil, &t155, ks, &eql7D)
+var sPv9N = s(&iPv9N, &mPv9N, nil, kT, &ePv9N)
+var suShL = f("ShareInvitationSummaries", &izxt0, &mzxt0, nil, kL, &euShL)
+var sAakv = f("NextToken", &iEW8R, nil, nil, ks, &eAakv)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sOl05 = f("WorkloadArn", &iFFlI, nil, &t123, ks, &eOl05)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &i3suJ, &m3suJ, nil, kM, &ei1yv)
+var shVpQ = s(&ihVpQ, &mhVpQ, nil, kT, &ehVpQ)
+var syoTx = f("TemplateArn", &iLgdn, nil, &t123, ks, &eyoTx)
+var sqUQv = f("SharedWithPrefix", &izU25, nil, &t147, ks, &eqUQv)
+var sTVhm = f("NextToken", &iEW8R, nil, &t132, ks, &eTVhm)
+var sVBQw = f("MaxResults", &iXYwW, nil, &t133, ki, &eVBQw)
+var sL8Cm = f("Status", &iaYu0, &maYu0, &t148, ke, &eL8Cm)
+var sQlzG = s(&iQlzG, &mQlzG, nil, kT, &eQlzG)
+var sktuN = f("TemplateArn", &iLgdn, nil, nil, ks, &ektuN)
+var s7q4S = f("TemplateShareSummaries", &idElL, &mdElL, nil, kL, &e7q4S)
+var stkuq = f("NextToken", &iEW8R, nil, nil, ks, &etkuq)
+var saP5s = s(&iaP5s, &maP5s, nil, kT, &eaP5s)
+var s95Wk = f("WorkloadId", &i6EQb, nil, &t123, ks, &e95Wk)
+var sPnT9 = f("SharedWithPrefix", &izU25, nil, &t147, ks, &ePnT9)
+var sSsu2 = f("NextToken", &iEW8R, nil, &t132, ks, &eSsu2)
+var sT1v9 = f("MaxResults", &iXYwW, nil, &t133, ki, &eT1v9)
+var s7h0X = f("Status", &iaYu0, &maYu0, &t148, ke, &e7h0X)
+var s76w8 = s(&i76w8, &m76w8, nil, kT, &e76w8)
+var sWDcT = f("WorkloadId", &i6EQb, nil, nil, ks, &eWDcT)
+var sl6r2 = f("WorkloadShareSummaries", &iMwva, &mMwva, nil, kL, &el6r2)
+var szS3F = f("NextToken", &iEW8R, nil, nil, ks, &ezS3F)
+var so6oX = s(&io6oX, &mo6oX, nil, kT, &eo6oX)
+var smoYR = f("WorkloadNamePrefix", &iPJAA, nil, nil, ks, &emoYR)
+var s45HP = f("NextToken", &iEW8R, nil, nil, ks, &e45HP)
+var sNP93 = f("MaxResults", &iXYwW, nil, nil, ki, &eNP93)
+var sY5yN = s(&iY5yN, &mY5yN, nil, kT, &eY5yN)
+var sQxzk = f("WorkloadSummaries", &i0oa3, &m0oa3, nil, kL, &eQxzk)
+var sTFbb = f("NextToken", &iEW8R, nil, nil, ks, &eTFbb)
+var sR4m6 = s(&iR4m6, &mR4m6, nil, kT, &eR4m6)
+var szBQX = f("preferences", &iHXOL, &mHXOL, nil, kL, &ezBQX)
+var sXoWE = s(&iXoWE, nil, nil, kT, &eXoWE)
+var siAP4 = s(&iiAP4, &miAP4, nil, kT, &eiAP4)
+var sCrnD = f("profileArn", &ikA92, nil, &t123, ks, &eCrnD)
+var sOTUp = f("policy", &iWtiW, nil, nil, ks, &eOTUp)
+var shXXD = s(&ihXXD, nil, nil, kT, &ehXXD)
+var s9I0X = s(&i9I0X, &m9I0X, nil, kT, &e9I0X)
+var sF9tm = f("recommendationArn", &ioMmc, nil, &t123, ks, &eF9tm)
+var sAIKd = f("type", &imk3T, &mmk3T, nil, ke, &eAIKd)
+var s0tgW = f("feedbackCategory", &iVG26, &mVG26, nil, ke, &e0tgW)
+var sl8cR = f("comments", &ioSOf, nil, &t114, ks, &el8cR)
+var soril = s(&ioril, nil, nil, kT, &eoril)
+var sKPpq = s(&iKPpq, &mKPpq, nil, kT, &eKPpq)
+var sujXu = f("recommendationArn", &ioMmc, nil, &t123, ks, &eujXu)
+var sMmDv = f("policy", &iWtiW, nil, nil, ks, &eMmDv)
+var sIRZt = s(&iIRZt, nil, nil, kT, &eIRZt)
+var s06Ei = s(&i06Ei, &m06Ei, nil, kT, &e06Ei)
+var sc2kq = f("reportId", &iInXU, nil, &t123, ks, &ec2kq)
+var sZgSA = f("format", &iMnYf, &mMnYf, nil, ke, &eZgSA)
+var s91a4 = f("bucketArn", &iNCdc, nil, nil, ks, &e91a4)
+var seJki = f("objectKey", &iTKO7, nil, nil, ks, &eeJki)
+var sKRMm = s(&iKRMm, &mKRMm, nil, kT, &eKRMm)
+var sLU8p = f("deliveredTo", &pString, nil, nil, ks, &eLU8p)
+var sS4kp = s(&iS4kp, &mS4kp, nil, kT, &eS4kp)
+var smuYM = f("profileArn", &ikA92, nil, &t123, ks, &emuYM)
+var snzrq = f("types", &ieRg1, &meRg1, nil, kL, &enzrq)
+var sekYm = f("name", &pString, nil, nil, ks, &eekYm)
+var sEXlt = f("additionalContext", &iPJo8, nil, &t114, kd, &eEXlt)
+var sVSdn = f("scope", &iJYTT, &mJYTT, nil, kT, &eVSdn)
+var skeHq = s(&ikeHq, &mkeHq, nil, kT, &ekeHq)
+var svNou = f("id", &iInXU, nil, nil, ks, &evNou)
+var siNCJ = f("profileArn", &ikA92, nil, nil, ks, &eiNCJ)
+var stCMh = f("name", &pString, nil, nil, ks, &etCMh)
+var sUj8X = f("status", &i5aQU, &m5aQU, nil, ke, &eUj8X)
+var soDBy = f("estimatedCompletionTime", &pTimestamp, nil, &t115, kt, &eoDBy)
+var sLcQg = f("createdBy", &pString, nil, nil, ks, &eLcQg)
+var sajow = f("createdAt", &pTimestamp, nil, &t115, kt, &eajow)
+var sWqNr = f("lastModifiedBy", &pString, nil, nil, ks, &eWqNr)
+var sFk8g = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &eFk8g)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var smyOU = f("WorkloadArn", &iFFlI, nil, &t123, ks, &emyOU)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var s57Ov = f("WorkloadArn", &iFFlI, nil, &t123, ks, &e57Ov)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, &t156, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sypef = s(&iypef, &mypef, nil, kT, &eypef)
+var sklv8 = f("clientToken", &pString, nil, nil, ks, &eklv8)
+var sJwpd = f("profileArn", &ikA92, nil, &t123, ks, &eJwpd)
+var sI9gl = f("id", &iInXU, nil, &t123, ks, &eI9gl)
+var srd4H = f("title", &ioSOf, nil, &t114, ks, &erd4H)
+var sMp8b = f("content", &iKO8y, &mKO8y, nil, kT, &eMp8b)
+var sDGXK = s(&iDGXK, &mDGXK, nil, kT, &eDGXK)
+var sy6q6 = f("context", &iDflk, &mDflk, nil, kT, &ey6q6)
+var sf9Vt = s(&if9Vt, &mf9Vt, nil, kT, &ef9Vt)
+var sprUu = f("clientToken", &pString, nil, nil, ks, &eprUu)
+var s0tWX = f("profileArn", &ikA92, nil, &t123, ks, &e0tWX)
+var saGUJ = f("id", &iInXU, nil, &t123, ks, &eaGUJ)
+var seBLm = f("pillars", &iyeN6, &myeN6, nil, kL, &eeBLm)
+var s32Ws = f("title", &ioSOf, nil, &t114, ks, &e32Ws)
+var solzX = f("description", &ioSOf, nil, &t114, ks, &eolzX)
+var s6V9g = s(&i6V9g, &m6V9g, nil, kT, &e6V9g)
+var sL1yL = f("goal", &iZ1bS, &mZ1bS, nil, kT, &eL1yL)
+var sNgtW = s(&iNgtW, &mNgtW, nil, kT, &eNgtW)
+var sO8G2 = f("clientToken", &pString, nil, nil, ks, &eO8G2)
+var saIZh = f("profileArn", &ikA92, nil, &t123, ks, &eaIZh)
+var ssE4z = f("displayName", &ioSOf, nil, &t114, ks, &esE4z)
+var sLKXo = f("description", &ioSOf, nil, &t114, ks, &eLKXo)
+var s4yRI = f("businessOverview", &ioSOf, nil, &t114, ks, &e4yRI)
+var sdeM0 = f("pillars", &iyeN6, &myeN6, nil, kL, &edeM0)
+var sv0No = f("deletionProtection", &pBoolean, nil, nil, kz, &ev0No)
+var sUkLE = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &eUkLE)
+var sbgjW = s(&ibgjW, &mbgjW, nil, kT, &ebgjW)
+var sSArI = f("name", &pString, nil, nil, ks, &eSArI)
+var snGN8 = f("displayName", &ioSOf, nil, &t114, ks, &enGN8)
+var sF5Mt = f("description", &ioSOf, nil, &t114, ks, &eF5Mt)
+var sw1LF = f("businessOverview", &ioSOf, nil, &t114, ks, &ew1LF)
+var sqknN = f("pillars", &iyeN6, &myeN6, nil, kL, &eqknN)
+var s3MZr = f("deletionProtection", &pBoolean, nil, nil, kz, &e3MZr)
+var s0j5X = f("organizationId", &pString, nil, nil, ks, &e0j5X)
+var sn81B = f("organizationalAggregationConfiguration", &ika2O, &mka2O, nil, kT, &en81B)
+var sl9hb = f("arn", &ikA92, nil, nil, ks, &el9hb)
+var sg9i6 = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &eg9i6)
+var siayo = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &eiayo)
+var sVBzl = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &eVBzl)
+var svdLp = f("createdBy", &pString, nil, nil, ks, &evdLp)
+var sXdZ1 = f("createdAt", &pTimestamp, nil, &t115, kt, &eXdZ1)
+var suiun = f("lastModifiedBy", &pString, nil, nil, ks, &euiun)
+var sgFGX = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &egFGX)
+var sI5KN = s(&iI5KN, &mI5KN, nil, kT, &eI5KN)
+var se5Hp = f("clientToken", &pString, nil, nil, ks, &ee5Hp)
+var sKlX9 = f("profileArn", &ikA92, nil, &t123, ks, &eKlX9)
+var syoX5 = f("displayName", &ioSOf, nil, &t114, ks, &eyoX5)
+var sokRX = f("description", &ioSOf, nil, &t114, ks, &eokRX)
+var s6HTW = f("executionRoleArn", &iRsV6, nil, nil, ks, &e6HTW)
+var sMcNf = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &eMcNf)
+var sEoBx = f("businessOverview", &ioSOf, nil, &t114, ks, &eEoBx)
+var sZEv6 = f("pillars", &iyeN6, &myeN6, nil, kL, &eZEv6)
+var s8VrI = f("deletionProtection", &pBoolean, nil, nil, kz, &e8VrI)
+var sQ8et = s(&iQ8et, &mQ8et, nil, kT, &eQ8et)
+var sN1II = f("name", &pString, nil, nil, ks, &eN1II)
+var sgkQs = f("displayName", &ioSOf, nil, &t114, ks, &egkQs)
+var sMTLJ = f("description", &ioSOf, nil, &t114, ks, &eMTLJ)
+var sc83U = f("businessOverview", &ioSOf, nil, &t114, ks, &ec83U)
+var sqHNx = f("pillars", &iyeN6, &myeN6, nil, kL, &eqHNx)
+var srKjG = f("deletionProtection", &pBoolean, nil, nil, kz, &erKjG)
+var suOpX = f("executionRoleArn", &iRsV6, nil, nil, ks, &euOpX)
+var sLZ9o = f("aggregationConfiguration", &iOwrr, &mOwrr, nil, kL, &eLZ9o)
+var se1gt = f("arn", &ikA92, nil, nil, ks, &ee1gt)
+var sG7EC = f("eligibleForScheduledGeneration", &pBoolean, nil, nil, kz, &eG7EC)
+var sEBuX = f("eligibleForArchitectureGeneration", &pBoolean, nil, nil, kz, &eEBuX)
+var seAay = f("fieldErrors", &iFDdT, &mFDdT, nil, kM, &eeAay)
+var sA0Du = f("createdBy", &pString, nil, nil, ks, &eA0Du)
+var sFxrb = f("createdAt", &pTimestamp, nil, &t115, kt, &eFxrb)
+var sM0ZB = f("lastModifiedBy", &pString, nil, nil, ks, &eM0ZB)
+var skl3v = f("lastModifiedAt", &pTimestamp, nil, &t115, kt, &ekl3v)
+var sjcMe = s(&ijcMe, &mjcMe, nil, kT, &ejcMe)
+var sAwcQ = f("recommendationArn", &ioMmc, nil, &t123, ks, &eAwcQ)
+var s0CMt = f("status", &iAfzS, &mAfzS, nil, ke, &e0CMt)
+var se9c4 = f("updateReason", &ioSOf, nil, &t114, ks, &ee9c4)
+var sZAfW = s(&iZAfW, nil, nil, kT, &eZAfW)
+var sMkzF = s(&iMkzF, &mMkzF, nil, kT, &eMkzF)
+var sqgEe = f("WorkloadId", &i6EQb, nil, &t123, ks, &eqgEe)
+var sPa3b = f("LensAlias", &isnQB, nil, &t123, ks, &ePa3b)
+var sxj8h = f("QuestionId", &iF2uo, nil, &t123, ks, &exj8h)
+var sYZ64 = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &eYZ64)
+var sTrGW = f("ChoiceUpdates", &iyzHi, &myzHi, nil, kM, &eTrGW)
+var suavU = f("Notes", &it7ph, nil, nil, ks, &euavU)
+var s5aqA = f("IsApplicable", &iZrei, nil, nil, kz, &e5aqA)
+var sYAQl = f("Reason", &iSjPq, &mSjPq, nil, ke, &eYAQl)
+var sLJ1O = s(&iLJ1O, &mLJ1O, nil, kT, &eLJ1O)
+var sWw4W = f("WorkloadId", &i6EQb, nil, nil, ks, &eWw4W)
+var sLJQ9 = f("LensAlias", &isnQB, nil, nil, ks, &eLJQ9)
+var sN2Km = f("LensArn", &itL0P, nil, nil, ks, &eN2Km)
+var sdty4 = f("Answer", &iAu5A, &mAu5A, nil, kT, &edty4)
+var sqIaW = s(&iqIaW, &mqIaW, nil, kT, &eqIaW)
+var sJ2vR = f("OrganizationSharingStatus", &i5boP, &m5boP, nil, ke, &eJ2vR)
+var su3nu = f("DiscoveryIntegrationStatus", &igrvT, &mgrvT, nil, ke, &eu3nu)
+var sIbKk = f("JiraConfiguration", &ikvR0, &mkvR0, nil, kT, &eIbKk)
+var sAKuk = s(&iAKuk, &mAKuk, nil, kT, &eAKuk)
+var sE08Z = f("WorkloadId", &i6EQb, nil, &t123, ks, &eE08Z)
+var sBG6E = f("ClientRequestToken", &idzfO, nil, nil, ks, &eBG6E)
+var s8I1n = f("IntegratingService", &iptBU, &mptBU, nil, ke, &e8I1n)
+var segPX = s(&iegPX, &megPX, nil, kT, &eegPX)
+var seOMu = f("WorkloadId", &i6EQb, nil, &t123, ks, &eeOMu)
+var sdKCq = f("LensAlias", &isnQB, nil, &t123, ks, &edKCq)
+var sMRR0 = f("LensNotes", &it7ph, nil, nil, ks, &eMRR0)
+var smLaS = f("PillarNotes", &ir9CT, &mr9CT, nil, kM, &emLaS)
+var s3Y6g = f("JiraConfiguration", &imij6, &mmij6, nil, kT, &e3Y6g)
+var smfy0 = s(&imfy0, &mmfy0, nil, kT, &emfy0)
+var s8DSA = f("WorkloadId", &i6EQb, nil, nil, ks, &e8DSA)
+var sEdnR = f("LensReview", &iedhL, &medhL, nil, kT, &eEdnR)
+var sFQHP = s(&iFQHP, &mFQHP, nil, kT, &eFQHP)
+var stFPs = f("ProfileArn", &irsvF, nil, &t123, ks, &etFPs)
+var sgEqD = f("ProfileDescription", &iJ7m7, nil, nil, ks, &egEqD)
+var sK1vi = f("ProfileQuestions", &ivi13, &mvi13, nil, kL, &eK1vi)
+var sbjPZ = s(&ibjPZ, &mbjPZ, nil, kT, &ebjPZ)
+var s3831 = f("Profile", &iOwWu, &mOwWu, nil, kT, &e3831)
+var smRor = s(&imRor, &mmRor, nil, kT, &emRor)
+var sWXXq = f("TemplateArn", &iLgdn, nil, &t123, ks, &eWXXq)
+var si440 = f("LensAlias", &isnQB, nil, &t123, ks, &ei440)
+var s20LN = f("QuestionId", &iF2uo, nil, &t123, ks, &e20LN)
+var sTrar = f("SelectedChoices", &itD4q, &mtD4q, nil, kL, &eTrar)
+var sI8Mp = f("ChoiceUpdates", &iyzHi, &myzHi, nil, kM, &eI8Mp)
+var sCZ9h = f("Notes", &it7ph, nil, nil, ks, &eCZ9h)
+var sP3Yf = f("IsApplicable", &iZrei, nil, nil, kz, &eP3Yf)
+var sqw7g = f("Reason", &iSjPq, &mSjPq, nil, ke, &eqw7g)
+var sY6jM = s(&iY6jM, &mY6jM, nil, kT, &eY6jM)
+var sXP16 = f("TemplateArn", &iLgdn, nil, nil, ks, &eXP16)
+var stHl3 = f("LensAlias", &isnQB, nil, nil, ks, &etHl3)
+var sSDxH = f("Answer", &iIMZB, &mIMZB, nil, kT, &eSDxH)
+var swwgC = s(&iwwgC, &mwwgC, nil, kT, &ewwgC)
+var sL5OV = f("TemplateArn", &iLgdn, nil, &t123, ks, &eL5OV)
+var sEQLa = f("TemplateName", &ikExS, nil, nil, ks, &eEQLa)
+var sc7BI = f("Description", &idMg2, nil, nil, ks, &ec7BI)
+var sYzfa = f("Notes", &it7ph, nil, nil, ks, &eYzfa)
+var sdtGH = f("LensesToAssociate", &ivHJW, &mvHJW, nil, kL, &edtGH)
+var s28oq = f("LensesToDisassociate", &ivHJW, &mvHJW, nil, kL, &e28oq)
+var sje0D = s(&ije0D, &mje0D, nil, kT, &eje0D)
+var s8LZ8 = f("TemplateArn", &iLgdn, nil, &t123, ks, &e8LZ8)
+var syiIN = f("LensAlias", &isnQB, nil, &t123, ks, &eyiIN)
+var sQSJ9 = f("LensNotes", &it7ph, nil, nil, ks, &eQSJ9)
+var sU0CQ = f("PillarNotes", &ir9CT, &mr9CT, nil, kM, &eU0CQ)
+var sf5Y8 = s(&if5Y8, &mf5Y8, nil, kT, &ef5Y8)
+var sl3BV = f("TemplateArn", &iLgdn, nil, nil, ks, &el3BV)
+var s7iGi = f("LensReview", &iD9x7, &mD9x7, nil, kT, &e7iGi)
+var sDcjN = s(&iDcjN, &mDcjN, nil, kT, &eDcjN)
+var sc876 = f("ReviewTemplate", &ihlhu, &mhlhu, nil, kT, &ec876)
+var sK6QX = s(&iK6QX, &mK6QX, nil, kT, &eK6QX)
+var sqxFq = f("ShareInvitationId", &iJjcE, nil, &t123, ks, &eqxFq)
+var scU2o = f("ShareInvitationAction", &iWFO3, &mWFO3, nil, ke, &ecU2o)
+var sfxX3 = s(&ifxX3, &mfxX3, nil, kT, &efxX3)
+var sUr7z = f("ShareInvitation", &ilR3M, &mlR3M, nil, kT, &eUr7z)
+var sE3S9 = s(&iE3S9, &mE3S9, nil, kT, &eE3S9)
+var st3Zq = f("WorkloadId", &i6EQb, nil, &t123, ks, &et3Zq)
+var s8Ycr = f("WorkloadName", &ijAWz, nil, nil, ks, &e8Ycr)
+var sacre = f("Description", &iVrxC, nil, nil, ks, &eacre)
+var stl8i = f("Environment", &ic5hZ, &mc5hZ, nil, ke, &etl8i)
+var s8O9g = f("AccountIds", &ilbQ8, &mlbQ8, nil, kL, &e8O9g)
+var s8ppJ = f("AwsRegions", &ifbWc, &mfbWc, nil, kL, &e8ppJ)
+var s5uWI = f("NonAwsRegions", &ikxht, &mkxht, nil, kL, &e5uWI)
+var s70uP = f("PillarPriorities", &iNxvm, &mNxvm, nil, kL, &e70uP)
+var sWjEi = f("ArchitecturalDesign", &iOw8L, nil, nil, ks, &eWjEi)
+var sRFAE = f("ReviewOwner", &iwWtS, nil, nil, ks, &eRFAE)
+var s9Lqi = f("IsReviewOwnerUpdateAcknowledged", &iHIHC, nil, nil, kz, &e9Lqi)
+var s6t8A = f("IndustryType", &iEDni, nil, nil, ks, &e6t8A)
+var sWwuZ = f("Industry", &if4xN, nil, nil, ks, &eWwuZ)
+var swbD6 = f("Notes", &it7ph, nil, nil, ks, &ewbD6)
+var sqZ6z = f("ImprovementStatus", &iJE58, &mJE58, nil, ke, &eqZ6z)
+var sQ5Or = f("DiscoveryConfig", &iToXi, &mToXi, nil, kT, &eQ5Or)
+var sTkE6 = f("Applications", &i1eS5, &m1eS5, nil, kL, &eTkE6)
+var snv7R = f("JiraConfiguration", &i788J, &m788J, nil, kT, &env7R)
+var sj5I4 = s(&ij5I4, &mj5I4, nil, kT, &ej5I4)
+var sYWqQ = f("Workload", &ioSg9, &moSg9, nil, kT, &eYWqQ)
+var sW2f7 = s(&iW2f7, &mW2f7, nil, kT, &eW2f7)
+var s1bA3 = f("ShareId", &ir0eE, nil, &t123, ks, &e1bA3)
+var sEYgU = f("WorkloadId", &i6EQb, nil, &t123, ks, &eEYgU)
+var sUDhR = f("PermissionType", &iPCz4, &mPCz4, nil, ke, &eUDhR)
+var sMefs = s(&iMefs, &mMefs, nil, kT, &eMefs)
+var sLVjK = f("WorkloadId", &i6EQb, nil, nil, ks, &eLVjK)
+var sHo44 = f("WorkloadShare", &i9jvG, &m9jvG, nil, kT, &eHo44)
+var sahgS = s(&iahgS, &mahgS, nil, kT, &eahgS)
+var sBIpA = f("WorkloadId", &i6EQb, nil, &t123, ks, &eBIpA)
+var sDiwp = f("LensAlias", &isnQB, nil, &t123, ks, &eDiwp)
+var sp3Sx = f("MilestoneName", &iD4TU, nil, nil, ks, &ep3Sx)
+var sHGeV = f("ClientRequestToken", &idzfO, nil, nil, ks, &eHGeV)
+var sSVHs = s(&iSVHs, &mSVHs, nil, kT, &eSVHs)
+var s1i89 = f("WorkloadId", &i6EQb, nil, &t123, ks, &e1i89)
+var sfEN1 = f("ProfileArn", &irsvF, nil, &t123, ks, &efEN1)
+var stapu = f("MilestoneName", &iD4TU, nil, nil, ks, &etapu)
+var s2vW0 = f("ClientRequestToken", &idzfO, nil, nil, ks, &e2vW0)
+var s5NuM = s(&i5NuM, &m5NuM, nil, kT, &e5NuM)
+var sYzVI = f("TemplateArn", &iLgdn, nil, &t123, ks, &eYzVI)
+var sK6xt = f("LensAlias", &isnQB, nil, &t123, ks, &eK6xt)
+var s58Fp = f("ClientRequestToken", &idzfO, nil, nil, ks, &e58Fp)
+
+var AssociateLenses = &sHHzU
+
+var AssociateProfiles = &srItP
+
+var CreateAgentBasicProfile = &sGsHS
+
+var CreateAgentContext = &sdTXV
+
+var CreateAgentGoal = &skw3b
+
+var CreateAgentOrganizationalProfile = &syf4b
+
+var CreateAgentOrganizationalReport = &sRDzR
+
+var CreateAgentProfile = &swsft
+
+var CreateLensShare = &sWNXY
+
+var CreateLensVersion = &sqDcQ
+
+var CreateMilestone = &sVRU3
+
+var CreateProfile = &swyJI
+
+var CreateProfileShare = &sziF9
+
+var CreateReviewTemplate = &sdWF1
+
+var CreateTemplateShare = &sM0fS
+
+var CreateWorkload = &sYV5G
+
+var CreateWorkloadShare = &si9lb
+
+var DeleteAgentContext = &sVSvP
+
+var DeleteAgentGoal = &sS2MV
+
+var DeleteAgentOrganizationalReport = &sxuLW
+
+var DeleteAgentProfile = &sx0hO
+
+var DeleteAgentProfilePolicy = &st2LE
+
+var DeleteAgentRecommendationPolicy = &sN3dD
+
+var DeleteLens = &sRCbL
+
+var DeleteLensShare = &sLL8s
+
+var DeleteProfile = &s8Q9I
+
+var DeleteProfileShare = &sbxor
+
+var DeleteReviewTemplate = &smsou
+
+var DeleteTemplateShare = &sTpqx
+
+var DeleteWorkload = &s4B6s
+
+var DeleteWorkloadShare = &sc0bM
+
+var DisassociateLenses = &sN80k
+
+var DisassociateProfiles = &sP0tr
+
+var ExportLens = &sRINM
+
+var GetAgentContext = &sVSAB
+
+var GetAgentGoal = &sZuI8
+
+var GetAgentOrganizationalReport = &sbWIV
+
+var GetAgentOrganizationalReportData = &sjb9y
+
+var GetAgentPreferences = &sYRkw
+
+var GetAgentProfile = &sFqQd
+
+var GetAgentProfilePolicy = &sZivd
+
+var GetAgentRecommendation = &sZfBD
+
+var GetAgentRecommendationGeneration = &simZI
+
+var GetAgentRecommendationPolicy = &szNbm
+
+var GetAnswer = &s2Ozi
+
+var GetConsolidatedReport = &sbl8R
+
+var GetGlobalSettings = &sWtDa
+
+var GetLens = &sK28b
+
+var GetLensReview = &skf4e
+
+var GetLensReviewReport = &sVi4I
+
+var GetLensVersionDifference = &slZIK
+
+var GetMilestone = &sIvVJ
+
+var GetProfile = &sy7JX
+
+var GetProfileTemplate = &s1xlM
+
+var GetReviewTemplate = &skWh2
+
+var GetReviewTemplateAnswer = &sZgid
+
+var GetReviewTemplateLensReview = &s9koA
+
+var GetWorkload = &sNhSP
+
+var ImportLens = &s3n3q
+
+var ListAgentContexts = &sFi9E
+
+var ListAgentGoals = &s33rA
+
+var ListAgentOrganizationalReports = &swk1w
+
+var ListAgentProfiles = &sOBYu
+
+var ListAgentRecommendationGenerations = &sXo4Y
+
+var ListAgentRecommendationItems = &ssYMG
+
+var ListAgentRecommendations = &sb8Q8
+
+var ListAnswers = &slmxJ
+
+var ListCheckDetails = &sCZVJ
+
+var ListCheckSummaries = &siEtg
+
+var ListLenses = &sVx5y
+
+var ListLensReviewImprovements = &s65Qp
+
+var ListLensReviews = &sKq4v
+
+var ListLensShares = &swtLg
+
+var ListMilestones = &soiZU
+
+var ListNotifications = &sSDVO
+
+var ListProfileNotifications = &ssrlL
+
+var ListProfiles = &sTAly
+
+var ListProfileShares = &scgmv
+
+var ListReviewTemplateAnswers = &sgzKL
+
+var ListReviewTemplates = &soooF
+
+var ListShareInvitations = &s1tbw
+
+var ListTagsForResource = &sM9Sf
+
+var ListTemplateShares = &sVykq
+
+var ListWorkloads = &stcRt
+
+var ListWorkloadShares = &sG7f1
+
+var PutAgentPreferences = &s59AI
+
+var PutAgentProfilePolicy = &sfTW0
+
+var PutAgentRecommendationFeedback = &s3ijx
+
+var PutAgentRecommendationPolicy = &sbI0V
+
+var SendAgentOrganizationalReportDataToS3 = &sec3h
+
+var StartAgentRecommendationGeneration = &sb5fT
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAgentContext = &s2rtM
+
+var UpdateAgentGoal = &sDmBV
+
+var UpdateAgentOrganizationalProfile = &sF4m0
+
+var UpdateAgentProfile = &sno5m
+
+var UpdateAgentRecommendationStatus = &seAxm
+
+var UpdateAnswer = &sbV2H
+
+var UpdateGlobalSettings = &srYJH
+
+var UpdateIntegration = &sRArM
+
+var UpdateLensReview = &sWua7
+
+var UpdateProfile = &sPGkJ
+
+var UpdateReviewTemplate = &sXgOp
+
+var UpdateReviewTemplateAnswer = &sDzQ9
+
+var UpdateReviewTemplateLensReview = &sg2Yt
+
+var UpdateShareInvitation = &sgCVP
+
+var UpdateWorkload = &sPiSx
+
+var UpdateWorkloadShare = &szGmL
+
+var UpgradeLensReview = &stmrx
+
+var UpgradeProfileVersion = &saCCM
+
+var UpgradeReviewTemplateLensReview = &sYiv3
+
+var _WellArchitectedApiServiceLambda = &sSGcs
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var AccountJiraConfigurationInput = &skvR0
+var AccountJiraConfigurationInput_IssueManagementStatus = &sYJAe
+var AccountJiraConfigurationInput_IssueManagementType = &sovBo
+var AccountJiraConfigurationInput_JiraProjectKey = &sLbLI
+var AccountJiraConfigurationInput_IntegrationStatus = &szHK0
+
+var AccountJiraConfigurationOutput = &s9AZ3
+var AccountJiraConfigurationOutput_IntegrationStatus = &sxVyq
+var AccountJiraConfigurationOutput_IssueManagementStatus = &sgE8b
+var AccountJiraConfigurationOutput_IssueManagementType = &sYt7i
+var AccountJiraConfigurationOutput_Subdomain = &sI2j3
+var AccountJiraConfigurationOutput_JiraProjectKey = &stCo5
+var AccountJiraConfigurationOutput_StatusMessage = &sclOd
+
+var AccountJiraIssueManagementStatus = &so9cZ
+var AccountJiraIssueManagementStatus_ENABLED = &sFfwK
+var AccountJiraIssueManagementStatus_DISABLED = &sThgc
+
+var _AccountSummary = &siHys
+var _AccountSummary_key = &sjkNK
+var _AccountSummary_value = &sVusc
+
+var AdditionalResources = &sqeg6
+var AdditionalResources_Type = &sU3hb
+var AdditionalResources_Content = &sKx5S
+
+var _AdditionalResourcesList = &s0Sny
+var _AdditionalResourcesList_member = &s3Hiy
+
+var AdditionalResourceType = &sDr7j
+var AdditionalResourceType_HELPFUL_RESOURCE = &szGhv
+var AdditionalResourceType_IMPROVEMENT_PLAN = &spQBU
+
+var _AgentProfileArn = &skA92
+
+var _AgentProfileSummaries = &s4pPH
+var _AgentProfileSummaries_member = &s3nNh
+
+var AgentProfileSummary = &smcdD
+var AgentProfileSummary_name = &s5NoQ
+var AgentProfileSummary_displayName = &sLR8o
+var AgentProfileSummary_description = &sMwjt
+var AgentProfileSummary_businessOverview = &sy14U
+var AgentProfileSummary_pillars = &sEqJz
+var AgentProfileSummary_deletionProtection = &sJC7f
+var AgentProfileSummary_profileType = &shxlr
+var AgentProfileSummary_executionRoleArn = &srun2
+var AgentProfileSummary_aggregationConfiguration = &skchF
+var AgentProfileSummary_arn = &s1jMW
+var AgentProfileSummary_eligibleForScheduledGeneration = &sXAdJ
+var AgentProfileSummary_eligibleForArchitectureGeneration = &sdckz
+var AgentProfileSummary_fieldErrors = &sgKrX
+var AgentProfileSummary_createdBy = &sQccM
+var AgentProfileSummary_createdAt = &s8l3b
+var AgentProfileSummary_lastModifiedBy = &sYVpi
+var AgentProfileSummary_lastModifiedAt = &sLOxa
+var AgentProfileSummary_organizationalAggregationConfiguration = &sAjwv
+
+var _AgentRecommendationArn = &soMmc
+
+var _AgentRecommendationGenerationSummaries = &sWeim
+var _AgentRecommendationGenerationSummaries_member = &s378b
+
+var AgentRecommendationGenerationSummary = &sy5NO
+var AgentRecommendationGenerationSummary_id = &s8HVO
+var AgentRecommendationGenerationSummary_profileArn = &sd4M7
+var AgentRecommendationGenerationSummary_name = &s5bot
+var AgentRecommendationGenerationSummary_status = &sTLBw
+var AgentRecommendationGenerationSummary_estimatedCompletionTime = &szjGj
+var AgentRecommendationGenerationSummary_createdBy = &sEnrl
+var AgentRecommendationGenerationSummary_createdAt = &sbQVl
+var AgentRecommendationGenerationSummary_lastModifiedBy = &sRChV
+var AgentRecommendationGenerationSummary_lastModifiedAt = &sgPOL
+var AgentRecommendationGenerationSummary_generationType = &sidex
+var AgentRecommendationGenerationSummary_generationRecommendationTypes = &ssvI3
+var AgentRecommendationGenerationSummary_startedAt = &snCDj
+var AgentRecommendationGenerationSummary_endedAt = &sTdF7
+var AgentRecommendationGenerationSummary_errorDetails = &sMamv
+
+var _AgentRecommendationItemSummaries = &shtAH
+var _AgentRecommendationItemSummaries_member = &srXcT
+
+var AgentRecommendationItemSummary = &sQiha
+var AgentRecommendationItemSummary_id = &sCCys
+var AgentRecommendationItemSummary_recommendationArn = &scBI8
+var AgentRecommendationItemSummary_type = &sciH8
+var AgentRecommendationItemSummary_metadata = &swNah
+var AgentRecommendationItemSummary_createdBy = &sC2lr
+var AgentRecommendationItemSummary_createdAt = &syJdd
+var AgentRecommendationItemSummary_lastModifiedBy = &srVsF
+var AgentRecommendationItemSummary_lastModifiedAt = &sNsaG
+var AgentRecommendationItemSummary_autoRemediation = &s4BCd
+
+var AgentRecommendationRemediation = &s8Q1n
+var AgentRecommendationRemediation_recommendationArn = &sfnzp
+var AgentRecommendationRemediation_type = &s5tzn
+var AgentRecommendationRemediation_steps = &ss0cd
+var AgentRecommendationRemediation_resourceLinks = &s3y6H
+var AgentRecommendationRemediation_createdBy = &sndDC
+var AgentRecommendationRemediation_createdAt = &sBs58
+var AgentRecommendationRemediation_lastModifiedBy = &slmsb
+var AgentRecommendationRemediation_lastModifiedAt = &skmdV
+
+var _AgentRecommendationRemediations = &sZK7D
+var _AgentRecommendationRemediations_member = &s9dRx
+
+var _AgentRecommendationSummaries = &svUuV
+var _AgentRecommendationSummaries_member = &skcwc
+
+var AgentRecommendationSummary = &slATH
+var AgentRecommendationSummary_recommendationArn = &sgLU2
+var AgentRecommendationSummary_profileArn = &sHf67
+var AgentRecommendationSummary_generationId = &sqGQr
+var AgentRecommendationSummary_title = &s1AdR
+var AgentRecommendationSummary_description = &sT6x3
+var AgentRecommendationSummary_type = &s7VYi
+var AgentRecommendationSummary_pillar = &sBrzU
+var AgentRecommendationSummary_priority = &s2hjm
+var AgentRecommendationSummary_effort = &sMiGR
+var AgentRecommendationSummary_status = &suncI
+var AgentRecommendationSummary_state = &ss9Mp
+var AgentRecommendationSummary_updateReason = &sTGIX
+var AgentRecommendationSummary_impact = &sPYtp
+var AgentRecommendationSummary_roi = &stzdB
+var AgentRecommendationSummary_numberOfResources = &sdJN8
+var AgentRecommendationSummary_awsServices = &sEiON
+var AgentRecommendationSummary_businessUnits = &su9kd
+var AgentRecommendationSummary_applications = &s33rT
+var AgentRecommendationSummary_createdBy = &sKcCV
+var AgentRecommendationSummary_createdAt = &sxNav
+var AgentRecommendationSummary_lastModifiedBy = &sE72y
+var AgentRecommendationSummary_lastModifiedAt = &sFgLP
+
+var AggregationConfiguration = &s4iL9
+var AggregationConfiguration_accountId = &sUoX6
+var AggregationConfiguration_regions = &szc7U
+var AggregationConfiguration_accessRoleArn = &s6mca
+
+var _AggregationConfigurations = &sOwrr
+var _AggregationConfigurations_member = &sBxpu
+
+var Answer = &sAu5A
+var Answer_QuestionId = &s6q8v
+var Answer_PillarId = &smU9M
+var Answer_QuestionTitle = &sYbIT
+var Answer_QuestionDescription = &sm2FU
+var Answer_ImprovementPlanUrl = &sUtuQ
+var Answer_HelpfulResourceUrl = &sLbTI
+var Answer_HelpfulResourceDisplayText = &sYcRc
+var Answer_Choices = &sVzNJ
+var Answer_SelectedChoices = &sSvd8
+var Answer_ChoiceAnswers = &s59hX
+var Answer_IsApplicable = &sJU2W
+var Answer_Risk = &spCYa
+var Answer_Notes = &s8pix
+var Answer_Reason = &sKciQ
+var Answer_JiraConfiguration = &sicgE
+
+var AnswerReason = &sSjPq
+var AnswerReason_OUT_OF_SCOPE = &srDbI
+var AnswerReason_BUSINESS_PRIORITIES = &sK5en
+var AnswerReason_ARCHITECTURE_CONSTRAINTS = &sDkCy
+var AnswerReason_OTHER = &s75zF
+var AnswerReason_NONE = &sysfh
+
+var _AnswerSummaries = &syb4z
+var _AnswerSummaries_member = &sTPOj
+
+var AnswerSummary = &sb0mT
+var AnswerSummary_QuestionId = &sHl82
+var AnswerSummary_PillarId = &ss9LC
+var AnswerSummary_QuestionTitle = &s7C1z
+var AnswerSummary_Choices = &scf97
+var AnswerSummary_SelectedChoices = &sOvpy
+var AnswerSummary_ChoiceAnswerSummaries = &slodx
+var AnswerSummary_IsApplicable = &sBDwU
+var AnswerSummary_Risk = &szqTh
+var AnswerSummary_Reason = &sAigX
+var AnswerSummary_QuestionType = &sweYy
+var AnswerSummary_JiraConfiguration = &sBDEA
+
+var _ApplicationArn = &sICym
+
+var ApplicationType = &sdLJb
+var ApplicationType_SAS = &s6F3J
+var ApplicationType_DESKTOP_APPLICATION = &sMJ7K
+var ApplicationType_OTHER = &svnsg
+
+var AutoRemediation = &ss96V
+var AutoRemediation_deepLink = &si57Y
+var AutoRemediation_cliCommand = &sDcDt
+
+var _AwsAccountId = &s4vtH
+
+var _AwsRegion = &sWIKK
+
+var _Base64String = &swqSm
+
+var BestPractice = &sXOEK
+var BestPractice_ChoiceId = &sEwdz
+var BestPractice_ChoiceTitle = &sjHTG
+
+var _BestPractices = &sG4qh
+var _BestPractices_member = &sJnSy
+
+var _CheckDescription = &sxe7N
+
+var CheckDetail = &skVpf
+var CheckDetail_Id = &sfVQ5
+var CheckDetail_Name = &s3ioT
+var CheckDetail_Description = &siafS
+var CheckDetail_Provider = &slwGA
+var CheckDetail_LensArn = &sbUI2
+var CheckDetail_PillarId = &subhm
+var CheckDetail_QuestionId = &s9gNG
+var CheckDetail_ChoiceId = &s8Ni5
+var CheckDetail_Status = &sWWMI
+var CheckDetail_AccountId = &ssFPD
+var CheckDetail_FlaggedResources = &sM8w6
+var CheckDetail_Reason = &swhKL
+var CheckDetail_UpdatedAt = &sn4X7
+
+var _CheckDetails = &sOmQF
+var _CheckDetails_member = &s70bc
+
+var CheckFailureReason = &sXnfu
+var CheckFailureReason_ASSUME_ROLE_ERROR = &syM0B
+var CheckFailureReason_ACCESS_DENIED = &snf36
+var CheckFailureReason_UNKNOWN_ERROR = &s9qOF
+var CheckFailureReason_PREMIUM_SUPPORT_REQUIRED = &spGk5
+
+var _CheckId = &scH6I
+
+var _CheckName = &s8wTA
+
+var CheckProvider = &sz9Ty
+var CheckProvider_TRUSTED_ADVISOR = &sirPt
+
+var CheckStatus = &sJO5P
+var CheckStatus_OKAY = &siL42
+var CheckStatus_WARNING = &stlxd
+var CheckStatus_ERROR = &s9ARv
+var CheckStatus_NOT_AVAILABLE = &sdpra
+var CheckStatus_FETCH_FAILED = &sAs4K
+
+var _CheckStatusCount = &soiBF
+
+var _CheckSummaries = &sTcKq
+var _CheckSummaries_member = &st04o
+
+var CheckSummary = &sf3E4
+var CheckSummary_Id = &sGTnU
+var CheckSummary_Name = &sPGX1
+var CheckSummary_Provider = &s9839
+var CheckSummary_Description = &svC8f
+var CheckSummary_UpdatedAt = &sXcjT
+var CheckSummary_LensArn = &s3fP1
+var CheckSummary_PillarId = &s2MVb
+var CheckSummary_QuestionId = &s4BRP
+var CheckSummary_ChoiceId = &sBcot
+var CheckSummary_Status = &sbTki
+var CheckSummary_AccountSummary = &stgfU
+
+var Choice = &sPIHw
+var Choice_ChoiceId = &slKPO
+var Choice_Title = &sNV3P
+var Choice_Description = &sIyUr
+var Choice_HelpfulResource = &syvtB
+var Choice_ImprovementPlan = &s3BAB
+var Choice_AdditionalResources = &sm2Lx
+
+var ChoiceAnswer = &sDbim
+var ChoiceAnswer_ChoiceId = &saVUL
+var ChoiceAnswer_Status = &sFHKL
+var ChoiceAnswer_Reason = &sgHqg
+var ChoiceAnswer_Notes = &soEvF
+
+var _ChoiceAnswers = &sD4Kk
+var _ChoiceAnswers_member = &shxHA
+
+var _ChoiceAnswerSummaries = &svvNY
+var _ChoiceAnswerSummaries_member = &s7mvK
+
+var ChoiceAnswerSummary = &sqhFa
+var ChoiceAnswerSummary_ChoiceId = &sOJK7
+var ChoiceAnswerSummary_Status = &sXGDh
+var ChoiceAnswerSummary_Reason = &suG6g
+
+var ChoiceContent = &svXJl
+var ChoiceContent_DisplayText = &sqIyg
+var ChoiceContent_Url = &sJvsN
+
+var _ChoiceContentDisplayText = &s5xoE
+
+var _ChoiceContentUrl = &s1LqN
+
+var _ChoiceDescription = &sppM7
+
+var _ChoiceId = &sMM7Y
+
+var ChoiceImprovementPlan = &s5viJ
+var ChoiceImprovementPlan_ChoiceId = &sXzrX
+var ChoiceImprovementPlan_DisplayText = &sdCVa
+var ChoiceImprovementPlan_ImprovementPlanUrl = &sIEC6
+
+var _ChoiceImprovementPlans = &saj2d
+var _ChoiceImprovementPlans_member = &s5KvI
+
+var _ChoiceNotes = &smtdR
+
+var ChoiceReason = &sBzUu
+var ChoiceReason_OUT_OF_SCOPE = &swCgx
+var ChoiceReason_BUSINESS_PRIORITIES = &sTMAD
+var ChoiceReason_ARCHITECTURE_CONSTRAINTS = &sGI96
+var ChoiceReason_OTHER = &scs6x
+var ChoiceReason_NONE = &sFFJV
+
+var _Choices = &snKmU
+var _Choices_member = &sUfvr
+
+var ChoiceStatus = &sdwt2
+var ChoiceStatus_SELECTED = &sufqH
+var ChoiceStatus_NOT_APPLICABLE = &sNNae
+var ChoiceStatus_UNSELECTED = &s84Tn
+
+var _ChoiceTitle = &s9HuW
+
+var ChoiceUpdate = &srHXd
+var ChoiceUpdate_Status = &sbMfV
+var ChoiceUpdate_Reason = &s1Kux
+var ChoiceUpdate_Notes = &sdO2S
+
+var _ChoiceUpdates = &syzHi
+var _ChoiceUpdates_key = &s4KuC
+var _ChoiceUpdates_value = &sfpwv
+
+var _ClientRequestToken = &sdzfO
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var ConsolidatedReportMetric = &s717v
+var ConsolidatedReportMetric_MetricType = &sfCek
+var ConsolidatedReportMetric_RiskCounts = &sMeBk
+var ConsolidatedReportMetric_WorkloadId = &sscOw
+var ConsolidatedReportMetric_WorkloadName = &sE7RV
+var ConsolidatedReportMetric_WorkloadArn = &sQkT9
+var ConsolidatedReportMetric_UpdatedAt = &svKP7
+var ConsolidatedReportMetric_Lenses = &szs0T
+var ConsolidatedReportMetric_LensesAppliedCount = &sfT8q
+
+var _ConsolidatedReportMetrics = &sF9vi
+var _ConsolidatedReportMetrics_member = &smRL5
+
+var _ContextAccountIdList = &se7Zv
+var _ContextAccountIdList_member = &s0QVU
+
+var _ContextAwsServiceList = &sWEcW
+var _ContextAwsServiceList_member = &spsML
+
+var ContextContent = &sKO8y
+var ContextContent_accountIds = &sJB9U
+var ContextContent_regions = &sBwwi
+var ContextContent_awsServices = &s5K6I
+var ContextContent_resourceTypes = &sDL8L
+var ContextContent_resourceTags = &sCruF
+var ContextContent_organizationalUnitIds = &sx8z6
+var ContextContent_applicationOverview = &s3I1c
+var ContextContent_industry = &s1aE8
+var ContextContent_applicationType = &sCSxY
+var ContextContent_criticality = &s4959
+var ContextContent_architectureOverview = &sdxna
+var ContextContent_additionalContext = &sNgOh
+
+var _ContextOrganizationalUnitIdList = &sAw1v
+var _ContextOrganizationalUnitIdList_member = &sK8R0
+
+var _ContextRegionList = &scA0g
+var _ContextRegionList_member = &sWGGC
+
+var ContextResourceTag = &s3JRY
+var ContextResourceTag_key = &s05os
+var ContextResourceTag_value = &sylmD
+
+var _ContextResourceTagList = &s95GZ
+var _ContextResourceTagList_member = &sGbIC
+
+var _ContextResourceTypeList = &sMWUB
+var _ContextResourceTypeList_member = &sErUq
+
+var _ContextSummaries = &siMqS
+var _ContextSummaries_member = &scAWN
+
+var ContextSummary = &sDflk
+var ContextSummary_id = &s11O2
+var ContextSummary_profileArn = &schuL
+var ContextSummary_title = &spVRw
+var ContextSummary_contextType = &sZS7H
+var ContextSummary_content = &skB9z
+var ContextSummary_applicationType = &s6M4K
+var ContextSummary_criticality = &sBHYR
+var ContextSummary_createdBy = &soa9Q
+var ContextSummary_createdAt = &s2XCi
+var ContextSummary_lastModifiedBy = &sPgZ7
+var ContextSummary_lastModifiedAt = &sZrC8
+
+var ContextType = &sFlbf
+var ContextType_APPLICATION = &sSlbx
+
+var _Count = &sLJM3
+
+var CoverageSummary = &sXjfv
+var CoverageSummary_totalAccountsInScope = &sxSki
+var CoverageSummary_accountsWithProfile = &sqOY9
+var CoverageSummary_accountsWithoutProfile = &sHVjf
+var CoverageSummary_failedAccountCount = &sykvb
+var CoverageSummary_totalProfiles = &spWuy
+var CoverageSummary_totalRecommendations = &smncZ
+var CoverageSummary_recommendationCountByPillar = &sSXi3
+var CoverageSummary_recommendationCountByPriority = &sLFna
+var CoverageSummary_failedAccounts = &sb38c
+var CoverageSummary_failedOrganizationalUnits = &sZzj9
+
+var Criticality = &s2EET
+var Criticality_MISSION_CRITICAL = &sITI6
+var Criticality_BUSINESS_CRITICAL = &sioGD
+var Criticality_NON_CRITICAL = &sAnWt
+var Criticality_TEST_DEVELOPMENT = &sooms
+
+var CrossPillarBenefit = &sSkAy
+var CrossPillarBenefit_pillar = &sZewA
+var CrossPillarBenefit_title = &sf4pO
+var CrossPillarBenefit_description = &sIQx6
+var CrossPillarBenefit_impact = &sp8Mx
+
+var _CrossPillarBenefits = &sMQUX
+var _CrossPillarBenefits_member = &sns9W
+
+var DefinitionType = &sOGNK
+var DefinitionType_WORKLOAD_METADATA = &sLdxE
+var DefinitionType_APP_REGISTRY = &sTQCq
+
+var DifferenceStatus = &s6AiD
+var DifferenceStatus_UPDATED = &sCKtU
+var DifferenceStatus_NEW = &s5jh7
+var DifferenceStatus_DELETED = &sBS8o
+
+var DiscoveryIntegrationStatus = &sgrvT
+var DiscoveryIntegrationStatus_ENABLED = &sfKaJ
+var DiscoveryIntegrationStatus_DISABLED = &sZhFA
+
+var _DisplayText = &s0Jv7
+
+var Effort = &sTGLQ
+var Effort_LARGE = &steu1
+var Effort_MEDIUM = &sUet6
+var Effort_SMALL = &sgSKt
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_code = &sUECK
+var ErrorDetails_message = &sRp5Y
+
+var _ExceptionMessage = &s9iqi
+
+var _ExceptionResourceId = &sKwif
+
+var _ExceptionResourceType = &s0NTT
+
+var FailedAccount = &sGmAn
+var FailedAccount_accountId = &sUYXv
+var FailedAccount_reason = &sf0xG
+
+var _FailedAccountList = &sfRjB
+var _FailedAccountList_member = &snAbf
+
+var FailedOrganizationalUnit = &szU4y
+var FailedOrganizationalUnit_organizationalUnitId = &s1cdh
+var FailedOrganizationalUnit_reason = &sZbiQ
+
+var _FailedOrganizationalUnitList = &sB9gf
+var _FailedOrganizationalUnitList_member = &sCLCK
+
+var FeedbackCategory = &sVG26
+var FeedbackCategory_OTHER = &sVHSc
+var FeedbackCategory_RECOMMENDATION_NOT_RELEVANT = &suivN
+var FeedbackCategory_RESOURCE_NOT_IMPORTANT = &secb1
+var FeedbackCategory_RESOURCE_TYPE_NOT_IMPORTANT = &srXth
+var FeedbackCategory_RECOMMENDATION_INCORRECT = &sz9kk
+
+var _FieldErrorMessage = &sXsWB
+
+var _FieldErrorPath = &sdZq5
+
+var _FieldErrors = &sFDdT
+var _FieldErrors_key = &sdEtB
+var _FieldErrors_value = &sdcCl
+
+var _FlaggedResources = &sjNUg
+
+var _GenerationRecommendationTypes = &sM9cL
+var _GenerationRecommendationTypes_member = &s5ykG
+
+var GenerationStatus = &s5aQU
+var GenerationStatus_QUEUED = &sjxPa
+var GenerationStatus_IN_PROGRESS = &s4pfC
+var GenerationStatus_COMPLETED = &sBjAL
+var GenerationStatus_ERROR = &snQCa
+
+var GenerationType = &sXRlp
+var GenerationType_ONDEMAND = &sjS3s
+var GenerationType_SCHEDULED = &sQScW
+var GenerationType_BASIC = &s5zOz
+
+var _GoalIdList = &sY5EY
+var _GoalIdList_member = &sHTiF
+
+var _GoalSummaries = &sKjkA
+var _GoalSummaries_member = &sbhyJ
+
+var GoalSummary = &sZ1bS
+var GoalSummary_id = &sDFsE
+var GoalSummary_profileArn = &s5h98
+var GoalSummary_pillars = &sgBXr
+var GoalSummary_title = &sutWB
+var GoalSummary_description = &s5Gau
+var GoalSummary_createdBy = &s0Htr
+var GoalSummary_createdAt = &s7ZTL
+var GoalSummary_lastModifiedBy = &smwfR
+var GoalSummary_lastModifiedAt = &sLVws
+
+var _HelpfulResourceUrl = &sWX7q
+
+var _Highlight = &sVjOF
+
+var _Highlights = &sMFdJ
+var _Highlights_member = &smHya
+
+var ImpactCategory = &s5Fe2
+var ImpactCategory_HIGH = &sEHk7
+var ImpactCategory_MEDIUM = &sWEsI
+var ImpactCategory_LOW = &sf6HC
+
+var _ImpactDetail = &sZQT2
+
+var _ImpactDetails = &siwfH
+var _ImpactDetails_member = &sFWgs
+
+var ImportLensStatus = &szFTs
+var ImportLensStatus_IN_PROGRESS = &sqtXx
+var ImportLensStatus_COMPLETE = &snnqP
+var ImportLensStatus_ERROR = &sA3no
+
+var _ImprovementPlanUrl = &sdLdE
+
+var _ImprovementSummaries = &scwRY
+var _ImprovementSummaries_member = &sXkIO
+
+var ImprovementSummary = &sc8SV
+var ImprovementSummary_QuestionId = &sJqCw
+var ImprovementSummary_PillarId = &sBRSY
+var ImprovementSummary_QuestionTitle = &sZe21
+var ImprovementSummary_Risk = &sBiEm
+var ImprovementSummary_ImprovementPlanUrl = &s7wmX
+var ImprovementSummary_ImprovementPlans = &slCTG
+var ImprovementSummary_JiraConfiguration = &sBbsb
+
+var _IncludeSharedResources = &sIQ1e
+
+var Insight = &sLUzf
+var Insight_usagePattern = &s2WGY
+var Insight_signalsDetected = &smRPi
+
+var _InsightList = &syog5
+var _InsightList_member = &sO77e
+
+var IntegratingService = &sptBU
+var IntegratingService_JIRA = &sBnlO
+
+var IntegrationStatus = &sGiST
+var IntegrationStatus_CONFIGURED = &stPyq
+var IntegrationStatus_NOT_CONFIGURED = &sufbD
+
+var IntegrationStatusInput = &s6TrI
+var IntegrationStatusInput_NOT_CONFIGURED = &sNTJ2
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _IsApplicable = &sZrei
+
+var _IsMajorVersion = &sc6jO
+
+var _IsReviewOwnerUpdateAcknowledged = &sHIHC
+
+var IssueManagementType = &sRYGL
+var IssueManagementType_AUTO = &sv3y7
+var IssueManagementType_MANUAL = &sGcVs
+
+var _ItemId = &spCX9
+
+var _ItemIds = &s5AEm
+var _ItemIds_member = &s1B4S
+
+var JiraConfiguration = &s6ANo
+var JiraConfiguration_JiraIssueUrl = &srzYk
+var JiraConfiguration_LastSyncedTime = &sqE94
+
+var _JiraIssueUrl = &sr3Qa
+
+var _JiraProjectKey = &sZgRP
+
+var JiraSelectedQuestionConfiguration = &smij6
+var JiraSelectedQuestionConfiguration_SelectedPillars = &syxMu
+
+var Lens = &sluGD
+var Lens_LensArn = &sCB2L
+var Lens_LensVersion = &sypT2
+var Lens_Name = &s0P9Q
+var Lens_Description = &shPvO
+var Lens_Owner = &s4Mc9
+var Lens_ShareInvitationId = &shtZX
+var Lens_Tags = &stKKt
+
+var _LensAlias = &ssnQB
+
+var _LensAliases = &sfNWt
+var _LensAliases_member = &sLjVE
+
+var _LensArn = &stL0P
+
+var _LensDescription = &stGX1
+
+var _LensesAppliedCount = &sJr4j
+
+var _LensJSON = &sn0YN
+
+var LensMetric = &seJzd
+var LensMetric_LensArn = &szjEc
+var LensMetric_Pillars = &sgDJr
+var LensMetric_RiskCounts = &s1UlT
+
+var _LensMetrics = &s37Pw
+var _LensMetrics_member = &suOgV
+
+var _LensName = &seNRy
+
+var _LensNamePrefix = &sf2oh
+
+var _LensOwner = &sfR2B
+
+var LensReview = &sedhL
+var LensReview_LensAlias = &s2ZSi
+var LensReview_LensArn = &stTSa
+var LensReview_LensVersion = &sBKyk
+var LensReview_LensName = &sQmcH
+var LensReview_LensStatus = &s5EK0
+var LensReview_PillarReviewSummaries = &sygYx
+var LensReview_JiraConfiguration = &s7xZZ
+var LensReview_UpdatedAt = &stJA6
+var LensReview_Notes = &sokyF
+var LensReview_RiskCounts = &sactI
+var LensReview_NextToken = &sjCko
+var LensReview_Profiles = &sXkzf
+var LensReview_PrioritizedRiskCounts = &sOfw1
+
+var LensReviewReport = &s9LcZ
+var LensReviewReport_LensAlias = &s8DrH
+var LensReviewReport_LensArn = &s8BEX
+var LensReviewReport_Base64String = &sCFSs
+
+var _LensReviewSummaries = &sEFXB
+var _LensReviewSummaries_member = &suGVH
+
+var LensReviewSummary = &stXdR
+var LensReviewSummary_LensAlias = &s4IZQ
+var LensReviewSummary_LensArn = &sO8hV
+var LensReviewSummary_LensVersion = &sv1cQ
+var LensReviewSummary_LensName = &sO2TV
+var LensReviewSummary_LensStatus = &s2hkJ
+var LensReviewSummary_UpdatedAt = &sVPxs
+var LensReviewSummary_RiskCounts = &scqzB
+var LensReviewSummary_Profiles = &s5f7w
+var LensReviewSummary_PrioritizedRiskCounts = &sfAt9
+
+var _LensShareSummaries = &sQ5yy
+var _LensShareSummaries_member = &sZI6e
+
+var LensShareSummary = &s9h7O
+var LensShareSummary_ShareId = &sEz9B
+var LensShareSummary_SharedWith = &swenX
+var LensShareSummary_Status = &s6Unk
+var LensShareSummary_StatusMessage = &sqdNP
+
+var LensStatus = &s4MJA
+var LensStatus_CURRENT = &sNN69
+var LensStatus_NOT_CURRENT = &sN5b9
+var LensStatus_DEPRECATED = &s21FW
+var LensStatus_DELETED = &srBcZ
+var LensStatus_UNSHARED = &soXJc
+
+var LensStatusType = &sItYj
+var LensStatusType_ALL = &sNCRf
+var LensStatusType_DRAFT = &sxVvb
+var LensStatusType_PUBLISHED = &sY7kr
+
+var _LensSummaries = &swjOj
+var _LensSummaries_member = &s74gF
+
+var LensSummary = &stTAt
+var LensSummary_LensArn = &siaVN
+var LensSummary_LensAlias = &sHmEN
+var LensSummary_LensName = &stlY6
+var LensSummary_LensType = &szUSV
+var LensSummary_Description = &sQDVZ
+var LensSummary_CreatedAt = &shKqv
+var LensSummary_UpdatedAt = &sD9wC
+var LensSummary_LensVersion = &sKEOk
+var LensSummary_Owner = &seDtM
+var LensSummary_LensStatus = &sQeah
+
+var LensType = &snG1p
+var LensType_AWS_OFFICIAL = &sX2Hm
+var LensType_CUSTOM_SHARED = &sAE4K
+var LensType_CUSTOM_SELF = &sMp69
+
+var LensUpgradeSummary = &sD416
+var LensUpgradeSummary_WorkloadId = &sM0FW
+var LensUpgradeSummary_WorkloadName = &s2Kdv
+var LensUpgradeSummary_LensAlias = &sq4Ww
+var LensUpgradeSummary_LensArn = &s6CiY
+var LensUpgradeSummary_CurrentLensVersion = &se0tp
+var LensUpgradeSummary_LatestLensVersion = &s466k
+var LensUpgradeSummary_ResourceArn = &sGZKU
+var LensUpgradeSummary_ResourceName = &sZ0o9
+
+var _LensVersion = &syu3V
+
+var _MaxResults = &sXYwW
+
+var _MaxSelectedProfileChoices = &sDDZb
+
+var MetricType = &ssP1F
+var MetricType_WORKLOAD = &seBtv
+
+var Milestone = &sm8hW
+var Milestone_MilestoneNumber = &sD08y
+var Milestone_MilestoneName = &sIwyV
+var Milestone_RecordedAt = &sCbAi
+var Milestone_Workload = &sNRPP
+
+var _MilestoneName = &sD4TU
+
+var _MilestoneNumber = &sJDO7
+
+var _MilestoneSummaries = &sr8z9
+var _MilestoneSummaries_member = &sGIet
+
+var MilestoneSummary = &s375b
+var MilestoneSummary_MilestoneNumber = &sDJvn
+var MilestoneSummary_MilestoneName = &sghrq
+var MilestoneSummary_RecordedAt = &sbD17
+var MilestoneSummary_WorkloadSummary = &s2jeQ
+
+var _MinSelectedProfileChoices = &sffj4
+
+var _NextToken = &sEW8R
+
+var _Notes = &st7ph
+
+var _NotificationSummaries = &svy34
+var _NotificationSummaries_member = &s3BaP
+
+var NotificationSummary = &sOrUQ
+var NotificationSummary_Type = &sQwSu
+var NotificationSummary_LensUpgradeSummary = &sw5Aj
+
+var NotificationType = &sLGyN
+var NotificationType_LENS_VERSION_UPGRADED = &sBWhJ
+var NotificationType_LENS_VERSION_DEPRECATED = &sISmb
+
+var OrganizationalAccountEntry = &sO7PP
+var OrganizationalAccountEntry_accountId = &saJRu
+var OrganizationalAccountEntry_regions = &sRJyK
+
+var _OrganizationalAccountEntryList = &sW9ae
+var _OrganizationalAccountEntryList_member = &smyu2
+
+var OrganizationalAggregationConfiguration = &ska2O
+var OrganizationalAggregationConfiguration_organizationalUnits = &sITTl
+var OrganizationalAggregationConfiguration_accounts = &sqLDj
+
+var _OrganizationalNodeId = &sZgUA
+
+var _OrganizationalReportAccountIdList = &sdEVm
+var _OrganizationalReportAccountIdList_member = &svJUL
+
+var OrganizationalReportFilters = &sSVek
+var OrganizationalReportFilters_accountIds = &sgyAP
+var OrganizationalReportFilters_organizationalUnitIds = &swYz4
+var OrganizationalReportFilters_pillars = &sCYB4
+var OrganizationalReportFilters_recommendationTypes = &sE5yr
+var OrganizationalReportFilters_statuses = &semvt
+var OrganizationalReportFilters_priorities = &sibYy
+var OrganizationalReportFilters_createdAtRange = &scMT5
+var OrganizationalReportFilters_updatedAtRange = &s9Jga
+
+var OrganizationalReportFormat = &sMnYf
+var OrganizationalReportFormat_CSV = &szqeI
+var OrganizationalReportFormat_JSON = &s9uaX
+var OrganizationalReportFormat_PARQUET = &sEOkv
+
+var OrganizationalReportState = &sCkc3
+var OrganizationalReportState_DISCOVERING = &sFu0w
+var OrganizationalReportState_SNAPSHOTTING = &shU7o
+var OrganizationalReportState_AGGREGATING = &sIrUh
+var OrganizationalReportState_COMPRESSING = &saM3y
+var OrganizationalReportState_COMPLETED = &sNRnY
+var OrganizationalReportState_FAILED = &srBqK
+var OrganizationalReportState_DELETING = &seOpa
+
+var OrganizationalReportSummary = &sQlss
+var OrganizationalReportSummary_reportId = &s4x3t
+var OrganizationalReportSummary_ownerAccountId = &sN75P
+var OrganizationalReportSummary_organizationId = &sUU3o
+var OrganizationalReportSummary_label = &sDqOJ
+var OrganizationalReportSummary_state = &sKwUv
+var OrganizationalReportSummary_createdAt = &s5nEQ
+
+var _OrganizationalReportSummaryList = &sWmcv
+var _OrganizationalReportSummaryList_member = &snIVN
+
+var OrganizationalUnitEntry = &sk037
+var OrganizationalUnitEntry_organizationalUnitId = &sQyxm
+var OrganizationalUnitEntry_regions = &s0pyt
+
+var _OrganizationalUnitEntryList = &sbePp
+var _OrganizationalUnitEntryList_member = &sMZwm
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
+
+var OrganizationSharingStatus = &s5boP
+var OrganizationSharingStatus_ENABLED = &sE7mF
+var OrganizationSharingStatus_DISABLED = &sVICC
+
+var PermissionType = &sPCz4
+var PermissionType_READONLY = &s1BT5
+var PermissionType_CONTRIBUTOR = &sCb22
+
+var Pillar = &shts4
+var Pillar_COST_OPTIMIZATION = &sueIj
+var Pillar_SECURITY = &sQH9z
+var Pillar_RESILIENCE = &sI6Gt
+var Pillar_PERFORMANCE = &sKI27
+var Pillar_OPERATIONAL_EXCELLENCE = &sDTor
+
+var PillarCount = &sOgXM
+var PillarCount_pillar = &sNOg8
+var PillarCount_count = &sClaS
+
+var _PillarCountList = &sEHD0
+var _PillarCountList_member = &s2Nkb
+
+var PillarDifference = &s0IfX
+var PillarDifference_PillarId = &sPxLK
+var PillarDifference_PillarName = &swOEv
+var PillarDifference_DifferenceStatus = &sjxnD
+var PillarDifference_QuestionDifferences = &sgXHX
+
+var _PillarDifferences = &s60ZC
+var _PillarDifferences_member = &svBa5
+
+var _PillarId = &s0pQ0
+
+var PillarItem = &s5ywX
+var PillarItem_pillar = &smxVX
+var PillarItem_ids = &scQVz
+
+var _PillarItems = &svjLj
+var _PillarItems_member = &sQHJD
+
+var _PillarList = &sYALm
+var _PillarList_member = &s4L9O
+
+var PillarMetric = &sVbTL
+var PillarMetric_PillarId = &sB839
+var PillarMetric_RiskCounts = &sUU8Q
+var PillarMetric_Questions = &slzPU
+
+var _PillarMetrics = &sGVwm
+var _PillarMetrics_member = &sqHgj
+
+var _PillarName = &sqK7n
+
+var _PillarNotes = &sr9CT
+var _PillarNotes_key = &sWbXA
+var _PillarNotes_value = &sThaf
+
+var _PillarReviewSummaries = &sJ70J
+var _PillarReviewSummaries_member = &suNz5
+
+var PillarReviewSummary = &sdoak
+var PillarReviewSummary_PillarId = &sqE9H
+var PillarReviewSummary_PillarName = &siFNZ
+var PillarReviewSummary_Notes = &sneZV
+var PillarReviewSummary_RiskCounts = &skruR
+var PillarReviewSummary_PrioritizedRiskCounts = &shHOK
+
+var _Pillars = &syeN6
+var _Pillars_member = &sxqvP
+
+var _PreferenceEntries = &sMixy
+var _PreferenceEntries_member = &s5p9J
+
+var PreferenceEntry = &soGc5
+var PreferenceEntry_key = &sqebZ
+var PreferenceEntry_status = &slfXJ
+var PreferenceEntry_detail = &s5b2V
+
+var PreferenceKey = &sHngR
+var PreferenceKey_ORG_INTEGRATION = &syJv5
+
+var PreferenceState = &sKSUY
+var PreferenceState_ENABLED = &shcG8
+var PreferenceState_DISABLED = &szF5M
+
+var PreferenceStatus = &sDnHH
+var PreferenceStatus_ENABLED = &sZWiU
+var PreferenceStatus_DISABLED = &s78VQ
+var PreferenceStatus_FAILED = &s1cdo
+
+var PreferenceUpdate = &ssivF
+var PreferenceUpdate_key = &sbHHO
+var PreferenceUpdate_state = &sOQSW
+
+var _PreferenceUpdates = &sHXOL
+var _PreferenceUpdates_member = &ss88c
+
+var Priority = &sgU7y
+var Priority_HIGH = &sy69c
+var Priority_MEDIUM = &sIOFC
+var Priority_LOW = &sr9RL
+
+var PriorityCount = &shi5o
+var PriorityCount_priority = &sX3ce
+var PriorityCount_count = &sOZQK
+
+var _PriorityCountList = &suX5C
+var _PriorityCountList_member = &sjMzt
+
+var _PriorityList = &sXAYp
+var _PriorityList_member = &sQGKa
+
+var Profile = &sOwWu
+var Profile_ProfileArn = &sQqan
+var Profile_ProfileVersion = &s6nxm
+var Profile_ProfileName = &sKFZR
+var Profile_ProfileDescription = &sSJeM
+var Profile_ProfileQuestions = &sPE2X
+var Profile_Owner = &sbanB
+var Profile_CreatedAt = &sqwHt
+var Profile_UpdatedAt = &sEYZg
+var Profile_ShareInvitationId = &sWkk4
+var Profile_Tags = &sREjL
+
+var _ProfileArn = &srsvF
+
+var _ProfileArns = &siRMH
+var _ProfileArns_member = &syKue
+
+var ProfileChoice = &sbL5O
+var ProfileChoice_ChoiceId = &sOnsO
+var ProfileChoice_ChoiceTitle = &ssjCD
+var ProfileChoice_ChoiceDescription = &sfHzL
+
+var _ProfileDescription = &sJ7m7
+
+var _ProfileName = &sqlIA
+
+var _ProfileNamePrefix = &s0KMg
+
+var _ProfileNotificationSummaries = &slvre
+var _ProfileNotificationSummaries_member = &sWNlZ
+
+var ProfileNotificationSummary = &sWI9O
+var ProfileNotificationSummary_CurrentProfileVersion = &sRJIi
+var ProfileNotificationSummary_LatestProfileVersion = &s9K0Q
+var ProfileNotificationSummary_Type = &sz1O6
+var ProfileNotificationSummary_ProfileArn = &slFSq
+var ProfileNotificationSummary_ProfileName = &sjp1N
+var ProfileNotificationSummary_WorkloadId = &s4k9L
+var ProfileNotificationSummary_WorkloadName = &sxz08
+
+var ProfileNotificationType = &smqal
+var ProfileNotificationType_PROFILE_ANSWERS_UPDATED = &slAt6
+var ProfileNotificationType_PROFILE_DELETED = &s12tl
+
+var ProfileOwnerType = &sRsPj
+var ProfileOwnerType_SELF = &sTFXA
+var ProfileOwnerType_SHARED = &sB1tM
+
+var ProfileQuestion = &sYnvT
+var ProfileQuestion_QuestionId = &sZdtk
+var ProfileQuestion_QuestionTitle = &sQFeC
+var ProfileQuestion_QuestionDescription = &sAAj1
+var ProfileQuestion_QuestionChoices = &s76aO
+var ProfileQuestion_SelectedChoiceIds = &shAGi
+var ProfileQuestion_MinSelectedChoices = &sjf2I
+var ProfileQuestion_MaxSelectedChoices = &sE0Ic
+
+var _ProfileQuestionChoices = &s0uI9
+var _ProfileQuestionChoices_member = &s9zxU
+
+var _ProfileQuestions = &sW497
+var _ProfileQuestions_member = &saAFP
+
+var ProfileQuestionUpdate = &saqM8
+var ProfileQuestionUpdate_QuestionId = &sxGC4
+var ProfileQuestionUpdate_SelectedChoiceIds = &sx1x1
+
+var _ProfileQuestionUpdates = &svi13
+var _ProfileQuestionUpdates_member = &srUoh
+
+var _ProfileShareSummaries = &sSZIK
+var _ProfileShareSummaries_member = &sQzpJ
+
+var ProfileShareSummary = &suBnA
+var ProfileShareSummary_ShareId = &sXp06
+var ProfileShareSummary_SharedWith = &s9XDe
+var ProfileShareSummary_Status = &sMCMs
+var ProfileShareSummary_StatusMessage = &sNYar
+
+var _ProfileSummaries = &slNJH
+var _ProfileSummaries_member = &sE5Oe
+
+var ProfileSummary = &slLEG
+var ProfileSummary_ProfileArn = &sGK5H
+var ProfileSummary_ProfileVersion = &sOVF4
+var ProfileSummary_ProfileName = &sSa4a
+var ProfileSummary_ProfileDescription = &sdyZ6
+var ProfileSummary_Owner = &saeXD
+var ProfileSummary_CreatedAt = &sR9pw
+var ProfileSummary_UpdatedAt = &svY4V
+
+var ProfileTemplate = &sJkrC
+var ProfileTemplate_TemplateName = &sTnOY
+var ProfileTemplate_TemplateQuestions = &s1F8T
+var ProfileTemplate_CreatedAt = &sHdJW
+var ProfileTemplate_UpdatedAt = &scIHL
+
+var ProfileTemplateChoice = &sGMLm
+var ProfileTemplateChoice_ChoiceId = &sDQLq
+var ProfileTemplateChoice_ChoiceTitle = &siD05
+var ProfileTemplateChoice_ChoiceDescription = &suFpE
+
+var ProfileTemplateQuestion = &sBbkH
+var ProfileTemplateQuestion_QuestionId = &sWbGL
+var ProfileTemplateQuestion_QuestionTitle = &s3ZMk
+var ProfileTemplateQuestion_QuestionDescription = &sCOgH
+var ProfileTemplateQuestion_QuestionChoices = &sylbR
+var ProfileTemplateQuestion_MinSelectedChoices = &sUlOJ
+var ProfileTemplateQuestion_MaxSelectedChoices = &sNE3P
+
+var _ProfileTemplateQuestionChoices = &stAgh
+var _ProfileTemplateQuestionChoices_member = &sKwD4
+
+var ProfileType = &sgs5q
+var ProfileType_STANDARD = &sLGv7
+var ProfileType_BASIC = &sqrvP
+var ProfileType_ORGANIZATIONAL = &sHT2Z
+
+var _ProfileVersion = &sSvN8
+
+var Progress = &s3Q30
+var Progress_stepsCompleted = &suJmq
+var Progress_totalSteps = &s1BsC
+var Progress_completionPercentage = &sMx5i
+
+var Question = &sCRHJ
+var Question_UNANSWERED = &sGta6
+var Question_ANSWERED = &swKOB
+
+var _QuestionCounts = &sjKcx
+var _QuestionCounts_key = &sM1tQ
+var _QuestionCounts_value = &sJWAA
+
+var _QuestionDescription = &sE3KN
+
+var QuestionDifference = &s58mW
+var QuestionDifference_QuestionId = &suYhE
+var QuestionDifference_QuestionTitle = &sefJ6
+var QuestionDifference_DifferenceStatus = &sKKj4
+
+var _QuestionDifferences = &s5taY
+var _QuestionDifferences_member = &sWk4B
+
+var _QuestionId = &sF2uo
+
+var QuestionMetric = &sbrN2
+var QuestionMetric_QuestionId = &so3LO
+var QuestionMetric_Risk = &sJ6Lk
+var QuestionMetric_BestPractices = &sQTOc
+
+var _QuestionMetrics = &sdYmH
+var _QuestionMetrics_member = &s4zDn
+
+var QuestionPriority = &sVSsY
+var QuestionPriority_PRIORITIZED = &sBXvB
+var QuestionPriority_NONE = &sIdY3
+
+var _QuestionTitle = &s3ezS
+
+var QuestionType = &sQXZS
+var QuestionType_PRIORITIZED = &s5nfj
+var QuestionType_NON_PRIORITIZED = &sfaRT
+
+var _QuotaCode = &szv3o
+
+var _RecommendationArn = &sC8Dk
+
+var RecommendationFeedbackType = &smk3T
+var RecommendationFeedbackType_USEFUL = &sBXI1
+var RecommendationFeedbackType_NOT_USEFUL = &s91qa
+
+var RecommendationGoal = &sn8rP
+var RecommendationGoal_title = &sWizq
+
+var _RecommendationGoals = &sxIUA
+var _RecommendationGoals_member = &sXQ8H
+
+var RecommendationItemType = &sQZ29
+var RecommendationItemType_AWS_RESOURCE = &sipZM
+var RecommendationItemType_RECOMMENDATION = &sTvas
+
+var RecommendationSource = &szXJR
+var RecommendationSource_TRUSTED_ADVISOR = &sNFxO
+var RecommendationSource_COST_EXPLORER = &sKAYT
+var RecommendationSource_CLOUDWATCH = &sq8IF
+var RecommendationSource_WELL_ARCHITECTED_TOOL = &sDpR6
+var RecommendationSource_WELL_ARCHITECTED_AGENT = &sszmM
+var RecommendationSource_CUSTOMER_IAC = &swtY4
+
+var _RecommendationSourceList = &sWrOy
+var _RecommendationSourceList_member = &sngWX
+
+var RecommendationState = &skrxp
+var RecommendationState_OPEN = &s7yh6
+var RecommendationState_CLOSED = &svLnn
+
+var RecommendationStatus = &sAfzS
+var RecommendationStatus_ACTIVE = &sxnFN
+var RecommendationStatus_SUPPRESSED = &saHk6
+var RecommendationStatus_COMPLETED = &slom5
+
+var _RecommendationStatusList = &sOJYf
+var _RecommendationStatusList_member = &sTRha
+
+var RecommendationType = &sgAdY
+var RecommendationType_RESOURCE = &sKZeB
+var RecommendationType_ARCHITECTURE = &sRldO
+var RecommendationType_APPLICATION = &snH3Q
+
+var _RecommendationTypeList = &sFdFr
+var _RecommendationTypeList_member = &sizJU
+
+var _RecommendationTypes = &seRg1
+var _RecommendationTypes_member = &s1VLw
+
+var _RecommendedFixStep = &s0gl2
+
+var _RecommendedFixSteps = &sWVJ4
+var _RecommendedFixSteps_member = &sPv0D
+
+var _Region = &ssvEb
+
+var _Regions = &sDPiO
+var _Regions_member = &ssKBJ
+
+var RemediationStep = &sgzIb
+var RemediationStep_title = &sUPm0
+var RemediationStep_content = &sbvxa
+
+var _RemediationSteps = &saA1O
+var _RemediationSteps_member = &s1kxQ
+
+var RemediationSummary = &sg1MD
+var RemediationSummary_recommendation = &sbZeC
+var RemediationSummary_steps = &sHSQT
+
+var RemediationType = &ssE6y
+var RemediationType_AUTO_REMEDIATION = &sHBNP
+var RemediationType_CONSOLE = &scHj2
+var RemediationType_CLI = &sYv3s
+var RemediationType_SDK = &sjunp
+var RemediationType_IAC = &sqdd6
+var RemediationType_MCP = &smg7L
+
+var ReportFormat = &sqrmj
+var ReportFormat_PDF = &sNiO4
+var ReportFormat_JSON = &sSQb4
+
+var _ReportLabel = &s5njo
+
+var _ResourceArn = &sL3Ec
+
+var ResourceLink = &sDerQ
+var ResourceLink_url = &s8Lhr
+var ResourceLink_title = &sOOFW
+
+var _ResourceLinks = &sUyOs
+var _ResourceLinks_member = &siSSe
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourcePolicy = &sWtiW
+
+var ReviewTemplate = &shlhu
+var ReviewTemplate_Description = &sML2S
+var ReviewTemplate_Lenses = &sCuhr
+var ReviewTemplate_Notes = &sOWEv
+var ReviewTemplate_QuestionCounts = &sCOaD
+var ReviewTemplate_Owner = &snf6H
+var ReviewTemplate_UpdatedAt = &sxHHV
+var ReviewTemplate_TemplateArn = &sWOwO
+var ReviewTemplate_TemplateName = &smZGO
+var ReviewTemplate_Tags = &sjcBG
+var ReviewTemplate_UpdateStatus = &s2AkO
+var ReviewTemplate_ShareInvitationId = &sEcW8
+
+var ReviewTemplateAnswer = &sIMZB
+var ReviewTemplateAnswer_QuestionId = &sWUlw
+var ReviewTemplateAnswer_PillarId = &sunqt
+var ReviewTemplateAnswer_QuestionTitle = &s7l9e
+var ReviewTemplateAnswer_QuestionDescription = &sJnBD
+var ReviewTemplateAnswer_ImprovementPlanUrl = &sVAXP
+var ReviewTemplateAnswer_HelpfulResourceUrl = &sgAER
+var ReviewTemplateAnswer_HelpfulResourceDisplayText = &sFq6G
+var ReviewTemplateAnswer_Choices = &sMlO1
+var ReviewTemplateAnswer_SelectedChoices = &sDN9u
+var ReviewTemplateAnswer_ChoiceAnswers = &s4hzy
+var ReviewTemplateAnswer_IsApplicable = &sq11M
+var ReviewTemplateAnswer_AnswerStatus = &sDaYn
+var ReviewTemplateAnswer_Notes = &sJCPx
+var ReviewTemplateAnswer_Reason = &sK5cN
+
+var ReviewTemplateAnswerStatus = &sp5jx
+var ReviewTemplateAnswerStatus_UNANSWERED = &sAnUp
+var ReviewTemplateAnswerStatus_ANSWERED = &svSYb
+
+var _ReviewTemplateAnswerSummaries = &sKwYv
+var _ReviewTemplateAnswerSummaries_member = &slB1D
+
+var ReviewTemplateAnswerSummary = &szQGC
+var ReviewTemplateAnswerSummary_QuestionId = &sxgyz
+var ReviewTemplateAnswerSummary_PillarId = &semNJ
+var ReviewTemplateAnswerSummary_QuestionTitle = &s2chO
+var ReviewTemplateAnswerSummary_Choices = &s8Htx
+var ReviewTemplateAnswerSummary_SelectedChoices = &s6U78
+var ReviewTemplateAnswerSummary_ChoiceAnswerSummaries = &sbqaK
+var ReviewTemplateAnswerSummary_IsApplicable = &s6KZg
+var ReviewTemplateAnswerSummary_AnswerStatus = &s11qj
+var ReviewTemplateAnswerSummary_Reason = &sQWVH
+var ReviewTemplateAnswerSummary_QuestionType = &sNy3i
+
+var _ReviewTemplateArns = &sh4kG
+var _ReviewTemplateArns_member = &sMRtD
+
+var _ReviewTemplateLensAliases = &svHJW
+var _ReviewTemplateLensAliases_member = &sq9LL
+
+var _ReviewTemplateLenses = &swptt
+var _ReviewTemplateLenses_member = &stOHW
+
+var ReviewTemplateLensReview = &sD9x7
+var ReviewTemplateLensReview_LensAlias = &sU96i
+var ReviewTemplateLensReview_LensArn = &sIQ8T
+var ReviewTemplateLensReview_LensVersion = &srre1
+var ReviewTemplateLensReview_LensName = &suAo6
+var ReviewTemplateLensReview_LensStatus = &s6IUA
+var ReviewTemplateLensReview_PillarReviewSummaries = &sqxi5
+var ReviewTemplateLensReview_UpdatedAt = &srPYx
+var ReviewTemplateLensReview_Notes = &sobwj
+var ReviewTemplateLensReview_QuestionCounts = &sk6HR
+var ReviewTemplateLensReview_NextToken = &sJdJP
+
+var _ReviewTemplatePillarReviewSummaries = &sPYFZ
+var _ReviewTemplatePillarReviewSummaries_member = &sr5QW
+
+var ReviewTemplatePillarReviewSummary = &socJJ
+var ReviewTemplatePillarReviewSummary_PillarId = &sPSqQ
+var ReviewTemplatePillarReviewSummary_PillarName = &s6ytL
+var ReviewTemplatePillarReviewSummary_Notes = &s8Po4
+var ReviewTemplatePillarReviewSummary_QuestionCounts = &slYvY
+
+var _ReviewTemplates = &sWzjY
+var _ReviewTemplates_member = &slcoI
+
+var ReviewTemplateSummary = &scXGT
+var ReviewTemplateSummary_Description = &s0vSf
+var ReviewTemplateSummary_Lenses = &s7PYC
+var ReviewTemplateSummary_Owner = &sRv5e
+var ReviewTemplateSummary_UpdatedAt = &szxqB
+var ReviewTemplateSummary_TemplateArn = &sLJRI
+var ReviewTemplateSummary_TemplateName = &svUfV
+var ReviewTemplateSummary_UpdateStatus = &saSdA
+
+var ReviewTemplateUpdateStatus = &slrQj
+var ReviewTemplateUpdateStatus_CURRENT = &sQQvs
+var ReviewTemplateUpdateStatus_LENS_NOT_CURRENT = &sFMQy
+
+var Risk = &swCJG
+var Risk_UNANSWERED = &sA5BO
+var Risk_HIGH = &sTRVO
+var Risk_MEDIUM = &sCNrF
+var Risk_NONE = &stK4O
+var Risk_NOT_APPLICABLE = &sEPSH
+
+var _RiskCounts = &sZrxw
+var _RiskCounts_key = &sa7gd
+var _RiskCounts_value = &sMfSH
+
+var RiskRating = &s1Oqy
+var RiskRating_LOW = &sF9l8
+var RiskRating_MEDIUM = &sIjAc
+var RiskRating_HIGH = &scvcY
+
+var Roi = &sYhik
+var Roi_estimate = &sDTrM
+var Roi_detail = &sjQrG
+
+var _RoleArn = &sRsV6
+
+var _S3BucketArn = &sNCdc
+
+var _S3ObjectKey = &sTKO7
+
+var Scope = &sJYTT
+var Scope_pillars = &sfXAc
+var Scope_goalIds = &sFBEN
+var Scope_items = &sDl5w
+
+var _SelectedChoiceIds = &sTJe9
+var _SelectedChoiceIds_member = &sAxAe
+
+var _SelectedChoices = &stD4q
+var _SelectedChoices_member = &s3J4m
+
+var SelectedPillar = &sFacb
+var SelectedPillar_PillarId = &sDJoY
+var SelectedPillar_SelectedQuestionIds = &sEkLJ
+
+var _SelectedPillars = &sNXnY
+var _SelectedPillars_member = &sZ4CB
+
+var _SelectedProfileChoiceIds = &saVBa
+var _SelectedProfileChoiceIds_member = &sUbqT
+
+var _SelectedQuestionId = &sX4N2
+
+var _SelectedQuestionIds = &sKuC0
+var _SelectedQuestionIds_member = &sE9DB
+
+var _SensitiveDocument = &sPJo8
+
+var _SensitiveString = &soSOf
+
+var _ServiceCode = &sVWJv
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_QuotaCode = &se66I
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+
+var _SharedWith = &svihF
+
+var _SharedWithPrefix = &szU25
+
+var _ShareId = &sr0eE
+
+var ShareInvitation = &slR3M
+var ShareInvitation_ShareInvitationId = &sXamN
+var ShareInvitation_ShareResourceType = &sTDC5
+var ShareInvitation_WorkloadId = &s5og2
+var ShareInvitation_LensAlias = &sLMjd
+var ShareInvitation_LensArn = &sBYT9
+var ShareInvitation_ProfileArn = &skLIg
+var ShareInvitation_TemplateArn = &sgZuy
+
+var ShareInvitationAction = &sWFO3
+var ShareInvitationAction_ACCEPT = &srOuu
+var ShareInvitationAction_REJECT = &sweLu
+
+var _ShareInvitationId = &sJjcE
+
+var _ShareInvitationSummaries = &szxt0
+var _ShareInvitationSummaries_member = &sHoy7
+
+var ShareInvitationSummary = &sd6qq
+var ShareInvitationSummary_ShareInvitationId = &sWNHK
+var ShareInvitationSummary_SharedBy = &shyvl
+var ShareInvitationSummary_SharedWith = &sx5Im
+var ShareInvitationSummary_PermissionType = &sZB8S
+var ShareInvitationSummary_ShareResourceType = &s9xHL
+var ShareInvitationSummary_WorkloadName = &sxQdL
+var ShareInvitationSummary_WorkloadId = &sL3jC
+var ShareInvitationSummary_LensName = &sRy1s
+var ShareInvitationSummary_LensArn = &seVBg
+var ShareInvitationSummary_ProfileName = &sfZlX
+var ShareInvitationSummary_ProfileArn = &sp0BF
+var ShareInvitationSummary_TemplateName = &sxIGo
+var ShareInvitationSummary_TemplateArn = &saDXy
+
+var ShareResourceType = &sI01S
+var ShareResourceType_WORKLOAD = &sIHgd
+var ShareResourceType_LENS = &s3T3K
+var ShareResourceType_PROFILE = &sdJ06
+var ShareResourceType_TEMPLATE = &s3YNt
+
+var ShareStatus = &saYu0
+var ShareStatus_ACCEPTED = &s9EGD
+var ShareStatus_REJECTED = &s97XU
+var ShareStatus_PENDING = &sbza2
+var ShareStatus_REVOKED = &s9zMM
+var ShareStatus_EXPIRED = &sT3SS
+var ShareStatus_ASSOCIATING = &sT0bL
+var ShareStatus_ASSOCIATED = &sOfF1
+var ShareStatus_FAILED = &swRfD
+
+var _StatusMessage = &sbS30
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _Subdomain = &sJhRF
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TemplateArn = &sLgdn
+
+var _TemplateDescription = &sdMg2
+
+var _TemplateName = &skExS
+
+var _TemplateNamePrefix = &sddPD
+
+var _TemplateQuestions = &sU83s
+var _TemplateQuestions_member = &s78WZ
+
+var _TemplateShareSummaries = &sdElL
+var _TemplateShareSummaries_member = &swo0H
+
+var TemplateShareSummary = &sEk2X
+var TemplateShareSummary_ShareId = &sYGcP
+var TemplateShareSummary_SharedWith = &sleUu
+var TemplateShareSummary_Status = &sbnzb
+var TemplateShareSummary_StatusMessage = &srl9l
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_QuotaCode = &ssNRa
+var ThrottlingException_ServiceCode = &sh3rv
+
+var TimeWindow = &sEY2p
+var TimeWindow_from = &sChSe
+var TimeWindow_to = &sYB8g
+
+var TradeOff = &sioKA
+var TradeOff_pillar = &sJd63
+var TradeOff_title = &seRwN
+var TradeOff_description = &s7VCi
+var TradeOff_risk = &sK5Ec
+var TradeOff_mitigation = &sFTNN
+var TradeOff_riskExplanation = &suWlA
+
+var _TradeOffs = &s6r3k
+var _TradeOffs_member = &sShip
+
+var TrustedAdvisorIntegrationStatus = &sqxpr
+var TrustedAdvisorIntegrationStatus_ENABLED = &sXWKR
+var TrustedAdvisorIntegrationStatus_DISABLED = &srYwj
+
+var _Urls = &s3MxF
+var _Urls_member = &slg9Z
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionFieldName = &sjrCM
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var VersionDifferences = &sSm43
+var VersionDifferences_PillarDifferences = &stFkn
+
+var Workload = &soSg9
+var Workload_WorkloadId = &sBBgn
+var Workload_WorkloadArn = &sbfay
+var Workload_WorkloadName = &s2ltc
+var Workload_Description = &sT7gf
+var Workload_Environment = &sBDWL
+var Workload_UpdatedAt = &sOxyT
+var Workload_AccountIds = &sAf5A
+var Workload_AwsRegions = &szQKp
+var Workload_NonAwsRegions = &sBZby
+var Workload_ArchitecturalDesign = &sgScH
+var Workload_ReviewOwner = &s2kcO
+var Workload_ReviewRestrictionDate = &sAZAp
+var Workload_IsReviewOwnerUpdateAcknowledged = &sRTNx
+var Workload_IndustryType = &shneV
+var Workload_Industry = &sTeFp
+var Workload_Notes = &sDHK3
+var Workload_ImprovementStatus = &sRXHN
+var Workload_RiskCounts = &sZL25
+var Workload_PillarPriorities = &sakT3
+var Workload_Lenses = &sNDtO
+var Workload_Owner = &scs8t
+var Workload_ShareInvitationId = &snyyo
+var Workload_Tags = &sqRza
+var Workload_DiscoveryConfig = &sJgSs
+var Workload_Applications = &sVZ9d
+var Workload_Profiles = &sFr1q
+var Workload_PrioritizedRiskCounts = &sCEEl
+var Workload_JiraConfiguration = &shpti
+
+var _WorkloadAccountIds = &slbQ8
+var _WorkloadAccountIds_member = &s4w8p
+
+var _WorkloadApplications = &s1eS5
+var _WorkloadApplications_member = &sgh9z
+
+var _WorkloadArchitecturalDesign = &sOw8L
+
+var _WorkloadArn = &sFFlI
+
+var _WorkloadAwsRegions = &sfbWc
+var _WorkloadAwsRegions_member = &s9Nkl
+
+var _WorkloadDescription = &sVrxC
+
+var WorkloadDiscoveryConfig = &sToXi
+var WorkloadDiscoveryConfig_TrustedAdvisorIntegrationStatus = &sYO59
+var WorkloadDiscoveryConfig_WorkloadResourceDefinition = &sEtc8
+
+var WorkloadEnvironment = &sc5hZ
+var WorkloadEnvironment_PRODUCTION = &sECz7
+var WorkloadEnvironment_PREPRODUCTION = &sHdze
+
+var _WorkloadId = &s6EQb
+
+var WorkloadImprovementStatus = &sJE58
+var WorkloadImprovementStatus_NOT_APPLICABLE = &sLVOF
+var WorkloadImprovementStatus_NOT_STARTED = &se2cC
+var WorkloadImprovementStatus_IN_PROGRESS = &smyRt
+var WorkloadImprovementStatus_COMPLETE = &ssJQU
+var WorkloadImprovementStatus_RISK_ACKNOWLEDGED = &sWcrL
+
+var _WorkloadIndustry = &sf4xN
+
+var _WorkloadIndustryType = &sEDni
+
+var WorkloadIssueManagementStatus = &ssNTV
+var WorkloadIssueManagementStatus_ENABLED = &s2SGi
+var WorkloadIssueManagementStatus_DISABLED = &sjK9c
+var WorkloadIssueManagementStatus_INHERIT = &sbAYl
+
+var WorkloadJiraConfigurationInput = &s788J
+var WorkloadJiraConfigurationInput_IssueManagementStatus = &sJ5pd
+var WorkloadJiraConfigurationInput_IssueManagementType = &sOtKv
+var WorkloadJiraConfigurationInput_JiraProjectKey = &stoWz
+
+var WorkloadJiraConfigurationOutput = &sBPvw
+var WorkloadJiraConfigurationOutput_IssueManagementStatus = &sdo2A
+var WorkloadJiraConfigurationOutput_IssueManagementType = &soTgg
+var WorkloadJiraConfigurationOutput_JiraProjectKey = &s9nbK
+var WorkloadJiraConfigurationOutput_StatusMessage = &shElo
+
+var _WorkloadLenses = &sSWOH
+var _WorkloadLenses_member = &soIX4
+
+var _WorkloadName = &sjAWz
+
+var _WorkloadNamePrefix = &sPJAA
+
+var _WorkloadNonAwsRegion = &sCvsN
+
+var _WorkloadNonAwsRegions = &skxht
+var _WorkloadNonAwsRegions_member = &sj4s7
+
+var _WorkloadPillarPriorities = &sNxvm
+var _WorkloadPillarPriorities_member = &sb3fb
+
+var WorkloadProfile = &sDT4f
+var WorkloadProfile_ProfileArn = &soHG3
+var WorkloadProfile_ProfileVersion = &sZTXc
+
+var _WorkloadProfileArns = &sdnT2
+var _WorkloadProfileArns_member = &sTCdX
+
+var _WorkloadProfiles = &sP4qk
+var _WorkloadProfiles_member = &sJVPk
+
+var _WorkloadResourceDefinition = &saUXr
+var _WorkloadResourceDefinition_member = &sb7ae
+
+var _WorkloadReviewOwner = &swWtS
+
+var WorkloadShare = &s9jvG
+var WorkloadShare_ShareId = &sJ5ka
+var WorkloadShare_SharedBy = &sO8fF
+var WorkloadShare_SharedWith = &s5z0s
+var WorkloadShare_PermissionType = &sPoNf
+var WorkloadShare_Status = &su0kV
+var WorkloadShare_WorkloadName = &soEKw
+var WorkloadShare_WorkloadId = &slmAs
+
+var _WorkloadShareSummaries = &sMwva
+var _WorkloadShareSummaries_member = &s0WIo
+
+var WorkloadShareSummary = &sii1d
+var WorkloadShareSummary_ShareId = &sKLi8
+var WorkloadShareSummary_SharedWith = &s9AXW
+var WorkloadShareSummary_PermissionType = &sFoI5
+var WorkloadShareSummary_Status = &s0qKj
+var WorkloadShareSummary_StatusMessage = &ssYDR
+
+var _WorkloadSummaries = &s0oa3
+var _WorkloadSummaries_member = &sn6RO
+
+var WorkloadSummary = &szUfu
+var WorkloadSummary_WorkloadId = &sEJ0z
+var WorkloadSummary_WorkloadArn = &sWiRH
+var WorkloadSummary_WorkloadName = &sF3Yb
+var WorkloadSummary_Owner = &sO0nI
+var WorkloadSummary_UpdatedAt = &s7nFO
+var WorkloadSummary_Lenses = &sMaUa
+var WorkloadSummary_RiskCounts = &snyJC
+var WorkloadSummary_ImprovementStatus = &s18ak
+var WorkloadSummary_Profiles = &smKv7
+var WorkloadSummary_PrioritizedRiskCounts = &s3URU
+
+var AssociateLensesInput = &sCJ5u
+var AssociateLensesInput_WorkloadId = &s8b82
+var AssociateLensesInput_LensAliases = &srLoJ
+
+var AssociateProfilesInput = &sIDtf
+var AssociateProfilesInput_WorkloadId = &s1rO4
+var AssociateProfilesInput_ProfileArns = &sqmEW
+
+var CreateAgentBasicProfileRequest = &shVFI
+var CreateAgentBasicProfileRequest_tags = &s6uGr
+
+var CreateAgentBasicProfileResponse = &sGMhF
+var CreateAgentBasicProfileResponse_createdBy = &s6Y06
+var CreateAgentBasicProfileResponse_createdAt = &slRP3
+var CreateAgentBasicProfileResponse_lastModifiedBy = &soEsz
+var CreateAgentBasicProfileResponse_lastModifiedAt = &sDzQT
+var CreateAgentBasicProfileResponse_arn = &snwLc
+
+var CreateAgentContextRequest = &sWsZF
+var CreateAgentContextRequest_clientToken = &sHzv9
+var CreateAgentContextRequest_profileArn = &sFFdS
+var CreateAgentContextRequest_title = &sJcLz
+var CreateAgentContextRequest_contextType = &s9UgX
+var CreateAgentContextRequest_content = &s2Vir
+
+var CreateAgentContextResponse = &simLp
+var CreateAgentContextResponse_context = &s7cV0
+
+var CreateAgentGoalRequest = &sONB3
+var CreateAgentGoalRequest_clientToken = &sBXUw
+var CreateAgentGoalRequest_profileArn = &s19dp
+var CreateAgentGoalRequest_pillars = &s5ljD
+var CreateAgentGoalRequest_title = &shk3Y
+var CreateAgentGoalRequest_description = &sUd78
+
+var CreateAgentGoalResponse = &sJ6kL
+var CreateAgentGoalResponse_goal = &sMTSm
+
+var CreateAgentOrganizationalProfileRequest = &s15Tf
+var CreateAgentOrganizationalProfileRequest_name = &syy7N
+var CreateAgentOrganizationalProfileRequest_displayName = &seUtl
+var CreateAgentOrganizationalProfileRequest_description = &s2JnI
+var CreateAgentOrganizationalProfileRequest_businessOverview = &s5JZA
+var CreateAgentOrganizationalProfileRequest_pillars = &sCJGJ
+var CreateAgentOrganizationalProfileRequest_deletionProtection = &sesSX
+var CreateAgentOrganizationalProfileRequest_clientToken = &sN7sr
+var CreateAgentOrganizationalProfileRequest_organizationalAggregationConfiguration = &sXqs7
+var CreateAgentOrganizationalProfileRequest_tags = &s6Lon
+
+var CreateAgentOrganizationalProfileResponse = &sJQ1M
+var CreateAgentOrganizationalProfileResponse_name = &s1BiY
+var CreateAgentOrganizationalProfileResponse_displayName = &sbeCy
+var CreateAgentOrganizationalProfileResponse_description = &s00Qj
+var CreateAgentOrganizationalProfileResponse_businessOverview = &sdyeV
+var CreateAgentOrganizationalProfileResponse_pillars = &s4vG9
+var CreateAgentOrganizationalProfileResponse_deletionProtection = &sG4sZ
+var CreateAgentOrganizationalProfileResponse_organizationId = &soU9Y
+var CreateAgentOrganizationalProfileResponse_organizationalAggregationConfiguration = &sMfVw
+var CreateAgentOrganizationalProfileResponse_arn = &srQK0
+var CreateAgentOrganizationalProfileResponse_eligibleForScheduledGeneration = &sB21g
+var CreateAgentOrganizationalProfileResponse_eligibleForArchitectureGeneration = &s37xU
+var CreateAgentOrganizationalProfileResponse_fieldErrors = &s6gJ5
+var CreateAgentOrganizationalProfileResponse_tags = &sjYhK
+var CreateAgentOrganizationalProfileResponse_createdBy = &sEFvP
+var CreateAgentOrganizationalProfileResponse_createdAt = &s9pdq
+var CreateAgentOrganizationalProfileResponse_lastModifiedBy = &sZzRA
+var CreateAgentOrganizationalProfileResponse_lastModifiedAt = &sGOgY
+
+var CreateAgentOrganizationalReportRequest = &s9nyL
+var CreateAgentOrganizationalReportRequest_clientToken = &s8dte
+var CreateAgentOrganizationalReportRequest_label = &sSfzz
+var CreateAgentOrganizationalReportRequest_filters = &sLP53
+
+var CreateAgentOrganizationalReportResponse = &shfp7
+var CreateAgentOrganizationalReportResponse_reportId = &snI27
+var CreateAgentOrganizationalReportResponse_state = &sBUyv
+
+var CreateAgentProfileRequest = &ssOnb
+var CreateAgentProfileRequest_name = &sfojT
+var CreateAgentProfileRequest_displayName = &slTQM
+var CreateAgentProfileRequest_description = &sUw3c
+var CreateAgentProfileRequest_businessOverview = &stuTd
+var CreateAgentProfileRequest_pillars = &scBOd
+var CreateAgentProfileRequest_deletionProtection = &sI69A
+var CreateAgentProfileRequest_executionRoleArn = &sX1eV
+var CreateAgentProfileRequest_aggregationConfiguration = &s6Ubp
+var CreateAgentProfileRequest_clientToken = &sGEy7
+var CreateAgentProfileRequest_tags = &sEphS
+
+var CreateAgentProfileResponse = &sEK4a
+var CreateAgentProfileResponse_name = &sA6FI
+var CreateAgentProfileResponse_displayName = &soOLP
+var CreateAgentProfileResponse_description = &sauRr
+var CreateAgentProfileResponse_businessOverview = &sx8xM
+var CreateAgentProfileResponse_pillars = &sMeXR
+var CreateAgentProfileResponse_deletionProtection = &ss4Eq
+var CreateAgentProfileResponse_executionRoleArn = &sQBev
+var CreateAgentProfileResponse_aggregationConfiguration = &sLsRj
+var CreateAgentProfileResponse_arn = &s0wSB
+var CreateAgentProfileResponse_eligibleForScheduledGeneration = &sPnEa
+var CreateAgentProfileResponse_eligibleForArchitectureGeneration = &sP8yv
+var CreateAgentProfileResponse_fieldErrors = &sEWD5
+var CreateAgentProfileResponse_tags = &s8U2c
+var CreateAgentProfileResponse_createdBy = &sbYWN
+var CreateAgentProfileResponse_createdAt = &sCT4J
+var CreateAgentProfileResponse_lastModifiedBy = &sddyw
+var CreateAgentProfileResponse_lastModifiedAt = &szXgz
+
+var CreateLensShareInput = &s45BN
+var CreateLensShareInput_LensAlias = &sAG31
+var CreateLensShareInput_SharedWith = &sXml8
+var CreateLensShareInput_ClientRequestToken = &s3uFR
+
+var CreateLensShareOutput = &sZCfn
+var CreateLensShareOutput_ShareId = &sz5rc
+
+var CreateLensVersionInput = &sxk3p
+var CreateLensVersionInput_LensAlias = &sFg2V
+var CreateLensVersionInput_LensVersion = &sgaYp
+var CreateLensVersionInput_IsMajorVersion = &sQA1E
+var CreateLensVersionInput_ClientRequestToken = &saiO2
+
+var CreateLensVersionOutput = &suyl4
+var CreateLensVersionOutput_LensArn = &sFJwJ
+var CreateLensVersionOutput_LensVersion = &sKWA4
+
+var CreateMilestoneInput = &sazJV
+var CreateMilestoneInput_WorkloadId = &s0gG5
+var CreateMilestoneInput_MilestoneName = &sr3Uz
+var CreateMilestoneInput_ClientRequestToken = &ssJk9
+
+var CreateMilestoneOutput = &sSm7I
+var CreateMilestoneOutput_WorkloadId = &srSt3
+var CreateMilestoneOutput_MilestoneNumber = &s9QJw
+
+var CreateProfileInput = &stsUS
+var CreateProfileInput_ProfileName = &s7KFj
+var CreateProfileInput_ProfileDescription = &saQ7e
+var CreateProfileInput_ProfileQuestions = &s63JA
+var CreateProfileInput_ClientRequestToken = &sqqnn
+var CreateProfileInput_Tags = &sbkyq
+
+var CreateProfileOutput = &sfPD4
+var CreateProfileOutput_ProfileArn = &szg9z
+var CreateProfileOutput_ProfileVersion = &sZYRJ
+
+var CreateProfileShareInput = &siCxq
+var CreateProfileShareInput_ProfileArn = &slbQQ
+var CreateProfileShareInput_SharedWith = &sMDjH
+var CreateProfileShareInput_ClientRequestToken = &s5JvQ
+
+var CreateProfileShareOutput = &sPSMl
+var CreateProfileShareOutput_ShareId = &s35hb
+var CreateProfileShareOutput_ProfileArn = &sBH8V
+
+var CreateReviewTemplateInput = &sH41m
+var CreateReviewTemplateInput_TemplateName = &sZGgy
+var CreateReviewTemplateInput_Description = &smsMa
+var CreateReviewTemplateInput_Lenses = &sMjOJ
+var CreateReviewTemplateInput_Notes = &sU8yb
+var CreateReviewTemplateInput_Tags = &sd8lx
+var CreateReviewTemplateInput_ClientRequestToken = &s6gQe
+
+var CreateReviewTemplateOutput = &s5hTM
+var CreateReviewTemplateOutput_TemplateArn = &sJs40
+
+var CreateTemplateShareInput = &sF0d6
+var CreateTemplateShareInput_TemplateArn = &sJDBp
+var CreateTemplateShareInput_SharedWith = &siKJY
+var CreateTemplateShareInput_ClientRequestToken = &snrCV
+
+var CreateTemplateShareOutput = &sdnaK
+var CreateTemplateShareOutput_TemplateArn = &sjrVf
+var CreateTemplateShareOutput_ShareId = &s3t4r
+
+var CreateWorkloadInput = &sVvVi
+var CreateWorkloadInput_WorkloadName = &sobka
+var CreateWorkloadInput_Description = &sKR8g
+var CreateWorkloadInput_Environment = &serjB
+var CreateWorkloadInput_AccountIds = &solat
+var CreateWorkloadInput_AwsRegions = &sMkNx
+var CreateWorkloadInput_NonAwsRegions = &sSNC3
+var CreateWorkloadInput_PillarPriorities = &sexOv
+var CreateWorkloadInput_ArchitecturalDesign = &s4bFy
+var CreateWorkloadInput_ReviewOwner = &sOEJ5
+var CreateWorkloadInput_IndustryType = &s5q97
+var CreateWorkloadInput_Industry = &sWOGn
+var CreateWorkloadInput_Lenses = &s4r9z
+var CreateWorkloadInput_Notes = &sLBca
+var CreateWorkloadInput_ClientRequestToken = &siqmC
+var CreateWorkloadInput_Tags = &srBL4
+var CreateWorkloadInput_DiscoveryConfig = &sRps9
+var CreateWorkloadInput_Applications = &sjQzH
+var CreateWorkloadInput_ProfileArns = &s62xb
+var CreateWorkloadInput_ReviewTemplateArns = &sErLM
+var CreateWorkloadInput_JiraConfiguration = &sOy6v
+
+var CreateWorkloadOutput = &sSeQR
+var CreateWorkloadOutput_WorkloadId = &s85jx
+var CreateWorkloadOutput_WorkloadArn = &sP9VT
+
+var CreateWorkloadShareInput = &sGnpC
+var CreateWorkloadShareInput_WorkloadId = &siCvp
+var CreateWorkloadShareInput_SharedWith = &s2Hba
+var CreateWorkloadShareInput_PermissionType = &sm6YM
+var CreateWorkloadShareInput_ClientRequestToken = &sfmZM
+
+var CreateWorkloadShareOutput = &sbqb8
+var CreateWorkloadShareOutput_WorkloadId = &sjmtH
+var CreateWorkloadShareOutput_ShareId = &sShjU
+
+var DeleteAgentContextRequest = &s173O
+var DeleteAgentContextRequest_profileArn = &sCOT6
+var DeleteAgentContextRequest_id = &ssclG
+
+var DeleteAgentContextResponse = &sfsen
+
+var DeleteAgentGoalRequest = &sjLex
+var DeleteAgentGoalRequest_profileArn = &spNiW
+var DeleteAgentGoalRequest_id = &svHts
+
+var DeleteAgentGoalResponse = &sJmrP
+
+var DeleteAgentOrganizationalReportRequest = &sA1rf
+var DeleteAgentOrganizationalReportRequest_reportId = &so731
+
+var DeleteAgentOrganizationalReportResponse = &slkUY
+
+var DeleteAgentProfileRequest = &scv0M
+var DeleteAgentProfileRequest_profileArn = &sYHSN
+
+var DeleteAgentProfileResponse = &syx6i
+
+var DeleteAgentProfilePolicyRequest = &sX7XO
+var DeleteAgentProfilePolicyRequest_profileArn = &s4zvP
+
+var DeleteAgentProfilePolicyResponse = &sHbHe
+
+var DeleteAgentRecommendationPolicyRequest = &sRVPu
+var DeleteAgentRecommendationPolicyRequest_recommendationArn = &sG1Y9
+
+var DeleteAgentRecommendationPolicyResponse = &su4s6
+
+var DeleteLensInput = &sYFKQ
+var DeleteLensInput_LensAlias = &sMEuZ
+var DeleteLensInput_ClientRequestToken = &slKr9
+var DeleteLensInput_LensStatus = &sfr8g
+
+var DeleteLensShareInput = &sWYR3
+var DeleteLensShareInput_ShareId = &sAbIB
+var DeleteLensShareInput_LensAlias = &s6hk7
+var DeleteLensShareInput_ClientRequestToken = &sLlpW
+
+var DeleteProfileInput = &skyh9
+var DeleteProfileInput_ProfileArn = &sExVz
+var DeleteProfileInput_ClientRequestToken = &swDLb
+
+var DeleteProfileShareInput = &suK5G
+var DeleteProfileShareInput_ShareId = &sO6zt
+var DeleteProfileShareInput_ProfileArn = &s0Hze
+var DeleteProfileShareInput_ClientRequestToken = &sk1Bl
+
+var DeleteReviewTemplateInput = &srHgU
+var DeleteReviewTemplateInput_TemplateArn = &sViya
+var DeleteReviewTemplateInput_ClientRequestToken = &s8DFF
+
+var DeleteTemplateShareInput = &s8D2J
+var DeleteTemplateShareInput_ShareId = &sAEId
+var DeleteTemplateShareInput_TemplateArn = &s52sI
+var DeleteTemplateShareInput_ClientRequestToken = &sYC9S
+
+var DeleteWorkloadInput = &sHM79
+var DeleteWorkloadInput_WorkloadId = &sgjFH
+var DeleteWorkloadInput_ClientRequestToken = &ssKXV
+
+var DeleteWorkloadShareInput = &sNd1h
+var DeleteWorkloadShareInput_ShareId = &s7PWu
+var DeleteWorkloadShareInput_WorkloadId = &sjf83
+var DeleteWorkloadShareInput_ClientRequestToken = &sexyR
+
+var DisassociateLensesInput = &s2Lsf
+var DisassociateLensesInput_WorkloadId = &s5RV8
+var DisassociateLensesInput_LensAliases = &s0O0M
+
+var DisassociateProfilesInput = &svDpO
+var DisassociateProfilesInput_WorkloadId = &s2keU
+var DisassociateProfilesInput_ProfileArns = &sf6PG
+
+var ExportLensInput = &sdpmJ
+var ExportLensInput_LensAlias = &sauF5
+var ExportLensInput_LensVersion = &sJDmK
+
+var ExportLensOutput = &sqhCQ
+var ExportLensOutput_LensJSON = &sKf15
+
+var GetAgentContextRequest = &sgmio
+var GetAgentContextRequest_profileArn = &sucTq
+var GetAgentContextRequest_id = &sxcIa
+
+var GetAgentContextResponse = &scGQB
+var GetAgentContextResponse_context = &sk7MH
+
+var GetAgentGoalRequest = &sAwI2
+var GetAgentGoalRequest_profileArn = &sH2xr
+var GetAgentGoalRequest_id = &sQ0DN
+
+var GetAgentGoalResponse = &svzqL
+var GetAgentGoalResponse_goal = &sngP7
+
+var GetAgentOrganizationalReportDataRequest = &sBXiq
+var GetAgentOrganizationalReportDataRequest_reportId = &sXDDK
+var GetAgentOrganizationalReportDataRequest_format = &s5pTR
+
+var GetAgentOrganizationalReportDataResponse = &s8MR5
+var GetAgentOrganizationalReportDataResponse_downloadUrl = &sPOYV
+var GetAgentOrganizationalReportDataResponse_expiresAt = &sjUHj
+
+var GetAgentOrganizationalReportRequest = &sAbmx
+var GetAgentOrganizationalReportRequest_reportId = &s4QBr
+
+var GetAgentOrganizationalReportResponse = &shEZv
+var GetAgentOrganizationalReportResponse_reportId = &srlRs
+var GetAgentOrganizationalReportResponse_ownerAccountId = &s2ezH
+var GetAgentOrganizationalReportResponse_organizationId = &slXGq
+var GetAgentOrganizationalReportResponse_label = &sWqb8
+var GetAgentOrganizationalReportResponse_state = &s9aAB
+var GetAgentOrganizationalReportResponse_createdAt = &sWtqg
+var GetAgentOrganizationalReportResponse_filters = &sXrFp
+var GetAgentOrganizationalReportResponse_coverageSummary = &siety
+
+var GetAgentPreferencesRequest = &s9DiF
+
+var GetAgentPreferencesResponse = &s6JOu
+var GetAgentPreferencesResponse_preferences = &s2EIj
+
+var GetAgentProfileRequest = &s1XRH
+var GetAgentProfileRequest_profileArn = &syq07
+
+var GetAgentProfileResponse = &sb1kt
+var GetAgentProfileResponse_name = &s0msq
+var GetAgentProfileResponse_displayName = &sV4tc
+var GetAgentProfileResponse_description = &sXbNb
+var GetAgentProfileResponse_businessOverview = &sxPPg
+var GetAgentProfileResponse_pillars = &s0PWg
+var GetAgentProfileResponse_deletionProtection = &swppL
+var GetAgentProfileResponse_profileType = &srQbx
+var GetAgentProfileResponse_executionRoleArn = &sdTS5
+var GetAgentProfileResponse_aggregationConfiguration = &szAry
+var GetAgentProfileResponse_arn = &smgkm
+var GetAgentProfileResponse_eligibleForScheduledGeneration = &sw2EU
+var GetAgentProfileResponse_eligibleForArchitectureGeneration = &sdb6D
+var GetAgentProfileResponse_fieldErrors = &sn3gC
+var GetAgentProfileResponse_tags = &sgVpw
+var GetAgentProfileResponse_createdBy = &saUWR
+var GetAgentProfileResponse_createdAt = &sj61E
+var GetAgentProfileResponse_lastModifiedBy = &s12nn
+var GetAgentProfileResponse_lastModifiedAt = &sICXD
+var GetAgentProfileResponse_organizationalAggregationConfiguration = &s79l9
+
+var GetAgentProfilePolicyRequest = &sX8Fp
+var GetAgentProfilePolicyRequest_profileArn = &szUFS
+
+var GetAgentProfilePolicyResponse = &sEL8P
+var GetAgentProfilePolicyResponse_profileArn = &se7bU
+var GetAgentProfilePolicyResponse_policy = &sFdMA
+
+var GetAgentRecommendationGenerationRequest = &sd6PQ
+var GetAgentRecommendationGenerationRequest_profileArn = &sirtG
+var GetAgentRecommendationGenerationRequest_generationId = &sLdGA
+
+var GetAgentRecommendationGenerationResponse = &s33kr
+var GetAgentRecommendationGenerationResponse_id = &sz4Oe
+var GetAgentRecommendationGenerationResponse_profileArn = &sSohK
+var GetAgentRecommendationGenerationResponse_name = &s0smp
+var GetAgentRecommendationGenerationResponse_status = &slAtS
+var GetAgentRecommendationGenerationResponse_estimatedCompletionTime = &sh6vP
+var GetAgentRecommendationGenerationResponse_createdBy = &sRVLB
+var GetAgentRecommendationGenerationResponse_createdAt = &syLNn
+var GetAgentRecommendationGenerationResponse_lastModifiedBy = &stTQe
+var GetAgentRecommendationGenerationResponse_lastModifiedAt = &sZhcR
+var GetAgentRecommendationGenerationResponse_generationType = &shLIk
+var GetAgentRecommendationGenerationResponse_generationRecommendationTypes = &sJ47F
+var GetAgentRecommendationGenerationResponse_startedAt = &sJI5y
+var GetAgentRecommendationGenerationResponse_endedAt = &sl5aI
+var GetAgentRecommendationGenerationResponse_errorDetails = &sf7iR
+var GetAgentRecommendationGenerationResponse_additionalContext = &sNOWV
+var GetAgentRecommendationGenerationResponse_scope = &sosnM
+var GetAgentRecommendationGenerationResponse_progress = &sHjv7
+
+var GetAgentRecommendationRequest = &sPWCS
+var GetAgentRecommendationRequest_recommendationArn = &sBYtP
+var GetAgentRecommendationRequest_remediationType = &sooln
+
+var GetAgentRecommendationResponse = &sp5PM
+var GetAgentRecommendationResponse_recommendationArn = &sWudG
+var GetAgentRecommendationResponse_profileArn = &s81lh
+var GetAgentRecommendationResponse_generationId = &sA1di
+var GetAgentRecommendationResponse_title = &srLzb
+var GetAgentRecommendationResponse_description = &sqmLF
+var GetAgentRecommendationResponse_type = &sexFD
+var GetAgentRecommendationResponse_pillar = &sxQBx
+var GetAgentRecommendationResponse_priority = &sQdP9
+var GetAgentRecommendationResponse_effort = &s77Au
+var GetAgentRecommendationResponse_status = &sYSIA
+var GetAgentRecommendationResponse_state = &svBTc
+var GetAgentRecommendationResponse_updateReason = &sxVIv
+var GetAgentRecommendationResponse_impact = &sBHiA
+var GetAgentRecommendationResponse_roi = &sgd64
+var GetAgentRecommendationResponse_numberOfResources = &sik0F
+var GetAgentRecommendationResponse_awsServices = &slzZu
+var GetAgentRecommendationResponse_businessUnits = &s17VA
+var GetAgentRecommendationResponse_applications = &shwkv
+var GetAgentRecommendationResponse_impactDetails = &sxjr1
+var GetAgentRecommendationResponse_insights = &sQ5ZJ
+var GetAgentRecommendationResponse_highlights = &spCao
+var GetAgentRecommendationResponse_remediationSummary = &sMMvt
+var GetAgentRecommendationResponse_crossPillarBenefits = &s2227
+var GetAgentRecommendationResponse_tradeOffs = &sCfMg
+var GetAgentRecommendationResponse_sources = &sI4ym
+var GetAgentRecommendationResponse_goals = &snq5S
+var GetAgentRecommendationResponse_tags = &ssg47
+var GetAgentRecommendationResponse_createdBy = &sIiU5
+var GetAgentRecommendationResponse_createdAt = &sBRO4
+var GetAgentRecommendationResponse_lastModifiedBy = &sfex4
+var GetAgentRecommendationResponse_lastModifiedAt = &sxAPf
+var GetAgentRecommendationResponse_remediations = &sg7vh
+
+var GetAgentRecommendationPolicyRequest = &stWmq
+var GetAgentRecommendationPolicyRequest_recommendationArn = &sROuX
+
+var GetAgentRecommendationPolicyResponse = &sqKJ9
+var GetAgentRecommendationPolicyResponse_recommendationArn = &s9vbK
+var GetAgentRecommendationPolicyResponse_policy = &stTv5
+
+var GetAnswerInput = &snQ0l
+var GetAnswerInput_WorkloadId = &snx2p
+var GetAnswerInput_LensAlias = &srib2
+var GetAnswerInput_QuestionId = &scaxw
+var GetAnswerInput_MilestoneNumber = &sqIFi
+
+var GetAnswerOutput = &sCK30
+var GetAnswerOutput_WorkloadId = &sKa6M
+var GetAnswerOutput_MilestoneNumber = &s042S
+var GetAnswerOutput_LensAlias = &sJX8u
+var GetAnswerOutput_LensArn = &sJGd3
+var GetAnswerOutput_Answer = &sRQzp
+
+var GetConsolidatedReportInput = &sQC4K
+var GetConsolidatedReportInput_Format = &s62hf
+var GetConsolidatedReportInput_IncludeSharedResources = &sXUCa
+var GetConsolidatedReportInput_NextToken = &s0TnU
+var GetConsolidatedReportInput_MaxResults = &sfQPq
+
+var GetConsolidatedReportOutput = &sbt0u
+var GetConsolidatedReportOutput_Metrics = &sPVVB
+var GetConsolidatedReportOutput_NextToken = &sxTbS
+var GetConsolidatedReportOutput_Base64String = &sYZS1
+
+var GetGlobalSettingsOutput = &sTRbc
+var GetGlobalSettingsOutput_OrganizationSharingStatus = &s2GYX
+var GetGlobalSettingsOutput_DiscoveryIntegrationStatus = &sIZeC
+var GetGlobalSettingsOutput_JiraConfiguration = &sANsl
+
+var GetLensInput = &sQ3m8
+var GetLensInput_LensAlias = &sTVx7
+var GetLensInput_LensVersion = &sO9tG
+
+var GetLensOutput = &sZ3Sc
+var GetLensOutput_Lens = &sjBhi
+
+var GetLensReviewInput = &snp5r
+var GetLensReviewInput_WorkloadId = &sCjVf
+var GetLensReviewInput_LensAlias = &syS0g
+var GetLensReviewInput_MilestoneNumber = &sXRVL
+
+var GetLensReviewOutput = &scMuR
+var GetLensReviewOutput_WorkloadId = &sYi5O
+var GetLensReviewOutput_MilestoneNumber = &sqCmU
+var GetLensReviewOutput_LensReview = &sScMQ
+
+var GetLensReviewReportInput = &s97Xa
+var GetLensReviewReportInput_WorkloadId = &sUvDY
+var GetLensReviewReportInput_LensAlias = &sOHAP
+var GetLensReviewReportInput_MilestoneNumber = &shXQH
+
+var GetLensReviewReportOutput = &sn0Ua
+var GetLensReviewReportOutput_WorkloadId = &sHb4G
+var GetLensReviewReportOutput_MilestoneNumber = &sZfhC
+var GetLensReviewReportOutput_LensReviewReport = &sWgCL
+
+var GetLensVersionDifferenceInput = &sUgBG
+var GetLensVersionDifferenceInput_LensAlias = &s5CMi
+var GetLensVersionDifferenceInput_BaseLensVersion = &sUnsK
+var GetLensVersionDifferenceInput_TargetLensVersion = &sOzXJ
+
+var GetLensVersionDifferenceOutput = &skWNj
+var GetLensVersionDifferenceOutput_LensAlias = &sqrHv
+var GetLensVersionDifferenceOutput_LensArn = &s8317
+var GetLensVersionDifferenceOutput_BaseLensVersion = &srK2L
+var GetLensVersionDifferenceOutput_TargetLensVersion = &sR1RC
+var GetLensVersionDifferenceOutput_LatestLensVersion = &sUh5H
+var GetLensVersionDifferenceOutput_VersionDifferences = &sFuKS
+
+var GetMilestoneInput = &sAeW6
+var GetMilestoneInput_WorkloadId = &swlwf
+var GetMilestoneInput_MilestoneNumber = &smYiZ
+
+var GetMilestoneOutput = &sesN5
+var GetMilestoneOutput_WorkloadId = &s20tc
+var GetMilestoneOutput_Milestone = &sW6S1
+
+var GetProfileInput = &sG7zi
+var GetProfileInput_ProfileArn = &sZf3x
+var GetProfileInput_ProfileVersion = &s1pWj
+
+var GetProfileOutput = &scMem
+var GetProfileOutput_Profile = &sYsY2
+
+var GetProfileTemplateInput = &sBwlX
+
+var GetProfileTemplateOutput = &sFlEH
+var GetProfileTemplateOutput_ProfileTemplate = &sJSgi
+
+var GetReviewTemplateAnswerInput = &sAnt2
+var GetReviewTemplateAnswerInput_TemplateArn = &sdMaL
+var GetReviewTemplateAnswerInput_LensAlias = &sqyT5
+var GetReviewTemplateAnswerInput_QuestionId = &svHBD
+
+var GetReviewTemplateAnswerOutput = &ssrrj
+var GetReviewTemplateAnswerOutput_TemplateArn = &sUcwS
+var GetReviewTemplateAnswerOutput_LensAlias = &swAlN
+var GetReviewTemplateAnswerOutput_Answer = &sn5C4
+
+var GetReviewTemplateInput = &s2bnt
+var GetReviewTemplateInput_TemplateArn = &s3PAg
+
+var GetReviewTemplateLensReviewInput = &sUGwc
+var GetReviewTemplateLensReviewInput_TemplateArn = &szq6g
+var GetReviewTemplateLensReviewInput_LensAlias = &srlIF
+
+var GetReviewTemplateLensReviewOutput = &sdBsU
+var GetReviewTemplateLensReviewOutput_TemplateArn = &s6p2l
+var GetReviewTemplateLensReviewOutput_LensReview = &sm6ed
+
+var GetReviewTemplateOutput = &srwxI
+var GetReviewTemplateOutput_ReviewTemplate = &sWz1R
+
+var GetWorkloadInput = &s36TH
+var GetWorkloadInput_WorkloadId = &syCEN
+
+var GetWorkloadOutput = &sSZWa
+var GetWorkloadOutput_Workload = &sC15K
+
+var ImportLensInput = &sOxQb
+var ImportLensInput_LensAlias = &sKa7E
+var ImportLensInput_JSONString = &sRisH
+var ImportLensInput_ClientRequestToken = &s2jPd
+var ImportLensInput_Tags = &sJiJ7
+
+var ImportLensOutput = &shhk7
+var ImportLensOutput_LensArn = &sNlA5
+var ImportLensOutput_Status = &syfoP
+
+var ListAgentContextsRequest = &sfImw
+var ListAgentContextsRequest_profileArn = &sXnnO
+var ListAgentContextsRequest_maxResults = &se5b0
+var ListAgentContextsRequest_nextToken = &sm1V5
+
+var ListAgentContextsResponse = &sh0iq
+var ListAgentContextsResponse_items = &sEkCe
+var ListAgentContextsResponse_nextToken = &s43od
+
+var ListAgentGoalsRequest = &sAATq
+var ListAgentGoalsRequest_profileArn = &szop1
+var ListAgentGoalsRequest_maxResults = &s4Mhm
+var ListAgentGoalsRequest_nextToken = &s44HR
+
+var ListAgentGoalsResponse = &s9lUJ
+var ListAgentGoalsResponse_items = &sgAn6
+var ListAgentGoalsResponse_nextToken = &sfiVD
+
+var ListAgentOrganizationalReportsRequest = &sCWqg
+var ListAgentOrganizationalReportsRequest_maxResults = &sVQ9E
+var ListAgentOrganizationalReportsRequest_nextToken = &shn79
+var ListAgentOrganizationalReportsRequest_state = &sr6SD
+
+var ListAgentOrganizationalReportsResponse = &sDrFA
+var ListAgentOrganizationalReportsResponse_items = &sm5Pw
+var ListAgentOrganizationalReportsResponse_nextToken = &sjyeH
+
+var ListAgentProfilesRequest = &sCX7Q
+var ListAgentProfilesRequest_maxResults = &s4Y47
+var ListAgentProfilesRequest_nextToken = &si6ZC
+
+var ListAgentProfilesResponse = &sjFcD
+var ListAgentProfilesResponse_items = &sYzTw
+var ListAgentProfilesResponse_nextToken = &sYfUL
+
+var ListAgentRecommendationGenerationsRequest = &sZ8oa
+var ListAgentRecommendationGenerationsRequest_profileArn = &sTjmW
+var ListAgentRecommendationGenerationsRequest_recommendationType = &sH8uY
+var ListAgentRecommendationGenerationsRequest_maxResults = &sCJkn
+var ListAgentRecommendationGenerationsRequest_nextToken = &sG9ak
+
+var ListAgentRecommendationGenerationsResponse = &sWOEp
+var ListAgentRecommendationGenerationsResponse_items = &sbIIS
+var ListAgentRecommendationGenerationsResponse_nextToken = &sP7cQ
+
+var ListAgentRecommendationItemsRequest = &sjWfa
+var ListAgentRecommendationItemsRequest_recommendationArn = &svX6Y
+var ListAgentRecommendationItemsRequest_type = &ss3tg
+var ListAgentRecommendationItemsRequest_maxResults = &sYZ7D
+var ListAgentRecommendationItemsRequest_nextToken = &sZXmH
+
+var ListAgentRecommendationItemsResponse = &shDH0
+var ListAgentRecommendationItemsResponse_items = &szWwj
+var ListAgentRecommendationItemsResponse_nextToken = &s6IVJ
+
+var ListAgentRecommendationsRequest = &sltaz
+var ListAgentRecommendationsRequest_profileArn = &sbcal
+var ListAgentRecommendationsRequest_maxResults = &soPuD
+var ListAgentRecommendationsRequest_nextToken = &sfunu
+var ListAgentRecommendationsRequest_state = &s47oX
+var ListAgentRecommendationsRequest_pillar = &sl7ep
+
+var ListAgentRecommendationsResponse = &sQex4
+var ListAgentRecommendationsResponse_items = &skIVe
+var ListAgentRecommendationsResponse_nextToken = &sxjLZ
+
+var ListAnswersInput = &sNvZC
+var ListAnswersInput_WorkloadId = &sIiqM
+var ListAnswersInput_LensAlias = &siDRY
+var ListAnswersInput_PillarId = &s7hv7
+var ListAnswersInput_MilestoneNumber = &s6IJ6
+var ListAnswersInput_NextToken = &shG0A
+var ListAnswersInput_MaxResults = &s2YI3
+var ListAnswersInput_QuestionPriority = &s2SGQ
+
+var ListAnswersOutput = &sltoM
+var ListAnswersOutput_WorkloadId = &sT7AR
+var ListAnswersOutput_MilestoneNumber = &sgQz2
+var ListAnswersOutput_LensAlias = &sm6XP
+var ListAnswersOutput_LensArn = &sbfK0
+var ListAnswersOutput_AnswerSummaries = &sbY69
+var ListAnswersOutput_NextToken = &sxtnG
+
+var ListCheckDetailsInput = &spWgU
+var ListCheckDetailsInput_WorkloadId = &s4lJj
+var ListCheckDetailsInput_NextToken = &sSMiP
+var ListCheckDetailsInput_MaxResults = &sKKAD
+var ListCheckDetailsInput_LensArn = &sxUf7
+var ListCheckDetailsInput_PillarId = &sqFw0
+var ListCheckDetailsInput_QuestionId = &sQUTB
+var ListCheckDetailsInput_ChoiceId = &sFmZW
+
+var ListCheckDetailsOutput = &sPotH
+var ListCheckDetailsOutput_CheckDetails = &sovHr
+var ListCheckDetailsOutput_NextToken = &s7zVU
+
+var ListCheckSummariesInput = &s4Fja
+var ListCheckSummariesInput_WorkloadId = &sZQFt
+var ListCheckSummariesInput_NextToken = &s4TMw
+var ListCheckSummariesInput_MaxResults = &szbEI
+var ListCheckSummariesInput_LensArn = &sVpkU
+var ListCheckSummariesInput_PillarId = &sdRzg
+var ListCheckSummariesInput_QuestionId = &sPKQS
+var ListCheckSummariesInput_ChoiceId = &sw6az
+
+var ListCheckSummariesOutput = &sPWV0
+var ListCheckSummariesOutput_CheckSummaries = &sJWy4
+var ListCheckSummariesOutput_NextToken = &sMuAv
+
+var ListLensesInput = &sjZSx
+var ListLensesInput_NextToken = &sDUXO
+var ListLensesInput_MaxResults = &sL73u
+var ListLensesInput_LensType = &sz5Kg
+var ListLensesInput_LensStatus = &sOGut
+var ListLensesInput_LensName = &svxFr
+
+var ListLensesOutput = &s6i5a
+var ListLensesOutput_LensSummaries = &sIxPS
+var ListLensesOutput_NextToken = &sdJYw
+
+var ListLensReviewImprovementsInput = &sa4AF
+var ListLensReviewImprovementsInput_WorkloadId = &slZgf
+var ListLensReviewImprovementsInput_LensAlias = &s5SeR
+var ListLensReviewImprovementsInput_PillarId = &sYu6X
+var ListLensReviewImprovementsInput_MilestoneNumber = &s36A8
+var ListLensReviewImprovementsInput_NextToken = &sQECY
+var ListLensReviewImprovementsInput_MaxResults = &spUKY
+var ListLensReviewImprovementsInput_QuestionPriority = &suC4J
+
+var ListLensReviewImprovementsOutput = &srByv
+var ListLensReviewImprovementsOutput_WorkloadId = &sLxJH
+var ListLensReviewImprovementsOutput_MilestoneNumber = &swWxQ
+var ListLensReviewImprovementsOutput_LensAlias = &siGp9
+var ListLensReviewImprovementsOutput_LensArn = &sjQ1q
+var ListLensReviewImprovementsOutput_ImprovementSummaries = &sY2wx
+var ListLensReviewImprovementsOutput_NextToken = &seNN2
+
+var ListLensReviewsInput = &sQlWQ
+var ListLensReviewsInput_WorkloadId = &siY5P
+var ListLensReviewsInput_MilestoneNumber = &s2mwD
+var ListLensReviewsInput_NextToken = &s96a0
+var ListLensReviewsInput_MaxResults = &skTzN
+
+var ListLensReviewsOutput = &sEGi7
+var ListLensReviewsOutput_WorkloadId = &s3Nzp
+var ListLensReviewsOutput_MilestoneNumber = &s1gLn
+var ListLensReviewsOutput_LensReviewSummaries = &s36ux
+var ListLensReviewsOutput_NextToken = &sFsNQ
+
+var ListLensSharesInput = &s1b0P
+var ListLensSharesInput_LensAlias = &s8Xo6
+var ListLensSharesInput_SharedWithPrefix = &s9FHU
+var ListLensSharesInput_NextToken = &sVyCd
+var ListLensSharesInput_MaxResults = &sadjT
+var ListLensSharesInput_Status = &s0L1j
+
+var ListLensSharesOutput = &sWiUR
+var ListLensSharesOutput_LensShareSummaries = &s0Nej
+var ListLensSharesOutput_NextToken = &svM0d
+
+var ListMilestonesInput = &sYPDZ
+var ListMilestonesInput_WorkloadId = &sNeC7
+var ListMilestonesInput_NextToken = &sqCFE
+var ListMilestonesInput_MaxResults = &suyuW
+
+var ListMilestonesOutput = &sfZIQ
+var ListMilestonesOutput_WorkloadId = &sEN0j
+var ListMilestonesOutput_MilestoneSummaries = &sNSHl
+var ListMilestonesOutput_NextToken = &s3vVu
+
+var ListNotificationsInput = &s0qxh
+var ListNotificationsInput_WorkloadId = &suuJe
+var ListNotificationsInput_NextToken = &sGXnp
+var ListNotificationsInput_MaxResults = &sE2U4
+var ListNotificationsInput_ResourceArn = &sbL0o
+
+var ListNotificationsOutput = &sSCRx
+var ListNotificationsOutput_NotificationSummaries = &sAO0m
+var ListNotificationsOutput_NextToken = &s9Kj6
+
+var ListProfileNotificationsInput = &sjcDW
+var ListProfileNotificationsInput_WorkloadId = &sJXQA
+var ListProfileNotificationsInput_NextToken = &sLzkI
+var ListProfileNotificationsInput_MaxResults = &s4NEi
+
+var ListProfileNotificationsOutput = &sQnwV
+var ListProfileNotificationsOutput_NotificationSummaries = &sobLx
+var ListProfileNotificationsOutput_NextToken = &s177Z
+
+var ListProfileSharesInput = &sDe1j
+var ListProfileSharesInput_ProfileArn = &sP4xh
+var ListProfileSharesInput_SharedWithPrefix = &s0fTQ
+var ListProfileSharesInput_NextToken = &sy7IO
+var ListProfileSharesInput_MaxResults = &stnD9
+var ListProfileSharesInput_Status = &sfZYd
+
+var ListProfileSharesOutput = &sV15V
+var ListProfileSharesOutput_ProfileShareSummaries = &sV2q1
+var ListProfileSharesOutput_NextToken = &sL4Xx
+
+var ListProfilesInput = &svhGr
+var ListProfilesInput_ProfileNamePrefix = &sldz5
+var ListProfilesInput_ProfileOwnerType = &se05m
+var ListProfilesInput_NextToken = &s7CIM
+var ListProfilesInput_MaxResults = &sn1eB
+
+var ListProfilesOutput = &s3jwj
+var ListProfilesOutput_ProfileSummaries = &sGJ7f
+var ListProfilesOutput_NextToken = &so8g4
+
+var ListReviewTemplateAnswersInput = &schZk
+var ListReviewTemplateAnswersInput_TemplateArn = &srVuO
+var ListReviewTemplateAnswersInput_LensAlias = &sbvMQ
+var ListReviewTemplateAnswersInput_PillarId = &sbtCm
+var ListReviewTemplateAnswersInput_NextToken = &sAWiH
+var ListReviewTemplateAnswersInput_MaxResults = &sxSPo
+
+var ListReviewTemplateAnswersOutput = &sHoVl
+var ListReviewTemplateAnswersOutput_TemplateArn = &suJHN
+var ListReviewTemplateAnswersOutput_LensAlias = &sq80a
+var ListReviewTemplateAnswersOutput_AnswerSummaries = &s2IUj
+var ListReviewTemplateAnswersOutput_NextToken = &scYH5
+
+var ListReviewTemplatesInput = &shZNE
+var ListReviewTemplatesInput_NextToken = &s9Vcx
+var ListReviewTemplatesInput_MaxResults = &sDQLC
+
+var ListReviewTemplatesOutput = &se15w
+var ListReviewTemplatesOutput_ReviewTemplates = &sOIdU
+var ListReviewTemplatesOutput_NextToken = &sYGZM
+
+var ListShareInvitationsInput = &spfvN
+var ListShareInvitationsInput_WorkloadNamePrefix = &sdVLd
+var ListShareInvitationsInput_LensNamePrefix = &sI09Q
+var ListShareInvitationsInput_ShareResourceType = &sgey4
+var ListShareInvitationsInput_NextToken = &sWvsA
+var ListShareInvitationsInput_MaxResults = &sG5te
+var ListShareInvitationsInput_ProfileNamePrefix = &s5rmm
+var ListShareInvitationsInput_TemplateNamePrefix = &sql7D
+
+var ListShareInvitationsOutput = &sPv9N
+var ListShareInvitationsOutput_ShareInvitationSummaries = &suShL
+var ListShareInvitationsOutput_NextToken = &sAakv
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_WorkloadArn = &sOl05
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListTemplateSharesInput = &shVpQ
+var ListTemplateSharesInput_TemplateArn = &syoTx
+var ListTemplateSharesInput_SharedWithPrefix = &sqUQv
+var ListTemplateSharesInput_NextToken = &sTVhm
+var ListTemplateSharesInput_MaxResults = &sVBQw
+var ListTemplateSharesInput_Status = &sL8Cm
+
+var ListTemplateSharesOutput = &sQlzG
+var ListTemplateSharesOutput_TemplateArn = &sktuN
+var ListTemplateSharesOutput_TemplateShareSummaries = &s7q4S
+var ListTemplateSharesOutput_NextToken = &stkuq
+
+var ListWorkloadSharesInput = &saP5s
+var ListWorkloadSharesInput_WorkloadId = &s95Wk
+var ListWorkloadSharesInput_SharedWithPrefix = &sPnT9
+var ListWorkloadSharesInput_NextToken = &sSsu2
+var ListWorkloadSharesInput_MaxResults = &sT1v9
+var ListWorkloadSharesInput_Status = &s7h0X
+
+var ListWorkloadSharesOutput = &s76w8
+var ListWorkloadSharesOutput_WorkloadId = &sWDcT
+var ListWorkloadSharesOutput_WorkloadShareSummaries = &sl6r2
+var ListWorkloadSharesOutput_NextToken = &szS3F
+
+var ListWorkloadsInput = &so6oX
+var ListWorkloadsInput_WorkloadNamePrefix = &smoYR
+var ListWorkloadsInput_NextToken = &s45HP
+var ListWorkloadsInput_MaxResults = &sNP93
+
+var ListWorkloadsOutput = &sY5yN
+var ListWorkloadsOutput_WorkloadSummaries = &sQxzk
+var ListWorkloadsOutput_NextToken = &sTFbb
+
+var PutAgentPreferencesRequest = &sR4m6
+var PutAgentPreferencesRequest_preferences = &szBQX
+
+var PutAgentPreferencesResponse = &sXoWE
+
+var PutAgentProfilePolicyRequest = &siAP4
+var PutAgentProfilePolicyRequest_profileArn = &sCrnD
+var PutAgentProfilePolicyRequest_policy = &sOTUp
+
+var PutAgentProfilePolicyResponse = &shXXD
+
+var PutAgentRecommendationFeedbackRequest = &s9I0X
+var PutAgentRecommendationFeedbackRequest_recommendationArn = &sF9tm
+var PutAgentRecommendationFeedbackRequest_type = &sAIKd
+var PutAgentRecommendationFeedbackRequest_feedbackCategory = &s0tgW
+var PutAgentRecommendationFeedbackRequest_comments = &sl8cR
+
+var PutAgentRecommendationFeedbackResponse = &soril
+
+var PutAgentRecommendationPolicyRequest = &sKPpq
+var PutAgentRecommendationPolicyRequest_recommendationArn = &sujXu
+var PutAgentRecommendationPolicyRequest_policy = &sMmDv
+
+var PutAgentRecommendationPolicyResponse = &sIRZt
+
+var SendAgentOrganizationalReportDataToS3Request = &s06Ei
+var SendAgentOrganizationalReportDataToS3Request_reportId = &sc2kq
+var SendAgentOrganizationalReportDataToS3Request_format = &sZgSA
+var SendAgentOrganizationalReportDataToS3Request_bucketArn = &s91a4
+var SendAgentOrganizationalReportDataToS3Request_objectKey = &seJki
+
+var SendAgentOrganizationalReportDataToS3Response = &sKRMm
+var SendAgentOrganizationalReportDataToS3Response_deliveredTo = &sLU8p
+
+var StartAgentRecommendationGenerationRequest = &sS4kp
+var StartAgentRecommendationGenerationRequest_profileArn = &smuYM
+var StartAgentRecommendationGenerationRequest_types = &snzrq
+var StartAgentRecommendationGenerationRequest_name = &sekYm
+var StartAgentRecommendationGenerationRequest_additionalContext = &sEXlt
+var StartAgentRecommendationGenerationRequest_scope = &sVSdn
+
+var StartAgentRecommendationGenerationResponse = &skeHq
+var StartAgentRecommendationGenerationResponse_id = &svNou
+var StartAgentRecommendationGenerationResponse_profileArn = &siNCJ
+var StartAgentRecommendationGenerationResponse_name = &stCMh
+var StartAgentRecommendationGenerationResponse_status = &sUj8X
+var StartAgentRecommendationGenerationResponse_estimatedCompletionTime = &soDBy
+var StartAgentRecommendationGenerationResponse_createdBy = &sLcQg
+var StartAgentRecommendationGenerationResponse_createdAt = &sajow
+var StartAgentRecommendationGenerationResponse_lastModifiedBy = &sWqNr
+var StartAgentRecommendationGenerationResponse_lastModifiedAt = &sFk8g
+
+var TagResourceInput = &sC116
+var TagResourceInput_WorkloadArn = &smyOU
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_WorkloadArn = &s57Ov
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateAgentContextRequest = &sypef
+var UpdateAgentContextRequest_clientToken = &sklv8
+var UpdateAgentContextRequest_profileArn = &sJwpd
+var UpdateAgentContextRequest_id = &sI9gl
+var UpdateAgentContextRequest_title = &srd4H
+var UpdateAgentContextRequest_content = &sMp8b
+
+var UpdateAgentContextResponse = &sDGXK
+var UpdateAgentContextResponse_context = &sy6q6
+
+var UpdateAgentGoalRequest = &sf9Vt
+var UpdateAgentGoalRequest_clientToken = &sprUu
+var UpdateAgentGoalRequest_profileArn = &s0tWX
+var UpdateAgentGoalRequest_id = &saGUJ
+var UpdateAgentGoalRequest_pillars = &seBLm
+var UpdateAgentGoalRequest_title = &s32Ws
+var UpdateAgentGoalRequest_description = &solzX
+
+var UpdateAgentGoalResponse = &s6V9g
+var UpdateAgentGoalResponse_goal = &sL1yL
+
+var UpdateAgentOrganizationalProfileRequest = &sNgtW
+var UpdateAgentOrganizationalProfileRequest_clientToken = &sO8G2
+var UpdateAgentOrganizationalProfileRequest_profileArn = &saIZh
+var UpdateAgentOrganizationalProfileRequest_displayName = &ssE4z
+var UpdateAgentOrganizationalProfileRequest_description = &sLKXo
+var UpdateAgentOrganizationalProfileRequest_businessOverview = &s4yRI
+var UpdateAgentOrganizationalProfileRequest_pillars = &sdeM0
+var UpdateAgentOrganizationalProfileRequest_deletionProtection = &sv0No
+var UpdateAgentOrganizationalProfileRequest_organizationalAggregationConfiguration = &sUkLE
+
+var UpdateAgentOrganizationalProfileResponse = &sbgjW
+var UpdateAgentOrganizationalProfileResponse_name = &sSArI
+var UpdateAgentOrganizationalProfileResponse_displayName = &snGN8
+var UpdateAgentOrganizationalProfileResponse_description = &sF5Mt
+var UpdateAgentOrganizationalProfileResponse_businessOverview = &sw1LF
+var UpdateAgentOrganizationalProfileResponse_pillars = &sqknN
+var UpdateAgentOrganizationalProfileResponse_deletionProtection = &s3MZr
+var UpdateAgentOrganizationalProfileResponse_organizationId = &s0j5X
+var UpdateAgentOrganizationalProfileResponse_organizationalAggregationConfiguration = &sn81B
+var UpdateAgentOrganizationalProfileResponse_arn = &sl9hb
+var UpdateAgentOrganizationalProfileResponse_eligibleForScheduledGeneration = &sg9i6
+var UpdateAgentOrganizationalProfileResponse_eligibleForArchitectureGeneration = &siayo
+var UpdateAgentOrganizationalProfileResponse_fieldErrors = &sVBzl
+var UpdateAgentOrganizationalProfileResponse_createdBy = &svdLp
+var UpdateAgentOrganizationalProfileResponse_createdAt = &sXdZ1
+var UpdateAgentOrganizationalProfileResponse_lastModifiedBy = &suiun
+var UpdateAgentOrganizationalProfileResponse_lastModifiedAt = &sgFGX
+
+var UpdateAgentProfileRequest = &sI5KN
+var UpdateAgentProfileRequest_clientToken = &se5Hp
+var UpdateAgentProfileRequest_profileArn = &sKlX9
+var UpdateAgentProfileRequest_displayName = &syoX5
+var UpdateAgentProfileRequest_description = &sokRX
+var UpdateAgentProfileRequest_executionRoleArn = &s6HTW
+var UpdateAgentProfileRequest_aggregationConfiguration = &sMcNf
+var UpdateAgentProfileRequest_businessOverview = &sEoBx
+var UpdateAgentProfileRequest_pillars = &sZEv6
+var UpdateAgentProfileRequest_deletionProtection = &s8VrI
+
+var UpdateAgentProfileResponse = &sQ8et
+var UpdateAgentProfileResponse_name = &sN1II
+var UpdateAgentProfileResponse_displayName = &sgkQs
+var UpdateAgentProfileResponse_description = &sMTLJ
+var UpdateAgentProfileResponse_businessOverview = &sc83U
+var UpdateAgentProfileResponse_pillars = &sqHNx
+var UpdateAgentProfileResponse_deletionProtection = &srKjG
+var UpdateAgentProfileResponse_executionRoleArn = &suOpX
+var UpdateAgentProfileResponse_aggregationConfiguration = &sLZ9o
+var UpdateAgentProfileResponse_arn = &se1gt
+var UpdateAgentProfileResponse_eligibleForScheduledGeneration = &sG7EC
+var UpdateAgentProfileResponse_eligibleForArchitectureGeneration = &sEBuX
+var UpdateAgentProfileResponse_fieldErrors = &seAay
+var UpdateAgentProfileResponse_createdBy = &sA0Du
+var UpdateAgentProfileResponse_createdAt = &sFxrb
+var UpdateAgentProfileResponse_lastModifiedBy = &sM0ZB
+var UpdateAgentProfileResponse_lastModifiedAt = &skl3v
+
+var UpdateAgentRecommendationStatusRequest = &sjcMe
+var UpdateAgentRecommendationStatusRequest_recommendationArn = &sAwcQ
+var UpdateAgentRecommendationStatusRequest_status = &s0CMt
+var UpdateAgentRecommendationStatusRequest_updateReason = &se9c4
+
+var UpdateAgentRecommendationStatusResponse = &sZAfW
+
+var UpdateAnswerInput = &sMkzF
+var UpdateAnswerInput_WorkloadId = &sqgEe
+var UpdateAnswerInput_LensAlias = &sPa3b
+var UpdateAnswerInput_QuestionId = &sxj8h
+var UpdateAnswerInput_SelectedChoices = &sYZ64
+var UpdateAnswerInput_ChoiceUpdates = &sTrGW
+var UpdateAnswerInput_Notes = &suavU
+var UpdateAnswerInput_IsApplicable = &s5aqA
+var UpdateAnswerInput_Reason = &sYAQl
+
+var UpdateAnswerOutput = &sLJ1O
+var UpdateAnswerOutput_WorkloadId = &sWw4W
+var UpdateAnswerOutput_LensAlias = &sLJQ9
+var UpdateAnswerOutput_LensArn = &sN2Km
+var UpdateAnswerOutput_Answer = &sdty4
+
+var UpdateGlobalSettingsInput = &sqIaW
+var UpdateGlobalSettingsInput_OrganizationSharingStatus = &sJ2vR
+var UpdateGlobalSettingsInput_DiscoveryIntegrationStatus = &su3nu
+var UpdateGlobalSettingsInput_JiraConfiguration = &sIbKk
+
+var UpdateIntegrationInput = &sAKuk
+var UpdateIntegrationInput_WorkloadId = &sE08Z
+var UpdateIntegrationInput_ClientRequestToken = &sBG6E
+var UpdateIntegrationInput_IntegratingService = &s8I1n
+
+var UpdateLensReviewInput = &segPX
+var UpdateLensReviewInput_WorkloadId = &seOMu
+var UpdateLensReviewInput_LensAlias = &sdKCq
+var UpdateLensReviewInput_LensNotes = &sMRR0
+var UpdateLensReviewInput_PillarNotes = &smLaS
+var UpdateLensReviewInput_JiraConfiguration = &s3Y6g
+
+var UpdateLensReviewOutput = &smfy0
+var UpdateLensReviewOutput_WorkloadId = &s8DSA
+var UpdateLensReviewOutput_LensReview = &sEdnR
+
+var UpdateProfileInput = &sFQHP
+var UpdateProfileInput_ProfileArn = &stFPs
+var UpdateProfileInput_ProfileDescription = &sgEqD
+var UpdateProfileInput_ProfileQuestions = &sK1vi
+
+var UpdateProfileOutput = &sbjPZ
+var UpdateProfileOutput_Profile = &s3831
+
+var UpdateReviewTemplateAnswerInput = &smRor
+var UpdateReviewTemplateAnswerInput_TemplateArn = &sWXXq
+var UpdateReviewTemplateAnswerInput_LensAlias = &si440
+var UpdateReviewTemplateAnswerInput_QuestionId = &s20LN
+var UpdateReviewTemplateAnswerInput_SelectedChoices = &sTrar
+var UpdateReviewTemplateAnswerInput_ChoiceUpdates = &sI8Mp
+var UpdateReviewTemplateAnswerInput_Notes = &sCZ9h
+var UpdateReviewTemplateAnswerInput_IsApplicable = &sP3Yf
+var UpdateReviewTemplateAnswerInput_Reason = &sqw7g
+
+var UpdateReviewTemplateAnswerOutput = &sY6jM
+var UpdateReviewTemplateAnswerOutput_TemplateArn = &sXP16
+var UpdateReviewTemplateAnswerOutput_LensAlias = &stHl3
+var UpdateReviewTemplateAnswerOutput_Answer = &sSDxH
+
+var UpdateReviewTemplateInput = &swwgC
+var UpdateReviewTemplateInput_TemplateArn = &sL5OV
+var UpdateReviewTemplateInput_TemplateName = &sEQLa
+var UpdateReviewTemplateInput_Description = &sc7BI
+var UpdateReviewTemplateInput_Notes = &sYzfa
+var UpdateReviewTemplateInput_LensesToAssociate = &sdtGH
+var UpdateReviewTemplateInput_LensesToDisassociate = &s28oq
+
+var UpdateReviewTemplateLensReviewInput = &sje0D
+var UpdateReviewTemplateLensReviewInput_TemplateArn = &s8LZ8
+var UpdateReviewTemplateLensReviewInput_LensAlias = &syiIN
+var UpdateReviewTemplateLensReviewInput_LensNotes = &sQSJ9
+var UpdateReviewTemplateLensReviewInput_PillarNotes = &sU0CQ
+
+var UpdateReviewTemplateLensReviewOutput = &sf5Y8
+var UpdateReviewTemplateLensReviewOutput_TemplateArn = &sl3BV
+var UpdateReviewTemplateLensReviewOutput_LensReview = &s7iGi
+
+var UpdateReviewTemplateOutput = &sDcjN
+var UpdateReviewTemplateOutput_ReviewTemplate = &sc876
+
+var UpdateShareInvitationInput = &sK6QX
+var UpdateShareInvitationInput_ShareInvitationId = &sqxFq
+var UpdateShareInvitationInput_ShareInvitationAction = &scU2o
+
+var UpdateShareInvitationOutput = &sfxX3
+var UpdateShareInvitationOutput_ShareInvitation = &sUr7z
+
+var UpdateWorkloadInput = &sE3S9
+var UpdateWorkloadInput_WorkloadId = &st3Zq
+var UpdateWorkloadInput_WorkloadName = &s8Ycr
+var UpdateWorkloadInput_Description = &sacre
+var UpdateWorkloadInput_Environment = &stl8i
+var UpdateWorkloadInput_AccountIds = &s8O9g
+var UpdateWorkloadInput_AwsRegions = &s8ppJ
+var UpdateWorkloadInput_NonAwsRegions = &s5uWI
+var UpdateWorkloadInput_PillarPriorities = &s70uP
+var UpdateWorkloadInput_ArchitecturalDesign = &sWjEi
+var UpdateWorkloadInput_ReviewOwner = &sRFAE
+var UpdateWorkloadInput_IsReviewOwnerUpdateAcknowledged = &s9Lqi
+var UpdateWorkloadInput_IndustryType = &s6t8A
+var UpdateWorkloadInput_Industry = &sWwuZ
+var UpdateWorkloadInput_Notes = &swbD6
+var UpdateWorkloadInput_ImprovementStatus = &sqZ6z
+var UpdateWorkloadInput_DiscoveryConfig = &sQ5Or
+var UpdateWorkloadInput_Applications = &sTkE6
+var UpdateWorkloadInput_JiraConfiguration = &snv7R
+
+var UpdateWorkloadOutput = &sj5I4
+var UpdateWorkloadOutput_Workload = &sYWqQ
+
+var UpdateWorkloadShareInput = &sW2f7
+var UpdateWorkloadShareInput_ShareId = &s1bA3
+var UpdateWorkloadShareInput_WorkloadId = &sEYgU
+var UpdateWorkloadShareInput_PermissionType = &sUDhR
+
+var UpdateWorkloadShareOutput = &sMefs
+var UpdateWorkloadShareOutput_WorkloadId = &sLVjK
+var UpdateWorkloadShareOutput_WorkloadShare = &sHo44
+
+var UpgradeLensReviewInput = &sahgS
+var UpgradeLensReviewInput_WorkloadId = &sBIpA
+var UpgradeLensReviewInput_LensAlias = &sDiwp
+var UpgradeLensReviewInput_MilestoneName = &sp3Sx
+var UpgradeLensReviewInput_ClientRequestToken = &sHGeV
+
+var UpgradeProfileVersionInput = &sSVHs
+var UpgradeProfileVersionInput_WorkloadId = &s1i89
+var UpgradeProfileVersionInput_ProfileArn = &sfEN1
+var UpgradeProfileVersionInput_MilestoneName = &stapu
+var UpgradeProfileVersionInput_ClientRequestToken = &s2vW0
+
+var UpgradeReviewTemplateLensReviewInput = &s5NuM
+var UpgradeReviewTemplateLensReviewInput_TemplateArn = &sYzVI
+var UpgradeReviewTemplateLensReviewInput_LensAlias = &sK6xt
+var UpgradeReviewTemplateLensReviewInput_ClientRequestToken = &s58Fp
+
+var WellArchitectedApiServiceLambda = &smithy.ServiceSchema{Schema: &sSGcs, Version: "2020-03-31"}

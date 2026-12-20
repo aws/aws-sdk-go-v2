@@ -127,6 +127,18 @@ type CreateImageBuilderInput struct {
 	//
 	//   - stream.graphics.gr6f.4xlarge
 	//
+	//   - stream.graphics.g7.2xlarge
+	//
+	//   - stream.graphics.g7.4xlarge
+	//
+	//   - stream.graphics.g7.8xlarge
+	//
+	//   - stream.graphics.g7.12xlarge
+	//
+	//   - stream.graphics.g7.24xlarge
+	//
+	//   - stream.graphics.g7.48xlarge
+	//
 	// This member is required.
 	InstanceType *string
 
@@ -139,6 +151,10 @@ type CreateImageBuilderInput struct {
 	// can connect to the image builder only through the specified endpoints.
 	AccessEndpoints []types.AccessEndpoint
 
+	// The configuration for agent access on the image builder. If specified, agent
+	// access is enabled for the image builder.
+	AgentAccessConfig *types.ImageBuilderAgentAccessConfig
+
 	// The version of the WorkSpaces Applications agent to use for this image builder.
 	// To use the latest version of the WorkSpaces Applications agent, specify
 	// [LATEST].
@@ -150,9 +166,10 @@ type CreateImageBuilderInput struct {
 	// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce
 	// IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
 	//
-	// Before disabling IMDSv1, ensure your WorkSpaces Applications images are running
-	// the agent version or managed image update released on or after January 16, 2024
-	// to support IMDSv2 enforcement.
+	// Starting July 8, 2026, resources created with compatible images default to
+	// IMDSv2 only when this parameter is not explicitly set. A compatible image uses a
+	// base image or managed image update released on or after January 16, 2024. To
+	// retain IMDSv1 access, explicitly set this parameter to false.
 	DisableIMDSV1 *bool
 
 	// The image builder name to display.
@@ -327,7 +344,14 @@ func (v *CreateImageBuilderInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateImageBuilderInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccessEndpointList(s, schemas.CreateImageBuilderRequest_AccessEndpoints, v.AccessEndpoints)
+	if v.AccessEndpoints != nil {
+		serializeAccessEndpointList(s, schemas.CreateImageBuilderRequest_AccessEndpoints, v.AccessEndpoints)
+	}
+	if v.AgentAccessConfig != nil {
+		s.WriteStruct(schemas.CreateImageBuilderRequest_AgentAccessConfig)
+		v.AgentAccessConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AppstreamAgentVersion != nil {
 		s.WriteString(schemas.CreateImageBuilderRequest_AppstreamAgentVersion, *v.AppstreamAgentVersion)
 	}
@@ -368,9 +392,15 @@ func (v *CreateImageBuilderInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RootVolumeConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToInstall, v.SoftwaresToInstall)
-	serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToUninstall, v.SoftwaresToUninstall)
-	serializeTags(s, schemas.CreateImageBuilderRequest_Tags, v.Tags)
+	if v.SoftwaresToInstall != nil {
+		serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToInstall, v.SoftwaresToInstall)
+	}
+	if v.SoftwaresToUninstall != nil {
+		serializeStringList(s, schemas.CreateImageBuilderRequest_SoftwaresToUninstall, v.SoftwaresToUninstall)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateImageBuilderRequest_Tags, v.Tags)
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.CreateImageBuilderRequest_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)

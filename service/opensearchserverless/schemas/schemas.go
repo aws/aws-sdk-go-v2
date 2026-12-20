@@ -4,3170 +4,3186 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollection",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetCollectionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollectionGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetEffectiveLifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetEffectiveLifecyclePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetLifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetLifecyclePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateAccessPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollection",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCollectionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateLifecyclePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteAccessPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCollectionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteLifecyclePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccessPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccountSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPoliciesStats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetPoliciesStats",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccessPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListAccessPolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCollectionGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollectionGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCollections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollections",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLifecyclePolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListLifecyclePolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecurityConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecurityPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityPolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListVpcEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListVpcEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccessPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccountSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollection",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCollectionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateLifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateLifecyclePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSecurityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var _OpenSearchServerless = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "OpenSearchServerless",
-}, smithy.ShapeTypeService, 0)
-
-var OpenSearchServerless = smithy.NewServiceSchema(_OpenSearchServerless, "2021-11-01")
-
-var AccessPolicyDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccessPolicyDetail",
-}, smithy.ShapeTypeStructure, 7)
-var AccessPolicyDetail_type *smithy.Schema
-
-var AccessPolicyDetail_name *smithy.Schema
-
-var AccessPolicyDetail_policyVersion *smithy.Schema
-
-var AccessPolicyDetail_description *smithy.Schema
-
-var AccessPolicyDetail_policy *smithy.Schema
-
-var AccessPolicyDetail_createdDate *smithy.Schema
-
-var AccessPolicyDetail_lastModifiedDate *smithy.Schema
-
-var AccessPolicyStats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccessPolicyStats",
-}, smithy.ShapeTypeStructure, 1)
-var AccessPolicyStats_DataPolicyCount *smithy.Schema
-
-var _AccessPolicySummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccessPolicySummaries",
-}, smithy.ShapeTypeList, 1)
-var _AccessPolicySummaries_member *smithy.Schema
-
-var AccessPolicySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccessPolicySummary",
-}, smithy.ShapeTypeStructure, 6)
-var AccessPolicySummary_type *smithy.Schema
-
-var AccessPolicySummary_name *smithy.Schema
-
-var AccessPolicySummary_policyVersion *smithy.Schema
-
-var AccessPolicySummary_description *smithy.Schema
-
-var AccessPolicySummary_createdDate *smithy.Schema
-
-var AccessPolicySummary_lastModifiedDate *smithy.Schema
-
-var _AccessPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccessPolicyType",
-}, smithy.ShapeTypeString, 0)
-
-var AccountSettingsDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AccountSettingsDetail",
-}, smithy.ShapeTypeStructure, 1)
-var AccountSettingsDetail_capacityLimits *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AutoscalingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "AutoscalingStatus",
-}, smithy.ShapeTypeString, 0)
-
-var CapacityDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CapacityDetails",
-}, smithy.ShapeTypeStructure, 2)
-var CapacityDetails_capacityInOcu *smithy.Schema
-
-var CapacityDetails_autoscalingStatus *smithy.Schema
-
-var CapacityLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CapacityLimits",
-}, smithy.ShapeTypeStructure, 2)
-var CapacityLimits_maxIndexingCapacityInOCU *smithy.Schema
-
-var CapacityLimits_maxSearchCapacityInOCU *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CollectionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionDetail",
-}, smithy.ShapeTypeStructure, 18)
-var CollectionDetail_id *smithy.Schema
-
-var CollectionDetail_name *smithy.Schema
-
-var CollectionDetail_status *smithy.Schema
-
-var CollectionDetail_type *smithy.Schema
-
-var CollectionDetail_description *smithy.Schema
-
-var CollectionDetail_arn *smithy.Schema
-
-var CollectionDetail_kmsKeyArn *smithy.Schema
-
-var CollectionDetail_standbyReplicas *smithy.Schema
-
-var CollectionDetail_deletionProtection *smithy.Schema
-
-var CollectionDetail_vectorOptions *smithy.Schema
-
-var CollectionDetail_createdDate *smithy.Schema
-
-var CollectionDetail_lastModifiedDate *smithy.Schema
-
-var CollectionDetail_collectionEndpoint *smithy.Schema
-
-var CollectionDetail_dashboardEndpoint *smithy.Schema
-
-var CollectionDetail_fipsEndpoints *smithy.Schema
-
-var CollectionDetail_failureCode *smithy.Schema
-
-var CollectionDetail_failureMessage *smithy.Schema
-
-var CollectionDetail_collectionGroupName *smithy.Schema
-
-var _CollectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionDetails",
-}, smithy.ShapeTypeList, 1)
-var _CollectionDetails_member *smithy.Schema
-
-var CollectionErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionErrorDetail",
-}, smithy.ShapeTypeStructure, 4)
-var CollectionErrorDetail_id *smithy.Schema
-
-var CollectionErrorDetail_name *smithy.Schema
-
-var CollectionErrorDetail_errorMessage *smithy.Schema
-
-var CollectionErrorDetail_errorCode *smithy.Schema
-
-var _CollectionErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _CollectionErrorDetails_member *smithy.Schema
-
-var CollectionFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionFilters",
-}, smithy.ShapeTypeStructure, 3)
-var CollectionFilters_name *smithy.Schema
-
-var CollectionFilters_status *smithy.Schema
-
-var CollectionFilters_collectionGroupName *smithy.Schema
-
-var CollectionGroupCapacityLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupCapacityLimits",
-}, smithy.ShapeTypeStructure, 4)
-var CollectionGroupCapacityLimits_maxIndexingCapacityInOCU *smithy.Schema
-
-var CollectionGroupCapacityLimits_maxSearchCapacityInOCU *smithy.Schema
-
-var CollectionGroupCapacityLimits_minIndexingCapacityInOCU *smithy.Schema
-
-var CollectionGroupCapacityLimits_minSearchCapacityInOCU *smithy.Schema
-
-var CollectionGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupDetail",
-}, smithy.ShapeTypeStructure, 11)
-var CollectionGroupDetail_id *smithy.Schema
-
-var CollectionGroupDetail_arn *smithy.Schema
-
-var CollectionGroupDetail_name *smithy.Schema
-
-var CollectionGroupDetail_standbyReplicas *smithy.Schema
-
-var CollectionGroupDetail_description *smithy.Schema
-
-var CollectionGroupDetail_tags *smithy.Schema
-
-var CollectionGroupDetail_createdDate *smithy.Schema
-
-var CollectionGroupDetail_capacityLimits *smithy.Schema
-
-var CollectionGroupDetail_currentCapacity *smithy.Schema
-
-var CollectionGroupDetail_numberOfCollections *smithy.Schema
-
-var CollectionGroupDetail_generation *smithy.Schema
-
-var _CollectionGroupDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupDetails",
-}, smithy.ShapeTypeList, 1)
-var _CollectionGroupDetails_member *smithy.Schema
-
-var CollectionGroupErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupErrorDetail",
-}, smithy.ShapeTypeStructure, 4)
-var CollectionGroupErrorDetail_id *smithy.Schema
-
-var CollectionGroupErrorDetail_name *smithy.Schema
-
-var CollectionGroupErrorDetail_errorMessage *smithy.Schema
-
-var CollectionGroupErrorDetail_errorCode *smithy.Schema
-
-var _CollectionGroupErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _CollectionGroupErrorDetails_member *smithy.Schema
-
-var _CollectionGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _CollectionGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _CollectionGroupIds_member *smithy.Schema
-
-var _CollectionGroupMaxIndexingCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupMaxIndexingCapacityValue",
-}, smithy.ShapeTypeFloat, 0)
-
-var _CollectionGroupMaxSearchCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupMaxSearchCapacityValue",
-}, smithy.ShapeTypeFloat, 0)
-
-var _CollectionGroupMinIndexingCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupMinIndexingCapacityValue",
-}, smithy.ShapeTypeFloat, 0)
-
-var _CollectionGroupMinSearchCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupMinSearchCapacityValue",
-}, smithy.ShapeTypeFloat, 0)
-
-var _CollectionGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _CollectionGroupNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupNames",
-}, smithy.ShapeTypeList, 1)
-var _CollectionGroupNames_member *smithy.Schema
-
-var _CollectionGroupSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupSummaries",
-}, smithy.ShapeTypeList, 1)
-var _CollectionGroupSummaries_member *smithy.Schema
-
-var CollectionGroupSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionGroupSummary",
-}, smithy.ShapeTypeStructure, 7)
-var CollectionGroupSummary_id *smithy.Schema
-
-var CollectionGroupSummary_arn *smithy.Schema
-
-var CollectionGroupSummary_name *smithy.Schema
-
-var CollectionGroupSummary_numberOfCollections *smithy.Schema
-
-var CollectionGroupSummary_createdDate *smithy.Schema
-
-var CollectionGroupSummary_capacityLimits *smithy.Schema
-
-var CollectionGroupSummary_generation *smithy.Schema
-
-var _CollectionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionId",
-}, smithy.ShapeTypeString, 0)
-
-var _CollectionIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionIds",
-}, smithy.ShapeTypeList, 1)
-var _CollectionIds_member *smithy.Schema
-
-var _CollectionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionName",
-}, smithy.ShapeTypeString, 0)
-
-var _CollectionNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionNames",
-}, smithy.ShapeTypeList, 1)
-var _CollectionNames_member *smithy.Schema
-
-var _CollectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _CollectionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _CollectionSummaries_member *smithy.Schema
-
-var CollectionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionSummary",
-}, smithy.ShapeTypeStructure, 6)
-var CollectionSummary_id *smithy.Schema
-
-var CollectionSummary_name *smithy.Schema
-
-var CollectionSummary_status *smithy.Schema
-
-var CollectionSummary_arn *smithy.Schema
-
-var CollectionSummary_kmsKeyArn *smithy.Schema
-
-var CollectionSummary_collectionGroupName *smithy.Schema
-
-var _CollectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CollectionType",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfigDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ConfigDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfigName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ConfigName",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var CreateCollectionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionDetail",
-}, smithy.ShapeTypeStructure, 13)
-var CreateCollectionDetail_id *smithy.Schema
-
-var CreateCollectionDetail_name *smithy.Schema
-
-var CreateCollectionDetail_status *smithy.Schema
-
-var CreateCollectionDetail_type *smithy.Schema
-
-var CreateCollectionDetail_description *smithy.Schema
-
-var CreateCollectionDetail_arn *smithy.Schema
-
-var CreateCollectionDetail_kmsKeyArn *smithy.Schema
-
-var CreateCollectionDetail_standbyReplicas *smithy.Schema
-
-var CreateCollectionDetail_deletionProtection *smithy.Schema
-
-var CreateCollectionDetail_vectorOptions *smithy.Schema
-
-var CreateCollectionDetail_createdDate *smithy.Schema
-
-var CreateCollectionDetail_lastModifiedDate *smithy.Schema
-
-var CreateCollectionDetail_collectionGroupName *smithy.Schema
-
-var CreateCollectionGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionGroupDetail",
-}, smithy.ShapeTypeStructure, 9)
-var CreateCollectionGroupDetail_id *smithy.Schema
-
-var CreateCollectionGroupDetail_arn *smithy.Schema
-
-var CreateCollectionGroupDetail_name *smithy.Schema
-
-var CreateCollectionGroupDetail_standbyReplicas *smithy.Schema
-
-var CreateCollectionGroupDetail_description *smithy.Schema
-
-var CreateCollectionGroupDetail_tags *smithy.Schema
-
-var CreateCollectionGroupDetail_createdDate *smithy.Schema
-
-var CreateCollectionGroupDetail_capacityLimits *smithy.Schema
-
-var CreateCollectionGroupDetail_generation *smithy.Schema
-
-var CreateIamIdentityCenterConfigOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateIamIdentityCenterConfigOptions",
-}, smithy.ShapeTypeStructure, 3)
-var CreateIamIdentityCenterConfigOptions_instanceArn *smithy.Schema
-
-var CreateIamIdentityCenterConfigOptions_userAttribute *smithy.Schema
-
-var CreateIamIdentityCenterConfigOptions_groupAttribute *smithy.Schema
-
-var CreateVpcEndpointDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateVpcEndpointDetail",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVpcEndpointDetail_id *smithy.Schema
-
-var CreateVpcEndpointDetail_name *smithy.Schema
-
-var CreateVpcEndpointDetail_status *smithy.Schema
-
-var CurrentCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CurrentCapacity",
-}, smithy.ShapeTypeStructure, 2)
-var CurrentCapacity_search *smithy.Schema
-
-var CurrentCapacity_indexing *smithy.Schema
-
-var DeleteCollectionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionDetail",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteCollectionDetail_id *smithy.Schema
-
-var DeleteCollectionDetail_name *smithy.Schema
-
-var DeleteCollectionDetail_status *smithy.Schema
-
-var DeleteCollectionDetail_deletionProtection *smithy.Schema
-
-var DeleteVpcEndpointDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteVpcEndpointDetail",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVpcEndpointDetail_id *smithy.Schema
-
-var DeleteVpcEndpointDetail_name *smithy.Schema
-
-var DeleteVpcEndpointDetail_status *smithy.Schema
-
-var _DeletionProtection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeletionProtection",
-}, smithy.ShapeTypeString, 0)
-
-var EffectiveLifecyclePolicyDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "EffectiveLifecyclePolicyDetail",
-}, smithy.ShapeTypeStructure, 6)
-var EffectiveLifecyclePolicyDetail_type *smithy.Schema
-
-var EffectiveLifecyclePolicyDetail_resource *smithy.Schema
-
-var EffectiveLifecyclePolicyDetail_policyName *smithy.Schema
-
-var EffectiveLifecyclePolicyDetail_resourceType *smithy.Schema
-
-var EffectiveLifecyclePolicyDetail_retentionPeriod *smithy.Schema
-
-var EffectiveLifecyclePolicyDetail_noMinRetentionPeriod *smithy.Schema
-
-var _EffectiveLifecyclePolicyDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "EffectiveLifecyclePolicyDetails",
-}, smithy.ShapeTypeList, 1)
-var _EffectiveLifecyclePolicyDetails_member *smithy.Schema
-
-var EffectiveLifecyclePolicyErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "EffectiveLifecyclePolicyErrorDetail",
-}, smithy.ShapeTypeStructure, 4)
-var EffectiveLifecyclePolicyErrorDetail_type *smithy.Schema
-
-var EffectiveLifecyclePolicyErrorDetail_resource *smithy.Schema
-
-var EffectiveLifecyclePolicyErrorDetail_errorMessage *smithy.Schema
-
-var EffectiveLifecyclePolicyErrorDetail_errorCode *smithy.Schema
-
-var _EffectiveLifecyclePolicyErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "EffectiveLifecyclePolicyErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _EffectiveLifecyclePolicyErrorDetails_member *smithy.Schema
-
-var EncryptionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "EncryptionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionConfig_aWSOwnedKey *smithy.Schema
-
-var EncryptionConfig_kmsKeyArn *smithy.Schema
-
-var FipsEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "FipsEndpoints",
-}, smithy.ShapeTypeStructure, 2)
-var FipsEndpoints_collectionEndpoint *smithy.Schema
-
-var FipsEndpoints_dashboardEndpoint *smithy.Schema
-
-var IamFederationConfigOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamFederationConfigOptions",
-}, smithy.ShapeTypeStructure, 2)
-var IamFederationConfigOptions_groupAttribute *smithy.Schema
-
-var IamFederationConfigOptions_userAttribute *smithy.Schema
-
-var _iamFederationGroupAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "iamFederationGroupAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _iamFederationUserAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "iamFederationUserAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _IamIdentityCenterApplicationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamIdentityCenterApplicationArn",
-}, smithy.ShapeTypeString, 0)
-
-var IamIdentityCenterConfigOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamIdentityCenterConfigOptions",
-}, smithy.ShapeTypeStructure, 6)
-var IamIdentityCenterConfigOptions_instanceArn *smithy.Schema
-
-var IamIdentityCenterConfigOptions_applicationArn *smithy.Schema
-
-var IamIdentityCenterConfigOptions_applicationName *smithy.Schema
-
-var IamIdentityCenterConfigOptions_applicationDescription *smithy.Schema
-
-var IamIdentityCenterConfigOptions_userAttribute *smithy.Schema
-
-var IamIdentityCenterConfigOptions_groupAttribute *smithy.Schema
-
-var _IamIdentityCenterGroupAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamIdentityCenterGroupAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _IamIdentityCenterInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamIdentityCenterInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IamIdentityCenterUserAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IamIdentityCenterUserAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _IndexingCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IndexingCapacityValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IndexName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IndexName",
-}, smithy.ShapeTypeString, 0)
-
-var _IndexSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "IndexSchema",
-}, smithy.ShapeTypeDocument, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var LifecyclePolicyDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyDetail",
-}, smithy.ShapeTypeStructure, 7)
-var LifecyclePolicyDetail_type *smithy.Schema
-
-var LifecyclePolicyDetail_name *smithy.Schema
-
-var LifecyclePolicyDetail_policyVersion *smithy.Schema
-
-var LifecyclePolicyDetail_description *smithy.Schema
-
-var LifecyclePolicyDetail_policy *smithy.Schema
-
-var LifecyclePolicyDetail_createdDate *smithy.Schema
-
-var LifecyclePolicyDetail_lastModifiedDate *smithy.Schema
-
-var _LifecyclePolicyDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyDetails",
-}, smithy.ShapeTypeList, 1)
-var _LifecyclePolicyDetails_member *smithy.Schema
-
-var LifecyclePolicyErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyErrorDetail",
-}, smithy.ShapeTypeStructure, 4)
-var LifecyclePolicyErrorDetail_type *smithy.Schema
-
-var LifecyclePolicyErrorDetail_name *smithy.Schema
-
-var LifecyclePolicyErrorDetail_errorMessage *smithy.Schema
-
-var LifecyclePolicyErrorDetail_errorCode *smithy.Schema
-
-var _LifecyclePolicyErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _LifecyclePolicyErrorDetails_member *smithy.Schema
-
-var LifecyclePolicyIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var LifecyclePolicyIdentifier_type *smithy.Schema
-
-var LifecyclePolicyIdentifier_name *smithy.Schema
-
-var _LifecyclePolicyIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _LifecyclePolicyIdentifiers_member *smithy.Schema
-
-var LifecyclePolicyResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyResourceIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var LifecyclePolicyResourceIdentifier_type *smithy.Schema
-
-var LifecyclePolicyResourceIdentifier_resource *smithy.Schema
-
-var _LifecyclePolicyResourceIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyResourceIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _LifecyclePolicyResourceIdentifiers_member *smithy.Schema
-
-var LifecyclePolicyStats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyStats",
-}, smithy.ShapeTypeStructure, 1)
-var LifecyclePolicyStats_RetentionPolicyCount *smithy.Schema
-
-var _LifecyclePolicySummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicySummaries",
-}, smithy.ShapeTypeList, 1)
-var _LifecyclePolicySummaries_member *smithy.Schema
-
-var LifecyclePolicySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicySummary",
-}, smithy.ShapeTypeStructure, 6)
-var LifecyclePolicySummary_type *smithy.Schema
-
-var LifecyclePolicySummary_name *smithy.Schema
-
-var LifecyclePolicySummary_policyVersion *smithy.Schema
-
-var LifecyclePolicySummary_description *smithy.Schema
-
-var LifecyclePolicySummary_createdDate *smithy.Schema
-
-var LifecyclePolicySummary_lastModifiedDate *smithy.Schema
-
-var _LifecyclePolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecyclePolicyType",
-}, smithy.ShapeTypeString, 0)
-
-var _LifecycleResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecycleResource",
-}, smithy.ShapeTypeString, 0)
-
-var _LifecycleResourceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "LifecycleResourceFilter",
-}, smithy.ShapeTypeList, 1)
-var _LifecycleResourceFilter_member *smithy.Schema
-
-var OcuLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "OcuLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var OcuLimitExceededException_message *smithy.Schema
-
-var _openSearchServerlessEntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "openSearchServerlessEntityId",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "PolicyDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "PolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "PolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "PolicyVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "Resource",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ResourceFilter",
-}, smithy.ShapeTypeList, 1)
-var _ResourceFilter_member *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var SamlConfigOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SamlConfigOptions",
-}, smithy.ShapeTypeStructure, 5)
-var SamlConfigOptions_metadata *smithy.Schema
-
-var SamlConfigOptions_userAttribute *smithy.Schema
-
-var SamlConfigOptions_groupAttribute *smithy.Schema
-
-var SamlConfigOptions_openSearchServerlessEntityId *smithy.Schema
-
-var SamlConfigOptions_sessionTimeout *smithy.Schema
-
-var _samlGroupAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "samlGroupAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _samlMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "samlMetadata",
-}, smithy.ShapeTypeString, 0)
-
-var _samlUserAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "samlUserAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchCapacityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SearchCapacityValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var SecurityConfigDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigDetail",
-}, smithy.ShapeTypeStructure, 9)
-var SecurityConfigDetail_id *smithy.Schema
-
-var SecurityConfigDetail_type *smithy.Schema
-
-var SecurityConfigDetail_configVersion *smithy.Schema
-
-var SecurityConfigDetail_description *smithy.Schema
-
-var SecurityConfigDetail_samlOptions *smithy.Schema
-
-var SecurityConfigDetail_iamIdentityCenterOptions *smithy.Schema
-
-var SecurityConfigDetail_iamFederationOptions *smithy.Schema
-
-var SecurityConfigDetail_createdDate *smithy.Schema
-
-var SecurityConfigDetail_lastModifiedDate *smithy.Schema
-
-var _SecurityConfigId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigId",
-}, smithy.ShapeTypeString, 0)
-
-var SecurityConfigStats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigStats",
-}, smithy.ShapeTypeStructure, 1)
-var SecurityConfigStats_SamlConfigCount *smithy.Schema
-
-var _SecurityConfigSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SecurityConfigSummaries_member *smithy.Schema
-
-var SecurityConfigSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SecurityConfigSummary_id *smithy.Schema
-
-var SecurityConfigSummary_type *smithy.Schema
-
-var SecurityConfigSummary_configVersion *smithy.Schema
-
-var SecurityConfigSummary_description *smithy.Schema
-
-var SecurityConfigSummary_createdDate *smithy.Schema
-
-var SecurityConfigSummary_lastModifiedDate *smithy.Schema
-
-var _SecurityConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityConfigType",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var SecurityPolicyDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityPolicyDetail",
-}, smithy.ShapeTypeStructure, 7)
-var SecurityPolicyDetail_type *smithy.Schema
-
-var SecurityPolicyDetail_name *smithy.Schema
-
-var SecurityPolicyDetail_policyVersion *smithy.Schema
-
-var SecurityPolicyDetail_description *smithy.Schema
-
-var SecurityPolicyDetail_policy *smithy.Schema
-
-var SecurityPolicyDetail_createdDate *smithy.Schema
-
-var SecurityPolicyDetail_lastModifiedDate *smithy.Schema
-
-var SecurityPolicyStats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityPolicyStats",
-}, smithy.ShapeTypeStructure, 2)
-var SecurityPolicyStats_EncryptionPolicyCount *smithy.Schema
-
-var SecurityPolicyStats_NetworkPolicyCount *smithy.Schema
-
-var _SecurityPolicySummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityPolicySummaries",
-}, smithy.ShapeTypeList, 1)
-var _SecurityPolicySummaries_member *smithy.Schema
-
-var SecurityPolicySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityPolicySummary",
-}, smithy.ShapeTypeStructure, 6)
-var SecurityPolicySummary_type *smithy.Schema
-
-var SecurityPolicySummary_name *smithy.Schema
-
-var SecurityPolicySummary_policyVersion *smithy.Schema
-
-var SecurityPolicySummary_description *smithy.Schema
-
-var SecurityPolicySummary_createdDate *smithy.Schema
-
-var SecurityPolicySummary_lastModifiedDate *smithy.Schema
-
-var _SecurityPolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SecurityPolicyType",
-}, smithy.ShapeTypeString, 0)
-
-var _ServerlessGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ServerlessGeneration",
-}, smithy.ShapeTypeString, 0)
-
-var _ServerlessVectorAccelerationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ServerlessVectorAccelerationStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var _StandbyReplicas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "StandbyReplicas",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var UpdateCollectionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionDetail",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateCollectionDetail_id *smithy.Schema
-
-var UpdateCollectionDetail_name *smithy.Schema
-
-var UpdateCollectionDetail_status *smithy.Schema
-
-var UpdateCollectionDetail_type *smithy.Schema
-
-var UpdateCollectionDetail_description *smithy.Schema
-
-var UpdateCollectionDetail_vectorOptions *smithy.Schema
-
-var UpdateCollectionDetail_arn *smithy.Schema
-
-var UpdateCollectionDetail_createdDate *smithy.Schema
-
-var UpdateCollectionDetail_lastModifiedDate *smithy.Schema
-
-var UpdateCollectionDetail_deletionProtection *smithy.Schema
-
-var UpdateCollectionGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionGroupDetail",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateCollectionGroupDetail_id *smithy.Schema
-
-var UpdateCollectionGroupDetail_arn *smithy.Schema
-
-var UpdateCollectionGroupDetail_name *smithy.Schema
-
-var UpdateCollectionGroupDetail_description *smithy.Schema
-
-var UpdateCollectionGroupDetail_capacityLimits *smithy.Schema
-
-var UpdateCollectionGroupDetail_createdDate *smithy.Schema
-
-var UpdateCollectionGroupDetail_lastModifiedDate *smithy.Schema
-
-var UpdateCollectionGroupDetail_generation *smithy.Schema
-
-var UpdateIamIdentityCenterConfigOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateIamIdentityCenterConfigOptions",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateIamIdentityCenterConfigOptions_userAttribute *smithy.Schema
-
-var UpdateIamIdentityCenterConfigOptions_groupAttribute *smithy.Schema
-
-var UpdateVpcEndpointDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateVpcEndpointDetail",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateVpcEndpointDetail_id *smithy.Schema
-
-var UpdateVpcEndpointDetail_name *smithy.Schema
-
-var UpdateVpcEndpointDetail_status *smithy.Schema
-
-var UpdateVpcEndpointDetail_subnetIds *smithy.Schema
-
-var UpdateVpcEndpointDetail_securityGroupIds *smithy.Schema
-
-var UpdateVpcEndpointDetail_lastModifiedDate *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var VectorOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VectorOptions",
-}, smithy.ShapeTypeStructure, 1)
-var VectorOptions_ServerlessVectorAcceleration *smithy.Schema
-
-var VpcEndpointDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointDetail",
-}, smithy.ShapeTypeStructure, 9)
-var VpcEndpointDetail_id *smithy.Schema
-
-var VpcEndpointDetail_name *smithy.Schema
-
-var VpcEndpointDetail_vpcId *smithy.Schema
-
-var VpcEndpointDetail_subnetIds *smithy.Schema
-
-var VpcEndpointDetail_securityGroupIds *smithy.Schema
-
-var VpcEndpointDetail_status *smithy.Schema
-
-var VpcEndpointDetail_createdDate *smithy.Schema
-
-var VpcEndpointDetail_failureCode *smithy.Schema
-
-var VpcEndpointDetail_failureMessage *smithy.Schema
-
-var _VpcEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointDetails",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointDetails_member *smithy.Schema
-
-var VpcEndpointErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointErrorDetail",
-}, smithy.ShapeTypeStructure, 3)
-var VpcEndpointErrorDetail_id *smithy.Schema
-
-var VpcEndpointErrorDetail_errorMessage *smithy.Schema
-
-var VpcEndpointErrorDetail_errorCode *smithy.Schema
-
-var _VpcEndpointErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointErrorDetails_member *smithy.Schema
-
-var VpcEndpointFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointFilters",
-}, smithy.ShapeTypeStructure, 1)
-var VpcEndpointFilters_status *smithy.Schema
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcEndpointIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointIds",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointIds_member *smithy.Schema
-
-var _VpcEndpointName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointName",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcEndpointSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointSummaries",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointSummaries_member *smithy.Schema
-
-var VpcEndpointSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcEndpointSummary",
-}, smithy.ShapeTypeStructure, 3)
-var VpcEndpointSummary_id *smithy.Schema
-
-var VpcEndpointSummary_name *smithy.Schema
-
-var VpcEndpointSummary_status *smithy.Schema
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var BatchGetCollectionGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollectionGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollectionGroupRequest_ids *smithy.Schema
-
-var BatchGetCollectionGroupRequest_names *smithy.Schema
-
-var BatchGetCollectionGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollectionGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollectionGroupResponse_collectionGroupDetails *smithy.Schema
-
-var BatchGetCollectionGroupResponse_collectionGroupErrorDetails *smithy.Schema
-
-var BatchGetCollectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollectionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollectionRequest_ids *smithy.Schema
-
-var BatchGetCollectionRequest_names *smithy.Schema
-
-var BatchGetCollectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetCollectionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollectionResponse_collectionDetails *smithy.Schema
-
-var BatchGetCollectionResponse_collectionErrorDetails *smithy.Schema
-
-var BatchGetEffectiveLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetEffectiveLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers *smithy.Schema
-
-var BatchGetEffectiveLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetEffectiveLifecyclePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails *smithy.Schema
-
-var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails *smithy.Schema
-
-var BatchGetLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetLifecyclePolicyRequest_identifiers *smithy.Schema
-
-var BatchGetLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetLifecyclePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetLifecyclePolicyResponse_lifecyclePolicyDetails *smithy.Schema
-
-var BatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails *smithy.Schema
-
-var BatchGetVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetVpcEndpointRequest_ids *smithy.Schema
-
-var BatchGetVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "BatchGetVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetVpcEndpointResponse_vpcEndpointDetails *smithy.Schema
-
-var BatchGetVpcEndpointResponse_vpcEndpointErrorDetails *smithy.Schema
-
-var CreateAccessPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateAccessPolicyRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateAccessPolicyRequest_type *smithy.Schema
-
-var CreateAccessPolicyRequest_name *smithy.Schema
-
-var CreateAccessPolicyRequest_description *smithy.Schema
-
-var CreateAccessPolicyRequest_policy *smithy.Schema
-
-var CreateAccessPolicyRequest_clientToken *smithy.Schema
-
-var CreateAccessPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateAccessPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAccessPolicyResponse_accessPolicyDetail *smithy.Schema
-
-var CreateCollectionGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionGroupRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateCollectionGroupRequest_name *smithy.Schema
-
-var CreateCollectionGroupRequest_standbyReplicas *smithy.Schema
-
-var CreateCollectionGroupRequest_description *smithy.Schema
-
-var CreateCollectionGroupRequest_tags *smithy.Schema
-
-var CreateCollectionGroupRequest_capacityLimits *smithy.Schema
-
-var CreateCollectionGroupRequest_generation *smithy.Schema
-
-var CreateCollectionGroupRequest_clientToken *smithy.Schema
-
-var CreateCollectionGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCollectionGroupResponse_createCollectionGroupDetail *smithy.Schema
-
-var CreateCollectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateCollectionRequest_name *smithy.Schema
-
-var CreateCollectionRequest_type *smithy.Schema
-
-var CreateCollectionRequest_description *smithy.Schema
-
-var CreateCollectionRequest_tags *smithy.Schema
-
-var CreateCollectionRequest_standbyReplicas *smithy.Schema
-
-var CreateCollectionRequest_vectorOptions *smithy.Schema
-
-var CreateCollectionRequest_collectionGroupName *smithy.Schema
-
-var CreateCollectionRequest_encryptionConfig *smithy.Schema
-
-var CreateCollectionRequest_deletionProtection *smithy.Schema
-
-var CreateCollectionRequest_clientToken *smithy.Schema
-
-var CreateCollectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateCollectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCollectionResponse_createCollectionDetail *smithy.Schema
-
-var CreateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateIndexRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateIndexRequest_id *smithy.Schema
-
-var CreateIndexRequest_indexName *smithy.Schema
-
-var CreateIndexRequest_indexSchema *smithy.Schema
-
-var CreateIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateIndexResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateLifecyclePolicyRequest_type *smithy.Schema
-
-var CreateLifecyclePolicyRequest_name *smithy.Schema
-
-var CreateLifecyclePolicyRequest_description *smithy.Schema
-
-var CreateLifecyclePolicyRequest_policy *smithy.Schema
-
-var CreateLifecyclePolicyRequest_clientToken *smithy.Schema
-
-var CreateLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateLifecyclePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLifecyclePolicyResponse_lifecyclePolicyDetail *smithy.Schema
-
-var CreateSecurityConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityConfigRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateSecurityConfigRequest_type *smithy.Schema
-
-var CreateSecurityConfigRequest_name *smithy.Schema
-
-var CreateSecurityConfigRequest_description *smithy.Schema
-
-var CreateSecurityConfigRequest_samlOptions *smithy.Schema
-
-var CreateSecurityConfigRequest_iamIdentityCenterOptions *smithy.Schema
-
-var CreateSecurityConfigRequest_iamFederationOptions *smithy.Schema
-
-var CreateSecurityConfigRequest_clientToken *smithy.Schema
-
-var CreateSecurityConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSecurityConfigResponse_securityConfigDetail *smithy.Schema
-
-var CreateSecurityPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityPolicyRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateSecurityPolicyRequest_type *smithy.Schema
-
-var CreateSecurityPolicyRequest_name *smithy.Schema
-
-var CreateSecurityPolicyRequest_description *smithy.Schema
-
-var CreateSecurityPolicyRequest_policy *smithy.Schema
-
-var CreateSecurityPolicyRequest_clientToken *smithy.Schema
-
-var CreateSecurityPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateSecurityPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSecurityPolicyResponse_securityPolicyDetail *smithy.Schema
-
-var CreateVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateVpcEndpointRequest_name *smithy.Schema
-
-var CreateVpcEndpointRequest_vpcId *smithy.Schema
-
-var CreateVpcEndpointRequest_subnetIds *smithy.Schema
-
-var CreateVpcEndpointRequest_securityGroupIds *smithy.Schema
-
-var CreateVpcEndpointRequest_clientToken *smithy.Schema
-
-var CreateVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "CreateVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVpcEndpointResponse_createVpcEndpointDetail *smithy.Schema
-
-var DeleteAccessPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteAccessPolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAccessPolicyRequest_type *smithy.Schema
-
-var DeleteAccessPolicyRequest_name *smithy.Schema
-
-var DeleteAccessPolicyRequest_clientToken *smithy.Schema
-
-var DeleteAccessPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteAccessPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCollectionGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCollectionGroupRequest_id *smithy.Schema
-
-var DeleteCollectionGroupRequest_clientToken *smithy.Schema
-
-var DeleteCollectionGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionGroupResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCollectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCollectionRequest_id *smithy.Schema
-
-var DeleteCollectionRequest_clientToken *smithy.Schema
-
-var DeleteCollectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteCollectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCollectionResponse_deleteCollectionDetail *smithy.Schema
-
-var DeleteIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteIndexRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIndexRequest_id *smithy.Schema
-
-var DeleteIndexRequest_indexName *smithy.Schema
-
-var DeleteIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteIndexResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteLifecyclePolicyRequest_type *smithy.Schema
-
-var DeleteLifecyclePolicyRequest_name *smithy.Schema
-
-var DeleteLifecyclePolicyRequest_clientToken *smithy.Schema
-
-var DeleteLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteLifecyclePolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSecurityConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSecurityConfigRequest_id *smithy.Schema
-
-var DeleteSecurityConfigRequest_clientToken *smithy.Schema
-
-var DeleteSecurityConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityConfigResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSecurityPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityPolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteSecurityPolicyRequest_type *smithy.Schema
-
-var DeleteSecurityPolicyRequest_name *smithy.Schema
-
-var DeleteSecurityPolicyRequest_clientToken *smithy.Schema
-
-var DeleteSecurityPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteSecurityPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteVpcEndpointRequest_id *smithy.Schema
-
-var DeleteVpcEndpointRequest_clientToken *smithy.Schema
-
-var DeleteVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "DeleteVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVpcEndpointResponse_deleteVpcEndpointDetail *smithy.Schema
-
-var GetAccessPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccessPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAccessPolicyRequest_type *smithy.Schema
-
-var GetAccessPolicyRequest_name *smithy.Schema
-
-var GetAccessPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccessPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccessPolicyResponse_accessPolicyDetail *smithy.Schema
-
-var GetAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccountSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetAccountSettingsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccountSettingsResponse_accountSettingsDetail *smithy.Schema
-
-var GetIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetIndexRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetIndexRequest_id *smithy.Schema
-
-var GetIndexRequest_indexName *smithy.Schema
-
-var GetIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIndexResponse_indexSchema *smithy.Schema
-
-var GetPoliciesStatsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetPoliciesStatsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetPoliciesStatsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetPoliciesStatsResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetPoliciesStatsResponse_AccessPolicyStats *smithy.Schema
-
-var GetPoliciesStatsResponse_SecurityPolicyStats *smithy.Schema
-
-var GetPoliciesStatsResponse_SecurityConfigStats *smithy.Schema
-
-var GetPoliciesStatsResponse_LifecyclePolicyStats *smithy.Schema
-
-var GetPoliciesStatsResponse_TotalPolicyCount *smithy.Schema
-
-var GetSecurityConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSecurityConfigRequest_id *smithy.Schema
-
-var GetSecurityConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSecurityConfigResponse_securityConfigDetail *smithy.Schema
-
-var GetSecurityPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetSecurityPolicyRequest_type *smithy.Schema
-
-var GetSecurityPolicyRequest_name *smithy.Schema
-
-var GetSecurityPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "GetSecurityPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSecurityPolicyResponse_securityPolicyDetail *smithy.Schema
-
-var ListAccessPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListAccessPoliciesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAccessPoliciesRequest_type *smithy.Schema
-
-var ListAccessPoliciesRequest_resource *smithy.Schema
-
-var ListAccessPoliciesRequest_nextToken *smithy.Schema
-
-var ListAccessPoliciesRequest_maxResults *smithy.Schema
-
-var ListAccessPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListAccessPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccessPoliciesResponse_accessPolicySummaries *smithy.Schema
-
-var ListAccessPoliciesResponse_nextToken *smithy.Schema
-
-var ListCollectionGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollectionGroupsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollectionGroupsRequest_nextToken *smithy.Schema
-
-var ListCollectionGroupsRequest_maxResults *smithy.Schema
-
-var ListCollectionGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollectionGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollectionGroupsResponse_collectionGroupSummaries *smithy.Schema
-
-var ListCollectionGroupsResponse_nextToken *smithy.Schema
-
-var ListCollectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollectionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollectionsRequest_collectionFilters *smithy.Schema
-
-var ListCollectionsRequest_nextToken *smithy.Schema
-
-var ListCollectionsRequest_maxResults *smithy.Schema
-
-var ListCollectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListCollectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollectionsResponse_collectionSummaries *smithy.Schema
-
-var ListCollectionsResponse_nextToken *smithy.Schema
-
-var ListLifecyclePoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListLifecyclePoliciesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListLifecyclePoliciesRequest_type *smithy.Schema
-
-var ListLifecyclePoliciesRequest_resources *smithy.Schema
-
-var ListLifecyclePoliciesRequest_nextToken *smithy.Schema
-
-var ListLifecyclePoliciesRequest_maxResults *smithy.Schema
-
-var ListLifecyclePoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListLifecyclePoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLifecyclePoliciesResponse_lifecyclePolicySummaries *smithy.Schema
-
-var ListLifecyclePoliciesResponse_nextToken *smithy.Schema
-
-var ListSecurityConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityConfigsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSecurityConfigsRequest_type *smithy.Schema
-
-var ListSecurityConfigsRequest_nextToken *smithy.Schema
-
-var ListSecurityConfigsRequest_maxResults *smithy.Schema
-
-var ListSecurityConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityConfigsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityConfigsResponse_securityConfigSummaries *smithy.Schema
-
-var ListSecurityConfigsResponse_nextToken *smithy.Schema
-
-var ListSecurityPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityPoliciesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSecurityPoliciesRequest_type *smithy.Schema
-
-var ListSecurityPoliciesRequest_resource *smithy.Schema
-
-var ListSecurityPoliciesRequest_nextToken *smithy.Schema
-
-var ListSecurityPoliciesRequest_maxResults *smithy.Schema
-
-var ListSecurityPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListSecurityPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityPoliciesResponse_securityPolicySummaries *smithy.Schema
-
-var ListSecurityPoliciesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListVpcEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListVpcEndpointsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListVpcEndpointsRequest_vpcEndpointFilters *smithy.Schema
-
-var ListVpcEndpointsRequest_nextToken *smithy.Schema
-
-var ListVpcEndpointsRequest_maxResults *smithy.Schema
-
-var ListVpcEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "ListVpcEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointsResponse_vpcEndpointSummaries *smithy.Schema
-
-var ListVpcEndpointsResponse_nextToken *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAccessPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccessPolicyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateAccessPolicyRequest_type *smithy.Schema
-
-var UpdateAccessPolicyRequest_name *smithy.Schema
-
-var UpdateAccessPolicyRequest_policyVersion *smithy.Schema
-
-var UpdateAccessPolicyRequest_description *smithy.Schema
-
-var UpdateAccessPolicyRequest_policy *smithy.Schema
-
-var UpdateAccessPolicyRequest_clientToken *smithy.Schema
-
-var UpdateAccessPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccessPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccessPolicyResponse_accessPolicyDetail *smithy.Schema
-
-var UpdateAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsRequest_capacityLimits *smithy.Schema
-
-var UpdateAccountSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateAccountSettingsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsResponse_accountSettingsDetail *smithy.Schema
-
-var UpdateCollectionGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCollectionGroupRequest_id *smithy.Schema
-
-var UpdateCollectionGroupRequest_description *smithy.Schema
-
-var UpdateCollectionGroupRequest_capacityLimits *smithy.Schema
-
-var UpdateCollectionGroupRequest_clientToken *smithy.Schema
-
-var UpdateCollectionGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCollectionGroupResponse_updateCollectionGroupDetail *smithy.Schema
-
-var UpdateCollectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateCollectionRequest_id *smithy.Schema
-
-var UpdateCollectionRequest_description *smithy.Schema
-
-var UpdateCollectionRequest_vectorOptions *smithy.Schema
-
-var UpdateCollectionRequest_deletionProtection *smithy.Schema
-
-var UpdateCollectionRequest_clientToken *smithy.Schema
-
-var UpdateCollectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateCollectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCollectionResponse_updateCollectionDetail *smithy.Schema
-
-var UpdateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateIndexRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateIndexRequest_id *smithy.Schema
-
-var UpdateIndexRequest_indexName *smithy.Schema
-
-var UpdateIndexRequest_indexSchema *smithy.Schema
-
-var UpdateIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateIndexResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateLifecyclePolicyRequest_type *smithy.Schema
-
-var UpdateLifecyclePolicyRequest_name *smithy.Schema
-
-var UpdateLifecyclePolicyRequest_policyVersion *smithy.Schema
-
-var UpdateLifecyclePolicyRequest_description *smithy.Schema
-
-var UpdateLifecyclePolicyRequest_policy *smithy.Schema
-
-var UpdateLifecyclePolicyRequest_clientToken *smithy.Schema
-
-var UpdateLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateLifecyclePolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateLifecyclePolicyResponse_lifecyclePolicyDetail *smithy.Schema
-
-var UpdateSecurityConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityConfigRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateSecurityConfigRequest_id *smithy.Schema
-
-var UpdateSecurityConfigRequest_configVersion *smithy.Schema
-
-var UpdateSecurityConfigRequest_description *smithy.Schema
-
-var UpdateSecurityConfigRequest_samlOptions *smithy.Schema
-
-var UpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates *smithy.Schema
-
-var UpdateSecurityConfigRequest_iamFederationOptions *smithy.Schema
-
-var UpdateSecurityConfigRequest_clientToken *smithy.Schema
-
-var UpdateSecurityConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSecurityConfigResponse_securityConfigDetail *smithy.Schema
-
-var UpdateSecurityPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityPolicyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateSecurityPolicyRequest_type *smithy.Schema
-
-var UpdateSecurityPolicyRequest_name *smithy.Schema
-
-var UpdateSecurityPolicyRequest_policyVersion *smithy.Schema
-
-var UpdateSecurityPolicyRequest_description *smithy.Schema
-
-var UpdateSecurityPolicyRequest_policy *smithy.Schema
-
-var UpdateSecurityPolicyRequest_clientToken *smithy.Schema
-
-var UpdateSecurityPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateSecurityPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSecurityPolicyResponse_securityPolicyDetail *smithy.Schema
-
-var UpdateVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateVpcEndpointRequest_id *smithy.Schema
-
-var UpdateVpcEndpointRequest_addSubnetIds *smithy.Schema
-
-var UpdateVpcEndpointRequest_removeSubnetIds *smithy.Schema
-
-var UpdateVpcEndpointRequest_addSecurityGroupIds *smithy.Schema
-
-var UpdateVpcEndpointRequest_removeSecurityGroupIds *smithy.Schema
-
-var UpdateVpcEndpointRequest_clientToken *smithy.Schema
-
-var UpdateVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearchserverless",
-	Name:      "UpdateVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVpcEndpointResponse_UpdateVpcEndpointDetail *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessPolicyDetail_type = AccessPolicyDetail.AddMember("type", _AccessPolicyType)
-
-	AccessPolicyDetail_name = AccessPolicyDetail.AddMember("name", _PolicyName)
-
-	AccessPolicyDetail_policyVersion = AccessPolicyDetail.AddMember("policyVersion", _PolicyVersion)
-
-	AccessPolicyDetail_description = AccessPolicyDetail.AddMember("description", _PolicyDescription)
-
-	AccessPolicyDetail_policy = AccessPolicyDetail.AddMember("policy", smithyprelude.Document)
-
-	AccessPolicyDetail_createdDate = AccessPolicyDetail.AddMember("createdDate", smithyprelude.Long)
-
-	AccessPolicyDetail_lastModifiedDate = AccessPolicyDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	AccessPolicyStats_DataPolicyCount = AccessPolicyStats.AddMember("DataPolicyCount", smithyprelude.Long)
-
-	AccessPolicySummary_type = AccessPolicySummary.AddMember("type", _AccessPolicyType)
-
-	AccessPolicySummary_name = AccessPolicySummary.AddMember("name", _PolicyName)
-
-	AccessPolicySummary_policyVersion = AccessPolicySummary.AddMember("policyVersion", _PolicyVersion)
-
-	AccessPolicySummary_description = AccessPolicySummary.AddMember("description", _PolicyDescription)
-
-	AccessPolicySummary_createdDate = AccessPolicySummary.AddMember("createdDate", smithyprelude.Long)
-
-	AccessPolicySummary_lastModifiedDate = AccessPolicySummary.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	_AccessPolicySummaries_member = _AccessPolicySummaries.AddMember("member", AccessPolicySummary)
-
-	CapacityLimits_maxIndexingCapacityInOCU = CapacityLimits.AddMember("maxIndexingCapacityInOCU", _IndexingCapacityValue)
-
-	CapacityLimits_maxSearchCapacityInOCU = CapacityLimits.AddMember("maxSearchCapacityInOCU", _SearchCapacityValue)
-
-	AccountSettingsDetail_capacityLimits = AccountSettingsDetail.AddMember("capacityLimits", CapacityLimits)
-
-	CapacityDetails_capacityInOcu = CapacityDetails.AddMember("capacityInOcu", smithyprelude.Float)
-
-	CapacityDetails_autoscalingStatus = CapacityDetails.AddMember("autoscalingStatus", _AutoscalingStatus)
-
-	VectorOptions_ServerlessVectorAcceleration = VectorOptions.AddMember("ServerlessVectorAcceleration", _ServerlessVectorAccelerationStatus)
-
-	FipsEndpoints_collectionEndpoint = FipsEndpoints.AddMember("collectionEndpoint", smithyprelude.String)
-
-	FipsEndpoints_dashboardEndpoint = FipsEndpoints.AddMember("dashboardEndpoint", smithyprelude.String)
-
-	CollectionDetail_id = CollectionDetail.AddMember("id", _CollectionId)
-
-	CollectionDetail_name = CollectionDetail.AddMember("name", _CollectionName)
-
-	CollectionDetail_status = CollectionDetail.AddMember("status", _CollectionStatus)
-
-	CollectionDetail_type = CollectionDetail.AddMember("type", _CollectionType)
-
-	CollectionDetail_description = CollectionDetail.AddMember("description", smithyprelude.String)
-
-	CollectionDetail_arn = CollectionDetail.AddMember("arn", smithyprelude.String)
-
-	CollectionDetail_kmsKeyArn = CollectionDetail.AddMember("kmsKeyArn", smithyprelude.String)
-
-	CollectionDetail_standbyReplicas = CollectionDetail.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CollectionDetail_deletionProtection = CollectionDetail.AddMember("deletionProtection", _DeletionProtection)
-
-	CollectionDetail_vectorOptions = CollectionDetail.AddMember("vectorOptions", VectorOptions)
-
-	CollectionDetail_createdDate = CollectionDetail.AddMember("createdDate", smithyprelude.Long)
-
-	CollectionDetail_lastModifiedDate = CollectionDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	CollectionDetail_collectionEndpoint = CollectionDetail.AddMember("collectionEndpoint", smithyprelude.String)
-
-	CollectionDetail_dashboardEndpoint = CollectionDetail.AddMember("dashboardEndpoint", smithyprelude.String)
-
-	CollectionDetail_fipsEndpoints = CollectionDetail.AddMember("fipsEndpoints", FipsEndpoints)
-
-	CollectionDetail_failureCode = CollectionDetail.AddMember("failureCode", smithyprelude.String)
-
-	CollectionDetail_failureMessage = CollectionDetail.AddMember("failureMessage", smithyprelude.String)
-
-	CollectionDetail_collectionGroupName = CollectionDetail.AddMember("collectionGroupName", _CollectionGroupName)
-
-	_CollectionDetails_member = _CollectionDetails.AddMember("member", CollectionDetail)
-
-	CollectionErrorDetail_id = CollectionErrorDetail.AddMember("id", _CollectionId)
-
-	CollectionErrorDetail_name = CollectionErrorDetail.AddMember("name", _CollectionName)
-
-	CollectionErrorDetail_errorMessage = CollectionErrorDetail.AddMember("errorMessage", smithyprelude.String)
-
-	CollectionErrorDetail_errorCode = CollectionErrorDetail.AddMember("errorCode", smithyprelude.String)
-
-	_CollectionErrorDetails_member = _CollectionErrorDetails.AddMember("member", CollectionErrorDetail)
-
-	CollectionFilters_name = CollectionFilters.AddMember("name", _CollectionName)
-
-	CollectionFilters_status = CollectionFilters.AddMember("status", _CollectionStatus)
-
-	CollectionFilters_collectionGroupName = CollectionFilters.AddMember("collectionGroupName", _CollectionGroupName)
-
-	CollectionGroupCapacityLimits_maxIndexingCapacityInOCU = CollectionGroupCapacityLimits.AddMember("maxIndexingCapacityInOCU", _CollectionGroupMaxIndexingCapacityValue)
-
-	CollectionGroupCapacityLimits_maxSearchCapacityInOCU = CollectionGroupCapacityLimits.AddMember("maxSearchCapacityInOCU", _CollectionGroupMaxSearchCapacityValue)
-
-	CollectionGroupCapacityLimits_minIndexingCapacityInOCU = CollectionGroupCapacityLimits.AddMember("minIndexingCapacityInOCU", _CollectionGroupMinIndexingCapacityValue)
-
-	CollectionGroupCapacityLimits_minSearchCapacityInOCU = CollectionGroupCapacityLimits.AddMember("minSearchCapacityInOCU", _CollectionGroupMinSearchCapacityValue)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	CurrentCapacity_search = CurrentCapacity.AddMember("search", CapacityDetails)
-
-	CurrentCapacity_indexing = CurrentCapacity.AddMember("indexing", CapacityDetails)
-
-	CollectionGroupDetail_id = CollectionGroupDetail.AddMember("id", _CollectionGroupId)
-
-	CollectionGroupDetail_arn = CollectionGroupDetail.AddMember("arn", smithyprelude.String)
-
-	CollectionGroupDetail_name = CollectionGroupDetail.AddMember("name", _CollectionGroupName)
-
-	CollectionGroupDetail_standbyReplicas = CollectionGroupDetail.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CollectionGroupDetail_description = CollectionGroupDetail.AddMember("description", smithyprelude.String)
-
-	CollectionGroupDetail_tags = CollectionGroupDetail.AddMember("tags", _Tags)
-
-	CollectionGroupDetail_createdDate = CollectionGroupDetail.AddMember("createdDate", smithyprelude.Long)
-
-	CollectionGroupDetail_capacityLimits = CollectionGroupDetail.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	CollectionGroupDetail_currentCapacity = CollectionGroupDetail.AddMember("currentCapacity", CurrentCapacity)
-
-	CollectionGroupDetail_numberOfCollections = CollectionGroupDetail.AddMember("numberOfCollections", smithyprelude.Integer)
-
-	CollectionGroupDetail_generation = CollectionGroupDetail.AddMember("generation", _ServerlessGeneration)
-
-	_CollectionGroupDetails_member = _CollectionGroupDetails.AddMember("member", CollectionGroupDetail)
-
-	CollectionGroupErrorDetail_id = CollectionGroupErrorDetail.AddMember("id", _CollectionGroupId)
-
-	CollectionGroupErrorDetail_name = CollectionGroupErrorDetail.AddMember("name", _CollectionGroupName)
-
-	CollectionGroupErrorDetail_errorMessage = CollectionGroupErrorDetail.AddMember("errorMessage", smithyprelude.String)
-
-	CollectionGroupErrorDetail_errorCode = CollectionGroupErrorDetail.AddMember("errorCode", smithyprelude.String)
-
-	_CollectionGroupErrorDetails_member = _CollectionGroupErrorDetails.AddMember("member", CollectionGroupErrorDetail)
-
-	_CollectionGroupIds_member = _CollectionGroupIds.AddMember("member", _CollectionGroupId)
-
-	_CollectionGroupNames_member = _CollectionGroupNames.AddMember("member", _CollectionGroupName)
-
-	CollectionGroupSummary_id = CollectionGroupSummary.AddMember("id", _CollectionGroupId)
-
-	CollectionGroupSummary_arn = CollectionGroupSummary.AddMember("arn", smithyprelude.String)
-
-	CollectionGroupSummary_name = CollectionGroupSummary.AddMember("name", _CollectionGroupName)
-
-	CollectionGroupSummary_numberOfCollections = CollectionGroupSummary.AddMember("numberOfCollections", smithyprelude.Integer)
-
-	CollectionGroupSummary_createdDate = CollectionGroupSummary.AddMember("createdDate", smithyprelude.Long)
-
-	CollectionGroupSummary_capacityLimits = CollectionGroupSummary.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	CollectionGroupSummary_generation = CollectionGroupSummary.AddMember("generation", _ServerlessGeneration)
-
-	_CollectionGroupSummaries_member = _CollectionGroupSummaries.AddMember("member", CollectionGroupSummary)
-
-	_CollectionIds_member = _CollectionIds.AddMember("member", _CollectionId)
-
-	_CollectionNames_member = _CollectionNames.AddMember("member", _CollectionName)
-
-	CollectionSummary_id = CollectionSummary.AddMember("id", _CollectionId)
-
-	CollectionSummary_name = CollectionSummary.AddMember("name", _CollectionName)
-
-	CollectionSummary_status = CollectionSummary.AddMember("status", _CollectionStatus)
-
-	CollectionSummary_arn = CollectionSummary.AddMember("arn", smithyprelude.String)
-
-	CollectionSummary_kmsKeyArn = CollectionSummary.AddMember("kmsKeyArn", smithyprelude.String)
-
-	CollectionSummary_collectionGroupName = CollectionSummary.AddMember("collectionGroupName", _CollectionGroupName)
-
-	_CollectionSummaries_member = _CollectionSummaries.AddMember("member", CollectionSummary)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	CreateCollectionDetail_id = CreateCollectionDetail.AddMember("id", _CollectionId)
-
-	CreateCollectionDetail_name = CreateCollectionDetail.AddMember("name", _CollectionName)
-
-	CreateCollectionDetail_status = CreateCollectionDetail.AddMember("status", _CollectionStatus)
-
-	CreateCollectionDetail_type = CreateCollectionDetail.AddMember("type", _CollectionType)
-
-	CreateCollectionDetail_description = CreateCollectionDetail.AddMember("description", smithyprelude.String)
-
-	CreateCollectionDetail_arn = CreateCollectionDetail.AddMember("arn", smithyprelude.String)
-
-	CreateCollectionDetail_kmsKeyArn = CreateCollectionDetail.AddMember("kmsKeyArn", smithyprelude.String)
-
-	CreateCollectionDetail_standbyReplicas = CreateCollectionDetail.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CreateCollectionDetail_deletionProtection = CreateCollectionDetail.AddMember("deletionProtection", _DeletionProtection)
-
-	CreateCollectionDetail_vectorOptions = CreateCollectionDetail.AddMember("vectorOptions", VectorOptions)
-
-	CreateCollectionDetail_createdDate = CreateCollectionDetail.AddMember("createdDate", smithyprelude.Long)
-
-	CreateCollectionDetail_lastModifiedDate = CreateCollectionDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	CreateCollectionDetail_collectionGroupName = CreateCollectionDetail.AddMember("collectionGroupName", _CollectionGroupName)
-
-	CreateCollectionGroupDetail_id = CreateCollectionGroupDetail.AddMember("id", _CollectionGroupId)
-
-	CreateCollectionGroupDetail_arn = CreateCollectionGroupDetail.AddMember("arn", smithyprelude.String)
-
-	CreateCollectionGroupDetail_name = CreateCollectionGroupDetail.AddMember("name", _CollectionGroupName)
-
-	CreateCollectionGroupDetail_standbyReplicas = CreateCollectionGroupDetail.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CreateCollectionGroupDetail_description = CreateCollectionGroupDetail.AddMember("description", smithyprelude.String)
-
-	CreateCollectionGroupDetail_tags = CreateCollectionGroupDetail.AddMember("tags", _Tags)
-
-	CreateCollectionGroupDetail_createdDate = CreateCollectionGroupDetail.AddMember("createdDate", smithyprelude.Long)
-
-	CreateCollectionGroupDetail_capacityLimits = CreateCollectionGroupDetail.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	CreateCollectionGroupDetail_generation = CreateCollectionGroupDetail.AddMember("generation", _ServerlessGeneration)
-
-	CreateIamIdentityCenterConfigOptions_instanceArn = CreateIamIdentityCenterConfigOptions.AddMember("instanceArn", _IamIdentityCenterInstanceArn)
-
-	CreateIamIdentityCenterConfigOptions_userAttribute = CreateIamIdentityCenterConfigOptions.AddMember("userAttribute", _IamIdentityCenterUserAttribute)
-
-	CreateIamIdentityCenterConfigOptions_groupAttribute = CreateIamIdentityCenterConfigOptions.AddMember("groupAttribute", _IamIdentityCenterGroupAttribute)
-
-	CreateVpcEndpointDetail_id = CreateVpcEndpointDetail.AddMember("id", _VpcEndpointId)
-
-	CreateVpcEndpointDetail_name = CreateVpcEndpointDetail.AddMember("name", _VpcEndpointName)
-
-	CreateVpcEndpointDetail_status = CreateVpcEndpointDetail.AddMember("status", _VpcEndpointStatus)
-
-	DeleteCollectionDetail_id = DeleteCollectionDetail.AddMember("id", _CollectionId)
-
-	DeleteCollectionDetail_name = DeleteCollectionDetail.AddMember("name", _CollectionName)
-
-	DeleteCollectionDetail_status = DeleteCollectionDetail.AddMember("status", _CollectionStatus)
-
-	DeleteCollectionDetail_deletionProtection = DeleteCollectionDetail.AddMember("deletionProtection", _DeletionProtection)
-
-	DeleteVpcEndpointDetail_id = DeleteVpcEndpointDetail.AddMember("id", _VpcEndpointId)
-
-	DeleteVpcEndpointDetail_name = DeleteVpcEndpointDetail.AddMember("name", _VpcEndpointName)
-
-	DeleteVpcEndpointDetail_status = DeleteVpcEndpointDetail.AddMember("status", _VpcEndpointStatus)
-
-	EffectiveLifecyclePolicyDetail_type = EffectiveLifecyclePolicyDetail.AddMember("type", _LifecyclePolicyType)
-
-	EffectiveLifecyclePolicyDetail_resource = EffectiveLifecyclePolicyDetail.AddMember("resource", _Resource)
-
-	EffectiveLifecyclePolicyDetail_policyName = EffectiveLifecyclePolicyDetail.AddMember("policyName", _PolicyName)
-
-	EffectiveLifecyclePolicyDetail_resourceType = EffectiveLifecyclePolicyDetail.AddMember("resourceType", _ResourceType)
-
-	EffectiveLifecyclePolicyDetail_retentionPeriod = EffectiveLifecyclePolicyDetail.AddMember("retentionPeriod", smithyprelude.String)
-
-	EffectiveLifecyclePolicyDetail_noMinRetentionPeriod = EffectiveLifecyclePolicyDetail.AddMember("noMinRetentionPeriod", smithyprelude.Boolean)
-
-	_EffectiveLifecyclePolicyDetails_member = _EffectiveLifecyclePolicyDetails.AddMember("member", EffectiveLifecyclePolicyDetail)
-
-	EffectiveLifecyclePolicyErrorDetail_type = EffectiveLifecyclePolicyErrorDetail.AddMember("type", _LifecyclePolicyType)
-
-	EffectiveLifecyclePolicyErrorDetail_resource = EffectiveLifecyclePolicyErrorDetail.AddMember("resource", _Resource)
-
-	EffectiveLifecyclePolicyErrorDetail_errorMessage = EffectiveLifecyclePolicyErrorDetail.AddMember("errorMessage", smithyprelude.String)
-
-	EffectiveLifecyclePolicyErrorDetail_errorCode = EffectiveLifecyclePolicyErrorDetail.AddMember("errorCode", smithyprelude.String)
-
-	_EffectiveLifecyclePolicyErrorDetails_member = _EffectiveLifecyclePolicyErrorDetails.AddMember("member", EffectiveLifecyclePolicyErrorDetail)
-
-	EncryptionConfig_aWSOwnedKey = EncryptionConfig.AddMember("aWSOwnedKey", smithyprelude.Boolean)
-
-	EncryptionConfig_kmsKeyArn = EncryptionConfig.AddMember("kmsKeyArn", smithyprelude.String)
-
-	IamFederationConfigOptions_groupAttribute = IamFederationConfigOptions.AddMember("groupAttribute", _iamFederationGroupAttribute)
-
-	IamFederationConfigOptions_userAttribute = IamFederationConfigOptions.AddMember("userAttribute", _iamFederationUserAttribute)
-
-	IamIdentityCenterConfigOptions_instanceArn = IamIdentityCenterConfigOptions.AddMember("instanceArn", _IamIdentityCenterInstanceArn)
-
-	IamIdentityCenterConfigOptions_applicationArn = IamIdentityCenterConfigOptions.AddMember("applicationArn", _IamIdentityCenterApplicationArn)
-
-	IamIdentityCenterConfigOptions_applicationName = IamIdentityCenterConfigOptions.AddMember("applicationName", smithyprelude.String)
-
-	IamIdentityCenterConfigOptions_applicationDescription = IamIdentityCenterConfigOptions.AddMember("applicationDescription", smithyprelude.String)
-
-	IamIdentityCenterConfigOptions_userAttribute = IamIdentityCenterConfigOptions.AddMember("userAttribute", _IamIdentityCenterUserAttribute)
-
-	IamIdentityCenterConfigOptions_groupAttribute = IamIdentityCenterConfigOptions.AddMember("groupAttribute", _IamIdentityCenterGroupAttribute)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	LifecyclePolicyDetail_type = LifecyclePolicyDetail.AddMember("type", _LifecyclePolicyType)
-
-	LifecyclePolicyDetail_name = LifecyclePolicyDetail.AddMember("name", _PolicyName)
-
-	LifecyclePolicyDetail_policyVersion = LifecyclePolicyDetail.AddMember("policyVersion", _PolicyVersion)
-
-	LifecyclePolicyDetail_description = LifecyclePolicyDetail.AddMember("description", _PolicyDescription)
-
-	LifecyclePolicyDetail_policy = LifecyclePolicyDetail.AddMember("policy", smithyprelude.Document)
-
-	LifecyclePolicyDetail_createdDate = LifecyclePolicyDetail.AddMember("createdDate", smithyprelude.Long)
-
-	LifecyclePolicyDetail_lastModifiedDate = LifecyclePolicyDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	_LifecyclePolicyDetails_member = _LifecyclePolicyDetails.AddMember("member", LifecyclePolicyDetail)
-
-	LifecyclePolicyErrorDetail_type = LifecyclePolicyErrorDetail.AddMember("type", _LifecyclePolicyType)
-
-	LifecyclePolicyErrorDetail_name = LifecyclePolicyErrorDetail.AddMember("name", _PolicyName)
-
-	LifecyclePolicyErrorDetail_errorMessage = LifecyclePolicyErrorDetail.AddMember("errorMessage", smithyprelude.String)
-
-	LifecyclePolicyErrorDetail_errorCode = LifecyclePolicyErrorDetail.AddMember("errorCode", smithyprelude.String)
-
-	_LifecyclePolicyErrorDetails_member = _LifecyclePolicyErrorDetails.AddMember("member", LifecyclePolicyErrorDetail)
-
-	LifecyclePolicyIdentifier_type = LifecyclePolicyIdentifier.AddMember("type", _LifecyclePolicyType)
-
-	LifecyclePolicyIdentifier_name = LifecyclePolicyIdentifier.AddMember("name", _PolicyName)
-
-	_LifecyclePolicyIdentifiers_member = _LifecyclePolicyIdentifiers.AddMember("member", LifecyclePolicyIdentifier)
-
-	LifecyclePolicyResourceIdentifier_type = LifecyclePolicyResourceIdentifier.AddMember("type", _LifecyclePolicyType)
-
-	LifecyclePolicyResourceIdentifier_resource = LifecyclePolicyResourceIdentifier.AddMember("resource", _ResourceName)
-
-	_LifecyclePolicyResourceIdentifiers_member = _LifecyclePolicyResourceIdentifiers.AddMember("member", LifecyclePolicyResourceIdentifier)
-
-	LifecyclePolicyStats_RetentionPolicyCount = LifecyclePolicyStats.AddMember("RetentionPolicyCount", smithyprelude.Long)
-
-	LifecyclePolicySummary_type = LifecyclePolicySummary.AddMember("type", _LifecyclePolicyType)
-
-	LifecyclePolicySummary_name = LifecyclePolicySummary.AddMember("name", _PolicyName)
-
-	LifecyclePolicySummary_policyVersion = LifecyclePolicySummary.AddMember("policyVersion", _PolicyVersion)
-
-	LifecyclePolicySummary_description = LifecyclePolicySummary.AddMember("description", _PolicyDescription)
-
-	LifecyclePolicySummary_createdDate = LifecyclePolicySummary.AddMember("createdDate", smithyprelude.Long)
-
-	LifecyclePolicySummary_lastModifiedDate = LifecyclePolicySummary.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	_LifecyclePolicySummaries_member = _LifecyclePolicySummaries.AddMember("member", LifecyclePolicySummary)
-
-	_LifecycleResourceFilter_member = _LifecycleResourceFilter.AddMember("member", _LifecycleResource)
-
-	OcuLimitExceededException_message = OcuLimitExceededException.AddMember("message", smithyprelude.String)
-
-	_ResourceFilter_member = _ResourceFilter.AddMember("member", _Resource)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	SamlConfigOptions_metadata = SamlConfigOptions.AddMember("metadata", _samlMetadata)
-
-	SamlConfigOptions_userAttribute = SamlConfigOptions.AddMember("userAttribute", _samlUserAttribute)
-
-	SamlConfigOptions_groupAttribute = SamlConfigOptions.AddMember("groupAttribute", _samlGroupAttribute)
-
-	SamlConfigOptions_openSearchServerlessEntityId = SamlConfigOptions.AddMember("openSearchServerlessEntityId", _openSearchServerlessEntityId)
-
-	SamlConfigOptions_sessionTimeout = SamlConfigOptions.AddMember("sessionTimeout", smithyprelude.Integer)
-
-	SecurityConfigDetail_id = SecurityConfigDetail.AddMember("id", _SecurityConfigId)
-
-	SecurityConfigDetail_type = SecurityConfigDetail.AddMember("type", _SecurityConfigType)
-
-	SecurityConfigDetail_configVersion = SecurityConfigDetail.AddMember("configVersion", _PolicyVersion)
-
-	SecurityConfigDetail_description = SecurityConfigDetail.AddMember("description", _ConfigDescription)
-
-	SecurityConfigDetail_samlOptions = SecurityConfigDetail.AddMember("samlOptions", SamlConfigOptions)
-
-	SecurityConfigDetail_iamIdentityCenterOptions = SecurityConfigDetail.AddMember("iamIdentityCenterOptions", IamIdentityCenterConfigOptions)
-
-	SecurityConfigDetail_iamFederationOptions = SecurityConfigDetail.AddMember("iamFederationOptions", IamFederationConfigOptions)
-
-	SecurityConfigDetail_createdDate = SecurityConfigDetail.AddMember("createdDate", smithyprelude.Long)
-
-	SecurityConfigDetail_lastModifiedDate = SecurityConfigDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	SecurityConfigStats_SamlConfigCount = SecurityConfigStats.AddMember("SamlConfigCount", smithyprelude.Long)
-
-	SecurityConfigSummary_id = SecurityConfigSummary.AddMember("id", _SecurityConfigId)
-
-	SecurityConfigSummary_type = SecurityConfigSummary.AddMember("type", _SecurityConfigType)
-
-	SecurityConfigSummary_configVersion = SecurityConfigSummary.AddMember("configVersion", _PolicyVersion)
-
-	SecurityConfigSummary_description = SecurityConfigSummary.AddMember("description", _ConfigDescription)
-
-	SecurityConfigSummary_createdDate = SecurityConfigSummary.AddMember("createdDate", smithyprelude.Long)
-
-	SecurityConfigSummary_lastModifiedDate = SecurityConfigSummary.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	_SecurityConfigSummaries_member = _SecurityConfigSummaries.AddMember("member", SecurityConfigSummary)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	SecurityPolicyDetail_type = SecurityPolicyDetail.AddMember("type", _SecurityPolicyType)
-
-	SecurityPolicyDetail_name = SecurityPolicyDetail.AddMember("name", _PolicyName)
-
-	SecurityPolicyDetail_policyVersion = SecurityPolicyDetail.AddMember("policyVersion", _PolicyVersion)
-
-	SecurityPolicyDetail_description = SecurityPolicyDetail.AddMember("description", _PolicyDescription)
-
-	SecurityPolicyDetail_policy = SecurityPolicyDetail.AddMember("policy", smithyprelude.Document)
-
-	SecurityPolicyDetail_createdDate = SecurityPolicyDetail.AddMember("createdDate", smithyprelude.Long)
-
-	SecurityPolicyDetail_lastModifiedDate = SecurityPolicyDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	SecurityPolicyStats_EncryptionPolicyCount = SecurityPolicyStats.AddMember("EncryptionPolicyCount", smithyprelude.Long)
-
-	SecurityPolicyStats_NetworkPolicyCount = SecurityPolicyStats.AddMember("NetworkPolicyCount", smithyprelude.Long)
-
-	SecurityPolicySummary_type = SecurityPolicySummary.AddMember("type", _SecurityPolicyType)
-
-	SecurityPolicySummary_name = SecurityPolicySummary.AddMember("name", _PolicyName)
-
-	SecurityPolicySummary_policyVersion = SecurityPolicySummary.AddMember("policyVersion", _PolicyVersion)
-
-	SecurityPolicySummary_description = SecurityPolicySummary.AddMember("description", _PolicyDescription)
-
-	SecurityPolicySummary_createdDate = SecurityPolicySummary.AddMember("createdDate", smithyprelude.Long)
-
-	SecurityPolicySummary_lastModifiedDate = SecurityPolicySummary.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	_SecurityPolicySummaries_member = _SecurityPolicySummaries.AddMember("member", SecurityPolicySummary)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	UpdateCollectionDetail_id = UpdateCollectionDetail.AddMember("id", _CollectionId)
-
-	UpdateCollectionDetail_name = UpdateCollectionDetail.AddMember("name", _CollectionName)
-
-	UpdateCollectionDetail_status = UpdateCollectionDetail.AddMember("status", _CollectionStatus)
-
-	UpdateCollectionDetail_type = UpdateCollectionDetail.AddMember("type", _CollectionType)
-
-	UpdateCollectionDetail_description = UpdateCollectionDetail.AddMember("description", smithyprelude.String)
-
-	UpdateCollectionDetail_vectorOptions = UpdateCollectionDetail.AddMember("vectorOptions", VectorOptions)
-
-	UpdateCollectionDetail_arn = UpdateCollectionDetail.AddMember("arn", smithyprelude.String)
-
-	UpdateCollectionDetail_createdDate = UpdateCollectionDetail.AddMember("createdDate", smithyprelude.Long)
-
-	UpdateCollectionDetail_lastModifiedDate = UpdateCollectionDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	UpdateCollectionDetail_deletionProtection = UpdateCollectionDetail.AddMember("deletionProtection", _DeletionProtection)
-
-	UpdateCollectionGroupDetail_id = UpdateCollectionGroupDetail.AddMember("id", _CollectionGroupId)
-
-	UpdateCollectionGroupDetail_arn = UpdateCollectionGroupDetail.AddMember("arn", smithyprelude.String)
-
-	UpdateCollectionGroupDetail_name = UpdateCollectionGroupDetail.AddMember("name", _CollectionGroupName)
-
-	UpdateCollectionGroupDetail_description = UpdateCollectionGroupDetail.AddMember("description", smithyprelude.String)
-
-	UpdateCollectionGroupDetail_capacityLimits = UpdateCollectionGroupDetail.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	UpdateCollectionGroupDetail_createdDate = UpdateCollectionGroupDetail.AddMember("createdDate", smithyprelude.Long)
-
-	UpdateCollectionGroupDetail_lastModifiedDate = UpdateCollectionGroupDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	UpdateCollectionGroupDetail_generation = UpdateCollectionGroupDetail.AddMember("generation", _ServerlessGeneration)
-
-	UpdateIamIdentityCenterConfigOptions_userAttribute = UpdateIamIdentityCenterConfigOptions.AddMember("userAttribute", _IamIdentityCenterUserAttribute)
-
-	UpdateIamIdentityCenterConfigOptions_groupAttribute = UpdateIamIdentityCenterConfigOptions.AddMember("groupAttribute", _IamIdentityCenterGroupAttribute)
-
-	UpdateVpcEndpointDetail_id = UpdateVpcEndpointDetail.AddMember("id", _VpcEndpointId)
-
-	UpdateVpcEndpointDetail_name = UpdateVpcEndpointDetail.AddMember("name", _VpcEndpointName)
-
-	UpdateVpcEndpointDetail_status = UpdateVpcEndpointDetail.AddMember("status", _VpcEndpointStatus)
-
-	UpdateVpcEndpointDetail_subnetIds = UpdateVpcEndpointDetail.AddMember("subnetIds", _SubnetIds)
-
-	UpdateVpcEndpointDetail_securityGroupIds = UpdateVpcEndpointDetail.AddMember("securityGroupIds", _SecurityGroupIds)
-
-	UpdateVpcEndpointDetail_lastModifiedDate = UpdateVpcEndpointDetail.AddMember("lastModifiedDate", smithyprelude.Long)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	VpcEndpointDetail_id = VpcEndpointDetail.AddMember("id", _VpcEndpointId)
-
-	VpcEndpointDetail_name = VpcEndpointDetail.AddMember("name", _VpcEndpointName)
-
-	VpcEndpointDetail_vpcId = VpcEndpointDetail.AddMember("vpcId", _VpcId)
-
-	VpcEndpointDetail_subnetIds = VpcEndpointDetail.AddMember("subnetIds", _SubnetIds)
-
-	VpcEndpointDetail_securityGroupIds = VpcEndpointDetail.AddMember("securityGroupIds", _SecurityGroupIds)
-
-	VpcEndpointDetail_status = VpcEndpointDetail.AddMember("status", _VpcEndpointStatus)
-
-	VpcEndpointDetail_createdDate = VpcEndpointDetail.AddMember("createdDate", smithyprelude.Long)
-
-	VpcEndpointDetail_failureCode = VpcEndpointDetail.AddMember("failureCode", smithyprelude.String)
-
-	VpcEndpointDetail_failureMessage = VpcEndpointDetail.AddMember("failureMessage", smithyprelude.String)
-
-	_VpcEndpointDetails_member = _VpcEndpointDetails.AddMember("member", VpcEndpointDetail)
-
-	VpcEndpointErrorDetail_id = VpcEndpointErrorDetail.AddMember("id", _VpcEndpointId)
-
-	VpcEndpointErrorDetail_errorMessage = VpcEndpointErrorDetail.AddMember("errorMessage", smithyprelude.String)
-
-	VpcEndpointErrorDetail_errorCode = VpcEndpointErrorDetail.AddMember("errorCode", smithyprelude.String)
-
-	_VpcEndpointErrorDetails_member = _VpcEndpointErrorDetails.AddMember("member", VpcEndpointErrorDetail)
-
-	VpcEndpointFilters_status = VpcEndpointFilters.AddMember("status", _VpcEndpointStatus)
-
-	_VpcEndpointIds_member = _VpcEndpointIds.AddMember("member", _VpcEndpointId)
-
-	VpcEndpointSummary_id = VpcEndpointSummary.AddMember("id", _VpcEndpointId)
-
-	VpcEndpointSummary_name = VpcEndpointSummary.AddMember("name", _VpcEndpointName)
-
-	VpcEndpointSummary_status = VpcEndpointSummary.AddMember("status", _VpcEndpointStatus)
-
-	_VpcEndpointSummaries_member = _VpcEndpointSummaries.AddMember("member", VpcEndpointSummary)
-
-	BatchGetCollectionGroupRequest_ids = BatchGetCollectionGroupRequest.AddMember("ids", _CollectionGroupIds)
-
-	BatchGetCollectionGroupRequest_names = BatchGetCollectionGroupRequest.AddMember("names", _CollectionGroupNames)
-
-	BatchGetCollectionGroupResponse_collectionGroupDetails = BatchGetCollectionGroupResponse.AddMember("collectionGroupDetails", _CollectionGroupDetails)
-
-	BatchGetCollectionGroupResponse_collectionGroupErrorDetails = BatchGetCollectionGroupResponse.AddMember("collectionGroupErrorDetails", _CollectionGroupErrorDetails)
-
-	BatchGetCollectionRequest_ids = BatchGetCollectionRequest.AddMember("ids", _CollectionIds)
-
-	BatchGetCollectionRequest_names = BatchGetCollectionRequest.AddMember("names", _CollectionNames)
-
-	BatchGetCollectionResponse_collectionDetails = BatchGetCollectionResponse.AddMember("collectionDetails", _CollectionDetails)
-
-	BatchGetCollectionResponse_collectionErrorDetails = BatchGetCollectionResponse.AddMember("collectionErrorDetails", _CollectionErrorDetails)
-
-	BatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers = BatchGetEffectiveLifecyclePolicyRequest.AddMember("resourceIdentifiers", _LifecyclePolicyResourceIdentifiers)
-
-	BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails = BatchGetEffectiveLifecyclePolicyResponse.AddMember("effectiveLifecyclePolicyDetails", _EffectiveLifecyclePolicyDetails)
-
-	BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails = BatchGetEffectiveLifecyclePolicyResponse.AddMember("effectiveLifecyclePolicyErrorDetails", _EffectiveLifecyclePolicyErrorDetails)
-
-	BatchGetLifecyclePolicyRequest_identifiers = BatchGetLifecyclePolicyRequest.AddMember("identifiers", _LifecyclePolicyIdentifiers)
-
-	BatchGetLifecyclePolicyResponse_lifecyclePolicyDetails = BatchGetLifecyclePolicyResponse.AddMember("lifecyclePolicyDetails", _LifecyclePolicyDetails)
-
-	BatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails = BatchGetLifecyclePolicyResponse.AddMember("lifecyclePolicyErrorDetails", _LifecyclePolicyErrorDetails)
-
-	BatchGetVpcEndpointRequest_ids = BatchGetVpcEndpointRequest.AddMember("ids", _VpcEndpointIds)
-
-	BatchGetVpcEndpointResponse_vpcEndpointDetails = BatchGetVpcEndpointResponse.AddMember("vpcEndpointDetails", _VpcEndpointDetails)
-
-	BatchGetVpcEndpointResponse_vpcEndpointErrorDetails = BatchGetVpcEndpointResponse.AddMember("vpcEndpointErrorDetails", _VpcEndpointErrorDetails)
-
-	CreateAccessPolicyRequest_type = CreateAccessPolicyRequest.AddMember("type", _AccessPolicyType)
-
-	CreateAccessPolicyRequest_name = CreateAccessPolicyRequest.AddMember("name", _PolicyName)
-
-	CreateAccessPolicyRequest_description = CreateAccessPolicyRequest.AddMember("description", _PolicyDescription)
-
-	CreateAccessPolicyRequest_policy = CreateAccessPolicyRequest.AddMember("policy", _PolicyDocument)
-
-	CreateAccessPolicyRequest_clientToken = CreateAccessPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAccessPolicyResponse_accessPolicyDetail = CreateAccessPolicyResponse.AddMember("accessPolicyDetail", AccessPolicyDetail)
-
-	CreateCollectionGroupRequest_name = CreateCollectionGroupRequest.AddMember("name", _CollectionGroupName)
-
-	CreateCollectionGroupRequest_standbyReplicas = CreateCollectionGroupRequest.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CreateCollectionGroupRequest_description = CreateCollectionGroupRequest.AddMember("description", smithyprelude.String)
-
-	CreateCollectionGroupRequest_tags = CreateCollectionGroupRequest.AddMember("tags", _Tags)
-
-	CreateCollectionGroupRequest_capacityLimits = CreateCollectionGroupRequest.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	CreateCollectionGroupRequest_generation = CreateCollectionGroupRequest.AddMember("generation", _ServerlessGeneration)
-
-	CreateCollectionGroupRequest_clientToken = CreateCollectionGroupRequest.AddMember("clientToken", _ClientToken)
-
-	CreateCollectionGroupResponse_createCollectionGroupDetail = CreateCollectionGroupResponse.AddMember("createCollectionGroupDetail", CreateCollectionGroupDetail)
-
-	CreateCollectionRequest_name = CreateCollectionRequest.AddMember("name", _CollectionName)
-
-	CreateCollectionRequest_type = CreateCollectionRequest.AddMember("type", _CollectionType)
-
-	CreateCollectionRequest_description = CreateCollectionRequest.AddMember("description", smithyprelude.String)
-
-	CreateCollectionRequest_tags = CreateCollectionRequest.AddMember("tags", _Tags)
-
-	CreateCollectionRequest_standbyReplicas = CreateCollectionRequest.AddMember("standbyReplicas", _StandbyReplicas)
-
-	CreateCollectionRequest_vectorOptions = CreateCollectionRequest.AddMember("vectorOptions", VectorOptions)
-
-	CreateCollectionRequest_collectionGroupName = CreateCollectionRequest.AddMember("collectionGroupName", _CollectionGroupName)
-
-	CreateCollectionRequest_encryptionConfig = CreateCollectionRequest.AddMember("encryptionConfig", EncryptionConfig)
-
-	CreateCollectionRequest_deletionProtection = CreateCollectionRequest.AddMember("deletionProtection", _DeletionProtection)
-
-	CreateCollectionRequest_clientToken = CreateCollectionRequest.AddMember("clientToken", _ClientToken)
-
-	CreateCollectionResponse_createCollectionDetail = CreateCollectionResponse.AddMember("createCollectionDetail", CreateCollectionDetail)
-
-	CreateIndexRequest_id = CreateIndexRequest.AddMember("id", _CollectionId)
-
-	CreateIndexRequest_indexName = CreateIndexRequest.AddMember("indexName", _IndexName)
-
-	CreateIndexRequest_indexSchema = CreateIndexRequest.AddMember("indexSchema", _IndexSchema)
-
-	CreateLifecyclePolicyRequest_type = CreateLifecyclePolicyRequest.AddMember("type", _LifecyclePolicyType)
-
-	CreateLifecyclePolicyRequest_name = CreateLifecyclePolicyRequest.AddMember("name", _PolicyName)
-
-	CreateLifecyclePolicyRequest_description = CreateLifecyclePolicyRequest.AddMember("description", _PolicyDescription)
-
-	CreateLifecyclePolicyRequest_policy = CreateLifecyclePolicyRequest.AddMember("policy", _PolicyDocument)
-
-	CreateLifecyclePolicyRequest_clientToken = CreateLifecyclePolicyRequest.AddMember("clientToken", _ClientToken)
-
-	CreateLifecyclePolicyResponse_lifecyclePolicyDetail = CreateLifecyclePolicyResponse.AddMember("lifecyclePolicyDetail", LifecyclePolicyDetail)
-
-	CreateSecurityConfigRequest_type = CreateSecurityConfigRequest.AddMember("type", _SecurityConfigType)
-
-	CreateSecurityConfigRequest_name = CreateSecurityConfigRequest.AddMember("name", _ConfigName)
-
-	CreateSecurityConfigRequest_description = CreateSecurityConfigRequest.AddMember("description", _ConfigDescription)
-
-	CreateSecurityConfigRequest_samlOptions = CreateSecurityConfigRequest.AddMember("samlOptions", SamlConfigOptions)
-
-	CreateSecurityConfigRequest_iamIdentityCenterOptions = CreateSecurityConfigRequest.AddMember("iamIdentityCenterOptions", CreateIamIdentityCenterConfigOptions)
-
-	CreateSecurityConfigRequest_iamFederationOptions = CreateSecurityConfigRequest.AddMember("iamFederationOptions", IamFederationConfigOptions)
-
-	CreateSecurityConfigRequest_clientToken = CreateSecurityConfigRequest.AddMember("clientToken", _ClientToken)
-
-	CreateSecurityConfigResponse_securityConfigDetail = CreateSecurityConfigResponse.AddMember("securityConfigDetail", SecurityConfigDetail)
-
-	CreateSecurityPolicyRequest_type = CreateSecurityPolicyRequest.AddMember("type", _SecurityPolicyType)
-
-	CreateSecurityPolicyRequest_name = CreateSecurityPolicyRequest.AddMember("name", _PolicyName)
-
-	CreateSecurityPolicyRequest_description = CreateSecurityPolicyRequest.AddMember("description", _PolicyDescription)
-
-	CreateSecurityPolicyRequest_policy = CreateSecurityPolicyRequest.AddMember("policy", _PolicyDocument)
-
-	CreateSecurityPolicyRequest_clientToken = CreateSecurityPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	CreateSecurityPolicyResponse_securityPolicyDetail = CreateSecurityPolicyResponse.AddMember("securityPolicyDetail", SecurityPolicyDetail)
-
-	CreateVpcEndpointRequest_name = CreateVpcEndpointRequest.AddMember("name", _VpcEndpointName)
-
-	CreateVpcEndpointRequest_vpcId = CreateVpcEndpointRequest.AddMember("vpcId", _VpcId)
-
-	CreateVpcEndpointRequest_subnetIds = CreateVpcEndpointRequest.AddMember("subnetIds", _SubnetIds)
-
-	CreateVpcEndpointRequest_securityGroupIds = CreateVpcEndpointRequest.AddMember("securityGroupIds", _SecurityGroupIds)
-
-	CreateVpcEndpointRequest_clientToken = CreateVpcEndpointRequest.AddMember("clientToken", _ClientToken)
-
-	CreateVpcEndpointResponse_createVpcEndpointDetail = CreateVpcEndpointResponse.AddMember("createVpcEndpointDetail", CreateVpcEndpointDetail)
-
-	DeleteAccessPolicyRequest_type = DeleteAccessPolicyRequest.AddMember("type", _AccessPolicyType)
-
-	DeleteAccessPolicyRequest_name = DeleteAccessPolicyRequest.AddMember("name", _PolicyName)
-
-	DeleteAccessPolicyRequest_clientToken = DeleteAccessPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteCollectionGroupRequest_id = DeleteCollectionGroupRequest.AddMember("id", _CollectionGroupId)
-
-	DeleteCollectionGroupRequest_clientToken = DeleteCollectionGroupRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteCollectionRequest_id = DeleteCollectionRequest.AddMember("id", _CollectionId)
-
-	DeleteCollectionRequest_clientToken = DeleteCollectionRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteCollectionResponse_deleteCollectionDetail = DeleteCollectionResponse.AddMember("deleteCollectionDetail", DeleteCollectionDetail)
-
-	DeleteIndexRequest_id = DeleteIndexRequest.AddMember("id", _CollectionId)
-
-	DeleteIndexRequest_indexName = DeleteIndexRequest.AddMember("indexName", _IndexName)
-
-	DeleteLifecyclePolicyRequest_type = DeleteLifecyclePolicyRequest.AddMember("type", _LifecyclePolicyType)
-
-	DeleteLifecyclePolicyRequest_name = DeleteLifecyclePolicyRequest.AddMember("name", _PolicyName)
-
-	DeleteLifecyclePolicyRequest_clientToken = DeleteLifecyclePolicyRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteSecurityConfigRequest_id = DeleteSecurityConfigRequest.AddMember("id", _SecurityConfigId)
-
-	DeleteSecurityConfigRequest_clientToken = DeleteSecurityConfigRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteSecurityPolicyRequest_type = DeleteSecurityPolicyRequest.AddMember("type", _SecurityPolicyType)
-
-	DeleteSecurityPolicyRequest_name = DeleteSecurityPolicyRequest.AddMember("name", _PolicyName)
-
-	DeleteSecurityPolicyRequest_clientToken = DeleteSecurityPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteVpcEndpointRequest_id = DeleteVpcEndpointRequest.AddMember("id", _VpcEndpointId)
-
-	DeleteVpcEndpointRequest_clientToken = DeleteVpcEndpointRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteVpcEndpointResponse_deleteVpcEndpointDetail = DeleteVpcEndpointResponse.AddMember("deleteVpcEndpointDetail", DeleteVpcEndpointDetail)
-
-	GetAccessPolicyRequest_type = GetAccessPolicyRequest.AddMember("type", _AccessPolicyType)
-
-	GetAccessPolicyRequest_name = GetAccessPolicyRequest.AddMember("name", _PolicyName)
-
-	GetAccessPolicyResponse_accessPolicyDetail = GetAccessPolicyResponse.AddMember("accessPolicyDetail", AccessPolicyDetail)
-
-	GetAccountSettingsResponse_accountSettingsDetail = GetAccountSettingsResponse.AddMember("accountSettingsDetail", AccountSettingsDetail)
-
-	GetIndexRequest_id = GetIndexRequest.AddMember("id", _CollectionId)
-
-	GetIndexRequest_indexName = GetIndexRequest.AddMember("indexName", _IndexName)
-
-	GetIndexResponse_indexSchema = GetIndexResponse.AddMember("indexSchema", _IndexSchema)
-
-	GetPoliciesStatsResponse_AccessPolicyStats = GetPoliciesStatsResponse.AddMember("AccessPolicyStats", AccessPolicyStats)
-
-	GetPoliciesStatsResponse_SecurityPolicyStats = GetPoliciesStatsResponse.AddMember("SecurityPolicyStats", SecurityPolicyStats)
-
-	GetPoliciesStatsResponse_SecurityConfigStats = GetPoliciesStatsResponse.AddMember("SecurityConfigStats", SecurityConfigStats)
-
-	GetPoliciesStatsResponse_LifecyclePolicyStats = GetPoliciesStatsResponse.AddMember("LifecyclePolicyStats", LifecyclePolicyStats)
-
-	GetPoliciesStatsResponse_TotalPolicyCount = GetPoliciesStatsResponse.AddMember("TotalPolicyCount", smithyprelude.Long)
-
-	GetSecurityConfigRequest_id = GetSecurityConfigRequest.AddMember("id", _SecurityConfigId)
-
-	GetSecurityConfigResponse_securityConfigDetail = GetSecurityConfigResponse.AddMember("securityConfigDetail", SecurityConfigDetail)
-
-	GetSecurityPolicyRequest_type = GetSecurityPolicyRequest.AddMember("type", _SecurityPolicyType)
-
-	GetSecurityPolicyRequest_name = GetSecurityPolicyRequest.AddMember("name", _PolicyName)
-
-	GetSecurityPolicyResponse_securityPolicyDetail = GetSecurityPolicyResponse.AddMember("securityPolicyDetail", SecurityPolicyDetail)
-
-	ListAccessPoliciesRequest_type = ListAccessPoliciesRequest.AddMember("type", _AccessPolicyType)
-
-	ListAccessPoliciesRequest_resource = ListAccessPoliciesRequest.AddMember("resource", _ResourceFilter)
-
-	ListAccessPoliciesRequest_nextToken = ListAccessPoliciesRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListAccessPoliciesRequest_maxResults = ListAccessPoliciesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAccessPoliciesResponse_accessPolicySummaries = ListAccessPoliciesResponse.AddMember("accessPolicySummaries", _AccessPolicySummaries)
-
-	ListAccessPoliciesResponse_nextToken = ListAccessPoliciesResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListCollectionGroupsRequest_nextToken = ListCollectionGroupsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListCollectionGroupsRequest_maxResults = ListCollectionGroupsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListCollectionGroupsResponse_collectionGroupSummaries = ListCollectionGroupsResponse.AddMember("collectionGroupSummaries", _CollectionGroupSummaries)
-
-	ListCollectionGroupsResponse_nextToken = ListCollectionGroupsResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListCollectionsRequest_collectionFilters = ListCollectionsRequest.AddMember("collectionFilters", CollectionFilters)
-
-	ListCollectionsRequest_nextToken = ListCollectionsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListCollectionsRequest_maxResults = ListCollectionsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListCollectionsResponse_collectionSummaries = ListCollectionsResponse.AddMember("collectionSummaries", _CollectionSummaries)
-
-	ListCollectionsResponse_nextToken = ListCollectionsResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListLifecyclePoliciesRequest_type = ListLifecyclePoliciesRequest.AddMember("type", _LifecyclePolicyType)
-
-	ListLifecyclePoliciesRequest_resources = ListLifecyclePoliciesRequest.AddMember("resources", _LifecycleResourceFilter)
-
-	ListLifecyclePoliciesRequest_nextToken = ListLifecyclePoliciesRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListLifecyclePoliciesRequest_maxResults = ListLifecyclePoliciesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListLifecyclePoliciesResponse_lifecyclePolicySummaries = ListLifecyclePoliciesResponse.AddMember("lifecyclePolicySummaries", _LifecyclePolicySummaries)
-
-	ListLifecyclePoliciesResponse_nextToken = ListLifecyclePoliciesResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListSecurityConfigsRequest_type = ListSecurityConfigsRequest.AddMember("type", _SecurityConfigType)
-
-	ListSecurityConfigsRequest_nextToken = ListSecurityConfigsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListSecurityConfigsRequest_maxResults = ListSecurityConfigsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListSecurityConfigsResponse_securityConfigSummaries = ListSecurityConfigsResponse.AddMember("securityConfigSummaries", _SecurityConfigSummaries)
-
-	ListSecurityConfigsResponse_nextToken = ListSecurityConfigsResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListSecurityPoliciesRequest_type = ListSecurityPoliciesRequest.AddMember("type", _SecurityPolicyType)
-
-	ListSecurityPoliciesRequest_resource = ListSecurityPoliciesRequest.AddMember("resource", _ResourceFilter)
-
-	ListSecurityPoliciesRequest_nextToken = ListSecurityPoliciesRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListSecurityPoliciesRequest_maxResults = ListSecurityPoliciesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListSecurityPoliciesResponse_securityPolicySummaries = ListSecurityPoliciesResponse.AddMember("securityPolicySummaries", _SecurityPolicySummaries)
-
-	ListSecurityPoliciesResponse_nextToken = ListSecurityPoliciesResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _Arn)
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
-
-	ListVpcEndpointsRequest_vpcEndpointFilters = ListVpcEndpointsRequest.AddMember("vpcEndpointFilters", VpcEndpointFilters)
-
-	ListVpcEndpointsRequest_nextToken = ListVpcEndpointsRequest.AddMember("nextToken", smithyprelude.String)
-
-	ListVpcEndpointsRequest_maxResults = ListVpcEndpointsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListVpcEndpointsResponse_vpcEndpointSummaries = ListVpcEndpointsResponse.AddMember("vpcEndpointSummaries", _VpcEndpointSummaries)
-
-	ListVpcEndpointsResponse_nextToken = ListVpcEndpointsResponse.AddMember("nextToken", smithyprelude.String)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _Arn)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _Arn)
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys)
-
-	UpdateAccessPolicyRequest_type = UpdateAccessPolicyRequest.AddMember("type", _AccessPolicyType)
-
-	UpdateAccessPolicyRequest_name = UpdateAccessPolicyRequest.AddMember("name", _PolicyName)
-
-	UpdateAccessPolicyRequest_policyVersion = UpdateAccessPolicyRequest.AddMember("policyVersion", _PolicyVersion)
-
-	UpdateAccessPolicyRequest_description = UpdateAccessPolicyRequest.AddMember("description", _PolicyDescription)
-
-	UpdateAccessPolicyRequest_policy = UpdateAccessPolicyRequest.AddMember("policy", _PolicyDocument)
-
-	UpdateAccessPolicyRequest_clientToken = UpdateAccessPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateAccessPolicyResponse_accessPolicyDetail = UpdateAccessPolicyResponse.AddMember("accessPolicyDetail", AccessPolicyDetail)
-
-	UpdateAccountSettingsRequest_capacityLimits = UpdateAccountSettingsRequest.AddMember("capacityLimits", CapacityLimits)
-
-	UpdateAccountSettingsResponse_accountSettingsDetail = UpdateAccountSettingsResponse.AddMember("accountSettingsDetail", AccountSettingsDetail)
-
-	UpdateCollectionGroupRequest_id = UpdateCollectionGroupRequest.AddMember("id", _CollectionGroupId)
-
-	UpdateCollectionGroupRequest_description = UpdateCollectionGroupRequest.AddMember("description", smithyprelude.String)
-
-	UpdateCollectionGroupRequest_capacityLimits = UpdateCollectionGroupRequest.AddMember("capacityLimits", CollectionGroupCapacityLimits)
-
-	UpdateCollectionGroupRequest_clientToken = UpdateCollectionGroupRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateCollectionGroupResponse_updateCollectionGroupDetail = UpdateCollectionGroupResponse.AddMember("updateCollectionGroupDetail", UpdateCollectionGroupDetail)
-
-	UpdateCollectionRequest_id = UpdateCollectionRequest.AddMember("id", _CollectionId)
-
-	UpdateCollectionRequest_description = UpdateCollectionRequest.AddMember("description", smithyprelude.String)
-
-	UpdateCollectionRequest_vectorOptions = UpdateCollectionRequest.AddMember("vectorOptions", VectorOptions)
-
-	UpdateCollectionRequest_deletionProtection = UpdateCollectionRequest.AddMember("deletionProtection", _DeletionProtection)
-
-	UpdateCollectionRequest_clientToken = UpdateCollectionRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateCollectionResponse_updateCollectionDetail = UpdateCollectionResponse.AddMember("updateCollectionDetail", UpdateCollectionDetail)
-
-	UpdateIndexRequest_id = UpdateIndexRequest.AddMember("id", _CollectionId)
-
-	UpdateIndexRequest_indexName = UpdateIndexRequest.AddMember("indexName", _IndexName)
-
-	UpdateIndexRequest_indexSchema = UpdateIndexRequest.AddMember("indexSchema", _IndexSchema)
-
-	UpdateLifecyclePolicyRequest_type = UpdateLifecyclePolicyRequest.AddMember("type", _LifecyclePolicyType)
-
-	UpdateLifecyclePolicyRequest_name = UpdateLifecyclePolicyRequest.AddMember("name", _PolicyName)
-
-	UpdateLifecyclePolicyRequest_policyVersion = UpdateLifecyclePolicyRequest.AddMember("policyVersion", _PolicyVersion)
-
-	UpdateLifecyclePolicyRequest_description = UpdateLifecyclePolicyRequest.AddMember("description", _PolicyDescription)
-
-	UpdateLifecyclePolicyRequest_policy = UpdateLifecyclePolicyRequest.AddMember("policy", _PolicyDocument)
-
-	UpdateLifecyclePolicyRequest_clientToken = UpdateLifecyclePolicyRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateLifecyclePolicyResponse_lifecyclePolicyDetail = UpdateLifecyclePolicyResponse.AddMember("lifecyclePolicyDetail", LifecyclePolicyDetail)
-
-	UpdateSecurityConfigRequest_id = UpdateSecurityConfigRequest.AddMember("id", _SecurityConfigId)
-
-	UpdateSecurityConfigRequest_configVersion = UpdateSecurityConfigRequest.AddMember("configVersion", _PolicyVersion)
-
-	UpdateSecurityConfigRequest_description = UpdateSecurityConfigRequest.AddMember("description", _ConfigDescription)
-
-	UpdateSecurityConfigRequest_samlOptions = UpdateSecurityConfigRequest.AddMember("samlOptions", SamlConfigOptions)
-
-	UpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates = UpdateSecurityConfigRequest.AddMember("iamIdentityCenterOptionsUpdates", UpdateIamIdentityCenterConfigOptions)
-
-	UpdateSecurityConfigRequest_iamFederationOptions = UpdateSecurityConfigRequest.AddMember("iamFederationOptions", IamFederationConfigOptions)
-
-	UpdateSecurityConfigRequest_clientToken = UpdateSecurityConfigRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateSecurityConfigResponse_securityConfigDetail = UpdateSecurityConfigResponse.AddMember("securityConfigDetail", SecurityConfigDetail)
-
-	UpdateSecurityPolicyRequest_type = UpdateSecurityPolicyRequest.AddMember("type", _SecurityPolicyType)
-
-	UpdateSecurityPolicyRequest_name = UpdateSecurityPolicyRequest.AddMember("name", _PolicyName)
-
-	UpdateSecurityPolicyRequest_policyVersion = UpdateSecurityPolicyRequest.AddMember("policyVersion", _PolicyVersion)
-
-	UpdateSecurityPolicyRequest_description = UpdateSecurityPolicyRequest.AddMember("description", _PolicyDescription)
-
-	UpdateSecurityPolicyRequest_policy = UpdateSecurityPolicyRequest.AddMember("policy", _PolicyDocument)
-
-	UpdateSecurityPolicyRequest_clientToken = UpdateSecurityPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateSecurityPolicyResponse_securityPolicyDetail = UpdateSecurityPolicyResponse.AddMember("securityPolicyDetail", SecurityPolicyDetail)
-
-	UpdateVpcEndpointRequest_id = UpdateVpcEndpointRequest.AddMember("id", _VpcEndpointId)
-
-	UpdateVpcEndpointRequest_addSubnetIds = UpdateVpcEndpointRequest.AddMember("addSubnetIds", _SubnetIds)
-
-	UpdateVpcEndpointRequest_removeSubnetIds = UpdateVpcEndpointRequest.AddMember("removeSubnetIds", _SubnetIds)
-
-	UpdateVpcEndpointRequest_addSecurityGroupIds = UpdateVpcEndpointRequest.AddMember("addSecurityGroupIds", _SecurityGroupIds)
-
-	UpdateVpcEndpointRequest_removeSecurityGroupIds = UpdateVpcEndpointRequest.AddMember("removeSecurityGroupIds", _SecurityGroupIds)
-
-	UpdateVpcEndpointRequest_clientToken = UpdateVpcEndpointRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateVpcEndpointResponse_UpdateVpcEndpointDetail = UpdateVpcEndpointResponse.AddMember("UpdateVpcEndpointDetail", UpdateVpcEndpointDetail)
-
+const ns = "com.amazonaws.opensearchserverless"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehy7J,
+	eqr0D,
+	eFDhA,
+	eW8xW,
+	eWD45,
+	eqyoT,
+	e8jHK,
+	esuqx,
+	enG7B,
+	e9Wwg,
+	eBn6u,
+	e76St,
+	eAMqP,
+	eFqhJ,
+	ez8kU,
+	e7MPx,
+	evROr,
+	eS2SV,
+	ejaIZ,
+	ecWTi,
+	eoh7M,
+	etbPW,
+	eRit7,
+	eKw2l,
+	eHqu7,
+	eEFQ1,
+	e8p2r,
+	ehCKr,
+	ezmnj,
+	er4nm,
+	eelBi,
+	ee04V,
+	e1qbg,
+	elSGa,
+	efIJx,
+	e2r5S,
+	efp2l,
+	eJBMc,
+	efyC2,
+	esne7,
+	eqaqJ,
+	eM9Sf,
+	ehmpS,
+	eTF9d,
+	edZFM,
+	eYFoU,
+	eUNRB,
+	ePwnU,
+	eWjFI,
+	e6j6D,
+	eyLfA,
+	elaVT,
+	eNT74,
+	ekpVu,
+	eXwPu,
+	erVuz, esLlL, efZCy, eIZOt, ekI22, eqvDu, e8VPp, ea8OC,
+	ede8g, ertFO,
+	eOs40, eOY6X,
+	eIUqY, eO8ji, e1BCB, erkJZ, elYzU, eIywH, e1c8Y,
+	eHVee,
+	enCt4, e5PzQ,
+	ec9eP,
+	ewaz7,
+	eG4o4,
+	ewtvX, euBDE, e0tTD,
+	eW5lR, eROxg, eMCjT,
+	eMQq9,
+	eOmOu, eMpAy, eWMfT, eh5Mr, earlp, eEkWC, ejUTg, eAtlP, etDgc, eahab, e2v4B, ejrIo, ejrh1, eggjx, ewGZC, er29g, e8YTI, eRlcc, ewwLB,
+	ebe67, eGA8Z,
+	eb2QP, e0nRW, ejCTs, erqBz, eF3wt,
+	eEbsQ, exRnW,
+	eA2jz, e6EVw, eFJEp, ecyKC,
+	eiv5b, eJYKR, eTmp8, eNSk2, eAXiE,
+	e7xwA, eAmrY, epBkQ, eOXaC, eiGIM, eu4P5, et3Xs, ejWjE, e6f9k, eaiyq, eD3Bl, eGftr,
+	eBHuW, ebkDS,
+	ew05g, eVNEY, eFqnJ, e2Nxi, elhzf,
+	eIGzN, eN1Xi,
+	ehYrY,
+	erTQk, egWI4,
+	ea487,
+	eyOEX,
+	es1O2,
+	eDQxi,
+	enyBR,
+	eDmZz, eofUQ,
+	exO9L, elW0h,
+	eBWjY, eHC0i, eO70n, eUGZW, eLHuO, enP6O, eIjBU, eb7bh,
+	eqzvG,
+	eOhlX, eeEIH,
+	eTG4h,
+	e91bN, eLfeE,
+	eabVa,
+	egXgZ, ettZ7,
+	eBV2B, ebwU4, eco8n, eRcDQ, e3sVf, eMzZa, e9RQ3,
+	e347o,
+	eg1Gq,
+	ehIrv,
+	erXRE, eXdI4,
+	e66fv, eFq70, elRun, eVIOU, eRzMe, e2LLV, etyaj, eY0h7, ek20w, eChb0, eww75, egJDX, eG2eM, eoUJe,
+	efdVp, eUJ6H, eojOF, epo9b, eynO3, eU208, eOQJr, ewfyo, ewekG, eck7H,
+	e0tnI, eHfQt, er9xB, e8fw1,
+	ebfY3, emgq9, eeAWY, eHOOJ,
+	eU4wZ, eLedi, e7V3p,
+	ebd51, eeK39, eVubm, ezZHV, euJow,
+	ex0KM, eRl67, eXiUg, e39ZD,
+	ewx3y,
+	ewfuS, etPvk, eWZWr, eMiGg, edyMH, eCCHK, eGoPY,
+	eje7w, evG1u,
+	e1QQv, eJfM9, eJsso, eJLUs, eexfh,
+	e84AR, eCUdG,
+	e1Y4n, eOC0b, e7k3m,
+	eRuuf, eJTzA, eSfWI,
+	emKAa, eNMSw, eZySi,
+	evPlw,
+	eFGuI,
+	eBe6N,
+	eSg7g, epWLb, edMgw, eqrcj, eoIMl, elpvB, e6VnX,
+	eZ3tw,
+	eOyHa,
+	en1iu,
+	e35H7,
+	ev9iN,
+	e2LEP,
+	e1yCp, e3u8G, emoq4,
+	eE2KF,
+	e8skW, eLfYM,
+	eTv3Y,
+	edDFo, eR0xN, eCL9E,
+	eog4x, eJd6R,
+	ed6ng,
+	etmjA, e4Dv9, e11dA, e90M8, eHoVa, ewXLW, eBRWz, eCQWJ, eow2Q, esvCj, eoC8S, ekFEK, eoOsE, e3eOZ, ezy3D, eX0nH,
+	euf87,
+	eQmtv,
+	e31Wg,
+	eAcEe, eWk6O, ebVE2, ePsqL,
+	eyvwi, eTHPP,
+	eDO90,
+	ex1u5, eZAG5,
+	eyYn1, eNiML, eYACD, ezHfR, erfuB, eLa2P, eggPL, elLoU,
+	eGMpK,
+	em0Yk, ergkm,
+	eBvsg, eh7x8, eMY8q, enlkF, eJHik, eeusY, el3vd, e4BWH, eWlvf, eL7Gw, evtu8, eoZyy, ea1HX, eUZFv, eB9uU, ePE3z, eQa9l,
+	eF3yc,
+	ezgtR,
+	eWhd3,
+	em9qb, eEgGt, egWOk,
+	eNuJB, eGQpJ,
+	ezpre,
+	e2LC7, e2Vvw,
+	eyaa9, eR8IP, eNTcG, eXBjA, eGqPR, elLoT, e3I1d, echo7,
+	eIVMh,
+	ew1MU, eFXmQ,
+	etxKo, eUkkn, e9YcG, ecKxD, eza0O, e5WYd, eJkoj, eLsmF,
+	eWbm8, eD2NG,
+	eolGm, e3RxD, ec0ZN, e774o, efwB1,
+	eZdaL, ebd9Q,
+	etcQm, e7kng, e30oL,
+	ejLBk, eo7Le,
+	ebVRK, eWTnW, eWU1F,
+	edSGr, efTbX,
+	eKZvV, epnsr,
+	exPSa, eWk5d,
+	ekbLk, eWX4h, efEIu, ee6r6, eIh28, edfqc, ehLjS,
+	efgJu,
+	ep5vm,
+	e9hR8, eMU1e,
+	epgqE, eZoVW,
+	e2dUg,
+	eRw9t,
+	eYAeA,
+	e6xO3,
+	eqyW2,
+	eyLCJ,
+	ezSRN, eUQ8d,
+	eSKtp,
+	evunP, ezfzD,
+	egfo9,
+	eRsV6,
+	eLsjj,
+	ec3x4, e2ah5, eYfh0, eX3BO,
+	e59Ba, eDVwW, e4jSi, er88x, eyBGm, eACoX,
+	e39mb,
+	eOP58,
+	eMvaU,
+	ebFKJ,
+	eKZeR, eUR0x, eZi5n, e1OZR, ePa5c, ekiw9, elXWa, eDGCK, e58ng, emPxS,
+	eCrVr,
+	eAuNg, eE19A,
+	eC2eJ, elTUJ,
+	eL0xs, epHv1, ecodu, ebHvU, esho0, eeWla, e3n4Y,
+	eIkAd,
+	eGTa8,
+	eP7pJ, e0WCH,
+	eMTov, eAAo2, eoyhO, e097y, ecWWN, etF7w, ehfwW, e6jz7,
+	e8REh, eQVFl, exyVs,
+	ejjEM, ePpFr,
+	e8Ozn, eHS7k, eNx9X, eJDAj, e8Ys1, eV4wI, e3Jle,
+	euljR,
+	eOumO,
+	eALju,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	e2NUE,
+	e2YjU,
+	ezD0Z, eFcGn, emQgy, ercWx,
+	eXdeR, eFmce,
+	epeDF,
+	eOzZV, evkqu,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	efjVt, eo40S, eu2zn, eDAHk, eVUeM, et9fS, eG2I4, e5ino, eXNMb, eduHV, e4yom, eXHp6,
+	ex0t2, e9VUA, eD7Ie, e06s3, e2OM5, e2Ihp, eLouL, ef1nF, egY4k,
+	euFzp, enyys, eJPZQ,
+	e2EW6, elobN, eMgZR, eOXOU, ecctd, eyelK, e6X7E,
+	eOfYK, eCVAt,
+	eWd4l, e3hLk,
+	ecsHU, erT0p, etijP, ecwCk, el93W, eaDiI, e1lFY, eR4lL, eC7Se, eTqPj,
+	eQEIw, ePIcO,
+	e8q1R, eej4r, esRkD, ecTMs,
+	e0dnX, e9hJ9,
+	eUKZd, etxNc,
+	eFV0Q,
+	etAtS, eVLSe,
+	eLrDx,
+	eL7Ol,
+	ez3Yl, eLbP8,
+	eMpG1, eyBPa, eaZd9, e01YK,
+	ebhaQ,
+	eEYX8, etabq, eTkvA,
+	eHEvP, eDodX, ep9tC,
+	e3pcF, eAIvr, edB6V,
+	eu7Vr, ewBlA, eBsvx,
+	eizXX, edF6k,
+	eeUMR, e0Ao5, eNBvn,
+	eCMbb, exMuT,
+	e28PP, eajio, e2m75,
+	edeyo, eqNdi,
+	eCF2K, ehaZK, ekXSe,
+	efLaj, eAVw1, e31cA, eRMZT,
+	ejCwr, e6uYD, eBw5a, et3he, ePNQ8,
+	e1mtL, epAbb, ejcnW, eLG1C, eiibx, enfcq,
+	eSd6P, eQpkK,
+	eYu7A, eECYm, eJ1fE, eHbkS, eO7Dj, e6CdQ, e9z0L, eFXYo,
+	ey8LC, eqrt2,
+	eChal, eVx0E, eOlpk, eNrbr, ebt8J, eMcoy, enl47, eG7Yp, ew3tp, eESpJ, eEZdZ,
+	eeHgs, e2KBd,
+	etwiM, e7m39, e112p, eHlxp,
+	eePCL,
+	eL60C, eqtQh, eMCI0, ed8OC, elVui, e1nPc, eH4PY, e1UXL,
+	eKlh4, eJS99,
+	eNwyG, e36Q6, eXbIX, efwFj, eKGvl, eU7Qx, ejlhu, e1tM1, e9bFl,
+	e8Bnr, ebHHh,
+	eBlS0, ePPa5, eA6dr, eeBiZ, etevC, e7WkR,
+	eZZCK, eT1rV,
+	eDzfX, eHoX2, e1qZl, evWUi, et7nI, e3clN, eZK52, eCPlm,
+	e0Q3m, ePbVB,
+	eMDK4, ervtW, eaDRP, egVun, eJ3Sk, e27YY,
+	eu5K7, eZvcH,
+	edFjv, endrf, emp1H, eO2Ox, eQVBD, eYygs,
+	e0mp6, ejycc,
+	e371n, eHbSp, eEfME, eVCAH,
+	ej4Lv,
+	eme6t, eyWwP, eOGWg,
+	eY5nc,
+	eJdLx, eJgWQ, eLCeI,
+	enqc1, e2Evu,
+	e2mF4, eCQDw, e8W9O,
+	egbjW,
+	ex2dR, e0EhC, etRyM, eIKDx,
+	eXiUE, eCmyy, e7oAh, eSZxJ, e9HTA,
+	eODyc, eRald, eMSph, e0r1p,
+	e6mO0,
+	eppgH, emDbn, ep97d,
+	eu0Do,
+	ezFeT, ep20P, eRTwK, eodBc,
+	eE86t,
+	ejKeF, eWFyp, ecB40,
+	eOKtQ, ekPBW,
+	eGnxC, eJofC, exdhh,
+	ecelH, eMgIP,
+	eYi5d,
+	eSNyc, eHGZI,
+	eIg7c, eR9YK, eugax,
+	eoT7w, eBE6O,
+	eiBN4, eS349, e1fbb,
+	e2I2N, eHOWj,
+	ezKNV, e7gdL, e2RRE,
+	eLUeU, e4YuV,
+	evU4U,
+	ehhF0, e94gj, evqNv, eO5SH, eNs9M, edPGP,
+	eVkDH, eyQo7,
+	eXdIV, e6nll,
+	exYB0, eh8oz, eZm3Q,
+	ezIin, eVsnJ,
+	eR5fS, e02L8, e1689, epT4L, ezcly,
+	ee239, eYXhm, eendz,
+	eGyCE, evHQK, ekCLh,
+	ebkon, eRptL, eQ2CX,
+	eHjfX, eWUWE, eNWfc, eJhdh,
+	eJnS4, ebasl, eqeCD,
+	eeIeJ, emHQq, e6aw2, e9JqZ,
+	exJ2s, ed896, eQdIf,
+	eKK6O, eSbAn, eobeE, efohh,
+	eHVaI, emWu9, eIoTC,
+	eYPsa, ejpk8, et82L, evTmK, eUcAD,
+	ePy5d, eDS6j, ejjEB,
+	ek74V, e5vgH, eaerx, esQ3Z,
+	e0KRu, eDio5, e6xEd,
+	e3juf, ehmNz, eGQQr, excJP, edlql,
+	eyUig, eYpHN, ecwjc,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eOKsb, exTQO, eJk8y, ekpRK,
+	eEQr3, eY2Ay, eoasW,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	epg53, ec6gd, egevs, e5eQD, eTlQh, eHzzb, epUIZ,
+	eUHym, eOoSO,
+	eLzh3, eBO5Z,
+	eXhXD, ebcUE,
+	eIelz, ecmh0, el4lB, eAAVp, emIQO,
+	eR8t6, eJFXp,
+	eF4NJ, eqxTD, esJpv, eJLrN, eKKfi, egMrp, eF7qm,
+	etX3x, eLAt1,
+	ed2sR, e294R, eN0ky, ewYHB,
+	eZ9WD,
+	eCCtm, eZTxb, e3lpe, eyfgx, e3Jwh, eCEJX, es9RE,
+	edv1j, ejzk2,
+	eE1PV, emwsd, eococ, ezb0b, e1I5A, e1gv8, e2FaS, eTvFU,
+	eAtiY, esvGF,
+	e1uv4, eMCLJ, eMm8o, etWCm, eJhie, eNMlT, e5ayG,
+	eE5Gs, e8EEV,
+	eXecD, e3kqg, eB8ME, eJq6V, e3l2B, euEwr, en8vL,
+	eVbDq, e2hgU smithy.SchemaExtensions
+
+var ihy7J = n("BatchGetCollection")
+var iqr0D = n("BatchGetCollectionGroup")
+var iFDhA = n("BatchGetEffectiveLifecyclePolicy")
+var iW8xW = n("BatchGetLifecyclePolicy")
+var iWD45 = n("BatchGetVpcEndpoint")
+var iqyoT = n("CancelIngestionJob")
+var i8jHK = n("CreateAccessPolicy")
+var isuqx = n("CreateCollection")
+var inG7B = n("CreateCollectionGroup")
+var i9Wwg = n("CreateIndex")
+var iBn6u = n("CreateIngestionJob")
+var i76St = n("CreateIngestionStream")
+var iAMqP = n("CreateLifecyclePolicy")
+var iFqhJ = n("CreateSecurityConfig")
+var iz8kU = n("CreateSecurityPolicy")
+var i7MPx = n("CreateVpcEndpoint")
+var ivROr = n("DeleteAccessPolicy")
+var iS2SV = n("DeleteCollection")
+var ijaIZ = n("DeleteCollectionGroup")
+var icWTi = n("DeleteIndex")
+var ioh7M = n("DeleteIngestionStream")
+var itbPW = n("DeleteLifecyclePolicy")
+var iRit7 = n("DeleteSecurityConfig")
+var iKw2l = n("DeleteSecurityPolicy")
+var iHqu7 = n("DeleteVpcEndpoint")
+var iEFQ1 = n("GetAccessPolicy")
+var i8p2r = n("GetAccountSettings")
+var ihCKr = n("GetIndex")
+var izmnj = n("GetIngestionJob")
+var ir4nm = n("GetIngestionStream")
+var ielBi = n("GetPoliciesStats")
+var ie04V = n("GetSecurityConfig")
+var i1qbg = n("GetSecurityPolicy")
+var ilSGa = n("ListAccessPolicies")
+var ifIJx = n("ListCollectionGroups")
+var i2r5S = n("ListCollections")
+var ifp2l = n("ListIngestionJobs")
+var iJBMc = n("ListIngestionStreams")
+var ifyC2 = n("ListLifecyclePolicies")
+var isne7 = n("ListSecurityConfigs")
+var iqaqJ = n("ListSecurityPolicies")
+var iM9Sf = n("ListTagsForResource")
+var ihmpS = n("ListVpcEndpoints")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iYFoU = n("UpdateAccessPolicy")
+var iUNRB = n("UpdateAccountSettings")
+var iPwnU = n("UpdateCollection")
+var iWjFI = n("UpdateCollectionGroup")
+var i6j6D = n("UpdateIndex")
+var iyLfA = n("UpdateLifecyclePolicy")
+var ilaVT = n("UpdateSecurityConfig")
+var iNT74 = n("UpdateSecurityPolicy")
+var ikpVu = n("UpdateVpcEndpoint")
+var iXwPu = n("OpenSearchServerless")
+var irVuz = n("AccessPolicyDetail")
+var ide8g = n("AccessPolicyStats")
+var iOs40 = n("AccessPolicySummaries")
+var iIUqY = n("AccessPolicySummary")
+var iHVee = n("AccessPolicyType")
+var inCt4 = n("AccountSettingsDetail")
+var ic9eP = n("Arn")
+var iwaz7 = n("AutoscalingStatus")
+var iG4o4 = n("BucketOwnerAccountId")
+var iwtvX = n("CapacityDetails")
+var iW5lR = n("CapacityLimits")
+var iMQq9 = n("ClientToken")
+var iOmOu = n("CollectionDetail")
+var ibe67 = n("CollectionDetails")
+var ib2QP = n("CollectionErrorDetail")
+var iEbsQ = n("CollectionErrorDetails")
+var iA2jz = n("CollectionFilters")
+var iiv5b = n("CollectionGroupCapacityLimits")
+var i7xwA = n("CollectionGroupDetail")
+var iBHuW = n("CollectionGroupDetails")
+var iw05g = n("CollectionGroupErrorDetail")
+var iIGzN = n("CollectionGroupErrorDetails")
+var ihYrY = n("CollectionGroupId")
+var irTQk = n("CollectionGroupIds")
+var ia487 = n("CollectionGroupMaxIndexingCapacityValue")
+var iyOEX = n("CollectionGroupMaxSearchCapacityValue")
+var is1O2 = n("CollectionGroupMinIndexingCapacityValue")
+var iDQxi = n("CollectionGroupMinSearchCapacityValue")
+var inyBR = n("CollectionGroupName")
+var iDmZz = n("CollectionGroupNames")
+var ixO9L = n("CollectionGroupSummaries")
+var iBWjY = n("CollectionGroupSummary")
+var iqzvG = n("CollectionId")
+var iOhlX = n("CollectionIds")
+var iTG4h = n("CollectionName")
+var i91bN = n("CollectionNames")
+var iabVa = n("CollectionStatus")
+var igXgZ = n("CollectionSummaries")
+var iBV2B = n("CollectionSummary")
+var i347o = n("CollectionType")
+var ig1Gq = n("ConfigDescription")
+var ihIrv = n("ConfigName")
+var irXRE = n("ConflictException")
+var i66fv = n("CreateCollectionDetail")
+var ifdVp = n("CreateCollectionGroupDetail")
+var i0tnI = n("CreateIamIdentityCenterConfigOptions")
+var ibfY3 = n("CreateVpcEndpointDetail")
+var iU4wZ = n("CurrentCapacity")
+var ibd51 = n("DeleteCollectionDetail")
+var ix0KM = n("DeleteVpcEndpointDetail")
+var iwx3y = n("DeletionProtection")
+var iwfuS = n("EffectiveLifecyclePolicyDetail")
+var ije7w = n("EffectiveLifecyclePolicyDetails")
+var i1QQv = n("EffectiveLifecyclePolicyErrorDetail")
+var i84AR = n("EffectiveLifecyclePolicyErrorDetails")
+var i1Y4n = n("EncryptionConfig")
+var iRuuf = n("FipsEndpoints")
+var imKAa = n("IamFederationConfigOptions")
+var ivPlw = n("iamFederationGroupAttribute")
+var iFGuI = n("iamFederationUserAttribute")
+var iBe6N = n("IamIdentityCenterApplicationArn")
+var iSg7g = n("IamIdentityCenterConfigOptions")
+var iZ3tw = n("IamIdentityCenterGroupAttribute")
+var iOyHa = n("IamIdentityCenterInstanceArn")
+var in1iu = n("IamIdentityCenterUserAttribute")
+var i35H7 = n("IndexingCapacityValue")
+var iv9iN = n("IndexName")
+var i2LEP = n("IndexSchema")
+var i1yCp = n("IngestionAlert")
+var iE2KF = n("IngestionAlertCode")
+var i8skW = n("IngestionAlerts")
+var iTv3Y = n("IngestionFailureCode")
+var idDFo = n("IngestionFailureReason")
+var iog4x = n("IngestionFailureReasons")
+var id6ng = n("IngestionIndexName")
+var itmjA = n("IngestionJobDetail")
+var iuf87 = n("IngestionJobId")
+var iQmtv = n("IngestionJobName")
+var i31Wg = n("IngestionJobResourceArn")
+var iAcEe = n("IngestionJobS3Source")
+var iyvwi = n("IngestionJobSource")
+var iDO90 = n("IngestionJobStatus")
+var ix1u5 = n("IngestionJobSummaries")
+var iyYn1 = n("IngestionJobSummary")
+var iGMpK = n("IngestionState")
+var im0Yk = n("IngestionStatistics")
+var iBvsg = n("IngestionStreamDetail")
+var iF3yc = n("IngestionStreamId")
+var izgtR = n("IngestionStreamName")
+var iWhd3 = n("IngestionStreamResourceArn")
+var im9qb = n("IngestionStreamS3Source")
+var iNuJB = n("IngestionStreamSource")
+var izpre = n("IngestionStreamStatus")
+var i2LC7 = n("IngestionStreamSummaries")
+var iyaa9 = n("IngestionStreamSummary")
+var iIVMh = n("InitialScan")
+var iw1MU = n("InternalServerException")
+var itxKo = n("LifecyclePolicyDetail")
+var iWbm8 = n("LifecyclePolicyDetails")
+var iolGm = n("LifecyclePolicyErrorDetail")
+var iZdaL = n("LifecyclePolicyErrorDetails")
+var itcQm = n("LifecyclePolicyIdentifier")
+var ijLBk = n("LifecyclePolicyIdentifiers")
+var ibVRK = n("LifecyclePolicyResourceIdentifier")
+var idSGr = n("LifecyclePolicyResourceIdentifiers")
+var iKZvV = n("LifecyclePolicyStats")
+var ixPSa = n("LifecyclePolicySummaries")
+var ikbLk = n("LifecyclePolicySummary")
+var ifgJu = n("LifecyclePolicyType")
+var ip5vm = n("LifecycleResource")
+var i9hR8 = n("LifecycleResourceFilter")
+var ipgqE = n("OcuLimitExceededException")
+var i2dUg = n("openSearchServerlessEntityId")
+var iRw9t = n("PolicyDescription")
+var iYAeA = n("PolicyDocument")
+var i6xO3 = n("PolicyName")
+var iqyW2 = n("PolicyVersion")
+var iyLCJ = n("Resource")
+var izSRN = n("ResourceFilter")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iRsV6 = n("RoleArn")
+var iLsjj = n("S3BucketNameOrArn")
+var ic3x4 = n("S3Statistics")
+var i59Ba = n("SamlConfigOptions")
+var i39mb = n("samlGroupAttribute")
+var iOP58 = n("samlMetadata")
+var iMvaU = n("samlUserAttribute")
+var ibFKJ = n("SearchCapacityValue")
+var iKZeR = n("SecurityConfigDetail")
+var iCrVr = n("SecurityConfigId")
+var iAuNg = n("SecurityConfigStats")
+var iC2eJ = n("SecurityConfigSummaries")
+var iL0xs = n("SecurityConfigSummary")
+var iIkAd = n("SecurityConfigType")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var iMTov = n("SecurityPolicyDetail")
+var i8REh = n("SecurityPolicyStats")
+var ijjEM = n("SecurityPolicySummaries")
+var i8Ozn = n("SecurityPolicySummary")
+var iuljR = n("SecurityPolicyType")
+var iOumO = n("ServerlessGeneration")
+var iALju = n("ServerlessVectorAccelerationStatus")
+var i0a0b = n("ServiceQuotaExceededException")
+var i2NUE = n("SqsArn")
+var i2YjU = n("StandbyReplicas")
+var izD0Z = n("StreamBucketConfig")
+var iXdeR = n("StreamBucketConfigs")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var ifjVt = n("UpdateCollectionDetail")
+var ix0t2 = n("UpdateCollectionGroupDetail")
+var iuFzp = n("UpdateIamIdentityCenterConfigOptions")
+var i2EW6 = n("UpdateVpcEndpointDetail")
+var iOfYK = n("ValidationException")
+var iWd4l = n("VectorOptions")
+var icsHU = n("VpcEndpointDetail")
+var iQEIw = n("VpcEndpointDetails")
+var i8q1R = n("VpcEndpointErrorDetail")
+var i0dnX = n("VpcEndpointErrorDetails")
+var iUKZd = n("VpcEndpointFilters")
+var iFV0Q = n("VpcEndpointId")
+var itAtS = n("VpcEndpointIds")
+var iLrDx = n("VpcEndpointName")
+var iL7Ol = n("VpcEndpointStatus")
+var iz3Yl = n("VpcEndpointSummaries")
+var iMpG1 = n("VpcEndpointSummary")
+var ibhaQ = n("VpcId")
+var iEYX8 = n("BatchGetCollectionGroupRequest")
+var iHEvP = n("BatchGetCollectionGroupResponse")
+var i3pcF = n("BatchGetCollectionRequest")
+var iu7Vr = n("BatchGetCollectionResponse")
+var iizXX = n("BatchGetEffectiveLifecyclePolicyRequest")
+var ieUMR = n("BatchGetEffectiveLifecyclePolicyResponse")
+var iCMbb = n("BatchGetLifecyclePolicyRequest")
+var i28PP = n("BatchGetLifecyclePolicyResponse")
+var ideyo = n("BatchGetVpcEndpointRequest")
+var iCF2K = n("BatchGetVpcEndpointResponse")
+var ifLaj = n("CancelIngestionJobRequest")
+var ijCwr = n("CancelIngestionJobResponse")
+var i1mtL = n("CreateAccessPolicyRequest")
+var iSd6P = n("CreateAccessPolicyResponse")
+var iYu7A = n("CreateCollectionGroupRequest")
+var iy8LC = n("CreateCollectionGroupResponse")
+var iChal = n("CreateCollectionRequest")
+var ieHgs = n("CreateCollectionResponse")
+var itwiM = n("CreateIndexRequest")
+var iePCL = n("CreateIndexResponse")
+var iL60C = n("CreateIngestionJobRequest")
+var iKlh4 = n("CreateIngestionJobResponse")
+var iNwyG = n("CreateIngestionStreamRequest")
+var i8Bnr = n("CreateIngestionStreamResponse")
+var iBlS0 = n("CreateLifecyclePolicyRequest")
+var iZZCK = n("CreateLifecyclePolicyResponse")
+var iDzfX = n("CreateSecurityConfigRequest")
+var i0Q3m = n("CreateSecurityConfigResponse")
+var iMDK4 = n("CreateSecurityPolicyRequest")
+var iu5K7 = n("CreateSecurityPolicyResponse")
+var idFjv = n("CreateVpcEndpointRequest")
+var i0mp6 = n("CreateVpcEndpointResponse")
+var i371n = n("DeleteAccessPolicyRequest")
+var ij4Lv = n("DeleteAccessPolicyResponse")
+var ime6t = n("DeleteCollectionGroupRequest")
+var iY5nc = n("DeleteCollectionGroupResponse")
+var iJdLx = n("DeleteCollectionRequest")
+var inqc1 = n("DeleteCollectionResponse")
+var i2mF4 = n("DeleteIndexRequest")
+var igbjW = n("DeleteIndexResponse")
+var ix2dR = n("DeleteIngestionStreamRequest")
+var iXiUE = n("DeleteIngestionStreamResponse")
+var iODyc = n("DeleteLifecyclePolicyRequest")
+var i6mO0 = n("DeleteLifecyclePolicyResponse")
+var ippgH = n("DeleteSecurityConfigRequest")
+var iu0Do = n("DeleteSecurityConfigResponse")
+var izFeT = n("DeleteSecurityPolicyRequest")
+var iE86t = n("DeleteSecurityPolicyResponse")
+var ijKeF = n("DeleteVpcEndpointRequest")
+var iOKtQ = n("DeleteVpcEndpointResponse")
+var iGnxC = n("GetAccessPolicyRequest")
+var icelH = n("GetAccessPolicyResponse")
+var iYi5d = n("GetAccountSettingsRequest")
+var iSNyc = n("GetAccountSettingsResponse")
+var iIg7c = n("GetIndexRequest")
+var ioT7w = n("GetIndexResponse")
+var iiBN4 = n("GetIngestionJobRequest")
+var i2I2N = n("GetIngestionJobResponse")
+var izKNV = n("GetIngestionStreamRequest")
+var iLUeU = n("GetIngestionStreamResponse")
+var ivU4U = n("GetPoliciesStatsRequest")
+var ihhF0 = n("GetPoliciesStatsResponse")
+var iVkDH = n("GetSecurityConfigRequest")
+var iXdIV = n("GetSecurityConfigResponse")
+var ixYB0 = n("GetSecurityPolicyRequest")
+var izIin = n("GetSecurityPolicyResponse")
+var iR5fS = n("ListAccessPoliciesRequest")
+var ie239 = n("ListAccessPoliciesResponse")
+var iGyCE = n("ListCollectionGroupsRequest")
+var ibkon = n("ListCollectionGroupsResponse")
+var iHjfX = n("ListCollectionsRequest")
+var iJnS4 = n("ListCollectionsResponse")
+var ieIeJ = n("ListIngestionJobsRequest")
+var ixJ2s = n("ListIngestionJobsResponse")
+var iKK6O = n("ListIngestionStreamsRequest")
+var iHVaI = n("ListIngestionStreamsResponse")
+var iYPsa = n("ListLifecyclePoliciesRequest")
+var iPy5d = n("ListLifecyclePoliciesResponse")
+var ik74V = n("ListSecurityConfigsRequest")
+var i0KRu = n("ListSecurityConfigsResponse")
+var i3juf = n("ListSecurityPoliciesRequest")
+var iyUig = n("ListSecurityPoliciesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iOKsb = n("ListVpcEndpointsRequest")
+var iEQr3 = n("ListVpcEndpointsResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipg53 = n("UpdateAccessPolicyRequest")
+var iUHym = n("UpdateAccessPolicyResponse")
+var iLzh3 = n("UpdateAccountSettingsRequest")
+var iXhXD = n("UpdateAccountSettingsResponse")
+var iIelz = n("UpdateCollectionGroupRequest")
+var iR8t6 = n("UpdateCollectionGroupResponse")
+var iF4NJ = n("UpdateCollectionRequest")
+var itX3x = n("UpdateCollectionResponse")
+var id2sR = n("UpdateIndexRequest")
+var iZ9WD = n("UpdateIndexResponse")
+var iCCtm = n("UpdateLifecyclePolicyRequest")
+var idv1j = n("UpdateLifecyclePolicyResponse")
+var iE1PV = n("UpdateSecurityConfigRequest")
+var iAtiY = n("UpdateSecurityConfigResponse")
+var i1uv4 = n("UpdateSecurityPolicyRequest")
+var iE5Gs = n("UpdateSecurityPolicyResponse")
+var iXecD = n("UpdateVpcEndpointRequest")
+var iVbDq = n("UpdateVpcEndpointResponse")
+var pDocument = p("Document")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrVuz = l(&ssLlL, &sfZCy, &sIZOt, &skI22, &sqvDu, &s8VPp, &sa8OC)
+var mde8g = l(&srtFO)
+var mOs40 = l(&sOY6X)
+var mIUqY = l(&sO8ji, &s1BCB, &srkJZ, &slYzU, &sIywH, &s1c8Y)
+var mnCt4 = l(&s5PzQ)
+var mwtvX = l(&suBDE, &s0tTD)
+var mW5lR = l(&sROxg, &sMCjT)
+var mOmOu = lh(&hOmOu, &sMpAy, &sWMfT, &sh5Mr, &sarlp, &sEkWC, &sjUTg, &sAtlP, &stDgc, &sahab, &s2v4B, &sjrIo, &sjrh1, &sggjx, &swGZC, &sr29g, &s8YTI, &sRlcc, &swwLB)
+var mbe67 = l(&sGA8Z)
+var mb2QP = l(&s0nRW, &sjCTs, &srqBz, &sF3wt)
+var mEbsQ = l(&sxRnW)
+var mA2jz = l(&s6EVw, &sFJEp, &scyKC)
+var miv5b = l(&sJYKR, &sTmp8, &sNSk2, &sAXiE)
+var m7xwA = lh(&h7xwA, &sAmrY, &spBkQ, &sOXaC, &siGIM, &su4P5, &st3Xs, &sjWjE, &s6f9k, &saiyq, &sD3Bl, &sGftr)
+var mBHuW = l(&sbkDS)
+var mw05g = l(&sVNEY, &sFqnJ, &s2Nxi, &slhzf)
+var mIGzN = l(&sN1Xi)
+var mrTQk = l(&sgWI4)
+var mDmZz = l(&sofUQ)
+var mxO9L = l(&slW0h)
+var mBWjY = l(&sHC0i, &sO70n, &sUGZW, &sLHuO, &snP6O, &sIjBU, &sb7bh)
+var mOhlX = l(&seEIH)
+var m91bN = l(&sLfeE)
+var mgXgZ = l(&sttZ7)
+var mBV2B = l(&sbwU4, &sco8n, &sRcDQ, &s3sVf, &sMzZa, &s9RQ3)
+var mrXRE = l(&sXdI4)
+var m66fv = lh(&h66fv, &sFq70, &slRun, &sVIOU, &sRzMe, &s2LLV, &styaj, &sY0h7, &sk20w, &sChb0, &sww75, &sgJDX, &sG2eM, &soUJe)
+var mfdVp = lh(&hfdVp, &sUJ6H, &sojOF, &spo9b, &synO3, &sU208, &sOQJr, &swfyo, &swekG, &sck7H)
+var m0tnI = l(&sHfQt, &sr9xB, &s8fw1)
+var mbfY3 = l(&smgq9, &seAWY, &sHOOJ)
+var mU4wZ = l(&sLedi, &s7V3p)
+var mbd51 = l(&seK39, &sVubm, &szZHV, &suJow)
+var mx0KM = l(&sRl67, &sXiUg, &s39ZD)
+var mwfuS = l(&stPvk, &sWZWr, &sMiGg, &sdyMH, &sCCHK, &sGoPY)
+var mje7w = l(&svG1u)
+var m1QQv = l(&sJfM9, &sJsso, &sJLUs, &sexfh)
+var m84AR = l(&sCUdG)
+var m1Y4n = l(&sOC0b, &s7k3m)
+var mRuuf = l(&sJTzA, &sSfWI)
+var mmKAa = l(&sNMSw, &sZySi)
+var mSg7g = l(&spWLb, &sdMgw, &sqrcj, &soIMl, &slpvB, &s6VnX)
+var m1yCp = l(&s3u8G, &smoq4)
+var m8skW = l(&sLfYM)
+var mdDFo = l(&sR0xN, &sCL9E)
+var mog4x = l(&sJd6R)
+var mtmjA = lh(&htmjA, &s4Dv9, &s11dA, &s90M8, &sHoVa, &swXLW, &sBRWz, &sCQWJ, &sow2Q, &ssvCj, &soC8S, &skFEK, &soOsE, &s3eOZ, &szy3D, &sX0nH)
+var mAcEe = l(&sWk6O, &sbVE2, &sPsqL)
+var myvwi = l(&sTHPP)
+var mx1u5 = l(&sZAG5)
+var myYn1 = l(&sNiML, &sYACD, &szHfR, &srfuB, &sLa2P, &sggPL, &slLoU)
+var mm0Yk = l(&srgkm)
+var mBvsg = lh(&hBvsg, &sh7x8, &sMY8q, &snlkF, &sJHik, &seusY, &sl3vd, &s4BWH, &sWlvf, &sL7Gw, &svtu8, &soZyy, &sa1HX, &sUZFv, &sB9uU, &sPE3z, &sQa9l)
+var mm9qb = l(&sEgGt, &sgWOk)
+var mNuJB = l(&sGQpJ)
+var m2LC7 = l(&s2Vvw)
+var myaa9 = l(&sR8IP, &sNTcG, &sXBjA, &sGqPR, &slLoT, &s3I1d, &scho7)
+var mw1MU = l(&sFXmQ)
+var mtxKo = l(&sUkkn, &s9YcG, &scKxD, &sza0O, &s5WYd, &sJkoj, &sLsmF)
+var mWbm8 = l(&sD2NG)
+var molGm = l(&s3RxD, &sc0ZN, &s774o, &sfwB1)
+var mZdaL = l(&sbd9Q)
+var mtcQm = l(&s7kng, &s30oL)
+var mjLBk = l(&so7Le)
+var mbVRK = l(&sWTnW, &sWU1F)
+var mdSGr = l(&sfTbX)
+var mKZvV = l(&spnsr)
+var mxPSa = l(&sWk5d)
+var mkbLk = l(&sWX4h, &sfEIu, &se6r6, &sIh28, &sdfqc, &shLjS)
+var m9hR8 = l(&sMU1e)
+var mpgqE = l(&sZoVW)
+var mzSRN = l(&sUQ8d)
+var mvunP = l(&szfzD)
+var mc3x4 = l(&s2ah5, &sYfh0, &sX3BO)
+var m59Ba = l(&sDVwW, &s4jSi, &sr88x, &syBGm, &sACoX)
+var mKZeR = lh(&hKZeR, &sUR0x, &sZi5n, &s1OZR, &sPa5c, &skiw9, &slXWa, &sDGCK, &s58ng, &smPxS)
+var mAuNg = l(&sE19A)
+var mC2eJ = l(&slTUJ)
+var mL0xs = l(&spHv1, &scodu, &sbHvU, &ssho0, &seWla, &s3n4Y)
+var mP7pJ = l(&s0WCH)
+var mMTov = l(&sAAo2, &soyhO, &s097y, &scWWN, &stF7w, &shfwW, &s6jz7)
+var m8REh = l(&sQVFl, &sxyVs)
+var mjjEM = l(&sPpFr)
+var m8Ozn = l(&sHS7k, &sNx9X, &sJDAj, &s8Ys1, &sV4wI, &s3Jle)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mzD0Z = l(&sFcGn, &smQgy, &srcWx)
+var mXdeR = l(&sFmce)
+var mOzZV = l(&svkqu)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mfjVt = lh(&hfjVt, &so40S, &su2zn, &sDAHk, &sVUeM, &st9fS, &sG2I4, &s5ino, &sXNMb, &sduHV, &s4yom, &sXHp6)
+var mx0t2 = l(&s9VUA, &sD7Ie, &s06s3, &s2OM5, &s2Ihp, &sLouL, &sf1nF, &sgY4k)
+var muFzp = l(&snyys, &sJPZQ)
+var m2EW6 = l(&slobN, &sMgZR, &sOXOU, &scctd, &syelK, &s6X7E)
+var mOfYK = l(&sCVAt)
+var mWd4l = l(&s3hLk)
+var mcsHU = lh(&hcsHU, &srT0p, &stijP, &scwCk, &sl93W, &saDiI, &s1lFY, &sR4lL, &sC7Se, &sTqPj)
+var mQEIw = l(&sPIcO)
+var m8q1R = l(&sej4r, &ssRkD, &scTMs)
+var m0dnX = l(&s9hJ9)
+var mUKZd = l(&stxNc)
+var mtAtS = l(&sVLSe)
+var mz3Yl = l(&sLbP8)
+var mMpG1 = l(&syBPa, &saZd9, &s01YK)
+var mEYX8 = l(&stabq, &sTkvA)
+var mHEvP = l(&sDodX, &sp9tC)
+var m3pcF = l(&sAIvr, &sdB6V)
+var mu7Vr = l(&swBlA, &sBsvx)
+var mizXX = l(&sdF6k)
+var meUMR = l(&s0Ao5, &sNBvn)
+var mCMbb = l(&sxMuT)
+var m28PP = l(&sajio, &s2m75)
+var mdeyo = l(&sqNdi)
+var mCF2K = l(&shaZK, &skXSe)
+var mfLaj = l(&sAVw1, &s31cA, &sRMZT)
+var mjCwr = l(&s6uYD, &sBw5a, &st3he, &sPNQ8)
+var m1mtL = l(&spAbb, &sjcnW, &sLG1C, &siibx, &snfcq)
+var mSd6P = l(&sQpkK)
+var mYu7A = l(&sECYm, &sJ1fE, &sHbkS, &sO7Dj, &s6CdQ, &s9z0L, &sFXYo)
+var my8LC = l(&sqrt2)
+var mChal = lh(&hChal, &sVx0E, &sOlpk, &sNrbr, &sbt8J, &sMcoy, &snl47, &sG7Yp, &sw3tp, &sESpJ, &sEZdZ)
+var meHgs = l(&s2KBd)
+var mtwiM = l(&s7m39, &s112p, &sHlxp)
+var mL60C = l(&sqtQh, &sMCI0, &sd8OC, &slVui, &s1nPc, &sH4PY, &s1UXL)
+var mKlh4 = l(&sJS99)
+var mNwyG = l(&s36Q6, &sXbIX, &sfwFj, &sKGvl, &sU7Qx, &sjlhu, &s1tM1, &s9bFl)
+var m8Bnr = l(&sbHHh)
+var mBlS0 = l(&sPPa5, &sA6dr, &seBiZ, &stevC, &s7WkR)
+var mZZCK = l(&sT1rV)
+var mDzfX = l(&sHoX2, &s1qZl, &svWUi, &st7nI, &s3clN, &sZK52, &sCPlm)
+var m0Q3m = l(&sPbVB)
+var mMDK4 = l(&srvtW, &saDRP, &sgVun, &sJ3Sk, &s27YY)
+var mu5K7 = l(&sZvcH)
+var mdFjv = l(&sndrf, &smp1H, &sO2Ox, &sQVBD, &sYygs)
+var m0mp6 = l(&sjycc)
+var m371n = l(&sHbSp, &sEfME, &sVCAH)
+var mme6t = l(&syWwP, &sOGWg)
+var mJdLx = l(&sJgWQ, &sLCeI)
+var mnqc1 = l(&s2Evu)
+var m2mF4 = l(&sCQDw, &s8W9O)
+var mx2dR = l(&s0EhC, &stRyM, &sIKDx)
+var mXiUE = l(&sCmyy, &s7oAh, &sSZxJ, &s9HTA)
+var mODyc = l(&sRald, &sMSph, &s0r1p)
+var mppgH = l(&smDbn, &sp97d)
+var mzFeT = l(&sp20P, &sRTwK, &sodBc)
+var mjKeF = l(&sWFyp, &scB40)
+var mOKtQ = l(&skPBW)
+var mGnxC = l(&sJofC, &sxdhh)
+var mcelH = l(&sMgIP)
+var mSNyc = l(&sHGZI)
+var mIg7c = l(&sR9YK, &sugax)
+var moT7w = l(&sBE6O)
+var miBN4 = l(&sS349, &s1fbb)
+var m2I2N = l(&sHOWj)
+var mzKNV = l(&s7gdL, &s2RRE)
+var mLUeU = l(&s4YuV)
+var mhhF0 = l(&s94gj, &svqNv, &sO5SH, &sNs9M, &sdPGP)
+var mVkDH = l(&syQo7)
+var mXdIV = l(&s6nll)
+var mxYB0 = l(&sh8oz, &sZm3Q)
+var mzIin = l(&sVsnJ)
+var mR5fS = l(&s02L8, &s1689, &spT4L, &szcly)
+var me239 = l(&sYXhm, &sendz)
+var mGyCE = l(&svHQK, &skCLh)
+var mbkon = l(&sRptL, &sQ2CX)
+var mHjfX = l(&sWUWE, &sNWfc, &sJhdh)
+var mJnS4 = l(&sbasl, &sqeCD)
+var meIeJ = l(&smHQq, &s6aw2, &s9JqZ)
+var mxJ2s = l(&sd896, &sQdIf)
+var mKK6O = l(&sSbAn, &sobeE, &sfohh)
+var mHVaI = l(&smWu9, &sIoTC)
+var mYPsa = l(&sjpk8, &st82L, &svTmK, &sUcAD)
+var mPy5d = l(&sDS6j, &sjjEB)
+var mk74V = l(&s5vgH, &saerx, &ssQ3Z)
+var m0KRu = l(&sDio5, &s6xEd)
+var m3juf = l(&shmNz, &sGQQr, &sxcJP, &sdlql)
+var myUig = l(&sYpHN, &scwjc)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mOKsb = l(&sxTQO, &sJk8y, &skpRK)
+var mEQr3 = l(&sY2Ay, &soasW)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mpg53 = l(&sc6gd, &sgevs, &s5eQD, &sTlQh, &sHzzb, &spUIZ)
+var mUHym = l(&sOoSO)
+var mLzh3 = l(&sBO5Z)
+var mXhXD = l(&sbcUE)
+var mIelz = l(&scmh0, &sl4lB, &sAAVp, &smIQO)
+var mR8t6 = l(&sJFXp)
+var mF4NJ = l(&sqxTD, &ssJpv, &sJLrN, &sKKfi, &sgMrp, &sF7qm)
+var mtX3x = l(&sLAt1)
+var md2sR = l(&s294R, &sN0ky, &swYHB)
+var mCCtm = l(&sZTxb, &s3lpe, &syfgx, &s3Jwh, &sCEJX, &ss9RE)
+var mdv1j = l(&sjzk2)
+var mE1PV = l(&smwsd, &sococ, &szb0b, &s1I5A, &s1gv8, &s2FaS, &sTvFU)
+var mAtiY = l(&ssvGF)
+var m1uv4 = l(&sMCLJ, &sMm8o, &stWCm, &sJhie, &sNMlT, &s5ayG)
+var mE5Gs = l(&s8EEV)
+var mXecD = l(&s3kqg, &sB8ME, &sJq6V, &s3l2B, &suEwr, &sn8vL)
+var mVbDq = l(&s2hgU)
+
+var hOmOu = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	16, 0, 0, 0, 0, 7, 0, 0, 0, 0, 18, 0, 8, 0, 0, 0, 9, 0, 0, 14, 0, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 5, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 10, 11, 15,
+	0, 0, 2, 0, 6, 0, 0, 0, 0, 0, 0, 3, 12, 1, 0, 0,
+}}
+var h7xwA = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 1, 9, 11, 6, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	5, 0, 0, 0, 10, 0, 8, 0,
+}}
+var h66fv = smithy.MemberHash{Seed: 24, Slots: []uint16{
+	0, 12, 0, 0, 0, 0, 13, 4, 6, 0, 0, 0, 2, 0, 10, 8, 9, 0, 0, 0, 3, 0, 5, 0,
+	0, 0, 11, 1, 0, 0, 0, 7,
+}}
+var hfdVp = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 1, 0, 9, 6, 0, 3, 0, 0, 7, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	5, 0, 0, 0, 0, 0, 8, 0,
+}}
+var htmjA = smithy.MemberHash{Seed: 136, Slots: []uint16{
+	0, 12, 0, 0, 0, 7, 0, 0, 0, 0, 10, 5, 0, 0, 8, 4, 0, 0, 9, 6, 0, 14, 11, 0,
+	13, 0, 3, 0, 1, 2, 15, 0,
+}}
+var hBvsg = smithy.MemberHash{Seed: 87, Slots: []uint16{
+	0, 14, 3, 1, 0, 0, 0, 16, 0, 7, 0, 0, 0, 0, 0, 0, 2, 0, 5, 11, 0, 12, 8, 10,
+	0, 9, 0, 0, 13, 15, 6, 4,
+}}
+var hKZeR = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	1, 8, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 7, 5,
+	9, 0, 0, 0, 6, 0, 3, 0,
+}}
+var hfjVt = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 8, 2, 0, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 7, 0, 0, 0, 9, 1, 0, 0,
+	4, 0, 0, 3, 0, 10, 6, 0,
+}}
+var hcsHU = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 0, 0, 0, 0, 2, 8, 0, 7, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 5, 6, 0,
+	0, 0, 0, 0, 4, 9, 0, 0,
+}}
+var hChal = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 4, 0, 0, 2, 7, 5, 0, 6,
+	0, 8, 0, 0, 0, 3, 0, 9,
+}}
+
+var shy7J = s(&ihy7J, nil, nil, kO, &ehy7J)
+var sqr0D = s(&iqr0D, nil, nil, kO, &eqr0D)
+var sFDhA = s(&iFDhA, nil, nil, kO, &eFDhA)
+var sW8xW = s(&iW8xW, nil, nil, kO, &eW8xW)
+var sWD45 = s(&iWD45, nil, nil, kO, &eWD45)
+var sqyoT = s(&iqyoT, nil, nil, kO, &eqyoT)
+var s8jHK = s(&i8jHK, nil, nil, kO, &e8jHK)
+var ssuqx = s(&isuqx, nil, nil, kO, &esuqx)
+var snG7B = s(&inG7B, nil, nil, kO, &enG7B)
+var s9Wwg = s(&i9Wwg, nil, nil, kO, &e9Wwg)
+var sBn6u = s(&iBn6u, nil, nil, kO, &eBn6u)
+var s76St = s(&i76St, nil, nil, kO, &e76St)
+var sAMqP = s(&iAMqP, nil, nil, kO, &eAMqP)
+var sFqhJ = s(&iFqhJ, nil, nil, kO, &eFqhJ)
+var sz8kU = s(&iz8kU, nil, nil, kO, &ez8kU)
+var s7MPx = s(&i7MPx, nil, nil, kO, &e7MPx)
+var svROr = s(&ivROr, nil, nil, kO, &evROr)
+var sS2SV = s(&iS2SV, nil, nil, kO, &eS2SV)
+var sjaIZ = s(&ijaIZ, nil, nil, kO, &ejaIZ)
+var scWTi = s(&icWTi, nil, nil, kO, &ecWTi)
+var soh7M = s(&ioh7M, nil, nil, kO, &eoh7M)
+var stbPW = s(&itbPW, nil, nil, kO, &etbPW)
+var sRit7 = s(&iRit7, nil, nil, kO, &eRit7)
+var sKw2l = s(&iKw2l, nil, nil, kO, &eKw2l)
+var sHqu7 = s(&iHqu7, nil, nil, kO, &eHqu7)
+var sEFQ1 = s(&iEFQ1, nil, nil, kO, &eEFQ1)
+var s8p2r = s(&i8p2r, nil, nil, kO, &e8p2r)
+var shCKr = s(&ihCKr, nil, nil, kO, &ehCKr)
+var szmnj = s(&izmnj, nil, nil, kO, &ezmnj)
+var sr4nm = s(&ir4nm, nil, nil, kO, &er4nm)
+var selBi = s(&ielBi, nil, nil, kO, &eelBi)
+var se04V = s(&ie04V, nil, nil, kO, &ee04V)
+var s1qbg = s(&i1qbg, nil, nil, kO, &e1qbg)
+var slSGa = s(&ilSGa, nil, nil, kO, &elSGa)
+var sfIJx = s(&ifIJx, nil, nil, kO, &efIJx)
+var s2r5S = s(&i2r5S, nil, nil, kO, &e2r5S)
+var sfp2l = s(&ifp2l, nil, nil, kO, &efp2l)
+var sJBMc = s(&iJBMc, nil, nil, kO, &eJBMc)
+var sfyC2 = s(&ifyC2, nil, nil, kO, &efyC2)
+var ssne7 = s(&isne7, nil, nil, kO, &esne7)
+var sqaqJ = s(&iqaqJ, nil, nil, kO, &eqaqJ)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var shmpS = s(&ihmpS, nil, nil, kO, &ehmpS)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sYFoU = s(&iYFoU, nil, nil, kO, &eYFoU)
+var sUNRB = s(&iUNRB, nil, nil, kO, &eUNRB)
+var sPwnU = s(&iPwnU, nil, nil, kO, &ePwnU)
+var sWjFI = s(&iWjFI, nil, nil, kO, &eWjFI)
+var s6j6D = s(&i6j6D, nil, nil, kO, &e6j6D)
+var syLfA = s(&iyLfA, nil, nil, kO, &eyLfA)
+var slaVT = s(&ilaVT, nil, nil, kO, &elaVT)
+var sNT74 = s(&iNT74, nil, nil, kO, &eNT74)
+var skpVu = s(&ikpVu, nil, nil, kO, &ekpVu)
+var sXwPu = s(&iXwPu, nil, nil, kV, &eXwPu)
+var srVuz = s(&irVuz, &mrVuz, nil, kT, &erVuz)
+var ssLlL = f("type", &iHVee, nil, nil, ks, &esLlL)
+var sfZCy = f("name", &i6xO3, nil, nil, ks, &efZCy)
+var sIZOt = f("policyVersion", &iqyW2, nil, nil, ks, &eIZOt)
+var skI22 = f("description", &iRw9t, nil, nil, ks, &ekI22)
+var sqvDu = f("policy", &pDocument, nil, nil, kd, &eqvDu)
+var s8VPp = f("createdDate", &pLong, nil, nil, kl, &e8VPp)
+var sa8OC = f("lastModifiedDate", &pLong, nil, nil, kl, &ea8OC)
+var sde8g = s(&ide8g, &mde8g, nil, kT, &ede8g)
+var srtFO = f("DataPolicyCount", &pLong, nil, nil, kl, &ertFO)
+var sOs40 = s(&iOs40, &mOs40, nil, kL, &eOs40)
+var sOY6X = f("member", &iIUqY, &mIUqY, nil, kT, &eOY6X)
+var sIUqY = s(&iIUqY, &mIUqY, nil, kT, &eIUqY)
+var sO8ji = f("type", &iHVee, nil, nil, ks, &eO8ji)
+var s1BCB = f("name", &i6xO3, nil, nil, ks, &e1BCB)
+var srkJZ = f("policyVersion", &iqyW2, nil, nil, ks, &erkJZ)
+var slYzU = f("description", &iRw9t, nil, nil, ks, &elYzU)
+var sIywH = f("createdDate", &pLong, nil, nil, kl, &eIywH)
+var s1c8Y = f("lastModifiedDate", &pLong, nil, nil, kl, &e1c8Y)
+var sHVee = s(&iHVee, nil, nil, ks, &eHVee)
+var snCt4 = s(&inCt4, &mnCt4, nil, kT, &enCt4)
+var s5PzQ = f("capacityLimits", &iW5lR, &mW5lR, nil, kT, &e5PzQ)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var swaz7 = s(&iwaz7, nil, nil, ks, &ewaz7)
+var sG4o4 = s(&iG4o4, nil, nil, ks, &eG4o4)
+var swtvX = s(&iwtvX, &mwtvX, nil, kT, &ewtvX)
+var suBDE = f("capacityInOcu", &pFloat, nil, nil, kf, &euBDE)
+var s0tTD = f("autoscalingStatus", &iwaz7, nil, nil, ks, &e0tTD)
+var sW5lR = s(&iW5lR, &mW5lR, nil, kT, &eW5lR)
+var sROxg = f("maxIndexingCapacityInOCU", &i35H7, nil, nil, ki, &eROxg)
+var sMCjT = f("maxSearchCapacityInOCU", &ibFKJ, nil, nil, ki, &eMCjT)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sOmOu = s(&iOmOu, &mOmOu, nil, kT, &eOmOu)
+var sMpAy = f("id", &iqzvG, nil, nil, ks, &eMpAy)
+var sWMfT = f("name", &iTG4h, nil, nil, ks, &eWMfT)
+var sh5Mr = f("status", &iabVa, nil, nil, ks, &eh5Mr)
+var sarlp = f("type", &i347o, nil, nil, ks, &earlp)
+var sEkWC = f("description", &pString, nil, nil, ks, &eEkWC)
+var sjUTg = f("arn", &pString, nil, nil, ks, &ejUTg)
+var sAtlP = f("kmsKeyArn", &pString, nil, nil, ks, &eAtlP)
+var stDgc = f("standbyReplicas", &i2YjU, nil, nil, ks, &etDgc)
+var sahab = f("deletionProtection", &iwx3y, nil, nil, ks, &eahab)
+var s2v4B = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &e2v4B)
+var sjrIo = f("createdDate", &pLong, nil, nil, kl, &ejrIo)
+var sjrh1 = f("lastModifiedDate", &pLong, nil, nil, kl, &ejrh1)
+var sggjx = f("collectionEndpoint", &pString, nil, nil, ks, &eggjx)
+var swGZC = f("dashboardEndpoint", &pString, nil, nil, ks, &ewGZC)
+var sr29g = f("fipsEndpoints", &iRuuf, &mRuuf, nil, kT, &er29g)
+var s8YTI = f("failureCode", &pString, nil, nil, ks, &e8YTI)
+var sRlcc = f("failureMessage", &pString, nil, nil, ks, &eRlcc)
+var swwLB = f("collectionGroupName", &inyBR, nil, nil, ks, &ewwLB)
+var sbe67 = s(&ibe67, &mbe67, nil, kL, &ebe67)
+var sGA8Z = f("member", &iOmOu, &mOmOu, nil, kT, &eGA8Z)
+var sb2QP = s(&ib2QP, &mb2QP, nil, kT, &eb2QP)
+var s0nRW = f("id", &iqzvG, nil, nil, ks, &e0nRW)
+var sjCTs = f("name", &iTG4h, nil, nil, ks, &ejCTs)
+var srqBz = f("errorMessage", &pString, nil, nil, ks, &erqBz)
+var sF3wt = f("errorCode", &pString, nil, nil, ks, &eF3wt)
+var sEbsQ = s(&iEbsQ, &mEbsQ, nil, kL, &eEbsQ)
+var sxRnW = f("member", &ib2QP, &mb2QP, nil, kT, &exRnW)
+var sA2jz = s(&iA2jz, &mA2jz, nil, kT, &eA2jz)
+var s6EVw = f("name", &iTG4h, nil, nil, ks, &e6EVw)
+var sFJEp = f("status", &iabVa, nil, nil, ks, &eFJEp)
+var scyKC = f("collectionGroupName", &inyBR, nil, nil, ks, &ecyKC)
+var siv5b = s(&iiv5b, &miv5b, nil, kT, &eiv5b)
+var sJYKR = f("maxIndexingCapacityInOCU", &ia487, nil, nil, kf, &eJYKR)
+var sTmp8 = f("maxSearchCapacityInOCU", &iyOEX, nil, nil, kf, &eTmp8)
+var sNSk2 = f("minIndexingCapacityInOCU", &is1O2, nil, nil, kf, &eNSk2)
+var sAXiE = f("minSearchCapacityInOCU", &iDQxi, nil, nil, kf, &eAXiE)
+var s7xwA = s(&i7xwA, &m7xwA, nil, kT, &e7xwA)
+var sAmrY = f("id", &ihYrY, nil, nil, ks, &eAmrY)
+var spBkQ = f("arn", &pString, nil, nil, ks, &epBkQ)
+var sOXaC = f("name", &inyBR, nil, nil, ks, &eOXaC)
+var siGIM = f("standbyReplicas", &i2YjU, nil, nil, ks, &eiGIM)
+var su4P5 = f("description", &pString, nil, nil, ks, &eu4P5)
+var st3Xs = f("tags", &ioKcR, &moKcR, nil, kL, &et3Xs)
+var sjWjE = f("createdDate", &pLong, nil, nil, kl, &ejWjE)
+var s6f9k = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e6f9k)
+var saiyq = f("currentCapacity", &iU4wZ, &mU4wZ, nil, kT, &eaiyq)
+var sD3Bl = f("numberOfCollections", &pInteger, nil, nil, ki, &eD3Bl)
+var sGftr = f("generation", &iOumO, nil, nil, ks, &eGftr)
+var sBHuW = s(&iBHuW, &mBHuW, nil, kL, &eBHuW)
+var sbkDS = f("member", &i7xwA, &m7xwA, nil, kT, &ebkDS)
+var sw05g = s(&iw05g, &mw05g, nil, kT, &ew05g)
+var sVNEY = f("id", &ihYrY, nil, nil, ks, &eVNEY)
+var sFqnJ = f("name", &inyBR, nil, nil, ks, &eFqnJ)
+var s2Nxi = f("errorMessage", &pString, nil, nil, ks, &e2Nxi)
+var slhzf = f("errorCode", &pString, nil, nil, ks, &elhzf)
+var sIGzN = s(&iIGzN, &mIGzN, nil, kL, &eIGzN)
+var sN1Xi = f("member", &iw05g, &mw05g, nil, kT, &eN1Xi)
+var shYrY = s(&ihYrY, nil, nil, ks, &ehYrY)
+var srTQk = s(&irTQk, &mrTQk, nil, kL, &erTQk)
+var sgWI4 = f("member", &ihYrY, nil, nil, ks, &egWI4)
+var sa487 = s(&ia487, nil, nil, kf, &ea487)
+var syOEX = s(&iyOEX, nil, nil, kf, &eyOEX)
+var ss1O2 = s(&is1O2, nil, nil, kf, &es1O2)
+var sDQxi = s(&iDQxi, nil, nil, kf, &eDQxi)
+var snyBR = s(&inyBR, nil, nil, ks, &enyBR)
+var sDmZz = s(&iDmZz, &mDmZz, nil, kL, &eDmZz)
+var sofUQ = f("member", &inyBR, nil, nil, ks, &eofUQ)
+var sxO9L = s(&ixO9L, &mxO9L, nil, kL, &exO9L)
+var slW0h = f("member", &iBWjY, &mBWjY, nil, kT, &elW0h)
+var sBWjY = s(&iBWjY, &mBWjY, nil, kT, &eBWjY)
+var sHC0i = f("id", &ihYrY, nil, nil, ks, &eHC0i)
+var sO70n = f("arn", &pString, nil, nil, ks, &eO70n)
+var sUGZW = f("name", &inyBR, nil, nil, ks, &eUGZW)
+var sLHuO = f("numberOfCollections", &pInteger, nil, nil, ki, &eLHuO)
+var snP6O = f("createdDate", &pLong, nil, nil, kl, &enP6O)
+var sIjBU = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &eIjBU)
+var sb7bh = f("generation", &iOumO, nil, nil, ks, &eb7bh)
+var sqzvG = s(&iqzvG, nil, nil, ks, &eqzvG)
+var sOhlX = s(&iOhlX, &mOhlX, nil, kL, &eOhlX)
+var seEIH = f("member", &iqzvG, nil, nil, ks, &eeEIH)
+var sTG4h = s(&iTG4h, nil, nil, ks, &eTG4h)
+var s91bN = s(&i91bN, &m91bN, nil, kL, &e91bN)
+var sLfeE = f("member", &iTG4h, nil, nil, ks, &eLfeE)
+var sabVa = s(&iabVa, nil, nil, ks, &eabVa)
+var sgXgZ = s(&igXgZ, &mgXgZ, nil, kL, &egXgZ)
+var sttZ7 = f("member", &iBV2B, &mBV2B, nil, kT, &ettZ7)
+var sBV2B = s(&iBV2B, &mBV2B, nil, kT, &eBV2B)
+var sbwU4 = f("id", &iqzvG, nil, nil, ks, &ebwU4)
+var sco8n = f("name", &iTG4h, nil, nil, ks, &eco8n)
+var sRcDQ = f("status", &iabVa, nil, nil, ks, &eRcDQ)
+var s3sVf = f("arn", &pString, nil, nil, ks, &e3sVf)
+var sMzZa = f("kmsKeyArn", &pString, nil, nil, ks, &eMzZa)
+var s9RQ3 = f("collectionGroupName", &inyBR, nil, nil, ks, &e9RQ3)
+var s347o = s(&i347o, nil, nil, ks, &e347o)
+var sg1Gq = s(&ig1Gq, nil, nil, ks, &eg1Gq)
+var shIrv = s(&ihIrv, nil, nil, ks, &ehIrv)
+var srXRE = s(&irXRE, &mrXRE, &t1, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var s66fv = s(&i66fv, &m66fv, nil, kT, &e66fv)
+var sFq70 = f("id", &iqzvG, nil, nil, ks, &eFq70)
+var slRun = f("name", &iTG4h, nil, nil, ks, &elRun)
+var sVIOU = f("status", &iabVa, nil, nil, ks, &eVIOU)
+var sRzMe = f("type", &i347o, nil, nil, ks, &eRzMe)
+var s2LLV = f("description", &pString, nil, nil, ks, &e2LLV)
+var styaj = f("arn", &pString, nil, nil, ks, &etyaj)
+var sY0h7 = f("kmsKeyArn", &pString, nil, nil, ks, &eY0h7)
+var sk20w = f("standbyReplicas", &i2YjU, nil, nil, ks, &ek20w)
+var sChb0 = f("deletionProtection", &iwx3y, nil, nil, ks, &eChb0)
+var sww75 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eww75)
+var sgJDX = f("createdDate", &pLong, nil, nil, kl, &egJDX)
+var sG2eM = f("lastModifiedDate", &pLong, nil, nil, kl, &eG2eM)
+var soUJe = f("collectionGroupName", &inyBR, nil, nil, ks, &eoUJe)
+var sfdVp = s(&ifdVp, &mfdVp, nil, kT, &efdVp)
+var sUJ6H = f("id", &ihYrY, nil, nil, ks, &eUJ6H)
+var sojOF = f("arn", &pString, nil, nil, ks, &eojOF)
+var spo9b = f("name", &inyBR, nil, nil, ks, &epo9b)
+var synO3 = f("standbyReplicas", &i2YjU, nil, nil, ks, &eynO3)
+var sU208 = f("description", &pString, nil, nil, ks, &eU208)
+var sOQJr = f("tags", &ioKcR, &moKcR, nil, kL, &eOQJr)
+var swfyo = f("createdDate", &pLong, nil, nil, kl, &ewfyo)
+var swekG = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &ewekG)
+var sck7H = f("generation", &iOumO, nil, nil, ks, &eck7H)
+var s0tnI = s(&i0tnI, &m0tnI, nil, kT, &e0tnI)
+var sHfQt = f("instanceArn", &iOyHa, nil, nil, ks, &eHfQt)
+var sr9xB = f("userAttribute", &in1iu, nil, nil, ks, &er9xB)
+var s8fw1 = f("groupAttribute", &iZ3tw, nil, nil, ks, &e8fw1)
+var sbfY3 = s(&ibfY3, &mbfY3, nil, kT, &ebfY3)
+var smgq9 = f("id", &iFV0Q, nil, nil, ks, &emgq9)
+var seAWY = f("name", &iLrDx, nil, nil, ks, &eeAWY)
+var sHOOJ = f("status", &iL7Ol, nil, nil, ks, &eHOOJ)
+var sU4wZ = s(&iU4wZ, &mU4wZ, nil, kT, &eU4wZ)
+var sLedi = f("search", &iwtvX, &mwtvX, nil, kT, &eLedi)
+var s7V3p = f("indexing", &iwtvX, &mwtvX, nil, kT, &e7V3p)
+var sbd51 = s(&ibd51, &mbd51, nil, kT, &ebd51)
+var seK39 = f("id", &iqzvG, nil, nil, ks, &eeK39)
+var sVubm = f("name", &iTG4h, nil, nil, ks, &eVubm)
+var szZHV = f("status", &iabVa, nil, nil, ks, &ezZHV)
+var suJow = f("deletionProtection", &iwx3y, nil, nil, ks, &euJow)
+var sx0KM = s(&ix0KM, &mx0KM, nil, kT, &ex0KM)
+var sRl67 = f("id", &iFV0Q, nil, nil, ks, &eRl67)
+var sXiUg = f("name", &iLrDx, nil, nil, ks, &eXiUg)
+var s39ZD = f("status", &iL7Ol, nil, nil, ks, &e39ZD)
+var swx3y = s(&iwx3y, nil, nil, ks, &ewx3y)
+var swfuS = s(&iwfuS, &mwfuS, nil, kT, &ewfuS)
+var stPvk = f("type", &ifgJu, nil, nil, ks, &etPvk)
+var sWZWr = f("resource", &iyLCJ, nil, nil, ks, &eWZWr)
+var sMiGg = f("policyName", &i6xO3, nil, nil, ks, &eMiGg)
+var sdyMH = f("resourceType", &igfo9, nil, nil, ks, &edyMH)
+var sCCHK = f("retentionPeriod", &pString, nil, nil, ks, &eCCHK)
+var sGoPY = f("noMinRetentionPeriod", &pBoolean, nil, nil, kz, &eGoPY)
+var sje7w = s(&ije7w, &mje7w, nil, kL, &eje7w)
+var svG1u = f("member", &iwfuS, &mwfuS, nil, kT, &evG1u)
+var s1QQv = s(&i1QQv, &m1QQv, nil, kT, &e1QQv)
+var sJfM9 = f("type", &ifgJu, nil, nil, ks, &eJfM9)
+var sJsso = f("resource", &iyLCJ, nil, nil, ks, &eJsso)
+var sJLUs = f("errorMessage", &pString, nil, nil, ks, &eJLUs)
+var sexfh = f("errorCode", &pString, nil, nil, ks, &eexfh)
+var s84AR = s(&i84AR, &m84AR, nil, kL, &e84AR)
+var sCUdG = f("member", &i1QQv, &m1QQv, nil, kT, &eCUdG)
+var s1Y4n = s(&i1Y4n, &m1Y4n, nil, kT, &e1Y4n)
+var sOC0b = f("aWSOwnedKey", &pBoolean, nil, nil, kz, &eOC0b)
+var s7k3m = f("kmsKeyArn", &pString, nil, nil, ks, &e7k3m)
+var sRuuf = s(&iRuuf, &mRuuf, nil, kT, &eRuuf)
+var sJTzA = f("collectionEndpoint", &pString, nil, nil, ks, &eJTzA)
+var sSfWI = f("dashboardEndpoint", &pString, nil, nil, ks, &eSfWI)
+var smKAa = s(&imKAa, &mmKAa, nil, kT, &emKAa)
+var sNMSw = f("groupAttribute", &ivPlw, nil, nil, ks, &eNMSw)
+var sZySi = f("userAttribute", &iFGuI, nil, nil, ks, &eZySi)
+var svPlw = s(&ivPlw, nil, nil, ks, &evPlw)
+var sFGuI = s(&iFGuI, nil, nil, ks, &eFGuI)
+var sBe6N = s(&iBe6N, nil, nil, ks, &eBe6N)
+var sSg7g = s(&iSg7g, &mSg7g, nil, kT, &eSg7g)
+var spWLb = f("instanceArn", &iOyHa, nil, nil, ks, &epWLb)
+var sdMgw = f("applicationArn", &iBe6N, nil, nil, ks, &edMgw)
+var sqrcj = f("applicationName", &pString, nil, nil, ks, &eqrcj)
+var soIMl = f("applicationDescription", &pString, nil, nil, ks, &eoIMl)
+var slpvB = f("userAttribute", &in1iu, nil, nil, ks, &elpvB)
+var s6VnX = f("groupAttribute", &iZ3tw, nil, nil, ks, &e6VnX)
+var sZ3tw = s(&iZ3tw, nil, nil, ks, &eZ3tw)
+var sOyHa = s(&iOyHa, nil, nil, ks, &eOyHa)
+var sn1iu = s(&in1iu, nil, nil, ks, &en1iu)
+var s35H7 = s(&i35H7, nil, nil, ki, &e35H7)
+var sv9iN = s(&iv9iN, nil, nil, ks, &ev9iN)
+var s2LEP = s(&i2LEP, nil, nil, kd, &e2LEP)
+var s1yCp = s(&i1yCp, &m1yCp, nil, kT, &e1yCp)
+var s3u8G = f("code", &iE2KF, nil, nil, ks, &e3u8G)
+var smoq4 = f("message", &pString, nil, nil, ks, &emoq4)
+var sE2KF = s(&iE2KF, nil, nil, ks, &eE2KF)
+var s8skW = s(&i8skW, &m8skW, nil, kL, &e8skW)
+var sLfYM = f("member", &i1yCp, &m1yCp, nil, kT, &eLfYM)
+var sTv3Y = s(&iTv3Y, nil, nil, ks, &eTv3Y)
+var sdDFo = s(&idDFo, &mdDFo, nil, kT, &edDFo)
+var sR0xN = f("code", &iTv3Y, nil, nil, ks, &eR0xN)
+var sCL9E = f("message", &pString, nil, nil, ks, &eCL9E)
+var sog4x = s(&iog4x, &mog4x, nil, kL, &eog4x)
+var sJd6R = f("member", &idDFo, &mdDFo, nil, kT, &eJd6R)
+var sd6ng = s(&id6ng, nil, nil, ks, &ed6ng)
+var stmjA = s(&itmjA, &mtmjA, nil, kT, &etmjA)
+var s4Dv9 = f("ingestionJobId", &iuf87, nil, nil, ks, &e4Dv9)
+var s11dA = f("arn", &i31Wg, nil, nil, ks, &e11dA)
+var s90M8 = f("collectionId", &iqzvG, nil, nil, ks, &e90M8)
+var sHoVa = f("ingestionJobName", &iQmtv, nil, nil, ks, &eHoVa)
+var swXLW = f("indexName", &id6ng, nil, nil, ks, &ewXLW)
+var sBRWz = f("failureIndexName", &id6ng, nil, nil, ks, &eBRWz)
+var sCQWJ = f("source", &iyvwi, &myvwi, nil, kT, &eCQWJ)
+var sow2Q = f("status", &iDO90, nil, nil, ks, &eow2Q)
+var ssvCj = f("state", &iGMpK, nil, nil, ks, &esvCj)
+var soC8S = f("statistics", &im0Yk, &mm0Yk, nil, kT, &eoC8S)
+var skFEK = f("revision", &pLong, nil, nil, kl, &ekFEK)
+var soOsE = f("createdAt", &pTimestamp, nil, nil, kt, &eoOsE)
+var s3eOZ = f("updatedAt", &pTimestamp, nil, nil, kt, &e3eOZ)
+var szy3D = f("failureReasons", &iog4x, &mog4x, nil, kL, &ezy3D)
+var sX0nH = f("activeAlerts", &i8skW, &m8skW, nil, kL, &eX0nH)
+var suf87 = s(&iuf87, nil, nil, ks, &euf87)
+var sQmtv = s(&iQmtv, nil, nil, ks, &eQmtv)
+var s31Wg = s(&i31Wg, nil, nil, ks, &e31Wg)
+var sAcEe = s(&iAcEe, &mAcEe, nil, kT, &eAcEe)
+var sWk6O = f("bucket", &iLsjj, nil, nil, ks, &eWk6O)
+var sbVE2 = f("bucketOwnerAccountId", &iG4o4, nil, nil, ks, &ebVE2)
+var sPsqL = f("keyPrefix", &pString, nil, nil, ks, &ePsqL)
+var syvwi = s(&iyvwi, &myvwi, nil, kT, &eyvwi)
+var sTHPP = f("s3", &iAcEe, &mAcEe, nil, kT, &eTHPP)
+var sDO90 = s(&iDO90, nil, nil, ks, &eDO90)
+var sx1u5 = s(&ix1u5, &mx1u5, nil, kL, &ex1u5)
+var sZAG5 = f("member", &iyYn1, &myYn1, nil, kT, &eZAG5)
+var syYn1 = s(&iyYn1, &myYn1, nil, kT, &eyYn1)
+var sNiML = f("ingestionJobId", &iuf87, nil, nil, ks, &eNiML)
+var sYACD = f("arn", &i31Wg, nil, nil, ks, &eYACD)
+var szHfR = f("ingestionJobName", &iQmtv, nil, nil, ks, &ezHfR)
+var srfuB = f("indexName", &id6ng, nil, nil, ks, &erfuB)
+var sLa2P = f("status", &iDO90, nil, nil, ks, &eLa2P)
+var sggPL = f("createdAt", &pTimestamp, nil, nil, kt, &eggPL)
+var slLoU = f("updatedAt", &pTimestamp, nil, nil, kt, &elLoU)
+var sGMpK = s(&iGMpK, nil, nil, ks, &eGMpK)
+var sm0Yk = s(&im0Yk, &mm0Yk, nil, kT, &em0Yk)
+var srgkm = f("s3", &ic3x4, &mc3x4, nil, kT, &ergkm)
+var sBvsg = s(&iBvsg, &mBvsg, nil, kT, &eBvsg)
+var sh7x8 = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eh7x8)
+var sMY8q = f("arn", &iWhd3, nil, nil, ks, &eMY8q)
+var snlkF = f("collectionId", &iqzvG, nil, nil, ks, &enlkF)
+var sJHik = f("ingestionStreamName", &izgtR, nil, nil, ks, &eJHik)
+var seusY = f("indexName", &id6ng, nil, nil, ks, &eeusY)
+var sl3vd = f("failureIndexName", &id6ng, nil, nil, ks, &el3vd)
+var s4BWH = f("source", &iNuJB, &mNuJB, nil, kT, &e4BWH)
+var sWlvf = f("roleArn", &iRsV6, nil, nil, ks, &eWlvf)
+var sL7Gw = f("status", &izpre, nil, nil, ks, &eL7Gw)
+var svtu8 = f("state", &iGMpK, nil, nil, ks, &evtu8)
+var soZyy = f("statistics", &im0Yk, &mm0Yk, nil, kT, &eoZyy)
+var sa1HX = f("revision", &pLong, nil, nil, kl, &ea1HX)
+var sUZFv = f("createdAt", &pTimestamp, nil, nil, kt, &eUZFv)
+var sB9uU = f("updatedAt", &pTimestamp, nil, nil, kt, &eB9uU)
+var sPE3z = f("failureReasons", &iog4x, &mog4x, nil, kL, &ePE3z)
+var sQa9l = f("activeAlerts", &i8skW, &m8skW, nil, kL, &eQa9l)
+var sF3yc = s(&iF3yc, nil, nil, ks, &eF3yc)
+var szgtR = s(&izgtR, nil, nil, ks, &ezgtR)
+var sWhd3 = s(&iWhd3, nil, nil, ks, &eWhd3)
+var sm9qb = s(&im9qb, &mm9qb, nil, kT, &em9qb)
+var sEgGt = f("sqsArn", &i2NUE, nil, nil, ks, &eEgGt)
+var sgWOk = f("buckets", &iXdeR, &mXdeR, nil, kL, &egWOk)
+var sNuJB = s(&iNuJB, &mNuJB, nil, kT, &eNuJB)
+var sGQpJ = f("s3", &im9qb, &mm9qb, nil, kT, &eGQpJ)
+var szpre = s(&izpre, nil, nil, ks, &ezpre)
+var s2LC7 = s(&i2LC7, &m2LC7, nil, kL, &e2LC7)
+var s2Vvw = f("member", &iyaa9, &myaa9, nil, kT, &e2Vvw)
+var syaa9 = s(&iyaa9, &myaa9, nil, kT, &eyaa9)
+var sR8IP = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eR8IP)
+var sNTcG = f("arn", &iWhd3, nil, nil, ks, &eNTcG)
+var sXBjA = f("ingestionStreamName", &izgtR, nil, nil, ks, &eXBjA)
+var sGqPR = f("indexName", &id6ng, nil, nil, ks, &eGqPR)
+var slLoT = f("status", &izpre, nil, nil, ks, &elLoT)
+var s3I1d = f("createdAt", &pTimestamp, nil, nil, kt, &e3I1d)
+var scho7 = f("updatedAt", &pTimestamp, nil, nil, kt, &echo7)
+var sIVMh = s(&iIVMh, nil, nil, ks, &eIVMh)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var stxKo = s(&itxKo, &mtxKo, nil, kT, &etxKo)
+var sUkkn = f("type", &ifgJu, nil, nil, ks, &eUkkn)
+var s9YcG = f("name", &i6xO3, nil, nil, ks, &e9YcG)
+var scKxD = f("policyVersion", &iqyW2, nil, nil, ks, &ecKxD)
+var sza0O = f("description", &iRw9t, nil, nil, ks, &eza0O)
+var s5WYd = f("policy", &pDocument, nil, nil, kd, &e5WYd)
+var sJkoj = f("createdDate", &pLong, nil, nil, kl, &eJkoj)
+var sLsmF = f("lastModifiedDate", &pLong, nil, nil, kl, &eLsmF)
+var sWbm8 = s(&iWbm8, &mWbm8, nil, kL, &eWbm8)
+var sD2NG = f("member", &itxKo, &mtxKo, nil, kT, &eD2NG)
+var solGm = s(&iolGm, &molGm, nil, kT, &eolGm)
+var s3RxD = f("type", &ifgJu, nil, nil, ks, &e3RxD)
+var sc0ZN = f("name", &i6xO3, nil, nil, ks, &ec0ZN)
+var s774o = f("errorMessage", &pString, nil, nil, ks, &e774o)
+var sfwB1 = f("errorCode", &pString, nil, nil, ks, &efwB1)
+var sZdaL = s(&iZdaL, &mZdaL, nil, kL, &eZdaL)
+var sbd9Q = f("member", &iolGm, &molGm, nil, kT, &ebd9Q)
+var stcQm = s(&itcQm, &mtcQm, nil, kT, &etcQm)
+var s7kng = f("type", &ifgJu, nil, nil, ks, &e7kng)
+var s30oL = f("name", &i6xO3, nil, nil, ks, &e30oL)
+var sjLBk = s(&ijLBk, &mjLBk, nil, kL, &ejLBk)
+var so7Le = f("member", &itcQm, &mtcQm, nil, kT, &eo7Le)
+var sbVRK = s(&ibVRK, &mbVRK, nil, kT, &ebVRK)
+var sWTnW = f("type", &ifgJu, nil, nil, ks, &eWTnW)
+var sWU1F = f("resource", &iSKtp, nil, nil, ks, &eWU1F)
+var sdSGr = s(&idSGr, &mdSGr, nil, kL, &edSGr)
+var sfTbX = f("member", &ibVRK, &mbVRK, nil, kT, &efTbX)
+var sKZvV = s(&iKZvV, &mKZvV, nil, kT, &eKZvV)
+var spnsr = f("RetentionPolicyCount", &pLong, nil, nil, kl, &epnsr)
+var sxPSa = s(&ixPSa, &mxPSa, nil, kL, &exPSa)
+var sWk5d = f("member", &ikbLk, &mkbLk, nil, kT, &eWk5d)
+var skbLk = s(&ikbLk, &mkbLk, nil, kT, &ekbLk)
+var sWX4h = f("type", &ifgJu, nil, nil, ks, &eWX4h)
+var sfEIu = f("name", &i6xO3, nil, nil, ks, &efEIu)
+var se6r6 = f("policyVersion", &iqyW2, nil, nil, ks, &ee6r6)
+var sIh28 = f("description", &iRw9t, nil, nil, ks, &eIh28)
+var sdfqc = f("createdDate", &pLong, nil, nil, kl, &edfqc)
+var shLjS = f("lastModifiedDate", &pLong, nil, nil, kl, &ehLjS)
+var sfgJu = s(&ifgJu, nil, nil, ks, &efgJu)
+var sp5vm = s(&ip5vm, nil, nil, ks, &ep5vm)
+var s9hR8 = s(&i9hR8, &m9hR8, nil, kL, &e9hR8)
+var sMU1e = f("member", &ip5vm, nil, nil, ks, &eMU1e)
+var spgqE = s(&ipgqE, &mpgqE, &t3, kT, &epgqE)
+var sZoVW = f("message", &pString, nil, nil, ks, &eZoVW)
+var s2dUg = s(&i2dUg, nil, nil, ks, &e2dUg)
+var sRw9t = s(&iRw9t, nil, nil, ks, &eRw9t)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sqyW2 = s(&iqyW2, nil, nil, ks, &eqyW2)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var szSRN = s(&izSRN, &mzSRN, nil, kL, &ezSRN)
+var sUQ8d = f("member", &iyLCJ, nil, nil, ks, &eUQ8d)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sLsjj = s(&iLsjj, nil, nil, ks, &eLsjj)
+var sc3x4 = s(&ic3x4, &mc3x4, nil, kT, &ec3x4)
+var s2ah5 = f("objectsDiscovered", &pLong, nil, nil, kl, &e2ah5)
+var sYfh0 = f("objectsIngested", &pLong, nil, nil, kl, &eYfh0)
+var sX3BO = f("objectsFailed", &pLong, nil, nil, kl, &eX3BO)
+var s59Ba = s(&i59Ba, &m59Ba, nil, kT, &e59Ba)
+var sDVwW = f("metadata", &iOP58, nil, nil, ks, &eDVwW)
+var s4jSi = f("userAttribute", &iMvaU, nil, nil, ks, &e4jSi)
+var sr88x = f("groupAttribute", &i39mb, nil, nil, ks, &er88x)
+var syBGm = f("openSearchServerlessEntityId", &i2dUg, nil, nil, ks, &eyBGm)
+var sACoX = f("sessionTimeout", &pInteger, nil, nil, ki, &eACoX)
+var s39mb = s(&i39mb, nil, nil, ks, &e39mb)
+var sOP58 = s(&iOP58, nil, nil, ks, &eOP58)
+var sMvaU = s(&iMvaU, nil, nil, ks, &eMvaU)
+var sbFKJ = s(&ibFKJ, nil, nil, ki, &ebFKJ)
+var sKZeR = s(&iKZeR, &mKZeR, nil, kT, &eKZeR)
+var sUR0x = f("id", &iCrVr, nil, nil, ks, &eUR0x)
+var sZi5n = f("type", &iIkAd, nil, nil, ks, &eZi5n)
+var s1OZR = f("configVersion", &iqyW2, nil, nil, ks, &e1OZR)
+var sPa5c = f("description", &ig1Gq, nil, nil, ks, &ePa5c)
+var skiw9 = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &ekiw9)
+var slXWa = f("iamIdentityCenterOptions", &iSg7g, &mSg7g, nil, kT, &elXWa)
+var sDGCK = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &eDGCK)
+var s58ng = f("createdDate", &pLong, nil, nil, kl, &e58ng)
+var smPxS = f("lastModifiedDate", &pLong, nil, nil, kl, &emPxS)
+var sCrVr = s(&iCrVr, nil, nil, ks, &eCrVr)
+var sAuNg = s(&iAuNg, &mAuNg, nil, kT, &eAuNg)
+var sE19A = f("SamlConfigCount", &pLong, nil, nil, kl, &eE19A)
+var sC2eJ = s(&iC2eJ, &mC2eJ, nil, kL, &eC2eJ)
+var slTUJ = f("member", &iL0xs, &mL0xs, nil, kT, &elTUJ)
+var sL0xs = s(&iL0xs, &mL0xs, nil, kT, &eL0xs)
+var spHv1 = f("id", &iCrVr, nil, nil, ks, &epHv1)
+var scodu = f("type", &iIkAd, nil, nil, ks, &ecodu)
+var sbHvU = f("configVersion", &iqyW2, nil, nil, ks, &ebHvU)
+var ssho0 = f("description", &ig1Gq, nil, nil, ks, &esho0)
+var seWla = f("createdDate", &pLong, nil, nil, kl, &eeWla)
+var s3n4Y = f("lastModifiedDate", &pLong, nil, nil, kl, &e3n4Y)
+var sIkAd = s(&iIkAd, nil, nil, ks, &eIkAd)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var sMTov = s(&iMTov, &mMTov, nil, kT, &eMTov)
+var sAAo2 = f("type", &iuljR, nil, nil, ks, &eAAo2)
+var soyhO = f("name", &i6xO3, nil, nil, ks, &eoyhO)
+var s097y = f("policyVersion", &iqyW2, nil, nil, ks, &e097y)
+var scWWN = f("description", &iRw9t, nil, nil, ks, &ecWWN)
+var stF7w = f("policy", &pDocument, nil, nil, kd, &etF7w)
+var shfwW = f("createdDate", &pLong, nil, nil, kl, &ehfwW)
+var s6jz7 = f("lastModifiedDate", &pLong, nil, nil, kl, &e6jz7)
+var s8REh = s(&i8REh, &m8REh, nil, kT, &e8REh)
+var sQVFl = f("EncryptionPolicyCount", &pLong, nil, nil, kl, &eQVFl)
+var sxyVs = f("NetworkPolicyCount", &pLong, nil, nil, kl, &exyVs)
+var sjjEM = s(&ijjEM, &mjjEM, nil, kL, &ejjEM)
+var sPpFr = f("member", &i8Ozn, &m8Ozn, nil, kT, &ePpFr)
+var s8Ozn = s(&i8Ozn, &m8Ozn, nil, kT, &e8Ozn)
+var sHS7k = f("type", &iuljR, nil, nil, ks, &eHS7k)
+var sNx9X = f("name", &i6xO3, nil, nil, ks, &eNx9X)
+var sJDAj = f("policyVersion", &iqyW2, nil, nil, ks, &eJDAj)
+var s8Ys1 = f("description", &iRw9t, nil, nil, ks, &e8Ys1)
+var sV4wI = f("createdDate", &pLong, nil, nil, kl, &eV4wI)
+var s3Jle = f("lastModifiedDate", &pLong, nil, nil, kl, &e3Jle)
+var suljR = s(&iuljR, nil, nil, ks, &euljR)
+var sOumO = s(&iOumO, nil, nil, ks, &eOumO)
+var sALju = s(&iALju, nil, nil, ks, &eALju)
+var s0a0b = s(&i0a0b, &m0a0b, &t3, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var s2NUE = s(&i2NUE, nil, nil, ks, &e2NUE)
+var s2YjU = s(&i2YjU, nil, nil, ks, &e2YjU)
+var szD0Z = s(&izD0Z, &mzD0Z, nil, kT, &ezD0Z)
+var sFcGn = f("bucket", &iLsjj, nil, nil, ks, &eFcGn)
+var smQgy = f("bucketOwnerAccountId", &iG4o4, nil, nil, ks, &emQgy)
+var srcWx = f("initialScan", &iIVMh, nil, nil, ks, &ercWx)
+var sXdeR = s(&iXdeR, &mXdeR, nil, kL, &eXdeR)
+var sFmce = f("member", &izD0Z, &mzD0Z, nil, kT, &eFmce)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sfjVt = s(&ifjVt, &mfjVt, nil, kT, &efjVt)
+var so40S = f("id", &iqzvG, nil, nil, ks, &eo40S)
+var su2zn = f("name", &iTG4h, nil, nil, ks, &eu2zn)
+var sDAHk = f("status", &iabVa, nil, nil, ks, &eDAHk)
+var sVUeM = f("type", &i347o, nil, nil, ks, &eVUeM)
+var st9fS = f("description", &pString, nil, nil, ks, &et9fS)
+var sG2I4 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eG2I4)
+var s5ino = f("kmsKeyArn", &pString, nil, nil, ks, &e5ino)
+var sXNMb = f("arn", &pString, nil, nil, ks, &eXNMb)
+var sduHV = f("createdDate", &pLong, nil, nil, kl, &eduHV)
+var s4yom = f("lastModifiedDate", &pLong, nil, nil, kl, &e4yom)
+var sXHp6 = f("deletionProtection", &iwx3y, nil, nil, ks, &eXHp6)
+var sx0t2 = s(&ix0t2, &mx0t2, nil, kT, &ex0t2)
+var s9VUA = f("id", &ihYrY, nil, nil, ks, &e9VUA)
+var sD7Ie = f("arn", &pString, nil, nil, ks, &eD7Ie)
+var s06s3 = f("name", &inyBR, nil, nil, ks, &e06s3)
+var s2OM5 = f("description", &pString, nil, nil, ks, &e2OM5)
+var s2Ihp = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e2Ihp)
+var sLouL = f("createdDate", &pLong, nil, nil, kl, &eLouL)
+var sf1nF = f("lastModifiedDate", &pLong, nil, nil, kl, &ef1nF)
+var sgY4k = f("generation", &iOumO, nil, nil, ks, &egY4k)
+var suFzp = s(&iuFzp, &muFzp, nil, kT, &euFzp)
+var snyys = f("userAttribute", &in1iu, nil, nil, ks, &enyys)
+var sJPZQ = f("groupAttribute", &iZ3tw, nil, nil, ks, &eJPZQ)
+var s2EW6 = s(&i2EW6, &m2EW6, nil, kT, &e2EW6)
+var slobN = f("id", &iFV0Q, nil, nil, ks, &elobN)
+var sMgZR = f("name", &iLrDx, nil, nil, ks, &eMgZR)
+var sOXOU = f("status", &iL7Ol, nil, nil, ks, &eOXOU)
+var scctd = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &ecctd)
+var syelK = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eyelK)
+var s6X7E = f("lastModifiedDate", &pLong, nil, nil, kl, &e6X7E)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sWd4l = s(&iWd4l, &mWd4l, nil, kT, &eWd4l)
+var s3hLk = f("ServerlessVectorAcceleration", &iALju, nil, nil, ks, &e3hLk)
+var scsHU = s(&icsHU, &mcsHU, nil, kT, &ecsHU)
+var srT0p = f("id", &iFV0Q, nil, nil, ks, &erT0p)
+var stijP = f("name", &iLrDx, nil, nil, ks, &etijP)
+var scwCk = f("vpcId", &ibhaQ, nil, nil, ks, &ecwCk)
+var sl93W = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &el93W)
+var saDiI = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eaDiI)
+var s1lFY = f("status", &iL7Ol, nil, nil, ks, &e1lFY)
+var sR4lL = f("createdDate", &pLong, nil, nil, kl, &eR4lL)
+var sC7Se = f("failureCode", &pString, nil, nil, ks, &eC7Se)
+var sTqPj = f("failureMessage", &pString, nil, nil, ks, &eTqPj)
+var sQEIw = s(&iQEIw, &mQEIw, nil, kL, &eQEIw)
+var sPIcO = f("member", &icsHU, &mcsHU, nil, kT, &ePIcO)
+var s8q1R = s(&i8q1R, &m8q1R, nil, kT, &e8q1R)
+var sej4r = f("id", &iFV0Q, nil, nil, ks, &eej4r)
+var ssRkD = f("errorMessage", &pString, nil, nil, ks, &esRkD)
+var scTMs = f("errorCode", &pString, nil, nil, ks, &ecTMs)
+var s0dnX = s(&i0dnX, &m0dnX, nil, kL, &e0dnX)
+var s9hJ9 = f("member", &i8q1R, &m8q1R, nil, kT, &e9hJ9)
+var sUKZd = s(&iUKZd, &mUKZd, nil, kT, &eUKZd)
+var stxNc = f("status", &iL7Ol, nil, nil, ks, &etxNc)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var stAtS = s(&itAtS, &mtAtS, nil, kL, &etAtS)
+var sVLSe = f("member", &iFV0Q, nil, nil, ks, &eVLSe)
+var sLrDx = s(&iLrDx, nil, nil, ks, &eLrDx)
+var sL7Ol = s(&iL7Ol, nil, nil, ks, &eL7Ol)
+var sz3Yl = s(&iz3Yl, &mz3Yl, nil, kL, &ez3Yl)
+var sLbP8 = f("member", &iMpG1, &mMpG1, nil, kT, &eLbP8)
+var sMpG1 = s(&iMpG1, &mMpG1, nil, kT, &eMpG1)
+var syBPa = f("id", &iFV0Q, nil, nil, ks, &eyBPa)
+var saZd9 = f("name", &iLrDx, nil, nil, ks, &eaZd9)
+var s01YK = f("status", &iL7Ol, nil, nil, ks, &e01YK)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sEYX8 = s(&iEYX8, &mEYX8, nil, kT, &eEYX8)
+var stabq = f("ids", &irTQk, &mrTQk, nil, kL, &etabq)
+var sTkvA = f("names", &iDmZz, &mDmZz, nil, kL, &eTkvA)
+var sHEvP = s(&iHEvP, &mHEvP, nil, kT, &eHEvP)
+var sDodX = f("collectionGroupDetails", &iBHuW, &mBHuW, nil, kL, &eDodX)
+var sp9tC = f("collectionGroupErrorDetails", &iIGzN, &mIGzN, nil, kL, &ep9tC)
+var s3pcF = s(&i3pcF, &m3pcF, nil, kT, &e3pcF)
+var sAIvr = f("ids", &iOhlX, &mOhlX, nil, kL, &eAIvr)
+var sdB6V = f("names", &i91bN, &m91bN, nil, kL, &edB6V)
+var su7Vr = s(&iu7Vr, &mu7Vr, nil, kT, &eu7Vr)
+var swBlA = f("collectionDetails", &ibe67, &mbe67, nil, kL, &ewBlA)
+var sBsvx = f("collectionErrorDetails", &iEbsQ, &mEbsQ, nil, kL, &eBsvx)
+var sizXX = s(&iizXX, &mizXX, nil, kT, &eizXX)
+var sdF6k = f("resourceIdentifiers", &idSGr, &mdSGr, nil, kL, &edF6k)
+var seUMR = s(&ieUMR, &meUMR, nil, kT, &eeUMR)
+var s0Ao5 = f("effectiveLifecyclePolicyDetails", &ije7w, &mje7w, nil, kL, &e0Ao5)
+var sNBvn = f("effectiveLifecyclePolicyErrorDetails", &i84AR, &m84AR, nil, kL, &eNBvn)
+var sCMbb = s(&iCMbb, &mCMbb, nil, kT, &eCMbb)
+var sxMuT = f("identifiers", &ijLBk, &mjLBk, nil, kL, &exMuT)
+var s28PP = s(&i28PP, &m28PP, nil, kT, &e28PP)
+var sajio = f("lifecyclePolicyDetails", &iWbm8, &mWbm8, nil, kL, &eajio)
+var s2m75 = f("lifecyclePolicyErrorDetails", &iZdaL, &mZdaL, nil, kL, &e2m75)
+var sdeyo = s(&ideyo, &mdeyo, nil, kT, &edeyo)
+var sqNdi = f("ids", &itAtS, &mtAtS, nil, kL, &eqNdi)
+var sCF2K = s(&iCF2K, &mCF2K, nil, kT, &eCF2K)
+var shaZK = f("vpcEndpointDetails", &iQEIw, &mQEIw, nil, kL, &ehaZK)
+var skXSe = f("vpcEndpointErrorDetails", &i0dnX, &m0dnX, nil, kL, &ekXSe)
+var sfLaj = s(&ifLaj, &mfLaj, nil, kT, &efLaj)
+var sAVw1 = f("collectionId", &iqzvG, nil, nil, ks, &eAVw1)
+var s31cA = f("ingestionJobId", &iuf87, nil, nil, ks, &e31cA)
+var sRMZT = f("clientToken", &iMQq9, nil, nil, ks, &eRMZT)
+var sjCwr = s(&ijCwr, &mjCwr, nil, kT, &ejCwr)
+var s6uYD = f("ingestionJobId", &iuf87, nil, nil, ks, &e6uYD)
+var sBw5a = f("collectionId", &iqzvG, nil, nil, ks, &eBw5a)
+var st3he = f("ingestionJobName", &iQmtv, nil, nil, ks, &et3he)
+var sPNQ8 = f("status", &iDO90, nil, nil, ks, &ePNQ8)
+var s1mtL = s(&i1mtL, &m1mtL, nil, kT, &e1mtL)
+var spAbb = f("type", &iHVee, nil, nil, ks, &epAbb)
+var sjcnW = f("name", &i6xO3, nil, nil, ks, &ejcnW)
+var sLG1C = f("description", &iRw9t, nil, nil, ks, &eLG1C)
+var siibx = f("policy", &iYAeA, nil, nil, ks, &eiibx)
+var snfcq = f("clientToken", &iMQq9, nil, nil, ks, &enfcq)
+var sSd6P = s(&iSd6P, &mSd6P, nil, kT, &eSd6P)
+var sQpkK = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eQpkK)
+var sYu7A = s(&iYu7A, &mYu7A, nil, kT, &eYu7A)
+var sECYm = f("name", &inyBR, nil, nil, ks, &eECYm)
+var sJ1fE = f("standbyReplicas", &i2YjU, nil, nil, ks, &eJ1fE)
+var sHbkS = f("description", &pString, nil, nil, ks, &eHbkS)
+var sO7Dj = f("tags", &ioKcR, &moKcR, nil, kL, &eO7Dj)
+var s6CdQ = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &e6CdQ)
+var s9z0L = f("generation", &iOumO, nil, nil, ks, &e9z0L)
+var sFXYo = f("clientToken", &iMQq9, nil, nil, ks, &eFXYo)
+var sy8LC = s(&iy8LC, &my8LC, nil, kT, &ey8LC)
+var sqrt2 = f("createCollectionGroupDetail", &ifdVp, &mfdVp, nil, kT, &eqrt2)
+var sChal = s(&iChal, &mChal, nil, kT, &eChal)
+var sVx0E = f("name", &iTG4h, nil, nil, ks, &eVx0E)
+var sOlpk = f("type", &i347o, nil, nil, ks, &eOlpk)
+var sNrbr = f("description", &pString, nil, nil, ks, &eNrbr)
+var sbt8J = f("tags", &ioKcR, &moKcR, nil, kL, &ebt8J)
+var sMcoy = f("standbyReplicas", &i2YjU, nil, nil, ks, &eMcoy)
+var snl47 = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &enl47)
+var sG7Yp = f("collectionGroupName", &inyBR, nil, nil, ks, &eG7Yp)
+var sw3tp = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &ew3tp)
+var sESpJ = f("deletionProtection", &iwx3y, nil, nil, ks, &eESpJ)
+var sEZdZ = f("clientToken", &iMQq9, nil, nil, ks, &eEZdZ)
+var seHgs = s(&ieHgs, &meHgs, nil, kT, &eeHgs)
+var s2KBd = f("createCollectionDetail", &i66fv, &m66fv, nil, kT, &e2KBd)
+var stwiM = s(&itwiM, &mtwiM, nil, kT, &etwiM)
+var s7m39 = f("id", &iqzvG, nil, nil, ks, &e7m39)
+var s112p = f("indexName", &iv9iN, nil, nil, ks, &e112p)
+var sHlxp = f("indexSchema", &i2LEP, nil, nil, kd, &eHlxp)
+var sePCL = s(&iePCL, nil, nil, kT, &eePCL)
+var sL60C = s(&iL60C, &mL60C, nil, kT, &eL60C)
+var sqtQh = f("collectionId", &iqzvG, nil, nil, ks, &eqtQh)
+var sMCI0 = f("ingestionJobName", &iQmtv, nil, nil, ks, &eMCI0)
+var sd8OC = f("indexName", &id6ng, nil, nil, ks, &ed8OC)
+var slVui = f("failureIndexName", &id6ng, nil, nil, ks, &elVui)
+var s1nPc = f("source", &iyvwi, &myvwi, nil, kT, &e1nPc)
+var sH4PY = f("tags", &ioKcR, &moKcR, nil, kL, &eH4PY)
+var s1UXL = f("clientToken", &iMQq9, nil, nil, ks, &e1UXL)
+var sKlh4 = s(&iKlh4, &mKlh4, nil, kT, &eKlh4)
+var sJS99 = f("ingestionJobDetail", &itmjA, &mtmjA, nil, kT, &eJS99)
+var sNwyG = s(&iNwyG, &mNwyG, nil, kT, &eNwyG)
+var s36Q6 = f("collectionId", &iqzvG, nil, nil, ks, &e36Q6)
+var sXbIX = f("ingestionStreamName", &izgtR, nil, nil, ks, &eXbIX)
+var sfwFj = f("indexName", &id6ng, nil, nil, ks, &efwFj)
+var sKGvl = f("failureIndexName", &id6ng, nil, nil, ks, &eKGvl)
+var sU7Qx = f("source", &iNuJB, &mNuJB, nil, kT, &eU7Qx)
+var sjlhu = f("roleArn", &iRsV6, nil, nil, ks, &ejlhu)
+var s1tM1 = f("tags", &ioKcR, &moKcR, nil, kL, &e1tM1)
+var s9bFl = f("clientToken", &iMQq9, nil, nil, ks, &e9bFl)
+var s8Bnr = s(&i8Bnr, &m8Bnr, nil, kT, &e8Bnr)
+var sbHHh = f("ingestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &ebHHh)
+var sBlS0 = s(&iBlS0, &mBlS0, nil, kT, &eBlS0)
+var sPPa5 = f("type", &ifgJu, nil, nil, ks, &ePPa5)
+var sA6dr = f("name", &i6xO3, nil, nil, ks, &eA6dr)
+var seBiZ = f("description", &iRw9t, nil, nil, ks, &eeBiZ)
+var stevC = f("policy", &iYAeA, nil, nil, ks, &etevC)
+var s7WkR = f("clientToken", &iMQq9, nil, nil, ks, &e7WkR)
+var sZZCK = s(&iZZCK, &mZZCK, nil, kT, &eZZCK)
+var sT1rV = f("lifecyclePolicyDetail", &itxKo, &mtxKo, nil, kT, &eT1rV)
+var sDzfX = s(&iDzfX, &mDzfX, nil, kT, &eDzfX)
+var sHoX2 = f("type", &iIkAd, nil, nil, ks, &eHoX2)
+var s1qZl = f("name", &ihIrv, nil, nil, ks, &e1qZl)
+var svWUi = f("description", &ig1Gq, nil, nil, ks, &evWUi)
+var st7nI = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &et7nI)
+var s3clN = f("iamIdentityCenterOptions", &i0tnI, &m0tnI, nil, kT, &e3clN)
+var sZK52 = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &eZK52)
+var sCPlm = f("clientToken", &iMQq9, nil, nil, ks, &eCPlm)
+var s0Q3m = s(&i0Q3m, &m0Q3m, nil, kT, &e0Q3m)
+var sPbVB = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &ePbVB)
+var sMDK4 = s(&iMDK4, &mMDK4, nil, kT, &eMDK4)
+var srvtW = f("type", &iuljR, nil, nil, ks, &ervtW)
+var saDRP = f("name", &i6xO3, nil, nil, ks, &eaDRP)
+var sgVun = f("description", &iRw9t, nil, nil, ks, &egVun)
+var sJ3Sk = f("policy", &iYAeA, nil, nil, ks, &eJ3Sk)
+var s27YY = f("clientToken", &iMQq9, nil, nil, ks, &e27YY)
+var su5K7 = s(&iu5K7, &mu5K7, nil, kT, &eu5K7)
+var sZvcH = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &eZvcH)
+var sdFjv = s(&idFjv, &mdFjv, nil, kT, &edFjv)
+var sndrf = f("name", &iLrDx, nil, nil, ks, &endrf)
+var smp1H = f("vpcId", &ibhaQ, nil, nil, ks, &emp1H)
+var sO2Ox = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eO2Ox)
+var sQVBD = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eQVBD)
+var sYygs = f("clientToken", &iMQq9, nil, nil, ks, &eYygs)
+var s0mp6 = s(&i0mp6, &m0mp6, nil, kT, &e0mp6)
+var sjycc = f("createVpcEndpointDetail", &ibfY3, &mbfY3, nil, kT, &ejycc)
+var s371n = s(&i371n, &m371n, nil, kT, &e371n)
+var sHbSp = f("type", &iHVee, nil, nil, ks, &eHbSp)
+var sEfME = f("name", &i6xO3, nil, nil, ks, &eEfME)
+var sVCAH = f("clientToken", &iMQq9, nil, nil, ks, &eVCAH)
+var sj4Lv = s(&ij4Lv, nil, nil, kT, &ej4Lv)
+var sme6t = s(&ime6t, &mme6t, nil, kT, &eme6t)
+var syWwP = f("id", &ihYrY, nil, nil, ks, &eyWwP)
+var sOGWg = f("clientToken", &iMQq9, nil, nil, ks, &eOGWg)
+var sY5nc = s(&iY5nc, nil, nil, kT, &eY5nc)
+var sJdLx = s(&iJdLx, &mJdLx, nil, kT, &eJdLx)
+var sJgWQ = f("id", &iqzvG, nil, nil, ks, &eJgWQ)
+var sLCeI = f("clientToken", &iMQq9, nil, nil, ks, &eLCeI)
+var snqc1 = s(&inqc1, &mnqc1, nil, kT, &enqc1)
+var s2Evu = f("deleteCollectionDetail", &ibd51, &mbd51, nil, kT, &e2Evu)
+var s2mF4 = s(&i2mF4, &m2mF4, nil, kT, &e2mF4)
+var sCQDw = f("id", &iqzvG, nil, nil, ks, &eCQDw)
+var s8W9O = f("indexName", &iv9iN, nil, nil, ks, &e8W9O)
+var sgbjW = s(&igbjW, nil, nil, kT, &egbjW)
+var sx2dR = s(&ix2dR, &mx2dR, nil, kT, &ex2dR)
+var s0EhC = f("collectionId", &iqzvG, nil, nil, ks, &e0EhC)
+var stRyM = f("ingestionStreamId", &iF3yc, nil, nil, ks, &etRyM)
+var sIKDx = f("clientToken", &iMQq9, nil, nil, ks, &eIKDx)
+var sXiUE = s(&iXiUE, &mXiUE, nil, kT, &eXiUE)
+var sCmyy = f("ingestionStreamId", &iF3yc, nil, nil, ks, &eCmyy)
+var s7oAh = f("collectionId", &iqzvG, nil, nil, ks, &e7oAh)
+var sSZxJ = f("ingestionStreamName", &izgtR, nil, nil, ks, &eSZxJ)
+var s9HTA = f("status", &izpre, nil, nil, ks, &e9HTA)
+var sODyc = s(&iODyc, &mODyc, nil, kT, &eODyc)
+var sRald = f("type", &ifgJu, nil, nil, ks, &eRald)
+var sMSph = f("name", &i6xO3, nil, nil, ks, &eMSph)
+var s0r1p = f("clientToken", &iMQq9, nil, nil, ks, &e0r1p)
+var s6mO0 = s(&i6mO0, nil, nil, kT, &e6mO0)
+var sppgH = s(&ippgH, &mppgH, nil, kT, &eppgH)
+var smDbn = f("id", &iCrVr, nil, nil, ks, &emDbn)
+var sp97d = f("clientToken", &iMQq9, nil, nil, ks, &ep97d)
+var su0Do = s(&iu0Do, nil, nil, kT, &eu0Do)
+var szFeT = s(&izFeT, &mzFeT, nil, kT, &ezFeT)
+var sp20P = f("type", &iuljR, nil, nil, ks, &ep20P)
+var sRTwK = f("name", &i6xO3, nil, nil, ks, &eRTwK)
+var sodBc = f("clientToken", &iMQq9, nil, nil, ks, &eodBc)
+var sE86t = s(&iE86t, nil, nil, kT, &eE86t)
+var sjKeF = s(&ijKeF, &mjKeF, nil, kT, &ejKeF)
+var sWFyp = f("id", &iFV0Q, nil, nil, ks, &eWFyp)
+var scB40 = f("clientToken", &iMQq9, nil, nil, ks, &ecB40)
+var sOKtQ = s(&iOKtQ, &mOKtQ, nil, kT, &eOKtQ)
+var skPBW = f("deleteVpcEndpointDetail", &ix0KM, &mx0KM, nil, kT, &ekPBW)
+var sGnxC = s(&iGnxC, &mGnxC, nil, kT, &eGnxC)
+var sJofC = f("type", &iHVee, nil, nil, ks, &eJofC)
+var sxdhh = f("name", &i6xO3, nil, nil, ks, &exdhh)
+var scelH = s(&icelH, &mcelH, nil, kT, &ecelH)
+var sMgIP = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eMgIP)
+var sYi5d = s(&iYi5d, nil, nil, kT, &eYi5d)
+var sSNyc = s(&iSNyc, &mSNyc, nil, kT, &eSNyc)
+var sHGZI = f("accountSettingsDetail", &inCt4, &mnCt4, nil, kT, &eHGZI)
+var sIg7c = s(&iIg7c, &mIg7c, nil, kT, &eIg7c)
+var sR9YK = f("id", &iqzvG, nil, nil, ks, &eR9YK)
+var sugax = f("indexName", &iv9iN, nil, nil, ks, &eugax)
+var soT7w = s(&ioT7w, &moT7w, nil, kT, &eoT7w)
+var sBE6O = f("indexSchema", &i2LEP, nil, nil, kd, &eBE6O)
+var siBN4 = s(&iiBN4, &miBN4, nil, kT, &eiBN4)
+var sS349 = f("collectionId", &iqzvG, nil, nil, ks, &eS349)
+var s1fbb = f("ingestionJobId", &iuf87, nil, nil, ks, &e1fbb)
+var s2I2N = s(&i2I2N, &m2I2N, nil, kT, &e2I2N)
+var sHOWj = f("ingestionJobDetail", &itmjA, &mtmjA, nil, kT, &eHOWj)
+var szKNV = s(&izKNV, &mzKNV, nil, kT, &ezKNV)
+var s7gdL = f("collectionId", &iqzvG, nil, nil, ks, &e7gdL)
+var s2RRE = f("ingestionStreamId", &iF3yc, nil, nil, ks, &e2RRE)
+var sLUeU = s(&iLUeU, &mLUeU, nil, kT, &eLUeU)
+var s4YuV = f("ingestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &e4YuV)
+var svU4U = s(&ivU4U, nil, nil, kT, &evU4U)
+var shhF0 = s(&ihhF0, &mhhF0, nil, kT, &ehhF0)
+var s94gj = f("AccessPolicyStats", &ide8g, &mde8g, nil, kT, &e94gj)
+var svqNv = f("SecurityPolicyStats", &i8REh, &m8REh, nil, kT, &evqNv)
+var sO5SH = f("SecurityConfigStats", &iAuNg, &mAuNg, nil, kT, &eO5SH)
+var sNs9M = f("LifecyclePolicyStats", &iKZvV, &mKZvV, nil, kT, &eNs9M)
+var sdPGP = f("TotalPolicyCount", &pLong, nil, nil, kl, &edPGP)
+var sVkDH = s(&iVkDH, &mVkDH, nil, kT, &eVkDH)
+var syQo7 = f("id", &iCrVr, nil, nil, ks, &eyQo7)
+var sXdIV = s(&iXdIV, &mXdIV, nil, kT, &eXdIV)
+var s6nll = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &e6nll)
+var sxYB0 = s(&ixYB0, &mxYB0, nil, kT, &exYB0)
+var sh8oz = f("type", &iuljR, nil, nil, ks, &eh8oz)
+var sZm3Q = f("name", &i6xO3, nil, nil, ks, &eZm3Q)
+var szIin = s(&izIin, &mzIin, nil, kT, &ezIin)
+var sVsnJ = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &eVsnJ)
+var sR5fS = s(&iR5fS, &mR5fS, nil, kT, &eR5fS)
+var s02L8 = f("type", &iHVee, nil, nil, ks, &e02L8)
+var s1689 = f("resource", &izSRN, &mzSRN, nil, kL, &e1689)
+var spT4L = f("nextToken", &pString, nil, nil, ks, &epT4L)
+var szcly = f("maxResults", &pInteger, nil, nil, ki, &ezcly)
+var se239 = s(&ie239, &me239, nil, kT, &ee239)
+var sYXhm = f("accessPolicySummaries", &iOs40, &mOs40, nil, kL, &eYXhm)
+var sendz = f("nextToken", &pString, nil, nil, ks, &eendz)
+var sGyCE = s(&iGyCE, &mGyCE, nil, kT, &eGyCE)
+var svHQK = f("nextToken", &pString, nil, nil, ks, &evHQK)
+var skCLh = f("maxResults", &pInteger, nil, nil, ki, &ekCLh)
+var sbkon = s(&ibkon, &mbkon, nil, kT, &ebkon)
+var sRptL = f("collectionGroupSummaries", &ixO9L, &mxO9L, nil, kL, &eRptL)
+var sQ2CX = f("nextToken", &pString, nil, nil, ks, &eQ2CX)
+var sHjfX = s(&iHjfX, &mHjfX, nil, kT, &eHjfX)
+var sWUWE = f("collectionFilters", &iA2jz, &mA2jz, nil, kT, &eWUWE)
+var sNWfc = f("nextToken", &pString, nil, nil, ks, &eNWfc)
+var sJhdh = f("maxResults", &pInteger, nil, nil, ki, &eJhdh)
+var sJnS4 = s(&iJnS4, &mJnS4, nil, kT, &eJnS4)
+var sbasl = f("collectionSummaries", &igXgZ, &mgXgZ, nil, kL, &ebasl)
+var sqeCD = f("nextToken", &pString, nil, nil, ks, &eqeCD)
+var seIeJ = s(&ieIeJ, &meIeJ, nil, kT, &eeIeJ)
+var smHQq = f("collectionId", &iqzvG, nil, nil, ks, &emHQq)
+var s6aw2 = f("nextToken", &pString, nil, nil, ks, &e6aw2)
+var s9JqZ = f("maxResults", &pInteger, nil, nil, ki, &e9JqZ)
+var sxJ2s = s(&ixJ2s, &mxJ2s, nil, kT, &exJ2s)
+var sd896 = f("ingestionJobSummaries", &ix1u5, &mx1u5, nil, kL, &ed896)
+var sQdIf = f("nextToken", &pString, nil, nil, ks, &eQdIf)
+var sKK6O = s(&iKK6O, &mKK6O, nil, kT, &eKK6O)
+var sSbAn = f("collectionId", &iqzvG, nil, nil, ks, &eSbAn)
+var sobeE = f("nextToken", &pString, nil, nil, ks, &eobeE)
+var sfohh = f("maxResults", &pInteger, nil, nil, ki, &efohh)
+var sHVaI = s(&iHVaI, &mHVaI, nil, kT, &eHVaI)
+var smWu9 = f("ingestionStreamSummaries", &i2LC7, &m2LC7, nil, kL, &emWu9)
+var sIoTC = f("nextToken", &pString, nil, nil, ks, &eIoTC)
+var sYPsa = s(&iYPsa, &mYPsa, nil, kT, &eYPsa)
+var sjpk8 = f("type", &ifgJu, nil, nil, ks, &ejpk8)
+var st82L = f("resources", &i9hR8, &m9hR8, nil, kL, &et82L)
+var svTmK = f("nextToken", &pString, nil, nil, ks, &evTmK)
+var sUcAD = f("maxResults", &pInteger, nil, nil, ki, &eUcAD)
+var sPy5d = s(&iPy5d, &mPy5d, nil, kT, &ePy5d)
+var sDS6j = f("lifecyclePolicySummaries", &ixPSa, &mxPSa, nil, kL, &eDS6j)
+var sjjEB = f("nextToken", &pString, nil, nil, ks, &ejjEB)
+var sk74V = s(&ik74V, &mk74V, nil, kT, &ek74V)
+var s5vgH = f("type", &iIkAd, nil, nil, ks, &e5vgH)
+var saerx = f("nextToken", &pString, nil, nil, ks, &eaerx)
+var ssQ3Z = f("maxResults", &pInteger, nil, nil, ki, &esQ3Z)
+var s0KRu = s(&i0KRu, &m0KRu, nil, kT, &e0KRu)
+var sDio5 = f("securityConfigSummaries", &iC2eJ, &mC2eJ, nil, kL, &eDio5)
+var s6xEd = f("nextToken", &pString, nil, nil, ks, &e6xEd)
+var s3juf = s(&i3juf, &m3juf, nil, kT, &e3juf)
+var shmNz = f("type", &iuljR, nil, nil, ks, &ehmNz)
+var sGQQr = f("resource", &izSRN, &mzSRN, nil, kL, &eGQQr)
+var sxcJP = f("nextToken", &pString, nil, nil, ks, &excJP)
+var sdlql = f("maxResults", &pInteger, nil, nil, ki, &edlql)
+var syUig = s(&iyUig, &myUig, nil, kT, &eyUig)
+var sYpHN = f("securityPolicySummaries", &ijjEM, &mjjEM, nil, kL, &eYpHN)
+var scwjc = f("nextToken", &pString, nil, nil, ks, &ecwjc)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kL, &eHWdi)
+var sOKsb = s(&iOKsb, &mOKsb, nil, kT, &eOKsb)
+var sxTQO = f("vpcEndpointFilters", &iUKZd, &mUKZd, nil, kT, &exTQO)
+var sJk8y = f("nextToken", &pString, nil, nil, ks, &eJk8y)
+var skpRK = f("maxResults", &pInteger, nil, nil, ki, &ekpRK)
+var sEQr3 = s(&iEQr3, &mEQr3, nil, kT, &eEQr3)
+var sY2Ay = f("vpcEndpointSummaries", &iz3Yl, &mz3Yl, nil, kL, &eY2Ay)
+var soasW = f("nextToken", &pString, nil, nil, ks, &eoasW)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spg53 = s(&ipg53, &mpg53, nil, kT, &epg53)
+var sc6gd = f("type", &iHVee, nil, nil, ks, &ec6gd)
+var sgevs = f("name", &i6xO3, nil, nil, ks, &egevs)
+var s5eQD = f("policyVersion", &iqyW2, nil, nil, ks, &e5eQD)
+var sTlQh = f("description", &iRw9t, nil, nil, ks, &eTlQh)
+var sHzzb = f("policy", &iYAeA, nil, nil, ks, &eHzzb)
+var spUIZ = f("clientToken", &iMQq9, nil, nil, ks, &epUIZ)
+var sUHym = s(&iUHym, &mUHym, nil, kT, &eUHym)
+var sOoSO = f("accessPolicyDetail", &irVuz, &mrVuz, nil, kT, &eOoSO)
+var sLzh3 = s(&iLzh3, &mLzh3, nil, kT, &eLzh3)
+var sBO5Z = f("capacityLimits", &iW5lR, &mW5lR, nil, kT, &eBO5Z)
+var sXhXD = s(&iXhXD, &mXhXD, nil, kT, &eXhXD)
+var sbcUE = f("accountSettingsDetail", &inCt4, &mnCt4, nil, kT, &ebcUE)
+var sIelz = s(&iIelz, &mIelz, nil, kT, &eIelz)
+var scmh0 = f("id", &ihYrY, nil, nil, ks, &ecmh0)
+var sl4lB = f("description", &pString, nil, nil, ks, &el4lB)
+var sAAVp = f("capacityLimits", &iiv5b, &miv5b, nil, kT, &eAAVp)
+var smIQO = f("clientToken", &iMQq9, nil, nil, ks, &emIQO)
+var sR8t6 = s(&iR8t6, &mR8t6, nil, kT, &eR8t6)
+var sJFXp = f("updateCollectionGroupDetail", &ix0t2, &mx0t2, nil, kT, &eJFXp)
+var sF4NJ = s(&iF4NJ, &mF4NJ, nil, kT, &eF4NJ)
+var sqxTD = f("id", &iqzvG, nil, nil, ks, &eqxTD)
+var ssJpv = f("description", &pString, nil, nil, ks, &esJpv)
+var sJLrN = f("vectorOptions", &iWd4l, &mWd4l, nil, kT, &eJLrN)
+var sKKfi = f("deletionProtection", &iwx3y, nil, nil, ks, &eKKfi)
+var sgMrp = f("encryptionConfig", &i1Y4n, &m1Y4n, nil, kT, &egMrp)
+var sF7qm = f("clientToken", &iMQq9, nil, nil, ks, &eF7qm)
+var stX3x = s(&itX3x, &mtX3x, nil, kT, &etX3x)
+var sLAt1 = f("updateCollectionDetail", &ifjVt, &mfjVt, nil, kT, &eLAt1)
+var sd2sR = s(&id2sR, &md2sR, nil, kT, &ed2sR)
+var s294R = f("id", &iqzvG, nil, nil, ks, &e294R)
+var sN0ky = f("indexName", &iv9iN, nil, nil, ks, &eN0ky)
+var swYHB = f("indexSchema", &i2LEP, nil, nil, kd, &ewYHB)
+var sZ9WD = s(&iZ9WD, nil, nil, kT, &eZ9WD)
+var sCCtm = s(&iCCtm, &mCCtm, nil, kT, &eCCtm)
+var sZTxb = f("type", &ifgJu, nil, nil, ks, &eZTxb)
+var s3lpe = f("name", &i6xO3, nil, nil, ks, &e3lpe)
+var syfgx = f("policyVersion", &iqyW2, nil, nil, ks, &eyfgx)
+var s3Jwh = f("description", &iRw9t, nil, nil, ks, &e3Jwh)
+var sCEJX = f("policy", &iYAeA, nil, nil, ks, &eCEJX)
+var ss9RE = f("clientToken", &iMQq9, nil, nil, ks, &es9RE)
+var sdv1j = s(&idv1j, &mdv1j, nil, kT, &edv1j)
+var sjzk2 = f("lifecyclePolicyDetail", &itxKo, &mtxKo, nil, kT, &ejzk2)
+var sE1PV = s(&iE1PV, &mE1PV, nil, kT, &eE1PV)
+var smwsd = f("id", &iCrVr, nil, nil, ks, &emwsd)
+var sococ = f("configVersion", &iqyW2, nil, nil, ks, &eococ)
+var szb0b = f("description", &ig1Gq, nil, nil, ks, &ezb0b)
+var s1I5A = f("samlOptions", &i59Ba, &m59Ba, nil, kT, &e1I5A)
+var s1gv8 = f("iamIdentityCenterOptionsUpdates", &iuFzp, &muFzp, nil, kT, &e1gv8)
+var s2FaS = f("iamFederationOptions", &imKAa, &mmKAa, nil, kT, &e2FaS)
+var sTvFU = f("clientToken", &iMQq9, nil, nil, ks, &eTvFU)
+var sAtiY = s(&iAtiY, &mAtiY, nil, kT, &eAtiY)
+var ssvGF = f("securityConfigDetail", &iKZeR, &mKZeR, nil, kT, &esvGF)
+var s1uv4 = s(&i1uv4, &m1uv4, nil, kT, &e1uv4)
+var sMCLJ = f("type", &iuljR, nil, nil, ks, &eMCLJ)
+var sMm8o = f("name", &i6xO3, nil, nil, ks, &eMm8o)
+var stWCm = f("policyVersion", &iqyW2, nil, nil, ks, &etWCm)
+var sJhie = f("description", &iRw9t, nil, nil, ks, &eJhie)
+var sNMlT = f("policy", &iYAeA, nil, nil, ks, &eNMlT)
+var s5ayG = f("clientToken", &iMQq9, nil, nil, ks, &e5ayG)
+var sE5Gs = s(&iE5Gs, &mE5Gs, nil, kT, &eE5Gs)
+var s8EEV = f("securityPolicyDetail", &iMTov, &mMTov, nil, kT, &e8EEV)
+var sXecD = s(&iXecD, &mXecD, nil, kT, &eXecD)
+var s3kqg = f("id", &iFV0Q, nil, nil, ks, &e3kqg)
+var sB8ME = f("addSubnetIds", &iOzZV, &mOzZV, nil, kL, &eB8ME)
+var sJq6V = f("removeSubnetIds", &iOzZV, &mOzZV, nil, kL, &eJq6V)
+var s3l2B = f("addSecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e3l2B)
+var suEwr = f("removeSecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &euEwr)
+var sn8vL = f("clientToken", &iMQq9, nil, nil, ks, &en8vL)
+var sVbDq = s(&iVbDq, &mVbDq, nil, kT, &eVbDq)
+var s2hgU = f("UpdateVpcEndpointDetail", &i2EW6, &m2EW6, nil, kT, &e2hgU)
+
+var BatchGetCollection = &shy7J
+
+var BatchGetCollectionGroup = &sqr0D
+
+var BatchGetEffectiveLifecyclePolicy = &sFDhA
+
+var BatchGetLifecyclePolicy = &sW8xW
+
+var BatchGetVpcEndpoint = &sWD45
+
+var CancelIngestionJob = &sqyoT
+
+var CreateAccessPolicy = &s8jHK
+
+var CreateCollection = &ssuqx
+
+var CreateCollectionGroup = &snG7B
+
+var CreateIndex = &s9Wwg
+
+var CreateIngestionJob = &sBn6u
+
+var CreateIngestionStream = &s76St
+
+var CreateLifecyclePolicy = &sAMqP
+
+var CreateSecurityConfig = &sFqhJ
+
+var CreateSecurityPolicy = &sz8kU
+
+var CreateVpcEndpoint = &s7MPx
+
+var DeleteAccessPolicy = &svROr
+
+var DeleteCollection = &sS2SV
+
+var DeleteCollectionGroup = &sjaIZ
+
+var DeleteIndex = &scWTi
+
+var DeleteIngestionStream = &soh7M
+
+var DeleteLifecyclePolicy = &stbPW
+
+var DeleteSecurityConfig = &sRit7
+
+var DeleteSecurityPolicy = &sKw2l
+
+var DeleteVpcEndpoint = &sHqu7
+
+var GetAccessPolicy = &sEFQ1
+
+var GetAccountSettings = &s8p2r
+
+var GetIndex = &shCKr
+
+var GetIngestionJob = &szmnj
+
+var GetIngestionStream = &sr4nm
+
+var GetPoliciesStats = &selBi
+
+var GetSecurityConfig = &se04V
+
+var GetSecurityPolicy = &s1qbg
+
+var ListAccessPolicies = &slSGa
+
+var ListCollectionGroups = &sfIJx
+
+var ListCollections = &s2r5S
+
+var ListIngestionJobs = &sfp2l
+
+var ListIngestionStreams = &sJBMc
+
+var ListLifecyclePolicies = &sfyC2
+
+var ListSecurityConfigs = &ssne7
+
+var ListSecurityPolicies = &sqaqJ
+
+var ListTagsForResource = &sM9Sf
+
+var ListVpcEndpoints = &shmpS
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccessPolicy = &sYFoU
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateCollection = &sPwnU
+
+var UpdateCollectionGroup = &sWjFI
+
+var UpdateIndex = &s6j6D
+
+var UpdateLifecyclePolicy = &syLfA
+
+var UpdateSecurityConfig = &slaVT
+
+var UpdateSecurityPolicy = &sNT74
+
+var UpdateVpcEndpoint = &skpVu
+
+var _OpenSearchServerless = &sXwPu
+
+var AccessPolicyDetail = &srVuz
+var AccessPolicyDetail_type = &ssLlL
+var AccessPolicyDetail_name = &sfZCy
+var AccessPolicyDetail_policyVersion = &sIZOt
+var AccessPolicyDetail_description = &skI22
+var AccessPolicyDetail_policy = &sqvDu
+var AccessPolicyDetail_createdDate = &s8VPp
+var AccessPolicyDetail_lastModifiedDate = &sa8OC
+
+var AccessPolicyStats = &sde8g
+var AccessPolicyStats_DataPolicyCount = &srtFO
+
+var _AccessPolicySummaries = &sOs40
+var _AccessPolicySummaries_member = &sOY6X
+
+var AccessPolicySummary = &sIUqY
+var AccessPolicySummary_type = &sO8ji
+var AccessPolicySummary_name = &s1BCB
+var AccessPolicySummary_policyVersion = &srkJZ
+var AccessPolicySummary_description = &slYzU
+var AccessPolicySummary_createdDate = &sIywH
+var AccessPolicySummary_lastModifiedDate = &s1c8Y
+
+var _AccessPolicyType = &sHVee
+
+var AccountSettingsDetail = &snCt4
+var AccountSettingsDetail_capacityLimits = &s5PzQ
+
+var _Arn = &sc9eP
+
+var _AutoscalingStatus = &swaz7
+
+var _BucketOwnerAccountId = &sG4o4
+
+var CapacityDetails = &swtvX
+var CapacityDetails_capacityInOcu = &suBDE
+var CapacityDetails_autoscalingStatus = &s0tTD
+
+var CapacityLimits = &sW5lR
+var CapacityLimits_maxIndexingCapacityInOCU = &sROxg
+var CapacityLimits_maxSearchCapacityInOCU = &sMCjT
+
+var _ClientToken = &sMQq9
+
+var CollectionDetail = &sOmOu
+var CollectionDetail_id = &sMpAy
+var CollectionDetail_name = &sWMfT
+var CollectionDetail_status = &sh5Mr
+var CollectionDetail_type = &sarlp
+var CollectionDetail_description = &sEkWC
+var CollectionDetail_arn = &sjUTg
+var CollectionDetail_kmsKeyArn = &sAtlP
+var CollectionDetail_standbyReplicas = &stDgc
+var CollectionDetail_deletionProtection = &sahab
+var CollectionDetail_vectorOptions = &s2v4B
+var CollectionDetail_createdDate = &sjrIo
+var CollectionDetail_lastModifiedDate = &sjrh1
+var CollectionDetail_collectionEndpoint = &sggjx
+var CollectionDetail_dashboardEndpoint = &swGZC
+var CollectionDetail_fipsEndpoints = &sr29g
+var CollectionDetail_failureCode = &s8YTI
+var CollectionDetail_failureMessage = &sRlcc
+var CollectionDetail_collectionGroupName = &swwLB
+
+var _CollectionDetails = &sbe67
+var _CollectionDetails_member = &sGA8Z
+
+var CollectionErrorDetail = &sb2QP
+var CollectionErrorDetail_id = &s0nRW
+var CollectionErrorDetail_name = &sjCTs
+var CollectionErrorDetail_errorMessage = &srqBz
+var CollectionErrorDetail_errorCode = &sF3wt
+
+var _CollectionErrorDetails = &sEbsQ
+var _CollectionErrorDetails_member = &sxRnW
+
+var CollectionFilters = &sA2jz
+var CollectionFilters_name = &s6EVw
+var CollectionFilters_status = &sFJEp
+var CollectionFilters_collectionGroupName = &scyKC
+
+var CollectionGroupCapacityLimits = &siv5b
+var CollectionGroupCapacityLimits_maxIndexingCapacityInOCU = &sJYKR
+var CollectionGroupCapacityLimits_maxSearchCapacityInOCU = &sTmp8
+var CollectionGroupCapacityLimits_minIndexingCapacityInOCU = &sNSk2
+var CollectionGroupCapacityLimits_minSearchCapacityInOCU = &sAXiE
+
+var CollectionGroupDetail = &s7xwA
+var CollectionGroupDetail_id = &sAmrY
+var CollectionGroupDetail_arn = &spBkQ
+var CollectionGroupDetail_name = &sOXaC
+var CollectionGroupDetail_standbyReplicas = &siGIM
+var CollectionGroupDetail_description = &su4P5
+var CollectionGroupDetail_tags = &st3Xs
+var CollectionGroupDetail_createdDate = &sjWjE
+var CollectionGroupDetail_capacityLimits = &s6f9k
+var CollectionGroupDetail_currentCapacity = &saiyq
+var CollectionGroupDetail_numberOfCollections = &sD3Bl
+var CollectionGroupDetail_generation = &sGftr
+
+var _CollectionGroupDetails = &sBHuW
+var _CollectionGroupDetails_member = &sbkDS
+
+var CollectionGroupErrorDetail = &sw05g
+var CollectionGroupErrorDetail_id = &sVNEY
+var CollectionGroupErrorDetail_name = &sFqnJ
+var CollectionGroupErrorDetail_errorMessage = &s2Nxi
+var CollectionGroupErrorDetail_errorCode = &slhzf
+
+var _CollectionGroupErrorDetails = &sIGzN
+var _CollectionGroupErrorDetails_member = &sN1Xi
+
+var _CollectionGroupId = &shYrY
+
+var _CollectionGroupIds = &srTQk
+var _CollectionGroupIds_member = &sgWI4
+
+var _CollectionGroupMaxIndexingCapacityValue = &sa487
+
+var _CollectionGroupMaxSearchCapacityValue = &syOEX
+
+var _CollectionGroupMinIndexingCapacityValue = &ss1O2
+
+var _CollectionGroupMinSearchCapacityValue = &sDQxi
+
+var _CollectionGroupName = &snyBR
+
+var _CollectionGroupNames = &sDmZz
+var _CollectionGroupNames_member = &sofUQ
+
+var _CollectionGroupSummaries = &sxO9L
+var _CollectionGroupSummaries_member = &slW0h
+
+var CollectionGroupSummary = &sBWjY
+var CollectionGroupSummary_id = &sHC0i
+var CollectionGroupSummary_arn = &sO70n
+var CollectionGroupSummary_name = &sUGZW
+var CollectionGroupSummary_numberOfCollections = &sLHuO
+var CollectionGroupSummary_createdDate = &snP6O
+var CollectionGroupSummary_capacityLimits = &sIjBU
+var CollectionGroupSummary_generation = &sb7bh
+
+var _CollectionId = &sqzvG
+
+var _CollectionIds = &sOhlX
+var _CollectionIds_member = &seEIH
+
+var _CollectionName = &sTG4h
+
+var _CollectionNames = &s91bN
+var _CollectionNames_member = &sLfeE
+
+var _CollectionStatus = &sabVa
+
+var _CollectionSummaries = &sgXgZ
+var _CollectionSummaries_member = &sttZ7
+
+var CollectionSummary = &sBV2B
+var CollectionSummary_id = &sbwU4
+var CollectionSummary_name = &sco8n
+var CollectionSummary_status = &sRcDQ
+var CollectionSummary_arn = &s3sVf
+var CollectionSummary_kmsKeyArn = &sMzZa
+var CollectionSummary_collectionGroupName = &s9RQ3
+
+var _CollectionType = &s347o
+
+var _ConfigDescription = &sg1Gq
+
+var _ConfigName = &shIrv
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateCollectionDetail = &s66fv
+var CreateCollectionDetail_id = &sFq70
+var CreateCollectionDetail_name = &slRun
+var CreateCollectionDetail_status = &sVIOU
+var CreateCollectionDetail_type = &sRzMe
+var CreateCollectionDetail_description = &s2LLV
+var CreateCollectionDetail_arn = &styaj
+var CreateCollectionDetail_kmsKeyArn = &sY0h7
+var CreateCollectionDetail_standbyReplicas = &sk20w
+var CreateCollectionDetail_deletionProtection = &sChb0
+var CreateCollectionDetail_vectorOptions = &sww75
+var CreateCollectionDetail_createdDate = &sgJDX
+var CreateCollectionDetail_lastModifiedDate = &sG2eM
+var CreateCollectionDetail_collectionGroupName = &soUJe
+
+var CreateCollectionGroupDetail = &sfdVp
+var CreateCollectionGroupDetail_id = &sUJ6H
+var CreateCollectionGroupDetail_arn = &sojOF
+var CreateCollectionGroupDetail_name = &spo9b
+var CreateCollectionGroupDetail_standbyReplicas = &synO3
+var CreateCollectionGroupDetail_description = &sU208
+var CreateCollectionGroupDetail_tags = &sOQJr
+var CreateCollectionGroupDetail_createdDate = &swfyo
+var CreateCollectionGroupDetail_capacityLimits = &swekG
+var CreateCollectionGroupDetail_generation = &sck7H
+
+var CreateIamIdentityCenterConfigOptions = &s0tnI
+var CreateIamIdentityCenterConfigOptions_instanceArn = &sHfQt
+var CreateIamIdentityCenterConfigOptions_userAttribute = &sr9xB
+var CreateIamIdentityCenterConfigOptions_groupAttribute = &s8fw1
+
+var CreateVpcEndpointDetail = &sbfY3
+var CreateVpcEndpointDetail_id = &smgq9
+var CreateVpcEndpointDetail_name = &seAWY
+var CreateVpcEndpointDetail_status = &sHOOJ
+
+var CurrentCapacity = &sU4wZ
+var CurrentCapacity_search = &sLedi
+var CurrentCapacity_indexing = &s7V3p
+
+var DeleteCollectionDetail = &sbd51
+var DeleteCollectionDetail_id = &seK39
+var DeleteCollectionDetail_name = &sVubm
+var DeleteCollectionDetail_status = &szZHV
+var DeleteCollectionDetail_deletionProtection = &suJow
+
+var DeleteVpcEndpointDetail = &sx0KM
+var DeleteVpcEndpointDetail_id = &sRl67
+var DeleteVpcEndpointDetail_name = &sXiUg
+var DeleteVpcEndpointDetail_status = &s39ZD
+
+var _DeletionProtection = &swx3y
+
+var EffectiveLifecyclePolicyDetail = &swfuS
+var EffectiveLifecyclePolicyDetail_type = &stPvk
+var EffectiveLifecyclePolicyDetail_resource = &sWZWr
+var EffectiveLifecyclePolicyDetail_policyName = &sMiGg
+var EffectiveLifecyclePolicyDetail_resourceType = &sdyMH
+var EffectiveLifecyclePolicyDetail_retentionPeriod = &sCCHK
+var EffectiveLifecyclePolicyDetail_noMinRetentionPeriod = &sGoPY
+
+var _EffectiveLifecyclePolicyDetails = &sje7w
+var _EffectiveLifecyclePolicyDetails_member = &svG1u
+
+var EffectiveLifecyclePolicyErrorDetail = &s1QQv
+var EffectiveLifecyclePolicyErrorDetail_type = &sJfM9
+var EffectiveLifecyclePolicyErrorDetail_resource = &sJsso
+var EffectiveLifecyclePolicyErrorDetail_errorMessage = &sJLUs
+var EffectiveLifecyclePolicyErrorDetail_errorCode = &sexfh
+
+var _EffectiveLifecyclePolicyErrorDetails = &s84AR
+var _EffectiveLifecyclePolicyErrorDetails_member = &sCUdG
+
+var EncryptionConfig = &s1Y4n
+var EncryptionConfig_aWSOwnedKey = &sOC0b
+var EncryptionConfig_kmsKeyArn = &s7k3m
+
+var FipsEndpoints = &sRuuf
+var FipsEndpoints_collectionEndpoint = &sJTzA
+var FipsEndpoints_dashboardEndpoint = &sSfWI
+
+var IamFederationConfigOptions = &smKAa
+var IamFederationConfigOptions_groupAttribute = &sNMSw
+var IamFederationConfigOptions_userAttribute = &sZySi
+
+var _iamFederationGroupAttribute = &svPlw
+
+var _iamFederationUserAttribute = &sFGuI
+
+var _IamIdentityCenterApplicationArn = &sBe6N
+
+var IamIdentityCenterConfigOptions = &sSg7g
+var IamIdentityCenterConfigOptions_instanceArn = &spWLb
+var IamIdentityCenterConfigOptions_applicationArn = &sdMgw
+var IamIdentityCenterConfigOptions_applicationName = &sqrcj
+var IamIdentityCenterConfigOptions_applicationDescription = &soIMl
+var IamIdentityCenterConfigOptions_userAttribute = &slpvB
+var IamIdentityCenterConfigOptions_groupAttribute = &s6VnX
+
+var _IamIdentityCenterGroupAttribute = &sZ3tw
+
+var _IamIdentityCenterInstanceArn = &sOyHa
+
+var _IamIdentityCenterUserAttribute = &sn1iu
+
+var _IndexingCapacityValue = &s35H7
+
+var _IndexName = &sv9iN
+
+var _IndexSchema = &s2LEP
+
+var IngestionAlert = &s1yCp
+var IngestionAlert_code = &s3u8G
+var IngestionAlert_message = &smoq4
+
+var _IngestionAlertCode = &sE2KF
+
+var _IngestionAlerts = &s8skW
+var _IngestionAlerts_member = &sLfYM
+
+var _IngestionFailureCode = &sTv3Y
+
+var IngestionFailureReason = &sdDFo
+var IngestionFailureReason_code = &sR0xN
+var IngestionFailureReason_message = &sCL9E
+
+var _IngestionFailureReasons = &sog4x
+var _IngestionFailureReasons_member = &sJd6R
+
+var _IngestionIndexName = &sd6ng
+
+var IngestionJobDetail = &stmjA
+var IngestionJobDetail_ingestionJobId = &s4Dv9
+var IngestionJobDetail_arn = &s11dA
+var IngestionJobDetail_collectionId = &s90M8
+var IngestionJobDetail_ingestionJobName = &sHoVa
+var IngestionJobDetail_indexName = &swXLW
+var IngestionJobDetail_failureIndexName = &sBRWz
+var IngestionJobDetail_source = &sCQWJ
+var IngestionJobDetail_status = &sow2Q
+var IngestionJobDetail_state = &ssvCj
+var IngestionJobDetail_statistics = &soC8S
+var IngestionJobDetail_revision = &skFEK
+var IngestionJobDetail_createdAt = &soOsE
+var IngestionJobDetail_updatedAt = &s3eOZ
+var IngestionJobDetail_failureReasons = &szy3D
+var IngestionJobDetail_activeAlerts = &sX0nH
+
+var _IngestionJobId = &suf87
+
+var _IngestionJobName = &sQmtv
+
+var _IngestionJobResourceArn = &s31Wg
+
+var IngestionJobS3Source = &sAcEe
+var IngestionJobS3Source_bucket = &sWk6O
+var IngestionJobS3Source_bucketOwnerAccountId = &sbVE2
+var IngestionJobS3Source_keyPrefix = &sPsqL
+
+var IngestionJobSource = &syvwi
+var IngestionJobSource_s3 = &sTHPP
+
+var _IngestionJobStatus = &sDO90
+
+var _IngestionJobSummaries = &sx1u5
+var _IngestionJobSummaries_member = &sZAG5
+
+var IngestionJobSummary = &syYn1
+var IngestionJobSummary_ingestionJobId = &sNiML
+var IngestionJobSummary_arn = &sYACD
+var IngestionJobSummary_ingestionJobName = &szHfR
+var IngestionJobSummary_indexName = &srfuB
+var IngestionJobSummary_status = &sLa2P
+var IngestionJobSummary_createdAt = &sggPL
+var IngestionJobSummary_updatedAt = &slLoU
+
+var _IngestionState = &sGMpK
+
+var IngestionStatistics = &sm0Yk
+var IngestionStatistics_s3 = &srgkm
+
+var IngestionStreamDetail = &sBvsg
+var IngestionStreamDetail_ingestionStreamId = &sh7x8
+var IngestionStreamDetail_arn = &sMY8q
+var IngestionStreamDetail_collectionId = &snlkF
+var IngestionStreamDetail_ingestionStreamName = &sJHik
+var IngestionStreamDetail_indexName = &seusY
+var IngestionStreamDetail_failureIndexName = &sl3vd
+var IngestionStreamDetail_source = &s4BWH
+var IngestionStreamDetail_roleArn = &sWlvf
+var IngestionStreamDetail_status = &sL7Gw
+var IngestionStreamDetail_state = &svtu8
+var IngestionStreamDetail_statistics = &soZyy
+var IngestionStreamDetail_revision = &sa1HX
+var IngestionStreamDetail_createdAt = &sUZFv
+var IngestionStreamDetail_updatedAt = &sB9uU
+var IngestionStreamDetail_failureReasons = &sPE3z
+var IngestionStreamDetail_activeAlerts = &sQa9l
+
+var _IngestionStreamId = &sF3yc
+
+var _IngestionStreamName = &szgtR
+
+var _IngestionStreamResourceArn = &sWhd3
+
+var IngestionStreamS3Source = &sm9qb
+var IngestionStreamS3Source_sqsArn = &sEgGt
+var IngestionStreamS3Source_buckets = &sgWOk
+
+var IngestionStreamSource = &sNuJB
+var IngestionStreamSource_s3 = &sGQpJ
+
+var _IngestionStreamStatus = &szpre
+
+var _IngestionStreamSummaries = &s2LC7
+var _IngestionStreamSummaries_member = &s2Vvw
+
+var IngestionStreamSummary = &syaa9
+var IngestionStreamSummary_ingestionStreamId = &sR8IP
+var IngestionStreamSummary_arn = &sNTcG
+var IngestionStreamSummary_ingestionStreamName = &sXBjA
+var IngestionStreamSummary_indexName = &sGqPR
+var IngestionStreamSummary_status = &slLoT
+var IngestionStreamSummary_createdAt = &s3I1d
+var IngestionStreamSummary_updatedAt = &scho7
+
+var _InitialScan = &sIVMh
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LifecyclePolicyDetail = &stxKo
+var LifecyclePolicyDetail_type = &sUkkn
+var LifecyclePolicyDetail_name = &s9YcG
+var LifecyclePolicyDetail_policyVersion = &scKxD
+var LifecyclePolicyDetail_description = &sza0O
+var LifecyclePolicyDetail_policy = &s5WYd
+var LifecyclePolicyDetail_createdDate = &sJkoj
+var LifecyclePolicyDetail_lastModifiedDate = &sLsmF
+
+var _LifecyclePolicyDetails = &sWbm8
+var _LifecyclePolicyDetails_member = &sD2NG
+
+var LifecyclePolicyErrorDetail = &solGm
+var LifecyclePolicyErrorDetail_type = &s3RxD
+var LifecyclePolicyErrorDetail_name = &sc0ZN
+var LifecyclePolicyErrorDetail_errorMessage = &s774o
+var LifecyclePolicyErrorDetail_errorCode = &sfwB1
+
+var _LifecyclePolicyErrorDetails = &sZdaL
+var _LifecyclePolicyErrorDetails_member = &sbd9Q
+
+var LifecyclePolicyIdentifier = &stcQm
+var LifecyclePolicyIdentifier_type = &s7kng
+var LifecyclePolicyIdentifier_name = &s30oL
+
+var _LifecyclePolicyIdentifiers = &sjLBk
+var _LifecyclePolicyIdentifiers_member = &so7Le
+
+var LifecyclePolicyResourceIdentifier = &sbVRK
+var LifecyclePolicyResourceIdentifier_type = &sWTnW
+var LifecyclePolicyResourceIdentifier_resource = &sWU1F
+
+var _LifecyclePolicyResourceIdentifiers = &sdSGr
+var _LifecyclePolicyResourceIdentifiers_member = &sfTbX
+
+var LifecyclePolicyStats = &sKZvV
+var LifecyclePolicyStats_RetentionPolicyCount = &spnsr
+
+var _LifecyclePolicySummaries = &sxPSa
+var _LifecyclePolicySummaries_member = &sWk5d
+
+var LifecyclePolicySummary = &skbLk
+var LifecyclePolicySummary_type = &sWX4h
+var LifecyclePolicySummary_name = &sfEIu
+var LifecyclePolicySummary_policyVersion = &se6r6
+var LifecyclePolicySummary_description = &sIh28
+var LifecyclePolicySummary_createdDate = &sdfqc
+var LifecyclePolicySummary_lastModifiedDate = &shLjS
+
+var _LifecyclePolicyType = &sfgJu
+
+var _LifecycleResource = &sp5vm
+
+var _LifecycleResourceFilter = &s9hR8
+var _LifecycleResourceFilter_member = &sMU1e
+
+var OcuLimitExceededException = &spgqE
+var OcuLimitExceededException_message = &sZoVW
+
+var _openSearchServerlessEntityId = &s2dUg
+
+var _PolicyDescription = &sRw9t
+
+var _PolicyDocument = &sYAeA
+
+var _PolicyName = &s6xO3
+
+var _PolicyVersion = &sqyW2
+
+var _Resource = &syLCJ
+
+var _ResourceFilter = &szSRN
+var _ResourceFilter_member = &sUQ8d
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _ResourceType = &sgfo9
+
+var _RoleArn = &sRsV6
+
+var _S3BucketNameOrArn = &sLsjj
+
+var S3Statistics = &sc3x4
+var S3Statistics_objectsDiscovered = &s2ah5
+var S3Statistics_objectsIngested = &sYfh0
+var S3Statistics_objectsFailed = &sX3BO
+
+var SamlConfigOptions = &s59Ba
+var SamlConfigOptions_metadata = &sDVwW
+var SamlConfigOptions_userAttribute = &s4jSi
+var SamlConfigOptions_groupAttribute = &sr88x
+var SamlConfigOptions_openSearchServerlessEntityId = &syBGm
+var SamlConfigOptions_sessionTimeout = &sACoX
+
+var _samlGroupAttribute = &s39mb
+
+var _samlMetadata = &sOP58
+
+var _samlUserAttribute = &sMvaU
+
+var _SearchCapacityValue = &sbFKJ
+
+var SecurityConfigDetail = &sKZeR
+var SecurityConfigDetail_id = &sUR0x
+var SecurityConfigDetail_type = &sZi5n
+var SecurityConfigDetail_configVersion = &s1OZR
+var SecurityConfigDetail_description = &sPa5c
+var SecurityConfigDetail_samlOptions = &skiw9
+var SecurityConfigDetail_iamIdentityCenterOptions = &slXWa
+var SecurityConfigDetail_iamFederationOptions = &sDGCK
+var SecurityConfigDetail_createdDate = &s58ng
+var SecurityConfigDetail_lastModifiedDate = &smPxS
+
+var _SecurityConfigId = &sCrVr
+
+var SecurityConfigStats = &sAuNg
+var SecurityConfigStats_SamlConfigCount = &sE19A
+
+var _SecurityConfigSummaries = &sC2eJ
+var _SecurityConfigSummaries_member = &slTUJ
+
+var SecurityConfigSummary = &sL0xs
+var SecurityConfigSummary_id = &spHv1
+var SecurityConfigSummary_type = &scodu
+var SecurityConfigSummary_configVersion = &sbHvU
+var SecurityConfigSummary_description = &ssho0
+var SecurityConfigSummary_createdDate = &seWla
+var SecurityConfigSummary_lastModifiedDate = &s3n4Y
+
+var _SecurityConfigType = &sIkAd
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var SecurityPolicyDetail = &sMTov
+var SecurityPolicyDetail_type = &sAAo2
+var SecurityPolicyDetail_name = &soyhO
+var SecurityPolicyDetail_policyVersion = &s097y
+var SecurityPolicyDetail_description = &scWWN
+var SecurityPolicyDetail_policy = &stF7w
+var SecurityPolicyDetail_createdDate = &shfwW
+var SecurityPolicyDetail_lastModifiedDate = &s6jz7
+
+var SecurityPolicyStats = &s8REh
+var SecurityPolicyStats_EncryptionPolicyCount = &sQVFl
+var SecurityPolicyStats_NetworkPolicyCount = &sxyVs
+
+var _SecurityPolicySummaries = &sjjEM
+var _SecurityPolicySummaries_member = &sPpFr
+
+var SecurityPolicySummary = &s8Ozn
+var SecurityPolicySummary_type = &sHS7k
+var SecurityPolicySummary_name = &sNx9X
+var SecurityPolicySummary_policyVersion = &sJDAj
+var SecurityPolicySummary_description = &s8Ys1
+var SecurityPolicySummary_createdDate = &sV4wI
+var SecurityPolicySummary_lastModifiedDate = &s3Jle
+
+var _SecurityPolicyType = &suljR
+
+var _ServerlessGeneration = &sOumO
+
+var _ServerlessVectorAccelerationStatus = &sALju
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SqsArn = &s2NUE
+
+var _StandbyReplicas = &s2YjU
+
+var StreamBucketConfig = &szD0Z
+var StreamBucketConfig_bucket = &sFcGn
+var StreamBucketConfig_bucketOwnerAccountId = &smQgy
+var StreamBucketConfig_initialScan = &srcWx
+
+var _StreamBucketConfigs = &sXdeR
+var _StreamBucketConfigs_member = &sFmce
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var UpdateCollectionDetail = &sfjVt
+var UpdateCollectionDetail_id = &so40S
+var UpdateCollectionDetail_name = &su2zn
+var UpdateCollectionDetail_status = &sDAHk
+var UpdateCollectionDetail_type = &sVUeM
+var UpdateCollectionDetail_description = &st9fS
+var UpdateCollectionDetail_vectorOptions = &sG2I4
+var UpdateCollectionDetail_kmsKeyArn = &s5ino
+var UpdateCollectionDetail_arn = &sXNMb
+var UpdateCollectionDetail_createdDate = &sduHV
+var UpdateCollectionDetail_lastModifiedDate = &s4yom
+var UpdateCollectionDetail_deletionProtection = &sXHp6
+
+var UpdateCollectionGroupDetail = &sx0t2
+var UpdateCollectionGroupDetail_id = &s9VUA
+var UpdateCollectionGroupDetail_arn = &sD7Ie
+var UpdateCollectionGroupDetail_name = &s06s3
+var UpdateCollectionGroupDetail_description = &s2OM5
+var UpdateCollectionGroupDetail_capacityLimits = &s2Ihp
+var UpdateCollectionGroupDetail_createdDate = &sLouL
+var UpdateCollectionGroupDetail_lastModifiedDate = &sf1nF
+var UpdateCollectionGroupDetail_generation = &sgY4k
+
+var UpdateIamIdentityCenterConfigOptions = &suFzp
+var UpdateIamIdentityCenterConfigOptions_userAttribute = &snyys
+var UpdateIamIdentityCenterConfigOptions_groupAttribute = &sJPZQ
+
+var UpdateVpcEndpointDetail = &s2EW6
+var UpdateVpcEndpointDetail_id = &slobN
+var UpdateVpcEndpointDetail_name = &sMgZR
+var UpdateVpcEndpointDetail_status = &sOXOU
+var UpdateVpcEndpointDetail_subnetIds = &scctd
+var UpdateVpcEndpointDetail_securityGroupIds = &syelK
+var UpdateVpcEndpointDetail_lastModifiedDate = &s6X7E
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VectorOptions = &sWd4l
+var VectorOptions_ServerlessVectorAcceleration = &s3hLk
+
+var VpcEndpointDetail = &scsHU
+var VpcEndpointDetail_id = &srT0p
+var VpcEndpointDetail_name = &stijP
+var VpcEndpointDetail_vpcId = &scwCk
+var VpcEndpointDetail_subnetIds = &sl93W
+var VpcEndpointDetail_securityGroupIds = &saDiI
+var VpcEndpointDetail_status = &s1lFY
+var VpcEndpointDetail_createdDate = &sR4lL
+var VpcEndpointDetail_failureCode = &sC7Se
+var VpcEndpointDetail_failureMessage = &sTqPj
+
+var _VpcEndpointDetails = &sQEIw
+var _VpcEndpointDetails_member = &sPIcO
+
+var VpcEndpointErrorDetail = &s8q1R
+var VpcEndpointErrorDetail_id = &sej4r
+var VpcEndpointErrorDetail_errorMessage = &ssRkD
+var VpcEndpointErrorDetail_errorCode = &scTMs
+
+var _VpcEndpointErrorDetails = &s0dnX
+var _VpcEndpointErrorDetails_member = &s9hJ9
+
+var VpcEndpointFilters = &sUKZd
+var VpcEndpointFilters_status = &stxNc
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcEndpointIds = &stAtS
+var _VpcEndpointIds_member = &sVLSe
+
+var _VpcEndpointName = &sLrDx
+
+var _VpcEndpointStatus = &sL7Ol
+
+var _VpcEndpointSummaries = &sz3Yl
+var _VpcEndpointSummaries_member = &sLbP8
+
+var VpcEndpointSummary = &sMpG1
+var VpcEndpointSummary_id = &syBPa
+var VpcEndpointSummary_name = &saZd9
+var VpcEndpointSummary_status = &s01YK
+
+var _VpcId = &sbhaQ
+
+var BatchGetCollectionGroupRequest = &sEYX8
+var BatchGetCollectionGroupRequest_ids = &stabq
+var BatchGetCollectionGroupRequest_names = &sTkvA
+
+var BatchGetCollectionGroupResponse = &sHEvP
+var BatchGetCollectionGroupResponse_collectionGroupDetails = &sDodX
+var BatchGetCollectionGroupResponse_collectionGroupErrorDetails = &sp9tC
+
+var BatchGetCollectionRequest = &s3pcF
+var BatchGetCollectionRequest_ids = &sAIvr
+var BatchGetCollectionRequest_names = &sdB6V
+
+var BatchGetCollectionResponse = &su7Vr
+var BatchGetCollectionResponse_collectionDetails = &swBlA
+var BatchGetCollectionResponse_collectionErrorDetails = &sBsvx
+
+var BatchGetEffectiveLifecyclePolicyRequest = &sizXX
+var BatchGetEffectiveLifecyclePolicyRequest_resourceIdentifiers = &sdF6k
+
+var BatchGetEffectiveLifecyclePolicyResponse = &seUMR
+var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyDetails = &s0Ao5
+var BatchGetEffectiveLifecyclePolicyResponse_effectiveLifecyclePolicyErrorDetails = &sNBvn
+
+var BatchGetLifecyclePolicyRequest = &sCMbb
+var BatchGetLifecyclePolicyRequest_identifiers = &sxMuT
+
+var BatchGetLifecyclePolicyResponse = &s28PP
+var BatchGetLifecyclePolicyResponse_lifecyclePolicyDetails = &sajio
+var BatchGetLifecyclePolicyResponse_lifecyclePolicyErrorDetails = &s2m75
+
+var BatchGetVpcEndpointRequest = &sdeyo
+var BatchGetVpcEndpointRequest_ids = &sqNdi
+
+var BatchGetVpcEndpointResponse = &sCF2K
+var BatchGetVpcEndpointResponse_vpcEndpointDetails = &shaZK
+var BatchGetVpcEndpointResponse_vpcEndpointErrorDetails = &skXSe
+
+var CancelIngestionJobRequest = &sfLaj
+var CancelIngestionJobRequest_collectionId = &sAVw1
+var CancelIngestionJobRequest_ingestionJobId = &s31cA
+var CancelIngestionJobRequest_clientToken = &sRMZT
+
+var CancelIngestionJobResponse = &sjCwr
+var CancelIngestionJobResponse_ingestionJobId = &s6uYD
+var CancelIngestionJobResponse_collectionId = &sBw5a
+var CancelIngestionJobResponse_ingestionJobName = &st3he
+var CancelIngestionJobResponse_status = &sPNQ8
+
+var CreateAccessPolicyRequest = &s1mtL
+var CreateAccessPolicyRequest_type = &spAbb
+var CreateAccessPolicyRequest_name = &sjcnW
+var CreateAccessPolicyRequest_description = &sLG1C
+var CreateAccessPolicyRequest_policy = &siibx
+var CreateAccessPolicyRequest_clientToken = &snfcq
+
+var CreateAccessPolicyResponse = &sSd6P
+var CreateAccessPolicyResponse_accessPolicyDetail = &sQpkK
+
+var CreateCollectionGroupRequest = &sYu7A
+var CreateCollectionGroupRequest_name = &sECYm
+var CreateCollectionGroupRequest_standbyReplicas = &sJ1fE
+var CreateCollectionGroupRequest_description = &sHbkS
+var CreateCollectionGroupRequest_tags = &sO7Dj
+var CreateCollectionGroupRequest_capacityLimits = &s6CdQ
+var CreateCollectionGroupRequest_generation = &s9z0L
+var CreateCollectionGroupRequest_clientToken = &sFXYo
+
+var CreateCollectionGroupResponse = &sy8LC
+var CreateCollectionGroupResponse_createCollectionGroupDetail = &sqrt2
+
+var CreateCollectionRequest = &sChal
+var CreateCollectionRequest_name = &sVx0E
+var CreateCollectionRequest_type = &sOlpk
+var CreateCollectionRequest_description = &sNrbr
+var CreateCollectionRequest_tags = &sbt8J
+var CreateCollectionRequest_standbyReplicas = &sMcoy
+var CreateCollectionRequest_vectorOptions = &snl47
+var CreateCollectionRequest_collectionGroupName = &sG7Yp
+var CreateCollectionRequest_encryptionConfig = &sw3tp
+var CreateCollectionRequest_deletionProtection = &sESpJ
+var CreateCollectionRequest_clientToken = &sEZdZ
+
+var CreateCollectionResponse = &seHgs
+var CreateCollectionResponse_createCollectionDetail = &s2KBd
+
+var CreateIndexRequest = &stwiM
+var CreateIndexRequest_id = &s7m39
+var CreateIndexRequest_indexName = &s112p
+var CreateIndexRequest_indexSchema = &sHlxp
+
+var CreateIndexResponse = &sePCL
+
+var CreateIngestionJobRequest = &sL60C
+var CreateIngestionJobRequest_collectionId = &sqtQh
+var CreateIngestionJobRequest_ingestionJobName = &sMCI0
+var CreateIngestionJobRequest_indexName = &sd8OC
+var CreateIngestionJobRequest_failureIndexName = &slVui
+var CreateIngestionJobRequest_source = &s1nPc
+var CreateIngestionJobRequest_tags = &sH4PY
+var CreateIngestionJobRequest_clientToken = &s1UXL
+
+var CreateIngestionJobResponse = &sKlh4
+var CreateIngestionJobResponse_ingestionJobDetail = &sJS99
+
+var CreateIngestionStreamRequest = &sNwyG
+var CreateIngestionStreamRequest_collectionId = &s36Q6
+var CreateIngestionStreamRequest_ingestionStreamName = &sXbIX
+var CreateIngestionStreamRequest_indexName = &sfwFj
+var CreateIngestionStreamRequest_failureIndexName = &sKGvl
+var CreateIngestionStreamRequest_source = &sU7Qx
+var CreateIngestionStreamRequest_roleArn = &sjlhu
+var CreateIngestionStreamRequest_tags = &s1tM1
+var CreateIngestionStreamRequest_clientToken = &s9bFl
+
+var CreateIngestionStreamResponse = &s8Bnr
+var CreateIngestionStreamResponse_ingestionStreamDetail = &sbHHh
+
+var CreateLifecyclePolicyRequest = &sBlS0
+var CreateLifecyclePolicyRequest_type = &sPPa5
+var CreateLifecyclePolicyRequest_name = &sA6dr
+var CreateLifecyclePolicyRequest_description = &seBiZ
+var CreateLifecyclePolicyRequest_policy = &stevC
+var CreateLifecyclePolicyRequest_clientToken = &s7WkR
+
+var CreateLifecyclePolicyResponse = &sZZCK
+var CreateLifecyclePolicyResponse_lifecyclePolicyDetail = &sT1rV
+
+var CreateSecurityConfigRequest = &sDzfX
+var CreateSecurityConfigRequest_type = &sHoX2
+var CreateSecurityConfigRequest_name = &s1qZl
+var CreateSecurityConfigRequest_description = &svWUi
+var CreateSecurityConfigRequest_samlOptions = &st7nI
+var CreateSecurityConfigRequest_iamIdentityCenterOptions = &s3clN
+var CreateSecurityConfigRequest_iamFederationOptions = &sZK52
+var CreateSecurityConfigRequest_clientToken = &sCPlm
+
+var CreateSecurityConfigResponse = &s0Q3m
+var CreateSecurityConfigResponse_securityConfigDetail = &sPbVB
+
+var CreateSecurityPolicyRequest = &sMDK4
+var CreateSecurityPolicyRequest_type = &srvtW
+var CreateSecurityPolicyRequest_name = &saDRP
+var CreateSecurityPolicyRequest_description = &sgVun
+var CreateSecurityPolicyRequest_policy = &sJ3Sk
+var CreateSecurityPolicyRequest_clientToken = &s27YY
+
+var CreateSecurityPolicyResponse = &su5K7
+var CreateSecurityPolicyResponse_securityPolicyDetail = &sZvcH
+
+var CreateVpcEndpointRequest = &sdFjv
+var CreateVpcEndpointRequest_name = &sndrf
+var CreateVpcEndpointRequest_vpcId = &smp1H
+var CreateVpcEndpointRequest_subnetIds = &sO2Ox
+var CreateVpcEndpointRequest_securityGroupIds = &sQVBD
+var CreateVpcEndpointRequest_clientToken = &sYygs
+
+var CreateVpcEndpointResponse = &s0mp6
+var CreateVpcEndpointResponse_createVpcEndpointDetail = &sjycc
+
+var DeleteAccessPolicyRequest = &s371n
+var DeleteAccessPolicyRequest_type = &sHbSp
+var DeleteAccessPolicyRequest_name = &sEfME
+var DeleteAccessPolicyRequest_clientToken = &sVCAH
+
+var DeleteAccessPolicyResponse = &sj4Lv
+
+var DeleteCollectionGroupRequest = &sme6t
+var DeleteCollectionGroupRequest_id = &syWwP
+var DeleteCollectionGroupRequest_clientToken = &sOGWg
+
+var DeleteCollectionGroupResponse = &sY5nc
+
+var DeleteCollectionRequest = &sJdLx
+var DeleteCollectionRequest_id = &sJgWQ
+var DeleteCollectionRequest_clientToken = &sLCeI
+
+var DeleteCollectionResponse = &snqc1
+var DeleteCollectionResponse_deleteCollectionDetail = &s2Evu
+
+var DeleteIndexRequest = &s2mF4
+var DeleteIndexRequest_id = &sCQDw
+var DeleteIndexRequest_indexName = &s8W9O
+
+var DeleteIndexResponse = &sgbjW
+
+var DeleteIngestionStreamRequest = &sx2dR
+var DeleteIngestionStreamRequest_collectionId = &s0EhC
+var DeleteIngestionStreamRequest_ingestionStreamId = &stRyM
+var DeleteIngestionStreamRequest_clientToken = &sIKDx
+
+var DeleteIngestionStreamResponse = &sXiUE
+var DeleteIngestionStreamResponse_ingestionStreamId = &sCmyy
+var DeleteIngestionStreamResponse_collectionId = &s7oAh
+var DeleteIngestionStreamResponse_ingestionStreamName = &sSZxJ
+var DeleteIngestionStreamResponse_status = &s9HTA
+
+var DeleteLifecyclePolicyRequest = &sODyc
+var DeleteLifecyclePolicyRequest_type = &sRald
+var DeleteLifecyclePolicyRequest_name = &sMSph
+var DeleteLifecyclePolicyRequest_clientToken = &s0r1p
+
+var DeleteLifecyclePolicyResponse = &s6mO0
+
+var DeleteSecurityConfigRequest = &sppgH
+var DeleteSecurityConfigRequest_id = &smDbn
+var DeleteSecurityConfigRequest_clientToken = &sp97d
+
+var DeleteSecurityConfigResponse = &su0Do
+
+var DeleteSecurityPolicyRequest = &szFeT
+var DeleteSecurityPolicyRequest_type = &sp20P
+var DeleteSecurityPolicyRequest_name = &sRTwK
+var DeleteSecurityPolicyRequest_clientToken = &sodBc
+
+var DeleteSecurityPolicyResponse = &sE86t
+
+var DeleteVpcEndpointRequest = &sjKeF
+var DeleteVpcEndpointRequest_id = &sWFyp
+var DeleteVpcEndpointRequest_clientToken = &scB40
+
+var DeleteVpcEndpointResponse = &sOKtQ
+var DeleteVpcEndpointResponse_deleteVpcEndpointDetail = &skPBW
+
+var GetAccessPolicyRequest = &sGnxC
+var GetAccessPolicyRequest_type = &sJofC
+var GetAccessPolicyRequest_name = &sxdhh
+
+var GetAccessPolicyResponse = &scelH
+var GetAccessPolicyResponse_accessPolicyDetail = &sMgIP
+
+var GetAccountSettingsRequest = &sYi5d
+
+var GetAccountSettingsResponse = &sSNyc
+var GetAccountSettingsResponse_accountSettingsDetail = &sHGZI
+
+var GetIndexRequest = &sIg7c
+var GetIndexRequest_id = &sR9YK
+var GetIndexRequest_indexName = &sugax
+
+var GetIndexResponse = &soT7w
+var GetIndexResponse_indexSchema = &sBE6O
+
+var GetIngestionJobRequest = &siBN4
+var GetIngestionJobRequest_collectionId = &sS349
+var GetIngestionJobRequest_ingestionJobId = &s1fbb
+
+var GetIngestionJobResponse = &s2I2N
+var GetIngestionJobResponse_ingestionJobDetail = &sHOWj
+
+var GetIngestionStreamRequest = &szKNV
+var GetIngestionStreamRequest_collectionId = &s7gdL
+var GetIngestionStreamRequest_ingestionStreamId = &s2RRE
+
+var GetIngestionStreamResponse = &sLUeU
+var GetIngestionStreamResponse_ingestionStreamDetail = &s4YuV
+
+var GetPoliciesStatsRequest = &svU4U
+
+var GetPoliciesStatsResponse = &shhF0
+var GetPoliciesStatsResponse_AccessPolicyStats = &s94gj
+var GetPoliciesStatsResponse_SecurityPolicyStats = &svqNv
+var GetPoliciesStatsResponse_SecurityConfigStats = &sO5SH
+var GetPoliciesStatsResponse_LifecyclePolicyStats = &sNs9M
+var GetPoliciesStatsResponse_TotalPolicyCount = &sdPGP
+
+var GetSecurityConfigRequest = &sVkDH
+var GetSecurityConfigRequest_id = &syQo7
+
+var GetSecurityConfigResponse = &sXdIV
+var GetSecurityConfigResponse_securityConfigDetail = &s6nll
+
+var GetSecurityPolicyRequest = &sxYB0
+var GetSecurityPolicyRequest_type = &sh8oz
+var GetSecurityPolicyRequest_name = &sZm3Q
+
+var GetSecurityPolicyResponse = &szIin
+var GetSecurityPolicyResponse_securityPolicyDetail = &sVsnJ
+
+var ListAccessPoliciesRequest = &sR5fS
+var ListAccessPoliciesRequest_type = &s02L8
+var ListAccessPoliciesRequest_resource = &s1689
+var ListAccessPoliciesRequest_nextToken = &spT4L
+var ListAccessPoliciesRequest_maxResults = &szcly
+
+var ListAccessPoliciesResponse = &se239
+var ListAccessPoliciesResponse_accessPolicySummaries = &sYXhm
+var ListAccessPoliciesResponse_nextToken = &sendz
+
+var ListCollectionGroupsRequest = &sGyCE
+var ListCollectionGroupsRequest_nextToken = &svHQK
+var ListCollectionGroupsRequest_maxResults = &skCLh
+
+var ListCollectionGroupsResponse = &sbkon
+var ListCollectionGroupsResponse_collectionGroupSummaries = &sRptL
+var ListCollectionGroupsResponse_nextToken = &sQ2CX
+
+var ListCollectionsRequest = &sHjfX
+var ListCollectionsRequest_collectionFilters = &sWUWE
+var ListCollectionsRequest_nextToken = &sNWfc
+var ListCollectionsRequest_maxResults = &sJhdh
+
+var ListCollectionsResponse = &sJnS4
+var ListCollectionsResponse_collectionSummaries = &sbasl
+var ListCollectionsResponse_nextToken = &sqeCD
+
+var ListIngestionJobsRequest = &seIeJ
+var ListIngestionJobsRequest_collectionId = &smHQq
+var ListIngestionJobsRequest_nextToken = &s6aw2
+var ListIngestionJobsRequest_maxResults = &s9JqZ
+
+var ListIngestionJobsResponse = &sxJ2s
+var ListIngestionJobsResponse_ingestionJobSummaries = &sd896
+var ListIngestionJobsResponse_nextToken = &sQdIf
+
+var ListIngestionStreamsRequest = &sKK6O
+var ListIngestionStreamsRequest_collectionId = &sSbAn
+var ListIngestionStreamsRequest_nextToken = &sobeE
+var ListIngestionStreamsRequest_maxResults = &sfohh
+
+var ListIngestionStreamsResponse = &sHVaI
+var ListIngestionStreamsResponse_ingestionStreamSummaries = &smWu9
+var ListIngestionStreamsResponse_nextToken = &sIoTC
+
+var ListLifecyclePoliciesRequest = &sYPsa
+var ListLifecyclePoliciesRequest_type = &sjpk8
+var ListLifecyclePoliciesRequest_resources = &st82L
+var ListLifecyclePoliciesRequest_nextToken = &svTmK
+var ListLifecyclePoliciesRequest_maxResults = &sUcAD
+
+var ListLifecyclePoliciesResponse = &sPy5d
+var ListLifecyclePoliciesResponse_lifecyclePolicySummaries = &sDS6j
+var ListLifecyclePoliciesResponse_nextToken = &sjjEB
+
+var ListSecurityConfigsRequest = &sk74V
+var ListSecurityConfigsRequest_type = &s5vgH
+var ListSecurityConfigsRequest_nextToken = &saerx
+var ListSecurityConfigsRequest_maxResults = &ssQ3Z
+
+var ListSecurityConfigsResponse = &s0KRu
+var ListSecurityConfigsResponse_securityConfigSummaries = &sDio5
+var ListSecurityConfigsResponse_nextToken = &s6xEd
+
+var ListSecurityPoliciesRequest = &s3juf
+var ListSecurityPoliciesRequest_type = &shmNz
+var ListSecurityPoliciesRequest_resource = &sGQQr
+var ListSecurityPoliciesRequest_nextToken = &sxcJP
+var ListSecurityPoliciesRequest_maxResults = &sdlql
+
+var ListSecurityPoliciesResponse = &syUig
+var ListSecurityPoliciesResponse_securityPolicySummaries = &sYpHN
+var ListSecurityPoliciesResponse_nextToken = &scwjc
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListVpcEndpointsRequest = &sOKsb
+var ListVpcEndpointsRequest_vpcEndpointFilters = &sxTQO
+var ListVpcEndpointsRequest_nextToken = &sJk8y
+var ListVpcEndpointsRequest_maxResults = &skpRK
+
+var ListVpcEndpointsResponse = &sEQr3
+var ListVpcEndpointsResponse_vpcEndpointSummaries = &sY2Ay
+var ListVpcEndpointsResponse_nextToken = &soasW
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAccessPolicyRequest = &spg53
+var UpdateAccessPolicyRequest_type = &sc6gd
+var UpdateAccessPolicyRequest_name = &sgevs
+var UpdateAccessPolicyRequest_policyVersion = &s5eQD
+var UpdateAccessPolicyRequest_description = &sTlQh
+var UpdateAccessPolicyRequest_policy = &sHzzb
+var UpdateAccessPolicyRequest_clientToken = &spUIZ
+
+var UpdateAccessPolicyResponse = &sUHym
+var UpdateAccessPolicyResponse_accessPolicyDetail = &sOoSO
+
+var UpdateAccountSettingsRequest = &sLzh3
+var UpdateAccountSettingsRequest_capacityLimits = &sBO5Z
+
+var UpdateAccountSettingsResponse = &sXhXD
+var UpdateAccountSettingsResponse_accountSettingsDetail = &sbcUE
+
+var UpdateCollectionGroupRequest = &sIelz
+var UpdateCollectionGroupRequest_id = &scmh0
+var UpdateCollectionGroupRequest_description = &sl4lB
+var UpdateCollectionGroupRequest_capacityLimits = &sAAVp
+var UpdateCollectionGroupRequest_clientToken = &smIQO
+
+var UpdateCollectionGroupResponse = &sR8t6
+var UpdateCollectionGroupResponse_updateCollectionGroupDetail = &sJFXp
+
+var UpdateCollectionRequest = &sF4NJ
+var UpdateCollectionRequest_id = &sqxTD
+var UpdateCollectionRequest_description = &ssJpv
+var UpdateCollectionRequest_vectorOptions = &sJLrN
+var UpdateCollectionRequest_deletionProtection = &sKKfi
+var UpdateCollectionRequest_encryptionConfig = &sgMrp
+var UpdateCollectionRequest_clientToken = &sF7qm
+
+var UpdateCollectionResponse = &stX3x
+var UpdateCollectionResponse_updateCollectionDetail = &sLAt1
+
+var UpdateIndexRequest = &sd2sR
+var UpdateIndexRequest_id = &s294R
+var UpdateIndexRequest_indexName = &sN0ky
+var UpdateIndexRequest_indexSchema = &swYHB
+
+var UpdateIndexResponse = &sZ9WD
+
+var UpdateLifecyclePolicyRequest = &sCCtm
+var UpdateLifecyclePolicyRequest_type = &sZTxb
+var UpdateLifecyclePolicyRequest_name = &s3lpe
+var UpdateLifecyclePolicyRequest_policyVersion = &syfgx
+var UpdateLifecyclePolicyRequest_description = &s3Jwh
+var UpdateLifecyclePolicyRequest_policy = &sCEJX
+var UpdateLifecyclePolicyRequest_clientToken = &ss9RE
+
+var UpdateLifecyclePolicyResponse = &sdv1j
+var UpdateLifecyclePolicyResponse_lifecyclePolicyDetail = &sjzk2
+
+var UpdateSecurityConfigRequest = &sE1PV
+var UpdateSecurityConfigRequest_id = &smwsd
+var UpdateSecurityConfigRequest_configVersion = &sococ
+var UpdateSecurityConfigRequest_description = &szb0b
+var UpdateSecurityConfigRequest_samlOptions = &s1I5A
+var UpdateSecurityConfigRequest_iamIdentityCenterOptionsUpdates = &s1gv8
+var UpdateSecurityConfigRequest_iamFederationOptions = &s2FaS
+var UpdateSecurityConfigRequest_clientToken = &sTvFU
+
+var UpdateSecurityConfigResponse = &sAtiY
+var UpdateSecurityConfigResponse_securityConfigDetail = &ssvGF
+
+var UpdateSecurityPolicyRequest = &s1uv4
+var UpdateSecurityPolicyRequest_type = &sMCLJ
+var UpdateSecurityPolicyRequest_name = &sMm8o
+var UpdateSecurityPolicyRequest_policyVersion = &stWCm
+var UpdateSecurityPolicyRequest_description = &sJhie
+var UpdateSecurityPolicyRequest_policy = &sNMlT
+var UpdateSecurityPolicyRequest_clientToken = &s5ayG
+
+var UpdateSecurityPolicyResponse = &sE5Gs
+var UpdateSecurityPolicyResponse_securityPolicyDetail = &s8EEV
+
+var UpdateVpcEndpointRequest = &sXecD
+var UpdateVpcEndpointRequest_id = &s3kqg
+var UpdateVpcEndpointRequest_addSubnetIds = &sB8ME
+var UpdateVpcEndpointRequest_removeSubnetIds = &sJq6V
+var UpdateVpcEndpointRequest_addSecurityGroupIds = &s3l2B
+var UpdateVpcEndpointRequest_removeSecurityGroupIds = &suEwr
+var UpdateVpcEndpointRequest_clientToken = &sn8vL
+
+var UpdateVpcEndpointResponse = &sVbDq
+var UpdateVpcEndpointResponse_UpdateVpcEndpointDetail = &s2hgU
+
+var OpenSearchServerless = &smithy.ServiceSchema{Schema: &sXwPu, Version: "2021-11-01"}

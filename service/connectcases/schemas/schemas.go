@@ -4,3569 +4,3547 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/rules-batch",
-	Code: 200})
-
-var BatchGetField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetField",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/fields-batch",
-	Code: 200})
-
-var BatchPutFieldOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchPutFieldOptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/fields/{fieldId}/options",
-	Code: 200})
-
-var CreateCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCase",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases",
-	Code: 200})
-
-var CreateCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCaseRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/case-rules",
-	Code: 200})
-
-var CreateDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains",
-	Code: 200})
-
-var CreateField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateField",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/fields",
-	Code: 200})
-
-var CreateLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateLayout",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/layouts",
-	Code: 200})
-
-var CreateRelatedItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateRelatedItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases/{caseId}/related-items/",
-	Code: 200})
-
-var CreateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/templates",
-	Code: 200})
-
-var DeleteCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCase",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/cases/{caseId}",
-	Code: 200})
-
-var DeleteCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCaseRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/case-rules/{caseRuleId}",
-	Code: 200})
-
-var DeleteDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}",
-	Code: 200})
-
-var DeleteField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteField",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/fields/{fieldId}",
-	Code: 200})
-
-var DeleteLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteLayout",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/layouts/{layoutId}",
-	Code: 200})
-
-var DeleteRelatedItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteRelatedItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}",
-	Code: 200})
-
-var DeleteTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/domains/{domainId}/templates/{templateId}",
-	Code: 200})
-
-var GetCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCase",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases/{caseId}",
-	Code: 200})
-
-var GetCaseAuditEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseAuditEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases/{caseId}/audit-history",
-	Code: 200})
-
-var GetCaseEventConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseEventConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/case-event-configuration",
-	Code: 200})
-
-var GetDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}",
-	Code: 200})
-
-var GetLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetLayout",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/layouts/{layoutId}",
-	Code: 200})
-
-var GetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/templates/{templateId}",
-	Code: 200})
-
-var ListCaseRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCaseRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/rules-list/",
-	Code: 200})
-
-var ListCasesForContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCasesForContact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/list-cases-for-contact",
-	Code: 200})
-
-var ListDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListDomains",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains-list",
-	Code: 200})
-
-var ListFieldOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFieldOptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/fields/{fieldId}/options-list",
-	Code: 200})
-
-var ListFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFields",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/fields-list",
-	Code: 200})
-
-var ListLayouts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListLayouts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/layouts-list",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{arn}",
-	Code: 200})
-
-var ListTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/templates-list",
-	Code: 200})
-
-var PutCaseEventConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "PutCaseEventConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/case-event-configuration",
-	Code: 200})
-
-var SearchAllRelatedItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/related-items-search",
-	Code: 200})
-
-var SearchCases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchCases",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases-search",
-	Code: 200})
-
-var SearchRelatedItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchRelatedItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/domains/{domainId}/cases/{caseId}/related-items-search",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{arn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{arn}",
-	Code: 200})
-
-var UpdateCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCase",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/cases/{caseId}",
-	Code: 200})
-
-var UpdateCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCaseRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/case-rules/{caseRuleId}",
-	Code: 200})
-
-var UpdateField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateField",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/fields/{fieldId}",
-	Code: 200})
-
-var UpdateLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateLayout",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/layouts/{layoutId}",
-	Code: 200})
-
-var UpdateRelatedItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateRelatedItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}",
-	Code: 200})
-
-var UpdateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/domains/{domainId}/templates/{templateId}",
-	Code: 200})
-
-var _AmazonConnectCases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AmazonConnectCases",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonConnectCases = smithy.NewServiceSchema(_AmazonConnectCases, "2022-10-03")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AssociationTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AssociationTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var AuditEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEvent",
-}, smithy.ShapeTypeStructure, 6)
-var AuditEvent_eventId *smithy.Schema
-
-var AuditEvent_type *smithy.Schema
-
-var AuditEvent_relatedItemType *smithy.Schema
-
-var AuditEvent_performedTime *smithy.Schema
-
-var AuditEvent_fields *smithy.Schema
-
-var AuditEvent_performedBy *smithy.Schema
-
-var _AuditEventDateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventDateTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var AuditEventField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventField",
-}, smithy.ShapeTypeStructure, 3)
-var AuditEventField_eventFieldId *smithy.Schema
-
-var AuditEventField_oldValue *smithy.Schema
-
-var AuditEventField_newValue *smithy.Schema
-
-var _AuditEventFieldId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventFieldId",
-}, smithy.ShapeTypeString, 0)
-
-var _AuditEventFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventFieldList",
-}, smithy.ShapeTypeList, 1)
-var _AuditEventFieldList_member *smithy.Schema
-
-var AuditEventFieldValueUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventFieldValueUnion",
-}, smithy.ShapeTypeUnion, 5)
-var AuditEventFieldValueUnion_stringValue *smithy.Schema
-
-var AuditEventFieldValueUnion_doubleValue *smithy.Schema
-
-var AuditEventFieldValueUnion_booleanValue *smithy.Schema
-
-var AuditEventFieldValueUnion_emptyValue *smithy.Schema
-
-var AuditEventFieldValueUnion_userArnValue *smithy.Schema
-
-var _AuditEventId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventId",
-}, smithy.ShapeTypeString, 0)
-
-var AuditEventPerformedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventPerformedBy",
-}, smithy.ShapeTypeStructure, 2)
-var AuditEventPerformedBy_user *smithy.Schema
-
-var AuditEventPerformedBy_iamPrincipalArn *smithy.Schema
-
-var _AuditEventsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventsList",
-}, smithy.ShapeTypeList, 1)
-var _AuditEventsList_member *smithy.Schema
-
-var _AuditEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "AuditEventType",
-}, smithy.ShapeTypeString, 0)
-
-var BasicLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BasicLayout",
-}, smithy.ShapeTypeStructure, 2)
-var BasicLayout_topPanel *smithy.Schema
-
-var BasicLayout_moreInfo *smithy.Schema
-
-var _BatchGetCaseRuleErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRuleErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetCaseRuleErrorList_member *smithy.Schema
-
-var _BatchGetCaseRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRuleList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetCaseRuleList_member *smithy.Schema
-
-var _BatchGetCaseRuleUnprocessedList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRuleUnprocessedList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetCaseRuleUnprocessedList_member *smithy.Schema
-
-var _BatchGetFieldErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetFieldErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetFieldErrorList_member *smithy.Schema
-
-var _BatchGetFieldIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetFieldIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetFieldIdentifierList_member *smithy.Schema
-
-var _BatchGetFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetFieldList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetFieldList_member *smithy.Schema
-
-var BooleanCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BooleanCondition",
-}, smithy.ShapeTypeUnion, 4)
-var BooleanCondition_equalTo *smithy.Schema
-
-var BooleanCondition_notEqualTo *smithy.Schema
-
-var BooleanCondition_andAll *smithy.Schema
-
-var BooleanCondition_orAll *smithy.Schema
-
-var _BooleanConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BooleanConditionList",
-}, smithy.ShapeTypeList, 1)
-var _BooleanConditionList_member *smithy.Schema
-
-var BooleanOperands = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BooleanOperands",
-}, smithy.ShapeTypeStructure, 3)
-var BooleanOperands_operandOne *smithy.Schema
-
-var BooleanOperands_operandTwo *smithy.Schema
-
-var BooleanOperands_result *smithy.Schema
-
-var _CaseArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseArn",
-}, smithy.ShapeTypeString, 0)
-
-var CaseEventIncludedData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseEventIncludedData",
-}, smithy.ShapeTypeStructure, 1)
-var CaseEventIncludedData_fields *smithy.Schema
-
-var CaseFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseFilter",
-}, smithy.ShapeTypeUnion, 5)
-var CaseFilter_field *smithy.Schema
-
-var CaseFilter_not *smithy.Schema
-
-var CaseFilter_tag *smithy.Schema
-
-var CaseFilter_andAll *smithy.Schema
-
-var CaseFilter_orAll *smithy.Schema
-
-var _CaseFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseFilterList",
-}, smithy.ShapeTypeList, 1)
-var _CaseFilterList_member *smithy.Schema
-
-var _CaseId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseId",
-}, smithy.ShapeTypeString, 0)
-
-var _CaseRuleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CaseRuleDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleDescription",
-}, smithy.ShapeTypeString, 0)
-
-var CaseRuleDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleDetails",
-}, smithy.ShapeTypeUnion, 3)
-var CaseRuleDetails_required *smithy.Schema
-
-var CaseRuleDetails_fieldOptions *smithy.Schema
-
-var CaseRuleDetails_hidden *smithy.Schema
-
-var CaseRuleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleError",
-}, smithy.ShapeTypeStructure, 3)
-var CaseRuleError_id *smithy.Schema
-
-var CaseRuleError_errorCode *smithy.Schema
-
-var CaseRuleError_message *smithy.Schema
-
-var _CaseRuleId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleId",
-}, smithy.ShapeTypeString, 0)
-
-var CaseRuleIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleIdentifier",
-}, smithy.ShapeTypeStructure, 1)
-var CaseRuleIdentifier_id *smithy.Schema
-
-var _CaseRuleIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _CaseRuleIdentifierList_member *smithy.Schema
-
-var _CaseRuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleName",
-}, smithy.ShapeTypeString, 0)
-
-var CaseRuleSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleSummary",
-}, smithy.ShapeTypeStructure, 5)
-var CaseRuleSummary_caseRuleId *smithy.Schema
-
-var CaseRuleSummary_name *smithy.Schema
-
-var CaseRuleSummary_caseRuleArn *smithy.Schema
-
-var CaseRuleSummary_ruleType *smithy.Schema
-
-var CaseRuleSummary_description *smithy.Schema
-
-var _CaseRuleSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseRuleSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CaseRuleSummaryList_member *smithy.Schema
-
-var CaseSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseSummary",
-}, smithy.ShapeTypeStructure, 2)
-var CaseSummary_caseId *smithy.Schema
-
-var CaseSummary_templateId *smithy.Schema
-
-var _CaseSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CaseSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CaseSummaryList_member *smithy.Schema
-
-var _Channel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Channel",
-}, smithy.ShapeTypeString, 0)
-
-var _ChannelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ChannelList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelList_member *smithy.Schema
-
-var _CommentBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CommentBody",
-}, smithy.ShapeTypeString, 0)
-
-var _CommentBodyTextType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CommentBodyTextType",
-}, smithy.ShapeTypeString, 0)
-
-var CommentContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CommentContent",
-}, smithy.ShapeTypeStructure, 2)
-var CommentContent_body *smithy.Schema
-
-var CommentContent_contentType *smithy.Schema
-
-var CommentFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CommentFilter",
-}, smithy.ShapeTypeStructure, 0)
-
-var CommentUpdateContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CommentUpdateContent",
-}, smithy.ShapeTypeStructure, 2)
-var CommentUpdateContent_body *smithy.Schema
-
-var CommentUpdateContent_contentType *smithy.Schema
-
-var CompoundCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CompoundCondition",
-}, smithy.ShapeTypeStructure, 1)
-var CompoundCondition_conditions *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConnectCaseContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ConnectCaseContent",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectCaseContent_caseId *smithy.Schema
-
-var ConnectCaseFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ConnectCaseFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectCaseFilter_caseId *smithy.Schema
-
-var ConnectCaseInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ConnectCaseInputContent",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectCaseInputContent_caseId *smithy.Schema
-
-var _ConnectedToSystemTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ConnectedToSystemTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var Contact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Contact",
-}, smithy.ShapeTypeStructure, 1)
-var Contact_contactArn *smithy.Schema
-
-var _ContactArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ContactArn",
-}, smithy.ShapeTypeString, 0)
-
-var ContactContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ContactContent",
-}, smithy.ShapeTypeStructure, 3)
-var ContactContent_contactArn *smithy.Schema
-
-var ContactContent_channel *smithy.Schema
-
-var ContactContent_connectedToSystemTime *smithy.Schema
-
-var ContactFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ContactFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ContactFilter_channel *smithy.Schema
-
-var ContactFilter_contactArn *smithy.Schema
-
-var _CreatedTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreatedTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var CustomContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomContent",
-}, smithy.ShapeTypeStructure, 1)
-var CustomContent_fields *smithy.Schema
-
-var _CustomEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomEntity",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CustomFieldsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomFieldsFilter",
-}, smithy.ShapeTypeUnion, 4)
-var CustomFieldsFilter_field *smithy.Schema
-
-var CustomFieldsFilter_not *smithy.Schema
-
-var CustomFieldsFilter_andAll *smithy.Schema
-
-var CustomFieldsFilter_orAll *smithy.Schema
-
-var _CustomFieldsFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomFieldsFilterList",
-}, smithy.ShapeTypeList, 1)
-var _CustomFieldsFilterList_member *smithy.Schema
-
-var CustomFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomFilter",
-}, smithy.ShapeTypeStructure, 1)
-var CustomFilter_fields *smithy.Schema
-
-var CustomInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomInputContent",
-}, smithy.ShapeTypeStructure, 1)
-var CustomInputContent_fields *smithy.Schema
-
-var CustomUpdateContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CustomUpdateContent",
-}, smithy.ShapeTypeStructure, 1)
-var CustomUpdateContent_fields *smithy.Schema
-
-var _Deleted = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Deleted",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _DomainArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainId",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainStatus",
-}, smithy.ShapeTypeString, 0)
-
-var DomainSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainSummary",
-}, smithy.ShapeTypeStructure, 3)
-var DomainSummary_domainId *smithy.Schema
-
-var DomainSummary_domainArn *smithy.Schema
-
-var DomainSummary_name *smithy.Schema
-
-var _DomainSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DomainSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DomainSummaryList_member *smithy.Schema
-
-var EmptyFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "EmptyFieldValue",
-}, smithy.ShapeTypeStructure, 0)
-
-var EmptyOperandValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "EmptyOperandValue",
-}, smithy.ShapeTypeStructure, 0)
-
-var EventBridgeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "EventBridgeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EventBridgeConfiguration_enabled *smithy.Schema
-
-var EventBridgeConfiguration_includedData *smithy.Schema
-
-var EventIncludedData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "EventIncludedData",
-}, smithy.ShapeTypeStructure, 2)
-var EventIncludedData_caseData *smithy.Schema
-
-var EventIncludedData_relatedItemData *smithy.Schema
-
-var _FieldArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldArn",
-}, smithy.ShapeTypeString, 0)
-
-var FieldAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldAttributes",
-}, smithy.ShapeTypeUnion, 1)
-var FieldAttributes_text *smithy.Schema
-
-var _FieldDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldDescription",
-}, smithy.ShapeTypeString, 0)
-
-var FieldError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldError",
-}, smithy.ShapeTypeStructure, 3)
-var FieldError_id *smithy.Schema
-
-var FieldError_errorCode *smithy.Schema
-
-var FieldError_message *smithy.Schema
-
-var FieldFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldFilter",
-}, smithy.ShapeTypeUnion, 6)
-var FieldFilter_equalTo *smithy.Schema
-
-var FieldFilter_contains *smithy.Schema
-
-var FieldFilter_greaterThan *smithy.Schema
-
-var FieldFilter_greaterThanOrEqualTo *smithy.Schema
-
-var FieldFilter_lessThan *smithy.Schema
-
-var FieldFilter_lessThanOrEqualTo *smithy.Schema
-
-var FieldGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldGroup",
-}, smithy.ShapeTypeStructure, 2)
-var FieldGroup_name *smithy.Schema
-
-var FieldGroup_fields *smithy.Schema
-
-var _FieldId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldId",
-}, smithy.ShapeTypeString, 0)
-
-var FieldIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldIdentifier",
-}, smithy.ShapeTypeStructure, 1)
-var FieldIdentifier_id *smithy.Schema
-
-var _FieldIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _FieldIdentifierList_member *smithy.Schema
-
-var FieldItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldItem",
-}, smithy.ShapeTypeStructure, 1)
-var FieldItem_id *smithy.Schema
-
-var _FieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldList",
-}, smithy.ShapeTypeList, 1)
-var _FieldList_member *smithy.Schema
-
-var _FieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldName",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var FieldOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOption",
-}, smithy.ShapeTypeStructure, 3)
-var FieldOption_name *smithy.Schema
-
-var FieldOption_value *smithy.Schema
-
-var FieldOption_active *smithy.Schema
-
-var FieldOptionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionError",
-}, smithy.ShapeTypeStructure, 3)
-var FieldOptionError_message *smithy.Schema
-
-var FieldOptionError_errorCode *smithy.Schema
-
-var FieldOptionError_value *smithy.Schema
-
-var _FieldOptionErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionErrorList",
-}, smithy.ShapeTypeList, 1)
-var _FieldOptionErrorList_member *smithy.Schema
-
-var _FieldOptionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionName",
-}, smithy.ShapeTypeString, 0)
-
-var FieldOptionsCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionsCaseRule",
-}, smithy.ShapeTypeStructure, 3)
-var FieldOptionsCaseRule_parentFieldId *smithy.Schema
-
-var FieldOptionsCaseRule_childFieldId *smithy.Schema
-
-var FieldOptionsCaseRule_parentChildFieldOptionsMappings *smithy.Schema
-
-var _FieldOptionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionsList",
-}, smithy.ShapeTypeList, 1)
-var _FieldOptionsList_member *smithy.Schema
-
-var _FieldOptionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldOptionValue",
-}, smithy.ShapeTypeString, 0)
-
-var FieldSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldSummary",
-}, smithy.ShapeTypeStructure, 6)
-var FieldSummary_fieldId *smithy.Schema
-
-var FieldSummary_fieldArn *smithy.Schema
-
-var FieldSummary_name *smithy.Schema
-
-var FieldSummary_type *smithy.Schema
-
-var FieldSummary_namespace *smithy.Schema
-
-var FieldSummary_attributes *smithy.Schema
-
-var _FieldSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _FieldSummaryList_member *smithy.Schema
-
-var _FieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldType",
-}, smithy.ShapeTypeString, 0)
-
-var FieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldValue",
-}, smithy.ShapeTypeStructure, 2)
-var FieldValue_id *smithy.Schema
-
-var FieldValue_value *smithy.Schema
-
-var _FieldValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldValueList",
-}, smithy.ShapeTypeList, 1)
-var _FieldValueList_member *smithy.Schema
-
-var FieldValueUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FieldValueUnion",
-}, smithy.ShapeTypeUnion, 5)
-var FieldValueUnion_stringValue *smithy.Schema
-
-var FieldValueUnion_doubleValue *smithy.Schema
-
-var FieldValueUnion_booleanValue *smithy.Schema
-
-var FieldValueUnion_emptyValue *smithy.Schema
-
-var FieldValueUnion_userArnValue *smithy.Schema
-
-var _FileArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FileArn",
-}, smithy.ShapeTypeString, 0)
-
-var FileContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FileContent",
-}, smithy.ShapeTypeStructure, 1)
-var FileContent_fileArn *smithy.Schema
-
-var FileFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "FileFilter",
-}, smithy.ShapeTypeStructure, 1)
-var FileFilter_fileArn *smithy.Schema
-
-var GetCaseRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseRuleResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetCaseRuleResponse_caseRuleId *smithy.Schema
-
-var GetCaseRuleResponse_name *smithy.Schema
-
-var GetCaseRuleResponse_caseRuleArn *smithy.Schema
-
-var GetCaseRuleResponse_rule *smithy.Schema
-
-var GetCaseRuleResponse_description *smithy.Schema
-
-var GetCaseRuleResponse_deleted *smithy.Schema
-
-var GetCaseRuleResponse_createdTime *smithy.Schema
-
-var GetCaseRuleResponse_lastModifiedTime *smithy.Schema
-
-var GetCaseRuleResponse_tags *smithy.Schema
-
-var GetFieldResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetFieldResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetFieldResponse_fieldId *smithy.Schema
-
-var GetFieldResponse_name *smithy.Schema
-
-var GetFieldResponse_fieldArn *smithy.Schema
-
-var GetFieldResponse_description *smithy.Schema
-
-var GetFieldResponse_type *smithy.Schema
-
-var GetFieldResponse_namespace *smithy.Schema
-
-var GetFieldResponse_tags *smithy.Schema
-
-var GetFieldResponse_deleted *smithy.Schema
-
-var GetFieldResponse_createdTime *smithy.Schema
-
-var GetFieldResponse_lastModifiedTime *smithy.Schema
-
-var GetFieldResponse_attributes *smithy.Schema
-
-var HiddenCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "HiddenCaseRule",
-}, smithy.ShapeTypeStructure, 2)
-var HiddenCaseRule_defaultValue *smithy.Schema
-
-var HiddenCaseRule_conditions *smithy.Schema
-
-var _IamPrincipalArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "IamPrincipalArn",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var _LastModifiedTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LastModifiedTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _LayoutArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutArn",
-}, smithy.ShapeTypeString, 0)
-
-var LayoutConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LayoutConfiguration_defaultLayout *smithy.Schema
-
-var LayoutContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutContent",
-}, smithy.ShapeTypeUnion, 1)
-var LayoutContent_basic *smithy.Schema
-
-var _LayoutId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutId",
-}, smithy.ShapeTypeString, 0)
-
-var _LayoutName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutName",
-}, smithy.ShapeTypeString, 0)
-
-var LayoutSections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutSections",
-}, smithy.ShapeTypeStructure, 1)
-var LayoutSections_sections *smithy.Schema
-
-var LayoutSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutSummary",
-}, smithy.ShapeTypeStructure, 3)
-var LayoutSummary_layoutId *smithy.Schema
-
-var LayoutSummary_layoutArn *smithy.Schema
-
-var LayoutSummary_name *smithy.Schema
-
-var _LayoutSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "LayoutSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _LayoutSummaryList_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MutableTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "MutableTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _MutableTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "MutableTags",
-}, smithy.ShapeTypeMap, 2)
-var _MutableTags_key *smithy.Schema
-
-var _MutableTags_value *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var OperandOne = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "OperandOne",
-}, smithy.ShapeTypeUnion, 1)
-var OperandOne_fieldId *smithy.Schema
-
-var OperandTwo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "OperandTwo",
-}, smithy.ShapeTypeUnion, 4)
-var OperandTwo_stringValue *smithy.Schema
-
-var OperandTwo_booleanValue *smithy.Schema
-
-var OperandTwo_doubleValue *smithy.Schema
-
-var OperandTwo_emptyValue *smithy.Schema
-
-var _Order = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Order",
-}, smithy.ShapeTypeString, 0)
-
-var ParentChildFieldOptionsMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ParentChildFieldOptionsMapping",
-}, smithy.ShapeTypeStructure, 2)
-var ParentChildFieldOptionsMapping_parentFieldOptionValue *smithy.Schema
-
-var ParentChildFieldOptionsMapping_childFieldOptionValues *smithy.Schema
-
-var _ParentChildFieldOptionsMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ParentChildFieldOptionsMappingList",
-}, smithy.ShapeTypeList, 1)
-var _ParentChildFieldOptionsMappingList_member *smithy.Schema
-
-var _ParentChildFieldOptionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ParentChildFieldOptionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ParentChildFieldOptionValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ParentChildFieldOptionValueList",
-}, smithy.ShapeTypeList, 1)
-var _ParentChildFieldOptionValueList_member *smithy.Schema
-
-var _RelatedItemArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemArn",
-}, smithy.ShapeTypeString, 0)
-
-var RelatedItemContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemContent",
-}, smithy.ShapeTypeUnion, 6)
-var RelatedItemContent_contact *smithy.Schema
-
-var RelatedItemContent_comment *smithy.Schema
-
-var RelatedItemContent_file *smithy.Schema
-
-var RelatedItemContent_sla *smithy.Schema
-
-var RelatedItemContent_connectCase *smithy.Schema
-
-var RelatedItemContent_custom *smithy.Schema
-
-var RelatedItemEventIncludedData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemEventIncludedData",
-}, smithy.ShapeTypeStructure, 1)
-var RelatedItemEventIncludedData_includeContent *smithy.Schema
-
-var _RelatedItemFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RelatedItemFilterList_member *smithy.Schema
-
-var _RelatedItemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemId",
-}, smithy.ShapeTypeString, 0)
-
-var RelatedItemInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemInputContent",
-}, smithy.ShapeTypeUnion, 6)
-var RelatedItemInputContent_contact *smithy.Schema
-
-var RelatedItemInputContent_comment *smithy.Schema
-
-var RelatedItemInputContent_file *smithy.Schema
-
-var RelatedItemInputContent_sla *smithy.Schema
-
-var RelatedItemInputContent_connectCase *smithy.Schema
-
-var RelatedItemInputContent_custom *smithy.Schema
-
-var _RelatedItemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemType",
-}, smithy.ShapeTypeString, 0)
-
-var RelatedItemTypeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemTypeFilter",
-}, smithy.ShapeTypeUnion, 6)
-var RelatedItemTypeFilter_contact *smithy.Schema
-
-var RelatedItemTypeFilter_comment *smithy.Schema
-
-var RelatedItemTypeFilter_file *smithy.Schema
-
-var RelatedItemTypeFilter_sla *smithy.Schema
-
-var RelatedItemTypeFilter_connectCase *smithy.Schema
-
-var RelatedItemTypeFilter_custom *smithy.Schema
-
-var RelatedItemUpdateContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RelatedItemUpdateContent",
-}, smithy.ShapeTypeUnion, 2)
-var RelatedItemUpdateContent_comment *smithy.Schema
-
-var RelatedItemUpdateContent_custom *smithy.Schema
-
-var RequiredCaseRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RequiredCaseRule",
-}, smithy.ShapeTypeStructure, 2)
-var RequiredCaseRule_defaultValue *smithy.Schema
-
-var RequiredCaseRule_conditions *smithy.Schema
-
-var RequiredField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RequiredField",
-}, smithy.ShapeTypeStructure, 1)
-var RequiredField_fieldId *smithy.Schema
-
-var _RequiredFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RequiredFieldList",
-}, smithy.ShapeTypeList, 1)
-var _RequiredFieldList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var _RuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "RuleType",
-}, smithy.ShapeTypeString, 0)
-
-var SearchAllRelatedItemsResponseItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsResponseItem",
-}, smithy.ShapeTypeStructure, 7)
-var SearchAllRelatedItemsResponseItem_relatedItemId *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_caseId *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_type *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_associationTime *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_content *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_performedBy *smithy.Schema
-
-var SearchAllRelatedItemsResponseItem_tags *smithy.Schema
-
-var _SearchAllRelatedItemsResponseItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsResponseItemList",
-}, smithy.ShapeTypeList, 1)
-var _SearchAllRelatedItemsResponseItemList_member *smithy.Schema
-
-var SearchAllRelatedItemsSort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsSort",
-}, smithy.ShapeTypeStructure, 2)
-var SearchAllRelatedItemsSort_sortProperty *smithy.Schema
-
-var SearchAllRelatedItemsSort_sortOrder *smithy.Schema
-
-var _SearchAllRelatedItemsSortList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsSortList",
-}, smithy.ShapeTypeList, 1)
-var _SearchAllRelatedItemsSortList_member *smithy.Schema
-
-var _SearchAllRelatedItemsSortProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsSortProperty",
-}, smithy.ShapeTypeString, 0)
-
-var SearchCasesResponseItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchCasesResponseItem",
-}, smithy.ShapeTypeStructure, 4)
-var SearchCasesResponseItem_caseId *smithy.Schema
-
-var SearchCasesResponseItem_templateId *smithy.Schema
-
-var SearchCasesResponseItem_fields *smithy.Schema
-
-var SearchCasesResponseItem_tags *smithy.Schema
-
-var _SearchCasesResponseItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchCasesResponseItemList",
-}, smithy.ShapeTypeList, 1)
-var _SearchCasesResponseItemList_member *smithy.Schema
-
-var SearchRelatedItemsResponseItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchRelatedItemsResponseItem",
-}, smithy.ShapeTypeStructure, 6)
-var SearchRelatedItemsResponseItem_relatedItemId *smithy.Schema
-
-var SearchRelatedItemsResponseItem_type *smithy.Schema
-
-var SearchRelatedItemsResponseItem_associationTime *smithy.Schema
-
-var SearchRelatedItemsResponseItem_content *smithy.Schema
-
-var SearchRelatedItemsResponseItem_tags *smithy.Schema
-
-var SearchRelatedItemsResponseItem_performedBy *smithy.Schema
-
-var _SearchRelatedItemsResponseItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchRelatedItemsResponseItemList",
-}, smithy.ShapeTypeList, 1)
-var _SearchRelatedItemsResponseItemList_member *smithy.Schema
-
-var _SearchTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var Section = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Section",
-}, smithy.ShapeTypeUnion, 1)
-var Section_fieldGroup *smithy.Schema
-
-var _SectionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SectionsList",
-}, smithy.ShapeTypeList, 1)
-var _SectionsList_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _SlaCompletionTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaCompletionTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var SlaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var SlaConfiguration_name *smithy.Schema
-
-var SlaConfiguration_type *smithy.Schema
-
-var SlaConfiguration_status *smithy.Schema
-
-var SlaConfiguration_fieldId *smithy.Schema
-
-var SlaConfiguration_targetFieldValues *smithy.Schema
-
-var SlaConfiguration_targetTime *smithy.Schema
-
-var SlaConfiguration_completionTime *smithy.Schema
-
-var SlaContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaContent",
-}, smithy.ShapeTypeStructure, 1)
-var SlaContent_slaConfiguration *smithy.Schema
-
-var _SlaFieldValueUnionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaFieldValueUnionList",
-}, smithy.ShapeTypeList, 1)
-var _SlaFieldValueUnionList_member *smithy.Schema
-
-var SlaFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaFilter",
-}, smithy.ShapeTypeStructure, 2)
-var SlaFilter_name *smithy.Schema
-
-var SlaFilter_status *smithy.Schema
-
-var SlaInputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaInputConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var SlaInputConfiguration_name *smithy.Schema
-
-var SlaInputConfiguration_type *smithy.Schema
-
-var SlaInputConfiguration_fieldId *smithy.Schema
-
-var SlaInputConfiguration_targetFieldValues *smithy.Schema
-
-var SlaInputConfiguration_targetSlaMinutes *smithy.Schema
-
-var SlaInputContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaInputContent",
-}, smithy.ShapeTypeUnion, 1)
-var SlaInputContent_slaInputConfiguration *smithy.Schema
-
-var _SlaName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SlaStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _SlaTargetTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaTargetTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _SlaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SlaType",
-}, smithy.ShapeTypeString, 0)
-
-var Sort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Sort",
-}, smithy.ShapeTypeStructure, 2)
-var Sort_fieldId *smithy.Schema
-
-var Sort_sortOrder *smithy.Schema
-
-var _SortList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SortList",
-}, smithy.ShapeTypeList, 1)
-var _SortList_member *smithy.Schema
-
-var TagFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagFilter",
-}, smithy.ShapeTypeUnion, 1)
-var TagFilter_equalTo *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var TagPropagationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagPropagationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TagPropagationConfiguration_resourceType *smithy.Schema
-
-var TagPropagationConfiguration_tagMap *smithy.Schema
-
-var _TagPropagationConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagPropagationConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _TagPropagationConfigurationList_member *smithy.Schema
-
-var _TagPropagationResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagPropagationResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagValue",
-}, smithy.ShapeTypeStructure, 2)
-var TagValue_key *smithy.Schema
-
-var TagValue_value *smithy.Schema
-
-var _TagValueString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagValueString",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetSlaMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TargetSlaMinutes",
-}, smithy.ShapeTypeLong, 0)
-
-var _TemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateCaseRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateCaseRuleList",
-}, smithy.ShapeTypeList, 1)
-var _TemplateCaseRuleList_member *smithy.Schema
-
-var _TemplateDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateName",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateRule",
-}, smithy.ShapeTypeStructure, 2)
-var TemplateRule_caseRuleId *smithy.Schema
-
-var TemplateRule_fieldId *smithy.Schema
-
-var _TemplateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateStatusFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateStatusFilters",
-}, smithy.ShapeTypeList, 1)
-var _TemplateStatusFilters_member *smithy.Schema
-
-var TemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateSummary",
-}, smithy.ShapeTypeStructure, 5)
-var TemplateSummary_templateId *smithy.Schema
-
-var TemplateSummary_templateArn *smithy.Schema
-
-var TemplateSummary_name *smithy.Schema
-
-var TemplateSummary_status *smithy.Schema
-
-var TemplateSummary_tagPropagationConfigurations *smithy.Schema
-
-var _TemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _TemplateSummaryList_member *smithy.Schema
-
-var TextAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TextAttributes",
-}, smithy.ShapeTypeStructure, 1)
-var TextAttributes_isMultiline *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _TotalCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TotalCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _UserArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UserArn",
-}, smithy.ShapeTypeString, 0)
-
-var UserUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UserUnion",
-}, smithy.ShapeTypeUnion, 2)
-var UserUnion_userArn *smithy.Schema
-
-var UserUnion_customEntity *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _ValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ValuesList",
-}, smithy.ShapeTypeList, 1)
-var _ValuesList_member *smithy.Schema
-
-var BatchGetCaseRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRuleRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCaseRuleRequest_domainId *smithy.Schema
-
-var BatchGetCaseRuleRequest_caseRules *smithy.Schema
-
-var BatchGetCaseRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetCaseRuleResponse",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetCaseRuleResponse_caseRules *smithy.Schema
-
-var BatchGetCaseRuleResponse_errors *smithy.Schema
-
-var BatchGetCaseRuleResponse_unprocessedCaseRules *smithy.Schema
-
-var BatchGetFieldRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetFieldRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetFieldRequest_domainId *smithy.Schema
-
-var BatchGetFieldRequest_fields *smithy.Schema
-
-var BatchGetFieldResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchGetFieldResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetFieldResponse_fields *smithy.Schema
-
-var BatchGetFieldResponse_errors *smithy.Schema
-
-var BatchPutFieldOptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchPutFieldOptionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var BatchPutFieldOptionsRequest_domainId *smithy.Schema
-
-var BatchPutFieldOptionsRequest_fieldId *smithy.Schema
-
-var BatchPutFieldOptionsRequest_options *smithy.Schema
-
-var BatchPutFieldOptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "BatchPutFieldOptionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchPutFieldOptionsResponse_errors *smithy.Schema
-
-var CreateCaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCaseRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateCaseRequest_domainId *smithy.Schema
-
-var CreateCaseRequest_templateId *smithy.Schema
-
-var CreateCaseRequest_fields *smithy.Schema
-
-var CreateCaseRequest_clientToken *smithy.Schema
-
-var CreateCaseRequest_performedBy *smithy.Schema
-
-var CreateCaseRequest_tags *smithy.Schema
-
-var CreateCaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCaseResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCaseResponse_caseId *smithy.Schema
-
-var CreateCaseResponse_caseArn *smithy.Schema
-
-var CreateCaseRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCaseRuleRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCaseRuleRequest_domainId *smithy.Schema
-
-var CreateCaseRuleRequest_name *smithy.Schema
-
-var CreateCaseRuleRequest_description *smithy.Schema
-
-var CreateCaseRuleRequest_rule *smithy.Schema
-
-var CreateCaseRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateCaseRuleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCaseRuleResponse_caseRuleId *smithy.Schema
-
-var CreateCaseRuleResponse_caseRuleArn *smithy.Schema
-
-var CreateDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDomainRequest_name *smithy.Schema
-
-var CreateDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateDomainResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateDomainResponse_domainId *smithy.Schema
-
-var CreateDomainResponse_domainArn *smithy.Schema
-
-var CreateDomainResponse_domainStatus *smithy.Schema
-
-var CreateFieldRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateFieldRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateFieldRequest_domainId *smithy.Schema
-
-var CreateFieldRequest_name *smithy.Schema
-
-var CreateFieldRequest_type *smithy.Schema
-
-var CreateFieldRequest_description *smithy.Schema
-
-var CreateFieldRequest_attributes *smithy.Schema
-
-var CreateFieldResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateFieldResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFieldResponse_fieldId *smithy.Schema
-
-var CreateFieldResponse_fieldArn *smithy.Schema
-
-var CreateLayoutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateLayoutRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLayoutRequest_domainId *smithy.Schema
-
-var CreateLayoutRequest_name *smithy.Schema
-
-var CreateLayoutRequest_content *smithy.Schema
-
-var CreateLayoutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateLayoutResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateLayoutResponse_layoutId *smithy.Schema
-
-var CreateLayoutResponse_layoutArn *smithy.Schema
-
-var CreateRelatedItemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateRelatedItemRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRelatedItemRequest_domainId *smithy.Schema
-
-var CreateRelatedItemRequest_caseId *smithy.Schema
-
-var CreateRelatedItemRequest_type *smithy.Schema
-
-var CreateRelatedItemRequest_content *smithy.Schema
-
-var CreateRelatedItemRequest_performedBy *smithy.Schema
-
-var CreateRelatedItemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateRelatedItemResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateRelatedItemResponse_relatedItemId *smithy.Schema
-
-var CreateRelatedItemResponse_relatedItemArn *smithy.Schema
-
-var CreateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateTemplateRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateTemplateRequest_domainId *smithy.Schema
-
-var CreateTemplateRequest_name *smithy.Schema
-
-var CreateTemplateRequest_description *smithy.Schema
-
-var CreateTemplateRequest_layoutConfiguration *smithy.Schema
-
-var CreateTemplateRequest_requiredFields *smithy.Schema
-
-var CreateTemplateRequest_status *smithy.Schema
-
-var CreateTemplateRequest_rules *smithy.Schema
-
-var CreateTemplateRequest_tagPropagationConfigurations *smithy.Schema
-
-var CreateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "CreateTemplateResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateTemplateResponse_templateId *smithy.Schema
-
-var CreateTemplateResponse_templateArn *smithy.Schema
-
-var DeleteCaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCaseRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCaseRequest_domainId *smithy.Schema
-
-var DeleteCaseRequest_caseId *smithy.Schema
-
-var DeleteCaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCaseResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCaseRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCaseRuleRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCaseRuleRequest_domainId *smithy.Schema
-
-var DeleteCaseRuleRequest_caseRuleId *smithy.Schema
-
-var DeleteCaseRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteCaseRuleResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDomainRequest_domainId *smithy.Schema
-
-var DeleteDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteDomainResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFieldRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteFieldRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFieldRequest_domainId *smithy.Schema
-
-var DeleteFieldRequest_fieldId *smithy.Schema
-
-var DeleteFieldResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteFieldResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLayoutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteLayoutRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteLayoutRequest_domainId *smithy.Schema
-
-var DeleteLayoutRequest_layoutId *smithy.Schema
-
-var DeleteLayoutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteLayoutResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRelatedItemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteRelatedItemRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRelatedItemRequest_domainId *smithy.Schema
-
-var DeleteRelatedItemRequest_caseId *smithy.Schema
-
-var DeleteRelatedItemRequest_relatedItemId *smithy.Schema
-
-var DeleteRelatedItemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteRelatedItemResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteTemplateRequest_domainId *smithy.Schema
-
-var DeleteTemplateRequest_templateId *smithy.Schema
-
-var DeleteTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "DeleteTemplateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetCaseAuditEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseAuditEventsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetCaseAuditEventsRequest_caseId *smithy.Schema
-
-var GetCaseAuditEventsRequest_domainId *smithy.Schema
-
-var GetCaseAuditEventsRequest_maxResults *smithy.Schema
-
-var GetCaseAuditEventsRequest_nextToken *smithy.Schema
-
-var GetCaseAuditEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseAuditEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetCaseAuditEventsResponse_nextToken *smithy.Schema
-
-var GetCaseAuditEventsResponse_auditEvents *smithy.Schema
-
-var GetCaseEventConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseEventConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCaseEventConfigurationRequest_domainId *smithy.Schema
-
-var GetCaseEventConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseEventConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCaseEventConfigurationResponse_eventBridge *smithy.Schema
-
-var GetCaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetCaseRequest_caseId *smithy.Schema
-
-var GetCaseRequest_domainId *smithy.Schema
-
-var GetCaseRequest_fields *smithy.Schema
-
-var GetCaseRequest_nextToken *smithy.Schema
-
-var GetCaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetCaseResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetCaseResponse_fields *smithy.Schema
-
-var GetCaseResponse_templateId *smithy.Schema
-
-var GetCaseResponse_nextToken *smithy.Schema
-
-var GetCaseResponse_tags *smithy.Schema
-
-var GetDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDomainRequest_domainId *smithy.Schema
-
-var GetDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetDomainResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDomainResponse_domainId *smithy.Schema
-
-var GetDomainResponse_domainArn *smithy.Schema
-
-var GetDomainResponse_name *smithy.Schema
-
-var GetDomainResponse_createdTime *smithy.Schema
-
-var GetDomainResponse_domainStatus *smithy.Schema
-
-var GetDomainResponse_tags *smithy.Schema
-
-var GetLayoutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetLayoutRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetLayoutRequest_domainId *smithy.Schema
-
-var GetLayoutRequest_layoutId *smithy.Schema
-
-var GetLayoutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetLayoutResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetLayoutResponse_layoutId *smithy.Schema
-
-var GetLayoutResponse_layoutArn *smithy.Schema
-
-var GetLayoutResponse_name *smithy.Schema
-
-var GetLayoutResponse_content *smithy.Schema
-
-var GetLayoutResponse_tags *smithy.Schema
-
-var GetLayoutResponse_deleted *smithy.Schema
-
-var GetLayoutResponse_createdTime *smithy.Schema
-
-var GetLayoutResponse_lastModifiedTime *smithy.Schema
-
-var GetTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetTemplateRequest_domainId *smithy.Schema
-
-var GetTemplateRequest_templateId *smithy.Schema
-
-var GetTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "GetTemplateResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetTemplateResponse_templateId *smithy.Schema
-
-var GetTemplateResponse_templateArn *smithy.Schema
-
-var GetTemplateResponse_name *smithy.Schema
-
-var GetTemplateResponse_description *smithy.Schema
-
-var GetTemplateResponse_layoutConfiguration *smithy.Schema
-
-var GetTemplateResponse_requiredFields *smithy.Schema
-
-var GetTemplateResponse_tags *smithy.Schema
-
-var GetTemplateResponse_status *smithy.Schema
-
-var GetTemplateResponse_deleted *smithy.Schema
-
-var GetTemplateResponse_createdTime *smithy.Schema
-
-var GetTemplateResponse_lastModifiedTime *smithy.Schema
-
-var GetTemplateResponse_rules *smithy.Schema
-
-var GetTemplateResponse_tagPropagationConfigurations *smithy.Schema
-
-var ListCaseRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCaseRulesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCaseRulesRequest_domainId *smithy.Schema
-
-var ListCaseRulesRequest_maxResults *smithy.Schema
-
-var ListCaseRulesRequest_nextToken *smithy.Schema
-
-var ListCaseRulesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCaseRulesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCaseRulesResponse_caseRules *smithy.Schema
-
-var ListCaseRulesResponse_nextToken *smithy.Schema
-
-var ListCasesForContactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCasesForContactRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCasesForContactRequest_domainId *smithy.Schema
-
-var ListCasesForContactRequest_contactArn *smithy.Schema
-
-var ListCasesForContactRequest_maxResults *smithy.Schema
-
-var ListCasesForContactRequest_nextToken *smithy.Schema
-
-var ListCasesForContactResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListCasesForContactResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCasesForContactResponse_cases *smithy.Schema
-
-var ListCasesForContactResponse_nextToken *smithy.Schema
-
-var ListDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListDomainsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainsRequest_maxResults *smithy.Schema
-
-var ListDomainsRequest_nextToken *smithy.Schema
-
-var ListDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListDomainsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainsResponse_domains *smithy.Schema
-
-var ListDomainsResponse_nextToken *smithy.Schema
-
-var ListFieldOptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFieldOptionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListFieldOptionsRequest_domainId *smithy.Schema
-
-var ListFieldOptionsRequest_fieldId *smithy.Schema
-
-var ListFieldOptionsRequest_maxResults *smithy.Schema
-
-var ListFieldOptionsRequest_nextToken *smithy.Schema
-
-var ListFieldOptionsRequest_values *smithy.Schema
-
-var ListFieldOptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFieldOptionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFieldOptionsResponse_options *smithy.Schema
-
-var ListFieldOptionsResponse_nextToken *smithy.Schema
-
-var ListFieldsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFieldsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFieldsRequest_domainId *smithy.Schema
-
-var ListFieldsRequest_maxResults *smithy.Schema
-
-var ListFieldsRequest_nextToken *smithy.Schema
-
-var ListFieldsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListFieldsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFieldsResponse_fields *smithy.Schema
-
-var ListFieldsResponse_nextToken *smithy.Schema
-
-var ListLayoutsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListLayoutsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLayoutsRequest_domainId *smithy.Schema
-
-var ListLayoutsRequest_maxResults *smithy.Schema
-
-var ListLayoutsRequest_nextToken *smithy.Schema
-
-var ListLayoutsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListLayoutsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLayoutsResponse_layouts *smithy.Schema
-
-var ListLayoutsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_arn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTemplatesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListTemplatesRequest_domainId *smithy.Schema
-
-var ListTemplatesRequest_maxResults *smithy.Schema
-
-var ListTemplatesRequest_nextToken *smithy.Schema
-
-var ListTemplatesRequest_status *smithy.Schema
-
-var ListTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "ListTemplatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTemplatesResponse_templates *smithy.Schema
-
-var ListTemplatesResponse_nextToken *smithy.Schema
-
-var PutCaseEventConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "PutCaseEventConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutCaseEventConfigurationRequest_domainId *smithy.Schema
-
-var PutCaseEventConfigurationRequest_eventBridge *smithy.Schema
-
-var PutCaseEventConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "PutCaseEventConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var SearchAllRelatedItemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var SearchAllRelatedItemsRequest_domainId *smithy.Schema
-
-var SearchAllRelatedItemsRequest_maxResults *smithy.Schema
-
-var SearchAllRelatedItemsRequest_nextToken *smithy.Schema
-
-var SearchAllRelatedItemsRequest_filters *smithy.Schema
-
-var SearchAllRelatedItemsRequest_sorts *smithy.Schema
-
-var SearchAllRelatedItemsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchAllRelatedItemsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SearchAllRelatedItemsResponse_nextToken *smithy.Schema
-
-var SearchAllRelatedItemsResponse_relatedItems *smithy.Schema
-
-var SearchCasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchCasesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SearchCasesRequest_domainId *smithy.Schema
-
-var SearchCasesRequest_maxResults *smithy.Schema
-
-var SearchCasesRequest_nextToken *smithy.Schema
-
-var SearchCasesRequest_searchTerm *smithy.Schema
-
-var SearchCasesRequest_filter *smithy.Schema
-
-var SearchCasesRequest_sorts *smithy.Schema
-
-var SearchCasesRequest_fields *smithy.Schema
-
-var SearchCasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchCasesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchCasesResponse_nextToken *smithy.Schema
-
-var SearchCasesResponse_cases *smithy.Schema
-
-var SearchCasesResponse_totalCount *smithy.Schema
-
-var SearchRelatedItemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchRelatedItemsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var SearchRelatedItemsRequest_domainId *smithy.Schema
-
-var SearchRelatedItemsRequest_caseId *smithy.Schema
-
-var SearchRelatedItemsRequest_maxResults *smithy.Schema
-
-var SearchRelatedItemsRequest_nextToken *smithy.Schema
-
-var SearchRelatedItemsRequest_filters *smithy.Schema
-
-var SearchRelatedItemsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "SearchRelatedItemsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SearchRelatedItemsResponse_nextToken *smithy.Schema
-
-var SearchRelatedItemsResponse_relatedItems *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_arn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_arn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UpdateCaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCaseRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCaseRequest_domainId *smithy.Schema
-
-var UpdateCaseRequest_caseId *smithy.Schema
-
-var UpdateCaseRequest_fields *smithy.Schema
-
-var UpdateCaseRequest_performedBy *smithy.Schema
-
-var UpdateCaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCaseResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateCaseRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCaseRuleRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateCaseRuleRequest_domainId *smithy.Schema
-
-var UpdateCaseRuleRequest_caseRuleId *smithy.Schema
-
-var UpdateCaseRuleRequest_name *smithy.Schema
-
-var UpdateCaseRuleRequest_description *smithy.Schema
-
-var UpdateCaseRuleRequest_rule *smithy.Schema
-
-var UpdateCaseRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateCaseRuleResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateFieldRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateFieldRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateFieldRequest_domainId *smithy.Schema
-
-var UpdateFieldRequest_fieldId *smithy.Schema
-
-var UpdateFieldRequest_name *smithy.Schema
-
-var UpdateFieldRequest_description *smithy.Schema
-
-var UpdateFieldRequest_attributes *smithy.Schema
-
-var UpdateFieldResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateFieldResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLayoutRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateLayoutRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateLayoutRequest_domainId *smithy.Schema
-
-var UpdateLayoutRequest_layoutId *smithy.Schema
-
-var UpdateLayoutRequest_name *smithy.Schema
-
-var UpdateLayoutRequest_content *smithy.Schema
-
-var UpdateLayoutResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateLayoutResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRelatedItemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateRelatedItemRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRelatedItemRequest_domainId *smithy.Schema
-
-var UpdateRelatedItemRequest_caseId *smithy.Schema
-
-var UpdateRelatedItemRequest_relatedItemId *smithy.Schema
-
-var UpdateRelatedItemRequest_content *smithy.Schema
-
-var UpdateRelatedItemRequest_performedBy *smithy.Schema
-
-var UpdateRelatedItemResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateRelatedItemResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateRelatedItemResponse_relatedItemId *smithy.Schema
-
-var UpdateRelatedItemResponse_relatedItemArn *smithy.Schema
-
-var UpdateRelatedItemResponse_type *smithy.Schema
-
-var UpdateRelatedItemResponse_content *smithy.Schema
-
-var UpdateRelatedItemResponse_associationTime *smithy.Schema
-
-var UpdateRelatedItemResponse_tags *smithy.Schema
-
-var UpdateRelatedItemResponse_lastUpdatedUser *smithy.Schema
-
-var UpdateRelatedItemResponse_createdBy *smithy.Schema
-
-var UpdateTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateTemplateRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateTemplateRequest_domainId *smithy.Schema
-
-var UpdateTemplateRequest_templateId *smithy.Schema
-
-var UpdateTemplateRequest_name *smithy.Schema
-
-var UpdateTemplateRequest_description *smithy.Schema
-
-var UpdateTemplateRequest_layoutConfiguration *smithy.Schema
-
-var UpdateTemplateRequest_requiredFields *smithy.Schema
-
-var UpdateTemplateRequest_status *smithy.Schema
-
-var UpdateTemplateRequest_rules *smithy.Schema
-
-var UpdateTemplateRequest_tagPropagationConfigurations *smithy.Schema
-
-var UpdateTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectcases",
-	Name:      "UpdateTemplateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AuditEventFieldValueUnion_stringValue = AuditEventFieldValueUnion.AddMember("stringValue", smithyprelude.String)
-
-	AuditEventFieldValueUnion_doubleValue = AuditEventFieldValueUnion.AddMember("doubleValue", smithyprelude.Double)
-
-	AuditEventFieldValueUnion_booleanValue = AuditEventFieldValueUnion.AddMember("booleanValue", smithyprelude.Boolean)
-
-	AuditEventFieldValueUnion_emptyValue = AuditEventFieldValueUnion.AddMember("emptyValue", EmptyFieldValue)
-
-	AuditEventFieldValueUnion_userArnValue = AuditEventFieldValueUnion.AddMember("userArnValue", smithyprelude.String)
-
-	AuditEventField_eventFieldId = AuditEventField.AddMember("eventFieldId", _AuditEventFieldId)
-
-	AuditEventField_oldValue = AuditEventField.AddMember("oldValue", AuditEventFieldValueUnion)
-
-	AuditEventField_newValue = AuditEventField.AddMember("newValue", AuditEventFieldValueUnion)
-
-	_AuditEventFieldList_member = _AuditEventFieldList.AddMember("member", AuditEventField)
-
-	UserUnion_userArn = UserUnion.AddMember("userArn", _UserArn)
-
-	UserUnion_customEntity = UserUnion.AddMember("customEntity", _CustomEntity)
-
-	AuditEventPerformedBy_user = AuditEventPerformedBy.AddMember("user", UserUnion)
-
-	AuditEventPerformedBy_iamPrincipalArn = AuditEventPerformedBy.AddMember("iamPrincipalArn", _IamPrincipalArn)
-
-	AuditEvent_eventId = AuditEvent.AddMember("eventId", _AuditEventId)
-
-	AuditEvent_type = AuditEvent.AddMember("type", _AuditEventType)
-
-	AuditEvent_relatedItemType = AuditEvent.AddMember("relatedItemType", _RelatedItemType)
-
-	AuditEvent_performedTime = AuditEvent.AddMember("performedTime", _AuditEventDateTime)
-
-	AuditEvent_fields = AuditEvent.AddMember("fields", _AuditEventFieldList)
-
-	AuditEvent_performedBy = AuditEvent.AddMember("performedBy", AuditEventPerformedBy)
-
-	_AuditEventsList_member = _AuditEventsList.AddMember("member", AuditEvent)
-
-	FieldItem_id = FieldItem.AddMember("id", _FieldId)
-
-	_FieldList_member = _FieldList.AddMember("member", FieldItem)
-
-	FieldGroup_name = FieldGroup.AddMember("name", smithyprelude.String)
-
-	FieldGroup_fields = FieldGroup.AddMember("fields", _FieldList)
-
-	Section_fieldGroup = Section.AddMember("fieldGroup", FieldGroup)
-
-	_SectionsList_member = _SectionsList.AddMember("member", Section)
-
-	LayoutSections_sections = LayoutSections.AddMember("sections", _SectionsList)
-
-	BasicLayout_topPanel = BasicLayout.AddMember("topPanel", LayoutSections)
-
-	BasicLayout_moreInfo = BasicLayout.AddMember("moreInfo", LayoutSections)
-
-	CaseRuleError_id = CaseRuleError.AddMember("id", _CaseRuleId)
-
-	CaseRuleError_errorCode = CaseRuleError.AddMember("errorCode", smithyprelude.String)
-
-	CaseRuleError_message = CaseRuleError.AddMember("message", smithyprelude.String)
-
-	_BatchGetCaseRuleErrorList_member = _BatchGetCaseRuleErrorList.AddMember("member", CaseRuleError)
-
-	OperandOne_fieldId = OperandOne.AddMember("fieldId", _FieldId)
-
-	OperandTwo_stringValue = OperandTwo.AddMember("stringValue", smithyprelude.String)
-
-	OperandTwo_booleanValue = OperandTwo.AddMember("booleanValue", smithyprelude.Boolean)
-
-	OperandTwo_doubleValue = OperandTwo.AddMember("doubleValue", smithyprelude.Double)
-
-	OperandTwo_emptyValue = OperandTwo.AddMember("emptyValue", EmptyOperandValue)
-
-	BooleanOperands_operandOne = BooleanOperands.AddMember("operandOne", OperandOne)
-
-	BooleanOperands_operandTwo = BooleanOperands.AddMember("operandTwo", OperandTwo)
-
-	BooleanOperands_result = BooleanOperands.AddMember("result", smithyprelude.Boolean)
-
-	CompoundCondition_conditions = CompoundCondition.AddMember("conditions", _BooleanConditionList)
-
-	BooleanCondition_equalTo = BooleanCondition.AddMember("equalTo", BooleanOperands)
-
-	BooleanCondition_notEqualTo = BooleanCondition.AddMember("notEqualTo", BooleanOperands)
-
-	BooleanCondition_andAll = BooleanCondition.AddMember("andAll", CompoundCondition)
-
-	BooleanCondition_orAll = BooleanCondition.AddMember("orAll", CompoundCondition)
-
-	_BooleanConditionList_member = _BooleanConditionList.AddMember("member", BooleanCondition)
-
-	RequiredCaseRule_defaultValue = RequiredCaseRule.AddMember("defaultValue", smithyprelude.Boolean)
-
-	RequiredCaseRule_conditions = RequiredCaseRule.AddMember("conditions", _BooleanConditionList)
-
-	_ParentChildFieldOptionValueList_member = _ParentChildFieldOptionValueList.AddMember("member", _ParentChildFieldOptionValue)
-
-	ParentChildFieldOptionsMapping_parentFieldOptionValue = ParentChildFieldOptionsMapping.AddMember("parentFieldOptionValue", _ParentChildFieldOptionValue)
-
-	ParentChildFieldOptionsMapping_childFieldOptionValues = ParentChildFieldOptionsMapping.AddMember("childFieldOptionValues", _ParentChildFieldOptionValueList)
-
-	_ParentChildFieldOptionsMappingList_member = _ParentChildFieldOptionsMappingList.AddMember("member", ParentChildFieldOptionsMapping)
-
-	FieldOptionsCaseRule_parentFieldId = FieldOptionsCaseRule.AddMember("parentFieldId", _FieldId)
-
-	FieldOptionsCaseRule_childFieldId = FieldOptionsCaseRule.AddMember("childFieldId", _FieldId)
-
-	FieldOptionsCaseRule_parentChildFieldOptionsMappings = FieldOptionsCaseRule.AddMember("parentChildFieldOptionsMappings", _ParentChildFieldOptionsMappingList)
-
-	HiddenCaseRule_defaultValue = HiddenCaseRule.AddMember("defaultValue", smithyprelude.Boolean)
-
-	HiddenCaseRule_conditions = HiddenCaseRule.AddMember("conditions", _BooleanConditionList)
-
-	CaseRuleDetails_required = CaseRuleDetails.AddMember("required", RequiredCaseRule)
-
-	CaseRuleDetails_fieldOptions = CaseRuleDetails.AddMember("fieldOptions", FieldOptionsCaseRule)
-
-	CaseRuleDetails_hidden = CaseRuleDetails.AddMember("hidden", HiddenCaseRule)
-
-	_Tags_key = _Tags.AddMember("key", smithyprelude.String)
-
-	_Tags_value = _Tags.AddMember("value", smithyprelude.String)
-
-	GetCaseRuleResponse_caseRuleId = GetCaseRuleResponse.AddMember("caseRuleId", _CaseRuleId)
-
-	GetCaseRuleResponse_name = GetCaseRuleResponse.AddMember("name", _CaseRuleName)
-
-	GetCaseRuleResponse_caseRuleArn = GetCaseRuleResponse.AddMember("caseRuleArn", _CaseRuleArn)
-
-	GetCaseRuleResponse_rule = GetCaseRuleResponse.AddMember("rule", CaseRuleDetails)
-
-	GetCaseRuleResponse_description = GetCaseRuleResponse.AddMember("description", _CaseRuleDescription)
-
-	GetCaseRuleResponse_deleted = GetCaseRuleResponse.AddMember("deleted", _Deleted)
-
-	GetCaseRuleResponse_createdTime = GetCaseRuleResponse.AddMember("createdTime", _CreatedTime)
-
-	GetCaseRuleResponse_lastModifiedTime = GetCaseRuleResponse.AddMember("lastModifiedTime", _LastModifiedTime)
-
-	GetCaseRuleResponse_tags = GetCaseRuleResponse.AddMember("tags", _Tags)
-
-	_BatchGetCaseRuleList_member = _BatchGetCaseRuleList.AddMember("member", GetCaseRuleResponse)
-
-	_BatchGetCaseRuleUnprocessedList_member = _BatchGetCaseRuleUnprocessedList.AddMember("member", _CaseRuleId)
-
-	FieldError_id = FieldError.AddMember("id", _FieldId)
-
-	FieldError_errorCode = FieldError.AddMember("errorCode", smithyprelude.String)
-
-	FieldError_message = FieldError.AddMember("message", smithyprelude.String)
-
-	_BatchGetFieldErrorList_member = _BatchGetFieldErrorList.AddMember("member", FieldError)
-
-	FieldIdentifier_id = FieldIdentifier.AddMember("id", _FieldId)
-
-	_BatchGetFieldIdentifierList_member = _BatchGetFieldIdentifierList.AddMember("member", FieldIdentifier)
-
-	TextAttributes_isMultiline = TextAttributes.AddMember("isMultiline", smithyprelude.Boolean)
-
-	FieldAttributes_text = FieldAttributes.AddMember("text", TextAttributes)
-
-	GetFieldResponse_fieldId = GetFieldResponse.AddMember("fieldId", _FieldId)
-
-	GetFieldResponse_name = GetFieldResponse.AddMember("name", _FieldName)
-
-	GetFieldResponse_fieldArn = GetFieldResponse.AddMember("fieldArn", _FieldArn)
-
-	GetFieldResponse_description = GetFieldResponse.AddMember("description", _FieldDescription)
-
-	GetFieldResponse_type = GetFieldResponse.AddMember("type", _FieldType)
-
-	GetFieldResponse_namespace = GetFieldResponse.AddMember("namespace", _FieldNamespace)
-
-	GetFieldResponse_tags = GetFieldResponse.AddMember("tags", _Tags)
-
-	GetFieldResponse_deleted = GetFieldResponse.AddMember("deleted", _Deleted)
-
-	GetFieldResponse_createdTime = GetFieldResponse.AddMember("createdTime", _CreatedTime)
-
-	GetFieldResponse_lastModifiedTime = GetFieldResponse.AddMember("lastModifiedTime", _LastModifiedTime)
-
-	GetFieldResponse_attributes = GetFieldResponse.AddMember("attributes", FieldAttributes)
-
-	_BatchGetFieldList_member = _BatchGetFieldList.AddMember("member", GetFieldResponse)
-
-	_FieldIdentifierList_member = _FieldIdentifierList.AddMember("member", FieldIdentifier)
-
-	CaseEventIncludedData_fields = CaseEventIncludedData.AddMember("fields", _FieldIdentifierList)
-
-	FieldValueUnion_stringValue = FieldValueUnion.AddMember("stringValue", smithyprelude.String)
-
-	FieldValueUnion_doubleValue = FieldValueUnion.AddMember("doubleValue", smithyprelude.Double)
-
-	FieldValueUnion_booleanValue = FieldValueUnion.AddMember("booleanValue", smithyprelude.Boolean)
-
-	FieldValueUnion_emptyValue = FieldValueUnion.AddMember("emptyValue", EmptyFieldValue)
-
-	FieldValueUnion_userArnValue = FieldValueUnion.AddMember("userArnValue", smithyprelude.String)
-
-	FieldValue_id = FieldValue.AddMember("id", _FieldId)
-
-	FieldValue_value = FieldValue.AddMember("value", FieldValueUnion)
-
-	FieldFilter_equalTo = FieldFilter.AddMember("equalTo", FieldValue)
-
-	FieldFilter_contains = FieldFilter.AddMember("contains", FieldValue)
-
-	FieldFilter_greaterThan = FieldFilter.AddMember("greaterThan", FieldValue)
-
-	FieldFilter_greaterThanOrEqualTo = FieldFilter.AddMember("greaterThanOrEqualTo", FieldValue)
-
-	FieldFilter_lessThan = FieldFilter.AddMember("lessThan", FieldValue)
-
-	FieldFilter_lessThanOrEqualTo = FieldFilter.AddMember("lessThanOrEqualTo", FieldValue)
-
-	TagValue_key = TagValue.AddMember("key", _SearchTagKey)
-
-	TagValue_value = TagValue.AddMember("value", _TagValueString)
-
-	TagFilter_equalTo = TagFilter.AddMember("equalTo", TagValue)
-
-	_CaseFilterList_member = _CaseFilterList.AddMember("member", CaseFilter)
-
-	CaseFilter_field = CaseFilter.AddMember("field", FieldFilter)
-
-	CaseFilter_not = CaseFilter.AddMember("not", CaseFilter)
-
-	CaseFilter_tag = CaseFilter.AddMember("tag", TagFilter)
-
-	CaseFilter_andAll = CaseFilter.AddMember("andAll", _CaseFilterList)
-
-	CaseFilter_orAll = CaseFilter.AddMember("orAll", _CaseFilterList)
-
-	CaseRuleIdentifier_id = CaseRuleIdentifier.AddMember("id", _CaseRuleId)
-
-	_CaseRuleIdentifierList_member = _CaseRuleIdentifierList.AddMember("member", CaseRuleIdentifier)
-
-	CaseRuleSummary_caseRuleId = CaseRuleSummary.AddMember("caseRuleId", _CaseRuleId)
-
-	CaseRuleSummary_name = CaseRuleSummary.AddMember("name", _CaseRuleName)
-
-	CaseRuleSummary_caseRuleArn = CaseRuleSummary.AddMember("caseRuleArn", _CaseRuleArn)
-
-	CaseRuleSummary_ruleType = CaseRuleSummary.AddMember("ruleType", _RuleType)
-
-	CaseRuleSummary_description = CaseRuleSummary.AddMember("description", _CaseRuleDescription)
-
-	_CaseRuleSummaryList_member = _CaseRuleSummaryList.AddMember("member", CaseRuleSummary)
-
-	CaseSummary_caseId = CaseSummary.AddMember("caseId", _CaseId)
-
-	CaseSummary_templateId = CaseSummary.AddMember("templateId", _TemplateId)
-
-	_CaseSummaryList_member = _CaseSummaryList.AddMember("member", CaseSummary)
-
-	_ChannelList_member = _ChannelList.AddMember("member", _Channel)
-
-	CommentContent_body = CommentContent.AddMember("body", _CommentBody)
-
-	CommentContent_contentType = CommentContent.AddMember("contentType", _CommentBodyTextType)
-
-	CommentUpdateContent_body = CommentUpdateContent.AddMember("body", _CommentBody)
-
-	CommentUpdateContent_contentType = CommentUpdateContent.AddMember("contentType", _CommentBodyTextType)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConnectCaseContent_caseId = ConnectCaseContent.AddMember("caseId", _CaseId)
-
-	ConnectCaseFilter_caseId = ConnectCaseFilter.AddMember("caseId", _CaseId)
-
-	ConnectCaseInputContent_caseId = ConnectCaseInputContent.AddMember("caseId", _CaseId)
-
-	Contact_contactArn = Contact.AddMember("contactArn", _ContactArn)
-
-	ContactContent_contactArn = ContactContent.AddMember("contactArn", _ContactArn)
-
-	ContactContent_channel = ContactContent.AddMember("channel", _Channel)
-
-	ContactContent_connectedToSystemTime = ContactContent.AddMember("connectedToSystemTime", _ConnectedToSystemTime)
-
-	ContactFilter_channel = ContactFilter.AddMember("channel", _ChannelList)
-
-	ContactFilter_contactArn = ContactFilter.AddMember("contactArn", _ContactArn)
-
-	_FieldValueList_member = _FieldValueList.AddMember("member", FieldValue)
-
-	CustomContent_fields = CustomContent.AddMember("fields", _FieldValueList)
-
-	_CustomFieldsFilterList_member = _CustomFieldsFilterList.AddMember("member", CustomFieldsFilter)
-
-	CustomFieldsFilter_field = CustomFieldsFilter.AddMember("field", FieldFilter)
-
-	CustomFieldsFilter_not = CustomFieldsFilter.AddMember("not", CustomFieldsFilter)
-
-	CustomFieldsFilter_andAll = CustomFieldsFilter.AddMember("andAll", _CustomFieldsFilterList)
-
-	CustomFieldsFilter_orAll = CustomFieldsFilter.AddMember("orAll", _CustomFieldsFilterList)
-
-	CustomFilter_fields = CustomFilter.AddMember("fields", CustomFieldsFilter)
-
-	CustomInputContent_fields = CustomInputContent.AddMember("fields", _FieldValueList)
-
-	CustomUpdateContent_fields = CustomUpdateContent.AddMember("fields", _FieldValueList)
-
-	DomainSummary_domainId = DomainSummary.AddMember("domainId", _DomainId)
-
-	DomainSummary_domainArn = DomainSummary.AddMember("domainArn", _DomainArn)
-
-	DomainSummary_name = DomainSummary.AddMember("name", _DomainName)
-
-	_DomainSummaryList_member = _DomainSummaryList.AddMember("member", DomainSummary)
-
-	RelatedItemEventIncludedData_includeContent = RelatedItemEventIncludedData.AddMember("includeContent", smithyprelude.Boolean)
-
-	EventIncludedData_caseData = EventIncludedData.AddMember("caseData", CaseEventIncludedData)
-
-	EventIncludedData_relatedItemData = EventIncludedData.AddMember("relatedItemData", RelatedItemEventIncludedData)
-
-	EventBridgeConfiguration_enabled = EventBridgeConfiguration.AddMember("enabled", smithyprelude.Boolean)
-
-	EventBridgeConfiguration_includedData = EventBridgeConfiguration.AddMember("includedData", EventIncludedData)
-
-	FieldOption_name = FieldOption.AddMember("name", _FieldOptionName)
-
-	FieldOption_value = FieldOption.AddMember("value", _FieldOptionValue)
-
-	FieldOption_active = FieldOption.AddMember("active", smithyprelude.Boolean)
-
-	FieldOptionError_message = FieldOptionError.AddMember("message", smithyprelude.String)
-
-	FieldOptionError_errorCode = FieldOptionError.AddMember("errorCode", smithyprelude.String)
-
-	FieldOptionError_value = FieldOptionError.AddMember("value", _FieldOptionValue)
-
-	_FieldOptionErrorList_member = _FieldOptionErrorList.AddMember("member", FieldOptionError)
-
-	_FieldOptionsList_member = _FieldOptionsList.AddMember("member", FieldOption)
-
-	FieldSummary_fieldId = FieldSummary.AddMember("fieldId", _FieldId)
-
-	FieldSummary_fieldArn = FieldSummary.AddMember("fieldArn", _FieldArn)
-
-	FieldSummary_name = FieldSummary.AddMember("name", _FieldName)
-
-	FieldSummary_type = FieldSummary.AddMember("type", _FieldType)
-
-	FieldSummary_namespace = FieldSummary.AddMember("namespace", _FieldNamespace)
-
-	FieldSummary_attributes = FieldSummary.AddMember("attributes", FieldAttributes)
-
-	_FieldSummaryList_member = _FieldSummaryList.AddMember("member", FieldSummary)
-
-	FileContent_fileArn = FileContent.AddMember("fileArn", _FileArn)
-
-	FileFilter_fileArn = FileFilter.AddMember("fileArn", _FileArn)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	LayoutConfiguration_defaultLayout = LayoutConfiguration.AddMember("defaultLayout", _LayoutId)
-
-	LayoutContent_basic = LayoutContent.AddMember("basic", BasicLayout)
-
-	LayoutSummary_layoutId = LayoutSummary.AddMember("layoutId", _LayoutId)
-
-	LayoutSummary_layoutArn = LayoutSummary.AddMember("layoutArn", _LayoutArn)
-
-	LayoutSummary_name = LayoutSummary.AddMember("name", _LayoutName)
-
-	_LayoutSummaryList_member = _LayoutSummaryList.AddMember("member", LayoutSummary)
-
-	_MutableTags_key = _MutableTags.AddMember("key", _MutableTagKey)
-
-	_MutableTags_value = _MutableTags.AddMember("value", _TagValueString)
-
-	_SlaFieldValueUnionList_member = _SlaFieldValueUnionList.AddMember("member", FieldValueUnion)
-
-	SlaConfiguration_name = SlaConfiguration.AddMember("name", _SlaName)
-
-	SlaConfiguration_type = SlaConfiguration.AddMember("type", _SlaType)
-
-	SlaConfiguration_status = SlaConfiguration.AddMember("status", _SlaStatus)
-
-	SlaConfiguration_fieldId = SlaConfiguration.AddMember("fieldId", _FieldId)
-
-	SlaConfiguration_targetFieldValues = SlaConfiguration.AddMember("targetFieldValues", _SlaFieldValueUnionList)
-
-	SlaConfiguration_targetTime = SlaConfiguration.AddMember("targetTime", _SlaTargetTime)
-
-	SlaConfiguration_completionTime = SlaConfiguration.AddMember("completionTime", _SlaCompletionTime)
-
-	SlaContent_slaConfiguration = SlaContent.AddMember("slaConfiguration", SlaConfiguration)
-
-	RelatedItemContent_contact = RelatedItemContent.AddMember("contact", ContactContent)
-
-	RelatedItemContent_comment = RelatedItemContent.AddMember("comment", CommentContent)
-
-	RelatedItemContent_file = RelatedItemContent.AddMember("file", FileContent)
-
-	RelatedItemContent_sla = RelatedItemContent.AddMember("sla", SlaContent)
-
-	RelatedItemContent_connectCase = RelatedItemContent.AddMember("connectCase", ConnectCaseContent)
-
-	RelatedItemContent_custom = RelatedItemContent.AddMember("custom", CustomContent)
-
-	SlaFilter_name = SlaFilter.AddMember("name", _SlaName)
-
-	SlaFilter_status = SlaFilter.AddMember("status", _SlaStatus)
-
-	RelatedItemTypeFilter_contact = RelatedItemTypeFilter.AddMember("contact", ContactFilter)
-
-	RelatedItemTypeFilter_comment = RelatedItemTypeFilter.AddMember("comment", CommentFilter)
-
-	RelatedItemTypeFilter_file = RelatedItemTypeFilter.AddMember("file", FileFilter)
-
-	RelatedItemTypeFilter_sla = RelatedItemTypeFilter.AddMember("sla", SlaFilter)
-
-	RelatedItemTypeFilter_connectCase = RelatedItemTypeFilter.AddMember("connectCase", ConnectCaseFilter)
-
-	RelatedItemTypeFilter_custom = RelatedItemTypeFilter.AddMember("custom", CustomFilter)
-
-	_RelatedItemFilterList_member = _RelatedItemFilterList.AddMember("member", RelatedItemTypeFilter)
-
-	SlaInputConfiguration_name = SlaInputConfiguration.AddMember("name", _SlaName)
-
-	SlaInputConfiguration_type = SlaInputConfiguration.AddMember("type", _SlaType)
-
-	SlaInputConfiguration_fieldId = SlaInputConfiguration.AddMember("fieldId", _FieldId)
-
-	SlaInputConfiguration_targetFieldValues = SlaInputConfiguration.AddMember("targetFieldValues", _SlaFieldValueUnionList)
-
-	SlaInputConfiguration_targetSlaMinutes = SlaInputConfiguration.AddMember("targetSlaMinutes", _TargetSlaMinutes)
-
-	SlaInputContent_slaInputConfiguration = SlaInputContent.AddMember("slaInputConfiguration", SlaInputConfiguration)
-
-	RelatedItemInputContent_contact = RelatedItemInputContent.AddMember("contact", Contact)
-
-	RelatedItemInputContent_comment = RelatedItemInputContent.AddMember("comment", CommentContent)
-
-	RelatedItemInputContent_file = RelatedItemInputContent.AddMember("file", FileContent)
-
-	RelatedItemInputContent_sla = RelatedItemInputContent.AddMember("sla", SlaInputContent)
-
-	RelatedItemInputContent_connectCase = RelatedItemInputContent.AddMember("connectCase", ConnectCaseInputContent)
-
-	RelatedItemInputContent_custom = RelatedItemInputContent.AddMember("custom", CustomInputContent)
-
-	RelatedItemUpdateContent_comment = RelatedItemUpdateContent.AddMember("comment", CommentUpdateContent)
-
-	RelatedItemUpdateContent_custom = RelatedItemUpdateContent.AddMember("custom", CustomUpdateContent)
-
-	RequiredField_fieldId = RequiredField.AddMember("fieldId", _FieldId)
-
-	_RequiredFieldList_member = _RequiredFieldList.AddMember("member", RequiredField)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", smithyprelude.String)
-
-	SearchAllRelatedItemsResponseItem_relatedItemId = SearchAllRelatedItemsResponseItem.AddMember("relatedItemId", _RelatedItemId)
-
-	SearchAllRelatedItemsResponseItem_caseId = SearchAllRelatedItemsResponseItem.AddMember("caseId", _CaseId)
-
-	SearchAllRelatedItemsResponseItem_type = SearchAllRelatedItemsResponseItem.AddMember("type", _RelatedItemType)
-
-	SearchAllRelatedItemsResponseItem_associationTime = SearchAllRelatedItemsResponseItem.AddMember("associationTime", _AssociationTime)
-
-	SearchAllRelatedItemsResponseItem_content = SearchAllRelatedItemsResponseItem.AddMember("content", RelatedItemContent)
-
-	SearchAllRelatedItemsResponseItem_performedBy = SearchAllRelatedItemsResponseItem.AddMember("performedBy", UserUnion)
-
-	SearchAllRelatedItemsResponseItem_tags = SearchAllRelatedItemsResponseItem.AddMember("tags", _Tags)
-
-	_SearchAllRelatedItemsResponseItemList_member = _SearchAllRelatedItemsResponseItemList.AddMember("member", SearchAllRelatedItemsResponseItem)
-
-	SearchAllRelatedItemsSort_sortProperty = SearchAllRelatedItemsSort.AddMember("sortProperty", _SearchAllRelatedItemsSortProperty)
-
-	SearchAllRelatedItemsSort_sortOrder = SearchAllRelatedItemsSort.AddMember("sortOrder", _Order)
-
-	_SearchAllRelatedItemsSortList_member = _SearchAllRelatedItemsSortList.AddMember("member", SearchAllRelatedItemsSort)
-
-	SearchCasesResponseItem_caseId = SearchCasesResponseItem.AddMember("caseId", _CaseId)
-
-	SearchCasesResponseItem_templateId = SearchCasesResponseItem.AddMember("templateId", _TemplateId)
-
-	SearchCasesResponseItem_fields = SearchCasesResponseItem.AddMember("fields", _FieldValueList)
-
-	SearchCasesResponseItem_tags = SearchCasesResponseItem.AddMember("tags", _Tags)
-
-	_SearchCasesResponseItemList_member = _SearchCasesResponseItemList.AddMember("member", SearchCasesResponseItem)
-
-	SearchRelatedItemsResponseItem_relatedItemId = SearchRelatedItemsResponseItem.AddMember("relatedItemId", _RelatedItemId)
-
-	SearchRelatedItemsResponseItem_type = SearchRelatedItemsResponseItem.AddMember("type", _RelatedItemType)
-
-	SearchRelatedItemsResponseItem_associationTime = SearchRelatedItemsResponseItem.AddMember("associationTime", _AssociationTime)
-
-	SearchRelatedItemsResponseItem_content = SearchRelatedItemsResponseItem.AddMember("content", RelatedItemContent)
-
-	SearchRelatedItemsResponseItem_tags = SearchRelatedItemsResponseItem.AddMember("tags", _Tags)
-
-	SearchRelatedItemsResponseItem_performedBy = SearchRelatedItemsResponseItem.AddMember("performedBy", UserUnion)
-
-	_SearchRelatedItemsResponseItemList_member = _SearchRelatedItemsResponseItemList.AddMember("member", SearchRelatedItemsResponseItem)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	Sort_fieldId = Sort.AddMember("fieldId", _FieldId)
-
-	Sort_sortOrder = Sort.AddMember("sortOrder", _Order)
-
-	_SortList_member = _SortList.AddMember("member", Sort)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TagPropagationConfiguration_resourceType = TagPropagationConfiguration.AddMember("resourceType", _TagPropagationResourceType)
-
-	TagPropagationConfiguration_tagMap = TagPropagationConfiguration.AddMember("tagMap", _MutableTags)
-
-	_TagPropagationConfigurationList_member = _TagPropagationConfigurationList.AddMember("member", TagPropagationConfiguration)
-
-	TemplateRule_caseRuleId = TemplateRule.AddMember("caseRuleId", _CaseRuleId)
-
-	TemplateRule_fieldId = TemplateRule.AddMember("fieldId", _FieldId)
-
-	_TemplateCaseRuleList_member = _TemplateCaseRuleList.AddMember("member", TemplateRule)
-
-	_TemplateStatusFilters_member = _TemplateStatusFilters.AddMember("member", _TemplateStatus)
-
-	TemplateSummary_templateId = TemplateSummary.AddMember("templateId", _TemplateId)
-
-	TemplateSummary_templateArn = TemplateSummary.AddMember("templateArn", _TemplateArn)
-
-	TemplateSummary_name = TemplateSummary.AddMember("name", _TemplateName)
-
-	TemplateSummary_status = TemplateSummary.AddMember("status", _TemplateStatus)
-
-	TemplateSummary_tagPropagationConfigurations = TemplateSummary.AddMember("tagPropagationConfigurations", _TagPropagationConfigurationList)
-
-	_TemplateSummaryList_member = _TemplateSummaryList.AddMember("member", TemplateSummary)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	_ValuesList_member = _ValuesList.AddMember("member", _Value)
-
-	BatchGetCaseRuleRequest_domainId = BatchGetCaseRuleRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	BatchGetCaseRuleRequest_caseRules = BatchGetCaseRuleRequest.AddMember("caseRules", _CaseRuleIdentifierList)
-
-	BatchGetCaseRuleResponse_caseRules = BatchGetCaseRuleResponse.AddMember("caseRules", _BatchGetCaseRuleList)
-
-	BatchGetCaseRuleResponse_errors = BatchGetCaseRuleResponse.AddMember("errors", _BatchGetCaseRuleErrorList)
-
-	BatchGetCaseRuleResponse_unprocessedCaseRules = BatchGetCaseRuleResponse.AddMember("unprocessedCaseRules", _BatchGetCaseRuleUnprocessedList)
-
-	BatchGetFieldRequest_domainId = BatchGetFieldRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	BatchGetFieldRequest_fields = BatchGetFieldRequest.AddMember("fields", _BatchGetFieldIdentifierList)
-
-	BatchGetFieldResponse_fields = BatchGetFieldResponse.AddMember("fields", _BatchGetFieldList)
-
-	BatchGetFieldResponse_errors = BatchGetFieldResponse.AddMember("errors", _BatchGetFieldErrorList)
-
-	BatchPutFieldOptionsRequest_domainId = BatchPutFieldOptionsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	BatchPutFieldOptionsRequest_fieldId = BatchPutFieldOptionsRequest.AddMember("fieldId", _FieldId, &smithytraits.HTTPLabel{})
-
-	BatchPutFieldOptionsRequest_options = BatchPutFieldOptionsRequest.AddMember("options", _FieldOptionsList)
-
-	BatchPutFieldOptionsResponse_errors = BatchPutFieldOptionsResponse.AddMember("errors", _FieldOptionErrorList)
-
-	CreateCaseRequest_domainId = CreateCaseRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateCaseRequest_templateId = CreateCaseRequest.AddMember("templateId", _TemplateId)
-
-	CreateCaseRequest_fields = CreateCaseRequest.AddMember("fields", _FieldValueList)
-
-	CreateCaseRequest_clientToken = CreateCaseRequest.AddMember("clientToken", smithyprelude.String)
-
-	CreateCaseRequest_performedBy = CreateCaseRequest.AddMember("performedBy", UserUnion)
-
-	CreateCaseRequest_tags = CreateCaseRequest.AddMember("tags", _MutableTags)
-
-	CreateCaseResponse_caseId = CreateCaseResponse.AddMember("caseId", _CaseId)
-
-	CreateCaseResponse_caseArn = CreateCaseResponse.AddMember("caseArn", _CaseArn)
-
-	CreateCaseRuleRequest_domainId = CreateCaseRuleRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateCaseRuleRequest_name = CreateCaseRuleRequest.AddMember("name", _CaseRuleName)
-
-	CreateCaseRuleRequest_description = CreateCaseRuleRequest.AddMember("description", _CaseRuleDescription)
-
-	CreateCaseRuleRequest_rule = CreateCaseRuleRequest.AddMember("rule", CaseRuleDetails)
-
-	CreateCaseRuleResponse_caseRuleId = CreateCaseRuleResponse.AddMember("caseRuleId", _CaseRuleId)
-
-	CreateCaseRuleResponse_caseRuleArn = CreateCaseRuleResponse.AddMember("caseRuleArn", _CaseRuleArn)
-
-	CreateDomainRequest_name = CreateDomainRequest.AddMember("name", _DomainName)
-
-	CreateDomainResponse_domainId = CreateDomainResponse.AddMember("domainId", _DomainId)
-
-	CreateDomainResponse_domainArn = CreateDomainResponse.AddMember("domainArn", _DomainArn)
-
-	CreateDomainResponse_domainStatus = CreateDomainResponse.AddMember("domainStatus", _DomainStatus)
-
-	CreateFieldRequest_domainId = CreateFieldRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateFieldRequest_name = CreateFieldRequest.AddMember("name", _FieldName)
-
-	CreateFieldRequest_type = CreateFieldRequest.AddMember("type", _FieldType)
-
-	CreateFieldRequest_description = CreateFieldRequest.AddMember("description", _FieldDescription)
-
-	CreateFieldRequest_attributes = CreateFieldRequest.AddMember("attributes", FieldAttributes)
-
-	CreateFieldResponse_fieldId = CreateFieldResponse.AddMember("fieldId", _FieldId)
-
-	CreateFieldResponse_fieldArn = CreateFieldResponse.AddMember("fieldArn", _FieldArn)
-
-	CreateLayoutRequest_domainId = CreateLayoutRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateLayoutRequest_name = CreateLayoutRequest.AddMember("name", _LayoutName)
-
-	CreateLayoutRequest_content = CreateLayoutRequest.AddMember("content", LayoutContent)
-
-	CreateLayoutResponse_layoutId = CreateLayoutResponse.AddMember("layoutId", _LayoutId)
-
-	CreateLayoutResponse_layoutArn = CreateLayoutResponse.AddMember("layoutArn", _LayoutArn)
-
-	CreateRelatedItemRequest_domainId = CreateRelatedItemRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateRelatedItemRequest_caseId = CreateRelatedItemRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	CreateRelatedItemRequest_type = CreateRelatedItemRequest.AddMember("type", _RelatedItemType)
-
-	CreateRelatedItemRequest_content = CreateRelatedItemRequest.AddMember("content", RelatedItemInputContent)
-
-	CreateRelatedItemRequest_performedBy = CreateRelatedItemRequest.AddMember("performedBy", UserUnion)
-
-	CreateRelatedItemResponse_relatedItemId = CreateRelatedItemResponse.AddMember("relatedItemId", _RelatedItemId)
-
-	CreateRelatedItemResponse_relatedItemArn = CreateRelatedItemResponse.AddMember("relatedItemArn", _RelatedItemArn)
-
-	CreateTemplateRequest_domainId = CreateTemplateRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	CreateTemplateRequest_name = CreateTemplateRequest.AddMember("name", _TemplateName)
-
-	CreateTemplateRequest_description = CreateTemplateRequest.AddMember("description", _TemplateDescription)
-
-	CreateTemplateRequest_layoutConfiguration = CreateTemplateRequest.AddMember("layoutConfiguration", LayoutConfiguration)
-
-	CreateTemplateRequest_requiredFields = CreateTemplateRequest.AddMember("requiredFields", _RequiredFieldList)
-
-	CreateTemplateRequest_status = CreateTemplateRequest.AddMember("status", _TemplateStatus)
-
-	CreateTemplateRequest_rules = CreateTemplateRequest.AddMember("rules", _TemplateCaseRuleList)
-
-	CreateTemplateRequest_tagPropagationConfigurations = CreateTemplateRequest.AddMember("tagPropagationConfigurations", _TagPropagationConfigurationList)
-
-	CreateTemplateResponse_templateId = CreateTemplateResponse.AddMember("templateId", _TemplateId)
-
-	CreateTemplateResponse_templateArn = CreateTemplateResponse.AddMember("templateArn", _TemplateArn)
-
-	DeleteCaseRequest_domainId = DeleteCaseRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteCaseRequest_caseId = DeleteCaseRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	DeleteCaseRuleRequest_domainId = DeleteCaseRuleRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteCaseRuleRequest_caseRuleId = DeleteCaseRuleRequest.AddMember("caseRuleId", _CaseRuleId, &smithytraits.HTTPLabel{})
-
-	DeleteDomainRequest_domainId = DeleteDomainRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteFieldRequest_domainId = DeleteFieldRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteFieldRequest_fieldId = DeleteFieldRequest.AddMember("fieldId", _FieldId, &smithytraits.HTTPLabel{})
-
-	DeleteLayoutRequest_domainId = DeleteLayoutRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteLayoutRequest_layoutId = DeleteLayoutRequest.AddMember("layoutId", _LayoutId, &smithytraits.HTTPLabel{})
-
-	DeleteRelatedItemRequest_domainId = DeleteRelatedItemRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteRelatedItemRequest_caseId = DeleteRelatedItemRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	DeleteRelatedItemRequest_relatedItemId = DeleteRelatedItemRequest.AddMember("relatedItemId", _RelatedItemId, &smithytraits.HTTPLabel{})
-
-	DeleteTemplateRequest_domainId = DeleteTemplateRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	DeleteTemplateRequest_templateId = DeleteTemplateRequest.AddMember("templateId", _TemplateId, &smithytraits.HTTPLabel{})
-
-	GetCaseAuditEventsRequest_caseId = GetCaseAuditEventsRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	GetCaseAuditEventsRequest_domainId = GetCaseAuditEventsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetCaseAuditEventsRequest_maxResults = GetCaseAuditEventsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	GetCaseAuditEventsRequest_nextToken = GetCaseAuditEventsRequest.AddMember("nextToken", _NextToken)
-
-	GetCaseAuditEventsResponse_nextToken = GetCaseAuditEventsResponse.AddMember("nextToken", _NextToken)
-
-	GetCaseAuditEventsResponse_auditEvents = GetCaseAuditEventsResponse.AddMember("auditEvents", _AuditEventsList)
-
-	GetCaseEventConfigurationRequest_domainId = GetCaseEventConfigurationRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetCaseEventConfigurationResponse_eventBridge = GetCaseEventConfigurationResponse.AddMember("eventBridge", EventBridgeConfiguration)
-
-	GetCaseRequest_caseId = GetCaseRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	GetCaseRequest_domainId = GetCaseRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetCaseRequest_fields = GetCaseRequest.AddMember("fields", _FieldIdentifierList)
-
-	GetCaseRequest_nextToken = GetCaseRequest.AddMember("nextToken", _NextToken)
-
-	GetCaseResponse_fields = GetCaseResponse.AddMember("fields", _FieldValueList)
-
-	GetCaseResponse_templateId = GetCaseResponse.AddMember("templateId", _TemplateId)
-
-	GetCaseResponse_nextToken = GetCaseResponse.AddMember("nextToken", _NextToken)
-
-	GetCaseResponse_tags = GetCaseResponse.AddMember("tags", _Tags)
-
-	GetDomainRequest_domainId = GetDomainRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetDomainResponse_domainId = GetDomainResponse.AddMember("domainId", _DomainId)
-
-	GetDomainResponse_domainArn = GetDomainResponse.AddMember("domainArn", _DomainArn)
-
-	GetDomainResponse_name = GetDomainResponse.AddMember("name", _DomainName)
-
-	GetDomainResponse_createdTime = GetDomainResponse.AddMember("createdTime", _CreatedTime)
-
-	GetDomainResponse_domainStatus = GetDomainResponse.AddMember("domainStatus", _DomainStatus)
-
-	GetDomainResponse_tags = GetDomainResponse.AddMember("tags", _Tags)
-
-	GetLayoutRequest_domainId = GetLayoutRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetLayoutRequest_layoutId = GetLayoutRequest.AddMember("layoutId", _LayoutId, &smithytraits.HTTPLabel{})
-
-	GetLayoutResponse_layoutId = GetLayoutResponse.AddMember("layoutId", _LayoutId)
-
-	GetLayoutResponse_layoutArn = GetLayoutResponse.AddMember("layoutArn", _LayoutArn)
-
-	GetLayoutResponse_name = GetLayoutResponse.AddMember("name", _LayoutName)
-
-	GetLayoutResponse_content = GetLayoutResponse.AddMember("content", LayoutContent)
-
-	GetLayoutResponse_tags = GetLayoutResponse.AddMember("tags", _Tags)
-
-	GetLayoutResponse_deleted = GetLayoutResponse.AddMember("deleted", _Deleted)
-
-	GetLayoutResponse_createdTime = GetLayoutResponse.AddMember("createdTime", _CreatedTime)
-
-	GetLayoutResponse_lastModifiedTime = GetLayoutResponse.AddMember("lastModifiedTime", _LastModifiedTime)
-
-	GetTemplateRequest_domainId = GetTemplateRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	GetTemplateRequest_templateId = GetTemplateRequest.AddMember("templateId", _TemplateId, &smithytraits.HTTPLabel{})
-
-	GetTemplateResponse_templateId = GetTemplateResponse.AddMember("templateId", _TemplateId)
-
-	GetTemplateResponse_templateArn = GetTemplateResponse.AddMember("templateArn", _TemplateArn)
-
-	GetTemplateResponse_name = GetTemplateResponse.AddMember("name", _TemplateName)
-
-	GetTemplateResponse_description = GetTemplateResponse.AddMember("description", _TemplateDescription)
-
-	GetTemplateResponse_layoutConfiguration = GetTemplateResponse.AddMember("layoutConfiguration", LayoutConfiguration)
-
-	GetTemplateResponse_requiredFields = GetTemplateResponse.AddMember("requiredFields", _RequiredFieldList)
-
-	GetTemplateResponse_tags = GetTemplateResponse.AddMember("tags", _Tags)
-
-	GetTemplateResponse_status = GetTemplateResponse.AddMember("status", _TemplateStatus)
-
-	GetTemplateResponse_deleted = GetTemplateResponse.AddMember("deleted", _Deleted)
-
-	GetTemplateResponse_createdTime = GetTemplateResponse.AddMember("createdTime", _CreatedTime)
-
-	GetTemplateResponse_lastModifiedTime = GetTemplateResponse.AddMember("lastModifiedTime", _LastModifiedTime)
-
-	GetTemplateResponse_rules = GetTemplateResponse.AddMember("rules", _TemplateCaseRuleList)
-
-	GetTemplateResponse_tagPropagationConfigurations = GetTemplateResponse.AddMember("tagPropagationConfigurations", _TagPropagationConfigurationList)
-
-	ListCaseRulesRequest_domainId = ListCaseRulesRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListCaseRulesRequest_maxResults = ListCaseRulesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCaseRulesRequest_nextToken = ListCaseRulesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCaseRulesResponse_caseRules = ListCaseRulesResponse.AddMember("caseRules", _CaseRuleSummaryList)
-
-	ListCaseRulesResponse_nextToken = ListCaseRulesResponse.AddMember("nextToken", _NextToken)
-
-	ListCasesForContactRequest_domainId = ListCasesForContactRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListCasesForContactRequest_contactArn = ListCasesForContactRequest.AddMember("contactArn", _ContactArn)
-
-	ListCasesForContactRequest_maxResults = ListCasesForContactRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListCasesForContactRequest_nextToken = ListCasesForContactRequest.AddMember("nextToken", _NextToken)
-
-	ListCasesForContactResponse_cases = ListCasesForContactResponse.AddMember("cases", _CaseSummaryList)
-
-	ListCasesForContactResponse_nextToken = ListCasesForContactResponse.AddMember("nextToken", _NextToken)
-
-	ListDomainsRequest_maxResults = ListDomainsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDomainsRequest_nextToken = ListDomainsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDomainsResponse_domains = ListDomainsResponse.AddMember("domains", _DomainSummaryList)
-
-	ListDomainsResponse_nextToken = ListDomainsResponse.AddMember("nextToken", _NextToken)
-
-	ListFieldOptionsRequest_domainId = ListFieldOptionsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListFieldOptionsRequest_fieldId = ListFieldOptionsRequest.AddMember("fieldId", _FieldId, &smithytraits.HTTPLabel{})
-
-	ListFieldOptionsRequest_maxResults = ListFieldOptionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFieldOptionsRequest_nextToken = ListFieldOptionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFieldOptionsRequest_values = ListFieldOptionsRequest.AddMember("values", _ValuesList, &smithytraits.HTTPQuery{Name: "values"})
-
-	ListFieldOptionsResponse_options = ListFieldOptionsResponse.AddMember("options", _FieldOptionsList)
-
-	ListFieldOptionsResponse_nextToken = ListFieldOptionsResponse.AddMember("nextToken", _NextToken)
-
-	ListFieldsRequest_domainId = ListFieldsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListFieldsRequest_maxResults = ListFieldsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFieldsRequest_nextToken = ListFieldsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFieldsResponse_fields = ListFieldsResponse.AddMember("fields", _FieldSummaryList)
-
-	ListFieldsResponse_nextToken = ListFieldsResponse.AddMember("nextToken", _NextToken)
-
-	ListLayoutsRequest_domainId = ListLayoutsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListLayoutsRequest_maxResults = ListLayoutsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListLayoutsRequest_nextToken = ListLayoutsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListLayoutsResponse_layouts = ListLayoutsResponse.AddMember("layouts", _LayoutSummaryList)
-
-	ListLayoutsResponse_nextToken = ListLayoutsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_arn = ListTagsForResourceRequest.AddMember("arn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
-
-	ListTemplatesRequest_domainId = ListTemplatesRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	ListTemplatesRequest_maxResults = ListTemplatesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTemplatesRequest_nextToken = ListTemplatesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTemplatesRequest_status = ListTemplatesRequest.AddMember("status", _TemplateStatusFilters, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListTemplatesResponse_templates = ListTemplatesResponse.AddMember("templates", _TemplateSummaryList)
-
-	ListTemplatesResponse_nextToken = ListTemplatesResponse.AddMember("nextToken", _NextToken)
-
-	PutCaseEventConfigurationRequest_domainId = PutCaseEventConfigurationRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	PutCaseEventConfigurationRequest_eventBridge = PutCaseEventConfigurationRequest.AddMember("eventBridge", EventBridgeConfiguration)
-
-	SearchAllRelatedItemsRequest_domainId = SearchAllRelatedItemsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	SearchAllRelatedItemsRequest_maxResults = SearchAllRelatedItemsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	SearchAllRelatedItemsRequest_nextToken = SearchAllRelatedItemsRequest.AddMember("nextToken", _NextToken)
-
-	SearchAllRelatedItemsRequest_filters = SearchAllRelatedItemsRequest.AddMember("filters", _RelatedItemFilterList)
-
-	SearchAllRelatedItemsRequest_sorts = SearchAllRelatedItemsRequest.AddMember("sorts", _SearchAllRelatedItemsSortList)
-
-	SearchAllRelatedItemsResponse_nextToken = SearchAllRelatedItemsResponse.AddMember("nextToken", _NextToken)
-
-	SearchAllRelatedItemsResponse_relatedItems = SearchAllRelatedItemsResponse.AddMember("relatedItems", _SearchAllRelatedItemsResponseItemList)
-
-	SearchCasesRequest_domainId = SearchCasesRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	SearchCasesRequest_maxResults = SearchCasesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	SearchCasesRequest_nextToken = SearchCasesRequest.AddMember("nextToken", _NextToken)
-
-	SearchCasesRequest_searchTerm = SearchCasesRequest.AddMember("searchTerm", smithyprelude.String)
-
-	SearchCasesRequest_filter = SearchCasesRequest.AddMember("filter", CaseFilter)
-
-	SearchCasesRequest_sorts = SearchCasesRequest.AddMember("sorts", _SortList)
-
-	SearchCasesRequest_fields = SearchCasesRequest.AddMember("fields", _FieldIdentifierList)
-
-	SearchCasesResponse_nextToken = SearchCasesResponse.AddMember("nextToken", _NextToken)
-
-	SearchCasesResponse_cases = SearchCasesResponse.AddMember("cases", _SearchCasesResponseItemList)
-
-	SearchCasesResponse_totalCount = SearchCasesResponse.AddMember("totalCount", _TotalCount)
-
-	SearchRelatedItemsRequest_domainId = SearchRelatedItemsRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	SearchRelatedItemsRequest_caseId = SearchRelatedItemsRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	SearchRelatedItemsRequest_maxResults = SearchRelatedItemsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	SearchRelatedItemsRequest_nextToken = SearchRelatedItemsRequest.AddMember("nextToken", _NextToken)
-
-	SearchRelatedItemsRequest_filters = SearchRelatedItemsRequest.AddMember("filters", _RelatedItemFilterList)
-
-	SearchRelatedItemsResponse_nextToken = SearchRelatedItemsResponse.AddMember("nextToken", _NextToken)
-
-	SearchRelatedItemsResponse_relatedItems = SearchRelatedItemsResponse.AddMember("relatedItems", _SearchRelatedItemsResponseItemList)
-
-	TagResourceRequest_arn = TagResourceRequest.AddMember("arn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_arn = UntagResourceRequest.AddMember("arn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateCaseRequest_domainId = UpdateCaseRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateCaseRequest_caseId = UpdateCaseRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	UpdateCaseRequest_fields = UpdateCaseRequest.AddMember("fields", _FieldValueList)
-
-	UpdateCaseRequest_performedBy = UpdateCaseRequest.AddMember("performedBy", UserUnion)
-
-	UpdateCaseRuleRequest_domainId = UpdateCaseRuleRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateCaseRuleRequest_caseRuleId = UpdateCaseRuleRequest.AddMember("caseRuleId", _CaseRuleId, &smithytraits.HTTPLabel{})
-
-	UpdateCaseRuleRequest_name = UpdateCaseRuleRequest.AddMember("name", _CaseRuleName)
-
-	UpdateCaseRuleRequest_description = UpdateCaseRuleRequest.AddMember("description", _CaseRuleDescription)
-
-	UpdateCaseRuleRequest_rule = UpdateCaseRuleRequest.AddMember("rule", CaseRuleDetails)
-
-	UpdateFieldRequest_domainId = UpdateFieldRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateFieldRequest_fieldId = UpdateFieldRequest.AddMember("fieldId", _FieldId, &smithytraits.HTTPLabel{})
-
-	UpdateFieldRequest_name = UpdateFieldRequest.AddMember("name", _FieldName)
-
-	UpdateFieldRequest_description = UpdateFieldRequest.AddMember("description", _FieldDescription)
-
-	UpdateFieldRequest_attributes = UpdateFieldRequest.AddMember("attributes", FieldAttributes)
-
-	UpdateLayoutRequest_domainId = UpdateLayoutRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateLayoutRequest_layoutId = UpdateLayoutRequest.AddMember("layoutId", _LayoutId, &smithytraits.HTTPLabel{})
-
-	UpdateLayoutRequest_name = UpdateLayoutRequest.AddMember("name", _LayoutName)
-
-	UpdateLayoutRequest_content = UpdateLayoutRequest.AddMember("content", LayoutContent)
-
-	UpdateRelatedItemRequest_domainId = UpdateRelatedItemRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateRelatedItemRequest_caseId = UpdateRelatedItemRequest.AddMember("caseId", _CaseId, &smithytraits.HTTPLabel{})
-
-	UpdateRelatedItemRequest_relatedItemId = UpdateRelatedItemRequest.AddMember("relatedItemId", _RelatedItemId, &smithytraits.HTTPLabel{})
-
-	UpdateRelatedItemRequest_content = UpdateRelatedItemRequest.AddMember("content", RelatedItemUpdateContent)
-
-	UpdateRelatedItemRequest_performedBy = UpdateRelatedItemRequest.AddMember("performedBy", UserUnion)
-
-	UpdateRelatedItemResponse_relatedItemId = UpdateRelatedItemResponse.AddMember("relatedItemId", _RelatedItemId)
-
-	UpdateRelatedItemResponse_relatedItemArn = UpdateRelatedItemResponse.AddMember("relatedItemArn", _RelatedItemArn)
-
-	UpdateRelatedItemResponse_type = UpdateRelatedItemResponse.AddMember("type", _RelatedItemType)
-
-	UpdateRelatedItemResponse_content = UpdateRelatedItemResponse.AddMember("content", RelatedItemContent)
-
-	UpdateRelatedItemResponse_associationTime = UpdateRelatedItemResponse.AddMember("associationTime", _AssociationTime)
-
-	UpdateRelatedItemResponse_tags = UpdateRelatedItemResponse.AddMember("tags", _Tags)
-
-	UpdateRelatedItemResponse_lastUpdatedUser = UpdateRelatedItemResponse.AddMember("lastUpdatedUser", UserUnion)
-
-	UpdateRelatedItemResponse_createdBy = UpdateRelatedItemResponse.AddMember("createdBy", UserUnion)
-
-	UpdateTemplateRequest_domainId = UpdateTemplateRequest.AddMember("domainId", _DomainId, &smithytraits.HTTPLabel{})
-
-	UpdateTemplateRequest_templateId = UpdateTemplateRequest.AddMember("templateId", _TemplateId, &smithytraits.HTTPLabel{})
-
-	UpdateTemplateRequest_name = UpdateTemplateRequest.AddMember("name", _TemplateName)
-
-	UpdateTemplateRequest_description = UpdateTemplateRequest.AddMember("description", _TemplateDescription)
-
-	UpdateTemplateRequest_layoutConfiguration = UpdateTemplateRequest.AddMember("layoutConfiguration", LayoutConfiguration)
-
-	UpdateTemplateRequest_requiredFields = UpdateTemplateRequest.AddMember("requiredFields", _RequiredFieldList)
-
-	UpdateTemplateRequest_status = UpdateTemplateRequest.AddMember("status", _TemplateStatus)
-
-	UpdateTemplateRequest_rules = UpdateTemplateRequest.AddMember("rules", _TemplateCaseRuleList)
-
-	UpdateTemplateRequest_tagPropagationConfigurations = UpdateTemplateRequest.AddMember("tagPropagationConfigurations", _TagPropagationConfigurationList)
-
+const ns = "com.amazonaws.connectcases"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ethJY,
+	ednpC,
+	egPhv,
+	evd1L,
+	eiVvc,
+	ep4ld,
+	ecDY0,
+	etkBq,
+	eivUZ,
+	eplGD,
+	eNhxl,
+	ewjq2,
+	e1lRk,
+	eI6kb,
+	eaace,
+	eyFGy,
+	edTmU,
+	eglKn,
+	eQq9W,
+	eNptw,
+	ehCo2,
+	eriC9,
+	ekn90,
+	eaRFd,
+	eAZm2,
+	eo39m,
+	eGcvs,
+	eHAlJ,
+	eHD0o,
+	ek72M,
+	eA9D8,
+	eqPsP,
+	eM9Sf,
+	eTT5D,
+	eClq7,
+	epSG8,
+	eDzj2,
+	equbu,
+	enHcH,
+	eTF9d,
+	edZFM,
+	eaJWe,
+	eFg6i,
+	eo2jO,
+	e1D3C,
+	e2gbg,
+	eSWRT,
+	eQSGR,
+	erhKV, eeVOu,
+	ec9eP,
+	eTSn5,
+	eGio0, egXaa, e8rok, eYOuh, ehPMP, eQQr0, eQZ1A, eNeql,
+	eUIhv,
+	eB8oZ, e5pcj, eKbfr, e1p3p,
+	es9ED,
+	ebZrI, engiz,
+	ejsBY, eOmRK, e6fUS, ebYgu, elaRs, eq0FM,
+	eQgJr,
+	eJMmd, equCo, eYzyo,
+	evrHs, eyNzk,
+	eDmOD,
+	erHBN, eyFr1, eAdBp, eu8dq,
+	ePlIV,
+	eUimF, eFcV8, ey9SC,
+	ejsVy, evvRx, eEtW8, elhd7,
+	eVNJG, eWBkZ,
+	ebXnM, eKWuP,
+	eEavo, esRVD,
+	eMHAA, erCGv, e4bSA, ey4C6,
+	etmWg, ed5LY,
+	ejSnm, e0sgG,
+	eVqlD, eD3Be,
+	e2rxA, eEvsX,
+	eXYdw, eFWJs,
+	ek7ra, e9Aaz,
+	e2ytb, eay7I,
+	eL4v6, eH7Uc, ehtGt, elGMf,
+	exQ9Z, edjXZ,
+	eSXma, ePVPO,
+	erzD8, ethk3,
+	eqVDg, eRAXg,
+	eZXdU, e3Ijh,
+	epr8c, e83id, eqEr2, efmKe, elcgm,
+	eSWRJ, eJhdN,
+	eSKST, eqcms, eLHgV, e5gLz,
+	eXV18,
+	edhmf, eErjw, eO7t0,
+	e6cbJ, emQgi, eDHYl, eTgc6, eLRwY, eJVFk,
+	eQ1LW, eHFZX,
+	et89U,
+	etYTz, eEGwi, eicc1, epX6Z,
+	eoQtT, ehdDh, ef6F3,
+	etERA, eWbtp,
+	emXIL,
+	eRYME,
+	e0ZMF, erUXv, eRUf8, eg3fG,
+	e0sh6, eyeyz, e6Vd9, ehWSZ,
+	e8JA1,
+	eNTQp, eG1oa, edh6Q,
+	ee1Ho, etLWE,
+	ejSKf,
+	eO4aI, emOTN, edz5L, eLdxb, e6yMz, eYyq9,
+	e9k19, e28JW,
+	ePpp1,
+	e6DjE, edL83, eS9s4,
+	e83rh, eXZXm,
+	eiKQW,
+	eSw1W,
+	eX02K, eZZez,
+	eDApS,
+	eX6by,
+	egkMT, eTxkz, eJCit,
+	eYNB1,
+	ebOg3, eTZfD, ebWZX,
+	e6XA3, eQDKZ,
+	erXRE, eXdI4,
+	eE4Qh, ev5Sg,
+	ea80b, eJF4K,
+	eZKvY, eyz5B,
+	eSbQj,
+	ezwvF, ewSEs,
+	eDeQd,
+	eJJV0, eqIWz, eALsw, ekwBw,
+	e095D, esQTR, e5qav,
+	eSf2d,
+	erUf6, eagCq,
+	e8d8J,
+	eBddw,
+	e3mtU, eXAm0, eeMfq, eSevP, e0UcV,
+	eeKfw, eOwMO,
+	eAeth, ewWV4,
+	eIzQm, e3FTt,
+	e1ujS, e73ST,
+	e11Iv,
+	e6NtM,
+	e3z67,
+	evlIr,
+	ecoYA,
+	ez8lN, eXGBK, epLw7, eaHuf,
+	evdM4, eHBL2,
+	eBFLy,
+	ew2sS,
+	ebskc, eM7Jd, eJQO5,
+	eMbSe, eVvVs, eDsJl,
+	e4ug7,
+	ePXvn, e02Yx,
+	eZna7,
+	eZ5F9, ettda, ev4e6, eoKD0,
+	e2czs, ehF7R, edUk9, e2yMA, eWf2z, eWKFb, eNR3T,
+	epjXG, eIsPX, elN67,
+	eyfTH,
+	e03ex, ePR60, ei19Q,
+	e9q8N, e8DJz,
+	e16Xl, ezF2F, e2h6S,
+	eF548, eIGuO, eyOCT,
+	e2bHu, eCK4G,
+	esd5f,
+	egpUR,
+	e44EU, edUQt, ezNIu, e9ulj,
+	eYbHa, eDMqH, emGFE, eSgiY,
+	evn2b, e0Xc7,
+	eJQ9O,
+	egrQv, etoOe, eUCqD, ebxOC,
+	eCCFv, exujC,
+	eiSdb,
+	eIABV, eqsFP, eqFsp,
+	eC41o, eFE5Y,
+	e8SgZ, e7k8i, eNNiw, ezerP, ekifI, eC0sl, eUE6o,
+	edvuS, ewBEB,
+	eif2j,
+	ecIdh, eMFzG, eC2J1, eqDNj,
+	eloox, eNgym, erIUg,
+	eMTk6, eqhaG,
+	eYWvp, erivl,
+	eA3nn, eZttv, elNKQ, eTicp, eyLrA, e58r0,
+	ekTME,
+	e8fLq, eRjpB,
+	eDnRK, e8U4W,
+	eMpdw, eOJaF, eXwt1, eKTte, ej71b, efF55, eTdCy, eaulD, ejoTw, evnqg,
+	eUQLR, e6bjN, e9N1I, eRyNN, ekgp8, eO4Gm, exk8L, eNtXN, eNjZG, eYKqa, eoU5n, e2nCC,
+	e6mOO, eClAS, ec6Qc,
+	ecfEL,
+	eEMJz,
+	ew1MU, eFXmQ, eYgVK,
+	eveR3,
+	eedaE,
+	eyHkj, eYBwP, eKtfo,
+	eutSa, epNX7,
+	eIQwW,
+	edRfG,
+	esnNe, e274N,
+	eo3d9, eSOHg, ecLvB, e6P2S,
+	euFiV, eepfp,
+	eXYwW,
+	e45Ho,
+	eBV3f,
+	el7I2, en65b, eErwm,
+	eEW8R,
+	eiYZt, eXCGq,
+	eZE9L, em3uo, eocug, e5HBE, evokc,
+	eysqi,
+	e33QX, eNIDN, e0QOT,
+	e3e9D, ezQM7,
+	e7U4h,
+	eVDJm, eyc0f,
+	eF4W8,
+	ehBNK,
+	enS7Y,
+	ejCfT, exn2s, e9QZd, eueYj, eDEM2, ezPzG, eWbGL,
+	enYnD, eARsQ,
+	ekQZk, eJLZ6,
+	euR80,
+	esznD, emTvw, ePpXn, eZizh, eIK5W, e4993, etmjE,
+	euVF7, eRRhq, enebg, eG5o7, eP0LO,
+	eScTK,
+	euJfk, eYZgC, ekWfS, ex6NC, edlo3, ez4PR, ewWni,
+	eHpdK, eJEKp, emAtS, eck2R,
+	eK1Gk, egIrO, e7g57,
+	eD15r, e6pBv, ea2t8,
+	ejLgR, eB8vA,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e031Y,
+	eX3vg, eYYRb, e5OW0, eo85R, ex4DU, ePV7L, eWc8m, eCIbo,
+	eYFYS, erFxc,
+	egjAT, e3VtM, e6pxW,
+	ejksz, eBr9j,
+	eDHLQ,
+	eC0BJ, edAEn, eqPet, eqPgQ, eYrtx,
+	e1w4G, eb1TE,
+	e4swo, e6hYD, eW9ms, e8Uon, eHgi9, ely4Q, e6bLt,
+	eBVTB, eKnrt,
+	e1lrV,
+	erZoS, ejKU3,
+	eXneo, ewa5Q,
+	e0a0b, eqpX5,
+	eOUK5,
+	ejBtB, e2JFk, erNgn, elr5r, ee1ZX, e6XvJ, eDu9W, euBtt,
+	evmPO, eoOx1,
+	eHtjp, eGWD0,
+	efOZC, exK3b, eHVep,
+	eKAr0, e7wfh, ekEjM, exrZl, eJOaM, ewCwV, eXpC1,
+	ef1Hv, e59y0,
+	egWcF,
+	eGMm3,
+	eYl3G,
+	eytbb,
+	eouda, e8uRG,
+	eOTng, eJzFZ,
+	epXPs, ei1Tw, ePH8a,
+	epp72, eXpGX,
+	eANKQ, e03MP,
+	enU9A,
+	eB7IJ, euv5f,
+	eVM1l, emmNI, e0UuU,
+	esfU6, e16wp,
+	eKSY9,
+	eoKcR, eprvF, edVqP,
+	e1rBX, evRRi, eeK8A,
+	eNpKg,
+	e01gv,
+	eLgdn,
+	eXopT, evk9u,
+	edMg2,
+	eMpzX,
+	ekExS,
+	eabE3, espG9, e7d2C,
+	eZ8k5,
+	eNyNa, em4Pz,
+	e9t5S, eNm2G, eSzoJ, exsaH, eW3bb, elZTU,
+	efOWT, edrgl,
+	eZFIe, eeB6Y,
+	eOkKV, eJb8b,
+	e2rrE,
+	eqdhw,
+	eW6rI, eWh5y, exUUy,
+	eOfYK, eCVAt,
+	e6R8s,
+	etv9n, ejCLj,
+	etYrg, ex5y4, eybEK, eamnU, eLweY, e8aEg,
+	ezHuX, e7Upo, e6NRh,
+	eYpbk, e9dw7, e8j9W,
+	ekgO3, eXeDP, eEtue, ebsNJ,
+	eirBT, eZt5l, ev8dU,
+	e7Kbc, eMyyo, eh1be,
+	eBDZP, eV79x, eLJMS, eZjFg,
+	eWOVu, ePko9,
+	e6t4T, efILH, etmRM, e6QIN, eRIKs, eoBPU, eAONo, e6zHD, e5vTv,
+	eYOYT, eGNkY, eKG2m,
+	eq32Z, epMKp, eXr29, esEVk, eKu7S, eQqAU, elTLH, eXMb7, enTHq, exWo9, e0lLG,
+	ebkv7, e7Aqc, eJID4,
+	eNmxt, e0z3P, e3Djm, eQeco, ej5M0,
+	eZcVj, ecCR2, eMwei,
+	e1D69, eXwzH,
+	exWSa, esmYd, egbHB, eUcpr,
+	eKmV6, ewOqb, ebVcC, eKpNR, eArWG, eziBn,
+	eF7hf, eIVEC, eBSoj,
+	etWya, eLtud, etI6d, eYQsU,
+	etSbx, e2wdc, eHlr5,
+	eFdLZ, ejMcz, eLFVy, ehuR9, e3y3h, emzBr, euENg,
+	eAWUk, e0Wj1, egYQz,
+	eoLeK, eooiP, eo055, eEsxG, esWVT, eoluF, egOcq, eBhxp, euLA9,
+	edbOF, e2GLW, ejo5v,
+	eqUVW, eZwg1, eY44q, eKUjh,
+	eE9r5,
+	ew6ri, eiVWv, ecRgb, eeKbk,
+	evSTI,
+	ekbba, eWU6U,
+	eM4bT,
+	eJ4yn, e59Pq, eCTgO, esQuZ,
+	euQxY,
+	ewbmo, eRIGp, e5oJd, ebyYh,
+	esVLc,
+	eEuy4, eHmWV, e7ybF, e5y7x, e6Pjl,
+	eBjCV,
+	e1A9Y, ewdeV, emwsv, eTwdh,
+	ezBiN,
+	eNlPV, emerV, ebtN0, eGJre, eGZgB,
+	eeoK5, ekztp, eoUGZ,
+	e9Fne, eBD3s,
+	eUVsm, ejsvC,
+	eV4g9, ekhDC, eMnm3, e7II1, esdFW, evM56,
+	eoL8L, eRwRe, eCybW, e0MP7, eF1fL,
+	ea0O4, enuYk,
+	ezDOn, eHNKO, e6lUW, emlet, eEDG1, e7BAi, eGIj6,
+	ezRdv, eeQyn, en1Py, e59EB,
+	ekZtg, ei4qU, eIaLS, eDDAq, e7RoP, erYzZ, eipNW, exZKh, e0HEL,
+	edQqU, eeqe2, eHJGq,
+	e5kjO, ebnta, eeD5D, e9YKr,
+	elvmb, eqI9e, eXCsH, eVb38,
+	eCmlB, efBCx, eAo9S, eG9Fq, er40D, esM7N, ePkYe, eNKeR, eDq4C, eqcuE, eeScC, eaESS, eL4qc, eKr0X,
+	ehSds, elVw5, eCTbZ, ePBOw,
+	euiDm, eMbm8, epJf8,
+	e9apZ, eoKSR, e5ozO, eRFpx, ei1as,
+	eF7c6, e9toz, ewLMB,
+	eigLE, eUzVT, eAWZj,
+	eVsng, eaVoT, elzsa,
+	ej0PL, e3Ib8, eiy09, e0vX7, eGwYj, e1sq6,
+	eiDCP, eFFO6, ez0F7,
+	esO1k, eGREX, elmc1, ee0YN,
+	ejbtM, eSgGH, elK31,
+	e9NCv, eiqj8, e5mXA, eUwur,
+	eb0bn, ep9qU, eUdGS,
+	ehTxW, e7hRG,
+	eafXZ, eHWdi,
+	eex4v, eIiEW, eQCuX, eLaFH, eSeZj,
+	eaDkT, edO9H, eatiN,
+	enC9I, eZjn1, eptP3,
+	e6m5x,
+	eljp5, efioN, etz2y, eGE8p, eT8Cs, ehWm5,
+	eY30p, e3C4N, enTcS,
+	eeAMR, esBbN, eSpbV, euIY1, eEt3T, e1khI, erKmg, eyd1p,
+	e997N, e8p1T, evb72, e8EiB,
+	elYkS, ecvA4, eP4Zk, ephzw, eexKY, eiX6Q, epWTt,
+	e9UbB, e2gne, eSieo,
+	e93md, e953b, ePnkL, eLqeU, eq65L, eNgee, eJktM,
+	eoK50,
+	eHpCO, elf6x, eTwZT,
+	eHL0K, eAU1C, e38Ee,
+	eM6k9, e8Fre, ec421, eZjYt, eZkqy, exY0t, eTtqO, empjz, emhVo,
+	edb2Y,
+	eNdPu, ePPIz, e1RI6, eX9gH, ejjzf, exxuu, eM0IM,
+	eK2Jv,
+	esJie, eKfN1, e9wp4, etBZ0, e7zTj, ebAdU, eC6fP,
+	eLJ4R,
+	e7JpG, eUPxt, eCiZS, egcpA, eQUm6, eegAz,
+	emL8c,
+	eb63Q, ejw4A, e4yaX, egDX6, eYjGF, eFrU7, ejjYz,
+	eleFH, e1o6O, eZebA, ekSde, eYv9W, eawFi, eRAX8, eHqws, e0KY7,
+	egJlJ, e1Hb0, eoU8G, er9F6, eSQKu, e6aaW, ejkC9, eYRPX, ekG4N, eSRip, eR5ng,
+	eK3Yb smithy.SchemaExtensions
+
+var ithJY = n("BatchCreateRelatedItem")
+var idnpC = n("BatchGetCaseRule")
+var igPhv = n("BatchGetField")
+var ivd1L = n("BatchPutFieldOptions")
+var iiVvc = n("BatchUpdateCase")
+var ip4ld = n("CreateCase")
+var icDY0 = n("CreateCaseRule")
+var itkBq = n("CreateDomain")
+var iivUZ = n("CreateField")
+var iplGD = n("CreateLayout")
+var iNhxl = n("CreateRelatedItem")
+var iwjq2 = n("CreateTemplate")
+var i1lRk = n("DeleteCase")
+var iI6kb = n("DeleteCaseRule")
+var iaace = n("DeleteDomain")
+var iyFGy = n("DeleteField")
+var idTmU = n("DeleteLayout")
+var iglKn = n("DeleteRelatedItem")
+var iQq9W = n("DeleteTemplate")
+var iNptw = n("GetCase")
+var ihCo2 = n("GetCaseAuditEvents")
+var iriC9 = n("GetCaseEventConfiguration")
+var ikn90 = n("GetDomain")
+var iaRFd = n("GetLayout")
+var iAZm2 = n("GetMergeCasesStatus")
+var io39m = n("GetTemplate")
+var iGcvs = n("ListCaseRules")
+var iHAlJ = n("ListCasesForContact")
+var iHD0o = n("ListDomains")
+var ik72M = n("ListFieldOptions")
+var iA9D8 = n("ListFields")
+var iqPsP = n("ListLayouts")
+var iM9Sf = n("ListTagsForResource")
+var iTT5D = n("ListTemplates")
+var iClq7 = n("PutCaseEventConfiguration")
+var ipSG8 = n("SearchAllRelatedItems")
+var iDzj2 = n("SearchCases")
+var iqubu = n("SearchRelatedItems")
+var inHcH = n("StartMergeCases")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iaJWe = n("UpdateCase")
+var iFg6i = n("UpdateCaseRule")
+var io2jO = n("UpdateField")
+var i1D3C = n("UpdateLayout")
+var i2gbg = n("UpdateRelatedItem")
+var iSWRT = n("UpdateTemplate")
+var iQSGR = n("AmazonConnectCases")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var iTSn5 = n("AssociationTime")
+var iGio0 = n("AuditEvent")
+var iUIhv = n("AuditEventDateTime")
+var iB8oZ = n("AuditEventField")
+var is9ED = n("AuditEventFieldId")
+var ibZrI = n("AuditEventFieldList")
+var ijsBY = n("AuditEventFieldValueUnion")
+var iQgJr = n("AuditEventId")
+var iJMmd = n("AuditEventPerformedBy")
+var ivrHs = n("AuditEventsList")
+var iDmOD = n("AuditEventType")
+var irHBN = n("AuditMergeMetadata")
+var iPlIV = n("AutoIncludeFields")
+var iUimF = n("BasicLayout")
+var ijsVy = n("BatchCreateRelatedItemErrorEntry")
+var iVNJG = n("BatchCreateRelatedItemErrorEntryList")
+var ibXnM = n("BatchCreateRelatedItemIdentifier")
+var iEavo = n("BatchCreateRelatedItemIdentifierList")
+var iMHAA = n("BatchCreateRelatedItemSuccessEntry")
+var itmWg = n("BatchCreateRelatedItemSuccessEntryList")
+var ijSnm = n("BatchGetCaseRuleErrorList")
+var iVqlD = n("BatchGetCaseRuleList")
+var i2rxA = n("BatchGetCaseRuleUnprocessedList")
+var iXYdw = n("BatchGetFieldErrorList")
+var ik7ra = n("BatchGetFieldIdentifierList")
+var i2ytb = n("BatchGetFieldList")
+var iL4v6 = n("BatchUpdateCaseErrorEntry")
+var ixQ9Z = n("BatchUpdateCaseErrorEntryList")
+var iSXma = n("BatchUpdateCaseIdentifier")
+var irzD8 = n("BatchUpdateCaseIdentifierList")
+var iqVDg = n("BatchUpdateCaseSuccessEntry")
+var iZXdU = n("BatchUpdateCaseSuccessEntryList")
+var ipr8c = n("BooleanCondition")
+var iSWRJ = n("BooleanConditionList")
+var iSKST = n("BooleanOperands")
+var iXV18 = n("CaseArn")
+var idhmf = n("CaseEventIncludedData")
+var i6cbJ = n("CaseFilter")
+var iQ1LW = n("CaseFilterList")
+var it89U = n("CaseId")
+var itYTz = n("CaseIdentifier")
+var ioQtT = n("CaseIdentifierUnion")
+var itERA = n("CaseIdList")
+var imXIL = n("CaseRuleArn")
+var iRYME = n("CaseRuleDescription")
+var i0ZMF = n("CaseRuleDetails")
+var i0sh6 = n("CaseRuleError")
+var i8JA1 = n("CaseRuleId")
+var iNTQp = n("CaseRuleIdentifier")
+var ie1Ho = n("CaseRuleIdentifierList")
+var ijSKf = n("CaseRuleName")
+var iO4aI = n("CaseRuleSummary")
+var i9k19 = n("CaseRuleSummaryList")
+var iPpp1 = n("CaseStatus")
+var i6DjE = n("CaseSummary")
+var i83rh = n("CaseSummaryList")
+var iiKQW = n("CaseTitle")
+var iSw1W = n("Channel")
+var iX02K = n("ChannelList")
+var iDApS = n("CommentBody")
+var iX6by = n("CommentBodyTextType")
+var igkMT = n("CommentContent")
+var iYNB1 = n("CommentFilter")
+var ibOg3 = n("CommentUpdateContent")
+var i6XA3 = n("CompoundCondition")
+var irXRE = n("ConflictException")
+var iE4Qh = n("ConnectCaseContent")
+var ia80b = n("ConnectCaseFilter")
+var iZKvY = n("ConnectCaseInputContent")
+var iSbQj = n("ConnectedToSystemTime")
+var izwvF = n("Contact")
+var iDeQd = n("ContactArn")
+var iJJV0 = n("ContactContent")
+var i095D = n("ContactFilter")
+var iSf2d = n("CreatedTime")
+var irUf6 = n("CustomContent")
+var i8d8J = n("CustomEntity")
+var iBddw = n("CustomerProfileArn")
+var i3mtU = n("CustomFieldsFilter")
+var ieKfw = n("CustomFieldsFilterList")
+var iAeth = n("CustomFilter")
+var iIzQm = n("CustomInputContent")
+var i1ujS = n("CustomUpdateContent")
+var i11Iv = n("Deleted")
+var i6NtM = n("DomainArn")
+var i3z67 = n("DomainId")
+var ivlIr = n("DomainName")
+var icoYA = n("DomainStatus")
+var iz8lN = n("DomainSummary")
+var ivdM4 = n("DomainSummaryList")
+var iBFLy = n("EmptyFieldValue")
+var iw2sS = n("EmptyOperandValue")
+var ibskc = n("EventBridgeConfiguration")
+var iMbSe = n("EventIncludedData")
+var i4ug7 = n("FieldArn")
+var iPXvn = n("FieldAttributes")
+var iZna7 = n("FieldDescription")
+var iZ5F9 = n("FieldError")
+var i2czs = n("FieldFilter")
+var ipjXG = n("FieldGroup")
+var iyfTH = n("FieldId")
+var i03ex = n("FieldIdentifier")
+var i9q8N = n("FieldIdentifierList")
+var i16Xl = n("FieldIdentifierUnion")
+var iF548 = n("FieldItem")
+var i2bHu = n("FieldList")
+var isd5f = n("FieldName")
+var igpUR = n("FieldNamespace")
+var i44EU = n("FieldOption")
+var iYbHa = n("FieldOptionError")
+var ivn2b = n("FieldOptionErrorList")
+var iJQ9O = n("FieldOptionName")
+var igrQv = n("FieldOptionsCaseRule")
+var iCCFv = n("FieldOptionsList")
+var iiSdb = n("FieldOptionValue")
+var iIABV = n("FieldsConfiguration")
+var iC41o = n("FieldsConfigurationList")
+var i8SgZ = n("FieldSummary")
+var idvuS = n("FieldSummaryList")
+var iif2j = n("FieldType")
+var icIdh = n("FieldValue")
+var iloox = n("FieldValueInput")
+var iMTk6 = n("FieldValueInputList")
+var iYWvp = n("FieldValueList")
+var iA3nn = n("FieldValueUnion")
+var ikTME = n("FileArn")
+var i8fLq = n("FileContent")
+var iDnRK = n("FileFilter")
+var iMpdw = n("GetCaseRuleResponse")
+var iUQLR = n("GetFieldResponse")
+var i6mOO = n("HiddenCaseRule")
+var icfEL = n("IamPrincipalArn")
+var iEMJz = n("IdentifierType")
+var iw1MU = n("InternalServerException")
+var iveR3 = n("LastModifiedTime")
+var iedaE = n("LayoutArn")
+var iyHkj = n("LayoutConfiguration")
+var iutSa = n("LayoutContent")
+var iIQwW = n("LayoutId")
+var idRfG = n("LayoutName")
+var isnNe = n("LayoutSections")
+var io3d9 = n("LayoutSummary")
+var iuFiV = n("LayoutSummaryList")
+var iXYwW = n("MaxResults")
+var i45Ho = n("MergeStatus")
+var iBV3f = n("MutableTagKey")
+var il7I2 = n("MutableTags")
+var iEW8R = n("NextToken")
+var iiYZt = n("OperandOne")
+var iZE9L = n("OperandTwo")
+var iysqi = n("Order")
+var i33QX = n("ParentChildFieldOptionsMapping")
+var i3e9D = n("ParentChildFieldOptionsMappingList")
+var i7U4h = n("ParentChildFieldOptionValue")
+var iVDJm = n("ParentChildFieldOptionValueList")
+var iF4W8 = n("ReferenceId")
+var ihBNK = n("ReferenceNumber")
+var inS7Y = n("RelatedItemArn")
+var ijCfT = n("RelatedItemContent")
+var inYnD = n("RelatedItemEventIncludedData")
+var ikQZk = n("RelatedItemFilterList")
+var iuR80 = n("RelatedItemId")
+var isznD = n("RelatedItemInputContent")
+var iuVF7 = n("RelatedItemsConfiguration")
+var iScTK = n("RelatedItemType")
+var iuJfk = n("RelatedItemTypeFilter")
+var iHpdK = n("RelatedItemUpdateContent")
+var iK1Gk = n("RequiredCaseRule")
+var iD15r = n("RequiredField")
+var ijLgR = n("RequiredFieldList")
+var ivunP = n("ResourceNotFoundException")
+var i031Y = n("RuleType")
+var iX3vg = n("SearchAllRelatedItemsResponseItem")
+var iYFYS = n("SearchAllRelatedItemsResponseItemList")
+var igjAT = n("SearchAllRelatedItemsSort")
+var ijksz = n("SearchAllRelatedItemsSortList")
+var iDHLQ = n("SearchAllRelatedItemsSortProperty")
+var iC0BJ = n("SearchCasesResponseItem")
+var i1w4G = n("SearchCasesResponseItemList")
+var i4swo = n("SearchRelatedItemsResponseItem")
+var iBVTB = n("SearchRelatedItemsResponseItemList")
+var i1lrV = n("SearchTagKey")
+var irZoS = n("Section")
+var iXneo = n("SectionsList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iOUK5 = n("SlaCompletionTime")
+var ijBtB = n("SlaConfiguration")
+var ivmPO = n("SlaContent")
+var iHtjp = n("SlaFieldValueUnionList")
+var ifOZC = n("SlaFilter")
+var iKAr0 = n("SlaInputConfiguration")
+var if1Hv = n("SlaInputContent")
+var igWcF = n("SlaName")
+var iGMm3 = n("SlaStatus")
+var iYl3G = n("SlaTargetTime")
+var iytbb = n("SlaType")
+var iouda = n("SlaUpdateConfiguration")
+var iOTng = n("SlaUpdateContent")
+var ipXPs = n("Sort")
+var ipp72 = n("SortList")
+var iANKQ = n("TagFilter")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iVM1l = n("TagPropagationConfiguration")
+var isfU6 = n("TagPropagationConfigurationList")
+var iKSY9 = n("TagPropagationResourceType")
+var ioKcR = n("Tags")
+var i1rBX = n("TagValue")
+var iNpKg = n("TagValueString")
+var i01gv = n("TargetSlaMinutes")
+var iLgdn = n("TemplateArn")
+var iXopT = n("TemplateCaseRuleList")
+var idMg2 = n("TemplateDescription")
+var iMpzX = n("TemplateId")
+var ikExS = n("TemplateName")
+var iabE3 = n("TemplateRule")
+var iZ8k5 = n("TemplateStatus")
+var iNyNa = n("TemplateStatusFilters")
+var i9t5S = n("TemplateSummary")
+var ifOWT = n("TemplateSummaryList")
+var iZFIe = n("TextAttributes")
+var iOkKV = n("ThrottlingException")
+var i2rrE = n("TotalCount")
+var iqdhw = n("UserArn")
+var iW6rI = n("UserUnion")
+var iOfYK = n("ValidationException")
+var i6R8s = n("Value")
+var itv9n = n("ValuesList")
+var itYrg = n("BatchCreateRelatedItemRequest")
+var izHuX = n("BatchCreateRelatedItemResponse")
+var iYpbk = n("BatchGetCaseRuleRequest")
+var ikgO3 = n("BatchGetCaseRuleResponse")
+var iirBT = n("BatchGetFieldRequest")
+var i7Kbc = n("BatchGetFieldResponse")
+var iBDZP = n("BatchPutFieldOptionsRequest")
+var iWOVu = n("BatchPutFieldOptionsResponse")
+var i6t4T = n("BatchUpdateCaseRequest")
+var iYOYT = n("BatchUpdateCaseResponse")
+var iq32Z = n("CreateCaseRequest")
+var ibkv7 = n("CreateCaseResponse")
+var iNmxt = n("CreateCaseRuleRequest")
+var iZcVj = n("CreateCaseRuleResponse")
+var i1D69 = n("CreateDomainRequest")
+var ixWSa = n("CreateDomainResponse")
+var iKmV6 = n("CreateFieldRequest")
+var iF7hf = n("CreateFieldResponse")
+var itWya = n("CreateLayoutRequest")
+var itSbx = n("CreateLayoutResponse")
+var iFdLZ = n("CreateRelatedItemRequest")
+var iAWUk = n("CreateRelatedItemResponse")
+var ioLeK = n("CreateTemplateRequest")
+var idbOF = n("CreateTemplateResponse")
+var iqUVW = n("DeleteCaseRequest")
+var iE9r5 = n("DeleteCaseResponse")
+var iw6ri = n("DeleteCaseRuleRequest")
+var ivSTI = n("DeleteCaseRuleResponse")
+var ikbba = n("DeleteDomainRequest")
+var iM4bT = n("DeleteDomainResponse")
+var iJ4yn = n("DeleteFieldRequest")
+var iuQxY = n("DeleteFieldResponse")
+var iwbmo = n("DeleteLayoutRequest")
+var isVLc = n("DeleteLayoutResponse")
+var iEuy4 = n("DeleteRelatedItemRequest")
+var iBjCV = n("DeleteRelatedItemResponse")
+var i1A9Y = n("DeleteTemplateRequest")
+var izBiN = n("DeleteTemplateResponse")
+var iNlPV = n("GetCaseAuditEventsRequest")
+var ieoK5 = n("GetCaseAuditEventsResponse")
+var i9Fne = n("GetCaseEventConfigurationRequest")
+var iUVsm = n("GetCaseEventConfigurationResponse")
+var iV4g9 = n("GetCaseRequest")
+var ioL8L = n("GetCaseResponse")
+var ia0O4 = n("GetDomainRequest")
+var izDOn = n("GetDomainResponse")
+var izRdv = n("GetLayoutRequest")
+var ikZtg = n("GetLayoutResponse")
+var idQqU = n("GetMergeCasesStatusRequest")
+var i5kjO = n("GetMergeCasesStatusResponse")
+var ilvmb = n("GetTemplateRequest")
+var iCmlB = n("GetTemplateResponse")
+var ihSds = n("ListCaseRulesRequest")
+var iuiDm = n("ListCaseRulesResponse")
+var i9apZ = n("ListCasesForContactRequest")
+var iF7c6 = n("ListCasesForContactResponse")
+var iigLE = n("ListDomainsRequest")
+var iVsng = n("ListDomainsResponse")
+var ij0PL = n("ListFieldOptionsRequest")
+var iiDCP = n("ListFieldOptionsResponse")
+var isO1k = n("ListFieldsRequest")
+var ijbtM = n("ListFieldsResponse")
+var i9NCv = n("ListLayoutsRequest")
+var ib0bn = n("ListLayoutsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iex4v = n("ListTemplatesRequest")
+var iaDkT = n("ListTemplatesResponse")
+var inC9I = n("PutCaseEventConfigurationRequest")
+var i6m5x = n("PutCaseEventConfigurationResponse")
+var iljp5 = n("SearchAllRelatedItemsRequest")
+var iY30p = n("SearchAllRelatedItemsResponse")
+var ieAMR = n("SearchCasesRequest")
+var i997N = n("SearchCasesResponse")
+var ilYkS = n("SearchRelatedItemsRequest")
+var i9UbB = n("SearchRelatedItemsResponse")
+var i93md = n("StartMergeCasesRequest")
+var ioK50 = n("StartMergeCasesResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iM6k9 = n("UpdateCaseRequest")
+var idb2Y = n("UpdateCaseResponse")
+var iNdPu = n("UpdateCaseRuleRequest")
+var iK2Jv = n("UpdateCaseRuleResponse")
+var isJie = n("UpdateFieldRequest")
+var iLJ4R = n("UpdateFieldResponse")
+var i7JpG = n("UpdateLayoutRequest")
+var imL8c = n("UpdateLayoutResponse")
+var ib63Q = n("UpdateRelatedItemRequest")
+var ileFH = n("UpdateRelatedItemResponse")
+var igJlJ = n("UpdateTemplateRequest")
+var iK3Yb = n("UpdateTemplateResponse")
+var pString = p("String")
+var pDouble = p("Double")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cases:batchCreateRelatedItem",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/rules-batch",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/fields-batch",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/fields/{fieldId}/options",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/cases:batchUpdateCase",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/case-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/fields",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/layouts",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}/related-items/",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/templates",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/cases/{caseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/case-rules/{caseRuleId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/fields/{fieldId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/layouts/{layoutId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{domainId}/templates/{templateId}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}/audit-history",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/case-event-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/layouts/{layoutId}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}/merge-status",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/templates/{templateId}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/rules-list/",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/list-cases-for-contact",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains-list",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/fields/{fieldId}/options-list",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/fields-list",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/layouts-list",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/templates-list",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/case-event-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/related-items-search",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases-search",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}/related-items-search",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{domainId}/cases/{caseId}/merge",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/cases/{caseId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/case-rules/{caseRuleId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/fields/{fieldId}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/layouts/{layoutId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{domainId}/templates/{templateId}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identifierType"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "values"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mGio0 = l(&sgXaa, &s8rok, &sYOuh, &shPMP, &sQQr0, &sQZ1A, &sNeql)
+var mB8oZ = l(&s5pcj, &sKbfr, &s1p3p)
+var mbZrI = l(&sngiz)
+var mjsBY = l(&sOmRK, &s6fUS, &sbYgu, &slaRs, &sq0FM)
+var mJMmd = l(&squCo, &sYzyo)
+var mvrHs = l(&syNzk)
+var mrHBN = l(&syFr1, &sAdBp, &su8dq)
+var mUimF = l(&sFcV8, &sy9SC)
+var mjsVy = l(&svvRx, &sEtW8, &slhd7)
+var mVNJG = l(&sWBkZ)
+var mbXnM = l(&sKWuP)
+var mEavo = l(&ssRVD)
+var mMHAA = l(&srCGv, &s4bSA, &sy4C6)
+var mtmWg = l(&sd5LY)
+var mjSnm = l(&s0sgG)
+var mVqlD = l(&sD3Be)
+var m2rxA = l(&sEvsX)
+var mXYdw = l(&sFWJs)
+var mk7ra = l(&s9Aaz)
+var m2ytb = l(&say7I)
+var mL4v6 = l(&sH7Uc, &shtGt, &slGMf)
+var mxQ9Z = l(&sdjXZ)
+var mSXma = l(&sPVPO)
+var mrzD8 = l(&sthk3)
+var mqVDg = l(&sRAXg)
+var mZXdU = l(&s3Ijh)
+var mpr8c = l(&s83id, &sqEr2, &sfmKe, &slcgm)
+var mSWRJ = l(&sJhdN)
+var mSKST = l(&sqcms, &sLHgV, &s5gLz)
+var mdhmf = l(&sErjw, &sO7t0)
+var m6cbJ = l(&smQgi, &sDHYl, &sTgc6, &sLRwY, &sJVFk)
+var mQ1LW = l(&sHFZX)
+var mtYTz = l(&sEGwi, &sicc1, &spX6Z)
+var moQtT = l(&shdDh, &sf6F3)
+var mtERA = l(&sWbtp)
+var m0ZMF = l(&srUXv, &sRUf8, &sg3fG)
+var m0sh6 = l(&syeyz, &s6Vd9, &shWSZ)
+var mNTQp = l(&sG1oa, &sdh6Q)
+var me1Ho = l(&stLWE)
+var mO4aI = l(&smOTN, &sdz5L, &sLdxb, &s6yMz, &sYyq9)
+var m9k19 = l(&s28JW)
+var m6DjE = l(&sdL83, &sS9s4)
+var m83rh = l(&sXZXm)
+var mX02K = l(&sZZez)
+var mgkMT = l(&sTxkz, &sJCit)
+var mbOg3 = l(&sTZfD, &sbWZX)
+var m6XA3 = l(&sQDKZ)
+var mrXRE = l(&sXdI4)
+var mE4Qh = l(&sv5Sg)
+var ma80b = l(&sJF4K)
+var mZKvY = l(&syz5B)
+var mzwvF = l(&swSEs)
+var mJJV0 = l(&sqIWz, &sALsw, &skwBw)
+var m095D = l(&ssQTR, &s5qav)
+var mrUf6 = l(&sagCq)
+var m3mtU = l(&sXAm0, &seMfq, &sSevP, &s0UcV)
+var meKfw = l(&sOwMO)
+var mAeth = l(&swWV4)
+var mIzQm = l(&s3FTt)
+var m1ujS = l(&s73ST)
+var mz8lN = l(&sXGBK, &spLw7, &saHuf)
+var mvdM4 = l(&sHBL2)
+var mbskc = l(&sM7Jd, &sJQO5)
+var mMbSe = l(&sVvVs, &sDsJl)
+var mPXvn = l(&s02Yx)
+var mZ5F9 = l(&sttda, &sv4e6, &soKD0)
+var m2czs = l(&shF7R, &sdUk9, &s2yMA, &sWf2z, &sWKFb, &sNR3T)
+var mpjXG = l(&sIsPX, &slN67)
+var m03ex = l(&sPR60, &si19Q)
+var m9q8N = l(&s8DJz)
+var m16Xl = l(&szF2F, &s2h6S)
+var mF548 = l(&sIGuO, &syOCT)
+var m2bHu = l(&sCK4G)
+var m44EU = l(&sdUQt, &szNIu, &s9ulj)
+var mYbHa = l(&sDMqH, &smGFE, &sSgiY)
+var mvn2b = l(&s0Xc7)
+var mgrQv = l(&stoOe, &sUCqD, &sbxOC)
+var mCCFv = l(&sxujC)
+var mIABV = l(&sqsFP, &sqFsp)
+var mC41o = l(&sFE5Y)
+var m8SgZ = l(&s7k8i, &sNNiw, &szerP, &skifI, &sC0sl, &sUE6o)
+var mdvuS = l(&swBEB)
+var mcIdh = l(&sMFzG, &sC2J1, &sqDNj)
+var mloox = l(&sNgym, &srIUg)
+var mMTk6 = l(&sqhaG)
+var mYWvp = l(&srivl)
+var mA3nn = l(&sZttv, &slNKQ, &sTicp, &syLrA, &s58r0)
+var m8fLq = l(&sRjpB)
+var mDnRK = l(&s8U4W)
+var mMpdw = lh(&hMpdw, &sOJaF, &sXwt1, &sKTte, &sj71b, &sfF55, &sTdCy, &saulD, &sjoTw, &svnqg)
+var mUQLR = lh(&hUQLR, &s6bjN, &s9N1I, &sRyNN, &skgp8, &sO4Gm, &sxk8L, &sNtXN, &sNjZG, &sYKqa, &soU5n, &s2nCC)
+var m6mOO = l(&sClAS, &sc6Qc)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var myHkj = l(&sYBwP, &sKtfo)
+var mutSa = l(&spNX7)
+var msnNe = l(&s274N)
+var mo3d9 = l(&sSOHg, &scLvB, &s6P2S)
+var muFiV = l(&sepfp)
+var ml7I2 = l(&sn65b, &sErwm)
+var miYZt = l(&sXCGq)
+var mZE9L = l(&sm3uo, &socug, &s5HBE, &svokc)
+var m33QX = l(&sNIDN, &s0QOT)
+var m3e9D = l(&szQM7)
+var mVDJm = l(&syc0f)
+var mjCfT = l(&sxn2s, &s9QZd, &sueYj, &sDEM2, &szPzG, &sWbGL)
+var mnYnD = l(&sARsQ)
+var mkQZk = l(&sJLZ6)
+var msznD = l(&smTvw, &sPpXn, &sZizh, &sIK5W, &s4993, &stmjE)
+var muVF7 = l(&sRRhq, &snebg, &sG5o7, &sP0LO)
+var muJfk = l(&sYZgC, &skWfS, &sx6NC, &sdlo3, &sz4PR, &swWni)
+var mHpdK = l(&sJEKp, &smAtS, &sck2R)
+var mK1Gk = l(&sgIrO, &s7g57)
+var mD15r = l(&s6pBv, &sa2t8)
+var mjLgR = l(&sB8vA)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mX3vg = l(&sYYRb, &s5OW0, &so85R, &sx4DU, &sPV7L, &sWc8m, &sCIbo)
+var mYFYS = l(&srFxc)
+var mgjAT = l(&s3VtM, &s6pxW)
+var mjksz = l(&sBr9j)
+var mC0BJ = l(&sdAEn, &sqPet, &sqPgQ, &sYrtx)
+var m1w4G = l(&sb1TE)
+var m4swo = l(&s6hYD, &sW9ms, &s8Uon, &sHgi9, &sly4Q, &s6bLt)
+var mBVTB = l(&sKnrt)
+var mrZoS = l(&sjKU3)
+var mXneo = l(&swa5Q)
+var m0a0b = l(&sqpX5)
+var mjBtB = l(&s2JFk, &srNgn, &slr5r, &se1ZX, &s6XvJ, &sDu9W, &suBtt)
+var mvmPO = l(&soOx1)
+var mHtjp = l(&sGWD0)
+var mfOZC = l(&sxK3b, &sHVep)
+var mKAr0 = l(&s7wfh, &skEjM, &sxrZl, &sJOaM, &swCwV, &sXpC1)
+var mf1Hv = l(&s59y0)
+var mouda = l(&s8uRG)
+var mOTng = l(&sJzFZ)
+var mpXPs = l(&si1Tw, &sPH8a)
+var mpp72 = l(&sXpGX)
+var mANKQ = l(&s03MP)
+var mB7IJ = l(&suv5f)
+var mVM1l = l(&smmNI, &s0UuU)
+var msfU6 = l(&s16wp)
+var moKcR = l(&sprvF, &sdVqP)
+var m1rBX = l(&svRRi, &seK8A)
+var mXopT = l(&svk9u)
+var mabE3 = l(&sspG9, &s7d2C)
+var mNyNa = l(&sm4Pz)
+var m9t5S = l(&sNm2G, &sSzoJ, &sxsaH, &sW3bb, &slZTU)
+var mfOWT = l(&sdrgl)
+var mZFIe = l(&seB6Y)
+var mOkKV = l(&sJb8b)
+var mW6rI = l(&sWh5y, &sxUUy)
+var mOfYK = l(&sCVAt)
+var mtv9n = l(&sjCLj)
+var mtYrg = l(&sx5y4, &sybEK, &samnU, &sLweY, &s8aEg)
+var mzHuX = l(&s7Upo, &s6NRh)
+var mYpbk = l(&s9dw7, &s8j9W)
+var mkgO3 = l(&sXeDP, &sEtue, &sbsNJ)
+var mirBT = l(&sZt5l, &sv8dU)
+var m7Kbc = l(&sMyyo, &sh1be)
+var mBDZP = l(&sV79x, &sLJMS, &sZjFg)
+var mWOVu = l(&sPko9)
+var m6t4T = l(&sfILH, &stmRM, &s6QIN, &sRIKs, &soBPU, &sAONo, &s6zHD, &s5vTv)
+var mYOYT = l(&sGNkY, &sKG2m)
+var mq32Z = lh(&hq32Z, &spMKp, &sXr29, &ssEVk, &sKu7S, &sQqAU, &slTLH, &sXMb7, &snTHq, &sxWo9, &s0lLG)
+var mbkv7 = l(&s7Aqc, &sJID4)
+var mNmxt = l(&s0z3P, &s3Djm, &sQeco, &sj5M0)
+var mZcVj = l(&scCR2, &sMwei)
+var m1D69 = l(&sXwzH)
+var mxWSa = l(&ssmYd, &sgbHB, &sUcpr)
+var mKmV6 = l(&swOqb, &sbVcC, &sKpNR, &sArWG, &sziBn)
+var mF7hf = l(&sIVEC, &sBSoj)
+var mtWya = l(&sLtud, &stI6d, &sYQsU)
+var mtSbx = l(&s2wdc, &sHlr5)
+var mFdLZ = l(&sjMcz, &sLFVy, &shuR9, &s3y3h, &smzBr, &suENg)
+var mAWUk = l(&s0Wj1, &sgYQz)
+var moLeK = l(&sooiP, &so055, &sEsxG, &ssWVT, &soluF, &sgOcq, &sBhxp, &suLA9)
+var mdbOF = l(&s2GLW, &sjo5v)
+var mqUVW = l(&sZwg1, &sY44q, &sKUjh)
+var mw6ri = l(&siVWv, &scRgb, &seKbk)
+var mkbba = l(&sWU6U)
+var mJ4yn = l(&s59Pq, &sCTgO, &ssQuZ)
+var mwbmo = l(&sRIGp, &s5oJd, &sbyYh)
+var mEuy4 = l(&sHmWV, &s7ybF, &s5y7x, &s6Pjl)
+var m1A9Y = l(&swdeV, &smwsv, &sTwdh)
+var mNlPV = l(&smerV, &sbtN0, &sGJre, &sGZgB)
+var meoK5 = l(&skztp, &soUGZ)
+var m9Fne = l(&sBD3s)
+var mUVsm = l(&sjsvC)
+var mV4g9 = l(&skhDC, &sMnm3, &s7II1, &ssdFW, &svM56)
+var moL8L = l(&sRwRe, &sCybW, &s0MP7, &sF1fL)
+var ma0O4 = l(&snuYk)
+var mzDOn = l(&sHNKO, &s6lUW, &smlet, &sEDG1, &s7BAi, &sGIj6)
+var mzRdv = l(&seQyn, &sn1Py, &s59EB)
+var mkZtg = l(&si4qU, &sIaLS, &sDDAq, &s7RoP, &srYzZ, &sipNW, &sxZKh, &s0HEL)
+var mdQqU = l(&seqe2, &sHJGq)
+var m5kjO = l(&sbnta, &seD5D, &s9YKr)
+var mlvmb = l(&sqI9e, &sXCsH, &sVb38)
+var mCmlB = lh(&hCmlB, &sfBCx, &sAo9S, &sG9Fq, &sr40D, &ssM7N, &sPkYe, &sNKeR, &sDq4C, &sqcuE, &seScC, &saESS, &sL4qc, &sKr0X)
+var mhSds = l(&slVw5, &sCTbZ, &sPBOw)
+var muiDm = l(&sMbm8, &spJf8)
+var m9apZ = l(&soKSR, &s5ozO, &sRFpx, &si1as)
+var mF7c6 = l(&s9toz, &swLMB)
+var migLE = l(&sUzVT, &sAWZj)
+var mVsng = l(&saVoT, &slzsa)
+var mj0PL = l(&s3Ib8, &siy09, &s0vX7, &sGwYj, &s1sq6)
+var miDCP = l(&sFFO6, &sz0F7)
+var msO1k = l(&sGREX, &slmc1, &se0YN)
+var mjbtM = l(&sSgGH, &slK31)
+var m9NCv = l(&siqj8, &s5mXA, &sUwur)
+var mb0bn = l(&sp9qU, &sUdGS)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&sHWdi)
+var mex4v = l(&sIiEW, &sQCuX, &sLaFH, &sSeZj)
+var maDkT = l(&sdO9H, &satiN)
+var mnC9I = l(&sZjn1, &sptP3)
+var mljp5 = l(&sfioN, &stz2y, &sGE8p, &sT8Cs, &shWm5)
+var mY30p = l(&s3C4N, &snTcS)
+var meAMR = l(&ssBbN, &sSpbV, &suIY1, &sEt3T, &s1khI, &srKmg, &syd1p)
+var m997N = l(&s8p1T, &svb72, &s8EiB)
+var mlYkS = l(&scvA4, &sP4Zk, &sphzw, &sexKY, &siX6Q, &spWTt)
+var m9UbB = l(&s2gne, &sSieo)
+var m93md = l(&s953b, &sPnkL, &sLqeU, &sq65L, &sNgee, &sJktM)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &s38Ee)
+var mM6k9 = l(&s8Fre, &sc421, &sZjYt, &sZkqy, &sxY0t, &sTtqO, &smpjz, &smhVo)
+var mNdPu = l(&sPPIz, &s1RI6, &sX9gH, &sjjzf, &sxxuu, &sM0IM)
+var msJie = l(&sKfN1, &s9wp4, &stBZ0, &s7zTj, &sbAdU, &sC6fP)
+var m7JpG = l(&sUPxt, &sCiZS, &sgcpA, &sQUm6, &segAz)
+var mb63Q = l(&sjw4A, &s4yaX, &sgDX6, &sYjGF, &sFrU7, &sjjYz)
+var mleFH = l(&s1o6O, &sZebA, &skSde, &sYv9W, &sawFi, &sRAX8, &sHqws, &s0KY7)
+var mgJlJ = lh(&hgJlJ, &s1Hb0, &soU8G, &sr9F6, &sSQKu, &s6aaW, &sjkC9, &sYRPX, &skG4N, &sSRip, &sR5ng)
+
+var hMpdw = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 2, 0, 6, 0, 0, 1, 0, 0, 0, 5, 0, 8, 9, 4, 0, 7, 0, 0, 0, 0, 0, 0, 3,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hUQLR = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 7, 1, 2, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 8, 3, 0,
+	4, 9, 5, 10, 0, 0, 0, 0,
+}}
+var hq32Z = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 0, 0, 0, 6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 7, 0, 0, 0, 1, 9, 0,
+	0, 8, 0, 2, 0, 5, 0, 0,
+}}
+var hCmlB = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 0, 11, 0, 0, 8, 2, 12, 0, 0, 1, 6, 0, 5, 0, 0, 13, 0, 0,
+	0, 3, 9, 7, 10, 0, 0, 0,
+}}
+var hgJlJ = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 9, 8, 0, 10, 5,
+	0, 6, 0, 0, 0, 0, 7, 1,
+}}
+
+var sthJY = s(&ithJY, nil, &t1, kO, &ethJY)
+var sdnpC = s(&idnpC, nil, &t2, kO, &ednpC)
+var sgPhv = s(&igPhv, nil, &t3, kO, &egPhv)
+var svd1L = s(&ivd1L, nil, &t4, kO, &evd1L)
+var siVvc = s(&iiVvc, nil, &t5, kO, &eiVvc)
+var sp4ld = s(&ip4ld, nil, &t6, kO, &ep4ld)
+var scDY0 = s(&icDY0, nil, &t7, kO, &ecDY0)
+var stkBq = s(&itkBq, nil, &t8, kO, &etkBq)
+var sivUZ = s(&iivUZ, nil, &t9, kO, &eivUZ)
+var splGD = s(&iplGD, nil, &t10, kO, &eplGD)
+var sNhxl = s(&iNhxl, nil, &t11, kO, &eNhxl)
+var swjq2 = s(&iwjq2, nil, &t12, kO, &ewjq2)
+var s1lRk = s(&i1lRk, nil, &t13, kO, &e1lRk)
+var sI6kb = s(&iI6kb, nil, &t14, kO, &eI6kb)
+var saace = s(&iaace, nil, &t15, kO, &eaace)
+var syFGy = s(&iyFGy, nil, &t16, kO, &eyFGy)
+var sdTmU = s(&idTmU, nil, &t17, kO, &edTmU)
+var sglKn = s(&iglKn, nil, &t18, kO, &eglKn)
+var sQq9W = s(&iQq9W, nil, &t19, kO, &eQq9W)
+var sNptw = s(&iNptw, nil, &t20, kO, &eNptw)
+var shCo2 = s(&ihCo2, nil, &t21, kO, &ehCo2)
+var sriC9 = s(&iriC9, nil, &t22, kO, &eriC9)
+var skn90 = s(&ikn90, nil, &t23, kO, &ekn90)
+var saRFd = s(&iaRFd, nil, &t24, kO, &eaRFd)
+var sAZm2 = s(&iAZm2, nil, &t25, kO, &eAZm2)
+var so39m = s(&io39m, nil, &t26, kO, &eo39m)
+var sGcvs = s(&iGcvs, nil, &t27, kO, &eGcvs)
+var sHAlJ = s(&iHAlJ, nil, &t28, kO, &eHAlJ)
+var sHD0o = s(&iHD0o, nil, &t29, kO, &eHD0o)
+var sk72M = s(&ik72M, nil, &t30, kO, &ek72M)
+var sA9D8 = s(&iA9D8, nil, &t31, kO, &eA9D8)
+var sqPsP = s(&iqPsP, nil, &t32, kO, &eqPsP)
+var sM9Sf = s(&iM9Sf, nil, &t33, kO, &eM9Sf)
+var sTT5D = s(&iTT5D, nil, &t34, kO, &eTT5D)
+var sClq7 = s(&iClq7, nil, &t35, kO, &eClq7)
+var spSG8 = s(&ipSG8, nil, &t36, kO, &epSG8)
+var sDzj2 = s(&iDzj2, nil, &t37, kO, &eDzj2)
+var squbu = s(&iqubu, nil, &t38, kO, &equbu)
+var snHcH = s(&inHcH, nil, &t39, kO, &enHcH)
+var sTF9d = s(&iTF9d, nil, &t40, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t41, kO, &edZFM)
+var saJWe = s(&iaJWe, nil, &t42, kO, &eaJWe)
+var sFg6i = s(&iFg6i, nil, &t43, kO, &eFg6i)
+var so2jO = s(&io2jO, nil, &t44, kO, &eo2jO)
+var s1D3C = s(&i1D3C, nil, &t45, kO, &e1D3C)
+var s2gbg = s(&i2gbg, nil, &t46, kO, &e2gbg)
+var sSWRT = s(&iSWRT, nil, &t47, kO, &eSWRT)
+var sQSGR = s(&iQSGR, nil, nil, kV, &eQSGR)
+var srhKV = s(&irhKV, &mrhKV, &t48, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sTSn5 = s(&iTSn5, nil, &t49, kt, &eTSn5)
+var sGio0 = s(&iGio0, &mGio0, nil, kT, &eGio0)
+var sgXaa = f("eventId", &iQgJr, nil, nil, ks, &egXaa)
+var s8rok = f("type", &iDmOD, nil, nil, ks, &e8rok)
+var sYOuh = f("relatedItemType", &iScTK, nil, nil, ks, &eYOuh)
+var shPMP = f("performedTime", &iUIhv, nil, &t50, kt, &ehPMP)
+var sQQr0 = f("fields", &ibZrI, &mbZrI, nil, kL, &eQQr0)
+var sQZ1A = f("performedBy", &iJMmd, &mJMmd, nil, kT, &eQZ1A)
+var sNeql = f("mergeMetadata", &irHBN, &mrHBN, nil, kT, &eNeql)
+var sUIhv = s(&iUIhv, nil, &t49, kt, &eUIhv)
+var sB8oZ = s(&iB8oZ, &mB8oZ, nil, kT, &eB8oZ)
+var s5pcj = f("eventFieldId", &is9ED, nil, nil, ks, &e5pcj)
+var sKbfr = f("oldValue", &ijsBY, &mjsBY, nil, kU, &eKbfr)
+var s1p3p = f("newValue", &ijsBY, &mjsBY, nil, kU, &e1p3p)
+var ss9ED = s(&is9ED, nil, nil, ks, &es9ED)
+var sbZrI = s(&ibZrI, &mbZrI, nil, kL, &ebZrI)
+var sngiz = f("member", &iB8oZ, &mB8oZ, nil, kT, &engiz)
+var sjsBY = s(&ijsBY, &mjsBY, nil, kU, &ejsBY)
+var sOmRK = f("stringValue", &pString, nil, nil, ks, &eOmRK)
+var s6fUS = f("doubleValue", &pDouble, nil, nil, kx, &e6fUS)
+var sbYgu = f("booleanValue", &pBoolean, nil, nil, kz, &ebYgu)
+var slaRs = f("emptyValue", &iBFLy, nil, nil, kT, &elaRs)
+var sq0FM = f("userArnValue", &pString, nil, nil, ks, &eq0FM)
+var sQgJr = s(&iQgJr, nil, nil, ks, &eQgJr)
+var sJMmd = s(&iJMmd, &mJMmd, nil, kT, &eJMmd)
+var squCo = f("user", &iW6rI, &mW6rI, nil, kU, &equCo)
+var sYzyo = f("iamPrincipalArn", &icfEL, nil, nil, ks, &eYzyo)
+var svrHs = s(&ivrHs, &mvrHs, nil, kL, &evrHs)
+var syNzk = f("member", &iGio0, &mGio0, nil, kT, &eyNzk)
+var sDmOD = s(&iDmOD, nil, nil, ks, &eDmOD)
+var srHBN = s(&irHBN, &mrHBN, nil, kT, &erHBN)
+var syFr1 = f("mergeEventId", &pString, nil, nil, ks, &eyFr1)
+var sAdBp = f("primaryCaseId", &it89U, nil, nil, ks, &eAdBp)
+var su8dq = f("secondaryCaseId", &it89U, nil, nil, ks, &eu8dq)
+var sPlIV = s(&iPlIV, nil, nil, ks, &ePlIV)
+var sUimF = s(&iUimF, &mUimF, nil, kT, &eUimF)
+var sFcV8 = f("topPanel", &isnNe, &msnNe, nil, kT, &eFcV8)
+var sy9SC = f("moreInfo", &isnNe, &msnNe, nil, kT, &ey9SC)
+var sjsVy = s(&ijsVy, &mjsVy, nil, kT, &ejsVy)
+var svvRx = f("caseIdentifier", &itYTz, &mtYTz, nil, kT, &evvRx)
+var sEtW8 = f("errorCode", &pString, nil, nil, ks, &eEtW8)
+var slhd7 = f("errorMessage", &pString, nil, nil, ks, &elhd7)
+var sVNJG = s(&iVNJG, &mVNJG, nil, kL, &eVNJG)
+var sWBkZ = f("member", &ijsVy, &mjsVy, nil, kT, &eWBkZ)
+var sbXnM = s(&ibXnM, &mbXnM, nil, kT, &ebXnM)
+var sKWuP = f("caseIdentifier", &ioQtT, &moQtT, nil, kU, &eKWuP)
+var sEavo = s(&iEavo, &mEavo, nil, kL, &eEavo)
+var ssRVD = f("member", &ibXnM, &mbXnM, nil, kT, &esRVD)
+var sMHAA = s(&iMHAA, &mMHAA, nil, kT, &eMHAA)
+var srCGv = f("caseIdentifier", &itYTz, &mtYTz, nil, kT, &erCGv)
+var s4bSA = f("relatedItemId", &iuR80, nil, nil, ks, &e4bSA)
+var sy4C6 = f("relatedItemArn", &inS7Y, nil, nil, ks, &ey4C6)
+var stmWg = s(&itmWg, &mtmWg, nil, kL, &etmWg)
+var sd5LY = f("member", &iMHAA, &mMHAA, nil, kT, &ed5LY)
+var sjSnm = s(&ijSnm, &mjSnm, nil, kL, &ejSnm)
+var s0sgG = f("member", &i0sh6, &m0sh6, nil, kT, &e0sgG)
+var sVqlD = s(&iVqlD, &mVqlD, nil, kL, &eVqlD)
+var sD3Be = f("member", &iMpdw, &mMpdw, nil, kT, &eD3Be)
+var s2rxA = s(&i2rxA, &m2rxA, nil, kL, &e2rxA)
+var sEvsX = f("member", &i8JA1, nil, nil, ks, &eEvsX)
+var sXYdw = s(&iXYdw, &mXYdw, nil, kL, &eXYdw)
+var sFWJs = f("member", &iZ5F9, &mZ5F9, nil, kT, &eFWJs)
+var sk7ra = s(&ik7ra, &mk7ra, nil, kL, &ek7ra)
+var s9Aaz = f("member", &i03ex, &m03ex, nil, kT, &e9Aaz)
+var s2ytb = s(&i2ytb, &m2ytb, nil, kL, &e2ytb)
+var say7I = f("member", &iUQLR, &mUQLR, nil, kT, &eay7I)
+var sL4v6 = s(&iL4v6, &mL4v6, nil, kT, &eL4v6)
+var sH7Uc = f("caseIdentifier", &itYTz, &mtYTz, nil, kT, &eH7Uc)
+var shtGt = f("errorCode", &pString, nil, nil, ks, &ehtGt)
+var slGMf = f("errorMessage", &pString, nil, nil, ks, &elGMf)
+var sxQ9Z = s(&ixQ9Z, &mxQ9Z, nil, kL, &exQ9Z)
+var sdjXZ = f("member", &iL4v6, &mL4v6, nil, kT, &edjXZ)
+var sSXma = s(&iSXma, &mSXma, nil, kT, &eSXma)
+var sPVPO = f("caseIdentifier", &ioQtT, &moQtT, nil, kU, &ePVPO)
+var srzD8 = s(&irzD8, &mrzD8, nil, kL, &erzD8)
+var sthk3 = f("member", &iSXma, &mSXma, nil, kT, &ethk3)
+var sqVDg = s(&iqVDg, &mqVDg, nil, kT, &eqVDg)
+var sRAXg = f("caseIdentifier", &itYTz, &mtYTz, nil, kT, &eRAXg)
+var sZXdU = s(&iZXdU, &mZXdU, nil, kL, &eZXdU)
+var s3Ijh = f("member", &iqVDg, &mqVDg, nil, kT, &e3Ijh)
+var spr8c = s(&ipr8c, &mpr8c, nil, kU, &epr8c)
+var s83id = f("equalTo", &iSKST, &mSKST, nil, kT, &e83id)
+var sqEr2 = f("notEqualTo", &iSKST, &mSKST, nil, kT, &eqEr2)
+var sfmKe = f("andAll", &i6XA3, &m6XA3, nil, kT, &efmKe)
+var slcgm = f("orAll", &i6XA3, &m6XA3, nil, kT, &elcgm)
+var sSWRJ = s(&iSWRJ, &mSWRJ, nil, kL, &eSWRJ)
+var sJhdN = f("member", &ipr8c, &mpr8c, nil, kU, &eJhdN)
+var sSKST = s(&iSKST, &mSKST, nil, kT, &eSKST)
+var sqcms = f("operandOne", &iiYZt, &miYZt, nil, kU, &eqcms)
+var sLHgV = f("operandTwo", &iZE9L, &mZE9L, nil, kU, &eLHgV)
+var s5gLz = f("result", &pBoolean, nil, nil, kz, &e5gLz)
+var sXV18 = s(&iXV18, nil, nil, ks, &eXV18)
+var sdhmf = s(&idhmf, &mdhmf, nil, kT, &edhmf)
+var sErjw = f("fields", &i9q8N, &m9q8N, nil, kL, &eErjw)
+var sO7t0 = f("autoIncludeFields", &iPlIV, nil, nil, ks, &eO7t0)
+var s6cbJ = s(&i6cbJ, &m6cbJ, nil, kU, &e6cbJ)
+var smQgi = f("field", &i2czs, &m2czs, nil, kU, &emQgi)
+var sDHYl = f("not", &i6cbJ, nil, nil, kU, &eDHYl)
+var sTgc6 = f("tag", &iANKQ, &mANKQ, nil, kU, &eTgc6)
+var sLRwY = f("andAll", &iQ1LW, &mQ1LW, nil, kL, &eLRwY)
+var sJVFk = f("orAll", &iQ1LW, &mQ1LW, nil, kL, &eJVFk)
+var sQ1LW = s(&iQ1LW, &mQ1LW, nil, kL, &eQ1LW)
+var sHFZX = f("member", &i6cbJ, nil, nil, kU, &eHFZX)
+var st89U = s(&it89U, nil, nil, ks, &et89U)
+var stYTz = s(&itYTz, &mtYTz, nil, kT, &etYTz)
+var sEGwi = f("caseId", &it89U, nil, nil, ks, &eEGwi)
+var sicc1 = f("referenceNumber", &ihBNK, nil, nil, ks, &eicc1)
+var spX6Z = f("referenceId", &iF4W8, nil, nil, ks, &epX6Z)
+var soQtT = s(&ioQtT, &moQtT, nil, kU, &eoQtT)
+var shdDh = f("caseId", &it89U, nil, nil, ks, &ehdDh)
+var sf6F3 = f("referenceId", &iF4W8, nil, nil, ks, &ef6F3)
+var stERA = s(&itERA, &mtERA, nil, kL, &etERA)
+var sWbtp = f("member", &it89U, nil, nil, ks, &eWbtp)
+var smXIL = s(&imXIL, nil, nil, ks, &emXIL)
+var sRYME = s(&iRYME, nil, nil, ks, &eRYME)
+var s0ZMF = s(&i0ZMF, &m0ZMF, nil, kU, &e0ZMF)
+var srUXv = f("required", &iK1Gk, &mK1Gk, nil, kT, &erUXv)
+var sRUf8 = f("fieldOptions", &igrQv, &mgrQv, nil, kT, &eRUf8)
+var sg3fG = f("hidden", &i6mOO, &m6mOO, nil, kT, &eg3fG)
+var s0sh6 = s(&i0sh6, &m0sh6, nil, kT, &e0sh6)
+var syeyz = f("id", &i8JA1, nil, nil, ks, &eyeyz)
+var s6Vd9 = f("errorCode", &pString, nil, nil, ks, &e6Vd9)
+var shWSZ = f("message", &pString, nil, nil, ks, &ehWSZ)
+var s8JA1 = s(&i8JA1, nil, nil, ks, &e8JA1)
+var sNTQp = s(&iNTQp, &mNTQp, nil, kT, &eNTQp)
+var sG1oa = f("id", &i8JA1, nil, nil, ks, &eG1oa)
+var sdh6Q = f("name", &ijSKf, nil, nil, ks, &edh6Q)
+var se1Ho = s(&ie1Ho, &me1Ho, nil, kL, &ee1Ho)
+var stLWE = f("member", &iNTQp, &mNTQp, nil, kT, &etLWE)
+var sjSKf = s(&ijSKf, nil, nil, ks, &ejSKf)
+var sO4aI = s(&iO4aI, &mO4aI, nil, kT, &eO4aI)
+var smOTN = f("caseRuleId", &i8JA1, nil, nil, ks, &emOTN)
+var sdz5L = f("name", &ijSKf, nil, nil, ks, &edz5L)
+var sLdxb = f("caseRuleArn", &imXIL, nil, nil, ks, &eLdxb)
+var s6yMz = f("ruleType", &i031Y, nil, nil, ks, &e6yMz)
+var sYyq9 = f("description", &iRYME, nil, nil, ks, &eYyq9)
+var s9k19 = s(&i9k19, &m9k19, nil, kL, &e9k19)
+var s28JW = f("member", &iO4aI, &mO4aI, nil, kT, &e28JW)
+var sPpp1 = s(&iPpp1, nil, nil, ks, &ePpp1)
+var s6DjE = s(&i6DjE, &m6DjE, nil, kT, &e6DjE)
+var sdL83 = f("caseId", &it89U, nil, nil, ks, &edL83)
+var sS9s4 = f("templateId", &iMpzX, nil, nil, ks, &eS9s4)
+var s83rh = s(&i83rh, &m83rh, nil, kL, &e83rh)
+var sXZXm = f("member", &i6DjE, &m6DjE, nil, kT, &eXZXm)
+var siKQW = s(&iiKQW, nil, &t51, ks, &eiKQW)
+var sSw1W = s(&iSw1W, nil, nil, ks, &eSw1W)
+var sX02K = s(&iX02K, &mX02K, nil, kL, &eX02K)
+var sZZez = f("member", &iSw1W, nil, nil, ks, &eZZez)
+var sDApS = s(&iDApS, nil, nil, ks, &eDApS)
+var sX6by = s(&iX6by, nil, nil, ks, &eX6by)
+var sgkMT = s(&igkMT, &mgkMT, nil, kT, &egkMT)
+var sTxkz = f("body", &iDApS, nil, nil, ks, &eTxkz)
+var sJCit = f("contentType", &iX6by, nil, nil, ks, &eJCit)
+var sYNB1 = s(&iYNB1, nil, nil, kT, &eYNB1)
+var sbOg3 = s(&ibOg3, &mbOg3, nil, kT, &ebOg3)
+var sTZfD = f("body", &iDApS, nil, nil, ks, &eTZfD)
+var sbWZX = f("contentType", &iX6by, nil, nil, ks, &ebWZX)
+var s6XA3 = s(&i6XA3, &m6XA3, nil, kT, &e6XA3)
+var sQDKZ = f("conditions", &iSWRJ, nil, nil, kL, &eQDKZ)
+var srXRE = s(&irXRE, &mrXRE, &t52, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sE4Qh = s(&iE4Qh, &mE4Qh, nil, kT, &eE4Qh)
+var sv5Sg = f("caseId", &it89U, nil, nil, ks, &ev5Sg)
+var sa80b = s(&ia80b, &ma80b, nil, kT, &ea80b)
+var sJF4K = f("caseId", &it89U, nil, nil, ks, &eJF4K)
+var sZKvY = s(&iZKvY, &mZKvY, nil, kT, &eZKvY)
+var syz5B = f("caseId", &it89U, nil, nil, ks, &eyz5B)
+var sSbQj = s(&iSbQj, nil, &t49, kt, &eSbQj)
+var szwvF = s(&izwvF, &mzwvF, nil, kT, &ezwvF)
+var swSEs = f("contactArn", &iDeQd, nil, nil, ks, &ewSEs)
+var sDeQd = s(&iDeQd, nil, nil, ks, &eDeQd)
+var sJJV0 = s(&iJJV0, &mJJV0, nil, kT, &eJJV0)
+var sqIWz = f("contactArn", &iDeQd, nil, nil, ks, &eqIWz)
+var sALsw = f("channel", &iSw1W, nil, nil, ks, &eALsw)
+var skwBw = f("connectedToSystemTime", &iSbQj, nil, &t50, kt, &ekwBw)
+var s095D = s(&i095D, &m095D, nil, kT, &e095D)
+var ssQTR = f("channel", &iX02K, &mX02K, nil, kL, &esQTR)
+var s5qav = f("contactArn", &iDeQd, nil, nil, ks, &e5qav)
+var sSf2d = s(&iSf2d, nil, &t49, kt, &eSf2d)
+var srUf6 = s(&irUf6, &mrUf6, nil, kT, &erUf6)
+var sagCq = f("fields", &iYWvp, &mYWvp, nil, kL, &eagCq)
+var s8d8J = s(&i8d8J, nil, &t51, ks, &e8d8J)
+var sBddw = s(&iBddw, nil, nil, ks, &eBddw)
+var s3mtU = s(&i3mtU, &m3mtU, nil, kU, &e3mtU)
+var sXAm0 = f("field", &i2czs, &m2czs, nil, kU, &eXAm0)
+var seMfq = f("not", &i3mtU, nil, nil, kU, &eeMfq)
+var sSevP = f("andAll", &ieKfw, &meKfw, nil, kL, &eSevP)
+var s0UcV = f("orAll", &ieKfw, &meKfw, nil, kL, &e0UcV)
+var seKfw = s(&ieKfw, &meKfw, nil, kL, &eeKfw)
+var sOwMO = f("member", &i3mtU, nil, nil, kU, &eOwMO)
+var sAeth = s(&iAeth, &mAeth, nil, kT, &eAeth)
+var swWV4 = f("fields", &i3mtU, &m3mtU, nil, kU, &ewWV4)
+var sIzQm = s(&iIzQm, &mIzQm, nil, kT, &eIzQm)
+var s3FTt = f("fields", &iYWvp, &mYWvp, nil, kL, &e3FTt)
+var s1ujS = s(&i1ujS, &m1ujS, nil, kT, &e1ujS)
+var s73ST = f("fields", &iYWvp, &mYWvp, nil, kL, &e73ST)
+var s11Iv = s(&i11Iv, nil, nil, kz, &e11Iv)
+var s6NtM = s(&i6NtM, nil, nil, ks, &e6NtM)
+var s3z67 = s(&i3z67, nil, nil, ks, &e3z67)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var scoYA = s(&icoYA, nil, nil, ks, &ecoYA)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var sXGBK = f("domainId", &i3z67, nil, nil, ks, &eXGBK)
+var spLw7 = f("domainArn", &i6NtM, nil, nil, ks, &epLw7)
+var saHuf = f("name", &ivlIr, nil, nil, ks, &eaHuf)
+var svdM4 = s(&ivdM4, &mvdM4, nil, kL, &evdM4)
+var sHBL2 = f("member", &iz8lN, &mz8lN, nil, kT, &eHBL2)
+var sBFLy = s(&iBFLy, nil, nil, kT, &eBFLy)
+var sw2sS = s(&iw2sS, nil, nil, kT, &ew2sS)
+var sbskc = s(&ibskc, &mbskc, nil, kT, &ebskc)
+var sM7Jd = f("enabled", &pBoolean, nil, nil, kz, &eM7Jd)
+var sJQO5 = f("includedData", &iMbSe, &mMbSe, nil, kT, &eJQO5)
+var sMbSe = s(&iMbSe, &mMbSe, nil, kT, &eMbSe)
+var sVvVs = f("caseData", &idhmf, &mdhmf, nil, kT, &eVvVs)
+var sDsJl = f("relatedItemData", &inYnD, &mnYnD, nil, kT, &eDsJl)
+var s4ug7 = s(&i4ug7, nil, nil, ks, &e4ug7)
+var sPXvn = s(&iPXvn, &mPXvn, nil, kU, &ePXvn)
+var s02Yx = f("text", &iZFIe, &mZFIe, nil, kT, &e02Yx)
+var sZna7 = s(&iZna7, nil, nil, ks, &eZna7)
+var sZ5F9 = s(&iZ5F9, &mZ5F9, nil, kT, &eZ5F9)
+var sttda = f("id", &iyfTH, nil, nil, ks, &ettda)
+var sv4e6 = f("errorCode", &pString, nil, nil, ks, &ev4e6)
+var soKD0 = f("message", &pString, nil, nil, ks, &eoKD0)
+var s2czs = s(&i2czs, &m2czs, nil, kU, &e2czs)
+var shF7R = f("equalTo", &icIdh, &mcIdh, nil, kT, &ehF7R)
+var sdUk9 = f("contains", &icIdh, &mcIdh, nil, kT, &edUk9)
+var s2yMA = f("greaterThan", &icIdh, &mcIdh, nil, kT, &e2yMA)
+var sWf2z = f("greaterThanOrEqualTo", &icIdh, &mcIdh, nil, kT, &eWf2z)
+var sWKFb = f("lessThan", &icIdh, &mcIdh, nil, kT, &eWKFb)
+var sNR3T = f("lessThanOrEqualTo", &icIdh, &mcIdh, nil, kT, &eNR3T)
+var spjXG = s(&ipjXG, &mpjXG, nil, kT, &epjXG)
+var sIsPX = f("name", &pString, nil, nil, ks, &eIsPX)
+var slN67 = f("fields", &i2bHu, &m2bHu, nil, kL, &elN67)
+var syfTH = s(&iyfTH, nil, nil, ks, &eyfTH)
+var s03ex = s(&i03ex, &m03ex, nil, kT, &e03ex)
+var sPR60 = f("id", &iyfTH, nil, nil, ks, &ePR60)
+var si19Q = f("name", &isd5f, nil, nil, ks, &ei19Q)
+var s9q8N = s(&i9q8N, &m9q8N, nil, kL, &e9q8N)
+var s8DJz = f("member", &i03ex, &m03ex, nil, kT, &e8DJz)
+var s16Xl = s(&i16Xl, &m16Xl, nil, kU, &e16Xl)
+var szF2F = f("id", &iyfTH, nil, nil, ks, &ezF2F)
+var s2h6S = f("name", &isd5f, nil, nil, ks, &e2h6S)
+var sF548 = s(&iF548, &mF548, nil, kT, &eF548)
+var sIGuO = f("id", &iyfTH, nil, nil, ks, &eIGuO)
+var syOCT = f("name", &isd5f, nil, nil, ks, &eyOCT)
+var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
+var sCK4G = f("member", &iF548, &mF548, nil, kT, &eCK4G)
+var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
+var sgpUR = s(&igpUR, nil, nil, ks, &egpUR)
+var s44EU = s(&i44EU, &m44EU, nil, kT, &e44EU)
+var sdUQt = f("name", &iJQ9O, nil, nil, ks, &edUQt)
+var szNIu = f("value", &iiSdb, nil, nil, ks, &ezNIu)
+var s9ulj = f("active", &pBoolean, nil, nil, kz, &e9ulj)
+var sYbHa = s(&iYbHa, &mYbHa, nil, kT, &eYbHa)
+var sDMqH = f("message", &pString, nil, nil, ks, &eDMqH)
+var smGFE = f("errorCode", &pString, nil, nil, ks, &emGFE)
+var sSgiY = f("value", &iiSdb, nil, nil, ks, &eSgiY)
+var svn2b = s(&ivn2b, &mvn2b, nil, kL, &evn2b)
+var s0Xc7 = f("member", &iYbHa, &mYbHa, nil, kT, &e0Xc7)
+var sJQ9O = s(&iJQ9O, nil, nil, ks, &eJQ9O)
+var sgrQv = s(&igrQv, &mgrQv, nil, kT, &egrQv)
+var stoOe = f("parentFieldId", &iyfTH, nil, nil, ks, &etoOe)
+var sUCqD = f("childFieldId", &iyfTH, nil, nil, ks, &eUCqD)
+var sbxOC = f("parentChildFieldOptionsMappings", &i3e9D, &m3e9D, nil, kL, &ebxOC)
+var sCCFv = s(&iCCFv, &mCCFv, nil, kL, &eCCFv)
+var sxujC = f("member", &i44EU, &m44EU, nil, kT, &exujC)
+var siSdb = s(&iiSdb, nil, nil, ks, &eiSdb)
+var sIABV = s(&iIABV, &mIABV, nil, kT, &eIABV)
+var sqsFP = f("fieldIds", &i9q8N, &m9q8N, nil, kL, &eqsFP)
+var sqFsp = f("sourceCaseId", &it89U, nil, nil, ks, &eqFsp)
+var sC41o = s(&iC41o, &mC41o, nil, kL, &eC41o)
+var sFE5Y = f("member", &iIABV, &mIABV, nil, kT, &eFE5Y)
+var s8SgZ = s(&i8SgZ, &m8SgZ, nil, kT, &e8SgZ)
+var s7k8i = f("fieldId", &iyfTH, nil, nil, ks, &e7k8i)
+var sNNiw = f("fieldArn", &i4ug7, nil, nil, ks, &eNNiw)
+var szerP = f("name", &isd5f, nil, nil, ks, &ezerP)
+var skifI = f("type", &iif2j, nil, nil, ks, &ekifI)
+var sC0sl = f("namespace", &igpUR, nil, nil, ks, &eC0sl)
+var sUE6o = f("attributes", &iPXvn, &mPXvn, nil, kU, &eUE6o)
+var sdvuS = s(&idvuS, &mdvuS, nil, kL, &edvuS)
+var swBEB = f("member", &i8SgZ, &m8SgZ, nil, kT, &ewBEB)
+var sif2j = s(&iif2j, nil, nil, ks, &eif2j)
+var scIdh = s(&icIdh, &mcIdh, nil, kT, &ecIdh)
+var sMFzG = f("id", &iyfTH, nil, nil, ks, &eMFzG)
+var sC2J1 = f("value", &iA3nn, &mA3nn, nil, kU, &eC2J1)
+var sqDNj = f("name", &isd5f, nil, nil, ks, &eqDNj)
+var sloox = s(&iloox, &mloox, nil, kT, &eloox)
+var sNgym = f("fieldIdentifier", &i16Xl, &m16Xl, nil, kU, &eNgym)
+var srIUg = f("value", &iA3nn, &mA3nn, nil, kU, &erIUg)
+var sMTk6 = s(&iMTk6, &mMTk6, nil, kL, &eMTk6)
+var sqhaG = f("member", &iloox, &mloox, nil, kT, &eqhaG)
+var sYWvp = s(&iYWvp, &mYWvp, nil, kL, &eYWvp)
+var srivl = f("member", &icIdh, &mcIdh, nil, kT, &erivl)
+var sA3nn = s(&iA3nn, &mA3nn, nil, kU, &eA3nn)
+var sZttv = f("stringValue", &pString, nil, nil, ks, &eZttv)
+var slNKQ = f("doubleValue", &pDouble, nil, nil, kx, &elNKQ)
+var sTicp = f("booleanValue", &pBoolean, nil, nil, kz, &eTicp)
+var syLrA = f("emptyValue", &iBFLy, nil, nil, kT, &eyLrA)
+var s58r0 = f("userArnValue", &pString, nil, nil, ks, &e58r0)
+var skTME = s(&ikTME, nil, nil, ks, &ekTME)
+var s8fLq = s(&i8fLq, &m8fLq, nil, kT, &e8fLq)
+var sRjpB = f("fileArn", &ikTME, nil, nil, ks, &eRjpB)
+var sDnRK = s(&iDnRK, &mDnRK, nil, kT, &eDnRK)
+var s8U4W = f("fileArn", &ikTME, nil, nil, ks, &e8U4W)
+var sMpdw = s(&iMpdw, &mMpdw, nil, kT, &eMpdw)
+var sOJaF = f("caseRuleId", &i8JA1, nil, nil, ks, &eOJaF)
+var sXwt1 = f("name", &ijSKf, nil, nil, ks, &eXwt1)
+var sKTte = f("caseRuleArn", &imXIL, nil, nil, ks, &eKTte)
+var sj71b = f("rule", &i0ZMF, &m0ZMF, nil, kU, &ej71b)
+var sfF55 = f("description", &iRYME, nil, nil, ks, &efF55)
+var sTdCy = f("deleted", &i11Iv, nil, nil, kz, &eTdCy)
+var saulD = f("createdTime", &iSf2d, nil, &t50, kt, &eaulD)
+var sjoTw = f("lastModifiedTime", &iveR3, nil, &t50, kt, &ejoTw)
+var svnqg = f("tags", &ioKcR, &moKcR, nil, kM, &evnqg)
+var sUQLR = s(&iUQLR, &mUQLR, nil, kT, &eUQLR)
+var s6bjN = f("fieldId", &iyfTH, nil, nil, ks, &e6bjN)
+var s9N1I = f("name", &isd5f, nil, nil, ks, &e9N1I)
+var sRyNN = f("fieldArn", &i4ug7, nil, nil, ks, &eRyNN)
+var skgp8 = f("description", &iZna7, nil, nil, ks, &ekgp8)
+var sO4Gm = f("type", &iif2j, nil, nil, ks, &eO4Gm)
+var sxk8L = f("namespace", &igpUR, nil, nil, ks, &exk8L)
+var sNtXN = f("tags", &ioKcR, &moKcR, nil, kM, &eNtXN)
+var sNjZG = f("deleted", &i11Iv, nil, nil, kz, &eNjZG)
+var sYKqa = f("createdTime", &iSf2d, nil, &t50, kt, &eYKqa)
+var soU5n = f("lastModifiedTime", &iveR3, nil, &t50, kt, &eoU5n)
+var s2nCC = f("attributes", &iPXvn, &mPXvn, nil, kU, &e2nCC)
+var s6mOO = s(&i6mOO, &m6mOO, nil, kT, &e6mOO)
+var sClAS = f("defaultValue", &pBoolean, nil, nil, kz, &eClAS)
+var sc6Qc = f("conditions", &iSWRJ, &mSWRJ, nil, kL, &ec6Qc)
+var scfEL = s(&icfEL, nil, nil, ks, &ecfEL)
+var sEMJz = s(&iEMJz, nil, nil, ks, &eEMJz)
+var sw1MU = s(&iw1MU, &mw1MU, &t53, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t54, ki, &eYgVK)
+var sveR3 = s(&iveR3, nil, &t49, kt, &eveR3)
+var sedaE = s(&iedaE, nil, nil, ks, &eedaE)
+var syHkj = s(&iyHkj, &myHkj, nil, kT, &eyHkj)
+var sYBwP = f("defaultLayout", &iIQwW, nil, nil, ks, &eYBwP)
+var sKtfo = f("defaultLayoutName", &idRfG, nil, nil, ks, &eKtfo)
+var sutSa = s(&iutSa, &mutSa, nil, kU, &eutSa)
+var spNX7 = f("basic", &iUimF, &mUimF, nil, kT, &epNX7)
+var sIQwW = s(&iIQwW, nil, nil, ks, &eIQwW)
+var sdRfG = s(&idRfG, nil, nil, ks, &edRfG)
+var ssnNe = s(&isnNe, &msnNe, nil, kT, &esnNe)
+var s274N = f("sections", &iXneo, &mXneo, nil, kL, &e274N)
+var so3d9 = s(&io3d9, &mo3d9, nil, kT, &eo3d9)
+var sSOHg = f("layoutId", &iIQwW, nil, nil, ks, &eSOHg)
+var scLvB = f("layoutArn", &iedaE, nil, nil, ks, &ecLvB)
+var s6P2S = f("name", &idRfG, nil, nil, ks, &e6P2S)
+var suFiV = s(&iuFiV, &muFiV, nil, kL, &euFiV)
+var sepfp = f("member", &io3d9, &mo3d9, nil, kT, &eepfp)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s45Ho = s(&i45Ho, nil, nil, ks, &e45Ho)
+var sBV3f = s(&iBV3f, nil, nil, ks, &eBV3f)
+var sl7I2 = s(&il7I2, &ml7I2, nil, kM, &el7I2)
+var sn65b = f("key", &iBV3f, nil, nil, ks, &en65b)
+var sErwm = f("value", &iNpKg, nil, nil, ks, &eErwm)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var siYZt = s(&iiYZt, &miYZt, nil, kU, &eiYZt)
+var sXCGq = f("fieldId", &iyfTH, nil, nil, ks, &eXCGq)
+var sZE9L = s(&iZE9L, &mZE9L, nil, kU, &eZE9L)
+var sm3uo = f("stringValue", &pString, nil, nil, ks, &em3uo)
+var socug = f("booleanValue", &pBoolean, nil, nil, kz, &eocug)
+var s5HBE = f("doubleValue", &pDouble, nil, nil, kx, &e5HBE)
+var svokc = f("emptyValue", &iw2sS, nil, nil, kT, &evokc)
+var sysqi = s(&iysqi, nil, nil, ks, &eysqi)
+var s33QX = s(&i33QX, &m33QX, nil, kT, &e33QX)
+var sNIDN = f("parentFieldOptionValue", &i7U4h, nil, nil, ks, &eNIDN)
+var s0QOT = f("childFieldOptionValues", &iVDJm, &mVDJm, nil, kL, &e0QOT)
+var s3e9D = s(&i3e9D, &m3e9D, nil, kL, &e3e9D)
+var szQM7 = f("member", &i33QX, &m33QX, nil, kT, &ezQM7)
+var s7U4h = s(&i7U4h, nil, nil, ks, &e7U4h)
+var sVDJm = s(&iVDJm, &mVDJm, nil, kL, &eVDJm)
+var syc0f = f("member", &i7U4h, nil, nil, ks, &eyc0f)
+var sF4W8 = s(&iF4W8, nil, nil, ks, &eF4W8)
+var shBNK = s(&ihBNK, nil, nil, ks, &ehBNK)
+var snS7Y = s(&inS7Y, nil, nil, ks, &enS7Y)
+var sjCfT = s(&ijCfT, &mjCfT, nil, kU, &ejCfT)
+var sxn2s = f("contact", &iJJV0, &mJJV0, nil, kT, &exn2s)
+var s9QZd = f("comment", &igkMT, &mgkMT, nil, kT, &e9QZd)
+var sueYj = f("file", &i8fLq, &m8fLq, nil, kT, &eueYj)
+var sDEM2 = f("sla", &ivmPO, &mvmPO, nil, kT, &eDEM2)
+var szPzG = f("connectCase", &iE4Qh, &mE4Qh, nil, kT, &ezPzG)
+var sWbGL = f("custom", &irUf6, &mrUf6, nil, kT, &eWbGL)
+var snYnD = s(&inYnD, &mnYnD, nil, kT, &enYnD)
+var sARsQ = f("includeContent", &pBoolean, nil, nil, kz, &eARsQ)
+var skQZk = s(&ikQZk, &mkQZk, nil, kL, &ekQZk)
+var sJLZ6 = f("member", &iuJfk, &muJfk, nil, kU, &eJLZ6)
+var suR80 = s(&iuR80, nil, nil, ks, &euR80)
+var ssznD = s(&isznD, &msznD, nil, kU, &esznD)
+var smTvw = f("contact", &izwvF, &mzwvF, nil, kT, &emTvw)
+var sPpXn = f("comment", &igkMT, &mgkMT, nil, kT, &ePpXn)
+var sZizh = f("file", &i8fLq, &m8fLq, nil, kT, &eZizh)
+var sIK5W = f("sla", &if1Hv, &mf1Hv, nil, kU, &eIK5W)
+var s4993 = f("connectCase", &iZKvY, &mZKvY, nil, kT, &e4993)
+var stmjE = f("custom", &iIzQm, &mIzQm, nil, kT, &etmjE)
+var suVF7 = s(&iuVF7, &muVF7, nil, kT, &euVF7)
+var sRRhq = f("comment", &pBoolean, nil, nil, kz, &eRRhq)
+var snebg = f("connectCase", &pBoolean, nil, nil, kz, &enebg)
+var sG5o7 = f("contact", &pBoolean, nil, nil, kz, &eG5o7)
+var sP0LO = f("custom", &pBoolean, nil, nil, kz, &eP0LO)
+var sScTK = s(&iScTK, nil, nil, ks, &eScTK)
+var suJfk = s(&iuJfk, &muJfk, nil, kU, &euJfk)
+var sYZgC = f("contact", &i095D, &m095D, nil, kT, &eYZgC)
+var skWfS = f("comment", &iYNB1, nil, nil, kT, &ekWfS)
+var sx6NC = f("file", &iDnRK, &mDnRK, nil, kT, &ex6NC)
+var sdlo3 = f("sla", &ifOZC, &mfOZC, nil, kT, &edlo3)
+var sz4PR = f("connectCase", &ia80b, &ma80b, nil, kT, &ez4PR)
+var swWni = f("custom", &iAeth, &mAeth, nil, kT, &ewWni)
+var sHpdK = s(&iHpdK, &mHpdK, nil, kU, &eHpdK)
+var sJEKp = f("comment", &ibOg3, &mbOg3, nil, kT, &eJEKp)
+var smAtS = f("custom", &i1ujS, &m1ujS, nil, kT, &emAtS)
+var sck2R = f("sla", &iOTng, &mOTng, nil, kU, &eck2R)
+var sK1Gk = s(&iK1Gk, &mK1Gk, nil, kT, &eK1Gk)
+var sgIrO = f("defaultValue", &pBoolean, nil, nil, kz, &egIrO)
+var s7g57 = f("conditions", &iSWRJ, &mSWRJ, nil, kL, &e7g57)
+var sD15r = s(&iD15r, &mD15r, nil, kT, &eD15r)
+var s6pBv = f("fieldId", &iyfTH, nil, nil, ks, &e6pBv)
+var sa2t8 = f("name", &isd5f, nil, nil, ks, &ea2t8)
+var sjLgR = s(&ijLgR, &mjLgR, nil, kL, &ejLgR)
+var sB8vA = f("member", &iD15r, &mD15r, nil, kT, &eB8vA)
+var svunP = s(&ivunP, &mvunP, &t55, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s031Y = s(&i031Y, nil, nil, ks, &e031Y)
+var sX3vg = s(&iX3vg, &mX3vg, nil, kT, &eX3vg)
+var sYYRb = f("relatedItemId", &iuR80, nil, nil, ks, &eYYRb)
+var s5OW0 = f("caseId", &it89U, nil, nil, ks, &e5OW0)
+var so85R = f("type", &iScTK, nil, nil, ks, &eo85R)
+var sx4DU = f("associationTime", &iTSn5, nil, &t50, kt, &ex4DU)
+var sPV7L = f("content", &ijCfT, &mjCfT, nil, kU, &ePV7L)
+var sWc8m = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eWc8m)
+var sCIbo = f("tags", &ioKcR, &moKcR, nil, kM, &eCIbo)
+var sYFYS = s(&iYFYS, &mYFYS, nil, kL, &eYFYS)
+var srFxc = f("member", &iX3vg, &mX3vg, nil, kT, &erFxc)
+var sgjAT = s(&igjAT, &mgjAT, nil, kT, &egjAT)
+var s3VtM = f("sortProperty", &iDHLQ, nil, nil, ks, &e3VtM)
+var s6pxW = f("sortOrder", &iysqi, nil, nil, ks, &e6pxW)
+var sjksz = s(&ijksz, &mjksz, nil, kL, &ejksz)
+var sBr9j = f("member", &igjAT, &mgjAT, nil, kT, &eBr9j)
+var sDHLQ = s(&iDHLQ, nil, nil, ks, &eDHLQ)
+var sC0BJ = s(&iC0BJ, &mC0BJ, nil, kT, &eC0BJ)
+var sdAEn = f("caseId", &it89U, nil, nil, ks, &edAEn)
+var sqPet = f("templateId", &iMpzX, nil, nil, ks, &eqPet)
+var sqPgQ = f("fields", &iYWvp, &mYWvp, nil, kL, &eqPgQ)
+var sYrtx = f("tags", &ioKcR, &moKcR, nil, kM, &eYrtx)
+var s1w4G = s(&i1w4G, &m1w4G, nil, kL, &e1w4G)
+var sb1TE = f("member", &iC0BJ, &mC0BJ, nil, kT, &eb1TE)
+var s4swo = s(&i4swo, &m4swo, nil, kT, &e4swo)
+var s6hYD = f("relatedItemId", &iuR80, nil, nil, ks, &e6hYD)
+var sW9ms = f("type", &iScTK, nil, nil, ks, &eW9ms)
+var s8Uon = f("associationTime", &iTSn5, nil, &t50, kt, &e8Uon)
+var sHgi9 = f("content", &ijCfT, &mjCfT, nil, kU, &eHgi9)
+var sly4Q = f("tags", &ioKcR, &moKcR, nil, kM, &ely4Q)
+var s6bLt = f("performedBy", &iW6rI, &mW6rI, nil, kU, &e6bLt)
+var sBVTB = s(&iBVTB, &mBVTB, nil, kL, &eBVTB)
+var sKnrt = f("member", &i4swo, &m4swo, nil, kT, &eKnrt)
+var s1lrV = s(&i1lrV, nil, nil, ks, &e1lrV)
+var srZoS = s(&irZoS, &mrZoS, nil, kU, &erZoS)
+var sjKU3 = f("fieldGroup", &ipjXG, &mpjXG, nil, kT, &ejKU3)
+var sXneo = s(&iXneo, &mXneo, nil, kL, &eXneo)
+var swa5Q = f("member", &irZoS, &mrZoS, nil, kU, &ewa5Q)
+var s0a0b = s(&i0a0b, &m0a0b, &t56, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sOUK5 = s(&iOUK5, nil, &t49, kt, &eOUK5)
+var sjBtB = s(&ijBtB, &mjBtB, nil, kT, &ejBtB)
+var s2JFk = f("name", &igWcF, nil, &t57, ks, &e2JFk)
+var srNgn = f("type", &iytbb, nil, nil, ks, &erNgn)
+var slr5r = f("status", &iGMm3, nil, nil, ks, &elr5r)
+var se1ZX = f("fieldId", &iyfTH, nil, nil, ks, &ee1ZX)
+var s6XvJ = f("targetFieldValues", &iHtjp, &mHtjp, nil, kL, &e6XvJ)
+var sDu9W = f("targetTime", &iYl3G, nil, &t50, kt, &eDu9W)
+var suBtt = f("completionTime", &iOUK5, nil, &t50, kt, &euBtt)
+var svmPO = s(&ivmPO, &mvmPO, nil, kT, &evmPO)
+var soOx1 = f("slaConfiguration", &ijBtB, &mjBtB, nil, kT, &eoOx1)
+var sHtjp = s(&iHtjp, &mHtjp, nil, kL, &eHtjp)
+var sGWD0 = f("member", &iA3nn, &mA3nn, nil, kU, &eGWD0)
+var sfOZC = s(&ifOZC, &mfOZC, nil, kT, &efOZC)
+var sxK3b = f("name", &igWcF, nil, &t57, ks, &exK3b)
+var sHVep = f("status", &iGMm3, nil, nil, ks, &eHVep)
+var sKAr0 = s(&iKAr0, &mKAr0, nil, kT, &eKAr0)
+var s7wfh = f("name", &igWcF, nil, &t57, ks, &e7wfh)
+var skEjM = f("type", &iytbb, nil, nil, ks, &ekEjM)
+var sxrZl = f("fieldId", &iyfTH, nil, nil, ks, &exrZl)
+var sJOaM = f("fieldName", &isd5f, nil, nil, ks, &eJOaM)
+var swCwV = f("targetFieldValues", &iHtjp, &mHtjp, nil, kL, &ewCwV)
+var sXpC1 = f("targetSlaMinutes", &i01gv, nil, nil, kl, &eXpC1)
+var sf1Hv = s(&if1Hv, &mf1Hv, nil, kU, &ef1Hv)
+var s59y0 = f("slaInputConfiguration", &iKAr0, &mKAr0, nil, kT, &e59y0)
+var sgWcF = s(&igWcF, nil, &t51, ks, &egWcF)
+var sGMm3 = s(&iGMm3, nil, nil, ks, &eGMm3)
+var sYl3G = s(&iYl3G, nil, &t49, kt, &eYl3G)
+var sytbb = s(&iytbb, nil, nil, ks, &eytbb)
+var souda = s(&iouda, &mouda, nil, kT, &eouda)
+var s8uRG = f("targetSlaMinutes", &i01gv, nil, nil, kl, &e8uRG)
+var sOTng = s(&iOTng, &mOTng, nil, kU, &eOTng)
+var sJzFZ = f("slaUpdateConfiguration", &iouda, &mouda, nil, kT, &eJzFZ)
+var spXPs = s(&ipXPs, &mpXPs, nil, kT, &epXPs)
+var si1Tw = f("fieldId", &iyfTH, nil, nil, ks, &ei1Tw)
+var sPH8a = f("sortOrder", &iysqi, nil, nil, ks, &ePH8a)
+var spp72 = s(&ipp72, &mpp72, nil, kL, &epp72)
+var sXpGX = f("member", &ipXPs, &mpXPs, nil, kT, &eXpGX)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kU, &eANKQ)
+var s03MP = f("equalTo", &i1rBX, &m1rBX, nil, kT, &e03MP)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sVM1l = s(&iVM1l, &mVM1l, nil, kT, &eVM1l)
+var smmNI = f("resourceType", &iKSY9, nil, nil, ks, &emmNI)
+var s0UuU = f("tagMap", &il7I2, &ml7I2, nil, kM, &e0UuU)
+var ssfU6 = s(&isfU6, &msfU6, nil, kL, &esfU6)
+var s16wp = f("member", &iVM1l, &mVM1l, nil, kT, &e16wp)
+var sKSY9 = s(&iKSY9, nil, nil, ks, &eKSY9)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var s1rBX = s(&i1rBX, &m1rBX, nil, kT, &e1rBX)
+var svRRi = f("key", &i1lrV, nil, nil, ks, &evRRi)
+var seK8A = f("value", &iNpKg, nil, nil, ks, &eeK8A)
+var sNpKg = s(&iNpKg, nil, nil, ks, &eNpKg)
+var s01gv = s(&i01gv, nil, nil, kl, &e01gv)
+var sLgdn = s(&iLgdn, nil, nil, ks, &eLgdn)
+var sXopT = s(&iXopT, &mXopT, nil, kL, &eXopT)
+var svk9u = f("member", &iabE3, &mabE3, nil, kT, &evk9u)
+var sdMg2 = s(&idMg2, nil, nil, ks, &edMg2)
+var sMpzX = s(&iMpzX, nil, nil, ks, &eMpzX)
+var skExS = s(&ikExS, nil, nil, ks, &ekExS)
+var sabE3 = s(&iabE3, &mabE3, nil, kT, &eabE3)
+var sspG9 = f("caseRuleId", &i8JA1, nil, nil, ks, &espG9)
+var s7d2C = f("fieldId", &iyfTH, nil, nil, ks, &e7d2C)
+var sZ8k5 = s(&iZ8k5, nil, nil, ks, &eZ8k5)
+var sNyNa = s(&iNyNa, &mNyNa, nil, kL, &eNyNa)
+var sm4Pz = f("member", &iZ8k5, nil, nil, ks, &em4Pz)
+var s9t5S = s(&i9t5S, &m9t5S, nil, kT, &e9t5S)
+var sNm2G = f("templateId", &iMpzX, nil, nil, ks, &eNm2G)
+var sSzoJ = f("templateArn", &iLgdn, nil, nil, ks, &eSzoJ)
+var sxsaH = f("name", &ikExS, nil, nil, ks, &exsaH)
+var sW3bb = f("status", &iZ8k5, nil, nil, ks, &eW3bb)
+var slZTU = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &elZTU)
+var sfOWT = s(&ifOWT, &mfOWT, nil, kL, &efOWT)
+var sdrgl = f("member", &i9t5S, &m9t5S, nil, kT, &edrgl)
+var sZFIe = s(&iZFIe, &mZFIe, nil, kT, &eZFIe)
+var seB6Y = f("isMultiline", &pBoolean, nil, nil, kz, &eeB6Y)
+var sOkKV = s(&iOkKV, &mOkKV, &t58, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s2rrE = s(&i2rrE, nil, nil, kl, &e2rrE)
+var sqdhw = s(&iqdhw, nil, nil, ks, &eqdhw)
+var sW6rI = s(&iW6rI, &mW6rI, nil, kU, &eW6rI)
+var sWh5y = f("userArn", &iqdhw, nil, nil, ks, &eWh5y)
+var sxUUy = f("customEntity", &i8d8J, nil, &t57, ks, &exUUy)
+var sOfYK = s(&iOfYK, &mOfYK, &t59, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var stv9n = s(&itv9n, &mtv9n, nil, kL, &etv9n)
+var sjCLj = f("member", &i6R8s, nil, nil, ks, &ejCLj)
+var stYrg = s(&itYrg, &mtYrg, nil, kT, &etYrg)
+var sx5y4 = f("domainId", &i3z67, nil, nil, ks, &ex5y4)
+var sybEK = f("content", &isznD, &msznD, nil, kU, &eybEK)
+var samnU = f("cases", &iEavo, &mEavo, nil, kL, &eamnU)
+var sLweY = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eLweY)
+var s8aEg = f("clientToken", &pString, nil, nil, ks, &e8aEg)
+var szHuX = s(&izHuX, &mzHuX, nil, kT, &ezHuX)
+var s7Upo = f("successfulItems", &itmWg, &mtmWg, nil, kL, &e7Upo)
+var s6NRh = f("failedItems", &iVNJG, &mVNJG, nil, kL, &e6NRh)
+var sYpbk = s(&iYpbk, &mYpbk, nil, kT, &eYpbk)
+var s9dw7 = f("domainId", &i3z67, nil, &t60, ks, &e9dw7)
+var s8j9W = f("caseRules", &ie1Ho, &me1Ho, nil, kL, &e8j9W)
+var skgO3 = s(&ikgO3, &mkgO3, nil, kT, &ekgO3)
+var sXeDP = f("caseRules", &iVqlD, &mVqlD, nil, kL, &eXeDP)
+var sEtue = f("errors", &ijSnm, &mjSnm, nil, kL, &eEtue)
+var sbsNJ = f("unprocessedCaseRules", &i2rxA, &m2rxA, nil, kL, &ebsNJ)
+var sirBT = s(&iirBT, &mirBT, nil, kT, &eirBT)
+var sZt5l = f("domainId", &i3z67, nil, &t60, ks, &eZt5l)
+var sv8dU = f("fields", &ik7ra, &mk7ra, nil, kL, &ev8dU)
+var s7Kbc = s(&i7Kbc, &m7Kbc, nil, kT, &e7Kbc)
+var sMyyo = f("fields", &i2ytb, &m2ytb, nil, kL, &eMyyo)
+var sh1be = f("errors", &iXYdw, &mXYdw, nil, kL, &eh1be)
+var sBDZP = s(&iBDZP, &mBDZP, nil, kT, &eBDZP)
+var sV79x = f("domainId", &i3z67, nil, &t60, ks, &eV79x)
+var sLJMS = f("fieldId", &iyfTH, nil, &t60, ks, &eLJMS)
+var sZjFg = f("options", &iCCFv, &mCCFv, nil, kL, &eZjFg)
+var sWOVu = s(&iWOVu, &mWOVu, nil, kT, &eWOVu)
+var sPko9 = f("errors", &ivn2b, &mvn2b, nil, kL, &ePko9)
+var s6t4T = s(&i6t4T, &m6t4T, nil, kT, &e6t4T)
+var sfILH = f("domainId", &i3z67, nil, nil, ks, &efILH)
+var stmRM = f("cases", &irzD8, &mrzD8, nil, kL, &etmRM)
+var s6QIN = f("fields", &iMTk6, &mMTk6, nil, kL, &e6QIN)
+var sRIKs = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eRIKs)
+var soBPU = f("title", &iiKQW, nil, &t57, ks, &eoBPU)
+var sAONo = f("status", &iPpp1, nil, nil, ks, &eAONo)
+var s6zHD = f("customerId", &iBddw, nil, nil, ks, &e6zHD)
+var s5vTv = f("clientToken", &pString, nil, nil, ks, &e5vTv)
+var sYOYT = s(&iYOYT, &mYOYT, nil, kT, &eYOYT)
+var sGNkY = f("successfulCases", &iZXdU, &mZXdU, nil, kL, &eGNkY)
+var sKG2m = f("failedCases", &ixQ9Z, &mxQ9Z, nil, kL, &eKG2m)
+var sq32Z = s(&iq32Z, &mq32Z, nil, kT, &eq32Z)
+var spMKp = f("domainId", &i3z67, nil, &t60, ks, &epMKp)
+var sXr29 = f("templateId", &iMpzX, nil, nil, ks, &eXr29)
+var ssEVk = f("fields", &iYWvp, &mYWvp, nil, kL, &esEVk)
+var sKu7S = f("clientToken", &pString, nil, nil, ks, &eKu7S)
+var sQqAU = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eQqAU)
+var slTLH = f("tags", &il7I2, &ml7I2, nil, kM, &elTLH)
+var sXMb7 = f("customerId", &iBddw, nil, nil, ks, &eXMb7)
+var snTHq = f("title", &iiKQW, nil, &t57, ks, &enTHq)
+var sxWo9 = f("status", &iPpp1, nil, nil, ks, &exWo9)
+var s0lLG = f("templateName", &ikExS, nil, nil, ks, &e0lLG)
+var sbkv7 = s(&ibkv7, &mbkv7, nil, kT, &ebkv7)
+var s7Aqc = f("caseId", &it89U, nil, nil, ks, &e7Aqc)
+var sJID4 = f("caseArn", &iXV18, nil, nil, ks, &eJID4)
+var sNmxt = s(&iNmxt, &mNmxt, nil, kT, &eNmxt)
+var s0z3P = f("domainId", &i3z67, nil, &t60, ks, &e0z3P)
+var s3Djm = f("name", &ijSKf, nil, nil, ks, &e3Djm)
+var sQeco = f("description", &iRYME, nil, nil, ks, &eQeco)
+var sj5M0 = f("rule", &i0ZMF, &m0ZMF, nil, kU, &ej5M0)
+var sZcVj = s(&iZcVj, &mZcVj, nil, kT, &eZcVj)
+var scCR2 = f("caseRuleId", &i8JA1, nil, nil, ks, &ecCR2)
+var sMwei = f("caseRuleArn", &imXIL, nil, nil, ks, &eMwei)
+var s1D69 = s(&i1D69, &m1D69, nil, kT, &e1D69)
+var sXwzH = f("name", &ivlIr, nil, nil, ks, &eXwzH)
+var sxWSa = s(&ixWSa, &mxWSa, nil, kT, &exWSa)
+var ssmYd = f("domainId", &i3z67, nil, nil, ks, &esmYd)
+var sgbHB = f("domainArn", &i6NtM, nil, nil, ks, &egbHB)
+var sUcpr = f("domainStatus", &icoYA, nil, nil, ks, &eUcpr)
+var sKmV6 = s(&iKmV6, &mKmV6, nil, kT, &eKmV6)
+var swOqb = f("domainId", &i3z67, nil, &t60, ks, &ewOqb)
+var sbVcC = f("name", &isd5f, nil, nil, ks, &ebVcC)
+var sKpNR = f("type", &iif2j, nil, nil, ks, &eKpNR)
+var sArWG = f("description", &iZna7, nil, nil, ks, &eArWG)
+var sziBn = f("attributes", &iPXvn, &mPXvn, nil, kU, &eziBn)
+var sF7hf = s(&iF7hf, &mF7hf, nil, kT, &eF7hf)
+var sIVEC = f("fieldId", &iyfTH, nil, nil, ks, &eIVEC)
+var sBSoj = f("fieldArn", &i4ug7, nil, nil, ks, &eBSoj)
+var stWya = s(&itWya, &mtWya, nil, kT, &etWya)
+var sLtud = f("domainId", &i3z67, nil, &t60, ks, &eLtud)
+var stI6d = f("name", &idRfG, nil, nil, ks, &etI6d)
+var sYQsU = f("content", &iutSa, &mutSa, nil, kU, &eYQsU)
+var stSbx = s(&itSbx, &mtSbx, nil, kT, &etSbx)
+var s2wdc = f("layoutId", &iIQwW, nil, nil, ks, &e2wdc)
+var sHlr5 = f("layoutArn", &iedaE, nil, nil, ks, &eHlr5)
+var sFdLZ = s(&iFdLZ, &mFdLZ, nil, kT, &eFdLZ)
+var sjMcz = f("domainId", &i3z67, nil, &t60, ks, &ejMcz)
+var sLFVy = f("caseId", &it89U, nil, &t60, ks, &eLFVy)
+var shuR9 = f("type", &iScTK, nil, nil, ks, &ehuR9)
+var s3y3h = f("content", &isznD, &msznD, nil, kU, &e3y3h)
+var smzBr = f("performedBy", &iW6rI, &mW6rI, nil, kU, &emzBr)
+var suENg = f("identifierType", &iEMJz, nil, &t61, ks, &euENg)
+var sAWUk = s(&iAWUk, &mAWUk, nil, kT, &eAWUk)
+var s0Wj1 = f("relatedItemId", &iuR80, nil, nil, ks, &e0Wj1)
+var sgYQz = f("relatedItemArn", &inS7Y, nil, nil, ks, &egYQz)
+var soLeK = s(&ioLeK, &moLeK, nil, kT, &eoLeK)
+var sooiP = f("domainId", &i3z67, nil, &t60, ks, &eooiP)
+var so055 = f("name", &ikExS, nil, nil, ks, &eo055)
+var sEsxG = f("description", &idMg2, nil, nil, ks, &eEsxG)
+var ssWVT = f("layoutConfiguration", &iyHkj, &myHkj, nil, kT, &esWVT)
+var soluF = f("requiredFields", &ijLgR, &mjLgR, nil, kL, &eoluF)
+var sgOcq = f("status", &iZ8k5, nil, nil, ks, &egOcq)
+var sBhxp = f("rules", &iXopT, &mXopT, nil, kL, &eBhxp)
+var suLA9 = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &euLA9)
+var sdbOF = s(&idbOF, &mdbOF, nil, kT, &edbOF)
+var s2GLW = f("templateId", &iMpzX, nil, nil, ks, &e2GLW)
+var sjo5v = f("templateArn", &iLgdn, nil, nil, ks, &ejo5v)
+var sqUVW = s(&iqUVW, &mqUVW, nil, kT, &eqUVW)
+var sZwg1 = f("domainId", &i3z67, nil, &t60, ks, &eZwg1)
+var sY44q = f("caseId", &it89U, nil, &t60, ks, &eY44q)
+var sKUjh = f("identifierType", &iEMJz, nil, &t61, ks, &eKUjh)
+var sE9r5 = s(&iE9r5, nil, nil, kT, &eE9r5)
+var sw6ri = s(&iw6ri, &mw6ri, nil, kT, &ew6ri)
+var siVWv = f("domainId", &i3z67, nil, &t60, ks, &eiVWv)
+var scRgb = f("caseRuleId", &i8JA1, nil, &t60, ks, &ecRgb)
+var seKbk = f("identifierType", &iEMJz, nil, &t61, ks, &eeKbk)
+var svSTI = s(&ivSTI, nil, nil, kT, &evSTI)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sWU6U = f("domainId", &i3z67, nil, &t60, ks, &eWU6U)
+var sM4bT = s(&iM4bT, nil, nil, kT, &eM4bT)
+var sJ4yn = s(&iJ4yn, &mJ4yn, nil, kT, &eJ4yn)
+var s59Pq = f("domainId", &i3z67, nil, &t60, ks, &e59Pq)
+var sCTgO = f("fieldId", &iyfTH, nil, &t60, ks, &eCTgO)
+var ssQuZ = f("identifierType", &iEMJz, nil, &t61, ks, &esQuZ)
+var suQxY = s(&iuQxY, nil, nil, kT, &euQxY)
+var swbmo = s(&iwbmo, &mwbmo, nil, kT, &ewbmo)
+var sRIGp = f("domainId", &i3z67, nil, &t60, ks, &eRIGp)
+var s5oJd = f("layoutId", &iIQwW, nil, &t60, ks, &e5oJd)
+var sbyYh = f("identifierType", &iEMJz, nil, &t61, ks, &ebyYh)
+var ssVLc = s(&isVLc, nil, nil, kT, &esVLc)
+var sEuy4 = s(&iEuy4, &mEuy4, nil, kT, &eEuy4)
+var sHmWV = f("domainId", &i3z67, nil, &t60, ks, &eHmWV)
+var s7ybF = f("caseId", &it89U, nil, &t60, ks, &e7ybF)
+var s5y7x = f("relatedItemId", &iuR80, nil, &t60, ks, &e5y7x)
+var s6Pjl = f("identifierType", &iEMJz, nil, &t61, ks, &e6Pjl)
+var sBjCV = s(&iBjCV, nil, nil, kT, &eBjCV)
+var s1A9Y = s(&i1A9Y, &m1A9Y, nil, kT, &e1A9Y)
+var swdeV = f("domainId", &i3z67, nil, &t60, ks, &ewdeV)
+var smwsv = f("templateId", &iMpzX, nil, &t60, ks, &emwsv)
+var sTwdh = f("identifierType", &iEMJz, nil, &t61, ks, &eTwdh)
+var szBiN = s(&izBiN, nil, nil, kT, &ezBiN)
+var sNlPV = s(&iNlPV, &mNlPV, nil, kT, &eNlPV)
+var smerV = f("caseId", &it89U, nil, &t60, ks, &emerV)
+var sbtN0 = f("domainId", &i3z67, nil, &t60, ks, &ebtN0)
+var sGJre = f("maxResults", &pInteger, nil, nil, ki, &eGJre)
+var sGZgB = f("nextToken", &iEW8R, nil, nil, ks, &eGZgB)
+var seoK5 = s(&ieoK5, &meoK5, nil, kT, &eeoK5)
+var skztp = f("nextToken", &iEW8R, nil, nil, ks, &ekztp)
+var soUGZ = f("auditEvents", &ivrHs, &mvrHs, nil, kL, &eoUGZ)
+var s9Fne = s(&i9Fne, &m9Fne, nil, kT, &e9Fne)
+var sBD3s = f("domainId", &i3z67, nil, &t60, ks, &eBD3s)
+var sUVsm = s(&iUVsm, &mUVsm, nil, kT, &eUVsm)
+var sjsvC = f("eventBridge", &ibskc, &mbskc, nil, kT, &ejsvC)
+var sV4g9 = s(&iV4g9, &mV4g9, nil, kT, &eV4g9)
+var skhDC = f("caseId", &it89U, nil, &t60, ks, &ekhDC)
+var sMnm3 = f("domainId", &i3z67, nil, &t60, ks, &eMnm3)
+var s7II1 = f("fields", &i9q8N, &m9q8N, nil, kL, &e7II1)
+var ssdFW = f("nextToken", &iEW8R, nil, nil, ks, &esdFW)
+var svM56 = f("identifierType", &iEMJz, nil, &t61, ks, &evM56)
+var soL8L = s(&ioL8L, &moL8L, nil, kT, &eoL8L)
+var sRwRe = f("fields", &iYWvp, &mYWvp, nil, kL, &eRwRe)
+var sCybW = f("templateId", &iMpzX, nil, nil, ks, &eCybW)
+var s0MP7 = f("nextToken", &iEW8R, nil, nil, ks, &e0MP7)
+var sF1fL = f("tags", &ioKcR, &moKcR, nil, kM, &eF1fL)
+var sa0O4 = s(&ia0O4, &ma0O4, nil, kT, &ea0O4)
+var snuYk = f("domainId", &i3z67, nil, &t60, ks, &enuYk)
+var szDOn = s(&izDOn, &mzDOn, nil, kT, &ezDOn)
+var sHNKO = f("domainId", &i3z67, nil, nil, ks, &eHNKO)
+var s6lUW = f("domainArn", &i6NtM, nil, nil, ks, &e6lUW)
+var smlet = f("name", &ivlIr, nil, nil, ks, &emlet)
+var sEDG1 = f("createdTime", &iSf2d, nil, &t50, kt, &eEDG1)
+var s7BAi = f("domainStatus", &icoYA, nil, nil, ks, &e7BAi)
+var sGIj6 = f("tags", &ioKcR, &moKcR, nil, kM, &eGIj6)
+var szRdv = s(&izRdv, &mzRdv, nil, kT, &ezRdv)
+var seQyn = f("domainId", &i3z67, nil, &t60, ks, &eeQyn)
+var sn1Py = f("layoutId", &iIQwW, nil, &t60, ks, &en1Py)
+var s59EB = f("identifierType", &iEMJz, nil, &t61, ks, &e59EB)
+var skZtg = s(&ikZtg, &mkZtg, nil, kT, &ekZtg)
+var si4qU = f("layoutId", &iIQwW, nil, nil, ks, &ei4qU)
+var sIaLS = f("layoutArn", &iedaE, nil, nil, ks, &eIaLS)
+var sDDAq = f("name", &idRfG, nil, nil, ks, &eDDAq)
+var s7RoP = f("content", &iutSa, &mutSa, nil, kU, &e7RoP)
+var srYzZ = f("tags", &ioKcR, &moKcR, nil, kM, &erYzZ)
+var sipNW = f("deleted", &i11Iv, nil, nil, kz, &eipNW)
+var sxZKh = f("createdTime", &iSf2d, nil, &t50, kt, &exZKh)
+var s0HEL = f("lastModifiedTime", &iveR3, nil, &t50, kt, &e0HEL)
+var sdQqU = s(&idQqU, &mdQqU, nil, kT, &edQqU)
+var seqe2 = f("domainId", &i3z67, nil, &t60, ks, &eeqe2)
+var sHJGq = f("caseId", &it89U, nil, &t60, ks, &eHJGq)
+var s5kjO = s(&i5kjO, &m5kjO, nil, kT, &e5kjO)
+var sbnta = f("status", &i45Ho, nil, nil, ks, &ebnta)
+var seD5D = f("primaryCaseId", &it89U, nil, nil, ks, &eeD5D)
+var s9YKr = f("secondaryCaseIds", &itERA, &mtERA, nil, kL, &e9YKr)
+var slvmb = s(&ilvmb, &mlvmb, nil, kT, &elvmb)
+var sqI9e = f("domainId", &i3z67, nil, &t60, ks, &eqI9e)
+var sXCsH = f("templateId", &iMpzX, nil, &t60, ks, &eXCsH)
+var sVb38 = f("identifierType", &iEMJz, nil, &t61, ks, &eVb38)
+var sCmlB = s(&iCmlB, &mCmlB, nil, kT, &eCmlB)
+var sfBCx = f("templateId", &iMpzX, nil, nil, ks, &efBCx)
+var sAo9S = f("templateArn", &iLgdn, nil, nil, ks, &eAo9S)
+var sG9Fq = f("name", &ikExS, nil, nil, ks, &eG9Fq)
+var sr40D = f("description", &idMg2, nil, nil, ks, &er40D)
+var ssM7N = f("layoutConfiguration", &iyHkj, &myHkj, nil, kT, &esM7N)
+var sPkYe = f("requiredFields", &ijLgR, &mjLgR, nil, kL, &ePkYe)
+var sNKeR = f("tags", &ioKcR, &moKcR, nil, kM, &eNKeR)
+var sDq4C = f("status", &iZ8k5, nil, nil, ks, &eDq4C)
+var sqcuE = f("deleted", &i11Iv, nil, nil, kz, &eqcuE)
+var seScC = f("createdTime", &iSf2d, nil, &t50, kt, &eeScC)
+var saESS = f("lastModifiedTime", &iveR3, nil, &t50, kt, &eaESS)
+var sL4qc = f("rules", &iXopT, &mXopT, nil, kL, &eL4qc)
+var sKr0X = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &eKr0X)
+var shSds = s(&ihSds, &mhSds, nil, kT, &ehSds)
+var slVw5 = f("domainId", &i3z67, nil, &t60, ks, &elVw5)
+var sCTbZ = f("maxResults", &iXYwW, nil, &t62, ki, &eCTbZ)
+var sPBOw = f("nextToken", &iEW8R, nil, &t63, ks, &ePBOw)
+var suiDm = s(&iuiDm, &muiDm, nil, kT, &euiDm)
+var sMbm8 = f("caseRules", &i9k19, &m9k19, nil, kL, &eMbm8)
+var spJf8 = f("nextToken", &iEW8R, nil, nil, ks, &epJf8)
+var s9apZ = s(&i9apZ, &m9apZ, nil, kT, &e9apZ)
+var soKSR = f("domainId", &i3z67, nil, &t60, ks, &eoKSR)
+var s5ozO = f("contactArn", &iDeQd, nil, nil, ks, &e5ozO)
+var sRFpx = f("maxResults", &pInteger, nil, nil, ki, &eRFpx)
+var si1as = f("nextToken", &iEW8R, nil, nil, ks, &ei1as)
+var sF7c6 = s(&iF7c6, &mF7c6, nil, kT, &eF7c6)
+var s9toz = f("cases", &i83rh, &m83rh, nil, kL, &e9toz)
+var swLMB = f("nextToken", &iEW8R, nil, nil, ks, &ewLMB)
+var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
+var sUzVT = f("maxResults", &iXYwW, nil, &t62, ki, &eUzVT)
+var sAWZj = f("nextToken", &iEW8R, nil, &t63, ks, &eAWZj)
+var sVsng = s(&iVsng, &mVsng, nil, kT, &eVsng)
+var saVoT = f("domains", &ivdM4, &mvdM4, nil, kL, &eaVoT)
+var slzsa = f("nextToken", &iEW8R, nil, nil, ks, &elzsa)
+var sj0PL = s(&ij0PL, &mj0PL, nil, kT, &ej0PL)
+var s3Ib8 = f("domainId", &i3z67, nil, &t60, ks, &e3Ib8)
+var siy09 = f("fieldId", &iyfTH, nil, &t60, ks, &eiy09)
+var s0vX7 = f("maxResults", &iXYwW, nil, &t62, ki, &e0vX7)
+var sGwYj = f("nextToken", &iEW8R, nil, &t63, ks, &eGwYj)
+var s1sq6 = f("values", &itv9n, &mtv9n, &t64, kL, &e1sq6)
+var siDCP = s(&iiDCP, &miDCP, nil, kT, &eiDCP)
+var sFFO6 = f("options", &iCCFv, &mCCFv, nil, kL, &eFFO6)
+var sz0F7 = f("nextToken", &iEW8R, nil, nil, ks, &ez0F7)
+var ssO1k = s(&isO1k, &msO1k, nil, kT, &esO1k)
+var sGREX = f("domainId", &i3z67, nil, &t60, ks, &eGREX)
+var slmc1 = f("maxResults", &iXYwW, nil, &t62, ki, &elmc1)
+var se0YN = f("nextToken", &iEW8R, nil, &t63, ks, &ee0YN)
+var sjbtM = s(&ijbtM, &mjbtM, nil, kT, &ejbtM)
+var sSgGH = f("fields", &idvuS, &mdvuS, nil, kL, &eSgGH)
+var slK31 = f("nextToken", &iEW8R, nil, nil, ks, &elK31)
+var s9NCv = s(&i9NCv, &m9NCv, nil, kT, &e9NCv)
+var siqj8 = f("domainId", &i3z67, nil, &t60, ks, &eiqj8)
+var s5mXA = f("maxResults", &iXYwW, nil, &t62, ki, &e5mXA)
+var sUwur = f("nextToken", &iEW8R, nil, &t63, ks, &eUwur)
+var sb0bn = s(&ib0bn, &mb0bn, nil, kT, &eb0bn)
+var sp9qU = f("layouts", &iuFiV, &muFiV, nil, kL, &ep9qU)
+var sUdGS = f("nextToken", &iEW8R, nil, nil, ks, &eUdGS)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &ic9eP, nil, &t60, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sex4v = s(&iex4v, &mex4v, nil, kT, &eex4v)
+var sIiEW = f("domainId", &i3z67, nil, &t60, ks, &eIiEW)
+var sQCuX = f("maxResults", &iXYwW, nil, &t62, ki, &eQCuX)
+var sLaFH = f("nextToken", &iEW8R, nil, &t63, ks, &eLaFH)
+var sSeZj = f("status", &iNyNa, &mNyNa, &t65, kL, &eSeZj)
+var saDkT = s(&iaDkT, &maDkT, nil, kT, &eaDkT)
+var sdO9H = f("templates", &ifOWT, &mfOWT, nil, kL, &edO9H)
+var satiN = f("nextToken", &iEW8R, nil, nil, ks, &eatiN)
+var snC9I = s(&inC9I, &mnC9I, nil, kT, &enC9I)
+var sZjn1 = f("domainId", &i3z67, nil, &t60, ks, &eZjn1)
+var sptP3 = f("eventBridge", &ibskc, &mbskc, nil, kT, &eptP3)
+var s6m5x = s(&i6m5x, nil, nil, kT, &e6m5x)
+var sljp5 = s(&iljp5, &mljp5, nil, kT, &eljp5)
+var sfioN = f("domainId", &i3z67, nil, &t60, ks, &efioN)
+var stz2y = f("maxResults", &pInteger, nil, nil, ki, &etz2y)
+var sGE8p = f("nextToken", &iEW8R, nil, nil, ks, &eGE8p)
+var sT8Cs = f("filters", &ikQZk, &mkQZk, nil, kL, &eT8Cs)
+var shWm5 = f("sorts", &ijksz, &mjksz, nil, kL, &ehWm5)
+var sY30p = s(&iY30p, &mY30p, nil, kT, &eY30p)
+var s3C4N = f("nextToken", &iEW8R, nil, nil, ks, &e3C4N)
+var snTcS = f("relatedItems", &iYFYS, &mYFYS, nil, kL, &enTcS)
+var seAMR = s(&ieAMR, &meAMR, nil, kT, &eeAMR)
+var ssBbN = f("domainId", &i3z67, nil, &t60, ks, &esBbN)
+var sSpbV = f("maxResults", &pInteger, nil, nil, ki, &eSpbV)
+var suIY1 = f("nextToken", &iEW8R, nil, nil, ks, &euIY1)
+var sEt3T = f("searchTerm", &pString, nil, nil, ks, &eEt3T)
+var s1khI = f("filter", &i6cbJ, &m6cbJ, nil, kU, &e1khI)
+var srKmg = f("sorts", &ipp72, &mpp72, nil, kL, &erKmg)
+var syd1p = f("fields", &i9q8N, &m9q8N, nil, kL, &eyd1p)
+var s997N = s(&i997N, &m997N, nil, kT, &e997N)
+var s8p1T = f("nextToken", &iEW8R, nil, nil, ks, &e8p1T)
+var svb72 = f("cases", &i1w4G, &m1w4G, nil, kL, &evb72)
+var s8EiB = f("totalCount", &i2rrE, nil, nil, kl, &e8EiB)
+var slYkS = s(&ilYkS, &mlYkS, nil, kT, &elYkS)
+var scvA4 = f("domainId", &i3z67, nil, &t60, ks, &ecvA4)
+var sP4Zk = f("caseId", &it89U, nil, &t60, ks, &eP4Zk)
+var sphzw = f("maxResults", &pInteger, nil, nil, ki, &ephzw)
+var sexKY = f("nextToken", &iEW8R, nil, nil, ks, &eexKY)
+var siX6Q = f("filters", &ikQZk, &mkQZk, nil, kL, &eiX6Q)
+var spWTt = f("identifierType", &iEMJz, nil, &t61, ks, &epWTt)
+var s9UbB = s(&i9UbB, &m9UbB, nil, kT, &e9UbB)
+var s2gne = f("nextToken", &iEW8R, nil, nil, ks, &e2gne)
+var sSieo = f("relatedItems", &iBVTB, &mBVTB, nil, kL, &eSieo)
+var s93md = s(&i93md, &m93md, nil, kT, &e93md)
+var s953b = f("domainId", &i3z67, nil, &t60, ks, &e953b)
+var sPnkL = f("caseId", &it89U, nil, &t60, ks, &ePnkL)
+var sLqeU = f("secondaryCaseIds", &itERA, &mtERA, nil, kL, &eLqeU)
+var sq65L = f("fieldsConfiguration", &iC41o, &mC41o, nil, kL, &eq65L)
+var sNgee = f("relatedItemsConfiguration", &iuVF7, &muVF7, nil, kT, &eNgee)
+var sJktM = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eJktM)
+var soK50 = s(&ioK50, nil, nil, kT, &eoK50)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &ic9eP, nil, &t60, ks, &elf6x)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &ic9eP, nil, &t60, ks, &eAU1C)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t66, kL, &e38Ee)
+var sM6k9 = s(&iM6k9, &mM6k9, nil, kT, &eM6k9)
+var s8Fre = f("domainId", &i3z67, nil, &t60, ks, &e8Fre)
+var sc421 = f("caseId", &it89U, nil, &t60, ks, &ec421)
+var sZjYt = f("fields", &iYWvp, &mYWvp, nil, kL, &eZjYt)
+var sZkqy = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eZkqy)
+var sxY0t = f("customerId", &iBddw, nil, nil, ks, &exY0t)
+var sTtqO = f("title", &iiKQW, nil, &t57, ks, &eTtqO)
+var smpjz = f("status", &iPpp1, nil, nil, ks, &empjz)
+var smhVo = f("identifierType", &iEMJz, nil, &t61, ks, &emhVo)
+var sdb2Y = s(&idb2Y, nil, nil, kT, &edb2Y)
+var sNdPu = s(&iNdPu, &mNdPu, nil, kT, &eNdPu)
+var sPPIz = f("domainId", &i3z67, nil, &t60, ks, &ePPIz)
+var s1RI6 = f("caseRuleId", &i8JA1, nil, &t60, ks, &e1RI6)
+var sX9gH = f("name", &ijSKf, nil, nil, ks, &eX9gH)
+var sjjzf = f("description", &iRYME, nil, nil, ks, &ejjzf)
+var sxxuu = f("rule", &i0ZMF, &m0ZMF, nil, kU, &exxuu)
+var sM0IM = f("identifierType", &iEMJz, nil, &t61, ks, &eM0IM)
+var sK2Jv = s(&iK2Jv, nil, nil, kT, &eK2Jv)
+var ssJie = s(&isJie, &msJie, nil, kT, &esJie)
+var sKfN1 = f("domainId", &i3z67, nil, &t60, ks, &eKfN1)
+var s9wp4 = f("fieldId", &iyfTH, nil, &t60, ks, &e9wp4)
+var stBZ0 = f("name", &isd5f, nil, nil, ks, &etBZ0)
+var s7zTj = f("description", &iZna7, nil, nil, ks, &e7zTj)
+var sbAdU = f("attributes", &iPXvn, &mPXvn, nil, kU, &ebAdU)
+var sC6fP = f("identifierType", &iEMJz, nil, &t61, ks, &eC6fP)
+var sLJ4R = s(&iLJ4R, nil, nil, kT, &eLJ4R)
+var s7JpG = s(&i7JpG, &m7JpG, nil, kT, &e7JpG)
+var sUPxt = f("domainId", &i3z67, nil, &t60, ks, &eUPxt)
+var sCiZS = f("layoutId", &iIQwW, nil, &t60, ks, &eCiZS)
+var sgcpA = f("name", &idRfG, nil, nil, ks, &egcpA)
+var sQUm6 = f("content", &iutSa, &mutSa, nil, kU, &eQUm6)
+var segAz = f("identifierType", &iEMJz, nil, &t61, ks, &eegAz)
+var smL8c = s(&imL8c, nil, nil, kT, &emL8c)
+var sb63Q = s(&ib63Q, &mb63Q, nil, kT, &eb63Q)
+var sjw4A = f("domainId", &i3z67, nil, &t60, ks, &ejw4A)
+var s4yaX = f("caseId", &it89U, nil, &t60, ks, &e4yaX)
+var sgDX6 = f("relatedItemId", &iuR80, nil, &t60, ks, &egDX6)
+var sYjGF = f("content", &iHpdK, &mHpdK, nil, kU, &eYjGF)
+var sFrU7 = f("performedBy", &iW6rI, &mW6rI, nil, kU, &eFrU7)
+var sjjYz = f("identifierType", &iEMJz, nil, &t61, ks, &ejjYz)
+var sleFH = s(&ileFH, &mleFH, nil, kT, &eleFH)
+var s1o6O = f("relatedItemId", &iuR80, nil, nil, ks, &e1o6O)
+var sZebA = f("relatedItemArn", &inS7Y, nil, nil, ks, &eZebA)
+var skSde = f("type", &iScTK, nil, nil, ks, &ekSde)
+var sYv9W = f("content", &ijCfT, &mjCfT, nil, kU, &eYv9W)
+var sawFi = f("associationTime", &iTSn5, nil, &t50, kt, &eawFi)
+var sRAX8 = f("tags", &ioKcR, &moKcR, nil, kM, &eRAX8)
+var sHqws = f("lastUpdatedUser", &iW6rI, &mW6rI, nil, kU, &eHqws)
+var s0KY7 = f("createdBy", &iW6rI, &mW6rI, nil, kU, &e0KY7)
+var sgJlJ = s(&igJlJ, &mgJlJ, nil, kT, &egJlJ)
+var s1Hb0 = f("domainId", &i3z67, nil, &t60, ks, &e1Hb0)
+var soU8G = f("templateId", &iMpzX, nil, &t60, ks, &eoU8G)
+var sr9F6 = f("name", &ikExS, nil, nil, ks, &er9F6)
+var sSQKu = f("description", &idMg2, nil, nil, ks, &eSQKu)
+var s6aaW = f("layoutConfiguration", &iyHkj, &myHkj, nil, kT, &e6aaW)
+var sjkC9 = f("requiredFields", &ijLgR, &mjLgR, nil, kL, &ejkC9)
+var sYRPX = f("status", &iZ8k5, nil, nil, ks, &eYRPX)
+var skG4N = f("rules", &iXopT, &mXopT, nil, kL, &ekG4N)
+var sSRip = f("tagPropagationConfigurations", &isfU6, &msfU6, nil, kL, &eSRip)
+var sR5ng = f("identifierType", &iEMJz, nil, &t61, ks, &eR5ng)
+var sK3Yb = s(&iK3Yb, nil, nil, kT, &eK3Yb)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sDHYl = f("not", &i6cbJ, &m6cbJ, nil, kU, &eDHYl)
+	sHFZX = f("member", &i6cbJ, &m6cbJ, nil, kU, &eHFZX)
+	sQDKZ = f("conditions", &iSWRJ, &mSWRJ, nil, kL, &eQDKZ)
+	seMfq = f("not", &i3mtU, &m3mtU, nil, kU, &eeMfq)
+	sOwMO = f("member", &i3mtU, &m3mtU, nil, kU, &eOwMO)
+}
+
+var BatchCreateRelatedItem = &sthJY
+
+var BatchGetCaseRule = &sdnpC
+
+var BatchGetField = &sgPhv
+
+var BatchPutFieldOptions = &svd1L
+
+var BatchUpdateCase = &siVvc
+
+var CreateCase = &sp4ld
+
+var CreateCaseRule = &scDY0
+
+var CreateDomain = &stkBq
+
+var CreateField = &sivUZ
+
+var CreateLayout = &splGD
+
+var CreateRelatedItem = &sNhxl
+
+var CreateTemplate = &swjq2
+
+var DeleteCase = &s1lRk
+
+var DeleteCaseRule = &sI6kb
+
+var DeleteDomain = &saace
+
+var DeleteField = &syFGy
+
+var DeleteLayout = &sdTmU
+
+var DeleteRelatedItem = &sglKn
+
+var DeleteTemplate = &sQq9W
+
+var GetCase = &sNptw
+
+var GetCaseAuditEvents = &shCo2
+
+var GetCaseEventConfiguration = &sriC9
+
+var GetDomain = &skn90
+
+var GetLayout = &saRFd
+
+var GetMergeCasesStatus = &sAZm2
+
+var GetTemplate = &so39m
+
+var ListCaseRules = &sGcvs
+
+var ListCasesForContact = &sHAlJ
+
+var ListDomains = &sHD0o
+
+var ListFieldOptions = &sk72M
+
+var ListFields = &sA9D8
+
+var ListLayouts = &sqPsP
+
+var ListTagsForResource = &sM9Sf
+
+var ListTemplates = &sTT5D
+
+var PutCaseEventConfiguration = &sClq7
+
+var SearchAllRelatedItems = &spSG8
+
+var SearchCases = &sDzj2
+
+var SearchRelatedItems = &squbu
+
+var StartMergeCases = &snHcH
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCase = &saJWe
+
+var UpdateCaseRule = &sFg6i
+
+var UpdateField = &so2jO
+
+var UpdateLayout = &s1D3C
+
+var UpdateRelatedItem = &s2gbg
+
+var UpdateTemplate = &sSWRT
+
+var _AmazonConnectCases = &sQSGR
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Arn = &sc9eP
+
+var _AssociationTime = &sTSn5
+
+var AuditEvent = &sGio0
+var AuditEvent_eventId = &sgXaa
+var AuditEvent_type = &s8rok
+var AuditEvent_relatedItemType = &sYOuh
+var AuditEvent_performedTime = &shPMP
+var AuditEvent_fields = &sQQr0
+var AuditEvent_performedBy = &sQZ1A
+var AuditEvent_mergeMetadata = &sNeql
+
+var _AuditEventDateTime = &sUIhv
+
+var AuditEventField = &sB8oZ
+var AuditEventField_eventFieldId = &s5pcj
+var AuditEventField_oldValue = &sKbfr
+var AuditEventField_newValue = &s1p3p
+
+var _AuditEventFieldId = &ss9ED
+
+var _AuditEventFieldList = &sbZrI
+var _AuditEventFieldList_member = &sngiz
+
+var AuditEventFieldValueUnion = &sjsBY
+var AuditEventFieldValueUnion_stringValue = &sOmRK
+var AuditEventFieldValueUnion_doubleValue = &s6fUS
+var AuditEventFieldValueUnion_booleanValue = &sbYgu
+var AuditEventFieldValueUnion_emptyValue = &slaRs
+var AuditEventFieldValueUnion_userArnValue = &sq0FM
+
+var _AuditEventId = &sQgJr
+
+var AuditEventPerformedBy = &sJMmd
+var AuditEventPerformedBy_user = &squCo
+var AuditEventPerformedBy_iamPrincipalArn = &sYzyo
+
+var _AuditEventsList = &svrHs
+var _AuditEventsList_member = &syNzk
+
+var _AuditEventType = &sDmOD
+
+var AuditMergeMetadata = &srHBN
+var AuditMergeMetadata_mergeEventId = &syFr1
+var AuditMergeMetadata_primaryCaseId = &sAdBp
+var AuditMergeMetadata_secondaryCaseId = &su8dq
+
+var _AutoIncludeFields = &sPlIV
+
+var BasicLayout = &sUimF
+var BasicLayout_topPanel = &sFcV8
+var BasicLayout_moreInfo = &sy9SC
+
+var BatchCreateRelatedItemErrorEntry = &sjsVy
+var BatchCreateRelatedItemErrorEntry_caseIdentifier = &svvRx
+var BatchCreateRelatedItemErrorEntry_errorCode = &sEtW8
+var BatchCreateRelatedItemErrorEntry_errorMessage = &slhd7
+
+var _BatchCreateRelatedItemErrorEntryList = &sVNJG
+var _BatchCreateRelatedItemErrorEntryList_member = &sWBkZ
+
+var BatchCreateRelatedItemIdentifier = &sbXnM
+var BatchCreateRelatedItemIdentifier_caseIdentifier = &sKWuP
+
+var _BatchCreateRelatedItemIdentifierList = &sEavo
+var _BatchCreateRelatedItemIdentifierList_member = &ssRVD
+
+var BatchCreateRelatedItemSuccessEntry = &sMHAA
+var BatchCreateRelatedItemSuccessEntry_caseIdentifier = &srCGv
+var BatchCreateRelatedItemSuccessEntry_relatedItemId = &s4bSA
+var BatchCreateRelatedItemSuccessEntry_relatedItemArn = &sy4C6
+
+var _BatchCreateRelatedItemSuccessEntryList = &stmWg
+var _BatchCreateRelatedItemSuccessEntryList_member = &sd5LY
+
+var _BatchGetCaseRuleErrorList = &sjSnm
+var _BatchGetCaseRuleErrorList_member = &s0sgG
+
+var _BatchGetCaseRuleList = &sVqlD
+var _BatchGetCaseRuleList_member = &sD3Be
+
+var _BatchGetCaseRuleUnprocessedList = &s2rxA
+var _BatchGetCaseRuleUnprocessedList_member = &sEvsX
+
+var _BatchGetFieldErrorList = &sXYdw
+var _BatchGetFieldErrorList_member = &sFWJs
+
+var _BatchGetFieldIdentifierList = &sk7ra
+var _BatchGetFieldIdentifierList_member = &s9Aaz
+
+var _BatchGetFieldList = &s2ytb
+var _BatchGetFieldList_member = &say7I
+
+var BatchUpdateCaseErrorEntry = &sL4v6
+var BatchUpdateCaseErrorEntry_caseIdentifier = &sH7Uc
+var BatchUpdateCaseErrorEntry_errorCode = &shtGt
+var BatchUpdateCaseErrorEntry_errorMessage = &slGMf
+
+var _BatchUpdateCaseErrorEntryList = &sxQ9Z
+var _BatchUpdateCaseErrorEntryList_member = &sdjXZ
+
+var BatchUpdateCaseIdentifier = &sSXma
+var BatchUpdateCaseIdentifier_caseIdentifier = &sPVPO
+
+var _BatchUpdateCaseIdentifierList = &srzD8
+var _BatchUpdateCaseIdentifierList_member = &sthk3
+
+var BatchUpdateCaseSuccessEntry = &sqVDg
+var BatchUpdateCaseSuccessEntry_caseIdentifier = &sRAXg
+
+var _BatchUpdateCaseSuccessEntryList = &sZXdU
+var _BatchUpdateCaseSuccessEntryList_member = &s3Ijh
+
+var BooleanCondition = &spr8c
+var BooleanCondition_equalTo = &s83id
+var BooleanCondition_notEqualTo = &sqEr2
+var BooleanCondition_andAll = &sfmKe
+var BooleanCondition_orAll = &slcgm
+
+var _BooleanConditionList = &sSWRJ
+var _BooleanConditionList_member = &sJhdN
+
+var BooleanOperands = &sSKST
+var BooleanOperands_operandOne = &sqcms
+var BooleanOperands_operandTwo = &sLHgV
+var BooleanOperands_result = &s5gLz
+
+var _CaseArn = &sXV18
+
+var CaseEventIncludedData = &sdhmf
+var CaseEventIncludedData_fields = &sErjw
+var CaseEventIncludedData_autoIncludeFields = &sO7t0
+
+var CaseFilter = &s6cbJ
+var CaseFilter_field = &smQgi
+var CaseFilter_not = &sDHYl
+var CaseFilter_tag = &sTgc6
+var CaseFilter_andAll = &sLRwY
+var CaseFilter_orAll = &sJVFk
+
+var _CaseFilterList = &sQ1LW
+var _CaseFilterList_member = &sHFZX
+
+var _CaseId = &st89U
+
+var CaseIdentifier = &stYTz
+var CaseIdentifier_caseId = &sEGwi
+var CaseIdentifier_referenceNumber = &sicc1
+var CaseIdentifier_referenceId = &spX6Z
+
+var CaseIdentifierUnion = &soQtT
+var CaseIdentifierUnion_caseId = &shdDh
+var CaseIdentifierUnion_referenceId = &sf6F3
+
+var _CaseIdList = &stERA
+var _CaseIdList_member = &sWbtp
+
+var _CaseRuleArn = &smXIL
+
+var _CaseRuleDescription = &sRYME
+
+var CaseRuleDetails = &s0ZMF
+var CaseRuleDetails_required = &srUXv
+var CaseRuleDetails_fieldOptions = &sRUf8
+var CaseRuleDetails_hidden = &sg3fG
+
+var CaseRuleError = &s0sh6
+var CaseRuleError_id = &syeyz
+var CaseRuleError_errorCode = &s6Vd9
+var CaseRuleError_message = &shWSZ
+
+var _CaseRuleId = &s8JA1
+
+var CaseRuleIdentifier = &sNTQp
+var CaseRuleIdentifier_id = &sG1oa
+var CaseRuleIdentifier_name = &sdh6Q
+
+var _CaseRuleIdentifierList = &se1Ho
+var _CaseRuleIdentifierList_member = &stLWE
+
+var _CaseRuleName = &sjSKf
+
+var CaseRuleSummary = &sO4aI
+var CaseRuleSummary_caseRuleId = &smOTN
+var CaseRuleSummary_name = &sdz5L
+var CaseRuleSummary_caseRuleArn = &sLdxb
+var CaseRuleSummary_ruleType = &s6yMz
+var CaseRuleSummary_description = &sYyq9
+
+var _CaseRuleSummaryList = &s9k19
+var _CaseRuleSummaryList_member = &s28JW
+
+var _CaseStatus = &sPpp1
+
+var CaseSummary = &s6DjE
+var CaseSummary_caseId = &sdL83
+var CaseSummary_templateId = &sS9s4
+
+var _CaseSummaryList = &s83rh
+var _CaseSummaryList_member = &sXZXm
+
+var _CaseTitle = &siKQW
+
+var _Channel = &sSw1W
+
+var _ChannelList = &sX02K
+var _ChannelList_member = &sZZez
+
+var _CommentBody = &sDApS
+
+var _CommentBodyTextType = &sX6by
+
+var CommentContent = &sgkMT
+var CommentContent_body = &sTxkz
+var CommentContent_contentType = &sJCit
+
+var CommentFilter = &sYNB1
+
+var CommentUpdateContent = &sbOg3
+var CommentUpdateContent_body = &sTZfD
+var CommentUpdateContent_contentType = &sbWZX
+
+var CompoundCondition = &s6XA3
+var CompoundCondition_conditions = &sQDKZ
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConnectCaseContent = &sE4Qh
+var ConnectCaseContent_caseId = &sv5Sg
+
+var ConnectCaseFilter = &sa80b
+var ConnectCaseFilter_caseId = &sJF4K
+
+var ConnectCaseInputContent = &sZKvY
+var ConnectCaseInputContent_caseId = &syz5B
+
+var _ConnectedToSystemTime = &sSbQj
+
+var Contact = &szwvF
+var Contact_contactArn = &swSEs
+
+var _ContactArn = &sDeQd
+
+var ContactContent = &sJJV0
+var ContactContent_contactArn = &sqIWz
+var ContactContent_channel = &sALsw
+var ContactContent_connectedToSystemTime = &skwBw
+
+var ContactFilter = &s095D
+var ContactFilter_channel = &ssQTR
+var ContactFilter_contactArn = &s5qav
+
+var _CreatedTime = &sSf2d
+
+var CustomContent = &srUf6
+var CustomContent_fields = &sagCq
+
+var _CustomEntity = &s8d8J
+
+var _CustomerProfileArn = &sBddw
+
+var CustomFieldsFilter = &s3mtU
+var CustomFieldsFilter_field = &sXAm0
+var CustomFieldsFilter_not = &seMfq
+var CustomFieldsFilter_andAll = &sSevP
+var CustomFieldsFilter_orAll = &s0UcV
+
+var _CustomFieldsFilterList = &seKfw
+var _CustomFieldsFilterList_member = &sOwMO
+
+var CustomFilter = &sAeth
+var CustomFilter_fields = &swWV4
+
+var CustomInputContent = &sIzQm
+var CustomInputContent_fields = &s3FTt
+
+var CustomUpdateContent = &s1ujS
+var CustomUpdateContent_fields = &s73ST
+
+var _Deleted = &s11Iv
+
+var _DomainArn = &s6NtM
+
+var _DomainId = &s3z67
+
+var _DomainName = &svlIr
+
+var _DomainStatus = &scoYA
+
+var DomainSummary = &sz8lN
+var DomainSummary_domainId = &sXGBK
+var DomainSummary_domainArn = &spLw7
+var DomainSummary_name = &saHuf
+
+var _DomainSummaryList = &svdM4
+var _DomainSummaryList_member = &sHBL2
+
+var EmptyFieldValue = &sBFLy
+
+var EmptyOperandValue = &sw2sS
+
+var EventBridgeConfiguration = &sbskc
+var EventBridgeConfiguration_enabled = &sM7Jd
+var EventBridgeConfiguration_includedData = &sJQO5
+
+var EventIncludedData = &sMbSe
+var EventIncludedData_caseData = &sVvVs
+var EventIncludedData_relatedItemData = &sDsJl
+
+var _FieldArn = &s4ug7
+
+var FieldAttributes = &sPXvn
+var FieldAttributes_text = &s02Yx
+
+var _FieldDescription = &sZna7
+
+var FieldError = &sZ5F9
+var FieldError_id = &sttda
+var FieldError_errorCode = &sv4e6
+var FieldError_message = &soKD0
+
+var FieldFilter = &s2czs
+var FieldFilter_equalTo = &shF7R
+var FieldFilter_contains = &sdUk9
+var FieldFilter_greaterThan = &s2yMA
+var FieldFilter_greaterThanOrEqualTo = &sWf2z
+var FieldFilter_lessThan = &sWKFb
+var FieldFilter_lessThanOrEqualTo = &sNR3T
+
+var FieldGroup = &spjXG
+var FieldGroup_name = &sIsPX
+var FieldGroup_fields = &slN67
+
+var _FieldId = &syfTH
+
+var FieldIdentifier = &s03ex
+var FieldIdentifier_id = &sPR60
+var FieldIdentifier_name = &si19Q
+
+var _FieldIdentifierList = &s9q8N
+var _FieldIdentifierList_member = &s8DJz
+
+var FieldIdentifierUnion = &s16Xl
+var FieldIdentifierUnion_id = &szF2F
+var FieldIdentifierUnion_name = &s2h6S
+
+var FieldItem = &sF548
+var FieldItem_id = &sIGuO
+var FieldItem_name = &syOCT
+
+var _FieldList = &s2bHu
+var _FieldList_member = &sCK4G
+
+var _FieldName = &ssd5f
+
+var _FieldNamespace = &sgpUR
+
+var FieldOption = &s44EU
+var FieldOption_name = &sdUQt
+var FieldOption_value = &szNIu
+var FieldOption_active = &s9ulj
+
+var FieldOptionError = &sYbHa
+var FieldOptionError_message = &sDMqH
+var FieldOptionError_errorCode = &smGFE
+var FieldOptionError_value = &sSgiY
+
+var _FieldOptionErrorList = &svn2b
+var _FieldOptionErrorList_member = &s0Xc7
+
+var _FieldOptionName = &sJQ9O
+
+var FieldOptionsCaseRule = &sgrQv
+var FieldOptionsCaseRule_parentFieldId = &stoOe
+var FieldOptionsCaseRule_childFieldId = &sUCqD
+var FieldOptionsCaseRule_parentChildFieldOptionsMappings = &sbxOC
+
+var _FieldOptionsList = &sCCFv
+var _FieldOptionsList_member = &sxujC
+
+var _FieldOptionValue = &siSdb
+
+var FieldsConfiguration = &sIABV
+var FieldsConfiguration_fieldIds = &sqsFP
+var FieldsConfiguration_sourceCaseId = &sqFsp
+
+var _FieldsConfigurationList = &sC41o
+var _FieldsConfigurationList_member = &sFE5Y
+
+var FieldSummary = &s8SgZ
+var FieldSummary_fieldId = &s7k8i
+var FieldSummary_fieldArn = &sNNiw
+var FieldSummary_name = &szerP
+var FieldSummary_type = &skifI
+var FieldSummary_namespace = &sC0sl
+var FieldSummary_attributes = &sUE6o
+
+var _FieldSummaryList = &sdvuS
+var _FieldSummaryList_member = &swBEB
+
+var _FieldType = &sif2j
+
+var FieldValue = &scIdh
+var FieldValue_id = &sMFzG
+var FieldValue_value = &sC2J1
+var FieldValue_name = &sqDNj
+
+var FieldValueInput = &sloox
+var FieldValueInput_fieldIdentifier = &sNgym
+var FieldValueInput_value = &srIUg
+
+var _FieldValueInputList = &sMTk6
+var _FieldValueInputList_member = &sqhaG
+
+var _FieldValueList = &sYWvp
+var _FieldValueList_member = &srivl
+
+var FieldValueUnion = &sA3nn
+var FieldValueUnion_stringValue = &sZttv
+var FieldValueUnion_doubleValue = &slNKQ
+var FieldValueUnion_booleanValue = &sTicp
+var FieldValueUnion_emptyValue = &syLrA
+var FieldValueUnion_userArnValue = &s58r0
+
+var _FileArn = &skTME
+
+var FileContent = &s8fLq
+var FileContent_fileArn = &sRjpB
+
+var FileFilter = &sDnRK
+var FileFilter_fileArn = &s8U4W
+
+var GetCaseRuleResponse = &sMpdw
+var GetCaseRuleResponse_caseRuleId = &sOJaF
+var GetCaseRuleResponse_name = &sXwt1
+var GetCaseRuleResponse_caseRuleArn = &sKTte
+var GetCaseRuleResponse_rule = &sj71b
+var GetCaseRuleResponse_description = &sfF55
+var GetCaseRuleResponse_deleted = &sTdCy
+var GetCaseRuleResponse_createdTime = &saulD
+var GetCaseRuleResponse_lastModifiedTime = &sjoTw
+var GetCaseRuleResponse_tags = &svnqg
+
+var GetFieldResponse = &sUQLR
+var GetFieldResponse_fieldId = &s6bjN
+var GetFieldResponse_name = &s9N1I
+var GetFieldResponse_fieldArn = &sRyNN
+var GetFieldResponse_description = &skgp8
+var GetFieldResponse_type = &sO4Gm
+var GetFieldResponse_namespace = &sxk8L
+var GetFieldResponse_tags = &sNtXN
+var GetFieldResponse_deleted = &sNjZG
+var GetFieldResponse_createdTime = &sYKqa
+var GetFieldResponse_lastModifiedTime = &soU5n
+var GetFieldResponse_attributes = &s2nCC
+
+var HiddenCaseRule = &s6mOO
+var HiddenCaseRule_defaultValue = &sClAS
+var HiddenCaseRule_conditions = &sc6Qc
+
+var _IamPrincipalArn = &scfEL
+
+var _IdentifierType = &sEMJz
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _LastModifiedTime = &sveR3
+
+var _LayoutArn = &sedaE
+
+var LayoutConfiguration = &syHkj
+var LayoutConfiguration_defaultLayout = &sYBwP
+var LayoutConfiguration_defaultLayoutName = &sKtfo
+
+var LayoutContent = &sutSa
+var LayoutContent_basic = &spNX7
+
+var _LayoutId = &sIQwW
+
+var _LayoutName = &sdRfG
+
+var LayoutSections = &ssnNe
+var LayoutSections_sections = &s274N
+
+var LayoutSummary = &so3d9
+var LayoutSummary_layoutId = &sSOHg
+var LayoutSummary_layoutArn = &scLvB
+var LayoutSummary_name = &s6P2S
+
+var _LayoutSummaryList = &suFiV
+var _LayoutSummaryList_member = &sepfp
+
+var _MaxResults = &sXYwW
+
+var _MergeStatus = &s45Ho
+
+var _MutableTagKey = &sBV3f
+
+var _MutableTags = &sl7I2
+var _MutableTags_key = &sn65b
+var _MutableTags_value = &sErwm
+
+var _NextToken = &sEW8R
+
+var OperandOne = &siYZt
+var OperandOne_fieldId = &sXCGq
+
+var OperandTwo = &sZE9L
+var OperandTwo_stringValue = &sm3uo
+var OperandTwo_booleanValue = &socug
+var OperandTwo_doubleValue = &s5HBE
+var OperandTwo_emptyValue = &svokc
+
+var _Order = &sysqi
+
+var ParentChildFieldOptionsMapping = &s33QX
+var ParentChildFieldOptionsMapping_parentFieldOptionValue = &sNIDN
+var ParentChildFieldOptionsMapping_childFieldOptionValues = &s0QOT
+
+var _ParentChildFieldOptionsMappingList = &s3e9D
+var _ParentChildFieldOptionsMappingList_member = &szQM7
+
+var _ParentChildFieldOptionValue = &s7U4h
+
+var _ParentChildFieldOptionValueList = &sVDJm
+var _ParentChildFieldOptionValueList_member = &syc0f
+
+var _ReferenceId = &sF4W8
+
+var _ReferenceNumber = &shBNK
+
+var _RelatedItemArn = &snS7Y
+
+var RelatedItemContent = &sjCfT
+var RelatedItemContent_contact = &sxn2s
+var RelatedItemContent_comment = &s9QZd
+var RelatedItemContent_file = &sueYj
+var RelatedItemContent_sla = &sDEM2
+var RelatedItemContent_connectCase = &szPzG
+var RelatedItemContent_custom = &sWbGL
+
+var RelatedItemEventIncludedData = &snYnD
+var RelatedItemEventIncludedData_includeContent = &sARsQ
+
+var _RelatedItemFilterList = &skQZk
+var _RelatedItemFilterList_member = &sJLZ6
+
+var _RelatedItemId = &suR80
+
+var RelatedItemInputContent = &ssznD
+var RelatedItemInputContent_contact = &smTvw
+var RelatedItemInputContent_comment = &sPpXn
+var RelatedItemInputContent_file = &sZizh
+var RelatedItemInputContent_sla = &sIK5W
+var RelatedItemInputContent_connectCase = &s4993
+var RelatedItemInputContent_custom = &stmjE
+
+var RelatedItemsConfiguration = &suVF7
+var RelatedItemsConfiguration_comment = &sRRhq
+var RelatedItemsConfiguration_connectCase = &snebg
+var RelatedItemsConfiguration_contact = &sG5o7
+var RelatedItemsConfiguration_custom = &sP0LO
+
+var _RelatedItemType = &sScTK
+
+var RelatedItemTypeFilter = &suJfk
+var RelatedItemTypeFilter_contact = &sYZgC
+var RelatedItemTypeFilter_comment = &skWfS
+var RelatedItemTypeFilter_file = &sx6NC
+var RelatedItemTypeFilter_sla = &sdlo3
+var RelatedItemTypeFilter_connectCase = &sz4PR
+var RelatedItemTypeFilter_custom = &swWni
+
+var RelatedItemUpdateContent = &sHpdK
+var RelatedItemUpdateContent_comment = &sJEKp
+var RelatedItemUpdateContent_custom = &smAtS
+var RelatedItemUpdateContent_sla = &sck2R
+
+var RequiredCaseRule = &sK1Gk
+var RequiredCaseRule_defaultValue = &sgIrO
+var RequiredCaseRule_conditions = &s7g57
+
+var RequiredField = &sD15r
+var RequiredField_fieldId = &s6pBv
+var RequiredField_name = &sa2t8
+
+var _RequiredFieldList = &sjLgR
+var _RequiredFieldList_member = &sB8vA
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _RuleType = &s031Y
+
+var SearchAllRelatedItemsResponseItem = &sX3vg
+var SearchAllRelatedItemsResponseItem_relatedItemId = &sYYRb
+var SearchAllRelatedItemsResponseItem_caseId = &s5OW0
+var SearchAllRelatedItemsResponseItem_type = &so85R
+var SearchAllRelatedItemsResponseItem_associationTime = &sx4DU
+var SearchAllRelatedItemsResponseItem_content = &sPV7L
+var SearchAllRelatedItemsResponseItem_performedBy = &sWc8m
+var SearchAllRelatedItemsResponseItem_tags = &sCIbo
+
+var _SearchAllRelatedItemsResponseItemList = &sYFYS
+var _SearchAllRelatedItemsResponseItemList_member = &srFxc
+
+var SearchAllRelatedItemsSort = &sgjAT
+var SearchAllRelatedItemsSort_sortProperty = &s3VtM
+var SearchAllRelatedItemsSort_sortOrder = &s6pxW
+
+var _SearchAllRelatedItemsSortList = &sjksz
+var _SearchAllRelatedItemsSortList_member = &sBr9j
+
+var _SearchAllRelatedItemsSortProperty = &sDHLQ
+
+var SearchCasesResponseItem = &sC0BJ
+var SearchCasesResponseItem_caseId = &sdAEn
+var SearchCasesResponseItem_templateId = &sqPet
+var SearchCasesResponseItem_fields = &sqPgQ
+var SearchCasesResponseItem_tags = &sYrtx
+
+var _SearchCasesResponseItemList = &s1w4G
+var _SearchCasesResponseItemList_member = &sb1TE
+
+var SearchRelatedItemsResponseItem = &s4swo
+var SearchRelatedItemsResponseItem_relatedItemId = &s6hYD
+var SearchRelatedItemsResponseItem_type = &sW9ms
+var SearchRelatedItemsResponseItem_associationTime = &s8Uon
+var SearchRelatedItemsResponseItem_content = &sHgi9
+var SearchRelatedItemsResponseItem_tags = &sly4Q
+var SearchRelatedItemsResponseItem_performedBy = &s6bLt
+
+var _SearchRelatedItemsResponseItemList = &sBVTB
+var _SearchRelatedItemsResponseItemList_member = &sKnrt
+
+var _SearchTagKey = &s1lrV
+
+var Section = &srZoS
+var Section_fieldGroup = &sjKU3
+
+var _SectionsList = &sXneo
+var _SectionsList_member = &swa5Q
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SlaCompletionTime = &sOUK5
+
+var SlaConfiguration = &sjBtB
+var SlaConfiguration_name = &s2JFk
+var SlaConfiguration_type = &srNgn
+var SlaConfiguration_status = &slr5r
+var SlaConfiguration_fieldId = &se1ZX
+var SlaConfiguration_targetFieldValues = &s6XvJ
+var SlaConfiguration_targetTime = &sDu9W
+var SlaConfiguration_completionTime = &suBtt
+
+var SlaContent = &svmPO
+var SlaContent_slaConfiguration = &soOx1
+
+var _SlaFieldValueUnionList = &sHtjp
+var _SlaFieldValueUnionList_member = &sGWD0
+
+var SlaFilter = &sfOZC
+var SlaFilter_name = &sxK3b
+var SlaFilter_status = &sHVep
+
+var SlaInputConfiguration = &sKAr0
+var SlaInputConfiguration_name = &s7wfh
+var SlaInputConfiguration_type = &skEjM
+var SlaInputConfiguration_fieldId = &sxrZl
+var SlaInputConfiguration_fieldName = &sJOaM
+var SlaInputConfiguration_targetFieldValues = &swCwV
+var SlaInputConfiguration_targetSlaMinutes = &sXpC1
+
+var SlaInputContent = &sf1Hv
+var SlaInputContent_slaInputConfiguration = &s59y0
+
+var _SlaName = &sgWcF
+
+var _SlaStatus = &sGMm3
+
+var _SlaTargetTime = &sYl3G
+
+var _SlaType = &sytbb
+
+var SlaUpdateConfiguration = &souda
+var SlaUpdateConfiguration_targetSlaMinutes = &s8uRG
+
+var SlaUpdateContent = &sOTng
+var SlaUpdateContent_slaUpdateConfiguration = &sJzFZ
+
+var Sort = &spXPs
+var Sort_fieldId = &si1Tw
+var Sort_sortOrder = &sPH8a
+
+var _SortList = &spp72
+var _SortList_member = &sXpGX
+
+var TagFilter = &sANKQ
+var TagFilter_equalTo = &s03MP
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagPropagationConfiguration = &sVM1l
+var TagPropagationConfiguration_resourceType = &smmNI
+var TagPropagationConfiguration_tagMap = &s0UuU
+
+var _TagPropagationConfigurationList = &ssfU6
+var _TagPropagationConfigurationList_member = &s16wp
+
+var _TagPropagationResourceType = &sKSY9
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var TagValue = &s1rBX
+var TagValue_key = &svRRi
+var TagValue_value = &seK8A
+
+var _TagValueString = &sNpKg
+
+var _TargetSlaMinutes = &s01gv
+
+var _TemplateArn = &sLgdn
+
+var _TemplateCaseRuleList = &sXopT
+var _TemplateCaseRuleList_member = &svk9u
+
+var _TemplateDescription = &sdMg2
+
+var _TemplateId = &sMpzX
+
+var _TemplateName = &skExS
+
+var TemplateRule = &sabE3
+var TemplateRule_caseRuleId = &sspG9
+var TemplateRule_fieldId = &s7d2C
+
+var _TemplateStatus = &sZ8k5
+
+var _TemplateStatusFilters = &sNyNa
+var _TemplateStatusFilters_member = &sm4Pz
+
+var TemplateSummary = &s9t5S
+var TemplateSummary_templateId = &sNm2G
+var TemplateSummary_templateArn = &sSzoJ
+var TemplateSummary_name = &sxsaH
+var TemplateSummary_status = &sW3bb
+var TemplateSummary_tagPropagationConfigurations = &slZTU
+
+var _TemplateSummaryList = &sfOWT
+var _TemplateSummaryList_member = &sdrgl
+
+var TextAttributes = &sZFIe
+var TextAttributes_isMultiline = &seB6Y
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _TotalCount = &s2rrE
+
+var _UserArn = &sqdhw
+
+var UserUnion = &sW6rI
+var UserUnion_userArn = &sWh5y
+var UserUnion_customEntity = &sxUUy
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Value = &s6R8s
+
+var _ValuesList = &stv9n
+var _ValuesList_member = &sjCLj
+
+var BatchCreateRelatedItemRequest = &stYrg
+var BatchCreateRelatedItemRequest_domainId = &sx5y4
+var BatchCreateRelatedItemRequest_content = &sybEK
+var BatchCreateRelatedItemRequest_cases = &samnU
+var BatchCreateRelatedItemRequest_performedBy = &sLweY
+var BatchCreateRelatedItemRequest_clientToken = &s8aEg
+
+var BatchCreateRelatedItemResponse = &szHuX
+var BatchCreateRelatedItemResponse_successfulItems = &s7Upo
+var BatchCreateRelatedItemResponse_failedItems = &s6NRh
+
+var BatchGetCaseRuleRequest = &sYpbk
+var BatchGetCaseRuleRequest_domainId = &s9dw7
+var BatchGetCaseRuleRequest_caseRules = &s8j9W
+
+var BatchGetCaseRuleResponse = &skgO3
+var BatchGetCaseRuleResponse_caseRules = &sXeDP
+var BatchGetCaseRuleResponse_errors = &sEtue
+var BatchGetCaseRuleResponse_unprocessedCaseRules = &sbsNJ
+
+var BatchGetFieldRequest = &sirBT
+var BatchGetFieldRequest_domainId = &sZt5l
+var BatchGetFieldRequest_fields = &sv8dU
+
+var BatchGetFieldResponse = &s7Kbc
+var BatchGetFieldResponse_fields = &sMyyo
+var BatchGetFieldResponse_errors = &sh1be
+
+var BatchPutFieldOptionsRequest = &sBDZP
+var BatchPutFieldOptionsRequest_domainId = &sV79x
+var BatchPutFieldOptionsRequest_fieldId = &sLJMS
+var BatchPutFieldOptionsRequest_options = &sZjFg
+
+var BatchPutFieldOptionsResponse = &sWOVu
+var BatchPutFieldOptionsResponse_errors = &sPko9
+
+var BatchUpdateCaseRequest = &s6t4T
+var BatchUpdateCaseRequest_domainId = &sfILH
+var BatchUpdateCaseRequest_cases = &stmRM
+var BatchUpdateCaseRequest_fields = &s6QIN
+var BatchUpdateCaseRequest_performedBy = &sRIKs
+var BatchUpdateCaseRequest_title = &soBPU
+var BatchUpdateCaseRequest_status = &sAONo
+var BatchUpdateCaseRequest_customerId = &s6zHD
+var BatchUpdateCaseRequest_clientToken = &s5vTv
+
+var BatchUpdateCaseResponse = &sYOYT
+var BatchUpdateCaseResponse_successfulCases = &sGNkY
+var BatchUpdateCaseResponse_failedCases = &sKG2m
+
+var CreateCaseRequest = &sq32Z
+var CreateCaseRequest_domainId = &spMKp
+var CreateCaseRequest_templateId = &sXr29
+var CreateCaseRequest_fields = &ssEVk
+var CreateCaseRequest_clientToken = &sKu7S
+var CreateCaseRequest_performedBy = &sQqAU
+var CreateCaseRequest_tags = &slTLH
+var CreateCaseRequest_customerId = &sXMb7
+var CreateCaseRequest_title = &snTHq
+var CreateCaseRequest_status = &sxWo9
+var CreateCaseRequest_templateName = &s0lLG
+
+var CreateCaseResponse = &sbkv7
+var CreateCaseResponse_caseId = &s7Aqc
+var CreateCaseResponse_caseArn = &sJID4
+
+var CreateCaseRuleRequest = &sNmxt
+var CreateCaseRuleRequest_domainId = &s0z3P
+var CreateCaseRuleRequest_name = &s3Djm
+var CreateCaseRuleRequest_description = &sQeco
+var CreateCaseRuleRequest_rule = &sj5M0
+
+var CreateCaseRuleResponse = &sZcVj
+var CreateCaseRuleResponse_caseRuleId = &scCR2
+var CreateCaseRuleResponse_caseRuleArn = &sMwei
+
+var CreateDomainRequest = &s1D69
+var CreateDomainRequest_name = &sXwzH
+
+var CreateDomainResponse = &sxWSa
+var CreateDomainResponse_domainId = &ssmYd
+var CreateDomainResponse_domainArn = &sgbHB
+var CreateDomainResponse_domainStatus = &sUcpr
+
+var CreateFieldRequest = &sKmV6
+var CreateFieldRequest_domainId = &swOqb
+var CreateFieldRequest_name = &sbVcC
+var CreateFieldRequest_type = &sKpNR
+var CreateFieldRequest_description = &sArWG
+var CreateFieldRequest_attributes = &sziBn
+
+var CreateFieldResponse = &sF7hf
+var CreateFieldResponse_fieldId = &sIVEC
+var CreateFieldResponse_fieldArn = &sBSoj
+
+var CreateLayoutRequest = &stWya
+var CreateLayoutRequest_domainId = &sLtud
+var CreateLayoutRequest_name = &stI6d
+var CreateLayoutRequest_content = &sYQsU
+
+var CreateLayoutResponse = &stSbx
+var CreateLayoutResponse_layoutId = &s2wdc
+var CreateLayoutResponse_layoutArn = &sHlr5
+
+var CreateRelatedItemRequest = &sFdLZ
+var CreateRelatedItemRequest_domainId = &sjMcz
+var CreateRelatedItemRequest_caseId = &sLFVy
+var CreateRelatedItemRequest_type = &shuR9
+var CreateRelatedItemRequest_content = &s3y3h
+var CreateRelatedItemRequest_performedBy = &smzBr
+var CreateRelatedItemRequest_identifierType = &suENg
+
+var CreateRelatedItemResponse = &sAWUk
+var CreateRelatedItemResponse_relatedItemId = &s0Wj1
+var CreateRelatedItemResponse_relatedItemArn = &sgYQz
+
+var CreateTemplateRequest = &soLeK
+var CreateTemplateRequest_domainId = &sooiP
+var CreateTemplateRequest_name = &so055
+var CreateTemplateRequest_description = &sEsxG
+var CreateTemplateRequest_layoutConfiguration = &ssWVT
+var CreateTemplateRequest_requiredFields = &soluF
+var CreateTemplateRequest_status = &sgOcq
+var CreateTemplateRequest_rules = &sBhxp
+var CreateTemplateRequest_tagPropagationConfigurations = &suLA9
+
+var CreateTemplateResponse = &sdbOF
+var CreateTemplateResponse_templateId = &s2GLW
+var CreateTemplateResponse_templateArn = &sjo5v
+
+var DeleteCaseRequest = &sqUVW
+var DeleteCaseRequest_domainId = &sZwg1
+var DeleteCaseRequest_caseId = &sY44q
+var DeleteCaseRequest_identifierType = &sKUjh
+
+var DeleteCaseResponse = &sE9r5
+
+var DeleteCaseRuleRequest = &sw6ri
+var DeleteCaseRuleRequest_domainId = &siVWv
+var DeleteCaseRuleRequest_caseRuleId = &scRgb
+var DeleteCaseRuleRequest_identifierType = &seKbk
+
+var DeleteCaseRuleResponse = &svSTI
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_domainId = &sWU6U
+
+var DeleteDomainResponse = &sM4bT
+
+var DeleteFieldRequest = &sJ4yn
+var DeleteFieldRequest_domainId = &s59Pq
+var DeleteFieldRequest_fieldId = &sCTgO
+var DeleteFieldRequest_identifierType = &ssQuZ
+
+var DeleteFieldResponse = &suQxY
+
+var DeleteLayoutRequest = &swbmo
+var DeleteLayoutRequest_domainId = &sRIGp
+var DeleteLayoutRequest_layoutId = &s5oJd
+var DeleteLayoutRequest_identifierType = &sbyYh
+
+var DeleteLayoutResponse = &ssVLc
+
+var DeleteRelatedItemRequest = &sEuy4
+var DeleteRelatedItemRequest_domainId = &sHmWV
+var DeleteRelatedItemRequest_caseId = &s7ybF
+var DeleteRelatedItemRequest_relatedItemId = &s5y7x
+var DeleteRelatedItemRequest_identifierType = &s6Pjl
+
+var DeleteRelatedItemResponse = &sBjCV
+
+var DeleteTemplateRequest = &s1A9Y
+var DeleteTemplateRequest_domainId = &swdeV
+var DeleteTemplateRequest_templateId = &smwsv
+var DeleteTemplateRequest_identifierType = &sTwdh
+
+var DeleteTemplateResponse = &szBiN
+
+var GetCaseAuditEventsRequest = &sNlPV
+var GetCaseAuditEventsRequest_caseId = &smerV
+var GetCaseAuditEventsRequest_domainId = &sbtN0
+var GetCaseAuditEventsRequest_maxResults = &sGJre
+var GetCaseAuditEventsRequest_nextToken = &sGZgB
+
+var GetCaseAuditEventsResponse = &seoK5
+var GetCaseAuditEventsResponse_nextToken = &skztp
+var GetCaseAuditEventsResponse_auditEvents = &soUGZ
+
+var GetCaseEventConfigurationRequest = &s9Fne
+var GetCaseEventConfigurationRequest_domainId = &sBD3s
+
+var GetCaseEventConfigurationResponse = &sUVsm
+var GetCaseEventConfigurationResponse_eventBridge = &sjsvC
+
+var GetCaseRequest = &sV4g9
+var GetCaseRequest_caseId = &skhDC
+var GetCaseRequest_domainId = &sMnm3
+var GetCaseRequest_fields = &s7II1
+var GetCaseRequest_nextToken = &ssdFW
+var GetCaseRequest_identifierType = &svM56
+
+var GetCaseResponse = &soL8L
+var GetCaseResponse_fields = &sRwRe
+var GetCaseResponse_templateId = &sCybW
+var GetCaseResponse_nextToken = &s0MP7
+var GetCaseResponse_tags = &sF1fL
+
+var GetDomainRequest = &sa0O4
+var GetDomainRequest_domainId = &snuYk
+
+var GetDomainResponse = &szDOn
+var GetDomainResponse_domainId = &sHNKO
+var GetDomainResponse_domainArn = &s6lUW
+var GetDomainResponse_name = &smlet
+var GetDomainResponse_createdTime = &sEDG1
+var GetDomainResponse_domainStatus = &s7BAi
+var GetDomainResponse_tags = &sGIj6
+
+var GetLayoutRequest = &szRdv
+var GetLayoutRequest_domainId = &seQyn
+var GetLayoutRequest_layoutId = &sn1Py
+var GetLayoutRequest_identifierType = &s59EB
+
+var GetLayoutResponse = &skZtg
+var GetLayoutResponse_layoutId = &si4qU
+var GetLayoutResponse_layoutArn = &sIaLS
+var GetLayoutResponse_name = &sDDAq
+var GetLayoutResponse_content = &s7RoP
+var GetLayoutResponse_tags = &srYzZ
+var GetLayoutResponse_deleted = &sipNW
+var GetLayoutResponse_createdTime = &sxZKh
+var GetLayoutResponse_lastModifiedTime = &s0HEL
+
+var GetMergeCasesStatusRequest = &sdQqU
+var GetMergeCasesStatusRequest_domainId = &seqe2
+var GetMergeCasesStatusRequest_caseId = &sHJGq
+
+var GetMergeCasesStatusResponse = &s5kjO
+var GetMergeCasesStatusResponse_status = &sbnta
+var GetMergeCasesStatusResponse_primaryCaseId = &seD5D
+var GetMergeCasesStatusResponse_secondaryCaseIds = &s9YKr
+
+var GetTemplateRequest = &slvmb
+var GetTemplateRequest_domainId = &sqI9e
+var GetTemplateRequest_templateId = &sXCsH
+var GetTemplateRequest_identifierType = &sVb38
+
+var GetTemplateResponse = &sCmlB
+var GetTemplateResponse_templateId = &sfBCx
+var GetTemplateResponse_templateArn = &sAo9S
+var GetTemplateResponse_name = &sG9Fq
+var GetTemplateResponse_description = &sr40D
+var GetTemplateResponse_layoutConfiguration = &ssM7N
+var GetTemplateResponse_requiredFields = &sPkYe
+var GetTemplateResponse_tags = &sNKeR
+var GetTemplateResponse_status = &sDq4C
+var GetTemplateResponse_deleted = &sqcuE
+var GetTemplateResponse_createdTime = &seScC
+var GetTemplateResponse_lastModifiedTime = &saESS
+var GetTemplateResponse_rules = &sL4qc
+var GetTemplateResponse_tagPropagationConfigurations = &sKr0X
+
+var ListCaseRulesRequest = &shSds
+var ListCaseRulesRequest_domainId = &slVw5
+var ListCaseRulesRequest_maxResults = &sCTbZ
+var ListCaseRulesRequest_nextToken = &sPBOw
+
+var ListCaseRulesResponse = &suiDm
+var ListCaseRulesResponse_caseRules = &sMbm8
+var ListCaseRulesResponse_nextToken = &spJf8
+
+var ListCasesForContactRequest = &s9apZ
+var ListCasesForContactRequest_domainId = &soKSR
+var ListCasesForContactRequest_contactArn = &s5ozO
+var ListCasesForContactRequest_maxResults = &sRFpx
+var ListCasesForContactRequest_nextToken = &si1as
+
+var ListCasesForContactResponse = &sF7c6
+var ListCasesForContactResponse_cases = &s9toz
+var ListCasesForContactResponse_nextToken = &swLMB
+
+var ListDomainsRequest = &sigLE
+var ListDomainsRequest_maxResults = &sUzVT
+var ListDomainsRequest_nextToken = &sAWZj
+
+var ListDomainsResponse = &sVsng
+var ListDomainsResponse_domains = &saVoT
+var ListDomainsResponse_nextToken = &slzsa
+
+var ListFieldOptionsRequest = &sj0PL
+var ListFieldOptionsRequest_domainId = &s3Ib8
+var ListFieldOptionsRequest_fieldId = &siy09
+var ListFieldOptionsRequest_maxResults = &s0vX7
+var ListFieldOptionsRequest_nextToken = &sGwYj
+var ListFieldOptionsRequest_values = &s1sq6
+
+var ListFieldOptionsResponse = &siDCP
+var ListFieldOptionsResponse_options = &sFFO6
+var ListFieldOptionsResponse_nextToken = &sz0F7
+
+var ListFieldsRequest = &ssO1k
+var ListFieldsRequest_domainId = &sGREX
+var ListFieldsRequest_maxResults = &slmc1
+var ListFieldsRequest_nextToken = &se0YN
+
+var ListFieldsResponse = &sjbtM
+var ListFieldsResponse_fields = &sSgGH
+var ListFieldsResponse_nextToken = &slK31
+
+var ListLayoutsRequest = &s9NCv
+var ListLayoutsRequest_domainId = &siqj8
+var ListLayoutsRequest_maxResults = &s5mXA
+var ListLayoutsRequest_nextToken = &sUwur
+
+var ListLayoutsResponse = &sb0bn
+var ListLayoutsResponse_layouts = &sp9qU
+var ListLayoutsResponse_nextToken = &sUdGS
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTemplatesRequest = &sex4v
+var ListTemplatesRequest_domainId = &sIiEW
+var ListTemplatesRequest_maxResults = &sQCuX
+var ListTemplatesRequest_nextToken = &sLaFH
+var ListTemplatesRequest_status = &sSeZj
+
+var ListTemplatesResponse = &saDkT
+var ListTemplatesResponse_templates = &sdO9H
+var ListTemplatesResponse_nextToken = &satiN
+
+var PutCaseEventConfigurationRequest = &snC9I
+var PutCaseEventConfigurationRequest_domainId = &sZjn1
+var PutCaseEventConfigurationRequest_eventBridge = &sptP3
+
+var PutCaseEventConfigurationResponse = &s6m5x
+
+var SearchAllRelatedItemsRequest = &sljp5
+var SearchAllRelatedItemsRequest_domainId = &sfioN
+var SearchAllRelatedItemsRequest_maxResults = &stz2y
+var SearchAllRelatedItemsRequest_nextToken = &sGE8p
+var SearchAllRelatedItemsRequest_filters = &sT8Cs
+var SearchAllRelatedItemsRequest_sorts = &shWm5
+
+var SearchAllRelatedItemsResponse = &sY30p
+var SearchAllRelatedItemsResponse_nextToken = &s3C4N
+var SearchAllRelatedItemsResponse_relatedItems = &snTcS
+
+var SearchCasesRequest = &seAMR
+var SearchCasesRequest_domainId = &ssBbN
+var SearchCasesRequest_maxResults = &sSpbV
+var SearchCasesRequest_nextToken = &suIY1
+var SearchCasesRequest_searchTerm = &sEt3T
+var SearchCasesRequest_filter = &s1khI
+var SearchCasesRequest_sorts = &srKmg
+var SearchCasesRequest_fields = &syd1p
+
+var SearchCasesResponse = &s997N
+var SearchCasesResponse_nextToken = &s8p1T
+var SearchCasesResponse_cases = &svb72
+var SearchCasesResponse_totalCount = &s8EiB
+
+var SearchRelatedItemsRequest = &slYkS
+var SearchRelatedItemsRequest_domainId = &scvA4
+var SearchRelatedItemsRequest_caseId = &sP4Zk
+var SearchRelatedItemsRequest_maxResults = &sphzw
+var SearchRelatedItemsRequest_nextToken = &sexKY
+var SearchRelatedItemsRequest_filters = &siX6Q
+var SearchRelatedItemsRequest_identifierType = &spWTt
+
+var SearchRelatedItemsResponse = &s9UbB
+var SearchRelatedItemsResponse_nextToken = &s2gne
+var SearchRelatedItemsResponse_relatedItems = &sSieo
+
+var StartMergeCasesRequest = &s93md
+var StartMergeCasesRequest_domainId = &s953b
+var StartMergeCasesRequest_caseId = &sPnkL
+var StartMergeCasesRequest_secondaryCaseIds = &sLqeU
+var StartMergeCasesRequest_fieldsConfiguration = &sq65L
+var StartMergeCasesRequest_relatedItemsConfiguration = &sNgee
+var StartMergeCasesRequest_performedBy = &sJktM
+
+var StartMergeCasesResponse = &soK50
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateCaseRequest = &sM6k9
+var UpdateCaseRequest_domainId = &s8Fre
+var UpdateCaseRequest_caseId = &sc421
+var UpdateCaseRequest_fields = &sZjYt
+var UpdateCaseRequest_performedBy = &sZkqy
+var UpdateCaseRequest_customerId = &sxY0t
+var UpdateCaseRequest_title = &sTtqO
+var UpdateCaseRequest_status = &smpjz
+var UpdateCaseRequest_identifierType = &smhVo
+
+var UpdateCaseResponse = &sdb2Y
+
+var UpdateCaseRuleRequest = &sNdPu
+var UpdateCaseRuleRequest_domainId = &sPPIz
+var UpdateCaseRuleRequest_caseRuleId = &s1RI6
+var UpdateCaseRuleRequest_name = &sX9gH
+var UpdateCaseRuleRequest_description = &sjjzf
+var UpdateCaseRuleRequest_rule = &sxxuu
+var UpdateCaseRuleRequest_identifierType = &sM0IM
+
+var UpdateCaseRuleResponse = &sK2Jv
+
+var UpdateFieldRequest = &ssJie
+var UpdateFieldRequest_domainId = &sKfN1
+var UpdateFieldRequest_fieldId = &s9wp4
+var UpdateFieldRequest_name = &stBZ0
+var UpdateFieldRequest_description = &s7zTj
+var UpdateFieldRequest_attributes = &sbAdU
+var UpdateFieldRequest_identifierType = &sC6fP
+
+var UpdateFieldResponse = &sLJ4R
+
+var UpdateLayoutRequest = &s7JpG
+var UpdateLayoutRequest_domainId = &sUPxt
+var UpdateLayoutRequest_layoutId = &sCiZS
+var UpdateLayoutRequest_name = &sgcpA
+var UpdateLayoutRequest_content = &sQUm6
+var UpdateLayoutRequest_identifierType = &segAz
+
+var UpdateLayoutResponse = &smL8c
+
+var UpdateRelatedItemRequest = &sb63Q
+var UpdateRelatedItemRequest_domainId = &sjw4A
+var UpdateRelatedItemRequest_caseId = &s4yaX
+var UpdateRelatedItemRequest_relatedItemId = &sgDX6
+var UpdateRelatedItemRequest_content = &sYjGF
+var UpdateRelatedItemRequest_performedBy = &sFrU7
+var UpdateRelatedItemRequest_identifierType = &sjjYz
+
+var UpdateRelatedItemResponse = &sleFH
+var UpdateRelatedItemResponse_relatedItemId = &s1o6O
+var UpdateRelatedItemResponse_relatedItemArn = &sZebA
+var UpdateRelatedItemResponse_type = &skSde
+var UpdateRelatedItemResponse_content = &sYv9W
+var UpdateRelatedItemResponse_associationTime = &sawFi
+var UpdateRelatedItemResponse_tags = &sRAX8
+var UpdateRelatedItemResponse_lastUpdatedUser = &sHqws
+var UpdateRelatedItemResponse_createdBy = &s0KY7
+
+var UpdateTemplateRequest = &sgJlJ
+var UpdateTemplateRequest_domainId = &s1Hb0
+var UpdateTemplateRequest_templateId = &soU8G
+var UpdateTemplateRequest_name = &sr9F6
+var UpdateTemplateRequest_description = &sSQKu
+var UpdateTemplateRequest_layoutConfiguration = &s6aaW
+var UpdateTemplateRequest_requiredFields = &sjkC9
+var UpdateTemplateRequest_status = &sYRPX
+var UpdateTemplateRequest_rules = &skG4N
+var UpdateTemplateRequest_tagPropagationConfigurations = &sSRip
+var UpdateTemplateRequest_identifierType = &sR5ng
+
+var UpdateTemplateResponse = &sK3Yb
+
+var AmazonConnectCases = &smithy.ServiceSchema{Schema: &sQSGR, Version: "2022-10-03"}

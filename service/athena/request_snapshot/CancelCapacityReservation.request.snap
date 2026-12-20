@@ -1,6 +1,3 @@
-POST /
+POST /capacity-reservations/__Name__/cancel
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.CancelCapacityReservation
 
-{"Name":"__Name__"}

@@ -824,6 +824,62 @@ func TestUpdateResponseSnapshot_AdminListUserAuthEvents(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AdminListUserSessions(t *testing.T) {
+	want := &AdminListUserSessionsOutput{
+		Sessions: []types.SessionDescriptionType{
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.AdminListUserSessions, schemas.AdminListUserSessionsResponse, schemas.AdminListUserSessionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AdminListUserSessions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AdminRemoveUserFromGroup(t *testing.T) {
 	want := &AdminRemoveUserFromGroupOutput{}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -886,6 +942,10 @@ func TestUpdateResponseSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 				DeviceGroupKey: ptr.String("__DeviceGroupKey__"),
 			},
 		},
+		AvailableChallenges: []types.ChallengeNameType{
+			types.ChallengeNameType("SMS_MFA"),
+			types.ChallengeNameType("SMS_MFA"),
+		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
 	opSchema := smithy.NewOperationSchema(schemas.AdminRespondToAuthChallenge, schemas.AdminRespondToAuthChallengeResponse, schemas.AdminRespondToAuthChallengeResponse)
@@ -903,6 +963,28 @@ func TestUpdateResponseSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("AdminRespondToAuthChallenge.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AdminRevokeUserSession(t *testing.T) {
+	want := &AdminRevokeUserSessionOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.AdminRevokeUserSession, schemas.AdminRevokeUserSessionResponse, schemas.AdminRevokeUserSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AdminRevokeUserSession.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1086,6 +1168,49 @@ func TestUpdateResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelPointInTimeRecovery(t *testing.T) {
+	want := &CancelPointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelPointInTimeRecovery, schemas.CancelPointInTimeRecoveryResponse, schemas.CancelPointInTimeRecoveryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelPointInTimeRecovery.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ChangePassword(t *testing.T) {
 	want := &ChangePasswordOutput{}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -1200,6 +1325,42 @@ func TestUpdateResponseSnapshot_ConfirmSignUp(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateCIMDPolicy(t *testing.T) {
+	want := &CreateCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCIMDPolicy, schemas.CreateCIMDPolicyResponse, schemas.CreateCIMDPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateCIMDPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateGroup(t *testing.T) {
 	want := &CreateGroupOutput{
 		Group: &types.GroupType{
@@ -1247,6 +1408,9 @@ func TestUpdateResponseSnapshot_CreateIdentityProvider(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1335,6 +1499,7 @@ func TestUpdateResponseSnapshot_CreateResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -1598,6 +1763,22 @@ func TestUpdateResponseSnapshot_CreateUserPool(t *testing.T) {
 					CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 				},
 			},
+			DcrConfiguration: &types.DcrConfigurationType{
+				EnableStatus:   types.StatusType("Enabled"),
+				OpenDcrEnabled: true,
+				AuthenticatedGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				OpenDcrGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				AllowedScopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			UsernameConfiguration: &types.UsernameConfigurationType{
 				CaseSensitive: ptr.Bool(true),
 			},
@@ -1621,6 +1802,11 @@ func TestUpdateResponseSnapshot_CreateUserPool(t *testing.T) {
 			},
 			IssuerConfiguration: &types.IssuerConfigurationType{
 				Type: types.IssuerType("ORIGINAL"),
+			},
+			AcrConfiguration: map[string]types.AcrLevelConfigType{
+				"key0": {
+					AcrValue: ptr.String("__AcrValue__"),
+				},
 			},
 		},
 	}
@@ -1651,6 +1837,7 @@ func TestUpdateResponseSnapshot_CreateUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -1710,6 +1897,7 @@ func TestUpdateResponseSnapshot_CreateUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -1788,6 +1976,28 @@ func TestUpdateResponseSnapshot_CreateUserPoolReplica(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateUserPoolReplica.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteCIMDPolicy(t *testing.T) {
+	want := &DeleteCIMDPolicyOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteCIMDPolicy, schemas.DeleteCIMDPolicyResponse, schemas.DeleteCIMDPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteCIMDPolicy.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2085,6 +2295,42 @@ func TestUpdateResponseSnapshot_DeleteWebAuthnCredential(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeCIMDPolicy(t *testing.T) {
+	want := &DescribeCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeCIMDPolicy, schemas.DescribeCIMDPolicyResponse, schemas.DescribeCIMDPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeCIMDPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeIdentityProvider(t *testing.T) {
 	want := &DescribeIdentityProviderOutput{
 		IdentityProvider: &types.IdentityProviderType{
@@ -2100,6 +2346,9 @@ func TestUpdateResponseSnapshot_DescribeIdentityProvider(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2219,6 +2468,49 @@ func TestUpdateResponseSnapshot_DescribeManagedLoginBrandingByClient(t *testing.
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribePointInTimeRecovery(t *testing.T) {
+	want := &DescribePointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.DescribePointInTimeRecovery, schemas.DescribePointInTimeRecoveryResponse, schemas.DescribePointInTimeRecoveryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribePointInTimeRecovery.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeResourceServer(t *testing.T) {
 	want := &DescribeResourceServerOutput{
 		ResourceServer: &types.ResourceServerType{
@@ -2235,6 +2527,7 @@ func TestUpdateResponseSnapshot_DescribeResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -2617,6 +2910,22 @@ func TestUpdateResponseSnapshot_DescribeUserPool(t *testing.T) {
 					CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 				},
 			},
+			DcrConfiguration: &types.DcrConfigurationType{
+				EnableStatus:   types.StatusType("Enabled"),
+				OpenDcrEnabled: true,
+				AuthenticatedGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				OpenDcrGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				AllowedScopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			UsernameConfiguration: &types.UsernameConfigurationType{
 				CaseSensitive: ptr.Bool(true),
 			},
@@ -2640,6 +2949,11 @@ func TestUpdateResponseSnapshot_DescribeUserPool(t *testing.T) {
 			},
 			IssuerConfiguration: &types.IssuerConfigurationType{
 				Type: types.IssuerType("ORIGINAL"),
+			},
+			AcrConfiguration: map[string]types.AcrLevelConfigType{
+				"key0": {
+					AcrValue: ptr.String("__AcrValue__"),
+				},
 			},
 		},
 	}
@@ -2670,6 +2984,7 @@ func TestUpdateResponseSnapshot_DescribeUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -2729,6 +3044,7 @@ func TestUpdateResponseSnapshot_DescribeUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -2900,6 +3216,37 @@ func TestUpdateResponseSnapshot_GetClientToken(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetDerivedToken(t *testing.T) {
+	want := &GetDerivedTokenOutput{
+		IssuedToken:     ptr.String("__IssuedToken__"),
+		IssuedTokenType: types.IssuedTokenTypeIdentifierType("ACCESS_TOKEN"),
+		TokenType:       types.OAuthTokenTypeType("Bearer"),
+		ExpiresIn:       1,
+		Scopes: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.GetDerivedToken, schemas.GetDerivedTokenResponse, schemas.GetDerivedTokenResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDerivedToken.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetDevice(t *testing.T) {
 	want := &GetDeviceOutput{
 		Device: &types.DeviceType{
@@ -2986,6 +3333,9 @@ func TestUpdateResponseSnapshot_GetIdentityProviderByIdentifier(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3298,6 +3648,34 @@ func TestUpdateResponseSnapshot_GetUserAuthFactors(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetUserPoolClientSessionConfiguration(t *testing.T) {
+	want := &GetUserPoolClientSessionConfigurationOutput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		SSOSession: &types.ClientSSOSessionConfigType{
+			MaxValidityMinutes: ptr.Int32(1),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.GetUserPoolClientSessionConfiguration, schemas.GetUserPoolClientSessionConfigurationResponse, schemas.GetUserPoolClientSessionConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetUserPoolClientSessionConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 	want := &GetUserPoolMfaConfigOutput{
 		SmsMfaConfiguration: &types.SmsMfaConfigType{
@@ -3347,6 +3725,34 @@ func TestUpdateResponseSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetUserPoolMfaConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetUserPoolSessionConfiguration(t *testing.T) {
+	want := &GetUserPoolSessionConfigurationOutput{
+		UserPoolId:          ptr.String("__UserPoolId__"),
+		UserSessionTracking: types.UserSessionTrackingType("ENABLED"),
+		TokenSession: &types.UserPoolTokenSessionConfigType{
+			MaxPerUser: ptr.Int32(1),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.GetUserPoolSessionConfiguration, schemas.GetUserPoolSessionConfigurationResponse, schemas.GetUserPoolSessionConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetUserPoolSessionConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3412,6 +3818,127 @@ func TestUpdateResponseSnapshot_InitiateAuth(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("InitiateAuth.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_InitiatePointInTimeRecovery(t *testing.T) {
+	want := &InitiatePointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.InitiatePointInTimeRecovery, schemas.InitiatePointInTimeRecoveryResponse, schemas.InitiatePointInTimeRecoveryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("InitiatePointInTimeRecovery.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListCIMDPolicies(t *testing.T) {
+	want := &ListCIMDPoliciesOutput{
+		NextToken: ptr.String("__NextToken__"),
+		CIMDPolicies: []types.CIMDPolicySummaryType{
+			{
+				CIMDPolicyId:     ptr.String("__CIMDPolicyId__"),
+				ClientId:         ptr.String("__ClientId__"),
+				PolicyName:       ptr.String("__PolicyName__"),
+				CacheDuration:    ptr.Int32(1),
+				CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CIMDPolicyId:     ptr.String("__CIMDPolicyId__"),
+				ClientId:         ptr.String("__ClientId__"),
+				PolicyName:       ptr.String("__PolicyName__"),
+				CacheDuration:    ptr.Int32(1),
+				CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListCIMDPolicies, schemas.ListCIMDPoliciesResponse, schemas.ListCIMDPoliciesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListCIMDPolicies.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListClientMetadataURLs(t *testing.T) {
+	want := &ListClientMetadataURLsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		ClientMetadataURLs: []types.ClientMetadataURLType{
+			{
+				URL:            ptr.String("__URL__"),
+				CachedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				URL:            ptr.String("__URL__"),
+				CachedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListClientMetadataURLs, schemas.ListClientMetadataURLsResponse, schemas.ListClientMetadataURLsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListClientMetadataURLs.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3556,6 +4083,42 @@ func TestUpdateResponseSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListPointInTimeRecoveries(t *testing.T) {
+	want := &ListPointInTimeRecoveriesOutput{
+		Restorations: []types.RestorationDescriptionType{
+			{
+				RestoreId:        ptr.String("__RestoreId__"),
+				RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+				RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				RestoreId:        ptr.String("__RestoreId__"),
+				RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+				RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListPointInTimeRecoveries, schemas.ListPointInTimeRecoveriesResponse, schemas.ListPointInTimeRecoveriesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPointInTimeRecoveries.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListResourceServers(t *testing.T) {
 	want := &ListResourceServersOutput{
 		ResourceServers: []types.ResourceServerType{
@@ -3573,6 +4136,7 @@ func TestUpdateResponseSnapshot_ListResourceServers(t *testing.T) {
 						ScopeDescription: ptr.String("__ScopeDescription__"),
 					},
 				},
+				ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 			},
 			{
 				UserPoolId: ptr.String("__UserPoolId__"),
@@ -3588,6 +4152,7 @@ func TestUpdateResponseSnapshot_ListResourceServers(t *testing.T) {
 						ScopeDescription: ptr.String("__ScopeDescription__"),
 					},
 				},
+				ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3952,6 +4517,62 @@ func TestUpdateResponseSnapshot_ListUserPools(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListUserSessions(t *testing.T) {
+	want := &ListUserSessionsOutput{
+		Sessions: []types.SessionDescriptionType{
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.ListUserSessions, schemas.ListUserSessionsResponse, schemas.ListUserSessionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListUserSessions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListUsers(t *testing.T) {
 	want := &ListUsersOutput{
 		Users: []types.UserType{
@@ -4206,6 +4827,10 @@ func TestUpdateResponseSnapshot_RespondToAuthChallenge(t *testing.T) {
 				DeviceGroupKey: ptr.String("__DeviceGroupKey__"),
 			},
 		},
+		AvailableChallenges: []types.ChallengeNameType{
+			types.ChallengeNameType("SMS_MFA"),
+			types.ChallengeNameType("SMS_MFA"),
+		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
 	opSchema := smithy.NewOperationSchema(schemas.RespondToAuthChallenge, schemas.RespondToAuthChallengeResponse, schemas.RespondToAuthChallengeResponse)
@@ -4245,6 +4870,28 @@ func TestUpdateResponseSnapshot_RevokeToken(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("RevokeToken.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RevokeUserSession(t *testing.T) {
+	want := &RevokeUserSessionOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.RevokeUserSession, schemas.RevokeUserSessionResponse, schemas.RevokeUserSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RevokeUserSession.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4440,6 +5087,34 @@ func TestUpdateResponseSnapshot_SetUserMFAPreference(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_SetUserPoolClientSessionConfiguration(t *testing.T) {
+	want := &SetUserPoolClientSessionConfigurationOutput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		SSOSession: &types.ClientSSOSessionConfigType{
+			MaxValidityMinutes: ptr.Int32(1),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.SetUserPoolClientSessionConfiguration, schemas.SetUserPoolClientSessionConfigurationResponse, schemas.SetUserPoolClientSessionConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SetUserPoolClientSessionConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	want := &SetUserPoolMfaConfigOutput{
 		SmsMfaConfiguration: &types.SmsMfaConfigType{
@@ -4493,6 +5168,34 @@ func TestUpdateResponseSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_SetUserPoolSessionConfiguration(t *testing.T) {
+	want := &SetUserPoolSessionConfigurationOutput{
+		UserPoolId:          ptr.String("__UserPoolId__"),
+		UserSessionTracking: types.UserSessionTrackingType("ENABLED"),
+		TokenSession: &types.UserPoolTokenSessionConfigType{
+			MaxPerUser: ptr.Int32(1),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.SetUserPoolSessionConfiguration, schemas.SetUserPoolSessionConfigurationResponse, schemas.SetUserPoolSessionConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SetUserPoolSessionConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_SetUserSettings(t *testing.T) {
 	want := &SetUserSettingsOutput{}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -4542,6 +5245,49 @@ func TestUpdateResponseSnapshot_SignUp(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("SignUp.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartPointInTimeRecovery(t *testing.T) {
+	want := &StartPointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.StartPointInTimeRecovery, schemas.StartPointInTimeRecoveryResponse, schemas.StartPointInTimeRecoveryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartPointInTimeRecovery.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4714,6 +5460,64 @@ func TestUpdateResponseSnapshot_UpdateAuthEventFeedback(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateCIMDPolicy(t *testing.T) {
+	want := &UpdateCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateCIMDPolicy, schemas.UpdateCIMDPolicyResponse, schemas.UpdateCIMDPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateCIMDPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateClientMetadataURLState(t *testing.T) {
+	want := &UpdateClientMetadataURLStateOutput{}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateClientMetadataURLState, schemas.UpdateClientMetadataURLStateResponse, schemas.UpdateClientMetadataURLStateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateClientMetadataURLState.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateDeviceStatus(t *testing.T) {
 	want := &UpdateDeviceStatusOutput{}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -4783,6 +5587,9 @@ func TestUpdateResponseSnapshot_UpdateIdentityProvider(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -4904,6 +5711,7 @@ func TestUpdateResponseSnapshot_UpdateResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -5026,6 +5834,7 @@ func TestUpdateResponseSnapshot_UpdateUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -5085,6 +5894,7 @@ func TestUpdateResponseSnapshot_UpdateUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
@@ -5260,6 +6070,31 @@ func TestUpdateResponseSnapshot_Error_AliasExistsException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("AliasExistsException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_CachedCIMDURLDoesNotExistException(t *testing.T) {
+	want := &types.CachedCIMDURLDoesNotExistException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateClientMetadataURLState, schemas.CachedCIMDURLDoesNotExistException, schemas.CachedCIMDURLDoesNotExistException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("CachedCIMDURLDoesNotExistException.error", 404, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5444,7 +6279,7 @@ func TestUpdateResponseSnapshot_Error_FeatureUnavailableInTierException(t *testi
 		Message: ptr.String("__Message__"),
 	}
 	proto := awsjson.New11(schemas.AWSCognitoIdentityProviderService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateUserPool, schemas.FeatureUnavailableInTierException, schemas.FeatureUnavailableInTierException)
+	opSchema := smithy.NewOperationSchema(schemas.AdminInitiateAuth, schemas.FeatureUnavailableInTierException, schemas.FeatureUnavailableInTierException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

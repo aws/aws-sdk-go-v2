@@ -55,6 +55,8 @@ type ListDevicesInput struct {
 	//
 	//   - FORM_FACTOR: The device form factor. Valid values are PHONE or TABLET.
 	//
+	//   - DEVICE_TYPE: The device type. Valid values are PHYSICAL or VIRTUAL.
+	//
 	//   - MANUFACTURER: The device manufacturer (for example, Apple).
 	//
 	//   - REMOTE_ACCESS_ENABLED: Whether the device is enabled for remote access.
@@ -114,7 +116,9 @@ func (v *ListDevicesInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.ListDevicesRequest_arn, *v.Arn)
 	}
-	serializeDeviceFilters(s, schemas.ListDevicesRequest_filters, v.Filters)
+	if v.Filters != nil {
+		serializeDeviceFilters(s, schemas.ListDevicesRequest_filters, v.Filters)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListDevicesRequest_nextToken, *v.NextToken)
 	}
@@ -144,7 +148,9 @@ func (v *ListDevicesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListDevicesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDevices(s, schemas.ListDevicesResult_devices, v.Devices)
+	if v.Devices != nil {
+		serializeDevices(s, schemas.ListDevicesResult_devices, v.Devices)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListDevicesResult_nextToken, *v.NextToken)
 	}

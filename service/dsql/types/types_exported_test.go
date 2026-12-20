@@ -5,7 +5,66 @@ package types_test
 import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/dsql/types"
+	"time"
 )
+
+func ExampleClusterSource_outputUsage() {
+	var union types.ClusterSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ClusterSourceMemberPointInTime:
+		_ = v.Value // Value is types.PointInTimeSource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PointInTimeSource
+
+func ExampleClusterSourceDetails_outputUsage() {
+	var union types.ClusterSourceDetails
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ClusterSourceDetailsMemberPointInTime:
+		_ = v.Value // Value is types.PointInTimeSourceDetails
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PointInTimeSourceDetails
+
+func ExamplePointInTimeTarget_outputUsage() {
+	var union types.PointInTimeTarget
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PointInTimeTargetMemberTimespec:
+		_ = v.Value // Value is types.Timespec
+
+	case *types.PointInTimeTargetMemberTimestamp:
+		_ = v.Value // Value is time.Time
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.Timespec
+var _ *time.Time
 
 func ExampleTargetDefinition_outputUsage() {
 	var union types.TargetDefinition

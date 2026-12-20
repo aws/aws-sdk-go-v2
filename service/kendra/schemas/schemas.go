@@ -4,8666 +4,6860 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateEntitiesToExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociateEntitiesToExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociatePersonasToEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociatePersonasToEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDeleteDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteDocument",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchDeleteFeaturedResultsSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteFeaturedResultsSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetDocumentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchGetDocumentStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchPutDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchPutDocument",
-}, smithy.ShapeTypeOperation, 0)
-
-var ClearQuerySuggestions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClearQuerySuggestions",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAccessControlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateAccessControlConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFaq = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFaq",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateFeaturedResultsSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFeaturedResultsSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateQuerySuggestionsBlockList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateQuerySuggestionsBlockList",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateThesaurus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateThesaurus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAccessControlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteAccessControlConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteFaq = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteFaq",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeletePrincipalMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeletePrincipalMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteQuerySuggestionsBlockList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteQuerySuggestionsBlockList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteThesaurus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteThesaurus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccessControlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeAccessControlConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFaq = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFaq",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeFeaturedResultsSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFeaturedResultsSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribePrincipalMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribePrincipalMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeQuerySuggestionsBlockList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsBlockList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeQuerySuggestionsConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeThesaurus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeThesaurus",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateEntitiesFromExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociateEntitiesFromExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociatePersonasFromEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociatePersonasFromEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetQuerySuggestions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetQuerySuggestions",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetSnapshots",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccessControlConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListAccessControlConfigurations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSources",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDataSourceSyncJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSourceSyncJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEntityPersonas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListEntityPersonas",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExperienceEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperienceEntities",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExperiences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperiences",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFaqs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFaqs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFeaturedResultsSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFeaturedResultsSets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGroupsOlderThanOrderingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListGroupsOlderThanOrderingId",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListIndices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListIndices",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListQuerySuggestionsBlockLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListQuerySuggestionsBlockLists",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListThesauri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListThesauri",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutPrincipalMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PutPrincipalMapping",
-}, smithy.ShapeTypeOperation, 0)
-
-var Query = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Query",
-}, smithy.ShapeTypeOperation, 0)
-
-var Retrieve = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Retrieve",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDataSourceSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StartDataSourceSyncJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopDataSourceSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StopDataSourceSyncJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var SubmitFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SubmitFeedback",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccessControlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateAccessControlConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateDataSource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateExperience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateExperience",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateFeaturedResultsSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateFeaturedResultsSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateIndex",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateQuerySuggestionsBlockList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateQuerySuggestionsBlockList",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateQuerySuggestionsConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateQuerySuggestionsConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateThesaurus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateThesaurus",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSKendraFrontendService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AWSKendraFrontendService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSKendraFrontendService = smithy.NewServiceSchema(_AWSKendraFrontendService, "2019-02-03")
-
-var _AccessControlConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessControlConfigurationId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessControlConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessControlConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var AccessControlConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessControlConfigurationSummary",
-}, smithy.ShapeTypeStructure, 1)
-var AccessControlConfigurationSummary_Id *smithy.Schema
-
-var _AccessControlConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessControlConfigurationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AccessControlConfigurationSummaryList_member *smithy.Schema
-
-var AccessControlListConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessControlListConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AccessControlListConfiguration_KeyPath *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AclConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AclConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AclConfiguration_AllowedGroupsColumnName *smithy.Schema
-
-var AdditionalResultAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AdditionalResultAttribute",
-}, smithy.ShapeTypeStructure, 3)
-var AdditionalResultAttribute_Key *smithy.Schema
-
-var AdditionalResultAttribute_ValueType *smithy.Schema
-
-var AdditionalResultAttribute_Value *smithy.Schema
-
-var _AdditionalResultAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AdditionalResultAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalResultAttributeList_member *smithy.Schema
-
-var AdditionalResultAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AdditionalResultAttributeValue",
-}, smithy.ShapeTypeStructure, 1)
-var AdditionalResultAttributeValue_TextWithHighlightsValue *smithy.Schema
-
-var AdditionalResultAttributeValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AdditionalResultAttributeValueType",
-}, smithy.ShapeTypeEnum, 1)
-var AdditionalResultAttributeValueType_TEXT_WITH_HIGHLIGHTS_VALUE *smithy.Schema
-
-var AlfrescoConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AlfrescoConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var AlfrescoConfiguration_SiteUrl *smithy.Schema
-
-var AlfrescoConfiguration_SiteId *smithy.Schema
-
-var AlfrescoConfiguration_SecretArn *smithy.Schema
-
-var AlfrescoConfiguration_SslCertificateS3Path *smithy.Schema
-
-var AlfrescoConfiguration_CrawlSystemFolders *smithy.Schema
-
-var AlfrescoConfiguration_CrawlComments *smithy.Schema
-
-var AlfrescoConfiguration_EntityFilter *smithy.Schema
-
-var AlfrescoConfiguration_DocumentLibraryFieldMappings *smithy.Schema
-
-var AlfrescoConfiguration_BlogFieldMappings *smithy.Schema
-
-var AlfrescoConfiguration_WikiFieldMappings *smithy.Schema
-
-var AlfrescoConfiguration_InclusionPatterns *smithy.Schema
-
-var AlfrescoConfiguration_ExclusionPatterns *smithy.Schema
-
-var AlfrescoConfiguration_VpcConfiguration *smithy.Schema
-
-var AlfrescoEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AlfrescoEntity",
-}, smithy.ShapeTypeEnum, 3)
-var AlfrescoEntity_wiki *smithy.Schema
-
-var AlfrescoEntity_blog *smithy.Schema
-
-var AlfrescoEntity_documentLibrary *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _AssociateEntitiesToExperienceFailedEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociateEntitiesToExperienceFailedEntityList",
-}, smithy.ShapeTypeList, 1)
-var _AssociateEntitiesToExperienceFailedEntityList_member *smithy.Schema
-
-var _AssociateEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociateEntityList",
-}, smithy.ShapeTypeList, 1)
-var _AssociateEntityList_member *smithy.Schema
-
-var AttributeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeFilter",
-}, smithy.ShapeTypeStructure, 10)
-var AttributeFilter_AndAllFilters *smithy.Schema
-
-var AttributeFilter_OrAllFilters *smithy.Schema
-
-var AttributeFilter_NotFilter *smithy.Schema
-
-var AttributeFilter_EqualsTo *smithy.Schema
-
-var AttributeFilter_ContainsAll *smithy.Schema
-
-var AttributeFilter_ContainsAny *smithy.Schema
-
-var AttributeFilter_GreaterThan *smithy.Schema
-
-var AttributeFilter_GreaterThanOrEquals *smithy.Schema
-
-var AttributeFilter_LessThan *smithy.Schema
-
-var AttributeFilter_LessThanOrEquals *smithy.Schema
-
-var _AttributeFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeFilterList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeFilterList_member *smithy.Schema
-
-var AttributeSuggestionsDescribeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeSuggestionsDescribeConfig",
-}, smithy.ShapeTypeStructure, 2)
-var AttributeSuggestionsDescribeConfig_SuggestableConfigList *smithy.Schema
-
-var AttributeSuggestionsDescribeConfig_AttributeSuggestionsMode *smithy.Schema
-
-var AttributeSuggestionsGetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeSuggestionsGetConfig",
-}, smithy.ShapeTypeStructure, 4)
-var AttributeSuggestionsGetConfig_SuggestionAttributes *smithy.Schema
-
-var AttributeSuggestionsGetConfig_AdditionalResponseAttributes *smithy.Schema
-
-var AttributeSuggestionsGetConfig_AttributeFilter *smithy.Schema
-
-var AttributeSuggestionsGetConfig_UserContext *smithy.Schema
-
-var AttributeSuggestionsMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeSuggestionsMode",
-}, smithy.ShapeTypeEnum, 2)
-var AttributeSuggestionsMode_ACTIVE *smithy.Schema
-
-var AttributeSuggestionsMode_INACTIVE *smithy.Schema
-
-var AttributeSuggestionsUpdateConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AttributeSuggestionsUpdateConfig",
-}, smithy.ShapeTypeStructure, 2)
-var AttributeSuggestionsUpdateConfig_SuggestableConfigList *smithy.Schema
-
-var AttributeSuggestionsUpdateConfig_AttributeSuggestionsMode *smithy.Schema
-
-var AuthenticationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AuthenticationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AuthenticationConfiguration_BasicAuthentication *smithy.Schema
-
-var BasicAuthenticationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BasicAuthenticationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var BasicAuthenticationConfiguration_Host *smithy.Schema
-
-var BasicAuthenticationConfiguration_Port *smithy.Schema
-
-var BasicAuthenticationConfiguration_Credentials *smithy.Schema
-
-var _BasicAuthenticationConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BasicAuthenticationConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _BasicAuthenticationConfigurationList_member *smithy.Schema
-
-var BatchDeleteDocumentResponseFailedDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteDocumentResponseFailedDocument",
-}, smithy.ShapeTypeStructure, 4)
-var BatchDeleteDocumentResponseFailedDocument_Id *smithy.Schema
-
-var BatchDeleteDocumentResponseFailedDocument_DataSourceId *smithy.Schema
-
-var BatchDeleteDocumentResponseFailedDocument_ErrorCode *smithy.Schema
-
-var BatchDeleteDocumentResponseFailedDocument_ErrorMessage *smithy.Schema
-
-var _BatchDeleteDocumentResponseFailedDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteDocumentResponseFailedDocuments",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteDocumentResponseFailedDocuments_member *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteFeaturedResultsSetError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteFeaturedResultsSetError_Id *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetError_ErrorCode *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetError_ErrorMessage *smithy.Schema
-
-var _BatchDeleteFeaturedResultsSetErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteFeaturedResultsSetErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteFeaturedResultsSetErrors_member *smithy.Schema
-
-var BatchGetDocumentStatusResponseError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchGetDocumentStatusResponseError",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetDocumentStatusResponseError_DocumentId *smithy.Schema
-
-var BatchGetDocumentStatusResponseError_DataSourceId *smithy.Schema
-
-var BatchGetDocumentStatusResponseError_ErrorCode *smithy.Schema
-
-var BatchGetDocumentStatusResponseError_ErrorMessage *smithy.Schema
-
-var _BatchGetDocumentStatusResponseErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchGetDocumentStatusResponseErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetDocumentStatusResponseErrors_member *smithy.Schema
-
-var BatchPutDocumentResponseFailedDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchPutDocumentResponseFailedDocument",
-}, smithy.ShapeTypeStructure, 4)
-var BatchPutDocumentResponseFailedDocument_Id *smithy.Schema
-
-var BatchPutDocumentResponseFailedDocument_DataSourceId *smithy.Schema
-
-var BatchPutDocumentResponseFailedDocument_ErrorCode *smithy.Schema
-
-var BatchPutDocumentResponseFailedDocument_ErrorMessage *smithy.Schema
-
-var _BatchPutDocumentResponseFailedDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchPutDocumentResponseFailedDocuments",
-}, smithy.ShapeTypeList, 1)
-var _BatchPutDocumentResponseFailedDocuments_member *smithy.Schema
-
-var _Blob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Blob",
-}, smithy.ShapeTypeBlob, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BoxConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BoxConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var BoxConfiguration_EnterpriseId *smithy.Schema
-
-var BoxConfiguration_SecretArn *smithy.Schema
-
-var BoxConfiguration_UseChangeLog *smithy.Schema
-
-var BoxConfiguration_CrawlComments *smithy.Schema
-
-var BoxConfiguration_CrawlTasks *smithy.Schema
-
-var BoxConfiguration_CrawlWebLinks *smithy.Schema
-
-var BoxConfiguration_FileFieldMappings *smithy.Schema
-
-var BoxConfiguration_TaskFieldMappings *smithy.Schema
-
-var BoxConfiguration_CommentFieldMappings *smithy.Schema
-
-var BoxConfiguration_WebLinkFieldMappings *smithy.Schema
-
-var BoxConfiguration_InclusionPatterns *smithy.Schema
-
-var BoxConfiguration_ExclusionPatterns *smithy.Schema
-
-var BoxConfiguration_VpcConfiguration *smithy.Schema
-
-var CapacityUnitsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CapacityUnitsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CapacityUnitsConfiguration_StorageCapacityUnits *smithy.Schema
-
-var CapacityUnitsConfiguration_QueryCapacityUnits *smithy.Schema
-
-var _ChangeDetectingColumns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ChangeDetectingColumns",
-}, smithy.ShapeTypeList, 1)
-var _ChangeDetectingColumns_member *smithy.Schema
-
-var _ClaimRegex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClaimRegex",
-}, smithy.ShapeTypeString, 0)
-
-var ClickFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClickFeedback",
-}, smithy.ShapeTypeStructure, 2)
-var ClickFeedback_ResultId *smithy.Schema
-
-var ClickFeedback_ClickTime *smithy.Schema
-
-var _ClickFeedbackList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClickFeedbackList",
-}, smithy.ShapeTypeList, 1)
-var _ClickFeedbackList_member *smithy.Schema
-
-var _ClientTokenName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClientTokenName",
-}, smithy.ShapeTypeString, 0)
-
-var CollapseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CollapseConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CollapseConfiguration_DocumentAttributeKey *smithy.Schema
-
-var CollapseConfiguration_SortingConfigurations *smithy.Schema
-
-var CollapseConfiguration_MissingAttributeKeyStrategy *smithy.Schema
-
-var CollapseConfiguration_Expand *smithy.Schema
-
-var CollapseConfiguration_ExpandConfiguration *smithy.Schema
-
-var CollapsedResultDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CollapsedResultDetail",
-}, smithy.ShapeTypeStructure, 2)
-var CollapsedResultDetail_DocumentAttribute *smithy.Schema
-
-var CollapsedResultDetail_ExpandedResults *smithy.Schema
-
-var ColumnConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ColumnConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ColumnConfiguration_DocumentIdColumnName *smithy.Schema
-
-var ColumnConfiguration_DocumentDataColumnName *smithy.Schema
-
-var ColumnConfiguration_DocumentTitleColumnName *smithy.Schema
-
-var ColumnConfiguration_FieldMappings *smithy.Schema
-
-var ColumnConfiguration_ChangeDetectingColumns *smithy.Schema
-
-var _ColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var ConditionOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConditionOperator",
-}, smithy.ShapeTypeEnum, 11)
-var ConditionOperator_GreaterThan *smithy.Schema
-
-var ConditionOperator_GreaterThanOrEquals *smithy.Schema
-
-var ConditionOperator_LessThan *smithy.Schema
-
-var ConditionOperator_LessThanOrEquals *smithy.Schema
-
-var ConditionOperator_Equals *smithy.Schema
-
-var ConditionOperator_NotEquals *smithy.Schema
-
-var ConditionOperator_Contains *smithy.Schema
-
-var ConditionOperator_NotContains *smithy.Schema
-
-var ConditionOperator_Exists *smithy.Schema
-
-var ConditionOperator_NotExists *smithy.Schema
-
-var ConditionOperator_BeginsWith *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictingItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConflictingItem",
-}, smithy.ShapeTypeStructure, 3)
-var ConflictingItem_QueryText *smithy.Schema
-
-var ConflictingItem_SetName *smithy.Schema
-
-var ConflictingItem_SetId *smithy.Schema
-
-var _ConflictingItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConflictingItems",
-}, smithy.ShapeTypeList, 1)
-var _ConflictingItems_member *smithy.Schema
-
-var ConfluenceAttachmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceAttachmentConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ConfluenceAttachmentConfiguration_CrawlAttachments *smithy.Schema
-
-var ConfluenceAttachmentConfiguration_AttachmentFieldMappings *smithy.Schema
-
-var _ConfluenceAttachmentFieldMappingsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceAttachmentFieldMappingsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfluenceAttachmentFieldMappingsList_member *smithy.Schema
-
-var ConfluenceAttachmentFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceAttachmentFieldName",
-}, smithy.ShapeTypeEnum, 11)
-var ConfluenceAttachmentFieldName_AUTHOR *smithy.Schema
-
-var ConfluenceAttachmentFieldName_CONTENT_TYPE *smithy.Schema
-
-var ConfluenceAttachmentFieldName_CREATED_DATE *smithy.Schema
-
-var ConfluenceAttachmentFieldName_DISPLAY_URL *smithy.Schema
-
-var ConfluenceAttachmentFieldName_FILE_SIZE *smithy.Schema
-
-var ConfluenceAttachmentFieldName_ITEM_TYPE *smithy.Schema
-
-var ConfluenceAttachmentFieldName_PARENT_ID *smithy.Schema
-
-var ConfluenceAttachmentFieldName_SPACE_KEY *smithy.Schema
-
-var ConfluenceAttachmentFieldName_SPACE_NAME *smithy.Schema
-
-var ConfluenceAttachmentFieldName_URL *smithy.Schema
-
-var ConfluenceAttachmentFieldName_VERSION *smithy.Schema
-
-var ConfluenceAttachmentToIndexFieldMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceAttachmentToIndexFieldMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ConfluenceAttachmentToIndexFieldMapping_DataSourceFieldName *smithy.Schema
-
-var ConfluenceAttachmentToIndexFieldMapping_DateFieldFormat *smithy.Schema
-
-var ConfluenceAttachmentToIndexFieldMapping_IndexFieldName *smithy.Schema
-
-var ConfluenceAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceAuthenticationType",
-}, smithy.ShapeTypeEnum, 2)
-var ConfluenceAuthenticationType_HTTP_BASIC *smithy.Schema
-
-var ConfluenceAuthenticationType_PAT *smithy.Schema
-
-var ConfluenceBlogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceBlogConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ConfluenceBlogConfiguration_BlogFieldMappings *smithy.Schema
-
-var _ConfluenceBlogFieldMappingsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceBlogFieldMappingsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfluenceBlogFieldMappingsList_member *smithy.Schema
-
-var ConfluenceBlogFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceBlogFieldName",
-}, smithy.ShapeTypeEnum, 9)
-var ConfluenceBlogFieldName_AUTHOR *smithy.Schema
-
-var ConfluenceBlogFieldName_DISPLAY_URL *smithy.Schema
-
-var ConfluenceBlogFieldName_ITEM_TYPE *smithy.Schema
-
-var ConfluenceBlogFieldName_LABELS *smithy.Schema
-
-var ConfluenceBlogFieldName_PUBLISH_DATE *smithy.Schema
-
-var ConfluenceBlogFieldName_SPACE_KEY *smithy.Schema
-
-var ConfluenceBlogFieldName_SPACE_NAME *smithy.Schema
-
-var ConfluenceBlogFieldName_URL *smithy.Schema
-
-var ConfluenceBlogFieldName_VERSION *smithy.Schema
-
-var ConfluenceBlogToIndexFieldMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceBlogToIndexFieldMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ConfluenceBlogToIndexFieldMapping_DataSourceFieldName *smithy.Schema
-
-var ConfluenceBlogToIndexFieldMapping_DateFieldFormat *smithy.Schema
-
-var ConfluenceBlogToIndexFieldMapping_IndexFieldName *smithy.Schema
-
-var ConfluenceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceConfiguration",
-}, smithy.ShapeTypeStructure, 12)
-var ConfluenceConfiguration_ServerUrl *smithy.Schema
-
-var ConfluenceConfiguration_SecretArn *smithy.Schema
-
-var ConfluenceConfiguration_Version *smithy.Schema
-
-var ConfluenceConfiguration_SpaceConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_PageConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_BlogConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_AttachmentConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_VpcConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_InclusionPatterns *smithy.Schema
-
-var ConfluenceConfiguration_ExclusionPatterns *smithy.Schema
-
-var ConfluenceConfiguration_ProxyConfiguration *smithy.Schema
-
-var ConfluenceConfiguration_AuthenticationType *smithy.Schema
-
-var ConfluencePageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluencePageConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ConfluencePageConfiguration_PageFieldMappings *smithy.Schema
-
-var _ConfluencePageFieldMappingsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluencePageFieldMappingsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfluencePageFieldMappingsList_member *smithy.Schema
-
-var ConfluencePageFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluencePageFieldName",
-}, smithy.ShapeTypeEnum, 12)
-var ConfluencePageFieldName_AUTHOR *smithy.Schema
-
-var ConfluencePageFieldName_CONTENT_STATUS *smithy.Schema
-
-var ConfluencePageFieldName_CREATED_DATE *smithy.Schema
-
-var ConfluencePageFieldName_DISPLAY_URL *smithy.Schema
-
-var ConfluencePageFieldName_ITEM_TYPE *smithy.Schema
-
-var ConfluencePageFieldName_LABELS *smithy.Schema
-
-var ConfluencePageFieldName_MODIFIED_DATE *smithy.Schema
-
-var ConfluencePageFieldName_PARENT_ID *smithy.Schema
-
-var ConfluencePageFieldName_SPACE_KEY *smithy.Schema
-
-var ConfluencePageFieldName_SPACE_NAME *smithy.Schema
-
-var ConfluencePageFieldName_URL *smithy.Schema
-
-var ConfluencePageFieldName_VERSION *smithy.Schema
-
-var ConfluencePageToIndexFieldMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluencePageToIndexFieldMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ConfluencePageToIndexFieldMapping_DataSourceFieldName *smithy.Schema
-
-var ConfluencePageToIndexFieldMapping_DateFieldFormat *smithy.Schema
-
-var ConfluencePageToIndexFieldMapping_IndexFieldName *smithy.Schema
-
-var ConfluenceSpaceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ConfluenceSpaceConfiguration_CrawlPersonalSpaces *smithy.Schema
-
-var ConfluenceSpaceConfiguration_CrawlArchivedSpaces *smithy.Schema
-
-var ConfluenceSpaceConfiguration_IncludeSpaces *smithy.Schema
-
-var ConfluenceSpaceConfiguration_ExcludeSpaces *smithy.Schema
-
-var ConfluenceSpaceConfiguration_SpaceFieldMappings *smithy.Schema
-
-var _ConfluenceSpaceFieldMappingsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceFieldMappingsList",
-}, smithy.ShapeTypeList, 1)
-var _ConfluenceSpaceFieldMappingsList_member *smithy.Schema
-
-var ConfluenceSpaceFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceFieldName",
-}, smithy.ShapeTypeEnum, 4)
-var ConfluenceSpaceFieldName_DISPLAY_URL *smithy.Schema
-
-var ConfluenceSpaceFieldName_ITEM_TYPE *smithy.Schema
-
-var ConfluenceSpaceFieldName_SPACE_KEY *smithy.Schema
-
-var ConfluenceSpaceFieldName_URL *smithy.Schema
-
-var _ConfluenceSpaceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfluenceSpaceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceList",
-}, smithy.ShapeTypeList, 1)
-var _ConfluenceSpaceList_member *smithy.Schema
-
-var ConfluenceSpaceToIndexFieldMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceSpaceToIndexFieldMapping",
-}, smithy.ShapeTypeStructure, 3)
-var ConfluenceSpaceToIndexFieldMapping_DataSourceFieldName *smithy.Schema
-
-var ConfluenceSpaceToIndexFieldMapping_DateFieldFormat *smithy.Schema
-
-var ConfluenceSpaceToIndexFieldMapping_IndexFieldName *smithy.Schema
-
-var ConfluenceVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConfluenceVersion",
-}, smithy.ShapeTypeEnum, 2)
-var ConfluenceVersion_CLOUD *smithy.Schema
-
-var ConfluenceVersion_SERVER *smithy.Schema
-
-var ConnectionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ConnectionConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var ConnectionConfiguration_DatabaseHost *smithy.Schema
-
-var ConnectionConfiguration_DatabasePort *smithy.Schema
-
-var ConnectionConfiguration_DatabaseName *smithy.Schema
-
-var ConnectionConfiguration_TableName *smithy.Schema
-
-var ConnectionConfiguration_SecretArn *smithy.Schema
-
-var _Content = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Content",
-}, smithy.ShapeTypeString, 0)
-
-var ContentSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ContentSourceConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ContentSourceConfiguration_DataSourceIds *smithy.Schema
-
-var ContentSourceConfiguration_FaqIds *smithy.Schema
-
-var ContentSourceConfiguration_DirectPutContent *smithy.Schema
-
-var ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ContentType",
-}, smithy.ShapeTypeEnum, 12)
-var ContentType_PDF *smithy.Schema
-
-var ContentType_HTML *smithy.Schema
-
-var ContentType_MS_WORD *smithy.Schema
-
-var ContentType_PLAIN_TEXT *smithy.Schema
-
-var ContentType_PPT *smithy.Schema
-
-var ContentType_RTF *smithy.Schema
-
-var ContentType_XML *smithy.Schema
-
-var ContentType_XSLT *smithy.Schema
-
-var ContentType_MS_EXCEL *smithy.Schema
-
-var ContentType_CSV *smithy.Schema
-
-var ContentType_JSON *smithy.Schema
-
-var ContentType_MD *smithy.Schema
-
-var Correction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Correction",
-}, smithy.ShapeTypeStructure, 4)
-var Correction_BeginOffset *smithy.Schema
-
-var Correction_EndOffset *smithy.Schema
-
-var Correction_Term *smithy.Schema
-
-var Correction_CorrectedTerm *smithy.Schema
-
-var _CorrectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CorrectionList",
-}, smithy.ShapeTypeList, 1)
-var _CorrectionList_member *smithy.Schema
-
-var _CrawlDepth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CrawlDepth",
-}, smithy.ShapeTypeInteger, 0)
-
-var CustomDocumentEnrichmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CustomDocumentEnrichmentConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var CustomDocumentEnrichmentConfiguration_InlineConfigurations *smithy.Schema
-
-var CustomDocumentEnrichmentConfiguration_PreExtractionHookConfiguration *smithy.Schema
-
-var CustomDocumentEnrichmentConfiguration_PostExtractionHookConfiguration *smithy.Schema
-
-var CustomDocumentEnrichmentConfiguration_RoleArn *smithy.Schema
-
-var DatabaseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DatabaseConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var DatabaseConfiguration_DatabaseEngineType *smithy.Schema
-
-var DatabaseConfiguration_ConnectionConfiguration *smithy.Schema
-
-var DatabaseConfiguration_VpcConfiguration *smithy.Schema
-
-var DatabaseConfiguration_ColumnConfiguration *smithy.Schema
-
-var DatabaseConfiguration_AclConfiguration *smithy.Schema
-
-var DatabaseConfiguration_SqlConfiguration *smithy.Schema
-
-var DatabaseEngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DatabaseEngineType",
-}, smithy.ShapeTypeEnum, 4)
-var DatabaseEngineType_RDS_AURORA_MYSQL *smithy.Schema
-
-var DatabaseEngineType_RDS_AURORA_POSTGRESQL *smithy.Schema
-
-var DatabaseEngineType_RDS_MYSQL *smithy.Schema
-
-var DatabaseEngineType_RDS_POSTGRESQL *smithy.Schema
-
-var _DatabaseHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DatabaseHost",
-}, smithy.ShapeTypeString, 0)
-
-var _DatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _DatabasePort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DatabasePort",
-}, smithy.ShapeTypeInteger, 0)
-
-var DataSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceConfiguration",
-}, smithy.ShapeTypeStructure, 18)
-var DataSourceConfiguration_S3Configuration *smithy.Schema
-
-var DataSourceConfiguration_SharePointConfiguration *smithy.Schema
-
-var DataSourceConfiguration_DatabaseConfiguration *smithy.Schema
-
-var DataSourceConfiguration_SalesforceConfiguration *smithy.Schema
-
-var DataSourceConfiguration_OneDriveConfiguration *smithy.Schema
-
-var DataSourceConfiguration_ServiceNowConfiguration *smithy.Schema
-
-var DataSourceConfiguration_ConfluenceConfiguration *smithy.Schema
-
-var DataSourceConfiguration_GoogleDriveConfiguration *smithy.Schema
-
-var DataSourceConfiguration_WebCrawlerConfiguration *smithy.Schema
-
-var DataSourceConfiguration_WorkDocsConfiguration *smithy.Schema
-
-var DataSourceConfiguration_FsxConfiguration *smithy.Schema
-
-var DataSourceConfiguration_SlackConfiguration *smithy.Schema
-
-var DataSourceConfiguration_BoxConfiguration *smithy.Schema
-
-var DataSourceConfiguration_QuipConfiguration *smithy.Schema
-
-var DataSourceConfiguration_JiraConfiguration *smithy.Schema
-
-var DataSourceConfiguration_GitHubConfiguration *smithy.Schema
-
-var DataSourceConfiguration_AlfrescoConfiguration *smithy.Schema
-
-var DataSourceConfiguration_TemplateConfiguration *smithy.Schema
-
-var _DataSourceDateFieldFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceDateFieldFormat",
-}, smithy.ShapeTypeString, 0)
-
-var _DataSourceFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceFieldName",
-}, smithy.ShapeTypeString, 0)
-
-var DataSourceGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceGroup",
-}, smithy.ShapeTypeStructure, 2)
-var DataSourceGroup_GroupId *smithy.Schema
-
-var DataSourceGroup_DataSourceId *smithy.Schema
-
-var _DataSourceGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceGroups",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceGroups_member *smithy.Schema
-
-var _DataSourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceId",
-}, smithy.ShapeTypeString, 0)
-
-var _DataSourceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceIdList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceIdList_member *smithy.Schema
-
-var _DataSourceInclusionsExclusionsStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceInclusionsExclusionsStrings",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceInclusionsExclusionsStrings_member *smithy.Schema
-
-var _DataSourceInclusionsExclusionsStringsMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceInclusionsExclusionsStringsMember",
-}, smithy.ShapeTypeString, 0)
-
-var _DataSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceName",
-}, smithy.ShapeTypeString, 0)
-
-var DataSourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceStatus",
-}, smithy.ShapeTypeEnum, 5)
-var DataSourceStatus_CREATING *smithy.Schema
-
-var DataSourceStatus_DELETING *smithy.Schema
-
-var DataSourceStatus_FAILED *smithy.Schema
-
-var DataSourceStatus_UPDATING *smithy.Schema
-
-var DataSourceStatus_ACTIVE *smithy.Schema
-
-var DataSourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSummary",
-}, smithy.ShapeTypeStructure, 7)
-var DataSourceSummary_Name *smithy.Schema
-
-var DataSourceSummary_Id *smithy.Schema
-
-var DataSourceSummary_Type *smithy.Schema
-
-var DataSourceSummary_CreatedAt *smithy.Schema
-
-var DataSourceSummary_UpdatedAt *smithy.Schema
-
-var DataSourceSummary_Status *smithy.Schema
-
-var DataSourceSummary_LanguageCode *smithy.Schema
-
-var _DataSourceSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceSummaryList_member *smithy.Schema
-
-var DataSourceSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJob",
-}, smithy.ShapeTypeStructure, 8)
-var DataSourceSyncJob_ExecutionId *smithy.Schema
-
-var DataSourceSyncJob_StartTime *smithy.Schema
-
-var DataSourceSyncJob_EndTime *smithy.Schema
-
-var DataSourceSyncJob_Status *smithy.Schema
-
-var DataSourceSyncJob_ErrorMessage *smithy.Schema
-
-var DataSourceSyncJob_ErrorCode *smithy.Schema
-
-var DataSourceSyncJob_DataSourceErrorCode *smithy.Schema
-
-var DataSourceSyncJob_Metrics *smithy.Schema
-
-var _DataSourceSyncJobHistoryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJobHistoryList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceSyncJobHistoryList_member *smithy.Schema
-
-var _DataSourceSyncJobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJobId",
-}, smithy.ShapeTypeString, 0)
-
-var DataSourceSyncJobMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJobMetrics",
-}, smithy.ShapeTypeStructure, 5)
-var DataSourceSyncJobMetrics_DocumentsAdded *smithy.Schema
-
-var DataSourceSyncJobMetrics_DocumentsModified *smithy.Schema
-
-var DataSourceSyncJobMetrics_DocumentsDeleted *smithy.Schema
-
-var DataSourceSyncJobMetrics_DocumentsFailed *smithy.Schema
-
-var DataSourceSyncJobMetrics_DocumentsScanned *smithy.Schema
-
-var DataSourceSyncJobMetricTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJobMetricTarget",
-}, smithy.ShapeTypeStructure, 2)
-var DataSourceSyncJobMetricTarget_DataSourceId *smithy.Schema
-
-var DataSourceSyncJobMetricTarget_DataSourceSyncJobId *smithy.Schema
-
-var DataSourceSyncJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceSyncJobStatus",
-}, smithy.ShapeTypeEnum, 7)
-var DataSourceSyncJobStatus_FAILED *smithy.Schema
-
-var DataSourceSyncJobStatus_SUCCEEDED *smithy.Schema
-
-var DataSourceSyncJobStatus_SYNCING *smithy.Schema
-
-var DataSourceSyncJobStatus_INCOMPLETE *smithy.Schema
-
-var DataSourceSyncJobStatus_STOPPING *smithy.Schema
-
-var DataSourceSyncJobStatus_ABORTED *smithy.Schema
-
-var DataSourceSyncJobStatus_SYNCING_INDEXING *smithy.Schema
-
-var DataSourceToIndexFieldMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceToIndexFieldMapping",
-}, smithy.ShapeTypeStructure, 3)
-var DataSourceToIndexFieldMapping_DataSourceFieldName *smithy.Schema
-
-var DataSourceToIndexFieldMapping_DateFieldFormat *smithy.Schema
-
-var DataSourceToIndexFieldMapping_IndexFieldName *smithy.Schema
-
-var _DataSourceToIndexFieldMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceToIndexFieldMappingList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceToIndexFieldMappingList_member *smithy.Schema
-
-var DataSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceType",
-}, smithy.ShapeTypeEnum, 19)
-var DataSourceType_S3 *smithy.Schema
-
-var DataSourceType_SHAREPOINT *smithy.Schema
-
-var DataSourceType_DATABASE *smithy.Schema
-
-var DataSourceType_SALESFORCE *smithy.Schema
-
-var DataSourceType_ONEDRIVE *smithy.Schema
-
-var DataSourceType_SERVICENOW *smithy.Schema
-
-var DataSourceType_CUSTOM *smithy.Schema
-
-var DataSourceType_CONFLUENCE *smithy.Schema
-
-var DataSourceType_GOOGLEDRIVE *smithy.Schema
-
-var DataSourceType_WEBCRAWLER *smithy.Schema
-
-var DataSourceType_WORKDOCS *smithy.Schema
-
-var DataSourceType_FSX *smithy.Schema
-
-var DataSourceType_SLACK *smithy.Schema
-
-var DataSourceType_BOX *smithy.Schema
-
-var DataSourceType_QUIP *smithy.Schema
-
-var DataSourceType_JIRA *smithy.Schema
-
-var DataSourceType_GITHUB *smithy.Schema
-
-var DataSourceType_ALFRESCO *smithy.Schema
-
-var DataSourceType_TEMPLATE *smithy.Schema
-
-var DataSourceVpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DataSourceVpcConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DataSourceVpcConfiguration_SubnetIds *smithy.Schema
-
-var DataSourceVpcConfiguration_SecurityGroupIds *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DisassociateEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociateEntityList",
-}, smithy.ShapeTypeList, 1)
-var _DisassociateEntityList_member *smithy.Schema
-
-var Document = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Document",
-}, smithy.ShapeTypeStructure, 9)
-var Document_Id *smithy.Schema
-
-var Document_Title *smithy.Schema
-
-var Document_Blob *smithy.Schema
-
-var Document_S3Path *smithy.Schema
-
-var Document_Attributes *smithy.Schema
-
-var Document_AccessControlList *smithy.Schema
-
-var Document_HierarchicalAccessControlList *smithy.Schema
-
-var Document_ContentType *smithy.Schema
-
-var Document_AccessControlConfigurationId *smithy.Schema
-
-var DocumentAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentAttribute_Key *smithy.Schema
-
-var DocumentAttribute_Value *smithy.Schema
-
-var DocumentAttributeCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeCondition",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentAttributeCondition_ConditionDocumentAttributeKey *smithy.Schema
-
-var DocumentAttributeCondition_Operator *smithy.Schema
-
-var DocumentAttributeCondition_ConditionOnValue *smithy.Schema
-
-var _DocumentAttributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentAttributeKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeKeyList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAttributeKeyList_member *smithy.Schema
-
-var _DocumentAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAttributeList_member *smithy.Schema
-
-var _DocumentAttributeStringListValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeStringListValue",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAttributeStringListValue_member *smithy.Schema
-
-var _DocumentAttributeStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeStringValue",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentAttributeTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeTarget",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentAttributeTarget_TargetDocumentAttributeKey *smithy.Schema
-
-var DocumentAttributeTarget_TargetDocumentAttributeValueDeletion *smithy.Schema
-
-var DocumentAttributeTarget_TargetDocumentAttributeValue *smithy.Schema
-
-var DocumentAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeValue",
-}, smithy.ShapeTypeStructure, 4)
-var DocumentAttributeValue_StringValue *smithy.Schema
-
-var DocumentAttributeValue_StringListValue *smithy.Schema
-
-var DocumentAttributeValue_LongValue *smithy.Schema
-
-var DocumentAttributeValue_DateValue *smithy.Schema
-
-var DocumentAttributeValueCountPair = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeValueCountPair",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentAttributeValueCountPair_DocumentAttributeValue *smithy.Schema
-
-var DocumentAttributeValueCountPair_Count *smithy.Schema
-
-var DocumentAttributeValueCountPair_FacetResults *smithy.Schema
-
-var _DocumentAttributeValueCountPairList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeValueCountPairList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentAttributeValueCountPairList_member *smithy.Schema
-
-var DocumentAttributeValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentAttributeValueType",
-}, smithy.ShapeTypeEnum, 4)
-var DocumentAttributeValueType_STRING_VALUE *smithy.Schema
-
-var DocumentAttributeValueType_STRING_LIST_VALUE *smithy.Schema
-
-var DocumentAttributeValueType_LONG_VALUE *smithy.Schema
-
-var DocumentAttributeValueType_DATE_VALUE *smithy.Schema
-
-var _DocumentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentId",
-}, smithy.ShapeTypeString, 0)
-
-var _DocumentIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentIdList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentIdList_member *smithy.Schema
-
-var DocumentInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentInfo",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentInfo_DocumentId *smithy.Schema
-
-var DocumentInfo_Attributes *smithy.Schema
-
-var _DocumentInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentInfoList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentInfoList_member *smithy.Schema
-
-var _DocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentList_member *smithy.Schema
-
-var _DocumentMetadataBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentMetadataBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var DocumentMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var DocumentMetadataConfiguration_Name *smithy.Schema
-
-var DocumentMetadataConfiguration_Type *smithy.Schema
-
-var DocumentMetadataConfiguration_Relevance *smithy.Schema
-
-var DocumentMetadataConfiguration_Search *smithy.Schema
-
-var _DocumentMetadataConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentMetadataConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentMetadataConfigurationList_member *smithy.Schema
-
-var _DocumentMetadataConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentMetadataConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var DocumentRelevanceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentRelevanceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DocumentRelevanceConfiguration_Name *smithy.Schema
-
-var DocumentRelevanceConfiguration_Relevance *smithy.Schema
-
-var _DocumentRelevanceOverrideConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentRelevanceOverrideConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentRelevanceOverrideConfigurationList_member *smithy.Schema
-
-var DocumentsMetadataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentsMetadataConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DocumentsMetadataConfiguration_S3Prefix *smithy.Schema
-
-var DocumentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentStatus",
-}, smithy.ShapeTypeEnum, 6)
-var DocumentStatus_NOT_FOUND *smithy.Schema
-
-var DocumentStatus_PROCESSING *smithy.Schema
-
-var DocumentStatus_INDEXED *smithy.Schema
-
-var DocumentStatus_UPDATED *smithy.Schema
-
-var DocumentStatus_FAILED *smithy.Schema
-
-var DocumentStatus_UPDATE_FAILED *smithy.Schema
-
-var _DocumentStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentStatusList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentStatusList_member *smithy.Schema
-
-var _DocumentTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DocumentTitle",
-}, smithy.ShapeTypeString, 0)
-
-var _Domain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Domain",
-}, smithy.ShapeTypeString, 0)
-
-var _Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Duration",
-}, smithy.ShapeTypeString, 0)
-
-var _Endpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Endpoint",
-}, smithy.ShapeTypeString, 0)
-
-var EndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EndpointType",
-}, smithy.ShapeTypeEnum, 1)
-var EndpointType_HOME *smithy.Schema
-
-var _EnterpriseId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EnterpriseId",
-}, smithy.ShapeTypeString, 0)
-
-var EntityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EntityConfiguration_EntityId *smithy.Schema
-
-var EntityConfiguration_EntityType *smithy.Schema
-
-var EntityDisplayData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityDisplayData",
-}, smithy.ShapeTypeStructure, 5)
-var EntityDisplayData_UserName *smithy.Schema
-
-var EntityDisplayData_GroupName *smithy.Schema
-
-var EntityDisplayData_IdentifiedUserName *smithy.Schema
-
-var EntityDisplayData_FirstName *smithy.Schema
-
-var EntityDisplayData_LastName *smithy.Schema
-
-var _EntityFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityFilter",
-}, smithy.ShapeTypeList, 1)
-var _EntityFilter_member *smithy.Schema
-
-var _EntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityId",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityIdsList",
-}, smithy.ShapeTypeList, 1)
-var _EntityIdsList_member *smithy.Schema
-
-var EntityPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityPersonaConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EntityPersonaConfiguration_EntityId *smithy.Schema
-
-var EntityPersonaConfiguration_Persona *smithy.Schema
-
-var _EntityPersonaConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityPersonaConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _EntityPersonaConfigurationList_member *smithy.Schema
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "EntityType",
-}, smithy.ShapeTypeEnum, 2)
-var EntityType_USER *smithy.Schema
-
-var EntityType_GROUP *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 2)
-var ErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var ErrorCode_INVALID_REQUEST *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExcludeMimeTypesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExcludeMimeTypesList",
-}, smithy.ShapeTypeList, 1)
-var _ExcludeMimeTypesList_member *smithy.Schema
-
-var _ExcludeSharedDrivesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExcludeSharedDrivesList",
-}, smithy.ShapeTypeList, 1)
-var _ExcludeSharedDrivesList_member *smithy.Schema
-
-var _ExcludeUserAccountsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExcludeUserAccountsList",
-}, smithy.ShapeTypeList, 1)
-var _ExcludeUserAccountsList_member *smithy.Schema
-
-var ExpandConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExpandConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExpandConfiguration_MaxResultItemsToExpand *smithy.Schema
-
-var ExpandConfiguration_MaxExpandedResultsPerItem *smithy.Schema
-
-var ExpandedResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExpandedResultItem",
-}, smithy.ShapeTypeStructure, 6)
-var ExpandedResultItem_Id *smithy.Schema
-
-var ExpandedResultItem_DocumentId *smithy.Schema
-
-var ExpandedResultItem_DocumentTitle *smithy.Schema
-
-var ExpandedResultItem_DocumentExcerpt *smithy.Schema
-
-var ExpandedResultItem_DocumentURI *smithy.Schema
-
-var ExpandedResultItem_DocumentAttributes *smithy.Schema
-
-var _ExpandedResultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExpandedResultList",
-}, smithy.ShapeTypeList, 1)
-var _ExpandedResultList_member *smithy.Schema
-
-var ExperienceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ExperienceConfiguration_ContentSourceConfiguration *smithy.Schema
-
-var ExperienceConfiguration_UserIdentityConfiguration *smithy.Schema
-
-var ExperienceEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var ExperienceEndpoint_EndpointType *smithy.Schema
-
-var ExperienceEndpoint_Endpoint *smithy.Schema
-
-var _ExperienceEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceEndpoints",
-}, smithy.ShapeTypeList, 1)
-var _ExperienceEndpoints_member *smithy.Schema
-
-var ExperienceEntitiesSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceEntitiesSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ExperienceEntitiesSummary_EntityId *smithy.Schema
-
-var ExperienceEntitiesSummary_EntityType *smithy.Schema
-
-var ExperienceEntitiesSummary_DisplayData *smithy.Schema
-
-var _ExperienceEntitiesSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceEntitiesSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExperienceEntitiesSummaryList_member *smithy.Schema
-
-var _ExperienceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExperienceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceName",
-}, smithy.ShapeTypeString, 0)
-
-var ExperiencesSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperiencesSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ExperiencesSummary_Name *smithy.Schema
-
-var ExperiencesSummary_Id *smithy.Schema
-
-var ExperiencesSummary_CreatedAt *smithy.Schema
-
-var ExperiencesSummary_Status *smithy.Schema
-
-var ExperiencesSummary_Endpoints *smithy.Schema
-
-var _ExperiencesSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperiencesSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExperiencesSummaryList_member *smithy.Schema
-
-var ExperienceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ExperienceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ExperienceStatus_CREATING *smithy.Schema
-
-var ExperienceStatus_ACTIVE *smithy.Schema
-
-var ExperienceStatus_DELETING *smithy.Schema
-
-var ExperienceStatus_FAILED *smithy.Schema
-
-var Facet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Facet",
-}, smithy.ShapeTypeStructure, 3)
-var Facet_DocumentAttributeKey *smithy.Schema
-
-var Facet_Facets *smithy.Schema
-
-var Facet_MaxResults *smithy.Schema
-
-var _FacetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FacetList",
-}, smithy.ShapeTypeList, 1)
-var _FacetList_member *smithy.Schema
-
-var FacetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FacetResult",
-}, smithy.ShapeTypeStructure, 3)
-var FacetResult_DocumentAttributeKey *smithy.Schema
-
-var FacetResult_DocumentAttributeValueType *smithy.Schema
-
-var FacetResult_DocumentAttributeValueCountPairs *smithy.Schema
-
-var _FacetResultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FacetResultList",
-}, smithy.ShapeTypeList, 1)
-var _FacetResultList_member *smithy.Schema
-
-var FailedEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FailedEntity",
-}, smithy.ShapeTypeStructure, 2)
-var FailedEntity_EntityId *smithy.Schema
-
-var FailedEntity_ErrorMessage *smithy.Schema
-
-var _FailedEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FailedEntityList",
-}, smithy.ShapeTypeList, 1)
-var _FailedEntityList_member *smithy.Schema
-
-var _FailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FailureReason",
-}, smithy.ShapeTypeString, 0)
-
-var FaqFileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqFileFormat",
-}, smithy.ShapeTypeEnum, 3)
-var FaqFileFormat_CSV *smithy.Schema
-
-var FaqFileFormat_CSV_WITH_HEADER *smithy.Schema
-
-var FaqFileFormat_JSON *smithy.Schema
-
-var _FaqId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqId",
-}, smithy.ShapeTypeString, 0)
-
-var _FaqIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqIdsList",
-}, smithy.ShapeTypeList, 1)
-var _FaqIdsList_member *smithy.Schema
-
-var _FaqName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqName",
-}, smithy.ShapeTypeString, 0)
-
-var FaqStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqStatistics",
-}, smithy.ShapeTypeStructure, 1)
-var FaqStatistics_IndexedQuestionAnswersCount *smithy.Schema
-
-var FaqStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqStatus",
-}, smithy.ShapeTypeEnum, 5)
-var FaqStatus_CREATING *smithy.Schema
-
-var FaqStatus_UPDATING *smithy.Schema
-
-var FaqStatus_ACTIVE *smithy.Schema
-
-var FaqStatus_DELETING *smithy.Schema
-
-var FaqStatus_FAILED *smithy.Schema
-
-var FaqSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqSummary",
-}, smithy.ShapeTypeStructure, 7)
-var FaqSummary_Id *smithy.Schema
-
-var FaqSummary_Name *smithy.Schema
-
-var FaqSummary_Status *smithy.Schema
-
-var FaqSummary_CreatedAt *smithy.Schema
-
-var FaqSummary_UpdatedAt *smithy.Schema
-
-var FaqSummary_FileFormat *smithy.Schema
-
-var FaqSummary_LanguageCode *smithy.Schema
-
-var _FaqSummaryItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FaqSummaryItems",
-}, smithy.ShapeTypeList, 1)
-var _FaqSummaryItems_member *smithy.Schema
-
-var FeaturedDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocument",
-}, smithy.ShapeTypeStructure, 1)
-var FeaturedDocument_Id *smithy.Schema
-
-var _FeaturedDocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocumentList",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedDocumentList_member *smithy.Schema
-
-var FeaturedDocumentMissing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocumentMissing",
-}, smithy.ShapeTypeStructure, 1)
-var FeaturedDocumentMissing_Id *smithy.Schema
-
-var _FeaturedDocumentMissingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocumentMissingList",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedDocumentMissingList_member *smithy.Schema
-
-var FeaturedDocumentWithMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocumentWithMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var FeaturedDocumentWithMetadata_Id *smithy.Schema
-
-var FeaturedDocumentWithMetadata_Title *smithy.Schema
-
-var FeaturedDocumentWithMetadata_URI *smithy.Schema
-
-var _FeaturedDocumentWithMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedDocumentWithMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedDocumentWithMetadataList_member *smithy.Schema
-
-var FeaturedResultsConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var FeaturedResultsConflictException_Message *smithy.Schema
-
-var FeaturedResultsConflictException_ConflictingItems *smithy.Schema
-
-var FeaturedResultsItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsItem",
-}, smithy.ShapeTypeStructure, 9)
-var FeaturedResultsItem_Id *smithy.Schema
-
-var FeaturedResultsItem_Type *smithy.Schema
-
-var FeaturedResultsItem_AdditionalAttributes *smithy.Schema
-
-var FeaturedResultsItem_DocumentId *smithy.Schema
-
-var FeaturedResultsItem_DocumentTitle *smithy.Schema
-
-var FeaturedResultsItem_DocumentExcerpt *smithy.Schema
-
-var FeaturedResultsItem_DocumentURI *smithy.Schema
-
-var FeaturedResultsItem_DocumentAttributes *smithy.Schema
-
-var FeaturedResultsItem_FeedbackToken *smithy.Schema
-
-var _FeaturedResultsItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsItemList",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedResultsItemList_member *smithy.Schema
-
-var FeaturedResultsSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSet",
-}, smithy.ShapeTypeStructure, 8)
-var FeaturedResultsSet_FeaturedResultsSetId *smithy.Schema
-
-var FeaturedResultsSet_FeaturedResultsSetName *smithy.Schema
-
-var FeaturedResultsSet_Description *smithy.Schema
-
-var FeaturedResultsSet_Status *smithy.Schema
-
-var FeaturedResultsSet_QueryTexts *smithy.Schema
-
-var FeaturedResultsSet_FeaturedDocuments *smithy.Schema
-
-var FeaturedResultsSet_LastUpdatedTimestamp *smithy.Schema
-
-var FeaturedResultsSet_CreationTimestamp *smithy.Schema
-
-var _FeaturedResultsSetDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _FeaturedResultsSetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetId",
-}, smithy.ShapeTypeString, 0)
-
-var _FeaturedResultsSetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetIdList",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedResultsSetIdList_member *smithy.Schema
-
-var _FeaturedResultsSetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetName",
-}, smithy.ShapeTypeString, 0)
-
-var FeaturedResultsSetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetStatus",
-}, smithy.ShapeTypeEnum, 2)
-var FeaturedResultsSetStatus_ACTIVE *smithy.Schema
-
-var FeaturedResultsSetStatus_INACTIVE *smithy.Schema
-
-var FeaturedResultsSetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetSummary",
-}, smithy.ShapeTypeStructure, 5)
-var FeaturedResultsSetSummary_FeaturedResultsSetId *smithy.Schema
-
-var FeaturedResultsSetSummary_FeaturedResultsSetName *smithy.Schema
-
-var FeaturedResultsSetSummary_Status *smithy.Schema
-
-var FeaturedResultsSetSummary_LastUpdatedTimestamp *smithy.Schema
-
-var FeaturedResultsSetSummary_CreationTimestamp *smithy.Schema
-
-var _FeaturedResultsSetSummaryItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeaturedResultsSetSummaryItems",
-}, smithy.ShapeTypeList, 1)
-var _FeaturedResultsSetSummaryItems_member *smithy.Schema
-
-var _FeedbackToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FeedbackToken",
-}, smithy.ShapeTypeString, 0)
-
-var _FileSystemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FileSystemId",
-}, smithy.ShapeTypeString, 0)
-
-var _FolderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FolderId",
-}, smithy.ShapeTypeString, 0)
-
-var _FolderIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FolderIdList",
-}, smithy.ShapeTypeList, 1)
-var _FolderIdList_member *smithy.Schema
-
-var FsxConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FsxConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var FsxConfiguration_FileSystemId *smithy.Schema
-
-var FsxConfiguration_FileSystemType *smithy.Schema
-
-var FsxConfiguration_VpcConfiguration *smithy.Schema
-
-var FsxConfiguration_SecretArn *smithy.Schema
-
-var FsxConfiguration_InclusionPatterns *smithy.Schema
-
-var FsxConfiguration_ExclusionPatterns *smithy.Schema
-
-var FsxConfiguration_FieldMappings *smithy.Schema
-
-var FsxFileSystemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "FsxFileSystemType",
-}, smithy.ShapeTypeEnum, 1)
-var FsxFileSystemType_WINDOWS *smithy.Schema
-
-var GitHubConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GitHubConfiguration",
-}, smithy.ShapeTypeStructure, 22)
-var GitHubConfiguration_SaaSConfiguration *smithy.Schema
-
-var GitHubConfiguration_OnPremiseConfiguration *smithy.Schema
-
-var GitHubConfiguration_Type *smithy.Schema
-
-var GitHubConfiguration_SecretArn *smithy.Schema
-
-var GitHubConfiguration_UseChangeLog *smithy.Schema
-
-var GitHubConfiguration_GitHubDocumentCrawlProperties *smithy.Schema
-
-var GitHubConfiguration_RepositoryFilter *smithy.Schema
-
-var GitHubConfiguration_InclusionFolderNamePatterns *smithy.Schema
-
-var GitHubConfiguration_InclusionFileTypePatterns *smithy.Schema
-
-var GitHubConfiguration_InclusionFileNamePatterns *smithy.Schema
-
-var GitHubConfiguration_ExclusionFolderNamePatterns *smithy.Schema
-
-var GitHubConfiguration_ExclusionFileTypePatterns *smithy.Schema
-
-var GitHubConfiguration_ExclusionFileNamePatterns *smithy.Schema
-
-var GitHubConfiguration_VpcConfiguration *smithy.Schema
-
-var GitHubConfiguration_GitHubRepositoryConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubCommitConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubIssueDocumentConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubIssueCommentConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubIssueAttachmentConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubPullRequestCommentConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubPullRequestDocumentConfigurationFieldMappings *smithy.Schema
-
-var GitHubConfiguration_GitHubPullRequestDocumentAttachmentConfigurationFieldMappings *smithy.Schema
-
-var GitHubDocumentCrawlProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GitHubDocumentCrawlProperties",
-}, smithy.ShapeTypeStructure, 7)
-var GitHubDocumentCrawlProperties_CrawlRepositoryDocuments *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlIssue *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlIssueComment *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlIssueCommentAttachment *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlPullRequest *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlPullRequestComment *smithy.Schema
-
-var GitHubDocumentCrawlProperties_CrawlPullRequestCommentAttachment *smithy.Schema
-
-var GoogleDriveConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GoogleDriveConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var GoogleDriveConfiguration_SecretArn *smithy.Schema
-
-var GoogleDriveConfiguration_InclusionPatterns *smithy.Schema
-
-var GoogleDriveConfiguration_ExclusionPatterns *smithy.Schema
-
-var GoogleDriveConfiguration_FieldMappings *smithy.Schema
-
-var GoogleDriveConfiguration_ExcludeMimeTypes *smithy.Schema
-
-var GoogleDriveConfiguration_ExcludeUserAccounts *smithy.Schema
-
-var GoogleDriveConfiguration_ExcludeSharedDrives *smithy.Schema
-
-var _GroupAttributeField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupAttributeField",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupId",
-}, smithy.ShapeTypeString, 0)
-
-var GroupMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupMembers",
-}, smithy.ShapeTypeStructure, 3)
-var GroupMembers_MemberGroups *smithy.Schema
-
-var GroupMembers_MemberUsers *smithy.Schema
-
-var GroupMembers_S3PathforGroupMembers *smithy.Schema
-
-var _GroupOrderingIdSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupOrderingIdSummaries",
-}, smithy.ShapeTypeList, 1)
-var _GroupOrderingIdSummaries_member *smithy.Schema
-
-var GroupOrderingIdSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupOrderingIdSummary",
-}, smithy.ShapeTypeStructure, 5)
-var GroupOrderingIdSummary_Status *smithy.Schema
-
-var GroupOrderingIdSummary_LastUpdatedAt *smithy.Schema
-
-var GroupOrderingIdSummary_ReceivedAt *smithy.Schema
-
-var GroupOrderingIdSummary_OrderingId *smithy.Schema
-
-var GroupOrderingIdSummary_FailureReason *smithy.Schema
-
-var _Groups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Groups",
-}, smithy.ShapeTypeList, 1)
-var _Groups_member *smithy.Schema
-
-var GroupSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GroupSummary",
-}, smithy.ShapeTypeStructure, 2)
-var GroupSummary_GroupId *smithy.Schema
-
-var GroupSummary_OrderingId *smithy.Schema
-
-var HierarchicalPrincipal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "HierarchicalPrincipal",
-}, smithy.ShapeTypeStructure, 1)
-var HierarchicalPrincipal_PrincipalList *smithy.Schema
-
-var _HierarchicalPrincipalList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "HierarchicalPrincipalList",
-}, smithy.ShapeTypeList, 1)
-var _HierarchicalPrincipalList_member *smithy.Schema
-
-var Highlight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Highlight",
-}, smithy.ShapeTypeStructure, 4)
-var Highlight_BeginOffset *smithy.Schema
-
-var Highlight_EndOffset *smithy.Schema
-
-var Highlight_TopAnswer *smithy.Schema
-
-var Highlight_Type *smithy.Schema
-
-var _HighlightList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "HighlightList",
-}, smithy.ShapeTypeList, 1)
-var _HighlightList_member *smithy.Schema
-
-var HighlightType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "HighlightType",
-}, smithy.ShapeTypeEnum, 2)
-var HighlightType_STANDARD *smithy.Schema
-
-var HighlightType_THESAURUS_SYNONYM *smithy.Schema
-
-var HookConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "HookConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var HookConfiguration_InvocationCondition *smithy.Schema
-
-var HookConfiguration_LambdaArn *smithy.Schema
-
-var HookConfiguration_S3Bucket *smithy.Schema
-
-var _Host = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Host",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IdentityAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _Importance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Importance",
-}, smithy.ShapeTypeInteger, 0)
-
-var IndexConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexConfigurationSummary",
-}, smithy.ShapeTypeStructure, 6)
-var IndexConfigurationSummary_Name *smithy.Schema
-
-var IndexConfigurationSummary_Id *smithy.Schema
-
-var IndexConfigurationSummary_Edition *smithy.Schema
-
-var IndexConfigurationSummary_CreatedAt *smithy.Schema
-
-var IndexConfigurationSummary_UpdatedAt *smithy.Schema
-
-var IndexConfigurationSummary_Status *smithy.Schema
-
-var _IndexConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexConfigurationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _IndexConfigurationSummaryList_member *smithy.Schema
-
-var IndexEdition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexEdition",
-}, smithy.ShapeTypeEnum, 3)
-var IndexEdition_DEVELOPER_EDITION *smithy.Schema
-
-var IndexEdition_ENTERPRISE_EDITION *smithy.Schema
-
-var IndexEdition_GEN_AI_ENTERPRISE_EDITION *smithy.Schema
-
-var _IndexedQuestionAnswersCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexedQuestionAnswersCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IndexedTextBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexedTextBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var _IndexedTextDocumentsCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexedTextDocumentsCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IndexFieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexFieldName",
-}, smithy.ShapeTypeString, 0)
-
-var _IndexId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexId",
-}, smithy.ShapeTypeString, 0)
-
-var _IndexName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexName",
-}, smithy.ShapeTypeString, 0)
-
-var IndexStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexStatistics",
-}, smithy.ShapeTypeStructure, 2)
-var IndexStatistics_FaqStatistics *smithy.Schema
-
-var IndexStatistics_TextDocumentStatistics *smithy.Schema
-
-var IndexStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IndexStatus",
-}, smithy.ShapeTypeEnum, 6)
-var IndexStatus_CREATING *smithy.Schema
-
-var IndexStatus_ACTIVE *smithy.Schema
-
-var IndexStatus_DELETING *smithy.Schema
-
-var IndexStatus_FAILED *smithy.Schema
-
-var IndexStatus_UPDATING *smithy.Schema
-
-var IndexStatus_SYSTEM_UPDATING *smithy.Schema
-
-var InlineCustomDocumentEnrichmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "InlineCustomDocumentEnrichmentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var InlineCustomDocumentEnrichmentConfiguration_Condition *smithy.Schema
-
-var InlineCustomDocumentEnrichmentConfiguration_Target *smithy.Schema
-
-var InlineCustomDocumentEnrichmentConfiguration_DocumentContentDeletion *smithy.Schema
-
-var _InlineCustomDocumentEnrichmentConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "InlineCustomDocumentEnrichmentConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _InlineCustomDocumentEnrichmentConfigurationList_member *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var Interval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Interval",
-}, smithy.ShapeTypeEnum, 6)
-var Interval_THIS_MONTH *smithy.Schema
-
-var Interval_THIS_WEEK *smithy.Schema
-
-var Interval_ONE_WEEK_AGO *smithy.Schema
-
-var Interval_TWO_WEEKS_AGO *smithy.Schema
-
-var Interval_ONE_MONTH_AGO *smithy.Schema
-
-var Interval_TWO_MONTHS_AGO *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var _Issuer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Issuer",
-}, smithy.ShapeTypeString, 0)
-
-var IssueSubEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IssueSubEntity",
-}, smithy.ShapeTypeEnum, 3)
-var IssueSubEntity_COMMENTS *smithy.Schema
-
-var IssueSubEntity_ATTACHMENTS *smithy.Schema
-
-var IssueSubEntity_WORKLOGS *smithy.Schema
-
-var _IssueSubEntityFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IssueSubEntityFilter",
-}, smithy.ShapeTypeList, 1)
-var _IssueSubEntityFilter_member *smithy.Schema
-
-var _IssueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "IssueType",
-}, smithy.ShapeTypeList, 1)
-var _IssueType_member *smithy.Schema
-
-var _JiraAccountUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "JiraAccountUrl",
-}, smithy.ShapeTypeString, 0)
-
-var JiraConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "JiraConfiguration",
-}, smithy.ShapeTypeStructure, 15)
-var JiraConfiguration_JiraAccountUrl *smithy.Schema
-
-var JiraConfiguration_SecretArn *smithy.Schema
-
-var JiraConfiguration_UseChangeLog *smithy.Schema
-
-var JiraConfiguration_Project *smithy.Schema
-
-var JiraConfiguration_IssueType *smithy.Schema
-
-var JiraConfiguration_Status *smithy.Schema
-
-var JiraConfiguration_IssueSubEntityFilter *smithy.Schema
-
-var JiraConfiguration_AttachmentFieldMappings *smithy.Schema
-
-var JiraConfiguration_CommentFieldMappings *smithy.Schema
-
-var JiraConfiguration_IssueFieldMappings *smithy.Schema
-
-var JiraConfiguration_ProjectFieldMappings *smithy.Schema
-
-var JiraConfiguration_WorkLogFieldMappings *smithy.Schema
-
-var JiraConfiguration_InclusionPatterns *smithy.Schema
-
-var JiraConfiguration_ExclusionPatterns *smithy.Schema
-
-var JiraConfiguration_VpcConfiguration *smithy.Schema
-
-var _JiraStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "JiraStatus",
-}, smithy.ShapeTypeList, 1)
-var _JiraStatus_member *smithy.Schema
-
-var JsonTokenTypeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "JsonTokenTypeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var JsonTokenTypeConfiguration_UserNameAttributeField *smithy.Schema
-
-var JsonTokenTypeConfiguration_GroupAttributeField *smithy.Schema
-
-var JwtTokenTypeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "JwtTokenTypeConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var JwtTokenTypeConfiguration_KeyLocation *smithy.Schema
-
-var JwtTokenTypeConfiguration_URL *smithy.Schema
-
-var JwtTokenTypeConfiguration_SecretManagerArn *smithy.Schema
-
-var JwtTokenTypeConfiguration_UserNameAttributeField *smithy.Schema
-
-var JwtTokenTypeConfiguration_GroupAttributeField *smithy.Schema
-
-var JwtTokenTypeConfiguration_Issuer *smithy.Schema
-
-var JwtTokenTypeConfiguration_ClaimRegex *smithy.Schema
-
-var KeyLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "KeyLocation",
-}, smithy.ShapeTypeEnum, 2)
-var KeyLocation_URL *smithy.Schema
-
-var KeyLocation_SECRET_MANAGER *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _LambdaArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "LambdaArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "LanguageCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ListOfGroupSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListOfGroupSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ListOfGroupSummaries_member *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _LookBackPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "LookBackPeriod",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxContentSizePerPageInMegaBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxContentSizePerPageInMegaBytes",
-}, smithy.ShapeTypeFloat, 0)
-
-var _MaxLinksPerPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxLinksPerPage",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListAccessControlConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListAccessControlConfigurationsRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListDataSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListDataSourcesRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListDataSourceSyncJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListDataSourceSyncJobsRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListEntityPersonasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListEntityPersonasRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListExperiencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListExperiencesRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListFaqsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListFaqsRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListFeaturedResultsSetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListFeaturedResultsSetsRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListIndicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListIndicesRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListPrincipalsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListPrincipalsRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListQuerySuggestionsBlockLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListQuerySuggestionsBlockLists",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsIntegerForListThesauriRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxResultsIntegerForListThesauriRequest",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxUrlsPerMinuteCrawlRate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MaxUrlsPerMinuteCrawlRate",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemberGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MemberGroup",
-}, smithy.ShapeTypeStructure, 2)
-var MemberGroup_GroupId *smithy.Schema
-
-var MemberGroup_DataSourceId *smithy.Schema
-
-var _MemberGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MemberGroups",
-}, smithy.ShapeTypeList, 1)
-var _MemberGroups_member *smithy.Schema
-
-var MemberUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MemberUser",
-}, smithy.ShapeTypeStructure, 1)
-var MemberUser_UserId *smithy.Schema
-
-var _MemberUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MemberUsers",
-}, smithy.ShapeTypeList, 1)
-var _MemberUsers_member *smithy.Schema
-
-var MetricType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MetricType",
-}, smithy.ShapeTypeEnum, 6)
-var MetricType_QUERIES_BY_COUNT *smithy.Schema
-
-var MetricType_QUERIES_BY_ZERO_CLICK_RATE *smithy.Schema
-
-var MetricType_QUERIES_BY_ZERO_RESULT_RATE *smithy.Schema
-
-var MetricType_DOCS_BY_CLICK_COUNT *smithy.Schema
-
-var MetricType_AGG_QUERY_DOC_METRICS *smithy.Schema
-
-var MetricType_TREND_QUERY_DOC_METRICS *smithy.Schema
-
-var _MetricValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MetricValue",
-}, smithy.ShapeTypeString, 0)
-
-var _MimeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MimeType",
-}, smithy.ShapeTypeString, 0)
-
-var _MinimumNumberOfQueryingUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MinimumNumberOfQueryingUsers",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinimumQueryCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MinimumQueryCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var MissingAttributeKeyStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "MissingAttributeKeyStrategy",
-}, smithy.ShapeTypeEnum, 3)
-var MissingAttributeKeyStrategy_IGNORE *smithy.Schema
-
-var MissingAttributeKeyStrategy_COLLAPSE *smithy.Schema
-
-var MissingAttributeKeyStrategy_EXPAND *smithy.Schema
-
-var Mode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Mode",
-}, smithy.ShapeTypeEnum, 2)
-var Mode_ENABLED *smithy.Schema
-
-var Mode_LEARN_ONLY *smithy.Schema
-
-var _NameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "NameType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ObjectBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ObjectBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var OneDriveConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OneDriveConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var OneDriveConfiguration_TenantDomain *smithy.Schema
-
-var OneDriveConfiguration_SecretArn *smithy.Schema
-
-var OneDriveConfiguration_OneDriveUsers *smithy.Schema
-
-var OneDriveConfiguration_InclusionPatterns *smithy.Schema
-
-var OneDriveConfiguration_ExclusionPatterns *smithy.Schema
-
-var OneDriveConfiguration_FieldMappings *smithy.Schema
-
-var OneDriveConfiguration_DisableLocalGroups *smithy.Schema
-
-var _OneDriveUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OneDriveUser",
-}, smithy.ShapeTypeString, 0)
-
-var _OneDriveUserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OneDriveUserList",
-}, smithy.ShapeTypeList, 1)
-var _OneDriveUserList_member *smithy.Schema
-
-var OneDriveUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OneDriveUsers",
-}, smithy.ShapeTypeStructure, 2)
-var OneDriveUsers_OneDriveUserList *smithy.Schema
-
-var OneDriveUsers_OneDriveUserS3Path *smithy.Schema
-
-var OnPremiseConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OnPremiseConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var OnPremiseConfiguration_HostUrl *smithy.Schema
-
-var OnPremiseConfiguration_OrganizationName *smithy.Schema
-
-var OnPremiseConfiguration_SslCertificateS3Path *smithy.Schema
-
-var Order = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Order",
-}, smithy.ShapeTypeEnum, 2)
-var Order_ASCENDING *smithy.Schema
-
-var Order_DESCENDING *smithy.Schema
-
-var _OrganizationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OrganizationId",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "OrganizationName",
-}, smithy.ShapeTypeString, 0)
-
-var Persona = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Persona",
-}, smithy.ShapeTypeEnum, 2)
-var Persona_OWNER *smithy.Schema
-
-var Persona_VIEWER *smithy.Schema
-
-var PersonasSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PersonasSummary",
-}, smithy.ShapeTypeStructure, 4)
-var PersonasSummary_EntityId *smithy.Schema
-
-var PersonasSummary_Persona *smithy.Schema
-
-var PersonasSummary_CreatedAt *smithy.Schema
-
-var PersonasSummary_UpdatedAt *smithy.Schema
-
-var _PersonasSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PersonasSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PersonasSummaryList_member *smithy.Schema
-
-var _Port = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Port",
-}, smithy.ShapeTypeInteger, 0)
-
-var Principal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Principal",
-}, smithy.ShapeTypeStructure, 4)
-var Principal_Name *smithy.Schema
-
-var Principal_Type *smithy.Schema
-
-var Principal_Access *smithy.Schema
-
-var Principal_DataSourceId *smithy.Schema
-
-var _PrincipalList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrincipalList",
-}, smithy.ShapeTypeList, 1)
-var _PrincipalList_member *smithy.Schema
-
-var PrincipalMappingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrincipalMappingStatus",
-}, smithy.ShapeTypeEnum, 5)
-var PrincipalMappingStatus_FAILED *smithy.Schema
-
-var PrincipalMappingStatus_SUCCEEDED *smithy.Schema
-
-var PrincipalMappingStatus_PROCESSING *smithy.Schema
-
-var PrincipalMappingStatus_DELETING *smithy.Schema
-
-var PrincipalMappingStatus_DELETED *smithy.Schema
-
-var _PrincipalName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrincipalName",
-}, smithy.ShapeTypeString, 0)
-
-var _PrincipalOrderingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrincipalOrderingId",
-}, smithy.ShapeTypeLong, 0)
-
-var PrincipalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrincipalType",
-}, smithy.ShapeTypeEnum, 2)
-var PrincipalType_USER *smithy.Schema
-
-var PrincipalType_GROUP *smithy.Schema
-
-var _PrivateChannelFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PrivateChannelFilter",
-}, smithy.ShapeTypeList, 1)
-var _PrivateChannelFilter_member *smithy.Schema
-
-var _Project = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Project",
-}, smithy.ShapeTypeList, 1)
-var _Project_member *smithy.Schema
-
-var ProxyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ProxyConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ProxyConfiguration_Host *smithy.Schema
-
-var ProxyConfiguration_Port *smithy.Schema
-
-var ProxyConfiguration_Credentials *smithy.Schema
-
-var _PublicChannelFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PublicChannelFilter",
-}, smithy.ShapeTypeList, 1)
-var _PublicChannelFilter_member *smithy.Schema
-
-var _QueryCapacityUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryCapacityUnit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryId",
-}, smithy.ShapeTypeString, 0)
-
-var QueryIdentifiersEnclosingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryIdentifiersEnclosingOption",
-}, smithy.ShapeTypeEnum, 2)
-var QueryIdentifiersEnclosingOption_DOUBLE_QUOTES *smithy.Schema
-
-var QueryIdentifiersEnclosingOption_NONE *smithy.Schema
-
-var QueryResultFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryResultFormat",
-}, smithy.ShapeTypeEnum, 2)
-var QueryResultFormat_TABLE *smithy.Schema
-
-var QueryResultFormat_TEXT *smithy.Schema
-
-var QueryResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryResultItem",
-}, smithy.ShapeTypeStructure, 13)
-var QueryResultItem_Id *smithy.Schema
-
-var QueryResultItem_Type *smithy.Schema
-
-var QueryResultItem_Format *smithy.Schema
-
-var QueryResultItem_AdditionalAttributes *smithy.Schema
-
-var QueryResultItem_DocumentId *smithy.Schema
-
-var QueryResultItem_DocumentTitle *smithy.Schema
-
-var QueryResultItem_DocumentExcerpt *smithy.Schema
-
-var QueryResultItem_DocumentURI *smithy.Schema
-
-var QueryResultItem_DocumentAttributes *smithy.Schema
-
-var QueryResultItem_ScoreAttributes *smithy.Schema
-
-var QueryResultItem_FeedbackToken *smithy.Schema
-
-var QueryResultItem_TableExcerpt *smithy.Schema
-
-var QueryResultItem_CollapsedResultDetail *smithy.Schema
-
-var _QueryResultItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryResultItemList",
-}, smithy.ShapeTypeList, 1)
-var _QueryResultItemList_member *smithy.Schema
-
-var QueryResultType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryResultType",
-}, smithy.ShapeTypeEnum, 3)
-var QueryResultType_DOCUMENT *smithy.Schema
-
-var QueryResultType_QUESTION_ANSWER *smithy.Schema
-
-var QueryResultType_ANSWER *smithy.Schema
-
-var _QuerySuggestionsBlockListId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsBlockListId",
-}, smithy.ShapeTypeString, 0)
-
-var _QuerySuggestionsBlockListName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsBlockListName",
-}, smithy.ShapeTypeString, 0)
-
-var QuerySuggestionsBlockListStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsBlockListStatus",
-}, smithy.ShapeTypeEnum, 6)
-var QuerySuggestionsBlockListStatus_ACTIVE *smithy.Schema
-
-var QuerySuggestionsBlockListStatus_CREATING *smithy.Schema
-
-var QuerySuggestionsBlockListStatus_DELETING *smithy.Schema
-
-var QuerySuggestionsBlockListStatus_UPDATING *smithy.Schema
-
-var QuerySuggestionsBlockListStatus_ACTIVE_BUT_UPDATE_FAILED *smithy.Schema
-
-var QuerySuggestionsBlockListStatus_FAILED *smithy.Schema
-
-var QuerySuggestionsBlockListSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsBlockListSummary",
-}, smithy.ShapeTypeStructure, 6)
-var QuerySuggestionsBlockListSummary_Id *smithy.Schema
-
-var QuerySuggestionsBlockListSummary_Name *smithy.Schema
-
-var QuerySuggestionsBlockListSummary_Status *smithy.Schema
-
-var QuerySuggestionsBlockListSummary_CreatedAt *smithy.Schema
-
-var QuerySuggestionsBlockListSummary_UpdatedAt *smithy.Schema
-
-var QuerySuggestionsBlockListSummary_ItemCount *smithy.Schema
-
-var _QuerySuggestionsBlockListSummaryItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsBlockListSummaryItems",
-}, smithy.ShapeTypeList, 1)
-var _QuerySuggestionsBlockListSummaryItems_member *smithy.Schema
-
-var _QuerySuggestionsId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsId",
-}, smithy.ShapeTypeString, 0)
-
-var QuerySuggestionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuerySuggestionsStatus",
-}, smithy.ShapeTypeEnum, 2)
-var QuerySuggestionsStatus_ACTIVE *smithy.Schema
-
-var QuerySuggestionsStatus_UPDATING *smithy.Schema
-
-var _QueryText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryText",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryTextList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryTextList",
-}, smithy.ShapeTypeList, 1)
-var _QueryTextList_member *smithy.Schema
-
-var QuipConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QuipConfiguration",
-}, smithy.ShapeTypeStructure, 12)
-var QuipConfiguration_Domain *smithy.Schema
-
-var QuipConfiguration_SecretArn *smithy.Schema
-
-var QuipConfiguration_CrawlFileComments *smithy.Schema
-
-var QuipConfiguration_CrawlChatRooms *smithy.Schema
-
-var QuipConfiguration_CrawlAttachments *smithy.Schema
-
-var QuipConfiguration_FolderIds *smithy.Schema
-
-var QuipConfiguration_ThreadFieldMappings *smithy.Schema
-
-var QuipConfiguration_MessageFieldMappings *smithy.Schema
-
-var QuipConfiguration_AttachmentFieldMappings *smithy.Schema
-
-var QuipConfiguration_InclusionPatterns *smithy.Schema
-
-var QuipConfiguration_ExclusionPatterns *smithy.Schema
-
-var QuipConfiguration_VpcConfiguration *smithy.Schema
-
-var ReadAccessType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ReadAccessType",
-}, smithy.ShapeTypeEnum, 2)
-var ReadAccessType_ALLOW *smithy.Schema
-
-var ReadAccessType_DENY *smithy.Schema
-
-var Relevance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Relevance",
-}, smithy.ShapeTypeStructure, 5)
-var Relevance_Freshness *smithy.Schema
-
-var Relevance_Importance *smithy.Schema
-
-var Relevance_Duration *smithy.Schema
-
-var Relevance_RankOrder *smithy.Schema
-
-var Relevance_ValueImportanceMap *smithy.Schema
-
-var RelevanceFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RelevanceFeedback",
-}, smithy.ShapeTypeStructure, 2)
-var RelevanceFeedback_ResultId *smithy.Schema
-
-var RelevanceFeedback_RelevanceValue *smithy.Schema
-
-var _RelevanceFeedbackList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RelevanceFeedbackList",
-}, smithy.ShapeTypeList, 1)
-var _RelevanceFeedbackList_member *smithy.Schema
-
-var RelevanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RelevanceType",
-}, smithy.ShapeTypeEnum, 2)
-var RelevanceType_RELEVANT *smithy.Schema
-
-var RelevanceType_NOT_RELEVANT *smithy.Schema
-
-var _RepositoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RepositoryName",
-}, smithy.ShapeTypeString, 0)
-
-var _RepositoryNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RepositoryNames",
-}, smithy.ShapeTypeList, 1)
-var _RepositoryNames_member *smithy.Schema
-
-var ResourceAlreadyExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ResourceAlreadyExistException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceAlreadyExistException_Message *smithy.Schema
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceInUseException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ResourceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceUnavailableException_Message *smithy.Schema
-
-var _ResultId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ResultId",
-}, smithy.ShapeTypeString, 0)
-
-var RetrieveResultItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RetrieveResultItem",
-}, smithy.ShapeTypeStructure, 7)
-var RetrieveResultItem_Id *smithy.Schema
-
-var RetrieveResultItem_DocumentId *smithy.Schema
-
-var RetrieveResultItem_DocumentTitle *smithy.Schema
-
-var RetrieveResultItem_Content *smithy.Schema
-
-var RetrieveResultItem_DocumentURI *smithy.Schema
-
-var RetrieveResultItem_DocumentAttributes *smithy.Schema
-
-var RetrieveResultItem_ScoreAttributes *smithy.Schema
-
-var _RetrieveResultItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RetrieveResultItemList",
-}, smithy.ShapeTypeList, 1)
-var _RetrieveResultItemList_member *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var S3DataSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "S3DataSourceConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var S3DataSourceConfiguration_BucketName *smithy.Schema
-
-var S3DataSourceConfiguration_InclusionPrefixes *smithy.Schema
-
-var S3DataSourceConfiguration_InclusionPatterns *smithy.Schema
-
-var S3DataSourceConfiguration_ExclusionPatterns *smithy.Schema
-
-var S3DataSourceConfiguration_DocumentsMetadataConfiguration *smithy.Schema
-
-var S3DataSourceConfiguration_AccessControlListConfiguration *smithy.Schema
-
-var _S3ObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "S3ObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var S3Path = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "S3Path",
-}, smithy.ShapeTypeStructure, 2)
-var S3Path_Bucket *smithy.Schema
-
-var S3Path_Key *smithy.Schema
-
-var SaaSConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SaaSConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SaaSConfiguration_OrganizationName *smithy.Schema
-
-var SaaSConfiguration_HostUrl *smithy.Schema
-
-var SalesforceChatterFeedConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceChatterFeedConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var SalesforceChatterFeedConfiguration_DocumentDataFieldName *smithy.Schema
-
-var SalesforceChatterFeedConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SalesforceChatterFeedConfiguration_FieldMappings *smithy.Schema
-
-var SalesforceChatterFeedConfiguration_IncludeFilterTypes *smithy.Schema
-
-var SalesforceChatterFeedIncludeFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceChatterFeedIncludeFilterType",
-}, smithy.ShapeTypeEnum, 2)
-var SalesforceChatterFeedIncludeFilterType_ACTIVE_USER *smithy.Schema
-
-var SalesforceChatterFeedIncludeFilterType_STANDARD_USER *smithy.Schema
-
-var _SalesforceChatterFeedIncludeFilterTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceChatterFeedIncludeFilterTypes",
-}, smithy.ShapeTypeList, 1)
-var _SalesforceChatterFeedIncludeFilterTypes_member *smithy.Schema
-
-var SalesforceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceConfiguration",
-}, smithy.ShapeTypeStructure, 9)
-var SalesforceConfiguration_ServerUrl *smithy.Schema
-
-var SalesforceConfiguration_SecretArn *smithy.Schema
-
-var SalesforceConfiguration_StandardObjectConfigurations *smithy.Schema
-
-var SalesforceConfiguration_KnowledgeArticleConfiguration *smithy.Schema
-
-var SalesforceConfiguration_ChatterFeedConfiguration *smithy.Schema
-
-var SalesforceConfiguration_CrawlAttachments *smithy.Schema
-
-var SalesforceConfiguration_StandardObjectAttachmentConfiguration *smithy.Schema
-
-var SalesforceConfiguration_IncludeAttachmentFilePatterns *smithy.Schema
-
-var SalesforceConfiguration_ExcludeAttachmentFilePatterns *smithy.Schema
-
-var SalesforceCustomKnowledgeArticleTypeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceCustomKnowledgeArticleTypeConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var SalesforceCustomKnowledgeArticleTypeConfiguration_Name *smithy.Schema
-
-var SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentDataFieldName *smithy.Schema
-
-var SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SalesforceCustomKnowledgeArticleTypeConfiguration_FieldMappings *smithy.Schema
-
-var _SalesforceCustomKnowledgeArticleTypeConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceCustomKnowledgeArticleTypeConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SalesforceCustomKnowledgeArticleTypeConfigurationList_member *smithy.Schema
-
-var _SalesforceCustomKnowledgeArticleTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceCustomKnowledgeArticleTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var SalesforceKnowledgeArticleConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceKnowledgeArticleConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SalesforceKnowledgeArticleConfiguration_IncludedStates *smithy.Schema
-
-var SalesforceKnowledgeArticleConfiguration_StandardKnowledgeArticleTypeConfiguration *smithy.Schema
-
-var SalesforceKnowledgeArticleConfiguration_CustomKnowledgeArticleTypeConfigurations *smithy.Schema
-
-var SalesforceKnowledgeArticleState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceKnowledgeArticleState",
-}, smithy.ShapeTypeEnum, 3)
-var SalesforceKnowledgeArticleState_DRAFT *smithy.Schema
-
-var SalesforceKnowledgeArticleState_PUBLISHED *smithy.Schema
-
-var SalesforceKnowledgeArticleState_ARCHIVED *smithy.Schema
-
-var _SalesforceKnowledgeArticleStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceKnowledgeArticleStateList",
-}, smithy.ShapeTypeList, 1)
-var _SalesforceKnowledgeArticleStateList_member *smithy.Schema
-
-var SalesforceStandardKnowledgeArticleTypeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceStandardKnowledgeArticleTypeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentDataFieldName *smithy.Schema
-
-var SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SalesforceStandardKnowledgeArticleTypeConfiguration_FieldMappings *smithy.Schema
-
-var SalesforceStandardObjectAttachmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceStandardObjectAttachmentConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SalesforceStandardObjectAttachmentConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SalesforceStandardObjectAttachmentConfiguration_FieldMappings *smithy.Schema
-
-var SalesforceStandardObjectConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceStandardObjectConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var SalesforceStandardObjectConfiguration_Name *smithy.Schema
-
-var SalesforceStandardObjectConfiguration_DocumentDataFieldName *smithy.Schema
-
-var SalesforceStandardObjectConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SalesforceStandardObjectConfiguration_FieldMappings *smithy.Schema
-
-var _SalesforceStandardObjectConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceStandardObjectConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SalesforceStandardObjectConfigurationList_member *smithy.Schema
-
-var SalesforceStandardObjectName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SalesforceStandardObjectName",
-}, smithy.ShapeTypeEnum, 17)
-var SalesforceStandardObjectName_ACCOUNT *smithy.Schema
-
-var SalesforceStandardObjectName_CAMPAIGN *smithy.Schema
-
-var SalesforceStandardObjectName_CASE *smithy.Schema
-
-var SalesforceStandardObjectName_CONTACT *smithy.Schema
-
-var SalesforceStandardObjectName_CONTRACT *smithy.Schema
-
-var SalesforceStandardObjectName_DOCUMENT *smithy.Schema
-
-var SalesforceStandardObjectName_GROUP *smithy.Schema
-
-var SalesforceStandardObjectName_IDEA *smithy.Schema
-
-var SalesforceStandardObjectName_LEAD *smithy.Schema
-
-var SalesforceStandardObjectName_OPPORTUNITY *smithy.Schema
-
-var SalesforceStandardObjectName_PARTNER *smithy.Schema
-
-var SalesforceStandardObjectName_PRICEBOOK *smithy.Schema
-
-var SalesforceStandardObjectName_PRODUCT *smithy.Schema
-
-var SalesforceStandardObjectName_PROFILE *smithy.Schema
-
-var SalesforceStandardObjectName_SOLUTION *smithy.Schema
-
-var SalesforceStandardObjectName_TASK *smithy.Schema
-
-var SalesforceStandardObjectName_USER *smithy.Schema
-
-var _ScanSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ScanSchedule",
-}, smithy.ShapeTypeString, 0)
-
-var ScoreAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ScoreAttributes",
-}, smithy.ShapeTypeStructure, 1)
-var ScoreAttributes_ScoreConfidence *smithy.Schema
-
-var ScoreConfidence = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ScoreConfidence",
-}, smithy.ShapeTypeEnum, 5)
-var ScoreConfidence_VERY_HIGH *smithy.Schema
-
-var ScoreConfidence_HIGH *smithy.Schema
-
-var ScoreConfidence_MEDIUM *smithy.Schema
-
-var ScoreConfidence_LOW *smithy.Schema
-
-var ScoreConfidence_NOT_AVAILABLE *smithy.Schema
-
-var Search = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Search",
-}, smithy.ShapeTypeStructure, 4)
-var Search_Facetable *smithy.Schema
-
-var Search_Searchable *smithy.Schema
-
-var Search_Displayable *smithy.Schema
-
-var Search_Sortable *smithy.Schema
-
-var _SecretArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SecretArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var _SeedUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SeedUrl",
-}, smithy.ShapeTypeString, 0)
-
-var SeedUrlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SeedUrlConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SeedUrlConfiguration_SeedUrls *smithy.Schema
-
-var SeedUrlConfiguration_WebCrawlerMode *smithy.Schema
-
-var _SeedUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SeedUrlList",
-}, smithy.ShapeTypeList, 1)
-var _SeedUrlList_member *smithy.Schema
-
-var ServerSideEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServerSideEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ServerSideEncryptionConfiguration_KmsKeyId *smithy.Schema
-
-var ServiceNowAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowAuthenticationType",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceNowAuthenticationType_HTTP_BASIC *smithy.Schema
-
-var ServiceNowAuthenticationType_OAUTH2 *smithy.Schema
-
-var ServiceNowBuildVersionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowBuildVersionType",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceNowBuildVersionType_LONDON *smithy.Schema
-
-var ServiceNowBuildVersionType_OTHERS *smithy.Schema
-
-var ServiceNowConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var ServiceNowConfiguration_HostUrl *smithy.Schema
-
-var ServiceNowConfiguration_SecretArn *smithy.Schema
-
-var ServiceNowConfiguration_ServiceNowBuildVersion *smithy.Schema
-
-var ServiceNowConfiguration_KnowledgeArticleConfiguration *smithy.Schema
-
-var ServiceNowConfiguration_ServiceCatalogConfiguration *smithy.Schema
-
-var ServiceNowConfiguration_AuthenticationType *smithy.Schema
-
-var _ServiceNowHostUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowHostUrl",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceNowKnowledgeArticleConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowKnowledgeArticleConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var ServiceNowKnowledgeArticleConfiguration_CrawlAttachments *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_IncludeAttachmentFilePatterns *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_ExcludeAttachmentFilePatterns *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_DocumentDataFieldName *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_FieldMappings *smithy.Schema
-
-var ServiceNowKnowledgeArticleConfiguration_FilterQuery *smithy.Schema
-
-var _ServiceNowKnowledgeArticleFilterQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowKnowledgeArticleFilterQuery",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceNowServiceCatalogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceNowServiceCatalogConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var ServiceNowServiceCatalogConfiguration_CrawlAttachments *smithy.Schema
-
-var ServiceNowServiceCatalogConfiguration_IncludeAttachmentFilePatterns *smithy.Schema
-
-var ServiceNowServiceCatalogConfiguration_ExcludeAttachmentFilePatterns *smithy.Schema
-
-var ServiceNowServiceCatalogConfiguration_DocumentDataFieldName *smithy.Schema
-
-var ServiceNowServiceCatalogConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var ServiceNowServiceCatalogConfiguration_FieldMappings *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _SharedDriveId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SharedDriveId",
-}, smithy.ShapeTypeString, 0)
-
-var SharePointConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SharePointConfiguration",
-}, smithy.ShapeTypeStructure, 14)
-var SharePointConfiguration_SharePointVersion *smithy.Schema
-
-var SharePointConfiguration_Urls *smithy.Schema
-
-var SharePointConfiguration_SecretArn *smithy.Schema
-
-var SharePointConfiguration_CrawlAttachments *smithy.Schema
-
-var SharePointConfiguration_UseChangeLog *smithy.Schema
-
-var SharePointConfiguration_InclusionPatterns *smithy.Schema
-
-var SharePointConfiguration_ExclusionPatterns *smithy.Schema
-
-var SharePointConfiguration_VpcConfiguration *smithy.Schema
-
-var SharePointConfiguration_FieldMappings *smithy.Schema
-
-var SharePointConfiguration_DocumentTitleFieldName *smithy.Schema
-
-var SharePointConfiguration_DisableLocalGroups *smithy.Schema
-
-var SharePointConfiguration_SslCertificateS3Path *smithy.Schema
-
-var SharePointConfiguration_AuthenticationType *smithy.Schema
-
-var SharePointConfiguration_ProxyConfiguration *smithy.Schema
-
-var SharePointOnlineAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SharePointOnlineAuthenticationType",
-}, smithy.ShapeTypeEnum, 2)
-var SharePointOnlineAuthenticationType_HTTP_BASIC *smithy.Schema
-
-var SharePointOnlineAuthenticationType_OAUTH2 *smithy.Schema
-
-var _SharePointUrlList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SharePointUrlList",
-}, smithy.ShapeTypeList, 1)
-var _SharePointUrlList_member *smithy.Schema
-
-var SharePointVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SharePointVersion",
-}, smithy.ShapeTypeEnum, 4)
-var SharePointVersion_SHAREPOINT_2013 *smithy.Schema
-
-var SharePointVersion_SHAREPOINT_2016 *smithy.Schema
-
-var SharePointVersion_SHAREPOINT_ONLINE *smithy.Schema
-
-var SharePointVersion_SHAREPOINT_2019 *smithy.Schema
-
-var _SinceCrawlDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SinceCrawlDate",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SiteId",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SiteMap",
-}, smithy.ShapeTypeString, 0)
-
-var SiteMapsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SiteMapsConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SiteMapsConfiguration_SiteMaps *smithy.Schema
-
-var _SiteMapsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SiteMapsList",
-}, smithy.ShapeTypeList, 1)
-var _SiteMapsList_member *smithy.Schema
-
-var _SiteUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SiteUrl",
-}, smithy.ShapeTypeString, 0)
-
-var SlackConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SlackConfiguration",
-}, smithy.ShapeTypeStructure, 14)
-var SlackConfiguration_TeamId *smithy.Schema
-
-var SlackConfiguration_SecretArn *smithy.Schema
-
-var SlackConfiguration_VpcConfiguration *smithy.Schema
-
-var SlackConfiguration_SlackEntityList *smithy.Schema
-
-var SlackConfiguration_UseChangeLog *smithy.Schema
-
-var SlackConfiguration_CrawlBotMessage *smithy.Schema
-
-var SlackConfiguration_ExcludeArchived *smithy.Schema
-
-var SlackConfiguration_SinceCrawlDate *smithy.Schema
-
-var SlackConfiguration_LookBackPeriod *smithy.Schema
-
-var SlackConfiguration_PrivateChannelFilter *smithy.Schema
-
-var SlackConfiguration_PublicChannelFilter *smithy.Schema
-
-var SlackConfiguration_InclusionPatterns *smithy.Schema
-
-var SlackConfiguration_ExclusionPatterns *smithy.Schema
-
-var SlackConfiguration_FieldMappings *smithy.Schema
-
-var SlackEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SlackEntity",
-}, smithy.ShapeTypeEnum, 4)
-var SlackEntity_PUBLIC_CHANNEL *smithy.Schema
-
-var SlackEntity_PRIVATE_CHANNEL *smithy.Schema
-
-var SlackEntity_GROUP_MESSAGE *smithy.Schema
-
-var SlackEntity_DIRECT_MESSAGE *smithy.Schema
-
-var _SlackEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SlackEntityList",
-}, smithy.ShapeTypeList, 1)
-var _SlackEntityList_member *smithy.Schema
-
-var _SnapshotsDataHeaderFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SnapshotsDataHeaderFields",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotsDataHeaderFields_member *smithy.Schema
-
-var _SnapshotsDataRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SnapshotsDataRecord",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotsDataRecord_member *smithy.Schema
-
-var _SnapshotsDataRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SnapshotsDataRecords",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotsDataRecords_member *smithy.Schema
-
-var SortingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SortingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SortingConfiguration_DocumentAttributeKey *smithy.Schema
-
-var SortingConfiguration_SortOrder *smithy.Schema
-
-var _SortingConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SortingConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SortingConfigurationList_member *smithy.Schema
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_DESC *smithy.Schema
-
-var SortOrder_ASC *smithy.Schema
-
-var SourceDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SourceDocument",
-}, smithy.ShapeTypeStructure, 3)
-var SourceDocument_DocumentId *smithy.Schema
-
-var SourceDocument_SuggestionAttributes *smithy.Schema
-
-var SourceDocument_AdditionalAttributes *smithy.Schema
-
-var _SourceDocuments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SourceDocuments",
-}, smithy.ShapeTypeList, 1)
-var _SourceDocuments_member *smithy.Schema
-
-var SpellCorrectedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SpellCorrectedQuery",
-}, smithy.ShapeTypeStructure, 2)
-var SpellCorrectedQuery_SuggestedQueryText *smithy.Schema
-
-var SpellCorrectedQuery_Corrections *smithy.Schema
-
-var _SpellCorrectedQueryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SpellCorrectedQueryList",
-}, smithy.ShapeTypeList, 1)
-var _SpellCorrectedQueryList_member *smithy.Schema
-
-var SpellCorrectionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SpellCorrectionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SpellCorrectionConfiguration_IncludeQuerySpellCheckSuggestions *smithy.Schema
-
-var SqlConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SqlConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SqlConfiguration_QueryIdentifiersEnclosingOption *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Status",
-}, smithy.ShapeTypeStructure, 4)
-var Status_DocumentId *smithy.Schema
-
-var Status_DocumentStatus *smithy.Schema
-
-var Status_FailureCode *smithy.Schema
-
-var Status_FailureReason *smithy.Schema
-
-var _StorageCapacityUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StorageCapacityUnit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SubnetIdList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdList_member *smithy.Schema
-
-var SuggestableConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestableConfig",
-}, smithy.ShapeTypeStructure, 2)
-var SuggestableConfig_AttributeName *smithy.Schema
-
-var SuggestableConfig_Suggestable *smithy.Schema
-
-var _SuggestableConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestableConfigList",
-}, smithy.ShapeTypeList, 1)
-var _SuggestableConfigList_member *smithy.Schema
-
-var _SuggestedQueryText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestedQueryText",
-}, smithy.ShapeTypeString, 0)
-
-var Suggestion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Suggestion",
-}, smithy.ShapeTypeStructure, 3)
-var Suggestion_Id *smithy.Schema
-
-var Suggestion_Value *smithy.Schema
-
-var Suggestion_SourceDocuments *smithy.Schema
-
-var SuggestionHighlight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionHighlight",
-}, smithy.ShapeTypeStructure, 2)
-var SuggestionHighlight_BeginOffset *smithy.Schema
-
-var SuggestionHighlight_EndOffset *smithy.Schema
-
-var _SuggestionHighlightList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionHighlightList",
-}, smithy.ShapeTypeList, 1)
-var _SuggestionHighlightList_member *smithy.Schema
-
-var _SuggestionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionList",
-}, smithy.ShapeTypeList, 1)
-var _SuggestionList_member *smithy.Schema
-
-var _SuggestionQueryText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionQueryText",
-}, smithy.ShapeTypeString, 0)
-
-var SuggestionTextWithHighlights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionTextWithHighlights",
-}, smithy.ShapeTypeStructure, 2)
-var SuggestionTextWithHighlights_Text *smithy.Schema
-
-var SuggestionTextWithHighlights_Highlights *smithy.Schema
-
-var SuggestionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionType",
-}, smithy.ShapeTypeEnum, 2)
-var SuggestionType_QUERY *smithy.Schema
-
-var SuggestionType_DOCUMENT_ATTRIBUTES *smithy.Schema
-
-var _SuggestionTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionTypes",
-}, smithy.ShapeTypeList, 1)
-var _SuggestionTypes_member *smithy.Schema
-
-var SuggestionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SuggestionValue",
-}, smithy.ShapeTypeStructure, 1)
-var SuggestionValue_Text *smithy.Schema
-
-var TableCell = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableCell",
-}, smithy.ShapeTypeStructure, 4)
-var TableCell_Value *smithy.Schema
-
-var TableCell_TopAnswer *smithy.Schema
-
-var TableCell_Highlighted *smithy.Schema
-
-var TableCell_Header *smithy.Schema
-
-var _TableCellList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableCellList",
-}, smithy.ShapeTypeList, 1)
-var _TableCellList_member *smithy.Schema
-
-var TableExcerpt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableExcerpt",
-}, smithy.ShapeTypeStructure, 2)
-var TableExcerpt_Rows *smithy.Schema
-
-var TableExcerpt_TotalNumberOfRows *smithy.Schema
-
-var _TableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableName",
-}, smithy.ShapeTypeString, 0)
-
-var TableRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableRow",
-}, smithy.ShapeTypeStructure, 1)
-var TableRow_Cells *smithy.Schema
-
-var _TableRowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TableRowList",
-}, smithy.ShapeTypeList, 1)
-var _TableRowList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TeamId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TeamId",
-}, smithy.ShapeTypeString, 0)
-
-var _Template = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Template",
-}, smithy.ShapeTypeDocument, 0)
-
-var TemplateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TemplateConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TemplateConfiguration_Template *smithy.Schema
-
-var _TenantDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TenantDomain",
-}, smithy.ShapeTypeString, 0)
-
-var TextDocumentStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TextDocumentStatistics",
-}, smithy.ShapeTypeStructure, 2)
-var TextDocumentStatistics_IndexedTextDocumentsCount *smithy.Schema
-
-var TextDocumentStatistics_IndexedTextBytes *smithy.Schema
-
-var TextWithHighlights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TextWithHighlights",
-}, smithy.ShapeTypeStructure, 2)
-var TextWithHighlights_Text *smithy.Schema
-
-var TextWithHighlights_Highlights *smithy.Schema
-
-var _ThesaurusId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThesaurusId",
-}, smithy.ShapeTypeString, 0)
-
-var _ThesaurusName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThesaurusName",
-}, smithy.ShapeTypeString, 0)
-
-var ThesaurusStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThesaurusStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ThesaurusStatus_CREATING *smithy.Schema
-
-var ThesaurusStatus_ACTIVE *smithy.Schema
-
-var ThesaurusStatus_DELETING *smithy.Schema
-
-var ThesaurusStatus_UPDATING *smithy.Schema
-
-var ThesaurusStatus_ACTIVE_BUT_UPDATE_FAILED *smithy.Schema
-
-var ThesaurusStatus_FAILED *smithy.Schema
-
-var ThesaurusSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThesaurusSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ThesaurusSummary_Id *smithy.Schema
-
-var ThesaurusSummary_Name *smithy.Schema
-
-var ThesaurusSummary_Status *smithy.Schema
-
-var ThesaurusSummary_CreatedAt *smithy.Schema
-
-var ThesaurusSummary_UpdatedAt *smithy.Schema
-
-var _ThesaurusSummaryItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThesaurusSummaryItems",
-}, smithy.ShapeTypeList, 1)
-var _ThesaurusSummaryItems_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var TimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var TimeRange_StartTime *smithy.Schema
-
-var TimeRange_EndTime *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Title = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Title",
-}, smithy.ShapeTypeString, 0)
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var _TopDocumentAttributeValueCountPairsSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TopDocumentAttributeValueCountPairsSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Type",
-}, smithy.ShapeTypeEnum, 2)
-var Type_SAAS *smithy.Schema
-
-var Type_ON_PREMISE *smithy.Schema
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var Urls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Urls",
-}, smithy.ShapeTypeStructure, 2)
-var Urls_SeedUrlConfiguration *smithy.Schema
-
-var Urls_SiteMapsConfiguration *smithy.Schema
-
-var _UserAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserAccount",
-}, smithy.ShapeTypeString, 0)
-
-var UserContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserContext",
-}, smithy.ShapeTypeStructure, 4)
-var UserContext_Token *smithy.Schema
-
-var UserContext_UserId *smithy.Schema
-
-var UserContext_Groups *smithy.Schema
-
-var UserContext_DataSourceGroups *smithy.Schema
-
-var UserContextPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserContextPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var UserContextPolicy_ATTRIBUTE_FILTER *smithy.Schema
-
-var UserContextPolicy_USER_TOKEN *smithy.Schema
-
-var UserGroupResolutionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserGroupResolutionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var UserGroupResolutionConfiguration_UserGroupResolutionMode *smithy.Schema
-
-var UserGroupResolutionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserGroupResolutionMode",
-}, smithy.ShapeTypeEnum, 2)
-var UserGroupResolutionMode_AWS_SSO *smithy.Schema
-
-var UserGroupResolutionMode_NONE *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var UserIdentityConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserIdentityConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var UserIdentityConfiguration_IdentityAttributeName *smithy.Schema
-
-var _UserNameAttributeField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserNameAttributeField",
-}, smithy.ShapeTypeString, 0)
-
-var UserTokenConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserTokenConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var UserTokenConfiguration_JwtTokenTypeConfiguration *smithy.Schema
-
-var UserTokenConfiguration_JsonTokenTypeConfiguration *smithy.Schema
-
-var _UserTokenConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UserTokenConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _UserTokenConfigurationList_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var _ValueImportanceMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ValueImportanceMap",
-}, smithy.ShapeTypeMap, 2)
-var _ValueImportanceMap_key *smithy.Schema
-
-var _ValueImportanceMap_value *smithy.Schema
-
-var _ValueImportanceMapKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ValueImportanceMapKey",
-}, smithy.ShapeTypeString, 0)
-
-var _VisitorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "VisitorId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcSecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "VpcSecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var Warning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "Warning",
-}, smithy.ShapeTypeStructure, 2)
-var Warning_Message *smithy.Schema
-
-var Warning_Code *smithy.Schema
-
-var WarningCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WarningCode",
-}, smithy.ShapeTypeEnum, 1)
-var WarningCode_QUERY_LANGUAGE_INVALID_SYNTAX *smithy.Schema
-
-var _WarningList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WarningList",
-}, smithy.ShapeTypeList, 1)
-var _WarningList_member *smithy.Schema
-
-var _WarningMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WarningMessage",
-}, smithy.ShapeTypeString, 0)
-
-var WebCrawlerConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WebCrawlerConfiguration",
-}, smithy.ShapeTypeStructure, 9)
-var WebCrawlerConfiguration_Urls *smithy.Schema
-
-var WebCrawlerConfiguration_CrawlDepth *smithy.Schema
-
-var WebCrawlerConfiguration_MaxLinksPerPage *smithy.Schema
-
-var WebCrawlerConfiguration_MaxContentSizePerPageInMegaBytes *smithy.Schema
-
-var WebCrawlerConfiguration_MaxUrlsPerMinuteCrawlRate *smithy.Schema
-
-var WebCrawlerConfiguration_UrlInclusionPatterns *smithy.Schema
-
-var WebCrawlerConfiguration_UrlExclusionPatterns *smithy.Schema
-
-var WebCrawlerConfiguration_ProxyConfiguration *smithy.Schema
-
-var WebCrawlerConfiguration_AuthenticationConfiguration *smithy.Schema
-
-var WebCrawlerMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WebCrawlerMode",
-}, smithy.ShapeTypeEnum, 3)
-var WebCrawlerMode_HOST_ONLY *smithy.Schema
-
-var WebCrawlerMode_SUBDOMAINS *smithy.Schema
-
-var WebCrawlerMode_EVERYTHING *smithy.Schema
-
-var WorkDocsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "WorkDocsConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var WorkDocsConfiguration_OrganizationId *smithy.Schema
-
-var WorkDocsConfiguration_CrawlComments *smithy.Schema
-
-var WorkDocsConfiguration_UseChangeLog *smithy.Schema
-
-var WorkDocsConfiguration_InclusionPatterns *smithy.Schema
-
-var WorkDocsConfiguration_ExclusionPatterns *smithy.Schema
-
-var WorkDocsConfiguration_FieldMappings *smithy.Schema
-
-var AssociateEntitiesToExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociateEntitiesToExperienceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateEntitiesToExperienceRequest_Id *smithy.Schema
-
-var AssociateEntitiesToExperienceRequest_IndexId *smithy.Schema
-
-var AssociateEntitiesToExperienceRequest_EntityList *smithy.Schema
-
-var AssociateEntitiesToExperienceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociateEntitiesToExperienceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateEntitiesToExperienceResponse_FailedEntityList *smithy.Schema
-
-var AssociatePersonasToEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociatePersonasToEntitiesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociatePersonasToEntitiesRequest_Id *smithy.Schema
-
-var AssociatePersonasToEntitiesRequest_IndexId *smithy.Schema
-
-var AssociatePersonasToEntitiesRequest_Personas *smithy.Schema
-
-var AssociatePersonasToEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "AssociatePersonasToEntitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatePersonasToEntitiesResponse_FailedEntityList *smithy.Schema
-
-var BatchDeleteDocumentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteDocumentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteDocumentRequest_IndexId *smithy.Schema
-
-var BatchDeleteDocumentRequest_DocumentIdList *smithy.Schema
-
-var BatchDeleteDocumentRequest_DataSourceSyncJobMetricTarget *smithy.Schema
-
-var BatchDeleteDocumentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteDocumentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDeleteDocumentResponse_FailedDocuments *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteFeaturedResultsSetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDeleteFeaturedResultsSetRequest_IndexId *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetRequest_FeaturedResultsSetIds *smithy.Schema
-
-var BatchDeleteFeaturedResultsSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchDeleteFeaturedResultsSetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDeleteFeaturedResultsSetResponse_Errors *smithy.Schema
-
-var BatchGetDocumentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchGetDocumentStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDocumentStatusRequest_IndexId *smithy.Schema
-
-var BatchGetDocumentStatusRequest_DocumentInfoList *smithy.Schema
-
-var BatchGetDocumentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchGetDocumentStatusResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDocumentStatusResponse_Errors *smithy.Schema
-
-var BatchGetDocumentStatusResponse_DocumentStatusList *smithy.Schema
-
-var BatchPutDocumentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchPutDocumentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var BatchPutDocumentRequest_IndexId *smithy.Schema
-
-var BatchPutDocumentRequest_RoleArn *smithy.Schema
-
-var BatchPutDocumentRequest_Documents *smithy.Schema
-
-var BatchPutDocumentRequest_CustomDocumentEnrichmentConfiguration *smithy.Schema
-
-var BatchPutDocumentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "BatchPutDocumentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchPutDocumentResponse_FailedDocuments *smithy.Schema
-
-var ClearQuerySuggestionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ClearQuerySuggestionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ClearQuerySuggestionsRequest_IndexId *smithy.Schema
-
-var CreateAccessControlConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateAccessControlConfigurationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAccessControlConfigurationRequest_IndexId *smithy.Schema
-
-var CreateAccessControlConfigurationRequest_Name *smithy.Schema
-
-var CreateAccessControlConfigurationRequest_Description *smithy.Schema
-
-var CreateAccessControlConfigurationRequest_AccessControlList *smithy.Schema
-
-var CreateAccessControlConfigurationRequest_HierarchicalAccessControlList *smithy.Schema
-
-var CreateAccessControlConfigurationRequest_ClientToken *smithy.Schema
-
-var CreateAccessControlConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateAccessControlConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAccessControlConfigurationResponse_Id *smithy.Schema
-
-var CreateDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateDataSourceRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateDataSourceRequest_Name *smithy.Schema
-
-var CreateDataSourceRequest_IndexId *smithy.Schema
-
-var CreateDataSourceRequest_Type *smithy.Schema
-
-var CreateDataSourceRequest_Configuration *smithy.Schema
-
-var CreateDataSourceRequest_VpcConfiguration *smithy.Schema
-
-var CreateDataSourceRequest_Description *smithy.Schema
-
-var CreateDataSourceRequest_Schedule *smithy.Schema
-
-var CreateDataSourceRequest_RoleArn *smithy.Schema
-
-var CreateDataSourceRequest_Tags *smithy.Schema
-
-var CreateDataSourceRequest_ClientToken *smithy.Schema
-
-var CreateDataSourceRequest_LanguageCode *smithy.Schema
-
-var CreateDataSourceRequest_CustomDocumentEnrichmentConfiguration *smithy.Schema
-
-var CreateDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDataSourceResponse_Id *smithy.Schema
-
-var CreateExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateExperienceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateExperienceRequest_Name *smithy.Schema
-
-var CreateExperienceRequest_IndexId *smithy.Schema
-
-var CreateExperienceRequest_RoleArn *smithy.Schema
-
-var CreateExperienceRequest_Configuration *smithy.Schema
-
-var CreateExperienceRequest_Description *smithy.Schema
-
-var CreateExperienceRequest_ClientToken *smithy.Schema
-
-var CreateExperienceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateExperienceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateExperienceResponse_Id *smithy.Schema
-
-var CreateFaqRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFaqRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateFaqRequest_IndexId *smithy.Schema
-
-var CreateFaqRequest_Name *smithy.Schema
-
-var CreateFaqRequest_Description *smithy.Schema
-
-var CreateFaqRequest_S3Path *smithy.Schema
-
-var CreateFaqRequest_RoleArn *smithy.Schema
-
-var CreateFaqRequest_Tags *smithy.Schema
-
-var CreateFaqRequest_FileFormat *smithy.Schema
-
-var CreateFaqRequest_ClientToken *smithy.Schema
-
-var CreateFaqRequest_LanguageCode *smithy.Schema
-
-var CreateFaqResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFaqResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFaqResponse_Id *smithy.Schema
-
-var CreateFeaturedResultsSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFeaturedResultsSetRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateFeaturedResultsSetRequest_IndexId *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_FeaturedResultsSetName *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_Description *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_ClientToken *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_Status *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_QueryTexts *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_FeaturedDocuments *smithy.Schema
-
-var CreateFeaturedResultsSetRequest_Tags *smithy.Schema
-
-var CreateFeaturedResultsSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateFeaturedResultsSetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFeaturedResultsSetResponse_FeaturedResultsSet *smithy.Schema
-
-var CreateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateIndexRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateIndexRequest_Name *smithy.Schema
-
-var CreateIndexRequest_Edition *smithy.Schema
-
-var CreateIndexRequest_RoleArn *smithy.Schema
-
-var CreateIndexRequest_ServerSideEncryptionConfiguration *smithy.Schema
-
-var CreateIndexRequest_Description *smithy.Schema
-
-var CreateIndexRequest_ClientToken *smithy.Schema
-
-var CreateIndexRequest_Tags *smithy.Schema
-
-var CreateIndexRequest_UserTokenConfigurations *smithy.Schema
-
-var CreateIndexRequest_UserContextPolicy *smithy.Schema
-
-var CreateIndexRequest_UserGroupResolutionConfiguration *smithy.Schema
-
-var CreateIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIndexResponse_Id *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateQuerySuggestionsBlockListRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateQuerySuggestionsBlockListRequest_IndexId *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_Name *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_Description *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_SourceS3Path *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_ClientToken *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_RoleArn *smithy.Schema
-
-var CreateQuerySuggestionsBlockListRequest_Tags *smithy.Schema
-
-var CreateQuerySuggestionsBlockListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateQuerySuggestionsBlockListResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateQuerySuggestionsBlockListResponse_Id *smithy.Schema
-
-var CreateThesaurusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateThesaurusRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateThesaurusRequest_IndexId *smithy.Schema
-
-var CreateThesaurusRequest_Name *smithy.Schema
-
-var CreateThesaurusRequest_Description *smithy.Schema
-
-var CreateThesaurusRequest_RoleArn *smithy.Schema
-
-var CreateThesaurusRequest_Tags *smithy.Schema
-
-var CreateThesaurusRequest_SourceS3Path *smithy.Schema
-
-var CreateThesaurusRequest_ClientToken *smithy.Schema
-
-var CreateThesaurusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "CreateThesaurusResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateThesaurusResponse_Id *smithy.Schema
-
-var DeleteAccessControlConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteAccessControlConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAccessControlConfigurationRequest_IndexId *smithy.Schema
-
-var DeleteAccessControlConfigurationRequest_Id *smithy.Schema
-
-var DeleteAccessControlConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteAccessControlConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteDataSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDataSourceRequest_Id *smithy.Schema
-
-var DeleteDataSourceRequest_IndexId *smithy.Schema
-
-var DeleteExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteExperienceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteExperienceRequest_Id *smithy.Schema
-
-var DeleteExperienceRequest_IndexId *smithy.Schema
-
-var DeleteExperienceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteExperienceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFaqRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteFaqRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteFaqRequest_Id *smithy.Schema
-
-var DeleteFaqRequest_IndexId *smithy.Schema
-
-var DeleteIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteIndexRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIndexRequest_Id *smithy.Schema
-
-var DeletePrincipalMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeletePrincipalMappingRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeletePrincipalMappingRequest_IndexId *smithy.Schema
-
-var DeletePrincipalMappingRequest_DataSourceId *smithy.Schema
-
-var DeletePrincipalMappingRequest_GroupId *smithy.Schema
-
-var DeletePrincipalMappingRequest_OrderingId *smithy.Schema
-
-var DeleteQuerySuggestionsBlockListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteQuerySuggestionsBlockListRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteQuerySuggestionsBlockListRequest_IndexId *smithy.Schema
-
-var DeleteQuerySuggestionsBlockListRequest_Id *smithy.Schema
-
-var DeleteThesaurusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DeleteThesaurusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteThesaurusRequest_Id *smithy.Schema
-
-var DeleteThesaurusRequest_IndexId *smithy.Schema
-
-var DescribeAccessControlConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeAccessControlConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccessControlConfigurationRequest_IndexId *smithy.Schema
-
-var DescribeAccessControlConfigurationRequest_Id *smithy.Schema
-
-var DescribeAccessControlConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeAccessControlConfigurationResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeAccessControlConfigurationResponse_Name *smithy.Schema
-
-var DescribeAccessControlConfigurationResponse_Description *smithy.Schema
-
-var DescribeAccessControlConfigurationResponse_ErrorMessage *smithy.Schema
-
-var DescribeAccessControlConfigurationResponse_AccessControlList *smithy.Schema
-
-var DescribeAccessControlConfigurationResponse_HierarchicalAccessControlList *smithy.Schema
-
-var DescribeDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeDataSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDataSourceRequest_Id *smithy.Schema
-
-var DescribeDataSourceRequest_IndexId *smithy.Schema
-
-var DescribeDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeDataSourceResponse",
-}, smithy.ShapeTypeStructure, 15)
-var DescribeDataSourceResponse_Id *smithy.Schema
-
-var DescribeDataSourceResponse_IndexId *smithy.Schema
-
-var DescribeDataSourceResponse_Name *smithy.Schema
-
-var DescribeDataSourceResponse_Type *smithy.Schema
-
-var DescribeDataSourceResponse_Configuration *smithy.Schema
-
-var DescribeDataSourceResponse_VpcConfiguration *smithy.Schema
-
-var DescribeDataSourceResponse_CreatedAt *smithy.Schema
-
-var DescribeDataSourceResponse_UpdatedAt *smithy.Schema
-
-var DescribeDataSourceResponse_Description *smithy.Schema
-
-var DescribeDataSourceResponse_Status *smithy.Schema
-
-var DescribeDataSourceResponse_Schedule *smithy.Schema
-
-var DescribeDataSourceResponse_RoleArn *smithy.Schema
-
-var DescribeDataSourceResponse_ErrorMessage *smithy.Schema
-
-var DescribeDataSourceResponse_LanguageCode *smithy.Schema
-
-var DescribeDataSourceResponse_CustomDocumentEnrichmentConfiguration *smithy.Schema
-
-var DescribeExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeExperienceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeExperienceRequest_Id *smithy.Schema
-
-var DescribeExperienceRequest_IndexId *smithy.Schema
-
-var DescribeExperienceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeExperienceResponse",
-}, smithy.ShapeTypeStructure, 11)
-var DescribeExperienceResponse_Id *smithy.Schema
-
-var DescribeExperienceResponse_IndexId *smithy.Schema
-
-var DescribeExperienceResponse_Name *smithy.Schema
-
-var DescribeExperienceResponse_Endpoints *smithy.Schema
-
-var DescribeExperienceResponse_Configuration *smithy.Schema
-
-var DescribeExperienceResponse_CreatedAt *smithy.Schema
-
-var DescribeExperienceResponse_UpdatedAt *smithy.Schema
-
-var DescribeExperienceResponse_Description *smithy.Schema
-
-var DescribeExperienceResponse_Status *smithy.Schema
-
-var DescribeExperienceResponse_RoleArn *smithy.Schema
-
-var DescribeExperienceResponse_ErrorMessage *smithy.Schema
-
-var DescribeFaqRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFaqRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFaqRequest_Id *smithy.Schema
-
-var DescribeFaqRequest_IndexId *smithy.Schema
-
-var DescribeFaqResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFaqResponse",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeFaqResponse_Id *smithy.Schema
-
-var DescribeFaqResponse_IndexId *smithy.Schema
-
-var DescribeFaqResponse_Name *smithy.Schema
-
-var DescribeFaqResponse_Description *smithy.Schema
-
-var DescribeFaqResponse_CreatedAt *smithy.Schema
-
-var DescribeFaqResponse_UpdatedAt *smithy.Schema
-
-var DescribeFaqResponse_S3Path *smithy.Schema
-
-var DescribeFaqResponse_Status *smithy.Schema
-
-var DescribeFaqResponse_RoleArn *smithy.Schema
-
-var DescribeFaqResponse_ErrorMessage *smithy.Schema
-
-var DescribeFaqResponse_FileFormat *smithy.Schema
-
-var DescribeFaqResponse_LanguageCode *smithy.Schema
-
-var DescribeFeaturedResultsSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFeaturedResultsSetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeFeaturedResultsSetRequest_IndexId *smithy.Schema
-
-var DescribeFeaturedResultsSetRequest_FeaturedResultsSetId *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeFeaturedResultsSetResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeFeaturedResultsSetResponse_FeaturedResultsSetId *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_FeaturedResultsSetName *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_Description *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_Status *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_QueryTexts *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_FeaturedDocumentsWithMetadata *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_FeaturedDocumentsMissing *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_LastUpdatedTimestamp *smithy.Schema
-
-var DescribeFeaturedResultsSetResponse_CreationTimestamp *smithy.Schema
-
-var DescribeIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeIndexRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeIndexRequest_Id *smithy.Schema
-
-var DescribeIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeIndexResponse",
-}, smithy.ShapeTypeStructure, 16)
-var DescribeIndexResponse_Name *smithy.Schema
-
-var DescribeIndexResponse_Id *smithy.Schema
-
-var DescribeIndexResponse_Edition *smithy.Schema
-
-var DescribeIndexResponse_RoleArn *smithy.Schema
-
-var DescribeIndexResponse_ServerSideEncryptionConfiguration *smithy.Schema
-
-var DescribeIndexResponse_Status *smithy.Schema
-
-var DescribeIndexResponse_Description *smithy.Schema
-
-var DescribeIndexResponse_CreatedAt *smithy.Schema
-
-var DescribeIndexResponse_UpdatedAt *smithy.Schema
-
-var DescribeIndexResponse_DocumentMetadataConfigurations *smithy.Schema
-
-var DescribeIndexResponse_IndexStatistics *smithy.Schema
-
-var DescribeIndexResponse_ErrorMessage *smithy.Schema
-
-var DescribeIndexResponse_CapacityUnits *smithy.Schema
-
-var DescribeIndexResponse_UserTokenConfigurations *smithy.Schema
-
-var DescribeIndexResponse_UserContextPolicy *smithy.Schema
-
-var DescribeIndexResponse_UserGroupResolutionConfiguration *smithy.Schema
-
-var DescribePrincipalMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribePrincipalMappingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribePrincipalMappingRequest_IndexId *smithy.Schema
-
-var DescribePrincipalMappingRequest_DataSourceId *smithy.Schema
-
-var DescribePrincipalMappingRequest_GroupId *smithy.Schema
-
-var DescribePrincipalMappingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribePrincipalMappingResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DescribePrincipalMappingResponse_IndexId *smithy.Schema
-
-var DescribePrincipalMappingResponse_DataSourceId *smithy.Schema
-
-var DescribePrincipalMappingResponse_GroupId *smithy.Schema
-
-var DescribePrincipalMappingResponse_GroupOrderingIdSummaries *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsBlockListRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeQuerySuggestionsBlockListRequest_IndexId *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListRequest_Id *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsBlockListResponse",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeQuerySuggestionsBlockListResponse_IndexId *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_Id *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_Name *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_Description *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_Status *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_ErrorMessage *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_CreatedAt *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_UpdatedAt *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_SourceS3Path *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_ItemCount *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_FileSizeBytes *smithy.Schema
-
-var DescribeQuerySuggestionsBlockListResponse_RoleArn *smithy.Schema
-
-var DescribeQuerySuggestionsConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeQuerySuggestionsConfigRequest_IndexId *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeQuerySuggestionsConfigResponse",
-}, smithy.ShapeTypeStructure, 10)
-var DescribeQuerySuggestionsConfigResponse_Mode *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_Status *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_QueryLogLookBackWindowInDays *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_IncludeQueriesWithoutUserInformation *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_MinimumNumberOfQueryingUsers *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_MinimumQueryCount *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_LastSuggestionsBuildTime *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_LastClearTime *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_TotalSuggestionsCount *smithy.Schema
-
-var DescribeQuerySuggestionsConfigResponse_AttributeSuggestionsConfig *smithy.Schema
-
-var DescribeThesaurusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeThesaurusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeThesaurusRequest_Id *smithy.Schema
-
-var DescribeThesaurusRequest_IndexId *smithy.Schema
-
-var DescribeThesaurusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DescribeThesaurusResponse",
-}, smithy.ShapeTypeStructure, 13)
-var DescribeThesaurusResponse_Id *smithy.Schema
-
-var DescribeThesaurusResponse_IndexId *smithy.Schema
-
-var DescribeThesaurusResponse_Name *smithy.Schema
-
-var DescribeThesaurusResponse_Description *smithy.Schema
-
-var DescribeThesaurusResponse_Status *smithy.Schema
-
-var DescribeThesaurusResponse_ErrorMessage *smithy.Schema
-
-var DescribeThesaurusResponse_CreatedAt *smithy.Schema
-
-var DescribeThesaurusResponse_UpdatedAt *smithy.Schema
-
-var DescribeThesaurusResponse_RoleArn *smithy.Schema
-
-var DescribeThesaurusResponse_SourceS3Path *smithy.Schema
-
-var DescribeThesaurusResponse_FileSizeBytes *smithy.Schema
-
-var DescribeThesaurusResponse_TermCount *smithy.Schema
-
-var DescribeThesaurusResponse_SynonymRuleCount *smithy.Schema
-
-var DisassociateEntitiesFromExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociateEntitiesFromExperienceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateEntitiesFromExperienceRequest_Id *smithy.Schema
-
-var DisassociateEntitiesFromExperienceRequest_IndexId *smithy.Schema
-
-var DisassociateEntitiesFromExperienceRequest_EntityList *smithy.Schema
-
-var DisassociateEntitiesFromExperienceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociateEntitiesFromExperienceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateEntitiesFromExperienceResponse_FailedEntityList *smithy.Schema
-
-var DisassociatePersonasFromEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociatePersonasFromEntitiesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociatePersonasFromEntitiesRequest_Id *smithy.Schema
-
-var DisassociatePersonasFromEntitiesRequest_IndexId *smithy.Schema
-
-var DisassociatePersonasFromEntitiesRequest_EntityIds *smithy.Schema
-
-var DisassociatePersonasFromEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "DisassociatePersonasFromEntitiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociatePersonasFromEntitiesResponse_FailedEntityList *smithy.Schema
-
-var GetQuerySuggestionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetQuerySuggestionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetQuerySuggestionsRequest_IndexId *smithy.Schema
-
-var GetQuerySuggestionsRequest_QueryText *smithy.Schema
-
-var GetQuerySuggestionsRequest_MaxSuggestionsCount *smithy.Schema
-
-var GetQuerySuggestionsRequest_SuggestionTypes *smithy.Schema
-
-var GetQuerySuggestionsRequest_AttributeSuggestionsConfig *smithy.Schema
-
-var GetQuerySuggestionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetQuerySuggestionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetQuerySuggestionsResponse_QuerySuggestionsId *smithy.Schema
-
-var GetQuerySuggestionsResponse_Suggestions *smithy.Schema
-
-var GetSnapshotsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetSnapshotsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetSnapshotsRequest_IndexId *smithy.Schema
-
-var GetSnapshotsRequest_Interval *smithy.Schema
-
-var GetSnapshotsRequest_MetricType *smithy.Schema
-
-var GetSnapshotsRequest_NextToken *smithy.Schema
-
-var GetSnapshotsRequest_MaxResults *smithy.Schema
-
-var GetSnapshotsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "GetSnapshotsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetSnapshotsResponse_SnapShotTimeFilter *smithy.Schema
-
-var GetSnapshotsResponse_SnapshotsDataHeader *smithy.Schema
-
-var GetSnapshotsResponse_SnapshotsData *smithy.Schema
-
-var GetSnapshotsResponse_NextToken *smithy.Schema
-
-var ListAccessControlConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListAccessControlConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccessControlConfigurationsRequest_IndexId *smithy.Schema
-
-var ListAccessControlConfigurationsRequest_NextToken *smithy.Schema
-
-var ListAccessControlConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListAccessControlConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListAccessControlConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccessControlConfigurationsResponse_NextToken *smithy.Schema
-
-var ListAccessControlConfigurationsResponse_AccessControlConfigurations *smithy.Schema
-
-var ListDataSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSourcesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDataSourcesRequest_IndexId *smithy.Schema
-
-var ListDataSourcesRequest_NextToken *smithy.Schema
-
-var ListDataSourcesRequest_MaxResults *smithy.Schema
-
-var ListDataSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataSourcesResponse_SummaryItems *smithy.Schema
-
-var ListDataSourcesResponse_NextToken *smithy.Schema
-
-var ListDataSourceSyncJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSourceSyncJobsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListDataSourceSyncJobsRequest_Id *smithy.Schema
-
-var ListDataSourceSyncJobsRequest_IndexId *smithy.Schema
-
-var ListDataSourceSyncJobsRequest_NextToken *smithy.Schema
-
-var ListDataSourceSyncJobsRequest_MaxResults *smithy.Schema
-
-var ListDataSourceSyncJobsRequest_StartTimeFilter *smithy.Schema
-
-var ListDataSourceSyncJobsRequest_StatusFilter *smithy.Schema
-
-var ListDataSourceSyncJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListDataSourceSyncJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataSourceSyncJobsResponse_History *smithy.Schema
-
-var ListDataSourceSyncJobsResponse_NextToken *smithy.Schema
-
-var ListEntityPersonasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListEntityPersonasRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListEntityPersonasRequest_Id *smithy.Schema
-
-var ListEntityPersonasRequest_IndexId *smithy.Schema
-
-var ListEntityPersonasRequest_NextToken *smithy.Schema
-
-var ListEntityPersonasRequest_MaxResults *smithy.Schema
-
-var ListEntityPersonasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListEntityPersonasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntityPersonasResponse_SummaryItems *smithy.Schema
-
-var ListEntityPersonasResponse_NextToken *smithy.Schema
-
-var ListExperienceEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperienceEntitiesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExperienceEntitiesRequest_Id *smithy.Schema
-
-var ListExperienceEntitiesRequest_IndexId *smithy.Schema
-
-var ListExperienceEntitiesRequest_NextToken *smithy.Schema
-
-var ListExperienceEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperienceEntitiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperienceEntitiesResponse_SummaryItems *smithy.Schema
-
-var ListExperienceEntitiesResponse_NextToken *smithy.Schema
-
-var ListExperiencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperiencesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExperiencesRequest_IndexId *smithy.Schema
-
-var ListExperiencesRequest_NextToken *smithy.Schema
-
-var ListExperiencesRequest_MaxResults *smithy.Schema
-
-var ListExperiencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListExperiencesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListExperiencesResponse_SummaryItems *smithy.Schema
-
-var ListExperiencesResponse_NextToken *smithy.Schema
-
-var ListFaqsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFaqsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFaqsRequest_IndexId *smithy.Schema
-
-var ListFaqsRequest_NextToken *smithy.Schema
-
-var ListFaqsRequest_MaxResults *smithy.Schema
-
-var ListFaqsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFaqsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFaqsResponse_NextToken *smithy.Schema
-
-var ListFaqsResponse_FaqSummaryItems *smithy.Schema
-
-var ListFeaturedResultsSetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFeaturedResultsSetsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFeaturedResultsSetsRequest_IndexId *smithy.Schema
-
-var ListFeaturedResultsSetsRequest_NextToken *smithy.Schema
-
-var ListFeaturedResultsSetsRequest_MaxResults *smithy.Schema
-
-var ListFeaturedResultsSetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListFeaturedResultsSetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFeaturedResultsSetsResponse_FeaturedResultsSetSummaryItems *smithy.Schema
-
-var ListFeaturedResultsSetsResponse_NextToken *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListGroupsOlderThanOrderingIdRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListGroupsOlderThanOrderingIdRequest_IndexId *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdRequest_DataSourceId *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdRequest_OrderingId *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdRequest_NextToken *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdRequest_MaxResults *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListGroupsOlderThanOrderingIdResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupsOlderThanOrderingIdResponse_GroupsSummaries *smithy.Schema
-
-var ListGroupsOlderThanOrderingIdResponse_NextToken *smithy.Schema
-
-var ListIndicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListIndicesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListIndicesRequest_NextToken *smithy.Schema
-
-var ListIndicesRequest_MaxResults *smithy.Schema
-
-var ListIndicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListIndicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListIndicesResponse_IndexConfigurationSummaryItems *smithy.Schema
-
-var ListIndicesResponse_NextToken *smithy.Schema
-
-var ListQuerySuggestionsBlockListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListQuerySuggestionsBlockListsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListQuerySuggestionsBlockListsRequest_IndexId *smithy.Schema
-
-var ListQuerySuggestionsBlockListsRequest_NextToken *smithy.Schema
-
-var ListQuerySuggestionsBlockListsRequest_MaxResults *smithy.Schema
-
-var ListQuerySuggestionsBlockListsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListQuerySuggestionsBlockListsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQuerySuggestionsBlockListsResponse_BlockListSummaryItems *smithy.Schema
-
-var ListQuerySuggestionsBlockListsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListThesauriRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListThesauriRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListThesauriRequest_IndexId *smithy.Schema
-
-var ListThesauriRequest_NextToken *smithy.Schema
-
-var ListThesauriRequest_MaxResults *smithy.Schema
-
-var ListThesauriResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "ListThesauriResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListThesauriResponse_NextToken *smithy.Schema
-
-var ListThesauriResponse_ThesaurusSummaryItems *smithy.Schema
-
-var PutPrincipalMappingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "PutPrincipalMappingRequest",
-}, smithy.ShapeTypeStructure, 6)
-var PutPrincipalMappingRequest_IndexId *smithy.Schema
-
-var PutPrincipalMappingRequest_DataSourceId *smithy.Schema
-
-var PutPrincipalMappingRequest_GroupId *smithy.Schema
-
-var PutPrincipalMappingRequest_GroupMembers *smithy.Schema
-
-var PutPrincipalMappingRequest_OrderingId *smithy.Schema
-
-var PutPrincipalMappingRequest_RoleArn *smithy.Schema
-
-var QueryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryRequest",
-}, smithy.ShapeTypeStructure, 15)
-var QueryRequest_IndexId *smithy.Schema
-
-var QueryRequest_QueryText *smithy.Schema
-
-var QueryRequest_AttributeFilter *smithy.Schema
-
-var QueryRequest_Facets *smithy.Schema
-
-var QueryRequest_RequestedDocumentAttributes *smithy.Schema
-
-var QueryRequest_QueryResultTypeFilter *smithy.Schema
-
-var QueryRequest_DocumentRelevanceOverrideConfigurations *smithy.Schema
-
-var QueryRequest_PageNumber *smithy.Schema
-
-var QueryRequest_PageSize *smithy.Schema
-
-var QueryRequest_SortingConfiguration *smithy.Schema
-
-var QueryRequest_SortingConfigurations *smithy.Schema
-
-var QueryRequest_UserContext *smithy.Schema
-
-var QueryRequest_VisitorId *smithy.Schema
-
-var QueryRequest_SpellCorrectionConfiguration *smithy.Schema
-
-var QueryRequest_CollapseConfiguration *smithy.Schema
-
-var QueryResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "QueryResult",
-}, smithy.ShapeTypeStructure, 7)
-var QueryResult_QueryId *smithy.Schema
-
-var QueryResult_ResultItems *smithy.Schema
-
-var QueryResult_FacetResults *smithy.Schema
-
-var QueryResult_TotalNumberOfResults *smithy.Schema
-
-var QueryResult_Warnings *smithy.Schema
-
-var QueryResult_SpellCorrectedQueries *smithy.Schema
-
-var QueryResult_FeaturedResultsItems *smithy.Schema
-
-var RetrieveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RetrieveRequest",
-}, smithy.ShapeTypeStructure, 8)
-var RetrieveRequest_IndexId *smithy.Schema
-
-var RetrieveRequest_QueryText *smithy.Schema
-
-var RetrieveRequest_AttributeFilter *smithy.Schema
-
-var RetrieveRequest_RequestedDocumentAttributes *smithy.Schema
-
-var RetrieveRequest_DocumentRelevanceOverrideConfigurations *smithy.Schema
-
-var RetrieveRequest_PageNumber *smithy.Schema
-
-var RetrieveRequest_PageSize *smithy.Schema
-
-var RetrieveRequest_UserContext *smithy.Schema
-
-var RetrieveResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "RetrieveResult",
-}, smithy.ShapeTypeStructure, 2)
-var RetrieveResult_QueryId *smithy.Schema
-
-var RetrieveResult_ResultItems *smithy.Schema
-
-var StartDataSourceSyncJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StartDataSourceSyncJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartDataSourceSyncJobRequest_Id *smithy.Schema
-
-var StartDataSourceSyncJobRequest_IndexId *smithy.Schema
-
-var StartDataSourceSyncJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StartDataSourceSyncJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartDataSourceSyncJobResponse_ExecutionId *smithy.Schema
-
-var StopDataSourceSyncJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "StopDataSourceSyncJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StopDataSourceSyncJobRequest_Id *smithy.Schema
-
-var StopDataSourceSyncJobRequest_IndexId *smithy.Schema
-
-var SubmitFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "SubmitFeedbackRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SubmitFeedbackRequest_IndexId *smithy.Schema
-
-var SubmitFeedbackRequest_QueryId *smithy.Schema
-
-var SubmitFeedbackRequest_ClickFeedbackItems *smithy.Schema
-
-var SubmitFeedbackRequest_RelevanceFeedbackItems *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAccessControlConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateAccessControlConfigurationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateAccessControlConfigurationRequest_IndexId *smithy.Schema
-
-var UpdateAccessControlConfigurationRequest_Id *smithy.Schema
-
-var UpdateAccessControlConfigurationRequest_Name *smithy.Schema
-
-var UpdateAccessControlConfigurationRequest_Description *smithy.Schema
-
-var UpdateAccessControlConfigurationRequest_AccessControlList *smithy.Schema
-
-var UpdateAccessControlConfigurationRequest_HierarchicalAccessControlList *smithy.Schema
-
-var UpdateAccessControlConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateAccessControlConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateDataSourceRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateDataSourceRequest_Id *smithy.Schema
-
-var UpdateDataSourceRequest_Name *smithy.Schema
-
-var UpdateDataSourceRequest_IndexId *smithy.Schema
-
-var UpdateDataSourceRequest_Configuration *smithy.Schema
-
-var UpdateDataSourceRequest_VpcConfiguration *smithy.Schema
-
-var UpdateDataSourceRequest_Description *smithy.Schema
-
-var UpdateDataSourceRequest_Schedule *smithy.Schema
-
-var UpdateDataSourceRequest_RoleArn *smithy.Schema
-
-var UpdateDataSourceRequest_LanguageCode *smithy.Schema
-
-var UpdateDataSourceRequest_CustomDocumentEnrichmentConfiguration *smithy.Schema
-
-var UpdateExperienceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateExperienceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateExperienceRequest_Id *smithy.Schema
-
-var UpdateExperienceRequest_Name *smithy.Schema
-
-var UpdateExperienceRequest_IndexId *smithy.Schema
-
-var UpdateExperienceRequest_RoleArn *smithy.Schema
-
-var UpdateExperienceRequest_Configuration *smithy.Schema
-
-var UpdateExperienceRequest_Description *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateFeaturedResultsSetRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateFeaturedResultsSetRequest_IndexId *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_FeaturedResultsSetId *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_FeaturedResultsSetName *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_Description *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_Status *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_QueryTexts *smithy.Schema
-
-var UpdateFeaturedResultsSetRequest_FeaturedDocuments *smithy.Schema
-
-var UpdateFeaturedResultsSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateFeaturedResultsSetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateFeaturedResultsSetResponse_FeaturedResultsSet *smithy.Schema
-
-var UpdateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateIndexRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateIndexRequest_Id *smithy.Schema
-
-var UpdateIndexRequest_Name *smithy.Schema
-
-var UpdateIndexRequest_RoleArn *smithy.Schema
-
-var UpdateIndexRequest_Description *smithy.Schema
-
-var UpdateIndexRequest_DocumentMetadataConfigurationUpdates *smithy.Schema
-
-var UpdateIndexRequest_CapacityUnits *smithy.Schema
-
-var UpdateIndexRequest_UserTokenConfigurations *smithy.Schema
-
-var UpdateIndexRequest_UserContextPolicy *smithy.Schema
-
-var UpdateIndexRequest_UserGroupResolutionConfiguration *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateQuerySuggestionsBlockListRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateQuerySuggestionsBlockListRequest_IndexId *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest_Id *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest_Name *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest_Description *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest_SourceS3Path *smithy.Schema
-
-var UpdateQuerySuggestionsBlockListRequest_RoleArn *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateQuerySuggestionsConfigRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateQuerySuggestionsConfigRequest_IndexId *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_Mode *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_QueryLogLookBackWindowInDays *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_IncludeQueriesWithoutUserInformation *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_MinimumNumberOfQueryingUsers *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_MinimumQueryCount *smithy.Schema
-
-var UpdateQuerySuggestionsConfigRequest_AttributeSuggestionsConfig *smithy.Schema
-
-var UpdateThesaurusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kendra",
-	Name:      "UpdateThesaurusRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateThesaurusRequest_Id *smithy.Schema
-
-var UpdateThesaurusRequest_Name *smithy.Schema
-
-var UpdateThesaurusRequest_IndexId *smithy.Schema
-
-var UpdateThesaurusRequest_Description *smithy.Schema
-
-var UpdateThesaurusRequest_RoleArn *smithy.Schema
-
-var UpdateThesaurusRequest_SourceS3Path *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessControlConfigurationSummary_Id = AccessControlConfigurationSummary.AddMember("Id", _AccessControlConfigurationId)
-
-	_AccessControlConfigurationSummaryList_member = _AccessControlConfigurationSummaryList.AddMember("member", AccessControlConfigurationSummary)
-
-	AccessControlListConfiguration_KeyPath = AccessControlListConfiguration.AddMember("KeyPath", _S3ObjectKey)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	AclConfiguration_AllowedGroupsColumnName = AclConfiguration.AddMember("AllowedGroupsColumnName", _ColumnName)
-
-	AdditionalResultAttributeValueType_TEXT_WITH_HIGHLIGHTS_VALUE = AdditionalResultAttributeValueType.AddMember("TEXT_WITH_HIGHLIGHTS_VALUE", smithyprelude.Unit)
-
-	HighlightType_STANDARD = HighlightType.AddMember("STANDARD", smithyprelude.Unit)
-
-	HighlightType_THESAURUS_SYNONYM = HighlightType.AddMember("THESAURUS_SYNONYM", smithyprelude.Unit)
-
-	Highlight_BeginOffset = Highlight.AddMember("BeginOffset", _Integer)
-
-	Highlight_EndOffset = Highlight.AddMember("EndOffset", _Integer)
-
-	Highlight_TopAnswer = Highlight.AddMember("TopAnswer", _Boolean)
-
-	Highlight_Type = Highlight.AddMember("Type", HighlightType)
-
-	_HighlightList_member = _HighlightList.AddMember("member", Highlight)
-
-	TextWithHighlights_Text = TextWithHighlights.AddMember("Text", _String)
-
-	TextWithHighlights_Highlights = TextWithHighlights.AddMember("Highlights", _HighlightList)
-
-	AdditionalResultAttributeValue_TextWithHighlightsValue = AdditionalResultAttributeValue.AddMember("TextWithHighlightsValue", TextWithHighlights)
-
-	AdditionalResultAttribute_Key = AdditionalResultAttribute.AddMember("Key", _String)
-
-	AdditionalResultAttribute_ValueType = AdditionalResultAttribute.AddMember("ValueType", AdditionalResultAttributeValueType)
-
-	AdditionalResultAttribute_Value = AdditionalResultAttribute.AddMember("Value", AdditionalResultAttributeValue)
-
-	_AdditionalResultAttributeList_member = _AdditionalResultAttributeList.AddMember("member", AdditionalResultAttribute)
-
-	S3Path_Bucket = S3Path.AddMember("Bucket", _S3BucketName)
-
-	S3Path_Key = S3Path.AddMember("Key", _S3ObjectKey)
-
-	AlfrescoEntity_wiki = AlfrescoEntity.AddMember("wiki", smithyprelude.Unit)
-
-	AlfrescoEntity_blog = AlfrescoEntity.AddMember("blog", smithyprelude.Unit)
-
-	AlfrescoEntity_documentLibrary = AlfrescoEntity.AddMember("documentLibrary", smithyprelude.Unit)
-
-	_EntityFilter_member = _EntityFilter.AddMember("member", AlfrescoEntity)
-
-	DataSourceToIndexFieldMapping_DataSourceFieldName = DataSourceToIndexFieldMapping.AddMember("DataSourceFieldName", _DataSourceFieldName)
-
-	DataSourceToIndexFieldMapping_DateFieldFormat = DataSourceToIndexFieldMapping.AddMember("DateFieldFormat", _DataSourceDateFieldFormat)
-
-	DataSourceToIndexFieldMapping_IndexFieldName = DataSourceToIndexFieldMapping.AddMember("IndexFieldName", _IndexFieldName)
-
-	_DataSourceToIndexFieldMappingList_member = _DataSourceToIndexFieldMappingList.AddMember("member", DataSourceToIndexFieldMapping)
-
-	_DataSourceInclusionsExclusionsStrings_member = _DataSourceInclusionsExclusionsStrings.AddMember("member", _DataSourceInclusionsExclusionsStringsMember)
-
-	_SubnetIdList_member = _SubnetIdList.AddMember("member", _SubnetId)
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", _VpcSecurityGroupId)
-
-	DataSourceVpcConfiguration_SubnetIds = DataSourceVpcConfiguration.AddMember("SubnetIds", _SubnetIdList)
-
-	DataSourceVpcConfiguration_SecurityGroupIds = DataSourceVpcConfiguration.AddMember("SecurityGroupIds", _SecurityGroupIdList)
-
-	AlfrescoConfiguration_SiteUrl = AlfrescoConfiguration.AddMember("SiteUrl", _SiteUrl)
-
-	AlfrescoConfiguration_SiteId = AlfrescoConfiguration.AddMember("SiteId", _SiteId)
-
-	AlfrescoConfiguration_SecretArn = AlfrescoConfiguration.AddMember("SecretArn", _SecretArn)
-
-	AlfrescoConfiguration_SslCertificateS3Path = AlfrescoConfiguration.AddMember("SslCertificateS3Path", S3Path)
-
-	AlfrescoConfiguration_CrawlSystemFolders = AlfrescoConfiguration.AddMember("CrawlSystemFolders", _Boolean)
-
-	AlfrescoConfiguration_CrawlComments = AlfrescoConfiguration.AddMember("CrawlComments", _Boolean)
-
-	AlfrescoConfiguration_EntityFilter = AlfrescoConfiguration.AddMember("EntityFilter", _EntityFilter)
-
-	AlfrescoConfiguration_DocumentLibraryFieldMappings = AlfrescoConfiguration.AddMember("DocumentLibraryFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	AlfrescoConfiguration_BlogFieldMappings = AlfrescoConfiguration.AddMember("BlogFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	AlfrescoConfiguration_WikiFieldMappings = AlfrescoConfiguration.AddMember("WikiFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	AlfrescoConfiguration_InclusionPatterns = AlfrescoConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	AlfrescoConfiguration_ExclusionPatterns = AlfrescoConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	AlfrescoConfiguration_VpcConfiguration = AlfrescoConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	FailedEntity_EntityId = FailedEntity.AddMember("EntityId", _EntityId)
-
-	FailedEntity_ErrorMessage = FailedEntity.AddMember("ErrorMessage", _ErrorMessage)
-
-	_AssociateEntitiesToExperienceFailedEntityList_member = _AssociateEntitiesToExperienceFailedEntityList.AddMember("member", FailedEntity)
-
-	EntityType_USER = EntityType.AddMember("USER", smithyprelude.Unit)
-
-	EntityType_GROUP = EntityType.AddMember("GROUP", smithyprelude.Unit)
-
-	EntityConfiguration_EntityId = EntityConfiguration.AddMember("EntityId", _EntityId)
-
-	EntityConfiguration_EntityType = EntityConfiguration.AddMember("EntityType", EntityType)
-
-	_AssociateEntityList_member = _AssociateEntityList.AddMember("member", EntityConfiguration)
-
-	_AttributeFilterList_member = _AttributeFilterList.AddMember("member", AttributeFilter)
-
-	_DocumentAttributeStringListValue_member = _DocumentAttributeStringListValue.AddMember("member", _String)
-
-	DocumentAttributeValue_StringValue = DocumentAttributeValue.AddMember("StringValue", _DocumentAttributeStringValue)
-
-	DocumentAttributeValue_StringListValue = DocumentAttributeValue.AddMember("StringListValue", _DocumentAttributeStringListValue)
-
-	DocumentAttributeValue_LongValue = DocumentAttributeValue.AddMember("LongValue", _Long)
-
-	DocumentAttributeValue_DateValue = DocumentAttributeValue.AddMember("DateValue", _Timestamp)
-
-	DocumentAttribute_Key = DocumentAttribute.AddMember("Key", _DocumentAttributeKey)
-
-	DocumentAttribute_Value = DocumentAttribute.AddMember("Value", DocumentAttributeValue)
-
-	AttributeFilter_AndAllFilters = AttributeFilter.AddMember("AndAllFilters", _AttributeFilterList)
-
-	AttributeFilter_OrAllFilters = AttributeFilter.AddMember("OrAllFilters", _AttributeFilterList)
-
-	AttributeFilter_NotFilter = AttributeFilter.AddMember("NotFilter", AttributeFilter)
-
-	AttributeFilter_EqualsTo = AttributeFilter.AddMember("EqualsTo", DocumentAttribute)
-
-	AttributeFilter_ContainsAll = AttributeFilter.AddMember("ContainsAll", DocumentAttribute)
-
-	AttributeFilter_ContainsAny = AttributeFilter.AddMember("ContainsAny", DocumentAttribute)
-
-	AttributeFilter_GreaterThan = AttributeFilter.AddMember("GreaterThan", DocumentAttribute)
-
-	AttributeFilter_GreaterThanOrEquals = AttributeFilter.AddMember("GreaterThanOrEquals", DocumentAttribute)
-
-	AttributeFilter_LessThan = AttributeFilter.AddMember("LessThan", DocumentAttribute)
-
-	AttributeFilter_LessThanOrEquals = AttributeFilter.AddMember("LessThanOrEquals", DocumentAttribute)
-
-	SuggestableConfig_AttributeName = SuggestableConfig.AddMember("AttributeName", _DocumentAttributeKey)
-
-	SuggestableConfig_Suggestable = SuggestableConfig.AddMember("Suggestable", _ObjectBoolean)
-
-	_SuggestableConfigList_member = _SuggestableConfigList.AddMember("member", SuggestableConfig)
-
-	AttributeSuggestionsMode_ACTIVE = AttributeSuggestionsMode.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AttributeSuggestionsMode_INACTIVE = AttributeSuggestionsMode.AddMember("INACTIVE", smithyprelude.Unit)
-
-	AttributeSuggestionsDescribeConfig_SuggestableConfigList = AttributeSuggestionsDescribeConfig.AddMember("SuggestableConfigList", _SuggestableConfigList)
-
-	AttributeSuggestionsDescribeConfig_AttributeSuggestionsMode = AttributeSuggestionsDescribeConfig.AddMember("AttributeSuggestionsMode", AttributeSuggestionsMode)
-
-	_DocumentAttributeKeyList_member = _DocumentAttributeKeyList.AddMember("member", _DocumentAttributeKey)
-
-	_Groups_member = _Groups.AddMember("member", _PrincipalName)
-
-	DataSourceGroup_GroupId = DataSourceGroup.AddMember("GroupId", _PrincipalName)
-
-	DataSourceGroup_DataSourceId = DataSourceGroup.AddMember("DataSourceId", _DataSourceId)
-
-	_DataSourceGroups_member = _DataSourceGroups.AddMember("member", DataSourceGroup)
-
-	UserContext_Token = UserContext.AddMember("Token", _Token)
-
-	UserContext_UserId = UserContext.AddMember("UserId", _PrincipalName)
-
-	UserContext_Groups = UserContext.AddMember("Groups", _Groups)
-
-	UserContext_DataSourceGroups = UserContext.AddMember("DataSourceGroups", _DataSourceGroups)
-
-	AttributeSuggestionsGetConfig_SuggestionAttributes = AttributeSuggestionsGetConfig.AddMember("SuggestionAttributes", _DocumentAttributeKeyList)
-
-	AttributeSuggestionsGetConfig_AdditionalResponseAttributes = AttributeSuggestionsGetConfig.AddMember("AdditionalResponseAttributes", _DocumentAttributeKeyList)
-
-	AttributeSuggestionsGetConfig_AttributeFilter = AttributeSuggestionsGetConfig.AddMember("AttributeFilter", AttributeFilter)
-
-	AttributeSuggestionsGetConfig_UserContext = AttributeSuggestionsGetConfig.AddMember("UserContext", UserContext)
-
-	AttributeSuggestionsUpdateConfig_SuggestableConfigList = AttributeSuggestionsUpdateConfig.AddMember("SuggestableConfigList", _SuggestableConfigList)
-
-	AttributeSuggestionsUpdateConfig_AttributeSuggestionsMode = AttributeSuggestionsUpdateConfig.AddMember("AttributeSuggestionsMode", AttributeSuggestionsMode)
-
-	BasicAuthenticationConfiguration_Host = BasicAuthenticationConfiguration.AddMember("Host", _Host)
-
-	BasicAuthenticationConfiguration_Port = BasicAuthenticationConfiguration.AddMember("Port", _Port)
-
-	BasicAuthenticationConfiguration_Credentials = BasicAuthenticationConfiguration.AddMember("Credentials", _SecretArn)
-
-	_BasicAuthenticationConfigurationList_member = _BasicAuthenticationConfigurationList.AddMember("member", BasicAuthenticationConfiguration)
-
-	AuthenticationConfiguration_BasicAuthentication = AuthenticationConfiguration.AddMember("BasicAuthentication", _BasicAuthenticationConfigurationList)
-
-	ErrorCode_INTERNAL_ERROR = ErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ErrorCode_INVALID_REQUEST = ErrorCode.AddMember("INVALID_REQUEST", smithyprelude.Unit)
-
-	BatchDeleteDocumentResponseFailedDocument_Id = BatchDeleteDocumentResponseFailedDocument.AddMember("Id", _DocumentId)
-
-	BatchDeleteDocumentResponseFailedDocument_DataSourceId = BatchDeleteDocumentResponseFailedDocument.AddMember("DataSourceId", _DataSourceId)
-
-	BatchDeleteDocumentResponseFailedDocument_ErrorCode = BatchDeleteDocumentResponseFailedDocument.AddMember("ErrorCode", ErrorCode)
-
-	BatchDeleteDocumentResponseFailedDocument_ErrorMessage = BatchDeleteDocumentResponseFailedDocument.AddMember("ErrorMessage", _ErrorMessage)
-
-	_BatchDeleteDocumentResponseFailedDocuments_member = _BatchDeleteDocumentResponseFailedDocuments.AddMember("member", BatchDeleteDocumentResponseFailedDocument)
-
-	BatchDeleteFeaturedResultsSetError_Id = BatchDeleteFeaturedResultsSetError.AddMember("Id", _FeaturedResultsSetId)
-
-	BatchDeleteFeaturedResultsSetError_ErrorCode = BatchDeleteFeaturedResultsSetError.AddMember("ErrorCode", ErrorCode)
-
-	BatchDeleteFeaturedResultsSetError_ErrorMessage = BatchDeleteFeaturedResultsSetError.AddMember("ErrorMessage", _ErrorMessage)
-
-	_BatchDeleteFeaturedResultsSetErrors_member = _BatchDeleteFeaturedResultsSetErrors.AddMember("member", BatchDeleteFeaturedResultsSetError)
-
-	BatchGetDocumentStatusResponseError_DocumentId = BatchGetDocumentStatusResponseError.AddMember("DocumentId", _DocumentId)
-
-	BatchGetDocumentStatusResponseError_DataSourceId = BatchGetDocumentStatusResponseError.AddMember("DataSourceId", _DataSourceId)
-
-	BatchGetDocumentStatusResponseError_ErrorCode = BatchGetDocumentStatusResponseError.AddMember("ErrorCode", ErrorCode)
-
-	BatchGetDocumentStatusResponseError_ErrorMessage = BatchGetDocumentStatusResponseError.AddMember("ErrorMessage", _ErrorMessage)
-
-	_BatchGetDocumentStatusResponseErrors_member = _BatchGetDocumentStatusResponseErrors.AddMember("member", BatchGetDocumentStatusResponseError)
-
-	BatchPutDocumentResponseFailedDocument_Id = BatchPutDocumentResponseFailedDocument.AddMember("Id", _DocumentId)
-
-	BatchPutDocumentResponseFailedDocument_DataSourceId = BatchPutDocumentResponseFailedDocument.AddMember("DataSourceId", _DataSourceId)
-
-	BatchPutDocumentResponseFailedDocument_ErrorCode = BatchPutDocumentResponseFailedDocument.AddMember("ErrorCode", ErrorCode)
-
-	BatchPutDocumentResponseFailedDocument_ErrorMessage = BatchPutDocumentResponseFailedDocument.AddMember("ErrorMessage", _ErrorMessage)
-
-	_BatchPutDocumentResponseFailedDocuments_member = _BatchPutDocumentResponseFailedDocuments.AddMember("member", BatchPutDocumentResponseFailedDocument)
-
-	BoxConfiguration_EnterpriseId = BoxConfiguration.AddMember("EnterpriseId", _EnterpriseId)
-
-	BoxConfiguration_SecretArn = BoxConfiguration.AddMember("SecretArn", _SecretArn)
-
-	BoxConfiguration_UseChangeLog = BoxConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	BoxConfiguration_CrawlComments = BoxConfiguration.AddMember("CrawlComments", _Boolean)
-
-	BoxConfiguration_CrawlTasks = BoxConfiguration.AddMember("CrawlTasks", _Boolean)
-
-	BoxConfiguration_CrawlWebLinks = BoxConfiguration.AddMember("CrawlWebLinks", _Boolean)
-
-	BoxConfiguration_FileFieldMappings = BoxConfiguration.AddMember("FileFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	BoxConfiguration_TaskFieldMappings = BoxConfiguration.AddMember("TaskFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	BoxConfiguration_CommentFieldMappings = BoxConfiguration.AddMember("CommentFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	BoxConfiguration_WebLinkFieldMappings = BoxConfiguration.AddMember("WebLinkFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	BoxConfiguration_InclusionPatterns = BoxConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	BoxConfiguration_ExclusionPatterns = BoxConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	BoxConfiguration_VpcConfiguration = BoxConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	CapacityUnitsConfiguration_StorageCapacityUnits = CapacityUnitsConfiguration.AddMember("StorageCapacityUnits", _StorageCapacityUnit)
-
-	CapacityUnitsConfiguration_QueryCapacityUnits = CapacityUnitsConfiguration.AddMember("QueryCapacityUnits", _QueryCapacityUnit)
-
-	_ChangeDetectingColumns_member = _ChangeDetectingColumns.AddMember("member", _ColumnName)
-
-	ClickFeedback_ResultId = ClickFeedback.AddMember("ResultId", _ResultId)
-
-	ClickFeedback_ClickTime = ClickFeedback.AddMember("ClickTime", _Timestamp)
-
-	_ClickFeedbackList_member = _ClickFeedbackList.AddMember("member", ClickFeedback)
-
-	SortOrder_DESC = SortOrder.AddMember("DESC", smithyprelude.Unit)
-
-	SortOrder_ASC = SortOrder.AddMember("ASC", smithyprelude.Unit)
-
-	SortingConfiguration_DocumentAttributeKey = SortingConfiguration.AddMember("DocumentAttributeKey", _DocumentAttributeKey)
-
-	SortingConfiguration_SortOrder = SortingConfiguration.AddMember("SortOrder", SortOrder)
-
-	_SortingConfigurationList_member = _SortingConfigurationList.AddMember("member", SortingConfiguration)
-
-	MissingAttributeKeyStrategy_IGNORE = MissingAttributeKeyStrategy.AddMember("IGNORE", smithyprelude.Unit)
-
-	MissingAttributeKeyStrategy_COLLAPSE = MissingAttributeKeyStrategy.AddMember("COLLAPSE", smithyprelude.Unit)
-
-	MissingAttributeKeyStrategy_EXPAND = MissingAttributeKeyStrategy.AddMember("EXPAND", smithyprelude.Unit)
-
-	ExpandConfiguration_MaxResultItemsToExpand = ExpandConfiguration.AddMember("MaxResultItemsToExpand", _Integer)
-
-	ExpandConfiguration_MaxExpandedResultsPerItem = ExpandConfiguration.AddMember("MaxExpandedResultsPerItem", _Integer)
-
-	CollapseConfiguration_DocumentAttributeKey = CollapseConfiguration.AddMember("DocumentAttributeKey", _DocumentAttributeKey)
-
-	CollapseConfiguration_SortingConfigurations = CollapseConfiguration.AddMember("SortingConfigurations", _SortingConfigurationList)
-
-	CollapseConfiguration_MissingAttributeKeyStrategy = CollapseConfiguration.AddMember("MissingAttributeKeyStrategy", MissingAttributeKeyStrategy)
-
-	CollapseConfiguration_Expand = CollapseConfiguration.AddMember("Expand", _Boolean)
-
-	CollapseConfiguration_ExpandConfiguration = CollapseConfiguration.AddMember("ExpandConfiguration", ExpandConfiguration)
-
-	_DocumentAttributeList_member = _DocumentAttributeList.AddMember("member", DocumentAttribute)
-
-	ExpandedResultItem_Id = ExpandedResultItem.AddMember("Id", _ResultId)
-
-	ExpandedResultItem_DocumentId = ExpandedResultItem.AddMember("DocumentId", _DocumentId)
-
-	ExpandedResultItem_DocumentTitle = ExpandedResultItem.AddMember("DocumentTitle", TextWithHighlights)
-
-	ExpandedResultItem_DocumentExcerpt = ExpandedResultItem.AddMember("DocumentExcerpt", TextWithHighlights)
-
-	ExpandedResultItem_DocumentURI = ExpandedResultItem.AddMember("DocumentURI", _Url)
-
-	ExpandedResultItem_DocumentAttributes = ExpandedResultItem.AddMember("DocumentAttributes", _DocumentAttributeList)
-
-	_ExpandedResultList_member = _ExpandedResultList.AddMember("member", ExpandedResultItem)
-
-	CollapsedResultDetail_DocumentAttribute = CollapsedResultDetail.AddMember("DocumentAttribute", DocumentAttribute)
-
-	CollapsedResultDetail_ExpandedResults = CollapsedResultDetail.AddMember("ExpandedResults", _ExpandedResultList)
-
-	ColumnConfiguration_DocumentIdColumnName = ColumnConfiguration.AddMember("DocumentIdColumnName", _ColumnName)
-
-	ColumnConfiguration_DocumentDataColumnName = ColumnConfiguration.AddMember("DocumentDataColumnName", _ColumnName)
-
-	ColumnConfiguration_DocumentTitleColumnName = ColumnConfiguration.AddMember("DocumentTitleColumnName", _ColumnName)
-
-	ColumnConfiguration_FieldMappings = ColumnConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	ColumnConfiguration_ChangeDetectingColumns = ColumnConfiguration.AddMember("ChangeDetectingColumns", _ChangeDetectingColumns)
-
-	ConditionOperator_GreaterThan = ConditionOperator.AddMember("GreaterThan", smithyprelude.Unit)
-
-	ConditionOperator_GreaterThanOrEquals = ConditionOperator.AddMember("GreaterThanOrEquals", smithyprelude.Unit)
-
-	ConditionOperator_LessThan = ConditionOperator.AddMember("LessThan", smithyprelude.Unit)
-
-	ConditionOperator_LessThanOrEquals = ConditionOperator.AddMember("LessThanOrEquals", smithyprelude.Unit)
-
-	ConditionOperator_Equals = ConditionOperator.AddMember("Equals", smithyprelude.Unit)
-
-	ConditionOperator_NotEquals = ConditionOperator.AddMember("NotEquals", smithyprelude.Unit)
-
-	ConditionOperator_Contains = ConditionOperator.AddMember("Contains", smithyprelude.Unit)
-
-	ConditionOperator_NotContains = ConditionOperator.AddMember("NotContains", smithyprelude.Unit)
-
-	ConditionOperator_Exists = ConditionOperator.AddMember("Exists", smithyprelude.Unit)
-
-	ConditionOperator_NotExists = ConditionOperator.AddMember("NotExists", smithyprelude.Unit)
-
-	ConditionOperator_BeginsWith = ConditionOperator.AddMember("BeginsWith", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	ConflictingItem_QueryText = ConflictingItem.AddMember("QueryText", _QueryText)
-
-	ConflictingItem_SetName = ConflictingItem.AddMember("SetName", _String)
-
-	ConflictingItem_SetId = ConflictingItem.AddMember("SetId", _String)
-
-	_ConflictingItems_member = _ConflictingItems.AddMember("member", ConflictingItem)
-
-	ConfluenceAttachmentFieldName_AUTHOR = ConfluenceAttachmentFieldName.AddMember("AUTHOR", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_CONTENT_TYPE = ConfluenceAttachmentFieldName.AddMember("CONTENT_TYPE", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_CREATED_DATE = ConfluenceAttachmentFieldName.AddMember("CREATED_DATE", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_DISPLAY_URL = ConfluenceAttachmentFieldName.AddMember("DISPLAY_URL", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_FILE_SIZE = ConfluenceAttachmentFieldName.AddMember("FILE_SIZE", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_ITEM_TYPE = ConfluenceAttachmentFieldName.AddMember("ITEM_TYPE", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_PARENT_ID = ConfluenceAttachmentFieldName.AddMember("PARENT_ID", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_SPACE_KEY = ConfluenceAttachmentFieldName.AddMember("SPACE_KEY", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_SPACE_NAME = ConfluenceAttachmentFieldName.AddMember("SPACE_NAME", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_URL = ConfluenceAttachmentFieldName.AddMember("URL", smithyprelude.Unit)
-
-	ConfluenceAttachmentFieldName_VERSION = ConfluenceAttachmentFieldName.AddMember("VERSION", smithyprelude.Unit)
-
-	ConfluenceAttachmentToIndexFieldMapping_DataSourceFieldName = ConfluenceAttachmentToIndexFieldMapping.AddMember("DataSourceFieldName", ConfluenceAttachmentFieldName)
-
-	ConfluenceAttachmentToIndexFieldMapping_DateFieldFormat = ConfluenceAttachmentToIndexFieldMapping.AddMember("DateFieldFormat", _DataSourceDateFieldFormat)
-
-	ConfluenceAttachmentToIndexFieldMapping_IndexFieldName = ConfluenceAttachmentToIndexFieldMapping.AddMember("IndexFieldName", _IndexFieldName)
-
-	_ConfluenceAttachmentFieldMappingsList_member = _ConfluenceAttachmentFieldMappingsList.AddMember("member", ConfluenceAttachmentToIndexFieldMapping)
-
-	ConfluenceAttachmentConfiguration_CrawlAttachments = ConfluenceAttachmentConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	ConfluenceAttachmentConfiguration_AttachmentFieldMappings = ConfluenceAttachmentConfiguration.AddMember("AttachmentFieldMappings", _ConfluenceAttachmentFieldMappingsList)
-
-	ConfluenceAuthenticationType_HTTP_BASIC = ConfluenceAuthenticationType.AddMember("HTTP_BASIC", smithyprelude.Unit)
-
-	ConfluenceAuthenticationType_PAT = ConfluenceAuthenticationType.AddMember("PAT", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_AUTHOR = ConfluenceBlogFieldName.AddMember("AUTHOR", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_DISPLAY_URL = ConfluenceBlogFieldName.AddMember("DISPLAY_URL", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_ITEM_TYPE = ConfluenceBlogFieldName.AddMember("ITEM_TYPE", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_LABELS = ConfluenceBlogFieldName.AddMember("LABELS", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_PUBLISH_DATE = ConfluenceBlogFieldName.AddMember("PUBLISH_DATE", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_SPACE_KEY = ConfluenceBlogFieldName.AddMember("SPACE_KEY", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_SPACE_NAME = ConfluenceBlogFieldName.AddMember("SPACE_NAME", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_URL = ConfluenceBlogFieldName.AddMember("URL", smithyprelude.Unit)
-
-	ConfluenceBlogFieldName_VERSION = ConfluenceBlogFieldName.AddMember("VERSION", smithyprelude.Unit)
-
-	ConfluenceBlogToIndexFieldMapping_DataSourceFieldName = ConfluenceBlogToIndexFieldMapping.AddMember("DataSourceFieldName", ConfluenceBlogFieldName)
-
-	ConfluenceBlogToIndexFieldMapping_DateFieldFormat = ConfluenceBlogToIndexFieldMapping.AddMember("DateFieldFormat", _DataSourceDateFieldFormat)
-
-	ConfluenceBlogToIndexFieldMapping_IndexFieldName = ConfluenceBlogToIndexFieldMapping.AddMember("IndexFieldName", _IndexFieldName)
-
-	_ConfluenceBlogFieldMappingsList_member = _ConfluenceBlogFieldMappingsList.AddMember("member", ConfluenceBlogToIndexFieldMapping)
-
-	ConfluenceBlogConfiguration_BlogFieldMappings = ConfluenceBlogConfiguration.AddMember("BlogFieldMappings", _ConfluenceBlogFieldMappingsList)
-
-	ConfluenceVersion_CLOUD = ConfluenceVersion.AddMember("CLOUD", smithyprelude.Unit)
-
-	ConfluenceVersion_SERVER = ConfluenceVersion.AddMember("SERVER", smithyprelude.Unit)
-
-	_ConfluenceSpaceList_member = _ConfluenceSpaceList.AddMember("member", _ConfluenceSpaceIdentifier)
-
-	ConfluenceSpaceFieldName_DISPLAY_URL = ConfluenceSpaceFieldName.AddMember("DISPLAY_URL", smithyprelude.Unit)
-
-	ConfluenceSpaceFieldName_ITEM_TYPE = ConfluenceSpaceFieldName.AddMember("ITEM_TYPE", smithyprelude.Unit)
-
-	ConfluenceSpaceFieldName_SPACE_KEY = ConfluenceSpaceFieldName.AddMember("SPACE_KEY", smithyprelude.Unit)
-
-	ConfluenceSpaceFieldName_URL = ConfluenceSpaceFieldName.AddMember("URL", smithyprelude.Unit)
-
-	ConfluenceSpaceToIndexFieldMapping_DataSourceFieldName = ConfluenceSpaceToIndexFieldMapping.AddMember("DataSourceFieldName", ConfluenceSpaceFieldName)
-
-	ConfluenceSpaceToIndexFieldMapping_DateFieldFormat = ConfluenceSpaceToIndexFieldMapping.AddMember("DateFieldFormat", _DataSourceDateFieldFormat)
-
-	ConfluenceSpaceToIndexFieldMapping_IndexFieldName = ConfluenceSpaceToIndexFieldMapping.AddMember("IndexFieldName", _IndexFieldName)
-
-	_ConfluenceSpaceFieldMappingsList_member = _ConfluenceSpaceFieldMappingsList.AddMember("member", ConfluenceSpaceToIndexFieldMapping)
-
-	ConfluenceSpaceConfiguration_CrawlPersonalSpaces = ConfluenceSpaceConfiguration.AddMember("CrawlPersonalSpaces", _Boolean)
-
-	ConfluenceSpaceConfiguration_CrawlArchivedSpaces = ConfluenceSpaceConfiguration.AddMember("CrawlArchivedSpaces", _Boolean)
-
-	ConfluenceSpaceConfiguration_IncludeSpaces = ConfluenceSpaceConfiguration.AddMember("IncludeSpaces", _ConfluenceSpaceList)
-
-	ConfluenceSpaceConfiguration_ExcludeSpaces = ConfluenceSpaceConfiguration.AddMember("ExcludeSpaces", _ConfluenceSpaceList)
-
-	ConfluenceSpaceConfiguration_SpaceFieldMappings = ConfluenceSpaceConfiguration.AddMember("SpaceFieldMappings", _ConfluenceSpaceFieldMappingsList)
-
-	ConfluencePageFieldName_AUTHOR = ConfluencePageFieldName.AddMember("AUTHOR", smithyprelude.Unit)
-
-	ConfluencePageFieldName_CONTENT_STATUS = ConfluencePageFieldName.AddMember("CONTENT_STATUS", smithyprelude.Unit)
-
-	ConfluencePageFieldName_CREATED_DATE = ConfluencePageFieldName.AddMember("CREATED_DATE", smithyprelude.Unit)
-
-	ConfluencePageFieldName_DISPLAY_URL = ConfluencePageFieldName.AddMember("DISPLAY_URL", smithyprelude.Unit)
-
-	ConfluencePageFieldName_ITEM_TYPE = ConfluencePageFieldName.AddMember("ITEM_TYPE", smithyprelude.Unit)
-
-	ConfluencePageFieldName_LABELS = ConfluencePageFieldName.AddMember("LABELS", smithyprelude.Unit)
-
-	ConfluencePageFieldName_MODIFIED_DATE = ConfluencePageFieldName.AddMember("MODIFIED_DATE", smithyprelude.Unit)
-
-	ConfluencePageFieldName_PARENT_ID = ConfluencePageFieldName.AddMember("PARENT_ID", smithyprelude.Unit)
-
-	ConfluencePageFieldName_SPACE_KEY = ConfluencePageFieldName.AddMember("SPACE_KEY", smithyprelude.Unit)
-
-	ConfluencePageFieldName_SPACE_NAME = ConfluencePageFieldName.AddMember("SPACE_NAME", smithyprelude.Unit)
-
-	ConfluencePageFieldName_URL = ConfluencePageFieldName.AddMember("URL", smithyprelude.Unit)
-
-	ConfluencePageFieldName_VERSION = ConfluencePageFieldName.AddMember("VERSION", smithyprelude.Unit)
-
-	ConfluencePageToIndexFieldMapping_DataSourceFieldName = ConfluencePageToIndexFieldMapping.AddMember("DataSourceFieldName", ConfluencePageFieldName)
-
-	ConfluencePageToIndexFieldMapping_DateFieldFormat = ConfluencePageToIndexFieldMapping.AddMember("DateFieldFormat", _DataSourceDateFieldFormat)
-
-	ConfluencePageToIndexFieldMapping_IndexFieldName = ConfluencePageToIndexFieldMapping.AddMember("IndexFieldName", _IndexFieldName)
-
-	_ConfluencePageFieldMappingsList_member = _ConfluencePageFieldMappingsList.AddMember("member", ConfluencePageToIndexFieldMapping)
-
-	ConfluencePageConfiguration_PageFieldMappings = ConfluencePageConfiguration.AddMember("PageFieldMappings", _ConfluencePageFieldMappingsList)
-
-	ProxyConfiguration_Host = ProxyConfiguration.AddMember("Host", _Host)
-
-	ProxyConfiguration_Port = ProxyConfiguration.AddMember("Port", _Port)
-
-	ProxyConfiguration_Credentials = ProxyConfiguration.AddMember("Credentials", _SecretArn)
-
-	ConfluenceConfiguration_ServerUrl = ConfluenceConfiguration.AddMember("ServerUrl", _Url)
-
-	ConfluenceConfiguration_SecretArn = ConfluenceConfiguration.AddMember("SecretArn", _SecretArn)
-
-	ConfluenceConfiguration_Version = ConfluenceConfiguration.AddMember("Version", ConfluenceVersion)
-
-	ConfluenceConfiguration_SpaceConfiguration = ConfluenceConfiguration.AddMember("SpaceConfiguration", ConfluenceSpaceConfiguration)
-
-	ConfluenceConfiguration_PageConfiguration = ConfluenceConfiguration.AddMember("PageConfiguration", ConfluencePageConfiguration)
-
-	ConfluenceConfiguration_BlogConfiguration = ConfluenceConfiguration.AddMember("BlogConfiguration", ConfluenceBlogConfiguration)
-
-	ConfluenceConfiguration_AttachmentConfiguration = ConfluenceConfiguration.AddMember("AttachmentConfiguration", ConfluenceAttachmentConfiguration)
-
-	ConfluenceConfiguration_VpcConfiguration = ConfluenceConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	ConfluenceConfiguration_InclusionPatterns = ConfluenceConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ConfluenceConfiguration_ExclusionPatterns = ConfluenceConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ConfluenceConfiguration_ProxyConfiguration = ConfluenceConfiguration.AddMember("ProxyConfiguration", ProxyConfiguration)
-
-	ConfluenceConfiguration_AuthenticationType = ConfluenceConfiguration.AddMember("AuthenticationType", ConfluenceAuthenticationType)
-
-	ConnectionConfiguration_DatabaseHost = ConnectionConfiguration.AddMember("DatabaseHost", _DatabaseHost)
-
-	ConnectionConfiguration_DatabasePort = ConnectionConfiguration.AddMember("DatabasePort", _DatabasePort)
-
-	ConnectionConfiguration_DatabaseName = ConnectionConfiguration.AddMember("DatabaseName", _DatabaseName)
-
-	ConnectionConfiguration_TableName = ConnectionConfiguration.AddMember("TableName", _TableName)
-
-	ConnectionConfiguration_SecretArn = ConnectionConfiguration.AddMember("SecretArn", _SecretArn)
-
-	_DataSourceIdList_member = _DataSourceIdList.AddMember("member", _DataSourceId)
-
-	_FaqIdsList_member = _FaqIdsList.AddMember("member", _FaqId)
-
-	ContentSourceConfiguration_DataSourceIds = ContentSourceConfiguration.AddMember("DataSourceIds", _DataSourceIdList)
-
-	ContentSourceConfiguration_FaqIds = ContentSourceConfiguration.AddMember("FaqIds", _FaqIdsList)
-
-	ContentSourceConfiguration_DirectPutContent = ContentSourceConfiguration.AddMember("DirectPutContent", _Boolean)
-
-	ContentType_PDF = ContentType.AddMember("PDF", smithyprelude.Unit)
-
-	ContentType_HTML = ContentType.AddMember("HTML", smithyprelude.Unit)
-
-	ContentType_MS_WORD = ContentType.AddMember("MS_WORD", smithyprelude.Unit)
-
-	ContentType_PLAIN_TEXT = ContentType.AddMember("PLAIN_TEXT", smithyprelude.Unit)
-
-	ContentType_PPT = ContentType.AddMember("PPT", smithyprelude.Unit)
-
-	ContentType_RTF = ContentType.AddMember("RTF", smithyprelude.Unit)
-
-	ContentType_XML = ContentType.AddMember("XML", smithyprelude.Unit)
-
-	ContentType_XSLT = ContentType.AddMember("XSLT", smithyprelude.Unit)
-
-	ContentType_MS_EXCEL = ContentType.AddMember("MS_EXCEL", smithyprelude.Unit)
-
-	ContentType_CSV = ContentType.AddMember("CSV", smithyprelude.Unit)
-
-	ContentType_JSON = ContentType.AddMember("JSON", smithyprelude.Unit)
-
-	ContentType_MD = ContentType.AddMember("MD", smithyprelude.Unit)
-
-	Correction_BeginOffset = Correction.AddMember("BeginOffset", _Integer)
-
-	Correction_EndOffset = Correction.AddMember("EndOffset", _Integer)
-
-	Correction_Term = Correction.AddMember("Term", _String)
-
-	Correction_CorrectedTerm = Correction.AddMember("CorrectedTerm", _String)
-
-	_CorrectionList_member = _CorrectionList.AddMember("member", Correction)
-
-	DocumentAttributeCondition_ConditionDocumentAttributeKey = DocumentAttributeCondition.AddMember("ConditionDocumentAttributeKey", _DocumentAttributeKey)
-
-	DocumentAttributeCondition_Operator = DocumentAttributeCondition.AddMember("Operator", ConditionOperator)
-
-	DocumentAttributeCondition_ConditionOnValue = DocumentAttributeCondition.AddMember("ConditionOnValue", DocumentAttributeValue)
-
-	DocumentAttributeTarget_TargetDocumentAttributeKey = DocumentAttributeTarget.AddMember("TargetDocumentAttributeKey", _DocumentAttributeKey)
-
-	DocumentAttributeTarget_TargetDocumentAttributeValueDeletion = DocumentAttributeTarget.AddMember("TargetDocumentAttributeValueDeletion", _Boolean)
-
-	DocumentAttributeTarget_TargetDocumentAttributeValue = DocumentAttributeTarget.AddMember("TargetDocumentAttributeValue", DocumentAttributeValue)
-
-	InlineCustomDocumentEnrichmentConfiguration_Condition = InlineCustomDocumentEnrichmentConfiguration.AddMember("Condition", DocumentAttributeCondition)
-
-	InlineCustomDocumentEnrichmentConfiguration_Target = InlineCustomDocumentEnrichmentConfiguration.AddMember("Target", DocumentAttributeTarget)
-
-	InlineCustomDocumentEnrichmentConfiguration_DocumentContentDeletion = InlineCustomDocumentEnrichmentConfiguration.AddMember("DocumentContentDeletion", _Boolean)
-
-	_InlineCustomDocumentEnrichmentConfigurationList_member = _InlineCustomDocumentEnrichmentConfigurationList.AddMember("member", InlineCustomDocumentEnrichmentConfiguration)
-
-	HookConfiguration_InvocationCondition = HookConfiguration.AddMember("InvocationCondition", DocumentAttributeCondition)
-
-	HookConfiguration_LambdaArn = HookConfiguration.AddMember("LambdaArn", _LambdaArn)
-
-	HookConfiguration_S3Bucket = HookConfiguration.AddMember("S3Bucket", _S3BucketName)
-
-	CustomDocumentEnrichmentConfiguration_InlineConfigurations = CustomDocumentEnrichmentConfiguration.AddMember("InlineConfigurations", _InlineCustomDocumentEnrichmentConfigurationList)
-
-	CustomDocumentEnrichmentConfiguration_PreExtractionHookConfiguration = CustomDocumentEnrichmentConfiguration.AddMember("PreExtractionHookConfiguration", HookConfiguration)
-
-	CustomDocumentEnrichmentConfiguration_PostExtractionHookConfiguration = CustomDocumentEnrichmentConfiguration.AddMember("PostExtractionHookConfiguration", HookConfiguration)
-
-	CustomDocumentEnrichmentConfiguration_RoleArn = CustomDocumentEnrichmentConfiguration.AddMember("RoleArn", _RoleArn)
-
-	DatabaseEngineType_RDS_AURORA_MYSQL = DatabaseEngineType.AddMember("RDS_AURORA_MYSQL", smithyprelude.Unit)
-
-	DatabaseEngineType_RDS_AURORA_POSTGRESQL = DatabaseEngineType.AddMember("RDS_AURORA_POSTGRESQL", smithyprelude.Unit)
-
-	DatabaseEngineType_RDS_MYSQL = DatabaseEngineType.AddMember("RDS_MYSQL", smithyprelude.Unit)
-
-	DatabaseEngineType_RDS_POSTGRESQL = DatabaseEngineType.AddMember("RDS_POSTGRESQL", smithyprelude.Unit)
-
-	QueryIdentifiersEnclosingOption_DOUBLE_QUOTES = QueryIdentifiersEnclosingOption.AddMember("DOUBLE_QUOTES", smithyprelude.Unit)
-
-	QueryIdentifiersEnclosingOption_NONE = QueryIdentifiersEnclosingOption.AddMember("NONE", smithyprelude.Unit)
-
-	SqlConfiguration_QueryIdentifiersEnclosingOption = SqlConfiguration.AddMember("QueryIdentifiersEnclosingOption", QueryIdentifiersEnclosingOption)
-
-	DatabaseConfiguration_DatabaseEngineType = DatabaseConfiguration.AddMember("DatabaseEngineType", DatabaseEngineType)
-
-	DatabaseConfiguration_ConnectionConfiguration = DatabaseConfiguration.AddMember("ConnectionConfiguration", ConnectionConfiguration)
-
-	DatabaseConfiguration_VpcConfiguration = DatabaseConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	DatabaseConfiguration_ColumnConfiguration = DatabaseConfiguration.AddMember("ColumnConfiguration", ColumnConfiguration)
-
-	DatabaseConfiguration_AclConfiguration = DatabaseConfiguration.AddMember("AclConfiguration", AclConfiguration)
-
-	DatabaseConfiguration_SqlConfiguration = DatabaseConfiguration.AddMember("SqlConfiguration", SqlConfiguration)
-
-	DocumentsMetadataConfiguration_S3Prefix = DocumentsMetadataConfiguration.AddMember("S3Prefix", _S3ObjectKey)
-
-	S3DataSourceConfiguration_BucketName = S3DataSourceConfiguration.AddMember("BucketName", _S3BucketName)
-
-	S3DataSourceConfiguration_InclusionPrefixes = S3DataSourceConfiguration.AddMember("InclusionPrefixes", _DataSourceInclusionsExclusionsStrings)
-
-	S3DataSourceConfiguration_InclusionPatterns = S3DataSourceConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	S3DataSourceConfiguration_ExclusionPatterns = S3DataSourceConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	S3DataSourceConfiguration_DocumentsMetadataConfiguration = S3DataSourceConfiguration.AddMember("DocumentsMetadataConfiguration", DocumentsMetadataConfiguration)
-
-	S3DataSourceConfiguration_AccessControlListConfiguration = S3DataSourceConfiguration.AddMember("AccessControlListConfiguration", AccessControlListConfiguration)
-
-	SharePointVersion_SHAREPOINT_2013 = SharePointVersion.AddMember("SHAREPOINT_2013", smithyprelude.Unit)
-
-	SharePointVersion_SHAREPOINT_2016 = SharePointVersion.AddMember("SHAREPOINT_2016", smithyprelude.Unit)
-
-	SharePointVersion_SHAREPOINT_ONLINE = SharePointVersion.AddMember("SHAREPOINT_ONLINE", smithyprelude.Unit)
-
-	SharePointVersion_SHAREPOINT_2019 = SharePointVersion.AddMember("SHAREPOINT_2019", smithyprelude.Unit)
-
-	_SharePointUrlList_member = _SharePointUrlList.AddMember("member", _Url)
-
-	SharePointOnlineAuthenticationType_HTTP_BASIC = SharePointOnlineAuthenticationType.AddMember("HTTP_BASIC", smithyprelude.Unit)
-
-	SharePointOnlineAuthenticationType_OAUTH2 = SharePointOnlineAuthenticationType.AddMember("OAUTH2", smithyprelude.Unit)
-
-	SharePointConfiguration_SharePointVersion = SharePointConfiguration.AddMember("SharePointVersion", SharePointVersion)
-
-	SharePointConfiguration_Urls = SharePointConfiguration.AddMember("Urls", _SharePointUrlList)
-
-	SharePointConfiguration_SecretArn = SharePointConfiguration.AddMember("SecretArn", _SecretArn)
-
-	SharePointConfiguration_CrawlAttachments = SharePointConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	SharePointConfiguration_UseChangeLog = SharePointConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	SharePointConfiguration_InclusionPatterns = SharePointConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	SharePointConfiguration_ExclusionPatterns = SharePointConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	SharePointConfiguration_VpcConfiguration = SharePointConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	SharePointConfiguration_FieldMappings = SharePointConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	SharePointConfiguration_DocumentTitleFieldName = SharePointConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SharePointConfiguration_DisableLocalGroups = SharePointConfiguration.AddMember("DisableLocalGroups", _Boolean)
-
-	SharePointConfiguration_SslCertificateS3Path = SharePointConfiguration.AddMember("SslCertificateS3Path", S3Path)
-
-	SharePointConfiguration_AuthenticationType = SharePointConfiguration.AddMember("AuthenticationType", SharePointOnlineAuthenticationType)
-
-	SharePointConfiguration_ProxyConfiguration = SharePointConfiguration.AddMember("ProxyConfiguration", ProxyConfiguration)
-
-	SalesforceStandardObjectName_ACCOUNT = SalesforceStandardObjectName.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_CAMPAIGN = SalesforceStandardObjectName.AddMember("CAMPAIGN", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_CASE = SalesforceStandardObjectName.AddMember("CASE", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_CONTACT = SalesforceStandardObjectName.AddMember("CONTACT", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_CONTRACT = SalesforceStandardObjectName.AddMember("CONTRACT", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_DOCUMENT = SalesforceStandardObjectName.AddMember("DOCUMENT", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_GROUP = SalesforceStandardObjectName.AddMember("GROUP", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_IDEA = SalesforceStandardObjectName.AddMember("IDEA", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_LEAD = SalesforceStandardObjectName.AddMember("LEAD", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_OPPORTUNITY = SalesforceStandardObjectName.AddMember("OPPORTUNITY", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_PARTNER = SalesforceStandardObjectName.AddMember("PARTNER", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_PRICEBOOK = SalesforceStandardObjectName.AddMember("PRICEBOOK", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_PRODUCT = SalesforceStandardObjectName.AddMember("PRODUCT", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_PROFILE = SalesforceStandardObjectName.AddMember("PROFILE", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_SOLUTION = SalesforceStandardObjectName.AddMember("SOLUTION", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_TASK = SalesforceStandardObjectName.AddMember("TASK", smithyprelude.Unit)
-
-	SalesforceStandardObjectName_USER = SalesforceStandardObjectName.AddMember("USER", smithyprelude.Unit)
-
-	SalesforceStandardObjectConfiguration_Name = SalesforceStandardObjectConfiguration.AddMember("Name", SalesforceStandardObjectName)
-
-	SalesforceStandardObjectConfiguration_DocumentDataFieldName = SalesforceStandardObjectConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	SalesforceStandardObjectConfiguration_DocumentTitleFieldName = SalesforceStandardObjectConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SalesforceStandardObjectConfiguration_FieldMappings = SalesforceStandardObjectConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	_SalesforceStandardObjectConfigurationList_member = _SalesforceStandardObjectConfigurationList.AddMember("member", SalesforceStandardObjectConfiguration)
-
-	SalesforceKnowledgeArticleState_DRAFT = SalesforceKnowledgeArticleState.AddMember("DRAFT", smithyprelude.Unit)
-
-	SalesforceKnowledgeArticleState_PUBLISHED = SalesforceKnowledgeArticleState.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	SalesforceKnowledgeArticleState_ARCHIVED = SalesforceKnowledgeArticleState.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	_SalesforceKnowledgeArticleStateList_member = _SalesforceKnowledgeArticleStateList.AddMember("member", SalesforceKnowledgeArticleState)
-
-	SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentDataFieldName = SalesforceStandardKnowledgeArticleTypeConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentTitleFieldName = SalesforceStandardKnowledgeArticleTypeConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SalesforceStandardKnowledgeArticleTypeConfiguration_FieldMappings = SalesforceStandardKnowledgeArticleTypeConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	SalesforceCustomKnowledgeArticleTypeConfiguration_Name = SalesforceCustomKnowledgeArticleTypeConfiguration.AddMember("Name", _SalesforceCustomKnowledgeArticleTypeName)
-
-	SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentDataFieldName = SalesforceCustomKnowledgeArticleTypeConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentTitleFieldName = SalesforceCustomKnowledgeArticleTypeConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SalesforceCustomKnowledgeArticleTypeConfiguration_FieldMappings = SalesforceCustomKnowledgeArticleTypeConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	_SalesforceCustomKnowledgeArticleTypeConfigurationList_member = _SalesforceCustomKnowledgeArticleTypeConfigurationList.AddMember("member", SalesforceCustomKnowledgeArticleTypeConfiguration)
-
-	SalesforceKnowledgeArticleConfiguration_IncludedStates = SalesforceKnowledgeArticleConfiguration.AddMember("IncludedStates", _SalesforceKnowledgeArticleStateList)
-
-	SalesforceKnowledgeArticleConfiguration_StandardKnowledgeArticleTypeConfiguration = SalesforceKnowledgeArticleConfiguration.AddMember("StandardKnowledgeArticleTypeConfiguration", SalesforceStandardKnowledgeArticleTypeConfiguration)
-
-	SalesforceKnowledgeArticleConfiguration_CustomKnowledgeArticleTypeConfigurations = SalesforceKnowledgeArticleConfiguration.AddMember("CustomKnowledgeArticleTypeConfigurations", _SalesforceCustomKnowledgeArticleTypeConfigurationList)
-
-	SalesforceChatterFeedIncludeFilterType_ACTIVE_USER = SalesforceChatterFeedIncludeFilterType.AddMember("ACTIVE_USER", smithyprelude.Unit)
-
-	SalesforceChatterFeedIncludeFilterType_STANDARD_USER = SalesforceChatterFeedIncludeFilterType.AddMember("STANDARD_USER", smithyprelude.Unit)
-
-	_SalesforceChatterFeedIncludeFilterTypes_member = _SalesforceChatterFeedIncludeFilterTypes.AddMember("member", SalesforceChatterFeedIncludeFilterType)
-
-	SalesforceChatterFeedConfiguration_DocumentDataFieldName = SalesforceChatterFeedConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	SalesforceChatterFeedConfiguration_DocumentTitleFieldName = SalesforceChatterFeedConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SalesforceChatterFeedConfiguration_FieldMappings = SalesforceChatterFeedConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	SalesforceChatterFeedConfiguration_IncludeFilterTypes = SalesforceChatterFeedConfiguration.AddMember("IncludeFilterTypes", _SalesforceChatterFeedIncludeFilterTypes)
-
-	SalesforceStandardObjectAttachmentConfiguration_DocumentTitleFieldName = SalesforceStandardObjectAttachmentConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	SalesforceStandardObjectAttachmentConfiguration_FieldMappings = SalesforceStandardObjectAttachmentConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	SalesforceConfiguration_ServerUrl = SalesforceConfiguration.AddMember("ServerUrl", _Url)
-
-	SalesforceConfiguration_SecretArn = SalesforceConfiguration.AddMember("SecretArn", _SecretArn)
-
-	SalesforceConfiguration_StandardObjectConfigurations = SalesforceConfiguration.AddMember("StandardObjectConfigurations", _SalesforceStandardObjectConfigurationList)
-
-	SalesforceConfiguration_KnowledgeArticleConfiguration = SalesforceConfiguration.AddMember("KnowledgeArticleConfiguration", SalesforceKnowledgeArticleConfiguration)
-
-	SalesforceConfiguration_ChatterFeedConfiguration = SalesforceConfiguration.AddMember("ChatterFeedConfiguration", SalesforceChatterFeedConfiguration)
-
-	SalesforceConfiguration_CrawlAttachments = SalesforceConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	SalesforceConfiguration_StandardObjectAttachmentConfiguration = SalesforceConfiguration.AddMember("StandardObjectAttachmentConfiguration", SalesforceStandardObjectAttachmentConfiguration)
-
-	SalesforceConfiguration_IncludeAttachmentFilePatterns = SalesforceConfiguration.AddMember("IncludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	SalesforceConfiguration_ExcludeAttachmentFilePatterns = SalesforceConfiguration.AddMember("ExcludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	_OneDriveUserList_member = _OneDriveUserList.AddMember("member", _OneDriveUser)
-
-	OneDriveUsers_OneDriveUserList = OneDriveUsers.AddMember("OneDriveUserList", _OneDriveUserList)
-
-	OneDriveUsers_OneDriveUserS3Path = OneDriveUsers.AddMember("OneDriveUserS3Path", S3Path)
-
-	OneDriveConfiguration_TenantDomain = OneDriveConfiguration.AddMember("TenantDomain", _TenantDomain)
-
-	OneDriveConfiguration_SecretArn = OneDriveConfiguration.AddMember("SecretArn", _SecretArn)
-
-	OneDriveConfiguration_OneDriveUsers = OneDriveConfiguration.AddMember("OneDriveUsers", OneDriveUsers)
-
-	OneDriveConfiguration_InclusionPatterns = OneDriveConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	OneDriveConfiguration_ExclusionPatterns = OneDriveConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	OneDriveConfiguration_FieldMappings = OneDriveConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	OneDriveConfiguration_DisableLocalGroups = OneDriveConfiguration.AddMember("DisableLocalGroups", _Boolean)
-
-	ServiceNowBuildVersionType_LONDON = ServiceNowBuildVersionType.AddMember("LONDON", smithyprelude.Unit)
-
-	ServiceNowBuildVersionType_OTHERS = ServiceNowBuildVersionType.AddMember("OTHERS", smithyprelude.Unit)
-
-	ServiceNowKnowledgeArticleConfiguration_CrawlAttachments = ServiceNowKnowledgeArticleConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	ServiceNowKnowledgeArticleConfiguration_IncludeAttachmentFilePatterns = ServiceNowKnowledgeArticleConfiguration.AddMember("IncludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ServiceNowKnowledgeArticleConfiguration_ExcludeAttachmentFilePatterns = ServiceNowKnowledgeArticleConfiguration.AddMember("ExcludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ServiceNowKnowledgeArticleConfiguration_DocumentDataFieldName = ServiceNowKnowledgeArticleConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	ServiceNowKnowledgeArticleConfiguration_DocumentTitleFieldName = ServiceNowKnowledgeArticleConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	ServiceNowKnowledgeArticleConfiguration_FieldMappings = ServiceNowKnowledgeArticleConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	ServiceNowKnowledgeArticleConfiguration_FilterQuery = ServiceNowKnowledgeArticleConfiguration.AddMember("FilterQuery", _ServiceNowKnowledgeArticleFilterQuery)
-
-	ServiceNowServiceCatalogConfiguration_CrawlAttachments = ServiceNowServiceCatalogConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	ServiceNowServiceCatalogConfiguration_IncludeAttachmentFilePatterns = ServiceNowServiceCatalogConfiguration.AddMember("IncludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ServiceNowServiceCatalogConfiguration_ExcludeAttachmentFilePatterns = ServiceNowServiceCatalogConfiguration.AddMember("ExcludeAttachmentFilePatterns", _DataSourceInclusionsExclusionsStrings)
-
-	ServiceNowServiceCatalogConfiguration_DocumentDataFieldName = ServiceNowServiceCatalogConfiguration.AddMember("DocumentDataFieldName", _DataSourceFieldName)
-
-	ServiceNowServiceCatalogConfiguration_DocumentTitleFieldName = ServiceNowServiceCatalogConfiguration.AddMember("DocumentTitleFieldName", _DataSourceFieldName)
-
-	ServiceNowServiceCatalogConfiguration_FieldMappings = ServiceNowServiceCatalogConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	ServiceNowAuthenticationType_HTTP_BASIC = ServiceNowAuthenticationType.AddMember("HTTP_BASIC", smithyprelude.Unit)
-
-	ServiceNowAuthenticationType_OAUTH2 = ServiceNowAuthenticationType.AddMember("OAUTH2", smithyprelude.Unit)
-
-	ServiceNowConfiguration_HostUrl = ServiceNowConfiguration.AddMember("HostUrl", _ServiceNowHostUrl)
-
-	ServiceNowConfiguration_SecretArn = ServiceNowConfiguration.AddMember("SecretArn", _SecretArn)
-
-	ServiceNowConfiguration_ServiceNowBuildVersion = ServiceNowConfiguration.AddMember("ServiceNowBuildVersion", ServiceNowBuildVersionType)
-
-	ServiceNowConfiguration_KnowledgeArticleConfiguration = ServiceNowConfiguration.AddMember("KnowledgeArticleConfiguration", ServiceNowKnowledgeArticleConfiguration)
-
-	ServiceNowConfiguration_ServiceCatalogConfiguration = ServiceNowConfiguration.AddMember("ServiceCatalogConfiguration", ServiceNowServiceCatalogConfiguration)
-
-	ServiceNowConfiguration_AuthenticationType = ServiceNowConfiguration.AddMember("AuthenticationType", ServiceNowAuthenticationType)
-
-	_ExcludeMimeTypesList_member = _ExcludeMimeTypesList.AddMember("member", _MimeType)
-
-	_ExcludeUserAccountsList_member = _ExcludeUserAccountsList.AddMember("member", _UserAccount)
-
-	_ExcludeSharedDrivesList_member = _ExcludeSharedDrivesList.AddMember("member", _SharedDriveId)
-
-	GoogleDriveConfiguration_SecretArn = GoogleDriveConfiguration.AddMember("SecretArn", _SecretArn)
-
-	GoogleDriveConfiguration_InclusionPatterns = GoogleDriveConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	GoogleDriveConfiguration_ExclusionPatterns = GoogleDriveConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	GoogleDriveConfiguration_FieldMappings = GoogleDriveConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GoogleDriveConfiguration_ExcludeMimeTypes = GoogleDriveConfiguration.AddMember("ExcludeMimeTypes", _ExcludeMimeTypesList)
-
-	GoogleDriveConfiguration_ExcludeUserAccounts = GoogleDriveConfiguration.AddMember("ExcludeUserAccounts", _ExcludeUserAccountsList)
-
-	GoogleDriveConfiguration_ExcludeSharedDrives = GoogleDriveConfiguration.AddMember("ExcludeSharedDrives", _ExcludeSharedDrivesList)
-
-	_SeedUrlList_member = _SeedUrlList.AddMember("member", _SeedUrl)
-
-	WebCrawlerMode_HOST_ONLY = WebCrawlerMode.AddMember("HOST_ONLY", smithyprelude.Unit)
-
-	WebCrawlerMode_SUBDOMAINS = WebCrawlerMode.AddMember("SUBDOMAINS", smithyprelude.Unit)
-
-	WebCrawlerMode_EVERYTHING = WebCrawlerMode.AddMember("EVERYTHING", smithyprelude.Unit)
-
-	SeedUrlConfiguration_SeedUrls = SeedUrlConfiguration.AddMember("SeedUrls", _SeedUrlList)
-
-	SeedUrlConfiguration_WebCrawlerMode = SeedUrlConfiguration.AddMember("WebCrawlerMode", WebCrawlerMode)
-
-	_SiteMapsList_member = _SiteMapsList.AddMember("member", _SiteMap)
-
-	SiteMapsConfiguration_SiteMaps = SiteMapsConfiguration.AddMember("SiteMaps", _SiteMapsList)
-
-	Urls_SeedUrlConfiguration = Urls.AddMember("SeedUrlConfiguration", SeedUrlConfiguration)
-
-	Urls_SiteMapsConfiguration = Urls.AddMember("SiteMapsConfiguration", SiteMapsConfiguration)
-
-	WebCrawlerConfiguration_Urls = WebCrawlerConfiguration.AddMember("Urls", Urls)
-
-	WebCrawlerConfiguration_CrawlDepth = WebCrawlerConfiguration.AddMember("CrawlDepth", _CrawlDepth)
-
-	WebCrawlerConfiguration_MaxLinksPerPage = WebCrawlerConfiguration.AddMember("MaxLinksPerPage", _MaxLinksPerPage)
-
-	WebCrawlerConfiguration_MaxContentSizePerPageInMegaBytes = WebCrawlerConfiguration.AddMember("MaxContentSizePerPageInMegaBytes", _MaxContentSizePerPageInMegaBytes)
-
-	WebCrawlerConfiguration_MaxUrlsPerMinuteCrawlRate = WebCrawlerConfiguration.AddMember("MaxUrlsPerMinuteCrawlRate", _MaxUrlsPerMinuteCrawlRate)
-
-	WebCrawlerConfiguration_UrlInclusionPatterns = WebCrawlerConfiguration.AddMember("UrlInclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	WebCrawlerConfiguration_UrlExclusionPatterns = WebCrawlerConfiguration.AddMember("UrlExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	WebCrawlerConfiguration_ProxyConfiguration = WebCrawlerConfiguration.AddMember("ProxyConfiguration", ProxyConfiguration)
-
-	WebCrawlerConfiguration_AuthenticationConfiguration = WebCrawlerConfiguration.AddMember("AuthenticationConfiguration", AuthenticationConfiguration)
-
-	WorkDocsConfiguration_OrganizationId = WorkDocsConfiguration.AddMember("OrganizationId", _OrganizationId)
-
-	WorkDocsConfiguration_CrawlComments = WorkDocsConfiguration.AddMember("CrawlComments", _Boolean)
-
-	WorkDocsConfiguration_UseChangeLog = WorkDocsConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	WorkDocsConfiguration_InclusionPatterns = WorkDocsConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	WorkDocsConfiguration_ExclusionPatterns = WorkDocsConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	WorkDocsConfiguration_FieldMappings = WorkDocsConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	FsxFileSystemType_WINDOWS = FsxFileSystemType.AddMember("WINDOWS", smithyprelude.Unit)
-
-	FsxConfiguration_FileSystemId = FsxConfiguration.AddMember("FileSystemId", _FileSystemId)
-
-	FsxConfiguration_FileSystemType = FsxConfiguration.AddMember("FileSystemType", FsxFileSystemType)
-
-	FsxConfiguration_VpcConfiguration = FsxConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	FsxConfiguration_SecretArn = FsxConfiguration.AddMember("SecretArn", _SecretArn)
-
-	FsxConfiguration_InclusionPatterns = FsxConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	FsxConfiguration_ExclusionPatterns = FsxConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	FsxConfiguration_FieldMappings = FsxConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	SlackEntity_PUBLIC_CHANNEL = SlackEntity.AddMember("PUBLIC_CHANNEL", smithyprelude.Unit)
-
-	SlackEntity_PRIVATE_CHANNEL = SlackEntity.AddMember("PRIVATE_CHANNEL", smithyprelude.Unit)
-
-	SlackEntity_GROUP_MESSAGE = SlackEntity.AddMember("GROUP_MESSAGE", smithyprelude.Unit)
-
-	SlackEntity_DIRECT_MESSAGE = SlackEntity.AddMember("DIRECT_MESSAGE", smithyprelude.Unit)
-
-	_SlackEntityList_member = _SlackEntityList.AddMember("member", SlackEntity)
-
-	_PrivateChannelFilter_member = _PrivateChannelFilter.AddMember("member", _String)
-
-	_PublicChannelFilter_member = _PublicChannelFilter.AddMember("member", _String)
-
-	SlackConfiguration_TeamId = SlackConfiguration.AddMember("TeamId", _TeamId)
-
-	SlackConfiguration_SecretArn = SlackConfiguration.AddMember("SecretArn", _SecretArn)
-
-	SlackConfiguration_VpcConfiguration = SlackConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	SlackConfiguration_SlackEntityList = SlackConfiguration.AddMember("SlackEntityList", _SlackEntityList)
-
-	SlackConfiguration_UseChangeLog = SlackConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	SlackConfiguration_CrawlBotMessage = SlackConfiguration.AddMember("CrawlBotMessage", _Boolean)
-
-	SlackConfiguration_ExcludeArchived = SlackConfiguration.AddMember("ExcludeArchived", _Boolean)
-
-	SlackConfiguration_SinceCrawlDate = SlackConfiguration.AddMember("SinceCrawlDate", _SinceCrawlDate)
-
-	SlackConfiguration_LookBackPeriod = SlackConfiguration.AddMember("LookBackPeriod", _LookBackPeriod)
-
-	SlackConfiguration_PrivateChannelFilter = SlackConfiguration.AddMember("PrivateChannelFilter", _PrivateChannelFilter)
-
-	SlackConfiguration_PublicChannelFilter = SlackConfiguration.AddMember("PublicChannelFilter", _PublicChannelFilter)
-
-	SlackConfiguration_InclusionPatterns = SlackConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	SlackConfiguration_ExclusionPatterns = SlackConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	SlackConfiguration_FieldMappings = SlackConfiguration.AddMember("FieldMappings", _DataSourceToIndexFieldMappingList)
-
-	_FolderIdList_member = _FolderIdList.AddMember("member", _FolderId)
-
-	QuipConfiguration_Domain = QuipConfiguration.AddMember("Domain", _Domain)
-
-	QuipConfiguration_SecretArn = QuipConfiguration.AddMember("SecretArn", _SecretArn)
-
-	QuipConfiguration_CrawlFileComments = QuipConfiguration.AddMember("CrawlFileComments", _Boolean)
-
-	QuipConfiguration_CrawlChatRooms = QuipConfiguration.AddMember("CrawlChatRooms", _Boolean)
-
-	QuipConfiguration_CrawlAttachments = QuipConfiguration.AddMember("CrawlAttachments", _Boolean)
-
-	QuipConfiguration_FolderIds = QuipConfiguration.AddMember("FolderIds", _FolderIdList)
-
-	QuipConfiguration_ThreadFieldMappings = QuipConfiguration.AddMember("ThreadFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	QuipConfiguration_MessageFieldMappings = QuipConfiguration.AddMember("MessageFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	QuipConfiguration_AttachmentFieldMappings = QuipConfiguration.AddMember("AttachmentFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	QuipConfiguration_InclusionPatterns = QuipConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	QuipConfiguration_ExclusionPatterns = QuipConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	QuipConfiguration_VpcConfiguration = QuipConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	_Project_member = _Project.AddMember("member", _String)
-
-	_IssueType_member = _IssueType.AddMember("member", _String)
-
-	_JiraStatus_member = _JiraStatus.AddMember("member", _String)
-
-	IssueSubEntity_COMMENTS = IssueSubEntity.AddMember("COMMENTS", smithyprelude.Unit)
-
-	IssueSubEntity_ATTACHMENTS = IssueSubEntity.AddMember("ATTACHMENTS", smithyprelude.Unit)
-
-	IssueSubEntity_WORKLOGS = IssueSubEntity.AddMember("WORKLOGS", smithyprelude.Unit)
-
-	_IssueSubEntityFilter_member = _IssueSubEntityFilter.AddMember("member", IssueSubEntity)
-
-	JiraConfiguration_JiraAccountUrl = JiraConfiguration.AddMember("JiraAccountUrl", _JiraAccountUrl)
-
-	JiraConfiguration_SecretArn = JiraConfiguration.AddMember("SecretArn", _SecretArn)
-
-	JiraConfiguration_UseChangeLog = JiraConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	JiraConfiguration_Project = JiraConfiguration.AddMember("Project", _Project)
-
-	JiraConfiguration_IssueType = JiraConfiguration.AddMember("IssueType", _IssueType)
-
-	JiraConfiguration_Status = JiraConfiguration.AddMember("Status", _JiraStatus)
-
-	JiraConfiguration_IssueSubEntityFilter = JiraConfiguration.AddMember("IssueSubEntityFilter", _IssueSubEntityFilter)
-
-	JiraConfiguration_AttachmentFieldMappings = JiraConfiguration.AddMember("AttachmentFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	JiraConfiguration_CommentFieldMappings = JiraConfiguration.AddMember("CommentFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	JiraConfiguration_IssueFieldMappings = JiraConfiguration.AddMember("IssueFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	JiraConfiguration_ProjectFieldMappings = JiraConfiguration.AddMember("ProjectFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	JiraConfiguration_WorkLogFieldMappings = JiraConfiguration.AddMember("WorkLogFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	JiraConfiguration_InclusionPatterns = JiraConfiguration.AddMember("InclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	JiraConfiguration_ExclusionPatterns = JiraConfiguration.AddMember("ExclusionPatterns", _DataSourceInclusionsExclusionsStrings)
-
-	JiraConfiguration_VpcConfiguration = JiraConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	SaaSConfiguration_OrganizationName = SaaSConfiguration.AddMember("OrganizationName", _OrganizationName)
-
-	SaaSConfiguration_HostUrl = SaaSConfiguration.AddMember("HostUrl", _Url)
-
-	OnPremiseConfiguration_HostUrl = OnPremiseConfiguration.AddMember("HostUrl", _Url)
-
-	OnPremiseConfiguration_OrganizationName = OnPremiseConfiguration.AddMember("OrganizationName", _OrganizationName)
-
-	OnPremiseConfiguration_SslCertificateS3Path = OnPremiseConfiguration.AddMember("SslCertificateS3Path", S3Path)
-
-	Type_SAAS = Type.AddMember("SAAS", smithyprelude.Unit)
-
-	Type_ON_PREMISE = Type.AddMember("ON_PREMISE", smithyprelude.Unit)
-
-	GitHubDocumentCrawlProperties_CrawlRepositoryDocuments = GitHubDocumentCrawlProperties.AddMember("CrawlRepositoryDocuments", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlIssue = GitHubDocumentCrawlProperties.AddMember("CrawlIssue", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlIssueComment = GitHubDocumentCrawlProperties.AddMember("CrawlIssueComment", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlIssueCommentAttachment = GitHubDocumentCrawlProperties.AddMember("CrawlIssueCommentAttachment", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlPullRequest = GitHubDocumentCrawlProperties.AddMember("CrawlPullRequest", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlPullRequestComment = GitHubDocumentCrawlProperties.AddMember("CrawlPullRequestComment", _Boolean)
-
-	GitHubDocumentCrawlProperties_CrawlPullRequestCommentAttachment = GitHubDocumentCrawlProperties.AddMember("CrawlPullRequestCommentAttachment", _Boolean)
-
-	_RepositoryNames_member = _RepositoryNames.AddMember("member", _RepositoryName)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	GitHubConfiguration_SaaSConfiguration = GitHubConfiguration.AddMember("SaaSConfiguration", SaaSConfiguration)
-
-	GitHubConfiguration_OnPremiseConfiguration = GitHubConfiguration.AddMember("OnPremiseConfiguration", OnPremiseConfiguration)
-
-	GitHubConfiguration_Type = GitHubConfiguration.AddMember("Type", Type)
-
-	GitHubConfiguration_SecretArn = GitHubConfiguration.AddMember("SecretArn", _SecretArn)
-
-	GitHubConfiguration_UseChangeLog = GitHubConfiguration.AddMember("UseChangeLog", _Boolean)
-
-	GitHubConfiguration_GitHubDocumentCrawlProperties = GitHubConfiguration.AddMember("GitHubDocumentCrawlProperties", GitHubDocumentCrawlProperties)
-
-	GitHubConfiguration_RepositoryFilter = GitHubConfiguration.AddMember("RepositoryFilter", _RepositoryNames)
-
-	GitHubConfiguration_InclusionFolderNamePatterns = GitHubConfiguration.AddMember("InclusionFolderNamePatterns", _StringList)
-
-	GitHubConfiguration_InclusionFileTypePatterns = GitHubConfiguration.AddMember("InclusionFileTypePatterns", _StringList)
-
-	GitHubConfiguration_InclusionFileNamePatterns = GitHubConfiguration.AddMember("InclusionFileNamePatterns", _StringList)
-
-	GitHubConfiguration_ExclusionFolderNamePatterns = GitHubConfiguration.AddMember("ExclusionFolderNamePatterns", _StringList)
-
-	GitHubConfiguration_ExclusionFileTypePatterns = GitHubConfiguration.AddMember("ExclusionFileTypePatterns", _StringList)
-
-	GitHubConfiguration_ExclusionFileNamePatterns = GitHubConfiguration.AddMember("ExclusionFileNamePatterns", _StringList)
-
-	GitHubConfiguration_VpcConfiguration = GitHubConfiguration.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	GitHubConfiguration_GitHubRepositoryConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubRepositoryConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubCommitConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubCommitConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubIssueDocumentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubIssueDocumentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubIssueCommentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubIssueCommentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubIssueAttachmentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubIssueAttachmentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubPullRequestCommentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubPullRequestCommentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubPullRequestDocumentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubPullRequestDocumentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	GitHubConfiguration_GitHubPullRequestDocumentAttachmentConfigurationFieldMappings = GitHubConfiguration.AddMember("GitHubPullRequestDocumentAttachmentConfigurationFieldMappings", _DataSourceToIndexFieldMappingList)
-
-	TemplateConfiguration_Template = TemplateConfiguration.AddMember("Template", _Template)
-
-	DataSourceConfiguration_S3Configuration = DataSourceConfiguration.AddMember("S3Configuration", S3DataSourceConfiguration)
-
-	DataSourceConfiguration_SharePointConfiguration = DataSourceConfiguration.AddMember("SharePointConfiguration", SharePointConfiguration)
-
-	DataSourceConfiguration_DatabaseConfiguration = DataSourceConfiguration.AddMember("DatabaseConfiguration", DatabaseConfiguration)
-
-	DataSourceConfiguration_SalesforceConfiguration = DataSourceConfiguration.AddMember("SalesforceConfiguration", SalesforceConfiguration)
-
-	DataSourceConfiguration_OneDriveConfiguration = DataSourceConfiguration.AddMember("OneDriveConfiguration", OneDriveConfiguration)
-
-	DataSourceConfiguration_ServiceNowConfiguration = DataSourceConfiguration.AddMember("ServiceNowConfiguration", ServiceNowConfiguration)
-
-	DataSourceConfiguration_ConfluenceConfiguration = DataSourceConfiguration.AddMember("ConfluenceConfiguration", ConfluenceConfiguration)
-
-	DataSourceConfiguration_GoogleDriveConfiguration = DataSourceConfiguration.AddMember("GoogleDriveConfiguration", GoogleDriveConfiguration)
-
-	DataSourceConfiguration_WebCrawlerConfiguration = DataSourceConfiguration.AddMember("WebCrawlerConfiguration", WebCrawlerConfiguration)
-
-	DataSourceConfiguration_WorkDocsConfiguration = DataSourceConfiguration.AddMember("WorkDocsConfiguration", WorkDocsConfiguration)
-
-	DataSourceConfiguration_FsxConfiguration = DataSourceConfiguration.AddMember("FsxConfiguration", FsxConfiguration)
-
-	DataSourceConfiguration_SlackConfiguration = DataSourceConfiguration.AddMember("SlackConfiguration", SlackConfiguration)
-
-	DataSourceConfiguration_BoxConfiguration = DataSourceConfiguration.AddMember("BoxConfiguration", BoxConfiguration)
-
-	DataSourceConfiguration_QuipConfiguration = DataSourceConfiguration.AddMember("QuipConfiguration", QuipConfiguration)
-
-	DataSourceConfiguration_JiraConfiguration = DataSourceConfiguration.AddMember("JiraConfiguration", JiraConfiguration)
-
-	DataSourceConfiguration_GitHubConfiguration = DataSourceConfiguration.AddMember("GitHubConfiguration", GitHubConfiguration)
-
-	DataSourceConfiguration_AlfrescoConfiguration = DataSourceConfiguration.AddMember("AlfrescoConfiguration", AlfrescoConfiguration)
-
-	DataSourceConfiguration_TemplateConfiguration = DataSourceConfiguration.AddMember("TemplateConfiguration", TemplateConfiguration)
-
-	DataSourceStatus_CREATING = DataSourceStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	DataSourceStatus_DELETING = DataSourceStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	DataSourceStatus_FAILED = DataSourceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DataSourceStatus_UPDATING = DataSourceStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	DataSourceStatus_ACTIVE = DataSourceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DataSourceType_S3 = DataSourceType.AddMember("S3", smithyprelude.Unit)
-
-	DataSourceType_SHAREPOINT = DataSourceType.AddMember("SHAREPOINT", smithyprelude.Unit)
-
-	DataSourceType_DATABASE = DataSourceType.AddMember("DATABASE", smithyprelude.Unit)
-
-	DataSourceType_SALESFORCE = DataSourceType.AddMember("SALESFORCE", smithyprelude.Unit)
-
-	DataSourceType_ONEDRIVE = DataSourceType.AddMember("ONEDRIVE", smithyprelude.Unit)
-
-	DataSourceType_SERVICENOW = DataSourceType.AddMember("SERVICENOW", smithyprelude.Unit)
-
-	DataSourceType_CUSTOM = DataSourceType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	DataSourceType_CONFLUENCE = DataSourceType.AddMember("CONFLUENCE", smithyprelude.Unit)
-
-	DataSourceType_GOOGLEDRIVE = DataSourceType.AddMember("GOOGLEDRIVE", smithyprelude.Unit)
-
-	DataSourceType_WEBCRAWLER = DataSourceType.AddMember("WEBCRAWLER", smithyprelude.Unit)
-
-	DataSourceType_WORKDOCS = DataSourceType.AddMember("WORKDOCS", smithyprelude.Unit)
-
-	DataSourceType_FSX = DataSourceType.AddMember("FSX", smithyprelude.Unit)
-
-	DataSourceType_SLACK = DataSourceType.AddMember("SLACK", smithyprelude.Unit)
-
-	DataSourceType_BOX = DataSourceType.AddMember("BOX", smithyprelude.Unit)
-
-	DataSourceType_QUIP = DataSourceType.AddMember("QUIP", smithyprelude.Unit)
-
-	DataSourceType_JIRA = DataSourceType.AddMember("JIRA", smithyprelude.Unit)
-
-	DataSourceType_GITHUB = DataSourceType.AddMember("GITHUB", smithyprelude.Unit)
-
-	DataSourceType_ALFRESCO = DataSourceType.AddMember("ALFRESCO", smithyprelude.Unit)
-
-	DataSourceType_TEMPLATE = DataSourceType.AddMember("TEMPLATE", smithyprelude.Unit)
-
-	DataSourceSummary_Name = DataSourceSummary.AddMember("Name", _DataSourceName)
-
-	DataSourceSummary_Id = DataSourceSummary.AddMember("Id", _DataSourceId)
-
-	DataSourceSummary_Type = DataSourceSummary.AddMember("Type", DataSourceType)
-
-	DataSourceSummary_CreatedAt = DataSourceSummary.AddMember("CreatedAt", _Timestamp)
-
-	DataSourceSummary_UpdatedAt = DataSourceSummary.AddMember("UpdatedAt", _Timestamp)
-
-	DataSourceSummary_Status = DataSourceSummary.AddMember("Status", DataSourceStatus)
-
-	DataSourceSummary_LanguageCode = DataSourceSummary.AddMember("LanguageCode", _LanguageCode)
-
-	_DataSourceSummaryList_member = _DataSourceSummaryList.AddMember("member", DataSourceSummary)
-
-	DataSourceSyncJobStatus_FAILED = DataSourceSyncJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_SUCCEEDED = DataSourceSyncJobStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_SYNCING = DataSourceSyncJobStatus.AddMember("SYNCING", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_INCOMPLETE = DataSourceSyncJobStatus.AddMember("INCOMPLETE", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_STOPPING = DataSourceSyncJobStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_ABORTED = DataSourceSyncJobStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	DataSourceSyncJobStatus_SYNCING_INDEXING = DataSourceSyncJobStatus.AddMember("SYNCING_INDEXING", smithyprelude.Unit)
-
-	DataSourceSyncJobMetrics_DocumentsAdded = DataSourceSyncJobMetrics.AddMember("DocumentsAdded", _MetricValue)
-
-	DataSourceSyncJobMetrics_DocumentsModified = DataSourceSyncJobMetrics.AddMember("DocumentsModified", _MetricValue)
-
-	DataSourceSyncJobMetrics_DocumentsDeleted = DataSourceSyncJobMetrics.AddMember("DocumentsDeleted", _MetricValue)
-
-	DataSourceSyncJobMetrics_DocumentsFailed = DataSourceSyncJobMetrics.AddMember("DocumentsFailed", _MetricValue)
-
-	DataSourceSyncJobMetrics_DocumentsScanned = DataSourceSyncJobMetrics.AddMember("DocumentsScanned", _MetricValue)
-
-	DataSourceSyncJob_ExecutionId = DataSourceSyncJob.AddMember("ExecutionId", _String)
-
-	DataSourceSyncJob_StartTime = DataSourceSyncJob.AddMember("StartTime", _Timestamp)
-
-	DataSourceSyncJob_EndTime = DataSourceSyncJob.AddMember("EndTime", _Timestamp)
-
-	DataSourceSyncJob_Status = DataSourceSyncJob.AddMember("Status", DataSourceSyncJobStatus)
-
-	DataSourceSyncJob_ErrorMessage = DataSourceSyncJob.AddMember("ErrorMessage", _ErrorMessage)
-
-	DataSourceSyncJob_ErrorCode = DataSourceSyncJob.AddMember("ErrorCode", ErrorCode)
-
-	DataSourceSyncJob_DataSourceErrorCode = DataSourceSyncJob.AddMember("DataSourceErrorCode", _String)
-
-	DataSourceSyncJob_Metrics = DataSourceSyncJob.AddMember("Metrics", DataSourceSyncJobMetrics)
-
-	_DataSourceSyncJobHistoryList_member = _DataSourceSyncJobHistoryList.AddMember("member", DataSourceSyncJob)
-
-	DataSourceSyncJobMetricTarget_DataSourceId = DataSourceSyncJobMetricTarget.AddMember("DataSourceId", _DataSourceId)
-
-	DataSourceSyncJobMetricTarget_DataSourceSyncJobId = DataSourceSyncJobMetricTarget.AddMember("DataSourceSyncJobId", _DataSourceSyncJobId)
-
-	_DisassociateEntityList_member = _DisassociateEntityList.AddMember("member", EntityConfiguration)
-
-	PrincipalType_USER = PrincipalType.AddMember("USER", smithyprelude.Unit)
-
-	PrincipalType_GROUP = PrincipalType.AddMember("GROUP", smithyprelude.Unit)
-
-	ReadAccessType_ALLOW = ReadAccessType.AddMember("ALLOW", smithyprelude.Unit)
-
-	ReadAccessType_DENY = ReadAccessType.AddMember("DENY", smithyprelude.Unit)
-
-	Principal_Name = Principal.AddMember("Name", _PrincipalName)
-
-	Principal_Type = Principal.AddMember("Type", PrincipalType)
-
-	Principal_Access = Principal.AddMember("Access", ReadAccessType)
-
-	Principal_DataSourceId = Principal.AddMember("DataSourceId", _DataSourceId)
-
-	_PrincipalList_member = _PrincipalList.AddMember("member", Principal)
-
-	HierarchicalPrincipal_PrincipalList = HierarchicalPrincipal.AddMember("PrincipalList", _PrincipalList)
-
-	_HierarchicalPrincipalList_member = _HierarchicalPrincipalList.AddMember("member", HierarchicalPrincipal)
-
-	Document_Id = Document.AddMember("Id", _DocumentId)
-
-	Document_Title = Document.AddMember("Title", _Title)
-
-	Document_Blob = Document.AddMember("Blob", _Blob)
-
-	Document_S3Path = Document.AddMember("S3Path", S3Path)
-
-	Document_Attributes = Document.AddMember("Attributes", _DocumentAttributeList)
-
-	Document_AccessControlList = Document.AddMember("AccessControlList", _PrincipalList)
-
-	Document_HierarchicalAccessControlList = Document.AddMember("HierarchicalAccessControlList", _HierarchicalPrincipalList)
-
-	Document_ContentType = Document.AddMember("ContentType", ContentType)
-
-	Document_AccessControlConfigurationId = Document.AddMember("AccessControlConfigurationId", _AccessControlConfigurationId)
-
-	DocumentAttributeValueType_STRING_VALUE = DocumentAttributeValueType.AddMember("STRING_VALUE", smithyprelude.Unit)
-
-	DocumentAttributeValueType_STRING_LIST_VALUE = DocumentAttributeValueType.AddMember("STRING_LIST_VALUE", smithyprelude.Unit)
-
-	DocumentAttributeValueType_LONG_VALUE = DocumentAttributeValueType.AddMember("LONG_VALUE", smithyprelude.Unit)
-
-	DocumentAttributeValueType_DATE_VALUE = DocumentAttributeValueType.AddMember("DATE_VALUE", smithyprelude.Unit)
-
-	_DocumentAttributeValueCountPairList_member = _DocumentAttributeValueCountPairList.AddMember("member", DocumentAttributeValueCountPair)
-
-	FacetResult_DocumentAttributeKey = FacetResult.AddMember("DocumentAttributeKey", _DocumentAttributeKey)
-
-	FacetResult_DocumentAttributeValueType = FacetResult.AddMember("DocumentAttributeValueType", DocumentAttributeValueType)
-
-	FacetResult_DocumentAttributeValueCountPairs = FacetResult.AddMember("DocumentAttributeValueCountPairs", _DocumentAttributeValueCountPairList)
-
-	_FacetResultList_member = _FacetResultList.AddMember("member", FacetResult)
-
-	DocumentAttributeValueCountPair_DocumentAttributeValue = DocumentAttributeValueCountPair.AddMember("DocumentAttributeValue", DocumentAttributeValue)
-
-	DocumentAttributeValueCountPair_Count = DocumentAttributeValueCountPair.AddMember("Count", _Integer)
-
-	DocumentAttributeValueCountPair_FacetResults = DocumentAttributeValueCountPair.AddMember("FacetResults", _FacetResultList)
-
-	_DocumentIdList_member = _DocumentIdList.AddMember("member", _DocumentId)
-
-	DocumentInfo_DocumentId = DocumentInfo.AddMember("DocumentId", _DocumentId)
-
-	DocumentInfo_Attributes = DocumentInfo.AddMember("Attributes", _DocumentAttributeList)
-
-	_DocumentInfoList_member = _DocumentInfoList.AddMember("member", DocumentInfo)
-
-	_DocumentList_member = _DocumentList.AddMember("member", Document)
-
-	Order_ASCENDING = Order.AddMember("ASCENDING", smithyprelude.Unit)
-
-	Order_DESCENDING = Order.AddMember("DESCENDING", smithyprelude.Unit)
-
-	_ValueImportanceMap_key = _ValueImportanceMap.AddMember("key", _ValueImportanceMapKey)
-
-	_ValueImportanceMap_value = _ValueImportanceMap.AddMember("value", _Importance)
-
-	Relevance_Freshness = Relevance.AddMember("Freshness", _DocumentMetadataBoolean)
-
-	Relevance_Importance = Relevance.AddMember("Importance", _Importance)
-
-	Relevance_Duration = Relevance.AddMember("Duration", _Duration)
-
-	Relevance_RankOrder = Relevance.AddMember("RankOrder", Order)
-
-	Relevance_ValueImportanceMap = Relevance.AddMember("ValueImportanceMap", _ValueImportanceMap)
-
-	Search_Facetable = Search.AddMember("Facetable", _Boolean)
-
-	Search_Searchable = Search.AddMember("Searchable", _Boolean)
-
-	Search_Displayable = Search.AddMember("Displayable", _Boolean)
-
-	Search_Sortable = Search.AddMember("Sortable", _Boolean)
-
-	DocumentMetadataConfiguration_Name = DocumentMetadataConfiguration.AddMember("Name", _DocumentMetadataConfigurationName)
-
-	DocumentMetadataConfiguration_Type = DocumentMetadataConfiguration.AddMember("Type", DocumentAttributeValueType)
-
-	DocumentMetadataConfiguration_Relevance = DocumentMetadataConfiguration.AddMember("Relevance", Relevance)
-
-	DocumentMetadataConfiguration_Search = DocumentMetadataConfiguration.AddMember("Search", Search)
-
-	_DocumentMetadataConfigurationList_member = _DocumentMetadataConfigurationList.AddMember("member", DocumentMetadataConfiguration)
-
-	DocumentRelevanceConfiguration_Name = DocumentRelevanceConfiguration.AddMember("Name", _DocumentMetadataConfigurationName)
-
-	DocumentRelevanceConfiguration_Relevance = DocumentRelevanceConfiguration.AddMember("Relevance", Relevance)
-
-	_DocumentRelevanceOverrideConfigurationList_member = _DocumentRelevanceOverrideConfigurationList.AddMember("member", DocumentRelevanceConfiguration)
-
-	DocumentStatus_NOT_FOUND = DocumentStatus.AddMember("NOT_FOUND", smithyprelude.Unit)
-
-	DocumentStatus_PROCESSING = DocumentStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	DocumentStatus_INDEXED = DocumentStatus.AddMember("INDEXED", smithyprelude.Unit)
-
-	DocumentStatus_UPDATED = DocumentStatus.AddMember("UPDATED", smithyprelude.Unit)
-
-	DocumentStatus_FAILED = DocumentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DocumentStatus_UPDATE_FAILED = DocumentStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	Status_DocumentId = Status.AddMember("DocumentId", _DocumentId)
-
-	Status_DocumentStatus = Status.AddMember("DocumentStatus", DocumentStatus)
-
-	Status_FailureCode = Status.AddMember("FailureCode", _String)
-
-	Status_FailureReason = Status.AddMember("FailureReason", _String)
-
-	_DocumentStatusList_member = _DocumentStatusList.AddMember("member", Status)
-
-	EndpointType_HOME = EndpointType.AddMember("HOME", smithyprelude.Unit)
-
-	EntityDisplayData_UserName = EntityDisplayData.AddMember("UserName", _NameType)
-
-	EntityDisplayData_GroupName = EntityDisplayData.AddMember("GroupName", _NameType)
-
-	EntityDisplayData_IdentifiedUserName = EntityDisplayData.AddMember("IdentifiedUserName", _NameType)
-
-	EntityDisplayData_FirstName = EntityDisplayData.AddMember("FirstName", _NameType)
-
-	EntityDisplayData_LastName = EntityDisplayData.AddMember("LastName", _NameType)
-
-	_EntityIdsList_member = _EntityIdsList.AddMember("member", _EntityId)
-
-	Persona_OWNER = Persona.AddMember("OWNER", smithyprelude.Unit)
-
-	Persona_VIEWER = Persona.AddMember("VIEWER", smithyprelude.Unit)
-
-	EntityPersonaConfiguration_EntityId = EntityPersonaConfiguration.AddMember("EntityId", _EntityId)
-
-	EntityPersonaConfiguration_Persona = EntityPersonaConfiguration.AddMember("Persona", Persona)
-
-	_EntityPersonaConfigurationList_member = _EntityPersonaConfigurationList.AddMember("member", EntityPersonaConfiguration)
-
-	UserIdentityConfiguration_IdentityAttributeName = UserIdentityConfiguration.AddMember("IdentityAttributeName", _IdentityAttributeName)
-
-	ExperienceConfiguration_ContentSourceConfiguration = ExperienceConfiguration.AddMember("ContentSourceConfiguration", ContentSourceConfiguration)
-
-	ExperienceConfiguration_UserIdentityConfiguration = ExperienceConfiguration.AddMember("UserIdentityConfiguration", UserIdentityConfiguration)
-
-	ExperienceEndpoint_EndpointType = ExperienceEndpoint.AddMember("EndpointType", EndpointType)
-
-	ExperienceEndpoint_Endpoint = ExperienceEndpoint.AddMember("Endpoint", _Endpoint)
-
-	_ExperienceEndpoints_member = _ExperienceEndpoints.AddMember("member", ExperienceEndpoint)
-
-	ExperienceEntitiesSummary_EntityId = ExperienceEntitiesSummary.AddMember("EntityId", _EntityId)
-
-	ExperienceEntitiesSummary_EntityType = ExperienceEntitiesSummary.AddMember("EntityType", EntityType)
-
-	ExperienceEntitiesSummary_DisplayData = ExperienceEntitiesSummary.AddMember("DisplayData", EntityDisplayData)
-
-	_ExperienceEntitiesSummaryList_member = _ExperienceEntitiesSummaryList.AddMember("member", ExperienceEntitiesSummary)
-
-	ExperienceStatus_CREATING = ExperienceStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ExperienceStatus_ACTIVE = ExperienceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ExperienceStatus_DELETING = ExperienceStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ExperienceStatus_FAILED = ExperienceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ExperiencesSummary_Name = ExperiencesSummary.AddMember("Name", _ExperienceName)
-
-	ExperiencesSummary_Id = ExperiencesSummary.AddMember("Id", _ExperienceId)
-
-	ExperiencesSummary_CreatedAt = ExperiencesSummary.AddMember("CreatedAt", _Timestamp)
-
-	ExperiencesSummary_Status = ExperiencesSummary.AddMember("Status", ExperienceStatus)
-
-	ExperiencesSummary_Endpoints = ExperiencesSummary.AddMember("Endpoints", _ExperienceEndpoints)
-
-	_ExperiencesSummaryList_member = _ExperiencesSummaryList.AddMember("member", ExperiencesSummary)
-
-	_FacetList_member = _FacetList.AddMember("member", Facet)
-
-	Facet_DocumentAttributeKey = Facet.AddMember("DocumentAttributeKey", _DocumentAttributeKey)
-
-	Facet_Facets = Facet.AddMember("Facets", _FacetList)
-
-	Facet_MaxResults = Facet.AddMember("MaxResults", _TopDocumentAttributeValueCountPairsSize)
-
-	_FailedEntityList_member = _FailedEntityList.AddMember("member", FailedEntity)
-
-	FaqFileFormat_CSV = FaqFileFormat.AddMember("CSV", smithyprelude.Unit)
-
-	FaqFileFormat_CSV_WITH_HEADER = FaqFileFormat.AddMember("CSV_WITH_HEADER", smithyprelude.Unit)
-
-	FaqFileFormat_JSON = FaqFileFormat.AddMember("JSON", smithyprelude.Unit)
-
-	FaqStatistics_IndexedQuestionAnswersCount = FaqStatistics.AddMember("IndexedQuestionAnswersCount", _IndexedQuestionAnswersCount)
-
-	FaqStatus_CREATING = FaqStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	FaqStatus_UPDATING = FaqStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	FaqStatus_ACTIVE = FaqStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FaqStatus_DELETING = FaqStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	FaqStatus_FAILED = FaqStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	FaqSummary_Id = FaqSummary.AddMember("Id", _FaqId)
-
-	FaqSummary_Name = FaqSummary.AddMember("Name", _FaqName)
-
-	FaqSummary_Status = FaqSummary.AddMember("Status", FaqStatus)
-
-	FaqSummary_CreatedAt = FaqSummary.AddMember("CreatedAt", _Timestamp)
-
-	FaqSummary_UpdatedAt = FaqSummary.AddMember("UpdatedAt", _Timestamp)
-
-	FaqSummary_FileFormat = FaqSummary.AddMember("FileFormat", FaqFileFormat)
-
-	FaqSummary_LanguageCode = FaqSummary.AddMember("LanguageCode", _LanguageCode)
-
-	_FaqSummaryItems_member = _FaqSummaryItems.AddMember("member", FaqSummary)
-
-	FeaturedDocument_Id = FeaturedDocument.AddMember("Id", _DocumentId)
-
-	_FeaturedDocumentList_member = _FeaturedDocumentList.AddMember("member", FeaturedDocument)
-
-	FeaturedDocumentMissing_Id = FeaturedDocumentMissing.AddMember("Id", _DocumentId)
-
-	_FeaturedDocumentMissingList_member = _FeaturedDocumentMissingList.AddMember("member", FeaturedDocumentMissing)
-
-	FeaturedDocumentWithMetadata_Id = FeaturedDocumentWithMetadata.AddMember("Id", _DocumentId)
-
-	FeaturedDocumentWithMetadata_Title = FeaturedDocumentWithMetadata.AddMember("Title", _String)
-
-	FeaturedDocumentWithMetadata_URI = FeaturedDocumentWithMetadata.AddMember("URI", _Url)
-
-	_FeaturedDocumentWithMetadataList_member = _FeaturedDocumentWithMetadataList.AddMember("member", FeaturedDocumentWithMetadata)
-
-	FeaturedResultsConflictException_Message = FeaturedResultsConflictException.AddMember("Message", _String)
-
-	FeaturedResultsConflictException_ConflictingItems = FeaturedResultsConflictException.AddMember("ConflictingItems", _ConflictingItems)
-
-	QueryResultType_DOCUMENT = QueryResultType.AddMember("DOCUMENT", smithyprelude.Unit)
-
-	QueryResultType_QUESTION_ANSWER = QueryResultType.AddMember("QUESTION_ANSWER", smithyprelude.Unit)
-
-	QueryResultType_ANSWER = QueryResultType.AddMember("ANSWER", smithyprelude.Unit)
-
-	FeaturedResultsItem_Id = FeaturedResultsItem.AddMember("Id", _ResultId)
-
-	FeaturedResultsItem_Type = FeaturedResultsItem.AddMember("Type", QueryResultType)
-
-	FeaturedResultsItem_AdditionalAttributes = FeaturedResultsItem.AddMember("AdditionalAttributes", _AdditionalResultAttributeList)
-
-	FeaturedResultsItem_DocumentId = FeaturedResultsItem.AddMember("DocumentId", _DocumentId)
-
-	FeaturedResultsItem_DocumentTitle = FeaturedResultsItem.AddMember("DocumentTitle", TextWithHighlights)
-
-	FeaturedResultsItem_DocumentExcerpt = FeaturedResultsItem.AddMember("DocumentExcerpt", TextWithHighlights)
-
-	FeaturedResultsItem_DocumentURI = FeaturedResultsItem.AddMember("DocumentURI", _Url)
-
-	FeaturedResultsItem_DocumentAttributes = FeaturedResultsItem.AddMember("DocumentAttributes", _DocumentAttributeList)
-
-	FeaturedResultsItem_FeedbackToken = FeaturedResultsItem.AddMember("FeedbackToken", _FeedbackToken)
-
-	_FeaturedResultsItemList_member = _FeaturedResultsItemList.AddMember("member", FeaturedResultsItem)
-
-	FeaturedResultsSetStatus_ACTIVE = FeaturedResultsSetStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FeaturedResultsSetStatus_INACTIVE = FeaturedResultsSetStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	_QueryTextList_member = _QueryTextList.AddMember("member", _QueryText)
-
-	FeaturedResultsSet_FeaturedResultsSetId = FeaturedResultsSet.AddMember("FeaturedResultsSetId", _FeaturedResultsSetId)
-
-	FeaturedResultsSet_FeaturedResultsSetName = FeaturedResultsSet.AddMember("FeaturedResultsSetName", _FeaturedResultsSetName)
-
-	FeaturedResultsSet_Description = FeaturedResultsSet.AddMember("Description", _FeaturedResultsSetDescription)
-
-	FeaturedResultsSet_Status = FeaturedResultsSet.AddMember("Status", FeaturedResultsSetStatus)
-
-	FeaturedResultsSet_QueryTexts = FeaturedResultsSet.AddMember("QueryTexts", _QueryTextList)
-
-	FeaturedResultsSet_FeaturedDocuments = FeaturedResultsSet.AddMember("FeaturedDocuments", _FeaturedDocumentList)
-
-	FeaturedResultsSet_LastUpdatedTimestamp = FeaturedResultsSet.AddMember("LastUpdatedTimestamp", _Long)
-
-	FeaturedResultsSet_CreationTimestamp = FeaturedResultsSet.AddMember("CreationTimestamp", _Long)
-
-	_FeaturedResultsSetIdList_member = _FeaturedResultsSetIdList.AddMember("member", _FeaturedResultsSetId)
-
-	FeaturedResultsSetSummary_FeaturedResultsSetId = FeaturedResultsSetSummary.AddMember("FeaturedResultsSetId", _FeaturedResultsSetId)
-
-	FeaturedResultsSetSummary_FeaturedResultsSetName = FeaturedResultsSetSummary.AddMember("FeaturedResultsSetName", _FeaturedResultsSetName)
-
-	FeaturedResultsSetSummary_Status = FeaturedResultsSetSummary.AddMember("Status", FeaturedResultsSetStatus)
-
-	FeaturedResultsSetSummary_LastUpdatedTimestamp = FeaturedResultsSetSummary.AddMember("LastUpdatedTimestamp", _Long)
-
-	FeaturedResultsSetSummary_CreationTimestamp = FeaturedResultsSetSummary.AddMember("CreationTimestamp", _Long)
-
-	_FeaturedResultsSetSummaryItems_member = _FeaturedResultsSetSummaryItems.AddMember("member", FeaturedResultsSetSummary)
-
-	MemberGroup_GroupId = MemberGroup.AddMember("GroupId", _GroupId)
-
-	MemberGroup_DataSourceId = MemberGroup.AddMember("DataSourceId", _DataSourceId)
-
-	_MemberGroups_member = _MemberGroups.AddMember("member", MemberGroup)
-
-	MemberUser_UserId = MemberUser.AddMember("UserId", _UserId)
-
-	_MemberUsers_member = _MemberUsers.AddMember("member", MemberUser)
-
-	GroupMembers_MemberGroups = GroupMembers.AddMember("MemberGroups", _MemberGroups)
-
-	GroupMembers_MemberUsers = GroupMembers.AddMember("MemberUsers", _MemberUsers)
-
-	GroupMembers_S3PathforGroupMembers = GroupMembers.AddMember("S3PathforGroupMembers", S3Path)
-
-	PrincipalMappingStatus_FAILED = PrincipalMappingStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	PrincipalMappingStatus_SUCCEEDED = PrincipalMappingStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	PrincipalMappingStatus_PROCESSING = PrincipalMappingStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	PrincipalMappingStatus_DELETING = PrincipalMappingStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	PrincipalMappingStatus_DELETED = PrincipalMappingStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	GroupOrderingIdSummary_Status = GroupOrderingIdSummary.AddMember("Status", PrincipalMappingStatus)
-
-	GroupOrderingIdSummary_LastUpdatedAt = GroupOrderingIdSummary.AddMember("LastUpdatedAt", _Timestamp)
-
-	GroupOrderingIdSummary_ReceivedAt = GroupOrderingIdSummary.AddMember("ReceivedAt", _Timestamp)
-
-	GroupOrderingIdSummary_OrderingId = GroupOrderingIdSummary.AddMember("OrderingId", _PrincipalOrderingId)
-
-	GroupOrderingIdSummary_FailureReason = GroupOrderingIdSummary.AddMember("FailureReason", _FailureReason)
-
-	_GroupOrderingIdSummaries_member = _GroupOrderingIdSummaries.AddMember("member", GroupOrderingIdSummary)
-
-	GroupSummary_GroupId = GroupSummary.AddMember("GroupId", _GroupId)
-
-	GroupSummary_OrderingId = GroupSummary.AddMember("OrderingId", _PrincipalOrderingId)
-
-	IndexEdition_DEVELOPER_EDITION = IndexEdition.AddMember("DEVELOPER_EDITION", smithyprelude.Unit)
-
-	IndexEdition_ENTERPRISE_EDITION = IndexEdition.AddMember("ENTERPRISE_EDITION", smithyprelude.Unit)
-
-	IndexEdition_GEN_AI_ENTERPRISE_EDITION = IndexEdition.AddMember("GEN_AI_ENTERPRISE_EDITION", smithyprelude.Unit)
-
-	IndexStatus_CREATING = IndexStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	IndexStatus_ACTIVE = IndexStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	IndexStatus_DELETING = IndexStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	IndexStatus_FAILED = IndexStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	IndexStatus_UPDATING = IndexStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	IndexStatus_SYSTEM_UPDATING = IndexStatus.AddMember("SYSTEM_UPDATING", smithyprelude.Unit)
-
-	IndexConfigurationSummary_Name = IndexConfigurationSummary.AddMember("Name", _IndexName)
-
-	IndexConfigurationSummary_Id = IndexConfigurationSummary.AddMember("Id", _IndexId)
-
-	IndexConfigurationSummary_Edition = IndexConfigurationSummary.AddMember("Edition", IndexEdition)
-
-	IndexConfigurationSummary_CreatedAt = IndexConfigurationSummary.AddMember("CreatedAt", _Timestamp)
-
-	IndexConfigurationSummary_UpdatedAt = IndexConfigurationSummary.AddMember("UpdatedAt", _Timestamp)
-
-	IndexConfigurationSummary_Status = IndexConfigurationSummary.AddMember("Status", IndexStatus)
-
-	_IndexConfigurationSummaryList_member = _IndexConfigurationSummaryList.AddMember("member", IndexConfigurationSummary)
-
-	TextDocumentStatistics_IndexedTextDocumentsCount = TextDocumentStatistics.AddMember("IndexedTextDocumentsCount", _IndexedTextDocumentsCount)
-
-	TextDocumentStatistics_IndexedTextBytes = TextDocumentStatistics.AddMember("IndexedTextBytes", _IndexedTextBytes)
-
-	IndexStatistics_FaqStatistics = IndexStatistics.AddMember("FaqStatistics", FaqStatistics)
-
-	IndexStatistics_TextDocumentStatistics = IndexStatistics.AddMember("TextDocumentStatistics", TextDocumentStatistics)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	Interval_THIS_MONTH = Interval.AddMember("THIS_MONTH", smithyprelude.Unit)
-
-	Interval_THIS_WEEK = Interval.AddMember("THIS_WEEK", smithyprelude.Unit)
-
-	Interval_ONE_WEEK_AGO = Interval.AddMember("ONE_WEEK_AGO", smithyprelude.Unit)
-
-	Interval_TWO_WEEKS_AGO = Interval.AddMember("TWO_WEEKS_AGO", smithyprelude.Unit)
-
-	Interval_ONE_MONTH_AGO = Interval.AddMember("ONE_MONTH_AGO", smithyprelude.Unit)
-
-	Interval_TWO_MONTHS_AGO = Interval.AddMember("TWO_MONTHS_AGO", smithyprelude.Unit)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _ErrorMessage)
-
-	JsonTokenTypeConfiguration_UserNameAttributeField = JsonTokenTypeConfiguration.AddMember("UserNameAttributeField", _String)
-
-	JsonTokenTypeConfiguration_GroupAttributeField = JsonTokenTypeConfiguration.AddMember("GroupAttributeField", _String)
-
-	KeyLocation_URL = KeyLocation.AddMember("URL", smithyprelude.Unit)
-
-	KeyLocation_SECRET_MANAGER = KeyLocation.AddMember("SECRET_MANAGER", smithyprelude.Unit)
-
-	JwtTokenTypeConfiguration_KeyLocation = JwtTokenTypeConfiguration.AddMember("KeyLocation", KeyLocation)
-
-	JwtTokenTypeConfiguration_URL = JwtTokenTypeConfiguration.AddMember("URL", _Url)
-
-	JwtTokenTypeConfiguration_SecretManagerArn = JwtTokenTypeConfiguration.AddMember("SecretManagerArn", _RoleArn)
-
-	JwtTokenTypeConfiguration_UserNameAttributeField = JwtTokenTypeConfiguration.AddMember("UserNameAttributeField", _UserNameAttributeField)
-
-	JwtTokenTypeConfiguration_GroupAttributeField = JwtTokenTypeConfiguration.AddMember("GroupAttributeField", _GroupAttributeField)
-
-	JwtTokenTypeConfiguration_Issuer = JwtTokenTypeConfiguration.AddMember("Issuer", _Issuer)
-
-	JwtTokenTypeConfiguration_ClaimRegex = JwtTokenTypeConfiguration.AddMember("ClaimRegex", _ClaimRegex)
-
-	_ListOfGroupSummaries_member = _ListOfGroupSummaries.AddMember("member", GroupSummary)
-
-	MetricType_QUERIES_BY_COUNT = MetricType.AddMember("QUERIES_BY_COUNT", smithyprelude.Unit)
-
-	MetricType_QUERIES_BY_ZERO_CLICK_RATE = MetricType.AddMember("QUERIES_BY_ZERO_CLICK_RATE", smithyprelude.Unit)
-
-	MetricType_QUERIES_BY_ZERO_RESULT_RATE = MetricType.AddMember("QUERIES_BY_ZERO_RESULT_RATE", smithyprelude.Unit)
-
-	MetricType_DOCS_BY_CLICK_COUNT = MetricType.AddMember("DOCS_BY_CLICK_COUNT", smithyprelude.Unit)
-
-	MetricType_AGG_QUERY_DOC_METRICS = MetricType.AddMember("AGG_QUERY_DOC_METRICS", smithyprelude.Unit)
-
-	MetricType_TREND_QUERY_DOC_METRICS = MetricType.AddMember("TREND_QUERY_DOC_METRICS", smithyprelude.Unit)
-
-	Mode_ENABLED = Mode.AddMember("ENABLED", smithyprelude.Unit)
-
-	Mode_LEARN_ONLY = Mode.AddMember("LEARN_ONLY", smithyprelude.Unit)
-
-	PersonasSummary_EntityId = PersonasSummary.AddMember("EntityId", _EntityId)
-
-	PersonasSummary_Persona = PersonasSummary.AddMember("Persona", Persona)
-
-	PersonasSummary_CreatedAt = PersonasSummary.AddMember("CreatedAt", _Timestamp)
-
-	PersonasSummary_UpdatedAt = PersonasSummary.AddMember("UpdatedAt", _Timestamp)
-
-	_PersonasSummaryList_member = _PersonasSummaryList.AddMember("member", PersonasSummary)
-
-	QueryResultFormat_TABLE = QueryResultFormat.AddMember("TABLE", smithyprelude.Unit)
-
-	QueryResultFormat_TEXT = QueryResultFormat.AddMember("TEXT", smithyprelude.Unit)
-
-	ScoreConfidence_VERY_HIGH = ScoreConfidence.AddMember("VERY_HIGH", smithyprelude.Unit)
-
-	ScoreConfidence_HIGH = ScoreConfidence.AddMember("HIGH", smithyprelude.Unit)
-
-	ScoreConfidence_MEDIUM = ScoreConfidence.AddMember("MEDIUM", smithyprelude.Unit)
-
-	ScoreConfidence_LOW = ScoreConfidence.AddMember("LOW", smithyprelude.Unit)
-
-	ScoreConfidence_NOT_AVAILABLE = ScoreConfidence.AddMember("NOT_AVAILABLE", smithyprelude.Unit)
-
-	ScoreAttributes_ScoreConfidence = ScoreAttributes.AddMember("ScoreConfidence", ScoreConfidence)
-
-	TableCell_Value = TableCell.AddMember("Value", _String)
-
-	TableCell_TopAnswer = TableCell.AddMember("TopAnswer", _Boolean)
-
-	TableCell_Highlighted = TableCell.AddMember("Highlighted", _Boolean)
-
-	TableCell_Header = TableCell.AddMember("Header", _Boolean)
-
-	_TableCellList_member = _TableCellList.AddMember("member", TableCell)
-
-	TableRow_Cells = TableRow.AddMember("Cells", _TableCellList)
-
-	_TableRowList_member = _TableRowList.AddMember("member", TableRow)
-
-	TableExcerpt_Rows = TableExcerpt.AddMember("Rows", _TableRowList)
-
-	TableExcerpt_TotalNumberOfRows = TableExcerpt.AddMember("TotalNumberOfRows", _Integer)
-
-	QueryResultItem_Id = QueryResultItem.AddMember("Id", _ResultId)
-
-	QueryResultItem_Type = QueryResultItem.AddMember("Type", QueryResultType)
-
-	QueryResultItem_Format = QueryResultItem.AddMember("Format", QueryResultFormat)
-
-	QueryResultItem_AdditionalAttributes = QueryResultItem.AddMember("AdditionalAttributes", _AdditionalResultAttributeList)
-
-	QueryResultItem_DocumentId = QueryResultItem.AddMember("DocumentId", _DocumentId)
-
-	QueryResultItem_DocumentTitle = QueryResultItem.AddMember("DocumentTitle", TextWithHighlights)
-
-	QueryResultItem_DocumentExcerpt = QueryResultItem.AddMember("DocumentExcerpt", TextWithHighlights)
-
-	QueryResultItem_DocumentURI = QueryResultItem.AddMember("DocumentURI", _Url)
-
-	QueryResultItem_DocumentAttributes = QueryResultItem.AddMember("DocumentAttributes", _DocumentAttributeList)
-
-	QueryResultItem_ScoreAttributes = QueryResultItem.AddMember("ScoreAttributes", ScoreAttributes)
-
-	QueryResultItem_FeedbackToken = QueryResultItem.AddMember("FeedbackToken", _FeedbackToken)
-
-	QueryResultItem_TableExcerpt = QueryResultItem.AddMember("TableExcerpt", TableExcerpt)
-
-	QueryResultItem_CollapsedResultDetail = QueryResultItem.AddMember("CollapsedResultDetail", CollapsedResultDetail)
-
-	_QueryResultItemList_member = _QueryResultItemList.AddMember("member", QueryResultItem)
-
-	QuerySuggestionsBlockListStatus_ACTIVE = QuerySuggestionsBlockListStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListStatus_CREATING = QuerySuggestionsBlockListStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListStatus_DELETING = QuerySuggestionsBlockListStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListStatus_UPDATING = QuerySuggestionsBlockListStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListStatus_ACTIVE_BUT_UPDATE_FAILED = QuerySuggestionsBlockListStatus.AddMember("ACTIVE_BUT_UPDATE_FAILED", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListStatus_FAILED = QuerySuggestionsBlockListStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	QuerySuggestionsBlockListSummary_Id = QuerySuggestionsBlockListSummary.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	QuerySuggestionsBlockListSummary_Name = QuerySuggestionsBlockListSummary.AddMember("Name", _QuerySuggestionsBlockListName)
-
-	QuerySuggestionsBlockListSummary_Status = QuerySuggestionsBlockListSummary.AddMember("Status", QuerySuggestionsBlockListStatus)
-
-	QuerySuggestionsBlockListSummary_CreatedAt = QuerySuggestionsBlockListSummary.AddMember("CreatedAt", _Timestamp)
-
-	QuerySuggestionsBlockListSummary_UpdatedAt = QuerySuggestionsBlockListSummary.AddMember("UpdatedAt", _Timestamp)
-
-	QuerySuggestionsBlockListSummary_ItemCount = QuerySuggestionsBlockListSummary.AddMember("ItemCount", _Integer)
-
-	_QuerySuggestionsBlockListSummaryItems_member = _QuerySuggestionsBlockListSummaryItems.AddMember("member", QuerySuggestionsBlockListSummary)
-
-	QuerySuggestionsStatus_ACTIVE = QuerySuggestionsStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	QuerySuggestionsStatus_UPDATING = QuerySuggestionsStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	RelevanceType_RELEVANT = RelevanceType.AddMember("RELEVANT", smithyprelude.Unit)
-
-	RelevanceType_NOT_RELEVANT = RelevanceType.AddMember("NOT_RELEVANT", smithyprelude.Unit)
-
-	RelevanceFeedback_ResultId = RelevanceFeedback.AddMember("ResultId", _ResultId)
-
-	RelevanceFeedback_RelevanceValue = RelevanceFeedback.AddMember("RelevanceValue", RelevanceType)
-
-	_RelevanceFeedbackList_member = _RelevanceFeedbackList.AddMember("member", RelevanceFeedback)
-
-	ResourceAlreadyExistException_Message = ResourceAlreadyExistException.AddMember("Message", _ErrorMessage)
-
-	ResourceInUseException_Message = ResourceInUseException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceUnavailableException_Message = ResourceUnavailableException.AddMember("Message", _ErrorMessage)
-
-	RetrieveResultItem_Id = RetrieveResultItem.AddMember("Id", _ResultId)
-
-	RetrieveResultItem_DocumentId = RetrieveResultItem.AddMember("DocumentId", _DocumentId)
-
-	RetrieveResultItem_DocumentTitle = RetrieveResultItem.AddMember("DocumentTitle", _DocumentTitle)
-
-	RetrieveResultItem_Content = RetrieveResultItem.AddMember("Content", _Content)
-
-	RetrieveResultItem_DocumentURI = RetrieveResultItem.AddMember("DocumentURI", _Url)
-
-	RetrieveResultItem_DocumentAttributes = RetrieveResultItem.AddMember("DocumentAttributes", _DocumentAttributeList)
-
-	RetrieveResultItem_ScoreAttributes = RetrieveResultItem.AddMember("ScoreAttributes", ScoreAttributes)
-
-	_RetrieveResultItemList_member = _RetrieveResultItemList.AddMember("member", RetrieveResultItem)
-
-	ServerSideEncryptionConfiguration_KmsKeyId = ServerSideEncryptionConfiguration.AddMember("KmsKeyId", _KmsKeyId)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	_SnapshotsDataHeaderFields_member = _SnapshotsDataHeaderFields.AddMember("member", _String)
-
-	_SnapshotsDataRecord_member = _SnapshotsDataRecord.AddMember("member", _String)
-
-	_SnapshotsDataRecords_member = _SnapshotsDataRecords.AddMember("member", _SnapshotsDataRecord)
-
-	SourceDocument_DocumentId = SourceDocument.AddMember("DocumentId", _String)
-
-	SourceDocument_SuggestionAttributes = SourceDocument.AddMember("SuggestionAttributes", _DocumentAttributeKeyList)
-
-	SourceDocument_AdditionalAttributes = SourceDocument.AddMember("AdditionalAttributes", _DocumentAttributeList)
-
-	_SourceDocuments_member = _SourceDocuments.AddMember("member", SourceDocument)
-
-	SpellCorrectedQuery_SuggestedQueryText = SpellCorrectedQuery.AddMember("SuggestedQueryText", _SuggestedQueryText)
-
-	SpellCorrectedQuery_Corrections = SpellCorrectedQuery.AddMember("Corrections", _CorrectionList)
-
-	_SpellCorrectedQueryList_member = _SpellCorrectedQueryList.AddMember("member", SpellCorrectedQuery)
-
-	SpellCorrectionConfiguration_IncludeQuerySpellCheckSuggestions = SpellCorrectionConfiguration.AddMember("IncludeQuerySpellCheckSuggestions", _Boolean)
-
-	SuggestionHighlight_BeginOffset = SuggestionHighlight.AddMember("BeginOffset", _Integer)
-
-	SuggestionHighlight_EndOffset = SuggestionHighlight.AddMember("EndOffset", _Integer)
-
-	_SuggestionHighlightList_member = _SuggestionHighlightList.AddMember("member", SuggestionHighlight)
-
-	SuggestionTextWithHighlights_Text = SuggestionTextWithHighlights.AddMember("Text", _String)
-
-	SuggestionTextWithHighlights_Highlights = SuggestionTextWithHighlights.AddMember("Highlights", _SuggestionHighlightList)
-
-	SuggestionValue_Text = SuggestionValue.AddMember("Text", SuggestionTextWithHighlights)
-
-	Suggestion_Id = Suggestion.AddMember("Id", _ResultId)
-
-	Suggestion_Value = Suggestion.AddMember("Value", SuggestionValue)
-
-	Suggestion_SourceDocuments = Suggestion.AddMember("SourceDocuments", _SourceDocuments)
-
-	_SuggestionList_member = _SuggestionList.AddMember("member", Suggestion)
-
-	SuggestionType_QUERY = SuggestionType.AddMember("QUERY", smithyprelude.Unit)
-
-	SuggestionType_DOCUMENT_ATTRIBUTES = SuggestionType.AddMember("DOCUMENT_ATTRIBUTES", smithyprelude.Unit)
-
-	_SuggestionTypes_member = _SuggestionTypes.AddMember("member", SuggestionType)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThesaurusStatus_CREATING = ThesaurusStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ThesaurusStatus_ACTIVE = ThesaurusStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ThesaurusStatus_DELETING = ThesaurusStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ThesaurusStatus_UPDATING = ThesaurusStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ThesaurusStatus_ACTIVE_BUT_UPDATE_FAILED = ThesaurusStatus.AddMember("ACTIVE_BUT_UPDATE_FAILED", smithyprelude.Unit)
-
-	ThesaurusStatus_FAILED = ThesaurusStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ThesaurusSummary_Id = ThesaurusSummary.AddMember("Id", _ThesaurusId)
-
-	ThesaurusSummary_Name = ThesaurusSummary.AddMember("Name", _ThesaurusName)
-
-	ThesaurusSummary_Status = ThesaurusSummary.AddMember("Status", ThesaurusStatus)
-
-	ThesaurusSummary_CreatedAt = ThesaurusSummary.AddMember("CreatedAt", _Timestamp)
-
-	ThesaurusSummary_UpdatedAt = ThesaurusSummary.AddMember("UpdatedAt", _Timestamp)
-
-	_ThesaurusSummaryItems_member = _ThesaurusSummaryItems.AddMember("member", ThesaurusSummary)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	TimeRange_StartTime = TimeRange.AddMember("StartTime", _Timestamp)
-
-	TimeRange_EndTime = TimeRange.AddMember("EndTime", _Timestamp)
-
-	UserContextPolicy_ATTRIBUTE_FILTER = UserContextPolicy.AddMember("ATTRIBUTE_FILTER", smithyprelude.Unit)
-
-	UserContextPolicy_USER_TOKEN = UserContextPolicy.AddMember("USER_TOKEN", smithyprelude.Unit)
-
-	UserGroupResolutionMode_AWS_SSO = UserGroupResolutionMode.AddMember("AWS_SSO", smithyprelude.Unit)
-
-	UserGroupResolutionMode_NONE = UserGroupResolutionMode.AddMember("NONE", smithyprelude.Unit)
-
-	UserGroupResolutionConfiguration_UserGroupResolutionMode = UserGroupResolutionConfiguration.AddMember("UserGroupResolutionMode", UserGroupResolutionMode)
-
-	UserTokenConfiguration_JwtTokenTypeConfiguration = UserTokenConfiguration.AddMember("JwtTokenTypeConfiguration", JwtTokenTypeConfiguration)
-
-	UserTokenConfiguration_JsonTokenTypeConfiguration = UserTokenConfiguration.AddMember("JsonTokenTypeConfiguration", JsonTokenTypeConfiguration)
-
-	_UserTokenConfigurationList_member = _UserTokenConfigurationList.AddMember("member", UserTokenConfiguration)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	WarningCode_QUERY_LANGUAGE_INVALID_SYNTAX = WarningCode.AddMember("QUERY_LANGUAGE_INVALID_SYNTAX", smithyprelude.Unit)
-
-	Warning_Message = Warning.AddMember("Message", _WarningMessage)
-
-	Warning_Code = Warning.AddMember("Code", WarningCode)
-
-	_WarningList_member = _WarningList.AddMember("member", Warning)
-
-	AssociateEntitiesToExperienceRequest_Id = AssociateEntitiesToExperienceRequest.AddMember("Id", _ExperienceId)
-
-	AssociateEntitiesToExperienceRequest_IndexId = AssociateEntitiesToExperienceRequest.AddMember("IndexId", _IndexId)
-
-	AssociateEntitiesToExperienceRequest_EntityList = AssociateEntitiesToExperienceRequest.AddMember("EntityList", _AssociateEntityList)
-
-	AssociateEntitiesToExperienceResponse_FailedEntityList = AssociateEntitiesToExperienceResponse.AddMember("FailedEntityList", _AssociateEntitiesToExperienceFailedEntityList)
-
-	AssociatePersonasToEntitiesRequest_Id = AssociatePersonasToEntitiesRequest.AddMember("Id", _ExperienceId)
-
-	AssociatePersonasToEntitiesRequest_IndexId = AssociatePersonasToEntitiesRequest.AddMember("IndexId", _IndexId)
-
-	AssociatePersonasToEntitiesRequest_Personas = AssociatePersonasToEntitiesRequest.AddMember("Personas", _EntityPersonaConfigurationList)
-
-	AssociatePersonasToEntitiesResponse_FailedEntityList = AssociatePersonasToEntitiesResponse.AddMember("FailedEntityList", _FailedEntityList)
-
-	BatchDeleteDocumentRequest_IndexId = BatchDeleteDocumentRequest.AddMember("IndexId", _IndexId)
-
-	BatchDeleteDocumentRequest_DocumentIdList = BatchDeleteDocumentRequest.AddMember("DocumentIdList", _DocumentIdList)
-
-	BatchDeleteDocumentRequest_DataSourceSyncJobMetricTarget = BatchDeleteDocumentRequest.AddMember("DataSourceSyncJobMetricTarget", DataSourceSyncJobMetricTarget)
-
-	BatchDeleteDocumentResponse_FailedDocuments = BatchDeleteDocumentResponse.AddMember("FailedDocuments", _BatchDeleteDocumentResponseFailedDocuments)
-
-	BatchDeleteFeaturedResultsSetRequest_IndexId = BatchDeleteFeaturedResultsSetRequest.AddMember("IndexId", _IndexId)
-
-	BatchDeleteFeaturedResultsSetRequest_FeaturedResultsSetIds = BatchDeleteFeaturedResultsSetRequest.AddMember("FeaturedResultsSetIds", _FeaturedResultsSetIdList)
-
-	BatchDeleteFeaturedResultsSetResponse_Errors = BatchDeleteFeaturedResultsSetResponse.AddMember("Errors", _BatchDeleteFeaturedResultsSetErrors)
-
-	BatchGetDocumentStatusRequest_IndexId = BatchGetDocumentStatusRequest.AddMember("IndexId", _IndexId)
-
-	BatchGetDocumentStatusRequest_DocumentInfoList = BatchGetDocumentStatusRequest.AddMember("DocumentInfoList", _DocumentInfoList)
-
-	BatchGetDocumentStatusResponse_Errors = BatchGetDocumentStatusResponse.AddMember("Errors", _BatchGetDocumentStatusResponseErrors)
-
-	BatchGetDocumentStatusResponse_DocumentStatusList = BatchGetDocumentStatusResponse.AddMember("DocumentStatusList", _DocumentStatusList)
-
-	BatchPutDocumentRequest_IndexId = BatchPutDocumentRequest.AddMember("IndexId", _IndexId)
-
-	BatchPutDocumentRequest_RoleArn = BatchPutDocumentRequest.AddMember("RoleArn", _RoleArn)
-
-	BatchPutDocumentRequest_Documents = BatchPutDocumentRequest.AddMember("Documents", _DocumentList)
-
-	BatchPutDocumentRequest_CustomDocumentEnrichmentConfiguration = BatchPutDocumentRequest.AddMember("CustomDocumentEnrichmentConfiguration", CustomDocumentEnrichmentConfiguration)
-
-	BatchPutDocumentResponse_FailedDocuments = BatchPutDocumentResponse.AddMember("FailedDocuments", _BatchPutDocumentResponseFailedDocuments)
-
-	ClearQuerySuggestionsRequest_IndexId = ClearQuerySuggestionsRequest.AddMember("IndexId", _IndexId)
-
-	CreateAccessControlConfigurationRequest_IndexId = CreateAccessControlConfigurationRequest.AddMember("IndexId", _IndexId)
-
-	CreateAccessControlConfigurationRequest_Name = CreateAccessControlConfigurationRequest.AddMember("Name", _AccessControlConfigurationName)
-
-	CreateAccessControlConfigurationRequest_Description = CreateAccessControlConfigurationRequest.AddMember("Description", _Description)
-
-	CreateAccessControlConfigurationRequest_AccessControlList = CreateAccessControlConfigurationRequest.AddMember("AccessControlList", _PrincipalList)
-
-	CreateAccessControlConfigurationRequest_HierarchicalAccessControlList = CreateAccessControlConfigurationRequest.AddMember("HierarchicalAccessControlList", _HierarchicalPrincipalList)
-
-	CreateAccessControlConfigurationRequest_ClientToken = CreateAccessControlConfigurationRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateAccessControlConfigurationResponse_Id = CreateAccessControlConfigurationResponse.AddMember("Id", _AccessControlConfigurationId)
-
-	CreateDataSourceRequest_Name = CreateDataSourceRequest.AddMember("Name", _DataSourceName)
-
-	CreateDataSourceRequest_IndexId = CreateDataSourceRequest.AddMember("IndexId", _IndexId)
-
-	CreateDataSourceRequest_Type = CreateDataSourceRequest.AddMember("Type", DataSourceType)
-
-	CreateDataSourceRequest_Configuration = CreateDataSourceRequest.AddMember("Configuration", DataSourceConfiguration)
-
-	CreateDataSourceRequest_VpcConfiguration = CreateDataSourceRequest.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	CreateDataSourceRequest_Description = CreateDataSourceRequest.AddMember("Description", _Description)
-
-	CreateDataSourceRequest_Schedule = CreateDataSourceRequest.AddMember("Schedule", _ScanSchedule)
-
-	CreateDataSourceRequest_RoleArn = CreateDataSourceRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateDataSourceRequest_Tags = CreateDataSourceRequest.AddMember("Tags", _TagList)
-
-	CreateDataSourceRequest_ClientToken = CreateDataSourceRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateDataSourceRequest_LanguageCode = CreateDataSourceRequest.AddMember("LanguageCode", _LanguageCode)
-
-	CreateDataSourceRequest_CustomDocumentEnrichmentConfiguration = CreateDataSourceRequest.AddMember("CustomDocumentEnrichmentConfiguration", CustomDocumentEnrichmentConfiguration)
-
-	CreateDataSourceResponse_Id = CreateDataSourceResponse.AddMember("Id", _DataSourceId)
-
-	CreateExperienceRequest_Name = CreateExperienceRequest.AddMember("Name", _ExperienceName)
-
-	CreateExperienceRequest_IndexId = CreateExperienceRequest.AddMember("IndexId", _IndexId)
-
-	CreateExperienceRequest_RoleArn = CreateExperienceRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateExperienceRequest_Configuration = CreateExperienceRequest.AddMember("Configuration", ExperienceConfiguration)
-
-	CreateExperienceRequest_Description = CreateExperienceRequest.AddMember("Description", _Description)
-
-	CreateExperienceRequest_ClientToken = CreateExperienceRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateExperienceResponse_Id = CreateExperienceResponse.AddMember("Id", _ExperienceId)
-
-	CreateFaqRequest_IndexId = CreateFaqRequest.AddMember("IndexId", _IndexId)
-
-	CreateFaqRequest_Name = CreateFaqRequest.AddMember("Name", _FaqName)
-
-	CreateFaqRequest_Description = CreateFaqRequest.AddMember("Description", _Description)
-
-	CreateFaqRequest_S3Path = CreateFaqRequest.AddMember("S3Path", S3Path)
-
-	CreateFaqRequest_RoleArn = CreateFaqRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateFaqRequest_Tags = CreateFaqRequest.AddMember("Tags", _TagList)
-
-	CreateFaqRequest_FileFormat = CreateFaqRequest.AddMember("FileFormat", FaqFileFormat)
-
-	CreateFaqRequest_ClientToken = CreateFaqRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateFaqRequest_LanguageCode = CreateFaqRequest.AddMember("LanguageCode", _LanguageCode)
-
-	CreateFaqResponse_Id = CreateFaqResponse.AddMember("Id", _FaqId)
-
-	CreateFeaturedResultsSetRequest_IndexId = CreateFeaturedResultsSetRequest.AddMember("IndexId", _IndexId)
-
-	CreateFeaturedResultsSetRequest_FeaturedResultsSetName = CreateFeaturedResultsSetRequest.AddMember("FeaturedResultsSetName", _FeaturedResultsSetName)
-
-	CreateFeaturedResultsSetRequest_Description = CreateFeaturedResultsSetRequest.AddMember("Description", _FeaturedResultsSetDescription)
-
-	CreateFeaturedResultsSetRequest_ClientToken = CreateFeaturedResultsSetRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateFeaturedResultsSetRequest_Status = CreateFeaturedResultsSetRequest.AddMember("Status", FeaturedResultsSetStatus)
-
-	CreateFeaturedResultsSetRequest_QueryTexts = CreateFeaturedResultsSetRequest.AddMember("QueryTexts", _QueryTextList)
-
-	CreateFeaturedResultsSetRequest_FeaturedDocuments = CreateFeaturedResultsSetRequest.AddMember("FeaturedDocuments", _FeaturedDocumentList)
-
-	CreateFeaturedResultsSetRequest_Tags = CreateFeaturedResultsSetRequest.AddMember("Tags", _TagList)
-
-	CreateFeaturedResultsSetResponse_FeaturedResultsSet = CreateFeaturedResultsSetResponse.AddMember("FeaturedResultsSet", FeaturedResultsSet)
-
-	CreateIndexRequest_Name = CreateIndexRequest.AddMember("Name", _IndexName)
-
-	CreateIndexRequest_Edition = CreateIndexRequest.AddMember("Edition", IndexEdition)
-
-	CreateIndexRequest_RoleArn = CreateIndexRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateIndexRequest_ServerSideEncryptionConfiguration = CreateIndexRequest.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	CreateIndexRequest_Description = CreateIndexRequest.AddMember("Description", _Description)
-
-	CreateIndexRequest_ClientToken = CreateIndexRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateIndexRequest_Tags = CreateIndexRequest.AddMember("Tags", _TagList)
-
-	CreateIndexRequest_UserTokenConfigurations = CreateIndexRequest.AddMember("UserTokenConfigurations", _UserTokenConfigurationList)
-
-	CreateIndexRequest_UserContextPolicy = CreateIndexRequest.AddMember("UserContextPolicy", UserContextPolicy)
-
-	CreateIndexRequest_UserGroupResolutionConfiguration = CreateIndexRequest.AddMember("UserGroupResolutionConfiguration", UserGroupResolutionConfiguration)
-
-	CreateIndexResponse_Id = CreateIndexResponse.AddMember("Id", _IndexId)
-
-	CreateQuerySuggestionsBlockListRequest_IndexId = CreateQuerySuggestionsBlockListRequest.AddMember("IndexId", _IndexId)
-
-	CreateQuerySuggestionsBlockListRequest_Name = CreateQuerySuggestionsBlockListRequest.AddMember("Name", _QuerySuggestionsBlockListName)
-
-	CreateQuerySuggestionsBlockListRequest_Description = CreateQuerySuggestionsBlockListRequest.AddMember("Description", _Description)
-
-	CreateQuerySuggestionsBlockListRequest_SourceS3Path = CreateQuerySuggestionsBlockListRequest.AddMember("SourceS3Path", S3Path)
-
-	CreateQuerySuggestionsBlockListRequest_ClientToken = CreateQuerySuggestionsBlockListRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateQuerySuggestionsBlockListRequest_RoleArn = CreateQuerySuggestionsBlockListRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateQuerySuggestionsBlockListRequest_Tags = CreateQuerySuggestionsBlockListRequest.AddMember("Tags", _TagList)
-
-	CreateQuerySuggestionsBlockListResponse_Id = CreateQuerySuggestionsBlockListResponse.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	CreateThesaurusRequest_IndexId = CreateThesaurusRequest.AddMember("IndexId", _IndexId)
-
-	CreateThesaurusRequest_Name = CreateThesaurusRequest.AddMember("Name", _ThesaurusName)
-
-	CreateThesaurusRequest_Description = CreateThesaurusRequest.AddMember("Description", _Description)
-
-	CreateThesaurusRequest_RoleArn = CreateThesaurusRequest.AddMember("RoleArn", _RoleArn)
-
-	CreateThesaurusRequest_Tags = CreateThesaurusRequest.AddMember("Tags", _TagList)
-
-	CreateThesaurusRequest_SourceS3Path = CreateThesaurusRequest.AddMember("SourceS3Path", S3Path)
-
-	CreateThesaurusRequest_ClientToken = CreateThesaurusRequest.AddMember("ClientToken", _ClientTokenName)
-
-	CreateThesaurusResponse_Id = CreateThesaurusResponse.AddMember("Id", _ThesaurusId)
-
-	DeleteAccessControlConfigurationRequest_IndexId = DeleteAccessControlConfigurationRequest.AddMember("IndexId", _IndexId)
-
-	DeleteAccessControlConfigurationRequest_Id = DeleteAccessControlConfigurationRequest.AddMember("Id", _AccessControlConfigurationId)
-
-	DeleteDataSourceRequest_Id = DeleteDataSourceRequest.AddMember("Id", _DataSourceId)
-
-	DeleteDataSourceRequest_IndexId = DeleteDataSourceRequest.AddMember("IndexId", _IndexId)
-
-	DeleteExperienceRequest_Id = DeleteExperienceRequest.AddMember("Id", _ExperienceId)
-
-	DeleteExperienceRequest_IndexId = DeleteExperienceRequest.AddMember("IndexId", _IndexId)
-
-	DeleteFaqRequest_Id = DeleteFaqRequest.AddMember("Id", _FaqId)
-
-	DeleteFaqRequest_IndexId = DeleteFaqRequest.AddMember("IndexId", _IndexId)
-
-	DeleteIndexRequest_Id = DeleteIndexRequest.AddMember("Id", _IndexId)
-
-	DeletePrincipalMappingRequest_IndexId = DeletePrincipalMappingRequest.AddMember("IndexId", _IndexId)
-
-	DeletePrincipalMappingRequest_DataSourceId = DeletePrincipalMappingRequest.AddMember("DataSourceId", _DataSourceId)
-
-	DeletePrincipalMappingRequest_GroupId = DeletePrincipalMappingRequest.AddMember("GroupId", _GroupId)
-
-	DeletePrincipalMappingRequest_OrderingId = DeletePrincipalMappingRequest.AddMember("OrderingId", _PrincipalOrderingId)
-
-	DeleteQuerySuggestionsBlockListRequest_IndexId = DeleteQuerySuggestionsBlockListRequest.AddMember("IndexId", _IndexId)
-
-	DeleteQuerySuggestionsBlockListRequest_Id = DeleteQuerySuggestionsBlockListRequest.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	DeleteThesaurusRequest_Id = DeleteThesaurusRequest.AddMember("Id", _ThesaurusId)
-
-	DeleteThesaurusRequest_IndexId = DeleteThesaurusRequest.AddMember("IndexId", _IndexId)
-
-	DescribeAccessControlConfigurationRequest_IndexId = DescribeAccessControlConfigurationRequest.AddMember("IndexId", _IndexId)
-
-	DescribeAccessControlConfigurationRequest_Id = DescribeAccessControlConfigurationRequest.AddMember("Id", _AccessControlConfigurationId)
-
-	DescribeAccessControlConfigurationResponse_Name = DescribeAccessControlConfigurationResponse.AddMember("Name", _AccessControlConfigurationName)
-
-	DescribeAccessControlConfigurationResponse_Description = DescribeAccessControlConfigurationResponse.AddMember("Description", _Description)
-
-	DescribeAccessControlConfigurationResponse_ErrorMessage = DescribeAccessControlConfigurationResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeAccessControlConfigurationResponse_AccessControlList = DescribeAccessControlConfigurationResponse.AddMember("AccessControlList", _PrincipalList)
-
-	DescribeAccessControlConfigurationResponse_HierarchicalAccessControlList = DescribeAccessControlConfigurationResponse.AddMember("HierarchicalAccessControlList", _HierarchicalPrincipalList)
-
-	DescribeDataSourceRequest_Id = DescribeDataSourceRequest.AddMember("Id", _DataSourceId)
-
-	DescribeDataSourceRequest_IndexId = DescribeDataSourceRequest.AddMember("IndexId", _IndexId)
-
-	DescribeDataSourceResponse_Id = DescribeDataSourceResponse.AddMember("Id", _DataSourceId)
-
-	DescribeDataSourceResponse_IndexId = DescribeDataSourceResponse.AddMember("IndexId", _IndexId)
-
-	DescribeDataSourceResponse_Name = DescribeDataSourceResponse.AddMember("Name", _DataSourceName)
-
-	DescribeDataSourceResponse_Type = DescribeDataSourceResponse.AddMember("Type", DataSourceType)
-
-	DescribeDataSourceResponse_Configuration = DescribeDataSourceResponse.AddMember("Configuration", DataSourceConfiguration)
-
-	DescribeDataSourceResponse_VpcConfiguration = DescribeDataSourceResponse.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	DescribeDataSourceResponse_CreatedAt = DescribeDataSourceResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeDataSourceResponse_UpdatedAt = DescribeDataSourceResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeDataSourceResponse_Description = DescribeDataSourceResponse.AddMember("Description", _Description)
-
-	DescribeDataSourceResponse_Status = DescribeDataSourceResponse.AddMember("Status", DataSourceStatus)
-
-	DescribeDataSourceResponse_Schedule = DescribeDataSourceResponse.AddMember("Schedule", _ScanSchedule)
-
-	DescribeDataSourceResponse_RoleArn = DescribeDataSourceResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeDataSourceResponse_ErrorMessage = DescribeDataSourceResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeDataSourceResponse_LanguageCode = DescribeDataSourceResponse.AddMember("LanguageCode", _LanguageCode)
-
-	DescribeDataSourceResponse_CustomDocumentEnrichmentConfiguration = DescribeDataSourceResponse.AddMember("CustomDocumentEnrichmentConfiguration", CustomDocumentEnrichmentConfiguration)
-
-	DescribeExperienceRequest_Id = DescribeExperienceRequest.AddMember("Id", _ExperienceId)
-
-	DescribeExperienceRequest_IndexId = DescribeExperienceRequest.AddMember("IndexId", _IndexId)
-
-	DescribeExperienceResponse_Id = DescribeExperienceResponse.AddMember("Id", _ExperienceId)
-
-	DescribeExperienceResponse_IndexId = DescribeExperienceResponse.AddMember("IndexId", _IndexId)
-
-	DescribeExperienceResponse_Name = DescribeExperienceResponse.AddMember("Name", _ExperienceName)
-
-	DescribeExperienceResponse_Endpoints = DescribeExperienceResponse.AddMember("Endpoints", _ExperienceEndpoints)
-
-	DescribeExperienceResponse_Configuration = DescribeExperienceResponse.AddMember("Configuration", ExperienceConfiguration)
-
-	DescribeExperienceResponse_CreatedAt = DescribeExperienceResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeExperienceResponse_UpdatedAt = DescribeExperienceResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeExperienceResponse_Description = DescribeExperienceResponse.AddMember("Description", _Description)
-
-	DescribeExperienceResponse_Status = DescribeExperienceResponse.AddMember("Status", ExperienceStatus)
-
-	DescribeExperienceResponse_RoleArn = DescribeExperienceResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeExperienceResponse_ErrorMessage = DescribeExperienceResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeFaqRequest_Id = DescribeFaqRequest.AddMember("Id", _FaqId)
-
-	DescribeFaqRequest_IndexId = DescribeFaqRequest.AddMember("IndexId", _IndexId)
-
-	DescribeFaqResponse_Id = DescribeFaqResponse.AddMember("Id", _FaqId)
-
-	DescribeFaqResponse_IndexId = DescribeFaqResponse.AddMember("IndexId", _IndexId)
-
-	DescribeFaqResponse_Name = DescribeFaqResponse.AddMember("Name", _FaqName)
-
-	DescribeFaqResponse_Description = DescribeFaqResponse.AddMember("Description", _Description)
-
-	DescribeFaqResponse_CreatedAt = DescribeFaqResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeFaqResponse_UpdatedAt = DescribeFaqResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeFaqResponse_S3Path = DescribeFaqResponse.AddMember("S3Path", S3Path)
-
-	DescribeFaqResponse_Status = DescribeFaqResponse.AddMember("Status", FaqStatus)
-
-	DescribeFaqResponse_RoleArn = DescribeFaqResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeFaqResponse_ErrorMessage = DescribeFaqResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeFaqResponse_FileFormat = DescribeFaqResponse.AddMember("FileFormat", FaqFileFormat)
-
-	DescribeFaqResponse_LanguageCode = DescribeFaqResponse.AddMember("LanguageCode", _LanguageCode)
-
-	DescribeFeaturedResultsSetRequest_IndexId = DescribeFeaturedResultsSetRequest.AddMember("IndexId", _IndexId)
-
-	DescribeFeaturedResultsSetRequest_FeaturedResultsSetId = DescribeFeaturedResultsSetRequest.AddMember("FeaturedResultsSetId", _FeaturedResultsSetId)
-
-	DescribeFeaturedResultsSetResponse_FeaturedResultsSetId = DescribeFeaturedResultsSetResponse.AddMember("FeaturedResultsSetId", _FeaturedResultsSetId)
-
-	DescribeFeaturedResultsSetResponse_FeaturedResultsSetName = DescribeFeaturedResultsSetResponse.AddMember("FeaturedResultsSetName", _FeaturedResultsSetName)
-
-	DescribeFeaturedResultsSetResponse_Description = DescribeFeaturedResultsSetResponse.AddMember("Description", _FeaturedResultsSetDescription)
-
-	DescribeFeaturedResultsSetResponse_Status = DescribeFeaturedResultsSetResponse.AddMember("Status", FeaturedResultsSetStatus)
-
-	DescribeFeaturedResultsSetResponse_QueryTexts = DescribeFeaturedResultsSetResponse.AddMember("QueryTexts", _QueryTextList)
-
-	DescribeFeaturedResultsSetResponse_FeaturedDocumentsWithMetadata = DescribeFeaturedResultsSetResponse.AddMember("FeaturedDocumentsWithMetadata", _FeaturedDocumentWithMetadataList)
-
-	DescribeFeaturedResultsSetResponse_FeaturedDocumentsMissing = DescribeFeaturedResultsSetResponse.AddMember("FeaturedDocumentsMissing", _FeaturedDocumentMissingList)
-
-	DescribeFeaturedResultsSetResponse_LastUpdatedTimestamp = DescribeFeaturedResultsSetResponse.AddMember("LastUpdatedTimestamp", _Long)
-
-	DescribeFeaturedResultsSetResponse_CreationTimestamp = DescribeFeaturedResultsSetResponse.AddMember("CreationTimestamp", _Long)
-
-	DescribeIndexRequest_Id = DescribeIndexRequest.AddMember("Id", _IndexId)
-
-	DescribeIndexResponse_Name = DescribeIndexResponse.AddMember("Name", _IndexName)
-
-	DescribeIndexResponse_Id = DescribeIndexResponse.AddMember("Id", _IndexId)
-
-	DescribeIndexResponse_Edition = DescribeIndexResponse.AddMember("Edition", IndexEdition)
-
-	DescribeIndexResponse_RoleArn = DescribeIndexResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeIndexResponse_ServerSideEncryptionConfiguration = DescribeIndexResponse.AddMember("ServerSideEncryptionConfiguration", ServerSideEncryptionConfiguration)
-
-	DescribeIndexResponse_Status = DescribeIndexResponse.AddMember("Status", IndexStatus)
-
-	DescribeIndexResponse_Description = DescribeIndexResponse.AddMember("Description", _Description)
-
-	DescribeIndexResponse_CreatedAt = DescribeIndexResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeIndexResponse_UpdatedAt = DescribeIndexResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeIndexResponse_DocumentMetadataConfigurations = DescribeIndexResponse.AddMember("DocumentMetadataConfigurations", _DocumentMetadataConfigurationList)
-
-	DescribeIndexResponse_IndexStatistics = DescribeIndexResponse.AddMember("IndexStatistics", IndexStatistics)
-
-	DescribeIndexResponse_ErrorMessage = DescribeIndexResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeIndexResponse_CapacityUnits = DescribeIndexResponse.AddMember("CapacityUnits", CapacityUnitsConfiguration)
-
-	DescribeIndexResponse_UserTokenConfigurations = DescribeIndexResponse.AddMember("UserTokenConfigurations", _UserTokenConfigurationList)
-
-	DescribeIndexResponse_UserContextPolicy = DescribeIndexResponse.AddMember("UserContextPolicy", UserContextPolicy)
-
-	DescribeIndexResponse_UserGroupResolutionConfiguration = DescribeIndexResponse.AddMember("UserGroupResolutionConfiguration", UserGroupResolutionConfiguration)
-
-	DescribePrincipalMappingRequest_IndexId = DescribePrincipalMappingRequest.AddMember("IndexId", _IndexId)
-
-	DescribePrincipalMappingRequest_DataSourceId = DescribePrincipalMappingRequest.AddMember("DataSourceId", _DataSourceId)
-
-	DescribePrincipalMappingRequest_GroupId = DescribePrincipalMappingRequest.AddMember("GroupId", _GroupId)
-
-	DescribePrincipalMappingResponse_IndexId = DescribePrincipalMappingResponse.AddMember("IndexId", _IndexId)
-
-	DescribePrincipalMappingResponse_DataSourceId = DescribePrincipalMappingResponse.AddMember("DataSourceId", _DataSourceId)
-
-	DescribePrincipalMappingResponse_GroupId = DescribePrincipalMappingResponse.AddMember("GroupId", _GroupId)
-
-	DescribePrincipalMappingResponse_GroupOrderingIdSummaries = DescribePrincipalMappingResponse.AddMember("GroupOrderingIdSummaries", _GroupOrderingIdSummaries)
-
-	DescribeQuerySuggestionsBlockListRequest_IndexId = DescribeQuerySuggestionsBlockListRequest.AddMember("IndexId", _IndexId)
-
-	DescribeQuerySuggestionsBlockListRequest_Id = DescribeQuerySuggestionsBlockListRequest.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	DescribeQuerySuggestionsBlockListResponse_IndexId = DescribeQuerySuggestionsBlockListResponse.AddMember("IndexId", _IndexId)
-
-	DescribeQuerySuggestionsBlockListResponse_Id = DescribeQuerySuggestionsBlockListResponse.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	DescribeQuerySuggestionsBlockListResponse_Name = DescribeQuerySuggestionsBlockListResponse.AddMember("Name", _QuerySuggestionsBlockListName)
-
-	DescribeQuerySuggestionsBlockListResponse_Description = DescribeQuerySuggestionsBlockListResponse.AddMember("Description", _Description)
-
-	DescribeQuerySuggestionsBlockListResponse_Status = DescribeQuerySuggestionsBlockListResponse.AddMember("Status", QuerySuggestionsBlockListStatus)
-
-	DescribeQuerySuggestionsBlockListResponse_ErrorMessage = DescribeQuerySuggestionsBlockListResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeQuerySuggestionsBlockListResponse_CreatedAt = DescribeQuerySuggestionsBlockListResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeQuerySuggestionsBlockListResponse_UpdatedAt = DescribeQuerySuggestionsBlockListResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeQuerySuggestionsBlockListResponse_SourceS3Path = DescribeQuerySuggestionsBlockListResponse.AddMember("SourceS3Path", S3Path)
-
-	DescribeQuerySuggestionsBlockListResponse_ItemCount = DescribeQuerySuggestionsBlockListResponse.AddMember("ItemCount", _Integer)
-
-	DescribeQuerySuggestionsBlockListResponse_FileSizeBytes = DescribeQuerySuggestionsBlockListResponse.AddMember("FileSizeBytes", _Long)
-
-	DescribeQuerySuggestionsBlockListResponse_RoleArn = DescribeQuerySuggestionsBlockListResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeQuerySuggestionsConfigRequest_IndexId = DescribeQuerySuggestionsConfigRequest.AddMember("IndexId", _IndexId)
-
-	DescribeQuerySuggestionsConfigResponse_Mode = DescribeQuerySuggestionsConfigResponse.AddMember("Mode", Mode)
-
-	DescribeQuerySuggestionsConfigResponse_Status = DescribeQuerySuggestionsConfigResponse.AddMember("Status", QuerySuggestionsStatus)
-
-	DescribeQuerySuggestionsConfigResponse_QueryLogLookBackWindowInDays = DescribeQuerySuggestionsConfigResponse.AddMember("QueryLogLookBackWindowInDays", _Integer)
-
-	DescribeQuerySuggestionsConfigResponse_IncludeQueriesWithoutUserInformation = DescribeQuerySuggestionsConfigResponse.AddMember("IncludeQueriesWithoutUserInformation", _ObjectBoolean)
-
-	DescribeQuerySuggestionsConfigResponse_MinimumNumberOfQueryingUsers = DescribeQuerySuggestionsConfigResponse.AddMember("MinimumNumberOfQueryingUsers", _MinimumNumberOfQueryingUsers)
-
-	DescribeQuerySuggestionsConfigResponse_MinimumQueryCount = DescribeQuerySuggestionsConfigResponse.AddMember("MinimumQueryCount", _MinimumQueryCount)
-
-	DescribeQuerySuggestionsConfigResponse_LastSuggestionsBuildTime = DescribeQuerySuggestionsConfigResponse.AddMember("LastSuggestionsBuildTime", _Timestamp)
-
-	DescribeQuerySuggestionsConfigResponse_LastClearTime = DescribeQuerySuggestionsConfigResponse.AddMember("LastClearTime", _Timestamp)
-
-	DescribeQuerySuggestionsConfigResponse_TotalSuggestionsCount = DescribeQuerySuggestionsConfigResponse.AddMember("TotalSuggestionsCount", _Integer)
-
-	DescribeQuerySuggestionsConfigResponse_AttributeSuggestionsConfig = DescribeQuerySuggestionsConfigResponse.AddMember("AttributeSuggestionsConfig", AttributeSuggestionsDescribeConfig)
-
-	DescribeThesaurusRequest_Id = DescribeThesaurusRequest.AddMember("Id", _ThesaurusId)
-
-	DescribeThesaurusRequest_IndexId = DescribeThesaurusRequest.AddMember("IndexId", _IndexId)
-
-	DescribeThesaurusResponse_Id = DescribeThesaurusResponse.AddMember("Id", _ThesaurusId)
-
-	DescribeThesaurusResponse_IndexId = DescribeThesaurusResponse.AddMember("IndexId", _IndexId)
-
-	DescribeThesaurusResponse_Name = DescribeThesaurusResponse.AddMember("Name", _ThesaurusName)
-
-	DescribeThesaurusResponse_Description = DescribeThesaurusResponse.AddMember("Description", _Description)
-
-	DescribeThesaurusResponse_Status = DescribeThesaurusResponse.AddMember("Status", ThesaurusStatus)
-
-	DescribeThesaurusResponse_ErrorMessage = DescribeThesaurusResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	DescribeThesaurusResponse_CreatedAt = DescribeThesaurusResponse.AddMember("CreatedAt", _Timestamp)
-
-	DescribeThesaurusResponse_UpdatedAt = DescribeThesaurusResponse.AddMember("UpdatedAt", _Timestamp)
-
-	DescribeThesaurusResponse_RoleArn = DescribeThesaurusResponse.AddMember("RoleArn", _RoleArn)
-
-	DescribeThesaurusResponse_SourceS3Path = DescribeThesaurusResponse.AddMember("SourceS3Path", S3Path)
-
-	DescribeThesaurusResponse_FileSizeBytes = DescribeThesaurusResponse.AddMember("FileSizeBytes", _Long)
-
-	DescribeThesaurusResponse_TermCount = DescribeThesaurusResponse.AddMember("TermCount", _Long)
-
-	DescribeThesaurusResponse_SynonymRuleCount = DescribeThesaurusResponse.AddMember("SynonymRuleCount", _Long)
-
-	DisassociateEntitiesFromExperienceRequest_Id = DisassociateEntitiesFromExperienceRequest.AddMember("Id", _ExperienceId)
-
-	DisassociateEntitiesFromExperienceRequest_IndexId = DisassociateEntitiesFromExperienceRequest.AddMember("IndexId", _IndexId)
-
-	DisassociateEntitiesFromExperienceRequest_EntityList = DisassociateEntitiesFromExperienceRequest.AddMember("EntityList", _DisassociateEntityList)
-
-	DisassociateEntitiesFromExperienceResponse_FailedEntityList = DisassociateEntitiesFromExperienceResponse.AddMember("FailedEntityList", _FailedEntityList)
-
-	DisassociatePersonasFromEntitiesRequest_Id = DisassociatePersonasFromEntitiesRequest.AddMember("Id", _ExperienceId)
-
-	DisassociatePersonasFromEntitiesRequest_IndexId = DisassociatePersonasFromEntitiesRequest.AddMember("IndexId", _IndexId)
-
-	DisassociatePersonasFromEntitiesRequest_EntityIds = DisassociatePersonasFromEntitiesRequest.AddMember("EntityIds", _EntityIdsList)
-
-	DisassociatePersonasFromEntitiesResponse_FailedEntityList = DisassociatePersonasFromEntitiesResponse.AddMember("FailedEntityList", _FailedEntityList)
-
-	GetQuerySuggestionsRequest_IndexId = GetQuerySuggestionsRequest.AddMember("IndexId", _IndexId)
-
-	GetQuerySuggestionsRequest_QueryText = GetQuerySuggestionsRequest.AddMember("QueryText", _SuggestionQueryText)
-
-	GetQuerySuggestionsRequest_MaxSuggestionsCount = GetQuerySuggestionsRequest.AddMember("MaxSuggestionsCount", _Integer)
-
-	GetQuerySuggestionsRequest_SuggestionTypes = GetQuerySuggestionsRequest.AddMember("SuggestionTypes", _SuggestionTypes)
-
-	GetQuerySuggestionsRequest_AttributeSuggestionsConfig = GetQuerySuggestionsRequest.AddMember("AttributeSuggestionsConfig", AttributeSuggestionsGetConfig)
-
-	GetQuerySuggestionsResponse_QuerySuggestionsId = GetQuerySuggestionsResponse.AddMember("QuerySuggestionsId", _QuerySuggestionsId)
-
-	GetQuerySuggestionsResponse_Suggestions = GetQuerySuggestionsResponse.AddMember("Suggestions", _SuggestionList)
-
-	GetSnapshotsRequest_IndexId = GetSnapshotsRequest.AddMember("IndexId", _IndexId)
-
-	GetSnapshotsRequest_Interval = GetSnapshotsRequest.AddMember("Interval", Interval)
-
-	GetSnapshotsRequest_MetricType = GetSnapshotsRequest.AddMember("MetricType", MetricType)
-
-	GetSnapshotsRequest_NextToken = GetSnapshotsRequest.AddMember("NextToken", _NextToken)
-
-	GetSnapshotsRequest_MaxResults = GetSnapshotsRequest.AddMember("MaxResults", _Integer)
-
-	GetSnapshotsResponse_SnapShotTimeFilter = GetSnapshotsResponse.AddMember("SnapShotTimeFilter", TimeRange)
-
-	GetSnapshotsResponse_SnapshotsDataHeader = GetSnapshotsResponse.AddMember("SnapshotsDataHeader", _SnapshotsDataHeaderFields)
-
-	GetSnapshotsResponse_SnapshotsData = GetSnapshotsResponse.AddMember("SnapshotsData", _SnapshotsDataRecords)
-
-	GetSnapshotsResponse_NextToken = GetSnapshotsResponse.AddMember("NextToken", _NextToken)
-
-	ListAccessControlConfigurationsRequest_IndexId = ListAccessControlConfigurationsRequest.AddMember("IndexId", _IndexId)
-
-	ListAccessControlConfigurationsRequest_NextToken = ListAccessControlConfigurationsRequest.AddMember("NextToken", _String)
-
-	ListAccessControlConfigurationsRequest_MaxResults = ListAccessControlConfigurationsRequest.AddMember("MaxResults", _MaxResultsIntegerForListAccessControlConfigurationsRequest)
-
-	ListAccessControlConfigurationsResponse_NextToken = ListAccessControlConfigurationsResponse.AddMember("NextToken", _String)
-
-	ListAccessControlConfigurationsResponse_AccessControlConfigurations = ListAccessControlConfigurationsResponse.AddMember("AccessControlConfigurations", _AccessControlConfigurationSummaryList)
-
-	ListDataSourcesRequest_IndexId = ListDataSourcesRequest.AddMember("IndexId", _IndexId)
-
-	ListDataSourcesRequest_NextToken = ListDataSourcesRequest.AddMember("NextToken", _NextToken)
-
-	ListDataSourcesRequest_MaxResults = ListDataSourcesRequest.AddMember("MaxResults", _MaxResultsIntegerForListDataSourcesRequest)
-
-	ListDataSourcesResponse_SummaryItems = ListDataSourcesResponse.AddMember("SummaryItems", _DataSourceSummaryList)
-
-	ListDataSourcesResponse_NextToken = ListDataSourcesResponse.AddMember("NextToken", _NextToken)
-
-	ListDataSourceSyncJobsRequest_Id = ListDataSourceSyncJobsRequest.AddMember("Id", _DataSourceId)
-
-	ListDataSourceSyncJobsRequest_IndexId = ListDataSourceSyncJobsRequest.AddMember("IndexId", _IndexId)
-
-	ListDataSourceSyncJobsRequest_NextToken = ListDataSourceSyncJobsRequest.AddMember("NextToken", _NextToken)
-
-	ListDataSourceSyncJobsRequest_MaxResults = ListDataSourceSyncJobsRequest.AddMember("MaxResults", _MaxResultsIntegerForListDataSourceSyncJobsRequest)
-
-	ListDataSourceSyncJobsRequest_StartTimeFilter = ListDataSourceSyncJobsRequest.AddMember("StartTimeFilter", TimeRange)
-
-	ListDataSourceSyncJobsRequest_StatusFilter = ListDataSourceSyncJobsRequest.AddMember("StatusFilter", DataSourceSyncJobStatus)
-
-	ListDataSourceSyncJobsResponse_History = ListDataSourceSyncJobsResponse.AddMember("History", _DataSourceSyncJobHistoryList)
-
-	ListDataSourceSyncJobsResponse_NextToken = ListDataSourceSyncJobsResponse.AddMember("NextToken", _NextToken)
-
-	ListEntityPersonasRequest_Id = ListEntityPersonasRequest.AddMember("Id", _ExperienceId)
-
-	ListEntityPersonasRequest_IndexId = ListEntityPersonasRequest.AddMember("IndexId", _IndexId)
-
-	ListEntityPersonasRequest_NextToken = ListEntityPersonasRequest.AddMember("NextToken", _NextToken)
-
-	ListEntityPersonasRequest_MaxResults = ListEntityPersonasRequest.AddMember("MaxResults", _MaxResultsIntegerForListEntityPersonasRequest)
-
-	ListEntityPersonasResponse_SummaryItems = ListEntityPersonasResponse.AddMember("SummaryItems", _PersonasSummaryList)
-
-	ListEntityPersonasResponse_NextToken = ListEntityPersonasResponse.AddMember("NextToken", _NextToken)
-
-	ListExperienceEntitiesRequest_Id = ListExperienceEntitiesRequest.AddMember("Id", _ExperienceId)
-
-	ListExperienceEntitiesRequest_IndexId = ListExperienceEntitiesRequest.AddMember("IndexId", _IndexId)
-
-	ListExperienceEntitiesRequest_NextToken = ListExperienceEntitiesRequest.AddMember("NextToken", _NextToken)
-
-	ListExperienceEntitiesResponse_SummaryItems = ListExperienceEntitiesResponse.AddMember("SummaryItems", _ExperienceEntitiesSummaryList)
-
-	ListExperienceEntitiesResponse_NextToken = ListExperienceEntitiesResponse.AddMember("NextToken", _NextToken)
-
-	ListExperiencesRequest_IndexId = ListExperiencesRequest.AddMember("IndexId", _IndexId)
-
-	ListExperiencesRequest_NextToken = ListExperiencesRequest.AddMember("NextToken", _NextToken)
-
-	ListExperiencesRequest_MaxResults = ListExperiencesRequest.AddMember("MaxResults", _MaxResultsIntegerForListExperiencesRequest)
-
-	ListExperiencesResponse_SummaryItems = ListExperiencesResponse.AddMember("SummaryItems", _ExperiencesSummaryList)
-
-	ListExperiencesResponse_NextToken = ListExperiencesResponse.AddMember("NextToken", _NextToken)
-
-	ListFaqsRequest_IndexId = ListFaqsRequest.AddMember("IndexId", _IndexId)
-
-	ListFaqsRequest_NextToken = ListFaqsRequest.AddMember("NextToken", _NextToken)
-
-	ListFaqsRequest_MaxResults = ListFaqsRequest.AddMember("MaxResults", _MaxResultsIntegerForListFaqsRequest)
-
-	ListFaqsResponse_NextToken = ListFaqsResponse.AddMember("NextToken", _NextToken)
-
-	ListFaqsResponse_FaqSummaryItems = ListFaqsResponse.AddMember("FaqSummaryItems", _FaqSummaryItems)
-
-	ListFeaturedResultsSetsRequest_IndexId = ListFeaturedResultsSetsRequest.AddMember("IndexId", _IndexId)
-
-	ListFeaturedResultsSetsRequest_NextToken = ListFeaturedResultsSetsRequest.AddMember("NextToken", _NextToken)
-
-	ListFeaturedResultsSetsRequest_MaxResults = ListFeaturedResultsSetsRequest.AddMember("MaxResults", _MaxResultsIntegerForListFeaturedResultsSetsRequest)
-
-	ListFeaturedResultsSetsResponse_FeaturedResultsSetSummaryItems = ListFeaturedResultsSetsResponse.AddMember("FeaturedResultsSetSummaryItems", _FeaturedResultsSetSummaryItems)
-
-	ListFeaturedResultsSetsResponse_NextToken = ListFeaturedResultsSetsResponse.AddMember("NextToken", _NextToken)
-
-	ListGroupsOlderThanOrderingIdRequest_IndexId = ListGroupsOlderThanOrderingIdRequest.AddMember("IndexId", _IndexId)
-
-	ListGroupsOlderThanOrderingIdRequest_DataSourceId = ListGroupsOlderThanOrderingIdRequest.AddMember("DataSourceId", _DataSourceId)
-
-	ListGroupsOlderThanOrderingIdRequest_OrderingId = ListGroupsOlderThanOrderingIdRequest.AddMember("OrderingId", _PrincipalOrderingId)
-
-	ListGroupsOlderThanOrderingIdRequest_NextToken = ListGroupsOlderThanOrderingIdRequest.AddMember("NextToken", _NextToken)
-
-	ListGroupsOlderThanOrderingIdRequest_MaxResults = ListGroupsOlderThanOrderingIdRequest.AddMember("MaxResults", _MaxResultsIntegerForListPrincipalsRequest)
-
-	ListGroupsOlderThanOrderingIdResponse_GroupsSummaries = ListGroupsOlderThanOrderingIdResponse.AddMember("GroupsSummaries", _ListOfGroupSummaries)
-
-	ListGroupsOlderThanOrderingIdResponse_NextToken = ListGroupsOlderThanOrderingIdResponse.AddMember("NextToken", _NextToken)
-
-	ListIndicesRequest_NextToken = ListIndicesRequest.AddMember("NextToken", _NextToken)
-
-	ListIndicesRequest_MaxResults = ListIndicesRequest.AddMember("MaxResults", _MaxResultsIntegerForListIndicesRequest)
-
-	ListIndicesResponse_IndexConfigurationSummaryItems = ListIndicesResponse.AddMember("IndexConfigurationSummaryItems", _IndexConfigurationSummaryList)
-
-	ListIndicesResponse_NextToken = ListIndicesResponse.AddMember("NextToken", _NextToken)
-
-	ListQuerySuggestionsBlockListsRequest_IndexId = ListQuerySuggestionsBlockListsRequest.AddMember("IndexId", _IndexId)
-
-	ListQuerySuggestionsBlockListsRequest_NextToken = ListQuerySuggestionsBlockListsRequest.AddMember("NextToken", _NextToken)
-
-	ListQuerySuggestionsBlockListsRequest_MaxResults = ListQuerySuggestionsBlockListsRequest.AddMember("MaxResults", _MaxResultsIntegerForListQuerySuggestionsBlockLists)
-
-	ListQuerySuggestionsBlockListsResponse_BlockListSummaryItems = ListQuerySuggestionsBlockListsResponse.AddMember("BlockListSummaryItems", _QuerySuggestionsBlockListSummaryItems)
-
-	ListQuerySuggestionsBlockListsResponse_NextToken = ListQuerySuggestionsBlockListsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListThesauriRequest_IndexId = ListThesauriRequest.AddMember("IndexId", _IndexId)
-
-	ListThesauriRequest_NextToken = ListThesauriRequest.AddMember("NextToken", _NextToken)
-
-	ListThesauriRequest_MaxResults = ListThesauriRequest.AddMember("MaxResults", _MaxResultsIntegerForListThesauriRequest)
-
-	ListThesauriResponse_NextToken = ListThesauriResponse.AddMember("NextToken", _NextToken)
-
-	ListThesauriResponse_ThesaurusSummaryItems = ListThesauriResponse.AddMember("ThesaurusSummaryItems", _ThesaurusSummaryItems)
-
-	PutPrincipalMappingRequest_IndexId = PutPrincipalMappingRequest.AddMember("IndexId", _IndexId)
-
-	PutPrincipalMappingRequest_DataSourceId = PutPrincipalMappingRequest.AddMember("DataSourceId", _DataSourceId)
-
-	PutPrincipalMappingRequest_GroupId = PutPrincipalMappingRequest.AddMember("GroupId", _GroupId)
-
-	PutPrincipalMappingRequest_GroupMembers = PutPrincipalMappingRequest.AddMember("GroupMembers", GroupMembers)
-
-	PutPrincipalMappingRequest_OrderingId = PutPrincipalMappingRequest.AddMember("OrderingId", _PrincipalOrderingId)
-
-	PutPrincipalMappingRequest_RoleArn = PutPrincipalMappingRequest.AddMember("RoleArn", _RoleArn)
-
-	QueryRequest_IndexId = QueryRequest.AddMember("IndexId", _IndexId)
-
-	QueryRequest_QueryText = QueryRequest.AddMember("QueryText", _QueryText)
-
-	QueryRequest_AttributeFilter = QueryRequest.AddMember("AttributeFilter", AttributeFilter)
-
-	QueryRequest_Facets = QueryRequest.AddMember("Facets", _FacetList)
-
-	QueryRequest_RequestedDocumentAttributes = QueryRequest.AddMember("RequestedDocumentAttributes", _DocumentAttributeKeyList)
-
-	QueryRequest_QueryResultTypeFilter = QueryRequest.AddMember("QueryResultTypeFilter", QueryResultType)
-
-	QueryRequest_DocumentRelevanceOverrideConfigurations = QueryRequest.AddMember("DocumentRelevanceOverrideConfigurations", _DocumentRelevanceOverrideConfigurationList)
-
-	QueryRequest_PageNumber = QueryRequest.AddMember("PageNumber", _Integer)
-
-	QueryRequest_PageSize = QueryRequest.AddMember("PageSize", _Integer)
-
-	QueryRequest_SortingConfiguration = QueryRequest.AddMember("SortingConfiguration", SortingConfiguration)
-
-	QueryRequest_SortingConfigurations = QueryRequest.AddMember("SortingConfigurations", _SortingConfigurationList)
-
-	QueryRequest_UserContext = QueryRequest.AddMember("UserContext", UserContext)
-
-	QueryRequest_VisitorId = QueryRequest.AddMember("VisitorId", _VisitorId)
-
-	QueryRequest_SpellCorrectionConfiguration = QueryRequest.AddMember("SpellCorrectionConfiguration", SpellCorrectionConfiguration)
-
-	QueryRequest_CollapseConfiguration = QueryRequest.AddMember("CollapseConfiguration", CollapseConfiguration)
-
-	QueryResult_QueryId = QueryResult.AddMember("QueryId", _QueryId)
-
-	QueryResult_ResultItems = QueryResult.AddMember("ResultItems", _QueryResultItemList)
-
-	QueryResult_FacetResults = QueryResult.AddMember("FacetResults", _FacetResultList)
-
-	QueryResult_TotalNumberOfResults = QueryResult.AddMember("TotalNumberOfResults", _Integer)
-
-	QueryResult_Warnings = QueryResult.AddMember("Warnings", _WarningList)
-
-	QueryResult_SpellCorrectedQueries = QueryResult.AddMember("SpellCorrectedQueries", _SpellCorrectedQueryList)
-
-	QueryResult_FeaturedResultsItems = QueryResult.AddMember("FeaturedResultsItems", _FeaturedResultsItemList)
-
-	RetrieveRequest_IndexId = RetrieveRequest.AddMember("IndexId", _IndexId)
-
-	RetrieveRequest_QueryText = RetrieveRequest.AddMember("QueryText", _QueryText)
-
-	RetrieveRequest_AttributeFilter = RetrieveRequest.AddMember("AttributeFilter", AttributeFilter)
-
-	RetrieveRequest_RequestedDocumentAttributes = RetrieveRequest.AddMember("RequestedDocumentAttributes", _DocumentAttributeKeyList)
-
-	RetrieveRequest_DocumentRelevanceOverrideConfigurations = RetrieveRequest.AddMember("DocumentRelevanceOverrideConfigurations", _DocumentRelevanceOverrideConfigurationList)
-
-	RetrieveRequest_PageNumber = RetrieveRequest.AddMember("PageNumber", _Integer)
-
-	RetrieveRequest_PageSize = RetrieveRequest.AddMember("PageSize", _Integer)
-
-	RetrieveRequest_UserContext = RetrieveRequest.AddMember("UserContext", UserContext)
-
-	RetrieveResult_QueryId = RetrieveResult.AddMember("QueryId", _QueryId)
-
-	RetrieveResult_ResultItems = RetrieveResult.AddMember("ResultItems", _RetrieveResultItemList)
-
-	StartDataSourceSyncJobRequest_Id = StartDataSourceSyncJobRequest.AddMember("Id", _DataSourceId)
-
-	StartDataSourceSyncJobRequest_IndexId = StartDataSourceSyncJobRequest.AddMember("IndexId", _IndexId)
-
-	StartDataSourceSyncJobResponse_ExecutionId = StartDataSourceSyncJobResponse.AddMember("ExecutionId", _String)
-
-	StopDataSourceSyncJobRequest_Id = StopDataSourceSyncJobRequest.AddMember("Id", _DataSourceId)
-
-	StopDataSourceSyncJobRequest_IndexId = StopDataSourceSyncJobRequest.AddMember("IndexId", _IndexId)
-
-	SubmitFeedbackRequest_IndexId = SubmitFeedbackRequest.AddMember("IndexId", _IndexId)
-
-	SubmitFeedbackRequest_QueryId = SubmitFeedbackRequest.AddMember("QueryId", _QueryId)
-
-	SubmitFeedbackRequest_ClickFeedbackItems = SubmitFeedbackRequest.AddMember("ClickFeedbackItems", _ClickFeedbackList)
-
-	SubmitFeedbackRequest_RelevanceFeedbackItems = SubmitFeedbackRequest.AddMember("RelevanceFeedbackItems", _RelevanceFeedbackList)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAccessControlConfigurationRequest_IndexId = UpdateAccessControlConfigurationRequest.AddMember("IndexId", _IndexId)
-
-	UpdateAccessControlConfigurationRequest_Id = UpdateAccessControlConfigurationRequest.AddMember("Id", _AccessControlConfigurationId)
-
-	UpdateAccessControlConfigurationRequest_Name = UpdateAccessControlConfigurationRequest.AddMember("Name", _AccessControlConfigurationName)
-
-	UpdateAccessControlConfigurationRequest_Description = UpdateAccessControlConfigurationRequest.AddMember("Description", _Description)
-
-	UpdateAccessControlConfigurationRequest_AccessControlList = UpdateAccessControlConfigurationRequest.AddMember("AccessControlList", _PrincipalList)
-
-	UpdateAccessControlConfigurationRequest_HierarchicalAccessControlList = UpdateAccessControlConfigurationRequest.AddMember("HierarchicalAccessControlList", _HierarchicalPrincipalList)
-
-	UpdateDataSourceRequest_Id = UpdateDataSourceRequest.AddMember("Id", _DataSourceId)
-
-	UpdateDataSourceRequest_Name = UpdateDataSourceRequest.AddMember("Name", _DataSourceName)
-
-	UpdateDataSourceRequest_IndexId = UpdateDataSourceRequest.AddMember("IndexId", _IndexId)
-
-	UpdateDataSourceRequest_Configuration = UpdateDataSourceRequest.AddMember("Configuration", DataSourceConfiguration)
-
-	UpdateDataSourceRequest_VpcConfiguration = UpdateDataSourceRequest.AddMember("VpcConfiguration", DataSourceVpcConfiguration)
-
-	UpdateDataSourceRequest_Description = UpdateDataSourceRequest.AddMember("Description", _Description)
-
-	UpdateDataSourceRequest_Schedule = UpdateDataSourceRequest.AddMember("Schedule", _ScanSchedule)
-
-	UpdateDataSourceRequest_RoleArn = UpdateDataSourceRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdateDataSourceRequest_LanguageCode = UpdateDataSourceRequest.AddMember("LanguageCode", _LanguageCode)
-
-	UpdateDataSourceRequest_CustomDocumentEnrichmentConfiguration = UpdateDataSourceRequest.AddMember("CustomDocumentEnrichmentConfiguration", CustomDocumentEnrichmentConfiguration)
-
-	UpdateExperienceRequest_Id = UpdateExperienceRequest.AddMember("Id", _ExperienceId)
-
-	UpdateExperienceRequest_Name = UpdateExperienceRequest.AddMember("Name", _ExperienceName)
-
-	UpdateExperienceRequest_IndexId = UpdateExperienceRequest.AddMember("IndexId", _IndexId)
-
-	UpdateExperienceRequest_RoleArn = UpdateExperienceRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdateExperienceRequest_Configuration = UpdateExperienceRequest.AddMember("Configuration", ExperienceConfiguration)
-
-	UpdateExperienceRequest_Description = UpdateExperienceRequest.AddMember("Description", _Description)
-
-	UpdateFeaturedResultsSetRequest_IndexId = UpdateFeaturedResultsSetRequest.AddMember("IndexId", _IndexId)
-
-	UpdateFeaturedResultsSetRequest_FeaturedResultsSetId = UpdateFeaturedResultsSetRequest.AddMember("FeaturedResultsSetId", _FeaturedResultsSetId)
-
-	UpdateFeaturedResultsSetRequest_FeaturedResultsSetName = UpdateFeaturedResultsSetRequest.AddMember("FeaturedResultsSetName", _FeaturedResultsSetName)
-
-	UpdateFeaturedResultsSetRequest_Description = UpdateFeaturedResultsSetRequest.AddMember("Description", _FeaturedResultsSetDescription)
-
-	UpdateFeaturedResultsSetRequest_Status = UpdateFeaturedResultsSetRequest.AddMember("Status", FeaturedResultsSetStatus)
-
-	UpdateFeaturedResultsSetRequest_QueryTexts = UpdateFeaturedResultsSetRequest.AddMember("QueryTexts", _QueryTextList)
-
-	UpdateFeaturedResultsSetRequest_FeaturedDocuments = UpdateFeaturedResultsSetRequest.AddMember("FeaturedDocuments", _FeaturedDocumentList)
-
-	UpdateFeaturedResultsSetResponse_FeaturedResultsSet = UpdateFeaturedResultsSetResponse.AddMember("FeaturedResultsSet", FeaturedResultsSet)
-
-	UpdateIndexRequest_Id = UpdateIndexRequest.AddMember("Id", _IndexId)
-
-	UpdateIndexRequest_Name = UpdateIndexRequest.AddMember("Name", _IndexName)
-
-	UpdateIndexRequest_RoleArn = UpdateIndexRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdateIndexRequest_Description = UpdateIndexRequest.AddMember("Description", _Description)
-
-	UpdateIndexRequest_DocumentMetadataConfigurationUpdates = UpdateIndexRequest.AddMember("DocumentMetadataConfigurationUpdates", _DocumentMetadataConfigurationList)
-
-	UpdateIndexRequest_CapacityUnits = UpdateIndexRequest.AddMember("CapacityUnits", CapacityUnitsConfiguration)
-
-	UpdateIndexRequest_UserTokenConfigurations = UpdateIndexRequest.AddMember("UserTokenConfigurations", _UserTokenConfigurationList)
-
-	UpdateIndexRequest_UserContextPolicy = UpdateIndexRequest.AddMember("UserContextPolicy", UserContextPolicy)
-
-	UpdateIndexRequest_UserGroupResolutionConfiguration = UpdateIndexRequest.AddMember("UserGroupResolutionConfiguration", UserGroupResolutionConfiguration)
-
-	UpdateQuerySuggestionsBlockListRequest_IndexId = UpdateQuerySuggestionsBlockListRequest.AddMember("IndexId", _IndexId)
-
-	UpdateQuerySuggestionsBlockListRequest_Id = UpdateQuerySuggestionsBlockListRequest.AddMember("Id", _QuerySuggestionsBlockListId)
-
-	UpdateQuerySuggestionsBlockListRequest_Name = UpdateQuerySuggestionsBlockListRequest.AddMember("Name", _QuerySuggestionsBlockListName)
-
-	UpdateQuerySuggestionsBlockListRequest_Description = UpdateQuerySuggestionsBlockListRequest.AddMember("Description", _Description)
-
-	UpdateQuerySuggestionsBlockListRequest_SourceS3Path = UpdateQuerySuggestionsBlockListRequest.AddMember("SourceS3Path", S3Path)
-
-	UpdateQuerySuggestionsBlockListRequest_RoleArn = UpdateQuerySuggestionsBlockListRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdateQuerySuggestionsConfigRequest_IndexId = UpdateQuerySuggestionsConfigRequest.AddMember("IndexId", _IndexId)
-
-	UpdateQuerySuggestionsConfigRequest_Mode = UpdateQuerySuggestionsConfigRequest.AddMember("Mode", Mode)
-
-	UpdateQuerySuggestionsConfigRequest_QueryLogLookBackWindowInDays = UpdateQuerySuggestionsConfigRequest.AddMember("QueryLogLookBackWindowInDays", _Integer)
-
-	UpdateQuerySuggestionsConfigRequest_IncludeQueriesWithoutUserInformation = UpdateQuerySuggestionsConfigRequest.AddMember("IncludeQueriesWithoutUserInformation", _ObjectBoolean)
-
-	UpdateQuerySuggestionsConfigRequest_MinimumNumberOfQueryingUsers = UpdateQuerySuggestionsConfigRequest.AddMember("MinimumNumberOfQueryingUsers", _MinimumNumberOfQueryingUsers)
-
-	UpdateQuerySuggestionsConfigRequest_MinimumQueryCount = UpdateQuerySuggestionsConfigRequest.AddMember("MinimumQueryCount", _MinimumQueryCount)
-
-	UpdateQuerySuggestionsConfigRequest_AttributeSuggestionsConfig = UpdateQuerySuggestionsConfigRequest.AddMember("AttributeSuggestionsConfig", AttributeSuggestionsUpdateConfig)
-
-	UpdateThesaurusRequest_Id = UpdateThesaurusRequest.AddMember("Id", _ThesaurusId)
-
-	UpdateThesaurusRequest_Name = UpdateThesaurusRequest.AddMember("Name", _ThesaurusName)
-
-	UpdateThesaurusRequest_IndexId = UpdateThesaurusRequest.AddMember("IndexId", _IndexId)
-
-	UpdateThesaurusRequest_Description = UpdateThesaurusRequest.AddMember("Description", _Description)
-
-	UpdateThesaurusRequest_RoleArn = UpdateThesaurusRequest.AddMember("RoleArn", _RoleArn)
-
-	UpdateThesaurusRequest_SourceS3Path = UpdateThesaurusRequest.AddMember("SourceS3Path", S3Path)
-
+const ns = "com.amazonaws.kendra"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eQmqI,
+	eQ6ve,
+	eHyhW,
+	edc6o,
+	ewhhz,
+	exm8I,
+	eTPgm,
+	eODKg,
+	eJD3U,
+	eLyRy,
+	ewScw,
+	erThQ,
+	e9Wwg,
+	eFmRB,
+	eprpL,
+	eLa0p,
+	eeuwb,
+	e3qgv,
+	er9bR,
+	ecWTi,
+	eab18,
+	eOBqI,
+	eEIs4,
+	eWBXd,
+	eAQLx,
+	e2ePO,
+	erq8p,
+	eF89A,
+	emLtu,
+	ek94B,
+	eV5lf,
+	e0Yif,
+	eQGug,
+	ePdC9,
+	eDgoy,
+	eSdrY,
+	eSiOF,
+	e5Kfi,
+	eCsyE,
+	eBsRl,
+	ercQL,
+	e0GNo,
+	e9y6L,
+	eidYg,
+	epF1g,
+	eB9ED,
+	efLir,
+	ejEqd,
+	eM9Sf,
+	ehtp5,
+	e4YjL,
+	eQimr,
+	eZAAE,
+	ezbnI,
+	ecxnj,
+	er72N,
+	eTF9d,
+	edZFM,
+	eG6ny,
+	e0GnD,
+	epef2,
+	eBAnK,
+	e6j6D,
+	eMh6u,
+	egmee,
+	eiw6H,
+	eaRHI,
+	em9JG,
+	e5AfA,
+	eoadY, eCs2v,
+	eHyPB, e1dbS,
+	e6H2q, eijt8,
+	erhKV, exSnA,
+	eQEsL, e20pm,
+	eUMmz, e8vac, e722j, ePw2k,
+	e8T2k, eNysN,
+	eaaCb, ePezo,
+	eWcA7, eQhFT,
+	e2bbu, edXMv, e89OA, eEWev, eMC0r, eEXhU, e5lk8, epoOw, efOMQ, eaeqZ, efuOw, edNc3, e2s3s, endjT,
+	eyA4a, eUmUa, ee0Fx, eN6mF,
+	e5dau,
+	erml2, eQ9so,
+	eF7c9, eGdcJ,
+	eU7BU, euIFQ, edqS3, e3s9o, ekfUC, e0sxK, equ13, ee5Hf, eJfkC, eh16n, eUMHe,
+	eOlab, eTIZ3,
+	eDdn1, ebImJ, ecZrv,
+	eGnJu, excGu, eH7Km, eRM9l, eZrQh,
+	eXIJp, e3uwO, e4Svo,
+	ePs0e, ehl9s, eThlh,
+	emAxj, ebOqO,
+	eg62V, eiSat, e3349, ehEw2,
+	eag9F, ejt5G,
+	exwgI, emIFU, ejSf9, ewrSe, eJlj2,
+	eplXi, emMKl,
+	eWSPj, ef1hA, ecKPl, eYFKX,
+	eGjCX, exFzr,
+	euGko, ePvjI, eHzkA, ef3GA, eb1Y4,
+	e1yXD, eDJzA,
+	eCBSF, egrUN, eVAlj, ePsFA, ejT3M,
+	e1XDQ, ehxwW,
+	eI5ZS,
+	eQ92R,
+	eJMFf, eAoLS, e4Oj2, eT9i5, exw6B, e02fK, e4W8J, eeZk1, ecQEt, eQeyz, eNGUO, eYDeB, esS78, exEU6,
+	eLGfu, eFUTC, eyHfQ,
+	eQ45G, ehZCn,
+	eti09,
+	ejCyS, ezOAs, ekdT5,
+	ef4Rb, efdOI,
+	elBAc,
+	eEWj5, e4EWH, eBTXb, e1s6r, e9vEX, e6W17,
+	eTq42, ed3kq, eCEue,
+	eQF65, ebp5H, ezlH4, e79kf, ewrIJ, e53U2,
+	eNqph,
+	eImwg, eg6PB, ejtyo, eUHmE, eE0WQ, eztC1, eVmjJ, eJpyi, e0d8D, e7qzP, enJhh, emmhj,
+	erXRE, eNc7w,
+	eSWfb, e2Vqw, e7yOu, e2grZ,
+	eUmGO, eIR50,
+	e7caJ, eR0fV, euTlf,
+	eGld6, eHNFG,
+	e19sU, eC96U, eB4yI, eBVrh, eC0Ym, eAWa0, ePfCu, exKdY, eURN3, e3cQt, eckia, eOXvA,
+	eMdkf, eCi0m, eWm6J, epr90,
+	etHS1, erOud, eF0iu,
+	eNsXQ, ePRhc,
+	eqfx4, e3SsX,
+	ea2x3, eNYHk, eZIW5, eMCda, eSPXj, ewB1l, eY777, eCVsB, ecqnW, eElVt,
+	ePi5n, e0Pyv, evPnZ, eWTLw,
+	eIeyv, eBBBw, e16WX, e7b4i, eVX3y, en7Ca, ezRoj, epEnm, eutNU, e7SZh, ejO58, eJ8b0, eP5BM,
+	eMJeA, eIF75,
+	ejQFv, e01Rr,
+	eET8J, erDuZ, e0NHK, eW4kw, eqGtZ, ejDKb, ebwz7, eyg8D, eCvqt, eNgbW, eS0xk, eN5JT, eeSrk,
+	esKXL, eJzb9, e2KbZ, ecKjC,
+	eQSWO, eLziX, eNJrY, eAvIH, elcRo, elJao,
+	eHKlG, eHqIu,
+	eHfUO, eOzS7, eFo91, e7SQm, enJF3,
+	eJEiH,
+	e4AyZ, eCq2L,
+	el0dB, ek5qO, eEh3e, eJjhb,
+	e2kzp, et2pc, e4DQt,
+	eLy8w, efaNI, eoVE8, eGWEH, eJwci, eQTnC,
+	ejuGU,
+	eRpIR, eheMK, eYDyL, ePIZY,
+	eaCBn, eRL4N, e47kK, eQXE2, eOfV6, eQVih, ehkxD, eGJnD, erIFW, eX7cf, eDnLt, eUhng, ez8Ac,
+	eVrHi, eMRAY, e0mhE, e0Vqn, exqUp,
+	eFESd, eEzsE,
+	eFu4T,
+	emDle, eUq7d, eoEhB, ejMd3, eQkjT,
+	eTyKc, ewIem, e6Unj, ef77k, epUV5, eWUex, eIIut,
+	eXL0X, eVfFr, e1zDp, esOzS, eXHig,
+	eCiis,
+	eGBuJ,
+	eF47F,
+	eG8qt, eQyBV, eecnm, eOsy8, eIFK1, evagW, eSjEg, eKWmh, eWqai, enGXe, e5OfR, eB5OT, eJcvR, eCAUq, eYWdE, eBD3a, ehke4, eegtc, e92TW,
+	ejm6y,
+	eCLA8,
+	ekbRK, e38S2, eH6lw,
+	e3Xgv, eRh6M,
+	eamWI,
+	ecyK3, eX5x3,
+	ehoS5, eCKCC,
+	ecEVV,
+	eQuNw,
+	en9tU, ef2Pp, er6do, eupV7, eYu4t, ejmib,
+	e1gEY, e4idq, eI3og, eyAsX, euJ7p, e750B, eA0Kx, eZCb4,
+	eeQCK, eTELe,
+	ek6IR, euO61, eVCDm, eF4SE, eoK9z, eVBvK, e5vTm, egkid, eX9fm,
+	eeOv1, eOxDn,
+	e87o8,
+	e4Ep1, e2632, e9XOs, eXSl4, eg2Pe, eeche,
+	eLhNf, eAXfb, eqIts,
+	eX7N3, eZJBS, eVWBI, emaP1, eGVc1, eTmnH, euOzq, eJ34u,
+	ezoHQ, eE0yv, eZedt, eEO0t,
+	e3DEL, eNged,
+	e1nGy, epYJk, e3PWx, ejc2c, e605w, ek5Mi, eKiwm, eDCi2, evDdS, eDWDp, eOWyP, eE8a1, e4BTG, e11Qk, ef3y6, elUjo, eC13h, eylKa, eDNif, eAxII,
+	eI94q, ebeAC, eCk25,
+	eaKgY,
+	eJXYG, etMur,
+	eM8sR, el8BG, eEY4D, eaaKw, eMWBj, eUFFb, eveUO, esbOO, eX2NG, eD9ST,
+	e9jzQ, ev2R5, e1JTc,
+	euXOp, ex982, ee3Gl, ewoQl,
+	e8gSf,
+	e3TMT, eQsaB,
+	e0jzU, ebBSd,
+	eJI9W, ele6e,
+	e0FMW,
+	eZN8S, e8P35, eqkA6, eIgdR,
+	ez7hZ, eshL2, ejE25, eTj81, epu8q,
+	esTvt, exqUz, eZvtZ, eEIJc,
+	eHLq0, eGbh4,
+	e1IUi, eQ3bm, eawB7, er1SY, egvdP,
+	e1u4e,
+	eL77i, edGtz,
+	ejJSz, ei9f6, ewI9v,
+	e6SlE, eCR1N,
+	eWrvw, e2gfn,
+	eYjOR,
+	eJNTf, exmei, evi4W, eIL6U, es125,
+	eVc5r, eRGaZ,
+	evPaJ,
+	eckwb, eDPPq, eNse2,
+	eaiHi, eYZoz,
+	eKEur, eulgo,
+	eMpqL, eLLAE, eHt7d, enO5z, eVWPc, e8CXh, ezORn,
+	ejCVr, eewva,
+	eAxdF,
+	eG35W,
+	e56P8,
+	efruU,
+	eRWh6, eZCeZ,
+	eP4Z4,
+	e1qql, eHy2L, e3ZnB,
+	ewgOa, eE9mE, e9rs4, eWF5h, eZOuo, ez8B9,
+	ew1QA, eV0zH,
+	eD6Hj,
+	e5zOA, edWjQ,
+	ehJJ1, eZaoN, eGOVB,
+	eZOvj, exvhf,
+	eKOhj, eq4R7, ekSIU,
+	eqfQd, e7wLq, ee1iU,
+	euPT3,
+	ejCJC, eLNSa,
+	eowUG, eJPj3,
+	ehs5e, eiyae,
+	epeLz, eFV91, eXUZ4,
+	e9OUv, e2Nnr, eFASk, eKPEr, eLCoy, erFe2, ehh5s,
+	eSmjo, esexU,
+	e62H8, eXDxV, exNsA,
+	e6luq, e2Zdn, epPP1,
+	eyUYZ, ebY82,
+	eh9jG, eBD0S, eB6OM, eVt6G,
+	eNeHX, eAdSI,
+	eiygl,
+	edVAe,
+	epIPh, esJoX, eG1zI, eoVfU, e59Fy, eMKe9,
+	ecMAc, eEBZL,
+	eWYE1, e5MNa, ebvqW, exmU9, elQcE,
+	eTYiS, e91U0, em2Eu, epJ4g,
+	eGonI, eFvTB,
+	eTEql, eRiSN, eCkWp, eohTe,
+	ebg3D, eirsV,
+	euGNm, eghE5, eLwlr,
+	e2tE8, eaYi3,
+	e9PO8,
+	eK1ZC, eBeuP, eaGoN, eT0Ep,
+	e9kDO,
+	eb6I3, e4ZFo,
+	ejf9O,
+	ep8Y5, eelY9,
+	e5mVy, eWYxM, eQAOi, eTstv, eOww2, ebDwA,
+	ek5jc, eo7g5, eDHPR, eIndL, eliwW, eco1O, ehyVO, ef2Vn,
+	exS8o, emTp8,
+	erFgj, e5AGv,
+	eYIOI, eNdwb,
+	ehtBJ, ehYz8,
+	euvqu, euoUA,
+	ewwT2, eihaI, eWcBq, elNHZ,
+	egGjE, eiEb0,
+	ejmAV, ehYjs, eh33Q,
+	eMTb6, e67Jz, eRQ0V, eNWhv, ewxR2, eRR3i, eKy9c, ecZe6, ek0ut, eHnt9,
+	eDypg, e6G7e,
+	eyJSq, ey1Rw, eC8mo, eKBCs, evjSp, eQx2A, eON6n, eCLgK, embx0,
+	eaK9t,
+	eircf,
+	eVZBI, ehST1,
+	eeYc7,
+	ewHnx, emZPY, erkWO,
+	eZXHb, e6YDA, eoMS4, eUSXU, e4hbZ, erac2,
+	eJor2, evIkC,
+	eQpXj,
+	eujoM,
+	etweO,
+	e87ce, eeolK,
+	edgOt, e7d4y, eMJRm, efJyK, eNgyo, emClo, e1Lh7, epXOQ,
+	e36Kx, e1B53,
+	eWY0h, eNFj3, efF5j, eYBgU, e2Z4M, ey9Bz, eSd5X, eisDD, e2q5B, ewCrq, e05M8, eZ8He, esKli, equL2, eRW6k, eJ4Fg, eJ1Ec, e5Y29, epZRE, eybMK, elvTV, eHJn6, e8WbO,
+	eQbD1, eQRtC, elRqO, eW6z6, eklDX, eQti9, eNfOk, eW1Xj,
+	eshCS, e8INu, eEe5K, e6gZI, erCSg, eA8AT, eZOp5, egelK,
+	ejcql,
+	etYoz,
+	ervYF, e9N56, era8X, eacFJ,
+	eqKYK, eFxuo,
+	egtKN, eUlWg, eKVKp, e9DAJ, ejOsh, eGDnT,
+	eAnFy, eyUGr,
+	eZilx, eyppo, eAqZc,
+	eWpST, eDh91,
+	ektYL, evILx,
+	e4LaG, eXvyV, eh9ps, etyQ7, eydtC,
+	e7P1E, e2XqV,
+	eya5x, eLGPg, eGUL0,
+	erOqM, eDIJG, eR4kk, e0lhc,
+	eNw6I,
+	eoFvr,
+	eXiYE,
+	elhCg, e1WG9, euJz3, e8Bmy, ensO7, eptYG, edwea,
+	e70ly, ePEl6,
+	erZV3, eC2XX, earFg, ev2vX,
+	eYl42,
+	eRM5F,
+	er1j8,
+	esOiG,
+	eQy3a,
+	ev9iN,
+	eKGvd, eMrHl, e2z57,
+	e3VvC, eB9BF, eADn6, eYEqO, elKL7, eBJPK, eoHaN,
+	erGmB, e2aNJ, eO0BZ, eYrmy,
+	eaYkE, eOdUj,
+	eaffA,
+	ew1MU, evx6u,
+	eCFpS, er0hQ, emlxz, ePsVx, erw0j, eJJ3U, eZkUM,
+	eZR0K, eiqIo,
+	e5R13,
+	elOLU, e4rV7, e4in0, epuFM,
+	e4Qbk, ezzuR,
+	ecf6K, eqJP5,
+	esKtQ,
+	e6ANo, eva46, eMjZJ, ehpCG, eFFLM, edCo1, ePKjE, eVv0t, ev9dy, en1sb, epKs8, eBHjz, edBpQ, exs0G, eCk8g, etjRk,
+	eKMl9, eEuAm,
+	e7wKk, eugCg, eiPlU,
+	eMMy7, eKohP, eK5wK, e6oWK, e5dyI, eOA7v, eu78o, edHMJ,
+	eaEhE, ecnV2, eB7Pw,
+	eKbe2,
+	eFToF,
+	evN3g,
+	eP0ZC, etxYS,
+	ehAv0,
+	eYuCJ,
+	eXj4X,
+	eONZM,
+	eMBF3,
+	ee5br,
+	eKIQs,
+	evA3N,
+	egKZ2,
+	e5sUi,
+	eEGoL,
+	es02I,
+	eCyzL,
+	eA7MX,
+	etL7R,
+	eBTPg,
+	e5Uch, ej4bu, eLNhw,
+	eWhB7, er85x,
+	eviOQ, eXwfX,
+	eGojo, eCCt0,
+	esP1F, eONxT, eHCeu, e9E7L, eInS5, el3ex, e9UxT,
+	eIRbA,
+	ejFTx,
+	eAkey,
+	eJY0P,
+	ewvGt, encVu, essqT, e9sF2,
+	eHzPI, e7lFN, eTB9t,
+	eFcM1,
+	eEW8R,
+	eExWt,
+	etlzN, e4dI8, erGUz, eLkDj, e35RV, e7CbW, eKo2F, eRo5z,
+	ejb2L,
+	e9Aza, eKUoo,
+	edSHz, emt7r, eFryz,
+	eGwve, e3e9U, ePquG, e2kwu,
+	eOB4n, e4ZcK, eJ2Qs,
+	eLsDb,
+	exRdC,
+	ehFdq, exYnR, eh860,
+	ebn8j, emcbW, eHMsq, eBJyG, e0CxR,
+	e4L7d, eWGOC,
+	eG7Zg,
+	e4O57, eAYbi, eA9B4, eKGtP, ed3oV,
+	eMVkL, eHxHq,
+	eqzAM, efkdb, ecm6e, edhCz, e4yBF, enOTR,
+	e1Ari,
+	edXSc,
+	etfxZ, eDBzg, eniXw,
+	eejyX, eIbNi,
+	efKoL, etJoT,
+	eiQg6, er6xy, eFR7n, e1t5m,
+	eQo3o, eHNB8,
+	eKKF0,
+	eL7cJ,
+	enTg7, eYRPY, eFsf9,
+	ep7DD, ezMvM, eJAs4,
+	e1Spp, eBrB0, eiYjA, eesUC, eC4P5, eNgDp, eeGni, eAmeW, e5Xt3, e99Bg, epwCs, eWRbH, eyjKp, etVbk,
+	ej92z, eos6C,
+	ePpXN, eLhyb, esOrD, e8Gzo,
+	eH7ye,
+	enta9,
+	eu32v, ehF0c, ejvEd, eRPHh, eTzgl, eQ7zv, eU4Mw,
+	eXCki, eBShK, ennr8, exJaS, e6Fi1, eHT7l, e9ME4,
+	eHqjY, eM9pz,
+	eCpZE,
+	eakcP, eyY37, eZIW8,
+	eNtps,
+	eJaDF, eC6KW,
+	erBcV, e5u8Q, eGxEN, eT2uB, eS86G, eUZz8, emlDy, esAuQ, exr1N, egtlO, eAus3, eXQiy, e3AE1,
+	eq2vQ, exRWZ, eUL9A,
+	eE3V2, eghx2, eGH74, eiJT0, eiGBn, e5TWt,
+	ed4Wn, e59lZ, e0dwA,
+	eindO, eAb2M,
+	eKnXi, ehwex, eF4A4,
+	e0SVp,
+	eOeH5, el1r0,
+	egDGo, eqn0I,
+	eLBAp, eZKgt,
+	evunP, eYgrR,
+	eZr70, ei6KE,
+	eaAtp,
+	eQi55, eE4qK, ex7LM, efLJo, eTFjA, eRedn, ewJp2, eXYO2,
+	eio45, eRaiN,
+	eRsV6,
+	eoY9E,
+	ee8ng, enUqY, em3I7, eQu8T, e7rFZ, eLghz, e6thL,
+	eTKO7,
+	elSmG, egwJG, egHUz,
+	eCzNw, e8r78, ewC7M,
+	e4pgc, eG0gJ, eKedv, exkmC, e2dUl,
+	eSkSE, eNLY1, ecSMX,
+	eiCLe, eCIgp,
+	et0nq, ebEqL, eij6D, excGl, evJvC, ePWEL, eJm0d, e85AV, e6hOd, ef0vK,
+	eY7lp, eAzSS, eZRkW, e1Rsj, eSH9W,
+	eSksp, e6hYp,
+	e8cDy,
+	eUUla, eAWES, eB4GM, eQbxa,
+	eogAl, e4x5B, eidlL, eSblS,
+	ewvx1, ek0HW,
+	eRpMQ, eC199, e65GW, e3S9S,
+	erS7M, eKYQn, eXKdS,
+	egABe, eW9KZ, elthb, eKgok, exI4C,
+	et0YW, eFGCQ,
+	etOaA, eHYCr, eIyUm, ekpHL, ei20u, ecYWn, eCGHS, eRxaT, eMQ8G, eW5BL, ejUsY, e3bJs, eD6Nc, eHFFj, edQiH, evvDX, ex0G9, e8NkR,
+	eG139,
+	ejZWD, ejod0,
+	epfKA, ewVNN, e2hfK, e7zJ7, e5IxF, ewYVH,
+	eV4Ax, eRSm2, evQew, elfuR, e73VK,
+	eyanT,
+	eUtfC, eLJFp,
+	eGnDz,
+	eKHdE, eYLMG, esCvy,
+	e5fIP, eMTLc,
+	el1hN, emu95,
+	eYHIW, el6wV, eWi0W,
+	eYO59, ekdWo, epnnT,
+	eLR1F, eD4RB, eYtaO, ezybg, eRT6B, ePCTf, ef4OW,
+	eys3y,
+	ek5gb, en7o3, eULm6, eDibz, e1oK1, eO81k, exGrP, eOfW2,
+	eZ896,
+	eH33J, eCI9F, eOwt8, eZo0a, eNwil, e0AdX, eZKvE,
+	e0a0b, eCqnO,
+	eBhqb,
+	ePAqn, e3Yy8, ekEmH, eTXmb, eMuxL, eMNIw, ejMbx, eNhyw, e0OjB, e07TD, e1zDk, eiQEe, eojTl, eFge8, ebIE9,
+	eId1p, eD8SV, eGnxY,
+	eJbDw, eltGE,
+	e14uq, eUOzx, e050l, eI5A7, eHPnp,
+	eeC0Y,
+	exdGU,
+	elvft,
+	euLX3, eatSm,
+	eNm6h, e8CRF,
+	epelF,
+	eTmS1, eWbKA, ePiki, eLA0h, ey5HH, epb1T, epVAp, eoPcp, eJq7X, etXt8, eiPT4, exW1M, ek3Md, eKLxX, e6SOH,
+	efKl6, eBJPO, eEtW7, eJ0tf, eIArB,
+	egYry, eEm1E,
+	eDsSG, eK5Hl,
+	eJwTe, eoaJ3,
+	e2rst, ea2Hn,
+	eJBCx, eaji3, etEqY,
+	eH49x, e9vOs,
+	eUAS0, eaJgr, eP1y3,
+	eT8A9, enDHF, eZy9y, ew1Qd,
+	eafiB, ehv78,
+	elqGG, el2az, eP3nV,
+	efpIc, erH72,
+	eZmJz, ezNRE,
+	e8rU5, erZMX,
+	ec8Ol, ekrZ7, eHxju, eC8P4, eHg8t,
+	e1GyZ,
+	eLdlk,
+	e8AwC, eC1Gl,
+	epeDF,
+	ebXvG, exg2m,
+	eBPgo, ekr0n, e2bGT,
+	ekP2C, efFz2,
+	eHtBZ,
+	exS2y, ehed5, eCZ3E, eT3t4,
+	eH0md, e0nYL, ewAEq,
+	e2SqA, eGUCS,
+	eeroO, erdoZ,
+	eMFEq,
+	eLxb3, eKAqF, eeW59,
+	evTFm, eSGd3, e8ltE,
+	eSAP5, eBee3,
+	eg1q0, emU9f,
+	eIbQ1, ePqFP, e6M2V, eZ3ZZ, eCX14,
+	enj0C, e63xt,
+	euWhO, ekqp8, ePfai,
+	eOEXD,
+	efckL, epuN3,
+	eSC6i, eyJT3,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eszvY,
+	eXn3Y,
+	emVpp, ezkL8,
+	ejwuo,
+	eampg, eOOrx, etiSy,
+	eAMni, eMLR8, eQKhV,
+	eyb7y,
+	eFQ6v,
+	efoGw, enQGY, e1w5M, edCin, erquL, eYAZa, eCcQl,
+	efrir, ecmXT, eXRnk, eBKxZ, e4SLL, etOML,
+	eDLMZ, eYrqC,
+	eOkKV, emGb8,
+	eoAhg, e2q0m, e4qc6,
+	enIVj,
+	eD9wj,
+	eu3R1,
+	ekADP,
+	e3d0L, eQRap, e82pt,
+	e0vDA,
+	eQ0ES, eSViz, ekOpl,
+	emVl9,
+	e85r6, eYnjs, ecB8m, eADHF, e2oKB,
+	eBZPe, eBnpe, eHwgP,
+	eCzTq, eBJvU,
+	eaPQX, ez1WG, emfzW,
+	eS4SE,
+	eRgrO, egUxr,
+	e4N6a,
+	eBPpH, eoDdz, eTWBb,
+	edXz1, enXNF,
+	eOfYK, ed9Ix,
+	eStyO, ehG2q, eKUZJ,
+	eELXO,
+	eGIww,
+	e5uzV,
+	eLbjY, eedoJ, e6PDN,
+	eWfHK, eCihy,
+	eB0PS, ei9dK,
+	ehJVb,
+	eTpgb, eER8Z, eCj87, eXWrP, etnKo, emOze, ebS8l, eyTFT, ecixk, eqeH2,
+	eIwMs, eSucj, eTODV, enb6i,
+	egunl, ekbvr, eoHG1, eEydj, e7abj, eqaqv, eSUyr,
+	eaEeR, ejXDy, eZqK9, e4f6s,
+	eMBno, ekbWU,
+	eLEcQ, e97wL, eQ0cR, eJsy7,
+	em9VU, eWyc2,
+	etL7o, etqYW, eP7pV, e5cEa,
+	eD0vh, e7x7y,
+	eTr5h, e0yNp, efPSr,
+	ejnPr, ejXj2,
+	ea6WO, eaAo7, eLIxW,
+	esK1r, eAZ2N, e3Gqr,
+	e967j, eLPpb, e6WJi, eyHaf, eb1al,
+	enUjw, etEjr,
+	e4dkT, e066h,
+	erhDb, ekO1t, e6non, eo360, eh7Au, ev89h, eF4df,
+	eab31, ebdS4,
+	eGVXi, eGcfq, e3BqZ, e1gsR, eIt4i, eEYA3, eLOb7, ecTQ4, erC0B, eJm72, eAbN4, e96JN, eFmsG,
+	eXGAI, ewqx4,
+	ebq2M, eqaLK, etTPZ, e5Qpg, eH3mn, el9mv, eSkL0,
+	eoLew, e0Xg4,
+	e4vMG, ewoKV, eQrla, ez3oY, esXT8, ed2uA, etqdt, eMAvl, eACLm, eWIm0,
+	ePiem, eBw8I,
+	eNjor, e32Ei, eGukT, eucgC, edszp, e17kL, ecoSv, e2Ooy, eFrPP,
+	eOBYM, ezUqw,
+	etwiM, e4hGx, eFQIZ, eQbFT, e6My5, e7zux, e8GVC, ec8Me, euOms, ehCKY, eaBIq,
+	eePCL, eFGaY,
+	eC4Q3, e0Mts, eHLTj, exXVX, eO0nZ, erm4A, eF4Wd, eO4pW,
+	eluW7, ezjSo,
+	ePhUD, e029Q, ebS9S, eQpnS, eOZ9X, eTPQ8, epn0F, eVUtU,
+	etYmo, e9peh,
+	e5Zlq, enrKp, ewpoQ,
+	eFcuK,
+	eqCrS, eo098, esprS,
+	ecKzc, eJ44S, eyZAb,
+	eIF1Y,
+	et3jd, exVd9, eiFGt,
+	e2mF4, ezBii,
+	eREHw, eLum1, eP7rP, e4wwU, e2vpI,
+	e4yFB, ec2Qg, eD2OG,
+	ewsFc, eAyVr, eqdbd,
+	eEyhd, er7Fd, eAMJ4,
+	e5qCj, e2D64, eaaYF, evbnu, eK2vz, e6JTO,
+	eK7Xt, e5e5Y, ex0bo,
+	exKuy, eQwHW, eyZ3s, e5jJ4, expvX, eXk5I, easbB, efVwb, en2g8, emfK4, eFqPL, evAI2, e1Foc, eidbM, eUteu, eLgfe,
+	ehNQN, ePvPN, eajjZ,
+	ePnEl, eu9ix, e4A7m, eAPDk, eK4gy, e18aT, ec4qH, etcsw, e31qF, emV89, ebzRU, eykef,
+	evKia, e6jkA, e62bj,
+	eW8hf, ewpfj, eVFbK, eutuO, ezJX5, efa6m, e5Zl4, eTWRF, efvho, eG5k5, eexFD, e7APn, ekfkD,
+	eL61j, e1tPn, ehMM0,
+	enrV1, eELAA, elHr4, emPUj, e7jvf, ejTgK, egPC7, esI00, eknMB, e1xAZ,
+	eBvVj, e7A6R,
+	eV2u1, edYzv, eGlLU, eTk5S, eGMD7, e4bT2, ebu8m, egma0, eA3Q9, eekws, eXkIe, evuaa, eqc63, ehcdM, e3X4j, e5lc6, eUmSM,
+	eQwx3, eiO1A, eEAns, e4FdL,
+	erTKm, e3EVz, eJ753, eXrz4, eET6G,
+	eTKZY, eHzUj, evwpW,
+	euNjU, eMKvJ, eKlJb, eIuu1, eTZWv, eG0oe, eINpi, e233M, es45t, ei6Xz, ePJ9v, ewojX, eHRBz,
+	ehVGf, e4oXX,
+	e9GUe, eAcDw, eVijX, eWZ31, ekATd, e7Qgb, ebzef, evbHR, eajX9, ehGsS, e5970,
+	e58Z6, ee30n, eUY6Q,
+	ewKU2, e0Yx1, eaeA5, e0f7E, ebPVG, eF7Gp, enQfJ, eI8YJ, edCha, eri0q, ePlet, erafx, efqdA, eAP5Y,
+	efPtB, e87Es, eDC8c, eVwjR,
+	eDR4D, eY9bM,
+	evtrg, e6wsW, eEQaH, eTXIl,
+	e55rL, eefMT,
+	efcPm, ev9yp, eREPj, ebHmG, ePNW5, eZ9Ru,
+	eJNW3, eOPXP, e3Yvo,
+	efrHg, eE9Wp, e7RW4, enJDw, evBwU, eC1G8,
+	euhA9, e86Ta, eY2Cn, eROBi, eN7oK,
+	eEeLA, etJ4f, eUGkU, eYHmv,
+	e7Sj9, eFssC, eo1M9,
+	eG6ff, emGb4, epmaO, ettd6,
+	euCoS, eqcOE, ezlxk,
+	eaE8M, eg7yX, etDNL, eZFkC, esKVr, en6BR, ewtsf,
+	eSaf8, enyAt, exWVI,
+	e0Fh2, eLVpZ, eYYmT, e4tQ9, eXq5T,
+	e2iLA, ecOdB, egdnz,
+	ewxf4, eUzRF, eJzbP, eC8Le,
+	ewk4u, eMhd0, el7XM,
+	e0iPe, eYxIx, e7jwV, e7KZa,
+	eTjFx, ezslr, ep7h6,
+	e1ZOi, eT7nF, e8BSk, eMjrg,
+	eSVHC, em6Vu, e061K,
+	eRmGU, eA9ku, eHGYe, ep5uU,
+	eV6ko, epNPZ, eutGr,
+	eNeIx, eKtDW, eJwWN, eRcbK, eZ1po, exXXZ,
+	etmN2, elkWg, eSxUe,
+	eEnwJ, eCBZJ, eDFln,
+	eGR9L, e4uWM, e7Mh1,
+	eKQ8z, eyibY, eA5bm, emLT2,
+	evheL, e0xYn, etNfJ,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eYk0a, e0Gd0, eSJi8, eWG54,
+	erG8p, eGHnE, eLuiI,
+	eyS6J, eKlqU, ePNxD, eWv6y, eml0H, eKyQh, efFXj,
+	eHNFO, eX1ol, eoUu5, etwp3, efcxt, eHd8I, ewDO3, eK9YE, eQ6jJ, eEY7z, eF4N9, eGXay, epimc, eX2mL, eXL4g, e9sOO,
+	eLY6k, e8Rrl, eZvns, eJd2e, eX36j, e3Dgc, eFWd8, eOjMR,
+	eCulO, ebFI4, eT9lH, eAypY, e7GOK, ewzxs, eC0UF, e4FWb, e6s4b,
+	em8dp, eK7gU, eWrmW,
+	eCrGG, eobiv, e0WXi,
+	eJh21, erXyf,
+	esQma, ev7md, eJHgr,
+	e9WMO, e42Sw, ekHLH, e1ikf, eWN4l,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	e0fS4, eVjNz, et2yX, e7QOO, evyND, eBsCn, e7r4m,
+	e11cx,
+	euv11, eqIso, e2pWo, eyGZQ, eOVKY, ewbC2, eq2yL, eFurz, eMnjy, eCEvt, e0SjN,
+	e4MN5, etuOu, encP5, ejJ5u, e22rO, eicrp, eH1Mt,
+	eQ8ST, e1U4j, eua4A, eY6Bm, eQNF6, eIXid, ebaxj, eeE0U,
+	eTCcI, eIXQo,
+	ed2sR, eyLJ6, eJreJ, eZdHP, eg6CU, elceQ, eWeHJ, e2LLK, evAMM, eZdUH,
+	eiyMY, eXi4w, eECGz, eJjLZ, e2Ujg, eByNB, e7peS,
+	ezU1q, egsbE, eyqlQ, eQrWD, eSa3g, eIGIA, eWF8E, e3OTr,
+	e4SSa, e4jXS, ejheL, e2y1X, euYYd, e3vWZ, elPG0 smithy.SchemaExtensions
+
+var iQmqI = n("AssociateEntitiesToExperience")
+var iQ6ve = n("AssociatePersonasToEntities")
+var iHyhW = n("BatchDeleteDocument")
+var idc6o = n("BatchDeleteFeaturedResultsSet")
+var iwhhz = n("BatchGetDocumentStatus")
+var ixm8I = n("BatchPutDocument")
+var iTPgm = n("ClearQuerySuggestions")
+var iODKg = n("CreateAccessControlConfiguration")
+var iJD3U = n("CreateDataSource")
+var iLyRy = n("CreateExperience")
+var iwScw = n("CreateFaq")
+var irThQ = n("CreateFeaturedResultsSet")
+var i9Wwg = n("CreateIndex")
+var iFmRB = n("CreateQuerySuggestionsBlockList")
+var iprpL = n("CreateThesaurus")
+var iLa0p = n("DeleteAccessControlConfiguration")
+var ieuwb = n("DeleteDataSource")
+var i3qgv = n("DeleteExperience")
+var ir9bR = n("DeleteFaq")
+var icWTi = n("DeleteIndex")
+var iab18 = n("DeletePrincipalMapping")
+var iOBqI = n("DeleteQuerySuggestionsBlockList")
+var iEIs4 = n("DeleteThesaurus")
+var iWBXd = n("DescribeAccessControlConfiguration")
+var iAQLx = n("DescribeDataSource")
+var i2ePO = n("DescribeExperience")
+var irq8p = n("DescribeFaq")
+var iF89A = n("DescribeFeaturedResultsSet")
+var imLtu = n("DescribeIndex")
+var ik94B = n("DescribePrincipalMapping")
+var iV5lf = n("DescribeQuerySuggestionsBlockList")
+var i0Yif = n("DescribeQuerySuggestionsConfig")
+var iQGug = n("DescribeThesaurus")
+var iPdC9 = n("DisassociateEntitiesFromExperience")
+var iDgoy = n("DisassociatePersonasFromEntities")
+var iSdrY = n("GetQuerySuggestions")
+var iSiOF = n("GetSnapshots")
+var i5Kfi = n("ListAccessControlConfigurations")
+var iCsyE = n("ListDataSources")
+var iBsRl = n("ListDataSourceSyncJobs")
+var ircQL = n("ListEntityPersonas")
+var i0GNo = n("ListExperienceEntities")
+var i9y6L = n("ListExperiences")
+var iidYg = n("ListFaqs")
+var ipF1g = n("ListFeaturedResultsSets")
+var iB9ED = n("ListGroupsOlderThanOrderingId")
+var ifLir = n("ListIndices")
+var ijEqd = n("ListQuerySuggestionsBlockLists")
+var iM9Sf = n("ListTagsForResource")
+var ihtp5 = n("ListThesauri")
+var i4YjL = n("PutPrincipalMapping")
+var iQimr = n("Query")
+var iZAAE = n("Retrieve")
+var izbnI = n("StartDataSourceSyncJob")
+var icxnj = n("StopDataSourceSyncJob")
+var ir72N = n("SubmitFeedback")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iG6ny = n("UpdateAccessControlConfiguration")
+var i0GnD = n("UpdateDataSource")
+var ipef2 = n("UpdateExperience")
+var iBAnK = n("UpdateFeaturedResultsSet")
+var i6j6D = n("UpdateIndex")
+var iMh6u = n("UpdateQuerySuggestionsBlockList")
+var igmee = n("UpdateQuerySuggestionsConfig")
+var iiw6H = n("UpdateThesaurus")
+var iaRHI = n("AWSKendraFrontendService")
+var im9JG = n("AccessControlConfigurationId")
+var i5AfA = n("AccessControlConfigurationName")
+var ioadY = n("AccessControlConfigurationSummary")
+var iHyPB = n("AccessControlConfigurationSummaryList")
+var i6H2q = n("AccessControlListConfiguration")
+var irhKV = n("AccessDeniedException")
+var iQEsL = n("AclConfiguration")
+var iUMmz = n("AdditionalResultAttribute")
+var i8T2k = n("AdditionalResultAttributeList")
+var iaaCb = n("AdditionalResultAttributeValue")
+var iWcA7 = n("AdditionalResultAttributeValueType")
+var i2bbu = n("AlfrescoConfiguration")
+var iyA4a = n("AlfrescoEntity")
+var i5dau = n("AmazonResourceName")
+var irml2 = n("AssociateEntitiesToExperienceFailedEntityList")
+var iF7c9 = n("AssociateEntityList")
+var iU7BU = n("AttributeFilter")
+var iOlab = n("AttributeFilterList")
+var iDdn1 = n("AttributeSuggestionsDescribeConfig")
+var iGnJu = n("AttributeSuggestionsGetConfig")
+var iXIJp = n("AttributeSuggestionsMode")
+var iPs0e = n("AttributeSuggestionsUpdateConfig")
+var imAxj = n("AuthenticationConfiguration")
+var ig62V = n("BasicAuthenticationConfiguration")
+var iag9F = n("BasicAuthenticationConfigurationList")
+var ixwgI = n("BatchDeleteDocumentResponseFailedDocument")
+var iplXi = n("BatchDeleteDocumentResponseFailedDocuments")
+var iWSPj = n("BatchDeleteFeaturedResultsSetError")
+var iGjCX = n("BatchDeleteFeaturedResultsSetErrors")
+var iuGko = n("BatchGetDocumentStatusResponseError")
+var i1yXD = n("BatchGetDocumentStatusResponseErrors")
+var iCBSF = n("BatchPutDocumentResponseFailedDocument")
+var i1XDQ = n("BatchPutDocumentResponseFailedDocuments")
+var iI5ZS = n("Blob")
+var iQ92R = n("Boolean")
+var iJMFf = n("BoxConfiguration")
+var iLGfu = n("CapacityUnitsConfiguration")
+var iQ45G = n("ChangeDetectingColumns")
+var iti09 = n("ClaimRegex")
+var ijCyS = n("ClickFeedback")
+var if4Rb = n("ClickFeedbackList")
+var ilBAc = n("ClientTokenName")
+var iEWj5 = n("CollapseConfiguration")
+var iTq42 = n("CollapsedResultDetail")
+var iQF65 = n("ColumnConfiguration")
+var iNqph = n("ColumnName")
+var iImwg = n("ConditionOperator")
+var irXRE = n("ConflictException")
+var iSWfb = n("ConflictingItem")
+var iUmGO = n("ConflictingItems")
+var i7caJ = n("ConfluenceAttachmentConfiguration")
+var iGld6 = n("ConfluenceAttachmentFieldMappingsList")
+var i19sU = n("ConfluenceAttachmentFieldName")
+var iMdkf = n("ConfluenceAttachmentToIndexFieldMapping")
+var itHS1 = n("ConfluenceAuthenticationType")
+var iNsXQ = n("ConfluenceBlogConfiguration")
+var iqfx4 = n("ConfluenceBlogFieldMappingsList")
+var ia2x3 = n("ConfluenceBlogFieldName")
+var iPi5n = n("ConfluenceBlogToIndexFieldMapping")
+var iIeyv = n("ConfluenceConfiguration")
+var iMJeA = n("ConfluencePageConfiguration")
+var ijQFv = n("ConfluencePageFieldMappingsList")
+var iET8J = n("ConfluencePageFieldName")
+var isKXL = n("ConfluencePageToIndexFieldMapping")
+var iQSWO = n("ConfluenceSpaceConfiguration")
+var iHKlG = n("ConfluenceSpaceFieldMappingsList")
+var iHfUO = n("ConfluenceSpaceFieldName")
+var iJEiH = n("ConfluenceSpaceIdentifier")
+var i4AyZ = n("ConfluenceSpaceList")
+var il0dB = n("ConfluenceSpaceToIndexFieldMapping")
+var i2kzp = n("ConfluenceVersion")
+var iLy8w = n("ConnectionConfiguration")
+var ijuGU = n("Content")
+var iRpIR = n("ContentSourceConfiguration")
+var iaCBn = n("ContentType")
+var iVrHi = n("Correction")
+var iFESd = n("CorrectionList")
+var iFu4T = n("CrawlDepth")
+var imDle = n("CustomDocumentEnrichmentConfiguration")
+var iTyKc = n("DatabaseConfiguration")
+var iXL0X = n("DatabaseEngineType")
+var iCiis = n("DatabaseHost")
+var iGBuJ = n("DatabaseName")
+var iF47F = n("DatabasePort")
+var iG8qt = n("DataSourceConfiguration")
+var ijm6y = n("DataSourceDateFieldFormat")
+var iCLA8 = n("DataSourceFieldName")
+var ikbRK = n("DataSourceGroup")
+var i3Xgv = n("DataSourceGroups")
+var iamWI = n("DataSourceId")
+var icyK3 = n("DataSourceIdList")
+var ihoS5 = n("DataSourceInclusionsExclusionsStrings")
+var icEVV = n("DataSourceInclusionsExclusionsStringsMember")
+var iQuNw = n("DataSourceName")
+var in9tU = n("DataSourceStatus")
+var i1gEY = n("DataSourceSummary")
+var ieQCK = n("DataSourceSummaryList")
+var ik6IR = n("DataSourceSyncJob")
+var ieOv1 = n("DataSourceSyncJobHistoryList")
+var i87o8 = n("DataSourceSyncJobId")
+var i4Ep1 = n("DataSourceSyncJobMetrics")
+var iLhNf = n("DataSourceSyncJobMetricTarget")
+var iX7N3 = n("DataSourceSyncJobStatus")
+var izoHQ = n("DataSourceToIndexFieldMapping")
+var i3DEL = n("DataSourceToIndexFieldMappingList")
+var i1nGy = n("DataSourceType")
+var iI94q = n("DataSourceVpcConfiguration")
+var iaKgY = n("Description")
+var iJXYG = n("DisassociateEntityList")
+var iM8sR = n("Document")
+var i9jzQ = n("DocumentAttribute")
+var iuXOp = n("DocumentAttributeCondition")
+var i8gSf = n("DocumentAttributeKey")
+var i3TMT = n("DocumentAttributeKeyList")
+var i0jzU = n("DocumentAttributeList")
+var iJI9W = n("DocumentAttributeStringListValue")
+var i0FMW = n("DocumentAttributeStringValue")
+var iZN8S = n("DocumentAttributeTarget")
+var iz7hZ = n("DocumentAttributeValue")
+var isTvt = n("DocumentAttributeValueCountPair")
+var iHLq0 = n("DocumentAttributeValueCountPairList")
+var i1IUi = n("DocumentAttributeValueType")
+var i1u4e = n("DocumentId")
+var iL77i = n("DocumentIdList")
+var ijJSz = n("DocumentInfo")
+var i6SlE = n("DocumentInfoList")
+var iWrvw = n("DocumentList")
+var iYjOR = n("DocumentMetadataBoolean")
+var iJNTf = n("DocumentMetadataConfiguration")
+var iVc5r = n("DocumentMetadataConfigurationList")
+var ivPaJ = n("DocumentMetadataConfigurationName")
+var ickwb = n("DocumentRelevanceConfiguration")
+var iaiHi = n("DocumentRelevanceOverrideConfigurationList")
+var iKEur = n("DocumentsMetadataConfiguration")
+var iMpqL = n("DocumentStatus")
+var ijCVr = n("DocumentStatusList")
+var iAxdF = n("DocumentTitle")
+var iG35W = n("Domain")
+var i56P8 = n("Duration")
+var ifruU = n("Endpoint")
+var iRWh6 = n("EndpointType")
+var iP4Z4 = n("EnterpriseId")
+var i1qql = n("EntityConfiguration")
+var iwgOa = n("EntityDisplayData")
+var iw1QA = n("EntityFilter")
+var iD6Hj = n("EntityId")
+var i5zOA = n("EntityIdsList")
+var ihJJ1 = n("EntityPersonaConfiguration")
+var iZOvj = n("EntityPersonaConfigurationList")
+var iKOhj = n("EntityType")
+var iqfQd = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var ijCJC = n("ExcludeMimeTypesList")
+var iowUG = n("ExcludeSharedDrivesList")
+var ihs5e = n("ExcludeUserAccountsList")
+var ipeLz = n("ExpandConfiguration")
+var i9OUv = n("ExpandedResultItem")
+var iSmjo = n("ExpandedResultList")
+var i62H8 = n("ExperienceConfiguration")
+var i6luq = n("ExperienceEndpoint")
+var iyUYZ = n("ExperienceEndpoints")
+var ih9jG = n("ExperienceEntitiesSummary")
+var iNeHX = n("ExperienceEntitiesSummaryList")
+var iiygl = n("ExperienceId")
+var idVAe = n("ExperienceName")
+var ipIPh = n("ExperiencesSummary")
+var icMAc = n("ExperiencesSummaryList")
+var iWYE1 = n("ExperienceStatus")
+var iTYiS = n("Facet")
+var iGonI = n("FacetList")
+var iTEql = n("FacetResult")
+var ibg3D = n("FacetResultList")
+var iuGNm = n("FailedEntity")
+var i2tE8 = n("FailedEntityList")
+var i9PO8 = n("FailureReason")
+var iK1ZC = n("FaqFileFormat")
+var i9kDO = n("FaqId")
+var ib6I3 = n("FaqIdsList")
+var ijf9O = n("FaqName")
+var ip8Y5 = n("FaqStatistics")
+var i5mVy = n("FaqStatus")
+var ik5jc = n("FaqSummary")
+var ixS8o = n("FaqSummaryItems")
+var irFgj = n("FeaturedDocument")
+var iYIOI = n("FeaturedDocumentList")
+var ihtBJ = n("FeaturedDocumentMissing")
+var iuvqu = n("FeaturedDocumentMissingList")
+var iwwT2 = n("FeaturedDocumentWithMetadata")
+var igGjE = n("FeaturedDocumentWithMetadataList")
+var ijmAV = n("FeaturedResultsConflictException")
+var iMTb6 = n("FeaturedResultsItem")
+var iDypg = n("FeaturedResultsItemList")
+var iyJSq = n("FeaturedResultsSet")
+var iaK9t = n("FeaturedResultsSetDescription")
+var iircf = n("FeaturedResultsSetId")
+var iVZBI = n("FeaturedResultsSetIdList")
+var ieYc7 = n("FeaturedResultsSetName")
+var iwHnx = n("FeaturedResultsSetStatus")
+var iZXHb = n("FeaturedResultsSetSummary")
+var iJor2 = n("FeaturedResultsSetSummaryItems")
+var iQpXj = n("FeedbackToken")
+var iujoM = n("FileSystemId")
+var itweO = n("FolderId")
+var i87ce = n("FolderIdList")
+var idgOt = n("FsxConfiguration")
+var i36Kx = n("FsxFileSystemType")
+var iWY0h = n("GitHubConfiguration")
+var iQbD1 = n("GitHubDocumentCrawlProperties")
+var ishCS = n("GoogleDriveConfiguration")
+var ijcql = n("GroupAttributeField")
+var itYoz = n("GroupId")
+var irvYF = n("GroupMembers")
+var iqKYK = n("GroupOrderingIdSummaries")
+var igtKN = n("GroupOrderingIdSummary")
+var iAnFy = n("Groups")
+var iZilx = n("GroupSummary")
+var iWpST = n("HierarchicalPrincipal")
+var iktYL = n("HierarchicalPrincipalList")
+var i4LaG = n("Highlight")
+var i7P1E = n("HighlightList")
+var iya5x = n("HighlightType")
+var irOqM = n("HookConfiguration")
+var iNw6I = n("Host")
+var ioFvr = n("IdentityAttributeName")
+var iXiYE = n("Importance")
+var ilhCg = n("IndexConfigurationSummary")
+var i70ly = n("IndexConfigurationSummaryList")
+var irZV3 = n("IndexEdition")
+var iYl42 = n("IndexedQuestionAnswersCount")
+var iRM5F = n("IndexedTextBytes")
+var ir1j8 = n("IndexedTextDocumentsCount")
+var isOiG = n("IndexFieldName")
+var iQy3a = n("IndexId")
+var iv9iN = n("IndexName")
+var iKGvd = n("IndexStatistics")
+var i3VvC = n("IndexStatus")
+var irGmB = n("InlineCustomDocumentEnrichmentConfiguration")
+var iaYkE = n("InlineCustomDocumentEnrichmentConfigurationList")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iCFpS = n("Interval")
+var iZR0K = n("InvalidRequestException")
+var i5R13 = n("Issuer")
+var ilOLU = n("IssueSubEntity")
+var i4Qbk = n("IssueSubEntityFilter")
+var icf6K = n("IssueType")
+var isKtQ = n("JiraAccountUrl")
+var i6ANo = n("JiraConfiguration")
+var iKMl9 = n("JiraStatus")
+var i7wKk = n("JsonTokenTypeConfiguration")
+var iMMy7 = n("JwtTokenTypeConfiguration")
+var iaEhE = n("KeyLocation")
+var iKbe2 = n("KmsKeyId")
+var iFToF = n("LambdaArn")
+var ivN3g = n("LanguageCode")
+var iP0ZC = n("ListOfGroupSummaries")
+var ihAv0 = n("Long")
+var iYuCJ = n("LookBackPeriod")
+var iXj4X = n("MaxContentSizePerPageInMegaBytes")
+var iONZM = n("MaxLinksPerPage")
+var iMBF3 = n("MaxResultsIntegerForListAccessControlConfigurationsRequest")
+var ie5br = n("MaxResultsIntegerForListDataSourcesRequest")
+var iKIQs = n("MaxResultsIntegerForListDataSourceSyncJobsRequest")
+var ivA3N = n("MaxResultsIntegerForListEntityPersonasRequest")
+var igKZ2 = n("MaxResultsIntegerForListExperiencesRequest")
+var i5sUi = n("MaxResultsIntegerForListFaqsRequest")
+var iEGoL = n("MaxResultsIntegerForListFeaturedResultsSetsRequest")
+var is02I = n("MaxResultsIntegerForListIndicesRequest")
+var iCyzL = n("MaxResultsIntegerForListPrincipalsRequest")
+var iA7MX = n("MaxResultsIntegerForListQuerySuggestionsBlockLists")
+var itL7R = n("MaxResultsIntegerForListThesauriRequest")
+var iBTPg = n("MaxUrlsPerMinuteCrawlRate")
+var i5Uch = n("MemberGroup")
+var iWhB7 = n("MemberGroups")
+var iviOQ = n("MemberUser")
+var iGojo = n("MemberUsers")
+var isP1F = n("MetricType")
+var iIRbA = n("MetricValue")
+var ijFTx = n("MimeType")
+var iAkey = n("MinimumNumberOfQueryingUsers")
+var iJY0P = n("MinimumQueryCount")
+var iwvGt = n("MissingAttributeKeyStrategy")
+var iHzPI = n("Mode")
+var iFcM1 = n("NameType")
+var iEW8R = n("NextToken")
+var iExWt = n("ObjectBoolean")
+var itlzN = n("OneDriveConfiguration")
+var ijb2L = n("OneDriveUser")
+var i9Aza = n("OneDriveUserList")
+var idSHz = n("OneDriveUsers")
+var iGwve = n("OnPremiseConfiguration")
+var iOB4n = n("Order")
+var iLsDb = n("OrganizationId")
+var ixRdC = n("OrganizationName")
+var ihFdq = n("Persona")
+var ibn8j = n("PersonasSummary")
+var i4L7d = n("PersonasSummaryList")
+var iG7Zg = n("Port")
+var i4O57 = n("Principal")
+var iMVkL = n("PrincipalList")
+var iqzAM = n("PrincipalMappingStatus")
+var i1Ari = n("PrincipalName")
+var idXSc = n("PrincipalOrderingId")
+var itfxZ = n("PrincipalType")
+var iejyX = n("PrivateChannelFilter")
+var ifKoL = n("Project")
+var iiQg6 = n("ProxyConfiguration")
+var iQo3o = n("PublicChannelFilter")
+var iKKF0 = n("QueryCapacityUnit")
+var iL7cJ = n("QueryId")
+var inTg7 = n("QueryIdentifiersEnclosingOption")
+var ip7DD = n("QueryResultFormat")
+var i1Spp = n("QueryResultItem")
+var ij92z = n("QueryResultItemList")
+var iPpXN = n("QueryResultType")
+var iH7ye = n("QuerySuggestionsBlockListId")
+var inta9 = n("QuerySuggestionsBlockListName")
+var iu32v = n("QuerySuggestionsBlockListStatus")
+var iXCki = n("QuerySuggestionsBlockListSummary")
+var iHqjY = n("QuerySuggestionsBlockListSummaryItems")
+var iCpZE = n("QuerySuggestionsId")
+var iakcP = n("QuerySuggestionsStatus")
+var iNtps = n("QueryText")
+var iJaDF = n("QueryTextList")
+var irBcV = n("QuipConfiguration")
+var iq2vQ = n("ReadAccessType")
+var iE3V2 = n("Relevance")
+var id4Wn = n("RelevanceFeedback")
+var iindO = n("RelevanceFeedbackList")
+var iKnXi = n("RelevanceType")
+var i0SVp = n("RepositoryName")
+var iOeH5 = n("RepositoryNames")
+var igDGo = n("ResourceAlreadyExistException")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iZr70 = n("ResourceUnavailableException")
+var iaAtp = n("ResultId")
+var iQi55 = n("RetrieveResultItem")
+var iio45 = n("RetrieveResultItemList")
+var iRsV6 = n("RoleArn")
+var ioY9E = n("S3BucketName")
+var ie8ng = n("S3DataSourceConfiguration")
+var iTKO7 = n("S3ObjectKey")
+var ilSmG = n("S3Path")
+var iCzNw = n("SaaSConfiguration")
+var i4pgc = n("SalesforceChatterFeedConfiguration")
+var iSkSE = n("SalesforceChatterFeedIncludeFilterType")
+var iiCLe = n("SalesforceChatterFeedIncludeFilterTypes")
+var it0nq = n("SalesforceConfiguration")
+var iY7lp = n("SalesforceCustomKnowledgeArticleTypeConfiguration")
+var iSksp = n("SalesforceCustomKnowledgeArticleTypeConfigurationList")
+var i8cDy = n("SalesforceCustomKnowledgeArticleTypeName")
+var iUUla = n("SalesforceKnowledgeArticleConfiguration")
+var iogAl = n("SalesforceKnowledgeArticleState")
+var iwvx1 = n("SalesforceKnowledgeArticleStateList")
+var iRpMQ = n("SalesforceStandardKnowledgeArticleTypeConfiguration")
+var irS7M = n("SalesforceStandardObjectAttachmentConfiguration")
+var igABe = n("SalesforceStandardObjectConfiguration")
+var it0YW = n("SalesforceStandardObjectConfigurationList")
+var itOaA = n("SalesforceStandardObjectName")
+var iG139 = n("ScanSchedule")
+var ijZWD = n("ScoreAttributes")
+var ipfKA = n("ScoreConfidence")
+var iV4Ax = n("Search")
+var iyanT = n("SecretArn")
+var iUtfC = n("SecurityGroupIdList")
+var iGnDz = n("SeedUrl")
+var iKHdE = n("SeedUrlConfiguration")
+var i5fIP = n("SeedUrlList")
+var il1hN = n("ServerSideEncryptionConfiguration")
+var iYHIW = n("ServiceNowAuthenticationType")
+var iYO59 = n("ServiceNowBuildVersionType")
+var iLR1F = n("ServiceNowConfiguration")
+var iys3y = n("ServiceNowHostUrl")
+var ik5gb = n("ServiceNowKnowledgeArticleConfiguration")
+var iZ896 = n("ServiceNowKnowledgeArticleFilterQuery")
+var iH33J = n("ServiceNowServiceCatalogConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var iBhqb = n("SharedDriveId")
+var iPAqn = n("SharePointConfiguration")
+var iId1p = n("SharePointOnlineAuthenticationType")
+var iJbDw = n("SharePointUrlList")
+var i14uq = n("SharePointVersion")
+var ieC0Y = n("SinceCrawlDate")
+var ixdGU = n("SiteId")
+var ilvft = n("SiteMap")
+var iuLX3 = n("SiteMapsConfiguration")
+var iNm6h = n("SiteMapsList")
+var ipelF = n("SiteUrl")
+var iTmS1 = n("SlackConfiguration")
+var ifKl6 = n("SlackEntity")
+var igYry = n("SlackEntityList")
+var iDsSG = n("SnapshotsDataHeaderFields")
+var iJwTe = n("SnapshotsDataRecord")
+var i2rst = n("SnapshotsDataRecords")
+var iJBCx = n("SortingConfiguration")
+var iH49x = n("SortingConfigurationList")
+var iUAS0 = n("SortOrder")
+var iT8A9 = n("SourceDocument")
+var iafiB = n("SourceDocuments")
+var ilqGG = n("SpellCorrectedQuery")
+var ifpIc = n("SpellCorrectedQueryList")
+var iZmJz = n("SpellCorrectionConfiguration")
+var i8rU5 = n("SqlConfiguration")
+var ic8Ol = n("Status")
+var i1GyZ = n("StorageCapacityUnit")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var ipeDF = n("SubnetId")
+var ibXvG = n("SubnetIdList")
+var iBPgo = n("SuggestableConfig")
+var ikP2C = n("SuggestableConfigList")
+var iHtBZ = n("SuggestedQueryText")
+var ixS2y = n("Suggestion")
+var iH0md = n("SuggestionHighlight")
+var i2SqA = n("SuggestionHighlightList")
+var ieroO = n("SuggestionList")
+var iMFEq = n("SuggestionQueryText")
+var iLxb3 = n("SuggestionTextWithHighlights")
+var ivTFm = n("SuggestionType")
+var iSAP5 = n("SuggestionTypes")
+var ig1q0 = n("SuggestionValue")
+var iIbQ1 = n("TableCell")
+var inj0C = n("TableCellList")
+var iuWhO = n("TableExcerpt")
+var iOEXD = n("TableName")
+var ifckL = n("TableRow")
+var iSC6i = n("TableRowList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iszvY = n("TeamId")
+var iXn3Y = n("Template")
+var imVpp = n("TemplateConfiguration")
+var ijwuo = n("TenantDomain")
+var iampg = n("TextDocumentStatistics")
+var iAMni = n("TextWithHighlights")
+var iyb7y = n("ThesaurusId")
+var iFQ6v = n("ThesaurusName")
+var ifoGw = n("ThesaurusStatus")
+var ifrir = n("ThesaurusSummary")
+var iDLMZ = n("ThesaurusSummaryItems")
+var iOkKV = n("ThrottlingException")
+var ioAhg = n("TimeRange")
+var inIVj = n("Timestamp")
+var iD9wj = n("Title")
+var iu3R1 = n("Token")
+var ikADP = n("TopDocumentAttributeValueCountPairsSize")
+var i3d0L = n("Type")
+var i0vDA = n("Url")
+var iQ0ES = n("Urls")
+var imVl9 = n("UserAccount")
+var i85r6 = n("UserContext")
+var iBZPe = n("UserContextPolicy")
+var iCzTq = n("UserGroupResolutionConfiguration")
+var iaPQX = n("UserGroupResolutionMode")
+var iS4SE = n("UserId")
+var iRgrO = n("UserIdentityConfiguration")
+var i4N6a = n("UserNameAttributeField")
+var iBPpH = n("UserTokenConfiguration")
+var idXz1 = n("UserTokenConfigurationList")
+var iOfYK = n("ValidationException")
+var iStyO = n("ValueImportanceMap")
+var iELXO = n("ValueImportanceMapKey")
+var iGIww = n("VisitorId")
+var i5uzV = n("VpcSecurityGroupId")
+var iLbjY = n("Warning")
+var iWfHK = n("WarningCode")
+var iB0PS = n("WarningList")
+var ihJVb = n("WarningMessage")
+var iTpgb = n("WebCrawlerConfiguration")
+var iIwMs = n("WebCrawlerMode")
+var igunl = n("WorkDocsConfiguration")
+var iaEeR = n("AssociateEntitiesToExperienceRequest")
+var iMBno = n("AssociateEntitiesToExperienceResponse")
+var iLEcQ = n("AssociatePersonasToEntitiesRequest")
+var im9VU = n("AssociatePersonasToEntitiesResponse")
+var itL7o = n("BatchDeleteDocumentRequest")
+var iD0vh = n("BatchDeleteDocumentResponse")
+var iTr5h = n("BatchDeleteFeaturedResultsSetRequest")
+var ijnPr = n("BatchDeleteFeaturedResultsSetResponse")
+var ia6WO = n("BatchGetDocumentStatusRequest")
+var isK1r = n("BatchGetDocumentStatusResponse")
+var i967j = n("BatchPutDocumentRequest")
+var inUjw = n("BatchPutDocumentResponse")
+var i4dkT = n("ClearQuerySuggestionsRequest")
+var irhDb = n("CreateAccessControlConfigurationRequest")
+var iab31 = n("CreateAccessControlConfigurationResponse")
+var iGVXi = n("CreateDataSourceRequest")
+var iXGAI = n("CreateDataSourceResponse")
+var ibq2M = n("CreateExperienceRequest")
+var ioLew = n("CreateExperienceResponse")
+var i4vMG = n("CreateFaqRequest")
+var iPiem = n("CreateFaqResponse")
+var iNjor = n("CreateFeaturedResultsSetRequest")
+var iOBYM = n("CreateFeaturedResultsSetResponse")
+var itwiM = n("CreateIndexRequest")
+var iePCL = n("CreateIndexResponse")
+var iC4Q3 = n("CreateQuerySuggestionsBlockListRequest")
+var iluW7 = n("CreateQuerySuggestionsBlockListResponse")
+var iPhUD = n("CreateThesaurusRequest")
+var itYmo = n("CreateThesaurusResponse")
+var i5Zlq = n("DeleteAccessControlConfigurationRequest")
+var iFcuK = n("DeleteAccessControlConfigurationResponse")
+var iqCrS = n("DeleteDataSourceRequest")
+var icKzc = n("DeleteExperienceRequest")
+var iIF1Y = n("DeleteExperienceResponse")
+var it3jd = n("DeleteFaqRequest")
+var i2mF4 = n("DeleteIndexRequest")
+var iREHw = n("DeletePrincipalMappingRequest")
+var i4yFB = n("DeleteQuerySuggestionsBlockListRequest")
+var iwsFc = n("DeleteThesaurusRequest")
+var iEyhd = n("DescribeAccessControlConfigurationRequest")
+var i5qCj = n("DescribeAccessControlConfigurationResponse")
+var iK7Xt = n("DescribeDataSourceRequest")
+var ixKuy = n("DescribeDataSourceResponse")
+var ihNQN = n("DescribeExperienceRequest")
+var iPnEl = n("DescribeExperienceResponse")
+var ivKia = n("DescribeFaqRequest")
+var iW8hf = n("DescribeFaqResponse")
+var iL61j = n("DescribeFeaturedResultsSetRequest")
+var inrV1 = n("DescribeFeaturedResultsSetResponse")
+var iBvVj = n("DescribeIndexRequest")
+var iV2u1 = n("DescribeIndexResponse")
+var iQwx3 = n("DescribePrincipalMappingRequest")
+var irTKm = n("DescribePrincipalMappingResponse")
+var iTKZY = n("DescribeQuerySuggestionsBlockListRequest")
+var iuNjU = n("DescribeQuerySuggestionsBlockListResponse")
+var ihVGf = n("DescribeQuerySuggestionsConfigRequest")
+var i9GUe = n("DescribeQuerySuggestionsConfigResponse")
+var i58Z6 = n("DescribeThesaurusRequest")
+var iwKU2 = n("DescribeThesaurusResponse")
+var ifPtB = n("DisassociateEntitiesFromExperienceRequest")
+var iDR4D = n("DisassociateEntitiesFromExperienceResponse")
+var ivtrg = n("DisassociatePersonasFromEntitiesRequest")
+var i55rL = n("DisassociatePersonasFromEntitiesResponse")
+var ifcPm = n("GetQuerySuggestionsRequest")
+var iJNW3 = n("GetQuerySuggestionsResponse")
+var ifrHg = n("GetSnapshotsRequest")
+var iuhA9 = n("GetSnapshotsResponse")
+var iEeLA = n("ListAccessControlConfigurationsRequest")
+var i7Sj9 = n("ListAccessControlConfigurationsResponse")
+var iG6ff = n("ListDataSourcesRequest")
+var iuCoS = n("ListDataSourcesResponse")
+var iaE8M = n("ListDataSourceSyncJobsRequest")
+var iSaf8 = n("ListDataSourceSyncJobsResponse")
+var i0Fh2 = n("ListEntityPersonasRequest")
+var i2iLA = n("ListEntityPersonasResponse")
+var iwxf4 = n("ListExperienceEntitiesRequest")
+var iwk4u = n("ListExperienceEntitiesResponse")
+var i0iPe = n("ListExperiencesRequest")
+var iTjFx = n("ListExperiencesResponse")
+var i1ZOi = n("ListFaqsRequest")
+var iSVHC = n("ListFaqsResponse")
+var iRmGU = n("ListFeaturedResultsSetsRequest")
+var iV6ko = n("ListFeaturedResultsSetsResponse")
+var iNeIx = n("ListGroupsOlderThanOrderingIdRequest")
+var itmN2 = n("ListGroupsOlderThanOrderingIdResponse")
+var iEnwJ = n("ListIndicesRequest")
+var iGR9L = n("ListIndicesResponse")
+var iKQ8z = n("ListQuerySuggestionsBlockListsRequest")
+var ivheL = n("ListQuerySuggestionsBlockListsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iYk0a = n("ListThesauriRequest")
+var irG8p = n("ListThesauriResponse")
+var iyS6J = n("PutPrincipalMappingRequest")
+var iHNFO = n("QueryRequest")
+var iLY6k = n("QueryResult")
+var iCulO = n("RetrieveRequest")
+var im8dp = n("RetrieveResult")
+var iCrGG = n("StartDataSourceSyncJobRequest")
+var iJh21 = n("StartDataSourceSyncJobResponse")
+var isQma = n("StopDataSourceSyncJobRequest")
+var i9WMO = n("SubmitFeedbackRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i0fS4 = n("UpdateAccessControlConfigurationRequest")
+var i11cx = n("UpdateAccessControlConfigurationResponse")
+var iuv11 = n("UpdateDataSourceRequest")
+var i4MN5 = n("UpdateExperienceRequest")
+var iQ8ST = n("UpdateFeaturedResultsSetRequest")
+var iTCcI = n("UpdateFeaturedResultsSetResponse")
+var id2sR = n("UpdateIndexRequest")
+var iiyMY = n("UpdateQuerySuggestionsBlockListRequest")
+var izU1q = n("UpdateQuerySuggestionsConfigRequest")
+var i4SSa = n("UpdateThesaurusRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var moadY = l(&sCs2v)
+var mHyPB = l(&s1dbS)
+var m6H2q = l(&sijt8)
+var mrhKV = l(&sxSnA)
+var mQEsL = l(&s20pm)
+var mUMmz = l(&s8vac, &s722j, &sPw2k)
+var m8T2k = l(&sNysN)
+var maaCb = l(&sPezo)
+var mWcA7 = l(&sQhFT)
+var m2bbu = lh(&h2bbu, &sdXMv, &s89OA, &sEWev, &sMC0r, &sEXhU, &s5lk8, &spoOw, &sfOMQ, &saeqZ, &sfuOw, &sdNc3, &s2s3s, &sndjT)
+var myA4a = l(&sUmUa, &se0Fx, &sN6mF)
+var mrml2 = l(&sQ9so)
+var mF7c9 = l(&sGdcJ)
+var mU7BU = lh(&hU7BU, &suIFQ, &sdqS3, &s3s9o, &skfUC, &s0sxK, &squ13, &se5Hf, &sJfkC, &sh16n, &sUMHe)
+var mOlab = l(&sTIZ3)
+var mDdn1 = l(&sbImJ, &scZrv)
+var mGnJu = l(&sxcGu, &sH7Km, &sRM9l, &sZrQh)
+var mXIJp = l(&s3uwO, &s4Svo)
+var mPs0e = l(&shl9s, &sThlh)
+var mmAxj = l(&sbOqO)
+var mg62V = l(&siSat, &s3349, &shEw2)
+var mag9F = l(&sjt5G)
+var mxwgI = l(&smIFU, &sjSf9, &swrSe, &sJlj2)
+var mplXi = l(&smMKl)
+var mWSPj = l(&sf1hA, &scKPl, &sYFKX)
+var mGjCX = l(&sxFzr)
+var muGko = l(&sPvjI, &sHzkA, &sf3GA, &sb1Y4)
+var m1yXD = l(&sDJzA)
+var mCBSF = l(&sgrUN, &sVAlj, &sPsFA, &sjT3M)
+var m1XDQ = l(&shxwW)
+var mJMFf = lh(&hJMFf, &sAoLS, &s4Oj2, &sT9i5, &sxw6B, &s02fK, &s4W8J, &seZk1, &scQEt, &sQeyz, &sNGUO, &sYDeB, &ssS78, &sxEU6)
+var mLGfu = l(&sFUTC, &syHfQ)
+var mQ45G = l(&shZCn)
+var mjCyS = l(&szOAs, &skdT5)
+var mf4Rb = l(&sfdOI)
+var mEWj5 = l(&s4EWH, &sBTXb, &s1s6r, &s9vEX, &s6W17)
+var mTq42 = l(&sd3kq, &sCEue)
+var mQF65 = l(&sbp5H, &szlH4, &s79kf, &swrIJ, &s53U2)
+var mImwg = lh(&hImwg, &sg6PB, &sjtyo, &sUHmE, &sE0WQ, &sztC1, &sVmjJ, &sJpyi, &s0d8D, &s7qzP, &snJhh, &smmhj)
+var mrXRE = l(&sNc7w)
+var mSWfb = l(&s2Vqw, &s7yOu, &s2grZ)
+var mUmGO = l(&sIR50)
+var m7caJ = l(&sR0fV, &suTlf)
+var mGld6 = l(&sHNFG)
+var m19sU = lh(&h19sU, &sC96U, &sB4yI, &sBVrh, &sC0Ym, &sAWa0, &sPfCu, &sxKdY, &sURN3, &s3cQt, &sckia, &sOXvA)
+var mMdkf = l(&sCi0m, &sWm6J, &spr90)
+var mtHS1 = l(&srOud, &sF0iu)
+var mNsXQ = l(&sPRhc)
+var mqfx4 = l(&s3SsX)
+var ma2x3 = lh(&ha2x3, &sNYHk, &sZIW5, &sMCda, &sSPXj, &swB1l, &sY777, &sCVsB, &scqnW, &sElVt)
+var mPi5n = l(&s0Pyv, &svPnZ, &sWTLw)
+var mIeyv = lh(&hIeyv, &sBBBw, &s16WX, &s7b4i, &sVX3y, &sn7Ca, &szRoj, &spEnm, &sutNU, &s7SZh, &sjO58, &sJ8b0, &sP5BM)
+var mMJeA = l(&sIF75)
+var mjQFv = l(&s01Rr)
+var mET8J = lh(&hET8J, &srDuZ, &s0NHK, &sW4kw, &sqGtZ, &sjDKb, &sbwz7, &syg8D, &sCvqt, &sNgbW, &sS0xk, &sN5JT, &seSrk)
+var msKXL = l(&sJzb9, &s2KbZ, &scKjC)
+var mQSWO = l(&sLziX, &sNJrY, &sAvIH, &slcRo, &slJao)
+var mHKlG = l(&sHqIu)
+var mHfUO = l(&sOzS7, &sFo91, &s7SQm, &snJF3)
+var m4AyZ = l(&sCq2L)
+var ml0dB = l(&sk5qO, &sEh3e, &sJjhb)
+var m2kzp = l(&st2pc, &s4DQt)
+var mLy8w = l(&sfaNI, &soVE8, &sGWEH, &sJwci, &sQTnC)
+var mRpIR = l(&sheMK, &sYDyL, &sPIZY)
+var maCBn = lh(&haCBn, &sRL4N, &s47kK, &sQXE2, &sOfV6, &sQVih, &shkxD, &sGJnD, &srIFW, &sX7cf, &sDnLt, &sUhng, &sz8Ac)
+var mVrHi = l(&sMRAY, &s0mhE, &s0Vqn, &sxqUp)
+var mFESd = l(&sEzsE)
+var mmDle = l(&sUq7d, &soEhB, &sjMd3, &sQkjT)
+var mTyKc = l(&swIem, &s6Unj, &sf77k, &spUV5, &sWUex, &sIIut)
+var mXL0X = l(&sVfFr, &s1zDp, &ssOzS, &sXHig)
+var mG8qt = lh(&hG8qt, &sQyBV, &secnm, &sOsy8, &sIFK1, &svagW, &sSjEg, &sKWmh, &sWqai, &snGXe, &s5OfR, &sB5OT, &sJcvR, &sCAUq, &sYWdE, &sBD3a, &shke4, &segtc, &s92TW)
+var mkbRK = l(&s38S2, &sH6lw)
+var m3Xgv = l(&sRh6M)
+var mcyK3 = l(&sX5x3)
+var mhoS5 = l(&sCKCC)
+var mn9tU = l(&sf2Pp, &sr6do, &supV7, &sYu4t, &sjmib)
+var m1gEY = l(&s4idq, &sI3og, &syAsX, &suJ7p, &s750B, &sA0Kx, &sZCb4)
+var meQCK = l(&sTELe)
+var mk6IR = l(&suO61, &sVCDm, &sF4SE, &soK9z, &sVBvK, &s5vTm, &sgkid, &sX9fm)
+var meOv1 = l(&sOxDn)
+var m4Ep1 = l(&s2632, &s9XOs, &sXSl4, &sg2Pe, &seche)
+var mLhNf = l(&sAXfb, &sqIts)
+var mX7N3 = l(&sZJBS, &sVWBI, &smaP1, &sGVc1, &sTmnH, &suOzq, &sJ34u)
+var mzoHQ = l(&sE0yv, &sZedt, &sEO0t)
+var m3DEL = l(&sNged)
+var m1nGy = lh(&h1nGy, &spYJk, &s3PWx, &sjc2c, &s605w, &sk5Mi, &sKiwm, &sDCi2, &svDdS, &sDWDp, &sOWyP, &sE8a1, &s4BTG, &s11Qk, &sf3y6, &slUjo, &sC13h, &sylKa, &sDNif, &sAxII)
+var mI94q = l(&sbeAC, &sCk25)
+var mJXYG = l(&stMur)
+var mM8sR = lh(&hM8sR, &sl8BG, &sEY4D, &saaKw, &sMWBj, &sUFFb, &sveUO, &ssbOO, &sX2NG, &sD9ST)
+var m9jzQ = l(&sv2R5, &s1JTc)
+var muXOp = l(&sx982, &se3Gl, &swoQl)
+var m3TMT = l(&sQsaB)
+var m0jzU = l(&sbBSd)
+var mJI9W = l(&sle6e)
+var mZN8S = l(&s8P35, &sqkA6, &sIgdR)
+var mz7hZ = l(&sshL2, &sjE25, &sTj81, &spu8q)
+var msTvt = l(&sxqUz, &sZvtZ, &sEIJc)
+var mHLq0 = l(&sGbh4)
+var m1IUi = l(&sQ3bm, &sawB7, &sr1SY, &sgvdP)
+var mL77i = l(&sdGtz)
+var mjJSz = l(&si9f6, &swI9v)
+var m6SlE = l(&sCR1N)
+var mWrvw = l(&s2gfn)
+var mJNTf = l(&sxmei, &svi4W, &sIL6U, &ss125)
+var mVc5r = l(&sRGaZ)
+var mckwb = l(&sDPPq, &sNse2)
+var maiHi = l(&sYZoz)
+var mKEur = l(&sulgo)
+var mMpqL = l(&sLLAE, &sHt7d, &snO5z, &sVWPc, &s8CXh, &szORn)
+var mjCVr = l(&sewva)
+var mRWh6 = l(&sZCeZ)
+var m1qql = l(&sHy2L, &s3ZnB)
+var mwgOa = l(&sE9mE, &s9rs4, &sWF5h, &sZOuo, &sz8B9)
+var mw1QA = l(&sV0zH)
+var m5zOA = l(&sdWjQ)
+var mhJJ1 = l(&sZaoN, &sGOVB)
+var mZOvj = l(&sxvhf)
+var mKOhj = l(&sq4R7, &skSIU)
+var mqfQd = l(&s7wLq, &se1iU)
+var mjCJC = l(&sLNSa)
+var mowUG = l(&sJPj3)
+var mhs5e = l(&siyae)
+var mpeLz = l(&sFV91, &sXUZ4)
+var m9OUv = l(&s2Nnr, &sFASk, &sKPEr, &sLCoy, &srFe2, &shh5s)
+var mSmjo = l(&ssexU)
+var m62H8 = l(&sXDxV, &sxNsA)
+var m6luq = l(&s2Zdn, &spPP1)
+var myUYZ = l(&sbY82)
+var mh9jG = l(&sBD0S, &sB6OM, &sVt6G)
+var mNeHX = l(&sAdSI)
+var mpIPh = l(&ssJoX, &sG1zI, &soVfU, &s59Fy, &sMKe9)
+var mcMAc = l(&sEBZL)
+var mWYE1 = l(&s5MNa, &sbvqW, &sxmU9, &slQcE)
+var mTYiS = l(&s91U0, &sm2Eu, &spJ4g)
+var mGonI = l(&sFvTB)
+var mTEql = l(&sRiSN, &sCkWp, &sohTe)
+var mbg3D = l(&sirsV)
+var muGNm = l(&sghE5, &sLwlr)
+var m2tE8 = l(&saYi3)
+var mK1ZC = l(&sBeuP, &saGoN, &sT0Ep)
+var mb6I3 = l(&s4ZFo)
+var mp8Y5 = l(&selY9)
+var m5mVy = l(&sWYxM, &sQAOi, &sTstv, &sOww2, &sbDwA)
+var mk5jc = l(&so7g5, &sDHPR, &sIndL, &sliwW, &sco1O, &shyVO, &sf2Vn)
+var mxS8o = l(&smTp8)
+var mrFgj = l(&s5AGv)
+var mYIOI = l(&sNdwb)
+var mhtBJ = l(&shYz8)
+var muvqu = l(&suoUA)
+var mwwT2 = l(&sihaI, &sWcBq, &slNHZ)
+var mgGjE = l(&siEb0)
+var mjmAV = l(&shYjs, &sh33Q)
+var mMTb6 = lh(&hMTb6, &s67Jz, &sRQ0V, &sNWhv, &swxR2, &sRR3i, &sKy9c, &scZe6, &sk0ut, &sHnt9)
+var mDypg = l(&s6G7e)
+var myJSq = l(&sy1Rw, &sC8mo, &sKBCs, &svjSp, &sQx2A, &sON6n, &sCLgK, &smbx0)
+var mVZBI = l(&shST1)
+var mwHnx = l(&smZPY, &srkWO)
+var mZXHb = l(&s6YDA, &soMS4, &sUSXU, &s4hbZ, &srac2)
+var mJor2 = l(&svIkC)
+var m87ce = l(&seolK)
+var mdgOt = l(&s7d4y, &sMJRm, &sfJyK, &sNgyo, &smClo, &s1Lh7, &spXOQ)
+var m36Kx = l(&s1B53)
+var mWY0h = lh(&hWY0h, &sNFj3, &sfF5j, &sYBgU, &s2Z4M, &sy9Bz, &sSd5X, &sisDD, &s2q5B, &swCrq, &s05M8, &sZ8He, &ssKli, &squL2, &sRW6k, &sJ4Fg, &sJ1Ec, &s5Y29, &spZRE, &sybMK, &slvTV, &sHJn6, &s8WbO)
+var mQbD1 = l(&sQRtC, &slRqO, &sW6z6, &sklDX, &sQti9, &sNfOk, &sW1Xj)
+var mshCS = l(&s8INu, &sEe5K, &s6gZI, &srCSg, &sA8AT, &sZOp5, &sgelK)
+var mrvYF = l(&s9N56, &sra8X, &sacFJ)
+var mqKYK = l(&sFxuo)
+var mgtKN = l(&sUlWg, &sKVKp, &s9DAJ, &sjOsh, &sGDnT)
+var mAnFy = l(&syUGr)
+var mZilx = l(&syppo, &sAqZc)
+var mWpST = l(&sDh91)
+var mktYL = l(&svILx)
+var m4LaG = l(&sXvyV, &sh9ps, &styQ7, &sydtC)
+var m7P1E = l(&s2XqV)
+var mya5x = l(&sLGPg, &sGUL0)
+var mrOqM = l(&sDIJG, &sR4kk, &s0lhc)
+var mlhCg = l(&s1WG9, &suJz3, &s8Bmy, &snsO7, &sptYG, &sdwea)
+var m70ly = l(&sPEl6)
+var mrZV3 = l(&sC2XX, &sarFg, &sv2vX)
+var mKGvd = l(&sMrHl, &s2z57)
+var m3VvC = l(&sB9BF, &sADn6, &sYEqO, &slKL7, &sBJPK, &soHaN)
+var mrGmB = l(&s2aNJ, &sO0BZ, &sYrmy)
+var maYkE = l(&sOdUj)
+var mw1MU = l(&svx6u)
+var mCFpS = l(&sr0hQ, &smlxz, &sPsVx, &srw0j, &sJJ3U, &sZkUM)
+var mZR0K = l(&siqIo)
+var mlOLU = l(&s4rV7, &s4in0, &spuFM)
+var m4Qbk = l(&szzuR)
+var mcf6K = l(&sqJP5)
+var m6ANo = lh(&h6ANo, &sva46, &sMjZJ, &shpCG, &sFFLM, &sdCo1, &sPKjE, &sVv0t, &sv9dy, &sn1sb, &spKs8, &sBHjz, &sdBpQ, &sxs0G, &sCk8g, &stjRk)
+var mKMl9 = l(&sEuAm)
+var m7wKk = l(&sugCg, &siPlU)
+var mMMy7 = l(&sKohP, &sK5wK, &s6oWK, &s5dyI, &sOA7v, &su78o, &sdHMJ)
+var maEhE = l(&scnV2, &sB7Pw)
+var mP0ZC = l(&stxYS)
+var m5Uch = l(&sj4bu, &sLNhw)
+var mWhB7 = l(&sr85x)
+var mviOQ = l(&sXwfX)
+var mGojo = l(&sCCt0)
+var msP1F = l(&sONxT, &sHCeu, &s9E7L, &sInS5, &sl3ex, &s9UxT)
+var mwvGt = l(&sncVu, &sssqT, &s9sF2)
+var mHzPI = l(&s7lFN, &sTB9t)
+var mtlzN = l(&s4dI8, &srGUz, &sLkDj, &s35RV, &s7CbW, &sKo2F, &sRo5z)
+var m9Aza = l(&sKUoo)
+var mdSHz = l(&smt7r, &sFryz)
+var mGwve = l(&s3e9U, &sPquG, &s2kwu)
+var mOB4n = l(&s4ZcK, &sJ2Qs)
+var mhFdq = l(&sxYnR, &sh860)
+var mbn8j = l(&smcbW, &sHMsq, &sBJyG, &s0CxR)
+var m4L7d = l(&sWGOC)
+var m4O57 = l(&sAYbi, &sA9B4, &sKGtP, &sd3oV)
+var mMVkL = l(&sHxHq)
+var mqzAM = l(&sfkdb, &scm6e, &sdhCz, &s4yBF, &snOTR)
+var mtfxZ = l(&sDBzg, &sniXw)
+var mejyX = l(&sIbNi)
+var mfKoL = l(&stJoT)
+var miQg6 = l(&sr6xy, &sFR7n, &s1t5m)
+var mQo3o = l(&sHNB8)
+var mnTg7 = l(&sYRPY, &sFsf9)
+var mp7DD = l(&szMvM, &sJAs4)
+var m1Spp = lh(&h1Spp, &sBrB0, &siYjA, &sesUC, &sC4P5, &sNgDp, &seGni, &sAmeW, &s5Xt3, &s99Bg, &spwCs, &sWRbH, &syjKp, &stVbk)
+var mj92z = l(&sos6C)
+var mPpXN = l(&sLhyb, &ssOrD, &s8Gzo)
+var mu32v = l(&shF0c, &sjvEd, &sRPHh, &sTzgl, &sQ7zv, &sU4Mw)
+var mXCki = l(&sBShK, &snnr8, &sxJaS, &s6Fi1, &sHT7l, &s9ME4)
+var mHqjY = l(&sM9pz)
+var makcP = l(&syY37, &sZIW8)
+var mJaDF = l(&sC6KW)
+var mrBcV = lh(&hrBcV, &s5u8Q, &sGxEN, &sT2uB, &sS86G, &sUZz8, &smlDy, &ssAuQ, &sxr1N, &sgtlO, &sAus3, &sXQiy, &s3AE1)
+var mq2vQ = l(&sxRWZ, &sUL9A)
+var mE3V2 = l(&sghx2, &sGH74, &siJT0, &siGBn, &s5TWt)
+var md4Wn = l(&s59lZ, &s0dwA)
+var mindO = l(&sAb2M)
+var mKnXi = l(&shwex, &sF4A4)
+var mOeH5 = l(&sl1r0)
+var mgDGo = l(&sqn0I)
+var mLBAp = l(&sZKgt)
+var mvunP = l(&sYgrR)
+var mZr70 = l(&si6KE)
+var mQi55 = l(&sE4qK, &sx7LM, &sfLJo, &sTFjA, &sRedn, &swJp2, &sXYO2)
+var mio45 = l(&sRaiN)
+var me8ng = l(&snUqY, &sm3I7, &sQu8T, &s7rFZ, &sLghz, &s6thL)
+var mlSmG = l(&sgwJG, &sgHUz)
+var mCzNw = l(&s8r78, &swC7M)
+var m4pgc = l(&sG0gJ, &sKedv, &sxkmC, &s2dUl)
+var mSkSE = l(&sNLY1, &scSMX)
+var miCLe = l(&sCIgp)
+var mt0nq = lh(&ht0nq, &sbEqL, &sij6D, &sxcGl, &svJvC, &sPWEL, &sJm0d, &s85AV, &s6hOd, &sf0vK)
+var mY7lp = l(&sAzSS, &sZRkW, &s1Rsj, &sSH9W)
+var mSksp = l(&s6hYp)
+var mUUla = l(&sAWES, &sB4GM, &sQbxa)
+var mogAl = l(&s4x5B, &sidlL, &sSblS)
+var mwvx1 = l(&sk0HW)
+var mRpMQ = l(&sC199, &s65GW, &s3S9S)
+var mrS7M = l(&sKYQn, &sXKdS)
+var mgABe = l(&sW9KZ, &slthb, &sKgok, &sxI4C)
+var mt0YW = l(&sFGCQ)
+var mtOaA = lh(&htOaA, &sHYCr, &sIyUm, &skpHL, &si20u, &scYWn, &sCGHS, &sRxaT, &sMQ8G, &sW5BL, &sjUsY, &s3bJs, &sD6Nc, &sHFFj, &sdQiH, &svvDX, &sx0G9, &s8NkR)
+var mjZWD = l(&sjod0)
+var mpfKA = l(&swVNN, &s2hfK, &s7zJ7, &s5IxF, &swYVH)
+var mV4Ax = l(&sRSm2, &svQew, &slfuR, &s73VK)
+var mUtfC = l(&sLJFp)
+var mKHdE = l(&sYLMG, &ssCvy)
+var m5fIP = l(&sMTLc)
+var ml1hN = l(&smu95)
+var mYHIW = l(&sl6wV, &sWi0W)
+var mYO59 = l(&skdWo, &spnnT)
+var mLR1F = l(&sD4RB, &sYtaO, &szybg, &sRT6B, &sPCTf, &sf4OW)
+var mk5gb = l(&sn7o3, &sULm6, &sDibz, &s1oK1, &sO81k, &sxGrP, &sOfW2)
+var mH33J = l(&sCI9F, &sOwt8, &sZo0a, &sNwil, &s0AdX, &sZKvE)
+var m0a0b = l(&sCqnO)
+var mPAqn = lh(&hPAqn, &s3Yy8, &skEmH, &sTXmb, &sMuxL, &sMNIw, &sjMbx, &sNhyw, &s0OjB, &s07TD, &s1zDk, &siQEe, &sojTl, &sFge8, &sbIE9)
+var mId1p = l(&sD8SV, &sGnxY)
+var mJbDw = l(&sltGE)
+var m14uq = l(&sUOzx, &s050l, &sI5A7, &sHPnp)
+var muLX3 = l(&satSm)
+var mNm6h = l(&s8CRF)
+var mTmS1 = lh(&hTmS1, &sWbKA, &sPiki, &sLA0h, &sy5HH, &spb1T, &spVAp, &soPcp, &sJq7X, &stXt8, &siPT4, &sxW1M, &sk3Md, &sKLxX, &s6SOH)
+var mfKl6 = l(&sBJPO, &sEtW7, &sJ0tf, &sIArB)
+var mgYry = l(&sEm1E)
+var mDsSG = l(&sK5Hl)
+var mJwTe = l(&soaJ3)
+var m2rst = l(&sa2Hn)
+var mJBCx = l(&saji3, &stEqY)
+var mH49x = l(&s9vOs)
+var mUAS0 = l(&saJgr, &sP1y3)
+var mT8A9 = l(&snDHF, &sZy9y, &sw1Qd)
+var mafiB = l(&shv78)
+var mlqGG = l(&sl2az, &sP3nV)
+var mfpIc = l(&srH72)
+var mZmJz = l(&szNRE)
+var m8rU5 = l(&srZMX)
+var mc8Ol = l(&skrZ7, &sHxju, &sC8P4, &sHg8t)
+var m8AwC = l(&sC1Gl)
+var mbXvG = l(&sxg2m)
+var mBPgo = l(&skr0n, &s2bGT)
+var mkP2C = l(&sfFz2)
+var mxS2y = l(&shed5, &sCZ3E, &sT3t4)
+var mH0md = l(&s0nYL, &swAEq)
+var m2SqA = l(&sGUCS)
+var meroO = l(&srdoZ)
+var mLxb3 = l(&sKAqF, &seW59)
+var mvTFm = l(&sSGd3, &s8ltE)
+var mSAP5 = l(&sBee3)
+var mg1q0 = l(&smU9f)
+var mIbQ1 = l(&sPqFP, &s6M2V, &sZ3ZZ, &sCX14)
+var mnj0C = l(&s63xt)
+var muWhO = l(&skqp8, &sPfai)
+var mfckL = l(&spuN3)
+var mSC6i = l(&syJT3)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mmVpp = l(&szkL8)
+var mampg = l(&sOOrx, &stiSy)
+var mAMni = l(&sMLR8, &sQKhV)
+var mfoGw = l(&snQGY, &s1w5M, &sdCin, &srquL, &sYAZa, &sCcQl)
+var mfrir = l(&scmXT, &sXRnk, &sBKxZ, &s4SLL, &stOML)
+var mDLMZ = l(&sYrqC)
+var mOkKV = l(&smGb8)
+var moAhg = l(&s2q0m, &s4qc6)
+var m3d0L = l(&sQRap, &s82pt)
+var mQ0ES = l(&sSViz, &skOpl)
+var m85r6 = l(&sYnjs, &scB8m, &sADHF, &s2oKB)
+var mBZPe = l(&sBnpe, &sHwgP)
+var mCzTq = l(&sBJvU)
+var maPQX = l(&sz1WG, &smfzW)
+var mRgrO = l(&sgUxr)
+var mBPpH = l(&soDdz, &sTWBb)
+var mdXz1 = l(&snXNF)
+var mOfYK = l(&sd9Ix)
+var mStyO = l(&shG2q, &sKUZJ)
+var mLbjY = l(&sedoJ, &s6PDN)
+var mWfHK = l(&sCihy)
+var mB0PS = l(&si9dK)
+var mTpgb = lh(&hTpgb, &sER8Z, &sCj87, &sXWrP, &stnKo, &smOze, &sbS8l, &syTFT, &scixk, &sqeH2)
+var mIwMs = l(&sSucj, &sTODV, &snb6i)
+var mgunl = l(&skbvr, &soHG1, &sEydj, &s7abj, &sqaqv, &sSUyr)
+var maEeR = l(&sjXDy, &sZqK9, &s4f6s)
+var mMBno = l(&skbWU)
+var mLEcQ = l(&s97wL, &sQ0cR, &sJsy7)
+var mm9VU = l(&sWyc2)
+var mtL7o = l(&stqYW, &sP7pV, &s5cEa)
+var mD0vh = l(&s7x7y)
+var mTr5h = l(&s0yNp, &sfPSr)
+var mjnPr = l(&sjXj2)
+var ma6WO = l(&saAo7, &sLIxW)
+var msK1r = l(&sAZ2N, &s3Gqr)
+var m967j = l(&sLPpb, &s6WJi, &syHaf, &sb1al)
+var mnUjw = l(&stEjr)
+var m4dkT = l(&s066h)
+var mrhDb = l(&skO1t, &s6non, &so360, &sh7Au, &sv89h, &sF4df)
+var mab31 = l(&sbdS4)
+var mGVXi = lh(&hGVXi, &sGcfq, &s3BqZ, &s1gsR, &sIt4i, &sEYA3, &sLOb7, &scTQ4, &srC0B, &sJm72, &sAbN4, &s96JN, &sFmsG)
+var mXGAI = l(&swqx4)
+var mbq2M = l(&sqaLK, &stTPZ, &s5Qpg, &sH3mn, &sl9mv, &sSkL0)
+var moLew = l(&s0Xg4)
+var m4vMG = lh(&h4vMG, &swoKV, &sQrla, &sz3oY, &ssXT8, &sd2uA, &stqdt, &sMAvl, &sACLm, &sWIm0)
+var mPiem = l(&sBw8I)
+var mNjor = l(&s32Ei, &sGukT, &sucgC, &sdszp, &s17kL, &scoSv, &s2Ooy, &sFrPP)
+var mOBYM = l(&szUqw)
+var mtwiM = lh(&htwiM, &s4hGx, &sFQIZ, &sQbFT, &s6My5, &s7zux, &s8GVC, &sc8Me, &suOms, &shCKY, &saBIq)
+var mePCL = l(&sFGaY)
+var mC4Q3 = l(&s0Mts, &sHLTj, &sxXVX, &sO0nZ, &srm4A, &sF4Wd, &sO4pW)
+var mluW7 = l(&szjSo)
+var mPhUD = l(&s029Q, &sbS9S, &sQpnS, &sOZ9X, &sTPQ8, &spn0F, &sVUtU)
+var mtYmo = l(&s9peh)
+var m5Zlq = l(&snrKp, &swpoQ)
+var mqCrS = l(&so098, &ssprS)
+var mcKzc = l(&sJ44S, &syZAb)
+var mt3jd = l(&sxVd9, &siFGt)
+var m2mF4 = l(&szBii)
+var mREHw = l(&sLum1, &sP7rP, &s4wwU, &s2vpI)
+var m4yFB = l(&sc2Qg, &sD2OG)
+var mwsFc = l(&sAyVr, &sqdbd)
+var mEyhd = l(&sr7Fd, &sAMJ4)
+var m5qCj = l(&s2D64, &saaYF, &svbnu, &sK2vz, &s6JTO)
+var mK7Xt = l(&s5e5Y, &sx0bo)
+var mxKuy = lh(&hxKuy, &sQwHW, &syZ3s, &s5jJ4, &sxpvX, &sXk5I, &sasbB, &sfVwb, &sn2g8, &smfK4, &sFqPL, &svAI2, &s1Foc, &sidbM, &sUteu, &sLgfe)
+var mhNQN = l(&sPvPN, &sajjZ)
+var mPnEl = lh(&hPnEl, &su9ix, &s4A7m, &sAPDk, &sK4gy, &s18aT, &sc4qH, &stcsw, &s31qF, &smV89, &sbzRU, &sykef)
+var mvKia = l(&s6jkA, &s62bj)
+var mW8hf = lh(&hW8hf, &swpfj, &sVFbK, &sutuO, &szJX5, &sfa6m, &s5Zl4, &sTWRF, &sfvho, &sG5k5, &sexFD, &s7APn, &skfkD)
+var mL61j = l(&s1tPn, &shMM0)
+var mnrV1 = lh(&hnrV1, &sELAA, &slHr4, &smPUj, &s7jvf, &sjTgK, &sgPC7, &ssI00, &sknMB, &s1xAZ)
+var mBvVj = l(&s7A6R)
+var mV2u1 = lh(&hV2u1, &sdYzv, &sGlLU, &sTk5S, &sGMD7, &s4bT2, &sbu8m, &sgma0, &sA3Q9, &sekws, &sXkIe, &svuaa, &sqc63, &shcdM, &s3X4j, &s5lc6, &sUmSM)
+var mQwx3 = l(&siO1A, &sEAns, &s4FdL)
+var mrTKm = l(&s3EVz, &sJ753, &sXrz4, &sET6G)
+var mTKZY = l(&sHzUj, &svwpW)
+var muNjU = lh(&huNjU, &sMKvJ, &sKlJb, &sIuu1, &sTZWv, &sG0oe, &sINpi, &s233M, &ss45t, &si6Xz, &sPJ9v, &swojX, &sHRBz)
+var mhVGf = l(&s4oXX)
+var m9GUe = lh(&h9GUe, &sAcDw, &sVijX, &sWZ31, &skATd, &s7Qgb, &sbzef, &svbHR, &sajX9, &shGsS, &s5970)
+var m58Z6 = l(&se30n, &sUY6Q)
+var mwKU2 = lh(&hwKU2, &s0Yx1, &saeA5, &s0f7E, &sbPVG, &sF7Gp, &snQfJ, &sI8YJ, &sdCha, &sri0q, &sPlet, &srafx, &sfqdA, &sAP5Y)
+var mfPtB = l(&s87Es, &sDC8c, &sVwjR)
+var mDR4D = l(&sY9bM)
+var mvtrg = l(&s6wsW, &sEQaH, &sTXIl)
+var m55rL = l(&sefMT)
+var mfcPm = l(&sv9yp, &sREPj, &sbHmG, &sPNW5, &sZ9Ru)
+var mJNW3 = l(&sOPXP, &s3Yvo)
+var mfrHg = l(&sE9Wp, &s7RW4, &snJDw, &svBwU, &sC1G8)
+var muhA9 = l(&s86Ta, &sY2Cn, &sROBi, &sN7oK)
+var mEeLA = l(&stJ4f, &sUGkU, &sYHmv)
+var m7Sj9 = l(&sFssC, &so1M9)
+var mG6ff = l(&smGb4, &spmaO, &sttd6)
+var muCoS = l(&sqcOE, &szlxk)
+var maE8M = l(&sg7yX, &stDNL, &sZFkC, &ssKVr, &sn6BR, &swtsf)
+var mSaf8 = l(&snyAt, &sxWVI)
+var m0Fh2 = l(&sLVpZ, &sYYmT, &s4tQ9, &sXq5T)
+var m2iLA = l(&scOdB, &sgdnz)
+var mwxf4 = l(&sUzRF, &sJzbP, &sC8Le)
+var mwk4u = l(&sMhd0, &sl7XM)
+var m0iPe = l(&sYxIx, &s7jwV, &s7KZa)
+var mTjFx = l(&szslr, &sp7h6)
+var m1ZOi = l(&sT7nF, &s8BSk, &sMjrg)
+var mSVHC = l(&sm6Vu, &s061K)
+var mRmGU = l(&sA9ku, &sHGYe, &sp5uU)
+var mV6ko = l(&spNPZ, &sutGr)
+var mNeIx = l(&sKtDW, &sJwWN, &sRcbK, &sZ1po, &sxXXZ)
+var mtmN2 = l(&slkWg, &sSxUe)
+var mEnwJ = l(&sCBZJ, &sDFln)
+var mGR9L = l(&s4uWM, &s7Mh1)
+var mKQ8z = l(&syibY, &sA5bm, &smLT2)
+var mvheL = l(&s0xYn, &stNfJ)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mYk0a = l(&s0Gd0, &sSJi8, &sWG54)
+var mrG8p = l(&sGHnE, &sLuiI)
+var myS6J = l(&sKlqU, &sPNxD, &sWv6y, &sml0H, &sKyQh, &sfFXj)
+var mHNFO = lh(&hHNFO, &sX1ol, &soUu5, &stwp3, &sfcxt, &sHd8I, &swDO3, &sK9YE, &sQ6jJ, &sEY7z, &sF4N9, &sGXay, &spimc, &sX2mL, &sXL4g, &s9sOO)
+var mLY6k = l(&s8Rrl, &sZvns, &sJd2e, &sX36j, &s3Dgc, &sFWd8, &sOjMR)
+var mCulO = l(&sbFI4, &sT9lH, &sAypY, &s7GOK, &swzxs, &sC0UF, &s4FWb, &s6s4b)
+var mm8dp = l(&sK7gU, &sWrmW)
+var mCrGG = l(&sobiv, &s0WXi)
+var mJh21 = l(&srXyf)
+var msQma = l(&sv7md, &sJHgr)
+var m9WMO = l(&s42Sw, &skHLH, &s1ikf, &sWN4l)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var m0fS4 = l(&sVjNz, &st2yX, &s7QOO, &svyND, &sBsCn, &s7r4m)
+var muv11 = lh(&huv11, &sqIso, &s2pWo, &syGZQ, &sOVKY, &swbC2, &sq2yL, &sFurz, &sMnjy, &sCEvt, &s0SjN)
+var m4MN5 = l(&stuOu, &sncP5, &sjJ5u, &s22rO, &sicrp, &sH1Mt)
+var mQ8ST = l(&s1U4j, &sua4A, &sY6Bm, &sQNF6, &sIXid, &sbaxj, &seE0U)
+var mTCcI = l(&sIXQo)
+var md2sR = lh(&hd2sR, &syLJ6, &sJreJ, &sZdHP, &sg6CU, &slceQ, &sWeHJ, &s2LLK, &svAMM, &sZdUH)
+var miyMY = l(&sXi4w, &sECGz, &sJjLZ, &s2Ujg, &sByNB, &s7peS)
+var mzU1q = l(&sgsbE, &syqlQ, &sQrWD, &sSa3g, &sIGIA, &sWF8E, &s3OTr)
+var m4SSa = l(&s4jXS, &sjheL, &s2y1X, &suYYd, &s3vWZ, &slPG0)
+
+var h2bbu = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	8, 0, 6, 0, 0, 0, 1, 0, 3, 0, 7, 0, 12, 0, 0, 4, 11, 0, 13, 10, 0, 0, 0, 0,
+	0, 2, 0, 0, 9, 5, 0, 0,
+}}
+var hU7BU = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 5, 0, 0, 0, 9, 0, 2, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 7, 4, 0, 0,
+	0, 0, 3, 6, 0, 0, 1, 0,
+}}
+var hJMFf = smithy.MemberHash{Seed: 34, Slots: []uint16{
+	8, 10, 7, 4, 0, 1, 0, 12, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 13, 9,
+	0, 6, 0, 2, 3, 0, 0, 0,
+}}
+var hImwg = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 8, 0, 6, 0, 10, 0, 4, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
+	0, 9, 0, 2, 7, 1, 0, 3,
+}}
+var h19sU = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	6, 0, 0, 2, 0, 0, 9, 0, 0, 0, 0, 0, 0, 3, 0, 0, 11, 5, 0, 0, 0, 0, 0, 1,
+	4, 0, 10, 7, 0, 0, 0, 8,
+}}
+var ha2x3 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 0, 0, 3, 7, 0, 0,
+	0, 9, 4, 0, 0, 5, 2, 0,
+}}
+var hIeyv = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	12, 1, 0, 2, 9, 0, 10, 11, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 8, 0, 0,
+	0, 0, 4, 7, 0, 6, 0, 0,
+}}
+var hET8J = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 9, 2, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 0, 7, 0, 11, 0, 8, 5, 10, 0, 0,
+	0, 12, 6, 0, 0, 0, 4, 0,
+}}
+var haCBn = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 11, 10, 2, 0, 0, 0, 0, 0, 0, 0, 6, 8, 0, 3, 0, 4, 0, 1, 0, 5, 0, 12, 0,
+	0, 7, 0, 9, 0, 0, 0, 0,
+}}
+var hG8qt = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 0, 1, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 6, 14,
+	11, 0, 7, 0, 0, 0, 0, 10, 0, 0, 12, 17, 0, 0, 0, 0, 4, 8, 0, 0, 5, 16, 0, 13,
+	0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 9,
+}}
+var h1nGy = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	12, 15, 0, 0, 11, 0, 7, 0, 0, 0, 0, 18, 1, 19, 0, 0, 0, 5, 10, 0, 0, 0, 0, 0,
+	0, 0, 0, 17, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 6, 16, 2, 0, 8, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 9,
+}}
+var hM8sR = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 5, 0, 9, 0, 0, 0, 7, 0, 0, 0, 6, 4, 1, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 8, 0, 0, 0, 0,
+}}
+var hMTb6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 2, 9, 1, 0, 0, 0, 7, 0, 0, 0, 5, 0, 0,
+	0, 0, 0, 4, 0, 0, 8, 0,
+}}
+var hWY0h = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 10, 20, 0, 8, 0, 0, 0, 16, 0, 0, 0, 12, 15, 14, 0, 13, 0, 0, 0, 0, 2, 0, 1,
+	0, 0, 4, 11, 0, 0, 0, 18, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9, 7, 0, 3, 6, 0, 0,
+	0, 0, 0, 0, 0, 19, 22, 0, 0, 17, 0, 0, 0, 0, 21, 0,
+}}
+var h6ANo = smithy.MemberHash{Seed: 74, Slots: []uint16{
+	0, 11, 0, 8, 0, 0, 0, 0, 10, 0, 0, 4, 0, 14, 1, 0, 0, 7, 9, 3, 6, 2, 12, 5,
+	15, 0, 0, 0, 0, 13, 0, 0,
+}}
+var h1Spp = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	13, 0, 6, 0, 0, 0, 0, 7, 4, 0, 0, 0, 0, 0, 3, 0, 5, 0, 0, 1, 0, 0, 12, 11,
+	8, 0, 0, 0, 10, 2, 9, 0,
+}}
+var hrBcV = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 4, 11, 0, 10, 3, 0, 0, 0, 0, 0, 0, 8, 1, 0, 0, 9, 2, 7, 6, 0, 0,
+	0, 0, 12, 0, 0, 0, 5, 0,
+}}
+var ht0nq = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 6, 0, 0, 0, 0, 0, 7, 0, 0, 9, 3, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 0, 8,
+	0, 4, 0, 0, 0, 2, 0, 0,
+}}
+var htOaA = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 0, 0, 12, 0, 8, 0, 0, 0, 13, 0, 0, 0, 0, 0, 3, 0, 10, 0, 17, 0, 0,
+	0, 6, 0, 0, 0, 14, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 9, 11, 0, 0, 0,
+	4, 0, 0, 15, 5, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+}}
+var hPAqn = smithy.MemberHash{Seed: 58, Slots: []uint16{
+	12, 0, 1, 0, 0, 0, 0, 0, 0, 14, 11, 0, 0, 0, 6, 9, 8, 13, 0, 0, 2, 5, 0, 3,
+	0, 0, 0, 0, 10, 4, 7, 0,
+}}
+var hTmS1 = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	11, 5, 0, 6, 0, 8, 0, 0, 12, 10, 14, 0, 9, 0, 3, 0, 0, 4, 0, 0, 1, 0, 0, 0,
+	13, 0, 2, 0, 0, 7, 0, 0,
+}}
+var hTpgb = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 6, 7, 0, 1, 0, 0, 2, 4, 3, 0, 0, 9, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hGVXi = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	11, 9, 0, 1, 0, 0, 0, 3, 0, 0, 0, 12, 0, 0, 0, 0, 8, 2, 0, 5, 6, 7, 0, 4,
+	0, 0, 0, 0, 10, 0, 0, 0,
+}}
+var h4vMG = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 6, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 3, 0, 0, 0,
+	0, 0, 4, 7, 8, 0, 0, 0,
+}}
+var htwiM = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	1, 0, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0, 7, 0, 0, 0, 0, 0, 0, 3, 0, 8, 0, 0,
+	0, 4, 0, 6, 0, 0, 9, 10,
+}}
+var hxKuy = smithy.MemberHash{Seed: 122, Slots: []uint16{
+	15, 0, 6, 3, 13, 0, 0, 0, 8, 7, 0, 0, 11, 9, 10, 0, 2, 0, 14, 0, 12, 0, 4, 0,
+	0, 0, 0, 5, 0, 0, 1, 0,
+}}
+var hPnEl = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	8, 0, 0, 0, 0, 6, 0, 3, 0, 0, 10, 7, 0, 0, 11, 0, 0, 9, 5, 0, 0, 0, 0, 1,
+	0, 0, 0, 0, 0, 4, 2, 0,
+}}
+var hW8hf = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 0, 8, 0, 3, 0, 6, 1, 0, 9, 0, 7, 12, 0, 0, 10, 5, 0, 0, 0, 0, 0, 4,
+	11, 0, 0, 2, 0, 0, 0, 0,
+}}
+var hnrV1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 0, 0, 0, 8, 0, 0, 0, 0, 9, 3, 0, 0, 1,
+	0, 2, 0, 0, 0, 4, 0, 0,
+}}
+var hV2u1 = smithy.MemberHash{Seed: 175, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 16, 9, 0, 0, 8, 14, 1, 3, 0, 15, 10, 6, 0, 0, 12, 13, 0, 0,
+	2, 0, 0, 11, 5, 4, 0, 0,
+}}
+var huNjU = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 3, 0, 0, 0, 0, 0, 2, 8, 12, 0, 0, 11, 4, 6, 0, 0, 7, 0, 0, 1, 5, 10, 9,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h9GUe = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 2, 0, 4, 0, 9, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 3, 0, 7,
+	10, 0, 0, 0, 1, 0, 8, 0,
+}}
+var hwKU2 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	4, 0, 0, 0, 0, 7, 0, 3, 0, 13, 9, 8, 0, 0, 6, 0, 11, 5, 0, 0, 10, 0, 0, 1,
+	0, 0, 0, 12, 0, 0, 2, 0,
+}}
+var hHNFO = smithy.MemberHash{Seed: 79, Slots: []uint16{
+	0, 3, 0, 1, 0, 0, 2, 11, 7, 12, 0, 0, 0, 0, 0, 0, 0, 0, 10, 6, 0, 15, 0, 14,
+	5, 4, 0, 9, 0, 8, 13, 0,
+}}
+var huv11 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 1, 0, 8, 3, 0, 5, 6, 7, 0, 4,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hd2sR = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 2, 0, 0, 9, 0, 0, 0, 7, 0, 0, 0, 1, 0, 3, 0, 0, 0, 4, 8, 0, 0,
+	5, 0, 0, 0, 0, 0, 6, 0,
+}}
+
+var sQmqI = s(&iQmqI, nil, nil, kO, &eQmqI)
+var sQ6ve = s(&iQ6ve, nil, nil, kO, &eQ6ve)
+var sHyhW = s(&iHyhW, nil, nil, kO, &eHyhW)
+var sdc6o = s(&idc6o, nil, nil, kO, &edc6o)
+var swhhz = s(&iwhhz, nil, nil, kO, &ewhhz)
+var sxm8I = s(&ixm8I, nil, nil, kO, &exm8I)
+var sTPgm = s(&iTPgm, nil, nil, kO, &eTPgm)
+var sODKg = s(&iODKg, nil, nil, kO, &eODKg)
+var sJD3U = s(&iJD3U, nil, nil, kO, &eJD3U)
+var sLyRy = s(&iLyRy, nil, nil, kO, &eLyRy)
+var swScw = s(&iwScw, nil, nil, kO, &ewScw)
+var srThQ = s(&irThQ, nil, nil, kO, &erThQ)
+var s9Wwg = s(&i9Wwg, nil, nil, kO, &e9Wwg)
+var sFmRB = s(&iFmRB, nil, nil, kO, &eFmRB)
+var sprpL = s(&iprpL, nil, nil, kO, &eprpL)
+var sLa0p = s(&iLa0p, nil, nil, kO, &eLa0p)
+var seuwb = s(&ieuwb, nil, nil, kO, &eeuwb)
+var s3qgv = s(&i3qgv, nil, nil, kO, &e3qgv)
+var sr9bR = s(&ir9bR, nil, nil, kO, &er9bR)
+var scWTi = s(&icWTi, nil, nil, kO, &ecWTi)
+var sab18 = s(&iab18, nil, nil, kO, &eab18)
+var sOBqI = s(&iOBqI, nil, nil, kO, &eOBqI)
+var sEIs4 = s(&iEIs4, nil, nil, kO, &eEIs4)
+var sWBXd = s(&iWBXd, nil, nil, kO, &eWBXd)
+var sAQLx = s(&iAQLx, nil, nil, kO, &eAQLx)
+var s2ePO = s(&i2ePO, nil, nil, kO, &e2ePO)
+var srq8p = s(&irq8p, nil, nil, kO, &erq8p)
+var sF89A = s(&iF89A, nil, nil, kO, &eF89A)
+var smLtu = s(&imLtu, nil, nil, kO, &emLtu)
+var sk94B = s(&ik94B, nil, nil, kO, &ek94B)
+var sV5lf = s(&iV5lf, nil, nil, kO, &eV5lf)
+var s0Yif = s(&i0Yif, nil, nil, kO, &e0Yif)
+var sQGug = s(&iQGug, nil, nil, kO, &eQGug)
+var sPdC9 = s(&iPdC9, nil, nil, kO, &ePdC9)
+var sDgoy = s(&iDgoy, nil, nil, kO, &eDgoy)
+var sSdrY = s(&iSdrY, nil, nil, kO, &eSdrY)
+var sSiOF = s(&iSiOF, nil, nil, kO, &eSiOF)
+var s5Kfi = s(&i5Kfi, nil, nil, kO, &e5Kfi)
+var sCsyE = s(&iCsyE, nil, nil, kO, &eCsyE)
+var sBsRl = s(&iBsRl, nil, nil, kO, &eBsRl)
+var srcQL = s(&ircQL, nil, nil, kO, &ercQL)
+var s0GNo = s(&i0GNo, nil, nil, kO, &e0GNo)
+var s9y6L = s(&i9y6L, nil, nil, kO, &e9y6L)
+var sidYg = s(&iidYg, nil, nil, kO, &eidYg)
+var spF1g = s(&ipF1g, nil, nil, kO, &epF1g)
+var sB9ED = s(&iB9ED, nil, nil, kO, &eB9ED)
+var sfLir = s(&ifLir, nil, nil, kO, &efLir)
+var sjEqd = s(&ijEqd, nil, nil, kO, &ejEqd)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var shtp5 = s(&ihtp5, nil, nil, kO, &ehtp5)
+var s4YjL = s(&i4YjL, nil, nil, kO, &e4YjL)
+var sQimr = s(&iQimr, nil, nil, kO, &eQimr)
+var sZAAE = s(&iZAAE, nil, nil, kO, &eZAAE)
+var szbnI = s(&izbnI, nil, nil, kO, &ezbnI)
+var scxnj = s(&icxnj, nil, nil, kO, &ecxnj)
+var sr72N = s(&ir72N, nil, nil, kO, &er72N)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sG6ny = s(&iG6ny, nil, nil, kO, &eG6ny)
+var s0GnD = s(&i0GnD, nil, nil, kO, &e0GnD)
+var spef2 = s(&ipef2, nil, nil, kO, &epef2)
+var sBAnK = s(&iBAnK, nil, nil, kO, &eBAnK)
+var s6j6D = s(&i6j6D, nil, nil, kO, &e6j6D)
+var sMh6u = s(&iMh6u, nil, nil, kO, &eMh6u)
+var sgmee = s(&igmee, nil, nil, kO, &egmee)
+var siw6H = s(&iiw6H, nil, nil, kO, &eiw6H)
+var saRHI = s(&iaRHI, nil, nil, kV, &eaRHI)
+var sm9JG = s(&im9JG, nil, nil, ks, &em9JG)
+var s5AfA = s(&i5AfA, nil, nil, ks, &e5AfA)
+var soadY = s(&ioadY, &moadY, nil, kT, &eoadY)
+var sCs2v = f("Id", &im9JG, nil, nil, ks, &eCs2v)
+var sHyPB = s(&iHyPB, &mHyPB, nil, kL, &eHyPB)
+var s1dbS = f("member", &ioadY, &moadY, nil, kT, &e1dbS)
+var s6H2q = s(&i6H2q, &m6H2q, nil, kT, &e6H2q)
+var sijt8 = f("KeyPath", &iTKO7, nil, nil, ks, &eijt8)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sQEsL = s(&iQEsL, &mQEsL, nil, kT, &eQEsL)
+var s20pm = f("AllowedGroupsColumnName", &iNqph, nil, nil, ks, &e20pm)
+var sUMmz = s(&iUMmz, &mUMmz, nil, kT, &eUMmz)
+var s8vac = f("Key", &iLdlk, nil, nil, ks, &e8vac)
+var s722j = f("ValueType", &iWcA7, &mWcA7, nil, ke, &e722j)
+var sPw2k = f("Value", &iaaCb, &maaCb, nil, kT, &ePw2k)
+var s8T2k = s(&i8T2k, &m8T2k, nil, kL, &e8T2k)
+var sNysN = f("member", &iUMmz, &mUMmz, nil, kT, &eNysN)
+var saaCb = s(&iaaCb, &maaCb, nil, kT, &eaaCb)
+var sPezo = f("TextWithHighlightsValue", &iAMni, &mAMni, nil, kT, &ePezo)
+var sWcA7 = s(&iWcA7, &mWcA7, nil, ke, &eWcA7)
+var sQhFT = f("TEXT_WITH_HIGHLIGHTS_VALUE", &pUnit, nil, nil, kT, &eQhFT)
+var s2bbu = s(&i2bbu, &m2bbu, nil, kT, &e2bbu)
+var sdXMv = f("SiteUrl", &ipelF, nil, nil, ks, &edXMv)
+var s89OA = f("SiteId", &ixdGU, nil, nil, ks, &e89OA)
+var sEWev = f("SecretArn", &iyanT, nil, nil, ks, &eEWev)
+var sMC0r = f("SslCertificateS3Path", &ilSmG, &mlSmG, nil, kT, &eMC0r)
+var sEXhU = f("CrawlSystemFolders", &iQ92R, nil, nil, kz, &eEXhU)
+var s5lk8 = f("CrawlComments", &iQ92R, nil, nil, kz, &e5lk8)
+var spoOw = f("EntityFilter", &iw1QA, &mw1QA, nil, kL, &epoOw)
+var sfOMQ = f("DocumentLibraryFieldMappings", &i3DEL, &m3DEL, nil, kL, &efOMQ)
+var saeqZ = f("BlogFieldMappings", &i3DEL, &m3DEL, nil, kL, &eaeqZ)
+var sfuOw = f("WikiFieldMappings", &i3DEL, &m3DEL, nil, kL, &efuOw)
+var sdNc3 = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &edNc3)
+var s2s3s = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e2s3s)
+var sndjT = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &endjT)
+var syA4a = s(&iyA4a, &myA4a, nil, ke, &eyA4a)
+var sUmUa = f("wiki", &pUnit, nil, nil, kT, &eUmUa)
+var se0Fx = f("blog", &pUnit, nil, nil, kT, &ee0Fx)
+var sN6mF = f("documentLibrary", &pUnit, nil, nil, kT, &eN6mF)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var srml2 = s(&irml2, &mrml2, nil, kL, &erml2)
+var sQ9so = f("member", &iuGNm, &muGNm, nil, kT, &eQ9so)
+var sF7c9 = s(&iF7c9, &mF7c9, nil, kL, &eF7c9)
+var sGdcJ = f("member", &i1qql, &m1qql, nil, kT, &eGdcJ)
+var sU7BU = s(&iU7BU, &mU7BU, nil, kT, &eU7BU)
+var suIFQ = f("AndAllFilters", &iOlab, &mOlab, nil, kL, &euIFQ)
+var sdqS3 = f("OrAllFilters", &iOlab, &mOlab, nil, kL, &edqS3)
+var s3s9o = f("NotFilter", &iU7BU, nil, nil, kT, &e3s9o)
+var skfUC = f("EqualsTo", &i9jzQ, &m9jzQ, nil, kT, &ekfUC)
+var s0sxK = f("ContainsAll", &i9jzQ, &m9jzQ, nil, kT, &e0sxK)
+var squ13 = f("ContainsAny", &i9jzQ, &m9jzQ, nil, kT, &equ13)
+var se5Hf = f("GreaterThan", &i9jzQ, &m9jzQ, nil, kT, &ee5Hf)
+var sJfkC = f("GreaterThanOrEquals", &i9jzQ, &m9jzQ, nil, kT, &eJfkC)
+var sh16n = f("LessThan", &i9jzQ, &m9jzQ, nil, kT, &eh16n)
+var sUMHe = f("LessThanOrEquals", &i9jzQ, &m9jzQ, nil, kT, &eUMHe)
+var sOlab = s(&iOlab, &mOlab, nil, kL, &eOlab)
+var sTIZ3 = f("member", &iU7BU, nil, nil, kT, &eTIZ3)
+var sDdn1 = s(&iDdn1, &mDdn1, nil, kT, &eDdn1)
+var sbImJ = f("SuggestableConfigList", &ikP2C, &mkP2C, nil, kL, &ebImJ)
+var scZrv = f("AttributeSuggestionsMode", &iXIJp, &mXIJp, nil, ke, &ecZrv)
+var sGnJu = s(&iGnJu, &mGnJu, nil, kT, &eGnJu)
+var sxcGu = f("SuggestionAttributes", &i3TMT, &m3TMT, nil, kL, &excGu)
+var sH7Km = f("AdditionalResponseAttributes", &i3TMT, &m3TMT, nil, kL, &eH7Km)
+var sRM9l = f("AttributeFilter", &iU7BU, &mU7BU, nil, kT, &eRM9l)
+var sZrQh = f("UserContext", &i85r6, &m85r6, nil, kT, &eZrQh)
+var sXIJp = s(&iXIJp, &mXIJp, nil, ke, &eXIJp)
+var s3uwO = f("ACTIVE", &pUnit, nil, nil, kT, &e3uwO)
+var s4Svo = f("INACTIVE", &pUnit, nil, nil, kT, &e4Svo)
+var sPs0e = s(&iPs0e, &mPs0e, nil, kT, &ePs0e)
+var shl9s = f("SuggestableConfigList", &ikP2C, &mkP2C, nil, kL, &ehl9s)
+var sThlh = f("AttributeSuggestionsMode", &iXIJp, &mXIJp, nil, ke, &eThlh)
+var smAxj = s(&imAxj, &mmAxj, nil, kT, &emAxj)
+var sbOqO = f("BasicAuthentication", &iag9F, &mag9F, nil, kL, &ebOqO)
+var sg62V = s(&ig62V, &mg62V, nil, kT, &eg62V)
+var siSat = f("Host", &iNw6I, nil, nil, ks, &eiSat)
+var s3349 = f("Port", &iG7Zg, nil, nil, ki, &e3349)
+var shEw2 = f("Credentials", &iyanT, nil, nil, ks, &ehEw2)
+var sag9F = s(&iag9F, &mag9F, nil, kL, &eag9F)
+var sjt5G = f("member", &ig62V, &mg62V, nil, kT, &ejt5G)
+var sxwgI = s(&ixwgI, &mxwgI, nil, kT, &exwgI)
+var smIFU = f("Id", &i1u4e, nil, nil, ks, &emIFU)
+var sjSf9 = f("DataSourceId", &iamWI, nil, nil, ks, &ejSf9)
+var swrSe = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &ewrSe)
+var sJlj2 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eJlj2)
+var splXi = s(&iplXi, &mplXi, nil, kL, &eplXi)
+var smMKl = f("member", &ixwgI, &mxwgI, nil, kT, &emMKl)
+var sWSPj = s(&iWSPj, &mWSPj, nil, kT, &eWSPj)
+var sf1hA = f("Id", &iircf, nil, nil, ks, &ef1hA)
+var scKPl = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &ecKPl)
+var sYFKX = f("ErrorMessage", &iuPT3, nil, nil, ks, &eYFKX)
+var sGjCX = s(&iGjCX, &mGjCX, nil, kL, &eGjCX)
+var sxFzr = f("member", &iWSPj, &mWSPj, nil, kT, &exFzr)
+var suGko = s(&iuGko, &muGko, nil, kT, &euGko)
+var sPvjI = f("DocumentId", &i1u4e, nil, nil, ks, &ePvjI)
+var sHzkA = f("DataSourceId", &iamWI, nil, nil, ks, &eHzkA)
+var sf3GA = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &ef3GA)
+var sb1Y4 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eb1Y4)
+var s1yXD = s(&i1yXD, &m1yXD, nil, kL, &e1yXD)
+var sDJzA = f("member", &iuGko, &muGko, nil, kT, &eDJzA)
+var sCBSF = s(&iCBSF, &mCBSF, nil, kT, &eCBSF)
+var sgrUN = f("Id", &i1u4e, nil, nil, ks, &egrUN)
+var sVAlj = f("DataSourceId", &iamWI, nil, nil, ks, &eVAlj)
+var sPsFA = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &ePsFA)
+var sjT3M = f("ErrorMessage", &iuPT3, nil, nil, ks, &ejT3M)
+var s1XDQ = s(&i1XDQ, &m1XDQ, nil, kL, &e1XDQ)
+var shxwW = f("member", &iCBSF, &mCBSF, nil, kT, &ehxwW)
+var sI5ZS = s(&iI5ZS, nil, nil, kb, &eI5ZS)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sJMFf = s(&iJMFf, &mJMFf, nil, kT, &eJMFf)
+var sAoLS = f("EnterpriseId", &iP4Z4, nil, nil, ks, &eAoLS)
+var s4Oj2 = f("SecretArn", &iyanT, nil, nil, ks, &e4Oj2)
+var sT9i5 = f("UseChangeLog", &iQ92R, nil, nil, kz, &eT9i5)
+var sxw6B = f("CrawlComments", &iQ92R, nil, nil, kz, &exw6B)
+var s02fK = f("CrawlTasks", &iQ92R, nil, nil, kz, &e02fK)
+var s4W8J = f("CrawlWebLinks", &iQ92R, nil, nil, kz, &e4W8J)
+var seZk1 = f("FileFieldMappings", &i3DEL, &m3DEL, nil, kL, &eeZk1)
+var scQEt = f("TaskFieldMappings", &i3DEL, &m3DEL, nil, kL, &ecQEt)
+var sQeyz = f("CommentFieldMappings", &i3DEL, &m3DEL, nil, kL, &eQeyz)
+var sNGUO = f("WebLinkFieldMappings", &i3DEL, &m3DEL, nil, kL, &eNGUO)
+var sYDeB = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eYDeB)
+var ssS78 = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &esS78)
+var sxEU6 = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &exEU6)
+var sLGfu = s(&iLGfu, &mLGfu, nil, kT, &eLGfu)
+var sFUTC = f("StorageCapacityUnits", &i1GyZ, nil, nil, ki, &eFUTC)
+var syHfQ = f("QueryCapacityUnits", &iKKF0, nil, nil, ki, &eyHfQ)
+var sQ45G = s(&iQ45G, &mQ45G, nil, kL, &eQ45G)
+var shZCn = f("member", &iNqph, nil, nil, ks, &ehZCn)
+var sti09 = s(&iti09, nil, nil, ks, &eti09)
+var sjCyS = s(&ijCyS, &mjCyS, nil, kT, &ejCyS)
+var szOAs = f("ResultId", &iaAtp, nil, nil, ks, &ezOAs)
+var skdT5 = f("ClickTime", &inIVj, nil, nil, kt, &ekdT5)
+var sf4Rb = s(&if4Rb, &mf4Rb, nil, kL, &ef4Rb)
+var sfdOI = f("member", &ijCyS, &mjCyS, nil, kT, &efdOI)
+var slBAc = s(&ilBAc, nil, nil, ks, &elBAc)
+var sEWj5 = s(&iEWj5, &mEWj5, nil, kT, &eEWj5)
+var s4EWH = f("DocumentAttributeKey", &i8gSf, nil, nil, ks, &e4EWH)
+var sBTXb = f("SortingConfigurations", &iH49x, &mH49x, nil, kL, &eBTXb)
+var s1s6r = f("MissingAttributeKeyStrategy", &iwvGt, &mwvGt, nil, ke, &e1s6r)
+var s9vEX = f("Expand", &iQ92R, nil, nil, kz, &e9vEX)
+var s6W17 = f("ExpandConfiguration", &ipeLz, &mpeLz, nil, kT, &e6W17)
+var sTq42 = s(&iTq42, &mTq42, nil, kT, &eTq42)
+var sd3kq = f("DocumentAttribute", &i9jzQ, &m9jzQ, nil, kT, &ed3kq)
+var sCEue = f("ExpandedResults", &iSmjo, &mSmjo, nil, kL, &eCEue)
+var sQF65 = s(&iQF65, &mQF65, nil, kT, &eQF65)
+var sbp5H = f("DocumentIdColumnName", &iNqph, nil, nil, ks, &ebp5H)
+var szlH4 = f("DocumentDataColumnName", &iNqph, nil, nil, ks, &ezlH4)
+var s79kf = f("DocumentTitleColumnName", &iNqph, nil, nil, ks, &e79kf)
+var swrIJ = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &ewrIJ)
+var s53U2 = f("ChangeDetectingColumns", &iQ45G, &mQ45G, nil, kL, &e53U2)
+var sNqph = s(&iNqph, nil, nil, ks, &eNqph)
+var sImwg = s(&iImwg, &mImwg, nil, ke, &eImwg)
+var sg6PB = f("GreaterThan", &pUnit, nil, nil, kT, &eg6PB)
+var sjtyo = f("GreaterThanOrEquals", &pUnit, nil, nil, kT, &ejtyo)
+var sUHmE = f("LessThan", &pUnit, nil, nil, kT, &eUHmE)
+var sE0WQ = f("LessThanOrEquals", &pUnit, nil, nil, kT, &eE0WQ)
+var sztC1 = f("Equals", &pUnit, nil, nil, kT, &eztC1)
+var sVmjJ = f("NotEquals", &pUnit, nil, nil, kT, &eVmjJ)
+var sJpyi = f("Contains", &pUnit, nil, nil, kT, &eJpyi)
+var s0d8D = f("NotContains", &pUnit, nil, nil, kT, &e0d8D)
+var s7qzP = f("Exists", &pUnit, nil, nil, kT, &e7qzP)
+var snJhh = f("NotExists", &pUnit, nil, nil, kT, &enJhh)
+var smmhj = f("BeginsWith", &pUnit, nil, nil, kT, &emmhj)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sSWfb = s(&iSWfb, &mSWfb, nil, kT, &eSWfb)
+var s2Vqw = f("QueryText", &iNtps, nil, nil, ks, &e2Vqw)
+var s7yOu = f("SetName", &iLdlk, nil, nil, ks, &e7yOu)
+var s2grZ = f("SetId", &iLdlk, nil, nil, ks, &e2grZ)
+var sUmGO = s(&iUmGO, &mUmGO, nil, kL, &eUmGO)
+var sIR50 = f("member", &iSWfb, &mSWfb, nil, kT, &eIR50)
+var s7caJ = s(&i7caJ, &m7caJ, nil, kT, &e7caJ)
+var sR0fV = f("CrawlAttachments", &iQ92R, nil, nil, kz, &eR0fV)
+var suTlf = f("AttachmentFieldMappings", &iGld6, &mGld6, nil, kL, &euTlf)
+var sGld6 = s(&iGld6, &mGld6, nil, kL, &eGld6)
+var sHNFG = f("member", &iMdkf, &mMdkf, nil, kT, &eHNFG)
+var s19sU = s(&i19sU, &m19sU, nil, ke, &e19sU)
+var sC96U = f("AUTHOR", &pUnit, nil, nil, kT, &eC96U)
+var sB4yI = f("CONTENT_TYPE", &pUnit, nil, nil, kT, &eB4yI)
+var sBVrh = f("CREATED_DATE", &pUnit, nil, nil, kT, &eBVrh)
+var sC0Ym = f("DISPLAY_URL", &pUnit, nil, nil, kT, &eC0Ym)
+var sAWa0 = f("FILE_SIZE", &pUnit, nil, nil, kT, &eAWa0)
+var sPfCu = f("ITEM_TYPE", &pUnit, nil, nil, kT, &ePfCu)
+var sxKdY = f("PARENT_ID", &pUnit, nil, nil, kT, &exKdY)
+var sURN3 = f("SPACE_KEY", &pUnit, nil, nil, kT, &eURN3)
+var s3cQt = f("SPACE_NAME", &pUnit, nil, nil, kT, &e3cQt)
+var sckia = f("URL", &pUnit, nil, nil, kT, &eckia)
+var sOXvA = f("VERSION", &pUnit, nil, nil, kT, &eOXvA)
+var sMdkf = s(&iMdkf, &mMdkf, nil, kT, &eMdkf)
+var sCi0m = f("DataSourceFieldName", &i19sU, &m19sU, nil, ke, &eCi0m)
+var sWm6J = f("DateFieldFormat", &ijm6y, nil, nil, ks, &eWm6J)
+var spr90 = f("IndexFieldName", &isOiG, nil, nil, ks, &epr90)
+var stHS1 = s(&itHS1, &mtHS1, nil, ke, &etHS1)
+var srOud = f("HTTP_BASIC", &pUnit, nil, nil, kT, &erOud)
+var sF0iu = f("PAT", &pUnit, nil, nil, kT, &eF0iu)
+var sNsXQ = s(&iNsXQ, &mNsXQ, nil, kT, &eNsXQ)
+var sPRhc = f("BlogFieldMappings", &iqfx4, &mqfx4, nil, kL, &ePRhc)
+var sqfx4 = s(&iqfx4, &mqfx4, nil, kL, &eqfx4)
+var s3SsX = f("member", &iPi5n, &mPi5n, nil, kT, &e3SsX)
+var sa2x3 = s(&ia2x3, &ma2x3, nil, ke, &ea2x3)
+var sNYHk = f("AUTHOR", &pUnit, nil, nil, kT, &eNYHk)
+var sZIW5 = f("DISPLAY_URL", &pUnit, nil, nil, kT, &eZIW5)
+var sMCda = f("ITEM_TYPE", &pUnit, nil, nil, kT, &eMCda)
+var sSPXj = f("LABELS", &pUnit, nil, nil, kT, &eSPXj)
+var swB1l = f("PUBLISH_DATE", &pUnit, nil, nil, kT, &ewB1l)
+var sY777 = f("SPACE_KEY", &pUnit, nil, nil, kT, &eY777)
+var sCVsB = f("SPACE_NAME", &pUnit, nil, nil, kT, &eCVsB)
+var scqnW = f("URL", &pUnit, nil, nil, kT, &ecqnW)
+var sElVt = f("VERSION", &pUnit, nil, nil, kT, &eElVt)
+var sPi5n = s(&iPi5n, &mPi5n, nil, kT, &ePi5n)
+var s0Pyv = f("DataSourceFieldName", &ia2x3, &ma2x3, nil, ke, &e0Pyv)
+var svPnZ = f("DateFieldFormat", &ijm6y, nil, nil, ks, &evPnZ)
+var sWTLw = f("IndexFieldName", &isOiG, nil, nil, ks, &eWTLw)
+var sIeyv = s(&iIeyv, &mIeyv, nil, kT, &eIeyv)
+var sBBBw = f("ServerUrl", &i0vDA, nil, nil, ks, &eBBBw)
+var s16WX = f("SecretArn", &iyanT, nil, nil, ks, &e16WX)
+var s7b4i = f("Version", &i2kzp, &m2kzp, nil, ke, &e7b4i)
+var sVX3y = f("SpaceConfiguration", &iQSWO, &mQSWO, nil, kT, &eVX3y)
+var sn7Ca = f("PageConfiguration", &iMJeA, &mMJeA, nil, kT, &en7Ca)
+var szRoj = f("BlogConfiguration", &iNsXQ, &mNsXQ, nil, kT, &ezRoj)
+var spEnm = f("AttachmentConfiguration", &i7caJ, &m7caJ, nil, kT, &epEnm)
+var sutNU = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &eutNU)
+var s7SZh = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e7SZh)
+var sjO58 = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &ejO58)
+var sJ8b0 = f("ProxyConfiguration", &iiQg6, &miQg6, nil, kT, &eJ8b0)
+var sP5BM = f("AuthenticationType", &itHS1, &mtHS1, nil, ke, &eP5BM)
+var sMJeA = s(&iMJeA, &mMJeA, nil, kT, &eMJeA)
+var sIF75 = f("PageFieldMappings", &ijQFv, &mjQFv, nil, kL, &eIF75)
+var sjQFv = s(&ijQFv, &mjQFv, nil, kL, &ejQFv)
+var s01Rr = f("member", &isKXL, &msKXL, nil, kT, &e01Rr)
+var sET8J = s(&iET8J, &mET8J, nil, ke, &eET8J)
+var srDuZ = f("AUTHOR", &pUnit, nil, nil, kT, &erDuZ)
+var s0NHK = f("CONTENT_STATUS", &pUnit, nil, nil, kT, &e0NHK)
+var sW4kw = f("CREATED_DATE", &pUnit, nil, nil, kT, &eW4kw)
+var sqGtZ = f("DISPLAY_URL", &pUnit, nil, nil, kT, &eqGtZ)
+var sjDKb = f("ITEM_TYPE", &pUnit, nil, nil, kT, &ejDKb)
+var sbwz7 = f("LABELS", &pUnit, nil, nil, kT, &ebwz7)
+var syg8D = f("MODIFIED_DATE", &pUnit, nil, nil, kT, &eyg8D)
+var sCvqt = f("PARENT_ID", &pUnit, nil, nil, kT, &eCvqt)
+var sNgbW = f("SPACE_KEY", &pUnit, nil, nil, kT, &eNgbW)
+var sS0xk = f("SPACE_NAME", &pUnit, nil, nil, kT, &eS0xk)
+var sN5JT = f("URL", &pUnit, nil, nil, kT, &eN5JT)
+var seSrk = f("VERSION", &pUnit, nil, nil, kT, &eeSrk)
+var ssKXL = s(&isKXL, &msKXL, nil, kT, &esKXL)
+var sJzb9 = f("DataSourceFieldName", &iET8J, &mET8J, nil, ke, &eJzb9)
+var s2KbZ = f("DateFieldFormat", &ijm6y, nil, nil, ks, &e2KbZ)
+var scKjC = f("IndexFieldName", &isOiG, nil, nil, ks, &ecKjC)
+var sQSWO = s(&iQSWO, &mQSWO, nil, kT, &eQSWO)
+var sLziX = f("CrawlPersonalSpaces", &iQ92R, nil, nil, kz, &eLziX)
+var sNJrY = f("CrawlArchivedSpaces", &iQ92R, nil, nil, kz, &eNJrY)
+var sAvIH = f("IncludeSpaces", &i4AyZ, &m4AyZ, nil, kL, &eAvIH)
+var slcRo = f("ExcludeSpaces", &i4AyZ, &m4AyZ, nil, kL, &elcRo)
+var slJao = f("SpaceFieldMappings", &iHKlG, &mHKlG, nil, kL, &elJao)
+var sHKlG = s(&iHKlG, &mHKlG, nil, kL, &eHKlG)
+var sHqIu = f("member", &il0dB, &ml0dB, nil, kT, &eHqIu)
+var sHfUO = s(&iHfUO, &mHfUO, nil, ke, &eHfUO)
+var sOzS7 = f("DISPLAY_URL", &pUnit, nil, nil, kT, &eOzS7)
+var sFo91 = f("ITEM_TYPE", &pUnit, nil, nil, kT, &eFo91)
+var s7SQm = f("SPACE_KEY", &pUnit, nil, nil, kT, &e7SQm)
+var snJF3 = f("URL", &pUnit, nil, nil, kT, &enJF3)
+var sJEiH = s(&iJEiH, nil, nil, ks, &eJEiH)
+var s4AyZ = s(&i4AyZ, &m4AyZ, nil, kL, &e4AyZ)
+var sCq2L = f("member", &iJEiH, nil, nil, ks, &eCq2L)
+var sl0dB = s(&il0dB, &ml0dB, nil, kT, &el0dB)
+var sk5qO = f("DataSourceFieldName", &iHfUO, &mHfUO, nil, ke, &ek5qO)
+var sEh3e = f("DateFieldFormat", &ijm6y, nil, nil, ks, &eEh3e)
+var sJjhb = f("IndexFieldName", &isOiG, nil, nil, ks, &eJjhb)
+var s2kzp = s(&i2kzp, &m2kzp, nil, ke, &e2kzp)
+var st2pc = f("CLOUD", &pUnit, nil, nil, kT, &et2pc)
+var s4DQt = f("SERVER", &pUnit, nil, nil, kT, &e4DQt)
+var sLy8w = s(&iLy8w, &mLy8w, nil, kT, &eLy8w)
+var sfaNI = f("DatabaseHost", &iCiis, nil, nil, ks, &efaNI)
+var soVE8 = f("DatabasePort", &iF47F, nil, nil, ki, &eoVE8)
+var sGWEH = f("DatabaseName", &iGBuJ, nil, nil, ks, &eGWEH)
+var sJwci = f("TableName", &iOEXD, nil, nil, ks, &eJwci)
+var sQTnC = f("SecretArn", &iyanT, nil, nil, ks, &eQTnC)
+var sjuGU = s(&ijuGU, nil, nil, ks, &ejuGU)
+var sRpIR = s(&iRpIR, &mRpIR, nil, kT, &eRpIR)
+var sheMK = f("DataSourceIds", &icyK3, &mcyK3, nil, kL, &eheMK)
+var sYDyL = f("FaqIds", &ib6I3, &mb6I3, nil, kL, &eYDyL)
+var sPIZY = f("DirectPutContent", &iQ92R, nil, nil, kz, &ePIZY)
+var saCBn = s(&iaCBn, &maCBn, nil, ke, &eaCBn)
+var sRL4N = f("PDF", &pUnit, nil, nil, kT, &eRL4N)
+var s47kK = f("HTML", &pUnit, nil, nil, kT, &e47kK)
+var sQXE2 = f("MS_WORD", &pUnit, nil, nil, kT, &eQXE2)
+var sOfV6 = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &eOfV6)
+var sQVih = f("PPT", &pUnit, nil, nil, kT, &eQVih)
+var shkxD = f("RTF", &pUnit, nil, nil, kT, &ehkxD)
+var sGJnD = f("XML", &pUnit, nil, nil, kT, &eGJnD)
+var srIFW = f("XSLT", &pUnit, nil, nil, kT, &erIFW)
+var sX7cf = f("MS_EXCEL", &pUnit, nil, nil, kT, &eX7cf)
+var sDnLt = f("CSV", &pUnit, nil, nil, kT, &eDnLt)
+var sUhng = f("JSON", &pUnit, nil, nil, kT, &eUhng)
+var sz8Ac = f("MD", &pUnit, nil, nil, kT, &ez8Ac)
+var sVrHi = s(&iVrHi, &mVrHi, nil, kT, &eVrHi)
+var sMRAY = f("BeginOffset", &iaffA, nil, nil, ki, &eMRAY)
+var s0mhE = f("EndOffset", &iaffA, nil, nil, ki, &e0mhE)
+var s0Vqn = f("Term", &iLdlk, nil, nil, ks, &e0Vqn)
+var sxqUp = f("CorrectedTerm", &iLdlk, nil, nil, ks, &exqUp)
+var sFESd = s(&iFESd, &mFESd, nil, kL, &eFESd)
+var sEzsE = f("member", &iVrHi, &mVrHi, nil, kT, &eEzsE)
+var sFu4T = s(&iFu4T, nil, nil, ki, &eFu4T)
+var smDle = s(&imDle, &mmDle, nil, kT, &emDle)
+var sUq7d = f("InlineConfigurations", &iaYkE, &maYkE, nil, kL, &eUq7d)
+var soEhB = f("PreExtractionHookConfiguration", &irOqM, &mrOqM, nil, kT, &eoEhB)
+var sjMd3 = f("PostExtractionHookConfiguration", &irOqM, &mrOqM, nil, kT, &ejMd3)
+var sQkjT = f("RoleArn", &iRsV6, nil, nil, ks, &eQkjT)
+var sTyKc = s(&iTyKc, &mTyKc, nil, kT, &eTyKc)
+var swIem = f("DatabaseEngineType", &iXL0X, &mXL0X, nil, ke, &ewIem)
+var s6Unj = f("ConnectionConfiguration", &iLy8w, &mLy8w, nil, kT, &e6Unj)
+var sf77k = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &ef77k)
+var spUV5 = f("ColumnConfiguration", &iQF65, &mQF65, nil, kT, &epUV5)
+var sWUex = f("AclConfiguration", &iQEsL, &mQEsL, nil, kT, &eWUex)
+var sIIut = f("SqlConfiguration", &i8rU5, &m8rU5, nil, kT, &eIIut)
+var sXL0X = s(&iXL0X, &mXL0X, nil, ke, &eXL0X)
+var sVfFr = f("RDS_AURORA_MYSQL", &pUnit, nil, nil, kT, &eVfFr)
+var s1zDp = f("RDS_AURORA_POSTGRESQL", &pUnit, nil, nil, kT, &e1zDp)
+var ssOzS = f("RDS_MYSQL", &pUnit, nil, nil, kT, &esOzS)
+var sXHig = f("RDS_POSTGRESQL", &pUnit, nil, nil, kT, &eXHig)
+var sCiis = s(&iCiis, nil, nil, ks, &eCiis)
+var sGBuJ = s(&iGBuJ, nil, nil, ks, &eGBuJ)
+var sF47F = s(&iF47F, nil, nil, ki, &eF47F)
+var sG8qt = s(&iG8qt, &mG8qt, nil, kT, &eG8qt)
+var sQyBV = f("S3Configuration", &ie8ng, &me8ng, nil, kT, &eQyBV)
+var secnm = f("SharePointConfiguration", &iPAqn, &mPAqn, nil, kT, &eecnm)
+var sOsy8 = f("DatabaseConfiguration", &iTyKc, &mTyKc, nil, kT, &eOsy8)
+var sIFK1 = f("SalesforceConfiguration", &it0nq, &mt0nq, nil, kT, &eIFK1)
+var svagW = f("OneDriveConfiguration", &itlzN, &mtlzN, nil, kT, &evagW)
+var sSjEg = f("ServiceNowConfiguration", &iLR1F, &mLR1F, nil, kT, &eSjEg)
+var sKWmh = f("ConfluenceConfiguration", &iIeyv, &mIeyv, nil, kT, &eKWmh)
+var sWqai = f("GoogleDriveConfiguration", &ishCS, &mshCS, nil, kT, &eWqai)
+var snGXe = f("WebCrawlerConfiguration", &iTpgb, &mTpgb, nil, kT, &enGXe)
+var s5OfR = f("WorkDocsConfiguration", &igunl, &mgunl, nil, kT, &e5OfR)
+var sB5OT = f("FsxConfiguration", &idgOt, &mdgOt, nil, kT, &eB5OT)
+var sJcvR = f("SlackConfiguration", &iTmS1, &mTmS1, nil, kT, &eJcvR)
+var sCAUq = f("BoxConfiguration", &iJMFf, &mJMFf, nil, kT, &eCAUq)
+var sYWdE = f("QuipConfiguration", &irBcV, &mrBcV, nil, kT, &eYWdE)
+var sBD3a = f("JiraConfiguration", &i6ANo, &m6ANo, nil, kT, &eBD3a)
+var shke4 = f("GitHubConfiguration", &iWY0h, &mWY0h, nil, kT, &ehke4)
+var segtc = f("AlfrescoConfiguration", &i2bbu, &m2bbu, nil, kT, &eegtc)
+var s92TW = f("TemplateConfiguration", &imVpp, &mmVpp, nil, kT, &e92TW)
+var sjm6y = s(&ijm6y, nil, nil, ks, &ejm6y)
+var sCLA8 = s(&iCLA8, nil, nil, ks, &eCLA8)
+var skbRK = s(&ikbRK, &mkbRK, nil, kT, &ekbRK)
+var s38S2 = f("GroupId", &i1Ari, nil, nil, ks, &e38S2)
+var sH6lw = f("DataSourceId", &iamWI, nil, nil, ks, &eH6lw)
+var s3Xgv = s(&i3Xgv, &m3Xgv, nil, kL, &e3Xgv)
+var sRh6M = f("member", &ikbRK, &mkbRK, nil, kT, &eRh6M)
+var samWI = s(&iamWI, nil, nil, ks, &eamWI)
+var scyK3 = s(&icyK3, &mcyK3, nil, kL, &ecyK3)
+var sX5x3 = f("member", &iamWI, nil, nil, ks, &eX5x3)
+var shoS5 = s(&ihoS5, &mhoS5, nil, kL, &ehoS5)
+var sCKCC = f("member", &icEVV, nil, nil, ks, &eCKCC)
+var scEVV = s(&icEVV, nil, nil, ks, &ecEVV)
+var sQuNw = s(&iQuNw, nil, nil, ks, &eQuNw)
+var sn9tU = s(&in9tU, &mn9tU, nil, ke, &en9tU)
+var sf2Pp = f("CREATING", &pUnit, nil, nil, kT, &ef2Pp)
+var sr6do = f("DELETING", &pUnit, nil, nil, kT, &er6do)
+var supV7 = f("FAILED", &pUnit, nil, nil, kT, &eupV7)
+var sYu4t = f("UPDATING", &pUnit, nil, nil, kT, &eYu4t)
+var sjmib = f("ACTIVE", &pUnit, nil, nil, kT, &ejmib)
+var s1gEY = s(&i1gEY, &m1gEY, nil, kT, &e1gEY)
+var s4idq = f("Name", &iQuNw, nil, nil, ks, &e4idq)
+var sI3og = f("Id", &iamWI, nil, nil, ks, &eI3og)
+var syAsX = f("Type", &i1nGy, &m1nGy, nil, ke, &eyAsX)
+var suJ7p = f("CreatedAt", &inIVj, nil, nil, kt, &euJ7p)
+var s750B = f("UpdatedAt", &inIVj, nil, nil, kt, &e750B)
+var sA0Kx = f("Status", &in9tU, &mn9tU, nil, ke, &eA0Kx)
+var sZCb4 = f("LanguageCode", &ivN3g, nil, nil, ks, &eZCb4)
+var seQCK = s(&ieQCK, &meQCK, nil, kL, &eeQCK)
+var sTELe = f("member", &i1gEY, &m1gEY, nil, kT, &eTELe)
+var sk6IR = s(&ik6IR, &mk6IR, nil, kT, &ek6IR)
+var suO61 = f("ExecutionId", &iLdlk, nil, nil, ks, &euO61)
+var sVCDm = f("StartTime", &inIVj, nil, nil, kt, &eVCDm)
+var sF4SE = f("EndTime", &inIVj, nil, nil, kt, &eF4SE)
+var soK9z = f("Status", &iX7N3, &mX7N3, nil, ke, &eoK9z)
+var sVBvK = f("ErrorMessage", &iuPT3, nil, nil, ks, &eVBvK)
+var s5vTm = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &e5vTm)
+var sgkid = f("DataSourceErrorCode", &iLdlk, nil, nil, ks, &egkid)
+var sX9fm = f("Metrics", &i4Ep1, &m4Ep1, nil, kT, &eX9fm)
+var seOv1 = s(&ieOv1, &meOv1, nil, kL, &eeOv1)
+var sOxDn = f("member", &ik6IR, &mk6IR, nil, kT, &eOxDn)
+var s87o8 = s(&i87o8, nil, nil, ks, &e87o8)
+var s4Ep1 = s(&i4Ep1, &m4Ep1, nil, kT, &e4Ep1)
+var s2632 = f("DocumentsAdded", &iIRbA, nil, nil, ks, &e2632)
+var s9XOs = f("DocumentsModified", &iIRbA, nil, nil, ks, &e9XOs)
+var sXSl4 = f("DocumentsDeleted", &iIRbA, nil, nil, ks, &eXSl4)
+var sg2Pe = f("DocumentsFailed", &iIRbA, nil, nil, ks, &eg2Pe)
+var seche = f("DocumentsScanned", &iIRbA, nil, nil, ks, &eeche)
+var sLhNf = s(&iLhNf, &mLhNf, nil, kT, &eLhNf)
+var sAXfb = f("DataSourceId", &iamWI, nil, nil, ks, &eAXfb)
+var sqIts = f("DataSourceSyncJobId", &i87o8, nil, nil, ks, &eqIts)
+var sX7N3 = s(&iX7N3, &mX7N3, nil, ke, &eX7N3)
+var sZJBS = f("FAILED", &pUnit, nil, nil, kT, &eZJBS)
+var sVWBI = f("SUCCEEDED", &pUnit, nil, nil, kT, &eVWBI)
+var smaP1 = f("SYNCING", &pUnit, nil, nil, kT, &emaP1)
+var sGVc1 = f("INCOMPLETE", &pUnit, nil, nil, kT, &eGVc1)
+var sTmnH = f("STOPPING", &pUnit, nil, nil, kT, &eTmnH)
+var suOzq = f("ABORTED", &pUnit, nil, nil, kT, &euOzq)
+var sJ34u = f("SYNCING_INDEXING", &pUnit, nil, nil, kT, &eJ34u)
+var szoHQ = s(&izoHQ, &mzoHQ, nil, kT, &ezoHQ)
+var sE0yv = f("DataSourceFieldName", &iCLA8, nil, nil, ks, &eE0yv)
+var sZedt = f("DateFieldFormat", &ijm6y, nil, nil, ks, &eZedt)
+var sEO0t = f("IndexFieldName", &isOiG, nil, nil, ks, &eEO0t)
+var s3DEL = s(&i3DEL, &m3DEL, nil, kL, &e3DEL)
+var sNged = f("member", &izoHQ, &mzoHQ, nil, kT, &eNged)
+var s1nGy = s(&i1nGy, &m1nGy, nil, ke, &e1nGy)
+var spYJk = f("S3", &pUnit, nil, nil, kT, &epYJk)
+var s3PWx = f("SHAREPOINT", &pUnit, nil, nil, kT, &e3PWx)
+var sjc2c = f("DATABASE", &pUnit, nil, nil, kT, &ejc2c)
+var s605w = f("SALESFORCE", &pUnit, nil, nil, kT, &e605w)
+var sk5Mi = f("ONEDRIVE", &pUnit, nil, nil, kT, &ek5Mi)
+var sKiwm = f("SERVICENOW", &pUnit, nil, nil, kT, &eKiwm)
+var sDCi2 = f("CUSTOM", &pUnit, nil, nil, kT, &eDCi2)
+var svDdS = f("CONFLUENCE", &pUnit, nil, nil, kT, &evDdS)
+var sDWDp = f("GOOGLEDRIVE", &pUnit, nil, nil, kT, &eDWDp)
+var sOWyP = f("WEBCRAWLER", &pUnit, nil, nil, kT, &eOWyP)
+var sE8a1 = f("WORKDOCS", &pUnit, nil, nil, kT, &eE8a1)
+var s4BTG = f("FSX", &pUnit, nil, nil, kT, &e4BTG)
+var s11Qk = f("SLACK", &pUnit, nil, nil, kT, &e11Qk)
+var sf3y6 = f("BOX", &pUnit, nil, nil, kT, &ef3y6)
+var slUjo = f("QUIP", &pUnit, nil, nil, kT, &elUjo)
+var sC13h = f("JIRA", &pUnit, nil, nil, kT, &eC13h)
+var sylKa = f("GITHUB", &pUnit, nil, nil, kT, &eylKa)
+var sDNif = f("ALFRESCO", &pUnit, nil, nil, kT, &eDNif)
+var sAxII = f("TEMPLATE", &pUnit, nil, nil, kT, &eAxII)
+var sI94q = s(&iI94q, &mI94q, nil, kT, &eI94q)
+var sbeAC = f("SubnetIds", &ibXvG, &mbXvG, nil, kL, &ebeAC)
+var sCk25 = f("SecurityGroupIds", &iUtfC, &mUtfC, nil, kL, &eCk25)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sJXYG = s(&iJXYG, &mJXYG, nil, kL, &eJXYG)
+var stMur = f("member", &i1qql, &m1qql, nil, kT, &etMur)
+var sM8sR = s(&iM8sR, &mM8sR, nil, kT, &eM8sR)
+var sl8BG = f("Id", &i1u4e, nil, nil, ks, &el8BG)
+var sEY4D = f("Title", &iD9wj, nil, nil, ks, &eEY4D)
+var saaKw = f("Blob", &iI5ZS, nil, nil, kb, &eaaKw)
+var sMWBj = f("S3Path", &ilSmG, &mlSmG, nil, kT, &eMWBj)
+var sUFFb = f("Attributes", &i0jzU, &m0jzU, nil, kL, &eUFFb)
+var sveUO = f("AccessControlList", &iMVkL, &mMVkL, nil, kL, &eveUO)
+var ssbOO = f("HierarchicalAccessControlList", &iktYL, &mktYL, nil, kL, &esbOO)
+var sX2NG = f("ContentType", &iaCBn, &maCBn, nil, ke, &eX2NG)
+var sD9ST = f("AccessControlConfigurationId", &im9JG, nil, nil, ks, &eD9ST)
+var s9jzQ = s(&i9jzQ, &m9jzQ, nil, kT, &e9jzQ)
+var sv2R5 = f("Key", &i8gSf, nil, nil, ks, &ev2R5)
+var s1JTc = f("Value", &iz7hZ, &mz7hZ, nil, kT, &e1JTc)
+var suXOp = s(&iuXOp, &muXOp, nil, kT, &euXOp)
+var sx982 = f("ConditionDocumentAttributeKey", &i8gSf, nil, nil, ks, &ex982)
+var se3Gl = f("Operator", &iImwg, &mImwg, nil, ke, &ee3Gl)
+var swoQl = f("ConditionOnValue", &iz7hZ, &mz7hZ, nil, kT, &ewoQl)
+var s8gSf = s(&i8gSf, nil, nil, ks, &e8gSf)
+var s3TMT = s(&i3TMT, &m3TMT, nil, kL, &e3TMT)
+var sQsaB = f("member", &i8gSf, nil, nil, ks, &eQsaB)
+var s0jzU = s(&i0jzU, &m0jzU, nil, kL, &e0jzU)
+var sbBSd = f("member", &i9jzQ, &m9jzQ, nil, kT, &ebBSd)
+var sJI9W = s(&iJI9W, &mJI9W, nil, kL, &eJI9W)
+var sle6e = f("member", &iLdlk, nil, nil, ks, &ele6e)
+var s0FMW = s(&i0FMW, nil, nil, ks, &e0FMW)
+var sZN8S = s(&iZN8S, &mZN8S, nil, kT, &eZN8S)
+var s8P35 = f("TargetDocumentAttributeKey", &i8gSf, nil, nil, ks, &e8P35)
+var sqkA6 = f("TargetDocumentAttributeValueDeletion", &iQ92R, nil, nil, kz, &eqkA6)
+var sIgdR = f("TargetDocumentAttributeValue", &iz7hZ, &mz7hZ, nil, kT, &eIgdR)
+var sz7hZ = s(&iz7hZ, &mz7hZ, nil, kT, &ez7hZ)
+var sshL2 = f("StringValue", &i0FMW, nil, nil, ks, &eshL2)
+var sjE25 = f("StringListValue", &iJI9W, &mJI9W, nil, kL, &ejE25)
+var sTj81 = f("LongValue", &ihAv0, nil, nil, kl, &eTj81)
+var spu8q = f("DateValue", &inIVj, nil, nil, kt, &epu8q)
+var ssTvt = s(&isTvt, &msTvt, nil, kT, &esTvt)
+var sxqUz = f("DocumentAttributeValue", &iz7hZ, &mz7hZ, nil, kT, &exqUz)
+var sZvtZ = f("Count", &iaffA, nil, nil, ki, &eZvtZ)
+var sEIJc = f("FacetResults", &ibg3D, &mbg3D, nil, kL, &eEIJc)
+var sHLq0 = s(&iHLq0, &mHLq0, nil, kL, &eHLq0)
+var sGbh4 = f("member", &isTvt, nil, nil, kT, &eGbh4)
+var s1IUi = s(&i1IUi, &m1IUi, nil, ke, &e1IUi)
+var sQ3bm = f("STRING_VALUE", &pUnit, nil, nil, kT, &eQ3bm)
+var sawB7 = f("STRING_LIST_VALUE", &pUnit, nil, nil, kT, &eawB7)
+var sr1SY = f("LONG_VALUE", &pUnit, nil, nil, kT, &er1SY)
+var sgvdP = f("DATE_VALUE", &pUnit, nil, nil, kT, &egvdP)
+var s1u4e = s(&i1u4e, nil, nil, ks, &e1u4e)
+var sL77i = s(&iL77i, &mL77i, nil, kL, &eL77i)
+var sdGtz = f("member", &i1u4e, nil, nil, ks, &edGtz)
+var sjJSz = s(&ijJSz, &mjJSz, nil, kT, &ejJSz)
+var si9f6 = f("DocumentId", &i1u4e, nil, nil, ks, &ei9f6)
+var swI9v = f("Attributes", &i0jzU, &m0jzU, nil, kL, &ewI9v)
+var s6SlE = s(&i6SlE, &m6SlE, nil, kL, &e6SlE)
+var sCR1N = f("member", &ijJSz, &mjJSz, nil, kT, &eCR1N)
+var sWrvw = s(&iWrvw, &mWrvw, nil, kL, &eWrvw)
+var s2gfn = f("member", &iM8sR, &mM8sR, nil, kT, &e2gfn)
+var sYjOR = s(&iYjOR, nil, nil, kz, &eYjOR)
+var sJNTf = s(&iJNTf, &mJNTf, nil, kT, &eJNTf)
+var sxmei = f("Name", &ivPaJ, nil, nil, ks, &exmei)
+var svi4W = f("Type", &i1IUi, &m1IUi, nil, ke, &evi4W)
+var sIL6U = f("Relevance", &iE3V2, &mE3V2, nil, kT, &eIL6U)
+var ss125 = f("Search", &iV4Ax, &mV4Ax, nil, kT, &es125)
+var sVc5r = s(&iVc5r, &mVc5r, nil, kL, &eVc5r)
+var sRGaZ = f("member", &iJNTf, &mJNTf, nil, kT, &eRGaZ)
+var svPaJ = s(&ivPaJ, nil, nil, ks, &evPaJ)
+var sckwb = s(&ickwb, &mckwb, nil, kT, &eckwb)
+var sDPPq = f("Name", &ivPaJ, nil, nil, ks, &eDPPq)
+var sNse2 = f("Relevance", &iE3V2, &mE3V2, nil, kT, &eNse2)
+var saiHi = s(&iaiHi, &maiHi, nil, kL, &eaiHi)
+var sYZoz = f("member", &ickwb, &mckwb, nil, kT, &eYZoz)
+var sKEur = s(&iKEur, &mKEur, nil, kT, &eKEur)
+var sulgo = f("S3Prefix", &iTKO7, nil, nil, ks, &eulgo)
+var sMpqL = s(&iMpqL, &mMpqL, nil, ke, &eMpqL)
+var sLLAE = f("NOT_FOUND", &pUnit, nil, nil, kT, &eLLAE)
+var sHt7d = f("PROCESSING", &pUnit, nil, nil, kT, &eHt7d)
+var snO5z = f("INDEXED", &pUnit, nil, nil, kT, &enO5z)
+var sVWPc = f("UPDATED", &pUnit, nil, nil, kT, &eVWPc)
+var s8CXh = f("FAILED", &pUnit, nil, nil, kT, &e8CXh)
+var szORn = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &ezORn)
+var sjCVr = s(&ijCVr, &mjCVr, nil, kL, &ejCVr)
+var sewva = f("member", &ic8Ol, &mc8Ol, nil, kT, &eewva)
+var sAxdF = s(&iAxdF, nil, nil, ks, &eAxdF)
+var sG35W = s(&iG35W, nil, nil, ks, &eG35W)
+var s56P8 = s(&i56P8, nil, nil, ks, &e56P8)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var sZCeZ = f("HOME", &pUnit, nil, nil, kT, &eZCeZ)
+var sP4Z4 = s(&iP4Z4, nil, nil, ks, &eP4Z4)
+var s1qql = s(&i1qql, &m1qql, nil, kT, &e1qql)
+var sHy2L = f("EntityId", &iD6Hj, nil, nil, ks, &eHy2L)
+var s3ZnB = f("EntityType", &iKOhj, &mKOhj, nil, ke, &e3ZnB)
+var swgOa = s(&iwgOa, &mwgOa, nil, kT, &ewgOa)
+var sE9mE = f("UserName", &iFcM1, nil, &t3, ks, &eE9mE)
+var s9rs4 = f("GroupName", &iFcM1, nil, &t3, ks, &e9rs4)
+var sWF5h = f("IdentifiedUserName", &iFcM1, nil, &t3, ks, &eWF5h)
+var sZOuo = f("FirstName", &iFcM1, nil, &t3, ks, &eZOuo)
+var sz8B9 = f("LastName", &iFcM1, nil, &t3, ks, &ez8B9)
+var sw1QA = s(&iw1QA, &mw1QA, nil, kL, &ew1QA)
+var sV0zH = f("member", &iyA4a, &myA4a, nil, ke, &eV0zH)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var s5zOA = s(&i5zOA, &m5zOA, nil, kL, &e5zOA)
+var sdWjQ = f("member", &iD6Hj, nil, nil, ks, &edWjQ)
+var shJJ1 = s(&ihJJ1, &mhJJ1, nil, kT, &ehJJ1)
+var sZaoN = f("EntityId", &iD6Hj, nil, nil, ks, &eZaoN)
+var sGOVB = f("Persona", &ihFdq, &mhFdq, nil, ke, &eGOVB)
+var sZOvj = s(&iZOvj, &mZOvj, nil, kL, &eZOvj)
+var sxvhf = f("member", &ihJJ1, &mhJJ1, nil, kT, &exvhf)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var sq4R7 = f("USER", &pUnit, nil, nil, kT, &eq4R7)
+var skSIU = f("GROUP", &pUnit, nil, nil, kT, &ekSIU)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var s7wLq = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e7wLq)
+var se1iU = f("INVALID_REQUEST", &pUnit, nil, nil, kT, &ee1iU)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sjCJC = s(&ijCJC, &mjCJC, nil, kL, &ejCJC)
+var sLNSa = f("member", &ijFTx, nil, nil, ks, &eLNSa)
+var sowUG = s(&iowUG, &mowUG, nil, kL, &eowUG)
+var sJPj3 = f("member", &iBhqb, nil, nil, ks, &eJPj3)
+var shs5e = s(&ihs5e, &mhs5e, nil, kL, &ehs5e)
+var siyae = f("member", &imVl9, nil, nil, ks, &eiyae)
+var speLz = s(&ipeLz, &mpeLz, nil, kT, &epeLz)
+var sFV91 = f("MaxResultItemsToExpand", &iaffA, nil, nil, ki, &eFV91)
+var sXUZ4 = f("MaxExpandedResultsPerItem", &iaffA, nil, nil, ki, &eXUZ4)
+var s9OUv = s(&i9OUv, &m9OUv, nil, kT, &e9OUv)
+var s2Nnr = f("Id", &iaAtp, nil, nil, ks, &e2Nnr)
+var sFASk = f("DocumentId", &i1u4e, nil, nil, ks, &eFASk)
+var sKPEr = f("DocumentTitle", &iAMni, &mAMni, nil, kT, &eKPEr)
+var sLCoy = f("DocumentExcerpt", &iAMni, &mAMni, nil, kT, &eLCoy)
+var srFe2 = f("DocumentURI", &i0vDA, nil, nil, ks, &erFe2)
+var shh5s = f("DocumentAttributes", &i0jzU, &m0jzU, nil, kL, &ehh5s)
+var sSmjo = s(&iSmjo, &mSmjo, nil, kL, &eSmjo)
+var ssexU = f("member", &i9OUv, &m9OUv, nil, kT, &esexU)
+var s62H8 = s(&i62H8, &m62H8, nil, kT, &e62H8)
+var sXDxV = f("ContentSourceConfiguration", &iRpIR, &mRpIR, nil, kT, &eXDxV)
+var sxNsA = f("UserIdentityConfiguration", &iRgrO, &mRgrO, nil, kT, &exNsA)
+var s6luq = s(&i6luq, &m6luq, nil, kT, &e6luq)
+var s2Zdn = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &e2Zdn)
+var spPP1 = f("Endpoint", &ifruU, nil, nil, ks, &epPP1)
+var syUYZ = s(&iyUYZ, &myUYZ, nil, kL, &eyUYZ)
+var sbY82 = f("member", &i6luq, &m6luq, nil, kT, &ebY82)
+var sh9jG = s(&ih9jG, &mh9jG, nil, kT, &eh9jG)
+var sBD0S = f("EntityId", &iD6Hj, nil, nil, ks, &eBD0S)
+var sB6OM = f("EntityType", &iKOhj, &mKOhj, nil, ke, &eB6OM)
+var sVt6G = f("DisplayData", &iwgOa, &mwgOa, nil, kT, &eVt6G)
+var sNeHX = s(&iNeHX, &mNeHX, nil, kL, &eNeHX)
+var sAdSI = f("member", &ih9jG, &mh9jG, nil, kT, &eAdSI)
+var siygl = s(&iiygl, nil, nil, ks, &eiygl)
+var sdVAe = s(&idVAe, nil, nil, ks, &edVAe)
+var spIPh = s(&ipIPh, &mpIPh, nil, kT, &epIPh)
+var ssJoX = f("Name", &idVAe, nil, nil, ks, &esJoX)
+var sG1zI = f("Id", &iiygl, nil, nil, ks, &eG1zI)
+var soVfU = f("CreatedAt", &inIVj, nil, nil, kt, &eoVfU)
+var s59Fy = f("Status", &iWYE1, &mWYE1, nil, ke, &e59Fy)
+var sMKe9 = f("Endpoints", &iyUYZ, &myUYZ, nil, kL, &eMKe9)
+var scMAc = s(&icMAc, &mcMAc, nil, kL, &ecMAc)
+var sEBZL = f("member", &ipIPh, &mpIPh, nil, kT, &eEBZL)
+var sWYE1 = s(&iWYE1, &mWYE1, nil, ke, &eWYE1)
+var s5MNa = f("CREATING", &pUnit, nil, nil, kT, &e5MNa)
+var sbvqW = f("ACTIVE", &pUnit, nil, nil, kT, &ebvqW)
+var sxmU9 = f("DELETING", &pUnit, nil, nil, kT, &exmU9)
+var slQcE = f("FAILED", &pUnit, nil, nil, kT, &elQcE)
+var sTYiS = s(&iTYiS, &mTYiS, nil, kT, &eTYiS)
+var s91U0 = f("DocumentAttributeKey", &i8gSf, nil, nil, ks, &e91U0)
+var sm2Eu = f("Facets", &iGonI, &mGonI, nil, kL, &em2Eu)
+var spJ4g = f("MaxResults", &ikADP, nil, nil, ki, &epJ4g)
+var sGonI = s(&iGonI, &mGonI, nil, kL, &eGonI)
+var sFvTB = f("member", &iTYiS, nil, nil, kT, &eFvTB)
+var sTEql = s(&iTEql, &mTEql, nil, kT, &eTEql)
+var sRiSN = f("DocumentAttributeKey", &i8gSf, nil, nil, ks, &eRiSN)
+var sCkWp = f("DocumentAttributeValueType", &i1IUi, &m1IUi, nil, ke, &eCkWp)
+var sohTe = f("DocumentAttributeValueCountPairs", &iHLq0, &mHLq0, nil, kL, &eohTe)
+var sbg3D = s(&ibg3D, &mbg3D, nil, kL, &ebg3D)
+var sirsV = f("member", &iTEql, &mTEql, nil, kT, &eirsV)
+var suGNm = s(&iuGNm, &muGNm, nil, kT, &euGNm)
+var sghE5 = f("EntityId", &iD6Hj, nil, nil, ks, &eghE5)
+var sLwlr = f("ErrorMessage", &iuPT3, nil, nil, ks, &eLwlr)
+var s2tE8 = s(&i2tE8, &m2tE8, nil, kL, &e2tE8)
+var saYi3 = f("member", &iuGNm, &muGNm, nil, kT, &eaYi3)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var sK1ZC = s(&iK1ZC, &mK1ZC, nil, ke, &eK1ZC)
+var sBeuP = f("CSV", &pUnit, nil, nil, kT, &eBeuP)
+var saGoN = f("CSV_WITH_HEADER", &pUnit, nil, nil, kT, &eaGoN)
+var sT0Ep = f("JSON", &pUnit, nil, nil, kT, &eT0Ep)
+var s9kDO = s(&i9kDO, nil, nil, ks, &e9kDO)
+var sb6I3 = s(&ib6I3, &mb6I3, nil, kL, &eb6I3)
+var s4ZFo = f("member", &i9kDO, nil, nil, ks, &e4ZFo)
+var sjf9O = s(&ijf9O, nil, nil, ks, &ejf9O)
+var sp8Y5 = s(&ip8Y5, &mp8Y5, nil, kT, &ep8Y5)
+var selY9 = f("IndexedQuestionAnswersCount", &iYl42, nil, nil, ki, &eelY9)
+var s5mVy = s(&i5mVy, &m5mVy, nil, ke, &e5mVy)
+var sWYxM = f("CREATING", &pUnit, nil, nil, kT, &eWYxM)
+var sQAOi = f("UPDATING", &pUnit, nil, nil, kT, &eQAOi)
+var sTstv = f("ACTIVE", &pUnit, nil, nil, kT, &eTstv)
+var sOww2 = f("DELETING", &pUnit, nil, nil, kT, &eOww2)
+var sbDwA = f("FAILED", &pUnit, nil, nil, kT, &ebDwA)
+var sk5jc = s(&ik5jc, &mk5jc, nil, kT, &ek5jc)
+var so7g5 = f("Id", &i9kDO, nil, nil, ks, &eo7g5)
+var sDHPR = f("Name", &ijf9O, nil, nil, ks, &eDHPR)
+var sIndL = f("Status", &i5mVy, &m5mVy, nil, ke, &eIndL)
+var sliwW = f("CreatedAt", &inIVj, nil, nil, kt, &eliwW)
+var sco1O = f("UpdatedAt", &inIVj, nil, nil, kt, &eco1O)
+var shyVO = f("FileFormat", &iK1ZC, &mK1ZC, nil, ke, &ehyVO)
+var sf2Vn = f("LanguageCode", &ivN3g, nil, nil, ks, &ef2Vn)
+var sxS8o = s(&ixS8o, &mxS8o, nil, kL, &exS8o)
+var smTp8 = f("member", &ik5jc, &mk5jc, nil, kT, &emTp8)
+var srFgj = s(&irFgj, &mrFgj, nil, kT, &erFgj)
+var s5AGv = f("Id", &i1u4e, nil, nil, ks, &e5AGv)
+var sYIOI = s(&iYIOI, &mYIOI, nil, kL, &eYIOI)
+var sNdwb = f("member", &irFgj, &mrFgj, nil, kT, &eNdwb)
+var shtBJ = s(&ihtBJ, &mhtBJ, nil, kT, &ehtBJ)
+var shYz8 = f("Id", &i1u4e, nil, nil, ks, &ehYz8)
+var suvqu = s(&iuvqu, &muvqu, nil, kL, &euvqu)
+var suoUA = f("member", &ihtBJ, &mhtBJ, nil, kT, &euoUA)
+var swwT2 = s(&iwwT2, &mwwT2, nil, kT, &ewwT2)
+var sihaI = f("Id", &i1u4e, nil, nil, ks, &eihaI)
+var sWcBq = f("Title", &iLdlk, nil, nil, ks, &eWcBq)
+var slNHZ = f("URI", &i0vDA, nil, nil, ks, &elNHZ)
+var sgGjE = s(&igGjE, &mgGjE, nil, kL, &egGjE)
+var siEb0 = f("member", &iwwT2, &mwwT2, nil, kT, &eiEb0)
+var sjmAV = s(&ijmAV, &mjmAV, &t2, kT, &ejmAV)
+var shYjs = f("Message", &iLdlk, nil, nil, ks, &ehYjs)
+var sh33Q = f("ConflictingItems", &iUmGO, &mUmGO, nil, kL, &eh33Q)
+var sMTb6 = s(&iMTb6, &mMTb6, nil, kT, &eMTb6)
+var s67Jz = f("Id", &iaAtp, nil, nil, ks, &e67Jz)
+var sRQ0V = f("Type", &iPpXN, &mPpXN, nil, ke, &eRQ0V)
+var sNWhv = f("AdditionalAttributes", &i8T2k, &m8T2k, nil, kL, &eNWhv)
+var swxR2 = f("DocumentId", &i1u4e, nil, nil, ks, &ewxR2)
+var sRR3i = f("DocumentTitle", &iAMni, &mAMni, nil, kT, &eRR3i)
+var sKy9c = f("DocumentExcerpt", &iAMni, &mAMni, nil, kT, &eKy9c)
+var scZe6 = f("DocumentURI", &i0vDA, nil, nil, ks, &ecZe6)
+var sk0ut = f("DocumentAttributes", &i0jzU, &m0jzU, nil, kL, &ek0ut)
+var sHnt9 = f("FeedbackToken", &iQpXj, nil, nil, ks, &eHnt9)
+var sDypg = s(&iDypg, &mDypg, nil, kL, &eDypg)
+var s6G7e = f("member", &iMTb6, &mMTb6, nil, kT, &e6G7e)
+var syJSq = s(&iyJSq, &myJSq, nil, kT, &eyJSq)
+var sy1Rw = f("FeaturedResultsSetId", &iircf, nil, nil, ks, &ey1Rw)
+var sC8mo = f("FeaturedResultsSetName", &ieYc7, nil, nil, ks, &eC8mo)
+var sKBCs = f("Description", &iaK9t, nil, nil, ks, &eKBCs)
+var svjSp = f("Status", &iwHnx, &mwHnx, nil, ke, &evjSp)
+var sQx2A = f("QueryTexts", &iJaDF, &mJaDF, nil, kL, &eQx2A)
+var sON6n = f("FeaturedDocuments", &iYIOI, &mYIOI, nil, kL, &eON6n)
+var sCLgK = f("LastUpdatedTimestamp", &ihAv0, nil, nil, kl, &eCLgK)
+var smbx0 = f("CreationTimestamp", &ihAv0, nil, nil, kl, &embx0)
+var saK9t = s(&iaK9t, nil, nil, ks, &eaK9t)
+var sircf = s(&iircf, nil, nil, ks, &eircf)
+var sVZBI = s(&iVZBI, &mVZBI, nil, kL, &eVZBI)
+var shST1 = f("member", &iircf, nil, nil, ks, &ehST1)
+var seYc7 = s(&ieYc7, nil, nil, ks, &eeYc7)
+var swHnx = s(&iwHnx, &mwHnx, nil, ke, &ewHnx)
+var smZPY = f("ACTIVE", &pUnit, nil, nil, kT, &emZPY)
+var srkWO = f("INACTIVE", &pUnit, nil, nil, kT, &erkWO)
+var sZXHb = s(&iZXHb, &mZXHb, nil, kT, &eZXHb)
+var s6YDA = f("FeaturedResultsSetId", &iircf, nil, nil, ks, &e6YDA)
+var soMS4 = f("FeaturedResultsSetName", &ieYc7, nil, nil, ks, &eoMS4)
+var sUSXU = f("Status", &iwHnx, &mwHnx, nil, ke, &eUSXU)
+var s4hbZ = f("LastUpdatedTimestamp", &ihAv0, nil, nil, kl, &e4hbZ)
+var srac2 = f("CreationTimestamp", &ihAv0, nil, nil, kl, &erac2)
+var sJor2 = s(&iJor2, &mJor2, nil, kL, &eJor2)
+var svIkC = f("member", &iZXHb, &mZXHb, nil, kT, &evIkC)
+var sQpXj = s(&iQpXj, nil, nil, ks, &eQpXj)
+var sujoM = s(&iujoM, nil, nil, ks, &eujoM)
+var stweO = s(&itweO, nil, nil, ks, &etweO)
+var s87ce = s(&i87ce, &m87ce, nil, kL, &e87ce)
+var seolK = f("member", &itweO, nil, nil, ks, &eeolK)
+var sdgOt = s(&idgOt, &mdgOt, nil, kT, &edgOt)
+var s7d4y = f("FileSystemId", &iujoM, nil, nil, ks, &e7d4y)
+var sMJRm = f("FileSystemType", &i36Kx, &m36Kx, nil, ke, &eMJRm)
+var sfJyK = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &efJyK)
+var sNgyo = f("SecretArn", &iyanT, nil, nil, ks, &eNgyo)
+var smClo = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &emClo)
+var s1Lh7 = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e1Lh7)
+var spXOQ = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &epXOQ)
+var s36Kx = s(&i36Kx, &m36Kx, nil, ke, &e36Kx)
+var s1B53 = f("WINDOWS", &pUnit, nil, nil, kT, &e1B53)
+var sWY0h = s(&iWY0h, &mWY0h, nil, kT, &eWY0h)
+var sNFj3 = f("SaaSConfiguration", &iCzNw, &mCzNw, nil, kT, &eNFj3)
+var sfF5j = f("OnPremiseConfiguration", &iGwve, &mGwve, nil, kT, &efF5j)
+var sYBgU = f("Type", &i3d0L, &m3d0L, nil, ke, &eYBgU)
+var s2Z4M = f("SecretArn", &iyanT, nil, nil, ks, &e2Z4M)
+var sy9Bz = f("UseChangeLog", &iQ92R, nil, nil, kz, &ey9Bz)
+var sSd5X = f("GitHubDocumentCrawlProperties", &iQbD1, &mQbD1, nil, kT, &eSd5X)
+var sisDD = f("RepositoryFilter", &iOeH5, &mOeH5, nil, kL, &eisDD)
+var s2q5B = f("InclusionFolderNamePatterns", &i8AwC, &m8AwC, nil, kL, &e2q5B)
+var swCrq = f("InclusionFileTypePatterns", &i8AwC, &m8AwC, nil, kL, &ewCrq)
+var s05M8 = f("InclusionFileNamePatterns", &i8AwC, &m8AwC, nil, kL, &e05M8)
+var sZ8He = f("ExclusionFolderNamePatterns", &i8AwC, &m8AwC, nil, kL, &eZ8He)
+var ssKli = f("ExclusionFileTypePatterns", &i8AwC, &m8AwC, nil, kL, &esKli)
+var squL2 = f("ExclusionFileNamePatterns", &i8AwC, &m8AwC, nil, kL, &equL2)
+var sRW6k = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &eRW6k)
+var sJ4Fg = f("GitHubRepositoryConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &eJ4Fg)
+var sJ1Ec = f("GitHubCommitConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &eJ1Ec)
+var s5Y29 = f("GitHubIssueDocumentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &e5Y29)
+var spZRE = f("GitHubIssueCommentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &epZRE)
+var sybMK = f("GitHubIssueAttachmentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &eybMK)
+var slvTV = f("GitHubPullRequestCommentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &elvTV)
+var sHJn6 = f("GitHubPullRequestDocumentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &eHJn6)
+var s8WbO = f("GitHubPullRequestDocumentAttachmentConfigurationFieldMappings", &i3DEL, &m3DEL, nil, kL, &e8WbO)
+var sQbD1 = s(&iQbD1, &mQbD1, nil, kT, &eQbD1)
+var sQRtC = f("CrawlRepositoryDocuments", &iQ92R, nil, nil, kz, &eQRtC)
+var slRqO = f("CrawlIssue", &iQ92R, nil, nil, kz, &elRqO)
+var sW6z6 = f("CrawlIssueComment", &iQ92R, nil, nil, kz, &eW6z6)
+var sklDX = f("CrawlIssueCommentAttachment", &iQ92R, nil, nil, kz, &eklDX)
+var sQti9 = f("CrawlPullRequest", &iQ92R, nil, nil, kz, &eQti9)
+var sNfOk = f("CrawlPullRequestComment", &iQ92R, nil, nil, kz, &eNfOk)
+var sW1Xj = f("CrawlPullRequestCommentAttachment", &iQ92R, nil, nil, kz, &eW1Xj)
+var sshCS = s(&ishCS, &mshCS, nil, kT, &eshCS)
+var s8INu = f("SecretArn", &iyanT, nil, nil, ks, &e8INu)
+var sEe5K = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eEe5K)
+var s6gZI = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e6gZI)
+var srCSg = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &erCSg)
+var sA8AT = f("ExcludeMimeTypes", &ijCJC, &mjCJC, nil, kL, &eA8AT)
+var sZOp5 = f("ExcludeUserAccounts", &ihs5e, &mhs5e, nil, kL, &eZOp5)
+var sgelK = f("ExcludeSharedDrives", &iowUG, &mowUG, nil, kL, &egelK)
+var sjcql = s(&ijcql, nil, nil, ks, &ejcql)
+var stYoz = s(&itYoz, nil, nil, ks, &etYoz)
+var srvYF = s(&irvYF, &mrvYF, nil, kT, &ervYF)
+var s9N56 = f("MemberGroups", &iWhB7, &mWhB7, nil, kL, &e9N56)
+var sra8X = f("MemberUsers", &iGojo, &mGojo, nil, kL, &era8X)
+var sacFJ = f("S3PathforGroupMembers", &ilSmG, &mlSmG, nil, kT, &eacFJ)
+var sqKYK = s(&iqKYK, &mqKYK, nil, kL, &eqKYK)
+var sFxuo = f("member", &igtKN, &mgtKN, nil, kT, &eFxuo)
+var sgtKN = s(&igtKN, &mgtKN, nil, kT, &egtKN)
+var sUlWg = f("Status", &iqzAM, &mqzAM, nil, ke, &eUlWg)
+var sKVKp = f("LastUpdatedAt", &inIVj, nil, nil, kt, &eKVKp)
+var s9DAJ = f("ReceivedAt", &inIVj, nil, nil, kt, &e9DAJ)
+var sjOsh = f("OrderingId", &idXSc, nil, nil, kl, &ejOsh)
+var sGDnT = f("FailureReason", &i9PO8, nil, nil, ks, &eGDnT)
+var sAnFy = s(&iAnFy, &mAnFy, nil, kL, &eAnFy)
+var syUGr = f("member", &i1Ari, nil, nil, ks, &eyUGr)
+var sZilx = s(&iZilx, &mZilx, nil, kT, &eZilx)
+var syppo = f("GroupId", &itYoz, nil, nil, ks, &eyppo)
+var sAqZc = f("OrderingId", &idXSc, nil, nil, kl, &eAqZc)
+var sWpST = s(&iWpST, &mWpST, nil, kT, &eWpST)
+var sDh91 = f("PrincipalList", &iMVkL, &mMVkL, nil, kL, &eDh91)
+var sktYL = s(&iktYL, &mktYL, nil, kL, &ektYL)
+var svILx = f("member", &iWpST, &mWpST, nil, kT, &evILx)
+var s4LaG = s(&i4LaG, &m4LaG, nil, kT, &e4LaG)
+var sXvyV = f("BeginOffset", &iaffA, nil, nil, ki, &eXvyV)
+var sh9ps = f("EndOffset", &iaffA, nil, nil, ki, &eh9ps)
+var styQ7 = f("TopAnswer", &iQ92R, nil, nil, kz, &etyQ7)
+var sydtC = f("Type", &iya5x, &mya5x, nil, ke, &eydtC)
+var s7P1E = s(&i7P1E, &m7P1E, nil, kL, &e7P1E)
+var s2XqV = f("member", &i4LaG, &m4LaG, nil, kT, &e2XqV)
+var sya5x = s(&iya5x, &mya5x, nil, ke, &eya5x)
+var sLGPg = f("STANDARD", &pUnit, nil, nil, kT, &eLGPg)
+var sGUL0 = f("THESAURUS_SYNONYM", &pUnit, nil, nil, kT, &eGUL0)
+var srOqM = s(&irOqM, &mrOqM, nil, kT, &erOqM)
+var sDIJG = f("InvocationCondition", &iuXOp, &muXOp, nil, kT, &eDIJG)
+var sR4kk = f("LambdaArn", &iFToF, nil, nil, ks, &eR4kk)
+var s0lhc = f("S3Bucket", &ioY9E, nil, nil, ks, &e0lhc)
+var sNw6I = s(&iNw6I, nil, nil, ks, &eNw6I)
+var soFvr = s(&ioFvr, nil, nil, ks, &eoFvr)
+var sXiYE = s(&iXiYE, nil, nil, ki, &eXiYE)
+var slhCg = s(&ilhCg, &mlhCg, nil, kT, &elhCg)
+var s1WG9 = f("Name", &iv9iN, nil, nil, ks, &e1WG9)
+var suJz3 = f("Id", &iQy3a, nil, nil, ks, &euJz3)
+var s8Bmy = f("Edition", &irZV3, &mrZV3, nil, ke, &e8Bmy)
+var snsO7 = f("CreatedAt", &inIVj, nil, nil, kt, &ensO7)
+var sptYG = f("UpdatedAt", &inIVj, nil, nil, kt, &eptYG)
+var sdwea = f("Status", &i3VvC, &m3VvC, nil, ke, &edwea)
+var s70ly = s(&i70ly, &m70ly, nil, kL, &e70ly)
+var sPEl6 = f("member", &ilhCg, &mlhCg, nil, kT, &ePEl6)
+var srZV3 = s(&irZV3, &mrZV3, nil, ke, &erZV3)
+var sC2XX = f("DEVELOPER_EDITION", &pUnit, nil, nil, kT, &eC2XX)
+var sarFg = f("ENTERPRISE_EDITION", &pUnit, nil, nil, kT, &earFg)
+var sv2vX = f("GEN_AI_ENTERPRISE_EDITION", &pUnit, nil, nil, kT, &ev2vX)
+var sYl42 = s(&iYl42, nil, nil, ki, &eYl42)
+var sRM5F = s(&iRM5F, nil, nil, kl, &eRM5F)
+var sr1j8 = s(&ir1j8, nil, nil, ki, &er1j8)
+var ssOiG = s(&isOiG, nil, nil, ks, &esOiG)
+var sQy3a = s(&iQy3a, nil, nil, ks, &eQy3a)
+var sv9iN = s(&iv9iN, nil, nil, ks, &ev9iN)
+var sKGvd = s(&iKGvd, &mKGvd, nil, kT, &eKGvd)
+var sMrHl = f("FaqStatistics", &ip8Y5, &mp8Y5, nil, kT, &eMrHl)
+var s2z57 = f("TextDocumentStatistics", &iampg, &mampg, nil, kT, &e2z57)
+var s3VvC = s(&i3VvC, &m3VvC, nil, ke, &e3VvC)
+var sB9BF = f("CREATING", &pUnit, nil, nil, kT, &eB9BF)
+var sADn6 = f("ACTIVE", &pUnit, nil, nil, kT, &eADn6)
+var sYEqO = f("DELETING", &pUnit, nil, nil, kT, &eYEqO)
+var slKL7 = f("FAILED", &pUnit, nil, nil, kT, &elKL7)
+var sBJPK = f("UPDATING", &pUnit, nil, nil, kT, &eBJPK)
+var soHaN = f("SYSTEM_UPDATING", &pUnit, nil, nil, kT, &eoHaN)
+var srGmB = s(&irGmB, &mrGmB, nil, kT, &erGmB)
+var s2aNJ = f("Condition", &iuXOp, &muXOp, nil, kT, &e2aNJ)
+var sO0BZ = f("Target", &iZN8S, &mZN8S, nil, kT, &eO0BZ)
+var sYrmy = f("DocumentContentDeletion", &iQ92R, nil, nil, kz, &eYrmy)
+var saYkE = s(&iaYkE, &maYkE, nil, kL, &eaYkE)
+var sOdUj = f("member", &irGmB, &mrGmB, nil, kT, &eOdUj)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sCFpS = s(&iCFpS, &mCFpS, nil, ke, &eCFpS)
+var sr0hQ = f("THIS_MONTH", &pUnit, nil, nil, kT, &er0hQ)
+var smlxz = f("THIS_WEEK", &pUnit, nil, nil, kT, &emlxz)
+var sPsVx = f("ONE_WEEK_AGO", &pUnit, nil, nil, kT, &ePsVx)
+var srw0j = f("TWO_WEEKS_AGO", &pUnit, nil, nil, kT, &erw0j)
+var sJJ3U = f("ONE_MONTH_AGO", &pUnit, nil, nil, kT, &eJJ3U)
+var sZkUM = f("TWO_MONTHS_AGO", &pUnit, nil, nil, kT, &eZkUM)
+var sZR0K = s(&iZR0K, &mZR0K, &t5, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var s5R13 = s(&i5R13, nil, nil, ks, &e5R13)
+var slOLU = s(&ilOLU, &mlOLU, nil, ke, &elOLU)
+var s4rV7 = f("COMMENTS", &pUnit, nil, nil, kT, &e4rV7)
+var s4in0 = f("ATTACHMENTS", &pUnit, nil, nil, kT, &e4in0)
+var spuFM = f("WORKLOGS", &pUnit, nil, nil, kT, &epuFM)
+var s4Qbk = s(&i4Qbk, &m4Qbk, nil, kL, &e4Qbk)
+var szzuR = f("member", &ilOLU, &mlOLU, nil, ke, &ezzuR)
+var scf6K = s(&icf6K, &mcf6K, nil, kL, &ecf6K)
+var sqJP5 = f("member", &iLdlk, nil, nil, ks, &eqJP5)
+var ssKtQ = s(&isKtQ, nil, nil, ks, &esKtQ)
+var s6ANo = s(&i6ANo, &m6ANo, nil, kT, &e6ANo)
+var sva46 = f("JiraAccountUrl", &isKtQ, nil, nil, ks, &eva46)
+var sMjZJ = f("SecretArn", &iyanT, nil, nil, ks, &eMjZJ)
+var shpCG = f("UseChangeLog", &iQ92R, nil, nil, kz, &ehpCG)
+var sFFLM = f("Project", &ifKoL, &mfKoL, nil, kL, &eFFLM)
+var sdCo1 = f("IssueType", &icf6K, &mcf6K, nil, kL, &edCo1)
+var sPKjE = f("Status", &iKMl9, &mKMl9, nil, kL, &ePKjE)
+var sVv0t = f("IssueSubEntityFilter", &i4Qbk, &m4Qbk, nil, kL, &eVv0t)
+var sv9dy = f("AttachmentFieldMappings", &i3DEL, &m3DEL, nil, kL, &ev9dy)
+var sn1sb = f("CommentFieldMappings", &i3DEL, &m3DEL, nil, kL, &en1sb)
+var spKs8 = f("IssueFieldMappings", &i3DEL, &m3DEL, nil, kL, &epKs8)
+var sBHjz = f("ProjectFieldMappings", &i3DEL, &m3DEL, nil, kL, &eBHjz)
+var sdBpQ = f("WorkLogFieldMappings", &i3DEL, &m3DEL, nil, kL, &edBpQ)
+var sxs0G = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &exs0G)
+var sCk8g = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eCk8g)
+var stjRk = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &etjRk)
+var sKMl9 = s(&iKMl9, &mKMl9, nil, kL, &eKMl9)
+var sEuAm = f("member", &iLdlk, nil, nil, ks, &eEuAm)
+var s7wKk = s(&i7wKk, &m7wKk, nil, kT, &e7wKk)
+var sugCg = f("UserNameAttributeField", &iLdlk, nil, nil, ks, &eugCg)
+var siPlU = f("GroupAttributeField", &iLdlk, nil, nil, ks, &eiPlU)
+var sMMy7 = s(&iMMy7, &mMMy7, nil, kT, &eMMy7)
+var sKohP = f("KeyLocation", &iaEhE, &maEhE, nil, ke, &eKohP)
+var sK5wK = f("URL", &i0vDA, nil, nil, ks, &eK5wK)
+var s6oWK = f("SecretManagerArn", &iRsV6, nil, nil, ks, &e6oWK)
+var s5dyI = f("UserNameAttributeField", &i4N6a, nil, nil, ks, &e5dyI)
+var sOA7v = f("GroupAttributeField", &ijcql, nil, nil, ks, &eOA7v)
+var su78o = f("Issuer", &i5R13, nil, nil, ks, &eu78o)
+var sdHMJ = f("ClaimRegex", &iti09, nil, nil, ks, &edHMJ)
+var saEhE = s(&iaEhE, &maEhE, nil, ke, &eaEhE)
+var scnV2 = f("URL", &pUnit, nil, nil, kT, &ecnV2)
+var sB7Pw = f("SECRET_MANAGER", &pUnit, nil, nil, kT, &eB7Pw)
+var sKbe2 = s(&iKbe2, nil, &t6, ks, &eKbe2)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
+var sP0ZC = s(&iP0ZC, &mP0ZC, nil, kL, &eP0ZC)
+var stxYS = f("member", &iZilx, &mZilx, nil, kT, &etxYS)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sYuCJ = s(&iYuCJ, nil, nil, ki, &eYuCJ)
+var sXj4X = s(&iXj4X, nil, nil, kf, &eXj4X)
+var sONZM = s(&iONZM, nil, nil, ki, &eONZM)
+var sMBF3 = s(&iMBF3, nil, nil, ki, &eMBF3)
+var se5br = s(&ie5br, nil, nil, ki, &ee5br)
+var sKIQs = s(&iKIQs, nil, nil, ki, &eKIQs)
+var svA3N = s(&ivA3N, nil, nil, ki, &evA3N)
+var sgKZ2 = s(&igKZ2, nil, nil, ki, &egKZ2)
+var s5sUi = s(&i5sUi, nil, nil, ki, &e5sUi)
+var sEGoL = s(&iEGoL, nil, nil, ki, &eEGoL)
+var ss02I = s(&is02I, nil, nil, ki, &es02I)
+var sCyzL = s(&iCyzL, nil, nil, ki, &eCyzL)
+var sA7MX = s(&iA7MX, nil, nil, ki, &eA7MX)
+var stL7R = s(&itL7R, nil, nil, ki, &etL7R)
+var sBTPg = s(&iBTPg, nil, nil, ki, &eBTPg)
+var s5Uch = s(&i5Uch, &m5Uch, nil, kT, &e5Uch)
+var sj4bu = f("GroupId", &itYoz, nil, nil, ks, &ej4bu)
+var sLNhw = f("DataSourceId", &iamWI, nil, nil, ks, &eLNhw)
+var sWhB7 = s(&iWhB7, &mWhB7, nil, kL, &eWhB7)
+var sr85x = f("member", &i5Uch, &m5Uch, nil, kT, &er85x)
+var sviOQ = s(&iviOQ, &mviOQ, nil, kT, &eviOQ)
+var sXwfX = f("UserId", &iS4SE, nil, nil, ks, &eXwfX)
+var sGojo = s(&iGojo, &mGojo, nil, kL, &eGojo)
+var sCCt0 = f("member", &iviOQ, &mviOQ, nil, kT, &eCCt0)
+var ssP1F = s(&isP1F, &msP1F, nil, ke, &esP1F)
+var sONxT = f("QUERIES_BY_COUNT", &pUnit, nil, nil, kT, &eONxT)
+var sHCeu = f("QUERIES_BY_ZERO_CLICK_RATE", &pUnit, nil, nil, kT, &eHCeu)
+var s9E7L = f("QUERIES_BY_ZERO_RESULT_RATE", &pUnit, nil, nil, kT, &e9E7L)
+var sInS5 = f("DOCS_BY_CLICK_COUNT", &pUnit, nil, nil, kT, &eInS5)
+var sl3ex = f("AGG_QUERY_DOC_METRICS", &pUnit, nil, nil, kT, &el3ex)
+var s9UxT = f("TREND_QUERY_DOC_METRICS", &pUnit, nil, nil, kT, &e9UxT)
+var sIRbA = s(&iIRbA, nil, nil, ks, &eIRbA)
+var sjFTx = s(&ijFTx, nil, nil, ks, &ejFTx)
+var sAkey = s(&iAkey, nil, nil, ki, &eAkey)
+var sJY0P = s(&iJY0P, nil, nil, ki, &eJY0P)
+var swvGt = s(&iwvGt, &mwvGt, nil, ke, &ewvGt)
+var sncVu = f("IGNORE", &pUnit, nil, nil, kT, &encVu)
+var sssqT = f("COLLAPSE", &pUnit, nil, nil, kT, &essqT)
+var s9sF2 = f("EXPAND", &pUnit, nil, nil, kT, &e9sF2)
+var sHzPI = s(&iHzPI, &mHzPI, nil, ke, &eHzPI)
+var s7lFN = f("ENABLED", &pUnit, nil, nil, kT, &e7lFN)
+var sTB9t = f("LEARN_ONLY", &pUnit, nil, nil, kT, &eTB9t)
+var sFcM1 = s(&iFcM1, nil, &t6, ks, &eFcM1)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sExWt = s(&iExWt, nil, nil, kz, &eExWt)
+var stlzN = s(&itlzN, &mtlzN, nil, kT, &etlzN)
+var s4dI8 = f("TenantDomain", &ijwuo, nil, nil, ks, &e4dI8)
+var srGUz = f("SecretArn", &iyanT, nil, nil, ks, &erGUz)
+var sLkDj = f("OneDriveUsers", &idSHz, &mdSHz, nil, kT, &eLkDj)
+var s35RV = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e35RV)
+var s7CbW = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e7CbW)
+var sKo2F = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &eKo2F)
+var sRo5z = f("DisableLocalGroups", &iQ92R, nil, nil, kz, &eRo5z)
+var sjb2L = s(&ijb2L, nil, nil, ks, &ejb2L)
+var s9Aza = s(&i9Aza, &m9Aza, nil, kL, &e9Aza)
+var sKUoo = f("member", &ijb2L, nil, nil, ks, &eKUoo)
+var sdSHz = s(&idSHz, &mdSHz, nil, kT, &edSHz)
+var smt7r = f("OneDriveUserList", &i9Aza, &m9Aza, nil, kL, &emt7r)
+var sFryz = f("OneDriveUserS3Path", &ilSmG, &mlSmG, nil, kT, &eFryz)
+var sGwve = s(&iGwve, &mGwve, nil, kT, &eGwve)
+var s3e9U = f("HostUrl", &i0vDA, nil, nil, ks, &e3e9U)
+var sPquG = f("OrganizationName", &ixRdC, nil, nil, ks, &ePquG)
+var s2kwu = f("SslCertificateS3Path", &ilSmG, &mlSmG, nil, kT, &e2kwu)
+var sOB4n = s(&iOB4n, &mOB4n, nil, ke, &eOB4n)
+var s4ZcK = f("ASCENDING", &pUnit, nil, nil, kT, &e4ZcK)
+var sJ2Qs = f("DESCENDING", &pUnit, nil, nil, kT, &eJ2Qs)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
+var sxRdC = s(&ixRdC, nil, nil, ks, &exRdC)
+var shFdq = s(&ihFdq, &mhFdq, nil, ke, &ehFdq)
+var sxYnR = f("OWNER", &pUnit, nil, nil, kT, &exYnR)
+var sh860 = f("VIEWER", &pUnit, nil, nil, kT, &eh860)
+var sbn8j = s(&ibn8j, &mbn8j, nil, kT, &ebn8j)
+var smcbW = f("EntityId", &iD6Hj, nil, nil, ks, &emcbW)
+var sHMsq = f("Persona", &ihFdq, &mhFdq, nil, ke, &eHMsq)
+var sBJyG = f("CreatedAt", &inIVj, nil, nil, kt, &eBJyG)
+var s0CxR = f("UpdatedAt", &inIVj, nil, nil, kt, &e0CxR)
+var s4L7d = s(&i4L7d, &m4L7d, nil, kL, &e4L7d)
+var sWGOC = f("member", &ibn8j, &mbn8j, nil, kT, &eWGOC)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var s4O57 = s(&i4O57, &m4O57, nil, kT, &e4O57)
+var sAYbi = f("Name", &i1Ari, nil, nil, ks, &eAYbi)
+var sA9B4 = f("Type", &itfxZ, &mtfxZ, nil, ke, &eA9B4)
+var sKGtP = f("Access", &iq2vQ, &mq2vQ, nil, ke, &eKGtP)
+var sd3oV = f("DataSourceId", &iamWI, nil, nil, ks, &ed3oV)
+var sMVkL = s(&iMVkL, &mMVkL, nil, kL, &eMVkL)
+var sHxHq = f("member", &i4O57, &m4O57, nil, kT, &eHxHq)
+var sqzAM = s(&iqzAM, &mqzAM, nil, ke, &eqzAM)
+var sfkdb = f("FAILED", &pUnit, nil, nil, kT, &efkdb)
+var scm6e = f("SUCCEEDED", &pUnit, nil, nil, kT, &ecm6e)
+var sdhCz = f("PROCESSING", &pUnit, nil, nil, kT, &edhCz)
+var s4yBF = f("DELETING", &pUnit, nil, nil, kT, &e4yBF)
+var snOTR = f("DELETED", &pUnit, nil, nil, kT, &enOTR)
+var s1Ari = s(&i1Ari, nil, nil, ks, &e1Ari)
+var sdXSc = s(&idXSc, nil, nil, kl, &edXSc)
+var stfxZ = s(&itfxZ, &mtfxZ, nil, ke, &etfxZ)
+var sDBzg = f("USER", &pUnit, nil, nil, kT, &eDBzg)
+var sniXw = f("GROUP", &pUnit, nil, nil, kT, &eniXw)
+var sejyX = s(&iejyX, &mejyX, nil, kL, &eejyX)
+var sIbNi = f("member", &iLdlk, nil, nil, ks, &eIbNi)
+var sfKoL = s(&ifKoL, &mfKoL, nil, kL, &efKoL)
+var stJoT = f("member", &iLdlk, nil, nil, ks, &etJoT)
+var siQg6 = s(&iiQg6, &miQg6, nil, kT, &eiQg6)
+var sr6xy = f("Host", &iNw6I, nil, nil, ks, &er6xy)
+var sFR7n = f("Port", &iG7Zg, nil, nil, ki, &eFR7n)
+var s1t5m = f("Credentials", &iyanT, nil, nil, ks, &e1t5m)
+var sQo3o = s(&iQo3o, &mQo3o, nil, kL, &eQo3o)
+var sHNB8 = f("member", &iLdlk, nil, nil, ks, &eHNB8)
+var sKKF0 = s(&iKKF0, nil, nil, ki, &eKKF0)
+var sL7cJ = s(&iL7cJ, nil, nil, ks, &eL7cJ)
+var snTg7 = s(&inTg7, &mnTg7, nil, ke, &enTg7)
+var sYRPY = f("DOUBLE_QUOTES", &pUnit, nil, nil, kT, &eYRPY)
+var sFsf9 = f("NONE", &pUnit, nil, nil, kT, &eFsf9)
+var sp7DD = s(&ip7DD, &mp7DD, nil, ke, &ep7DD)
+var szMvM = f("TABLE", &pUnit, nil, nil, kT, &ezMvM)
+var sJAs4 = f("TEXT", &pUnit, nil, nil, kT, &eJAs4)
+var s1Spp = s(&i1Spp, &m1Spp, nil, kT, &e1Spp)
+var sBrB0 = f("Id", &iaAtp, nil, nil, ks, &eBrB0)
+var siYjA = f("Type", &iPpXN, &mPpXN, nil, ke, &eiYjA)
+var sesUC = f("Format", &ip7DD, &mp7DD, nil, ke, &eesUC)
+var sC4P5 = f("AdditionalAttributes", &i8T2k, &m8T2k, nil, kL, &eC4P5)
+var sNgDp = f("DocumentId", &i1u4e, nil, nil, ks, &eNgDp)
+var seGni = f("DocumentTitle", &iAMni, &mAMni, nil, kT, &eeGni)
+var sAmeW = f("DocumentExcerpt", &iAMni, &mAMni, nil, kT, &eAmeW)
+var s5Xt3 = f("DocumentURI", &i0vDA, nil, nil, ks, &e5Xt3)
+var s99Bg = f("DocumentAttributes", &i0jzU, &m0jzU, nil, kL, &e99Bg)
+var spwCs = f("ScoreAttributes", &ijZWD, &mjZWD, nil, kT, &epwCs)
+var sWRbH = f("FeedbackToken", &iQpXj, nil, nil, ks, &eWRbH)
+var syjKp = f("TableExcerpt", &iuWhO, &muWhO, nil, kT, &eyjKp)
+var stVbk = f("CollapsedResultDetail", &iTq42, &mTq42, nil, kT, &etVbk)
+var sj92z = s(&ij92z, &mj92z, nil, kL, &ej92z)
+var sos6C = f("member", &i1Spp, &m1Spp, nil, kT, &eos6C)
+var sPpXN = s(&iPpXN, &mPpXN, nil, ke, &ePpXN)
+var sLhyb = f("DOCUMENT", &pUnit, nil, nil, kT, &eLhyb)
+var ssOrD = f("QUESTION_ANSWER", &pUnit, nil, nil, kT, &esOrD)
+var s8Gzo = f("ANSWER", &pUnit, nil, nil, kT, &e8Gzo)
+var sH7ye = s(&iH7ye, nil, nil, ks, &eH7ye)
+var snta9 = s(&inta9, nil, nil, ks, &enta9)
+var su32v = s(&iu32v, &mu32v, nil, ke, &eu32v)
+var shF0c = f("ACTIVE", &pUnit, nil, nil, kT, &ehF0c)
+var sjvEd = f("CREATING", &pUnit, nil, nil, kT, &ejvEd)
+var sRPHh = f("DELETING", &pUnit, nil, nil, kT, &eRPHh)
+var sTzgl = f("UPDATING", &pUnit, nil, nil, kT, &eTzgl)
+var sQ7zv = f("ACTIVE_BUT_UPDATE_FAILED", &pUnit, nil, nil, kT, &eQ7zv)
+var sU4Mw = f("FAILED", &pUnit, nil, nil, kT, &eU4Mw)
+var sXCki = s(&iXCki, &mXCki, nil, kT, &eXCki)
+var sBShK = f("Id", &iH7ye, nil, nil, ks, &eBShK)
+var snnr8 = f("Name", &inta9, nil, nil, ks, &ennr8)
+var sxJaS = f("Status", &iu32v, &mu32v, nil, ke, &exJaS)
+var s6Fi1 = f("CreatedAt", &inIVj, nil, nil, kt, &e6Fi1)
+var sHT7l = f("UpdatedAt", &inIVj, nil, nil, kt, &eHT7l)
+var s9ME4 = f("ItemCount", &iaffA, nil, nil, ki, &e9ME4)
+var sHqjY = s(&iHqjY, &mHqjY, nil, kL, &eHqjY)
+var sM9pz = f("member", &iXCki, &mXCki, nil, kT, &eM9pz)
+var sCpZE = s(&iCpZE, nil, nil, ks, &eCpZE)
+var sakcP = s(&iakcP, &makcP, nil, ke, &eakcP)
+var syY37 = f("ACTIVE", &pUnit, nil, nil, kT, &eyY37)
+var sZIW8 = f("UPDATING", &pUnit, nil, nil, kT, &eZIW8)
+var sNtps = s(&iNtps, nil, nil, ks, &eNtps)
+var sJaDF = s(&iJaDF, &mJaDF, nil, kL, &eJaDF)
+var sC6KW = f("member", &iNtps, nil, nil, ks, &eC6KW)
+var srBcV = s(&irBcV, &mrBcV, nil, kT, &erBcV)
+var s5u8Q = f("Domain", &iG35W, nil, nil, ks, &e5u8Q)
+var sGxEN = f("SecretArn", &iyanT, nil, nil, ks, &eGxEN)
+var sT2uB = f("CrawlFileComments", &iQ92R, nil, nil, kz, &eT2uB)
+var sS86G = f("CrawlChatRooms", &iQ92R, nil, nil, kz, &eS86G)
+var sUZz8 = f("CrawlAttachments", &iQ92R, nil, nil, kz, &eUZz8)
+var smlDy = f("FolderIds", &i87ce, &m87ce, nil, kL, &emlDy)
+var ssAuQ = f("ThreadFieldMappings", &i3DEL, &m3DEL, nil, kL, &esAuQ)
+var sxr1N = f("MessageFieldMappings", &i3DEL, &m3DEL, nil, kL, &exr1N)
+var sgtlO = f("AttachmentFieldMappings", &i3DEL, &m3DEL, nil, kL, &egtlO)
+var sAus3 = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eAus3)
+var sXQiy = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eXQiy)
+var s3AE1 = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &e3AE1)
+var sq2vQ = s(&iq2vQ, &mq2vQ, nil, ke, &eq2vQ)
+var sxRWZ = f("ALLOW", &pUnit, nil, nil, kT, &exRWZ)
+var sUL9A = f("DENY", &pUnit, nil, nil, kT, &eUL9A)
+var sE3V2 = s(&iE3V2, &mE3V2, nil, kT, &eE3V2)
+var sghx2 = f("Freshness", &iYjOR, nil, nil, kz, &eghx2)
+var sGH74 = f("Importance", &iXiYE, nil, nil, ki, &eGH74)
+var siJT0 = f("Duration", &i56P8, nil, nil, ks, &eiJT0)
+var siGBn = f("RankOrder", &iOB4n, &mOB4n, nil, ke, &eiGBn)
+var s5TWt = f("ValueImportanceMap", &iStyO, &mStyO, nil, kM, &e5TWt)
+var sd4Wn = s(&id4Wn, &md4Wn, nil, kT, &ed4Wn)
+var s59lZ = f("ResultId", &iaAtp, nil, nil, ks, &e59lZ)
+var s0dwA = f("RelevanceValue", &iKnXi, &mKnXi, nil, ke, &e0dwA)
+var sindO = s(&iindO, &mindO, nil, kL, &eindO)
+var sAb2M = f("member", &id4Wn, &md4Wn, nil, kT, &eAb2M)
+var sKnXi = s(&iKnXi, &mKnXi, nil, ke, &eKnXi)
+var shwex = f("RELEVANT", &pUnit, nil, nil, kT, &ehwex)
+var sF4A4 = f("NOT_RELEVANT", &pUnit, nil, nil, kT, &eF4A4)
+var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
+var sOeH5 = s(&iOeH5, &mOeH5, nil, kL, &eOeH5)
+var sl1r0 = f("member", &i0SVp, nil, nil, ks, &el1r0)
+var sgDGo = s(&igDGo, &mgDGo, &t5, kT, &egDGo)
+var sqn0I = f("Message", &iuPT3, nil, nil, ks, &eqn0I)
+var sLBAp = s(&iLBAp, &mLBAp, &t5, kT, &eLBAp)
+var sZKgt = f("Message", &iuPT3, nil, nil, ks, &eZKgt)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sZr70 = s(&iZr70, &mZr70, &t7, kT, &eZr70)
+var si6KE = f("Message", &iuPT3, nil, nil, ks, &ei6KE)
+var saAtp = s(&iaAtp, nil, nil, ks, &eaAtp)
+var sQi55 = s(&iQi55, &mQi55, nil, kT, &eQi55)
+var sE4qK = f("Id", &iaAtp, nil, nil, ks, &eE4qK)
+var sx7LM = f("DocumentId", &i1u4e, nil, nil, ks, &ex7LM)
+var sfLJo = f("DocumentTitle", &iAxdF, nil, nil, ks, &efLJo)
+var sTFjA = f("Content", &ijuGU, nil, nil, ks, &eTFjA)
+var sRedn = f("DocumentURI", &i0vDA, nil, nil, ks, &eRedn)
+var swJp2 = f("DocumentAttributes", &i0jzU, &m0jzU, nil, kL, &ewJp2)
+var sXYO2 = f("ScoreAttributes", &ijZWD, &mjZWD, nil, kT, &eXYO2)
+var sio45 = s(&iio45, &mio45, nil, kL, &eio45)
+var sRaiN = f("member", &iQi55, &mQi55, nil, kT, &eRaiN)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var se8ng = s(&ie8ng, &me8ng, nil, kT, &ee8ng)
+var snUqY = f("BucketName", &ioY9E, nil, nil, ks, &enUqY)
+var sm3I7 = f("InclusionPrefixes", &ihoS5, &mhoS5, nil, kL, &em3I7)
+var sQu8T = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eQu8T)
+var s7rFZ = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e7rFZ)
+var sLghz = f("DocumentsMetadataConfiguration", &iKEur, &mKEur, nil, kT, &eLghz)
+var s6thL = f("AccessControlListConfiguration", &i6H2q, &m6H2q, nil, kT, &e6thL)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var slSmG = s(&ilSmG, &mlSmG, nil, kT, &elSmG)
+var sgwJG = f("Bucket", &ioY9E, nil, nil, ks, &egwJG)
+var sgHUz = f("Key", &iTKO7, nil, nil, ks, &egHUz)
+var sCzNw = s(&iCzNw, &mCzNw, nil, kT, &eCzNw)
+var s8r78 = f("OrganizationName", &ixRdC, nil, nil, ks, &e8r78)
+var swC7M = f("HostUrl", &i0vDA, nil, nil, ks, &ewC7M)
+var s4pgc = s(&i4pgc, &m4pgc, nil, kT, &e4pgc)
+var sG0gJ = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &eG0gJ)
+var sKedv = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &eKedv)
+var sxkmC = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &exkmC)
+var s2dUl = f("IncludeFilterTypes", &iiCLe, &miCLe, nil, kL, &e2dUl)
+var sSkSE = s(&iSkSE, &mSkSE, nil, ke, &eSkSE)
+var sNLY1 = f("ACTIVE_USER", &pUnit, nil, nil, kT, &eNLY1)
+var scSMX = f("STANDARD_USER", &pUnit, nil, nil, kT, &ecSMX)
+var siCLe = s(&iiCLe, &miCLe, nil, kL, &eiCLe)
+var sCIgp = f("member", &iSkSE, &mSkSE, nil, ke, &eCIgp)
+var st0nq = s(&it0nq, &mt0nq, nil, kT, &et0nq)
+var sbEqL = f("ServerUrl", &i0vDA, nil, nil, ks, &ebEqL)
+var sij6D = f("SecretArn", &iyanT, nil, nil, ks, &eij6D)
+var sxcGl = f("StandardObjectConfigurations", &it0YW, &mt0YW, nil, kL, &excGl)
+var svJvC = f("KnowledgeArticleConfiguration", &iUUla, &mUUla, nil, kT, &evJvC)
+var sPWEL = f("ChatterFeedConfiguration", &i4pgc, &m4pgc, nil, kT, &ePWEL)
+var sJm0d = f("CrawlAttachments", &iQ92R, nil, nil, kz, &eJm0d)
+var s85AV = f("StandardObjectAttachmentConfiguration", &irS7M, &mrS7M, nil, kT, &e85AV)
+var s6hOd = f("IncludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &e6hOd)
+var sf0vK = f("ExcludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &ef0vK)
+var sY7lp = s(&iY7lp, &mY7lp, nil, kT, &eY7lp)
+var sAzSS = f("Name", &i8cDy, nil, nil, ks, &eAzSS)
+var sZRkW = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &eZRkW)
+var s1Rsj = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &e1Rsj)
+var sSH9W = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &eSH9W)
+var sSksp = s(&iSksp, &mSksp, nil, kL, &eSksp)
+var s6hYp = f("member", &iY7lp, &mY7lp, nil, kT, &e6hYp)
+var s8cDy = s(&i8cDy, nil, nil, ks, &e8cDy)
+var sUUla = s(&iUUla, &mUUla, nil, kT, &eUUla)
+var sAWES = f("IncludedStates", &iwvx1, &mwvx1, nil, kL, &eAWES)
+var sB4GM = f("StandardKnowledgeArticleTypeConfiguration", &iRpMQ, &mRpMQ, nil, kT, &eB4GM)
+var sQbxa = f("CustomKnowledgeArticleTypeConfigurations", &iSksp, &mSksp, nil, kL, &eQbxa)
+var sogAl = s(&iogAl, &mogAl, nil, ke, &eogAl)
+var s4x5B = f("DRAFT", &pUnit, nil, nil, kT, &e4x5B)
+var sidlL = f("PUBLISHED", &pUnit, nil, nil, kT, &eidlL)
+var sSblS = f("ARCHIVED", &pUnit, nil, nil, kT, &eSblS)
+var swvx1 = s(&iwvx1, &mwvx1, nil, kL, &ewvx1)
+var sk0HW = f("member", &iogAl, &mogAl, nil, ke, &ek0HW)
+var sRpMQ = s(&iRpMQ, &mRpMQ, nil, kT, &eRpMQ)
+var sC199 = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &eC199)
+var s65GW = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &e65GW)
+var s3S9S = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &e3S9S)
+var srS7M = s(&irS7M, &mrS7M, nil, kT, &erS7M)
+var sKYQn = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &eKYQn)
+var sXKdS = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &eXKdS)
+var sgABe = s(&igABe, &mgABe, nil, kT, &egABe)
+var sW9KZ = f("Name", &itOaA, &mtOaA, nil, ke, &eW9KZ)
+var slthb = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &elthb)
+var sKgok = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &eKgok)
+var sxI4C = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &exI4C)
+var st0YW = s(&it0YW, &mt0YW, nil, kL, &et0YW)
+var sFGCQ = f("member", &igABe, &mgABe, nil, kT, &eFGCQ)
+var stOaA = s(&itOaA, &mtOaA, nil, ke, &etOaA)
+var sHYCr = f("ACCOUNT", &pUnit, nil, nil, kT, &eHYCr)
+var sIyUm = f("CAMPAIGN", &pUnit, nil, nil, kT, &eIyUm)
+var skpHL = f("CASE", &pUnit, nil, nil, kT, &ekpHL)
+var si20u = f("CONTACT", &pUnit, nil, nil, kT, &ei20u)
+var scYWn = f("CONTRACT", &pUnit, nil, nil, kT, &ecYWn)
+var sCGHS = f("DOCUMENT", &pUnit, nil, nil, kT, &eCGHS)
+var sRxaT = f("GROUP", &pUnit, nil, nil, kT, &eRxaT)
+var sMQ8G = f("IDEA", &pUnit, nil, nil, kT, &eMQ8G)
+var sW5BL = f("LEAD", &pUnit, nil, nil, kT, &eW5BL)
+var sjUsY = f("OPPORTUNITY", &pUnit, nil, nil, kT, &ejUsY)
+var s3bJs = f("PARTNER", &pUnit, nil, nil, kT, &e3bJs)
+var sD6Nc = f("PRICEBOOK", &pUnit, nil, nil, kT, &eD6Nc)
+var sHFFj = f("PRODUCT", &pUnit, nil, nil, kT, &eHFFj)
+var sdQiH = f("PROFILE", &pUnit, nil, nil, kT, &edQiH)
+var svvDX = f("SOLUTION", &pUnit, nil, nil, kT, &evvDX)
+var sx0G9 = f("TASK", &pUnit, nil, nil, kT, &ex0G9)
+var s8NkR = f("USER", &pUnit, nil, nil, kT, &e8NkR)
+var sG139 = s(&iG139, nil, nil, ks, &eG139)
+var sjZWD = s(&ijZWD, &mjZWD, nil, kT, &ejZWD)
+var sjod0 = f("ScoreConfidence", &ipfKA, &mpfKA, nil, ke, &ejod0)
+var spfKA = s(&ipfKA, &mpfKA, nil, ke, &epfKA)
+var swVNN = f("VERY_HIGH", &pUnit, nil, nil, kT, &ewVNN)
+var s2hfK = f("HIGH", &pUnit, nil, nil, kT, &e2hfK)
+var s7zJ7 = f("MEDIUM", &pUnit, nil, nil, kT, &e7zJ7)
+var s5IxF = f("LOW", &pUnit, nil, nil, kT, &e5IxF)
+var swYVH = f("NOT_AVAILABLE", &pUnit, nil, nil, kT, &ewYVH)
+var sV4Ax = s(&iV4Ax, &mV4Ax, nil, kT, &eV4Ax)
+var sRSm2 = f("Facetable", &iQ92R, nil, nil, kz, &eRSm2)
+var svQew = f("Searchable", &iQ92R, nil, nil, kz, &evQew)
+var slfuR = f("Displayable", &iQ92R, nil, nil, kz, &elfuR)
+var s73VK = f("Sortable", &iQ92R, nil, nil, kz, &e73VK)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &i5uzV, nil, nil, ks, &eLJFp)
+var sGnDz = s(&iGnDz, nil, nil, ks, &eGnDz)
+var sKHdE = s(&iKHdE, &mKHdE, nil, kT, &eKHdE)
+var sYLMG = f("SeedUrls", &i5fIP, &m5fIP, nil, kL, &eYLMG)
+var ssCvy = f("WebCrawlerMode", &iIwMs, &mIwMs, nil, ke, &esCvy)
+var s5fIP = s(&i5fIP, &m5fIP, nil, kL, &e5fIP)
+var sMTLc = f("member", &iGnDz, nil, nil, ks, &eMTLc)
+var sl1hN = s(&il1hN, &ml1hN, nil, kT, &el1hN)
+var smu95 = f("KmsKeyId", &iKbe2, nil, &t3, ks, &emu95)
+var sYHIW = s(&iYHIW, &mYHIW, nil, ke, &eYHIW)
+var sl6wV = f("HTTP_BASIC", &pUnit, nil, nil, kT, &el6wV)
+var sWi0W = f("OAUTH2", &pUnit, nil, nil, kT, &eWi0W)
+var sYO59 = s(&iYO59, &mYO59, nil, ke, &eYO59)
+var skdWo = f("LONDON", &pUnit, nil, nil, kT, &ekdWo)
+var spnnT = f("OTHERS", &pUnit, nil, nil, kT, &epnnT)
+var sLR1F = s(&iLR1F, &mLR1F, nil, kT, &eLR1F)
+var sD4RB = f("HostUrl", &iys3y, nil, nil, ks, &eD4RB)
+var sYtaO = f("SecretArn", &iyanT, nil, nil, ks, &eYtaO)
+var szybg = f("ServiceNowBuildVersion", &iYO59, &mYO59, nil, ke, &ezybg)
+var sRT6B = f("KnowledgeArticleConfiguration", &ik5gb, &mk5gb, nil, kT, &eRT6B)
+var sPCTf = f("ServiceCatalogConfiguration", &iH33J, &mH33J, nil, kT, &ePCTf)
+var sf4OW = f("AuthenticationType", &iYHIW, &mYHIW, nil, ke, &ef4OW)
+var sys3y = s(&iys3y, nil, nil, ks, &eys3y)
+var sk5gb = s(&ik5gb, &mk5gb, nil, kT, &ek5gb)
+var sn7o3 = f("CrawlAttachments", &iQ92R, nil, nil, kz, &en7o3)
+var sULm6 = f("IncludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &eULm6)
+var sDibz = f("ExcludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &eDibz)
+var s1oK1 = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &e1oK1)
+var sO81k = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &eO81k)
+var sxGrP = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &exGrP)
+var sOfW2 = f("FilterQuery", &iZ896, nil, nil, ks, &eOfW2)
+var sZ896 = s(&iZ896, nil, nil, ks, &eZ896)
+var sH33J = s(&iH33J, &mH33J, nil, kT, &eH33J)
+var sCI9F = f("CrawlAttachments", &iQ92R, nil, nil, kz, &eCI9F)
+var sOwt8 = f("IncludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &eOwt8)
+var sZo0a = f("ExcludeAttachmentFilePatterns", &ihoS5, &mhoS5, nil, kL, &eZo0a)
+var sNwil = f("DocumentDataFieldName", &iCLA8, nil, nil, ks, &eNwil)
+var s0AdX = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &e0AdX)
+var sZKvE = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &eZKvE)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sBhqb = s(&iBhqb, nil, nil, ks, &eBhqb)
+var sPAqn = s(&iPAqn, &mPAqn, nil, kT, &ePAqn)
+var s3Yy8 = f("SharePointVersion", &i14uq, &m14uq, nil, ke, &e3Yy8)
+var skEmH = f("Urls", &iJbDw, &mJbDw, nil, kL, &ekEmH)
+var sTXmb = f("SecretArn", &iyanT, nil, nil, ks, &eTXmb)
+var sMuxL = f("CrawlAttachments", &iQ92R, nil, nil, kz, &eMuxL)
+var sMNIw = f("UseChangeLog", &iQ92R, nil, nil, kz, &eMNIw)
+var sjMbx = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &ejMbx)
+var sNhyw = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eNhyw)
+var s0OjB = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &e0OjB)
+var s07TD = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &e07TD)
+var s1zDk = f("DocumentTitleFieldName", &iCLA8, nil, nil, ks, &e1zDk)
+var siQEe = f("DisableLocalGroups", &iQ92R, nil, nil, kz, &eiQEe)
+var sojTl = f("SslCertificateS3Path", &ilSmG, &mlSmG, nil, kT, &eojTl)
+var sFge8 = f("AuthenticationType", &iId1p, &mId1p, nil, ke, &eFge8)
+var sbIE9 = f("ProxyConfiguration", &iiQg6, &miQg6, nil, kT, &ebIE9)
+var sId1p = s(&iId1p, &mId1p, nil, ke, &eId1p)
+var sD8SV = f("HTTP_BASIC", &pUnit, nil, nil, kT, &eD8SV)
+var sGnxY = f("OAUTH2", &pUnit, nil, nil, kT, &eGnxY)
+var sJbDw = s(&iJbDw, &mJbDw, nil, kL, &eJbDw)
+var sltGE = f("member", &i0vDA, nil, nil, ks, &eltGE)
+var s14uq = s(&i14uq, &m14uq, nil, ke, &e14uq)
+var sUOzx = f("SHAREPOINT_2013", &pUnit, nil, nil, kT, &eUOzx)
+var s050l = f("SHAREPOINT_2016", &pUnit, nil, nil, kT, &e050l)
+var sI5A7 = f("SHAREPOINT_ONLINE", &pUnit, nil, nil, kT, &eI5A7)
+var sHPnp = f("SHAREPOINT_2019", &pUnit, nil, nil, kT, &eHPnp)
+var seC0Y = s(&ieC0Y, nil, nil, ks, &eeC0Y)
+var sxdGU = s(&ixdGU, nil, nil, ks, &exdGU)
+var slvft = s(&ilvft, nil, nil, ks, &elvft)
+var suLX3 = s(&iuLX3, &muLX3, nil, kT, &euLX3)
+var satSm = f("SiteMaps", &iNm6h, &mNm6h, nil, kL, &eatSm)
+var sNm6h = s(&iNm6h, &mNm6h, nil, kL, &eNm6h)
+var s8CRF = f("member", &ilvft, nil, nil, ks, &e8CRF)
+var spelF = s(&ipelF, nil, nil, ks, &epelF)
+var sTmS1 = s(&iTmS1, &mTmS1, nil, kT, &eTmS1)
+var sWbKA = f("TeamId", &iszvY, nil, nil, ks, &eWbKA)
+var sPiki = f("SecretArn", &iyanT, nil, nil, ks, &ePiki)
+var sLA0h = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &eLA0h)
+var sy5HH = f("SlackEntityList", &igYry, &mgYry, nil, kL, &ey5HH)
+var spb1T = f("UseChangeLog", &iQ92R, nil, nil, kz, &epb1T)
+var spVAp = f("CrawlBotMessage", &iQ92R, nil, nil, kz, &epVAp)
+var soPcp = f("ExcludeArchived", &iQ92R, nil, nil, kz, &eoPcp)
+var sJq7X = f("SinceCrawlDate", &ieC0Y, nil, nil, ks, &eJq7X)
+var stXt8 = f("LookBackPeriod", &iYuCJ, nil, nil, ki, &etXt8)
+var siPT4 = f("PrivateChannelFilter", &iejyX, &mejyX, nil, kL, &eiPT4)
+var sxW1M = f("PublicChannelFilter", &iQo3o, &mQo3o, nil, kL, &exW1M)
+var sk3Md = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &ek3Md)
+var sKLxX = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eKLxX)
+var s6SOH = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &e6SOH)
+var sfKl6 = s(&ifKl6, &mfKl6, nil, ke, &efKl6)
+var sBJPO = f("PUBLIC_CHANNEL", &pUnit, nil, nil, kT, &eBJPO)
+var sEtW7 = f("PRIVATE_CHANNEL", &pUnit, nil, nil, kT, &eEtW7)
+var sJ0tf = f("GROUP_MESSAGE", &pUnit, nil, nil, kT, &eJ0tf)
+var sIArB = f("DIRECT_MESSAGE", &pUnit, nil, nil, kT, &eIArB)
+var sgYry = s(&igYry, &mgYry, nil, kL, &egYry)
+var sEm1E = f("member", &ifKl6, &mfKl6, nil, ke, &eEm1E)
+var sDsSG = s(&iDsSG, &mDsSG, nil, kL, &eDsSG)
+var sK5Hl = f("member", &iLdlk, nil, nil, ks, &eK5Hl)
+var sJwTe = s(&iJwTe, &mJwTe, nil, kL, &eJwTe)
+var soaJ3 = f("member", &iLdlk, nil, nil, ks, &eoaJ3)
+var s2rst = s(&i2rst, &m2rst, nil, kL, &e2rst)
+var sa2Hn = f("member", &iJwTe, &mJwTe, nil, kL, &ea2Hn)
+var sJBCx = s(&iJBCx, &mJBCx, nil, kT, &eJBCx)
+var saji3 = f("DocumentAttributeKey", &i8gSf, nil, nil, ks, &eaji3)
+var stEqY = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &etEqY)
+var sH49x = s(&iH49x, &mH49x, nil, kL, &eH49x)
+var s9vOs = f("member", &iJBCx, &mJBCx, nil, kT, &e9vOs)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var sT8A9 = s(&iT8A9, &mT8A9, nil, kT, &eT8A9)
+var snDHF = f("DocumentId", &iLdlk, nil, nil, ks, &enDHF)
+var sZy9y = f("SuggestionAttributes", &i3TMT, &m3TMT, nil, kL, &eZy9y)
+var sw1Qd = f("AdditionalAttributes", &i0jzU, &m0jzU, nil, kL, &ew1Qd)
+var safiB = s(&iafiB, &mafiB, nil, kL, &eafiB)
+var shv78 = f("member", &iT8A9, &mT8A9, nil, kT, &ehv78)
+var slqGG = s(&ilqGG, &mlqGG, nil, kT, &elqGG)
+var sl2az = f("SuggestedQueryText", &iHtBZ, nil, nil, ks, &el2az)
+var sP3nV = f("Corrections", &iFESd, &mFESd, nil, kL, &eP3nV)
+var sfpIc = s(&ifpIc, &mfpIc, nil, kL, &efpIc)
+var srH72 = f("member", &ilqGG, &mlqGG, nil, kT, &erH72)
+var sZmJz = s(&iZmJz, &mZmJz, nil, kT, &eZmJz)
+var szNRE = f("IncludeQuerySpellCheckSuggestions", &iQ92R, nil, nil, kz, &ezNRE)
+var s8rU5 = s(&i8rU5, &m8rU5, nil, kT, &e8rU5)
+var srZMX = f("QueryIdentifiersEnclosingOption", &inTg7, &mnTg7, nil, ke, &erZMX)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, kT, &ec8Ol)
+var skrZ7 = f("DocumentId", &i1u4e, nil, nil, ks, &ekrZ7)
+var sHxju = f("DocumentStatus", &iMpqL, &mMpqL, nil, ke, &eHxju)
+var sC8P4 = f("FailureCode", &iLdlk, nil, nil, ks, &eC8P4)
+var sHg8t = f("FailureReason", &iLdlk, nil, nil, ks, &eHg8t)
+var s1GyZ = s(&i1GyZ, nil, nil, ki, &e1GyZ)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &ipeDF, nil, nil, ks, &exg2m)
+var sBPgo = s(&iBPgo, &mBPgo, nil, kT, &eBPgo)
+var skr0n = f("AttributeName", &i8gSf, nil, nil, ks, &ekr0n)
+var s2bGT = f("Suggestable", &iExWt, nil, nil, kz, &e2bGT)
+var skP2C = s(&ikP2C, &mkP2C, nil, kL, &ekP2C)
+var sfFz2 = f("member", &iBPgo, &mBPgo, nil, kT, &efFz2)
+var sHtBZ = s(&iHtBZ, nil, nil, ks, &eHtBZ)
+var sxS2y = s(&ixS2y, &mxS2y, nil, kT, &exS2y)
+var shed5 = f("Id", &iaAtp, nil, nil, ks, &ehed5)
+var sCZ3E = f("Value", &ig1q0, &mg1q0, nil, kT, &eCZ3E)
+var sT3t4 = f("SourceDocuments", &iafiB, &mafiB, nil, kL, &eT3t4)
+var sH0md = s(&iH0md, &mH0md, nil, kT, &eH0md)
+var s0nYL = f("BeginOffset", &iaffA, nil, nil, ki, &e0nYL)
+var swAEq = f("EndOffset", &iaffA, nil, nil, ki, &ewAEq)
+var s2SqA = s(&i2SqA, &m2SqA, nil, kL, &e2SqA)
+var sGUCS = f("member", &iH0md, &mH0md, nil, kT, &eGUCS)
+var seroO = s(&ieroO, &meroO, nil, kL, &eeroO)
+var srdoZ = f("member", &ixS2y, &mxS2y, nil, kT, &erdoZ)
+var sMFEq = s(&iMFEq, nil, nil, ks, &eMFEq)
+var sLxb3 = s(&iLxb3, &mLxb3, nil, kT, &eLxb3)
+var sKAqF = f("Text", &iLdlk, nil, nil, ks, &eKAqF)
+var seW59 = f("Highlights", &i2SqA, &m2SqA, nil, kL, &eeW59)
+var svTFm = s(&ivTFm, &mvTFm, nil, ke, &evTFm)
+var sSGd3 = f("QUERY", &pUnit, nil, nil, kT, &eSGd3)
+var s8ltE = f("DOCUMENT_ATTRIBUTES", &pUnit, nil, nil, kT, &e8ltE)
+var sSAP5 = s(&iSAP5, &mSAP5, nil, kL, &eSAP5)
+var sBee3 = f("member", &ivTFm, &mvTFm, nil, ke, &eBee3)
+var sg1q0 = s(&ig1q0, &mg1q0, nil, kT, &eg1q0)
+var smU9f = f("Text", &iLxb3, &mLxb3, nil, kT, &emU9f)
+var sIbQ1 = s(&iIbQ1, &mIbQ1, nil, kT, &eIbQ1)
+var sPqFP = f("Value", &iLdlk, nil, nil, ks, &ePqFP)
+var s6M2V = f("TopAnswer", &iQ92R, nil, nil, kz, &e6M2V)
+var sZ3ZZ = f("Highlighted", &iQ92R, nil, nil, kz, &eZ3ZZ)
+var sCX14 = f("Header", &iQ92R, nil, nil, kz, &eCX14)
+var snj0C = s(&inj0C, &mnj0C, nil, kL, &enj0C)
+var s63xt = f("member", &iIbQ1, &mIbQ1, nil, kT, &e63xt)
+var suWhO = s(&iuWhO, &muWhO, nil, kT, &euWhO)
+var skqp8 = f("Rows", &iSC6i, &mSC6i, nil, kL, &ekqp8)
+var sPfai = f("TotalNumberOfRows", &iaffA, nil, nil, ki, &ePfai)
+var sOEXD = s(&iOEXD, nil, nil, ks, &eOEXD)
+var sfckL = s(&ifckL, &mfckL, nil, kT, &efckL)
+var spuN3 = f("Cells", &inj0C, &mnj0C, nil, kL, &epuN3)
+var sSC6i = s(&iSC6i, &mSC6i, nil, kL, &eSC6i)
+var syJT3 = f("member", &ifckL, &mfckL, nil, kT, &eyJT3)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sszvY = s(&iszvY, nil, nil, ks, &eszvY)
+var sXn3Y = s(&iXn3Y, nil, nil, kd, &eXn3Y)
+var smVpp = s(&imVpp, &mmVpp, nil, kT, &emVpp)
+var szkL8 = f("Template", &iXn3Y, nil, nil, kd, &ezkL8)
+var sjwuo = s(&ijwuo, nil, nil, ks, &ejwuo)
+var sampg = s(&iampg, &mampg, nil, kT, &eampg)
+var sOOrx = f("IndexedTextDocumentsCount", &ir1j8, nil, nil, ki, &eOOrx)
+var stiSy = f("IndexedTextBytes", &iRM5F, nil, nil, kl, &etiSy)
+var sAMni = s(&iAMni, &mAMni, nil, kT, &eAMni)
+var sMLR8 = f("Text", &iLdlk, nil, nil, ks, &eMLR8)
+var sQKhV = f("Highlights", &i7P1E, &m7P1E, nil, kL, &eQKhV)
+var syb7y = s(&iyb7y, nil, nil, ks, &eyb7y)
+var sFQ6v = s(&iFQ6v, nil, nil, ks, &eFQ6v)
+var sfoGw = s(&ifoGw, &mfoGw, nil, ke, &efoGw)
+var snQGY = f("CREATING", &pUnit, nil, nil, kT, &enQGY)
+var s1w5M = f("ACTIVE", &pUnit, nil, nil, kT, &e1w5M)
+var sdCin = f("DELETING", &pUnit, nil, nil, kT, &edCin)
+var srquL = f("UPDATING", &pUnit, nil, nil, kT, &erquL)
+var sYAZa = f("ACTIVE_BUT_UPDATE_FAILED", &pUnit, nil, nil, kT, &eYAZa)
+var sCcQl = f("FAILED", &pUnit, nil, nil, kT, &eCcQl)
+var sfrir = s(&ifrir, &mfrir, nil, kT, &efrir)
+var scmXT = f("Id", &iyb7y, nil, nil, ks, &ecmXT)
+var sXRnk = f("Name", &iFQ6v, nil, nil, ks, &eXRnk)
+var sBKxZ = f("Status", &ifoGw, &mfoGw, nil, ke, &eBKxZ)
+var s4SLL = f("CreatedAt", &inIVj, nil, nil, kt, &e4SLL)
+var stOML = f("UpdatedAt", &inIVj, nil, nil, kt, &etOML)
+var sDLMZ = s(&iDLMZ, &mDLMZ, nil, kL, &eDLMZ)
+var sYrqC = f("member", &ifrir, &mfrir, nil, kT, &eYrqC)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var s2q0m = f("StartTime", &inIVj, nil, nil, kt, &e2q0m)
+var s4qc6 = f("EndTime", &inIVj, nil, nil, kt, &e4qc6)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sD9wj = s(&iD9wj, nil, nil, ks, &eD9wj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var skADP = s(&ikADP, nil, nil, ki, &ekADP)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var sQRap = f("SAAS", &pUnit, nil, nil, kT, &eQRap)
+var s82pt = f("ON_PREMISE", &pUnit, nil, nil, kT, &e82pt)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sQ0ES = s(&iQ0ES, &mQ0ES, nil, kT, &eQ0ES)
+var sSViz = f("SeedUrlConfiguration", &iKHdE, &mKHdE, nil, kT, &eSViz)
+var skOpl = f("SiteMapsConfiguration", &iuLX3, &muLX3, nil, kT, &ekOpl)
+var smVl9 = s(&imVl9, nil, nil, ks, &emVl9)
+var s85r6 = s(&i85r6, &m85r6, nil, kT, &e85r6)
+var sYnjs = f("Token", &iu3R1, nil, nil, ks, &eYnjs)
+var scB8m = f("UserId", &i1Ari, nil, nil, ks, &ecB8m)
+var sADHF = f("Groups", &iAnFy, &mAnFy, nil, kL, &eADHF)
+var s2oKB = f("DataSourceGroups", &i3Xgv, &m3Xgv, nil, kL, &e2oKB)
+var sBZPe = s(&iBZPe, &mBZPe, nil, ke, &eBZPe)
+var sBnpe = f("ATTRIBUTE_FILTER", &pUnit, nil, nil, kT, &eBnpe)
+var sHwgP = f("USER_TOKEN", &pUnit, nil, nil, kT, &eHwgP)
+var sCzTq = s(&iCzTq, &mCzTq, nil, kT, &eCzTq)
+var sBJvU = f("UserGroupResolutionMode", &iaPQX, &maPQX, nil, ke, &eBJvU)
+var saPQX = s(&iaPQX, &maPQX, nil, ke, &eaPQX)
+var sz1WG = f("AWS_SSO", &pUnit, nil, nil, kT, &ez1WG)
+var smfzW = f("NONE", &pUnit, nil, nil, kT, &emfzW)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sRgrO = s(&iRgrO, &mRgrO, nil, kT, &eRgrO)
+var sgUxr = f("IdentityAttributeName", &ioFvr, nil, nil, ks, &egUxr)
+var s4N6a = s(&i4N6a, nil, nil, ks, &e4N6a)
+var sBPpH = s(&iBPpH, &mBPpH, nil, kT, &eBPpH)
+var soDdz = f("JwtTokenTypeConfiguration", &iMMy7, &mMMy7, nil, kT, &eoDdz)
+var sTWBb = f("JsonTokenTypeConfiguration", &i7wKk, &m7wKk, nil, kT, &eTWBb)
+var sdXz1 = s(&idXz1, &mdXz1, nil, kL, &edXz1)
+var snXNF = f("member", &iBPpH, &mBPpH, nil, kT, &enXNF)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sStyO = s(&iStyO, &mStyO, nil, kM, &eStyO)
+var shG2q = f("key", &iELXO, nil, nil, ks, &ehG2q)
+var sKUZJ = f("value", &iXiYE, nil, nil, ki, &eKUZJ)
+var sELXO = s(&iELXO, nil, nil, ks, &eELXO)
+var sGIww = s(&iGIww, nil, nil, ks, &eGIww)
+var s5uzV = s(&i5uzV, nil, nil, ks, &e5uzV)
+var sLbjY = s(&iLbjY, &mLbjY, nil, kT, &eLbjY)
+var sedoJ = f("Message", &ihJVb, nil, nil, ks, &eedoJ)
+var s6PDN = f("Code", &iWfHK, &mWfHK, nil, ke, &e6PDN)
+var sWfHK = s(&iWfHK, &mWfHK, nil, ke, &eWfHK)
+var sCihy = f("QUERY_LANGUAGE_INVALID_SYNTAX", &pUnit, nil, nil, kT, &eCihy)
+var sB0PS = s(&iB0PS, &mB0PS, nil, kL, &eB0PS)
+var si9dK = f("member", &iLbjY, &mLbjY, nil, kT, &ei9dK)
+var shJVb = s(&ihJVb, nil, nil, ks, &ehJVb)
+var sTpgb = s(&iTpgb, &mTpgb, nil, kT, &eTpgb)
+var sER8Z = f("Urls", &iQ0ES, &mQ0ES, nil, kT, &eER8Z)
+var sCj87 = f("CrawlDepth", &iFu4T, nil, nil, ki, &eCj87)
+var sXWrP = f("MaxLinksPerPage", &iONZM, nil, nil, ki, &eXWrP)
+var stnKo = f("MaxContentSizePerPageInMegaBytes", &iXj4X, nil, nil, kf, &etnKo)
+var smOze = f("MaxUrlsPerMinuteCrawlRate", &iBTPg, nil, nil, ki, &emOze)
+var sbS8l = f("UrlInclusionPatterns", &ihoS5, &mhoS5, nil, kL, &ebS8l)
+var syTFT = f("UrlExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eyTFT)
+var scixk = f("ProxyConfiguration", &iiQg6, &miQg6, nil, kT, &ecixk)
+var sqeH2 = f("AuthenticationConfiguration", &imAxj, &mmAxj, nil, kT, &eqeH2)
+var sIwMs = s(&iIwMs, &mIwMs, nil, ke, &eIwMs)
+var sSucj = f("HOST_ONLY", &pUnit, nil, nil, kT, &eSucj)
+var sTODV = f("SUBDOMAINS", &pUnit, nil, nil, kT, &eTODV)
+var snb6i = f("EVERYTHING", &pUnit, nil, nil, kT, &enb6i)
+var sgunl = s(&igunl, &mgunl, nil, kT, &egunl)
+var skbvr = f("OrganizationId", &iLsDb, nil, nil, ks, &ekbvr)
+var soHG1 = f("CrawlComments", &iQ92R, nil, nil, kz, &eoHG1)
+var sEydj = f("UseChangeLog", &iQ92R, nil, nil, kz, &eEydj)
+var s7abj = f("InclusionPatterns", &ihoS5, &mhoS5, nil, kL, &e7abj)
+var sqaqv = f("ExclusionPatterns", &ihoS5, &mhoS5, nil, kL, &eqaqv)
+var sSUyr = f("FieldMappings", &i3DEL, &m3DEL, nil, kL, &eSUyr)
+var saEeR = s(&iaEeR, &maEeR, nil, kT, &eaEeR)
+var sjXDy = f("Id", &iiygl, nil, nil, ks, &ejXDy)
+var sZqK9 = f("IndexId", &iQy3a, nil, nil, ks, &eZqK9)
+var s4f6s = f("EntityList", &iF7c9, &mF7c9, nil, kL, &e4f6s)
+var sMBno = s(&iMBno, &mMBno, nil, kT, &eMBno)
+var skbWU = f("FailedEntityList", &irml2, &mrml2, nil, kL, &ekbWU)
+var sLEcQ = s(&iLEcQ, &mLEcQ, nil, kT, &eLEcQ)
+var s97wL = f("Id", &iiygl, nil, nil, ks, &e97wL)
+var sQ0cR = f("IndexId", &iQy3a, nil, nil, ks, &eQ0cR)
+var sJsy7 = f("Personas", &iZOvj, &mZOvj, nil, kL, &eJsy7)
+var sm9VU = s(&im9VU, &mm9VU, nil, kT, &em9VU)
+var sWyc2 = f("FailedEntityList", &i2tE8, &m2tE8, nil, kL, &eWyc2)
+var stL7o = s(&itL7o, &mtL7o, nil, kT, &etL7o)
+var stqYW = f("IndexId", &iQy3a, nil, nil, ks, &etqYW)
+var sP7pV = f("DocumentIdList", &iL77i, &mL77i, nil, kL, &eP7pV)
+var s5cEa = f("DataSourceSyncJobMetricTarget", &iLhNf, &mLhNf, nil, kT, &e5cEa)
+var sD0vh = s(&iD0vh, &mD0vh, nil, kT, &eD0vh)
+var s7x7y = f("FailedDocuments", &iplXi, &mplXi, nil, kL, &e7x7y)
+var sTr5h = s(&iTr5h, &mTr5h, nil, kT, &eTr5h)
+var s0yNp = f("IndexId", &iQy3a, nil, nil, ks, &e0yNp)
+var sfPSr = f("FeaturedResultsSetIds", &iVZBI, &mVZBI, nil, kL, &efPSr)
+var sjnPr = s(&ijnPr, &mjnPr, nil, kT, &ejnPr)
+var sjXj2 = f("Errors", &iGjCX, &mGjCX, nil, kL, &ejXj2)
+var sa6WO = s(&ia6WO, &ma6WO, nil, kT, &ea6WO)
+var saAo7 = f("IndexId", &iQy3a, nil, nil, ks, &eaAo7)
+var sLIxW = f("DocumentInfoList", &i6SlE, &m6SlE, nil, kL, &eLIxW)
+var ssK1r = s(&isK1r, &msK1r, nil, kT, &esK1r)
+var sAZ2N = f("Errors", &i1yXD, &m1yXD, nil, kL, &eAZ2N)
+var s3Gqr = f("DocumentStatusList", &ijCVr, &mjCVr, nil, kL, &e3Gqr)
+var s967j = s(&i967j, &m967j, nil, kT, &e967j)
+var sLPpb = f("IndexId", &iQy3a, nil, nil, ks, &eLPpb)
+var s6WJi = f("RoleArn", &iRsV6, nil, nil, ks, &e6WJi)
+var syHaf = f("Documents", &iWrvw, &mWrvw, nil, kL, &eyHaf)
+var sb1al = f("CustomDocumentEnrichmentConfiguration", &imDle, &mmDle, nil, kT, &eb1al)
+var snUjw = s(&inUjw, &mnUjw, nil, kT, &enUjw)
+var stEjr = f("FailedDocuments", &i1XDQ, &m1XDQ, nil, kL, &etEjr)
+var s4dkT = s(&i4dkT, &m4dkT, nil, kT, &e4dkT)
+var s066h = f("IndexId", &iQy3a, nil, nil, ks, &e066h)
+var srhDb = s(&irhDb, &mrhDb, nil, kT, &erhDb)
+var skO1t = f("IndexId", &iQy3a, nil, nil, ks, &ekO1t)
+var s6non = f("Name", &i5AfA, nil, nil, ks, &e6non)
+var so360 = f("Description", &iaKgY, nil, nil, ks, &eo360)
+var sh7Au = f("AccessControlList", &iMVkL, &mMVkL, nil, kL, &eh7Au)
+var sv89h = f("HierarchicalAccessControlList", &iktYL, &mktYL, nil, kL, &ev89h)
+var sF4df = f("ClientToken", &ilBAc, nil, nil, ks, &eF4df)
+var sab31 = s(&iab31, &mab31, nil, kT, &eab31)
+var sbdS4 = f("Id", &im9JG, nil, nil, ks, &ebdS4)
+var sGVXi = s(&iGVXi, &mGVXi, nil, kT, &eGVXi)
+var sGcfq = f("Name", &iQuNw, nil, nil, ks, &eGcfq)
+var s3BqZ = f("IndexId", &iQy3a, nil, nil, ks, &e3BqZ)
+var s1gsR = f("Type", &i1nGy, &m1nGy, nil, ke, &e1gsR)
+var sIt4i = f("Configuration", &iG8qt, &mG8qt, nil, kT, &eIt4i)
+var sEYA3 = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &eEYA3)
+var sLOb7 = f("Description", &iaKgY, nil, nil, ks, &eLOb7)
+var scTQ4 = f("Schedule", &iG139, nil, nil, ks, &ecTQ4)
+var srC0B = f("RoleArn", &iRsV6, nil, nil, ks, &erC0B)
+var sJm72 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eJm72)
+var sAbN4 = f("ClientToken", &ilBAc, nil, nil, ks, &eAbN4)
+var s96JN = f("LanguageCode", &ivN3g, nil, nil, ks, &e96JN)
+var sFmsG = f("CustomDocumentEnrichmentConfiguration", &imDle, &mmDle, nil, kT, &eFmsG)
+var sXGAI = s(&iXGAI, &mXGAI, nil, kT, &eXGAI)
+var swqx4 = f("Id", &iamWI, nil, nil, ks, &ewqx4)
+var sbq2M = s(&ibq2M, &mbq2M, nil, kT, &ebq2M)
+var sqaLK = f("Name", &idVAe, nil, nil, ks, &eqaLK)
+var stTPZ = f("IndexId", &iQy3a, nil, nil, ks, &etTPZ)
+var s5Qpg = f("RoleArn", &iRsV6, nil, nil, ks, &e5Qpg)
+var sH3mn = f("Configuration", &i62H8, &m62H8, nil, kT, &eH3mn)
+var sl9mv = f("Description", &iaKgY, nil, nil, ks, &el9mv)
+var sSkL0 = f("ClientToken", &ilBAc, nil, nil, ks, &eSkL0)
+var soLew = s(&ioLew, &moLew, nil, kT, &eoLew)
+var s0Xg4 = f("Id", &iiygl, nil, nil, ks, &e0Xg4)
+var s4vMG = s(&i4vMG, &m4vMG, nil, kT, &e4vMG)
+var swoKV = f("IndexId", &iQy3a, nil, nil, ks, &ewoKV)
+var sQrla = f("Name", &ijf9O, nil, nil, ks, &eQrla)
+var sz3oY = f("Description", &iaKgY, nil, nil, ks, &ez3oY)
+var ssXT8 = f("S3Path", &ilSmG, &mlSmG, nil, kT, &esXT8)
+var sd2uA = f("RoleArn", &iRsV6, nil, nil, ks, &ed2uA)
+var stqdt = f("Tags", &ivT8A, &mvT8A, nil, kL, &etqdt)
+var sMAvl = f("FileFormat", &iK1ZC, &mK1ZC, nil, ke, &eMAvl)
+var sACLm = f("ClientToken", &ilBAc, nil, nil, ks, &eACLm)
+var sWIm0 = f("LanguageCode", &ivN3g, nil, nil, ks, &eWIm0)
+var sPiem = s(&iPiem, &mPiem, nil, kT, &ePiem)
+var sBw8I = f("Id", &i9kDO, nil, nil, ks, &eBw8I)
+var sNjor = s(&iNjor, &mNjor, nil, kT, &eNjor)
+var s32Ei = f("IndexId", &iQy3a, nil, nil, ks, &e32Ei)
+var sGukT = f("FeaturedResultsSetName", &ieYc7, nil, nil, ks, &eGukT)
+var sucgC = f("Description", &iaK9t, nil, nil, ks, &eucgC)
+var sdszp = f("ClientToken", &ilBAc, nil, nil, ks, &edszp)
+var s17kL = f("Status", &iwHnx, &mwHnx, nil, ke, &e17kL)
+var scoSv = f("QueryTexts", &iJaDF, &mJaDF, nil, kL, &ecoSv)
+var s2Ooy = f("FeaturedDocuments", &iYIOI, &mYIOI, nil, kL, &e2Ooy)
+var sFrPP = f("Tags", &ivT8A, &mvT8A, nil, kL, &eFrPP)
+var sOBYM = s(&iOBYM, &mOBYM, nil, kT, &eOBYM)
+var szUqw = f("FeaturedResultsSet", &iyJSq, &myJSq, nil, kT, &ezUqw)
+var stwiM = s(&itwiM, &mtwiM, nil, kT, &etwiM)
+var s4hGx = f("Name", &iv9iN, nil, nil, ks, &e4hGx)
+var sFQIZ = f("Edition", &irZV3, &mrZV3, nil, ke, &eFQIZ)
+var sQbFT = f("RoleArn", &iRsV6, nil, nil, ks, &eQbFT)
+var s6My5 = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &e6My5)
+var s7zux = f("Description", &iaKgY, nil, nil, ks, &e7zux)
+var s8GVC = f("ClientToken", &ilBAc, nil, nil, ks, &e8GVC)
+var sc8Me = f("Tags", &ivT8A, &mvT8A, nil, kL, &ec8Me)
+var suOms = f("UserTokenConfigurations", &idXz1, &mdXz1, nil, kL, &euOms)
+var shCKY = f("UserContextPolicy", &iBZPe, &mBZPe, nil, ke, &ehCKY)
+var saBIq = f("UserGroupResolutionConfiguration", &iCzTq, &mCzTq, nil, kT, &eaBIq)
+var sePCL = s(&iePCL, &mePCL, nil, kT, &eePCL)
+var sFGaY = f("Id", &iQy3a, nil, nil, ks, &eFGaY)
+var sC4Q3 = s(&iC4Q3, &mC4Q3, nil, kT, &eC4Q3)
+var s0Mts = f("IndexId", &iQy3a, nil, nil, ks, &e0Mts)
+var sHLTj = f("Name", &inta9, nil, nil, ks, &eHLTj)
+var sxXVX = f("Description", &iaKgY, nil, nil, ks, &exXVX)
+var sO0nZ = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &eO0nZ)
+var srm4A = f("ClientToken", &ilBAc, nil, nil, ks, &erm4A)
+var sF4Wd = f("RoleArn", &iRsV6, nil, nil, ks, &eF4Wd)
+var sO4pW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eO4pW)
+var sluW7 = s(&iluW7, &mluW7, nil, kT, &eluW7)
+var szjSo = f("Id", &iH7ye, nil, nil, ks, &ezjSo)
+var sPhUD = s(&iPhUD, &mPhUD, nil, kT, &ePhUD)
+var s029Q = f("IndexId", &iQy3a, nil, nil, ks, &e029Q)
+var sbS9S = f("Name", &iFQ6v, nil, nil, ks, &ebS9S)
+var sQpnS = f("Description", &iaKgY, nil, nil, ks, &eQpnS)
+var sOZ9X = f("RoleArn", &iRsV6, nil, nil, ks, &eOZ9X)
+var sTPQ8 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eTPQ8)
+var spn0F = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &epn0F)
+var sVUtU = f("ClientToken", &ilBAc, nil, nil, ks, &eVUtU)
+var stYmo = s(&itYmo, &mtYmo, nil, kT, &etYmo)
+var s9peh = f("Id", &iyb7y, nil, nil, ks, &e9peh)
+var s5Zlq = s(&i5Zlq, &m5Zlq, nil, kT, &e5Zlq)
+var snrKp = f("IndexId", &iQy3a, nil, nil, ks, &enrKp)
+var swpoQ = f("Id", &im9JG, nil, nil, ks, &ewpoQ)
+var sFcuK = s(&iFcuK, nil, nil, kT, &eFcuK)
+var sqCrS = s(&iqCrS, &mqCrS, nil, kT, &eqCrS)
+var so098 = f("Id", &iamWI, nil, nil, ks, &eo098)
+var ssprS = f("IndexId", &iQy3a, nil, nil, ks, &esprS)
+var scKzc = s(&icKzc, &mcKzc, nil, kT, &ecKzc)
+var sJ44S = f("Id", &iiygl, nil, nil, ks, &eJ44S)
+var syZAb = f("IndexId", &iQy3a, nil, nil, ks, &eyZAb)
+var sIF1Y = s(&iIF1Y, nil, nil, kT, &eIF1Y)
+var st3jd = s(&it3jd, &mt3jd, nil, kT, &et3jd)
+var sxVd9 = f("Id", &i9kDO, nil, nil, ks, &exVd9)
+var siFGt = f("IndexId", &iQy3a, nil, nil, ks, &eiFGt)
+var s2mF4 = s(&i2mF4, &m2mF4, nil, kT, &e2mF4)
+var szBii = f("Id", &iQy3a, nil, nil, ks, &ezBii)
+var sREHw = s(&iREHw, &mREHw, nil, kT, &eREHw)
+var sLum1 = f("IndexId", &iQy3a, nil, nil, ks, &eLum1)
+var sP7rP = f("DataSourceId", &iamWI, nil, nil, ks, &eP7rP)
+var s4wwU = f("GroupId", &itYoz, nil, nil, ks, &e4wwU)
+var s2vpI = f("OrderingId", &idXSc, nil, nil, kl, &e2vpI)
+var s4yFB = s(&i4yFB, &m4yFB, nil, kT, &e4yFB)
+var sc2Qg = f("IndexId", &iQy3a, nil, nil, ks, &ec2Qg)
+var sD2OG = f("Id", &iH7ye, nil, nil, ks, &eD2OG)
+var swsFc = s(&iwsFc, &mwsFc, nil, kT, &ewsFc)
+var sAyVr = f("Id", &iyb7y, nil, nil, ks, &eAyVr)
+var sqdbd = f("IndexId", &iQy3a, nil, nil, ks, &eqdbd)
+var sEyhd = s(&iEyhd, &mEyhd, nil, kT, &eEyhd)
+var sr7Fd = f("IndexId", &iQy3a, nil, nil, ks, &er7Fd)
+var sAMJ4 = f("Id", &im9JG, nil, nil, ks, &eAMJ4)
+var s5qCj = s(&i5qCj, &m5qCj, nil, kT, &e5qCj)
+var s2D64 = f("Name", &i5AfA, nil, nil, ks, &e2D64)
+var saaYF = f("Description", &iaKgY, nil, nil, ks, &eaaYF)
+var svbnu = f("ErrorMessage", &iuPT3, nil, nil, ks, &evbnu)
+var sK2vz = f("AccessControlList", &iMVkL, &mMVkL, nil, kL, &eK2vz)
+var s6JTO = f("HierarchicalAccessControlList", &iktYL, &mktYL, nil, kL, &e6JTO)
+var sK7Xt = s(&iK7Xt, &mK7Xt, nil, kT, &eK7Xt)
+var s5e5Y = f("Id", &iamWI, nil, nil, ks, &e5e5Y)
+var sx0bo = f("IndexId", &iQy3a, nil, nil, ks, &ex0bo)
+var sxKuy = s(&ixKuy, &mxKuy, nil, kT, &exKuy)
+var sQwHW = f("Id", &iamWI, nil, nil, ks, &eQwHW)
+var syZ3s = f("IndexId", &iQy3a, nil, nil, ks, &eyZ3s)
+var s5jJ4 = f("Name", &iQuNw, nil, nil, ks, &e5jJ4)
+var sxpvX = f("Type", &i1nGy, &m1nGy, nil, ke, &expvX)
+var sXk5I = f("Configuration", &iG8qt, &mG8qt, nil, kT, &eXk5I)
+var sasbB = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &easbB)
+var sfVwb = f("CreatedAt", &inIVj, nil, nil, kt, &efVwb)
+var sn2g8 = f("UpdatedAt", &inIVj, nil, nil, kt, &en2g8)
+var smfK4 = f("Description", &iaKgY, nil, nil, ks, &emfK4)
+var sFqPL = f("Status", &in9tU, &mn9tU, nil, ke, &eFqPL)
+var svAI2 = f("Schedule", &iG139, nil, nil, ks, &evAI2)
+var s1Foc = f("RoleArn", &iRsV6, nil, nil, ks, &e1Foc)
+var sidbM = f("ErrorMessage", &iuPT3, nil, nil, ks, &eidbM)
+var sUteu = f("LanguageCode", &ivN3g, nil, nil, ks, &eUteu)
+var sLgfe = f("CustomDocumentEnrichmentConfiguration", &imDle, &mmDle, nil, kT, &eLgfe)
+var shNQN = s(&ihNQN, &mhNQN, nil, kT, &ehNQN)
+var sPvPN = f("Id", &iiygl, nil, nil, ks, &ePvPN)
+var sajjZ = f("IndexId", &iQy3a, nil, nil, ks, &eajjZ)
+var sPnEl = s(&iPnEl, &mPnEl, nil, kT, &ePnEl)
+var su9ix = f("Id", &iiygl, nil, nil, ks, &eu9ix)
+var s4A7m = f("IndexId", &iQy3a, nil, nil, ks, &e4A7m)
+var sAPDk = f("Name", &idVAe, nil, nil, ks, &eAPDk)
+var sK4gy = f("Endpoints", &iyUYZ, &myUYZ, nil, kL, &eK4gy)
+var s18aT = f("Configuration", &i62H8, &m62H8, nil, kT, &e18aT)
+var sc4qH = f("CreatedAt", &inIVj, nil, nil, kt, &ec4qH)
+var stcsw = f("UpdatedAt", &inIVj, nil, nil, kt, &etcsw)
+var s31qF = f("Description", &iaKgY, nil, nil, ks, &e31qF)
+var smV89 = f("Status", &iWYE1, &mWYE1, nil, ke, &emV89)
+var sbzRU = f("RoleArn", &iRsV6, nil, nil, ks, &ebzRU)
+var sykef = f("ErrorMessage", &iuPT3, nil, nil, ks, &eykef)
+var svKia = s(&ivKia, &mvKia, nil, kT, &evKia)
+var s6jkA = f("Id", &i9kDO, nil, nil, ks, &e6jkA)
+var s62bj = f("IndexId", &iQy3a, nil, nil, ks, &e62bj)
+var sW8hf = s(&iW8hf, &mW8hf, nil, kT, &eW8hf)
+var swpfj = f("Id", &i9kDO, nil, nil, ks, &ewpfj)
+var sVFbK = f("IndexId", &iQy3a, nil, nil, ks, &eVFbK)
+var sutuO = f("Name", &ijf9O, nil, nil, ks, &eutuO)
+var szJX5 = f("Description", &iaKgY, nil, nil, ks, &ezJX5)
+var sfa6m = f("CreatedAt", &inIVj, nil, nil, kt, &efa6m)
+var s5Zl4 = f("UpdatedAt", &inIVj, nil, nil, kt, &e5Zl4)
+var sTWRF = f("S3Path", &ilSmG, &mlSmG, nil, kT, &eTWRF)
+var sfvho = f("Status", &i5mVy, &m5mVy, nil, ke, &efvho)
+var sG5k5 = f("RoleArn", &iRsV6, nil, nil, ks, &eG5k5)
+var sexFD = f("ErrorMessage", &iuPT3, nil, nil, ks, &eexFD)
+var s7APn = f("FileFormat", &iK1ZC, &mK1ZC, nil, ke, &e7APn)
+var skfkD = f("LanguageCode", &ivN3g, nil, nil, ks, &ekfkD)
+var sL61j = s(&iL61j, &mL61j, nil, kT, &eL61j)
+var s1tPn = f("IndexId", &iQy3a, nil, nil, ks, &e1tPn)
+var shMM0 = f("FeaturedResultsSetId", &iircf, nil, nil, ks, &ehMM0)
+var snrV1 = s(&inrV1, &mnrV1, nil, kT, &enrV1)
+var sELAA = f("FeaturedResultsSetId", &iircf, nil, nil, ks, &eELAA)
+var slHr4 = f("FeaturedResultsSetName", &ieYc7, nil, nil, ks, &elHr4)
+var smPUj = f("Description", &iaK9t, nil, nil, ks, &emPUj)
+var s7jvf = f("Status", &iwHnx, &mwHnx, nil, ke, &e7jvf)
+var sjTgK = f("QueryTexts", &iJaDF, &mJaDF, nil, kL, &ejTgK)
+var sgPC7 = f("FeaturedDocumentsWithMetadata", &igGjE, &mgGjE, nil, kL, &egPC7)
+var ssI00 = f("FeaturedDocumentsMissing", &iuvqu, &muvqu, nil, kL, &esI00)
+var sknMB = f("LastUpdatedTimestamp", &ihAv0, nil, nil, kl, &eknMB)
+var s1xAZ = f("CreationTimestamp", &ihAv0, nil, nil, kl, &e1xAZ)
+var sBvVj = s(&iBvVj, &mBvVj, nil, kT, &eBvVj)
+var s7A6R = f("Id", &iQy3a, nil, nil, ks, &e7A6R)
+var sV2u1 = s(&iV2u1, &mV2u1, nil, kT, &eV2u1)
+var sdYzv = f("Name", &iv9iN, nil, nil, ks, &edYzv)
+var sGlLU = f("Id", &iQy3a, nil, nil, ks, &eGlLU)
+var sTk5S = f("Edition", &irZV3, &mrZV3, nil, ke, &eTk5S)
+var sGMD7 = f("RoleArn", &iRsV6, nil, nil, ks, &eGMD7)
+var s4bT2 = f("ServerSideEncryptionConfiguration", &il1hN, &ml1hN, nil, kT, &e4bT2)
+var sbu8m = f("Status", &i3VvC, &m3VvC, nil, ke, &ebu8m)
+var sgma0 = f("Description", &iaKgY, nil, nil, ks, &egma0)
+var sA3Q9 = f("CreatedAt", &inIVj, nil, nil, kt, &eA3Q9)
+var sekws = f("UpdatedAt", &inIVj, nil, nil, kt, &eekws)
+var sXkIe = f("DocumentMetadataConfigurations", &iVc5r, &mVc5r, nil, kL, &eXkIe)
+var svuaa = f("IndexStatistics", &iKGvd, &mKGvd, nil, kT, &evuaa)
+var sqc63 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eqc63)
+var shcdM = f("CapacityUnits", &iLGfu, &mLGfu, nil, kT, &ehcdM)
+var s3X4j = f("UserTokenConfigurations", &idXz1, &mdXz1, nil, kL, &e3X4j)
+var s5lc6 = f("UserContextPolicy", &iBZPe, &mBZPe, nil, ke, &e5lc6)
+var sUmSM = f("UserGroupResolutionConfiguration", &iCzTq, &mCzTq, nil, kT, &eUmSM)
+var sQwx3 = s(&iQwx3, &mQwx3, nil, kT, &eQwx3)
+var siO1A = f("IndexId", &iQy3a, nil, nil, ks, &eiO1A)
+var sEAns = f("DataSourceId", &iamWI, nil, nil, ks, &eEAns)
+var s4FdL = f("GroupId", &itYoz, nil, nil, ks, &e4FdL)
+var srTKm = s(&irTKm, &mrTKm, nil, kT, &erTKm)
+var s3EVz = f("IndexId", &iQy3a, nil, nil, ks, &e3EVz)
+var sJ753 = f("DataSourceId", &iamWI, nil, nil, ks, &eJ753)
+var sXrz4 = f("GroupId", &itYoz, nil, nil, ks, &eXrz4)
+var sET6G = f("GroupOrderingIdSummaries", &iqKYK, &mqKYK, nil, kL, &eET6G)
+var sTKZY = s(&iTKZY, &mTKZY, nil, kT, &eTKZY)
+var sHzUj = f("IndexId", &iQy3a, nil, nil, ks, &eHzUj)
+var svwpW = f("Id", &iH7ye, nil, nil, ks, &evwpW)
+var suNjU = s(&iuNjU, &muNjU, nil, kT, &euNjU)
+var sMKvJ = f("IndexId", &iQy3a, nil, nil, ks, &eMKvJ)
+var sKlJb = f("Id", &iH7ye, nil, nil, ks, &eKlJb)
+var sIuu1 = f("Name", &inta9, nil, nil, ks, &eIuu1)
+var sTZWv = f("Description", &iaKgY, nil, nil, ks, &eTZWv)
+var sG0oe = f("Status", &iu32v, &mu32v, nil, ke, &eG0oe)
+var sINpi = f("ErrorMessage", &iuPT3, nil, nil, ks, &eINpi)
+var s233M = f("CreatedAt", &inIVj, nil, nil, kt, &e233M)
+var ss45t = f("UpdatedAt", &inIVj, nil, nil, kt, &es45t)
+var si6Xz = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &ei6Xz)
+var sPJ9v = f("ItemCount", &iaffA, nil, nil, ki, &ePJ9v)
+var swojX = f("FileSizeBytes", &ihAv0, nil, nil, kl, &ewojX)
+var sHRBz = f("RoleArn", &iRsV6, nil, nil, ks, &eHRBz)
+var shVGf = s(&ihVGf, &mhVGf, nil, kT, &ehVGf)
+var s4oXX = f("IndexId", &iQy3a, nil, nil, ks, &e4oXX)
+var s9GUe = s(&i9GUe, &m9GUe, nil, kT, &e9GUe)
+var sAcDw = f("Mode", &iHzPI, &mHzPI, nil, ke, &eAcDw)
+var sVijX = f("Status", &iakcP, &makcP, nil, ke, &eVijX)
+var sWZ31 = f("QueryLogLookBackWindowInDays", &iaffA, nil, nil, ki, &eWZ31)
+var skATd = f("IncludeQueriesWithoutUserInformation", &iExWt, nil, nil, kz, &ekATd)
+var s7Qgb = f("MinimumNumberOfQueryingUsers", &iAkey, nil, nil, ki, &e7Qgb)
+var sbzef = f("MinimumQueryCount", &iJY0P, nil, nil, ki, &ebzef)
+var svbHR = f("LastSuggestionsBuildTime", &inIVj, nil, nil, kt, &evbHR)
+var sajX9 = f("LastClearTime", &inIVj, nil, nil, kt, &eajX9)
+var shGsS = f("TotalSuggestionsCount", &iaffA, nil, nil, ki, &ehGsS)
+var s5970 = f("AttributeSuggestionsConfig", &iDdn1, &mDdn1, nil, kT, &e5970)
+var s58Z6 = s(&i58Z6, &m58Z6, nil, kT, &e58Z6)
+var se30n = f("Id", &iyb7y, nil, nil, ks, &ee30n)
+var sUY6Q = f("IndexId", &iQy3a, nil, nil, ks, &eUY6Q)
+var swKU2 = s(&iwKU2, &mwKU2, nil, kT, &ewKU2)
+var s0Yx1 = f("Id", &iyb7y, nil, nil, ks, &e0Yx1)
+var saeA5 = f("IndexId", &iQy3a, nil, nil, ks, &eaeA5)
+var s0f7E = f("Name", &iFQ6v, nil, nil, ks, &e0f7E)
+var sbPVG = f("Description", &iaKgY, nil, nil, ks, &ebPVG)
+var sF7Gp = f("Status", &ifoGw, &mfoGw, nil, ke, &eF7Gp)
+var snQfJ = f("ErrorMessage", &iuPT3, nil, nil, ks, &enQfJ)
+var sI8YJ = f("CreatedAt", &inIVj, nil, nil, kt, &eI8YJ)
+var sdCha = f("UpdatedAt", &inIVj, nil, nil, kt, &edCha)
+var sri0q = f("RoleArn", &iRsV6, nil, nil, ks, &eri0q)
+var sPlet = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &ePlet)
+var srafx = f("FileSizeBytes", &ihAv0, nil, nil, kl, &erafx)
+var sfqdA = f("TermCount", &ihAv0, nil, nil, kl, &efqdA)
+var sAP5Y = f("SynonymRuleCount", &ihAv0, nil, nil, kl, &eAP5Y)
+var sfPtB = s(&ifPtB, &mfPtB, nil, kT, &efPtB)
+var s87Es = f("Id", &iiygl, nil, nil, ks, &e87Es)
+var sDC8c = f("IndexId", &iQy3a, nil, nil, ks, &eDC8c)
+var sVwjR = f("EntityList", &iJXYG, &mJXYG, nil, kL, &eVwjR)
+var sDR4D = s(&iDR4D, &mDR4D, nil, kT, &eDR4D)
+var sY9bM = f("FailedEntityList", &i2tE8, &m2tE8, nil, kL, &eY9bM)
+var svtrg = s(&ivtrg, &mvtrg, nil, kT, &evtrg)
+var s6wsW = f("Id", &iiygl, nil, nil, ks, &e6wsW)
+var sEQaH = f("IndexId", &iQy3a, nil, nil, ks, &eEQaH)
+var sTXIl = f("EntityIds", &i5zOA, &m5zOA, nil, kL, &eTXIl)
+var s55rL = s(&i55rL, &m55rL, nil, kT, &e55rL)
+var sefMT = f("FailedEntityList", &i2tE8, &m2tE8, nil, kL, &eefMT)
+var sfcPm = s(&ifcPm, &mfcPm, nil, kT, &efcPm)
+var sv9yp = f("IndexId", &iQy3a, nil, nil, ks, &ev9yp)
+var sREPj = f("QueryText", &iMFEq, nil, nil, ks, &eREPj)
+var sbHmG = f("MaxSuggestionsCount", &iaffA, nil, nil, ki, &ebHmG)
+var sPNW5 = f("SuggestionTypes", &iSAP5, &mSAP5, nil, kL, &ePNW5)
+var sZ9Ru = f("AttributeSuggestionsConfig", &iGnJu, &mGnJu, nil, kT, &eZ9Ru)
+var sJNW3 = s(&iJNW3, &mJNW3, nil, kT, &eJNW3)
+var sOPXP = f("QuerySuggestionsId", &iCpZE, nil, nil, ks, &eOPXP)
+var s3Yvo = f("Suggestions", &ieroO, &meroO, nil, kL, &e3Yvo)
+var sfrHg = s(&ifrHg, &mfrHg, nil, kT, &efrHg)
+var sE9Wp = f("IndexId", &iQy3a, nil, nil, ks, &eE9Wp)
+var s7RW4 = f("Interval", &iCFpS, &mCFpS, nil, ke, &e7RW4)
+var snJDw = f("MetricType", &isP1F, &msP1F, nil, ke, &enJDw)
+var svBwU = f("NextToken", &iEW8R, nil, nil, ks, &evBwU)
+var sC1G8 = f("MaxResults", &iaffA, nil, nil, ki, &eC1G8)
+var suhA9 = s(&iuhA9, &muhA9, nil, kT, &euhA9)
+var s86Ta = f("SnapShotTimeFilter", &ioAhg, &moAhg, nil, kT, &e86Ta)
+var sY2Cn = f("SnapshotsDataHeader", &iDsSG, &mDsSG, nil, kL, &eY2Cn)
+var sROBi = f("SnapshotsData", &i2rst, &m2rst, nil, kL, &eROBi)
+var sN7oK = f("NextToken", &iEW8R, nil, nil, ks, &eN7oK)
+var sEeLA = s(&iEeLA, &mEeLA, nil, kT, &eEeLA)
+var stJ4f = f("IndexId", &iQy3a, nil, nil, ks, &etJ4f)
+var sUGkU = f("NextToken", &iLdlk, nil, nil, ks, &eUGkU)
+var sYHmv = f("MaxResults", &iMBF3, nil, nil, ki, &eYHmv)
+var s7Sj9 = s(&i7Sj9, &m7Sj9, nil, kT, &e7Sj9)
+var sFssC = f("NextToken", &iLdlk, nil, nil, ks, &eFssC)
+var so1M9 = f("AccessControlConfigurations", &iHyPB, &mHyPB, nil, kL, &eo1M9)
+var sG6ff = s(&iG6ff, &mG6ff, nil, kT, &eG6ff)
+var smGb4 = f("IndexId", &iQy3a, nil, nil, ks, &emGb4)
+var spmaO = f("NextToken", &iEW8R, nil, nil, ks, &epmaO)
+var sttd6 = f("MaxResults", &ie5br, nil, nil, ki, &ettd6)
+var suCoS = s(&iuCoS, &muCoS, nil, kT, &euCoS)
+var sqcOE = f("SummaryItems", &ieQCK, &meQCK, nil, kL, &eqcOE)
+var szlxk = f("NextToken", &iEW8R, nil, nil, ks, &ezlxk)
+var saE8M = s(&iaE8M, &maE8M, nil, kT, &eaE8M)
+var sg7yX = f("Id", &iamWI, nil, nil, ks, &eg7yX)
+var stDNL = f("IndexId", &iQy3a, nil, nil, ks, &etDNL)
+var sZFkC = f("NextToken", &iEW8R, nil, nil, ks, &eZFkC)
+var ssKVr = f("MaxResults", &iKIQs, nil, nil, ki, &esKVr)
+var sn6BR = f("StartTimeFilter", &ioAhg, &moAhg, nil, kT, &en6BR)
+var swtsf = f("StatusFilter", &iX7N3, &mX7N3, nil, ke, &ewtsf)
+var sSaf8 = s(&iSaf8, &mSaf8, nil, kT, &eSaf8)
+var snyAt = f("History", &ieOv1, &meOv1, nil, kL, &enyAt)
+var sxWVI = f("NextToken", &iEW8R, nil, nil, ks, &exWVI)
+var s0Fh2 = s(&i0Fh2, &m0Fh2, nil, kT, &e0Fh2)
+var sLVpZ = f("Id", &iiygl, nil, nil, ks, &eLVpZ)
+var sYYmT = f("IndexId", &iQy3a, nil, nil, ks, &eYYmT)
+var s4tQ9 = f("NextToken", &iEW8R, nil, nil, ks, &e4tQ9)
+var sXq5T = f("MaxResults", &ivA3N, nil, nil, ki, &eXq5T)
+var s2iLA = s(&i2iLA, &m2iLA, nil, kT, &e2iLA)
+var scOdB = f("SummaryItems", &i4L7d, &m4L7d, nil, kL, &ecOdB)
+var sgdnz = f("NextToken", &iEW8R, nil, nil, ks, &egdnz)
+var swxf4 = s(&iwxf4, &mwxf4, nil, kT, &ewxf4)
+var sUzRF = f("Id", &iiygl, nil, nil, ks, &eUzRF)
+var sJzbP = f("IndexId", &iQy3a, nil, nil, ks, &eJzbP)
+var sC8Le = f("NextToken", &iEW8R, nil, nil, ks, &eC8Le)
+var swk4u = s(&iwk4u, &mwk4u, nil, kT, &ewk4u)
+var sMhd0 = f("SummaryItems", &iNeHX, &mNeHX, nil, kL, &eMhd0)
+var sl7XM = f("NextToken", &iEW8R, nil, nil, ks, &el7XM)
+var s0iPe = s(&i0iPe, &m0iPe, nil, kT, &e0iPe)
+var sYxIx = f("IndexId", &iQy3a, nil, nil, ks, &eYxIx)
+var s7jwV = f("NextToken", &iEW8R, nil, nil, ks, &e7jwV)
+var s7KZa = f("MaxResults", &igKZ2, nil, nil, ki, &e7KZa)
+var sTjFx = s(&iTjFx, &mTjFx, nil, kT, &eTjFx)
+var szslr = f("SummaryItems", &icMAc, &mcMAc, nil, kL, &ezslr)
+var sp7h6 = f("NextToken", &iEW8R, nil, nil, ks, &ep7h6)
+var s1ZOi = s(&i1ZOi, &m1ZOi, nil, kT, &e1ZOi)
+var sT7nF = f("IndexId", &iQy3a, nil, nil, ks, &eT7nF)
+var s8BSk = f("NextToken", &iEW8R, nil, nil, ks, &e8BSk)
+var sMjrg = f("MaxResults", &i5sUi, nil, nil, ki, &eMjrg)
+var sSVHC = s(&iSVHC, &mSVHC, nil, kT, &eSVHC)
+var sm6Vu = f("NextToken", &iEW8R, nil, nil, ks, &em6Vu)
+var s061K = f("FaqSummaryItems", &ixS8o, &mxS8o, nil, kL, &e061K)
+var sRmGU = s(&iRmGU, &mRmGU, nil, kT, &eRmGU)
+var sA9ku = f("IndexId", &iQy3a, nil, nil, ks, &eA9ku)
+var sHGYe = f("NextToken", &iEW8R, nil, nil, ks, &eHGYe)
+var sp5uU = f("MaxResults", &iEGoL, nil, nil, ki, &ep5uU)
+var sV6ko = s(&iV6ko, &mV6ko, nil, kT, &eV6ko)
+var spNPZ = f("FeaturedResultsSetSummaryItems", &iJor2, &mJor2, nil, kL, &epNPZ)
+var sutGr = f("NextToken", &iEW8R, nil, nil, ks, &eutGr)
+var sNeIx = s(&iNeIx, &mNeIx, nil, kT, &eNeIx)
+var sKtDW = f("IndexId", &iQy3a, nil, nil, ks, &eKtDW)
+var sJwWN = f("DataSourceId", &iamWI, nil, nil, ks, &eJwWN)
+var sRcbK = f("OrderingId", &idXSc, nil, nil, kl, &eRcbK)
+var sZ1po = f("NextToken", &iEW8R, nil, nil, ks, &eZ1po)
+var sxXXZ = f("MaxResults", &iCyzL, nil, nil, ki, &exXXZ)
+var stmN2 = s(&itmN2, &mtmN2, nil, kT, &etmN2)
+var slkWg = f("GroupsSummaries", &iP0ZC, &mP0ZC, nil, kL, &elkWg)
+var sSxUe = f("NextToken", &iEW8R, nil, nil, ks, &eSxUe)
+var sEnwJ = s(&iEnwJ, &mEnwJ, nil, kT, &eEnwJ)
+var sCBZJ = f("NextToken", &iEW8R, nil, nil, ks, &eCBZJ)
+var sDFln = f("MaxResults", &is02I, nil, nil, ki, &eDFln)
+var sGR9L = s(&iGR9L, &mGR9L, nil, kT, &eGR9L)
+var s4uWM = f("IndexConfigurationSummaryItems", &i70ly, &m70ly, nil, kL, &e4uWM)
+var s7Mh1 = f("NextToken", &iEW8R, nil, nil, ks, &e7Mh1)
+var sKQ8z = s(&iKQ8z, &mKQ8z, nil, kT, &eKQ8z)
+var syibY = f("IndexId", &iQy3a, nil, nil, ks, &eyibY)
+var sA5bm = f("NextToken", &iEW8R, nil, nil, ks, &eA5bm)
+var smLT2 = f("MaxResults", &iA7MX, nil, nil, ki, &emLT2)
+var svheL = s(&ivheL, &mvheL, nil, kT, &evheL)
+var s0xYn = f("BlockListSummaryItems", &iHqjY, &mHqjY, nil, kL, &e0xYn)
+var stNfJ = f("NextToken", &iEW8R, nil, nil, ks, &etNfJ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sYk0a = s(&iYk0a, &mYk0a, nil, kT, &eYk0a)
+var s0Gd0 = f("IndexId", &iQy3a, nil, nil, ks, &e0Gd0)
+var sSJi8 = f("NextToken", &iEW8R, nil, nil, ks, &eSJi8)
+var sWG54 = f("MaxResults", &itL7R, nil, nil, ki, &eWG54)
+var srG8p = s(&irG8p, &mrG8p, nil, kT, &erG8p)
+var sGHnE = f("NextToken", &iEW8R, nil, nil, ks, &eGHnE)
+var sLuiI = f("ThesaurusSummaryItems", &iDLMZ, &mDLMZ, nil, kL, &eLuiI)
+var syS6J = s(&iyS6J, &myS6J, nil, kT, &eyS6J)
+var sKlqU = f("IndexId", &iQy3a, nil, nil, ks, &eKlqU)
+var sPNxD = f("DataSourceId", &iamWI, nil, nil, ks, &ePNxD)
+var sWv6y = f("GroupId", &itYoz, nil, nil, ks, &eWv6y)
+var sml0H = f("GroupMembers", &irvYF, &mrvYF, nil, kT, &eml0H)
+var sKyQh = f("OrderingId", &idXSc, nil, nil, kl, &eKyQh)
+var sfFXj = f("RoleArn", &iRsV6, nil, nil, ks, &efFXj)
+var sHNFO = s(&iHNFO, &mHNFO, nil, kT, &eHNFO)
+var sX1ol = f("IndexId", &iQy3a, nil, nil, ks, &eX1ol)
+var soUu5 = f("QueryText", &iNtps, nil, nil, ks, &eoUu5)
+var stwp3 = f("AttributeFilter", &iU7BU, &mU7BU, nil, kT, &etwp3)
+var sfcxt = f("Facets", &iGonI, &mGonI, nil, kL, &efcxt)
+var sHd8I = f("RequestedDocumentAttributes", &i3TMT, &m3TMT, nil, kL, &eHd8I)
+var swDO3 = f("QueryResultTypeFilter", &iPpXN, &mPpXN, nil, ke, &ewDO3)
+var sK9YE = f("DocumentRelevanceOverrideConfigurations", &iaiHi, &maiHi, nil, kL, &eK9YE)
+var sQ6jJ = f("PageNumber", &iaffA, nil, nil, ki, &eQ6jJ)
+var sEY7z = f("PageSize", &iaffA, nil, nil, ki, &eEY7z)
+var sF4N9 = f("SortingConfiguration", &iJBCx, &mJBCx, nil, kT, &eF4N9)
+var sGXay = f("SortingConfigurations", &iH49x, &mH49x, nil, kL, &eGXay)
+var spimc = f("UserContext", &i85r6, &m85r6, nil, kT, &epimc)
+var sX2mL = f("VisitorId", &iGIww, nil, nil, ks, &eX2mL)
+var sXL4g = f("SpellCorrectionConfiguration", &iZmJz, &mZmJz, nil, kT, &eXL4g)
+var s9sOO = f("CollapseConfiguration", &iEWj5, &mEWj5, nil, kT, &e9sOO)
+var sLY6k = s(&iLY6k, &mLY6k, nil, kT, &eLY6k)
+var s8Rrl = f("QueryId", &iL7cJ, nil, nil, ks, &e8Rrl)
+var sZvns = f("ResultItems", &ij92z, &mj92z, nil, kL, &eZvns)
+var sJd2e = f("FacetResults", &ibg3D, &mbg3D, nil, kL, &eJd2e)
+var sX36j = f("TotalNumberOfResults", &iaffA, nil, nil, ki, &eX36j)
+var s3Dgc = f("Warnings", &iB0PS, &mB0PS, nil, kL, &e3Dgc)
+var sFWd8 = f("SpellCorrectedQueries", &ifpIc, &mfpIc, nil, kL, &eFWd8)
+var sOjMR = f("FeaturedResultsItems", &iDypg, &mDypg, nil, kL, &eOjMR)
+var sCulO = s(&iCulO, &mCulO, nil, kT, &eCulO)
+var sbFI4 = f("IndexId", &iQy3a, nil, nil, ks, &ebFI4)
+var sT9lH = f("QueryText", &iNtps, nil, nil, ks, &eT9lH)
+var sAypY = f("AttributeFilter", &iU7BU, &mU7BU, nil, kT, &eAypY)
+var s7GOK = f("RequestedDocumentAttributes", &i3TMT, &m3TMT, nil, kL, &e7GOK)
+var swzxs = f("DocumentRelevanceOverrideConfigurations", &iaiHi, &maiHi, nil, kL, &ewzxs)
+var sC0UF = f("PageNumber", &iaffA, nil, nil, ki, &eC0UF)
+var s4FWb = f("PageSize", &iaffA, nil, nil, ki, &e4FWb)
+var s6s4b = f("UserContext", &i85r6, &m85r6, nil, kT, &e6s4b)
+var sm8dp = s(&im8dp, &mm8dp, nil, kT, &em8dp)
+var sK7gU = f("QueryId", &iL7cJ, nil, nil, ks, &eK7gU)
+var sWrmW = f("ResultItems", &iio45, &mio45, nil, kL, &eWrmW)
+var sCrGG = s(&iCrGG, &mCrGG, nil, kT, &eCrGG)
+var sobiv = f("Id", &iamWI, nil, nil, ks, &eobiv)
+var s0WXi = f("IndexId", &iQy3a, nil, nil, ks, &e0WXi)
+var sJh21 = s(&iJh21, &mJh21, nil, kT, &eJh21)
+var srXyf = f("ExecutionId", &iLdlk, nil, nil, ks, &erXyf)
+var ssQma = s(&isQma, &msQma, nil, kT, &esQma)
+var sv7md = f("Id", &iamWI, nil, nil, ks, &ev7md)
+var sJHgr = f("IndexId", &iQy3a, nil, nil, ks, &eJHgr)
+var s9WMO = s(&i9WMO, &m9WMO, nil, kT, &e9WMO)
+var s42Sw = f("IndexId", &iQy3a, nil, nil, ks, &e42Sw)
+var skHLH = f("QueryId", &iL7cJ, nil, nil, ks, &ekHLH)
+var s1ikf = f("ClickFeedbackItems", &if4Rb, &mf4Rb, nil, kL, &e1ikf)
+var sWN4l = f("RelevanceFeedbackItems", &iindO, &mindO, nil, kL, &eWN4l)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s0fS4 = s(&i0fS4, &m0fS4, nil, kT, &e0fS4)
+var sVjNz = f("IndexId", &iQy3a, nil, nil, ks, &eVjNz)
+var st2yX = f("Id", &im9JG, nil, nil, ks, &et2yX)
+var s7QOO = f("Name", &i5AfA, nil, nil, ks, &e7QOO)
+var svyND = f("Description", &iaKgY, nil, nil, ks, &evyND)
+var sBsCn = f("AccessControlList", &iMVkL, &mMVkL, nil, kL, &eBsCn)
+var s7r4m = f("HierarchicalAccessControlList", &iktYL, &mktYL, nil, kL, &e7r4m)
+var s11cx = s(&i11cx, nil, nil, kT, &e11cx)
+var suv11 = s(&iuv11, &muv11, nil, kT, &euv11)
+var sqIso = f("Id", &iamWI, nil, nil, ks, &eqIso)
+var s2pWo = f("Name", &iQuNw, nil, nil, ks, &e2pWo)
+var syGZQ = f("IndexId", &iQy3a, nil, nil, ks, &eyGZQ)
+var sOVKY = f("Configuration", &iG8qt, &mG8qt, nil, kT, &eOVKY)
+var swbC2 = f("VpcConfiguration", &iI94q, &mI94q, nil, kT, &ewbC2)
+var sq2yL = f("Description", &iaKgY, nil, nil, ks, &eq2yL)
+var sFurz = f("Schedule", &iG139, nil, nil, ks, &eFurz)
+var sMnjy = f("RoleArn", &iRsV6, nil, nil, ks, &eMnjy)
+var sCEvt = f("LanguageCode", &ivN3g, nil, nil, ks, &eCEvt)
+var s0SjN = f("CustomDocumentEnrichmentConfiguration", &imDle, &mmDle, nil, kT, &e0SjN)
+var s4MN5 = s(&i4MN5, &m4MN5, nil, kT, &e4MN5)
+var stuOu = f("Id", &iiygl, nil, nil, ks, &etuOu)
+var sncP5 = f("Name", &idVAe, nil, nil, ks, &encP5)
+var sjJ5u = f("IndexId", &iQy3a, nil, nil, ks, &ejJ5u)
+var s22rO = f("RoleArn", &iRsV6, nil, nil, ks, &e22rO)
+var sicrp = f("Configuration", &i62H8, &m62H8, nil, kT, &eicrp)
+var sH1Mt = f("Description", &iaKgY, nil, nil, ks, &eH1Mt)
+var sQ8ST = s(&iQ8ST, &mQ8ST, nil, kT, &eQ8ST)
+var s1U4j = f("IndexId", &iQy3a, nil, nil, ks, &e1U4j)
+var sua4A = f("FeaturedResultsSetId", &iircf, nil, nil, ks, &eua4A)
+var sY6Bm = f("FeaturedResultsSetName", &ieYc7, nil, nil, ks, &eY6Bm)
+var sQNF6 = f("Description", &iaK9t, nil, nil, ks, &eQNF6)
+var sIXid = f("Status", &iwHnx, &mwHnx, nil, ke, &eIXid)
+var sbaxj = f("QueryTexts", &iJaDF, &mJaDF, nil, kL, &ebaxj)
+var seE0U = f("FeaturedDocuments", &iYIOI, &mYIOI, nil, kL, &eeE0U)
+var sTCcI = s(&iTCcI, &mTCcI, nil, kT, &eTCcI)
+var sIXQo = f("FeaturedResultsSet", &iyJSq, &myJSq, nil, kT, &eIXQo)
+var sd2sR = s(&id2sR, &md2sR, nil, kT, &ed2sR)
+var syLJ6 = f("Id", &iQy3a, nil, nil, ks, &eyLJ6)
+var sJreJ = f("Name", &iv9iN, nil, nil, ks, &eJreJ)
+var sZdHP = f("RoleArn", &iRsV6, nil, nil, ks, &eZdHP)
+var sg6CU = f("Description", &iaKgY, nil, nil, ks, &eg6CU)
+var slceQ = f("DocumentMetadataConfigurationUpdates", &iVc5r, &mVc5r, nil, kL, &elceQ)
+var sWeHJ = f("CapacityUnits", &iLGfu, &mLGfu, nil, kT, &eWeHJ)
+var s2LLK = f("UserTokenConfigurations", &idXz1, &mdXz1, nil, kL, &e2LLK)
+var svAMM = f("UserContextPolicy", &iBZPe, &mBZPe, nil, ke, &evAMM)
+var sZdUH = f("UserGroupResolutionConfiguration", &iCzTq, &mCzTq, nil, kT, &eZdUH)
+var siyMY = s(&iiyMY, &miyMY, nil, kT, &eiyMY)
+var sXi4w = f("IndexId", &iQy3a, nil, nil, ks, &eXi4w)
+var sECGz = f("Id", &iH7ye, nil, nil, ks, &eECGz)
+var sJjLZ = f("Name", &inta9, nil, nil, ks, &eJjLZ)
+var s2Ujg = f("Description", &iaKgY, nil, nil, ks, &e2Ujg)
+var sByNB = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &eByNB)
+var s7peS = f("RoleArn", &iRsV6, nil, nil, ks, &e7peS)
+var szU1q = s(&izU1q, &mzU1q, nil, kT, &ezU1q)
+var sgsbE = f("IndexId", &iQy3a, nil, nil, ks, &egsbE)
+var syqlQ = f("Mode", &iHzPI, &mHzPI, nil, ke, &eyqlQ)
+var sQrWD = f("QueryLogLookBackWindowInDays", &iaffA, nil, nil, ki, &eQrWD)
+var sSa3g = f("IncludeQueriesWithoutUserInformation", &iExWt, nil, nil, kz, &eSa3g)
+var sIGIA = f("MinimumNumberOfQueryingUsers", &iAkey, nil, nil, ki, &eIGIA)
+var sWF8E = f("MinimumQueryCount", &iJY0P, nil, nil, ki, &eWF8E)
+var s3OTr = f("AttributeSuggestionsConfig", &iPs0e, &mPs0e, nil, kT, &e3OTr)
+var s4SSa = s(&i4SSa, &m4SSa, nil, kT, &e4SSa)
+var s4jXS = f("Id", &iyb7y, nil, nil, ks, &e4jXS)
+var sjheL = f("Name", &iFQ6v, nil, nil, ks, &ejheL)
+var s2y1X = f("IndexId", &iQy3a, nil, nil, ks, &e2y1X)
+var suYYd = f("Description", &iaKgY, nil, nil, ks, &euYYd)
+var s3vWZ = f("RoleArn", &iRsV6, nil, nil, ks, &e3vWZ)
+var slPG0 = f("SourceS3Path", &ilSmG, &mlSmG, nil, kT, &elPG0)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	s3s9o = f("NotFilter", &iU7BU, &mU7BU, nil, kT, &e3s9o)
+	sTIZ3 = f("member", &iU7BU, &mU7BU, nil, kT, &eTIZ3)
+	sGbh4 = f("member", &isTvt, &msTvt, nil, kT, &eGbh4)
+	sFvTB = f("member", &iTYiS, &mTYiS, nil, kT, &eFvTB)
+}
+
+var AssociateEntitiesToExperience = &sQmqI
+
+var AssociatePersonasToEntities = &sQ6ve
+
+var BatchDeleteDocument = &sHyhW
+
+var BatchDeleteFeaturedResultsSet = &sdc6o
+
+var BatchGetDocumentStatus = &swhhz
+
+var BatchPutDocument = &sxm8I
+
+var ClearQuerySuggestions = &sTPgm
+
+var CreateAccessControlConfiguration = &sODKg
+
+var CreateDataSource = &sJD3U
+
+var CreateExperience = &sLyRy
+
+var CreateFaq = &swScw
+
+var CreateFeaturedResultsSet = &srThQ
+
+var CreateIndex = &s9Wwg
+
+var CreateQuerySuggestionsBlockList = &sFmRB
+
+var CreateThesaurus = &sprpL
+
+var DeleteAccessControlConfiguration = &sLa0p
+
+var DeleteDataSource = &seuwb
+
+var DeleteExperience = &s3qgv
+
+var DeleteFaq = &sr9bR
+
+var DeleteIndex = &scWTi
+
+var DeletePrincipalMapping = &sab18
+
+var DeleteQuerySuggestionsBlockList = &sOBqI
+
+var DeleteThesaurus = &sEIs4
+
+var DescribeAccessControlConfiguration = &sWBXd
+
+var DescribeDataSource = &sAQLx
+
+var DescribeExperience = &s2ePO
+
+var DescribeFaq = &srq8p
+
+var DescribeFeaturedResultsSet = &sF89A
+
+var DescribeIndex = &smLtu
+
+var DescribePrincipalMapping = &sk94B
+
+var DescribeQuerySuggestionsBlockList = &sV5lf
+
+var DescribeQuerySuggestionsConfig = &s0Yif
+
+var DescribeThesaurus = &sQGug
+
+var DisassociateEntitiesFromExperience = &sPdC9
+
+var DisassociatePersonasFromEntities = &sDgoy
+
+var GetQuerySuggestions = &sSdrY
+
+var GetSnapshots = &sSiOF
+
+var ListAccessControlConfigurations = &s5Kfi
+
+var ListDataSources = &sCsyE
+
+var ListDataSourceSyncJobs = &sBsRl
+
+var ListEntityPersonas = &srcQL
+
+var ListExperienceEntities = &s0GNo
+
+var ListExperiences = &s9y6L
+
+var ListFaqs = &sidYg
+
+var ListFeaturedResultsSets = &spF1g
+
+var ListGroupsOlderThanOrderingId = &sB9ED
+
+var ListIndices = &sfLir
+
+var ListQuerySuggestionsBlockLists = &sjEqd
+
+var ListTagsForResource = &sM9Sf
+
+var ListThesauri = &shtp5
+
+var PutPrincipalMapping = &s4YjL
+
+var Query = &sQimr
+
+var Retrieve = &sZAAE
+
+var StartDataSourceSyncJob = &szbnI
+
+var StopDataSourceSyncJob = &scxnj
+
+var SubmitFeedback = &sr72N
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccessControlConfiguration = &sG6ny
+
+var UpdateDataSource = &s0GnD
+
+var UpdateExperience = &spef2
+
+var UpdateFeaturedResultsSet = &sBAnK
+
+var UpdateIndex = &s6j6D
+
+var UpdateQuerySuggestionsBlockList = &sMh6u
+
+var UpdateQuerySuggestionsConfig = &sgmee
+
+var UpdateThesaurus = &siw6H
+
+var _AWSKendraFrontendService = &saRHI
+
+var _AccessControlConfigurationId = &sm9JG
+
+var _AccessControlConfigurationName = &s5AfA
+
+var AccessControlConfigurationSummary = &soadY
+var AccessControlConfigurationSummary_Id = &sCs2v
+
+var _AccessControlConfigurationSummaryList = &sHyPB
+var _AccessControlConfigurationSummaryList_member = &s1dbS
+
+var AccessControlListConfiguration = &s6H2q
+var AccessControlListConfiguration_KeyPath = &sijt8
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AclConfiguration = &sQEsL
+var AclConfiguration_AllowedGroupsColumnName = &s20pm
+
+var AdditionalResultAttribute = &sUMmz
+var AdditionalResultAttribute_Key = &s8vac
+var AdditionalResultAttribute_ValueType = &s722j
+var AdditionalResultAttribute_Value = &sPw2k
+
+var _AdditionalResultAttributeList = &s8T2k
+var _AdditionalResultAttributeList_member = &sNysN
+
+var AdditionalResultAttributeValue = &saaCb
+var AdditionalResultAttributeValue_TextWithHighlightsValue = &sPezo
+
+var AdditionalResultAttributeValueType = &sWcA7
+var AdditionalResultAttributeValueType_TEXT_WITH_HIGHLIGHTS_VALUE = &sQhFT
+
+var AlfrescoConfiguration = &s2bbu
+var AlfrescoConfiguration_SiteUrl = &sdXMv
+var AlfrescoConfiguration_SiteId = &s89OA
+var AlfrescoConfiguration_SecretArn = &sEWev
+var AlfrescoConfiguration_SslCertificateS3Path = &sMC0r
+var AlfrescoConfiguration_CrawlSystemFolders = &sEXhU
+var AlfrescoConfiguration_CrawlComments = &s5lk8
+var AlfrescoConfiguration_EntityFilter = &spoOw
+var AlfrescoConfiguration_DocumentLibraryFieldMappings = &sfOMQ
+var AlfrescoConfiguration_BlogFieldMappings = &saeqZ
+var AlfrescoConfiguration_WikiFieldMappings = &sfuOw
+var AlfrescoConfiguration_InclusionPatterns = &sdNc3
+var AlfrescoConfiguration_ExclusionPatterns = &s2s3s
+var AlfrescoConfiguration_VpcConfiguration = &sndjT
+
+var AlfrescoEntity = &syA4a
+var AlfrescoEntity_wiki = &sUmUa
+var AlfrescoEntity_blog = &se0Fx
+var AlfrescoEntity_documentLibrary = &sN6mF
+
+var _AmazonResourceName = &s5dau
+
+var _AssociateEntitiesToExperienceFailedEntityList = &srml2
+var _AssociateEntitiesToExperienceFailedEntityList_member = &sQ9so
+
+var _AssociateEntityList = &sF7c9
+var _AssociateEntityList_member = &sGdcJ
+
+var AttributeFilter = &sU7BU
+var AttributeFilter_AndAllFilters = &suIFQ
+var AttributeFilter_OrAllFilters = &sdqS3
+var AttributeFilter_NotFilter = &s3s9o
+var AttributeFilter_EqualsTo = &skfUC
+var AttributeFilter_ContainsAll = &s0sxK
+var AttributeFilter_ContainsAny = &squ13
+var AttributeFilter_GreaterThan = &se5Hf
+var AttributeFilter_GreaterThanOrEquals = &sJfkC
+var AttributeFilter_LessThan = &sh16n
+var AttributeFilter_LessThanOrEquals = &sUMHe
+
+var _AttributeFilterList = &sOlab
+var _AttributeFilterList_member = &sTIZ3
+
+var AttributeSuggestionsDescribeConfig = &sDdn1
+var AttributeSuggestionsDescribeConfig_SuggestableConfigList = &sbImJ
+var AttributeSuggestionsDescribeConfig_AttributeSuggestionsMode = &scZrv
+
+var AttributeSuggestionsGetConfig = &sGnJu
+var AttributeSuggestionsGetConfig_SuggestionAttributes = &sxcGu
+var AttributeSuggestionsGetConfig_AdditionalResponseAttributes = &sH7Km
+var AttributeSuggestionsGetConfig_AttributeFilter = &sRM9l
+var AttributeSuggestionsGetConfig_UserContext = &sZrQh
+
+var AttributeSuggestionsMode = &sXIJp
+var AttributeSuggestionsMode_ACTIVE = &s3uwO
+var AttributeSuggestionsMode_INACTIVE = &s4Svo
+
+var AttributeSuggestionsUpdateConfig = &sPs0e
+var AttributeSuggestionsUpdateConfig_SuggestableConfigList = &shl9s
+var AttributeSuggestionsUpdateConfig_AttributeSuggestionsMode = &sThlh
+
+var AuthenticationConfiguration = &smAxj
+var AuthenticationConfiguration_BasicAuthentication = &sbOqO
+
+var BasicAuthenticationConfiguration = &sg62V
+var BasicAuthenticationConfiguration_Host = &siSat
+var BasicAuthenticationConfiguration_Port = &s3349
+var BasicAuthenticationConfiguration_Credentials = &shEw2
+
+var _BasicAuthenticationConfigurationList = &sag9F
+var _BasicAuthenticationConfigurationList_member = &sjt5G
+
+var BatchDeleteDocumentResponseFailedDocument = &sxwgI
+var BatchDeleteDocumentResponseFailedDocument_Id = &smIFU
+var BatchDeleteDocumentResponseFailedDocument_DataSourceId = &sjSf9
+var BatchDeleteDocumentResponseFailedDocument_ErrorCode = &swrSe
+var BatchDeleteDocumentResponseFailedDocument_ErrorMessage = &sJlj2
+
+var _BatchDeleteDocumentResponseFailedDocuments = &splXi
+var _BatchDeleteDocumentResponseFailedDocuments_member = &smMKl
+
+var BatchDeleteFeaturedResultsSetError = &sWSPj
+var BatchDeleteFeaturedResultsSetError_Id = &sf1hA
+var BatchDeleteFeaturedResultsSetError_ErrorCode = &scKPl
+var BatchDeleteFeaturedResultsSetError_ErrorMessage = &sYFKX
+
+var _BatchDeleteFeaturedResultsSetErrors = &sGjCX
+var _BatchDeleteFeaturedResultsSetErrors_member = &sxFzr
+
+var BatchGetDocumentStatusResponseError = &suGko
+var BatchGetDocumentStatusResponseError_DocumentId = &sPvjI
+var BatchGetDocumentStatusResponseError_DataSourceId = &sHzkA
+var BatchGetDocumentStatusResponseError_ErrorCode = &sf3GA
+var BatchGetDocumentStatusResponseError_ErrorMessage = &sb1Y4
+
+var _BatchGetDocumentStatusResponseErrors = &s1yXD
+var _BatchGetDocumentStatusResponseErrors_member = &sDJzA
+
+var BatchPutDocumentResponseFailedDocument = &sCBSF
+var BatchPutDocumentResponseFailedDocument_Id = &sgrUN
+var BatchPutDocumentResponseFailedDocument_DataSourceId = &sVAlj
+var BatchPutDocumentResponseFailedDocument_ErrorCode = &sPsFA
+var BatchPutDocumentResponseFailedDocument_ErrorMessage = &sjT3M
+
+var _BatchPutDocumentResponseFailedDocuments = &s1XDQ
+var _BatchPutDocumentResponseFailedDocuments_member = &shxwW
+
+var _Blob = &sI5ZS
+
+var _Boolean = &sQ92R
+
+var BoxConfiguration = &sJMFf
+var BoxConfiguration_EnterpriseId = &sAoLS
+var BoxConfiguration_SecretArn = &s4Oj2
+var BoxConfiguration_UseChangeLog = &sT9i5
+var BoxConfiguration_CrawlComments = &sxw6B
+var BoxConfiguration_CrawlTasks = &s02fK
+var BoxConfiguration_CrawlWebLinks = &s4W8J
+var BoxConfiguration_FileFieldMappings = &seZk1
+var BoxConfiguration_TaskFieldMappings = &scQEt
+var BoxConfiguration_CommentFieldMappings = &sQeyz
+var BoxConfiguration_WebLinkFieldMappings = &sNGUO
+var BoxConfiguration_InclusionPatterns = &sYDeB
+var BoxConfiguration_ExclusionPatterns = &ssS78
+var BoxConfiguration_VpcConfiguration = &sxEU6
+
+var CapacityUnitsConfiguration = &sLGfu
+var CapacityUnitsConfiguration_StorageCapacityUnits = &sFUTC
+var CapacityUnitsConfiguration_QueryCapacityUnits = &syHfQ
+
+var _ChangeDetectingColumns = &sQ45G
+var _ChangeDetectingColumns_member = &shZCn
+
+var _ClaimRegex = &sti09
+
+var ClickFeedback = &sjCyS
+var ClickFeedback_ResultId = &szOAs
+var ClickFeedback_ClickTime = &skdT5
+
+var _ClickFeedbackList = &sf4Rb
+var _ClickFeedbackList_member = &sfdOI
+
+var _ClientTokenName = &slBAc
+
+var CollapseConfiguration = &sEWj5
+var CollapseConfiguration_DocumentAttributeKey = &s4EWH
+var CollapseConfiguration_SortingConfigurations = &sBTXb
+var CollapseConfiguration_MissingAttributeKeyStrategy = &s1s6r
+var CollapseConfiguration_Expand = &s9vEX
+var CollapseConfiguration_ExpandConfiguration = &s6W17
+
+var CollapsedResultDetail = &sTq42
+var CollapsedResultDetail_DocumentAttribute = &sd3kq
+var CollapsedResultDetail_ExpandedResults = &sCEue
+
+var ColumnConfiguration = &sQF65
+var ColumnConfiguration_DocumentIdColumnName = &sbp5H
+var ColumnConfiguration_DocumentDataColumnName = &szlH4
+var ColumnConfiguration_DocumentTitleColumnName = &s79kf
+var ColumnConfiguration_FieldMappings = &swrIJ
+var ColumnConfiguration_ChangeDetectingColumns = &s53U2
+
+var _ColumnName = &sNqph
+
+var ConditionOperator = &sImwg
+var ConditionOperator_GreaterThan = &sg6PB
+var ConditionOperator_GreaterThanOrEquals = &sjtyo
+var ConditionOperator_LessThan = &sUHmE
+var ConditionOperator_LessThanOrEquals = &sE0WQ
+var ConditionOperator_Equals = &sztC1
+var ConditionOperator_NotEquals = &sVmjJ
+var ConditionOperator_Contains = &sJpyi
+var ConditionOperator_NotContains = &s0d8D
+var ConditionOperator_Exists = &s7qzP
+var ConditionOperator_NotExists = &snJhh
+var ConditionOperator_BeginsWith = &smmhj
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConflictingItem = &sSWfb
+var ConflictingItem_QueryText = &s2Vqw
+var ConflictingItem_SetName = &s7yOu
+var ConflictingItem_SetId = &s2grZ
+
+var _ConflictingItems = &sUmGO
+var _ConflictingItems_member = &sIR50
+
+var ConfluenceAttachmentConfiguration = &s7caJ
+var ConfluenceAttachmentConfiguration_CrawlAttachments = &sR0fV
+var ConfluenceAttachmentConfiguration_AttachmentFieldMappings = &suTlf
+
+var _ConfluenceAttachmentFieldMappingsList = &sGld6
+var _ConfluenceAttachmentFieldMappingsList_member = &sHNFG
+
+var ConfluenceAttachmentFieldName = &s19sU
+var ConfluenceAttachmentFieldName_AUTHOR = &sC96U
+var ConfluenceAttachmentFieldName_CONTENT_TYPE = &sB4yI
+var ConfluenceAttachmentFieldName_CREATED_DATE = &sBVrh
+var ConfluenceAttachmentFieldName_DISPLAY_URL = &sC0Ym
+var ConfluenceAttachmentFieldName_FILE_SIZE = &sAWa0
+var ConfluenceAttachmentFieldName_ITEM_TYPE = &sPfCu
+var ConfluenceAttachmentFieldName_PARENT_ID = &sxKdY
+var ConfluenceAttachmentFieldName_SPACE_KEY = &sURN3
+var ConfluenceAttachmentFieldName_SPACE_NAME = &s3cQt
+var ConfluenceAttachmentFieldName_URL = &sckia
+var ConfluenceAttachmentFieldName_VERSION = &sOXvA
+
+var ConfluenceAttachmentToIndexFieldMapping = &sMdkf
+var ConfluenceAttachmentToIndexFieldMapping_DataSourceFieldName = &sCi0m
+var ConfluenceAttachmentToIndexFieldMapping_DateFieldFormat = &sWm6J
+var ConfluenceAttachmentToIndexFieldMapping_IndexFieldName = &spr90
+
+var ConfluenceAuthenticationType = &stHS1
+var ConfluenceAuthenticationType_HTTP_BASIC = &srOud
+var ConfluenceAuthenticationType_PAT = &sF0iu
+
+var ConfluenceBlogConfiguration = &sNsXQ
+var ConfluenceBlogConfiguration_BlogFieldMappings = &sPRhc
+
+var _ConfluenceBlogFieldMappingsList = &sqfx4
+var _ConfluenceBlogFieldMappingsList_member = &s3SsX
+
+var ConfluenceBlogFieldName = &sa2x3
+var ConfluenceBlogFieldName_AUTHOR = &sNYHk
+var ConfluenceBlogFieldName_DISPLAY_URL = &sZIW5
+var ConfluenceBlogFieldName_ITEM_TYPE = &sMCda
+var ConfluenceBlogFieldName_LABELS = &sSPXj
+var ConfluenceBlogFieldName_PUBLISH_DATE = &swB1l
+var ConfluenceBlogFieldName_SPACE_KEY = &sY777
+var ConfluenceBlogFieldName_SPACE_NAME = &sCVsB
+var ConfluenceBlogFieldName_URL = &scqnW
+var ConfluenceBlogFieldName_VERSION = &sElVt
+
+var ConfluenceBlogToIndexFieldMapping = &sPi5n
+var ConfluenceBlogToIndexFieldMapping_DataSourceFieldName = &s0Pyv
+var ConfluenceBlogToIndexFieldMapping_DateFieldFormat = &svPnZ
+var ConfluenceBlogToIndexFieldMapping_IndexFieldName = &sWTLw
+
+var ConfluenceConfiguration = &sIeyv
+var ConfluenceConfiguration_ServerUrl = &sBBBw
+var ConfluenceConfiguration_SecretArn = &s16WX
+var ConfluenceConfiguration_Version = &s7b4i
+var ConfluenceConfiguration_SpaceConfiguration = &sVX3y
+var ConfluenceConfiguration_PageConfiguration = &sn7Ca
+var ConfluenceConfiguration_BlogConfiguration = &szRoj
+var ConfluenceConfiguration_AttachmentConfiguration = &spEnm
+var ConfluenceConfiguration_VpcConfiguration = &sutNU
+var ConfluenceConfiguration_InclusionPatterns = &s7SZh
+var ConfluenceConfiguration_ExclusionPatterns = &sjO58
+var ConfluenceConfiguration_ProxyConfiguration = &sJ8b0
+var ConfluenceConfiguration_AuthenticationType = &sP5BM
+
+var ConfluencePageConfiguration = &sMJeA
+var ConfluencePageConfiguration_PageFieldMappings = &sIF75
+
+var _ConfluencePageFieldMappingsList = &sjQFv
+var _ConfluencePageFieldMappingsList_member = &s01Rr
+
+var ConfluencePageFieldName = &sET8J
+var ConfluencePageFieldName_AUTHOR = &srDuZ
+var ConfluencePageFieldName_CONTENT_STATUS = &s0NHK
+var ConfluencePageFieldName_CREATED_DATE = &sW4kw
+var ConfluencePageFieldName_DISPLAY_URL = &sqGtZ
+var ConfluencePageFieldName_ITEM_TYPE = &sjDKb
+var ConfluencePageFieldName_LABELS = &sbwz7
+var ConfluencePageFieldName_MODIFIED_DATE = &syg8D
+var ConfluencePageFieldName_PARENT_ID = &sCvqt
+var ConfluencePageFieldName_SPACE_KEY = &sNgbW
+var ConfluencePageFieldName_SPACE_NAME = &sS0xk
+var ConfluencePageFieldName_URL = &sN5JT
+var ConfluencePageFieldName_VERSION = &seSrk
+
+var ConfluencePageToIndexFieldMapping = &ssKXL
+var ConfluencePageToIndexFieldMapping_DataSourceFieldName = &sJzb9
+var ConfluencePageToIndexFieldMapping_DateFieldFormat = &s2KbZ
+var ConfluencePageToIndexFieldMapping_IndexFieldName = &scKjC
+
+var ConfluenceSpaceConfiguration = &sQSWO
+var ConfluenceSpaceConfiguration_CrawlPersonalSpaces = &sLziX
+var ConfluenceSpaceConfiguration_CrawlArchivedSpaces = &sNJrY
+var ConfluenceSpaceConfiguration_IncludeSpaces = &sAvIH
+var ConfluenceSpaceConfiguration_ExcludeSpaces = &slcRo
+var ConfluenceSpaceConfiguration_SpaceFieldMappings = &slJao
+
+var _ConfluenceSpaceFieldMappingsList = &sHKlG
+var _ConfluenceSpaceFieldMappingsList_member = &sHqIu
+
+var ConfluenceSpaceFieldName = &sHfUO
+var ConfluenceSpaceFieldName_DISPLAY_URL = &sOzS7
+var ConfluenceSpaceFieldName_ITEM_TYPE = &sFo91
+var ConfluenceSpaceFieldName_SPACE_KEY = &s7SQm
+var ConfluenceSpaceFieldName_URL = &snJF3
+
+var _ConfluenceSpaceIdentifier = &sJEiH
+
+var _ConfluenceSpaceList = &s4AyZ
+var _ConfluenceSpaceList_member = &sCq2L
+
+var ConfluenceSpaceToIndexFieldMapping = &sl0dB
+var ConfluenceSpaceToIndexFieldMapping_DataSourceFieldName = &sk5qO
+var ConfluenceSpaceToIndexFieldMapping_DateFieldFormat = &sEh3e
+var ConfluenceSpaceToIndexFieldMapping_IndexFieldName = &sJjhb
+
+var ConfluenceVersion = &s2kzp
+var ConfluenceVersion_CLOUD = &st2pc
+var ConfluenceVersion_SERVER = &s4DQt
+
+var ConnectionConfiguration = &sLy8w
+var ConnectionConfiguration_DatabaseHost = &sfaNI
+var ConnectionConfiguration_DatabasePort = &soVE8
+var ConnectionConfiguration_DatabaseName = &sGWEH
+var ConnectionConfiguration_TableName = &sJwci
+var ConnectionConfiguration_SecretArn = &sQTnC
+
+var _Content = &sjuGU
+
+var ContentSourceConfiguration = &sRpIR
+var ContentSourceConfiguration_DataSourceIds = &sheMK
+var ContentSourceConfiguration_FaqIds = &sYDyL
+var ContentSourceConfiguration_DirectPutContent = &sPIZY
+
+var ContentType = &saCBn
+var ContentType_PDF = &sRL4N
+var ContentType_HTML = &s47kK
+var ContentType_MS_WORD = &sQXE2
+var ContentType_PLAIN_TEXT = &sOfV6
+var ContentType_PPT = &sQVih
+var ContentType_RTF = &shkxD
+var ContentType_XML = &sGJnD
+var ContentType_XSLT = &srIFW
+var ContentType_MS_EXCEL = &sX7cf
+var ContentType_CSV = &sDnLt
+var ContentType_JSON = &sUhng
+var ContentType_MD = &sz8Ac
+
+var Correction = &sVrHi
+var Correction_BeginOffset = &sMRAY
+var Correction_EndOffset = &s0mhE
+var Correction_Term = &s0Vqn
+var Correction_CorrectedTerm = &sxqUp
+
+var _CorrectionList = &sFESd
+var _CorrectionList_member = &sEzsE
+
+var _CrawlDepth = &sFu4T
+
+var CustomDocumentEnrichmentConfiguration = &smDle
+var CustomDocumentEnrichmentConfiguration_InlineConfigurations = &sUq7d
+var CustomDocumentEnrichmentConfiguration_PreExtractionHookConfiguration = &soEhB
+var CustomDocumentEnrichmentConfiguration_PostExtractionHookConfiguration = &sjMd3
+var CustomDocumentEnrichmentConfiguration_RoleArn = &sQkjT
+
+var DatabaseConfiguration = &sTyKc
+var DatabaseConfiguration_DatabaseEngineType = &swIem
+var DatabaseConfiguration_ConnectionConfiguration = &s6Unj
+var DatabaseConfiguration_VpcConfiguration = &sf77k
+var DatabaseConfiguration_ColumnConfiguration = &spUV5
+var DatabaseConfiguration_AclConfiguration = &sWUex
+var DatabaseConfiguration_SqlConfiguration = &sIIut
+
+var DatabaseEngineType = &sXL0X
+var DatabaseEngineType_RDS_AURORA_MYSQL = &sVfFr
+var DatabaseEngineType_RDS_AURORA_POSTGRESQL = &s1zDp
+var DatabaseEngineType_RDS_MYSQL = &ssOzS
+var DatabaseEngineType_RDS_POSTGRESQL = &sXHig
+
+var _DatabaseHost = &sCiis
+
+var _DatabaseName = &sGBuJ
+
+var _DatabasePort = &sF47F
+
+var DataSourceConfiguration = &sG8qt
+var DataSourceConfiguration_S3Configuration = &sQyBV
+var DataSourceConfiguration_SharePointConfiguration = &secnm
+var DataSourceConfiguration_DatabaseConfiguration = &sOsy8
+var DataSourceConfiguration_SalesforceConfiguration = &sIFK1
+var DataSourceConfiguration_OneDriveConfiguration = &svagW
+var DataSourceConfiguration_ServiceNowConfiguration = &sSjEg
+var DataSourceConfiguration_ConfluenceConfiguration = &sKWmh
+var DataSourceConfiguration_GoogleDriveConfiguration = &sWqai
+var DataSourceConfiguration_WebCrawlerConfiguration = &snGXe
+var DataSourceConfiguration_WorkDocsConfiguration = &s5OfR
+var DataSourceConfiguration_FsxConfiguration = &sB5OT
+var DataSourceConfiguration_SlackConfiguration = &sJcvR
+var DataSourceConfiguration_BoxConfiguration = &sCAUq
+var DataSourceConfiguration_QuipConfiguration = &sYWdE
+var DataSourceConfiguration_JiraConfiguration = &sBD3a
+var DataSourceConfiguration_GitHubConfiguration = &shke4
+var DataSourceConfiguration_AlfrescoConfiguration = &segtc
+var DataSourceConfiguration_TemplateConfiguration = &s92TW
+
+var _DataSourceDateFieldFormat = &sjm6y
+
+var _DataSourceFieldName = &sCLA8
+
+var DataSourceGroup = &skbRK
+var DataSourceGroup_GroupId = &s38S2
+var DataSourceGroup_DataSourceId = &sH6lw
+
+var _DataSourceGroups = &s3Xgv
+var _DataSourceGroups_member = &sRh6M
+
+var _DataSourceId = &samWI
+
+var _DataSourceIdList = &scyK3
+var _DataSourceIdList_member = &sX5x3
+
+var _DataSourceInclusionsExclusionsStrings = &shoS5
+var _DataSourceInclusionsExclusionsStrings_member = &sCKCC
+
+var _DataSourceInclusionsExclusionsStringsMember = &scEVV
+
+var _DataSourceName = &sQuNw
+
+var DataSourceStatus = &sn9tU
+var DataSourceStatus_CREATING = &sf2Pp
+var DataSourceStatus_DELETING = &sr6do
+var DataSourceStatus_FAILED = &supV7
+var DataSourceStatus_UPDATING = &sYu4t
+var DataSourceStatus_ACTIVE = &sjmib
+
+var DataSourceSummary = &s1gEY
+var DataSourceSummary_Name = &s4idq
+var DataSourceSummary_Id = &sI3og
+var DataSourceSummary_Type = &syAsX
+var DataSourceSummary_CreatedAt = &suJ7p
+var DataSourceSummary_UpdatedAt = &s750B
+var DataSourceSummary_Status = &sA0Kx
+var DataSourceSummary_LanguageCode = &sZCb4
+
+var _DataSourceSummaryList = &seQCK
+var _DataSourceSummaryList_member = &sTELe
+
+var DataSourceSyncJob = &sk6IR
+var DataSourceSyncJob_ExecutionId = &suO61
+var DataSourceSyncJob_StartTime = &sVCDm
+var DataSourceSyncJob_EndTime = &sF4SE
+var DataSourceSyncJob_Status = &soK9z
+var DataSourceSyncJob_ErrorMessage = &sVBvK
+var DataSourceSyncJob_ErrorCode = &s5vTm
+var DataSourceSyncJob_DataSourceErrorCode = &sgkid
+var DataSourceSyncJob_Metrics = &sX9fm
+
+var _DataSourceSyncJobHistoryList = &seOv1
+var _DataSourceSyncJobHistoryList_member = &sOxDn
+
+var _DataSourceSyncJobId = &s87o8
+
+var DataSourceSyncJobMetrics = &s4Ep1
+var DataSourceSyncJobMetrics_DocumentsAdded = &s2632
+var DataSourceSyncJobMetrics_DocumentsModified = &s9XOs
+var DataSourceSyncJobMetrics_DocumentsDeleted = &sXSl4
+var DataSourceSyncJobMetrics_DocumentsFailed = &sg2Pe
+var DataSourceSyncJobMetrics_DocumentsScanned = &seche
+
+var DataSourceSyncJobMetricTarget = &sLhNf
+var DataSourceSyncJobMetricTarget_DataSourceId = &sAXfb
+var DataSourceSyncJobMetricTarget_DataSourceSyncJobId = &sqIts
+
+var DataSourceSyncJobStatus = &sX7N3
+var DataSourceSyncJobStatus_FAILED = &sZJBS
+var DataSourceSyncJobStatus_SUCCEEDED = &sVWBI
+var DataSourceSyncJobStatus_SYNCING = &smaP1
+var DataSourceSyncJobStatus_INCOMPLETE = &sGVc1
+var DataSourceSyncJobStatus_STOPPING = &sTmnH
+var DataSourceSyncJobStatus_ABORTED = &suOzq
+var DataSourceSyncJobStatus_SYNCING_INDEXING = &sJ34u
+
+var DataSourceToIndexFieldMapping = &szoHQ
+var DataSourceToIndexFieldMapping_DataSourceFieldName = &sE0yv
+var DataSourceToIndexFieldMapping_DateFieldFormat = &sZedt
+var DataSourceToIndexFieldMapping_IndexFieldName = &sEO0t
+
+var _DataSourceToIndexFieldMappingList = &s3DEL
+var _DataSourceToIndexFieldMappingList_member = &sNged
+
+var DataSourceType = &s1nGy
+var DataSourceType_S3 = &spYJk
+var DataSourceType_SHAREPOINT = &s3PWx
+var DataSourceType_DATABASE = &sjc2c
+var DataSourceType_SALESFORCE = &s605w
+var DataSourceType_ONEDRIVE = &sk5Mi
+var DataSourceType_SERVICENOW = &sKiwm
+var DataSourceType_CUSTOM = &sDCi2
+var DataSourceType_CONFLUENCE = &svDdS
+var DataSourceType_GOOGLEDRIVE = &sDWDp
+var DataSourceType_WEBCRAWLER = &sOWyP
+var DataSourceType_WORKDOCS = &sE8a1
+var DataSourceType_FSX = &s4BTG
+var DataSourceType_SLACK = &s11Qk
+var DataSourceType_BOX = &sf3y6
+var DataSourceType_QUIP = &slUjo
+var DataSourceType_JIRA = &sC13h
+var DataSourceType_GITHUB = &sylKa
+var DataSourceType_ALFRESCO = &sDNif
+var DataSourceType_TEMPLATE = &sAxII
+
+var DataSourceVpcConfiguration = &sI94q
+var DataSourceVpcConfiguration_SubnetIds = &sbeAC
+var DataSourceVpcConfiguration_SecurityGroupIds = &sCk25
+
+var _Description = &saKgY
+
+var _DisassociateEntityList = &sJXYG
+var _DisassociateEntityList_member = &stMur
+
+var Document = &sM8sR
+var Document_Id = &sl8BG
+var Document_Title = &sEY4D
+var Document_Blob = &saaKw
+var Document_S3Path = &sMWBj
+var Document_Attributes = &sUFFb
+var Document_AccessControlList = &sveUO
+var Document_HierarchicalAccessControlList = &ssbOO
+var Document_ContentType = &sX2NG
+var Document_AccessControlConfigurationId = &sD9ST
+
+var DocumentAttribute = &s9jzQ
+var DocumentAttribute_Key = &sv2R5
+var DocumentAttribute_Value = &s1JTc
+
+var DocumentAttributeCondition = &suXOp
+var DocumentAttributeCondition_ConditionDocumentAttributeKey = &sx982
+var DocumentAttributeCondition_Operator = &se3Gl
+var DocumentAttributeCondition_ConditionOnValue = &swoQl
+
+var _DocumentAttributeKey = &s8gSf
+
+var _DocumentAttributeKeyList = &s3TMT
+var _DocumentAttributeKeyList_member = &sQsaB
+
+var _DocumentAttributeList = &s0jzU
+var _DocumentAttributeList_member = &sbBSd
+
+var _DocumentAttributeStringListValue = &sJI9W
+var _DocumentAttributeStringListValue_member = &sle6e
+
+var _DocumentAttributeStringValue = &s0FMW
+
+var DocumentAttributeTarget = &sZN8S
+var DocumentAttributeTarget_TargetDocumentAttributeKey = &s8P35
+var DocumentAttributeTarget_TargetDocumentAttributeValueDeletion = &sqkA6
+var DocumentAttributeTarget_TargetDocumentAttributeValue = &sIgdR
+
+var DocumentAttributeValue = &sz7hZ
+var DocumentAttributeValue_StringValue = &sshL2
+var DocumentAttributeValue_StringListValue = &sjE25
+var DocumentAttributeValue_LongValue = &sTj81
+var DocumentAttributeValue_DateValue = &spu8q
+
+var DocumentAttributeValueCountPair = &ssTvt
+var DocumentAttributeValueCountPair_DocumentAttributeValue = &sxqUz
+var DocumentAttributeValueCountPair_Count = &sZvtZ
+var DocumentAttributeValueCountPair_FacetResults = &sEIJc
+
+var _DocumentAttributeValueCountPairList = &sHLq0
+var _DocumentAttributeValueCountPairList_member = &sGbh4
+
+var DocumentAttributeValueType = &s1IUi
+var DocumentAttributeValueType_STRING_VALUE = &sQ3bm
+var DocumentAttributeValueType_STRING_LIST_VALUE = &sawB7
+var DocumentAttributeValueType_LONG_VALUE = &sr1SY
+var DocumentAttributeValueType_DATE_VALUE = &sgvdP
+
+var _DocumentId = &s1u4e
+
+var _DocumentIdList = &sL77i
+var _DocumentIdList_member = &sdGtz
+
+var DocumentInfo = &sjJSz
+var DocumentInfo_DocumentId = &si9f6
+var DocumentInfo_Attributes = &swI9v
+
+var _DocumentInfoList = &s6SlE
+var _DocumentInfoList_member = &sCR1N
+
+var _DocumentList = &sWrvw
+var _DocumentList_member = &s2gfn
+
+var _DocumentMetadataBoolean = &sYjOR
+
+var DocumentMetadataConfiguration = &sJNTf
+var DocumentMetadataConfiguration_Name = &sxmei
+var DocumentMetadataConfiguration_Type = &svi4W
+var DocumentMetadataConfiguration_Relevance = &sIL6U
+var DocumentMetadataConfiguration_Search = &ss125
+
+var _DocumentMetadataConfigurationList = &sVc5r
+var _DocumentMetadataConfigurationList_member = &sRGaZ
+
+var _DocumentMetadataConfigurationName = &svPaJ
+
+var DocumentRelevanceConfiguration = &sckwb
+var DocumentRelevanceConfiguration_Name = &sDPPq
+var DocumentRelevanceConfiguration_Relevance = &sNse2
+
+var _DocumentRelevanceOverrideConfigurationList = &saiHi
+var _DocumentRelevanceOverrideConfigurationList_member = &sYZoz
+
+var DocumentsMetadataConfiguration = &sKEur
+var DocumentsMetadataConfiguration_S3Prefix = &sulgo
+
+var DocumentStatus = &sMpqL
+var DocumentStatus_NOT_FOUND = &sLLAE
+var DocumentStatus_PROCESSING = &sHt7d
+var DocumentStatus_INDEXED = &snO5z
+var DocumentStatus_UPDATED = &sVWPc
+var DocumentStatus_FAILED = &s8CXh
+var DocumentStatus_UPDATE_FAILED = &szORn
+
+var _DocumentStatusList = &sjCVr
+var _DocumentStatusList_member = &sewva
+
+var _DocumentTitle = &sAxdF
+
+var _Domain = &sG35W
+
+var _Duration = &s56P8
+
+var _Endpoint = &sfruU
+
+var EndpointType = &sRWh6
+var EndpointType_HOME = &sZCeZ
+
+var _EnterpriseId = &sP4Z4
+
+var EntityConfiguration = &s1qql
+var EntityConfiguration_EntityId = &sHy2L
+var EntityConfiguration_EntityType = &s3ZnB
+
+var EntityDisplayData = &swgOa
+var EntityDisplayData_UserName = &sE9mE
+var EntityDisplayData_GroupName = &s9rs4
+var EntityDisplayData_IdentifiedUserName = &sWF5h
+var EntityDisplayData_FirstName = &sZOuo
+var EntityDisplayData_LastName = &sz8B9
+
+var _EntityFilter = &sw1QA
+var _EntityFilter_member = &sV0zH
+
+var _EntityId = &sD6Hj
+
+var _EntityIdsList = &s5zOA
+var _EntityIdsList_member = &sdWjQ
+
+var EntityPersonaConfiguration = &shJJ1
+var EntityPersonaConfiguration_EntityId = &sZaoN
+var EntityPersonaConfiguration_Persona = &sGOVB
+
+var _EntityPersonaConfigurationList = &sZOvj
+var _EntityPersonaConfigurationList_member = &sxvhf
+
+var EntityType = &sKOhj
+var EntityType_USER = &sq4R7
+var EntityType_GROUP = &skSIU
+
+var ErrorCode = &sqfQd
+var ErrorCode_INTERNAL_ERROR = &s7wLq
+var ErrorCode_INVALID_REQUEST = &se1iU
+
+var _ErrorMessage = &suPT3
+
+var _ExcludeMimeTypesList = &sjCJC
+var _ExcludeMimeTypesList_member = &sLNSa
+
+var _ExcludeSharedDrivesList = &sowUG
+var _ExcludeSharedDrivesList_member = &sJPj3
+
+var _ExcludeUserAccountsList = &shs5e
+var _ExcludeUserAccountsList_member = &siyae
+
+var ExpandConfiguration = &speLz
+var ExpandConfiguration_MaxResultItemsToExpand = &sFV91
+var ExpandConfiguration_MaxExpandedResultsPerItem = &sXUZ4
+
+var ExpandedResultItem = &s9OUv
+var ExpandedResultItem_Id = &s2Nnr
+var ExpandedResultItem_DocumentId = &sFASk
+var ExpandedResultItem_DocumentTitle = &sKPEr
+var ExpandedResultItem_DocumentExcerpt = &sLCoy
+var ExpandedResultItem_DocumentURI = &srFe2
+var ExpandedResultItem_DocumentAttributes = &shh5s
+
+var _ExpandedResultList = &sSmjo
+var _ExpandedResultList_member = &ssexU
+
+var ExperienceConfiguration = &s62H8
+var ExperienceConfiguration_ContentSourceConfiguration = &sXDxV
+var ExperienceConfiguration_UserIdentityConfiguration = &sxNsA
+
+var ExperienceEndpoint = &s6luq
+var ExperienceEndpoint_EndpointType = &s2Zdn
+var ExperienceEndpoint_Endpoint = &spPP1
+
+var _ExperienceEndpoints = &syUYZ
+var _ExperienceEndpoints_member = &sbY82
+
+var ExperienceEntitiesSummary = &sh9jG
+var ExperienceEntitiesSummary_EntityId = &sBD0S
+var ExperienceEntitiesSummary_EntityType = &sB6OM
+var ExperienceEntitiesSummary_DisplayData = &sVt6G
+
+var _ExperienceEntitiesSummaryList = &sNeHX
+var _ExperienceEntitiesSummaryList_member = &sAdSI
+
+var _ExperienceId = &siygl
+
+var _ExperienceName = &sdVAe
+
+var ExperiencesSummary = &spIPh
+var ExperiencesSummary_Name = &ssJoX
+var ExperiencesSummary_Id = &sG1zI
+var ExperiencesSummary_CreatedAt = &soVfU
+var ExperiencesSummary_Status = &s59Fy
+var ExperiencesSummary_Endpoints = &sMKe9
+
+var _ExperiencesSummaryList = &scMAc
+var _ExperiencesSummaryList_member = &sEBZL
+
+var ExperienceStatus = &sWYE1
+var ExperienceStatus_CREATING = &s5MNa
+var ExperienceStatus_ACTIVE = &sbvqW
+var ExperienceStatus_DELETING = &sxmU9
+var ExperienceStatus_FAILED = &slQcE
+
+var Facet = &sTYiS
+var Facet_DocumentAttributeKey = &s91U0
+var Facet_Facets = &sm2Eu
+var Facet_MaxResults = &spJ4g
+
+var _FacetList = &sGonI
+var _FacetList_member = &sFvTB
+
+var FacetResult = &sTEql
+var FacetResult_DocumentAttributeKey = &sRiSN
+var FacetResult_DocumentAttributeValueType = &sCkWp
+var FacetResult_DocumentAttributeValueCountPairs = &sohTe
+
+var _FacetResultList = &sbg3D
+var _FacetResultList_member = &sirsV
+
+var FailedEntity = &suGNm
+var FailedEntity_EntityId = &sghE5
+var FailedEntity_ErrorMessage = &sLwlr
+
+var _FailedEntityList = &s2tE8
+var _FailedEntityList_member = &saYi3
+
+var _FailureReason = &s9PO8
+
+var FaqFileFormat = &sK1ZC
+var FaqFileFormat_CSV = &sBeuP
+var FaqFileFormat_CSV_WITH_HEADER = &saGoN
+var FaqFileFormat_JSON = &sT0Ep
+
+var _FaqId = &s9kDO
+
+var _FaqIdsList = &sb6I3
+var _FaqIdsList_member = &s4ZFo
+
+var _FaqName = &sjf9O
+
+var FaqStatistics = &sp8Y5
+var FaqStatistics_IndexedQuestionAnswersCount = &selY9
+
+var FaqStatus = &s5mVy
+var FaqStatus_CREATING = &sWYxM
+var FaqStatus_UPDATING = &sQAOi
+var FaqStatus_ACTIVE = &sTstv
+var FaqStatus_DELETING = &sOww2
+var FaqStatus_FAILED = &sbDwA
+
+var FaqSummary = &sk5jc
+var FaqSummary_Id = &so7g5
+var FaqSummary_Name = &sDHPR
+var FaqSummary_Status = &sIndL
+var FaqSummary_CreatedAt = &sliwW
+var FaqSummary_UpdatedAt = &sco1O
+var FaqSummary_FileFormat = &shyVO
+var FaqSummary_LanguageCode = &sf2Vn
+
+var _FaqSummaryItems = &sxS8o
+var _FaqSummaryItems_member = &smTp8
+
+var FeaturedDocument = &srFgj
+var FeaturedDocument_Id = &s5AGv
+
+var _FeaturedDocumentList = &sYIOI
+var _FeaturedDocumentList_member = &sNdwb
+
+var FeaturedDocumentMissing = &shtBJ
+var FeaturedDocumentMissing_Id = &shYz8
+
+var _FeaturedDocumentMissingList = &suvqu
+var _FeaturedDocumentMissingList_member = &suoUA
+
+var FeaturedDocumentWithMetadata = &swwT2
+var FeaturedDocumentWithMetadata_Id = &sihaI
+var FeaturedDocumentWithMetadata_Title = &sWcBq
+var FeaturedDocumentWithMetadata_URI = &slNHZ
+
+var _FeaturedDocumentWithMetadataList = &sgGjE
+var _FeaturedDocumentWithMetadataList_member = &siEb0
+
+var FeaturedResultsConflictException = &sjmAV
+var FeaturedResultsConflictException_Message = &shYjs
+var FeaturedResultsConflictException_ConflictingItems = &sh33Q
+
+var FeaturedResultsItem = &sMTb6
+var FeaturedResultsItem_Id = &s67Jz
+var FeaturedResultsItem_Type = &sRQ0V
+var FeaturedResultsItem_AdditionalAttributes = &sNWhv
+var FeaturedResultsItem_DocumentId = &swxR2
+var FeaturedResultsItem_DocumentTitle = &sRR3i
+var FeaturedResultsItem_DocumentExcerpt = &sKy9c
+var FeaturedResultsItem_DocumentURI = &scZe6
+var FeaturedResultsItem_DocumentAttributes = &sk0ut
+var FeaturedResultsItem_FeedbackToken = &sHnt9
+
+var _FeaturedResultsItemList = &sDypg
+var _FeaturedResultsItemList_member = &s6G7e
+
+var FeaturedResultsSet = &syJSq
+var FeaturedResultsSet_FeaturedResultsSetId = &sy1Rw
+var FeaturedResultsSet_FeaturedResultsSetName = &sC8mo
+var FeaturedResultsSet_Description = &sKBCs
+var FeaturedResultsSet_Status = &svjSp
+var FeaturedResultsSet_QueryTexts = &sQx2A
+var FeaturedResultsSet_FeaturedDocuments = &sON6n
+var FeaturedResultsSet_LastUpdatedTimestamp = &sCLgK
+var FeaturedResultsSet_CreationTimestamp = &smbx0
+
+var _FeaturedResultsSetDescription = &saK9t
+
+var _FeaturedResultsSetId = &sircf
+
+var _FeaturedResultsSetIdList = &sVZBI
+var _FeaturedResultsSetIdList_member = &shST1
+
+var _FeaturedResultsSetName = &seYc7
+
+var FeaturedResultsSetStatus = &swHnx
+var FeaturedResultsSetStatus_ACTIVE = &smZPY
+var FeaturedResultsSetStatus_INACTIVE = &srkWO
+
+var FeaturedResultsSetSummary = &sZXHb
+var FeaturedResultsSetSummary_FeaturedResultsSetId = &s6YDA
+var FeaturedResultsSetSummary_FeaturedResultsSetName = &soMS4
+var FeaturedResultsSetSummary_Status = &sUSXU
+var FeaturedResultsSetSummary_LastUpdatedTimestamp = &s4hbZ
+var FeaturedResultsSetSummary_CreationTimestamp = &srac2
+
+var _FeaturedResultsSetSummaryItems = &sJor2
+var _FeaturedResultsSetSummaryItems_member = &svIkC
+
+var _FeedbackToken = &sQpXj
+
+var _FileSystemId = &sujoM
+
+var _FolderId = &stweO
+
+var _FolderIdList = &s87ce
+var _FolderIdList_member = &seolK
+
+var FsxConfiguration = &sdgOt
+var FsxConfiguration_FileSystemId = &s7d4y
+var FsxConfiguration_FileSystemType = &sMJRm
+var FsxConfiguration_VpcConfiguration = &sfJyK
+var FsxConfiguration_SecretArn = &sNgyo
+var FsxConfiguration_InclusionPatterns = &smClo
+var FsxConfiguration_ExclusionPatterns = &s1Lh7
+var FsxConfiguration_FieldMappings = &spXOQ
+
+var FsxFileSystemType = &s36Kx
+var FsxFileSystemType_WINDOWS = &s1B53
+
+var GitHubConfiguration = &sWY0h
+var GitHubConfiguration_SaaSConfiguration = &sNFj3
+var GitHubConfiguration_OnPremiseConfiguration = &sfF5j
+var GitHubConfiguration_Type = &sYBgU
+var GitHubConfiguration_SecretArn = &s2Z4M
+var GitHubConfiguration_UseChangeLog = &sy9Bz
+var GitHubConfiguration_GitHubDocumentCrawlProperties = &sSd5X
+var GitHubConfiguration_RepositoryFilter = &sisDD
+var GitHubConfiguration_InclusionFolderNamePatterns = &s2q5B
+var GitHubConfiguration_InclusionFileTypePatterns = &swCrq
+var GitHubConfiguration_InclusionFileNamePatterns = &s05M8
+var GitHubConfiguration_ExclusionFolderNamePatterns = &sZ8He
+var GitHubConfiguration_ExclusionFileTypePatterns = &ssKli
+var GitHubConfiguration_ExclusionFileNamePatterns = &squL2
+var GitHubConfiguration_VpcConfiguration = &sRW6k
+var GitHubConfiguration_GitHubRepositoryConfigurationFieldMappings = &sJ4Fg
+var GitHubConfiguration_GitHubCommitConfigurationFieldMappings = &sJ1Ec
+var GitHubConfiguration_GitHubIssueDocumentConfigurationFieldMappings = &s5Y29
+var GitHubConfiguration_GitHubIssueCommentConfigurationFieldMappings = &spZRE
+var GitHubConfiguration_GitHubIssueAttachmentConfigurationFieldMappings = &sybMK
+var GitHubConfiguration_GitHubPullRequestCommentConfigurationFieldMappings = &slvTV
+var GitHubConfiguration_GitHubPullRequestDocumentConfigurationFieldMappings = &sHJn6
+var GitHubConfiguration_GitHubPullRequestDocumentAttachmentConfigurationFieldMappings = &s8WbO
+
+var GitHubDocumentCrawlProperties = &sQbD1
+var GitHubDocumentCrawlProperties_CrawlRepositoryDocuments = &sQRtC
+var GitHubDocumentCrawlProperties_CrawlIssue = &slRqO
+var GitHubDocumentCrawlProperties_CrawlIssueComment = &sW6z6
+var GitHubDocumentCrawlProperties_CrawlIssueCommentAttachment = &sklDX
+var GitHubDocumentCrawlProperties_CrawlPullRequest = &sQti9
+var GitHubDocumentCrawlProperties_CrawlPullRequestComment = &sNfOk
+var GitHubDocumentCrawlProperties_CrawlPullRequestCommentAttachment = &sW1Xj
+
+var GoogleDriveConfiguration = &sshCS
+var GoogleDriveConfiguration_SecretArn = &s8INu
+var GoogleDriveConfiguration_InclusionPatterns = &sEe5K
+var GoogleDriveConfiguration_ExclusionPatterns = &s6gZI
+var GoogleDriveConfiguration_FieldMappings = &srCSg
+var GoogleDriveConfiguration_ExcludeMimeTypes = &sA8AT
+var GoogleDriveConfiguration_ExcludeUserAccounts = &sZOp5
+var GoogleDriveConfiguration_ExcludeSharedDrives = &sgelK
+
+var _GroupAttributeField = &sjcql
+
+var _GroupId = &stYoz
+
+var GroupMembers = &srvYF
+var GroupMembers_MemberGroups = &s9N56
+var GroupMembers_MemberUsers = &sra8X
+var GroupMembers_S3PathforGroupMembers = &sacFJ
+
+var _GroupOrderingIdSummaries = &sqKYK
+var _GroupOrderingIdSummaries_member = &sFxuo
+
+var GroupOrderingIdSummary = &sgtKN
+var GroupOrderingIdSummary_Status = &sUlWg
+var GroupOrderingIdSummary_LastUpdatedAt = &sKVKp
+var GroupOrderingIdSummary_ReceivedAt = &s9DAJ
+var GroupOrderingIdSummary_OrderingId = &sjOsh
+var GroupOrderingIdSummary_FailureReason = &sGDnT
+
+var _Groups = &sAnFy
+var _Groups_member = &syUGr
+
+var GroupSummary = &sZilx
+var GroupSummary_GroupId = &syppo
+var GroupSummary_OrderingId = &sAqZc
+
+var HierarchicalPrincipal = &sWpST
+var HierarchicalPrincipal_PrincipalList = &sDh91
+
+var _HierarchicalPrincipalList = &sktYL
+var _HierarchicalPrincipalList_member = &svILx
+
+var Highlight = &s4LaG
+var Highlight_BeginOffset = &sXvyV
+var Highlight_EndOffset = &sh9ps
+var Highlight_TopAnswer = &styQ7
+var Highlight_Type = &sydtC
+
+var _HighlightList = &s7P1E
+var _HighlightList_member = &s2XqV
+
+var HighlightType = &sya5x
+var HighlightType_STANDARD = &sLGPg
+var HighlightType_THESAURUS_SYNONYM = &sGUL0
+
+var HookConfiguration = &srOqM
+var HookConfiguration_InvocationCondition = &sDIJG
+var HookConfiguration_LambdaArn = &sR4kk
+var HookConfiguration_S3Bucket = &s0lhc
+
+var _Host = &sNw6I
+
+var _IdentityAttributeName = &soFvr
+
+var _Importance = &sXiYE
+
+var IndexConfigurationSummary = &slhCg
+var IndexConfigurationSummary_Name = &s1WG9
+var IndexConfigurationSummary_Id = &suJz3
+var IndexConfigurationSummary_Edition = &s8Bmy
+var IndexConfigurationSummary_CreatedAt = &snsO7
+var IndexConfigurationSummary_UpdatedAt = &sptYG
+var IndexConfigurationSummary_Status = &sdwea
+
+var _IndexConfigurationSummaryList = &s70ly
+var _IndexConfigurationSummaryList_member = &sPEl6
+
+var IndexEdition = &srZV3
+var IndexEdition_DEVELOPER_EDITION = &sC2XX
+var IndexEdition_ENTERPRISE_EDITION = &sarFg
+var IndexEdition_GEN_AI_ENTERPRISE_EDITION = &sv2vX
+
+var _IndexedQuestionAnswersCount = &sYl42
+
+var _IndexedTextBytes = &sRM5F
+
+var _IndexedTextDocumentsCount = &sr1j8
+
+var _IndexFieldName = &ssOiG
+
+var _IndexId = &sQy3a
+
+var _IndexName = &sv9iN
+
+var IndexStatistics = &sKGvd
+var IndexStatistics_FaqStatistics = &sMrHl
+var IndexStatistics_TextDocumentStatistics = &s2z57
+
+var IndexStatus = &s3VvC
+var IndexStatus_CREATING = &sB9BF
+var IndexStatus_ACTIVE = &sADn6
+var IndexStatus_DELETING = &sYEqO
+var IndexStatus_FAILED = &slKL7
+var IndexStatus_UPDATING = &sBJPK
+var IndexStatus_SYSTEM_UPDATING = &soHaN
+
+var InlineCustomDocumentEnrichmentConfiguration = &srGmB
+var InlineCustomDocumentEnrichmentConfiguration_Condition = &s2aNJ
+var InlineCustomDocumentEnrichmentConfiguration_Target = &sO0BZ
+var InlineCustomDocumentEnrichmentConfiguration_DocumentContentDeletion = &sYrmy
+
+var _InlineCustomDocumentEnrichmentConfigurationList = &saYkE
+var _InlineCustomDocumentEnrichmentConfigurationList_member = &sOdUj
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var Interval = &sCFpS
+var Interval_THIS_MONTH = &sr0hQ
+var Interval_THIS_WEEK = &smlxz
+var Interval_ONE_WEEK_AGO = &sPsVx
+var Interval_TWO_WEEKS_AGO = &srw0j
+var Interval_ONE_MONTH_AGO = &sJJ3U
+var Interval_TWO_MONTHS_AGO = &sZkUM
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var _Issuer = &s5R13
+
+var IssueSubEntity = &slOLU
+var IssueSubEntity_COMMENTS = &s4rV7
+var IssueSubEntity_ATTACHMENTS = &s4in0
+var IssueSubEntity_WORKLOGS = &spuFM
+
+var _IssueSubEntityFilter = &s4Qbk
+var _IssueSubEntityFilter_member = &szzuR
+
+var _IssueType = &scf6K
+var _IssueType_member = &sqJP5
+
+var _JiraAccountUrl = &ssKtQ
+
+var JiraConfiguration = &s6ANo
+var JiraConfiguration_JiraAccountUrl = &sva46
+var JiraConfiguration_SecretArn = &sMjZJ
+var JiraConfiguration_UseChangeLog = &shpCG
+var JiraConfiguration_Project = &sFFLM
+var JiraConfiguration_IssueType = &sdCo1
+var JiraConfiguration_Status = &sPKjE
+var JiraConfiguration_IssueSubEntityFilter = &sVv0t
+var JiraConfiguration_AttachmentFieldMappings = &sv9dy
+var JiraConfiguration_CommentFieldMappings = &sn1sb
+var JiraConfiguration_IssueFieldMappings = &spKs8
+var JiraConfiguration_ProjectFieldMappings = &sBHjz
+var JiraConfiguration_WorkLogFieldMappings = &sdBpQ
+var JiraConfiguration_InclusionPatterns = &sxs0G
+var JiraConfiguration_ExclusionPatterns = &sCk8g
+var JiraConfiguration_VpcConfiguration = &stjRk
+
+var _JiraStatus = &sKMl9
+var _JiraStatus_member = &sEuAm
+
+var JsonTokenTypeConfiguration = &s7wKk
+var JsonTokenTypeConfiguration_UserNameAttributeField = &sugCg
+var JsonTokenTypeConfiguration_GroupAttributeField = &siPlU
+
+var JwtTokenTypeConfiguration = &sMMy7
+var JwtTokenTypeConfiguration_KeyLocation = &sKohP
+var JwtTokenTypeConfiguration_URL = &sK5wK
+var JwtTokenTypeConfiguration_SecretManagerArn = &s6oWK
+var JwtTokenTypeConfiguration_UserNameAttributeField = &s5dyI
+var JwtTokenTypeConfiguration_GroupAttributeField = &sOA7v
+var JwtTokenTypeConfiguration_Issuer = &su78o
+var JwtTokenTypeConfiguration_ClaimRegex = &sdHMJ
+
+var KeyLocation = &saEhE
+var KeyLocation_URL = &scnV2
+var KeyLocation_SECRET_MANAGER = &sB7Pw
+
+var _KmsKeyId = &sKbe2
+
+var _LambdaArn = &sFToF
+
+var _LanguageCode = &svN3g
+
+var _ListOfGroupSummaries = &sP0ZC
+var _ListOfGroupSummaries_member = &stxYS
+
+var _Long = &shAv0
+
+var _LookBackPeriod = &sYuCJ
+
+var _MaxContentSizePerPageInMegaBytes = &sXj4X
+
+var _MaxLinksPerPage = &sONZM
+
+var _MaxResultsIntegerForListAccessControlConfigurationsRequest = &sMBF3
+
+var _MaxResultsIntegerForListDataSourcesRequest = &se5br
+
+var _MaxResultsIntegerForListDataSourceSyncJobsRequest = &sKIQs
+
+var _MaxResultsIntegerForListEntityPersonasRequest = &svA3N
+
+var _MaxResultsIntegerForListExperiencesRequest = &sgKZ2
+
+var _MaxResultsIntegerForListFaqsRequest = &s5sUi
+
+var _MaxResultsIntegerForListFeaturedResultsSetsRequest = &sEGoL
+
+var _MaxResultsIntegerForListIndicesRequest = &ss02I
+
+var _MaxResultsIntegerForListPrincipalsRequest = &sCyzL
+
+var _MaxResultsIntegerForListQuerySuggestionsBlockLists = &sA7MX
+
+var _MaxResultsIntegerForListThesauriRequest = &stL7R
+
+var _MaxUrlsPerMinuteCrawlRate = &sBTPg
+
+var MemberGroup = &s5Uch
+var MemberGroup_GroupId = &sj4bu
+var MemberGroup_DataSourceId = &sLNhw
+
+var _MemberGroups = &sWhB7
+var _MemberGroups_member = &sr85x
+
+var MemberUser = &sviOQ
+var MemberUser_UserId = &sXwfX
+
+var _MemberUsers = &sGojo
+var _MemberUsers_member = &sCCt0
+
+var MetricType = &ssP1F
+var MetricType_QUERIES_BY_COUNT = &sONxT
+var MetricType_QUERIES_BY_ZERO_CLICK_RATE = &sHCeu
+var MetricType_QUERIES_BY_ZERO_RESULT_RATE = &s9E7L
+var MetricType_DOCS_BY_CLICK_COUNT = &sInS5
+var MetricType_AGG_QUERY_DOC_METRICS = &sl3ex
+var MetricType_TREND_QUERY_DOC_METRICS = &s9UxT
+
+var _MetricValue = &sIRbA
+
+var _MimeType = &sjFTx
+
+var _MinimumNumberOfQueryingUsers = &sAkey
+
+var _MinimumQueryCount = &sJY0P
+
+var MissingAttributeKeyStrategy = &swvGt
+var MissingAttributeKeyStrategy_IGNORE = &sncVu
+var MissingAttributeKeyStrategy_COLLAPSE = &sssqT
+var MissingAttributeKeyStrategy_EXPAND = &s9sF2
+
+var Mode = &sHzPI
+var Mode_ENABLED = &s7lFN
+var Mode_LEARN_ONLY = &sTB9t
+
+var _NameType = &sFcM1
+
+var _NextToken = &sEW8R
+
+var _ObjectBoolean = &sExWt
+
+var OneDriveConfiguration = &stlzN
+var OneDriveConfiguration_TenantDomain = &s4dI8
+var OneDriveConfiguration_SecretArn = &srGUz
+var OneDriveConfiguration_OneDriveUsers = &sLkDj
+var OneDriveConfiguration_InclusionPatterns = &s35RV
+var OneDriveConfiguration_ExclusionPatterns = &s7CbW
+var OneDriveConfiguration_FieldMappings = &sKo2F
+var OneDriveConfiguration_DisableLocalGroups = &sRo5z
+
+var _OneDriveUser = &sjb2L
+
+var _OneDriveUserList = &s9Aza
+var _OneDriveUserList_member = &sKUoo
+
+var OneDriveUsers = &sdSHz
+var OneDriveUsers_OneDriveUserList = &smt7r
+var OneDriveUsers_OneDriveUserS3Path = &sFryz
+
+var OnPremiseConfiguration = &sGwve
+var OnPremiseConfiguration_HostUrl = &s3e9U
+var OnPremiseConfiguration_OrganizationName = &sPquG
+var OnPremiseConfiguration_SslCertificateS3Path = &s2kwu
+
+var Order = &sOB4n
+var Order_ASCENDING = &s4ZcK
+var Order_DESCENDING = &sJ2Qs
+
+var _OrganizationId = &sLsDb
+
+var _OrganizationName = &sxRdC
+
+var Persona = &shFdq
+var Persona_OWNER = &sxYnR
+var Persona_VIEWER = &sh860
+
+var PersonasSummary = &sbn8j
+var PersonasSummary_EntityId = &smcbW
+var PersonasSummary_Persona = &sHMsq
+var PersonasSummary_CreatedAt = &sBJyG
+var PersonasSummary_UpdatedAt = &s0CxR
+
+var _PersonasSummaryList = &s4L7d
+var _PersonasSummaryList_member = &sWGOC
+
+var _Port = &sG7Zg
+
+var Principal = &s4O57
+var Principal_Name = &sAYbi
+var Principal_Type = &sA9B4
+var Principal_Access = &sKGtP
+var Principal_DataSourceId = &sd3oV
+
+var _PrincipalList = &sMVkL
+var _PrincipalList_member = &sHxHq
+
+var PrincipalMappingStatus = &sqzAM
+var PrincipalMappingStatus_FAILED = &sfkdb
+var PrincipalMappingStatus_SUCCEEDED = &scm6e
+var PrincipalMappingStatus_PROCESSING = &sdhCz
+var PrincipalMappingStatus_DELETING = &s4yBF
+var PrincipalMappingStatus_DELETED = &snOTR
+
+var _PrincipalName = &s1Ari
+
+var _PrincipalOrderingId = &sdXSc
+
+var PrincipalType = &stfxZ
+var PrincipalType_USER = &sDBzg
+var PrincipalType_GROUP = &sniXw
+
+var _PrivateChannelFilter = &sejyX
+var _PrivateChannelFilter_member = &sIbNi
+
+var _Project = &sfKoL
+var _Project_member = &stJoT
+
+var ProxyConfiguration = &siQg6
+var ProxyConfiguration_Host = &sr6xy
+var ProxyConfiguration_Port = &sFR7n
+var ProxyConfiguration_Credentials = &s1t5m
+
+var _PublicChannelFilter = &sQo3o
+var _PublicChannelFilter_member = &sHNB8
+
+var _QueryCapacityUnit = &sKKF0
+
+var _QueryId = &sL7cJ
+
+var QueryIdentifiersEnclosingOption = &snTg7
+var QueryIdentifiersEnclosingOption_DOUBLE_QUOTES = &sYRPY
+var QueryIdentifiersEnclosingOption_NONE = &sFsf9
+
+var QueryResultFormat = &sp7DD
+var QueryResultFormat_TABLE = &szMvM
+var QueryResultFormat_TEXT = &sJAs4
+
+var QueryResultItem = &s1Spp
+var QueryResultItem_Id = &sBrB0
+var QueryResultItem_Type = &siYjA
+var QueryResultItem_Format = &sesUC
+var QueryResultItem_AdditionalAttributes = &sC4P5
+var QueryResultItem_DocumentId = &sNgDp
+var QueryResultItem_DocumentTitle = &seGni
+var QueryResultItem_DocumentExcerpt = &sAmeW
+var QueryResultItem_DocumentURI = &s5Xt3
+var QueryResultItem_DocumentAttributes = &s99Bg
+var QueryResultItem_ScoreAttributes = &spwCs
+var QueryResultItem_FeedbackToken = &sWRbH
+var QueryResultItem_TableExcerpt = &syjKp
+var QueryResultItem_CollapsedResultDetail = &stVbk
+
+var _QueryResultItemList = &sj92z
+var _QueryResultItemList_member = &sos6C
+
+var QueryResultType = &sPpXN
+var QueryResultType_DOCUMENT = &sLhyb
+var QueryResultType_QUESTION_ANSWER = &ssOrD
+var QueryResultType_ANSWER = &s8Gzo
+
+var _QuerySuggestionsBlockListId = &sH7ye
+
+var _QuerySuggestionsBlockListName = &snta9
+
+var QuerySuggestionsBlockListStatus = &su32v
+var QuerySuggestionsBlockListStatus_ACTIVE = &shF0c
+var QuerySuggestionsBlockListStatus_CREATING = &sjvEd
+var QuerySuggestionsBlockListStatus_DELETING = &sRPHh
+var QuerySuggestionsBlockListStatus_UPDATING = &sTzgl
+var QuerySuggestionsBlockListStatus_ACTIVE_BUT_UPDATE_FAILED = &sQ7zv
+var QuerySuggestionsBlockListStatus_FAILED = &sU4Mw
+
+var QuerySuggestionsBlockListSummary = &sXCki
+var QuerySuggestionsBlockListSummary_Id = &sBShK
+var QuerySuggestionsBlockListSummary_Name = &snnr8
+var QuerySuggestionsBlockListSummary_Status = &sxJaS
+var QuerySuggestionsBlockListSummary_CreatedAt = &s6Fi1
+var QuerySuggestionsBlockListSummary_UpdatedAt = &sHT7l
+var QuerySuggestionsBlockListSummary_ItemCount = &s9ME4
+
+var _QuerySuggestionsBlockListSummaryItems = &sHqjY
+var _QuerySuggestionsBlockListSummaryItems_member = &sM9pz
+
+var _QuerySuggestionsId = &sCpZE
+
+var QuerySuggestionsStatus = &sakcP
+var QuerySuggestionsStatus_ACTIVE = &syY37
+var QuerySuggestionsStatus_UPDATING = &sZIW8
+
+var _QueryText = &sNtps
+
+var _QueryTextList = &sJaDF
+var _QueryTextList_member = &sC6KW
+
+var QuipConfiguration = &srBcV
+var QuipConfiguration_Domain = &s5u8Q
+var QuipConfiguration_SecretArn = &sGxEN
+var QuipConfiguration_CrawlFileComments = &sT2uB
+var QuipConfiguration_CrawlChatRooms = &sS86G
+var QuipConfiguration_CrawlAttachments = &sUZz8
+var QuipConfiguration_FolderIds = &smlDy
+var QuipConfiguration_ThreadFieldMappings = &ssAuQ
+var QuipConfiguration_MessageFieldMappings = &sxr1N
+var QuipConfiguration_AttachmentFieldMappings = &sgtlO
+var QuipConfiguration_InclusionPatterns = &sAus3
+var QuipConfiguration_ExclusionPatterns = &sXQiy
+var QuipConfiguration_VpcConfiguration = &s3AE1
+
+var ReadAccessType = &sq2vQ
+var ReadAccessType_ALLOW = &sxRWZ
+var ReadAccessType_DENY = &sUL9A
+
+var Relevance = &sE3V2
+var Relevance_Freshness = &sghx2
+var Relevance_Importance = &sGH74
+var Relevance_Duration = &siJT0
+var Relevance_RankOrder = &siGBn
+var Relevance_ValueImportanceMap = &s5TWt
+
+var RelevanceFeedback = &sd4Wn
+var RelevanceFeedback_ResultId = &s59lZ
+var RelevanceFeedback_RelevanceValue = &s0dwA
+
+var _RelevanceFeedbackList = &sindO
+var _RelevanceFeedbackList_member = &sAb2M
+
+var RelevanceType = &sKnXi
+var RelevanceType_RELEVANT = &shwex
+var RelevanceType_NOT_RELEVANT = &sF4A4
+
+var _RepositoryName = &s0SVp
+
+var _RepositoryNames = &sOeH5
+var _RepositoryNames_member = &sl1r0
+
+var ResourceAlreadyExistException = &sgDGo
+var ResourceAlreadyExistException_Message = &sqn0I
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_Message = &sZKgt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceUnavailableException = &sZr70
+var ResourceUnavailableException_Message = &si6KE
+
+var _ResultId = &saAtp
+
+var RetrieveResultItem = &sQi55
+var RetrieveResultItem_Id = &sE4qK
+var RetrieveResultItem_DocumentId = &sx7LM
+var RetrieveResultItem_DocumentTitle = &sfLJo
+var RetrieveResultItem_Content = &sTFjA
+var RetrieveResultItem_DocumentURI = &sRedn
+var RetrieveResultItem_DocumentAttributes = &swJp2
+var RetrieveResultItem_ScoreAttributes = &sXYO2
+
+var _RetrieveResultItemList = &sio45
+var _RetrieveResultItemList_member = &sRaiN
+
+var _RoleArn = &sRsV6
+
+var _S3BucketName = &soY9E
+
+var S3DataSourceConfiguration = &se8ng
+var S3DataSourceConfiguration_BucketName = &snUqY
+var S3DataSourceConfiguration_InclusionPrefixes = &sm3I7
+var S3DataSourceConfiguration_InclusionPatterns = &sQu8T
+var S3DataSourceConfiguration_ExclusionPatterns = &s7rFZ
+var S3DataSourceConfiguration_DocumentsMetadataConfiguration = &sLghz
+var S3DataSourceConfiguration_AccessControlListConfiguration = &s6thL
+
+var _S3ObjectKey = &sTKO7
+
+var S3Path = &slSmG
+var S3Path_Bucket = &sgwJG
+var S3Path_Key = &sgHUz
+
+var SaaSConfiguration = &sCzNw
+var SaaSConfiguration_OrganizationName = &s8r78
+var SaaSConfiguration_HostUrl = &swC7M
+
+var SalesforceChatterFeedConfiguration = &s4pgc
+var SalesforceChatterFeedConfiguration_DocumentDataFieldName = &sG0gJ
+var SalesforceChatterFeedConfiguration_DocumentTitleFieldName = &sKedv
+var SalesforceChatterFeedConfiguration_FieldMappings = &sxkmC
+var SalesforceChatterFeedConfiguration_IncludeFilterTypes = &s2dUl
+
+var SalesforceChatterFeedIncludeFilterType = &sSkSE
+var SalesforceChatterFeedIncludeFilterType_ACTIVE_USER = &sNLY1
+var SalesforceChatterFeedIncludeFilterType_STANDARD_USER = &scSMX
+
+var _SalesforceChatterFeedIncludeFilterTypes = &siCLe
+var _SalesforceChatterFeedIncludeFilterTypes_member = &sCIgp
+
+var SalesforceConfiguration = &st0nq
+var SalesforceConfiguration_ServerUrl = &sbEqL
+var SalesforceConfiguration_SecretArn = &sij6D
+var SalesforceConfiguration_StandardObjectConfigurations = &sxcGl
+var SalesforceConfiguration_KnowledgeArticleConfiguration = &svJvC
+var SalesforceConfiguration_ChatterFeedConfiguration = &sPWEL
+var SalesforceConfiguration_CrawlAttachments = &sJm0d
+var SalesforceConfiguration_StandardObjectAttachmentConfiguration = &s85AV
+var SalesforceConfiguration_IncludeAttachmentFilePatterns = &s6hOd
+var SalesforceConfiguration_ExcludeAttachmentFilePatterns = &sf0vK
+
+var SalesforceCustomKnowledgeArticleTypeConfiguration = &sY7lp
+var SalesforceCustomKnowledgeArticleTypeConfiguration_Name = &sAzSS
+var SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentDataFieldName = &sZRkW
+var SalesforceCustomKnowledgeArticleTypeConfiguration_DocumentTitleFieldName = &s1Rsj
+var SalesforceCustomKnowledgeArticleTypeConfiguration_FieldMappings = &sSH9W
+
+var _SalesforceCustomKnowledgeArticleTypeConfigurationList = &sSksp
+var _SalesforceCustomKnowledgeArticleTypeConfigurationList_member = &s6hYp
+
+var _SalesforceCustomKnowledgeArticleTypeName = &s8cDy
+
+var SalesforceKnowledgeArticleConfiguration = &sUUla
+var SalesforceKnowledgeArticleConfiguration_IncludedStates = &sAWES
+var SalesforceKnowledgeArticleConfiguration_StandardKnowledgeArticleTypeConfiguration = &sB4GM
+var SalesforceKnowledgeArticleConfiguration_CustomKnowledgeArticleTypeConfigurations = &sQbxa
+
+var SalesforceKnowledgeArticleState = &sogAl
+var SalesforceKnowledgeArticleState_DRAFT = &s4x5B
+var SalesforceKnowledgeArticleState_PUBLISHED = &sidlL
+var SalesforceKnowledgeArticleState_ARCHIVED = &sSblS
+
+var _SalesforceKnowledgeArticleStateList = &swvx1
+var _SalesforceKnowledgeArticleStateList_member = &sk0HW
+
+var SalesforceStandardKnowledgeArticleTypeConfiguration = &sRpMQ
+var SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentDataFieldName = &sC199
+var SalesforceStandardKnowledgeArticleTypeConfiguration_DocumentTitleFieldName = &s65GW
+var SalesforceStandardKnowledgeArticleTypeConfiguration_FieldMappings = &s3S9S
+
+var SalesforceStandardObjectAttachmentConfiguration = &srS7M
+var SalesforceStandardObjectAttachmentConfiguration_DocumentTitleFieldName = &sKYQn
+var SalesforceStandardObjectAttachmentConfiguration_FieldMappings = &sXKdS
+
+var SalesforceStandardObjectConfiguration = &sgABe
+var SalesforceStandardObjectConfiguration_Name = &sW9KZ
+var SalesforceStandardObjectConfiguration_DocumentDataFieldName = &slthb
+var SalesforceStandardObjectConfiguration_DocumentTitleFieldName = &sKgok
+var SalesforceStandardObjectConfiguration_FieldMappings = &sxI4C
+
+var _SalesforceStandardObjectConfigurationList = &st0YW
+var _SalesforceStandardObjectConfigurationList_member = &sFGCQ
+
+var SalesforceStandardObjectName = &stOaA
+var SalesforceStandardObjectName_ACCOUNT = &sHYCr
+var SalesforceStandardObjectName_CAMPAIGN = &sIyUm
+var SalesforceStandardObjectName_CASE = &skpHL
+var SalesforceStandardObjectName_CONTACT = &si20u
+var SalesforceStandardObjectName_CONTRACT = &scYWn
+var SalesforceStandardObjectName_DOCUMENT = &sCGHS
+var SalesforceStandardObjectName_GROUP = &sRxaT
+var SalesforceStandardObjectName_IDEA = &sMQ8G
+var SalesforceStandardObjectName_LEAD = &sW5BL
+var SalesforceStandardObjectName_OPPORTUNITY = &sjUsY
+var SalesforceStandardObjectName_PARTNER = &s3bJs
+var SalesforceStandardObjectName_PRICEBOOK = &sD6Nc
+var SalesforceStandardObjectName_PRODUCT = &sHFFj
+var SalesforceStandardObjectName_PROFILE = &sdQiH
+var SalesforceStandardObjectName_SOLUTION = &svvDX
+var SalesforceStandardObjectName_TASK = &sx0G9
+var SalesforceStandardObjectName_USER = &s8NkR
+
+var _ScanSchedule = &sG139
+
+var ScoreAttributes = &sjZWD
+var ScoreAttributes_ScoreConfidence = &sjod0
+
+var ScoreConfidence = &spfKA
+var ScoreConfidence_VERY_HIGH = &swVNN
+var ScoreConfidence_HIGH = &s2hfK
+var ScoreConfidence_MEDIUM = &s7zJ7
+var ScoreConfidence_LOW = &s5IxF
+var ScoreConfidence_NOT_AVAILABLE = &swYVH
+
+var Search = &sV4Ax
+var Search_Facetable = &sRSm2
+var Search_Searchable = &svQew
+var Search_Displayable = &slfuR
+var Search_Sortable = &s73VK
+
+var _SecretArn = &syanT
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var _SeedUrl = &sGnDz
+
+var SeedUrlConfiguration = &sKHdE
+var SeedUrlConfiguration_SeedUrls = &sYLMG
+var SeedUrlConfiguration_WebCrawlerMode = &ssCvy
+
+var _SeedUrlList = &s5fIP
+var _SeedUrlList_member = &sMTLc
+
+var ServerSideEncryptionConfiguration = &sl1hN
+var ServerSideEncryptionConfiguration_KmsKeyId = &smu95
+
+var ServiceNowAuthenticationType = &sYHIW
+var ServiceNowAuthenticationType_HTTP_BASIC = &sl6wV
+var ServiceNowAuthenticationType_OAUTH2 = &sWi0W
+
+var ServiceNowBuildVersionType = &sYO59
+var ServiceNowBuildVersionType_LONDON = &skdWo
+var ServiceNowBuildVersionType_OTHERS = &spnnT
+
+var ServiceNowConfiguration = &sLR1F
+var ServiceNowConfiguration_HostUrl = &sD4RB
+var ServiceNowConfiguration_SecretArn = &sYtaO
+var ServiceNowConfiguration_ServiceNowBuildVersion = &szybg
+var ServiceNowConfiguration_KnowledgeArticleConfiguration = &sRT6B
+var ServiceNowConfiguration_ServiceCatalogConfiguration = &sPCTf
+var ServiceNowConfiguration_AuthenticationType = &sf4OW
+
+var _ServiceNowHostUrl = &sys3y
+
+var ServiceNowKnowledgeArticleConfiguration = &sk5gb
+var ServiceNowKnowledgeArticleConfiguration_CrawlAttachments = &sn7o3
+var ServiceNowKnowledgeArticleConfiguration_IncludeAttachmentFilePatterns = &sULm6
+var ServiceNowKnowledgeArticleConfiguration_ExcludeAttachmentFilePatterns = &sDibz
+var ServiceNowKnowledgeArticleConfiguration_DocumentDataFieldName = &s1oK1
+var ServiceNowKnowledgeArticleConfiguration_DocumentTitleFieldName = &sO81k
+var ServiceNowKnowledgeArticleConfiguration_FieldMappings = &sxGrP
+var ServiceNowKnowledgeArticleConfiguration_FilterQuery = &sOfW2
+
+var _ServiceNowKnowledgeArticleFilterQuery = &sZ896
+
+var ServiceNowServiceCatalogConfiguration = &sH33J
+var ServiceNowServiceCatalogConfiguration_CrawlAttachments = &sCI9F
+var ServiceNowServiceCatalogConfiguration_IncludeAttachmentFilePatterns = &sOwt8
+var ServiceNowServiceCatalogConfiguration_ExcludeAttachmentFilePatterns = &sZo0a
+var ServiceNowServiceCatalogConfiguration_DocumentDataFieldName = &sNwil
+var ServiceNowServiceCatalogConfiguration_DocumentTitleFieldName = &s0AdX
+var ServiceNowServiceCatalogConfiguration_FieldMappings = &sZKvE
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SharedDriveId = &sBhqb
+
+var SharePointConfiguration = &sPAqn
+var SharePointConfiguration_SharePointVersion = &s3Yy8
+var SharePointConfiguration_Urls = &skEmH
+var SharePointConfiguration_SecretArn = &sTXmb
+var SharePointConfiguration_CrawlAttachments = &sMuxL
+var SharePointConfiguration_UseChangeLog = &sMNIw
+var SharePointConfiguration_InclusionPatterns = &sjMbx
+var SharePointConfiguration_ExclusionPatterns = &sNhyw
+var SharePointConfiguration_VpcConfiguration = &s0OjB
+var SharePointConfiguration_FieldMappings = &s07TD
+var SharePointConfiguration_DocumentTitleFieldName = &s1zDk
+var SharePointConfiguration_DisableLocalGroups = &siQEe
+var SharePointConfiguration_SslCertificateS3Path = &sojTl
+var SharePointConfiguration_AuthenticationType = &sFge8
+var SharePointConfiguration_ProxyConfiguration = &sbIE9
+
+var SharePointOnlineAuthenticationType = &sId1p
+var SharePointOnlineAuthenticationType_HTTP_BASIC = &sD8SV
+var SharePointOnlineAuthenticationType_OAUTH2 = &sGnxY
+
+var _SharePointUrlList = &sJbDw
+var _SharePointUrlList_member = &sltGE
+
+var SharePointVersion = &s14uq
+var SharePointVersion_SHAREPOINT_2013 = &sUOzx
+var SharePointVersion_SHAREPOINT_2016 = &s050l
+var SharePointVersion_SHAREPOINT_ONLINE = &sI5A7
+var SharePointVersion_SHAREPOINT_2019 = &sHPnp
+
+var _SinceCrawlDate = &seC0Y
+
+var _SiteId = &sxdGU
+
+var _SiteMap = &slvft
+
+var SiteMapsConfiguration = &suLX3
+var SiteMapsConfiguration_SiteMaps = &satSm
+
+var _SiteMapsList = &sNm6h
+var _SiteMapsList_member = &s8CRF
+
+var _SiteUrl = &spelF
+
+var SlackConfiguration = &sTmS1
+var SlackConfiguration_TeamId = &sWbKA
+var SlackConfiguration_SecretArn = &sPiki
+var SlackConfiguration_VpcConfiguration = &sLA0h
+var SlackConfiguration_SlackEntityList = &sy5HH
+var SlackConfiguration_UseChangeLog = &spb1T
+var SlackConfiguration_CrawlBotMessage = &spVAp
+var SlackConfiguration_ExcludeArchived = &soPcp
+var SlackConfiguration_SinceCrawlDate = &sJq7X
+var SlackConfiguration_LookBackPeriod = &stXt8
+var SlackConfiguration_PrivateChannelFilter = &siPT4
+var SlackConfiguration_PublicChannelFilter = &sxW1M
+var SlackConfiguration_InclusionPatterns = &sk3Md
+var SlackConfiguration_ExclusionPatterns = &sKLxX
+var SlackConfiguration_FieldMappings = &s6SOH
+
+var SlackEntity = &sfKl6
+var SlackEntity_PUBLIC_CHANNEL = &sBJPO
+var SlackEntity_PRIVATE_CHANNEL = &sEtW7
+var SlackEntity_GROUP_MESSAGE = &sJ0tf
+var SlackEntity_DIRECT_MESSAGE = &sIArB
+
+var _SlackEntityList = &sgYry
+var _SlackEntityList_member = &sEm1E
+
+var _SnapshotsDataHeaderFields = &sDsSG
+var _SnapshotsDataHeaderFields_member = &sK5Hl
+
+var _SnapshotsDataRecord = &sJwTe
+var _SnapshotsDataRecord_member = &soaJ3
+
+var _SnapshotsDataRecords = &s2rst
+var _SnapshotsDataRecords_member = &sa2Hn
+
+var SortingConfiguration = &sJBCx
+var SortingConfiguration_DocumentAttributeKey = &saji3
+var SortingConfiguration_SortOrder = &stEqY
+
+var _SortingConfigurationList = &sH49x
+var _SortingConfigurationList_member = &s9vOs
+
+var SortOrder = &sUAS0
+var SortOrder_DESC = &saJgr
+var SortOrder_ASC = &sP1y3
+
+var SourceDocument = &sT8A9
+var SourceDocument_DocumentId = &snDHF
+var SourceDocument_SuggestionAttributes = &sZy9y
+var SourceDocument_AdditionalAttributes = &sw1Qd
+
+var _SourceDocuments = &safiB
+var _SourceDocuments_member = &shv78
+
+var SpellCorrectedQuery = &slqGG
+var SpellCorrectedQuery_SuggestedQueryText = &sl2az
+var SpellCorrectedQuery_Corrections = &sP3nV
+
+var _SpellCorrectedQueryList = &sfpIc
+var _SpellCorrectedQueryList_member = &srH72
+
+var SpellCorrectionConfiguration = &sZmJz
+var SpellCorrectionConfiguration_IncludeQuerySpellCheckSuggestions = &szNRE
+
+var SqlConfiguration = &s8rU5
+var SqlConfiguration_QueryIdentifiersEnclosingOption = &srZMX
+
+var Status = &sc8Ol
+var Status_DocumentId = &skrZ7
+var Status_DocumentStatus = &sHxju
+var Status_FailureCode = &sC8P4
+var Status_FailureReason = &sHg8t
+
+var _StorageCapacityUnit = &s1GyZ
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SubnetId = &speDF
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var SuggestableConfig = &sBPgo
+var SuggestableConfig_AttributeName = &skr0n
+var SuggestableConfig_Suggestable = &s2bGT
+
+var _SuggestableConfigList = &skP2C
+var _SuggestableConfigList_member = &sfFz2
+
+var _SuggestedQueryText = &sHtBZ
+
+var Suggestion = &sxS2y
+var Suggestion_Id = &shed5
+var Suggestion_Value = &sCZ3E
+var Suggestion_SourceDocuments = &sT3t4
+
+var SuggestionHighlight = &sH0md
+var SuggestionHighlight_BeginOffset = &s0nYL
+var SuggestionHighlight_EndOffset = &swAEq
+
+var _SuggestionHighlightList = &s2SqA
+var _SuggestionHighlightList_member = &sGUCS
+
+var _SuggestionList = &seroO
+var _SuggestionList_member = &srdoZ
+
+var _SuggestionQueryText = &sMFEq
+
+var SuggestionTextWithHighlights = &sLxb3
+var SuggestionTextWithHighlights_Text = &sKAqF
+var SuggestionTextWithHighlights_Highlights = &seW59
+
+var SuggestionType = &svTFm
+var SuggestionType_QUERY = &sSGd3
+var SuggestionType_DOCUMENT_ATTRIBUTES = &s8ltE
+
+var _SuggestionTypes = &sSAP5
+var _SuggestionTypes_member = &sBee3
+
+var SuggestionValue = &sg1q0
+var SuggestionValue_Text = &smU9f
+
+var TableCell = &sIbQ1
+var TableCell_Value = &sPqFP
+var TableCell_TopAnswer = &s6M2V
+var TableCell_Highlighted = &sZ3ZZ
+var TableCell_Header = &sCX14
+
+var _TableCellList = &snj0C
+var _TableCellList_member = &s63xt
+
+var TableExcerpt = &suWhO
+var TableExcerpt_Rows = &skqp8
+var TableExcerpt_TotalNumberOfRows = &sPfai
+
+var _TableName = &sOEXD
+
+var TableRow = &sfckL
+var TableRow_Cells = &spuN3
+
+var _TableRowList = &sSC6i
+var _TableRowList_member = &syJT3
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TeamId = &sszvY
+
+var _Template = &sXn3Y
+
+var TemplateConfiguration = &smVpp
+var TemplateConfiguration_Template = &szkL8
+
+var _TenantDomain = &sjwuo
+
+var TextDocumentStatistics = &sampg
+var TextDocumentStatistics_IndexedTextDocumentsCount = &sOOrx
+var TextDocumentStatistics_IndexedTextBytes = &stiSy
+
+var TextWithHighlights = &sAMni
+var TextWithHighlights_Text = &sMLR8
+var TextWithHighlights_Highlights = &sQKhV
+
+var _ThesaurusId = &syb7y
+
+var _ThesaurusName = &sFQ6v
+
+var ThesaurusStatus = &sfoGw
+var ThesaurusStatus_CREATING = &snQGY
+var ThesaurusStatus_ACTIVE = &s1w5M
+var ThesaurusStatus_DELETING = &sdCin
+var ThesaurusStatus_UPDATING = &srquL
+var ThesaurusStatus_ACTIVE_BUT_UPDATE_FAILED = &sYAZa
+var ThesaurusStatus_FAILED = &sCcQl
+
+var ThesaurusSummary = &sfrir
+var ThesaurusSummary_Id = &scmXT
+var ThesaurusSummary_Name = &sXRnk
+var ThesaurusSummary_Status = &sBKxZ
+var ThesaurusSummary_CreatedAt = &s4SLL
+var ThesaurusSummary_UpdatedAt = &stOML
+
+var _ThesaurusSummaryItems = &sDLMZ
+var _ThesaurusSummaryItems_member = &sYrqC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TimeRange = &soAhg
+var TimeRange_StartTime = &s2q0m
+var TimeRange_EndTime = &s4qc6
+
+var _Timestamp = &snIVj
+
+var _Title = &sD9wj
+
+var _Token = &su3R1
+
+var _TopDocumentAttributeValueCountPairsSize = &skADP
+
+var Type = &s3d0L
+var Type_SAAS = &sQRap
+var Type_ON_PREMISE = &s82pt
+
+var _Url = &s0vDA
+
+var Urls = &sQ0ES
+var Urls_SeedUrlConfiguration = &sSViz
+var Urls_SiteMapsConfiguration = &skOpl
+
+var _UserAccount = &smVl9
+
+var UserContext = &s85r6
+var UserContext_Token = &sYnjs
+var UserContext_UserId = &scB8m
+var UserContext_Groups = &sADHF
+var UserContext_DataSourceGroups = &s2oKB
+
+var UserContextPolicy = &sBZPe
+var UserContextPolicy_ATTRIBUTE_FILTER = &sBnpe
+var UserContextPolicy_USER_TOKEN = &sHwgP
+
+var UserGroupResolutionConfiguration = &sCzTq
+var UserGroupResolutionConfiguration_UserGroupResolutionMode = &sBJvU
+
+var UserGroupResolutionMode = &saPQX
+var UserGroupResolutionMode_AWS_SSO = &sz1WG
+var UserGroupResolutionMode_NONE = &smfzW
+
+var _UserId = &sS4SE
+
+var UserIdentityConfiguration = &sRgrO
+var UserIdentityConfiguration_IdentityAttributeName = &sgUxr
+
+var _UserNameAttributeField = &s4N6a
+
+var UserTokenConfiguration = &sBPpH
+var UserTokenConfiguration_JwtTokenTypeConfiguration = &soDdz
+var UserTokenConfiguration_JsonTokenTypeConfiguration = &sTWBb
+
+var _UserTokenConfigurationList = &sdXz1
+var _UserTokenConfigurationList_member = &snXNF
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _ValueImportanceMap = &sStyO
+var _ValueImportanceMap_key = &shG2q
+var _ValueImportanceMap_value = &sKUZJ
+
+var _ValueImportanceMapKey = &sELXO
+
+var _VisitorId = &sGIww
+
+var _VpcSecurityGroupId = &s5uzV
+
+var Warning = &sLbjY
+var Warning_Message = &sedoJ
+var Warning_Code = &s6PDN
+
+var WarningCode = &sWfHK
+var WarningCode_QUERY_LANGUAGE_INVALID_SYNTAX = &sCihy
+
+var _WarningList = &sB0PS
+var _WarningList_member = &si9dK
+
+var _WarningMessage = &shJVb
+
+var WebCrawlerConfiguration = &sTpgb
+var WebCrawlerConfiguration_Urls = &sER8Z
+var WebCrawlerConfiguration_CrawlDepth = &sCj87
+var WebCrawlerConfiguration_MaxLinksPerPage = &sXWrP
+var WebCrawlerConfiguration_MaxContentSizePerPageInMegaBytes = &stnKo
+var WebCrawlerConfiguration_MaxUrlsPerMinuteCrawlRate = &smOze
+var WebCrawlerConfiguration_UrlInclusionPatterns = &sbS8l
+var WebCrawlerConfiguration_UrlExclusionPatterns = &syTFT
+var WebCrawlerConfiguration_ProxyConfiguration = &scixk
+var WebCrawlerConfiguration_AuthenticationConfiguration = &sqeH2
+
+var WebCrawlerMode = &sIwMs
+var WebCrawlerMode_HOST_ONLY = &sSucj
+var WebCrawlerMode_SUBDOMAINS = &sTODV
+var WebCrawlerMode_EVERYTHING = &snb6i
+
+var WorkDocsConfiguration = &sgunl
+var WorkDocsConfiguration_OrganizationId = &skbvr
+var WorkDocsConfiguration_CrawlComments = &soHG1
+var WorkDocsConfiguration_UseChangeLog = &sEydj
+var WorkDocsConfiguration_InclusionPatterns = &s7abj
+var WorkDocsConfiguration_ExclusionPatterns = &sqaqv
+var WorkDocsConfiguration_FieldMappings = &sSUyr
+
+var AssociateEntitiesToExperienceRequest = &saEeR
+var AssociateEntitiesToExperienceRequest_Id = &sjXDy
+var AssociateEntitiesToExperienceRequest_IndexId = &sZqK9
+var AssociateEntitiesToExperienceRequest_EntityList = &s4f6s
+
+var AssociateEntitiesToExperienceResponse = &sMBno
+var AssociateEntitiesToExperienceResponse_FailedEntityList = &skbWU
+
+var AssociatePersonasToEntitiesRequest = &sLEcQ
+var AssociatePersonasToEntitiesRequest_Id = &s97wL
+var AssociatePersonasToEntitiesRequest_IndexId = &sQ0cR
+var AssociatePersonasToEntitiesRequest_Personas = &sJsy7
+
+var AssociatePersonasToEntitiesResponse = &sm9VU
+var AssociatePersonasToEntitiesResponse_FailedEntityList = &sWyc2
+
+var BatchDeleteDocumentRequest = &stL7o
+var BatchDeleteDocumentRequest_IndexId = &stqYW
+var BatchDeleteDocumentRequest_DocumentIdList = &sP7pV
+var BatchDeleteDocumentRequest_DataSourceSyncJobMetricTarget = &s5cEa
+
+var BatchDeleteDocumentResponse = &sD0vh
+var BatchDeleteDocumentResponse_FailedDocuments = &s7x7y
+
+var BatchDeleteFeaturedResultsSetRequest = &sTr5h
+var BatchDeleteFeaturedResultsSetRequest_IndexId = &s0yNp
+var BatchDeleteFeaturedResultsSetRequest_FeaturedResultsSetIds = &sfPSr
+
+var BatchDeleteFeaturedResultsSetResponse = &sjnPr
+var BatchDeleteFeaturedResultsSetResponse_Errors = &sjXj2
+
+var BatchGetDocumentStatusRequest = &sa6WO
+var BatchGetDocumentStatusRequest_IndexId = &saAo7
+var BatchGetDocumentStatusRequest_DocumentInfoList = &sLIxW
+
+var BatchGetDocumentStatusResponse = &ssK1r
+var BatchGetDocumentStatusResponse_Errors = &sAZ2N
+var BatchGetDocumentStatusResponse_DocumentStatusList = &s3Gqr
+
+var BatchPutDocumentRequest = &s967j
+var BatchPutDocumentRequest_IndexId = &sLPpb
+var BatchPutDocumentRequest_RoleArn = &s6WJi
+var BatchPutDocumentRequest_Documents = &syHaf
+var BatchPutDocumentRequest_CustomDocumentEnrichmentConfiguration = &sb1al
+
+var BatchPutDocumentResponse = &snUjw
+var BatchPutDocumentResponse_FailedDocuments = &stEjr
+
+var ClearQuerySuggestionsRequest = &s4dkT
+var ClearQuerySuggestionsRequest_IndexId = &s066h
+
+var CreateAccessControlConfigurationRequest = &srhDb
+var CreateAccessControlConfigurationRequest_IndexId = &skO1t
+var CreateAccessControlConfigurationRequest_Name = &s6non
+var CreateAccessControlConfigurationRequest_Description = &so360
+var CreateAccessControlConfigurationRequest_AccessControlList = &sh7Au
+var CreateAccessControlConfigurationRequest_HierarchicalAccessControlList = &sv89h
+var CreateAccessControlConfigurationRequest_ClientToken = &sF4df
+
+var CreateAccessControlConfigurationResponse = &sab31
+var CreateAccessControlConfigurationResponse_Id = &sbdS4
+
+var CreateDataSourceRequest = &sGVXi
+var CreateDataSourceRequest_Name = &sGcfq
+var CreateDataSourceRequest_IndexId = &s3BqZ
+var CreateDataSourceRequest_Type = &s1gsR
+var CreateDataSourceRequest_Configuration = &sIt4i
+var CreateDataSourceRequest_VpcConfiguration = &sEYA3
+var CreateDataSourceRequest_Description = &sLOb7
+var CreateDataSourceRequest_Schedule = &scTQ4
+var CreateDataSourceRequest_RoleArn = &srC0B
+var CreateDataSourceRequest_Tags = &sJm72
+var CreateDataSourceRequest_ClientToken = &sAbN4
+var CreateDataSourceRequest_LanguageCode = &s96JN
+var CreateDataSourceRequest_CustomDocumentEnrichmentConfiguration = &sFmsG
+
+var CreateDataSourceResponse = &sXGAI
+var CreateDataSourceResponse_Id = &swqx4
+
+var CreateExperienceRequest = &sbq2M
+var CreateExperienceRequest_Name = &sqaLK
+var CreateExperienceRequest_IndexId = &stTPZ
+var CreateExperienceRequest_RoleArn = &s5Qpg
+var CreateExperienceRequest_Configuration = &sH3mn
+var CreateExperienceRequest_Description = &sl9mv
+var CreateExperienceRequest_ClientToken = &sSkL0
+
+var CreateExperienceResponse = &soLew
+var CreateExperienceResponse_Id = &s0Xg4
+
+var CreateFaqRequest = &s4vMG
+var CreateFaqRequest_IndexId = &swoKV
+var CreateFaqRequest_Name = &sQrla
+var CreateFaqRequest_Description = &sz3oY
+var CreateFaqRequest_S3Path = &ssXT8
+var CreateFaqRequest_RoleArn = &sd2uA
+var CreateFaqRequest_Tags = &stqdt
+var CreateFaqRequest_FileFormat = &sMAvl
+var CreateFaqRequest_ClientToken = &sACLm
+var CreateFaqRequest_LanguageCode = &sWIm0
+
+var CreateFaqResponse = &sPiem
+var CreateFaqResponse_Id = &sBw8I
+
+var CreateFeaturedResultsSetRequest = &sNjor
+var CreateFeaturedResultsSetRequest_IndexId = &s32Ei
+var CreateFeaturedResultsSetRequest_FeaturedResultsSetName = &sGukT
+var CreateFeaturedResultsSetRequest_Description = &sucgC
+var CreateFeaturedResultsSetRequest_ClientToken = &sdszp
+var CreateFeaturedResultsSetRequest_Status = &s17kL
+var CreateFeaturedResultsSetRequest_QueryTexts = &scoSv
+var CreateFeaturedResultsSetRequest_FeaturedDocuments = &s2Ooy
+var CreateFeaturedResultsSetRequest_Tags = &sFrPP
+
+var CreateFeaturedResultsSetResponse = &sOBYM
+var CreateFeaturedResultsSetResponse_FeaturedResultsSet = &szUqw
+
+var CreateIndexRequest = &stwiM
+var CreateIndexRequest_Name = &s4hGx
+var CreateIndexRequest_Edition = &sFQIZ
+var CreateIndexRequest_RoleArn = &sQbFT
+var CreateIndexRequest_ServerSideEncryptionConfiguration = &s6My5
+var CreateIndexRequest_Description = &s7zux
+var CreateIndexRequest_ClientToken = &s8GVC
+var CreateIndexRequest_Tags = &sc8Me
+var CreateIndexRequest_UserTokenConfigurations = &suOms
+var CreateIndexRequest_UserContextPolicy = &shCKY
+var CreateIndexRequest_UserGroupResolutionConfiguration = &saBIq
+
+var CreateIndexResponse = &sePCL
+var CreateIndexResponse_Id = &sFGaY
+
+var CreateQuerySuggestionsBlockListRequest = &sC4Q3
+var CreateQuerySuggestionsBlockListRequest_IndexId = &s0Mts
+var CreateQuerySuggestionsBlockListRequest_Name = &sHLTj
+var CreateQuerySuggestionsBlockListRequest_Description = &sxXVX
+var CreateQuerySuggestionsBlockListRequest_SourceS3Path = &sO0nZ
+var CreateQuerySuggestionsBlockListRequest_ClientToken = &srm4A
+var CreateQuerySuggestionsBlockListRequest_RoleArn = &sF4Wd
+var CreateQuerySuggestionsBlockListRequest_Tags = &sO4pW
+
+var CreateQuerySuggestionsBlockListResponse = &sluW7
+var CreateQuerySuggestionsBlockListResponse_Id = &szjSo
+
+var CreateThesaurusRequest = &sPhUD
+var CreateThesaurusRequest_IndexId = &s029Q
+var CreateThesaurusRequest_Name = &sbS9S
+var CreateThesaurusRequest_Description = &sQpnS
+var CreateThesaurusRequest_RoleArn = &sOZ9X
+var CreateThesaurusRequest_Tags = &sTPQ8
+var CreateThesaurusRequest_SourceS3Path = &spn0F
+var CreateThesaurusRequest_ClientToken = &sVUtU
+
+var CreateThesaurusResponse = &stYmo
+var CreateThesaurusResponse_Id = &s9peh
+
+var DeleteAccessControlConfigurationRequest = &s5Zlq
+var DeleteAccessControlConfigurationRequest_IndexId = &snrKp
+var DeleteAccessControlConfigurationRequest_Id = &swpoQ
+
+var DeleteAccessControlConfigurationResponse = &sFcuK
+
+var DeleteDataSourceRequest = &sqCrS
+var DeleteDataSourceRequest_Id = &so098
+var DeleteDataSourceRequest_IndexId = &ssprS
+
+var DeleteExperienceRequest = &scKzc
+var DeleteExperienceRequest_Id = &sJ44S
+var DeleteExperienceRequest_IndexId = &syZAb
+
+var DeleteExperienceResponse = &sIF1Y
+
+var DeleteFaqRequest = &st3jd
+var DeleteFaqRequest_Id = &sxVd9
+var DeleteFaqRequest_IndexId = &siFGt
+
+var DeleteIndexRequest = &s2mF4
+var DeleteIndexRequest_Id = &szBii
+
+var DeletePrincipalMappingRequest = &sREHw
+var DeletePrincipalMappingRequest_IndexId = &sLum1
+var DeletePrincipalMappingRequest_DataSourceId = &sP7rP
+var DeletePrincipalMappingRequest_GroupId = &s4wwU
+var DeletePrincipalMappingRequest_OrderingId = &s2vpI
+
+var DeleteQuerySuggestionsBlockListRequest = &s4yFB
+var DeleteQuerySuggestionsBlockListRequest_IndexId = &sc2Qg
+var DeleteQuerySuggestionsBlockListRequest_Id = &sD2OG
+
+var DeleteThesaurusRequest = &swsFc
+var DeleteThesaurusRequest_Id = &sAyVr
+var DeleteThesaurusRequest_IndexId = &sqdbd
+
+var DescribeAccessControlConfigurationRequest = &sEyhd
+var DescribeAccessControlConfigurationRequest_IndexId = &sr7Fd
+var DescribeAccessControlConfigurationRequest_Id = &sAMJ4
+
+var DescribeAccessControlConfigurationResponse = &s5qCj
+var DescribeAccessControlConfigurationResponse_Name = &s2D64
+var DescribeAccessControlConfigurationResponse_Description = &saaYF
+var DescribeAccessControlConfigurationResponse_ErrorMessage = &svbnu
+var DescribeAccessControlConfigurationResponse_AccessControlList = &sK2vz
+var DescribeAccessControlConfigurationResponse_HierarchicalAccessControlList = &s6JTO
+
+var DescribeDataSourceRequest = &sK7Xt
+var DescribeDataSourceRequest_Id = &s5e5Y
+var DescribeDataSourceRequest_IndexId = &sx0bo
+
+var DescribeDataSourceResponse = &sxKuy
+var DescribeDataSourceResponse_Id = &sQwHW
+var DescribeDataSourceResponse_IndexId = &syZ3s
+var DescribeDataSourceResponse_Name = &s5jJ4
+var DescribeDataSourceResponse_Type = &sxpvX
+var DescribeDataSourceResponse_Configuration = &sXk5I
+var DescribeDataSourceResponse_VpcConfiguration = &sasbB
+var DescribeDataSourceResponse_CreatedAt = &sfVwb
+var DescribeDataSourceResponse_UpdatedAt = &sn2g8
+var DescribeDataSourceResponse_Description = &smfK4
+var DescribeDataSourceResponse_Status = &sFqPL
+var DescribeDataSourceResponse_Schedule = &svAI2
+var DescribeDataSourceResponse_RoleArn = &s1Foc
+var DescribeDataSourceResponse_ErrorMessage = &sidbM
+var DescribeDataSourceResponse_LanguageCode = &sUteu
+var DescribeDataSourceResponse_CustomDocumentEnrichmentConfiguration = &sLgfe
+
+var DescribeExperienceRequest = &shNQN
+var DescribeExperienceRequest_Id = &sPvPN
+var DescribeExperienceRequest_IndexId = &sajjZ
+
+var DescribeExperienceResponse = &sPnEl
+var DescribeExperienceResponse_Id = &su9ix
+var DescribeExperienceResponse_IndexId = &s4A7m
+var DescribeExperienceResponse_Name = &sAPDk
+var DescribeExperienceResponse_Endpoints = &sK4gy
+var DescribeExperienceResponse_Configuration = &s18aT
+var DescribeExperienceResponse_CreatedAt = &sc4qH
+var DescribeExperienceResponse_UpdatedAt = &stcsw
+var DescribeExperienceResponse_Description = &s31qF
+var DescribeExperienceResponse_Status = &smV89
+var DescribeExperienceResponse_RoleArn = &sbzRU
+var DescribeExperienceResponse_ErrorMessage = &sykef
+
+var DescribeFaqRequest = &svKia
+var DescribeFaqRequest_Id = &s6jkA
+var DescribeFaqRequest_IndexId = &s62bj
+
+var DescribeFaqResponse = &sW8hf
+var DescribeFaqResponse_Id = &swpfj
+var DescribeFaqResponse_IndexId = &sVFbK
+var DescribeFaqResponse_Name = &sutuO
+var DescribeFaqResponse_Description = &szJX5
+var DescribeFaqResponse_CreatedAt = &sfa6m
+var DescribeFaqResponse_UpdatedAt = &s5Zl4
+var DescribeFaqResponse_S3Path = &sTWRF
+var DescribeFaqResponse_Status = &sfvho
+var DescribeFaqResponse_RoleArn = &sG5k5
+var DescribeFaqResponse_ErrorMessage = &sexFD
+var DescribeFaqResponse_FileFormat = &s7APn
+var DescribeFaqResponse_LanguageCode = &skfkD
+
+var DescribeFeaturedResultsSetRequest = &sL61j
+var DescribeFeaturedResultsSetRequest_IndexId = &s1tPn
+var DescribeFeaturedResultsSetRequest_FeaturedResultsSetId = &shMM0
+
+var DescribeFeaturedResultsSetResponse = &snrV1
+var DescribeFeaturedResultsSetResponse_FeaturedResultsSetId = &sELAA
+var DescribeFeaturedResultsSetResponse_FeaturedResultsSetName = &slHr4
+var DescribeFeaturedResultsSetResponse_Description = &smPUj
+var DescribeFeaturedResultsSetResponse_Status = &s7jvf
+var DescribeFeaturedResultsSetResponse_QueryTexts = &sjTgK
+var DescribeFeaturedResultsSetResponse_FeaturedDocumentsWithMetadata = &sgPC7
+var DescribeFeaturedResultsSetResponse_FeaturedDocumentsMissing = &ssI00
+var DescribeFeaturedResultsSetResponse_LastUpdatedTimestamp = &sknMB
+var DescribeFeaturedResultsSetResponse_CreationTimestamp = &s1xAZ
+
+var DescribeIndexRequest = &sBvVj
+var DescribeIndexRequest_Id = &s7A6R
+
+var DescribeIndexResponse = &sV2u1
+var DescribeIndexResponse_Name = &sdYzv
+var DescribeIndexResponse_Id = &sGlLU
+var DescribeIndexResponse_Edition = &sTk5S
+var DescribeIndexResponse_RoleArn = &sGMD7
+var DescribeIndexResponse_ServerSideEncryptionConfiguration = &s4bT2
+var DescribeIndexResponse_Status = &sbu8m
+var DescribeIndexResponse_Description = &sgma0
+var DescribeIndexResponse_CreatedAt = &sA3Q9
+var DescribeIndexResponse_UpdatedAt = &sekws
+var DescribeIndexResponse_DocumentMetadataConfigurations = &sXkIe
+var DescribeIndexResponse_IndexStatistics = &svuaa
+var DescribeIndexResponse_ErrorMessage = &sqc63
+var DescribeIndexResponse_CapacityUnits = &shcdM
+var DescribeIndexResponse_UserTokenConfigurations = &s3X4j
+var DescribeIndexResponse_UserContextPolicy = &s5lc6
+var DescribeIndexResponse_UserGroupResolutionConfiguration = &sUmSM
+
+var DescribePrincipalMappingRequest = &sQwx3
+var DescribePrincipalMappingRequest_IndexId = &siO1A
+var DescribePrincipalMappingRequest_DataSourceId = &sEAns
+var DescribePrincipalMappingRequest_GroupId = &s4FdL
+
+var DescribePrincipalMappingResponse = &srTKm
+var DescribePrincipalMappingResponse_IndexId = &s3EVz
+var DescribePrincipalMappingResponse_DataSourceId = &sJ753
+var DescribePrincipalMappingResponse_GroupId = &sXrz4
+var DescribePrincipalMappingResponse_GroupOrderingIdSummaries = &sET6G
+
+var DescribeQuerySuggestionsBlockListRequest = &sTKZY
+var DescribeQuerySuggestionsBlockListRequest_IndexId = &sHzUj
+var DescribeQuerySuggestionsBlockListRequest_Id = &svwpW
+
+var DescribeQuerySuggestionsBlockListResponse = &suNjU
+var DescribeQuerySuggestionsBlockListResponse_IndexId = &sMKvJ
+var DescribeQuerySuggestionsBlockListResponse_Id = &sKlJb
+var DescribeQuerySuggestionsBlockListResponse_Name = &sIuu1
+var DescribeQuerySuggestionsBlockListResponse_Description = &sTZWv
+var DescribeQuerySuggestionsBlockListResponse_Status = &sG0oe
+var DescribeQuerySuggestionsBlockListResponse_ErrorMessage = &sINpi
+var DescribeQuerySuggestionsBlockListResponse_CreatedAt = &s233M
+var DescribeQuerySuggestionsBlockListResponse_UpdatedAt = &ss45t
+var DescribeQuerySuggestionsBlockListResponse_SourceS3Path = &si6Xz
+var DescribeQuerySuggestionsBlockListResponse_ItemCount = &sPJ9v
+var DescribeQuerySuggestionsBlockListResponse_FileSizeBytes = &swojX
+var DescribeQuerySuggestionsBlockListResponse_RoleArn = &sHRBz
+
+var DescribeQuerySuggestionsConfigRequest = &shVGf
+var DescribeQuerySuggestionsConfigRequest_IndexId = &s4oXX
+
+var DescribeQuerySuggestionsConfigResponse = &s9GUe
+var DescribeQuerySuggestionsConfigResponse_Mode = &sAcDw
+var DescribeQuerySuggestionsConfigResponse_Status = &sVijX
+var DescribeQuerySuggestionsConfigResponse_QueryLogLookBackWindowInDays = &sWZ31
+var DescribeQuerySuggestionsConfigResponse_IncludeQueriesWithoutUserInformation = &skATd
+var DescribeQuerySuggestionsConfigResponse_MinimumNumberOfQueryingUsers = &s7Qgb
+var DescribeQuerySuggestionsConfigResponse_MinimumQueryCount = &sbzef
+var DescribeQuerySuggestionsConfigResponse_LastSuggestionsBuildTime = &svbHR
+var DescribeQuerySuggestionsConfigResponse_LastClearTime = &sajX9
+var DescribeQuerySuggestionsConfigResponse_TotalSuggestionsCount = &shGsS
+var DescribeQuerySuggestionsConfigResponse_AttributeSuggestionsConfig = &s5970
+
+var DescribeThesaurusRequest = &s58Z6
+var DescribeThesaurusRequest_Id = &se30n
+var DescribeThesaurusRequest_IndexId = &sUY6Q
+
+var DescribeThesaurusResponse = &swKU2
+var DescribeThesaurusResponse_Id = &s0Yx1
+var DescribeThesaurusResponse_IndexId = &saeA5
+var DescribeThesaurusResponse_Name = &s0f7E
+var DescribeThesaurusResponse_Description = &sbPVG
+var DescribeThesaurusResponse_Status = &sF7Gp
+var DescribeThesaurusResponse_ErrorMessage = &snQfJ
+var DescribeThesaurusResponse_CreatedAt = &sI8YJ
+var DescribeThesaurusResponse_UpdatedAt = &sdCha
+var DescribeThesaurusResponse_RoleArn = &sri0q
+var DescribeThesaurusResponse_SourceS3Path = &sPlet
+var DescribeThesaurusResponse_FileSizeBytes = &srafx
+var DescribeThesaurusResponse_TermCount = &sfqdA
+var DescribeThesaurusResponse_SynonymRuleCount = &sAP5Y
+
+var DisassociateEntitiesFromExperienceRequest = &sfPtB
+var DisassociateEntitiesFromExperienceRequest_Id = &s87Es
+var DisassociateEntitiesFromExperienceRequest_IndexId = &sDC8c
+var DisassociateEntitiesFromExperienceRequest_EntityList = &sVwjR
+
+var DisassociateEntitiesFromExperienceResponse = &sDR4D
+var DisassociateEntitiesFromExperienceResponse_FailedEntityList = &sY9bM
+
+var DisassociatePersonasFromEntitiesRequest = &svtrg
+var DisassociatePersonasFromEntitiesRequest_Id = &s6wsW
+var DisassociatePersonasFromEntitiesRequest_IndexId = &sEQaH
+var DisassociatePersonasFromEntitiesRequest_EntityIds = &sTXIl
+
+var DisassociatePersonasFromEntitiesResponse = &s55rL
+var DisassociatePersonasFromEntitiesResponse_FailedEntityList = &sefMT
+
+var GetQuerySuggestionsRequest = &sfcPm
+var GetQuerySuggestionsRequest_IndexId = &sv9yp
+var GetQuerySuggestionsRequest_QueryText = &sREPj
+var GetQuerySuggestionsRequest_MaxSuggestionsCount = &sbHmG
+var GetQuerySuggestionsRequest_SuggestionTypes = &sPNW5
+var GetQuerySuggestionsRequest_AttributeSuggestionsConfig = &sZ9Ru
+
+var GetQuerySuggestionsResponse = &sJNW3
+var GetQuerySuggestionsResponse_QuerySuggestionsId = &sOPXP
+var GetQuerySuggestionsResponse_Suggestions = &s3Yvo
+
+var GetSnapshotsRequest = &sfrHg
+var GetSnapshotsRequest_IndexId = &sE9Wp
+var GetSnapshotsRequest_Interval = &s7RW4
+var GetSnapshotsRequest_MetricType = &snJDw
+var GetSnapshotsRequest_NextToken = &svBwU
+var GetSnapshotsRequest_MaxResults = &sC1G8
+
+var GetSnapshotsResponse = &suhA9
+var GetSnapshotsResponse_SnapShotTimeFilter = &s86Ta
+var GetSnapshotsResponse_SnapshotsDataHeader = &sY2Cn
+var GetSnapshotsResponse_SnapshotsData = &sROBi
+var GetSnapshotsResponse_NextToken = &sN7oK
+
+var ListAccessControlConfigurationsRequest = &sEeLA
+var ListAccessControlConfigurationsRequest_IndexId = &stJ4f
+var ListAccessControlConfigurationsRequest_NextToken = &sUGkU
+var ListAccessControlConfigurationsRequest_MaxResults = &sYHmv
+
+var ListAccessControlConfigurationsResponse = &s7Sj9
+var ListAccessControlConfigurationsResponse_NextToken = &sFssC
+var ListAccessControlConfigurationsResponse_AccessControlConfigurations = &so1M9
+
+var ListDataSourcesRequest = &sG6ff
+var ListDataSourcesRequest_IndexId = &smGb4
+var ListDataSourcesRequest_NextToken = &spmaO
+var ListDataSourcesRequest_MaxResults = &sttd6
+
+var ListDataSourcesResponse = &suCoS
+var ListDataSourcesResponse_SummaryItems = &sqcOE
+var ListDataSourcesResponse_NextToken = &szlxk
+
+var ListDataSourceSyncJobsRequest = &saE8M
+var ListDataSourceSyncJobsRequest_Id = &sg7yX
+var ListDataSourceSyncJobsRequest_IndexId = &stDNL
+var ListDataSourceSyncJobsRequest_NextToken = &sZFkC
+var ListDataSourceSyncJobsRequest_MaxResults = &ssKVr
+var ListDataSourceSyncJobsRequest_StartTimeFilter = &sn6BR
+var ListDataSourceSyncJobsRequest_StatusFilter = &swtsf
+
+var ListDataSourceSyncJobsResponse = &sSaf8
+var ListDataSourceSyncJobsResponse_History = &snyAt
+var ListDataSourceSyncJobsResponse_NextToken = &sxWVI
+
+var ListEntityPersonasRequest = &s0Fh2
+var ListEntityPersonasRequest_Id = &sLVpZ
+var ListEntityPersonasRequest_IndexId = &sYYmT
+var ListEntityPersonasRequest_NextToken = &s4tQ9
+var ListEntityPersonasRequest_MaxResults = &sXq5T
+
+var ListEntityPersonasResponse = &s2iLA
+var ListEntityPersonasResponse_SummaryItems = &scOdB
+var ListEntityPersonasResponse_NextToken = &sgdnz
+
+var ListExperienceEntitiesRequest = &swxf4
+var ListExperienceEntitiesRequest_Id = &sUzRF
+var ListExperienceEntitiesRequest_IndexId = &sJzbP
+var ListExperienceEntitiesRequest_NextToken = &sC8Le
+
+var ListExperienceEntitiesResponse = &swk4u
+var ListExperienceEntitiesResponse_SummaryItems = &sMhd0
+var ListExperienceEntitiesResponse_NextToken = &sl7XM
+
+var ListExperiencesRequest = &s0iPe
+var ListExperiencesRequest_IndexId = &sYxIx
+var ListExperiencesRequest_NextToken = &s7jwV
+var ListExperiencesRequest_MaxResults = &s7KZa
+
+var ListExperiencesResponse = &sTjFx
+var ListExperiencesResponse_SummaryItems = &szslr
+var ListExperiencesResponse_NextToken = &sp7h6
+
+var ListFaqsRequest = &s1ZOi
+var ListFaqsRequest_IndexId = &sT7nF
+var ListFaqsRequest_NextToken = &s8BSk
+var ListFaqsRequest_MaxResults = &sMjrg
+
+var ListFaqsResponse = &sSVHC
+var ListFaqsResponse_NextToken = &sm6Vu
+var ListFaqsResponse_FaqSummaryItems = &s061K
+
+var ListFeaturedResultsSetsRequest = &sRmGU
+var ListFeaturedResultsSetsRequest_IndexId = &sA9ku
+var ListFeaturedResultsSetsRequest_NextToken = &sHGYe
+var ListFeaturedResultsSetsRequest_MaxResults = &sp5uU
+
+var ListFeaturedResultsSetsResponse = &sV6ko
+var ListFeaturedResultsSetsResponse_FeaturedResultsSetSummaryItems = &spNPZ
+var ListFeaturedResultsSetsResponse_NextToken = &sutGr
+
+var ListGroupsOlderThanOrderingIdRequest = &sNeIx
+var ListGroupsOlderThanOrderingIdRequest_IndexId = &sKtDW
+var ListGroupsOlderThanOrderingIdRequest_DataSourceId = &sJwWN
+var ListGroupsOlderThanOrderingIdRequest_OrderingId = &sRcbK
+var ListGroupsOlderThanOrderingIdRequest_NextToken = &sZ1po
+var ListGroupsOlderThanOrderingIdRequest_MaxResults = &sxXXZ
+
+var ListGroupsOlderThanOrderingIdResponse = &stmN2
+var ListGroupsOlderThanOrderingIdResponse_GroupsSummaries = &slkWg
+var ListGroupsOlderThanOrderingIdResponse_NextToken = &sSxUe
+
+var ListIndicesRequest = &sEnwJ
+var ListIndicesRequest_NextToken = &sCBZJ
+var ListIndicesRequest_MaxResults = &sDFln
+
+var ListIndicesResponse = &sGR9L
+var ListIndicesResponse_IndexConfigurationSummaryItems = &s4uWM
+var ListIndicesResponse_NextToken = &s7Mh1
+
+var ListQuerySuggestionsBlockListsRequest = &sKQ8z
+var ListQuerySuggestionsBlockListsRequest_IndexId = &syibY
+var ListQuerySuggestionsBlockListsRequest_NextToken = &sA5bm
+var ListQuerySuggestionsBlockListsRequest_MaxResults = &smLT2
+
+var ListQuerySuggestionsBlockListsResponse = &svheL
+var ListQuerySuggestionsBlockListsResponse_BlockListSummaryItems = &s0xYn
+var ListQuerySuggestionsBlockListsResponse_NextToken = &stNfJ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListThesauriRequest = &sYk0a
+var ListThesauriRequest_IndexId = &s0Gd0
+var ListThesauriRequest_NextToken = &sSJi8
+var ListThesauriRequest_MaxResults = &sWG54
+
+var ListThesauriResponse = &srG8p
+var ListThesauriResponse_NextToken = &sGHnE
+var ListThesauriResponse_ThesaurusSummaryItems = &sLuiI
+
+var PutPrincipalMappingRequest = &syS6J
+var PutPrincipalMappingRequest_IndexId = &sKlqU
+var PutPrincipalMappingRequest_DataSourceId = &sPNxD
+var PutPrincipalMappingRequest_GroupId = &sWv6y
+var PutPrincipalMappingRequest_GroupMembers = &sml0H
+var PutPrincipalMappingRequest_OrderingId = &sKyQh
+var PutPrincipalMappingRequest_RoleArn = &sfFXj
+
+var QueryRequest = &sHNFO
+var QueryRequest_IndexId = &sX1ol
+var QueryRequest_QueryText = &soUu5
+var QueryRequest_AttributeFilter = &stwp3
+var QueryRequest_Facets = &sfcxt
+var QueryRequest_RequestedDocumentAttributes = &sHd8I
+var QueryRequest_QueryResultTypeFilter = &swDO3
+var QueryRequest_DocumentRelevanceOverrideConfigurations = &sK9YE
+var QueryRequest_PageNumber = &sQ6jJ
+var QueryRequest_PageSize = &sEY7z
+var QueryRequest_SortingConfiguration = &sF4N9
+var QueryRequest_SortingConfigurations = &sGXay
+var QueryRequest_UserContext = &spimc
+var QueryRequest_VisitorId = &sX2mL
+var QueryRequest_SpellCorrectionConfiguration = &sXL4g
+var QueryRequest_CollapseConfiguration = &s9sOO
+
+var QueryResult = &sLY6k
+var QueryResult_QueryId = &s8Rrl
+var QueryResult_ResultItems = &sZvns
+var QueryResult_FacetResults = &sJd2e
+var QueryResult_TotalNumberOfResults = &sX36j
+var QueryResult_Warnings = &s3Dgc
+var QueryResult_SpellCorrectedQueries = &sFWd8
+var QueryResult_FeaturedResultsItems = &sOjMR
+
+var RetrieveRequest = &sCulO
+var RetrieveRequest_IndexId = &sbFI4
+var RetrieveRequest_QueryText = &sT9lH
+var RetrieveRequest_AttributeFilter = &sAypY
+var RetrieveRequest_RequestedDocumentAttributes = &s7GOK
+var RetrieveRequest_DocumentRelevanceOverrideConfigurations = &swzxs
+var RetrieveRequest_PageNumber = &sC0UF
+var RetrieveRequest_PageSize = &s4FWb
+var RetrieveRequest_UserContext = &s6s4b
+
+var RetrieveResult = &sm8dp
+var RetrieveResult_QueryId = &sK7gU
+var RetrieveResult_ResultItems = &sWrmW
+
+var StartDataSourceSyncJobRequest = &sCrGG
+var StartDataSourceSyncJobRequest_Id = &sobiv
+var StartDataSourceSyncJobRequest_IndexId = &s0WXi
+
+var StartDataSourceSyncJobResponse = &sJh21
+var StartDataSourceSyncJobResponse_ExecutionId = &srXyf
+
+var StopDataSourceSyncJobRequest = &ssQma
+var StopDataSourceSyncJobRequest_Id = &sv7md
+var StopDataSourceSyncJobRequest_IndexId = &sJHgr
+
+var SubmitFeedbackRequest = &s9WMO
+var SubmitFeedbackRequest_IndexId = &s42Sw
+var SubmitFeedbackRequest_QueryId = &skHLH
+var SubmitFeedbackRequest_ClickFeedbackItems = &s1ikf
+var SubmitFeedbackRequest_RelevanceFeedbackItems = &sWN4l
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAccessControlConfigurationRequest = &s0fS4
+var UpdateAccessControlConfigurationRequest_IndexId = &sVjNz
+var UpdateAccessControlConfigurationRequest_Id = &st2yX
+var UpdateAccessControlConfigurationRequest_Name = &s7QOO
+var UpdateAccessControlConfigurationRequest_Description = &svyND
+var UpdateAccessControlConfigurationRequest_AccessControlList = &sBsCn
+var UpdateAccessControlConfigurationRequest_HierarchicalAccessControlList = &s7r4m
+
+var UpdateAccessControlConfigurationResponse = &s11cx
+
+var UpdateDataSourceRequest = &suv11
+var UpdateDataSourceRequest_Id = &sqIso
+var UpdateDataSourceRequest_Name = &s2pWo
+var UpdateDataSourceRequest_IndexId = &syGZQ
+var UpdateDataSourceRequest_Configuration = &sOVKY
+var UpdateDataSourceRequest_VpcConfiguration = &swbC2
+var UpdateDataSourceRequest_Description = &sq2yL
+var UpdateDataSourceRequest_Schedule = &sFurz
+var UpdateDataSourceRequest_RoleArn = &sMnjy
+var UpdateDataSourceRequest_LanguageCode = &sCEvt
+var UpdateDataSourceRequest_CustomDocumentEnrichmentConfiguration = &s0SjN
+
+var UpdateExperienceRequest = &s4MN5
+var UpdateExperienceRequest_Id = &stuOu
+var UpdateExperienceRequest_Name = &sncP5
+var UpdateExperienceRequest_IndexId = &sjJ5u
+var UpdateExperienceRequest_RoleArn = &s22rO
+var UpdateExperienceRequest_Configuration = &sicrp
+var UpdateExperienceRequest_Description = &sH1Mt
+
+var UpdateFeaturedResultsSetRequest = &sQ8ST
+var UpdateFeaturedResultsSetRequest_IndexId = &s1U4j
+var UpdateFeaturedResultsSetRequest_FeaturedResultsSetId = &sua4A
+var UpdateFeaturedResultsSetRequest_FeaturedResultsSetName = &sY6Bm
+var UpdateFeaturedResultsSetRequest_Description = &sQNF6
+var UpdateFeaturedResultsSetRequest_Status = &sIXid
+var UpdateFeaturedResultsSetRequest_QueryTexts = &sbaxj
+var UpdateFeaturedResultsSetRequest_FeaturedDocuments = &seE0U
+
+var UpdateFeaturedResultsSetResponse = &sTCcI
+var UpdateFeaturedResultsSetResponse_FeaturedResultsSet = &sIXQo
+
+var UpdateIndexRequest = &sd2sR
+var UpdateIndexRequest_Id = &syLJ6
+var UpdateIndexRequest_Name = &sJreJ
+var UpdateIndexRequest_RoleArn = &sZdHP
+var UpdateIndexRequest_Description = &sg6CU
+var UpdateIndexRequest_DocumentMetadataConfigurationUpdates = &slceQ
+var UpdateIndexRequest_CapacityUnits = &sWeHJ
+var UpdateIndexRequest_UserTokenConfigurations = &s2LLK
+var UpdateIndexRequest_UserContextPolicy = &svAMM
+var UpdateIndexRequest_UserGroupResolutionConfiguration = &sZdUH
+
+var UpdateQuerySuggestionsBlockListRequest = &siyMY
+var UpdateQuerySuggestionsBlockListRequest_IndexId = &sXi4w
+var UpdateQuerySuggestionsBlockListRequest_Id = &sECGz
+var UpdateQuerySuggestionsBlockListRequest_Name = &sJjLZ
+var UpdateQuerySuggestionsBlockListRequest_Description = &s2Ujg
+var UpdateQuerySuggestionsBlockListRequest_SourceS3Path = &sByNB
+var UpdateQuerySuggestionsBlockListRequest_RoleArn = &s7peS
+
+var UpdateQuerySuggestionsConfigRequest = &szU1q
+var UpdateQuerySuggestionsConfigRequest_IndexId = &sgsbE
+var UpdateQuerySuggestionsConfigRequest_Mode = &syqlQ
+var UpdateQuerySuggestionsConfigRequest_QueryLogLookBackWindowInDays = &sQrWD
+var UpdateQuerySuggestionsConfigRequest_IncludeQueriesWithoutUserInformation = &sSa3g
+var UpdateQuerySuggestionsConfigRequest_MinimumNumberOfQueryingUsers = &sIGIA
+var UpdateQuerySuggestionsConfigRequest_MinimumQueryCount = &sWF8E
+var UpdateQuerySuggestionsConfigRequest_AttributeSuggestionsConfig = &s3OTr
+
+var UpdateThesaurusRequest = &s4SSa
+var UpdateThesaurusRequest_Id = &s4jXS
+var UpdateThesaurusRequest_Name = &sjheL
+var UpdateThesaurusRequest_IndexId = &s2y1X
+var UpdateThesaurusRequest_Description = &suYYd
+var UpdateThesaurusRequest_RoleArn = &s3vWZ
+var UpdateThesaurusRequest_SourceS3Path = &slPG0
+
+var AWSKendraFrontendService = &smithy.ServiceSchema{Schema: &saRHI, Version: "2019-02-03"}

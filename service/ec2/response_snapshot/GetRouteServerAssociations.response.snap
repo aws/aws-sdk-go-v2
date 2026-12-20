@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetRouteServerAssociationsResponse><routeServerAssociationSet><item><routeServerId>__RouteServerId__</routeServerId><state>associating</state><vpcId>__VpcId__</vpcId></item><item><routeServerId>__RouteServerId__</routeServerId><state>associating</state><vpcId>__VpcId__</vpcId></item></routeServerAssociationSet></GetRouteServerAssociationsResponse>

@@ -5,8 +5,11 @@ package partnercentralchannel
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralchannel/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Creates a new partner relationship between accounts.
@@ -26,11 +29,6 @@ func (c *Client) CreateRelationship(ctx context.Context, params *CreateRelations
 }
 
 type CreateRelationshipInput struct {
-
-	// The AWS account ID to associate in this relationship.
-	//
-	// This member is required.
-	AssociatedAccountId *string
 
 	// The type of association for the relationship (e.g., reseller, distributor).
 	//
@@ -57,19 +55,78 @@ type CreateRelationshipInput struct {
 	// This member is required.
 	Sector types.Sector
 
+	// The account scope for a managed services relationship (for example, entire
+	// organization, specific member accounts). Applies only to managed services
+	// relationships.
+	AccountScope types.AccountScope
+
+	// The AWS account ID to associate in this relationship.
+	AssociatedAccountId *string
+
 	// A unique, case-sensitive identifier to ensure idempotency of the request.
 	ClientToken *string
 
-	// The support plan requested for this relationship.
+	// The support plan requested for this relationship. Applies only to billing
+	// transfer relationships.
 	RequestedSupportPlan types.SupportPlan
 
-	// The resale account model for the relationship.
+	// The resale account model for the relationship. Applies only to billing transfer
+	// relationships.
 	ResaleAccountModel types.ResaleAccountModel
+
+	// The start date of the managed services relationship. Applies only to managed
+	// services relationships.
+	StartDate *time.Time
 
 	// Key-value pairs to associate with the relationship.
 	Tags []types.Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateRelationshipInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRelationshipRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRelationshipInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountScope != "" {
+		s.WriteString(schemas.CreateRelationshipRequest_accountScope, string(v.AccountScope))
+	}
+	if v.AssociatedAccountId != nil {
+		s.WriteString(schemas.CreateRelationshipRequest_associatedAccountId, *v.AssociatedAccountId)
+	}
+	if v.AssociationType != "" {
+		s.WriteString(schemas.CreateRelationshipRequest_associationType, string(v.AssociationType))
+	}
+	if v.Catalog != nil {
+		s.WriteString(schemas.CreateRelationshipRequest_catalog, *v.Catalog)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateRelationshipRequest_clientToken, *v.ClientToken)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.CreateRelationshipRequest_displayName, *v.DisplayName)
+	}
+	if v.ProgramManagementAccountIdentifier != nil {
+		s.WriteString(schemas.CreateRelationshipRequest_programManagementAccountIdentifier, *v.ProgramManagementAccountIdentifier)
+	}
+	if v.RequestedSupportPlan != nil {
+		serializeSupportPlan(s, schemas.CreateRelationshipRequest_requestedSupportPlan, v.RequestedSupportPlan)
+	}
+	if v.ResaleAccountModel != "" {
+		s.WriteString(schemas.CreateRelationshipRequest_resaleAccountModel, string(v.ResaleAccountModel))
+	}
+	if v.Sector != "" {
+		s.WriteString(schemas.CreateRelationshipRequest_sector, string(v.Sector))
+	}
+	if v.StartDate != nil {
+		s.WriteTime(schemas.CreateRelationshipRequest_startDate, *v.StartDate)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateRelationshipRequest_tags, v.Tags)
+	}
 }
 
 type CreateRelationshipOutput struct {
@@ -83,13 +140,34 @@ type CreateRelationshipOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRelationshipOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRelationshipResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRelationshipOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RelationshipDetail != nil {
+		s.WriteStruct(schemas.CreateRelationshipResponse_relationshipDetail)
+		v.RelationshipDetail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateRelationshipOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRelationshipResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRelationshipResponse_relationshipDetail:
+			v.RelationshipDetail = &types.CreateRelationshipDetail{}
+			return v.RelationshipDetail.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRelationshipMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson10_serializeOpCreateRelationship{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRelationship, schemas.CreateRelationshipRequest, schemas.CreateRelationshipResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson10_deserializeOpCreateRelationship{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRelationship, schemas.CreateRelationshipRequest, schemas.CreateRelationshipResponse), output: &CreateRelationshipOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

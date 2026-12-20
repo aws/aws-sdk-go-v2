@@ -7,9 +7,6 @@ import (
 )
 
 func serializeListOf__string(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -18,9 +15,6 @@ func serializeListOf__string(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeListOfAdditionalConstraintsElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []AdditionalConstraintsElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -29,9 +23,6 @@ func serializeListOfAdditionalConstraintsElement(s smithy.ShapeSerializer, schem
 }
 
 func serializeListOfAuthenticatedElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []AuthenticatedElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -40,9 +31,6 @@ func serializeListOfAuthenticatedElement(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeListOfBackendAPIAuthType(s smithy.ShapeSerializer, schema *smithy.Schema, v []BackendAPIAuthType) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -53,9 +41,6 @@ func serializeListOfBackendAPIAuthType(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeListOfBackendJobRespObj(s smithy.ShapeSerializer, schema *smithy.Schema, v []BackendJobRespObj) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -66,9 +51,6 @@ func serializeListOfBackendJobRespObj(s smithy.ShapeSerializer, schema *smithy.S
 }
 
 func serializeListOfMfaTypesElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []MfaTypesElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -77,9 +59,6 @@ func serializeListOfMfaTypesElement(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeListOfOAuthScopesElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []OAuthScopesElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -88,9 +67,6 @@ func serializeListOfOAuthScopesElement(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeListOfRequiredSignUpAttributesElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []RequiredSignUpAttributesElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -99,9 +75,6 @@ func serializeListOfRequiredSignUpAttributesElement(s smithy.ShapeSerializer, sc
 }
 
 func serializeListOfS3BucketInfo(s smithy.ShapeSerializer, schema *smithy.Schema, v []S3BucketInfo) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -112,9 +85,6 @@ func serializeListOfS3BucketInfo(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeListOfUnAuthenticatedElement(s smithy.ShapeSerializer, schema *smithy.Schema, v []UnAuthenticatedElement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -126,6 +96,13 @@ func deserializeListOf__string(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -140,6 +117,13 @@ func deserializeListOfAdditionalConstraintsElement(d smithy.ShapeDeserializer, s
 	*v = make([]AdditionalConstraintsElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AdditionalConstraintsElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -154,6 +138,13 @@ func deserializeListOfAuthenticatedElement(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]AuthenticatedElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AuthenticatedElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -168,6 +159,14 @@ func deserializeListOfBackendAPIAuthType(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]BackendAPIAuthType, 0)
 	var vv BackendAPIAuthType
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BackendAPIAuthType
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BackendAPIAuthType{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -182,6 +181,14 @@ func deserializeListOfBackendJobRespObj(d smithy.ShapeDeserializer, s *smithy.Sc
 	*v = make([]BackendJobRespObj, 0)
 	var vv BackendJobRespObj
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BackendJobRespObj
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BackendJobRespObj{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -196,6 +203,13 @@ func deserializeListOfMfaTypesElement(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]MfaTypesElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MfaTypesElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -210,6 +224,13 @@ func deserializeListOfOAuthScopesElement(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]OAuthScopesElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero OAuthScopesElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -224,6 +245,13 @@ func deserializeListOfRequiredSignUpAttributesElement(d smithy.ShapeDeserializer
 	*v = make([]RequiredSignUpAttributesElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RequiredSignUpAttributesElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -238,6 +266,14 @@ func deserializeListOfS3BucketInfo(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]S3BucketInfo, 0)
 	var vv S3BucketInfo
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero S3BucketInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = S3BucketInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -252,6 +288,13 @@ func deserializeListOfUnAuthenticatedElement(d smithy.ShapeDeserializer, s *smit
 	*v = make([]UnAuthenticatedElement, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero UnAuthenticatedElement
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err

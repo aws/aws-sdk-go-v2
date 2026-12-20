@@ -62,7 +62,9 @@ func (v *UpdateMethodInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HttpMethod != nil {
 		s.WriteString(schemas.UpdateMethodRequest_httpMethod, *v.HttpMethod)
 	}
-	serializeListOfPatchOperation(s, schemas.UpdateMethodRequest_patchOperations, v.PatchOperations)
+	if v.PatchOperations != nil {
+		serializeListOfPatchOperation(s, schemas.UpdateMethodRequest_patchOperations, v.PatchOperations)
+	}
 	if v.ResourceId != nil {
 		s.WriteString(schemas.UpdateMethodRequest_resourceId, *v.ResourceId)
 	}
@@ -95,12 +97,15 @@ type UpdateMethodOutput struct {
 	// any method scopes matches a claimed scope in the access token. Otherwise, the
 	// invocation is not authorized. When the method scope is configured, the client
 	// must provide an access token instead of an identity token for authorization
-	// purposes.
+	// purposes. The scopes are also used with a JWT authorizer. When scopes are
+	// configured, the scope (or scp ) claim of the token must contain at least one of
+	// the configured scopes.
 	AuthorizationScopes []string
 
 	// The method's authorization type. Valid values are NONE for open access, AWS_IAM
-	// for using AWS IAM permissions, CUSTOM for using a custom authorizer, or
-	// COGNITO_USER_POOLS for using a Cognito user pool.
+	// for using Amazon Web Services IAM permissions, CUSTOM for using a custom
+	// authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using
+	// a JWT authorizer.
 	AuthorizationType *string
 
 	// The identifier of an Authorizer to use on this method. The authorizationType
@@ -157,7 +162,9 @@ func (v *UpdateMethodOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ApiKeyRequired != nil {
 		s.WriteBool(schemas.Method_apiKeyRequired, *v.ApiKeyRequired)
 	}
-	serializeListOfString(s, schemas.Method_authorizationScopes, v.AuthorizationScopes)
+	if v.AuthorizationScopes != nil {
+		serializeListOfString(s, schemas.Method_authorizationScopes, v.AuthorizationScopes)
+	}
 	if v.AuthorizationType != nil {
 		s.WriteString(schemas.Method_authorizationType, *v.AuthorizationType)
 	}
@@ -172,12 +179,18 @@ func (v *UpdateMethodOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MethodIntegration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMapOfMethodResponse(s, schemas.Method_methodResponses, v.MethodResponses)
+	if v.MethodResponses != nil {
+		serializeMapOfMethodResponse(s, schemas.Method_methodResponses, v.MethodResponses)
+	}
 	if v.OperationName != nil {
 		s.WriteString(schemas.Method_operationName, *v.OperationName)
 	}
-	serializeMapOfStringToString(s, schemas.Method_requestModels, v.RequestModels)
-	serializeMapOfStringToBoolean(s, schemas.Method_requestParameters, v.RequestParameters)
+	if v.RequestModels != nil {
+		serializeMapOfStringToString(s, schemas.Method_requestModels, v.RequestModels)
+	}
+	if v.RequestParameters != nil {
+		serializeMapOfStringToBoolean(s, schemas.Method_requestParameters, v.RequestParameters)
+	}
 	if v.RequestValidatorId != nil {
 		s.WriteString(schemas.Method_requestValidatorId, *v.RequestValidatorId)
 	}

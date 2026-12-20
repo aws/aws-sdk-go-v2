@@ -397,6 +397,34 @@ func TestCheckRequestSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.T
 	}
 }
 
+func TestCheckRequestSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AcceptTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AcceptTransitGatewayVpcAttachment(t *testing.T) {
 	input := &AcceptTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -430,6 +458,10 @@ func TestCheckRequestSnapshot_AcceptVpcEndpointConnections(t *testing.T) {
 		DryRun:    ptr.Bool(true),
 		ServiceId: ptr.String("__ServiceId__"),
 		VpcEndpointIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TransitGatewayAttachmentIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -1218,6 +1250,35 @@ func TestCheckRequestSnapshot_AssociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_AssociateKmsKeyId(t *testing.T) {
+	input := &AssociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateKmsKeyId(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateKmsKeyId"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 	input := &AssociateNatGatewayAddressInput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -1252,6 +1313,46 @@ func TestCheckRequestSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateNatGatewayAddress"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_AssociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &AssociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NetworkResourceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NetworkResourceScope: &types.FlexCostAllocationNetworkResourceScope{
+			ResourceType: types.FlexCostAllocationNetworkResourceScopeType("account"),
+			ResourceIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3212,6 +3313,98 @@ func TestCheckRequestSnapshot_CreateCapacityReservationFleet(t *testing.T) {
 				Priority:           ptr.Int32(1),
 			},
 		},
+		InstanceRequirements: &types.InstanceRequirementsRequest{
+			VCpuCount: &types.VCpuCountRangeRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			MemoryMiB: &types.MemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			CpuManufacturers: []types.CpuManufacturer{
+				types.CpuManufacturer("intel"),
+				types.CpuManufacturer("intel"),
+			},
+			MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			ExcludedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			InstanceGenerations: []types.InstanceGeneration{
+				types.InstanceGeneration("current"),
+				types.InstanceGeneration("current"),
+			},
+			SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+			OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+			BareMetal:               types.BareMetal("included"),
+			BurstablePerformance:    types.BurstablePerformance("included"),
+			RequireHibernateSupport: ptr.Bool(true),
+			NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			LocalStorage: types.LocalStorage("included"),
+			LocalStorageTypes: []types.LocalStorageType{
+				types.LocalStorageType("hdd"),
+				types.LocalStorageType("hdd"),
+			},
+			TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorTypes: []types.AcceleratorType{
+				types.AcceleratorType("gpu"),
+				types.AcceleratorType("gpu"),
+			},
+			AcceleratorCount: &types.AcceleratorCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorManufacturers: []types.AcceleratorManufacturer{
+				types.AcceleratorManufacturer("amazon-web-services"),
+				types.AcceleratorManufacturer("amazon-web-services"),
+			},
+			AcceleratorNames: []types.AcceleratorName{
+				types.AcceleratorName("a100"),
+				types.AcceleratorName("a100"),
+			},
+			AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			AllowedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+			BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+				Cpu: &types.CpuPerformanceFactorRequest{
+					References: []types.PerformanceFactorReferenceRequest{
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+					},
+				},
+			},
+			RequireEncryptionInTransit: ptr.Bool(true),
+		},
+		AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
 		Tenancy:               types.FleetCapacityReservationTenancy("default"),
 		TotalTargetCapacity:   ptr.Int32(1),
 		EndDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3990,6 +4183,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4005,6 +4211,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4144,6 +4363,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4159,6 +4391,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4308,6 +4553,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4323,6 +4581,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4462,6 +4733,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4477,6 +4761,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4847,19 +5144,36 @@ func TestCheckRequestSnapshot_CreateImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -4867,19 +5181,36 @@ func TestCheckRequestSnapshot_CreateImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -6085,6 +6416,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6102,6 +6446,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6247,6 +6604,10 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -6486,6 +6847,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -6502,6 +6874,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -6590,6 +6973,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6607,6 +7003,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6752,6 +7161,10 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -6991,6 +7404,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -7007,6 +7431,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -7495,6 +7930,66 @@ func TestCheckRequestSnapshot_CreateManagedPrefixList(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateMetricCategory(t *testing.T) {
+	input := &CreateMetricCategoryInput{
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateNatGateway(t *testing.T) {
 	input := &CreateNatGatewayInput{
 		AvailabilityMode: types.AvailabilityMode("zonal"),
@@ -7679,6 +8174,134 @@ func TestCheckRequestSnapshot_CreateNetworkAclEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateNetworkAclEntry"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &CreateNetworkingFlexCostAllocationPolicyInput{
+		NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8987,6 +9610,68 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	input := &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -9022,7 +9707,7 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -9034,7 +9719,127 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	input := &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9075,6 +9880,7 @@ func TestCheckRequestSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9132,7 +9938,8 @@ func TestCheckRequestSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -10123,6 +10930,71 @@ func TestCheckRequestSnapshot_CreateTransitGatewayMulticastDomain(t *testing.T) 
 	}
 }
 
+func TestCheckRequestSnapshot_CreateTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &CreateTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayId: ptr.String("__TransitGatewayId__"),
+		ServiceName:      ptr.String("__ServiceName__"),
+		AvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.T) {
 	input := &CreateTransitGatewayPeeringAttachmentInput{
 		TransitGatewayId:     ptr.String("__TransitGatewayId__"),
@@ -10130,7 +11002,9 @@ func TestCheckRequestSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.T
 		PeerAccountId:        ptr.String("__PeerAccountId__"),
 		PeerRegion:           ptr.String("__PeerRegion__"),
 		Options: &types.CreateTransitGatewayPeeringAttachmentRequestOptions{
-			DynamicRouting: types.DynamicRoutingValue("enable"),
+			DynamicRouting:           types.DynamicRoutingValue("enable"),
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -10870,6 +11744,373 @@ func TestCheckRequestSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkRouteServerPeer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateVolume(t *testing.T) {
 	input := &CreateVolumeInput{
 		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
@@ -10909,14 +12150,32 @@ func TestCheckRequestSnapshot_CreateVolume(t *testing.T) {
 				},
 			},
 		},
-		MultiAttachEnabled:       ptr.Bool(true),
-		Throughput:               ptr.Int32(1),
-		ClientToken:              ptr.String("__ClientToken__"),
+		MultiAttachEnabled: ptr.Bool(true),
+		Throughput:         ptr.Int32(1),
+		ClientToken:        ptr.String("__ClientToken__"),
+		VolumePlacement: &types.VolumePlacement{
+			GroupId:         ptr.String("__GroupId__"),
+			PartitionNumber: ptr.Int32(1),
+		},
 		VolumeInitializationRate: ptr.Int32(1),
 		Operator: &types.OperatorRequest{
 			Principal: ptr.String("__Principal__"),
 		},
-		DryRun: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
+		DryRun:       ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -10961,6 +12220,8 @@ func TestCheckRequestSnapshot_CreateVpc(t *testing.T) {
 			LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 			VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 			ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -11369,6 +12630,10 @@ func TestCheckRequestSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 				},
 			},
 		},
+		RequesterPeeringConnectionOptions: &types.CreatePeeringConnectionOptionsRequest{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.MultipathResilienceMode("always-on"),
+		},
 		DryRun:      ptr.Bool(true),
 		VpcId:       ptr.String("__VpcId__"),
 		PeerVpcId:   ptr.String("__PeerVpcId__"),
@@ -11574,6 +12839,58 @@ func TestCheckRequestSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 				{
 					TunnelInsideCidr:       ptr.String("__TunnelInsideCidr__"),
@@ -11654,6 +12971,58 @@ func TestCheckRequestSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 			},
 			LocalIpv4NetworkCidr:                ptr.String("__LocalIpv4NetworkCidr__"),
@@ -12865,6 +14234,34 @@ func TestCheckRequestSnapshot_DeleteManagedPrefixList(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteMetricCategory(t *testing.T) {
+	input := &DeleteMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		DryRun:           ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteNatGateway(t *testing.T) {
 	input := &DeleteNatGatewayInput{
 		DryRun:       ptr.Bool(true),
@@ -12947,6 +14344,37 @@ func TestCheckRequestSnapshot_DeleteNetworkAclEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteNetworkAclEntry"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	input := &DeleteNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteNetworkingFlexCostAllocationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteNetworkingFlexCostAllocationPolicies"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13376,6 +14804,102 @@ func TestCheckRequestSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13899,6 +15423,34 @@ func TestCheckRequestSnapshot_DeleteTransitGatewayMulticastDomain(t *testing.T) 
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &DeleteTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteTransitGatewayPeeringAttachment(t *testing.T) {
 	input := &DeleteTransitGatewayPeeringAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -14238,6 +15790,188 @@ func TestCheckRequestSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15448,6 +17182,14 @@ func TestCheckRequestSnapshot_DescribeCapacityBlockOfferings(t *testing.T) {
 		UltraserverType:       ptr.String("__UltraserverType__"),
 		UltraserverCount:      ptr.Int32(1),
 		AllAvailabilityZones:  ptr.Bool(true),
+		InstanceTypePreferences: []types.CapacityBlockInstanceTypePreference{
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -19534,6 +21276,55 @@ func TestCheckRequestSnapshot_DescribeManagedPrefixLists(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeMetricCategories(t *testing.T) {
+	input := &DescribeMetricCategoriesInput{
+		MetricCategoryIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeMetricCategories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeMetricCategories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeMovingAddresses(t *testing.T) {
 	input := &DescribeMovingAddressesInput{
 		DryRun: ptr.Bool(true),
@@ -19677,6 +21468,104 @@ func TestCheckRequestSnapshot_DescribeNetworkAcls(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkAcls"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	input := &DescribeNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeNetworkingFlexCostAllocationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkingFlexCostAllocationPolicies"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeNetworkingFlexCostAllocationPolicyAssociations(t *testing.T) {
+	input := &DescribeNetworkingFlexCostAllocationPolicyAssociationsInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeNetworkingFlexCostAllocationPolicyAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkingFlexCostAllocationPolicyAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -20892,6 +22781,149 @@ func TestCheckRequestSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryInterfaces"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAcls"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -22195,6 +24227,55 @@ func TestCheckRequestSnapshot_DescribeTransitGatewayMulticastDomains(t *testing.
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeTransitGatewayNetworkFunctionAttachments(t *testing.T) {
+	input := &DescribeTransitGatewayNetworkFunctionAttachmentsInput{
+		TransitGatewayAttachmentIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeTransitGatewayNetworkFunctionAttachments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTransitGatewayNetworkFunctionAttachments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeTransitGatewayPeeringAttachments(t *testing.T) {
 	input := &DescribeTransitGatewayPeeringAttachmentsInput{
 		TransitGatewayAttachmentIds: []string{
@@ -22782,6 +24863,384 @@ func TestCheckRequestSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVerifiedAccessTrustProviders"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableFib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableRib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTables"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkRouteServerPeers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -24104,6 +26563,61 @@ func TestCheckRequestSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t *
 	}
 }
 
+func TestCheckRequestSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	input := &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	input := &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DisableCapacityManager(t *testing.T) {
 	input := &DisableCapacityManagerInput{
 		DryRun:      ptr.Bool(true),
@@ -24914,6 +27428,35 @@ func TestCheckRequestSnapshot_DisassociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DisassociateKmsKeyId(t *testing.T) {
+	input := &DisassociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateKmsKeyId(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateKmsKeyId"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 	input := &DisassociateNatGatewayAddressInput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -24943,6 +27486,37 @@ func TestCheckRequestSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateNatGatewayAddress"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DisassociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &DisassociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -25324,6 +27898,65 @@ func TestCheckRequestSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *t
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsNetworkPerformanceMetricSubscription"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	input := &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	input := &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsManagement"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -26144,6 +28777,37 @@ func TestCheckRequestSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t 
 	}
 }
 
+func TestCheckRequestSnapshot_FailoverVolumes(t *testing.T) {
+	input := &FailoverVolumesInput{
+		VolumeId:                       ptr.String("__VolumeId__"),
+		InstanceId:                     ptr.String("__InstanceId__"),
+		SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+		SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+		DryRun:                         ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverVolumes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverVolumes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	input := &GetActiveVpnTunnelStatusInput{
 		VpnConnectionId:           ptr.String("__VpnConnectionId__"),
@@ -26303,6 +28967,34 @@ func TestCheckRequestSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsNetworkPerformanceData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	input := &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsOrganizationsFeatureState"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -26482,6 +29174,144 @@ func TestCheckRequestSnapshot_GetCapacityManagerMonitoredTagKeys(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityManagerMonitoredTagKeys"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetCapacityManagerSupportabilityScores(t *testing.T) {
+	input := &GetCapacityManagerSupportabilityScoresInput{
+		MarketType:     types.SupportabilityMarketType("on-demand"),
+		CapacityAmount: ptr.Int32(1),
+		CapacityUnit:   types.CapacityUnit("vcpus"),
+		CapacityAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceTypes: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceRequirementsWithMetadata: &types.InstanceRequirementsWithMetadataRequest{
+			ArchitectureTypes: []types.ArchitectureType{
+				types.ArchitectureType("i386"),
+				types.ArchitectureType("i386"),
+			},
+			VirtualizationTypes: []types.VirtualizationType{
+				types.VirtualizationType("hvm"),
+				types.VirtualizationType("hvm"),
+			},
+			InstanceRequirements: &types.InstanceRequirementsRequest{
+				VCpuCount: &types.VCpuCountRangeRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				MemoryMiB: &types.MemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				CpuManufacturers: []types.CpuManufacturer{
+					types.CpuManufacturer("intel"),
+					types.CpuManufacturer("intel"),
+				},
+				MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				ExcludedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				InstanceGenerations: []types.InstanceGeneration{
+					types.InstanceGeneration("current"),
+					types.InstanceGeneration("current"),
+				},
+				SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+				OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+				BareMetal:               types.BareMetal("included"),
+				BurstablePerformance:    types.BurstablePerformance("included"),
+				RequireHibernateSupport: ptr.Bool(true),
+				NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				LocalStorage: types.LocalStorage("included"),
+				LocalStorageTypes: []types.LocalStorageType{
+					types.LocalStorageType("hdd"),
+					types.LocalStorageType("hdd"),
+				},
+				TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorTypes: []types.AcceleratorType{
+					types.AcceleratorType("gpu"),
+					types.AcceleratorType("gpu"),
+				},
+				AcceleratorCount: &types.AcceleratorCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorManufacturers: []types.AcceleratorManufacturer{
+					types.AcceleratorManufacturer("amazon-web-services"),
+					types.AcceleratorManufacturer("amazon-web-services"),
+				},
+				AcceleratorNames: []types.AcceleratorName{
+					types.AcceleratorName("a100"),
+					types.AcceleratorName("a100"),
+				},
+				AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				AllowedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+				BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+					Cpu: &types.CpuPerformanceFactorRequest{
+						References: []types.PerformanceFactorReferenceRequest{
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+						},
+					},
+				},
+				RequireEncryptionInTransit: ptr.Bool(true),
+			},
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCapacityManagerSupportabilityScores(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityManagerSupportabilityScores"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -26942,6 +29772,36 @@ func TestCheckRequestSnapshot_GetImageBlockPublicAccessState(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetImageBlockPublicAccessState"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetImageFindings(t *testing.T) {
+	input := &GetImageFindingsInput{
+		ImageId:    ptr.String("__ImageId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetImageFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetImageFindings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -28099,6 +30959,38 @@ func TestCheckRequestSnapshot_GetManagedResourceVisibility(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetNetworkingFlexCostAllocationPolicyVersions(t *testing.T) {
+	input := &GetNetworkingFlexCostAllocationPolicyVersionsInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		VersionsToInclude: []int32{
+			1,
+			1,
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetNetworkingFlexCostAllocationPolicyVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetNetworkingFlexCostAllocationPolicyVersions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *testing.T) {
 	input := &GetNetworkInsightsAccessScopeAnalysisFindingsInput{
 		NetworkInsightsAccessScopeAnalysisId: ptr.String("__NetworkInsightsAccessScopeAnalysisId__"),
@@ -28612,6 +31504,34 @@ func TestCheckRequestSnapshot_GetSubnetCidrReservations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSubnetCidrReservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	input := &GetTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTransitGatewayAttachmentNatConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTransitGatewayAttachmentNatConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -29720,6 +32640,8 @@ func TestCheckRequestSnapshot_ModifyAccountVpcEncryptionControl(t *testing.T) {
 		Lambda:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLattice:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystem:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAccelerator:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -30171,6 +33093,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30186,6 +33121,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30325,6 +33273,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30340,6 +33301,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30489,6 +33463,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30504,6 +33491,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30643,6 +33643,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -30658,6 +33671,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -32107,6 +35133,138 @@ func TestCheckRequestSnapshot_ModifyManagedResourceVisibility(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifyMetricCategory(t *testing.T) {
+	input := &ModifyMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifyNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &ModifyNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		ClientToken:     ptr.String("__ClientToken__"),
+		DryRun:          ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyNetworkingFlexCostAllocationPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifyNetworkInterfaceAttribute(t *testing.T) {
 	input := &ModifyNetworkInterfaceAttributeInput{
 		EnaSrdSpecification: &types.EnaSrdSpecification{
@@ -32304,6 +35462,35 @@ func TestCheckRequestSnapshot_ModifyRouteServer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyRouteServer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	input := &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifySecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33121,6 +36308,49 @@ func TestCheckRequestSnapshot_ModifyTransitGateway(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifyTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	input := &ModifyTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		NatGatewaySupport:          types.TransitGatewayAttachmentNatGatewaySupportValue("enable"),
+		NatSystemRouteSupport:      types.TransitGatewayAttachmentNatSystemRouteSupportValue("enable"),
+		NatGatewayRules: []types.TransitGatewayNatRuleRequest{
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+		},
+		ResetNatGatewayRules: ptr.Bool(true),
+		DryRun:               ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayAttachmentNatConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayAttachmentNatConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) {
 	input := &ModifyTransitGatewayMeteringPolicyInput{
 		TransitGatewayMeteringPolicyId: ptr.String("__TransitGatewayMeteringPolicyId__"),
@@ -33153,6 +36383,82 @@ func TestCheckRequestSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayMeteringPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifyTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &ModifyTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		AddAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AddAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifyTransitGatewayPeeringAttachment(t *testing.T) {
+	input := &ModifyTransitGatewayPeeringAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		Options: &types.ModifyTransitGatewayPeeringAttachmentRequestOptions{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayPeeringAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayPeeringAttachment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33598,6 +36904,21 @@ func TestCheckRequestSnapshot_ModifyVolume(t *testing.T) {
 		Iops:               ptr.Int32(1),
 		Throughput:         ptr.Int32(1),
 		MultiAttachEnabled: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationModifyRequest{
+			ConfigurationType:  types.MultiAzConfigurationType("multi-az-1"),
+			ForceDetachStandby: ptr.Bool(true),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -33759,6 +37080,8 @@ func TestCheckRequestSnapshot_ModifyVpcEncryptionControl(t *testing.T) {
 		LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -34028,6 +37351,7 @@ func TestCheckRequestSnapshot_ModifyVpcEndpointServicePermissions(t *testing.T) 
 			"__Member__",
 			"__Member__",
 		},
+		PermissionType: types.PermissionType("vpc-endpoint"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -34058,12 +37382,16 @@ func TestCheckRequestSnapshot_ModifyVpcPeeringConnectionOptions(t *testing.T) {
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		DryRun: ptr.Bool(true),
 		RequesterPeeringConnectionOptions: &types.PeeringConnectionOptionsRequest{
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
 	}
@@ -34295,6 +37623,58 @@ func TestCheckRequestSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 				},
 			},
 			EnableTunnelLifecycleControl: ptr.Bool(true),
+			Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
+			Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
 		},
 		DryRun:                ptr.Bool(true),
 		SkipTunnelReplacement: ptr.Bool(true),
@@ -34326,6 +37706,10 @@ func TestCheckRequestSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 func TestCheckRequestSnapshot_MonitorInstances(t *testing.T) {
 	input := &MonitorInstancesInput{
 		InstanceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MetricCategoryIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -34908,19 +38292,36 @@ func TestCheckRequestSnapshot_RegisterImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -34928,19 +38329,36 @@ func TestCheckRequestSnapshot_RegisterImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -35191,6 +38609,34 @@ func TestCheckRequestSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.T
 	}
 }
 
+func TestCheckRequestSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RejectTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	input := &RejectTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -35224,6 +38670,10 @@ func TestCheckRequestSnapshot_RejectVpcEndpointConnections(t *testing.T) {
 		DryRun:    ptr.Bool(true),
 		ServiceId: ptr.String("__ServiceId__"),
 		VpcEndpointIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TransitGatewayAttachmentIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -35436,6 +38886,15 @@ func TestCheckRequestSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *tes
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
 				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
+				},
 			},
 			{
 				ImageProviders: []string{
@@ -35469,6 +38928,15 @@ func TestCheckRequestSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *tes
 						MaximumDaysSinceSourceImageCreated: ptr.Int32(1),
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
+				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
 				},
 			},
 		},
@@ -35802,19 +39270,36 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -35822,19 +39307,36 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -36138,19 +39640,36 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -36158,19 +39677,36 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -36990,19 +40526,36 @@ func TestCheckRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			BlockDeviceMappings: []types.BlockDeviceMapping{
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -37010,19 +40563,36 @@ func TestCheckRequestSnapshot_RequestSpotInstances(t *testing.T) {
 				},
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -37039,6 +40609,10 @@ func TestCheckRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			KernelId:     ptr.String("__KernelId__"),
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.RunInstancesMonitoringEnabled{
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 				Enabled: ptr.Bool(true),
 			},
 			NetworkInterfaces: []types.InstanceNetworkInterfaceSpecification{
@@ -37422,6 +40996,35 @@ func TestCheckRequestSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetNetworkInterfaceAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	input := &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetSecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -37964,19 +41567,36 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -37984,19 +41604,36 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -38021,6 +41658,10 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 		MaxCount: ptr.Int32(1),
 		MinCount: ptr.Int32(1),
 		Monitoring: &types.RunInstancesMonitoringEnabled{
+			MetricCategoryIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 			Enabled: ptr.Bool(true),
 		},
 		Placement: &types.Placement{
@@ -38173,9 +41814,20 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -38189,9 +41841,20 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),
@@ -39164,6 +42827,10 @@ func TestCheckRequestSnapshot_UnmonitorInstances(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		MetricCategoryIds: []string{
+			"__Member__",
+			"__Member__",
+		},
 		DryRun: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
@@ -39858,6 +43525,34 @@ func TestUpdateRequestSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.
 	}
 }
 
+func TestUpdateRequestSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AcceptTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_AcceptTransitGatewayVpcAttachment(t *testing.T) {
 	input := &AcceptTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -39891,6 +43586,10 @@ func TestUpdateRequestSnapshot_AcceptVpcEndpointConnections(t *testing.T) {
 		DryRun:    ptr.Bool(true),
 		ServiceId: ptr.String("__ServiceId__"),
 		VpcEndpointIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TransitGatewayAttachmentIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -40679,6 +44378,35 @@ func TestUpdateRequestSnapshot_AssociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_AssociateKmsKeyId(t *testing.T) {
+	input := &AssociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateKmsKeyId(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateKmsKeyId"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 	input := &AssociateNatGatewayAddressInput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -40713,6 +44441,46 @@ func TestUpdateRequestSnapshot_AssociateNatGatewayAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateNatGatewayAddress"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AssociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &AssociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NetworkResourceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NetworkResourceScope: &types.FlexCostAllocationNetworkResourceScope{
+			ResourceType: types.FlexCostAllocationNetworkResourceScopeType("account"),
+			ResourceIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -42673,6 +46441,98 @@ func TestUpdateRequestSnapshot_CreateCapacityReservationFleet(t *testing.T) {
 				Priority:           ptr.Int32(1),
 			},
 		},
+		InstanceRequirements: &types.InstanceRequirementsRequest{
+			VCpuCount: &types.VCpuCountRangeRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			MemoryMiB: &types.MemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			CpuManufacturers: []types.CpuManufacturer{
+				types.CpuManufacturer("intel"),
+				types.CpuManufacturer("intel"),
+			},
+			MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			ExcludedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			InstanceGenerations: []types.InstanceGeneration{
+				types.InstanceGeneration("current"),
+				types.InstanceGeneration("current"),
+			},
+			SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+			OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+			BareMetal:               types.BareMetal("included"),
+			BurstablePerformance:    types.BurstablePerformance("included"),
+			RequireHibernateSupport: ptr.Bool(true),
+			NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			LocalStorage: types.LocalStorage("included"),
+			LocalStorageTypes: []types.LocalStorageType{
+				types.LocalStorageType("hdd"),
+				types.LocalStorageType("hdd"),
+			},
+			TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorTypes: []types.AcceleratorType{
+				types.AcceleratorType("gpu"),
+				types.AcceleratorType("gpu"),
+			},
+			AcceleratorCount: &types.AcceleratorCountRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			AcceleratorManufacturers: []types.AcceleratorManufacturer{
+				types.AcceleratorManufacturer("amazon-web-services"),
+				types.AcceleratorManufacturer("amazon-web-services"),
+			},
+			AcceleratorNames: []types.AcceleratorName{
+				types.AcceleratorName("a100"),
+				types.AcceleratorName("a100"),
+			},
+			AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+				Min: ptr.Int32(1),
+				Max: ptr.Int32(1),
+			},
+			NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+				Min: ptr.Float64(1.0),
+				Max: ptr.Float64(1.0),
+			},
+			AllowedInstanceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
+			MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+			BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+				Cpu: &types.CpuPerformanceFactorRequest{
+					References: []types.PerformanceFactorReferenceRequest{
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+						{
+							InstanceFamily: ptr.String("__InstanceFamily__"),
+						},
+					},
+				},
+			},
+			RequireEncryptionInTransit: ptr.Bool(true),
+		},
+		AvailabilityZone:      ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:    ptr.String("__AvailabilityZoneId__"),
 		Tenancy:               types.FleetCapacityReservationTenancy("default"),
 		TotalTargetCapacity:   ptr.Int32(1),
 		EndDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -43451,6 +47311,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43466,6 +47339,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43605,6 +47491,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43620,6 +47519,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43769,6 +47681,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43784,6 +47709,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43923,6 +47861,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -43938,6 +47889,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -44308,19 +48272,36 @@ func TestUpdateRequestSnapshot_CreateImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -44328,19 +48309,36 @@ func TestUpdateRequestSnapshot_CreateImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -45546,6 +49544,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -45563,6 +49574,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -45708,6 +49732,10 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -45947,6 +49975,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -45963,6 +50002,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -46051,6 +50101,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -46068,6 +50131,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -46213,6 +50289,10 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.LaunchTemplatesMonitoringRequest{
 				Enabled: ptr.Bool(true),
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			Placement: &types.LaunchTemplatePlacementRequest{
 				AvailabilityZone:     ptr.String("__AvailabilityZone__"),
@@ -46452,6 +50532,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -46468,6 +50559,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -46956,6 +51058,66 @@ func TestUpdateRequestSnapshot_CreateManagedPrefixList(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateMetricCategory(t *testing.T) {
+	input := &CreateMetricCategoryInput{
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateNatGateway(t *testing.T) {
 	input := &CreateNatGatewayInput{
 		AvailabilityMode: types.AvailabilityMode("zonal"),
@@ -47140,6 +51302,134 @@ func TestUpdateRequestSnapshot_CreateNetworkAclEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateNetworkAclEntry"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &CreateNetworkingFlexCostAllocationPolicyInput{
+		NetworkResourceType: types.FlexCostAllocationNetworkResourceType("natgw"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		DryRun:      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -48448,6 +52738,68 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	input := &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -48483,7 +52835,7 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -48495,7 +52847,127 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	input := &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -48536,6 +53008,7 @@ func TestUpdateRequestSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -48593,7 +53066,8 @@ func TestUpdateRequestSnapshot_CreateSecurityGroup(t *testing.T) {
 				},
 			},
 		},
-		DryRun: ptr.Bool(true),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -49584,6 +54058,71 @@ func TestUpdateRequestSnapshot_CreateTransitGatewayMulticastDomain(t *testing.T)
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &CreateTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayId: ptr.String("__TransitGatewayId__"),
+		ServiceName:      ptr.String("__ServiceName__"),
+		AvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.T) {
 	input := &CreateTransitGatewayPeeringAttachmentInput{
 		TransitGatewayId:     ptr.String("__TransitGatewayId__"),
@@ -49591,7 +54130,9 @@ func TestUpdateRequestSnapshot_CreateTransitGatewayPeeringAttachment(t *testing.
 		PeerAccountId:        ptr.String("__PeerAccountId__"),
 		PeerRegion:           ptr.String("__PeerRegion__"),
 		Options: &types.CreateTransitGatewayPeeringAttachmentRequestOptions{
-			DynamicRouting: types.DynamicRoutingValue("enable"),
+			DynamicRouting:           types.DynamicRoutingValue("enable"),
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -50331,6 +54872,373 @@ func TestUpdateRequestSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkRouteServerPeer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateVolume(t *testing.T) {
 	input := &CreateVolumeInput{
 		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
@@ -50370,14 +55278,32 @@ func TestUpdateRequestSnapshot_CreateVolume(t *testing.T) {
 				},
 			},
 		},
-		MultiAttachEnabled:       ptr.Bool(true),
-		Throughput:               ptr.Int32(1),
-		ClientToken:              ptr.String("__ClientToken__"),
+		MultiAttachEnabled: ptr.Bool(true),
+		Throughput:         ptr.Int32(1),
+		ClientToken:        ptr.String("__ClientToken__"),
+		VolumePlacement: &types.VolumePlacement{
+			GroupId:         ptr.String("__GroupId__"),
+			PartitionNumber: ptr.Int32(1),
+		},
 		VolumeInitializationRate: ptr.Int32(1),
 		Operator: &types.OperatorRequest{
 			Principal: ptr.String("__Principal__"),
 		},
-		DryRun: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
+		DryRun:       ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -50422,6 +55348,8 @@ func TestUpdateRequestSnapshot_CreateVpc(t *testing.T) {
 			LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 			VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 			ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+			ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 		},
 		TagSpecifications: []types.TagSpecification{
 			{
@@ -50830,6 +55758,10 @@ func TestUpdateRequestSnapshot_CreateVpcPeeringConnection(t *testing.T) {
 				},
 			},
 		},
+		RequesterPeeringConnectionOptions: &types.CreatePeeringConnectionOptionsRequest{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.MultipathResilienceMode("always-on"),
+		},
 		DryRun:      ptr.Bool(true),
 		VpcId:       ptr.String("__VpcId__"),
 		PeerVpcId:   ptr.String("__PeerVpcId__"),
@@ -51035,6 +55967,58 @@ func TestUpdateRequestSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 				{
 					TunnelInsideCidr:       ptr.String("__TunnelInsideCidr__"),
@@ -51115,6 +56099,58 @@ func TestUpdateRequestSnapshot_CreateVpnConnection(t *testing.T) {
 						},
 					},
 					EnableTunnelLifecycleControl: ptr.Bool(true),
+					Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
+					Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+						{
+							AdditionalKeyExchangeRound: ptr.Int32(1),
+							KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+								{
+									Value: ptr.Int32(1),
+								},
+								{
+									Value: ptr.Int32(1),
+								},
+							},
+							Requirement: types.AdditionalKeyExchangeRequirement("required"),
+						},
+					},
 				},
 			},
 			LocalIpv4NetworkCidr:                ptr.String("__LocalIpv4NetworkCidr__"),
@@ -52326,6 +57362,34 @@ func TestUpdateRequestSnapshot_DeleteManagedPrefixList(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteMetricCategory(t *testing.T) {
+	input := &DeleteMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		DryRun:           ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteNatGateway(t *testing.T) {
 	input := &DeleteNatGatewayInput{
 		DryRun:       ptr.Bool(true),
@@ -52408,6 +57472,37 @@ func TestUpdateRequestSnapshot_DeleteNetworkAclEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteNetworkAclEntry"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	input := &DeleteNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteNetworkingFlexCostAllocationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteNetworkingFlexCostAllocationPolicies"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -52837,6 +57932,102 @@ func TestUpdateRequestSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -53360,6 +58551,34 @@ func TestUpdateRequestSnapshot_DeleteTransitGatewayMulticastDomain(t *testing.T)
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &DeleteTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteTransitGatewayPeeringAttachment(t *testing.T) {
 	input := &DeleteTransitGatewayPeeringAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -53699,6 +58918,188 @@ func TestUpdateRequestSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -54909,6 +60310,14 @@ func TestUpdateRequestSnapshot_DescribeCapacityBlockOfferings(t *testing.T) {
 		UltraserverType:       ptr.String("__UltraserverType__"),
 		UltraserverCount:      ptr.Int32(1),
 		AllAvailabilityZones:  ptr.Bool(true),
+		InstanceTypePreferences: []types.CapacityBlockInstanceTypePreference{
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+			{
+				InstanceType: ptr.String("__InstanceType__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -58995,6 +64404,55 @@ func TestUpdateRequestSnapshot_DescribeManagedPrefixLists(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeMetricCategories(t *testing.T) {
+	input := &DescribeMetricCategoriesInput{
+		MetricCategoryIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeMetricCategories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeMetricCategories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeMovingAddresses(t *testing.T) {
 	input := &DescribeMovingAddressesInput{
 		DryRun: ptr.Bool(true),
@@ -59138,6 +64596,104 @@ func TestUpdateRequestSnapshot_DescribeNetworkAcls(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkAcls"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeNetworkingFlexCostAllocationPolicies(t *testing.T) {
+	input := &DescribeNetworkingFlexCostAllocationPoliciesInput{
+		FcaPolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeNetworkingFlexCostAllocationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkingFlexCostAllocationPolicies"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeNetworkingFlexCostAllocationPolicyAssociations(t *testing.T) {
+	input := &DescribeNetworkingFlexCostAllocationPolicyAssociationsInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeNetworkingFlexCostAllocationPolicyAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeNetworkingFlexCostAllocationPolicyAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -60353,6 +65909,149 @@ func TestUpdateRequestSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryInterfaces"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAcls"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -61656,6 +67355,55 @@ func TestUpdateRequestSnapshot_DescribeTransitGatewayMulticastDomains(t *testing
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeTransitGatewayNetworkFunctionAttachments(t *testing.T) {
+	input := &DescribeTransitGatewayNetworkFunctionAttachmentsInput{
+		TransitGatewayAttachmentIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeTransitGatewayNetworkFunctionAttachments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTransitGatewayNetworkFunctionAttachments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeTransitGatewayPeeringAttachments(t *testing.T) {
 	input := &DescribeTransitGatewayPeeringAttachmentsInput{
 		TransitGatewayAttachmentIds: []string{
@@ -62243,6 +67991,384 @@ func TestUpdateRequestSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVerifiedAccessTrustProviders"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableFib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableRib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTables"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkRouteServerPeers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -63565,6 +69691,61 @@ func TestUpdateRequestSnapshot_DisableAwsNetworkPerformanceMetricSubscription(t 
 	}
 }
 
+func TestUpdateRequestSnapshot_DisableAwsOrganizationsFeature(t *testing.T) {
+	input := &DisableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DisableAwsOrganizationsManagement(t *testing.T) {
+	input := &DisableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisableAwsOrganizationsManagement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DisableCapacityManager(t *testing.T) {
 	input := &DisableCapacityManagerInput{
 		DryRun:      ptr.Bool(true),
@@ -64375,6 +70556,35 @@ func TestUpdateRequestSnapshot_DisassociateIpamResourceDiscovery(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DisassociateKmsKeyId(t *testing.T) {
+	input := &DisassociateKmsKeyIdInput{
+		SnapshotId: ptr.String("__SnapshotId__"),
+		KmsKeyId:   ptr.String("__KmsKeyId__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateKmsKeyId(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateKmsKeyId"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 	input := &DisassociateNatGatewayAddressInput{
 		NatGatewayId: ptr.String("__NatGatewayId__"),
@@ -64404,6 +70614,37 @@ func TestUpdateRequestSnapshot_DisassociateNatGatewayAddress(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateNatGatewayAddress"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DisassociateNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &DisassociateNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateNetworkingFlexCostAllocationPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -64785,6 +71026,65 @@ func TestUpdateRequestSnapshot_EnableAwsNetworkPerformanceMetricSubscription(t *
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsNetworkPerformanceMetricSubscription"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_EnableAwsOrganizationsFeature(t *testing.T) {
+	input := &EnableAwsOrganizationsFeatureInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsFeature(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsFeature"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_EnableAwsOrganizationsManagement(t *testing.T) {
+	input := &EnableAwsOrganizationsManagementInput{
+		DryRun: ptr.Bool(true),
+		Features: []types.AwsOrganizationsFeature{
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+			types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.EnableAwsOrganizationsManagement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "EnableAwsOrganizationsManagement"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -65605,6 +71905,37 @@ func TestUpdateRequestSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t
 	}
 }
 
+func TestUpdateRequestSnapshot_FailoverVolumes(t *testing.T) {
+	input := &FailoverVolumesInput{
+		VolumeId:                       ptr.String("__VolumeId__"),
+		InstanceId:                     ptr.String("__InstanceId__"),
+		SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+		SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+		DryRun:                         ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverVolumes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverVolumes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	input := &GetActiveVpnTunnelStatusInput{
 		VpnConnectionId:           ptr.String("__VpnConnectionId__"),
@@ -65764,6 +72095,34 @@ func TestUpdateRequestSnapshot_GetAwsNetworkPerformanceData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsNetworkPerformanceData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetAwsOrganizationsFeatureState(t *testing.T) {
+	input := &GetAwsOrganizationsFeatureStateInput{
+		Feature: types.AwsOrganizationsFeature("image-organization-path-stamping"),
+		DryRun:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetAwsOrganizationsFeatureState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAwsOrganizationsFeatureState"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -65943,6 +72302,144 @@ func TestUpdateRequestSnapshot_GetCapacityManagerMonitoredTagKeys(t *testing.T) 
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityManagerMonitoredTagKeys"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetCapacityManagerSupportabilityScores(t *testing.T) {
+	input := &GetCapacityManagerSupportabilityScoresInput{
+		MarketType:     types.SupportabilityMarketType("on-demand"),
+		CapacityAmount: ptr.Int32(1),
+		CapacityUnit:   types.CapacityUnit("vcpus"),
+		CapacityAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceTypes: []string{
+			"__Member__",
+			"__Member__",
+		},
+		InstanceRequirementsWithMetadata: &types.InstanceRequirementsWithMetadataRequest{
+			ArchitectureTypes: []types.ArchitectureType{
+				types.ArchitectureType("i386"),
+				types.ArchitectureType("i386"),
+			},
+			VirtualizationTypes: []types.VirtualizationType{
+				types.VirtualizationType("hvm"),
+				types.VirtualizationType("hvm"),
+			},
+			InstanceRequirements: &types.InstanceRequirementsRequest{
+				VCpuCount: &types.VCpuCountRangeRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				MemoryMiB: &types.MemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				CpuManufacturers: []types.CpuManufacturer{
+					types.CpuManufacturer("intel"),
+					types.CpuManufacturer("intel"),
+				},
+				MemoryGiBPerVCpu: &types.MemoryGiBPerVCpuRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				ExcludedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				InstanceGenerations: []types.InstanceGeneration{
+					types.InstanceGeneration("current"),
+					types.InstanceGeneration("current"),
+				},
+				SpotMaxPricePercentageOverLowestPrice:     ptr.Int32(1),
+				OnDemandMaxPricePercentageOverLowestPrice: ptr.Int32(1),
+				BareMetal:               types.BareMetal("included"),
+				BurstablePerformance:    types.BurstablePerformance("included"),
+				RequireHibernateSupport: ptr.Bool(true),
+				NetworkInterfaceCount: &types.NetworkInterfaceCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				LocalStorage: types.LocalStorage("included"),
+				LocalStorageTypes: []types.LocalStorageType{
+					types.LocalStorageType("hdd"),
+					types.LocalStorageType("hdd"),
+				},
+				TotalLocalStorageGB: &types.TotalLocalStorageGBRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				BaselineEbsBandwidthMbps: &types.BaselineEbsBandwidthMbpsRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorTypes: []types.AcceleratorType{
+					types.AcceleratorType("gpu"),
+					types.AcceleratorType("gpu"),
+				},
+				AcceleratorCount: &types.AcceleratorCountRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				AcceleratorManufacturers: []types.AcceleratorManufacturer{
+					types.AcceleratorManufacturer("amazon-web-services"),
+					types.AcceleratorManufacturer("amazon-web-services"),
+				},
+				AcceleratorNames: []types.AcceleratorName{
+					types.AcceleratorName("a100"),
+					types.AcceleratorName("a100"),
+				},
+				AcceleratorTotalMemoryMiB: &types.AcceleratorTotalMemoryMiBRequest{
+					Min: ptr.Int32(1),
+					Max: ptr.Int32(1),
+				},
+				NetworkBandwidthGbps: &types.NetworkBandwidthGbpsRequest{
+					Min: ptr.Float64(1.0),
+					Max: ptr.Float64(1.0),
+				},
+				AllowedInstanceTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: ptr.Int32(1),
+				BaselinePerformanceFactors: &types.BaselinePerformanceFactorsRequest{
+					Cpu: &types.CpuPerformanceFactorRequest{
+						References: []types.PerformanceFactorReferenceRequest{
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+							{
+								InstanceFamily: ptr.String("__InstanceFamily__"),
+							},
+						},
+					},
+				},
+				RequireEncryptionInTransit: ptr.Bool(true),
+			},
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCapacityManagerSupportabilityScores(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityManagerSupportabilityScores"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -66403,6 +72900,36 @@ func TestUpdateRequestSnapshot_GetImageBlockPublicAccessState(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetImageBlockPublicAccessState"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetImageFindings(t *testing.T) {
+	input := &GetImageFindingsInput{
+		ImageId:    ptr.String("__ImageId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		DryRun:     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetImageFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetImageFindings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -67560,6 +74087,38 @@ func TestUpdateRequestSnapshot_GetManagedResourceVisibility(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetNetworkingFlexCostAllocationPolicyVersions(t *testing.T) {
+	input := &GetNetworkingFlexCostAllocationPolicyVersionsInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		VersionsToInclude: []int32{
+			1,
+			1,
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetNetworkingFlexCostAllocationPolicyVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetNetworkingFlexCostAllocationPolicyVersions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetNetworkInsightsAccessScopeAnalysisFindings(t *testing.T) {
 	input := &GetNetworkInsightsAccessScopeAnalysisFindingsInput{
 		NetworkInsightsAccessScopeAnalysisId: ptr.String("__NetworkInsightsAccessScopeAnalysisId__"),
@@ -68073,6 +74632,34 @@ func TestUpdateRequestSnapshot_GetSubnetCidrReservations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSubnetCidrReservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	input := &GetTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTransitGatewayAttachmentNatConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTransitGatewayAttachmentNatConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -69181,6 +75768,8 @@ func TestUpdateRequestSnapshot_ModifyAccountVpcEncryptionControl(t *testing.T) {
 		Lambda:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLattice:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystem:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAccelerator:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -69632,6 +76221,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -69647,6 +76249,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -69786,6 +76401,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -69801,6 +76429,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -69950,6 +76591,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -69965,6 +76619,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -70104,6 +76771,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -70119,6 +76799,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -71568,6 +78261,138 @@ func TestUpdateRequestSnapshot_ModifyManagedResourceVisibility(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ModifyMetricCategory(t *testing.T) {
+	input := &ModifyMetricCategoryInput{
+		MetricCategoryId: ptr.String("__MetricCategoryId__"),
+		Metrics: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyMetricCategory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyMetricCategory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyNetworkingFlexCostAllocationPolicy(t *testing.T) {
+	input := &ModifyNetworkingFlexCostAllocationPolicyInput{
+		FcaPolicyId: ptr.String("__FcaPolicyId__"),
+		NatFcaPolicyDocument: &types.NatFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		InstanceFcaPolicyDocument: &types.InstanceFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		PcxFcaPolicyDocument: &types.PcxFlexCostAllocationPolicyDocument{
+			ReportingGranularity: []types.FlexCostAllocationReportingGranularity{
+				types.FlexCostAllocationReportingGranularity("eni"),
+				types.FlexCostAllocationReportingGranularity("eni"),
+			},
+			Dimensions: []types.FlexCostAllocationCostDimension{
+				types.FlexCostAllocationCostDimension("data-transfer"),
+				types.FlexCostAllocationCostDimension("data-transfer"),
+			},
+			CidrRangeSpecifications: &types.FlexCostAllocationCidrRangeSpecifications{
+				PrefixesType: ptr.String("__PrefixesType__"),
+				Prefixes: []types.FlexCostAllocationCidrMapping{
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+					{
+						CidrRange: ptr.String("__CidrRange__"),
+						CidrLabel: ptr.String("__CidrLabel__"),
+					},
+				},
+			},
+		},
+		ShowBackEnabled: ptr.Bool(true),
+		Description:     ptr.String("__Description__"),
+		ClientToken:     ptr.String("__ClientToken__"),
+		DryRun:          ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyNetworkingFlexCostAllocationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyNetworkingFlexCostAllocationPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ModifyNetworkInterfaceAttribute(t *testing.T) {
 	input := &ModifyNetworkInterfaceAttributeInput{
 		EnaSrdSpecification: &types.EnaSrdSpecification{
@@ -71765,6 +78590,35 @@ func TestUpdateRequestSnapshot_ModifyRouteServer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyRouteServer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifySecurityGroupAttribute(t *testing.T) {
+	input := &ModifySecurityGroupAttributeInput{
+		GroupId:  ptr.String("__GroupId__"),
+		MaxRules: ptr.Int32(1),
+		DryRun:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifySecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifySecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -72582,6 +79436,49 @@ func TestUpdateRequestSnapshot_ModifyTransitGateway(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ModifyTransitGatewayAttachmentNatConfiguration(t *testing.T) {
+	input := &ModifyTransitGatewayAttachmentNatConfigurationInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		NatGatewaySupport:          types.TransitGatewayAttachmentNatGatewaySupportValue("enable"),
+		NatSystemRouteSupport:      types.TransitGatewayAttachmentNatSystemRouteSupportValue("enable"),
+		NatGatewayRules: []types.TransitGatewayNatRuleRequest{
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+			{
+				RuleNumber:      ptr.Int32(1),
+				MatchSourceCidr: ptr.String("__MatchSourceCidr__"),
+				NatCidr:         ptr.String("__NatCidr__"),
+			},
+		},
+		ResetNatGatewayRules: ptr.Bool(true),
+		DryRun:               ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayAttachmentNatConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayAttachmentNatConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) {
 	input := &ModifyTransitGatewayMeteringPolicyInput{
 		TransitGatewayMeteringPolicyId: ptr.String("__TransitGatewayMeteringPolicyId__"),
@@ -72614,6 +79511,82 @@ func TestUpdateRequestSnapshot_ModifyTransitGatewayMeteringPolicy(t *testing.T) 
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayMeteringPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyTransitGatewayNetworkFunctionAttachment(t *testing.T) {
+	input := &ModifyTransitGatewayNetworkFunctionAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		AddAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AddAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RemoveAvailabilityZoneIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayNetworkFunctionAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayNetworkFunctionAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyTransitGatewayPeeringAttachment(t *testing.T) {
+	input := &ModifyTransitGatewayPeeringAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		Options: &types.ModifyTransitGatewayPeeringAttachmentRequestOptions{
+			AllowMultipathResilience: ptr.Bool(true),
+			MultipathResilienceMode:  types.TransitGatewayPeeringAttachmentMultipathResilienceMode("always-on"),
+		},
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyTransitGatewayPeeringAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTransitGatewayPeeringAttachment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -73059,6 +80032,21 @@ func TestUpdateRequestSnapshot_ModifyVolume(t *testing.T) {
 		Iops:               ptr.Int32(1),
 		Throughput:         ptr.Int32(1),
 		MultiAttachEnabled: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationModifyRequest{
+			ConfigurationType:  types.MultiAzConfigurationType("multi-az-1"),
+			ForceDetachStandby: ptr.Bool(true),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -73220,6 +80208,8 @@ func TestUpdateRequestSnapshot_ModifyVpcEncryptionControl(t *testing.T) {
 		LambdaExclusion:                    types.VpcEncryptionControlExclusionStateInput("enable"),
 		VpcLatticeExclusion:                types.VpcEncryptionControlExclusionStateInput("enable"),
 		ElasticFileSystemExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		GlobalAcceleratorExclusion:         types.VpcEncryptionControlExclusionStateInput("enable"),
+		ApiGatewayV2Exclusion:              types.VpcEncryptionControlExclusionStateInput("enable"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -73489,6 +80479,7 @@ func TestUpdateRequestSnapshot_ModifyVpcEndpointServicePermissions(t *testing.T)
 			"__Member__",
 			"__Member__",
 		},
+		PermissionType: types.PermissionType("vpc-endpoint"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -73519,12 +80510,16 @@ func TestUpdateRequestSnapshot_ModifyVpcPeeringConnectionOptions(t *testing.T) {
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		DryRun: ptr.Bool(true),
 		RequesterPeeringConnectionOptions: &types.PeeringConnectionOptionsRequest{
 			AllowDnsResolutionFromRemoteVpc:            ptr.Bool(true),
 			AllowEgressFromLocalClassicLinkToRemoteVpc: ptr.Bool(true),
 			AllowEgressFromLocalVpcToRemoteClassicLink: ptr.Bool(true),
+			AllowMultipathResilience:                   ptr.Bool(true),
+			MultipathResilienceMode:                    types.MultipathResilienceMode("always-on"),
 		},
 		VpcPeeringConnectionId: ptr.String("__VpcPeeringConnectionId__"),
 	}
@@ -73756,6 +80751,58 @@ func TestUpdateRequestSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 				},
 			},
 			EnableTunnelLifecycleControl: ptr.Bool(true),
+			Phase1AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
+			Phase2AdditionalKeyExchanges: []types.VpnAdditionalKeyExchangeRequest{
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+				{
+					AdditionalKeyExchangeRound: ptr.Int32(1),
+					KeyExchangeMethods: []types.AdditionalKeyExchangeMethodsRequestListValue{
+						{
+							Value: ptr.Int32(1),
+						},
+						{
+							Value: ptr.Int32(1),
+						},
+					},
+					Requirement: types.AdditionalKeyExchangeRequirement("required"),
+				},
+			},
 		},
 		DryRun:                ptr.Bool(true),
 		SkipTunnelReplacement: ptr.Bool(true),
@@ -73787,6 +80834,10 @@ func TestUpdateRequestSnapshot_ModifyVpnTunnelOptions(t *testing.T) {
 func TestUpdateRequestSnapshot_MonitorInstances(t *testing.T) {
 	input := &MonitorInstancesInput{
 		InstanceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MetricCategoryIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -74369,19 +81420,36 @@ func TestUpdateRequestSnapshot_RegisterImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -74389,19 +81457,36 @@ func TestUpdateRequestSnapshot_RegisterImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -74652,6 +81737,34 @@ func TestUpdateRequestSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.
 	}
 }
 
+func TestUpdateRequestSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RejectTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	input := &RejectTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -74685,6 +81798,10 @@ func TestUpdateRequestSnapshot_RejectVpcEndpointConnections(t *testing.T) {
 		DryRun:    ptr.Bool(true),
 		ServiceId: ptr.String("__ServiceId__"),
 		VpcEndpointIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		TransitGatewayAttachmentIds: []string{
 			"__Member__",
 			"__Member__",
 		},
@@ -74897,6 +82014,15 @@ func TestUpdateRequestSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *te
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
 				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
+				},
 			},
 			{
 				ImageProviders: []string{
@@ -74930,6 +82056,15 @@ func TestUpdateRequestSnapshot_ReplaceImageCriteriaInAllowedImagesSettings(t *te
 						MaximumDaysSinceSourceImageCreated: ptr.Int32(1),
 						MaximumDaysSinceWatermarkCreated:   ptr.Int32(1),
 					},
+				},
+				ScanResultCondition: &types.ScanResultConditionRequest{
+					MaxDaysSinceLastFindingScan:           ptr.Int32(1),
+					MaximumSeverityLabel:                  types.SeverityLabel("informational"),
+					MaxDaysSinceInformationalFixAvailable: ptr.Int32(1),
+					MaxDaysSinceLowFixAvailable:           ptr.Int32(1),
+					MaxDaysSinceMediumFixAvailable:        ptr.Int32(1),
+					MaxDaysSinceHighFixAvailable:          ptr.Int32(1),
+					MaxDaysSinceCriticalFixAvailable:      ptr.Int32(1),
 				},
 			},
 		},
@@ -75263,19 +82398,36 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -75283,19 +82435,36 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -75599,19 +82768,36 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -75619,19 +82805,36 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -76451,19 +83654,36 @@ func TestUpdateRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			BlockDeviceMappings: []types.BlockDeviceMapping{
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -76471,19 +83691,36 @@ func TestUpdateRequestSnapshot_RequestSpotInstances(t *testing.T) {
 				},
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 						EbsCardIndex:             ptr.Int32(1),
+						VolumePlacement: &types.VolumePlacement{
+							GroupId:         ptr.String("__GroupId__"),
+							PartitionNumber: ptr.Int32(1),
+						},
 					},
 					NoDevice:    ptr.String("__NoDevice__"),
 					DeviceName:  ptr.String("__DeviceName__"),
@@ -76500,6 +83737,10 @@ func TestUpdateRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			KernelId:     ptr.String("__KernelId__"),
 			KeyName:      ptr.String("__KeyName__"),
 			Monitoring: &types.RunInstancesMonitoringEnabled{
+				MetricCategoryIds: []string{
+					"__Member__",
+					"__Member__",
+				},
 				Enabled: ptr.Bool(true),
 			},
 			NetworkInterfaces: []types.InstanceNetworkInterfaceSpecification{
@@ -76883,6 +84124,35 @@ func TestUpdateRequestSnapshot_ResetNetworkInterfaceAttribute(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetNetworkInterfaceAttribute"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ResetSecurityGroupAttribute(t *testing.T) {
+	input := &ResetSecurityGroupAttributeInput{
+		GroupId:   ptr.String("__GroupId__"),
+		Attribute: types.SecurityGroupAttributeName("maxRules"),
+		DryRun:    ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResetSecurityGroupAttribute(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResetSecurityGroupAttribute"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -77425,19 +84695,36 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -77445,19 +84732,36 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -77482,6 +84786,10 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 		MaxCount: ptr.Int32(1),
 		MinCount: ptr.Int32(1),
 		Monitoring: &types.RunInstancesMonitoringEnabled{
+			MetricCategoryIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 			Enabled: ptr.Bool(true),
 		},
 		Placement: &types.Placement{
@@ -77634,9 +84942,20 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -77650,9 +84969,20 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),
@@ -78622,6 +85952,10 @@ func TestUpdateRequestSnapshot_UnlockSnapshot(t *testing.T) {
 func TestUpdateRequestSnapshot_UnmonitorInstances(t *testing.T) {
 	input := &UnmonitorInstancesInput{
 		InstanceIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MetricCategoryIds: []string{
 			"__Member__",
 			"__Member__",
 		},

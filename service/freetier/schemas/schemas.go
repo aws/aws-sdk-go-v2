@@ -4,623 +4,544 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetAccountActivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountActivity",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAccountPlanState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountPlanState",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFreeTierUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetFreeTierUsage",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccountActivities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ListAccountActivities",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpgradeAccountPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "UpgradeAccountPlan",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSFreeTierService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "AWSFreeTierService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSFreeTierService = smithy.NewServiceSchema(_AWSFreeTierService, "2023-09-07")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AccountPlanStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "AccountPlanStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AccountPlanStatus_NOT_STARTED *smithy.Schema
-
-var AccountPlanStatus_ACTIVE *smithy.Schema
-
-var AccountPlanStatus_EXPIRED *smithy.Schema
-
-var AccountPlanType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "AccountPlanType",
-}, smithy.ShapeTypeEnum, 2)
-var AccountPlanType_FREE *smithy.Schema
-
-var AccountPlanType_PAID *smithy.Schema
-
-var _Activities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Activities",
-}, smithy.ShapeTypeList, 1)
-var _Activities_member *smithy.Schema
-
-var _ActivityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ActivityId",
-}, smithy.ShapeTypeString, 0)
-
-var ActivityReward = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ActivityReward",
-}, smithy.ShapeTypeUnion, 1)
-var ActivityReward_credit *smithy.Schema
-
-var ActivityStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ActivityStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ActivityStatus_NOT_STARTED *smithy.Schema
-
-var ActivityStatus_IN_PROGRESS *smithy.Schema
-
-var ActivityStatus_COMPLETED *smithy.Schema
-
-var ActivityStatus_EXPIRING *smithy.Schema
-
-var ActivitySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ActivitySummary",
-}, smithy.ShapeTypeStructure, 4)
-var ActivitySummary_activityId *smithy.Schema
-
-var ActivitySummary_title *smithy.Schema
-
-var ActivitySummary_reward *smithy.Schema
-
-var ActivitySummary_status *smithy.Schema
-
-var CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeEnum, 1)
-var CurrencyCode_USD *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 7)
-var Dimension_SERVICE *smithy.Schema
-
-var Dimension_OPERATION *smithy.Schema
-
-var Dimension_USAGE_TYPE *smithy.Schema
-
-var Dimension_REGION *smithy.Schema
-
-var Dimension_FREE_TIER_TYPE *smithy.Schema
-
-var Dimension_DESCRIPTION *smithy.Schema
-
-var Dimension_USAGE_PERCENTAGE *smithy.Schema
-
-var DimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "DimensionValues",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionValues_Key *smithy.Schema
-
-var DimensionValues_Values *smithy.Schema
-
-var DimensionValues_MatchOptions *smithy.Schema
-
-var Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Expression",
-}, smithy.ShapeTypeStructure, 4)
-var Expression_Or *smithy.Schema
-
-var Expression_And *smithy.Schema
-
-var Expression_Not *smithy.Schema
-
-var Expression_Dimensions *smithy.Schema
-
-var _Expressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Expressions",
-}, smithy.ShapeTypeList, 1)
-var _Expressions_member *smithy.Schema
-
-var _FilterActivityStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "FilterActivityStatuses",
-}, smithy.ShapeTypeList, 1)
-var _FilterActivityStatuses_member *smithy.Schema
-
-var FreeTierUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "FreeTierUsage",
-}, smithy.ShapeTypeStructure, 10)
-var FreeTierUsage_service *smithy.Schema
-
-var FreeTierUsage_operation *smithy.Schema
-
-var FreeTierUsage_usageType *smithy.Schema
-
-var FreeTierUsage_region *smithy.Schema
-
-var FreeTierUsage_actualUsageAmount *smithy.Schema
-
-var FreeTierUsage_forecastedUsageAmount *smithy.Schema
-
-var FreeTierUsage_limit *smithy.Schema
-
-var FreeTierUsage_unit *smithy.Schema
-
-var FreeTierUsage_description *smithy.Schema
-
-var FreeTierUsage_freeTierType *smithy.Schema
-
-var _FreeTierUsages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "FreeTierUsages",
-}, smithy.ShapeTypeList, 1)
-var _FreeTierUsages_member *smithy.Schema
-
-var _GenericDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GenericDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var LanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "LanguageCode",
-}, smithy.ShapeTypeEnum, 13)
-var LanguageCode_EN_US *smithy.Schema
-
-var LanguageCode_EN_GB *smithy.Schema
-
-var LanguageCode_ID_ID *smithy.Schema
-
-var LanguageCode_DE_DE *smithy.Schema
-
-var LanguageCode_ES_ES *smithy.Schema
-
-var LanguageCode_FR_FR *smithy.Schema
-
-var LanguageCode_JA_JP *smithy.Schema
-
-var LanguageCode_IT_IT *smithy.Schema
-
-var LanguageCode_PT_PT *smithy.Schema
-
-var LanguageCode_KO_KR *smithy.Schema
-
-var LanguageCode_ZH_CN *smithy.Schema
-
-var LanguageCode_ZH_TW *smithy.Schema
-
-var LanguageCode_TR_TR *smithy.Schema
-
-var MatchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "MatchOption",
-}, smithy.ShapeTypeEnum, 5)
-var MatchOption_EQUALS *smithy.Schema
-
-var MatchOption_STARTS_WITH *smithy.Schema
-
-var MatchOption_ENDS_WITH *smithy.Schema
-
-var MatchOption_CONTAINS *smithy.Schema
-
-var MatchOption_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var _MatchOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "MatchOptions",
-}, smithy.ShapeTypeList, 1)
-var _MatchOptions_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MonetaryAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "MonetaryAmount",
-}, smithy.ShapeTypeStructure, 2)
-var MonetaryAmount_amount *smithy.Schema
-
-var MonetaryAmount_unit *smithy.Schema
-
-var _NextPageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "NextPageToken",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var GetAccountActivityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountActivityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAccountActivityRequest_activityId *smithy.Schema
-
-var GetAccountActivityRequest_languageCode *smithy.Schema
-
-var GetAccountActivityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountActivityResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetAccountActivityResponse_activityId *smithy.Schema
-
-var GetAccountActivityResponse_title *smithy.Schema
-
-var GetAccountActivityResponse_description *smithy.Schema
-
-var GetAccountActivityResponse_status *smithy.Schema
-
-var GetAccountActivityResponse_instructionsUrl *smithy.Schema
-
-var GetAccountActivityResponse_reward *smithy.Schema
-
-var GetAccountActivityResponse_estimatedTimeToCompleteInMinutes *smithy.Schema
-
-var GetAccountActivityResponse_expiresAt *smithy.Schema
-
-var GetAccountActivityResponse_startedAt *smithy.Schema
-
-var GetAccountActivityResponse_completedAt *smithy.Schema
-
-var GetAccountPlanStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountPlanStateRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccountPlanStateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetAccountPlanStateResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetAccountPlanStateResponse_accountId *smithy.Schema
-
-var GetAccountPlanStateResponse_accountPlanType *smithy.Schema
-
-var GetAccountPlanStateResponse_accountPlanStatus *smithy.Schema
-
-var GetAccountPlanStateResponse_accountPlanRemainingCredits *smithy.Schema
-
-var GetAccountPlanStateResponse_accountPlanExpirationDate *smithy.Schema
-
-var GetFreeTierUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetFreeTierUsageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetFreeTierUsageRequest_filter *smithy.Schema
-
-var GetFreeTierUsageRequest_maxResults *smithy.Schema
-
-var GetFreeTierUsageRequest_nextToken *smithy.Schema
-
-var GetFreeTierUsageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "GetFreeTierUsageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetFreeTierUsageResponse_freeTierUsages *smithy.Schema
-
-var GetFreeTierUsageResponse_nextToken *smithy.Schema
-
-var ListAccountActivitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ListAccountActivitiesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAccountActivitiesRequest_filterActivityStatuses *smithy.Schema
-
-var ListAccountActivitiesRequest_nextToken *smithy.Schema
-
-var ListAccountActivitiesRequest_maxResults *smithy.Schema
-
-var ListAccountActivitiesRequest_languageCode *smithy.Schema
-
-var ListAccountActivitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "ListAccountActivitiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccountActivitiesResponse_activities *smithy.Schema
-
-var ListAccountActivitiesResponse_nextToken *smithy.Schema
-
-var UpgradeAccountPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "UpgradeAccountPlanRequest",
-}, smithy.ShapeTypeStructure, 1)
-var UpgradeAccountPlanRequest_accountPlanType *smithy.Schema
-
-var UpgradeAccountPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.freetier",
-	Name:      "UpgradeAccountPlanResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpgradeAccountPlanResponse_accountId *smithy.Schema
-
-var UpgradeAccountPlanResponse_accountPlanType *smithy.Schema
-
-var UpgradeAccountPlanResponse_accountPlanStatus *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _GenericString)
-
-	AccountPlanStatus_NOT_STARTED = AccountPlanStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	AccountPlanStatus_ACTIVE = AccountPlanStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AccountPlanStatus_EXPIRED = AccountPlanStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	AccountPlanType_FREE = AccountPlanType.AddMember("FREE", smithyprelude.Unit)
-
-	AccountPlanType_PAID = AccountPlanType.AddMember("PAID", smithyprelude.Unit)
-
-	CurrencyCode_USD = CurrencyCode.AddMember("USD", smithyprelude.Unit)
-
-	MonetaryAmount_amount = MonetaryAmount.AddMember("amount", _GenericDouble)
-
-	MonetaryAmount_unit = MonetaryAmount.AddMember("unit", CurrencyCode)
-
-	ActivityReward_credit = ActivityReward.AddMember("credit", MonetaryAmount)
-
-	ActivityStatus_NOT_STARTED = ActivityStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	ActivityStatus_IN_PROGRESS = ActivityStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ActivityStatus_COMPLETED = ActivityStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ActivityStatus_EXPIRING = ActivityStatus.AddMember("EXPIRING", smithyprelude.Unit)
-
-	ActivitySummary_activityId = ActivitySummary.AddMember("activityId", _ActivityId)
-
-	ActivitySummary_title = ActivitySummary.AddMember("title", _GenericString)
-
-	ActivitySummary_reward = ActivitySummary.AddMember("reward", ActivityReward)
-
-	ActivitySummary_status = ActivitySummary.AddMember("status", ActivityStatus)
-
-	_Activities_member = _Activities.AddMember("member", ActivitySummary)
-
-	Dimension_SERVICE = Dimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	Dimension_OPERATION = Dimension.AddMember("OPERATION", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE = Dimension.AddMember("USAGE_TYPE", smithyprelude.Unit)
-
-	Dimension_REGION = Dimension.AddMember("REGION", smithyprelude.Unit)
-
-	Dimension_FREE_TIER_TYPE = Dimension.AddMember("FREE_TIER_TYPE", smithyprelude.Unit)
-
-	Dimension_DESCRIPTION = Dimension.AddMember("DESCRIPTION", smithyprelude.Unit)
-
-	Dimension_USAGE_PERCENTAGE = Dimension.AddMember("USAGE_PERCENTAGE", smithyprelude.Unit)
-
-	_Values_member = _Values.AddMember("member", _Value)
-
-	MatchOption_EQUALS = MatchOption.AddMember("EQUALS", smithyprelude.Unit)
-
-	MatchOption_STARTS_WITH = MatchOption.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	MatchOption_ENDS_WITH = MatchOption.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	MatchOption_CONTAINS = MatchOption.AddMember("CONTAINS", smithyprelude.Unit)
-
-	MatchOption_GREATER_THAN_OR_EQUAL = MatchOption.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	_MatchOptions_member = _MatchOptions.AddMember("member", MatchOption)
-
-	DimensionValues_Key = DimensionValues.AddMember("Key", Dimension)
-
-	DimensionValues_Values = DimensionValues.AddMember("Values", _Values)
-
-	DimensionValues_MatchOptions = DimensionValues.AddMember("MatchOptions", _MatchOptions)
-
-	_Expressions_member = _Expressions.AddMember("member", Expression)
-
-	Expression_Or = Expression.AddMember("Or", _Expressions)
-
-	Expression_And = Expression.AddMember("And", _Expressions)
-
-	Expression_Not = Expression.AddMember("Not", Expression)
-
-	Expression_Dimensions = Expression.AddMember("Dimensions", DimensionValues)
-
-	_FilterActivityStatuses_member = _FilterActivityStatuses.AddMember("member", ActivityStatus)
-
-	FreeTierUsage_service = FreeTierUsage.AddMember("service", _GenericString)
-
-	FreeTierUsage_operation = FreeTierUsage.AddMember("operation", _GenericString)
-
-	FreeTierUsage_usageType = FreeTierUsage.AddMember("usageType", _GenericString)
-
-	FreeTierUsage_region = FreeTierUsage.AddMember("region", _GenericString)
-
-	FreeTierUsage_actualUsageAmount = FreeTierUsage.AddMember("actualUsageAmount", _GenericDouble)
-
-	FreeTierUsage_forecastedUsageAmount = FreeTierUsage.AddMember("forecastedUsageAmount", _GenericDouble)
-
-	FreeTierUsage_limit = FreeTierUsage.AddMember("limit", _GenericDouble)
-
-	FreeTierUsage_unit = FreeTierUsage.AddMember("unit", _GenericString)
-
-	FreeTierUsage_description = FreeTierUsage.AddMember("description", _GenericString)
-
-	FreeTierUsage_freeTierType = FreeTierUsage.AddMember("freeTierType", _GenericString)
-
-	_FreeTierUsages_member = _FreeTierUsages.AddMember("member", FreeTierUsage)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _GenericString)
-
-	LanguageCode_EN_US = LanguageCode.AddMember("EN_US", smithyprelude.Unit)
-
-	LanguageCode_EN_GB = LanguageCode.AddMember("EN_GB", smithyprelude.Unit)
-
-	LanguageCode_ID_ID = LanguageCode.AddMember("ID_ID", smithyprelude.Unit)
-
-	LanguageCode_DE_DE = LanguageCode.AddMember("DE_DE", smithyprelude.Unit)
-
-	LanguageCode_ES_ES = LanguageCode.AddMember("ES_ES", smithyprelude.Unit)
-
-	LanguageCode_FR_FR = LanguageCode.AddMember("FR_FR", smithyprelude.Unit)
-
-	LanguageCode_JA_JP = LanguageCode.AddMember("JA_JP", smithyprelude.Unit)
-
-	LanguageCode_IT_IT = LanguageCode.AddMember("IT_IT", smithyprelude.Unit)
-
-	LanguageCode_PT_PT = LanguageCode.AddMember("PT_PT", smithyprelude.Unit)
-
-	LanguageCode_KO_KR = LanguageCode.AddMember("KO_KR", smithyprelude.Unit)
-
-	LanguageCode_ZH_CN = LanguageCode.AddMember("ZH_CN", smithyprelude.Unit)
-
-	LanguageCode_ZH_TW = LanguageCode.AddMember("ZH_TW", smithyprelude.Unit)
-
-	LanguageCode_TR_TR = LanguageCode.AddMember("TR_TR", smithyprelude.Unit)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _GenericString)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _GenericString)
-
-	ValidationException_message = ValidationException.AddMember("message", _GenericString)
-
-	GetAccountActivityRequest_activityId = GetAccountActivityRequest.AddMember("activityId", _ActivityId)
-
-	GetAccountActivityRequest_languageCode = GetAccountActivityRequest.AddMember("languageCode", LanguageCode)
-
-	GetAccountActivityResponse_activityId = GetAccountActivityResponse.AddMember("activityId", _ActivityId)
-
-	GetAccountActivityResponse_title = GetAccountActivityResponse.AddMember("title", _GenericString)
-
-	GetAccountActivityResponse_description = GetAccountActivityResponse.AddMember("description", _GenericString)
-
-	GetAccountActivityResponse_status = GetAccountActivityResponse.AddMember("status", ActivityStatus)
-
-	GetAccountActivityResponse_instructionsUrl = GetAccountActivityResponse.AddMember("instructionsUrl", _GenericString)
-
-	GetAccountActivityResponse_reward = GetAccountActivityResponse.AddMember("reward", ActivityReward)
-
-	GetAccountActivityResponse_estimatedTimeToCompleteInMinutes = GetAccountActivityResponse.AddMember("estimatedTimeToCompleteInMinutes", smithyprelude.Integer)
-
-	GetAccountActivityResponse_expiresAt = GetAccountActivityResponse.AddMember("expiresAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAccountActivityResponse_startedAt = GetAccountActivityResponse.AddMember("startedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAccountActivityResponse_completedAt = GetAccountActivityResponse.AddMember("completedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetAccountPlanStateResponse_accountId = GetAccountPlanStateResponse.AddMember("accountId", _AccountId)
-
-	GetAccountPlanStateResponse_accountPlanType = GetAccountPlanStateResponse.AddMember("accountPlanType", AccountPlanType)
-
-	GetAccountPlanStateResponse_accountPlanStatus = GetAccountPlanStateResponse.AddMember("accountPlanStatus", AccountPlanStatus)
-
-	GetAccountPlanStateResponse_accountPlanRemainingCredits = GetAccountPlanStateResponse.AddMember("accountPlanRemainingCredits", MonetaryAmount)
-
-	GetAccountPlanStateResponse_accountPlanExpirationDate = GetAccountPlanStateResponse.AddMember("accountPlanExpirationDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetFreeTierUsageRequest_filter = GetFreeTierUsageRequest.AddMember("filter", Expression)
-
-	GetFreeTierUsageRequest_maxResults = GetFreeTierUsageRequest.AddMember("maxResults", _MaxResults)
-
-	GetFreeTierUsageRequest_nextToken = GetFreeTierUsageRequest.AddMember("nextToken", _NextPageToken)
-
-	GetFreeTierUsageResponse_freeTierUsages = GetFreeTierUsageResponse.AddMember("freeTierUsages", _FreeTierUsages)
-
-	GetFreeTierUsageResponse_nextToken = GetFreeTierUsageResponse.AddMember("nextToken", _NextPageToken)
-
-	ListAccountActivitiesRequest_filterActivityStatuses = ListAccountActivitiesRequest.AddMember("filterActivityStatuses", _FilterActivityStatuses)
-
-	ListAccountActivitiesRequest_nextToken = ListAccountActivitiesRequest.AddMember("nextToken", _NextPageToken)
-
-	ListAccountActivitiesRequest_maxResults = ListAccountActivitiesRequest.AddMember("maxResults", _MaxResults)
-
-	ListAccountActivitiesRequest_languageCode = ListAccountActivitiesRequest.AddMember("languageCode", LanguageCode)
-
-	ListAccountActivitiesResponse_activities = ListAccountActivitiesResponse.AddMember("activities", _Activities)
-
-	ListAccountActivitiesResponse_nextToken = ListAccountActivitiesResponse.AddMember("nextToken", _NextPageToken)
-
-	UpgradeAccountPlanRequest_accountPlanType = UpgradeAccountPlanRequest.AddMember("accountPlanType", AccountPlanType)
-
-	UpgradeAccountPlanResponse_accountId = UpgradeAccountPlanResponse.AddMember("accountId", _AccountId)
-
-	UpgradeAccountPlanResponse_accountPlanType = UpgradeAccountPlanResponse.AddMember("accountPlanType", AccountPlanType)
-
-	UpgradeAccountPlanResponse_accountPlanStatus = UpgradeAccountPlanResponse.AddMember("accountPlanStatus", AccountPlanStatus)
-
+const ns = "com.amazonaws.freetier"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eMI7F,
+	eCZgF,
+	e8Fp2,
+	epwz6,
+	ekOpM,
+	e3m1R,
+	erhKV, eeVOu,
+	eB6R6,
+	ecW7l, e9HOw, e6sw1, ePmyM,
+	ek72L, eki4P, eM4vm,
+	eII07, eW5iG,
+	ep52g,
+	ePoMa, ewq6x,
+	e0pZW, eq9Sg, eA5qm, eY3iw, ecebi,
+	eJqbu, eIrRu, etW3Q, eZTm6, edsRi,
+	eFV2L, eSgwr,
+	eDAGq, eWfQv, eauOX, eY6Gu, ex5mv, eyh1R, e3D9H, eu55Z,
+	ewZfm, eYwlI, emWbD, eBm4u,
+	eG1QZ, er9Ye, eLHzI, eblJy, eTOpf,
+	ejoxt, ePClt,
+	e3Iug, evk9i,
+	ezbPf, exC6i, eFXPK, eWttJ, eBKPh, eOPyP, e7Zm5, e2NFD, eQRaN, eWvnt, eacgK,
+	euQzI, exVHA,
+	eygrQ,
+	eLQh6,
+	ew1MU, eFXmQ,
+	eKspc, elWvq, ex2qK, ePN7A, emTK4, eIIn6, e6Pq2, eBwC0, eoHGi, ewSjf, e20l7, eFWUE, eZX3H, eAzK7,
+	eiPEs, enk9B, e302z, eFwVH, etvCT, eO1t0,
+	evdOE, e5J43,
+	eXYwW,
+	eBnJj, erTLf, eTFln,
+	eMsow,
+	evunP, ezfzD,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	e6R8s,
+	eWvtT, e6rpK,
+	e3bim, eZOxY, eF8gq,
+	e3QLl, egApQ, elheK, eNL16, eZrLa, eT5W3, ei5I9, eApOS, ewo1j, echyw, exPge,
+	eutY3,
+	ed63C, e9ImT, e6ZVf, eev21, epUoK, eb8MZ,
+	e8Diu, eWvOl, eJN3j, eMyeo,
+	ejxR6, eg95o, eaIIz,
+	emy31, evQR3, eXbLr, eJZI3, ezUqm,
+	eQutS, e8NMD, eApCE,
+	eEer6, emEoI,
+	eb7gM, eu9Fs, ecDN8, ecD7W smithy.SchemaExtensions
+
+var iMI7F = n("GetAccountActivity")
+var iCZgF = n("GetAccountPlanState")
+var i8Fp2 = n("GetFreeTierUsage")
+var ipwz6 = n("ListAccountActivities")
+var ikOpM = n("UpgradeAccountPlan")
+var i3m1R = n("AWSFreeTierService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var icW7l = n("AccountPlanStatus")
+var ik72L = n("AccountPlanType")
+var iII07 = n("Activities")
+var ip52g = n("ActivityId")
+var iPoMa = n("ActivityReward")
+var i0pZW = n("ActivityStatus")
+var iJqbu = n("ActivitySummary")
+var iFV2L = n("CurrencyCode")
+var iDAGq = n("Dimension")
+var iwZfm = n("DimensionValues")
+var iG1QZ = n("Expression")
+var ijoxt = n("Expressions")
+var i3Iug = n("FilterActivityStatuses")
+var izbPf = n("FreeTierUsage")
+var iuQzI = n("FreeTierUsages")
+var iygrQ = n("GenericDouble")
+var iLQh6 = n("GenericString")
+var iw1MU = n("InternalServerException")
+var iKspc = n("LanguageCode")
+var iiPEs = n("MatchOption")
+var ivdOE = n("MatchOptions")
+var iXYwW = n("MaxResults")
+var iBnJj = n("MonetaryAmount")
+var iMsow = n("NextPageToken")
+var ivunP = n("ResourceNotFoundException")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var i6R8s = n("Value")
+var iWvtT = n("Values")
+var i3bim = n("GetAccountActivityRequest")
+var i3QLl = n("GetAccountActivityResponse")
+var iutY3 = n("GetAccountPlanStateRequest")
+var id63C = n("GetAccountPlanStateResponse")
+var i8Diu = n("GetFreeTierUsageRequest")
+var ijxR6 = n("GetFreeTierUsageResponse")
+var imy31 = n("ListAccountActivitiesRequest")
+var iQutS = n("ListAccountActivitiesResponse")
+var iEer6 = n("UpgradeAccountPlanRequest")
+var ib7gM = n("UpgradeAccountPlanResponse")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+
+var mrhKV = l(&seVOu)
+var mcW7l = l(&s9HOw, &s6sw1, &sPmyM)
+var mk72L = l(&ski4P, &sM4vm)
+var mII07 = l(&sW5iG)
+var mPoMa = l(&swq6x)
+var m0pZW = l(&sq9Sg, &sA5qm, &sY3iw, &scebi)
+var mJqbu = l(&sIrRu, &stW3Q, &sZTm6, &sdsRi)
+var mFV2L = l(&sSgwr)
+var mDAGq = l(&sWfQv, &sauOX, &sY6Gu, &sx5mv, &syh1R, &s3D9H, &su55Z)
+var mwZfm = l(&sYwlI, &smWbD, &sBm4u)
+var mG1QZ = l(&sr9Ye, &sLHzI, &sblJy, &sTOpf)
+var mjoxt = l(&sPClt)
+var m3Iug = l(&svk9i)
+var mzbPf = lh(&hzbPf, &sxC6i, &sFXPK, &sWttJ, &sBKPh, &sOPyP, &s7Zm5, &s2NFD, &sQRaN, &sWvnt, &sacgK)
+var muQzI = l(&sxVHA)
+var mw1MU = l(&sFXmQ)
+var mKspc = lh(&hKspc, &slWvq, &sx2qK, &sPN7A, &smTK4, &sIIn6, &s6Pq2, &sBwC0, &soHGi, &swSjf, &s20l7, &sFWUE, &sZX3H, &sAzK7)
+var miPEs = l(&snk9B, &s302z, &sFwVH, &stvCT, &sO1t0)
+var mvdOE = l(&s5J43)
+var mBnJj = l(&srTLf, &sTFln)
+var mvunP = l(&szfzD)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mWvtT = l(&s6rpK)
+var m3bim = l(&sZOxY, &sF8gq)
+var m3QLl = lh(&h3QLl, &sgApQ, &slheK, &sNL16, &sZrLa, &sT5W3, &si5I9, &sApOS, &swo1j, &schyw, &sxPge)
+var md63C = l(&s9ImT, &s6ZVf, &sev21, &spUoK, &sb8MZ)
+var m8Diu = l(&sWvOl, &sJN3j, &sMyeo)
+var mjxR6 = l(&sg95o, &saIIz)
+var mmy31 = l(&svQR3, &sXbLr, &sJZI3, &szUqm)
+var mQutS = l(&s8NMD, &sApCE)
+var mEer6 = l(&smEoI)
+var mb7gM = l(&su9Fs, &scDN8, &scD7W)
+
+var hzbPf = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	8, 0, 0, 0, 5, 0, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 2, 0, 1, 6,
+	0, 0, 9, 0, 3, 0, 0, 0,
+}}
+var hKspc = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 0, 0, 3, 1, 0, 0, 4, 0, 0, 0, 11, 0, 0, 0, 0, 0, 10, 0, 5, 0, 6, 2, 12,
+	8, 13, 0, 0, 0, 0, 7, 0,
+}}
+var h3QLl = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 0, 8, 2, 4, 3, 0, 6, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0,
+	0, 0, 0, 0, 10, 0, 7, 0,
+}}
+
+var sMI7F = s(&iMI7F, nil, nil, kO, &eMI7F)
+var sCZgF = s(&iCZgF, nil, nil, kO, &eCZgF)
+var s8Fp2 = s(&i8Fp2, nil, nil, kO, &e8Fp2)
+var spwz6 = s(&ipwz6, nil, nil, kO, &epwz6)
+var skOpM = s(&ikOpM, nil, nil, kO, &ekOpM)
+var s3m1R = s(&i3m1R, nil, nil, kV, &e3m1R)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &iLQh6, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var scW7l = s(&icW7l, &mcW7l, nil, ke, &ecW7l)
+var s9HOw = f("NOT_STARTED", &pUnit, nil, nil, kT, &e9HOw)
+var s6sw1 = f("ACTIVE", &pUnit, nil, nil, kT, &e6sw1)
+var sPmyM = f("EXPIRED", &pUnit, nil, nil, kT, &ePmyM)
+var sk72L = s(&ik72L, &mk72L, nil, ke, &ek72L)
+var ski4P = f("FREE", &pUnit, nil, nil, kT, &eki4P)
+var sM4vm = f("PAID", &pUnit, nil, nil, kT, &eM4vm)
+var sII07 = s(&iII07, &mII07, nil, kL, &eII07)
+var sW5iG = f("member", &iJqbu, &mJqbu, nil, kT, &eW5iG)
+var sp52g = s(&ip52g, nil, nil, ks, &ep52g)
+var sPoMa = s(&iPoMa, &mPoMa, nil, kU, &ePoMa)
+var swq6x = f("credit", &iBnJj, &mBnJj, nil, kT, &ewq6x)
+var s0pZW = s(&i0pZW, &m0pZW, nil, ke, &e0pZW)
+var sq9Sg = f("NOT_STARTED", &pUnit, nil, nil, kT, &eq9Sg)
+var sA5qm = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eA5qm)
+var sY3iw = f("COMPLETED", &pUnit, nil, nil, kT, &eY3iw)
+var scebi = f("EXPIRING", &pUnit, nil, nil, kT, &ecebi)
+var sJqbu = s(&iJqbu, &mJqbu, nil, kT, &eJqbu)
+var sIrRu = f("activityId", &ip52g, nil, nil, ks, &eIrRu)
+var stW3Q = f("title", &iLQh6, nil, nil, ks, &etW3Q)
+var sZTm6 = f("reward", &iPoMa, &mPoMa, nil, kU, &eZTm6)
+var sdsRi = f("status", &i0pZW, &m0pZW, nil, ke, &edsRi)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var sWfQv = f("SERVICE", &pUnit, nil, nil, kT, &eWfQv)
+var sauOX = f("OPERATION", &pUnit, nil, nil, kT, &eauOX)
+var sY6Gu = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eY6Gu)
+var sx5mv = f("REGION", &pUnit, nil, nil, kT, &ex5mv)
+var syh1R = f("FREE_TIER_TYPE", &pUnit, nil, nil, kT, &eyh1R)
+var s3D9H = f("DESCRIPTION", &pUnit, nil, nil, kT, &e3D9H)
+var su55Z = f("USAGE_PERCENTAGE", &pUnit, nil, nil, kT, &eu55Z)
+var swZfm = s(&iwZfm, &mwZfm, nil, kT, &ewZfm)
+var sYwlI = f("Key", &iDAGq, &mDAGq, nil, ke, &eYwlI)
+var smWbD = f("Values", &iWvtT, &mWvtT, nil, kL, &emWbD)
+var sBm4u = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eBm4u)
+var sG1QZ = s(&iG1QZ, &mG1QZ, nil, kT, &eG1QZ)
+var sr9Ye = f("Or", &ijoxt, &mjoxt, nil, kL, &er9Ye)
+var sLHzI = f("And", &ijoxt, &mjoxt, nil, kL, &eLHzI)
+var sblJy = f("Not", &iG1QZ, nil, nil, kT, &eblJy)
+var sTOpf = f("Dimensions", &iwZfm, &mwZfm, nil, kT, &eTOpf)
+var sjoxt = s(&ijoxt, &mjoxt, nil, kL, &ejoxt)
+var sPClt = f("member", &iG1QZ, nil, nil, kT, &ePClt)
+var s3Iug = s(&i3Iug, &m3Iug, nil, kL, &e3Iug)
+var svk9i = f("member", &i0pZW, &m0pZW, nil, ke, &evk9i)
+var szbPf = s(&izbPf, &mzbPf, nil, kT, &ezbPf)
+var sxC6i = f("service", &iLQh6, nil, nil, ks, &exC6i)
+var sFXPK = f("operation", &iLQh6, nil, nil, ks, &eFXPK)
+var sWttJ = f("usageType", &iLQh6, nil, nil, ks, &eWttJ)
+var sBKPh = f("region", &iLQh6, nil, nil, ks, &eBKPh)
+var sOPyP = f("actualUsageAmount", &iygrQ, nil, nil, kx, &eOPyP)
+var s7Zm5 = f("forecastedUsageAmount", &iygrQ, nil, nil, kx, &e7Zm5)
+var s2NFD = f("limit", &iygrQ, nil, nil, kx, &e2NFD)
+var sQRaN = f("unit", &iLQh6, nil, nil, ks, &eQRaN)
+var sWvnt = f("description", &iLQh6, nil, nil, ks, &eWvnt)
+var sacgK = f("freeTierType", &iLQh6, nil, nil, ks, &eacgK)
+var suQzI = s(&iuQzI, &muQzI, nil, kL, &euQzI)
+var sxVHA = f("member", &izbPf, &mzbPf, nil, kT, &exVHA)
+var sygrQ = s(&iygrQ, nil, nil, kx, &eygrQ)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &iLQh6, nil, nil, ks, &eFXmQ)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var slWvq = f("EN_US", &pUnit, nil, nil, kT, &elWvq)
+var sx2qK = f("EN_GB", &pUnit, nil, nil, kT, &ex2qK)
+var sPN7A = f("ID_ID", &pUnit, nil, nil, kT, &ePN7A)
+var smTK4 = f("DE_DE", &pUnit, nil, nil, kT, &emTK4)
+var sIIn6 = f("ES_ES", &pUnit, nil, nil, kT, &eIIn6)
+var s6Pq2 = f("FR_FR", &pUnit, nil, nil, kT, &e6Pq2)
+var sBwC0 = f("JA_JP", &pUnit, nil, nil, kT, &eBwC0)
+var soHGi = f("IT_IT", &pUnit, nil, nil, kT, &eoHGi)
+var swSjf = f("PT_PT", &pUnit, nil, nil, kT, &ewSjf)
+var s20l7 = f("KO_KR", &pUnit, nil, nil, kT, &e20l7)
+var sFWUE = f("ZH_CN", &pUnit, nil, nil, kT, &eFWUE)
+var sZX3H = f("ZH_TW", &pUnit, nil, nil, kT, &eZX3H)
+var sAzK7 = f("TR_TR", &pUnit, nil, nil, kT, &eAzK7)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var snk9B = f("EQUALS", &pUnit, nil, nil, kT, &enk9B)
+var s302z = f("STARTS_WITH", &pUnit, nil, nil, kT, &e302z)
+var sFwVH = f("ENDS_WITH", &pUnit, nil, nil, kT, &eFwVH)
+var stvCT = f("CONTAINS", &pUnit, nil, nil, kT, &etvCT)
+var sO1t0 = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eO1t0)
+var svdOE = s(&ivdOE, &mvdOE, nil, kL, &evdOE)
+var s5J43 = f("member", &iiPEs, &miPEs, nil, ke, &e5J43)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sBnJj = s(&iBnJj, &mBnJj, nil, kT, &eBnJj)
+var srTLf = f("amount", &iygrQ, nil, nil, kx, &erTLf)
+var sTFln = f("unit", &iFV2L, &mFV2L, nil, ke, &eTFln)
+var sMsow = s(&iMsow, nil, nil, ks, &eMsow)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &iLQh6, nil, nil, ks, &ezfzD)
+var sOkKV = s(&iOkKV, &mOkKV, &t4, kT, &eOkKV)
+var sJb8b = f("message", &iLQh6, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &iLQh6, nil, nil, ks, &eCVAt)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &i6R8s, nil, nil, ks, &e6rpK)
+var s3bim = s(&i3bim, &m3bim, nil, kT, &e3bim)
+var sZOxY = f("activityId", &ip52g, nil, nil, ks, &eZOxY)
+var sF8gq = f("languageCode", &iKspc, &mKspc, nil, ke, &eF8gq)
+var s3QLl = s(&i3QLl, &m3QLl, nil, kT, &e3QLl)
+var sgApQ = f("activityId", &ip52g, nil, nil, ks, &egApQ)
+var slheK = f("title", &iLQh6, nil, nil, ks, &elheK)
+var sNL16 = f("description", &iLQh6, nil, nil, ks, &eNL16)
+var sZrLa = f("status", &i0pZW, &m0pZW, nil, ke, &eZrLa)
+var sT5W3 = f("instructionsUrl", &iLQh6, nil, nil, ks, &eT5W3)
+var si5I9 = f("reward", &iPoMa, &mPoMa, nil, kU, &ei5I9)
+var sApOS = f("estimatedTimeToCompleteInMinutes", &pInteger, nil, nil, ki, &eApOS)
+var swo1j = f("expiresAt", &pTimestamp, nil, &t6, kt, &ewo1j)
+var schyw = f("startedAt", &pTimestamp, nil, &t6, kt, &echyw)
+var sxPge = f("completedAt", &pTimestamp, nil, &t6, kt, &exPge)
+var sutY3 = s(&iutY3, nil, nil, kT, &eutY3)
+var sd63C = s(&id63C, &md63C, nil, kT, &ed63C)
+var s9ImT = f("accountId", &iB6R6, nil, nil, ks, &e9ImT)
+var s6ZVf = f("accountPlanType", &ik72L, &mk72L, nil, ke, &e6ZVf)
+var sev21 = f("accountPlanStatus", &icW7l, &mcW7l, nil, ke, &eev21)
+var spUoK = f("accountPlanRemainingCredits", &iBnJj, &mBnJj, nil, kT, &epUoK)
+var sb8MZ = f("accountPlanExpirationDate", &pTimestamp, nil, &t6, kt, &eb8MZ)
+var s8Diu = s(&i8Diu, &m8Diu, nil, kT, &e8Diu)
+var sWvOl = f("filter", &iG1QZ, &mG1QZ, nil, kT, &eWvOl)
+var sJN3j = f("maxResults", &iXYwW, nil, nil, ki, &eJN3j)
+var sMyeo = f("nextToken", &iMsow, nil, nil, ks, &eMyeo)
+var sjxR6 = s(&ijxR6, &mjxR6, nil, kT, &ejxR6)
+var sg95o = f("freeTierUsages", &iuQzI, &muQzI, nil, kL, &eg95o)
+var saIIz = f("nextToken", &iMsow, nil, nil, ks, &eaIIz)
+var smy31 = s(&imy31, &mmy31, nil, kT, &emy31)
+var svQR3 = f("filterActivityStatuses", &i3Iug, &m3Iug, nil, kL, &evQR3)
+var sXbLr = f("nextToken", &iMsow, nil, nil, ks, &eXbLr)
+var sJZI3 = f("maxResults", &iXYwW, nil, nil, ki, &eJZI3)
+var szUqm = f("languageCode", &iKspc, &mKspc, nil, ke, &ezUqm)
+var sQutS = s(&iQutS, &mQutS, nil, kT, &eQutS)
+var s8NMD = f("activities", &iII07, &mII07, nil, kL, &e8NMD)
+var sApCE = f("nextToken", &iMsow, nil, nil, ks, &eApCE)
+var sEer6 = s(&iEer6, &mEer6, nil, kT, &eEer6)
+var smEoI = f("accountPlanType", &ik72L, &mk72L, nil, ke, &emEoI)
+var sb7gM = s(&ib7gM, &mb7gM, nil, kT, &eb7gM)
+var su9Fs = f("accountId", &iB6R6, nil, nil, ks, &eu9Fs)
+var scDN8 = f("accountPlanType", &ik72L, &mk72L, nil, ke, &ecDN8)
+var scD7W = f("accountPlanStatus", &icW7l, &mcW7l, nil, ke, &ecD7W)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sblJy = f("Not", &iG1QZ, &mG1QZ, nil, kT, &eblJy)
+	sPClt = f("member", &iG1QZ, &mG1QZ, nil, kT, &ePClt)
+}
+
+var GetAccountActivity = &sMI7F
+
+var GetAccountPlanState = &sCZgF
+
+var GetFreeTierUsage = &s8Fp2
+
+var ListAccountActivities = &spwz6
+
+var UpgradeAccountPlan = &skOpM
+
+var _AWSFreeTierService = &s3m1R
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var AccountPlanStatus = &scW7l
+var AccountPlanStatus_NOT_STARTED = &s9HOw
+var AccountPlanStatus_ACTIVE = &s6sw1
+var AccountPlanStatus_EXPIRED = &sPmyM
+
+var AccountPlanType = &sk72L
+var AccountPlanType_FREE = &ski4P
+var AccountPlanType_PAID = &sM4vm
+
+var _Activities = &sII07
+var _Activities_member = &sW5iG
+
+var _ActivityId = &sp52g
+
+var ActivityReward = &sPoMa
+var ActivityReward_credit = &swq6x
+
+var ActivityStatus = &s0pZW
+var ActivityStatus_NOT_STARTED = &sq9Sg
+var ActivityStatus_IN_PROGRESS = &sA5qm
+var ActivityStatus_COMPLETED = &sY3iw
+var ActivityStatus_EXPIRING = &scebi
+
+var ActivitySummary = &sJqbu
+var ActivitySummary_activityId = &sIrRu
+var ActivitySummary_title = &stW3Q
+var ActivitySummary_reward = &sZTm6
+var ActivitySummary_status = &sdsRi
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_USD = &sSgwr
+
+var Dimension = &sDAGq
+var Dimension_SERVICE = &sWfQv
+var Dimension_OPERATION = &sauOX
+var Dimension_USAGE_TYPE = &sY6Gu
+var Dimension_REGION = &sx5mv
+var Dimension_FREE_TIER_TYPE = &syh1R
+var Dimension_DESCRIPTION = &s3D9H
+var Dimension_USAGE_PERCENTAGE = &su55Z
+
+var DimensionValues = &swZfm
+var DimensionValues_Key = &sYwlI
+var DimensionValues_Values = &smWbD
+var DimensionValues_MatchOptions = &sBm4u
+
+var Expression = &sG1QZ
+var Expression_Or = &sr9Ye
+var Expression_And = &sLHzI
+var Expression_Not = &sblJy
+var Expression_Dimensions = &sTOpf
+
+var _Expressions = &sjoxt
+var _Expressions_member = &sPClt
+
+var _FilterActivityStatuses = &s3Iug
+var _FilterActivityStatuses_member = &svk9i
+
+var FreeTierUsage = &szbPf
+var FreeTierUsage_service = &sxC6i
+var FreeTierUsage_operation = &sFXPK
+var FreeTierUsage_usageType = &sWttJ
+var FreeTierUsage_region = &sBKPh
+var FreeTierUsage_actualUsageAmount = &sOPyP
+var FreeTierUsage_forecastedUsageAmount = &s7Zm5
+var FreeTierUsage_limit = &s2NFD
+var FreeTierUsage_unit = &sQRaN
+var FreeTierUsage_description = &sWvnt
+var FreeTierUsage_freeTierType = &sacgK
+
+var _FreeTierUsages = &suQzI
+var _FreeTierUsages_member = &sxVHA
+
+var _GenericDouble = &sygrQ
+
+var _GenericString = &sLQh6
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LanguageCode = &sKspc
+var LanguageCode_EN_US = &slWvq
+var LanguageCode_EN_GB = &sx2qK
+var LanguageCode_ID_ID = &sPN7A
+var LanguageCode_DE_DE = &smTK4
+var LanguageCode_ES_ES = &sIIn6
+var LanguageCode_FR_FR = &s6Pq2
+var LanguageCode_JA_JP = &sBwC0
+var LanguageCode_IT_IT = &soHGi
+var LanguageCode_PT_PT = &swSjf
+var LanguageCode_KO_KR = &s20l7
+var LanguageCode_ZH_CN = &sFWUE
+var LanguageCode_ZH_TW = &sZX3H
+var LanguageCode_TR_TR = &sAzK7
+
+var MatchOption = &siPEs
+var MatchOption_EQUALS = &snk9B
+var MatchOption_STARTS_WITH = &s302z
+var MatchOption_ENDS_WITH = &sFwVH
+var MatchOption_CONTAINS = &stvCT
+var MatchOption_GREATER_THAN_OR_EQUAL = &sO1t0
+
+var _MatchOptions = &svdOE
+var _MatchOptions_member = &s5J43
+
+var _MaxResults = &sXYwW
+
+var MonetaryAmount = &sBnJj
+var MonetaryAmount_amount = &srTLf
+var MonetaryAmount_unit = &sTFln
+
+var _NextPageToken = &sMsow
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Value = &s6R8s
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var GetAccountActivityRequest = &s3bim
+var GetAccountActivityRequest_activityId = &sZOxY
+var GetAccountActivityRequest_languageCode = &sF8gq
+
+var GetAccountActivityResponse = &s3QLl
+var GetAccountActivityResponse_activityId = &sgApQ
+var GetAccountActivityResponse_title = &slheK
+var GetAccountActivityResponse_description = &sNL16
+var GetAccountActivityResponse_status = &sZrLa
+var GetAccountActivityResponse_instructionsUrl = &sT5W3
+var GetAccountActivityResponse_reward = &si5I9
+var GetAccountActivityResponse_estimatedTimeToCompleteInMinutes = &sApOS
+var GetAccountActivityResponse_expiresAt = &swo1j
+var GetAccountActivityResponse_startedAt = &schyw
+var GetAccountActivityResponse_completedAt = &sxPge
+
+var GetAccountPlanStateRequest = &sutY3
+
+var GetAccountPlanStateResponse = &sd63C
+var GetAccountPlanStateResponse_accountId = &s9ImT
+var GetAccountPlanStateResponse_accountPlanType = &s6ZVf
+var GetAccountPlanStateResponse_accountPlanStatus = &sev21
+var GetAccountPlanStateResponse_accountPlanRemainingCredits = &spUoK
+var GetAccountPlanStateResponse_accountPlanExpirationDate = &sb8MZ
+
+var GetFreeTierUsageRequest = &s8Diu
+var GetFreeTierUsageRequest_filter = &sWvOl
+var GetFreeTierUsageRequest_maxResults = &sJN3j
+var GetFreeTierUsageRequest_nextToken = &sMyeo
+
+var GetFreeTierUsageResponse = &sjxR6
+var GetFreeTierUsageResponse_freeTierUsages = &sg95o
+var GetFreeTierUsageResponse_nextToken = &saIIz
+
+var ListAccountActivitiesRequest = &smy31
+var ListAccountActivitiesRequest_filterActivityStatuses = &svQR3
+var ListAccountActivitiesRequest_nextToken = &sXbLr
+var ListAccountActivitiesRequest_maxResults = &sJZI3
+var ListAccountActivitiesRequest_languageCode = &szUqm
+
+var ListAccountActivitiesResponse = &sQutS
+var ListAccountActivitiesResponse_activities = &s8NMD
+var ListAccountActivitiesResponse_nextToken = &sApCE
+
+var UpgradeAccountPlanRequest = &sEer6
+var UpgradeAccountPlanRequest_accountPlanType = &smEoI
+
+var UpgradeAccountPlanResponse = &sb7gM
+var UpgradeAccountPlanResponse_accountId = &su9Fs
+var UpgradeAccountPlanResponse_accountPlanType = &scDN8
+var UpgradeAccountPlanResponse_accountPlanStatus = &scD7W
+
+var AWSFreeTierService = &smithy.ServiceSchema{Schema: &s3m1R, Version: "2023-09-07"}

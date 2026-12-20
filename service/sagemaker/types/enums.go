@@ -2,6 +2,25 @@
 
 package types
 
+type AccessControlStatus string
+
+// Enum values for AccessControlStatus
+const (
+	AccessControlStatusEnabled  AccessControlStatus = "ENABLED"
+	AccessControlStatusDisabled AccessControlStatus = "DISABLED"
+)
+
+// Values returns all known values for AccessControlStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccessControlStatus) Values() []AccessControlStatus {
+	return []AccessControlStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type AccountDefaultStatus string
 
 // Enum values for AccountDefaultStatus
@@ -173,6 +192,23 @@ func (AICapacityReservationPreference) Values() []AICapacityReservationPreferenc
 	}
 }
 
+type AIRecommendationCurrency string
+
+// Enum values for AIRecommendationCurrency
+const (
+	AIRecommendationCurrencyUsd AIRecommendationCurrency = "USD"
+)
+
+// Values returns all known values for AIRecommendationCurrency. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationCurrency) Values() []AIRecommendationCurrency {
+	return []AIRecommendationCurrency{
+		"USD",
+	}
+}
+
 type AIRecommendationInferenceFramework string
 
 // Enum values for AIRecommendationInferenceFramework
@@ -333,6 +369,18 @@ const (
 	AIRecommendationMetricTtftMs     AIRecommendationMetric = "ttft-ms"
 	AIRecommendationMetricThroughput AIRecommendationMetric = "throughput"
 	AIRecommendationMetricCost       AIRecommendationMetric = "cost"
+	// End-to-end request latency, in milliseconds: from sending a request to
+	// receiving its last output token. As a Target , a ceiling. It bounds generation
+	// speed at the workload's output length, so set that length to your production p90
+	// . Available where numeric performance targets are enabled.
+	AIRecommendationMetricRequestLatencyMs AIRecommendationMetric = "request-latency-ms"
+	// Requests per second across the deployment. As a Target , a floor. Available
+	// where numeric performance targets are enabled.
+	AIRecommendationMetricRequestsPerSecond AIRecommendationMetric = "requests-per-second"
+	// USD per one million output tokens for the whole deployment, at the public
+	// on-demand price when the job runs. As a Target , a ceiling. Available where
+	// numeric performance targets are enabled.
+	AIRecommendationMetricCostPerMillionTokens AIRecommendationMetric = "cost-per-million-tokens"
 )
 
 // Values returns all known values for AIRecommendationMetric. Note that this can
@@ -344,6 +392,9 @@ func (AIRecommendationMetric) Values() []AIRecommendationMetric {
 		"ttft-ms",
 		"throughput",
 		"cost",
+		"request-latency-ms",
+		"requests-per-second",
+		"cost-per-million-tokens",
 	}
 }
 
@@ -364,6 +415,115 @@ func (AIRecommendationOptimizationType) Values() []AIRecommendationOptimizationT
 	return []AIRecommendationOptimizationType{
 		"SpeculativeDecoding",
 		"KernelTuning",
+	}
+}
+
+type AIRecommendationRoutingStrategy string
+
+// Enum values for AIRecommendationRoutingStrategy
+const (
+	// Requests go to the copies that have the capacity to process them, by the
+	// requests each has outstanding.
+	AIRecommendationRoutingStrategyLeastOutstandingRequests AIRecommendationRoutingStrategy = "LEAST_OUTSTANDING_REQUESTS"
+	// Each request goes to a copy chosen at random. SageMaker AI's default.
+	AIRecommendationRoutingStrategyRandom AIRecommendationRoutingStrategy = "RANDOM"
+)
+
+// Values returns all known values for AIRecommendationRoutingStrategy. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationRoutingStrategy) Values() []AIRecommendationRoutingStrategy {
+	return []AIRecommendationRoutingStrategy{
+		"LEAST_OUTSTANDING_REQUESTS",
+		"RANDOM",
+	}
+}
+
+type AIRecommendationStat string
+
+// Enum values for AIRecommendationStat
+const (
+	AIRecommendationStatAverage AIRecommendationStat = "average"
+	AIRecommendationStatP50     AIRecommendationStat = "p50"
+	AIRecommendationStatP90     AIRecommendationStat = "p90"
+	AIRecommendationStatP95     AIRecommendationStat = "p95"
+	AIRecommendationStatP99     AIRecommendationStat = "p99"
+	AIRecommendationStatMax     AIRecommendationStat = "max"
+	AIRecommendationStatMin     AIRecommendationStat = "min"
+)
+
+// Values returns all known values for AIRecommendationStat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationStat) Values() []AIRecommendationStat {
+	return []AIRecommendationStat{
+		"average",
+		"p50",
+		"p90",
+		"p95",
+		"p99",
+		"max",
+		"min",
+	}
+}
+
+type AIRecommendationTargetEvaluationMetric string
+
+// Enum values for AIRecommendationTargetEvaluationMetric
+const (
+	AIRecommendationTargetEvaluationMetricTtftMs               AIRecommendationTargetEvaluationMetric = "ttft-ms"
+	AIRecommendationTargetEvaluationMetricThroughput           AIRecommendationTargetEvaluationMetric = "throughput"
+	AIRecommendationTargetEvaluationMetricCost                 AIRecommendationTargetEvaluationMetric = "cost"
+	AIRecommendationTargetEvaluationMetricRequestLatencyMs     AIRecommendationTargetEvaluationMetric = "request-latency-ms"
+	AIRecommendationTargetEvaluationMetricRequestsPerSecond    AIRecommendationTargetEvaluationMetric = "requests-per-second"
+	AIRecommendationTargetEvaluationMetricCostPerMillionTokens AIRecommendationTargetEvaluationMetric = "cost-per-million-tokens"
+	// The workload's required concurrency, reported when the AIWorkloadConfig states
+	// a concurrency , or a concurrency_min above 1 without a search_recipe . Target
+	// is the larger of the two that count; Value is the concurrency the item's
+	// deployment carries ( InstanceCount times CopyCountPerInstance times its
+	// per-copy ClientSideConcurrency ). The Result is MET when Value is at least
+	// Target . Takes no statistic. Not a request metric: the service sets it from the
+	// AIWorkloadConfig .
+	AIRecommendationTargetEvaluationMetricConcurrency AIRecommendationTargetEvaluationMetric = "concurrency"
+)
+
+// Values returns all known values for AIRecommendationTargetEvaluationMetric.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationTargetEvaluationMetric) Values() []AIRecommendationTargetEvaluationMetric {
+	return []AIRecommendationTargetEvaluationMetric{
+		"ttft-ms",
+		"throughput",
+		"cost",
+		"request-latency-ms",
+		"requests-per-second",
+		"cost-per-million-tokens",
+		"concurrency",
+	}
+}
+
+type AIRecommendationTargetResult string
+
+// Enum values for AIRecommendationTargetResult
+const (
+	AIRecommendationTargetResultMet    AIRecommendationTargetResult = "MET"
+	AIRecommendationTargetResultNotMet AIRecommendationTargetResult = "NOT_MET"
+)
+
+// Values returns all known values for AIRecommendationTargetResult. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AIRecommendationTargetResult) Values() []AIRecommendationTargetResult {
+	return []AIRecommendationTargetResult{
+		"MET",
+		"NOT_MET",
 	}
 }
 
@@ -1741,6 +1901,86 @@ func (CandidateStepType) Values() []CandidateStepType {
 	}
 }
 
+type CapacityReservationEndpointSharing string
+
+// Enum values for CapacityReservationEndpointSharing
+const (
+	CapacityReservationEndpointSharingSingleEndpoint    CapacityReservationEndpointSharing = "SingleEndpoint"
+	CapacityReservationEndpointSharingMultipleEndpoints CapacityReservationEndpointSharing = "MultipleEndpoints"
+)
+
+// Values returns all known values for CapacityReservationEndpointSharing. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationEndpointSharing) Values() []CapacityReservationEndpointSharing {
+	return []CapacityReservationEndpointSharing{
+		"SingleEndpoint",
+		"MultipleEndpoints",
+	}
+}
+
+type CapacityReservationFilterName string
+
+// Enum values for CapacityReservationFilterName
+const (
+	CapacityReservationFilterNameStatus CapacityReservationFilterName = "Status"
+)
+
+// Values returns all known values for CapacityReservationFilterName. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationFilterName) Values() []CapacityReservationFilterName {
+	return []CapacityReservationFilterName{
+		"Status",
+	}
+}
+
+type CapacityReservationMatchCriteria string
+
+// Enum values for CapacityReservationMatchCriteria
+const (
+	CapacityReservationMatchCriteriaOpen     CapacityReservationMatchCriteria = "Open"
+	CapacityReservationMatchCriteriaTargeted CapacityReservationMatchCriteria = "Targeted"
+)
+
+// Values returns all known values for CapacityReservationMatchCriteria. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationMatchCriteria) Values() []CapacityReservationMatchCriteria {
+	return []CapacityReservationMatchCriteria{
+		"Open",
+		"Targeted",
+	}
+}
+
+type CapacityReservationOptInStatus string
+
+// Enum values for CapacityReservationOptInStatus
+const (
+	CapacityReservationOptInStatusPending  CapacityReservationOptInStatus = "Pending"
+	CapacityReservationOptInStatusActive   CapacityReservationOptInStatus = "Active"
+	CapacityReservationOptInStatusInactive CapacityReservationOptInStatus = "Inactive"
+)
+
+// Values returns all known values for CapacityReservationOptInStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationOptInStatus) Values() []CapacityReservationOptInStatus {
+	return []CapacityReservationOptInStatus{
+		"Pending",
+		"Active",
+		"Inactive",
+	}
+}
+
 type CapacityReservationPreference string
 
 // Enum values for CapacityReservationPreference
@@ -1756,6 +1996,47 @@ const (
 func (CapacityReservationPreference) Values() []CapacityReservationPreference {
 	return []CapacityReservationPreference{
 		"capacity-reservations-only",
+	}
+}
+
+type CapacityReservationResourceType string
+
+// Enum values for CapacityReservationResourceType
+const (
+	CapacityReservationResourceTypeHyperpodClusters CapacityReservationResourceType = "HyperPodClusters"
+	CapacityReservationResourceTypeEndpoints        CapacityReservationResourceType = "Endpoints"
+)
+
+// Values returns all known values for CapacityReservationResourceType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationResourceType) Values() []CapacityReservationResourceType {
+	return []CapacityReservationResourceType{
+		"HyperPodClusters",
+		"Endpoints",
+	}
+}
+
+type CapacityReservationStatus string
+
+// Enum values for CapacityReservationStatus
+const (
+	CapacityReservationStatusScheduled CapacityReservationStatus = "Scheduled"
+	CapacityReservationStatusActive    CapacityReservationStatus = "Active"
+	CapacityReservationStatusExpired   CapacityReservationStatus = "Expired"
+)
+
+// Values returns all known values for CapacityReservationStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CapacityReservationStatus) Values() []CapacityReservationStatus {
+	return []CapacityReservationStatus{
+		"Scheduled",
+		"Active",
+		"Expired",
 	}
 }
 
@@ -2014,6 +2295,25 @@ func (ClarifyTextLanguage) Values() []ClarifyTextLanguage {
 	}
 }
 
+type CleanupFailureErrorCode string
+
+// Enum values for CleanupFailureErrorCode
+const (
+	CleanupFailureErrorCodeClientError     CleanupFailureErrorCode = "ClientError"
+	CleanupFailureErrorCodeInternalFailure CleanupFailureErrorCode = "InternalFailure"
+)
+
+// Values returns all known values for CleanupFailureErrorCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CleanupFailureErrorCode) Values() []CleanupFailureErrorCode {
+	return []CleanupFailureErrorCode{
+		"ClientError",
+		"InternalFailure",
+	}
+}
+
 type ClusterAutoScalerType string
 
 // Enum values for ClusterAutoScalerType
@@ -2207,6 +2507,8 @@ const (
 	ClusterInstanceStatusSystemUpdating            ClusterInstanceStatus = "SystemUpdating"
 	ClusterInstanceStatusDeepHealthCheckInProgress ClusterInstanceStatus = "DeepHealthCheckInProgress"
 	ClusterInstanceStatusNotFound                  ClusterInstanceStatus = "NotFound"
+	ClusterInstanceStatusDetachInProgress          ClusterInstanceStatus = "DetachInProgress"
+	ClusterInstanceStatusAttachInProgress          ClusterInstanceStatus = "AttachInProgress"
 )
 
 // Values returns all known values for ClusterInstanceStatus. Note that this can
@@ -2222,6 +2524,8 @@ func (ClusterInstanceStatus) Values() []ClusterInstanceStatus {
 		"SystemUpdating",
 		"DeepHealthCheckInProgress",
 		"NotFound",
+		"DetachInProgress",
+		"AttachInProgress",
 	}
 }
 
@@ -2436,6 +2740,8 @@ const (
 	ClusterInstanceTypeMlG712xlarge       ClusterInstanceType = "ml.g7.12xlarge"
 	ClusterInstanceTypeMlG724xlarge       ClusterInstanceType = "ml.g7.24xlarge"
 	ClusterInstanceTypeMlG748xlarge       ClusterInstanceType = "ml.g7.48xlarge"
+	ClusterInstanceTypeMlC8a16xlarge      ClusterInstanceType = "ml.c8a.16xlarge"
+	ClusterInstanceTypeMlM8a16xlarge      ClusterInstanceType = "ml.m8a.16xlarge"
 )
 
 // Values returns all known values for ClusterInstanceType. Note that this can be
@@ -2651,6 +2957,8 @@ func (ClusterInstanceType) Values() []ClusterInstanceType {
 		"ml.g7.12xlarge",
 		"ml.g7.24xlarge",
 		"ml.g7.48xlarge",
+		"ml.c8a.16xlarge",
+		"ml.m8a.16xlarge",
 	}
 }
 
@@ -2731,12 +3039,89 @@ func (ClusterNodeRecovery) Values() []ClusterNodeRecovery {
 	}
 }
 
+type ClusterOnDrainTimeout string
+
+// Enum values for ClusterOnDrainTimeout
+const (
+	ClusterOnDrainTimeoutForce ClusterOnDrainTimeout = "Force"
+	ClusterOnDrainTimeoutSkip  ClusterOnDrainTimeout = "Skip"
+)
+
+// Values returns all known values for ClusterOnDrainTimeout. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClusterOnDrainTimeout) Values() []ClusterOnDrainTimeout {
+	return []ClusterOnDrainTimeout{
+		"Force",
+		"Skip",
+	}
+}
+
+type ClusterOperationSortBy string
+
+// Enum values for ClusterOperationSortBy
+const (
+	ClusterOperationSortByCreationTime ClusterOperationSortBy = "CreationTime"
+)
+
+// Values returns all known values for ClusterOperationSortBy. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClusterOperationSortBy) Values() []ClusterOperationSortBy {
+	return []ClusterOperationSortBy{
+		"CreationTime",
+	}
+}
+
+type ClusterOperationStatus string
+
+// Enum values for ClusterOperationStatus
+const (
+	ClusterOperationStatusInProgress ClusterOperationStatus = "InProgress"
+	ClusterOperationStatusSuperseded ClusterOperationStatus = "Superseded"
+	ClusterOperationStatusDone       ClusterOperationStatus = "Done"
+)
+
+// Values returns all known values for ClusterOperationStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClusterOperationStatus) Values() []ClusterOperationStatus {
+	return []ClusterOperationStatus{
+		"InProgress",
+		"Superseded",
+		"Done",
+	}
+}
+
+type ClusterOperationType string
+
+// Enum values for ClusterOperationType
+const (
+	ClusterOperationTypeScaling ClusterOperationType = "Scaling"
+	ClusterOperationTypeDhc     ClusterOperationType = "DeepHealthCheck"
+)
+
+// Values returns all known values for ClusterOperationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClusterOperationType) Values() []ClusterOperationType {
+	return []ClusterOperationType{
+		"Scaling",
+		"DeepHealthCheck",
+	}
+}
+
 type ClusterPatchingStrategy string
 
 // Enum values for ClusterPatchingStrategy
 const (
 	ClusterPatchingStrategyWhenIdle    ClusterPatchingStrategy = "WhenIdle"
 	ClusterPatchingStrategyWhenAllIdle ClusterPatchingStrategy = "WhenAllIdle"
+	ClusterPatchingStrategyDrainFirst  ClusterPatchingStrategy = "DrainFirst"
 )
 
 // Values returns all known values for ClusterPatchingStrategy. Note that this can
@@ -2747,6 +3132,7 @@ func (ClusterPatchingStrategy) Values() []ClusterPatchingStrategy {
 	return []ClusterPatchingStrategy{
 		"WhenIdle",
 		"WhenAllIdle",
+		"DrainFirst",
 	}
 }
 
@@ -3065,6 +3451,28 @@ func (CustomizationTechnique) Values() []CustomizationTechnique {
 	}
 }
 
+type DatabaseConfigurationRollbackStatus string
+
+// Enum values for DatabaseConfigurationRollbackStatus
+const (
+	DatabaseConfigurationRollbackStatusNotApplicable DatabaseConfigurationRollbackStatus = "NotApplicable"
+	DatabaseConfigurationRollbackStatusReverted      DatabaseConfigurationRollbackStatus = "Reverted"
+	DatabaseConfigurationRollbackStatusRevertFailed  DatabaseConfigurationRollbackStatus = "RevertFailed"
+)
+
+// Values returns all known values for DatabaseConfigurationRollbackStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DatabaseConfigurationRollbackStatus) Values() []DatabaseConfigurationRollbackStatus {
+	return []DatabaseConfigurationRollbackStatus{
+		"NotApplicable",
+		"Reverted",
+		"RevertFailed",
+	}
+}
+
 type DataDistributionType string
 
 // Enum values for DataDistributionType
@@ -3103,12 +3511,34 @@ func (DataSourceName) Values() []DataSourceName {
 	}
 }
 
+type DcgmMetricLevel string
+
+// Enum values for DcgmMetricLevel
+const (
+	DcgmMetricLevelDisabled DcgmMetricLevel = "DISABLED"
+	DcgmMetricLevelBasic    DcgmMetricLevel = "BASIC"
+	DcgmMetricLevelAdvanced DcgmMetricLevel = "ADVANCED"
+)
+
+// Values returns all known values for DcgmMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DcgmMetricLevel) Values() []DcgmMetricLevel {
+	return []DcgmMetricLevel{
+		"DISABLED",
+		"BASIC",
+		"ADVANCED",
+	}
+}
+
 type DeepHealthCheckType string
 
 // Enum values for DeepHealthCheckType
 const (
-	DeepHealthCheckTypeInstanceStress       DeepHealthCheckType = "InstanceStress"
-	DeepHealthCheckTypeInstanceConnectivity DeepHealthCheckType = "InstanceConnectivity"
+	DeepHealthCheckTypeInstanceStress              DeepHealthCheckType = "InstanceStress"
+	DeepHealthCheckTypeInstanceConnectivity        DeepHealthCheckType = "InstanceConnectivity"
+	DeepHealthCheckTypeMultiNodeTrainingValidation DeepHealthCheckType = "MultiNodeTrainingValidation"
 )
 
 // Values returns all known values for DeepHealthCheckType. Note that this can be
@@ -3119,6 +3549,7 @@ func (DeepHealthCheckType) Values() []DeepHealthCheckType {
 	return []DeepHealthCheckType{
 		"InstanceStress",
 		"InstanceConnectivity",
+		"MultiNodeTrainingValidation",
 	}
 }
 
@@ -3546,6 +3977,68 @@ func (ExecutionStatus) Values() []ExecutionStatus {
 	}
 }
 
+type ExtensionHealthIssueCode string
+
+// Enum values for ExtensionHealthIssueCode
+const (
+	ExtensionHealthIssueCodeInvalidConfiguration  ExtensionHealthIssueCode = "InvalidConfiguration"
+	ExtensionHealthIssueCodeConfigurationConflict ExtensionHealthIssueCode = "ConfigurationConflict"
+	ExtensionHealthIssueCodeAccessDenied          ExtensionHealthIssueCode = "AccessDenied"
+	ExtensionHealthIssueCodeResourceNotFound      ExtensionHealthIssueCode = "ResourceNotFound"
+	ExtensionHealthIssueCodeDependencyUnreachable ExtensionHealthIssueCode = "DependencyUnreachable"
+	ExtensionHealthIssueCodeExtensionUnhealthy    ExtensionHealthIssueCode = "ExtensionUnhealthy"
+	ExtensionHealthIssueCodeInternalFailure       ExtensionHealthIssueCode = "InternalFailure"
+	ExtensionHealthIssueCodeOther                 ExtensionHealthIssueCode = "Other"
+)
+
+// Values returns all known values for ExtensionHealthIssueCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExtensionHealthIssueCode) Values() []ExtensionHealthIssueCode {
+	return []ExtensionHealthIssueCode{
+		"InvalidConfiguration",
+		"ConfigurationConflict",
+		"AccessDenied",
+		"ResourceNotFound",
+		"DependencyUnreachable",
+		"ExtensionUnhealthy",
+		"InternalFailure",
+		"Other",
+	}
+}
+
+type ExtensionStatus string
+
+// Enum values for ExtensionStatus
+const (
+	ExtensionStatusCreating     ExtensionStatus = "Creating"
+	ExtensionStatusActive       ExtensionStatus = "Active"
+	ExtensionStatusCreateFailed ExtensionStatus = "CreateFailed"
+	ExtensionStatusUpdating     ExtensionStatus = "Updating"
+	ExtensionStatusDeleting     ExtensionStatus = "Deleting"
+	ExtensionStatusDeleteFailed ExtensionStatus = "DeleteFailed"
+	ExtensionStatusDegraded     ExtensionStatus = "Degraded"
+	ExtensionStatusUpdateFailed ExtensionStatus = "UpdateFailed"
+)
+
+// Values returns all known values for ExtensionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExtensionStatus) Values() []ExtensionStatus {
+	return []ExtensionStatus{
+		"Creating",
+		"Active",
+		"CreateFailed",
+		"Updating",
+		"Deleting",
+		"DeleteFailed",
+		"Degraded",
+		"UpdateFailed",
+	}
+}
+
 type FailureHandlingPolicy string
 
 // Enum values for FailureHandlingPolicy
@@ -3802,6 +4295,27 @@ func (FlowDefinitionStatus) Values() []FlowDefinitionStatus {
 	}
 }
 
+type ForEachStatus string
+
+// Enum values for ForEachStatus
+const (
+	ForEachStatusSucceeded ForEachStatus = "Succeeded"
+	ForEachStatusFailed    ForEachStatus = "Failed"
+	ForEachStatusStopped   ForEachStatus = "Stopped"
+)
+
+// Values returns all known values for ForEachStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ForEachStatus) Values() []ForEachStatus {
+	return []ForEachStatus{
+		"Succeeded",
+		"Failed",
+		"Stopped",
+	}
+}
+
 type Framework string
 
 // Enum values for Framework
@@ -3835,6 +4349,112 @@ func (Framework) Values() []Framework {
 	}
 }
 
+type GlobalInferenceGatewayFilterName string
+
+// Enum values for GlobalInferenceGatewayFilterName
+const (
+	// Filter by the status of the global inference gateway.
+	GlobalInferenceGatewayFilterNameStatus GlobalInferenceGatewayFilterName = "Status"
+)
+
+// Values returns all known values for GlobalInferenceGatewayFilterName. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalInferenceGatewayFilterName) Values() []GlobalInferenceGatewayFilterName {
+	return []GlobalInferenceGatewayFilterName{
+		"Status",
+	}
+}
+
+type GlobalInferenceGatewayMemberFilterName string
+
+// Enum values for GlobalInferenceGatewayMemberFilterName
+const (
+	// Filter by the status of the in-cluster inference gateway.
+	GlobalInferenceGatewayMemberFilterNameStatus GlobalInferenceGatewayMemberFilterName = "Status"
+	// Filter by the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.
+	GlobalInferenceGatewayMemberFilterNameClusterArn GlobalInferenceGatewayMemberFilterName = "ClusterArn"
+)
+
+// Values returns all known values for GlobalInferenceGatewayMemberFilterName.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalInferenceGatewayMemberFilterName) Values() []GlobalInferenceGatewayMemberFilterName {
+	return []GlobalInferenceGatewayMemberFilterName{
+		"Status",
+		"ClusterArn",
+	}
+}
+
+type GlobalInferenceGatewayMemberStatus string
+
+// Enum values for GlobalInferenceGatewayMemberStatus
+const (
+	// The in-cluster inference gateway is being added and doesn't receive requests
+	// yet.
+	GlobalInferenceGatewayMemberStatusAdding GlobalInferenceGatewayMemberStatus = "ADDING"
+	// The in-cluster inference gateway is added and receives requests.
+	GlobalInferenceGatewayMemberStatusActive GlobalInferenceGatewayMemberStatus = "ACTIVE"
+	// The in-cluster inference gateway is being removed.
+	GlobalInferenceGatewayMemberStatusRemoving GlobalInferenceGatewayMemberStatus = "REMOVING"
+	// Adding or removing the in-cluster inference gateway failed. For details, see
+	// FailureReason . After you fix the cause, remove the in-cluster inference gateway
+	// and add it again.
+	GlobalInferenceGatewayMemberStatusFailed GlobalInferenceGatewayMemberStatus = "FAILED"
+)
+
+// Values returns all known values for GlobalInferenceGatewayMemberStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalInferenceGatewayMemberStatus) Values() []GlobalInferenceGatewayMemberStatus {
+	return []GlobalInferenceGatewayMemberStatus{
+		"ADDING",
+		"ACTIVE",
+		"REMOVING",
+		"FAILED",
+	}
+}
+
+type GlobalInferenceGatewayStatus string
+
+// Enum values for GlobalInferenceGatewayStatus
+const (
+	// The global inference gateway is being created. Don't send inference requests to
+	// it yet.
+	GlobalInferenceGatewayStatusCreating GlobalInferenceGatewayStatus = "CREATING"
+	// The global inference gateway is serving requests, and no operation is in
+	// progress.
+	GlobalInferenceGatewayStatusActive GlobalInferenceGatewayStatus = "ACTIVE"
+	// An update, add, or remove operation is in progress. The global inference
+	// gateway continues to serve requests.
+	GlobalInferenceGatewayStatusUpdating GlobalInferenceGatewayStatus = "UPDATING"
+	// The global inference gateway is being deleted.
+	GlobalInferenceGatewayStatusDeleting GlobalInferenceGatewayStatus = "DELETING"
+	// The global inference gateway failed. For details, see FailureReason .
+	GlobalInferenceGatewayStatusFailed GlobalInferenceGatewayStatus = "FAILED"
+)
+
+// Values returns all known values for GlobalInferenceGatewayStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalInferenceGatewayStatus) Values() []GlobalInferenceGatewayStatus {
+	return []GlobalInferenceGatewayStatus{
+		"CREATING",
+		"ACTIVE",
+		"UPDATING",
+		"DELETING",
+		"FAILED",
+	}
+}
+
 type HomeEfsFileSystemCreation string
 
 // Enum values for HomeEfsFileSystemCreation
@@ -3851,6 +4471,27 @@ func (HomeEfsFileSystemCreation) Values() []HomeEfsFileSystemCreation {
 	return []HomeEfsFileSystemCreation{
 		"Enabled",
 		"Disabled",
+	}
+}
+
+type HostMetricLevel string
+
+// Enum values for HostMetricLevel
+const (
+	HostMetricLevelDisabled HostMetricLevel = "DISABLED"
+	HostMetricLevelBasic    HostMetricLevel = "BASIC"
+	HostMetricLevelAdvanced HostMetricLevel = "ADVANCED"
+)
+
+// Values returns all known values for HostMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HostMetricLevel) Values() []HostMetricLevel {
+	return []HostMetricLevel{
+		"DISABLED",
+		"BASIC",
+		"ADVANCED",
 	}
 }
 
@@ -4523,6 +5164,62 @@ func (InferenceExperimentType) Values() []InferenceExperimentType {
 	}
 }
 
+type InferenceRouterRoutingPreference string
+
+// Enum values for InferenceRouterRoutingPreference
+const (
+	// Use destinations in the inference router's own Region first. When the request
+	// leaves the Region, the router spreads it across healthy destinations in other
+	// Regions.
+	InferenceRouterRoutingPreferenceLocalRegionFirst InferenceRouterRoutingPreference = "LocalRegionFirst"
+	// Prefer destinations by instance type first and by Region second. Supported only
+	// for asynchronous routing targets.
+	InferenceRouterRoutingPreferenceInstancePoolOrder InferenceRouterRoutingPreference = "InstancePoolOrder"
+)
+
+// Values returns all known values for InferenceRouterRoutingPreference. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InferenceRouterRoutingPreference) Values() []InferenceRouterRoutingPreference {
+	return []InferenceRouterRoutingPreference{
+		"LocalRegionFirst",
+		"InstancePoolOrder",
+	}
+}
+
+type InferenceRouterStatus string
+
+// Enum values for InferenceRouterStatus
+const (
+	// The inference router's latest change has been applied, and the router is ready.
+	InferenceRouterStatusInService InferenceRouterStatus = "InService"
+	// The inference router is being created.
+	InferenceRouterStatusCreating InferenceRouterStatus = "Creating"
+	// An update to the inference router is being applied.
+	InferenceRouterStatusUpdating InferenceRouterStatus = "Updating"
+	// The inference router's latest change couldn't be applied. For the reason, see
+	// StatusReason .
+	InferenceRouterStatusFailed InferenceRouterStatus = "Failed"
+	// The inference router is being deleted.
+	InferenceRouterStatusDeleting InferenceRouterStatus = "Deleting"
+)
+
+// Values returns all known values for InferenceRouterStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InferenceRouterStatus) Values() []InferenceRouterStatus {
+	return []InferenceRouterStatus{
+		"InService",
+		"Creating",
+		"Updating",
+		"Failed",
+		"Deleting",
+	}
+}
+
 type InputMode string
 
 // Enum values for InputMode
@@ -5006,8 +5703,13 @@ type JobCategory string
 
 // Enum values for JobCategory
 const (
-	JobCategoryAgentRft           JobCategory = "AgentRFT"
-	JobCategoryAgentRftEvaluation JobCategory = "AgentRFTEvaluation"
+	JobCategoryAgentRft                JobCategory = "AgentRFT"
+	JobCategorySyntheticDataGeneration JobCategory = "SyntheticDataGeneration"
+	JobCategoryDataQualityEvaluation   JobCategory = "DataQualityEvaluation"
+	JobCategoryAgentRftEvaluation      JobCategory = "AgentRFTEvaluation"
+	JobCategoryGenAiEvaluation         JobCategory = "GenAIEvaluation"
+	JobCategoryGapAnalysis             JobCategory = "GapAnalysis"
+	JobCategoryDataTransformation      JobCategory = "DataTransformation"
 )
 
 // Values returns all known values for JobCategory. Note that this can be expanded
@@ -5017,7 +5719,12 @@ const (
 func (JobCategory) Values() []JobCategory {
 	return []JobCategory{
 		"AgentRFT",
+		"SyntheticDataGeneration",
+		"DataQualityEvaluation",
 		"AgentRFTEvaluation",
+		"GenAIEvaluation",
+		"GapAnalysis",
+		"DataTransformation",
 	}
 }
 
@@ -5037,7 +5744,15 @@ const (
 	JobSecondaryStatusCompleted          JobSecondaryStatus = "Completed"
 	JobSecondaryStatusRestarting         JobSecondaryStatus = "Restarting"
 	JobSecondaryStatusPending            JobSecondaryStatus = "Pending"
+	JobSecondaryStatusGenerating         JobSecondaryStatus = "Generating"
+	JobSecondaryStatusPartialGeneration  JobSecondaryStatus = "PartialGeneration"
 	JobSecondaryStatusEvaluating         JobSecondaryStatus = "Evaluating"
+	JobSecondaryStatusValidating         JobSecondaryStatus = "Validating"
+	JobSecondaryStatusPreparing          JobSecondaryStatus = "Preparing"
+	JobSecondaryStatusExecuting          JobSecondaryStatus = "Executing"
+	JobSecondaryStatusPublishing         JobSecondaryStatus = "Publishing"
+	JobSecondaryStatusFinalizing         JobSecondaryStatus = "Finalizing"
+	JobSecondaryStatusTransforming       JobSecondaryStatus = "Transforming"
 	JobSecondaryStatusDeleting           JobSecondaryStatus = "Deleting"
 	JobSecondaryStatusDeleteFailed       JobSecondaryStatus = "DeleteFailed"
 )
@@ -5060,7 +5775,15 @@ func (JobSecondaryStatus) Values() []JobSecondaryStatus {
 		"Completed",
 		"Restarting",
 		"Pending",
+		"Generating",
+		"PartialGeneration",
 		"Evaluating",
+		"Validating",
+		"Preparing",
+		"Executing",
+		"Publishing",
+		"Finalizing",
+		"Transforming",
 		"Deleting",
 		"DeleteFailed",
 	}
@@ -5180,6 +5903,90 @@ func (LastUpdateStatusValue) Values() []LastUpdateStatusValue {
 		"Successful",
 		"Failed",
 		"InProgress",
+	}
+}
+
+type LeaderboardCandidateProducer string
+
+// Enum values for LeaderboardCandidateProducer
+const (
+	// The result was produced by MLflow.
+	LeaderboardCandidateProducerMlflow LeaderboardCandidateProducer = "MLFLOW"
+	// The result was produced by a source other than MLflow.
+	LeaderboardCandidateProducerExternal LeaderboardCandidateProducer = "EXTERNAL"
+)
+
+// Values returns all known values for LeaderboardCandidateProducer. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardCandidateProducer) Values() []LeaderboardCandidateProducer {
+	return []LeaderboardCandidateProducer{
+		"MLFLOW",
+		"EXTERNAL",
+	}
+}
+
+type LeaderboardSortBy string
+
+// Enum values for LeaderboardSortBy
+const (
+	// Sort by when the candidate was added to the leaderboard.
+	LeaderboardSortByCreationTime LeaderboardSortBy = "CREATION_TIME"
+	// Sort by the value of the metric in SortMetric from each candidate's most recent
+	// evaluation run.
+	LeaderboardSortByMetric LeaderboardSortBy = "METRIC"
+)
+
+// Values returns all known values for LeaderboardSortBy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardSortBy) Values() []LeaderboardSortBy {
+	return []LeaderboardSortBy{
+		"CREATION_TIME",
+		"METRIC",
+	}
+}
+
+type LeaderboardSortOrder string
+
+// Enum values for LeaderboardSortOrder
+const (
+	// Ascending order.
+	LeaderboardSortOrderAscending LeaderboardSortOrder = "ASCENDING"
+	// Descending order.
+	LeaderboardSortOrderDescending LeaderboardSortOrder = "DESCENDING"
+)
+
+// Values returns all known values for LeaderboardSortOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardSortOrder) Values() []LeaderboardSortOrder {
+	return []LeaderboardSortOrder{
+		"ASCENDING",
+		"DESCENDING",
+	}
+}
+
+type LeaderboardType string
+
+// Enum values for LeaderboardType
+const (
+	// A leaderboard that ranks your own models. Each candidate has a
+	// CustomerModelConfig .
+	LeaderboardTypeCustomerModel LeaderboardType = "CUSTOMER_MODEL"
+)
+
+// Values returns all known values for LeaderboardType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardType) Values() []LeaderboardType {
+	return []LeaderboardType{
+		"CUSTOMER_MODEL",
 	}
 }
 
@@ -5727,6 +6534,7 @@ const (
 	MlToolsRunningInstances        MlTools = "RunningInstances"
 	MlToolsDatasets                MlTools = "Datasets"
 	MlToolsEvaluators              MlTools = "Evaluators"
+	MlToolsOptimizer               MlTools = "Optimizer"
 )
 
 // Values returns all known values for MlTools. Note that this can be expanded in
@@ -5758,6 +6566,7 @@ func (MlTools) Values() []MlTools {
 		"RunningInstances",
 		"Datasets",
 		"Evaluators",
+		"Optimizer",
 	}
 }
 
@@ -6023,6 +6832,144 @@ func (ModelMetadataFilterType) Values() []ModelMetadataFilterType {
 		"Framework",
 		"Task",
 		"FrameworkVersion",
+	}
+}
+
+type ModelMonitorConfigStatus string
+
+// Enum values for ModelMonitorConfigStatus
+const (
+	// The configuration is being created.
+	ModelMonitorConfigStatusCreating ModelMonitorConfigStatus = "Creating"
+	// The configuration is enabled and runs on its schedule.
+	ModelMonitorConfigStatusActive ModelMonitorConfigStatus = "Active"
+	// The configuration is paused. Its schedule is kept, but the configuration
+	// doesn't run.
+	ModelMonitorConfigStatusInactive ModelMonitorConfigStatus = "Inactive"
+	// The configuration is being updated.
+	ModelMonitorConfigStatusUpdating ModelMonitorConfigStatus = "Updating"
+	// The configuration is being deleted.
+	ModelMonitorConfigStatusDeleting ModelMonitorConfigStatus = "Deleting"
+	// The configuration failed. For details, see StatusReason .
+	ModelMonitorConfigStatusFailed ModelMonitorConfigStatus = "Failed"
+	// The configuration couldn't be deleted. For details, see StatusReason .
+	ModelMonitorConfigStatusDeleteFailed ModelMonitorConfigStatus = "DeleteFailed"
+)
+
+// Values returns all known values for ModelMonitorConfigStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorConfigStatus) Values() []ModelMonitorConfigStatus {
+	return []ModelMonitorConfigStatus{
+		"Creating",
+		"Active",
+		"Inactive",
+		"Updating",
+		"Deleting",
+		"Failed",
+		"DeleteFailed",
+	}
+}
+
+type ModelMonitorExecutionReasonCode string
+
+// Enum values for ModelMonitorExecutionReasonCode
+const (
+	// No traces were found in the window.
+	ModelMonitorExecutionReasonCodeNoTraffic ModelMonitorExecutionReasonCode = "NoTraffic"
+	// Most of the records in the window couldn't be parsed, so too few usable spans
+	// remained to score.
+	ModelMonitorExecutionReasonCodeMostlyUnparsable ModelMonitorExecutionReasonCode = "MostlyUnparsable"
+	// Spans were received, but none had a trace ID, so none could be grouped into a
+	// trace.
+	ModelMonitorExecutionReasonCodeSpansMissingTraceId ModelMonitorExecutionReasonCode = "SpansMissingTraceId"
+	// The records were parsed, but they produced no usable span content for the
+	// window.
+	ModelMonitorExecutionReasonCodeNoUsableSpans ModelMonitorExecutionReasonCode = "NoUsableSpans"
+	// Traces were assembled, but none had a captured response, so none could be
+	// sampled.
+	ModelMonitorExecutionReasonCodeTracesIncomplete ModelMonitorExecutionReasonCode = "TracesIncomplete"
+	// Complete traces were available, but sampling excluded all of them for the
+	// window.
+	ModelMonitorExecutionReasonCodeSamplingExcludedAll ModelMonitorExecutionReasonCode = "SamplingExcludedAll"
+	// Every sampled trace reached a scorer, but every scorer abstained, so there's no
+	// gradeable score.
+	ModelMonitorExecutionReasonCodeAllUnevaluable ModelMonitorExecutionReasonCode = "AllUnevaluable"
+	// None of the records in the window could be parsed in the configured trace
+	// format.
+	ModelMonitorExecutionReasonCodeTraceFormatNotSupported ModelMonitorExecutionReasonCode = "TraceFormatNotSupported"
+)
+
+// Values returns all known values for ModelMonitorExecutionReasonCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorExecutionReasonCode) Values() []ModelMonitorExecutionReasonCode {
+	return []ModelMonitorExecutionReasonCode{
+		"NoTraffic",
+		"MostlyUnparsable",
+		"SpansMissingTraceId",
+		"NoUsableSpans",
+		"TracesIncomplete",
+		"SamplingExcludedAll",
+		"AllUnevaluable",
+		"TraceFormatNotSupported",
+	}
+}
+
+type ModelMonitorExecutionStatus string
+
+// Enum values for ModelMonitorExecutionStatus
+const (
+	// The execution is pending.
+	ModelMonitorExecutionStatusPending ModelMonitorExecutionStatus = "Pending"
+	// The execution is in progress.
+	ModelMonitorExecutionStatusInProgress ModelMonitorExecutionStatus = "InProgress"
+	// The execution completed.
+	ModelMonitorExecutionStatusCompleted ModelMonitorExecutionStatus = "Completed"
+	// The execution failed.
+	ModelMonitorExecutionStatusFailed ModelMonitorExecutionStatus = "Failed"
+	// The execution is stopping.
+	ModelMonitorExecutionStatusStopping ModelMonitorExecutionStatus = "Stopping"
+	// The execution stopped.
+	ModelMonitorExecutionStatusStopped ModelMonitorExecutionStatus = "Stopped"
+)
+
+// Values returns all known values for ModelMonitorExecutionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorExecutionStatus) Values() []ModelMonitorExecutionStatus {
+	return []ModelMonitorExecutionStatus{
+		"Pending",
+		"InProgress",
+		"Completed",
+		"Failed",
+		"Stopping",
+		"Stopped",
+	}
+}
+
+type ModelMonitorTargetType string
+
+// Enum values for ModelMonitorTargetType
+const (
+	// A SageMaker AI endpoint.
+	ModelMonitorTargetTypeSagemakerEndpoint ModelMonitorTargetType = "SageMakerEndpoint"
+	// An Amazon Bedrock model.
+	ModelMonitorTargetTypeBedrockModel ModelMonitorTargetType = "BedrockModel"
+)
+
+// Values returns all known values for ModelMonitorTargetType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorTargetType) Values() []ModelMonitorTargetType {
+	return []ModelMonitorTargetType{
+		"SageMakerEndpoint",
+		"BedrockModel",
 	}
 }
 
@@ -6421,6 +7368,67 @@ func (MonitoringType) Values() []MonitoringType {
 		"ModelQuality",
 		"ModelBias",
 		"ModelExplainability",
+	}
+}
+
+type MoveClusterNodesErrorCode string
+
+// Enum values for MoveClusterNodesErrorCode
+const (
+	MoveClusterNodesErrorCodeNodeIdNotFound           MoveClusterNodesErrorCode = "NodeIdNotFound"
+	MoveClusterNodesErrorCodeInvalidNodeStatus        MoveClusterNodesErrorCode = "InvalidNodeStatus"
+	MoveClusterNodesErrorCodeNodeIdInUse              MoveClusterNodesErrorCode = "NodeIdInUse"
+	MoveClusterNodesErrorCodeNodeInstanceTypeMismatch MoveClusterNodesErrorCode = "NodeInstanceTypeMismatch"
+)
+
+// Values returns all known values for MoveClusterNodesErrorCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MoveClusterNodesErrorCode) Values() []MoveClusterNodesErrorCode {
+	return []MoveClusterNodesErrorCode{
+		"NodeIdNotFound",
+		"InvalidNodeStatus",
+		"NodeIdInUse",
+		"NodeInstanceTypeMismatch",
+	}
+}
+
+type NcclMetricLevel string
+
+// Enum values for NcclMetricLevel
+const (
+	NcclMetricLevelDisabled NcclMetricLevel = "DISABLED"
+	NcclMetricLevelEnabled  NcclMetricLevel = "ENABLED"
+)
+
+// Values returns all known values for NcclMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NcclMetricLevel) Values() []NcclMetricLevel {
+	return []NcclMetricLevel{
+		"DISABLED",
+		"ENABLED",
+	}
+}
+
+type NetworkMetricLevel string
+
+// Enum values for NetworkMetricLevel
+const (
+	NetworkMetricLevelDisabled NetworkMetricLevel = "DISABLED"
+	NetworkMetricLevelEnabled  NetworkMetricLevel = "ENABLED"
+)
+
+// Values returns all known values for NetworkMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkMetricLevel) Values() []NetworkMetricLevel {
+	return []NetworkMetricLevel{
+		"DISABLED",
+		"ENABLED",
 	}
 }
 
@@ -6993,6 +8001,10 @@ const (
 	PipelineExecutionStatusStopped   PipelineExecutionStatus = "Stopped"
 	PipelineExecutionStatusFailed    PipelineExecutionStatus = "Failed"
 	PipelineExecutionStatusSucceeded PipelineExecutionStatus = "Succeeded"
+	// The pipeline completed all reachable work after one or more steps failed. Every
+	// failed step was handled by a scheduled downstream step whose trigger is Failed
+	// or Any .
+	PipelineExecutionStatusCompletedWithFailures PipelineExecutionStatus = "CompletedWithFailures"
 )
 
 // Values returns all known values for PipelineExecutionStatus. Note that this can
@@ -7006,6 +8018,26 @@ func (PipelineExecutionStatus) Values() []PipelineExecutionStatus {
 		"Stopped",
 		"Failed",
 		"Succeeded",
+		"CompletedWithFailures",
+	}
+}
+
+type PipelineManagedBy string
+
+// Enum values for PipelineManagedBy
+const (
+	PipelineManagedByAws      PipelineManagedBy = "AWS"
+	PipelineManagedByCustomer PipelineManagedBy = "CUSTOMER"
+)
+
+// Values returns all known values for PipelineManagedBy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PipelineManagedBy) Values() []PipelineManagedBy {
+	return []PipelineManagedBy{
+		"AWS",
+		"CUSTOMER",
 	}
 }
 
@@ -7072,180 +8104,213 @@ type ProcessingInstanceType string
 
 // Enum values for ProcessingInstanceType
 const (
-	ProcessingInstanceTypeMlT3Medium     ProcessingInstanceType = "ml.t3.medium"
-	ProcessingInstanceTypeMlT3Large      ProcessingInstanceType = "ml.t3.large"
-	ProcessingInstanceTypeMlT3Xlarge     ProcessingInstanceType = "ml.t3.xlarge"
-	ProcessingInstanceTypeMlT32xlarge    ProcessingInstanceType = "ml.t3.2xlarge"
-	ProcessingInstanceTypeMlM4Xlarge     ProcessingInstanceType = "ml.m4.xlarge"
-	ProcessingInstanceTypeMlM42xlarge    ProcessingInstanceType = "ml.m4.2xlarge"
-	ProcessingInstanceTypeMlM44xlarge    ProcessingInstanceType = "ml.m4.4xlarge"
-	ProcessingInstanceTypeMlM410xlarge   ProcessingInstanceType = "ml.m4.10xlarge"
-	ProcessingInstanceTypeMlM416xlarge   ProcessingInstanceType = "ml.m4.16xlarge"
-	ProcessingInstanceTypeMlC4Xlarge     ProcessingInstanceType = "ml.c4.xlarge"
-	ProcessingInstanceTypeMlC42xlarge    ProcessingInstanceType = "ml.c4.2xlarge"
-	ProcessingInstanceTypeMlC44xlarge    ProcessingInstanceType = "ml.c4.4xlarge"
-	ProcessingInstanceTypeMlC48xlarge    ProcessingInstanceType = "ml.c4.8xlarge"
-	ProcessingInstanceTypeMlP2Xlarge     ProcessingInstanceType = "ml.p2.xlarge"
-	ProcessingInstanceTypeMlP28xlarge    ProcessingInstanceType = "ml.p2.8xlarge"
-	ProcessingInstanceTypeMlP216xlarge   ProcessingInstanceType = "ml.p2.16xlarge"
-	ProcessingInstanceTypeMlP32xlarge    ProcessingInstanceType = "ml.p3.2xlarge"
-	ProcessingInstanceTypeMlP38xlarge    ProcessingInstanceType = "ml.p3.8xlarge"
-	ProcessingInstanceTypeMlP316xlarge   ProcessingInstanceType = "ml.p3.16xlarge"
-	ProcessingInstanceTypeMlC5Xlarge     ProcessingInstanceType = "ml.c5.xlarge"
-	ProcessingInstanceTypeMlC52xlarge    ProcessingInstanceType = "ml.c5.2xlarge"
-	ProcessingInstanceTypeMlC54xlarge    ProcessingInstanceType = "ml.c5.4xlarge"
-	ProcessingInstanceTypeMlC59xlarge    ProcessingInstanceType = "ml.c5.9xlarge"
-	ProcessingInstanceTypeMlC518xlarge   ProcessingInstanceType = "ml.c5.18xlarge"
-	ProcessingInstanceTypeMlM5Large      ProcessingInstanceType = "ml.m5.large"
-	ProcessingInstanceTypeMlM5Xlarge     ProcessingInstanceType = "ml.m5.xlarge"
-	ProcessingInstanceTypeMlM52xlarge    ProcessingInstanceType = "ml.m5.2xlarge"
-	ProcessingInstanceTypeMlM54xlarge    ProcessingInstanceType = "ml.m5.4xlarge"
-	ProcessingInstanceTypeMlM512xlarge   ProcessingInstanceType = "ml.m5.12xlarge"
-	ProcessingInstanceTypeMlM524xlarge   ProcessingInstanceType = "ml.m5.24xlarge"
-	ProcessingInstanceTypeMlR5Large      ProcessingInstanceType = "ml.r5.large"
-	ProcessingInstanceTypeMlR5Xlarge     ProcessingInstanceType = "ml.r5.xlarge"
-	ProcessingInstanceTypeMlR52xlarge    ProcessingInstanceType = "ml.r5.2xlarge"
-	ProcessingInstanceTypeMlR54xlarge    ProcessingInstanceType = "ml.r5.4xlarge"
-	ProcessingInstanceTypeMlR58xlarge    ProcessingInstanceType = "ml.r5.8xlarge"
-	ProcessingInstanceTypeMlR512xlarge   ProcessingInstanceType = "ml.r5.12xlarge"
-	ProcessingInstanceTypeMlR516xlarge   ProcessingInstanceType = "ml.r5.16xlarge"
-	ProcessingInstanceTypeMlR524xlarge   ProcessingInstanceType = "ml.r5.24xlarge"
-	ProcessingInstanceTypeMlG4dnXlarge   ProcessingInstanceType = "ml.g4dn.xlarge"
-	ProcessingInstanceTypeMlG4dn2xlarge  ProcessingInstanceType = "ml.g4dn.2xlarge"
-	ProcessingInstanceTypeMlG4dn4xlarge  ProcessingInstanceType = "ml.g4dn.4xlarge"
-	ProcessingInstanceTypeMlG4dn8xlarge  ProcessingInstanceType = "ml.g4dn.8xlarge"
-	ProcessingInstanceTypeMlG4dn12xlarge ProcessingInstanceType = "ml.g4dn.12xlarge"
-	ProcessingInstanceTypeMlG4dn16xlarge ProcessingInstanceType = "ml.g4dn.16xlarge"
-	ProcessingInstanceTypeMlG5Xlarge     ProcessingInstanceType = "ml.g5.xlarge"
-	ProcessingInstanceTypeMlG52xlarge    ProcessingInstanceType = "ml.g5.2xlarge"
-	ProcessingInstanceTypeMlG54xlarge    ProcessingInstanceType = "ml.g5.4xlarge"
-	ProcessingInstanceTypeMlG58xlarge    ProcessingInstanceType = "ml.g5.8xlarge"
-	ProcessingInstanceTypeMlG516xlarge   ProcessingInstanceType = "ml.g5.16xlarge"
-	ProcessingInstanceTypeMlG512xlarge   ProcessingInstanceType = "ml.g5.12xlarge"
-	ProcessingInstanceTypeMlG524xlarge   ProcessingInstanceType = "ml.g5.24xlarge"
-	ProcessingInstanceTypeMlG548xlarge   ProcessingInstanceType = "ml.g5.48xlarge"
-	ProcessingInstanceTypeMlR5dLarge     ProcessingInstanceType = "ml.r5d.large"
-	ProcessingInstanceTypeMlR5dXlarge    ProcessingInstanceType = "ml.r5d.xlarge"
-	ProcessingInstanceTypeMlR5d2xlarge   ProcessingInstanceType = "ml.r5d.2xlarge"
-	ProcessingInstanceTypeMlR5d4xlarge   ProcessingInstanceType = "ml.r5d.4xlarge"
-	ProcessingInstanceTypeMlR5d8xlarge   ProcessingInstanceType = "ml.r5d.8xlarge"
-	ProcessingInstanceTypeMlR5d12xlarge  ProcessingInstanceType = "ml.r5d.12xlarge"
-	ProcessingInstanceTypeMlR5d16xlarge  ProcessingInstanceType = "ml.r5d.16xlarge"
-	ProcessingInstanceTypeMlR5d24xlarge  ProcessingInstanceType = "ml.r5d.24xlarge"
-	ProcessingInstanceTypeMlG6Xlarge     ProcessingInstanceType = "ml.g6.xlarge"
-	ProcessingInstanceTypeMlG62xlarge    ProcessingInstanceType = "ml.g6.2xlarge"
-	ProcessingInstanceTypeMlG64xlarge    ProcessingInstanceType = "ml.g6.4xlarge"
-	ProcessingInstanceTypeMlG68xlarge    ProcessingInstanceType = "ml.g6.8xlarge"
-	ProcessingInstanceTypeMlG612xlarge   ProcessingInstanceType = "ml.g6.12xlarge"
-	ProcessingInstanceTypeMlG616xlarge   ProcessingInstanceType = "ml.g6.16xlarge"
-	ProcessingInstanceTypeMlG624xlarge   ProcessingInstanceType = "ml.g6.24xlarge"
-	ProcessingInstanceTypeMlG648xlarge   ProcessingInstanceType = "ml.g6.48xlarge"
-	ProcessingInstanceTypeMlG6eXlarge    ProcessingInstanceType = "ml.g6e.xlarge"
-	ProcessingInstanceTypeMlG6e2xlarge   ProcessingInstanceType = "ml.g6e.2xlarge"
-	ProcessingInstanceTypeMlG6e4xlarge   ProcessingInstanceType = "ml.g6e.4xlarge"
-	ProcessingInstanceTypeMlG6e8xlarge   ProcessingInstanceType = "ml.g6e.8xlarge"
-	ProcessingInstanceTypeMlG6e12xlarge  ProcessingInstanceType = "ml.g6e.12xlarge"
-	ProcessingInstanceTypeMlG6e16xlarge  ProcessingInstanceType = "ml.g6e.16xlarge"
-	ProcessingInstanceTypeMlG6e24xlarge  ProcessingInstanceType = "ml.g6e.24xlarge"
-	ProcessingInstanceTypeMlG6e48xlarge  ProcessingInstanceType = "ml.g6e.48xlarge"
-	ProcessingInstanceTypeMlM6iLarge     ProcessingInstanceType = "ml.m6i.large"
-	ProcessingInstanceTypeMlM6iXlarge    ProcessingInstanceType = "ml.m6i.xlarge"
-	ProcessingInstanceTypeMlM6i2xlarge   ProcessingInstanceType = "ml.m6i.2xlarge"
-	ProcessingInstanceTypeMlM6i4xlarge   ProcessingInstanceType = "ml.m6i.4xlarge"
-	ProcessingInstanceTypeMlM6i8xlarge   ProcessingInstanceType = "ml.m6i.8xlarge"
-	ProcessingInstanceTypeMlM6i12xlarge  ProcessingInstanceType = "ml.m6i.12xlarge"
-	ProcessingInstanceTypeMlM6i16xlarge  ProcessingInstanceType = "ml.m6i.16xlarge"
-	ProcessingInstanceTypeMlM6i24xlarge  ProcessingInstanceType = "ml.m6i.24xlarge"
-	ProcessingInstanceTypeMlM6i32xlarge  ProcessingInstanceType = "ml.m6i.32xlarge"
-	ProcessingInstanceTypeMlC6iXlarge    ProcessingInstanceType = "ml.c6i.xlarge"
-	ProcessingInstanceTypeMlC6i2xlarge   ProcessingInstanceType = "ml.c6i.2xlarge"
-	ProcessingInstanceTypeMlC6i4xlarge   ProcessingInstanceType = "ml.c6i.4xlarge"
-	ProcessingInstanceTypeMlC6i8xlarge   ProcessingInstanceType = "ml.c6i.8xlarge"
-	ProcessingInstanceTypeMlC6i12xlarge  ProcessingInstanceType = "ml.c6i.12xlarge"
-	ProcessingInstanceTypeMlC6i16xlarge  ProcessingInstanceType = "ml.c6i.16xlarge"
-	ProcessingInstanceTypeMlC6i24xlarge  ProcessingInstanceType = "ml.c6i.24xlarge"
-	ProcessingInstanceTypeMlC6i32xlarge  ProcessingInstanceType = "ml.c6i.32xlarge"
-	ProcessingInstanceTypeMlM7iLarge     ProcessingInstanceType = "ml.m7i.large"
-	ProcessingInstanceTypeMlM7iXlarge    ProcessingInstanceType = "ml.m7i.xlarge"
-	ProcessingInstanceTypeMlM7i2xlarge   ProcessingInstanceType = "ml.m7i.2xlarge"
-	ProcessingInstanceTypeMlM7i4xlarge   ProcessingInstanceType = "ml.m7i.4xlarge"
-	ProcessingInstanceTypeMlM7i8xlarge   ProcessingInstanceType = "ml.m7i.8xlarge"
-	ProcessingInstanceTypeMlM7i12xlarge  ProcessingInstanceType = "ml.m7i.12xlarge"
-	ProcessingInstanceTypeMlM7i16xlarge  ProcessingInstanceType = "ml.m7i.16xlarge"
-	ProcessingInstanceTypeMlM7i24xlarge  ProcessingInstanceType = "ml.m7i.24xlarge"
-	ProcessingInstanceTypeMlM7i48xlarge  ProcessingInstanceType = "ml.m7i.48xlarge"
-	ProcessingInstanceTypeMlC7iLarge     ProcessingInstanceType = "ml.c7i.large"
-	ProcessingInstanceTypeMlC7iXlarge    ProcessingInstanceType = "ml.c7i.xlarge"
-	ProcessingInstanceTypeMlC7i2xlarge   ProcessingInstanceType = "ml.c7i.2xlarge"
-	ProcessingInstanceTypeMlC7i4xlarge   ProcessingInstanceType = "ml.c7i.4xlarge"
-	ProcessingInstanceTypeMlC7i8xlarge   ProcessingInstanceType = "ml.c7i.8xlarge"
-	ProcessingInstanceTypeMlC7i12xlarge  ProcessingInstanceType = "ml.c7i.12xlarge"
-	ProcessingInstanceTypeMlC7i16xlarge  ProcessingInstanceType = "ml.c7i.16xlarge"
-	ProcessingInstanceTypeMlC7i24xlarge  ProcessingInstanceType = "ml.c7i.24xlarge"
-	ProcessingInstanceTypeMlC7i48xlarge  ProcessingInstanceType = "ml.c7i.48xlarge"
-	ProcessingInstanceTypeMlR7iLarge     ProcessingInstanceType = "ml.r7i.large"
-	ProcessingInstanceTypeMlR7iXlarge    ProcessingInstanceType = "ml.r7i.xlarge"
-	ProcessingInstanceTypeMlR7i2xlarge   ProcessingInstanceType = "ml.r7i.2xlarge"
-	ProcessingInstanceTypeMlR7i4xlarge   ProcessingInstanceType = "ml.r7i.4xlarge"
-	ProcessingInstanceTypeMlR7i8xlarge   ProcessingInstanceType = "ml.r7i.8xlarge"
-	ProcessingInstanceTypeMlR7i12xlarge  ProcessingInstanceType = "ml.r7i.12xlarge"
-	ProcessingInstanceTypeMlR7i16xlarge  ProcessingInstanceType = "ml.r7i.16xlarge"
-	ProcessingInstanceTypeMlR7i24xlarge  ProcessingInstanceType = "ml.r7i.24xlarge"
-	ProcessingInstanceTypeMlR7i48xlarge  ProcessingInstanceType = "ml.r7i.48xlarge"
-	ProcessingInstanceTypeMlP54xlarge    ProcessingInstanceType = "ml.p5.4xlarge"
-	ProcessingInstanceTypeMlG7e2xlarge   ProcessingInstanceType = "ml.g7e.2xlarge"
-	ProcessingInstanceTypeMlG7e4xlarge   ProcessingInstanceType = "ml.g7e.4xlarge"
-	ProcessingInstanceTypeMlG7e8xlarge   ProcessingInstanceType = "ml.g7e.8xlarge"
-	ProcessingInstanceTypeMlG7e12xlarge  ProcessingInstanceType = "ml.g7e.12xlarge"
-	ProcessingInstanceTypeMlG7e24xlarge  ProcessingInstanceType = "ml.g7e.24xlarge"
-	ProcessingInstanceTypeMlG7e48xlarge  ProcessingInstanceType = "ml.g7e.48xlarge"
-	ProcessingInstanceTypeMlG72xlarge    ProcessingInstanceType = "ml.g7.2xlarge"
-	ProcessingInstanceTypeMlG74xlarge    ProcessingInstanceType = "ml.g7.4xlarge"
-	ProcessingInstanceTypeMlG78xlarge    ProcessingInstanceType = "ml.g7.8xlarge"
-	ProcessingInstanceTypeMlG712xlarge   ProcessingInstanceType = "ml.g7.12xlarge"
-	ProcessingInstanceTypeMlG724xlarge   ProcessingInstanceType = "ml.g7.24xlarge"
-	ProcessingInstanceTypeMlG748xlarge   ProcessingInstanceType = "ml.g7.48xlarge"
-	ProcessingInstanceTypeMlR6iLarge     ProcessingInstanceType = "ml.r6i.large"
-	ProcessingInstanceTypeMlR6iXlarge    ProcessingInstanceType = "ml.r6i.xlarge"
-	ProcessingInstanceTypeMlR6i2xlarge   ProcessingInstanceType = "ml.r6i.2xlarge"
-	ProcessingInstanceTypeMlR6i4xlarge   ProcessingInstanceType = "ml.r6i.4xlarge"
-	ProcessingInstanceTypeMlR6i8xlarge   ProcessingInstanceType = "ml.r6i.8xlarge"
-	ProcessingInstanceTypeMlR6i12xlarge  ProcessingInstanceType = "ml.r6i.12xlarge"
-	ProcessingInstanceTypeMlR6i16xlarge  ProcessingInstanceType = "ml.r6i.16xlarge"
-	ProcessingInstanceTypeMlR6i24xlarge  ProcessingInstanceType = "ml.r6i.24xlarge"
-	ProcessingInstanceTypeMlR6i32xlarge  ProcessingInstanceType = "ml.r6i.32xlarge"
-	ProcessingInstanceTypeMlM8iLarge     ProcessingInstanceType = "ml.m8i.large"
-	ProcessingInstanceTypeMlM8iXlarge    ProcessingInstanceType = "ml.m8i.xlarge"
-	ProcessingInstanceTypeMlM8i2xlarge   ProcessingInstanceType = "ml.m8i.2xlarge"
-	ProcessingInstanceTypeMlM8i4xlarge   ProcessingInstanceType = "ml.m8i.4xlarge"
-	ProcessingInstanceTypeMlM8i8xlarge   ProcessingInstanceType = "ml.m8i.8xlarge"
-	ProcessingInstanceTypeMlM8i12xlarge  ProcessingInstanceType = "ml.m8i.12xlarge"
-	ProcessingInstanceTypeMlM8i16xlarge  ProcessingInstanceType = "ml.m8i.16xlarge"
-	ProcessingInstanceTypeMlM8i24xlarge  ProcessingInstanceType = "ml.m8i.24xlarge"
-	ProcessingInstanceTypeMlM8i32xlarge  ProcessingInstanceType = "ml.m8i.32xlarge"
-	ProcessingInstanceTypeMlM8i48xlarge  ProcessingInstanceType = "ml.m8i.48xlarge"
-	ProcessingInstanceTypeMlM8i96xlarge  ProcessingInstanceType = "ml.m8i.96xlarge"
-	ProcessingInstanceTypeMlC8iXlarge    ProcessingInstanceType = "ml.c8i.xlarge"
-	ProcessingInstanceTypeMlC8i2xlarge   ProcessingInstanceType = "ml.c8i.2xlarge"
-	ProcessingInstanceTypeMlC8i4xlarge   ProcessingInstanceType = "ml.c8i.4xlarge"
-	ProcessingInstanceTypeMlC8i8xlarge   ProcessingInstanceType = "ml.c8i.8xlarge"
-	ProcessingInstanceTypeMlC8i12xlarge  ProcessingInstanceType = "ml.c8i.12xlarge"
-	ProcessingInstanceTypeMlC8i16xlarge  ProcessingInstanceType = "ml.c8i.16xlarge"
-	ProcessingInstanceTypeMlC8i24xlarge  ProcessingInstanceType = "ml.c8i.24xlarge"
-	ProcessingInstanceTypeMlC8i32xlarge  ProcessingInstanceType = "ml.c8i.32xlarge"
-	ProcessingInstanceTypeMlC8i48xlarge  ProcessingInstanceType = "ml.c8i.48xlarge"
-	ProcessingInstanceTypeMlC8i96xlarge  ProcessingInstanceType = "ml.c8i.96xlarge"
-	ProcessingInstanceTypeMlR8iLarge     ProcessingInstanceType = "ml.r8i.large"
-	ProcessingInstanceTypeMlR8iXlarge    ProcessingInstanceType = "ml.r8i.xlarge"
-	ProcessingInstanceTypeMlR8i2xlarge   ProcessingInstanceType = "ml.r8i.2xlarge"
-	ProcessingInstanceTypeMlR8i4xlarge   ProcessingInstanceType = "ml.r8i.4xlarge"
-	ProcessingInstanceTypeMlR8i8xlarge   ProcessingInstanceType = "ml.r8i.8xlarge"
-	ProcessingInstanceTypeMlR8i12xlarge  ProcessingInstanceType = "ml.r8i.12xlarge"
-	ProcessingInstanceTypeMlR8i16xlarge  ProcessingInstanceType = "ml.r8i.16xlarge"
-	ProcessingInstanceTypeMlR8i24xlarge  ProcessingInstanceType = "ml.r8i.24xlarge"
-	ProcessingInstanceTypeMlR8i32xlarge  ProcessingInstanceType = "ml.r8i.32xlarge"
-	ProcessingInstanceTypeMlR8i48xlarge  ProcessingInstanceType = "ml.r8i.48xlarge"
-	ProcessingInstanceTypeMlR8i96xlarge  ProcessingInstanceType = "ml.r8i.96xlarge"
+	ProcessingInstanceTypeMlT3Medium        ProcessingInstanceType = "ml.t3.medium"
+	ProcessingInstanceTypeMlT3Large         ProcessingInstanceType = "ml.t3.large"
+	ProcessingInstanceTypeMlT3Xlarge        ProcessingInstanceType = "ml.t3.xlarge"
+	ProcessingInstanceTypeMlT32xlarge       ProcessingInstanceType = "ml.t3.2xlarge"
+	ProcessingInstanceTypeMlM4Xlarge        ProcessingInstanceType = "ml.m4.xlarge"
+	ProcessingInstanceTypeMlM42xlarge       ProcessingInstanceType = "ml.m4.2xlarge"
+	ProcessingInstanceTypeMlM44xlarge       ProcessingInstanceType = "ml.m4.4xlarge"
+	ProcessingInstanceTypeMlM410xlarge      ProcessingInstanceType = "ml.m4.10xlarge"
+	ProcessingInstanceTypeMlM416xlarge      ProcessingInstanceType = "ml.m4.16xlarge"
+	ProcessingInstanceTypeMlC4Xlarge        ProcessingInstanceType = "ml.c4.xlarge"
+	ProcessingInstanceTypeMlC42xlarge       ProcessingInstanceType = "ml.c4.2xlarge"
+	ProcessingInstanceTypeMlC44xlarge       ProcessingInstanceType = "ml.c4.4xlarge"
+	ProcessingInstanceTypeMlC48xlarge       ProcessingInstanceType = "ml.c4.8xlarge"
+	ProcessingInstanceTypeMlP2Xlarge        ProcessingInstanceType = "ml.p2.xlarge"
+	ProcessingInstanceTypeMlP28xlarge       ProcessingInstanceType = "ml.p2.8xlarge"
+	ProcessingInstanceTypeMlP216xlarge      ProcessingInstanceType = "ml.p2.16xlarge"
+	ProcessingInstanceTypeMlP32xlarge       ProcessingInstanceType = "ml.p3.2xlarge"
+	ProcessingInstanceTypeMlP38xlarge       ProcessingInstanceType = "ml.p3.8xlarge"
+	ProcessingInstanceTypeMlP316xlarge      ProcessingInstanceType = "ml.p3.16xlarge"
+	ProcessingInstanceTypeMlC5Xlarge        ProcessingInstanceType = "ml.c5.xlarge"
+	ProcessingInstanceTypeMlC52xlarge       ProcessingInstanceType = "ml.c5.2xlarge"
+	ProcessingInstanceTypeMlC54xlarge       ProcessingInstanceType = "ml.c5.4xlarge"
+	ProcessingInstanceTypeMlC59xlarge       ProcessingInstanceType = "ml.c5.9xlarge"
+	ProcessingInstanceTypeMlC518xlarge      ProcessingInstanceType = "ml.c5.18xlarge"
+	ProcessingInstanceTypeMlM5Large         ProcessingInstanceType = "ml.m5.large"
+	ProcessingInstanceTypeMlM5Xlarge        ProcessingInstanceType = "ml.m5.xlarge"
+	ProcessingInstanceTypeMlM52xlarge       ProcessingInstanceType = "ml.m5.2xlarge"
+	ProcessingInstanceTypeMlM54xlarge       ProcessingInstanceType = "ml.m5.4xlarge"
+	ProcessingInstanceTypeMlM512xlarge      ProcessingInstanceType = "ml.m5.12xlarge"
+	ProcessingInstanceTypeMlM524xlarge      ProcessingInstanceType = "ml.m5.24xlarge"
+	ProcessingInstanceTypeMlR5Large         ProcessingInstanceType = "ml.r5.large"
+	ProcessingInstanceTypeMlR5Xlarge        ProcessingInstanceType = "ml.r5.xlarge"
+	ProcessingInstanceTypeMlR52xlarge       ProcessingInstanceType = "ml.r5.2xlarge"
+	ProcessingInstanceTypeMlR54xlarge       ProcessingInstanceType = "ml.r5.4xlarge"
+	ProcessingInstanceTypeMlR58xlarge       ProcessingInstanceType = "ml.r5.8xlarge"
+	ProcessingInstanceTypeMlR512xlarge      ProcessingInstanceType = "ml.r5.12xlarge"
+	ProcessingInstanceTypeMlR516xlarge      ProcessingInstanceType = "ml.r5.16xlarge"
+	ProcessingInstanceTypeMlR524xlarge      ProcessingInstanceType = "ml.r5.24xlarge"
+	ProcessingInstanceTypeMlG4dnXlarge      ProcessingInstanceType = "ml.g4dn.xlarge"
+	ProcessingInstanceTypeMlG4dn2xlarge     ProcessingInstanceType = "ml.g4dn.2xlarge"
+	ProcessingInstanceTypeMlG4dn4xlarge     ProcessingInstanceType = "ml.g4dn.4xlarge"
+	ProcessingInstanceTypeMlG4dn8xlarge     ProcessingInstanceType = "ml.g4dn.8xlarge"
+	ProcessingInstanceTypeMlG4dn12xlarge    ProcessingInstanceType = "ml.g4dn.12xlarge"
+	ProcessingInstanceTypeMlG4dn16xlarge    ProcessingInstanceType = "ml.g4dn.16xlarge"
+	ProcessingInstanceTypeMlG5Xlarge        ProcessingInstanceType = "ml.g5.xlarge"
+	ProcessingInstanceTypeMlG52xlarge       ProcessingInstanceType = "ml.g5.2xlarge"
+	ProcessingInstanceTypeMlG54xlarge       ProcessingInstanceType = "ml.g5.4xlarge"
+	ProcessingInstanceTypeMlG58xlarge       ProcessingInstanceType = "ml.g5.8xlarge"
+	ProcessingInstanceTypeMlG516xlarge      ProcessingInstanceType = "ml.g5.16xlarge"
+	ProcessingInstanceTypeMlG512xlarge      ProcessingInstanceType = "ml.g5.12xlarge"
+	ProcessingInstanceTypeMlG524xlarge      ProcessingInstanceType = "ml.g5.24xlarge"
+	ProcessingInstanceTypeMlG548xlarge      ProcessingInstanceType = "ml.g5.48xlarge"
+	ProcessingInstanceTypeMlR5dLarge        ProcessingInstanceType = "ml.r5d.large"
+	ProcessingInstanceTypeMlR5dXlarge       ProcessingInstanceType = "ml.r5d.xlarge"
+	ProcessingInstanceTypeMlR5d2xlarge      ProcessingInstanceType = "ml.r5d.2xlarge"
+	ProcessingInstanceTypeMlR5d4xlarge      ProcessingInstanceType = "ml.r5d.4xlarge"
+	ProcessingInstanceTypeMlR5d8xlarge      ProcessingInstanceType = "ml.r5d.8xlarge"
+	ProcessingInstanceTypeMlR5d12xlarge     ProcessingInstanceType = "ml.r5d.12xlarge"
+	ProcessingInstanceTypeMlR5d16xlarge     ProcessingInstanceType = "ml.r5d.16xlarge"
+	ProcessingInstanceTypeMlR5d24xlarge     ProcessingInstanceType = "ml.r5d.24xlarge"
+	ProcessingInstanceTypeMlG6Xlarge        ProcessingInstanceType = "ml.g6.xlarge"
+	ProcessingInstanceTypeMlG62xlarge       ProcessingInstanceType = "ml.g6.2xlarge"
+	ProcessingInstanceTypeMlG64xlarge       ProcessingInstanceType = "ml.g6.4xlarge"
+	ProcessingInstanceTypeMlG68xlarge       ProcessingInstanceType = "ml.g6.8xlarge"
+	ProcessingInstanceTypeMlG612xlarge      ProcessingInstanceType = "ml.g6.12xlarge"
+	ProcessingInstanceTypeMlG616xlarge      ProcessingInstanceType = "ml.g6.16xlarge"
+	ProcessingInstanceTypeMlG624xlarge      ProcessingInstanceType = "ml.g6.24xlarge"
+	ProcessingInstanceTypeMlG648xlarge      ProcessingInstanceType = "ml.g6.48xlarge"
+	ProcessingInstanceTypeMlG6eXlarge       ProcessingInstanceType = "ml.g6e.xlarge"
+	ProcessingInstanceTypeMlG6e2xlarge      ProcessingInstanceType = "ml.g6e.2xlarge"
+	ProcessingInstanceTypeMlG6e4xlarge      ProcessingInstanceType = "ml.g6e.4xlarge"
+	ProcessingInstanceTypeMlG6e8xlarge      ProcessingInstanceType = "ml.g6e.8xlarge"
+	ProcessingInstanceTypeMlG6e12xlarge     ProcessingInstanceType = "ml.g6e.12xlarge"
+	ProcessingInstanceTypeMlG6e16xlarge     ProcessingInstanceType = "ml.g6e.16xlarge"
+	ProcessingInstanceTypeMlG6e24xlarge     ProcessingInstanceType = "ml.g6e.24xlarge"
+	ProcessingInstanceTypeMlG6e48xlarge     ProcessingInstanceType = "ml.g6e.48xlarge"
+	ProcessingInstanceTypeMlM6iLarge        ProcessingInstanceType = "ml.m6i.large"
+	ProcessingInstanceTypeMlM6iXlarge       ProcessingInstanceType = "ml.m6i.xlarge"
+	ProcessingInstanceTypeMlM6i2xlarge      ProcessingInstanceType = "ml.m6i.2xlarge"
+	ProcessingInstanceTypeMlM6i4xlarge      ProcessingInstanceType = "ml.m6i.4xlarge"
+	ProcessingInstanceTypeMlM6i8xlarge      ProcessingInstanceType = "ml.m6i.8xlarge"
+	ProcessingInstanceTypeMlM6i12xlarge     ProcessingInstanceType = "ml.m6i.12xlarge"
+	ProcessingInstanceTypeMlM6i16xlarge     ProcessingInstanceType = "ml.m6i.16xlarge"
+	ProcessingInstanceTypeMlM6i24xlarge     ProcessingInstanceType = "ml.m6i.24xlarge"
+	ProcessingInstanceTypeMlM6i32xlarge     ProcessingInstanceType = "ml.m6i.32xlarge"
+	ProcessingInstanceTypeMlC6iXlarge       ProcessingInstanceType = "ml.c6i.xlarge"
+	ProcessingInstanceTypeMlC6i2xlarge      ProcessingInstanceType = "ml.c6i.2xlarge"
+	ProcessingInstanceTypeMlC6i4xlarge      ProcessingInstanceType = "ml.c6i.4xlarge"
+	ProcessingInstanceTypeMlC6i8xlarge      ProcessingInstanceType = "ml.c6i.8xlarge"
+	ProcessingInstanceTypeMlC6i12xlarge     ProcessingInstanceType = "ml.c6i.12xlarge"
+	ProcessingInstanceTypeMlC6i16xlarge     ProcessingInstanceType = "ml.c6i.16xlarge"
+	ProcessingInstanceTypeMlC6i24xlarge     ProcessingInstanceType = "ml.c6i.24xlarge"
+	ProcessingInstanceTypeMlC6i32xlarge     ProcessingInstanceType = "ml.c6i.32xlarge"
+	ProcessingInstanceTypeMlM7iLarge        ProcessingInstanceType = "ml.m7i.large"
+	ProcessingInstanceTypeMlM7iXlarge       ProcessingInstanceType = "ml.m7i.xlarge"
+	ProcessingInstanceTypeMlM7i2xlarge      ProcessingInstanceType = "ml.m7i.2xlarge"
+	ProcessingInstanceTypeMlM7i4xlarge      ProcessingInstanceType = "ml.m7i.4xlarge"
+	ProcessingInstanceTypeMlM7i8xlarge      ProcessingInstanceType = "ml.m7i.8xlarge"
+	ProcessingInstanceTypeMlM7i12xlarge     ProcessingInstanceType = "ml.m7i.12xlarge"
+	ProcessingInstanceTypeMlM7i16xlarge     ProcessingInstanceType = "ml.m7i.16xlarge"
+	ProcessingInstanceTypeMlM7i24xlarge     ProcessingInstanceType = "ml.m7i.24xlarge"
+	ProcessingInstanceTypeMlM7i48xlarge     ProcessingInstanceType = "ml.m7i.48xlarge"
+	ProcessingInstanceTypeMlC7iLarge        ProcessingInstanceType = "ml.c7i.large"
+	ProcessingInstanceTypeMlC7iXlarge       ProcessingInstanceType = "ml.c7i.xlarge"
+	ProcessingInstanceTypeMlC7i2xlarge      ProcessingInstanceType = "ml.c7i.2xlarge"
+	ProcessingInstanceTypeMlC7i4xlarge      ProcessingInstanceType = "ml.c7i.4xlarge"
+	ProcessingInstanceTypeMlC7i8xlarge      ProcessingInstanceType = "ml.c7i.8xlarge"
+	ProcessingInstanceTypeMlC7i12xlarge     ProcessingInstanceType = "ml.c7i.12xlarge"
+	ProcessingInstanceTypeMlC7i16xlarge     ProcessingInstanceType = "ml.c7i.16xlarge"
+	ProcessingInstanceTypeMlC7i24xlarge     ProcessingInstanceType = "ml.c7i.24xlarge"
+	ProcessingInstanceTypeMlC7i48xlarge     ProcessingInstanceType = "ml.c7i.48xlarge"
+	ProcessingInstanceTypeMlR7iLarge        ProcessingInstanceType = "ml.r7i.large"
+	ProcessingInstanceTypeMlR7iXlarge       ProcessingInstanceType = "ml.r7i.xlarge"
+	ProcessingInstanceTypeMlR7i2xlarge      ProcessingInstanceType = "ml.r7i.2xlarge"
+	ProcessingInstanceTypeMlR7i4xlarge      ProcessingInstanceType = "ml.r7i.4xlarge"
+	ProcessingInstanceTypeMlR7i8xlarge      ProcessingInstanceType = "ml.r7i.8xlarge"
+	ProcessingInstanceTypeMlR7i12xlarge     ProcessingInstanceType = "ml.r7i.12xlarge"
+	ProcessingInstanceTypeMlR7i16xlarge     ProcessingInstanceType = "ml.r7i.16xlarge"
+	ProcessingInstanceTypeMlR7i24xlarge     ProcessingInstanceType = "ml.r7i.24xlarge"
+	ProcessingInstanceTypeMlR7i48xlarge     ProcessingInstanceType = "ml.r7i.48xlarge"
+	ProcessingInstanceTypeMlP54xlarge       ProcessingInstanceType = "ml.p5.4xlarge"
+	ProcessingInstanceTypeMlG7e2xlarge      ProcessingInstanceType = "ml.g7e.2xlarge"
+	ProcessingInstanceTypeMlG7e4xlarge      ProcessingInstanceType = "ml.g7e.4xlarge"
+	ProcessingInstanceTypeMlG7e8xlarge      ProcessingInstanceType = "ml.g7e.8xlarge"
+	ProcessingInstanceTypeMlG7e12xlarge     ProcessingInstanceType = "ml.g7e.12xlarge"
+	ProcessingInstanceTypeMlG7e24xlarge     ProcessingInstanceType = "ml.g7e.24xlarge"
+	ProcessingInstanceTypeMlG7e48xlarge     ProcessingInstanceType = "ml.g7e.48xlarge"
+	ProcessingInstanceTypeMlG72xlarge       ProcessingInstanceType = "ml.g7.2xlarge"
+	ProcessingInstanceTypeMlG74xlarge       ProcessingInstanceType = "ml.g7.4xlarge"
+	ProcessingInstanceTypeMlG78xlarge       ProcessingInstanceType = "ml.g7.8xlarge"
+	ProcessingInstanceTypeMlG712xlarge      ProcessingInstanceType = "ml.g7.12xlarge"
+	ProcessingInstanceTypeMlG724xlarge      ProcessingInstanceType = "ml.g7.24xlarge"
+	ProcessingInstanceTypeMlG748xlarge      ProcessingInstanceType = "ml.g7.48xlarge"
+	ProcessingInstanceTypeMlR6iLarge        ProcessingInstanceType = "ml.r6i.large"
+	ProcessingInstanceTypeMlR6iXlarge       ProcessingInstanceType = "ml.r6i.xlarge"
+	ProcessingInstanceTypeMlR6i2xlarge      ProcessingInstanceType = "ml.r6i.2xlarge"
+	ProcessingInstanceTypeMlR6i4xlarge      ProcessingInstanceType = "ml.r6i.4xlarge"
+	ProcessingInstanceTypeMlR6i8xlarge      ProcessingInstanceType = "ml.r6i.8xlarge"
+	ProcessingInstanceTypeMlR6i12xlarge     ProcessingInstanceType = "ml.r6i.12xlarge"
+	ProcessingInstanceTypeMlR6i16xlarge     ProcessingInstanceType = "ml.r6i.16xlarge"
+	ProcessingInstanceTypeMlR6i24xlarge     ProcessingInstanceType = "ml.r6i.24xlarge"
+	ProcessingInstanceTypeMlR6i32xlarge     ProcessingInstanceType = "ml.r6i.32xlarge"
+	ProcessingInstanceTypeMlM8iLarge        ProcessingInstanceType = "ml.m8i.large"
+	ProcessingInstanceTypeMlM8iXlarge       ProcessingInstanceType = "ml.m8i.xlarge"
+	ProcessingInstanceTypeMlM8i2xlarge      ProcessingInstanceType = "ml.m8i.2xlarge"
+	ProcessingInstanceTypeMlM8i4xlarge      ProcessingInstanceType = "ml.m8i.4xlarge"
+	ProcessingInstanceTypeMlM8i8xlarge      ProcessingInstanceType = "ml.m8i.8xlarge"
+	ProcessingInstanceTypeMlM8i12xlarge     ProcessingInstanceType = "ml.m8i.12xlarge"
+	ProcessingInstanceTypeMlM8i16xlarge     ProcessingInstanceType = "ml.m8i.16xlarge"
+	ProcessingInstanceTypeMlM8i24xlarge     ProcessingInstanceType = "ml.m8i.24xlarge"
+	ProcessingInstanceTypeMlM8i32xlarge     ProcessingInstanceType = "ml.m8i.32xlarge"
+	ProcessingInstanceTypeMlM8i48xlarge     ProcessingInstanceType = "ml.m8i.48xlarge"
+	ProcessingInstanceTypeMlM8i96xlarge     ProcessingInstanceType = "ml.m8i.96xlarge"
+	ProcessingInstanceTypeMlC8iXlarge       ProcessingInstanceType = "ml.c8i.xlarge"
+	ProcessingInstanceTypeMlC8i2xlarge      ProcessingInstanceType = "ml.c8i.2xlarge"
+	ProcessingInstanceTypeMlC8i4xlarge      ProcessingInstanceType = "ml.c8i.4xlarge"
+	ProcessingInstanceTypeMlC8i8xlarge      ProcessingInstanceType = "ml.c8i.8xlarge"
+	ProcessingInstanceTypeMlC8i12xlarge     ProcessingInstanceType = "ml.c8i.12xlarge"
+	ProcessingInstanceTypeMlC8i16xlarge     ProcessingInstanceType = "ml.c8i.16xlarge"
+	ProcessingInstanceTypeMlC8i24xlarge     ProcessingInstanceType = "ml.c8i.24xlarge"
+	ProcessingInstanceTypeMlC8i32xlarge     ProcessingInstanceType = "ml.c8i.32xlarge"
+	ProcessingInstanceTypeMlC8i48xlarge     ProcessingInstanceType = "ml.c8i.48xlarge"
+	ProcessingInstanceTypeMlC8i96xlarge     ProcessingInstanceType = "ml.c8i.96xlarge"
+	ProcessingInstanceTypeMlR8iLarge        ProcessingInstanceType = "ml.r8i.large"
+	ProcessingInstanceTypeMlR8iXlarge       ProcessingInstanceType = "ml.r8i.xlarge"
+	ProcessingInstanceTypeMlR8i2xlarge      ProcessingInstanceType = "ml.r8i.2xlarge"
+	ProcessingInstanceTypeMlR8i4xlarge      ProcessingInstanceType = "ml.r8i.4xlarge"
+	ProcessingInstanceTypeMlR8i8xlarge      ProcessingInstanceType = "ml.r8i.8xlarge"
+	ProcessingInstanceTypeMlR8i12xlarge     ProcessingInstanceType = "ml.r8i.12xlarge"
+	ProcessingInstanceTypeMlR8i16xlarge     ProcessingInstanceType = "ml.r8i.16xlarge"
+	ProcessingInstanceTypeMlR8i24xlarge     ProcessingInstanceType = "ml.r8i.24xlarge"
+	ProcessingInstanceTypeMlR8i32xlarge     ProcessingInstanceType = "ml.r8i.32xlarge"
+	ProcessingInstanceTypeMlR8i48xlarge     ProcessingInstanceType = "ml.r8i.48xlarge"
+	ProcessingInstanceTypeMlR8i96xlarge     ProcessingInstanceType = "ml.r8i.96xlarge"
+	ProcessingInstanceTypeMlM7iFlexLarge    ProcessingInstanceType = "ml.m7i-flex.large"
+	ProcessingInstanceTypeMlM7iFlexXlarge   ProcessingInstanceType = "ml.m7i-flex.xlarge"
+	ProcessingInstanceTypeMlM7iFlex2xlarge  ProcessingInstanceType = "ml.m7i-flex.2xlarge"
+	ProcessingInstanceTypeMlM7iFlex4xlarge  ProcessingInstanceType = "ml.m7i-flex.4xlarge"
+	ProcessingInstanceTypeMlM7iFlex8xlarge  ProcessingInstanceType = "ml.m7i-flex.8xlarge"
+	ProcessingInstanceTypeMlM7iFlex12xlarge ProcessingInstanceType = "ml.m7i-flex.12xlarge"
+	ProcessingInstanceTypeMlM7iFlex16xlarge ProcessingInstanceType = "ml.m7i-flex.16xlarge"
+	ProcessingInstanceTypeMlC7iFlexXlarge   ProcessingInstanceType = "ml.c7i-flex.xlarge"
+	ProcessingInstanceTypeMlC7iFlex2xlarge  ProcessingInstanceType = "ml.c7i-flex.2xlarge"
+	ProcessingInstanceTypeMlC7iFlex4xlarge  ProcessingInstanceType = "ml.c7i-flex.4xlarge"
+	ProcessingInstanceTypeMlC7iFlex8xlarge  ProcessingInstanceType = "ml.c7i-flex.8xlarge"
+	ProcessingInstanceTypeMlC7iFlex12xlarge ProcessingInstanceType = "ml.c7i-flex.12xlarge"
+	ProcessingInstanceTypeMlC7iFlex16xlarge ProcessingInstanceType = "ml.c7i-flex.16xlarge"
+	ProcessingInstanceTypeMlM8iFlexLarge    ProcessingInstanceType = "ml.m8i-flex.large"
+	ProcessingInstanceTypeMlM8iFlexXlarge   ProcessingInstanceType = "ml.m8i-flex.xlarge"
+	ProcessingInstanceTypeMlM8iFlex2xlarge  ProcessingInstanceType = "ml.m8i-flex.2xlarge"
+	ProcessingInstanceTypeMlM8iFlex4xlarge  ProcessingInstanceType = "ml.m8i-flex.4xlarge"
+	ProcessingInstanceTypeMlM8iFlex8xlarge  ProcessingInstanceType = "ml.m8i-flex.8xlarge"
+	ProcessingInstanceTypeMlM8iFlex12xlarge ProcessingInstanceType = "ml.m8i-flex.12xlarge"
+	ProcessingInstanceTypeMlM8iFlex16xlarge ProcessingInstanceType = "ml.m8i-flex.16xlarge"
+	ProcessingInstanceTypeMlC8iFlexXlarge   ProcessingInstanceType = "ml.c8i-flex.xlarge"
+	ProcessingInstanceTypeMlC8iFlex2xlarge  ProcessingInstanceType = "ml.c8i-flex.2xlarge"
+	ProcessingInstanceTypeMlC8iFlex4xlarge  ProcessingInstanceType = "ml.c8i-flex.4xlarge"
+	ProcessingInstanceTypeMlC8iFlex8xlarge  ProcessingInstanceType = "ml.c8i-flex.8xlarge"
+	ProcessingInstanceTypeMlC8iFlex12xlarge ProcessingInstanceType = "ml.c8i-flex.12xlarge"
+	ProcessingInstanceTypeMlC8iFlex16xlarge ProcessingInstanceType = "ml.c8i-flex.16xlarge"
+	ProcessingInstanceTypeMlR8iFlexLarge    ProcessingInstanceType = "ml.r8i-flex.large"
+	ProcessingInstanceTypeMlR8iFlexXlarge   ProcessingInstanceType = "ml.r8i-flex.xlarge"
+	ProcessingInstanceTypeMlR8iFlex2xlarge  ProcessingInstanceType = "ml.r8i-flex.2xlarge"
+	ProcessingInstanceTypeMlR8iFlex4xlarge  ProcessingInstanceType = "ml.r8i-flex.4xlarge"
+	ProcessingInstanceTypeMlR8iFlex8xlarge  ProcessingInstanceType = "ml.r8i-flex.8xlarge"
+	ProcessingInstanceTypeMlR8iFlex12xlarge ProcessingInstanceType = "ml.r8i-flex.12xlarge"
+	ProcessingInstanceTypeMlR8iFlex16xlarge ProcessingInstanceType = "ml.r8i-flex.16xlarge"
 )
 
 // Values returns all known values for ProcessingInstanceType. Note that this can
@@ -7428,6 +8493,39 @@ func (ProcessingInstanceType) Values() []ProcessingInstanceType {
 		"ml.r8i.32xlarge",
 		"ml.r8i.48xlarge",
 		"ml.r8i.96xlarge",
+		"ml.m7i-flex.large",
+		"ml.m7i-flex.xlarge",
+		"ml.m7i-flex.2xlarge",
+		"ml.m7i-flex.4xlarge",
+		"ml.m7i-flex.8xlarge",
+		"ml.m7i-flex.12xlarge",
+		"ml.m7i-flex.16xlarge",
+		"ml.c7i-flex.xlarge",
+		"ml.c7i-flex.2xlarge",
+		"ml.c7i-flex.4xlarge",
+		"ml.c7i-flex.8xlarge",
+		"ml.c7i-flex.12xlarge",
+		"ml.c7i-flex.16xlarge",
+		"ml.m8i-flex.large",
+		"ml.m8i-flex.xlarge",
+		"ml.m8i-flex.2xlarge",
+		"ml.m8i-flex.4xlarge",
+		"ml.m8i-flex.8xlarge",
+		"ml.m8i-flex.12xlarge",
+		"ml.m8i-flex.16xlarge",
+		"ml.c8i-flex.xlarge",
+		"ml.c8i-flex.2xlarge",
+		"ml.c8i-flex.4xlarge",
+		"ml.c8i-flex.8xlarge",
+		"ml.c8i-flex.12xlarge",
+		"ml.c8i-flex.16xlarge",
+		"ml.r8i-flex.large",
+		"ml.r8i-flex.xlarge",
+		"ml.r8i-flex.2xlarge",
+		"ml.r8i-flex.4xlarge",
+		"ml.r8i-flex.8xlarge",
+		"ml.r8i-flex.12xlarge",
+		"ml.r8i-flex.16xlarge",
 	}
 }
 
@@ -8287,6 +9385,29 @@ func (ProjectStatus) Values() []ProjectStatus {
 	}
 }
 
+type ProjectType string
+
+// Enum values for ProjectType
+const (
+	// A project that provisions resources from an Amazon Web Services Service Catalog
+	// product or from template providers.
+	ProjectTypeClassic ProjectType = "CLASSIC"
+	// A project that SageMaker sets up with an Amazon Web Services CodeCommit
+	// repository and a leaderboard.
+	ProjectTypeStandard ProjectType = "STANDARD"
+)
+
+// Values returns all known values for ProjectType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProjectType) Values() []ProjectType {
+	return []ProjectType{
+		"CLASSIC",
+		"STANDARD",
+	}
+}
+
 type RecommendationJobStatus string
 
 // Enum values for RecommendationJobStatus
@@ -8581,6 +9702,29 @@ func (ReservedCapacityType) Values() []ReservedCapacityType {
 	}
 }
 
+type ResourceAssociationStatus string
+
+// Enum values for ResourceAssociationStatus
+const (
+	ResourceAssociationStatusPending  ResourceAssociationStatus = "Pending"
+	ResourceAssociationStatusActive   ResourceAssociationStatus = "Active"
+	ResourceAssociationStatusFailed   ResourceAssociationStatus = "Failed"
+	ResourceAssociationStatusDeleting ResourceAssociationStatus = "Deleting"
+)
+
+// Values returns all known values for ResourceAssociationStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceAssociationStatus) Values() []ResourceAssociationStatus {
+	return []ResourceAssociationStatus{
+		"Pending",
+		"Active",
+		"Failed",
+		"Deleting",
+	}
+}
+
 type ResourceCatalogSortBy string
 
 // Enum values for ResourceCatalogSortBy
@@ -8731,6 +9875,30 @@ func (RootAccess) Values() []RootAccess {
 	}
 }
 
+type RoutingStatus string
+
+// Enum values for RoutingStatus
+const (
+	// The destination is serving, and the inference router can send it requests.
+	RoutingStatusRoutable RoutingStatus = "Routable"
+	// The destination can't serve requests now, or it doesn't exist in your account.
+	RoutingStatusUnroutable RoutingStatus = "Unroutable"
+	// SageMaker AI couldn't check the destination. The destination might be serving.
+	RoutingStatusUnknown RoutingStatus = "Unknown"
+)
+
+// Values returns all known values for RoutingStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RoutingStatus) Values() []RoutingStatus {
+	return []RoutingStatus{
+		"Routable",
+		"Unroutable",
+		"Unknown",
+	}
+}
+
 type RoutingStrategy string
 
 // Enum values for RoutingStrategy
@@ -8738,6 +9906,7 @@ const (
 	RoutingStrategyLeastOutstandingRequests RoutingStrategy = "LEAST_OUTSTANDING_REQUESTS"
 	RoutingStrategyRandom                   RoutingStrategy = "RANDOM"
 	RoutingStrategyPrefixAware              RoutingStrategy = "PREFIX_AWARE"
+	RoutingStrategyKvAware                  RoutingStrategy = "KV_AWARE"
 )
 
 // Values returns all known values for RoutingStrategy. Note that this can be
@@ -8749,6 +9918,7 @@ func (RoutingStrategy) Values() []RoutingStrategy {
 		"LEAST_OUTSTANDING_REQUESTS",
 		"RANDOM",
 		"PREFIX_AWARE",
+		"KV_AWARE",
 	}
 }
 
@@ -9147,6 +10317,63 @@ func (SkipModelValidation) Values() []SkipModelValidation {
 	}
 }
 
+type SlurmHealthComponent string
+
+// Enum values for SlurmHealthComponent
+const (
+	SlurmHealthComponentSlurmdbd SlurmHealthComponent = "Slurmdbd"
+)
+
+// Values returns all known values for SlurmHealthComponent. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SlurmHealthComponent) Values() []SlurmHealthComponent {
+	return []SlurmHealthComponent{
+		"Slurmdbd",
+	}
+}
+
+type SlurmHealthReason string
+
+// Enum values for SlurmHealthReason
+const (
+	SlurmHealthReasonDaemonDown     SlurmHealthReason = "DaemonDown"
+	SlurmHealthReasonDaemonDisabled SlurmHealthReason = "DaemonDisabled"
+	SlurmHealthReasonDbUnreachable  SlurmHealthReason = "DbUnreachable"
+)
+
+// Values returns all known values for SlurmHealthReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SlurmHealthReason) Values() []SlurmHealthReason {
+	return []SlurmHealthReason{
+		"DaemonDown",
+		"DaemonDisabled",
+		"DbUnreachable",
+	}
+}
+
+type SlurmHealthStatus string
+
+// Enum values for SlurmHealthStatus
+const (
+	SlurmHealthStatusHealthy   SlurmHealthStatus = "Healthy"
+	SlurmHealthStatusUnhealthy SlurmHealthStatus = "Unhealthy"
+)
+
+// Values returns all known values for SlurmHealthStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SlurmHealthStatus) Values() []SlurmHealthStatus {
+	return []SlurmHealthStatus{
+		"Healthy",
+		"Unhealthy",
+	}
+}
+
 type SoftwareUpdateStatus string
 
 // Enum values for SoftwareUpdateStatus
@@ -9157,6 +10384,7 @@ const (
 	SoftwareUpdateStatusFailed             SoftwareUpdateStatus = "Failed"
 	SoftwareUpdateStatusRollbackInProgress SoftwareUpdateStatus = "RollbackInProgress"
 	SoftwareUpdateStatusRollbackComplete   SoftwareUpdateStatus = "RollbackComplete"
+	SoftwareUpdateStatusPartiallySucceeded SoftwareUpdateStatus = "PartiallySucceeded"
 )
 
 // Values returns all known values for SoftwareUpdateStatus. Note that this can be
@@ -9171,6 +10399,7 @@ func (SoftwareUpdateStatus) Values() []SoftwareUpdateStatus {
 		"Failed",
 		"RollbackInProgress",
 		"RollbackComplete",
+		"PartiallySucceeded",
 	}
 }
 
@@ -9513,6 +10742,27 @@ func (SortTrialsBy) Values() []SortTrialsBy {
 	return []SortTrialsBy{
 		"Name",
 		"CreationTime",
+	}
+}
+
+type SpaceFeature string
+
+// Enum values for SpaceFeature
+const (
+	SpaceFeatureRemoteAccess        SpaceFeature = "RemoteAccess"
+	SpaceFeatureQuickStartTemplates SpaceFeature = "QuickStartTemplates"
+	SpaceFeatureSharedSpaceCreation SpaceFeature = "SharedSpaceCreation"
+)
+
+// Values returns all known values for SpaceFeature. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SpaceFeature) Values() []SpaceFeature {
+	return []SpaceFeature{
+		"RemoteAccess",
+		"QuickStartTemplates",
+		"SharedSpaceCreation",
 	}
 }
 
@@ -10320,6 +11570,39 @@ const (
 	TrainingInstanceTypeMlR8i32xlarge      TrainingInstanceType = "ml.r8i.32xlarge"
 	TrainingInstanceTypeMlR8i48xlarge      TrainingInstanceType = "ml.r8i.48xlarge"
 	TrainingInstanceTypeMlR8i96xlarge      TrainingInstanceType = "ml.r8i.96xlarge"
+	TrainingInstanceTypeMlM7iFlexLarge     TrainingInstanceType = "ml.m7i-flex.large"
+	TrainingInstanceTypeMlM7iFlexXlarge    TrainingInstanceType = "ml.m7i-flex.xlarge"
+	TrainingInstanceTypeMlM7iFlex2xlarge   TrainingInstanceType = "ml.m7i-flex.2xlarge"
+	TrainingInstanceTypeMlM7iFlex4xlarge   TrainingInstanceType = "ml.m7i-flex.4xlarge"
+	TrainingInstanceTypeMlM7iFlex8xlarge   TrainingInstanceType = "ml.m7i-flex.8xlarge"
+	TrainingInstanceTypeMlM7iFlex12xlarge  TrainingInstanceType = "ml.m7i-flex.12xlarge"
+	TrainingInstanceTypeMlM7iFlex16xlarge  TrainingInstanceType = "ml.m7i-flex.16xlarge"
+	TrainingInstanceTypeMlC7iFlexXlarge    TrainingInstanceType = "ml.c7i-flex.xlarge"
+	TrainingInstanceTypeMlC7iFlex2xlarge   TrainingInstanceType = "ml.c7i-flex.2xlarge"
+	TrainingInstanceTypeMlC7iFlex4xlarge   TrainingInstanceType = "ml.c7i-flex.4xlarge"
+	TrainingInstanceTypeMlC7iFlex8xlarge   TrainingInstanceType = "ml.c7i-flex.8xlarge"
+	TrainingInstanceTypeMlC7iFlex12xlarge  TrainingInstanceType = "ml.c7i-flex.12xlarge"
+	TrainingInstanceTypeMlC7iFlex16xlarge  TrainingInstanceType = "ml.c7i-flex.16xlarge"
+	TrainingInstanceTypeMlM8iFlexLarge     TrainingInstanceType = "ml.m8i-flex.large"
+	TrainingInstanceTypeMlM8iFlexXlarge    TrainingInstanceType = "ml.m8i-flex.xlarge"
+	TrainingInstanceTypeMlM8iFlex2xlarge   TrainingInstanceType = "ml.m8i-flex.2xlarge"
+	TrainingInstanceTypeMlM8iFlex4xlarge   TrainingInstanceType = "ml.m8i-flex.4xlarge"
+	TrainingInstanceTypeMlM8iFlex8xlarge   TrainingInstanceType = "ml.m8i-flex.8xlarge"
+	TrainingInstanceTypeMlM8iFlex12xlarge  TrainingInstanceType = "ml.m8i-flex.12xlarge"
+	TrainingInstanceTypeMlM8iFlex16xlarge  TrainingInstanceType = "ml.m8i-flex.16xlarge"
+	TrainingInstanceTypeMlC8iFlexXlarge    TrainingInstanceType = "ml.c8i-flex.xlarge"
+	TrainingInstanceTypeMlC8iFlex2xlarge   TrainingInstanceType = "ml.c8i-flex.2xlarge"
+	TrainingInstanceTypeMlC8iFlex4xlarge   TrainingInstanceType = "ml.c8i-flex.4xlarge"
+	TrainingInstanceTypeMlC8iFlex8xlarge   TrainingInstanceType = "ml.c8i-flex.8xlarge"
+	TrainingInstanceTypeMlC8iFlex12xlarge  TrainingInstanceType = "ml.c8i-flex.12xlarge"
+	TrainingInstanceTypeMlC8iFlex16xlarge  TrainingInstanceType = "ml.c8i-flex.16xlarge"
+	TrainingInstanceTypeMlR8iFlexLarge     TrainingInstanceType = "ml.r8i-flex.large"
+	TrainingInstanceTypeMlR8iFlexXlarge    TrainingInstanceType = "ml.r8i-flex.xlarge"
+	TrainingInstanceTypeMlR8iFlex2xlarge   TrainingInstanceType = "ml.r8i-flex.2xlarge"
+	TrainingInstanceTypeMlR8iFlex4xlarge   TrainingInstanceType = "ml.r8i-flex.4xlarge"
+	TrainingInstanceTypeMlR8iFlex8xlarge   TrainingInstanceType = "ml.r8i-flex.8xlarge"
+	TrainingInstanceTypeMlR8iFlex12xlarge  TrainingInstanceType = "ml.r8i-flex.12xlarge"
+	TrainingInstanceTypeMlR8iFlex16xlarge  TrainingInstanceType = "ml.r8i-flex.16xlarge"
 )
 
 // Values returns all known values for TrainingInstanceType. Note that this can be
@@ -10520,6 +11803,39 @@ func (TrainingInstanceType) Values() []TrainingInstanceType {
 		"ml.r8i.32xlarge",
 		"ml.r8i.48xlarge",
 		"ml.r8i.96xlarge",
+		"ml.m7i-flex.large",
+		"ml.m7i-flex.xlarge",
+		"ml.m7i-flex.2xlarge",
+		"ml.m7i-flex.4xlarge",
+		"ml.m7i-flex.8xlarge",
+		"ml.m7i-flex.12xlarge",
+		"ml.m7i-flex.16xlarge",
+		"ml.c7i-flex.xlarge",
+		"ml.c7i-flex.2xlarge",
+		"ml.c7i-flex.4xlarge",
+		"ml.c7i-flex.8xlarge",
+		"ml.c7i-flex.12xlarge",
+		"ml.c7i-flex.16xlarge",
+		"ml.m8i-flex.large",
+		"ml.m8i-flex.xlarge",
+		"ml.m8i-flex.2xlarge",
+		"ml.m8i-flex.4xlarge",
+		"ml.m8i-flex.8xlarge",
+		"ml.m8i-flex.12xlarge",
+		"ml.m8i-flex.16xlarge",
+		"ml.c8i-flex.xlarge",
+		"ml.c8i-flex.2xlarge",
+		"ml.c8i-flex.4xlarge",
+		"ml.c8i-flex.8xlarge",
+		"ml.c8i-flex.12xlarge",
+		"ml.c8i-flex.16xlarge",
+		"ml.r8i-flex.large",
+		"ml.r8i-flex.xlarge",
+		"ml.r8i-flex.2xlarge",
+		"ml.r8i-flex.4xlarge",
+		"ml.r8i-flex.8xlarge",
+		"ml.r8i-flex.12xlarge",
+		"ml.r8i-flex.16xlarge",
 	}
 }
 
@@ -10692,6 +12008,41 @@ func (TrainingRepositoryAccessMode) Values() []TrainingRepositoryAccessMode {
 	return []TrainingRepositoryAccessMode{
 		"Platform",
 		"Vpc",
+	}
+}
+
+type TrainingSessionStatus string
+
+// Enum values for TrainingSessionStatus
+const (
+	TrainingSessionStatusCreated        TrainingSessionStatus = "Created"
+	TrainingSessionStatusBlocked        TrainingSessionStatus = "Blocked"
+	TrainingSessionStatusRunning        TrainingSessionStatus = "Running"
+	TrainingSessionStatusFailed         TrainingSessionStatus = "Failed"
+	TrainingSessionStatusScheduled      TrainingSessionStatus = "Scheduled"
+	TrainingSessionStatusStopping       TrainingSessionStatus = "Stopping"
+	TrainingSessionStatusStopped        TrainingSessionStatus = "Stopped"
+	TrainingSessionStatusExpired        TrainingSessionStatus = "Expired"
+	TrainingSessionStatusDeleting       TrainingSessionStatus = "Deleting"
+	TrainingSessionStatusDeletionFailed TrainingSessionStatus = "DeletionFailed"
+)
+
+// Values returns all known values for TrainingSessionStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TrainingSessionStatus) Values() []TrainingSessionStatus {
+	return []TrainingSessionStatus{
+		"Created",
+		"Blocked",
+		"Running",
+		"Failed",
+		"Scheduled",
+		"Stopping",
+		"Stopped",
+		"Expired",
+		"Deleting",
+		"DeletionFailed",
 	}
 }
 

@@ -51,7 +51,9 @@ func (v *PutAppsListInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AppsList.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.PutAppsListRequest_TagList, v.TagList)
+	if v.TagList != nil {
+		serializeTagList(s, schemas.PutAppsListRequest_TagList, v.TagList)
+	}
 }
 
 type PutAppsListOutput struct {
@@ -112,6 +114,9 @@ func (c *Client) addOperationPutAppsListMiddlewares(stack *middleware.Stack, opt
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

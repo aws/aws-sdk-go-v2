@@ -426,6 +426,94 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.mailmanager#AgentCoreHarnessReplyEngine": {
+            "type": "structure",
+            "members": {
+                "AgentHarnessArn": {
+                    "target": "com.amazonaws.mailmanager#AgentHarnessArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the AgentCore harness that generates the reply.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "HarnessQualifier": {
+                    "target": "com.amazonaws.mailmanager#AgentHarnessQualifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the AgentCore harness endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Bedrock AgentCore harness that generates the reply.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#AgentCoreRuntimeReplyEngine": {
+            "type": "structure",
+            "members": {
+                "AgentRuntimeArn": {
+                    "target": "com.amazonaws.mailmanager#AgentRuntimeArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the AgentCore Runtime that generates the reply.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RuntimeQualifier": {
+                    "target": "com.amazonaws.mailmanager#AgentRuntimeQualifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the AgentCore Runtime endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Bedrock AgentCore Runtime that generates the reply.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#AgentHarnessArn": {
+            "type": "string",
+            "traits": {
+                "aws.api#arnReference": {
+                    "type": "AWS::BedrockAgentCore::Harness"
+                },
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$"
+            }
+        },
+        "com.amazonaws.mailmanager#AgentHarnessQualifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 48
+                },
+                "smithy.api#pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,47}$"
+            }
+        },
+        "com.amazonaws.mailmanager#AgentRuntimeArn": {
+            "type": "string",
+            "traits": {
+                "aws.api#arnReference": {
+                    "type": "AWS::BedrockAgentCore::Runtime"
+                },
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+$"
+            }
+        },
+        "com.amazonaws.mailmanager#AgentRuntimeQualifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9_-]+$"
+            }
+        },
         "com.amazonaws.mailmanager#Analysis": {
             "type": "structure",
             "members": {
@@ -650,6 +738,28 @@
                 }
             }
         },
+        "com.amazonaws.mailmanager#ArchiveMessageThread": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.mailmanager#ArchiveThreadStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether <code>Messages</code> holds every archived message of the conversation. Valid values:</p> <ul> <li> <p> <code>COMPLETE</code> – <code>Messages</code> holds every archived message of the conversation.</p> </li> <li> <p> <code>TRUNCATED</code> – The conversation has more archived messages than <code>Messages</code> holds.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Messages": {
+                    "target": "com.amazonaws.mailmanager#ArchiveThreadMessageList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The entries of the thread, ordered by <code>ReceivedTimestamp</code> and then by <code>ArchivedMessageId</code>. When <code>Status</code> is <code>TRUNCATED</code>, this list holds at most 100 consecutive entries around the requested message.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the archived messages that belong to one conversation in one archive, along with status information about completeness.</p>"
+            }
+        },
         "com.amazonaws.mailmanager#ArchiveNameString": {
             "type": "string",
             "traits": {
@@ -772,6 +882,30 @@
                         "smithy.api#enumValue": "SUBJECT"
                     }
                 },
+                "MESSAGE_ID": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MESSAGE_ID"
+                    }
+                },
+                "IN_REPLY_TO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_REPLY_TO"
+                    }
+                },
+                "REFERENCES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REFERENCES"
+                    }
+                },
+                "REPLY_TO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REPLY_TO"
+                    }
+                },
                 "ENVELOPE_TO": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -838,6 +972,110 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Specifies the email attribute to evaluate in a string expression.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#ArchiveThreadLinkState": {
+            "type": "enum",
+            "members": {
+                "ROOT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The entry has no parent.",
+                        "smithy.api#enumValue": "ROOT"
+                    }
+                },
+                "LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Exactly one entry of the thread is the parent.",
+                        "smithy.api#enumValue": "LINKED"
+                    }
+                },
+                "UNLINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The entry has a parent, and no entry of the thread is that parent.",
+                        "smithy.api#enumValue": "UNLINKED"
+                    }
+                },
+                "CONFLICT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The entry has a parent, and more than one entry of the thread matches it.",
+                        "smithy.api#enumValue": "CONFLICT"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "How a thread entry links to its parent. ParentArchivedMessageId is absent for ROOT, UNLINKED,\nand CONFLICT. This value lets a client tell a conversation root from an entry whose parent is\nnot in this archive or matches more than one archived message, so it can show holes in the tree."
+            }
+        },
+        "com.amazonaws.mailmanager#ArchiveThreadMessage": {
+            "type": "structure",
+            "members": {
+                "ArchivedMessageId": {
+                    "target": "com.amazonaws.mailmanager#ArchivedMessageId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The archived message ID of the entry. You can use this ID with <code>GetArchiveMessage</code> and <code>GetArchiveMessageContent</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ParentArchivedMessageId": {
+                    "target": "com.amazonaws.mailmanager#ArchivedMessageId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The archived message ID of the parent entry. This member is present only when <code>LinkState</code> is <code>LINKED</code>. When the thread <code>Status</code> is <code>TRUNCATED</code>, the parent can be outside <code>Messages</code>.</p>"
+                    }
+                },
+                "ReceivedTimestamp": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time that orders the entry in the thread.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LinkState": {
+                    "target": "com.amazonaws.mailmanager#ArchiveThreadLinkState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the entry relates to its parent entry in the thread. This is a logical parent-child relationship, not a hyperlink. Valid values:</p> <ul> <li> <p> <code>ROOT</code> – The entry has no parent.</p> </li> <li> <p> <code>LINKED</code> – Exactly one entry of the thread is the parent.</p> </li> <li> <p> <code>UNLINKED</code> – The entry has a parent, but no entry of the thread is that parent.</p> </li> <li> <p> <code>CONFLICT</code> – The entry has a parent, and more than one entry of the thread matches it.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about one archived message in a thread, including its identifier, timestamp, and link state.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#ArchiveThreadMessageList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.mailmanager#ArchiveThreadMessage"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.mailmanager#ArchiveThreadStatus": {
+            "type": "enum",
+            "members": {
+                "COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Messages holds every archived message of the conversation.",
+                        "smithy.api#enumValue": "COMPLETE"
+                    }
+                },
+                "TRUNCATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The conversation has more archived messages than Messages holds. Messages holds the entries\naround the requested message, or the newest entries when the requested message has no entry.\nMaps from the internal PARTIAL value.",
+                        "smithy.api#enumValue": "TRUNCATED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Whether a thread holds every archived message of the conversation."
             }
         },
         "com.amazonaws.mailmanager#ArchivedMessageId": {
@@ -924,6 +1162,16 @@
                 },
                 "smithy.api#pattern": "^[\\P{C}\\s]*$",
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.mailmanager#ConfigurationSetName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9_-]+$"
             }
         },
         "com.amazonaws.mailmanager#ConflictException": {
@@ -2324,6 +2572,28 @@
                 "target": "smithy.api#String"
             }
         },
+        "com.amazonaws.mailmanager#EmailReferencesList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.mailmanager#EmailReplyToList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
         "com.amazonaws.mailmanager#Envelope": {
             "type": "structure",
             "members": {
@@ -3052,6 +3322,12 @@
                     "target": "com.amazonaws.mailmanager#Envelope",
                     "traits": {
                         "smithy.api#documentation": "<p>The SMTP envelope information of the email.</p>"
+                    }
+                },
+                "Thread": {
+                    "target": "com.amazonaws.mailmanager#ArchiveMessageThread",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>"
                     }
                 }
             },
@@ -4321,6 +4597,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p> The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange (MX) record with this value to route emails to Mail Manager. </p>"
                     }
+                },
+                "RuleSetId": {
+                    "target": "com.amazonaws.mailmanager#RuleSetId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the rule set resource associated with the ingress endpoint.</p>"
+                    }
+                },
+                "TrafficPolicyId": {
+                    "target": "com.amazonaws.mailmanager#TrafficPolicyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>"
+                    }
                 }
             },
             "traits": {
@@ -4891,6 +5179,21 @@
                 }
             }
         },
+        "com.amazonaws.mailmanager#LambdaReplyEngine": {
+            "type": "structure",
+            "members": {
+                "FunctionArn": {
+                    "target": "com.amazonaws.mailmanager#LambdaFunctionArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Lambda function to invoke.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Web Services Lambda function that generates the reply.</p>"
+            }
+        },
         "com.amazonaws.mailmanager#LambdaRetryTimeMinutes": {
             "type": "integer",
             "traits": {
@@ -5443,7 +5746,9 @@
                                     "IngressPointName": "ingressPointName",
                                     "Status": "ACTIVE",
                                     "Type": "OPEN",
-                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com"
+                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
+                                    "RuleSetId": "rs-12345",
+                                    "TrafficPolicyId": "tp-12345"
                                 }
                             ]
                         }
@@ -5460,7 +5765,9 @@
                                     "IngressPointName": "ingressPointName",
                                     "Status": "ACTIVE",
                                     "Type": "OPEN",
-                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com"
+                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
+                                    "RuleSetId": "rs-12345",
+                                    "TrafficPolicyId": "tp-12345"
                                 }
                             ]
                         }
@@ -5477,7 +5784,9 @@
                                     "IngressPointName": "ingressPointName",
                                     "Status": "ACTIVE",
                                     "Type": "OPEN",
-                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com"
+                                    "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
+                                    "RuleSetId": "rs-12345",
+                                    "TrafficPolicyId": "tp-12345"
                                 }
                             ]
                         }
@@ -5711,6 +6020,12 @@
         "com.amazonaws.mailmanager#ListRuleSetsRequest": {
             "type": "structure",
             "members": {
+                "Filter": {
+                    "target": "com.amazonaws.mailmanager#RuleSetFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>"
+                    }
+                },
                 "NextToken": {
                     "target": "com.amazonaws.mailmanager#PaginationToken",
                     "traits": {
@@ -7436,6 +7751,99 @@
                 "smithy.api#documentation": "<p>This action replaces the email envelope recipients with the given list of recipients. If the condition of this action applies only to a subset of recipients, only those recipients are replaced with the recipients specified in the action. The message contents and headers are unaffected by this action, only the envelope recipients are updated.</p>"
             }
         },
+        "com.amazonaws.mailmanager#ReplyAction": {
+            "type": "structure",
+            "members": {
+                "ActionFailurePolicy": {
+                    "target": "com.amazonaws.mailmanager#ActionFailurePolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the engine no longer exists.</p>"
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.mailmanager#IamRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role to use to invoke the engine and to send the reply.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Engine": {
+                    "target": "com.amazonaws.mailmanager#ReplyEngine",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The engine that generates the reply.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FromEmailAddress": {
+                    "target": "com.amazonaws.mailmanager#ReplyFromEmailAddress",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The email address that the reply is sent from. You can include a display name. For example, <code>Example Support &lt;support@example.com&gt;</code>. The value can have a maximum of 998 characters and cannot contain carriage returns or line feeds.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RetryTimeMinutes": {
+                    "target": "com.amazonaws.mailmanager#ReplyRetryTimeMinutes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum time in minutes that the email processing can be retried if the reply fails. The maximum value is 2160 minutes (36 hours).</p>"
+                    }
+                },
+                "ConfigurationSetName": {
+                    "target": "com.amazonaws.mailmanager#ConfigurationSetName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Amazon SES configuration set to use when sending the reply.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The action to reply to the sender of the email. When executed, this action sends the email to the engine that you specify. The engine generates the reply, or tells the action not to send a reply. The action sends the reply with Amazon SES.</p> <p>The action does not send a reply if the sender of the email is not authenticated, or if the email is an automatic message, such as a bulk or auto-submitted email.</p> <p>A rule can have one Reply action. A rule set can have up to 10 Reply actions.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#ReplyEngine": {
+            "type": "union",
+            "members": {
+                "Lambda": {
+                    "target": "com.amazonaws.mailmanager#LambdaReplyEngine",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Web Services Lambda function that generates the reply.</p>"
+                    }
+                },
+                "AgentCoreRuntime": {
+                    "target": "com.amazonaws.mailmanager#AgentCoreRuntimeReplyEngine",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Bedrock AgentCore Runtime that generates the reply.</p>"
+                    }
+                },
+                "AgentCoreHarness": {
+                    "target": "com.amazonaws.mailmanager#AgentCoreHarnessReplyEngine",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Bedrock AgentCore harness that generates the reply.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The engine that generates the reply. You must specify exactly one member.</p>"
+            }
+        },
+        "com.amazonaws.mailmanager#ReplyFromEmailAddress": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 998
+                },
+                "smithy.api#pattern": "^[^\\r\\n]*$",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.mailmanager#ReplyRetryTimeMinutes": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 2160
+                }
+            }
+        },
         "com.amazonaws.mailmanager#ResourceNotFoundException": {
             "type": "structure",
             "members": {
@@ -7629,6 +8037,18 @@
                         "smithy.api#documentation": "<p>The email message ID this is a reply to.</p>"
                     }
                 },
+                "ReplyTo": {
+                    "target": "com.amazonaws.mailmanager#EmailReplyToList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>"
+                    }
+                },
+                "References": {
+                    "target": "com.amazonaws.mailmanager#EmailReferencesList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message IDs in the References header. The list has at most 100 entries.</p>"
+                    }
+                },
                 "XMailer": {
                     "target": "smithy.api#String",
                     "traits": {
@@ -7718,7 +8138,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>A rule contains conditions, \"unless conditions\" and actions. For each envelope recipient of an email, if all conditions match and none of the \"unless conditions\" match, then all of the actions are executed sequentially. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only \"unless conditions\" are provided, the rule applies if the email does not match the evaluation of the \"unless conditions\".</p>"
+                "smithy.api#documentation": "<p>A rule contains conditions, \"unless conditions\" and actions. For each envelope recipient of an email, if all conditions match and none of the \"unless conditions\" match, then all of the actions are executed sequentially. Conditions on <code>TO</code> or <code>CC</code> check the message headers, which are the same for every recipient; use <code>RECIPIENT</code> to evaluate each recipient separately. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only \"unless conditions\" are provided, the rule applies if the email does not match the evaluation of the \"unless conditions\".</p>"
             }
         },
         "com.amazonaws.mailmanager#RuleAction": {
@@ -7794,6 +8214,12 @@
                     "target": "com.amazonaws.mailmanager#InvokeLambdaAction",
                     "traits": {
                         "smithy.api#documentation": "<p>This action invokes an Amazon Web Services Lambda function to process the email.</p>"
+                    }
+                },
+                "Reply": {
+                    "target": "com.amazonaws.mailmanager#ReplyAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime.</p>"
                     }
                 }
             },
@@ -8240,7 +8666,7 @@
                 "Attribute": {
                     "target": "com.amazonaws.mailmanager#RuleAddressListEmailAttribute",
                     "traits": {
-                        "smithy.api#documentation": "<p>The email attribute that needs to be evaluated against the address list.</p>",
+                        "smithy.api#documentation": "<p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -8391,6 +8817,35 @@
             "type": "string",
             "traits": {
                 "aws.api#arnReference": {}
+            }
+        },
+        "com.amazonaws.mailmanager#RuleSetFilter": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.mailmanager#RuleSetFilterKey"
+            },
+            "value": {
+                "target": "com.amazonaws.mailmanager#RuleSetFilterValue"
+            }
+        },
+        "com.amazonaws.mailmanager#RuleSetFilterKey": {
+            "type": "enum",
+            "members": {
+                "CONTAINS_ACTION_TYPE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONTAINS_ACTION_TYPE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.mailmanager#RuleSetFilterValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
             }
         },
         "com.amazonaws.mailmanager#RuleSetId": {
@@ -8818,7 +9273,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 62
+                    "max": 63
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9.-]+$"
             }
@@ -9610,8 +10065,7 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 128
-                },
-                "smithy.api#pattern": "^[a-zA-Z0-9/_\\+=\\.:@\\-]+$"
+                }
             }
         },
         "com.amazonaws.mailmanager#TagKeyList": {
@@ -9700,8 +10154,7 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 256
-                },
-                "smithy.api#pattern": "^[a-zA-Z0-9/_\\+=\\.:@\\-]*$"
+                }
             }
         },
         "com.amazonaws.mailmanager#TaggableResourceArn": {
@@ -10389,12 +10842,47 @@
             "members": {
                 "Message": {
                     "target": "com.amazonaws.mailmanager#ErrorMessage"
+                },
+                "Reason": {
+                    "target": "com.amazonaws.mailmanager#ValidationExceptionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p> <ul> <li> <p> <code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p> </li> <li> <p> <code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p> </li> <li> <p> <code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p> </li> <li> <p> <code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p> </li> </ul>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The request validation has failed. For details, see the accompanying error message.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.mailmanager#ValidationExceptionReason": {
+            "type": "enum",
+            "members": {
+                "SECRET_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SECRET_NOT_FOUND"
+                    }
+                },
+                "CANNOT_ACCESS_SECRET": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANNOT_ACCESS_SECRET"
+                    }
+                },
+                "CANNOT_DECRYPT_SECRET": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANNOT_DECRYPT_SECRET"
+                    }
+                },
+                "SECRET_HAS_INCORRECT_FORMAT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SECRET_HAS_INCORRECT_FORMAT"
+                    }
+                }
             }
         },
         "com.amazonaws.mailmanager#VpcEndpointId": {

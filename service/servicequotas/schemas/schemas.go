@@ -4,1737 +4,1499 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateServiceQuotaTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AssociateServiceQuotaTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSupportCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "CreateSupportCase",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteServiceQuotaIncreaseRequestFromTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DeleteServiceQuotaIncreaseRequestFromTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateServiceQuotaTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DisassociateServiceQuotaTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAssociationForServiceQuotaTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAssociationForServiceQuotaTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutoManagementConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAutoManagementConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAWSDefaultServiceQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAWSDefaultServiceQuota",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetQuotaUtilizationReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetQuotaUtilizationReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRequestedServiceQuotaChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetRequestedServiceQuotaChange",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetServiceQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuota",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetServiceQuotaIncreaseRequestFromTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuotaIncreaseRequestFromTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAWSDefaultServiceQuotas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListAWSDefaultServiceQuotas",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRequestedServiceQuotaChangeHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistory",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRequestedServiceQuotaChangeHistoryByQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistoryByQuota",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServiceQuotaIncreaseRequestsInTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotaIncreaseRequestsInTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServiceQuotas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotas",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServices",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutServiceQuotaIncreaseRequestIntoTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "PutServiceQuotaIncreaseRequestIntoTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var RequestServiceQuotaIncrease = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestServiceQuotaIncrease",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartAutoManagement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartAutoManagement",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartQuotaUtilizationReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartQuotaUtilizationReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopAutoManagement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StopAutoManagement",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAutoManagement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UpdateAutoManagement",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ServiceQuotasV20190624 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotasV20190624",
-}, smithy.ShapeTypeService, 0)
-
-var ServiceQuotasV20190624 = smithy.NewServiceSchema(_ServiceQuotasV20190624, "2019-06-24")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AdjustableAtLevelEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AdjustableAtLevelEnum",
-}, smithy.ShapeTypeEnum, 3)
-var AdjustableAtLevelEnum_ACCOUNT *smithy.Schema
-
-var AdjustableAtLevelEnum_PER_RESOURCE *smithy.Schema
-
-var AdjustableAtLevelEnum_ALL *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var AppliedLevelEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AppliedLevelEnum",
-}, smithy.ShapeTypeEnum, 3)
-var AppliedLevelEnum_ACCOUNT *smithy.Schema
-
-var AppliedLevelEnum_RESOURCE *smithy.Schema
-
-var AppliedLevelEnum_ALL *smithy.Schema
-
-var _AppliedValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AppliedValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var AWSServiceAccessNotEnabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AWSServiceAccessNotEnabledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AWSServiceAccessNotEnabledException_Message *smithy.Schema
-
-var _CustomerServiceEngagementId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "CustomerServiceEngagementId",
-}, smithy.ShapeTypeString, 0)
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DefaultValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DefaultValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var DependencyAccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DependencyAccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var DependencyAccessDeniedException_Message *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var ErrorCode_DEPENDENCY_ACCESS_DENIED_ERROR *smithy.Schema
-
-var ErrorCode_DEPENDENCY_THROTTLING_ERROR *smithy.Schema
-
-var ErrorCode_DEPENDENCY_SERVICE_ERROR *smithy.Schema
-
-var ErrorCode_SERVICE_QUOTA_NOT_AVAILABLE_ERROR *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ErrorReason",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorReason_ErrorCode *smithy.Schema
-
-var ErrorReason_ErrorMessage *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExcludedLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExcludedLimit",
-}, smithy.ShapeTypeString, 0)
-
-var _ExcludedQuotaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExcludedQuotaList",
-}, smithy.ShapeTypeList, 1)
-var _ExcludedQuotaList_member *smithy.Schema
-
-var _ExcludedService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExcludedService",
-}, smithy.ShapeTypeString, 0)
-
-var _ExclusionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExclusionList",
-}, smithy.ShapeTypeMap, 2)
-var _ExclusionList_key *smithy.Schema
-
-var _ExclusionList_value *smithy.Schema
-
-var _ExclusionQuotaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ExclusionQuotaList",
-}, smithy.ShapeTypeMap, 2)
-var _ExclusionQuotaList_key *smithy.Schema
-
-var _ExclusionQuotaList_value *smithy.Schema
-
-var _GlobalQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GlobalQuota",
-}, smithy.ShapeTypeBoolean, 0)
-
-var IllegalArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "IllegalArgumentException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var IllegalArgumentException_Message *smithy.Schema
-
-var _InputTagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "InputTagKeys",
-}, smithy.ShapeTypeList, 1)
-var _InputTagKeys_member *smithy.Schema
-
-var _InputTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "InputTags",
-}, smithy.ShapeTypeList, 1)
-var _InputTags_member *smithy.Schema
-
-var InvalidPaginationTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "InvalidPaginationTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidPaginationTokenException_Message *smithy.Schema
-
-var InvalidResourceStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "InvalidResourceStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 405})
-var InvalidResourceStateException_Message *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MaxResultsUtilization",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MetricDimensionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MetricDimensionName",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricDimensionsMapDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MetricDimensionsMapDefinition",
-}, smithy.ShapeTypeMap, 2)
-var _MetricDimensionsMapDefinition_key *smithy.Schema
-
-var _MetricDimensionsMapDefinition_value *smithy.Schema
-
-var _MetricDimensionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MetricDimensionValue",
-}, smithy.ShapeTypeString, 0)
-
-var MetricInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "MetricInfo",
-}, smithy.ShapeTypeStructure, 4)
-var MetricInfo_MetricNamespace *smithy.Schema
-
-var MetricInfo_MetricName *smithy.Schema
-
-var MetricInfo_MetricDimensions *smithy.Schema
-
-var MetricInfo_MetricStatisticRecommendation *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NoAvailableOrganizationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "NoAvailableOrganizationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var NoAvailableOrganizationException_Message *smithy.Schema
-
-var NoSuchResourceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "NoSuchResourceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NoSuchResourceException_Message *smithy.Schema
-
-var OptInLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "OptInLevel",
-}, smithy.ShapeTypeEnum, 1)
-var OptInLevel_ACCOUNT *smithy.Schema
-
-var OptInStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "OptInStatus",
-}, smithy.ShapeTypeEnum, 2)
-var OptInStatus_ENABLED *smithy.Schema
-
-var OptInStatus_DISABLED *smithy.Schema
-
-var OptInType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "OptInType",
-}, smithy.ShapeTypeEnum, 2)
-var OptInType_NotifyOnly *smithy.Schema
-
-var OptInType_NotifyAndAdjust *smithy.Schema
-
-var OrganizationNotInAllFeaturesModeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "OrganizationNotInAllFeaturesModeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var OrganizationNotInAllFeaturesModeException_Message *smithy.Schema
-
-var _OutputTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "OutputTags",
-}, smithy.ShapeTypeList, 1)
-var _OutputTags_member *smithy.Schema
-
-var PeriodUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "PeriodUnit",
-}, smithy.ShapeTypeEnum, 7)
-var PeriodUnit_MICROSECOND *smithy.Schema
-
-var PeriodUnit_MILLISECOND *smithy.Schema
-
-var PeriodUnit_SECOND *smithy.Schema
-
-var PeriodUnit_MINUTE *smithy.Schema
-
-var PeriodUnit_HOUR *smithy.Schema
-
-var PeriodUnit_DAY *smithy.Schema
-
-var PeriodUnit_WEEK *smithy.Schema
-
-var _PeriodValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "PeriodValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QuotaAdjustable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaAdjustable",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _QuotaArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaArn",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaCode",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaContextId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaContextId",
-}, smithy.ShapeTypeString, 0)
-
-var QuotaContextInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaContextInfo",
-}, smithy.ShapeTypeStructure, 4)
-var QuotaContextInfo_ContextScope *smithy.Schema
-
-var QuotaContextInfo_ContextScopeType *smithy.Schema
-
-var QuotaContextInfo_ContextId *smithy.Schema
-
-var QuotaContextInfo_AdjustableAtLevel *smithy.Schema
-
-var QuotaContextScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaContextScope",
-}, smithy.ShapeTypeEnum, 2)
-var QuotaContextScope_RESOURCE *smithy.Schema
-
-var QuotaContextScope_ACCOUNT *smithy.Schema
-
-var _QuotaContextScopeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaContextScopeType",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaDescription",
-}, smithy.ShapeTypeString, 0)
-
-var QuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var QuotaExceededException_Message *smithy.Schema
-
-var QuotaInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaInfo",
-}, smithy.ShapeTypeStructure, 2)
-var QuotaInfo_QuotaCode *smithy.Schema
-
-var QuotaInfo_QuotaName *smithy.Schema
-
-var _QuotaInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaInfoList",
-}, smithy.ShapeTypeList, 1)
-var _QuotaInfoList_member *smithy.Schema
-
-var _QuotaMetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaMetricName",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaMetricNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaMetricNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaName",
-}, smithy.ShapeTypeString, 0)
-
-var QuotaPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaPeriod",
-}, smithy.ShapeTypeStructure, 2)
-var QuotaPeriod_PeriodValue *smithy.Schema
-
-var QuotaPeriod_PeriodUnit *smithy.Schema
-
-var _QuotaUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaUnit",
-}, smithy.ShapeTypeString, 0)
-
-var QuotaUtilizationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaUtilizationInfo",
-}, smithy.ShapeTypeStructure, 9)
-var QuotaUtilizationInfo_QuotaCode *smithy.Schema
-
-var QuotaUtilizationInfo_ServiceCode *smithy.Schema
-
-var QuotaUtilizationInfo_QuotaName *smithy.Schema
-
-var QuotaUtilizationInfo_Namespace *smithy.Schema
-
-var QuotaUtilizationInfo_Utilization *smithy.Schema
-
-var QuotaUtilizationInfo_DefaultValue *smithy.Schema
-
-var QuotaUtilizationInfo_AppliedValue *smithy.Schema
-
-var QuotaUtilizationInfo_ServiceName *smithy.Schema
-
-var QuotaUtilizationInfo_Adjustable *smithy.Schema
-
-var _QuotaUtilizationInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaUtilizationInfoList",
-}, smithy.ShapeTypeList, 1)
-var _QuotaUtilizationInfoList_member *smithy.Schema
-
-var _QuotaValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "QuotaValue",
-}, smithy.ShapeTypeDouble, 0)
-
-var _ReportErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ReportErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ReportErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ReportId",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ReportMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ReportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ReportStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ReportStatus_PENDING *smithy.Schema
-
-var ReportStatus_IN_PROGRESS *smithy.Schema
-
-var ReportStatus_COMPLETED *smithy.Schema
-
-var ReportStatus_FAILED *smithy.Schema
-
-var RequestedServiceQuotaChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestedServiceQuotaChange",
-}, smithy.ShapeTypeStructure, 17)
-var RequestedServiceQuotaChange_Id *smithy.Schema
-
-var RequestedServiceQuotaChange_RequestType *smithy.Schema
-
-var RequestedServiceQuotaChange_CaseId *smithy.Schema
-
-var RequestedServiceQuotaChange_ServiceCode *smithy.Schema
-
-var RequestedServiceQuotaChange_ServiceName *smithy.Schema
-
-var RequestedServiceQuotaChange_QuotaCode *smithy.Schema
-
-var RequestedServiceQuotaChange_QuotaName *smithy.Schema
-
-var RequestedServiceQuotaChange_DesiredValue *smithy.Schema
-
-var RequestedServiceQuotaChange_Status *smithy.Schema
-
-var RequestedServiceQuotaChange_Created *smithy.Schema
-
-var RequestedServiceQuotaChange_LastUpdated *smithy.Schema
-
-var RequestedServiceQuotaChange_Requester *smithy.Schema
-
-var RequestedServiceQuotaChange_QuotaArn *smithy.Schema
-
-var RequestedServiceQuotaChange_GlobalQuota *smithy.Schema
-
-var RequestedServiceQuotaChange_Unit *smithy.Schema
-
-var RequestedServiceQuotaChange_QuotaRequestedAtLevel *smithy.Schema
-
-var RequestedServiceQuotaChange_QuotaContext *smithy.Schema
-
-var _RequestedServiceQuotaChangeHistoryListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestedServiceQuotaChangeHistoryListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _RequestedServiceQuotaChangeHistoryListDefinition_member *smithy.Schema
-
-var _Requester = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "Requester",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestId",
-}, smithy.ShapeTypeString, 0)
-
-var RequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestStatus",
-}, smithy.ShapeTypeEnum, 7)
-var RequestStatus_PENDING *smithy.Schema
-
-var RequestStatus_CASE_OPENED *smithy.Schema
-
-var RequestStatus_APPROVED *smithy.Schema
-
-var RequestStatus_DENIED *smithy.Schema
-
-var RequestStatus_CASE_CLOSED *smithy.Schema
-
-var RequestStatus_NOT_APPROVED *smithy.Schema
-
-var RequestStatus_INVALID_REQUEST *smithy.Schema
-
-var RequestType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestType",
-}, smithy.ShapeTypeEnum, 1)
-var RequestType_AutomaticManagement *smithy.Schema
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ResourceAlreadyExistsException_Message *smithy.Schema
-
-var _ServiceCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceCode",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var ServiceException_Message *smithy.Schema
-
-var ServiceInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceInfo",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceInfo_ServiceCode *smithy.Schema
-
-var ServiceInfo_ServiceName *smithy.Schema
-
-var _ServiceInfoListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceInfoListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _ServiceInfoListDefinition_member *smithy.Schema
-
-var _ServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuota",
-}, smithy.ShapeTypeStructure, 15)
-var ServiceQuota_ServiceCode *smithy.Schema
-
-var ServiceQuota_ServiceName *smithy.Schema
-
-var ServiceQuota_QuotaArn *smithy.Schema
-
-var ServiceQuota_QuotaCode *smithy.Schema
-
-var ServiceQuota_QuotaName *smithy.Schema
-
-var ServiceQuota_Value *smithy.Schema
-
-var ServiceQuota_Unit *smithy.Schema
-
-var ServiceQuota_Adjustable *smithy.Schema
-
-var ServiceQuota_GlobalQuota *smithy.Schema
-
-var ServiceQuota_UsageMetric *smithy.Schema
-
-var ServiceQuota_Period *smithy.Schema
-
-var ServiceQuota_ErrorReason *smithy.Schema
-
-var ServiceQuota_QuotaAppliedAtLevel *smithy.Schema
-
-var ServiceQuota_QuotaContext *smithy.Schema
-
-var ServiceQuota_Description *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotaIncreaseRequestInTemplate",
-}, smithy.ShapeTypeStructure, 8)
-var ServiceQuotaIncreaseRequestInTemplate_ServiceCode *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_ServiceName *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_QuotaCode *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_QuotaName *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_DesiredValue *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_AwsRegion *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_Unit *smithy.Schema
-
-var ServiceQuotaIncreaseRequestInTemplate_GlobalQuota *smithy.Schema
-
-var _ServiceQuotaIncreaseRequestInTemplateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotaIncreaseRequestInTemplateList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceQuotaIncreaseRequestInTemplateList_member *smithy.Schema
-
-var _ServiceQuotaListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotaListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _ServiceQuotaListDefinition_member *smithy.Schema
-
-var ServiceQuotaTemplateAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotaTemplateAssociationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceQuotaTemplateAssociationStatus_ASSOCIATED *smithy.Schema
-
-var ServiceQuotaTemplateAssociationStatus_DISASSOCIATED *smithy.Schema
-
-var ServiceQuotaTemplateNotInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ServiceQuotaTemplateNotInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ServiceQuotaTemplateNotInUseException_Message *smithy.Schema
-
-var _Statistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "Statistic",
-}, smithy.ShapeTypeString, 0)
-
-var _SupportCaseAllowed = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "SupportCaseAllowed",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var TagPolicyViolationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagPolicyViolationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 401})
-var TagPolicyViolationException_Message *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TemplatesNotAvailableInRegionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TemplatesNotAvailableInRegionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var TemplatesNotAvailableInRegionException_Message *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_Message *smithy.Schema
-
-var _TotalCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TotalCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UtilizationPct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UtilizationPct",
-}, smithy.ShapeTypeDouble, 0)
-
-var AssociateServiceQuotaTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AssociateServiceQuotaTemplateRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateServiceQuotaTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "AssociateServiceQuotaTemplateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateSupportCaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "CreateSupportCaseRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSupportCaseRequest_RequestId *smithy.Schema
-
-var CreateSupportCaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "CreateSupportCaseResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteServiceQuotaIncreaseRequestFromTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DeleteServiceQuotaIncreaseRequestFromTemplateRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode *smithy.Schema
-
-var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode *smithy.Schema
-
-var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion *smithy.Schema
-
-var DeleteServiceQuotaIncreaseRequestFromTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DeleteServiceQuotaIncreaseRequestFromTemplateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateServiceQuotaTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DisassociateServiceQuotaTemplateRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateServiceQuotaTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "DisassociateServiceQuotaTemplateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAssociationForServiceQuotaTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAssociationForServiceQuotaTemplateRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAssociationForServiceQuotaTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAssociationForServiceQuotaTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAssociationForServiceQuotaTemplateResponse_ServiceQuotaTemplateAssociationStatus *smithy.Schema
-
-var GetAutoManagementConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAutoManagementConfigurationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAutoManagementConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAutoManagementConfigurationResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetAutoManagementConfigurationResponse_OptInLevel *smithy.Schema
-
-var GetAutoManagementConfigurationResponse_OptInType *smithy.Schema
-
-var GetAutoManagementConfigurationResponse_NotificationArn *smithy.Schema
-
-var GetAutoManagementConfigurationResponse_OptInStatus *smithy.Schema
-
-var GetAutoManagementConfigurationResponse_ExclusionList *smithy.Schema
-
-var GetAWSDefaultServiceQuotaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAWSDefaultServiceQuotaRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAWSDefaultServiceQuotaRequest_ServiceCode *smithy.Schema
-
-var GetAWSDefaultServiceQuotaRequest_QuotaCode *smithy.Schema
-
-var GetAWSDefaultServiceQuotaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetAWSDefaultServiceQuotaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAWSDefaultServiceQuotaResponse_Quota *smithy.Schema
-
-var GetQuotaUtilizationReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetQuotaUtilizationReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetQuotaUtilizationReportRequest_ReportId *smithy.Schema
-
-var GetQuotaUtilizationReportRequest_NextToken *smithy.Schema
-
-var GetQuotaUtilizationReportRequest_MaxResults *smithy.Schema
-
-var GetQuotaUtilizationReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetQuotaUtilizationReportResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetQuotaUtilizationReportResponse_ReportId *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_Status *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_GeneratedAt *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_TotalCount *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_Quotas *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_NextToken *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_ErrorCode *smithy.Schema
-
-var GetQuotaUtilizationReportResponse_ErrorMessage *smithy.Schema
-
-var GetRequestedServiceQuotaChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetRequestedServiceQuotaChangeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRequestedServiceQuotaChangeRequest_RequestId *smithy.Schema
-
-var GetRequestedServiceQuotaChangeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetRequestedServiceQuotaChangeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetRequestedServiceQuotaChangeResponse_RequestedQuota *smithy.Schema
-
-var GetServiceQuotaIncreaseRequestFromTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuotaIncreaseRequestFromTemplateRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode *smithy.Schema
-
-var GetServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode *smithy.Schema
-
-var GetServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion *smithy.Schema
-
-var GetServiceQuotaIncreaseRequestFromTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuotaIncreaseRequestFromTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceQuotaIncreaseRequestFromTemplateResponse_ServiceQuotaIncreaseRequestInTemplate *smithy.Schema
-
-var GetServiceQuotaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuotaRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetServiceQuotaRequest_ServiceCode *smithy.Schema
-
-var GetServiceQuotaRequest_QuotaCode *smithy.Schema
-
-var GetServiceQuotaRequest_ContextId *smithy.Schema
-
-var GetServiceQuotaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "GetServiceQuotaResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceQuotaResponse_Quota *smithy.Schema
-
-var ListAWSDefaultServiceQuotasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListAWSDefaultServiceQuotasRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAWSDefaultServiceQuotasRequest_ServiceCode *smithy.Schema
-
-var ListAWSDefaultServiceQuotasRequest_NextToken *smithy.Schema
-
-var ListAWSDefaultServiceQuotasRequest_MaxResults *smithy.Schema
-
-var ListAWSDefaultServiceQuotasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListAWSDefaultServiceQuotasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAWSDefaultServiceQuotasResponse_NextToken *smithy.Schema
-
-var ListAWSDefaultServiceQuotasResponse_Quotas *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistoryByQuotaRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_ServiceCode *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaCode *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_Status *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_NextToken *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_MaxResults *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaRequestedAtLevel *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistoryByQuotaResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRequestedServiceQuotaChangeHistoryByQuotaResponse_NextToken *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryByQuotaResponse_RequestedQuotas *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistoryRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListRequestedServiceQuotaChangeHistoryRequest_ServiceCode *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryRequest_Status *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryRequest_NextToken *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryRequest_MaxResults *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryRequest_QuotaRequestedAtLevel *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListRequestedServiceQuotaChangeHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRequestedServiceQuotaChangeHistoryResponse_NextToken *smithy.Schema
-
-var ListRequestedServiceQuotaChangeHistoryResponse_RequestedQuotas *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotaIncreaseRequestsInTemplateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceQuotaIncreaseRequestsInTemplateRequest_ServiceCode *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateRequest_AwsRegion *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateRequest_NextToken *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateRequest_MaxResults *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotaIncreaseRequestsInTemplateResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceQuotaIncreaseRequestsInTemplateResponse_ServiceQuotaIncreaseRequestInTemplateList *smithy.Schema
-
-var ListServiceQuotaIncreaseRequestsInTemplateResponse_NextToken *smithy.Schema
-
-var ListServiceQuotasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotasRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListServiceQuotasRequest_ServiceCode *smithy.Schema
-
-var ListServiceQuotasRequest_NextToken *smithy.Schema
-
-var ListServiceQuotasRequest_MaxResults *smithy.Schema
-
-var ListServiceQuotasRequest_QuotaCode *smithy.Schema
-
-var ListServiceQuotasRequest_QuotaAppliedAtLevel *smithy.Schema
-
-var ListServiceQuotasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServiceQuotasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceQuotasResponse_NextToken *smithy.Schema
-
-var ListServiceQuotasResponse_Quotas *smithy.Schema
-
-var ListServicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServicesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListServicesRequest_NextToken *smithy.Schema
-
-var ListServicesRequest_MaxResults *smithy.Schema
-
-var ListServicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListServicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListServicesResponse_NextToken *smithy.Schema
-
-var ListServicesResponse_Services *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutServiceQuotaIncreaseRequestIntoTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "PutServiceQuotaIncreaseRequestIntoTemplateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutServiceQuotaIncreaseRequestIntoTemplateRequest_QuotaCode *smithy.Schema
-
-var PutServiceQuotaIncreaseRequestIntoTemplateRequest_ServiceCode *smithy.Schema
-
-var PutServiceQuotaIncreaseRequestIntoTemplateRequest_AwsRegion *smithy.Schema
-
-var PutServiceQuotaIncreaseRequestIntoTemplateRequest_DesiredValue *smithy.Schema
-
-var PutServiceQuotaIncreaseRequestIntoTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "PutServiceQuotaIncreaseRequestIntoTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutServiceQuotaIncreaseRequestIntoTemplateResponse_ServiceQuotaIncreaseRequestInTemplate *smithy.Schema
-
-var RequestServiceQuotaIncreaseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestServiceQuotaIncreaseRequest",
-}, smithy.ShapeTypeStructure, 5)
-var RequestServiceQuotaIncreaseRequest_ServiceCode *smithy.Schema
-
-var RequestServiceQuotaIncreaseRequest_QuotaCode *smithy.Schema
-
-var RequestServiceQuotaIncreaseRequest_DesiredValue *smithy.Schema
-
-var RequestServiceQuotaIncreaseRequest_ContextId *smithy.Schema
-
-var RequestServiceQuotaIncreaseRequest_SupportCaseAllowed *smithy.Schema
-
-var RequestServiceQuotaIncreaseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "RequestServiceQuotaIncreaseResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RequestServiceQuotaIncreaseResponse_RequestedQuota *smithy.Schema
-
-var StartAutoManagementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartAutoManagementRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartAutoManagementRequest_OptInLevel *smithy.Schema
-
-var StartAutoManagementRequest_OptInType *smithy.Schema
-
-var StartAutoManagementRequest_NotificationArn *smithy.Schema
-
-var StartAutoManagementRequest_ExclusionList *smithy.Schema
-
-var StartAutoManagementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartAutoManagementResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartQuotaUtilizationReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartQuotaUtilizationReportRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartQuotaUtilizationReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StartQuotaUtilizationReportResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartQuotaUtilizationReportResponse_ReportId *smithy.Schema
-
-var StartQuotaUtilizationReportResponse_Status *smithy.Schema
-
-var StartQuotaUtilizationReportResponse_Message *smithy.Schema
-
-var StopAutoManagementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StopAutoManagementRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopAutoManagementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "StopAutoManagementResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAutoManagementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UpdateAutoManagementRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAutoManagementRequest_OptInType *smithy.Schema
-
-var UpdateAutoManagementRequest_NotificationArn *smithy.Schema
-
-var UpdateAutoManagementRequest_ExclusionList *smithy.Schema
-
-var UpdateAutoManagementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.servicequotas",
-	Name:      "UpdateAutoManagementResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ExceptionMessage)
-
-	AdjustableAtLevelEnum_ACCOUNT = AdjustableAtLevelEnum.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	AdjustableAtLevelEnum_PER_RESOURCE = AdjustableAtLevelEnum.AddMember("PER_RESOURCE", smithyprelude.Unit)
-
-	AdjustableAtLevelEnum_ALL = AdjustableAtLevelEnum.AddMember("ALL", smithyprelude.Unit)
-
-	AppliedLevelEnum_ACCOUNT = AppliedLevelEnum.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	AppliedLevelEnum_RESOURCE = AppliedLevelEnum.AddMember("RESOURCE", smithyprelude.Unit)
-
-	AppliedLevelEnum_ALL = AppliedLevelEnum.AddMember("ALL", smithyprelude.Unit)
-
-	AWSServiceAccessNotEnabledException_Message = AWSServiceAccessNotEnabledException.AddMember("Message", _ExceptionMessage)
-
-	DependencyAccessDeniedException_Message = DependencyAccessDeniedException.AddMember("Message", _ExceptionMessage)
-
-	ErrorCode_DEPENDENCY_ACCESS_DENIED_ERROR = ErrorCode.AddMember("DEPENDENCY_ACCESS_DENIED_ERROR", smithyprelude.Unit)
-
-	ErrorCode_DEPENDENCY_THROTTLING_ERROR = ErrorCode.AddMember("DEPENDENCY_THROTTLING_ERROR", smithyprelude.Unit)
-
-	ErrorCode_DEPENDENCY_SERVICE_ERROR = ErrorCode.AddMember("DEPENDENCY_SERVICE_ERROR", smithyprelude.Unit)
-
-	ErrorCode_SERVICE_QUOTA_NOT_AVAILABLE_ERROR = ErrorCode.AddMember("SERVICE_QUOTA_NOT_AVAILABLE_ERROR", smithyprelude.Unit)
-
-	ErrorReason_ErrorCode = ErrorReason.AddMember("ErrorCode", ErrorCode)
-
-	ErrorReason_ErrorMessage = ErrorReason.AddMember("ErrorMessage", _ErrorMessage)
-
-	_ExcludedQuotaList_member = _ExcludedQuotaList.AddMember("member", _ExcludedLimit)
-
-	_ExclusionList_key = _ExclusionList.AddMember("key", _ExcludedService)
-
-	_ExclusionList_value = _ExclusionList.AddMember("value", _ExcludedQuotaList)
-
-	QuotaInfo_QuotaCode = QuotaInfo.AddMember("QuotaCode", _QuotaCode)
-
-	QuotaInfo_QuotaName = QuotaInfo.AddMember("QuotaName", _QuotaName)
-
-	_QuotaInfoList_member = _QuotaInfoList.AddMember("member", QuotaInfo)
-
-	_ExclusionQuotaList_key = _ExclusionQuotaList.AddMember("key", _ExcludedService)
-
-	_ExclusionQuotaList_value = _ExclusionQuotaList.AddMember("value", _QuotaInfoList)
-
-	IllegalArgumentException_Message = IllegalArgumentException.AddMember("Message", _ExceptionMessage)
-
-	_InputTagKeys_member = _InputTagKeys.AddMember("member", _TagKey)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_InputTags_member = _InputTags.AddMember("member", Tag)
-
-	InvalidPaginationTokenException_Message = InvalidPaginationTokenException.AddMember("Message", _ExceptionMessage)
-
-	InvalidResourceStateException_Message = InvalidResourceStateException.AddMember("Message", _ExceptionMessage)
-
-	_MetricDimensionsMapDefinition_key = _MetricDimensionsMapDefinition.AddMember("key", _MetricDimensionName)
-
-	_MetricDimensionsMapDefinition_value = _MetricDimensionsMapDefinition.AddMember("value", _MetricDimensionValue)
-
-	MetricInfo_MetricNamespace = MetricInfo.AddMember("MetricNamespace", _QuotaMetricNamespace)
-
-	MetricInfo_MetricName = MetricInfo.AddMember("MetricName", _QuotaMetricName)
-
-	MetricInfo_MetricDimensions = MetricInfo.AddMember("MetricDimensions", _MetricDimensionsMapDefinition)
-
-	MetricInfo_MetricStatisticRecommendation = MetricInfo.AddMember("MetricStatisticRecommendation", _Statistic)
-
-	NoAvailableOrganizationException_Message = NoAvailableOrganizationException.AddMember("Message", _ExceptionMessage)
-
-	NoSuchResourceException_Message = NoSuchResourceException.AddMember("Message", _ExceptionMessage)
-
-	OptInLevel_ACCOUNT = OptInLevel.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	OptInStatus_ENABLED = OptInStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	OptInStatus_DISABLED = OptInStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	OptInType_NotifyOnly = OptInType.AddMember("NotifyOnly", smithyprelude.Unit)
-
-	OptInType_NotifyAndAdjust = OptInType.AddMember("NotifyAndAdjust", smithyprelude.Unit)
-
-	OrganizationNotInAllFeaturesModeException_Message = OrganizationNotInAllFeaturesModeException.AddMember("Message", _ExceptionMessage)
-
-	_OutputTags_member = _OutputTags.AddMember("member", Tag)
-
-	PeriodUnit_MICROSECOND = PeriodUnit.AddMember("MICROSECOND", smithyprelude.Unit)
-
-	PeriodUnit_MILLISECOND = PeriodUnit.AddMember("MILLISECOND", smithyprelude.Unit)
-
-	PeriodUnit_SECOND = PeriodUnit.AddMember("SECOND", smithyprelude.Unit)
-
-	PeriodUnit_MINUTE = PeriodUnit.AddMember("MINUTE", smithyprelude.Unit)
-
-	PeriodUnit_HOUR = PeriodUnit.AddMember("HOUR", smithyprelude.Unit)
-
-	PeriodUnit_DAY = PeriodUnit.AddMember("DAY", smithyprelude.Unit)
-
-	PeriodUnit_WEEK = PeriodUnit.AddMember("WEEK", smithyprelude.Unit)
-
-	QuotaContextScope_RESOURCE = QuotaContextScope.AddMember("RESOURCE", smithyprelude.Unit)
-
-	QuotaContextScope_ACCOUNT = QuotaContextScope.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	QuotaContextInfo_ContextScope = QuotaContextInfo.AddMember("ContextScope", QuotaContextScope)
-
-	QuotaContextInfo_ContextScopeType = QuotaContextInfo.AddMember("ContextScopeType", _QuotaContextScopeType)
-
-	QuotaContextInfo_ContextId = QuotaContextInfo.AddMember("ContextId", _QuotaContextId)
-
-	QuotaContextInfo_AdjustableAtLevel = QuotaContextInfo.AddMember("AdjustableAtLevel", AdjustableAtLevelEnum)
-
-	QuotaExceededException_Message = QuotaExceededException.AddMember("Message", _ExceptionMessage)
-
-	QuotaPeriod_PeriodValue = QuotaPeriod.AddMember("PeriodValue", _PeriodValue)
-
-	QuotaPeriod_PeriodUnit = QuotaPeriod.AddMember("PeriodUnit", PeriodUnit)
-
-	QuotaUtilizationInfo_QuotaCode = QuotaUtilizationInfo.AddMember("QuotaCode", _QuotaCode)
-
-	QuotaUtilizationInfo_ServiceCode = QuotaUtilizationInfo.AddMember("ServiceCode", _ServiceCode)
-
-	QuotaUtilizationInfo_QuotaName = QuotaUtilizationInfo.AddMember("QuotaName", _QuotaName)
-
-	QuotaUtilizationInfo_Namespace = QuotaUtilizationInfo.AddMember("Namespace", _QuotaMetricNamespace)
-
-	QuotaUtilizationInfo_Utilization = QuotaUtilizationInfo.AddMember("Utilization", _UtilizationPct)
-
-	QuotaUtilizationInfo_DefaultValue = QuotaUtilizationInfo.AddMember("DefaultValue", _DefaultValue)
-
-	QuotaUtilizationInfo_AppliedValue = QuotaUtilizationInfo.AddMember("AppliedValue", _AppliedValue)
-
-	QuotaUtilizationInfo_ServiceName = QuotaUtilizationInfo.AddMember("ServiceName", _ServiceName)
-
-	QuotaUtilizationInfo_Adjustable = QuotaUtilizationInfo.AddMember("Adjustable", _QuotaAdjustable)
-
-	_QuotaUtilizationInfoList_member = _QuotaUtilizationInfoList.AddMember("member", QuotaUtilizationInfo)
-
-	ReportStatus_PENDING = ReportStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ReportStatus_IN_PROGRESS = ReportStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ReportStatus_COMPLETED = ReportStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ReportStatus_FAILED = ReportStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RequestType_AutomaticManagement = RequestType.AddMember("AutomaticManagement", smithyprelude.Unit)
-
-	RequestStatus_PENDING = RequestStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	RequestStatus_CASE_OPENED = RequestStatus.AddMember("CASE_OPENED", smithyprelude.Unit)
-
-	RequestStatus_APPROVED = RequestStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	RequestStatus_DENIED = RequestStatus.AddMember("DENIED", smithyprelude.Unit)
-
-	RequestStatus_CASE_CLOSED = RequestStatus.AddMember("CASE_CLOSED", smithyprelude.Unit)
-
-	RequestStatus_NOT_APPROVED = RequestStatus.AddMember("NOT_APPROVED", smithyprelude.Unit)
-
-	RequestStatus_INVALID_REQUEST = RequestStatus.AddMember("INVALID_REQUEST", smithyprelude.Unit)
-
-	RequestedServiceQuotaChange_Id = RequestedServiceQuotaChange.AddMember("Id", _RequestId)
-
-	RequestedServiceQuotaChange_RequestType = RequestedServiceQuotaChange.AddMember("RequestType", RequestType)
-
-	RequestedServiceQuotaChange_CaseId = RequestedServiceQuotaChange.AddMember("CaseId", _CustomerServiceEngagementId)
-
-	RequestedServiceQuotaChange_ServiceCode = RequestedServiceQuotaChange.AddMember("ServiceCode", _ServiceCode)
-
-	RequestedServiceQuotaChange_ServiceName = RequestedServiceQuotaChange.AddMember("ServiceName", _ServiceName)
-
-	RequestedServiceQuotaChange_QuotaCode = RequestedServiceQuotaChange.AddMember("QuotaCode", _QuotaCode)
-
-	RequestedServiceQuotaChange_QuotaName = RequestedServiceQuotaChange.AddMember("QuotaName", _QuotaName)
-
-	RequestedServiceQuotaChange_DesiredValue = RequestedServiceQuotaChange.AddMember("DesiredValue", _QuotaValue)
-
-	RequestedServiceQuotaChange_Status = RequestedServiceQuotaChange.AddMember("Status", RequestStatus)
-
-	RequestedServiceQuotaChange_Created = RequestedServiceQuotaChange.AddMember("Created", _DateTime)
-
-	RequestedServiceQuotaChange_LastUpdated = RequestedServiceQuotaChange.AddMember("LastUpdated", _DateTime)
-
-	RequestedServiceQuotaChange_Requester = RequestedServiceQuotaChange.AddMember("Requester", _Requester)
-
-	RequestedServiceQuotaChange_QuotaArn = RequestedServiceQuotaChange.AddMember("QuotaArn", _QuotaArn)
-
-	RequestedServiceQuotaChange_GlobalQuota = RequestedServiceQuotaChange.AddMember("GlobalQuota", _GlobalQuota)
-
-	RequestedServiceQuotaChange_Unit = RequestedServiceQuotaChange.AddMember("Unit", _QuotaUnit)
-
-	RequestedServiceQuotaChange_QuotaRequestedAtLevel = RequestedServiceQuotaChange.AddMember("QuotaRequestedAtLevel", AppliedLevelEnum)
-
-	RequestedServiceQuotaChange_QuotaContext = RequestedServiceQuotaChange.AddMember("QuotaContext", QuotaContextInfo)
-
-	_RequestedServiceQuotaChangeHistoryListDefinition_member = _RequestedServiceQuotaChangeHistoryListDefinition.AddMember("member", RequestedServiceQuotaChange)
-
-	ResourceAlreadyExistsException_Message = ResourceAlreadyExistsException.AddMember("Message", _ExceptionMessage)
-
-	ServiceException_Message = ServiceException.AddMember("Message", _ExceptionMessage)
-
-	ServiceInfo_ServiceCode = ServiceInfo.AddMember("ServiceCode", _ServiceCode)
-
-	ServiceInfo_ServiceName = ServiceInfo.AddMember("ServiceName", _ServiceName)
-
-	_ServiceInfoListDefinition_member = _ServiceInfoListDefinition.AddMember("member", ServiceInfo)
-
-	ServiceQuota_ServiceCode = ServiceQuota.AddMember("ServiceCode", _ServiceCode)
-
-	ServiceQuota_ServiceName = ServiceQuota.AddMember("ServiceName", _ServiceName)
-
-	ServiceQuota_QuotaArn = ServiceQuota.AddMember("QuotaArn", _QuotaArn)
-
-	ServiceQuota_QuotaCode = ServiceQuota.AddMember("QuotaCode", _QuotaCode)
-
-	ServiceQuota_QuotaName = ServiceQuota.AddMember("QuotaName", _QuotaName)
-
-	ServiceQuota_Value = ServiceQuota.AddMember("Value", _QuotaValue)
-
-	ServiceQuota_Unit = ServiceQuota.AddMember("Unit", _QuotaUnit)
-
-	ServiceQuota_Adjustable = ServiceQuota.AddMember("Adjustable", _QuotaAdjustable)
-
-	ServiceQuota_GlobalQuota = ServiceQuota.AddMember("GlobalQuota", _GlobalQuota)
-
-	ServiceQuota_UsageMetric = ServiceQuota.AddMember("UsageMetric", MetricInfo)
-
-	ServiceQuota_Period = ServiceQuota.AddMember("Period", QuotaPeriod)
-
-	ServiceQuota_ErrorReason = ServiceQuota.AddMember("ErrorReason", ErrorReason)
-
-	ServiceQuota_QuotaAppliedAtLevel = ServiceQuota.AddMember("QuotaAppliedAtLevel", AppliedLevelEnum)
-
-	ServiceQuota_QuotaContext = ServiceQuota.AddMember("QuotaContext", QuotaContextInfo)
-
-	ServiceQuota_Description = ServiceQuota.AddMember("Description", _QuotaDescription)
-
-	ServiceQuotaIncreaseRequestInTemplate_ServiceCode = ServiceQuotaIncreaseRequestInTemplate.AddMember("ServiceCode", _ServiceCode)
-
-	ServiceQuotaIncreaseRequestInTemplate_ServiceName = ServiceQuotaIncreaseRequestInTemplate.AddMember("ServiceName", _ServiceName)
-
-	ServiceQuotaIncreaseRequestInTemplate_QuotaCode = ServiceQuotaIncreaseRequestInTemplate.AddMember("QuotaCode", _QuotaCode)
-
-	ServiceQuotaIncreaseRequestInTemplate_QuotaName = ServiceQuotaIncreaseRequestInTemplate.AddMember("QuotaName", _QuotaName)
-
-	ServiceQuotaIncreaseRequestInTemplate_DesiredValue = ServiceQuotaIncreaseRequestInTemplate.AddMember("DesiredValue", _QuotaValue)
-
-	ServiceQuotaIncreaseRequestInTemplate_AwsRegion = ServiceQuotaIncreaseRequestInTemplate.AddMember("AwsRegion", _AwsRegion)
-
-	ServiceQuotaIncreaseRequestInTemplate_Unit = ServiceQuotaIncreaseRequestInTemplate.AddMember("Unit", _QuotaUnit)
-
-	ServiceQuotaIncreaseRequestInTemplate_GlobalQuota = ServiceQuotaIncreaseRequestInTemplate.AddMember("GlobalQuota", _GlobalQuota)
-
-	_ServiceQuotaIncreaseRequestInTemplateList_member = _ServiceQuotaIncreaseRequestInTemplateList.AddMember("member", ServiceQuotaIncreaseRequestInTemplate)
-
-	_ServiceQuotaListDefinition_member = _ServiceQuotaListDefinition.AddMember("member", ServiceQuota)
-
-	ServiceQuotaTemplateAssociationStatus_ASSOCIATED = ServiceQuotaTemplateAssociationStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	ServiceQuotaTemplateAssociationStatus_DISASSOCIATED = ServiceQuotaTemplateAssociationStatus.AddMember("DISASSOCIATED", smithyprelude.Unit)
-
-	ServiceQuotaTemplateNotInUseException_Message = ServiceQuotaTemplateNotInUseException.AddMember("Message", _ExceptionMessage)
-
-	TagPolicyViolationException_Message = TagPolicyViolationException.AddMember("Message", _ExceptionMessage)
-
-	TemplatesNotAvailableInRegionException_Message = TemplatesNotAvailableInRegionException.AddMember("Message", _ExceptionMessage)
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", _ExceptionMessage)
-
-	TooManyTagsException_Message = TooManyTagsException.AddMember("Message", _ExceptionMessage)
-
-	CreateSupportCaseRequest_RequestId = CreateSupportCaseRequest.AddMember("RequestId", _RequestId)
-
-	DeleteServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode = DeleteServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("ServiceCode", _ServiceCode)
-
-	DeleteServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode = DeleteServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("QuotaCode", _QuotaCode)
-
-	DeleteServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion = DeleteServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("AwsRegion", _AwsRegion)
-
-	GetAssociationForServiceQuotaTemplateResponse_ServiceQuotaTemplateAssociationStatus = GetAssociationForServiceQuotaTemplateResponse.AddMember("ServiceQuotaTemplateAssociationStatus", ServiceQuotaTemplateAssociationStatus)
-
-	GetAutoManagementConfigurationResponse_OptInLevel = GetAutoManagementConfigurationResponse.AddMember("OptInLevel", OptInLevel)
-
-	GetAutoManagementConfigurationResponse_OptInType = GetAutoManagementConfigurationResponse.AddMember("OptInType", OptInType)
-
-	GetAutoManagementConfigurationResponse_NotificationArn = GetAutoManagementConfigurationResponse.AddMember("NotificationArn", _AmazonResourceName)
-
-	GetAutoManagementConfigurationResponse_OptInStatus = GetAutoManagementConfigurationResponse.AddMember("OptInStatus", OptInStatus)
-
-	GetAutoManagementConfigurationResponse_ExclusionList = GetAutoManagementConfigurationResponse.AddMember("ExclusionList", _ExclusionQuotaList)
-
-	GetAWSDefaultServiceQuotaRequest_ServiceCode = GetAWSDefaultServiceQuotaRequest.AddMember("ServiceCode", _ServiceCode)
-
-	GetAWSDefaultServiceQuotaRequest_QuotaCode = GetAWSDefaultServiceQuotaRequest.AddMember("QuotaCode", _QuotaCode)
-
-	GetAWSDefaultServiceQuotaResponse_Quota = GetAWSDefaultServiceQuotaResponse.AddMember("Quota", ServiceQuota)
-
-	GetQuotaUtilizationReportRequest_ReportId = GetQuotaUtilizationReportRequest.AddMember("ReportId", _ReportId)
-
-	GetQuotaUtilizationReportRequest_NextToken = GetQuotaUtilizationReportRequest.AddMember("NextToken", _NextToken)
-
-	GetQuotaUtilizationReportRequest_MaxResults = GetQuotaUtilizationReportRequest.AddMember("MaxResults", _MaxResultsUtilization)
-
-	GetQuotaUtilizationReportResponse_ReportId = GetQuotaUtilizationReportResponse.AddMember("ReportId", _ReportId)
-
-	GetQuotaUtilizationReportResponse_Status = GetQuotaUtilizationReportResponse.AddMember("Status", ReportStatus)
-
-	GetQuotaUtilizationReportResponse_GeneratedAt = GetQuotaUtilizationReportResponse.AddMember("GeneratedAt", _DateTime)
-
-	GetQuotaUtilizationReportResponse_TotalCount = GetQuotaUtilizationReportResponse.AddMember("TotalCount", _TotalCount)
-
-	GetQuotaUtilizationReportResponse_Quotas = GetQuotaUtilizationReportResponse.AddMember("Quotas", _QuotaUtilizationInfoList)
-
-	GetQuotaUtilizationReportResponse_NextToken = GetQuotaUtilizationReportResponse.AddMember("NextToken", _NextToken)
-
-	GetQuotaUtilizationReportResponse_ErrorCode = GetQuotaUtilizationReportResponse.AddMember("ErrorCode", _ReportErrorCode)
-
-	GetQuotaUtilizationReportResponse_ErrorMessage = GetQuotaUtilizationReportResponse.AddMember("ErrorMessage", _ReportErrorMessage)
-
-	GetRequestedServiceQuotaChangeRequest_RequestId = GetRequestedServiceQuotaChangeRequest.AddMember("RequestId", _RequestId)
-
-	GetRequestedServiceQuotaChangeResponse_RequestedQuota = GetRequestedServiceQuotaChangeResponse.AddMember("RequestedQuota", RequestedServiceQuotaChange)
-
-	GetServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode = GetServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("ServiceCode", _ServiceCode)
-
-	GetServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode = GetServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("QuotaCode", _QuotaCode)
-
-	GetServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion = GetServiceQuotaIncreaseRequestFromTemplateRequest.AddMember("AwsRegion", _AwsRegion)
-
-	GetServiceQuotaIncreaseRequestFromTemplateResponse_ServiceQuotaIncreaseRequestInTemplate = GetServiceQuotaIncreaseRequestFromTemplateResponse.AddMember("ServiceQuotaIncreaseRequestInTemplate", ServiceQuotaIncreaseRequestInTemplate)
-
-	GetServiceQuotaRequest_ServiceCode = GetServiceQuotaRequest.AddMember("ServiceCode", _ServiceCode)
-
-	GetServiceQuotaRequest_QuotaCode = GetServiceQuotaRequest.AddMember("QuotaCode", _QuotaCode)
-
-	GetServiceQuotaRequest_ContextId = GetServiceQuotaRequest.AddMember("ContextId", _QuotaContextId)
-
-	GetServiceQuotaResponse_Quota = GetServiceQuotaResponse.AddMember("Quota", ServiceQuota)
-
-	ListAWSDefaultServiceQuotasRequest_ServiceCode = ListAWSDefaultServiceQuotasRequest.AddMember("ServiceCode", _ServiceCode)
-
-	ListAWSDefaultServiceQuotasRequest_NextToken = ListAWSDefaultServiceQuotasRequest.AddMember("NextToken", _NextToken)
-
-	ListAWSDefaultServiceQuotasRequest_MaxResults = ListAWSDefaultServiceQuotasRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAWSDefaultServiceQuotasResponse_NextToken = ListAWSDefaultServiceQuotasResponse.AddMember("NextToken", _NextToken)
-
-	ListAWSDefaultServiceQuotasResponse_Quotas = ListAWSDefaultServiceQuotasResponse.AddMember("Quotas", _ServiceQuotaListDefinition)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_ServiceCode = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("ServiceCode", _ServiceCode)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaCode = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("QuotaCode", _QuotaCode)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_Status = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("Status", RequestStatus)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_NextToken = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("NextToken", _NextToken)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_MaxResults = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("MaxResults", _MaxResults)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaRequestedAtLevel = ListRequestedServiceQuotaChangeHistoryByQuotaRequest.AddMember("QuotaRequestedAtLevel", AppliedLevelEnum)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaResponse_NextToken = ListRequestedServiceQuotaChangeHistoryByQuotaResponse.AddMember("NextToken", _NextToken)
-
-	ListRequestedServiceQuotaChangeHistoryByQuotaResponse_RequestedQuotas = ListRequestedServiceQuotaChangeHistoryByQuotaResponse.AddMember("RequestedQuotas", _RequestedServiceQuotaChangeHistoryListDefinition)
-
-	ListRequestedServiceQuotaChangeHistoryRequest_ServiceCode = ListRequestedServiceQuotaChangeHistoryRequest.AddMember("ServiceCode", _ServiceCode)
-
-	ListRequestedServiceQuotaChangeHistoryRequest_Status = ListRequestedServiceQuotaChangeHistoryRequest.AddMember("Status", RequestStatus)
-
-	ListRequestedServiceQuotaChangeHistoryRequest_NextToken = ListRequestedServiceQuotaChangeHistoryRequest.AddMember("NextToken", _NextToken)
-
-	ListRequestedServiceQuotaChangeHistoryRequest_MaxResults = ListRequestedServiceQuotaChangeHistoryRequest.AddMember("MaxResults", _MaxResults)
-
-	ListRequestedServiceQuotaChangeHistoryRequest_QuotaRequestedAtLevel = ListRequestedServiceQuotaChangeHistoryRequest.AddMember("QuotaRequestedAtLevel", AppliedLevelEnum)
-
-	ListRequestedServiceQuotaChangeHistoryResponse_NextToken = ListRequestedServiceQuotaChangeHistoryResponse.AddMember("NextToken", _NextToken)
-
-	ListRequestedServiceQuotaChangeHistoryResponse_RequestedQuotas = ListRequestedServiceQuotaChangeHistoryResponse.AddMember("RequestedQuotas", _RequestedServiceQuotaChangeHistoryListDefinition)
-
-	ListServiceQuotaIncreaseRequestsInTemplateRequest_ServiceCode = ListServiceQuotaIncreaseRequestsInTemplateRequest.AddMember("ServiceCode", _ServiceCode)
-
-	ListServiceQuotaIncreaseRequestsInTemplateRequest_AwsRegion = ListServiceQuotaIncreaseRequestsInTemplateRequest.AddMember("AwsRegion", _AwsRegion)
-
-	ListServiceQuotaIncreaseRequestsInTemplateRequest_NextToken = ListServiceQuotaIncreaseRequestsInTemplateRequest.AddMember("NextToken", _NextToken)
-
-	ListServiceQuotaIncreaseRequestsInTemplateRequest_MaxResults = ListServiceQuotaIncreaseRequestsInTemplateRequest.AddMember("MaxResults", _MaxResults)
-
-	ListServiceQuotaIncreaseRequestsInTemplateResponse_ServiceQuotaIncreaseRequestInTemplateList = ListServiceQuotaIncreaseRequestsInTemplateResponse.AddMember("ServiceQuotaIncreaseRequestInTemplateList", _ServiceQuotaIncreaseRequestInTemplateList)
-
-	ListServiceQuotaIncreaseRequestsInTemplateResponse_NextToken = ListServiceQuotaIncreaseRequestsInTemplateResponse.AddMember("NextToken", _NextToken)
-
-	ListServiceQuotasRequest_ServiceCode = ListServiceQuotasRequest.AddMember("ServiceCode", _ServiceCode)
-
-	ListServiceQuotasRequest_NextToken = ListServiceQuotasRequest.AddMember("NextToken", _NextToken)
-
-	ListServiceQuotasRequest_MaxResults = ListServiceQuotasRequest.AddMember("MaxResults", _MaxResults)
-
-	ListServiceQuotasRequest_QuotaCode = ListServiceQuotasRequest.AddMember("QuotaCode", _QuotaCode)
-
-	ListServiceQuotasRequest_QuotaAppliedAtLevel = ListServiceQuotasRequest.AddMember("QuotaAppliedAtLevel", AppliedLevelEnum)
-
-	ListServiceQuotasResponse_NextToken = ListServiceQuotasResponse.AddMember("NextToken", _NextToken)
-
-	ListServiceQuotasResponse_Quotas = ListServiceQuotasResponse.AddMember("Quotas", _ServiceQuotaListDefinition)
-
-	ListServicesRequest_NextToken = ListServicesRequest.AddMember("NextToken", _NextToken)
-
-	ListServicesRequest_MaxResults = ListServicesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListServicesResponse_NextToken = ListServicesResponse.AddMember("NextToken", _NextToken)
-
-	ListServicesResponse_Services = ListServicesResponse.AddMember("Services", _ServiceInfoListDefinition)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _OutputTags)
-
-	PutServiceQuotaIncreaseRequestIntoTemplateRequest_QuotaCode = PutServiceQuotaIncreaseRequestIntoTemplateRequest.AddMember("QuotaCode", _QuotaCode)
-
-	PutServiceQuotaIncreaseRequestIntoTemplateRequest_ServiceCode = PutServiceQuotaIncreaseRequestIntoTemplateRequest.AddMember("ServiceCode", _ServiceCode)
-
-	PutServiceQuotaIncreaseRequestIntoTemplateRequest_AwsRegion = PutServiceQuotaIncreaseRequestIntoTemplateRequest.AddMember("AwsRegion", _AwsRegion)
-
-	PutServiceQuotaIncreaseRequestIntoTemplateRequest_DesiredValue = PutServiceQuotaIncreaseRequestIntoTemplateRequest.AddMember("DesiredValue", _QuotaValue)
-
-	PutServiceQuotaIncreaseRequestIntoTemplateResponse_ServiceQuotaIncreaseRequestInTemplate = PutServiceQuotaIncreaseRequestIntoTemplateResponse.AddMember("ServiceQuotaIncreaseRequestInTemplate", ServiceQuotaIncreaseRequestInTemplate)
-
-	RequestServiceQuotaIncreaseRequest_ServiceCode = RequestServiceQuotaIncreaseRequest.AddMember("ServiceCode", _ServiceCode)
-
-	RequestServiceQuotaIncreaseRequest_QuotaCode = RequestServiceQuotaIncreaseRequest.AddMember("QuotaCode", _QuotaCode)
-
-	RequestServiceQuotaIncreaseRequest_DesiredValue = RequestServiceQuotaIncreaseRequest.AddMember("DesiredValue", _QuotaValue)
-
-	RequestServiceQuotaIncreaseRequest_ContextId = RequestServiceQuotaIncreaseRequest.AddMember("ContextId", _QuotaContextId)
-
-	RequestServiceQuotaIncreaseRequest_SupportCaseAllowed = RequestServiceQuotaIncreaseRequest.AddMember("SupportCaseAllowed", _SupportCaseAllowed)
-
-	RequestServiceQuotaIncreaseResponse_RequestedQuota = RequestServiceQuotaIncreaseResponse.AddMember("RequestedQuota", RequestedServiceQuotaChange)
-
-	StartAutoManagementRequest_OptInLevel = StartAutoManagementRequest.AddMember("OptInLevel", OptInLevel)
-
-	StartAutoManagementRequest_OptInType = StartAutoManagementRequest.AddMember("OptInType", OptInType)
-
-	StartAutoManagementRequest_NotificationArn = StartAutoManagementRequest.AddMember("NotificationArn", _AmazonResourceName)
-
-	StartAutoManagementRequest_ExclusionList = StartAutoManagementRequest.AddMember("ExclusionList", _ExclusionList)
-
-	StartQuotaUtilizationReportResponse_ReportId = StartQuotaUtilizationReportResponse.AddMember("ReportId", _ReportId)
-
-	StartQuotaUtilizationReportResponse_Status = StartQuotaUtilizationReportResponse.AddMember("Status", ReportStatus)
-
-	StartQuotaUtilizationReportResponse_Message = StartQuotaUtilizationReportResponse.AddMember("Message", _ReportMessage)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _InputTags)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _InputTagKeys)
-
-	UpdateAutoManagementRequest_OptInType = UpdateAutoManagementRequest.AddMember("OptInType", OptInType)
-
-	UpdateAutoManagementRequest_NotificationArn = UpdateAutoManagementRequest.AddMember("NotificationArn", _AmazonResourceName)
-
-	UpdateAutoManagementRequest_ExclusionList = UpdateAutoManagementRequest.AddMember("ExclusionList", _ExclusionList)
-
+const ns = "com.amazonaws.servicequotas"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eibda,
+	ewP0X,
+	e6Yh8,
+	eBMoL,
+	eLgLp,
+	eNGsh,
+	eDetw,
+	eJQRg,
+	eMXUu,
+	eHNZa,
+	eVczz,
+	envNI,
+	eu14O,
+	e7FQm,
+	ezDgv,
+	ejhNy,
+	eJ36r,
+	eM9Sf,
+	eCcSm,
+	eyIM8,
+	e19SV,
+	eW5HW,
+	efLq7,
+	eTF9d,
+	edZFM,
+	e3fOc,
+	enHxp,
+	erhKV, exSnA,
+	ea4Eo, e6JYE, ewZJG, eA1OT,
+	e5dau,
+	e7Yel, eqmdz, eqJCf, enbuu,
+	eIXo3,
+	eWIKK,
+	erIEJ, esTrm,
+	eijCQ,
+	eQBxG,
+	eTyG7,
+	eo8dw, eY8Lv,
+	eqfQd, eejdz, en8Ll, eYMhT, efFug,
+	euPT3,
+	eacjk, eOUCS, eFSQm,
+	e9iqi,
+	e54IL,
+	eBsOv, eBKdv,
+	eEXd0,
+	enbYH, ewppr, emtmM,
+	evYl7, emWzT, eKaSR,
+	eJjuX,
+	ezPgR, ebXn6,
+	e7ZOo, enZS4,
+	eHoIE, eAYzv,
+	ekE7r, ebI08,
+	ewoc1, enS9u,
+	eXYwW,
+	eLQNb,
+	ezTEd,
+	eS2tE, eRVQy, eAyVk,
+	ekYDH,
+	eAUIG, evjUQ, eIUK7, eN1xO, eGpAL,
+	eEW8R,
+	ebWU4, ehPc6,
+	epeB2, eQMPn,
+	eitRR, eY126,
+	enfFK, eHPti, edzy0,
+	ewXei, ez5O1, eiJqL,
+	e8Nrp, emmiv,
+	e92LB, eZSIP,
+	e6hQU, eOsTA, eqLhf, eJVy6, eMWax, ePNzE, eKtce, eGrtC,
+	e5lJG,
+	eSn8e,
+	eCsux,
+	ezv3o,
+	eqzAH,
+	e5Wfe, e1Dwy, eyHk3, en5yU, eKRZm,
+	eJhGN, ewHtR, ett3H,
+	ewCWg,
+	emQD4,
+	ee7kM, epLzL,
+	epANR, eJPN7, eTSAu,
+	eupWY, eCxZe,
+	e36oG,
+	ez9mJ,
+	eTgEN,
+	eRPeD, eUoDS, erF62,
+	eYwTk,
+	eBs2g, eD7JU, et5ku, etay5, eArLk, e4sso, eX2qJ, eEeut, ehn95, e4x0p,
+	e84N1, eeuoh,
+	eRjZh,
+	eFJLe,
+	eCN5g,
+	eO798,
+	eurOo,
+	euGTc, eFPMJ, eYNQ7, e2ZgM, eBevP,
+	evYdR, eY69p, eCfHY, eB5Hm, ebXsk, ewcAJ, eFugo, epZQx, eBo5h, eFfwm, e8NH6, ey9FQ, e5yGr, ewrRl, eEMua, epnc0, ejg7f, eSJ7P,
+	eNm9r, egE9q,
+	e2AgQ,
+	eq0Uy,
+	eD7Yg, etwOc, e1fl8, ekuuH, eK2cU, eKZjC, ek7qM, eNkEW,
+	eGwU3, e12bl,
+	emHkZ, er4tv,
+	eVWJv,
+	efXoh, eWK5v,
+	e64xC, ePqW5, eYAkM,
+	eJFNZ, eGiOY,
+	enNyI,
+	eaD0K, eVQNO, egHvG, eEJQ0, ewrsN, ebZ2t, e9fMN, eH1mp, eyNft, enFJB, eIeVR, eFJ2d, ebS83, ewoZK, ehNmg, eJSev,
+	eESHj, eGoMV, em5zF, eBAJg, eFb1p, ea2ik, euSzR, e30Xt, eM0L1,
+	eMrLO, e6nDx,
+	ea1PX, e3AZL,
+	ehWX4, enSSf, e47XG,
+	elZJW, enWNy,
+	eI2E2,
+	eUxKv,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eC7qp, el2bm,
+	eH8rv,
+	eVdmC, eJHdk,
+	erBxz, euCcj,
+	eMPOC, e6tpU,
+	e2rrE,
+	ep3IA,
+	e73JV,
+	eTWcb,
+	esDjm, eXwxq,
+	eG1W2,
+	e5flP, eMTW4, ebSSR, eXgfX,
+	ewmdZ,
+	ekMcd,
+	eTCwM,
+	enNWq,
+	eSSvf, eB38M,
+	egild,
+	ezMud, eJ1cY, eCacN, eDboN, eMEcl, eAGtW,
+	eYOcY, eUQ9N, etXTH,
+	eyMpN, eiQmf,
+	e0cMA, eTjAF, e30oo, ePOda,
+	ewk9e, e2C4X, euMvV, eZ63O, e8hyw, eO8Hi, erYaY, e7aWC, ebN42,
+	e7e04, emBvW,
+	eKxzd, eNQax,
+	eiRdE, eEbWx, ecB8q, e1lzy,
+	e4HkV, eDZDo,
+	egrHe, eZRtY, eICRG, edE28,
+	e8ura, eKQoy,
+	e4ezw, ektmP, ey15B, eex9c,
+	etJXF, evGld, eRwNg,
+	e06Bo, eaudO, eR4X5, exCXM, ezZYm, eJgsY, epd2l,
+	eVz0p, e7lkq, eYki0,
+	ezk15, etuSD, eg0Uh, eG0Nx, eBhwP, eE0tB,
+	e4Vml, eyyxc, eG8Kt,
+	e6CIg, ejQHs, eAL6s, eIQiH, euUkH,
+	eFqrO, eE6Jk, e3AeX,
+	eQ5Ak, edrmd, e1nWK, eXo1h, e65Hj, eslMm,
+	e8dx0, e62Tb, ejTR6,
+	e6Jrf, egfaI, eTaD5,
+	ehHbt, eFC8d, eOHua,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	e1itN, eEcmZ, eswKh, eV0dt, egyql,
+	ehPHc, epSg2,
+	eyjMy, eFDOs, eg441, eQ65l, ea22o, eW1pu,
+	evHLc, eOFjc,
+	eeeUy, eIt4K, eoYoV, eMecJ, exkoT,
+	eQIDv,
+	eKxph,
+	en2iT, eUvEt, eiEMt, edsqe,
+	eZOb5,
+	exgw9,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eG27J, eqp5K, euZ19, eor6L,
+	eQ3G2 smithy.SchemaExtensions
+
+var iibda = n("AssociateServiceQuotaTemplate")
+var iwP0X = n("CreateSupportCase")
+var i6Yh8 = n("DeleteServiceQuotaIncreaseRequestFromTemplate")
+var iBMoL = n("DisassociateServiceQuotaTemplate")
+var iLgLp = n("GetAssociationForServiceQuotaTemplate")
+var iNGsh = n("GetAutoManagementConfiguration")
+var iDetw = n("GetAWSDefaultServiceQuota")
+var iJQRg = n("GetQuotaUtilizationReport")
+var iMXUu = n("GetRequestedServiceQuotaChange")
+var iHNZa = n("GetServiceQuota")
+var iVczz = n("GetServiceQuotaIncreaseRequestFromTemplate")
+var invNI = n("ListAWSDefaultServiceQuotas")
+var iu14O = n("ListRequestedServiceQuotaChangeHistory")
+var i7FQm = n("ListRequestedServiceQuotaChangeHistoryByQuota")
+var izDgv = n("ListServiceQuotaIncreaseRequestsInTemplate")
+var ijhNy = n("ListServiceQuotas")
+var iJ36r = n("ListServices")
+var iM9Sf = n("ListTagsForResource")
+var iCcSm = n("PutServiceQuotaIncreaseRequestIntoTemplate")
+var iyIM8 = n("RequestServiceQuotaIncrease")
+var i19SV = n("StartAutoManagement")
+var iW5HW = n("StartQuotaUtilizationReport")
+var ifLq7 = n("StopAutoManagement")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i3fOc = n("UpdateAutoManagement")
+var inHxp = n("ServiceQuotasV20190624")
+var irhKV = n("AccessDeniedException")
+var ia4Eo = n("AdjustableAtLevelEnum")
+var i5dau = n("AmazonResourceName")
+var i7Yel = n("AppliedLevelEnum")
+var iIXo3 = n("AppliedValue")
+var iWIKK = n("AwsRegion")
+var irIEJ = n("AWSServiceAccessNotEnabledException")
+var iijCQ = n("CustomerServiceEngagementId")
+var iQBxG = n("DateTime")
+var iTyG7 = n("DefaultValue")
+var io8dw = n("DependencyAccessDeniedException")
+var iqfQd = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iacjk = n("ErrorReason")
+var i9iqi = n("ExceptionMessage")
+var i54IL = n("ExcludedLimit")
+var iBsOv = n("ExcludedQuotaList")
+var iEXd0 = n("ExcludedService")
+var inbYH = n("ExclusionList")
+var ivYl7 = n("ExclusionQuotaList")
+var iJjuX = n("GlobalQuota")
+var izPgR = n("IllegalArgumentException")
+var i7ZOo = n("InputTagKeys")
+var iHoIE = n("InputTags")
+var ikE7r = n("InvalidPaginationTokenException")
+var iwoc1 = n("InvalidResourceStateException")
+var iXYwW = n("MaxResults")
+var iLQNb = n("MaxResultsUtilization")
+var izTEd = n("MetricDimensionName")
+var iS2tE = n("MetricDimensionsMapDefinition")
+var ikYDH = n("MetricDimensionValue")
+var iAUIG = n("MetricInfo")
+var iEW8R = n("NextToken")
+var ibWU4 = n("NoAvailableOrganizationException")
+var ipeB2 = n("NoSuchResourceException")
+var iitRR = n("OptInLevel")
+var infFK = n("OptInStatus")
+var iwXei = n("OptInType")
+var i8Nrp = n("OrganizationNotInAllFeaturesModeException")
+var i92LB = n("OutputTags")
+var i6hQU = n("PeriodUnit")
+var i5lJG = n("PeriodValue")
+var iSn8e = n("QuotaAdjustable")
+var iCsux = n("QuotaArn")
+var izv3o = n("QuotaCode")
+var iqzAH = n("QuotaContextId")
+var i5Wfe = n("QuotaContextInfo")
+var iJhGN = n("QuotaContextScope")
+var iwCWg = n("QuotaContextScopeType")
+var imQD4 = n("QuotaDescription")
+var ie7kM = n("QuotaExceededException")
+var ipANR = n("QuotaInfo")
+var iupWY = n("QuotaInfoList")
+var i36oG = n("QuotaMetricName")
+var iz9mJ = n("QuotaMetricNamespace")
+var iTgEN = n("QuotaName")
+var iRPeD = n("QuotaPeriod")
+var iYwTk = n("QuotaUnit")
+var iBs2g = n("QuotaUtilizationInfo")
+var i84N1 = n("QuotaUtilizationInfoList")
+var iRjZh = n("QuotaValue")
+var iFJLe = n("ReportErrorCode")
+var iCN5g = n("ReportErrorMessage")
+var iO798 = n("ReportId")
+var iurOo = n("ReportMessage")
+var iuGTc = n("ReportStatus")
+var ivYdR = n("RequestedServiceQuotaChange")
+var iNm9r = n("RequestedServiceQuotaChangeHistoryListDefinition")
+var i2AgQ = n("Requester")
+var iq0Uy = n("RequestId")
+var iD7Yg = n("RequestStatus")
+var iGwU3 = n("RequestType")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iVWJv = n("ServiceCode")
+var ifXoh = n("ServiceException")
+var i64xC = n("ServiceInfo")
+var iJFNZ = n("ServiceInfoListDefinition")
+var inNyI = n("ServiceName")
+var iaD0K = n("ServiceQuota")
+var iESHj = n("ServiceQuotaIncreaseRequestInTemplate")
+var iMrLO = n("ServiceQuotaIncreaseRequestInTemplateList")
+var ia1PX = n("ServiceQuotaListDefinition")
+var ihWX4 = n("ServiceQuotaTemplateAssociationStatus")
+var ilZJW = n("ServiceQuotaTemplateNotInUseException")
+var iI2E2 = n("Statistic")
+var iUxKv = n("SupportCaseAllowed")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iC7qp = n("TagPolicyViolationException")
+var iH8rv = n("TagValue")
+var iVdmC = n("TemplatesNotAvailableInRegionException")
+var irBxz = n("TooManyRequestsException")
+var iMPOC = n("TooManyTagsException")
+var i2rrE = n("TotalCount")
+var ip3IA = n("UtilizationPct")
+var i73JV = n("AssociateServiceQuotaTemplateRequest")
+var iTWcb = n("AssociateServiceQuotaTemplateResponse")
+var isDjm = n("CreateSupportCaseRequest")
+var iG1W2 = n("CreateSupportCaseResponse")
+var i5flP = n("DeleteServiceQuotaIncreaseRequestFromTemplateRequest")
+var iwmdZ = n("DeleteServiceQuotaIncreaseRequestFromTemplateResponse")
+var ikMcd = n("DisassociateServiceQuotaTemplateRequest")
+var iTCwM = n("DisassociateServiceQuotaTemplateResponse")
+var inNWq = n("GetAssociationForServiceQuotaTemplateRequest")
+var iSSvf = n("GetAssociationForServiceQuotaTemplateResponse")
+var igild = n("GetAutoManagementConfigurationRequest")
+var izMud = n("GetAutoManagementConfigurationResponse")
+var iYOcY = n("GetAWSDefaultServiceQuotaRequest")
+var iyMpN = n("GetAWSDefaultServiceQuotaResponse")
+var i0cMA = n("GetQuotaUtilizationReportRequest")
+var iwk9e = n("GetQuotaUtilizationReportResponse")
+var i7e04 = n("GetRequestedServiceQuotaChangeRequest")
+var iKxzd = n("GetRequestedServiceQuotaChangeResponse")
+var iiRdE = n("GetServiceQuotaIncreaseRequestFromTemplateRequest")
+var i4HkV = n("GetServiceQuotaIncreaseRequestFromTemplateResponse")
+var igrHe = n("GetServiceQuotaRequest")
+var i8ura = n("GetServiceQuotaResponse")
+var i4ezw = n("ListAWSDefaultServiceQuotasRequest")
+var itJXF = n("ListAWSDefaultServiceQuotasResponse")
+var i06Bo = n("ListRequestedServiceQuotaChangeHistoryByQuotaRequest")
+var iVz0p = n("ListRequestedServiceQuotaChangeHistoryByQuotaResponse")
+var izk15 = n("ListRequestedServiceQuotaChangeHistoryRequest")
+var i4Vml = n("ListRequestedServiceQuotaChangeHistoryResponse")
+var i6CIg = n("ListServiceQuotaIncreaseRequestsInTemplateRequest")
+var iFqrO = n("ListServiceQuotaIncreaseRequestsInTemplateResponse")
+var iQ5Ak = n("ListServiceQuotasRequest")
+var i8dx0 = n("ListServiceQuotasResponse")
+var i6Jrf = n("ListServicesRequest")
+var ihHbt = n("ListServicesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i1itN = n("PutServiceQuotaIncreaseRequestIntoTemplateRequest")
+var ihPHc = n("PutServiceQuotaIncreaseRequestIntoTemplateResponse")
+var iyjMy = n("RequestServiceQuotaIncreaseRequest")
+var ivHLc = n("RequestServiceQuotaIncreaseResponse")
+var ieeUy = n("StartAutoManagementRequest")
+var iQIDv = n("StartAutoManagementResponse")
+var iKxph = n("StartQuotaUtilizationReportRequest")
+var in2iT = n("StartQuotaUtilizationReportResponse")
+var iZOb5 = n("StopAutoManagementRequest")
+var ixgw9 = n("StopAutoManagementResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iG27J = n("UpdateAutoManagementRequest")
+var iQ3G2 = n("UpdateAutoManagementResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var ma4Eo = l(&s6JYE, &swZJG, &sA1OT)
+var m7Yel = l(&sqmdz, &sqJCf, &snbuu)
+var mrIEJ = l(&ssTrm)
+var mo8dw = l(&sY8Lv)
+var mqfQd = l(&sejdz, &sn8Ll, &sYMhT, &sfFug)
+var macjk = l(&sOUCS, &sFSQm)
+var mBsOv = l(&sBKdv)
+var mnbYH = l(&swppr, &smtmM)
+var mvYl7 = l(&smWzT, &sKaSR)
+var mzPgR = l(&sbXn6)
+var m7ZOo = l(&snZS4)
+var mHoIE = l(&sAYzv)
+var mkE7r = l(&sbI08)
+var mwoc1 = l(&snS9u)
+var mS2tE = l(&sRVQy, &sAyVk)
+var mAUIG = l(&svjUQ, &sIUK7, &sN1xO, &sGpAL)
+var mbWU4 = l(&shPc6)
+var mpeB2 = l(&sQMPn)
+var mitRR = l(&sY126)
+var mnfFK = l(&sHPti, &sdzy0)
+var mwXei = l(&sz5O1, &siJqL)
+var m8Nrp = l(&smmiv)
+var m92LB = l(&sZSIP)
+var m6hQU = l(&sOsTA, &sqLhf, &sJVy6, &sMWax, &sPNzE, &sKtce, &sGrtC)
+var m5Wfe = l(&s1Dwy, &syHk3, &sn5yU, &sKRZm)
+var mJhGN = l(&swHtR, &stt3H)
+var me7kM = l(&spLzL)
+var mpANR = l(&sJPN7, &sTSAu)
+var mupWY = l(&sCxZe)
+var mRPeD = l(&sUoDS, &srF62)
+var mBs2g = lh(&hBs2g, &sD7JU, &st5ku, &stay5, &sArLk, &s4sso, &sX2qJ, &sEeut, &shn95, &s4x0p)
+var m84N1 = l(&seuoh)
+var muGTc = l(&sFPMJ, &sYNQ7, &s2ZgM, &sBevP)
+var mvYdR = lh(&hvYdR, &sY69p, &sCfHY, &sB5Hm, &sbXsk, &swcAJ, &sFugo, &spZQx, &sBo5h, &sFfwm, &s8NH6, &sy9FQ, &s5yGr, &swrRl, &sEMua, &spnc0, &sjg7f, &sSJ7P)
+var mNm9r = l(&sgE9q)
+var mD7Yg = l(&stwOc, &s1fl8, &skuuH, &sK2cU, &sKZjC, &sk7qM, &sNkEW)
+var mGwU3 = l(&s12bl)
+var mmHkZ = l(&sr4tv)
+var mfXoh = l(&sWK5v)
+var m64xC = l(&sPqW5, &sYAkM)
+var mJFNZ = l(&sGiOY)
+var maD0K = lh(&haD0K, &sVQNO, &sgHvG, &sEJQ0, &swrsN, &sbZ2t, &s9fMN, &sH1mp, &syNft, &snFJB, &sIeVR, &sFJ2d, &sbS83, &swoZK, &shNmg, &sJSev)
+var mESHj = l(&sGoMV, &sm5zF, &sBAJg, &sFb1p, &sa2ik, &suSzR, &s30Xt, &sM0L1)
+var mMrLO = l(&s6nDx)
+var ma1PX = l(&s3AZL)
+var mhWX4 = l(&snSSf, &s47XG)
+var mlZJW = l(&snWNy)
+var m40B7 = l(&stmIz, &sevSQ)
+var mC7qp = l(&sl2bm)
+var mVdmC = l(&sJHdk)
+var mrBxz = l(&suCcj)
+var mMPOC = l(&s6tpU)
+var msDjm = l(&sXwxq)
+var m5flP = l(&sMTW4, &sbSSR, &sXgfX)
+var mSSvf = l(&sB38M)
+var mzMud = l(&sJ1cY, &sCacN, &sDboN, &sMEcl, &sAGtW)
+var mYOcY = l(&sUQ9N, &stXTH)
+var myMpN = l(&siQmf)
+var m0cMA = l(&sTjAF, &s30oo, &sPOda)
+var mwk9e = l(&s2C4X, &suMvV, &sZ63O, &s8hyw, &sO8Hi, &srYaY, &s7aWC, &sbN42)
+var m7e04 = l(&smBvW)
+var mKxzd = l(&sNQax)
+var miRdE = l(&sEbWx, &scB8q, &s1lzy)
+var m4HkV = l(&sDZDo)
+var mgrHe = l(&sZRtY, &sICRG, &sdE28)
+var m8ura = l(&sKQoy)
+var m4ezw = l(&sktmP, &sy15B, &sex9c)
+var mtJXF = l(&svGld, &sRwNg)
+var m06Bo = l(&saudO, &sR4X5, &sxCXM, &szZYm, &sJgsY, &spd2l)
+var mVz0p = l(&s7lkq, &sYki0)
+var mzk15 = l(&stuSD, &sg0Uh, &sG0Nx, &sBhwP, &sE0tB)
+var m4Vml = l(&syyxc, &sG8Kt)
+var m6CIg = l(&sjQHs, &sAL6s, &sIQiH, &suUkH)
+var mFqrO = l(&sE6Jk, &s3AeX)
+var mQ5Ak = l(&sdrmd, &s1nWK, &sXo1h, &s65Hj, &sslMm)
+var m8dx0 = l(&s62Tb, &sjTR6)
+var m6Jrf = l(&sgfaI, &sTaD5)
+var mhHbt = l(&sFC8d, &sOHua)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var m1itN = l(&sEcmZ, &sswKh, &sV0dt, &sgyql)
+var mhPHc = l(&spSg2)
+var myjMy = l(&sFDOs, &sg441, &sQ65l, &sa22o, &sW1pu)
+var mvHLc = l(&sOFjc)
+var meeUy = l(&sIt4K, &soYoV, &sMecJ, &sxkoT)
+var mn2iT = l(&sUvEt, &siEMt, &sdsqe)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mG27J = l(&sqp5K, &suZ19, &sor6L)
+
+var hBs2g = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 2, 0, 0, 0, 8, 0, 0, 4, 0, 3, 0, 5, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	7, 0, 9, 0, 1, 0, 0, 0,
+}}
+var hvYdR = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	12, 0, 0, 9, 0, 5, 17, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 2, 0,
+	0, 4, 0, 10, 0, 0, 0, 14, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0,
+	0, 11, 16, 15, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0,
+}}
+var haD0K = smithy.MemberHash{Seed: 99, Slots: []uint16{
+	0, 5, 1, 14, 0, 0, 0, 8, 4, 0, 0, 0, 0, 13, 0, 0, 7, 0, 11, 3, 0, 0, 0, 10,
+	0, 15, 2, 0, 12, 6, 0, 9,
+}}
+
+var sibda = s(&iibda, nil, nil, kO, &eibda)
+var swP0X = s(&iwP0X, nil, nil, kO, &ewP0X)
+var s6Yh8 = s(&i6Yh8, nil, nil, kO, &e6Yh8)
+var sBMoL = s(&iBMoL, nil, nil, kO, &eBMoL)
+var sLgLp = s(&iLgLp, nil, nil, kO, &eLgLp)
+var sNGsh = s(&iNGsh, nil, nil, kO, &eNGsh)
+var sDetw = s(&iDetw, nil, nil, kO, &eDetw)
+var sJQRg = s(&iJQRg, nil, nil, kO, &eJQRg)
+var sMXUu = s(&iMXUu, nil, nil, kO, &eMXUu)
+var sHNZa = s(&iHNZa, nil, nil, kO, &eHNZa)
+var sVczz = s(&iVczz, nil, nil, kO, &eVczz)
+var snvNI = s(&invNI, nil, nil, kO, &envNI)
+var su14O = s(&iu14O, nil, nil, kO, &eu14O)
+var s7FQm = s(&i7FQm, nil, nil, kO, &e7FQm)
+var szDgv = s(&izDgv, nil, nil, kO, &ezDgv)
+var sjhNy = s(&ijhNy, nil, nil, kO, &ejhNy)
+var sJ36r = s(&iJ36r, nil, nil, kO, &eJ36r)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sCcSm = s(&iCcSm, nil, nil, kO, &eCcSm)
+var syIM8 = s(&iyIM8, nil, nil, kO, &eyIM8)
+var s19SV = s(&i19SV, nil, nil, kO, &e19SV)
+var sW5HW = s(&iW5HW, nil, nil, kO, &eW5HW)
+var sfLq7 = s(&ifLq7, nil, nil, kO, &efLq7)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s3fOc = s(&i3fOc, nil, nil, kO, &e3fOc)
+var snHxp = s(&inHxp, nil, nil, kV, &enHxp)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sa4Eo = s(&ia4Eo, &ma4Eo, nil, ke, &ea4Eo)
+var s6JYE = f("ACCOUNT", &pUnit, nil, nil, kT, &e6JYE)
+var swZJG = f("PER_RESOURCE", &pUnit, nil, nil, kT, &ewZJG)
+var sA1OT = f("ALL", &pUnit, nil, nil, kT, &eA1OT)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s7Yel = s(&i7Yel, &m7Yel, nil, ke, &e7Yel)
+var sqmdz = f("ACCOUNT", &pUnit, nil, nil, kT, &eqmdz)
+var sqJCf = f("RESOURCE", &pUnit, nil, nil, kT, &eqJCf)
+var snbuu = f("ALL", &pUnit, nil, nil, kT, &enbuu)
+var sIXo3 = s(&iIXo3, nil, nil, kx, &eIXo3)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var srIEJ = s(&irIEJ, &mrIEJ, &t1, kT, &erIEJ)
+var ssTrm = f("Message", &i9iqi, nil, nil, ks, &esTrm)
+var sijCQ = s(&iijCQ, nil, nil, ks, &eijCQ)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var sTyG7 = s(&iTyG7, nil, nil, kx, &eTyG7)
+var so8dw = s(&io8dw, &mo8dw, &t1, kT, &eo8dw)
+var sY8Lv = f("Message", &i9iqi, nil, nil, ks, &eY8Lv)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var sejdz = f("DEPENDENCY_ACCESS_DENIED_ERROR", &pUnit, nil, nil, kT, &eejdz)
+var sn8Ll = f("DEPENDENCY_THROTTLING_ERROR", &pUnit, nil, nil, kT, &en8Ll)
+var sYMhT = f("DEPENDENCY_SERVICE_ERROR", &pUnit, nil, nil, kT, &eYMhT)
+var sfFug = f("SERVICE_QUOTA_NOT_AVAILABLE_ERROR", &pUnit, nil, nil, kT, &efFug)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sacjk = s(&iacjk, &macjk, nil, kT, &eacjk)
+var sOUCS = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eOUCS)
+var sFSQm = f("ErrorMessage", &iuPT3, nil, nil, ks, &eFSQm)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var s54IL = s(&i54IL, nil, nil, ks, &e54IL)
+var sBsOv = s(&iBsOv, &mBsOv, nil, kL, &eBsOv)
+var sBKdv = f("member", &i54IL, nil, nil, ks, &eBKdv)
+var sEXd0 = s(&iEXd0, nil, nil, ks, &eEXd0)
+var snbYH = s(&inbYH, &mnbYH, nil, kM, &enbYH)
+var swppr = f("key", &iEXd0, nil, nil, ks, &ewppr)
+var smtmM = f("value", &iBsOv, &mBsOv, nil, kL, &emtmM)
+var svYl7 = s(&ivYl7, &mvYl7, nil, kM, &evYl7)
+var smWzT = f("key", &iEXd0, nil, nil, ks, &emWzT)
+var sKaSR = f("value", &iupWY, &mupWY, nil, kL, &eKaSR)
+var sJjuX = s(&iJjuX, nil, nil, kz, &eJjuX)
+var szPgR = s(&izPgR, &mzPgR, &t2, kT, &ezPgR)
+var sbXn6 = f("Message", &i9iqi, nil, nil, ks, &ebXn6)
+var s7ZOo = s(&i7ZOo, &m7ZOo, nil, kL, &e7ZOo)
+var snZS4 = f("member", &inU9A, nil, nil, ks, &enZS4)
+var sHoIE = s(&iHoIE, &mHoIE, nil, kL, &eHoIE)
+var sAYzv = f("member", &i40B7, &m40B7, nil, kT, &eAYzv)
+var skE7r = s(&ikE7r, &mkE7r, &t2, kT, &ekE7r)
+var sbI08 = f("Message", &i9iqi, nil, nil, ks, &ebI08)
+var swoc1 = s(&iwoc1, &mwoc1, &t3, kT, &ewoc1)
+var snS9u = f("Message", &i9iqi, nil, nil, ks, &enS9u)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLQNb = s(&iLQNb, nil, nil, ki, &eLQNb)
+var szTEd = s(&izTEd, nil, nil, ks, &ezTEd)
+var sS2tE = s(&iS2tE, &mS2tE, nil, kM, &eS2tE)
+var sRVQy = f("key", &izTEd, nil, nil, ks, &eRVQy)
+var sAyVk = f("value", &ikYDH, nil, nil, ks, &eAyVk)
+var skYDH = s(&ikYDH, nil, nil, ks, &ekYDH)
+var sAUIG = s(&iAUIG, &mAUIG, nil, kT, &eAUIG)
+var svjUQ = f("MetricNamespace", &iz9mJ, nil, nil, ks, &evjUQ)
+var sIUK7 = f("MetricName", &i36oG, nil, nil, ks, &eIUK7)
+var sN1xO = f("MetricDimensions", &iS2tE, &mS2tE, nil, kM, &eN1xO)
+var sGpAL = f("MetricStatisticRecommendation", &iI2E2, nil, nil, ks, &eGpAL)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sbWU4 = s(&ibWU4, &mbWU4, &t1, kT, &ebWU4)
+var shPc6 = f("Message", &i9iqi, nil, nil, ks, &ehPc6)
+var speB2 = s(&ipeB2, &mpeB2, &t4, kT, &epeB2)
+var sQMPn = f("Message", &i9iqi, nil, nil, ks, &eQMPn)
+var sitRR = s(&iitRR, &mitRR, nil, ke, &eitRR)
+var sY126 = f("ACCOUNT", &pUnit, nil, nil, kT, &eY126)
+var snfFK = s(&infFK, &mnfFK, nil, ke, &enfFK)
+var sHPti = f("ENABLED", &pUnit, nil, nil, kT, &eHPti)
+var sdzy0 = f("DISABLED", &pUnit, nil, nil, kT, &edzy0)
+var swXei = s(&iwXei, &mwXei, nil, ke, &ewXei)
+var sz5O1 = f("NotifyOnly", &pUnit, nil, nil, kT, &ez5O1)
+var siJqL = f("NotifyAndAdjust", &pUnit, nil, nil, kT, &eiJqL)
+var s8Nrp = s(&i8Nrp, &m8Nrp, &t2, kT, &e8Nrp)
+var smmiv = f("Message", &i9iqi, nil, nil, ks, &emmiv)
+var s92LB = s(&i92LB, &m92LB, nil, kL, &e92LB)
+var sZSIP = f("member", &i40B7, &m40B7, nil, kT, &eZSIP)
+var s6hQU = s(&i6hQU, &m6hQU, nil, ke, &e6hQU)
+var sOsTA = f("MICROSECOND", &pUnit, nil, nil, kT, &eOsTA)
+var sqLhf = f("MILLISECOND", &pUnit, nil, nil, kT, &eqLhf)
+var sJVy6 = f("SECOND", &pUnit, nil, nil, kT, &eJVy6)
+var sMWax = f("MINUTE", &pUnit, nil, nil, kT, &eMWax)
+var sPNzE = f("HOUR", &pUnit, nil, nil, kT, &ePNzE)
+var sKtce = f("DAY", &pUnit, nil, nil, kT, &eKtce)
+var sGrtC = f("WEEK", &pUnit, nil, nil, kT, &eGrtC)
+var s5lJG = s(&i5lJG, nil, nil, ki, &e5lJG)
+var sSn8e = s(&iSn8e, nil, nil, kz, &eSn8e)
+var sCsux = s(&iCsux, nil, nil, ks, &eCsux)
+var szv3o = s(&izv3o, nil, nil, ks, &ezv3o)
+var sqzAH = s(&iqzAH, nil, nil, ks, &eqzAH)
+var s5Wfe = s(&i5Wfe, &m5Wfe, nil, kT, &e5Wfe)
+var s1Dwy = f("ContextScope", &iJhGN, &mJhGN, nil, ke, &e1Dwy)
+var syHk3 = f("ContextScopeType", &iwCWg, nil, nil, ks, &eyHk3)
+var sn5yU = f("ContextId", &iqzAH, nil, nil, ks, &en5yU)
+var sKRZm = f("AdjustableAtLevel", &ia4Eo, &ma4Eo, nil, ke, &eKRZm)
+var sJhGN = s(&iJhGN, &mJhGN, nil, ke, &eJhGN)
+var swHtR = f("RESOURCE", &pUnit, nil, nil, kT, &ewHtR)
+var stt3H = f("ACCOUNT", &pUnit, nil, nil, kT, &ett3H)
+var swCWg = s(&iwCWg, nil, nil, ks, &ewCWg)
+var smQD4 = s(&imQD4, nil, nil, ks, &emQD4)
+var se7kM = s(&ie7kM, &me7kM, &t5, kT, &ee7kM)
+var spLzL = f("Message", &i9iqi, nil, nil, ks, &epLzL)
+var spANR = s(&ipANR, &mpANR, nil, kT, &epANR)
+var sJPN7 = f("QuotaCode", &izv3o, nil, nil, ks, &eJPN7)
+var sTSAu = f("QuotaName", &iTgEN, nil, nil, ks, &eTSAu)
+var supWY = s(&iupWY, &mupWY, nil, kL, &eupWY)
+var sCxZe = f("member", &ipANR, &mpANR, nil, kT, &eCxZe)
+var s36oG = s(&i36oG, nil, nil, ks, &e36oG)
+var sz9mJ = s(&iz9mJ, nil, nil, ks, &ez9mJ)
+var sTgEN = s(&iTgEN, nil, nil, ks, &eTgEN)
+var sRPeD = s(&iRPeD, &mRPeD, nil, kT, &eRPeD)
+var sUoDS = f("PeriodValue", &i5lJG, nil, nil, ki, &eUoDS)
+var srF62 = f("PeriodUnit", &i6hQU, &m6hQU, nil, ke, &erF62)
+var sYwTk = s(&iYwTk, nil, nil, ks, &eYwTk)
+var sBs2g = s(&iBs2g, &mBs2g, nil, kT, &eBs2g)
+var sD7JU = f("QuotaCode", &izv3o, nil, nil, ks, &eD7JU)
+var st5ku = f("ServiceCode", &iVWJv, nil, nil, ks, &et5ku)
+var stay5 = f("QuotaName", &iTgEN, nil, nil, ks, &etay5)
+var sArLk = f("Namespace", &iz9mJ, nil, nil, ks, &eArLk)
+var s4sso = f("Utilization", &ip3IA, nil, nil, kx, &e4sso)
+var sX2qJ = f("DefaultValue", &iTyG7, nil, nil, kx, &eX2qJ)
+var sEeut = f("AppliedValue", &iIXo3, nil, nil, kx, &eEeut)
+var shn95 = f("ServiceName", &inNyI, nil, nil, ks, &ehn95)
+var s4x0p = f("Adjustable", &iSn8e, nil, nil, kz, &e4x0p)
+var s84N1 = s(&i84N1, &m84N1, nil, kL, &e84N1)
+var seuoh = f("member", &iBs2g, &mBs2g, nil, kT, &eeuoh)
+var sRjZh = s(&iRjZh, nil, nil, kx, &eRjZh)
+var sFJLe = s(&iFJLe, nil, nil, ks, &eFJLe)
+var sCN5g = s(&iCN5g, nil, nil, ks, &eCN5g)
+var sO798 = s(&iO798, nil, nil, ks, &eO798)
+var surOo = s(&iurOo, nil, nil, ks, &eurOo)
+var suGTc = s(&iuGTc, &muGTc, nil, ke, &euGTc)
+var sFPMJ = f("PENDING", &pUnit, nil, nil, kT, &eFPMJ)
+var sYNQ7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eYNQ7)
+var s2ZgM = f("COMPLETED", &pUnit, nil, nil, kT, &e2ZgM)
+var sBevP = f("FAILED", &pUnit, nil, nil, kT, &eBevP)
+var svYdR = s(&ivYdR, &mvYdR, nil, kT, &evYdR)
+var sY69p = f("Id", &iq0Uy, nil, nil, ks, &eY69p)
+var sCfHY = f("RequestType", &iGwU3, &mGwU3, nil, ke, &eCfHY)
+var sB5Hm = f("CaseId", &iijCQ, nil, nil, ks, &eB5Hm)
+var sbXsk = f("ServiceCode", &iVWJv, nil, nil, ks, &ebXsk)
+var swcAJ = f("ServiceName", &inNyI, nil, nil, ks, &ewcAJ)
+var sFugo = f("QuotaCode", &izv3o, nil, nil, ks, &eFugo)
+var spZQx = f("QuotaName", &iTgEN, nil, nil, ks, &epZQx)
+var sBo5h = f("DesiredValue", &iRjZh, nil, nil, kx, &eBo5h)
+var sFfwm = f("Status", &iD7Yg, &mD7Yg, nil, ke, &eFfwm)
+var s8NH6 = f("Created", &iQBxG, nil, nil, kt, &e8NH6)
+var sy9FQ = f("LastUpdated", &iQBxG, nil, nil, kt, &ey9FQ)
+var s5yGr = f("Requester", &i2AgQ, nil, nil, ks, &e5yGr)
+var swrRl = f("QuotaArn", &iCsux, nil, nil, ks, &ewrRl)
+var sEMua = f("GlobalQuota", &iJjuX, nil, nil, kz, &eEMua)
+var spnc0 = f("Unit", &iYwTk, nil, nil, ks, &epnc0)
+var sjg7f = f("QuotaRequestedAtLevel", &i7Yel, &m7Yel, nil, ke, &ejg7f)
+var sSJ7P = f("QuotaContext", &i5Wfe, &m5Wfe, nil, kT, &eSJ7P)
+var sNm9r = s(&iNm9r, &mNm9r, nil, kL, &eNm9r)
+var sgE9q = f("member", &ivYdR, &mvYdR, nil, kT, &egE9q)
+var s2AgQ = s(&i2AgQ, nil, nil, ks, &e2AgQ)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var sD7Yg = s(&iD7Yg, &mD7Yg, nil, ke, &eD7Yg)
+var stwOc = f("PENDING", &pUnit, nil, nil, kT, &etwOc)
+var s1fl8 = f("CASE_OPENED", &pUnit, nil, nil, kT, &e1fl8)
+var skuuH = f("APPROVED", &pUnit, nil, nil, kT, &ekuuH)
+var sK2cU = f("DENIED", &pUnit, nil, nil, kT, &eK2cU)
+var sKZjC = f("CASE_CLOSED", &pUnit, nil, nil, kT, &eKZjC)
+var sk7qM = f("NOT_APPROVED", &pUnit, nil, nil, kT, &ek7qM)
+var sNkEW = f("INVALID_REQUEST", &pUnit, nil, nil, kT, &eNkEW)
+var sGwU3 = s(&iGwU3, &mGwU3, nil, ke, &eGwU3)
+var s12bl = f("AutomaticManagement", &pUnit, nil, nil, kT, &e12bl)
+var smHkZ = s(&imHkZ, &mmHkZ, &t2, kT, &emHkZ)
+var sr4tv = f("Message", &i9iqi, nil, nil, ks, &er4tv)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var sfXoh = s(&ifXoh, &mfXoh, &t6, kT, &efXoh)
+var sWK5v = f("Message", &i9iqi, nil, nil, ks, &eWK5v)
+var s64xC = s(&i64xC, &m64xC, nil, kT, &e64xC)
+var sPqW5 = f("ServiceCode", &iVWJv, nil, nil, ks, &ePqW5)
+var sYAkM = f("ServiceName", &inNyI, nil, nil, ks, &eYAkM)
+var sJFNZ = s(&iJFNZ, &mJFNZ, nil, kL, &eJFNZ)
+var sGiOY = f("member", &i64xC, &m64xC, nil, kT, &eGiOY)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var saD0K = s(&iaD0K, &maD0K, nil, kT, &eaD0K)
+var sVQNO = f("ServiceCode", &iVWJv, nil, nil, ks, &eVQNO)
+var sgHvG = f("ServiceName", &inNyI, nil, nil, ks, &egHvG)
+var sEJQ0 = f("QuotaArn", &iCsux, nil, nil, ks, &eEJQ0)
+var swrsN = f("QuotaCode", &izv3o, nil, nil, ks, &ewrsN)
+var sbZ2t = f("QuotaName", &iTgEN, nil, nil, ks, &ebZ2t)
+var s9fMN = f("Value", &iRjZh, nil, nil, kx, &e9fMN)
+var sH1mp = f("Unit", &iYwTk, nil, nil, ks, &eH1mp)
+var syNft = f("Adjustable", &iSn8e, nil, nil, kz, &eyNft)
+var snFJB = f("GlobalQuota", &iJjuX, nil, nil, kz, &enFJB)
+var sIeVR = f("UsageMetric", &iAUIG, &mAUIG, nil, kT, &eIeVR)
+var sFJ2d = f("Period", &iRPeD, &mRPeD, nil, kT, &eFJ2d)
+var sbS83 = f("ErrorReason", &iacjk, &macjk, nil, kT, &ebS83)
+var swoZK = f("QuotaAppliedAtLevel", &i7Yel, &m7Yel, nil, ke, &ewoZK)
+var shNmg = f("QuotaContext", &i5Wfe, &m5Wfe, nil, kT, &ehNmg)
+var sJSev = f("Description", &imQD4, nil, nil, ks, &eJSev)
+var sESHj = s(&iESHj, &mESHj, nil, kT, &eESHj)
+var sGoMV = f("ServiceCode", &iVWJv, nil, nil, ks, &eGoMV)
+var sm5zF = f("ServiceName", &inNyI, nil, nil, ks, &em5zF)
+var sBAJg = f("QuotaCode", &izv3o, nil, nil, ks, &eBAJg)
+var sFb1p = f("QuotaName", &iTgEN, nil, nil, ks, &eFb1p)
+var sa2ik = f("DesiredValue", &iRjZh, nil, nil, kx, &ea2ik)
+var suSzR = f("AwsRegion", &iWIKK, nil, nil, ks, &euSzR)
+var s30Xt = f("Unit", &iYwTk, nil, nil, ks, &e30Xt)
+var sM0L1 = f("GlobalQuota", &iJjuX, nil, nil, kz, &eM0L1)
+var sMrLO = s(&iMrLO, &mMrLO, nil, kL, &eMrLO)
+var s6nDx = f("member", &iESHj, &mESHj, nil, kT, &e6nDx)
+var sa1PX = s(&ia1PX, &ma1PX, nil, kL, &ea1PX)
+var s3AZL = f("member", &iaD0K, &maD0K, nil, kT, &e3AZL)
+var shWX4 = s(&ihWX4, &mhWX4, nil, ke, &ehWX4)
+var snSSf = f("ASSOCIATED", &pUnit, nil, nil, kT, &enSSf)
+var s47XG = f("DISASSOCIATED", &pUnit, nil, nil, kT, &e47XG)
+var slZJW = s(&ilZJW, &mlZJW, &t2, kT, &elZJW)
+var snWNy = f("Message", &i9iqi, nil, nil, ks, &enWNy)
+var sI2E2 = s(&iI2E2, nil, nil, ks, &eI2E2)
+var sUxKv = s(&iUxKv, nil, nil, kz, &eUxKv)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sC7qp = s(&iC7qp, &mC7qp, &t7, kT, &eC7qp)
+var sl2bm = f("Message", &i9iqi, nil, nil, ks, &el2bm)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sVdmC = s(&iVdmC, &mVdmC, &t4, kT, &eVdmC)
+var sJHdk = f("Message", &i9iqi, nil, nil, ks, &eJHdk)
+var srBxz = s(&irBxz, &mrBxz, &t8, kT, &erBxz)
+var suCcj = f("Message", &i9iqi, nil, nil, ks, &euCcj)
+var sMPOC = s(&iMPOC, &mMPOC, &t2, kT, &eMPOC)
+var s6tpU = f("Message", &i9iqi, nil, nil, ks, &e6tpU)
+var s2rrE = s(&i2rrE, nil, nil, ki, &e2rrE)
+var sp3IA = s(&ip3IA, nil, nil, kx, &ep3IA)
+var s73JV = s(&i73JV, nil, nil, kT, &e73JV)
+var sTWcb = s(&iTWcb, nil, nil, kT, &eTWcb)
+var ssDjm = s(&isDjm, &msDjm, nil, kT, &esDjm)
+var sXwxq = f("RequestId", &iq0Uy, nil, nil, ks, &eXwxq)
+var sG1W2 = s(&iG1W2, nil, nil, kT, &eG1W2)
+var s5flP = s(&i5flP, &m5flP, nil, kT, &e5flP)
+var sMTW4 = f("ServiceCode", &iVWJv, nil, nil, ks, &eMTW4)
+var sbSSR = f("QuotaCode", &izv3o, nil, nil, ks, &ebSSR)
+var sXgfX = f("AwsRegion", &iWIKK, nil, nil, ks, &eXgfX)
+var swmdZ = s(&iwmdZ, nil, nil, kT, &ewmdZ)
+var skMcd = s(&ikMcd, nil, nil, kT, &ekMcd)
+var sTCwM = s(&iTCwM, nil, nil, kT, &eTCwM)
+var snNWq = s(&inNWq, nil, nil, kT, &enNWq)
+var sSSvf = s(&iSSvf, &mSSvf, nil, kT, &eSSvf)
+var sB38M = f("ServiceQuotaTemplateAssociationStatus", &ihWX4, &mhWX4, nil, ke, &eB38M)
+var sgild = s(&igild, nil, nil, kT, &egild)
+var szMud = s(&izMud, &mzMud, nil, kT, &ezMud)
+var sJ1cY = f("OptInLevel", &iitRR, &mitRR, nil, ke, &eJ1cY)
+var sCacN = f("OptInType", &iwXei, &mwXei, nil, ke, &eCacN)
+var sDboN = f("NotificationArn", &i5dau, nil, nil, ks, &eDboN)
+var sMEcl = f("OptInStatus", &infFK, &mnfFK, nil, ke, &eMEcl)
+var sAGtW = f("ExclusionList", &ivYl7, &mvYl7, nil, kM, &eAGtW)
+var sYOcY = s(&iYOcY, &mYOcY, nil, kT, &eYOcY)
+var sUQ9N = f("ServiceCode", &iVWJv, nil, nil, ks, &eUQ9N)
+var stXTH = f("QuotaCode", &izv3o, nil, nil, ks, &etXTH)
+var syMpN = s(&iyMpN, &myMpN, nil, kT, &eyMpN)
+var siQmf = f("Quota", &iaD0K, &maD0K, nil, kT, &eiQmf)
+var s0cMA = s(&i0cMA, &m0cMA, nil, kT, &e0cMA)
+var sTjAF = f("ReportId", &iO798, nil, nil, ks, &eTjAF)
+var s30oo = f("NextToken", &iEW8R, nil, nil, ks, &e30oo)
+var sPOda = f("MaxResults", &iLQNb, nil, nil, ki, &ePOda)
+var swk9e = s(&iwk9e, &mwk9e, nil, kT, &ewk9e)
+var s2C4X = f("ReportId", &iO798, nil, nil, ks, &e2C4X)
+var suMvV = f("Status", &iuGTc, &muGTc, nil, ke, &euMvV)
+var sZ63O = f("GeneratedAt", &iQBxG, nil, nil, kt, &eZ63O)
+var s8hyw = f("TotalCount", &i2rrE, nil, nil, ki, &e8hyw)
+var sO8Hi = f("Quotas", &i84N1, &m84N1, nil, kL, &eO8Hi)
+var srYaY = f("NextToken", &iEW8R, nil, nil, ks, &erYaY)
+var s7aWC = f("ErrorCode", &iFJLe, nil, nil, ks, &e7aWC)
+var sbN42 = f("ErrorMessage", &iCN5g, nil, nil, ks, &ebN42)
+var s7e04 = s(&i7e04, &m7e04, nil, kT, &e7e04)
+var smBvW = f("RequestId", &iq0Uy, nil, nil, ks, &emBvW)
+var sKxzd = s(&iKxzd, &mKxzd, nil, kT, &eKxzd)
+var sNQax = f("RequestedQuota", &ivYdR, &mvYdR, nil, kT, &eNQax)
+var siRdE = s(&iiRdE, &miRdE, nil, kT, &eiRdE)
+var sEbWx = f("ServiceCode", &iVWJv, nil, nil, ks, &eEbWx)
+var scB8q = f("QuotaCode", &izv3o, nil, nil, ks, &ecB8q)
+var s1lzy = f("AwsRegion", &iWIKK, nil, nil, ks, &e1lzy)
+var s4HkV = s(&i4HkV, &m4HkV, nil, kT, &e4HkV)
+var sDZDo = f("ServiceQuotaIncreaseRequestInTemplate", &iESHj, &mESHj, nil, kT, &eDZDo)
+var sgrHe = s(&igrHe, &mgrHe, nil, kT, &egrHe)
+var sZRtY = f("ServiceCode", &iVWJv, nil, nil, ks, &eZRtY)
+var sICRG = f("QuotaCode", &izv3o, nil, nil, ks, &eICRG)
+var sdE28 = f("ContextId", &iqzAH, nil, nil, ks, &edE28)
+var s8ura = s(&i8ura, &m8ura, nil, kT, &e8ura)
+var sKQoy = f("Quota", &iaD0K, &maD0K, nil, kT, &eKQoy)
+var s4ezw = s(&i4ezw, &m4ezw, nil, kT, &e4ezw)
+var sktmP = f("ServiceCode", &iVWJv, nil, nil, ks, &ektmP)
+var sy15B = f("NextToken", &iEW8R, nil, nil, ks, &ey15B)
+var sex9c = f("MaxResults", &iXYwW, nil, nil, ki, &eex9c)
+var stJXF = s(&itJXF, &mtJXF, nil, kT, &etJXF)
+var svGld = f("NextToken", &iEW8R, nil, nil, ks, &evGld)
+var sRwNg = f("Quotas", &ia1PX, &ma1PX, nil, kL, &eRwNg)
+var s06Bo = s(&i06Bo, &m06Bo, nil, kT, &e06Bo)
+var saudO = f("ServiceCode", &iVWJv, nil, nil, ks, &eaudO)
+var sR4X5 = f("QuotaCode", &izv3o, nil, nil, ks, &eR4X5)
+var sxCXM = f("Status", &iD7Yg, &mD7Yg, nil, ke, &exCXM)
+var szZYm = f("NextToken", &iEW8R, nil, nil, ks, &ezZYm)
+var sJgsY = f("MaxResults", &iXYwW, nil, nil, ki, &eJgsY)
+var spd2l = f("QuotaRequestedAtLevel", &i7Yel, &m7Yel, nil, ke, &epd2l)
+var sVz0p = s(&iVz0p, &mVz0p, nil, kT, &eVz0p)
+var s7lkq = f("NextToken", &iEW8R, nil, nil, ks, &e7lkq)
+var sYki0 = f("RequestedQuotas", &iNm9r, &mNm9r, nil, kL, &eYki0)
+var szk15 = s(&izk15, &mzk15, nil, kT, &ezk15)
+var stuSD = f("ServiceCode", &iVWJv, nil, nil, ks, &etuSD)
+var sg0Uh = f("Status", &iD7Yg, &mD7Yg, nil, ke, &eg0Uh)
+var sG0Nx = f("NextToken", &iEW8R, nil, nil, ks, &eG0Nx)
+var sBhwP = f("MaxResults", &iXYwW, nil, nil, ki, &eBhwP)
+var sE0tB = f("QuotaRequestedAtLevel", &i7Yel, &m7Yel, nil, ke, &eE0tB)
+var s4Vml = s(&i4Vml, &m4Vml, nil, kT, &e4Vml)
+var syyxc = f("NextToken", &iEW8R, nil, nil, ks, &eyyxc)
+var sG8Kt = f("RequestedQuotas", &iNm9r, &mNm9r, nil, kL, &eG8Kt)
+var s6CIg = s(&i6CIg, &m6CIg, nil, kT, &e6CIg)
+var sjQHs = f("ServiceCode", &iVWJv, nil, nil, ks, &ejQHs)
+var sAL6s = f("AwsRegion", &iWIKK, nil, nil, ks, &eAL6s)
+var sIQiH = f("NextToken", &iEW8R, nil, nil, ks, &eIQiH)
+var suUkH = f("MaxResults", &iXYwW, nil, nil, ki, &euUkH)
+var sFqrO = s(&iFqrO, &mFqrO, nil, kT, &eFqrO)
+var sE6Jk = f("ServiceQuotaIncreaseRequestInTemplateList", &iMrLO, &mMrLO, nil, kL, &eE6Jk)
+var s3AeX = f("NextToken", &iEW8R, nil, nil, ks, &e3AeX)
+var sQ5Ak = s(&iQ5Ak, &mQ5Ak, nil, kT, &eQ5Ak)
+var sdrmd = f("ServiceCode", &iVWJv, nil, nil, ks, &edrmd)
+var s1nWK = f("NextToken", &iEW8R, nil, nil, ks, &e1nWK)
+var sXo1h = f("MaxResults", &iXYwW, nil, nil, ki, &eXo1h)
+var s65Hj = f("QuotaCode", &izv3o, nil, nil, ks, &e65Hj)
+var sslMm = f("QuotaAppliedAtLevel", &i7Yel, &m7Yel, nil, ke, &eslMm)
+var s8dx0 = s(&i8dx0, &m8dx0, nil, kT, &e8dx0)
+var s62Tb = f("NextToken", &iEW8R, nil, nil, ks, &e62Tb)
+var sjTR6 = f("Quotas", &ia1PX, &ma1PX, nil, kL, &ejTR6)
+var s6Jrf = s(&i6Jrf, &m6Jrf, nil, kT, &e6Jrf)
+var sgfaI = f("NextToken", &iEW8R, nil, nil, ks, &egfaI)
+var sTaD5 = f("MaxResults", &iXYwW, nil, nil, ki, &eTaD5)
+var shHbt = s(&ihHbt, &mhHbt, nil, kT, &ehHbt)
+var sFC8d = f("NextToken", &iEW8R, nil, nil, ks, &eFC8d)
+var sOHua = f("Services", &iJFNZ, &mJFNZ, nil, kL, &eOHua)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i92LB, &m92LB, nil, kL, &eXaSM)
+var s1itN = s(&i1itN, &m1itN, nil, kT, &e1itN)
+var sEcmZ = f("QuotaCode", &izv3o, nil, nil, ks, &eEcmZ)
+var sswKh = f("ServiceCode", &iVWJv, nil, nil, ks, &eswKh)
+var sV0dt = f("AwsRegion", &iWIKK, nil, nil, ks, &eV0dt)
+var sgyql = f("DesiredValue", &iRjZh, nil, nil, kx, &egyql)
+var shPHc = s(&ihPHc, &mhPHc, nil, kT, &ehPHc)
+var spSg2 = f("ServiceQuotaIncreaseRequestInTemplate", &iESHj, &mESHj, nil, kT, &epSg2)
+var syjMy = s(&iyjMy, &myjMy, nil, kT, &eyjMy)
+var sFDOs = f("ServiceCode", &iVWJv, nil, nil, ks, &eFDOs)
+var sg441 = f("QuotaCode", &izv3o, nil, nil, ks, &eg441)
+var sQ65l = f("DesiredValue", &iRjZh, nil, nil, kx, &eQ65l)
+var sa22o = f("ContextId", &iqzAH, nil, nil, ks, &ea22o)
+var sW1pu = f("SupportCaseAllowed", &iUxKv, nil, nil, kz, &eW1pu)
+var svHLc = s(&ivHLc, &mvHLc, nil, kT, &evHLc)
+var sOFjc = f("RequestedQuota", &ivYdR, &mvYdR, nil, kT, &eOFjc)
+var seeUy = s(&ieeUy, &meeUy, nil, kT, &eeeUy)
+var sIt4K = f("OptInLevel", &iitRR, &mitRR, nil, ke, &eIt4K)
+var soYoV = f("OptInType", &iwXei, &mwXei, nil, ke, &eoYoV)
+var sMecJ = f("NotificationArn", &i5dau, nil, nil, ks, &eMecJ)
+var sxkoT = f("ExclusionList", &inbYH, &mnbYH, nil, kM, &exkoT)
+var sQIDv = s(&iQIDv, nil, nil, kT, &eQIDv)
+var sKxph = s(&iKxph, nil, nil, kT, &eKxph)
+var sn2iT = s(&in2iT, &mn2iT, nil, kT, &en2iT)
+var sUvEt = f("ReportId", &iO798, nil, nil, ks, &eUvEt)
+var siEMt = f("Status", &iuGTc, &muGTc, nil, ke, &eiEMt)
+var sdsqe = f("Message", &iurOo, nil, nil, ks, &edsqe)
+var sZOb5 = s(&iZOb5, nil, nil, kT, &eZOb5)
+var sxgw9 = s(&ixgw9, nil, nil, kT, &exgw9)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &iHoIE, &mHoIE, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &i7ZOo, &m7ZOo, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sG27J = s(&iG27J, &mG27J, nil, kT, &eG27J)
+var sqp5K = f("OptInType", &iwXei, &mwXei, nil, ke, &eqp5K)
+var suZ19 = f("NotificationArn", &i5dau, nil, nil, ks, &euZ19)
+var sor6L = f("ExclusionList", &inbYH, &mnbYH, nil, kM, &eor6L)
+var sQ3G2 = s(&iQ3G2, nil, nil, kT, &eQ3G2)
+
+var AssociateServiceQuotaTemplate = &sibda
+
+var CreateSupportCase = &swP0X
+
+var DeleteServiceQuotaIncreaseRequestFromTemplate = &s6Yh8
+
+var DisassociateServiceQuotaTemplate = &sBMoL
+
+var GetAssociationForServiceQuotaTemplate = &sLgLp
+
+var GetAutoManagementConfiguration = &sNGsh
+
+var GetAWSDefaultServiceQuota = &sDetw
+
+var GetQuotaUtilizationReport = &sJQRg
+
+var GetRequestedServiceQuotaChange = &sMXUu
+
+var GetServiceQuota = &sHNZa
+
+var GetServiceQuotaIncreaseRequestFromTemplate = &sVczz
+
+var ListAWSDefaultServiceQuotas = &snvNI
+
+var ListRequestedServiceQuotaChangeHistory = &su14O
+
+var ListRequestedServiceQuotaChangeHistoryByQuota = &s7FQm
+
+var ListServiceQuotaIncreaseRequestsInTemplate = &szDgv
+
+var ListServiceQuotas = &sjhNy
+
+var ListServices = &sJ36r
+
+var ListTagsForResource = &sM9Sf
+
+var PutServiceQuotaIncreaseRequestIntoTemplate = &sCcSm
+
+var RequestServiceQuotaIncrease = &syIM8
+
+var StartAutoManagement = &s19SV
+
+var StartQuotaUtilizationReport = &sW5HW
+
+var StopAutoManagement = &sfLq7
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAutoManagement = &s3fOc
+
+var _ServiceQuotasV20190624 = &snHxp
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AdjustableAtLevelEnum = &sa4Eo
+var AdjustableAtLevelEnum_ACCOUNT = &s6JYE
+var AdjustableAtLevelEnum_PER_RESOURCE = &swZJG
+var AdjustableAtLevelEnum_ALL = &sA1OT
+
+var _AmazonResourceName = &s5dau
+
+var AppliedLevelEnum = &s7Yel
+var AppliedLevelEnum_ACCOUNT = &sqmdz
+var AppliedLevelEnum_RESOURCE = &sqJCf
+var AppliedLevelEnum_ALL = &snbuu
+
+var _AppliedValue = &sIXo3
+
+var _AwsRegion = &sWIKK
+
+var AWSServiceAccessNotEnabledException = &srIEJ
+var AWSServiceAccessNotEnabledException_Message = &ssTrm
+
+var _CustomerServiceEngagementId = &sijCQ
+
+var _DateTime = &sQBxG
+
+var _DefaultValue = &sTyG7
+
+var DependencyAccessDeniedException = &so8dw
+var DependencyAccessDeniedException_Message = &sY8Lv
+
+var ErrorCode = &sqfQd
+var ErrorCode_DEPENDENCY_ACCESS_DENIED_ERROR = &sejdz
+var ErrorCode_DEPENDENCY_THROTTLING_ERROR = &sn8Ll
+var ErrorCode_DEPENDENCY_SERVICE_ERROR = &sYMhT
+var ErrorCode_SERVICE_QUOTA_NOT_AVAILABLE_ERROR = &sfFug
+
+var _ErrorMessage = &suPT3
+
+var ErrorReason = &sacjk
+var ErrorReason_ErrorCode = &sOUCS
+var ErrorReason_ErrorMessage = &sFSQm
+
+var _ExceptionMessage = &s9iqi
+
+var _ExcludedLimit = &s54IL
+
+var _ExcludedQuotaList = &sBsOv
+var _ExcludedQuotaList_member = &sBKdv
+
+var _ExcludedService = &sEXd0
+
+var _ExclusionList = &snbYH
+var _ExclusionList_key = &swppr
+var _ExclusionList_value = &smtmM
+
+var _ExclusionQuotaList = &svYl7
+var _ExclusionQuotaList_key = &smWzT
+var _ExclusionQuotaList_value = &sKaSR
+
+var _GlobalQuota = &sJjuX
+
+var IllegalArgumentException = &szPgR
+var IllegalArgumentException_Message = &sbXn6
+
+var _InputTagKeys = &s7ZOo
+var _InputTagKeys_member = &snZS4
+
+var _InputTags = &sHoIE
+var _InputTags_member = &sAYzv
+
+var InvalidPaginationTokenException = &skE7r
+var InvalidPaginationTokenException_Message = &sbI08
+
+var InvalidResourceStateException = &swoc1
+var InvalidResourceStateException_Message = &snS9u
+
+var _MaxResults = &sXYwW
+
+var _MaxResultsUtilization = &sLQNb
+
+var _MetricDimensionName = &szTEd
+
+var _MetricDimensionsMapDefinition = &sS2tE
+var _MetricDimensionsMapDefinition_key = &sRVQy
+var _MetricDimensionsMapDefinition_value = &sAyVk
+
+var _MetricDimensionValue = &skYDH
+
+var MetricInfo = &sAUIG
+var MetricInfo_MetricNamespace = &svjUQ
+var MetricInfo_MetricName = &sIUK7
+var MetricInfo_MetricDimensions = &sN1xO
+var MetricInfo_MetricStatisticRecommendation = &sGpAL
+
+var _NextToken = &sEW8R
+
+var NoAvailableOrganizationException = &sbWU4
+var NoAvailableOrganizationException_Message = &shPc6
+
+var NoSuchResourceException = &speB2
+var NoSuchResourceException_Message = &sQMPn
+
+var OptInLevel = &sitRR
+var OptInLevel_ACCOUNT = &sY126
+
+var OptInStatus = &snfFK
+var OptInStatus_ENABLED = &sHPti
+var OptInStatus_DISABLED = &sdzy0
+
+var OptInType = &swXei
+var OptInType_NotifyOnly = &sz5O1
+var OptInType_NotifyAndAdjust = &siJqL
+
+var OrganizationNotInAllFeaturesModeException = &s8Nrp
+var OrganizationNotInAllFeaturesModeException_Message = &smmiv
+
+var _OutputTags = &s92LB
+var _OutputTags_member = &sZSIP
+
+var PeriodUnit = &s6hQU
+var PeriodUnit_MICROSECOND = &sOsTA
+var PeriodUnit_MILLISECOND = &sqLhf
+var PeriodUnit_SECOND = &sJVy6
+var PeriodUnit_MINUTE = &sMWax
+var PeriodUnit_HOUR = &sPNzE
+var PeriodUnit_DAY = &sKtce
+var PeriodUnit_WEEK = &sGrtC
+
+var _PeriodValue = &s5lJG
+
+var _QuotaAdjustable = &sSn8e
+
+var _QuotaArn = &sCsux
+
+var _QuotaCode = &szv3o
+
+var _QuotaContextId = &sqzAH
+
+var QuotaContextInfo = &s5Wfe
+var QuotaContextInfo_ContextScope = &s1Dwy
+var QuotaContextInfo_ContextScopeType = &syHk3
+var QuotaContextInfo_ContextId = &sn5yU
+var QuotaContextInfo_AdjustableAtLevel = &sKRZm
+
+var QuotaContextScope = &sJhGN
+var QuotaContextScope_RESOURCE = &swHtR
+var QuotaContextScope_ACCOUNT = &stt3H
+
+var _QuotaContextScopeType = &swCWg
+
+var _QuotaDescription = &smQD4
+
+var QuotaExceededException = &se7kM
+var QuotaExceededException_Message = &spLzL
+
+var QuotaInfo = &spANR
+var QuotaInfo_QuotaCode = &sJPN7
+var QuotaInfo_QuotaName = &sTSAu
+
+var _QuotaInfoList = &supWY
+var _QuotaInfoList_member = &sCxZe
+
+var _QuotaMetricName = &s36oG
+
+var _QuotaMetricNamespace = &sz9mJ
+
+var _QuotaName = &sTgEN
+
+var QuotaPeriod = &sRPeD
+var QuotaPeriod_PeriodValue = &sUoDS
+var QuotaPeriod_PeriodUnit = &srF62
+
+var _QuotaUnit = &sYwTk
+
+var QuotaUtilizationInfo = &sBs2g
+var QuotaUtilizationInfo_QuotaCode = &sD7JU
+var QuotaUtilizationInfo_ServiceCode = &st5ku
+var QuotaUtilizationInfo_QuotaName = &stay5
+var QuotaUtilizationInfo_Namespace = &sArLk
+var QuotaUtilizationInfo_Utilization = &s4sso
+var QuotaUtilizationInfo_DefaultValue = &sX2qJ
+var QuotaUtilizationInfo_AppliedValue = &sEeut
+var QuotaUtilizationInfo_ServiceName = &shn95
+var QuotaUtilizationInfo_Adjustable = &s4x0p
+
+var _QuotaUtilizationInfoList = &s84N1
+var _QuotaUtilizationInfoList_member = &seuoh
+
+var _QuotaValue = &sRjZh
+
+var _ReportErrorCode = &sFJLe
+
+var _ReportErrorMessage = &sCN5g
+
+var _ReportId = &sO798
+
+var _ReportMessage = &surOo
+
+var ReportStatus = &suGTc
+var ReportStatus_PENDING = &sFPMJ
+var ReportStatus_IN_PROGRESS = &sYNQ7
+var ReportStatus_COMPLETED = &s2ZgM
+var ReportStatus_FAILED = &sBevP
+
+var RequestedServiceQuotaChange = &svYdR
+var RequestedServiceQuotaChange_Id = &sY69p
+var RequestedServiceQuotaChange_RequestType = &sCfHY
+var RequestedServiceQuotaChange_CaseId = &sB5Hm
+var RequestedServiceQuotaChange_ServiceCode = &sbXsk
+var RequestedServiceQuotaChange_ServiceName = &swcAJ
+var RequestedServiceQuotaChange_QuotaCode = &sFugo
+var RequestedServiceQuotaChange_QuotaName = &spZQx
+var RequestedServiceQuotaChange_DesiredValue = &sBo5h
+var RequestedServiceQuotaChange_Status = &sFfwm
+var RequestedServiceQuotaChange_Created = &s8NH6
+var RequestedServiceQuotaChange_LastUpdated = &sy9FQ
+var RequestedServiceQuotaChange_Requester = &s5yGr
+var RequestedServiceQuotaChange_QuotaArn = &swrRl
+var RequestedServiceQuotaChange_GlobalQuota = &sEMua
+var RequestedServiceQuotaChange_Unit = &spnc0
+var RequestedServiceQuotaChange_QuotaRequestedAtLevel = &sjg7f
+var RequestedServiceQuotaChange_QuotaContext = &sSJ7P
+
+var _RequestedServiceQuotaChangeHistoryListDefinition = &sNm9r
+var _RequestedServiceQuotaChangeHistoryListDefinition_member = &sgE9q
+
+var _Requester = &s2AgQ
+
+var _RequestId = &sq0Uy
+
+var RequestStatus = &sD7Yg
+var RequestStatus_PENDING = &stwOc
+var RequestStatus_CASE_OPENED = &s1fl8
+var RequestStatus_APPROVED = &skuuH
+var RequestStatus_DENIED = &sK2cU
+var RequestStatus_CASE_CLOSED = &sKZjC
+var RequestStatus_NOT_APPROVED = &sk7qM
+var RequestStatus_INVALID_REQUEST = &sNkEW
+
+var RequestType = &sGwU3
+var RequestType_AutomaticManagement = &s12bl
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var _ServiceCode = &sVWJv
+
+var ServiceException = &sfXoh
+var ServiceException_Message = &sWK5v
+
+var ServiceInfo = &s64xC
+var ServiceInfo_ServiceCode = &sPqW5
+var ServiceInfo_ServiceName = &sYAkM
+
+var _ServiceInfoListDefinition = &sJFNZ
+var _ServiceInfoListDefinition_member = &sGiOY
+
+var _ServiceName = &snNyI
+
+var ServiceQuota = &saD0K
+var ServiceQuota_ServiceCode = &sVQNO
+var ServiceQuota_ServiceName = &sgHvG
+var ServiceQuota_QuotaArn = &sEJQ0
+var ServiceQuota_QuotaCode = &swrsN
+var ServiceQuota_QuotaName = &sbZ2t
+var ServiceQuota_Value = &s9fMN
+var ServiceQuota_Unit = &sH1mp
+var ServiceQuota_Adjustable = &syNft
+var ServiceQuota_GlobalQuota = &snFJB
+var ServiceQuota_UsageMetric = &sIeVR
+var ServiceQuota_Period = &sFJ2d
+var ServiceQuota_ErrorReason = &sbS83
+var ServiceQuota_QuotaAppliedAtLevel = &swoZK
+var ServiceQuota_QuotaContext = &shNmg
+var ServiceQuota_Description = &sJSev
+
+var ServiceQuotaIncreaseRequestInTemplate = &sESHj
+var ServiceQuotaIncreaseRequestInTemplate_ServiceCode = &sGoMV
+var ServiceQuotaIncreaseRequestInTemplate_ServiceName = &sm5zF
+var ServiceQuotaIncreaseRequestInTemplate_QuotaCode = &sBAJg
+var ServiceQuotaIncreaseRequestInTemplate_QuotaName = &sFb1p
+var ServiceQuotaIncreaseRequestInTemplate_DesiredValue = &sa2ik
+var ServiceQuotaIncreaseRequestInTemplate_AwsRegion = &suSzR
+var ServiceQuotaIncreaseRequestInTemplate_Unit = &s30Xt
+var ServiceQuotaIncreaseRequestInTemplate_GlobalQuota = &sM0L1
+
+var _ServiceQuotaIncreaseRequestInTemplateList = &sMrLO
+var _ServiceQuotaIncreaseRequestInTemplateList_member = &s6nDx
+
+var _ServiceQuotaListDefinition = &sa1PX
+var _ServiceQuotaListDefinition_member = &s3AZL
+
+var ServiceQuotaTemplateAssociationStatus = &shWX4
+var ServiceQuotaTemplateAssociationStatus_ASSOCIATED = &snSSf
+var ServiceQuotaTemplateAssociationStatus_DISASSOCIATED = &s47XG
+
+var ServiceQuotaTemplateNotInUseException = &slZJW
+var ServiceQuotaTemplateNotInUseException_Message = &snWNy
+
+var _Statistic = &sI2E2
+
+var _SupportCaseAllowed = &sUxKv
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var TagPolicyViolationException = &sC7qp
+var TagPolicyViolationException_Message = &sl2bm
+
+var _TagValue = &sH8rv
+
+var TemplatesNotAvailableInRegionException = &sVdmC
+var TemplatesNotAvailableInRegionException_Message = &sJHdk
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+
+var _TotalCount = &s2rrE
+
+var _UtilizationPct = &sp3IA
+
+var AssociateServiceQuotaTemplateRequest = &s73JV
+
+var AssociateServiceQuotaTemplateResponse = &sTWcb
+
+var CreateSupportCaseRequest = &ssDjm
+var CreateSupportCaseRequest_RequestId = &sXwxq
+
+var CreateSupportCaseResponse = &sG1W2
+
+var DeleteServiceQuotaIncreaseRequestFromTemplateRequest = &s5flP
+var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode = &sMTW4
+var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode = &sbSSR
+var DeleteServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion = &sXgfX
+
+var DeleteServiceQuotaIncreaseRequestFromTemplateResponse = &swmdZ
+
+var DisassociateServiceQuotaTemplateRequest = &skMcd
+
+var DisassociateServiceQuotaTemplateResponse = &sTCwM
+
+var GetAssociationForServiceQuotaTemplateRequest = &snNWq
+
+var GetAssociationForServiceQuotaTemplateResponse = &sSSvf
+var GetAssociationForServiceQuotaTemplateResponse_ServiceQuotaTemplateAssociationStatus = &sB38M
+
+var GetAutoManagementConfigurationRequest = &sgild
+
+var GetAutoManagementConfigurationResponse = &szMud
+var GetAutoManagementConfigurationResponse_OptInLevel = &sJ1cY
+var GetAutoManagementConfigurationResponse_OptInType = &sCacN
+var GetAutoManagementConfigurationResponse_NotificationArn = &sDboN
+var GetAutoManagementConfigurationResponse_OptInStatus = &sMEcl
+var GetAutoManagementConfigurationResponse_ExclusionList = &sAGtW
+
+var GetAWSDefaultServiceQuotaRequest = &sYOcY
+var GetAWSDefaultServiceQuotaRequest_ServiceCode = &sUQ9N
+var GetAWSDefaultServiceQuotaRequest_QuotaCode = &stXTH
+
+var GetAWSDefaultServiceQuotaResponse = &syMpN
+var GetAWSDefaultServiceQuotaResponse_Quota = &siQmf
+
+var GetQuotaUtilizationReportRequest = &s0cMA
+var GetQuotaUtilizationReportRequest_ReportId = &sTjAF
+var GetQuotaUtilizationReportRequest_NextToken = &s30oo
+var GetQuotaUtilizationReportRequest_MaxResults = &sPOda
+
+var GetQuotaUtilizationReportResponse = &swk9e
+var GetQuotaUtilizationReportResponse_ReportId = &s2C4X
+var GetQuotaUtilizationReportResponse_Status = &suMvV
+var GetQuotaUtilizationReportResponse_GeneratedAt = &sZ63O
+var GetQuotaUtilizationReportResponse_TotalCount = &s8hyw
+var GetQuotaUtilizationReportResponse_Quotas = &sO8Hi
+var GetQuotaUtilizationReportResponse_NextToken = &srYaY
+var GetQuotaUtilizationReportResponse_ErrorCode = &s7aWC
+var GetQuotaUtilizationReportResponse_ErrorMessage = &sbN42
+
+var GetRequestedServiceQuotaChangeRequest = &s7e04
+var GetRequestedServiceQuotaChangeRequest_RequestId = &smBvW
+
+var GetRequestedServiceQuotaChangeResponse = &sKxzd
+var GetRequestedServiceQuotaChangeResponse_RequestedQuota = &sNQax
+
+var GetServiceQuotaIncreaseRequestFromTemplateRequest = &siRdE
+var GetServiceQuotaIncreaseRequestFromTemplateRequest_ServiceCode = &sEbWx
+var GetServiceQuotaIncreaseRequestFromTemplateRequest_QuotaCode = &scB8q
+var GetServiceQuotaIncreaseRequestFromTemplateRequest_AwsRegion = &s1lzy
+
+var GetServiceQuotaIncreaseRequestFromTemplateResponse = &s4HkV
+var GetServiceQuotaIncreaseRequestFromTemplateResponse_ServiceQuotaIncreaseRequestInTemplate = &sDZDo
+
+var GetServiceQuotaRequest = &sgrHe
+var GetServiceQuotaRequest_ServiceCode = &sZRtY
+var GetServiceQuotaRequest_QuotaCode = &sICRG
+var GetServiceQuotaRequest_ContextId = &sdE28
+
+var GetServiceQuotaResponse = &s8ura
+var GetServiceQuotaResponse_Quota = &sKQoy
+
+var ListAWSDefaultServiceQuotasRequest = &s4ezw
+var ListAWSDefaultServiceQuotasRequest_ServiceCode = &sktmP
+var ListAWSDefaultServiceQuotasRequest_NextToken = &sy15B
+var ListAWSDefaultServiceQuotasRequest_MaxResults = &sex9c
+
+var ListAWSDefaultServiceQuotasResponse = &stJXF
+var ListAWSDefaultServiceQuotasResponse_NextToken = &svGld
+var ListAWSDefaultServiceQuotasResponse_Quotas = &sRwNg
+
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest = &s06Bo
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_ServiceCode = &saudO
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaCode = &sR4X5
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_Status = &sxCXM
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_NextToken = &szZYm
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_MaxResults = &sJgsY
+var ListRequestedServiceQuotaChangeHistoryByQuotaRequest_QuotaRequestedAtLevel = &spd2l
+
+var ListRequestedServiceQuotaChangeHistoryByQuotaResponse = &sVz0p
+var ListRequestedServiceQuotaChangeHistoryByQuotaResponse_NextToken = &s7lkq
+var ListRequestedServiceQuotaChangeHistoryByQuotaResponse_RequestedQuotas = &sYki0
+
+var ListRequestedServiceQuotaChangeHistoryRequest = &szk15
+var ListRequestedServiceQuotaChangeHistoryRequest_ServiceCode = &stuSD
+var ListRequestedServiceQuotaChangeHistoryRequest_Status = &sg0Uh
+var ListRequestedServiceQuotaChangeHistoryRequest_NextToken = &sG0Nx
+var ListRequestedServiceQuotaChangeHistoryRequest_MaxResults = &sBhwP
+var ListRequestedServiceQuotaChangeHistoryRequest_QuotaRequestedAtLevel = &sE0tB
+
+var ListRequestedServiceQuotaChangeHistoryResponse = &s4Vml
+var ListRequestedServiceQuotaChangeHistoryResponse_NextToken = &syyxc
+var ListRequestedServiceQuotaChangeHistoryResponse_RequestedQuotas = &sG8Kt
+
+var ListServiceQuotaIncreaseRequestsInTemplateRequest = &s6CIg
+var ListServiceQuotaIncreaseRequestsInTemplateRequest_ServiceCode = &sjQHs
+var ListServiceQuotaIncreaseRequestsInTemplateRequest_AwsRegion = &sAL6s
+var ListServiceQuotaIncreaseRequestsInTemplateRequest_NextToken = &sIQiH
+var ListServiceQuotaIncreaseRequestsInTemplateRequest_MaxResults = &suUkH
+
+var ListServiceQuotaIncreaseRequestsInTemplateResponse = &sFqrO
+var ListServiceQuotaIncreaseRequestsInTemplateResponse_ServiceQuotaIncreaseRequestInTemplateList = &sE6Jk
+var ListServiceQuotaIncreaseRequestsInTemplateResponse_NextToken = &s3AeX
+
+var ListServiceQuotasRequest = &sQ5Ak
+var ListServiceQuotasRequest_ServiceCode = &sdrmd
+var ListServiceQuotasRequest_NextToken = &s1nWK
+var ListServiceQuotasRequest_MaxResults = &sXo1h
+var ListServiceQuotasRequest_QuotaCode = &s65Hj
+var ListServiceQuotasRequest_QuotaAppliedAtLevel = &sslMm
+
+var ListServiceQuotasResponse = &s8dx0
+var ListServiceQuotasResponse_NextToken = &s62Tb
+var ListServiceQuotasResponse_Quotas = &sjTR6
+
+var ListServicesRequest = &s6Jrf
+var ListServicesRequest_NextToken = &sgfaI
+var ListServicesRequest_MaxResults = &sTaD5
+
+var ListServicesResponse = &shHbt
+var ListServicesResponse_NextToken = &sFC8d
+var ListServicesResponse_Services = &sOHua
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutServiceQuotaIncreaseRequestIntoTemplateRequest = &s1itN
+var PutServiceQuotaIncreaseRequestIntoTemplateRequest_QuotaCode = &sEcmZ
+var PutServiceQuotaIncreaseRequestIntoTemplateRequest_ServiceCode = &sswKh
+var PutServiceQuotaIncreaseRequestIntoTemplateRequest_AwsRegion = &sV0dt
+var PutServiceQuotaIncreaseRequestIntoTemplateRequest_DesiredValue = &sgyql
+
+var PutServiceQuotaIncreaseRequestIntoTemplateResponse = &shPHc
+var PutServiceQuotaIncreaseRequestIntoTemplateResponse_ServiceQuotaIncreaseRequestInTemplate = &spSg2
+
+var RequestServiceQuotaIncreaseRequest = &syjMy
+var RequestServiceQuotaIncreaseRequest_ServiceCode = &sFDOs
+var RequestServiceQuotaIncreaseRequest_QuotaCode = &sg441
+var RequestServiceQuotaIncreaseRequest_DesiredValue = &sQ65l
+var RequestServiceQuotaIncreaseRequest_ContextId = &sa22o
+var RequestServiceQuotaIncreaseRequest_SupportCaseAllowed = &sW1pu
+
+var RequestServiceQuotaIncreaseResponse = &svHLc
+var RequestServiceQuotaIncreaseResponse_RequestedQuota = &sOFjc
+
+var StartAutoManagementRequest = &seeUy
+var StartAutoManagementRequest_OptInLevel = &sIt4K
+var StartAutoManagementRequest_OptInType = &soYoV
+var StartAutoManagementRequest_NotificationArn = &sMecJ
+var StartAutoManagementRequest_ExclusionList = &sxkoT
+
+var StartAutoManagementResponse = &sQIDv
+
+var StartQuotaUtilizationReportRequest = &sKxph
+
+var StartQuotaUtilizationReportResponse = &sn2iT
+var StartQuotaUtilizationReportResponse_ReportId = &sUvEt
+var StartQuotaUtilizationReportResponse_Status = &siEMt
+var StartQuotaUtilizationReportResponse_Message = &sdsqe
+
+var StopAutoManagementRequest = &sZOb5
+
+var StopAutoManagementResponse = &sxgw9
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAutoManagementRequest = &sG27J
+var UpdateAutoManagementRequest_OptInType = &sqp5K
+var UpdateAutoManagementRequest_NotificationArn = &suZ19
+var UpdateAutoManagementRequest_ExclusionList = &sor6L
+
+var UpdateAutoManagementResponse = &sQ3G2
+
+var ServiceQuotasV20190624 = &smithy.ServiceSchema{Schema: &snHxp, Version: "2019-06-24"}

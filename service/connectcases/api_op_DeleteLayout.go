@@ -5,11 +5,12 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes a layout from a cases template. You can delete up to 100 layouts per
+// Deletes a layout from a Cases template. You can delete up to 100 layouts per
 // domain.
 //
 // After a layout is deleted:
@@ -47,6 +48,10 @@ type DeleteLayoutInput struct {
 	// This member is required.
 	LayoutId *string
 
+	// Specifies how to read layoutId . To identify the layout by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -59,6 +64,9 @@ func (v *DeleteLayoutInput) Serialize(s smithy.ShapeSerializer) {
 func (v *DeleteLayoutInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.DeleteLayoutRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteLayoutRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.LayoutId != nil {
 		s.WriteString(schemas.DeleteLayoutRequest_layoutId, *v.LayoutId)

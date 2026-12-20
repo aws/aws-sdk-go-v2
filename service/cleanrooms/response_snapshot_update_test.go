@@ -1121,6 +1121,7 @@ func TestUpdateResponseSnapshot_CreateConfiguredTable(t *testing.T) {
 					DatabaseName: ptr.String("__DatabaseName__"),
 				},
 			},
+			TableType:  types.TableReferenceType("GLUE"),
 			CreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AnalysisRuleTypes: []types.ConfiguredTableAnalysisRuleType{
@@ -1785,8 +1786,9 @@ func TestUpdateResponseSnapshot_CreateMembership(t *testing.T) {
 			DefaultJobResultConfiguration: &types.MembershipProtectedJobResultConfiguration{
 				OutputConfiguration: &types.MembershipProtectedJobOutputConfigurationMemberS3{
 					Value: types.ProtectedJobS3OutputConfigurationInput{
-						Bucket:    ptr.String("__Bucket__"),
-						KeyPrefix: ptr.String("__KeyPrefix__"),
+						ResultFormat: types.ResultFormat("CSV"),
+						Bucket:       ptr.String("__Bucket__"),
+						KeyPrefix:    ptr.String("__KeyPrefix__"),
 					},
 				},
 				RoleArn: ptr.String("__RoleArn__"),
@@ -2839,6 +2841,7 @@ func TestUpdateResponseSnapshot_GetConfiguredTable(t *testing.T) {
 					DatabaseName: ptr.String("__DatabaseName__"),
 				},
 			},
+			TableType:  types.TableReferenceType("GLUE"),
 			CreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AnalysisRuleTypes: []types.ConfiguredTableAnalysisRuleType{
@@ -3503,8 +3506,9 @@ func TestUpdateResponseSnapshot_GetMembership(t *testing.T) {
 			DefaultJobResultConfiguration: &types.MembershipProtectedJobResultConfiguration{
 				OutputConfiguration: &types.MembershipProtectedJobOutputConfigurationMemberS3{
 					Value: types.ProtectedJobS3OutputConfigurationInput{
-						Bucket:    ptr.String("__Bucket__"),
-						KeyPrefix: ptr.String("__KeyPrefix__"),
+						ResultFormat: types.ResultFormat("CSV"),
+						Bucket:       ptr.String("__Bucket__"),
+						KeyPrefix:    ptr.String("__KeyPrefix__"),
 					},
 				},
 				RoleArn: ptr.String("__RoleArn__"),
@@ -3630,6 +3634,9 @@ func TestUpdateResponseSnapshot_GetProtectedJob(t *testing.T) {
 			Error: &types.ProtectedJobError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			ComputeConfiguration: &types.ProtectedJobComputeConfigurationMemberWorker{
 				Value: types.ProtectedJobWorkerComputeConfiguration{
@@ -3706,6 +3713,9 @@ func TestUpdateResponseSnapshot_GetProtectedQuery(t *testing.T) {
 			Error: &types.ProtectedQueryError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			DifferentialPrivacy: &types.DifferentialPrivacyParameters{
 				SensitivityParameters: []types.DifferentialPrivacySensitivityParameters{
@@ -4736,6 +4746,7 @@ func TestUpdateResponseSnapshot_ListConfiguredTables(t *testing.T) {
 				Id:         ptr.String("__Id__"),
 				Arn:        ptr.String("__Arn__"),
 				Name:       ptr.String("__Name__"),
+				TableType:  types.TableReferenceType("GLUE"),
 				CreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AnalysisRuleTypes: []types.ConfiguredTableAnalysisRuleType{
@@ -4752,6 +4763,7 @@ func TestUpdateResponseSnapshot_ListConfiguredTables(t *testing.T) {
 				Id:         ptr.String("__Id__"),
 				Arn:        ptr.String("__Arn__"),
 				Name:       ptr.String("__Name__"),
+				TableType:  types.TableReferenceType("GLUE"),
 				CreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				AnalysisRuleTypes: []types.ConfiguredTableAnalysisRuleType{
@@ -5394,6 +5406,11 @@ func TestUpdateResponseSnapshot_ListProtectedJobs(t *testing.T) {
 					},
 				},
 				JobComputePayerAccountId: ptr.String("__JobComputePayerAccountId__"),
+				IntermediateTableConfiguration: &types.IntermediateTableOutputConfiguration{
+					Id:   ptr.String("__Id__"),
+					Arn:  ptr.String("__Arn__"),
+					Name: ptr.String("__Name__"),
+				},
 			},
 			{
 				Id:            ptr.String("__Id__"),
@@ -5426,6 +5443,11 @@ func TestUpdateResponseSnapshot_ListProtectedJobs(t *testing.T) {
 					},
 				},
 				JobComputePayerAccountId: ptr.String("__JobComputePayerAccountId__"),
+				IntermediateTableConfiguration: &types.IntermediateTableOutputConfiguration{
+					Id:   ptr.String("__Id__"),
+					Arn:  ptr.String("__Arn__"),
+					Name: ptr.String("__Name__"),
+				},
 			},
 		},
 	}
@@ -5808,6 +5830,9 @@ func TestUpdateResponseSnapshot_StartProtectedJob(t *testing.T) {
 			Error: &types.ProtectedJobError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			ComputeConfiguration: &types.ProtectedJobComputeConfigurationMemberWorker{
 				Value: types.ProtectedJobWorkerComputeConfiguration{
@@ -5884,6 +5909,9 @@ func TestUpdateResponseSnapshot_StartProtectedQuery(t *testing.T) {
 			Error: &types.ProtectedQueryError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			DifferentialPrivacy: &types.DifferentialPrivacyParameters{
 				SensitivityParameters: []types.DifferentialPrivacySensitivityParameters{
@@ -6329,6 +6357,7 @@ func TestUpdateResponseSnapshot_UpdateConfiguredTable(t *testing.T) {
 					DatabaseName: ptr.String("__DatabaseName__"),
 				},
 			},
+			TableType:  types.TableReferenceType("GLUE"),
 			CreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			AnalysisRuleTypes: []types.ConfiguredTableAnalysisRuleType{
@@ -6993,8 +7022,9 @@ func TestUpdateResponseSnapshot_UpdateMembership(t *testing.T) {
 			DefaultJobResultConfiguration: &types.MembershipProtectedJobResultConfiguration{
 				OutputConfiguration: &types.MembershipProtectedJobOutputConfigurationMemberS3{
 					Value: types.ProtectedJobS3OutputConfigurationInput{
-						Bucket:    ptr.String("__Bucket__"),
-						KeyPrefix: ptr.String("__KeyPrefix__"),
+						ResultFormat: types.ResultFormat("CSV"),
+						Bucket:       ptr.String("__Bucket__"),
+						KeyPrefix:    ptr.String("__KeyPrefix__"),
 					},
 				},
 				RoleArn: ptr.String("__RoleArn__"),
@@ -7120,6 +7150,9 @@ func TestUpdateResponseSnapshot_UpdateProtectedJob(t *testing.T) {
 			Error: &types.ProtectedJobError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			ComputeConfiguration: &types.ProtectedJobComputeConfigurationMemberWorker{
 				Value: types.ProtectedJobWorkerComputeConfiguration{
@@ -7196,6 +7229,9 @@ func TestUpdateResponseSnapshot_UpdateProtectedQuery(t *testing.T) {
 			Error: &types.ProtectedQueryError{
 				Message: ptr.String("__Message__"),
 				Code:    ptr.String("__Code__"),
+				Retry: &types.RetryInfo{
+					Retryable: ptr.Bool(true),
+				},
 			},
 			DifferentialPrivacy: &types.DifferentialPrivacyParameters{
 				SensitivityParameters: []types.DifferentialPrivacySensitivityParameters{

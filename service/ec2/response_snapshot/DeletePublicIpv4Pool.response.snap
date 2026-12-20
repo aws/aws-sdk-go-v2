@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeletePublicIpv4PoolResponse><returnValue>true</returnValue></DeletePublicIpv4PoolResponse>

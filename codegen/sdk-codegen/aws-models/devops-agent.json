@@ -37,6 +37,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Validation status of the agentElevatedRoleArn. Updated asynchronously after the customer registers an elevated role. Possible values: PENDING_CONFIRMATION (validation in progress), VALID (role validated), INVALID (validation failed).</p>"
                     }
+                },
+                "serviceManagementRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>"
+                    }
                 }
             },
             "traits": {
@@ -58,6 +64,19 @@
                 "smithy.api#documentation": "<p>Access to the requested resource is denied due to insufficient permissions.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 403
+            }
+        },
+        "com.amazonaws.devopsagent#AccountIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#AwsAccountId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1000
+                },
+                "smithy.api#uniqueItems": {}
             }
         },
         "com.amazonaws.devopsagent#AdditionalServiceDetails": {
@@ -152,6 +171,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Remote A2A agent-specific service details (SigV4 auth).</p>"
                     }
+                },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#RegisteredAgentSpaceServiceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>"
+                    }
                 }
             },
             "traits": {
@@ -229,10 +254,60 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The preferences configured on the agent space. Preferences that are not set take their default values.</p>"
                     }
+                },
+                "awsSourceMode": {
+                    "target": "com.amazonaws.devopsagent#AwsSourceMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Represents a complete AgentSpace with all its properties, timestamps, encryption settings, and unique identifier.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^arn:(aws|aws-cn|aws-us-gov):aidevops:[a-z0-9-]+:\\d{12}:agentspace/[a-z0-9-]+$"
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceConfiguration": {
+            "type": "structure",
+            "members": {
+                "targetAgentSpaceArn": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "relationshipType": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceRelationshipType",
+                    "traits": {
+                        "smithy.api#documentation": "The type of relationship to establish with the target AgentSpace.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "targetAgentSpaceName": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceName",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the target AgentSpace resource."
+                    }
+                },
+                "targetAgentSpaceDescription": {
+                    "target": "com.amazonaws.devopsagent#Description",
+                    "traits": {
+                        "smithy.api#documentation": "The description of the target AgentSpace resource."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.</p>"
             }
         },
         "com.amazonaws.devopsagent#AgentSpaceId": {
@@ -297,6 +372,35 @@
                 "smithy.api#documentation": "<p>The preferences configured on an agent space, keyed by preference key. Each key must be a recognized preference key; unrecognized keys are rejected.</p>",
                 "smithy.api#length": {
                     "max": 25
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceRelationshipType": {
+            "type": "enum",
+            "members": {
+                "LEAD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "lead"
+                    }
+                },
+                "MEMBER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "member"
+                    }
+                },
+                "DEPENDENCY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "dependency"
+                    }
+                },
+                "CONSUMER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "consumer"
+                    }
                 }
             }
         },
@@ -368,6 +472,21 @@
                     "name": "agentspace"
                 },
                 "smithy.api#documentation": "<p>AgentSpace resource represents an isolated workspace for AI agents to operate within, managing configurations, associations, and access controls.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceServiceDetails": {
+            "type": "structure",
+            "members": {
+                "assumableRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>"
             }
         },
         "com.amazonaws.devopsagent#ApiKeyValue": {
@@ -1009,13 +1128,16 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
+                    "target": "com.amazonaws.devopsagent#ServiceQuotaExceededException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:ServiceType"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to associate service"
                 },
@@ -1059,6 +1181,12 @@
                     "target": "com.amazonaws.devopsagent#AssociationCapabilities",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
+                    }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>"
                     }
                 }
             },
@@ -1155,6 +1283,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
                     }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy stored on the association, if it has one.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1170,7 +1304,7 @@
                 "target": "com.amazonaws.devopsagent#CapabilityConfiguration"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Per-capability enablement for the AWS DevOps Agent. Absent capability = disabled.</p>"
+                "smithy.api#documentation": "<p>Per-capability enablement for the AWS Ops Agent. Absent capability = disabled.</p>"
             }
         },
         "com.amazonaws.devopsagent#AssociationId": {
@@ -1265,6 +1399,29 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Authentication flow type for operator app.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#AwsAccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^\\d{12}$"
+            }
+        },
+        "com.amazonaws.devopsagent#AwsSourceMode": {
+            "type": "enum",
+            "members": {
+                "STANDALONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "standalone"
+                    }
+                },
+                "ORGANIZATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "organization"
+                    }
+                }
             }
         },
         "com.amazonaws.devopsagent#AzureConfiguration": {
@@ -1364,7 +1521,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Capability configuration for the AWS DevOps Agent.</p>"
+                "smithy.api#documentation": "<p>Capability configuration for the AWS Ops Agent.</p>"
             }
         },
         "com.amazonaws.devopsagent#CapabilityType": {
@@ -1383,10 +1540,22 @@
                         "smithy.api#documentation": "<p>Release readiness review automated testing capability.</p>",
                         "smithy.api#enumValue": "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING"
                     }
+                },
+                "CODE_CHANGE_RISK_ANALYSIS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODE_CHANGE_RISK_ANALYSIS"
+                    }
+                },
+                "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>AWS DevOps Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"
+                "smithy.api#documentation": "<p>AWS Ops Agent capability types representing the set of automated capabilities that can be enabled per association.</p>"
             }
         },
         "com.amazonaws.devopsagent#CertificateString": {
@@ -1396,6 +1565,23 @@
                 "smithy.api#length": {
                     "min": 1,
                     "max": 32768
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#ChatArchiveStatus": {
+            "type": "enum",
+            "members": {
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "ARCHIVED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ARCHIVED"
+                    }
                 }
             }
         },
@@ -1426,6 +1612,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>Summary or title of the chat</p>"
+                    }
+                },
+                "archiveStatus": {
+                    "target": "com.amazonaws.devopsagent#ChatArchiveStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the chat execution is archived or active.</p>"
                     }
                 }
             },
@@ -1483,12 +1675,29 @@
                         "smithy.api#documentation": "<p>Detailed error message describing the conflict.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "reason": {
+                    "target": "com.amazonaws.devopsagent#ConflictExceptionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A machine-readable reason code that explains why the request conflicted with the current state of the resource. For example, <code>CHAT_ARCHIVED</code> indicates that the request acted on a chat that is archived. This field is absent when no specific reason applies.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The request conflicts with the current state of the resource.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409
+            }
+        },
+        "com.amazonaws.devopsagent#ConflictExceptionReason": {
+            "type": "enum",
+            "members": {
+                "CHAT_ARCHIVED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CHAT_ARCHIVED"
+                    }
+                }
             }
         },
         "com.amazonaws.devopsagent#ContentSizeExceededException": {
@@ -1527,9 +1736,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ServiceQuotaExceededException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -1601,6 +1807,13 @@
                     "target": "com.amazonaws.devopsagent#AgentSpacePreferences",
                     "traits": {
                         "smithy.api#documentation": "<p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>",
+                        "smithy.api#notProperty": {}
+                    }
+                },
+                "awsSourceMode": {
+                    "target": "com.amazonaws.devopsagent#AwsSourceMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>",
                         "smithy.api#notProperty": {}
                     }
                 }
@@ -2110,9 +2323,6 @@
                     "target": "com.amazonaws.devopsagent#InvalidParameterException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -2364,6 +2574,21 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.devopsagent#CronSchedule": {
+            "type": "structure",
+            "members": {
+                "expression": {
+                    "target": "com.amazonaws.devopsagent#ScheduleExpression",
+                    "traits": {
+                        "smithy.api#documentation": "<p>EventBridge cron or rate expression that anchors the flexible window</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Cron or rate schedule. Trigger-created custom-agent schedules use an EventBridge flexible window of up to 30 minutes for load distribution.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#CustomHeaderName": {
             "type": "string",
             "traits": {
@@ -2373,6 +2598,17 @@
                     "max": 256
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9-_]+$"
+            }
+        },
+        "com.amazonaws.devopsagent#CustomHeaderNames": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#CustomHeaderName"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 3
+                }
             }
         },
         "com.amazonaws.devopsagent#CustomHeaderValue": {
@@ -2400,6 +2636,13 @@
                 "smithy.api#length": {
                     "max": 10
                 }
+            }
+        },
+        "com.amazonaws.devopsagent#DailyRecurrence": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Daily recurrence</p>"
             }
         },
         "com.amazonaws.devopsagent#DatadogAuthorizationConfig": {
@@ -2460,6 +2703,56 @@
                 "smithy.api#timestampFormat": "date-time"
             }
         },
+        "com.amazonaws.devopsagent#DayOfWeek": {
+            "type": "enum",
+            "members": {
+                "MONDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MONDAY"
+                    }
+                },
+                "TUESDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TUESDAY"
+                    }
+                },
+                "WEDNESDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "WEDNESDAY"
+                    }
+                },
+                "THURSDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "THURSDAY"
+                    }
+                },
+                "FRIDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FRIDAY"
+                    }
+                },
+                "SATURDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SATURDAY"
+                    }
+                },
+                "SUNDAY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUNDAY"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Day of week for a WEEKLY recurrence</p>"
+            }
+        },
         "com.amazonaws.devopsagent#DeleteAgentSpace": {
             "type": "operation",
             "input": {
@@ -2477,9 +2770,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -2714,9 +3004,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -2877,9 +3164,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -2939,9 +3223,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -3118,6 +3399,9 @@
                     "target": "com.amazonaws.devopsagent#GetBacklogTask"
                 },
                 {
+                    "target": "com.amazonaws.devopsagent#GetChat"
+                },
+                {
                     "target": "com.amazonaws.devopsagent#GetRecommendation"
                 },
                 {
@@ -3182,6 +3466,9 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#UpdateBacklogTask"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#UpdateChat"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#UpdateGoal"
@@ -3268,19 +3555,25 @@
                         "externalDocumentation": "${DocHomeURL}IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag"
                     },
                     "aidevops:SourceAgentSpaceArn": {
-                        "type": "String",
+                        "type": "ARN",
                         "documentation": "Filters access by the source AgentSpace ARN on the request. Set by the service from the request context, not supplied by the caller."
                     },
                     "aidevops:TargetAgentSpaceArn": {
-                        "type": "String",
+                        "type": "ARN",
                         "documentation": "Filters access by the target AgentSpace ARN on the request. Set by the service from the request context, not supplied by the caller."
+                    },
+                    "aidevops:ServiceType": {
+                        "type": "String",
+                        "documentation": "Filters access by the type of service in the association, such as github, slack, aws or sourceAws. Set by the service from the association's configuration, not supplied by the caller."
                     }
                 },
                 "aws.iam#serviceResolvedConditionKeys": [
                     "aidevops:SourceAgentSpaceArn",
                     "aidevops:TargetAgentSpaceArn",
+                    "aidevops:ServiceType",
                     "aidevops:SourceAgentSpaceArn",
-                    "aidevops:TargetAgentSpaceArn"
+                    "aidevops:TargetAgentSpaceArn",
+                    "aidevops:ServiceType"
                 ],
                 "aws.iam#supportedPrincipalTypes": [
                     "Root",
@@ -3300,7 +3593,7 @@
                         "http/1.1"
                     ]
                 },
-                "smithy.api#documentation": "<p>AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
+                "smithy.api#documentation": "<p>AWS Ops Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS Ops Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>",
                 "smithy.api#title": "AWS DevOps Agent Service",
                 "smithy.rules#endpointBdd": {
                     "version": "1.1",
@@ -3666,9 +3959,6 @@
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -3730,13 +4020,13 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:ServiceType"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to disassociate service"
                 },
@@ -3784,6 +4074,17 @@
             "traits": {
                 "smithy.api#documentation": "<p>Empty output for successful service disassociation.</p>",
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.devopsagent#DisplayName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>Display name for the resource.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$"
             }
         },
         "com.amazonaws.devopsagent#DocumentList": {
@@ -3927,9 +4228,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#InternalServerException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -4377,6 +4675,9 @@
                         "smithy.api#documentation": "<p>Monthly on-demand hours usage and limit for an account</p>"
                     }
                 },
+                "monthlyAccountGraderHours": {
+                    "target": "com.amazonaws.devopsagent#UsageMetric"
+                },
                 "usagePeriodStartTime": {
                     "target": "com.amazonaws.devopsagent#DateTime",
                     "traits": {
@@ -4412,9 +4713,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -4444,6 +4742,14 @@
                         "smithy.api#documentation": "<p>The unique identifier of the AgentSpace</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
+                    }
+                },
+                "includedData": {
+                    "target": "com.amazonaws.devopsagent#IncludedData",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How much data to include in the response.</p>",
+                        "smithy.api#httpQuery": "includedData",
+                        "smithy.api#notProperty": {}
                     }
                 }
             },
@@ -4809,14 +5115,14 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
             "traits": {
                 "aws.api#dataPlane": {},
+                "aws.iam#conditionKeys": [
+                    "aidevops:ServiceType"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to get association"
                 },
@@ -4968,6 +5274,117 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.devopsagent#GetChat": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.devopsagent#GetChatRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.devopsagent#GetChatResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.devopsagent#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get a chat",
+                    "resources": {
+                        "required": {
+                            "AgentSpaceResource": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status.</p>",
+                "smithy.api#endpoint": {
+                    "hostPrefix": "dp."
+                },
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/agents/agent-space/{agentSpaceId}/chat/get/{executionId}"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.devopsagent#GetChatRequest": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the agent space that contains the chat execution.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "executionId": {
+                    "target": "com.amazonaws.devopsagent#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the chat execution to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.devopsagent#GetChatResponse": {
+            "type": "structure",
+            "members": {
+                "executionId": {
+                    "target": "com.amazonaws.devopsagent#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the chat execution.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "summary": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The summary of the chat execution.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time at which the chat execution was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time at which the chat execution was last updated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "archiveStatus": {
+                    "target": "com.amazonaws.devopsagent#ChatArchiveStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the chat execution is archived or active.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.devopsagent#GetOperatorApp": {
             "type": "operation",
             "input": {
@@ -4979,9 +5396,6 @@
             "errors": [
                 {
                     "target": "com.amazonaws.devopsagent#InternalServerException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -5164,9 +5578,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -5362,6 +5773,12 @@
                         },
                         "smithy.api#documentation": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>"
                     }
+                },
+                "releaseManagementAssociationId": {
+                    "target": "com.amazonaws.devopsagent#AssociationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the release management association that this repository maps to for automatic verification testing.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5399,6 +5816,12 @@
                             "since": "2026-08-04"
                         },
                         "smithy.api#documentation": "<p>Optional role ARN that AIDevOps assumes at runtime for automatic verification testing and VPC connectivity on this association.</p>"
+                    }
+                },
+                "releaseManagementAssociationId": {
+                    "target": "com.amazonaws.devopsagent#AssociationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the release management association that this project maps to for automatic verification testing.</p>"
                     }
                 }
             },
@@ -5923,6 +6346,26 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.devopsagent#IncludedData": {
+            "type": "enum",
+            "members": {
+                "METADATA_ONLY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "METADATA_ONLY"
+                    }
+                },
+                "ALL_DATA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL_DATA"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>How much data to include in the response. Defaults to ALL_DATA.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#InternalServerException": {
             "type": "structure",
             "members": {
@@ -6098,9 +6541,6 @@
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -6159,6 +6599,14 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Token for the next page of results.</p>",
                         "smithy.api#httpQuery": "nextToken"
+                    }
+                },
+                "includedData": {
+                    "target": "com.amazonaws.devopsagent#IncludedData",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How much data to include in the response.</p>",
+                        "smithy.api#httpQuery": "includedData",
+                        "smithy.api#notProperty": {}
                     }
                 }
             },
@@ -6677,9 +7125,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -6908,6 +7353,9 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.devopsagent#AccessDeniedException"
+                },
+                {
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
@@ -6977,6 +7425,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Token for pagination</p>",
                         "smithy.api#httpQuery": "nextToken"
+                    }
+                },
+                "archiveStatus": {
+                    "target": "com.amazonaws.devopsagent#ChatArchiveStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.</p>",
+                        "smithy.api#httpQuery": "archiveStatus"
                     }
                 }
             },
@@ -7513,9 +7968,6 @@
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -7693,9 +8145,6 @@
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -7803,7 +8252,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to list tags for a resource"
                 },
-                "smithy.api#documentation": "<p>Lists tags for the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Lists tags for the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -8009,13 +8458,13 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:ServiceType"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to list webhooks for association"
                 },
@@ -8143,6 +8592,12 @@
                         "smithy.api#documentation": "<p>MCP server configuration with Bearer token (RFC 6750).</p>"
                     }
                 },
+                "customHeaders": {
+                    "target": "com.amazonaws.devopsagent#MCPServerCustomHeadersConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>MCP server configuration with one or more custom authentication headers.</p>"
+                    }
+                },
                 "authorizationDiscovery": {
                     "target": "com.amazonaws.devopsagent#MCPServerAuthorizationDiscoveryConfig",
                     "traits": {
@@ -8161,7 +8616,7 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The endpoint to return to after OAuth flow completes (must be AWS console domain)</p>",
-                        "smithy.api#pattern": "^https://[a-zA-Z0-9.-]*\\.(console\\.(aws|aws-dev)|awsc-(integ|preprod)\\.aws)\\.amazon\\.com(/.*)?$",
+                        "smithy.api#pattern": "^https://([a-zA-Z0-9.-]*\\.(console\\.(aws|aws-dev)|awsc-(integ|preprod)\\.aws)\\.amazon\\.com|[a-zA-Z0-9-]+\\.aidevops(-beta|-gamma)?\\.global\\.app\\.aws)(/.*)?$",
                         "smithy.api#required": {}
                     }
                 }
@@ -8199,6 +8654,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Bearer token authentication (RFC 6750).</p>",
                         "smithy.api#enumValue": "bearer-token"
+                    }
+                },
+                "CUSTOM_HEADERS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "custom-headers"
                     }
                 }
             },
@@ -8257,6 +8718,24 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration for Model Context Protocol (MCP) server integration.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#MCPServerCustomHeadersConfig": {
+            "type": "structure",
+            "members": {
+                "headers": {
+                    "target": "com.amazonaws.devopsagent#CustomHeaders",
+                    "traits": {
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 3
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for authenticating to an MCP server with custom HTTP headers.</p>"
             }
         },
         "com.amazonaws.devopsagent#MCPServerDatadogConfiguration": {
@@ -8427,7 +8906,7 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The endpoint to return to after OAuth flow completes (must be AWS console domain)</p>",
-                        "smithy.api#pattern": "^https://[a-zA-Z0-9.-]*\\.(console\\.(aws|aws-dev)|awsc-(integ|preprod)\\.aws)\\.amazon\\.com(/.*)?$",
+                        "smithy.api#pattern": "^https://([a-zA-Z0-9.-]*\\.(console\\.(aws|aws-dev)|awsc-(integ|preprod)\\.aws)\\.amazon\\.com|[a-zA-Z0-9-]+\\.aidevops(-beta|-gamma)?\\.global\\.app\\.aws)(/.*)?$",
                         "smithy.api#required": {}
                     }
                 },
@@ -8698,6 +9177,113 @@
                 "smithy.api#documentation": "<p>List of MCP tool names available for the association.</p>"
             }
         },
+        "com.amazonaws.devopsagent#MSTeamsBidirectionalConfiguration": {
+            "type": "structure",
+            "members": {
+                "roleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "enabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether bidirectional communication is enabled for this association. If you set this value to <code>true</code>, you can mention the agent in the configured Microsoft Teams channel and it responds in that channel. If you omit this parameter or set it to <code>false</code>, the agent only sends one-way notifications.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for bidirectional communication with a Microsoft Teams channel. When enabled, the agent receives and responds to mentions in the configured channel in addition to sending notifications.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#MSTeamsChannel": {
+            "type": "structure",
+            "members": {
+                "channelName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Microsoft Teams channel.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "channelId": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsChannelId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Microsoft Teams channel, for example 19:abc123def456@thread.tacv2.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Represents a channel in a Microsoft Teams team that the DevOps Agent service can send notifications to.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#MSTeamsChannelId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#MSTeamsConfiguration": {
+            "type": "structure",
+            "members": {
+                "teamId": {
+                    "target": "com.amazonaws.devopsagent#Guid",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the Microsoft Teams team to connect to the DevOps Agent service.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "teamName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Microsoft Teams team to connect to the DevOps Agent service.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "transmissionTarget": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsTransmissionTarget",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Microsoft Teams channels that receive agent notifications.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "bidirectional": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsBidirectionalConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The bidirectional communication configuration for the Microsoft Teams integration. Provide this configuration with <code>enabled</code> set to <code>true</code> to allow users to interact with the agent directly from Microsoft Teams.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for connecting a Microsoft Teams team to the DevOps Agent service. Use this configuration to specify which team to connect and how to route agent notifications to channels within that team.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#MSTeamsTransmissionTarget": {
+            "type": "structure",
+            "members": {
+                "opsOncallTarget": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsChannel",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Microsoft Teams channel that receives notifications from the On-call Agent.</p>"
+                    }
+                },
+                "opsSRETarget": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsChannel",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Microsoft Teams channel that receives notifications from the SRE Agent.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the Microsoft Teams channels that receive different types of agent notifications.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#MaxIpv4AddressesPerEni": {
             "type": "integer",
             "traits": {
@@ -8749,6 +9335,39 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>AWS association type for monitoring account.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#MonthlyRecurrence": {
+            "type": "structure",
+            "members": {
+                "dayOfMonth": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Day of month the window recurs on</p>",
+                        "smithy.api#range": {
+                            "min": 1,
+                            "max": 31
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Monthly recurrence</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#NetworkAccessConfiguration": {
+            "type": "union",
+            "members": {
+                "privateAccess": {
+                    "target": "com.amazonaws.devopsagent#PrivateNetworkAccess",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Private network access to the resource inside a VPC, using a private connection.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>"
             }
         },
         "com.amazonaws.devopsagent#NewRelicAlertPolicyIds": {
@@ -8913,6 +9532,160 @@
                 }
             }
         },
+        "com.amazonaws.devopsagent#NotificationDeliveryStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilter": {
+            "type": "structure",
+            "members": {
+                "priorities": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterPriorityList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list.</p>"
+                    }
+                },
+                "sourceAssociationIds": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterAssociationIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>"
+                    }
+                },
+                "excludedTriageOutcomes": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The triage outcomes whose notices AWS Ops Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterAssociationIdList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#AssociationId"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 25
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriority": {
+            "type": "enum",
+            "members": {
+                "CRITICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRITICAL"
+                    }
+                },
+                "HIGH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HIGH"
+                    }
+                },
+                "MEDIUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MEDIUM"
+                    }
+                },
+                "LOW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOW"
+                    }
+                },
+                "MINIMAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MINIMAL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterPriorityList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterPriority"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcome": {
+            "type": "enum",
+            "members": {
+                "LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LINKED"
+                    }
+                },
+                "SKIPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SKIPPED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationFilterTriageOutcomeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#NotificationFilterTriageOutcome"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.devopsagent#NotificationPolicy": {
+            "type": "structure",
+            "members": {
+                "delivery": {
+                    "target": "com.amazonaws.devopsagent#NotificationDeliveryStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether AWS Ops Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>"
+                    }
+                },
+                "filter": {
+                    "target": "com.amazonaws.devopsagent#NotificationFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#OAuthAdditionalStepDetails": {
             "type": "structure",
             "members": {
@@ -8934,7 +9707,7 @@
                 "smithy.api#documentation": "<p>OAuth scope parameter</p>",
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 128
+                    "max": 256
                 },
                 "smithy.api#pattern": "^[!#-\\[\\]-~]+$"
             }
@@ -8970,6 +9743,148 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Sort order options for journal operations</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#OrgSourceAccountReasonCode": {
+            "type": "enum",
+            "members": {
+                "ACCOUNT_SUSPENDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "accountSuspended"
+                    }
+                },
+                "ACCOUNT_NOT_IN_SCOPE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "accountNotInScope"
+                    }
+                },
+                "MANAGEMENT_ACCOUNT_NOT_SUPPORTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "managementAccountNotSupported"
+                    }
+                },
+                "STACK_INSTANCE_INOPERABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "stackInstanceInoperable"
+                    }
+                },
+                "ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "accessDenied"
+                    }
+                },
+                "DEPLOYMENT_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "deploymentFailed"
+                    }
+                },
+                "SECONDARY_ACCOUNT_LIMIT_EXCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "secondaryAccountLimitExceeded"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#OrgSourceDeploymentState": {
+            "type": "structure",
+            "members": {
+                "deployedAccountCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts in the targeted Amazon Web Services Organization or organizational unit that have successfully been deployed to.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "issues": {
+                    "target": "com.amazonaws.devopsagent#OrgSourceIssueList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issues encountered while deploying the source configuration across the accounts in the Amazon Web Services Organization.</p>"
+                    }
+                },
+                "lastEvaluatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of the most recent evaluation of the organization-wide deployment state.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the current rollout state of an Amazon Web Services Organization source configuration, including the number of accounts that have been deployed to and any issues encountered during deployment.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#OrgSourceIssue": {
+            "type": "structure",
+            "members": {
+                "reasonCode": {
+                    "target": "com.amazonaws.devopsagent#OrgSourceAccountReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A code that identifies the reason for the issue.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "accountCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts affected by this issue.</p>",
+                        "smithy.api#range": {
+                            "min": 1
+                        },
+                        "smithy.api#required": {}
+                    }
+                },
+                "accountIds": {
+                    "target": "com.amazonaws.devopsagent#AccountIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account IDs affected by this issue.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "message": {
+                    "target": "com.amazonaws.devopsagent#OrgSourceIssueMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the issue.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an issue encountered while deploying or evaluating an Amazon Web Services Organization source configuration.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#OrgSourceIssueList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.devopsagent#OrgSourceIssue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#OrgSourceIssueMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.devopsagent#OrgUnitId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$"
             }
         },
         "com.amazonaws.devopsagent#PagerDutyAuthorizationConfig": {
@@ -9253,6 +10168,12 @@
                         "smithy.api#documentation": "<p>Remote A2A agent with SigV4 authentication.</p>",
                         "smithy.api#enumValue": "remoteagentsigv4"
                     }
+                },
+                "AGENTSPACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "agentspace"
+                    }
                 }
             },
             "traits": {
@@ -9518,6 +10439,28 @@
                 "smithy.api#documentation": "<p>The type of Private Connection.</p>"
             }
         },
+        "com.amazonaws.devopsagent#PrivateNetworkAccess": {
+            "type": "structure",
+            "members": {
+                "privateConnectionName": {
+                    "target": "com.amazonaws.devopsagent#PrivateConnectionName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Name of the private connection that supplies the VPC configuration for this release management environment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "runtimeRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Private network access to the resource inside a VPC, using a private connection.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#Recommendation": {
             "type": "structure",
             "members": {
@@ -9738,6 +10681,32 @@
                 "smithy.api#documentation": "<p>Status of a recommendation</p>"
             }
         },
+        "com.amazonaws.devopsagent#Recurrence": {
+            "type": "union",
+            "members": {
+                "daily": {
+                    "target": "com.amazonaws.devopsagent#DailyRecurrence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The window recurs every day</p>"
+                    }
+                },
+                "weekly": {
+                    "target": "com.amazonaws.devopsagent#WeeklyRecurrence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The window recurs once per week</p>"
+                    }
+                },
+                "monthly": {
+                    "target": "com.amazonaws.devopsagent#MonthlyRecurrence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The window recurs once per month</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Recurrence cadence for a time-range schedule</p>"
+            }
+        },
         "com.amazonaws.devopsagent#ReferenceInput": {
             "type": "structure",
             "members": {
@@ -9913,7 +10882,7 @@
                     }
                 },
                 "name": {
-                    "target": "com.amazonaws.devopsagent#ServiceName",
+                    "target": "com.amazonaws.devopsagent#ServiceNameInput",
                     "traits": {
                         "smithy.api#documentation": "<p>The display name for the service registration.</p>"
                     }
@@ -9965,6 +10934,21 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.devopsagent#RegisteredAgentSpaceServiceDetails": {
+            "type": "structure",
+            "members": {
+                "assumableRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the configuration details for a service of type AgentSpace that has been registered.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#RegisteredAzureDevOpsServiceDetails": {
             "type": "structure",
             "members": {
@@ -10000,7 +10984,7 @@
                 "webIdentityRoleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.</p>",
+                        "smithy.api#documentation": "<p>The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -10128,6 +11112,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>If the MCP server uses API key authentication, these details are provided.</p>"
+                    }
+                },
+                "customHeaderNames": {
+                    "target": "com.amazonaws.devopsagent#CustomHeaderNames",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configured custom authentication header names when the MCP server uses custom-header authentication. Secret values are not returned.</p>"
                     }
                 }
             },
@@ -10455,6 +11445,28 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Details specific to a registered Slack workspace.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#ReleaseManagementConfiguration": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.devopsagent#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name for this release management environment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "networkAccess": {
+                    "target": "com.amazonaws.devopsagent#NetworkAccessConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies how AWS Ops Agent reaches your application using a Release Management Environment</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for a release management environment.</p>"
             }
         },
         "com.amazonaws.devopsagent#RemoteAgentAPIKeyConfig": {
@@ -10843,7 +11855,7 @@
                     "min": 1,
                     "max": 255
                 },
-                "smithy.api#pattern": "^arn:aws:iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$"
+                "smithy.api#pattern": "^arn:(aws|aws-cn|aws-us-gov):iam::\\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$"
             }
         },
         "com.amazonaws.devopsagent#ScheduleCondition": {
@@ -10852,13 +11864,18 @@
                 "expression": {
                     "target": "com.amazonaws.devopsagent#ScheduleExpression",
                     "traits": {
-                        "smithy.api#documentation": "<p>The schedule expression</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#documentation": "<p>EventBridge cron or rate expression. Required for existing request and response compatibility. For a structured schedule response, this is the expression derived by Backlog.</p>"
+                    }
+                },
+                "spec": {
+                    "target": "com.amazonaws.devopsagent#ScheduleSpec",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Structured schedule source of truth (cron | timeRange). On CreateTrigger supply exactly one of spec or expression. Present in responses together with the derived expression for structured triggers.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Schedule-based condition that fires the Trigger</p>"
+                "smithy.api#documentation": "<p>Expression-based schedule condition. CreateTrigger callers using this condition supply expression and omit spec. Trigger responses always use this condition, include the persisted or derived expression, and also include spec when the trigger was created from a structured schedule.</p>"
             }
         },
         "com.amazonaws.devopsagent#ScheduleExpression": {
@@ -10869,6 +11886,26 @@
                     "min": 1,
                     "max": 256
                 }
+            }
+        },
+        "com.amazonaws.devopsagent#ScheduleSpec": {
+            "type": "union",
+            "members": {
+                "cron": {
+                    "target": "com.amazonaws.devopsagent#CronSchedule",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Runs on an EventBridge cron or rate cadence</p>"
+                    }
+                },
+                "timeRange": {
+                    "target": "com.amazonaws.devopsagent#TimeRangeSchedule",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Runs within a recurring time-of-day window</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Structured schedule specification. Select exactly one schedule form.</p>"
             }
         },
         "com.amazonaws.devopsagent#SchedulerState": {
@@ -10950,6 +11987,9 @@
                     "target": "com.amazonaws.devopsagent#AccessDeniedException"
                 },
                 {
+                    "target": "com.amazonaws.devopsagent#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
@@ -10966,6 +12006,10 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:SourceAgentSpaceArn",
+                    "aidevops:TargetAgentSpaceArn"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to send chat messages",
                     "resources": {
@@ -11483,6 +12527,12 @@
                         "smithy.api#enumValue": "azuredevops"
                     }
                 },
+                "MS_TEAMS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "msteams"
+                    }
+                },
                 "DYNATRACE": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -11575,6 +12625,12 @@
                         "smithy.api#documentation": "<p>Remote A2A agent with SigV4 authentication.</p>",
                         "smithy.api#enumValue": "remoteagentsigv4"
                     }
+                },
+                "AGENTSPACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "agentspace"
+                    }
                 }
             },
             "traits": {
@@ -11588,6 +12644,12 @@
                     "target": "com.amazonaws.devopsagent#SourceAwsConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>AWS source account configuration for monitoring resources.</p>"
+                    }
+                },
+                "sourceAwsOrg": {
+                    "target": "com.amazonaws.devopsagent#SourceAwsOrgConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Organization source configuration used to monitor resources across an entire Amazon Web Services Organization or specified organizational units.</p>"
                     }
                 },
                 "aws": {
@@ -11697,6 +12759,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Remote A2A agent integration configuration (SigV4 auth).</p>"
                     }
+                },
+                "msteams": {
+                    "target": "com.amazonaws.devopsagent#MSTeamsConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for connecting a Microsoft Teams team to the DevOps Agent service.</p>"
+                    }
+                },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>"
+                    }
+                },
+                "releaseManagement": {
+                    "target": "com.amazonaws.devopsagent#ReleaseManagementConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Release management network environment configuration</p>"
+                    }
                 }
             },
             "traits": {
@@ -11789,6 +12869,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Remote A2A agent service details (SigV4 auth).</p>"
                     }
+                },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceServiceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>"
+                    }
                 }
             },
             "traits": {
@@ -11880,6 +12966,16 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^[\\p{L}\\p{N}\\p{P}\\p{S}\\p{Z}]+$"
+            }
+        },
+        "com.amazonaws.devopsagent#ServiceNameInput": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{N} _-]+$"
             }
         },
         "com.amazonaws.devopsagent#ServiceNowAuthenticationScopeList": {
@@ -12064,7 +13160,7 @@
                 "roleArn": {
                     "target": "com.amazonaws.devopsagent#RoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
+                        "smithy.api#documentation": "<p>IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -12224,6 +13320,55 @@
                 "smithy.api#documentation": "<p>Configuration for AWS source account integration. Setting the role ARNs on this configuration requires the caller to have at least the iam:PassRole permission (see assumableRoleArn).</p>"
             }
         },
+        "com.amazonaws.devopsagent#SourceAwsOrgConfiguration": {
+            "type": "structure",
+            "members": {
+                "accountType": {
+                    "target": "com.amazonaws.devopsagent#SourceAccountType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The account type for this configuration. For Amazon Web Services Organization-level configurations, this value is <code>source</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "organizationalUnit": {
+                    "target": "com.amazonaws.devopsagent#SourceAwsOrgUnit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The organizational units within the Amazon Web Services Organization that are targeted for source monitoring.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "deploymentState": {
+                    "target": "com.amazonaws.devopsagent#OrgSourceDeploymentState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current deployment state of the Amazon Web Services Organization-wide source configuration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for Amazon Web Services Organization-wide source account integration. Use this configuration to monitor Amazon Web Services resources across multiple accounts within an organization or within targeted organizational units.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#SourceAwsOrgUnit": {
+            "type": "structure",
+            "members": {
+                "organizationalUnitId": {
+                    "target": "com.amazonaws.devopsagent#OrgUnitId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the Organizations organizational unit.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "accountIds": {
+                    "target": "com.amazonaws.devopsagent#AccountIdList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account IDs that belong to this organizational unit and are targeted for source monitoring.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Identifies an Organizations organizational unit and its member accounts that are targeted for source monitoring.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#SubnetId": {
             "type": "string",
             "traits": {
@@ -12281,7 +13426,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to tag a resource"
                 },
-                "smithy.api#documentation": "<p>Adds or overwrites tags for the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Adds or overwrites tags for the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -12729,6 +13874,12 @@
                         "smithy.api#documentation": "<p>Task for automated release testing</p>",
                         "smithy.api#enumValue": "RELEASE_TESTING"
                     }
+                },
+                "CODE_CHANGE_RISK_ANALYSIS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CODE_CHANGE_RISK_ANALYSIS"
+                    }
                 }
             },
             "traits": {
@@ -12760,6 +13911,46 @@
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 429,
                 "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.devopsagent#TimeOfDay": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>Time of day in HH:MM format (24-hour clock, UTC)</p>",
+                "smithy.api#length": {
+                    "min": 5,
+                    "max": 5
+                },
+                "smithy.api#pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+            }
+        },
+        "com.amazonaws.devopsagent#TimeRangeSchedule": {
+            "type": "structure",
+            "members": {
+                "startAfter": {
+                    "target": "com.amazonaws.devopsagent#TimeOfDay",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Earliest time of day the trigger may fire</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "startBefore": {
+                    "target": "com.amazonaws.devopsagent#TimeOfDay",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Latest time of day the trigger may fire</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "recurrence": {
+                    "target": "com.amazonaws.devopsagent#Recurrence",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the window recurs</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Recurring time-of-day window in UTC. The service derives an EventBridge expression anchored at startAfter and a flexible-window width from the interval to startBefore. A startBefore earlier than startAfter wraps past midnight.</p>"
             }
         },
         "com.amazonaws.devopsagent#TokenValue": {
@@ -12888,12 +14079,12 @@
                 "schedule": {
                     "target": "com.amazonaws.devopsagent#ScheduleCondition",
                     "traits": {
-                        "smithy.api#documentation": "<p>Time-based firing condition</p>"
+                        "smithy.api#documentation": "<p>Schedule-based firing condition. On CreateTrigger supply exactly one of the schedule condition's expression or spec.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Defines the firing condition for a Trigger</p>"
+                "smithy.api#documentation": "<p>Defines how a Trigger fires.</p>"
             }
         },
         "com.amazonaws.devopsagent#TriggerEvent": {
@@ -13060,7 +14251,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to untag a resource"
                 },
-                "smithy.api#documentation": "<p>Removes tags from the specified AWS DevOps Agent resource.</p>",
+                "smithy.api#documentation": "<p>Removes tags from the specified AWS Ops Agent resource.</p>",
                 "smithy.api#endpoint": {
                     "hostPrefix": "cp."
                 },
@@ -13153,9 +14344,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -13207,6 +14395,13 @@
                     "target": "com.amazonaws.devopsagent#AgentSpacePreferences",
                     "traits": {
                         "smithy.api#documentation": "<p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>",
+                        "smithy.api#notProperty": {}
+                    }
+                },
+                "awsSourceMode": {
+                    "target": "com.amazonaws.devopsagent#AwsSourceMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>",
                         "smithy.api#notProperty": {}
                     }
                 }
@@ -13616,19 +14811,25 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.devopsagent#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.devopsagent#InternalServerException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
+                    "target": "com.amazonaws.devopsagent#ServiceQuotaExceededException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:ServiceType"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to update association"
                 },
@@ -13674,6 +14875,12 @@
                     "target": "com.amazonaws.devopsagent#AssociationCapabilities",
                     "traits": {
                         "smithy.api#documentation": "<p>Enabled capabilities for this association.</p>"
+                    }
+                },
+                "notificationPolicy": {
+                    "target": "com.amazonaws.devopsagent#NotificationPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>"
                     }
                 }
             },
@@ -13738,6 +14945,10 @@
                 }
             ],
             "traits": {
+                "aws.iam#conditionKeys": [
+                    "aidevops:SourceAgentSpaceArn",
+                    "aidevops:TargetAgentSpaceArn"
+                ],
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to update a backlog task",
                     "resources": {
@@ -13812,6 +15023,141 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Response structure containing the updated task</p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.devopsagent#UpdateChat": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.devopsagent#UpdateChatRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.devopsagent#UpdateChatResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.devopsagent#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.devopsagent#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update a chat",
+                    "resources": {
+                        "required": {
+                            "AgentSpaceResource": {}
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.</p><p>Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.</p>",
+                "smithy.api#endpoint": {
+                    "hostPrefix": "dp."
+                },
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/agents/agent-space/{agentSpaceId}/chat/{executionId}"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.devopsagent#UpdateChatRequest": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the agent space that contains the chat execution to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "executionId": {
+                    "target": "com.amazonaws.devopsagent#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the chat execution to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "summary": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The new summary to set for the chat execution.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 256
+                        }
+                    }
+                },
+                "archiveStatus": {
+                    "target": "com.amazonaws.devopsagent#ChatArchiveStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.</p>"
+                    }
+                },
+                "clientToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>",
+                        "smithy.api#idempotencyToken": {},
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 64
+                        },
+                        "smithy.api#pattern": "^[\\x21-\\x7E]+$"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.devopsagent#UpdateChatResponse": {
+            "type": "structure",
+            "members": {
+                "executionId": {
+                    "target": "com.amazonaws.devopsagent#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the updated chat execution.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "summary": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The summary of the chat execution after the update.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time at which the chat execution was last updated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "archiveStatus": {
+                    "target": "com.amazonaws.devopsagent#ChatArchiveStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The archive status of the chat execution after the update.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
                 "smithy.api#output": {}
             }
         },
@@ -13937,9 +15283,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -14024,9 +15367,6 @@
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
-                },
-                {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
                 },
                 {
                     "target": "com.amazonaws.devopsagent#ValidationException"
@@ -14479,9 +15819,6 @@
                     "target": "com.amazonaws.devopsagent#ResourceNotFoundException"
                 },
                 {
-                    "target": "com.amazonaws.devopsagent#ThrottlingException"
-                },
-                {
                     "target": "com.amazonaws.devopsagent#ValidationException"
                 }
             ],
@@ -14709,6 +16046,21 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>A list of Association Webhook resources.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#WeeklyRecurrence": {
+            "type": "structure",
+            "members": {
+                "dayOfWeek": {
+                    "target": "com.amazonaws.devopsagent#DayOfWeek",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Day of week the window recurs on</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Weekly recurrence</p>"
             }
         }
     }

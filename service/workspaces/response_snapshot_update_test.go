@@ -15,7 +15,7 @@ import (
 	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	"github.com/aws/smithy-go/ptr"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/rpcv2"
 	"io"
 	"io/fs"
 	"net/http"
@@ -150,7 +150,7 @@ func TestUpdateResponseSnapshot_AcceptAccountLinkInvitation(t *testing.T) {
 			TargetAccountId:   ptr.String("__TargetAccountId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.AcceptAccountLinkInvitationResult, schemas.AcceptAccountLinkInvitationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -170,11 +170,55 @@ func TestUpdateResponseSnapshot_AcceptAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AssociateAccountModels(t *testing.T) {
+	want := &AssociateAccountModelsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateAccountModels, schemas.AssociateAccountModelsResult, schemas.AssociateAccountModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateAccountModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AssociateAgentEnforcedPolicy(t *testing.T) {
+	want := &AssociateAgentEnforcedPolicyOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateAgentEnforcedPolicy, schemas.AssociateAgentEnforcedPolicyResult, schemas.AssociateAgentEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateAgentEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AssociateConnectionAlias(t *testing.T) {
 	want := &AssociateConnectionAliasOutput{
 		ConnectionIdentifier: ptr.String("__ConnectionIdentifier__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateConnectionAlias, schemas.AssociateConnectionAliasResult, schemas.AssociateConnectionAliasResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -196,7 +240,7 @@ func TestUpdateResponseSnapshot_AssociateConnectionAlias(t *testing.T) {
 
 func TestUpdateResponseSnapshot_AssociateIpGroups(t *testing.T) {
 	want := &AssociateIpGroupsOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateIpGroups, schemas.AssociateIpGroupsResult, schemas.AssociateIpGroupsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -216,6 +260,50 @@ func TestUpdateResponseSnapshot_AssociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AssociateWorkspaceAgenticConnectors(t *testing.T) {
+	want := &AssociateWorkspaceAgenticConnectorsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceAgenticConnectors, schemas.AssociateWorkspaceAgenticConnectorsResult, schemas.AssociateWorkspaceAgenticConnectorsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateWorkspaceAgenticConnectors.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AssociateWorkspaceAgenticContexts(t *testing.T) {
+	want := &AssociateWorkspaceAgenticContextsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceAgenticContexts, schemas.AssociateWorkspaceAgenticContextsResult, schemas.AssociateWorkspaceAgenticContextsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateWorkspaceAgenticContexts.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	want := &AssociateWorkspaceApplicationOutput{
 		Association: &types.WorkspaceResourceAssociation{
@@ -231,7 +319,7 @@ func TestUpdateResponseSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 			WorkspaceId: ptr.String("__WorkspaceId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.AssociateWorkspaceApplicationResult, schemas.AssociateWorkspaceApplicationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -251,9 +339,53 @@ func TestUpdateResponseSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_AssociateWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &AssociateWorkspaceEnforcedPolicyOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceEnforcedPolicy, schemas.AssociateWorkspaceEnforcedPolicyResult, schemas.AssociateWorkspaceEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateWorkspaceEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_AssociateWorkspaceModels(t *testing.T) {
+	want := &AssociateWorkspaceModelsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceModels, schemas.AssociateWorkspaceModelsResult, schemas.AssociateWorkspaceModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateWorkspaceModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AuthorizeIpRules(t *testing.T) {
 	want := &AuthorizeIpRulesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AuthorizeIpRules, schemas.AuthorizeIpRulesResult, schemas.AuthorizeIpRulesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -273,11 +405,448 @@ func TestUpdateResponseSnapshot_AuthorizeIpRules(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_BatchGetAgentEnforcedPolicy(t *testing.T) {
+	want := &BatchGetAgentEnforcedPolicyOutput{
+		Policies: []types.AgentEnforcedPolicy{
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+		},
+		Errors: []types.AgentEnforcedPolicyError{
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.AgentEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.AgentEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetAgentEnforcedPolicy, schemas.BatchGetAgentEnforcedPolicyResult, schemas.BatchGetAgentEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetAgentEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetAgentRuntime(t *testing.T) {
+	want := &BatchGetAgentRuntimeOutput{
+		AgentRuntimes: []types.AgentRuntime{
+			{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+			{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		Errors: []types.AgentRuntimeError{
+			{
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ErrorCode:      types.AgentRuntimeErrorCode("NOT_FOUND"),
+				Message:        ptr.String("__Message__"),
+			},
+			{
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ErrorCode:      types.AgentRuntimeErrorCode("NOT_FOUND"),
+				Message:        ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetAgentRuntime, schemas.BatchGetAgentRuntimeResult, schemas.BatchGetAgentRuntimeResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetAgentRuntime.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetAgenticConnector(t *testing.T) {
+	want := &BatchGetAgenticConnectorOutput{
+		Connectors: []types.AgenticConnector{
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ServerType:  types.AgenticConnectorServerType("HOSTED"),
+				Url:         ptr.String("__Url__"),
+				Command:     ptr.String("__Command__"),
+				Args: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthType: types.AgenticConnectorAuthType("OAUTH"),
+				OAuthConfig: &types.AgenticConnectorOAuthConfig{
+					ClientId:        ptr.String("__ClientId__"),
+					ClientSecretArn: ptr.String("__ClientSecretArn__"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+					TokenUrl:         ptr.String("__TokenUrl__"),
+				},
+				ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+				AllowedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				BlockedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ServerType:  types.AgenticConnectorServerType("HOSTED"),
+				Url:         ptr.String("__Url__"),
+				Command:     ptr.String("__Command__"),
+				Args: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthType: types.AgenticConnectorAuthType("OAUTH"),
+				OAuthConfig: &types.AgenticConnectorOAuthConfig{
+					ClientId:        ptr.String("__ClientId__"),
+					ClientSecretArn: ptr.String("__ClientSecretArn__"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+					TokenUrl:         ptr.String("__TokenUrl__"),
+				},
+				ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+				AllowedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				BlockedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+		},
+		Errors: []types.AgenticConnectorError{
+			{
+				AgenticConnectorId: ptr.String("__AgenticConnectorId__"),
+				ErrorCode:          types.AgenticConnectorErrorCode("NOT_FOUND"),
+				Message:            ptr.String("__Message__"),
+			},
+			{
+				AgenticConnectorId: ptr.String("__AgenticConnectorId__"),
+				ErrorCode:          types.AgenticConnectorErrorCode("NOT_FOUND"),
+				Message:            ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetAgenticConnector, schemas.BatchGetAgenticConnectorResult, schemas.BatchGetAgenticConnectorResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetAgenticConnector.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetAgenticContextMetadata(t *testing.T) {
+	want := &BatchGetAgenticContextMetadataOutput{
+		AgenticContextMetadata: []types.AgenticContextMetadata{
+			{
+				Id:                   ptr.String("__Id__"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				ContextType:          types.AgenticContextType("STEERING"),
+				TargetFilePath:       ptr.String("__TargetFilePath__"),
+				ContextBodySizeBytes: ptr.Int32(1),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:                   ptr.String("__Id__"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				ContextType:          types.AgenticContextType("STEERING"),
+				TargetFilePath:       ptr.String("__TargetFilePath__"),
+				ContextBodySizeBytes: ptr.Int32(1),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		Errors: []types.AgenticContextError{
+			{
+				AgenticContextId: ptr.String("__AgenticContextId__"),
+				ErrorCode:        types.AgenticContextErrorCode("NOT_FOUND"),
+				Message:          ptr.String("__Message__"),
+			},
+			{
+				AgenticContextId: ptr.String("__AgenticContextId__"),
+				ErrorCode:        types.AgenticContextErrorCode("NOT_FOUND"),
+				Message:          ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetAgenticContextMetadata, schemas.BatchGetAgenticContextMetadataResult, schemas.BatchGetAgenticContextMetadataResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetAgenticContextMetadata.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T) {
+	want := &BatchGetAgenticPersonaConfigurationOutput{
+		AgenticPersonaConfigurations: []types.AgenticPersonaConfiguration{
+			{
+				Id:             ptr.String("__Id__"),
+				Name:           ptr.String("__Name__"),
+				Description:    ptr.String("__Description__"),
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ModelIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticConnectorIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticContextIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
+				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
+			},
+			{
+				Id:             ptr.String("__Id__"),
+				Name:           ptr.String("__Name__"),
+				Description:    ptr.String("__Description__"),
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ModelIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticConnectorIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticContextIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
+				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
+			},
+		},
+		Errors: []types.AgenticPersonaConfigurationError{
+			{
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				ErrorCode:                     types.AgenticPersonaConfigurationErrorCode("NOT_FOUND"),
+				Message:                       ptr.String("__Message__"),
+			},
+			{
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				ErrorCode:                     types.AgenticPersonaConfigurationErrorCode("NOT_FOUND"),
+				Message:                       ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetAgenticPersonaConfiguration, schemas.BatchGetAgenticPersonaConfigurationResult, schemas.BatchGetAgenticPersonaConfigurationResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetAgenticPersonaConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetModel(t *testing.T) {
+	want := &BatchGetModelOutput{
+		Models: []types.Model{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+		},
+		Errors: []types.ModelError{
+			{
+				ModelId:   ptr.String("__ModelId__"),
+				ErrorCode: types.ModelErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				ModelId:   ptr.String("__ModelId__"),
+				ErrorCode: types.ModelErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetModel, schemas.BatchGetModelResult, schemas.BatchGetModelResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetModel.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &BatchGetWorkspaceEnforcedPolicyOutput{
+		Policies: []types.WorkspaceEnforcedPolicy{
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+		},
+		Errors: []types.WorkspaceEnforcedPolicyError{
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.WorkspaceEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.WorkspaceEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetWorkspaceEnforcedPolicy, schemas.BatchGetWorkspaceEnforcedPolicyResult, schemas.BatchGetWorkspaceEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetWorkspaceEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CopyWorkspaceImage(t *testing.T) {
 	want := &CopyWorkspaceImageOutput{
 		ImageId: ptr.String("__ImageId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CopyWorkspaceImage, schemas.CopyWorkspaceImageResult, schemas.CopyWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -306,7 +875,7 @@ func TestUpdateResponseSnapshot_CreateAccountLinkInvitation(t *testing.T) {
 			TargetAccountId:   ptr.String("__TargetAccountId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateAccountLinkInvitation, schemas.CreateAccountLinkInvitationResult, schemas.CreateAccountLinkInvitationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -326,11 +895,88 @@ func TestUpdateResponseSnapshot_CreateAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateAgentEnforcedPolicy(t *testing.T) {
+	want := &CreateAgentEnforcedPolicyOutput{
+		PolicySummary: &types.AgentEnforcedPolicySummary{
+			Id:        ptr.String("__Id__"),
+			Name:      ptr.String("__Name__"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Owner:     types.ResourceOwnerType("SELF"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgentEnforcedPolicy, schemas.CreateAgentEnforcedPolicyResult, schemas.CreateAgentEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateAgentEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateAgenticContext(t *testing.T) {
+	want := &CreateAgenticContextOutput{
+		AgenticContextId: ptr.String("__AgenticContextId__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgenticContext, schemas.CreateAgenticContextResult, schemas.CreateAgenticContextResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateAgenticContext.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
+	want := &CreateAgenticPersonaConfigurationOutput{
+		AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgenticPersonaConfiguration, schemas.CreateAgenticPersonaConfigurationResult, schemas.CreateAgenticPersonaConfigurationResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateAgenticPersonaConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateConnectClientAddIn(t *testing.T) {
 	want := &CreateConnectClientAddInOutput{
 		AddInId: ptr.String("__AddInId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateConnectClientAddIn, schemas.CreateConnectClientAddInResult, schemas.CreateConnectClientAddInResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -354,7 +1000,7 @@ func TestUpdateResponseSnapshot_CreateConnectionAlias(t *testing.T) {
 	want := &CreateConnectionAliasOutput{
 		AliasId: ptr.String("__AliasId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateConnectionAlias, schemas.CreateConnectionAliasResult, schemas.CreateConnectionAliasResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -378,7 +1024,7 @@ func TestUpdateResponseSnapshot_CreateIpGroup(t *testing.T) {
 	want := &CreateIpGroupOutput{
 		GroupId: ptr.String("__GroupId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateIpGroup, schemas.CreateIpGroupResult, schemas.CreateIpGroupResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -457,7 +1103,7 @@ func TestUpdateResponseSnapshot_CreateStandbyWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateStandbyWorkspaces, schemas.CreateStandbyWorkspacesResult, schemas.CreateStandbyWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -479,7 +1125,7 @@ func TestUpdateResponseSnapshot_CreateStandbyWorkspaces(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CreateTags(t *testing.T) {
 	want := &CreateTagsOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateTags, schemas.CreateTagsResult, schemas.CreateTagsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -503,7 +1149,7 @@ func TestUpdateResponseSnapshot_CreateUpdatedWorkspaceImage(t *testing.T) {
 	want := &CreateUpdatedWorkspaceImageOutput{
 		ImageId: ptr.String("__ImageId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateUpdatedWorkspaceImage, schemas.CreateUpdatedWorkspaceImageResult, schemas.CreateUpdatedWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -546,7 +1192,7 @@ func TestUpdateResponseSnapshot_CreateWorkspaceBundle(t *testing.T) {
 			BundleType:      types.BundleType("REGULAR"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateWorkspaceBundle, schemas.CreateWorkspaceBundleResult, schemas.CreateWorkspaceBundleResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -566,6 +1212,35 @@ func TestUpdateResponseSnapshot_CreateWorkspaceBundle(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &CreateWorkspaceEnforcedPolicyOutput{
+		PolicySummary: &types.WorkspaceEnforcedPolicySummary{
+			Id:        ptr.String("__Id__"),
+			Name:      ptr.String("__Name__"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Owner:     types.ResourceOwnerType("SELF"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateWorkspaceEnforcedPolicy, schemas.CreateWorkspaceEnforcedPolicyResult, schemas.CreateWorkspaceEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateWorkspaceEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateWorkspaceImage(t *testing.T) {
 	want := &CreateWorkspaceImageOutput{
 		ImageId:     ptr.String("__ImageId__"),
@@ -579,7 +1254,7 @@ func TestUpdateResponseSnapshot_CreateWorkspaceImage(t *testing.T) {
 		Created:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		OwnerAccountId:  ptr.String("__OwnerAccountId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateWorkspaceImage, schemas.CreateWorkspaceImageResult, schemas.CreateWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -637,8 +1312,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 							Value: ptr.String("__Value__"),
 						},
 					},
-					WorkspaceName: ptr.String("__WorkspaceName__"),
-					Ipv6Address:   ptr.String("__Ipv6Address__"),
+					WorkspaceName:                 ptr.String("__WorkspaceName__"),
+					Ipv6Address:                   ptr.String("__Ipv6Address__"),
+					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -678,8 +1354,9 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 							Value: ptr.String("__Value__"),
 						},
 					},
-					WorkspaceName: ptr.String("__WorkspaceName__"),
-					Ipv6Address:   ptr.String("__Ipv6Address__"),
+					WorkspaceName:                 ptr.String("__WorkspaceName__"),
+					Ipv6Address:                   ptr.String("__Ipv6Address__"),
+					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -759,6 +1436,7 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 			{
 				WorkspaceId:                 ptr.String("__WorkspaceId__"),
@@ -833,10 +1511,11 @@ func TestUpdateResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateWorkspaces, schemas.CreateWorkspacesResult, schemas.CreateWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -896,7 +1575,7 @@ func TestUpdateResponseSnapshot_CreateWorkspacesPool(t *testing.T) {
 			RunningMode: types.PoolsRunningMode("AUTO_STOP"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateWorkspacesPool, schemas.CreateWorkspacesPoolResult, schemas.CreateWorkspacesPoolResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -925,7 +1604,7 @@ func TestUpdateResponseSnapshot_DeleteAccountLinkInvitation(t *testing.T) {
 			TargetAccountId:   ptr.String("__TargetAccountId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteAccountLinkInvitation, schemas.DeleteAccountLinkInvitationResult, schemas.DeleteAccountLinkInvitationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -945,9 +1624,75 @@ func TestUpdateResponseSnapshot_DeleteAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteAgentEnforcedPolicy(t *testing.T) {
+	want := &DeleteAgentEnforcedPolicyOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteAgentEnforcedPolicy, schemas.DeleteAgentEnforcedPolicyResult, schemas.DeleteAgentEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteAgentEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteAgenticContext(t *testing.T) {
+	want := &DeleteAgenticContextOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteAgenticContext, schemas.DeleteAgenticContextResult, schemas.DeleteAgenticContextResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteAgenticContext.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteAgenticPersonaConfiguration(t *testing.T) {
+	want := &DeleteAgenticPersonaConfigurationOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteAgenticPersonaConfiguration, schemas.DeleteAgenticPersonaConfigurationResult, schemas.DeleteAgenticPersonaConfigurationResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteAgenticPersonaConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteClientBranding(t *testing.T) {
 	want := &DeleteClientBrandingOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteClientBranding, schemas.DeleteClientBrandingResult, schemas.DeleteClientBrandingResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -969,7 +1714,7 @@ func TestUpdateResponseSnapshot_DeleteClientBranding(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteConnectClientAddIn(t *testing.T) {
 	want := &DeleteConnectClientAddInOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteConnectClientAddIn, schemas.DeleteConnectClientAddInResult, schemas.DeleteConnectClientAddInResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -991,7 +1736,7 @@ func TestUpdateResponseSnapshot_DeleteConnectClientAddIn(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteConnectionAlias(t *testing.T) {
 	want := &DeleteConnectionAliasOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteConnectionAlias, schemas.DeleteConnectionAliasResult, schemas.DeleteConnectionAliasResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1013,7 +1758,7 @@ func TestUpdateResponseSnapshot_DeleteConnectionAlias(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteIpGroup(t *testing.T) {
 	want := &DeleteIpGroupOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteIpGroup, schemas.DeleteIpGroupResult, schemas.DeleteIpGroupResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1035,7 +1780,7 @@ func TestUpdateResponseSnapshot_DeleteIpGroup(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteTags(t *testing.T) {
 	want := &DeleteTagsOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteTags, schemas.DeleteTagsResult, schemas.DeleteTagsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1057,7 +1802,7 @@ func TestUpdateResponseSnapshot_DeleteTags(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteWorkspaceBundle(t *testing.T) {
 	want := &DeleteWorkspaceBundleOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteWorkspaceBundle, schemas.DeleteWorkspaceBundleResult, schemas.DeleteWorkspaceBundleResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1077,9 +1822,31 @@ func TestUpdateResponseSnapshot_DeleteWorkspaceBundle(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &DeleteWorkspaceEnforcedPolicyOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteWorkspaceEnforcedPolicy, schemas.DeleteWorkspaceEnforcedPolicyResult, schemas.DeleteWorkspaceEnforcedPolicyResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteWorkspaceEnforcedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteWorkspaceImage(t *testing.T) {
 	want := &DeleteWorkspaceImageOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteWorkspaceImage, schemas.DeleteWorkspaceImageResult, schemas.DeleteWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1130,7 +1897,7 @@ func TestUpdateResponseSnapshot_DeployWorkspaceApplications(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeployWorkspaceApplications, schemas.DeployWorkspaceApplicationsResult, schemas.DeployWorkspaceApplicationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1152,7 +1919,7 @@ func TestUpdateResponseSnapshot_DeployWorkspaceApplications(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeregisterWorkspaceDirectory(t *testing.T) {
 	want := &DeregisterWorkspaceDirectoryOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DeregisterWorkspaceDirectory, schemas.DeregisterWorkspaceDirectoryResult, schemas.DeregisterWorkspaceDirectoryResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1179,7 +1946,7 @@ func TestUpdateResponseSnapshot_DescribeAccount(t *testing.T) {
 		DedicatedTenancyAccountType:         types.DedicatedTenancyAccountType("SOURCE_ACCOUNT"),
 		Message:                             ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAccount, schemas.DescribeAccountResult, schemas.DescribeAccountResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1221,7 +1988,7 @@ func TestUpdateResponseSnapshot_DescribeAccountModifications(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAccountModifications, schemas.DescribeAccountModificationsResult, schemas.DescribeAccountModificationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1271,7 +2038,7 @@ func TestUpdateResponseSnapshot_DescribeApplicationAssociations(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeApplicationAssociations, schemas.DescribeApplicationAssociationsResult, schemas.DescribeApplicationAssociationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1331,7 +2098,7 @@ func TestUpdateResponseSnapshot_DescribeApplications(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeApplications, schemas.DescribeApplicationsResult, schemas.DescribeApplicationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1380,7 +2147,7 @@ func TestUpdateResponseSnapshot_DescribeBundleAssociations(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeBundleAssociations, schemas.DescribeBundleAssociationsResult, schemas.DescribeBundleAssociationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1459,7 +2226,7 @@ func TestUpdateResponseSnapshot_DescribeClientBranding(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeClientBranding, schemas.DescribeClientBrandingResult, schemas.DescribeClientBrandingResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1500,7 +2267,7 @@ func TestUpdateResponseSnapshot_DescribeClientProperties(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeClientProperties, schemas.DescribeClientPropertiesResult, schemas.DescribeClientPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1538,7 +2305,7 @@ func TestUpdateResponseSnapshot_DescribeConnectClientAddIns(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeConnectClientAddIns, schemas.DescribeConnectClientAddInsResult, schemas.DescribeConnectClientAddInsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1573,7 +2340,7 @@ func TestUpdateResponseSnapshot_DescribeConnectionAliasPermissions(t *testing.T)
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeConnectionAliasPermissions, schemas.DescribeConnectionAliasPermissionsResult, schemas.DescribeConnectionAliasPermissionsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1639,7 +2406,7 @@ func TestUpdateResponseSnapshot_DescribeConnectionAliases(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeConnectionAliases, schemas.DescribeConnectionAliasesResult, schemas.DescribeConnectionAliasesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1683,7 +2450,7 @@ func TestUpdateResponseSnapshot_DescribeCustomWorkspaceImageImport(t *testing.T)
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeCustomWorkspaceImageImport, schemas.DescribeCustomWorkspaceImageImportResult, schemas.DescribeCustomWorkspaceImageImportResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1732,7 +2499,7 @@ func TestUpdateResponseSnapshot_DescribeImageAssociations(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeImageAssociations, schemas.DescribeImageAssociationsResult, schemas.DescribeImageAssociationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1788,7 +2555,7 @@ func TestUpdateResponseSnapshot_DescribeIpGroups(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeIpGroups, schemas.DescribeIpGroupsResult, schemas.DescribeIpGroupsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1821,7 +2588,7 @@ func TestUpdateResponseSnapshot_DescribeTags(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeTags, schemas.DescribeTagsResult, schemas.DescribeTagsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1870,7 +2637,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceAssociations(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceAssociations, schemas.DescribeWorkspaceAssociationsResult, schemas.DescribeWorkspaceAssociationsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1936,7 +2703,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceBundles(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceBundles, schemas.DescribeWorkspaceBundlesResult, schemas.DescribeWorkspaceBundlesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2022,11 +2789,13 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 				},
 				Tenancy: types.Tenancy("DEDICATED"),
 				SelfservicePermissions: &types.SelfservicePermissions{
-					RestartWorkspace:   types.ReconnectEnum("ENABLED"),
-					IncreaseVolumeSize: types.ReconnectEnum("ENABLED"),
-					ChangeComputeType:  types.ReconnectEnum("ENABLED"),
-					SwitchRunningMode:  types.ReconnectEnum("ENABLED"),
-					RebuildWorkspace:   types.ReconnectEnum("ENABLED"),
+					RestartWorkspace:     types.ReconnectEnum("ENABLED"),
+					IncreaseVolumeSize:   types.ReconnectEnum("ENABLED"),
+					ChangeComputeType:    types.ReconnectEnum("ENABLED"),
+					SwitchRunningMode:    types.ReconnectEnum("ENABLED"),
+					RebuildWorkspace:     types.ReconnectEnum("ENABLED"),
+					NestedVirtualization: types.ReconnectEnum("ENABLED"),
+					EnableEndUserAdvisor: types.ReconnectEnum("ENABLED"),
 				},
 				SamlProperties: &types.SamlProperties{
 					Status:                  types.SamlStatusEnum("DISABLED"),
@@ -2083,7 +2852,8 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 						PreferredProtocol: types.AGAPreferredProtocolForDirectory("TCP"),
 					},
 				},
-				ErrorMessage: ptr.String("__ErrorMessage__"),
+				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
 			},
 			{
 				DirectoryId:      ptr.String("__DirectoryId__"),
@@ -2148,11 +2918,13 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 				},
 				Tenancy: types.Tenancy("DEDICATED"),
 				SelfservicePermissions: &types.SelfservicePermissions{
-					RestartWorkspace:   types.ReconnectEnum("ENABLED"),
-					IncreaseVolumeSize: types.ReconnectEnum("ENABLED"),
-					ChangeComputeType:  types.ReconnectEnum("ENABLED"),
-					SwitchRunningMode:  types.ReconnectEnum("ENABLED"),
-					RebuildWorkspace:   types.ReconnectEnum("ENABLED"),
+					RestartWorkspace:     types.ReconnectEnum("ENABLED"),
+					IncreaseVolumeSize:   types.ReconnectEnum("ENABLED"),
+					ChangeComputeType:    types.ReconnectEnum("ENABLED"),
+					SwitchRunningMode:    types.ReconnectEnum("ENABLED"),
+					RebuildWorkspace:     types.ReconnectEnum("ENABLED"),
+					NestedVirtualization: types.ReconnectEnum("ENABLED"),
+					EnableEndUserAdvisor: types.ReconnectEnum("ENABLED"),
 				},
 				SamlProperties: &types.SamlProperties{
 					Status:                  types.SamlStatusEnum("DISABLED"),
@@ -2209,12 +2981,13 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceDirectories(t *testing.T) {
 						PreferredProtocol: types.AGAPreferredProtocolForDirectory("TCP"),
 					},
 				},
-				ErrorMessage: ptr.String("__ErrorMessage__"),
+				WorkspaceOsUserMode: types.WorkspaceOSUserMode("LOCAL_USER"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceDirectories, schemas.DescribeWorkspaceDirectoriesResult, schemas.DescribeWorkspaceDirectoriesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2247,7 +3020,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceImagePermissions(t *testing.T) 
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceImagePermissions, schemas.DescribeWorkspaceImagePermissionsResult, schemas.DescribeWorkspaceImagePermissionsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2329,7 +3102,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceImages(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceImages, schemas.DescribeWorkspaceImagesResult, schemas.DescribeWorkspaceImagesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2368,7 +3141,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaceSnapshots(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaceSnapshots, schemas.DescribeWorkspaceSnapshotsResult, schemas.DescribeWorkspaceSnapshotsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2464,6 +3237,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 			{
 				WorkspaceId:                 ptr.String("__WorkspaceId__"),
@@ -2538,11 +3312,12 @@ func TestUpdateResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspaces, schemas.DescribeWorkspacesResult, schemas.DescribeWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2580,7 +3355,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspacesConnectionStatus(t *testing.T)
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspacesConnectionStatus, schemas.DescribeWorkspacesConnectionStatusResult, schemas.DescribeWorkspacesConnectionStatusResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2634,7 +3409,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspacesPoolSessions(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspacesPoolSessions, schemas.DescribeWorkspacesPoolSessionsResult, schemas.DescribeWorkspacesPoolSessionsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2734,7 +3509,7 @@ func TestUpdateResponseSnapshot_DescribeWorkspacesPools(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeWorkspacesPools, schemas.DescribeWorkspacesPoolsResult, schemas.DescribeWorkspacesPoolsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2754,9 +3529,31 @@ func TestUpdateResponseSnapshot_DescribeWorkspacesPools(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DisassociateAccountModels(t *testing.T) {
+	want := &DisassociateAccountModelsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateAccountModels, schemas.DisassociateAccountModelsResult, schemas.DisassociateAccountModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateAccountModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisassociateConnectionAlias(t *testing.T) {
 	want := &DisassociateConnectionAliasOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DisassociateConnectionAlias, schemas.DisassociateConnectionAliasResult, schemas.DisassociateConnectionAliasResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2778,7 +3575,7 @@ func TestUpdateResponseSnapshot_DisassociateConnectionAlias(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DisassociateIpGroups(t *testing.T) {
 	want := &DisassociateIpGroupsOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DisassociateIpGroups, schemas.DisassociateIpGroupsResult, schemas.DisassociateIpGroupsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2798,6 +3595,50 @@ func TestUpdateResponseSnapshot_DisassociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DisassociateWorkspaceAgenticConnectors(t *testing.T) {
+	want := &DisassociateWorkspaceAgenticConnectorsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateWorkspaceAgenticConnectors, schemas.DisassociateWorkspaceAgenticConnectorsResult, schemas.DisassociateWorkspaceAgenticConnectorsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateWorkspaceAgenticConnectors.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisassociateWorkspaceAgenticContexts(t *testing.T) {
+	want := &DisassociateWorkspaceAgenticContextsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateWorkspaceAgenticContexts, schemas.DisassociateWorkspaceAgenticContextsResult, schemas.DisassociateWorkspaceAgenticContextsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateWorkspaceAgenticContexts.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	want := &DisassociateWorkspaceApplicationOutput{
 		Association: &types.WorkspaceResourceAssociation{
@@ -2813,7 +3654,7 @@ func TestUpdateResponseSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 			WorkspaceId: ptr.String("__WorkspaceId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.DisassociateWorkspaceApplication, schemas.DisassociateWorkspaceApplicationResult, schemas.DisassociateWorkspaceApplicationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2833,6 +3674,28 @@ func TestUpdateResponseSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DisassociateWorkspaceModels(t *testing.T) {
+	want := &DisassociateWorkspaceModelsOutput{}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateWorkspaceModels, schemas.DisassociateWorkspaceModelsResult, schemas.DisassociateWorkspaceModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateWorkspaceModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetAccountLink(t *testing.T) {
 	want := &GetAccountLinkOutput{
 		AccountLink: &types.AccountLink{
@@ -2842,7 +3705,7 @@ func TestUpdateResponseSnapshot_GetAccountLink(t *testing.T) {
 			TargetAccountId:   ptr.String("__TargetAccountId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.GetAccountLink, schemas.GetAccountLinkResult, schemas.GetAccountLinkResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2858,6 +3721,149 @@ func TestUpdateResponseSnapshot_GetAccountLink(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetAccountLink.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgenticAccountSetup(t *testing.T) {
+	want := &GetAgenticAccountSetupOutput{
+		AgenticAccountSetup: &types.AgenticAccountSetup{
+			Status:       types.AgenticAccountSetupStatus("NOT_SET_UP"),
+			ErrorCode:    types.AgenticAccountSetupErrorCode("INFERENCE_PROVIDER_ACCESS_DENIED"),
+			ErrorMessage: ptr.String("__ErrorMessage__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgenticAccountSetup, schemas.GetAgenticAccountSetupResult, schemas.GetAgenticAccountSetupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgenticAccountSetup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgenticContext(t *testing.T) {
+	want := &GetAgenticContextOutput{
+		AgenticContext: &types.AgenticContext{
+			Id:                   ptr.String("__Id__"),
+			Name:                 ptr.String("__Name__"),
+			Description:          ptr.String("__Description__"),
+			ContextType:          types.AgenticContextType("STEERING"),
+			TargetFilePath:       ptr.String("__TargetFilePath__"),
+			ContextBody:          ptr.String("__ContextBody__"),
+			ContextBodySizeBytes: ptr.Int32(1),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgenticContext, schemas.GetAgenticContextResult, schemas.GetAgenticContextResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgenticContext.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
+	want := &GetAgenticWorkspaceConfigurationOutput{
+		AgenticWorkspaceConfiguration: &types.AgenticWorkspaceConfiguration{
+			Models: []types.WorkspaceModel{
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+			},
+			AgentRuntime: &types.WorkspaceAgentRuntime{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+			Connectors: []types.WorkspaceAgenticConnector{
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+			},
+			Contexts: []types.WorkspaceAgenticContext{
+				{
+					Id:          ptr.String("__Id__"),
+					Name:        ptr.String("__Name__"),
+					ContextType: types.AgenticContextType("STEERING"),
+					FileName:    ptr.String("__FileName__"),
+				},
+				{
+					Id:          ptr.String("__Id__"),
+					Name:        ptr.String("__Name__"),
+					ContextType: types.AgenticContextType("STEERING"),
+					FileName:    ptr.String("__FileName__"),
+				},
+			},
+			WorkspaceEnforcedPolicy: &types.WorkspaceEnforcedPolicyAssociation{
+				PolicyId:     ptr.String("__PolicyId__"),
+				SyncStatus:   types.EnforcedPolicySyncStatus("PENDING_UPDATE"),
+				ErrorCode:    types.EnforcedPolicyErrorCode("POLICY_APPLY_FAILED"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			AgentEnforcedPolicy: &types.AgentEnforcedPolicyAssociation{
+				PolicyId:     ptr.String("__PolicyId__"),
+				SyncStatus:   types.EnforcedPolicySyncStatus("PENDING_UPDATE"),
+				ErrorCode:    types.EnforcedPolicyErrorCode("POLICY_APPLY_FAILED"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			AgenticRuntimeState: &types.AgenticRuntimeState{
+				Status:       types.AgenticRuntimeStatus("AVAILABLE"),
+				ErrorCode:    types.AgenticRuntimeErrorCode("BOOT"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgenticWorkspaceConfiguration, schemas.GetAgenticWorkspaceConfigurationResult, schemas.GetAgenticWorkspaceConfigurationResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgenticWorkspaceConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2921,7 +3927,7 @@ func TestUpdateResponseSnapshot_ImportClientBranding(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ImportClientBranding, schemas.ImportClientBrandingResult, schemas.ImportClientBrandingResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2946,7 +3952,7 @@ func TestUpdateResponseSnapshot_ImportCustomWorkspaceImage(t *testing.T) {
 		ImageId: ptr.String("__ImageId__"),
 		State:   types.CustomWorkspaceImageImportState("PENDING"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ImportCustomWorkspaceImage, schemas.ImportCustomWorkspaceImageResult, schemas.ImportCustomWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2970,7 +3976,7 @@ func TestUpdateResponseSnapshot_ImportWorkspaceImage(t *testing.T) {
 	want := &ImportWorkspaceImageOutput{
 		ImageId: ptr.String("__ImageId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ImportWorkspaceImage, schemas.ImportWorkspaceImageResult, schemas.ImportWorkspaceImageResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3008,7 +4014,7 @@ func TestUpdateResponseSnapshot_ListAccountLinks(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ListAccountLinks, schemas.ListAccountLinksResult, schemas.ListAccountLinksResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3028,6 +4034,196 @@ func TestUpdateResponseSnapshot_ListAccountLinks(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListAccountModels(t *testing.T) {
+	want := &ListAccountModelsOutput{
+		Models: []types.AccountModel{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+				Status:  types.AccountModelStatus("ASSOCIATED"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+				Status:  types.AccountModelStatus("ASSOCIATED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListAccountModels, schemas.ListAccountModelsResult, schemas.ListAccountModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAccountModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgentEnforcedPolicies(t *testing.T) {
+	want := &ListAgentEnforcedPoliciesOutput{
+		PolicySummaries: []types.AgentEnforcedPolicyListSummary{
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgentEnforcedPolicies, schemas.ListAgentEnforcedPoliciesResult, schemas.ListAgentEnforcedPoliciesResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgentEnforcedPolicies.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgenticConnectors(t *testing.T) {
+	want := &ListAgenticConnectorsOutput{
+		AgenticConnectorSummaries: []types.AgenticConnectorSummary{
+			{
+				Id:               ptr.String("__Id__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				ServerType:       types.AgenticConnectorServerType("HOSTED"),
+				AuthType:         types.AgenticConnectorAuthType("OAUTH"),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+			{
+				Id:               ptr.String("__Id__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				ServerType:       types.AgenticConnectorServerType("HOSTED"),
+				AuthType:         types.AgenticConnectorAuthType("OAUTH"),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgenticConnectors, schemas.ListAgenticConnectorsResult, schemas.ListAgenticConnectorsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgenticConnectors.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgenticContexts(t *testing.T) {
+	want := &ListAgenticContextsOutput{
+		AgenticContextSummaries: []types.AgenticContextSummary{
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ContextType: types.AgenticContextType("STEERING"),
+			},
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ContextType: types.AgenticContextType("STEERING"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgenticContexts, schemas.ListAgenticContextsResult, schemas.ListAgenticContextsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgenticContexts.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
+	want := &ListAgenticPersonaConfigurationsOutput{
+		AgenticPersonaConfigurationSummaries: []types.AgenticPersonaConfigurationSummary{
+			{
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
+			},
+			{
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgenticPersonaConfigurations, schemas.ListAgenticPersonaConfigurationsResult, schemas.ListAgenticPersonaConfigurationsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgenticPersonaConfigurations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListAvailableManagementCidrRanges(t *testing.T) {
 	want := &ListAvailableManagementCidrRangesOutput{
 		ManagementCidrRanges: []string{
@@ -3036,7 +4232,7 @@ func TestUpdateResponseSnapshot_ListAvailableManagementCidrRanges(t *testing.T) 
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ListAvailableManagementCidrRanges, schemas.ListAvailableManagementCidrRangesResult, schemas.ListAvailableManagementCidrRangesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3056,12 +4252,82 @@ func TestUpdateResponseSnapshot_ListAvailableManagementCidrRanges(t *testing.T) 
 	}
 }
 
+func TestUpdateResponseSnapshot_ListSupportedModels(t *testing.T) {
+	want := &ListSupportedModelsOutput{
+		ModelSummaries: []types.ModelSummary{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListSupportedModels, schemas.ListSupportedModelsResult, schemas.ListSupportedModelsResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSupportedModels.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListWorkspaceEnforcedPolicies(t *testing.T) {
+	want := &ListWorkspaceEnforcedPoliciesOutput{
+		PolicySummaries: []types.WorkspaceEnforcedPolicyListSummary{
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.ListWorkspaceEnforcedPolicies, schemas.ListWorkspaceEnforcedPoliciesResult, schemas.ListWorkspaceEnforcedPoliciesResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListWorkspaceEnforcedPolicies.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_MigrateWorkspace(t *testing.T) {
 	want := &MigrateWorkspaceOutput{
 		SourceWorkspaceId: ptr.String("__SourceWorkspaceId__"),
 		TargetWorkspaceId: ptr.String("__TargetWorkspaceId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.MigrateWorkspace, schemas.MigrateWorkspaceResult, schemas.MigrateWorkspaceResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3085,7 +4351,7 @@ func TestUpdateResponseSnapshot_ModifyAccount(t *testing.T) {
 	want := &ModifyAccountOutput{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyAccount, schemas.ModifyAccountResult, schemas.ModifyAccountResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3107,7 +4373,7 @@ func TestUpdateResponseSnapshot_ModifyAccount(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyCertificateBasedAuthProperties(t *testing.T) {
 	want := &ModifyCertificateBasedAuthPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyCertificateBasedAuthProperties, schemas.ModifyCertificateBasedAuthPropertiesResult, schemas.ModifyCertificateBasedAuthPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3129,7 +4395,7 @@ func TestUpdateResponseSnapshot_ModifyCertificateBasedAuthProperties(t *testing.
 
 func TestUpdateResponseSnapshot_ModifyClientProperties(t *testing.T) {
 	want := &ModifyClientPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyClientProperties, schemas.ModifyClientPropertiesResult, schemas.ModifyClientPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3151,7 +4417,7 @@ func TestUpdateResponseSnapshot_ModifyClientProperties(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyEndpointEncryptionMode(t *testing.T) {
 	want := &ModifyEndpointEncryptionModeOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyEndpointEncryptionMode, schemas.ModifyEndpointEncryptionModeResponse, schemas.ModifyEndpointEncryptionModeResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3173,7 +4439,7 @@ func TestUpdateResponseSnapshot_ModifyEndpointEncryptionMode(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifySamlProperties(t *testing.T) {
 	want := &ModifySamlPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifySamlProperties, schemas.ModifySamlPropertiesResult, schemas.ModifySamlPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3195,7 +4461,7 @@ func TestUpdateResponseSnapshot_ModifySamlProperties(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifySelfservicePermissions(t *testing.T) {
 	want := &ModifySelfservicePermissionsOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifySelfservicePermissions, schemas.ModifySelfservicePermissionsResult, schemas.ModifySelfservicePermissionsResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3217,7 +4483,7 @@ func TestUpdateResponseSnapshot_ModifySelfservicePermissions(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyStreamingProperties(t *testing.T) {
 	want := &ModifyStreamingPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyStreamingProperties, schemas.ModifyStreamingPropertiesResult, schemas.ModifyStreamingPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3239,7 +4505,7 @@ func TestUpdateResponseSnapshot_ModifyStreamingProperties(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyWorkspaceAccessProperties(t *testing.T) {
 	want := &ModifyWorkspaceAccessPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceAccessProperties, schemas.ModifyWorkspaceAccessPropertiesResult, schemas.ModifyWorkspaceAccessPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3261,7 +4527,7 @@ func TestUpdateResponseSnapshot_ModifyWorkspaceAccessProperties(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) {
 	want := &ModifyWorkspaceCreationPropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceCreationProperties, schemas.ModifyWorkspaceCreationPropertiesResult, schemas.ModifyWorkspaceCreationPropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3283,7 +4549,7 @@ func TestUpdateResponseSnapshot_ModifyWorkspaceCreationProperties(t *testing.T) 
 
 func TestUpdateResponseSnapshot_ModifyWorkspaceProperties(t *testing.T) {
 	want := &ModifyWorkspacePropertiesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceProperties, schemas.ModifyWorkspacePropertiesResult, schemas.ModifyWorkspacePropertiesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3305,7 +4571,7 @@ func TestUpdateResponseSnapshot_ModifyWorkspaceProperties(t *testing.T) {
 
 func TestUpdateResponseSnapshot_ModifyWorkspaceState(t *testing.T) {
 	want := &ModifyWorkspaceStateOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceState, schemas.ModifyWorkspaceStateResult, schemas.ModifyWorkspaceStateResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3340,7 +4606,7 @@ func TestUpdateResponseSnapshot_RebootWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RebootWorkspaces, schemas.RebootWorkspacesResult, schemas.RebootWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3375,7 +4641,7 @@ func TestUpdateResponseSnapshot_RebuildWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RebuildWorkspaces, schemas.RebuildWorkspacesResult, schemas.RebuildWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3400,7 +4666,7 @@ func TestUpdateResponseSnapshot_RegisterWorkspaceDirectory(t *testing.T) {
 		DirectoryId: ptr.String("__DirectoryId__"),
 		State:       types.WorkspaceDirectoryState("REGISTERING"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RegisterWorkspaceDirectory, schemas.RegisterWorkspaceDirectoryResult, schemas.RegisterWorkspaceDirectoryResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3429,7 +4695,7 @@ func TestUpdateResponseSnapshot_RejectAccountLinkInvitation(t *testing.T) {
 			TargetAccountId:   ptr.String("__TargetAccountId__"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RejectAccountLinkInvitation, schemas.RejectAccountLinkInvitationResult, schemas.RejectAccountLinkInvitationResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3451,7 +4717,7 @@ func TestUpdateResponseSnapshot_RejectAccountLinkInvitation(t *testing.T) {
 
 func TestUpdateResponseSnapshot_RestoreWorkspace(t *testing.T) {
 	want := &RestoreWorkspaceOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RestoreWorkspace, schemas.RestoreWorkspaceResult, schemas.RestoreWorkspaceResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3473,7 +4739,7 @@ func TestUpdateResponseSnapshot_RestoreWorkspace(t *testing.T) {
 
 func TestUpdateResponseSnapshot_RevokeIpRules(t *testing.T) {
 	want := &RevokeIpRulesOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RevokeIpRules, schemas.RevokeIpRulesResult, schemas.RevokeIpRulesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3493,6 +4759,34 @@ func TestUpdateResponseSnapshot_RevokeIpRules(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_StartAgenticAccountSetup(t *testing.T) {
+	want := &StartAgenticAccountSetupOutput{
+		AgenticAccountSetup: &types.AgenticAccountSetup{
+			Status:       types.AgenticAccountSetupStatus("NOT_SET_UP"),
+			ErrorCode:    types.AgenticAccountSetupErrorCode("INFERENCE_PROVIDER_ACCESS_DENIED"),
+			ErrorMessage: ptr.String("__ErrorMessage__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.StartAgenticAccountSetup, schemas.StartAgenticAccountSetupResult, schemas.StartAgenticAccountSetupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartAgenticAccountSetup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_StartWorkspaces(t *testing.T) {
 	want := &StartWorkspacesOutput{
 		FailedRequests: []types.FailedWorkspaceChangeRequest{
@@ -3508,7 +4802,7 @@ func TestUpdateResponseSnapshot_StartWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.StartWorkspaces, schemas.StartWorkspacesResult, schemas.StartWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3530,7 +4824,7 @@ func TestUpdateResponseSnapshot_StartWorkspaces(t *testing.T) {
 
 func TestUpdateResponseSnapshot_StartWorkspacesPool(t *testing.T) {
 	want := &StartWorkspacesPoolOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.StartWorkspacesPool, schemas.StartWorkspacesPoolResult, schemas.StartWorkspacesPoolResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3565,7 +4859,7 @@ func TestUpdateResponseSnapshot_StopWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.StopWorkspaces, schemas.StopWorkspacesResult, schemas.StopWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3587,7 +4881,7 @@ func TestUpdateResponseSnapshot_StopWorkspaces(t *testing.T) {
 
 func TestUpdateResponseSnapshot_StopWorkspacesPool(t *testing.T) {
 	want := &StopWorkspacesPoolOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.StopWorkspacesPool, schemas.StopWorkspacesPoolResult, schemas.StopWorkspacesPoolResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3622,7 +4916,7 @@ func TestUpdateResponseSnapshot_TerminateWorkspaces(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.TerminateWorkspaces, schemas.TerminateWorkspacesResult, schemas.TerminateWorkspacesResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3644,7 +4938,7 @@ func TestUpdateResponseSnapshot_TerminateWorkspaces(t *testing.T) {
 
 func TestUpdateResponseSnapshot_TerminateWorkspacesPool(t *testing.T) {
 	want := &TerminateWorkspacesPoolOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.TerminateWorkspacesPool, schemas.TerminateWorkspacesPoolResult, schemas.TerminateWorkspacesPoolResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3666,7 +4960,7 @@ func TestUpdateResponseSnapshot_TerminateWorkspacesPool(t *testing.T) {
 
 func TestUpdateResponseSnapshot_TerminateWorkspacesPoolSession(t *testing.T) {
 	want := &TerminateWorkspacesPoolSessionOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.TerminateWorkspacesPoolSession, schemas.TerminateWorkspacesPoolSessionResult, schemas.TerminateWorkspacesPoolSessionResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3686,9 +4980,67 @@ func TestUpdateResponseSnapshot_TerminateWorkspacesPoolSession(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateAgenticConnectorActivationStatus(t *testing.T) {
+	want := &UpdateAgenticConnectorActivationStatusOutput{
+		AgenticConnector: &types.AgenticConnector{
+			Id:          ptr.String("__Id__"),
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			ServerType:  types.AgenticConnectorServerType("HOSTED"),
+			Url:         ptr.String("__Url__"),
+			Command:     ptr.String("__Command__"),
+			Args: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AuthType: types.AgenticConnectorAuthType("OAUTH"),
+			OAuthConfig: &types.AgenticConnectorOAuthConfig{
+				ClientId:        ptr.String("__ClientId__"),
+				ClientSecretArn: ptr.String("__ClientSecretArn__"),
+				Scopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+				TokenUrl:         ptr.String("__TokenUrl__"),
+			},
+			ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+			AllowedTools: []string{
+				"__Member__",
+				"__Member__",
+			},
+			BlockedTools: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateAgenticConnectorActivationStatus, schemas.UpdateAgenticConnectorActivationStatusResult, schemas.UpdateAgenticConnectorActivationStatusResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateAgenticConnectorActivationStatus.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateConnectClientAddIn(t *testing.T) {
 	want := &UpdateConnectClientAddInOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateConnectClientAddIn, schemas.UpdateConnectClientAddInResult, schemas.UpdateConnectClientAddInResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3710,7 +5062,7 @@ func TestUpdateResponseSnapshot_UpdateConnectClientAddIn(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateConnectionAliasPermission(t *testing.T) {
 	want := &UpdateConnectionAliasPermissionOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateConnectionAliasPermission, schemas.UpdateConnectionAliasPermissionResult, schemas.UpdateConnectionAliasPermissionResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3732,7 +5084,7 @@ func TestUpdateResponseSnapshot_UpdateConnectionAliasPermission(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateRulesOfIpGroup(t *testing.T) {
 	want := &UpdateRulesOfIpGroupOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateRulesOfIpGroup, schemas.UpdateRulesOfIpGroupResult, schemas.UpdateRulesOfIpGroupResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3754,7 +5106,7 @@ func TestUpdateResponseSnapshot_UpdateRulesOfIpGroup(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateWorkspaceBundle(t *testing.T) {
 	want := &UpdateWorkspaceBundleOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateWorkspaceBundle, schemas.UpdateWorkspaceBundleResult, schemas.UpdateWorkspaceBundleResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3776,7 +5128,7 @@ func TestUpdateResponseSnapshot_UpdateWorkspaceBundle(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateWorkspaceImagePermission(t *testing.T) {
 	want := &UpdateWorkspaceImagePermissionOutput{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateWorkspaceImagePermission, schemas.UpdateWorkspaceImagePermissionResult, schemas.UpdateWorkspaceImagePermissionResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3836,7 +5188,7 @@ func TestUpdateResponseSnapshot_UpdateWorkspacesPool(t *testing.T) {
 			RunningMode: types.PoolsRunningMode("AUTO_STOP"),
 		},
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateWorkspacesPool, schemas.UpdateWorkspacesPoolResult, schemas.UpdateWorkspacesPoolResult)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3860,7 +5212,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3875,7 +5227,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("AccessDeniedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -3883,7 +5235,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 
 func TestUpdateResponseSnapshot_Error_ApplicationNotSupportedException(t *testing.T) {
 	want := &types.ApplicationNotSupportedException{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.ApplicationNotSupportedException, schemas.ApplicationNotSupportedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3898,7 +5250,7 @@ func TestUpdateResponseSnapshot_Error_ApplicationNotSupportedException(t *testin
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ApplicationNotSupportedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -3906,7 +5258,7 @@ func TestUpdateResponseSnapshot_Error_ApplicationNotSupportedException(t *testin
 
 func TestUpdateResponseSnapshot_Error_ComputeNotCompatibleException(t *testing.T) {
 	want := &types.ComputeNotCompatibleException{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.ComputeNotCompatibleException, schemas.ComputeNotCompatibleException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3921,7 +5273,7 @@ func TestUpdateResponseSnapshot_Error_ComputeNotCompatibleException(t *testing.T
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ComputeNotCompatibleException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -3929,9 +5281,10 @@ func TestUpdateResponseSnapshot_Error_ComputeNotCompatibleException(t *testing.T
 
 func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 	want := &types.ConflictException{
-		Message: ptr.String("__Message__"),
+		Message:    ptr.String("__Message__"),
+		ResourceId: ptr.String("__ResourceId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3946,7 +5299,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ConflictException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -3954,7 +5307,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 
 func TestUpdateResponseSnapshot_Error_IncompatibleApplicationsException(t *testing.T) {
 	want := &types.IncompatibleApplicationsException{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.IncompatibleApplicationsException, schemas.IncompatibleApplicationsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3969,7 +5322,7 @@ func TestUpdateResponseSnapshot_Error_IncompatibleApplicationsException(t *testi
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("IncompatibleApplicationsException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -3979,7 +5332,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	want := &types.InternalServerException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3994,7 +5347,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InternalServerException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4004,7 +5357,7 @@ func TestUpdateResponseSnapshot_Error_InvalidParameterCombinationException(t *te
 	want := &types.InvalidParameterCombinationException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceAccessProperties, schemas.InvalidParameterCombinationException, schemas.InvalidParameterCombinationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4019,7 +5372,7 @@ func TestUpdateResponseSnapshot_Error_InvalidParameterCombinationException(t *te
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidParameterCombinationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4029,7 +5382,7 @@ func TestUpdateResponseSnapshot_Error_InvalidParameterValuesException(t *testing
 	want := &types.InvalidParameterValuesException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateConnectionAlias, schemas.InvalidParameterValuesException, schemas.InvalidParameterValuesException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4044,7 +5397,7 @@ func TestUpdateResponseSnapshot_Error_InvalidParameterValuesException(t *testing
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidParameterValuesException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4054,7 +5407,7 @@ func TestUpdateResponseSnapshot_Error_InvalidResourceStateException(t *testing.T
 	want := &types.InvalidResourceStateException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateConnectionAlias, schemas.InvalidResourceStateException, schemas.InvalidResourceStateException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4069,7 +5422,7 @@ func TestUpdateResponseSnapshot_Error_InvalidResourceStateException(t *testing.T
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidResourceStateException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4077,7 +5430,7 @@ func TestUpdateResponseSnapshot_Error_InvalidResourceStateException(t *testing.T
 
 func TestUpdateResponseSnapshot_Error_OperatingSystemNotCompatibleException(t *testing.T) {
 	want := &types.OperatingSystemNotCompatibleException{}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.OperatingSystemNotCompatibleException, schemas.OperatingSystemNotCompatibleException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4092,7 +5445,7 @@ func TestUpdateResponseSnapshot_Error_OperatingSystemNotCompatibleException(t *t
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("OperatingSystemNotCompatibleException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4102,7 +5455,7 @@ func TestUpdateResponseSnapshot_Error_OperationInProgressException(t *testing.T)
 	want := &types.OperationInProgressException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.MigrateWorkspace, schemas.OperationInProgressException, schemas.OperationInProgressException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4117,7 +5470,7 @@ func TestUpdateResponseSnapshot_Error_OperationInProgressException(t *testing.T)
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("OperationInProgressException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4128,7 +5481,7 @@ func TestUpdateResponseSnapshot_Error_OperationNotSupportedException(t *testing.
 		Message: ptr.String("__Message__"),
 		Reason:  ptr.String("__Reason__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateConnectionAlias, schemas.OperationNotSupportedException, schemas.OperationNotSupportedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4143,8 +5496,33 @@ func TestUpdateResponseSnapshot_Error_OperationNotSupportedException(t *testing.
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("OperationNotSupportedException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_PolicyApplyFailedException(t *testing.T) {
+	want := &types.PolicyApplyFailedException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateAgentEnforcedPolicy, schemas.PolicyApplyFailedException, schemas.PolicyApplyFailedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("PolicyApplyFailedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4153,7 +5531,7 @@ func TestUpdateResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.
 	want := &types.ResourceAlreadyExistsException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.ResourceAlreadyExistsException, schemas.ResourceAlreadyExistsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4168,7 +5546,7 @@ func TestUpdateResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceAlreadyExistsException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4178,7 +5556,7 @@ func TestUpdateResponseSnapshot_Error_ResourceAssociatedException(t *testing.T) 
 	want := &types.ResourceAssociatedException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateConnectionAlias, schemas.ResourceAssociatedException, schemas.ResourceAssociatedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4193,7 +5571,7 @@ func TestUpdateResponseSnapshot_Error_ResourceAssociatedException(t *testing.T) 
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceAssociatedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4203,7 +5581,7 @@ func TestUpdateResponseSnapshot_Error_ResourceCreationFailedException(t *testing
 	want := &types.ResourceCreationFailedException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateConnectClientAddIn, schemas.ResourceCreationFailedException, schemas.ResourceCreationFailedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4218,7 +5596,7 @@ func TestUpdateResponseSnapshot_Error_ResourceCreationFailedException(t *testing
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceCreationFailedException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4229,7 +5607,7 @@ func TestUpdateResponseSnapshot_Error_ResourceInUseException(t *testing.T) {
 		Message:    ptr.String("__Message__"),
 		ResourceId: ptr.String("__ResourceId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateWorkspaceApplication, schemas.ResourceInUseException, schemas.ResourceInUseException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4244,7 +5622,7 @@ func TestUpdateResponseSnapshot_Error_ResourceInUseException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceInUseException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4254,7 +5632,7 @@ func TestUpdateResponseSnapshot_Error_ResourceLimitExceededException(t *testing.
 	want := &types.ResourceLimitExceededException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateIpGroups, schemas.ResourceLimitExceededException, schemas.ResourceLimitExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4269,7 +5647,7 @@ func TestUpdateResponseSnapshot_Error_ResourceLimitExceededException(t *testing.
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceLimitExceededException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4277,10 +5655,11 @@ func TestUpdateResponseSnapshot_Error_ResourceLimitExceededException(t *testing.
 
 func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
-		Message:    ptr.String("__Message__"),
-		ResourceId: ptr.String("__ResourceId__"),
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4295,7 +5674,7 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceNotFoundException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4306,7 +5685,7 @@ func TestUpdateResponseSnapshot_Error_ResourceUnavailableException(t *testing.T)
 		Message:    ptr.String("__Message__"),
 		ResourceId: ptr.String("__ResourceId__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.CopyWorkspaceImage, schemas.ResourceUnavailableException, schemas.ResourceUnavailableException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4321,8 +5700,62 @@ func TestUpdateResponseSnapshot_Error_ResourceUnavailableException(t *testing.T)
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceUnavailableException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T) {
+	want := &types.ServiceQuotaExceededException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+		ServiceCode:  ptr.String("__ServiceCode__"),
+		QuotaCode:    ptr.String("__QuotaCode__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateAccountModels, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ServiceQuotaExceededException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateAccountModels, schemas.ThrottlingException, schemas.ThrottlingException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ThrottlingException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4331,7 +5764,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedNetworkConfigurationException(t
 	want := &types.UnsupportedNetworkConfigurationException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RegisterWorkspaceDirectory, schemas.UnsupportedNetworkConfigurationException, schemas.UnsupportedNetworkConfigurationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4346,7 +5779,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedNetworkConfigurationException(t
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("UnsupportedNetworkConfigurationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4356,7 +5789,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedWorkspaceConfigurationException
 	want := &types.UnsupportedWorkspaceConfigurationException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.ModifyWorkspaceProperties, schemas.UnsupportedWorkspaceConfigurationException, schemas.UnsupportedWorkspaceConfigurationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4371,7 +5804,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedWorkspaceConfigurationException
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("UnsupportedWorkspaceConfigurationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4381,7 +5814,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 	want := &types.ValidationException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAccountLinkInvitation, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4396,7 +5829,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ValidationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -4406,7 +5839,7 @@ func TestUpdateResponseSnapshot_Error_WorkspacesDefaultRoleNotFoundException(t *
 	want := &types.WorkspacesDefaultRoleNotFoundException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.WorkspacesService)
+	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
 	opSchema := smithy.NewOperationSchema(schemas.RegisterWorkspaceDirectory, schemas.WorkspacesDefaultRoleNotFoundException, schemas.WorkspacesDefaultRoleNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -4421,7 +5854,7 @@ func TestUpdateResponseSnapshot_Error_WorkspacesDefaultRoleNotFoundException(t *
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("WorkspacesDefaultRoleNotFoundException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}

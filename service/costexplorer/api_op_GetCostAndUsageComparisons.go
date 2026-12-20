@@ -69,8 +69,8 @@ type GetCostAndUsageComparisonsInput struct {
 	//
 	//   - Simple dimension values.
 	//
-	//   - There are three types of simple dimension values: CostCategories , Tags ,
-	//   and Dimensions .
+	//   - There are four types of simple dimension values: CostCategories , Tags ,
+	//   Dimensions , and ProductAttributes .
 	//
 	//   - Specify the CostCategories field to define a filter that acts on Cost
 	//   Categories.
@@ -79,6 +79,13 @@ type GetCostAndUsageComparisonsInput struct {
 	//
 	//   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
 	//   DimensionValues .
+	//
+	//   - Specify the ProductAttributes field to define a filter that acts on the
+	//   product attributes of supported services, such as Amazon Bedrock. Only
+	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -135,6 +142,7 @@ type GetCostAndUsageComparisonsInput struct {
 	// and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
 	//
 	// [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	Filter *types.Expression
 
 	// You can group results using the attributes DIMENSION , TAG , and COST_CATEGORY .
@@ -174,7 +182,9 @@ func (v *GetCostAndUsageComparisonsInput) SerializeMembers(s smithy.ShapeSeriali
 		v.Filter.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGroupDefinitions(s, schemas.GetCostAndUsageComparisonsRequest_GroupBy, v.GroupBy)
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageComparisonsRequest_GroupBy, v.GroupBy)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.GetCostAndUsageComparisonsRequest_MaxResults, *v.MaxResults)
 	}
@@ -214,11 +224,15 @@ func (v *GetCostAndUsageComparisonsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetCostAndUsageComparisonsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCostAndUsageComparisons(s, schemas.GetCostAndUsageComparisonsResponse_CostAndUsageComparisons, v.CostAndUsageComparisons)
+	if v.CostAndUsageComparisons != nil {
+		serializeCostAndUsageComparisons(s, schemas.GetCostAndUsageComparisonsResponse_CostAndUsageComparisons, v.CostAndUsageComparisons)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetCostAndUsageComparisonsResponse_NextPageToken, *v.NextPageToken)
 	}
-	serializeComparisonMetrics(s, schemas.GetCostAndUsageComparisonsResponse_TotalCostAndUsage, v.TotalCostAndUsage)
+	if v.TotalCostAndUsage != nil {
+		serializeComparisonMetrics(s, schemas.GetCostAndUsageComparisonsResponse_TotalCostAndUsage, v.TotalCostAndUsage)
+	}
 }
 func (v *GetCostAndUsageComparisonsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetCostAndUsageComparisonsResponse, func(s *smithy.Schema) error {

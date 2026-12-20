@@ -30,6 +30,7 @@ func (c *Client) GetOpportunity(ctx context.Context, params *GetOpportunityInput
 	return out, nil
 }
 
+// Contains the request parameters for the GetOpportunity operation.
 type GetOpportunityInput struct {
 
 	// Specifies the catalog associated with the request. This field takes a string
@@ -64,6 +65,7 @@ func (v *GetOpportunityInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
+// Contains the response that the GetOpportunity action returns.
 type GetOpportunityOutput struct {
 
 	// Specifies the catalog associated with the request. This field takes a string
@@ -227,14 +229,18 @@ func (v *GetOpportunityOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NationalSecurity != "" {
 		s.WriteString(schemas.GetOpportunityResponse_NationalSecurity, string(v.NationalSecurity))
 	}
-	serializePartnerOpportunityTeamMembersList(s, schemas.GetOpportunityResponse_OpportunityTeam, v.OpportunityTeam)
+	if v.OpportunityTeam != nil {
+		serializePartnerOpportunityTeamMembersList(s, schemas.GetOpportunityResponse_OpportunityTeam, v.OpportunityTeam)
+	}
 	if v.OpportunityType != "" {
 		s.WriteString(schemas.GetOpportunityResponse_OpportunityType, string(v.OpportunityType))
 	}
 	if v.PartnerOpportunityIdentifier != nil {
 		s.WriteString(schemas.GetOpportunityResponse_PartnerOpportunityIdentifier, *v.PartnerOpportunityIdentifier)
 	}
-	serializePrimaryNeedsFromAws(s, schemas.GetOpportunityResponse_PrimaryNeedsFromAws, v.PrimaryNeedsFromAws)
+	if v.PrimaryNeedsFromAws != nil {
+		serializePrimaryNeedsFromAws(s, schemas.GetOpportunityResponse_PrimaryNeedsFromAws, v.PrimaryNeedsFromAws)
+	}
 	if v.Project != nil {
 		s.WriteStruct(schemas.GetOpportunityResponse_Project)
 		v.Project.SerializeMembers(s)

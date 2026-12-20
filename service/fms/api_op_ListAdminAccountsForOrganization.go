@@ -89,7 +89,9 @@ func (v *ListAdminAccountsForOrganizationOutput) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *ListAdminAccountsForOrganizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdminAccountSummaryList(s, schemas.ListAdminAccountsForOrganizationResponse_AdminAccounts, v.AdminAccounts)
+	if v.AdminAccounts != nil {
+		serializeAdminAccountSummaryList(s, schemas.ListAdminAccountsForOrganizationResponse_AdminAccounts, v.AdminAccounts)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAdminAccountsForOrganizationResponse_NextToken, *v.NextToken)
 	}
@@ -121,6 +123,9 @@ func (c *Client) addOperationListAdminAccountsForOrganizationMiddlewares(stack *
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

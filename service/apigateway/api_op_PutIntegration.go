@@ -84,7 +84,7 @@ type PutIntegrationInput struct {
 	// The HTTP method for the integration.
 	IntegrationHttpMethod *string
 
-	//  The ALB or NLB listener to send the request to.
+	//  The ALB or NLB ARN to send the request to.
 	IntegrationTarget *string
 
 	// Specifies the pass-through behavior for incoming requests based on the
@@ -150,7 +150,9 @@ func (v *PutIntegrationInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListOfString(s, schemas.PutIntegrationRequest_cacheKeyParameters, v.CacheKeyParameters)
+	if v.CacheKeyParameters != nil {
+		serializeListOfString(s, schemas.PutIntegrationRequest_cacheKeyParameters, v.CacheKeyParameters)
+	}
 	if v.CacheNamespace != nil {
 		s.WriteString(schemas.PutIntegrationRequest_cacheNamespace, *v.CacheNamespace)
 	}
@@ -178,8 +180,12 @@ func (v *PutIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PassthroughBehavior != nil {
 		s.WriteString(schemas.PutIntegrationRequest_passthroughBehavior, *v.PassthroughBehavior)
 	}
-	serializeMapOfStringToString(s, schemas.PutIntegrationRequest_requestParameters, v.RequestParameters)
-	serializeMapOfStringToString(s, schemas.PutIntegrationRequest_requestTemplates, v.RequestTemplates)
+	if v.RequestParameters != nil {
+		serializeMapOfStringToString(s, schemas.PutIntegrationRequest_requestParameters, v.RequestParameters)
+	}
+	if v.RequestTemplates != nil {
+		serializeMapOfStringToString(s, schemas.PutIntegrationRequest_requestTemplates, v.RequestTemplates)
+	}
 	if v.ResourceId != nil {
 		s.WriteString(schemas.PutIntegrationRequest_resourceId, *v.ResourceId)
 	}
@@ -237,12 +243,12 @@ type PutIntegrationOutput struct {
 	// that the passthroughBehavior is configured to support payload pass-through.
 	ContentHandling types.ContentHandlingStrategy
 
-	// Specifies the credentials required for the integration, if any. For AWS
-	// integrations, three options are available. To specify an IAM Role for API
-	// Gateway to assume, use the role's Amazon Resource Name (ARN). To require that
-	// the caller's identity be passed through from the request, specify the string
-	// arn:aws:iam::\*:user/\* . To use resource-based permissions on supported Amazon
-	// Web Services services, specify null.
+	// Specifies the credentials required for the integration, if any. For Amazon Web
+	// Services integrations, three options are available. To specify an IAM Role for
+	// API Gateway to assume, use the role's Amazon Resource Name (ARN). To require
+	// that the caller's identity be passed through from the request, specify the
+	// string arn:aws:iam::\*:user/\* . To use resource-based permissions on supported
+	// Amazon Web Services services, specify null.
 	Credentials *string
 
 	// Specifies the integration's HTTP method type. For the Type property, if you
@@ -254,7 +260,7 @@ type PutIntegrationOutput struct {
 	// Specifies the integration's responses.
 	IntegrationResponses map[string]types.IntegrationResponse
 
-	//  The ALB or NLB listener to send the request to.
+	//  The ALB or NLB ARN to send the request to.
 	IntegrationTarget *string
 
 	// Specifies how the method request body of an unmapped content type will be
@@ -346,7 +352,9 @@ func (v *PutIntegrationOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListOfString(s, schemas.Integration_cacheKeyParameters, v.CacheKeyParameters)
+	if v.CacheKeyParameters != nil {
+		serializeListOfString(s, schemas.Integration_cacheKeyParameters, v.CacheKeyParameters)
+	}
 	if v.CacheNamespace != nil {
 		s.WriteString(schemas.Integration_cacheNamespace, *v.CacheNamespace)
 	}
@@ -365,15 +373,21 @@ func (v *PutIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HttpMethod != nil {
 		s.WriteString(schemas.Integration_httpMethod, *v.HttpMethod)
 	}
-	serializeMapOfIntegrationResponse(s, schemas.Integration_integrationResponses, v.IntegrationResponses)
+	if v.IntegrationResponses != nil {
+		serializeMapOfIntegrationResponse(s, schemas.Integration_integrationResponses, v.IntegrationResponses)
+	}
 	if v.IntegrationTarget != nil {
 		s.WriteString(schemas.Integration_integrationTarget, *v.IntegrationTarget)
 	}
 	if v.PassthroughBehavior != nil {
 		s.WriteString(schemas.Integration_passthroughBehavior, *v.PassthroughBehavior)
 	}
-	serializeMapOfStringToString(s, schemas.Integration_requestParameters, v.RequestParameters)
-	serializeMapOfStringToString(s, schemas.Integration_requestTemplates, v.RequestTemplates)
+	if v.RequestParameters != nil {
+		serializeMapOfStringToString(s, schemas.Integration_requestParameters, v.RequestParameters)
+	}
+	if v.RequestTemplates != nil {
+		serializeMapOfStringToString(s, schemas.Integration_requestTemplates, v.RequestTemplates)
+	}
 	if v.ResponseTransferMode != "" {
 		s.WriteString(schemas.Integration_responseTransferMode, string(v.ResponseTransferMode))
 	}

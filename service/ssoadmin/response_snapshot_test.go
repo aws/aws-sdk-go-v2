@@ -933,7 +933,26 @@ func TestCheckResponseSnapshot_DescribeInstance(t *testing.T) {
 			EncryptionStatus:       types.KmsKeyStatus("UPDATING"),
 			EncryptionStatusReason: ptr.String("__EncryptionStatusReason__"),
 		},
+		NetworkConfigurationDetails: &types.NetworkConfigurationInfo{
+			VpceAccessRequired: ptr.Bool(true),
+			RestrictSourceVpcs: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AllowSourceIps: []string{
+				"__Member__",
+				"__Member__",
+			},
+			ExcludeApplicationArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 		PermissionSetsEnabled: ptr.Bool(true),
+		DelegatedAdministrators: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeInstance.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1994,8 +2013,9 @@ func TestCheckResponseSnapshot_ListInstances(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListInstances(context.Background(), &ListInstancesInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+		RegionScope: types.RegionScope("CURRENT_REGION"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2594,6 +2614,21 @@ func TestCheckResponseSnapshot_UpdateInstance(t *testing.T) {
 			KmsKeyArn: ptr.String("__KmsKeyArn__"),
 		},
 		PermissionSetsEnabled: ptr.Bool(true),
+		NetworkConfiguration: &types.NetworkConfigurationInfo{
+			VpceAccessRequired: ptr.Bool(true),
+			RestrictSourceVpcs: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AllowSourceIps: []string{
+				"__Member__",
+				"__Member__",
+			},
+			ExcludeApplicationArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

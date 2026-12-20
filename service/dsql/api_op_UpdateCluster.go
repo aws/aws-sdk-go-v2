@@ -13,9 +13,14 @@ import (
 )
 
 // The UpdateCluster API allows you to modify both single-Region and multi-Region
-// cluster configurations. With the multiRegionProperties parameter, you can add or
-// modify witness Region support and manage peer relationships with clusters in
-// other Regions.
+// cluster configurations. Use the multiRegionProperties parameter to set the peer
+// clusters of a multi-Region cluster. For a cluster that has a witness Region, you
+// can also set the witness Region.
+//
+// UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in
+// the PENDING_SETUP state. After peering completes, UpdateCluster rejects any
+// request that includes multiRegionProperties. To use a different witness Region
+// or peer clusters, create a new multi-Region cluster.
 //
 // Note that updating multi-Region clusters requires additional IAM permissions
 // beyond those needed for standard cluster updates, as detailed in the Permissions
@@ -24,6 +29,12 @@ import (
 // # Required permissions
 //
 // dsql:UpdateCluster Permission to update a DSQL cluster.
+//
+// Resources: arn:aws:dsql:region:account-id:cluster/cluster-id
+//
+// dsql:UpdateClusterRecoveryConfiguration With this permission, you can set the
+// cluster's recovery period. You need this permission when you specify
+// recoveryPeriodInDays .
 //
 // Resources: arn:aws:dsql:region:account-id:cluster/cluster-id
 //
@@ -111,9 +122,22 @@ type UpdateClusterInput struct {
 	// AWS_OWNED_KMS_KEY .
 	KmsEncryptionKey *string
 
+	// The complete set of metric groups to enable for advanced monitoring on the
+	// cluster. This list replaces the current set, so any metric group that you don't
+	// include is disabled. To disable all metric groups, specify an empty list ( [] ).
+	// If you omit this parameter, the current setting doesn't change.
+	//
+	// To view the metric groups enabled on a cluster, use GetCluster.
+	MetricGroups []types.MetricGroupRequest
+
 	// The new multi-Region cluster configuration settings to be applied during an
 	// update operation.
 	MultiRegionProperties *types.MultiRegionProperties
+
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. To opt the cluster out of point-in-time recovery, specify 0. If you omit
+	// this parameter, the recovery period doesn't change.
+	RecoveryPeriodInDays *int32
 
 	noSmithyDocumentSerde
 }
@@ -137,10 +161,16 @@ func (v *UpdateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KmsEncryptionKey != nil {
 		s.WriteString(schemas.UpdateClusterInput_kmsEncryptionKey, *v.KmsEncryptionKey)
 	}
+	if v.MetricGroups != nil {
+		serializeMetricGroupRequestList(s, schemas.UpdateClusterInput_metricGroups, v.MetricGroups)
+	}
 	if v.MultiRegionProperties != nil {
 		s.WriteStruct(schemas.UpdateClusterInput_multiRegionProperties)
 		v.MultiRegionProperties.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.UpdateClusterInput_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
 	}
 }
 

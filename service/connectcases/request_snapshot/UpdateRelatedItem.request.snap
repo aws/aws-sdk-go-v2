@@ -1,4 +1,4 @@
-PUT /domains/__DomainId__/cases/__CaseId__/related-items/__RelatedItemId__
+PUT /domains/__DomainId__/cases/__CaseId__/related-items/__RelatedItemId__?identifierType=ID
 
 Content-Type: application/json
 

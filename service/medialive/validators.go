@@ -2610,6 +2610,40 @@ func validate__listOfMediaPackageAdditionalDestinations(v []types.MediaPackageAd
 	}
 }
 
+func validate__listOfMotionGraphicsOverlay(v []types.MotionGraphicsOverlay) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListOfMotionGraphicsOverlay"}
+	for i := range v {
+		if err := validateMotionGraphicsOverlay(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validate__listOfMotionGraphicsOverlayActivateSettings(v []types.MotionGraphicsOverlayActivateSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListOfMotionGraphicsOverlayActivateSettings"}
+	for i := range v {
+		if err := validateMotionGraphicsOverlayActivateSettings(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validate__listOfMulticastSourceCreateRequest(v []types.MulticastSourceCreateRequest) error {
 	if v == nil {
 		return nil
@@ -2776,6 +2810,27 @@ func validateAbWatermarkingCustomProfile(v *types.AbWatermarkingCustomProfile) e
 	}
 	if v.TargetPsnr == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TargetPsnr"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAbWatermarkingVmaskProfile(v *types.AbWatermarkingVmaskProfile) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AbWatermarkingVmaskProfile"}
+	if v.EmbeddingFrequency == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EmbeddingFrequency"))
+	}
+	if len(v.Preset) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Preset"))
+	}
+	if v.SceneCut == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SceneCut"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3175,6 +3230,23 @@ func validateAutomaticInputFailoverSettings(v *types.AutomaticInputFailoverSetti
 	}
 }
 
+func validateAv1FilterSettings(v *types.Av1FilterSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Av1FilterSettings"}
+	if v.PerceptualFilterSettings != nil {
+		if err := validatePerceptualFilterSettings(v.PerceptualFilterSettings); err != nil {
+			invalidParams.AddNested("PerceptualFilterSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAv1Settings(v *types.Av1Settings) error {
 	if v == nil {
 		return nil
@@ -3189,6 +3261,11 @@ func validateAv1Settings(v *types.Av1Settings) error {
 	if v.TimecodeBurninSettings != nil {
 		if err := validateTimecodeBurninSettings(v.TimecodeBurninSettings); err != nil {
 			invalidParams.AddNested("TimecodeBurninSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FilterSettings != nil {
+		if err := validateAv1FilterSettings(v.FilterSettings); err != nil {
+			invalidParams.AddNested("FilterSettings", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3467,6 +3544,11 @@ func validateCmafIngestAbWatermarkerIrdetoSettings(v *types.CmafIngestAbWatermar
 	}
 	if len(v.Profile) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Profile"))
+	}
+	if v.VmaskProfile != nil {
+		if err := validateAbWatermarkingVmaskProfile(v.VmaskProfile); err != nil {
+			invalidParams.AddNested("VmaskProfile", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3844,14 +3926,53 @@ func validateGlobalConfiguration(v *types.GlobalConfiguration) error {
 	}
 }
 
+func validateH264FilterSettings(v *types.H264FilterSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "H264FilterSettings"}
+	if v.PerceptualFilterSettings != nil {
+		if err := validatePerceptualFilterSettings(v.PerceptualFilterSettings); err != nil {
+			invalidParams.AddNested("PerceptualFilterSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateH264Settings(v *types.H264Settings) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "H264Settings"}
+	if v.FilterSettings != nil {
+		if err := validateH264FilterSettings(v.FilterSettings); err != nil {
+			invalidParams.AddNested("FilterSettings", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.TimecodeBurninSettings != nil {
 		if err := validateTimecodeBurninSettings(v.TimecodeBurninSettings); err != nil {
 			invalidParams.AddNested("TimecodeBurninSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateH265FilterSettings(v *types.H265FilterSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "H265FilterSettings"}
+	if v.PerceptualFilterSettings != nil {
+		if err := validatePerceptualFilterSettings(v.PerceptualFilterSettings); err != nil {
+			invalidParams.AddNested("PerceptualFilterSettings", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3866,6 +3987,11 @@ func validateH265Settings(v *types.H265Settings) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "H265Settings"}
+	if v.FilterSettings != nil {
+		if err := validateH265FilterSettings(v.FilterSettings); err != nil {
+			invalidParams.AddNested("FilterSettings", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.FramerateDenominator == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FramerateDenominator"))
 	}
@@ -4253,6 +4379,11 @@ func validateMediaPackageV2AbWatermarkerIrdetoSettings(v *types.MediaPackageV2Ab
 	if len(v.Profile) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Profile"))
 	}
+	if v.VmaskProfile != nil {
+		if err := validateAbWatermarkingVmaskProfile(v.VmaskProfile); err != nil {
+			invalidParams.AddNested("VmaskProfile", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -4304,6 +4435,23 @@ func validateMediaPackageV2WatermarkingSettings(v *types.MediaPackageV2Watermark
 	}
 }
 
+func validateMotionGraphicsActivateScheduleActionSettings(v *types.MotionGraphicsActivateScheduleActionSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsActivateScheduleActionSettings"}
+	if v.Overlays != nil {
+		if err := validate__listOfMotionGraphicsOverlayActivateSettings(v.Overlays); err != nil {
+			invalidParams.AddNested("Overlays", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMotionGraphicsConfiguration(v *types.MotionGraphicsConfiguration) error {
 	if v == nil {
 		return nil
@@ -4311,6 +4459,47 @@ func validateMotionGraphicsConfiguration(v *types.MotionGraphicsConfiguration) e
 	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsConfiguration"}
 	if v.MotionGraphicsSettings == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MotionGraphicsSettings"))
+	}
+	if v.MotionGraphicsOverlays != nil {
+		if err := validate__listOfMotionGraphicsOverlay(v.MotionGraphicsOverlays); err != nil {
+			invalidParams.AddNested("MotionGraphicsOverlays", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMotionGraphicsOverlay(v *types.MotionGraphicsOverlay) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsOverlay"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.VideoDescriptionNames == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VideoDescriptionNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMotionGraphicsOverlayActivateSettings(v *types.MotionGraphicsOverlayActivateSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsOverlayActivateSettings"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Url == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Url"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4727,6 +4916,21 @@ func validatePauseStateScheduleActionSettings(v *types.PauseStateScheduleActionS
 	}
 }
 
+func validatePerceptualFilterSettings(v *types.PerceptualFilterSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PerceptualFilterSettings"}
+	if len(v.Strength) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Strength"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePipelinePauseStateSettings(v *types.PipelinePauseStateSettings) error {
 	if v == nil {
 		return nil
@@ -4855,6 +5059,11 @@ func validateScheduleActionSettings(v *types.ScheduleActionSettings) error {
 	if v.InputSwitchSettings != nil {
 		if err := validateInputSwitchScheduleActionSettings(v.InputSwitchSettings); err != nil {
 			invalidParams.AddNested("InputSwitchSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MotionGraphicsImageActivateSettings != nil {
+		if err := validateMotionGraphicsActivateScheduleActionSettings(v.MotionGraphicsImageActivateSettings); err != nil {
+			invalidParams.AddNested("MotionGraphicsImageActivateSettings", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.PauseStateSettings != nil {

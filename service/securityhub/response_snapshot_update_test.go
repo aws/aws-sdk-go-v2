@@ -1952,6 +1952,31 @@ func TestUpdateResponseSnapshot_BatchUpdateStandardsControlAssociations(t *testi
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelExportJobV2(t *testing.T) {
+	want := &CancelExportJobV2Output{
+		ExportJobId: ptr.String("__ExportJobId__"),
+		Status:      types.ExportStatus("RUNNING"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelExportJobV2, schemas.CancelExportJobV2Response, schemas.CancelExportJobV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelExportJobV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateActionTarget(t *testing.T) {
 	want := &CreateActionTargetOutput{
 		ActionTargetArn: ptr.String("__ActionTargetArn__"),
@@ -2799,6 +2824,7 @@ func TestUpdateResponseSnapshot_DescribeSecurityHubV2(t *testing.T) {
 				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	proto := restjson1.New(schemas.SecurityHubAPIService)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeSecurityHubV2, schemas.DescribeSecurityHubV2Response, schemas.DescribeSecurityHubV2Response)
@@ -3558,6 +3584,9 @@ func TestUpdateResponseSnapshot_GetAutomationRuleV2(t *testing.T) {
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
 				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
+				},
 			},
 			{
 				Type: types.AutomationRulesActionTypeV2("FINDING_FIELDS_UPDATE"),
@@ -3568,6 +3597,9 @@ func TestUpdateResponseSnapshot_GetAutomationRuleV2(t *testing.T) {
 				},
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
+				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
 				},
 			},
 		},
@@ -3862,6 +3894,304 @@ func TestUpdateResponseSnapshot_GetEnabledStandards(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetEnabledStandards.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetExportJobV2(t *testing.T) {
+	want := &GetExportJobV2Output{
+		ExportJobId: ptr.String("__ExportJobId__"),
+		Name:        ptr.String("__Name__"),
+		Status:      types.ExportStatus("RUNNING"),
+		DataType:    types.ExportDataType("FINDINGS"),
+		OutputConfiguration: &types.ExportOutputMemberFindings{
+			Value: types.FindingsOutput{
+				Format: types.FindingsExportFormat("CSV"),
+				Filters: &types.OcsfFindingFilters{
+					CompositeFilters: []types.CompositeFilter{
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+				SelectedFields: []types.FindingsSelectableField{
+					types.FindingsSelectableField("metadata.uid"),
+					types.FindingsSelectableField("metadata.uid"),
+				},
+			},
+		},
+		Scopes: &types.ExportScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		Destination: &types.ExportDestinationMemberS3{
+			Value: types.S3ExportDestination{
+				BucketArn:    ptr.String("__BucketArn__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+				ObjectPrefix: ptr.String("__ObjectPrefix__"),
+			},
+		},
+		FailureCode:    types.ExportFailureCode("ACCESS_DENIED"),
+		FailureMessage: ptr.String("__FailureMessage__"),
+		StartedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetExportJobV2, schemas.GetExportJobV2Response, schemas.GetExportJobV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetExportJobV2.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5853,6 +6183,7 @@ func TestUpdateResponseSnapshot_GetFindings(t *testing.T) {
 							AwsEc2ClientVpnEndpoint:           nil,
 							CodeRepository:                    nil,
 							AzureResource:                     document.NewLazyDocument("__Document__"),
+							GcpResource:                       document.NewLazyDocument("__Document__"),
 						},
 						ApplicationName: ptr.String("__ApplicationName__"),
 						ApplicationArn:  ptr.String("__ApplicationArn__"),
@@ -8689,6 +9020,284 @@ func TestUpdateResponseSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetRemediationsV2(t *testing.T) {
+	want := &GetRemediationsV2Output{
+		Items: []types.RemediationV2Item{
+			{
+				TargetUid: ptr.String("__TargetUid__"),
+				Outcome: &types.RemediationOutcome{
+					ResolvedFindingsCount:          ptr.Int32(1),
+					SeverityReductionFindingsCount: ptr.Int32(1),
+					SeverityUnchangedCount:         ptr.Int32(1),
+				},
+				Priority: types.RemediationPriority("Critical"),
+				RemediationSummary: &types.RemediationSummaryDetail{
+					Action:      ptr.String("__Action__"),
+					Description: ptr.String("__Description__"),
+					IsImmediate: ptr.Bool(true),
+					PostRemediationSteps: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KbArticles: []types.KbArticle{
+						{
+							Title: ptr.String("__Title__"),
+							Url:   ptr.String("__Url__"),
+						},
+						{
+							Title: ptr.String("__Title__"),
+							Url:   ptr.String("__Url__"),
+						},
+					},
+				},
+				Resource: &types.RemediationResource{
+					AccountId:              ptr.String("__AccountId__"),
+					Region:                 ptr.String("__Region__"),
+					ResourceOwnerAccountId: ptr.String("__ResourceOwnerAccountId__"),
+					ResourceOwnerOrgId:     ptr.String("__ResourceOwnerOrgId__"),
+					Type:                   ptr.String("__Type__"),
+					Name:                   ptr.String("__Name__"),
+					Id:                     ptr.String("__Id__"),
+					ResourceGuid:           ptr.String("__ResourceGuid__"),
+					ResourceRegion:         ptr.String("__ResourceRegion__"),
+					CloudProvider:          types.CloudProviderName("Azure"),
+				},
+				Status: types.RemediationStatus("New"),
+				Trait: &types.RemediationTrait{
+					Type:  ptr.String("__Type__"),
+					Title: ptr.String("__Title__"),
+				},
+				Guidance: &types.RemediationGuidance{
+					TargetTypeName: ptr.String("__TargetTypeName__"),
+					Pattern:        ptr.String("__Pattern__"),
+					Version:        ptr.String("__Version__"),
+					Context: &types.RemediationGuidanceContext{
+						ProblemStatement: ptr.String("__ProblemStatement__"),
+						RiskAssessment:   ptr.String("__RiskAssessment__"),
+						AffectedScope:    ptr.String("__AffectedScope__"),
+						Prerequisites: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Specification: &types.RemediationGuidanceSpecification{
+						Parameters: []types.RemediationParameter{
+							{
+								Name:        ptr.String("__Name__"),
+								Type:        ptr.String("__Type__"),
+								Description: ptr.String("__Description__"),
+								Required:    ptr.Bool(true),
+							},
+							{
+								Name:        ptr.String("__Name__"),
+								Type:        ptr.String("__Type__"),
+								Description: ptr.String("__Description__"),
+								Required:    ptr.Bool(true),
+							},
+						},
+						Steps: []types.RemediationStep{
+							{
+								Phase:       ptr.String("__Phase__"),
+								Description: ptr.String("__Description__"),
+								Service:     ptr.String("__Service__"),
+								Action:      ptr.String("__Action__"),
+								Logic:       ptr.String("__Logic__"),
+								Inverse:     ptr.String("__Inverse__"),
+								VerifyAfter: ptr.String("__VerifyAfter__"),
+							},
+							{
+								Phase:       ptr.String("__Phase__"),
+								Description: ptr.String("__Description__"),
+								Service:     ptr.String("__Service__"),
+								Action:      ptr.String("__Action__"),
+								Logic:       ptr.String("__Logic__"),
+								Inverse:     ptr.String("__Inverse__"),
+								VerifyAfter: ptr.String("__VerifyAfter__"),
+							},
+						},
+						ExpectedEndState: ptr.String("__ExpectedEndState__"),
+						RequiredPermissions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Examples: &types.RemediationGuidanceExamples{
+						AwsCli:         ptr.String("__AwsCli__"),
+						Cli:            ptr.String("__Cli__"),
+						Python:         ptr.String("__Python__"),
+						Terraform:      ptr.String("__Terraform__"),
+						Cdk:            ptr.String("__Cdk__"),
+						CloudFormation: ptr.String("__CloudFormation__"),
+						IaC:            ptr.String("__IaC__"),
+						Template:       ptr.String("__Template__"),
+					},
+					Metadata: &types.RemediationGuidanceMetadata{
+						ResourceType: ptr.String("__ResourceType__"),
+						ExposureType: ptr.String("__ExposureType__"),
+						TraitTitles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Reversibility:       ptr.String("__Reversibility__"),
+						FixEffect:           ptr.String("__FixEffect__"),
+						RiskLevel:           ptr.String("__RiskLevel__"),
+						AutomationLevel:     ptr.String("__AutomationLevel__"),
+						HumanReviewRequired: ptr.Bool(true),
+						GeneratedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VerificationStatus:  ptr.String("__VerificationStatus__"),
+					},
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				TargetUid: ptr.String("__TargetUid__"),
+				Outcome: &types.RemediationOutcome{
+					ResolvedFindingsCount:          ptr.Int32(1),
+					SeverityReductionFindingsCount: ptr.Int32(1),
+					SeverityUnchangedCount:         ptr.Int32(1),
+				},
+				Priority: types.RemediationPriority("Critical"),
+				RemediationSummary: &types.RemediationSummaryDetail{
+					Action:      ptr.String("__Action__"),
+					Description: ptr.String("__Description__"),
+					IsImmediate: ptr.Bool(true),
+					PostRemediationSteps: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KbArticles: []types.KbArticle{
+						{
+							Title: ptr.String("__Title__"),
+							Url:   ptr.String("__Url__"),
+						},
+						{
+							Title: ptr.String("__Title__"),
+							Url:   ptr.String("__Url__"),
+						},
+					},
+				},
+				Resource: &types.RemediationResource{
+					AccountId:              ptr.String("__AccountId__"),
+					Region:                 ptr.String("__Region__"),
+					ResourceOwnerAccountId: ptr.String("__ResourceOwnerAccountId__"),
+					ResourceOwnerOrgId:     ptr.String("__ResourceOwnerOrgId__"),
+					Type:                   ptr.String("__Type__"),
+					Name:                   ptr.String("__Name__"),
+					Id:                     ptr.String("__Id__"),
+					ResourceGuid:           ptr.String("__ResourceGuid__"),
+					ResourceRegion:         ptr.String("__ResourceRegion__"),
+					CloudProvider:          types.CloudProviderName("Azure"),
+				},
+				Status: types.RemediationStatus("New"),
+				Trait: &types.RemediationTrait{
+					Type:  ptr.String("__Type__"),
+					Title: ptr.String("__Title__"),
+				},
+				Guidance: &types.RemediationGuidance{
+					TargetTypeName: ptr.String("__TargetTypeName__"),
+					Pattern:        ptr.String("__Pattern__"),
+					Version:        ptr.String("__Version__"),
+					Context: &types.RemediationGuidanceContext{
+						ProblemStatement: ptr.String("__ProblemStatement__"),
+						RiskAssessment:   ptr.String("__RiskAssessment__"),
+						AffectedScope:    ptr.String("__AffectedScope__"),
+						Prerequisites: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Specification: &types.RemediationGuidanceSpecification{
+						Parameters: []types.RemediationParameter{
+							{
+								Name:        ptr.String("__Name__"),
+								Type:        ptr.String("__Type__"),
+								Description: ptr.String("__Description__"),
+								Required:    ptr.Bool(true),
+							},
+							{
+								Name:        ptr.String("__Name__"),
+								Type:        ptr.String("__Type__"),
+								Description: ptr.String("__Description__"),
+								Required:    ptr.Bool(true),
+							},
+						},
+						Steps: []types.RemediationStep{
+							{
+								Phase:       ptr.String("__Phase__"),
+								Description: ptr.String("__Description__"),
+								Service:     ptr.String("__Service__"),
+								Action:      ptr.String("__Action__"),
+								Logic:       ptr.String("__Logic__"),
+								Inverse:     ptr.String("__Inverse__"),
+								VerifyAfter: ptr.String("__VerifyAfter__"),
+							},
+							{
+								Phase:       ptr.String("__Phase__"),
+								Description: ptr.String("__Description__"),
+								Service:     ptr.String("__Service__"),
+								Action:      ptr.String("__Action__"),
+								Logic:       ptr.String("__Logic__"),
+								Inverse:     ptr.String("__Inverse__"),
+								VerifyAfter: ptr.String("__VerifyAfter__"),
+							},
+						},
+						ExpectedEndState: ptr.String("__ExpectedEndState__"),
+						RequiredPermissions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					Examples: &types.RemediationGuidanceExamples{
+						AwsCli:         ptr.String("__AwsCli__"),
+						Cli:            ptr.String("__Cli__"),
+						Python:         ptr.String("__Python__"),
+						Terraform:      ptr.String("__Terraform__"),
+						Cdk:            ptr.String("__Cdk__"),
+						CloudFormation: ptr.String("__CloudFormation__"),
+						IaC:            ptr.String("__IaC__"),
+						Template:       ptr.String("__Template__"),
+					},
+					Metadata: &types.RemediationGuidanceMetadata{
+						ResourceType: ptr.String("__ResourceType__"),
+						ExposureType: ptr.String("__ExposureType__"),
+						TraitTitles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Reversibility:       ptr.String("__Reversibility__"),
+						FixEffect:           ptr.String("__FixEffect__"),
+						RiskLevel:           ptr.String("__RiskLevel__"),
+						AutomationLevel:     ptr.String("__AutomationLevel__"),
+						HumanReviewRequired: ptr.Bool(true),
+						GeneratedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VerificationStatus:  ptr.String("__VerificationStatus__"),
+					},
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetRemediationsV2, schemas.GetRemediationsV2Response, schemas.GetRemediationsV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetRemediationsV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetResourcesStatisticsV2(t *testing.T) {
 	want := &GetResourcesStatisticsV2Output{
 		GroupByResults: []types.GroupByResult{
@@ -8862,6 +9471,17 @@ func TestUpdateResponseSnapshot_GetResourcesV2(t *testing.T) {
 						SelfHostedTotalAIResourceCount:                 ptr.Int32(1),
 					},
 				},
+				ResourceCriticality: types.ResourceCriticality("Very High"),
+				CriticalitySources: []types.CriticalitySource{
+					{
+						Source: types.CriticalitySourceType("AutomationRule"),
+						Reason: ptr.String("__Reason__"),
+					},
+					{
+						Source: types.CriticalitySourceType("AutomationRule"),
+						Reason: ptr.String("__Reason__"),
+					},
+				},
 			},
 			{
 				ResourceGuid:                ptr.String("__ResourceGuid__"),
@@ -8939,6 +9559,17 @@ func TestUpdateResponseSnapshot_GetResourcesV2(t *testing.T) {
 						SelfHostedTotalAIResourceCount:                 ptr.Int32(1),
 					},
 				},
+				ResourceCriticality: types.ResourceCriticality("Very High"),
+				CriticalitySources: []types.CriticalitySource{
+					{
+						Source: types.CriticalitySourceType("AutomationRule"),
+						Reason: ptr.String("__Reason__"),
+					},
+					{
+						Source: types.CriticalitySourceType("AutomationRule"),
+						Reason: ptr.String("__Reason__"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9007,6 +9638,143 @@ func TestUpdateResponseSnapshot_GetSecurityControlDefinition(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetSecurityControlDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSoftwareResourcesV2(t *testing.T) {
+	want := &GetSoftwareResourcesV2Output{
+		SoftwareResources: []types.SoftwareResourceResult{
+			{
+				AccountId:              ptr.String("__AccountId__"),
+				ResourceType:           ptr.String("__ResourceType__"),
+				Region:                 ptr.String("__Region__"),
+				ResourceId:             ptr.String("__ResourceId__"),
+				ResourceProvider:       ptr.String("__ResourceProvider__"),
+				ResourceOwnerOrgId:     ptr.String("__ResourceOwnerOrgId__"),
+				ResourceOwnerAccountId: ptr.String("__ResourceOwnerAccountId__"),
+				ResourceCloudPartition: ptr.String("__ResourceCloudPartition__"),
+				ResourceRegion:         ptr.String("__ResourceRegion__"),
+			},
+			{
+				AccountId:              ptr.String("__AccountId__"),
+				ResourceType:           ptr.String("__ResourceType__"),
+				Region:                 ptr.String("__Region__"),
+				ResourceId:             ptr.String("__ResourceId__"),
+				ResourceProvider:       ptr.String("__ResourceProvider__"),
+				ResourceOwnerOrgId:     ptr.String("__ResourceOwnerOrgId__"),
+				ResourceOwnerAccountId: ptr.String("__ResourceOwnerAccountId__"),
+				ResourceCloudPartition: ptr.String("__ResourceCloudPartition__"),
+				ResourceRegion:         ptr.String("__ResourceRegion__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetSoftwareResourcesV2, schemas.GetSoftwareResourcesV2Response, schemas.GetSoftwareResourcesV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSoftwareResourcesV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSoftwareStatisticsV2(t *testing.T) {
+	want := &GetSoftwareStatisticsV2Output{
+		GroupByResults: []types.GroupByResult{
+			{
+				GroupByField: ptr.String("__GroupByField__"),
+				GroupByValues: []types.GroupByValue{
+					{
+						FieldValue: ptr.String("__FieldValue__"),
+						Count:      ptr.Int32(1),
+					},
+					{
+						FieldValue: ptr.String("__FieldValue__"),
+						Count:      ptr.Int32(1),
+					},
+				},
+			},
+			{
+				GroupByField: ptr.String("__GroupByField__"),
+				GroupByValues: []types.GroupByValue{
+					{
+						FieldValue: ptr.String("__FieldValue__"),
+						Count:      ptr.Int32(1),
+					},
+					{
+						FieldValue: ptr.String("__FieldValue__"),
+						Count:      ptr.Int32(1),
+					},
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetSoftwareStatisticsV2, schemas.GetSoftwareStatisticsV2Response, schemas.GetSoftwareStatisticsV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSoftwareStatisticsV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSoftwareV2(t *testing.T) {
+	want := &GetSoftwareV2Output{
+		Software: []types.SoftwareResult{
+			{
+				PackageName:    ptr.String("__PackageName__"),
+				PackageVersion: ptr.String("__PackageVersion__"),
+				PackageType:    ptr.String("__PackageType__"),
+				ResourceCount:  ptr.Int32(1),
+			},
+			{
+				PackageName:    ptr.String("__PackageName__"),
+				PackageVersion: ptr.String("__PackageVersion__"),
+				PackageType:    ptr.String("__PackageType__"),
+				ResourceCount:  ptr.Int32(1),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.GetSoftwareV2, schemas.GetSoftwareV2Response, schemas.GetSoftwareV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSoftwareV2.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9450,6 +10218,158 @@ func TestUpdateResponseSnapshot_ListEnabledProductsForImport(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListEnabledProductsForImport.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListExportJobsV2(t *testing.T) {
+	want := &ListExportJobsV2Output{
+		Items: []types.ExportSummary{
+			{
+				ExportJobId: ptr.String("__ExportJobId__"),
+				Name:        ptr.String("__Name__"),
+				Status:      types.ExportStatus("RUNNING"),
+				DataType:    types.ExportDataType("FINDINGS"),
+				OutputConfiguration: &types.ExportOutputSummaryMemberFindings{
+					Value: types.FindingsOutputSummary{
+						Format: types.FindingsExportFormat("CSV"),
+					},
+				},
+				Scopes: &types.ExportScopes{
+					AwsOrganizations: []types.AwsOrganizationScope{
+						{
+							OrganizationId:       ptr.String("__OrganizationId__"),
+							OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+						},
+						{
+							OrganizationId:       ptr.String("__OrganizationId__"),
+							OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+						},
+					},
+				},
+				Destination: &types.ExportDestinationMemberS3{
+					Value: types.S3ExportDestination{
+						BucketArn:    ptr.String("__BucketArn__"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+						ObjectPrefix: ptr.String("__ObjectPrefix__"),
+					},
+				},
+				FailureCode:    types.ExportFailureCode("ACCESS_DENIED"),
+				FailureMessage: ptr.String("__FailureMessage__"),
+				StartedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ExportJobId: ptr.String("__ExportJobId__"),
+				Name:        ptr.String("__Name__"),
+				Status:      types.ExportStatus("RUNNING"),
+				DataType:    types.ExportDataType("FINDINGS"),
+				OutputConfiguration: &types.ExportOutputSummaryMemberFindings{
+					Value: types.FindingsOutputSummary{
+						Format: types.FindingsExportFormat("CSV"),
+					},
+				},
+				Scopes: &types.ExportScopes{
+					AwsOrganizations: []types.AwsOrganizationScope{
+						{
+							OrganizationId:       ptr.String("__OrganizationId__"),
+							OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+						},
+						{
+							OrganizationId:       ptr.String("__OrganizationId__"),
+							OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+						},
+					},
+				},
+				Destination: &types.ExportDestinationMemberS3{
+					Value: types.S3ExportDestination{
+						BucketArn:    ptr.String("__BucketArn__"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+						ObjectPrefix: ptr.String("__ObjectPrefix__"),
+					},
+				},
+				FailureCode:    types.ExportFailureCode("ACCESS_DENIED"),
+				FailureMessage: ptr.String("__FailureMessage__"),
+				StartedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.ListExportJobsV2, schemas.ListExportJobsV2Response, schemas.ListExportJobsV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListExportJobsV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListExposuresByRemediationV2(t *testing.T) {
+	want := &ListExposuresByRemediationV2Output{
+		Items: []types.ExposureFinding{
+			{
+				MetadataUid:       ptr.String("__MetadataUid__"),
+				Title:             ptr.String("__Title__"),
+				PreviousSeverity:  types.ExposureSeverity("Informational"),
+				ProjectedSeverity: types.ExposureSeverity("Informational"),
+				Impact:            types.ExposureImpact("Reduces"),
+			},
+			{
+				MetadataUid:       ptr.String("__MetadataUid__"),
+				Title:             ptr.String("__Title__"),
+				PreviousSeverity:  types.ExposureSeverity("Informational"),
+				ProjectedSeverity: types.ExposureSeverity("Informational"),
+				Impact:            types.ExposureImpact("Reduces"),
+			},
+		},
+		TargetUid: ptr.String("__TargetUid__"),
+		Resource: &types.RemediationResource{
+			AccountId:              ptr.String("__AccountId__"),
+			Region:                 ptr.String("__Region__"),
+			ResourceOwnerAccountId: ptr.String("__ResourceOwnerAccountId__"),
+			ResourceOwnerOrgId:     ptr.String("__ResourceOwnerOrgId__"),
+			Type:                   ptr.String("__Type__"),
+			Name:                   ptr.String("__Name__"),
+			Id:                     ptr.String("__Id__"),
+			ResourceGuid:           ptr.String("__ResourceGuid__"),
+			ResourceRegion:         ptr.String("__ResourceRegion__"),
+			CloudProvider:          types.CloudProviderName("Azure"),
+		},
+		TotalCount: ptr.Int32(1),
+		Trait: &types.RemediationTrait{
+			Type:  ptr.String("__Type__"),
+			Title: ptr.String("__Title__"),
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.ListExposuresByRemediationV2, schemas.ListExposuresByRemediationV2Response, schemas.ListExposuresByRemediationV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListExposuresByRemediationV2.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9898,6 +10818,30 @@ func TestUpdateResponseSnapshot_StartConfigurationPolicyDisassociation(t *testin
 	}
 }
 
+func TestUpdateResponseSnapshot_StartExportJobV2(t *testing.T) {
+	want := &StartExportJobV2Output{
+		ExportJobId: ptr.String("__ExportJobId__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.StartExportJobV2, schemas.StartExportJobV2Response, schemas.StartExportJobV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartExportJobV2.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
 	proto := restjson1.New(schemas.SecurityHubAPIService)
@@ -10274,6 +11218,30 @@ func TestUpdateResponseSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateSecurityHubConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	want := &UpdateSecurityHubV2Output{
+		HubV2Arn: ptr.String("__HubV2Arn__"),
+	}
+	proto := restjson1.New(schemas.SecurityHubAPIService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSecurityHubV2, schemas.UpdateSecurityHubV2Response, schemas.UpdateSecurityHubV2Response)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSecurityHubV2.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

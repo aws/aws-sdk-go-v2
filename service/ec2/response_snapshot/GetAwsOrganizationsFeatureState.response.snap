@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAwsOrganizationsFeatureStateResponse><feature>image-organization-path-stamping</feature><state>enabled</state></GetAwsOrganizationsFeatureStateResponse>

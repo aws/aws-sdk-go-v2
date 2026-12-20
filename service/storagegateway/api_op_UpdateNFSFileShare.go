@@ -112,10 +112,10 @@ type UpdateNFSFileShareInput struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted *bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The default values for the file share. Optional.
@@ -197,7 +197,9 @@ func (v *UpdateNFSFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CacheAttributes.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFileShareClientList(s, schemas.UpdateNFSFileShareInput_ClientList, v.ClientList)
+	if v.ClientList != nil {
+		serializeFileShareClientList(s, schemas.UpdateNFSFileShareInput_ClientList, v.ClientList)
+	}
 	if v.DefaultStorageClass != nil {
 		s.WriteString(schemas.UpdateNFSFileShareInput_DefaultStorageClass, *v.DefaultStorageClass)
 	}

@@ -23,6 +23,9 @@ import (
 // also includes a SubscriptionInfoidentifying the Amazon Web Services Marketplace product that
 // backs it; absence of SubscriptionInfo means the variant is fully managed by
 // Amazon Web Services and requires no separate subscription.
+//
+// This operation doesn't return the AutoAllowlist variant. Configure an
+// AutoAllowlist rule with AutoAllowlistConfig.
 func (c *Client) ListFirewallRuleTypes(ctx context.Context, params *ListFirewallRuleTypesInput, optFns ...func(*Options)) (*ListFirewallRuleTypesOutput, error) {
 	if params == nil {
 		params = &ListFirewallRuleTypesInput{}
@@ -103,7 +106,9 @@ func (v *ListFirewallRuleTypesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListFirewallRuleTypesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFirewallRuleTypeDefinitions(s, schemas.ListFirewallRuleTypesResponse_FirewallRuleTypes, v.FirewallRuleTypes)
+	if v.FirewallRuleTypes != nil {
+		serializeFirewallRuleTypeDefinitions(s, schemas.ListFirewallRuleTypesResponse_FirewallRuleTypes, v.FirewallRuleTypes)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListFirewallRuleTypesResponse_NextToken, *v.NextToken)
 	}
